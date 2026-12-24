@@ -8,18 +8,20 @@ module
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.RealComplex
 import TauCeti.RingTheory.TensorProduct.Complex
 
+set_option doc.verso true
+
 /-!
 # Extending function-field constants can introduce zero divisors
 
-The field `ℂ(x)` is a function field over `ℝ`, but its real constants are not exact:
-its zero-divisor Riemann–Roch space has real dimension two. The real tensor product
-`ℂ ⊗[ℝ] ℂ(x)` has zero divisors, so extending constants cannot in general be implemented
-by putting a field structure on the raw tensor product.
+The field $`\mathbb{C}(x)` is a function field over $`\mathbb{R}`, but its real constants are not
+exact: its zero-divisor Riemann–Roch space has real dimension two. The real tensor product
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}(x)` has zero divisors, so extending constants cannot in
+general be implemented by putting a field structure on the raw tensor product.
 
 These checks connect the explicit tensor-product zero divisors with the intrinsic
 function-field predicate and the existing real/complex Riemann–Roch computation.
 For the role of exact constants in constant extensions, see Stichtenoth,
-*Algebraic Function Fields and Codes*, second edition, Section III.6.
+_Algebraic Function Fields and Codes_, second edition, Section III.6.
 -/
 
 open TauCeti TensorProduct

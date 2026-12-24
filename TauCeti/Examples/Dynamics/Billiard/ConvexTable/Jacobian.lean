@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.Jacobian
 
+set_option doc.verso true
+
 /-!
 # The Jacobian of the billiard ball map on the circle: checks
 
-Checks for `TauCeti.ConvexTable.det_fderiv_billiardLift` on the circle of radius `R`,
-whose billiard lift is `F(s, δ) = (s + 2Rδ, δ)`: there `δ₁ = δ`, so
-`det DF = sin δ / sin δ = 1`, the determinant of `[[1, 2R], [0, 1]]`.
+Checks for {name}`TauCeti.ConvexTable.det_fderiv_billiardLift` on the circle of radius $`R`,
+whose billiard lift is $`F(s, \delta) = (s + 2R\delta, \delta)`: there $`\delta_1 = \delta`, so
+$`\det DF = \sin \delta / \sin \delta = 1`, the determinant of $`[[1, 2R], [0, 1]]`.
 -/
 
 public section

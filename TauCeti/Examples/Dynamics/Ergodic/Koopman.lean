@@ -8,19 +8,24 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.Koopman
 public import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.Analysis.Fourier.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the Koopman group
 
-Worked examples for the Koopman group `U_t f = f ∘ (t +ᵥ ·)` (`TauCeti.koopmanGroup`): the
-trivial action and translation on `AddCircle 1`.
+Worked examples for the Koopman group $`U_t f = f \circ (t +_{v} \cdot)`
+({name}`TauCeti.koopmanGroup`): the trivial action and translation on {lean}`AddCircle (1 : ℝ)`.
 
-* **The identity action.** If every `t` acts as the identity, then `U_t = 1` for every `t`
-  (`koopmanGroup_eq_one_of_forall_vadd_eq`).
-* **Translation on `AddCircle 1`.** Mathlib's action of `ℝ` on `AddCircle 1` is
-  `t +ᵥ x = t + x`, and it preserves the normalised Haar measure. For the mode
-  `e_n(x) = exp(2πinx)` (`fourierLp 2 n`), `U_t e_n = exp(2πint) e_n`
-  (`koopmanGroup_fourierLp`), continuous in `t`.
+* *The identity action.* If every $`t` acts as the identity, then $`U_t = 1` for every $`t`
+  ({forward (full := TauCeti.Examples.KoopmanChecks.koopmanGroup_eq_one_of_forall_vadd_eq)}`koopmanGroup_eq_one_of_forall_vadd_eq`).
+* *Translation on {lean}`AddCircle (1 : ℝ)`.* Mathlib's action of $`\mathbb{R}` on
+  {lean}`AddCircle (1 : ℝ)` is {lean}`∀ (t : ℝ) (x : AddCircle (1 : ℝ)), t +ᵥ x = t + x`, and it
+  preserves the normalised Haar measure. For the mode $`e_n(x) = \exp(2\pi i n x)`
+  ($`\operatorname{fourierLp}(2, n)`), $`U_t e_n = \exp(2\pi i n t) e_n`
+  ({forward (full := TauCeti.Examples.KoopmanChecks.koopmanGroup_fourierLp)}`koopmanGroup_fourierLp`),
+  continuous in $`t`.
 -/
 
 public section
@@ -38,8 +43,8 @@ variable {X : Type*} [MeasurableSpace X] [AddAction ℝ X] [MeasurableVAdd₂ �
   {μ : Measure X} [SFinite μ] [VAddInvariantMeasure ℝ X μ]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The identity action** gives the identity Koopman group: if every `t` acts as the identity,
-then `U_t = 1`. -/
+/-- *The identity action* gives the identity Koopman group: if every {lean}`t` acts as the identity,
+then $`U_t = 1`. -/
 theorem koopmanGroup_eq_one_of_forall_vadd_eq (hp : p ≠ ∞) (h : ∀ (t : ℝ) (x : X), t +ᵥ x = x)
     (t : ℝ) : koopmanGroup μ E p hp t = 1 := by
   ext f : 1
@@ -52,8 +57,8 @@ end Identity
 
 section Circle
 
-/-- **The modes are eigenvectors.** For the translation flow on `AddCircle 1`,
-`U_t e_n = exp(2πint) e_n`, where `e_n(x) = exp(2πinx)`. -/
+/-- *The modes are eigenvectors.* For the translation flow on {lean}`AddCircle (1 : ℝ)`,
+$`U_t e_n = \exp(2\pi i n t) e_n`, where $`e_n(x) = \exp(2\pi i n x)`. -/
 theorem koopmanGroup_fourierLp (n : ℤ) (t : ℝ) :
     koopmanGroup (AddCircle.haarAddCircle (T := 1)) ℂ 2 ENNReal.ofNat_ne_top t
         (AddCircle.fourierLp 2 n) =

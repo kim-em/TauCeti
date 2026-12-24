@@ -9,19 +9,23 @@ public import TauCeti.InformationTheory.LabelEntropy
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.Count
 
+set_option doc.verso true
+
 /-!
 # Worked examples: entropy of finite labels
 
-These examples check the conventions of `TauCeti.labelEntropy` and `TauCeti.condLabelEntropy`.
+These examples check the conventions of {name}`TauCeti.labelEntropy` and
+{name}`TauCeti.condLabelEntropy`.
 
-* A constant label has entropy `0`; a fair bit has entropy `log 2` (natural units, not the
-  base-two value `1`); enlarging the alphabet by an unused value does not change the entropy.
-* A label conditioned on itself has conditional entropy `0`, and `H((X, X)) = H(X)`.
-* The order of the arguments of `condLabelEntropy` is fixed by an asymmetric joint law on
-  `Bool × Bool` with masses `1/2` at `(false, false)`, `1/4` at `(true, false)` and `1/4` at
-  `(true, true)`: conditioning the first coordinate on the second gives
-  `(1/2) log (3/2) + (1/4) log 3`, conditioning the other way gives `(1/2) log 2`. The joint entropy
-  is `H((X, Y)) = (3/2) log 2`, and the chain rule `H(Y) + H(X | Y) = H((X, Y))` confirms it.
+* A constant label has entropy $`0`; a fair bit has entropy $`\log 2` (natural units, not the
+  base-two value $`1`); enlarging the alphabet by an unused value does not change the entropy.
+* A label conditioned on itself has conditional entropy $`0`, and $`H((X, X)) = H(X)`.
+* The order of the arguments of {name}`TauCeti.condLabelEntropy` is fixed by an asymmetric joint law
+  on {lean}`Bool × Bool` with masses $`1/2` at {lean}`(false, false)`, $`1/4` at
+  {lean}`(true, false)` and $`1/4` at {lean}`(true, true)`: conditioning the first coordinate on the
+  second gives $`\frac{1}{2} \log \frac{3}{2} + \frac{1}{4} \log 3`, conditioning the other way
+  gives $`\frac{1}{2} \log 2`. The joint entropy is $`H((X, Y)) = \frac{3}{2} \log 2`, and the chain
+  rule $`H(Y) + H(X \mid Y) = H((X, Y))` confirms it.
 -/
 
 public section
@@ -31,7 +35,7 @@ open scoped ENNReal
 
 namespace TauCeti.LabelEntropyExamples
 
-/-- The fair bit: the uniform probability on `Bool`. -/
+/-- The fair bit: the uniform probability on {name}`Bool`. -/
 noncomputable abbrev fairBit : Measure Bool := (2 : ℝ≥0∞)⁻¹ • Measure.count
 
 theorem fairBit_real_singleton (b : Bool) : fairBit.real {b} = 1 / 2 := by
@@ -61,8 +65,8 @@ example {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → Bool) :
     condLabelEntropy μ X X = 0 ∧ labelEntropy μ (fun ω ↦ (X ω, X ω)) = labelEntropy μ X :=
   ⟨condLabelEntropy_self μ X, labelEntropy_pair_self μ X⟩
 
-/-- The asymmetric joint law: masses `1/2` at `(false, false)`, `1/4` at `(true, false)`,
-`1/4` at `(true, true)` and `0` at `(false, true)`. -/
+/-- The asymmetric joint law: masses $`1/2` at {lean}`(false, false)`, $`1/4` at
+{lean}`(true, false)`, $`1/4` at {lean}`(true, true)` and $`0` at {lean}`(false, true)`. -/
 noncomputable abbrev skewLaw : Measure (Bool × Bool) :=
   (2 : ℝ≥0∞)⁻¹ • Measure.dirac (false, false) + (4 : ℝ≥0∞)⁻¹ • Measure.dirac (true, false) +
     (4 : ℝ≥0∞)⁻¹ • Measure.dirac (true, true)
@@ -87,7 +91,7 @@ example : condLabelEntropy skewLaw Prod.snd Prod.fst = 1 / 2 * log 2 := by
   norm_num [Set.mem_preimage, Set.mem_inter_iff]
   ring
 
-/-- The joint entropy, computed directly from the cells: `H((X, Y)) = (3/2) log 2`. -/
+/-- The joint entropy, computed directly from the cells: $`H((X, Y)) = \frac{3}{2} \log 2`. -/
 theorem skewLaw_labelEntropy_pair :
     labelEntropy skewLaw (fun ω ↦ (ω.1, ω.2)) = 3 / 2 * log 2 := by
   have h4 : log 4 = 2 * log 2 := by

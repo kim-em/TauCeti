@@ -8,13 +8,16 @@ module
 import TauCeti.Computability.TypeTwo.Composition
 import TauCeti.Examples.Computability.TypeTwo.Computable
 
+set_option doc.verso true
+
 /-!
 # Regression examples: composition with joined advice
 
 With the identity as both maps, and for both the program that reads the input at the odd address
-`2 n + 1`, the composite program computes the identity relative to `join p q`. Composing the
-constant map at `a`, computed relative to `a`, with the constant map at `b`, computed relative to
-`b`, gives the constant map at `b`, the outer map's constant, relative to `join a b`.
+{lean}`fun n : ℕ => 2 * n + 1`, the composite program computes the identity relative to
+$`\operatorname{join}(p, q)`. Composing the constant map at $`a`, computed relative to $`a`, with
+the constant map at $`b`, computed relative to $`b`, gives the constant map at $`b`, the outer map's
+constant, relative to $`\operatorname{join}(a, b)`.
 -/
 
 open TauCeti.Oracle.Single TauCeti.TypeTwo

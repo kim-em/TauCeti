@@ -8,12 +8,14 @@ module
 import TauCeti.Combinatorics.Ramsey.Simultaneous
 import TauCeti.Combinatorics.Ramsey.Uniformity.One
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the simultaneous Ramsey bound
 
-For one uniformity (`k = 1`) with `r ≥ 1` colours and `t ≥ 1`, the simultaneous Ramsey bound is
-the pigeonhole number `r (t - 1) + 1`: the hypergraph Ramsey number at uniformity one, which is
-at least `t`.
+For one uniformity ($`k = 1`) with $`r \ge 1` colours and $`t \ge 1`, the simultaneous Ramsey bound
+is the pigeonhole number $`r(t - 1) + 1`: the hypergraph Ramsey number at uniformity one, which is
+at least $`t`.
 -/
 
 open Finset TauCeti

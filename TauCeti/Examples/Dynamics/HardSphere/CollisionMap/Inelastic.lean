@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Examples.Dynamics.HardSphere.CollisionMap.FixedTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the totally inelastic two-body rule
 
-The totally inelastic rule (`TauCeti.Examples.HardSphere.inelasticTwoBodyMap`) replaces the
-reflected velocity of the two-body map at a nongrazing contact `q` by its tangential part, the
-orthogonal projection of `u` onto `(ℝ ∙ q)ᗮ`, and then moves freely from `q`. In dimension one
-with `ε = 1` the tangential part vanishes, so a colliding state stops at the contact point `1`
-(`TauCeti.Examples.HardSphere.inelasticTwoBodyMap_real`).
+The totally inelastic rule ({forward}`TauCeti.Examples.HardSphere.inelasticTwoBodyMap`) replaces the
+reflected velocity of the two-body map at a nongrazing contact $`q` by its tangential part, the
+orthogonal projection of $`u` onto {forward_lean}`(ℝ ∙ (q : EuclideanSpace ℝ (Fin 2)))ᗮ`, and then
+moves freely from $`q`. In dimension one with $`\varepsilon = 1` the tangential part vanishes, so a
+colliding state stops at the contact point $`1`
+({forward}`TauCeti.Examples.HardSphere.inelasticTwoBodyMap_real`).
 -/
 
 public section
@@ -29,9 +33,11 @@ section Inelastic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **totally inelastic** two-body rule: at a nongrazing contact by time `s`, the relative
-velocity is replaced by its tangential part, the orthogonal projection of `u` onto `(ℝ ∙ q)ᗮ` at
-the contact point `q`, and the motion continues freely from `q`; otherwise the motion is free. -/
+/-- The *totally inelastic* two-body rule: at a nongrazing contact by time {lean}`s`, the relative
+velocity is replaced by its tangential part, the orthogonal projection of {lean}`u` onto
+{forward_lean}`(ℝ ∙ (q : EuclideanSpace ℝ (Fin 2)))ᗮ` at the contact point $`q`, and the motion
+continues freely from $`q`; otherwise the motion is free.
+-/
 def inelasticTwoBodyMap (ε s : ℝ) (a u : E) : E × E := by
   classical
   exact if HasCollisionBy ε s a u then
@@ -40,9 +46,9 @@ def inelasticTwoBodyMap (ε s : ℝ) (a u : E) : E × E := by
     (q + (s - collisionTime ε a u) • w, w)
   else (a + s • u, u)
 
-/-- When `HasCollisionBy ε s a u` holds, the totally inelastic rule keeps the tangential part of
-the velocity at `collisionPoint ε a u` and moves freely from there for the remaining time
-`s - collisionTime ε a u`. -/
+/-- When {lean}`HasCollisionBy ε s a u` holds, the totally inelastic rule keeps the tangential part
+of the velocity at {lean}`collisionPoint ε a u` and moves freely from there for the remaining time
+{lean}`s - collisionTime ε a u`. -/
 theorem inelasticTwoBodyMap_of_hasCollisionBy {ε s : ℝ} {a u : E} (h : HasCollisionBy ε s a u) :
     inelasticTwoBodyMap ε s a u =
       (collisionPoint ε a u +
@@ -50,15 +56,15 @@ theorem inelasticTwoBodyMap_of_hasCollisionBy {ε s : ℝ} {a u : E} (h : HasCol
         (ℝ ∙ collisionPoint ε a u)ᗮ.starProjection u) := by
   simp [inelasticTwoBodyMap, h]
 
-/-- When `HasCollisionBy ε s a u` fails, the totally inelastic rule is free transport. -/
+/-- When {lean}`HasCollisionBy ε s a u` fails, the totally inelastic rule is free transport. -/
 theorem inelasticTwoBodyMap_of_not_hasCollisionBy {ε s : ℝ} {a u : E}
     (h : ¬ HasCollisionBy ε s a u) : inelasticTwoBodyMap ε s a u = (a + s • u, u) := by
   simp [inelasticTwoBodyMap, h]
 
 end Inelastic
 
-/-- In dimension one with `ε = 1`, the totally inelastic rule stops a colliding state at the
-contact point `1`. -/
+/-- In dimension one with $`\varepsilon = 1`, the totally inelastic rule stops a colliding state at
+the contact point $`1`. -/
 theorem inelasticTwoBodyMap_real {a u s : ℝ} (ha : 0 < a) (hu : u < 0) (hs : (1 - a) / u < s) :
     inelasticTwoBodyMap 1 s a u = (1, 0) := by
   rw [inelasticTwoBodyMap_of_hasCollisionBy

@@ -10,27 +10,33 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.CoordinateRotation
 public import TauCeti.Topology.Algebra.OrthogonalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: disconnected centralizers and stabilizers in `SO(3)` and `O(2)`
+# Checks: disconnected centralizers and stabilizers in $`\operatorname{SO}(3)` and $`O(2)`
 
-For a compact connected Lie group `K`, the adjoint stabilizer of every element of the Lie algebra
+For a compact connected Lie group $`K`, the adjoint stabilizer of every element of the Lie algebra
 and the coadjoint stabilizer of every element of its dual are connected
-(`TauCeti.Lie.isConnected_stabilizer_adjointRepresentation`,
-`TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`). This file checks that neither the
-restriction to elements of the Lie algebra nor the connectedness of `K` can be dropped.
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Stabilizer")}`TauCeti.Lie.isConnected_stabilizer_adjointRepresentation`,
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Stabilizer")}`TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`).
+This file checks that neither the restriction to elements of the Lie algebra nor the connectedness
+of $`K` can be dropped.
 
-* **Centralizers of group elements.** In the connected group `SO(3)`
-  (`TauCeti.Matrix.instPathConnectedSpaceSpecialOrthogonalGroup`), the centralizer of the rotation
-  `u = diag(1, -1, -1)` by the angle `π` is `O(2)`, embedded by `B ↦ diag(det B, B)`
-  (`TauCeti.Examples.SpecialOrthogonalThree.centralizerHalfTurnContinuousMulEquiv`), and it is not
-  connected (`TauCeti.Examples.SpecialOrthogonalThree.not_isConnected_centralizer_halfTurn`). So
-  the statement for the centralizer of an element of the group, rather than the stabilizer of an
-  element of the Lie algebra, is false.
-* **Disconnected groups.** The orthogonal group `O(2)`, the unitary subgroup of `GL₂(ℝ)` with its
-  structure of a compact Lie group, has coadjoint stabilizer of `0 ∈ 𝔬(2)*` equal to the whole
-  group, which is not connected
-  (`TauCeti.Examples.OrthogonalTwo.not_isConnected_stabilizer_coadjointRepresentation_zero`).
+* *Centralizers of group elements.* In the connected group $`\operatorname{SO}(3)`
+  ({name}`TauCeti.Matrix.instPathConnectedSpaceSpecialOrthogonalGroup`), the centralizer of the
+  rotation $`u = \operatorname{diag}(1, -1, -1)` by the angle $`\pi` is $`O(2)`, embedded by
+  $`B \mapsto \operatorname{diag}(\det B, B)`
+  ({forward}`TauCeti.Examples.SpecialOrthogonalThree.centralizerHalfTurnContinuousMulEquiv`), and it
+  is not connected
+  ({forward}`TauCeti.Examples.SpecialOrthogonalThree.not_isConnected_centralizer_halfTurn`). So the
+  statement for the centralizer of an element of the group, rather than the stabilizer of an element
+  of the Lie algebra, is false.
+* *Disconnected groups.* The orthogonal group $`O(2)`, the unitary subgroup of
+  $`\operatorname{GL}_2(\mathbb{R})` with its structure of a compact Lie group, has coadjoint
+  stabilizer of $`0 \in \mathfrak{o}(2)^*` equal to the whole group, which is not connected
+  ({forward}`TauCeti.Examples.OrthogonalTwo.not_isConnected_stabilizer_coadjointRepresentation_zero`).
 -/
 
 public section
@@ -44,8 +50,8 @@ namespace TauCeti.Examples
 
 namespace SpecialOrthogonalThree
 
-/-- The rotation `diag(1, -1, -1)` of `ℝ³` by the angle `π` about the first coordinate axis: the
-coordinate half-turn negating the coordinates `1` and `2`. -/
+/-- The rotation $`\operatorname{diag}(1, -1, -1)` of $`\mathbb{R}^3` by the angle $`\pi` about the
+first coordinate axis: the coordinate half-turn negating the coordinates $`1` and $`2`. -/
 def halfTurn : specialOrthogonalGroup (Fin 3) ℝ :=
   TauCeti.Matrix.SpecialOrthogonalGroup.coordinateHalfTurn 1 2 (by decide)
 
@@ -60,15 +66,15 @@ theorem coe_halfTurn :
     · rw [Fin.cons_succ]
       fin_cases j <;> simp
 
-/-- **The centralizer of `diag(1, -1, -1)` in `SO(3)` is `O(2)`**, as a topological group, through
-`B ↦ diag(det B, B)`. -/
+/-- *The centralizer of $`\operatorname{diag}(1, -1, -1)` in $`\operatorname{SO}(3)` is $`O(2)`*, as
+a topological group, through $`B \mapsto \operatorname{diag}(\det B, B)`. -/
 def centralizerHalfTurnContinuousMulEquiv :
     Subgroup.centralizer {halfTurn} ≃ₜ* orthogonalGroup (Fin 2) ℝ :=
   SpecialOrthogonalGroup.centralizerContinuousMulEquiv (IsRegular.of_ne_zero two_ne_zero)
     coe_halfTurn
 
-/-- `centralizerHalfTurnContinuousMulEquiv` sends a matrix of the centralizer to its lower-right
-block. -/
+/-- {name}`centralizerHalfTurnContinuousMulEquiv` sends a matrix of the centralizer to its
+lower-right block. -/
 @[simp]
 theorem coe_centralizerHalfTurnContinuousMulEquiv_apply (g : Subgroup.centralizer {halfTurn}) :
     (centralizerHalfTurnContinuousMulEquiv g : Matrix (Fin 2) (Fin 2) ℝ) =
@@ -76,15 +82,17 @@ theorem coe_centralizerHalfTurnContinuousMulEquiv_apply (g : Subgroup.centralize
         Fin.succ :=
   SpecialOrthogonalGroup.coe_centralizerContinuousMulEquiv_apply _ _ g
 
-/-- The inverse of `centralizerHalfTurnContinuousMulEquiv` is `B ↦ diag(det B, B)`. -/
+/-- The inverse of {name}`centralizerHalfTurnContinuousMulEquiv` is
+$`B \mapsto \operatorname{diag}(\det B, B)`. -/
 @[simp]
 theorem coe_centralizerHalfTurnContinuousMulEquiv_symm_apply (B : orthogonalGroup (Fin 2) ℝ) :
     (centralizerHalfTurnContinuousMulEquiv.symm B : specialOrthogonalGroup (Fin 3) ℝ) =
       SpecialOrthogonalGroup.detBlockSucc ℝ 2 B :=
   SpecialOrthogonalGroup.coe_centralizerContinuousMulEquiv_symm_apply _ _ B
 
-/-- **The centralizer of `diag(1, -1, -1)` in `SO(3)` is not connected**, although `SO(3)` is
-connected: it is a copy of `O(2)`, whose determinant takes both values `±1`. -/
+/-- *The centralizer of $`\operatorname{diag}(1, -1, -1)` in $`\operatorname{SO}(3)` is not
+connected*, although $`\operatorname{SO}(3)` is connected: it is a copy of $`O(2)`, whose
+determinant takes both values $`\pm1`. -/
 theorem not_isConnected_centralizer_halfTurn :
     ¬IsConnected (Subgroup.centralizer {halfTurn} : Set (specialOrthogonalGroup (Fin 3) ℝ)) :=
   fun h ↦ SpecialOrthogonalGroup.not_isPreconnected_centralizer (m := 2) coe_halfTurn h.2
@@ -101,15 +109,17 @@ attribute [local instance] NormedAddCommGroup.toSeminormedAddCommGroup
 
 attribute [local instance] Matrix.linftyOpTopologicalSpace Matrix.linftyOpContinuousStar
 
-/-- The model space of the Lie group `O(2)`, the unitary subgroup of `GL₂(ℝ)`: its Lie algebra as a
-subspace of the `2 × 2` real matrices. -/
+/-- The model space of the Lie group $`O(2)`, the unitary subgroup of
+$`\operatorname{GL}_2(\mathbb{R})`: its Lie algebra as a subspace of the $`2 \times 2` real
+matrices. -/
 abbrev Model : Type :=
   (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ))
     (unitarySubgroup (GL (Fin 2) ℝ))).toSubmodule
 
-/-- **The coadjoint stabilizer of `0` in `O(2)` is not connected.** It is the whole group, and
-`O(2)` is not connected; so the connectedness of `K` cannot be dropped from
-`TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`. -/
+/-- *The coadjoint stabilizer of $`0` in $`O(2)` is not connected.* It is the whole group, and
+$`O(2)` is not connected; so the connectedness of $`K` cannot be dropped from
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Stabilizer")}`TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`.
+-/
 theorem not_isConnected_stabilizer_coadjointRepresentation_zero :
     ¬IsConnected
       ((coadjointRepresentation ℝ 𝓘(ℝ, Model) (unitarySubgroup (GL (Fin 2) ℝ))).stabilizer 0 :

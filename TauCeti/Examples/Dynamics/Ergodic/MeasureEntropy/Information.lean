@@ -8,23 +8,26 @@ module
 public import TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Bernoulli
 public import TauCeti.InformationTheory.ConditionalLabelEntropy
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: information quotients of itineraries
 
 The Shannon–McMillan–Breiman theorem concerns the information quotients
-`-log μ(Pⁿ(x)) / n` of the atoms `Pⁿ(x)` of the length-`n` itineraries. Two Checks of these
+$`-\log \mu(P^n(x)) / n` of the atoms $`P^n(x)` of the length-$`n` itineraries. Two Checks of these
 quotients:
 
-* On the fair Bernoulli shift, the atom of `x` for the coordinate label is the cylinder of the
-  first `n` coordinates of `x`, of mass `2⁻¹ ^ n`, so its information is `n log 2` and the
-  quotient is `log 2` for `n ≥ 1`, at every point
-  (`TauCeti.MeasureEntropyExamples.atomInformation_iteratedPartitionLabel_fairBernoulli`,
-  `TauCeti.MeasureEntropyExamples.atomInformation_div_iteratedPartitionLabel_fairBernoulli`).
-* Under a Dirac probability, every atom containing the point carrying the mass has measure `1`,
-  so the information is `0` there
-  (`TauCeti.MeasureEntropyExamples.atomInformation_iteratedPartitionLabel_dirac`); on a singleton
-  this holds at every point.
+* On the fair Bernoulli shift, the atom of $`x` for the coordinate label is the cylinder of the
+  first $`n` coordinates of $`x`, of mass $`{2^{-1}}^n`, so its information is $`n \log 2` and the
+  quotient is $`\log 2` for $`n \ge 1`, at every point
+  ({forward}`TauCeti.MeasureEntropyExamples.atomInformation_iteratedPartitionLabel_fairBernoulli`,
+  {forward}`TauCeti.MeasureEntropyExamples.atomInformation_div_iteratedPartitionLabel_fairBernoulli`).
+* Under a Dirac probability, every atom containing the point carrying the mass has measure $`1`, so
+  the information is $`0` there
+  ({forward}`TauCeti.MeasureEntropyExamples.atomInformation_iteratedPartitionLabel_dirac`); on a
+  singleton this holds at every point.
 -/
 
 public section
@@ -34,8 +37,9 @@ open scoped ENNReal
 
 namespace TauCeti.MeasureEntropyExamples
 
-/-- The atom of the length-`n` itinerary of the coordinate label containing `x` is the cylinder of
-the first `n` coordinates of `x`; under the fair Bernoulli law it has mass `2⁻¹ ^ n`. -/
+/-- The atom of the length-{lean}`n` itinerary of the coordinate label containing {lean}`x` is the
+cylinder of the first {lean}`n` coordinates of {lean}`x`; under the fair Bernoulli law it has mass
+$`{2^{-1}}^n`. -/
 theorem fairBernoulli_iteratedPartitionLabel_preimage_singleton (n : ℕ) (x : ℕ → Bool) :
     fairBernoulli (iteratedPartitionLabel (shift Bool) coordZero n ⁻¹'
       {iteratedPartitionLabel (shift Bool) coordZero n x}) = 2⁻¹ ^ n := by
@@ -45,8 +49,8 @@ theorem fairBernoulli_iteratedPartitionLabel_preimage_singleton (n : ℕ) (x : �
     Measure.infinitePi_eq_pi, Measure.pi_singleton]
   simp
 
-/-- **Check.** On the fair Bernoulli shift the information of the atom of the length-`n`
-itinerary of the coordinate label containing any `x` is `n log 2`. -/
+/-- *Check.* On the fair Bernoulli shift the information of the atom of the length-{lean}`n`
+itinerary of the coordinate label containing any {lean}`x` is $`n \log 2`. -/
 theorem atomInformation_iteratedPartitionLabel_fairBernoulli (n : ℕ) (x : ℕ → Bool) :
     atomInformation (fairBernoulli (iteratedPartitionLabel (shift Bool) coordZero n ⁻¹'
       {iteratedPartitionLabel (shift Bool) coordZero n x})) = ENNReal.ofReal (n * log 2) := by
@@ -54,8 +58,8 @@ theorem atomInformation_iteratedPartitionLabel_fairBernoulli (n : ℕ) (x : ℕ 
     atomInformation_of_ne_zero (pow_ne_zero _ (ENNReal.inv_ne_zero.2 ENNReal.ofNat_ne_top))]
   simp [log_pow, log_inv]
 
-/-- **Check.** On the fair Bernoulli shift the information quotient `-log μ(Pⁿ(x)) / n` of the
-coordinate label is `log 2` at every point, for every `n ≥ 1`. -/
+/-- *Check.* On the fair Bernoulli shift the information quotient $`-\log \mu(P^n(x)) / n` of the
+coordinate label is {lean}`log 2` at every point, for every $`n \ge 1`. -/
 theorem atomInformation_div_iteratedPartitionLabel_fairBernoulli {n : ℕ} (hn : n ≠ 0)
     (x : ℕ → Bool) :
     atomInformation (fairBernoulli (iteratedPartitionLabel (shift Bool) coordZero n ⁻¹'
@@ -64,8 +68,8 @@ theorem atomInformation_div_iteratedPartitionLabel_fairBernoulli {n : ℕ} (hn :
     ENNReal.ofReal_natCast, mul_comm, ENNReal.mul_div_cancel_right (by exact_mod_cast hn)
       (ENNReal.natCast_ne_top n)]
 
-/-- **Check.** Under a Dirac probability `δ_x`, every itinerary atom containing `x` has
-measure `1`, so its information is `0`, for every map and label. -/
+/-- *Check.* Under a Dirac probability $`\delta_x`, every itinerary atom containing {lean}`x` has
+measure $`1`, so its information is $`0`, for every map and label. -/
 theorem atomInformation_iteratedPartitionLabel_dirac {X ι : Type*} [MeasurableSpace X]
     (T : X → X) (a : X → ι) (n : ℕ) (x : X) :
     atomInformation ((Measure.dirac x) (iteratedPartitionLabel T a n ⁻¹'

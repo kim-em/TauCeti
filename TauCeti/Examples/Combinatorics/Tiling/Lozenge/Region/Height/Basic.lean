@@ -10,21 +10,26 @@ public import TauCeti.Combinatorics.Tiling.Lozenge.Flip
 public import TauCeti.Examples.Combinatorics.Tiling.Lozenge.Tiling
 public import TauCeti.Examples.Combinatorics.Tiling.Lozenge.Cochain
 
+set_option doc.verso true
+
 /-!
 # Checks: heights on regions
 
-* `R = {W(0)}` with `H(0) = 0`: the free tilings `{(0,1)}`, `{(e₁,2)}`, `{(0,3)}` have
-  `(H(e₁), H(e₃)) = (1,1)`, `(0,1)`, `(0,0)`, which are all the height functions; none is a
-  tiling, because neutral boundary increments would force `H(e₁) = 0 = H(e₃)` and `H(e₃) = 1`.
-* On `R_ring` the tiling `T = {(0,2), ((1,1),1), ((0,−1),3), ((−1,−1),3), ((1,0),1), ((1,1),2)}`
-  has increments `0`, `0`, `1` along `(0,1)`, `(e₁,2)`, `(0,3)`, which sum to `−1` around `W(0)`:
-  `T` has no height function, so simple connectivity cannot be dropped.
-* On the unit hexagon round `0`, normalised by `H(1,0) = 0`: the tilings
-  `T_a = highFlipEdges 0` and `T_b = lowFlipEdges 0` both give `H = 0` at `(1,0)`, `(0,1)`,
-  `(1,1)` and `H = −1` at `(−1,0)`, `(0,−1)`, `(−1,−1)`, while `H(0) = 0` for `T_a` (because
-  `(0,1) ∉ T_a`) and `H(0) = −1` for `T_b` (because `(0,1) ∈ T_b`).
-* On the wedge `R = {W(0), W(−e₁)}` with free tiling `M = {(0,3), (0,2)}`, normalised by
-  `H(0) = 0`: the height function of `M` is `0` at `0`, `e₁`, `e₃`, `−e₁` and `1` at `e₂`.
+* $`R = \{W(0)\}` with $`H(0) = 0`: the free tilings $`\{(0,1)\}`, $`\{(e_1,2)\}`, $`\{(0,3)\}` have
+  $`(H(e_1), H(e_3)) = (1,1)`, $`(0,1)`, $`(0,0)`, which are all the height functions; none is a
+  tiling, because neutral boundary increments would force $`H(e_1) = 0 = H(e_3)` and $`H(e_3) = 1`.
+* On $`R_{\mathrm{ring}}` the tiling
+  $`T = \{(0,2), ((1,1),1), ((0,-1),3), ((-1,-1),3), ((1,0),1), ((1,1),2)\}` has increments $`0`,
+  $`0`, $`1` along $`(0,1)`, $`(e_1,2)`, $`(0,3)`, which sum to $`-1` around $`W(0)`: $`T` has no
+  height function, so simple connectivity cannot be dropped.
+* On the unit hexagon round $`0`, normalised by $`H(1,0) = 0`: the tilings
+  $`T_a = \operatorname{highFlipEdges}(0)` and $`T_b = \operatorname{lowFlipEdges}(0)` both give
+  $`H = 0` at $`(1,0)`, $`(0,1)`, $`(1,1)` and $`H = -1` at $`(-1,0)`, $`(0,-1)`, $`(-1,-1)`, while
+  $`H(0) = 0` for $`T_a` (because $`(0,1) \notin T_a`) and $`H(0) = -1` for $`T_b` (because
+  $`(0,1) \in T_b`).
+* On the wedge $`R = \{W(0), W(-e_1)\}` with free tiling $`M = \{(0,3), (0,2)\}`, normalised by
+  $`H(0) = 0`: the height function of $`M` is $`0` at $`0`, $`e_1`, $`e_3`, $`-e_1` and $`1` at
+  $`e_2`.
 -/
 
 public section
@@ -33,17 +38,17 @@ namespace TauCeti.Examples.LozengeRegionHeightChecks
 
 open TauCeti
 
-/-! ### A single face -/
+/-! ## A single face -/
 
-/-- The white face `W(0)`. -/
+/-- The white face $`W(0)`. -/
 abbrev whiteZero : TriFace := ⟨(0, 0), true⟩
 
 theorem mem_regionEdges_whiteZero {e : TriEdge} (he : e ∈ whiteZero.edges) :
     e ∈ regionEdges {whiteZero} :=
   edges_subset_regionEdges rfl he
 
-/-- The increments of a height function on `W(0)` with free tiling `T` along the edges `(0,1)`,
-`(e₁,2)` and `(0,3)`. -/
+/-- The increments of a height function on $`W(0)` with free tiling {lean}`T` along the edges
+$`(0,1)`, $`(e_1,2)` and $`(0,3)`. -/
 theorem increments_whiteZero {H : ℤ × ℤ → ℤ} {T : Set TriEdge}
     (hH : IsHeightFunctionOn {whiteZero} H) (hT : tilingOfHeightOn {whiteZero} H = T) :
     H (1, 0) - H 0 = heightCochain T ⟨(0, 0), 0⟩ ∧
@@ -118,7 +123,7 @@ example {H : ℤ × ℤ → ℤ} (hH : IsHeightFunctionOn {whiteZero} H) :
 
 /-! ### The unit hexagon -/
 
-/-- The unit hexagon: the six faces round `0`. -/
+/-- The unit hexagon: the six faces round $`0`. -/
 abbrev hexagon : Set TriFace := (vertexFaces 0 : Set TriFace)
 
 /-- An edge whose white face lies in the unit hexagon is an edge of it. -/
@@ -126,8 +131,8 @@ theorem mem_regionEdges_hexagon (e : TriEdge) (he : 0 ∈ e.whiteFace.vertices :
     simp [Prod.ext_iff]) : e ∈ regionEdges hexagon :=
   mem_regionEdges_iff.2 (Or.inl (by simpa using he))
 
-/-- The increments of a height function on the hexagon with free tiling `T` along the three edges
-out of `0` and the three edges into `0`. -/
+/-- The increments of a height function on the hexagon with free tiling {lean}`T` along the three
+edges out of $`0` and the three edges into $`0`. -/
 theorem increments_hexagon {H : ℤ × ℤ → ℤ} {T : Set TriEdge}
     (hH : IsHeightFunctionOn hexagon H) (hT : tilingOfHeightOn hexagon H = T) :
     H (1, 0) - H 0 = heightCochain T ⟨0, 0⟩ ∧ H (0, 1) - H 0 = heightCochain T ⟨0, 1⟩ ∧
@@ -170,11 +175,11 @@ example {H : ℤ × ℤ → ℤ} (hH : IsHeightFunctionOn hexagon H)
 
 open TauCeti.Examples.LozengeTiling (wedge wedgeConfig)
 
-/-- The height function of `M` on the wedge normalised by `H(0) = 0`: `1` at `e₂` and `0` at the
-other vertices `0`, `e₁`, `e₃`, `−e₁` of the wedge. -/
+/-- The height function of $`M` on the wedge normalised by $`H(0) = 0`: $`1` at $`e_2` and $`0` at
+the other vertices $`0`, $`e_1`, $`e_3`, $`-e_1` of the wedge. -/
 def wedgeHeight (v : ℤ × ℤ) : ℤ := if v = (0, 1) then 1 else 0
 
-/-- An edge of the wedge is one of the three edges of `W(0)` or of `W(−e₁)`. -/
+/-- An edge of the wedge is one of the three edges of $`W(0)` or of $`W(-e_1)`. -/
 private theorem eq_of_mem_regionEdges_wedge {e : TriEdge} (he : e ∈ regionEdges wedge) :
     e = ⟨(0, 0), 0⟩ ∨ e = ⟨(1, 0), 1⟩ ∨ e = ⟨(0, 0), 2⟩ ∨ e = ⟨(-1, 0), 0⟩ ∨
       e = ⟨(0, 0), 1⟩ ∨ e = ⟨(-1, 0), 2⟩ := by
@@ -183,13 +188,13 @@ private theorem eq_of_mem_regionEdges_wedge {e : TriEdge} (he : e ∈ regionEdge
     simp only [TriFace.edges_mk_true, Finset.mem_insert, Finset.mem_singleton] at he <;>
     rcases he with rfl | rfl | rfl <;> norm_num
 
-/-- `wedgeHeight` is a height function on the wedge. -/
+/-- {name}`wedgeHeight` is a height function on the wedge. -/
 theorem isHeightFunctionOn_wedgeHeight : IsHeightFunctionOn wedge wedgeHeight := by
   refine isHeightFunctionOn_def.2 fun e he => ?_
   rcases eq_of_mem_regionEdges_wedge he with rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [wedgeHeight]
 
-/-- The free tiling of `wedgeHeight` on the wedge is `M`. -/
+/-- The free tiling of {name}`wedgeHeight` on the wedge is $`M`. -/
 theorem tilingOfHeightOn_wedgeHeight : tilingOfHeightOn wedge wedgeHeight = wedgeConfig := by
   ext e
   refine ⟨fun he => ?_, ?_⟩
@@ -202,8 +207,8 @@ theorem tilingOfHeightOn_wedgeHeight : tilingOfHeightOn wedge wedgeHeight = wedg
     · exact mem_tilingOfHeightOn.2 ⟨by simp [wedgeHeight],
         mem_regionEdges.2 ⟨⟨(-1, 0), true⟩, by simp, by simp⟩⟩
 
-/-- Every height function on the wedge with free tiling `M` and `H(0) = 0` is `0` at `0`, `e₁`,
-`e₃`, `−e₁` and `1` at `e₂`. -/
+/-- Every height function on the wedge with free tiling $`M` and $`H(0) = 0` is $`0` at $`0`,
+$`e_1`, $`e_3`, $`-e_1` and $`1` at $`e_2`. -/
 theorem heights_of_tilingOfHeightOn_eq_wedgeConfig {H : ℤ × ℤ → ℤ}
     (hH : IsHeightFunctionOn wedge H) (hT : tilingOfHeightOn wedge H = wedgeConfig)
     (h₀ : H 0 = 0) :
@@ -220,13 +225,13 @@ theorem heights_of_tilingOfHeightOn_eq_wedgeConfig {H : ℤ × ℤ → ℤ}
 
 /-! ### The ring -/
 
-/-- The tiling `T = {(0,2), ((1,1),1), ((0,−1),3), ((−1,−1),3), ((1,0),1), ((1,1),2)}` of `R_ring`
-(directions numbered `1, 2, 3` as in the roadmap, `0, 1, 2` in Lean). -/
+/-- The tiling $`T = \{(0,2), ((1,1),1), ((0,-1),3), ((-1,-1),3), ((1,0),1), ((1,1),2)\}` of
+$`R_{\mathrm{ring}}` (directions numbered $`1, 2, 3` as in the roadmap, $`0, 1, 2` in Lean). -/
 def ringTiling : Finset TriEdge :=
   {⟨(0, 0), 1⟩, ⟨(1, 1), 0⟩, ⟨(0, -1), 2⟩, ⟨(-1, -1), 2⟩, ⟨(1, 0), 0⟩, ⟨(1, 1), 1⟩}
 
 open TauCeti.Examples.Cochain in
-/-- `T` is a tiling of `R_ring`. -/
+/-- $`T` is a tiling of $`R_{\mathrm{ring}}`. -/
 theorem isTiling_ringTiling : IsTiling ringRegion (ringTiling : Set TriEdge) := by
   refine isTiling_def.2 ⟨fun e he f hf => ?_, fun f hf => ?_⟩
   · rw [TriFace.mem_edges_iff] at hf
@@ -247,7 +252,7 @@ example : faceSum (heightCochain (ringTiling : Set TriEdge)) ⟨(0, 0), true⟩ 
   simp [heightCochain_of_notMem, ringTiling, neutralIncrement_def]
 
 open TauCeti.Examples.Cochain in
-/-- **Simple connectivity cannot be dropped**: the tiling `T` of the connected region `R_ring` has
+/-- *Simple connectivity cannot be dropped*: the tiling `T` of the connected region `R_ring` has
 no height function on `R_ring`. -/
 example : ¬ ∃ H, IsHeightFunctionOn ringRegion H ∧
     tilingOfHeightOn ringRegion H = (ringTiling : Set TriEdge) := by

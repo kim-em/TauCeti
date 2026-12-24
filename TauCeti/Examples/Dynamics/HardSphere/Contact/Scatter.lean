@@ -8,17 +8,21 @@ module
 public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Scatter
 public import TauCeti.Dynamics.HardSphere.Configurations.SignedContact
 
+set_option doc.verso true
+
 /-!
 # Examples: contact scattering and reversal of two spheres in the plane
 
-Two spheres of diameter `ε = 1` in `ℝ²` at positions `x₀ = (1, 0)` and `x₁ = 0` touch, with contact
-normal `ν₀₁ = (1, 0)`. For the outgoing velocities `v₀ = (1, 0)`, `v₁ = 0`:
+Two spheres of diameter $`\varepsilon = 1` in $`\mathbb{R}^2` at positions $`x_0 = (1, 0)` and
+$`x_1 = 0` touch, with contact normal $`\nu_{01} = (1, 0)`. For the outgoing velocities
+$`v_0 = (1, 0)`, $`v_1 = 0`:
 
-* the contact scattering exchanges the velocities, `σ_M V = (0, (1, 0))`;
-* the reversal is `ℛ(X, V) = (X, (0, (−1, 0)))`, again outgoing: its normal relative velocity is
-  `⟨v₀ − v₁, ν₀₁⟩ = 1 > 0`;
-* the naive reversal `(X, V) ↦ (X, −V)` gives the velocities `((−1, 0), 0)`, which are incoming
-  (normal relative velocity `−1 < 0`), so it is not a state of a right-continuous trajectory.
+* the contact scattering exchanges the velocities, $`\sigma_M V = (0, (1, 0))`;
+* the reversal is $`\mathcal{R}(X, V) = (X, (0, (-1, 0)))`, again outgoing: its normal relative
+  velocity is $`\langle v_0 - v_1, \nu_{01}\rangle = 1 > 0`;
+* the naive reversal $`(X, V) \mapsto (X, -V)` gives the velocities $`((-1, 0), 0)`, which are
+  incoming (normal relative velocity $`-1 < 0`), so it is not a state of a right-continuous
+  trajectory.
 -/
 
 public section
@@ -29,10 +33,11 @@ namespace TauCeti.Examples.HardSphere
 
 open TauCeti.HardSphere
 
-/-- The unit vector `(1, 0)` of `ℝ²`. -/
+/-- The unit vector $`(1, 0)` of $`\mathbb{R}^2`. -/
 abbrev e₀ : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 1
 
-/-- Two spheres in `ℝ²` at `x₀ = (1, 0)` and `x₁ = 0` with velocities `v₀ = (1, 0)` and `v₁ = 0`. -/
+/-- Two spheres in $`\mathbb{R}^2` at $`x_0 = (1, 0)` and $`x_1 = 0` with velocities $`v_0 = (1, 0)`
+and $`v_1 = 0`. -/
 def outgoing : Fin 2 → EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) :=
   ![(e₀, e₀), (0, 0)]
 
@@ -40,13 +45,13 @@ theorem norm_e₀ : ‖e₀‖ = 1 := by simp
 
 theorem inner_e₀_self : inner ℝ e₀ e₀ = 1 := by simp
 
-/-- `{0, 1}` is a contact pair. -/
+/-- $`\{0, 1\}` is a contact pair. -/
 theorem mk_mem_contactPairs_outgoing : s(0, 1) ∈ contactPairs 1 outgoing := by
   rw [mk_mem_contactPairs]
   refine ⟨by decide, ?_⟩
   simp [outgoing, dist_eq_norm]
 
-/-- Two labels always form a contact matching: the only possible pair is `{0, 1}`. -/
+/-- Two labels always form a contact matching: the only possible pair is $`\{0, 1\}`. -/
 theorem isContactMatching_outgoing : IsContactMatching 1 outgoing := by
   have h : ∀ p ∈ contactPairs (1 : ℝ) outgoing, p = s(0, 1) := by
     intro p hp
@@ -58,12 +63,12 @@ theorem isContactMatching_outgoing : IsContactMatching 1 outgoing := by
   intro p hp q hq hpq
   exact absurd ((h p hp).trans (h q hq).symm) hpq
 
-/-- The contact normal is `ν₀₁ = (1, 0)`. -/
+/-- The contact normal is $`\nu_{01} = (1, 0)`. -/
 theorem contactNormal_outgoing :
     contactNormal 2 1 (outgoing 0).1 (outgoing 1).1 = e₀ := by
   simp [outgoing]
 
-/-- **Check: the contact scattering exchanges the velocities**, `σ_M V = (0, (1, 0))`. -/
+/-- *Check: the contact scattering exchanges the velocities*, $`\sigma_M V = (0, (1, 0))`. -/
 theorem contactScatter_outgoing :
     (contactScatter 2 1 outgoing 0).2 = 0 ∧ (contactScatter 2 1 outgoing 1).2 = e₀ := by
   have h := contactScatter_pair (d := 2) isContactMatching_outgoing mk_mem_contactPairs_outgoing
@@ -72,7 +77,7 @@ theorem contactScatter_outgoing :
     inner_e₀_self, one_smul, sub_self, zero_add, Prod.mk.injEq] at h
   exact h
 
-/-- **Check: the reversal**, `ℛ(X, V) = (X, (0, (−1, 0)))`. -/
+/-- *Check: the reversal*, $`\mathcal{R}(X, V) = (X, (0, (-1, 0)))`. -/
 theorem reversal_outgoing :
     reversal 2 1 outgoing 0 = (e₀, 0) ∧ reversal 2 1 outgoing 1 = (0, -e₀) := by
   obtain ⟨h₀, h₁⟩ := contactScatter_outgoing
@@ -82,18 +87,18 @@ theorem reversal_outgoing :
   · rw [reversal_apply, h₁]
     simp [outgoing]
 
-/-- **Check: the reversed state is again outgoing**: its normal relative velocity is `1 > 0`. -/
+/-- *Check: the reversed state is again outgoing*: its normal relative velocity is $`1 > 0`. -/
 theorem normalVelocity_reversal_outgoing :
     normalVelocity 2 1 (reversal 2 1 outgoing) 0 1 = 1 := by
   obtain ⟨h₀, h₁⟩ := reversal_outgoing
   simp [normalVelocity_def, h₀, h₁]
 
-/-- The configuration is outgoing: its normal relative velocity is `1 > 0`. -/
+/-- The configuration is outgoing: its normal relative velocity is $`1 > 0`. -/
 theorem normalVelocity_outgoing : normalVelocity 2 1 outgoing 0 1 = 1 := by
   simp [normalVelocity_def, outgoing]
 
-/-- **Non-example: the naive reversal** `(X, V) ↦ (X, −V)` makes the state incoming: its normal
-relative velocity is `−1 < 0`. -/
+/-- *Non-example: the naive reversal* $`(X, V) \mapsto (X, -V)` makes the state incoming: its normal
+relative velocity is $`-1 < 0`. -/
 theorem normalVelocity_neg_outgoing :
     normalVelocity 2 1 (fun i ↦ ((outgoing i).1, -(outgoing i).2)) 0 1 = -1 := by
   simp [normalVelocity_def, outgoing]

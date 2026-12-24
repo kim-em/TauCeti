@@ -7,11 +7,13 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Local
 
+set_option doc.verso true
+
 /-!
 # Checks for the local determination of central sections
 
-* On a gerbe, if one object `x` over `U` has only the identity automorphism, there is only the
-  identity central section over `U`: evaluation at `x` is injective.
+* On a gerbe, if one object $`x` over $`U` has only the identity automorphism, there is only the
+  identity central section over $`U`: evaluation at $`x` is injective.
 * On a prestack, evaluations that agree after pullback along the maximal sieve agree.
 -/
 

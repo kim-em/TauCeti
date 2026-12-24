@@ -15,24 +15,30 @@ public import TauCeti.LinearAlgebra.BilinearForm.ContinuousProd
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Minkowski
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 
+set_option doc.verso true
+
 /-!
 # Signatures of constant metrics
 
 Examples of constant nondegenerate metrics on normed spaces, which are
-`ContMDiffNondegenerateMetric`s of every regularity class `C^k`, and their signatures.
+{name (full := TauCeti.Manifold.ContMDiffNondegenerateMetric)}`ContMDiffNondegenerateMetric`s of
+every regularity class $`C^k`, and their signatures.
 
-* For a finite-dimensional real inner product space `E`, the Minkowski metric
-  `((t, x), (s, y)) ↦ −ts + ⟪x, y⟫` on `ℝ × E` is the Lorentzian metric
-  `TauCeti.Manifold.minkowskiMetric`, of signature `(dim E, 1)` by
-  `TauCeti.Manifold.signature_minkowskiMetric`.
-* The Euclidean metric `⟪x, y⟫` on `E`, Mathlib's `riemannianMetricVectorSpace E`, has signature
-  `(dim E, 0)`; on a real Hilbert space it is strong.
-* `−dt² − dx² + dy²` on `ℝ × (ℝ × ℝ)` is nondegenerate of signature `(1, 2)`, so it is not
-  Lorentzian.
-* The product of two copies of `−dt² + dx²` has signature `(2, 2)`.
+* For a finite-dimensional real inner product space $`E`, the Minkowski metric
+  $`((t, x), (s, y)) \mapsto -ts + \langle x, y \rangle` on $`\mathbb{R} \times E` is the Lorentzian
+  metric
+  {name (scope := "TauCeti.Geometry.Manifold.Lorentzian.Minkowski")}`TauCeti.Manifold.minkowskiMetric`,
+  of signature $`(\dim E, 1)` by
+  {name (scope := "TauCeti.Geometry.Manifold.Lorentzian.Minkowski")}`TauCeti.Manifold.signature_minkowskiMetric`.
+* The Euclidean metric $`\langle x, y \rangle` on $`E`, Mathlib's
+  $`\operatorname{riemannianMetricVectorSpace}(E)`, has signature $`(\dim E, 0)`; on a real Hilbert
+  space it is strong.
+* $`-dt^2 - dx^2 + dy^2` on $`\mathbb{R} \times (\mathbb{R} \times \mathbb{R})` is nondegenerate of
+  signature $`(1, 2)`, so it is not Lorentzian.
+* The product of two copies of $`-dt^2 + dx^2` has signature $`(2, 2)`.
 
-The last two forms are orthogonal products `ContinuousLinearMap.prodForm`, whose inertia indices
-add (`QuadraticForm.sigPos_prod`).
+The last two forms are orthogonal products {name}`ContinuousLinearMap.prodForm`, whose inertia
+indices add ({name}`QuadraticForm.sigPos_prod`).
 -/
 
 public section
@@ -44,18 +50,19 @@ open scoped ContDiff Manifold InnerProductSpace
 
 namespace TauCeti.Examples.NondegenerateMetricSignature
 
-/-! ### Euclidean metrics -/
+/-! ## Euclidean metrics -/
 
 section Euclidean
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The Euclidean metric `⟪x, y⟫` on a real inner product space: the standard Riemannian metric
-`riemannianMetricVectorSpace E`, as a nondegenerate metric of class `C^k`. -/
+/-- The Euclidean metric $`\langle x, y \rangle` on a real inner product space: the standard
+Riemannian metric {lean}`riemannianMetricVectorSpace E`, as a nondegenerate metric of class $`C^k`.
+-/
 def euclidean (k : ℕ∞ω) : ContMDiffNondegenerateMetric (I := 𝓘(ℝ, E)) (M := E) k :=
   ((riemannianMetricVectorSpace E).ofLE le_top).toNondegenerateMetric
 
-/-- The Euclidean metric is the constant metric `innerSL ℝ`. -/
+/-- The Euclidean metric is the constant metric $`\operatorname{innerSL}(\mathbb{R})`. -/
 private theorem euclidean_eq_const (k : ℕ∞ω) :
     euclidean E k = const (innerSL ℝ) (toBilinForm_innerSL (E := E) ▸ isSymm_innerₗ)
       (toBilinForm_innerSL (E := E) ▸ nondegenerate_inner) :=
@@ -65,14 +72,14 @@ private theorem euclidean_eq_const (k : ℕ∞ω) :
     -- `fromTangentSpace` is the identity of `E`.
     rfl
 
-/-- **Check.** A Euclidean metric has signature `(dim E, 0)`. -/
+/-- *Check.* A Euclidean metric has signature $`(\dim E, 0)`. -/
 theorem signature_euclidean [FiniteDimensional ℝ E] (k : ℕ∞ω) (x : E) :
     (euclidean E k).signature x = (Module.finrank ℝ E, 0) := by
   rw [euclidean_eq_const, signature_const]
   simp [QuadraticForm.sigPos_eq_finrank_of_posDef posDef_toQuadraticMap_innerₗ,
     QuadraticForm.sigNeg_eq_zero_of_posDef posDef_toQuadraticMap_innerₗ]
 
-/-- **Check.** The inner product on a real Hilbert space is a strong metric. -/
+/-- *Check.* The inner product on a real Hilbert space is a strong metric. -/
 theorem isStrong_euclidean [CompleteSpace E] (k : ℕ∞ω) : (euclidean E k).IsStrong := by
   rw [euclidean_eq_const, isStrong_const_iff]
   exact ⟨(InnerProductSpace.toDual ℝ E).toContinuousLinearEquiv, by
@@ -83,8 +90,9 @@ end Euclidean
 
 /-! ### Other signatures -/
 
-/-- The metric `−dt² − dx² + dy²` on `ℝ × (ℝ × ℝ)`, of class `C^k`: the orthogonal product of
-`−dt²` with the Minkowski form `−dx² + dy²` on `ℝ × ℝ`. -/
+/-- The metric $`-dt^2 - dx^2 + dy^2` on $`\mathbb{R} \times (\mathbb{R} \times \mathbb{R})`, of
+class $`C^k`: the orthogonal product of $`-dt^2` with the Minkowski form $`-dx^2 + dy^2` on
+$`\mathbb{R} \times \mathbb{R}`. -/
 def indexTwo (k : ℕ∞ω) :
     ContMDiffNondegenerateMetric (I := 𝓘(ℝ, ℝ × (ℝ × ℝ))) (M := ℝ × (ℝ × ℝ)) k :=
   -- `innerSL ℝ` is semilinear over `starRingEnd ℝ`, so `simp` cannot match
@@ -99,7 +107,7 @@ def indexTwo (k : ℕ∞ω) :
       simp [LinearMap.BilinForm.nondegenerate_prod_iff, toBilinForm_lorentzForm,
         nondegenerate_inner, nondegenerate_minkowskiForm])
 
-/-- **Check.** `−dt² − dx² + dy²` has signature `(1, 2)`. -/
+/-- *Check.* $`-dt^2 - dx^2 + dy^2` has signature $`(1, 2)`. -/
 theorem signature_indexTwo (k : ℕ∞ω) (p : ℝ × (ℝ × ℝ)) :
     (indexTwo k).signature p = (1, 2) := by
   rw [indexTwo, signature_const, ContinuousLinearMap.toBilinForm_prodForm,
@@ -108,12 +116,13 @@ theorem signature_indexTwo (k : ℕ∞ω) (p : ℝ × (ℝ × ℝ)) :
     QuadraticForm.sigPos_eq_finrank_of_posDef posDef_toQuadraticMap_innerₗ,
     QuadraticForm.sigNeg_eq_zero_of_posDef posDef_toQuadraticMap_innerₗ]
 
-/-- **Check.** `−dt² − dx² + dy²` is nondegenerate of index two, so it is not Lorentzian. -/
+/-- *Check.* $`-dt^2 - dx^2 + dy^2` is nondegenerate of index two, so it is not Lorentzian. -/
 theorem not_isLorentzian_indexTwo (k : ℕ∞ω) : ¬(indexTwo k).IsLorentzian := fun h ↦ by
   simpa [signature_indexTwo] using (isLorentzian_iff_signature _).1 h 0
 
-/-- The product of two copies of the Minkowski form `−dt² + dx²` on `ℝ × ℝ`, a metric of class
-`C^k` on `(ℝ × ℝ) × (ℝ × ℝ)`. -/
+/-- The product of two copies of the Minkowski form $`-dt^2 + dx^2` on
+$`\mathbb{R} \times \mathbb{R}`, a metric of class $`C^k` on
+$`(\mathbb{R} \times \mathbb{R}) \times (\mathbb{R} \times \mathbb{R})`. -/
 def splitProduct (k : ℕ∞ω) :
     ContMDiffNondegenerateMetric (I := 𝓘(ℝ, (ℝ × ℝ) × (ℝ × ℝ))) (M := (ℝ × ℝ) × (ℝ × ℝ)) k :=
   const ((lorentzForm (E := ℝ)).prodForm lorentzForm)
@@ -121,7 +130,7 @@ def splitProduct (k : ℕ∞ω) :
     (by simp [LinearMap.BilinForm.nondegenerate_prod_iff, toBilinForm_lorentzForm,
       nondegenerate_minkowskiForm])
 
-/-- **Check.** The product of two copies of `−dt² + dx²` has signature `(2, 2)`. -/
+/-- *Check.* The product of two copies of $`-dt^2 + dx^2` has signature $`(2, 2)`. -/
 theorem signature_splitProduct (k : ℕ∞ω) (p : (ℝ × ℝ) × (ℝ × ℝ)) :
     (splitProduct k).signature p = (2, 2) := by
   rw [splitProduct, signature_const]

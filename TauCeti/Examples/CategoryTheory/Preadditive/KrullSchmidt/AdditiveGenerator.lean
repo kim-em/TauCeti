@@ -19,25 +19,29 @@ import TauCeti.Data.ZMod.LocalRing
 import TauCeti.Data.ZMod.Nilpotent
 import TauCeti.RepresentationTheory.Quiver.Kronecker.Radical
 
+set_option doc.verso true
+
 /-!
 # Tests: closure and additive generators of Krull-Schmidt categories
 
-* For a left Artinian ring `B`, such as an Artin algebra, the additive closure `add B` of the
-  regular module, the finitely generated projective modules, is Krull-Schmidt.
-* For a prime `p`, `ℤ/pℤ ⊞ ℤ/p²ℤ` is an additive generator of `mod (ℤ/p²ℤ)`.
+* For a left Artinian ring $`B`, such as an Artin algebra, the additive closure
+  $`\operatorname{add}(B)` of the regular module, the finitely generated projective modules, is
+  Krull-Schmidt.
+* For a prime $`p`, $`\mathbb{Z}/p\mathbb{Z} \boxplus \mathbb{Z}/p^2\mathbb{Z}` is an additive
+  generator of $`\operatorname{mod}(\mathbb{Z}/p^2\mathbb{Z})`.
 * For a semisimple ring, the biproduct of the simple modules, one from each isomorphism class, is
   an additive generator.
 * The Kronecker algebra over a field has infinitely many indecomposable modules up to isomorphism
   and no additive generator.
 * In the category of all vector spaces over a field, every indecomposable object is a direct summand
-  of `k`, but `k` is not an additive generator. This category is not Krull-Schmidt, and there the
+  of $`k`, but $`k` is not an additive generator. This category is not Krull-Schmidt, and there the
   indecomposable form of the definition is too weak.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995).
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015), 535-549,
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015), 535-549,
   §4.
 -/
 

@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Dynamics.Billiard.ReflectionGroup
 import Mathlib.NumberTheory.Real.Irrational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for reflection groups
 
-The side directions of a table are written `exp(kθ)` for integers `k`; the squares of their
-quotients are then the powers of `exp(2θ)`, which generate the rotation subgroup
-(`TauCeti.Billiard.rotationSubgroup_reflectionGroup_exp`).
+The side directions of a table are written $`\exp(k\theta)` for integers $`k`; the squares of their
+quotients are then the powers of $`\exp(2\theta)`, which generate the rotation subgroup
+({name}`TauCeti.Billiard.rotationSubgroup_reflectionGroup_exp`).
 
-* **Unit square** (directions `1` and `i = exp(π/2)`): the reflection group `{±1, ±conj}` has
-  order `4`, `N = 2` (`natCard_reflectionGroup_square`).
-* **Equilateral triangle** (directions `1`, `exp(π/3)`, `exp(2π/3)`): order `6`, `N = 3`
-  (`natCard_reflectionGroup_equilateral`).
-* **A triangle with an angle `π/√2`** (two sides of directions `1` and `exp(π/√2)`): the
-  reflection group is infinite (`infinite_reflectionGroup_pi_div_sqrt_two`), since the rotation
-  by `exp(√2 π)` has infinite order.
+* *Unit square* (directions $`1` and $`i = \exp(\pi/2)`): the reflection group
+  $`\{\pm 1, \pm \operatorname{conj}\}` has order $`4`, $`N = 2`
+  ({forward (full := TauCeti.Examples.ReflectionGroup.natCard_reflectionGroup_square)}`natCard_reflectionGroup_square`).
+* *Equilateral triangle* (directions $`1`, $`\exp(\pi/3)`, $`\exp(2\pi/3)`): order $`6`, $`N = 3`
+  ({forward (full := TauCeti.Examples.ReflectionGroup.natCard_reflectionGroup_equilateral)}`natCard_reflectionGroup_equilateral`).
+* *A triangle with an angle $`\pi/\sqrt{2}`* (two sides of directions $`1` and
+  $`\exp(\pi/\sqrt{2})`): the reflection group is infinite
+  ({forward (full := TauCeti.Examples.ReflectionGroup.infinite_reflectionGroup_pi_div_sqrt_two)}`infinite_reflectionGroup_pi_div_sqrt_two`),
+  since the rotation by $`\exp(\sqrt{2} \pi)` has infinite order.
 -/
 
 open Real Set
@@ -32,11 +37,11 @@ namespace TauCeti.Examples.ReflectionGroup
 
 open TauCeti.Billiard TauCeti.Complex
 
-/-- The directions `1` and `i` of the sides of the unit square. -/
+/-- The directions $`1` and $`i` of the sides of the unit square. -/
 def squareDirections : Set Circle :=
   (fun k : ℤ => Circle.exp (k * (π / 2))) '' {0, 1}
 
-/-- **Unit square**: the reflection group has order `4`. -/
+/-- *Unit square*: the reflection group has order $`4`. -/
 theorem natCard_reflectionGroup_square : Nat.card (reflectionGroup squareDirections) = 4 := by
   have h : orderOf (Circle.exp (2 * (π / 2))) = 2 := by
     refine orderOf_eq_prime ?_ ?_
@@ -44,11 +49,11 @@ theorem natCard_reflectionGroup_square : Nat.card (reflectionGroup squareDirecti
     · rw [mul_div_cancel₀ _ two_ne_zero]; exact Circle.exp_pi_ne_one
   rw [squareDirections, natCard_reflectionGroup_exp _ (by simp) (by simp), h]
 
-/-- The directions `1`, `exp(π/3)`, `exp(2π/3)` of the sides of an equilateral triangle. -/
+/-- The directions $`1`, $`\exp(\pi/3)`, $`\exp(2\pi/3)` of the sides of an equilateral triangle. -/
 def equilateralDirections : Set Circle :=
   (fun k : ℤ => Circle.exp (k * (π / 3))) '' {0, 1, 2}
 
-/-- **Equilateral triangle**: the reflection group has order `6`. -/
+/-- *Equilateral triangle*: the reflection group has order $`6`. -/
 theorem natCard_reflectionGroup_equilateral :
     Nat.card (reflectionGroup equilateralDirections) = 6 := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -62,11 +67,12 @@ theorem natCard_reflectionGroup_equilateral :
       omega
   rw [equilateralDirections, natCard_reflectionGroup_exp _ (by simp) (by simp), h]
 
-/-- The directions `1` and `exp(π/√2)` of two sides of a triangle with an angle `π/√2`. -/
+/-- The directions $`1` and $`\exp(\pi/\sqrt{2})` of two sides of a triangle with an angle
+$`\pi/\sqrt{2}`. -/
 def irrationalDirections : Set Circle :=
   (fun k : ℤ => Circle.exp (k * (π / √2))) '' {0, 1}
 
-/-- **A triangle with an angle `π/√2`**: the reflection group is infinite. -/
+/-- *A triangle with an angle $`\pi/\sqrt{2}`*: the reflection group is infinite. -/
 theorem infinite_reflectionGroup_pi_div_sqrt_two :
     Infinite (reflectionGroup irrationalDirections) := by
   rw [← not_finite_iff_infinite, irrationalDirections,

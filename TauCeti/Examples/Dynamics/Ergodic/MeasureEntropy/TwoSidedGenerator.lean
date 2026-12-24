@@ -12,23 +12,26 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.Bernoulli
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.InvertibleGenerator
 import TauCeti.InformationTheory.PartitionEntropy.ProductMeasure
 
+set_option doc.verso true
+
 /-!
 # Worked example: the two-sided generator of the fair Bernoulli shift
 
-On two-sided paths `ℤ → A`, the coordinate label `x ↦ x 0` is a two-sided generator of the
-shift automorphism `SymbolicDynamics.FullShift.shiftEquiv 1` for every measure: its labels along
-`e ^ k`, `k : ℤ`, are the coordinates `x ↦ x k`, which generate the product σ-algebra
-(`SymbolicDynamics.FullShift.iSup_comap_shiftEquiv_zpow_apply_zero`). By the
-Kolmogorov–Sinai theorem for two-sided generators
-(`TauCeti.measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator`), the two-sided fair
-Bernoulli shift has entropy exactly `log 2`.
+On two-sided paths $`\mathbb{Z} \to A`, the coordinate label $`x \mapsto x 0` is a two-sided
+generator of the shift automorphism {name}`SymbolicDynamics.FullShift.shiftEquiv` applied to $`1`
+for every measure: its labels along $`e^k`, $`k : \mathbb{Z}`, are the coordinates $`x \mapsto x k`,
+which generate the product σ-algebra
+({name}`SymbolicDynamics.FullShift.iSup_comap_shiftEquiv_zpow_apply_zero`). By the Kolmogorov–Sinai
+theorem for two-sided generators
+({name}`TauCeti.measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator`), the two-sided fair
+Bernoulli shift has entropy exactly $`\log 2`.
 
-The coordinate label is a two-sided but not a one-sided generator once the alphabet law `p` is not
+The coordinate label is a two-sided but not a one-sided generator once the alphabet law $`p` is not
 a Dirac mass and has finite entropy: an invertible system with a one-sided generator has entropy
-`0` (`MeasurableEquiv.measureEntropy_eq_zero_of_generator`), while the shift has entropy
-`0 < H(p) < ∞`
-(`TauCeti.measureEntropy_bernoulliShift_twoSided`, `TauCeti.countablePartitionEntropy_eq_zero_iff`).
-In particular it is not a one-sided generator of the two-sided fair Bernoulli shift.
+$`0` ({name}`MeasurableEquiv.measureEntropy_eq_zero_of_generator`), while the shift has entropy
+$`0 < H(p) < \infty` ({name}`TauCeti.measureEntropy_bernoulliShift_twoSided`,
+{name}`TauCeti.countablePartitionEntropy_eq_zero_iff`). In particular it is not a one-sided
+generator of the two-sided fair Bernoulli shift.
 -/
 
 public section
@@ -38,9 +41,9 @@ open scoped ENNReal
 
 namespace TauCeti.MeasureEntropyExamples
 
-/-- **Check.** On two-sided paths `ℤ → A` the coordinate label `x ↦ x 0` is a two-sided
-generator of the shift automorphism, for every measure: its labels along the powers of the shift
-are the coordinates, which generate the product σ-algebra. -/
+/-- *Check.* On two-sided paths $`\mathbb{Z} \to A` the coordinate label $`x \mapsto x 0` is a
+two-sided generator of the shift automorphism, for every measure: its labels along the powers of the
+shift are the coordinates, which generate the product σ-algebra. -/
 theorem eval_zero_twoSidedGenerator_shiftEquiv {A : Type*} [MeasurableSpace A]
     (μ : Measure (ℤ → A)) (s : Set (ℤ → A)) (hs : MeasurableSet s) :
     ∃ t : Set (ℤ → A), MeasurableSet[⨆ k : ℤ, MeasurableSpace.comap
@@ -48,8 +51,8 @@ theorem eval_zero_twoSidedGenerator_shiftEquiv {A : Type*} [MeasurableSpace A]
         (inferInstance : MeasurableSpace A)] t ∧ s =ᵐ[μ] t :=
   ⟨s, by rwa [iSup_comap_shiftEquiv_zpow_apply_zero], by rfl⟩
 
-/-- **Check.** The two-sided fair Bernoulli shift has entropy `log 2`: the coordinate label is a
-two-sided generator of rate `log 2`. -/
+/-- *Check.* The two-sided fair Bernoulli shift has entropy {lean}`log 2`: the coordinate label is a
+two-sided generator of rate {lean}`log 2`. -/
 theorem measureEntropy_fairBernoulliTwoSided :
     measureEntropy fairBernoulliTwoSided (shift (1 : ℤ)) = ENNReal.ofReal (log 2) := by
   rw [← coe_shiftEquiv (A := Bool),
@@ -60,12 +63,12 @@ theorem measureEntropy_fairBernoulliTwoSided :
           exact eval_zero_twoSidedGenerator_shiftEquiv _),
     coe_shiftEquiv, partitionEntropyRate_fairBernoulliTwoSided]
 
-/-! ### The coordinate label is not a one-sided generator -/
+/-! ## The coordinate label is not a one-sided generator -/
 
-/-- **Check.** For a law `p` on a countable alphabet that is not a Dirac mass and has finite
-entropy, the coordinate label `x ↦ x 0` is not a one-sided generator of the two-sided Bernoulli
-shift: an invertible system with a one-sided generator has entropy `0`, while this shift has entropy
-`H(p) > 0`. -/
+/-- *Check.* For a law {lean}`p` on a countable alphabet that is not a Dirac mass and has finite
+entropy, the coordinate label $`x \mapsto x 0` is not a one-sided generator of the two-sided
+Bernoulli shift: an invertible system with a one-sided generator has entropy $`0`, while this shift
+has entropy $`H(p) > 0`. -/
 theorem not_eval_zero_generator_shift_infinitePi {A : Type*} [MeasurableSpace A]
     [MeasurableSingletonClass A] [Countable A] (p : Measure A) [IsProbabilityMeasure p]
     (hp : ∀ a, p ≠ Measure.dirac a) (hH : countablePartitionEntropy p id ≠ ∞) :
@@ -86,8 +89,8 @@ theorem not_eval_zero_generator_shift_infinitePi {A : Type*} [MeasurableSpace A]
       (by rw [measure_univ]; exact ha)
   exact hp a (by simpa [ha] using Measure.ae_mem_finset_iff.mp hae)
 
-/-- **Check.** The coordinate label `x ↦ x 0` is a two-sided generator of the two-sided fair
-Bernoulli shift (`eval_zero_twoSidedGenerator_shiftEquiv`) but not a one-sided generator. -/
+/-- *Check.* The coordinate label $`x \mapsto x 0` is a two-sided generator of the two-sided fair
+Bernoulli shift ({name}`eval_zero_twoSidedGenerator_shiftEquiv`) but not a one-sided generator. -/
 theorem not_eval_zero_generator_fairBernoulliTwoSided :
     ¬ ∀ s : Set (ℤ → Bool), MeasurableSet s → ∃ t : Set (ℤ → Bool), MeasurableSet[⨆ k : ℕ,
       MeasurableSpace.comap (fun x ↦ (shift (1 : ℤ))^[k] x 0)

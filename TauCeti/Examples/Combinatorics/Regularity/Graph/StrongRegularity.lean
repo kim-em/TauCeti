@@ -7,14 +7,16 @@ module
 
 import TauCeti.Combinatorics.Regularity.Graph.StrongRegularity
 
+set_option doc.verso true
+
 /-!
 # Regression examples: induced counting for strong regularity witnesses
 
-These examples specialize `SimpleGraph.StrongRegular.inducedGraphCount3_estimate` to the triangle
-and to the edgeless pattern on three vertices, through public statements only, with the coarse
-prediction written out. The triangle is predicted by the product of the three edge densities
+These examples specialize {name}`SimpleGraph.StrongRegular.inducedGraphCount3_estimate` to the
+triangle and to the edgeless pattern on three vertices, through public statements only, with the
+coarse prediction written out. The triangle is predicted by the product of the three edge densities
 between distinct coarse parts, and the edgeless pattern by the product of the three nonedge
-densities `1 - d`: induced counting controls the absence of edges as well as their presence.
+densities $`1 - d`: induced counting controls the absence of edges as well as their presence.
 -/
 
 open Finset SimpleGraph

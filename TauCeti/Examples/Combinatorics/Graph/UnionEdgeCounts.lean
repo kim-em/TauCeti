@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Combinatorics.Graph.Incidence.EdgeSets
 
+set_option doc.verso true
+
 /-!
 # Counting internal and incident edges across a union
 
-Two parallel edges join `0` to `1`; a third edge joins `1` to `2`, and a loop is based at `2`.
-Split the graph into the parallel pair and the remaining two edges. The parts share vertex `1`
-but have disjoint edge identities. For the selected vertices `{1, 2}`, the parallel pair has no
+Two parallel edges join $`0` to $`1`; a third edge joins $`1` to $`2`, and a loop is based at $`2`.
+Split the graph into the parallel pair and the remaining two edges. The parts share vertex $`1`
+but have disjoint edge identities. For the selected vertices $`\{1, 2\}`, the parallel pair has no
 internal edges and two incident edges, while the other part has two of each. The union formulas
 therefore give two internal edges and four incident edges, counting the loop once.
 
-Both ambient types are `ℕ`, so the example also checks that only actual edge sets must be finite.
+Both ambient types are $`\mathbb{N}`, so the example also checks that only actual edge sets must be
+finite.
 -/
 
 namespace TauCeti.Examples.UnionEdgeCounts
@@ -46,7 +49,7 @@ private theorem compatible : parallelPart.Compatible rightPart :=
 -/
 def graph : Graph ℕ ℕ := compatible.union
 
-/-- The actual vertices are `0`, `1`, and `2`. -/
+/-- The actual vertices are $`0`, $`1`, and $`2`. -/
 @[simp]
 theorem vertexSet_graph : V(graph) = {0, 1, 2} := by
   ext x

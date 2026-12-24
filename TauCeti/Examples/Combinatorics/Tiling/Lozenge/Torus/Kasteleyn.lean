@@ -10,20 +10,24 @@ public import TauCeti.Examples.Combinatorics.Tiling.Lozenge.Torus.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Checks: twisted Kasteleyn matrices and the torus partition function
 
-For type weights `(w₁, w₂, w₃)`, giving every edge of direction `k` the weight `w_k`:
+For type weights $`(w_1, w_2, w_3)`, giving every edge of direction $`k` the weight $`w_k`:
 
-* `n₁ = n₂ = 1`: `K_{ab}` is the `1 × 1` matrix `w₃ + (−1)^b w₁ + (−1)^a w₂`, its single entry
-  adding the three edge contributions, every lozenge of type 1 crossing the horizontal seam and
-  every lozenge of type 2 the vertical one; at type weights `(1, 1, 2)`, `K₁₁ = 2 − 1 − 1 = 0`
-  although its three summands are nonzero.
-* `n₁ = n₂ = 1`: the torus partition function is `w₁ + w₂ + w₃`, one term for each of the three
-  torus tilings, and at unit weights it counts them.
-* `n₁ = n₂ = 2`, unit weights: `det K₀₀ = −3` and `det K₁₀ = det K₀₁ = det K₁₁ = 5`.
-* `n₁ = 1`, `n₂ = 2`, unit weights: `det K₁₀ = −1` and `det K₀₁ = 5`, so exchanging the seams
-  that carry `a` and `b` would exchange `K₁₀` and `K₀₁`; and `det K₀₀ = 3`, `det K₁₁ = 1`.
+* $`n_1 = n_2 = 1`: $`K_{ab}` is the $`1 \times 1` matrix $`w_3 + (-1)^b w_1 + (-1)^a w_2`, its
+  single entry adding the three edge contributions, every lozenge of type 1 crossing the horizontal
+  seam and every lozenge of type 2 the vertical one; at type weights $`(1, 1, 2)`,
+  $`K_{11} = 2 - 1 - 1 = 0` although its three summands are nonzero.
+* $`n_1 = n_2 = 1`: the torus partition function is $`w_1 + w_2 + w_3`, one term for each of the
+  three torus tilings, and at unit weights it counts them.
+* $`n_1 = n_2 = 2`, unit weights: $`\det K_{00} = -3` and
+  $`\det K_{10} = \det K_{01} = \det K_{11} = 5`.
+* $`n_1 = 1`, $`n_2 = 2`, unit weights: $`\det K_{10} = -1` and $`\det K_{01} = 5`, so exchanging
+  the seams that carry $`a` and $`b` would exchange $`K_{10}` and $`K_{01}`; and $`\det K_{00} = 3`,
+  $`\det K_{11} = 1`.
 -/
 
 public section
@@ -32,13 +36,14 @@ namespace TauCeti.Examples.TorusKasteleynChecks
 
 open TauCeti TauCeti.Examples.LozengeTorusChecks Matrix
 
-/-- The type weights `(w₁, w₂, w₃)`: every edge of direction `k` gets the weight `w_k`. -/
+/-- The type weights $`(w_1, w_2, w_3)`: every edge of direction $`k` gets the weight $`w_k`. -/
 def typeWeight (w₁ w₂ w₃ : ℝ) (e : TriEdge) : ℝ :=
   ![w₁, w₂, w₃] e.k
 
-/-! ### The `1 × 1` torus -/
+/-! ## The $`1 \times 1` torus -/
 
-/-- On the `1 × 1` torus, `K_{ab}` is the `1 × 1` matrix `w₃ + (−1)^b w₁ + (−1)^a w₂`. -/
+/-- On the $`1 \times 1` torus, $`K_{ab}` is the $`1 \times 1` matrix
+$`w_3 + (-1)^b w_1 + (-1)^a w_2`. -/
 theorem twistedKasteleyn_one_one (w₁ w₂ w₃ : ℝ) (a b : Fin 2) (u u' : Fin 1 × Fin 1) :
     twistedKasteleyn 1 1 (typeWeight w₁ w₂ w₃) a b u u' =
       w₃ + (-1) ^ (b : ℕ) * w₁ + (-1) ^ (a : ℕ) * w₂ := by
@@ -51,7 +56,7 @@ example (u u' : Fin 1 × Fin 1) : twistedKasteleyn 1 1 (typeWeight 1 1 2) 1 1 u 
   rw [twistedKasteleyn_one_one]
   norm_num
 
-/-- On the `1 × 1` torus the torus partition function is `w₁ + w₂ + w₃`. -/
+/-- On the $`1 \times 1` torus the torus partition function is $`w_1 + w_2 + w_3`. -/
 theorem torusPartitionFunction_one_one (w : TriEdge → ℝ) :
     torusPartitionFunction 1 1 w = w ⟨0, 0⟩ + w ⟨0, 1⟩ + w ⟨0, 2⟩ := by
   have hset : {M : Set TriEdge | IsTorusTiling 1 1 M} = Set.range edgesOfDir := by
@@ -75,7 +80,7 @@ example : torusPartitionFunction 1 1 (fun _ => 1) = 3 := by
 
 /-! ### Determinants at unit weights -/
 
-/-- On the `2 × 2` torus at unit weights, `det K₀₀ = −3`. -/
+/-- On the $`2 \times 2` torus at unit weights, $`\det K_{00} = -3`. -/
 theorem det_twistedKasteleyn_two_two_zero_zero :
     (twistedKasteleyn 2 2 (fun _ => 1) 0 0).det = -3 := by
   rw [← det_reindex_self (finProdFinEquiv.trans (finCongr (by norm_num : 2 * 2 = 4)))]

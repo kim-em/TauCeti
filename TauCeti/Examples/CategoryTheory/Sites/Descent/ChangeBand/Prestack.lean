@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Prestack
 
+set_option doc.verso true
+
 /-!
 # The change-of-band prestack on a large site
 

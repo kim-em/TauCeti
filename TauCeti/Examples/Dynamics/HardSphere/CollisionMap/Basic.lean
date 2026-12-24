@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Dynamics.HardSphere.TwoBody.Collision.Map
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the collision map of a head-on collision
 
-For a unit vector `e`, diameter `ε = 1`, relative position `a = 2e` and relative velocity
-`u = −e`, the spheres collide at time `τ = 1` at the contact point `q = e`, and the collision map
-is `C(a, u) = (0, e)` (`TauCeti.Examples.HardSphere.collisionMap_headOn`). Moving freely for time
-`3` gives `S_3 C(a, u) = (3e, e)`, which is the two-body map `B_3(a, u)`
-(`TauCeti.Examples.HardSphere.twoBodyMap_headOn`). In `ℝ²` with `e = (1, 0)`:
-`C((2, 0), (−1, 0)) = (0, (1, 0))` and `B_3((2, 0), (−1, 0)) = ((3, 0), (1, 0))`.
+For a unit vector $`e`, diameter $`\varepsilon = 1`, relative position $`a = 2e` and relative
+velocity $`u = -e`, the spheres collide at time $`\tau = 1` at the contact point $`q = e`, and the
+collision map is $`C(a, u) = (0, e)` ({forward}`TauCeti.Examples.HardSphere.collisionMap_headOn`).
+Moving freely for time $`3` gives $`S_3 C(a, u) = (3e, e)`, which is the two-body map $`B_3(a, u)`
+({forward}`TauCeti.Examples.HardSphere.twoBodyMap_headOn`). In $`\mathbb{R}^2` with $`e = (1, 0)`:
+$`C((2, 0), (-1, 0)) = (0, (1, 0))` and $`B_3((2, 0), (-1, 0)) = ((3, 0), (1, 0))`.
 
-**Non-example.** Reflecting the velocity alone, `(a, u) ↦ (a, R_q u)` with `q ≠ 0` frozen, has
-determinant `−1` (`TauCeti.Examples.HardSphere.det_prodMap_id_reflection`): the position correction
-`τ (u − R_q u)` of the collision map is what makes its Jacobian `1`.
+*Non-example.* Reflecting the velocity alone, $`(a, u) \mapsto (a, R_q u)` with $`q \ne 0` frozen,
+has determinant $`-1` ({forward}`TauCeti.Examples.HardSphere.det_prodMap_id_reflection`): the
+position correction $`\tau (u - R_q u)` of the collision map is what makes its Jacobian $`1`.
 -/
 
 public section
@@ -50,7 +53,7 @@ theorem collisionPoint_headOn (he : ‖e‖ = 1) : collisionPoint 1 ((2 : ℝ) �
   rw [collisionPoint_def, collisionTime_headOn he]
   module
 
-/-- **Check: the collision map of the head-on collision** is `C(2e, −e) = (0, e)`. -/
+/-- *Check: the collision map of the head-on collision* is $`C(2e, -e) = (0, e)`. -/
 theorem collisionMap_headOn (he : ‖e‖ = 1) : collisionMap 1 ((2 : ℝ) • e, -e) = (0, e) := by
   have hR : (ℝ ∙ e)ᗮ.reflection (-e) = e := by
     rw [map_neg, Submodule.reflection_orthogonalComplement_singleton_eq_neg, neg_neg]
@@ -59,7 +62,7 @@ theorem collisionMap_headOn (he : ‖e‖ = 1) : collisionMap 1 ((2 : ℝ) • e
   refine Prod.ext ?_ rfl
   module
 
-/-- **Check: `B_3 = S_3 ∘ C` at the head-on collision**: `B_3(2e, −e) = (3e, e)`. -/
+/-- *Check: $`B_3 = S_3 \circ C` at the head-on collision*: $`B_3(2e, -e) = (3e, e)`. -/
 theorem twoBodyMap_headOn (he : ‖e‖ = 1) :
     twoBodyMap 1 3 ((2 : ℝ) • e) (-e) = ((3 : ℝ) • e, e) := by
   have h : HasCollisionBy 1 3 ((2 : ℝ) • e) (-e) := by
@@ -71,7 +74,7 @@ theorem twoBodyMap_headOn (he : ‖e‖ = 1) :
   rw [twoBodyMap_eq_collisionMap h, collisionMap_headOn he]
   simp
 
-/-- **Non-example: reflecting the velocity alone** has determinant `−1`. -/
+/-- *Non-example: reflecting the velocity alone* has determinant $`-1`. -/
 theorem det_prodMap_id_reflection [FiniteDimensional ℝ E] {q : E} (hq : q ≠ 0) :
     LinearMap.det ((LinearMap.id : E →ₗ[ℝ] E).prodMap
       ((ℝ ∙ q)ᗮ.reflection.toLinearEquiv : E →ₗ[ℝ] E)) = -1 := by

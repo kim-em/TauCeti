@@ -10,15 +10,18 @@ import TauCeti.Combinatorics.Hypergraph.Polyad.Density
 import TauCeti.Combinatorics.Hypergraph.Polyad.Subpolyad
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regression example: relative density on a subpolyad
 
 On four vertices with one vertex cell and one pair color, color only the unordered triple
-`{0, 1, 2}` by `true`. The parent polyad supports all `24` injective triples, six of which order
-`{0, 1, 2}`, so its relative density of `true` is `1 / 4`. Keeping only the zero-one pairs
-`(0, 1)` and `(1, 2)` gives a subpolyad supporting the four triples `(0, 1, 2)`, `(0, 1, 3)`,
-`(1, 2, 0)` and `(1, 2, 3)`, two of which order `{0, 1, 2}`, so its relative density is `1 / 2`.
-This exercises unordered coloring, ordered support, pair pruning and normalization together.
+$`\{0, 1, 2\}` by {name}`true`. The parent polyad supports all $`24` injective triples, six of which
+order $`\{0, 1, 2\}`, so its relative density of {name}`true` is $`1 / 4`. Keeping only the zero-one
+pairs $`(0, 1)` and $`(1, 2)` gives a subpolyad supporting the four triples $`(0, 1, 2)`,
+$`(0, 1, 3)`, $`(1, 2, 0)` and $`(1, 2, 3)`, two of which order $`\{0, 1, 2\}`, so its relative
+density is $`1 / 2`. This exercises unordered coloring, ordered support, pair pruning and
+normalization together.
 -/
 
 namespace TauCeti

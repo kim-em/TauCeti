@@ -14,27 +14,31 @@ public import TauCeti.Geometry.Diffeomorphism.LieGroup
 public import TauCeti.Geometry.Diffeomorphism.LocalSection
 public import TauCeti.Geometry.Manifold.Instances.RealProjectiveSpace
 
+set_option doc.verso true
+
 /-!
-# Evaluation on diffeomorphism groups: the circle, two points, and a sphere beside `ℝP²`
+# Evaluation on diffeomorphism groups: the circle, two points, and a sphere beside $`\mathbb{R}P^2`
 
-Three examples of evaluation `Diff(M) → M`, `g ↦ g x₀`, at a point of a closed manifold.
+Three examples of evaluation $`\operatorname{Diff}(M) \to M`, $`g \mapsto g x_0`, at a point of a
+closed manifold.
 
-* `M = S¹`, the unit circle in `ℂ`. Evaluation at `1` is the trivial bundle with fibre the
-  stabilizer `Diff(S¹, 1)`: `Diff(S¹) ≃ₜ S¹ × Diff(S¹, 1)`. Its section sends `z` to the rotation
-  `x ↦ z * x` by the angle of `z`, the left translation of the Lie group `S¹`
-  (`TauCeti.Lie.diffeomorphHomeomorphProdStabilizer`).
-* `M` two points, a manifold modelled on the zero-dimensional space. The swap of the two points is
-  a diffeomorphism, so the orbit of each point is all of `M`, and only the identity fixes a point
-  (`Diffeomorph.orbit_eq_univ_of_discreteTopology`,
-  `Diffeomorph.stabilizer_eq_bot_of_natCard_eq_two`).
-* `M = S² ⊔ ℝP²`, two closed surfaces modelled on `ℝ²`, with `x₀` on the sphere. The sphere is
-  simply connected and the projective plane is not, so the two components are not homeomorphic,
-  and the orbit of `x₀` is the sphere component alone
-  (`TauCeti.orbit_diffeomorph_inl_eq_range_inl`). Evaluation at `x₀` is a locally trivial bundle
-  over every point of the sphere and has empty fibres over the projective plane, so it has no
+* $`M = S^1`, the unit circle in $`\mathbb{C}`. Evaluation at $`1` is the trivial bundle with fibre
+  the stabilizer $`\operatorname{Diff}(S^1, 1)`:
+  $`\operatorname{Diff}(S^1) \simeq_{t} S^1 \times \operatorname{Diff}(S^1, 1)`. Its section sends
+  $`z` to the rotation $`x \mapsto z \cdot x` by the angle of $`z`, the left translation of the Lie
+  group $`S^1` ({name}`TauCeti.Lie.diffeomorphHomeomorphProdStabilizer`).
+* $`M` two points, a manifold modelled on the zero-dimensional space. The swap of the two points is
+  a diffeomorphism, so the orbit of each point is all of $`M`, and only the identity fixes a point
+  ({name}`Diffeomorph.orbit_eq_univ_of_discreteTopology`,
+  {name}`Diffeomorph.stabilizer_eq_bot_of_natCard_eq_two`).
+* $`M = S^2 \sqcup \mathbb{R}P^2`, two closed surfaces modelled on $`\mathbb{R}^2`, with $`x_0` on
+  the sphere. The sphere is simply connected and the projective plane is not, so the two components
+  are not homeomorphic, and the orbit of $`x_0` is the sphere component alone
+  ({name}`TauCeti.orbit_diffeomorph_inl_eq_range_inl`). Evaluation at $`x_0` is a locally trivial
+  bundle over every point of the sphere and has empty fibres over the projective plane, so it has no
   trivialization over any point of the projective plane
-  (`TauCeti.exists_trivialization_diffeomorph_apply_iff`): evaluation on a disconnected manifold is
-  a bundle over the orbit, not over all of `M`.
+  ({name}`TauCeti.exists_trivialization_diffeomorph_apply_iff`): evaluation on a disconnected
+  manifold is a bundle over the orbit, not over all of $`M`.
 -/
 
 open MulAction Set
@@ -83,9 +87,9 @@ local notation "ℝP²" => RealProjectiveSpace 2
 /-- The diffeomorphism group of `S² ⊔ ℝP²`. -/
 local notation "Diff" => (S² ⊕ ℝP²) ≃ₘ^∞⟮𝓡 2, 𝓡 2⟯ (S² ⊕ ℝP²)
 
-/-- On `S² ⊔ ℝP²` the orbit of a point of the sphere is the sphere component: the sphere is simply
-connected and the projective plane is not, so no homeomorphism, let alone diffeomorphism, carries
-one component onto the other. -/
+/-- On $`S^2 \sqcup \mathbb{R}P^2` the orbit of a point of the sphere is the sphere component: the
+sphere is simply connected and the projective plane is not, so no homeomorphism, let alone
+diffeomorphism, carries one component onto the other. -/
 public theorem orbit_inl_sphere_sum_realProjectiveSpace (x : S²) :
     orbit Diff (Sum.inl x : S² ⊕ ℝP²) = range Sum.inl := by
   have : SimplyConnectedSpace S² := simplyConnectedSpace_sphere_euclideanSpace le_rfl

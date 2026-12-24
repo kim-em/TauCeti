@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Analysis.SpectralSteepestDescent.Descent
 
+set_option doc.verso true
+
 /-!
 # Checks for spectral steepest descent
 
-For a linear map `G : E →ₗ[ℝ] F`, the linear function `Z ↦ ⟪G, Z⟫ = LinearMap.traceInner G Z`
-on `E →L[ℝ] F` has
-gradient `G` for the trace pairing at every point. Its derivative is constant, so the Lipschitz
-hypothesis of the descent bounds holds with `L = 0`.
+For a linear map $`G` from $`E` to $`F` (over $`\mathbb{R}`), the linear function
+$`Z \mapsto \langle G, Z\rangle`, given by {name}`LinearMap.traceInner` applied to $`G` and $`Z` on
+continuous $`\mathbb{R}`-linear maps from $`E` to $`F` has gradient $`G` for the trace pairing at
+every point. Its derivative is constant, so the Lipschitz hypothesis of the descent bounds holds
+with $`L = 0`.
 
-* The norm of its derivative is `‖G‖₁`, as `TauCeti.norm_fderiv_eq_nuclear` predicts.
-* Along the polar factor it decreases by exactly `η ‖G‖₁`, so the bound of
-  `TauCeti.spectral_descent_polarFactor` with `L = 0` is an equality.
+* The norm of its derivative is $`\|G\|_1`, as {name}`TauCeti.norm_fderiv_eq_nuclear` predicts.
+* Along the polar factor it decreases by exactly $`\eta \|G\|_1`, so the bound of
+  {name}`TauCeti.spectral_descent_polarFactor` with $`L = 0` is an equality.
 -/
 
 public section

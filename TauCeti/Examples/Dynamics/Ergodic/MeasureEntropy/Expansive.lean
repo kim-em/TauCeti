@@ -8,11 +8,13 @@ module
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Expansive
 public import TauCeti.Dynamics.SymbolicDynamics.Expansive
 
+set_option doc.verso true
+
 /-!
 # Small generators for expansive maps: the one-sided binary shift
 
-The first-coordinate partition has atom diameter at most `1/2` for the metric
-`PiNat.metricSpace`. As the shift is positively expansive at scale `3/4`, the forward
+The first-coordinate partition has atom diameter at most $`1/2` for the metric
+{name}`PiNat.metricSpace`. As the shift is positively expansive at scale $`3/4`, the forward
 first-coordinate labels generate the full product σ-algebra. Its entropy rate therefore computes
 the Kolmogorov–Sinai entropy of every invariant probability of the shift.
 -/

@@ -9,17 +9,19 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.Gluing.Double
 import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 
+set_option doc.verso true
+
 /-!
 # The regular fibre at the doubled origin
 
 Glue two real lines along the complement of zero. The fold map back to the real line is
 the identity in each chart, so zero is a regular value even though the source is non-Hausdorff.
 The regular-fibre theorem gives the two origins an embedded zero-dimensional manifold structure.
-The two chart inclusions identify this fibre diffeomorphically with the discrete space `Bool`.
+The two chart inclusions identify this fibre diffeomorphically with the discrete space {name}`Bool`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 1 (the line with two origins)
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 1 (the line with two origins)
   and Corollary 5.14 (regular level sets).
 -/
 

@@ -9,13 +9,16 @@ public import TauCeti.Geometry.Lie.Subgroup.Unitary.NearestPoint.Polar
 import TauCeti.Analysis.Matrix.Polar.FinTwo
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # The nearest unitary matrix to a shear
 
-For `G = U(2)` and the shear `M_t = !![1, t; 0, 1]`, the nearest unitary matrix to `M_t` is
-`π_G(M_t) = (4 + t²)^{-1/2} !![2, t; -t, 2]`, at squared distance `4 + t² - 2√(4 + t²)`, which is
-less than `t² = ‖M_t - 1‖²` for `t ≠ 0`. So the Gram–Schmidt retraction, which sends `M_t` to `1`,
-is not the nearest-point map.
+For $`G = U(2)` and the shear $`M_t = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}`, the nearest
+unitary matrix to $`M_t` is
+$`\pi_G(M_t) = (4 + t^2)^{-1/2} \begin{pmatrix} 2 & t \\ -t & 2 \end{pmatrix}`, at squared distance
+$`4 + t^2 - 2\sqrt{4 + t^2}`, which is less than $`t^2 = \|M_t - 1\|^2` for $`t \ne 0`. So the
+Gram–Schmidt retraction, which sends $`M_t` to $`1`, is not the nearest-point map.
 -/
 
 public section
@@ -24,25 +27,26 @@ open scoped Matrix Matrix.Norms.Frobenius MatrixOrder ComplexOrder
 
 namespace TauCeti.Examples.MatrixNearestPointPolar
 
-/-- The shear `M_t = !![1, t; 0, 1]`. -/
+/-- The shear $`M_t = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}`. -/
 def shear (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := !![1, (t : ℂ); 0, 1]
 
-/-- The matrix `(4 + t²)^{-1/2} !![2, t; -t, 2]`, which is unitary. -/
+/-- The matrix $`(4 + t^2)^{-1/2} \begin{pmatrix} 2 & t \\ -t & 2 \end{pmatrix}`, which is unitary.
+-/
 noncomputable def shearPolar (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (√(4 + t ^ 2))⁻¹ • !![(2 : ℂ), t; -t, 2]
 
 private theorem sq_sqrt_four_add_sq (t : ℝ) : √(4 + t ^ 2) ^ 2 = 4 + t ^ 2 :=
   Real.sq_sqrt (by positivity)
 
-/-- The shear `M_t` as an element of `SL(2, ℂ)`. -/
+/-- The shear $`M_t` as an element of $`\operatorname{SL}(2, \mathbb{C})`. -/
 private def shearSL (t : ℝ) : Matrix.SpecialLinearGroup (Fin 2) ℂ :=
   ⟨shear t, by simp [shear, Matrix.det_fin_two]⟩
 
 private theorem coe_shearSL (t : ℝ) : (shearSL t : Matrix (Fin 2) (Fin 2) ℂ) = shear t :=
   rfl
 
-/-- **The nearest unitary matrix to a shear.** For `G = U(2)`,
-`π_G(M_t) = (4 + t²)^{-1/2} !![2, t; -t, 2]`. -/
+/-- *The nearest unitary matrix to a shear.* For $`G = U(2)`,
+$`\pi_G(M_t) = (4 + t^2)^{-1/2} \begin{pmatrix} 2 & t \\ -t & 2 \end{pmatrix}`. -/
 theorem matrixNearestPoint_shear (G : ClosedSubgroup (Matrix.unitaryGroup (Fin 2) ℂ))
     (hG : ∀ g, g ∈ G) (t : ℝ) : G.matrixNearestPoint (shear t) = shearPolar t := by
   -- `π_G(M_t)` is the polar factor of `M_t ∈ SL(2)`, namely
@@ -61,7 +65,7 @@ theorem matrixNearestPoint_shear (G : ClosedSubgroup (Matrix.unitaryGroup (Fin 2
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num
 
-/-- The squared distance from `M_t` to `U(2)` is `4 + t² - 2√(4 + t²)`. -/
+/-- The squared distance from $`M_t` to $`U(2)` is $`4 + t^2 - 2\sqrt{4 + t^2}`. -/
 theorem norm_shear_sub_shearPolar_sq (t : ℝ) :
     ‖shear t - shearPolar t‖ ^ 2 = 4 + t ^ 2 - 2 * √(4 + t ^ 2) := by
   have hs2 := sq_sqrt_four_add_sq t
@@ -70,13 +74,13 @@ theorem norm_shear_sub_shearPolar_sq (t : ℝ) :
   field_simp
   nlinarith [hs2]
 
-/-- The squared distance from `M_t` to `1` is `t²`. -/
+/-- The squared distance from $`M_t` to $`1` is $`t^2`. -/
 theorem norm_shear_sub_one_sq (t : ℝ) : ‖shear t - 1‖ ^ 2 = t ^ 2 := by
   rw [Matrix.frobenius_norm_sq_eq_sum_normSq]
   simp [shear, Fin.sum_univ_two, Complex.normSq_apply, Matrix.one_apply]
   ring
 
-/-- For `t ≠ 0`, `M_t` is strictly closer to `π_G(M_t)` than to `1`. -/
+/-- For $`t \ne 0`, $`M_t` is strictly closer to $`\pi_G(M_t)` than to $`1`. -/
 theorem norm_shear_sub_shearPolar_sq_lt (t : ℝ) (ht : t ≠ 0) :
     ‖shear t - shearPolar t‖ ^ 2 < ‖shear t - 1‖ ^ 2 := by
   rw [norm_shear_sub_shearPolar_sq, norm_shear_sub_one_sq]

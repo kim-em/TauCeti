@@ -14,17 +14,23 @@ public import TauCeti.RingTheory.LocalRing.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.Kernels
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Tests: a finitely presented functor of infinite projective dimension
 
-Let `R` be a commutative Noetherian local ring and `ε ∈ R` nonzero with `ε² = 0` whose annihilator
-is `εR`, such as `ε` in `B = k[ε]/(ε²)`. The category `proj R` of finitely generated projective
-modules has weak kernels, so the finitely presented functors on it form an abelian category
-`mod (proj R)`. In it, the cokernel of `(-, ε) : (-, R) ⟶ (-, R)` has infinite projective
-dimension: `(-, R) ⟶ (-, R) ⟶ (-, R)` is exact, since a map `Q ⟶ R` from a projective module
-killed by `ε` lands in `εR` and lifts along `ε`, and `End (-, R) = Rᵐᵒᵖ` is local
-(`CategoryTheory.not_hasProjectiveDimensionLT_cokernel_of_exact`). Hence `proj R` has no kernels,
-and the bound `pd ≤ 2` of `TauCeti.hasKernels_iff_forall_hasProjectiveDimensionLE_two` fails.
+Let $`R` be a commutative Noetherian local ring and $`\varepsilon \in R` nonzero with
+$`\varepsilon^2 = 0` whose annihilator is $`\varepsilon R`, such as $`\varepsilon` in
+$`B = k[\varepsilon]/(\varepsilon^2)`. The category $`\operatorname{proj}(R)` of finitely generated
+projective modules has weak kernels, so the finitely presented functors on it form an abelian
+category $`\operatorname{mod}(\operatorname{proj}(R))`. In it, the cokernel of
+$`(-, \varepsilon) : (-, R) \longrightarrow (-, R)` has infinite projective dimension:
+$`(-, R) \longrightarrow (-, R) \longrightarrow (-, R)` is exact, since a map $`Q \longrightarrow R`
+from a projective module killed by $`\varepsilon` lands in $`\varepsilon R` and lifts along
+$`\varepsilon`, and $`\operatorname{End} (-, R) = R^{mop}` is local
+({name}`CategoryTheory.not_hasProjectiveDimensionLT_cokernel_of_exact`). Hence
+$`\operatorname{proj}(R)` has no kernels, and the bound $`pd \le 2` of
+{name}`TauCeti.hasKernels_iff_forall_hasProjectiveDimensionLE_two` fails.
 -/
 
 public section
@@ -37,8 +43,9 @@ universe u
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- **The cokernel of `(-, ε)` has infinite projective dimension** in `mod (proj R)`, for `ε` with
-`ε² = 0` whose annihilator is `εR` (so `ε ≠ 0`). -/
+/-- *The cokernel of $`(-, \varepsilon)` has infinite projective dimension* in
+$`\operatorname{mod}(\operatorname{proj}(R))`, for {lean}`ε` with $`\varepsilon^2 = 0` whose
+annihilator is $`\varepsilon R` (so $`\varepsilon \ne 0`). -/
 theorem not_hasProjectiveDimensionLT_cokernel_modYoneda_lsmul {ε : R} (hε : ε * ε = 0)
     (hann : ∀ b, ε * b = 0 → ∃ c, ε * c = b) (n : ℕ) :
     ¬ HasProjectiveDimensionLT (cokernel (modYoneda.map (ObjectProperty.homMk
@@ -82,8 +89,8 @@ theorem not_hasProjectiveDimensionLT_cokernel_modYoneda_lsmul {ε : R} (hε : ε
   ext q
   simpa [f] using congr(($(hh) q : R))
 
-/-- **For `B = k[ε]/(ε²)`, the cokernel of `(-, ε) : (-, B) ⟶ (-, B)` has infinite projective
-dimension** in `mod (proj B)`. -/
+/-- *For `B = k[ε]/(ε²)`, the cokernel of `(-, ε) : (-, B) ⟶ (-, B)` has infinite projective
+dimension* in `mod (proj B)`. -/
 example (k : Type u) [Field k] (n : ℕ) :=
   not_hasProjectiveDimensionLT_cokernel_modYoneda_lsmul (R := DualNumber k)
     DualNumber.eps_mul_eps

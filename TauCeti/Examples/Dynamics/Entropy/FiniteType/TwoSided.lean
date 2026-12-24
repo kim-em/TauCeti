@@ -8,13 +8,15 @@ module
 public import TauCeti.Examples.Dynamics.Entropy.FiniteType
 public import TauCeti.Dynamics.Entropy.FiniteType.TwoSided
 
+set_option doc.verso true
+
 /-!
 # Worked examples: two-sided subshifts of finite type
 
-The two-sided golden-mean shift (no two consecutive `1`s) has the entropy `log ((1 + √5) / 2)` of
-the one-sided one (`TauCeti.coverEntropy_shift_sftTwoSided`). The formula also applies to the
-dead-start relation, in which the symbol `1` has no predecessor: its two-sided subshift is the
-single configuration `…, 0, 0, …`.
+The two-sided golden-mean shift (no two consecutive $`1`s) has the entropy
+$`\log ((1 + \sqrt{5}) / 2)` of the one-sided one ({name}`TauCeti.coverEntropy_shift_sftTwoSided`).
+The formula also applies to the dead-start relation, in which the symbol $`1` has no predecessor:
+its two-sided subshift is the single configuration $`\ldots, 0, 0, \ldots`.
 -/
 
 public section
@@ -30,26 +32,26 @@ example [UniformSpace (Fin 2)] [DiscreteUniformity (Fin 2)] :
   rw [coverEntropy_shift_sftTwoSided, spectralRadius_goldenMean,
     ENNReal.log_ofReal_of_pos goldenRatio_pos]
 
-/-- The dead-start relation: every symbol may be followed by `0` only. -/
+/-- The dead-start relation: every symbol may be followed by $`0` only. -/
 def deadStart (_i j : Fin 2) : Bool :=
   j == 0
 
-/-- The symbol `1` has no predecessor for the dead-start relation. -/
+/-- The symbol $`1` has no predecessor for the dead-start relation. -/
 theorem not_exists_deadStart_one : ¬ ∃ i, deadStart i 1 := by
   simp [deadStart]
 
-/-- The two-sided dead-start subshift is the single configuration `…, 0, 0, …`. -/
+/-- The two-sided dead-start subshift is the single configuration $`\ldots, 0, 0, \ldots`. -/
 theorem sftTwoSided_deadStart : sftTwoSided deadStart = {fun _ ↦ 0} := by
   ext x
   simp only [mem_sftTwoSided, deadStart, beq_iff_eq, mem_singleton_iff, funext_iff]
   exact ⟨fun h k ↦ by simpa using h (k - 1), fun h k ↦ h (k + 1)⟩
 
-/-- The transition matrix of the dead-start relation is `!![1, 0; 1, 0]`. -/
+/-- The transition matrix of the dead-start relation is {lean}`!![1, 0; 1, 0]`. -/
 theorem sftTransitionMatrix_deadStart : sftTransitionMatrix ℝ deadStart = !![1, 0; 1, 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [deadStart]
 
-/-- **Check.** The two-sided entropy formula applies to the dead-start relation, although `1` has
+/-- *Check.* The two-sided entropy formula applies to the dead-start relation, although `1` has
 no predecessor: the entropy of the single configuration `…, 0, 0, …` is `log` of the spectral
 radius of `!![1, 0; 1, 0]`. -/
 example [UniformSpace (Fin 2)] [DiscreteUniformity (Fin 2)] :

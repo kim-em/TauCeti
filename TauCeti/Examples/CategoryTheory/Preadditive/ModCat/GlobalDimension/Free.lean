@@ -8,17 +8,21 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Bass.Free
 public import TauCeti.CategoryTheory.Preadditive.ModCat.GlobalDimension.Free
 
-/-!
-# Tests: homological dimensions of linear `A_∞` and of the arrow `0 ⟶ 1`
+set_option doc.verso true
 
-Linear `A_∞` is the `k`-linearization `Free k ℕ` of the order `0 ⟶ 1 ⟶ 2 ⟶ ⋯`.
+/-!
+# Tests: homological dimensions of linear $`A_{\infty}` and of the arrow $`0 \longrightarrow 1`
+
+Linear $`A_{\infty}` is the $`k`-linearization {forward_lean}`CategoryTheory.Free k ℕ` of the
+order $`0 \longrightarrow 1 \longrightarrow 2 \longrightarrow \cdots`.
 
 * It is hereditary on both sides: its modules and the modules over its opposite both have global
-  dimension `1`, and so does its weak global dimension.
-* The Bass module `B` of the arrows `i ⟶ i + 1` is flat but not projective, and has projective
-  dimension `1`.
+  dimension $`1`, and so does its weak global dimension.
+* The Bass module $`B` of the arrows $`i \longrightarrow i + 1` is flat but not projective, and has
+  projective dimension $`1`.
 
-The `k`-linearization `Free k (Fin 2)` of the arrow `0 ⟶ 1` has global dimension `1` as well.
+The $`k`-linearization {forward_lean}`CategoryTheory.Free k (Fin 2)` of the arrow
+$`0 \longrightarrow 1` has global dimension $`1` as well.
 -/
 
 public section

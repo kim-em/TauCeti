@@ -10,23 +10,26 @@ public import TauCeti.Geometry.Manifold.Sobolev.FirstOrder
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Sobolev.Local.LogNorm
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: the logarithm of the distance to a point of `S²`
+# Checks: the logarithm of the distance to a point of $`S^2`
 
-This file checks the class `TauCeti.MemW1pLocM` of first-order local Sobolev functions on a
-manifold against the logarithm of the distance to a point `x₀` of the unit sphere of a
+This file checks the class {name}`TauCeti.MemW1pLocM` of first-order local Sobolev functions on a
+manifold against the logarithm of the distance to a point $`x_0` of the unit sphere of a
 three-dimensional real inner product space, with its stereographic charts:
-`x ↦ log ‖x - x₀‖` is in `W^{1,p}_loc(S²; ℝ)` exactly when `p < 2`
-(`TauCeti.Examples.memW1pLocM_log_norm_sub_iff`).
+$`x \mapsto \log \|x - x_0\|` is in $`W^{1,p}_{\mathrm{loc}}(S^2; \mathbb{R})` exactly when $`p < 2`
+({forward}`TauCeti.Examples.memW1pLocM_log_norm_sub_iff`).
 
-The sphere is covered by the stereographic projections from `x₀` and from `-x₀`. With
-`r = ‖y‖` the norm of a point `y` of the model plane, the point of the sphere at `y` satisfies
-`‖x - x₀‖² = 16 / (r² + 4)` in the projection from `x₀`, so that the function is smooth there,
-and `‖x - x₀‖² = 4 r² / (r² + 4)` in the projection from `-x₀`, so that the function is
-`log ‖y‖` plus a smooth function (`TauCeti.norm_coe_stereographic'_symm_sub_sq` and
-`TauCeti.norm_coe_stereographic'_symm_add_sq`). The exponent is then that of `log ‖y‖` in the
-plane (`TauCeti.memW1pLoc_log_norm_iff_of_finrank_eq_two`).
+The sphere is covered by the stereographic projections from $`x_0` and from $`-x_0`. With
+$`r = \|y\|` the norm of a point $`y` of the model plane, the point of the sphere at $`y` satisfies
+$`\|x - x_0\|^2 = 16 / (r^2 + 4)` in the projection from $`x_0`, so that the function is smooth
+there, and $`\|x - x_0\|^2 = 4 r^2 / (r^2 + 4)` in the projection from $`-x_0`, so that the function
+is $`\log \|y\|` plus a smooth function ({name}`TauCeti.norm_coe_stereographic'_symm_sub_sq` and
+{name}`TauCeti.norm_coe_stereographic'_symm_add_sq`). The exponent is then that of $`\log \|y\|` in
+the plane ({name}`TauCeti.memW1pLoc_log_norm_iff_of_finrank_eq_two`).
 -/
 
 public section
@@ -38,13 +41,13 @@ namespace TauCeti.Examples
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
-/-- The function `y ↦ ‖y‖² + 4` is smooth. -/
+/-- The function $`y \mapsto \|y\|^2 + 4` is smooth. -/
 private theorem contDiff_norm_sq_add_four :
     ContDiff ℝ 1 fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖ ^ 2 + 4 :=
   (contDiff_norm_sq ℝ).add contDiff_const
 
-/-- In the stereographic chart from `v`, the logarithm of the distance to `v` is the smooth
-function `log (16 / (‖y‖² + 4)) / 2`. -/
+/-- In the stereographic chart from {lean}`v`, the logarithm of the distance to {lean}`v` is the
+smooth function $`\log(16 / (\|y\|^2 + 4)) / 2`. -/
 private theorem log_norm_coe_stereographic'_symm_sub [Fact (finrank ℝ E = n + 1)]
     (v : sphere (0 : E) 1) :
     (fun y : EuclideanSpace ℝ (Fin n) ↦ Real.log ‖((stereographic' n v).symm y : E) - v‖) =
@@ -53,8 +56,8 @@ private theorem log_norm_coe_stereographic'_symm_sub [Fact (finrank ℝ E = n + 
   rw [← Real.sqrt_sq (norm_nonneg (((stereographic' n v).symm y : E) - v)),
     Real.log_sqrt (sq_nonneg _), norm_coe_stereographic'_symm_sub_sq]
 
-/-- In the stereographic chart from `v`, the logarithm of the distance to the antipode `-v` is
-`log ‖y‖` plus the smooth function `(log 4 - log (‖y‖² + 4)) / 2`. -/
+/-- In the stereographic chart from {lean}`v`, the logarithm of the distance to the antipode $`-v`
+is $`\log \|y\|` plus the smooth function $`(\log 4 - \log(\|y\|^2 + 4)) / 2`. -/
 private theorem log_norm_coe_stereographic'_symm_add [Fact (finrank ℝ E = n + 1)]
     (v : sphere (0 : E) 1) :
     (fun y : EuclideanSpace ℝ (Fin n) ↦ Real.log ‖((stereographic' n v).symm y : E) + v‖) =
@@ -71,9 +74,9 @@ private theorem log_norm_coe_stereographic'_symm_add [Fact (finrank ℝ E = n + 
 
 variable [Fact (finrank ℝ E = 2 + 1)]
 
-/-- **`log ‖x - x₀‖` on `S²`.** On the unit sphere of a three-dimensional real inner product
-space, with its stereographic charts, the logarithm of the distance to a point `x₀` is in
-`W^{1,p}_loc(S²; ℝ)` exactly when `p < 2`. -/
+/-- *$`\log \|x - x_0\|` on $`S^2`.* On the unit sphere of a three-dimensional real inner product
+space, with its stereographic charts, the logarithm of the distance to a point {lean}`x₀` is in
+$`W^{1,p}_{\mathrm{loc}}(S^2; \mathbb{R})` exactly when $`p < 2`. -/
 theorem memW1pLocM_log_norm_sub_iff {p : ℝ≥0∞} (x₀ : sphere (0 : E) 1) :
     MemW1pLocM (𝓡 2) p (fun x : sphere (0 : E) 1 ↦ Real.log ‖(x : E) - x₀‖) ↔ p < 2 := by
   -- Test the two stereographic charts from `x₀` and from `-x₀`, which cover the sphere.

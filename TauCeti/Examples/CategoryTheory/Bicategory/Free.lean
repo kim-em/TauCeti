@@ -7,19 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Free
 public import Mathlib.Combinatorics.Quiver.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphic but unequal composites in a free bicategory
 
-The free bicategory on one object and one generating loop has distinct left-associated
-and right-associated triple composites of that loop. Its associator still gives an
-isomorphism between them. Consequently its given 1-cell composition cannot be the
-composition of an ordinary category. Its non-strictness is a specialization of
-`CategoryTheory.FreeBicategory.not_strict point`.
+The free bicategory on one object and one generating loop has distinct left-associated and
+right-associated triple composites of that loop. Its associator still gives an isomorphism between
+them. Consequently its given 1-cell composition cannot be the composition of an ordinary category.
+Its non-strictness is a specialization of
+{forward_lean (ns := TauCeti.Examples.FreeLoopBicategory)}`CategoryTheory.FreeBicategory.not_strict point`.
 
 This distinguishes the strictness assumption needed to extract an ordinary double category
 from represented generators from the coherence isomorphisms present in every bicategory.
-The example uses Yuma Mizuno's `CategoryTheory.FreeBicategory`: only 2-cells are quotiented
+The example uses Yuma Mizuno's {name}`CategoryTheory.FreeBicategory`: only 2-cells are quotiented
 by the bicategory relations, while 1-cells remain inductive formal expressions.
 -/
 

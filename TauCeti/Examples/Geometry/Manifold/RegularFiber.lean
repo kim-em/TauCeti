@@ -9,43 +9,47 @@ public import TauCeti.Geometry.Manifold.FiberProduct.Manifold
 public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import TauCeti.Geometry.Manifold.Immersion.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: regular fibres and transverse fibre products
 
-These examples test the regular-fibre theorem `TauCeti.exists_regularFiber_smoothEmbedding` and
-the transverse fibre-product theorem
-`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding` on explicit maps.
+These examples test the regular-fibre theorem {name}`TauCeti.exists_regularFiber_smoothEmbedding`
+and the transverse fibre-product theorem
+{name}`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding` on explicit maps.
 
-* For the coordinate projection `Prod.fst : E × F → E`, every value is regular, and the tangent
-  image of the regular fibre is the coordinate kernel `{0} × F`
-  (`TauCeti.RegularFiberExamples.range_mfderiv_coe_regularFiber_fst`). Its model has dimension
-  `dim F`, so a construction of dimension `dim (E × F)` would fail the tangent-kernel statement.
-* For `(x, y) ↦ x² - y²` the origin is not a regular point
-  (`TauCeti.RegularFiberExamples.not_isRegularPoint_sq_sub_sq_zero`), and the level over `0`,
-  the two crossing lines `y = x` and `y = -x`, admits no atlas, on any real normed space, for which
-  its inclusion into `ℝ × ℝ` is an immersion
-  (`TauCeti.RegularFiberExamples.not_isImmersion_coe_sq_sub_sq_eq_zero`). So the regularity
+* For the coordinate projection {name}`Prod.fst` $`: E \times F \to E`, every value is regular, and
+  the tangent image of the regular fibre is the coordinate kernel $`\{0\} \times F`
+  ({forward}`TauCeti.RegularFiberExamples.range_mfderiv_coe_regularFiber_fst`). Its model has
+  dimension $`\dim F`, so a construction of dimension $`\dim (E \times F)` would fail the
+  tangent-kernel statement.
+* For $`(x, y) \mapsto x^2 - y^2` the origin is not a regular point
+  ({forward}`TauCeti.RegularFiberExamples.not_isRegularPoint_sq_sub_sq_zero`), and the level over
+  $`0`, the two crossing lines $`y = x` and $`y = -x`, admits no atlas, on any real normed space,
+  for which its inclusion into $`\mathbb{R} \times \mathbb{R}` is an immersion
+  ({forward}`TauCeti.RegularFiberExamples.not_isImmersion_coe_sq_sub_sq_eq_zero`). So the regularity
   hypothesis of the regular-fibre theorem cannot be dropped.
-* For `f = g = (x ↦ x²) : ℝ → ℝ` the pair `(0, 0)` violates transversality
-  (`TauCeti.RegularFiberExamples.not_transverse_sq_sq_zero`), and the fibre product
-  `{x² = y²}`, again the two crossing lines, admits no such atlas
-  (`TauCeti.RegularFiberExamples.not_isImmersion_coe_sq_eq_sq`). So the transversality hypothesis
-  of the fibre-product theorem cannot be dropped.
+* For $`f = g = (x \mapsto x^2) : \mathbb{R} \to \mathbb{R}` the pair $`(0, 0)` violates
+  transversality ({forward}`TauCeti.RegularFiberExamples.not_transverse_sq_sq_zero`), and the fibre
+  product $`\{x^2 = y^2\}`, again the two crossing lines, admits no such atlas
+  ({forward}`TauCeti.RegularFiberExamples.not_isImmersion_coe_sq_eq_sq`). So the transversality
+  hypothesis of the fibre-product theorem cannot be dropped.
 
 The obstruction to an immersed structure on the crossing lines is
-`TauCeti.RegularFiberExamples.not_isImmersion_coe_of_crossing`. Both lines through the origin are
-smooth curves in any such structure, by the smooth lifting property of immersions
-(`ContMDiffAt.iff_comp_isImmersionAt`), so their velocities lie in the image of the differential of
-the inclusion at the origin
-(`Manifold.IsImmersionAt.range_le_range_mfderiv_of_hasMFDerivAt_comp`). That differential is
+{forward}`TauCeti.RegularFiberExamples.not_isImmersion_coe_of_crossing`. Both lines through the
+origin are smooth curves in any such structure, by the smooth lifting property of immersions
+({name}`ContMDiffAt.iff_comp_isImmersionAt`), so their velocities lie in the image of the
+differential of the inclusion at the origin
+({name}`Manifold.IsImmersionAt.range_le_range_mfderiv_of_hasMFDerivAt_comp`). That differential is
 therefore surjective as well as injective, and the model has dimension two. Invariance of domain
-(`Continuous.isOpenEmbedding_of_injective`) then makes the crossing lines open in the plane,
+({name}`Continuous.isOpenEmbedding_of_injective`) then makes the crossing lines open in the plane,
 which they are not.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Corollary 5.14
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Corollary 5.14
   (regular level sets) and Theorem 6.30 (transverse preimages).
 -/
 
@@ -61,8 +65,9 @@ section Projection
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The tangent image of the regular fibre of the coordinate projection `E × F → E` over `c`,
-with its regular-fibre atlas, is the coordinate kernel `{0} × F` at every point. -/
+/-- The tangent image of the regular fibre of the coordinate projection $`E \times F \to E` over
+{lean}`c`, with its regular-fibre atlas, is the coordinate kernel $`\{0\} \times F` at every point.
+-/
 theorem range_mfderiv_coe_regularFiber_fst (c : E) :
     letI := regularFiberChartedSpace le_rfl
       (contDiff_fst (𝕜 := ℝ) (E := E) (F := F) (n := 1)).contMDiff
@@ -80,8 +85,8 @@ theorem range_mfderiv_coe_regularFiber_fst (c : E) :
   -- `LinearMap.mem_ker` fails on the type mismatch, and the equality closes by unfolding.
   rfl
 
-/-- The model of the regular fibre of the coordinate projection `E × F → E` has the dimension of
-`F`. -/
+/-- The model of the regular fibre of the coordinate projection $`E \times F \to E` has the
+dimension of {lean}`F`. -/
 theorem finrank_sub_finrank_fst : finrank ℝ (E × F) - finrank ℝ E = finrank ℝ F := by
   rw [Module.finrank_prod]
   omega
@@ -92,10 +97,11 @@ section Crossing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ∞ω}
 
-/-- **Crossing lines are not an immersed submanifold.** Let a subset of `ℝ × ℝ` contain the
-diagonal `y = x` and the antidiagonal `y = -x` but no point `(t, 0)` with `t ≠ 0`. For no atlas
-on it, modelled on a real normed space, is its inclusion a `C^n` immersion, `n ≠ 0`, into
-`ℝ × ℝ` with its product structure. No compatibility of the charts is assumed. -/
+/-- *Crossing lines are not an immersed submanifold.* Let a subset of
+$`\mathbb{R} \times \mathbb{R}` contain the diagonal $`y = x` and the antidiagonal $`y = -x` but no
+point $`(t, 0)` with $`t \ne 0`. For no atlas on it, modelled on a real normed space, is its
+inclusion a $`C^n` immersion, $`n \ne 0`, into $`\mathbb{R} \times \mathbb{R}` with its product
+structure. No compatibility of the charts is assumed. -/
 theorem not_isImmersion_coe_of_crossing {P : ℝ × ℝ → Prop} (hdiag : ∀ t, P (t, t))
     (hanti : ∀ t, P (t, -t)) (haxis : ∀ t ≠ 0, ¬ P (t, 0)) [ChartedSpace E {p // P p}]
     (hn : n ≠ 0) :
@@ -145,7 +151,8 @@ theorem not_isImmersion_coe_of_crossing {P : ℝ × ℝ → Prop} (hdiag : ∀ t
     self_mem_nhdsWithin).exists
   exact haxis t ht0 ht
 
-/-- The origin is not a regular point of `(x, y) ↦ x² - y²`: its differential there vanishes. -/
+/-- The origin is not a regular point of $`(x, y) \mapsto x^2 - y^2`: its differential there
+vanishes. -/
 theorem not_isRegularPoint_sq_sub_sq_zero :
     ¬ IsRegularPoint (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ) (fun p : ℝ × ℝ ↦ p.1 ^ 2 - p.2 ^ 2) 0 := by
   have hd : HasFDerivAt (fun p : ℝ × ℝ ↦ p.1 ^ 2 - p.2 ^ 2) (0 : ℝ × ℝ →L[ℝ] ℝ) 0 := by
@@ -159,8 +166,8 @@ theorem not_isRegularPoint_sq_sub_sq_zero :
   obtain ⟨v, hv⟩ := h 1
   simp at hv
 
-/-- The level `x² - y² = 0`, the two crossing lines, admits no atlas, on any real normed space,
-for which its inclusion into `ℝ × ℝ` is a `C^n` immersion, `n ≠ 0`. -/
+/-- The level $`x^2 - y^2 = 0`, the two crossing lines, admits no atlas, on any real normed space,
+for which its inclusion into $`\mathbb{R} \times \mathbb{R}` is a $`C^n` immersion, $`n \ne 0`. -/
 theorem not_isImmersion_coe_sq_sub_sq_eq_zero
     [ChartedSpace E {p : ℝ × ℝ // p.1 ^ 2 - p.2 ^ 2 = 0}] (hn : n ≠ 0) :
     ¬ Manifold.IsImmersion 𝓘(ℝ, E) (𝓘(ℝ).prod 𝓘(ℝ)) n
@@ -168,8 +175,8 @@ theorem not_isImmersion_coe_sq_sub_sq_eq_zero
   not_isImmersion_coe_of_crossing (fun _ ↦ by ring) (fun _ ↦ by ring)
     (fun _ ht h ↦ ht (by simpa using h)) hn
 
-/-- The pair `(0, 0)` is not transverse for `f = g = (x ↦ x²)`: both differentials vanish at `0`,
-so their images do not span the tangent space of `ℝ`. -/
+/-- The pair $`(0, 0)` is not transverse for $`f = g = (x \mapsto x^2)`: both differentials vanish
+at $`0`, so their images do not span the tangent space of $`\mathbb{R}`. -/
 theorem not_transverse_sq_sq_zero :
     (mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun x : ℝ ↦ x ^ 2) 0).range ⊔
       (((tangentSpaceCast 𝓘(ℝ) ((fun x : ℝ ↦ x ^ 2) 0)
@@ -182,9 +189,9 @@ theorem not_transverse_sq_sq_zero :
     LinearMap.range_zero, sup_bot_eq]
   exact bot_ne_top (α := Submodule ℝ ℝ)
 
-/-- The fibre product `{x² = y²}` of `x ↦ x²` with itself, the two crossing lines, admits no
-atlas, on any real normed space, for which its inclusion into `ℝ × ℝ` is a `C^n` immersion,
-`n ≠ 0`. -/
+/-- The fibre product $`\{x^2 = y^2\}` of $`x \mapsto x^2` with itself, the two crossing lines,
+admits no atlas, on any real normed space, for which its inclusion into
+$`\mathbb{R} \times \mathbb{R}` is a $`C^n` immersion, $`n \ne 0`. -/
 theorem not_isImmersion_coe_sq_eq_sq [ChartedSpace E {p : ℝ × ℝ // p.1 ^ 2 = p.2 ^ 2}]
     (hn : n ≠ 0) :
     ¬ Manifold.IsImmersion 𝓘(ℝ, E) (𝓘(ℝ).prod 𝓘(ℝ)) n

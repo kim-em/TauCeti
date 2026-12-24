@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.PeriodicPts.SaddleNode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The model saddle-node bifurcation on the line
 
-The family `φ_τ (x) = x + x² + 1 - 2τ`, `τ ∈ [0, 1]`, of maps of the line
-(`TauCeti.Examples.SaddleNode.saddleNodeHomotopy`) undergoes a saddle-node bifurcation on the
-whole line, creating the fixed points `1` and `-1`
-(`TauCeti.Examples.SaddleNode.isSaddleNode_saddleNodeHomotopy`). The fixed points of `φ_τ` are the
-solutions of `x² = 2τ - 1`: there are none at `τ = 0`, and at `τ = 1` they are `±1`. They all lie
-in `[0, 1] × [-1, 1]`, which keeps the fixed set of the family compact.
+The family $`\varphi_{\tau} (x) = x + x^2 + 1 - 2\tau`, $`\tau \in [0, 1]`, of maps of the line
+({forward}`TauCeti.Examples.SaddleNode.saddleNodeHomotopy`) undergoes a saddle-node bifurcation on
+the whole line, creating the fixed points $`1` and $`-1`
+({forward}`TauCeti.Examples.SaddleNode.isSaddleNode_saddleNodeHomotopy`). The fixed points of
+$`\varphi_{\tau}` are the solutions of $`x^2 = 2\tau - 1`: there are none at $`\tau = 0`, and at
+$`\tau = 1` they are $`\pm1`. They all lie in $`[0, 1] \times [-1, 1]`, which keeps the fixed set of
+the family compact.
 
-The derivatives of `φ₁` at `1` and `-1` are `3` and `-1`, so `sign (1 - 3) = -1` and
-`sign (1 + 1) = 1` are opposite, as
-`ContinuousMap.Homotopy.IsSaddleNode.sign_det_one_sub_eq_neg` predicts.
+The derivatives of $`\varphi_1` at $`1` and $`-1` are $`3` and $`-1`, so
+$`\operatorname{sign}(1 - 3) = -1` and $`\operatorname{sign}(1 + 1) = 1` are opposite, as
+{name}`ContinuousMap.Homotopy.IsSaddleNode.sign_det_one_sub_eq_neg` predicts.
 
-The maps `x ↦ x + x² + c` with `c ≥ -1` have no points of least period two: two points `x ≠ y`
-exchanged by such a map would have `x + y = -2` and `x² + y² = -2c ≤ 2`, forcing `x = y`. So the
-second iterates of the family undergo a saddle-node bifurcation too
-(`TauCeti.Examples.SaddleNode.isSaddleNode_comp_saddleNodeHomotopy`). Here the fixed point `-1` of
-`φ₁` has derivative `-1`, and it is degenerate as a fixed point of `φ₁²`. The family
-`x ↦ x + x² + 1 - 5τ / 4` (`TauCeti.Examples.SaddleNode.quarterSaddleNodeHomotopy`) stops before
-that: it creates the fixed points `1 / 2` and `-1 / 2`, with derivatives `2` and `0`, both
-nondegenerate fixed points of `φ₁²`, and its second iterates also undergo a saddle-node bifurcation
-(`TauCeti.Examples.SaddleNode.isSaddleNode_quarterSaddleNodeHomotopy`,
-`TauCeti.Examples.SaddleNode.isSaddleNode_comp_quarterSaddleNodeHomotopy`). The signs
-`sign (1 + 2) = sign (1 + 0) = 1` agree, as
-`ContinuousMap.Homotopy.IsSaddleNode.sign_det_one_add_eq` predicts.
+The maps $`x \mapsto x + x^2 + c` with $`c \ge -1` have no points of least period two: two points
+$`x \ne y` exchanged by such a map would have $`x + y = -2` and $`x^2 + y^2 = -2c \le 2`, forcing
+$`x = y`. So the second iterates of the family undergo a saddle-node bifurcation too
+({forward}`TauCeti.Examples.SaddleNode.isSaddleNode_comp_saddleNodeHomotopy`). Here the fixed point
+$`-1` of $`\varphi_1` has derivative $`-1`, and it is degenerate as a fixed point of $`\varphi_1^2`.
+The family $`x \mapsto x + x^2 + 1 - 5\tau / 4`
+({forward}`TauCeti.Examples.SaddleNode.quarterSaddleNodeHomotopy`) stops before that: it creates the
+fixed points $`1 / 2` and $`-1 / 2`, with derivatives $`2` and $`0`, both nondegenerate fixed points
+of $`\varphi_1^2`, and its second iterates also undergo a saddle-node bifurcation
+({forward}`TauCeti.Examples.SaddleNode.isSaddleNode_quarterSaddleNodeHomotopy`,
+{forward}`TauCeti.Examples.SaddleNode.isSaddleNode_comp_quarterSaddleNodeHomotopy`). The signs
+$`\operatorname{sign}(1 + 2) = \operatorname{sign}(1 + 0) = 1` agree, as
+{name}`ContinuousMap.Homotopy.IsSaddleNode.sign_det_one_add_eq` predicts.
 -/
 
 public section
@@ -41,8 +46,8 @@ open TopologicalSpace
 
 namespace TauCeti.Examples.SaddleNode
 
-/-- The family `x ↦ x + x² + 1 - 2τ` of maps of the line, a homotopy from `x ↦ x + x² + 1` to
-`x ↦ x + x² - 1`. -/
+/-- The family $`x \mapsto x + x^2 + 1 - 2\tau` of maps of the line, a homotopy from
+$`x \mapsto x + x^2 + 1` to $`x \mapsto x + x^2 - 1`. -/
 noncomputable def saddleNodeHomotopy :
     (⟨fun x : ℝ ↦ x + x ^ 2 + 1, by fun_prop⟩ : C(ℝ, ℝ)).Homotopy
       ⟨fun x : ℝ ↦ x + x ^ 2 - 1, by fun_prop⟩ where
@@ -57,8 +62,8 @@ noncomputable def saddleNodeHomotopy :
 theorem saddleNodeHomotopy_apply (y : unitInterval × ℝ) :
     saddleNodeHomotopy y = y.2 + y.2 ^ 2 + 1 - 2 * (y.1 : ℝ) := (rfl)
 
-/-- **The model saddle-node bifurcation**: the family `x ↦ x + x² + 1 - 2τ` creates the fixed
-points `1` and `-1` on the whole line. -/
+/-- *The model saddle-node bifurcation*: the family $`x \mapsto x + x^2 + 1 - 2\tau` creates the
+fixed points $`1` and $`-1` on the whole line. -/
 theorem isSaddleNode_saddleNodeHomotopy : saddleNodeHomotopy.IsSaddleNode ⊤ 1 (-1) where
   isCompact := by
     -- The fixed points `(τ, x)` are the solutions of `x² = 2τ - 1`, so `|x| ≤ 1`.
@@ -84,8 +89,8 @@ theorem isSaddleNode_saddleNodeHomotopy : saddleNodeHomotopy.IsSaddleNode ⊤ 1 
       sub_eq_zero, add_eq_zero_iff_eq_neg]
   ne := by norm_num
 
-/-- A map `x ↦ x + x² + c` with `c ≥ -1` has no points of least period two: if it exchanges `x`
-and `y`, then `x = y`. -/
+/-- A map $`x \mapsto x + x^2 + c` with $`c \ge -1` has no points of least period two: if it
+exchanges {lean}`x` and {lean}`y`, then $`x = y`. -/
 private theorem eq_of_add_sq_add_eq {c x y : ℝ} (hc : -1 ≤ c) (hy : x + x ^ 2 + c = y)
     (hx : y + y ^ 2 + c = x) : y = x := by
   -- `(y - x) (2 + x + y) = 0`, and `x + y = -2` forces `(x - y)² = -4 (1 + c) ≤ 0`.
@@ -98,8 +103,8 @@ private theorem eq_of_add_sq_add_eq {c x y : ℝ} (hc : -1 ≤ c) (hy : x + x ^ 
       linear_combination 4 * hy
     nlinarith [sq_nonneg (x - y)]
 
-/-- **The second iterates of the model family undergo a saddle-node bifurcation**: the maps
-`x ↦ x + x² + 1 - 2τ` have no points of least period two. -/
+/-- *The second iterates of the model family undergo a saddle-node bifurcation*: the maps
+$`x \mapsto x + x^2 + 1 - 2\tau` have no points of least period two. -/
 theorem isSaddleNode_comp_saddleNodeHomotopy :
     (saddleNodeHomotopy.comp saddleNodeHomotopy).IsSaddleNode ⊤ 1 (-1) :=
   isSaddleNode_saddleNodeHomotopy.comp_self fun t z _ hz ↦ by
@@ -107,8 +112,8 @@ theorem isSaddleNode_comp_saddleNodeHomotopy :
     simp only [saddleNodeHomotopy_apply] at hz ⊢
     exact eq_of_add_sq_add_eq (c := 1 - 2 * (t : ℝ)) (by linarith) (by ring) (by linarith)
 
-/-- The family `x ↦ x + x² + 1 - 5τ / 4` of maps of the line, a homotopy from `x ↦ x + x² + 1` to
-`x ↦ x + x² - 1 / 4`. -/
+/-- The family $`x \mapsto x + x^2 + 1 - 5\tau / 4` of maps of the line, a homotopy from
+$`x \mapsto x + x^2 + 1` to $`x \mapsto x + x^2 - 1 / 4`. -/
 noncomputable def quarterSaddleNodeHomotopy :
     (⟨fun x : ℝ ↦ x + x ^ 2 + 1, by fun_prop⟩ : C(ℝ, ℝ)).Homotopy
       ⟨fun x : ℝ ↦ x + x ^ 2 - 1 / 4, by fun_prop⟩ where
@@ -123,8 +128,9 @@ noncomputable def quarterSaddleNodeHomotopy :
 theorem quarterSaddleNodeHomotopy_apply (y : unitInterval × ℝ) :
     quarterSaddleNodeHomotopy y = y.2 + y.2 ^ 2 + 1 - 5 / 4 * (y.1 : ℝ) := (rfl)
 
-/-- **A saddle-node bifurcation with nondegenerate second iterates**: the family
-`x ↦ x + x² + 1 - 5τ / 4` creates the fixed points `1 / 2` and `-1 / 2` on the whole line. -/
+/-- *A saddle-node bifurcation with nondegenerate second iterates*: the family
+$`x \mapsto x + x^2 + 1 - 5\tau / 4` creates the fixed points $`1 / 2` and $`-1 / 2` on the whole
+line. -/
 theorem isSaddleNode_quarterSaddleNodeHomotopy :
     quarterSaddleNodeHomotopy.IsSaddleNode ⊤ (1 / 2) (-1 / 2) where
   isCompact := by
@@ -151,8 +157,8 @@ theorem isSaddleNode_quarterSaddleNodeHomotopy :
       mul_eq_zero, sub_eq_zero, sub_eq_zero]
   ne := by norm_num
 
-/-- **The second iterates of the family `x ↦ x + x² + 1 - 5τ / 4` undergo a saddle-node
-bifurcation**, creating the same points `1 / 2` and `-1 / 2`: the maps have no points of least
+/-- *The second iterates of the family $`x \mapsto x + x^2 + 1 - 5\tau / 4` undergo a saddle-node
+bifurcation*, creating the same points $`1 / 2` and $`-1 / 2`: the maps have no points of least
 period two. -/
 theorem isSaddleNode_comp_quarterSaddleNodeHomotopy :
     (quarterSaddleNodeHomotopy.comp quarterSaddleNodeHomotopy).IsSaddleNode ⊤ (1 / 2) (-1 / 2) :=

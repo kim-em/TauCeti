@@ -8,6 +8,8 @@ module
 import TauCeti.GroupTheory.GroupAction.Orbit.Mass
 import Mathlib.FieldTheory.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Stabilizer weights for multiplication modulo three
 

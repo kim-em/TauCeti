@@ -8,12 +8,15 @@ module
 import Mathlib.Combinatorics.SimpleGraph.Hasse
 import TauCeti.Combinatorics.Regularity.Graph.FriezeKannan
 
+set_option doc.verso true
+
 /-!
 # Regression example: the finite Frieze–Kannan theorem on a concrete graph
 
-At `ε = 1 / 2` the part bound `4 ^ ⌈1 / ε²⌉` of `SimpleGraph.frieze_kannan` evaluates to
-`4 ^ 4 = 256`, and the rectangle error `ε * (card V) ^ 2` on a four-vertex host is `8`. The
-example reads both off the public statement for the path `0 - 1 - 2 - 3`.
+At $`\varepsilon = 1 / 2` the part bound $`4^{\lceil 1 / \varepsilon^2 \rceil}` of
+{name}`SimpleGraph.frieze_kannan` evaluates to $`4^4 = 256`, and the rectangle error
+$`\varepsilon \cdot (\operatorname{card} V)^2` on a four-vertex host is $`8`. The example reads both
+off the public statement for the path $`0 - 1 - 2 - 3`.
 -/
 
 open Finset SimpleGraph

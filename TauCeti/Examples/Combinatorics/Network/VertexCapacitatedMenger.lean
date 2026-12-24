@@ -8,6 +8,8 @@ module
 import Mathlib.Tactic.FinCases
 public import TauCeti.Combinatorics.Network.Menger.SetToSet
 
+set_option doc.verso true
+
 /-!
 # Examples of vertex-capacitated Menger's theorem
 
@@ -166,8 +168,9 @@ private theorem overlapPacking (m : ℕ) :
   · exact overlapPath_usage m
   · simp [overlapCapacity]
 
-/-- For every `m`, two direct paths and `m` zero-length paths saturate endpoint capacity two and
-overlap capacity `m`; the source terminal set is a separator of the same total weight. -/
+/-- For every {lean}`m`, two direct paths and {lean}`m` zero-length paths saturate endpoint capacity
+two and overlap capacity {lean}`m`; the source terminal set is a separator of the same total weight.
+-/
 theorem exists_overlap_packing (m : ℕ) :
     let c : Fin 3 → ℕ := fun | 0 => 2 | 1 => m | 2 => 2
     let A : Finset (Fin 3) := {0, 1}

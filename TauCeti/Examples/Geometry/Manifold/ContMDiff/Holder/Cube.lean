@@ -12,20 +12,29 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Holder.Jet.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cube map and the invertibility hypothesis of the Hölder inverse function theorem
 
-The cube map `x ↦ x³` on `ℝ` is a smooth bijection (`Examples.HolderCube.contMDiff_cube`,
-`Examples.HolderCube.bijective_cube`) whose derivative vanishes at the interior point `0`
-(`Examples.HolderCube.mfderiv_cube_zero`). Its inverse, the real cube root `TauCeti.cubeRoot`, is
-`C^{0,1/3}` (`Examples.HolderCube.contMDiffHolder_cubeRoot`) and is not differentiable at `0`
-(`Examples.HolderCube.not_mdifferentiableAt_cubeRoot_zero`), so it is not `C^{k,α}` at `0` for any
-`k ≥ 1` (`Examples.HolderCube.not_contMDiffHolderAt_cubeRoot_zero`). A smooth bijection whose
-differential is not invertible at one point therefore need not have a differentiable inverse: the
-invertibility hypotheses of the inverse function theorems for `C^{k,α}` maps cannot be dropped.
+The cube map $`x \mapsto x^3` on $`\mathbb{R}` is a smooth bijection
+({forward (full := TauCeti.Examples.HolderCube.contMDiff_cube)}`Examples.HolderCube.contMDiff_cube`,
+{forward (full := TauCeti.Examples.HolderCube.bijective_cube)}`Examples.HolderCube.bijective_cube`)
+whose derivative vanishes at the interior point $`0`
+({forward (full := TauCeti.Examples.HolderCube.mfderiv_cube_zero)}`Examples.HolderCube.mfderiv_cube_zero`).
+Its inverse, the real cube root {name}`TauCeti.cubeRoot`, is $`C^{0,1/3}`
+({forward (full := TauCeti.Examples.HolderCube.contMDiffHolder_cubeRoot)}`Examples.HolderCube.contMDiffHolder_cubeRoot`)
+and is not differentiable at $`0`
+({forward (full := TauCeti.Examples.HolderCube.not_mdifferentiableAt_cubeRoot_zero)}`Examples.HolderCube.not_mdifferentiableAt_cubeRoot_zero`),
+so it is not $`C^{k,\alpha}` at $`0` for any $`k \ge 1`
+({forward (full := TauCeti.Examples.HolderCube.not_contMDiffHolderAt_cubeRoot_zero)}`Examples.HolderCube.not_contMDiffHolderAt_cubeRoot_zero`).
+A smooth bijection whose differential is not invertible at one point therefore need not have a
+differentiable inverse: the invertibility hypotheses of the inverse function theorems for
+$`C^{k,\alpha}` maps cannot be dropped.
 
-The Hölder bound for the cube root is `TauCeti.holderWith_cubeRoot`.
+The Hölder bound for the cube root is {name}`TauCeti.holderWith_cubeRoot`.
 -/
 public section
 
@@ -34,7 +43,7 @@ open scoped Manifold NNReal Topology ContDiff
 
 namespace TauCeti.Examples.HolderCube
 
-/-- The cube map is a bijection of `ℝ`. -/
+/-- The cube map is a bijection of $`\mathbb{R}`. -/
 theorem bijective_cube : Function.Bijective fun x : ℝ ↦ x ^ 3 :=
   ⟨(Odd.strictMono_pow (R := ℝ) (by decide)).injective,
     fun y ↦ ⟨cubeRoot y, pow_three_cubeRoot y⟩⟩
@@ -43,19 +52,19 @@ theorem bijective_cube : Function.Bijective fun x : ℝ ↦ x ^ 3 :=
 theorem contMDiff_cube : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ fun x : ℝ ↦ x ^ 3 :=
   contMDiff_iff_contDiff.2 (contDiff_id.pow 3)
 
-/-- The differential of the cube map vanishes at `0`. -/
+/-- The differential of the cube map vanishes at $`0`. -/
 theorem mfderiv_cube_zero : mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun x : ℝ ↦ x ^ 3) 0 = 0 := by
   rw [mfderiv_eq_fderiv]
   ext
   simp [(hasDerivAt_pow 3 (0 : ℝ)).hasFDerivAt.fderiv]
 
-/-- The differential of the cube map at `0` is not invertible. -/
+/-- The differential of the cube map at $`0` is not invertible. -/
 theorem not_isInvertible_mfderiv_cube_zero :
     ¬ (mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun x : ℝ ↦ x ^ 3) 0).IsInvertible := by
   rw [mfderiv_cube_zero, ContinuousLinearMap.isInvertible_zero_iff]
   exact fun h ↦ not_subsingleton ℝ h.1
 
-/-- **The cube root is `C^{0,1/3}`.** -/
+/-- *The cube root is $`C^{0,1/3}`.* -/
 theorem contMDiffHolder_cubeRoot : ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) 0 (1 / 3) cubeRoot := by
   refine contMDiffHolder_iff.2 fun x ↦ contMDiffHolderAt_iff.2 ?_
   refine ⟨continuous_cubeRoot.continuousAt, 1, one_pos, 2, by simp, ?_, ?_⟩
@@ -64,11 +73,11 @@ theorem contMDiffHolder_cubeRoot : ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) 0 (1 / 3)
   · rw [holderOnWith_iteratedFDerivWithin_zero_iff]
     simpa [writtenInExtChartAt_model_space] using holderWith_cubeRoot.holderOnWith _
 
-/-- **The cube root is not differentiable at `0`.** -/
+/-- *The cube root is not differentiable at $`0`.* -/
 theorem not_mdifferentiableAt_cubeRoot_zero : ¬ MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ) cubeRoot 0 :=
   fun h ↦ not_differentiableAt_cubeRoot_zero (mdifferentiableAt_iff_differentiableAt.1 h)
 
-/-- The cube root is not `C^{k,α}` at `0` for any `k ≥ 1` and any `α`. -/
+/-- The cube root is not $`C^{k,\alpha}` at $`0` for any $`k \ge 1` and any {lean}`α`. -/
 theorem not_contMDiffHolderAt_cubeRoot_zero {k : ℕ} (hk : 1 ≤ k) (α : ℝ≥0) :
     ¬ ContMDiffHolderAt 𝓘(ℝ) 𝓘(ℝ) k α cubeRoot 0 :=
   fun h ↦ not_mdifferentiableAt_cubeRoot_zero

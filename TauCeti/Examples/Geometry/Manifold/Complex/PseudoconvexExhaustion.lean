@@ -8,47 +8,54 @@ module
 public import TauCeti.Geometry.Manifold.Complex.Pseudoconvex.Morse
 import TauCeti.Topology.Maps.Proper.Metric
 
+set_option doc.verso true
+
 /-!
 # Examples: relative Morse perturbation of a degenerate strictly plurisubharmonic exhaustion
 
-Strict plurisubharmonicity of a smooth exhaustion `ψ` on a complex manifold requires
-`Hess ψ(v, v) + Hess ψ(I • v, I • v) > 0` for every nonzero tangent vector `v`, not positive
-definiteness or even nondegeneracy of the real Hessian `Hess ψ` itself. A strictly plurisubharmonic
-exhaustion can therefore have degenerate critical points and fail to be a Morse function, while
-already being regular (hence Morse) outside a compact set.
+Strict plurisubharmonicity of a smooth exhaustion $`\psi` on a complex manifold requires
+$`\operatorname{Hess} \psi(v, v) + \operatorname{Hess} \psi(I \cdot v, I \cdot v) > 0` for every
+nonzero tangent vector $`v`, not positive definiteness or even nondegeneracy of the real Hessian
+$`\operatorname{Hess} \psi` itself. A strictly plurisubharmonic exhaustion can therefore have
+degenerate critical points and fail to be a Morse function, while already being regular (hence
+Morse) outside a compact set.
 
-On `ℂ` with coordinates `z = x + i y`, the polynomial exhaustion `ψ(z) = 2 x² + y⁴` illustrates
-this phenomenon concretely:
+On $`\mathbb{C}` with coordinates $`z = x + i y`, the polynomial exhaustion $`\psi(z) = 2 x^2 + y^4`
+illustrates this phenomenon concretely:
 
-* `ψ` is smooth, nonnegative, and proper (`‖z‖² ≤ ψ(z) + 1`).
-* Its real Hessian quadratic form at `z` is `v ↦ 4 v.re² + 12 z.im² v.im²`, so
-  `Hess ψ(z)(v) + Hess ψ(z)(I • v) = (4 + 12 z.im²) ‖v‖² > 0` for `v ≠ 0`: `ψ` is strictly
-  plurisubharmonic at every point of `ℂ`.
-* At the origin `z = 0`, `fderiv ℝ ψ 0 = 0` and `fderiv ℝ (fderiv ℝ ψ) 0 I = 0`, so `0` is a
-  degenerate critical point and `ψ` is **not** a Morse function (`¬ IsMorse 𝓘(ℝ, ℂ) ψ`).
-* On `{0}ᶜ`, `fderiv ℝ ψ z ≠ 0`, so `ψ` is already Morse on `{0}ᶜ`, and hence on the closed
-  exterior `{z : ℂ | 1 ≤ ‖z‖}`.
+* $`\psi` is smooth, nonnegative, and proper ($`\|z\|^2 \le \psi(z) + 1`).
+* Its real Hessian quadratic form at $`z` is
+  $`v \mapsto 4 \operatorname{re}(v)^2 + 12 \operatorname{im}(z)^2 \operatorname{im}(v)^2`, so
+  $`\operatorname{Hess} \psi(z)(v) + \operatorname{Hess} \psi(z)(I \cdot v) = (4 + 12 \operatorname{im}(z)^2) \|v\|^2 > 0`
+  for $`v \ne 0`: $`\psi` is strictly plurisubharmonic at every point of $`\mathbb{C}`.
+* At the origin $`z = 0`, $`\operatorname{fderiv}(\mathbb{R}, \psi, 0) = 0` and
+  $`\operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, \psi), 0, I) = 0`, so $`0`
+  is a degenerate critical point and $`\psi` is *not* a Morse function
+  ($`\neg \operatorname{IsMorse}(\mathcal{I}(\mathbb{R}, \mathbb{C}), \psi)`).
+* On {lean}`({0}ᶜ : Set ℂ)`, $`\operatorname{fderiv}(\mathbb{R}, \psi, z) \ne 0`, so $`\psi` is
+  already Morse on {lean}`({0}ᶜ : Set ℂ)`, and hence on the closed exterior
+  {lean}`{z : ℂ | 1 ≤ ‖z‖}`.
 
 Applying
-`TauCeti.exists_isMorse_isProperMap_bddBelow_isManifoldStrictlyPlurisubharmonicAt_sub_compl`
-produces a smooth proper bounded-below strictly plurisubharmonic Morse exhaustion `g` on `ℂ` with
-`|g - ψ| < 1` everywhere, equal to `ψ` on a neighbourhood of `{z : ℂ | 1 ≤ ‖z‖}`, genuinely
-different from `ψ` inside the unit disc (`(g : ℂ → ℝ) ≠ ψ`), and having critical points only of
-real Morse index `0` or `1`.
+{name}`TauCeti.exists_isMorse_isProperMap_bddBelow_isManifoldStrictlyPlurisubharmonicAt_sub_compl`
+produces a smooth proper bounded-below strictly plurisubharmonic Morse exhaustion $`g` on
+$`\mathbb{C}` with $`|g - \psi| < 1` everywhere, equal to $`\psi` on a neighbourhood of
+{lean}`{z : ℂ | 1 ≤ ‖z‖}`, genuinely different from $`\psi` inside the unit disc
+($`(g : \mathbb{C} \to \mathbb{R}) \ne \psi`), and having critical points only of real Morse index
+$`0` or $`1`.
 
 ## Used results
 
-* `TauCeti.exists_isMorse_isProperMap_bddBelow_isManifoldStrictlyPlurisubharmonicAt_sub_compl`:
-  relative Morse perturbation of a smooth proper bounded-below strictly plurisubharmonic
-  exhaustion.
-* `TauCeti.criticalCount_eq_zero_of_isManifoldStrictlyPlurisubharmonicAt`: critical counts vanish
-  above the complex dimension.
-* `TauCeti.isStrictlyPlurisubharmonicAt_iff_hessianQuadraticForm`: strict plurisubharmonicity tested
-  via `Hess ψ(v) + Hess ψ(I • v) > 0`.
+* {name}`TauCeti.exists_isMorse_isProperMap_bddBelow_isManifoldStrictlyPlurisubharmonicAt_sub_compl`:
+  relative Morse perturbation of a smooth proper bounded-below strictly plurisubharmonic exhaustion.
+* {name}`TauCeti.criticalCount_eq_zero_of_isManifoldStrictlyPlurisubharmonicAt`: critical counts
+  vanish above the complex dimension.
+* {name}`TauCeti.isStrictlyPlurisubharmonicAt_iff_hessianQuadraticForm`: strict plurisubharmonicity
+  tested via $`\operatorname{Hess} \psi(v) + \operatorname{Hess} \psi(I \cdot v) > 0`.
 
 ## References
 
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
 -/
 
 public section
@@ -58,8 +65,8 @@ open scoped ContDiff Manifold
 
 namespace TauCeti.PseudoconvexExhaustionExample
 
-/-- The degenerate strictly plurisubharmonic polynomial exhaustion `ψ(z) = 2 (Re z)² + (Im z)⁴` on
-`ℂ`. -/
+/-- The degenerate strictly plurisubharmonic polynomial exhaustion
+$`\psi(z) = 2 (\operatorname{Re} z)^2 + (\operatorname{Im} z)^4` on $`\mathbb{C}`. -/
 def quarticExhaustion (z : ℂ) : ℝ :=
   2 * z.re ^ 2 + z.im ^ 4
 
@@ -67,7 +74,7 @@ private theorem quarticExhaustion_eq_clm :
     quarticExhaustion = fun z : ℂ ↦ 2 * (reCLM z) ^ 2 + (imCLM z) ^ 4 :=
   funext fun z ↦ by simp only [quarticExhaustion, reCLM_apply, imCLM_apply]
 
-/-- `quarticExhaustion` is smooth on `ℂ`. -/
+/-- {name}`quarticExhaustion` is smooth on $`\mathbb{C}`. -/
 theorem contDiff_quarticExhaustion : ContDiff ℝ ∞ quarticExhaustion := by
   rw [quarticExhaustion_eq_clm]
   fun_prop
@@ -78,7 +85,7 @@ private theorem norm_sq_le_quarticExhaustion_add_one (z : ℂ) :
   unfold quarticExhaustion
   nlinarith [sq_nonneg (z.im ^ 2 - 1 / 2), sq_nonneg z.re]
 
-/-- `quarticExhaustion` is a proper map into `ℝ`. -/
+/-- {name}`quarticExhaustion` is a proper map into $`\mathbb{R}`. -/
 theorem isProperMap_quarticExhaustion : IsProperMap quarticExhaustion := by
   refine isProperMap_iff_isCompact_preimage.mpr
     ⟨contDiff_quarticExhaustion.continuous, fun K hK ↦ ?_⟩
@@ -133,7 +140,7 @@ private theorem hessianQuadraticForm_quarticExhaustion (z v : ℂ) :
     smul_eq_mul]
   ring
 
-/-- `quarticExhaustion` is strictly plurisubharmonic at every point of `ℂ`. -/
+/-- {name}`quarticExhaustion` is strictly plurisubharmonic at every point of $`\mathbb{C}`. -/
 theorem isManifoldStrictlyPlurisubharmonicAt_quarticExhaustion (z : ℂ) :
     IsManifoldStrictlyPlurisubharmonicAt ℂ quarticExhaustion z := by
   rw [isManifoldStrictlyPlurisubharmonicAt_iff]
@@ -147,8 +154,8 @@ theorem isManifoldStrictlyPlurisubharmonicAt_quarticExhaustion (z : ℂ) :
   rw [Complex.normSq_apply] at hv0
   nlinarith [sq_nonneg z.im, sq_nonneg v.re, sq_nonneg v.im]
 
-/-- `quarticExhaustion` has a degenerate critical point at `0` in the imaginary direction, so it is
-not a Morse function. -/
+/-- {name}`quarticExhaustion` has a degenerate critical point at $`0` in the imaginary direction, so
+it is not a Morse function. -/
 theorem not_isMorse_quarticExhaustion : ¬ IsMorse 𝓘(ℝ, ℂ) quarticExhaustion := by
   rw [isMorse_modelSpace_iff, hasNondegenerateCriticalPointsOn_iff]
   rintro ⟨-, hmorse⟩
@@ -162,7 +169,7 @@ theorem not_isMorse_quarticExhaustion : ¬ IsMorse 𝓘(ℝ, ℂ) quarticExhaust
     simp
   exact I_ne_zero (hnd.isInvertible.injective (hker.trans (map_zero _).symm))
 
-/-- Away from `0`, `quarticExhaustion` has no critical points and is therefore Morse. -/
+/-- Away from $`0`, {name}`quarticExhaustion` has no critical points and is therefore Morse. -/
 theorem isMorseOn_quarticExhaustion_compl_zero :
     IsMorseOn 𝓘(ℝ, ℂ) quarticExhaustion ({0}ᶜ) := by
   rw [isMorseOn_modelSpace_iff, hasNondegenerateCriticalPointsOn_iff]
@@ -178,10 +185,11 @@ theorem isMorseOn_quarticExhaustion_compl_zero :
     have hpow : z.im ^ 3 = 0 := by linarith
     exact eq_zero_of_pow_eq_zero hpow
 
-/-- The degenerate strictly plurisubharmonic exhaustion `ψ(z) = 2 (Re z)² + (Im z)⁴` on `ℂ` is not
-Morse, yet relative perturbation produces a smooth proper bounded-below strictly plurisubharmonic
-Morse exhaustion `g ≠ ψ` within `C⁰` distance `1` of `ψ` that agrees with `ψ` on a neighbourhood
-of `{z : ℂ | 1 ≤ ‖z‖}` and has no critical points of index above `1`. -/
+/-- The degenerate strictly plurisubharmonic exhaustion
+$`\psi(z) = 2 (\operatorname{Re} z)^2 + (\operatorname{Im} z)^4` on $`\mathbb{C}` is not Morse, yet
+relative perturbation produces a smooth proper bounded-below strictly plurisubharmonic Morse
+exhaustion $`g \ne \psi` within $`C^0` distance $`1` of $`\psi` that agrees with $`\psi` on a
+neighbourhood of {lean}`{z : ℂ | 1 ≤ ‖z‖}` and has no critical points of index above $`1`. -/
 theorem exists_isMorse_ne_quarticExhaustion :
     ¬ IsMorse 𝓘(ℝ, ℂ) quarticExhaustion ∧
     ∃ g : C^∞⟮𝓘(ℝ, ℂ), ℂ; 𝓘(ℝ), ℝ⟯,

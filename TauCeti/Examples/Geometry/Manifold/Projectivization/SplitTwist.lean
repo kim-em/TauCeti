@@ -7,11 +7,13 @@ module
 
 import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Dimension
 
-/-!
-# Twisting `𝒪(-3) ⊕ 𝒪` on the projective line
+set_option doc.verso true
 
-At twist `n` the two line bundles have degrees `n - 3` and `n`. Their first cohomology
-has dimension `max(2 - n, 0)`, so one class survives at `n = 1` and none at `n = 2`.
+/-!
+# Twisting $`\mathcal{O}(-3) \oplus \mathcal{O}` on the projective line
+
+At twist $`n` the two line bundles have degrees $`n - 3` and $`n`. Their first cohomology
+has dimension $`\max(2 - n, 0)`, so one class survives at $`n = 1` and none at $`n = 2`.
 -/
 
 open CategoryTheory Limits Projectivization TauCeti

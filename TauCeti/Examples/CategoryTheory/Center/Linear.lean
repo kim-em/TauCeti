@@ -7,10 +7,12 @@ module
 
 public import TauCeti.CategoryTheory.Center.Linear
 
+set_option doc.verso true
+
 /-!
 # Examples for the centre of a linear category
 
-The scalar action of `R` on the centre of an `R`-linear category comes from Mathlib's `R`-algebra
+The scalar action of $`R` on the centre of an $`R`-linear category comes from Mathlib's $`R`-algebra
 structure on endomorphisms, so Mathlib's module lemmas apply to it directly.
 -/
 

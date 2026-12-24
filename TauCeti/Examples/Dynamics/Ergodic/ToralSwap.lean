@@ -9,15 +9,19 @@ public import TauCeti.Dynamics.Ergodic.ToralEndomorphism
 public import Mathlib.Dynamics.Ergodic.Ergodic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Check: the coordinate swap of the torus is not ergodic
 
-The toral endomorphism of `!![0, 1; 1, 0]` swaps the two coordinates of `UnitAddTorus (Fin 2)`
-(`TauCeti.toralEndomorphism_swap_apply`). Its eigenvalues are `±1`, roots of unity, and it is
-not ergodic for Haar measure (`TauCeti.not_ergodic_toralEndomorphism_swap`): the square
-`B × B` of the closed ball `B` of radius `1/4` around `0` in `UnitAddCircle` is invariant under the
-swap and has measure `1/4`, neither `0` nor `1`.
+The toral endomorphism of {lean}`!![0, 1; 1, 0]` swaps the two coordinates of
+{lean}`UnitAddTorus (Fin 2)` ({forward}`TauCeti.toralEndomorphism_swap_apply`). Its eigenvalues are
+$`\pm1`, roots of unity, and it is not ergodic for Haar measure
+({forward}`TauCeti.not_ergodic_toralEndomorphism_swap`): the square $`B \times B` of the closed ball
+$`B` of radius $`1/4` around $`0` in {name}`UnitAddCircle` is invariant under the swap and has
+measure $`1/4`, neither $`0` nor $`1`.
 -/
 
 public section
@@ -26,14 +30,15 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The toral endomorphism of `!![0, 1; 1, 0]` swaps the coordinates. -/
+/-- The toral endomorphism of {lean}`!![0, 1; 1, 0]` swaps the coordinates. -/
 theorem toralEndomorphism_swap_apply (x : UnitAddTorus (Fin 2)) :
     toralEndomorphism !![(0 : ℤ), 1; 1, 0] x = ![x 1, x 0] := by
   ext k
   fin_cases k <;> simp [Fin.sum_univ_two]
 
-/-- **The swap of coordinates is not ergodic.** The toral endomorphism of `!![0, 1; 1, 0]`, whose
-eigenvalues `±1` are roots of unity, is not ergodic for Haar measure on `UnitAddTorus (Fin 2)`. -/
+/-- *The swap of coordinates is not ergodic.* The toral endomorphism of {lean}`!![0, 1; 1, 0]`,
+whose eigenvalues $`\pm1` are roots of unity, is not ergodic for Haar measure on
+{lean}`UnitAddTorus (Fin 2)`. -/
 theorem not_ergodic_toralEndomorphism_swap :
     ¬ Ergodic (toralEndomorphism !![(0 : ℤ), 1; 1, 0]) volume := by
   intro h

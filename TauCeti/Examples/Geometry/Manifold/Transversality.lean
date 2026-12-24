@@ -9,20 +9,24 @@ public import TauCeti.Geometry.Manifold.Transversality.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.Incidence.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Examples: transversality of a map to a map
 
-These examples test `TauCeti.IsTransverseAt` on maps between real lines, with the point `Unit`,
-over the zero-dimensional model `𝓘(ℝ, Unit)`, as the source of the constant map `0`:
+These examples test {name}`TauCeti.IsTransverseAt` on maps between real lines, with the point
+{name}`Unit`, over the zero-dimensional model $`\mathcal{I}(\mathbb{R}, \operatorname{Unit})`, as
+the source of the constant map $`0`:
 
-* the constant map `1` is transverse to `0` at every point, vacuously, although its differential
+* the constant map $`1` is transverse to $`0` at every point, vacuously, although its differential
   is not surjective, so a definition asking for a surjective differential would reject it;
 * the zero map is transverse to the identity at every point, so the differential of the second
   map counts;
-* `t ↦ t ^ 2` is transverse to `0` exactly away from `0`, so the predicate is not always true;
-* the slices of the family `(t, p) ↦ t ^ 2 + p` are transverse to `0` at every point exactly when
-  `p ≠ 0`, in agreement with regular incidence parameters;
-* translating both maps by `1` does not change transversality.
+* $`t \mapsto t^2` is transverse to $`0` exactly away from $`0`, so the predicate is not always
+  true;
+* the slices of the family $`(t, p) \mapsto t^2 + p` are transverse to $`0` at every point exactly
+  when $`p \ne 0`, in agreement with regular incidence parameters;
+* translating both maps by $`1` does not change transversality.
 -/
 
 public section
@@ -32,7 +36,7 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.TransversalityExamples
 
-/-- `t ↦ t ^ 2` is transverse to the constant map `0` at `x` exactly when `x ≠ 0`. -/
+/-- $`t \mapsto t^2` is transverse to the constant map $`0` at {lean}`x` exactly when $`x \ne 0`. -/
 theorem isTransverseAt_sq_zero_iff (x : ℝ) :
     IsTransverseAt 𝓘(ℝ) 𝓘(ℝ, Unit) (fun t : ℝ ↦ t ^ 2) (fun _ : Unit ↦ (0 : ℝ)) x ↔ x ≠ 0 := by
   rw [isTransverseAt_modelWithCornersSelf_iff]

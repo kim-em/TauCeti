@@ -9,34 +9,38 @@ public import Mathlib.Topology.Instances.ZMod
 public import TauCeti.Dynamics.Ergodic.Action.Mixing.Order
 public import TauCeti.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ledrappier's shift is not mixing of order two
 
-Ledrappier's subgroup `TauCeti.Examples.Ledrappier.ledrappier` consists of the configurations
-`x : ℤ × ℤ → ZMod 2` with `x (a, b) + x (a + 1, b) + x (a, b + 1) = 0` for all `a`, `b`. It is a
-closed subgroup of the compact group `ℤ × ℤ → ZMod 2`, hence a compact group, and `ℤ × ℤ` acts on
-it by translation, `(v +ᵥ x) p = x (p - v)`. Equip it with its Haar probability measure `μ`
-(`TauCeti.Examples.Ledrappier.haar`), which every translation preserves, being a continuous additive
-automorphism (`TauCeti.Examples.Ledrappier.instVAddInvariantMeasureHaar`).
+Ledrappier's subgroup {forward}`TauCeti.Examples.Ledrappier.ledrappier` consists of the
+configurations $`x` of type {lean}`ℤ × ℤ → ZMod 2` with $`x(a, b) + x(a + 1, b) + x(a, b + 1) = 0`
+for all $`a`, $`b`. It is a closed subgroup of the compact group {lean}`ℤ × ℤ → ZMod 2`, hence a
+compact group, and $`\mathbb{Z} \times \mathbb{Z}` acts on it by translation,
+$`(v \mathbin{+_v} x)(p) = x(p - v)`. Equip it with its Haar probability measure $`\mu`
+({forward}`TauCeti.Examples.Ledrappier.haar`), which every translation preserves, being a continuous
+additive automorphism ({forward}`TauCeti.Examples.Ledrappier.instVAddInvariantMeasureHaar`).
 
-In characteristic `2` the defining relation propagates to
-`x (a, b + 2 ^ n) = x (a, b) + x (a + 2 ^ n, b)` (`TauCeti.Examples.Ledrappier.apply_add_two_pow`),
-so the three coordinates at `(0, 0)`, `(2 ^ n, 0)` and `(0, 2 ^ n)` always sum to `0`. The first
-two coordinates are uniformly distributed on `ZMod 2 × ZMod 2` under `μ`: the map to them is a
-surjective continuous homomorphism, so it carries `μ` to an invariant probability on a group of
-four elements. So the set `A` where the coordinate at the origin vanishes has measure `1 / 2`,
-while its translates by `(0, 0)`, `(2 ^ n, 0)` and `(0, 2 ^ n)` meet in measure `1 / 4`, not
-`(1 / 2) ^ 3 = 1 / 8`. These translations escape every compact set relative to each other, so the
-action is not mixing of order `2` (`TauCeti.Examples.Ledrappier.not_isMixingOfOrderVAdd_two`).
-That the action is mixing of order `1`, which makes the orders distinct conditions, is not proved
-here.
+In characteristic $`2` the defining relation propagates to
+$`x (a, b + 2^n) = x (a, b) + x (a + 2^n, b)`
+({forward}`TauCeti.Examples.Ledrappier.apply_add_two_pow`), so the three coordinates at $`(0, 0)`,
+$`(2^n, 0)` and $`(0, 2^n)` always sum to $`0`. The first two coordinates are uniformly distributed
+on {lean}`ZMod 2 × ZMod 2` under $`\mu`: the map to them is a surjective continuous homomorphism, so
+it carries $`\mu` to an invariant probability on a group of four elements. So the set $`A` where the
+coordinate at the origin vanishes has measure $`1 / 2`, while its translates by $`(0, 0)`,
+$`(2^n, 0)` and $`(0, 2^n)` meet in measure $`1 / 4`, not $`(1 / 2)^3 = 1 / 8`. These translations
+escape every compact set relative to each other, so the action is not mixing of order $`2`
+({forward}`TauCeti.Examples.Ledrappier.not_isMixingOfOrderVAdd_two`). That the action is mixing of
+order $`1`, which makes the orders distinct conditions, is not proved here.
 
 ## References
 
-* F. Ledrappier, *Un champ markovien peut être d'entropie nulle et mélangeant*,
+* F. Ledrappier, _Un champ markovien peut être d'entropie nulle et mélangeant_,
   C. R. Acad. Sci. Paris Sér. A 287 (1978), 561–563.
-* K. Schmidt, *Dynamical Systems of Algebraic Origin*, Progress in Mathematics 128,
+* K. Schmidt, _Dynamical Systems of Algebraic Origin_, Progress in Mathematics 128,
   Birkhäuser, 1995.
 -/
 
@@ -47,8 +51,8 @@ open scoped Pointwise
 
 namespace TauCeti.Examples.Ledrappier
 
-/-- **Ledrappier's subgroup**: the configurations `x : ℤ × ℤ → ZMod 2` with
-`x (a, b) + x (a + 1, b) + x (a, b + 1) = 0` for all `a`, `b`. -/
+/-- *Ledrappier's subgroup*: the configurations $`x` of type {lean}`ℤ × ℤ → ZMod 2` with
+$`x(a, b) + x(a + 1, b) + x(a, b + 1) = 0` for all $`a`, $`b`. -/
 def ledrappier : AddSubgroup (ℤ × ℤ → ZMod 2) where
   carrier := {x | ∀ a b : ℤ, x (a, b) + x (a + 1, b) + x (a, b + 1) = 0}
   add_mem' {x y} hx hy a b := by
@@ -75,12 +79,12 @@ theorem isClosed_ledrappier : IsClosed (ledrappier : Set (ℤ × ℤ → ZMod 2)
   exact isClosed_iInter fun a ↦ isClosed_iInter fun b ↦ isClosed_eq (by fun_prop) (by fun_prop)
 
 /-- Ledrappier's subgroup is compact, as a closed subset of the compact group
-`ℤ × ℤ → ZMod 2`. -/
+{lean}`ℤ × ℤ → ZMod 2`. -/
 instance instCompactSpace : CompactSpace ledrappier :=
   isCompact_iff_compactSpace.1 isClosed_ledrappier.isCompact
 
-/-- **Propagation in characteristic `2`.** In Ledrappier's subgroup,
-`x (a, b + 2 ^ n) = x (a, b) + x (a + 2 ^ n, b)`. -/
+/-- *Propagation in characteristic $`2`.* In Ledrappier's subgroup,
+$`x (a, b + 2^n) = x (a, b) + x (a + 2^n, b)`. -/
 theorem apply_add_two_pow (x : ledrappier) (n : ℕ) (a b : ℤ) :
     x.val (a, b + 2 ^ n) = x.val (a, b) + x.val (a + 2 ^ n, b) := by
   induction n generalizing a b with
@@ -94,8 +98,8 @@ theorem apply_add_two_pow (x : ledrappier) (n : ℕ) (a b : ℤ) :
     rw [e, ← add_assoc, ih a (b + 2 ^ n), ih a b, ih (a + 2 ^ n) b, add_assoc a]
     linear_combination CharTwo.add_self_eq_zero (x.val (a + 2 ^ n, b))
 
-/-- The coordinates at `(0, 0)`, `(2 ^ n, 0)` and `(0, 2 ^ n)` of a point of Ledrappier's subgroup
-sum to `0`. -/
+/-- The coordinates at $`(0, 0)`, $`(2^n, 0)` and $`(0, 2^n)` of a point of Ledrappier's subgroup
+sum to $`0`. -/
 theorem apply_zero_add_apply_add_apply (x : ledrappier) (n : ℕ) :
     x.val (0, 0) + x.val (2 ^ n, 0) + x.val (0, 2 ^ n) = 0 := by
   have h := apply_add_two_pow x n 0 0
@@ -105,7 +109,8 @@ theorem apply_zero_add_apply_add_apply (x : ledrappier) (n : ℕ) :
 
 /-! ### The translation action -/
 
-/-- `ℤ × ℤ` acts on Ledrappier's subgroup by translation, `(v +ᵥ x) p = x (p - v)`. -/
+/-- $`\mathbb{Z} \times \mathbb{Z}` acts on Ledrappier's subgroup by translation,
+$`(v \mathbin{+_v} x)(p) = x(p - v)`. -/
 instance instAddAction : AddAction (ℤ × ℤ) ledrappier where
   vadd v x := ⟨fun p ↦ x.val (p - v), by
     obtain ⟨v₁, v₂⟩ := v
@@ -117,7 +122,7 @@ instance instAddAction : AddAction (ℤ × ℤ) ledrappier where
   zero_vadd x := Subtype.ext <| funext fun p ↦ congrArg x.val (sub_zero p)
   add_vadd v w x := Subtype.ext <| funext fun p ↦ congrArg x.val (sub_sub p v w).symm
 
-/-- The translate `v +ᵥ x` reads `x` at `p - v`. -/
+/-- The translate {lean}`v +ᵥ x` reads {lean}`x` at $`p - v`. -/
 @[simp]
 theorem coe_vadd_apply (v : ℤ × ℤ) (x : ledrappier) (p : ℤ × ℤ) :
     (v +ᵥ x).val p = x.val (p - v) :=
@@ -135,7 +140,7 @@ instance instContinuousConstVAdd : ContinuousConstVAdd (ℤ × ℤ) ledrappier :
 noncomputable def haar : Measure ledrappier :=
   Measure.addHaarMeasure (⊤ : PositiveCompacts ledrappier)
 
-/-- The Haar measure of the compact group `ledrappier` is normalized to total mass `1`. -/
+/-- The Haar measure of the compact group {name}`ledrappier` is normalized to total mass $`1`. -/
 instance instIsProbabilityMeasureHaar : IsProbabilityMeasure haar := by
   unfold haar
   infer_instance
@@ -145,7 +150,7 @@ instance instIsAddHaarMeasureHaar : haar.IsAddHaarMeasure := by
   unfold haar
   infer_instance
 
-/-- Translation by `v` as a continuous additive automorphism of Ledrappier's subgroup. -/
+/-- Translation by {lean}`v` as a continuous additive automorphism of Ledrappier's subgroup. -/
 def translate (v : ℤ × ℤ) : ledrappier ≃ₜ+ ledrappier where
   toFun x := v +ᵥ x
   invFun x := -v +ᵥ x
@@ -155,17 +160,18 @@ def translate (v : ℤ × ℤ) : ledrappier ≃ₜ+ ledrappier where
   continuous_toFun := continuous_const_vadd v
   continuous_invFun := continuous_const_vadd (-v)
 
-/-- `translate v` is translation by `v`. -/
+/-- {lean}`translate v` is translation by {lean}`v`. -/
 @[simp]
 theorem translate_apply (v : ℤ × ℤ) (x : ledrappier) : translate v x = v +ᵥ x :=
   (rfl)
 
-/-- The inverse of `translate v` is translation by `-v`. -/
+/-- The inverse of {lean}`translate v` is translation by $`-v`. -/
 @[simp]
 theorem translate_symm_apply (v : ℤ × ℤ) (x : ledrappier) : (translate v).symm x = -v +ᵥ x :=
   (rfl)
 
-/-- The Haar measure is invariant under the translation action of `ℤ × ℤ`. -/
+/-- The Haar measure is invariant under the translation action of $`\mathbb{Z} \times \mathbb{Z}`.
+-/
 instance instVAddInvariantMeasureHaar : VAddInvariantMeasure (ℤ × ℤ) ledrappier haar :=
   ⟨fun v s hs ↦ by
     -- `translate v` carries the Haar probability measure to a Haar probability measure.
@@ -176,12 +182,12 @@ instance instVAddInvariantMeasureHaar : VAddInvariantMeasure (ℤ × ℤ) ledrap
     rwa [Measure.map_apply hmeas hs, show ⇑(translate v) = (v +ᵥ ·) from funext (translate_apply v)]
       at h⟩
 
-/-- The coordinates at `(0, 0)` and `(2 ^ n, 0)`, as an additive homomorphism. -/
+/-- The coordinates at $`(0, 0)` and $`(2^n, 0)`, as an additive homomorphism. -/
 def coordPair (n : ℕ) : ledrappier →+ ZMod 2 × ZMod 2 :=
   ((Pi.evalAddMonoidHom (fun _ ↦ ZMod 2) (0, 0)).prod
     (Pi.evalAddMonoidHom (fun _ ↦ ZMod 2) (2 ^ n, 0))).comp ledrappier.subtype
 
-/-- `coordPair n` reads the coordinates at `(0, 0)` and `(2 ^ n, 0)`. -/
+/-- {lean}`coordPair n` reads the coordinates at $`(0, 0)` and $`(2^n, 0)`. -/
 @[simp]
 theorem coordPair_apply (n : ℕ) (x : ledrappier) :
     coordPair n x = (x.val (0, 0), x.val (2 ^ n, 0)) :=
@@ -192,8 +198,8 @@ theorem continuous_coordPair (n : ℕ) : Continuous (coordPair n) :=
   ((continuous_apply _).comp continuous_subtypeVal).prodMk
     ((continuous_apply _).comp continuous_subtypeVal)
 
-/-- The `3`-periodic point `x (a, b) = φ (a + 2 b)` of Ledrappier's subgroup that vanishes exactly
-where `a + 2 b ≡ c` modulo `3`. -/
+/-- The $`3`-periodic point $`x (a, b) = \varphi (a + 2 b)` of Ledrappier's subgroup that vanishes
+exactly where $`a + 2 b \equiv c` modulo $`3`. -/
 private def periodic (c : ZMod 3) : ledrappier :=
   ⟨fun p ↦ if ((p.1 + 2 * p.2 : ℤ) : ZMod 3) = c then 0 else 1, fun a b ↦ by
     have h1 : ((a + 1 + 2 * b : ℤ) : ZMod 3) = ((a + 2 * b : ℤ) : ZMod 3) + 1 := by
@@ -210,8 +216,9 @@ private theorem coordPair_periodic (n : ℕ) (c : ZMod 3) :
       (if (0 : ZMod 3) = c then 0 else 1, if ((2 ^ n : ℤ) : ZMod 3) = c then 0 else 1) := by
   simp [coordPair_apply, periodic]
 
-/-- **Every pair of values occurs.** The coordinates at `(0, 0)` and `(2 ^ n, 0)` of points of
-Ledrappier's subgroup take every value in `ZMod 2 × ZMod 2`, already on the `3`-periodic points. -/
+/-- *Every pair of values occurs.* The coordinates at $`(0, 0)` and $`(2^n, 0)` of points of
+Ledrappier's subgroup take every value in {lean}`ZMod 2 × ZMod 2`, already on the $`3`-periodic
+points. -/
 theorem coordPair_surjective (n : ℕ) : Function.Surjective (coordPair n) := by
   have hr : (2 : ZMod 3) ^ n ≠ 0 :=
     ((isUnit_iff_exists_inv.2 ⟨2, by decide⟩ : IsUnit (2 : ZMod 3)).pow n).ne_zero
@@ -228,8 +235,8 @@ theorem coordPair_surjective (n : ℕ) : Function.Surjective (coordPair n) := by
   revert s t
   decide
 
-/-- **The two coordinates are uniformly distributed.** Under the Haar measure, the pair of
-coordinates at `(0, 0)` and `(2 ^ n, 0)` takes each value with probability `1 / 4`. -/
+/-- *The two coordinates are uniformly distributed.* Under the Haar measure, the pair of
+coordinates at $`(0, 0)` and $`(2^n, 0)` takes each value with probability $`1 / 4`. -/
 theorem haar_coordPair_preimage_singleton (n : ℕ) (q : ZMod 2 × ZMod 2) :
     haar (coordPair n ⁻¹' {q}) = 4⁻¹ := by
   set ν := haar.map (coordPair n)
@@ -251,8 +258,8 @@ theorem haar_coordPair_preimage_singleton (n : ℕ) (q : ZMod 2 × ZMod 2) :
   push_cast at hsum
   exact ENNReal.eq_inv_of_mul_eq_one_left (by rw [mul_comm]; exact hsum)
 
-/-- Under the Haar measure, the pair of coordinates at `(0, 0)` and `(2 ^ n, 0)` takes each value
-with probability `1 / 4`, as a real number. -/
+/-- Under the Haar measure, the pair of coordinates at $`(0, 0)` and $`(2^n, 0)` takes each value
+with probability $`1 / 4`, as a real number. -/
 theorem measureReal_coordPair_preimage_singleton (n : ℕ) (q : ZMod 2 × ZMod 2) :
     haar.real (coordPair n ⁻¹' {q}) = 1 / 4 := by
   rw [measureReal_def, haar_coordPair_preimage_singleton]
@@ -263,25 +270,26 @@ theorem measureReal_coordPair_preimage_singleton (n : ℕ) (q : ZMod 2 × ZMod 2
 /-- The set of points of Ledrappier's subgroup whose coordinate at the origin vanishes. -/
 private def originZero : Set ledrappier := {x | x.val (0, 0) = 0}
 
-/-- Membership in `originZero` is the vanishing of the coordinate at the origin. -/
+/-- Membership in {name}`originZero` is the vanishing of the coordinate at the origin. -/
 private theorem mem_originZero {x : ledrappier} : x ∈ originZero ↔ x.val (0, 0) = 0 :=
   Iff.rfl
 
-/-- `originZero` is measurable. -/
+/-- {name}`originZero` is measurable. -/
 private theorem measurableSet_originZero : MeasurableSet originZero :=
   (measurable_pi_apply (0, 0)).comp measurable_subtypeVal (measurableSet_singleton 0)
 
-/-- The translate of `originZero` by `v` is the set where the coordinate at `v` vanishes. -/
+/-- The translate of {name}`originZero` by {lean}`v` is the set where the coordinate at {lean}`v`
+vanishes. -/
 private theorem vadd_originZero (v : ℤ × ℤ) : v +ᵥ originZero = {x | x.val v = 0} := by
   ext y
   simp [mem_vadd_set_iff_neg_vadd_mem, mem_originZero, Prod.mk_zero_zero]
 
-/-- The configuration `(0, 0)`, `(2 ^ n, 0)`, `(0, 2 ^ n)` of three translations. -/
+/-- The configuration $`(0, 0)`, $`(2^n, 0)`, $`(0, 2^n)` of three translations. -/
 private def config (n : ℕ) : Fin 3 → ℤ × ℤ :=
   ![(0, 0), (2 ^ n, 0), (0, 2 ^ n)]
 
-/-- The three translates of `originZero` by `config n` meet where the coordinates at `(0, 0)` and
-`(2 ^ n, 0)` vanish: the third coordinate is then `0` as well. -/
+/-- The three translates of {name}`originZero` by {lean}`config n` meet where the coordinates at
+$`(0, 0)` and $`(2^n, 0)` vanish: the third coordinate is then $`0` as well. -/
 private theorem iInter_vadd_originZero (n : ℕ) :
     ⋂ i, config n i +ᵥ originZero = coordPair n ⁻¹' {(0, 0)} := by
   ext y
@@ -291,13 +299,13 @@ private theorem iInter_vadd_originZero (n : ℕ) :
     simpa [config, vadd_originZero, Fin.forall_fin_succ]
   exact ⟨fun h' ↦ ⟨h'.1, h'.2.1⟩, fun h' ↦ ⟨h'.1, h'.2, by simpa [h'.1, h'.2] using h⟩⟩
 
-/-- Under the Haar measure, the three translates of `originZero` by `config n` meet in measure
-`1 / 4`. -/
+/-- Under the Haar measure, the three translates of {name}`originZero` by {lean}`config n` meet in
+measure $`1 / 4`. -/
 private theorem measureReal_iInter_vadd_originZero (n : ℕ) :
     haar.real (⋂ i, config n i +ᵥ originZero) = 1 / 4 := by
   rw [iInter_vadd_originZero, measureReal_coordPair_preimage_singleton]
 
-/-- Under the Haar measure, the coordinate at the origin vanishes with probability `1 / 2`. -/
+/-- Under the Haar measure, the coordinate at the origin vanishes with probability $`1 / 2`. -/
 private theorem measureReal_originZero : haar.real originZero = 1 / 2 := by
   have h : originZero = coordPair 0 ⁻¹' {(0, 0)} ∪ coordPair 0 ⁻¹' {(0, 1)} := by
     ext y
@@ -313,8 +321,8 @@ private theorem measureReal_originZero : haar.real originZero = 1 / 2 := by
     measureReal_coordPair_preimage_singleton]
   norm_num
 
-/-- The configurations `config n` spread out: all their relative displacements escape every finite
-set of `ℤ × ℤ`. -/
+/-- The configurations {name}`config` $`n` spread out: all their relative displacements escape every
+finite set of $`\mathbb{Z} \times \mathbb{Z}`. -/
 private theorem tendsto_config : Tendsto config atTop (addMixingConfigurations (ℤ × ℤ) 2) := by
   rw [tendsto_addMixingConfigurations_iff]
   intro i j hij
@@ -322,10 +330,10 @@ private theorem tendsto_config : Tendsto config atTop (addMixingConfigurations (
   refine Function.Injective.tendsto_cofinite fun m n hmn ↦ ?_
   fin_cases i <;> fin_cases j <;> simp_all [config]
 
-/-- **Ledrappier's shift is not mixing of order two.** Under the Haar measure, the translation
-action of `ℤ × ℤ` on Ledrappier's subgroup is not mixing of order `2`: the translates by `(0, 0)`,
-`(2 ^ n, 0)` and `(0, 2 ^ n)` of the set where the coordinate at the origin vanishes, of measure
-`1 / 2` each, meet in measure `1 / 4`, not `1 / 8`. -/
+/-- *Ledrappier's shift is not mixing of order two.* Under the Haar measure, the translation action
+of $`\mathbb{Z} \times \mathbb{Z}` on Ledrappier's subgroup is not mixing of order $`2`: the
+translates by $`(0, 0)`, $`(2^n, 0)` and $`(0, 2^n)` of the set where the coordinate at the origin
+vanishes, of measure $`1 / 2` each, meet in measure $`1 / 4`, not $`1 / 8`. -/
 theorem not_isMixingOfOrderVAdd_two : ¬ IsMixingOfOrderVAdd (ℤ × ℤ) ledrappier haar 2 := by
   intro h
   have key := (h.tendsto (A := fun _ ↦ originZero) fun _ ↦ measurableSet_originZero).comp

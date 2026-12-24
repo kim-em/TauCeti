@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.PhaseMeasure
 
+set_option doc.verso true
+
 /-!
 # The invariant measure of the phase cylinder: checks
 
-Checks for `TauCeti.phaseMeasure`:
+Checks for {name}`TauCeti.phaseMeasure`:
 
-* `μ_A(A) = ℓ · ∫₀^π sin δ dδ = 2ℓ` for the phase cylinder `A = AddCircle ℓ × (0, π)`;
-* the states leaving at an angle `δ ∈ (0, π/2)` carry half of the mass, `ℓ`;
-* the support of `μ_A` is the closed cylinder: a state of the boundary circle `δ = 0` lies in it
-  although that circle is null, and a state with `δ = 3π/2` does not.
+* $`\mu_A(A) = \ell \cdot \int_0^\pi \sin \delta \, d\delta = 2\ell` for the phase cylinder
+  $`A = \operatorname{AddCircle}(\ell) \times (0, \pi)`;
+* the states leaving at an angle $`\delta \in (0, \pi/2)` carry half of the mass, $`\mathcal{l}`;
+* the support of $`\mu_A` is the closed cylinder: a state of the boundary circle $`\delta = 0` lies
+  in it although that circle is null, and a state with $`\delta = 3\pi/2` does not.
 -/
 
 public section

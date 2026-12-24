@@ -7,27 +7,31 @@ module
 
 import TauCeti.Combinatorics.Ramsey.Uniformity.Two
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Ramsey numbers with infinitely many colours
 
-The finite Ramsey theorems `TauCeti.ramseyProp_iff_ramseyNumber_le` and
-`TauCeti.hypergraphRamseyProp_iff`, and Schur's theorem with its Ramsey bound
-`TauCeti.exists_add_eq_of_ramseyNumber_le`, assume finitely many colours. These examples check,
-through public statements only, that the assumption cannot be dropped:
+The finite Ramsey theorems {name}`TauCeti.ramseyProp_iff_ramseyNumber_le` and
+{name}`TauCeti.hypergraphRamseyProp_iff`, and Schur's theorem with its Ramsey bound
+{name (scope := "TauCeti.Combinatorics.Ramsey.Schur")}`TauCeti.exists_add_eq_of_ramseyNumber_le`,
+assume finitely many colours. These examples check, through public statements only, that the
+assumption cannot be dropped:
 
-* with colours `ℕ` and every demand `3`, no number of vertices has the Ramsey property, since a
-  colouring that gives distinct edges distinct colours has no monochromatic triangle; the Ramsey
-  number, an infimum in `ℕ`, is then `0`, and the equivalence of the finite Ramsey theorem fails on
-  two vertices;
-* the same holds at every positive uniformity `m` with every demand `m + 1`, and in particular at
+* with colours $`\mathbb{N}` and every demand $`3`, no number of vertices has the Ramsey property,
+  since a colouring that gives distinct edges distinct colours has no monochromatic triangle; the
+  Ramsey number, an infimum in $`\mathbb{N}`, is then $`0`, and the equivalence of the finite Ramsey
+  theorem fails on two vertices;
+* the same holds at every positive uniformity $`m` with every demand $`m + 1`, and in particular at
   uniformity one, where it says that points can be placed in infinitely many holes one at a time;
-* with colours `ℕ` the hypothesis `R(3, 3, …) ≤ N + 1` of Schur's theorem holds for every `N`,
-  while the identity colouring of `ℕ` has no positive `x`, `y` with `x`, `y`, `x + y` of one colour.
+* with colours $`\mathbb{N}` the hypothesis $`R(3, 3, \ldots) \le N + 1` of Schur's theorem holds
+  for every $`N`, while the identity colouring of $`\mathbb{N}` has no positive $`x`, $`y` with
+  $`x`, $`y`, $`x + y` of one colour.
 -/
 
 open TauCeti
 
-/-! ### Complete graphs -/
+/-! ## Complete graphs -/
 
 -- No number of vertices has the Ramsey property.
 example (n : ℕ) : ¬RamseyProp (fun _ : ℕ ↦ 3) n :=

@@ -7,6 +7,8 @@ module
 
 import TauCeti.Data.ZMod.ProductGCD
 
+set_option doc.verso true
+
 /-!
 # Examples of product gcds
 

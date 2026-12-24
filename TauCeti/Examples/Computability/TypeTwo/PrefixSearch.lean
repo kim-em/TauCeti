@@ -7,13 +7,15 @@ module
 
 import TauCeti.Computability.TypeTwo.PrefixSearch
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the prefix-search program
 
-Relative to the zero advice the prefix-search program diverges on every input and every stream.
-When the advice entries along the prefixes of `x` are `0` at length `0`, `5` at length `1` and `7`
-at length `2`, the program returns `4`: the shortest successful prefix wins, so the value comes from
-the entry at length `1`, not from the later positive entry at length `2`.
+Relative to the zero advice the prefix-search program diverges on every input and every stream. When
+the advice entries along the prefixes of $`x` are $`0` at length $`0`, $`5` at length $`1` and $`7`
+at length $`2`, the program returns $`4`: the shortest successful prefix wins, so the value comes
+from the entry at length $`1`, not from the later positive entry at length $`2`.
 -/
 
 open TauCeti.Oracle.Single TauCeti.TypeTwo

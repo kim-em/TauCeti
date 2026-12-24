@@ -11,51 +11,58 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Linea
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Shifting
 public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Smooth
 public import TauCeti.Geometry.Symplectic.Standard.Compatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: the sign of the shifting construction for the circle on `ℂⁿ`
+# Examples: the sign of the shifting construction for the circle on $`\mathbb{C}^n`
 
-The shifting construction reduces a Hamiltonian `G`-manifold `(M, σ)` with moment map `μ` at a
-value `c` by reducing `M × O⁻` at zero, where `O` is the coadjoint orbit of `c` with the reversed
-Kirillov–Kostant–Souriau form and `Ψ(x, o) = μ(x) - ι_O(o)` is the shifted moment map
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_neg_coadjointOrbitForm`). This file tests the
-signs of that construction on the simplest example, where they are visible.
+The shifting construction reduces a Hamiltonian $`G`-manifold $`(M, \sigma)` with moment map $`\mu`
+at a value $`c` by reducing $`M \times O^-` at zero, where $`O` is the coadjoint orbit of $`c` with
+the reversed Kirillov–Kostant–Souriau form and $`\Psi(x, o) = \mu(x) - \iota_O(o)` is the shifted
+moment map ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_neg_coadjointOrbitForm`). This
+file tests the signs of that construction on the simplest example, where they are visible.
 
-Let the circle `S¹ = ℝ / 2πℤ`, taken in its multiplicative copy as a Lie group, act on
-`ℂⁿ = ℝⁿ × ℝⁿ`, with coordinates `z_j = q_j + i p_j` and the standard symplectic form
-`ω = Σ dq_j ∧ dp_j` (`TauCeti.stdSymplecticForm`), by `θ • z = e^{iθ} z`
-(`TauCeti.Examples.ShiftingCircle.circleRotation`). It acts by linear symplectomorphisms, so it
-has the quadratic moment map `μ(z)(ξ) = ½ ω(ξ_V z, z)` of
-`TauCeti.SymplecticForm.linearActionMomentMap`, a coadjoint-equivariant moment map
-(`TauCeti.Examples.ShiftingCircle.isEquivariantMomentMap_circleMomentMap`). The fundamental vector
-field of the angular velocity `ξ ∈ ℝ` is the infinitesimal rotation `z ↦ i ξ z`
-(`TauCeti.Examples.ShiftingCircle.fundamentalLinearMap_circle_apply`), and with the convention
-`ι_{X_H} ω = dH` this makes
+Let the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, taken in its multiplicative copy as a Lie
+group, act on $`\mathbb{C}^n = \mathbb{R}^n \times \mathbb{R}^n`, with coordinates
+$`z_j = q_j + i p_j` and the standard symplectic form $`\omega = \Sigma dq_j \land dp_j`
+({name}`TauCeti.stdSymplecticForm`), by $`\theta \bullet z = e^{i\theta} z`
+({forward}`TauCeti.Examples.ShiftingCircle.circleRotation`). It acts by linear symplectomorphisms,
+so it has the quadratic moment map $`\mu(z)(\xi) = \frac{1}{2} \omega(\xi_V z, z)` of
+{name}`TauCeti.SymplecticForm.linearActionMomentMap`, a coadjoint-equivariant moment map
+({forward}`TauCeti.Examples.ShiftingCircle.isEquivariantMomentMap_circleMomentMap`). The fundamental
+vector field of the angular velocity $`\xi \in \mathbb{R}` is the infinitesimal rotation
+$`z \mapsto i \xi z` ({forward}`TauCeti.Examples.ShiftingCircle.fundamentalLinearMap_circle_apply`),
+and with the convention $`\iota_{X_H} \omega = dH` this makes
 
-`μ(z) = -½ |z|²`
+$`\mu(z) = -\frac{1}{2} |z|^2`
 
-in the coordinate `ξ` of the Lie algebra
-(`TauCeti.Examples.ShiftingCircle.circleMomentMap_eq_smul`).
+in the coordinate $`\xi` of the Lie algebra
+({forward}`TauCeti.Examples.ShiftingCircle.circleMomentMap_eq_smul`).
 
-The circle is commutative, so the coadjoint orbit `O` of every value `c` is the point `c` and the
-shifted moment map is `Ψ = μ - c`. At `c = -½`:
+The circle is commutative, so the coadjoint orbit $`O` of every value $`c` is the point $`c` and the
+shifted moment map is $`\Psi = \mu - c`. At $`c = -\frac{1}{2}`:
 
-* **The shifted level is the unit sphere.** The zero level `Ψ⁻¹(0)` of `M × O⁻` is the unit sphere
-  `S²ⁿ⁻¹` of `ℂⁿ`, times the point `O` (`TauCeti.Examples.ShiftingCircle`'s
-  `mem_levelSubMulAction_prod_neg_coadjointOrbitForm_iff_mem_sphere`).
-* **The other sign reduces at the wrong orbit.** On `M × O` with the unreversed form `ω + ω_KKS`,
-  the moment map is `μ + ι_O`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_coadjointOrbitForm`), whose zero level is
-  `μ⁻¹(-c) × O = μ⁻¹(½) × O`. Since `μ ≤ 0`, this level is empty
-  (`TauCeti.Examples.ShiftingCircle.notMem_levelSubMulAction_prod_coadjointOrbitForm`): reducing
-  `M × O` at zero reduces `M` at the orbit of `-c`, not of `c`.
+* *The shifted level is the unit sphere.* The zero level $`\Psi^{-1}(0)` of $`M \times O^-` is the
+  unit sphere $`S^{2n-1}` of $`\mathbb{C}^n`, times the point $`O`
+  ({module}`TauCeti.Examples.Geometry.Symplectic.ShiftingCircle`'s
+  {forward (full := TauCeti.Examples.ShiftingCircle.mem_levelSubMulAction_prod_neg_coadjointOrbitForm_iff_mem_sphere)}`mem_levelSubMulAction_prod_neg_coadjointOrbitForm_iff_mem_sphere`).
+* *The other sign reduces at the wrong orbit.* On $`M \times O` with the unreversed form
+  $`\omega + \omega_{KKS}`, the moment map is $`\mu + \iota_O`
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_coadjointOrbitForm`), whose zero level
+  is $`\mu^{-1}(-c) \times O = \mu^{-1}(\frac{1}{2}) \times O`. Since $`\mu \le 0`, this level is
+  empty
+  ({forward}`TauCeti.Examples.ShiftingCircle.notMem_levelSubMulAction_prod_coadjointOrbitForm`):
+  reducing $`M \times O` at zero reduces $`M` at the orbit of $`-c`, not of $`c`.
 
 ## References
 
-* E. Meinrenken, *Symplectic geometry*, lecture notes, University of Toronto, 2000,
+* E. Meinrenken, _Symplectic geometry_, lecture notes, University of Toronto, 2000,
   Proposition 8.6 (the shifting trick).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Sections 23.1 and 24.4 (the circle action on `ℂⁿ` and the shifting trick).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Sections 23.1 and 24.4 (the circle action on $`\mathbb{C}^n` and the shifting
+  trick).
 -/
 
 public section
@@ -76,20 +83,22 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### The circle action -/
 
-/-- The rotation `z ↦ e^{iθ} z` of `ℂ^ι = ℝ^ι × ℝ^ι` by an element `θ` of the multiplicative
-circle `ℝ / 2πℤ`. It is the rotation torus `TauCeti.torusRotation`, which turns every coordinate
-by `e^{-iθ_j}`, at the constant angle `-θ`. -/
+/-- The rotation $`z \mapsto e^{i\theta} z` of
+$`\mathbb{C}^{\iota} = \mathbb{R}^{\iota} \times \mathbb{R}^{\iota}` by an element {lean}`θ` of the
+multiplicative circle $`\mathbb{R} / 2\pi\mathbb{Z}`. It is the rotation torus
+{name}`TauCeti.torusRotation`, which turns every coordinate by $`e^{-i\theta_j}`, at the constant
+angle $`-\theta`. -/
 def circleRotation (θ : Multiplicative (AddCircle (2 * π))) :
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) →L[ℝ] EuclideanSpace ℝ ι × EuclideanSpace ℝ ι :=
   torusRotation fun _ : ι ↦ -θ.toAdd
 
-/-- The rotation by `θ` is the rotation torus at the constant angle `-θ`. -/
+/-- The rotation by {lean}`θ` is the rotation torus at the constant angle $`-\theta`. -/
 theorem circleRotation_eq_torusRotation (θ : Multiplicative (AddCircle (2 * π))) :
     circleRotation (ι := ι) θ = torusRotation fun _ ↦ -θ.toAdd :=
   (rfl)
 
-/-- On a real representative `t` of the angle, `circleRotation` is the weight-model rotation by
-`t` in every coordinate. -/
+/-- On a real representative {lean}`t` of the angle, {name}`circleRotation` is the weight-model
+rotation by {lean}`t` in every coordinate. -/
 theorem circleRotation_ofAdd_coe (t : ℝ) :
     circleRotation (ι := ι) (.ofAdd (t : AddCircle (2 * π))) = weightRotation fun _ ↦ t := by
   rw [circleRotation, toAdd_ofAdd, ← AddCircle.coe_neg, torusRotation_coe]
@@ -109,17 +118,18 @@ theorem circleRotation_mul (θ θ' : Multiplicative (AddCircle (2 * π))) :
   -- The constant family of a sum of angles is the sum of the constant families (`Pi.add_def`).
   rfl
 
-/-- The circle acts on `ℂ^ι` by `θ • z = e^{iθ} z`. -/
+/-- The circle acts on $`\mathbb{C}^{\iota}` by $`\theta \bullet z = e^{i\theta} z`. -/
 local instance circleSMul : SMul (Multiplicative (AddCircle (2 * π)))
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :=
   ⟨fun θ z ↦ circleRotation θ z⟩
 
-/-- The action of the circle on `ℂ^ι` is the rotation `circleRotation`. -/
+/-- The action of the circle on $`\mathbb{C}^{\iota}` is the rotation {name}`circleRotation`. -/
 theorem smul_eq_circleRotation (θ : Multiplicative (AddCircle (2 * π)))
     (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) : θ • z = circleRotation θ z :=
   (rfl)
 
-/-- The rotations `z ↦ e^{iθ} z` form a linear action of the circle on `ℂ^ι`. -/
+/-- The rotations $`z \mapsto e^{i\theta} z` form a linear action of the circle on
+$`\mathbb{C}^{\iota}`. -/
 local instance circleDistribMulAction : DistribMulAction (Multiplicative (AddCircle (2 * π)))
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) where
   one_smul z := by rw [smul_eq_circleRotation, circleRotation_one, ContinuousLinearMap.id_apply]
@@ -137,7 +147,7 @@ local instance circleSMulCommClass : SMulCommClass (Multiplicative (AddCircle (2
 local instance circleIsMulCommutative : IsMulCommutative (Multiplicative (AddCircle (2 * π))) :=
   ⟨⟨mul_comm⟩⟩
 
-/-- The rotation `(θ, z) ↦ e^{iθ} z` is jointly smooth. -/
+/-- The rotation $`(\theta, z) \mapsto e^{i\theta} z` is jointly smooth. -/
 local instance circleContMDiffSMul :
     ContMDiffSMul 𝓘(ℝ) 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) ∞
       (Multiplicative (AddCircle (2 * π))) (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) where
@@ -155,11 +165,11 @@ theorem stdSymplecticForm_smul (θ : Multiplicative (AddCircle (2 * π)))
 
 /-! ### The fundamental vector fields and the moment map
 
-The Lie algebra of the circle is its tangent line `ℝ` at the identity, read in the charts of
-`ℝ / 2πℤ`: its elements are angular velocities. -/
+The Lie algebra of the circle is its tangent line $`\mathbb{R}` at the identity, read in the charts
+of $`\mathbb{R} / 2\pi\mathbb{Z}`: its elements are angular velocities. -/
 
-/-- The coordinate `ξ ↦ ξ` of the Lie algebra of the circle, the tangent line `ℝ` at the identity,
-whose elements are angular velocities. -/
+/-- The coordinate $`\xi \mapsto \xi` of the Lie algebra of the circle, the tangent line
+$`\mathbb{R}` at the identity, whose elements are angular velocities. -/
 def angularVelocity : Dual ℝ (GroupLieAlgebra 𝓘(ℝ) (Multiplicative (AddCircle (2 * π)))) :=
   LinearMap.id
 
@@ -167,7 +177,7 @@ theorem angularVelocity_apply (ξ : GroupLieAlgebra 𝓘(ℝ) (Multiplicative (A
     angularVelocity ξ = ξ :=
   (rfl)
 
-/-- A multiple `a • ξ` of the coordinate of the Lie algebra determines `a`. -/
+/-- A multiple $`a \cdot \xi` of the coordinate of the Lie algebra determines {lean}`a`. -/
 theorem smul_angularVelocity_inj {a b : ℝ} :
     a • angularVelocity = b • angularVelocity ↔ a = b := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ rfl⟩
@@ -175,8 +185,9 @@ theorem smul_angularVelocity_inj {a b : ℝ} :
   have h1 : a * 1 = b * 1 := LinearMap.congr_fun h (1 : ℝ)
   simpa using h1
 
-/-- **The fundamental vector fields of the circle are infinitesimal rotations.** The angular
-velocity `ξ` acts on `ℂ^ι` by `z ↦ i ξ z`, that is `(q, p) ↦ (-ξ p, ξ q)`. -/
+/-- *The fundamental vector fields of the circle are infinitesimal rotations.* The angular velocity
+{lean}`ξ` acts on $`\mathbb{C}^{\iota}` by $`z \mapsto i \xi z`, that is
+$`(q, p) \mapsto (-\xi p, \xi q)`. -/
 theorem fundamentalLinearMap_circle_apply
     (ξ : GroupLieAlgebra 𝓘(ℝ) (Multiplicative (AddCircle (2 * π))))
     (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
@@ -218,8 +229,8 @@ theorem fundamentalLinearMap_circle_apply
   funext
   exact neg_neg ξ
 
-/-- The **moment map of the circle action** on `ℂ^ι`: the quadratic moment map
-`μ(z)(ξ) = ½ ω(ξ_V z, z)` of the linear symplectic action. -/
+/-- The *moment map of the circle action* on $`\mathbb{C}^{\iota}`: the quadratic moment map
+$`\mu(z)(\xi) = \frac{1}{2} \omega(\xi_V z, z)` of the linear symplectic action. -/
 abbrev circleMomentMap (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     Dual ℝ (GroupLieAlgebra 𝓘(ℝ) (Multiplicative (AddCircle (2 * π)))) :=
   SymplecticForm.linearActionMomentMap 𝓘(ℝ) (Multiplicative (AddCircle (2 * π)))
@@ -232,8 +243,8 @@ theorem isEquivariantMomentMap_circleMomentMap :
       (circleMomentMap (ι := ι)) :=
   SymplecticForm.isEquivariantMomentMap_linearActionMomentMap _ stdSymplecticForm_smul
 
-/-- **The circle on `ℂⁿ` has moment map `μ(z) = -½ |z|²`**, with `|z|² = ‖q‖² + ‖p‖²`, in the
-coordinate `ξ` of the Lie algebra. -/
+/-- *The circle on $`\mathbb{C}^n` has moment map $`\mu(z) = -\frac{1}{2} |z|^2`*, with
+$`|z|^2 = \|q\|^2 + \|p\|^2`, in the coordinate $`\xi` of the Lie algebra. -/
 theorem circleMomentMap_eq_smul (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     circleMomentMap z = (-((‖z.1‖ ^ 2 + ‖z.2‖ ^ 2) / 2)) • angularVelocity := by
   refine LinearMap.ext fun ξ ↦ ?_
@@ -246,9 +257,9 @@ theorem circleMomentMap_eq_smul (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ
   simp only [conj_trivial, smul_eq_mul]
   ring
 
-/-! ### The shifted levels at `c = -½` -/
+/-! ### The shifted levels at $`c = -\frac{1}{2}` -/
 
-/-- The value `c = -½` of the moment map. -/
+/-- The value $`c = -\frac{1}{2}` of the moment map. -/
 abbrev c₀ : Dual ℝ (GroupLieAlgebra 𝓘(ℝ) (Multiplicative (AddCircle (2 * π)))) :=
   (-(1 / 2 : ℝ)) • angularVelocity
 
@@ -259,9 +270,10 @@ example : Subsingleton (Multiplicative (AddCircle (2 * π)) ⧸
 
 open SmoothTwoForm.IsEquivariantMomentMap
 
-/-- **The shifted level is the unit sphere.** At `c = -½`, the zero level of the shifted moment
-map `Ψ = μ - ι_O` on `ℂⁿ × O⁻`, where the coadjoint orbit `O` of `c` is a point, consists of the
-pairs whose first component lies on the unit sphere of `ℂⁿ`. -/
+/-- *The shifted level is the unit sphere.* At $`c = -\frac{1}{2}`, the zero level of the shifted
+moment map $`\Psi = \mu - \iota_O` on $`\mathbb{C}^n \times O^-`, where the coadjoint orbit $`O` of
+$`c` is a point, consists of the pairs whose first component lies on the unit sphere of
+$`\mathbb{C}^n`. -/
 theorem mem_levelSubMulAction_prod_neg_coadjointOrbitForm_iff_mem_sphere
     {p : (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) ×
       Multiplicative (AddCircle (2 * π)) ⧸
@@ -278,9 +290,10 @@ theorem mem_levelSubMulAction_prod_neg_coadjointOrbitForm_iff_mem_sphere
   rw [smul_angularVelocity_inj]
   constructor <;> intro h <;> linarith
 
-/-- **The moment map of the opposite sign has empty zero level.** On `ℂⁿ × O` with the unreversed
-form `ω + ω_KKS`, the zero level of `μ + ι_O` is `μ⁻¹(-c) × O = μ⁻¹(½) × O`, which is empty since
-`μ = -½ |z|² ≤ 0`. -/
+/-- *The moment map of the opposite sign has empty zero level.* On $`\mathbb{C}^n \times O` with the
+unreversed form $`\omega + \omega_{KKS}`, the zero level of $`\mu + \iota_O` is
+$`\mu^{-1}(-c) \times O = \mu^{-1}(\frac{1}{2}) \times O`, which is empty since
+$`\mu = -\frac{1}{2} |z|^2 \le 0`. -/
 theorem notMem_levelSubMulAction_prod_coadjointOrbitForm
     (p : (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) ×
       Multiplicative (AddCircle (2 * π)) ⧸

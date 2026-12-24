@@ -8,22 +8,26 @@ module
 import TauCeti.Computability.Jump.Basic
 import TauCeti.Computability.RE
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Turing reducibility of sets
 
 These examples exercise the set-level Turing reducibility API from a downstream module, through
 public statements only:
 
-* the halting set `(∅ : Set ℕ).jump` is Turing equivalent to its complement, although the
+* the halting set {lean}`(∅ : Set ℕ).jump` is Turing equivalent to its complement, although the
   complement is not c.e.: Turing reducibility does not see the asymmetry between a set and its
   complement;
-* finite sets, the column `{⟨x, e⟩ | x : ℕ}`, and `Set.univ` have the least degree `⊥`;
-* the halting set is a noncomputable subset of the computable set `Set.univ`, so inclusion does
-  not give Turing reducibility;
+* finite sets, the column $`\{\langle x, e\rangle \mid x \in \mathbb{N}\}`, and {name}`Set.univ`
+  have the least degree $`\bot`;
+* the halting set is a noncomputable subset of the computable set {name}`Set.univ`, so inclusion
+  does not give Turing reducibility;
 * the parity join of a set with its complement has the degree of the set;
-* the column `e` of the paired halting set `Z.pairedJump` is Turing equivalent to the halting
-  domain of the program numbered `e` relative to `Z`;
-* a computable change of presentation, the shift `{x | x + 1 ∈ A}`, is Turing reducible to `A`.
+* the column $`e` of the paired halting set {name}`Set.pairedJump` of $`Z` is Turing equivalent to
+  the halting domain of the program numbered $`e` relative to $`Z`;
+* a computable change of presentation, the shift $`\{x \mid x + 1 \in A\}`, is Turing reducible to
+  $`A`.
 -/
 
 open scoped Computability

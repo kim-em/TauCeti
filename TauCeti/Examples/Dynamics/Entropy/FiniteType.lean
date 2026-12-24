@@ -10,18 +10,21 @@ public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.LinearAlgebra.Matrix.Notation
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
 
+set_option doc.verso true
+
 /-!
 # Worked examples: entropy of subshifts of finite type
 
-* **Golden-mean shift.** The sequences on two symbols with no two consecutive `1`s form the
-  subshift of finite type with transition matrix `!![1,1;1,0]`. Its spectral radius is the
-  golden ratio, with positive eigenvector `(φ, 1)`, so its entropy is `log ((1 + √5) / 2)`.
-* **A symbol without successor.** For the relation "from `0` go anywhere, from `1` nowhere",
-  the symbol `1` has no successor and the subshift is the single sequence `0, 0, …`; the entropy
-  formula applies without pruning `1`, with transition matrix `!![1, 1; 0, 0]`.
-* **Full shift.** The relation that is always true gives the full shift, with the all-ones
-  transition matrix; its spectral radius is the size of the alphabet (eigenvector `1`),
-  recovering `coverEntropy_shift_nat`'s value `log (card α)`.
+* *Golden-mean shift.* The sequences on two symbols with no two consecutive $`1`s form the subshift
+  of finite type with transition matrix {lean}`!![1,1;1,0]`. Its spectral radius is the golden
+  ratio, with positive eigenvector $`(\varphi, 1)`, so its entropy is $`\log ((1 + \sqrt{5}) / 2)`.
+* *A symbol without successor.* For the relation "from $`0` go anywhere, from $`1` nowhere", the
+  symbol $`1` has no successor and the subshift is the single sequence $`0, 0, \ldots`; the entropy
+  formula applies without pruning $`1`, with transition matrix {lean}`!![1, 1; 0, 0]`.
+* *Full shift.* The relation that is always true gives the full shift, with the all-ones transition
+  matrix; its spectral radius is the size of the alphabet (eigenvector $`1`), recovering
+  {name (full := TauCeti.coverEntropy_shift_nat)}`coverEntropy_shift_nat`'s value
+  $`\log(\operatorname{card} \alpha)`.
 -/
 
 public section
@@ -31,7 +34,7 @@ open scoped Matrix goldenRatio
 
 namespace TauCeti.FiniteTypeEntropyExamples
 
-/-- The golden-mean relation: from `0` go anywhere, from `1` go to `0`. -/
+/-- The golden-mean relation: from $`0` go anywhere, from $`1` go to $`0`. -/
 def goldenMean (i j : Fin 2) : Bool :=
   i == 0 || j == 0
 
@@ -42,7 +45,7 @@ theorem goldenMean_row (i : Fin 2) : ∃ j, goldenMean i j :=
 theorem goldenMean_col (j : Fin 2) : ∃ i, goldenMean i j :=
   ⟨0, by simp [goldenMean]⟩
 
-/-- The transition matrix of the golden-mean relation is `!![1, 1; 1, 0]`. -/
+/-- The transition matrix of the golden-mean relation is {lean}`!![1, 1; 1, 0]`. -/
 theorem sftTransitionMatrix_goldenMean : sftTransitionMatrix ℝ goldenMean = !![1, 1; 1, 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [goldenMean]
@@ -72,25 +75,25 @@ example [UniformSpace (Fin 2)] [DiscreteUniformity (Fin 2)] :
   rw [coverEntropy_shift_sftOneSided, spectralRadius_goldenMean,
     ENNReal.log_ofReal_of_pos goldenRatio_pos]
 
-/-- The dead-end relation: from `0` go anywhere, from `1` nowhere. -/
+/-- The dead-end relation: from $`0` go anywhere, from $`1` nowhere. -/
 def deadEnd (i _j : Fin 2) : Bool :=
   i == 0
 
-/-- The symbol `1` has no successor for the dead-end relation. -/
+/-- The symbol $`1` has no successor for the dead-end relation. -/
 theorem not_exists_deadEnd_one : ¬ ∃ j, deadEnd 1 j := by
   simp [deadEnd]
 
-/-- The dead-end subshift is the single sequence `0, 0, …`. -/
+/-- The dead-end subshift is the single sequence $`0, 0, \ldots`. -/
 theorem sftOneSided_deadEnd : sftOneSided deadEnd = {fun _ ↦ 0} := by
   ext x
   simp only [mem_sftOneSided, deadEnd, beq_iff_eq, mem_singleton_iff, funext_iff]
 
-/-- The transition matrix of the dead-end relation is `!![1, 1; 0, 0]`. -/
+/-- The transition matrix of the dead-end relation is {lean}`!![1, 1; 0, 0]`. -/
 theorem sftTransitionMatrix_deadEnd : sftTransitionMatrix ℝ deadEnd = !![1, 1; 0, 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [deadEnd]
 
-/-- **Check.** The entropy formula applies to the dead-end relation, although `1` has no
+/-- *Check.* The entropy formula applies to the dead-end relation, although `1` has no
 successor: the entropy of the single sequence `0, 0, …` is `log` of the spectral radius of
 `!![1, 1; 0, 0]`. -/
 example [UniformSpace (Fin 2)] [DiscreteUniformity (Fin 2)] :

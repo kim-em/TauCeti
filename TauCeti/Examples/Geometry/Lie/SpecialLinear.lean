@@ -12,27 +12,30 @@ public import TauCeti.Geometry.Lie.Exponential.Matrix.Compatibility
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A non-exponential element of the real special linear group
 
-The native real group `SL₂(ℝ)` has a Lie-group exponential that misses the
-explicit element `diag(-2,-1/2)`. In fact no real matrix exponentiates to that matrix, even
-without a trace condition. The same element witnesses non-surjectivity for both the matrix
-exponential and the native Lie-group exponential.
+The native real group $`\operatorname{SL}_2(\mathbb{R})` has a Lie-group exponential that misses the
+explicit element $`\operatorname{diag}(-2,-1/2)`. In fact no real matrix exponentiates to that
+matrix, even without a trace condition. The same element witnesses non-surjectivity for both the
+matrix exponential and the native Lie-group exponential.
 
 ## Main declarations
 
-* `TauCeti.Lie.SL2.negativeDiagonal`: the determinant-one negative diagonal.
-* `TauCeti.Lie.SL2.coe_negativeDiagonal`: its underlying matrix.
-* `TauCeti.Lie.SL2.exp_ne_negativeDiagonal`: exclusion from the real matrix exponential.
-* `TauCeti.Lie.SL2.negativeDiagonal_ne_one`: the element is nontrivial.
-* `TauCeti.Lie.SL2.lieExp_ne_negativeDiagonal`: exclusion from the native exponential.
-* `TauCeti.Lie.SL2.lieExp_not_surjective`: native exponential non-surjectivity.
+* {forward}`TauCeti.Lie.SL2.negativeDiagonal`: the determinant-one negative diagonal.
+* {forward}`TauCeti.Lie.SL2.coe_negativeDiagonal`: its underlying matrix.
+* {forward}`TauCeti.Lie.SL2.exp_ne_negativeDiagonal`: exclusion from the real matrix exponential.
+* {forward}`TauCeti.Lie.SL2.negativeDiagonal_ne_one`: the element is nontrivial.
+* {forward}`TauCeti.Lie.SL2.lieExp_ne_negativeDiagonal`: exclusion from the native exponential.
+* {forward}`TauCeti.Lie.SL2.lieExp_not_surjective`: native exponential non-surjectivity.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, GTM 222
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, GTM 222
   (2015), Section 3.7, Definition 3.40 and Example 3.41, for matrix-group exponentials and
   non-surjectivity. Example 3.41 uses a different, nondiagonalizable matrix.
 -/
@@ -43,7 +46,7 @@ open scoped Matrix
 
 namespace TauCeti.Lie.SL2
 
-/-- The native special-linear element with diagonal entries `-2` and `-1/2`. -/
+/-- The native special-linear element with diagonal entries $`-2` and $`-1/2`. -/
 def negativeDiagonal : Matrix.SpecialLinearGroup (Fin 2) ℝ :=
   ⟨Matrix.diagonal ![-2, -(1 / 2)], by norm_num [Matrix.det_fin_two]⟩
 
@@ -79,7 +82,8 @@ attribute [local instance] Matrix.linftyOpTopologicalSpace
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- The actual native `SL₂(ℝ)` exponential misses the negative diagonal element. -/
+/-- The actual native $`\operatorname{SL}_2(\mathbb{R})` exponential misses the negative diagonal
+element. -/
 theorem lieExp_ne_negativeDiagonal
     (X : LeftInvariantDerivation
       𝓘(ℝ, Matrix.SpecialLinearGroup.Model (Fin 2) ℝ)

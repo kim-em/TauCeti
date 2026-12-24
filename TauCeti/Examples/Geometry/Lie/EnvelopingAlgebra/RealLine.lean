@@ -12,22 +12,29 @@ public import TauCeti.Geometry.Lie.Subgroup.Commutative
 public import TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation
 public import TauCeti.Geometry.Manifold.Algebra.TypeTags
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: on the real line, `X²` is nonzero but kills the affine functions
+# Check: on the real line, $`X^2` is nonzero but kills the affine functions
 
-Let `G = ℝ`, written multiplicatively as `Multiplicative ℝ` so that Mathlib's left-invariant
-derivations apply, and let `X` be a left-invariant derivation of `C^∞(ℝ)`, such as `d/dx`.
+Let $`G = \mathbb{R}`, written multiplicatively as {lean}`Multiplicative ℝ` so that Mathlib's
+left-invariant derivations apply, and let $`X` be a left-invariant derivation of
+$`C^{\infty}(\mathbb{R})`, such as $`\frac{d}{dx}`.
 
-* `X` sends every affine function `x ↦ a + b x` to a constant function: translating an affine
-  function changes it by a constant, which `X` kills, so by left invariance `X f` is constant
-  (`TauCeti.Examples.RealLineEnveloping.apply_eq_of_affine`). Hence `X²`, acting through
-  `TauCeti.envelopingAction`, is `0` on the affine functions, the polynomials of degree at most one
-  (`TauCeti.Examples.RealLineEnveloping.envelopingAction_ι_mul_ι_apply_eq_zero_of_affine`).
-* For `X ≠ 0` (such `X` exist, `TauCeti.Examples.RealLineEnveloping.exists_ne_zero`), the element
-  `X²` of `U(𝔤)` is nonzero, since `U(𝔤)` of the abelian `𝔤` is a polynomial ring, and the action
-  of `U(𝔤)` on all of `C^∞(ℝ)` is faithful (`TauCeti.envelopingAction_injective`), so `X²` acts by
-  a nonzero operator (`TauCeti.Examples.RealLineEnveloping.envelopingAction_ι_mul_ι_ne_zero`).
+* $`X` sends every affine function $`x \mapsto a + b x` to a constant function: translating an
+  affine function changes it by a constant, which $`X` kills, so by left invariance $`X(f)` is
+  constant ({forward}`TauCeti.Examples.RealLineEnveloping.apply_eq_of_affine`). Hence $`X^2`, acting
+  through {name}`TauCeti.envelopingAction`, is $`0` on the affine functions, the polynomials of
+  degree at most one
+  ({forward}`TauCeti.Examples.RealLineEnveloping.envelopingAction_ι_mul_ι_apply_eq_zero_of_affine`).
+* For $`X \ne 0` (such $`X` exist, {forward}`TauCeti.Examples.RealLineEnveloping.exists_ne_zero`),
+  the element $`X^2` of $`U(\mathfrak{g})` is nonzero, since $`U(\mathfrak{g})` of the abelian
+  $`\mathfrak{g}` is a polynomial ring, and the action of $`U(\mathfrak{g})` on all of
+  $`C^{\infty}(\mathbb{R})` is faithful ({name}`TauCeti.envelopingAction_injective`), so $`X^2` acts
+  by a nonzero operator
+  ({forward}`TauCeti.Examples.RealLineEnveloping.envelopingAction_ι_mul_ι_ne_zero`).
 
 So faithfulness needs the action on all smooth functions, not on a finite-dimensional space of
 them.
@@ -46,7 +53,8 @@ abbrev RealLine : Type := Multiplicative ℝ
 
 variable (X : LeftInvariantDerivation 𝓘(ℝ, ℝ) RealLine)
 
-/-- **A left-invariant derivation of `ℝ` sends an affine function to a constant function.** -/
+/-- *A left-invariant derivation of $`\mathbb{R}` sends an affine function to a constant function.*
+-/
 theorem apply_eq_of_affine {f : C^∞⟮𝓘(ℝ, ℝ), RealLine; ℝ⟯} {a b : ℝ}
     (hf : ∀ x, f x = a + b * x.toAdd) (g : RealLine) : X f g = X f 1 := by
   have hcomp : f.comp (𝑳 𝓘(ℝ, ℝ) g) =
@@ -62,14 +70,15 @@ theorem apply_eq_of_affine {f : C^∞⟮𝓘(ℝ, ℝ), RealLine; ℝ⟯} {a b :
     LeftInvariantDerivation.map_algebraMap, add_zero] at h
   exact h
 
-/-- A left-invariant derivation of `ℝ` sends an affine function to the constant `X f 1`. -/
+/-- A left-invariant derivation of $`\mathbb{R}` sends an affine function to the constant
+{lean}`X f 1`. -/
 theorem apply_eq_algebraMap_of_affine {f : C^∞⟮𝓘(ℝ, ℝ), RealLine; ℝ⟯} {a b : ℝ}
     (hf : ∀ x, f x = a + b * x.toAdd) :
     X f = algebraMap ℝ C^∞⟮𝓘(ℝ, ℝ), RealLine; ℝ⟯ (X f 1) := by
   ext g
   exact apply_eq_of_affine X hf g
 
-/-- **`X²` kills the affine functions**, the polynomials of degree at most one. -/
+/-- *$`X^2` kills the affine functions*, the polynomials of degree at most one. -/
 theorem envelopingAction_ι_mul_ι_apply_eq_zero_of_affine {f : C^∞⟮𝓘(ℝ, ℝ), RealLine; ℝ⟯} {a b : ℝ}
     (hf : ∀ x, f x = a + b * x.toAdd) :
     envelopingAction 𝓘(ℝ, ℝ) RealLine
@@ -87,7 +96,7 @@ theorem exists_ne_zero : ∃ X : LeftInvariantDerivation 𝓘(ℝ, ℝ) RealLine
   obtain ⟨v, hv⟩ := exists_ne (0 : GroupLieAlgebra 𝓘(ℝ, ℝ) RealLine)
   exact ⟨e.symm v, by simpa using hv⟩
 
-/-- **`X²` acts by a nonzero operator on `C^∞(ℝ)` for `X ≠ 0`.** -/
+/-- *$`X^2` acts by a nonzero operator on $`C^{\infty}(\mathbb{R})` for $`X \ne 0`.* -/
 theorem envelopingAction_ι_mul_ι_ne_zero (hX : X ≠ 0) :
     envelopingAction 𝓘(ℝ, ℝ) RealLine
       (UniversalEnvelopingAlgebra.ι ℝ X * UniversalEnvelopingAlgebra.ι ℝ X) ≠ 0 := by

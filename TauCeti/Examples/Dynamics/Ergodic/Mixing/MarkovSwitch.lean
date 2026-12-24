@@ -10,21 +10,26 @@ public import TauCeti.Dynamics.Ergodic.MixingOfOrder
 public import TauCeti.Probability.MarkovChain.Examples.Cycle
 public import TauCeti.Probability.Process.PathLaw.Shift
 import TauCeti.Dynamics.Ergodic.IsomorphicModNull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked example: the Markov chain that always switches state
 
-The Markov kernel `TauCeti.Probability.cycleKernel 2` on two states always switches state, and
-the uniform law `π` on `Fin 2` is invariant for it. Its stationary path law
-`markovChainLaw π (cycleKernel 2)` is carried by the two alternating paths
-`k ↦ x + k`, each with mass `1/2`: the chain is the two-point periodic chain.
+The Markov kernel {lean}`TauCeti.Probability.cycleKernel 2` on two states always switches state, and
+the uniform law $`\pi` on {lean}`Fin 2` is invariant for it. Its stationary path law
+$`\operatorname{markovChainLaw}(\pi, \operatorname{cycleKernel}(2))` is carried by the two
+alternating paths $`k \mapsto x + k`, each with mass $`1/2`: the chain is the two-point periodic
+chain.
 
-The one-sided shift on this law is ergodic (`TauCeti.Examples.MarkovSwitch.ergodic_shift`), as a
-factor of the ergodic rotation `x ↦ x + 1` of `Fin 2` through the trajectory map. It is not mixing
-(`TauCeti.Examples.MarkovSwitch.not_isMixingOfOrder_one_shift`): for `A = {x | x 0 = 0}` the
-correlation `μ.real (A ∩ shift^[n] ⁻¹' A)` is `1/2` for even `n` and `0` for odd `n`
-(`TauCeti.Examples.MarkovSwitch.measureReal_inter_preimage_shift_iterate`), with no limit, while
-mixing would force the limit `μ.real A * μ.real A = 1/4`.
+The one-sided shift on this law is ergodic ({forward}`TauCeti.Examples.MarkovSwitch.ergodic_shift`),
+as a factor of the ergodic rotation $`x \mapsto x + 1` of {lean}`Fin 2` through the trajectory map.
+It is not mixing ({forward}`TauCeti.Examples.MarkovSwitch.not_isMixingOfOrder_one_shift`): for
+$`A = \{x \mid x(0) = 0\}` the correlation the real-valued measure
+$`\mu(A \cap (\operatorname{shift}^{[n]})^{-1}(A))` is $`1/2` for even $`n` and $`0` for odd $`n`
+({forward}`TauCeti.Examples.MarkovSwitch.measureReal_inter_preimage_shift_iterate`), with no limit,
+while mixing would force the limit $`\mu(A) \cdot \mu(A) = 1/4` (with real-valued measures).
 -/
 
 public section
@@ -42,11 +47,11 @@ noncomputable abbrev unif : Measure (Fin 2) :=
 noncomputable abbrev pathLaw : Measure (ℕ → Fin 2) :=
   markovChainLaw unif (cycleKernel 2)
 
-/-- The periodic trajectory `k ↦ x + k` of the switching chain started at `x`. -/
+/-- The periodic trajectory $`k \mapsto x + k` of the switching chain started at {lean}`x`. -/
 def traj (x : Fin 2) (k : ℕ) : Fin 2 :=
   x + (k : Fin 2)
 
-/-- The trajectory started at `x` is at `x + k` at time `k`. -/
+/-- The trajectory started at {lean}`x` is at $`x + k` at time {lean}`k`. -/
 @[simp]
 theorem traj_apply (x : Fin 2) (k : ℕ) : traj x k = x + (k : Fin 2) :=
   (rfl)
@@ -54,7 +59,7 @@ theorem traj_apply (x : Fin 2) (k : ℕ) : traj x k = x + (k : Fin 2) :=
 theorem measurable_traj : Measurable traj :=
   measurable_pi_iff.2 fun _ ↦ measurable_of_countable _
 
-/-- Each state has mass `1/2` under the uniform law. -/
+/-- Each state has mass $`1/2` under the uniform law. -/
 theorem unif_singleton (x : Fin 2) : unif {x} = 1 / 2 := by
   simp [unif, uniformOn_univ]
 
@@ -63,13 +68,13 @@ map. -/
 theorem pathLaw_eq_map : pathLaw = unif.map traj :=
   markovChainLaw_cycleKernel 2 unif
 
-/-- The trajectory map turns the rotation `x ↦ x + 1` into the shift. -/
+/-- The trajectory map turns the rotation $`x \mapsto x + 1` into the shift. -/
 theorem shift_traj (x : Fin 2) : shift (Fin 2) (traj x) = traj (x + 1) := by
   funext k
   simp only [shift_apply, traj_apply, Nat.cast_add, Nat.cast_one]
   abel
 
-/-- The rotation `x ↦ x + 1` of two equiprobable states is ergodic. -/
+/-- The rotation $`x \mapsto x + 1` of two equiprobable states is ergodic. -/
 theorem ergodic_add_one : Ergodic (fun x : Fin 2 ↦ x + 1) unif := by
   -- transport the ergodic flip `not` of `Bool` along `Bool ≃ Fin 2`
   have hmp : MeasurePreserving finTwoEquiv.symm ((2 : ℝ≥0∞)⁻¹ • Measure.count) unif := by
@@ -80,21 +85,21 @@ theorem ergodic_add_one : Ergodic (fun x : Fin 2 ↦ x + 1) unif := by
   exact hmp.ergodic_of_ergodic_semiconj (ergodic_not_count.smul_measure _)
     (measurable_of_countable _) fun b ↦ by cases b <;> decide
 
-/-- The trajectory map is a factor map from the rotation of `Fin 2` onto the shift on the path
+/-- The trajectory map is a factor map from the rotation of {lean}`Fin 2` onto the shift on the path
 law. -/
 theorem isFactorMap_traj : IsFactorMap traj (fun x : Fin 2 ↦ x + 1) (shift (Fin 2)) unif pathLaw :=
   IsFactorMap.of_semiconj ⟨measurable_traj, pathLaw_eq_map.symm⟩ fun x ↦ (shift_traj x).symm
 
-/-- **Check.** The shift on the stationary path law of the switching chain is ergodic. -/
+/-- *Check.* The shift on the stationary path law of the switching chain is ergodic. -/
 theorem ergodic_shift : Ergodic (shift (Fin 2)) pathLaw :=
   isFactorMap_traj.ergodic ergodic_add_one measurable_shift
 
-/-- The event that the chain starts in state `0` is measurable. -/
+/-- The event that the chain starts in state $`0` is measurable. -/
 theorem measurableSet_setOf_apply_zero_eq_zero : MeasurableSet {x : ℕ → Fin 2 | x 0 = 0} :=
   measurable_pi_apply 0 (measurableSet_singleton 0)
 
-/-- The correlation of `A = {x | x 0 = 0}` with its preimage under `shift^[n]` is `1/2` for even
-`n` and `0` for odd `n`. -/
+/-- The correlation of $`A = \{x \mid x(0) = 0\}` with its preimage under
+{lean}`(shift (Fin 2))^[n]` is $`1/2` for even {lean}`n` and $`0` for odd {lean}`n`. -/
 theorem measureReal_inter_preimage_shift_iterate (n : ℕ) :
     pathLaw.real ({x | x 0 = 0} ∩ (shift (Fin 2))^[n] ⁻¹' {x | x 0 = 0}) =
       if Even n then 1 / 2 else 0 := by
@@ -119,8 +124,8 @@ theorem measureReal_inter_preimage_shift_iterate (n : ℕ) :
       exact fun h ↦ hn (even_iff_two_dvd.2 h)
     simp [h2, hn]
 
-/-- **Check.** The shift on the stationary path law of the switching chain is not mixing: the
-correlation of `{x | x 0 = 0}` with itself does not converge to `1/4`. -/
+/-- *Check.* The shift on the stationary path law of the switching chain is not mixing: the
+correlation of {lean}`{x : ℕ → Fin 2 | x 0 = 0}` with itself does not converge to $`1/4`. -/
 theorem not_isMixingOfOrder_one_shift : ¬ IsMixingOfOrder (shift (Fin 2)) pathLaw 1 := by
   intro h
   have hmix := mixingAlong_iterateMulAct_iff.1 (isMixingOfOrder_one_iff.1 h).2

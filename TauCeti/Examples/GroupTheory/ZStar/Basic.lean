@@ -9,15 +9,18 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
 import TauCeti.GroupTheory.ZStar.Basic
 
+set_option doc.verso true
+
 /-!
-# Regression examples: the subgroup `Z*(G)`
+# Regression examples: the subgroup $`Z\cdot(G)`
 
-These examples exercise `TauCeti.GroupTheory.ZStar.Basic` at the prime `2`:
+These examples exercise {module}`TauCeti.GroupTheory.ZStar.Basic` at the prime $`2`:
 
-* in `S₃` the transposition `(0 1)` is not central, but it lies in `Z*(S₃)`: every commutator
-  with it is an even permutation, and `A₃` has odd order `3`;
-* in the dihedral group `D₈` of order eight, a `2`-group, `Z*(D₈)` is the centre, so the
-  reflection `sr 0` does not lie in it, while the rotation `r 2` does.
+* in $`S_3` the transposition $`(0\ 1)` is not central, but it lies in $`Z\cdot(S_3)`: every
+  commutator with it is an even permutation, and $`A_3` has odd order $`3`;
+* in the dihedral group $`D_8` of order eight, a $`2`-group, $`Z\cdot(D_8)` is the centre, so the
+  reflection $`\operatorname{sr}(0)` does not lie in it, while the rotation $`\operatorname{r}(2)`
+  does.
 -/
 
 open Equiv TauCeti

@@ -11,15 +11,17 @@ import TauCeti.Algebra.QuadraticAlgebra.Ideal
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
 import TauCeti.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+
 /-!
 # Coordinates, extended ideals and quadratic-algebra determinants
 
-The native basis `(1, ω)` of `QuadraticAlgebra ℤ (-1) 0` identifies the two coordinates without
-identifying their multiplication with coordinatewise multiplication. These examples compute a
-coefficient matrix and its quotient reduction, distinguish extended ideals from `(1 + ω)`, and
-show why taking a determinant does not commute with splitting coordinates.
-Two rational quadratic-algebra matrices use the relation `ω² = 2`: their determinants are
-zero and one, with the latter having actual basis coordinates `(1, 0)`.
+The native basis $`(1, \omega)` of {lean}`QuadraticAlgebra ℤ (-1) 0` identifies the two coordinates
+without identifying their multiplication with coordinatewise multiplication. These examples compute
+a coefficient matrix and its quotient reduction, distinguish extended ideals from $`(1 + \omega)`,
+and show why taking a determinant does not commute with splitting coordinates. Two rational
+quadratic-algebra matrices use the relation $`\omega^2 = 2`: their determinants are zero and one,
+with the latter having actual basis coordinates $`(1, 0)`.
 -/
 
 open QuadraticAlgebra Matrix

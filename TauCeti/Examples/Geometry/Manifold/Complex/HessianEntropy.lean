@@ -7,11 +7,13 @@ module
 
 import TauCeti.Geometry.Manifold.Complex.HessianEntropy
 
+set_option doc.verso true
+
 /-!
 # Constant log-density in the complex Hessian entropy bound
 
-For `F = a` constant, volume normalization gives the mass `exp(n a)` and the entropy
-`exp(n a) |a|^p`. The mass bound specializes to a scalar inequality for `a`.
+For $`F = a` constant, volume normalization gives the mass $`\exp(n a)` and the entropy
+$`\exp(n a) |a|^p`. The mass bound specializes to a scalar inequality for $`a`.
 -/
 
 open Module TauCeti

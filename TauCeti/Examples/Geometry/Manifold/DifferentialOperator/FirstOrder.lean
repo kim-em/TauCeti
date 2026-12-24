@@ -10,41 +10,45 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.FirstOrder
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.RingTheory.Derivation.Lie
 
+set_option doc.verso true
+
 /-!
 # Checks for derivations, vector fields and first-order operators on the line
 
-On the real line `ℝ`, with coordinate `x` and the derivation `∂ = d/dx` of `C^∞(ℝ)`, this file
-computes small examples of the dictionary between derivations and vector fields
-(`TauCeti.derivationEquivSmoothVectorField`), of its complexification
-(`TauCeti.complexDerivationEquivComplexifiedVectorField`), and of the splitting of a first-order
-operator into a vector field and its value on `1`
-(`TauCeti.firstOrderOperatorsEquivSmoothVectorFieldProd`). Each pins down a convention or
+On the real line $`\mathbb{R}`, with coordinate $`x` and the derivation $`\partial = d/dx` of
+$`C^{\infty}(\mathbb{R})`, this file computes small examples of the dictionary between derivations
+and vector fields ({name}`TauCeti.derivationEquivSmoothVectorField`), of its complexification
+({name}`TauCeti.complexDerivationEquivComplexifiedVectorField`), and of the splitting of a
+first-order operator into a vector field and its value on $`1`
+({name}`TauCeti.firstOrderOperatorsEquivSmoothVectorFieldProd`). Each pins down a convention or
 separates two notions that are easy to conflate.
 
-* **Inverse evaluation.** For `δ = ∂` and `f = x²`, both `(δ f)(3)` and `df₃(X₃)`, with `X` the
-  vector field of `δ`, equal `6`.
-* **Multiplying by a function.** The derivation `(2 + x) ∂` has vector field `5 ∂` at `x = 3`, and
-  its value on `x²` there is `30 = 5 · 6`.
-* **The bracket.** For `X = x ∂` and `Y = ∂`, the commutator is `⁅X, Y⁆ = -∂`, both as derivations
-  and as the Lie bracket of vector fields; on the function `x` it gives `-1`, and the reversed
-  bracket gives `+1`.
-* **Complex derivations.** The complex derivation corresponding to `1 ⊗ ∂ + i ⊗ 2∂` acts on
-  `u + i v` by `X u - Y v + i (Y u + X v)`; on `x² + i x` at `x = 3` this is
-  `4 + 13 i = (1 + 2 i)(6 + i)`. Multiplying the function `1` twice by `i` gives `-1`, so `i`
-  acts neither as the identity nor as zero. Complex conjugation of functions is real-linear but
-  sends `i · 1` to `-i`, not to `i · conj 1 = i`, so it is not complex-linear, as the complex
-  scalar splitting of first-order operators requires.
-* **The first-order splitting.** The operator `D = ∂ + 3` has `D 1 = 3` and vector field `∂`; at
-  `x = 2` it sends `x²` to `16 = 4 + 12`, the derivative along the field plus the multiplication
-  term.
-* **Symbol conventions.** At the covector `ξ = 2`, the principal symbol of `∂` is `2` in the
-  geometric convention (`TauCeti.smoothPrincipalSymbol`) and `2 i` in the Fourier convention of
-  pseudodifferential operators (`TauCeti.ClassicalSymbol.ofDifferentialOperator`), where `∂ⱼ` has
-  symbol `i ξⱼ`.
+* *Inverse evaluation.* For $`\delta = \partial` and $`f = x^2`, both $`(\delta f)(3)` and
+  $`df_3(X_3)`, with $`X` the vector field of $`\delta`, equal $`6`.
+* *Multiplying by a function.* The derivation $`(2 + x) \partial` has vector field $`5 \partial` at
+  $`x = 3`, and its value on $`x^2` there is $`30 = 5 \cdot 6`.
+* *The bracket.* For $`X = x \partial` and $`Y = \partial`, the commutator is $`[X, Y] = -\partial`,
+  both as derivations and as the Lie bracket of vector fields; on the function $`x` it gives $`-1`,
+  and the reversed bracket gives $`+1`.
+* *Complex derivations.* The complex derivation corresponding to
+  $`1 \otimes \partial + i \otimes 2\partial` acts on $`u + i v` by $`X u - Y v + i (Y u + X v)`; on
+  $`x^2 + i x` at $`x = 3` this is $`4 + 13 i = (1 + 2 i)(6 + i)`. Multiplying the function $`1`
+  twice by $`i` gives $`-1`, so $`i` acts neither as the identity nor as zero. Complex conjugation
+  of functions is real-linear but sends $`i \cdot 1` to $`-i`, not to
+  $`i \cdot \operatorname{conj}(1) = i`, so it is not complex-linear, as the complex scalar
+  splitting of first-order operators requires.
+* *The first-order splitting.* The operator $`D = \partial + 3` has $`D(1) = 3` and vector field
+  $`\partial`; at $`x = 2` it sends $`x^2` to $`16 = 4 + 12`, the derivative along the field plus
+  the multiplication term.
+* *Symbol conventions.* At the covector $`\xi = 2`, the principal symbol of $`\partial` is $`2` in
+  the geometric convention ({name}`TauCeti.smoothPrincipalSymbol`) and $`2 i` in the Fourier
+  convention of pseudodifferential operators
+  ({name}`TauCeti.ClassicalSymbol.ofDifferentialOperator`), where $`\partial_j` has symbol
+  $`i \xi_j`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §3 (derivations and vector fields) and §19 (linear differential operators).
 -/
 
@@ -57,32 +61,33 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 namespace TauCeti.FirstOrderExample
 
-/-- The coordinate function `x` on `ℝ`, the identity map `ContMDiffMap.id`. -/
+/-- The coordinate function $`x` on $`\mathbb{R}`, the identity map {name}`ContMDiffMap.id`. -/
 noncomputable abbrev coord : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ := ContMDiffMap.id
 
-/-- The function `x²` on `ℝ`, the square `coord ^ 2` in the ring `C^∞(ℝ)`. -/
+/-- The function $`x^2` on $`\mathbb{R}`, the square {lean}`coord ^ 2` in the ring
+$`C^{\infty}(\mathbb{R})`. -/
 noncomputable abbrev coordSq : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ := coord ^ 2
 
-/-- The function `2 + x` on `ℝ`. -/
+/-- The function $`2 + x` on $`\mathbb{R}`. -/
 def twoAddCoord : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ :=
   ⟨fun x ↦ 2 + x, (contDiff_const.add contDiff_id).contMDiff⟩
 
-/-- The function `twoAddCoord` is `x ↦ 2 + x`. -/
+/-- The function {name}`twoAddCoord` is $`x \mapsto 2 + x`. -/
 @[simp]
 theorem coe_twoAddCoord : ⇑twoAddCoord = fun x ↦ 2 + x :=
   funext fun _ ↦ rfl
 
-/-- The derivation `∂ = d/dx` of `C^∞(ℝ)`. -/
+/-- The derivation $`\partial = d/dx` of $`C^{\infty}(\mathbb{R})`. -/
 noncomputable abbrev dx : Derivation ℝ C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ :=
   lineDerivation ℝ (1 : ℝ)
 
-/-- `∂ x = 1`. -/
+/-- $`\partial x = 1`. -/
 theorem dx_coord : dx coord = 1 := by
   ext x
   rw [lineDerivation_one_apply_eq_deriv]
   simp [coord]
 
-/-- `(∂ x²)(3) = 6`. -/
+/-- $`(\partial x^2)(3) = 6`. -/
 theorem dx_coordSq_three : dx coordSq 3 = 6 := by
   rw [lineDerivation_one_apply_eq_deriv]
   norm_num
@@ -102,7 +107,7 @@ example : (twoAddCoord • dx).vectorField 3 = (5 : ℝ) • dx.vectorField 3 :=
 example : (twoAddCoord • dx) coordSq 3 = 30 := by
   norm_num [dx_coordSq_three, -Derivation.leibniz_pow]
 
-/-- The commutator `⁅x ∂, ∂⁆ = -∂`. -/
+/-- The commutator $`[x \partial, \partial] = -\partial`. -/
 theorem lie_coord_smul_dx : ⁅coord • dx, dx⁆ = -dx := by
   have h := dx.lie_smul_smul coord 1
   rw [one_smul] at h
@@ -125,11 +130,12 @@ example : ⁅dx, coord • dx⁆ coord = 1 := by
 
 /-! ### Complex derivations and complexified vector fields -/
 
-/-- The complex-valued function `x² + i x` on `ℝ`. -/
+/-- The complex-valued function $`x^2 + i x` on $`\mathbb{R}`. -/
 noncomputable def coordSqAddIMulCoord : C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ, ℂ), ℂ⟯ :=
   ContMDiffMap.ofReal coordSq + Complex.I • ContMDiffMap.ofReal coord
 
-/-- The complex derivation corresponding to `1 ⊗ X + i ⊗ Y` for `X = ∂` and `Y = 2∂`. -/
+/-- The complex derivation corresponding to $`1 \otimes X + i \otimes Y` for $`X = \partial` and
+$`Y = 2\partial`. -/
 noncomputable def dxAddIMulTwoDx :
     Derivation ℂ C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ, ℂ), ℂ⟯ C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ, ℂ), ℂ⟯ :=
   complexDerivationEquivComplexifiedVectorField.symm
@@ -168,7 +174,8 @@ example : Complex.I • Complex.I • (1 : C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ, ℂ
   have := congr($h 0)
   norm_num [Complex.ext_iff] at this
 
-/-- Complex conjugation sends `i · 1` to `-i`, not to `i · conj 1 = i`. -/
+/-- Complex conjugation sends $`i \cdot 1` to $`-i`, not to $`i \cdot \operatorname{conj}(1) = i`.
+-/
 theorem conj_I_smul_one_ne :
     ContMDiffMap.conj (Complex.I • (1 : C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ, ℂ), ℂ⟯)) ≠
       Complex.I • ContMDiffMap.conj 1 := fun h ↦ by
@@ -184,11 +191,11 @@ example : ¬∃ L : C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C
 
 /-! ### The first-order splitting -/
 
-/-- The first-order operator `∂ + 3` on `C^∞(ℝ)`. -/
+/-- The first-order operator $`\partial + 3` on $`C^{\infty}(\mathbb{R})`. -/
 noncomputable def dxAddThree : firstOrderOperators ℝ C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ :=
   (firstOrderOperatorsEquivDerivationProd ℝ C^∞⟮𝓘(ℝ), ℝ; ℝ⟯).symm (dx, 3)
 
-/-- `(∂ + 3) f = f' + 3 f`. -/
+/-- $`(\partial + 3) f = f' + 3 f`. -/
 theorem dxAddThree_apply (f : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) (x : ℝ) :
     dxAddThree.val f x = deriv f x + 3 * f x := by
   have h₃ : (3 : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) x = 3 := map_ofNat (ContMDiffMap.evalRingHom x) 3
@@ -199,12 +206,12 @@ example (x : ℝ) : dxAddThree.val 1 x = 3 := by
   rw [dxAddThree_apply]
   simp
 
-/-- The algebraic splitting of `∂ + 3` is `(∂, 3)`. -/
+/-- The algebraic splitting of $`\partial + 3` is $`(\partial, 3)`. -/
 theorem firstOrderOperatorsEquivDerivationProd_dxAddThree :
     firstOrderOperatorsEquivDerivationProd ℝ C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ dxAddThree = (dx, 3) :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- The vector field of `∂ + 3` is that of `∂`. -/
+/-- The vector field of $`\partial + 3` is that of $`\partial`. -/
 theorem fst_firstOrderOperatorsEquivSmoothVectorFieldProd_dxAddThree (x : ℝ) :
     (firstOrderOperatorsEquivSmoothVectorFieldProd dxAddThree).1 x = dx.vectorField x := by
   rw [firstOrderOperatorsEquivSmoothVectorFieldProd_fst_apply,
@@ -233,7 +240,8 @@ example (x : ℝ) :
   -- do not fire; the value `(2 • id) 1` of the covector on the field `1` is `2 * 1` by definition.
   (smoothPrincipalSymbol_lineDerivation (1 : ℝ) x _).trans (mul_one 2)
 
-/-- The derivation `∂` of `C^∞(ℝ¹)`, along the unit vector of `ℝ¹ = CoordinateSpace 1`. -/
+/-- The derivation $`\partial` of $`C^{\infty}(\mathbb{R}^1)`, along the unit vector of
+$`\mathbb{R}^1` = {lean}`CoordinateSpace 1`. -/
 noncomputable abbrev dx₁ : Derivation ℝ C^∞⟮𝓘(ℝ, CoordinateSpace 1), CoordinateSpace 1; ℝ⟯
     C^∞⟮𝓘(ℝ, CoordinateSpace 1), CoordinateSpace 1; ℝ⟯ :=
   lineDerivation ℝ (EuclideanSpace.single 0 1)

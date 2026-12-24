@@ -13,37 +13,39 @@ import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Clique.Translation
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 
+set_option doc.verso true
+
 /-!
 # Regression examples: small Ramsey numbers of complete graphs
 
-These examples exercise the graph Ramsey numbers `R(f) = ramseyNumber f` from a downstream module,
-through public statements only.
+These examples exercise the graph Ramsey numbers $`R(f) = \operatorname{ramseyNumber}(f)` from a
+downstream module, through public statements only.
 
-* *Values from the definition.* The two-colour numbers `R(s, t)` for `s, t ≤ 4` other than
-  `R(4, 4)`; the number `2` with no colours, the demand itself with one colour, and three-colour
-  numbers with a demand `0`, `1` or `2`. The pentagon, with its sides in one colour and its
+* _Values from the definition._ The two-colour numbers $`R(s, t)` for $`s, t \le 4` other than
+  $`R(4, 4)`; the number $`2` with no colours, the demand itself with one colour, and three-colour
+  numbers with a demand $`0`, $`1` or $`2`. The pentagon, with its sides in one colour and its
   diagonals in the other, shows that six vertices are needed for a monochromatic triangle. With
   infinitely many colours the finite Ramsey theorem fails: colouring distinct edges distinctly
-  leaves no monochromatic triangle on any number of vertices, so the infimum is `0`.
-* *Upper bounds.* The bounds on `R(3, 3)`, `R(3, 4)`, `R(3, 5)`, `R(4, 4)` and `R(3, 3, 3)`
+  leaves no monochromatic triangle on any number of vertices, so the infimum is $`0`.
+* _Upper bounds._ The bounds on $`R(3, 3)`, $`R(3, 4)`, $`R(3, 5)`, $`R(4, 4)` and $`R(3, 3, 3)`
   given by the recurrence of Greenwood and Gleason, the binomial bound
-  `R(s + 1, t + 1) ≤ binom(s + t, s)` and the parity refinement, derived from those theorems and
-  the values `R(2, t) = t` and `R(3, 3) = 6`, together with instances showing that the hypotheses
-  of the recurrence and of the parity refinement cannot be dropped.
-* *Circulant colourings.* The circulant graphs on `ZMod 5` (jumps `±1`, the pentagon) and on
-  `ZMod 8` (jumps `±1` and `4`) witness `R(3, 3) > 5` and `R(3, 4) > 8`. The circulant colourings
-  on `ZMod 8`, `ZMod 13` (jumps the nonzero cubes `1, 5, 8, 12`) and `ZMod 17` (jumps the nonzero
-  squares, the Paley graph) have monochromatic sets one vertex short of the demands of
-  `R(3, 4) = 9`, `R(3, 5) = 14` and `R(4, 4) = 18`. That they avoid those demands is checked here
-  for `ZMod 8` and proved for `ZMod 13` and `ZMod 17` in `TauCeti.Combinatorics.Ramsey.SmallValues`.
-  Multiplication by the non-square `3` is an isomorphism from the Paley graph on `ZMod 17` to its
-  complement.
+  $`R(s + 1, t + 1) \le \operatorname{binom}(s + t, s)` and the parity refinement, derived from
+  those theorems and the values $`R(2, t) = t` and $`R(3, 3) = 6`, together with instances showing
+  that the hypotheses of the recurrence and of the parity refinement cannot be dropped.
+* _Circulant colourings._ The circulant graphs on {lean}`ZMod 5` (jumps $`\pm1`, the pentagon) and
+  on {lean}`ZMod 8` (jumps $`\pm1` and $`4`) witness $`R(3, 3) > 5` and $`R(3, 4) > 8`. The
+  circulant colourings on {lean}`ZMod 8`, {lean}`ZMod 13` (jumps the nonzero cubes $`1, 5, 8, 12`)
+  and {lean}`ZMod 17` (jumps the nonzero squares, the Paley graph) have monochromatic sets one
+  vertex short of the demands of $`R(3, 4) = 9`, $`R(3, 5) = 14` and $`R(4, 4) = 18`. That they
+  avoid those demands is checked here for {lean}`ZMod 8` and proved for {lean}`ZMod 13` and
+  {lean}`ZMod 17` in {module}`TauCeti.Combinatorics.Ramsey.SmallValues`. Multiplication by the
+  non-square $`3` is an isomorphism from the Paley graph on {lean}`ZMod 17` to its complement.
 
 ## References
 
-* R. E. Greenwood and A. M. Gleason, *Combinatorial relations and chromatic graphs*, Canadian
+* R. E. Greenwood and A. M. Gleason, _Combinatorial relations and chromatic graphs_, Canadian
   Journal of Mathematics 7 (1955), 1–7.
-* S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, Dynamic Survey
+* S. P. Radziszowski, _Small Ramsey numbers_, Electronic Journal of Combinatorics, Dynamic Survey
   DS1, §1, §2.1 and §6.
 -/
 

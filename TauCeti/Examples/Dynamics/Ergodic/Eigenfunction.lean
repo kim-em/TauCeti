@@ -14,38 +14,41 @@ import TauCeti.Dynamics.Ergodic.Action.Eigenfunction
 import TauCeti.Dynamics.Ergodic.Action.Factor
 import TauCeti.Dynamics.Ergodic.Action.WeakMixing.Product
 
+set_option doc.verso true
+
 /-!
-# Checks: eigenfunctions of actions of `ℝ`
+# Checks: eigenfunctions of actions of $`\mathbb{R}`
 
 Checks for the eigenfunction criterion of weak mixing
-(`MeasureTheory.Measure.isWeaklyMixing_iff_forall_eigenfunction`), whose eigenfunction equation
-for `f : X → ℂ` and `a ∈ ℝ` reads `f(t +ᵥ x) = exp(2πiat) f(x)` for almost every `x`, for every
-`t`.
+({name (scope := "TauCeti.Dynamics.Ergodic.Action.WeakMixing.Koopman")}`MeasureTheory.Measure.isWeaklyMixing_iff_forall_eigenfunction`),
+whose eigenfunction equation for $`f : X \to \mathbb{C}` and $`a \in \mathbb{R}` reads
+$`f(t +_v x) = \exp(2\pi i a t) f(x)` for almost every $`x`, for every $`t`.
 
-It also gives counterexamples and instances of the *multiplier property* of weak mixing: for
-measure-preserving actions of `ℝ` on probability spaces `X` and `Y`, if the action on `X` is
-weakly mixing and the action on `Y` is ergodic, then the diagonal action
-`t +ᵥ (x, y) = (t +ᵥ x, t +ᵥ y)` on `X × Y` is ergodic. Each of the two counterexamples drops
-one of the two hypotheses and the conclusion fails; the instance with `X` one point satisfies both.
+It also gives counterexamples and instances of the _multiplier property_ of weak mixing: for
+measure-preserving actions of $`\mathbb{R}` on probability spaces $`X` and $`Y`, if the action on
+$`X` is weakly mixing and the action on $`Y` is ergodic, then the diagonal action
+$`t +_v (x, y) = (t +_v x, t +_v y)` on $`X \times Y` is ergodic. Each of the two counterexamples
+drops one of the two hypotheses and the conclusion fails; the instance with $`X` one point satisfies
+both.
 
-* **Constants and zero.** The zero function satisfies the equation for every `a`, and a constant
-  function for `a = 0`; both are almost everywhere constant, so the criterion's quantification
-  over all measurable `f` is harmless. On the one-point probability space `f = 1` satisfies it for
-  `a = 0` only.
-* **The multiplier property needs `X` weakly mixing.** Take `X = Y = AddCircle 1` with the
-  translation flow and the normalized Haar measure: `Y` is ergodic, but `X` is not weakly mixing,
-  `e₁` being an eigenfunction of frequency `1`. The function `e₁(x) conj(e₁(y))` on `X × Y` is
-  invariant under the diagonal flow and not almost everywhere constant, its integral being `0`
-  and its modulus `1`, so the diagonal flow is not ergodic.
-* **The multiplier property needs `Y` ergodic.** Take `X` the one-point space, whose trivial
-  action is weakly mixing, and `Y` the two-point space with the trivial action and the uniform
-  measure, which is not ergodic. The diagonal action on `X × Y` is not ergodic:
-  `univ ×ˢ {y}` is invariant of measure `1/2` for either point `y`.
-* **The multiplier property with `X` one point.** The one-point space is weakly mixing, the
-  correlation `∫ conj(f₁) (f₂ ∘ (t +ᵥ ·))` on it is the constant `(∫ f₂) conj(∫ f₁)` for every `t`,
-  and the diagonal action on `X × Y` is ergodic exactly when the action on `Y` is: the multiplier
-  property gives one direction, and the other holds because ergodicity passes to the factor
-  `Prod.snd`.
+* *Constants and zero.* The zero function satisfies the equation for every $`a`, and a constant
+  function for $`a = 0`; both are almost everywhere constant, so the criterion's quantification
+  over all measurable $`f` is harmless. On the one-point probability space $`f = 1` satisfies it for
+  $`a = 0` only.
+* *The multiplier property needs $`X` weakly mixing.* Take $`X = Y =` {lean}`AddCircle (1 : ℝ)` with
+  the translation flow and the normalized Haar measure: $`Y` is ergodic, but $`X` is not weakly
+  mixing, $`e_1` being an eigenfunction of frequency $`1`. The function $`e_1(x) \overline{e_1(y)}`
+  on $`X \times Y` is invariant under the diagonal flow and not almost everywhere constant, its
+  integral being $`0` and its modulus $`1`, so the diagonal flow is not ergodic.
+* *The multiplier property needs $`Y` ergodic.* Take $`X` the one-point space, whose trivial
+  action is weakly mixing, and $`Y` the two-point space with the trivial action and the uniform
+  measure, which is not ergodic. The diagonal action on $`X \times Y` is not ergodic:
+  $`\operatorname{univ} \times \{y\}` is invariant of measure $`1/2` for either point $`y`.
+* *The multiplier property with $`X` one point.* The one-point space is weakly mixing, the
+  correlation $`\int \overline{f_1} \, (f_2 \circ (t +_v \cdot))` on it is the constant
+  $`\left(\int f_2\right) \overline{\int f_1}` for every $`t`, and the diagonal action on
+  $`X \times Y` is ergodic exactly when the action on $`Y` is: the multiplier property gives one
+  direction, and the other holds because ergodicity passes to the factor {name}`Prod.snd`.
 -/
 
 public section
@@ -57,7 +60,7 @@ open scoped Real ComplexConjugate
 
 namespace TauCeti.Examples.Eigenfunction
 
-/-! ### Constants and zero -/
+/-! ## Constants and zero -/
 
 section General
 
@@ -77,10 +80,10 @@ end General
 
 /-! ### The one-point space -/
 
-/-- A one-point space, carrying the trivial action of `ℝ`. -/
+/-- A one-point space, carrying the trivial action of $`\mathbb{R}`. -/
 def SinglePoint : Type := Unit
 
-/-- The one-point space carries the discrete σ-algebra of `Unit`. -/
+/-- The one-point space carries the discrete σ-algebra of {name}`Unit`. -/
 instance instMeasurableSpaceSinglePoint : MeasurableSpace SinglePoint :=
   inferInstanceAs (MeasurableSpace Unit)
 
@@ -90,19 +93,19 @@ instance instMeasurableSingletonClassSinglePoint : MeasurableSingletonClass Sing
 /-- The point of the one-point space. -/
 def SinglePoint.pt : SinglePoint := ()
 
-/-- The trivial action of `ℝ` on the one-point space. -/
+/-- The trivial action of $`\mathbb{R}` on the one-point space. -/
 instance instAddActionSinglePoint : AddAction ℝ SinglePoint where
   vadd _ x := x
   zero_vadd _ := rfl
   add_vadd _ _ _ := rfl
 
-/-- The action of `ℝ` on the one-point space is trivial. -/
+/-- The action of $`\mathbb{R}` on the one-point space is trivial. -/
 theorem SinglePoint.vadd_eq (t : ℝ) (x : SinglePoint) : t +ᵥ x = x := rfl
 
 instance instSubsingletonSinglePoint : Subsingleton SinglePoint :=
   inferInstanceAs (Subsingleton Unit)
 
-/-- The trivial action of `ℝ` on the one-point space is jointly measurable. -/
+/-- The trivial action of $`\mathbb{R}` on the one-point space is jointly measurable. -/
 instance instMeasurableVAdd₂SinglePoint : MeasurableVAdd₂ ℝ SinglePoint where
   measurable_vadd := measurable_snd
 
@@ -111,8 +114,8 @@ instance instVAddInvariantMeasureSinglePoint :
     VAddInvariantMeasure ℝ SinglePoint (dirac SinglePoint.pt) where
   measure_preimage_vadd _ _ _ := rfl
 
-/-- On the one-point probability space, `f = 1` satisfies the eigenfunction equation exactly for
-`a = 0`. -/
+/-- On the one-point probability space, $`f = 1` satisfies the eigenfunction equation exactly for
+$`a = 0`. -/
 theorem singlePoint_one_eigenfunction_iff (a : ℝ) :
     (∀ t : ℝ, (fun _ : SinglePoint => (1 : ℂ)) =ᵐ[dirac SinglePoint.pt]
       fun _ => Complex.exp (2 * π * a * t * I) * 1) ↔ a = 0 := by
@@ -123,14 +126,14 @@ theorem singlePoint_one_eigenfunction_iff (a : ℝ) :
   rw [exp_two_pi_mul_one_div_two_mul_mul_I_eq_neg_one ha] at this
   norm_num at this
 
-/-! ### The multiplier property needs `X` weakly mixing -/
+/-! ### The multiplier property needs $`X` weakly mixing -/
 
-/-- The function `e₁(x) conj(e₁(y))` on `AddCircle 1 × AddCircle 1`. -/
+/-- The function $`e_1(x) \overline{e_1(y)}` on {lean}`AddCircle (1 : ℝ) × AddCircle (1 : ℝ)`. -/
 def diagonalMode (p : AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) : ℂ :=
   AddCircle.fourier 1 p.1 * conj (AddCircle.fourier 1 p.2)
 
-/-- `e₁(x) conj(e₁(y))` is invariant under the diagonal translation flow:
-`exp(2πit) exp(-2πit) = 1`. -/
+/-- $`e_1(x) \overline{e_1(y)}` is invariant under the diagonal translation flow:
+$`\exp(2\pi i t) \exp(-2\pi i t) = 1`. -/
 theorem diagonalMode_vadd (t : ℝ) (p : AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) :
     diagonalMode (t +ᵥ p) = diagonalMode p := by
   obtain ⟨x, y⟩ := p
@@ -141,8 +144,8 @@ theorem diagonalMode_vadd (t : ℝ) (p : AddCircle (1 : ℝ) × AddCircle (1 : �
     AddCircle.toCircle_add, Circle.coe_mul, map_mul]
   linear_combination ((AddCircle.toCircle x : ℂ) * conj (AddCircle.toCircle y : ℂ)) * h
 
-/-- **`e₁(x) conj(e₁(y))` is not almost everywhere constant** for the product of the normalized
-Haar measures: its integral is `0`, while it vanishes nowhere. -/
+/-- *$`e_1(x) \overline{e_1(y)}` is not almost everywhere constant* for the product of the
+normalized Haar measures: its integral is $`0`, while it vanishes nowhere. -/
 theorem not_exists_ae_eq_const_diagonalMode :
     ¬ ∃ c : ℂ, diagonalMode =ᵐ[(AddCircle.haarAddCircle (T := 1)).prod
       (AddCircle.haarAddCircle (T := 1))] Function.const _ c := by
@@ -160,20 +163,21 @@ theorem not_exists_ae_eq_const_diagonalMode :
   rw [hint, Function.const_apply] at hp
   simp [diagonalMode] at hp
 
-/-! ### The multiplier property needs `Y` ergodic -/
+/-! ### The multiplier property needs $`Y` ergodic -/
 
-/-- The set `univ ×ˢ {TwoPoint.pt true}` of the product of the one-point and two-point spaces. -/
+/-- The set {lean}`univ ×ˢ {TwoPoint.pt true}` of the product of the one-point and two-point spaces.
+-/
 abbrev pointSet : Set (SinglePoint × TwoPoint) := univ ×ˢ {TwoPoint.pt true}
 
-/-- `univ ×ˢ {TwoPoint.pt true}` has measure `1/2` for the product of the Dirac and uniform
+/-- {lean}`univ ×ˢ {TwoPoint.pt true}` has measure $`1/2` for the product of the Dirac and uniform
 measures. -/
 theorem prod_pointSet :
     (dirac SinglePoint.pt).prod (uniformOn (univ : Set TwoPoint)) pointSet = 2⁻¹ := by
   rw [Measure.prod_prod, measure_univ, one_mul, uniformOn_univ, TwoPoint.card_eq]
   simp
 
-/-- **The product of the one-point space with the trivial two-point space is not ergodic.** The
-set `univ ×ˢ {TwoPoint.pt true}` is invariant under the diagonal action, of measure `1/2`. -/
+/-- *The product of the one-point space with the trivial two-point space is not ergodic.* The
+set {lean}`univ ×ˢ {TwoPoint.pt true}` is invariant under the diagonal action, of measure $`1/2`. -/
 theorem not_ergodicVAdd_singlePoint_prod_twoPoint :
     ¬ ErgodicVAdd ℝ (SinglePoint × TwoPoint)
       ((dirac SinglePoint.pt).prod (uniformOn (univ : Set TwoPoint))) := by
@@ -192,14 +196,14 @@ theorem not_ergodicVAdd_singlePoint_prod_twoPoint :
     rw [prod_pointSet] at h₂
     norm_num at h₂
 
-/-! ### The multiplier property with `X` one point -/
+/-! ### The multiplier property with $`X` one point -/
 
 /-- The one-point space is weakly mixing for its Dirac measure. -/
 theorem isWeaklyMixing_dirac_singlePoint : (dirac SinglePoint.pt).IsWeaklyMixing :=
   isWeaklyMixing_of_subsingleton
 
-/-- On the one-point space, the correlation `∫ conj(f₁) (f₂ ∘ (t +ᵥ ·))` equals
-`(∫ f₂) conj(∫ f₁)` for every `t`. -/
+/-- On the one-point space, the correlation $`\int \overline{f_1} \, (f_2 \circ (t +_v \cdot))`
+equals $`\left(\int f_2\right) \overline{\int f_1}` for every {lean}`t`. -/
 theorem integral_conj_mul_vadd_singlePoint (f₁ f₂ : SinglePoint → ℂ) (t : ℝ) :
     ∫ x, conj (f₁ x) * f₂ (t +ᵥ x) ∂dirac SinglePoint.pt =
       (∫ x, f₂ x ∂dirac SinglePoint.pt) * conj (∫ x, f₁ x ∂dirac SinglePoint.pt) := by
@@ -211,8 +215,8 @@ section Multiplier
 variable {Y : Type*} [MeasurableSpace Y] [AddAction ℝ Y] [MeasurableVAdd₂ ℝ Y] {ν : Measure Y}
   [IsProbabilityMeasure ν]
 
-/-- **The multiplier property with `X` one point.** The diagonal action on `X × Y`, for `X` the
-one-point space, is ergodic exactly when the action on `Y` is. -/
+/-- *The multiplier property with $`X` one point.* The diagonal action on $`X \times Y`, for $`X`
+the one-point space, is ergodic exactly when the action on {lean}`Y` is. -/
 theorem ergodicVAdd_singlePoint_prod_iff :
     ErgodicVAdd ℝ (SinglePoint × Y) ((dirac SinglePoint.pt).prod ν) ↔ ErgodicVAdd ℝ Y ν :=
   ⟨fun _ => (IsFactorMapVAdd.snd (M := ℝ) (μ := dirac SinglePoint.pt) (μ' := ν)).ergodicVAdd,

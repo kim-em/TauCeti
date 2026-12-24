@@ -10,32 +10,35 @@ public import TauCeti.Dynamics.Billiard.PolygonalTable.Trajectory
 public import TauCeti.Analysis.Complex.Rectangle
 import TauCeti.Analysis.Complex.PlaneSeparation.Convex
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit square as a polygonal billiard table
 
-The polygon with vertices `0, 1, 1 + i, i` in this order is simple
-(`TauCeti.Examples.UnitSquare.isSimple_squarePolygon`): its edges are the four sides of the unit
-square, and two distinct sides meet only at the common vertex of consecutive sides. Its boundary
-is the frontier of the closed unit square `[0, 1] × [0, 1]`
-(`TauCeti.Examples.UnitSquare.boundary_squarePolygon`), so the polygonal table it bounds
-(`TauCeti.Examples.UnitSquare.unitSquareTable`) has as carrier the closed unit square
-(`TauCeti.Examples.UnitSquare.carrier_unitSquareTable`), `n = 4` vertices and `h = 0` holes
-(`TauCeti.Examples.UnitSquare.ncard_vertexSet_unitSquareTable`,
-`TauCeti.Examples.UnitSquare.numHoles_unitSquareTable`).
+The polygon with vertices $`0, 1, 1 + i, i` in this order is simple
+({forward}`TauCeti.Examples.UnitSquare.isSimple_squarePolygon`): its edges are the four sides of the
+unit square, and two distinct sides meet only at the common vertex of consecutive sides. Its
+boundary is the frontier of the closed unit square $`[0, 1] \times [0, 1]`
+({forward}`TauCeti.Examples.UnitSquare.boundary_squarePolygon`), so the polygonal table it bounds
+({forward}`TauCeti.Examples.UnitSquare.unitSquareTable`) has as carrier the closed unit square
+({forward}`TauCeti.Examples.UnitSquare.carrier_unitSquareTable`), $`n = 4` vertices and $`h = 0`
+holes ({forward}`TauCeti.Examples.UnitSquare.ncard_vertexSet_unitSquareTable`,
+{forward}`TauCeti.Examples.UnitSquare.numHoles_unitSquareTable`).
 
-The Liouville probability measure `μ_P` of its phase space gives the states whose position lies in
-the square `[0, 1/2] × [0, 1/2]` the mass `1/4`
-(`TauCeti.Examples.UnitSquare.liouville_position_preimage_quarter`): the position is well defined
-on the phase space, since the identification of states at the sides keeps the position
-(`TauCeti.Examples.UnitSquare.position`), and `μ_P` is the area of the position set, divided by
-the area `1` of the table, the directions contributing a factor `2π / 2π`.
+The Liouville probability measure $`\mu_P` of its phase space gives the states whose position lies
+in the square $`[0, 1/2] \times [0, 1/2]` the mass $`1/4`
+({forward}`TauCeti.Examples.UnitSquare.liouville_position_preimage_quarter`): the position is well
+defined on the phase space, since the identification of states at the sides keeps the position
+({forward}`TauCeti.Examples.UnitSquare.position`), and $`\mu_P` is the area of the position set,
+divided by the area $`1` of the table, the directions contributing a factor $`2\pi / 2\pi`.
 
-The state at the center `(1 + i)/2` with direction `1` points inward, flies freely for time `1/2`
-(`TauCeti.Examples.UnitSquare.flightTime_center_one`) and hits the right side at `1 + i/2`, a point
-of the relative interior of the side from `1` to `1 + i`, whose direction is `i`. There the
-direction is reflected to `σ(1) = i² = −1`: the first collision state is `(1 + i/2, −1)`
-(`TauCeti.Examples.UnitSquare.collisionState_center_one`).
+The state at the center $`(1 + i)/2` with direction $`1` points inward, flies freely for time $`1/2`
+({forward}`TauCeti.Examples.UnitSquare.flightTime_center_one`) and hits the right side at
+$`1 + i/2`, a point of the relative interior of the side from $`1` to $`1 + i`, whose direction is
+$`i`. There the direction is reflected to $`\sigma(1) = i^2 = -1`: the first collision state is
+$`(1 + i/2, -1)` ({forward}`TauCeti.Examples.UnitSquare.collisionState_center_one`).
 -/
 
 open Complex Set MeasureTheory
@@ -45,19 +48,19 @@ public noncomputable section
 
 namespace TauCeti.Examples.UnitSquare
 
-/-- The polygon with vertices `0, 1, 1 + i, i`, in counterclockwise order. -/
+/-- The polygon with vertices $`0, 1, 1 + i, i`, in counterclockwise order. -/
 def squarePolygon : Polygon ℂ 4 := ⟨![0, 1, 1 + I, I]⟩
 
-/-- The first vertex of the square polygon is `0`. -/
+/-- The first vertex of the square polygon is $`0`. -/
 @[simp] theorem squarePolygon_zero : squarePolygon 0 = 0 := (rfl)
 
-/-- The second vertex of the square polygon is `1`. -/
+/-- The second vertex of the square polygon is $`1`. -/
 @[simp] theorem squarePolygon_one : squarePolygon 1 = 1 := (rfl)
 
-/-- The third vertex of the square polygon is `1 + I`. -/
+/-- The third vertex of the square polygon is $`1 + I`. -/
 @[simp] theorem squarePolygon_two : squarePolygon 2 = 1 + I := (rfl)
 
-/-- The fourth vertex of the square polygon is `I`. -/
+/-- The fourth vertex of the square polygon is {name}`I`. -/
 @[simp] theorem squarePolygon_three : squarePolygon 3 = I := (rfl)
 
 /-- The edges of the square polygon, as horizontal and vertical segments. -/
@@ -71,7 +74,7 @@ theorem edgeSet_squarePolygon (i : Fin 4) :
   · rw [segment_eq_reProdIm_of_im_eq] <;> simp [squarePolygon, uIcc_of_ge]
   · rw [segment_eq_reProdIm_of_re_eq] <;> simp [squarePolygon, uIcc_of_ge]
 
-/-- **The square polygon is simple.** -/
+/-- *The square polygon is simple.* -/
 theorem isSimple_squarePolygon : squarePolygon.IsSimple ℝ := by
   refine ⟨fun i => ?_, fun i j x hij hi hj => ?_⟩
   · rw [finRotate_apply]
@@ -88,7 +91,7 @@ def squareSimplePolygon : SimplePolygon ℝ ℂ where
   isSimple := isSimple_squarePolygon
 
 /-- The boundary of the square polygon is the frontier of the closed unit square
-`Rectangle 0 (1 + I) = [0, 1] × [0, 1]`. -/
+{lean}`Rectangle 0 (1 + I)`, that is $`[0, 1] \times [0, 1]`. -/
 theorem boundary_squarePolygon : squarePolygon.boundary ℝ = frontier (Rectangle 0 (1 + I)) := by
   rw [frontier_rectangle, Polygon.boundary]
   ext x
@@ -112,7 +115,7 @@ def unitSquareTable : PolygonalTable :=
 theorem numHoles_unitSquareTable : unitSquareTable.numHoles = 0 :=
   PolygonalTable.ofSimplePolygon_numHoles _
 
-/-- **The carrier of the unit-square table is the closed unit square** `[0, 1] × [0, 1]`. -/
+/-- *The carrier of the unit-square table is the closed unit square* $`[0, 1] \times [0, 1]`. -/
 theorem carrier_unitSquareTable : unitSquareTable.carrier = Rectangle 0 (1 + I) := by
   rw [unitSquareTable, PolygonalTable.ofSimplePolygon_carrier]
   -- `squareSimplePolygon.toPolygon` is `squarePolygon` by definition; its type
@@ -123,7 +126,7 @@ theorem carrier_unitSquareTable : unitSquareTable.carrier = Rectangle 0 (1 + I) 
       (interior_rectangle_nonempty (by simp) (by simp)) (isCompact_rectangle 0 (1 + I)).isBounded,
     (isClosed_rectangle 0 (1 + I)).closure_eq]
 
-/-- **The unit-square table has four vertices.** -/
+/-- *The unit-square table has four vertices.* -/
 theorem ncard_vertexSet_unitSquareTable : unitSquareTable.vertexSet.ncard = 4 := by
   rw [unitSquareTable, PolygonalTable.vertexSet_ofSimplePolygon]
   -- As in `carrier_unitSquareTable`, `squareSimplePolygon.toPolygon` is `squarePolygon` by
@@ -153,8 +156,8 @@ theorem position_mk (p : unitSquareTable.carrier × Circle) :
 theorem measurable_position : Measurable position :=
   PolygonalTable.PhaseSpace.measurable_lift (continuous_subtypeVal.comp continuous_fst).measurable
 
-/-- **The Liouville measure of a quarter of the unit square.** The states of the unit-square table
-whose position lies in `[0, 1/2] × [0, 1/2]` have Liouville measure `1/4`. -/
+/-- *The Liouville measure of a quarter of the unit square.* The states of the unit-square table
+whose position lies in $`[0, 1/2] \times [0, 1/2]` have Liouville measure $`1/4`. -/
 theorem liouville_position_preimage_quarter :
     unitSquareTable.liouville (position ⁻¹' (Icc 0 (1 / 2) ×ℂ Icc 0 (1 / 2))) =
       ENNReal.ofReal (1 / 4) := by
@@ -185,7 +188,7 @@ theorem liouville_position_preimage_quarter :
   -- `(2π · 1)⁻¹ · (1/4 · 2π) = 1/4`
   rw [mul_one, mul_left_comm, ENNReal.inv_mul_cancel h2π ENNReal.ofReal_ne_top, mul_one]
 
-/-! ### A trajectory from the center -/
+/-! ## A trajectory from the center -/
 
 section Trajectory
 
@@ -199,13 +202,13 @@ theorem interior_carrier_unitSquareTable :
   rw [carrier_unitSquareTable, interior_rectangle (by simp) (by simp)]
   simp
 
-/-- The state at the center of the unit square with direction `1` points inward. -/
+/-- The state at the center of the unit square with direction $`1` points inward. -/
 theorem pointsInward_center_one : unitSquareTable.PointsInward center 1 :=
   pointsInward_of_mem_interior (by
     rw [interior_carrier_unitSquareTable]
     exact ⟨by norm_num [center], by norm_num [center]⟩) 1
 
-/-- **From the center in direction `1`, the free flight time is `1/2`.** -/
+/-- *From the center in direction $`1`, the free flight time is $`1/2`.* -/
 theorem flightTime_center_one : unitSquareTable.flightTime center 1 = 1 / 2 := by
   rw [flightTime_def]
   refine IsLeast.csInf_eq ⟨⟨by norm_num, ?_⟩, fun t (htf : 0 < t ∧ _) => ?_⟩
@@ -217,13 +220,13 @@ theorem flightTime_center_one : unitSquareTable.flightTime center 1 = 1 / 2 := b
     rw [interior_carrier_unitSquareTable, mem_reProdIm]
     refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> norm_num [center] <;> linarith
 
-/-- From the center in direction `1`, the trajectory hits the frontier at `1 + i/2`. -/
+/-- From the center in direction $`1`, the trajectory hits the frontier at $`1 + i/2`. -/
 theorem hitPoint_center_one : unitSquareTable.hitPoint center 1 = 1 + I / 2 := by
   rw [hitPoint_def, flightTime_center_one]
   push_cast
   ring
 
-/-- The right side of the unit square, from `1` to `1 + i`. -/
+/-- The right side of the unit square, from $`1` to $`1 + i`. -/
 def rightSide : unitSquareTable.Side := ofSimplePolygonSideEquiv squareSimplePolygon (1 : Fin 4)
 
 theorem start_rightSide : rightSide.start = 1 :=
@@ -239,11 +242,11 @@ theorem finish_rightSide : rightSide.finish = 1 + I := by
   change squarePolygon (finRotate 4 1) = 1 + I
   exact squarePolygon_two
 
-/-- The right side of the unit square has direction `i`. -/
+/-- The right side of the unit square has direction $`i`. -/
 theorem coe_direction_rightSide : (rightSide.direction : ℂ) = I := by
   simp [Side.coe_direction, finish_rightSide, start_rightSide]
 
-/-- The point `1 + i/2` lies in the relative interior of the right side. -/
+/-- The point $`1 + i/2` lies in the relative interior of the right side. -/
 theorem one_add_I_div_two_mem_sideInterior :
     1 + I / 2 ∈ unitSquareTable.sideInterior rightSide := by
   rw [sideInterior_eq_openSegment, start_rightSide, finish_rightSide, openSegment_eq_image']
@@ -252,7 +255,7 @@ theorem one_add_I_div_two_mem_sideInterior :
   push_cast
   ring
 
-/-- **The first collision state from the center in direction `1` is `(1 + i/2, −1)`.** -/
+/-- *The first collision state from the center in direction $`1` is $`(1 + i/2, -1)`.* -/
 theorem collisionState_center_one :
     unitSquareTable.collisionState (center, 1) 1 = (1 + I / 2, -1) := by
   have h1 : (unitSquareTable.collisionState (center, 1) 1).1 = 1 + I / 2 := by

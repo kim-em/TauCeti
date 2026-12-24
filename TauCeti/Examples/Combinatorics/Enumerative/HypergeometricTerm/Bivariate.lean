@@ -7,12 +7,15 @@ module
 
 import TauCeti.Combinatorics.Enumerative.HypergeometricTerm.Bivariate
 
+set_option doc.verso true
+
 /-!
 # Checks for bivariate hypergeometric terms
 
-Negative control for the density hypothesis of `HasShiftQuotients.compat`, over `ℚ`: the function
-`F = 0` has the shift quotients `u = k` and `v = 1` (with `P₁ = k`, `Q₁ = P₂ = Q₂ = 1`), but
-`u(n, k + 1) v(n, k) = k + 1 ≠ k = v(n + 1, k) u(n, k)`.
+Negative control for the density hypothesis of
+{name (full := TauCeti.HasShiftQuotients.compat)}`HasShiftQuotients.compat`, over $`\mathbb{Q}`: the
+function $`F = 0` has the shift quotients $`u = k` and $`v = 1` (with $`P_1 = k`,
+$`Q_1 = P_2 = Q_2 = 1`), but $`u(n, k + 1) v(n, k) = k + 1 \ne k = v(n + 1, k) u(n, k)`.
 -/
 
 open MvPolynomial

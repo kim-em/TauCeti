@@ -10,18 +10,22 @@ public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import TauCeti.Algebra.Category.ModuleCat.Replete
 public import TauCeti.CategoryTheory.Abelian.Tower.ImageTower
 
+set_option doc.verso true
+
 /-!
 # Checks: the outer terms of Boardman's sequence for two kinds of towers
 
-For a tower `A` of abelian groups, Boardman's sequence
-`0 ⟶ lim¹_s Q^s ⟶ lim¹_s A^s ⟶ lim_s RQ^s ⟶ 0` has all three terms zero
+For a tower $`A` of abelian groups, Boardman's sequence
+$`0 \to \lim^1_s Q^s \to \lim^1_s A^s \to \lim_s RQ^s \to 0` has all three terms zero
 
-* for the constant tower `ℤ ← ℤ ← ⋯` with identity transitions, where `Im^r A^s = ℤ`, `Q^s ≅ ℤ` and
-  `RQ^s = 0`;
+* for the constant tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with identity
+  transitions, where $`\operatorname{Im}^r A^s = \mathbb{Z}`, $`Q^s \cong \mathbb{Z}` and
+  $`RQ^s = 0`;
 * for a tower that is zero from some index on, where every image tower is pro-zero.
 
-Abelian groups form a replete category, so if the transitions `Q^{s+1} ⟶ Q^s` are surjective, every
-projection `lim_s Q^s ⟶ Q^s` is surjective (`TauCeti.IsReplete.epi_π_app`).
+Abelian groups form a replete category, so if the transitions $`Q^{s+1} \longrightarrow Q^s` are
+surjective, every projection $`\lim_s Q^s \longrightarrow Q^s` is surjective
+({name}`TauCeti.IsReplete.epi_π_app`).
 -/
 
 public section
@@ -30,7 +34,8 @@ open CategoryTheory Limits Opposite
 
 namespace TauCeti.Examples.BoardmanTowers
 
-/-- The constant tower `ℤ ← ℤ ← ⋯` with identity transitions. -/
+/-- The constant tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with identity
+transitions. -/
 noncomputable abbrev constTower : ℕᵒᵖ ⥤ ModuleCat.{0} ℤ :=
   (Functor.const ℕᵒᵖ).obj (ModuleCat.of ℤ ℤ)
 
@@ -38,7 +43,7 @@ theorem isIso_constTower_map (n : ℕ) : IsIso (constTower.map (homOfLE (Nat.le_
   dsimp
   infer_instance
 
-/-- For the constant tower on `ℤ`, all three terms of Boardman's sequence vanish. -/
+/-- For the constant tower on $`\mathbb{Z}`, all three terms of Boardman's sequence vanish. -/
 theorem boardman_constTower :
     IsZero constTower.boardmanQ.towerLimOne ∧ IsZero constTower.towerLimOne ∧
       IsZero constTower.boardmanRQ.towerLim :=
@@ -50,7 +55,7 @@ theorem boardman_constTower :
       have := isIso_constTower_map n
       inferInstance⟩
 
-/-- For a tower of abelian groups that is zero from some index `s₀` on, all three terms of
+/-- For a tower of abelian groups that is zero from some index {lean}`s₀` on, all three terms of
 Boardman's sequence vanish: the tower is pro-zero. -/
 theorem boardman_of_isZero (A : ℕᵒᵖ ⥤ ModuleCat.{0} ℤ) (s₀ : ℕ)
     (h : ∀ s, s₀ ≤ s → IsZero (A.obj (op s))) :

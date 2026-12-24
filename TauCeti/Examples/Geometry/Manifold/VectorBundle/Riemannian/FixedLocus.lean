@@ -9,33 +9,36 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import TauCeti.Geometry.Manifold.Riemannian.Circle.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.FixedLocus
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks of the metric cone and of prescribed values on the circle
 
 Genericity arguments for Riemannian metrics run over the open cone of positive-definite symmetric
 sections, often restricted to the metrics with prescribed values on a closed set
-(`Bundle.ContMDiffRiemannianMetric.fixedOn`). This file tests both on the metrics `a(θ) dθ²` of
-the circle, the conformal rescalings `a • g` of its round metric `g = dθ²`
-(`TauCeti.roundMetricCircleSmooth`) by positive smooth functions `a`
-(`Bundle.ContMDiffRiemannianMetric.rescale`).
+({name}`Bundle.ContMDiffRiemannianMetric.fixedOn`). This file tests both on the metrics
+$`a(\theta)\, d\theta^2` of the circle, the conformal rescalings $`a \cdot g` of its round metric
+$`g = d\theta^2` ({name}`TauCeti.roundMetricCircleSmooth`) by positive smooth functions $`a`
+({name}`Bundle.ContMDiffRiemannianMetric.rescale`).
 
-* **Positivity.** The factor `a = 1` gives the round metric itself
-  (`Bundle.ContMDiffRiemannianMetric.rescale_one`), while `a = 0` gives no metric: no Riemannian
-  metric of the circle has the vanishing form `0 • g` at any point
-  (`TauCeti.Examples.CircleMetric.inner_ne_zero_smul_roundMetricCircleSmooth`).
-* **A `C⁰` neighbourhood of `a = 1` gives metrics.** A smooth factor with `‖a - 1‖ < 1` in the
-  supremum norm is positive everywhere, so `a • g` is a metric
-  (`TauCeti.Examples.CircleMetric.exists_inner_eq_smul_of_norm_sub_one_lt`). Only the values of
-  `a` enter, not its derivatives.
-* **Prescribed values on a closed arc.** On the closed quarter arc `A` of the points with
-  nonnegative real and imaginary parts (`TauCeti.Examples.CircleMetric.quarterArc`), the metric
-  `a • g` equals `g` exactly when `a = 1` on `A`, the tangent lines being nonzero
-  (`Bundle.ContMDiffRiemannianMetric.rescale_mem_fixedOn_iff`). This condition passes to pointwise,
-  and in particular uniform, limits of the factors
-  (`TauCeti.Examples.CircleMetric.rescale_mem_fixedOn_quarterArc_of_tendsto`), while the constant
-  factor `a = 2` violates it
-  (`TauCeti.Examples.CircleMetric.rescale_two_notMem_fixedOn_quarterArc`).
+* *Positivity.* The factor $`a = 1` gives the round metric itself
+  ({name}`Bundle.ContMDiffRiemannianMetric.rescale_one`), while $`a = 0` gives no metric: no
+  Riemannian metric of the circle has the vanishing form $`0 \cdot g` at any point
+  ({forward}`TauCeti.Examples.CircleMetric.inner_ne_zero_smul_roundMetricCircleSmooth`).
+* *A $`C^0` neighbourhood of $`a = 1` gives metrics.* A smooth factor with $`\|a - 1\| < 1` in the
+  supremum norm is positive everywhere, so $`a \cdot g` is a metric
+  ({forward}`TauCeti.Examples.CircleMetric.exists_inner_eq_smul_of_norm_sub_one_lt`). Only the
+  values of $`a` enter, not its derivatives.
+* *Prescribed values on a closed arc.* On the closed quarter arc $`A` of the points with nonnegative
+  real and imaginary parts ({forward}`TauCeti.Examples.CircleMetric.quarterArc`), the metric
+  $`a \cdot g` equals $`g` exactly when $`a = 1` on $`A`, the tangent lines being nonzero
+  ({name}`Bundle.ContMDiffRiemannianMetric.rescale_mem_fixedOn_iff`). This condition passes to
+  pointwise, and in particular uniform, limits of the factors
+  ({forward}`TauCeti.Examples.CircleMetric.rescale_mem_fixedOn_quarterArc_of_tendsto`), while the
+  constant factor $`a = 2` violates it
+  ({forward}`TauCeti.Examples.CircleMetric.rescale_two_notMem_fixedOn_quarterArc`).
 -/
 
 public section
@@ -54,7 +57,7 @@ def quarterArc : Set Circle := {z | 0 ≤ (z : ℂ).re ∧ 0 ≤ (z : ℂ).im}
 theorem mem_quarterArc {z : Circle} : z ∈ quarterArc ↔ 0 ≤ (z : ℂ).re ∧ 0 ≤ (z : ℂ).im :=
   Iff.rfl
 
-/-- The point `1` lies on the quarter arc. -/
+/-- The point $`1` lies on the quarter arc. -/
 theorem one_mem_quarterArc : (1 : Circle) ∈ quarterArc := by
   simp
 
@@ -63,8 +66,8 @@ theorem isClosed_quarterArc : IsClosed quarterArc :=
   (isClosed_le continuous_const (Complex.continuous_re.comp continuous_subtypeVal)).inter
     (isClosed_le continuous_const (Complex.continuous_im.comp continuous_subtypeVal))
 
-/-- **The factor `a = 0` gives no metric.** No Riemannian metric of the circle is the vanishing form
-`0 • g` at any point, since a metric is positive on the nonzero tangent vectors. -/
+/-- *The factor $`a = 0` gives no metric.* No Riemannian metric of the circle is the vanishing form
+$`0 \cdot g` at any point, since a metric is positive on the nonzero tangent vectors. -/
 theorem inner_ne_zero_smul_roundMetricCircleSmooth {n : ℕ∞ω}
     (h : ContMDiffRiemannianMetric (𝓡 1) n (EuclideanSpace ℝ (Fin 1))
       (fun x : Circle ↦ TangentSpace (𝓡 1) x)) (x : Circle) :
@@ -75,9 +78,9 @@ theorem inner_ne_zero_smul_roundMetricCircleSmooth {n : ℕ∞ω}
   rw [hx] at hpos
   simp at hpos
 
-/-- **A `C⁰` neighbourhood of `a = 1` gives metrics.** A smooth factor `a` on the circle with
-`‖a - 1‖ < 1` in the supremum norm is positive everywhere, so `a(θ) dθ²` is a smooth Riemannian
-metric of the circle. Only the values of `a` enter, not its derivatives. -/
+/-- *A $`C^0` neighbourhood of $`a = 1` gives metrics.* A smooth factor {lean}`a` on the circle with
+$`\|a - 1\| < 1` in the supremum norm is positive everywhere, so $`a(\theta)\, d\theta^2` is a
+smooth Riemannian metric of the circle. Only the values of {lean}`a` enter, not its derivatives. -/
 theorem exists_inner_eq_smul_of_norm_sub_one_lt (a : C(Circle, ℝ))
     (ha : ContMDiff (𝓡 1) 𝓘(ℝ) ∞ a) (h1 : ‖a - 1‖ < 1) :
     ∃ h : ContMDiffRiemannianMetric (𝓡 1) ∞ (EuclideanSpace ℝ (Fin 1))
@@ -91,9 +94,9 @@ theorem exists_inner_eq_smul_of_norm_sub_one_lt (a : C(Circle, ℝ))
   ext v w
   simp
 
-/-- **Prescribed values pass to limits.** If positive smooth factors `aᵢ` equal to `1` on the
-quarter arc converge pointwise, in particular uniformly, to a positive smooth factor `b`, then the
-rescaled metric `b • g` is again equal to `g` on the arc. -/
+/-- *Prescribed values pass to limits.* If positive smooth factors $`a_i` equal to $`1` on the
+quarter arc converge pointwise, in particular uniformly, to a positive smooth factor {lean}`b`, then
+the rescaled metric $`b \cdot g` is again equal to $`g` on the arc. -/
 theorem rescale_mem_fixedOn_quarterArc_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {a : ι → Circle → ℝ} {ha : ∀ i, ContMDiff (𝓡 1) 𝓘(ℝ) ∞ (a i)} {ha_pos : ∀ i x, 0 < a i x}
     {b : Circle → ℝ} {hb : ContMDiff (𝓡 1) 𝓘(ℝ) ∞ b} {hb_pos : ∀ x, 0 < b x}
@@ -108,8 +111,8 @@ theorem rescale_mem_fixedOn_quarterArc_of_tendsto {ι : Type*} {l : Filter ι} [
   exact tendsto_nhds_unique (hlim x)
     (tendsto_const_nhds.congr fun i ↦ (hfix i x hx).symm)
 
-/-- **The constant factor `a = 2` is not equal to `1` on the quarter arc**, so the metric `2 g`
-does not have the prescribed values `g` there. -/
+/-- *The constant factor $`a = 2` is not equal to $`1` on the quarter arc*, so the metric $`2 g`
+does not have the prescribed values $`g` there. -/
 theorem rescale_two_notMem_fixedOn_quarterArc :
     roundMetricCircleSmooth.rescale (fun _ ↦ 2) contMDiff_const (fun _ ↦ two_pos) ∉
       ContMDiffRiemannianMetric.fixedOn roundMetricCircleSmooth quarterArc := by

@@ -7,15 +7,18 @@ module
 
 import TauCeti.Combinatorics.Hypergraph.Polyad.TopRegular
 
+set_option doc.verso true
+
 /-!
 # Regression examples for top regularity over polyads
 
 These downstream examples check the test supports of top regularity through the public API.
-Repeating a subpolyad in a family does not double-count its support. A polyad with empty support
-is top-regular for every nonnegative parameter and every rank, since every test support is empty.
-At parameter `0` the size threshold admits the empty test support, whose relative density is `0`,
-so at rank one a constant coloring of a polyad with nonempty support is not top-regular; a positive
-parameter is needed in `isTopRegularOverPolyad_const`.
+Repeating a subpolyad in a family does not double-count its support. A polyad with empty support is
+top-regular for every nonnegative parameter and every rank, since every test support is empty. At
+parameter $`0` the size threshold admits the empty test support, whose relative density is $`0`, so
+at rank one a constant coloring of a polyad with nonempty support is not top-regular; a positive
+parameter is needed in
+{name (full := TauCeti.Colored3Graph.isTopRegularOverPolyad_const)}`isTopRegularOverPolyad_const`.
 -/
 
 open Finset

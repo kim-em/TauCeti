@@ -10,13 +10,17 @@ import Mathlib.CategoryTheory.Types.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Checks for conjugation of automorphisms
 
-In the category of types, the automorphisms of `Fin 3` form the noncommutative group `S₃`.
-Conjugating the transposition `(1 2)` by `(0 1)` gives `(0 2)`, while conjugating it by the
-identity gives `(1 2)`. So conjugation along the identity and along `(0 1)` differ, and the
-commutativity hypothesis of `Aut.autMulEquivOfIso_eq_of_commute` cannot be dropped.
+In the category of types, the automorphisms of {lean}`Fin 3` form the noncommutative group $`S_3`.
+Conjugating the transposition $`(1\ 2)` by $`(0\ 1)` gives $`(0\ 2)`, while conjugating it by the
+identity gives $`(1\ 2)`. So conjugation along the identity and along $`(0\ 1)` differ, and the
+commutativity hypothesis of
+{name (full := CategoryTheory.Aut.autMulEquivOfIso_eq_of_commute)}`Aut.autMulEquivOfIso_eq_of_commute`
+cannot be dropped.
 -/
 
 open CategoryTheory

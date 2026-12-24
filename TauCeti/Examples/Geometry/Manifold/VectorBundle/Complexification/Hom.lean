@@ -13,6 +13,8 @@ import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-! # Examples of complexification of native density-Hom bundles -/
 public section
 noncomputable section

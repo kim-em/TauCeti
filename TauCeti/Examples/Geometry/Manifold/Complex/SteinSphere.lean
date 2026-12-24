@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.Stein.Basic
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann sphere has no holomorphic immersion into a Stein manifold
 
-This specializes the compact positive-dimensional obstruction to `OnePoint ℂ`.
+This specializes the compact positive-dimensional obstruction to {lean}`OnePoint ℂ`.
 -/
 
 public section
@@ -25,8 +28,9 @@ variable {F H' Y : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [TopologicalSpace H'] {J : ModelWithCorners ℂ F H'}
   [TopologicalSpace Y] [ChartedSpace H' Y] [IsSteinManifold J Y]
 
-/-- The Riemann sphere `OnePoint ℂ` admits no map with everywhere injective complex differential
-into any Stein manifold `Y` (and in particular no proper holomorphic embedding into `Fin N → ℂ`). -/
+/-- The Riemann sphere {lean}`OnePoint ℂ` admits no map with everywhere injective complex
+differential into any Stein manifold {lean}`Y` (and in particular no proper holomorphic embedding
+into {forward_lean}`Fin N → ℂ`). -/
 theorem not_forall_injective_mfderiv_onePoint (f : OnePoint ℂ → Y) :
     ¬ ∀ x, Injective (mfderiv 𝓘(ℂ) J f x) :=
   not_forall_injective_mfderiv_of_compactSpace (I := 𝓘(ℂ)) f

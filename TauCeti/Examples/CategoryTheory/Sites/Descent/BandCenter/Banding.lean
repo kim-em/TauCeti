@@ -7,14 +7,16 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Banding
 
+set_option doc.verso true
+
 /-!
 # Checks for central sections from an abelian banding
 
 For every banding of a pseudofunctor with groupoid fibres:
 
 * the zero coefficient gives the identity central unit and the identity central section;
-* the central unit of `-a` has component the inverse of `b(U, x)(a)`;
-* evaluating the central section of `a` at the identity arrow recovers `b(U, x)(a)`.
+* the central unit of $`-a` has component the inverse of $`b(U, x)(a)`;
+* evaluating the central section of $`a` at the identity arrow recovers $`b(U, x)(a)`.
 -/
 
 public section

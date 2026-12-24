@@ -8,16 +8,18 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.BlockCut.Forest
 public import TauCeti.Examples.Combinatorics.Graph.BlockCut
 
+set_option doc.verso true
+
 /-!
 # Common cycles in two triangles sharing a vertex
 
-The two triangles `0 — 1 — 2 — 0` and `0 — 3 — 4 — 0` form a connected graph whose
-shared vertex `0` is a cut vertex. This example checks the vertex–edge common-cycle
+The two triangles $`0 - 1 - 2 - 0` and $`0 - 3 - 4 - 0` form a connected graph whose
+shared vertex $`0` is a cut vertex. This example checks the vertex–edge common-cycle
 characterization of two-vertex-connectivity at that obstruction.
 
-Every two vertices of the first triangle lie on its three-edge cycle. In contrast, vertex `1`
-and edge `s(3, 4)` lie on no common cycle. Indeed, the two arcs of such a cycle from `1` to `3`
-would both have to pass through the shared vertex `0`, because the endpoints lie in different
+Every two vertices of the first triangle lie on its three-edge cycle. In contrast, vertex $`1`
+and edge $`s(3, 4)` lie on no common cycle. Indeed, the two arcs of such a cycle from $`1` to $`3`
+would both have to pass through the shared vertex $`0`, because the endpoints lie in different
 blocks, contradicting the internal disjointness of the two arcs of a cycle.
 -/
 
@@ -77,7 +79,7 @@ theorem exists_isCycle_mem_support_of_mem_firstTriangle {x y : V(graph)}
   rw [firstCycle.mem_support_rotate_iff x hxc]
   exact (mem_firstCycle_support_iff y).2 hy
 
-/-- Vertex `1` of the first triangle and edge `s(3, 4)` of the second triangle do not lie on a
+/-- Vertex $`1` of the first triangle and edge $`s(3, 4)` of the second triangle do not lie on a
 common cycle. -/
 private theorem not_exists_isCycle_vertex_one_mem_edges_three_four :
     ¬∃ c : graph.toSimpleGraph.Walk (vertex 1) (vertex 1),

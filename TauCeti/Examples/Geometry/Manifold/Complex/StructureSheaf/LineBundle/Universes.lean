@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Instances.Comap.Basic
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
+set_option doc.verso true
+
 /-!
 # Holomorphic bundle sections in independent universes
 
@@ -44,7 +46,7 @@ abbrev LineFibre := ULift.{v + 1} ℂ
 theorem finrank_lineFibre : Module.finrank ℂ LineFibre.{v} = 1 := by
   rw [finrank_ulift, Module.finrank_self]
 
-/-- The constant section with original fibre value `1`. -/
+/-- The constant section with original fibre value $`1`. -/
 def bundleOne :
     (holomorphicSectionSheaf 𝓘(ℂ) LineFibre.{v}
       (Trivial SphereBase.{u} LineFibre.{v}) :
@@ -102,14 +104,14 @@ private theorem contMDiff_twice :
     ⟨Bundle.contMDiff_proj _,
       ((2 : ℂ) • ContinuousLinearMap.id ℂ LineFibre.{v}).contMDiff.comp contMDiff_fibre⟩
 
-/-- The sheaf map induced by actual multiplication by `2` in each original fibre. -/
+/-- The sheaf map induced by actual multiplication by $`2` in each original fibre. -/
 def twiceHom :
     holomorphicSectionSheaf 𝓘(ℂ) LineFibre.{v} (Trivial SphereBase.{u} LineFibre.{v}) ⟶
       holomorphicSectionSheaf 𝓘(ℂ) LineFibre.{v} (Trivial SphereBase.{u} LineFibre.{v}) :=
   holomorphicSectionSheaf.homOfLinearMap
     (fun _ ↦ (2 : ℂ) • (LinearMap.id : LineFibre.{v} →ₗ[ℂ] LineFibre.{v})) contMDiff_twice
 
-/-- The native sheaf morphism acts on the nonzero section by multiplication by `2`. -/
+/-- The native sheaf morphism acts on the nonzero section by multiplication by $`2`. -/
 @[simp]
 theorem twiceHom_bundleOne_apply (x : SphereBase.{u}) :
     (twiceHom.{u,v}).hom.app (op ⊤) bundleOne.{u,v} ⟨x, trivial⟩ = ULift.up (2 : ℂ) := by
@@ -194,7 +196,7 @@ theorem coordinateSection_finitePoint (z : ℂ) :
   rw [coordinateSection, holomorphicSectionSheaf.ofContMDiff_apply]
   exact OnePoint.affineChart_coe z
 
-/-- The local section takes different values at the actual finite points `0` and `1`. -/
+/-- The local section takes different values at the actual finite points $`0` and $`1`. -/
 theorem coordinateSection_not_constant :
     ¬ ∃ c : ℂ, ∀ x : finiteOpen.{u}, coordinateSection x = c := by
   rintro ⟨c, hc⟩
@@ -208,8 +210,9 @@ def typeZeroBundleOne :
   holomorphicSectionSheaf.ofContMDiff (fun _ ↦ (1 : ℂ))
     (Trivial.contMDiff_mk_iff.mpr ⟨contMDiff_subtypeVal, contMDiff_const⟩)
 
-/-- On a universe-zero base, scalar trivialization followed by `sectionsLinearEquiv`
-sends the constant bundle section to the constant function `1`. -/
+/-- On a universe-zero base, scalar trivialization followed by
+{name (full := TauCeti.holomorphicStructureSheafModules.sectionsLinearEquiv)}`sectionsLinearEquiv`
+sends the constant bundle section to the constant function $`1`. -/
 theorem typeZero_ring_reading (x : OnePoint ℂ) :
     holomorphicStructureSheafModules.sectionsLinearEquiv 𝓘(ℂ) (OnePoint ℂ) (op ⊤)
       ((holomorphicSectionSheaf.trivialIso 𝓘(ℂ) (OnePoint ℂ)).hom.hom.app (op ⊤)
@@ -244,7 +247,7 @@ theorem isZero_empty_sections (U : Opens PEmpty.{u + 2}) :
 
 end Empty
 
-/-- An actual holomorphic section has values `0` and `1` on different compact components. -/
+/-- An actual holomorphic section has values $`0` and $`1` on different compact components. -/
 def disconnectedSection :
     (holomorphicSectionSheaf 𝓘(ℂ) LineFibre.{v}
       (Trivial (SphereBase.{u} ⊕ SphereBase.{u}) LineFibre.{v})).obj.obj (op ⊤) :=

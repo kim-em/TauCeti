@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.DdbarHermitianForm
 
-/-!
-# Examples: eigenvalues of `i∂∂bar |z|²` relative to a Hermitian metric
+set_option doc.verso true
 
-On a complex inner product space `V` with the standard Hermitian metric `h = ⟪·, ·⟫`, the Hermitian
-form of `i∂∂bar |z|²` is `2·h` (`TauCeti.ddbarHermitianForm_zero_form_norm_sq`). So its eigenvalue
-vectors relative to `h` are exactly `2e = (2, …, 2)`, the normalization witness
-`λ[i∂∂bar |z|²] = 2e`. Doubling the metric halves the eigenvalues: relative to `2·h` the same form
-has the eigenvalue vector `e`, and no other.
+/-!
+# Examples: eigenvalues of $`i\partial\bar\partial |z|^2` relative to a Hermitian metric
+
+On a complex inner product space $`V` with the standard Hermitian metric
+$`h = \langle \cdot, \cdot \rangle`, the Hermitian form of $`i\partial\bar\partial |z|^2` is
+$`2\cdot h` ({name}`TauCeti.ddbarHermitianForm_zero_form_norm_sq`). So its eigenvalue vectors
+relative to $`h` are exactly $`2e = (2, \ldots, 2)`, the normalization witness
+$`\lambda[i\partial\bar\partial |z|^2] = 2e`. Doubling the metric halves the eigenvalues: relative
+to $`2\cdot h` the same form has the eigenvalue vector $`e`, and no other.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti.DdbarHermitianFormExamples
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
-/-- **`λ[i∂∂bar |z|²] = 2e`, and doubling the metric halves the eigenvalues.** Relative to the
+/-- *`λ[i∂∂bar |z|²] = 2e`, and doubling the metric halves the eigenvalues.* Relative to the
 standard metric `h`, the Hermitian form of `i∂∂bar |z|²` has the eigenvalue vector `(2, …, 2)` and
 no other. Relative to `2·h`, the same form `2·h` has the eigenvalue vector `e` and no other. -/
 example (x : V) :

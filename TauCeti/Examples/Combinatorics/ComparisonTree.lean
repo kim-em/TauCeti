@@ -11,21 +11,23 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of comparison trees
 
-The tree on two items that compares item `0` with item `1` has depth `1` and outputs the smaller
+The tree on two items that compares item $`0` with item $`1` has depth $`1` and outputs the smaller
 item on inputs with different values; a tie follows the second subtree. A tree whose root compares
 an item with itself sends every input to its second subtree, so its cost can stay below its depth
 on every input: a lower bound on the depth is weaker than a lower bound on the cost.
 
 For comparison complexity, a leaf does not sort two items, since it has one output and there are
-two rankings, and a problem in which every output is correct has comparison complexity `0`.
+two rankings, and a problem in which every output is correct has comparison complexity $`0`.
 
 For the counting bounds, the hypothesis that the outputs differ is needed: a leaf gives the
-Kraft sum `2` on two inputs. The tree that compares `(0, 1)`, then `(1, 2)` and, where needed,
-`(0, 2)` gives six different outputs on the six rankings of three items, with the costs
-`2, 3, 3, 3, 3, 2`.
+Kraft sum $`2` on two inputs. The tree that compares $`(0, 1)`, then $`(1, 2)` and, where needed,
+$`(0, 2)` gives six different outputs on the six rankings of three items, with the costs
+$`2, 3, 3, 3, 3, 2`.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace TauCeti.Examples.ComparisonTree
 
 open TauCeti CompTree
 
-/-- The tree on two items that compares item `0` with item `1` and outputs the smaller one. -/
+/-- The tree on two items that compares item $`0` with item $`1` and outputs the smaller one. -/
 abbrev compareTwo : CompTree 2 (Fin 2) :=
   node 0 1 (leaf 0) (leaf 1)
 
@@ -47,7 +49,7 @@ example : compareTwo.eval ![(7 : ℕ), 5] = 1 := by simp [compareTwo]
 /-- A tie follows the second subtree. -/
 example : compareTwo.eval ![(5 : ℕ), 5] = 1 := by simp [compareTwo]
 
-/-- A tree whose root compares item `0` with itself; its first subtree is never entered. -/
+/-- A tree whose root compares item $`0` with itself; its first subtree is never entered. -/
 abbrev selfCompare : CompTree 2 (Fin 2) :=
   node 0 0 compareTwo (leaf 1)
 

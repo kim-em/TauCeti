@@ -10,17 +10,24 @@ public import TauCeti.Analysis.PDE.Transport.ConstantVelocity
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport as a symmetric hyperbolic system
 
-Transport `∂ₜu + a ∂ₓu = 0` with constant speed `a` on the line, as the system
-`transportSystem a` (`A⁰ = 1`, `A¹ = a`, `B = 0`), with its coefficients as simp lemmas.
+Transport $`\partial_t u + a \partial_x u = 0` with constant speed $`a` on the line, as the system
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.Examples)}`transportSystem a` ($`A^0 = 1`,
+$`A^1 = a`, $`B = 0`), with its coefficients as simp lemmas.
 
-* Its speeds are exactly the `c ≥ |a|` (`isPropagationSpeed_transportSystem_iff`).
-* For `u₀` of class `C¹`, `u(t, x) = u₀(x − a t)` (`transportSolution`, built on
-  `constantVelocityTransportSolution`) is a classical solution with zero source
-  (`isClassicalSolution_transportSolution`).
+* Its speeds are exactly the $`c \ge |a|`
+  ({forward (full := TauCeti.SymmetricHyperbolic.Examples.isPropagationSpeed_transportSystem_iff)}`isPropagationSpeed_transportSystem_iff`).
+* For $`u_0` of class $`C^1`, $`u(t, x) = u_0(x - a t)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.Examples.transportSolution)}`transportSolution`,
+  built on {name}`TauCeti.constantVelocityTransportSolution`) is a classical solution with zero
+  source
+  ({forward (full := TauCeti.SymmetricHyperbolic.Examples.isClassicalSolution_transportSolution)}`isClassicalSolution_transportSolution`).
 -/
 
 public section
@@ -29,26 +36,26 @@ open Matrix
 
 namespace TauCeti.SymmetricHyperbolic.Examples
 
-/-- Transport with constant speed `a`. -/
+/-- Transport with constant speed {lean}`a`. -/
 noncomputable def transportSystem (a : ℝ) : LinearSystem 1 1 :=
   ⟨fun _ _ ↦ 1, fun _ _ _ ↦ a • 1, fun _ _ ↦ 0⟩
 
-/-- The time coefficient of transport is `1`. -/
+/-- The time coefficient of transport is $`1`. -/
 @[simp] theorem transportSystem_A0 (a t : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
     (transportSystem a).A0 t x = 1 := by
   rw [transportSystem]
 
-/-- The spatial coefficient of transport with speed `a` is `a • 1`. -/
+/-- The spatial coefficient of transport with speed {lean}`a` is $`a \cdot 1`. -/
 @[simp] theorem transportSystem_A (a : ℝ) (j : Fin 1) (t : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
     (transportSystem a).A j t x = a • 1 := by
   rw [transportSystem]
 
-/-- The zeroth-order coefficient of transport is `0`. -/
+/-- The zeroth-order coefficient of transport is $`0`. -/
 @[simp] theorem transportSystem_B (a t : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
     (transportSystem a).B t x = 0 := by
   rw [transportSystem]
 
-/-- The speeds of transport with speed `a` are exactly the numbers `c ≥ |a|`. -/
+/-- The speeds of transport with speed {lean}`a` are exactly the numbers $`c \ge |a|`. -/
 theorem isPropagationSpeed_transportSystem_iff (a c : ℝ) :
     (transportSystem a).IsPropagationSpeed c ↔ |a| ≤ c := by
   simp only [LinearSystem.isPropagationSpeed_iff, transportSystem_A0, transportSystem_A,
@@ -68,20 +75,21 @@ theorem isPropagationSpeed_transportSystem_iff (a c : ℝ) :
 
 variable {u₀ : ℝ → Fin 1 → ℝ}
 
-/-- The solution `u(t, x) = u₀(x − a t)` of transport with speed `a`: the constant-velocity
-transport solution `constantVelocityTransportSolution a u₀` read on the first coordinate of `x`. -/
+/-- The solution $`u(t, x) = u_0(x - a t)` of transport with speed {lean}`a`: the constant-velocity
+transport solution {lean}`constantVelocityTransportSolution a u₀` read on the first coordinate of
+{lean}`x`. -/
 def transportSolution (a : ℝ) (u₀ : ℝ → Fin 1 → ℝ) (t : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
     Fin 1 → ℝ :=
   constantVelocityTransportSolution a u₀ (t, x 0)
 
-/-- The value of `transportSolution` at `(t, x)` is `u₀(x − a t)`. -/
+/-- The value of {name}`transportSolution` at $`(t, x)` is $`u_0(x - a t)`. -/
 @[simp]
 theorem transportSolution_apply (a t : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
     transportSolution a u₀ t x = u₀ (x 0 - a * t) := by
   rw [transportSolution, constantVelocityTransportSolution_apply, smul_eq_mul, mul_comm]
 
-/-- For `u₀` of class `C¹`, `u(t, x) = u₀(x − a t)` is a classical solution of transport with
-speed `a` and zero source on `[0, T]`. -/
+/-- For {lean}`u₀` of class $`C^1`, $`u(t, x) = u_0(x - a t)` is a classical solution of transport
+with speed {lean}`a` and zero source on $`[0, T]`. -/
 theorem isClassicalSolution_transportSolution (a T : ℝ) (hu₀ : ContDiff ℝ 1 u₀) :
     (transportSystem a).IsClassicalSolution 0 T (transportSolution a u₀) := by
   have hfun : transportSolution a u₀ = fun t x ↦ constantVelocityTransportSolution a u₀ (t, x 0) :=

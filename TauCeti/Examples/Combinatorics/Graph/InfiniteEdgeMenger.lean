@@ -8,16 +8,18 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Menger.Adjacent
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Vertex Menger examples with infinitely many edges
 
 These examples exercise vertex Menger's theorem on three actual vertices and infinitely many
-parallel edges. The first graph has countably many edges from `0` to `1` and from `1` to `2`.
-Deleting vertex `1` separates the nonadjacent endpoints, so their maximum internally disjoint
+parallel edges. The first graph has countably many edges from $`0` to $`1` and from $`1` to $`2`.
+Deleting vertex $`1` separates the nonadjacent endpoints, so their maximum internally disjoint
 path family has one member even though the graph has no finite edge set.
 
-The second graph adds one edge from `0` to `2` while retaining the two infinite parallel families.
-After deleting that edge, removing vertex `1` separates the endpoints. The adjacent-terminal form
+The second graph adds one edge from $`0` to $`2` while retaining the two infinite parallel families.
+After deleting that edge, removing vertex $`1` separates the endpoints. The adjacent-terminal form
 of Menger's theorem therefore gives exactly one path through the middle vertex together with the
 unique direct path. Its finiteness assumption concerns only the direct terminal edges, not the
 entire edge set.

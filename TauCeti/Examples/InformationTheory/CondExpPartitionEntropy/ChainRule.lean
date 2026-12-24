@@ -8,16 +8,18 @@ module
 public import TauCeti.InformationTheory.CondExpPartitionEntropy.ChainRule
 public import Mathlib.MeasureTheory.Measure.Count
 
+set_option doc.verso true
+
 /-!
 # Worked examples: the conditional chain rule
 
-These examples check `TauCeti.condExpPartitionEntropy_pair_eq_add` on two fair bits.
+These examples check {name}`TauCeti.condExpPartitionEntropy_pair_eq_add` on two fair bits.
 
-* For two independent fair bits `P` and `Q` (the coordinates of the uniform probability on
-  `Bool × Bool`), `H(P ∨ Q) = 2 log 2`, `H(P) = log 2`, and the chain rule gives
-  `H(Q | σ(P)) = log 2`: knowing `P` says nothing about `Q`.
-* For a fair bit `P` joined with itself, `H(P ∨ P) = log 2`, not the `2 log 2` of two independent
-  fair bits.
+* For two independent fair bits $`P` and $`Q` (the coordinates of the uniform probability on
+  {lean}`Bool × Bool`), $`H(P \lor Q) = 2 \log 2`, $`H(P) = \log 2`, and the chain rule gives
+  $`H(Q | \sigma(P)) = \log 2`: knowing $`P` says nothing about $`Q`.
+* For a fair bit $`P` joined with itself, $`H(P \lor P) = \log 2`, not the $`2 \log 2` of two
+  independent fair bits.
 -/
 
 public section
@@ -27,7 +29,7 @@ open scoped ENNReal
 
 namespace TauCeti.CondExpPartitionEntropyChainRuleExamples
 
-/-- Two independent fair bits: the uniform probability on `Bool × Bool`. -/
+/-- Two independent fair bits: the uniform probability on {lean}`Bool × Bool`. -/
 noncomputable abbrev twoBits : Measure (Bool × Bool) := (4 : ℝ≥0∞)⁻¹ • Measure.count
 
 instance instIsProbabilityMeasureTwoBits : IsProbabilityMeasure twoBits :=
@@ -35,7 +37,7 @@ instance instIsProbabilityMeasureTwoBits : IsProbabilityMeasure twoBits :=
     rw [smul_apply, Measure.count_univ]
     simp [ENNReal.inv_mul_cancel]⟩
 
-/-- The fair bit: the uniform probability on `Bool`. -/
+/-- The fair bit: the uniform probability on {name}`Bool`. -/
 noncomputable abbrev fairBit : Measure Bool := (2 : ℝ≥0∞)⁻¹ • Measure.count
 
 instance instIsProbabilityMeasureFairBit : IsProbabilityMeasure fairBit :=
@@ -43,13 +45,13 @@ instance instIsProbabilityMeasureFairBit : IsProbabilityMeasure fairBit :=
     rw [smul_apply, Measure.count_univ]
     simp [ENNReal.inv_mul_cancel]⟩
 
-/-- Each point of `Bool × Bool` has mass `1 / 4` under `twoBits`. -/
+/-- Each point of {lean}`Bool × Bool` has mass $`1 / 4` under {name}`twoBits`. -/
 theorem twoBits_real_singleton (x : Bool × Bool) : twoBits.real {x} = 1 / 4 := by
   rw [measureReal_def, smul_apply, Measure.count_singleton, smul_eq_mul, mul_one,
     ENNReal.toReal_inv]
   norm_num
 
-/-- The joint entropy of two independent fair bits is `2 log 2`. -/
+/-- The joint entropy of two independent fair bits is $`2 \log 2`. -/
 theorem condExpPartitionEntropy_bot_pair :
     condExpPartitionEntropy twoBits ⊥ (fun x ↦ (x.1, x.2)) = 2 * log 2 := by
   rw [condExpPartitionEntropy_bot fun _ ↦ MeasurableSet.of_discrete.nullMeasurableSet]
@@ -58,7 +60,7 @@ theorem condExpPartitionEntropy_bot_pair :
   rw [one_div, log_inv, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
   ring
 
-/-- Each value of the first coordinate has two preimages in `Bool × Bool`. -/
+/-- Each value of the first coordinate has two preimages in {lean}`Bool × Bool`. -/
 theorem count_fst_preimage (b : Bool) :
     Measure.count (Prod.fst ⁻¹' {b} : Set (Bool × Bool)) = 2 := by
   have : (Prod.fst ⁻¹' {b} : Set (Bool × Bool)) = ↑({(b, false), (b, true)} : Finset _) := by
@@ -67,7 +69,7 @@ theorem count_fst_preimage (b : Bool) :
   rw [this, Measure.count_apply_finset]
   simp
 
-/-- The entropy of the first of two independent fair bits is `log 2`. -/
+/-- The entropy of the first of two independent fair bits is {lean}`log 2`. -/
 theorem condExpPartitionEntropy_bot_fst :
     condExpPartitionEntropy twoBits ⊥ Prod.fst = log 2 := by
   rw [condExpPartitionEntropy_bot fun _ ↦ MeasurableSet.of_discrete.nullMeasurableSet]

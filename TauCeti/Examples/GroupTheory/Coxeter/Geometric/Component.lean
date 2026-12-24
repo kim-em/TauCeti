@@ -7,18 +7,20 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.Geometric.Component
 
+set_option doc.verso true
+
 /-!
 # The canonical form over the components of the Coxeter graph in small cases
 
 These checks run the component decomposition of the canonical form of a Coxeter matrix on small
 examples.
 
-* For two commuting nodes (`CoxeterMatrix.I 0`, with entry `2`) the Coxeter graph has no edge, the
-  two nodes lie in different components, the simple roots are orthogonal, and the canonical form is
-  the dot product.
-* Two distinct nodes with infinite entry (entry `0`) are joined in the Coxeter graph, since
-  `0 ≠ 2`, and the canonical form vanishes at `αᵢ + αⱼ`, so it is not positive definite. Reading
-  adjacency as `3 ≤ M i j` on the stored natural number would disconnect them.
+* For two commuting nodes ({lean}`CoxeterMatrix.I 0`, with entry $`2`) the Coxeter graph has no
+  edge, the two nodes lie in different components, the simple roots are orthogonal, and the
+  canonical form is the dot product.
+* Two distinct nodes with infinite entry (entry $`0`) are joined in the Coxeter graph, since
+  $`0 \ne 2`, and the canonical form vanishes at $`\alpha_i + \alpha_j`, so it is not positive
+  definite. Reading adjacency as $`3 \le M i j` on the stored natural number would disconnect them.
 -/
 
 public section
@@ -27,7 +29,7 @@ open Real Finsupp
 
 namespace TauCeti
 
-/-! ### Two commuting nodes -/
+/-! ## Two commuting nodes -/
 
 /-- For the entry `2` the two nodes are not adjacent in the Coxeter graph. -/
 example : ¬(CoxeterMatrix.I 0).graph.Adj 0 1 := by

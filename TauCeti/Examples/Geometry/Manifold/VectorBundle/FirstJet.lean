@@ -11,25 +11,28 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Jet.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Checks for first jets on the trivial real line
 
-The first jet `j¹s(x)` of a section of the trivial bundle `ℝ × ℝ → ℝ`
-(`TauCeti.FirstJetBundle.jet`) is the pair of the value `s x` and the derivative `s'(x)`, the
-latter as the linear map `v ↦ v • s'(x)` (`ContinuousLinearMap.toSpanSingleton ℝ (s'(x))`).
-These checks compute it for two parabolas.
+The first jet $`j^1s(x)` of a section of the trivial bundle
+$`\mathbb{R} \times \mathbb{R} \to \mathbb{R}` ({name}`TauCeti.FirstJetBundle.jet`) is the pair of
+the value $`s(x)` and the derivative $`s'(x)`, the latter as the linear map
+$`v \mapsto v \cdot s'(x)` ({name}`ContinuousLinearMap.toSpanSingleton` over $`\mathbb{R}` applied
+to $`s'(x)`). These checks compute it for two parabolas.
 
-* **A first jet remembers more than the value.** For `f(t) = t²`, the first jet at `t = 1` is
-  `(1, 2)`, whose derivative coordinate is nonzero although the value of `f` there is that of
-  the constant section `1`, with jet `(1, 0)`.
-* **A first jet forgets the second derivative.** For `g(t) = t² + (t - 1)²`, the first jet at
-  `t = 1` is also `(1, 2)`, so `j¹f(1) = j¹g(1)`. But `f''(1) = 2` and `g''(1) = 4`, so the
-  second jets `j²f(1)` and `j²g(1)` in the jet bundle `TauCeti.JetBundle` of order `2` differ:
-  equality of first jets must not identify second jets.
+* *A first jet remembers more than the value.* For $`f(t) = t^2`, the first jet at $`t = 1` is
+  $`(1, 2)`, whose derivative coordinate is nonzero although the value of $`f` there is that of
+  the constant section $`1`, with jet $`(1, 0)`.
+* *A first jet forgets the second derivative.* For $`g(t) = t^2 + (t - 1)^2`, the first jet at
+  $`t = 1` is also $`(1, 2)`, so $`j^1f(1) = j^1g(1)`. But $`f''(1) = 2` and $`g''(1) = 4`, so the
+  second jets $`j^2f(1)` and $`j^2g(1)` in the jet bundle {name}`TauCeti.JetBundle` of order $`2`
+  differ: equality of first jets must not identify second jets.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.16–12.17.
 -/
 
@@ -42,14 +45,14 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.FirstJetExample
 
-/-- The derivative of `t ↦ t² + (t - 1)²` is `t ↦ 4 t - 2`. -/
+/-- The derivative of $`t \mapsto t^2 + (t - 1)^2` is $`t \mapsto 4 t - 2`. -/
 theorem hasDerivAt_sq_add_sub_one_sq (t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ t ^ 2 + (t - 1) ^ 2) (4 * t - 2) t := by
   refine ((hasDerivAt_pow 2 t).add (((hasDerivAt_id' t).sub_const 1).pow 2)).congr_deriv ?_
   norm_num
   ring
 
-/-- The first jet of `t ↦ t²` at `1` is `(1, 2)`. -/
+/-- The first jet of $`t \mapsto t^2` at $`1` is $`(1, 2)`. -/
 theorem jet_sq_one :
     FirstJetBundle.jet 𝓘(ℝ) ℝ (V := Bundle.Trivial ℝ ℝ) (fun t ↦ (t ^ 2 : ℝ)) 1 =
       ((1, ContinuousLinearMap.toSpanSingleton ℝ 2) :
@@ -59,7 +62,7 @@ theorem jet_sq_one :
   ext
   norm_num
 
-/-- The first jet of `t ↦ t² + (t - 1)²` at `1` is `(1, 2)`. -/
+/-- The first jet of $`t \mapsto t^2 + (t - 1)^2` at $`1` is $`(1, 2)`. -/
 theorem jet_sq_add_sub_one_sq_one :
     FirstJetBundle.jet 𝓘(ℝ) ℝ (V := Bundle.Trivial ℝ ℝ)
         (fun t ↦ (t ^ 2 + (t - 1) ^ 2 : ℝ)) 1 =
@@ -70,11 +73,11 @@ theorem jet_sq_add_sub_one_sq_one :
   ext
   norm_num
 
-/-- The second derivative of `t ↦ t²` at `1` is `2`. -/
+/-- The second derivative of $`t \mapsto t^2` at $`1` is $`2`. -/
 theorem iteratedDeriv_two_sq_one : iteratedDeriv 2 (fun t : ℝ ↦ t ^ 2) 1 = 2 := by
   simp
 
-/-- The second derivative of `t ↦ t² + (t - 1)²` at `1` is `4`. -/
+/-- The second derivative of $`t \mapsto t^2 + (t - 1)^2` at $`1` is $`4`. -/
 theorem iteratedDeriv_two_sq_add_sub_one_sq_one :
     iteratedDeriv 2 (fun t : ℝ ↦ t ^ 2 + (t - 1) ^ 2) 1 = 4 := by
   rw [iteratedDeriv_succ, iteratedDeriv_one,

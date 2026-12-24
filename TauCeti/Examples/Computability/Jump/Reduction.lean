@@ -7,6 +7,8 @@ module
 
 import TauCeti.Computability.Jump.Compiler.Reduction
 
+set_option doc.verso true
+
 /-!
 # An example of the finite-jump reduction compiler
 

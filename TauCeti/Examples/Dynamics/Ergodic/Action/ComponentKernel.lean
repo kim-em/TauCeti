@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Action.ComponentKernel
 public import Mathlib.Probability.UniformOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the component kernel of an action
 
-For an action of `M` on the two points of `Bool` in which every parameter acts as the identity,
-with the uniform law, every set is invariant. The component of each point is its Dirac mass
-(`TauCeti.Examples.ActionComponentKernel.actionComponentKernel_eq_dirac`), so the constant kernel
-`x ↦ μ`, which is also invariant and averages to `μ`, is not the component kernel
-(`TauCeti.Examples.ActionComponentKernel.not_ae_actionComponentKernel_eq_const`): the
+For an action of $`M` on the two points of {name}`Bool` in which every parameter acts as the
+identity, with the uniform law, every set is invariant. The component of each point is its Dirac
+mass ({forward}`TauCeti.Examples.ActionComponentKernel.actionComponentKernel_eq_dirac`), so the
+constant kernel $`x \mapsto \mu`, which is also invariant and averages to $`\mu`, is not the
+component kernel
+({forward}`TauCeti.Examples.ActionComponentKernel.not_ae_actionComponentKernel_eq_const`): the
 component must be tied to its point.
 -/
 
@@ -28,7 +32,7 @@ namespace TauCeti.Examples.ActionComponentKernel
 
 variable {M : Type*} [SMul M Bool]
 
-/-- Each point of `Bool` has mass `1 / 2` under the uniform law. -/
+/-- Each point of {name}`Bool` has mass $`1 / 2` under the uniform law. -/
 theorem uniformOn_univ_singleton (b : Bool) :
     (uniformOn univ : Measure Bool) {b} = 2⁻¹ := by
   rw [uniformOn_univ]
@@ -45,7 +49,7 @@ theorem actionComponentKernel_eq_dirac (htriv : ∀ (c : M) (b : Bool), c • b 
   rw [uniformOn_univ_singleton] at h0
   exact ENNReal.inv_ne_zero.2 ENNReal.ofNat_ne_top h0
 
-/-- **The constant kernel is not the component kernel.** Under a trivial action on two
+/-- *The constant kernel is not the component kernel.* Under a trivial action on two
 equiprobable points, the components are not almost everywhere the uniform law. -/
 theorem not_ae_actionComponentKernel_eq_const (htriv : ∀ (c : M) (b : Bool), c • b = b) :
     ¬ ∀ᵐ b ∂(uniformOn univ : Measure Bool),

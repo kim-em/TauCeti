@@ -8,15 +8,18 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.LocalCovers
 
+set_option doc.verso true
+
 /-!
 # Checks for the local covers of a pseudofunctor
 
-On the point site `Discrete PUnit`, the constant pseudofunctor with fibre a category `D`
-(`Pseudofunctor.constant`) has object cover the empty sieve when `D` is empty and
-the maximal sieve when `D` is nonempty. For the discrete fibre `Discrete Bool` the isomorphism
-cover of `false` and `true` is empty, since a nonempty fibre need not be locally connected, while
-the isomorphism cover of `false` with itself is maximal. No gerbe or covering hypothesis is
-asserted for these fixtures.
+On the point site {lean}`CategoryTheory.Discrete PUnit`, the constant pseudofunctor with fibre a
+category $`D` ({name (full := CategoryTheory.Pseudofunctor.constant)}`Pseudofunctor.constant`) has
+object cover the empty sieve when $`D` is empty and the maximal sieve when $`D` is nonempty. For the
+discrete fibre {lean}`CategoryTheory.Discrete Bool` the isomorphism cover of {name}`false` and
+{name}`true` is empty, since a nonempty fibre need not be locally connected, while the isomorphism
+cover of {name}`false` with itself is maximal. No gerbe or covering hypothesis is asserted for these
+fixtures.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti.Examples.GerbeLocalCovers
 open CategoryTheory CategoryTheory.Pseudofunctor CategoryTheory.Pseudofunctor.GerbeLocalCovers
   Opposite Bicategory
 
-/-- The constant pseudofunctor on the point site with fibre `D`. -/
+/-- The constant pseudofunctor on the point site with fibre {lean}`D`. -/
 abbrev constPoint (D : Type) [Category.{0} D] :
     LocallyDiscrete (Discrete PUnit.{1})ᵒᵖ ⥤ᵖ Cat.{0, 0} :=
   Pseudofunctor.constant (Discrete PUnit.{1}) D
@@ -34,21 +37,21 @@ abbrev constPoint (D : Type) [Category.{0} D] :
 /-- The point of the site. -/
 abbrev pt : Discrete PUnit.{1} := ⟨⟨⟩⟩
 
-/-- The object `b` of the fibre `Discrete Bool` over the point. -/
+/-- The object {lean}`b` of the fibre {lean}`Discrete Bool` over the point. -/
 abbrev boolObj (b : Bool) : (constPoint (Discrete Bool)).obj (.mk (op pt)) :=
   (⟨b⟩ : Discrete Bool)
 
-/-- **Empty fibre.** For the constant fibre `Discrete PEmpty`, the object cover is the empty
+/-- *Empty fibre.* For the constant fibre `Discrete PEmpty`, the object cover is the empty
 sieve. -/
 example : objectCover (constPoint (Discrete PEmpty.{1})) pt = ⊥ :=
   objectCover_eq_bot_iff.2 fun _ _ ↦ ⟨fun x ↦ (x : Discrete PEmpty).as.elim⟩
 
-/-- **Nonempty fibre.** For the constant fibre `Discrete Bool`, the object cover is the maximal
+/-- *Nonempty fibre.* For the constant fibre `Discrete Bool`, the object cover is the maximal
 sieve, witnessed by the local object `false`. -/
 example : objectCover (constPoint (Discrete Bool)) pt = ⊤ :=
   objectCover_eq_top_iff.2 ⟨boolObj false⟩
 
-/-- **Not locally connected.** For the constant fibre `Discrete Bool`, the isomorphism cover of
+/-- *Not locally connected.* For the constant fibre `Discrete Bool`, the isomorphism cover of
 `false` and `true` is the empty sieve. -/
 example : isomCover (constPoint (Discrete Bool)) (boolObj false) (boolObj true) = ⊥ :=
   eq_bot_iff.2 fun _ f hf ↦ by

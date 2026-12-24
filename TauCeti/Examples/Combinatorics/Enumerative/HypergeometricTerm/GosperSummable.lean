@@ -8,16 +8,19 @@ module
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.Combinatorics.Enumerative.HypergeometricTerm.GosperSummable
 
+set_option doc.verso true
+
 /-!
 # Checks for Gosper-summable sequences
 
-The instances below, over `ℚ`, exercise `IsGosperSummable` and the rationality of
-hypergeometric antidifferences (Petkovšek–Wilf–Zeilberger, *A = B*, Sections 5.1–5.2).
-The sequence `k · k!` is Gosper-summable with the antidifference `z(k) = k!`. The indicator `t`
-of `{0}`, with its hypergeometric antidifference `z = 1_{k ≥ 1}`, shows that the rationality
-theorem `IsHypergeometricTerm.exists_eval_mul_eq_eval_mul` needs `t` to have infinitely many
-nonzero values: every `v` with `v(k) z(k) = u(k) t(k)` for all `k` vanishes at every `k ≥ 1`,
-hence is `0`.
+The instances below, over $`\mathbb{Q}`, exercise
+{name (full := TauCeti.IsGosperSummable)}`IsGosperSummable` and the rationality of hypergeometric
+antidifferences (Petkovšek–Wilf–Zeilberger, _A = B_, Sections 5.1–5.2). The sequence $`k \cdot k!`
+is Gosper-summable with the antidifference $`z(k) = k!`. The indicator $`t` of $`\{0\}`, with its
+hypergeometric antidifference $`z = 1_{k \ge 1}`, shows that the rationality theorem
+{name (full := TauCeti.IsHypergeometricTerm.exists_eval_mul_eq_eval_mul)}`IsHypergeometricTerm.exists_eval_mul_eq_eval_mul`
+needs $`t` to have infinitely many nonzero values: every $`v` with $`v(k) z(k) = u(k) t(k)` for all
+$`k` vanishes at every $`k \ge 1`, hence is $`0`.
 -/
 
 open Filter Polynomial

@@ -14,47 +14,52 @@ public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.RealProjective
 public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.Sphere
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Icc
 
+set_option doc.verso true
+
 /-!
 # The Lusternik–Schnirelmann bound on small manifolds
 
-On a nonempty compact boundaryless manifold `M`, every smooth function `f` and every commutative
-ring `R` satisfy
+On a nonempty compact boundaryless manifold $`M`, every smooth function $`f` and every commutative
+ring $`R` satisfy
 
-`lsCupLength M R + 1 ≤ lsCategoryCount M univ ≤ totalCriticalCount I f`
+$`\operatorname{lsCupLength}(M, R) + 1 \le \operatorname{lsCategoryCount}(M, \operatorname{univ}) \le \operatorname{totalCriticalCount}(I, f)`
 
-(`TauCeti.lsCupLength_add_one_le_lsCategoryCount_univ` and
-`TauCeti.lsCategoryCount_univ_le_totalCriticalCount`). These examples evaluate the three terms on
-small manifolds and show which hypotheses and conventions the bounds need.
+({name}`TauCeti.lsCupLength_add_one_le_lsCategoryCount_univ` and
+{name}`TauCeti.lsCategoryCount_univ_le_totalCriticalCount`). These examples evaluate the three terms
+on small manifolds and show which hypotheses and conventions the bounds need.
 
-* **The circle.** Over `ℤ` the cup length is `1`, the category count `2`, and the height has the
-  two poles as critical points: `2 ≥ 2 ≥ 1 + 1`, with equality throughout.
-* **The torus `T²`.** Over `ℤ` the cup length is `2`, the category count `3`, and the cosine
-  function `cos θ₁ + cos θ₂` has `4` critical points: `4 ≥ 3 ≥ 2 + 1`.
-* **The real projective plane.** Over `ZMod 2` the cup length is `2`, so every smooth function has
-  at least `3` critical points, and a moment function with distinct weights has exactly `3`. Over
-  `ℚ` the cup length is `0` and the cup-length bound gives only `1`: the coefficient ring matters.
-* **A constant function on the circle.** Every point is critical, so the critical count is `⊤` and
-  the bound holds. With `Nat.card`, whose value on an infinite set is `0`, it would fail.
-* **Two disjoint circles.** The category count is `2 + 2 = 4`, and heights on the two circles
-  give `2 + 2 = 4` critical points, so the minimal critical count is `4`. The normalized category
-  of the disjoint union is `3`, not `1 + 1`.
-* **Minimal counts.** Every smooth function on the circle has at least two critical points.
-* **The empty manifold.** The cup length, the category count and the critical count are all `0`,
-  so `lsCupLength M R + 1 ≤ totalCriticalCount I f` fails: the cup-length bound needs `M`
-  nonempty.
-* **A point.** Every function has exactly one critical point, the category count is `1` and the
-  cup length `0`: `1 ≥ 1 ≥ 0 + 1`.
-* **A manifold with boundary.** On a compact interval `[x, y]`, such as `[0, 1]`, modelled on the
-  half-line `𝓡∂ 1`, the function `f(t) = t` is smooth with derivative `1` everywhere, endpoints
-  included, so it has no critical points. The interval is contractible, so its category count is
-  `1`, and `lsCategoryCount M univ ≤ totalCriticalCount I f` fails: the bound needs `M` to be
-  boundaryless.
+* *The circle.* Over $`\mathbb{Z}` the cup length is $`1`, the category count $`2`, and the height
+  has the two poles as critical points: $`2 \ge 2 \ge 1 + 1`, with equality throughout.
+* *The torus $`T^2`.* Over $`\mathbb{Z}` the cup length is $`2`, the category count $`3`, and the
+  cosine function $`\cos \theta_1 + \cos \theta_2` has $`4` critical points: $`4 \ge 3 \ge 2 + 1`.
+* *The real projective plane.* Over {lean}`ZMod 2` the cup length is $`2`, so every smooth function
+  has at least $`3` critical points, and a moment function with distinct weights has exactly $`3`.
+  Over $`\mathbb{Q}` the cup length is $`0` and the cup-length bound gives only $`1`: the
+  coefficient ring matters.
+* *A constant function on the circle.* Every point is critical, so the critical count is
+  {lean}`(⊤ : ℕ∞)` and the bound holds. With {name}`Nat.card`, whose value on an infinite set is
+  $`0`, it would fail.
+* *Two disjoint circles.* The category count is $`2 + 2 = 4`, and heights on the two circles
+  give $`2 + 2 = 4` critical points, so the minimal critical count is $`4`. The normalized category
+  of the disjoint union is $`3`, not $`1 + 1`.
+* *Minimal counts.* Every smooth function on the circle has at least two critical points.
+* *The empty manifold.* The cup length, the category count and the critical count are all $`0`, so
+  $`\operatorname{lsCupLength}(M, R) + 1 \le \operatorname{totalCriticalCount}(I, f)` fails: the
+  cup-length bound needs $`M` nonempty.
+* *A point.* Every function has exactly one critical point, the category count is $`1` and the
+  cup length $`0`: $`1 \ge 1 \ge 0 + 1`.
+* *A manifold with boundary.* On a compact interval $`[x, y]`, such as $`[0, 1]`, modelled on the
+  half-line $`\mathcal{R}\partial 1`, the function $`f(t) = t` is smooth with derivative $`1`
+  everywhere, endpoints included, so it has no critical points. The interval is contractible, so its
+  category count is $`1`, and
+  $`\operatorname{lsCategoryCount}(M, \operatorname{univ}) \le \operatorname{totalCriticalCount}(I, f)`
+  fails: the bound needs $`M` to be boundaryless.
 
 ## References
 
 * F. Takens, *The minimal number of critical points of a function on a compact manifold and the
   Lusternik–Schnirelman category*, Inventiones Mathematicae 6 (1968), 197–244.
-* J. Weber, *Conley pairs in geometry*, Theorem 1.1.
+* J. Weber, _Conley pairs in geometry_, Theorem 1.1.
 -/
 
 public section

@@ -9,24 +9,27 @@ public import TauCeti.Combinatorics.SimpleGraph.Paley.Clique
 public import TauCeti.Examples.Combinatorics.SimpleGraph.Paley.Basic
 import Mathlib.Data.Fintype.Parity
 
+set_option doc.verso true
+
 /-!
 # Examples of cliques in Paley graphs
 
-The clique number `ω` and the independence number `α` of small Paley graphs, from the square-root
-bound `TauCeti.indepNum_le_sqrt_and_cliqueNum_le_sqrt` and its sharpness for square orders,
-`TauCeti.indepNum_eq_and_cliqueNum_eq_of_sq`.
+The clique number $`\omega` and the independence number $`\alpha` of small Paley graphs, from the
+square-root bound {name}`TauCeti.indepNum_le_sqrt_and_cliqueNum_le_sqrt` and its sharpness for
+square orders, {name}`TauCeti.indepNum_eq_and_cliqueNum_eq_of_sq`.
 
-* For the square orders `9, 25, 49` the bound is attained: `α = ω = 3, 5, 7`. Over `𝔽₉` the
-  subfield `𝔽₃` is a clique, since `-1` is a square in `𝔽₉`.
-* For `q = 5, 13, 17` the bound `√q` is not attained: `α = ω = 2, 3, 3`. For `q = 5` and `q = 13`
-  an edge, respectively a triangle, together with the square-root bound decides `ω`. For `q = 17`
-  the bound only gives `ω ≤ 4`; that there is no clique of size `4` reduces, by the
-  arc-transitivity in `TauCeti.cliqueNum_paleyGraph_le_three`, to cliques containing `0` and `1`,
-  which are checked exhaustively. The cliques themselves are checked through
-  `TauCeti.isClique_paleyGraph_iff`, and `α = ω` follows from
-  `TauCeti.indepNum_eq_and_cliqueNum_eq_of_isClique`.
-* The hypothesis `q ≡ 1 (mod 4)` is needed: the complete Paley graphs of `𝔽₇` and `𝔽₄` have
-  `ω = 7 > √7` and `ω = 4 ≠ √4`.
+* For the square orders $`9, 25, 49` the bound is attained: $`\alpha = \omega = 3, 5, 7`. Over
+  $`\mathbb{F}_9` the subfield $`\mathbb{F}_3` is a clique, since $`-1` is a square in
+  $`\mathbb{F}_9`.
+* For $`q = 5, 13, 17` the bound $`\sqrt{q}` is not attained: $`\alpha = \omega = 2, 3, 3`. For
+  $`q = 5` and $`q = 13` an edge, respectively a triangle, together with the square-root bound
+  decides $`\omega`. For $`q = 17` the bound only gives $`\omega \le 4`; that there is no clique of
+  size $`4` reduces, by the arc-transitivity in {name}`TauCeti.cliqueNum_paleyGraph_le_three`, to
+  cliques containing $`0` and $`1`, which are checked exhaustively. The cliques themselves are
+  checked through {name}`TauCeti.isClique_paleyGraph_iff`, and $`\alpha = \omega` follows from
+  {name}`TauCeti.indepNum_eq_and_cliqueNum_eq_of_isClique`.
+* The hypothesis $`q \equiv 1 (\operatorname{mod}(4))` is needed: the complete Paley graphs of
+  $`\mathbb{F}_7` and $`\mathbb{F}_4` have $`\omega = 7 > \sqrt{7}` and $`\omega = 4 \ne \sqrt{4}`.
 -/
 
 public section
@@ -35,7 +38,7 @@ open Finset SimpleGraph TauCeti
 
 namespace TauCeti.PaleyExample
 
-/-! ### Square orders -/
+/-! ## Square orders -/
 
 -- Over `𝔽₉` the subfield `𝔽₃` is a clique: its nonzero elements `±1` are squares in `𝔽₉`.
 example : (paleyGraph F9).IsClique (Set.range (algebraMap (ZMod 3) F9)) := by
@@ -77,7 +80,7 @@ example : (paleyGraph (ZMod 17)).indepNum = 3 ∧ (paleyGraph (ZMod 17)).cliqueN
   exact ((isClique_paleyGraph_iff (s := (({0, 1, 2} : Finset (ZMod 17)) : Set (ZMod 17)))).2
     (by decide)).card_le_cliqueNum
 
-/-! ### The hypothesis `q ≡ 1 (mod 4)` -/
+/-! ### The hypothesis $`q \equiv 1 (\operatorname{mod}(4))` -/
 
 -- Over `𝔽₇` the Paley graph is complete, with `ω = 7 > √7`.
 example : (paleyGraph (ZMod 7)).cliqueNum = 7 ∧ √7 < 7 := by

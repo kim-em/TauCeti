@@ -7,12 +7,14 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.Transport
 
+set_option doc.verso true
+
 /-!
 # Checks for sections of the fibre morphism sheaves as transported isomorphisms
 
 * The transported isomorphism of a section and its stated inverse recover the section, and every
-  isomorphism `G(t) y ≅ X_T (F(t) x)` is recovered from its preimage.
-* The inverse is postcomposition by the inverse restriction comparison, followed by `hom`.
+  isomorphism $`G(t) y \cong X_T (F(t) x)` is recovered from its preimage.
+* The inverse is postcomposition by the inverse restriction comparison, followed by $`\hom`.
 * The transported image of a section under the identity modification is its transported
   isomorphism, and under a modification it is followed by the component of the modification at
   the restricted source object.

@@ -8,22 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Holder.Inclusion
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact inclusions of Hölder spaces need finite-dimensional values
 
-Let `A` be a compact chart atlas of a nonempty manifold `M` and `F = ℓ²(ℕ, ℝ)`. The constant maps
-`u_n` with value the `n`th unit vector `eₙ` of `ℓ²` have `C^{k,α}_A` norm `1`
-(`Examples.HolderInfiniteDim.norm_constUnit`) and pairwise finite-atlas `C^k` distance `√2`
-(`Examples.HolderInfiniteDim.finiteAtlasSeminorm_constUnit_sub`), which is also their distance
-in every `C^{k,β}_A(M, ℓ²)` (`Examples.HolderInfiniteDim.norm_constUnit_sub`). So no
-subsequence converges, and for `β ≤ α` the inclusion `C^{k,α}_A(M, ℓ²) → C^{k,β}_A(M, ℓ²)` is
-not a compact operator (`Examples.HolderInfiniteDim.not_isCompactOperator_inclusionL`): the
-compactness of the inclusion for `β < α` needs finite-dimensional values.
+Let $`A` be a compact chart atlas of a nonempty manifold $`M` and
+$`F = \mathcal{l}^2(\mathbb{N}, \mathbb{R})`. The constant maps $`u_n` with value the $`n`th unit
+vector $`e_n` of $`\mathcal{l}^2` have $`C^{k,\alpha}_A` norm $`1`
+({forward (full := TauCeti.Examples.HolderInfiniteDim.norm_constUnit)}`Examples.HolderInfiniteDim.norm_constUnit`)
+and pairwise finite-atlas $`C^k` distance $`\sqrt{2}`
+({forward (full := TauCeti.Examples.HolderInfiniteDim.finiteAtlasSeminorm_constUnit_sub)}`Examples.HolderInfiniteDim.finiteAtlasSeminorm_constUnit_sub`),
+which is also their distance in every $`C^{k,\beta}_A(M, \mathcal{l}^2)`
+({forward (full := TauCeti.Examples.HolderInfiniteDim.norm_constUnit_sub)}`Examples.HolderInfiniteDim.norm_constUnit_sub`).
+So no subsequence converges, and for $`\beta \le \alpha` the inclusion
+$`C^{k,\alpha}_A(M, \mathcal{l}^2) \to C^{k,\beta}_A(M, \mathcal{l}^2)` is not a compact operator
+({forward (full := TauCeti.Examples.HolderInfiniteDim.not_isCompactOperator_inclusionL)}`Examples.HolderInfiniteDim.not_isCompactOperator_inclusionL`):
+the compactness of the inclusion for $`\beta < \alpha` needs finite-dimensional values.
 
-The computation rests on the norm of a constant map: for nonempty `M`, the constant map with value
-`c` has `C^{k,α}_A` norm and finite-atlas `C^k` norm `‖c‖`
-(`TauCeti.CompactChartAtlas.CkHolderSpace.norm_const`, `ContMDiffMap.finiteAtlasSeminorm_const`).
+The computation rests on the norm of a constant map: for nonempty $`M`, the constant map with value
+$`c` has $`C^{k,\alpha}_A` norm and finite-atlas $`C^k` norm $`\|c\|`
+({name}`TauCeti.CompactChartAtlas.CkHolderSpace.norm_const`,
+{name}`ContMDiffMap.finiteAtlasSeminorm_const`).
 -/
 
 public section
@@ -38,10 +46,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   (A : CompactChartAtlas I M) (k : ℕ) (α : ℝ≥0) [IsManifold I k M]
 
-/-- The `n`th unit vector of `ℓ²(ℕ, ℝ)`. -/
+/-- The {lean}`n`th unit vector of $`\mathcal{l}^2(\mathbb{N}, \mathbb{R})`. -/
 noncomputable abbrev unitVec (n : ℕ) : ℓ²(ℕ, ℝ) := lp.single 2 n (1 : ℝ)
 
-/-- Distinct unit vectors of `ℓ²(ℕ, ℝ)` are at distance `√2`. -/
+/-- Distinct unit vectors of $`\mathcal{l}^2(\mathbb{N}, \mathbb{R})` are at distance $`\sqrt{2}`.
+-/
 theorem norm_unitVec_sub {n m : ℕ} (hnm : n ≠ m) : ‖unitVec n - unitVec m‖ = √2 := by
   have hinner : inner ℝ (unitVec n) (unitVec m) = 0 := by
     rw [lp.inner_single_left, lp.single_apply_ne 2 m _ hnm, inner_zero_right]
@@ -49,16 +58,17 @@ theorem norm_unitVec_sub {n m : ℕ} (hnm : n ≠ m) : ‖unitVec n - unitVec m�
     lp.norm_single (by norm_num), norm_one]
   norm_num
 
-/-- The constant map `u_n` with value the `n`th unit vector of `ℓ²(ℕ, ℝ)`. -/
+/-- The constant map $`u_n` with value the {lean}`n`th unit vector of
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{R})`. -/
 noncomputable def constUnit (n : ℕ) : A.CkHolderSpace k α ℓ²(ℕ, ℝ) :=
   CompactChartAtlas.CkHolderSpace.const A k α (unitVec n)
 
-/-- **The maps `u_n` have norm `1`** in `C^{k,α}_A(M, ℓ²)`. -/
+/-- *The maps $`u_n` have norm $`1`* in $`C^{k,\alpha}_A(M, \mathcal{l}^2)`. -/
 theorem norm_constUnit [Nonempty M] (n : ℕ) : ‖constUnit A k α n‖ = 1 := by
   rw [constUnit, CompactChartAtlas.CkHolderSpace.norm_const, lp.norm_single (by norm_num),
     norm_one]
 
-/-- **The maps `u_n` are pairwise at finite-atlas `C^k` distance `√2`.** -/
+/-- *The maps $`u_n` are pairwise at finite-atlas $`C^k` distance $`\sqrt{2}`.* -/
 theorem finiteAtlasSeminorm_constUnit_sub [Nonempty M] {n m : ℕ} (hnm : n ≠ m) :
     ContMDiffMap.finiteAtlasSeminorm A.center A.piece k le_rfl
       (CompactChartAtlas.CkHolderSpace.toContMDiffMap A k α ℓ²(ℕ, ℝ)
@@ -67,14 +77,15 @@ theorem finiteAtlasSeminorm_constUnit_sub [Nonempty M] {n m : ℕ} (hnm : n ≠ 
     CompactChartAtlas.CkHolderSpace.toContMDiffMap_const,
     ContMDiffMap.finiteAtlasSeminorm_const A.piece_cover, norm_unitVec_sub hnm]
 
-/-- The maps `u_n` are pairwise at distance `√2` in `C^{k,β}_A(M, ℓ²)` for every `β`. -/
+/-- The maps $`u_n` are pairwise at distance $`\sqrt{2}` in $`C^{k,\beta}_A(M, \mathcal{l}^2)` for
+every $`\beta`. -/
 theorem norm_constUnit_sub [Nonempty M] {n m : ℕ} (hnm : n ≠ m) :
     ‖constUnit A k α n - constUnit A k α m‖ = √2 := by
   rw [constUnit, constUnit, CompactChartAtlas.CkHolderSpace.const_sub,
     CompactChartAtlas.CkHolderSpace.norm_const, norm_unitVec_sub hnm]
 
-/-- **The inclusion `C^{k,α}_A(M, ℓ²) → C^{k,β}_A(M, ℓ²)` is not compact** on a nonempty manifold,
-for any `β ≤ α`. -/
+/-- *The inclusion $`C^{k,\alpha}_A(M, \mathcal{l}^2) \to C^{k,\beta}_A(M, \mathcal{l}^2)` is not
+compact* on a nonempty manifold, for any $`\beta \le \alpha`. -/
 theorem not_isCompactOperator_inclusionL [Nonempty M] {β : ℝ≥0} (hβα : β ≤ α) :
     ¬ IsCompactOperator (CompactChartAtlas.CkHolderSpace.inclusionL A k ℓ²(ℕ, ℝ) hβα) := by
   -- The images of the bounded sequence `u_n` are pairwise at distance `√2`.

@@ -10,13 +10,15 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.Basic
 public import TauCeti.Combinatorics.Graph.Union
 public import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # A two-edge bond and a singleton bond in one multigraph
 
-Two parallel edges, labelled `0` and `1`, join vertices `0` and `1`; a pendant edge,
-labelled `2`, joins vertices `1` and `2`. The parallel pair is a bond, as is the
+Two parallel edges, labelled $`0` and $`1`, join vertices $`0` and $`1`; a pendant edge,
+labelled $`2`, joins vertices $`1` and $`2`. The parallel pair is a bond, as is the
 singleton pendant edge. In both cases we check connectivity of the two induced sides
-and apply `Graph.Connected.isBond_edgeCut_iff`.
+and apply {name}`Graph.Connected.isBond_edgeCut_iff`.
 
 The cut at the middle vertex contains all three edges but is not a bond: its other
 side is disconnected. The two-edge bond is not a minimum-cardinality nonempty cut,
@@ -47,7 +49,7 @@ theorem edgeSet_graph : E(graph) = Set.univ := by
   ext e
   fin_cases e <;> simp [graph]
 
-/-- The edge labels `0,1` have ends `0,1`, and edge `2` has ends `1,2`. -/
+/-- The edge labels $`0,1` have ends $`0,1`, and edge $`2` has ends $`1,2`. -/
 @[simp]
 theorem graph_isLink (e x y : Fin 3) :
     graph.IsLink e x y ↔
@@ -74,14 +76,14 @@ theorem connected_graph : graph.Connected := by
   have h := connected_induce_of_one_mem (S := V(graph)) (by simp)
   simpa only [Graph.induce_vertexSet] using h
 
-/-- The cut isolating vertex `0` consists of the parallel pair. -/
+/-- The cut isolating vertex $`0` consists of the parallel pair. -/
 @[simp]
 theorem edgeCut_zero : graph.edgeCut {0} = {0, 1} := by
   ext e
   simp only [Graph.mem_edgeCut_iff, graph_isLink]
   fin_cases e <;> decide
 
-/-- The cut isolating vertex `2` consists of the pendant edge. -/
+/-- The cut isolating vertex $`2` consists of the pendant edge. -/
 @[simp]
 theorem edgeCut_two : graph.edgeCut {2} = {2} := by
   ext e

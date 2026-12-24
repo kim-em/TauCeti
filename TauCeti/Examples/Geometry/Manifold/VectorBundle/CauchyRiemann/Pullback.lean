@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport from the real plane to the complex line
 
@@ -15,7 +17,7 @@ The map sending a complex number to its pair of real coordinates is a pseudoholo
 diffeomorphism for the standard almost complex structures. Pullback takes the scalar
 Cauchy–Riemann operator on the plane to a smooth complex linear Cauchy–Riemann operator
 on the pullback of the trivial complex line. The pullback of the imaginary coordinate
-covector evaluates to one on the tangent direction `i`.
+covector evaluates to one on the tangent direction $`i`.
 -/
 
 public section

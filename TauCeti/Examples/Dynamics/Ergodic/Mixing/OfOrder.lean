@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Order.BigOperators.Fin
 public import TauCeti.Dynamics.Ergodic.MixingOfOrder
 public import TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Bernoulli
 
+set_option doc.verso true
+
 /-!
 # Worked examples: mixing of higher order
 
-* **The identity on two equiprobable points** is not mixing of order `1`: the correlation of
-  `A = {false}` with itself is `1/2` at every time, not `μ A * μ A = 1/4`. Since order `k`
-  implies order `1` for `k ≥ 1` (`TauCeti.IsMixingOfOrder.mono`), it is mixing of no positive
-  order.
-* **The one-sided fair shift.** For `A_i = {x | x 0 = false}` and gaps that are all positive, the
-  correlation `μ.real (⋂ i, shift^[n_i] ⁻¹' A_i)` is exactly `2^(-(k+1))`: the times `n_i` are
-  distinct, and the coordinates of a fair Bernoulli path at distinct times are independent fair
-  bits.
+* *The identity on two equiprobable points* is not mixing of order $`1`: the correlation of
+  $`A = \{\mathrm{false}\}` with itself is $`1/2` at every time, not $`\mu(A) \cdot \mu(A) = 1/4`.
+  Since order $`k` implies order $`1` for $`k \ge 1` ({name}`TauCeti.IsMixingOfOrder.mono`), it is
+  mixing of no positive order.
+* *The one-sided fair shift.* For $`A_i = \{x \mid x(0) = \mathrm{false}\}` and gaps that are all
+  positive, the correlation $`\mu\left(\bigcap_i (\operatorname{shift}^{[n_i]})^{-1}(A_i)\right)` is
+  exactly $`2^{-(k+1)}`: the times $`n_i` are distinct, and the coordinates of a fair Bernoulli path
+  at distinct times are independent fair bits.
 
 Together they show that the conditions are not vacuous: the first fails for a measure-preserving
 map, and the second computes a higher-order correlation exactly for the shift.
@@ -32,7 +34,7 @@ open scoped ENNReal
 
 namespace TauCeti.Examples.Mixing
 
-/-- The identity on two equiprobable points is not mixing of order `1`. -/
+/-- The identity on two equiprobable points is not mixing of order $`1`. -/
 theorem not_isMixingOfOrder_one_id_fairBit : ¬ IsMixingOfOrder (id : Bool → Bool) fairBit 1 := by
   intro h
   have hA := mixingAlong_iterateMulAct_iff.1 (isMixingOfOrder_one_iff.1 h).2
@@ -46,8 +48,8 @@ theorem not_isMixingOfOrder_id_fairBit {k : ℕ} (hk : 1 ≤ k) :
     ¬ IsMixingOfOrder (id : Bool → Bool) fairBit k :=
   fun h ↦ not_isMixingOfOrder_one_id_fairBit (h.mono hk)
 
-/-- For the one-sided fair shift and `A_i = {x | x 0 = false}`, the correlation at times with
-positive gaps is `2^(-(k+1))`. -/
+/-- For the one-sided fair shift and $`A_i = \{x \mid x(0) = \mathrm{false}\}`, the correlation at
+times with positive gaps is $`2^{-(k+1)}`. -/
 theorem measureReal_iInter_shift_fairBernoulli {k : ℕ} {g : Fin k → ℕ} (hg : ∀ i, 0 < g i) :
     fairBernoulli.real (⋂ i, (shift Bool)^[Fin.partialSum g i] ⁻¹' {x | x 0 = false}) =
       (1 / 2) ^ (k + 1) := by

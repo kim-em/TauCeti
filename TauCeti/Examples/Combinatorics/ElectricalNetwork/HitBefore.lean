@@ -10,15 +10,17 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 public import TauCeti.Combinatorics.ElectricalNetwork.HitBefore
 
+set_option doc.verso true
+
 /-!
 # A hitting probability on a path with unequal conductances
 
-On the path `0 — 1 — 2` with conductances `c(0, 1) = 1` and `c(1, 2) = 2`, the random walk started
-at the middle vertex steps to `0` with probability `1/3` and to `2` with probability `2/3`, so it
-reaches `2` before `0` with probability `2/3`. The example derives this value from the boundary
-values and the mean-value property of `TauCeti.ElectricalNetwork.hitBefore`, without computing any
-path probability directly. The value is the harmonic extension of `0` at `0` and `1` at `2`, and it
-differs from the value `1/2` of the path with unit conductances.
+On the path $`0 - 1 - 2` with conductances $`c(0, 1) = 1` and $`c(1, 2) = 2`, the random walk
+started at the middle vertex steps to $`0` with probability $`1/3` and to $`2` with probability
+$`2/3`, so it reaches $`2` before $`0` with probability $`2/3`. The example derives this value from
+the boundary values and the mean-value property of {name}`TauCeti.ElectricalNetwork.hitBefore`,
+without computing any path probability directly. The value is the harmonic extension of $`0` at $`0`
+and $`1` at $`2`, and it differs from the value $`1/2` of the path with unit conductances.
 -/
 
 public section
@@ -27,18 +29,18 @@ namespace TauCeti.Examples.ElectricalNetworkHitBefore
 
 open TauCeti ElectricalNetwork
 
-/-- The path `0 — 1 — 2` with conductances `1` and `2`. -/
+/-- The path $`0 - 1 - 2` with conductances $`1` and $`2`. -/
 noncomputable def pathNetwork : ElectricalNetwork (Fin 3) where
   cond i j := ![![0, 1, 0], ![1, 0, 2], ![0, 2, 0]] i j
   symm i j := by fin_cases i <;> fin_cases j <;> rfl
   nonneg i j := by fin_cases i <;> fin_cases j <;> norm_num
 
-/-- The conductances of the path with conductances `1` and `2`. -/
+/-- The conductances of the path with conductances $`1` and $`2`. -/
 theorem pathNetwork_cond (i j : Fin 3) :
     pathNetwork.cond i j = ![![0, 1, 0], ![1, 0, 2], ![0, 2, 0]] i j :=
   (rfl)
 
-/-- Started at the middle vertex, the walk reaches `2` before `0` with probability `2/3`. -/
+/-- Started at the middle vertex, the walk reaches $`2` before $`0` with probability $`2/3`. -/
 theorem hitBefore_pathNetwork : pathNetwork.hitBefore {2} {0} 1 = 2 / 3 := by
   have h₀ : pathNetwork.cond 1 0 = 1 := by simp [pathNetwork]
   have h₁ : pathNetwork.cond 1 1 = 0 := by simp [pathNetwork]

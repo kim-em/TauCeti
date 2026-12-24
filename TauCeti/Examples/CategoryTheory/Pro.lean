@@ -9,6 +9,8 @@ import TauCeti.CategoryTheory.Pro.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.CategoryTheory.Category.Preorder
 
+set_option doc.verso true
+
 /-!
 # Checks for pro-objects
 

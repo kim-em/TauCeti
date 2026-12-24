@@ -12,35 +12,46 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Circle
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the cup-length bound for flows is sharp on the circle
 
 A flow on a nonempty compact space with a continuous Lyapunov function, strictly decreasing along
-every nonconstant orbit, has at least `cl + 1` rest points, where `cl` is the cup length of
-Alexander–Spanier cohomology (`Flow.cupLength_add_one_le_encard`). This file checks that the bound
-is attained on the circle, by the gradient flow of the height function.
+every nonconstant orbit, has at least $`cl + 1` rest points, where $`cl` is the cup length of
+Alexander–Spanier cohomology
+({name (scope := "TauCeti.AlgebraicTopology.AlexanderSpanier.Flow")}`TauCeti.AlexanderSpanier.Flow.cupLength_add_one_le_encard`).
+This file checks that the bound is attained on the circle, by the gradient flow of the height
+function.
 
-The circle `S¹ ⊂ ℂ` has cup length one in real cohomology: its angle class is nonzero, and it is
-the union of two compact contractible arcs (`TauCeti.AlexanderSpanier.cupLength_addCircle`).
+The circle $`S^1 \subset \mathbb{C}` has cup length one in real cohomology: its angle class is
+nonzero, and it is the union of two compact contractible arcs
+({name}`TauCeti.AlexanderSpanier.cupLength_addCircle`).
 
-The **height flow** (`TauCeti.Examples.CircleHeightFlow.heightFlow`) moves `z ∈ S¹` by the real
-Möbius transformations
+The *height flow* ({forward}`TauCeti.Examples.CircleHeightFlow.heightFlow`) moves $`z \in S^1` by
+the real Möbius transformations
 
-`φ_t(z) = ((eᵗ + 1) z + (eᵗ - 1)) / ((eᵗ - 1) z + (eᵗ + 1))`,
+$`\varphi_t(z) = ((e^t + 1) z + (e^t - 1)) / ((e^t - 1) z + (e^t + 1))`,
 
-the Möbius action of the hyperbolic matrices `[[cosh (t/2), sinh (t/2)], [sinh (t/2), cosh (t/2)]]`,
-a one-parameter group of automorphisms of the unit disc fixing `±1`. Its velocity at `w = φ_t(z)`
-is `1 - (Re w) w` (`hasDerivAt_heightFlow`), the orthogonal projection to the tangent line `i ℝ w`
-of the gradient `1` of the height `Re : ℂ → ℝ`. So it is the gradient flow of the height function
-`Re z` of the circle: in the angle `z = e^{iθ}` it reads `θ' = -sin θ`, the derivative of `cos θ`.
+the Möbius action of the hyperbolic matrices
+$`[[\operatorname{cosh}(t/2), \operatorname{sinh}(t/2)], [\operatorname{sinh}(t/2), \operatorname{cosh}(t/2)]]`,
+a one-parameter group of automorphisms of the unit disc fixing $`\pm1`. Its velocity at
+$`w = \varphi_t(z)` is $`1 - (\operatorname{Re} w) w`
+({forward (full := TauCeti.Examples.CircleHeightFlow.hasDerivAt_heightFlow)}`hasDerivAt_heightFlow`),
+the orthogonal projection to the tangent line $`i \mathbb{R} w` of the gradient $`1` of the height
+$`\operatorname{Re} : \mathbb{C} \to \mathbb{R}`. So it is the gradient flow of the height function
+$`\operatorname{Re} z` of the circle: in the angle $`z = e^{i\theta}` it reads
+$`\theta' = -\sin \theta`, the derivative of $`\cos \theta`.
 
-* Its rest points are exactly `1` and `-1`, the maximum and the minimum of the height
-  (`setOf_forall_heightFlow_eq_self`).
-* The height strictly increases along every nonconstant orbit (`re_lt_re_heightFlow`), so `-Re` is
-  a continuous Lyapunov function and the bound applies.
-* Hence `cl(S¹) + 1 = 1 + 1 = 2` is exactly the number of rest points
-  (`cupLength_add_one_eq_encard_heightFlow`).
+* Its rest points are exactly $`1` and $`-1`, the maximum and the minimum of the height
+  ({forward (full := TauCeti.Examples.CircleHeightFlow.setOf_forall_heightFlow_eq_self)}`setOf_forall_heightFlow_eq_self`).
+* The height strictly increases along every nonconstant orbit
+  ({forward (full := TauCeti.Examples.CircleHeightFlow.re_lt_re_heightFlow)}`re_lt_re_heightFlow`),
+  so $`-\operatorname{Re}` is a continuous Lyapunov function and the bound applies.
+* Hence $`cl(S^1) + 1 = 1 + 1 = 2` is exactly the number of rest points
+  ({forward (full := TauCeti.Examples.CircleHeightFlow.cupLength_add_one_eq_encard_heightFlow)}`cupLength_add_one_eq_encard_heightFlow`).
 
 ## References
 
@@ -56,8 +67,8 @@ open Complex Set TauCeti.AlexanderSpanier
 
 namespace TauCeti.Examples.CircleHeightFlow
 
-/-- The real Möbius transformation `z ↦ ((s + 1) z + (s - 1)) / ((s - 1) z + (s + 1))` with
-`s = eᵗ`, which carries the unit circle to itself. -/
+/-- The real Möbius transformation $`z \mapsto ((s + 1) z + (s - 1)) / ((s - 1) z + (s + 1))` with
+$`s = e^t`, which carries the unit circle to itself. -/
 private def mob (t : ℝ) (z : ℂ) : ℂ :=
   (((Real.exp t : ℂ) + 1) * z + ((Real.exp t : ℂ) - 1)) /
     (((Real.exp t : ℂ) - 1) * z + ((Real.exp t : ℂ) + 1))
@@ -67,7 +78,7 @@ private lemma mob_apply (t : ℝ) (z : ℂ) :
       (((Real.exp t : ℂ) - 1) * z + ((Real.exp t : ℂ) + 1)) :=
   (rfl)
 
-/-- On the unit circle, `(s - 1) z + (s + 1) ≠ 0` for `s > 0`, since `|s - 1| < s + 1`. -/
+/-- On the unit circle, $`(s - 1) z + (s + 1) \ne 0` for $`s > 0`, since $`|s - 1| < s + 1`. -/
 private lemma den_ne_zero {s : ℝ} (hs : 0 < s) {z : ℂ} (hz : normSq z = 1) :
     ((s : ℂ) - 1) * z + ((s : ℂ) + 1) ≠ 0 := by
   intro h
@@ -80,7 +91,8 @@ private lemma den_ne_zero {s : ℝ} (hs : 0 < s) {z : ℂ} (hz : normSq z = 1) :
   · rw [h₃, mul_zero, add_zero, mul_self_eq_one_iff] at hz
     rcases hz with hz | hz <;> rw [hz] at h₁ <;> linarith
 
-/-- On the unit circle, the numerator and denominator of `mob t z` have the same norm. -/
+/-- On the unit circle, the numerator and denominator of $`\operatorname{mob}(t, z)` have the same
+norm. -/
 private lemma normSq_num_eq_normSq_den (s : ℝ) {z : ℂ} (hz : normSq z = 1) :
     normSq (((s : ℂ) + 1) * z + ((s : ℂ) - 1)) = normSq (((s : ℂ) - 1) * z + ((s : ℂ) + 1)) := by
   rw [normSq_apply] at hz
@@ -88,17 +100,17 @@ private lemma normSq_num_eq_normSq_den (s : ℝ) {z : ℂ} (hz : normSq z = 1) :
     one_re, one_im]
   linear_combination (4 * s) * hz
 
-/-- The transformation `mob t` carries the unit circle to itself. -/
+/-- The transformation {lean}`mob t` carries the unit circle to itself. -/
 private lemma normSq_mob (t : ℝ) {z : ℂ} (hz : normSq z = 1) : normSq (mob t z) = 1 := by
   rw [mob, map_div₀, normSq_num_eq_normSq_den _ hz,
     div_self (normSq_eq_zero.not.2 (den_ne_zero (Real.exp_pos t) hz))]
 
-/-- At time `0` the transformation `mob 0` is the identity. -/
+/-- At time $`0` the transformation {lean}`mob 0` is the identity. -/
 private lemma mob_zero (z : ℂ) : mob 0 z = z := by
   rw [mob_apply, Real.exp_zero, ofReal_one]
   ring
 
-/-- The transformations `mob t` form a one-parameter group on the unit circle. -/
+/-- The transformations {lean}`mob t` form a one-parameter group on the unit circle. -/
 private lemma mob_add (s t : ℝ) {z : ℂ} (hz : normSq z = 1) :
     mob (s + t) z = mob s (mob t z) := by
   have hD := den_ne_zero (Real.exp_pos t) hz
@@ -116,9 +128,10 @@ private lemma mob_add (s t : ℝ) {z : ℂ} (hz : normSq z = 1) :
   rw [mob_apply s, hnum, hden, div_div_div_cancel_right₀ hD, mul_div_mul_left _ _ two_ne_zero,
     mob_apply, Real.exp_add, ofReal_mul]
 
-/-- The **height flow** of the circle `S¹ ⊂ ℂ`, by the real Möbius transformations
-`φ_t(z) = ((eᵗ + 1) z + (eᵗ - 1)) / ((eᵗ - 1) z + (eᵗ + 1))`: the gradient flow of the height
-`Re z` (`TauCeti.Examples.CircleHeightFlow.hasDerivAt_heightFlow`). -/
+/-- The *height flow* of the circle $`S^1 \subset \mathbb{C}`, by the real Möbius transformations
+$`\varphi_t(z) = ((e^t + 1) z + (e^t - 1)) / ((e^t - 1) z + (e^t + 1))`: the gradient flow of the
+height $`\operatorname{Re} z` ({forward}`TauCeti.Examples.CircleHeightFlow.hasDerivAt_heightFlow`).
+-/
 def heightFlow : Flow ℝ Circle where
   toFun t z := ⟨mob t z, mem_sphere_zero_iff_norm.2 <|
     (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 <| by
@@ -135,9 +148,9 @@ theorem coe_heightFlow (t : ℝ) (z : Circle) :
       (((Real.exp t : ℂ) - 1) * z + ((Real.exp t : ℂ) + 1)) :=
   (rfl)
 
-/-- **The height flow is the gradient flow of the height.** Its velocity at `w = φ_t(z)` is
-`1 - (Re w) w`, the orthogonal projection to the tangent line `i ℝ w` of the circle of the
-gradient `1` of the height `Re : ℂ → ℝ`. -/
+/-- *The height flow is the gradient flow of the height.* Its velocity at $`w = \varphi_t(z)` is
+$`1 - (\operatorname{Re} w) w`, the orthogonal projection to the tangent line $`i \mathbb{R} w` of
+the circle of the gradient $`1` of the height $`\operatorname{Re} : \mathbb{C} \to \mathbb{R}`. -/
 theorem hasDerivAt_heightFlow (t : ℝ) (z : Circle) :
     HasDerivAt (fun s ↦ (heightFlow s z : ℂ))
       (1 - ((heightFlow t z : ℂ).re : ℂ) * heightFlow t z) t := by
@@ -166,8 +179,8 @@ theorem hasDerivAt_heightFlow (t : ℝ) (z : Circle) :
     one_sub_div (mul_ne_zero hd₂ two_ne_zero), div_eq_div_iff hd₂ (mul_ne_zero hd₂ two_ne_zero)]
   ring
 
-/-- **The rest points of the height flow** are its two critical points, the maximum `1` and the
-minimum `-1` of the height. -/
+/-- *The rest points of the height flow* are its two critical points, the maximum $`1` and the
+minimum $`-1` of the height. -/
 theorem setOf_forall_heightFlow_eq_self : {z : Circle | ∀ t, heightFlow t z = z} = {1, -1} := by
   ext z
   simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff]
@@ -191,8 +204,9 @@ theorem setOf_forall_heightFlow_eq_self : {z : Circle | ∀ t, heightFlow t z = 
       rw [div_eq_iff hd]
       ring
 
-/-- **The height increases along the height flow.** On every orbit that moves by time `t > 0`, the
-height `Re z` strictly increases, so `-Re` is a continuous Lyapunov function of the height flow. -/
+/-- *The height increases along the height flow.* On every orbit that moves by time $`t > 0`, the
+height $`\operatorname{Re} z` strictly increases, so $`-\operatorname{Re}` is a continuous Lyapunov
+function of the height flow. -/
 theorem re_lt_re_heightFlow {t : ℝ} (ht : 0 < t) {z : Circle} (hz : heightFlow t z ≠ z) :
     (z : ℂ).re < (heightFlow t z : ℂ).re := by
   -- `z ≠ ±1`, as these are rest points, so `Im z ≠ 0`.
@@ -226,9 +240,11 @@ theorem re_lt_re_heightFlow {t : ℝ} (ht : 0 < t) {z : Circle} (hz : heightFlow
     positivity
   nlinarith
 
-/-- **The cup-length bound is sharp on the circle.** The height flow has exactly
-`cl(S¹) + 1 = 2` rest points, the least number `Flow.cupLength_add_one_le_encard` allows for a flow
-on the circle with a Lyapunov function, here `-Re` (`re_lt_re_heightFlow`). -/
+/-- *The cup-length bound is sharp on the circle.* The height flow has exactly $`cl(S^1) + 1 = 2`
+rest points, the least number
+{name (scope := "TauCeti.AlgebraicTopology.AlexanderSpanier.Flow")}`TauCeti.AlexanderSpanier.Flow.cupLength_add_one_le_encard`
+allows for a flow on the circle with a Lyapunov function, here $`-\operatorname{Re}`
+({name}`re_lt_re_heightFlow`). -/
 theorem cupLength_add_one_eq_encard_heightFlow (R : Type*) [CommRing R] [Algebra R ℝ] :
     cupLength R Circle ℝ + 1 = {z : Circle | ∀ t, heightFlow t z = z}.encard := by
   have : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩

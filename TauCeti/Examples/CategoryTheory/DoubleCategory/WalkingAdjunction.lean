@@ -13,35 +13,44 @@ public import TauCeti.CategoryTheory.Bicategory.Path.Adjunction.Basic
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.FullyFaithful
 public import TauCeti.CategoryTheory.Bicategory.Functor.Prelax
 public import Mathlib.CategoryTheory.Limits.Shapes.FunctorToTypes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked example of the Schanuel–Street walking adjunction
 
 This file evaluates the universal property and simplicial models of all four hom-categories of
-`TauCeti.WalkingAdjunction`, including both `Δ₊ᵒᵖ` and `Δ_∂` for the negative endo-hom,
-on the concrete adjunction `X ↦ X ⊕ X ⊣ Y ↦ Y × Y` on `Type u`. The universal strict
-2-functor `extension` into `Cat.{u, u + 1}` recovers the full unit and counit, exhibits the
-distinct unit insertions `(f ≫ g) ⟶ (f ≫ g) ≫ (f ≫ g)` from `Δ₊`,
-verifies the negative endo-hom evaluations from `Δ₊ᵒᵖ` and `Δ_∂`, and confirms that the
-simplex triangle composites `[0] → [1] → [0]` in `Δ_bot` and `Δ_top` realize to identity
-natural transformations.
+{name}`TauCeti.WalkingAdjunction`, including both $`\Delta_+^{\mathrm{op}}` and $`\Delta_\partial`
+for the negative endo-hom, on the concrete adjunction
+$`X \mapsto X \oplus X \dashv Y \mapsto Y \times Y` on {forward_lean}`Type u`. The universal strict
+2-functor {forward (full := TauCeti.Examples.WalkingAdjunction.extension)}`extension` into
+{name (full := CategoryTheory.Cat)}`Cat` at universes $`u, u + 1` recovers the full unit and counit,
+exhibits the distinct unit insertions $`(f \gg g) \longrightarrow (f \gg g) \gg (f \gg g)` from
+$`\Delta_+`, verifies the negative endo-hom evaluations from $`\Delta_+^{\mathrm{op}}` and
+$`\Delta_\partial`, and confirms that the simplex triangle composites $`[0] \to [1] \to [0]` in
+$`\Delta_{\mathrm{bot}}` and $`\Delta_{\mathrm{top}}` realize to identity natural transformations.
 
-Because the generating quiver of `TauCeti.WalkingAdjunction` has no endomorphisms at `+`
-or `-`, it admits no horizontal representation (`not_horizontallyRepresentable`). Using the
-empty-vertical implicit presentation `TauCeti.WalkingAdjunction.implicitTwoCategory`,
-`implicitExt` nevertheless extends the singleton-path adjunction to a unique
-generator-preserving implicit 2-functor into `Paths.implicitDoubleCategory Cat.{u, u + 1}`.
+Because the generating quiver of {name}`TauCeti.WalkingAdjunction` has no endomorphisms at $`+` or
+$`-`, it admits no horizontal representation
+({name (full := TauCeti.WalkingAdjunctionQuiver.not_horizontallyRepresentable)}`not_horizontallyRepresentable`).
+Using the empty-vertical implicit presentation
+{name}`TauCeti.WalkingAdjunction.implicitTwoCategory`,
+{forward (full := TauCeti.Examples.WalkingAdjunction.implicitExt)}`implicitExt` nevertheless extends
+the singleton-path adjunction to a unique generator-preserving implicit 2-functor into
+{forward_lean}`TauCeti.Bicategory.Paths.implicitDoubleCategory CategoryTheory.Cat.{u, u + 1}`.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 
-Reuse Joël Riou's conversion of ordinary adjunctions to `Cat` in Mathlib.
+Reuse Joël Riou's conversion of ordinary adjunctions to {name (full := CategoryTheory.Cat)}`Cat` in
+Mathlib.
 -/
 
 public section
@@ -54,10 +63,10 @@ open _root_.AugmentedSimplexCategory
 
 universe u
 
-/-! ### Concrete target adjunction `X ⊕ X ⊣ Y × Y` -/
+/-! # Concrete target adjunction $`X \oplus X \dashv Y \times Y` -/
 
-/-- The doubling coproduct endofunctor `X ↦ X ⊕ X` on `Type u`. Its object map is exposed
-so unit and counit components compute on concrete types. -/
+/-- The doubling coproduct endofunctor $`X \mapsto X \oplus X` on {lean}`Type u`. Its object map is
+exposed so unit and counit components compute on concrete types. -/
 @[expose]
 def doubleSum : Type u ⥤ Type u :=
   FunctorToTypes.coprod (𝟭 (Type u)) (𝟭 (Type u))
@@ -73,8 +82,8 @@ theorem doubleSum_map_inl {X Y : Type u} (f : X ⟶ Y) (x : X) :
 theorem doubleSum_map_inr {X Y : Type u} (f : X ⟶ Y) (x : X) :
     doubleSum.map f (Sum.inr x) = Sum.inr (f x) := (rfl)
 
-/-- The diagonal product endofunctor `Y ↦ Y × Y` on `Type u`. Its object map is exposed
-so unit and counit components compute on concrete types. -/
+/-- The diagonal product endofunctor $`Y \mapsto Y \times Y` on {lean}`Type u`. Its object map is
+exposed so unit and counit components compute on concrete types. -/
 @[expose]
 def diagProd : Type u ⥤ Type u :=
   FunctorToTypes.prod (𝟭 (Type u)) (𝟭 (Type u))
@@ -86,8 +95,9 @@ theorem diagProd_obj (Y : Type u) : diagProd.obj Y = (Y × Y) := (rfl)
 theorem diagProd_map_apply {X Y : Type u} (f : X ⟶ Y) (p : X × X) :
     diagProd.map f p = (f p.1, f p.2) := (rfl)
 
-/-- The adjunction `X ↦ X ⊕ X ⊣ Y ↦ Y × Y` on `Type u`, with unit `x ↦ (inl x, inr x)` and
-counit `Sum.elim fst snd`. -/
+/-- The adjunction $`X \mapsto X \oplus X \dashv Y \mapsto Y \times Y` on {lean}`Type u`, with unit
+$`x \mapsto (\operatorname{inl}(x), \operatorname{inr}(x))` and counit
+{lean}`Sum.elim Prod.fst Prod.snd`. -/
 def doubleSumAdj : doubleSum.{u} ⊣ diagProd.{u} :=
   Adjunction.mkOfUnitCounit {
     unit := { app X := ↾fun x ↦ (Sum.inl x, Sum.inr x) }
@@ -115,11 +125,11 @@ theorem doubleSumAdj_counit_app_inl (Y : Type u) (p : Y × Y) :
 theorem doubleSumAdj_counit_app_inr (Y : Type u) (p : Y × Y) :
     dsimp% doubleSumAdj.counit.app Y (Sum.inr p) = p.2 := (rfl)
 
-/-! ### Universal strict 2-functor extension into `Cat` -/
+/-! # Universal strict 2-functor extension into {name}`Cat` -/
 
-/-- The unique strict 2-functor from the walking adjunction sending `f ⊣ g` to
-`doubleSum ⊣ diagProd` in `Cat`. Its object map is exposed so interpreted hom-categories
-compute directly to `Type u`. -/
+/-- The unique strict 2-functor from the walking adjunction sending {lean}`f ⊣ g` to
+{lean}`doubleSum ⊣ diagProd` in {name}`Cat`. Its object map is exposed so interpreted hom-categories
+compute directly to {lean}`Type u`. -/
 @[expose]
 noncomputable def extension : StrictPseudofunctor TauCeti.WalkingAdjunction Cat.{u, u + 1} :=
   doubleSumAdj.{u}.toCat.walkingExtension
@@ -164,23 +174,24 @@ private theorem extension_map_gf_toFunctor :
   -- Fix those endpoints explicitly so Mathlib's composition lemma can match.
   exact Cat.Hom.comp_toFunctor _ _
 
-/-- The universal extension sends the generating unit to `x ↦ (Sum.inl x, Sum.inr x)`. -/
+/-- The universal extension sends the generating unit to
+{lean}`(fun x : X ↦ (Sum.inl x, Sum.inr x) : X → (X ⊕ X) × (X ⊕ X))`. -/
 @[simp]
 theorem extension_map₂_unit_app (X : Type u) :
     (extension.{u}.map₂ unit).toNatTrans.app X =
       (↾fun x : X ↦ (Sum.inl x, Sum.inr x) : X ⟶ (X ⊕ X) × (X ⊕ X)) :=
   doubleSumAdj.toCat_walkingExtension_map₂_unit_app X
 
-/-- The universal extension sends the generating counit to `Sum.elim Prod.fst Prod.snd`. -/
+/-- The universal extension sends the generating counit to {lean}`Sum.elim Prod.fst Prod.snd`. -/
 @[simp]
 theorem extension_map₂_counit_app (Y : Type u) :
     (extension.{u}.map₂ counit).toNatTrans.app Y =
       (↾Sum.elim Prod.fst Prod.snd : (Y × Y) ⊕ (Y × Y) ⟶ Y) :=
   doubleSumAdj.toCat_walkingExtension_map₂_counit_app Y
 
-/-! ### Computing the four simplicial hom-category models on `extension` -/
+/-! # Computing the four simplicial hom-category models on {forward}`extension` -/
 
-/-- In the positive endo-hom `Δ₊`, the empty ordinal realizes to the identity functor. -/
+/-- In the positive endo-hom $`\Delta_+`, the empty ordinal realizes to the identity functor. -/
 theorem extension_map_plusSimplex_star :
     extension.{u}.map (plusSimplex.obj .star) = 𝟙 (Cat.of (Type u)) := by
   rw [plusSimplex_obj_star, extension_map_id_plus]
@@ -195,7 +206,8 @@ private theorem extension_map₂_app_heq {a b : TauCeti.WalkingAdjunction}
   exact Cat.Hom₂.app_heq rfl rfl (heq_of_eq (congrArg extension.map hp))
     (heq_of_eq (congrArg extension.map hq)) h (X := X) HEq.rfl
 
-/-- In `Δ₊`, the augmentation `∅ → [0]` realizes to the unit of `doubleSumAdj`. -/
+/-- In $`\Delta_+`, the augmentation $`\emptyset \to [0]` realizes to the unit of
+{name}`doubleSumAdj`. -/
 theorem extension_map₂_plusSimplex_unit_app (X : Type u) :
     (extension.{u}.map₂ (plusSimplex.map
       (WithInitial.starInitial.to (WithInitial.incl.obj ⦋0⦌)))).toNatTrans.app X =
@@ -223,8 +235,8 @@ theorem extension_map₂_plusSimplex_unit_app (X : Type u) :
   -- to match the ordinary categorical transport cancellation lemmas.
   erw [heq_eqToHom_comp_iff, heq_comp_eqToHom_iff]
 
-/-- In `Δ₊`, `unit ▷ (f ≫ g)` acts on `(X ⊕ X) × (X ⊕ X)` by applying the unit on each
-summand of both coordinates. -/
+/-- In $`\Delta_+`, {lean}`unit ▷ (f ≫ g)` acts on $`(X \oplus X) \times (X \oplus X)` by applying
+the unit on each summand of both coordinates. -/
 theorem extension_map₂_unit_whiskerRight_app (X : Type u) :
     (extension.{u}.map₂ (unit ▷ (f ≫ g))).toNatTrans.app X =
       (↾fun p : (X ⊕ X) × (X ⊕ X) ↦
@@ -244,7 +256,8 @@ theorem extension_map₂_unit_whiskerRight_app (X : Type u) :
   funext p
   cases p.1 <;> cases p.2 <;> rfl
 
-/-- In `Δ₊`, `(f ≫ g) ◁ unit` acts on `p : (X ⊕ X) × (X ⊕ X)` as `(Sum.inl p, Sum.inr p)`. -/
+/-- In $`\Delta_+`, {lean}`(f ≫ g) ◁ unit` acts on $`p : (X \oplus X) \times (X \oplus X)` as
+{forward_lean}`(Sum.inl p, Sum.inr p)`. -/
 theorem extension_map₂_whiskerLeft_unit_app (X : Type u) :
     (extension.{u}.map₂ ((f ≫ g) ◁ unit)).toNatTrans.app X =
       (↾fun p : (X ⊕ X) × (X ⊕ X) ↦ (Sum.inl p, Sum.inr p) :
@@ -259,7 +272,8 @@ theorem extension_map₂_whiskerLeft_unit_app (X : Type u) :
   -- so the component is the displayed function on that product.
   rfl
 
-/-- The two unit insertions `[0] → [1]` in `Δ₊` remain distinct under `extension`. -/
+/-- The two unit insertions $`[0] \to [1]` in $`\Delta_+` remain distinct under {name}`extension`.
+-/
 theorem extension_map₂_unit_whiskerRight_ne_whiskerLeft_unit :
     extension.{u}.map₂ (unit ▷ (f ≫ g)) ≠
       eqToHom (by rw [Strict.id_comp, Strict.comp_id]) ≫
@@ -282,12 +296,13 @@ theorem extension_map₂_unit_whiskerRight_ne_whiskerLeft_unit :
     (fun φ : M ⟶ (M ⊕ M) × (M ⊕ M) ↦ (φ (Sum.inl PUnit.unit, Sum.inl PUnit.unit)).2) hEq
   simp only [TypeCat.ofHom_apply, Sum.map_inl, reduceCtorEq] at h2
 
-/-- In the negative endo-hom `Δ₊ᵒᵖ`, the opposite empty ordinal realizes to `𝟙`. -/
+/-- In the negative endo-hom $`\Delta_+^{\mathrm{op}}`, the opposite empty ordinal realizes to $`𝟙`.
+-/
 theorem extension_map_minusSimplex_star :
     extension.{u}.map (minusSimplex.obj (op .star)) = 𝟙 (Cat.of (Type u)) := by
   rw [minusSimplex_obj_star, extension_map_id_minus]
 
-/-- In the interval model `Δ_∂`, the one-vertex ordinal `[0]` realizes to `𝟙`. -/
+/-- In the interval model $`\Delta_\partial`, the one-vertex ordinal $`[0]` realizes to $`𝟙`. -/
 theorem extension_map_intervalSimplex_zero :
     extension.{u}.map (intervalSimplex.obj (EndpointPreserving.mk 0)) = 𝟙 (Cat.of (Type u)) := by
   rw [intervalSimplex_obj_zero, extension_map_id_minus]
@@ -300,7 +315,8 @@ private theorem extension_map₂_cast_counit_app_heq {p q : minus ⟶ minus}
   exact (Cat.Hom₂.eqToHom_comp_app_heq (C := Cat.of (Type u))
     (D := Cat.of (Type u)) _ _ _ Y).trans (heq_of_eq (extension_map₂_counit_app Y))
 
-/-- In `Δ₊ᵒᵖ`, the opposite augmentation `(∅ → [0])ᵒᵖ` realizes to `doubleSumAdj.counit`. -/
+/-- In $`\Delta_+^{\mathrm{op}}`, the opposite augmentation $`(\emptyset \to [0])^{\mathrm{op}}`
+realizes to {lean}`doubleSumAdj.counit`. -/
 theorem extension_map₂_minusSimplex_counit_app (Y : Type u) :
     (extension.{u}.map₂ (minusSimplex.map
       (WithInitial.starInitial.to (WithInitial.incl.obj ⦋0⦌)).op)).toNatTrans.app Y =
@@ -316,7 +332,7 @@ theorem extension_map₂_minusSimplex_counit_app (Y : Type u) :
   erw [heq_eqToHom_comp_iff, heq_comp_eqToHom_iff]
   exact extension_map₂_cast_counit_app_heq _ _ Y
 
-/-- In `Δ_∂`, the unique map `[1] → [0]` realizes to `doubleSumAdj.counit`. -/
+/-- In $`\Delta_\partial`, the unique map $`[1] \to [0]` realizes to {lean}`doubleSumAdj.counit`. -/
 theorem extension_map₂_intervalSimplex_toZero_app (Y : Type u) :
     (extension.{u}.map₂ (intervalSimplex.map
       (EndpointPreserving.toZero (EndpointPreserving.mk 1)))).toNatTrans.app Y =
@@ -332,13 +348,13 @@ theorem extension_map₂_intervalSimplex_toZero_app (Y : Type u) :
   erw [heq_eqToHom_comp_iff, heq_comp_eqToHom_iff]
   exact extension_map₂_cast_counit_app_heq _ _ Y
 
-/-- In `Δ_bot`, the one-vertex ordinal `[0]` realizes to `doubleSum`. -/
+/-- In $`\Delta_{\mathrm{bot}}`, the one-vertex ordinal $`[0]` realizes to {name}`doubleSum`. -/
 theorem extension_map_botSimplex_zero :
     extension.{u}.map (botSimplex.obj (BotPreserving.mk 0)) = doubleSum.{u}.toCatHom := by
   rw [botSimplex_obj_zero, extension_map_f]
 
-/-- In `Δ_bot`, the simplicial triangle composite `[0] → [1] → [0]` realizes under `extension`
-to the identity natural transformation on `doubleSum`. -/
+/-- In $`\Delta_{\mathrm{bot}}`, the simplicial triangle composite $`[0] \to [1] \to [0]` realizes
+under {name}`extension` to the identity natural transformation on {name}`doubleSum`. -/
 theorem extension_map₂_botSimplex_δ_comp_σ :
     extension.{u}.map₂ (botSimplex.map (BotPreserving.δ (0 : Fin 1))) ≫
         extension.{u}.map₂ (botSimplex.map (BotPreserving.σ (0 : Fin 1))) =
@@ -346,13 +362,13 @@ theorem extension_map₂_botSimplex_δ_comp_σ :
   rw [← extension.map₂_comp, ← botSimplex.map_comp, BotPreserving.δ_comp_σ 0, botSimplex.map_id,
     extension.map₂_id]
 
-/-- In `Δ_top`, the one-vertex ordinal `[0]` realizes to `diagProd`. -/
+/-- In $`\Delta_{\mathrm{top}}`, the one-vertex ordinal $`[0]` realizes to {name}`diagProd`. -/
 theorem extension_map_topSimplex_zero :
     extension.{u}.map (topSimplex.obj (TopPreserving.mk 0)) = diagProd.{u}.toCatHom := by
   rw [topSimplex_obj_zero, extension_map_g]
 
-/-- In `Δ_top`, the simplicial triangle composite `[0] → [1] → [0]` realizes under `extension`
-to the identity natural transformation on `diagProd`. -/
+/-- In $`\Delta_{\mathrm{top}}`, the simplicial triangle composite $`[0] \to [1] \to [0]` realizes
+under {name}`extension` to the identity natural transformation on {name}`diagProd`. -/
 theorem extension_map₂_topSimplex_δ_comp_σ :
     extension.{u}.map₂ (topSimplex.map (TopPreserving.δ (0 : Fin 1))) ≫
         extension.{u}.map₂ (topSimplex.map (TopPreserving.σ (0 : Fin 1))) =
@@ -360,10 +376,10 @@ theorem extension_map₂_topSimplex_δ_comp_σ :
   rw [← extension.map₂_comp, ← topSimplex.map_comp, TopPreserving.δ_comp_σ 0, topSimplex.map_id,
     extension.map₂_id]
 
-/-! ### One-directional implicit 2-category extension without a representation -/
+/-! # One-directional implicit 2-category extension without a representation -/
 
-/-- The singleton-path adjunction `doubleSum ⊣ diagProd` inside the empty-vertical implicit
-double presentation of `Cat.{u, u + 1}`. -/
+/-- The singleton-path adjunction {lean}`doubleSum ⊣ diagProd` inside the empty-vertical implicit
+double presentation of {lean}`Cat.{u, u + 1}`. -/
 @[expose]
 noncomputable def pathAdjunction :
     CategoryTheory.Bicategory.Adjunction
@@ -385,9 +401,9 @@ noncomputable def pathAdjunction :
           ((TauCeti.Bicategory.Paths.pathCellEquiv _ _).symm_apply_apply α.cell) })
     doubleSumAdj.{u}.toCat.toPaths
 
-/-- Although `TauCeti.WalkingAdjunction.implicitTwoCategory` admits no horizontal
-representation (`WalkingAdjunctionQuiver.not_horizontallyRepresentable`), the universal
-generator-preserving implicit 2-functor `implicitExt` still extends `pathAdjunction`. -/
+/-- Although {name}`TauCeti.WalkingAdjunction.implicitTwoCategory` admits no horizontal
+representation ({name}`WalkingAdjunctionQuiver.not_horizontallyRepresentable`), the universal
+generator-preserving implicit 2-functor {name}`implicitExt` still extends {name}`pathAdjunction`. -/
 @[expose]
 noncomputable def implicitExt :
     ImplicitTwoFunctor TauCeti.WalkingAdjunction.implicitTwoCategory
@@ -437,7 +453,7 @@ private theorem pathEvaluation_map₂_cast_heq
     ((eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _))
 
 /-- Evaluating the implicit extension on the generating unit recovers
-`x ↦ (Sum.inl x, Sum.inr x)`. -/
+{lean}`(fun x : X ↦ (Sum.inl x, Sum.inr x) : X → (X ⊕ X) × (X ⊕ X))`. -/
 theorem implicitExt_map₂_unit_app_heq (X : Type u) :
     (TauCeti.Bicategory.Paths.pathCellEquiv _ _
       (((StrictDoubleCategory.GlobularDouble.inclusion TauCeti.WalkingAdjunction).comp
@@ -459,7 +475,7 @@ theorem implicitExt_map₂_unit_app_heq (X : Type u) :
   exact Cat.Hom₂.app_heq rfl rfl (by congr 1) (by congr 1) hWalk (X := X) HEq.rfl
 
 /-- Evaluating the implicit extension on the generating counit recovers
-`Sum.elim Prod.fst Prod.snd`. -/
+{lean}`Sum.elim Prod.fst Prod.snd`. -/
 theorem implicitExt_map₂_counit_app_heq (Y : Type u) :
     (TauCeti.Bicategory.Paths.pathCellEquiv _ _
       (((StrictDoubleCategory.GlobularDouble.inclusion TauCeti.WalkingAdjunction).comp
@@ -480,8 +496,8 @@ theorem implicitExt_map₂_counit_app_heq (Y : Type u) :
   refine (implicitExt_map₂_app_heq counit Y).trans ?_
   exact Cat.Hom₂.app_heq rfl rfl (by congr 1) (by congr 1) hWalk (X := Y) HEq.rfl
 
-/-- Any generator-preserving implicit 2-functor from `implicitTwoCategory` sending `f, g` and
-the generating adjunction to `pathAdjunction` equals `implicitExt`. -/
+/-- Any generator-preserving implicit 2-functor from {name}`implicitTwoCategory` sending $`f, g` and
+the generating adjunction to {name}`pathAdjunction` equals {name}`implicitExt`. -/
 theorem implicitExt_unique
     (K : ImplicitTwoFunctor TauCeti.WalkingAdjunction.implicitTwoCategory
       (TauCeti.Bicategory.Paths.implicitDoubleCategory Cat.{u, u + 1}))

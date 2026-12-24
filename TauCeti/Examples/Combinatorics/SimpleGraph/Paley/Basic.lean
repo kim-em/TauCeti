@@ -14,26 +14,31 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Data.Fintype.Parity
 import Mathlib.Tactic.NormNum.Prime
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of Paley graphs
 
 Small Paley graphs, computed from the definition and from the structure theorems of
-`TauCeti.Combinatorics.SimpleGraph.Paley.Basic`.
+{module}`TauCeti.Combinatorics.SimpleGraph.Paley.Basic`.
 
-* Over `𝔽₅` the Paley graph is the pentagon, and over `𝔽₁₃` the neighbours of `0` are
-  `1, 3, 4, 9, 10, 12`.
-* Over `𝔽₉ = 𝔽₃[i]`, with `i² = -1`, the nonzero squares are `±1, ±i`, and the Paley graph is the
-  `3 × 3` rook's graph `K₃ □ K₃`: `a + bi ~ a' + b'i` exactly when `a = a'` or `b = b'`, but not
-  both. The field `𝔽₉` is `TauCeti.PaleyExample.F9`, Mathlib's quadratic algebra
-  `QuadraticAlgebra (ZMod 3) (-1) 0`, in which adjacency can be decided by evaluation.
-* The strongly regular parameters `(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)` for
-  `q = 5, 9, 13, 17, 25, 29, 49, 81`, and the edge count `q (q - 1)/4`.
-* Multiplication by the non-square `2` maps the pentagon onto its complement, and the
-  automorphisms of the Paley graph of `𝔽₉` act on its `36` ordered adjacent pairs.
-* Over `𝔽₃`, `𝔽₄` and `𝔽₇` the Paley graph is complete. Over `𝔽₃` and `𝔽₇` this shows that the
-  hypothesis `q ≡ 1 (mod 4)` is needed for strong regularity and self-complementarity; over `𝔽₃`
-  the unsymmetrised relation "`x - y` is a square" is not symmetric.
+* Over $`\mathbb{F}_5` the Paley graph is the pentagon, and over $`\mathbb{F}_{13}` the neighbours
+  of $`0` are $`1, 3, 4, 9, 10, 12`.
+* Over $`\mathbb{F}_9 = \mathbb{F}_3[i]`, with $`i^2 = -1`, the nonzero squares are $`\pm1, \pm i`,
+  and the Paley graph is the $`3 \times 3` rook's graph {forward_lean}`K₃ □ K₃`:
+  $`a + bi \sim a' + b'i` exactly when $`a = a'` or $`b = b'`, but not both. The field
+  $`\mathbb{F}_9` is {forward}`TauCeti.PaleyExample.F9`, Mathlib's quadratic algebra
+  {lean}`QuadraticAlgebra (ZMod 3) (-1) 0`, in which adjacency can be decided by evaluation.
+* The strongly regular parameters $`(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)` for
+  $`q = 5, 9, 13, 17, 25, 29, 49, 81`, and the edge count $`q(q - 1)/4`.
+* Multiplication by the non-square $`2` maps the pentagon onto its complement, and the
+  automorphisms of the Paley graph of $`\mathbb{F}_9` act on its $`36` ordered adjacent pairs.
+* Over $`\mathbb{F}_3`, $`\mathbb{F}_4` and $`\mathbb{F}_7` the Paley graph is complete. Over
+  $`\mathbb{F}_3` and $`\mathbb{F}_7` this shows that the hypothesis
+  $`q \equiv 1 (\operatorname{mod}(4))` is needed for strong regularity and self-complementarity;
+  over $`\mathbb{F}_3` the unsymmetrised relation "$`x - y` is a square" is not symmetric.
 -/
 
 @[expose] public section
@@ -48,19 +53,19 @@ instance : Fact (Nat.Prime 13) := ⟨by norm_num⟩
 instance : Fact (Nat.Prime 17) := ⟨by norm_num⟩
 instance : Fact (Nat.Prime 29) := ⟨by norm_num⟩
 
-/-- `-1` is not a square in `𝔽₃`, so adjoining a square root of `-1` gives a field. -/
+/-- $`-1` is not a square in $`\mathbb{F}_3`, so adjoining a square root of $`-1` gives a field. -/
 instance : Fact (¬IsSquare (-1 : ZMod 3)) := ⟨by decide⟩
 
-/-- The field `𝔽₉ = 𝔽₃[i]` with `i² = -1`, as Mathlib's quadratic algebra over `ZMod 3`. Its
-elements are pairs `a + b i` of elements of `ZMod 3`, so equalities in it can be decided by
-evaluation. -/
+/-- The field $`\mathbb{F}_9 = \mathbb{F}_3[i]` with $`i^2 = -1`, as Mathlib's quadratic algebra
+over {lean}`ZMod 3`. Its elements are pairs $`a + b i` of elements of {lean}`ZMod 3`, so equalities
+in it can be decided by evaluation. -/
 abbrev F9 : Type := QuadraticAlgebra (ZMod 3) (-1) 0
 
-/-- `𝔽₉` has `9` elements. -/
+/-- $`\mathbb{F}_9` has $`9` elements. -/
 theorem card_F9 : Fintype.card F9 = 9 :=
   rfl
 
-/-! ### The graph -/
+/-! ## The graph -/
 
 -- Over `𝔽₅` the nonzero squares are `1` and `4`, and the Paley graph is the pentagon.
 example : paleyGraph (ZMod 5) = cycleGraph 5 := by
@@ -87,8 +92,8 @@ example (x y : F9) : (paleyGraph F9).Adj x y ↔ x ≠ y ∧ (x.re = y.re ∨ x.
   revert x y
   decide
 
-/-- The Paley graph of `𝔽₉` is the `3 × 3` rook's graph `K₃ □ K₃`, through the coordinates
-`a + b i ↦ (a, b)`. -/
+/-- The Paley graph of $`\mathbb{F}_9` is the $`3 \times 3` rook's graph {forward_lean}`K₃ □ K₃`,
+through the coordinates $`a + b i \mapsto (a, b)`. -/
 def paleyGraphF9IsoBoxProd :
     paleyGraph F9 ≃g (⊤ : SimpleGraph (ZMod 3)) □ (⊤ : SimpleGraph (ZMod 3)) where
   toEquiv := QuadraticAlgebra.equivProd (-1 : ZMod 3) 0
@@ -106,27 +111,28 @@ example : IsSquare (1 - 0 : ZMod 3) ∧ ¬IsSquare (0 - 1 : ZMod 3) := by decide
 -- Over `𝔽₇` the Paley graph is complete, since `-1 = 6` is not a square.
 example : paleyGraph (ZMod 7) = ⊤ := paleyGraph_eq_top (by decide)
 
-/-- Over `𝔽₄` every element is a square, so the Paley graph is complete although `-1 = 1` is a
-square: `TauCeti.paleyGraph_ne_top` needs odd characteristic. -/
+/-- Over $`\mathbb{F}_4` every element is a square, so the Paley graph is complete although
+$`-1 = 1` is a square: {name}`TauCeti.paleyGraph_ne_top` needs odd characteristic. -/
 theorem paleyGraph_galoisField_two_two_eq_top : paleyGraph (GaloisField 2 2) = ⊤ := by
   ext x y
   simpa using fun _ ↦ .inl (isSquare_of_charTwo' (x - y))
 
 /-! ### Strong regularity -/
 
-/-- `TauCeti.paleyGraph_isSRGWith` for a field with `q` elements, with the parameters given as
-numerals and any `Fintype` and `DecidableEq` instances on the field. -/
+/-- {name}`TauCeti.paleyGraph_isSRGWith` for a field with {lean}`q` elements, with the parameters
+given as numerals and any {name}`Fintype` and {name}`DecidableEq` instances on the field. -/
 private theorem paleyGraph_isSRGWith_of_natCard_eq {F : Type*} [Field F] [Fintype F]
     [DecidableEq F] {q k ℓ μ : ℕ} (hq : Nat.card F = q) (h4 : q % 4 = 1) (hk : (q - 1) / 2 = k)
     (hℓ : (q - 5) / 4 = ℓ) (hμ : (q - 1) / 4 = μ) : (paleyGraph F).IsSRGWith q k ℓ μ := by
   subst hq hk hℓ hμ
   convert paleyGraph_isSRGWith h4
 
-/-- The pentagon, the Paley graph of `𝔽₅`, is strongly regular with parameters `(5, 2, 0, 1)`. -/
+/-- The pentagon, the Paley graph of $`\mathbb{F}_5`, is strongly regular with parameters
+$`(5, 2, 0, 1)`. -/
 theorem paleyGraph_zmod_five_isSRGWith : (paleyGraph (ZMod 5)).IsSRGWith 5 2 0 1 :=
   paleyGraph_isSRGWith_of_natCard_eq (Nat.card_zmod 5) rfl rfl rfl rfl
 
-/-- The Paley graph of `𝔽₉` is strongly regular with parameters `(9, 4, 1, 2)`. -/
+/-- The Paley graph of $`\mathbb{F}_9` is strongly regular with parameters $`(9, 4, 1, 2)`. -/
 theorem paleyGraph_F9_isSRGWith : (paleyGraph F9).IsSRGWith 9 4 1 2 :=
   paleyGraph_isSRGWith_of_natCard_eq (Nat.card_eq_fintype_card.trans card_F9) rfl rfl rfl rfl
 

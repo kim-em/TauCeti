@@ -8,6 +8,8 @@ module
 import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
 
+set_option doc.verso true
+
 /-!
 # Small examples of multigraph connectivity
 
@@ -25,7 +27,7 @@ connectivity is three, and it is not four-vertex-connected.
 open Set
 open scoped Graph
 
-/-! ### The empty graph -/
+/-! ## The empty graph -/
 
 example :
     (Graph.noEdge Set.univ Unit : Graph Empty Unit).componentCount = 0 := by

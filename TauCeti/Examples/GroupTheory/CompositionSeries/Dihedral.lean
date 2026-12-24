@@ -9,6 +9,8 @@ import TauCeti.GroupTheory.CompositionSeries.Refinement
 import TauCeti.Algebra.Group.Subgroup.ZPowers
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
+set_option doc.verso true
+
 /-!
 # A composition series need not be a chief series
 
@@ -17,9 +19,9 @@ of elements with even rotation index, but is not normal in the whole group. Refi
 of normal inclusions gives a composition series with a term that is not normal in the ambient
 group.
 
-We use Mathlib's `DihedralGroup 4` model from `Mathlib.GroupTheory.SpecificGroups.Dihedral`.
-The parity character reads the index modulo two on both constructors. The counterexample is
-proved directly from this model.
+We use Mathlib's {lean}`DihedralGroup 4` model from
+{module}`Mathlib.GroupTheory.SpecificGroups.Dihedral`. The parity character reads the index modulo
+two on both constructors. The counterexample is proved directly from this model.
 -/
 
 public section

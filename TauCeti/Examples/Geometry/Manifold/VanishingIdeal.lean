@@ -8,15 +8,17 @@ module
 import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic
 
-/-!
-# Examples: the vanishing ideal and the cotangent space of `ℝ` at `0`
+set_option doc.verso true
 
-Write `t` for the coordinate function on `ℝ` and `I₀` for the ideal of smooth functions vanishing
-at `0`. Then `t² = t · t` lies in `I₀²`, while `t` does not, since its derivative at `0` is `1`.
-Under the identification `I₀ / I₀² ≃ T₀*ℝ` of `TauCeti.smoothCotangentEquiv`, the class of `t`
-is the coordinate differential: it evaluates to `3` on the tangent vector `3`, whereas the class
-of `t²` is zero and evaluates to `0`. The cotangent class therefore remembers the first-order
-behaviour of a function, and nothing more.
+/-!
+# Examples: the vanishing ideal and the cotangent space of $`\mathbb{R}` at $`0`
+
+Write $`t` for the coordinate function on $`\mathbb{R}` and $`I_0` for the ideal of smooth functions
+vanishing at $`0`. Then $`t^2 = t \cdot t` lies in $`I_0^2`, while $`t` does not, since its
+derivative at $`0` is $`1`. Under the identification $`I_0 / I_0^2 \simeq T_0\cdot\mathbb{R}` of
+{name}`TauCeti.smoothCotangentEquiv`, the class of $`t` is the coordinate differential: it evaluates
+to $`3` on the tangent vector $`3`, whereas the class of $`t^2` is zero and evaluates to $`0`. The
+cotangent class therefore remembers the first-order behaviour of a function, and nothing more.
 -/
 
 open TauCeti

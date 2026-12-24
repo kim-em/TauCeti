@@ -13,55 +13,67 @@ public import TauCeti.RepresentationTheory.SU2.Basic
 public import TauCeti.RepresentationTheory.SU2.LieGroup
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.HomotopyGroup
 public import TauCeti.Topology.Algebra.Quaternion.Unitary.HomotopyGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks of the torus criterion on tori, `SU(2)` and `SO(3)`
+# Checks of the torus criterion on tori, $`\operatorname{SU}(2)` and $`\operatorname{SO}(3)`
 
-The torus criterion `TauCeti.Lie.isAspherical_iff_exists_continuousMulEquiv_torus` says that a
-compact connected Lie group is aspherical exactly when it is isomorphic, as a topological group,
-to a torus `(S¹)ʳ`. This file checks it, and the computations of `π₃` it rests on, on tori and
-on the groups `SU(2)`, `SU(2) × SU(2)` and `SO(3)`.
+The torus criterion
+{name (scope := "TauCeti.Geometry.Lie.TorusCriterion")}`TauCeti.Lie.isAspherical_iff_exists_continuousMulEquiv_torus`
+says that a compact connected Lie group is aspherical exactly when it is isomorphic, as a
+topological group, to a torus $`(S^1)^r`. This file checks it, and the computations of $`\pi_3` it
+rests on, on tori and on the groups $`\operatorname{SU}(2)`,
+$`\operatorname{SU}(2) \times \operatorname{SU}(2)` and $`\operatorname{SO}(3)`.
 
-* **Tori.** `Fin r → Circle` is aspherical (`Circle.isAspherical_pi`) and is a torus: both sides
-  hold. In particular its third homotopy group vanishes.
-* **`SU(2)` and `SU(2) × SU(2)`.** `SU(2)` is the three-sphere
-  (`TauCeti.specialUnitaryGroupTwoHomeomorphSphere`), so `π₃(SU(2)) ≅ ℤ`
-  (`TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt`), and
-  `π₃(SU(2) × SU(2)) ≅ ℤ²`
-  (`TauCeti.specialUnitaryGroupTwoProdHomotopyGroupThreeMulEquiv`). Both are
-  proved in `TauCeti.Topology.Algebra.Quaternion.Unitary.HomotopyGroup`. The two factors of
-  `ℤ²` come from the root subgroups `SU(2) × 1` and `1 × SU(2)`, since the slice inclusion
-  `g ↦ (g, 1)` sends a class `a` to the product of `a` with the trivial class
-  (`HomotopyGroup.map_prodMk_const`). The two root homomorphisms
-  `g ↦ (g, 1)` and `g ↦ (1, g)` of the Lie group `SU(2) × SU(2)` are detected by the Cartan
-  three-form: each has injective differential, since the projection to its factor undoes it
-  (`TauCeti.Lie.lieMap_fst_lieMap_inl`, `TauCeti.Lie.lieMap_snd_lieMap_inr`), and `𝔰𝔲(2)` is not
-  abelian (`TauCeti.SU2.not_isLieAbelian_leftInvariantDerivation`). So each pulls the Cartan
-  three-form `ω` of an anisotropic invariant form, such as the Killing form, back to a nonzero
-  form `f^*ω` on `𝔰𝔲(2)` (`LinearMap.BilinMap.cartanThreeForm_compLinearMap_ne_zero`), whose
-  left-invariant extension is a volume form on `SU(2)` with nonzero integral, and neither
-  homomorphism is null-homotopic
-  (`ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`).
-* **`SO(3)`.** `SO(3)` is doubly covered by the simply connected group `Spin(3) ≅ S³`, so the
-  torus factor of its finite cover is trivial. A covering map is bijective on the homotopy groups
-  in degrees at least two, so `π₃(SO(3)) ≅ π₃(S³) ≅ ℤ` at every base point
-  (`TauCeti.specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt`), while
-  `π₂(SO(3)) = 0` (`TauCeti.subsingleton_homotopyGroup_specialOrthogonalGroup_three`). Hence
-  `SO(3)` is not aspherical (`TauCeti.not_isAspherical_specialOrthogonalGroup_three`), and it is
-  not a torus, since tori are aspherical: both sides fail.
-  The computation of `π₃(SO(3))` and the failure of asphericity are proved with the other
-  homotopy groups of `SO(3)` in `TauCeti.Topology.Algebra.CliffordAlgebra.Spin.HomotopyGroup`.
+* *Tori.* {forward_lean}`Fin r → Circle` is aspherical ({name}`Circle.isAspherical_pi`) and is a
+  torus: both sides hold. In particular its third homotopy group vanishes.
+* *$`\operatorname{SU}(2)` and $`\operatorname{SU}(2) \times \operatorname{SU}(2)`.*
+  $`\operatorname{SU}(2)` is the three-sphere
+  ({name}`TauCeti.specialUnitaryGroupTwoHomeomorphSphere`), so
+  $`\pi_3(\operatorname{SU}(2)) \cong \mathbb{Z}`
+  ({name}`TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt`), and
+  $`\pi_3(\operatorname{SU}(2) \times \operatorname{SU}(2)) \cong \mathbb{Z}^2`
+  ({name}`TauCeti.specialUnitaryGroupTwoProdHomotopyGroupThreeMulEquiv`). Both are proved in
+  {module}`TauCeti.Topology.Algebra.Quaternion.Unitary.HomotopyGroup`. The two factors of
+  $`\mathbb{Z}^2` come from the root subgroups $`\operatorname{SU}(2) \times 1` and
+  $`1 \times \operatorname{SU}(2)`, since the slice inclusion $`g \mapsto (g, 1)` sends a class $`a`
+  to the product of $`a` with the trivial class ({name}`HomotopyGroup.map_prodMk_const`). The two
+  root homomorphisms $`g \mapsto (g, 1)` and $`g \mapsto (1, g)` of the Lie group
+  $`\operatorname{SU}(2) \times \operatorname{SU}(2)` are detected by the Cartan three-form: each
+  has injective differential, since the projection to its factor undoes it
+  ({name}`TauCeti.Lie.lieMap_fst_lieMap_inl`, {name}`TauCeti.Lie.lieMap_snd_lieMap_inr`), and
+  $`\mathfrak{su}(2)` is not abelian ({name}`TauCeti.SU2.not_isLieAbelian_leftInvariantDerivation`).
+  So each pulls the Cartan three-form $`\omega` of an anisotropic invariant form, such as the
+  Killing form, back to a nonzero form $`f^*\omega` on $`\mathfrak{su}(2)`
+  ({name}`LinearMap.BilinMap.cartanThreeForm_compLinearMap_ne_zero`), whose left-invariant extension
+  is a volume form on $`\operatorname{SU}(2)` with nonzero integral, and neither homomorphism is
+  null-homotopic ({name}`ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`).
+* *$`\operatorname{SO}(3)`.* $`\operatorname{SO}(3)` is doubly covered by the simply connected group
+  $`\operatorname{Spin}(3) \cong S^3`, so the torus factor of its finite cover is trivial. A
+  covering map is bijective on the homotopy groups in degrees at least two, so
+  $`\pi_3(\operatorname{SO}(3)) \cong \pi_3(S^3) \cong \mathbb{Z}` at every base point
+  ({name}`TauCeti.specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt`), while
+  $`\pi_2(\operatorname{SO}(3)) = 0`
+  ({name}`TauCeti.subsingleton_homotopyGroup_specialOrthogonalGroup_three`). Hence
+  $`\operatorname{SO}(3)` is not aspherical
+  ({name}`TauCeti.not_isAspherical_specialOrthogonalGroup_three`), and it is not a torus, since tori
+  are aspherical: both sides fail. The computation of $`\pi_3(\operatorname{SO}(3))` and the failure
+  of asphericity are proved with the other homotopy groups of $`\operatorname{SO}(3)` in
+  {module}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.HomotopyGroup`.
 
-The Lie group hypothesis of the criterion is checked on the product `ℕ → Circle` of countably
-many circles by `Circle.isEmpty_pi_mulEquiv_pi` and `TauCeti.not_lieGroup_pi_circle`: it is
-aspherical but not a torus, and it is not a Lie group.
+The Lie group hypothesis of the criterion is checked on the product {lean}`ℕ → Circle` of countably
+many circles by {name}`Circle.isEmpty_pi_mulEquiv_pi` and
+{name (scope := "TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Classification")}`TauCeti.not_lieGroup_pi_circle`:
+it is aspherical but not a torus, and it is not a Lie group.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4 (Example 6.30 and the proof of
   Proposition 6.31).
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapters I and V.
 -/
 
@@ -76,25 +88,26 @@ namespace TauCeti
 
 /-! ### Tori -/
 
-/-- **Tori**: a torus `Fin r → Circle` is aspherical and is a torus, so both sides of the torus
+/-- *Tori*: a torus `Fin r → Circle` is aspherical and is a torus, so both sides of the torus
 criterion hold. -/
 example (r : ℕ) : IsAspherical (Fin r → Circle) 1 ∧
     ∃ s : ℕ, Nonempty ((Fin r → Circle) ≃ₜ* (Fin s → Circle)) :=
   ⟨Circle.isAspherical_pi 1, r, ⟨ContinuousMulEquiv.refl _⟩⟩
 
-/-- **The third homotopy group of a torus vanishes**, so the Cartan three-form, which vanishes on
+/-- *The third homotopy group of a torus vanishes*, so the Cartan three-form, which vanishes on
 a torus, has nothing to detect there. -/
 example (r : ℕ) : Subsingleton (π_ 3 (Fin r → Circle) 1) :=
   (Circle.isAspherical_pi 1).subsingleton_homotopyGroup 1
 
-/-! ### The groups `SU(2)` and `SU(2) × SU(2)` -/
+/-! ### The groups $`\operatorname{SU}(2)` and $`\operatorname{SU}(2) \times \operatorname{SU}(2)`
+-/
 
-/-- **`π₃(SU(2)) ≅ ℤ`**, at every base point: `SU(2)` is the three-sphere, the unit sphere of the
+/-- *`π₃(SU(2)) ≅ ℤ`*, at every base point: `SU(2)` is the three-sphere, the unit sphere of the
 quaternions. -/
 example (g : SU2) : Nonempty (π_ 3 SU2 g ≃* Multiplicative ℤ) :=
   ⟨specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt g⟩
 
-/-- **`π₃(SU(2) × SU(2)) ≅ ℤ²`**, at every base point: the homotopy groups of a product are the
+/-- *`π₃(SU(2) × SU(2)) ≅ ℤ²`*, at every base point: the homotopy groups of a product are the
 products of the homotopy groups of the factors. -/
 example (g h : SU2) :
     Nonempty (π_ 3 (SU2 × SU2) (g, h) ≃* Multiplicative ℤ × Multiplicative ℤ) :=
@@ -122,8 +135,8 @@ variable (B : LinearMap.BilinForm ℝ (LeftInvariantDerivation
     (GLSpecialUnitary (Fin 2) ℂ × GLSpecialUnitary (Fin 2) ℂ), B ⁅x, y⁆ z = -B y ⁅x, z⁆)
   (hani : B.toQuadraticMap.Anisotropic)
 
-/-- **The root homomorphism `f : g ↦ (g, 1)` of `SU(2) × SU(2)` is detected by the Cartan
-three-form.** Its differential `df` is injective, since the projection to the first factor undoes
+/-- *The root homomorphism `f : g ↦ (g, 1)` of `SU(2) × SU(2)` is detected by the Cartan
+three-form.* Its differential `df` is injective, since the projection to the first factor undoes
 it, and `𝔰𝔲(2)` is not abelian, so the Cartan three-form `ω` of an anisotropic invariant form
 pulls back along `df` to a nonzero form `f^*ω` on `𝔰𝔲(2)`. Its left-invariant extension to `SU(2)`
 is then a volume form with nonzero integral, so `f` is not null-homotopic. -/
@@ -146,8 +159,8 @@ example : (B.cartanThreeForm hB).compLinearMap
     ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap _ SU2.finrank_lieAlgebra
       SU2.not_isLieAbelian_leftInvariantDerivation hinj⟩
 
-/-- **The root homomorphism `f : g ↦ (1, g)` of `SU(2) × SU(2)` is detected by the Cartan
-three-form**, for the same reason: `f^*ω ≠ 0`, and `f` is not null-homotopic. -/
+/-- *The root homomorphism `f : g ↦ (1, g)` of `SU(2) × SU(2)` is detected by the Cartan
+three-form*, for the same reason: `f^*ω ≠ 0`, and `f` is not null-homotopic. -/
 example : (B.cartanThreeForm hB).compLinearMap
       (lieMap (ContMDiffMonoidMorphism.inr (I := 𝓘(ℝ, SU2.lieAlgebra.toSubmodule))
         (I' := 𝓘(ℝ, SU2.lieAlgebra.toSubmodule)) (n := ∞) (G := GLSpecialUnitary (Fin 2) ℂ)
@@ -169,9 +182,9 @@ example : (B.cartanThreeForm hB).compLinearMap
 
 end RootHomomorphisms
 
-/-! ### The rotation group `SO(3)` -/
+/-! ### The rotation group $`\operatorname{SO}(3)` -/
 
-/-- **`SO(3)` is not a torus**: it is not isomorphic, as a topological group, to any torus
+/-- *`SO(3)` is not a torus*: it is not isomorphic, as a topological group, to any torus
 `Fin r → Circle`, since tori are aspherical and `SO(3)` is not. With
 `TauCeti.not_isAspherical_specialOrthogonalGroup_three`, both sides of the torus criterion fail
 for `SO(3)`. -/

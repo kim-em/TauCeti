@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Banding.Descent
 
+set_option doc.verso true
+
 /-!
 # Checks for descent of abelian bandings
 

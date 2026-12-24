@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Idempotents.MatSingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The objects of `Karoubi (Mat_ C₁)` for `End = k × k`
+# The objects of $`\operatorname{Karoubi}(\operatorname{Mat\_}(C_1))` for
+$`\operatorname{End} = k \times k`
 
-Let `k` be a field and `C₁ = SingleObj (k × k)` the one-object category with endomorphism ring
-`k × k`. The objects of the abstract idempotent-complete category `Karoubi (Mat_ C₁)` are
-classified by pairs `(m, n)` of natural numbers
-(`CategoryTheory.Idempotents.Karoubi.rankPair`): an object is an
-idempotent matrix `e` over `k × k`, and `(m, n)` are the ranks of its two components. Biproducts
-add the pairs, every pair occurs, and the indecomposable objects are those with pairs `(1, 0)` and
-`(0, 1)`.
+Let $`k` be a field and
+{forward_lean (ns := CategoryTheory.Idempotents.Karoubi)}`C₁ = SingleObj (k × k)` the one-object
+category with endomorphism ring $`k \times k`. The objects of the abstract idempotent-complete
+category $`\operatorname{Karoubi}(\operatorname{Mat\_}(C_1))` are classified by pairs $`(m, n)` of
+natural numbers ({forward}`CategoryTheory.Idempotents.Karoubi.rankPair`): an object is an idempotent
+matrix $`e` over $`k \times k`, and $`(m, n)` are the ranks of its two components. Biproducts add
+the pairs, every pair occurs, and the indecomposable objects are those with pairs $`(1, 0)` and
+$`(0, 1)`.
 
-The proof goes through the class of `e` in the monoid of idempotent matrices
-(`CategoryTheory.Idempotents.Karoubi.idempotentClass`), which splits along `k × k`
-(`TauCeti.IdempotentMonoid.prodEquiv`) and is `ℕ` over a field
-(`TauCeti.IdempotentMonoid.finrankAddEquiv`).
+The proof goes through the class of $`e` in the monoid of idempotent matrices
+({name}`CategoryTheory.Idempotents.Karoubi.idempotentClass`), which splits along $`k \times k`
+({name}`TauCeti.IdempotentMonoid.prodEquiv`) and is $`\mathbb{N}` over a field
+({name}`TauCeti.IdempotentMonoid.finrankAddEquiv`).
 -/
 
 public section
@@ -30,13 +35,14 @@ namespace TauCeti.KaroubiMatProd
 
 universe u
 
-/-- The monoid of classes of idempotent matrices over `k × k` is `ℕ × ℕ`, by the ranks of the two
-components. -/
+/-- The monoid of classes of idempotent matrices over $`k \times k` is
+$`\mathbb{N} \times \mathbb{N}`, by the ranks of the two components. -/
 noncomputable def rankPairEquiv (k : Type u) [DivisionRing k] : IdempotentMonoid (k × k) ≃+ ℕ × ℕ :=
   (IdempotentMonoid.prodEquiv k k).trans
     ((IdempotentMonoid.finrankAddEquiv k).prodCongr (IdempotentMonoid.finrankAddEquiv k))
 
-/-- `rankPairEquiv` sends the class of `e` to the classes of its two components, read in `ℕ`. -/
+/-- {name}`rankPairEquiv` sends the class of {lean}`e` to the classes of its two components, read in
+$`\mathbb{N}`. -/
 @[simp]
 theorem rankPairEquiv_mk {k : Type u} [DivisionRing k] {ι : Type*} [Fintype ι]
     {e : Matrix ι ι (k × k)} (he : IsIdempotentElem e) :
@@ -58,8 +64,8 @@ universe u
 
 variable {k : Type u} [Field k]
 
-/-- The pair `(m, n)` of an object of `Karoubi (Mat_ C₁)`: the ranks of the two components of its
-idempotent. -/
+/-- The pair $`(m, n)` of an object of $`\operatorname{Karoubi}(\operatorname{Mat\_}(C_1))`: the
+ranks of the two components of its idempotent. -/
 noncomputable def rankPair (P : Karoubi (Mat_ (SingleObj (k × k)))) : ℕ × ℕ :=
   rankPairEquiv k (idempotentClass P)
 
@@ -67,7 +73,7 @@ theorem rankPair_def (P : Karoubi (Mat_ (SingleObj (k × k)))) :
     rankPair P = rankPairEquiv k (idempotentClass P) :=
   (rfl)
 
-/-- The pair of `P`, through the ranks of the two components of its idempotent. -/
+/-- The pair of {lean}`P`, through the ranks of the two components of its idempotent. -/
 theorem rankPair_eq (P : Karoubi (Mat_ (SingleObj (k × k)))) :
     rankPair P =
       (IdempotentMonoid.finrankAddEquiv k (IdempotentMonoid.mk ((matrix P).map _root_.Prod.fst)
@@ -78,22 +84,22 @@ theorem rankPair_eq (P : Karoubi (Mat_ (SingleObj (k × k)))) :
 
 variable {P Q : Karoubi (Mat_ (SingleObj (k × k)))}
 
-/-- **Objects are classified by their pairs.** -/
+/-- *Objects are classified by their pairs.* -/
 theorem nonempty_iso_iff_rankPair_eq : Nonempty (P ≅ Q) ↔ rankPair P = rankPair Q := by
   rw [rankPair_def, rankPair_def, (rankPairEquiv k).injective.eq_iff, idempotentClass_eq_iff]
 
-/-- **Biproducts add the pairs.** -/
+/-- *Biproducts add the pairs.* -/
 @[simp]
 theorem rankPair_biprod : rankPair (P ⊞ Q) = rankPair P + rankPair Q := by
   rw [rankPair_def, rankPair_def, rankPair_def, idempotentClass_biprod, map_add]
 
 variable (k) in
-/-- **Every pair occurs.** -/
+/-- *Every pair occurs.* -/
 theorem rankPair_surjective :
     Function.Surjective (rankPair : Karoubi (Mat_ (SingleObj (k × k))) → ℕ × ℕ) :=
   (rankPairEquiv k).surjective.comp idempotentClass_surjective
 
-/-- The zero objects are those with pair `(0, 0)`. -/
+/-- The zero objects are those with pair $`(0, 0)`. -/
 theorem isZero_iff_rankPair_eq_zero : IsZero P ↔ rankPair P = 0 := by
   rw [rankPair_def, AddEquiv.map_eq_zero_iff, idempotentClass_eq_zero_iff]
 
@@ -108,7 +114,7 @@ private theorem eq_zero_of_rankPair_eq_add (hP : Indecomposable P) {a b : ℕ ×
   · exact absurd (isZero_iff_rankPair_eq_zero.1 hU) ha
   · exact isZero_iff_rankPair_eq_zero.1 hV
 
-/-- **The indecomposable objects are those with pairs `(1, 0)` and `(0, 1)`.** -/
+/-- *The indecomposable objects are those with pairs $`(1, 0)` and $`(0, 1)`.* -/
 theorem indecomposable_iff_rankPair_eq :
     Indecomposable P ↔ rankPair P = (1, 0) ∨ rankPair P = (0, 1) := by
   constructor

@@ -8,20 +8,23 @@ module
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.MaximalCovers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stackification of a constant pseudofunctor on the one-point space
 
-On the site of open subsets of the one-point space, the stackification of the constant
-pseudofunctor with fibre a category `D` has fibre `D` over the whole space
-(`TauCeti.OnePointStackificationExample.fiberEquivalence`). In general the constant
-pseudofunctor is not a prestack here: over the empty open set, which the empty sieve covers, its
-Hom presheaf between `M` and `N` is a sheaf only when there is exactly one morphism `M ⟶ N` in
-`D`. So this uses the associated stack of an arbitrary pseudofunctor,
-`TauCeti.Stack.stackificationOfPseudofunctor`, which needs no prestack hypothesis.
+On the site of open subsets of the one-point space, the stackification of the constant pseudofunctor
+with fibre a category $`D` has fibre $`D` over the whole space
+({forward}`TauCeti.OnePointStackificationExample.fiberEquivalence`). In general the constant
+pseudofunctor is not a prestack here: over the empty open set, which the empty sieve covers, its Hom
+presheaf between $`M` and $`N` is a sheaf only when there is exactly one morphism
+$`M \longrightarrow N` in $`D`. So this uses the associated stack of an arbitrary pseudofunctor,
+{name}`TauCeti.Stack.stackificationOfPseudofunctor`, which needs no prestack hypothesis.
 
-The result need not be groupoid-valued: for `D` the category of types, the fibre over the whole
-space is not a groupoid (`TauCeti.OnePointStackificationExample.not_isGroupoid_types`).
+The result need not be groupoid-valued: for $`D` the category of types, the fibre over the whole
+space is not a groupoid ({forward}`TauCeti.OnePointStackificationExample.not_isGroupoid_types`).
 -/
 
 public noncomputable section
@@ -45,15 +48,15 @@ theorem eq_top_of_mem {S : Sieve (⊤ : Opens PUnit.{u + 1})}
 
 variable (D : Type (u + 1)) [Category.{u} D]
 
-/-- The unit of the stackification of the constant pseudofunctor with fibre `D` on the one-point
-space is an equivalence on the fibres over the whole space. -/
+/-- The unit of the stackification of the constant pseudofunctor with fibre {lean}`D` on the
+one-point space is an equivalence on the fibres over the whole space. -/
 theorem isEquivalence_app_top :
     ((toStackificationOfPseudofunctor.{u, u, u + 1} (Opens.grothendieckTopology PUnit.{u + 1})
       (Pseudofunctor.constant (Opens PUnit.{u + 1}) D)).app (.mk (op ⊤))).toFunctor.IsEquivalence :=
   isEquivalence_toStackificationOfPseudofunctor_app _ _ fun _ ↦ eq_top_of_mem
 
-/-- **On the one-point site the stackification of the constant pseudofunctor with fibre `D` is
-`D` again**, over the whole space. -/
+/-- *On the one-point site the stackification of the constant pseudofunctor with fibre {lean}`D` is
+{lean}`D` again*, over the whole space. -/
 def fiberEquivalence :
     D ≌ (stackificationOfPseudofunctor.{u} (Opens.grothendieckTopology PUnit.{u + 1})
       (Pseudofunctor.constant (Opens PUnit.{u + 1}) D)).obj (.mk (op ⊤)) :=
@@ -61,7 +64,8 @@ def fiberEquivalence :
   ((toStackificationOfPseudofunctor.{u, u, u + 1} (Opens.grothendieckTopology PUnit.{u + 1})
     (Pseudofunctor.constant (Opens PUnit.{u + 1}) D)).app (.mk (op ⊤))).toFunctor.asEquivalence
 
-/-- The functor of `fiberEquivalence D` is the unit of the stackification over the whole space. -/
+/-- The functor of {lean}`fiberEquivalence D` is the unit of the stackification over the whole
+space. -/
 @[simp]
 theorem fiberEquivalence_functor :
     (fiberEquivalence D).functor =

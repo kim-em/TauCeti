@@ -9,22 +9,26 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Charpoly.Projective
 
+set_option doc.verso true
+
 /-!
 # Euler factors as reversed characteristic polynomials
 
-For a Frobenius `φ` acting on a lattice `T` with cyclotomic character value `N`, the two usual
-normalizations of an Euler factor are `det (1 - φ X | T)` and `det (1 - φ⁻¹ X | T^*)` on the Tate
-dual `T^* = Hom(T, O(1))`, where `φ⁻¹` acts as `N⁻¹` times the transpose of `φ`. These examples
-test `LinearMap.projectiveCharpolyRev` on the cases that distinguish the two:
+For a Frobenius $`\varphi` acting on a lattice $`T` with cyclotomic character value $`N`, the two
+usual normalizations of an Euler factor are $`\det (1 - \varphi X | T)` and `det (1 - φ⁻¹ X | T^*)`
+on the Tate dual `T^* = Hom(T, O(1))`, where $`\varphi^{-1}` acts as $`N^{-1}` times the transpose
+of $`\varphi`. These examples test {name}`LinearMap.projectiveCharpolyRev` on the cases that
+distinguish the two:
 
-* the zero endomorphism of a rank-two module has reversed characteristic polynomial `1`, although
-  its characteristic polynomial is `X ^ 2`;
-* for `T = ℤ_p(1)`, where `φ` is multiplication by `N`, the polynomial on `T` is `1 - N X`, while
-  `φ⁻¹` on `T^*` is the identity, with polynomial `1 - X`; the two differ when `N ≠ 1` but agree
-  modulo `N - 1`;
-* an elliptic factor `1 - a X + N X ^ 2` becomes `1 - a N⁻¹ X + N⁻¹ X ^ 2` after scaling by `N⁻¹`;
-* every endomorphism of the zero module has reversed characteristic polynomial `1`;
-* `N φ⁻¹` is a root of the dual-normalized polynomial `det (1 - N⁻¹ φ X)`.
+* the zero endomorphism of a rank-two module has reversed characteristic polynomial $`1`, although
+  its characteristic polynomial is $`X^2`;
+* for $`T = \mathbb{Z}_p(1)`, where $`\varphi` is multiplication by $`N`, the polynomial on $`T` is
+  `1 - N X`, while $`\varphi^{-1}` on `T^*` is the identity, with polynomial $`1 - X`; the two
+  differ when $`N \ne 1` but agree modulo $`N - 1`;
+* an elliptic factor $`1 - a X + N X^2` becomes $`1 - a N^{-1} X + N^{-1} X^2` after scaling by
+  $`N^{-1}`;
+* every endomorphism of the zero module has reversed characteristic polynomial $`1`;
+* $`N \varphi^{-1}` is a root of the dual-normalized polynomial $`\det(1 - N^{-1}(\varphi, X))`.
 -/
 
 open Polynomial LinearMap

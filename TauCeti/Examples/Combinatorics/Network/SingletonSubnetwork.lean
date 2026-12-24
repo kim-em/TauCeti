@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Combinatorics.Network.Subnetwork
 
+set_option doc.verso true
+
 /-!
 # A singleton subnetwork of a larger network
 
 Consider the network on three vertices with one arrow between every ordered pair. Its singleton
-subnetwork at vertex `1` has its own one-element vertex type and no arrows, even though the ambient
+subnetwork at vertex $`1` has its own one-element vertex type and no arrows, even though the ambient
 network contains arrows between the two omitted vertices and every other ordered pair.
 
 The example verifies strong connectivity on the subnetwork's vertex subtype. In particular, the
-ambient vertices `0` and `2` are not among the endpoints quantified over by strong connectivity.
+ambient vertices $`0` and $`2` are not among the endpoints quantified over by strong connectivity.
 -/
 
 namespace TauCeti.Examples.SingletonSubnetwork

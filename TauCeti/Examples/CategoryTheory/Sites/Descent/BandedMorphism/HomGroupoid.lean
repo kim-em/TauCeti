@@ -7,13 +7,15 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.HomGroupoid
 
+set_option doc.verso true
+
 /-!
 # Checks for band preservation along modifications
 
-For pseudofunctors `F`, `G` with `A`-bandings, `G` with groupoid fibres:
+For pseudofunctors $`F`, $`G` with $`A`-bandings, $`G` with groupoid fibres:
 
-* a modification `m : η ⟶ θ` with no invertibility hypothesis carries band preservation of `η`
-  to `θ`, and of `θ` back to `η`.
+* a modification $`m : \eta \longrightarrow \theta` with no invertibility hypothesis carries band
+  preservation of $`\eta` to $`\theta`, and of $`\theta` back to $`\eta`.
 -/
 
 public section

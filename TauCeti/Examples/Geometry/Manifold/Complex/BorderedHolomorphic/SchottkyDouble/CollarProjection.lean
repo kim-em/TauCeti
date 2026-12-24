@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDoub
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 
+set_option doc.verso true
+
 /-!
 # A collar projection of the closed unit disc
 

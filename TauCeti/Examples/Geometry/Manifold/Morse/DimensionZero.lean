@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.Geometry.Manifold.Morse.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the Morse polynomial of the empty manifold and of finitely many points
 
-For a Morse function on a compact manifold with critical counts `cⱼ` and Betti numbers `bⱼ` over a
-division ring, the strong Morse inequalities say `∑ cⱼ tʲ = ∑ bⱼ tʲ + (1 + t) Q(t)` for a
-polynomial `Q` with natural coefficients (`TauCeti.morse_inequalities`), and `Q` is determined by
-the counts and the Betti numbers (`TauCeti.forall_criticalCount_eq_bettiNumber_add_coeff_iff`).
-This file computes both sides in the two degenerate cases.
+For a Morse function on a compact manifold with critical counts $`c_j` and Betti numbers $`b_j` over
+a division ring, the strong Morse inequalities say $`\sum_j c_j t^j = \sum_j b_j t^j + (1 + t) Q(t)`
+for a polynomial $`Q` with natural coefficients ({name}`TauCeti.morse_inequalities`), and $`Q` is
+determined by the counts and the Betti numbers
+({name}`TauCeti.forall_criticalCount_eq_bettiNumber_add_coeff_iff`). This file computes both sides
+in the two degenerate cases.
 
-* **The empty manifold.** Every function on an empty manifold, of any dimension, has no critical
+* *The empty manifold.* Every function on an empty manifold, of any dimension, has no critical
   points, and the empty space has no homology, so the Morse polynomial, the Betti polynomial and
-  `Q` all vanish (`TauCeti.isPerfectMorse_of_isEmpty`).
-* **Finitely many isolated points.** On a manifold with `r` points modelled on a zero-dimensional
-  space every function is a Morse function whose critical points are all the points, each of
-  index `0`, while `H₀` has dimension `r` and the higher homology vanishes. So the Morse polynomial
-  and the Betti polynomial are both the constant `r`, and `Q = 0`
-  (`TauCeti.isPerfectMorse_iff_finite_of_subsingleton`). The discrete space `Fin r`, with the
-  charts of `ChartedSpace.ofDiscreteTopology` on the zero-dimensional model `Fin 0 → ℝ`, is such
-  a manifold.
+  $`Q` all vanish ({name}`TauCeti.isPerfectMorse_of_isEmpty`).
+* *Finitely many isolated points.* On a manifold with $`r` points modelled on a zero-dimensional
+  space every function is a Morse function whose critical points are all the points, each of index
+  $`0`, while $`H_0` has dimension $`r` and the higher homology vanishes. So the Morse polynomial
+  and the Betti polynomial are both the constant $`r`, and $`Q = 0`
+  ({name}`TauCeti.isPerfectMorse_iff_finite_of_subsingleton`). The discrete space
+  {forward_lean}`Fin r`, with the charts of {name}`ChartedSpace.ofDiscreteTopology` on the
+  zero-dimensional model {lean}`Fin 0 → ℝ`, is such a manifold.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -101,7 +105,7 @@ example {Q : ℕ[X]} :
 
 end Points
 
-/-! ### The discrete space `Fin r` -/
+/-! ### The discrete space {forward_lean}`Fin r` -/
 
 section Fin
 

@@ -8,33 +8,37 @@ module
 import TauCeti.Geometry.Manifold.Morse.Sphere.Degenerate
 import TauCeti.Geometry.Manifold.Morse.TwoCriticalPoints
 
+set_option doc.verso true
+
 /-!
 # Examples: a sphere recognized from two degenerate critical points
 
-Let `h` be the height function on the unit sphere `Sᵐ` of a real inner product space of
-dimension `m + 1`, in the direction of a unit vector `v` (`TauCeti.sphereHeight`), and let
-`f = h - h³ / 3`. The examples below check that `f` lies outside the reach of every argument
+Let $`h` be the height function on the unit sphere $`S^m` of a real inner product space of
+dimension $`m + 1`, in the direction of a unit vector $`v` ({name}`TauCeti.sphereHeight`), and let
+$`f = h - h^3 / 3`. The examples below check that $`f` lies outside the reach of every argument
 through nondegenerate normal forms, and that the sphere theorem for two possibly degenerate
-critical points still recognizes `Sᵐ` from it.
+critical points still recognizes $`S^m` from it.
 
-* Its differential `(1 - h²) dh` vanishes exactly at the two poles
-  (`TauCeti.criticalPoints_cubic_comp_sphereHeight`).
-* In the stereographic chart centred at the north pole, with radial coordinate `r`,
-  `f = 2 / 3 - r⁴ / 4 + O(r⁶)` (`TauCeti.cubic_comp_sphereHeight_chartAt_symm_sub_mem_Icc`), and
-  symmetrically `f = -2 / 3 + r⁴ / 4 + O(r⁶)` at the south pole
-  (`TauCeti.cubic_comp_sphereHeight_chartAt_neg_symm_sub_mem_Icc`). So both critical Hessians
-  vanish, and in positive dimension `f` is not a Morse function
-  (`TauCeti.not_isMorse_cubic_comp_sphereHeight`): Reeb's theorem for Morse functions
-  (`TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`) does not apply.
-* `f` has exactly two critical points (`TauCeti.totalCriticalCount_cubic_comp_sphereHeight`), so
-  the sphere theorem for degenerate critical points
-  (`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`) applies and identifies the sphere
-  with the standard `Sᵐ`; in particular, the unit sphere of any real inner product space of
-  dimension `3` is homeomorphic to the standard `S²`.
+* Its differential $`(1 - h^2) dh` vanishes exactly at the two poles
+  ({name}`TauCeti.criticalPoints_cubic_comp_sphereHeight`).
+* In the stereographic chart centred at the north pole, with radial coordinate $`r`,
+  $`f = 2 / 3 - r^4 / 4 + O(r^6)`
+  ({name}`TauCeti.cubic_comp_sphereHeight_chartAt_symm_sub_mem_Icc`), and symmetrically
+  $`f = -2 / 3 + r^4 / 4 + O(r^6)` at the south pole
+  ({name}`TauCeti.cubic_comp_sphereHeight_chartAt_neg_symm_sub_mem_Icc`). So both critical Hessians
+  vanish, and in positive dimension $`f` is not a Morse function
+  ({name}`TauCeti.not_isMorse_cubic_comp_sphereHeight`): Reeb's theorem for Morse functions
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.Reeb")}`TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`)
+  does not apply.
+* $`f` has exactly two critical points ({name}`TauCeti.totalCriticalCount_cubic_comp_sphereHeight`),
+  so the sphere theorem for degenerate critical points
+  ({name}`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`) applies and identifies the
+  sphere with the standard $`S^m`; in particular, the unit sphere of any real inner product space of
+  dimension $`3` is homeomorphic to the standard $`S^2`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 4.1 and Remark 1 after it.
 -/
 
@@ -82,7 +86,7 @@ example (hn : n ≠ 0) (v : sphere (0 : E) 1) :
   ⟨criticalHessian_cubic_comp_sphereHeight_self v, criticalHessian_cubic_comp_sphereHeight_neg v,
     not_isMorse_cubic_comp_sphereHeight hn v⟩
 
-/-- **The sphere theorem recognizes `Sᵐ` from `h - h³ / 3`.** The function has exactly two
+/-- *The sphere theorem recognizes `Sᵐ` from `h - h³ / 3`.* The function has exactly two
 critical points, both degenerate, and the sphere theorem for two possibly degenerate critical
 points identifies the sphere with the standard `Sᵐ`. -/
 example (v : sphere (0 : E) 1) :
@@ -93,7 +97,7 @@ example (v : sphere (0 : E) 1) :
     (totalCriticalCount_cubic_comp_sphereHeight v)
   rwa [finrank_euclideanSpace_fin] at h
 
-/-- **The case of `S²`.** On the unit sphere of a real inner product space of dimension `3`, the
+/-- *The case of `S²`.* On the unit sphere of a real inner product space of dimension `3`, the
 sphere theorem for degenerate critical points applied to `h - h³ / 3` identifies the sphere with
 the standard `S²`, although both critical points are degenerate. -/
 example [Fact (finrank ℝ E = 2 + 1)] (v : sphere (0 : E) 1) :

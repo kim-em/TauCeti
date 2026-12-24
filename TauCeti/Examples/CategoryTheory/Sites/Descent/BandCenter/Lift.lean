@@ -7,18 +7,20 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Lift
 
+set_option doc.verso true
+
 /-!
 # Checks for lifting automorphisms to central sections
 
-For a gerbe with abelian inertia and an object `x` over `U`:
+For a gerbe with abelian inertia and an object $`x` over $`U`:
 
 * the lift sends the identity automorphism to the unit section;
 * the lift of an automorphism other than the identity is not the unit section;
-* evaluation of `L_x(a)` at `(f, y)` with a supplied isomorphism `f^* x ≅ y` is the conjugate of
-  `f^* a` along it;
-* restricting `L_x(a)` along `g ≫ f` is lifting the restriction of `a` along `g ≫ f`, and agrees
-  with restricting twice, through the composite pullback object;
-* evaluation of `L_x(a)` at `(𝟙, x)` returns `a`, and every central section is the lift of its
+* evaluation of $`L_x(a)` at $`(f, y)` with a supplied isomorphism $`f^* x \cong y` is the conjugate
+  of $`f^* a` along it;
+* restricting $`L_x(a)` along $`g \gg f` is lifting the restriction of $`a` along $`g \gg f`, and
+  agrees with restricting twice, through the composite pullback object;
+* evaluation of $`L_x(a)` at $`(𝟙, x)` returns $`a`, and every central section is the lift of its
   evaluation.
 -/
 

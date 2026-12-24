@@ -10,22 +10,27 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.SetTheory.Cardinal.Order
 public import TauCeti.CategoryTheory.Pro.Const.Limit
 public import TauCeti.CategoryTheory.Pro.FiniteSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for towers of finite sets with finite limit
 
-Checks of `TauCeti.CategoryTheory.CofilteredSystem`, `TauCeti.CategoryTheory.Pro.FiniteSystem` and
-`TauCeti.CategoryTheory.Pro.Const.Limit` on towers `S₀ ← S₁ ← ⋯` indexed by `ℕᵒᵖ`:
+Checks of {module}`TauCeti.CategoryTheory.CofilteredSystem`,
+{module}`TauCeti.CategoryTheory.Pro.FiniteSystem` and
+{module}`TauCeti.CategoryTheory.Pro.Const.Limit` on towers $`S_0 \leftarrow S_1 \leftarrow \cdots`
+indexed by $`\mathbb{N}^{\mathrm{op}}`:
 
-* the constant tower on `Bool` has all of `Bool`, of size two, as image of its limit at every
-  stage, and the comparison for any limit of the constant tower on the empty type is a
+* the constant tower on {name}`Bool` has all of {name}`Bool`, of size two, as image of its limit at
+  every stage, and the comparison for any limit of the constant tower on the empty type is a
   pro-isomorphism: neither the stages nor the limit need to be nonempty;
-* in the tower `{a, b} ← {a} ← {a} ← ⋯` the transition `S₁ → S₀` is not surjective, the image of
-  the limit in `S₀` is the image of `S₁`, of size one, and the comparison from the limit is a
-  pro-isomorphism;
-* the tower `Sₙ = {0, 1}ⁿ` with deletion transitions has finite stages, but its limit has
-  cardinality `2 ^ ℵ₀` and no projection from the limit is injective, so finite stages alone do
-  not give eventual injectivity;
+* in the tower $`\{a, b\} \leftarrow \{a\} \leftarrow \{a\} \leftarrow \cdots` the transition
+  $`S_1 \to S_0` is not surjective, the image of the limit in $`S_0` is the image of $`S_1`, of size
+  one, and the comparison from the limit is a pro-isomorphism;
+* the tower $`S_n = \{0, 1\}^n` with deletion transitions has finite stages, but its limit has
+  cardinality {forward_lean}`2 ^ ℵ₀` and no projection from the limit is injective, so finite stages
+  alone do not give eventual injectivity;
 * a direct sum of copies of the comparison for a cofiltered system of finite abelian groups with
   finite limit is again a pro-isomorphism, and the limit of the levelwise direct sums is the direct
   sum of copies of the limit, for an index set of any cardinality.
@@ -39,7 +44,7 @@ open CategoryTheory CategoryTheory.Limits Opposite Function Set
 
 namespace TauCeti.FiniteTowerExamples
 
-/-! ### Constant towers -/
+/-! ## Constant towers -/
 
 /-- The image of the limit of the constant tower on `Bool` is all of `Bool` at every stage. -/
 example (j : ℕᵒᵖ) :
@@ -58,14 +63,15 @@ example {c : Cone ((Functor.const ℕᵒᵖ).obj PEmpty.{1})} (hc : IsLimit c) :
 
 /-! ### A tower with a transition that is not surjective -/
 
-/-- The tower `{a, b} ← {a} ← {a} ← ⋯` with `a = true` and `b = false`: the stage `n` is `Bool` for
-`n = 0` and `{true}` otherwise, and the transitions are the inclusions. -/
+/-- The tower $`\{a, b\} \leftarrow \{a\} \leftarrow \{a\} \leftarrow \cdots` with
+{forward_lean}`a = true` and {forward_lean}`b = false`: the stage $`n` is {name}`Bool` for $`n = 0`
+and {lean}`({true} : Set Bool)` otherwise, and the transitions are the inclusions. -/
 abbrev boolTower : ℕᵒᵖ ⥤ Type where
   obj n := {b : Bool // unop n = 0 ∨ b = true}
   map {m n} f := ↾fun (x : {b : Bool // unop m = 0 ∨ b = true}) ↦
     ⟨x.val, x.property.imp_left fun h ↦ by have := leOfHom f.unop; omega⟩
 
-/-- Every section of `boolTower` takes the value `true` at every stage. -/
+/-- Every section of {name}`boolTower` takes the value {name}`true` at every stage. -/
 theorem val_val_boolTower (s : boolTower.sections) (j : ℕᵒᵖ) : (s.val j).val = true :=
   (congrArg Subtype.val (s.prop (homOfLE (Nat.le_succ (unop j))).op)).symm.trans
     ((s.val _).property.resolve_left (Nat.succ_ne_zero _))
@@ -99,12 +105,12 @@ example : IsIso (Pro.lift (Pro.const.mapCone (Types.limitCone boolTower))) :=
 
 /-! ### The deletion tower -/
 
-/-- The tower `Sₙ = {0, 1}ⁿ` whose transitions forget the last coordinates. -/
+/-- The tower $`S_n = \{0, 1\}^n` whose transitions forget the last coordinates. -/
 abbrev deletionTower : ℕᵒᵖ ⥤ Type where
   obj n := Fin (unop n) → Bool
   map f := ↾fun x k ↦ x (Fin.castLE (leOfHom f.unop) k)
 
-/-- The limit of `deletionTower` is the set of infinite sequences of bits. -/
+/-- The limit of {name}`deletionTower` is the set of infinite sequences of bits. -/
 def deletionTowerSectionsEquiv : deletionTower.sections ≃ (ℕ → Bool) where
   toFun s n := s.val (op (n + 1)) (Fin.last n)
   invFun x := ⟨fun _ k ↦ x k, fun _ ↦ rfl⟩
@@ -118,8 +124,9 @@ example : #deletionTower.sections = 2 ^ ℵ₀ := by
   rw [mk_congr deletionTowerSectionsEquiv]
   simp
 
-/-- No projection from the limit of `deletionTower` is injective: the sequences `0 0 0 ⋯` and
-`0 ⋯ 0 1 0 ⋯`, with `1` in position `n`, have the same image in `Sₙ`. -/
+/-- No projection from the limit of {name}`deletionTower` is injective: the sequences
+$`0 0 0 \cdots` and $`0 \cdots 0 1 0 \cdots`, with $`1` in position $`n`, have the same image in
+$`S_n`. -/
 theorem not_injective_eval_section_deletionTower (j : ℕᵒᵖ) :
     ¬Injective fun s : deletionTower.sections ↦ s.val j := fun h ↦ by
   have hne : (fun _ ↦ false) ≠ fun m : ℕ ↦ decide (m = unop j) := fun h' ↦ by

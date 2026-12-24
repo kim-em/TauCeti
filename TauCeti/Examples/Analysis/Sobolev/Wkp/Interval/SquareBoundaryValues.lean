@@ -8,31 +8,34 @@ module
 public import TauCeti.Analysis.PDE.IntervalDomain
 public import TauCeti.Analysis.Sobolev.Wkp.ContinuousRepresentative.Boundary
 public import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The square `x²` on `(0, 1)`: point evaluation and boundary values
+# The square $`x^2` on $`(0, 1)`: point evaluation and boundary values
 
-On the unit interval `Ω = (0, 1)` in `ℝ¹ = EuclideanSpace ℝ (Fin 1)`, realized as
-`TauCeti.PDE.intervalDomain 0 1`, the function `u(x) = x²` is the Sobolev class of a polynomial of
-degree `2`, so it lies in `W^{2,p}(Ω)` for every `1 ≤ p ≤ ∞`
-(`TauCeti.Examples.UnitIntervalSquare.squareClass`). Since `n = 1 < 2 p`, the embedding into
-continuous functions on domains star-shaped with respect to a ball applies, and `Ω` is the ball of
-radius `1/2` about `1/2`, so it is star-shaped with respect to every point of that ball. This file
-checks what that theory returns for `u`.
+On the unit interval $`\Omega = (0, 1)` in $`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ (Fin 1)`,
+realized as {lean}`TauCeti.PDE.intervalDomain 0 1`, the function $`u(x) = x^2` is the Sobolev class
+of a polynomial of degree $`2`, so it lies in $`W^{2,p}(\Omega)` for every $`1 \le p \le \infty`
+({forward}`TauCeti.Examples.UnitIntervalSquare.squareClass`). Since $`n = 1 < 2 p`, the embedding
+into continuous functions on domains star-shaped with respect to a ball applies, and $`\Omega` is
+the ball of radius $`1/2` about $`1/2`, so it is star-shaped with respect to every point of that
+ball. This file checks what that theory returns for $`u`.
 
-* **The continuous representative and point evaluation.** The precise representative of `u` is
-  `x²` at every point of `Ω`, so the bounded functional `TauCeti.Wkp.evalL` of evaluation at a
-  point gives `x²` there; at `x = 1/2` it gives `1/4`.
-* **Boundary values.** The continuous extension of that representative to the closure `[0, 1]`
-  is `x²` on all of `[0, 1]`, so `u` has boundary values `u(0) = 0` and `u(1) = 1`. Any
-  representative of `u` continuous on `[0, 1]` takes these values.
-* **A derivative component.** The component of `D¹u` along the direction `v = 3` is `6x` almost
-  everywhere; it has a uniformly continuous representative on `Ω`, and every representative
-  continuous on `[0, 1]` takes the boundary value `6` at `1`.
+* *The continuous representative and point evaluation.* The precise representative of $`u` is $`x^2`
+  at every point of $`\Omega`, so the bounded functional {name}`TauCeti.Wkp.evalL` of evaluation at
+  a point gives $`x^2` there; at $`x = 1/2` it gives $`1/4`.
+* *Boundary values.* The continuous extension of that representative to the closure $`[0, 1]`
+  is $`x^2` on all of $`[0, 1]`, so $`u` has boundary values $`u(0) = 0` and $`u(1) = 1`. Any
+  representative of $`u` continuous on $`[0, 1]` takes these values.
+* *A derivative component.* The component of $`D^1u` along the direction $`v = 3` is $`6x` almost
+  everywhere; it has a uniformly continuous representative on $`\Omega`, and every representative
+  continuous on $`[0, 1]` takes the boundary value $`6` at $`1`.
 
 ## References
 
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Lemma 4.3.4.
 -/
 
@@ -51,15 +54,15 @@ open PDE (intervalDomain lineEquiv isBounded_intervalDomain forall_starConvex_in
 
 /-! ### The domain -/
 
-/-- The midpoint `1/2` of the interval. -/
+/-- The midpoint $`1/2` of the interval. -/
 abbrev half : EuclideanSpace ℝ (Fin 1) := lineEquiv (1 / 2)
 
 theorem half_mem_intervalDomain : half ∈ intervalDomain 0 1 := by
   norm_num
 
-/-! ### The Sobolev class of `x²` -/
+/-! ### The Sobolev class of $`x^2` -/
 
-/-- The polynomial function `x ↦ x²` on `ℝ¹`, of degree at most `2`. -/
+/-- The polynomial function $`x \mapsto x^2` on $`\mathbb{R}^1`, of degree at most $`2`. -/
 def square : polynomialsDegLE (Fin 1) 2 :=
   ⟨fun x => x 0 ^ 2, by
     simpa [Pi.pow_def] using pow_mem_polynomialsDegLE
@@ -71,17 +74,17 @@ theorem coe_square : (square : EuclideanSpace ℝ (Fin 1) → ℝ) = fun x => x 
 
 variable (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- `x²` as an element of `W^{2,p}(0, 1)`. -/
+/-- $`x^2` as an element of $`W^{2,p}(0, 1)`. -/
 def squareClass : Wkp volume (intervalDomain 0 1) p 2 :=
   polynomialL isBounded_intervalDomain 2 2 square
 
-/-- The value of `x²` in `W^{2,p}(0, 1)` is `x²` almost everywhere. -/
+/-- The value of $`x^2` in $`W^{2,p}(0, 1)` is $`x^2` almost everywhere. -/
 theorem value_squareClass_ae :
     (value 2 (squareClass p) : EuclideanSpace ℝ (Fin 1) → ℝ)
       =ᵐ[volume.restrict (intervalDomain 0 1)] fun x => x 0 ^ 2 :=
   value_polynomialL_ae isBounded_intervalDomain 2 2 square
 
-/-- `W^{2,p}(0, 1)` lies above the critical exponent: `n = 1 < 2 p`. -/
+/-- $`W^{2,p}(0, 1)` lies above the critical exponent: $`n = 1 < 2 p`. -/
 theorem card_lt_two_mul_or :
     (Fintype.card (Fin 1) : ℝ≥0∞) < ((2 : ℕ) : ℝ≥0∞) * p ∨
       (p = 1 ∧ Fintype.card (Fin 1) ≤ 2) := by
@@ -92,12 +95,13 @@ theorem card_lt_two_mul_or :
 
 /-! ### The continuous representative and point evaluation -/
 
-/-- Point evaluation of `x²` in `W^{2,p}(0, 1)` at `x ∈ (0, 1)` is `x²`. -/
+/-- Point evaluation of $`x^2` in $`W^{2,p}(0, 1)` at $`x \in (0, 1)` is $`x^2`. -/
 theorem evalL_squareClass (x : intervalDomain 0 1) :
     evalL (card_lt_two_mul_or p) x (squareClass p) = (x : EuclideanSpace ℝ (Fin 1)) 0 ^ 2 := by
   rw [squareClass, evalL_polynomialL, coe_square]
 
-/-- The precise representative of `x²` in `W^{2,p}(0, 1)` is `x²` at every point of `(0, 1)`. -/
+/-- The precise representative of $`x^2` in $`W^{2,p}(0, 1)` is $`x^2` at every point of $`(0, 1)`.
+-/
 theorem eqOn_preciseRepresentative_squareClass :
     EqOn (preciseRepresentative volume (value 2 (squareClass p))) (fun x => x 0 ^ 2)
       (intervalDomain 0 1) :=
@@ -105,7 +109,7 @@ theorem eqOn_preciseRepresentative_squareClass :
     rw [← evalL_apply (card_lt_two_mul_or p) ⟨x, hx⟩]
     exact evalL_squareClass p ⟨x, hx⟩
 
-/-- Point evaluation of `x²` in `W^{2,p}(0, 1)` at `1/2` is `1/4`. -/
+/-- Point evaluation of $`x^2` in $`W^{2,p}(0, 1)` at $`1/2` is $`1/4`. -/
 theorem evalL_squareClass_half :
     evalL (card_lt_two_mul_or p) ⟨half, half_mem_intervalDomain⟩ (squareClass p) = 1 / 4 := by
   rw [evalL_squareClass]
@@ -127,8 +131,8 @@ theorem single_one_mem_closure_intervalDomain :
     Real.dist_eq]
   norm_num
 
-/-- A representative of `x²` in `W^{2,p}(0, 1)` that is continuous on `[0, 1]` is `x²` on all of
-`[0, 1]`. -/
+/-- A representative of $`x^2` in $`W^{2,p}(0, 1)` that is continuous on $`[0, 1]` is $`x^2` on all
+of $`[0, 1]`. -/
 theorem eqOn_closure_of_continuousOn {g : EuclideanSpace ℝ (Fin 1) → ℝ}
     (hg : ContinuousOn g (closure (intervalDomain 0 1)))
     (hgu : (value 2 (squareClass p) : EuclideanSpace ℝ (Fin 1) → ℝ)
@@ -139,8 +143,8 @@ theorem eqOn_closure_of_continuousOn {g : EuclideanSpace ℝ (Fin 1) → ℝ}
     (by rw [inter_univ]; exact hgu.symm.trans (value_squareClass_ae p))
     ⟨hx, mem_univ x⟩
 
-/-- The continuous representative of `x²` in `W^{2,p}(0, 1)` extends continuously to `[0, 1]`,
-and the extension is `x²` on `[0, 1]`. -/
+/-- The continuous representative of $`x^2` in $`W^{2,p}(0, 1)` extends continuously to $`[0, 1]`,
+and the extension is $`x^2` on $`[0, 1]`. -/
 theorem exists_continuousOn_closure_eqOn_preciseRepresentative_squareClass :
     ∃ g : EuclideanSpace ℝ (Fin 1) → ℝ, ContinuousOn g (closure (intervalDomain 0 1)) ∧
       EqOn g (preciseRepresentative volume (value 2 (squareClass p))) (intervalDomain 0 1) ∧
@@ -153,7 +157,7 @@ theorem exists_continuousOn_closure_eqOn_preciseRepresentative_squareClass :
     ae_restrict_mem (intervalDomain 0 1).isOpen.measurableSet] with x hx hxΩ
   rw [hx, hgu hxΩ]
 
-/-- The boundary value of `x²` in `W^{2,p}(0, 1)` at `0` is `0`. -/
+/-- The boundary value of $`x^2` in $`W^{2,p}(0, 1)` at $`0` is $`0`. -/
 theorem apply_zero_eq_of_continuousOn {g : EuclideanSpace ℝ (Fin 1) → ℝ}
     (hg : ContinuousOn g (closure (intervalDomain 0 1)))
     (hgu : (value 2 (squareClass p) : EuclideanSpace ℝ (Fin 1) → ℝ)
@@ -162,7 +166,7 @@ theorem apply_zero_eq_of_continuousOn {g : EuclideanSpace ℝ (Fin 1) → ℝ}
   rw [eqOn_closure_of_continuousOn p hg hgu zero_mem_closure_intervalDomain]
   simp
 
-/-- The boundary value of `x²` in `W^{2,p}(0, 1)` at `1` is `1`. -/
+/-- The boundary value of $`x^2` in $`W^{2,p}(0, 1)` at $`1` is $`1`. -/
 theorem apply_single_one_eq_of_continuousOn {g : EuclideanSpace ℝ (Fin 1) → ℝ}
     (hg : ContinuousOn g (closure (intervalDomain 0 1)))
     (hgu : (value 2 (squareClass p) : EuclideanSpace ℝ (Fin 1) → ℝ)
@@ -173,11 +177,11 @@ theorem apply_single_one_eq_of_continuousOn {g : EuclideanSpace ℝ (Fin 1) → 
 
 /-! ### A derivative component -/
 
-/-- The direction `3` in `ℝ¹`. -/
+/-- The direction $`3` in $`\mathbb{R}^1`. -/
 abbrev three : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 3
 
-/-- The component of the weak gradient of `x²` along the direction `3` is `6x` almost
-everywhere on `(0, 1)`. -/
+/-- The component of the weak gradient of $`x^2` along the direction $`3` is $`6x` almost
+everywhere on $`(0, 1)`. -/
 theorem evalTupleL_iteratedGradient_squareClass_ae :
     (fun x => IteratedGradient.evalTupleL 0 ![three]
       (iteratedGradient 0 (toOrderL (Nat.le_add_left 1 1) (squareClass p)) x))
@@ -194,7 +198,7 @@ theorem evalTupleL_iteratedGradient_squareClass_ae :
   simp only [three, PiLp.ofLp_single, Pi.single_eq_same]
   ring
 
-/-- `W^{1,p}(0, 1)` lies above the critical exponent: `n = 1 < p`, or `p = 1` and `n ≤ 1`. -/
+/-- $`W^{1,p}(0, 1)` lies above the critical exponent: $`n = 1 < p`, or $`p = 1` and $`n \le 1`. -/
 theorem card_lt_one_mul_or :
     (Fintype.card (Fin 1) : ℝ≥0∞) < ((1 : ℕ) : ℝ≥0∞) * p ∨
       (p = 1 ∧ Fintype.card (Fin 1) ≤ 1) := by
@@ -203,8 +207,8 @@ theorem card_lt_one_mul_or :
   · left
     simpa using lt_of_le_of_ne (Fact.out : 1 ≤ p) hp.symm
 
-/-- The component of the weak gradient of `x²` along `3` has a representative uniformly
-continuous on `(0, 1)`, and it is `6x` there. -/
+/-- The component of the weak gradient of $`x^2` along $`3` has a representative uniformly
+continuous on $`(0, 1)`, and it is $`6x` there. -/
 theorem exists_uniformContinuousOn_ae_eq_evalTupleL_iteratedGradient_squareClass :
     ∃ g : EuclideanSpace ℝ (Fin 1) → ℝ, UniformContinuousOn g (intervalDomain 0 1) ∧
       (fun x => IteratedGradient.evalTupleL 0 ![three]
@@ -220,8 +224,8 @@ theorem exists_uniformContinuousOn_ae_eq_evalTupleL_iteratedGradient_squareClass
     (hgu.symm.trans (evalTupleL_iteratedGradient_squareClass_ae p)) (intervalDomain 0 1).isOpen
     hg.continuousOn (by fun_prop)⟩
 
-/-- The component of the weak gradient of `x²` along `3` has boundary value `6` at `1`: every
-representative of it continuous on `[0, 1]` takes the value `6` there. -/
+/-- The component of the weak gradient of $`x^2` along $`3` has boundary value $`6` at $`1`: every
+representative of it continuous on $`[0, 1]` takes the value $`6` there. -/
 theorem apply_single_one_eq_of_continuousOn_evalTupleL {g : EuclideanSpace ℝ (Fin 1) → ℝ}
     (hg : ContinuousOn g (closure (intervalDomain 0 1)))
     (hgu : (fun x => IteratedGradient.evalTupleL 0 ![three]

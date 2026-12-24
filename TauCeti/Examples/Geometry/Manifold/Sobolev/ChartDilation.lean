@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Sobolev.WeakDifferential.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Example: the weak differential read in the chart `x ↦ 2x`
+# Example: the weak differential read in the chart $`x \mapsto 2x`
 
-The chart expression of a weak differential (`TauCeti.chartWeakMFDeriv`) carries the derivative
-of the inverse chart. On the real line, `u(x) = x` has the weak differential `du = id`
-(`ContMDiff.hasWeakMFDerivFun_mfderiv`). Read in the chart `φ(x) = 2x` of the `C¹` maximal atlas
-(`TauCeti.ChartDilationCheck.dilationChart_mem_maximalAtlas`), `u` becomes `y ↦ y / 2`, and the
-chart expression `du ∘ dφ⁻¹_y` is `1/2`
-(`TauCeti.ChartDilationCheck.chartWeakMFDeriv_dilationChart_mfderiv_id`), which is the weak
-derivative of `y ↦ y / 2` (`TauCeti.ChartDilationCheck.hasWeakFDerivOn_half`, obtained from
-`TauCeti.HasWeakMFDerivFun.hasWeakFDerivOn_extend`). Without the factor `dφ⁻¹_y`, the value `1`
-of `du` in the identity chart would have to be a weak derivative of `y ↦ y / 2`, and it is not
-(`TauCeti.ChartDilationCheck.not_hasWeakFDerivOn_half_one`).
+The chart expression of a weak differential ({name}`TauCeti.chartWeakMFDeriv`) carries the
+derivative of the inverse chart. On the real line, $`u(x) = x` has the weak differential
+$`du = \operatorname{id}` ({name}`ContMDiff.hasWeakMFDerivFun_mfderiv`). Read in the chart
+$`\varphi(x) = 2x` of the $`C^1` maximal atlas
+({forward}`TauCeti.ChartDilationCheck.dilationChart_mem_maximalAtlas`), $`u` becomes
+$`y \mapsto y / 2`, and the chart expression $`du \circ d\varphi^{-1}_y` is $`1/2`
+({forward}`TauCeti.ChartDilationCheck.chartWeakMFDeriv_dilationChart_mfderiv_id`), which is the weak
+derivative of $`y \mapsto y / 2` ({forward}`TauCeti.ChartDilationCheck.hasWeakFDerivOn_half`,
+obtained from {name}`TauCeti.HasWeakMFDerivFun.hasWeakFDerivOn_extend`). Without the factor
+$`d\varphi^{-1}_y`, the value $`1` of $`du` in the identity chart would have to be a weak derivative
+of $`y \mapsto y / 2`, and it is not
+({forward}`TauCeti.ChartDilationCheck.not_hasWeakFDerivOn_half_one`).
 -/
 
 public section
@@ -31,7 +36,7 @@ open scoped Manifold
 
 namespace TauCeti.ChartDilationCheck
 
-/-- The chart `x ↦ 2x` of the real line. -/
+/-- The chart $`x \mapsto 2x` of the real line. -/
 def dilationChart : OpenPartialHomeomorph ℝ ℝ :=
   (Homeomorph.mulLeft₀ (2 : ℝ) two_ne_zero).toOpenPartialHomeomorph
 
@@ -43,24 +48,24 @@ theorem coe_dilationChart_symm : ⇑dilationChart.symm = fun x ↦ 2⁻¹ * x :=
   ext x
   simp [dilationChart]
 
-/-- The chart `x ↦ 2x` belongs to the `C¹` maximal atlas of the real line. -/
+/-- The chart $`x \mapsto 2x` belongs to the $`C^1` maximal atlas of the real line. -/
 theorem dilationChart_mem_maximalAtlas : dilationChart ∈ IsManifold.maximalAtlas 𝓘(ℝ) 1 ℝ := by
   rw [IsManifold.mem_maximalAtlas_iff_contMDiffOn, coe_dilationChart, coe_dilationChart_symm]
   exact ⟨(contDiff_const.mul contDiff_id).contMDiff.contMDiffOn,
     (contDiff_const.mul contDiff_id).contMDiff.contMDiffOn⟩
 
-/-- In the chart `x ↦ 2x`, the inverse chart is `y ↦ y / 2`. -/
+/-- In the chart $`x \mapsto 2x`, the inverse chart is $`y \mapsto y / 2`. -/
 theorem coe_dilationChart_extend_symm :
     ⇑(dilationChart.extend 𝓘(ℝ)).symm = fun y ↦ 2⁻¹ * y := by
   rw [OpenPartialHomeomorph.extend_coe_symm, coe_dilationChart_symm, modelWithCornersSelf_coe_symm,
     Function.comp_id]
 
-/-- The chart `x ↦ 2x` has the whole line as its target. -/
+/-- The chart $`x \mapsto 2x` has the whole line as its target. -/
 theorem dilationChart_extend_target : (dilationChart.extend 𝓘(ℝ)).target = univ := by
   simp [dilationChart]
 
-/-- The chart expression of the weak differential `du = id` of `u(x) = x` in the chart `x ↦ 2x`
-is `1/2` at every point. -/
+/-- The chart expression of the weak differential $`du = \operatorname{id}` of $`u(x) = x` in the
+chart $`x \mapsto 2x` is $`1/2` at every point. -/
 theorem chartWeakMFDeriv_dilationChart_mfderiv_id (y : ℝ) :
     chartWeakMFDeriv 𝓘(ℝ) dilationChart (fun x ↦ mfderiv 𝓘(ℝ) 𝓘(ℝ) (id : ℝ → ℝ) x) y =
       (2⁻¹ : ℝ) • ContinuousLinearMap.id ℝ ℝ := by
@@ -73,8 +78,9 @@ theorem chartWeakMFDeriv_dilationChart_mfderiv_id (y : ℝ) :
   ext
   simp
 
-/-- **The `φ(x) = 2x` Check.** Read in the chart `x ↦ 2x`, the weak differential `id` of `u(x) = x`
-gives the weak derivative `1/2` of the representative `y ↦ y / 2`. -/
+/-- *The $`\varphi(x) = 2x` Check.* Read in the chart $`x \mapsto 2x`, the weak differential
+{name}`id` of $`u(x) = x` gives the weak derivative $`1/2` of the representative $`y \mapsto y / 2`.
+-/
 theorem hasWeakFDerivOn_half :
     HasWeakFDerivOn volume ⊤ (fun y : ℝ ↦ 2⁻¹ * y)
       (fun _ ↦ (2⁻¹ : ℝ) • ContinuousLinearMap.id ℝ ℝ) := by
@@ -88,9 +94,9 @@ theorem hasWeakFDerivOn_half :
   rw [hΩ, coe_dilationChart_extend_symm] at h
   exact h.congr_ae_deriv (.of_forall chartWeakMFDeriv_dilationChart_mfderiv_id)
 
-/-- Without the factor `dφ⁻¹_y`, the value `1` of the weak differential `du = id` of `u(x) = x`
-would have to be a weak derivative of the representative `y ↦ y / 2` in the chart `x ↦ 2x`, and it
-is not. -/
+/-- Without the factor $`d\varphi^{-1}_y`, the value $`1` of the weak differential
+$`du = \operatorname{id}` of $`u(x) = x` would have to be a weak derivative of the representative
+$`y \mapsto y / 2` in the chart $`x \mapsto 2x`, and it is not. -/
 theorem not_hasWeakFDerivOn_half_one :
     ¬ HasWeakFDerivOn volume ⊤ (fun y : ℝ ↦ 2⁻¹ * y) (fun _ ↦ ContinuousLinearMap.id ℝ ℝ) := by
   intro h

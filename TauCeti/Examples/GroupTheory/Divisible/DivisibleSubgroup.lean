@@ -9,15 +9,20 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Topology.Instances.AddCircle.Defs
 import TauCeti.GroupTheory.Divisible.DivisibleSubgroup
 
+set_option doc.verso true
+
 /-!
 # Checks for the subgroup of elements divisible by every positive integer
 
-* `div ℚ` and `div (ℚ/ℤ)` are the whole groups, while `div ℤ = 0` and `div (ℤ/4) = 0`.
-* `div (ℚ × ℤ/4) = ℚ × 0`.
-* In `ℤ/4` the subgroup `T = 2A` is killed by `2`, but `T ⊓ 2A = T` is not `div (ℤ/4) = 0`: a
-  modulus annihilating `T` need not be one at which the intersections `T ⊓ m A` reach `div A`.
-* In `ℤ/8` with `T = 4A`, the intersections `T ⊓ 2^ν A` equal `T` for `ν < 3` (shown at `ν = 1`)
-  and vanish at `ν = 3`, so repeated equal intersections give no stabilization bound.
+* $`\operatorname{div}(\mathbb{Q})` and $`\operatorname{div}(\mathbb{Q}/\mathbb{Z})` are the whole
+  groups, while $`\operatorname{div}(\mathbb{Z}) = 0` and $`\operatorname{div}(\mathbb{Z}/4) = 0`.
+* $`\operatorname{div}(\mathbb{Q} \times \mathbb{Z}/4) = \mathbb{Q} \times 0`.
+* In $`\mathbb{Z}/4` the subgroup $`T = 2A` is killed by $`2`, but $`T \sqcap 2A = T` is not
+  $`\operatorname{div}(\mathbb{Z}/4) = 0`: a modulus annihilating $`T` need not be one at which the
+  intersections $`T \sqcap m A` reach $`\operatorname{div}(A)`.
+* In $`\mathbb{Z}/8` with $`T = 4A`, the intersections $`T \sqcap 2^{\nu} A` equal $`T` for
+  $`\nu < 3` (shown at $`\nu = 1`) and vanish at $`\nu = 3`, so repeated equal intersections give no
+  stabilization bound.
 -/
 
 namespace TauCeti.Examples.DivisibleSubgroup

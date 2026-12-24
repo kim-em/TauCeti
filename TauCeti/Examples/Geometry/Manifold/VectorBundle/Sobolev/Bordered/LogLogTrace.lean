@@ -12,14 +12,18 @@ import TauCeti.Analysis.Sobolev.Local.LogLogExample
 import TauCeti.Analysis.Sobolev.Local.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.Local.Wkp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A native Sobolev section without a bounded boundary reading on the closed disc
 
-The scalar function `log log (4 / ‖1 - z‖)` gives a native section of `W^{1,2}` of the
-trivial real line on `CenteredClosedDisc`. In every finite atlas, a chart containing the
-boundary point `1` has a chart value outside `L^∞`. The example reads the same function as
-`TauCeti.W1p.exists_logLogTraceExample` in the finite-atlas carrier.
+The scalar function $`\log \log (4 / \|1 - z\|)` gives a native section of $`W^{1,2}` of the trivial
+real line on {forward_lean (ns := TauCeti.CenteredClosedDisc)}`CenteredClosedDisc`. In every finite
+atlas, a chart containing the boundary point $`1` has a chart value outside $`L^{\infty}`. The
+example reads the same function as {name}`TauCeti.W1p.exists_logLogTraceExample` in the finite-atlas
+carrier.
 
 The local Sobolev regularity of the ambient translated profile persists under the inverse
 Cayley maps. Their domains contain the compact half-chart closures, so the native atlas
@@ -48,7 +52,8 @@ theorem logLogTraceSection_apply (z : Disc) :
     (logLogTraceSection z : ℝ) = logLogTraceExample (z : ℂ) := by
   rw [logLogTraceSection]
 
-/-- The inverse Cayley map `w ↦ ζ (i - w) / (w + i)` of the `i`th chart, with `ζ` its center. -/
+/-- The inverse Cayley map $`w \mapsto \zeta (i - w) / (w + i)` of the {lean}`i`th chart, with
+$`\zeta` its center. -/
 private def inverseCayley (A : Atlas) (i : Fin A.n) : ℂ → ℂ :=
   fun w ↦ CenteredClosedDisc.chartCenter (A.center i) * (I - w) / (w + I)
 
@@ -113,7 +118,7 @@ private theorem exists_chartWkp (A : Atlas) (i : Fin A.n) (m : Fin (Module.finra
   rw [A.halfSectionChartData_coord_of_mem logLogTraceSection hz, eq_inverseCayley_halfCoord A hz,
     LinearMap.coe_toContinuousLinearMap']
 
-/-- The log-log section is represented in `W^{1,2}` on every finite atlas of the closed disc. -/
+/-- The log-log section is represented in $`W^{1,2}` on every finite atlas of the closed disc. -/
 theorem exists_borderedSobolevSection_logLogTraceSection (A : Atlas) :
     ∃ w : BorderedSobolevSection A 2 1,
       ∀ i, A.halfSectionChartData.chartValueL volume 2 1 i w

@@ -9,14 +9,15 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.Comp
 public import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.VectorBundle.Density
 
+set_option doc.verso true
+
 /-!
 # Native compact-test complexification examples
 
-Nonzero chart tests, inverse/fixed-point formulas, strict projection-support containment,
-finite, smooth and analytic algebraic orders, empty support, empty and disconnected bases, rank
-  zero and the
-infinite-dimensional model `C([0,1], ℝ)`. The final example uses the actual real density-valued
-Hom bundle, without identifying it with a complex dual-density bundle.
+Nonzero chart tests, inverse/fixed-point formulas, strict projection-support containment, finite,
+smooth and analytic algebraic orders, empty support, empty and disconnected bases, rank zero and the
+infinite-dimensional model $`C([0,1], \mathbb{R})`. The final example uses the actual real
+density-valued Hom bundle, without identifying it with a complex dual-density bundle.
 -/
 
 public section
@@ -181,7 +182,8 @@ theorem continuous_inverse_nonzero
   simpa only [trivialPairCLE, CompactlySupported.complexificationCLEProd_symm_apply] using
     reconstruction_nonzero φ hφ
 
-/-- The native fixed endpoint includes each original real fibre by `1 ⊗ₜ` the original vector. -/
+/-- The native fixed endpoint includes each original real fibre by $`1 \otimes` the original vector.
+-/
 theorem native_fixed_endpoint_apply (φ : compactlySupported 𝓘(ℝ, ℝ) F ∞
     (Bundle.Trivial M F)) (x : M) :
     (trivialFixedCLE (F := F) M φ).val.val x = 1 ⊗ₜ[ℝ] φ.val x := by
@@ -210,8 +212,8 @@ theorem infinite_model_nonzero :
     (hφ.symm.trans hv)
   norm_num at h1
 
-/-- A native compact test equals one at `Sum.inl 0` and vanishes on the right component
-of `ℝ ⊕ ℝ`. -/
+/-- A native compact test equals one at {lean}`Sum.inl 0` and vanishes on the right component
+of $`\mathbb{R} \oplus \mathbb{R}`. -/
 theorem disconnected_nonzero :
     ∃ φ : compactlySupported 𝓘(ℝ, ℝ) ℝ ∞ (Bundle.Trivial (ℝ ⊕ ℝ) ℝ),
       φ.val (Sum.inl 0) = 1 ∧ ∀ x : ℝ, φ.val (Sum.inr x) = 0 := by
@@ -281,7 +283,7 @@ def rankZeroPair := trivialPairCLE (F := (Fin 0 → ℝ)) ℝ
 /-- The actual pair equivalence includes disconnected nonempty manifolds. -/
 def disconnectedPair := trivialPairCLE (F := ℝ) (ℝ ⊕ ℝ)
 
-/-- The actual pair equivalence includes the model C([0,1],R). -/
+/-- The actual pair equivalence includes the model C(\[0,1\],R). -/
 def infinitePair := trivialPairCLE (F := C(↥(Icc (0 : ℝ) 1), ℝ)) ℝ
 
 /-- The pair equivalence includes empty compact support on a nonempty real-line base. -/
@@ -359,7 +361,7 @@ def analyticSupportedFixed (K : Set ℝ) :=
   SupportedIn.realPointsConjEquiv (n := ω) (I := 𝓘(ℝ, ℝ))
     (F := F) (V := Bundle.Trivial ℝ F) K
 
-/-- An analytic real section with prescribed support in the noncompact set `univ`. -/
+/-- An analytic real section with prescribed support in the noncompact set {name}`univ`. -/
 def analyticUnboundedOne :
     supportedIn 𝓘(ℝ, ℝ) ℝ ω (Bundle.Trivial ℝ ℝ) Set.univ := by
   refine ⟨⟨fun _ ↦ 1, ?_⟩, mem_supportedIn.mpr (Set.subset_univ _)⟩

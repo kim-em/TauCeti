@@ -7,12 +7,14 @@ module
 
 import TauCeti.Combinatorics.Hypergraph.Polyad.Density
 
+set_option doc.verso true
+
 /-!
 # Regression example for relative color densities over polyads
 
-This downstream example checks `relativeDensity` through the public API. Over a concrete polyad
-with singleton cells, exactly one injection is supported, so every coloring has relative density
-`1` in the color of its triple.
+This downstream example checks {name}`TauCeti.Colored3Graph.relativeDensity` through the public API.
+Over a concrete polyad with singleton cells, exactly one injection is supported, so every coloring
+has relative density $`1` in the color of its triple.
 -/
 
 namespace TauCeti

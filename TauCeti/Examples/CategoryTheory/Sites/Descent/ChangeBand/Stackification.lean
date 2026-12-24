@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Stackification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the change of band of an abelian gerbe
 
 These checks use the site and fibre universes of a big site of schemes, with objects in
-`Type (u + 1)`, arrows in `Type u` and fibres in `Cat.{u, u + 1}`: the change of band is stated
-there without universe annotations.
+{forward_lean}`Type (u + 1)`, arrows in {forward_lean}`Type u` and fibres in
+{name (full := CategoryTheory.Cat)}`Cat` with universe levels $`u` and $`u + 1`: the change of band
+is stated there without universe annotations.
 -/
 
 public section

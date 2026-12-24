@@ -12,10 +12,12 @@ import TauCeti.Geometry.Manifold.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.Flow.NormedSpace
 import Mathlib.Tactic.Convert
 
+set_option doc.verso true
+
 /-!
 # Flat, empty and disconnected Schottky flow examples
 
-On the double of the closed upper half-plane, the preferred-chart constant field with value `I`
+On the double of the closed upper half-plane, the preferred-chart constant field with value $`I`
 has normal derivative one and imaginary flow coordinate equal to time. Its flow enters the first
 and second interior sheets at positive and negative times, meeting the seam only at time zero.
 The literal empty original and the open upper half-plane have empty seams and admit unit time.
@@ -102,7 +104,7 @@ theorem contMDiff_flatField :
     contMDiffOn_chartConstField _ Complex.I
   exact (contMDiffOn_univ.mp (flatChart_source ▸ h)).of_le (by simp)
 
-/-- The native derivative of the flat chart carries the flat field to `I`. -/
+/-- The native derivative of the flat chart carries the flat field to $`I`. -/
 theorem mfderiv_flatDiffeomorph_flatField (z : D) :
     mfderiv J J flatDiffeomorph z (flatField z) = Complex.I := by
   have hchart : (flatDiffeomorph : D → ℂ) = flatChart := funext flatDiffeomorph_apply
@@ -118,7 +120,7 @@ theorem isComplete_flatField : IsCompleteVectorField flatField := by
     (Y := fun _ : ℂ ↦ Complex.I) mfderiv_flatDiffeomorph_flatField]
   exact (isCompleteVectorField_const Complex.I).maximalIntegralCurveInterval_eq_univ _
 
-/-- The preferred chart reads the native flow as translation by `t I`. -/
+/-- The preferred chart reads the native flow as translation by {lean}`t • Complex.I`. -/
 theorem flatChart_globalFlow (t : ℝ) (z : D) :
     flatChart (globalFlow flatField contMDiff_flatField isComplete_flatField t z) =
       flatChart z + t • Complex.I := by

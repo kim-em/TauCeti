@@ -10,31 +10,37 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.Geometry.Lie.TestFunction.Convolution.Basic
 public import TauCeti.Geometry.Manifold.Algebra.TypeTags
 public import TauCeti.MeasureTheory.Group.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support bound for convolution of test functions is attained
 
-On `G = (ℝ, +)`, written multiplicatively as `Multiplicative ℝ` with Lebesgue measure, take the
-nonnegative smooth bump `ψ` (Mathlib's `ContDiffBump`), positive exactly on `(0, 1)`,
-as a test function (`TauCeti.LieTestFunctionChecks.unitBump`). Its convolution square
-`(ψ * ψ)(g) = ∫ ψ(x) ψ(g - x) dx` is nonzero exactly on `(0, 2)`: for `g ∈ (0, 2)` the integrand
-is continuous, nonnegative and positive at `x = g / 2`, and for other `g` it vanishes. So the
-support bound `supp(a * b) ⊆ supp(a) supp(b)` of
-`TauCeti.LieTestFunction.tsupport_convolution_subset` is an equality here:
-`[0, 2] = [0, 1] + [0, 1]`.
+On $`G = (\mathbb{R}, +)`, written multiplicatively as {lean}`Multiplicative ℝ` with Lebesgue
+measure, take the nonnegative smooth bump $`\psi` (Mathlib's {name}`ContDiffBump`), positive exactly
+on $`(0, 1)`, as a test function ({forward}`TauCeti.LieTestFunctionChecks.unitBump`). Its
+convolution square $`(\psi * \psi)(g) = \int \psi(x) \psi(g - x) \, dx` is nonzero exactly on
+$`(0, 2)`: for $`g \in (0, 2)` the integrand is continuous, nonnegative and positive at
+$`x = g / 2`, and for other $`g` it vanishes. So the support bound
+$`\operatorname{supp}(a * b) \subseteq \operatorname{supp}(a) \operatorname{supp}(b)` of
+{name}`TauCeti.LieTestFunction.tsupport_convolution_subset` is an equality here:
+$`[0, 2] = [0, 1] + [0, 1]`.
 
 ## Main declarations
 
-* `TauCeti.LieTestFunctionChecks.unitBump`: the bump `ψ` as a test function on `Multiplicative ℝ`.
-* `TauCeti.LieTestFunctionChecks.tsupport_unitBump`: its support closure is `[0, 1]`.
-* `TauCeti.LieTestFunctionChecks.support_convolution_unitBump`: `ψ * ψ` is nonzero exactly on
-  `(0, 2)`.
-* `TauCeti.LieTestFunctionChecks.tsupport_convolution_unitBump`: the support bound is attained,
-  `tsupport (ψ * ψ) = tsupport ψ * tsupport ψ`.
+* {forward}`TauCeti.LieTestFunctionChecks.unitBump`: the bump $`\psi` as a test function on
+  {lean}`Multiplicative ℝ`.
+* {forward}`TauCeti.LieTestFunctionChecks.tsupport_unitBump`: its support closure is $`[0, 1]`.
+* {forward}`TauCeti.LieTestFunctionChecks.support_convolution_unitBump`: $`\psi \cdot \psi` is
+  nonzero exactly on $`(0, 2)`.
+* {forward}`TauCeti.LieTestFunctionChecks.tsupport_convolution_unitBump`: the support bound is
+  attained,
+  $`\operatorname{tsupport}(\psi \cdot \psi) = \operatorname{tsupport}(\psi) \cdot \operatorname{tsupport}(\psi)`.
 
 ## References
 
-* J. R. Getz, *An introduction to automorphic representations*, §3.3, pp. 17–18.
+* J. R. Getz, _An introduction to automorphic representations_, §3.3, pp. 17–18.
 -/
 
 public section
@@ -46,19 +52,19 @@ open scoped ContDiff Manifold Pointwise
 
 namespace TauCeti.LieTestFunctionChecks
 
-/-- Lebesgue measure on `G = (ℝ, +)`, written multiplicatively. -/
+/-- Lebesgue measure on $`G = (\mathbb{R}, +)`, written multiplicatively. -/
 abbrev lebesgue : Measure (Multiplicative ℝ) := (volume : Measure ℝ)
 
-/-- A smooth bump `ψ` on `ℝ`, nonnegative and positive exactly on `(0, 1)`: Mathlib's
-`ContDiffBump` centred at `1 / 2` with outer radius `1 / 2`. -/
+/-- A smooth bump $`\psi` on $`\mathbb{R}`, nonnegative and positive exactly on $`(0, 1)`: Mathlib's
+{name}`ContDiffBump` centred at $`1 / 2` with outer radius $`1 / 2`. -/
 def bump : ContDiffBump (1 / 2 : ℝ) := ⟨1 / 4, 1 / 2, by norm_num, by norm_num⟩
 
-/-- `ψ` is nonzero exactly on `(0, 1)`. -/
+/-- $`\psi` is nonzero exactly on $`(0, 1)`. -/
 theorem bump_ne_zero_iff {x : ℝ} : bump x ≠ 0 ↔ x ∈ Ioo 0 1 := by
   rw [← mem_support, bump.support_eq, Real.ball_eq_Ioo]
   norm_num [bump]
 
-/-- **The bump `ψ` as a test function on `G = (ℝ, +)`**, written multiplicatively. -/
+/-- *The bump $`\psi` as a test function on $`G = (\mathbb{R}, +)`*, written multiplicatively. -/
 def unitBump : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ) where
   toFun g := bump g.toAdd
   contMDiff' := (Complex.ofRealCLM.contDiff.comp bump.contDiff).contMDiff.comp
@@ -66,27 +72,30 @@ def unitBump : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ) where
   hasCompactSupport' :=
     (bump.hasCompactSupport.comp_left Complex.ofReal_zero).comp_homeomorph Homeomorph.ofAdd.symm
 
-/-- The test function `unitBump` is `ψ` read through `toAdd`. -/
+/-- The test function {name}`unitBump` is $`\psi` read through
+{name (full := Multiplicative.toAdd)}`toAdd`. -/
 theorem unitBump_apply (g : Multiplicative ℝ) : unitBump g = bump g.toAdd :=
   (rfl)
 
-/-- `ψ` is nonzero exactly on `(0, 1)`. -/
+/-- $`\psi` is nonzero exactly on $`(0, 1)`. -/
 theorem support_unitBump : support unitBump = Multiplicative.toAdd ⁻¹' Ioo 0 1 := by
   ext g
   simp only [mem_support, unitBump_apply, ne_eq, Complex.ofReal_eq_zero, mem_preimage]
   exact bump_ne_zero_iff
 
-/-- Read through `toAdd`, the closure of an open interval of `ℝ` is the closed interval. -/
+/-- Read through {name (full := Multiplicative.toAdd)}`toAdd`, the closure of an open interval of
+$`\mathbb{R}` is the closed interval.
+-/
 private theorem closure_toAdd_preimage_Ioo {a b : ℝ} (h : a ≠ b) :
     closure (Multiplicative.toAdd ⁻¹' Ioo a b) = Multiplicative.toAdd ⁻¹' Icc a b := by
   rw [← closure_Ioo h]
   exact (Homeomorph.ofAdd.symm.preimage_closure _).symm
 
-/-- The support closure of `ψ` is `[0, 1]`. -/
+/-- The support closure of $`\psi` is $`[0, 1]`. -/
 theorem tsupport_unitBump : tsupport unitBump = Multiplicative.toAdd ⁻¹' Icc 0 1 := by
   rw [tsupport, support_unitBump, closure_toAdd_preimage_Ioo zero_ne_one]
 
-/-- **`ψ * ψ` is nonzero exactly on `(0, 2)`**, for Lebesgue measure. -/
+/-- *$`\psi \cdot \psi` is nonzero exactly on $`(0, 2)`*, for Lebesgue measure. -/
 theorem support_convolution_unitBump :
     support (LieTestFunction.convolution lebesgue unitBump unitBump) =
       Multiplicative.toAdd ⁻¹' Ioo 0 2 := by
@@ -111,8 +120,8 @@ theorem support_convolution_unitBump :
     · refine mul_ne_zero (bump_ne_zero_iff.mpr ?_) (bump_ne_zero_iff.mpr ?_) <;>
         simp only [toAdd_ofAdd, mem_Ioo] <;> constructor <;> linarith [hg.1, hg.2]
 
-/-- **The support bound for convolution is attained**: the support closure of `ψ * ψ` is
-`[0, 2] = [0, 1] + [0, 1]`, the product of the support closures. -/
+/-- *The support bound for convolution is attained*: the support closure of $`\psi \cdot \psi` is
+$`[0, 2] = [0, 1] + [0, 1]`, the product of the support closures. -/
 theorem tsupport_convolution_unitBump :
     tsupport (LieTestFunction.convolution lebesgue unitBump unitBump) =
       tsupport unitBump * tsupport unitBump := by

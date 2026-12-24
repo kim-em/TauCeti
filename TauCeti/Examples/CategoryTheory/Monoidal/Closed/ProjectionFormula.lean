@@ -7,6 +7,8 @@ module
 
 import TauCeti.CategoryTheory.Monoidal.Closed.ProjectionFormula
 
+set_option doc.verso true
+
 /-!
 # Checks for projection formulas and internal Hom
 

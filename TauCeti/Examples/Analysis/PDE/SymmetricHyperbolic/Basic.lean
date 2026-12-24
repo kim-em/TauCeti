@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Algebra.Order.Star.Real
 
+set_option doc.verso true
+
 /-!
 # Checks for symmetric hyperbolicity
 
@@ -22,20 +24,24 @@ every sufficiently smooth time-independent profile as a classical solution.
 
 Further checks:
 
-* The one-dimensional wave equation as the system with `A⁰ = 1` and `A¹ = [[0, -1], [-1, 0]]`:
-  it is symmetric hyperbolic with constant `1` and has speed `1`.
-* The Jordan block `A¹ = [[0, 1], [0, 0]]` has no symmetrizer: if `A⁰ A¹` is symmetric, then
-  `A⁰` is not positive definite.
-* With `A⁰ = 1`, `Aʲ = B = 0` and `N ≥ 1` the lower bound `λ` is admissible exactly when
-  `0 < λ ≤ 1`.
-* Junk values: `matDt` of `|t| • 1` at `t = 0` is `0`.
-* For `T < 0` the slab `Icc 0 T ×ˢ univ` is empty and every function is a classical solution.
-* `matDt` and `matDx` of `M(t, x) = t x₁ • [[0, 1], [1, 0]]` on `ℝ × ℝ²`.
-* The product rule for `matDt` for `P(t) = diag(t, 1)` at `t = 1`, and `matDt P · matDt P ≠
-  matDt (P · P)`.
-* `u(t, x) = |x − t|` is not a classical solution: `uncurry u` is not `C¹`.
-* The wave equation in `n` space dimensions: `Σⱼ dⱼ Aʲ` maps `(‖d‖, ∓d)` to `±‖d‖ (‖d‖, ∓d)`
-  and sends `(0, w)` to `0` for `w ⊥ d`.
+* The one-dimensional wave equation as the system with $`A^0 = 1` and $`A^1 = [[0, -1], [-1, 0]]`:
+  it is symmetric hyperbolic with constant $`1` and has speed $`1`.
+* The Jordan block $`A^1 = [[0, 1], [0, 0]]` has no symmetrizer: if $`A^0 A^1` is symmetric, then
+  $`A^0` is not positive definite.
+* With $`A^0 = 1`, $`A^j = B = 0` and $`N \ge 1` the lower bound $`\lambda` is admissible exactly
+  when $`0 < \lambda \le 1`.
+* Junk values: {forward}`TauCeti.SymmetricHyperbolic.matDt` of $`|t| \cdot 1` at $`t = 0` is $`0`.
+* For $`T < 0` the slab
+  {forward_lean (ns := TauCeti.SymmetricHyperbolic)}`Set.Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Fin 1 → ℝ))`
+  is empty and every function is a classical solution.
+* {forward}`TauCeti.SymmetricHyperbolic.matDt` and {forward}`TauCeti.SymmetricHyperbolic.matDx` of
+  $`M(t, x) = t x_1 \cdot [[0, 1], [1, 0]]` on $`\mathbb{R} \times \mathbb{R}^2`.
+* The product rule for {forward}`TauCeti.SymmetricHyperbolic.matDt` for
+  $`P(t) = \operatorname{diag}(t, 1)` at $`t = 1`, and
+  $`\operatorname{matDt}(P) \cdot \operatorname{matDt}(P) \ne \operatorname{matDt}(P \cdot P)`.
+* $`u(t, x) = |x - t|` is not a classical solution: $`\operatorname{uncurry}(u)` is not $`C^1`.
+* The wave equation in $`n` space dimensions: $`\Sigma_j d_j A^j` maps $`(\|d\|, \mp d)` to
+  $`\pm\|d\| (\|d\|, \mp d)` and sends $`(0, w)` to $`0` for $`w \bot d`.
 -/
 
 open Matrix Set TauCeti.SymmetricHyperbolic
@@ -134,7 +140,7 @@ example {n N : ℕ} (S : LinearSystem n N) (F u : ℝ → EuclideanSpace ℝ (Fi
     exact contDiffOn_empty
   · exact absurd (ht.1.trans ht.2) (not_lt.mpr hT.le)
 
-/-! ### Entrywise derivatives -/
+/-! ## Entrywise derivatives -/
 
 /-- `matDt` and `matDx` of `M(t, x) = t x₁ • [[0, 1], [1, 0]]` on `ℝ × ℝ²`. -/
 example (t : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
@@ -201,7 +207,7 @@ example (S : LinearSystem 1 1) (F : ℝ → EuclideanSpace ℝ (Fin 1) → (Fin 
   refine not_differentiableAt_abs_zero ?_
   simpa [x₀] using habs
 
-/-! ### The wave equation in `n` space dimensions -/
+/-! ### The wave equation in $`n` space dimensions -/
 
 /-- For the wave equation in `n` space dimensions, written for `u = (w_t, ∇w) ∈ ℝ^{n+1}` with `Aʲ`
 having entries `-1` at `(0, j + 1)` and `(j + 1, 0)`, the matrix `Σⱼ dⱼ Aʲ` maps `(‖d‖, -d)` to

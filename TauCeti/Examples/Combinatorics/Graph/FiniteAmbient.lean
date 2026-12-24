@@ -8,13 +8,15 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # A finite multigraph on infinite ambient types
 
 This file checks the actual-carrier finiteness convention for multigraph connectivity. The ambient
-vertex and edge types are both `ℕ`, but the example has only two actual vertices and two actual
-parallel edges. The finite-vertex component bound and the finite-edge characterization of infinite
-edge connectivity both apply to these actual carriers.
+vertex and edge types are both $`\mathbb{N}`, but the example has only two actual vertices and two
+actual parallel edges. The finite-vertex component bound and the finite-edge characterization of
+infinite edge connectivity both apply to these actual carriers.
 
 The graph has one connected component but is not three-edge-connected. The connectivity
 calculation counts the two actual edge identities rather than the infinitely many possible ambient

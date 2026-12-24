@@ -8,24 +8,30 @@ module
 import TauCeti.Combinatorics.Regularity.Graphon.CutDiscrepancy
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regression examples: graphon cut norm of finite-graph block averages
 
 These downstream examples compute cut norms of finite-graph graphons minus their block averages
-through the public bridge `SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg`.
+through the public bridge {name}`SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg`.
 
 * Over the partition into singletons, the block averages recover the graphon, so the cut norm is
-  `0`.
-* The complete graph `K₂` over its one-block partition has cut norm `1 / 8`. The single block has
-  density `1 / 2`, since edge densities count ordered pairs over `|A|²`; the rectangle `{0} × {1}`
-  carries one edge against a prediction of `1 / 2`, and no rectangle deviates by more, so the cut
-  discrepancy is `1 / 2`, divided by `m² = 4`.
-* Over `⊥`, `stepGraphonOfFinpartition` at `G.edgeDensityIcc` recovers `finiteGraphGraphon G`.
-* Over the unequal parts `{0}` and `{1, 2}` of `K₃`, `stepGraphonOfFinpartition` integrates to
-  `1 / 18` on the cells of `{1}` and `{2}`.
-* On a nonempty finite vertex type, the canonical equivalence with `Fin (Fintype.card V)` gives the
-  comparison through `SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm`.
-* For the empty host `Fin 0`, both the finite cut discrepancy and the graphon cut-norm error vanish.
+  $`0`.
+* The complete graph $`K_2` over its one-block partition has cut norm $`1 / 8`. The single block has
+  density $`1 / 2`, since edge densities count ordered pairs over $`|A|^2`; the rectangle
+  $`\{0\} \times \{1\}` carries one edge against a prediction of $`1 / 2`, and no rectangle deviates
+  by more, so the cut discrepancy is $`1 / 2`, divided by $`m^2 = 4`.
+* Over $`\bot`, {name}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition` at
+  {name}`SimpleGraph.edgeDensityIcc` of $`G` recovers $`\operatorname{finiteGraphGraphon}(G)`.
+* Over the unequal parts $`\{0\}` and $`\{1, 2\}` of $`K_3`,
+  {name}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition` integrates to $`1 / 18` on the cells of
+  $`\{1\}` and $`\{2\}`.
+* On a nonempty finite vertex type, the canonical equivalence with
+  {lean}`∀ (V : Type) [Fintype V], Fin (Fintype.card V) = Fin (Fintype.card V)` gives the comparison
+  through {name}`SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm`.
+* For the empty host {lean}`Fin 0`, both the finite cut discrepancy and the graphon cut-norm error
+  vanish.
 -/
 
 open Finset MeasureTheory TauCeti.unitInterval

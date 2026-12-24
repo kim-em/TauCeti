@@ -10,15 +10,17 @@ public import TauCeti.InformationTheory.PartitionEntropy.Finite
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Real
 
+set_option doc.verso true
+
 /-!
-# Worked examples: almost-everywhere equal labels and relabeling into `ℕ`
+# Worked examples: almost-everywhere equal labels and relabeling into $`\mathbb{N}`
 
 * A constant label on a one-point probability space, with an empty atom added to its alphabet
-  `Bool`, has entropy `0`, and so does its composite with an injection into `ℕ`; the empty
-  itinerary has entropy `0`. Alphabet size alone would give `log 2`.
-* On `[0, 1]` with Lebesgue measure, the labels of `[0, 1/2)` and `[0, 1/2]` differ only at
-  `1/2`. Both have entropy `log 2`, and their join has entropy `log 2`, the entropy of a fair bit
-  joined with itself, not the `2 log 2` of two independent fair bits.
+  {name}`Bool`, has entropy $`0`, and so does its composite with an injection into $`\mathbb{N}`;
+  the empty itinerary has entropy $`0`. Alphabet size alone would give $`\log 2`.
+* On $`[0, 1]` with Lebesgue measure, the labels of $`[0, 1/2)` and $`[0, 1/2]` differ only at
+  $`1/2`. Both have entropy $`\log 2`, and their join has entropy $`\log 2`, the entropy of a fair
+  bit joined with itself, not the $`2 \log 2` of two independent fair bits.
 -/
 
 public section
@@ -45,19 +47,19 @@ example : countablePartitionEntropy (Measure.dirac ())
   rw [iteratedPartitionLabel_zero]
   exact countablePartitionEntropy_const Fin.elim0
 
-/-- Lebesgue measure on `[0, 1]`. -/
+/-- Lebesgue measure on $`[0, 1]`. -/
 noncomputable abbrev unitLebesgue : Measure ℝ := volume.restrict (Set.Icc 0 1)
 
 instance instIsProbabilityMeasureUnitLebesgue : IsProbabilityMeasure unitLebesgue :=
   ⟨by simp⟩
 
-/-- The label of `[0, 1/2)`. -/
+/-- The label of $`[0, 1/2)`. -/
 noncomputable def leftOpen (x : ℝ) : Bool := decide (x < 1 / 2)
 
-/-- The label of `[0, 1/2]`. -/
+/-- The label of $`[0, 1/2]`. -/
 noncomputable def leftClosed (x : ℝ) : Bool := decide (x ≤ 1 / 2)
 
-/-- The two labels agree away from `1/2`, hence almost everywhere. -/
+/-- The two labels agree away from $`1/2`, hence almost everywhere. -/
 theorem leftOpen_ae_eq_leftClosed : leftOpen =ᵐ[unitLebesgue] leftClosed := by
   have h : ∀ᵐ x ∂(volume : Measure ℝ), x ≠ 1 / 2 := by
     simp [ae_iff, measure_singleton]
@@ -70,7 +72,7 @@ example : countablePartitionEntropy unitLebesgue leftOpen =
     countablePartitionEntropy unitLebesgue leftClosed :=
   countablePartitionEntropy_congr_ae leftOpen_ae_eq_leftClosed
 
-/-- The label of `[0, 1/2)` has entropy `log 2`. -/
+/-- The label of $`[0, 1/2)` has entropy {lean}`log 2`. -/
 theorem countablePartitionEntropy_leftOpen :
     countablePartitionEntropy unitLebesgue leftOpen = ENNReal.ofReal (log 2) := by
   have h : ∀ b, unitLebesgue.real (leftOpen ⁻¹' {b}) = 1 / 2 := by

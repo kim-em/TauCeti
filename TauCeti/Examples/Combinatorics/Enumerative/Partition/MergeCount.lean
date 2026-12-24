@@ -7,17 +7,20 @@ module
 
 import TauCeti.Combinatorics.Enumerative.Partition.MergeCount
 
+set_option doc.verso true
+
 /-!
-# Regression examples: merge counts of the partitions of `2`
+# Regression examples: merge counts of the partitions of $`2`
 
-These examples evaluate `Nat.Partition.mergeCount` on the two partitions `(1, 1)` and `(2)` of
-`2`, the coefficients of the monomial expansions `p_{(1,1)} = m_{(2)} + 2 m_{(1,1)}` and
-`p_{(2)} = m_{(2)}`:
+These examples evaluate {name}`Nat.Partition.mergeCount` on the two partitions $`(1, 1)` and $`(2)`
+of $`2`, the coefficients of the monomial expansions $`p_{(1,1)} = m_{(2)} + 2 m_{(1,1)}` and
+$`p_{(2)} = m_{(2)}`:
 
-* `mergeCount (1, 1) (1, 1) = 2! = 2`: either part of `(1, 1)` may go to either part, as long as
-  the two go to different parts;
-* `mergeCount (2) (1, 1) = 0`, since `(1, 1)` does not dominate `(2)`: a part cannot be split;
-* `mergeCount (2) (2) = 1! = 1`.
+* $`\operatorname{mergeCount}((1, 1), (1, 1)) = 2! = 2`: either part of $`(1, 1)` may go to either
+  part, as long as the two go to different parts;
+* $`\operatorname{mergeCount}(2, (1, 1)) = 0`, since $`(1, 1)` does not dominate $`(2)`: a part
+  cannot be split;
+* $`\operatorname{mergeCount}(2, 2) = 1! = 1`.
 -/
 
 open Nat.Partition

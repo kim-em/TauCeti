@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.ClosedCylinder
 
+set_option doc.verso true
+
 /-!
 # The billiard ball map on the closed cylinder: checks
 
-Checks for `TauCeti.ConvexTable.closedBilliardLift` and
-`TauCeti.ConvexTable.closedBilliardHomeomorph`:
+Checks for {name}`TauCeti.ConvexTable.closedBilliardLift` and
+{name}`TauCeti.ConvexTable.closedBilliardHomeomorph`:
 
-* on the circle of radius `R` the extended lift is `(s, δ) ↦ (s + 2Rδ, δ)` on `[0, π]`, the
-  identity at `δ = 0` and the translation by `2πR = ℓ` at `δ = π`;
-* the billiard lift itself is junk on `δ = π`: the defining set is empty there, so `s₁` is the
-  junk value `0` rather than `s + ℓ`;
-* in the coordinate `v = cos δ` of the underlying strictly convex billiard table the two boundary
-  circles are `v = 1` (identity) and `v = −1` (translation by `ℓ`).
+* on the circle of radius $`R` the extended lift is $`(s, \delta) \mapsto (s + 2R\delta, \delta)` on
+  $`[0, \pi]`, the identity at $`\delta = 0` and the translation by $`2\pi R = \ell` at
+  $`\delta = \pi`;
+* the billiard lift itself is junk on $`\delta = \pi`: the defining set is empty there, so $`s_1` is
+  the junk value $`0` rather than $`s + \mathcal{l}`;
+* in the coordinate $`v = \cos \delta` of the underlying strictly convex billiard table the two
+  boundary circles are $`v = 1` (identity) and $`v = -1` (translation by $`\mathcal{l}`).
 -/
 
 public section

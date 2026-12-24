@@ -10,6 +10,8 @@ import TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
 import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
 
+set_option doc.verso true
+
 /-!
 # Native clients of the diagonal normal comparison
 

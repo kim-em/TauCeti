@@ -9,45 +9,54 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Plane.XDy
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Magnetic
 public import TauCeti.Geometry.Symplectic.Cotangent.Fiberwise
 public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: the magnetic fibre translation on `T*ℝ` and `T*ℝ²`
+# Examples: the magnetic fibre translation on $`T\cdot\mathbb{R}` and $`T\cdot\mathbb{R}^2`
 
-The fibre translation `Ψ_σ(q, p) = (q, p - σ_q)` of a cotangent space by a one-form `σ` pulls the
-canonical symplectic form `ω = -d(p dq)` back to the magnetic form `ω + π^*dσ`
-(`TauCeti.strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate` in the linear model,
-`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_neg_symplecticForm` on the
-cotangent bundle of a manifold). This file tests that identity in the two lowest dimensions.
+The fibre translation $`\Psi_{\sigma}(q, p) = (q, p - \sigma_q)` of a cotangent space by a one-form
+$`\sigma` pulls the canonical symplectic form $`\omega = -d(p dq)` back to the magnetic form
+$`\omega + \pi^*d\sigma`
+({name}`TauCeti.strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate` in the linear
+model, {name}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_neg_symplecticForm`
+on the cotangent bundle of a manifold). This file tests that identity in the two lowest dimensions.
 
-* **On `T*ℝ` the magnetic term vanishes.** Every one-form `σ = f(q) dq` on the line is closed,
-  since there are no nonzero two-forms on `ℝ`. The translation pulls `p dq` back to
-  `(p - f(q)) dq` (`cotangentLiouvilleForm_cotangentFiberTranslate_real_apply`) and preserves `ω`
-  (`strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_real`). On the cotangent
-  bundle of the line every exact magnetic form is the canonical one
-  (`CotangentBundle.magneticSymplecticForm_real`). So `T*ℝ` cannot detect the sign of the
-  magnetic term.
-* **On `T*ℝ²` with `σ = x dy` it does not.** Here `dσ = dx ∧ dy`, and the translation pulls `ω`
-  back to `ω + dx ∧ dy`, read on the base components of the two tangent vectors
-  (`strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy`). On the
-  horizontal coordinate vectors `∂_x` and `∂_y`, where `ω` vanishes, the pulled-back form takes
-  the value `+1`
-  (`strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy_horizontal`),
-  which fixes the sign: the translation `p ↦ p - σ_q` pulls `ω` back to `ω + π^*dσ`, not to
-  `ω - π^*dσ`. So the translation is not a symplectomorphism of `ω`
-  (`not_forall_strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy`).
-  On the cotangent bundle of the plane, the smooth one-form `x dy`
-  (`TauCeti.Prod.realPlaneXDyForm`) is not closed
-  (`TauCeti.Prod.not_isClosed_realPlaneXDyForm`), so its exact magnetic form differs from the
-  canonical one (`CotangentBundle.magneticSymplecticForm_realPlaneXDyForm_ne`), and the fibre
-  translation by `-x dy` does not preserve the canonical form
-  (`CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_neg_realPlaneXDyForm_ne`).
+* *On $`T\cdot\mathbb{R}` the magnetic term vanishes.* Every one-form $`\sigma = f(q) dq` on the
+  line is closed, since there are no nonzero two-forms on $`\mathbb{R}`. The translation pulls
+  $`p dq` back to $`(p - f(q)) dq`
+  ({forward (full := TauCeti.Examples.MagneticTranslation.cotangentLiouvilleForm_cotangentFiberTranslate_real_apply)}`cotangentLiouvilleForm_cotangentFiberTranslate_real_apply`)
+  and preserves $`\omega`
+  ({forward (full := TauCeti.Examples.MagneticTranslation.strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_real)}`strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_real`).
+  On the cotangent bundle of the line every exact magnetic form is the canonical one
+  ({forward (full := TauCeti.Examples.MagneticTranslation.CotangentBundle.magneticSymplecticForm_real)}`CotangentBundle.magneticSymplecticForm_real`).
+  So $`T\cdot\mathbb{R}` cannot detect the sign of the magnetic term.
+* *On $`T\cdot\mathbb{R}^2` with $`\sigma = x dy` it does not.* Here $`d\sigma = dx \land dy`, and
+  the translation pulls $`\omega` back to $`\omega + dx \land dy`, read on the base components of
+  the two tangent vectors
+  ({forward (full := TauCeti.Examples.MagneticTranslation.strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy)}`strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy`).
+  On the horizontal coordinate vectors $`\partial_x` and $`\partial_y`, where $`\omega` vanishes,
+  the pulled-back form takes the value $`+1`
+  ({forward (full := TauCeti.Examples.MagneticTranslation.strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy_horizontal)}`strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy_horizontal`),
+  which fixes the sign: the translation $`p \mapsto p - \sigma_q` pulls $`\omega` back to
+  $`\omega + \pi^*d\sigma`, not to $`\omega - \pi^*d\sigma`. So the translation is not a
+  symplectomorphism of $`\omega`
+  ({forward (full := TauCeti.Examples.MagneticTranslation.not_forall_strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy)}`not_forall_strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy`).
+  On the cotangent bundle of the plane, the smooth one-form $`x dy`
+  ({name}`TauCeti.Prod.realPlaneXDyForm`) is not closed
+  ({name}`TauCeti.Prod.not_isClosed_realPlaneXDyForm`), so its exact magnetic form differs from the
+  canonical one
+  ({forward (full := TauCeti.Examples.MagneticTranslation.CotangentBundle.magneticSymplecticForm_realPlaneXDyForm_ne)}`CotangentBundle.magneticSymplecticForm_realPlaneXDyForm_ne`),
+  and the fibre translation by $`-x dy` does not preserve the canonical form
+  ({forward (full := TauCeti.Examples.MagneticTranslation.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_neg_realPlaneXDyForm_ne)}`CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_neg_realPlaneXDyForm_ne`).
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953: the exact magnetic cotangent bundles of
-  Corollary D and the fibre translation `Ψ_σ(q, p) = (q, p + σ_q)` relating them, in the opposite
-  sign convention `ω = d(p dq)`.
+  Corollary D and the fibre translation $`\Psi_{\sigma}(q, p) = (q, p + \sigma_q)` relating them, in
+  the opposite sign convention $`\omega = d(p dq)`.
 -/
 
 public section
@@ -60,10 +69,10 @@ namespace TauCeti.Examples.MagneticTranslation
 
 /-! ### The cotangent space of the line -/
 
-/-- **On `T*ℝ` the translation by `f dq` pulls `p dq` back to `(p - f) dq`.** Writing
-`f(q) = σ_q(1)` for the coefficient of the one-form `σ = f dq` and `p = x.2 1` for the momentum of
-the point `x`, the pulled-back Liouville form at `x` takes a tangent vector `(δq, δp)` to
-`(p - f(q)) δq`. -/
+/-- *On $`T\cdot\mathbb{R}` the translation by $`f dq` pulls $`p dq` back to $`(p - f) dq`.* Writing
+$`f(q) = \sigma_q(1)` for the coefficient of the one-form $`\sigma = f dq` and $`p` $`=`
+{lean}`x.2 1` for the momentum of the point {lean}`x`, the pulled-back Liouville form at {lean}`x`
+takes a tangent vector $`(\delta q, \delta p)` to $`(p - f(q)) \delta q`. -/
 theorem cotangentLiouvilleForm_cotangentFiberTranslate_real_apply
     {σ : ℝ → ℝ [⋀^Fin 1]→L[ℝ] ℝ} {x : ℝ × StrongDual ℝ ℝ} (hσ : DifferentiableAt ℝ σ x.1)
     (v : Fin 1 → ℝ × StrongDual ℝ ℝ) :
@@ -86,8 +95,8 @@ theorem cotangentLiouvilleForm_cotangentFiberTranslate_real_apply
   rw [hσv, hpv]
   ring
 
-/-- **On `T*ℝ` every fibre translation preserves the canonical symplectic form**, since the
-magnetic term `π^*dσ` vanishes: there are no nonzero two-forms on the line. -/
+/-- *On $`T\cdot\mathbb{R}` every fibre translation preserves the canonical symplectic form*, since
+the magnetic term $`\pi^*d\sigma` vanishes: there are no nonzero two-forms on the line. -/
 theorem strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_real
     {σ : ℝ → ℝ [⋀^Fin 1]→L[ℝ] ℝ} {x : ℝ × StrongDual ℝ ℝ} (hσ : DifferentiableAt ℝ σ x.1)
     (v w : ℝ × StrongDual ℝ ℝ) :
@@ -97,11 +106,11 @@ theorem strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_real
   strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_of_extDeriv_eq_zero hσ
     (ContinuousAlternatingMap.eq_zero_of_finrank_lt _ (by simp)) v w
 
-/-! ### The cotangent space of the plane and `σ = x dy` -/
+/-! ### The cotangent space of the plane and $`\sigma = x dy` -/
 
-/-- **The translation by `x dy` pulls `ω` back to `ω + dx ∧ dy`.** On tangent vectors `v` and `w`
-of `T*ℝ²`, with base components `v.1 = (a, b)` and `w.1 = (c, d)`, the pulled-back form is
-`ω(v, w) + (a d - b c)`. -/
+/-- *The translation by $`x dy` pulls $`\omega` back to $`\omega + dx \land dy`.* On tangent vectors
+{lean}`v` and {lean}`w` of $`T\cdot\mathbb{R}^2`, with base components {lean}`v.1` $`= (a, b)` and
+{lean}`w.1` $`= (c, d)`, the pulled-back form is $`\omega(v, w) + (a d - b c)`. -/
 theorem strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy
     (x : (ℝ × ℝ) × StrongDual ℝ (ℝ × ℝ)) (v w : (ℝ × ℝ) × StrongDual ℝ (ℝ × ℝ)) :
     strongDualCotangentSymplecticForm (fderiv ℝ (cotangentFiberTranslate Prod.realPlaneXDy) x v)
@@ -113,9 +122,10 @@ theorem strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPla
   simp only [Prod.realPlaneDx_apply, Prod.realPlaneDy_apply, Matrix.cons_val_zero]
   ring
 
-/-- **The sign of the magnetic term.** On the horizontal coordinate vectors `∂_x` and `∂_y` of
-`T*ℝ²`, the form pulled back by the translation by `x dy` takes the value `+1`, which is
-`ω(∂_x, ∂_y) + dσ(∂_x, ∂_y) = 0 + 1`. -/
+/-- *The sign of the magnetic term.* On the horizontal coordinate vectors $`\partial_x` and
+$`\partial_y` of $`T\cdot\mathbb{R}^2`, the form pulled back by the translation by $`x dy` takes the
+value $`+1`, which is $`\omega(\partial_x, \partial_y) + d\sigma(\partial_x, \partial_y) = 0 + 1`.
+-/
 theorem strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy_horizontal
     (x : (ℝ × ℝ) × StrongDual ℝ (ℝ × ℝ)) :
     strongDualCotangentSymplecticForm
@@ -124,8 +134,8 @@ theorem strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPla
   rw [strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy]
   simp
 
-/-- **The translation by `x dy` is not a symplectomorphism** of the canonical form of `T*ℝ²` at any
-point: the one-form `x dy` is not closed. -/
+/-- *The translation by $`x dy` is not a symplectomorphism* of the canonical form of
+$`T\cdot\mathbb{R}^2` at any point: the one-form $`x dy` is not closed. -/
 theorem not_forall_strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_realPlaneXDy
     (x : (ℝ × ℝ) × StrongDual ℝ (ℝ × ℝ)) :
     ¬∀ v w, strongDualCotangentSymplecticForm
@@ -143,14 +153,15 @@ namespace CotangentBundle
 
 open TauCeti.CotangentBundle
 
-/-- **On `T*ℝ` every exact magnetic form is the canonical one**: one-forms on a one-dimensional
-manifold are closed. -/
+/-- *On $`T\cdot\mathbb{R}` every exact magnetic form is the canonical one*: one-forms on a
+one-dimensional manifold are closed. -/
 theorem magneticSymplecticForm_real (σ : SmoothForm 𝓘(ℝ) ℝ ℝ 1) :
     magneticSymplecticForm σ = symplecticForm 𝓘(ℝ) ℝ :=
   (magneticSymplecticForm_eq_symplecticForm_iff σ).2
     (SmoothForm.isClosed_of_finrank_le (by simp) σ)
 
-/-- On `T*ℝ` the fibre translation by any one-form preserves the canonical symplectic form. -/
+/-- On $`T\cdot\mathbb{R}` the fibre translation by any one-form preserves the canonical symplectic
+form. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_neg_real (σ : SmoothForm 𝓘(ℝ) ℝ ℝ 1) :
     SmoothForm.mpullback _
         (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv (-σ))
@@ -158,14 +169,16 @@ theorem mpullback_vectorBundleTranslateDiffeomorph_neg_real (σ : SmoothForm �
       symplecticForm 𝓘(ℝ) ℝ := by
   rw [mpullback_vectorBundleTranslateDiffeomorph_neg_symplecticForm, magneticSymplecticForm_real]
 
-/-- On `T*ℝ²` the exact magnetic form of `x dy` is not the canonical symplectic form. -/
+/-- On $`T\cdot\mathbb{R}^2` the exact magnetic form of $`x dy` is not the canonical symplectic
+form.
+-/
 theorem magneticSymplecticForm_realPlaneXDyForm_ne :
     magneticSymplecticForm Prod.realPlaneXDyForm ≠ symplecticForm 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) :=
   fun h ↦ Prod.not_isClosed_realPlaneXDyForm
     ((magneticSymplecticForm_eq_symplecticForm_iff Prod.realPlaneXDyForm).1 h)
 
-/-- On `T*ℝ²` the fibre translation `p ↦ p - x dy` does not preserve the canonical symplectic
-form: it pulls it back to the magnetic form `ω + dx ∧ dy`. -/
+/-- On $`T\cdot\mathbb{R}^2` the fibre translation $`p \mapsto p - x dy` does not preserve the
+canonical symplectic form: it pulls it back to the magnetic form $`\omega + dx \land dy`. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_neg_realPlaneXDyForm_ne :
     SmoothForm.mpullback _
         (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv (-Prod.realPlaneXDyForm))

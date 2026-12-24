@@ -11,18 +11,20 @@ public import TauCeti.Algebra.Category.ModuleCat.Tower.TowerLim
 public import TauCeti.CategoryTheory.Abelian.Tower.MittagLeffler
 public import TauCeti.Examples.CategoryTheory.Functor.MittagLefflerTower
 
+set_option doc.verso true
+
 /-!
-# `lim¹` of Mittag–Leffler towers of modules
+# $`\lim^1` of Mittag–Leffler towers of modules
 
-`ModuleCat` is replete (`TauCeti.isReplete_moduleCat`), so
-`CategoryTheory.Functor.IsMittagLefflerTower.isZero_towerLimOne` applies to towers of modules. Two
-Checks:
+{name}`ModuleCat` is replete ({name}`TauCeti.isReplete_moduleCat`), so
+{name}`CategoryTheory.Functor.IsMittagLefflerTower.isZero_towerLimOne` applies to towers of modules.
+Two Checks:
 
-* a tower of finite abelian groups is Mittag–Leffler, hence has vanishing `lim¹`;
+* a tower of finite abelian groups is Mittag–Leffler, hence has vanishing $`\lim^1`;
 * for a tower of modules the general theorem agrees with the concrete one,
-  `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`: through
-  `TauCeti.ModuleTower.isMittagLeffler_iff_isMittagLefflerTower` and
-  `TauCeti.ModuleTower.towerLimOneIso` it recovers the vanishing of the module `lim¹ F`.
+  {name}`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`: through
+  {name}`TauCeti.ModuleTower.isMittagLeffler_iff_isMittagLefflerTower` and
+  {name}`TauCeti.ModuleTower.towerLimOneIso` it recovers the vanishing of the module $`\lim^1 F`.
 -/
 
 public section
@@ -33,7 +35,7 @@ namespace TauCeti
 
 namespace MittagLefflerTowerExamples
 
-/-- **A tower of finite abelian groups has vanishing `lim¹`.** -/
+/-- *A tower of finite abelian groups has vanishing $`\lim^1`.* -/
 theorem isZero_towerLimOne_of_finite (F : ℕᵒᵖ ⥤ ModuleCat.{0} ℤ)
     (hF : ∀ n, Finite (F.obj (op n))) : IsZero F.towerLimOne :=
   (isMittagLefflerTower_of_finite F hF).isZero_towerLimOne

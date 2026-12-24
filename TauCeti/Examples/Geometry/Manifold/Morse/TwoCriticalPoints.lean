@@ -7,22 +7,24 @@ module
 
 import TauCeti.Geometry.Manifold.Morse.TwoCriticalPoints
 
+set_option doc.verso true
+
 /-!
 # Examples: Reeb's theorem for degenerate critical points in dimension zero
 
 Reeb's sphere theorem for functions with two possibly degenerate critical points
-(`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`), and the cover by two Euclidean open
-sets behind it (`TauCeti.exists_twoEuclideanOpenCover_of_two_criticalPoints`), assume neither
-positive dimension nor connectedness. These examples check the dimension-zero case. On a manifold
-modelled on a zero-dimensional space every point is a critical point of every function
-(`TauCeti.criticalPoints_eq_univ_of_subsingleton`), so the hypothesis that a function has exactly
-two critical points says that the manifold has exactly two points.
+({name}`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`), and the cover by two Euclidean
+open sets behind it ({name}`TauCeti.exists_twoEuclideanOpenCover_of_two_criticalPoints`), assume
+neither positive dimension nor connectedness. These examples check the dimension-zero case. On a
+manifold modelled on a zero-dimensional space every point is a critical point of every function
+({name}`TauCeti.criticalPoints_eq_univ_of_subsingleton`), so the hypothesis that a function has
+exactly two critical points says that the manifold has exactly two points.
 
-* On a two-point zero-dimensional manifold every function has both points critical and `2`
-  critical points, and the theorem identifies the manifold with `S⁰`.
+* On a two-point zero-dimensional manifold every function has both points critical and $`2`
+  critical points, and the theorem identifies the manifold with $`S^0`.
 * The two Euclidean open sets of the cover are the two points: each singleton is open, the two
-  cover the manifold, and each is homeomorphic to `ℝ⁰`.
-* On a one-point zero-dimensional manifold every function has `1` critical point, so the
+  cover the manifold, and each is homeomorphic to $`\mathbb{R}^0`.
+* On a one-point zero-dimensional manifold every function has $`1` critical point, so the
   hypothesis fails.
 -/
 

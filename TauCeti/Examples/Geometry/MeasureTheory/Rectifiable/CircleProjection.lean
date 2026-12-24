@@ -15,29 +15,42 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.SpecialFunctions.Integrals.AbsSin.Basic
 import TauCeti.Geometry.Euclidean.Volume.Density
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Check: the tangential area formula for the projection of the circle onto a line
 
-Let `M` be the unit circle `sphere (0 : ℂ) 1` in `ℂ = ℝ²`, `k = 1`, and `f(x, y) = x` the real
-part. Both sides of the tangential area formula `∫_M J^M f dH¹ = ∫_ℝ #(M ∩ f⁻¹(t)) dt` are `4`:
+Let $`M` be the unit circle $`\operatorname{sphere}(0 : \mathbb{C}, 1)` in
+$`\mathbb{C} = \mathbb{R}^2`, $`k = 1`, and $`f(x, y) = x` the real part. Both sides of the
+tangential area formula $`\int_M J^M f \, dH^1 = \int_{\mathbb{R}} \#(M \cap f^{-1}(t)) \, dt` are
+$`4`:
 
-* at `e^{iθ}` the tangential Jacobian of `f` along `M` is `|sin θ|`
-  (`tangentialJacobian_re_circleMap`), computed from the chart `circleMap 0 1` on
-  `(θ - π / 2, θ + π / 2)` by `HasFDerivWithinAt.tangentialJacobian_mul_normDet`; at a point `z`
-  of `M` it is `|Im z|` (`tangentialJacobian_re`);
-* so the left side is `∫_0^{2π} |sin θ| dθ = 4` (`lintegral_tangentialJacobian_re`);
-* the fibre `M ∩ f⁻¹(t)` has two points for `-1 < t < 1` (`encard_fiber_of_abs_lt`) and none for
-  `|t| > 1` (`fiber_eq_empty_of_one_lt_abs`), so the right side is `2 · 2 = 4`
-  (`lintegral_encard_fiber`).
+* at $`e^{i\theta}` the tangential Jacobian of $`f` along $`M` is $`|\sin \theta|`
+  ({forward (full := TauCeti.Examples.CircleProjection.tangentialJacobian_re_circleMap)}`tangentialJacobian_re_circleMap`),
+  computed from the chart {lean}`circleMap 0 1` on $`(\theta - \pi / 2, \theta + \pi / 2)` by
+  {name}`HasFDerivWithinAt.tangentialJacobian_mul_normDet`; at a point $`z` of $`M` it is
+  $`|\operatorname{Im} z|`
+  ({forward (full := TauCeti.Examples.CircleProjection.tangentialJacobian_re)}`tangentialJacobian_re`);
+* so the left side is $`\int_0^{2\pi} |\sin \theta| \, d\theta = 4`
+  ({forward (full := TauCeti.Examples.CircleProjection.lintegral_tangentialJacobian_re)}`lintegral_tangentialJacobian_re`);
+* the fibre $`M \cap f^{-1}(t)` has two points for $`-1 < t < 1`
+  ({forward (full := TauCeti.Examples.CircleProjection.encard_fiber_of_abs_lt)}`encard_fiber_of_abs_lt`)
+  and none for $`|t| > 1`
+  ({forward (full := TauCeti.Examples.CircleProjection.fiber_eq_empty_of_one_lt_abs)}`fiber_eq_empty_of_one_lt_abs`),
+  so the right side is $`2 \cdot 2 = 4`
+  ({forward (full := TauCeti.Examples.CircleProjection.lintegral_encard_fiber)}`lintegral_encard_fiber`).
 
-The full derivative `Df = (1, 0)` gives other numbers: its norm determinant as a map `ℝ² → ℝ` is
-`0`, since it is not injective (`normDet_reCLM`), and integrating its norm `1` over `M` gives the
-length `2π` (`lintegral_norm_reCLM`).
+The full derivative $`Df = (1, 0)` gives other numbers: its norm determinant as a map
+$`\mathbb{R}^2 \to \mathbb{R}` is $`0`, since it is not injective
+({forward (full := TauCeti.Examples.CircleProjection.normDet_reCLM)}`normDet_reCLM`), and
+integrating its norm $`1` over $`M` gives the length $`2\pi`
+({forward (full := TauCeti.Examples.CircleProjection.lintegral_norm_reCLM)}`lintegral_norm_reCLM`).
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §12 (the area formula on rectifiable sets).
+* L. Simon, _Lectures on Geometric Measure Theory_, §12 (the area formula on rectifiable sets).
 -/
 
 open MeasureTheory Measure Set Metric Module Filter Topology Function Real
@@ -49,8 +62,8 @@ namespace TauCeti.Examples.CircleProjection
 
 open TauCeti
 
-/-- **The tangential Jacobian of the projection along the circle.** At `e^{iθ}` the tangential
-Jacobian of the real part along the unit circle is `|sin θ|`. -/
+/-- *The tangential Jacobian of the projection along the circle.* At $`e^{i\theta}` the tangential
+Jacobian of the real part along the unit circle is {lean}`|sin θ|`. -/
 theorem tangentialJacobian_re_circleMap (θ : ℝ) :
     tangentialJacobian 1 (sphere (0 : ℂ) 1) (fun z : ℂ ↦ z.re) (circleMap 0 1 θ) = |sin θ| := by
   set s : Set ℝ := Ioo (θ - π / 2) (θ + π / 2)
@@ -96,15 +109,15 @@ theorem tangentialJacobian_re_circleMap (θ : ℝ) :
   rw [finrank_self, hnA, mul_one, LinearMap.normDet_eq_norm_apply_one] at h
   simpa using h
 
-/-- At a point `z` of the unit circle, the tangential Jacobian of the real part along the circle
-is `|Im z|`. -/
+/-- At a point {lean}`z` of the unit circle, the tangential Jacobian of the real part along the
+circle is $`|\operatorname{Im} z|`. -/
 theorem tangentialJacobian_re {z : ℂ} (hz : z ∈ sphere (0 : ℂ) 1) :
     tangentialJacobian 1 (sphere (0 : ℂ) 1) (fun z : ℂ ↦ z.re) z = |z.im| := by
   obtain ⟨θ, rfl⟩ : z ∈ range (circleMap 0 1) := by rwa [range_circleMap, abs_one]
   rw [tangentialJacobian_re_circleMap, circleMap_zero_im, one_mul]
 
-/-- **The left side of the area formula.** The tangential Jacobian of the real part integrates to
-`∫_0^{2π} |sin θ| dθ = 4` over the unit circle. -/
+/-- *The left side of the area formula.* The tangential Jacobian of the real part integrates to
+$`\int_0^{2\pi} |\sin \theta| \, d\theta = 4` over the unit circle. -/
 theorem lintegral_tangentialJacobian_re :
     ∫⁻ z in sphere (0 : ℂ) 1,
       ENNReal.ofReal (tangentialJacobian 1 (sphere (0 : ℂ) 1) (fun z : ℂ ↦ z.re) z) ∂μHE[1] =
@@ -122,8 +135,8 @@ theorem lintegral_tangentialJacobian_re :
     ← intervalIntegral.integral_of_le two_pi_pos.le]
   simpa using congrArg ENNReal.ofReal (integral_abs_sin_add_two_pi 0)
 
-/-- The fibre of the real part over `t` on the unit circle consists of the points `t + is` with
-`s² = 1 - t²`. -/
+/-- The fibre of the real part over {lean}`t` on the unit circle consists of the points $`t + is`
+with $`s^2 = 1 - t^2`. -/
 theorem fiber_eq (t : ℝ) :
     sphere (0 : ℂ) 1 ∩ (fun z : ℂ ↦ z.re) ⁻¹' {t} =
       (fun s : ℝ ↦ (⟨t, s⟩ : ℂ)) '' {s | s ^ 2 = 1 - t ^ 2} := by
@@ -142,7 +155,7 @@ theorem fiber_eq (t : ℝ) :
   · rintro ⟨s, hs, rfl⟩
     exact ⟨by simp only; linarith, rfl⟩
 
-/-- Over `-1 < t < 1` the fibre of the real part on the unit circle has two points. -/
+/-- Over $`-1 < t < 1` the fibre of the real part on the unit circle has two points. -/
 theorem encard_fiber_of_abs_lt {t : ℝ} (ht : |t| < 1) :
     (sphere (0 : ℂ) 1 ∩ (fun z : ℂ ↦ z.re) ⁻¹' {t}).encard = 2 := by
   have hc : 0 < 1 - t ^ 2 := by nlinarith [abs_nonneg t, sq_abs t]
@@ -156,15 +169,15 @@ theorem encard_fiber_of_abs_lt {t : ℝ} (ht : |t| < 1) :
   have := Real.sqrt_pos.2 hc
   linarith
 
-/-- Over `|t| > 1` the fibre of the real part on the unit circle is empty. -/
+/-- Over $`|t| > 1` the fibre of the real part on the unit circle is empty. -/
 theorem fiber_eq_empty_of_one_lt_abs {t : ℝ} (ht : 1 < |t|) :
     sphere (0 : ℂ) 1 ∩ (fun z : ℂ ↦ z.re) ⁻¹' {t} = ∅ := by
   rw [fiber_eq, image_eq_empty]
   refine eq_empty_of_forall_notMem fun s (hs : s ^ 2 = 1 - t ^ 2) ↦ ?_
   nlinarith [sq_nonneg s, sq_abs t, abs_nonneg t]
 
-/-- **The right side of the area formula.** The number of points of the circle over `t` integrates
-to `2 · 2 = 4` against Lebesgue measure, which is `H¹` on `ℝ`. -/
+/-- *The right side of the area formula.* The number of points of the circle over $`t` integrates
+to $`2 \cdot 2 = 4` against Lebesgue measure, which is $`H^1` on $`\mathbb{R}`. -/
 theorem lintegral_encard_fiber :
     ∫⁻ t, ((sphere (0 : ℂ) 1 ∩ (fun z : ℂ ↦ z.re) ⁻¹' {t}).encard : ℝ≥0∞) = 4 := by
   have h : (fun t ↦ ((sphere (0 : ℂ) 1 ∩ (fun z : ℂ ↦ z.re) ⁻¹' {t}).encard : ℝ≥0∞)) =ᵐ[volume]
@@ -180,21 +193,22 @@ theorem lintegral_encard_fiber :
   rw [lintegral_congr_ae h, lintegral_indicator_const measurableSet_Ioo, Real.volume_Ioo]
   norm_num
 
-/-- **Both sides of the area formula agree.** `∫_M J^M f dH¹ = ∫_ℝ #(M ∩ f⁻¹(t)) dt`. -/
+/-- *Both sides of the area formula agree.*
+$`\int_M J^M f \, dH^1 = \int_{\mathbb{R}} \#(M \cap f^{-1}(t)) \, dt`. -/
 theorem lintegral_tangentialJacobian_re_eq_lintegral_encard :
     ∫⁻ z in sphere (0 : ℂ) 1,
       ENNReal.ofReal (tangentialJacobian 1 (sphere (0 : ℂ) 1) (fun z : ℂ ↦ z.re) z) ∂μHE[1] =
       ∫⁻ t, ((sphere (0 : ℂ) 1 ∩ (fun z : ℂ ↦ z.re) ⁻¹' {t}).encard : ℝ≥0∞) := by
   rw [lintegral_tangentialJacobian_re, lintegral_encard_fiber]
 
-/-- The full derivative `Df = (1, 0)` of the real part, a map `ℝ² → ℝ`, is not injective, so its
-norm determinant is `0`. -/
+/-- The full derivative $`Df = (1, 0)` of the real part, a map $`\mathbb{R}^2 \to \mathbb{R}`, is
+not injective, so its norm determinant is $`0`. -/
 theorem normDet_reCLM : Complex.reCLM.toLinearMap.normDet = 0 :=
   LinearMap.normDet_eq_zero_iff_ker_ne_bot.2 fun h ↦ Complex.I_ne_zero <|
     (LinearMap.ker_eq_bot'.1 h) Complex.I (by simp)
 
-/-- Integrating the norm `1` of the full derivative `Df = (1, 0)` over the unit circle gives its
-length `2π`, not `4`. -/
+/-- Integrating the norm $`1` of the full derivative $`Df = (1, 0)` over the unit circle gives its
+length $`2\pi`, not $`4`. -/
 theorem lintegral_norm_reCLM :
     ∫⁻ _ in sphere (0 : ℂ) 1, ‖Complex.reCLM‖ₑ ∂μHE[1] = ENNReal.ofReal (2 * π) := by
   simp [Complex.euclideanHausdorffMeasure_sphere]

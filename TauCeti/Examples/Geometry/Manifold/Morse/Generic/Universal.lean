@@ -10,55 +10,56 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.SecondCountable
 import TauCeti.Geometry.Manifold.Morse.Generic.Universal.Differential
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Examples: generic functions are Morse, by the Sard–Smale theorem
 
-Let `M` be a compact smooth manifold without boundary, modelled on a finite-dimensional real
-space `E`, and `k ≥ 2` an integer. The example below checks that parametric transversality for
-Fredholm sections, `TauCeti.mem_residual_setOf_isRegularSectionParameter`, which rests on the
-Sard–Smale theorem, applies to the universal differential `S(x, f) = df_x`
-(`TauCeti.universalDifferential`), so that its regular parameters form a residual set of `C^k`
-functions. Its hypotheses hold as follows.
+Let $`M` be a compact smooth manifold without boundary, modelled on a finite-dimensional real space
+$`E`, and $`k \ge 2` an integer. The example below checks that parametric transversality for
+Fredholm sections, {name}`TauCeti.mem_residual_setOf_isRegularSectionParameter`, which rests on the
+Sard–Smale theorem, applies to the universal differential $`S(x, f) = df_x`
+({name}`TauCeti.universalDifferential`), so that its regular parameters form a residual set of
+$`C^k` functions. Its hypotheses hold as follows.
 
-* **Parameter space.** On the compact manifold `M` a finite chart atlas with compact pieces makes
-  `C^k(M, ℝ)` a Banach space (`ContMDiffMap.finiteAtlasNormedAddCommGroup`,
-  `ContMDiffMap.completeSpace_finiteAtlas`) whose topology is the weak Whitney topology.
-* **Regularity.** The universal differential is `C^(k-1)`, in particular `C¹`, as a map into the
-  cotangent bundle (`TauCeti.contMDiff_universalDifferential`).
-* **Fredholm slices of index zero.** For a fixed function `f`, the linearization of `x ↦ df_x`
-  at a point `x` maps the tangent space `T_x M` to the cotangent space `T*_x M`. Both have the
-  dimension of `E`, so it is Fredholm of index zero
-  (`TauCeti.index_sectionLinearization_of_finiteDimensional`), and Smale's regularity bound
-  `k - 1 > max (0, 0)` is `k ≥ 2`.
-* **Transversality.** The total linearization `(v, h) ↦ Hess_x f (v) + dh_x` is onto
-  (`TauCeti.surjective_sectionLinearization_universalDifferential`).
-* **Separability.** The universal zero set `{(x, f) | df_x = 0}` is second countable, as a subset
-  of the product of the compact manifold `M` with the separable space `C^k(M, ℝ)`
-  (`ContMDiffMap.secondCountableTopology_manifoldWeakWhitney_of_sigmaCompact`).
+* *Parameter space.* On the compact manifold $`M` a finite chart atlas with compact pieces makes
+  $`C^k(M, \mathbb{R})` a Banach space ({name}`ContMDiffMap.finiteAtlasNormedAddCommGroup`,
+  {name}`ContMDiffMap.completeSpace_finiteAtlas`) whose topology is the weak Whitney topology.
+* *Regularity.* The universal differential is $`C^{k-1}`, in particular $`C^1`, as a map into the
+  cotangent bundle ({name}`TauCeti.contMDiff_universalDifferential`).
+* *Fredholm slices of index zero.* For a fixed function $`f`, the linearization of $`x \mapsto df_x`
+  at a point $`x` maps the tangent space $`T_x M` to the cotangent space $`T^*_x M`. Both have the
+  dimension of $`E`, so it is Fredholm of index zero
+  ({name}`TauCeti.index_sectionLinearization_of_finiteDimensional`), and Smale's regularity bound
+  $`k - 1 > \max (0, 0)` is $`k \ge 2`.
+* *Transversality.* The total linearization $`(v, h) \mapsto \operatorname{Hess}_x f(v) + dh_x` is
+  onto ({name}`TauCeti.surjective_sectionLinearization_universalDifferential`).
+* *Separability.* The universal zero set $`\{(x, f) \mid df_x = 0\}` is second countable, as a
+  subset of the product of the compact manifold $`M` with the separable space $`C^k(M, \mathbb{R})`
+  ({name}`ContMDiffMap.secondCountableTopology_manifoldWeakWhitney_of_sigmaCompact`).
 
 The regular parameters of the universal differential are exactly the functions whose critical
-points are all nondegenerate (`TauCeti.isRegularSectionParameter_universalDifferential_iff`).
+points are all nondegenerate ({name}`TauCeti.isRegularSectionParameter_universalDifferential_iff`).
 
 This is the Banach-space route to the genericity of Morse functions. The same set is also open, by
-the persistence of nondegenerate critical points under `C²`-small perturbations
-(`TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`), and
-dense, by finitely many local linear perturbations, each made generic in one chart
-(`TauCeti.dense_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`). That
-route proves the stronger statement that the set is open and dense, from which its residuality
-already follows by `residual_of_dense_open`, and it also applies to smooth functions, whose space
-is not a Banach space. The route here proves only residuality, but it treats all functions at
-once, with no chart patching, and uses only that the universal differential is a `C¹` Fredholm
-section of index zero transverse to the zero section. This is the form in which genericity is
-proved for moduli spaces cut out by Fredholm sections, where no local linear perturbations are
-available.
+the persistence of nondegenerate critical points under $`C^2`-small perturbations
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Persistence")}`TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`),
+and dense, by finitely many local linear perturbations, each made generic in one chart
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Generic.Basic")}`TauCeti.dense_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`).
+That route proves the stronger statement that the set is open and dense, from which its residuality
+already follows by {name}`residual_of_dense_open`, and it also applies to smooth functions, whose
+space is not a Banach space. The route here proves only residuality, but it treats all functions at
+once, with no chart patching, and uses only that the universal differential is a $`C^1` Fredholm
+section of index zero transverse to the zero section. This is the form in which genericity is proved
+for moduli spaces cut out by Fredholm sections, where no local linear perturbations are available.
 
 ## References
 
-* S. Smale, *An infinite dimensional version of Sard's theorem*, Amer. J. Math. **87** (1965),
+* S. Smale, _An infinite dimensional version of Sard's theorem_, Amer. J. Math. *87* (1965),
   861–866.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, Appendix A.3 (universal sections and their regular parameters).
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix A.3 (universal sections and their regular parameters).
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
   §1 (genericity of Morse functions).
 -/
 

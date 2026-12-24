@@ -9,34 +9,45 @@ public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Basic
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the energy identity of a two-form on a product with a circle
 
-On a product `X = S¹ × Y` with unit vector field `T = ∂ₛ`, the unperturbed Seiberg–Witten
-equations give the integrated identity
-`0 = ‖∇_T ψ‖² + ‖B_A ψ‖² + ‖ι_T F_A‖² + 2π² ⟨c₁(L)², [X]⟩`. Its curvature terms come from the
-pointwise identity `2 ⟨ds ∧ ι_T F, F⁺⟩ dvol = |ι_T F|² dvol + (F ∧ F) / 2` for a real two-form `F`
-(`Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`). This file checks that identity
-on a two-form split along the circle, `F = ds ∧ a + b`, where `a` is a covector and `b` a
-two-vector of `Y`, as `F = i F_A` is for a connection pulled back to `X` up to its `ds`-component.
+On a product $`X = S^1 \times Y` with unit vector field $`T = \partial_s`, the unperturbed
+Seiberg–Witten equations give the integrated identity
+$`0 = \|\nabla_T \psi\|^2 + \|B_A \psi\|^2 + \|\iota_T F_A\|^2 + 2\pi^2 \langle c_1(L)^2, [X] \rangle`.
+Its curvature terms come from the pointwise identity
+$`2 \langle ds \land \iota_T F, F^+ \rangle \, \mathrm{dvol} = |\iota_T F|^2 \, \mathrm{dvol} + (F \land F) / 2`
+for a real two-form $`F` ({name}`Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`). This
+file checks that identity on a two-form split along the circle, $`F = ds \land a + b`, where $`a` is
+a covector and $`b` a two-vector of $`Y`, as $`F = i F_A` is for a connection pulled back to $`X` up
+to its $`ds`-component.
 
-Work in an oriented four-dimensional real inner product space `V` with a unit vector `s`, standing
-for `ds`, a vector `a ⟂ s` and a two-vector `b` with `s ⌟ b = 0`. Then, writing `s ∧ a` for
-`ιMulti ℝ 2 ![s, a]`:
+Work in an oriented four-dimensional real inner product space $`V` with a unit vector $`s`, standing
+for $`ds`, a vector $`a \perp s` and a two-vector $`b` with $`s \lrcorner b = 0`. Then, writing
+$`s \land a` for
+{forward_lean (ns := TauCeti.Examples.ProductEnergy)}`exteriorPower.ιMulti ℝ 2 ![(s : EuclideanSpace ℝ (Fin 4)), a]`:
 
-* `ι_T F = a`: the contraction of `F` by `s` is `a` (`twoVectorContraction_ιMulti_add_apply`);
-* `F ∧ F = 2 ds ∧ a ∧ b`: the squares of `s ∧ a` and of `b` vanish, the latter because `b` lives
-  on the three-dimensional complement of `s`, and the two-forms `s ∧ a` and `b` commute
-  (`TauCeti.ExteriorAlgebra.ι_mul_ι_add_mul_self`), so `vol (F ∧ F) = 2 vol (s ∧ a ∧ b)` for any
-  volume form `vol` (`wedgePairing_ιMulti_add_self`);
-* hence `2 ⟨ds ∧ a, F⁺⟩ dvol = |a|² dvol + ds ∧ a ∧ b`, with `2 F⁺ = F + ⋆F`
-  (`inner_ιMulti_add_hodgeStar_ιMulti_add`): both sides of the pointwise identity equal
-  `|a|² dvol + ds ∧ a ∧ b`.
+* $`\iota_T F = a`: the contraction of $`F` by $`s` is $`a`
+  ({forward (full := TauCeti.Examples.ProductEnergy.twoVectorContraction_ιMulti_add_apply)}`twoVectorContraction_ιMulti_add_apply`);
+* $`F \land F = 2 ds \land a \land b`: the squares of $`s \land a` and of $`b` vanish, the latter
+  because $`b` lives on the three-dimensional complement of $`s`, and the two-forms $`s \land a` and
+  $`b` commute ({name}`TauCeti.ExteriorAlgebra.ι_mul_ι_add_mul_self`), so
+  $`\operatorname{vol} (F \land F) = 2 \operatorname{vol} (s \land a \land b)` for any volume form
+  $`\operatorname{vol}`
+  ({forward (full := TauCeti.Examples.ProductEnergy.wedgePairing_ιMulti_add_self)}`wedgePairing_ιMulti_add_self`);
+* hence
+  $`2 \langle ds \land a, F^+ \rangle \, \mathrm{dvol} = |a|^2 \, \mathrm{dvol} + ds \land a \land b`,
+  with $`2 F^+ = F + \star F`
+  ({forward (full := TauCeti.Examples.ProductEnergy.inner_ιMulti_add_hodgeStar_ιMulti_add)}`inner_ιMulti_add_hodgeStar_ιMulti_add`):
+  both sides of the pointwise identity equal $`|a|^2 \, \mathrm{dvol} + ds \land a \land b`.
 
 ## References
 
-* S. Baldridge, *Seiberg–Witten invariants, orbifolds, and circle actions*, Trans. Amer. Math.
+* S. Baldridge, _Seiberg–Witten invariants, orbifolds, and circle actions_, Trans. Amer. Math.
   Soc. 355 (2003), 1669–1697.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
@@ -53,8 +64,8 @@ namespace TauCeti.Examples.ProductEnergy
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {s a : V} {b : ⋀[ℝ]^2 V}
 
-/-- **`ι_T F = a`.** If `s` is a unit vector, `a ⟂ s` and `s ⌟ b = 0`, then the contraction of
-`F = s ∧ a + b` by `s` is `a`. -/
+/-- *$`\iota_T F = a`.* If {lean}`s` is a unit vector, $`a \perp s` and $`s \lrcorner b = 0`, then
+the contraction of $`F = s \land a + b` by {lean}`s` is {lean}`a`. -/
 theorem twoVectorContraction_ιMulti_add_apply (hs : ‖s‖ = 1) (hsa : ⟪s, a⟫ = 0)
     (hb : twoVectorContraction b s = 0) :
     twoVectorContraction (ιMulti ℝ 2 ![s, a] + b) s = a := by
@@ -63,8 +74,9 @@ theorem twoVectorContraction_ιMulti_add_apply (hs : ‖s‖ = 1) (hsa : ⟪s, a
 
 variable [FiniteDimensional ℝ V]
 
-/-- **`F ∧ F = 2 ds ∧ a ∧ b`.** In a four-dimensional space with a volume equivalence `vol`, if
-`s ≠ 0` and `s ⌟ b = 0`, then `F = s ∧ a + b` satisfies `vol (F ∧ F) = 2 vol (s ∧ a ∧ b)`. -/
+/-- *$`F \land F = 2 ds \land a \land b`.* In a four-dimensional space with a volume equivalence
+{lean}`vol`, if $`s \ne 0` and $`s \lrcorner b = 0`, then $`F = s \land a + b` satisfies
+$`\operatorname{vol} (F \land F) = 2 \operatorname{vol} (s \land a \land b)`. -/
 theorem wedgePairing_ιMulti_add_self (vol : ⋀[ℝ]^(finrank ℝ V) V ≃ₗ[ℝ] ℝ)
     (hkk : 2 + 2 = finrank ℝ V) (hs : s ≠ 0) (hb : twoVectorContraction b s = 0) :
     wedgePairing vol hkk (ιMulti ℝ 2 ![s, a] + b) (ιMulti ℝ 2 ![s, a] + b) =
@@ -86,10 +98,13 @@ theorem wedgePairing_ιMulti_add_self (vol : ⋀[ℝ]^(finrank ℝ V) V ≃ₗ[�
 
 variable {n : ℕ} [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n))
 
-/-- **The pointwise energy identity for `F = ds ∧ a + b`.** In an oriented four-dimensional space,
-if `s` is a unit vector, `a ⟂ s` and `s ⌟ b = 0`, then `F = s ∧ a + b` satisfies
-`⟪s ∧ a, F + ⋆F⟫ = ‖a‖² + vol (s ∧ a ∧ b)`: both sides of
-`2 ⟨ds ∧ ι_T F, F⁺⟩ dvol = |ι_T F|² dvol + (F ∧ F) / 2` equal `|a|² dvol + ds ∧ a ∧ b`. -/
+/-- *The pointwise energy identity for $`F = ds \land a + b`.* In an oriented four-dimensional
+space, if {lean}`s` is a unit vector, $`a \perp s` and $`s \lrcorner b = 0`, then
+$`F = s \land a + b` satisfies
+$`\langle s \land a, F + \star F \rangle = \|a\|^2 + \operatorname{vol}(s \land a \land b)`: both
+sides of
+$`2 \langle ds \land \iota_T F, F^+ \rangle \, \mathrm{dvol} = |\iota_T F|^2 \, \mathrm{dvol} + (F \land F) / 2`
+equal $`|a|^2 \, \mathrm{dvol} + ds \land a \land b`. -/
 theorem inner_ιMulti_add_hodgeStar_ιMulti_add (hkk : 2 + 2 = finrank ℝ V) (hs : ‖s‖ = 1)
     (hsa : ⟪s, a⟫ = 0) (hb : twoVectorContraction b s = 0) :
     ⟪ιMulti ℝ 2 ![s, a], ιMulti ℝ 2 ![s, a] + b + o.hodgeStar hkk (ιMulti ℝ 2 ![s, a] + b)⟫ =

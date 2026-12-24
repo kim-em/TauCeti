@@ -12,19 +12,21 @@ public import TauCeti.Combinatorics.Graph.Union
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.BlockCut.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # The block–cut tree of two triangles sharing a vertex
 
 This file computes the vertex blocks, the cut vertices and the block–cut tree of the multigraph
-formed by the triangles `0 — 1 — 2` and `0 — 3 — 4`, which share the vertex `0`, together with a
-loop at `0`. Its vertex blocks are the two triangles, its only cut vertex is `0`, and its
-block–cut graph is isomorphic to the path on three vertices, with the cut vertex `0` between the
-two blocks.
+formed by the triangles $`0 \,\text{—}\, 1 \,\text{—}\, 2` and $`0 \,\text{—}\, 3 \,\text{—}\, 4`,
+which share the vertex $`0`, together with a loop at $`0`. Its vertex blocks are the two triangles,
+its only cut vertex is $`0`, and its block–cut graph is isomorphic to the path on three vertices,
+with the cut vertex $`0` between the two blocks.
 
 The loop illustrates the vertex-block convention for multigraphs. Vertex blocks are the blocks of
 the underlying simple graph, so the loop does not change them, and the loop lies in the subgraph
 induced by each of the two blocks. Whereas every nonloop edge lies in a unique vertex block
-(`Graph.IsLink.existsUnique_isBlock_superset_pair`), loops at a cut vertex are therefore not
+({name}`Graph.IsLink.existsUnique_isBlock_superset_pair`), loops at a cut vertex are therefore not
 partitioned among the vertex blocks.
 -/
 
@@ -40,24 +42,24 @@ private def loopPart : Graph (Fin 5) (Sym2 (Fin 5)) := Graph.bouquet 0 {s(0, 0)}
 private theorem edgeSets_disjoint : Disjoint E(trianglesSharingVertexGraph) E(loopPart) := by
   simp [loopPart]
 
-/-- The triangles `0 — 1 — 2` and `0 — 3 — 4` sharing the vertex `0`, with a loop `s(0, 0)` at
-the shared vertex. -/
+/-- The triangles $`0 \,\text{—}\, 1 \,\text{—}\, 2` and $`0 \,\text{—}\, 3 \,\text{—}\, 4` sharing
+the vertex $`0`, with a loop $`s(0, 0)` at the shared vertex. -/
 def graph : Graph (Fin 5) (Sym2 (Fin 5)) :=
   (Graph.Compatible.of_disjoint_edgeSet edgeSets_disjoint).union
 
-/-- Every element of `Fin 5` is an actual vertex of `graph`. -/
+/-- Every element of {lean}`Fin 5` is an actual vertex of {name}`graph`. -/
 @[simp]
 theorem mem_vertexSet (i : Fin 5) : i ∈ V(graph) := by
   simp [graph]
 
-/-- An element of `Fin 5`, viewed as an actual vertex of `graph`. -/
+/-- An element of {lean}`Fin 5`, viewed as an actual vertex of {name}`graph`. -/
 abbrev vertex (i : Fin 5) : V(graph) := ⟨i, mem_vertexSet i⟩
 
-/-- The edge `s(0, 0)` is a loop of `graph` at the shared vertex. -/
+/-- The edge $`s(0, 0)` is a loop of {name}`graph` at the shared vertex. -/
 theorem isLoopAt : graph.IsLoopAt s(0, 0) 0 := by
   simp [graph, loopPart]
 
-/-- The underlying simple graph of `graph` forgets the loop: it is the simple graph of the two
+/-- The underlying simple graph of {name}`graph` forgets the loop: it is the simple graph of the two
 triangles. -/
 theorem toSimpleGraph_adj {x y : V(graph)} :
     graph.toSimpleGraph.Adj x y ↔ trianglesSharingVertex.Adj x y := by
@@ -67,10 +69,12 @@ theorem toSimpleGraph_adj {x y : V(graph)} :
   exact ⟨fun ⟨hxy, h⟩ ↦ h.resolve_right fun ⟨hx, hy⟩ ↦ hxy (Subtype.ext (hx.trans hy.symm)),
     fun h ↦ ⟨fun hxy ↦ h.ne (congrArg Subtype.val hxy), Or.inl h⟩⟩
 
-/-- The first triangle `0 — 1 — 2`, as a set of actual vertices of `graph`. -/
+/-- The first triangle $`0 \,\text{—}\, 1 \,\text{—}\, 2`, as a set of actual vertices of
+{name}`graph`. -/
 def firstTriangle : Set V(graph) := Subtype.val ⁻¹' {0, 1, 2}
 
-/-- The second triangle `0 — 3 — 4`, as a set of actual vertices of `graph`. -/
+/-- The second triangle $`0 \,\text{—}\, 3 \,\text{—}\, 4`, as a set of actual vertices of
+{name}`graph`. -/
 def secondTriangle : Set V(graph) := Subtype.val ⁻¹' {0, 3, 4}
 
 @[simp]
@@ -88,10 +92,10 @@ theorem firstTriangle_ne_secondTriangle : firstTriangle ≠ secondTriangle := by
   have h1 : vertex 1 ∈ secondTriangle := h ▸ by simp
   simp at h1
 
-/-! ### Vertex blocks -/
+/-! ## Vertex blocks -/
 
-/-- The vertices of a triangle of `graph` through `0` form a vertex block, because any two of them
-are adjacent and no edge leaves the triangle except at `0`. -/
+/-- The vertices of a triangle of {name}`graph` through $`0` form a vertex block, because any two of
+them are adjacent and no edge leaves the triangle except at $`0`. -/
 private theorem isBlock_preimage {S : Set (Fin 5)} {a : Fin 5} (ha : a ∈ S) (ha0 : a ≠ 0)
     (h0 : 0 ∈ S) (hS : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → trianglesSharingVertex.Adj i j)
     (hclosed : ∀ i ∈ S, ∀ j, i ≠ 0 → trianglesSharingVertex.Adj i j → j ∈ S) :
@@ -142,7 +146,7 @@ private theorem adj_mem_triangle {x y : V(graph)} (h : graph.toSimpleGraph.Adj x
     decide
   exact key x.val y.val (toSimpleGraph_adj.mp h)
 
-/-- **The vertex blocks of `graph`** are exactly the two triangles. -/
+/-- *The vertex blocks of {name}`graph`* are exactly the two triangles. -/
 theorem isBlock_iff {B : Set V(graph)} :
     graph.IsBlock B ↔ B = firstTriangle ∨ B = secondTriangle := by
   refine ⟨fun hB ↦ ?_, ?_⟩
@@ -163,7 +167,7 @@ theorem isBlock_iff {B : Set V(graph)} :
   · rintro (rfl | rfl)
     exacts [isBlock_firstTriangle, isBlock_secondTriangle]
 
-/-- **The cut vertices of `graph`.** The shared vertex `0` is the only cut vertex. -/
+/-- *The cut vertices of {name}`graph`.* The shared vertex $`0` is the only cut vertex. -/
 theorem isCutVertex_iff {i : Fin 5} : graph.IsCutVertex i ↔ i = 0 := by
   refine (Graph.isCutVertex_iff_exists_isBlock_ne (v := vertex i)).trans ⟨?_, ?_⟩
   · rintro ⟨B, C, hB, hC, hBC, hiB, hiC⟩
@@ -186,7 +190,7 @@ def firstBlock : graph.toSimpleGraph.BlockVertex := ⟨firstTriangle, isBlock_fi
 /-- The second triangle, as a block vertex of the block–cut graph. -/
 def secondBlock : graph.toSimpleGraph.BlockVertex := ⟨secondTriangle, isBlock_secondTriangle⟩
 
-/-- The shared vertex `0`, as a cut vertex of the block–cut graph. -/
+/-- The shared vertex $`0`, as a cut vertex of the block–cut graph. -/
 def sharedCutVertex : graph.toSimpleGraph.CutVertex :=
   ⟨vertex 0, (Graph.isCutVertex_iff_toSimpleGraph_isCutVertex _).mp (isCutVertex_iff.mpr rfl)⟩
 
@@ -219,9 +223,9 @@ private theorem blockCutVertexOfFin_bijective : Function.Bijective blockCutVerte
       subst hcut
       exact ⟨1, rfl⟩
 
-/-- **The block–cut tree of `graph`** is the path `firstBlock — sharedCutVertex — secondBlock`:
-the path graph on three vertices is isomorphic to the block–cut graph, sending `0`, `1`, `2` to
-the first triangle, the shared vertex `0` and the second triangle. -/
+/-- *The block–cut tree of {name}`graph`* is the path {name}`firstBlock` — {name}`sharedCutVertex` —
+{name}`secondBlock`: the path graph on three vertices is isomorphic to the block–cut graph, sending
+$`0`, $`1`, $`2` to the first triangle, the shared vertex $`0` and the second triangle. -/
 noncomputable def pathGraphIsoBlockCutGraph :
     pathGraph 3 ≃g graph.toSimpleGraph.blockCutGraph where
   toEquiv := .ofBijective _ blockCutVertexOfFin_bijective
@@ -241,15 +245,15 @@ theorem pathGraphIsoBlockCutGraph_one : pathGraphIsoBlockCutGraph 1 = .inr share
 theorem pathGraphIsoBlockCutGraph_two : pathGraphIsoBlockCutGraph 2 = .inl secondBlock :=
   (rfl)
 
-/-- The block–cut graph of `graph` is a tree. -/
+/-- The block–cut graph of {name}`graph` is a tree. -/
 theorem blockCutGraph_isTree : graph.toSimpleGraph.blockCutGraph.IsTree :=
   pathGraphIsoBlockCutGraph.isTree_iff.mp (isTree_pathGraph_add_one 2)
 
 /-! ### The loop and the vertex-block convention -/
 
-/-- The loop at the cut vertex `0` lies in the subgraph induced by every vertex block of `graph`.
-Since the two triangles are distinct vertex blocks, the vertex blocks do not partition the loops of
-`graph`. -/
+/-- The loop at the cut vertex $`0` lies in the subgraph induced by every vertex block of
+{name}`graph`. Since the two triangles are distinct vertex blocks, the vertex blocks do not
+partition the loops of {name}`graph`. -/
 theorem isLoopAt_induce_of_isBlock {B : Set V(graph)} (hB : graph.IsBlock B) :
     (graph.induce (Subtype.val '' B)).IsLoopAt s(0, 0) 0 := by
   have h0 : vertex 0 ∈ B := by

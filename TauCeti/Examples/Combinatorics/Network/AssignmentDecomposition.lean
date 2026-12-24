@@ -11,12 +11,14 @@ import Mathlib.Tactic.FinCases
 public import Mathlib.Data.Fin.VecNotation
 public import TauCeti.Combinatorics.Network.Decomposition
 
+set_option doc.verso true
+
 /-!
 # A path--cycle decomposition with several supplies and demands
 
-This example decomposes a nonnegative integer assignment on five vertices. Vertices `0` and `1`
-each supply three units, vertices `3` and `4` each demand three units, and vertex `2` is balanced.
-The assignment contains a positive two-arrow cycle between `2` and `3`.
+This example decomposes a nonnegative integer assignment on five vertices. Vertices $`0` and $`1`
+each supply three units, vertices $`3` and $`4` each demand three units, and vertex $`2` is
+balanced. The assignment contains a positive two-arrow cycle between $`2` and $`3`.
 
 Four weighted paths account for all supply and demand, while one weighted cycle accounts for the
 remaining circulation. The example checks the assignment arrow by arrow, computes every vertex

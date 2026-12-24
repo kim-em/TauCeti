@@ -8,20 +8,23 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the smooth-function module of sections
 
 The smooth sections of a real vector bundle form a module over the smooth real functions, acting
-pointwise by `(f • s)(x) = f(x) • s(x)` (`ContMDiffSection.instModuleContMDiffMap`), and the
-constant functions act through the real scalar action. These checks compute the action on the
-trivial real line `ℝ × ℝ → ℝ` and on bundles of rank zero.
+pointwise by $`(f \cdot s)(x) = f(x) \cdot s(x)` ({name}`ContMDiffSection.instModuleContMDiffMap`),
+and the constant functions act through the real scalar action. These checks compute the action on
+the trivial real line $`\mathbb{R} \times \mathbb{R} \to \mathbb{R}` and on bundles of rank zero.
 
-* **The action is pointwise.** For `f(x) = 2 + x` and `s(x) = x`, `(f • s)(3) = 5 · 3 = 15`.
-  Multiplying by the constant `2`, the value of `f` at `0`, would give `6` instead.
-* **Constant functions act as scalars.** Multiplication by the constant function `2` is the real
-  scalar multiplication `(2 : ℝ) • s`, with value `6` at `3`. The restriction to the open
-  interval `(2, 4)` (`ContMDiffSection.restrict`) keeps this value at `3`.
-* **Rank zero.** If the model fibre has dimension zero, every section and every product of a
+* *The action is pointwise.* For $`f(x) = 2 + x` and $`s(x) = x`,
+  $`(f \cdot s)(3) = 5 \cdot 3 = 15`. Multiplying by the constant $`2`, the value of $`f` at $`0`,
+  would give $`6` instead.
+* *Constant functions act as scalars.* Multiplication by the constant function $`2` is the real
+  scalar multiplication $`(2 : \mathbb{R}) \cdot s`, with value $`6` at $`3`. The restriction to the
+  open interval $`(2, 4)` ({name}`ContMDiffSection.restrict`) keeps this value at $`3`.
+* *Rank zero.* If the model fibre has dimension zero, every section and every product of a
   function with a section is zero at every point.
 -/
 
@@ -34,7 +37,7 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.SectionModuleExample
 
-/-- The section `s(x) = x` of the trivial real line over `ℝ`. -/
+/-- The section $`s(x) = x` of the trivial real line over $`\mathbb{R}`. -/
 def coordSection : Cₛ^∞⟮𝓘(ℝ); ℝ, Bundle.Trivial ℝ ℝ⟯ :=
   ContMDiffSection.trivialEquiv.symm ContMDiffMap.id
 
@@ -42,7 +45,7 @@ def coordSection : Cₛ^∞⟮𝓘(ℝ); ℝ, Bundle.Trivial ℝ ℝ⟯ :=
 theorem coordSection_apply (x : ℝ) : coordSection x = x := by
   simp [coordSection]
 
-/-- The smooth function `f(x) = 2 + x` on `ℝ`. -/
+/-- The smooth function $`f(x) = 2 + x` on $`\mathbb{R}`. -/
 def twoAddCoord : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ :=
   ContMDiffMap.const 2 + ContMDiffMap.id
 
@@ -50,14 +53,14 @@ def twoAddCoord : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯ :=
 theorem twoAddCoord_apply (x : ℝ) : twoAddCoord x = 2 + x := by
   simp [twoAddCoord]
 
-/-- The open interval `(2, 4)` of `ℝ`. -/
+/-- The open interval $`(2, 4)` of $`\mathbb{R}`. -/
 def twoFour : Opens ℝ :=
   ⟨Set.Ioo 2 4, isOpen_Ioo⟩
 
 theorem three_mem_twoFour : (3 : ℝ) ∈ twoFour := by
   norm_num [twoFour]
 
-/-- Multiplication by the constant function `2` gives `6` at `3`. -/
+/-- Multiplication by the constant function $`2` gives $`6` at $`3`. -/
 theorem const_two_smul_coordSection_three :
     ((ContMDiffMap.const 2 : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) • coordSection) 3 = 6 := by
   norm_num
@@ -66,7 +69,7 @@ end TauCeti.SectionModuleExample
 
 open TauCeti.SectionModuleExample
 
-/-! ### The action is pointwise -/
+/-! ## The action is pointwise -/
 
 -- `(f • s)(3) = f(3) s(3) = 5 · 3 = 15`.
 example : (twoAddCoord • coordSection) 3 = 15 := by

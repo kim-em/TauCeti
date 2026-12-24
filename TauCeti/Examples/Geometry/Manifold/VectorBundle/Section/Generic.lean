@@ -11,13 +11,15 @@ import TauCeti.Geometry.Manifold.VectorBundle.Subbundle
 import TauCeti.Topology.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples: regular sections avoiding prescribed points
 
 The canonical real theorem applies to arbitrary compact complex bases through their underlying
 real structure. These clients retain the actual section, its differentiability order, surjective
 linearization at every zero, finite zero set and full avoidance conclusions. They include smooth
-sections on the Riemann sphere, native `C¹` real bundles modelled on a complex line, and
+sections on the Riemann sphere, native $`C^1` real bundles modelled on a complex line, and
 order-zero, rank-zero and empty-base endpoints.
 -/
 

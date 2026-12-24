@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.SelfHom.Transport
 
+set_option doc.verso true
+
 /-!
 # Checks for the transport of self-morphism sheaves along isomorphisms of objects
 
@@ -15,14 +17,14 @@ public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.SelfHom.Transp
 * The forward transport followed by its inverse recovers every section.
 * Three composable isomorphisms satisfy the cocycle equation for the transport natural
   isomorphisms.
-* The functor on the core of the fibre sends `x` to the fibre morphism sheaf functor at `x`.
+* The functor on the core of the fibre sends $`x` to the fibre morphism sheaf functor at $`x`.
 * The self transport is the endpoint transport along the same isomorphism at both endpoints.
-* If the sections of `H_x(X)` over a slice object are empty, so are those of `H_{x'}(X)`.
+* If the sections of $`H_x(X)` over a slice object are empty, so are those of $`H_{x'}(X)`.
 
 For groupoid fibres:
 
-* Transport around any automorphism of `x` is the identity.
-* Two isomorphisms `x ≅ x'` induce equal transport isomorphisms, with equal inverses.
+* Transport around any automorphism of $`x` is the identity.
+* Two isomorphisms $`x \cong x'` induce equal transport isomorphisms, with equal inverses.
 * Two distinct parallel arrows of the core have the same image, so the functor on the core is not
   faithful as soon as the fibre has an object with a nontrivial automorphism.
 -/

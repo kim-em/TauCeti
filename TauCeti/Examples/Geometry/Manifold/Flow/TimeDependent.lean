@@ -9,20 +9,23 @@ public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # Examples: explicit time-dependent flows on the real line
 
 Two explicit fields on the real line test the maximal time-dependent flow
-`TauCeti.timeDependentFlowOf` and its domain `TauCeti.timeDependentFlowDomain`.
+{name}`TauCeti.timeDependentFlowOf` and its domain {name}`TauCeti.timeDependentFlowDomain`.
 
-* For the field `X_t(y) = y²`, the flow is `φ_{s,t}(x) = x / (1 - (t - s) x)`, defined exactly
-  when `(t - s) x < 1`. At `x = 1` and `s = 0` the solution has a pole at `t = 1`: it exists on
-  `[0, 1)` but not at time `1`, so local existence alone does not give a flow through `[0, 1]`.
-  The solution leaves every compact set before the pole, as the escape criterion
-  `TauCeti.mem_timeDependentFlowDomain_of_isCompact_of_mapsTo_Ico` requires. At `x = 0` the
-  solution is constantly `0`.
-* For the field `X_t(y) = t`, the flow is `φ_{s,t}(x) = x + (t² - s²) / 2`, defined at all times,
-  and the two-time composition law adds the increments `(r² - s²) / 2` and `(t² - r²) / 2`.
+* For the field $`X_t(y) = y^2`, the flow is $`\varphi_{s,t}(x) = x / (1 - (t - s) x)`, defined
+  exactly when $`(t - s) x < 1`. At $`x = 1` and $`s = 0` the solution has a pole at $`t = 1`: it
+  exists on $`[0, 1)` but not at time $`1`, so local existence alone does not give a flow through
+  $`[0, 1]`. The solution leaves every compact set before the pole, as the escape criterion
+  {name}`TauCeti.mem_timeDependentFlowDomain_of_isCompact_of_mapsTo_Ico` requires. At $`x = 0` the
+  solution is constantly $`0`.
+* For the field $`X_t(y) = t`, the flow is $`\varphi_{s,t}(x) = x + (t^2 - s^2) / 2`, defined at all
+  times, and the two-time composition law adds the increments $`(r^2 - s^2) / 2` and
+  $`(t^2 - r^2) / 2`.
 -/
 
 public section
@@ -32,19 +35,20 @@ open scoped Manifold
 
 namespace TauCeti.Examples.TimeDependentFlow
 
-/-! ### The field `y ↦ y²` -/
+/-! ## The field $`y \mapsto y^2` -/
 
-/-- The time-independent field `y ↦ y²` on the real line. -/
+/-- The time-independent field $`y \mapsto y^2` on the real line. -/
 def sqField : ℝ → (y : ℝ) → TangentSpace 𝓘(ℝ, ℝ) y := fun _ y ↦ (y ^ 2 : ℝ)
 
-/-- The field `y ↦ y²` is jointly `C¹`. -/
+/-- The field $`y \mapsto y^2` is jointly $`C^1`. -/
 private theorem contMDiff_sqField :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent 1
       (fun p : ℝ × ℝ ↦ (⟨p.2, sqField p.1 p.2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) :=
   contMDiff_tangentBundle_mk_modelSpace contMDiff_snd
     ((contDiff_id.pow 2).contMDiff.comp contMDiff_snd)
 
-/-- Where `(u - s) x < 1`, the curve `u ↦ x / (1 - (u - s) x)` solves `γ' = γ²`. -/
+/-- Where $`(u - s) x < 1`, the curve $`u \mapsto x / (1 - (u - s) x)` solves $`\gamma' = \gamma^2`.
+-/
 private theorem hasMFDerivAt_sqSolution {s x u : ℝ} (hu : (u - s) * x < 1) :
     HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun u ↦ x / (1 - (u - s) * x)) u
       ((1 : ℝ →L[ℝ] ℝ).smulRight (sqField u (x / (1 - (u - s) * x)))) := by
@@ -55,8 +59,8 @@ private theorem hasMFDerivAt_sqSolution {s x u : ℝ} (hu : (u - s) * x < 1) :
     ((hasDerivAt_const u x).div hd hne).congr_deriv (by rw [div_pow]; ring)
   exact h.hasFDerivAt.hasMFDerivAt
 
-/-- On an open interval containing `s` on which `(u - s) x < 1`, the flow of `y ↦ y²` from `x` at
-time `s` is `x / (1 - (u - s) x)`. -/
+/-- On an open interval containing {lean}`s` on which $`(u - s) x < 1`, the flow of $`y \mapsto y^2`
+from {lean}`x` at time {lean}`s` is {lean}`x / (1 - (u - s) * x)`. -/
 private theorem timeDependentFlowOf_sqField_of_mem_Ioo {s x u a b : ℝ}
     (hab : ∀ v ∈ Ioo a b, (v - s) * x < 1) (hs : s ∈ Ioo a b) (hu : u ∈ Ioo a b) :
     timeDependentFlowOf sqField s u x = x / (1 - (u - s) * x) := by
@@ -64,7 +68,8 @@ private theorem timeDependentFlowOf_sqField_of_mem_Ioo {s x u a b : ℝ}
     (γ := fun u ↦ x / (1 - (u - s) * x)) (fun v hv ↦ hasMFDerivAt_sqSolution (hab v hv)) hs hu
   simpa using h
 
-/-- If `(t - s) x < 1`, then `s` and `t` lie in an open interval on which `(u - s) x < 1`. -/
+/-- If $`(t - s) x < 1`, then {lean}`s` and {lean}`t` lie in an open interval on which
+$`(u - s) x < 1`. -/
 private theorem exists_Ioo_of_mul_lt_one {s t x : ℝ} (h : (t - s) * x < 1) :
     ∃ a b, s ∈ Ioo a b ∧ t ∈ Ioo a b ∧ ∀ u ∈ Ioo a b, (u - s) * x < 1 := by
   rcases lt_trichotomy x 0 with hx | rfl | hx
@@ -81,8 +86,9 @@ private theorem exists_Ioo_of_mul_lt_one {s t x : ℝ} (h : (t - s) * x < 1) :
       ⟨by linarith [min_le_right s t], by linarith⟩, fun u hu ↦ ?_⟩
     exact (lt_div_iff₀ hx).1 (by linarith [hu.2])
 
-/-- If `(u - s) x < 1` on an open interval `J` containing `s`, and the flow of `y ↦ y²` from `x` at
-time `s` is defined at a time `u₀` in the closure of `J`, then `(1 - (u₀ - s) x) φ_{s,u₀}(x) = x`.
+/-- If $`(u - s) x < 1` on an open interval $`J` containing {lean}`s`, and the flow of
+$`y \mapsto y^2` from {lean}`x` at time {lean}`s` is defined at a time {lean}`u₀` in the closure of
+$`J`, then $`(1 - (u_0 - s) x) \varphi_{s,u_0}(x) = x`.
 -/
 private theorem mul_timeDependentFlowOf_sqField_eq {s x u₀ a b : ℝ}
     (hab : ∀ v ∈ Ioo a b, (v - s) * x < 1) (hs : s ∈ Ioo a b) (hu₀ : u₀ ∈ closure (Ioo a b))
@@ -100,9 +106,9 @@ private theorem mul_timeDependentFlowOf_sqField_eq {s x u₀ a b : ℝ}
     field_simp
   simpa using closure_mono himage (hc.continuousWithinAt.mem_closure_image hu₀)
 
-/-- Past the pole the flow of `y ↦ y²` is not defined: if `(t - s) x ≥ 1`, then the pole
-`u₀ = s + 1 / x` lies between `s` and `t`, and the identity `(1 - (u - s) x) φ_{s,u}(x) = x` before
-the pole would give `0 = x` at it. -/
+/-- Past the pole the flow of $`y \mapsto y^2` is not defined: if $`(t - s) x \ge 1`, then the pole
+$`u_0 = s + 1 / x` lies between {lean}`s` and {lean}`t`, and the identity
+$`(1 - (u - s) x) \varphi_{s,u}(x) = x` before the pole would give $`0 = x` at it. -/
 private theorem notMem_timeDependentFlowDomain_sqField {s t x : ℝ} (hlt : 1 ≤ (t - s) * x) :
     ((s, t), x) ∉ timeDependentFlowDomain sqField := by
   intro h
@@ -140,8 +146,8 @@ private theorem notMem_timeDependentFlowDomain_sqField {s t x : ℝ} (hlt : 1 �
     rw [hpole, sub_self, zero_mul] at heq
     exact hx.ne' heq.symm
 
-/-- **The flow of `y ↦ y²` is defined exactly before the pole**: the solution through `x` at time
-`s` exists at time `t` exactly when `(t - s) x < 1`. -/
+/-- *The flow of $`y \mapsto y^2` is defined exactly before the pole*: the solution through
+{lean}`x` at time {lean}`s` exists at time {lean}`t` exactly when $`(t - s) x < 1`. -/
 theorem mem_timeDependentFlowDomain_sqField_iff {s t x : ℝ} :
     ((s, t), x) ∈ timeDependentFlowDomain sqField ↔ (t - s) * x < 1 := by
   refine ⟨fun h ↦ not_le.1 fun hlt ↦ notMem_timeDependentFlowDomain_sqField hlt h, fun h ↦ ?_⟩
@@ -149,8 +155,8 @@ theorem mem_timeDependentFlowDomain_sqField_iff {s t x : ℝ} :
   have hγ (u : ℝ) (hu : u ∈ Ioo a b) := hasMFDerivAt_sqSolution (s := s) (x := x) (hab u hu)
   simpa using mem_timeDependentFlowDomain_of_hasMFDerivAt (X := sqField) hγ hs ht
 
-/-- **The flow of `y ↦ y²`** from time `s` to time `t` is `x ↦ x / (1 - (t - s) x)`, wherever
-it is defined. -/
+/-- *The flow of $`y \mapsto y^2`* from time {lean}`s` to time {lean}`t` is
+$`x \mapsto x / (1 - (t - s) x)`, wherever it is defined. -/
 theorem timeDependentFlowOf_sqField {s t x : ℝ} (h : (t - s) * x < 1) :
     timeDependentFlowOf sqField s t x = x / (1 - (t - s) * x) := by
   obtain ⟨a, b, hs, ht, hab⟩ := exists_Ioo_of_mul_lt_one h
@@ -177,18 +183,18 @@ example {K : Set ℝ} (hK : IsCompact K) :
 example (s t : ℝ) : timeDependentFlowOf sqField s t 0 = 0 := by
   simp [timeDependentFlowOf_sqField]
 
-/-! ### The field `X_t = t` -/
+/-! ### The field $`X_t = t` -/
 
-/-- The time-dependent field `X_t(y) = t` on the real line. -/
+/-- The time-dependent field $`X_t(y) = t` on the real line. -/
 def clockField : ℝ → (y : ℝ) → TangentSpace 𝓘(ℝ, ℝ) y := fun t _ ↦ (t : ℝ)
 
-/-- The field `X_t = t` is jointly `C¹`. -/
+/-- The field $`X_t = t` is jointly $`C^1`. -/
 private theorem contMDiff_clockField :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent 1
       (fun p : ℝ × ℝ ↦ (⟨p.2, clockField p.1 p.2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) :=
   contMDiff_tangentBundle_mk_modelSpace contMDiff_snd contMDiff_fst
 
-/-- The curve `u ↦ x + (u² - s²) / 2` solves `γ' = u`. -/
+/-- The curve $`u \mapsto x + (u^2 - s^2) / 2` solves $`\gamma' = u`. -/
 private theorem hasMFDerivAt_clockSolution (s x u : ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun u ↦ x + (u ^ 2 - s ^ 2) / 2) u
       ((1 : ℝ →L[ℝ] ℝ).smulRight (clockField u (x + (u ^ 2 - s ^ 2) / 2))) := by
@@ -196,7 +202,7 @@ private theorem hasMFDerivAt_clockSolution (s x u : ℝ) :
     simpa using (((hasDerivAt_pow 2 u).sub_const (s ^ 2)).div_const 2).const_add x
   exact h.hasFDerivAt.hasMFDerivAt
 
-/-- **The flow of `X_t = t` is defined at all times.** -/
+/-- *The flow of $`X_t = t` is defined at all times.* -/
 theorem timeDependentFlowDomain_clockField : timeDependentFlowDomain clockField = univ := by
   refine eq_univ_of_forall fun ⟨⟨s, t⟩, x⟩ ↦ ?_
   simpa using mem_timeDependentFlowDomain_of_hasMFDerivAt (X := clockField) (s := s) (t := t)
@@ -204,7 +210,8 @@ theorem timeDependentFlowDomain_clockField : timeDependentFlowDomain clockField 
     ⟨by linarith [min_le_left s t], by linarith [le_max_left s t]⟩
     ⟨by linarith [min_le_right s t], by linarith [le_max_right s t]⟩
 
-/-- **The flow of `X_t = t`** from time `s` to time `t` is `x ↦ x + (t² - s²) / 2`. -/
+/-- *The flow of $`X_t = t`* from time {lean}`s` to time {lean}`t` is
+$`x \mapsto x + (t^2 - s^2) / 2`. -/
 theorem timeDependentFlowOf_clockField (s t x : ℝ) :
     timeDependentFlowOf clockField s t x = x + (t ^ 2 - s ^ 2) / 2 := by
   simpa using timeDependentFlowOf_eq_of_forall_hasMFDerivAt contMDiff_clockField

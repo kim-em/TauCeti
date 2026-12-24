@@ -8,33 +8,37 @@ module
 public import TauCeti.Computability.Priority.Preservation
 public import TauCeti.Computability.SingleOracle.Stage
 
+set_option doc.verso true
+
 /-!
 # Regression examples: what absence of injury preserves, and what it does not
 
-These examples exercise the preservation theorems of `TauCeti.Computability.Priority.Preservation`
-and the stage computations of `TauCeti.Computability.SingleOracle.Stage` from a downstream module,
-through public statements of the library; only the stages and restraints defined here are
-unfolded. The computations are runs of the `oracle` instruction, which
-queries the oracle at its input `n` and has use `n + 1`.
+These examples exercise the preservation theorems of
+{module}`TauCeti.Computability.Priority.Preservation` and the stage computations of
+{module}`TauCeti.Computability.SingleOracle.Stage` from a downstream module, through public
+statements of the library; only the stages and restraints defined here are unfolded. The
+computations are runs of the {name}`TauCeti.Oracle.Single.Code.oracle` instruction, which queries
+the oracle at its input $`n` and has use $`n + 1`.
 
 * An entry at the exclusive use boundary injures under the conservative inclusive restraint, yet
-  leaves the protected computation intact: the run at input `0` has use `1`, the restraint is
-  `some 1`, and `1` enters. Nothing breaches the use prefix, so the run persists in the limit.
-* One restraint covering two computations with different uses, `1` and `3`, preserves both when it
-  is never injured. When `2` enters instead, between the two uses, only the run with the smaller
+  leaves the protected computation intact: the run at input $`0` has use $`1`, the restraint is
+  {lean}`some 1`, and $`1` enters. Nothing breaches the use prefix, so the run persists in the
+  limit.
+* One restraint covering two computations with different uses, $`1` and $`3`, preserves both when it
+  is never injured. When $`2` enters instead, between the two uses, only the run with the smaller
   use persists in the limit.
-* Finite injury alone does not make an arbitrary restraint stabilize: under a restraint
-  alternating between `none` and `some 0` nothing is ever injured, although every number enters.
+* Finite injury alone does not make an arbitrary restraint stabilize: under a restraint alternating
+  between {name}`none` and {lean}`some 0` nothing is ever injured, although every number enters.
 * A stage computation against a fixed oracle persists at every later stage; one against a moving
-  oracle can disappear: the computation found at a stage `m` against the empty stage is no longer
-  a stage computation at stage `m + 1`, after `0` enters the enumeration.
-* Without injury, a restraint that later drops does not preserve an earlier use it no longer
-  covers: the restraint `some 0` protects the run at input `0` at stage `0` and is then lifted,
-  after which `0` enters without injury and the run against the limit has another output.
+  oracle can disappear: the computation found at a stage $`m` against the empty stage is no longer
+  a stage computation at stage $`m + 1`, after $`0` enters the enumeration.
+* Without injury, a restraint that later drops does not preserve an earlier use it no longer covers:
+  the restraint {lean}`some 0` protects the run at input $`0` at stage $`0` and is then lifted,
+  after which $`0` enters without injury and the run against the limit has another output.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters III.1 and VII.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters III.1 and VII.1.
 -/
 
 public section
@@ -45,7 +49,7 @@ namespace TauCeti.PreservationExample
 
 /-! ### An entry at the use boundary -/
 
-/-- The stages of the boundary example: `1` enters at stage `1`. -/
+/-- The stages of the boundary example: $`1` enters at stage $`1`. -/
 def boundaryStages (s : ℕ) : Finset ℕ :=
   if s = 0 then ∅ else {1}
 
@@ -85,7 +89,7 @@ example :
 
 /-! ### Two computations with different uses -/
 
-/-- The stages `[3, s + 3)`, where the numbers from `3` on enter one at a time, are monotone. -/
+/-- The stages $`[3, s + 3)`, where the numbers from $`3` on enter one at a time, are monotone. -/
 theorem monotone_Ico_three : Monotone fun s => Finset.Ico 3 (s + 3) :=
   fun _ _ hst => Finset.Ico_subset_Ico_right (by omega)
 
@@ -95,7 +99,7 @@ example :
       evaln (setAnswers ↑(Finset.Ico 3 (0 + 3))) 3 oracle 2 = some ⟨0, 3⟩ := by
   simp
 
-/-- The constant restraint `some 2`, covering both uses, is not injured at any stage. -/
+/-- The constant restraint {lean}`some 2`, covering both uses, is not injured at any stage. -/
 theorem injuriesAt_Ico_three_eq_empty (t : ℕ) :
     injuriesAt (fun s => Finset.Ico 3 (s + 3)) (fun _ _ => some 2) 0 t = ∅ := by
   ext x
@@ -131,7 +135,7 @@ example :
 
 /-! ### Finite injury without a stable restraint -/
 
-/-- A restraint alternating between inactive, at even stages, and `some 0`, at odd stages. -/
+/-- A restraint alternating between inactive, at even stages, and {lean}`some 0`, at odd stages. -/
 def alternatingRestraint (_ s : ℕ) : Option ℕ :=
   if Even s then none else some 0
 
@@ -159,11 +163,12 @@ example : ¬∃ b, ∀ᶠ s in atTop, alternatingRestraint 0 s = b := by
 
 /-! ### Fixed and moving oracles -/
 
-/-- The stages of a moving oracle: empty up to stage `m`, and `{0}` afterwards. -/
+/-- The stages of a moving oracle: empty up to stage {lean}`m`, and {lean}`({0} : Finset ℕ)`
+afterwards. -/
 def movingStages (m s : ℕ) : Finset ℕ :=
   if s ≤ m then ∅ else {0}
 
-/-- The stages of the moving oracle are monotone: a single entry at stage `m + 1`. -/
+/-- The stages of the moving oracle are monotone: a single entry at stage $`m + 1`. -/
 theorem monotone_movingStages (m : ℕ) : Monotone (movingStages m) := by
   intro s t hst
   simp only [movingStages]
@@ -186,7 +191,7 @@ example (m : ℕ) :
 
 /-! ### A dropping restraint -/
 
-/-- The restraint `some 0` at stage `0`, lifted at every later stage. -/
+/-- The restraint {lean}`some 0` at stage $`0`, lifted at every later stage. -/
 def dropRestraint (_ s : ℕ) : Option ℕ :=
   if s = 0 then some 0 else none
 

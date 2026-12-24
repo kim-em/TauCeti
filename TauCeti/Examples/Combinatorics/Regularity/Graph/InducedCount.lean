@@ -8,16 +8,18 @@ module
 import Mathlib.Combinatorics.SimpleGraph.Operations
 import TauCeti.Combinatorics.Regularity.Graph.InducedCount
 
+set_option doc.verso true
+
 /-!
 # Regression examples: labelled induced three-vertex counts
 
-These examples compute `SimpleGraph.inducedGraphCount3` on three-vertex hosts, through public
+These examples compute {name}`SimpleGraph.inducedGraphCount3` on three-vertex hosts, through public
 statements only. They test the nonedge conditions and the labelled-count convention:
 
 * the edgeless pattern has no induced copy in the complete graph, since nonedges must go to
   nonedges;
-* the triangle has `6` labelled induced copies in itself, one for each automorphism;
-* one edge plus an isolated vertex has `2` labelled induced copies in itself: the isolated vertex
+* the triangle has $`6` labelled induced copies in itself, one for each automorphism;
+* one edge plus an isolated vertex has $`2` labelled induced copies in itself: the isolated vertex
   is fixed and the edge may be flipped.
 -/
 

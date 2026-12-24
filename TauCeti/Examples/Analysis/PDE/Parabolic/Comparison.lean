@@ -14,20 +14,22 @@ set_option doc.verso true
 /-!
 # The comparison bound on a growing plane wave
 
-On the slab $`[0, T] \times \mathbb{R}^n` let $`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. For
-coefficients with $`0 \le \xi^T a \xi`, $`\operatorname{tr} a \le \Lambda (1 + \|x\|^2)`, $`\|b\| \le \beta (1 + \|x\|)` and
-$`c \le \gamma` for $`0 < t < T`, where $`0 \le \gamma`, a classical solution, bounded above, of
-$`P u \le F` with $`u(\cdot, 0) \le M`, where $`0 \le M` and $`0 \le F`, satisfies
-$`u \le \exp(\gamma(t), M + t(F))`
+On the slab $`[0, T] \times \mathbb{R}^n` let
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. For coefficients
+with $`0 \le \xi^T a \xi`, $`\operatorname{tr} a \le \Lambda (1 + \|x\|^2)`,
+$`\|b\| \le \beta (1 + \|x\|)` and $`c \le \gamma` for $`0 < t < T`, where $`0 \le \gamma`, a
+classical solution, bounded above, of $`P u \le F` with $`u(\cdot, 0) \le M`, where $`0 \le M` and
+$`0 \le F`, satisfies $`u \le \exp(\gamma(t), M + t(F))`
 ({name}`TauCeti.PDE.le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`).
 This file tests the bound on the explicit function
 
 $`u(t, x) = e^t \cos \langle \xi, x \rangle`
 
-for the heat operator $`P = \partial_t - \Delta` ($`a = 1`, $`b = 0`, $`c = 0`), for a fixed frequency $`\xi`.
+for the heat operator $`P = \partial_t - \Delta` ($`a = 1`, $`b = 0`, $`c = 0`), for a fixed
+frequency $`\xi`.
 
-* Since $`\Delta \cos \langle \xi, \cdot \rangle = -\|\xi\|^2 \cos \langle \xi, \cdot \rangle`, the function is not a solution of the heat equation:
-  $`P u = (1 + \|\xi\|^2) u`
+* Since $`\Delta \cos \langle \xi, \cdot \rangle = -\|\xi\|^2 \cos \langle \xi, \cdot \rangle`, the
+  function is not a solution of the heat equation: $`P u = (1 + \|\xi\|^2) u`
   ({forward (full := TauCeti.Examples.ParabolicComparison.deriv_sub_sum_one_mul_fderiv_fderiv_exp_mul_cos_inner)}`deriv_sub_sum_one_mul_fderiv_fderiv_exp_mul_cos_inner`).
   On the line, with $`\xi = 1`, this is $`P u = 2 e^t \cos x`.
 * So $`P u \le F` with $`F = (1 + \|\xi\|^2) e^T` on $`[0, T] \times \mathbb{R}^n`, and
@@ -71,8 +73,8 @@ open scoped RealInnerProductSpace
 variable {ι : Type*} [Fintype ι]
 
 variable [DecidableEq ι] in
-/-- *The heat operator on the growing plane wave.* For $`u(t, x) = e^t \cos \langle \xi, x \rangle` and the heat
-operator $`P = \partial_t - \Delta`, written with the coefficient matrix $`a = 1`,
+/-- *The heat operator on the growing plane wave.* For $`u(t, x) = e^t \cos \langle \xi, x \rangle`
+and the heat operator $`P = \partial_t - \Delta`, written with the coefficient matrix $`a = 1`,
 $`P u = (1 + \|\xi\|^2) u`. -/
 theorem deriv_sub_sum_one_mul_fderiv_fderiv_exp_mul_cos_inner (ξ : EuclideanSpace ℝ ι) (t : ℝ)
     (x : EuclideanSpace ℝ ι) :
@@ -101,8 +103,9 @@ theorem deriv_sub_sum_one_mul_fderiv_fderiv_exp_mul_cos_inner (ξ : EuclideanSpa
   ring
 
 /-- *The comparison bound for the growing plane wave.* For $`T \ge 0`, the comparison bound with
-$`\gamma = 0`, $`M = 1` and $`F = (1 + \|\xi\|^2) e^T` gives $`e^t \cos \langle \xi, x \rangle \le 1 + t (1 + \|\xi\|^2) e^T` on
-$`[0, T] \times \mathbb{R}^n`. -/
+$`\gamma = 0`, $`M = 1` and $`F = (1 + \|\xi\|^2) e^T` gives
+$`e^t \cos \langle \xi, x \rangle \le 1 + t (1 + \|\xi\|^2) e^T` on $`[0, T] \times \mathbb{R}^n`.
+-/
 theorem exp_mul_cos_inner_le_one_add_mul (ξ : EuclideanSpace ℝ ι) {T : ℝ} :
     ∀ ⦃t⦄, t ∈ Icc 0 T → ∀ x : EuclideanSpace ℝ ι,
       exp t * cos ⟪ξ, x⟫ ≤ 1 + t * ((1 + ‖ξ‖ ^ 2) * exp T) := by
@@ -131,7 +134,8 @@ theorem exp_mul_cos_inner_le_one_add_mul (ξ : EuclideanSpace ℝ ι) {T : ℝ} 
     linarith
 
 /-- *The supremum of the growing plane wave.* For $`T \ge 0`, the largest value of
-$`e^t \cos \langle \xi, x \rangle` on $`[0, T] \times \mathbb{R}^n` is $`e^T`, attained at $`(T, 0)`. -/
+$`e^t \cos \langle \xi, x \rangle` on $`[0, T] \times \mathbb{R}^n` is $`e^T`, attained at
+$`(T, 0)`. -/
 theorem isGreatest_exp_mul_cos_inner (ξ : EuclideanSpace ℝ ι) {T : ℝ} (hT : 0 ≤ T) :
     IsGreatest ((fun p : ℝ × EuclideanSpace ℝ ι ↦ exp p.1 * cos ⟪ξ, p.2⟫) '' Icc 0 T ×ˢ univ)
       (exp T) := by

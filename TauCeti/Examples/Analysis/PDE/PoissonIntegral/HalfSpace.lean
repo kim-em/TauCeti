@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.PoissonIntegral.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalizing constant of the Poisson kernel of a half-space
 
-For the half-space `ℝⁿ × (0, ∞)` of `ℝ^{n+1}`, with boundary `ℝⁿ`, the Poisson kernel is
-`c t / (‖y - x'‖² + t²) ^ ((n + 1) / 2)` for a pole `x = (x', t)` and a boundary point `y`, that is
-`c t ‖y - x‖ ^ (-(n + 1))`. Requiring it to integrate to `1` over the boundary for a pole with
-`t > 0` determines the constant: the kernel `c t ‖y - x‖ ^ (-(n + 1))` has mass one if and only if
+For the half-space $`\mathbb{R}^n \times (0, \infty)` of $`\mathbb{R}^{n+1}`, with boundary
+$`\mathbb{R}^n`, the Poisson kernel is $`c t / (\|y - x'\|^2 + t^2)^{(n + 1) / 2}` for a pole
+$`x = (x', t)` and a boundary point $`y`, that is $`c t \|y - x\|^{-(n + 1)}`. Requiring it to
+integrate to $`1` over the boundary for a pole with $`t > 0` determines the constant: the kernel
+$`c t \|y - x\|^{-(n + 1)}` has mass one if and only if
 
-`c = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)`
+$`c = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}`
 
-(`TauCeti.Examples.HalfSpacePoisson.integral_mul_inner_mul_norm_sub_rpow_eq_one_iff`). The
-half-space is stated with an arbitrary unit inward normal `v`, the height of the pole being
-`t = ⟪v, x⟫`, and its boundary is the hyperplane `v^⊥` with its Lebesgue measure. The constant
-is that of `TauCeti.halfSpacePoissonKernel`, written through the Gamma function in
-`TauCeti.halfSpacePoissonKernel_eq_Gamma`, whose mass one is
-`TauCeti.integral_halfSpacePoissonKernel`.
+({forward}`TauCeti.Examples.HalfSpacePoisson.integral_mul_inner_mul_norm_sub_rpow_eq_one_iff`). The
+half-space is stated with an arbitrary unit inward normal $`v`, the height of the pole being
+$`t = \langle v, x \rangle`, and its boundary is the hyperplane $`v^\perp` with its Lebesgue
+measure. The constant is that of {name}`TauCeti.halfSpacePoissonKernel`, written through the Gamma
+function in {name}`TauCeti.halfSpacePoissonKernel_eq_Gamma`, whose mass one is
+{name}`TauCeti.integral_halfSpacePoissonKernel`.
 
 ## Main declarations
 
-* `TauCeti.Examples.HalfSpacePoisson.integral_mul_inner_mul_norm_sub_rpow_eq_one_iff`: the mass of
-  `c t ‖y - x‖ ^ (-(n + 1))` over the boundary is `1` exactly when
-  `c = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)`.
+* {forward}`TauCeti.Examples.HalfSpacePoisson.integral_mul_inner_mul_norm_sub_rpow_eq_one_iff`: the
+  mass of $`c t \|y - x\|^{-(n + 1)}` over the boundary is $`1` exactly when
+  $`c = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.4.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter II,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.4.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter II,
   Section 1.
 -/
 
@@ -49,10 +53,10 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The normalization of the half-space Poisson kernel.** For the half-space of `ℝ^{n+1}` with
-unit inward normal `v`, a pole `x` at height `t = ⟪v, x⟫ > 0` and a constant `c`, the kernel
-`c t ‖y - x‖ ^ (-(n + 1))` integrates to `1` over the boundary hyperplane `v^⊥` if and only if
-`c = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)`. -/
+/-- *The normalization of the half-space Poisson kernel.* For the half-space of $`\mathbb{R}^{n+1}`
+with unit inward normal {lean}`v`, a pole {lean}`x` at height $`t = \langle v, x \rangle > 0` and a
+constant {lean}`c`, the kernel $`c t \|y - x\|^{-(n + 1)}` integrates to $`1` over the boundary
+hyperplane $`v^\perp` if and only if $`c = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}`. -/
 theorem integral_mul_inner_mul_norm_sub_rpow_eq_one_iff (v : {w : E // ‖w‖ = 1}) {x : E}
     (hx : 0 < ⟪(v : E), x⟫) (c : ℝ) :
     ∫ y : (ℝ ∙ (v : E))ᗮ, c * ⟪(v : E), x⟫ * ‖(y : E) - x‖ ^ (-((n + 1 : ℕ) : ℝ)) = 1 ↔

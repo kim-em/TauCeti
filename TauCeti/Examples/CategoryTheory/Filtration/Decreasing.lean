@@ -12,25 +12,35 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.Multiplicity
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: exhaustive, separated and complete filtrations of `ℤ`
+# Checks: exhaustive, separated and complete filtrations of $`\mathbb{Z}`
 
-An antitone family of submodules, read at `ℤᵒᵖ`, is a decreasingly filtered module
-(`CategoryTheory.FilteredObject.ofSubmodules`), whose exhaustiveness and separatedness read in the
-lattice of submodules. Checks on `ℤ` as a `ℤ`-module:
+An antitone family of submodules, read at $`\mathbb{Z}^{\mathrm{op}}`, is a decreasingly filtered
+module ({name}`CategoryTheory.FilteredObject.ofSubmodules`), whose exhaustiveness and separatedness
+read in the lattice of submodules. Checks on $`\mathbb{Z}` as a $`\mathbb{Z}`-module:
 
-* the constant filtration `F^p = ℤ` is exhaustive and not separated
-  (`isExhaustive_const_top`, `not_isSeparated_const_top`);
-* the zero filtration `F^p = 0` is separated and not exhaustive
-  (`isSeparated_const_bot`, `not_isExhaustive_const_bot`);
-* the `ℓ`-adic filtration `adicFiltration (Ideal.span {ℓ}) ℤ`, with `F^p = ℓ^p ℤ` for `p ≥ 0`,
-  and `ℤ` for `p ≤ 0`, is exhaustive (`CategoryTheory.FilteredObject.isExhaustive_adicFiltration`),
-  and separated for `|ℓ| ≠ 1` (`isSeparated_adicFiltration`): `ℤ` is `(ℓ)`-adically Hausdorff
-  (Mathlib's `IsHausdorff.of_isDomain`).
-  For `ℓ ≥ 2` it is not complete (`not_isComplete_adicFiltration`): the partial sums
-  `∑_{i < p} (-ℓ)^i` of the `ℓ`-adic expansion of `1 / (1 + ℓ)` are a compatible family in the
-  quotients `ℤ / ℓ^p` that no integer represents.
+* the constant filtration $`F^p = \mathbb{Z}` is exhaustive and not separated
+  ({forward (full := TauCeti.Examples.DecreasingFiltration.isExhaustive_const_top)}`isExhaustive_const_top`,
+  {forward (full := TauCeti.Examples.DecreasingFiltration.not_isSeparated_const_top)}`not_isSeparated_const_top`);
+* the zero filtration $`F^p = 0` is separated and not exhaustive
+  ({forward (full := TauCeti.Examples.DecreasingFiltration.isSeparated_const_bot)}`isSeparated_const_bot`,
+  {forward (full := TauCeti.Examples.DecreasingFiltration.not_isExhaustive_const_bot)}`not_isExhaustive_const_bot`);
+* the $`\mathcal{l}`-adic filtration
+  {forward_lean (ns := CategoryTheory.FilteredObject)}`adicFiltration (Ideal.span {(ℓ : ℤ)}) ℤ`,
+  with $`F^p = \mathcal{l}^p \mathbb{Z}` for $`p \ge 0`, and $`\mathbb{Z}` for $`p \le 0`, is
+  exhaustive ({name}`CategoryTheory.FilteredObject.isExhaustive_adicFiltration`), and separated for
+  $`|\mathcal{l}| \ne 1`
+  ({forward (full := TauCeti.Examples.DecreasingFiltration.isSeparated_adicFiltration)}`isSeparated_adicFiltration`):
+  $`\mathbb{Z}` is $`(\mathcal{l})`-adically Hausdorff (Mathlib's {name}`IsHausdorff.of_isDomain`).
+  For $`\mathcal{l} \ge 2` it is not complete
+  ({forward (full := TauCeti.Examples.DecreasingFiltration.not_isComplete_adicFiltration)}`not_isComplete_adicFiltration`):
+  the partial sums $`\sum_{i < p} (-\mathcal{l})^i` of the $`\mathcal{l}`-adic expansion of
+  $`1 / (1 + \mathcal{l})` are a compatible family in the quotients $`\mathbb{Z} / \mathcal{l}^p`
+  that no integer represents.
 -/
 
 public section
@@ -41,52 +51,54 @@ namespace TauCeti.Examples.DecreasingFiltration
 
 open FilteredObject
 
-/-! ### Constant filtrations of `ℤ` -/
+/-! ## Constant filtrations of $`\mathbb{Z}` -/
 
-/-- The constant filtration `F^p = ℤ` of `ℤ` is exhaustive. -/
+/-- The constant filtration $`F^p = \mathbb{Z}` of $`\mathbb{Z}` is exhaustive. -/
 theorem isExhaustive_const_top :
     (ofSubmodules (fun _ : ℤᵒᵖ ↦ (⊤ : Submodule ℤ ℤ)) fun _ _ _ ↦ le_rfl).IsExhaustive :=
   isExhaustive_of_step_eq_top _ (i := op (0 : ℤ)) (by rw [step_ofSubmodules, map_top])
 
-/-- The constant filtration `F^p = ℤ` of `ℤ` is not separated. -/
+/-- The constant filtration $`F^p = \mathbb{Z}` of $`\mathbb{Z}` is not separated. -/
 theorem not_isSeparated_const_top :
     ¬ (ofSubmodules (fun _ : ℤᵒᵖ ↦ (⊤ : Submodule ℤ ℤ)) fun _ _ _ ↦ le_rfl).IsSeparated := by
   rw [isSeparated_ofSubmodules_iff]
   exact fun h ↦ top_ne_bot (h ⊤ fun _ ↦ le_rfl)
 
-/-- The zero filtration `F^p = 0` of `ℤ` is separated. -/
+/-- The zero filtration $`F^p = 0` of $`\mathbb{Z}` is separated. -/
 theorem isSeparated_const_bot :
     (ofSubmodules (fun _ : ℤᵒᵖ ↦ (⊥ : Submodule ℤ ℤ)) fun _ _ _ ↦ le_rfl).IsSeparated :=
   isSeparated_of_step_eq_bot _ (i := op (0 : ℤ)) (by rw [step_ofSubmodules, map_bot])
 
-/-- The zero filtration `F^p = 0` of `ℤ` is not exhaustive. -/
+/-- The zero filtration $`F^p = 0` of $`\mathbb{Z}` is not exhaustive. -/
 theorem not_isExhaustive_const_bot :
     ¬ (ofSubmodules (fun _ : ℤᵒᵖ ↦ (⊥ : Submodule ℤ ℤ)) fun _ _ _ ↦ le_rfl).IsExhaustive := by
   rw [isExhaustive_ofSubmodules_iff]
   exact fun h ↦ bot_ne_top (h ⊥ fun _ ↦ le_rfl)
 
-/-! ### The `ℓ`-adic filtration of `ℤ` -/
+/-! ### The $`\mathcal{l}`-adic filtration of $`\mathbb{Z}` -/
 
-/-- The `ℓ`-adic filtration of `ℤ`, for `|ℓ| ≠ 1`, is separated: `ℤ` is `(ℓ)`-adically
-Hausdorff, as `(ℓ)` is a proper ideal of a domain. -/
+/-- The {lean}`ℓ`-adic filtration of $`\mathbb{Z}`, for $`|\mathcal{l}| \ne 1`, is separated:
+$`\mathbb{Z}` is $`(\mathcal{l})`-adically Hausdorff, as $`(\mathcal{l})` is a proper ideal of a
+domain. -/
 theorem isSeparated_adicFiltration {ℓ : ℤ} (hℓ : ℓ.natAbs ≠ 1) :
     (adicFiltration (Ideal.span {ℓ}) ℤ).IsSeparated :=
   have : IsHausdorff (Ideal.span {ℓ}) ℤ := .of_isDomain _ <| by
     rwa [Ne, Ideal.span_singleton_eq_top, Int.isUnit_iff_natAbs_eq]
   FilteredObject.isSeparated_adicFiltration _ _
 
-/-- The partial sums `sₖ = ∑_{i < k} (-ℓ)^i` of the `ℓ`-adic expansion of `1 / (1 + ℓ)`. -/
+/-- The partial sums $`s_k = \sum_{i < k} (-\mathcal{l})^i` of the {lean}`ℓ`-adic expansion of
+$`1 / (1 + \mathcal{l})`. -/
 private def adicPartialSum (ℓ : ℤ) (k : ℕ) : ℤ :=
   ∑ i ∈ Finset.range k, (-ℓ) ^ i
 
-/-- `(1 + ℓ) sₖ = 1 - (-ℓ)^k`. -/
+/-- $`(1 + \mathcal{l}) s_k = 1 - (-\mathcal{l})^k`. -/
 private theorem one_add_mul_adicPartialSum (ℓ : ℤ) (k : ℕ) :
     (1 + ℓ) * adicPartialSum ℓ k = 1 - (-ℓ) ^ k := by
   have := geom_sum_mul (-ℓ) k
   rw [adicPartialSum]
   linear_combination -this
 
-/-- The partial sums are compatible: `ℓ^j ∣ s_k - s_j` for `j ≤ k`. -/
+/-- The partial sums are compatible: $`\mathcal{l}^j \mid s_k - s_j` for $`j \le k`. -/
 private theorem pow_dvd_adicPartialSum_sub (ℓ : ℤ) {j k : ℕ} (hjk : j ≤ k) :
     ℓ ^ j ∣ adicPartialSum ℓ k - adicPartialSum ℓ j := by
   rw [adicPartialSum, adicPartialSum, ← Finset.sum_range_add_sum_Ico _ hjk, add_sub_cancel_left]
@@ -94,9 +106,10 @@ private theorem pow_dvd_adicPartialSum_sub (ℓ : ℤ) {j k : ℕ} (hjk : j ≤ 
   rw [neg_pow]
   exact Dvd.dvd.mul_left (pow_dvd_pow ℓ (Finset.mem_Ico.1 hi).1) _
 
-/-- The `ℓ`-adic filtration of `ℤ`, for `ℓ ≥ 2`, is not complete: the partial sums of
-`1 / (1 + ℓ) = ∑ (-ℓ)^i` form a compatible family of classes in the quotients `ℤ / ℓ^p`, which no
-integer `n` represents, since `(1 + ℓ) n - 1` would be divisible by every power of `ℓ`. -/
+/-- The {lean}`ℓ`-adic filtration of $`\mathbb{Z}`, for $`\mathcal{l} \ge 2`, is not complete: the
+partial sums of $`1 / (1 + \mathcal{l}) = \sum_i (-\mathcal{l})^i` form a compatible family of
+classes in the quotients $`\mathbb{Z} / \mathcal{l}^p`, which no integer $`n` represents, since
+$`(1 + \mathcal{l}) n - 1` would be divisible by every power of {lean}`ℓ`. -/
 theorem not_isComplete_adicFiltration {ℓ : ℤ} (hℓ : 2 ≤ ℓ) :
     ¬ (adicFiltration (Ideal.span {ℓ}) ℤ).IsComplete := by
   rw [FilteredObject.isComplete_iff]

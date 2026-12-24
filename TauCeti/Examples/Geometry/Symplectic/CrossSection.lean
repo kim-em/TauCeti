@@ -9,19 +9,23 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.Subtype
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Naturality
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Submanifold
 
+set_option doc.verso true
+
 /-!
 # Examples: cross-sections of moment maps under diffeomorphisms and products
 
-This file checks that the cross-sections `{x ∈ U | μ(x) ∈ S°}` of moment maps, with their
-submanifold structures `TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, are natural.
+This file checks that the cross-sections $`\{x \in U \mid \mu(x) \in S^{\circ}\}` of moment maps,
+with their submanifold structures
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, are natural.
 
-* **Transport.** If a diffeomorphism `φ : M' → M` relates an infinitesimal action on `M'` to the
-  one on `M`, then the transported moment map `μ ∘ φ` for `φ^* σ` has a regular cross-section in
-  `φ⁻¹(U)` whenever `μ` has one in `U`, and `φ` restricts to a diffeomorphism between the two
-  cross-sections which pulls the restriction of `σ` back to the restriction of `φ^* σ`.
-* **Products.** For `G × K` acting factorwise on `M × M'`, the cross-section of the product moment
-  map along `S ⊕ S'` in `U × U'` is regular when the cross-sections of the factors are, and it is
-  diffeomorphic to their product by `z ↦ (z.1, z.2)`.
+* *Transport.* If a diffeomorphism $`\varphi : M' \to M` relates an infinitesimal action on $`M'` to
+  the one on $`M`, then the transported moment map $`\mu \circ \varphi` for $`\varphi^* \sigma` has
+  a regular cross-section in $`\varphi^{-1}(U)` whenever $`\mu` has one in $`U`, and $`\varphi`
+  restricts to a diffeomorphism between the two cross-sections which pulls the restriction of
+  $`\sigma` back to the restriction of $`\varphi^* \sigma`.
+* *Products.* For $`G \times K` acting factorwise on $`M \times M'`, the cross-section of the
+  product moment map along $`S \oplus S'` in $`U \times U'` is regular when the cross-sections of
+  the factors are, and it is diffeomorphic to their product by $`z \mapsto (z_1, z_2)`.
 -/
 
 public section
@@ -35,7 +39,7 @@ namespace TauCeti.Examples.CrossSection
 
 open SmoothTwoForm IsMomentMap
 
-/-! ### Transport along a diffeomorphism -/
+/-! ## Transport along a diffeomorphism -/
 
 section Transport
 

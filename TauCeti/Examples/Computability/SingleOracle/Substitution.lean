@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Computability.SingleOracle.Substitution.Bounded
 
+set_option doc.verso true
+
 /-!
 # Bounded substitution in a two-step oracle search
 

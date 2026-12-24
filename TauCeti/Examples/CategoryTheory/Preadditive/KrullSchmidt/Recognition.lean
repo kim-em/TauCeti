@@ -20,23 +20,27 @@ public import TauCeti.CategoryTheory.Preadditive.SingleObj
 public import TauCeti.Data.ZMod.LocalRing
 public import TauCeti.RingTheory.Idempotents.Corner.Local
 
+set_option doc.verso true
+
 /-!
 # Tests: summand decompositions and the recognition of Krull-Schmidt categories
 
 Checks of the summand decomposition
-`TauCeti.exists_completeOrthogonalIdempotents_isLocalRing_corner_end`, of the recognition theorem
-`TauCeti.isKrullSchmidt_of_module_finite` and of the closure of Krull-Schmidt categories under full
-subcategories.
+{name}`TauCeti.exists_completeOrthogonalIdempotents_isLocalRing_corner_end`, of the recognition
+theorem {name}`TauCeti.isKrullSchmidt_of_module_finite` and of the closure of Krull-Schmidt
+categories under full subcategories.
 
 * For a zero object the family of idempotents is empty.
-* In `mod (ℤ/p²ℤ)`, `ℤ/pℤ ⊞ ℤ/p²ℤ` gets the two projections onto its summands, and
-  `mod (ℤ/p²ℤ)` is recognized as Krull-Schmidt.
-* In the one-object category with endomorphism ring `k × k`, the identity is `(1, 0) + (0, 1)` with
-  local corners, but `(1, 0)` does not split. Its additive hull `Mat_` still does not split
-  `(1, 0)`, and the Karoubi envelope of `Mat_` is recognized as Krull-Schmidt.
-* The finitely generated free modules over `k × k` have finite biproducts and finitely generated
-  Hom modules over `k × k`, but they are not idempotent complete, not closed under direct summands
-  and not Krull-Schmidt.
+* In $`\operatorname{mod}(\mathbb{Z}/p^2\mathbb{Z})`,
+  $`\mathbb{Z}/p\mathbb{Z} \oplus \mathbb{Z}/p^2\mathbb{Z}` gets the two projections onto its
+  summands, and $`\operatorname{mod}(\mathbb{Z}/p^2\mathbb{Z})` is recognized as Krull-Schmidt.
+* In the one-object category with endomorphism ring $`k \times k`, the identity is
+  $`(1, 0) + (0, 1)` with local corners, but $`(1, 0)` does not split. Its additive hull
+  {name}`CategoryTheory.Mat_` still does not split $`(1, 0)`, and the Karoubi envelope of
+  {name}`CategoryTheory.Mat_` is recognized as Krull-Schmidt.
+* The finitely generated free modules over $`k \times k` have finite biproducts and finitely
+  generated Hom modules over $`k \times k`, but they are not idempotent complete, not closed under
+  direct summands and not Krull-Schmidt.
 * The full subcategory of zero objects is closed under isomorphisms, finite biproducts and direct
   summands, and is Krull-Schmidt with only the empty decomposition.
 -/
@@ -49,9 +53,9 @@ namespace TauCeti
 
 universe u
 
-/-! ### Summand decomposition -/
+/-! ## Summand decomposition -/
 
-/-- **For `X = 0` the family of idempotents is empty**: the corners of the zero ring `End 0` are
+/-- *For `X = 0` the family of idempotents is empty*: the corners of the zero ring `End 0` are
 zero, so none of them is local. -/
 example {C : Type*} [Category* C] [Preadditive C] {X : C} (hX : IsZero X) {n : ℕ}
     {f : Fin n → End X} (hf : CompleteOrthogonalIdempotents f)
@@ -88,7 +92,7 @@ example : ∃ hf : CompleteOrthogonalIdempotents (![End.of (biprod.fst ≫ bipro
   · exact (IsIdempotentElem.endRingEquivCorner (hf.idem 1) biprod.inr biprod.snd (by simp)
       rfl).isLocalRing
 
-/-- **`mod (ℤ/p²ℤ)` is recognized**: it is idempotent complete, has finite biproducts, and its Hom
+/-- *`mod (ℤ/p²ℤ)` is recognized*: it is idempotent complete, has finite biproducts, and its Hom
 modules are finitely generated over the commutative Artinian ring `ℤ/p²ℤ`. Its indecomposables
 `ℤ/p²ℤ` and `ℤ/pℤ` have lengths `2` and `1`
 (`TauCeti.length_self_eq_two_of_maximalIdeal_eq_span`, `Ideal.length_quotient_eq_one`). -/
@@ -120,7 +124,7 @@ example : ∃ hf : CompleteOrthogonalIdempotents (![End.of ((1, 0) : k × k),
   · exact (hφ _ ▸ isPrimitiveIdempotent_one.zero_prodMk.map
       φ).isLocalRing_corner
 
-/-- **The idempotent `(1, 0)` does not split in the one-object category on `k × k`**: a splitting
+/-- *The idempotent `(1, 0)` does not split in the one-object category on `k × k`*: a splitting
 `i ≫ p = 𝟙`, `p ≫ i = (1, 0)` would make `(1, 0)` invertible, since `k × k` is commutative. So
 this category is not idempotent complete. -/
 example : ¬ IsIdempotentComplete (SingleObj (k × k)) := by
@@ -186,7 +190,7 @@ example (X Y : (isFreeFiniteModule.{u} (k × k)).FullSubcategory) :
   Module.Finite.equiv (M := X.obj →ₗ[k × k] Y.obj)
     (((ObjectProperty.ι _).homLinearEquiv (k × k) X Y).trans ModuleCat.homLinearEquiv).symm
 
-/-- **The free modules over `k × k` are not closed under direct summands and not Krull-Schmidt**,
+/-- *The free modules over `k × k` are not closed under direct summands and not Krull-Schmidt*,
 since they are not idempotent complete. So the recognition theorem needs idempotent completeness. -/
 example : ¬ (isFreeFiniteModule.{u} (k × k)).IsStableUnderRetracts ∧
     ¬ IsKrullSchmidt (isFreeFiniteModule.{u} (k × k)).FullSubcategory :=

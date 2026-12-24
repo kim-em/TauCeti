@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the local model of the circle acting on the sphere
 
-The circle acts on the sphere `S²` by rotation about the vertical axis, with the height as momentum
-map. Its orbits are of two kinds, and this file checks the local model of a torus action at both,
-with `𝔱 = ℝ`: at a pole through the fixed-point model
-(`TauCeti.CotangentBundle.map_fixedPointModelMap_nhds`), and at the equator through the model
-`G ×_K (𝔪* × V)` (`TauCeti.CotangentBundle.map_balancedProductInducedMomentMap_nhds`).
+The circle acts on the sphere $`S^2` by rotation about the vertical axis, with the height as
+momentum map. Its orbits are of two kinds, and this file checks the local model of a torus action at
+both, with $`\mathfrak{t} = \mathbb{R}`: at a pole through the fixed-point model
+({name}`TauCeti.CotangentBundle.map_fixedPointModelMap_nhds`), and at the equator through the model
+$`G \times_K (\mathfrak{m}^* \times V)`
+({name}`TauCeti.CotangentBundle.map_balancedProductInducedMomentMap_nhds`).
 
-**A pole.** A pole is a fixed point: the stabilizer is the whole circle, `𝔨^⊥ = 0`, and the slice
-is `ℂ`, on which the circle acts through a character of weight `1` at one pole (and `-1` at the
-other). The model is the weight model `z ↦ ν - ½ |z|²`
-(`TauCeti.CotangentBundle.fixedPointModelMap_eq_add_weightMomentMap`), whose image is the
-half-line `η ≤ ν` (`TauCeti.Examples.TorusLocalModel.vadd_range_weightMomentMap_id`). So the model
-maps the neighbourhoods of `0` onto the neighbourhoods of `ν` in that half-line
-(`TauCeti.Examples.TorusLocalModel.map_fixedPointModelMap_nhds_zero_of_weight_one`).
+*A pole.* A pole is a fixed point: the stabilizer is the whole circle, {forward_lean}`𝔨^⊥ = 0`, and
+the slice is $`\mathbb{C}`, on which the circle acts through a character of weight $`1` at one pole
+(and $`-1` at the other). The model is the weight model $`z \mapsto \nu - \tfrac{1}{2} |z|^2`
+({name}`TauCeti.CotangentBundle.fixedPointModelMap_eq_add_weightMomentMap`), whose image is the
+half-line $`\eta \le \nu`
+({forward}`TauCeti.Examples.TorusLocalModel.vadd_range_weightMomentMap_id`). So the model maps the
+neighbourhoods of $`0` onto the neighbourhoods of $`\nu` in that half-line
+({forward}`TauCeti.Examples.TorusLocalModel.map_fixedPointModelMap_nhds_zero_of_weight_one`).
 
-**The equator.** A point of the equator has trivial stabilizer, so `𝔨 = 0`, there are no weights,
-`𝔪 = 𝔱` and `P` is the identity. The local cone is all of `𝔱*`, and the momentum map of the model
-`G × 𝔱*` maps the neighbourhoods of `[g, a]` onto the neighbourhoods of its value `ν + a`: the image
-germ is that of an open interval
-(`TauCeti.Examples.TorusLocalModel.map_balancedProductInducedMomentMap_nhds_of_free`).
+*The equator.* A point of the equator has trivial stabilizer, so $`\mathfrak{k} = 0`, there are no
+weights, $`\mathfrak{m} = \mathfrak{t}` and $`P` is the identity. The local cone is all of
+$`\mathfrak{t}^*`, and the momentum map of the model $`G \times \mathfrak{t}^*` maps the
+neighbourhoods of $`[g, a]` onto the neighbourhoods of its value $`\nu + a`: the image germ is that
+of an open interval
+({forward}`TauCeti.Examples.TorusLocalModel.map_balancedProductInducedMomentMap_nhds_of_free`).
 -/
 
 public section
@@ -44,10 +50,11 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 open CotangentBundle
 
-/-! ### A pole: one weight -/
+/-! ## A pole: one weight -/
 
-/-- **The image of the weight model with weight `1`** on `ℂ`, translated by `ν ∈ ℝ*`, is the
-half-line `η ≤ ν`: the value at `z` is `ν - ½ |z|²`. -/
+/-- *The image of the weight model with weight $`1`* on $`\mathbb{C}`, translated by
+$`\nu \in \mathbb{R}^*`, is the half-line $`\eta \le \nu`: the value at $`z` is
+$`\nu - \tfrac{1}{2} |z|^2`. -/
 theorem vadd_range_weightMomentMap_id (ν : StrongDual ℝ ℝ) :
     ν +ᵥ range (weightMomentMap fun _ : Unit ↦ ContinuousLinearMap.id ℝ ℝ) = {η | η 1 ≤ ν 1} := by
   ext η
@@ -78,10 +85,11 @@ variable [I.Boundaryless] [T2Space G]
     (EuclideanSpace ℝ Unit × EuclideanSpace ℝ Unit)]
   {C : Type*} [FunLike C G Circle]
 
-/-- **The model at a pole.** Let a Lie group `G` with Lie algebra `ℝ`, such as the circle, act on
-`ℂ` through a character `χ` of weight `1`, `χ (exp ξ) = e^{iξ}`. Then the model `z ↦ ν - ½ |z|²` at
-a fixed point maps the neighbourhoods of `0` onto the neighbourhoods of `ν` in the half-line
-`η ≤ ν`. -/
+/-- *The model at a pole.* Let a Lie group {lean}`G` with Lie algebra $`\mathbb{R}`, such as the
+circle, act on $`\mathbb{C}` through a character {lean}`χ` of weight $`1`,
+$`\chi(\exp(\xi)) = e^{i\xi}`. Then the model $`z \mapsto \nu - \tfrac{1}{2} |z|^2` at a fixed point
+maps the neighbourhoods of $`0` onto the neighbourhoods of {lean}`ν` in the half-line
+$`\eta \le \nu`. -/
 theorem map_fixedPointModelMap_nhds_zero_of_weight_one (ν : StrongDual ℝ ℝ) {χ : C}
     (hχ : ∀ (g : G) z, g • z = weightRotation (fun _ : Unit ↦ Complex.arg (χ g : ℂ)) z)
     (hα : ∀ ξ : GroupLieAlgebra I G, χ (mulInvariantExp (I := I) ξ) = Circle.exp ξ) :
@@ -114,10 +122,11 @@ variable {K : Subgroup G} [ChartedSpace (EuclideanSpace ℝ (Fin 0)) K]
       localModelMap stdSymplecticForm ν (ContinuousLinearMap.id ℝ ℝ) R y ∘L
         Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹}
 
-/-- **The model on the equator.** Let a commutative Lie group `G` with Lie algebra `ℝ`, such as
-the circle, act with a discrete stabilizer `K`, a Lie group modelled on `ℝ⁰`, so that the slice is
-`0` and `𝔪 = 𝔱` with `P` the identity. Then the momentum map of the model `G ×_K 𝔱*` maps the
-neighbourhoods of `[g, a]` onto the neighbourhoods of its value `ν + a`. -/
+/-- *The model on the equator.* Let a commutative Lie group {lean}`G` with Lie algebra
+$`\mathbb{R}`, such as the circle, act with a discrete stabilizer {lean}`K`, a Lie group modelled on
+$`\mathbb{R}^0`, so that the slice is $`0` and $`\mathfrak{m} = \mathfrak{t}` with $`P` the
+identity. Then the momentum map of the model $`G \times_K \mathfrak{t}^*` maps the neighbourhoods of
+$`[g, a]` onto the neighbourhoods of its value $`\nu + a`. -/
 theorem map_balancedProductInducedMomentMap_nhds_of_free (g : G)
     (y : StrongDual ℝ ℝ × (EuclideanSpace ℝ Empty × EuclideanSpace ℝ Empty)) :
     map (fun x ↦ (LinearMap.toContinuousLinearMap (balancedProductInducedMomentMap G hfK x) :

@@ -10,58 +10,65 @@ public import TauCeti.Analysis.Complex.RiemannSurface.RationalFunction.Degree
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere
 public import TauCeti.Topology.Compactification.OnePoint.Nhds
 import TauCeti.FieldTheory.RatFunc.NumDenom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: a family of degree-two spheres bubbling off a line
 
-On the Riemann sphere `S² = ℂ ∪ {∞}` with its complex structure, consider the holomorphic maps
+On the Riemann sphere $`S^2 = \mathbb{C} \cup \{\infty\}` with its complex structure, consider the
+holomorphic maps
 
-`u_ε(z) = z + ε / z = (z² + ε) / z`
+$`u_{\varepsilon}(z) = z + \varepsilon / z = (z^2 + \varepsilon) / z`
 
-(`TauCeti.Examples.DegreeTwoBubbling.bubblingMap`). This file checks that, as `ε → 0`, they
-degenerate into the two-component nodal sphere formed by the line `u₀(z) = z` and the bubble
-`v(w) = 1 / w` (`TauCeti.Examples.DegreeTwoBubbling.bubble`), joined at the node `u₀(0) = 0 = v(∞)`,
-and that the degree and the area are conserved in the limit, while the pointwise limit alone loses
-half of both.
+({forward}`TauCeti.Examples.DegreeTwoBubbling.bubblingMap`). This file checks that, as
+$`\varepsilon \to 0`, they degenerate into the two-component nodal sphere formed by the line
+$`u_0(z) = z` and the bubble $`v(w) = 1 / w` ({forward}`TauCeti.Examples.DegreeTwoBubbling.bubble`),
+joined at the node $`u_0(0) = 0 = v(\infty)`, and that the degree and the area are conserved in the
+limit, while the pointwise limit alone loses half of both.
 
-* For `ε ≠ 0` the map `u_ε` has degree two
-  (`TauCeti.Examples.DegreeTwoBubbling.degree_bubblingMap`), while `u₀` is the identity, of degree
-  one, and so is the bubble (`TauCeti.Examples.DegreeTwoBubbling.degree_bubble`): the degree is
-  conserved, `2 = 1 + 1`
-  (`TauCeti.Examples.DegreeTwoBubbling.degree_bubblingMap_eq_degree_add_degree_bubble`).
-* For every closed two-form `σ` on the sphere, `u_ε` has twice the area `L` of the identity, while
-  `u₀` and `v` have area `L` each: the area, which is the energy of a holomorphic sphere, is
-  conserved, `2 L = L + L`
-  (`TauCeti.Examples.DegreeTwoBubbling.sphereIntegral_bubblingMap_eq_add`).
-* Away from the node `z = 0` the maps `u_ε` converge to `u₀` jointly in the point:
-  `u_ε(z') → u₀(z)` as `(ε, z') → (0, z)`, also at `z = ∞`
-  (`TauCeti.Examples.DegreeTwoBubbling.tendsto_bubblingMap`). For maps into the compact sphere this
-  is locally uniform convergence on `S² \ {0}`.
-* The rescaled maps `w ↦ u_ε(ε w) = ε w + 1 / w` converge to the bubble `v` on the complement `ℂ`
-  of its node `w = ∞`, including at its pole `w = 0`
-  (`TauCeti.Examples.DegreeTwoBubbling.tendsto_bubblingMap_mul`).
-* At the intermediate scale `√ε`, the maps `w ↦ u_ε(√ε w) = √ε (w + 1 / w)` converge to the
-  constant `0` on `ℂ \ {0}` (`TauCeti.Examples.DegreeTwoBubbling.tendsto_bubblingMap_sq_mul`),
-  with `ε = δ²` so that no square root has to be chosen. The rescalings at this scale therefore
-  also converge, to a constant sphere with the two special points `0` and `∞`. Without the
-  stability condition, which requires three special points on each constant component, the family
-  would converge to the three-component configuration obtained by inserting this constant sphere
-  at the node, as well as to the two-component one: stability is what makes the limit unique.
+* For $`\varepsilon \ne 0` the map $`u_{\varepsilon}` has degree two
+  ({forward}`TauCeti.Examples.DegreeTwoBubbling.degree_bubblingMap`), while $`u_0` is the identity,
+  of degree one, and so is the bubble ({forward}`TauCeti.Examples.DegreeTwoBubbling.degree_bubble`):
+  the degree is conserved, $`2 = 1 + 1`
+  ({forward}`TauCeti.Examples.DegreeTwoBubbling.degree_bubblingMap_eq_degree_add_degree_bubble`).
+* For every closed two-form $`\sigma` on the sphere, $`u_{\varepsilon}` has twice the area $`L` of
+  the identity, while $`u_0` and $`v` have area $`L` each: the area, which is the energy of a
+  holomorphic sphere, is conserved, $`2 L = L + L`
+  ({forward}`TauCeti.Examples.DegreeTwoBubbling.sphereIntegral_bubblingMap_eq_add`).
+* Away from the node $`z = 0` the maps $`u_{\varepsilon}` converge to $`u_0` jointly in the point:
+  $`u_{\varepsilon}(z') \to u_0(z)` as $`(\varepsilon, z') \to (0, z)`, also at $`z = \infty`
+  ({forward}`TauCeti.Examples.DegreeTwoBubbling.tendsto_bubblingMap`). For maps into the compact
+  sphere this is locally uniform convergence on $`S^2 \setminus \{0\}`.
+* The rescaled maps $`w \mapsto u_{\varepsilon}(\varepsilon w) = \varepsilon w + 1 / w` converge to
+  the bubble $`v` on the complement $`\mathbb{C}` of its node $`w = \infty`, including at its pole
+  $`w = 0` ({forward}`TauCeti.Examples.DegreeTwoBubbling.tendsto_bubblingMap_mul`).
+* At the intermediate scale $`\sqrt{\varepsilon}`, the maps
+  $`w \mapsto u_{\varepsilon}(\sqrt{\varepsilon} w) = \sqrt{\varepsilon} (w + 1 / w)` converge to
+  the constant $`0` on $`\mathbb{C} \setminus \{0\}`
+  ({forward}`TauCeti.Examples.DegreeTwoBubbling.tendsto_bubblingMap_sq_mul`), with
+  $`\varepsilon = \delta^2` so that no square root has to be chosen. The rescalings at this scale
+  therefore also converge, to a constant sphere with the two special points $`0` and $`\infty`.
+  Without the stability condition, which requires three special points on each constant component,
+  the family would converge to the three-component configuration obtained by inserting this constant
+  sphere at the node, as well as to the two-component one: stability is what makes the limit unique.
 
-These are the components of the Gromov convergence of `u_ε` to the stable map `(u₀, v)` in the
-sense of McDuff and Salamon: convergence of each component off its nodes after reparametrization,
-matching nodes, and conservation of the class and the energy.
+These are the components of the Gromov convergence of $`u_{\varepsilon}` to the stable map
+$`(u_0, v)` in the sense of McDuff and Salamon: convergence of each component off its nodes after
+reparametrization, matching nodes, and conservation of the class and the energy.
 
 ## Main definitions
 
-* `TauCeti.Examples.DegreeTwoBubbling.bubblingMap`: the map `z ↦ z + ε / z` of the sphere.
-* `TauCeti.Examples.DegreeTwoBubbling.bubble`: the map `w ↦ 1 / w` of the sphere.
+* {forward}`TauCeti.Examples.DegreeTwoBubbling.bubblingMap`: the map
+  $`z \mapsto z + \varepsilon / z` of the sphere.
+* {forward}`TauCeti.Examples.DegreeTwoBubbling.bubble`: the map $`w \mapsto 1 / w` of the sphere.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 5.2 (Gromov convergence of stable maps).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic Geometry and Topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic Geometry and Topology_, IAS/Park City
   Mathematics Series 7, AMS, 1999, Section 4.2 (stable maps, Definitions 4.3–4.5).
 -/
 
@@ -73,16 +80,16 @@ open scoped OnePoint Manifold TauCeti.ComplexManifold
 
 namespace TauCeti.Examples.DegreeTwoBubbling
 
-/-- The rational function `(X² + ε) / X`. -/
+/-- The rational function $`(X^2 + \varepsilon) / X`. -/
 def bubblingRatFunc (ε : ℂ) : RatFunc ℂ :=
   algebraMap ℂ[X] (RatFunc ℂ) (X ^ 2 + C ε) / algebraMap ℂ[X] (RatFunc ℂ) X
 
-/-- The holomorphic map `u_ε(z) = z + ε / z = (z² + ε) / z` of the Riemann sphere, which fixes
-`∞` and, for `ε ≠ 0`, sends `0` to `∞`. -/
+/-- The holomorphic map $`u_{\varepsilon}(z) = z + \varepsilon / z = (z^2 + \varepsilon) / z` of the
+Riemann sphere, which fixes $`\infty` and, for $`\varepsilon \ne 0`, sends $`0` to $`\infty`. -/
 def bubblingMap (ε : ℂ) : OnePoint ℂ → OnePoint ℂ :=
   ratFuncEquiv (bubblingRatFunc ε)
 
-/-- The bubble `v(w) = 1 / w` of the Riemann sphere, which exchanges `0` and `∞`. -/
+/-- The bubble $`v(w) = 1 / w` of the Riemann sphere, which exchanges $`0` and $`\infty`. -/
 def bubble : OnePoint ℂ → OnePoint ℂ :=
   ratFuncEquiv RatFunc.X⁻¹
 
@@ -97,35 +104,38 @@ theorem bubblingMap_def (ε : ℂ) : bubblingMap ε = ratFuncEquiv (bubblingRatF
 theorem bubble_def : bubble = ratFuncEquiv RatFunc.X⁻¹ :=
   (rfl)
 
-/-- For `ε ≠ 0`, the rational function `(X² + ε) / X` is in lowest terms, with numerator
-`X² + ε` and monic denominator `X`. -/
+/-- For $`\varepsilon \ne 0`, the rational function $`(X^2 + \varepsilon) / X` is in lowest terms,
+with numerator $`X^2 + \varepsilon` and monic denominator {name}`X`. -/
 private theorem num_and_denom_bubblingRatFunc {ε : ℂ} (hε : ε ≠ 0) :
     (bubblingRatFunc ε).num = X ^ 2 + C ε ∧ (bubblingRatFunc ε).denom = X := by
   refine (TauCeti.RatFunc.num_eq_and_denom_eq_iff_eq_div ?_ monic_X).2 rfl
   refine ((irreducible_X (R := ℂ)).coprime_iff_not_dvd.2 ?_).symm
   simpa [X_dvd_iff] using hε
 
-/-- For `ε ≠ 0`, the rational function `(X² + ε) / X` has numerator `X² + ε`. -/
+/-- For $`\varepsilon \ne 0`, the rational function $`(X^2 + \varepsilon) / X` has numerator
+$`X^2 + \varepsilon`. -/
 theorem num_bubblingRatFunc {ε : ℂ} (hε : ε ≠ 0) : (bubblingRatFunc ε).num = X ^ 2 + C ε :=
   (num_and_denom_bubblingRatFunc hε).1
 
-/-- For `ε ≠ 0`, the rational function `(X² + ε) / X` has denominator `X`. -/
+/-- For $`\varepsilon \ne 0`, the rational function $`(X^2 + \varepsilon) / X` has denominator
+{name}`X`. -/
 theorem denom_bubblingRatFunc {ε : ℂ} (hε : ε ≠ 0) : (bubblingRatFunc ε).denom = X :=
   (num_and_denom_bubblingRatFunc hε).2
 
-/-- At `ε = 0` the rational function is `(X² + 0) / X = X`. -/
+/-- At $`\varepsilon = 0` the rational function is $`(X^2 + 0) / X = X`. -/
 @[simp]
 theorem bubblingRatFunc_zero : bubblingRatFunc 0 = RatFunc.X := by
   rw [bubblingRatFunc_def, map_zero, add_zero, map_pow, RatFunc.algebraMap_X, sq,
     mul_div_cancel_right₀ _ RatFunc.X_ne_zero]
 
-/-- At `ε = 0` the map is the identity: `(z² + 0) / z = z`. -/
+/-- At $`\varepsilon = 0` the map is the identity: $`(z^2 + 0) / z = z`. -/
 @[simp]
 theorem bubblingMap_zero : bubblingMap 0 = id := by
   ext x
   rw [bubblingMap_def, bubblingRatFunc_zero, ratFuncEquiv_X, coordinate_apply, id]
 
-/-- **The values of `u_ε` at finite nonzero points**: `u_ε(z) = z + ε / z`. -/
+/-- *The values of $`u_{\varepsilon}` at finite nonzero points*:
+$`u_{\varepsilon}(z) = z + \varepsilon / z`. -/
 theorem bubblingMap_coe (ε : ℂ) {z : ℂ} (hz : z ≠ 0) : bubblingMap ε z = ↑(z + ε / z) := by
   rcases eq_or_ne ε 0 with rfl | hε
   · simp
@@ -135,12 +145,12 @@ theorem bubblingMap_coe (ε : ℂ) {z : ℂ} (hz : z ≠ 0) : bubblingMap ε z =
   simp only [eval_add, eval_pow, eval_X, eval_C]
   field_simp
 
-/-- For `ε ≠ 0` the map `u_ε` has a pole at `0`. -/
+/-- For $`\varepsilon \ne 0` the map $`u_{\varepsilon}` has a pole at $`0`. -/
 theorem bubblingMap_coe_zero {ε : ℂ} (hε : ε ≠ 0) : bubblingMap ε (0 : ℂ) = ∞ := by
   rw [bubblingMap_def, ratFuncEquiv_apply_coe_eq_infty_iff, denom_bubblingRatFunc hε]
   simp
 
-/-- The map `u_ε` fixes `∞`. -/
+/-- The map $`u_{\varepsilon}` fixes $`\infty`. -/
 @[simp]
 theorem bubblingMap_infty (ε : ℂ) : bubblingMap ε ∞ = ∞ := by
   rcases eq_or_ne ε 0 with rfl | hε
@@ -149,33 +159,33 @@ theorem bubblingMap_infty (ε : ℂ) : bubblingMap ε ∞ = ∞ := by
     num_bubblingRatFunc hε, denom_bubblingRatFunc hε, natDegree_X_pow_add_C, natDegree_X]
   norm_num
 
-/-- The bubble takes the value `1 / w` at a finite nonzero point `w`. -/
+/-- The bubble takes the value $`1 / w` at a finite nonzero point {lean}`w`. -/
 theorem bubble_coe {w : ℂ} (hw : w ≠ 0) : bubble w = ↑w⁻¹ := by
   rw [bubble_def, ratFuncEquiv_apply_coe _ (by simpa using hw), RatFunc.eval_id_eq_div,
     RatFunc.num_X_inv, RatFunc.denom_X_inv]
   simp
 
-/-- The bubble has a pole at `0`. -/
+/-- The bubble has a pole at $`0`. -/
 @[simp]
 theorem bubble_coe_zero : bubble (0 : ℂ) = ∞ := by
   rw [bubble_def, ratFuncEquiv_apply_coe_eq_infty_iff, RatFunc.denom_X_inv]
   simp
 
-/-- The bubble vanishes at `∞`: this is the node at which it is attached to the line. -/
+/-- The bubble vanishes at $`\infty`: this is the node at which it is attached to the line. -/
 @[simp]
 theorem bubble_infty : bubble ∞ = (0 : ℂ) := by
   refine ratFuncEquiv_apply_infty_of_intDegree_neg ?_
   rw [RatFunc.intDegree, RatFunc.num_X_inv, RatFunc.denom_X_inv, natDegree_one, natDegree_X]
   norm_num
 
-/-- **The node matches**: the line `u₀` at its special point `0` and the bubble at its special
-point `∞` take the same value. -/
+/-- *The node matches*: the line $`u_0` at its special point $`0` and the bubble at its special
+point $`\infty` take the same value. -/
 theorem bubblingMap_zero_coe_zero_eq_bubble_infty : bubblingMap 0 (0 : ℂ) = bubble ∞ := by
   simp
 
 /-! ### Degrees -/
 
-/-- **The maps `u_ε` have degree two** for `ε ≠ 0`. -/
+/-- *The maps $`u_{\varepsilon}` have degree two* for $`\varepsilon \ne 0`. -/
 theorem degree_bubblingMap {ε : ℂ} (hε : ε ≠ 0) : RiemannSurface.degree (bubblingMap ε) = 2 := by
   rw [bubblingMap_def, degree_ratFuncEquiv, num_bubblingRatFunc hε, denom_bubblingRatFunc hε,
     natDegree_X_pow_add_C, natDegree_X]
@@ -188,8 +198,9 @@ theorem degree_bubble : RiemannSurface.degree bubble = 1 := by
     natDegree_X]
   rfl
 
-/-- **Conservation of the degree**: for `ε ≠ 0` the degree two of `u_ε` is the sum of the degrees
-of the line `u₀` and of the bubble, while the pointwise limit `u₀` alone has degree one. -/
+/-- *Conservation of the degree*: for $`\varepsilon \ne 0` the degree two of $`u_{\varepsilon}` is
+the sum of the degrees of the line $`u_0` and of the bubble, while the pointwise limit $`u_0` alone
+has degree one. -/
 theorem degree_bubblingMap_eq_degree_add_degree_bubble {ε : ℂ} (hε : ε ≠ 0) :
     RiemannSurface.degree (bubblingMap ε) =
       RiemannSurface.degree (bubblingMap 0) + RiemannSurface.degree bubble := by
@@ -197,7 +208,7 @@ theorem degree_bubblingMap_eq_degree_add_degree_bubble {ε : ℂ} (hε : ε ≠ 
 
 /-! ### Areas -/
 
-/-- The maps `u_ε` are holomorphic. -/
+/-- The maps $`u_{\varepsilon}` are holomorphic. -/
 theorem mdifferentiable_bubblingMap (ε : ℂ) : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (bubblingMap ε) :=
   (ratFuncEquiv _).mdifferentiable
 
@@ -205,10 +216,10 @@ theorem mdifferentiable_bubblingMap (ε : ℂ) : MDifferentiable 𝓘(ℂ) 𝓘(
 theorem mdifferentiable_bubble : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) bubble :=
   (ratFuncEquiv _).mdifferentiable
 
-/-- **Conservation of the area.** For a closed two-form `σ` on the sphere and `ε ≠ 0`, the area of
-`u_ε`, the integral of `σ` over its class, is the sum of the areas of the line `u₀` and of the
-bubble. Each of these is the area `L` of the identity, so this is `2 L = L + L`; for a holomorphic
-sphere the area is its energy. -/
+/-- *Conservation of the area.* For a closed two-form {lean}`σ` on the sphere and
+$`\varepsilon \ne 0`, the area of $`u_{\varepsilon}`, the integral of {lean}`σ` over its class, is
+the sum of the areas of the line $`u_0` and of the bubble. Each of these is the area $`L` of the
+identity, so this is $`2 L = L + L`; for a holomorphic sphere the area is its energy. -/
 theorem sphereIntegral_bubblingMap_eq_add (σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ))
     (hσ : σ.IsClosed) {ε : ℂ} (hε : ε ≠ 0) :
     sphereIntegral σ.val (bubblingMap ε ∞)
@@ -239,7 +250,8 @@ theorem sphereIntegral_bubblingMap_eq_add (σ : SmoothTwoForm 𝓘(ℝ, ℂ) (On
 
 /-! ### Convergence of the components -/
 
-/-- A point `a + b` with `‖a‖ > R + 1` and `‖b‖ ≤ 1` lies at distance more than `R` from `0`. -/
+/-- A point $`a + b` with $`\|a\| > R + 1` and $`\|b\| \le 1` lies at distance more than {lean}`R`
+from $`0`. -/
 private theorem lt_dist_add_zero {R : ℝ} {a b : ℂ} (ha : R + 1 < ‖a‖) (hb : ‖b‖ ≤ 1) :
     R < dist (a + b) 0 := by
   have h := norm_sub_norm_le a (-b)
@@ -247,17 +259,18 @@ private theorem lt_dist_add_zero {R : ℝ} {a b : ℂ} (ha : R + 1 < ‖a‖) (h
   rw [dist_zero_right]
   linarith
 
-/-- A map into the sphere which, along a filter `l ≤ 𝓝 x`, eventually takes the finite values of a
-map `g` continuous at `x`, tends to the value `y = g x` along `l`. -/
+/-- A map into the sphere which, along a filter {lean}`l ≤ 𝓝 x`, eventually takes the finite values
+of a map {lean}`g` continuous at {lean}`x`, tends to the value {lean}`y = g x` along {lean}`l`. -/
 private theorem tendsto_of_eventuallyEq_coe {α : Type*} [TopologicalSpace α] {l : Filter α}
     {x : α} {F : α → OnePoint ℂ} {g : α → ℂ} {y : ℂ} (hl : l ≤ 𝓝 x) (hg : ContinuousAt g x)
     (hgx : g x = y) (hF : (fun p ↦ (g p : OnePoint ℂ)) =ᶠ[l] F) : Tendsto F l (𝓝 ↑y) := by
   subst hgx
   exact ((OnePoint.continuous_coe.continuousAt.comp hg).tendsto.mono_left hl).congr' hF
 
-/-- **Convergence off the node.** At every point `z ≠ 0` of the sphere, `u_ε(z')` tends to
-`u₀(z) = z` as `(ε, z') → (0, z)`. For maps into the compact sphere this joint convergence is
-locally uniform convergence of `u_ε` to `u₀` on `S² \ {0}`. -/
+/-- *Convergence off the node.* At every point $`z \ne 0` of the sphere, $`u_{\varepsilon}(z')`
+tends to $`u_0(z) = z` as $`(\varepsilon, z') \to (0, z)`. For maps into the compact sphere this
+joint convergence is locally uniform convergence of $`u_{\varepsilon}` to $`u_0` on
+$`S^2 \setminus \{0\}`. -/
 theorem tendsto_bubblingMap {z : OnePoint ℂ} (hz : z ≠ (0 : ℂ)) :
     Tendsto (fun p : ℂ × OnePoint ℂ ↦ bubblingMap p.1 p.2) (𝓝 0 ×ˢ 𝓝 z) (𝓝 z) := by
   induction z using OnePoint.rec with
@@ -297,9 +310,10 @@ theorem tendsto_bubblingMap {z : OnePoint ℂ} (hz : z ≠ (0 : ℂ)) :
     filter_upwards [prod_mem_prod univ_mem (isOpen_ne.mem_nhds hz₀)] with p hp
     simp [Function.comp, bubblingMap_coe p.1 hp.2]
 
-/-- **Convergence of the bubble.** At every point `w` of the plane, the complement of the node `∞`
-of the bubble, `u_ε(ε w')` tends to `v(w) = 1 / w` as `ε → 0` with `ε ≠ 0` and `w' → w`. At `w = 0`
-the limit is the pole `∞` of the bubble. -/
+/-- *Convergence of the bubble.* At every point {lean}`w` of the plane, the complement of the node
+$`\infty` of the bubble, $`u_{\varepsilon}(\varepsilon w')` tends to $`v(w) = 1 / w` as
+$`\varepsilon \to 0` with $`\varepsilon \ne 0` and $`w' \to w`. At $`w = 0` the limit is the pole
+$`\infty` of the bubble. -/
 theorem tendsto_bubblingMap_mul (w : ℂ) :
     Tendsto (fun p : ℂ × ℂ ↦ bubblingMap p.1 ↑(p.1 * p.2)) (𝓝[≠] 0 ×ˢ 𝓝 w) (𝓝 (bubble w)) := by
   -- Off `w' = 0`, `u_ε(ε w') = ε w' + 1 / w'`.
@@ -341,9 +355,10 @@ theorem tendsto_bubblingMap_mul (w : ℂ) :
     have hw' : p.2 ≠ 0 := hp.2
     simp [hval hε hw']
 
-/-- **The intermediate scale.** Write `ε = δ²`. At every point `w ≠ 0`,
-`u_{δ²}(δ w') = δ (w' + 1 / w')` tends to `0` as `(δ, w') → (0, w)`: rescaled at the scale `√ε`,
-the maps `u_ε` converge on `ℂ \ {0}` to the constant sphere at the node. -/
+/-- *The intermediate scale.* Write $`\varepsilon = \delta^2`. At every point $`w \ne 0`,
+$`u_{\delta^2}(\delta w') = \delta (w' + 1 / w')` tends to $`0` as $`(\delta, w') \to (0, w)`:
+rescaled at the scale $`\sqrt{\varepsilon}`, the maps $`u_{\varepsilon}` converge on
+$`\mathbb{C} \setminus \{0\}` to the constant sphere at the node. -/
 theorem tendsto_bubblingMap_sq_mul {w : ℂ} (hw : w ≠ 0) :
     Tendsto (fun p : ℂ × ℂ ↦ bubblingMap (p.1 ^ 2) ↑(p.1 * p.2)) (𝓝 0 ×ˢ 𝓝 w)
       (𝓝 ((0 : ℂ) : OnePoint ℂ)) := by

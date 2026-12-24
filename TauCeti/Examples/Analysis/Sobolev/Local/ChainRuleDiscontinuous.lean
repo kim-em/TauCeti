@@ -8,19 +8,25 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 import TauCeti.Analysis.Sobolev.Local.FirstOrder.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: the chain rule for `W^{1,p}_loc` needs a continuous inner map
+# Check: the chain rule for $`W^{1,p}_{\mathrm{loc}}` needs a continuous inner map
 
-On `ℝ²`, the function `u(x) = |x|^{-1/4}` is unbounded near the origin. For `1 ≤ p < ∞` and an
-open set `Ω` containing the origin, `u` is in `W^{1,p}_loc(Ω)` exactly when `p < 8/5`
-(`TauCeti.Examples.memW1pLoc_norm_rpow_neg_one_div_four_iff`), while its square
-`u² = |x|^{-1/2}`, whose derivative has size `|x|^{-3/2}`, is in `W^{1,p}_loc(Ω)` exactly when
-`p < 4/3` (`TauCeti.Examples.memW1pLoc_sq_norm_rpow_neg_one_div_four_iff`). So for
-`4/3 ≤ p < 8/5`, for instance `p = 3/2`, composition with the smooth map `g(y) = y²` does not
-preserve `W^{1,p}_loc(ℝ²)` (`TauCeti.Examples.memW1pLoc_and_not_memW1pLoc_sq_norm_rpow`): the
-chain rule `TauCeti.MemW1pLoc.contDiffOn_comp` for `C¹` outer maps without a bound on `dg` needs
-the continuity of the inner map.
+On $`\mathbb{R}^2`, the function $`u(x) = |x|^{-1/4}` is unbounded near the origin. For
+$`1 \le p < \infty` and an open set $`\Omega` containing the origin, $`u` is in
+$`W^{1,p}_{\mathrm{loc}}(\Omega)` exactly when $`p < 8/5`
+({forward}`TauCeti.Examples.memW1pLoc_norm_rpow_neg_one_div_four_iff`), while its square
+$`u^2 = |x|^{-1/2}`, whose derivative has size $`|x|^{-3/2}`, is in
+$`W^{1,p}_{\mathrm{loc}}(\Omega)` exactly when $`p < 4/3`
+({forward}`TauCeti.Examples.memW1pLoc_sq_norm_rpow_neg_one_div_four_iff`). So for
+$`4/3 \le p < 8/5`, for instance $`p = 3/2`, composition with the smooth map $`g(y) = y^2` does not
+preserve $`W^{1,p}_{\mathrm{loc}}(\mathbb{R}^2)`
+({forward}`TauCeti.Examples.memW1pLoc_and_not_memW1pLoc_sq_norm_rpow`): the chain rule
+{name (scope := "TauCeti.Analysis.Sobolev.Local.FirstOrder.ChainRule")}`TauCeti.MemW1pLoc.contDiffOn_comp`
+for $`C^1` outer maps without a bound on $`dg` needs the continuity of the inner map.
 -/
 
 public section
@@ -38,7 +44,8 @@ private theorem toReal_lt_iff (hp : p ≠ ∞) {a b : ℕ} (hb : b ≠ 0) :
     ENNReal.toReal_div]
   simp
 
-/-- `|x|^{-1/4}` is in `W^{1,p}_loc` near the origin of `ℝ²` exactly when `p < 8/5`. -/
+/-- $`|x|^{-1/4}` is in $`W^{1,p}_{\mathrm{loc}}` near the origin of $`\mathbb{R}^2` exactly when
+$`p < 8/5`. -/
 theorem memW1pLoc_norm_rpow_neg_one_div_four_iff (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {Ω : Opens (EuclideanSpace ℝ (Fin 2))} (h0 : (0 : EuclideanSpace ℝ (Fin 2)) ∈ Ω) :
     MemW1pLoc p Ω (fun x : EuclideanSpace ℝ (Fin 2) ↦ ‖x‖ ^ (-1 / 4 : ℝ)) ↔ p < 8 / 5 := by
@@ -48,8 +55,8 @@ theorem memW1pLoc_norm_rpow_neg_one_div_four_iff (hp1 : 1 ≤ p) (hp : p ≠ ∞
   rw [← this]
   constructor <;> intro h <;> linarith
 
-/-- `(|x|^{-1/4})² = |x|^{-1/2}` is in `W^{1,p}_loc` near the origin of `ℝ²` exactly when
-`p < 4/3`. -/
+/-- $`(|x|^{-1/4})^2 = |x|^{-1/2}` is in $`W^{1,p}_{\mathrm{loc}}` near the origin of
+$`\mathbb{R}^2` exactly when $`p < 4/3`. -/
 theorem memW1pLoc_sq_norm_rpow_neg_one_div_four_iff (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {Ω : Opens (EuclideanSpace ℝ (Fin 2))} (h0 : (0 : EuclideanSpace ℝ (Fin 2)) ∈ Ω) :
     MemW1pLoc p Ω (fun x : EuclideanSpace ℝ (Fin 2) ↦ (‖x‖ ^ (-1 / 4 : ℝ)) ^ 2) ↔
@@ -65,8 +72,8 @@ theorem memW1pLoc_sq_norm_rpow_neg_one_div_four_iff (hp1 : 1 ≤ p) (hp : p ≠ 
   rw [← this]
   constructor <;> intro h <;> linarith
 
-/-- **Check: squaring does not preserve `W^{1,3/2}_loc(ℝ²)`.** `u(x) = |x|^{-1/4}` is in
-`W^{1,3/2}_loc(ℝ²)`, but `u²` is not. -/
+/-- *Check: squaring does not preserve $`W^{1,3/2}_{\mathrm{loc}}(\mathbb{R}^2)`.*
+$`u(x) = |x|^{-1/4}` is in $`W^{1,3/2}_{\mathrm{loc}}(\mathbb{R}^2)`, but $`u^2` is not. -/
 theorem memW1pLoc_and_not_memW1pLoc_sq_norm_rpow :
     MemW1pLoc (3 / 2) ⊤ (fun x : EuclideanSpace ℝ (Fin 2) ↦ ‖x‖ ^ (-1 / 4 : ℝ)) ∧
       ¬ MemW1pLoc (3 / 2) ⊤

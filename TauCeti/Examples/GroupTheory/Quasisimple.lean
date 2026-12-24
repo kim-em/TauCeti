@@ -10,23 +10,25 @@ public import Mathlib.Data.ZMod.Defs
 public import TauCeti.GroupTheory.Commutator.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Alternating.Quasisimple
 
+set_option doc.verso true
+
 /-!
 # Quasisimple and almost simple groups: examples
 
-Checks for `TauCeti.IsQuasisimple` and `TauCeti.IsAlmostSimple`:
+Checks for {name}`TauCeti.IsQuasisimple` and {name}`TauCeti.IsAlmostSimple`:
 
-* `A₅` is quasisimple and almost simple, being a nonabelian simple group
-  (`alternatingGroup.isQuasisimple`, `alternatingGroup.isAlmostSimple`);
-* no symmetric group on a finite type is quasisimple (`Equiv.Perm.not_isQuasisimple`): the sign is
-  a nontrivial homomorphism to a commutative group, so a symmetric group on at least two letters is
-  not perfect, and the others are trivial. In particular `S₅` is not quasisimple;
-* `A₅ × A₅` is perfect, as a product of perfect groups (`Group.isPerfect_prod`), but it is not
-  quasisimple, since each factor is a proper normal subgroup that is not central
-  (`TauCeti.not_isQuasisimple_prod`);
-* the cyclic group `C₂` is not quasisimple, since it is commutative, and the trivial group is
+* $`A_5` is quasisimple and almost simple, being a nonabelian simple group
+  ({name}`alternatingGroup.isQuasisimple`, {name}`alternatingGroup.isAlmostSimple`);
+* no symmetric group on a finite type is quasisimple ({name}`Equiv.Perm.not_isQuasisimple`): the
+  sign is a nontrivial homomorphism to a commutative group, so a symmetric group on at least two
+  letters is not perfect, and the others are trivial. In particular $`S_5` is not quasisimple;
+* $`A_5 \times A_5` is perfect, as a product of perfect groups ({name}`Group.isPerfect_prod`), but
+  it is not quasisimple, since each factor is a proper normal subgroup that is not central
+  ({name}`TauCeti.not_isQuasisimple_prod`);
+* the cyclic group $`C_2` is not quasisimple, since it is commutative, and the trivial group is
   neither quasisimple nor almost simple, since both notions include nontriviality.
 
-The group `C₂` is written multiplicatively, as `Multiplicative (ZMod 2)`.
+The group $`C_2` is written multiplicatively, as {lean}`Multiplicative (ZMod 2)`.
 -/
 
 public section

@@ -12,35 +12,40 @@ public import TauCeti.Combinatorics.ElectricalNetwork.ResistanceMetric
 public import TauCeti.Examples.Combinatorics.ElectricalNetwork.HitBefore
 public import TauCeti.Examples.Combinatorics.ElectricalNetwork.HittingTime
 
+set_option doc.verso true
+
 /-!
 # Series and parallel reductions
 
-Effective resistances of small networks, each read off an explicit potential that is harmonic
-away from the two terminals through `TauCeti.ElectricalNetwork.effResistance_eq_div`. They check
+Effective resistances of small networks, each read off an explicit potential that is harmonic away
+from the two terminals through {name}`TauCeti.ElectricalNetwork.effResistance_eq_div`. They check
 the series and parallel laws of resistors, the metric properties of effective resistance and
 Rayleigh's monotonicity law.
 
-* A single edge of conductance `c` has `R = 1 / c`: a resistor of resistance `1 / c`.
-* Series: on the path `0 — 1 — 2` with `c(0, 1) = 1` and `c(1, 2) = 2`, `R(0 ↔ 2) = 1 + 1/2`.
-* Parallel: on the unit triangle, `R(0 ↔ 2) = 2/3`, a unit resistor in parallel with two in series
-  (`TauCeti.Examples.ElectricalNetworkCommuteTime.effResistance_unitTriangle`). The plausible wrong
-  definition `R(a ↔ z) = 1 / c(a, z)` would give `1`.
-* On the unit 4-cycle, `R = 3/4` between neighbours, a unit resistor in parallel with three in
-  series, and `R = 1` between opposite vertices, two paths of two unit resistors in parallel.
-* On two vertices with no edge the grounded Laplacian is the `1 × 1` zero matrix, and the
-  effective resistance takes the junk value `0`.
-* The triangle inequality `R(x ↔ z) ≤ R(x ↔ y) + R(y ↔ z)` is an equality along the unit path
-  through its middle vertex, a cut vertex, and is strict on the unit triangle, `2/3 < 4/3`.
-* Rayleigh's monotonicity law: adding the unit edge `02` to the unit path, which has
-  `R(0 ↔ 2) = 2`, gives the unit triangle, with `R(0 ↔ 2) = 2/3`. Its connectivity hypothesis is
-  needed: raising the conductance of the missing edge between two vertices from `0` to `1` raises
-  the effective resistance from the junk value `0` to `1`.
+* A single edge of conductance $`c` has $`R = 1 / c`: a resistor of resistance $`1 / c`.
+* Series: on the path $`0 - 1 - 2` with $`c(0, 1) = 1` and $`c(1, 2) = 2`,
+  $`R(0 \leftrightarrow 2) = 1 + 1/2`.
+* Parallel: on the unit triangle, $`R(0 \leftrightarrow 2) = 2/3`, a unit resistor in parallel with
+  two in series ({name}`TauCeti.Examples.ElectricalNetworkCommuteTime.effResistance_unitTriangle`).
+  The plausible wrong definition $`R(a \leftrightarrow z) = 1 / c(a, z)` would give $`1`.
+* On the unit 4-cycle, $`R = 3/4` between neighbours, a unit resistor in parallel with three in
+  series, and $`R = 1` between opposite vertices, two paths of two unit resistors in parallel.
+* On two vertices with no edge the grounded Laplacian is the $`1 \times 1` zero matrix, and the
+  effective resistance takes the junk value $`0`.
+* The triangle inequality
+  $`R(x \leftrightarrow z) \le R(x \leftrightarrow y) + R(y \leftrightarrow z)` is an equality along
+  the unit path through its middle vertex, a cut vertex, and is strict on the unit triangle,
+  $`2/3 < 4/3`.
+* Rayleigh's monotonicity law: adding the unit edge $`02` to the unit path, which has
+  $`R(0 \leftrightarrow 2) = 2`, gives the unit triangle, with $`R(0 \leftrightarrow 2) = 2/3`. Its
+  connectivity hypothesis is needed: raising the conductance of the missing edge between two
+  vertices from $`0` to $`1` raises the effective resistance from the junk value $`0` to $`1`.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, §9.4 and Theorem 9.12.
-* P. G. Doyle and J. L. Snell, *Random walks and electric networks*, Carus Mathematical
+* P. G. Doyle and J. L. Snell, _Random walks and electric networks_, Carus Mathematical
   Monographs 22, Mathematical Association of America, 1984, §1.3.
 -/
 
@@ -56,7 +61,7 @@ open ElectricalNetworkHittingTime (noEdge noEdge_cond)
 
 /-! ### A single edge -/
 
-/-- Two vertices joined by an edge of conductance `c`. -/
+/-- Two vertices joined by an edge of conductance {lean}`c`. -/
 noncomputable def singleEdge (c : ℝ≥0) : ElectricalNetwork (Fin 2) where
   cond i j := if i = j then 0 else (c : ℝ)
   symm i j := by simp only [eq_comm]
@@ -67,8 +72,8 @@ theorem singleEdge_cond (c : ℝ≥0) (i j : Fin 2) :
     (singleEdge c).cond i j = if i = j then 0 else (c : ℝ) :=
   (rfl)
 
-/-- **A single resistor**: an edge of conductance `c` has effective resistance `1 / c`. For
-`c = 0` the network is disconnected and both sides are `0`. -/
+/-- *A single resistor*: an edge of conductance {lean}`c` has effective resistance $`1 / c`. For
+$`c = 0` the network is disconnected and both sides are $`0`. -/
 theorem effResistance_singleEdge (c : ℝ≥0) : (singleEdge c).effResistance 0 1 = (c : ℝ)⁻¹ := by
   rcases eq_or_ne c 0 with rfl | hc
   · refine ((singleEdge 0).effResistance_eq_zero_of_not_connected (fun h => ?_) 0 1).trans
@@ -87,18 +92,18 @@ theorem effResistance_singleEdge (c : ℝ≥0) : (singleEdge c).effResistance 0 
   rw [(singleEdge c).effResistance_eq_div hN hW (by simp), Fin.sum_univ_two]
   simp [singleEdge_cond]
 
-/-- A single edge of conductance `3` has effective resistance `1/3`. -/
+/-- A single edge of conductance $`3` has effective resistance $`1/3`. -/
 theorem effResistance_singleEdge_three : (singleEdge 3).effResistance 0 1 = 1 / 3 := by
   simp [effResistance_singleEdge]
 
 /-! ### Series -/
 
-/-- The path `0 — 1 — 2` with conductances `1` and `2` is connected. -/
+/-- The path $`0 - 1 - 2` with conductances $`1` and $`2` is connected. -/
 theorem pathNetwork_preconnected : pathNetwork.graph.Preconnected :=
   graph_preconnected_of_adj (by simp [pathNetwork_cond]) (by simp [pathNetwork_cond])
 
-/-- **Resistors in series**: on the path `0 — 1 — 2` with conductances `1` and `2`, the
-resistances `1` and `1/2` add up to `R(0 ↔ 2) = 3/2`. -/
+/-- *Resistors in series*: on the path $`0 - 1 - 2` with conductances $`1` and $`2`, the
+resistances $`1` and $`1/2` add up to $`R(0 \leftrightarrow 2) = 3/2`. -/
 theorem effResistance_pathNetwork : pathNetwork.effResistance 0 2 = 3 / 2 := by
   have hW : ∀ x ∉ ({0, 2} : Set (Fin 3)), pathNetwork.HarmonicAt ![3 / 2, 1 / 2, 0] x := by
     intro x hx
@@ -112,8 +117,8 @@ theorem effResistance_pathNetwork : pathNetwork.effResistance 0 2 = 3 / 2 := by
 
 /-! ### Parallel -/
 
-/-- **Effective resistance is not the inverse conductance of the direct edge**: on the unit
-triangle `R(0 ↔ 2) = 2/3`, while `1 / c(0, 2) = 1`. -/
+/-- *Effective resistance is not the inverse conductance of the direct edge*: on the unit
+triangle $`R(0 \leftrightarrow 2) = 2/3`, while $`1 / c(0, 2) = 1`. -/
 theorem effResistance_unitTriangle_ne_inv_cond :
     unitTriangle.effResistance 0 2 ≠ (unitTriangle.cond 0 2)⁻¹ := by
   rw [effResistance_unitTriangle]
@@ -121,7 +126,7 @@ theorem effResistance_unitTriangle_ne_inv_cond :
 
 /-! ### The unit 4-cycle -/
 
-/-- The cycle `0 — 1 — 2 — 3 — 0` with unit conductances. -/
+/-- The cycle $`0 - 1 - 2 - 3 - 0` with unit conductances. -/
 noncomputable def unitSquare : ElectricalNetwork (Fin 4) where
   cond i j := ![![0, 1, 0, 1], ![1, 0, 1, 0], ![0, 1, 0, 1], ![1, 0, 1, 0]] i j
   symm i j := by fin_cases i <;> fin_cases j <;> rfl
@@ -145,8 +150,8 @@ theorem unitSquare_preconnected : unitSquare.graph.Preconnected := by
     exacts [.refl _, h01.reachable, h01.reachable.trans h12.reachable, h03.reachable]
   exact fun u v => (h u).symm.trans (h v)
 
-/-- **Neighbours on the unit 4-cycle**: the unit edge `01` in parallel with the path of three
-unit edges through `3` and `2` gives `R(0 ↔ 1) = 1 / (1 + 1/3) = 3/4`. -/
+/-- *Neighbours on the unit 4-cycle*: the unit edge $`01` in parallel with the path of three
+unit edges through $`3` and $`2` gives $`R(0 \leftrightarrow 1) = 1 / (1 + 1/3) = 3/4`. -/
 theorem effResistance_unitSquare_zero_one : unitSquare.effResistance 0 1 = 3 / 4 := by
   have hW : ∀ x ∉ ({0, 1} : Set (Fin 4)), unitSquare.HarmonicAt ![3, 0, 1, 2] x := by
     intro x hx
@@ -158,8 +163,8 @@ theorem effResistance_unitSquare_zero_one : unitSquare.effResistance 0 1 = 3 / 4
     Fin.sum_univ_four]
   norm_num [unitSquare_cond]
 
-/-- **Opposite vertices of the unit 4-cycle**: two paths of two unit edges in parallel give
-`R(0 ↔ 2) = 1 / (1/2 + 1/2) = 1`. -/
+/-- *Opposite vertices of the unit 4-cycle*: two paths of two unit edges in parallel give
+$`R(0 \leftrightarrow 2) = 1 / (1/2 + 1/2) = 1`. -/
 theorem effResistance_unitSquare_zero_two : unitSquare.effResistance 0 2 = 1 := by
   have hW : ∀ x ∉ ({0, 2} : Set (Fin 4)), unitSquare.HarmonicAt ![1, 1 / 2, 0, 1 / 2] x := by
     intro x hx
@@ -174,7 +179,8 @@ theorem effResistance_unitSquare_zero_two : unitSquare.effResistance 0 2 = 1 := 
 
 /-! ### Two vertices with no edge -/
 
-/-- On two vertices with no edge, the Laplacian grounded at `1` is the `1 × 1` zero matrix. -/
+/-- On two vertices with no edge, the Laplacian grounded at $`1` is the $`1 \times 1` zero matrix.
+-/
 theorem groundedLaplacian_noEdge : noEdge.groundedLaplacian 1 = 0 := by
   ext x y
   rw [groundedLaplacian_apply, Matrix.zero_apply]
@@ -184,14 +190,14 @@ theorem groundedLaplacian_noEdge : noEdge.groundedLaplacian 1 = 0 := by
   · rw [noEdge.laplacian_apply_of_ne hxy]
     simp [noEdge_cond]
 
-/-- On two vertices with no edge, the effective resistance is the junk value `0`. -/
+/-- On two vertices with no edge, the effective resistance is the junk value $`0`. -/
 theorem effResistance_noEdge : noEdge.effResistance 0 1 = 0 := by
   refine noEdge.effResistance_eq_zero_of_not_connected (fun h => ?_) 0 1
   simpa [weight_def] using weight_pos_of_preconnected noEdge h.preconnected 0
 
 /-! ### The triangle inequality -/
 
-/-- On the unit path, `R(0 ↔ 1) = 1`. -/
+/-- On the unit path, $`R(0 \leftrightarrow 1) = 1`. -/
 theorem effResistance_unitPath_zero_one : unitPath.effResistance 0 1 = 1 := by
   have hW : ∀ x ∉ ({0, 1} : Set (Fin 3)), unitPath.HarmonicAt ![1, 0, 0] x := by
     intro x hx
@@ -202,7 +208,7 @@ theorem effResistance_unitPath_zero_one : unitPath.effResistance 0 1 = 1 := by
   rw [unitPath.effResistance_eq_div unitPath_preconnected hW (by norm_num), Fin.sum_univ_three]
   norm_num [unitPath_cond]
 
-/-- On the unit path, `R(1 ↔ 2) = 1`. -/
+/-- On the unit path, $`R(1 \leftrightarrow 2) = 1`. -/
 theorem effResistance_unitPath_one_two : unitPath.effResistance 1 2 = 1 := by
   have hW : ∀ x ∉ ({1, 2} : Set (Fin 3)), unitPath.HarmonicAt ![1, 1, 0] x := by
     intro x hx
@@ -213,14 +219,14 @@ theorem effResistance_unitPath_one_two : unitPath.effResistance 1 2 = 1 := by
   rw [unitPath.effResistance_eq_div unitPath_preconnected hW (by norm_num), Fin.sum_univ_three]
   norm_num [unitPath_cond]
 
-/-- **Equality in the triangle inequality**: along the unit path, through the cut vertex `1`,
-`R(0 ↔ 2) = 2 = R(0 ↔ 1) + R(1 ↔ 2)`. -/
+/-- *Equality in the triangle inequality*: along the unit path, through the cut vertex $`1`,
+$`R(0 \leftrightarrow 2) = 2 = R(0 \leftrightarrow 1) + R(1 \leftrightarrow 2)`. -/
 theorem effResistance_unitPath_eq_add :
     unitPath.effResistance 0 2 = unitPath.effResistance 0 1 + unitPath.effResistance 1 2 := by
   rw [effResistance_unitPath, effResistance_unitPath_zero_one, effResistance_unitPath_one_two]
   norm_num
 
-/-- On the unit triangle, `R(0 ↔ 1) = 2/3`. -/
+/-- On the unit triangle, $`R(0 \leftrightarrow 1) = 2/3`. -/
 theorem effResistance_unitTriangle_zero_one : unitTriangle.effResistance 0 1 = 2 / 3 := by
   have hW : ∀ x ∉ ({0, 1} : Set (Fin 3)), unitTriangle.HarmonicAt ![1, 0, 1 / 2] x := by
     intro x hx
@@ -232,7 +238,7 @@ theorem effResistance_unitTriangle_zero_one : unitTriangle.effResistance 0 1 = 2
     Fin.sum_univ_three]
   norm_num [unitTriangle_cond]
 
-/-- On the unit triangle, `R(1 ↔ 2) = 2/3`. -/
+/-- On the unit triangle, $`R(1 \leftrightarrow 2) = 2/3`. -/
 theorem effResistance_unitTriangle_one_two : unitTriangle.effResistance 1 2 = 2 / 3 := by
   have hW : ∀ x ∉ ({1, 2} : Set (Fin 3)), unitTriangle.HarmonicAt ![1 / 2, 1, 0] x := by
     intro x hx
@@ -244,8 +250,8 @@ theorem effResistance_unitTriangle_one_two : unitTriangle.effResistance 1 2 = 2 
     Fin.sum_univ_three]
   norm_num [unitTriangle_cond]
 
-/-- **A strict triangle inequality**: on the unit triangle,
-`R(0 ↔ 2) = 2/3 < 4/3 = R(0 ↔ 1) + R(1 ↔ 2)`. -/
+/-- *A strict triangle inequality*: on the unit triangle,
+$`R(0 \leftrightarrow 2) = 2/3 < 4/3 = R(0 \leftrightarrow 1) + R(1 \leftrightarrow 2)`. -/
 theorem effResistance_unitTriangle_lt_add :
     unitTriangle.effResistance 0 2 <
       unitTriangle.effResistance 0 1 + unitTriangle.effResistance 1 2 := by
@@ -255,14 +261,14 @@ theorem effResistance_unitTriangle_lt_add :
 
 /-! ### Rayleigh's monotonicity law -/
 
-/-- Adding the unit edge `02` to the unit path gives the unit triangle. -/
+/-- Adding the unit edge $`02` to the unit path gives the unit triangle. -/
 theorem unitPath_cond_le_unitTriangle_cond (x y : Fin 3) :
     unitPath.cond x y ≤ unitTriangle.cond x y := by
   fin_cases x <;> fin_cases y <;> norm_num [unitPath_cond, unitTriangle_cond]
 
-/-- **Adding an edge lowers an effective resistance**: adding the unit edge `02` to the unit path
-lowers `R(0 ↔ 2)` from `2` to `2/3`, as Rayleigh's monotonicity law
-`TauCeti.ElectricalNetwork.effResistance_le_of_cond_le` allows. -/
+/-- *Adding an edge lowers an effective resistance*: adding the unit edge $`02` to the unit path
+lowers $`R(0 \leftrightarrow 2)` from $`2` to $`2/3`, as Rayleigh's monotonicity law
+{name}`TauCeti.ElectricalNetwork.effResistance_le_of_cond_le` allows. -/
 theorem effResistance_unitTriangle_lt_effResistance_unitPath :
     unitTriangle.effResistance 0 2 < unitPath.effResistance 0 2 := by
   rw [effResistance_unitTriangle, effResistance_unitPath]
@@ -274,8 +280,8 @@ theorem noEdge_cond_le_singleEdge_one_cond (x y : Fin 2) :
   simp only [noEdge_cond, singleEdge_cond]
   split_ifs <;> norm_num
 
-/-- **Rayleigh's monotonicity law needs connectivity**: raising the conductance between two
-vertices from `0` to `1` raises the effective resistance from the junk value `0` to `1`. -/
+/-- *Rayleigh's monotonicity law needs connectivity*: raising the conductance between two
+vertices from $`0` to $`1` raises the effective resistance from the junk value $`0` to $`1`. -/
 theorem effResistance_noEdge_lt_effResistance_singleEdge_one :
     noEdge.effResistance 0 1 < (singleEdge 1).effResistance 0 1 := by
   rw [effResistance_noEdge, effResistance_singleEdge]

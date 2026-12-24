@@ -7,14 +7,17 @@ module
 
 import TauCeti.Geometry.Manifold.Instances.OnePoint.VectorField
 
+set_option doc.verso true
+
 /-!
 # Examples: holomorphic vector fields on the Riemann sphere
 
-The holomorphic vector fields on `OnePoint ℂ` form the kernel of the Cauchy–Riemann operator
-`∂bar` on `TS²`. Their real dimension `6` agrees with the value `n χ + 2 c₁ = 1 · 2 + 2 · 2` of the
-Riemann–Roch index formula, with `n = 1`, `χ(S²) = 2` and `c₁(TS²)[S²] = 2`, and rules out the
-variant `n χ + c₁ = 1 · 2 + 2`, which would predict `4`. These examples only use the kernel
-dimension; the vanishing of the cokernel and the value of `c₁` are not formalized here.
+The holomorphic vector fields on {lean}`OnePoint ℂ` form the kernel of the Cauchy–Riemann operator
+$`\bar{\partial}` on $`TS^2`. Their real dimension $`6` agrees with the value
+$`n \chi + 2 c_1 = 1 \cdot 2 + 2 \cdot 2` of the Riemann–Roch index formula, with $`n = 1`,
+$`\chi(S^2) = 2` and $`c_1(TS^2)[S^2] = 2`, and rules out the variant
+$`n \chi + c_1 = 1 \cdot 2 + 2`, which would predict $`4`. These examples only use the kernel
+dimension; the vanishing of the cokernel and the value of $`c_1` are not formalized here.
 -/
 
 open OnePoint

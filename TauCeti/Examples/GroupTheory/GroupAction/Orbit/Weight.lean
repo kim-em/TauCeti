@@ -7,14 +7,18 @@ module
 
 import TauCeti.GroupTheory.GroupAction.Orbit.Weight
 import Mathlib.GroupTheory.Perm.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit weight is not the orbit count
 
-Let `S₃ = Equiv.Perm (Fin 3)` act on `Fin 3`, with the trivial subgroup `Γ = ⊥` and `Y = {0}`.
-The permutations keeping `0` in `Y` are the two permutations fixing `0`, so the orbit weight of
-`0` is two, while `G • 0 ∩ Y = {0}` is a single orbit. The stabilizer sum computes the weight as
-the one term `[Stab(0) : ⊥] = 2`.
+Let {forward_lean}`S₃ = Equiv.Perm (Fin 3)` act on {lean}`Fin 3`, with the trivial subgroup
+$`\Gamma = \bot` and $`Y = \{0\}`. The permutations keeping $`0` in $`Y` are the two permutations
+fixing $`0`, so the orbit weight of $`0` is two, while $`G \cdot 0 \cap Y = \{0\}` is a single
+orbit. The stabilizer sum computes the weight as the one term
+$`[\operatorname{Stab}(0) : \bot] = 2`.
 -/
 
 open Equiv MulAction

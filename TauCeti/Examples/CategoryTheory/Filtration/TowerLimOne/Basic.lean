@@ -10,13 +10,16 @@ public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import TauCeti.CategoryTheory.Filtration.TowerLimOne.Basic
 public import TauCeti.Examples.CategoryTheory.Filtration.PadicInt
 
-/-!
-# Check: the steps of the `ℓ`-adic filtration of `ℤ_ℓ` have `lim¹ = 0`
+set_option doc.verso true
 
-The `ℓ`-adic filtration of `ℤ_ℓ` is complete
-(`TauCeti.Examples.PadicIntFiltration.isComplete_adicFiltration_padicInt`), so its step tower
-`n ↦ ℓ^n ℤ_ℓ` has `lim¹ = 0` by
-`CategoryTheory.FilteredObject.IsComplete.isZero_towerLimOne_stepTower`.
+/-!
+# Check: the steps of the $`\mathcal{l}`-adic filtration of $`\mathbb{Z}_{\mathcal{l}}` have
+$`\lim^1 = 0`
+
+The $`\mathcal{l}`-adic filtration of $`\mathbb{Z}_{\mathcal{l}}` is complete
+({name}`TauCeti.Examples.PadicIntFiltration.isComplete_adicFiltration_padicInt`), so its step tower
+$`n \mapsto \mathcal{l}^n \mathbb{Z}_{\mathcal{l}}` has $`\lim^1 = 0` by
+{name}`CategoryTheory.FilteredObject.IsComplete.isZero_towerLimOne_stepTower`.
 -/
 
 public section

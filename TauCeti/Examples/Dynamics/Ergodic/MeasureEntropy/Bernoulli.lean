@@ -16,23 +16,28 @@ import TauCeti.Probability.Ergodic.Bernoulli.Shift
 import TauCeti.Probability.ProductMeasure
 import Mathlib.Probability.Independence.InfinitePi
 
+set_option doc.verso true
+
 /-!
 # Worked example: entropy of the fair Bernoulli shift
 
-On one-sided paths `ℕ → Bool` with the i.i.d. law of fair bits, the itinerary of length `n` of
-the coordinate label `x ↦ x 0` under the shift reads the first `n` coordinates. Its `2 ^ n` atoms
-each have mass `2⁻¹ ^ n`, so it has entropy `n log 2`, and the coordinate label has entropy rate
-`log 2`. The same holds for the two-sided shift `x ↦ (m ↦ x (1 + m))` on `ℤ → Bool`, whose
-itineraries read the coordinates `0, …, n - 1`; both reduce to the entropy of an injective block
-of i.i.d. fair bits.
+On one-sided paths {lean}`ℕ → Bool` with the i.i.d. law of fair bits, the itinerary of length $`n`
+of the coordinate label $`x \mapsto x 0` under the shift reads the first $`n` coordinates. Its
+$`2^n` atoms each have mass $`{2^{-1}}^n`, so it has entropy $`n \log 2`, and the coordinate label
+has entropy rate $`\log 2`. The same holds for the two-sided shift
+$`x \mapsto (m \mapsto x (1 + m))` on {lean}`ℤ → Bool`, whose itineraries read the coordinates
+$`0, \ldots, n - 1`; both reduce to the entropy of an injective block of i.i.d. fair bits.
 
-The equalities `measureEntropy = log 2` follow from the Kolmogorov-Sinai generator theorems:
-`TauCeti.MeasureEntropyExamples.measureEntropy_fairBernoulli` for the one-sided shift, in
-`TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Generator`, and
-`TauCeti.MeasureEntropyExamples.measureEntropy_fairBernoulliTwoSided` for the two-sided shift, in
-`TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.TwoSidedGenerator`. The identity has measure
-entropy `0` (`TauCeti.measureEntropy_id`, illustrated on the fair bit in
-`TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Basic`).
+The equalities {name}`TauCeti.measureEntropy` $`= \log 2` follow from the Kolmogorov-Sinai generator
+theorems:
+{name (scope := "TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Generator")}`TauCeti.MeasureEntropyExamples.measureEntropy_fairBernoulli`
+for the one-sided shift, in
+{module -checked}`TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Generator`, and
+{name (scope := "TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.TwoSidedGenerator")}`TauCeti.MeasureEntropyExamples.measureEntropy_fairBernoulliTwoSided`
+for the two-sided shift, in
+{module -checked}`TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.TwoSidedGenerator`. The identity
+has measure entropy $`0` ({name}`TauCeti.measureEntropy_id`, illustrated on the fair bit in
+{module}`TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Basic`).
 -/
 
 public section
@@ -63,20 +68,20 @@ theorem coordZero_apply (x : ℕ → Bool) : coordZero x = x 0 :=
 theorem measurable_coordZero : Measurable coordZero :=
   measurable_pi_apply 0
 
-/-- The itinerary of the coordinate label under the one-sided shift reads the first `n`
+/-- The itinerary of the coordinate label under the one-sided shift reads the first {lean}`n`
 coordinates. -/
 theorem iteratedPartitionLabel_shift_coordZero (n : ℕ) :
     iteratedPartitionLabel (shift Bool) coordZero n = fun x i ↦ x i.val := by
   rw [show coordZero = fun x ↦ x 0 from funext coordZero_apply]
   exact iteratedPartitionLabel_shift_eval_zero Bool n
 
-/-- Every word of length `n` has mass `2⁻¹ ^ n` under `n` independent fair bits. -/
+/-- Every word of length {lean}`n` has mass $`{2^{-1}}^n` under {lean}`n` independent fair bits. -/
 theorem pi_fairBit_real_singleton {n : ℕ} (w : Fin n → Bool) :
     (Measure.pi fun _ : Fin n ↦ fairBit).real {w} = 2⁻¹ ^ n := by
   rw [measureReal_def, Measure.pi_singleton, ENNReal.toReal_prod]
   simp
 
-/-- `n` independent fair bits have entropy `n log 2`. -/
+/-- {lean}`n` independent fair bits have entropy $`n \log 2`. -/
 theorem countablePartitionEntropy_pi_fairBit (n : ℕ) :
     countablePartitionEntropy (Measure.pi fun _ : Fin n ↦ fairBit) id =
       ENNReal.ofReal (n * log 2) := by
@@ -87,7 +92,7 @@ theorem countablePartitionEntropy_pi_fairBit (n : ℕ) :
   congr 1
   simp [negMulLog, log_pow, log_inv]
 
-/-- An injective block of `n` coordinates of i.i.d. fair bits has entropy `n log 2`. -/
+/-- An injective block of {lean}`n` coordinates of i.i.d. fair bits has entropy $`n \log 2`. -/
 theorem countablePartitionEntropy_block_fairBit {ι : Type*} {n : ℕ} {k : Fin n → ι}
     (hk : Function.Injective k) :
     countablePartitionEntropy (Measure.infinitePi fun _ : ι ↦ fairBit) (fun x i ↦ x (k i)) =
@@ -96,24 +101,24 @@ theorem countablePartitionEntropy_block_fairBit {ι : Type*} {n : ℕ} {k : Fin 
   exact countablePartitionEntropy_comp_of_measurePreserving
     (measurePreserving_infinitePi_comp_of_injective (fun _ ↦ fairBit) hk) measurable_id
 
-/-- **Check.** For the fair Bernoulli shift the length-`n` itinerary of the coordinate label
-has entropy `n log 2`. -/
+/-- *Check.* For the fair Bernoulli shift the length-{lean}`n` itinerary of the coordinate label
+has entropy $`n \log 2`. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_fairBernoulli (n : ℕ) :
     countablePartitionEntropy fairBernoulli (iteratedPartitionLabel (shift Bool) coordZero n) =
       ENNReal.ofReal (n * log 2) := by
   rw [iteratedPartitionLabel_shift_coordZero]
   exact countablePartitionEntropy_block_fairBit Fin.val_injective
 
-/-- **Check.** For the fair Bernoulli shift the coordinate label has entropy rate `log 2`. -/
+/-- *Check.* For the fair Bernoulli shift the coordinate label has entropy rate {lean}`log 2`. -/
 theorem partitionEntropyRate_fairBernoulli :
     partitionEntropyRate fairBernoulli (shift Bool) coordZero = ENNReal.ofReal (log 2) :=
   partitionEntropyRate_eq_of_countablePartitionEntropy_eq_mul fun n _ ↦ by
     rw [countablePartitionEntropy_iteratedPartitionLabel_fairBernoulli,
       ENNReal.ofReal_mul n.cast_nonneg, ENNReal.ofReal_natCast]
 
-/-! ### The two-sided fair Bernoulli shift -/
+/-! ## The two-sided fair Bernoulli shift -/
 
-/-- The fair Bernoulli law on two-sided paths: i.i.d. fair bits indexed by `ℤ`. -/
+/-- The fair Bernoulli law on two-sided paths: i.i.d. fair bits indexed by $`\mathbb{Z}`. -/
 noncomputable abbrev fairBernoulliTwoSided : Measure (ℤ → Bool) :=
   Measure.infinitePi fun _ : ℤ ↦ fairBit
 
@@ -130,15 +135,15 @@ theorem measurable_coordZeroTwoSided : Measurable coordZeroTwoSided :=
   measurable_pi_apply 0
 
 /-- The itinerary of the coordinate label under the two-sided shift reads the coordinates
-`0, …, n - 1`. -/
+$`0, \ldots, n - 1`. -/
 theorem iteratedPartitionLabel_shift_one_coordZeroTwoSided (n : ℕ) :
     iteratedPartitionLabel (SymbolicDynamics.FullShift.shift (1 : ℤ)) coordZeroTwoSided n =
       fun x i ↦ x ((i : ℕ) : ℤ) :=
   funext fun x ↦ funext fun i ↦ by
     simp [SymbolicDynamics.FullShift.shift_iterate, SymbolicDynamics.FullShift.shift_apply]
 
-/-- **Check.** For the two-sided fair Bernoulli shift the length-`n` itinerary of the coordinate
-label has entropy `n log 2`. -/
+/-- *Check.* For the two-sided fair Bernoulli shift the length-{lean}`n` itinerary of the coordinate
+label has entropy $`n \log 2`. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_fairBernoulliTwoSided (n : ℕ) :
     countablePartitionEntropy fairBernoulliTwoSided
         (iteratedPartitionLabel (SymbolicDynamics.FullShift.shift (1 : ℤ)) coordZeroTwoSided n) =
@@ -147,8 +152,8 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_fairBernoulliTwoSided (
   exact countablePartitionEntropy_block_fairBit
     (Nat.cast_injective.comp Fin.val_injective : Function.Injective fun i : Fin n ↦ ((i : ℕ) : ℤ))
 
-/-- **Check.** For the two-sided fair Bernoulli shift the coordinate label has entropy rate
-`log 2`. -/
+/-- *Check.* For the two-sided fair Bernoulli shift the coordinate label has entropy rate
+{lean}`log 2`. -/
 theorem partitionEntropyRate_fairBernoulliTwoSided :
     partitionEntropyRate fairBernoulliTwoSided (SymbolicDynamics.FullShift.shift (1 : ℤ))
       coordZeroTwoSided = ENNReal.ofReal (log 2) :=

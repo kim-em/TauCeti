@@ -7,18 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Glue
 
+set_option doc.verso true
+
 /-!
 # Checks for gluing central sections
 
-* For every section `s ∈ ZF(U)` and every covering sieve, gluing the restrictions of `s` recovers
-  `s` itself, with all its components at arrows `a : V ⟶ U`, not only its component at `𝟙 U`.
+* For every section $`s \in \operatorname{ZF}(U)` and every covering sieve, gluing the restrictions
+  of $`s` recovers $`s` itself, with all its components at arrows $`a : V \longrightarrow U`, not
+  only its component at $`\mathbb{1}_U`.
 * The identity family glues to the identity section, and the inverse family to the inverse.
-* Over an arrow `a : V ⟶ U` whose fibre over `V` is empty, the descended centre unit is the
-  identity, whatever the family.
+* Over an arrow $`a : V \longrightarrow U` whose fibre over $`V` is empty, the descended centre unit
+  is the identity, whatever the family.
 * For a prestack all of whose fibres have only identity endomorphisms, the sheaf
-  `U ↦ Additive ZF(U)` has a single section over every `U`.
-* The coefficient group of the sheaf of central sections over `U` is `Additive ZF(U)`, and its
-  restriction maps are restrictions of sections.
+  $`U \mapsto \operatorname{Additive}(\operatorname{ZF}(U))` has a single section over every $`U`.
+* The coefficient group of the sheaf of central sections over $`U` is
+  $`\operatorname{Additive}(\operatorname{ZF}(U))`, and its restriction maps are restrictions of
+  sections.
 -/
 
 public section

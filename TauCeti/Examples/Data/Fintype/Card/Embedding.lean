@@ -7,6 +7,8 @@ module
 
 import TauCeti.Data.Fintype.Card.Embedding
 
+set_option doc.verso true
+
 /-!
 # Regression examples: embeddings into prescribed cells
 

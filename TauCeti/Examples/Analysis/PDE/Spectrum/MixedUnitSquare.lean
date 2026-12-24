@@ -16,63 +16,74 @@ import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Basic
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem.Rectangle
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mixed spectrum of `-Δ` on the unit square with one Dirichlet side
+# The mixed spectrum of $`-\Delta` on the unit square with one Dirichlet side
 
-On the open unit square `(0, 1)²` of the Euclidean plane (`TauCeti.openUnitSquare`), impose a
-Dirichlet condition on the left side `Γ = {0} × (0, 1)` (`TauCeti.squareLeftPart (Ioo 0 1)`) and
-the natural Neumann condition on the other three sides. The weak eigenvalue problem asks for a
-nonzero `u ∈ H¹_Γ((0, 1)²)`, the space of Sobolev functions vanishing on `Γ`
-(`TauCeti.w1pVanishingOnSubmodule`), with `∫ ∇u · ∇v = κ ∫ u v` for every `v ∈ H¹_Γ((0, 1)²)`.
-This file computes its spectrum by separation of variables.
+On the open unit square $`(0, 1)^2` of the Euclidean plane ({name}`TauCeti.openUnitSquare`), impose
+a Dirichlet condition on the left side $`\Gamma = \{0\} \times (0, 1)`
+({lean}`TauCeti.squareLeftPart (Set.Ioo 0 1)`) and the natural Neumann condition on the other three
+sides. The weak eigenvalue problem asks for a nonzero $`u \in H^1_{\Gamma}((0, 1)^2)`, the space of
+Sobolev functions vanishing on $`\Gamma` ({name}`TauCeti.w1pVanishingOnSubmodule`), with
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1_{\Gamma}((0, 1)^2)`. This
+file computes its spectrum by separation of variables.
 
-* The modes `(x, y) ↦ sin ((2m + 1) π x / 2) cos (l π y)`, `m, l ≥ 0` (`squareMode`), products of
-  the quarter-wave sines of `(0, 1)` with a Dirichlet condition at `0` and the cosines of `(0, 1)`
-  with Neumann conditions at both ends, are weak eigenfunctions with eigenvalues
-  `((2m + 1) π / 2)² + (l π)²` (`exists_value_ae_eq_squareMode_and_inner_gradient_eq`).
-* They are complete in `L²((0, 1)²)` (`eq_zero_of_forall_setIntegral_mul_squareMode_eq_zero`), so
-  there are no other eigenvalues: `κ` is a weak mixed eigenvalue exactly when
-  `κ = ((2m + 1) π / 2)² + (l π)²` for some `m, l ≥ 0`
-  (`exists_ne_zero_forall_inner_gradient_eq_iff_unitSquare`).
-* The least eigenvalue is `π² / 4`, with eigenfunction `sin (π x / 2)`
-  (`isLeast_exists_ne_zero_forall_inner_gradient_eq_unitSquare`), and it is simple: every
-  eigenfunction for it is a multiple of `sin (π x / 2)`
-  (`exists_value_ae_eq_mul_sin_of_inner_gradient_eq`). The least eigenvalue above it is
-  `5 π² / 4 = (π / 2)² + π²`, with eigenfunction `sin (π x / 2) cos (π y)`, not the value
-  `9 π² / 4` of the second quarter-wave sine
-  (`isLeast_pi_div_two_sq_lt_and_exists_ne_zero_forall_inner_gradient_eq_unitSquare`). So,
-  counted with multiplicity, the first two mixed eigenvalues are `π² / 4` and `5 π² / 4`.
+* The modes $`(x, y) \mapsto \sin((2m + 1) \pi x / 2) \cos(l \pi y)`, $`m, l \ge 0`
+  ({forward (full := TauCeti.Examples.MixedSpectrumUnitSquare.squareMode)}`squareMode`), products of
+  the quarter-wave sines of $`(0, 1)` with a Dirichlet condition at $`0` and the cosines of
+  $`(0, 1)` with Neumann conditions at both ends, are weak eigenfunctions with eigenvalues
+  $`((2m + 1) \pi / 2)^2 + (l \pi)^2`
+  ({forward (full := TauCeti.Examples.MixedSpectrumUnitSquare.exists_value_ae_eq_squareMode_and_inner_gradient_eq)}`exists_value_ae_eq_squareMode_and_inner_gradient_eq`).
+* They are complete in $`L^2((0, 1)^2)`
+  ({forward (full := TauCeti.Examples.MixedSpectrumUnitSquare.eq_zero_of_forall_setIntegral_mul_squareMode_eq_zero)}`eq_zero_of_forall_setIntegral_mul_squareMode_eq_zero`),
+  so there are no other eigenvalues: $`\kappa` is a weak mixed eigenvalue exactly when
+  $`\kappa = ((2m + 1) \pi / 2)^2 + (l \pi)^2` for some $`m, l \ge 0`
+  ({forward (full := TauCeti.Examples.MixedSpectrumUnitSquare.exists_ne_zero_forall_inner_gradient_eq_iff_unitSquare)}`exists_ne_zero_forall_inner_gradient_eq_iff_unitSquare`).
+* The least eigenvalue is $`\pi^2 / 4`, with eigenfunction $`\sin(\pi(x) / 2)`
+  ({forward (full := TauCeti.Examples.MixedSpectrumUnitSquare.isLeast_exists_ne_zero_forall_inner_gradient_eq_unitSquare)}`isLeast_exists_ne_zero_forall_inner_gradient_eq_unitSquare`),
+  and it is simple: every eigenfunction for it is a multiple of $`\sin(\pi(x) / 2)`
+  ({forward (full := TauCeti.Examples.MixedSpectrumUnitSquare.exists_value_ae_eq_mul_sin_of_inner_gradient_eq)}`exists_value_ae_eq_mul_sin_of_inner_gradient_eq`).
+  The least eigenvalue above it is $`5 \pi^2 / 4 = (\pi / 2)^2 + \pi^2`, with eigenfunction
+  $`\sin(\pi x / 2) \cos(\pi y)`, not the value $`9 \pi^2 / 4` of the second quarter-wave sine
+  ({forward (full := TauCeti.Examples.MixedSpectrumUnitSquare.isLeast_pi_div_two_sq_lt_and_exists_ne_zero_forall_inner_gradient_eq_unitSquare)}`isLeast_pi_div_two_sq_lt_and_exists_ne_zero_forall_inner_gradient_eq_unitSquare`).
+  So, counted with multiplicity, the first two mixed eigenvalues are $`\pi^2 / 4` and
+  $`5 \pi^2 / 4`.
 
 ## The argument
 
 Each mode extends smoothly to the plane. Multiplied by a bump around the origin of the plane that
-equals one on the ball of radius `2`, which contains the closed square, and vanishes outside the
-ball of radius `3`, it vanishes on the frontier of the box `(0, 2) × (-3, 3)`, which misses `Γ`: on
-the sides `x = 0` and `x = 2` because `sin 0 = sin ((2m + 1) π) = 0`, and on the sides `y = ± 3`
-because of the bump. So it lies in `H¹₀` of that box, and its restriction to the square lies in
-`H¹_Γ` (`TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule`).
+equals one on the ball of radius $`2`, which contains the closed square, and vanishes outside the
+ball of radius $`3`, it vanishes on the frontier of the box $`(0, 2) \times (-3, 3)`, which misses
+$`\Gamma`: on the sides $`x = 0` and $`x = 2` because $`\sin 0 = \sin ((2m + 1) \pi) = 0`, and on
+the sides $`y = \pm 3` because of the bump. So it lies in $`H^1_0` of that box, and its restriction
+to the square lies in $`H^1_{\Gamma}` ({name}`TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule`).
 
-The weak eigenvalue identity needs to be checked only against the generators of `H¹_Γ`, smooth
-functions `ψ` on the plane vanishing near `closure Γ = {0} × [0, 1]`. For them it is Green's
-identity on the square: by the divergence theorem on a rectangle of the Euclidean plane
-(`TauCeti.setIntegral_divergence_withLp_prod_Ioo`) applied to `ψ ∇g`,
-`∫ ∇g · ∇ψ = κ ∫ g ψ` up to boundary terms, and the four boundary terms vanish: `ψ = 0` on the left
-side, `∂ₓg = 0` on the right side since `cos ((2m + 1) π / 2) = 0`, and `∂_y g = 0` on the bottom
-and top sides since `sin (l π) = 0`.
+The weak eigenvalue identity needs to be checked only against the generators of $`H^1_{\Gamma}`,
+smooth functions $`\psi` on the plane vanishing near
+$`\operatorname{closure} \Gamma = \{0\} \times [0, 1]`. For them it is Green's identity on the
+square: by the divergence theorem on a rectangle of the Euclidean plane
+({name}`TauCeti.setIntegral_divergence_withLp_prod_Ioo`) applied to $`\psi \nabla g`,
+$`\int \nabla g \cdot \nabla \psi = \kappa \int g \psi` up to boundary terms, and the four boundary
+terms vanish: $`\psi = 0` on the left side, $`\partial_x g = 0` on the right side since
+$`\cos ((2m + 1) \pi / 2) = 0`, and $`\partial_y g = 0` on the bottom and top sides since
+$`\sin(l(\pi)) = 0`.
 
 Completeness is proved slice by slice
-(`TauCeti.ae_eq_zero_prod_of_forall_integral_mul_eq_zero`): for `f ∈ L²((0, 1)²)` orthogonal to
-every mode, each coefficient `y ↦ ∫ f (x, y) sin ((2m + 1) π x / 2) dx` is orthogonal to every
-cosine, so it vanishes by the completeness of the cosines
-(`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero`); then almost every slice `f (·, y)` is
-orthogonal to every quarter-wave sine, so it vanishes
-(`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`). An eigenfunction for
-any other `κ` is orthogonal to all modes, since the form `∫ ∇u · ∇v` is symmetric, hence zero.
+({name}`TauCeti.ae_eq_zero_prod_of_forall_integral_mul_eq_zero`): for $`f \in L^2((0, 1)^2)`
+orthogonal to every mode, each coefficient $`y \mapsto \int f(x, y) \sin((2m + 1) \pi x / 2) \, dx`
+is orthogonal to every cosine, so it vanishes by the completeness of the cosines
+({name}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero`); then almost every slice
+$`f (\cdot, y)` is orthogonal to every quarter-wave sine, so it vanishes
+({name}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`). An eigenfunction
+for any other $`\kappa` is orthogonal to all modes, since the form $`\int \nabla u \cdot \nabla v`
+is symmetric, hence zero.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.5.1 (eigenvalues of symmetric elliptic
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.5.1 (eigenvalues of symmetric elliptic
   operators, separation of variables).
 -/
 
@@ -85,7 +96,8 @@ open scoped Real InnerProductSpace Gradient Distributions ContDiff
 
 namespace TauCeti.Examples.MixedSpectrumUnitSquare
 
-/-- The separated mode `(x, y) ↦ sin ((2m + 1) π x / 2) cos (l π y)` of the unit square. -/
+/-- The separated mode $`(x, y) \mapsto \sin((2m + 1) \pi x / 2) \cos(l \pi y)` of the unit square.
+-/
 def squareMode (m l : ℕ) (x : WithLp 2 (ℝ × ℝ)) : ℝ :=
   Real.sin ((2 * m + 1) * π / 2 * x.fst) * Real.cos (l * π * x.snd)
 
@@ -108,8 +120,8 @@ private theorem integrableOn_unitSquare {f : WithLp 2 (ℝ × ℝ) → ℝ} (hf 
   rw [SetLike.mem_coe, mem_openUnitSquareOpens] at hx
   exact ⟨WithLp.ofLp x, ⟨Ioo_subset_Icc_self hx.1, Ioo_subset_Icc_self hx.2⟩, by simp⟩
 
-/-- The unit square is the rectangle of the Euclidean plane with corners `(0, 0)` and `(1, 1)`, in
-the form of `TauCeti.setIntegral_divergence_withLp_prod_Ioo`. -/
+/-- The unit square is the rectangle of the Euclidean plane with corners $`(0, 0)` and $`(1, 1)`, in
+the form of {name}`TauCeti.setIntegral_divergence_withLp_prod_Ioo`. -/
 private theorem coe_openUnitSquareOpens_eq_setOf :
     (openUnitSquareOpens : Set (WithLp 2 (ℝ × ℝ))) =
       {x | x.fst ∈ Ioo ((0 : ℝ), (0 : ℝ)).1 ((1 : ℝ), (1 : ℝ)).1 ∧
@@ -117,45 +129,46 @@ private theorem coe_openUnitSquareOpens_eq_setOf :
   ext x
   simp
 
-/-- `t ↦ sin (a t)` has derivative `a cos (a t)`. -/
+/-- $`t \mapsto \sin(a t)` has derivative $`a \cos(a t)`. -/
 private theorem hasDerivAt_sin_mul (a t : ℝ) :
     HasDerivAt (fun s => Real.sin (a * s)) (a * Real.cos (a * t)) t :=
   ((hasDerivAt_id' t).const_mul a).sin.congr_deriv (by ring)
 
-/-- `t ↦ cos (a t)` has derivative `-a sin (a t)`. -/
+/-- $`t \mapsto \cos(a t)` has derivative $`-a \sin(a t)`. -/
 private theorem hasDerivAt_cos_mul (a t : ℝ) :
     HasDerivAt (fun s => Real.cos (a * s)) (-a * Real.sin (a * t)) t :=
   ((hasDerivAt_id' t).const_mul a).cos.congr_deriv (by ring)
 
-/-- The partial derivative `∂ₓ` of the mode `squareMode m l`. -/
+/-- The partial derivative $`\partial_x` of the mode {lean}`squareMode m l`. -/
 private def squareModeDx (m l : ℕ) (x : WithLp 2 (ℝ × ℝ)) : ℝ :=
   (2 * m + 1) * π / 2 * Real.cos ((2 * m + 1) * π / 2 * x.fst) * Real.cos (l * π * x.snd)
 
-/-- The partial derivative `∂_y` of the mode `squareMode m l`. -/
+/-- The partial derivative $`\partial_y` of the mode {lean}`squareMode m l`. -/
 private def squareModeDy (m l : ℕ) (x : WithLp 2 (ℝ × ℝ)) : ℝ :=
   Real.sin ((2 * m + 1) * π / 2 * x.fst) * (-(l * π) * Real.sin (l * π * x.snd))
 
-/-- The partial derivative `∂ₓ` of a mode is smooth. -/
+/-- The partial derivative $`\partial_x` of a mode is smooth. -/
 private theorem contDiff_squareModeDx (m l : ℕ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (squareModeDx m l) :=
   contDiff_mul_fst_snd (A := fun t => (2 * m + 1) * π / 2 * Real.cos ((2 * m + 1) * π / 2 * t))
     (B := fun t => Real.cos (l * π * t)) (by fun_prop) (by fun_prop)
 
-/-- The partial derivative `∂_y` of a mode is smooth. -/
+/-- The partial derivative $`\partial_y` of a mode is smooth. -/
 private theorem contDiff_squareModeDy (m l : ℕ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (squareModeDy m l) :=
   contDiff_mul_fst_snd (A := fun t => Real.sin ((2 * m + 1) * π / 2 * t))
     (B := fun t => -(l * π) * Real.sin (l * π * t)) (by fun_prop) (by fun_prop)
 
-/-- The gradient of a mode is `(∂ₓ, ∂_y)`. -/
+/-- The gradient of a mode is $`(\partial_x, \partial_y)`. -/
 private theorem gradient_squareMode (m l : ℕ) (x : WithLp 2 (ℝ × ℝ)) :
     ∇ (squareMode m l) x = WithLp.toLp 2 (squareModeDx m l x, squareModeDy m l x) :=
   gradient_eq_toLp (hasFDerivAt_mul_fst_snd (hasDerivAt_sin_mul _ x.fst)
     (hasDerivAt_cos_mul _ x.snd))
 
-/-- **The divergence of `ψ ∇g` for a mode `g`.** For differentiable `ψ`, the field
-`(ψ ∂ₓg, ψ ∂_y g)` has divergence `∇g · ∇ψ - κ g ψ`, since `Δg = -κ g` with
-`κ = ((2m + 1) π / 2)² + (l π)²`. -/
+/-- *The divergence of $`\psi \nabla g` for a mode $`g`.* For differentiable {lean}`ψ`, the field
+$`(\psi \partial_x g, \psi \partial_y g)` has divergence
+$`\nabla g \cdot \nabla\psi - \kappa g \psi`, since $`\Delta g = -\kappa g` with
+$`\kappa = ((2m + 1) \pi / 2)^2 + (l \pi)^2`. -/
 private theorem fderiv_mul_squareModeDx_add_fderiv_mul_squareModeDy (m l : ℕ)
     {ψ : WithLp 2 (ℝ × ℝ) → ℝ} (hψ : Differentiable ℝ ψ) (x : WithLp 2 (ℝ × ℝ)) :
     fderiv ℝ (fun y => ψ y * squareModeDx m l y) x (WithLp.toLp 2 (1, 0)) +
@@ -179,12 +192,13 @@ private theorem fderiv_mul_squareModeDx_add_fderiv_mul_squareModeDy (m l : ℕ)
     WithLp.toLp_snd, smul_eq_mul, mul_one, mul_zero, neg_zero, add_zero, zero_add]
   ring
 
-/-- **Green's identity for a separated mode.** Let `ψ` be continuously differentiable on the plane
-and vanish on the closed left side `{0} × [0, 1]` of the unit square. Then the mode
-`g = squareMode m l` satisfies `∫_{(0,1)²} ∇g · ∇ψ = κ ∫_{(0,1)²} g ψ` with
-`κ = ((2m + 1) π / 2)² + (l π)²`: the boundary terms of the integration by parts vanish, since
-`ψ = 0` on the left side, `∂ₓg = 0` on the right side and `∂_y g = 0` on the bottom and top
-sides. -/
+/-- *Green's identity for a separated mode.* Let {lean}`ψ` be continuously differentiable on the
+plane and vanish on the closed left side $`\{0\} \times [0, 1]` of the unit square. Then the mode
+{forward_lean}`g = squareMode m l` satisfies
+$`\int_{(0,1)^2} \nabla g \cdot \nabla\psi = \kappa \int_{(0,1)^2} g \psi` with
+$`\kappa = ((2m + 1) \pi / 2)^2 + (l \pi)^2`: the boundary terms of the integration by parts vanish,
+since $`\psi = 0` on the left side, $`\partial_x g = 0` on the right side and $`\partial_y g = 0` on
+the bottom and top sides. -/
 private theorem setIntegral_inner_gradient_squareMode (m l : ℕ) {ψ : WithLp 2 (ℝ × ℝ) → ℝ}
     (hψ : ContDiff ℝ 1 ψ) (hψ0 : ∀ s ∈ Icc (0 : ℝ) 1, ψ (WithLp.toLp 2 (0, s)) = 0) :
     ∫ x in openUnitSquareOpens, ⟪∇ (squareMode m l) x, ∇ ψ x⟫_ℝ =
@@ -240,15 +254,17 @@ private theorem setIntegral_inner_gradient_squareMode (m l : ℕ) {ψ : WithLp 2
         rw [integral_add (integrableOn_unitSquare hcont)
           ((integrableOn_unitSquare hgψ).const_mul _), integral_const_mul, key, zero_add]
 
-/-- The box `(0, 2) × (-3, 3)`, on whose frontier each mode times the bump `χ` vanishes. -/
+/-- The box $`(0, 2) \times (-3, 3)`, on whose frontier each mode times the bump $`\chi` vanishes.
+-/
 private def bigBox : Opens (WithLp 2 (ℝ × ℝ)) :=
   ⟨{x | x.fst ∈ Ioo 0 2 ∧ x.snd ∈ Ioo (-3) 3},
     (isOpen_Ioo.preimage (WithLp.prod_continuous_ofLp 2 ℝ ℝ).fst).inter
       (isOpen_Ioo.preimage (WithLp.prod_continuous_ofLp 2 ℝ ℝ).snd)⟩
 
-/-- A bump `χ` around the origin of outer radius `3` vanishes for `|y| ≥ 3`, so the product of a
-mode with it vanishes on the frontier of the box `(0, 2) × (-3, 3)`: the mode vanishes on the sides
-`x = 0` and `x = 2`, since `sin 0 = sin ((2m + 1) π) = 0`, and `χ` on the sides `y = ± 3`. -/
+/-- A bump {lean}`χ` around the origin of outer radius $`3` vanishes for $`|y| \ge 3`, so the
+product of a mode with it vanishes on the frontier of the box $`(0, 2) \times (-3, 3)`: the mode
+vanishes on the sides $`x = 0` and $`x = 2`, since $`\sin 0 = \sin ((2m + 1) \pi) = 0`, and
+{lean}`χ` on the sides $`y = \pm 3`. -/
 private theorem squareMode_mul_eq_zero_of_mem_frontier (m l : ℕ)
     (χ : ContDiffBump (0 : WithLp 2 (ℝ × ℝ))) (hχ : χ.rOut = 3) {x : WithLp 2 (ℝ × ℝ)}
     (hx : x ∈ frontier (bigBox : Set (WithLp 2 (ℝ × ℝ)))) : squareMode m l x * χ x = 0 := by
@@ -281,10 +297,11 @@ private theorem squareMode_mul_eq_zero_of_mem_frontier (m l : ℕ)
     rw [hχ, dist_zero_right]
     exact hy'.trans ((Real.norm_eq_abs _).symm.le.trans (WithLp.norm_snd_le (x := x)))
 
-/-- Each mode is the value of a function in `H¹_Γ((0, 1)²)`, `Γ = {0} × (0, 1)`. Cut off by a
-bump equal to one on the closed square, it is a test function on the plane that vanishes on the
-frontier of the box `(0, 2) × (-3, 3)`, so it lies in `H¹₀` of that box, which misses `Γ`, and
-restricts to an element of `H¹_Γ((0, 1)²)`. -/
+/-- Each mode is the value of a function in $`H^1_{\Gamma}((0, 1)^2)`,
+$`\Gamma = \{0\} \times (0, 1)`. Cut off by a bump equal to one on the closed square, it is a test
+function on the plane that vanishes on the frontier of the box $`(0, 2) \times (-3, 3)`, so it lies
+in $`H^1_0` of that box, which misses $`\Gamma`, and restricts to an element of
+$`H^1_{\Gamma}((0, 1)^2)`. -/
 private theorem exists_mem_w1pVanishingOnSubmodule_value_ae_eq_squareMode (m l : ℕ) :
     ∃ u ∈ w1pVanishingOnSubmodule volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1)),
       W1p.value u =ᵐ[volume.restrict (openUnitSquareOpens : Set (WithLp 2 (ℝ × ℝ)))]
@@ -320,10 +337,11 @@ private theorem exists_mem_w1pVanishingOnSubmodule_value_ae_eq_squareMode (m l :
     ae_restrict_mem openUnitSquareOpens.isOpen.measurableSet] with x h1 h2 h3
   rw [h1, h2, TestFunction.coe_mk, hχ x h3, mul_one]
 
-/-- A function `u` with a mode as its value satisfies the weak mixed eigenvalue identity against
-every `v ∈ H¹_Γ((0, 1)²)`. By density it suffices to test against the generators of `H¹_Γ`, test
-functions on the plane vanishing near `closure Γ = {0} × [0, 1]`, where it is Green's identity
-`setIntegral_inner_gradient_squareMode`. -/
+/-- A function {lean}`u` with a mode as its value satisfies the weak mixed eigenvalue identity
+against every $`v \in H^1_{\Gamma}((0, 1)^2)`. By density it suffices to test against the generators
+of $`H^1_{\Gamma}`, test functions on the plane vanishing near
+$`\operatorname{closure} \Gamma = \{0\} \times [0, 1]`, where it is Green's identity
+{name}`setIntegral_inner_gradient_squareMode`. -/
 private theorem inner_gradient_eq_of_value_ae_eq_squareMode (m l : ℕ)
     {u : W1p volume openUnitSquareOpens 2}
     (hu : W1p.value u =ᵐ[volume.restrict (openUnitSquareOpens : Set (WithLp 2 (ℝ × ℝ)))]
@@ -363,12 +381,14 @@ private theorem inner_gradient_eq_of_value_ae_eq_squareMode (m l : ℕ)
           (le_top : openUnitSquareOpens ≤ ⊤) ψ] with x h1 h2
         rw [h1, h2]
 
-/-- **The separated modes are weak mixed eigenfunctions of `-Δ` on the unit square**, with a
-Dirichlet condition on the left side `Γ = {0} × (0, 1)` and a Neumann condition on the other three
-sides. For all `m, l : ℕ` the mode `(x, y) ↦ sin ((2m + 1) π x / 2) cos (l π y)` is the value of
-some `u ∈ H¹_Γ((0, 1)²)` with
+/-- *The separated modes are weak mixed eigenfunctions of $`-\Delta` on the unit square*, with a
+Dirichlet condition on the left side $`\Gamma = \{0\} \times (0, 1)` and a Neumann condition on the
+other three sides. For all $`m, l : \mathbb{N}` the mode
+$`(x, y) \mapsto \sin((2m + 1) \pi x / 2) \cos(l \pi y)` is the value of some
+$`u \in H^1_{\Gamma}((0, 1)^2)` with
 
-`∫ ∇u · ∇v = (((2m + 1) π / 2)² + (l π)²) ∫ u v` for every `v ∈ H¹_Γ((0, 1)²)`. -/
+$`\int \nabla u \cdot \nabla v = (((2m + 1) \pi / 2)^2 + (l \pi)^2) \int u v` for every
+$`v \in H^1_{\Gamma}((0, 1)^2)`. -/
 theorem exists_value_ae_eq_squareMode_and_inner_gradient_eq (m l : ℕ) :
     ∃ u : W1pVanishingOn volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1)),
       W1p.value (u : W1p volume openUnitSquareOpens 2)
@@ -382,8 +402,8 @@ theorem exists_value_ae_eq_squareMode_and_inner_gradient_eq (m l : ℕ) :
   obtain ⟨u, hu, hval⟩ := exists_mem_w1pVanishingOnSubmodule_value_ae_eq_squareMode m l
   exact ⟨⟨u, hu⟩, hval, fun v => inner_gradient_eq_of_value_ae_eq_squareMode m l hval v.property⟩
 
-/-- **Completeness of the separated modes.** An element of `L²((0, 1)²)` orthogonal to every mode
-`(x, y) ↦ sin ((2m + 1) π x / 2) cos (l π y)`, `m, l ≥ 0`, is zero. -/
+/-- *Completeness of the separated modes.* An element of $`L^2((0, 1)^2)` orthogonal to every mode
+$`(x, y) \mapsto \sin((2m + 1) \pi x / 2) \cos(l \pi y)`, $`m, l \ge 0`, is zero. -/
 theorem eq_zero_of_forall_setIntegral_mul_squareMode_eq_zero
     (f : Lp ℝ 2 (volume.restrict (openUnitSquareOpens : Set (WithLp 2 (ℝ × ℝ)))))
     (h : ∀ m l : ℕ, ∫ x in openUnitSquareOpens, f x * squareMode m l x = 0) : f = 0 := by
@@ -432,7 +452,8 @@ theorem eq_zero_of_forall_setIntegral_mul_squareMode_eq_zero
   rw [← hGe]
   exact (hmp.symm T).quasiMeasurePreserving.ae_eq_comp hG0
 
-/-- The mode `(x, y) ↦ sin ((2m + 1) π x / 2) cos (l π y)` is positive at a point of the square. -/
+/-- The mode $`(x, y) \mapsto \sin((2m + 1) \pi x / 2) \cos(l \pi y)` is positive at a point of the
+square. -/
 private theorem exists_mem_unitSquare_squareMode_pos (m l : ℕ) :
     ∃ x ∈ (openUnitSquareOpens : Set (WithLp 2 (ℝ × ℝ))), 0 < squareMode m l x := by
   have hl : (0 : ℝ) < l + 1 := by positivity
@@ -463,7 +484,7 @@ private theorem exists_mem_unitSquare_squareMode_pos (m l : ℕ) :
   refine mul_pos (Real.sin_pos_of_pos_of_lt_pi ?_ ?_) (Real.cos_pos_of_mem_Ioo ⟨?_, ?_⟩) <;>
     nlinarith [Real.pi_pos]
 
-/-- A function whose value is a mode is not `0` in `L²((0, 1)²)`: the mode is continuous and
+/-- A function whose value is a mode is not $`0` in $`L^2((0, 1)^2)`: the mode is continuous and
 positive somewhere on the open square. -/
 private theorem value_ne_zero_of_value_ae_eq_squareMode {m l : ℕ}
     {w : W1p volume openUnitSquareOpens 2}
@@ -479,7 +500,7 @@ private theorem value_ne_zero_of_value_ae_eq_squareMode {m l : ℕ}
     rw [← h1, hval, h2]
   exact hpos.ne' (hz hx)
 
-/-- The `L²((0, 1)²)` pairing with a function whose value is a mode is the integral against the
+/-- The $`L^2((0, 1)^2)` pairing with a function whose value is a mode is the integral against the
 mode. -/
 private theorem inner_value_eq_setIntegral_mul_squareMode {m l : ℕ}
     {w : W1p volume openUnitSquareOpens 2}
@@ -493,11 +514,12 @@ private theorem inner_value_eq_setIntegral_mul_squareMode {m l : ℕ}
   rw [← hx]
   simp [mul_comm]
 
-/-- **The weak mixed eigenvalues of `-Δ` on the unit square with one Dirichlet side.** With the
-Dirichlet part `Γ = {0} × (0, 1)`, the problem `∫ ∇u · ∇v = κ ∫ u v` for every `v ∈ H¹_Γ((0, 1)²)`
-has a nonzero solution `u ∈ H¹_Γ((0, 1)²)` exactly for the numbers
-`κ = ((2m + 1) π / 2)² + (l π)²` with `m, l ≥ 0`. It imposes `u = 0` on the left side and the
-natural Neumann condition `∂_ν u = 0` on the other three sides. -/
+/-- *The weak mixed eigenvalues of $`-\Delta` on the unit square with one Dirichlet side.* With the
+Dirichlet part $`\Gamma = \{0\} \times (0, 1)`, the problem
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1_{\Gamma}((0, 1)^2)` has a
+nonzero solution $`u \in H^1_{\Gamma}((0, 1)^2)` exactly for the numbers
+$`\kappa = ((2m + 1) \pi / 2)^2 + (l \pi)^2` with $`m, l \ge 0`. It imposes $`u = 0` on the left
+side and the natural Neumann condition $`\partial_\nu u = 0` on the other three sides. -/
 theorem exists_ne_zero_forall_inner_gradient_eq_iff_unitSquare {kappa : ℝ} :
     (∃ u : W1pVanishingOn volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1)), u ≠ 0 ∧
       ∀ v : W1pVanishingOn volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1)),
@@ -514,8 +536,9 @@ theorem exists_ne_zero_forall_inner_gradient_eq_iff_unitSquare {kappa : ℝ} :
     fun f hf => eq_zero_of_forall_setIntegral_mul_squareMode_eq_zero f fun m l => hf (m, l),
     Prod.exists]
 
-/-- Every mode other than `m = l = 0` has eigenvalue at least `5 (π / 2)² = (π / 2)² + π²`: for
-`m ≥ 1` the first term is at least `(3 π / 2)²`, and for `l ≥ 1` the second is at least `π²`. -/
+/-- Every mode other than $`m = l = 0` has eigenvalue at least
+$`5 (\pi / 2)^2 = (\pi / 2)^2 + \pi^2`: for $`m \ge 1` the first term is at least $`(3 \pi / 2)^2`,
+and for $`l \ge 1` the second is at least $`\pi^2`. -/
 private theorem five_mul_pi_div_two_sq_le {m l : ℕ} (h : m ≠ 0 ∨ l ≠ 0) :
     5 * (π / 2) ^ 2 ≤ ((2 * m + 1) * π / 2) ^ 2 + (l * π) ^ 2 := by
   have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
@@ -528,21 +551,22 @@ private theorem five_mul_pi_div_two_sq_le {m l : ℕ} (h : m ≠ 0 ∨ l ≠ 0) 
     have h2 : π ≤ l * π := by nlinarith [Real.pi_pos]
     nlinarith [Real.pi_pos]
 
-/-- Every mode other than `m = l = 0` has an eigenvalue above `(π / 2)²`. -/
+/-- Every mode other than $`m = l = 0` has an eigenvalue above $`(\pi / 2)^2`. -/
 private theorem pi_div_two_sq_lt {m l : ℕ} (h : m ≠ 0 ∨ l ≠ 0) :
     (π / 2) ^ 2 < ((2 * m + 1) * π / 2) ^ 2 + (l * π) ^ 2 :=
   (by nlinarith [Real.pi_pos] : (π / 2) ^ 2 < 5 * (π / 2) ^ 2).trans_le
     (five_mul_pi_div_two_sq_le h)
 
-/-- The eigenvalue of the mode `m = l = 0` is `(π / 2)²`. -/
+/-- The eigenvalue of the mode $`m = l = 0` is $`(\pi / 2)^2`. -/
 private theorem eigenvalue_zero_zero :
     ((2 * ((0 : ℕ) : ℝ) + 1) * π / 2) ^ 2 + (((0 : ℕ) : ℝ) * π) ^ 2 = (π / 2) ^ 2 := by
   simp
 
-/-- **The least mixed eigenvalue `π² / 4` is simple.** Every `u ∈ H¹_Γ((0, 1)²)` with
-`∫ ∇u · ∇v = (π / 2)² ∫ u v` for every `v ∈ H¹_Γ((0, 1)²)` is almost everywhere a multiple of
-`(x, y) ↦ sin (π x / 2)`. Its component orthogonal to `sin (π x / 2)` is orthogonal to every
-mode, since the other modes have other eigenvalues, so it vanishes by completeness. -/
+/-- *The least mixed eigenvalue $`\pi^2 / 4` is simple.* Every $`u \in H^1_{\Gamma}((0, 1)^2)` with
+$`\int \nabla u \cdot \nabla v = (\pi / 2)^2 \int u v` for every $`v \in H^1_{\Gamma}((0, 1)^2)` is
+almost everywhere a multiple of $`(x, y) \mapsto \sin(\pi x / 2)`. Its component orthogonal to
+$`\sin(\pi(x) / 2)` is orthogonal to every mode, since the other modes have other eigenvalues, so it
+vanishes by completeness. -/
 theorem exists_value_ae_eq_mul_sin_of_inner_gradient_eq
     {u : W1pVanishingOn volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1))}
     (hu : ∀ v : W1pVanishingOn volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1)),
@@ -576,10 +600,10 @@ theorem exists_value_ae_eq_mul_sin_of_inner_gradient_eq
   rw [h1, Pi.smul_apply, h2, squareMode_def]
   simp
 
-/-- **The least mixed eigenvalue of the square with one Dirichlet side is `π² / 4`**, the value at
-`m = l = 0`, with eigenfunction `(x, y) ↦ sin (π x / 2)`. It is the least eigenvalue `(π / 2)²` of
-the interval `(0, 1)` with a Dirichlet condition at `0` and a Neumann condition at `1`, extended
-constantly in `y`. -/
+/-- *The least mixed eigenvalue of the square with one Dirichlet side is $`\pi^2 / 4`*, the value at
+$`m = l = 0`, with eigenfunction $`(x, y) \mapsto \sin(\pi x / 2)`. It is the least eigenvalue
+$`(\pi / 2)^2` of the interval $`(0, 1)` with a Dirichlet condition at $`0` and a Neumann condition
+at $`1`, extended constantly in $`y`. -/
 theorem isLeast_exists_ne_zero_forall_inner_gradient_eq_unitSquare :
     IsLeast {kappa |
       ∃ u : W1pVanishingOn volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1)), u ≠ 0 ∧
@@ -596,12 +620,13 @@ theorem isLeast_exists_ne_zero_forall_inner_gradient_eq_unitSquare :
     exact eigenvalue_zero_zero.ge
   · exact (pi_div_two_sq_lt (not_and_or.1 hml)).le
 
-/-- **The second mixed eigenvalue of the square with one Dirichlet side is `5 π² / 4`**: the least
-mixed eigenvalue above `π² / 4` is `(π / 2)² + π²`, at `m = 0`, `l = 1`, with eigenfunction
-`(x, y) ↦ sin (π x / 2) cos (π y)`. It comes from the second variable: the second eigenvalue
-`(3 π / 2)² = 9 π² / 4` of the interval with one Dirichlet endpoint, at `m = 1`, `l = 0`, is
-larger. Since `π² / 4` is simple (`exists_value_ae_eq_mul_sin_of_inner_gradient_eq`), `5 π² / 4` is
-the second mixed eigenvalue counted with multiplicity. -/
+/-- *The second mixed eigenvalue of the square with one Dirichlet side is $`5 \pi^2 / 4`*: the least
+mixed eigenvalue above $`\pi^2 / 4` is $`(\pi / 2)^2 + \pi^2`, at $`m = 0`, $`l = 1`, with
+eigenfunction $`(x, y) \mapsto \sin(\pi x / 2) \cos(\pi y)`. It comes from the second variable: the
+second eigenvalue $`(3 \pi / 2)^2 = 9 \pi^2 / 4` of the interval with one Dirichlet endpoint, at
+$`m = 1`, $`l = 0`, is larger. Since $`\pi^2 / 4` is simple
+({name}`exists_value_ae_eq_mul_sin_of_inner_gradient_eq`), $`5 \pi^2 / 4` is the second mixed
+eigenvalue counted with multiplicity. -/
 theorem isLeast_pi_div_two_sq_lt_and_exists_ne_zero_forall_inner_gradient_eq_unitSquare :
     IsLeast {kappa | (π / 2) ^ 2 < kappa ∧
       ∃ u : W1pVanishingOn volume openUnitSquareOpens 2 (squareLeftPart (Ioo 0 1)), u ≠ 0 ∧

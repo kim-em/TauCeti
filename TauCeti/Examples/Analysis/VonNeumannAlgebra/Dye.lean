@@ -10,16 +10,18 @@ import TauCeti.Algebra.Star.Prod
 import TauCeti.Algebra.Star.Projection.Prod
 import TauCeti.LinearAlgebra.Matrix.StarProjection.Transpose
 
+set_option doc.verso true
+
 /-!
 # Finite examples of projection orthogonality symmetries
 
-Transposition on `3 × 3` complex matrices and coordinate exchange on `ℂ × ℂ` preserve
-star projections and their orthogonality. In `ℂ × ℂ` the only projections are zero, one,
+Transposition on $`3 \times 3` complex matrices and coordinate exchange on {lean}`ℂ × ℂ` preserve
+star projections and their orthogonality. In {lean}`ℂ × ℂ` the only projections are zero, one,
 and the two coordinate projections. The swap interchanges the coordinate projections and
 extends to a complex-linear star algebra automorphism.
 
 These are concrete projection orthoisomorphisms in the sense of Hamhalter,
-*Dye’s theorem and Gleason’s theorem for AW*-algebras* (2015), §4.
+_Dye’s theorem and Gleason’s theorem for AW\*-algebras_ (2015), §4.
 -/
 
 open scoped Matrix

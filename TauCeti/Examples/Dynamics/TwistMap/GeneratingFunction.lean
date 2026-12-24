@@ -8,13 +8,15 @@ module
 public import TauCeti.Dynamics.TwistMap.GeneratingFunction
 public import TauCeti.Examples.Dynamics.TwistMap.Exact.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the generating function of the shear
 
-The shear `F(x, y) = (x + y, y)` of the plane is exact for `λ = y dx` with `S = y²/2`. Its
-twist coordinates are `Q(x, y) = (x, x + y)` and its generating function is
-`h(x, X) = (X − x)²/2`. At `(x, X) = (1, 2) = Q(1, 1)`: `S(1, 1) = h(1, 2) = 1/2`, and
-`dh = dX − dx`, that is `−∂₁h = ∂₂h = 1`.
+The shear $`F(x, y) = (x + y, y)` of the plane is exact for $`\lambda = y\,dx` with $`S = y^2/2`.
+Its twist coordinates are $`Q(x, y) = (x, x + y)` and its generating function is
+$`h(x, X) = (X - x)^2/2`. At $`(x, X) = (1, 2) = Q(1, 1)`: $`S(1, 1) = h(1, 2) = 1/2`, and
+$`dh = dX - dx`, that is $`-\partial_1 h = \partial_2 h = 1`.
 -/
 
 open Set
@@ -25,7 +27,7 @@ namespace TauCeti.Examples.TwistGeneratingFunction
 
 open TauCeti.Examples.ExactTwistMap
 
-/-- The shear `(x, y) ↦ (x + y, y)` as an open partial homeomorphism. -/
+/-- The shear $`(x, y) \mapsto (x + y, y)` as an open partial homeomorphism. -/
 abbrev shear : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) :=
   (shiftedShear 0).toOpenPartialHomeomorph
 

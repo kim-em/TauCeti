@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Dynamics.HyperbolicSet.Linear
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linear maps `diag(2, 1/2)` and `diag(2, 1)` of `ℝ²`
+# The linear maps $`\operatorname{diag}(2, 1/2)` and $`\operatorname{diag}(2, 1)` of $`\mathbb{R}^2`
 
-Diagonal maps of `ℝ²` (the Euclidean plane `EuclideanSpace ℝ (Fin 2)`) illustrate a hyperbolic
-and a non-hyperbolic fixed point. For `diag(2, 1/2)` the fixed point `0` is a hyperbolic set with
-`E^s` the second axis, `E^u` the first, `C = 1` and `λ = 1/2`
-(`TauCeti.Examples.isHyperbolicSet_diag_two_half`, with the explicit splitting
-`TauCeti.Examples.diagTwoHalfSplitting`). For `diag(2, 1)` it is not: the second basis
-vector is fixed, so it is neither contracted nor expanded
-(`TauCeti.Examples.not_isHyperbolicSet_diag_two_one`).
+Diagonal maps of $`\mathbb{R}^2` (the Euclidean plane {lean}`EuclideanSpace ℝ (Fin 2)`) illustrate a
+hyperbolic and a non-hyperbolic fixed point. For $`\operatorname{diag}(2, 1/2)` the fixed point $`0`
+is a hyperbolic set with $`E^s` the second axis, $`E^u` the first, $`C = 1` and $`\lambda = 1/2`
+({forward}`TauCeti.Examples.isHyperbolicSet_diag_two_half`, with the explicit splitting
+{forward}`TauCeti.Examples.diagTwoHalfSplitting`). For $`\operatorname{diag}(2, 1)` it is not: the
+second basis vector is fixed, so it is neither contracted nor expanded
+({forward}`TauCeti.Examples.not_isHyperbolicSet_diag_two_one`).
 -/
 
 public section
@@ -29,7 +32,8 @@ open scoped Manifold
 
 namespace TauCeti.Examples
 
-/-- The diagonal automorphism of `ℝ²` with nonzero diagonal entries `d 0` and `d 1`. -/
+/-- The diagonal automorphism of $`\mathbb{R}^2` with nonzero diagonal entries {lean}`d 0` and
+{lean}`d 1`. -/
 def diagCLE (d : Fin 2 → ℝ) (hd : ∀ i, d i ≠ 0) :
     EuclideanSpace ℝ (Fin 2) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (EuclideanSpace.equiv (Fin 2) ℝ).trans <|
@@ -63,14 +67,15 @@ theorem iterate_diagCLE_symm_apply (d : Fin 2 → ℝ) (hd : ∀ i, d i ≠ 0) (
   | zero => simp
   | succ n ih => simp [iterate_succ_apply', ih, pow_succ]; ring
 
-/-- The inverse of a diagonal automorphism of `ℝ²` is diagonal, with the inverse entries. -/
+/-- The inverse of a diagonal automorphism of $`\mathbb{R}^2` is diagonal, with the inverse entries.
+-/
 theorem diagCLE_symm (d : Fin 2 → ℝ) (hd : ∀ i, d i ≠ 0) :
     (diagCLE d hd).symm = diagCLE (fun i ↦ (d i)⁻¹) fun i ↦ inv_ne_zero (hd i) := by
   ext x i
   simp
 
-/-- On the axis where coordinate `i` vanishes, the iterates of a diagonal automorphism of `ℝ²`
-multiply by powers of the other diagonal entry `d j`. -/
+/-- On the axis where coordinate {lean}`i` vanishes, the iterates of a diagonal automorphism of
+$`\mathbb{R}^2` multiply by powers of the other diagonal entry {lean}`d j`. -/
 theorem iterate_diagCLE_eq_smul (d : Fin 2 → ℝ) (hd : ∀ i, d i ≠ 0) {i j : Fin 2} (hij : i ≠ j)
     {w : EuclideanSpace ℝ (Fin 2)} (hw : w i = 0) (n : ℕ) :
     (⇑(diagCLE d hd))^[n] w = d j ^ n • w := by
@@ -79,8 +84,9 @@ theorem iterate_diagCLE_eq_smul (d : Fin 2 → ℝ) (hd : ∀ i, d i ≠ 0) {i j
   · simp [hw]
   · simp
 
-/-- If `1 < |d i|` and `|d j| ≤ 1` for the other index `j`, the forward orbit of `w` under the
-diagonal automorphism `diagCLE d hd` is bounded exactly when the coordinate `w i` vanishes. -/
+/-- If {lean}`1 < |d i|` and {lean}`|d j| ≤ 1` for the other index {lean}`j`, the forward orbit of
+{lean}`w` under the diagonal automorphism {lean}`diagCLE d hd` is bounded exactly when the
+coordinate {lean}`w i` vanishes. -/
 theorem exists_bound_norm_iterate_diagCLE_iff (d : Fin 2 → ℝ) (hd : ∀ i, d i ≠ 0) {i j : Fin 2}
     (hij : i ≠ j) (hi : 1 < |d i|) (hj : |d j| ≤ 1) (w : EuclideanSpace ℝ (Fin 2)) :
     (∃ B : ℝ, ∀ n : ℕ, ‖(⇑(diagCLE d hd))^[n] w‖ ≤ B) ↔ w i = 0 := by
@@ -100,7 +106,8 @@ theorem two_half_ne_zero : ∀ i, (![2, 1 / 2] : Fin 2 → ℝ) i ≠ 0 := by
 theorem two_one_ne_zero : ∀ i, (![2, 1] : Fin 2 → ℝ) i ≠ 0 := by
   intro i; fin_cases i <;> norm_num
 
-/-- The axis `{x | x i = 0}` of `ℝ²` orthogonal to the `i`-th basis vector. -/
+/-- The axis {lean}`{x : EuclideanSpace ℝ (Fin 2) | x i = 0}` of $`\mathbb{R}^2` orthogonal to the
+{lean}`i`-th basis vector. -/
 abbrev axisKer (i : Fin 2) : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) :=
   LinearMap.ker ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ) :
     EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] ℝ)
@@ -127,8 +134,8 @@ theorem map_diagCLE_axisKer (d : Fin 2 → ℝ) (hd : ∀ i, d i ≠ 0) (i : Fin
   · rw [mem_axisKer] at hv
     simp [hv]
 
-/-- The hyperbolic splitting of the fixed point `0` of `diag(2, 1/2)` on `ℝ²`: `E^s` the second
-axis, `E^u` the first, `C = 1` and `λ = 1/2`. -/
+/-- The hyperbolic splitting of the fixed point $`0` of $`\operatorname{diag}(2, 1/2)` on
+$`\mathbb{R}^2`: $`E^s` the second axis, $`E^u` the first, $`C = 1` and $`\lambda = 1/2`. -/
 def diagTwoHalfSplitting :
     HyperbolicSplitting 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
       ((diagCLE ![2, 1 / 2] two_half_ne_zero).toContDiffDiffeomorph 1) {0} :=
@@ -149,15 +156,16 @@ theorem diagTwoHalfSplitting_C : diagTwoHalfSplitting.C = 1 := by
 theorem diagTwoHalfSplitting_rate : diagTwoHalfSplitting.rate = 1 / 2 := by
   rw [diagTwoHalfSplitting, ContinuousLinearEquiv.hyperbolicSplittingSingletonZero_rate]
 
-/-- For `diag(2, 1/2)` on `ℝ²` the fixed point `0` is a hyperbolic set, with `E^s` the
-second axis, `E^u` the first, `C = 1` and `λ = 1/2` (`TauCeti.Examples.diagTwoHalfSplitting`). -/
+/-- For $`\operatorname{diag}(2, 1/2)` on $`\mathbb{R}^2` the fixed point $`0` is a hyperbolic set,
+with $`E^s` the second axis, $`E^u` the first, $`C = 1` and $`\lambda = 1/2`
+({name}`TauCeti.Examples.diagTwoHalfSplitting`). -/
 theorem isHyperbolicSet_diag_two_half :
     IsHyperbolicSet 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
       ((diagCLE ![2, 1 / 2] two_half_ne_zero).toContDiffDiffeomorph 1) {0} :=
   (diagCLE _ _).isHyperbolicSet_singleton_zero_of_hyperbolicSplitting diagTwoHalfSplitting
 
-/-- For `diag(2, 1)` on `ℝ²` the fixed point `0` is not a hyperbolic set: the second
-basis vector is fixed. -/
+/-- For $`\operatorname{diag}(2, 1)` on $`\mathbb{R}^2` the fixed point $`0` is not a hyperbolic
+set: the second basis vector is fixed. -/
 theorem not_isHyperbolicSet_diag_two_one :
     ¬ IsHyperbolicSet 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
       ((diagCLE ![2, 1] two_one_ne_zero).toContDiffDiffeomorph 1) {0} := by

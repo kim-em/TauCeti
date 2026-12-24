@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Restriction
 
+set_option doc.verso true
+
 /-!
 # Slice restriction of extended Hom sheaves on a large site
 

@@ -8,18 +8,23 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.Torus.Basic
 public import TauCeti.Examples.Combinatorics.Tiling.Lozenge.Height
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: torus tilings and height changes
 
-* `n₁ = n₂ = 1`: the torus tilings are exactly the three tilings `edgesOfDir j = {e | e.k = j}` by
-  lozenges of a single type, with height changes `(1, 0)`, `(0, 1)`, `(0, 0)`.
-* `n₁ = n₂ = 2`, `(a, b) = (1, 1)`: the floor tiling of `H(x, y) = ⌊(x + y)/2⌋` is a torus tiling
-  with height change `(1, 1)`. It has no type-3 lozenge (shown in the `Height` Checks), matching
-  `4 − 2 − 2 = 0`; by the count per fundamental domain, every torus tiling of the `2 × 2` torus
-  with height change `(1, 1)` has no type-3 lozenge in `[0, 2) × [0, 2)`.
-* `(a, b) = (2, 1)` on the `2 × 2` torus violates `2a + 2b ≤ 4` and is not attained, while
-  `(1, 1)` and `(2, 0)` are attained.
+* $`n_1 = n_2 = 1`: the torus tilings are exactly the three tilings
+  {forward_lean (ns := TauCeti.Examples.LozengeTorusChecks)}`edgesOfDir j = {e | e.k = j}` by
+  lozenges of a single type, with height changes $`(1, 0)`, $`(0, 1)`, $`(0, 0)`.
+* $`n_1 = n_2 = 2`, $`(a, b) = (1, 1)`: the floor tiling of $`H(x, y) = \lfloor(x + y)/2\rfloor` is
+  a torus tiling with height change $`(1, 1)`. It has no type-3 lozenge (shown in the
+  {module}`TauCeti.Examples.Combinatorics.Tiling.Lozenge.Height` Checks), matching $`4 - 2 - 2 = 0`;
+  by the count per fundamental domain, every torus tiling of the $`2 \times 2` torus with height
+  change $`(1, 1)` has no type-3 lozenge in $`[0, 2) \times [0, 2)`.
+* $`(a, b) = (2, 1)` on the $`2 \times 2` torus violates $`2a + 2b \le 4` and is not attained, while
+  $`(1, 1)` and $`(2, 0)` are attained.
 -/
 
 public section
@@ -30,9 +35,9 @@ namespace TauCeti.Examples.LozengeTorusChecks
 
 open TauCeti TauCeti.Examples.LozengeHeightChecks
 
-/-! ### The `1 × 1` torus -/
+/-! ## The $`1 \times 1` torus -/
 
-/-- A set of edges invariant under the translations by `(1, 0)` and `(0, 1)` contains an edge
+/-- A set of edges invariant under the translations by $`(1, 0)` and $`(0, 1)` contains an edge
 exactly when it contains the edge of the same direction at the origin. -/
 theorem mem_iff_of_vadd_eq {M : Set TriEdge} (h₁ : ((1 : ℤ), (0 : ℤ)) +ᵥ M = M)
     (h₂ : ((0 : ℤ), (1 : ℤ)) +ᵥ M = M) (v : ℤ × ℤ) (k : Fin 3) :
@@ -52,7 +57,7 @@ theorem mem_iff_of_vadd_eq {M : Set TriEdge} (h₁ : ((1 : ℤ), (0 : ℤ)) +ᵥ
     key (fun y => (⟨(0, y), k⟩ : TriEdge) ∈ M) (fun y => by
       simpa [add_comm] using step _ h₂ ⟨(0, y), k⟩) y, Prod.mk_zero_zero]
 
-/-- **The `1 × 1` torus has exactly three tilings**, one of each type. -/
+/-- *The $`1 \times 1` torus has exactly three tilings*, one of each type. -/
 theorem isTorusTiling_one_one_iff (M : Set TriEdge) :
     IsTorusTiling 1 1 M ↔ ∃ j : Fin 3, M = edgesOfDir j := by
   refine ⟨fun h => ?_, fun ⟨j, hj⟩ => hj ▸ isTorusTiling_edgesOfDir 1 1 j⟩
@@ -73,9 +78,9 @@ example : heightChange 1 1 (edgesOfDir 0) = (1, 0) ∧ heightChange 1 1 (edgesOf
     heightChange 1 1 (edgesOfDir 2) = (0, 0) := by
   simp [heightChange_def, Finset.filter_singleton]
 
-/-! ### The floor tiling of `⌊(x + y)/2⌋` on the `2 × 2` torus -/
+/-! ### The floor tiling of $`\lfloor(x + y)/2\rfloor` on the $`2 \times 2` torus -/
 
-/-- The floor tiling of `⌊(x + y)/2⌋` is a `2 × 2` torus tiling. -/
+/-- The floor tiling of $`\lfloor(x + y)/2\rfloor` is a $`2 \times 2` torus tiling. -/
 theorem isTorusTiling_tilingOfHeight_halfSumHeight :
     IsTorusTiling 2 2 (tilingOfHeight halfSumHeight) := by
   refine isTorusTiling_def.2 ⟨isHeightFunction_halfSumHeight.isTiling_tilingOfHeight, ?_, ?_⟩ <;>
@@ -103,7 +108,7 @@ example {M : Set TriEdge} (hM : IsTorusTiling 2 2 M) (hc : heightChange 2 2 M = 
   simp only [hc, zero_add] at this
   omega
 
-/-! ### Attainable height changes on the `2 × 2` torus -/
+/-! ### Attainable height changes on the $`2 \times 2` torus -/
 
 /-- `(2, 1)` is not the height change of a torus tiling of the `2 × 2` torus. -/
 example : ¬ ∃ M, IsTorusTiling 2 2 M ∧ heightChange 2 2 M = (2, 1) := by

@@ -9,36 +9,41 @@ public import TauCeti.Dynamics.Flow.ConstantVelocity
 public import TauCeti.Dynamics.Flow.ExitTime.Cohomology
 public import TauCeti.Dynamics.Flow.ExitTime.Level
 public import Mathlib.Topology.Instances.AddCircle.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the injectivity lemma needs its cup-product hypothesis
 
 The injectivity lemma of Conley and Zehnder
-(`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`) says: if `P` is a compact set
-on which the exit time of a flow is continuous, `L ⊆ P` is the exit set of the points of exit time
-zero, and cup product with some class `u ∈ H^K(P, L)` is injective on `Hⁿ(P)`, then restriction
-`Hⁿ(P) → Hⁿ(Inv P)` to the maximal invariant subset is injective. This file checks, on the
-cylinder, that the cup-product hypothesis cannot be dropped.
+({name}`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`) says: if $`P` is a compact
+set on which the exit time of a flow is continuous, $`L \subseteq P` is the exit set of the points
+of exit time zero, and cup product with some class $`u \in H^K(P, L)` is injective on $`H^n(P)`,
+then restriction $`H^n(P) \to H^n(\operatorname{Inv} P)` to the maximal invariant subset is
+injective. This file checks, on the cylinder, that the cup-product hypothesis cannot be dropped.
 
-On `S¹ × ℝ`, with `S¹ = ℝ / ℤ`, the flow `ϕ t (θ, y) = (θ, y + t)` of the field `∂_y`
-(`TauCeti.Examples.VerticalFlow.verticalFlow`) moves every point up at unit speed. Let
-`P = S¹ × [0, 1]` (`TauCeti.Examples.VerticalFlow.cylinder`).
+On $`S^1 \times \mathbb{R}`, with $`S^1 = \mathbb{R} / \mathbb{Z}`, the flow
+$`\phi t (\theta, y) = (\theta, y + t)` of the field $`\partial_y`
+({forward}`TauCeti.Examples.VerticalFlow.verticalFlow`) moves every point up at unit speed. Let
+$`P = S^1 \times [0, 1]` ({forward}`TauCeti.Examples.VerticalFlow.cylinder`).
 
-* A point `(θ, y)` of `P` leaves `P` at time `1 - y`
-  (`TauCeti.Examples.VerticalFlow.exitTime_verticalFlow`), so the exit set `L` is the upper circle
-  `S¹ × {1}` (`TauCeti.Examples.VerticalFlow.exitTime_verticalFlow_eq_zero_iff`), and the exit time
-  is continuous on `P` (`TauCeti.Examples.VerticalFlow.continuousOn_exitTime_verticalFlow`).
-* Every point leaves `P`, so its maximal invariant subset is empty
-  (`TauCeti.Examples.VerticalFlow.setOf_forall_verticalFlow_mem_cylinder_eq_empty`).
-* The flow stopped at the exit after time `1` pushes all of `P` into `L`, and is homotopic to the
-  identity of the pair `(P, L)`. So `H^K(P, L)` is a quotient of `H^K(P, P) = 0`, and vanishes
+* A point $`(\theta, y)` of $`P` leaves $`P` at time $`1 - y`
+  ({forward}`TauCeti.Examples.VerticalFlow.exitTime_verticalFlow`), so the exit set $`L` is the
+  upper circle $`S^1 \times \{1\}`
+  ({forward}`TauCeti.Examples.VerticalFlow.exitTime_verticalFlow_eq_zero_iff`), and the exit time is
+  continuous on $`P` ({forward}`TauCeti.Examples.VerticalFlow.continuousOn_exitTime_verticalFlow`).
+* Every point leaves $`P`, so its maximal invariant subset is empty
+  ({forward}`TauCeti.Examples.VerticalFlow.setOf_forall_verticalFlow_mem_cylinder_eq_empty`).
+* The flow stopped at the exit after time $`1` pushes all of $`P` into $`L`, and is homotopic to the
+  identity of the pair $`(P, L)`. So $`H^K(P, L)` is a quotient of $`H^K(P, P) = 0`, and vanishes
   in every degree and for all coefficients
-  (`TauCeti.Examples.VerticalFlow.subsingleton_relativeCohomology_verticalFlow`).
-* Hence for nontrivial coefficients, cup product with any class `u ∈ H^K(P, L)` is not injective
-  on `H⁰(P) ≠ 0`: the hypothesis of the injectivity lemma fails for every `u`
-  (`TauCeti.Examples.VerticalFlow.not_injective_relativeCohomologyCup_verticalFlow`). Its
-  conclusion fails too: restriction `H⁰(P) → H⁰(∅) = 0` is not injective
-  (`TauCeti.Examples.VerticalFlow.not_injective_cohomologyMap_subtypeVal_verticalFlow`).
+  ({forward}`TauCeti.Examples.VerticalFlow.subsingleton_relativeCohomology_verticalFlow`).
+* Hence for nontrivial coefficients, cup product with any class $`u \in H^K(P, L)` is not injective
+  on $`H^0(P) \ne 0`: the hypothesis of the injectivity lemma fails for every $`u`
+  ({forward}`TauCeti.Examples.VerticalFlow.not_injective_relativeCohomologyCup_verticalFlow`). Its
+  conclusion fails too: restriction $`H^0(P) \to H^0(\emptyset) = 0` is not injective
+  ({forward}`TauCeti.Examples.VerticalFlow.not_injective_cohomologyMap_subtypeVal_verticalFlow`).
 
 ## References
 
@@ -53,9 +58,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Examples.VerticalFlow
 
-/-- The flow `ϕ t (θ, y) = (θ, y + t)` of the vertical unit field `∂_y` on the cylinder
-`S¹ × ℝ`, `S¹ = ℝ / ℤ`: the product of the identity flow of the circle with the flow of the
-constant field `1` on `ℝ`. -/
+/-- The flow $`\phi t (\theta, y) = (\theta, y + t)` of the vertical unit field $`\partial_y` on the
+cylinder $`S^1 \times \mathbb{R}`, $`S^1 = \mathbb{R} / \mathbb{Z}`: the product of the identity
+flow of the circle with the flow of the constant field $`1` on $`\mathbb{R}`. -/
 def verticalFlow : Flow ℝ (AddCircle (1 : ℝ) × ℝ) :=
   (Flow.id ℝ (AddCircle (1 : ℝ))).prod (constantVelocityFlow (1 : ℝ))
 
@@ -64,7 +69,7 @@ theorem verticalFlow_apply (t : ℝ) (z : AddCircle (1 : ℝ) × ℝ) :
     verticalFlow t z = (z.1, z.2 + t) := by
   simp [verticalFlow]
 
-/-- The compact cylinder `P = S¹ × [0, 1]`. -/
+/-- The compact cylinder $`P = S^1 \times [0, 1]`. -/
 def cylinder : Set (AddCircle (1 : ℝ) × ℝ) :=
   univ ×ˢ Icc 0 1
 
@@ -72,8 +77,8 @@ def cylinder : Set (AddCircle (1 : ℝ) × ℝ) :=
 theorem mem_cylinder {z : AddCircle (1 : ℝ) × ℝ} : z ∈ cylinder ↔ z.2 ∈ Icc (0 : ℝ) 1 := by
   simp [cylinder]
 
-/-- The cylinder is the band `g⁻¹[0, 1]` of the height `g (θ, y) = 1 - y`, which decreases at unit
-speed along the flow. -/
+/-- The cylinder is the band $`g^{-1}[0, 1]` of the height $`g (\theta, y) = 1 - y`, which decreases
+at unit speed along the flow. -/
 private theorem cylinder_eq_preimage :
     cylinder = (fun z : AddCircle (1 : ℝ) × ℝ ↦ 1 - z.2) ⁻¹' Icc 0 1 := by
   ext z
@@ -92,16 +97,16 @@ private theorem height_lt {c : ℝ} (z : AddCircle (1 : ℝ) × ℝ) (hz : 1 - z
   simp only [verticalFlow_apply]
   linarith
 
-/-- The cylinder `S¹ × [0, 1]` is compact. -/
+/-- The cylinder $`S^1 \times [0, 1]` is compact. -/
 theorem isCompact_cylinder : IsCompact cylinder :=
   isCompact_univ.prod isCompact_Icc
 
-/-- The cylinder `S¹ × [0, 1]` is closed in `S¹ × ℝ`. -/
+/-- The cylinder $`S^1 \times [0, 1]` is closed in $`S^1 \times \mathbb{R}`. -/
 theorem isClosed_cylinder : IsClosed cylinder :=
   isClosed_univ.prod isClosed_Icc
 
-/-- **Check.** A point `(θ, y)` of the cylinder `S¹ × [0, 1]` leaves it under the flow of `∂_y` at
-time `1 - y`. -/
+/-- *Check.* A point $`(\theta, y)` of the cylinder $`S^1 \times [0, 1]` leaves it under the flow of
+$`\partial_y` at time $`1 - y`. -/
 theorem exitTime_verticalFlow {z : AddCircle (1 : ℝ) × ℝ} (hz : z ∈ cylinder) :
     verticalFlow.exitTime cylinder z = ENNReal.ofReal (1 - z.2) := by
   have h₁ : z.2 ≤ 1 := (mem_cylinder.1 hz).2
@@ -109,22 +114,23 @@ theorem exitTime_verticalFlow {z : AddCircle (1 : ℝ) × ℝ} (hz : z ∈ cylin
   exact (Flow.exitTime_preimage_Icc_eq_ofReal_iff continuous_height antitone_height
     (fun y hy ↦ height_lt y hy) hz (sub_nonneg.2 h₁)).2 (by simp)
 
-/-- **Check.** A point of the cylinder leaves it at once exactly when it lies on the upper circle
-`S¹ × {1}`: this circle is the exit set. -/
+/-- *Check.* A point of the cylinder leaves it at once exactly when it lies on the upper circle
+$`S^1 \times \{1\}`: this circle is the exit set. -/
 theorem exitTime_verticalFlow_eq_zero_iff {z : AddCircle (1 : ℝ) × ℝ} (hz : z ∈ cylinder) :
     verticalFlow.exitTime cylinder z = 0 ↔ z.2 = 1 := by
   rw [exitTime_verticalFlow hz, ENNReal.ofReal_eq_zero, sub_nonpos]
   exact ⟨fun h ↦ le_antisymm (mem_cylinder.1 hz).2 h, fun h ↦ h.ge⟩
 
-/-- **Check.** The exit time from the cylinder is continuous on the cylinder. -/
+/-- *Check.* The exit time from the cylinder is continuous on the cylinder. -/
 theorem continuousOn_exitTime_verticalFlow :
     ContinuousOn (verticalFlow.exitTime cylinder) cylinder := by
   rw [cylinder_eq_preimage]
   exact Flow.continuousOn_exitTime_preimage_Icc continuous_height antitone_height
     (fun y hy ↦ height_lt y hy) (fun y hy ↦ height_lt y hy)
 
-/-- **Check.** Every point leaves the cylinder: the maximal invariant subset
-`Inv(P) = {z | ∀ t, ϕ t z ∈ P}` of `P = S¹ × [0, 1]` is empty. -/
+/-- *Check.* Every point leaves the cylinder: the maximal invariant subset
+$`\operatorname{Inv}(P) = \{z \mid \forall t, \phi(t, z) \in P\}` of $`P = S^1 \times [0, 1]` is
+empty. -/
 theorem setOf_forall_verticalFlow_mem_cylinder_eq_empty :
     {z | ∀ t, verticalFlow t z ∈ cylinder} = ∅ := by
   refine eq_empty_of_forall_notMem fun z hz ↦ ?_
@@ -133,8 +139,9 @@ theorem setOf_forall_verticalFlow_mem_cylinder_eq_empty :
   simp only [verticalFlow_apply, add_zero] at h₀ h₂
   linarith
 
-/-- **Check.** The relative cohomology of the cylinder `P = S¹ × [0, 1]` modulo its exit set `L`
-for the flow of `∂_y`, the upper circle, vanishes in every degree and for all coefficients. -/
+/-- *Check.* The relative cohomology of the cylinder $`P = S^1 \times [0, 1]` modulo its exit set
+{lean}`L` for the flow of $`\partial_y`, the upper circle, vanishes in every degree and for all
+coefficients. -/
 theorem subsingleton_relativeCohomology_verticalFlow {R : Type*} [Ring R] {M : Type*}
     [AddCommGroup M] [Module R M] {L : Set cylinder}
     (hL : ∀ x : cylinder, x ∈ L ↔ verticalFlow.exitTime cylinder x = 0) (K : ℕ) :
@@ -148,9 +155,11 @@ theorem subsingleton_relativeCohomology_verticalFlow {R : Type*} [Ring R] {M : T
 private instance : Nonempty cylinder :=
   ⟨⟨(0, 0), mem_cylinder.2 ⟨le_rfl, zero_le_one⟩⟩⟩
 
-/-- **Check.** The hypothesis of the injectivity lemma fails for the flow of `∂_y` on the cylinder
-`P = S¹ × [0, 1]`: for nontrivial coefficients and every class `u ∈ H^K(P, L)`, cup product with
-`u` is not injective on `H⁰(P)`, since `H⁰(P) ≠ 0` while `H^K(P, L) = 0`. -/
+/-- *Check.* The hypothesis of the injectivity lemma fails for the flow of $`\partial_y` on the
+cylinder $`P = S^1 \times [0, 1]`: for nontrivial coefficients and every class $`u \in H^K(P, L)`,
+cup product with {lean}`u` is not injective on $`H^0(P)`, since $`H^0(P) \ne 0` while
+$`H^K(P, L) = 0`.
+-/
 theorem not_injective_relativeCohomologyCup_verticalFlow {R : Type*} [CommRing R] {Λ : Type*}
     [Ring Λ] [Algebra R Λ] [Nontrivial Λ] {L : Set cylinder}
     (hL : ∀ x : cylinder, x ∈ L ↔ verticalFlow.exitTime cylinder x = 0) {K : ℕ}
@@ -160,9 +169,9 @@ theorem not_injective_relativeCohomologyCup_verticalFlow {R : Type*} [CommRing R
   have := subsingleton_relativeCohomology_verticalFlow (R := R) (M := Λ) hL (0 + K)
   exact fun h ↦ not_subsingleton _ h.subsingleton
 
-/-- **Check.** The conclusion of the injectivity lemma fails for the flow of `∂_y` on the cylinder
-`P = S¹ × [0, 1]`: for nontrivial coefficients, restriction from `H⁰(P)` to the cohomology of the
-maximal invariant subset, which is empty, is not injective. -/
+/-- *Check.* The conclusion of the injectivity lemma fails for the flow of $`\partial_y` on the
+cylinder $`P = S^1 \times [0, 1]`: for nontrivial coefficients, restriction from $`H^0(P)` to the
+cohomology of the maximal invariant subset, which is empty, is not injective. -/
 theorem not_injective_cohomologyMap_subtypeVal_verticalFlow {R : Type*} [Ring R] {M : Type*}
     [AddCommGroup M] [Module R M] [Nontrivial M] :
     ¬Function.Injective (cohomologyMap R M

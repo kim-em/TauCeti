@@ -11,14 +11,17 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Regularity
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.ZeroCount
 
+set_option doc.verso true
+
 /-!
 # Closed Cauchy–Riemann kernel multiplicities on the complex sphere
 
-For the complex sphere and its trivial complex line, the constant section belongs to the `W^{1,3}`
+For the complex sphere and its trivial complex line, the constant section belongs to the $`W^{1,3}`
 kernel of the scalar Cauchy–Riemann operator. As an illustration of the weighted zero count, its
-empty zero set recovers `c₁(Line)[Sphere] = 0`, which also follows from
-`complexEulerClass_trivial`. For an arbitrary `L³` perturbation, every nonzero kernel element is
-nowhere zero, an instance of the general nonpositive-degree statement.
+empty zero set recovers $`c_1(\operatorname{Line})[\operatorname{Sphere}] = 0`, which also follows
+from {name (full := TauCeti.complexEulerClass_trivial)}`complexEulerClass_trivial`. For an arbitrary
+$`L^3` perturbation, every nonzero kernel element is nowhere zero, an instance of the general
+nonpositive-degree statement.
 -/
 
 public noncomputable section
@@ -47,7 +50,7 @@ local instance : Fact (1 ≤ ((3 : ℝ≥0) : ℝ≥0∞)) := ⟨by norm_num⟩
 private def oneSection : Cₛ^((1 : ℕ) : ℕ∞ω)⟮𝓘(ℝ, ℂ); ℂ, Line⟯ :=
   ContMDiffSection.trivialConst 𝓘(ℝ, ℂ) Sphere ((1 : ℕ) : ℕ∞ω) (1 : ℂ)
 
-/-- The Sobolev realization of the section constantly equal to `1`. -/
+/-- The Sobolev realization of the section constantly equal to $`1`. -/
 def oneSobolev (A : FiniteBundleAtlas ℂ Sphere ℂ Line) :
     SobolevSection A volume ((3 : ℝ≥0) : ℝ≥0∞) 1 :=
   SobolevSection.ofContMDiffSection A volume ((3 : ℝ≥0) : ℝ≥0∞) 1 oneSection
@@ -98,7 +101,7 @@ theorem setOf_toSection_oneSobolev_eq_zero_eq_empty (A : FiniteBundleAtlas ℂ S
 
 /-- An illustration of the weighted zero count: the constant kernel section has no zeros, so the
 first Chern number of the trivial line on the sphere is zero. This is a special case of
-`complexEulerClass_trivial`. -/
+{name}`complexEulerClass_trivial`. -/
 theorem evalFundamentalClass_lineFirstChernClass_eq_zero :
     ((complexHomologicalOrientation Sphere).evalFundamentalClass Complex.finrank_real_complex
       (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id Sphere)
@@ -118,7 +121,7 @@ theorem evalFundamentalClass_lineFirstChernClass_eq_zero :
   rw [hfinset, Finset.sum_empty] at hsum
   exact hsum.symm
 
-/-- For an arbitrary `L³` perturbation of the scalar operator on the trivial line of the sphere,
+/-- For an arbitrary $`L^3` perturbation of the scalar operator on the trivial line of the sphere,
 a nonzero kernel element vanishes nowhere. -/
 theorem toSection_ne_zero_of_perturbedSobolevL_eq_zero (A : FiniteBundleAtlas ℂ Sphere ℂ Line)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume

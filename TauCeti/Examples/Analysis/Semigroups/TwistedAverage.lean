@@ -9,20 +9,24 @@ public import TauCeti.Analysis.Semigroups.Group.SpectralMeasure.Atoms
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Semigroups.Group.Stone.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks: twisted averages of the identity group
 
 Checks for the continuous-time mean ergodic projection
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.exists_tendsto_twistedAverage`) on the
-identity group `U_t = 1`, realised as `StronglyContinuousGroup.ofBounded 0`, of a complete complex
-Hilbert space `H`:
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.exists_tendsto_twistedAverage`) on the
+identity group $`U_t = 1`, realised as
+{name (full := TauCeti.Semigroups.StronglyContinuousGroup.ofBounded)}`StronglyContinuousGroup.ofBounded`
+applied to $`0`, of a complete complex Hilbert space $`H`:
 
-* every vector is fixed, so the projection onto the fixed space is `P₀ v = v`;
-* the measure `σ_v = ‖v‖² δ₀` represents `t ↦ ⟪v, U_t v⟫ = ‖v‖²`, and the atomic-mass identity
-  reads `‖P₀ v‖² = ‖v‖² = σ_v({0})`;
-* for `a ≠ 0` the eigenspace `E_a` is `{0}`, the twisted average is
-  `A_T^a v = ((1 − exp(−2πiaT)) / (2πiaT)) v`, which tends to `0`, and both sides of the mass
-  identity vanish.
+* every vector is fixed, so the projection onto the fixed space is $`P_0 v = v`;
+* the measure $`\sigma_v = \|v\|^2 \delta_0` represents
+  $`t \mapsto \langle v, U_t v\rangle = \|v\|^2`, and the atomic-mass identity reads
+  $`\|P_0 v\|^2 = \|v\|^2 = \sigma_v(\{0\})`;
+* for $`a \ne 0` the eigenspace $`E_a` is $`\{0\}`, the twisted average is
+  $`A_T^a v = \frac{1 - \exp(-2\pi i a T)}{2\pi i a T} v`, which tends to $`0`, and both sides of
+  the mass identity vanish.
 -/
 
 public section
@@ -36,20 +40,21 @@ namespace TauCeti.Examples.TwistedAverageChecks
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The identity group `ofBounded 0` is unitary, being the bounded Stone group `ofBoundedExp 0`. -/
+/-- The identity group $`\operatorname{ofBounded}(0)` is unitary, being the bounded Stone group
+$`\operatorname{ofBoundedExp}(0)`. -/
 theorem isUnitary_ofBounded_zero : (ofBounded (0 : H →L[ℝ] H)).IsUnitary := by
   have h : ofBoundedExp (0 : H →L[ℂ] H) = ofBounded 0 := by
     ext t v
     simp
   exact h ▸ isUnitary_ofBoundedExp 0 (.zero _)
 
-/-- Every vector is fixed: the eigenspace of the identity group at frequency `0` is everything. -/
+/-- Every vector is fixed: the eigenspace of the identity group at frequency $`0` is everything. -/
 theorem eigenspace_ofBounded_zero_zero :
     (ofBounded (0 : H →L[ℝ] H)).eigenspace isUnitary_ofBounded_zero.isComplexLinear 0 = ⊤ := by
   ext v
   simp
 
-/-- At a nonzero frequency the eigenspace of the identity group is `⊥`. -/
+/-- At a nonzero frequency the eigenspace of the identity group is {lean}`(⊥ : Submodule ℂ H)`. -/
 theorem eigenspace_ofBounded_zero_of_ne_zero {ω : ℝ} (hω : ω ≠ 0) :
     (ofBounded (0 : H →L[ℝ] H)).eigenspace isUnitary_ofBounded_zero.isComplexLinear ω = ⊥ := by
   ext v
@@ -61,20 +66,21 @@ theorem eigenspace_ofBounded_zero_of_ne_zero {ω : ℝ} (hω : ω ≠ 0) :
   rw [hexp] at h'
   linear_combination (norm := module) (1 / 2 : ℂ) • h'
 
-/-- The projection onto the fixed space of the identity group is the identity, `P₀ v = v`. -/
+/-- The projection onto the fixed space of the identity group is the identity, $`P_0 v = v`. -/
 theorem starProjection_eigenspace_ofBounded_zero_zero (v : H) :
     ((ofBounded (0 : H →L[ℝ] H)).eigenspace isUnitary_ofBounded_zero.isComplexLinear
       0).starProjection v = v :=
   Submodule.starProjection_eq_self_iff.2 (by simp)
 
-/-- The measure `‖v‖² δ₀` represents `t ↦ ⟪v, U_t v⟫ = ‖v‖²` for the identity group. -/
+/-- The measure $`\|v\|^2 \delta_0` represents $`t \mapsto \langle v, U_t v\rangle = \|v\|^2` for
+the identity group. -/
 theorem inner_ofBounded_zero_eq_charFun (v : H) (t : ℝ) :
     ⟪v, ofBounded (0 : H →L[ℝ] H) t v⟫_ℂ =
       charFun ((‖v‖₊ ^ 2 : ℝ≥0) • Measure.dirac (0 : ℝ)) t := by
   rw [charFun_apply_real, integral_smul_nnreal_measure, integral_dirac]
   simp [inner_self_eq_norm_sq_to_K, NNReal.smul_def]
 
-/-- **The atomic-mass identity at frequency `0`**: `‖P₀ v‖² = σ_v({0})`. -/
+/-- *The atomic-mass identity at frequency `0`*: `‖P₀ v‖² = σ_v({0})`. -/
 example (v : H) :
     ‖((ofBounded (0 : H →L[ℝ] H)).eigenspace isUnitary_ofBounded_zero.isComplexLinear
         0).starProjection v‖ ^ 2 =
@@ -88,8 +94,8 @@ example (v : H) :
         0).starProjection v‖ ^ 2 = ‖v‖ ^ 2 := by
   rw [starProjection_eigenspace_ofBounded_zero_zero]
 
-/-- **The twisted average** of the identity group at `a ≠ 0` is
-`A_T^a v = ((1 − exp(−2πiaT)) / (2πiaT)) v`. -/
+/-- *The twisted average* of the identity group at $`a \ne 0` is
+$`A_T^a v = \frac{1 - \exp(-2\pi i a T)}{2\pi i a T} v`. -/
 theorem twistedAverage_ofBounded_zero {a : ℝ} (ha : a ≠ 0) (T : ℝ) (v : H) :
     (T⁻¹ : ℂ) • ∫ t in (0 : ℝ)..T, exp (-(2 * π * a * t * I)) • ofBounded (0 : H →L[ℝ] H) t v =
       ((1 - exp (-(2 * π * a * T * I))) / (2 * π * a * T * I)) • v := by
@@ -109,7 +115,7 @@ theorem twistedAverage_ofBounded_zero {a : ℝ} (ha : a ≠ 0) (T : ℝ) (v : H)
   · field_simp
     ring
 
-/-- **The twisted averages of the identity group at `a ≠ 0` tend to `0`.** -/
+/-- *The twisted averages of the identity group at $`a \ne 0` tend to $`0`.* -/
 theorem tendsto_twistedAverage_ofBounded_zero {a : ℝ} (ha : a ≠ 0) (v : H) :
     Tendsto (fun T : ℝ => (T⁻¹ : ℂ) •
         ∫ t in (0 : ℝ)..T, exp (-(2 * π * a * t * I)) • ofBounded (0 : H →L[ℝ] H) t v)

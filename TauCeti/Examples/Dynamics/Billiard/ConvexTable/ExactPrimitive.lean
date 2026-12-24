@@ -9,16 +9,20 @@ public import TauCeti.Dynamics.Billiard.ConvexTable.ExactPrimitive
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Examples.Dynamics.Billiard.ConvexTable.ChordLength
 
+set_option doc.verso true
+
 /-!
 # Exactness of the billiard lift of the circle: checks
 
-Checks for `TauCeti.ConvexTable.isExactForPrimitive_billiardLift` on the circle
-`TauCeti.ConvexTable.circle R` of radius `R`, whose lift is `F(s, δ) = (s + 2Rδ, δ)`:
+Checks for {name}`TauCeti.ConvexTable.isExactForPrimitive_billiardLift` on the circle
+{name}`TauCeti.ConvexTable.circle` $`R` of radius $`R`, whose lift is
+$`F(s, \delta) = (s + 2R\delta, \delta)`:
 
-* the lift is exact for `λ = −cos δ ds` in the coordinates `(s, δ)`, and for `λ = y ds` in the
-  coordinates `(s, y)`, `y = −cos δ`;
-* the function `S = −L ∘ (s, F₁)` is `S(s, δ) = −2R sin δ`, and
-  `∂_δ S = −2R cos δ = (−cos δ₁) ∂_δ F₁` with `δ₁ = δ` and `∂_δ F₁ = 2R`.
+* the lift is exact for $`\lambda = -\cos \delta \, ds` in the coordinates $`(s, \delta)`, and for
+  $`\lambda = y \, ds` in the coordinates $`(s, y)`, $`y = -\cos \delta`;
+* the function $`S = -L \circ (s, F_1)` is $`S(s, \delta) = -2R \sin \delta`, and
+  $`\partial_\delta S = -2R \cos \delta = (-\cos \delta_1) \partial_\delta F_1` with
+  $`\delta_1 = \delta` and $`\partial_\delta F_1 = 2R`.
 -/
 
 public section

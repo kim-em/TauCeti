@@ -10,20 +10,25 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.CategoryTheory.Sites.Descent.BandFixtures.Component.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the central sections of constant diagrams of copies of `B(C₃)`
+# Checks for the central sections of constant diagrams of copies of $`B(C_3)`
 
-On the point category `Discrete PUnit`, with `C₃ = Multiplicative (ZMod 3)`:
+On the point category $`\operatorname{Discrete}(\mathrm{PUnit})`, with
+{forward_lean}`C₃ = Multiplicative (ZMod 3)`:
 
-* the section of the profile with coefficient `1` evaluates to the group element `1`, at every
+* the section of the profile with coefficient $`1` evaluates to the group element $`1`, at every
   arrow;
 * restriction keeps the profile, and the inverse recovers it;
-* for the connected diagram `B(C₃)`, evaluation at the canonical object is bijective, and there
+* for the connected diagram $`B(C_3)`, evaluation at the canonical object is bijective, and there
   are three central sections;
-* for the two-component diagram `Discrete Bool × B(C₃)` there is a section other than the unit
-  whose evaluation on the `false` component is the identity, so evaluation there is not injective;
-  there are nine central sections, and the diagram is not a gerbe for the bottom topology;
+* for the two-component diagram $`\operatorname{Discrete}(\mathrm{Bool}) \times B(C_3)` there is a
+  section other than the unit whose evaluation on the {name}`false` component is the identity, so
+  evaluation there is not injective; there are nine central sections, and the diagram is not a gerbe
+  for the bottom topology;
 * for the one-component diagram with trivial inertia there is one central section.
 -/
 
@@ -42,7 +47,7 @@ abbrev pt : Type := Discrete PUnit.{1}
 /-- The object of the point category. -/
 abbrev star : pt := ⟨PUnit.unit⟩
 
-/-- **Band evaluation.** In the connected `C₃` diagram, the section of the profile with coefficient
+/-- *Band evaluation.* In the connected `C₃` diagram, the section of the profile with coefficient
 `1` evaluates to the group element `1` at every arrow. -/
 example (f : star ⟶ star) :
     ((IntrinsicBandSections.evaluation f (componentObj star PUnit.unit)
@@ -50,7 +55,7 @@ example (f : star ⟶ star) :
       (Multiplicative.ofAdd 1 : C₃) :=
   evaluation_componentSectionsEquiv_snd f _ _
 
-/-- **Restriction and inverse.** Restriction keeps the profile, and the inverse recovers it. -/
+/-- *Restriction and inverse.* Restriction keeps the profile, and the inverse recovers it. -/
 example (f : star ⟶ star) (a : Bool → C₃) :
     IntrinsicBandSections.restrict f (componentSectionsEquiv pt Bool C₃ star a) =
         componentSectionsEquiv pt Bool C₃ star a ∧
@@ -58,19 +63,19 @@ example (f : star ⟶ star) (a : Bool → C₃) :
         a :=
   ⟨restrict_componentSectionsEquiv f a, MulEquiv.symm_apply_apply _ a⟩
 
-/-- **Connected: evaluation is bijective.** -/
+/-- *Connected: evaluation is bijective.* -/
 example : Function.Bijective (IntrinsicBandSections.evaluation
     (F := constant pt (Discrete PUnit × SingleObj C₃)) (𝟙 star) (componentObj star PUnit.unit)) :=
   component_eval_bijective star PUnit.unit
 
-/-- **Connected: three central sections.** -/
+/-- *Connected: three central sections.* -/
 example :
     Nat.card (IntrinsicBandSections (constant pt (Discrete PUnit × SingleObj C₃)) star) = 3 := by
   rw [← Nat.card_congr (componentSectionsEquiv pt PUnit C₃ star).toEquiv, Nat.card_eq_fintype_card,
     Fintype.card_fun]
   simp [Fintype.card_multiplicative, ZMod.card]
 
-/-- **Two components: a section other than the unit evaluates to the identity on `false`.** -/
+/-- *Two components: a section other than the unit evaluates to the identity on `false`.* -/
 example : ∃ s : IntrinsicBandSections (constant pt (Discrete Bool × SingleObj C₃)) star, s ≠ 1 ∧
     IntrinsicBandSections.evaluation (𝟙 star) (componentObj star false) s = 1 := by
   refine ⟨componentSectionsEquiv pt Bool C₃ star fun b ↦ if b then Multiplicative.ofAdd 1 else 1,
@@ -84,23 +89,23 @@ example : ∃ s : IntrinsicBandSections (constant pt (Discrete Bool × SingleObj
     rw [evaluation_componentSectionsEquiv_snd, evaluation_componentSectionsEquiv_snd]
     simp
 
-/-- **Two components: evaluation on `false` is not injective.** -/
+/-- *Two components: evaluation on `false` is not injective.* -/
 example : ¬ Function.Injective (IntrinsicBandSections.evaluation
     (F := constant pt (Discrete Bool × SingleObj C₃)) (𝟙 star) (componentObj star false)) :=
   component_eval_not_injective star (g := Multiplicative.ofAdd 1) (by decide)
 
-/-- **Two components: nine central sections.** -/
+/-- *Two components: nine central sections.* -/
 example :
     Nat.card (IntrinsicBandSections (constant pt (Discrete Bool × SingleObj C₃)) star) = 9 := by
   rw [← Nat.card_congr (componentSectionsEquiv pt Bool C₃ star).toEquiv, Nat.card_eq_fintype_card,
     Fintype.card_fun]
   simp [Fintype.card_multiplicative, ZMod.card]
 
-/-- **Two components: not a gerbe** for the bottom topology. -/
+/-- *Two components: not a gerbe* for the bottom topology. -/
 example : ¬ (constant pt (Discrete Bool × SingleObj C₃)).IsGerbe ⊥ :=
   constant_two_components_not_gerbe star
 
-/-- **Trivial inertia: one central section.** -/
+/-- *Trivial inertia: one central section.* -/
 example : Nat.card
     (IntrinsicBandSections (constant pt (Discrete PUnit × SingleObj (Multiplicative PUnit))) star) =
       1 := by

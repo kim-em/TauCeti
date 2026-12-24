@@ -8,12 +8,14 @@ module
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Combinatorics.SimpleGraph.Clique.Tag
 
+set_option doc.verso true
+
 /-!
 # Examples of clique-tagged graphs
 
-* The tagged graph of a single edge `{0, 1}` coloured `(0, 1)` has `2 + 3 + 4 = 9` vertices.
-* A vertex of colour `0` and a vertex of colour `1` have non-isomorphic tagged graphs: the first
-  tag is a triangle, the second a `K₄`.
+* The tagged graph of a single edge $`\{0, 1\}` coloured $`(0, 1)` has $`2 + 3 + 4 = 9` vertices.
+* A vertex of colour $`0` and a vertex of colour $`1` have non-isomorphic tagged graphs: the first
+  tag is a triangle, the second a $`K_4`.
 * Triangle-freeness is needed to recognise the tags: in the tagged graph of a triangle, the
   original vertices lie in triangles too.
 -/

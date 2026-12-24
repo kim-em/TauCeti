@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.InvariantMeasure
 
+set_option doc.verso true
+
 /-!
 # The billiard map off the phase cylinder: checks
 
-Checks for the values of `TauCeti.ConvexTable.billiardMap` off the phase cylinder
-`A = AddCircle ℓ × (0, π)`, which `TauCeti.ConvexTable.measurable_billiardMap` handles and the
-phase measure does not charge, on the unit circle, where `T(s, δ) = (s + 2δ, δ)` on `A`:
+Checks for the values of {name}`TauCeti.ConvexTable.billiardMap` off the phase cylinder
+$`A = \operatorname{AddCircle}(\ell) \times (0, \pi)`, which
+{name}`TauCeti.ConvexTable.measurable_billiardMap` handles and the phase measure does not charge, on
+the unit circle, where $`T(s, \delta) = (s + 2\delta, \delta)` on $`A`:
 
-* the state `(0, 5π/2)` lies in none of the pieces `δ ∈ (π, 2π) ∪ {0}`, `δ ≡ π` modulo `2π`; the
-  map sends it to `(π, π/2)`, the image of `(0, π/2)`;
-* for `δ = 3π/2` the direction points out of the disc and the exit parameter is `s`.
+* the state $`(0, 5\pi/2)` lies in none of the pieces $`\delta \in (\pi, 2\pi) \cup \{0\}`,
+  $`\delta \equiv \pi` modulo $`2\pi`; the map sends it to $`(\pi, \pi/2)`, the image of
+  $`(0, \pi/2)`;
+* for $`\delta = 3\pi/2` the direction points out of the disc and the exit parameter is $`s`.
 
-The junk value `0` of the exit parameter at `δ = π` is checked, for every table, in
-`TauCeti.Examples.Dynamics.Billiard.ConvexTable.ClosedCylinder`.
+The junk value $`0` of the exit parameter at $`\delta = \pi` is checked, for every table, in
+{module -checked}`TauCeti.Examples.Dynamics.Billiard.ConvexTable.ClosedCylinder`.
 -/
 
 public section
@@ -30,7 +34,7 @@ open Set TauCeti ConvexTable
 
 namespace TauCeti.Examples.ConvexTableInvariantMeasure
 
-/-- The unit circle has positive perimeter `2π`. -/
+/-- The unit circle has positive perimeter $`2\pi`. -/
 instance instFactPosTwoPiMulOne : Fact (0 < 2 * Real.pi * 1) := ⟨by positivity⟩
 
 /-- On the unit circle the state `(0, 5π/2)` goes to `(π, π/2)`, the image of `(0, π/2)`. -/

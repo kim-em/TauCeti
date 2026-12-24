@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.ConeWeight
 import TauCeti.Analysis.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the weight of the local energy
 
-* **Speed `0`.** A system with symmetric spatial coefficients and propagation speed `0` has every
-  `Aʲ = 0`: the speed bound in the direction `eⱼ` makes the quadratic form of `Aʲ` vanish, and a
-  symmetric matrix with vanishing quadratic form is `0`
-  (`Examples.eq_zero_of_isPropagationSpeed_zero`).
-* **The weight at the centre.** At `t = 0` the weight is positive at the centre exactly when
-  `|ε| < R`, and it vanishes at every point at distance at least `R` from the centre when
-  `c t ≥ 0`.
+* *Speed $`0`.* A system with symmetric spatial coefficients and propagation speed $`0` has every
+  $`A^j = 0`: the speed bound in the direction $`e_j` makes the quadratic form of $`A^j` vanish, and
+  a symmetric matrix with vanishing quadratic form is $`0`
+  ({forward (full := TauCeti.SymmetricHyperbolic.Examples.eq_zero_of_isPropagationSpeed_zero)}`Examples.eq_zero_of_isPropagationSpeed_zero`).
+* *The weight at the centre.* At $`t = 0` the weight is positive at the centre exactly when
+  $`|\varepsilon| < R`, and it vanishes at every point at distance at least $`R` from the centre
+  when $`c t \ge 0`.
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace TauCeti.SymmetricHyperbolic.Examples
 
 variable {n N : ℕ}
 
-/-- **Speed `0`.** If `0` is a propagation speed, then every symmetric spatial coefficient
+/-- *Speed $`0`.* If $`0` is a propagation speed, then every symmetric spatial coefficient
 vanishes. -/
 theorem eq_zero_of_isPropagationSpeed_zero {S : LinearSystem n N} {j : Fin n} {t : ℝ}
     {x : EuclideanSpace ℝ (Fin n)} (hsymm : (S.A j t x).IsSymm) (h0 : S.IsPropagationSpeed 0) :
@@ -41,7 +44,7 @@ theorem eq_zero_of_isPropagationSpeed_zero {S : LinearSystem n N} {j : Fin n} {t
     dotProduct_smul, smul_eq_mul] at key
   simpa [ite_mul, star_trivial] using key
 
-/-- **The weight at the centre.** At `t = 0` the weight is positive at the centre exactly when
+/-- *The weight at the centre.* At `t = 0` the weight is positive at the centre exactly when
 `|ε| < R`. -/
 example (ε c R : ℝ) (x₀ : EuclideanSpace ℝ (Fin n)) :
     0 < coneWeight ε c R x₀ 0 x₀ ↔ |ε| < R := by

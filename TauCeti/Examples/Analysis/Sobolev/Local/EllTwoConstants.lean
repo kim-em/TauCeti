@@ -9,25 +9,30 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: bounded sequences of `ℓ²`-valued Sobolev functions need not have convergent subsequences
+# Check: bounded sequences of $`\mathcal{l}^2`-valued Sobolev functions need not have convergent
+subsequences
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure, and let
-`eⱼ = lp.single 2 j 1` be the standard orthonormal vectors of `ℓ² = ℓ²(ℕ; ℝ)`. The constant
-functions `uⱼ(x) = eⱼ` on `E`:
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure, and let $`e_j` =
+{name}`lp.single` applied to $`2`, $`j` and $`1` be the standard orthonormal vectors of
+$`\ell^2 = \ell^2(\mathbb{N}; \mathbb{R})`. The constant functions $`u_j(x) = e_j` on $`E`:
 
-* are in `W^{1,p}_loc` with weak derivative `0`, as constants (`TauCeti.hasWeakFDerivOn_const`,
-  `TauCeti.memW1pLoc_const`; see the examples at the end of this file), with the same `Lᵖ` norm on
-  every set as the constant function `1` (`TauCeti.Examples.eLpNorm_ellTwoConst`), so on any set
-  of finite measure (e.g. a ball) they are bounded in every `W^{1,p}` norm;
-* are pairwise at distance `√2` at every point, `‖eⱼ - eₖ‖ = √2` for `j ≠ k`
-  (`lp.dist_single_one_eq_sqrt_two`);
-* hence have no subsequence converging in `Lᵖ` on a set of positive measure, for `p ≠ 0`
-  (`TauCeti.Examples.not_tendsto_eLpNorm_ellTwoConst_sub`, from
-  `TauCeti.not_exists_tendsto_eLpNorm_const_sub`), and no subsequence converging uniformly
-  on a nonempty set (`TauCeti.Examples.not_tendstoUniformlyOn_ellTwoConst`). These two statements
-  and the `Lᵖ` norms hold on every measure space.
+* are in $`W^{1,p}_{\mathrm{loc}}` with weak derivative $`0`, as constants
+  ({name}`TauCeti.hasWeakFDerivOn_const`, {name}`TauCeti.memW1pLoc_const`; see the examples at the
+  end of this file), with the same $`L^p` norm on every set as the constant function $`1`
+  ({forward}`TauCeti.Examples.eLpNorm_ellTwoConst`), so on any set of finite measure (e.g. a ball)
+  they are bounded in every $`W^{1,p}` norm;
+* are pairwise at distance $`\sqrt{2}` at every point, $`\|e_j - e_k\| = \sqrt{2}` for $`j \ne k`
+  ({name}`lp.dist_single_one_eq_sqrt_two`);
+* hence have no subsequence converging in $`L^p` on a set of positive measure, for $`p \ne 0`
+  ({forward}`TauCeti.Examples.not_tendsto_eLpNorm_ellTwoConst_sub`, from
+  {name}`TauCeti.not_exists_tendsto_eLpNorm_const_sub`), and no subsequence converging uniformly on
+  a nonempty set ({forward}`TauCeti.Examples.not_tendstoUniformlyOn_ellTwoConst`). These two
+  statements and the $`L^p` norms hold on every measure space.
 
 So, for Banach-valued Sobolev functions, Morrey continuity gives no Rellich compactness theorem:
 bounded subsets of an infinite-dimensional target are not relatively compact.
@@ -40,11 +45,12 @@ open scoped ENNReal Topology
 
 namespace TauCeti.Examples
 
-/-- The constant function on `E` with value the `j`-th standard vector of `ℓ²(ℕ; ℝ)`. -/
+/-- The constant function on {lean}`E` with value the {lean}`j`-th standard vector of
+$`\ell^2(\mathbb{N}; \mathbb{R})`. -/
 noncomputable abbrev ellTwoConst (E : Type*) (j : ℕ) : E → lp (fun _ : ℕ ↦ ℝ) 2 :=
   fun _ ↦ lp.single 2 j 1
 
-/-- **No subsequence converges uniformly.** On a nonempty set, no subsequence of `x ↦ eⱼ`
+/-- *No subsequence converges uniformly.* On a nonempty set, no subsequence of $`x \mapsto e_j`
 converges uniformly to any function. -/
 theorem not_tendstoUniformlyOn_ellTwoConst {X : Type*} {B : Set X} (hB : B.Nonempty) (φ : ℕ → ℕ)
     (hφ : StrictMono φ) (v : X → lp (fun _ : ℕ ↦ ℝ) 2) :
@@ -61,14 +67,14 @@ theorem not_tendstoUniformlyOn_ellTwoConst {X : Type*} {B : Set X} (hB : B.Nonem
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The `Lᵖ` norm of `x ↦ eⱼ` on any set is that of the constant function `1`. -/
+/-- The $`L^p` norm of $`x \mapsto e_j` on any set is that of the constant function $`1`. -/
 theorem eLpNorm_ellTwoConst (j : ℕ) (p : ℝ≥0∞) (ν : Measure X) :
     eLpNorm (ellTwoConst X j) p ν = eLpNorm (fun _ : X ↦ (1 : ℝ)) p ν :=
   eLpNorm_congr_norm_ae aestronglyMeasurable_const aestronglyMeasurable_const
     (ae_of_all _ fun _ ↦ by rw [lp.norm_single (by norm_num), norm_one])
 
-/-- **No subsequence converges in `Lᵖ`.** For `p ≠ 0` and a set `B` of positive measure, no
-subsequence of `x ↦ eⱼ` converges in `Lᵖ(B)` to any function. -/
+/-- *No subsequence converges in $`L^p`.* For $`p \ne 0` and a set {lean}`B` of positive measure, no
+subsequence of $`x \mapsto e_j` converges in $`L^p(B)` to any function. -/
 theorem not_tendsto_eLpNorm_ellTwoConst_sub {ν : Measure X} {p : ℝ≥0∞} (hp : p ≠ 0) {B : Set X}
     (hB : ν B ≠ 0) (φ : ℕ → ℕ) (hφ : StrictMono φ) (v : X → lp (fun _ : ℕ ↦ ℝ) 2) :
     ¬ Tendsto (fun i ↦ eLpNorm (ellTwoConst X (φ i) - v) p (ν.restrict B)) atTop (𝓝 0) := by
@@ -81,7 +87,8 @@ theorem not_tendsto_eLpNorm_ellTwoConst_sub {ν : Measure X} {p : ℝ≥0∞} (h
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [FiniteDimensional ℝ E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-! `x ↦ eⱼ` has weak derivative `0` and is in `W^{1,p}_loc` on every open set. -/
+/-! $`x \mapsto e_j` has weak derivative $`0` and is in $`W^{1,p}_{\mathrm{loc}}` on every open set.
+-/
 
 example (j : ℕ) (Ω : Opens E) : HasWeakFDerivOn μ Ω (ellTwoConst E j) fun _ ↦ 0 :=
   hasWeakFDerivOn_const _

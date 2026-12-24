@@ -12,6 +12,8 @@ public import Mathlib.Data.Fin.VecNotation
 public import TauCeti.Combinatorics.Network.Decomposition
 public import TauCeti.Combinatorics.Network.Shift
 
+set_option doc.verso true
+
 /-!
 # Sign conventions in path decompositions
 
@@ -19,16 +21,17 @@ Excess is incoming minus outgoing value, so in a path–cycle decomposition ever
 vertex of negative excess and ends at a vertex of positive excess. These examples check that
 convention in the two places where the sign is easy to get wrong.
 
-On three vertices `s = 0`, `a = 1` and `t = 2`, the assignment sending two units along
-`t → a → s` is capacity-feasible and conserved at `a`, so it is a bounded `s`–`t` assignment.
-Its excess at the designated sink `t` is `-2`, so it is not an ordinary `s`–`t` flow. Terminal
-exchange turns it into an ordinary `t`–`s` flow of value `2` with the same arrow values, and
-every decomposition of that flow consists of paths from `t` to `s` of total weight `2`.
+On three vertices $`s = 0`, $`a = 1` and $`t = 2`, the assignment sending two units along
+$`t \to a \to s` is capacity-feasible and conserved at $`a`, so it is a bounded $`s`–$`t`
+assignment. Its excess at the designated sink $`t` is $`-2`, so it is not an ordinary $`s`–$`t`
+flow. Terminal exchange turns it into an ordinary $`t`–$`s` flow of value $`2` with the same arrow
+values, and every decomposition of that flow consists of paths from $`t` to $`s` of total weight
+$`2`.
 
-On the same three vertices, the prescribed excess `-2, 1, 1` makes `0` a supply vertex and `1`
-and `2` demand vertices. The assignment sending one unit along each of `0 → 1` and `0 → 2`
+On the same three vertices, the prescribed excess $`-2, 1, 1` makes $`0` a supply vertex and $`1`
+and $`2` demand vertices. The assignment sending one unit along each of $`0 \to 1` and $`0 \to 2`
 realizes it, and every decomposition of that assignment has all its paths starting at the supply
-vertex, with path weight `2` leaving it and path weight `1` entering each demand vertex.
+vertex, with path weight $`2` leaving it and path weight $`1` entering each demand vertex.
 -/
 
 namespace TauCeti.Examples.DecompositionSigns
@@ -37,12 +40,12 @@ open Finset
 
 private abbrev Hom (_ _ : Fin 3) : Type := Unit
 
-/-! ### Negative value at the designated sink -/
+/-! ## Negative value at the designated sink -/
 
 /-- Capacity three on every arrow, including the loops. -/
 private def cap : Assignment Hom ℤ := fun _ _ _ ↦ 3
 
-/-- Two units along `2 → 1 → 0`, against the direction from `s = 0` to `t = 2`. -/
+/-- Two units along $`2 \to 1 \to 0`, against the direction from $`s = 0` to $`t = 2`. -/
 private def backwardFun : Assignment Hom ℤ := fun v w _ ↦
   ![![0, 0, 0],
     ![2, 0, 0],
@@ -65,7 +68,7 @@ private theorem backward_val_nonpos : backward.val ≤ 0 := by
   rw [backward_val]
   norm_num
 
-/-- The single path `2 → 1 → 0` of the exchanged flow. -/
+/-- The single path $`2 \to 1 \to 0` of the exchanged flow. -/
 private def backwardPath : ArrowWalk Hom 2 0 :=
   ((ArrowWalk.nil 2).cons (x := 1) ()).cons (x := 0) ()
 
@@ -88,9 +91,9 @@ private def exchangedDecomposition :
       simp [WeightedWalk.assignment_def, backward, backwardFun, backwardPath,
         Assignment.single_apply]
 
-/-- A capacity-feasible `0`–`2` assignment of value `-2` is an ordinary `2`–`0` flow of value `2`
-after terminal exchange, with the same arrow values. Every path–cycle decomposition of it routes
-all its path weight from `2` to `0`. -/
+/-- A capacity-feasible $`0`–$`2` assignment of value $`-2` is an ordinary $`2`–$`0` flow of value
+$`2` after terminal exchange, with the same arrow values. Every path–cycle decomposition of it
+routes all its path weight from $`2` to $`0`. -/
 public theorem exists_terminal_exchange_decomposition :
     ∃ (cap : Assignment (fun _ _ : Fin 3 ↦ Unit) ℤ) (f : BoundedFlow 0 cap 0 2)
       (hf : f.val ≤ 0),
@@ -116,10 +119,11 @@ example : exchangedDecomposition.paths.length = 1 ∧ exchangedDecomposition.cyc
 
 /-! ### Supply and demand signs of a prescribed excess -/
 
-/-- The prescribed excess: vertex `0` supplies two units, vertices `1` and `2` demand one each. -/
+/-- The prescribed excess: vertex $`0` supplies two units, vertices $`1` and $`2` demand one each.
+-/
 private def demand : Fin 3 → ℤ := ![-2, 1, 1]
 
-/-- One unit along each of `0 → 1` and `0 → 2`. -/
+/-- One unit along each of $`0 \to 1` and $`0 \to 2`. -/
 private def supplyFun : Assignment Hom ℤ := fun v w _ ↦
   ![![0, 1, 1],
     ![0, 0, 0],
@@ -148,10 +152,10 @@ private def supplyDecomposition : PathCycleDecomposition supplyFlow.val where
     fin_cases v <;> fin_cases w <;>
       simp [WeightedWalk.assignment_def, supplyFlow, supplyFun, Assignment.single_apply]
 
-/-- An assignment realizing the prescribed excess `-2, 1, 1` exists. In every path–cycle
-decomposition of it, all paths start at the supply vertex `0`, whose prescribed excess is
-negative; the path weight leaving `0` is `2`, and the path weight entering each of the demand
-vertices `1` and `2` is `1`. -/
+/-- An assignment realizing the prescribed excess $`-2, 1, 1` exists. In every path–cycle
+decomposition of it, all paths start at the supply vertex $`0`, whose prescribed excess is
+negative; the path weight leaving $`0` is $`2`, and the path weight entering each of the demand
+vertices $`1` and $`2` is $`1`. -/
 public theorem exists_prescribed_excess_decomposition :
     ∃ f : ExcessFlow (0 : Assignment (fun _ _ : Fin 3 ↦ Unit) ℤ) (fun _ _ _ ↦ 3) ![-2, 1, 1],
       ∀ D : PathCycleDecomposition f.val,

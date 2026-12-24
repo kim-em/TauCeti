@@ -8,13 +8,16 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.Joining
 public import TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Basic
 
+set_option doc.verso true
+
 /-!
 # Worked example: two self-joinings of the fair bit
 
-For any action on `Bool` preserving the fair bit, the product `fairBit.prod fairBit` and the
-diagonal measure, the graph joining of the identity, are both self-joinings of the fair bit, and
-they differ: the product gives the cell `{(true, false)}` mass `1/4`, the diagonal gives it mass
-`0`. So the marginals do not determine a joining.
+For any action on {name}`Bool` preserving the fair bit, the product
+$`\operatorname{fairBit} \times \operatorname{fairBit}` and the diagonal measure, the graph joining
+of the identity, are both self-joinings of the fair bit, and they differ: the product gives the cell
+{lean}`({(true, false)} : Set (Bool × Bool))` mass $`1/4`, the diagonal gives it mass $`0`. So the
+marginals do not determine a joining.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti.JoiningExamples
 variable {M : Type*} [SMul M Bool] [MeasurableConstSMul M Bool]
   [SMulInvariantMeasure M Bool fairBit]
 
-/-- **Check.** The product and the diagonal are distinct self-joinings of the fair bit. -/
+/-- *Check.* The product and the diagonal are distinct self-joinings of the fair bit. -/
 example : IsJoiningSMul M fairBit fairBit (fairBit.prod fairBit) ∧
     IsJoiningSMul M fairBit fairBit fairBit.diagonalCoupling ∧
     fairBit.prod fairBit ≠ fairBit.diagonalCoupling := by

@@ -14,21 +14,25 @@ import TauCeti.Dynamics.Entropy.Equicontinuous
 import TauCeti.Dynamics.Entropy.Pressure.Flow.TimeChange
 import Mathlib.MeasureTheory.Group.Integral
 
+set_option doc.verso true
+
 /-!
 # Worked examples: entropy and pressure of continuous flows
 
-* **Time change.** For `c > 0` the time change `t ↦ ϕ (c * t)` of a flow on a compact space is a
-  flow whose time-`1` map has `c` times the entropy of the time-`1` map of `ϕ`: flow entropy
-  depends on the time scale. Its pressure for `c • F` is `c` times the pressure of `ϕ` for `F`;
-  for a constant potential this is `c * (h + a)`, with `h` the entropy of the time-`1` map of `ϕ`.
-* **Unit-speed circle flow.** Every time-`t` map of the translation flow of `AddCircle p` is a
-  rotation, of entropy `0`; so is the flow's pressure for the zero potential. On `UnitAddCircle`
-  the time-`1` map is the identity and the time-`1` potential `F₁ x = ∫ s in 0..1, F (x + s)` is
-  the constant `∫ F d volume`, so the flow pressure of every continuous potential `F` is
-  `∫ F d volume`, and the time-`t` map, `t > 0`, has pressure `t * ∫ F d volume` for the orbit
-  integral `F_t`.
-* **Trivial flow.** For the trivial flow the time-`1` potential is `F` itself, and on a nonempty
-  finite space the flow pressure is `max F`, the pressure of the identity map.
+* *Time change.* For $`c > 0` the time change $`t \mapsto \phi(c \cdot t)` of a flow on a compact
+  space is a flow whose time-$`1` map has $`c` times the entropy of the time-$`1` map of $`\phi`:
+  flow entropy depends on the time scale. Its pressure for $`c \cdot F` is $`c` times the pressure
+  of $`\phi` for $`F`; for a constant potential this is $`c \cdot (h + a)`, with $`h` the entropy of
+  the time-$`1` map of $`\phi`.
+* *Unit-speed circle flow.* Every time-$`t` map of the translation flow of
+  $`\operatorname{AddCircle}(p)` is a rotation, of entropy $`0`; so is the flow's pressure for the
+  zero potential. On {name}`UnitAddCircle` the time-$`1` map is the identity and the time-$`1`
+  potential $`F_1(x) = \int_0^1 F(x + s)\, ds` is the constant $`\int F \, d\operatorname{volume}`,
+  so the flow pressure of every continuous potential $`F` is $`\int F \, d\operatorname{volume}`,
+  and the time-$`t` map, $`t > 0`, has pressure $`t \cdot \int F \, d\operatorname{volume}` for the
+  orbit integral $`F_t`.
+* *Trivial flow.* For the trivial flow the time-$`1` potential is $`F` itself, and on a nonempty
+  finite space the flow pressure is $`\max F`, the pressure of the identity map.
 -/
 
 public section
@@ -83,8 +87,8 @@ example {Y : Type*} [UniformSpace Y] [Fintype Y] [Nonempty Y] (F : C(Y, ℝ)) :
       (Finset.univ.sup' Finset.univ_nonempty F : ℝ) := by
   rw [flowTopologicalPressure_id, topologicalPressure_id]
 
-/-- On `UnitAddCircle`, the time-`1` potential of the unit-speed flow is the constant
-`∫ F d volume`. -/
+/-- On {name}`UnitAddCircle`, the time-$`1` potential of the unit-speed flow is the constant
+$`\int F \, d\operatorname{volume}`. -/
 theorem flowTimeOnePotential_translationFlow_one (F : C(UnitAddCircle, ℝ)) (x : UnitAddCircle) :
     flowTimeOnePotential (AddCircle.translationFlow 1) F x = ∫ y, F y := by
   rw [flowTimeOnePotential_def]
@@ -94,8 +98,8 @@ theorem flowTimeOnePotential_translationFlow_one (F : C(UnitAddCircle, ℝ)) (x 
   rw [h]
   exact MeasureTheory.integral_add_left_eq_self (fun y ↦ F y) x
 
-/-- **Check.** The unit-speed flow on `UnitAddCircle` has pressure `∫ F d volume` for every
-continuous potential `F`. -/
+/-- *Check.* The unit-speed flow on {name}`UnitAddCircle` has pressure
+$`\int F \, d\operatorname{volume}` for every continuous potential {lean}`F`. -/
 theorem flowTopologicalPressure_translationFlow_one (F : C(UnitAddCircle, ℝ)) :
     flowTopologicalPressure (AddCircle.translationFlow 1) F = ((∫ y, F y : ℝ) : EReal) := by
   have hid : AddCircle.translationFlow 1 1 = id :=
@@ -105,7 +109,7 @@ theorem flowTopologicalPressure_translationFlow_one (F : C(UnitAddCircle, ℝ)) 
   rw [flowTopologicalPressure_def, hid, hF₁, topologicalPressure_const,
     coverEntropy_id_eq_zero isCompact_univ.totallyBounded univ_nonempty, zero_add]
 
-/-- **Check.** For `t > 0`, the time-`t` map of the unit-speed flow on `UnitAddCircle` has pressure
+/-- *Check.* For `t > 0`, the time-`t` map of the unit-speed flow on `UnitAddCircle` has pressure
 `t * ∫ F d volume` for the orbit integral `F_t x = ∫ s in 0..t, F (x + s)`. -/
 example (F : C(UnitAddCircle, ℝ)) {t : ℝ} (ht : 0 < t) :
     topologicalPressure (AddCircle.translationFlow 1 t)

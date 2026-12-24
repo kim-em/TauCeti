@@ -9,10 +9,12 @@ import Mathlib.Algebra.Category.ModuleCat.Abelian
 import TauCeti.CategoryTheory.Exact.Abelian
 import TauCeti.CategoryTheory.Exact.QConstruction.KGroup
 
+set_option doc.verso true
+
 /-!
 # Examples of K-groups of exact categories
 
-From `K₁` on, the K-groups of an exact category are commutative, being homotopy groups in degree
+From $`K_1` on, the K-groups of an exact category are commutative, being homotopy groups in degree
 at least two. A conflation-exact endofunctor isomorphic to the identity acts as the identity on
 the K-groups. Every module over the zero ring is zero, so in the abelian category of such modules
 the zero object is terminal in the Q-construction, and all K-groups vanish.

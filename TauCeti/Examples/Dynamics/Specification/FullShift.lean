@@ -10,19 +10,23 @@ public import TauCeti.Dynamics.SymbolicDynamics.Shift
 public import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-sided full shift has strong specification
 
-For the metric `dist x y = (1/2)^n` on `ℕ → α`, where `n` is the first coordinate at which `x`
-and `y` differ (Mathlib's `PiNat.metricSpace`), and a nonempty discrete alphabet `α`, the
-one-sided full shift has strong specification
-(`TauCeti.Examples.hasStrongSpecification_shift_piNat`).
+For the metric $`\operatorname{dist} x y = (1/2)^n` on $`\mathbb{N} \to \alpha`, where $`n` is the
+first coordinate at which $`x` and $`y` differ (Mathlib's {name}`PiNat.metricSpace`), and a nonempty
+discrete alphabet $`\alpha`, the one-sided full shift has strong specification
+({forward}`TauCeti.Examples.hasStrongSpecification_shift_piNat`).
 
-At a scale `ε > (1/2)^m` the gap `τ = m` works: a segment `(x_i, n_i)` starting at time `s_i` is
-`(1/2)^m`-shadowed by every sequence `y` with `y (s_i + j) = x_i j` for `j < n_i + m`, and with
-gaps `m` these windows `[s_i, s_i + n_i + m)` are disjoint, so one sequence `y` copies every
-`x_i` on its window (`TauCeti.Examples.FullShiftSpecification.glue`).
+At a scale $`\varepsilon > (1/2)^m` the gap $`\tau = m` works: a segment $`(x_i, n_i)` starting at
+time $`s_i` is $`(1/2)^m`-shadowed by every sequence $`y` with $`y (s_i + j) = x_i j` for
+$`j < n_i + m`, and with gaps $`m` these windows $`[s_i, s_i + n_i + m)` are disjoint, so one
+sequence $`y` copies every $`x_i` on its window
+({forward}`TauCeti.Examples.FullShiftSpecification.glue`).
 -/
 
 public section
@@ -35,13 +39,13 @@ namespace FullShiftSpecification
 
 variable {α : Type*} {k : ℕ}
 
-/-- The start time `∑_{l < i} (n_l + τ)` of the `i`-th segment when the segments have lengths
-`n_l` and all gaps are `τ`. -/
+/-- The start time $`\sum_{l < i} (n_l + \tau)` of the {lean}`i`-th segment when the segments have
+lengths $`n_l` and all gaps are {lean}`τ`. -/
 private def start (length : Fin k → ℕ) (τ : ℕ) (i : Fin k) : ℕ :=
   ∑ l ∈ Finset.Iio i, (length l + τ)
 
-/-- The windows `[start i, start i + n_i + τ)` follow each other: an earlier window ends before
-a later one starts. -/
+/-- The windows $`[\operatorname{start}(i), \operatorname{start}(i) + n_i + \tau)` follow each
+other: an earlier window ends before a later one starts. -/
 private theorem start_add_le_start {length : Fin k → ℕ} {τ : ℕ} {i i' : Fin k} (h : i < i') :
     start length τ i + (length i + τ) ≤ start length τ i' := by
   have hsub : Finset.Iic i ⊆ Finset.Iio i' := fun l hl ↦
@@ -62,13 +66,14 @@ private theorem eq_of_mem_window {length : Fin k → ℕ} {τ : ℕ} {i i' : Fin
     omega
 
 open Classical in
-/-- The sequence that copies `x i` on the window `[start i, start i + n_i + τ)` of each segment and
-is `a` elsewhere. -/
+/-- The sequence that copies $`x(i)` on the window
+$`[\operatorname{start}(i), \operatorname{start}(i) + n_i + \tau)` of each segment and is {lean}`a`
+elsewhere. -/
 private noncomputable def glue (x : Fin k → ℕ → α) (length : Fin k → ℕ) (τ : ℕ) (a : α) : ℕ → α :=
   fun j ↦ if h : ∃ i, start length τ i ≤ j ∧ j < start length τ i + (length i + τ) then
     x h.choose (j - start length τ h.choose) else a
 
-/-- On the window of the `i`-th segment, the glued sequence copies `x i`. -/
+/-- On the window of the {lean}`i`-th segment, the glued sequence copies {lean}`x i`. -/
 private theorem glue_apply {x : Fin k → ℕ → α} {length : Fin k → ℕ} {τ : ℕ} {a : α} {i : Fin k}
     {j : ℕ} (hj : start length τ i ≤ j ∧ j < start length τ i + (length i + τ)) :
     glue x length τ a j = x i (j - start length τ i) := by
@@ -79,10 +84,10 @@ end FullShiftSpecification
 
 open FullShiftSpecification
 
-/-- **Check: the one-sided full shift has strong specification.** For the metric
-`dist x y = (1/2)^n`, `n` the first coordinate at which `x` and `y` differ, and a nonempty discrete
-alphabet, the shift on `ℕ → α` has strong specification; at a scale `ε > (1/2)^m` the gap `m`
-works. -/
+/-- *Check: the one-sided full shift has strong specification.* For the metric
+$`\operatorname{dist} x y = (1/2)^n`, $`n` the first coordinate at which $`x` and $`y` differ, and a
+nonempty discrete alphabet, the shift on $`\mathbb{N} \to \alpha` has strong specification; at a
+scale $`\varepsilon > (1/2)^m` the gap $`m` works. -/
 theorem hasStrongSpecification_shift_piNat {α : Type*} [TopologicalSpace α] [DiscreteTopology α]
     [Nonempty α] :
     letI := PiNat.metricSpace (E := fun _ : ℕ ↦ α)

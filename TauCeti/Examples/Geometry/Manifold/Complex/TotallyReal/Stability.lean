@@ -7,12 +7,14 @@ module
 
 import TauCeti.Geometry.Manifold.Complex.TotallyReal.Stability
 
+set_option doc.verso true
+
 /-!
 # Regression examples: stability of totally real embeddings
 
-For the inclusion of the real line into `ℂ`, operators near multiplication by `I` in the model
-chart keep the real line maximal totally real, by the local chart form of stability. The radius
-is finite: the identity operator does not keep the real line maximal totally real.
+For the inclusion of the real line into $`\mathbb{C}`, operators near multiplication by $`I` in the
+model chart keep the real line maximal totally real, by the local chart form of stability. The
+radius is finite: the identity operator does not keep the real line maximal totally real.
 -/
 
 open Complex Function

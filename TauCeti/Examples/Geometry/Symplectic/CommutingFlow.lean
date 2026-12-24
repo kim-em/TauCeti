@@ -24,61 +24,69 @@ import TauCeti.Geometry.Manifold.TwoForm.Pullback
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Geometry.Symplectic.Hamiltonian.Standard
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Example: Poisson-commuting flows that do not commute around a puncture
 
-Poisson-commuting Hamiltonian flows commute on rectangles of times: if `φ` and `ψ` are the
-maximal flows of `f` and `g` with `{g, f} = 0` and `φ_s (ψ_u x)` is defined for every `u` between
-`0` and `t`, then `ψ_t (φ_s x)` is defined and equals `φ_s (ψ_t x)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm`). This file shows that the hypothesis on
-the whole segment of times cannot be replaced by the definedness of the two composites: on the
-cotangent bundle of the universal cover of the punctured plane, the lifts of the two momenta
-`p₁` and `p₂` Poisson-commute, both composites are defined, and they differ.
+Poisson-commuting Hamiltonian flows commute on rectangles of times: if $`\varphi` and $`\psi` are
+the maximal flows of $`f` and $`g` with $`\{g, f\} = 0` and $`\varphi_s(\psi_u(x))` is defined for
+every $`u` between $`0` and $`t`, then $`\psi_t(\varphi_s(x))` is defined and equals
+$`\varphi_s(\psi_t(x))`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CommutingFlow")}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm`).
+This file shows that the hypothesis on the whole segment of times cannot be replaced by the
+definedness of the two composites: on the cotangent bundle of the universal cover of the punctured
+plane, the lifts of the two momenta $`p_1` and $`p_2` Poisson-commute, both composites are defined,
+and they differ.
 
-**The phase space.** The exponential `ζ ↦ exp ζ` is the universal covering of the punctured plane
-`ℂ ∖ {0} = ℝ² ∖ {0}`. Its cotangent bundle is identified with `ℂ × ℂ`, a point `(ζ, p)` being the
-covector at `ζ` that is the pullback of the momentum `p ∈ ℝ²` at `exp ζ`. In these coordinates
-the canonical symplectic form is the pullback of the standard symplectic form
-`ω₀ = dq₁ ∧ dp₁ + dq₂ ∧ dp₂` of `T*ℝ² = ℂ × ℂ` along the covering map
-`(ζ, p) ↦ (exp ζ, p)` (`TauCeti.Examples.CommutingFlow.expCover`). We take this pulled-back form
-`TauCeti.Examples.CommutingFlow.expCoverForm` as the definition; it is symplectic
-(`TauCeti.Examples.CommutingFlow.isSymplectic_expCoverForm`), since the differential of the
-covering map is invertible everywhere.
+*The phase space.* The exponential $`\zeta \mapsto \exp \zeta` is the universal covering of the
+punctured plane $`\mathbb{C} \setminus \{0\} = \mathbb{R}^2 \setminus \{0\}`. Its cotangent bundle
+is identified with $`\mathbb{C} \times \mathbb{C}`, a point $`(\zeta, p)` being the covector at
+$`\zeta` that is the pullback of the momentum $`p \in \mathbb{R}^2` at $`\exp \zeta`. In these
+coordinates the canonical symplectic form is the pullback of the standard symplectic form
+$`\omega_0 = dq_1 \land dp_1 + dq_2 \land dp_2` of
+$`T\cdot\mathbb{R}^2 = \mathbb{C} \times \mathbb{C}` along the covering map
+$`(\zeta, p) \mapsto (\exp \zeta, p)` ({forward}`TauCeti.Examples.CommutingFlow.expCover`). We take
+this pulled-back form {forward}`TauCeti.Examples.CommutingFlow.expCoverForm` as the definition; it
+is symplectic ({forward}`TauCeti.Examples.CommutingFlow.isSymplectic_expCoverForm`), since the
+differential of the covering map is invertible everywhere.
 
-**The momenta and their flows.** For `c ∈ ℂ`, the momentum `⟪c, p⟫` (so `p₁` for `c = 1` and
-`p₂` for `c = I`) has the Hamiltonian vector field `(c exp(-ζ), 0)`
-(`TauCeti.Examples.CommutingFlow.hamiltonianVectorField_expCoverForm_inner_snd`), the lift of the
-constant field `c ∂_q` downstairs, and any two momenta Poisson-commute
-(`TauCeti.Examples.CommutingFlow.isFirstIntegral_expCoverForm_inner_snd`). Along its flow the
-momentum is constant and the base point `exp ζ` moves on the straight line `exp ζ + t c`
-(`TauCeti.Examples.CommutingFlow.expCover_flowOf`), so the flow is undefined at every time at which
-this line has passed through the origin
-(`TauCeti.Examples.CommutingFlow.notMem_flowDomain_of_exp_add_mul_eq_zero`). Conversely, when
-multiplying by some `a` moves the segment of this line up to time `t` into the slit plane, a branch
-of `log` lifts the segment, and the flow is defined up to time `t`
-(`TauCeti.Examples.CommutingFlow.flowOf_expCoverForm_inner_snd`). In particular, when `c exp(-ζ)` is
-not real, so that the whole line misses the origin, the flow is defined for all times and equals
-`(ζ + log (1 + t c exp(-ζ)), p)`
-(`TauCeti.Examples.CommutingFlow.flowOf_expCoverForm_inner_snd_of_im_ne_zero`).
+*The momenta and their flows.* For $`c \in \mathbb{C}`, the momentum $`\langle c, p \rangle` (so
+$`p_1` for $`c = 1` and $`p_2` for $`c = I`) has the Hamiltonian vector field $`(c \exp(-\zeta), 0)`
+({forward}`TauCeti.Examples.CommutingFlow.hamiltonianVectorField_expCoverForm_inner_snd`), the lift
+of the constant field $`c \, \partial_q` downstairs, and any two momenta Poisson-commute
+({forward}`TauCeti.Examples.CommutingFlow.isFirstIntegral_expCoverForm_inner_snd`). Along its flow
+the momentum is constant and the base point $`\exp \zeta` moves on the straight line
+$`\exp \zeta + t c` ({forward}`TauCeti.Examples.CommutingFlow.expCover_flowOf`), so the flow is
+undefined at every time at which this line has passed through the origin
+({forward}`TauCeti.Examples.CommutingFlow.notMem_flowDomain_of_exp_add_mul_eq_zero`). Conversely,
+when multiplying by some $`a` moves the segment of this line up to time $`t` into the slit plane, a
+branch of $`\log` lifts the segment, and the flow is defined up to time $`t`
+({forward}`TauCeti.Examples.CommutingFlow.flowOf_expCoverForm_inner_snd`). In particular, when
+$`c \exp(-\zeta)` is not real, so that the whole line misses the origin, the flow is defined for all
+times and equals $`(\zeta + \log (1 + t c \exp(-\zeta)), p)`
+({forward}`TauCeti.Examples.CommutingFlow.flowOf_expCoverForm_inner_snd_of_im_ne_zero`).
 
-**The square around the puncture.** Start at `(ζ, p)` over the corner `-1 - I`. Moving by `2` in
-`q₁` and then by `2` in `q₂` runs along the lower and right sides of the square `[-1, 1]²`, and
-ends at `(ζ + π I, p)`; the other order runs along the left and upper sides and ends at
-`(ζ - π I, p)` (`TauCeti.Examples.CommutingFlow.flowOf_I_flowOf_one`,
-`TauCeti.Examples.CommutingFlow.flowOf_one_flowOf_I`). Both lie over the opposite corner `1 + I`,
-but they are different lifts, differing by the deck transformation `ζ ↦ ζ + 2π I`, because the two
-routes enclose the puncture. The rectangle hypothesis fails: moving by `1` in `q₂` leads over `-1`,
-from where moving by `2` in `q₁` runs through the origin
-(`TauCeti.Examples.CommutingFlow.notMem_flowDomain_one_flowOf_I`). Hence the commutation of
-Poisson-commuting flows quantified only over the points where both composites are defined is false
-(`TauCeti.Examples.CommutingFlow.not_forall_flowOf_flowOf_comm`).
+*The square around the puncture.* Start at $`(\zeta, p)` over the corner $`-1 - I`. Moving by $`2`
+in $`q_1` and then by $`2` in $`q_2` runs along the lower and right sides of the square
+$`[-1, 1]^2`, and ends at $`(\zeta + \pi I, p)`; the other order runs along the left and upper sides
+and ends at $`(\zeta - \pi I, p)` ({forward}`TauCeti.Examples.CommutingFlow.flowOf_I_flowOf_one`,
+{forward}`TauCeti.Examples.CommutingFlow.flowOf_one_flowOf_I`). Both lie over the opposite corner
+$`1 + I`, but they are different lifts, differing by the deck transformation
+$`\zeta \mapsto \zeta + 2\pi I`, because the two routes enclose the puncture. The rectangle
+hypothesis fails: moving by $`1` in $`q_2` leads over $`-1`, from where moving by $`2` in $`q_1`
+runs through the origin ({forward}`TauCeti.Examples.CommutingFlow.notMem_flowDomain_one_flowOf_I`).
+Hence the commutation of Poisson-commuting flows quantified only over the points where both
+composites are defined is false
+({forward}`TauCeti.Examples.CommutingFlow.not_forall_flowOf_flowOf_comm`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49 (commuting flows of involutive integrals).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.44 (commuting flows of commuting vector fields).
 -/
 
@@ -93,8 +101,9 @@ namespace TauCeti.Examples.CommutingFlow
 
 /-! ### The covering map and the symplectic form -/
 
-/-- The covering map `(ζ, p) ↦ (exp ζ, p)` of the punctured cotangent bundle
-`(ℂ ∖ {0}) × ℂ ⊆ T*ℝ²` by `ℂ × ℂ`, the exponential on positions and the identity on momenta. -/
+/-- The covering map $`(\zeta, p) \mapsto (\exp \zeta, p)` of the punctured cotangent bundle
+$`(\mathbb{C} \setminus \{0\}) \times \mathbb{C} \subseteq T^*\mathbb{R}^2` by
+$`\mathbb{C} \times \mathbb{C}`, the exponential on positions and the identity on momenta. -/
 def expCover (x : ℂ × ℂ) : ℂ × ℂ :=
   (exp x.1, x.2)
 
@@ -106,7 +115,7 @@ theorem expCover_apply (x : ℂ × ℂ) : expCover x = (exp x.1, x.2) :=
 theorem contMDiff_expCover : ContMDiff 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ expCover :=
   ((contDiff_exp.comp contDiff_fst).prodMk contDiff_snd).contMDiff
 
-/-- The differential of the covering map multiplies the position component by `exp ζ`. -/
+/-- The differential of the covering map multiplies the position component by $`\exp \zeta`. -/
 theorem hasFDerivAt_expCover (x : ℂ × ℂ) :
     HasFDerivAt expCover
       (((exp x.1 • ContinuousLinearMap.id ℝ ℂ).comp (ContinuousLinearMap.fst ℝ ℂ ℂ)).prod
@@ -117,7 +126,7 @@ theorem hasFDerivAt_expCover (x : ℂ × ℂ) :
   exact ContinuousLinearMap.ext fun v ↦ by simp [mul_comm]
 
 /-- The differential of the covering map multiplies the position component of a tangent vector by
-`exp ζ`. -/
+$`\exp \zeta`. -/
 @[simp]
 theorem mfderiv_expCover_apply (x : ℂ × ℂ) (v : TangentSpace 𝓘(ℝ, ℂ × ℂ) x) :
     mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) expCover x v = ((exp x.1 * v.1, v.2) : ℂ × ℂ) := by
@@ -136,8 +145,8 @@ theorem bijective_mfderiv_expCover (x : ℂ × ℂ) :
     simp [← mul_assoc, ← exp_add]
 
 /-- The canonical symplectic form of the cotangent bundle of the universal cover of the punctured
-plane, in the coordinates `(ζ, p)`: the pullback of the standard symplectic form of `ℂ × ℂ` along
-the covering map `(ζ, p) ↦ (exp ζ, p)`. -/
+plane, in the coordinates $`(\zeta, p)`: the pullback of the standard symplectic form of
+$`\mathbb{C} \times \mathbb{C}` along the covering map $`(\zeta, p) \mapsto (\exp \zeta, p)`. -/
 def expCoverForm : SmoothTwoForm 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) :=
   SmoothForm.mpullback expCover contMDiff_expCover (stdSymplecticForm (V := ℂ)).constSmooth
 
@@ -160,8 +169,9 @@ theorem isSymplectic_expCoverForm : expCoverForm.IsSymplectic := by
 
 /-! ### The momenta -/
 
-/-- **The Hamiltonian vector field of a momentum.** The momentum `⟪c, p⟫` has the Hamiltonian
-vector field `(c exp(-ζ), 0)`, the lift along the covering map of the constant field `c ∂_q`. -/
+/-- *The Hamiltonian vector field of a momentum.* The momentum $`\langle c, p \rangle` has the
+Hamiltonian vector field $`(c \exp(-\zeta), 0)`, the lift along the covering map of the constant
+field $`c \, \partial_q`. -/
 theorem hamiltonianVectorField_expCoverForm_inner_snd (c : ℂ) (x : ℂ × ℂ) :
     expCoverForm.hamiltonianVectorField (fun y ↦ ⟪c, y.2⟫_ℝ) x =
       ((c * exp (-x.1), 0) : ℂ × ℂ) := by
@@ -180,7 +190,8 @@ theorem hamiltonianVectorField_expCoverForm_inner_snd (c : ℂ) (x : ℂ × ℂ)
   refine (mfderiv_expCover_apply x _).trans (Prod.ext ?_ rfl)
   simp [mul_left_comm (exp _), ← exp_add]
 
-/-- **Momenta Poisson-commute.** Any two momenta `⟪c, p⟫` and `⟪d, p⟫` Poisson-commute. -/
+/-- *Momenta Poisson-commute.* Any two momenta $`\langle c, p \rangle` and $`\langle d, p \rangle`
+Poisson-commute. -/
 theorem isFirstIntegral_expCoverForm_inner_snd (c d : ℂ) :
     expCoverForm.IsFirstIntegral (fun y ↦ ⟪c, y.2⟫_ℝ) fun y ↦ ⟪d, y.2⟫_ℝ :=
   SmoothTwoForm.isFirstIntegral_iff.2 fun x ↦ by
@@ -188,7 +199,7 @@ theorem isFirstIntegral_expCoverForm_inner_snd (c d : ℂ) :
     hamiltonianVectorField_expCoverForm_inner_snd, hamiltonianVectorField_expCoverForm_inner_snd]
   simp
 
-/-- The Hamiltonian vector field of a momentum is `C¹`, the regularity under which its flow is the
+/-- The Hamiltonian vector field of a momentum is $`C^1`, the regularity under which its flow is the
 maximal flow with unique integral curves. -/
 theorem contMDiff_hamiltonianVectorField_expCoverForm_inner_snd (c : ℂ) :
     ContMDiff 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ).tangent 1 fun y ↦
@@ -199,9 +210,9 @@ theorem contMDiff_hamiltonianVectorField_expCoverForm_inner_snd (c : ℂ) :
 
 /-! ### The flows of the momenta -/
 
-/-- **The flow of a momentum covers a translation.** Along the flow of `⟪c, p⟫` the momentum is
-constant and the base point `exp ζ` moves on the straight line `exp ζ + t c`, at every time at
-which the flow is defined. -/
+/-- *The flow of a momentum covers a translation.* Along the flow of $`\langle c, p \rangle` the
+momentum is constant and the base point $`\exp \zeta` moves on the straight line
+$`\exp \zeta + t c`, at every time at which the flow is defined. -/
 theorem expCover_flowOf (c : ℂ) {t : ℝ} {x : ℂ × ℂ}
     (ht : (t, x) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ)) :
     expCover (flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ) t x) =
@@ -215,22 +226,24 @@ theorem expCover_flowOf (c : ℂ) {t : ℝ} {x : ℂ × ℂ}
   · rw [mfderiv_expCover_apply, hamiltonianVectorField_expCoverForm_inner_snd]
     exact Prod.ext (by simp [mul_left_comm (exp _), ← exp_add]) rfl
 
-/-- Along the flow of `⟪c, p⟫` the base point `exp ζ` moves on the line `exp ζ + t c`. -/
+/-- Along the flow of $`\langle c, p \rangle` the base point $`\exp \zeta` moves on the line
+$`\exp \zeta + t c`.
+-/
 theorem exp_fst_flowOf (c : ℂ) {t : ℝ} {x : ℂ × ℂ}
     (ht : (t, x) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ)) :
     exp (flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ) t x).1 =
       exp x.1 + t * c :=
   congrArg Prod.fst (expCover_flowOf c ht)
 
-/-- Along the flow of `⟪c, p⟫` the momentum is constant. -/
+/-- Along the flow of $`\langle c, p \rangle` the momentum is constant. -/
 theorem snd_flowOf (c : ℂ) {t : ℝ} {x : ℂ × ℂ}
     (ht : (t, x) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ)) :
     (flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ) t x).2 = x.2 := by
   simpa using congrArg Prod.snd (expCover_flowOf c ht)
 
-/-- **The flow of a momentum stops at the puncture.** If the line `exp ζ + s c` downstairs passes
-through the origin at a time `s` between `0` and `t`, then the flow of `⟪c, p⟫` through `(ζ, p)` is
-not defined at time `t`. -/
+/-- *The flow of a momentum stops at the puncture.* If the line $`\exp \zeta + s c` downstairs
+passes through the origin at a time {lean}`s` between $`0` and {lean}`t`, then the flow of
+$`\langle c, p \rangle` through $`(\zeta, p)` is not defined at time {lean}`t`. -/
 theorem notMem_flowDomain_of_exp_add_mul_eq_zero (c : ℂ) {s t : ℝ} {x : ℂ × ℂ}
     (hs : s ∈ uIcc 0 t) (hzero : exp x.1 + s * c = 0) :
     (t, x) ∉ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ) := by
@@ -241,11 +254,11 @@ theorem notMem_flowDomain_of_exp_add_mul_eq_zero (c : ℂ) {s t : ℝ} {x : ℂ 
       (zero_mem_maximalIntegralCurveInterval_of_mem ht) ht hs
   exact exp_ne_zero _ ((exp_fst_flowOf c hs').trans hzero)
 
-/-- **An explicit flow line of a momentum.** If multiplying by `a` moves the segment `z + s c`,
-`s` between `0` and `t`, into the slit plane, where `log` is holomorphic, then the flow of `⟪c, p⟫`
-through a point `(ζ, p)` over `z = exp ζ` is defined at time `t`, and lifts that segment by the
-corresponding branch of `log`: at time `t` it is `(ζ + log (a (z + t c)) - log (a z), p)`, which
-lies over `z + t c`. -/
+/-- *An explicit flow line of a momentum.* If multiplying by {lean}`a` moves the segment $`z + s c`,
+$`s` between $`0` and {lean}`t`, into the slit plane, where {name}`log` is holomorphic, then the
+flow of $`\langle c, p \rangle` through a point $`(\zeta, p)` over {lean}`z = exp ζ` is defined at
+time {lean}`t`, and lifts that segment by the corresponding branch of {name}`log`: at time {lean}`t`
+it is $`(\zeta + \log(a(z + t(c))) - \log(a(z)), p)`, which lies over {lean}`z + t * c`. -/
 theorem flowOf_expCoverForm_inner_snd {a c z ζ : ℂ} (hζ : exp ζ = z) (p : ℂ) (t : ℝ)
     (ha : ∀ s ∈ uIcc 0 t, a * (z + s * c) ∈ slitPlane) :
     (t, (ζ, p)) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ) ∧
@@ -290,9 +303,10 @@ theorem flowOf_expCoverForm_inner_snd {a c z ζ : ℂ} (hζ : exp ζ = z) (p : �
   rw [hflow, hζ] at hexp
   exact ⟨hdom, hflow, hexp⟩
 
-/-- **A momentum flow missing the puncture is complete.** If `c exp(-ζ)` is not real, that is, if
-`c ≠ 0` and the line `exp ζ + t c` misses the origin, then the flow of `⟪c, p⟫` through `(ζ, p)`
-is defined at every time `t`, and equals `(ζ + log (1 + t c exp(-ζ)), p)` there. -/
+/-- *A momentum flow missing the puncture is complete.* If $`c \exp(-\zeta)` is not real, that is,
+if $`c \ne 0` and the line $`\exp \zeta + t c` misses the origin, then the flow of
+$`\langle c, p \rangle` through $`(\zeta, p)` is defined at every time {lean}`t`, and equals
+$`(\zeta + \log (1 + t c \exp(-\zeta)), p)` there. -/
 theorem flowOf_expCoverForm_inner_snd_of_im_ne_zero {c ζ : ℂ} (hc : (c * exp (-ζ)).im ≠ 0)
     (p : ℂ) (t : ℝ) :
     (t, (ζ, p)) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪c, y.2⟫_ℝ) ∧
@@ -309,15 +323,16 @@ theorem flowOf_expCoverForm_inner_snd_of_im_ne_zero {c ζ : ℂ} (hc : (c * exp 
 
 /-! ### The square around the puncture -/
 
-/-- `log (-1 - I) = log (1 + I) - π I`, the case `z = 1 + I` of
-`Complex.log_neg_eq_log_sub_pi_mul_I_iff`. -/
+/-- $`\log (-1 - I) = \log (1 + I) - \pi I`, the case $`z = 1 + I` of
+{name}`Complex.log_neg_eq_log_sub_pi_mul_I_iff`. -/
 private theorem log_neg_one_sub_I : log (-1 - I) = log (1 + I) - π * I := by
   rw [show (-1 - I : ℂ) = -(1 + I) by ring]
   exact log_neg_eq_log_sub_pi_mul_I_iff.2 (Or.inl (by simp))
 
-/-- **Moving by `2` in `q₁`, then by `2` in `q₂`.** From a point `(ζ, p)` over the corner `-1 - I`,
-the flow of `p₁ = ⟪1, p⟫` for time `2` and then the flow of `p₂ = ⟪I, p⟫` for time `2` are defined,
-run along the lower and right sides of the square `[-1, 1]²`, and end at `(ζ + π I, p)`. -/
+/-- *Moving by $`2` in $`q_1`, then by $`2` in $`q_2`.* From a point $`(\zeta, p)` over the corner
+$`-1 - I`, the flow of $`p_1 = \langle 1, p \rangle` for time $`2` and then the flow of
+$`p_2 = \langle I, p \rangle` for time $`2` are defined, run along the lower and right sides of the
+square $`[-1, 1]^2`, and end at $`(\zeta + \pi I, p)`. -/
 theorem flowOf_I_flowOf_one {ζ : ℂ} (hζ : exp ζ = -1 - I) (p : ℂ) :
     (2, (ζ, p)) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪1, y.2⟫_ℝ) ∧
       (2, flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪1, y.2⟫_ℝ) 2 (ζ, p)) ∈
@@ -337,9 +352,10 @@ theorem flowOf_I_flowOf_one {ζ : ℂ} (hζ : exp ζ = -1 - I) (p : ℂ) :
   rw [e₁, e₂, one_mul, log_neg_one_sub_I, Prod.mk.injEq]
   exact ⟨by ring, rfl⟩
 
-/-- **Moving by `2` in `q₂`, then by `2` in `q₁`.** From a point `(ζ, p)` over the corner `-1 - I`,
-the flow of `p₂ = ⟪I, p⟫` for time `2` and then the flow of `p₁ = ⟪1, p⟫` for time `2` are defined,
-run along the left and upper sides of the square `[-1, 1]²`, and end at `(ζ - π I, p)`. -/
+/-- *Moving by $`2` in $`q_2`, then by $`2` in $`q_1`.* From a point $`(\zeta, p)` over the corner
+$`-1 - I`, the flow of $`p_2 = \langle I, p \rangle` for time $`2` and then the flow of
+$`p_1 = \langle 1, p \rangle` for time $`2` are defined, run along the left and upper sides of the
+square $`[-1, 1]^2`, and end at $`(\zeta - \pi I, p)`. -/
 theorem flowOf_one_flowOf_I {ζ : ℂ} (hζ : exp ζ = -1 - I) (p : ℂ) :
     (2, (ζ, p)) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪I, y.2⟫_ℝ) ∧
       (2, flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪I, y.2⟫_ℝ) 2 (ζ, p)) ∈
@@ -361,9 +377,10 @@ theorem flowOf_one_flowOf_I {ζ : ℂ} (hζ : exp ζ = -1 - I) (p : ℂ) :
   rw [e₀, e₁, e₂, log_neg_one_sub_I, Prod.mk.injEq]
   exact ⟨by ring, rfl⟩
 
-/-- **The two composites differ.** From a point over `-1 - I`, the first components of the
-composites of flowing by `2` in `q₁` and then in `q₂`, and of flowing in the opposite order, differ
-by `2π I`. Their definedness and endpoints are `flowOf_I_flowOf_one` and `flowOf_one_flowOf_I`. -/
+/-- *The two composites differ.* From a point over $`-1 - I`, the first components of the composites
+of flowing by $`2` in $`q_1` and then in $`q_2`, and of flowing in the opposite order, differ by
+$`2\pi I`. Their definedness and endpoints are {name}`flowOf_I_flowOf_one` and
+{name}`flowOf_one_flowOf_I`. -/
 theorem fst_flowOf_I_flowOf_one_sub_fst_flowOf_one_flowOf_I {ζ : ℂ} (hζ : exp ζ = -1 - I) (p : ℂ) :
     (flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪I, y.2⟫_ℝ) 2
           (flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪1, y.2⟫_ℝ) 2 (ζ, p))).1 -
@@ -373,9 +390,9 @@ theorem fst_flowOf_I_flowOf_one_sub_fst_flowOf_one_flowOf_I {ζ : ℂ} (hζ : ex
   rw [(flowOf_I_flowOf_one hζ p).2.2, (flowOf_one_flowOf_I hζ p).2.2]
   ring
 
-/-- **The rectangle hypothesis fails.** From a point over `-1 - I`, moving by `1` in `q₂` leads over
-`-1`, and from there the flow of `p₁` is not defined at time `2`: it would run through the
-puncture at time `1`. -/
+/-- *The rectangle hypothesis fails.* From a point over $`-1 - I`, moving by $`1` in $`q_2` leads
+over $`-1`, and from there the flow of $`p_1` is not defined at time $`2`: it would run through the
+puncture at time $`1`. -/
 theorem notMem_flowDomain_one_flowOf_I {ζ : ℂ} (hζ : exp ζ = -1 - I) (p : ℂ) :
     (2, flowOf (expCoverForm.hamiltonianVectorField fun y ↦ ⟪I, y.2⟫_ℝ) 1 (ζ, p)) ∉
       flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪1, y.2⟫_ℝ) := by
@@ -386,11 +403,12 @@ theorem notMem_flowDomain_one_flowOf_I {ζ : ℂ} (hζ : exp ζ = -1 - I) (p : �
   push_cast
   ring
 
-/-- **Commutation where both composites are defined is false.** For the symplectic form
-`expCoverForm` and the Poisson-commuting momenta `p₁` and `p₂`, it is not true that the flows
-commute at every point and pair of times at which both composites are defined. So the hypothesis
-of `TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm` on the whole segment of times cannot be
-weakened to the definedness of the two composites. -/
+/-- *Commutation where both composites are defined is false.* For the symplectic form
+{name}`expCoverForm` and the Poisson-commuting momenta $`p_1` and $`p_2`, it is not true that the
+flows commute at every point and pair of times at which both composites are defined. So the
+hypothesis of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CommutingFlow")}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm`
+on the whole segment of times cannot be weakened to the definedness of the two composites. -/
 theorem not_forall_flowOf_flowOf_comm :
     ¬ ∀ (x : ℂ × ℂ) (s t : ℝ),
       (s, x) ∈ flowDomain (expCoverForm.hamiltonianVectorField fun y ↦ ⟪1, y.2⟫_ℝ) →

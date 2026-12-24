@@ -9,35 +9,38 @@ import TauCeti.Combinatorics.Ramsey.LowerBound
 import TauCeti.Combinatorics.Ramsey.SmallValues
 import TauCeti.Combinatorics.Ramsey.UpperBound
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Erdős's lower bound for Ramsey numbers
 
-These examples exercise Erdős's counting criterion `n.choose k * 2 < 2 ^ k.choose 2 → n < R(k, k)`
-(`TauCeti.lt_ramseyNumber_of_choose_mul_two_lt`), its form for any number of colours
-(`TauCeti.lt_ramseyNumber_const_of_choose_mul_card_lt`) and the exponential bound
-`2 ^ k < R(k, k) ^ 2` for `k ≥ 3` (`TauCeti.two_pow_lt_ramseyNumber_sq`), through public
+These examples exercise Erdős's counting criterion
+$`\binom{n}{k} \cdot 2 < 2^{\binom{k}{2}} \to n < R(k, k)`
+({name}`TauCeti.lt_ramseyNumber_of_choose_mul_two_lt`), its form for any number of colours
+({name}`TauCeti.lt_ramseyNumber_const_of_choose_mul_card_lt`) and the exponential bound
+$`2^k < R(k, k)^2` for $`k \ge 3` ({name}`TauCeti.two_pow_lt_ramseyNumber_sq`), through public
 statements only:
 
-* the exact range of `n` allowed by the two-colour criterion for each `k ≤ 6`: no `n` for `k = 0`,
-  `n = 0` for `k = 1`, and `n ≤ 1`, `3`, `6`, `11`, `17` for `k = 2, …, 6`;
-* the bounds these ranges give, compared with the exact values `R(2, 2) = 2`, `R(3, 3) = 6` and
-  `R(4, 4) = 18`, and with the binomial upper bounds `R(5, 5) ≤ 70` and `R(6, 6) ≤ 252`;
-* the range for triangles in three colours, `n ≤ 4`, against `R(3, 3, 3) = 17`;
-* the exponential bound: the values of `R(k, k) ^ 2` for `k ≤ 2`, where it fails, and for
-  `k = 3, 4`; for `3 ≤ k ≤ 6`, the integer square root of `2 ^ k` satisfying the criterion; and
-  the inequality `2 ^ (k + 2) < (k !) ^ 2` behind it, which holds for `k = 3` and fails for
-  `k = 2`.
+* the exact range of $`n` allowed by the two-colour criterion for each $`k \le 6`: no $`n` for
+  $`k = 0`, $`n = 0` for $`k = 1`, and $`n \le 1`, $`3`, $`6`, $`11`, $`17` for $`k = 2, \ldots, 6`;
+* the bounds these ranges give, compared with the exact values $`R(2, 2) = 2`, $`R(3, 3) = 6` and
+  $`R(4, 4) = 18`, and with the binomial upper bounds $`R(5, 5) \le 70` and $`R(6, 6) \le 252`;
+* the range for triangles in three colours, $`n \le 4`, against $`R(3, 3, 3) = 17`;
+* the exponential bound: the values of $`R(k, k)^2` for $`k \le 2`, where it fails, and for
+  $`k = 3, 4`; for $`3 \le k \le 6`, the integer square root of $`2^k` satisfying the criterion; and
+  the inequality {lean}`fun k : ℕ => 2 ^ (k + 2) < (Nat.factorial k) ^ 2` behind it, which holds for
+  $`k = 3` and fails for $`k = 2`.
 
-Since `n.choose k` is monotone in `n`, the set of `n` satisfying the criterion is closed downwards,
-so each range is fixed by the largest `n` satisfying it and the failure at the next one.
+Since $`\binom{n}{k}` is monotone in $`n`, the set of $`n` satisfying the criterion is closed
+downwards, so each range is fixed by the largest $`n` satisfying it and the failure at the next one.
 
 ## References
 
-* P. Erdős, *Some remarks on the theory of graphs*, Bulletin of the American Mathematical Society
+* P. Erdős, _Some remarks on the theory of graphs_, Bulletin of the American Mathematical Society
   53 (1947), 292–294: Theorem 1 and inequality (1) in its proof.
-* R. E. Greenwood and A. M. Gleason, *Combinatorial relations and chromatic graphs*, Canadian
-  Journal of Mathematics 7 (1955), 1–7: the values `R(3, 3) = 6`, `R(4, 4) = 18` and
-  `R(3, 3, 3) = 17`.
+* R. E. Greenwood and A. M. Gleason, _Combinatorial relations and chromatic graphs_, Canadian
+  Journal of Mathematics 7 (1955), 1–7: the values $`R(3, 3) = 6`, $`R(4, 4) = 18` and
+  $`R(3, 3, 3) = 17`.
 -/
 
 open Nat TauCeti

@@ -7,27 +7,34 @@ module
 
 public import TauCeti.Examples.Geometry.Symplectic.Coadjoint.Unitary.Stabilizer
 public import TauCeti.Geometry.Symplectic.Coadjoint.Unitary.CriticalOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: the degenerate height of `diag(i, i, 0)` on the full flag manifold of `U(3)`
+# Checks: the degenerate height of $`\operatorname{diag}(i, i, 0)` on the full flag manifold of
+$`U(3)`
 
-Let `s ∈ ℝ³` have distinct entries, so that the coadjoint orbit of `U(3)` through `i diag(s)` is
-the full flag manifold `U(3) / T`, with Euler characteristic `3! = 6`. The element
-`X = diag(i, i, 0)` of the Lie algebra is not regular: the root `x₁ - x₂` vanishes on it, and its
-centralizer is `U(2) × U(1)` (`TauCeti.Examples.UnitaryThree.centralizerContinuousMulEquiv`). So
-the critical set of the height `f_X` is not a finite set of points but a union of orbits of
-`U(2) × U(1)`, indexed by `W_X \ W / W_s = S₂ \ S₃`. This file checks the count predicted by
-`TauCeti.natCard_doubleCosetQuotient_unitaryTorus_mul_prod` and
-`TauCeti.eulerChar_doubleCosetQuotientEquivOrbitCriticalPoints_unitaryTorus`:
+Let $`s \in \mathbb{R}^3` have distinct entries, so that the coadjoint orbit of $`U(3)` through
+$`i \operatorname{diag}(s)` is the full flag manifold $`U(3) / T`, with Euler characteristic
+$`3! = 6`. The element $`X = \operatorname{diag}(i, i, 0)` of the Lie algebra is not regular: the
+root $`x_1 - x_2` vanishes on it, and its centralizer is $`U(2) \times U(1)`
+({name}`TauCeti.Examples.UnitaryThree.centralizerContinuousMulEquiv`). So the critical set of the
+height $`f_X` is not a finite set of points but a union of orbits of $`U(2) \times U(1)`, indexed by
+$`W_X \backslash W / W_s = S_2 \backslash S_3`. This file checks the count predicted by
+{name}`TauCeti.natCard_doubleCosetQuotient_unitaryTorus_mul_prod` and
+{name}`TauCeti.eulerChar_doubleCosetQuotientEquivOrbitCriticalPoints_unitaryTorus`:
 
-* **there are three critical orbits**
-  (`TauCeti.Examples.UnitaryThree.natCard_doubleCosetQuotient_eq_three`), as `|S₃| / |S₂| = 3`;
-* **each has Euler characteristic `2`**
-  (`TauCeti.Examples.UnitaryThree.eulerChar_doubleCosetQuotientEquivOrbitCriticalPoints_eq_two`),
-  that of `ℂP¹ = U(2) / T`, and `3 · 2 = 6 = χ(U(3) / T)`.
+* *there are three critical orbits*
+  ({forward}`TauCeti.Examples.UnitaryThree.natCard_doubleCosetQuotient_eq_three`), as
+  $`|S_3| / |S_2| = 3`;
+* *each has Euler characteristic $`2`*
+  ({forward}`TauCeti.Examples.UnitaryThree.eulerChar_doubleCosetQuotientEquivOrbitCriticalPoints_eq_two`),
+  that of $`\mathbb{C}P^1 = U(2) / T`, and $`3 \cdot 2 = 6 = \chi(U(3) / T)`.
 
-The multiplicities of the weights `(1, 1, 0)` of `X` are `2` and `1`, so `∏_a m_a! = 2! · 1! = 2`
-(`TauCeti.Examples.UnitaryThree.prod_factorial_card_weight`).
+The multiplicities of the weights $`(1, 1, 0)` of $`X` are $`2` and $`1`, so
+$`\prod_a m_a! = 2! \cdot 1! = 2`
+({forward}`TauCeti.Examples.UnitaryThree.prod_factorial_card_weight`).
 -/
 
 public section
@@ -43,8 +50,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti.Examples.UnitaryThree
 
-/-- The weights `(1, 1, 0)` of `X = diag(i, i, 0)` take the value `1` twice and the value `0`
-once, so the product of the factorials of their multiplicities is `2! · 1! = 2`. -/
+/-- The weights $`(1, 1, 0)` of $`X = \operatorname{diag}(i, i, 0)` take the value $`1` twice and
+the value $`0` once, so the product of the factorials of their multiplicities is $`2! \cdot 1! = 2`.
+-/
 theorem prod_factorial_card_weight :
     ∏ a ∈ Finset.univ.image weight, (Fintype.card {j // weight j = a}).factorial = 2 := by
   have hw₀ : weight 0 = 1 := weight_finSumFinEquiv (Sum.inl 0)
@@ -66,10 +74,10 @@ theorem prod_factorial_card_weight :
 
 variable {s : Fin 3 → ℝ}
 
-/-- **The height of `diag(i, i, 0)` on the full flag manifold of `U(3)` has three critical
-orbits**: for `s ∈ ℝ³` with distinct entries, the double coset space `W_X \ W / W_s`, which indexes
-the critical orbits of `X = diag(i, i, 0)` on the coadjoint orbit of `i diag(s)`, has
-`|S₃| / |S₂| = 3` elements. -/
+/-- *The height of $`\operatorname{diag}(i, i, 0)` on the full flag manifold of $`U(3)` has three
+critical orbits*: for $`s \in \mathbb{R}^3` with distinct entries, the double coset space
+$`W_X \backslash W / W_s`, which indexes the critical orbits of $`X = \operatorname{diag}(i, i, 0)`
+on the coadjoint orbit of $`i \operatorname{diag}(s)`, has $`|S_3| / |S_2| = 3` elements. -/
 theorem natCard_doubleCosetQuotient_eq_three (hs : Function.Injective s) :
     Nat.card (DoubleCoset.Quotient
         (((unitaryTorus (Fin 3)).weylAdjointRepresentation
@@ -85,10 +93,11 @@ theorem natCard_doubleCosetQuotient_eq_three (hs : Function.Injective s) :
   simp only [Nat.factorial, Nat.succ_eq_add_one] at h
   omega
 
-/-- **Each critical orbit of the height of `diag(i, i, 0)` on the full flag manifold of `U(3)` has
-Euler characteristic `2`**, that of `ℂP¹`. Here `s ∈ ℝ³` has distinct entries, the coadjoint orbit
-of `i diag(s)` is read through an invariant form `B` with trivial left radical, and the orbit is
-that of the centralizer `U(2) × U(1)` of `X` through a Weyl group point. -/
+/-- *Each critical orbit of the height of $`\operatorname{diag}(i, i, 0)` on the full flag manifold
+of $`U(3)` has Euler characteristic $`2`*, that of $`\mathbb{C}P^1`. Here $`s \in \mathbb{R}^3` has
+distinct entries, the coadjoint orbit of $`i \operatorname{diag}(s)` is read through an invariant
+form {lean}`B` with trivial left radical, and the orbit is that of the centralizer
+$`U(2) \times U(1)` of $`X` through a Weyl group point. -/
 theorem eulerChar_doubleCosetQuotientEquivOrbitCriticalPoints_eq_two (hs : Function.Injective s)
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra (Unitary.model (Matrix (Fin 3) (Fin 3) ℂ))
       (unitaryGroup (Fin 3) ℂ))}

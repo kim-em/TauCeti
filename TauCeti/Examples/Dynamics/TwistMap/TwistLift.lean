@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Dynamics.TwistMap.TwistLift
 public import TauCeti.Topology.Order.IccReflect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of twist lifts of a closed strip
 
-Checks for `TauCeti.IsTwistLift` on the closed strip `ℝ × [0, 1]` with period `1`
-(Katok–Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*, Section 9.2).
+Checks for {name}`TauCeti.IsTwistLift` on the closed strip $`\mathbb{R} \times [0, 1]` with period
+$`1` (Katok–Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_, Section 9.2).
 
-* The shear `(x, y) ↦ (x + y, y)` is a positive twist lift
-  (`TauCeti.Examples.TwistLift.isTwistLift_shear`), and its inverse `(x, y) ↦ (x - y, y)` is a
-  negative one: it commutes with the deck translation, preserves both boundary lines, and its
-  first coordinate decreases in `y`.
-* Conjugating the shear by the reflection `y ↦ 1 - y` of `[0, 1]` gives `(x, y) ↦ (x + 1 - y, y)`,
-  a negative twist lift (`TauCeti.isTwistLift_symm_stripFiberConj_iff`).
-* The rigid rotation `(x, y) ↦ (x + 1/4, y)` is not a twist lift: its first coordinate does not
-  depend on `y`.
+* The shear $`(x, y) \mapsto (x + y, y)` is a positive twist lift
+  ({forward}`TauCeti.Examples.TwistLift.isTwistLift_shear`), and its inverse
+  $`(x, y) \mapsto (x - y, y)` is a negative one: it commutes with the deck translation, preserves
+  both boundary lines, and its first coordinate decreases in $`y`.
+* Conjugating the shear by the reflection $`y \mapsto 1 - y` of $`[0, 1]` gives
+  $`(x, y) \mapsto (x + 1 - y, y)`, a negative twist lift
+  ({name}`TauCeti.isTwistLift_symm_stripFiberConj_iff`).
+* The rigid rotation $`(x, y) \mapsto (x + 1/4, y)` is not a twist lift: its first coordinate does
+  not depend on $`y`.
 -/
 
 public section
@@ -32,7 +36,7 @@ open Set
 
 namespace TauCeti.Examples.TwistLift
 
-/-- The shear `(x, y) ↦ (x + y, y)` of the closed strip `ℝ × [0, 1]`. -/
+/-- The shear $`(x, y) \mapsto (x + y, y)` of the closed strip $`\mathbb{R} \times [0, 1]`. -/
 def shear : ℝ × Icc (0 : ℝ) 1 ≃ₜ ℝ × Icc (0 : ℝ) 1 where
   toFun p := (p.1 + p.2, p.2)
   invFun p := (p.1 - p.2, p.2)
@@ -49,7 +53,7 @@ theorem shear_apply (p : ℝ × Icc (0 : ℝ) 1) : shear p = (p.1 + p.2, p.2) :=
 theorem shear_symm_apply (p : ℝ × Icc (0 : ℝ) 1) : shear.symm p = (p.1 - p.2, p.2) :=
   (rfl)
 
-/-- The shear `(x, y) ↦ (x + y, y)` is a positive twist lift with period `1`. -/
+/-- The shear $`(x, y) \mapsto (x + y, y)` is a positive twist lift with period $`1`. -/
 theorem isTwistLift_shear : IsTwistLift 1 shear where
   apply_add_period p := by ext <;> simp; ring
   snd_apply_of_eq_left p hp := by simpa using hp
@@ -78,7 +82,7 @@ example (p : ℝ × Icc (0 : ℝ) 1) :
 example : IsTwistLift 1 (stripFiberConj (iccReflect 0 1) shear).symm :=
   (isTwistLift_symm_stripFiberConj_iff one_ne_zero strictAnti_iccReflect).2 isTwistLift_shear
 
-/-- The rigid rotation `(x, y) ↦ (x + 1/4, y)` of the closed strip. -/
+/-- The rigid rotation $`(x, y) \mapsto (x + 1/4, y)` of the closed strip. -/
 def rotation : ℝ × Icc (0 : ℝ) 1 ≃ₜ ℝ × Icc (0 : ℝ) 1 :=
   (Homeomorph.addRight (1 / 4 : ℝ)).prodCongr (Homeomorph.refl _)
 

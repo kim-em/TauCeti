@@ -8,18 +8,21 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.Sheaf
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
 
+set_option doc.verso true
+
 /-!
 # Checks for the sheaves of fibre morphisms of band-preserving transformations
 
 * The identity modification acts by the identity of the sheaf, and two modifications act by the
   composite of their sheaf maps.
-* The sheaf assigned to `X` is Mathlib's sheaf of morphisms from `y` to `X_U x`.
-* The inverse of the sheaf isomorphism of `m` is the action of the inverse modification, and the
+* The sheaf assigned to $`X` is Mathlib's sheaf of morphisms from $`y` to $`X_U x`.
+* The inverse of the sheaf isomorphism of $`m` is the action of the inverse modification, and the
   forward and inverse maps compose to the identity.
-* With groupoid fibres, the sections of the sheaf assigned to `X` are isomorphisms, by Mathlib's
-  `Groupoid.isoEquivHom`.
-* For a gerbe, the sheaf assigned to `X` has sections locally, by `coversTop_presheafHom` and
-  `IsGerbe.exists_covering_hom`.
+* With groupoid fibres, the sections of the sheaf assigned to $`X` are isomorphisms, by Mathlib's
+  {name (full := CategoryTheory.Groupoid.isoEquivHom)}`Groupoid.isoEquivHom`.
+* For a gerbe, the sheaf assigned to $`X` has sections locally, by
+  {name (full := CategoryTheory.Pseudofunctor.coversTop_presheafHom)}`coversTop_presheafHom` and
+  {name (full := CategoryTheory.Pseudofunctor.IsGerbe.exists_covering_hom)}`IsGerbe.exists_covering_hom`.
 -/
 
 public section

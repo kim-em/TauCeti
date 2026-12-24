@@ -11,14 +11,20 @@ public import TauCeti.Geometry.Manifold.VectorField.Real
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.VectorField.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Example: the rescaled tangent Lie algebroid on `ℝ`
+# Example: the rescaled tangent Lie algebroid on $`\mathbb{R}`
 
-We construct the Lie algebroid `scaledTangentReal` on `Tℝ` whose anchor is `ρ(∂_x) = x ∂_x` and
-whose bracket is `[f ∂_x, g ∂_x] = x (f g' - g f') ∂_x`, and compute its degree-zero
-Chevalley–Eilenberg differential `d_A f (∂_x) = x f'(x)`. Its degree-zero cocycles are precisely
-the constant functions (`scaledTangentReal_extDeriv_zero_eq_zero_iff`).
+We construct the Lie algebroid
+{forward (full := TauCeti.LieAlgebroid.scaledTangentReal)}`scaledTangentReal` on $`T\mathbb{R}`
+whose anchor is $`\rho(\partial_x) = x \partial_x` and whose bracket is
+$`[f \partial_x, g \partial_x] = x (f g' - g f') \partial_x`, and compute its degree-zero
+Chevalley–Eilenberg differential $`d_A f(\partial_x) = x f'(x)`. Its degree-zero cocycles are
+precisely the constant functions
+({forward (full := TauCeti.LieAlgebroid.scaledTangentReal_extDeriv_zero_eq_zero_iff)}`scaledTangentReal_extDeriv_zero_eq_zero_iff`).
 -/
 
 public section
@@ -32,8 +38,8 @@ namespace TauCeti.LieAlgebroid
 local notation "VFℝ" => Cₛ^∞⟮𝓘(ℝ, ℝ); ℝ, (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)⟯
 local notation "C∞ℝ" => C^∞⟮𝓘(ℝ, ℝ), ℝ; ℝ⟯
 
-/-- The Lie algebroid on `Tℝ` with rescaled anchor `ρ(∂_x) = x ∂_x` and bracket
-`[f ∂_x, g ∂_x] = x (f g' - g f') ∂_x`. -/
+/-- The Lie algebroid on $`T\mathbb{R}` with rescaled anchor $`\rho(\partial_x) = x \partial_x` and
+bracket $`[f \partial_x, g \partial_x] = x (f g' - g f') \partial_x`. -/
 def scaledTangentReal : LieAlgebroid 𝓘(ℝ, ℝ) ℝ (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _) where
   anchor := (ContMDiffMap.id : C∞ℝ) • (tangent 𝓘(ℝ, ℝ) ℝ).anchor
   bracket := LinearMap.mk₂ ℝ (fun u v ↦ (ContMDiffMap.id : C∞ℝ) • (tangent 𝓘(ℝ, ℝ) ℝ).bracket u v)
@@ -51,26 +57,29 @@ def scaledTangentReal : LieAlgebroid 𝓘(ℝ, ℝ) ℝ (TangentSpace 𝓘(ℝ, 
 
 @[simp] theorem scaledTangentReal_anchor_apply (x : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) x) :
     scaledTangentReal.anchor x v = x • v := by simp [scaledTangentReal, ContMDiffSection.smul_apply]
-/-- The Lie bracket of `scaledTangentReal` rescales the vector-field Lie bracket by `x`. -/
+/-- The Lie bracket of {name}`scaledTangentReal` rescales the vector-field Lie bracket by $`x`. -/
 theorem scaledTangentReal_bracket (u v : VFℝ) : scaledTangentReal.bracket u v =
     (ContMDiffMap.id : C∞ℝ) • (tangent 𝓘(ℝ, ℝ) ℝ).bracket u v := by simp [scaledTangentReal]
 @[simp] theorem scaledTangentReal_bracket_apply (u v : VFℝ) (x : ℝ) :
     scaledTangentReal.bracket u v x = x • mlieBracket 𝓘(ℝ, ℝ) u v x := by
   simp [scaledTangentReal_bracket, ContMDiffSection.smul_apply]
-/-- Degree-zero Chevalley–Eilenberg differential on `scaledTangentReal`: `d_A f (∂_x) = x f'(x)`. -/
+/-- Degree-zero Chevalley–Eilenberg differential on {name}`scaledTangentReal`:
+$`d_A f(\partial_x) = x f'(x)`. -/
 theorem scaledTangentReal_extDeriv_zero_apply_const_one (f : C∞ℝ) (x : ℝ) :
     (scaledTangentReal.extDeriv 0
         (ContMDiffSection.constOfIsEmptyEquiv 𝓘(ℝ, ℝ) ℝ ∞ (TangentSpace 𝓘(ℝ, ℝ)) (Fin 0) f)) x
           ![constVectorFieldSection ∞ (1 : ℝ) x] = x * fderiv ℝ f x 1 := by
   rw [scaledTangentReal.extDeriv_zero_apply]
   simp [mvfderiv_eq_fderiv]
-/-- `d_A x` on `scaledTangentReal` evaluates on `∂_x` to `x` and vanishes at `0`. -/
+/-- $`d_A x` on {name}`scaledTangentReal` evaluates on $`\partial_x` to {lean}`x` and vanishes at
+$`0`. -/
 theorem scaledTangentReal_extDeriv_zero_id_apply_const_one (x : ℝ) :
     (scaledTangentReal.extDeriv 0
         (ContMDiffSection.constOfIsEmptyEquiv 𝓘(ℝ, ℝ) ℝ ∞ (TangentSpace 𝓘(ℝ, ℝ)) (Fin 0)
           ContMDiffMap.id)) x ![constVectorFieldSection ∞ (1 : ℝ) x] = x := by
   rw [scaledTangentReal_extDeriv_zero_apply_const_one, ContMDiffMap.coe_id]; simp
-/-- Degree-zero cocycles of `scaledTangentReal` on `ℝ` are precisely the constant functions. -/
+/-- Degree-zero cocycles of {name}`scaledTangentReal` on $`\mathbb{R}` are precisely the constant
+functions. -/
 theorem scaledTangentReal_extDeriv_zero_eq_zero_iff
     (η : Cₛ^∞⟮𝓘(ℝ, ℝ); ℝ [⋀^Fin 0]→L[ℝ] ℝ,
       fun x ↦ TangentSpace 𝓘(ℝ, ℝ) x [⋀^Fin 0]→L[ℝ] ℝ⟯) :

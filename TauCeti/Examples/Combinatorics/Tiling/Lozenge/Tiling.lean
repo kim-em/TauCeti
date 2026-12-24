@@ -8,28 +8,33 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.Tiling
 import TauCeti.Combinatorics.Tiling.Tile
 
+set_option doc.verso true
+
 /-!
 # Regression examples: lozenge tilings
 
-Edge directions `1, 2, 3` are the indices `0, 1, 2` of `TriEdge.k`.
+Edge directions $`1, 2, 3` are the indices $`0, 1, 2` of
+{name (full := TauCeti.TriEdge.k)}`TriEdge.k`.
 
-* **The unit hexagon.** The six faces `R₆` at the origin have exactly two tilings,
-  `T_a = {(0,3), ((−1,0),1), ((0,−1),2)}` and `T_b = {(0,1), (0,2), ((−1,−1),3)}`, each with one
-  lozenge of each type. A tiling of `R₆` only uses the six edges at the origin, each face of `R₆`
-  contains two of them, and consecutive faces around the origin share one, so a tiling picks
+* *The unit hexagon.* The six faces $`R_6` at the origin have exactly two tilings,
+  $`T_a = \{(0,3), ((-1,0),1), ((0,-1),2)\}` and $`T_b = \{(0,1), (0,2), ((-1,-1),3)\}`, each with
+  one lozenge of each type. A tiling of $`R_6` only uses the six edges at the origin, each face of
+  $`R_6` contains two of them, and consecutive faces around the origin share one, so a tiling picks
   every other edge around the origin.
-* **A single face.** `{W(0)}` has no tiling, and exactly three free tilings, one for each edge of
-  `W(0)`.
-* **Frozen tilings.** The configurations `M₁`, `M₂`, `M₃` of all edges of one direction are plane
-  tilings, while `M₁ ∪ M₃` is not, since `W(0)` contains two of its edges.
-* **Placed tiles.** The tiling `T_a` of the unit hexagon is the family of placed tiles of indices
-  `3`, `1`, `2` at `0`, `(−1,0)`, `(0,−1)`, with face sets `{W(0), B(0)}`, `{W(−e₁), B(−e₃)}`,
-  `{W(−e₃), B(−e₂)}`, which partition `R₆`. The placed tiles of `(0,1)` and `(0,3)` share the face
-  `W(0)`, so no tiling contains both edges. A translation other than `0` fixes no face and no placed
-  tile, so the stabilizer of each prototile is trivial, equal to its (trivial) symmetry group.
-* **A wedge.** For `R = {W(0), W(−e₁)}` and `M = {(0,3), (0,2)}`, `M` is a free tiling of `R` but
-  not a tiling: its lozenges `W(0) ∪ B(0)` and `W(−e₁) ∪ B(0)` share the face `B(0) ∉ R`. The
-  region `R` is not of the form `Faces(V)`, since the three vertices of `B(0)` are vertices of `R`.
+* *A single face.* $`\{W(0)\}` has no tiling, and exactly three free tilings, one for each edge of
+  $`W(0)`.
+* *Frozen tilings.* The configurations $`M_1`, $`M_2`, $`M_3` of all edges of one direction are
+  plane tilings, while $`M_1 \cup M_3` is not, since $`W(0)` contains two of its edges.
+* *Placed tiles.* The tiling $`T_a` of the unit hexagon is the family of placed tiles of indices
+  $`3`, $`1`, $`2` at $`0`, $`(-1,0)`, $`(0,-1)`, with face sets $`\{W(0), B(0)\}`,
+  $`\{W(-e_1), B(-e_3)\}`, $`\{W(-e_3), B(-e_2)\}`, which partition $`R_6`. The placed tiles of
+  $`(0,1)` and $`(0,3)` share the face $`W(0)`, so no tiling contains both edges. A translation
+  other than $`0` fixes no face and no placed tile, so the stabilizer of each prototile is trivial,
+  equal to its (trivial) symmetry group.
+* *A wedge.* For $`R = \{W(0), W(-e_1)\}` and $`M = \{(0,3), (0,2)\}`, $`M` is a free tiling of $`R`
+  but not a tiling: its lozenges $`W(0) \cup B(0)` and $`W(-e_1) \cup B(0)` share the face
+  $`B(0) \notin R`. The region $`R` is not of the form $`\operatorname{Faces}(V)`, since the three
+  vertices of $`B(0)` are vertices of $`R`.
 -/
 
 public section
@@ -39,15 +44,15 @@ namespace TauCeti.Examples.LozengeTiling
 open TauCeti
 open scoped Pointwise
 
-/-! ### The unit hexagon -/
+/-! ## The unit hexagon -/
 
-/-- The unit hexagon `R₆`: the six faces at the origin. -/
+/-- The unit hexagon $`R_6`: the six faces at the origin. -/
 abbrev hexagon : Set TriFace := ↑(vertexFaces (0, 0))
 
-/-- The tiling `T_a = {(0,3), ((−1,0),1), ((0,−1),2)}` of the unit hexagon. -/
+/-- The tiling $`T_a = \{(0,3), ((-1,0),1), ((0,-1),2)\}` of the unit hexagon. -/
 def tilingA : Set TriEdge := {⟨(0, 0), 2⟩, ⟨(-1, 0), 0⟩, ⟨(0, -1), 1⟩}
 
-/-- The tiling `T_b = {(0,1), (0,2), ((−1,−1),3)}` of the unit hexagon. -/
+/-- The tiling $`T_b = \{(0,1), (0,2), ((-1,-1),3)\}` of the unit hexagon. -/
 def tilingB : Set TriEdge := {⟨(0, 0), 0⟩, ⟨(0, 0), 1⟩, ⟨(-1, -1), 2⟩}
 
 /-- An edge of a tiling of the unit hexagon is one of the six edges at the origin. -/
@@ -60,8 +65,9 @@ private theorem mem_edgesAtZero_of_isTiling {M : Set TriEdge} (h : IsTiling hexa
   obtain ⟨⟨a, b⟩, k⟩ := e
   fin_cases k <;> simp [vertexFaces_def, Prod.ext_iff] at hw hb ⊢ <;> omega
 
-/-- In a tiling of the unit hexagon, a face `f` of `R₆` whose only edges at the origin are `x` and
-`y` contains exactly one of `x` and `y`. The hypothesis is a finite check, closed by `simp`. -/
+/-- In a tiling of the unit hexagon, a face {lean}`f` of $`R_6` whose only edges at the origin are
+{lean}`x` and {lean}`y` contains exactly one of {lean}`x` and {lean}`y`. The hypothesis is a finite
+check, closed by {tactic}`simp`. -/
 private theorem mem_iff_notMem_of_isTiling {M : Set TriEdge} (h : IsTiling hexagon M)
     (f : TriFace) (x y : TriEdge)
     (hf : f ∈ vertexFaces (0, 0) ∧ x ∈ f.edges ∧ y ∈ f.edges ∧ x ≠ y ∧ ∀ e ∈ f.edges,
@@ -76,7 +82,7 @@ private theorem mem_iff_notMem_of_isTiling {M : Set TriEdge} (h : IsTiling hexag
     · exact he₀
     · exact absurd he₀ hy'
 
-/-- A tiling of the unit hexagon is `T_a` or `T_b`. -/
+/-- A tiling of the unit hexagon is $`T_a` or $`T_b`. -/
 theorem eq_tilingA_or_eq_tilingB {M : Set TriEdge} (h : IsTiling hexagon M) :
     M = tilingA ∨ M = tilingB := by
   -- the six faces around the origin, each with its two edges at the origin
@@ -108,8 +114,9 @@ theorem eq_tilingA_or_eq_tilingB {M : Set TriEdge} (h : IsTiling hexagon M) :
     · simp only [tilingB, Set.mem_insert_iff, Set.mem_singleton_iff] at he
       rcases he with rfl | rfl | rfl <;> tauto
 
-/-- A finite set of edges whose faces lie in `R₆`, and which meets each face of `R₆` in exactly
-one edge, is a tiling of the unit hexagon. Both hypotheses are finite checks, closed by `simp`. -/
+/-- A finite set of edges whose faces lie in $`R_6`, and which meets each face of $`R_6` in exactly
+one edge, is a tiling of the unit hexagon. Both hypotheses are finite checks, closed by
+{tactic}`simp`. -/
 private theorem isTiling_hexagon_of_card_filter {M : Finset TriEdge}
     (hM : ∀ e ∈ M, e.faces ⊆ vertexFaces (0, 0))
     (hu : ∀ f ∈ vertexFaces (0, 0), (M.filter (· ∈ f.edges)).card = 1) :
@@ -120,26 +127,26 @@ private theorem isTiling_hexagon_of_card_filter {M : Finset TriEdge}
     simpa using Finset.ext_iff.1 he y
   exact ⟨e, (hmem e).2 rfl, fun y hy => (hmem y).1 hy⟩
 
-/-- `T_a` is a tiling of the unit hexagon. -/
+/-- $`T_a` is a tiling of the unit hexagon. -/
 theorem isTiling_tilingA : IsTiling hexagon tilingA := by
   simpa [tilingA] using isTiling_hexagon_of_card_filter
     (M := {⟨(0, 0), 2⟩, ⟨(-1, 0), 0⟩, ⟨(0, -1), 1⟩})
     (by simp [vertexFaces_def, TriEdge.faces_def, Finset.insert_subset_iff])
     (by simp [vertexFaces_def, Finset.filter_insert, Finset.filter_singleton])
 
-/-- `T_b` is a tiling of the unit hexagon. -/
+/-- $`T_b` is a tiling of the unit hexagon. -/
 theorem isTiling_tilingB : IsTiling hexagon tilingB := by
   simpa [tilingB] using isTiling_hexagon_of_card_filter
     (M := {⟨(0, 0), 0⟩, ⟨(0, 0), 1⟩, ⟨(-1, -1), 2⟩})
     (by simp [vertexFaces_def, TriEdge.faces_def, Finset.insert_subset_iff])
     (by simp [vertexFaces_def, Finset.filter_insert, Finset.filter_singleton])
 
-/-- **The unit hexagon has exactly two tilings**, `T_a` and `T_b`. -/
+/-- *The unit hexagon has exactly two tilings*, $`T_a` and $`T_b`. -/
 theorem isTiling_hexagon_iff {M : Set TriEdge} :
     IsTiling hexagon M ↔ M = tilingA ∨ M = tilingB :=
   ⟨eq_tilingA_or_eq_tilingB, by rintro (rfl | rfl); exacts [isTiling_tilingA, isTiling_tilingB]⟩
 
-/-- The two tilings of the unit hexagon are distinct: `(0,1)` lies in `T_b` but not in `T_a`. -/
+/-- The two tilings of the unit hexagon are distinct: $`(0,1)` lies in $`T_b` but not in $`T_a`. -/
 theorem tilingA_ne_tilingB : tilingA ≠ tilingB := fun h => by
   have h₀ : (⟨(0, 0), 0⟩ : TriEdge) ∈ tilingA := h ▸ by simp [tilingB]
   simp [tilingA] at h₀
@@ -156,10 +163,10 @@ example : (∀ k : Fin 3, ∃! e, e ∈ tilingA ∧ e.k = k) ∧
 
 /-! ### A single face -/
 
-/-- The white face `W(0)`. -/
+/-- The white face $`W(0)`. -/
 abbrev white₀ : TriFace := ⟨(0, 0), true⟩
 
-/-- `{W(0)}` has no tiling: an edge of a tiling has both its faces in the region. -/
+/-- $`\{W(0)\}` has no tiling: an edge of a tiling has both its faces in the region. -/
 theorem not_isTiling_white₀ (M : Set TriEdge) : ¬ IsTiling {white₀} M := by
   intro h
   obtain ⟨e, ⟨he, -⟩, -⟩ := h.existsUnique (f := white₀) rfl
@@ -168,7 +175,7 @@ theorem not_isTiling_white₀ (M : Set TriEdge) : ¬ IsTiling {white₀} M := by
   rw [Set.mem_singleton_iff] at hw hb
   exact e.whiteFace_ne_blackFace (hw.trans hb.symm)
 
-/-- `{W(0)}` has exactly three free tilings, one for each edge of `W(0)`. -/
+/-- $`\{W(0)\}` has exactly three free tilings, one for each edge of $`W(0)`. -/
 theorem isFreeTiling_white₀_iff {M : Set TriEdge} :
     IsFreeTiling {white₀} M ↔ ∃ e ∈ white₀.edges, M = {e} := by
   constructor
@@ -189,14 +196,14 @@ example : white₀.edges.card = 3 := TriFace.card_edges _
 
 /-! ### Frozen tilings -/
 
-/-- The configuration `M_{k+1}` of all edges of direction `k + 1` is a plane tiling: every face
+/-- The configuration $`M_{k+1}` of all edges of direction $`k + 1` is a plane tiling: every face
 contains exactly one edge of each direction. -/
 theorem isTiling_frozen (k : Fin 3) : IsTiling Set.univ {e : TriEdge | e.k = k} := by
   refine isTiling_univ_iff.2 fun f => ⟨f.edge k, ⟨TriFace.edge_k f k, f.edge_mem_edges k⟩, ?_⟩
   rintro e ⟨rfl, he⟩
   exact (TriFace.mem_edges_iff_edge_eq.1 he).symm
 
-/-- `M₁ ∪ M₃` is not a plane tiling, since `W(0)` contains two of its edges. -/
+/-- $`M_1 \cup M_3` is not a plane tiling, since $`W(0)` contains two of its edges. -/
 theorem not_isTiling_frozen_union :
     ¬ IsTiling Set.univ ({e : TriEdge | e.k = 0} ∪ {e | e.k = 2}) := by
   intro h
@@ -206,27 +213,27 @@ theorem not_isTiling_frozen_union :
 
 /-! ### Placed tiles -/
 
-/-- The placed tiles of `(0,1)` and `(0,3)` share the face `W(0)`. -/
+/-- The placed tiles of $`(0,1)` and $`(0,3)` share the face $`W(0)`. -/
 theorem white₀_mem_toPlacedTile :
     white₀ ∈ (⟨(0, 0), 0⟩ : TriEdge).toPlacedTile ∧ white₀ ∈ (⟨(0, 0), 2⟩ : TriEdge).toPlacedTile :=
   ⟨by simp, by simp⟩
 
-/-- No tiling contains both `(0,1)` and `(0,3)`, since both edges lie in `W(0)`. -/
+/-- No tiling contains both $`(0,1)` and $`(0,3)`, since both edges lie in $`W(0)`. -/
 theorem not_mem_and_mem_of_isTiling {R : Set TriFace} {M : Set TriEdge} (h : IsTiling R M) :
     ¬ ((⟨(0, 0), 0⟩ : TriEdge) ∈ M ∧ (⟨(0, 0), 2⟩ : TriEdge) ∈ M) := fun hM => by
   have := h.eq_of_mem_edges (f := white₀) hM.1 hM.2 (by simp) (by simp)
   simp at this
 
-/-- The tiling `T_a` is the family of placed tiles of indices `3`, `1`, `2` (the `Fin 3` indices
-`2`, `0`, `1`) at `0`, `(−1,0)`, `(0,−1)`. -/
+/-- The tiling $`T_a` is the family of placed tiles of indices $`3`, $`1`, $`2` (the {lean}`Fin 3`
+indices $`2`, $`0`, $`1`) at $`0`, $`(-1,0)`, $`(0,-1)`. -/
 theorem toPlacedTile_image_tilingA : TriEdge.toPlacedTile '' tilingA =
     {⟨2, (Multiplicative.ofAdd ((0, 0) : ℤ × ℤ) : Multiplicative (ℤ × ℤ))⟩,
       ⟨0, (Multiplicative.ofAdd ((-1, 0) : ℤ × ℤ) : Multiplicative (ℤ × ℤ))⟩,
       ⟨1, (Multiplicative.ofAdd ((0, -1) : ℤ × ℤ) : Multiplicative (ℤ × ℤ))⟩} := by
   simp [tilingA, Set.image_insert_eq, TriEdge.toPlacedTile_def]
 
-/-- The face sets of the placed tiles of `T_a`: `{W(0), B(0)}`, `{W(−e₁), B(−e₃)}` and
-`{W(−e₃), B(−e₂)}`. -/
+/-- The face sets of the placed tiles of $`T_a`: $`\{W(0), B(0)\}`, $`\{W(-e_1), B(-e_3)\}` and
+$`\{W(-e_3), B(-e_2)\}`. -/
 theorem coe_toPlacedTile_tilingA :
     ((⟨(0, 0), 2⟩ : TriEdge).toPlacedTile : Set TriFace) = {⟨(0, 0), true⟩, ⟨(0, 0), false⟩} ∧
     ((⟨(-1, 0), 0⟩ : TriEdge).toPlacedTile : Set TriFace) =
@@ -235,7 +242,7 @@ theorem coe_toPlacedTile_tilingA :
       {⟨(-1, -1), true⟩, ⟨(0, -1), false⟩} := by
   simp [TriEdge.faces_def]
 
-/-- The placed tiles of `T_a` partition the unit hexagon. -/
+/-- The placed tiles of $`T_a` partition the unit hexagon. -/
 theorem placedTiles_tilingA_partition :
     tilingA.PairwiseDisjoint (fun e => (e.toPlacedTile : Set TriFace)) ∧
       ⋃ e ∈ tilingA, (e.toPlacedTile : Set TriFace) = hexagon := by
@@ -255,8 +262,8 @@ theorem isCancelSMul_placedTile :
     IsCancelSMul (Multiplicative (ℤ × ℤ)) (DiscreteTiling.PlacedTile lozengeProtoset) :=
   DiscreteTiling.PlacedTile.isCancelSMul_iff.2 fun k => by rw [lozengeProtoset_apply]
 
-/-- The stabilizer of each prototile of `lozengeProtoset` is trivial, so its trivial symmetry group
-is the whole stabilizer. -/
+/-- The stabilizer of each prototile of {name}`lozengeProtoset` is trivial, so its trivial symmetry
+group is the whole stabilizer. -/
 theorem stabilizer_lozengeProtoset (k : Fin 3) :
     MulAction.stabilizer (Multiplicative (ℤ × ℤ)) (lozengeProtoset k : Set TriFace) = ⊥ := by
   refine (Subgroup.eq_bot_iff_forall _).2 fun g hg => ?_
@@ -266,13 +273,14 @@ theorem stabilizer_lozengeProtoset (k : Fin 3) :
 
 /-! ### A wedge -/
 
-/-- The wedge `R = {W(0), W(−e₁)}`. -/
+/-- The wedge $`R = \{W(0), W(-e_1)\}`. -/
 abbrev wedge : Set TriFace := {⟨(0, 0), true⟩, ⟨(-1, 0), true⟩}
 
-/-- The configuration `M = {(0,3), (0,2)}`. -/
+/-- The configuration $`M = \{(0,3), (0,2)\}`. -/
 abbrev wedgeConfig : Set TriEdge := {⟨(0, 0), 2⟩, ⟨(0, 0), 1⟩}
 
-/-- `M` is a free tiling of the wedge: `W(0)` contains only `(0,3)` and `W(−e₁)` only `(0,2)`. -/
+/-- $`M` is a free tiling of the wedge: $`W(0)` contains only $`(0,3)` and $`W(-e_1)` only $`(0,2)`.
+-/
 theorem isFreeTiling_wedgeConfig : IsFreeTiling wedge wedgeConfig := by
   refine isFreeTiling_def.2 ⟨?_, ?_⟩
   · rintro e (rfl | rfl)
@@ -286,19 +294,20 @@ theorem isFreeTiling_wedgeConfig : IsFreeTiling wedge wedgeConfig := by
       rintro e ⟨he, he'⟩
       rcases he with rfl | rfl <;> simp_all
 
-/-- The lozenges of `(0,3)` and `(0,2)` share the face `B(0)`, which is not in the wedge. -/
+/-- The lozenges of $`(0,3)` and $`(0,2)` share the face $`B(0)`, which is not in the wedge. -/
 theorem blackFace_mem_toPlacedTile_wedgeConfig :
     (⟨(0, 0), false⟩ : TriFace) ∈ (⟨(0, 0), 2⟩ : TriEdge).toPlacedTile ∧
       (⟨(0, 0), false⟩ : TriFace) ∈ (⟨(0, 0), 1⟩ : TriEdge).toPlacedTile ∧
       (⟨(0, 0), false⟩ : TriFace) ∉ wedge := by
   simp
 
-/-- `M` is not a tiling of the wedge. -/
+/-- $`M` is not a tiling of the wedge. -/
 theorem not_isTiling_wedgeConfig : ¬ IsTiling wedge wedgeConfig := fun h =>
   blackFace_mem_toPlacedTile_wedgeConfig.2.2
     (h.mem_of_mem_edges (e := ⟨(0, 0), 2⟩) (by simp) (by simp))
 
-/-- The wedge is not of the form `Faces(V)`: the three vertices of `B(0)` are vertices of it. -/
+/-- The wedge is not of the form $`\operatorname{Faces}(V)`: the three vertices of $`B(0)` are
+vertices of it. -/
 theorem wedge_ne_facesOf (V : Set (ℤ × ℤ)) : wedge ≠ facesOf V := by
   intro h
   have hV : regionVertices wedge ⊆ V := h ▸ regionVertices_facesOf_subset V

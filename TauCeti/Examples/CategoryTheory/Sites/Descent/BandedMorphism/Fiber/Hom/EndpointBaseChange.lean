@@ -8,17 +8,19 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.EndpointBaseChange
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.SelfHom.Transport
 
+set_option doc.verso true
+
 /-!
 # Checks for base change of the fibre morphism sheaves and endpoint transport
 
-* The square for an identity source endpoint and an arbitrary target endpoint `d` keeps the
-  pulled-back target endpoint `G(f) d` and the identity `F(f) (𝟙 x)` separately.
-* The base-change comparison intertwines the inverse endpoint transports along `e⁻¹`, `d⁻¹` and
-  along `F(f) e⁻¹`, `G(f) d⁻¹`.
+* The square for an identity source endpoint and an arbitrary target endpoint $`d` keeps the
+  pulled-back target endpoint $`G(f)(d)` and the identity $`F(f)(\mathbb{1}_x)` separately.
+* The base-change comparison intertwines the inverse endpoint transports along $`e^{-1}`, $`d^{-1}`
+  and along $`F(f) e^{-1}`, $`G(f) d^{-1}`.
 * On a section, restricting the endpoint transport and then comparing agrees with comparing and
   then transporting along the pulled-back endpoints.
-* On the diagonal `F = G`, `y = x`, `d = e`, the square is the self-morphism square for
-  `selfHomSheafTransport`.
+* On the diagonal $`F = G`, $`y = x`, $`d = e`, the square is the self-morphism square for
+  {name}`CategoryTheory.Pseudofunctor.BandedMorphism.selfHomSheafTransport`.
 -/
 
 public section

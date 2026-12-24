@@ -10,13 +10,16 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import TauCeti.Algebra.Category.ModuleCat.Replete
 public import TauCeti.CategoryTheory.Preadditive.Projective.Replete
 
+set_option doc.verso true
+
 /-!
 # Repleteness of module categories, two ways
 
-`ModuleCat.{v} R` is replete in every universe (`TauCeti.isReplete_moduleCat`, through the
-forgetful functor to types). When `R` is `v`-small, `ModuleCat.{v} R` has enough projectives, and
-`TauCeti.IsReplete.of_enoughProjectives` gives repleteness again. In both cases countable products
-of modules are exact, by `TauCeti.IsReplete.countableAB4Star`.
+{name}`ModuleCat` of $`R` (in universe $`v`) is replete in every universe
+({name}`TauCeti.isReplete_moduleCat`, through the forgetful functor to types). When $`R` is
+$`v`-small, {name}`ModuleCat` of $`R` (in universe $`v`) has enough projectives, and
+{name}`TauCeti.IsReplete.of_enoughProjectives` gives repleteness again. In both cases countable
+products of modules are exact, by {name}`TauCeti.IsReplete.countableAB4Star`.
 -/
 
 public section

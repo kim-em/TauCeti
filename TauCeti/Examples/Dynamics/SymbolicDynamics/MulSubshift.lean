@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Dynamics.SymbolicDynamics.MulSubshift
 
-/-!
-# Check: the action on configurations of `ℤ` and Mathlib's shift
+set_option doc.verso true
 
-For `ℤ` acting on itself by translation (written multiplicatively, `Multiplicative ℤ`), the action
-`(g • ω)(h) = ω(g⁻¹ h)` of the generator `1` moves the indicator of `{0}` to the indicator of
-`{1}`, which is Mathlib's shift by `−1` of it, while Mathlib's shift by `1` gives the indicator of
-`{−1}`.
+/-!
+# Check: the action on configurations of $`\mathbb{Z}` and Mathlib's shift
+
+For $`\mathbb{Z}` acting on itself by translation (written multiplicatively,
+{lean}`Multiplicative ℤ`), the action $`(g \cdot \omega)(h) = \omega(g^{-1} h)` of the generator
+$`1` moves the indicator of $`\{0\}` to the indicator of $`\{1\}`, which is Mathlib's shift by $`-1`
+of it, while Mathlib's shift by $`1` gives the indicator of $`\{-1\}`.
 -/
 
 open SymbolicDynamics.FullShift
@@ -22,7 +24,7 @@ public section
 
 namespace TauCeti.Examples.MulSubshift
 
-/-- The indicator of `{0}` in the full shift of `ℤ` with alphabet `Bool`. -/
+/-- The indicator of $`\{0\}` in the full shift of $`\mathbb{Z}` with alphabet {name}`Bool`. -/
 abbrev δ₀ : (⊤ : Subshift (Multiplicative ℤ) (Multiplicative ℤ) Bool) :=
   ⟨fun h => decide (h = Multiplicative.ofAdd 0), Subshift.mem_top _⟩
 

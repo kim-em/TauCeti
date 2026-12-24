@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ShiftedResidual
 
+set_option doc.verso true
+
 /-!
 # Checks for the Chebyshev residual polynomial
 
-These checks pin down the normalisation of `TauCeti.chebyshevResidual`.
+These checks pin down the normalisation of {name}`TauCeti.chebyshevResidual`.
 
-* On `[1, 3]` with `k = 1`, `μ = 2`, `T_1(2) = 2` and the residual polynomial is `1 - t/2`.
-* On `[1, 3]` with `k = 2`, `T_2(2) = 7` and the residual polynomial is `(2 (2 - t)^2 - 1)/7`. It
-  takes the values `1, 1/7, -1/7, 1/7` at `t = 0, 1, 2, 3`.
-* For `k = 0` the bound `1/T_0(μ)` is `1`.
-* For `α = β` and odd `k` the residual polynomial is `0`.
+* On $`[1, 3]` with $`k = 1`, $`\mu = 2`, $`T_1(2) = 2` and the residual polynomial is $`1 - t/2`.
+* On $`[1, 3]` with $`k = 2`, $`T_2(2) = 7` and the residual polynomial is $`(2 (2 - t)^2 - 1)/7`.
+  It takes the values $`1, 1/7, -1/7, 1/7` at $`t = 0, 1, 2, 3`.
+* For $`k = 0` the bound $`1/T_0(\mu)` is $`1`.
+* For $`\alpha = \beta` and odd $`k` the residual polynomial is $`0`.
 -/
 
 public section

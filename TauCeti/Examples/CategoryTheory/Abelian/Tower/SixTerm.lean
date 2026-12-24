@@ -8,14 +8,16 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.Algebra.Category.ModuleCat.Tower.SixTerm
 
-/-!
-# The six-term sequence of `lim` and `lim¹` for modules
+set_option doc.verso true
 
-Countable products of modules are exact (`TauCeti.IsReplete.countableAB4Star`, through the
-repleteness of `ModuleCat`), so the six-term exact sequence of
-`TauCeti.CategoryTheory.Abelian.Tower.SixTerm` applies to every short exact sequence of towers of
-modules. We record the instance, the sequence, and the identification of its connecting morphism
-with the concrete connecting map `TauCeti.ModuleTower.connecting` here.
+/-!
+# The six-term sequence of $`\lim` and $`\lim^1` for modules
+
+Countable products of modules are exact ({name}`TauCeti.IsReplete.countableAB4Star`, through the
+repleteness of {name}`ModuleCat`), so the six-term exact sequence of
+{module}`TauCeti.CategoryTheory.Abelian.Tower.SixTerm` applies to every short exact sequence of
+towers of modules. We record the instance, the sequence, and the identification of its connecting
+morphism with the concrete connecting map {name}`TauCeti.ModuleTower.connecting` here.
 -/
 
 public section

@@ -61,10 +61,12 @@ what the definitions measure and which of their features are load-bearing.
   it is not zero when $`\mathcal{l} \ne 0` and $`T > 0`. Already $`u = \sqrt{t}` shows that the
   initial trace map of order zero is not injective
   ({forward (full := TauCeti.Examples.ParabolicHolderSpace.not_injective_spatialTraceL_zero)}`not_injective_spatialTraceL_zero`).
-* *The traces of a plane wave.* The heat flow $`u = e^{-t \|\xi\|^2} \cos \langle \xi, x \rangle` of a plane wave lies in
-  $`C_{\mathrm{par},b}^{k+\alpha}` on $`E \times [0, T]` for every $`k`, with initial trace $`\cos \langle \xi, \cdot \rangle` and
-  terminal trace $`e^{-T \|\xi\|^2} \cos \langle \xi, \cdot \rangle`; under the time reversal $`R(x, s) = (x, T - s)` the
-  terminal trace of $`u \circ R` is the initial trace $`\cos \langle \xi, \cdot \rangle` of $`u`
+* *The traces of a plane wave.* The heat flow $`u = e^{-t \|\xi\|^2} \cos \langle \xi, x \rangle` of
+  a plane wave lies in $`C_{\mathrm{par},b}^{k+\alpha}` on $`E \times [0, T]` for every $`k`, with
+  initial trace $`\cos \langle \xi, \cdot \rangle` and terminal trace
+  $`e^{-T \|\xi\|^2} \cos \langle \xi, \cdot \rangle`; under the time reversal
+  $`R(x, s) = (x, T - s)` the terminal trace of $`u \circ R` is the initial trace
+  $`\cos \langle \xi, \cdot \rangle` of $`u`
   ({forward (full := TauCeti.Examples.ParabolicHolderSpace.exists_spatialTraceL_eq_cos_inner)}`exists_spatialTraceL_eq_cos_inner`).
   For $`\xi = e_1` in $`\mathbb{R}^n` this is $`u = e^{-t} \cos x_1`.
 * *A lower bound on the interpolation constants.* The spatial interpolation inequality
@@ -328,12 +330,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {k : ℕ} {α : ℝ≥0}
 
 /-- *The traces of a plane wave.* For $`\alpha \le 1`, $`T > 0`, every order {lean}`k` and every
-$`\xi \in E`, the heat flow $`u(x, t) = e^{-t \|\xi\|^2} \cos \langle \xi, x \rangle` of a plane wave lies in
-$`C_{\mathrm{par},b}^{k+\alpha}` on $`E \times [0, T]`. Its initial trace is $`\cos \langle \xi, \cdot \rangle \in C_b^{k,\alpha}`, its terminal
-trace is $`e^{-T \|\xi\|^2} \cos \langle \xi, \cdot \rangle`, and the terminal trace of its time reversal $`u \circ R`,
-$`R(x, s) = (x, T - s)`, is its initial trace $`\cos \langle \xi, \cdot \rangle`. The norm of each trace is at most
-$`\|u\|` ({name}`TauCeti.ParabolicCkHolderSpace.norm_spatialTraceL_le`). For $`\xi = e_1` in
-$`\mathbb{R}^n` and $`k = 2` this is $`u = e^{-t} \cos x_1` in $`C_b^{2+\alpha,1+\alpha/2}`. -/
+$`\xi \in E`, the heat flow $`u(x, t) = e^{-t \|\xi\|^2} \cos \langle \xi, x \rangle` of a plane
+wave lies in $`C_{\mathrm{par},b}^{k+\alpha}` on $`E \times [0, T]`. Its initial trace is
+$`\cos \langle \xi, \cdot \rangle \in C_b^{k,\alpha}`, its terminal trace is
+$`e^{-T \|\xi\|^2} \cos \langle \xi, \cdot \rangle`, and the terminal trace of its time reversal
+$`u \circ R`, $`R(x, s) = (x, T - s)`, is its initial trace $`\cos \langle \xi, \cdot \rangle`. The
+norm of each trace is at most $`\|u\|`
+({name}`TauCeti.ParabolicCkHolderSpace.norm_spatialTraceL_le`). For $`\xi = e_1` in $`\mathbb{R}^n`
+and $`k = 2` this is $`u = e^{-t} \cos x_1` in $`C_b^{2+\alpha,1+\alpha/2}`. -/
 theorem exists_spatialTraceL_eq_cos_inner (hα : α ≤ 1) {T : ℝ} (hT : 0 < T) (ξ : E) :
     ∃ u : ParabolicCkHolderSpace k α E ℝ hT,
       (∀ p, u p = exp (-((p : ParabolicSpaceTime E).time * ‖ξ‖ ^ 2)) *

@@ -8,30 +8,33 @@ module
 import TauCeti.AlgebraicTopology.Cellular.Dimension
 import TauCeti.Geometry.Manifold.Complex.CWModel
 
+set_option doc.verso true
+
 /-!
 # Examples: CW homotopy model and homology of the smooth affine hyperbola
 
-The smooth affine hyperbola `V = {z ∈ ℂ² | z₀ z₁ = 1}` (`ℂ*`) is a smooth affine complete
-intersection of complex dimension `2 - 1 = 1` in `ℂ²`. Applying
-`TauCeti.exists_cwComplex_homotopyEquiv_affineZeroLocus` yields a finite-dimensional Hausdorff CW
-homotopy model `X ≃ₕ V` with no cells above dimension `1`. Transferring cellular dimension bounds
-across that CW homotopy equivalence recovers vanishing of singular homology `Hₖ(V; ℤ)` and
-cohomology `Hᵏ(V; ℤ)` for `k > 1`, as well as freeness of `H₁(V; ℤ)`.
+The smooth affine hyperbola $`V = \{z \in \mathbb{C}^2 \mid z_0 z_1 = 1\}` ($`\mathbb{C}^*`) is a
+smooth affine complete intersection of complex dimension $`2 - 1 = 1` in $`\mathbb{C}^2`. Applying
+{name}`TauCeti.exists_cwComplex_homotopyEquiv_affineZeroLocus` yields a finite-dimensional Hausdorff
+CW homotopy model $`X \simeq_h V` with no cells above dimension $`1`. Transferring cellular
+dimension bounds across that CW homotopy equivalence recovers vanishing of singular homology
+$`H_k(V; \mathbb{Z})` and cohomology $`H^k(V; \mathbb{Z})` for $`k > 1`, as well as freeness of
+$`H_1(V; \mathbb{Z})`.
 
 ## Used results
 
-* `TauCeti.exists_cwComplex_homotopyEquiv_affineZeroLocus`: CW homotopy model of a smooth affine
-  complete intersection.
-* `ContinuousMap.HomotopyEquiv.isZero_singularHomology_of_isEmpty_cell_gt`,
-  `ContinuousMap.HomotopyEquiv.isZero_singularCohomology_of_isEmpty_cell_gt`, and
-  `ContinuousMap.HomotopyEquiv.free_singularHomology_of_isEmpty_cell_succ`: homological and
+* {name}`TauCeti.exists_cwComplex_homotopyEquiv_affineZeroLocus`: CW homotopy model of a smooth
+  affine complete intersection.
+* {name}`ContinuousMap.HomotopyEquiv.isZero_singularHomology_of_isEmpty_cell_gt`,
+  {name}`ContinuousMap.HomotopyEquiv.isZero_singularCohomology_of_isEmpty_cell_gt`, and
+  {name}`ContinuousMap.HomotopyEquiv.free_singularHomology_of_isEmpty_cell_succ`: homological and
   cohomological consequences of cellular dimension bounds.
 
 ## References
 
-* A. Andreotti and T. Frankel, *The Lefschetz theorem on hyperplane sections*, Annals of
+* A. Andreotti and T. Frankel, _The Lefschetz theorem on hyperplane sections_, Annals of
   Mathematics (2) 69 (1959), 713–717.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 7, Theorem 7.2.
 -/
 
@@ -43,7 +46,7 @@ open scoped ContinuousMap
 
 namespace TauCeti
 
-/-- **Check: the smooth affine hyperbola `z₀ z₁ = 1` in `ℂ²` (`ℂ*`).** The zero locus is
+/-- *Check: the smooth affine hyperbola `z₀ z₁ = 1` in `ℂ²` (`ℂ*`).* The zero locus is
 nonempty, smooth of complex dimension `2 - 1 = 1`, and homotopy equivalent to a Hausdorff CW
 complex with no cells above dimension `1`; transferring cellular dimension bounds across that CW
 homotopy equivalence recovers `Hₖ = 0` and `Hᵏ = 0` for `k > 1` and freeness of `H₁(-; ℤ)`. -/

@@ -11,25 +11,29 @@ public import TauCeti.Geometry.Diffeomorphism.Topology
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.AddCircle
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: circle diffeomorphisms converging in `C¹` but not in `C^∞`
+# Examples: circle diffeomorphisms converging in $`C^1` but not in $`C^{\infty}`
 
-On the circle `S¹ = ℝ / 2πℤ`, with angle `θ`, the maps
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, with angle $`\theta`, the maps
 
-`θ ↦ θ + sin (k θ) / k²`, `k ≥ 2`,
+$`\theta \mapsto \theta + \sin(k \theta) / k^2`, $`k \ge 2`,
 
-are analytic diffeomorphisms: their derivative `1 + cos (k θ) / k` is at least `1 - 1 / k > 0`.
-They tend to the identity in the `C¹` topology, since `sin (k θ) / k²` and its derivative
-`cos (k θ) / k` tend to `0` uniformly (`TauCeti.tendsto_sinPerturbation_one`). They do not tend to
-the identity in the `C^n` topology for any `n ≥ 2`, in particular not in `Diff(S¹)` with its `C^∞`
-weak Whitney topology (`TauCeti.not_tendsto_sinPerturbation_one`): their second derivatives
-`-sin (k θ)` have absolute value `1` at `θ = π / (2 k)`, which tends to `0`
-(`TauCeti.iteratedDeriv_two_sinPerturbationLift`).
+are analytic diffeomorphisms: their derivative $`1 + \cos(k(\theta)) / k` is at least
+$`1 - 1 / k > 0`. They tend to the identity in the $`C^1` topology, since $`\sin(k(\theta)) / k^2`
+and its derivative $`\cos(k(\theta)) / k` tend to $`0` uniformly
+({forward}`TauCeti.tendsto_sinPerturbation_one`). They do not tend to the identity in the $`C^n`
+topology for any $`n \ge 2`, in particular not in $`\operatorname{Diff}(S^1)` with its $`C^{\infty}`
+weak Whitney topology ({forward}`TauCeti.not_tendsto_sinPerturbation_one`): their second derivatives
+$`-\sin(k(\theta))` have absolute value $`1` at $`\theta = \pi / (2 k)`, which tends to $`0`
+({forward}`TauCeti.iteratedDeriv_two_sinPerturbationLift`).
 
 The convergence and its failure are read off the normalized lifts through
-`ContMDiffMap.tendsto_addCircle_addCircle_iff_lift`. The family is indexed by `k : ℕ` through
-`k + 2`, so that every member is a diffeomorphism.
+{name}`ContMDiffMap.tendsto_addCircle_addCircle_iff_lift`. The family is indexed by
+$`k : \mathbb{N}` through $`k + 2`, so that every member is a diffeomorphism.
 -/
 
 public section
@@ -43,11 +47,11 @@ namespace TauCeti
 
 local instance sinPerturbationTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The lift `x ↦ x + sin ((k + 2) x) / (k + 2) ^ 2` of the `k`-th perturbation of the
-identity of the circle `ℝ / 2πℤ`. -/
+/-- The lift $`x \mapsto x + \sin ((k + 2) x) / (k + 2)^2` of the {lean}`k`-th perturbation of the
+identity of the circle $`\mathbb{R} / 2\pi\mathbb{Z}`. -/
 def sinPerturbationLift (k : ℕ) (x : ℝ) : ℝ := x + sin ((k + 2) * x) / ((k : ℝ) + 2) ^ 2
 
-/-- The defining formula of `sinPerturbationLift`, whose body is not exposed. -/
+/-- The defining formula of {name}`sinPerturbationLift`, whose body is not exposed. -/
 theorem sinPerturbationLift_apply (k : ℕ) (x : ℝ) :
     sinPerturbationLift k x = x + sin ((k + 2) * x) / ((k : ℝ) + 2) ^ 2 :=
   (rfl)
@@ -67,7 +71,7 @@ theorem sinPerturbationLift_add_two_pi (k : ℕ) (x : ℝ) :
   rw [sinPerturbationLift, h, sin_add_nat_mul_two_pi, sinPerturbationLift]
   ring
 
-/-- The derivative of the lift is `1 + cos ((k + 2) x) / (k + 2)`. -/
+/-- The derivative of the lift is $`1 + \cos((k + 2)(x)) / (k + 2)`. -/
 theorem deriv_sinPerturbationLift (k : ℕ) (x : ℝ) :
     deriv (sinPerturbationLift k) x = 1 + cos ((k + 2) * x) / ((k : ℝ) + 2) := by
   have hk : ((k : ℝ) + 2) ≠ 0 := by positivity
@@ -85,8 +89,8 @@ theorem deriv_sinPerturbationLift_pos (k : ℕ) (x : ℝ) : 0 < deriv (sinPertur
     nlinarith [neg_one_le_cos ((k + 2) * x), k.cast_nonneg (α := ℝ)]
   linarith
 
-/-- The `k`-th perturbation `θ ↦ θ + sin ((k + 2) θ) / (k + 2) ^ 2` of the identity of the circle
-`ℝ / 2πℤ`, as a `C^n` diffeomorphism. -/
+/-- The {lean}`k`-th perturbation $`\theta \mapsto \theta + \sin ((k + 2) \theta) / (k + 2)^2` of
+the identity of the circle $`\mathbb{R} / 2\pi\mathbb{Z}`, as a $`C^n` diffeomorphism. -/
 def sinPerturbation {n : ℕ∞ω} (k : ℕ) : Diff 𝓘(ℝ) (AddCircle (2 * π)) n :=
   (AddCircle.diffeotopyOfLift (contDiff_sinPerturbationLift k)
     (sinPerturbationLift_add_two_pi k) (deriv_sinPerturbationLift_pos k)).final
@@ -96,8 +100,8 @@ theorem sinPerturbation_apply_coe {n : ℕ∞ω} (k : ℕ) (x : ℝ) :
     sinPerturbation (n := n) k x = (sinPerturbationLift k x : AddCircle (2 * π)) :=
   AddCircle.diffeotopyOfLift_final_apply_coe _ _ _ x
 
-/-- The lift minus the identity, `x ↦ sin ((k + 2) x) / (k + 2) ^ 2`, has `m`-th derivative
-`(k + 2) ^ m sin⁽ᵐ⁾ ((k + 2) x) / (k + 2) ^ 2`. -/
+/-- The lift minus the identity, $`x \mapsto \sin ((k + 2) x) / (k + 2)^2`, has {lean}`m`-th
+derivative $`(k + 2)^m \sin^{(m)} ((k + 2) x) / (k + 2)^2`. -/
 private theorem iteratedDeriv_sinPerturbationLift_sub_id (k m : ℕ) (x : ℝ) :
     iteratedDeriv m (sinPerturbationLift k - id) x =
       ((k : ℝ) + 2) ^ m * iteratedDeriv m sin ((k + 2) * x) / ((k : ℝ) + 2) ^ 2 := by
@@ -106,7 +110,8 @@ private theorem iteratedDeriv_sinPerturbationLift_sub_id (k m : ℕ) (x : ℝ) :
     simp [sinPerturbationLift]
   rw [h, iteratedDeriv_div_const, iteratedDeriv_comp_const_mul contDiff_sin]
 
-/-- **The second derivatives.** The second derivative of the `k`-th lift is `-sin ((k + 2) x)`. -/
+/-- *The second derivatives.* The second derivative of the {lean}`k`-th lift is
+$`-\sin((k + 2)(x))`. -/
 theorem iteratedDeriv_two_sinPerturbationLift (k : ℕ) (x : ℝ) :
     iteratedDeriv 2 (sinPerturbationLift k) x = -sin ((k + 2) * x) := by
   -- The identity has vanishing second derivative, so this is the case `m = 2` of
@@ -116,7 +121,8 @@ theorem iteratedDeriv_two_sinPerturbationLift (k : ℕ) (x : ℝ) :
     iteratedDeriv_id, mul_div_cancel_left₀ _ (by positivity)] at h
   simpa using h
 
-/-- The distance between the `m`-th derivatives of the `k`-th lift and of the identity. -/
+/-- The distance between the {lean}`m`-th derivatives of the {lean}`k`-th lift and of the identity.
+-/
 private theorem dist_iteratedFDeriv_sinPerturbationLift (k m : ℕ) (x : ℝ) :
     dist (iteratedFDeriv ℝ m (sinPerturbationLift k) x) (iteratedFDeriv ℝ m id x) =
       |((k : ℝ) + 2) ^ m * iteratedDeriv m sin ((k + 2) * x) / ((k : ℝ) + 2) ^ 2| := by
@@ -124,21 +130,22 @@ private theorem dist_iteratedFDeriv_sinPerturbationLift (k m : ℕ) (x : ℝ) :
     contDiff_id.contDiffAt, norm_iteratedFDeriv_eq_norm_iteratedDeriv,
     iteratedDeriv_sinPerturbationLift_sub_id, Real.norm_eq_abs]
 
-/-- The distance between the second derivatives of the `k`-th lift and of the identity is
-`|sin ((k + 2) x)|`, since the identity has vanishing second derivative. -/
+/-- The distance between the second derivatives of the {lean}`k`-th lift and of the identity is
+{lean}`|sin ((k + 2) * x)|`, since the identity has vanishing second derivative. -/
 private theorem dist_iteratedFDeriv_two_sinPerturbationLift (k : ℕ) (x : ℝ) :
     dist (iteratedFDeriv ℝ 2 (sinPerturbationLift k) x) (iteratedFDeriv ℝ 2 id x) =
       |sin ((k + 2) * x)| := by
   rw [dist_iteratedFDeriv_sinPerturbationLift, mul_div_cancel_left₀ _ (by positivity)]
   simp
 
-/-- The values at `0` of the perturbations are `0`. -/
+/-- The values at $`0` of the perturbations are $`0`. -/
 private theorem sinPerturbation_apply_zero {n : ℕ∞ω} (k : ℕ) :
     sinPerturbation (n := n) k 0 = 0 := by
   rw [← AddCircle.coe_zero, sinPerturbation_apply_coe, sinPerturbationLift_zero]
 
-/-- **Convergence in `C¹`.** The perturbations `θ ↦ θ + sin ((k + 2) θ) / (k + 2) ^ 2` tend to the
-identity in the `C¹` weak Whitney topology on the `C¹` diffeomorphisms of the circle. -/
+/-- *Convergence in $`C^1`.* The perturbations
+$`\theta \mapsto \theta + \sin ((k + 2) \theta) / (k + 2)^2` tend to the identity in the $`C^1` weak
+Whitney topology on the $`C^1` diffeomorphisms of the circle. -/
 theorem tendsto_sinPerturbation_one :
     Tendsto (sinPerturbation (n := 1)) atTop (𝓝 1) := by
   -- Convergence of the underlying `C¹` maps, read through their lifts; the underlying map of
@@ -171,10 +178,11 @@ theorem tendsto_sinPerturbation_one :
         ≤ ((k : ℝ) + 2) * 1 * ((k : ℝ) + 2) := by gcongr; linarith
       _ = 1 * ((k : ℝ) + 2) ^ 2 := by ring
 
-/-- **No convergence in `C^n`, `n ≥ 2`.** The perturbations
-`θ ↦ θ + sin ((k + 2) θ) / (k + 2) ^ 2` do not tend to the identity in the `C^n` weak Whitney
-topology on the `C^n` diffeomorphisms of the circle for any `n ≥ 2`, in particular not in
-`Diff(S¹)` with its `C^∞` topology: their second derivatives have supremum `1`. -/
+/-- *No convergence in $`C^n`, $`n \ge 2`.* The perturbations
+$`\theta \mapsto \theta + \sin ((k + 2) \theta) / (k + 2)^2` do not tend to the identity in the
+$`C^n` weak Whitney topology on the $`C^n` diffeomorphisms of the circle for any $`n \ge 2`, in
+particular not in $`\operatorname{Diff}(S^1)` with its $`C^{\infty}` topology: their second
+derivatives have supremum $`1`. -/
 theorem not_tendsto_sinPerturbation_one {n : ℕ∞ω} (hn : 2 ≤ n) :
     ¬ Tendsto (sinPerturbation (n := n)) atTop (𝓝 1) := by
   intro h

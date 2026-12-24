@@ -8,6 +8,8 @@ module
 import TauCeti.Computability.Approximation.Modulus
 import Mathlib.Computability.Halting
 
+set_option doc.verso true
+
 /-!
 # Regression examples: limit approximations and moduli
 
@@ -15,11 +17,12 @@ These examples exercise the approximation API from a downstream module, through 
 only:
 
 * the simplifier normalizes constant approximations and stage shifts;
-* a bit that changes once and then stays changed: the stages `s ↦ decide (x < s)` converge to
-  `true`, and the moduli are exactly the functions with `x < m x`;
-* the increasing approximation to the halting problem at input `n` by step-bounded evaluation
-  `Nat.Partrec.Code.evaln`: it is monotone in the stage, uniformly computable, converges to the
-  halting problem, and has no computable modulus, since such a modulus would decide the halting
+* a bit that changes once and then stays changed: the stages
+  $`s \mapsto \operatorname{decide}(x < s)` converge to {name}`true`, and the moduli are exactly the
+  functions with $`x < m(x)`;
+* the increasing approximation to the halting problem at input $`n` by step-bounded evaluation
+  {name}`Nat.Partrec.Code.evaln`: it is monotone in the stage, uniformly computable, converges to
+  the halting problem, and has no computable modulus, since such a modulus would decide the halting
   problem.
 -/
 

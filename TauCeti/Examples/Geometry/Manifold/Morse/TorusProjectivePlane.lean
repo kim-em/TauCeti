@@ -8,33 +8,39 @@ module
 public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.Geometry.Manifold.Morse.Perfect
 
+set_option doc.verso true
+
 /-!
 # Examples: the Morse polynomials of the two-torus and of the real projective plane
 
-For a Morse function on a compact manifold with critical counts `cⱼ` and Betti numbers `bⱼ` over a
-division ring, the strong Morse inequalities say `∑ cⱼ tʲ = ∑ bⱼ tʲ + (1 + t) Q(t)` for a
-polynomial `Q` with natural coefficients (`TauCeti.morse_inequalities`), and `Q` is determined by
-the counts and the Betti numbers (`TauCeti.forall_criticalCount_eq_bettiNumber_add_coeff_iff`).
-This file computes both sides on two surfaces.
+For a Morse function on a compact manifold with critical counts $`c_j` and Betti numbers $`b_j` over
+a division ring, the strong Morse inequalities say $`\sum_j c_j t^j = \sum_j b_j t^j + (1 + t) Q(t)`
+for a polynomial $`Q` with natural coefficients ({name}`TauCeti.morse_inequalities`), and $`Q` is
+determined by the counts and the Betti numbers
+({name}`TauCeti.forall_criticalCount_eq_bettiNumber_add_coeff_iff`). This file computes both sides
+on two surfaces.
 
-* **The two-torus.** The cosine function `cos (2π x₀ / p₀) + cos (2π x₁ / p₁)` on the torus
-  `T² = ∀ i : Fin 2, AddCircle (p i)` (`TauCeti.torusCos`) has one minimum, two saddles and one
-  maximum, so its Morse polynomial `∑ cⱼ tʲ` is `1 + 2t + t²`. Over every field this is also the
-  Betti polynomial of `T²`, so `Q = 0`.
-* **The real projective plane.** Let `f` be a Morse function on `ℝP²` with one critical point of
-  each index `0`, `1` and `2`, such as the moment function `[x] ↦ (x₁² + 2 x₂²) / ‖x‖²`, the
-  quadratic coordinate function with the three weights `0, 1, 2`. The same counts `1 + t + t²`
-  meet different Betti polynomials: over `ℚ` the Betti polynomial of `ℝP²` is `1` and `Q = t`,
-  `1 + t + t² = 1 + (1 + t) t`, while over `ZMod 2` it is `1 + t + t²` and `Q = 0`, so `f` is
-  perfect over `ZMod 2` but not over `ℚ`. The same `Q` is given by the ranks of the cellular
-  differentials of the standard cell structure of `ℝP²`, which has one cell in each dimension
-  `0`, `1` and `2` (`TauCeti.criticalCount_eq_bettiNumber_add_coeff_of_cwComplex`): over `ℚ`,
-  `d₁ = 0` and `d₂` is multiplication by twice a unit, of ranks `0` and `1`, so `Q = 0 + 1 · t`,
-  while over `ZMod 2` both differentials vanish.
+* *The two-torus.* The cosine function $`\cos(2\pi x_0 / p_0) + \cos(2\pi x_1 / p_1)` on the torus
+  $`T^2 = \prod_{i : \operatorname{Fin} 2} \operatorname{AddCircle}(p(i))`
+  ({name}`TauCeti.torusCos`) has one minimum, two saddles and one maximum, so its Morse polynomial
+  $`\sum_j c_j t^j` is $`1 + 2t + t^2`. Over every field this is also the Betti polynomial of
+  $`T^2`, so $`Q = 0`.
+* *The real projective plane.* Let $`f` be a Morse function on $`\mathbb{R}P^2` with one critical
+  point of each index $`0`, $`1` and $`2`, such as the moment function
+  $`[x] \mapsto (x_1^2 + 2 x_2^2) / \|x\|^2`, the quadratic coordinate function with the three
+  weights $`0, 1, 2`. The same counts $`1 + t + t^2` meet different Betti polynomials: over
+  $`\mathbb{Q}` the Betti polynomial of $`\mathbb{R}P^2` is $`1` and $`Q = t`,
+  $`1 + t + t^2 = 1 + (1 + t) t`, while over {lean}`ZMod 2` it is $`1 + t + t^2` and $`Q = 0`, so
+  $`f` is perfect over {lean}`ZMod 2` but not over $`\mathbb{Q}`. The same $`Q` is given by the
+  ranks of the cellular differentials of the standard cell structure of $`\mathbb{R}P^2`, which has
+  one cell in each dimension $`0`, $`1` and $`2`
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.BettiNumber")}`TauCeti.criticalCount_eq_bettiNumber_add_coeff_of_cwComplex`):
+  over $`\mathbb{Q}`, $`d_1 = 0` and $`d_2` is multiplication by twice a unit, of ranks $`0` and
+  $`1`, so $`Q = 0 + 1 \cdot t`, while over {lean}`ZMod 2` both differentials vanish.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -51,7 +57,8 @@ open TauCeti
 
 section Torus
 
-/-- The coefficients of `1 + 2t + t² = (1 + t)²` are the binomial coefficients `(2 choose j)`. -/
+/-- The coefficients of $`1 + 2t + t^2 = (1 + t)^2` are the binomial coefficients
+{lean}`(2 : ℕ).choose j`. -/
 theorem coeff_one_add_two_mul_X_add_X_sq (j : ℕ) :
     (1 + 2 * X + X ^ 2 : ℕ[X]).coeff j = (2 : ℕ).choose j := by
   rw [show (1 + 2 * X + X ^ 2 : ℕ[X]) = (X + 1) ^ 2 by ring, coeff_X_add_one_pow, Nat.cast_id]

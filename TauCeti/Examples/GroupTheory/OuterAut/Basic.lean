@@ -10,22 +10,27 @@ public import TauCeti.GroupTheory.Automorphism.Outer.Basic
 public import TauCeti.GroupTheory.Perm.Centralizer.Basic
 public import TauCeti.GroupTheory.Perm.Fin
 public import Mathlib.Data.ZMod.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outer automorphism groups of small groups
 
-Checks for `TauCeti.OuterAut`, the automorphisms of a group modulo the inner automorphisms:
+Checks for {name}`TauCeti.OuterAut`, the automorphisms of a group modulo the inner automorphisms:
 
-* the outer automorphism groups of the trivial group and of `S₃` are trivial: every automorphism
-  of `S₃` is conjugation by an element (`S₃` has trivial centre, and an automorphism is determined
-  by the images of a 3-cycle and a transposition, which leaves at most `2 · 3 = 6` automorphisms);
-* `OuterAut ℤ` has exactly two elements, `±id`;
-* `OuterAut ℤ² ≅ GL₂(ℤ)`: for the abelian `ℤ²` there are no nontrivial inner automorphisms, and
-  the automorphisms of `ℤ²` are the invertible integer matrices (the case `ι = Fin 2` of the
-  library's `TauCeti.outerAutIntPiEquiv`).
+* the outer automorphism groups of the trivial group and of $`S_3` are trivial: every automorphism
+  of $`S_3` is conjugation by an element ($`S_3` has trivial centre, and an automorphism is
+  determined by the images of a 3-cycle and a transposition, which leaves at most $`2 \cdot 3 = 6`
+  automorphisms);
+* {lean}`TauCeti.OuterAut (Multiplicative ℤ)` has exactly two elements, $`\pm id`;
+* $`\operatorname{OuterAut}(\mathbb{Z}^2) \cong \operatorname{GL}_2(\mathbb{Z})`: for the abelian
+  $`\mathbb{Z}^2` there are no nontrivial inner automorphisms, and the automorphisms of
+  $`\mathbb{Z}^2` are the invertible integer matrices (the case {forward_lean}`ι = Fin 2` of the
+  library's {name}`TauCeti.outerAutIntPiEquiv`).
 
-The groups `ℤ` and `ℤ²` are written multiplicatively, as `Multiplicative ℤ` and
-`Multiplicative (Fin 2 → ℤ)`.
+The groups $`\mathbb{Z}` and $`\mathbb{Z}^2` are written multiplicatively, as
+{lean}`Multiplicative ℤ` and {lean}`Multiplicative (Fin 2 → ℤ)`.
 -/
 
 public section
@@ -38,7 +43,7 @@ open TauCeti Multiplicative
 example : Subsingleton (OuterAut Unit) :=
   inferInstance
 
-/-- **Every automorphism of `S₃` is inner**, so `OuterAut S₃` is trivial. -/
+/-- *Every automorphism of $`S_3` is inner*, so $`\operatorname{OuterAut}(S_3)` is trivial. -/
 instance subsingleton_outerAut_perm_fin_three : Subsingleton (OuterAut (Equiv.Perm (Fin 3))) := by
   -- `S₃` has trivial centre, the kernel of `MulAut.conj`.
   have hconj : Function.Injective (MulAut.conj : Equiv.Perm (Fin 3) →* MulAut _) := by
@@ -66,7 +71,7 @@ instance subsingleton_outerAut_perm_fin_three : Subsingleton (OuterAut (Equiv.Pe
   obtain ⟨h, rfl⟩ := hbij.2 ψ
   rw [OuterAut.mk_conj, OuterAut.mk_conj]
 
-/-- **`OuterAut ℤ² ≅ GL₂(ℤ)`**: the outer automorphisms of the abelian group `ℤ²` are its
+/-- *`OuterAut ℤ² ≅ GL₂(ℤ)`*: the outer automorphisms of the abelian group `ℤ²` are its
 automorphisms, the invertible `2 × 2` integer matrices. -/
 noncomputable example :
     OuterAut (Multiplicative (Fin 2 → ℤ)) ≃* Matrix.GeneralLinearGroup (Fin 2) ℤ :=
@@ -79,7 +84,9 @@ example (φ : MulAut (Multiplicative (Fin 2 → ℤ))) (i j : Fin 2) :
       (φ (ofAdd (Pi.single j 1))).toAdd i := by
   simp
 
-/-- **`OuterAut ℤ` has exactly two elements**, the classes of `id` and of `-id`. -/
+/-- *{lean}`TauCeti.OuterAut (Multiplicative ℤ)` has exactly two elements*, the classes of
+{name}`id` and of $`-\operatorname{id}`.
+-/
 theorem card_outerAut_int : Nat.card (OuterAut (Multiplicative ℤ)) = 2 := by
   -- `ZMod 0` is `ℤ`, so `ZMod.AddAutEquivUnits 0` identifies `AddAut ℤ` with `ℤˣ`.
   rw [Nat.card_congr ((OuterAut.mulEquivOfIsMulCommutative.trans

@@ -12,15 +12,17 @@ public import Mathlib.Data.ZMod.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Artinian
 public import TauCeti.CategoryTheory.Functor.MittagLefflerTower
 
+set_option doc.verso true
+
 /-!
 # Mittag–Leffler towers of abelian groups
 
-Two Checks for `CategoryTheory.Functor.IsMittagLefflerTower` in `ModuleCat ℤ`:
+Two Checks for {name}`CategoryTheory.Functor.IsMittagLefflerTower` in {lean}`ModuleCat ℤ`:
 
 * a tower of finite abelian groups is Mittag–Leffler, since finite modules are Artinian objects;
-* the tower `ℤ/ℓ ← ℤ/ℓ ← ⋯` with zero transitions is Mittag–Leffler although, for `ℓ > 1`, none
-  of its transitions is an epimorphism, so a condition asking the transitions to be eventually
-  epimorphisms would reject it.
+* the tower $`\mathbb{Z}/\mathcal{l} \leftarrow \mathbb{Z}/\mathcal{l} \leftarrow \cdots` with zero
+  transitions is Mittag–Leffler although, for $`\mathcal{l} > 1`, none of its transitions is an
+  epimorphism, so a condition asking the transitions to be eventually epimorphisms would reject it.
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace TauCeti
 
 namespace MittagLefflerTowerExamples
 
-/-- **A tower of finite abelian groups is Mittag–Leffler**: a finite `ℤ`-module is Artinian, so it
-is an Artinian object of `ModuleCat ℤ`. -/
+/-- *A tower of finite abelian groups is Mittag–Leffler*: a finite $`\mathbb{Z}`-module is Artinian,
+so it is an Artinian object of {lean}`ModuleCat ℤ`. -/
 theorem isMittagLefflerTower_of_finite (F : ℕᵒᵖ ⥤ ModuleCat.{0} ℤ)
     (hF : ∀ n, Finite (F.obj (op n))) : F.IsMittagLefflerTower :=
   Functor.isMittagLefflerTower_of_isArtinianObject fun n ↦
@@ -42,16 +44,18 @@ theorem isMittagLefflerTower_of_finite (F : ℕᵒᵖ ⥤ ModuleCat.{0} ℤ)
 
 variable (ℓ : ℕ)
 
-/-- The tower `ℤ/ℓ ← ℤ/ℓ ← ⋯` with zero transitions. -/
+/-- The tower $`\mathbb{Z}/\mathcal{l} \leftarrow \mathbb{Z}/\mathcal{l} \leftarrow \cdots` with
+zero transitions. -/
 noncomputable abbrev zeroTower : ℕᵒᵖ ⥤ ModuleCat.{0} ℤ :=
   Functor.ofOpSequence (X := fun _ ↦ ModuleCat.of ℤ (ZMod ℓ)) fun _ ↦ 0
 
-/-- The tower `ℤ/ℓ` with zero transitions is Mittag–Leffler, being pro-zero. -/
+/-- The tower $`\mathbb{Z}/\mathcal{l}` with zero transitions is Mittag–Leffler, being pro-zero. -/
 theorem isMittagLefflerTower_zeroTower : (zeroTower ℓ).IsMittagLefflerTower :=
   Functor.IsProZero.isMittagLefflerTower <| (Functor.isProZero_iff _).2 fun j ↦
     ⟨op (j.unop + 1), (homOfLE (Nat.le_succ j.unop)).op, Functor.ofOpSequence_map_homOfLE_succ _ _⟩
 
-/-- For `ℓ > 1` no transition of the tower `ℤ/ℓ` with zero transitions is an epimorphism. -/
+/-- For $`\mathcal{l} > 1` no transition of the tower $`\mathbb{Z}/\mathcal{l}` with zero
+transitions is an epimorphism. -/
 theorem not_epi_map_zeroTower [Fact (1 < ℓ)] (n : ℕ) :
     ¬Epi ((zeroTower ℓ).map (homOfLE (Nat.le_succ n)).op) := fun h ↦ by
   rw [Functor.ofOpSequence_map_homOfLE_succ] at h

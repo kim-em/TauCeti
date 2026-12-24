@@ -7,15 +7,18 @@ module
 
 public import TauCeti.GroupTheory.FiniteAbelian.PGroupClass
 import TauCeti.Data.ZMod.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples of partition classes of finite abelian `p`-groups
+# Examples of partition classes of finite abelian $`p`-groups
 
-The classes `(2, (2))` and `(2, (1, 1))` both have representatives of order `p ^ 2`, but the
-representatives `ZMod (p ^ 2)` and `ZMod p × ZMod p` are not isomorphic, so a carrier indexed by
-the order alone would be wrong; their `p`-ranks are `1` and `2`. The representative of the class
-`(1, (1))` is `ZMod p`, with `p - 1` automorphisms, and the trivial class has exactly one
-automorphism.
+The classes $`(2, (2))` and $`(2, (1, 1))` both have representatives of order $`p^2`, but the
+representatives {forward_lean}`ZMod (p ^ 2)` and {forward_lean}`ZMod p × ZMod p` are not isomorphic,
+so a carrier indexed by the order alone would be wrong; their $`p`-ranks are $`1` and $`2`. The
+representative of the class $`(1, (1))` is {forward_lean}`ZMod p`, with $`p - 1` automorphisms, and
+the trivial class has exactly one automorphism.
 -/
 
 public section

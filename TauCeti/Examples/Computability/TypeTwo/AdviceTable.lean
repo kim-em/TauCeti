@@ -7,13 +7,15 @@ module
 
 import TauCeti.Computability.TypeTwo.AdviceTable
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the advice table
 
-For a constant map at a stream `a`, the empty prefix already determines every output coordinate,
-so the entry at the empty prefix is `a n + 1`: the table computes `a`. For the map
-`x ↦ (n ↦ x 0)`, the empty prefix does not determine the output, so the entry there is `0`, while
-the prefix of length `1` does, with entry `x 0 + 1`.
+For a constant map at a stream $`a`, the empty prefix already determines every output coordinate, so
+the entry at the empty prefix is $`a(n) + 1`: the table computes $`a`. For the map
+$`x \mapsto (n \mapsto x 0)`, the empty prefix does not determine the output, so the entry there is
+$`0`, while the prefix of length $`1` does, with entry $`x(0) + 1`.
 -/
 
 open TauCeti.TypeTwo

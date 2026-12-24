@@ -10,6 +10,8 @@ import TauCeti.Combinatorics.SimpleGraph.Maps
 import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
 import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty
 
+set_option doc.verso true
+
 /-!
 # Regression examples: relational configurations and simple graphs
 
@@ -17,12 +19,12 @@ These examples exercise the public API of relational configurations and of the s
 encoding from a downstream module, through public statements only. They pin down the edge cases
 that a relational configuration must get right:
 
-* the empty carrier: the language of graphs has no atom on `Fin 0`, whereas a nullary relation
+* the empty carrier: the language of graphs has no atom on {lean}`Fin 0`, whereas a nullary relation
   symbol has one (the empty tuple), so two distinct configurations exist there;
 * repeated coordinates: diagonal atoms of a simple graph are false, so restricting along a constant
   map gives the empty graph;
 * finite injections, as in the consistency of exchangeable graph laws, and windows of graphs on
-  `ℕ` commute with encoding;
+  $`\mathbb{N}` commute with encoding;
 * measurability of encoding and restriction;
 * measurability of the isomorphism class of a fixed countable graph, among graphs on the same,
   another or an uncountable vertex type.
@@ -32,7 +34,7 @@ open MeasureTheory TauCeti TauCeti.RelationalConfiguration
 
 open _root_.FirstOrder (Language)
 
-/-! ### The empty carrier -/
+/-! ## The empty carrier -/
 
 -- The language of graphs has only a binary symbol, so on `Fin 0` there is exactly one
 -- configuration.
@@ -66,7 +68,7 @@ example {V : Type*} (G : SimpleGraph V) (v : V) :
   ext i j
   simp [(isSimpleGraph_iff.1 G.isSimpleGraph_toRelationalConfiguration).2 v]
 
-/-! ### Finite injections and windows on `ℕ` -/
+/-! ### Finite injections and windows on $`\mathbb{N}` -/
 
 -- The consistency maps of exchangeable graph laws: injections of finite label sets.
 example {k l : ℕ} (f : Fin k ↪ Fin l) (G : SimpleGraph (Fin l)) :

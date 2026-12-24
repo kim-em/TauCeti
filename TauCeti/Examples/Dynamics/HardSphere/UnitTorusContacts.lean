@@ -10,30 +10,35 @@ public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Normal
 public import TauCeti.Dynamics.HardSphere.PositionSpace.UnitTorus.Norm
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Euclidean.Volume.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: hard-core sets, contacts and packing on the unit torus
 
-Distances on the unit flat torus `𝕋^d = ℝ^d / ℤ^d` are distances of classes, not of chosen
-representatives.
+Distances on the unit flat torus $`\mathbb{T}^d = \mathbb{R}^d / \mathbb{Z}^d` are distances of
+classes, not of chosen representatives.
 
-* **Hard-core set.** In `𝕋²` with `ε = 0.4`, the positions `π(0.05, 0)` and `π(0.95, 0)` are at
-  torus distance `0.1`, so the configuration is not in `hardCoreSet 0.4 2`
-  (`TauCeti.Examples.HardSphere.UnitTorus.dist_pt₀₅_pt₉₅`,
-  `TauCeti.Examples.HardSphere.UnitTorus.pairConfig_notMem_hardCoreSet`); the representatives
-  are at distance `0.9` and would wrongly be accepted
-  (`TauCeti.Examples.HardSphere.UnitTorus.norm_sub_representatives₉₅`).
-* **Contact normal.** In `𝕋²` with `ε = 0.3`, the positions `π(0.1, 0)` and `π(0.8, 0)` are in
-  contact with contact normal `(1, 0)`
-  (`TauCeti.Examples.HardSphere.UnitTorus.dist_pt₁_pt₈`,
-  `TauCeti.Examples.HardSphere.UnitTorus.contactNormal_pt₁_pt₈`); the difference of the
-  representatives is `(−0.7, 0)`, of length `0.7`
-  (`TauCeti.Examples.HardSphere.UnitTorus.norm_sub_representatives₈`).
-* **Packing needs `ε ≤ 2ρ`.** On the unit circle `𝕋¹` (`ρ = 1/2`, `ω_1 = 2`), with `ε = 3/2`
-  the packing threshold is `1/(2 · 3/4) = 2/3 < 1`, yet `hardCoreSet (3/2) 1` is everything
-  (`TauCeti.Examples.HardSphere.UnitTorus.packing_threshold_three_halves`); with
-  `ε = 1 = 2ρ` the threshold is `1 < 2` and `hardCoreSet 1 2` is empty
-  (`TauCeti.Examples.HardSphere.UnitTorus.hardCoreSet_one_two_eq_empty`).
+* *Hard-core set.* In $`\mathbb{T}^2` with $`\varepsilon = 0.4`, the positions $`\pi(0.05, 0)` and
+  $`\pi(0.95, 0)` are at torus distance $`0.1`, so the configuration is not in
+  $`\operatorname{hardCoreSet}(0.4, 2)`
+  ({forward}`TauCeti.Examples.HardSphere.UnitTorus.dist_pt₀₅_pt₉₅`,
+  {forward}`TauCeti.Examples.HardSphere.UnitTorus.pairConfig_notMem_hardCoreSet`); the
+  representatives are at distance $`0.9` and would wrongly be accepted
+  ({forward}`TauCeti.Examples.HardSphere.UnitTorus.norm_sub_representatives₉₅`).
+* *Contact normal.* In $`\mathbb{T}^2` with $`\varepsilon = 0.3`, the positions $`\pi(0.1, 0)` and
+  $`\pi(0.8, 0)` are in contact with contact normal $`(1, 0)`
+  ({forward}`TauCeti.Examples.HardSphere.UnitTorus.dist_pt₁_pt₈`,
+  {forward}`TauCeti.Examples.HardSphere.UnitTorus.contactNormal_pt₁_pt₈`); the difference of the
+  representatives is $`(-0.7, 0)`, of length $`0.7`
+  ({forward}`TauCeti.Examples.HardSphere.UnitTorus.norm_sub_representatives₈`).
+* *Packing needs $`\varepsilon \le 2\rho`.* On the unit circle $`\mathbb{T}^1` ($`\rho = 1/2`,
+  $`\omega_1 = 2`), with $`\varepsilon = 3/2` the packing threshold is $`1/(2 \cdot 3/4) = 2/3 < 1`,
+  yet $`\operatorname{hardCoreSet}(3/2, 1)` is everything
+  ({forward}`TauCeti.Examples.HardSphere.UnitTorus.packing_threshold_three_halves`); with
+  $`\varepsilon = 1 = 2\rho` the threshold is $`1 < 2` and $`\operatorname{hardCoreSet}(1, 2)` is
+  empty ({forward}`TauCeti.Examples.HardSphere.UnitTorus.hardCoreSet_one_two_eq_empty`).
 -/
 
 public section
@@ -45,11 +50,11 @@ open scoped ENNReal
 
 namespace TauCeti.Examples.HardSphere.UnitTorus
 
-/-- The class in `𝕋²` of the point `(a, 0)`. -/
+/-- The class in $`\mathbb{T}^2` of the point $`(a, 0)`. -/
 abbrev pt (a : ℝ) : UnitFlatTorus 2 :=
   LatticeTorus.mk (FlatTorus.lattice 2) !₂[a, 0]
 
-/-- `π(a, 0) − π(b, 0) = π(a − b + k, 0)` for every integer `k`. -/
+/-- $`\pi(a, 0) - \pi(b, 0) = \pi(a - b + k, 0)` for every integer {lean}`k`. -/
 theorem pt_sub_pt (a b : ℝ) (k : ℤ) : pt a - pt b = pt (a - b + k) := by
   rw [← map_sub, LatticeTorus.mk_eq_mk_iff]
   have h : !₂[a, 0] - !₂[b, 0] - !₂[a - b + k, (0 : ℝ)] =
@@ -58,7 +63,7 @@ theorem pt_sub_pt (a b : ℝ) (k : ℤ) : pt a - pt b = pt (a - b + k) := by
   rw [h]
   exact Submodule.smul_mem _ _ (by exact_mod_cast FlatTorus.single_mem_lattice 0 1)
 
-/-- For `|c| ≤ 1/2`, the class of `(c, 0)` has norm `|c|`. -/
+/-- For $`|c| \le 1/2`, the class of $`(c, 0)` has norm $`|c|`. -/
 theorem norm_pt {c : ℝ} (hc : |c| ≤ 1 / 2) : ‖pt c‖ = |c| := by
   rw [UnitFlatTorus.norm_mk_of_abs_le_half fun i ↦ by
     fin_cases i
@@ -66,24 +71,25 @@ theorem norm_pt {c : ℝ} (hc : |c| ≤ 1 / 2) : ‖pt c‖ = |c| := by
     · simp]
   exact EuclideanSpace.norm_toLp_vec2_zero c
 
-/-- **Check: torus distance.** `π(0.05, 0)` and `π(0.95, 0)` are at distance `0.1` in `𝕋²`. -/
+/-- *Check: torus distance.* $`\pi(0.05, 0)` and $`\pi(0.95, 0)` are at distance $`0.1` in
+$`\mathbb{T}^2`. -/
 theorem dist_pt₀₅_pt₉₅ : dist (pt (1 / 20)) (pt (19 / 20)) = 1 / 10 := by
   rw [dist_eq_norm, pt_sub_pt _ _ 1, norm_pt (by norm_num [abs_of_pos])]
   norm_num [abs_of_pos]
 
-/-- **Check: representatives give the wrong distance.** `‖(0.05, 0) − (0.95, 0)‖ = 0.9`. -/
+/-- *Check: representatives give the wrong distance.* $`\|(0.05, 0) - (0.95, 0)\| = 0.9`. -/
 theorem norm_sub_representatives₉₅ :
     ‖(!₂[1 / 20, 0] : EuclideanSpace ℝ (Fin 2)) - !₂[19 / 20, 0]‖ = 9 / 10 := by
   rw [show (!₂[1 / 20, 0] : EuclideanSpace ℝ (Fin 2)) - !₂[19 / 20, 0] = !₂[-(9 / 10), 0] by
     ext i; fin_cases i <;> norm_num, EuclideanSpace.norm_toLp_vec2_zero]
   norm_num
 
-/-- The configuration with positions `π(0.05, 0)` and `π(0.95, 0)` and zero velocities. -/
+/-- The configuration with positions $`\pi(0.05, 0)` and $`\pi(0.95, 0)` and zero velocities. -/
 def pairConfig : Fin 2 → UnitFlatTorus 2 × EuclideanSpace ℝ (Fin 2) :=
   ![(pt (1 / 20), 0), (pt (19 / 20), 0)]
 
-/-- **Check: not in the hard-core set.** With `ε = 0.4`, the configuration with positions
-`π(0.05, 0)` and `π(0.95, 0)` is not in `hardCoreSet 0.4 2`. -/
+/-- *Check: not in the hard-core set.* With $`\varepsilon = 0.4`, the configuration with positions
+$`\pi(0.05, 0)` and $`\pi(0.95, 0)` is not in $`\operatorname{hardCoreSet}(0.4, 2)`. -/
 theorem pairConfig_notMem_hardCoreSet : pairConfig ∉ _root_.HardSphere.hardCoreSet (2 / 5) 2 := by
   intro h
   have := _root_.HardSphere.mem_hardCoreSet_iff.1 h (show (0 : Fin 2) ≠ 1 by decide)
@@ -91,14 +97,14 @@ theorem pairConfig_notMem_hardCoreSet : pairConfig ∉ _root_.HardSphere.hardCor
   rw [dist_pt₀₅_pt₉₅] at this
   norm_num at this
 
-/-- **Check: contact on the torus.** `π(0.1, 0)` and `π(0.8, 0)` are at distance `0.3` in
-`𝕋²`. -/
+/-- *Check: contact on the torus.* $`\pi(0.1, 0)` and $`\pi(0.8, 0)` are at distance $`0.3` in
+$`\mathbb{T}^2`. -/
 theorem dist_pt₁_pt₈ : dist (pt (1 / 10)) (pt (4 / 5)) = 3 / 10 := by
   rw [dist_eq_norm, pt_sub_pt _ _ 1, norm_pt (by norm_num [abs_of_pos])]
   norm_num [abs_of_pos]
 
-/-- **Check: the contact normal on the torus.** With `ε = 0.3`, the contact normal of
-`π(0.1, 0)` and `π(0.8, 0)` is `(1, 0)`. -/
+/-- *Check: the contact normal on the torus.* With $`\varepsilon = 0.3`, the contact normal of
+$`\pi(0.1, 0)` and $`\pi(0.8, 0)` is $`(1, 0)`. -/
 theorem contactNormal_pt₁_pt₈ :
     contactNormal 2 (3 / 10) (pt (1 / 10)) (pt (4 / 5)) = !₂[1, 0] := by
   have hρ : ‖(!₂[3 / 10, 0] : EuclideanSpace ℝ (Fin 2))‖ₑ < radius 2 (UnitFlatTorus 2) := by
@@ -110,8 +116,8 @@ theorem contactNormal_pt₁_pt₈ :
     norm_num, pt, ← LatticeTorus.cover_eq, shortLift_cover hρ]
   ext i; fin_cases i <;> norm_num
 
-/-- **Check: representatives give the wrong normal.** `(0.1, 0) − (0.8, 0) = (−0.7, 0)`, of
-length `0.7`, not `ε = 0.3`. -/
+/-- *Check: representatives give the wrong normal.* $`(0.1, 0) - (0.8, 0) = (-0.7, 0)`, of
+length $`0.7`, not $`\varepsilon = 0.3`. -/
 theorem norm_sub_representatives₈ :
     (!₂[1 / 10, 0] : EuclideanSpace ℝ (Fin 2)) - !₂[4 / 5, 0] = !₂[-(7 / 10), 0] ∧
       ‖(!₂[-(7 / 10), 0] : EuclideanSpace ℝ (Fin 2))‖ = 7 / 10 := by
@@ -119,11 +125,12 @@ theorem norm_sub_representatives₈ :
   rw [EuclideanSpace.norm_toLp_vec2_zero]
   norm_num
 
-/-- Twice the injectivity radius of the unit circle `𝕋¹` is `1`. -/
+/-- Twice the injectivity radius of the unit circle $`\mathbb{T}^1` is $`1`. -/
 theorem two_mul_radius_circle : 2 * radius 1 (UnitFlatTorus 1) = 1 := by
   simp [UnitFlatTorus.radius_eq one_pos, ENNReal.mul_inv_cancel]
 
-/-- On the unit circle `𝕋¹` the packing threshold `vol / (ω_1 (ε/2))` is `1/ε`. -/
+/-- On the unit circle $`\mathbb{T}^1` the packing threshold
+$`\operatorname{vol} / (\omega_1 (\varepsilon/2))` is $`1/\varepsilon`. -/
 theorem volume_univ_div_circle {ε : ℝ} (hε : 0 < ε) :
     volume (univ : Set (UnitFlatTorus 1)) / (unitBallVolume 1 * ENNReal.ofReal (ε / 2) ^ 1) =
       ENNReal.ofReal (1 / ε) := by
@@ -131,8 +138,10 @@ theorem volume_univ_div_circle {ε : ℝ} (hε : 0 < ε) :
   simp [← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul, ENNReal.ofReal_inv_of_pos hε,
     mul_div_cancel₀]
 
-/-- **Check: packing needs `ε ≤ 2ρ`.** On the unit circle with `ε = 3/2 > 2ρ = 1`, the packing
-threshold `vol / (ω_1 (ε/2))` is `2/3 < 1`, yet `hardCoreSet (3/2) 1` is everything. -/
+/-- *Check: packing needs $`\varepsilon \le 2\rho`.* On the unit circle with
+$`\varepsilon = 3/2 > 2\rho = 1`, the packing threshold
+$`\operatorname{vol} / (\omega_1 (\varepsilon/2))` is $`2/3 < 1`, yet
+$`\operatorname{hardCoreSet}(3/2, 1)` is everything. -/
 theorem packing_threshold_three_halves :
     2 * radius 1 (UnitFlatTorus 1) < ENNReal.ofReal (3 / 2) ∧
       volume (univ : Set (UnitFlatTorus 1)) /
@@ -145,8 +154,9 @@ theorem packing_threshold_three_halves :
   · rw [volume_univ_div_circle (by norm_num)]
     norm_num
 
-/-- **Check: packing at `ε = 2ρ`.** On the unit circle with `ε = 1 = 2ρ`, the threshold is `1`,
-and no two positions are at distance at least `1`: `hardCoreSet 1 2` is empty. -/
+/-- *Check: packing at $`\varepsilon = 2\rho`.* On the unit circle with $`\varepsilon = 1 = 2\rho`,
+the threshold is $`1`, and no two positions are at distance at least $`1`:
+$`\operatorname{hardCoreSet}(1, 2)` is empty. -/
 theorem hardCoreSet_one_two_eq_empty :
     _root_.HardSphere.hardCoreSet (X := UnitFlatTorus 1) (V := EuclideanSpace ℝ (Fin 1)) 1 2 =
       ∅ := by

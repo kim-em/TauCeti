@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Replete
 public import TauCeti.CategoryTheory.Abelian.Tower.ProIsomorphism
 
+set_option doc.verso true
+
 /-!
 # Check: the torsion subtower of a pro-torsion tower of abelian groups
 
-For a tower `F` of abelian groups that is pro-`r`-torsion
-(`CategoryTheory.Functor.IsProTorsionBy`), the inclusion of the subtower `n ↦ F_n[r]` of
-`r`-torsion is a pro-isomorphism (`CategoryTheory.Functor.proIsomorphisms_kernel_ι_smul_id_iff`).
-Countable products of abelian groups are exact, so the inclusion induces isomorphisms on `lim` and
-on `lim¹`.
+For a tower $`F` of abelian groups that is pro-$`r`-torsion
+({name}`CategoryTheory.Functor.IsProTorsionBy`), the inclusion of the subtower $`n \mapsto F_n[r]`
+of $`r`-torsion is a pro-isomorphism
+({name}`CategoryTheory.Functor.proIsomorphisms_kernel_ι_smul_id_iff`). Countable products of abelian
+groups are exact, so the inclusion induces isomorphisms on $`\lim` and on $`\lim^1`.
 -/
 
 public section

@@ -11,11 +11,13 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Trivial
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Metric correction on the real line
 
-The correction of `d + a dx` for the constant metric is `d`, for every real `a`. For the
-varying metric `exp(2x)`, the correction of `d` is `d + dx`, and `exp(-x)` is a nowhere-zero
+The correction of $`d + a\,dx` for the constant metric is $`d`, for every real $`a`. For the
+varying metric $`\exp(2x)`, the correction of $`d` is $`d + dx`, and $`\exp(-x)` is a nowhere-zero
 parallel section. These are native covariant derivatives on native trivial vector bundles;
 the correction identities hold on arbitrary input sections. The existence examples also
 include arbitrary regularity, zero fibre rank, zero-dimensional base and an empty base.
@@ -37,13 +39,13 @@ instance flatConnection.contMDiffCovariantDerivative (n : ℕ∞ω) :
   inferInstanceAs (CovariantDerivative.ContMDiffCovariantDerivative
     (CovariantDerivative.trivial (I := 𝓘(ℝ)) (M := ℝ) ℝ) n)
 
-/-- The constant scalar endomorphism-valued one-form `a dx`. -/
+/-- The constant scalar endomorphism-valued one-form $`a\,dx`. -/
 def constantOneForm (a : ℝ) (x : ℝ) :
     ℝ →L[ℝ] TangentSpace 𝓘(ℝ) x →L[ℝ] ℝ :=
   a • StrongDual.smulRightL ℝ (TangentSpace 𝓘(ℝ) x) ℝ
     (NormedSpace.fromTangentSpace x).toContinuousLinearMap
 
-/-- The native connection `d + a dx` on the trivial real line. -/
+/-- The native connection $`d + a\,dx` on the trivial real line. -/
 def constantConnection (a : ℝ) := flatConnection.addOneForm (constantOneForm a)
 
 private theorem constantConnection_defect (a x u v : ℝ) (X : TangentSpace 𝓘(ℝ) x) :
@@ -150,7 +152,7 @@ instance metricLineVector : VectorBundle ℝ ℝ MetricLine :=
 instance metricLineSmoothBundle : ContMDiffVectorBundle ∞ ℝ MetricLine 𝓘(ℝ) :=
   inferInstanceAs (ContMDiffVectorBundle ∞ ℝ (Trivial ℝ ℝ) 𝓘(ℝ))
 
-/-- The smooth positive metric with squared length `exp(2x)`. -/
+/-- The smooth positive metric with squared length $`\exp(2x)`. -/
 def exponentialMetric : ContMDiffRiemannianMetric 𝓘(ℝ) ∞ ℝ MetricLine := scaledStandardMetric
 
 /-- The flat connection in the underlying trivialization, before metric correction. -/
@@ -244,7 +246,7 @@ private theorem exponentialFlatConnection_defect (x : ℝ) (u v : MetricLine x)
   simp only [mul_zero, zero_mul, sub_zero]
   ring
 
-/-- For the metric `exp(2x)`, correcting the flat connection adds the one-form `dx`.
+/-- For the metric $`\exp(2x)`, correcting the flat connection adds the one-form $`dx`.
 The formula holds on all sections, including nondifferentiable sections. -/
 theorem exponentialFlatConnection_metricCorrected_apply (u : Π x, MetricLine x) (x : ℝ)
     (X : TangentSpace 𝓘(ℝ) x) :
@@ -266,13 +268,13 @@ example : exponentialFlatConnection.metricCorrected.ContMDiffCovariantDerivative
     .of_le (show (∞ : ℕ∞ω) + 1 ≤ ∞ by simp)
   infer_instance
 
-/-- The nowhere-zero section `exp(-x)`, parallel for the corrected exponential metric. -/
+/-- The nowhere-zero section $`\exp(-x)`, parallel for the corrected exponential metric. -/
 def parallelSection (y : ℝ) : MetricLine y := Real.exp (-y)
 
 /-- The parallel section vanishes nowhere. -/
 theorem parallelSection_ne_zero (x : ℝ) : parallelSection x ≠ 0 := Real.exp_ne_zero _
 
-/-- The section `exp(-x)` is parallel for the corrected connection. -/
+/-- The section $`\exp(-x)` is parallel for the corrected connection. -/
 theorem parallelSection_parallel (x : ℝ) (X : TangentSpace 𝓘(ℝ) x) :
     exponentialFlatConnection.metricCorrected parallelSection x X = 0 := by
   apply MetricLine.toReal_injective

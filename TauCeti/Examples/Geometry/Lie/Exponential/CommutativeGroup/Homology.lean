@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Homology
 
+set_option doc.verso true
+
 /-!
 # Checks for the first homology of a connected commutative Lie group
 
-Two consequences of the identification `TauCeti.lieExpFirstHomologyEquiv : H₁(G; ℤ) ≃ₗ[ℤ] ker exp`
-for a connected commutative real Lie group `G`:
+Two consequences of the identification {name}`TauCeti.lieExpFirstHomologyEquiv`, a
+$`\mathbb{Z}`-linear equivalence $`H_1(G; \mathbb{Z}) \simeq_{\mathbb{Z}} \ker \exp`, for a
+connected commutative real Lie group $`G`:
 
-* multiplication by two on `G` acts as `λ ↦ 2λ` on the lattice;
-* in dimension zero the Lie algebra and the lattice are zero, so `H₁(G; ℤ)` is zero.
+* multiplication by two on $`G` acts as $`\lambda \mapsto 2\lambda` on the lattice;
+* in dimension zero the Lie algebra and the lattice are zero, so $`H_1(G; \mathbb{Z})` is zero.
 -/
 
 public section

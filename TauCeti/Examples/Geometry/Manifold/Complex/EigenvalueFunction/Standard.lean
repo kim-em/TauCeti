@@ -9,17 +9,21 @@ public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.Standard
 public import TauCeti.Analysis.Complex.QuadraticLeviForm
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
+set_option doc.verso true
+
 /-!
 # Examples: eigenvalue functions and the complex Laplacian of the standard metric
 
-Relative to the standard Hermitian metric `ω` of a complex inner product space, as a Hermitian
+Relative to the standard Hermitian metric $`\omega` of a complex inner product space, as a Hermitian
 metric on the complex manifold modelled on itself:
 
-* `λ_ω[i∂∂bar |z|²] = 2e` and `Δ_ω |z|² = 2n`, and relative to `2ω` the same form has
-  `λ_{2ω}[i∂∂bar |z|²] = e`: doubling the metric halves the eigenvalues;
-* on `ℂⁿ⁺¹`, `λ_ω[i∂∂bar |z₁|²] = (2, 0, …, 0)`;
-* on `ℂⁿ⁺¹`, `Δ_ω (x₁²) = 1` for `x₁ = Re z₁`, half the Euclidean Laplacian `2`;
-* the pluriharmonic `Re z₁²` has `Δ_ω (Re z₁²) = 0`.
+* $`\lambda_{\omega}[i\partial\bar\partial |z|^2] = 2e` and $`\Delta_{\omega} |z|^2 = 2n`, and
+  relative to $`2\omega` the same form has $`\lambda_{2\omega}[i\partial\bar\partial |z|^2] = e`:
+  doubling the metric halves the eigenvalues;
+* on $`\mathbb{C}^{n+1}`, $`\lambda_{\omega}[i\partial\bar\partial |z_1|^2] = (2, 0, \ldots, 0)`;
+* on $`\mathbb{C}^{n+1}`, $`\Delta_{\omega} (x_1^2) = 1` for $`x_1 = \operatorname{Re} z_1`, half
+  the Euclidean Laplacian $`2`;
+* the pluriharmonic $`\operatorname{Re} z_1^2` has $`\Delta_{\omega}(\operatorname{Re} z_1^2) = 0`.
 -/
 
 public section
@@ -33,7 +37,7 @@ section NormSq
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
 
-/-- `λ_ω[i∂∂bar |z|²] = 2e`. -/
+/-- $`\lambda_{\omega}[i\partial\bar\partial |z|^2] = 2e`. -/
 theorem relEigenvalueFunction_norm_sq (x : V) :
     relEigenvalueFunction V (standardHermitianMetric V) 0 (fun z ↦ ‖z‖ ^ 2) x = fun _ ↦ 2 := by
   have h : ((2 : ℂ) • leviForm (fun z : V ↦ ‖z‖ ^ 2) x).IsSymm := by

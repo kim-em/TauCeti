@@ -9,27 +9,30 @@ public import TauCeti.Combinatorics.Graph.Serre.AddEdge
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.SpanningTree
 public import TauCeti.Combinatorics.Graph.Serre.Multigraph
 
+set_option doc.verso true
+
 /-!
 # Cycle modules of graphs with isolated vertices
 
 This file computes the cycle ranks, the number of components and the spanning forests of four
 small graphs whose darts are all loops, none of which is connected except the single vertex:
 
-* the one-petal rose with an isolated vertex adjoined, `(noEdge Bool).addEdge false false`;
-* two isolated vertices, `noEdge Bool`;
-* the empty graph, `noEdge PEmpty`;
-* a single vertex, `noEdge PUnit`.
+* the one-petal rose with an isolated vertex adjoined,
+  $`\operatorname{addEdge}(\operatorname{noEdge}(\mathrm{Bool}), \mathrm{false}, \mathrm{false})`;
+* two isolated vertices, $`\operatorname{noEdge}(\mathrm{Bool})`;
+* the empty graph, $`\operatorname{noEdge}(\mathrm{PEmpty})`;
+* a single vertex, {forward_lean}`noEdge PUnit`.
 
 In each case the cycle rank plus the number of vertices is the number of edges plus the number of
-components, without a connectedness hypothesis: `1 + 2 = 1 + 2`, `0 + 2 = 0 + 2` and `0 + 0 = 0 + 0`
-for the first three. The empty set of darts is their spanning forest, and none of the first three
-has a spanning tree.
+components, without a connectedness hypothesis: $`1 + 2 = 1 + 2`, $`0 + 2 = 0 + 2` and
+$`0 + 0 = 0 + 0` for the first three. The empty set of darts is their spanning forest, and none of
+the first three has a spanning tree.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §2.2 (incidence boundaries) and Chapter 3, p. 187 (cycles of
+* A. Hatcher, _Algebraic Topology_, §2.2 (incidence boundaries) and Chapter 3, p. 187 (cycles of
   graphs, componentwise).
-* R. Diestel, *Graph Theory*, §1.9 (cycle spaces).
+* R. Diestel, _Graph Theory_, §1.9 (cycle spaces).
 -/
 
 public section

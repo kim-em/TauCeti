@@ -8,17 +8,20 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.GoodTorusSizes
 import Mathlib.Analysis.Real.Pi.Bounds
 
+set_option doc.verso true
+
 /-!
 # Regression examples: good torus sizes
 
-* `θ = π/2`: no even `n` is a good torus size (`j = n/2` gives distance `0`), and every odd `n`
-  is one, since the nearest `πj/n` is at distance `π/(2n) > n^{-3/2}`. So the "`n` or `n + 2`" of
-  Gorin's Lemma 4.7 (*Lectures on random lozenge tilings*, 2021) fails at `θ = π/2`, while
-  "`n` or `n + 1`" holds.
-* `θ = 2π/3`: `3` is not a good torus size (`j = 2`), and `4` is one, since
-  `min_j |2π/3 - πj/4| = π/12 > 1/8`.
-* `θ = 0.1`: neither `188` nor `189` is a good torus size, through `j = 6` in both cases. How large
-  `n` must be in `TauCeti.eventually_mem_goodTorusSizes_or_add_one` depends on `θ`.
+* $`\theta = \pi/2`: no even $`n` is a good torus size ($`j = n/2` gives distance $`0`), and every
+  odd $`n` is one, since the nearest $`\pi j/n` is at distance $`\pi/(2n) > n^{-3/2}`. So the "$`n`
+  or $`n + 2`" of Gorin's Lemma 4.7 (_Lectures on random lozenge tilings_, 2021) fails at
+  $`\theta = \pi/2`, while "$`n` or $`n + 1`" holds.
+* $`\theta = 2\pi/3`: $`3` is not a good torus size ($`j = 2`), and $`4` is one, since
+  $`\min_j |2\pi/3 - \pi j/4| = \pi/12 > 1/8`.
+* $`\theta = 0.1`: neither $`188` nor $`189` is a good torus size, through $`j = 6` in both cases.
+  How large $`n` must be in {name}`TauCeti.eventually_mem_goodTorusSizes_or_add_one` depends on
+  $`\theta`.
 -/
 
 public section
@@ -27,7 +30,7 @@ open Real
 
 namespace TauCeti.Examples.GoodTorusSizes
 
-/-- No even number is a good torus size for `θ = π/2`. -/
+/-- No even number is a good torus size for $`\theta = \pi/2`. -/
 theorem two_mul_notMem_goodTorusSizes_pi_div_two (n : ℕ) :
     2 * n ∉ goodTorusSizes (π / 2) := by
   intro hm
@@ -38,7 +41,7 @@ theorem two_mul_notMem_goodTorusSizes_pi_div_two (n : ℕ) :
     abs_zero] at this
   exact this.not_ge (by positivity)
 
-/-- Every odd number is a good torus size for `θ = π/2`. -/
+/-- Every odd number is a good torus size for $`\theta = \pi/2`. -/
 theorem mem_goodTorusSizes_pi_div_two_of_odd {n : ℕ} (hn : Odd n) :
     n ∈ goodTorusSizes (π / 2) := by
   have h1 : 1 ≤ n := hn.pos
@@ -58,7 +61,7 @@ theorem mem_goodTorusSizes_pi_div_two_of_odd {n : ℕ} (hn : Odd n) :
   have hA : 1 ≤ |(((n : ℤ) - 2 * j : ℤ) : ℝ)| * √n := one_le_mul_of_one_le_of_one_le hodd hs
   nlinarith [pi_gt_three, mul_le_mul_of_nonneg_left hA (by positivity : 0 ≤ π * n)]
 
-/-- `3` is not a good torus size for `θ = 2π/3`. -/
+/-- $`3` is not a good torus size for $`\theta = 2\pi/3`. -/
 theorem three_notMem_goodTorusSizes_two_pi_div_three : 3 ∉ goodTorusSizes (2 * π / 3) := by
   intro hm
   obtain ⟨-, h⟩ := mem_goodTorusSizes.1 hm
@@ -66,7 +69,7 @@ theorem three_notMem_goodTorusSizes_two_pi_div_three : 3 ∉ goodTorusSizes (2 *
   rw [show 2 * π / 3 - π * ((2 : ℤ) : ℝ) / ((3 : ℕ) : ℝ) = 0 by push_cast; ring, abs_zero] at this
   exact this.not_ge (by positivity)
 
-/-- `4` is a good torus size for `θ = 2π/3`. -/
+/-- $`4` is a good torus size for $`\theta = 2\pi/3`. -/
 theorem four_mem_goodTorusSizes_two_pi_div_three : 4 ∈ goodTorusSizes (2 * π / 3) := by
   refine mem_goodTorusSizes.2 ⟨by norm_num, fun j => ?_⟩
   have hne : (1 : ℝ) ≤ |((8 - 3 * j : ℤ) : ℝ)| := by
@@ -81,7 +84,7 @@ theorem four_mem_goodTorusSizes_two_pi_div_three : 4 ∈ goodTorusSizes (2 * π 
   push_cast at hne ⊢
   nlinarith [pi_gt_three]
 
-/-- `188` is not a good torus size for `θ = 0.1`. -/
+/-- $`188` is not a good torus size for $`\theta = 0.1`. -/
 theorem notMem_goodTorusSizes_one_eighty_eight : 188 ∉ goodTorusSizes 0.1 := by
   intro hm
   obtain ⟨-, h⟩ := mem_goodTorusSizes.1 hm
@@ -97,7 +100,7 @@ theorem notMem_goodTorusSizes_one_eighty_eight : 188 ∉ goodTorusSizes 0.1 := b
   push_cast at this hs hs0
   nlinarith [pi_lt_d4]
 
-/-- `189` is not a good torus size for `θ = 0.1`. -/
+/-- $`189` is not a good torus size for $`\theta = 0.1`. -/
 theorem notMem_goodTorusSizes_one_eighty_nine : 189 ∉ goodTorusSizes 0.1 := by
   intro hm
   obtain ⟨-, h⟩ := mem_goodTorusSizes.1 hm

@@ -9,57 +9,79 @@ public import TauCeti.Geometry.Symplectic.Complex.Line
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Area
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the Wirtinger inequality and the energy–area chain on the complex line
 
-For a compatible pair `(ω, J)` with metric `g = ω(·, J ·)`, the partial derivatives of a map `u`
-from the standard complex line satisfy the pointwise chain
+For a compatible pair $`(\omega, J)` with metric $`g = \omega(\cdot, J \cdot)`, the partial
+derivatives of a map $`u` from the standard complex line satisfy the pointwise chain
 
-`½ |du|² ≥ |∂ₛu ∧ ∂ₜu|_g ≥ ω(∂ₛu, ∂ₜu)`
+$`\tfrac{1}{2} |du|^2 \ge |\partial_s u \land \partial_t u|_g \ge \omega(\partial_s u, \partial_t u)`
 
-(`TauCeti.SymplecticForm.two_mul_wedgeNorm_le_stdComplexLineEnergyDensity`,
-`TauCeti.SymplecticForm.Compatible.apply_le_wedgeNorm`). The first inequality is an equality exactly
-when `du` is conformal, the second exactly when `du` has rank at most one or its image plane is a
-`J`-complex line with its complex orientation, and both together exactly when `∂ₜu = J ∂ₛu`. This
-file tests these statements and their equality cases on explicit vectors and maps into `ℂ`, with
-the standard area form `ω = dx ∧ dy` (`TauCeti.stdComplexSymplecticForm`), `J = i` and the
-Euclidean metric. The energy density `TauCeti.SymplecticForm.stdComplexLineEnergyDensity` is the
-full `|du|²`, so `½ |du|²` is half of it. On `ℂ` the energy density is `|∂ₛu|² + |∂ₜu|²`
-(`TauCeti.stdComplexSymplecticForm_stdComplexLineEnergyDensity`) and the metric area is `|ω|`
-(`TauCeti.stdComplexSymplecticForm_wedgeNorm`).
+({name}`TauCeti.SymplecticForm.two_mul_wedgeNorm_le_stdComplexLineEnergyDensity`,
+{name}`TauCeti.SymplecticForm.Compatible.apply_le_wedgeNorm`). The first inequality is an equality
+exactly when $`du` is conformal, the second exactly when $`du` has rank at most one or its image
+plane is a $`J`-complex line with its complex orientation, and both together exactly when
+$`\partial_t u = J \partial_s u`. This file tests these statements and their equality cases on
+explicit vectors and maps into $`\mathbb{C}`, with the standard area form $`\omega = dx \land dy`
+({name}`TauCeti.stdComplexSymplecticForm`), $`J = i` and the Euclidean metric. The energy density
+{name}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity` is the full $`|du|^2`, so
+$`\tfrac{1}{2} |du|^2` is half of it. On $`\mathbb{C}` the energy density is
+$`|\partial_s u|^2 + |\partial_t u|^2`
+({name}`TauCeti.stdComplexSymplecticForm_stdComplexLineEnergyDensity`) and the metric area is
+$`|\omega|` ({name}`TauCeti.stdComplexSymplecticForm_wedgeNorm`).
 
-* **Witnesses for the Wirtinger equality case.** For `v = 1` the vector `w = i` gives the equality
-  `ω(v, w) = 1 = |v ∧ w|`, with `w = 0 v + 1 J v` (`stdComplexSymplecticForm_one_I`). The vector
-  `w = -i` gives `ω(v, w) = -1 < 1 = |v ∧ w|` (`stdComplexSymplecticForm_one_neg_I`), although
-  `-i = 0 v + 1 (-J) v`: the equality planes of `-J` are not those of `J`. The vector `w = 1 + i`
-  gives the equality `ω(v, w) = 1 = |v ∧ w|`, with `w = v + J v`, although `g(v, w) = 1 ≠ 0`
-  (`stdComplexSymplecticForm_one_one_add_I`): equality does not force `w ⊥ v`.
-* **The map `u(s, t) = s`.** Its energy density is `1`, so `½ |du|² = 1 / 2`, while its metric and
-  symplectic areas are `0` (`fderiv_ofReal_fst_densities`). The second inequality is an equality
-  at rank one while the first is strict, and `∂ₜu = 0 ≠ i = J ∂ₛu`
-  (`not_isComplexLinearMap_fderiv_ofReal_fst`).
-* **Constant maps.** All three densities vanish and the differential is complex linear
-  (`fderiv_const_densities`).
-* **The map `z ↦ z²`.** Here `∂ₛu = 2 z` and `∂ₜu = 2 i z`, and
-  `½ |du|² = |∂ₛu ∧ ∂ₜu| = ω(∂ₛu, ∂ₜu) = 4 |z|²` at every point (`fderiv_sq_densities`).
-* **The map `z ↦ conj z`.** Here `∂ₛu = 1` and `∂ₜu = -i = -J ∂ₛu`, so
-  `½ |du|² = |∂ₛu ∧ ∂ₜu| = 1` but `ω(∂ₛu, ∂ₜu) = -1` (`fderiv_conj_densities`): the image
-  planes are complex lines with the opposite orientation. Integrated over any measure `μ`, energy
-  and metric area both equal the mass of `μ`, while the positive part of `u^*ω` integrates to zero
-  (`stdComplexLineEnergy_fderiv_conj`, `stdComplexLineArea_fderiv_conj`,
-  `lintegral_symplecticForm_fderiv_conj`). The orientation clause of the Wirtinger equality case
-  is what separates `conj z` from `z`.
-* **The map `x + i y ↦ x + 2 i y`.** Here `∂ₛu = 1` and `∂ₜu = 2 i = 2 J ∂ₛu`, so
-  `|∂ₛu ∧ ∂ₜu| = 2 = ω(∂ₛu, ∂ₜu)`, the image planes being `J`-complex with their complex
-  orientation, but `½ |du|² = 5 / 2 > 2` (`fderiv_stretch_densities`), and `u` is not
-  `J`-holomorphic (`not_isComplexLinearMap_fderiv_stretch`). So the two equality cases are
-  distinct: area equality without energy equality.
+* *Witnesses for the Wirtinger equality case.* For $`v = 1` the vector $`w = i` gives the equality
+  $`\omega(v, w) = 1 = |v \land w|`, with $`w = 0 v + 1 J v`
+  ({forward (full := TauCeti.Examples.Wirtinger.stdComplexSymplecticForm_one_I)}`stdComplexSymplecticForm_one_I`).
+  The vector $`w = -i` gives $`\omega(v, w) = -1 < 1 = |v \land w|`
+  ({forward (full := TauCeti.Examples.Wirtinger.stdComplexSymplecticForm_one_neg_I)}`stdComplexSymplecticForm_one_neg_I`),
+  although $`-i = 0 v + 1 (-J) v`: the equality planes of $`-J` are not those of $`J`. The vector
+  $`w = 1 + i` gives the equality $`\omega(v, w) = 1 = |v \land w|`, with $`w = v + J v`, although
+  $`g(v, w) = 1 \ne 0`
+  ({forward (full := TauCeti.Examples.Wirtinger.stdComplexSymplecticForm_one_one_add_I)}`stdComplexSymplecticForm_one_one_add_I`):
+  equality does not force $`w \bot v`.
+* *The map $`u(s, t) = s`.* Its energy density is $`1`, so $`\tfrac{1}{2} |du|^2 = 1 / 2`, while its
+  metric and symplectic areas are $`0`
+  ({forward (full := TauCeti.Examples.Wirtinger.fderiv_ofReal_fst_densities)}`fderiv_ofReal_fst_densities`).
+  The second inequality is an equality at rank one while the first is strict, and
+  $`\partial_t u = 0 \ne i = J \partial_s u`
+  ({forward (full := TauCeti.Examples.Wirtinger.not_isComplexLinearMap_fderiv_ofReal_fst)}`not_isComplexLinearMap_fderiv_ofReal_fst`).
+* *Constant maps.* All three densities vanish and the differential is complex linear
+  ({forward (full := TauCeti.Examples.Wirtinger.fderiv_const_densities)}`fderiv_const_densities`).
+* *The map $`z \mapsto z^2`.* Here $`\partial_s u = 2 z` and $`\partial_t u = 2 i z`, and
+  $`\tfrac{1}{2} |du|^2 = |\partial_s u \land \partial_t u| = \omega(\partial_s u, \partial_t u) = 4 |z|^2`
+  at every point
+  ({forward (full := TauCeti.Examples.Wirtinger.fderiv_sq_densities)}`fderiv_sq_densities`).
+* *The map $`z \mapsto \operatorname{conj}(z)`.* Here $`\partial_s u = 1` and
+  $`\partial_t u = -i = -J \partial_s u`, so
+  $`\tfrac{1}{2} |du|^2 = |\partial_s u \land \partial_t u| = 1` but
+  $`\omega(\partial_s u, \partial_t u) = -1`
+  ({forward (full := TauCeti.Examples.Wirtinger.fderiv_conj_densities)}`fderiv_conj_densities`): the
+  image planes are complex lines with the opposite orientation. Integrated over any measure $`\mu`,
+  energy and metric area both equal the mass of $`\mu`, while the positive part of $`u^*\omega`
+  integrates to zero
+  ({forward (full := TauCeti.Examples.Wirtinger.stdComplexLineEnergy_fderiv_conj)}`stdComplexLineEnergy_fderiv_conj`,
+  {forward (full := TauCeti.Examples.Wirtinger.stdComplexLineArea_fderiv_conj)}`stdComplexLineArea_fderiv_conj`,
+  {forward (full := TauCeti.Examples.Wirtinger.lintegral_symplecticForm_fderiv_conj)}`lintegral_symplecticForm_fderiv_conj`).
+  The orientation clause of the Wirtinger equality case is what separates $`\operatorname{conj}(z)`
+  from $`z`.
+* *The map $`x + i y \mapsto x + 2 i y`.* Here $`\partial_s u = 1` and
+  $`\partial_t u = 2 i = 2 J \partial_s u`, so
+  $`|\partial_s u \land \partial_t u| = 2 = \omega(\partial_s u, \partial_t u)`, the image planes
+  being $`J`-complex with their complex orientation, but $`\tfrac{1}{2} |du|^2 = 5 / 2 > 2`
+  ({forward (full := TauCeti.Examples.Wirtinger.fderiv_stretch_densities)}`fderiv_stretch_densities`),
+  and $`u` is not $`J`-holomorphic
+  ({forward (full := TauCeti.Examples.Wirtinger.not_isComplexLinearMap_fderiv_stretch)}`not_isComplexLinearMap_fderiv_stretch`).
+  So the two equality cases are distinct: area equality without energy equality.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Lemma 2.2.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Lemma 2.2.1.
 -/
 
 public section
@@ -71,8 +93,8 @@ open scoped ComplexConjugate
 
 /-! ### Witnesses for the equality case of the Wirtinger inequality -/
 
-/-- For `v = 1` and `w = i` the Wirtinger inequality is the equality `ω(v, w) = 1 = |v ∧ w|`, and
-`w = 0 v + 1 J v`. -/
+/-- For $`v = 1` and $`w = i` the Wirtinger inequality is the equality
+$`\omega(v, w) = 1 = |v \land w|`, and $`w = 0 v + 1 J v`. -/
 theorem stdComplexSymplecticForm_one_I :
     stdComplexSymplecticForm 1 I = 1 ∧
       stdComplexSymplecticForm.wedgeNorm (AlmostComplexStructure.ofComplexModule ℂ) 1 I = 1 ∧
@@ -81,9 +103,9 @@ theorem stdComplexSymplecticForm_one_I :
   · simp
   · simp [AlmostComplexStructure.ofComplexModule_apply]
 
-/-- For `v = 1` and `w = -i` the Wirtinger inequality is strict, `ω(v, w) = -1 < 1 = |v ∧ w|`,
-although `w = 0 v + 1 (-J) v`: the equality planes `(v, -J v)` of `-J` are not equality planes
-for `J`. -/
+/-- For $`v = 1` and $`w = -i` the Wirtinger inequality is strict,
+$`\omega(v, w) = -1 < 1 = |v \land w|`, although $`w = 0 v + 1 (-J) v`: the equality planes
+$`(v, -J v)` of $`-J` are not equality planes for $`J`. -/
 theorem stdComplexSymplecticForm_one_neg_I :
     stdComplexSymplecticForm 1 (-I) = -1 ∧
       stdComplexSymplecticForm.wedgeNorm (AlmostComplexStructure.ofComplexModule ℂ) 1 (-I) = 1 ∧
@@ -92,7 +114,7 @@ theorem stdComplexSymplecticForm_one_neg_I :
   · simp
   · simp [AlmostComplexStructure.ofComplexModule_apply]
 
-/-- For `v = 1` the Wirtinger inequality is not an equality at `w = -i`. -/
+/-- For $`v = 1` the Wirtinger inequality is not an equality at $`w = -i`. -/
 theorem stdComplexSymplecticForm_one_neg_I_lt_wedgeNorm :
     stdComplexSymplecticForm 1 (-I) <
       stdComplexSymplecticForm.wedgeNorm (AlmostComplexStructure.ofComplexModule ℂ) 1 (-I) := by
@@ -100,9 +122,9 @@ theorem stdComplexSymplecticForm_one_neg_I_lt_wedgeNorm :
   rw [h₁, h₂]
   norm_num
 
-/-- For `v = 1` and `w = 1 + i` the Wirtinger inequality is the equality
-`ω(v, w) = 1 = |v ∧ w|`, with `w = 1 v + 1 J v`, although `g(v, w) = 1`: the equality case does
-not force `w` to be orthogonal to `v`. -/
+/-- For $`v = 1` and $`w = 1 + i` the Wirtinger inequality is the equality
+$`\omega(v, w) = 1 = |v \land w|`, with $`w = 1 v + 1 J v`, although $`g(v, w) = 1`: the equality
+case does not force $`w` to be orthogonal to $`v`. -/
 theorem stdComplexSymplecticForm_one_one_add_I :
     stdComplexSymplecticForm 1 (1 + I) = 1 ∧
       stdComplexSymplecticForm.wedgeNorm (AlmostComplexStructure.ofComplexModule ℂ) 1 (1 + I) =
@@ -115,9 +137,9 @@ theorem stdComplexSymplecticForm_one_one_add_I :
   · simp
   · simp [AlmostComplexStructure.ofComplexModule_apply]
 
-/-! ### The map `u(s, t) = s` -/
+/-! ### The map $`u(s, t) = s` -/
 
-/-- The partial derivatives of `u(s, t) = s` are `∂ₛu = 1` and `∂ₜu = 0`. -/
+/-- The partial derivatives of $`u(s, t) = s` are $`\partial_s u = 1` and $`\partial_t u = 0`. -/
 private lemma fderiv_ofReal_fst_apply (p : ℝ × ℝ) :
     fderiv ℝ (fun q : ℝ × ℝ => (q.1 : ℂ)) p stdComplexLineReal = 1 ∧
       fderiv ℝ (fun q : ℝ × ℝ => (q.1 : ℂ)) p stdComplexLineImag = 0 := by
@@ -126,9 +148,10 @@ private lemma fderiv_ofReal_fst_apply (p : ℝ × ℝ) :
     (ofRealCLM.comp (ContinuousLinearMap.fst ℝ ℝ ℝ)).fderiv
   simp [h, stdComplexLineReal_eq, stdComplexLineImag_eq]
 
-/-- For `u(s, t) = s` the energy density `|du|²` is `1`, so `½ |du|² = 1 / 2`, while the metric
-area `|∂ₛu ∧ ∂ₜu|` and the symplectic area `ω(∂ₛu, ∂ₜu)` are `0`: the second inequality of the
-chain is an equality at rank one, the first is strict. -/
+/-- For $`u(s, t) = s` the energy density $`|du|^2` is $`1`, so $`\tfrac{1}{2} |du|^2 = 1 / 2`,
+while the metric area $`|\partial_s u \land \partial_t u|` and the symplectic area
+$`\omega(\partial_s u, \partial_t u)` are $`0`: the second inequality of the chain is an equality at
+rank one, the first is strict. -/
 theorem fderiv_ofReal_fst_densities (p : ℝ × ℝ) :
     stdComplexSymplecticForm.stdComplexLineEnergyDensity
         (AlmostComplexStructure.ofComplexModule ℂ)
@@ -146,7 +169,8 @@ theorem fderiv_ofReal_fst_densities (p : ℝ × ℝ) :
   · simp [hs, ht]
   · simp [hs, ht]
 
-/-- The differential of `u(s, t) = s` is not complex linear: `∂ₜu = 0 ≠ i = J ∂ₛu`. -/
+/-- The differential of $`u(s, t) = s` is not complex linear:
+$`\partial_t u = 0 \ne i = J \partial_s u`. -/
 theorem not_isComplexLinearMap_fderiv_ofReal_fst (p : ℝ × ℝ) :
     ¬ IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.ofComplexModule ℂ)
@@ -160,7 +184,7 @@ theorem not_isComplexLinearMap_fderiv_ofReal_fst (p : ℝ × ℝ) :
 /-! ### Constant maps -/
 
 /-- For a constant map all three densities vanish, and its differential is complex linear: the
-combined equality case `∂ₜu = J ∂ₛu` includes rank zero. -/
+combined equality case $`\partial_t u = J \partial_s u` includes rank zero. -/
 theorem fderiv_const_densities (c : ℂ) (p : ℝ × ℝ) :
     stdComplexSymplecticForm.stdComplexLineEnergyDensity
         (AlmostComplexStructure.ofComplexModule ℂ)
@@ -180,9 +204,10 @@ theorem fderiv_const_densities (c : ℂ) (p : ℝ × ℝ) :
   · rw [isComplexLinearMap_stdComplexLine_iff]
     simp
 
-/-! ### The map `z ↦ z²` -/
+/-! ### The map $`z \mapsto z^2` -/
 
-/-- The partial derivatives of `z ↦ z²`, with `z = s + i t`, are `∂ₛu = 2 z` and `∂ₜu = 2 i z`. -/
+/-- The partial derivatives of $`z \mapsto z^2`, with $`z = s + i t`, are $`\partial_s u = 2 z` and
+$`\partial_t u = 2 i z`. -/
 private lemma fderiv_sq_apply (p : ℝ × ℝ) :
     fderiv ℝ (fun q : ℝ × ℝ => equivRealProdCLM.symm q ^ 2) p stdComplexLineReal =
         2 * equivRealProdCLM.symm p ∧
@@ -198,8 +223,9 @@ private lemma fderiv_sq_apply (p : ℝ × ℝ) :
   · simp
     ring
 
-/-- For the holomorphic map `z ↦ z²` the whole chain is an equality,
-`½ |du|² = |∂ₛu ∧ ∂ₜu| = ω(∂ₛu, ∂ₜu) = 4 |z|²`, at every point `z = s + i t`. -/
+/-- For the holomorphic map $`z \mapsto z^2` the whole chain is an equality,
+$`\tfrac{1}{2} |du|^2 = |\partial_s u \land \partial_t u| = \omega(\partial_s u, \partial_t u) = 4 |z|^2`,
+at every point $`z = s + i t`. -/
 theorem fderiv_sq_densities (p : ℝ × ℝ) :
     stdComplexSymplecticForm.stdComplexLineEnergyDensity
         (AlmostComplexStructure.ofComplexModule ℂ)
@@ -227,9 +253,10 @@ theorem fderiv_sq_densities (p : ℝ × ℝ) :
   · rw [hs, ht, stdComplexSymplecticForm_wedgeNorm, hω, abs_of_nonneg (by positivity)]
   · rw [hs, ht, hω]
 
-/-! ### The map `z ↦ conj z` -/
+/-! ### The map $`z \mapsto \operatorname{conj}(z)` -/
 
-/-- The partial derivatives of `z ↦ conj z` are `∂ₛu = 1` and `∂ₜu = -i`. -/
+/-- The partial derivatives of $`z \mapsto \operatorname{conj}(z)` are $`\partial_s u = 1` and
+$`\partial_t u = -i`. -/
 private lemma fderiv_conj_apply (p : ℝ × ℝ) :
     fderiv ℝ (fun q : ℝ × ℝ => conj (equivRealProdCLM.symm q)) p stdComplexLineReal = 1 ∧
       fderiv ℝ (fun q : ℝ × ℝ => conj (equivRealProdCLM.symm q)) p stdComplexLineImag = -I := by
@@ -238,8 +265,10 @@ private lemma fderiv_conj_apply (p : ℝ × ℝ) :
     ((conjCLE : ℂ →L[ℝ] ℂ).comp (equivRealProdCLM.symm : ℝ × ℝ →L[ℝ] ℂ)).fderiv
   simp [h]
 
-/-- For the antiholomorphic map `z ↦ conj z`, `½ |du|² = |∂ₛu ∧ ∂ₜu| = 1` but `ω(∂ₛu, ∂ₜu) = -1`:
-the first inequality of the chain is an equality and the second is not. -/
+/-- For the antiholomorphic map $`z \mapsto \operatorname{conj}(z)`,
+$`\tfrac{1}{2} |du|^2 = |\partial_s u \land \partial_t u| = 1` but
+$`\omega(\partial_s u, \partial_t u) = -1`: the first inequality of the chain is an equality and the
+second is not. -/
 theorem fderiv_conj_densities (p : ℝ × ℝ) :
     stdComplexSymplecticForm.stdComplexLineEnergyDensity
         (AlmostComplexStructure.ofComplexModule ℂ)
@@ -259,8 +288,8 @@ theorem fderiv_conj_densities (p : ℝ × ℝ) :
   · simp [hs, ht]
   · simp [hs, ht]
 
-/-- The image planes of `z ↦ conj z` are complex lines with the opposite orientation:
-`∂ₜu = -J ∂ₛu`. -/
+/-- The image planes of $`z \mapsto \operatorname{conj}(z)` are complex lines with the opposite
+orientation: $`\partial_t u = -J \partial_s u`. -/
 theorem fderiv_conj_apply_stdComplexLineImag (p : ℝ × ℝ) :
     fderiv ℝ (fun q : ℝ × ℝ => conj (equivRealProdCLM.symm q)) p stdComplexLineImag =
       -AlmostComplexStructure.ofComplexModule ℂ
@@ -268,7 +297,8 @@ theorem fderiv_conj_apply_stdComplexLineImag (p : ℝ × ℝ) :
   obtain ⟨hs, ht⟩ := fderiv_conj_apply p
   simp [hs, ht, AlmostComplexStructure.ofComplexModule_apply]
 
-/-- The energy of `z ↦ conj z` over a measure `μ` is the mass of `μ`. -/
+/-- The energy of $`z \mapsto \operatorname{conj}(z)` over a measure {lean}`μ` is the mass of
+{lean}`μ`. -/
 theorem stdComplexLineEnergy_fderiv_conj {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (x : X → ℝ × ℝ) :
     stdComplexSymplecticForm.stdComplexLineEnergy (AlmostComplexStructure.ofComplexModule ℂ)
@@ -278,7 +308,9 @@ theorem stdComplexLineEnergy_fderiv_conj {X : Type*} [MeasurableSpace X] (μ : M
   simp_rw [(fderiv_conj_densities _).1]
   simp
 
-/-- The metric area of `z ↦ conj z` over a measure `μ` is the mass of `μ`, its energy. -/
+/-- The metric area of $`z \mapsto \operatorname{conj}(z)` over a measure {lean}`μ` is the mass of
+{lean}`μ`, its energy.
+-/
 theorem stdComplexLineArea_fderiv_conj {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (x : X → ℝ × ℝ) :
     stdComplexSymplecticForm.stdComplexLineArea (AlmostComplexStructure.ofComplexModule ℂ)
@@ -288,10 +320,10 @@ theorem stdComplexLineArea_fderiv_conj {X : Type*} [MeasurableSpace X] (μ : Mea
   simp_rw [ContinuousLinearMap.coe_coe, (fderiv_conj_densities _).2.1]
   simp
 
-/-- The positive part of the symplectic area density `u^*ω` of `z ↦ conj z` integrates to zero
-over every measure. Compare `stdComplexLineEnergy_fderiv_conj` and
-`stdComplexLineArea_fderiv_conj`, by which its energy and metric area are the mass of the
-measure. -/
+/-- The positive part of the symplectic area density $`u^*\omega` of
+$`z \mapsto \operatorname{conj}(z)` integrates to zero over every measure. Compare
+{name}`stdComplexLineEnergy_fderiv_conj` and {name}`stdComplexLineArea_fderiv_conj`, by which its
+energy and metric area are the mass of the measure. -/
 theorem lintegral_symplecticForm_fderiv_conj {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (x : X → ℝ × ℝ) :
     ∫⁻ a, ENNReal.ofReal (stdComplexSymplecticForm
@@ -301,9 +333,10 @@ theorem lintegral_symplecticForm_fderiv_conj {X : Type*} [MeasurableSpace X] (μ
   simp_rw [(fderiv_conj_densities _).2.2]
   simp
 
-/-! ### The map `x + i y ↦ x + 2 i y` -/
+/-! ### The map $`x + i y \mapsto x + 2 i y` -/
 
-/-- The partial derivatives of `x + i y ↦ x + 2 i y` are `∂ₛu = 1` and `∂ₜu = 2 i`. -/
+/-- The partial derivatives of $`x + i y \mapsto x + 2 i y` are $`\partial_s u = 1` and
+$`\partial_t u = 2 i`. -/
 private lemma fderiv_stretch_apply (p : ℝ × ℝ) :
     fderiv ℝ (fun q : ℝ × ℝ => (q.1 : ℂ) + 2 * q.2 * I) p stdComplexLineReal = 1 ∧
       fderiv ℝ (fun q : ℝ × ℝ => (q.1 : ℂ) + 2 * q.2 * I) p stdComplexLineImag = 2 * I := by
@@ -316,8 +349,10 @@ private lemma fderiv_stretch_apply (p : ℝ × ℝ) :
   rw [hL, L.fderiv]
   simp [L, stdComplexLineReal_eq, stdComplexLineImag_eq]
 
-/-- For the stretch `x + i y ↦ x + 2 i y`, `|∂ₛu ∧ ∂ₜu| = 2 = ω(∂ₛu, ∂ₜu)` but `½ |du|² = 5 / 2`:
-the second inequality of the chain is an equality and the first is not. -/
+/-- For the stretch $`x + i y \mapsto x + 2 i y`,
+$`|\partial_s u \land \partial_t u| = 2 = \omega(\partial_s u, \partial_t u)` but
+$`\tfrac{1}{2} |du|^2 = 5 / 2`: the second inequality of the chain is an equality and the first is
+not. -/
 theorem fderiv_stretch_densities (p : ℝ × ℝ) :
     stdComplexSymplecticForm.stdComplexLineEnergyDensity
         (AlmostComplexStructure.ofComplexModule ℂ)
@@ -336,9 +371,10 @@ theorem fderiv_stretch_densities (p : ℝ × ℝ) :
   · simp [hs, ht]
   · simp [hs, ht]
 
-/-- The image planes of the stretch `x + i y ↦ x + 2 i y` are `J`-complex lines with their
-complex orientation: `∂ₜu = 0 ∂ₛu + 2 J ∂ₛu`, which is the equality case of the Wirtinger
-inequality (`TauCeti.SymplecticForm.Compatible.apply_eq_wedgeNorm_iff_of_linearIndependent`). -/
+/-- The image planes of the stretch $`x + i y \mapsto x + 2 i y` are $`J`-complex lines with their
+complex orientation: $`\partial_t u = 0 \partial_s u + 2 J \partial_s u`, which is the equality case
+of the Wirtinger inequality
+({name}`TauCeti.SymplecticForm.Compatible.apply_eq_wedgeNorm_iff_of_linearIndependent`). -/
 theorem fderiv_stretch_apply_stdComplexLineImag (p : ℝ × ℝ) :
     fderiv ℝ (fun q : ℝ × ℝ => (q.1 : ℂ) + 2 * q.2 * I) p stdComplexLineImag =
       (0 : ℝ) • fderiv ℝ (fun q : ℝ × ℝ => (q.1 : ℂ) + 2 * q.2 * I) p stdComplexLineReal +
@@ -347,7 +383,8 @@ theorem fderiv_stretch_apply_stdComplexLineImag (p : ℝ × ℝ) :
   obtain ⟨hs, ht⟩ := fderiv_stretch_apply p
   simp [hs, ht, AlmostComplexStructure.ofComplexModule_apply]
 
-/-- The stretch `x + i y ↦ x + 2 i y` is not `J`-holomorphic: `∂ₜu = 2 i ≠ i = J ∂ₛu`. -/
+/-- The stretch $`x + i y \mapsto x + 2 i y` is not $`J`-holomorphic:
+$`\partial_t u = 2 i \ne i = J \partial_s u`. -/
 theorem not_isComplexLinearMap_fderiv_stretch (p : ℝ × ℝ) :
     ¬ IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.ofComplexModule ℂ)

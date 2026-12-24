@@ -8,22 +8,25 @@ module
 import TauCeti.GroupTheory.GroupAlgGeom.Lift.Basic
 import TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Solutions
 
+set_option doc.verso true
+
 /-!
 # Lifts to the generic point of the genus-two equation
 
-Let `μ` be the generic point of the genus-two equation `[x₁, y₁][x₂, y₂] = 1` over a group `G`,
-with solutions in a group `H` receiving the coefficients through `ι : G →* H`.
+Let $`\mu` be the generic point of the genus-two equation $`[x_1, y_1][x_2, y_2] = 1` over a group
+$`G`, with solutions in a group $`H` receiving the coefficients through a group homomorphism
+$`\iota` from $`G` to $`H`.
 
-* The equation `z = x₁ y₁` has the lift `z = x₁ y₁`.
-* Over a nontrivial `H`, `x₁` is nontrivial at the generic point, as the point `(a, 1, 1, 1)` with
-  `a ≠ 1` is a solution, while the trivial solution kills it. So `z = x₁` is a lift of
-  `[z, x₁] = 1 ∧ z ≠ 1` whose specialization at the trivial solution does not satisfy `z ≠ 1`: a
-  lift of a system with an inequation need not specialize to a solution at every solution of the
-  system.
+* The equation $`z = x_1 y_1` has the lift $`z = x_1 y_1`.
+* Over a nontrivial $`H`, $`x_1` is nontrivial at the generic point, as the point $`(a, 1, 1, 1)`
+  with $`a \ne 1` is a solution, while the trivial solution kills it. So $`z = x_1` is a lift of
+  $`[z, x_1] = 1 \land z \ne 1` whose specialization at the trivial solution does not satisfy
+  $`z \ne 1`: a lift of a system with an inequation need not specialize to a solution at every
+  solution of the system.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.4 (the radical and the coordinate group) and §6, Definitions 24–27 (lifts to a
   generic point).
 -/

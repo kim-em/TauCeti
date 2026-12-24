@@ -10,13 +10,16 @@ public import TauCeti.Dynamics.Ergodic.InvariantProbabilities.Extreme
 public import Mathlib.Dynamics.Ergodic.AddCircle
 public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 
+set_option doc.verso true
+
 /-!
 # Worked examples: unique ergodicity
 
-* The doubling map of `UnitAddCircle` preserves both `δ_0` and `volume`, so it is not uniquely
-  ergodic, and by `TauCeti.uniquelyErgodic_iff_tendstoUniformly_birkhoffAverage` some continuous
-  function has Birkhoff averages that do not converge uniformly to a constant. Both measures are
-  ergodic, so its invariant probabilities have at least two extreme points.
+* The doubling map of {name}`UnitAddCircle` preserves both $`\delta_0` and
+  {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, so it is not uniquely ergodic, and by
+  {name}`TauCeti.uniquelyErgodic_iff_tendstoUniformly_birkhoffAverage` some continuous function has
+  Birkhoff averages that do not converge uniformly to a constant. Both measures are ergodic, so its
+  invariant probabilities have at least two extreme points.
 * The identity of a one-point space is uniquely ergodic, so its Birkhoff averages converge
   uniformly to the integral against the Dirac mass.
 -/
@@ -34,16 +37,17 @@ noncomputable def doubling (x : UnitAddCircle) : UnitAddCircle := 2 • x
 theorem continuous_doubling : Continuous doubling :=
   continuous_id.nsmul 2
 
-/-- The Dirac mass at the fixed point `0` is ergodic for the doubling map. -/
+/-- The Dirac mass at the fixed point $`0` is ergodic for the doubling map. -/
 theorem ergodic_doubling_dirac : Ergodic doubling (Measure.dirac 0) :=
   ergodic_dirac_of_isFixedPt continuous_doubling.measurable (by simp [Function.IsFixedPt, doubling])
 
-/-- `volume` is ergodic for the doubling map; `doubling` is by definition `fun x ↦ 2 • x`, the map
-of Mathlib's `AddCircle.ergodic_nsmul`. -/
+/-- {name}`volume` is ergodic for the doubling map; {name}`doubling` is by definition
+{lean}`fun x : UnitAddCircle ↦ 2 • x`, the map of Mathlib's {name}`AddCircle.ergodic_nsmul`. -/
 theorem ergodic_doubling_volume : Ergodic doubling volume :=
   AddCircle.ergodic_nsmul (T := 1) one_lt_two
 
-/-- The probability measures `δ_0` and `volume` on `UnitAddCircle` are distinct. -/
+/-- The probability measures $`\delta_0` and {name}`volume` on {name}`UnitAddCircle` are distinct.
+-/
 theorem dirac_zero_ne_volume :
     (⟨Measure.dirac 0, inferInstance⟩ : ProbabilityMeasure UnitAddCircle) ≠
       ⟨volume, inferInstance⟩ := by
@@ -51,7 +55,7 @@ theorem dirac_zero_ne_volume :
   have := congrArg (fun μ : ProbabilityMeasure UnitAddCircle ↦ (μ : Measure UnitAddCircle) {0}) h
   simp at this
 
-/-- The doubling map is not uniquely ergodic: `δ_0` and `volume` are both invariant. -/
+/-- The doubling map is not uniquely ergodic: $`\delta_0` and {name}`volume` are both invariant. -/
 theorem not_uniquelyErgodic_doubling : ¬ UniquelyErgodic doubling := fun h ↦
   dirac_zero_ne_volume (h.eq_of_mem
     (mem_invariantProbabilities.mpr ergodic_doubling_dirac.toMeasurePreserving)
@@ -65,7 +69,7 @@ example : ∃ f : C(UnitAddCircle, ℝ), ∀ c : ℝ,
   exact not_uniquelyErgodic_doubling
     ((uniquelyErgodic_iff_tendstoUniformly_birkhoffAverage continuous_doubling).mpr h)
 
-/-- **Check.** `δ_0` and `volume` are two distinct extreme points of the invariant probabilities of
+/-- *Check.* `δ_0` and `volume` are two distinct extreme points of the invariant probabilities of
 the doubling map: both are ergodic. -/
 example : ∃ μ ν : ProbabilityMeasure UnitAddCircle, μ ≠ ν ∧
     (μ : Measure UnitAddCircle) ∈ Set.extremePoints ℝ≥0∞

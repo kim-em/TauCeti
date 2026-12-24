@@ -9,48 +9,69 @@ public import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Chain
 public import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Oscillator
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.ModelSpace
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: the chain dictionary for the quarter turn of `T*ℝ`
+# Examples: the chain dictionary for the quarter turn of $`T\cdot\mathbb{R}`
 
-The function `S(q, Q) = q Q` on `ℝ × ℝ` generates, in the convention `p = ∂_q S`, `P = -∂_Q S` of
-`TauCeti.CotangentBundle.generatingSource` and `TauCeti.CotangentBundle.generatingTarget`, the
-quarter turn `φ(q, p) = (p, -q)` of the whole cotangent bundle `T*ℝ`, read in the coordinates
-`(q, p 1)` of `TauCeti.CotangentBundle.lineDiffeomorph`. This file computes both sides of the chain
-dictionary `TauCeti.CotangentBundle.exists_equiv_iterate_of_generating` for this pair, where each
-can be written down. Unqualified names below are in `TauCeti.Examples.CotangentQuarterTurn`.
+The function $`S(q, Q) = q Q` on $`\mathbb{R} \times \mathbb{R}` generates, in the convention
+$`p = \partial_q S`, $`P = -\partial_Q S` of {name}`TauCeti.CotangentBundle.generatingSource` and
+{name}`TauCeti.CotangentBundle.generatingTarget`, the quarter turn $`\varphi(q, p) = (p, -q)` of the
+whole cotangent bundle $`T\cdot\mathbb{R}`, read in the coordinates $`(q, p(1))` of
+{name}`TauCeti.CotangentBundle.lineDiffeomorph`. This file computes both sides of the chain
+dictionary {name}`TauCeti.CotangentBundle.exists_equiv_iterate_of_generating` for this pair, where
+each can be written down. Unqualified names below are in the namespace
+TauCeti.Examples.CotangentQuarterTurn.
 
-* **The generated map.** The source and target points of the relation of `S` over `(q, Q)` are
-  `(q, Q)` and `(Q, -q)` (`lineDiffeomorph_generatingSource_mul`,
-  `lineDiffeomorph_generatingTarget_mul`), so the relation is the graph of `quarterTurn` over all
-  of `T*ℝ` (`generatingCorrespondence_mul_quarterTurn`). The quarter turn is the evolution of the
-  harmonic oscillator for a quarter period (`lineDiffeomorph_quarterTurn_eq_oscillatorEvolution`),
-  and `S` is the oscillator generating function at `t = π / 2`
-  (`TauCeti.oscillatorGeneratingFunction_pi_div_two`).
-  On the linear model `ℝ × StrongDual ℝ ℝ` the same map is `TauCeti.realCotangentRotation (π / 2)`;
-  the chain dictionary needs it on the manifold `T*ℝ`.
-* **Periodic points.** `φ² = -id` (`lineDiffeomorph_quarterTurn_quarterTurn`) and `φ⁴ = id`
-  (`quarterTurn_iterate_four`), so a covector is a point of period `N` of `φ` exactly when
-  `4 ∣ N` or it is the origin (`isPeriodicPt_quarterTurn_iff`).
-* **Critical points.** For every `N ≥ 1`, a configuration `q : ℤ/N → ℝ` is critical for
-  `A_N(q) = Σ_i q_i q_(i+1)` exactly when `q_(i+2) = -q_i` for every `i`
-  (`mvfderiv_cyclicAction_mul_eq_zero_iff`), and the dictionary matches these configurations with
-  the points of period `N` (`exists_equiv_isPeriodicPt_quarterTurn`). Hence `A_N` has a critical
-  point other than `0` exactly when `4 ∣ N`
-  (`exists_ne_zero_mvfderiv_cyclicAction_mul_eq_zero_iff`).
-* **The cases `N = 1, 2, 4`.** `ψ(q) = S(q, q) = q²` has the single critical point `0`
-  (`mvfderiv_mul_self_eq_zero_iff`), matching the single fixed point, the origin, of `φ`
-  (`isFixedPt_quarterTurn_iff`). `A₂ = 2 q₀ q₁` (`cyclicAction_mul_two`) has the single critical
-  point `0` (`mvfderiv_cyclicAction_mul_two_eq_zero_iff`), matching the fixed points of `φ² = -id`.
-  `A₄ = (q₀ + q₂)(q₁ + q₃)` (`cyclicAction_mul_four`) is critical exactly on the plane
-  `q₂ = -q₀`, `q₃ = -q₁` (`mvfderiv_cyclicAction_mul_four_eq_zero_iff`), matching `φ⁴ = id`,
-  all of whose points are fixed: the dictionary sends a critical
-  configuration to the covector with coordinates `(q₀, d₁S(q₀, q₁)) = (q₀, q₁)`. So the
+* *The generated map.* The source and target points of the relation of $`S` over $`(q, Q)` are
+  $`(q, Q)` and $`(Q, -q)`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.lineDiffeomorph_generatingSource_mul)}`lineDiffeomorph_generatingSource_mul`,
+  {forward (full := TauCeti.Examples.CotangentQuarterTurn.lineDiffeomorph_generatingTarget_mul)}`lineDiffeomorph_generatingTarget_mul`),
+  so the relation is the graph of
+  {forward (full := TauCeti.Examples.CotangentQuarterTurn.quarterTurn)}`quarterTurn` over all of
+  $`T\cdot\mathbb{R}`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.generatingCorrespondence_mul_quarterTurn)}`generatingCorrespondence_mul_quarterTurn`).
+  The quarter turn is the evolution of the harmonic oscillator for a quarter period
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.lineDiffeomorph_quarterTurn_eq_oscillatorEvolution)}`lineDiffeomorph_quarterTurn_eq_oscillatorEvolution`),
+  and $`S` is the oscillator generating function at $`t = \pi / 2`
+  ({name}`TauCeti.oscillatorGeneratingFunction_pi_div_two`). On the linear model
+  {lean}`ℝ × StrongDual ℝ ℝ` the same map is
+  {name (scope := "TauCeti.Geometry.Symplectic.Cotangent.ConleyZehnder")}`TauCeti.realCotangentRotation`
+  at $`t = \pi / 2`; the chain dictionary needs it on the manifold $`T\cdot\mathbb{R}`.
+* *Periodic points.* $`\varphi^2 = -id`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.lineDiffeomorph_quarterTurn_quarterTurn)}`lineDiffeomorph_quarterTurn_quarterTurn`)
+  and $`\varphi^4 = id`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.quarterTurn_iterate_four)}`quarterTurn_iterate_four`),
+  so a covector is a point of period $`N` of $`\varphi` exactly when $`4 \mid N` or it is the origin
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.isPeriodicPt_quarterTurn_iff)}`isPeriodicPt_quarterTurn_iff`).
+* *Critical points.* For every $`N \ge 1`, a configuration $`q : \mathbb{Z}/N \to \mathbb{R}` is
+  critical for $`A_N(q) = \Sigma_i q_i q_{i+1}` exactly when $`q_{i+2} = -q_i` for every $`i`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.mvfderiv_cyclicAction_mul_eq_zero_iff)}`mvfderiv_cyclicAction_mul_eq_zero_iff`),
+  and the dictionary matches these configurations with the points of period $`N`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.exists_equiv_isPeriodicPt_quarterTurn)}`exists_equiv_isPeriodicPt_quarterTurn`).
+  Hence $`A_N` has a critical point other than $`0` exactly when $`4 \mid N`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.exists_ne_zero_mvfderiv_cyclicAction_mul_eq_zero_iff)}`exists_ne_zero_mvfderiv_cyclicAction_mul_eq_zero_iff`).
+* *The cases $`N = 1, 2, 4`.* $`\psi(q) = S(q, q) = q^2` has the single critical point $`0`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.mvfderiv_mul_self_eq_zero_iff)}`mvfderiv_mul_self_eq_zero_iff`),
+  matching the single fixed point, the origin, of $`\varphi`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.isFixedPt_quarterTurn_iff)}`isFixedPt_quarterTurn_iff`).
+  $`A_2 = 2 q_0 q_1`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.cyclicAction_mul_two)}`cyclicAction_mul_two`)
+  has the single critical point $`0`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.mvfderiv_cyclicAction_mul_two_eq_zero_iff)}`mvfderiv_cyclicAction_mul_two_eq_zero_iff`),
+  matching the fixed points of $`\varphi^2 = -id`. $`A_4 = (q_0 + q_2)(q_1 + q_3)`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.cyclicAction_mul_four)}`cyclicAction_mul_four`)
+  is critical exactly on the plane $`q_2 = -q_0`, $`q_3 = -q_1`
+  ({forward (full := TauCeti.Examples.CotangentQuarterTurn.mvfderiv_cyclicAction_mul_four_eq_zero_iff)}`mvfderiv_cyclicAction_mul_four_eq_zero_iff`),
+  matching $`\varphi^4 = id`, all of whose points are fixed: the dictionary sends a critical
+  configuration to the covector with coordinates $`(q_0, d_1S(q_0, q_1)) = (q_0, q_1)`. So the
   dictionary holds on a degenerate critical set.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.1 (periodic points), Propositions 5.1 and 5.2.
 -/
 
@@ -65,23 +86,23 @@ namespace TauCeti.Examples.CotangentQuarterTurn
 
 /-! ### The quarter turn and its iterates -/
 
-/-- The **quarter turn** `(q, p) ↦ (p, -q)` of the cotangent bundle of the line, in the
-coordinates `(q, p 1)` of `TauCeti.CotangentBundle.lineDiffeomorph`. -/
+/-- The *quarter turn* $`(q, p) \mapsto (p, -q)` of the cotangent bundle of the line, in the
+coordinates $`(q, p(1))` of {name}`TauCeti.CotangentBundle.lineDiffeomorph`. -/
 def quarterTurn (z : CotangentBundle 𝓘(ℝ) ℝ) : CotangentBundle 𝓘(ℝ) ℝ :=
   (lineDiffeomorph ℝ).symm (z.snd (1 : ℝ), -z.proj)
 
-/-- The quarter turn sends the covector with coordinates `(q, p)` to the one with coordinates
-`(p, -q)`. -/
+/-- The quarter turn sends the covector with coordinates $`(q, p)` to the one with coordinates
+$`(p, -q)`. -/
 theorem lineDiffeomorph_quarterTurn (z : CotangentBundle 𝓘(ℝ) ℝ) :
     lineDiffeomorph ℝ (quarterTurn z) = (z.snd (1 : ℝ), -z.proj) :=
   (lineDiffeomorph ℝ).apply_symm_apply _
 
-/-- The base point of the quarter turn of a covector `p` is its value `p 1`. -/
+/-- The base point of the quarter turn of a covector $`p` is its value $`p(1)`. -/
 @[simp]
 theorem proj_quarterTurn (z : CotangentBundle 𝓘(ℝ) ℝ) : (quarterTurn z).proj = z.snd (1 : ℝ) := by
   simpa using congrArg Prod.fst (lineDiffeomorph_quarterTurn z)
 
-/-- The quarter turn of a covector at `q` has the value `-q` on `1`. -/
+/-- The quarter turn of a covector at $`q` has the value $`-q` on $`1`. -/
 @[simp]
 theorem quarterTurn_snd_apply_one (z : CotangentBundle 𝓘(ℝ) ℝ) :
     (quarterTurn z).snd (1 : ℝ) = -z.proj := by
@@ -92,8 +113,8 @@ theorem lineDiffeomorph_quarterTurn_eq_oscillatorEvolution (z : CotangentBundle 
     lineDiffeomorph ℝ (quarterTurn z) = oscillatorEvolution (π / 2) (lineDiffeomorph ℝ z) := by
   simp
 
-/-- The square of the quarter turn is `-id`: it sends the covector with coordinates `(q, p)` to the
-one with coordinates `(-q, -p)`. -/
+/-- The square of the quarter turn is $`-\operatorname{id}`: it sends the covector with coordinates
+$`(q, p)` to the one with coordinates $`(-q, -p)`. -/
 theorem lineDiffeomorph_quarterTurn_quarterTurn (z : CotangentBundle 𝓘(ℝ) ℝ) :
     lineDiffeomorph ℝ (quarterTurn (quarterTurn z)) = -lineDiffeomorph ℝ z := by
   simp
@@ -112,15 +133,15 @@ theorem quarterTurn_iterate_four : quarterTurn^[4] = id := by
   rw [← EmbeddingLike.apply_eq_iff_eq (lineDiffeomorph ℝ), lineDiffeomorph_quarterTurn_iterate, id]
   simp [iterate_succ_apply']
 
-/-- The only fixed point of the quarter turn is the origin of `T*ℝ`. -/
+/-- The only fixed point of the quarter turn is the origin of $`T\cdot\mathbb{R}`. -/
 theorem isFixedPt_quarterTurn_iff {z : CotangentBundle 𝓘(ℝ) ℝ} :
     IsFixedPt quarterTurn z ↔ lineDiffeomorph ℝ z = 0 := by
   simp only [IsFixedPt, ← EmbeddingLike.apply_eq_iff_eq (lineDiffeomorph ℝ), lineDiffeomorph_apply,
     proj_quarterTurn, quarterTurn_snd_apply_one, Prod.mk.injEq, Prod.mk_eq_zero]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
 
-/-- **Periodic points of the quarter turn.** A covector is a point of period `N` of the quarter
-turn exactly when `4 ∣ N` or it is the origin of `T*ℝ`. -/
+/-- *Periodic points of the quarter turn.* A covector is a point of period {lean}`N` of the quarter
+turn exactly when $`4 \mid N` or it is the origin of $`T\cdot\mathbb{R}`. -/
 theorem isPeriodicPt_quarterTurn_iff {N : ℕ} {z : CotangentBundle 𝓘(ℝ) ℝ} :
     IsPeriodicPt quarterTurn N z ↔ 4 ∣ N ∨ lineDiffeomorph ℝ z = 0 := by
   have hN : quarterTurn^[N] z = quarterTurn^[N % 4] z :=
@@ -139,10 +160,10 @@ theorem isPeriodicPt_quarterTurn_iff {N : ℕ} {z : CotangentBundle 𝓘(ℝ) �
       neg_neg, Prod.mk.injEq, Prod.mk_eq_zero, OfNat.ofNat_ne_zero, one_ne_zero, false_or]
     constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
 
-/-! ### The generating function `S(q, Q) = q Q` -/
+/-! ### The generating function $`S(q, Q) = q Q` -/
 
-/-- The source point of the relation generated by `S(q, Q) = q Q` over `(q, Q)` has coordinates
-`(q, Q)`: its covector is `d_q S = Q`. -/
+/-- The source point of the relation generated by $`S(q, Q) = q Q` over $`(q, Q)` has coordinates
+$`(q, Q)`: its covector is $`d_q S = Q`. -/
 theorem lineDiffeomorph_generatingSource_mul (x : ℝ × ℝ) :
     lineDiffeomorph ℝ (generatingSource 𝓘(ℝ) (fun y : ℝ × ℝ ↦ y.1 * y.2) x) = x := by
   have h : (generatingSource 𝓘(ℝ) (fun y : ℝ × ℝ ↦ y.1 * y.2) x).snd (1 : ℝ) = x.2 := by
@@ -150,8 +171,8 @@ theorem lineDiffeomorph_generatingSource_mul (x : ℝ × ℝ) :
     exact (mvfderiv_apply_one_eq_deriv (fun q : ℝ ↦ q * x.2) x.1).trans (by simp)
   rw [lineDiffeomorph_apply, h, proj_generatingSource]
 
-/-- The target point of the relation generated by `S(q, Q) = q Q` over `(q, Q)` has coordinates
-`(Q, -q)`: its covector is `-d_Q S = -q`. -/
+/-- The target point of the relation generated by $`S(q, Q) = q Q` over $`(q, Q)` has coordinates
+$`(Q, -q)`: its covector is $`-d_Q S = -q`. -/
 theorem lineDiffeomorph_generatingTarget_mul (x : ℝ × ℝ) :
     lineDiffeomorph ℝ (generatingTarget 𝓘(ℝ) (fun y : ℝ × ℝ ↦ y.1 * y.2) x) = (x.2, -x.1) := by
   have h : (generatingTarget 𝓘(ℝ) (fun y : ℝ × ℝ ↦ y.1 * y.2) x).snd (1 : ℝ) = -x.1 := by
@@ -162,7 +183,7 @@ theorem lineDiffeomorph_generatingTarget_mul (x : ℝ × ℝ) :
     exact key _ ((mvfderiv_apply_one_eq_deriv (fun Q : ℝ ↦ x.1 * Q) x.2).trans (by simp))
   rw [lineDiffeomorph_apply, h, proj_generatingTarget]
 
-/-- Over every `(q, Q)`, the target point of the relation generated by `S(q, Q) = q Q` is the
+/-- Over every $`(q, Q)`, the target point of the relation generated by $`S(q, Q) = q Q` is the
 quarter turn of its source point. -/
 theorem generatingTarget_mul_eq_quarterTurn (x : ℝ × ℝ) :
     generatingTarget 𝓘(ℝ) (fun y : ℝ × ℝ ↦ y.1 * y.2) x =
@@ -172,9 +193,9 @@ theorem generatingTarget_mul_eq_quarterTurn (x : ℝ × ℝ) :
   rw [← EmbeddingLike.apply_eq_iff_eq (lineDiffeomorph ℝ), lineDiffeomorph_generatingTarget_mul,
     lineDiffeomorph_quarterTurn, h.2, h.1]
 
-/-- **`S(q, Q) = q Q` generates the quarter turn.** The cotangent relation generated by
-`S(q, Q) = q Q` is the graph of the quarter turn of all of `T*ℝ`: over the base pair
-`(π z, π (φ z))` of every covector `z` it is the pair `(z, φ z)`. -/
+/-- *$`S(q, Q) = q Q` generates the quarter turn.* The cotangent relation generated by
+$`S(q, Q) = q Q` is the graph of the quarter turn of all of $`T\cdot\mathbb{R}`: over the base pair
+$`(\pi(z), \pi(\varphi(z)))` of every covector {lean}`z` it is the pair $`(z, \varphi z)`. -/
 theorem generatingCorrespondence_mul_quarterTurn (z : CotangentBundle 𝓘(ℝ) ℝ) :
     generatingCorrespondence 𝓘(ℝ) 𝓘(ℝ) (fun y : ℝ × ℝ ↦ y.1 * y.2)
       (z.proj, (quarterTurn z).proj) = (z, quarterTurn z) := by
@@ -184,11 +205,11 @@ theorem generatingCorrespondence_mul_quarterTurn (z : CotangentBundle 𝓘(ℝ) 
       proj_quarterTurn, lineDiffeomorph_apply]
   rw [generatingCorrespondence_apply, generatingTarget_mul_eq_quarterTurn, hz]
 
-/-! ### The cyclic action `A_N(q) = Σ_i q_i q_(i+1)` -/
+/-! ### The cyclic action $`A_N(q) = \Sigma_i q_i q_{i+1}` -/
 
-/-- **Critical points of `A_N(q) = Σ_i q_i q_(i+1)`.** A configuration `q : ℤ/N → ℝ` is a
-critical point of the cyclic action of `S(q, Q) = q Q` exactly when `q_(i+2) = -q_i` for every
-`i`. -/
+/-- *Critical points of $`A_N(q) = \Sigma_i q_i q_{i+1}`.* A configuration
+$`q : \mathbb{Z}/N \to \mathbb{R}` is a critical point of the cyclic action of $`S(q, Q) = q Q`
+exactly when $`q_{i+2} = -q_i` for every $`i`. -/
 theorem mvfderiv_cyclicAction_mul_eq_zero_iff {N : ℕ} [NeZero N] (q : ZMod N → ℝ) :
     mvfderiv (ModelWithCorners.pi fun _ : ZMod N ↦ 𝓘(ℝ))
         (cyclicAction fun _ ↦ fun y : ℝ × ℝ ↦ y.1 * y.2) q = 0 ↔
@@ -204,10 +225,10 @@ theorem mvfderiv_cyclicAction_mul_eq_zero_iff {N : ℕ} [NeZero N] (q : ZMod N �
   · have h₂ : i - 1 + 2 = i + 1 := by ring
     simpa [h₂] using (h (i - 1)).symm
 
-/-- **The chain dictionary for the quarter turn.** For every `N ≥ 1`, taking base points along the
-orbit is a bijection from the points of period `N` of the quarter turn onto the critical points of
-`A_N(q) = Σ_i q_i q_(i+1)`: it sends `z` to `i ↦ π (φ^[i] z)`, and its inverse sends `q` to the
-covector with coordinates `(q_0, d₁S(q_0, q_1)) = (q_0, q_1)`. -/
+/-- *The chain dictionary for the quarter turn.* For every $`N \ge 1`, taking base points along the
+orbit is a bijection from the points of period {lean}`N` of the quarter turn onto the critical
+points of $`A_N(q) = \Sigma_i q_i q_{i+1}`: it sends $`z` to $`i \mapsto \pi (\varphi^i z)`, and its
+inverse sends $`q` to the covector with coordinates $`(q_0, d_1S(q_0, q_1)) = (q_0, q_1)`. -/
 theorem exists_equiv_isPeriodicPt_quarterTurn (N : ℕ) [NeZero N] :
     ∃ e : {z : CotangentBundle 𝓘(ℝ) ℝ // IsPeriodicPt quarterTurn N z} ≃
         {q : ZMod N → ℝ // mvfderiv (ModelWithCorners.pi fun _ : ZMod N ↦ 𝓘(ℝ))
@@ -225,8 +246,9 @@ theorem exists_equiv_isPeriodicPt_quarterTurn (N : ℕ) [NeZero N] :
   rw [Equiv.symm_trans_apply, Equiv.symm_trans_apply, Equiv.subtypeEquivRight_symm_apply_coe, he',
     lineDiffeomorph_generatingSource_mul, Equiv.subtypeEquivRight_symm_apply_coe]
 
-/-- The cyclic action `A_N(q) = Σ_i q_i q_(i+1)` has a critical point other than `0` exactly when
-`4 ∣ N`, the periods for which the quarter turn has a periodic point other than the origin. -/
+/-- The cyclic action $`A_N(q) = \Sigma_i q_i q_{i+1}` has a critical point other than $`0` exactly
+when $`4 \mid N`, the periods for which the quarter turn has a periodic point other than the origin.
+-/
 theorem exists_ne_zero_mvfderiv_cyclicAction_mul_eq_zero_iff (N : ℕ) [NeZero N] :
     (∃ q : ZMod N → ℝ, q ≠ 0 ∧ mvfderiv (ModelWithCorners.pi fun _ : ZMod N ↦ 𝓘(ℝ))
         (cyclicAction fun _ ↦ fun y : ℝ × ℝ ↦ y.1 * y.2) q = 0) ↔ 4 ∣ N := by
@@ -253,10 +275,10 @@ theorem exists_ne_zero_mvfderiv_cyclicAction_mul_eq_zero_iff (N : ℕ) [NeZero N
     rw [lineDiffeomorph_apply] at h1
     exact zero_ne_one (h0.trans h1)
 
-/-! ### The cases `N = 1, 2, 4` -/
+/-! ### The cases $`N = 1, 2, 4` -/
 
-/-- **The case `N = 1`.** `ψ(q) = S(q, q) = q²` has the single critical point `0`, matching the
-single fixed point of the quarter turn (`isFixedPt_quarterTurn_iff`). -/
+/-- *The case $`N = 1`.* $`\psi(q) = S(q, q) = q^2` has the single critical point $`0`, matching the
+single fixed point of the quarter turn ({name}`isFixedPt_quarterTurn_iff`). -/
 theorem mvfderiv_mul_self_eq_zero_iff (q : ℝ) :
     mvfderiv 𝓘(ℝ) (fun x : ℝ ↦ x * x) q = 0 ↔ q = 0 := by
   -- State the criterion for a covector of `ℝ`, which the covector of the tangent space then
@@ -268,15 +290,15 @@ theorem mvfderiv_mul_self_eq_zero_iff (q : ℝ) :
     simp only [differentiableAt_fun_id, deriv_fun_mul, deriv_id'', one_mul, mul_one]
     ring))
 
-/-- The cyclic action of `S(q, Q) = q Q` with two vertices is `A₂(q) = 2 q₀ q₁`. -/
+/-- The cyclic action of $`S(q, Q) = q Q` with two vertices is $`A_2(q) = 2 q_0 q_1`. -/
 theorem cyclicAction_mul_two (q : ZMod 2 → ℝ) :
     cyclicAction (fun _ ↦ fun y : ℝ × ℝ ↦ y.1 * y.2) q = 2 * q 0 * q 1 := by
   have h : (1 : ZMod 2) + 1 = 0 := by decide
   rw [cyclicAction_apply, ZMod.sum_univ_two, zero_add, h]
   ring
 
-/-- **The case `N = 2`.** `A₂(q) = 2 q₀ q₁` has the single critical point `0`, matching the single
-fixed point of the square `-id` of the quarter turn. -/
+/-- *The case $`N = 2`.* $`A_2(q) = 2 q_0 q_1` has the single critical point $`0`, matching the
+single fixed point of the square $`-\operatorname{id}` of the quarter turn. -/
 theorem mvfderiv_cyclicAction_mul_two_eq_zero_iff (q : ZMod 2 → ℝ) :
     mvfderiv (ModelWithCorners.pi fun _ : ZMod 2 ↦ 𝓘(ℝ))
         (cyclicAction fun _ ↦ fun y : ℝ × ℝ ↦ y.1 * y.2) q = 0 ↔ q = 0 := by
@@ -284,8 +306,8 @@ theorem mvfderiv_cyclicAction_mul_two_eq_zero_iff (q : ZMod 2 → ℝ) :
   have h (i : ZMod 2) : i + 2 = i := by rw [h₂, add_zero]
   simp [mvfderiv_cyclicAction_mul_eq_zero_iff, h, funext_iff, CharZero.eq_neg_self_iff]
 
-/-- The cyclic action of `S(q, Q) = q Q` with four vertices is
-`A₄(q) = (q₀ + q₂)(q₁ + q₃)`. -/
+/-- The cyclic action of $`S(q, Q) = q Q` with four vertices is
+$`A_4(q) = (q_0 + q_2)(q_1 + q_3)`. -/
 theorem cyclicAction_mul_four (q : ZMod 4 → ℝ) :
     cyclicAction (fun _ ↦ fun y : ℝ × ℝ ↦ y.1 * y.2) q = (q 0 + q 2) * (q 1 + q 3) := by
   have h₀₁ : (0 : ZMod 4) + 1 = 1 := by decide
@@ -297,9 +319,10 @@ theorem cyclicAction_mul_four (q : ZMod 4 → ℝ) :
     Finset.sum_singleton, h₀₁, h₁₁, h₂₁, h₃₁]
   ring
 
-/-- **The case `N = 4`.** `A₄(q) = (q₀ + q₂)(q₁ + q₃)` is critical exactly on the plane
-`q₂ = -q₀`, `q₃ = -q₁`, matching the fourth iterate of the quarter turn, the identity
-(`quarterTurn_iterate_four`), all of whose points are fixed. This critical set is degenerate. -/
+/-- *The case $`N = 4`.* $`A_4(q) = (q_0 + q_2)(q_1 + q_3)` is critical exactly on the plane
+$`q_2 = -q_0`, $`q_3 = -q_1`, matching the fourth iterate of the quarter turn, the identity
+({name}`quarterTurn_iterate_four`), all of whose points are fixed. This critical set is degenerate.
+-/
 theorem mvfderiv_cyclicAction_mul_four_eq_zero_iff (q : ZMod 4 → ℝ) :
     mvfderiv (ModelWithCorners.pi fun _ : ZMod 4 ↦ 𝓘(ℝ))
         (cyclicAction fun _ ↦ fun y : ℝ × ℝ ↦ y.1 * y.2) q = 0 ↔ q 2 = -q 0 ∧ q 3 = -q 1 := by

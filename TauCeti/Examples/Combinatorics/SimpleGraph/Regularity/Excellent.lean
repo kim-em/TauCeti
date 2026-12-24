@@ -8,13 +8,16 @@ module
 import TauCeti.Combinatorics.SimpleGraph.Regularity.Excellent
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
 
+set_option doc.verso true
+
 /-!
 # Regression examples: good, excellent and uniform sets
 
-On a nonempty vertex type the empty set is not good. On the empty vertex type the empty set is
-good at every tolerance but not excellent, so the bridge from goodness to excellence needs a
-vertex. A singleton is excellent at every positive tolerance. In `K_{3,3}` with parts `X` and `Y`,
-the part `X` is good at every positive tolerance, with votes `false` from `X` and `true` from `Y`.
+On a nonempty vertex type the empty set is not good. On the empty vertex type the empty set is good
+at every tolerance but not excellent, so the bridge from goodness to excellence needs a vertex. A
+singleton is excellent at every positive tolerance. In $`K_{3,3}` with parts $`X` and $`Y`, the part
+$`X` is good at every positive tolerance, with votes {name}`false` from $`X` and {name}`true` from
+$`Y`.
 -/
 
 open Finset SimpleGraph

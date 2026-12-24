@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Tactic.FinCases
 public import TauCeti.GroupTheory.Presentation.NormalGeneration
 
+set_option doc.verso true
+
 /-!
 # A normal-generation certificate in the symmetric group on three letters
 
@@ -27,8 +29,8 @@ open Equiv
 /-- The adjacent transpositions on three letters. -/
 def generators (i : Fin 2) : Perm (Fin 3) := swap i.castSucc i.succ
 
-/-- Start from the first adjacent transposition `a`. Conjugation by `ba` gives `b`;
-then `a⁻¹ * (a * b)` recovers `b` again using shared registers. -/
+/-- Start from the first adjacent transposition $`a`. Conjugation by $`ba` gives $`b`;
+then $`a^{-1} \cdot (a \cdot b)` recovers $`b` again using shared registers. -/
 def program : NormalClosureProgram (Fin 2) 5 :=
   .snoc (.snoc (.snoc (.snoc (.snoc .nil .seed)
     (.conj (.mul (.gen 1) (.gen 0)) 0)) (.mul 0 1)) (.inv 0)) (.mul 3 2)

@@ -9,28 +9,32 @@ import TauCeti.Combinatorics.Graph.Connectivity.Ear.Characterization
 import TauCeti.Combinatorics.Graph.Orientation.Walk
 import Mathlib.Combinatorics.Quiver.ConnectedComponent
 
-/-!
-# Multigraph ear-decomposition and `2`-edge-connectivity examples
+set_option doc.verso true
 
-These examples illustrate how ear decompositions and `2`-edge-connectivity retain loop and
+/-!
+# Multigraph ear-decomposition and $`2`-edge-connectivity examples
+
+These examples illustrate how ear decompositions and $`2`-edge-connectivity retain loop and
 parallel-edge identities on multigraphs:
 
-1. **Two vertices joined by two parallel edges (`banana 0 1 {0, 1}`), compared with its
-   single-edge simplification.** The multigraph has edge connectivity `2`, an explicit two-edge
-   cycle and two-edge closed ear over `{0}` assembling into a length-`1` vertex-started ear
-   decomposition, and an explicit strongly connected orientation sending the two parallel edges in
-   opposite directions. By contrast, its underlying simple graph `(banana 0 1 {0, 1}).toSimpleGraph`
-   collapses the parallel pair into a single bridge, drops to edge connectivity `1`, and admits
-   neither an ear decomposition nor a strongly connected orientation (illustrated on the
-   single-edge multigraph `banana 0 1 {0}`).
-2. **A loop on one vertex (`bouquet 0 {0}`).** The loop traces a one-edge cycle and a one-edge
-   closed ear over `noEdge {0} ℕ`, giving a length-`1` vertex-started ear decomposition; the graph
-   has no bridge, edge connectivity `⊤`, and empty edge cut along every vertex set.
+1. *Two vertices joined by two parallel edges ($`\operatorname{banana}(0, 1, \{0, 1\})`), compared
+   with its single-edge simplification.* The multigraph has edge connectivity $`2`, an explicit
+   two-edge cycle and two-edge closed ear over $`\{0\}` assembling into a length-$`1` vertex-started
+   ear decomposition, and an explicit strongly connected orientation sending the two parallel edges
+   in opposite directions. By contrast, its underlying simple graph
+   {lean}`(Graph.banana 0 1 {0, 1} : Graph ℕ ℕ).toSimpleGraph` collapses the parallel pair into a
+   single bridge, drops to edge connectivity $`1`, and admits neither an ear decomposition nor a
+   strongly connected orientation (illustrated on the single-edge multigraph
+   $`\operatorname{banana}(0, 1, \{0\})`).
+2. *A loop on one vertex ($`\operatorname{bouquet}(0, \{0\})`).* The loop traces a one-edge cycle
+   and a one-edge closed ear over {lean}`Graph.noEdge {0} ℕ`, giving a length-$`1` vertex-started
+   ear decomposition; the graph has no bridge, edge connectivity $`\top`, and empty edge cut along
+   every vertex set.
 -/
 
 open Graph Set
 
-/-! ### Two parallel edges versus the single-edge simplification -/
+/-! # Two parallel edges versus the single-edge simplification -/
 
 -- Two distinct vertices joined by two parallel edges have edge connectivity `2` and are
 -- `2`-edge-connected.
@@ -210,7 +214,7 @@ example :
             simpa [e0, htail, hhead] using o.isLink e0
           simp [G] at hloop
 
-/-! ### A loop on one vertex -/
+/-! # A loop on one vertex -/
 
 -- A single loop on one vertex forms a one-edge cycle and a one-edge closed ear over `noEdge {0} ℕ`,
 -- has no bridge, has edge connectivity `⊤`, and contributes nothing to any edge cut.

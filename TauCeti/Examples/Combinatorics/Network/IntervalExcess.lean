@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Network.IntervalExcess
 
+set_option doc.verso true
+
 /-!
 # Interval-excess examples
 
@@ -59,7 +61,7 @@ theorem upper_apply {x y : Bool} (e : Hom x y) : upper e = 3 := by
   cases e
   rfl
 
-/-- Send `q` units along the unique arrow. -/
+/-- Send {lean}`q` units along the unique arrow. -/
 private def assignment (q : ℤ) : Assignment Hom ℤ
   | _, _, .edge => q
 
@@ -88,7 +90,8 @@ private theorem assignment_mem_Icc {q : ℤ} (hq₀ : 0 ≤ q) (hq₃ : q ≤ 3)
   · simpa [lower, assignment] using hq₀
   · simpa [upper, assignment] using hq₃
 
-/-- Lower excess bounds: supply at most three at `false`, demand at least one at `true`. -/
+/-- Lower excess bounds: supply at most three at {name}`false`, demand at least one at {name}`true`.
+-/
 def flexibleLower : Bool → ℤ
   | false => -3
   | true => 1
@@ -99,7 +102,8 @@ theorem flexibleLower_false : flexibleLower false = -3 := (rfl)
 @[simp]
 theorem flexibleLower_true : flexibleLower true = 1 := (rfl)
 
-/-- Upper excess bounds: supply at least one at `false`, demand at most three at `true`. -/
+/-- Upper excess bounds: supply at least one at {name}`false`, demand at most three at {name}`true`.
+-/
 def flexibleUpper : Bool → ℤ
   | false => -1
   | true => 3
@@ -125,7 +129,7 @@ theorem exists_flexibleFlow :
 
 /-! ## Equal endpoints recover exact prescribed excess -/
 
-/-- Exact supply two at `false` and exact demand two at `true`. -/
+/-- Exact supply two at {name}`false` and exact demand two at {name}`true`. -/
 def exactExcess : Bool → ℤ
   | false => -2
   | true => 2

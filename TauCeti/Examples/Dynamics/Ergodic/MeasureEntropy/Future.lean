@@ -8,12 +8,14 @@ module
 public import TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Bernoulli
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Future
 
+set_option doc.verso true
+
 /-!
 # Worked example: the future formula for the fair Bernoulli shift
 
-For the fair Bernoulli shift and the coordinate label `x ↦ x 0`, the label is independent of its
-future, so every future conditional entropy is `log 2`, and the conditional entropy of `x 0` given
-the whole future `σ(x 1, x 2, …)` is the entropy rate `log 2`.
+For the fair Bernoulli shift and the coordinate label $`x \mapsto x 0`, the label is independent of
+its future, so every future conditional entropy is $`\log 2`, and the conditional entropy of $`x(0)`
+given the whole future $`\sigma(x 1, x 2, \ldots)` is the entropy rate $`\log 2`.
 -/
 
 public section
@@ -23,8 +25,8 @@ open scoped ENNReal
 
 namespace TauCeti.MeasureEntropyExamples
 
-/-- **Check.** For the fair Bernoulli shift every future conditional entropy of the coordinate
-label is `log 2`: `H(x 0 | x 1, …, x n) = log 2`. -/
+/-- *Check.* For the fair Bernoulli shift every future conditional entropy of the coordinate
+label is {lean}`log 2`: $`H(x 0 | x 1, \ldots, x n) = \log 2`. -/
 theorem conditionalPartitionEntropy_future_fairBernoulli (n : ℕ) :
     conditionalPartitionEntropy fairBernoulli coordZero
       (fun x ↦ iteratedPartitionLabel (shift Bool) coordZero n (shift Bool x)) =
@@ -41,8 +43,8 @@ theorem conditionalPartitionEntropy_future_fairBernoulli (n : ℕ) :
     ring_nf
   exact (ENNReal.add_right_inj ENNReal.ofReal_ne_top).1 (h.symm.trans hsplit)
 
-/-- **Check.** For the fair Bernoulli shift the conditional entropy of the coordinate `x 0` given
-the whole future `σ(x 1, x 2, …)` is `log 2`, the entropy rate. -/
+/-- *Check.* For the fair Bernoulli shift the conditional entropy of the coordinate $`x(0)` given
+the whole future $`\sigma(x 1, x 2, \ldots)` is {lean}`log 2`, the entropy rate. -/
 theorem condExpPartitionEntropy_future_fairBernoulli :
     condExpPartitionEntropy fairBernoulli
       (⨆ j : ℕ, MeasurableSpace.comap (coordZero ∘ (shift Bool)^[j + 1]) inferInstance)

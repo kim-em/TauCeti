@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Network.AuxiliaryTerminals.Paths
 
+set_option doc.verso true
+
 /-!
 # Examples of auxiliary-terminal walk projection
 

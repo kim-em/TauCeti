@@ -9,15 +9,18 @@ import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
 import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Bipartite
 import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.ChvatalErdos.Path
 
+set_option doc.verso true
+
 /-!
 # Sharpness of the Chvátal–Erdős theorem
 
-For `m ≥ 1`, the complete bipartite graph `K_(m, m + 1)` has vertex connectivity `m` and
-independence number `m + 1` and is not Hamiltonian, so the hypothesis `α ≤ κ` of
-`SimpleGraph.isHamiltonian_of_indepNum_le_vertexConnectivity` cannot be relaxed to `α ≤ κ + 1`.
-Likewise `K_(m, m + 2)` has vertex connectivity `m` and independence number `m + 2` and has no
-Hamiltonian path, so the hypothesis `α ≤ κ + 1` of
-`SimpleGraph.exists_isHamiltonian_walk_of_indepNum_le` cannot be relaxed to `α ≤ κ + 2`.
+For $`m \ge 1`, the complete bipartite graph $`K_{m, m + 1}` has vertex connectivity $`m` and
+independence number $`m + 1` and is not Hamiltonian, so the hypothesis $`\alpha \le \kappa` of
+{name}`SimpleGraph.isHamiltonian_of_indepNum_le_vertexConnectivity` cannot be relaxed to
+$`\alpha \le \kappa + 1`. Likewise $`K_{m, m + 2}` has vertex connectivity $`m` and independence
+number $`m + 2` and has no Hamiltonian path, so the hypothesis $`\alpha \le \kappa + 1` of
+{name}`SimpleGraph.exists_isHamiltonian_walk_of_indepNum_le` cannot be relaxed to
+$`\alpha \le \kappa + 2`.
 -/
 
 open SimpleGraph

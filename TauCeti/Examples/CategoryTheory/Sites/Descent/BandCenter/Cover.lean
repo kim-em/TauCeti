@@ -7,15 +7,17 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Cover
 
+set_option doc.verso true
+
 /-!
 # Checks for descending central sections along a cover
 
 * On the empty sieve, whose category of arrows is empty, every family is compatible and gives the
   identity automorphism of the descent datum, whatever its values; no conclusion about descent of
   objects is drawn.
-* If `Aut x` is trivial, every compatible family on a covering sieve descends to the identity of
-  `x`.
-* If the fibre over `U` is empty, the descended centre unit is the identity, for every compatible
+* If $`\operatorname{Aut} x` is trivial, every compatible family on a covering sieve descends to the
+  identity of $`x`.
+* If the fibre over $`U` is empty, the descended centre unit is the identity, for every compatible
   family on every covering sieve (the sieve itself need not be empty).
 -/
 

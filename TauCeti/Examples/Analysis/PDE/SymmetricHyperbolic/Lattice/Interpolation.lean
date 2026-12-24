@@ -8,19 +8,26 @@ module
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Interpolation.Lipschitz
 public import TauCeti.Examples.Analysis.PDE.SymmetricHyperbolic.Lattice.UnitAtOrigin
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for multilinear interpolation
 
-* `n = 1`, `v = δ₀`: the interpolant is the hat function `max (0, 1 − |x|/|h|)`
-  (`interp_unitAtOrigin_one`).
-* `n = 1`, `v = δ₀`: the interpolant has Lipschitz constant `1/|h|`, the supremum of `|D₊ v|`
-  (`norm_interp_unitAtOrigin_one_sub_le`), attained between the grid points `0` and `h`
-  (`norm_interp_unitAtOrigin_one_sub_eq`).
-* `n = 2`, `v(j) = j₁ j₂`: the interpolant is `x₁ x₂/h²` (`interp_bilinear`); it reproduces
-  functions affine in each variable separately.
-* `n = 2`, `v = δ₀`, `x = (h/2, h/2)`: the interpolant is `1/4` (`interp_unitAtOrigin_two_half`);
-  piecewise-linear interpolation on the two triangles of the cell would give `1/2` or `0`.
+* $`n = 1`, $`v = \delta_0`: the interpolant is the hat function $`\max (0, 1 - |x|/|h|)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.interp_unitAtOrigin_one)}`interp_unitAtOrigin_one`).
+* $`n = 1`, $`v = \delta_0`: the interpolant has Lipschitz constant $`1/|h|`, the supremum of
+  $`|D_+ v|`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.norm_interp_unitAtOrigin_one_sub_le)}`norm_interp_unitAtOrigin_one_sub_le`),
+  attained between the grid points $`0` and $`h`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.norm_interp_unitAtOrigin_one_sub_eq)}`norm_interp_unitAtOrigin_one_sub_eq`).
+* $`n = 2`, $`v(j) = j_1 j_2`: the interpolant is $`x_1 x_2/h^2`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.interp_bilinear)}`interp_bilinear`);
+  it reproduces functions affine in each variable separately.
+* $`n = 2`, $`v = \delta_0`, $`x = (h/2, h/2)`: the interpolant is $`1/4`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.interp_unitAtOrigin_two_half)}`interp_unitAtOrigin_two_half`);
+  piecewise-linear interpolation on the two triangles of the cell would give $`1/2` or $`0`.
 -/
 
 public section
@@ -29,14 +36,14 @@ open Matrix
 
 namespace TauCeti.SymmetricHyperbolic.LatticeGrid.Examples
 
-/-- The value of `unitAtOrigin` at a one-dimensional lattice point. -/
+/-- The value of {name}`unitAtOrigin` at a one-dimensional lattice point. -/
 private theorem unitAtOrigin_one_apply (j : Fin 1 → ℤ) :
     unitAtOrigin 1 j = if j 0 = 0 then (fun _ ↦ 1 : Fin 1 → ℝ) else 0 := by
   have hj : j = 0 ↔ j 0 = 0 := ⟨fun h ↦ by simp [h], fun h ↦ funext fun i ↦ by
     rw [Subsingleton.elim i 0, h, Pi.zero_apply]⟩
   simp [← hj]
 
-/-- **Hat function.** In one dimension, the interpolant of `δ₀` is `max (0, 1 − |x|/|h|)`. -/
+/-- *Hat function.* In one dimension, the interpolant of $`\delta_0` is $`\max (0, 1 - |x|/|h|)`. -/
 theorem interp_unitAtOrigin_one (h : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
     interp h (unitAtOrigin 1) x = fun _ ↦ max 0 (1 - |x 0| / |h|) := by
   rw [interp_fin_one, unitAtOrigin_one_apply, unitAtOrigin_one_apply]
@@ -72,8 +79,8 @@ theorem interp_unitAtOrigin_one (h : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
         linarith
     rw [max_eq_left (by linarith)]
 
-/-- **Lipschitz constant of the hat function.** Consecutive values of `δ₀` differ by at most `1`,
-so its interpolant has Lipschitz constant at most `1/|h|`. -/
+/-- *Lipschitz constant of the hat function.* Consecutive values of $`\delta_0` differ by at most
+$`1`, so its interpolant has Lipschitz constant at most $`1/|h|`. -/
 theorem norm_interp_unitAtOrigin_one_sub_le (h : ℝ) (x y : EuclideanSpace ℝ (Fin 1)) :
     ‖interp h (unitAtOrigin 1) x - interp h (unitAtOrigin 1) y‖ ≤ 1 / |h| * |x 0 - y 0| := by
   have hv (i : Fin 1) (j : Fin 1 → ℤ) :
@@ -82,7 +89,7 @@ theorem norm_interp_unitAtOrigin_one_sub_le (h : ℝ) (x y : EuclideanSpace ℝ 
     split_ifs <;> simp
   simpa using norm_interp_sub_le h hv x y
 
-/-- **The Lipschitz constant `1/|h|` is attained** between the grid points `0` and `h`. -/
+/-- *The Lipschitz constant $`1/|h|` is attained* between the grid points $`0` and {lean}`h`. -/
 theorem norm_interp_unitAtOrigin_one_sub_eq (h : ℝ) :
     ‖interp h (unitAtOrigin 1) (WithLp.toLp 2 fun _ ↦ h) - interp h (unitAtOrigin 1) 0‖ =
       1 / |h| * |h - 0| := by
@@ -95,8 +102,8 @@ theorem norm_interp_unitAtOrigin_one_sub_eq (h : ℝ) :
   rw [h1, h0, unitAtOrigin_one_apply, unitAtOrigin_one_apply]
   simp [hh]
 
-/-- **Bilinear function.** In two dimensions, the interpolant of `v(j) = j₁ j₂` is
-`x₁ x₂/h²`. -/
+/-- *Bilinear function.* In two dimensions, the interpolant of $`v(j) = j_1 j_2` is
+$`x_1 x_2/h^2`. -/
 theorem interp_bilinear (h : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
     interp h (fun j : Fin 2 → ℤ ↦ (j 0 * j 1 : ℝ)) x = x 0 * x 1 / h ^ 2 := by
   have huniv : (Finset.univ : Finset (Finset (Fin 2))) = {∅, {0}, {1}, Finset.univ} := by decide
@@ -106,7 +113,8 @@ theorem interp_bilinear (h : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
   simp [interp_def, huniv, interpWeight_def, hc0, hc1, ← Int.self_sub_floor]
   ring
 
-/-- **Centre of a cell.** In two dimensions, the interpolant of `δ₀` at `(h/2, h/2)` is `1/4`. -/
+/-- *Centre of a cell.* In two dimensions, the interpolant of $`\delta_0` at $`(h/2, h/2)` is
+$`1/4`. -/
 theorem interp_unitAtOrigin_two_half {h : ℝ} (hh : h ≠ 0) :
     interp h (unitAtOrigin 2) (WithLp.toLp 2 fun _ ↦ h / 2) = fun _ ↦ 1 / 4 := by
   have hidx : interpIndex h (WithLp.toLp 2 fun _ ↦ h / 2 : EuclideanSpace ℝ (Fin 2)) = 0 := by

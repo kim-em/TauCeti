@@ -8,13 +8,17 @@ module
 import Mathlib.Combinatorics.SimpleGraph.Hasse
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Stanley
 
+set_option doc.verso true
+
 /-!
 # Examples of Stanley's bound
 
-This file checks `SimpleGraph.largestEigenvalue_le_stanley` on three graphs:
+This file checks {name}`SimpleGraph.largestEigenvalue_le_stanley` on three graphs:
 
-* `K₄`, where the equality case with `s = univ` gives `θ₁ = (√49 - 1) / 2 = 3`;
-* the edgeless graph on `Fin 3`, where the equality case with `s = ∅` gives `θ₁ = 0`;
+* $`K_4`, where the equality case with $`s = \operatorname{univ}` gives
+  $`\theta_1 = (\sqrt{49} - 1) / 2 = 3`;
+* the edgeless graph on {lean}`Fin 3`, where the equality case with $`s = \emptyset` gives
+  $`\theta_1 = 0`;
 * the path on three vertices, a negative control: it is not a complete graph together with
   isolated vertices, so the bound is strict.
 -/

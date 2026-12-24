@@ -10,29 +10,41 @@ public import TauCeti.Geometry.Lie.TestFunction.Topology
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Geometry.Lie.RightInvariantVectorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sign in `R(X) R(a) = R(-L_X a)` on the real line
+# The sign in $`R(X) R(a) = R(-L_X a)` on the real line
 
-On `G = (ℝ, +)`, written multiplicatively, with `X = d/dx` (`unitVector`), the left derivative of
-a test function is its ordinary derivative, `L_X a = a'` (`leftDeriv_unitVector_apply`, from
-`leftDeriv_apply_eq_mul_deriv` for every `v ∈ Lie(G) = ℝ`). For the unbounded smooth function
-`f(g) = g` and a test function `b`, the right action against Lebesgue measure is
-`R(b) f (g) = ∫ b(y) (g + y) dy = g ∫ b + ∫ y b(y) dy` (`rightActionId`, `rightActionId_eq`). So:
+On $`G = (\mathbb{R}, +)`, written multiplicatively, with $`X = d/dx`
+({forward (full := TauCeti.LieTestFunctionChecks.unitVector)}`unitVector`), the left derivative of a
+test function is its ordinary derivative, $`L_X a = a'`
+({forward (full := TauCeti.LieTestFunctionChecks.leftDeriv_unitVector_apply)}`leftDeriv_unitVector_apply`,
+from
+{forward (full := TauCeti.LieTestFunctionChecks.leftDeriv_apply_eq_mul_deriv)}`leftDeriv_apply_eq_mul_deriv`
+for every $`v \in \operatorname{Lie}(G) = \mathbb{R}`). For the unbounded smooth function
+$`f(g) = g` and a test function $`b`, the right action against Lebesgue measure is
+$`R(b) f(g) = \int b(y) (g + y) \, dy = g \int b + \int y \, b(y) \, dy`
+({forward (full := TauCeti.LieTestFunctionChecks.rightActionId)}`rightActionId`,
+{forward (full := TauCeti.LieTestFunctionChecks.rightActionId_eq)}`rightActionId_eq`). So:
 
-* `R(X) R(a) f = ∫ a`: the derivative of `R(a) f` is the constant `∫ a`
-  (`hasDerivAt_rightActionId`);
-* `R(-L_X a) f = -∫ a'(y) (g + y) dy = ∫ a` by integration by parts, the same value
-  (`rightActionId_neg_leftDeriv`);
-* `R(L_X a) f = -∫ a` (`rightActionId_leftDeriv`), which differs from `∫ a` whenever `∫ a ≠ 0`,
-  for instance for the bump `ψ` of `TauCeti.LieTestFunctionChecks.unitBump`
-  (`rightActionId_leftDeriv_unitBump_ne`).
+* $`R(X) R(a) f = \int a`: the derivative of $`R(a) f` is the constant $`\int a`
+  ({forward (full := TauCeti.LieTestFunctionChecks.hasDerivAt_rightActionId)}`hasDerivAt_rightActionId`);
+* $`R(-L_X a) f = -\int a'(y) (g + y) \, dy = \int a` by integration by parts, the same value
+  ({forward (full := TauCeti.LieTestFunctionChecks.rightActionId_neg_leftDeriv)}`rightActionId_neg_leftDeriv`);
+* $`R(L_X a) f = -\int a`
+  ({forward (full := TauCeti.LieTestFunctionChecks.rightActionId_leftDeriv)}`rightActionId_leftDeriv`),
+  which differs from $`\int a` whenever $`\int a \ne 0`, for instance for the bump $`\psi` of
+  {name}`TauCeti.LieTestFunctionChecks.unitBump`
+  ({forward (full := TauCeti.LieTestFunctionChecks.rightActionId_leftDeriv_unitBump_ne)}`rightActionId_leftDeriv_unitBump_ne`).
 
-This fixes the sign in `R(X) R(a) = R(-L_X a)`, where `L_X a (y) = d/dt|₀ a(exp(tX) y)`.
+This fixes the sign in $`R(X) R(a) = R(-L_X a)`, where
+$`L_X a(y) = \frac{d}{dt}\Big|_0 a(\exp(tX) y)`.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §2.4.2–§2.4.3.
 -/
 
@@ -45,9 +57,9 @@ open scoped ContDiff Manifold
 
 namespace TauCeti.LieTestFunctionChecks
 
-/-- **Left differentiation on the real line.** On `G = (ℝ, +)`, written multiplicatively, the left
-derivative `L_v a` of a test function along `v ∈ Lie(G) = ℝ` is `v` times the ordinary derivative:
-`L_v a (g) = v · a'(g)`. -/
+/-- *Left differentiation on the real line.* On $`G = (\mathbb{R}, +)`, written multiplicatively,
+the left derivative $`L_v a` of a test function along $`v \in \operatorname{Lie}(G) = \mathbb{R}` is
+{lean}`v` times the ordinary derivative: $`L_v a (g) = v \cdot a'(g)`. -/
 theorem leftDeriv_apply_eq_mul_deriv (v : GroupLieAlgebra 𝓘(ℝ) (Multiplicative ℝ))
     (a : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (g : Multiplicative ℝ) :
     LieTestFunction.leftDeriv v a g =
@@ -63,10 +75,10 @@ theorem leftDeriv_apply_eq_mul_deriv (v : GroupLieAlgebra 𝓘(ℝ) (Multiplicat
     rfl
   rw [Multiplicative.mvfderiv_apply_eq_smul_deriv, hv, Complex.real_smul]
 
-/-- The unit vector `d/dx` of the Lie algebra `ℝ` of `(ℝ, +)`. -/
+/-- The unit vector $`d/dx` of the Lie algebra $`\mathbb{R}` of $`(\mathbb{R}, +)`. -/
 def unitVector : GroupLieAlgebra 𝓘(ℝ) (Multiplicative ℝ) := (1 : ℝ)
 
-/-- `L_{d/dx} a = a'`. -/
+/-- $`L_{d/dx} a = a'`. -/
 theorem leftDeriv_unitVector_apply (a : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ))
     (g : Multiplicative ℝ) :
     LieTestFunction.leftDeriv unitVector a g =
@@ -74,8 +86,8 @@ theorem leftDeriv_unitVector_apply (a : LieTestFunction 𝓘(ℝ) (Multiplicativ
   rw [leftDeriv_apply_eq_mul_deriv]
   simp [unitVector]
 
-/-- The right action `R(b) f (g) = ∫ b(y) f(g + y) dy` of a test function `b` on the unbounded
-smooth function `f(g) = g` of the real line, against Lebesgue measure. -/
+/-- The right action $`R(b) f(g) = \int b(y) f(g + y) \, dy` of a test function {lean}`b` on the
+unbounded smooth function $`f(g) = g` of the real line, against Lebesgue measure. -/
 def rightActionId (b : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (t : ℝ) : ℂ :=
   ∫ y : ℝ, b (Multiplicative.ofAdd y) * ((t + y : ℝ) : ℂ)
 
@@ -98,7 +110,7 @@ private theorem integrable_mul (b : LieTestFunction 𝓘(ℝ) (Multiplicative �
   ((continuous_coe b).mul hu).integrable_of_hasCompactSupport
     ((hasCompactSupport_coe b).mul_right)
 
-/-- `R(b) f (t) = t ∫ b + ∫ y b(y) dy`. -/
+/-- $`R(b) f(t) = t \int b + \int y \, b(y) \, dy`. -/
 theorem rightActionId_eq (b : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (t : ℝ) :
     rightActionId b t = t * (∫ y : ℝ, b (Multiplicative.ofAdd y)) +
       ∫ y : ℝ, b (Multiplicative.ofAdd y) * (y : ℂ) := by
@@ -110,7 +122,7 @@ theorem rightActionId_eq (b : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (t
   push_cast
   ring
 
-/-- **`R(X) R(a) f = ∫ a`**: the derivative of `R(a) f` is the constant `∫ a`. -/
+/-- *$`R(X) R(a) f = \int a`*: the derivative of $`R(a) f` is the constant $`\int a`. -/
 theorem hasDerivAt_rightActionId (a : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ rightActionId a s) (∫ y : ℝ, a (Multiplicative.ofAdd y)) t := by
   simp_rw [rightActionId_eq]
@@ -118,7 +130,7 @@ theorem hasDerivAt_rightActionId (a : LieTestFunction 𝓘(ℝ) (Multiplicative 
     (∫ y : ℝ, a (Multiplicative.ofAdd y))
   simpa using h.add_const (∫ y : ℝ, a (Multiplicative.ofAdd y) * (y : ℂ))
 
-/-- **`R(L_X a) f = -∫ a`**, by integration by parts: `∫ a'(y) (t + y) dy = -∫ a`. -/
+/-- *$`R(L_X a) f = -\int a`*, by integration by parts: $`\int a'(y) (t + y) \, dy = -\int a`. -/
 theorem rightActionId_leftDeriv (a : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (t : ℝ) :
     rightActionId (LieTestFunction.leftDeriv unitVector a) t =
       -∫ y : ℝ, a (Multiplicative.ofAdd y) := by
@@ -139,25 +151,26 @@ theorem rightActionId_leftDeriv (a : LieTestFunction 𝓘(ℝ) (Multiplicative �
       (.of_forall fun y ↦ by simp [V, mul_comm]))
   simpa [mul_comm] using h
 
-/-- `R(-b) f = -R(b) f`: negating the test function `b` negates the right action on `f(g) = g`. -/
+/-- $`R(-b) f = -R(b) f`: negating the test function {lean}`b` negates the right action on
+$`f(g) = g`. -/
 theorem rightActionId_neg (b : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (t : ℝ) :
     rightActionId (-b) t = -rightActionId b t := by
   simp_rw [rightActionId, neg_apply, neg_mul, integral_neg]
 
-/-- **`R(-L_X a) f = ∫ a = R(X) R(a) f`.** -/
+/-- *$`R(-L_X a) f = \int a = R(X) R(a) f`.* -/
 theorem rightActionId_neg_leftDeriv (a : LieTestFunction 𝓘(ℝ) (Multiplicative ℝ)) (t : ℝ) :
     rightActionId (-LieTestFunction.leftDeriv unitVector a) t =
       ∫ y : ℝ, a (Multiplicative.ofAdd y) := by
   rw [rightActionId_neg, rightActionId_leftDeriv, neg_neg]
 
-/-- The bump `ψ` has positive integral, so `∫ ψ ≠ 0`. -/
+/-- The bump $`\psi` has positive integral, so $`\int \psi \ne 0`. -/
 theorem integral_unitBump_ne_zero : ∫ y : ℝ, unitBump (Multiplicative.ofAdd y) ≠ 0 := by
   simp_rw [unitBump_apply, toAdd_ofAdd]
   rw [integral_complex_ofReal, Complex.ofReal_ne_zero]
   exact (bump.integral_pos (μ := volume)).ne'
 
-/-- **The opposite sign is wrong**: for the bump `ψ`, `R(L_X ψ) f = -∫ ψ` differs from
-`R(X) R(ψ) f = ∫ ψ`. -/
+/-- *The opposite sign is wrong*: for the bump $`\psi`, $`R(L_X \psi) f = -\int \psi` differs from
+$`R(X) R(\psi) f = \int \psi`. -/
 theorem rightActionId_leftDeriv_unitBump_ne (t : ℝ) :
     rightActionId (LieTestFunction.leftDeriv unitVector unitBump) t ≠
       ∫ y : ℝ, unitBump (Multiplicative.ofAdd y) := by

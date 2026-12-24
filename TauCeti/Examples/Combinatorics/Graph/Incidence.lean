@@ -7,19 +7,21 @@ module
 
 public import TauCeti.Combinatorics.Graph.Incidence.Union
 
+set_option doc.verso true
+
 /-!
 # Counting parallel edges and loops in a union
 
-Two parallel edges between `0` and `1` are combined with a loop at `0`. The vertex `0` belongs
+Two parallel edges between $`0` and $`1` are combined with a loop at $`0`. The vertex $`0` belongs
 to both input graphs, but their edge identities are disjoint. The incidence count there is three,
 whereas the nonloop incidence count is two and the loop count is one.
 
-Selecting only vertex `0` gives one internal edge but three incident edges. Selecting both
+Selecting only vertex $`0` gives one internal edge but three incident edges. Selecting both
 endpoints makes all three edges internal, without counting any edge identity twice. An ambient
 vertex outside the graph contributes nothing.
 
-Both ambient types are `ℕ`. Thus the example also checks that finiteness of the actual vertex
-and edge sets, rather than the ambient types, suffices for the counting API.
+Both ambient types are $`\mathbb{N}`. Thus the example also checks that finiteness of the actual
+vertex and edge sets, rather than the ambient types, suffices for the counting API.
 -/
 
 public section
@@ -89,7 +91,7 @@ theorem incidenceCount_one : graph.incidenceCount 1 = 2 := by
   have hl : loop.incidenceSet 1 = ∅ := by ext e; simp
   simp [graph, Graph.incidenceCount_def, hp, hl]
 
-/-- The links are the two parallel edges and the loop at `0`. -/
+/-- The links are the two parallel edges and the loop at $`0`. -/
 @[simp]
 theorem graph_isLink (e x y : ℕ) :
     graph.IsLink e x y ↔
@@ -109,7 +111,7 @@ theorem internal_singleton :
   simp [graph_isLink]
 
 open Classical in
-/-- The loop and both parallel edges are incident with `0`. -/
+/-- The loop and both parallel edges are incident with $`0`. -/
 theorem incident_singleton :
     (graph.incidentEdges (({0} : Finset ℕ).subtype (· ∈ V(graph)))).map
       (Function.Embedding.subtype _) = {0, 1, 2} := by

@@ -9,18 +9,22 @@ import Mathlib.Analysis.Complex.Basic
 import TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle
 import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 
+set_option doc.verso true
+
 /-!
-# Examples: the holomorphic line bundles `𝒪(k)` on the Riemann sphere
+# Examples: the holomorphic line bundles $`\mathcal{O}(k)` on the Riemann sphere
 
-On the Riemann sphere `OnePoint ℂ`, the line bundle `𝒪(k)` glued along the transition function
-`z ↦ z⁻ᵏ` is a holomorphic line bundle in the sense of Mathlib's mixin
-`ContMDiffVectorBundle ∞ ℂ _ 𝓘(ℂ)`, with no further input:
+On the Riemann sphere {lean}`OnePoint ℂ`, the line bundle $`\mathcal{O}(k)` glued along the
+transition function $`z \mapsto z^{-k}` is a holomorphic line bundle in the sense of Mathlib's mixin
+{name}`ContMDiffVectorBundle` (at smoothness $`\infty`, with fiber {lean}`ℂ` and model
+{lean}`modelWithCornersSelf ℂ ℂ`), with no further input:
 
-* `𝒪(0)` is the trivial line bundle: its transitions are `1`, and the section `1` is
+* $`\mathcal{O}(0)` is the trivial line bundle: its transitions are $`1`, and the section $`1` is
   holomorphic and vanishes nowhere, so it has a global holomorphic trivialization;
-* the section `z` of `𝒪(1)` is holomorphic on the whole sphere with exactly one zero, at `0`;
-* the transitions of `𝒪(k + l)` and `𝒪(-k)` are the products and inverses of those of
-  `𝒪(k)` and `𝒪(l)`.
+* the section $`z` of $`\mathcal{O}(1)` is holomorphic on the whole sphere with exactly one zero, at
+  $`0`;
+* the transitions of $`\mathcal{O}(k + l)` and $`\mathcal{O}(-k)` are the products and inverses of
+  those of $`\mathcal{O}(k)` and $`\mathcal{O}(l)`.
 -/
 
 open Bundle Set

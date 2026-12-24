@@ -8,26 +8,32 @@ module
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Basic
 public import TauCeti.Geometry.Manifold.DifferentialOperator.LaplaceType.Euclidean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: orders of operators on the line and operators of Laplace type
 
-On the real line `𝕃 = CoordinateSpace 1`, write `∂` for the derivative along the unit vector and
-`x` for the coordinate function, so that `∂ x = 1`. The order of an operator on `C^∞(𝕃)`, in
-Grothendieck's sense (`TauCeti.differentialOperators`), is detected by iterated commutators with
-multiplication by `x`:
+On the real line {forward_lean (ns := TauCeti.Examples.LaplaceTypeLine)}`𝕃 = CoordinateSpace 1`,
+write $`\partial` for the derivative along the unit vector and $`x` for the coordinate function, so
+that $`\partial x = 1`. The order of an operator on $`C^{\infty}(\mathbb{L})`, in Grothendieck's
+sense ({name}`TauCeti.differentialOperators`), is detected by iterated commutators with
+multiplication by $`x`:
 
-* `[∂, x] = Id`, so `∂` has order one and not zero;
-* `[[∂², x], x] = 2 Id`, so `∂²` has order two and not one; its third commutator vanishes, and
-  dividing by `2!` gives the principal coefficient `1`;
-* the fourth commutator of `∂⁴` is `4! = 24`, so `∂⁴` does not have order three, let alone two;
-* multiplication by a smooth function has order zero, and multiplication by `3` commutes with
+* $`[\partial, x] = \operatorname{Id}`, so $`\partial` has order one and not zero;
+* $`[[\partial^2, x], x] = 2 \operatorname{Id}`, so $`\partial^2` has order two and not one; its
+  third commutator vanishes, and dividing by $`2!` gives the principal coefficient $`1`;
+* the fourth commutator of $`\partial^4` is $`4! = 24`, so $`\partial^4` does not have order three,
+  let alone two;
+* multiplication by a smooth function has order zero, and multiplication by $`3` commutes with
   every multiplication operator without being the zero operator.
 
-For the density `dx` the formal transpose of `D = ∂` is `-∂`, so `D*D = -∂²`. This operator is of
-Laplace type with constant `1` (`TauCeti.IsLaplaceType`): its Fourier principal symbol at the
-covector `ξ = 2 dx` is `‖ξ‖² = 4`. Rescaling to `-2∂²` changes the constant to `2`, and not `1`,
-and the value to `8`, whereas `-∂⁴` is not of Laplace type at all: it does not have order two.
+For the density $`dx` the formal transpose of $`D = \partial` is $`-\partial`, so
+$`D^{*}D = -\partial^2`. This operator is of Laplace type with constant $`1`
+({name}`TauCeti.IsLaplaceType`): its Fourier principal symbol at the covector $`\xi = 2 dx` is
+$`\|\xi\|^2 = 4`. Rescaling to $`-2\partial^2` changes the constant to $`2`, and not $`1`, and the
+value to $`8`, whereas $`-\partial^4` is not of Laplace type at all: it does not have order two.
 -/
 
 public section
@@ -37,29 +43,30 @@ open scoped ContDiff Manifold InnerProductSpace
 
 namespace TauCeti.Examples.LaplaceTypeLine
 
-/-- The real line, as the Euclidean space of dimension `1`. -/
+/-- The real line, as the Euclidean space of dimension $`1`. -/
 scoped notation "𝕃" => CoordinateSpace 1
 
 /-- The unit vector of the line. -/
 scoped notation "𝐞" => EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
 
-/-- The derivative `∂` along the unit vector, as an endomorphism of `C^∞(𝕃)`. -/
+/-- The derivative {lean}`∂` along the unit vector, as an endomorphism of $`C^{\infty}(\mathbb{L})`.
+-/
 scoped notation "∂" => (lineDerivation ℝ 𝐞 : Module.End ℝ C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯)
 
-/-- The differential operators of order at most `m` on `C^∞(𝕃)`. -/
+/-- The differential operators of order at most $`m` on $`C^{\infty}(\mathbb{L})`. -/
 scoped notation "Diff" =>
   differentialOperators ℝ C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯ C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯ C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯
 
-/-- A positive integer `k` is a nonzero constant function on the line. -/
+/-- A positive integer {lean}`k` is a nonzero constant function on the line. -/
 private theorem nsmul_one_ne_zero {k : ℕ} (hk : k ≠ 0) : k • (1 : C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯) ≠ 0 :=
   fun h ↦ hk <| by
     have h0 := congr(ContMDiffMap.evalAlgHom (0 : 𝕃) $h)
     rw [map_nsmul, map_one, map_zero, nsmul_eq_mul, mul_one] at h0
     exact_mod_cast h0
 
-/-! ### Orders detected by commutators with `x` -/
+/-! ## Orders detected by commutators with $`x` -/
 
-/-! The following checks hold for every smooth function `x` with `∂ x = 1`, such as the
+/-! The following checks hold for every smooth function $`x` with $`\partial x = 1`, such as the
 coordinate function of the line. -/
 
 -- The coordinate function `x` of the line has `∂ x = 1`.
@@ -75,7 +82,8 @@ example (x : C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯) (hx : lineDerivation ℝ �
 example : ∂ ∈ Diff 1 :=
   (lineDerivation ℝ 𝐞).mem_differentialOperators_one
 
-/-- `∂ⁿ⁺¹` does not have order at most `n`: its `(n + 1)`-st commutator with `x` is `(n + 1)!`. -/
+/-- $`\partial^{n+1}` does not have order at most {lean}`n`: its $`(n + 1)`-st commutator with
+{lean}`x` is $`(n + 1)!`. -/
 private theorem pow_succ_notMem {x : C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯} (hx : lineDerivation ℝ 𝐞 x = 1) (n : ℕ) :
     ∂ ^ (n + 1) ∉ Diff n :=
   (lineDerivation ℝ 𝐞).pow_succ_notMem_differentialOperators (a := x) (n := n)
@@ -90,11 +98,11 @@ example (x : C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯) (hx : lineDerivation ℝ �
   refine LinearMap.ext fun f ↦ ?_
   simpa [hx, Nat.factorial] using (lineDerivation ℝ 𝐞).smulCommutator_pow_pow_apply x 2 f
 
-/-- `∂²` has order at most two. -/
+/-- $`\partial^2` has order at most two. -/
 private theorem sq_mem_two : ∂ ^ 2 ∈ Diff 2 := by
   simpa using SetLike.pow_mem_graded 2 (lineDerivation ℝ 𝐞).mem_differentialOperators_one
 
-/-- `-∂²` has order at most two. -/
+/-- $`-\partial^2` has order at most two. -/
 private theorem neg_sq_mem_two : -∂ ^ 2 ∈ Diff 2 :=
   neg_mem sq_mem_two
 
@@ -143,14 +151,14 @@ example : LinearMap.mulLeft ℝ (3 : C^∞⟮𝓘(ℝ, 𝕃), 𝕃; ℝ⟯) ≠ 
   refine nsmul_one_ne_zero (k := 3) (by norm_num) ?_
   simpa using congr($h 1)
 
-/-! ### `D*D = -∂²` and operators of Laplace type -/
+/-! ### $`D^{*}D = -\partial^2` and operators of Laplace type -/
 
 -- For `D = ∂` and the density `dx`, the formal transpose is `D* = -∂`, so `D*D = -∂²`.
 example : (∂).formalTranspose volume * ∂ = -∂ ^ 2 := by
   rw [LinearMap.formalTranspose_lineDerivation, pow_two]
   exact neg_mul (∂) _
 
-/-- `D*D = -∂²` is of Laplace type with constant `1`. -/
+/-- $`D^{*}D = -\partial^2` is of Laplace type with constant $`1`. -/
 private theorem isLaplaceType_neg_sq : IsLaplaceType (⟨-∂ ^ 2, neg_sq_mem_two⟩ : Diff 2) 1 := by
   convert isLaplaceType_neg_sum_lineDerivation_sq (EuclideanSpace.basisFun (Fin 1) ℝ) using 1
   ext1

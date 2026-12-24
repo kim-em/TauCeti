@@ -9,14 +9,21 @@ import TauCeti.Computability.Hierarchy.NormalForm.Boolean
 import TauCeti.Computability.Hierarchy.NormalForm.Quantifier
 import TauCeti.Computability.Hierarchy.NormalForm.Substitution
 
+set_option doc.verso true
+
 /-!
 # Displayed arithmetical normal-form codes and their effective transformations
 
-These examples exercise only the public API of `QuantifierPrefix` and `NormalFormCode` without
-unfolding module-private bodies: prefix order and contraction, concrete valid oracle-dependent
-codes, primitive recursive Boolean transformations (`neg`, `and`, `or`), quantifier addition
-(`addExists`, `addForall`) and substitution (`preimage`), soundness and completeness for
-arithmetical pointclasses, and Π⁰₂-completeness / undecidability of validity.
+These examples exercise only the public API of
+{name}`TauCeti.ArithmeticalHierarchy.QuantifierPrefix` and
+{name}`TauCeti.ArithmeticalHierarchy.NormalFormCode` without unfolding module-private bodies: prefix
+order and contraction, concrete valid oracle-dependent codes, primitive recursive Boolean
+transformations ({name (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.neg)}`neg`,
+{name}`and`, {name}`or`), quantifier addition
+({name (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.addExists)}`addExists`,
+{name (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.addForall)}`addForall`) and substitution
+({name (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.preimage)}`preimage`), soundness and
+completeness for arithmetical pointclasses, and Π⁰₂-completeness / undecidability of validity.
 -/
 
 open Encodable TauCeti.Oracle.Single TauCeti.ArithmeticalHierarchy NormalFormCode

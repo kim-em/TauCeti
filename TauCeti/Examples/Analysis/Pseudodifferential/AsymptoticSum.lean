@@ -13,50 +13,61 @@ import TauCeti.Analysis.Pseudodifferential.Symbol.HighFrequency
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: classical expansions and asymptotic sums of symbols
 
-Write `r(ξ) = ⟨ξ / 2π⟩ = (1 + ‖ξ / 2π‖²) ^ (1 / 2)` for the Bessel weight in the angular frequency,
-so that `r ^ s` is the symbol `TauCeti.Symbol.besselPotential s` of order `s`. The examples below
-pin the conventions of `TauCeti.ClassicalSymbol` and `TauCeti.Symbol.IsAsymptoticSum`.
+Write $`r(\xi) = \langle \xi / 2\pi \rangle = (1 + \|\xi / 2\pi\|^2)^{1 / 2}` for the Bessel weight
+in the angular frequency, so that $`r^s` is the symbol {name}`TauCeti.Symbol.besselPotential`
+applied to $`s` of order $`s`. The examples below pin the conventions of
+{name}`TauCeti.ClassicalSymbol` and {name}`TauCeti.Symbol.IsAsymptoticSum`.
 
-* **A symbol without a classical expansion.** For `0 < s < 1` and `n ≥ 1`, the symbol `r ^ s + 1`
-  of order `s` is not classical of order `s`. Its principal symbol would be the high-frequency
-  limit `‖ξ / 2π‖ ^ s`, and the remainder after this term would have the negative order `s - 1`.
-  But that remainder is `r ^ s - ‖ξ / 2π‖ ^ s + 1 ≥ 1` at large frequencies. The homogeneous
-  terms of a classical symbol have the degrees `s, s - 1, s - 2, …`, and the constant `1`, of
-  degree `0`, is not among them.
-* **An asymptotic sum that is not a pointwise sum.** For the orders `-1, -2, -3, …`, the symbols
-  `aⱼ = (-1) ^ j r ^ (-j - 1)` have the asymptotic sum `b = (r + 1)⁻¹`, with the remainders
-  `b - ∑_{j < N} aⱼ = (-1) ^ N r ^ (-N) (r + 1)⁻¹` of order `-N - 1`. At `ξ = 0`, where `r = 1`,
-  `b = 1 / 2` and the remainders alternate between `1 / 2` and `-1 / 2`, while the terms
-  `aⱼ(x, 0) = (-1) ^ j` are not summable.
-* **Finite expansions.** For the orders `0, -1, -2, …` and `a₀ = 1`, all other terms `0`, the
-  symbol `b = 1` is an asymptotic sum, with remainder `1` after no terms and `0` after at least one
-  term. Successive orders may be equal: for the orders `0, 0, -1, -2, …` and the terms
-  `1, 2, 0, 0, …`, `b = 3` is an asymptotic sum with the remainders `3, 2, 0, 0, …`. The same
-  holds for constant parameter families (`TauCeti.Symbol.isContinuousAsymptoticSum_const_iff`),
-  and since the orders tend to `-∞`, every other continuous asymptotic sum of these constant
-  families differs from `3` by a continuous family of smoothing symbols.
-* **Classical expansions of polynomial symbols.** The symbol `‖ξ‖² + 1` of `1 - Δ` is classical
-  of order `2` (`normSqAddOne`), with homogeneous terms `‖ξ‖²`, `0` and `1` of the degrees `2`,
-  `1` and `0` and no terms of negative degree. For a frequency cutoff `χ`, its remainder after
-  three or more terms is `(1 - χ(ξ)) (‖ξ‖² + 1)`, which vanishes for `‖ξ‖ ≥ 2`; as the later
-  terms vanish, it is smoothing (`coefficient_remainder_normSqAddOne`,
-  `isSmoothing_remainder_normSqAddOne`).
-  Likewise the frequency coordinate `ξⱼ` is classical of order `1` (`frequencyCoord`), with
-  principal term `ξⱼ` and no other terms, and remainder `(1 - χ(ξ)) ξⱼ` after one or more terms
-  (`coefficient_remainder_frequencyCoord`). This remainder is `0` at `ξ = 3 eⱼ` but `1` at
-  `ξ = eⱼ` (`coefficient_remainder_frequencyCoord_three`,
-  `coefficient_remainder_frequencyCoord_one`): the remainder of a classical expansion whose later
-  terms all vanish is smoothing, not zero.
+* *A symbol without a classical expansion.* For $`0 < s < 1` and $`n \ge 1`, the symbol $`r^s + 1`
+  of order $`s` is not classical of order $`s`. Its principal symbol would be the high-frequency
+  limit $`\|\xi / 2\pi\|^s`, and the remainder after this term would have the negative order
+  $`s - 1`. But that remainder is $`r^s - \|\xi / 2\pi\|^s + 1 \ge 1` at large frequencies. The
+  homogeneous terms of a classical symbol have the degrees $`s, s - 1, s - 2, \ldots`, and the
+  constant $`1`, of degree $`0`, is not among them.
+* *An asymptotic sum that is not a pointwise sum.* For the orders $`-1, -2, -3, \ldots`, the symbols
+  $`a_j = (-1)^j r^{-j - 1}` have the asymptotic sum $`b = (r + 1)^{-1}`, with the remainders
+  $`b - \sum_{j < N} a_j = (-1)^N r^{-N} (r + 1)^{-1}` of order $`-N - 1`. At $`\xi = 0`, where
+  $`r = 1`, $`b = 1 / 2` and the remainders alternate between $`1 / 2` and $`-1 / 2`, while the
+  terms $`a_j(x, 0) = (-1)^j` are not summable.
+* *Finite expansions.* For the orders $`0, -1, -2, \ldots` and $`a_0 = 1`, all other terms $`0`, the
+  symbol $`b = 1` is an asymptotic sum, with remainder $`1` after no terms and $`0` after at least
+  one term. Successive orders may be equal: for the orders $`0, 0, -1, -2, \ldots` and the terms
+  $`1, 2, 0, 0, \ldots`, $`b = 3` is an asymptotic sum with the remainders $`3, 2, 0, 0, \ldots`.
+  The same holds for constant parameter families
+  ({name}`TauCeti.Symbol.isContinuousAsymptoticSum_const_iff`), and since the orders tend to
+  $`-\infty`, every other continuous asymptotic sum of these constant families differs from $`3` by
+  a continuous family of smoothing symbols.
+* *Classical expansions of polynomial symbols.* The symbol $`\|\xi\|^2 + 1` of $`1 - \Delta` is
+  classical of order $`2`
+  ({forward (full := TauCeti.Examples.AsymptoticSum.normSqAddOne)}`normSqAddOne`), with homogeneous
+  terms $`\|\xi\|^2`, $`0` and $`1` of the degrees $`2`, $`1` and $`0` and no terms of negative
+  degree. For a frequency cutoff $`\chi`, its remainder after three or more terms is
+  $`(1 - \chi(\xi)) (\|\xi\|^2 + 1)`, which vanishes for $`\|\xi\| \ge 2`; as the later terms
+  vanish, it is smoothing
+  ({forward (full := TauCeti.Examples.AsymptoticSum.coefficient_remainder_normSqAddOne)}`coefficient_remainder_normSqAddOne`,
+  {forward (full := TauCeti.Examples.AsymptoticSum.isSmoothing_remainder_normSqAddOne)}`isSmoothing_remainder_normSqAddOne`).
+  Likewise the frequency coordinate $`\xi_j` is classical of order $`1`
+  ({forward (full := TauCeti.Examples.AsymptoticSum.frequencyCoord)}`frequencyCoord`), with
+  principal term $`\xi_j` and no other terms, and remainder $`(1 - \chi(\xi)) \xi_j` after one or
+  more terms
+  ({forward (full := TauCeti.Examples.AsymptoticSum.coefficient_remainder_frequencyCoord)}`coefficient_remainder_frequencyCoord`).
+  This remainder is $`0` at $`\xi = 3 e_j` but $`1` at $`\xi = e_j`
+  ({forward (full := TauCeti.Examples.AsymptoticSum.coefficient_remainder_frequencyCoord_three)}`coefficient_remainder_frequencyCoord_three`,
+  {forward (full := TauCeti.Examples.AsymptoticSum.coefficient_remainder_frequencyCoord_one)}`coefficient_remainder_frequencyCoord_one`):
+  the remainder of a classical expansion whose later terms all vanish is smoothing, not zero.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.17).
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2, Proposition 2.3.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2, Proposition 2.3.
 -/
 
 public section
@@ -70,7 +81,7 @@ open scoped Real
 
 variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The Bessel weight `r(ξ) = ⟨ξ / 2π⟩ = (1 + ‖ξ / 2π‖²) ^ (1 / 2)`. -/
+/-- The Bessel weight $`r(\xi) = \langle \xi / 2\pi \rangle = (1 + \|\xi / 2\pi\|^2)^{1 / 2}`. -/
 private def bracket (ξ : CoordinateSpace n) : ℝ := (1 + ‖(2 * π)⁻¹ • ξ‖ ^ 2) ^ (1 / 2 : ℝ)
 
 private theorem bracket_pos (ξ : CoordinateSpace n) : 0 < bracket ξ := by
@@ -80,14 +91,14 @@ private theorem bracket_pos (ξ : CoordinateSpace n) : 0 < bracket ξ := by
 private theorem bracket_zero : bracket (0 : CoordinateSpace n) = 1 := by
   simp [bracket]
 
-/-- The symbol `besselPotential s` is the power `r ^ s` of the Bessel weight. -/
+/-- The symbol $`\operatorname{besselPotential}(s)` is the power $`r^s` of the Bessel weight. -/
 private theorem coefficient_besselPotential_eq (s : ℝ) (p : CoordinateSpace n × CoordinateSpace n) :
     (besselPotential s : Symbol n V V s).coefficient p =
       ((bracket p.2 ^ s : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V := by
   rw [coefficient_besselPotential, bracket, ← Real.rpow_mul (by positivity)]
   ring_nf
 
-/-- The coefficient of `r ^ s + 1`. -/
+/-- The coefficient of $`r^s + 1`. -/
 private theorem coefficient_besselPotential_add_one {s : ℝ} (hs : 0 ≤ s)
     (p : CoordinateSpace n × CoordinateSpace n) :
     (besselPotential s + inclusion hs (const (ContinuousLinearMap.id ℂ V)) :
@@ -105,13 +116,14 @@ private theorem norm_ofReal_smul_id [Nontrivial V] (u : ℝ) :
     ‖((u : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V‖ = |u| := by
   simp [norm_smul]
 
-/-! ### A symbol of order `s` without a classical expansion of order `s` -/
+/-! ### A symbol of order $`s` without a classical expansion of order $`s` -/
 
 private theorem bracket_smul {ξ : CoordinateSpace n} {t : ℝ} (ht : 0 ≤ t) :
     bracket (t • ξ) = (1 + (t * ‖(2 * π)⁻¹ • ξ‖) ^ 2) ^ (1 / 2 : ℝ) := by
   rw [bracket, smul_comm, norm_smul, Real.norm_of_nonneg ht]
 
-/-- `t ^ (-s) (r(t ξ) ^ s + 1) → ‖ξ / 2π‖ ^ s` as `t → ∞`: the principal symbol of `r ^ s + 1`. -/
+/-- $`t^{-s} (r(t \xi)^s + 1) \to \|\xi / 2\pi\|^s` as $`t \to \infty`: the principal symbol of
+$`r^s + 1`. -/
 private theorem tendsto_rpow_neg_mul_bracket_rpow_add_one {s : ℝ} (hs : 0 < s)
     (ξ : CoordinateSpace n) :
     Tendsto (fun t : ℝ ↦ t ^ (-s) * (bracket (t • ξ) ^ s + 1)) atTop
@@ -131,8 +143,8 @@ private theorem tendsto_rpow_neg_mul_bracket_rpow_add_one {s : ℝ} (hs : 0 < s)
   congr 2
   rw [mul_add, mul_one, mul_pow, ← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
 
-/-- `r(t ξ) ^ s + 1 - (t ‖ξ / 2π‖) ^ s ≥ 1`: the full symbol `r ^ s + 1` minus its principal
-symbol is at least `1`. -/
+/-- $`r(t \xi)^s + 1 - (t \|\xi / 2\pi\|)^s \ge 1`: the full symbol $`r^s + 1` minus its principal
+symbol is at least $`1`. -/
 private theorem one_le_bracket_rpow_add_one_sub {s : ℝ} (hs : 0 ≤ s) (ξ : CoordinateSpace n)
     {t : ℝ} (ht : 0 ≤ t) : 1 ≤ bracket (t • ξ) ^ s + 1 - (t * ‖(2 * π)⁻¹ • ξ‖) ^ s := by
   set u := t * ‖(2 * π)⁻¹ • ξ‖
@@ -196,10 +208,10 @@ example [Nontrivial V] (hn : 0 < n) {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) :
 
 /-! ### An asymptotic sum which is not a pointwise sum -/
 
-/-- The orders `-1, -2, -3, …`. -/
+/-- The orders $`-1, -2, -3, \ldots`. -/
 def order (j : ℕ) : ℝ := -((j : ℝ) + 1)
 
-/-- The terms `aⱼ = (-1) ^ j r ^ (-j - 1)` of order `-j - 1`. -/
+/-- The terms $`a_j = (-1)^j r^{-j - 1}` of order $`-j - 1`. -/
 def term (j : ℕ) : Symbol n V V (order j) := ((-1 : ℂ) ^ j) • besselPotential (order j)
 
 private theorem coefficient_term (j : ℕ) (p : CoordinateSpace n × CoordinateSpace n) :
@@ -209,7 +221,7 @@ private theorem coefficient_term (j : ℕ) (p : CoordinateSpace n × CoordinateS
     Real.rpow_neg (bracket_pos p.2).le, smul_smul]
   norm_cast
 
-/-- `(r + 1)⁻¹ - ∑_{j < N} (-1) ^ j r ^ (-j - 1) = (-1) ^ N r ^ (-N) (r + 1)⁻¹`. -/
+/-- $`(r + 1)^{-1} - \sum_{j < N} (-1)^j r^{-j - 1} = (-1)^N r^{-N} (r + 1)^{-1}`. -/
 private theorem inv_add_one_sub_sum (ρ : ℝ) (hρ : 0 < ρ) (N : ℕ) :
     (ρ + 1)⁻¹ - ∑ j ∈ range N, (-1) ^ j * (ρ ^ (j + 1))⁻¹ = (-1) ^ N * (ρ ^ N)⁻¹ * (ρ + 1)⁻¹ := by
   induction N with
@@ -248,7 +260,7 @@ section InverseBracket
 
 variable [CompleteSpace V]
 
-/-- `(r + 1)⁻¹ ≤ 2π ⟨ξ⟩ ^ (-1)`, the inverse bound of order `-1`. -/
+/-- $`(r + 1)^{-1} \le 2\pi \langle\xi\rangle^{-1}`, the inverse bound of order $`-1`. -/
 private theorem inv_bracket_add_one_le (ξ : CoordinateSpace n) :
     (bracket ξ + 1)⁻¹ ≤ 2 * π * (1 + ‖ξ‖ ^ 2) ^ (-1 / 2 : ℝ) := by
   -- `⟨ξ⟩ ≤ 2π r(ξ)`, the comparison of the brackets of `ξ` and `ξ / 2π`.
@@ -261,7 +273,7 @@ private theorem inv_bracket_add_one_le (ξ : CoordinateSpace n) :
     le_div_iff₀ hq, inv_mul_le_iff₀ (by linarith [bracket_pos ξ])]
   nlinarith [bracket_pos ξ, Real.pi_pos]
 
-/-- The symbol `b = (r + 1)⁻¹` of order `-1`. -/
+/-- The symbol $`b = (r + 1)^{-1}` of order $`-1`. -/
 private def inverseBracketAddOne : Symbol n V V (-1) :=
   (besselPotential 1 + inclusion zero_le_one (const (ContinuousLinearMap.id ℂ V))).inverse
     isInvertible_coefficient_bracketAddOne 0 fun _ _ ↦ ⟨2 * π, fun x _ ξ _ ↦ by
@@ -275,7 +287,7 @@ private theorem coefficient_inverseBracketAddOne (p : CoordinateSpace n × Coord
       (((bracket p.2 + 1)⁻¹ : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V := by
   rw [inverseBracketAddOne, coefficient_inverse, inverse_coefficient_bracketAddOne]
 
-/-- The asymptotic sum `b = (r + 1)⁻¹`, as a symbol of the order `-1` of the first term. -/
+/-- The asymptotic sum $`b = (r + 1)^{-1}`, as a symbol of the order $`-1` of the first term. -/
 def asymptoticSum : Symbol n V V (order 0) :=
   inclusion (by simp [order]) inverseBracketAddOne
 
@@ -284,7 +296,7 @@ private theorem coefficient_asymptoticSum (p : CoordinateSpace n × CoordinateSp
       (((bracket p.2 + 1)⁻¹ : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V := by
   rw [asymptoticSum, coefficient_inclusion, coefficient_inverseBracketAddOne]
 
-/-- The remainder after `N` terms is `(-1) ^ N r ^ (-N) (r + 1)⁻¹`. -/
+/-- The remainder after {lean}`N` terms is $`(-1)^N r^{-N} (r + 1)^{-1}`. -/
 private theorem coefficient_asymptoticSum_sub_sum (N : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n) :
     ((asymptoticSum : Symbol n V V (order 0)).coefficient -
@@ -324,10 +336,10 @@ end InverseBracket
 
 /-! ### Finite expansions -/
 
-/-- The orders `0, -1, -2, …`. -/
+/-- The orders $`0, -1, -2, \ldots`. -/
 def natOrder (j : ℕ) : ℝ := -(j : ℝ)
 
-/-- The terms `1, 0, 0, …` of the orders `0, -1, -2, …`. -/
+/-- The terms $`1, 0, 0, \ldots` of the orders $`0, -1, -2, \ldots`. -/
 def unitTerm : (j : ℕ) → Symbol n V V (natOrder j)
   | 0 => inclusion (by simp [natOrder]) (const (ContinuousLinearMap.id ℂ V))
   | _ + 1 => 0
@@ -343,19 +355,19 @@ example : (inclusion (by simp [natOrder]) (const (ContinuousLinearMap.id ℂ V))
     rw [sum_range_succ']
     simp [unitTerm]
 
-/-- The orders `0, 0, -1, -2, …`, in which the first two coincide. -/
+/-- The orders $`0, 0, -1, -2, \ldots`, in which the first two coincide. -/
 def repeatedOrder : ℕ → ℝ
   | 0 => 0
   | j + 1 => -(j : ℝ)
 
-/-- The terms `1, 2, 0, 0, …` of the orders `0, 0, -1, -2, …`. -/
+/-- The terms $`1, 2, 0, 0, \ldots` of the orders $`0, 0, -1, -2, \ldots`. -/
 def twoTerms : (j : ℕ) → Symbol n V V (repeatedOrder j)
   | 0 => const (ContinuousLinearMap.id ℂ V)
   | 1 => (2 : ℂ) • inclusion (by simp [repeatedOrder]) (const (ContinuousLinearMap.id ℂ V))
   | _ + 2 => 0
 
-/-- `3` is an asymptotic sum of the terms `1, 2, 0, 0, …` of the orders `0, 0, -1, -2, …`, with
-the remainders `3`, `2` and then `0`. -/
+/-- $`3` is an asymptotic sum of the terms $`1, 2, 0, 0, \ldots` of the orders
+$`0, 0, -1, -2, \ldots`, with the remainders $`3`, $`2` and then $`0`. -/
 private theorem isAsymptoticSum_three_twoTerms : ((3 : ℂ) • const (ContinuousLinearMap.id ℂ V) :
     Symbol n V V (repeatedOrder 0)).IsAsymptoticSum twoTerms := by
   refine isAsymptoticSum_iff.2 fun N ↦ ?_
@@ -371,7 +383,7 @@ private theorem isAsymptoticSum_three_twoTerms : ((3 : ℂ) • const (Continuou
       Pi.zero_apply, coefficient_smul, Pi.smul_apply, coefficient_inclusion, coefficient_const]
     module
 
-/-- The orders `0, 0, -1, -2, …` tend to `-∞`. -/
+/-- The orders $`0, 0, -1, -2, \ldots` tend to $`-\infty`. -/
 private theorem tendsto_repeatedOrder_atBot : Tendsto repeatedOrder atTop atBot :=
   (tendsto_add_atTop_iff_nat 1).1 <| by
     simpa [repeatedOrder] using tendsto_natCast_atTop_atTop (R := ℝ)
@@ -401,28 +413,29 @@ section Polynomial
 open HomogeneousSymbol
 
 variable (n V) in
-/-- The classical symbol `‖ξ‖² + 1` of order `2` of `1 - Δ`: the negative Laplacian plus the
-constant `1`, included from order `0`. -/
+/-- The classical symbol $`\|\xi\|^2 + 1` of order $`2` of $`1 - \Delta`: the negative Laplacian
+plus the constant $`1`, included from order $`0`. -/
 def normSqAddOne : ClassicalSymbol n V V 2 :=
   ClassicalSymbol.negLaplacian n V + ClassicalSymbol.inclusion 2 (by norm_num)
     (ClassicalSymbol.ofSpatial (fun _ ↦ ContinuousLinearMap.id ℂ V) contDiff_const)
 
-/-- The full symbol of `normSqAddOne` is `‖ξ‖² + 1`. -/
+/-- The full symbol of {name}`normSqAddOne` is $`\|\xi\|^2 + 1`. -/
 theorem coefficient_toSymbol_normSqAddOne (p : CoordinateSpace n × CoordinateSpace n) :
     (normSqAddOne n V).toSymbol.coefficient p =
       (‖p.2‖ ^ 2 + 1) • ContinuousLinearMap.id ℂ V := by
   simp [normSqAddOne, add_smul]
 
-/-- The homogeneous term of degree `2` of `‖ξ‖² + 1`, its principal symbol, is `‖ξ‖²`. -/
+/-- The homogeneous term of degree $`2` of $`\|\xi\|^2 + 1`, its principal symbol, is $`\|\xi\|^2`.
+-/
 theorem principal_normSqAddOne :
     (normSqAddOne n V).principal = normRpow (CoordinateSpace n) (CoordinateSpace n) V 2 := by
   simp [normSqAddOne]
 
-/-- `‖ξ‖² + 1` has no homogeneous term of degree `1`. -/
+/-- $`\|\xi\|^2 + 1` has no homogeneous term of degree $`1`. -/
 theorem term_one_normSqAddOne : (normSqAddOne n V).term 1 = 0 := by
   simp [normSqAddOne]
 
-/-- The homogeneous term of degree `0` of `‖ξ‖² + 1` is the constant `1`. -/
+/-- The homogeneous term of degree $`0` of $`\|\xi\|^2 + 1` is the constant $`1`. -/
 theorem coefficient_term_two_normSqAddOne {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     ((normSqAddOne n V).term 2).coefficient (x, ξ) = ContinuousLinearMap.id ℂ V := by
   -- The constant `1` enters the expansion of order `2` as its term of index `2 + 0`.
@@ -435,7 +448,7 @@ theorem coefficient_term_two_normSqAddOne {x ξ : CoordinateSpace n} (hξ : ξ �
   simp [normSqAddOne, h, ← ClassicalSymbol.coefficient_principal,
     ClassicalSymbol.coefficient_principal_ofSpatial _ _ hξ]
 
-/-- `‖ξ‖² + 1` has no homogeneous terms of negative degree. -/
+/-- $`\|\xi\|^2 + 1` has no homogeneous terms of negative degree. -/
 theorem term_add_three_normSqAddOne (j : ℕ) : (normSqAddOne n V).term (j + 3) = 0 := by
   -- The index of `term` occurs in its type, so `simp` cannot reshape it; `rw` puts the index of
   -- the constant part in the form `2 + (j + 1)` that `term_inclusion_add` needs.
@@ -443,8 +456,8 @@ theorem term_add_three_normSqAddOne (j : ℕ) : (normSqAddOne n V).term (j + 3) 
     show j + 3 = 2 + (j + 1) by omega]
   simp [ClassicalSymbol.term_inclusion_add, ClassicalSymbol.term_ofSpatial_succ]
 
-/-- After the three cut-off terms `χ(ξ) ‖ξ‖²`, `0` and `χ(ξ)`, and after any larger number of
-terms, the remainder of `‖ξ‖² + 1` is `(1 - χ(ξ)) (‖ξ‖² + 1)`. -/
+/-- After the three cut-off terms $`\chi(\xi) \|\xi\|^2`, $`0` and $`\chi(\xi)`, and after any
+larger number of terms, the remainder of $`\|\xi\|^2 + 1` is $`(1 - \chi(\xi)) (\|\xi\|^2 + 1)`. -/
 theorem coefficient_remainder_normSqAddOne (χ : FrequencyCutoff (CoordinateSpace n)) {N : ℕ}
     (hN : 3 ≤ N) (p : CoordinateSpace n × CoordinateSpace n) :
     ((normSqAddOne n V).remainder χ N).coefficient p =
@@ -461,37 +474,37 @@ theorem coefficient_remainder_normSqAddOne (χ : FrequencyCutoff (CoordinateSpac
     simp only [HomogeneousSymbol.coefficient_zero, Pi.zero_apply, smul_zero, add_zero]
     module
 
-/-- The remainder of `‖ξ‖² + 1` after three or more terms is smoothing, since its later terms
+/-- The remainder of $`\|\xi\|^2 + 1` after three or more terms is smoothing, since its later terms
 vanish. -/
 theorem isSmoothing_remainder_normSqAddOne (χ : FrequencyCutoff (CoordinateSpace n)) {N : ℕ}
     (hN : 3 ≤ N) : ((normSqAddOne n V).remainder χ N).IsSmoothing :=
   ClassicalSymbol.isSmoothing_remainder_of_term_eq_zero _ χ term_add_three_normSqAddOne hN
 
-/-- The frequency coordinate `ξⱼ` as a classical symbol of order `1`, the symbol of
-`Dⱼ = -i ∂ⱼ` (`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofLinear`). -/
+/-- The frequency coordinate $`\xi_j` as a classical symbol of order $`1`, the symbol of
+$`D_j = -i \partial_j` ({name}`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofLinear`). -/
 def frequencyCoord (j : Fin n) : ClassicalSymbol n V V 1 :=
   ClassicalSymbol.ofLinear
     ((Complex.ofRealCLM.comp (EuclideanSpace.proj j)).smulRight (ContinuousLinearMap.id ℂ V))
 
-/-- The full symbol of `frequencyCoord j` is `ξⱼ`. -/
+/-- The full symbol of {lean}`frequencyCoord (V := V) j` is $`\xi_j`. -/
 theorem coefficient_toSymbol_frequencyCoord (j : Fin n)
     (p : CoordinateSpace n × CoordinateSpace n) :
     (frequencyCoord (V := V) j).toSymbol.coefficient p = p.2 j • ContinuousLinearMap.id ℂ V := by
   simp [frequencyCoord, ← Complex.coe_smul]
 
-/-- The principal symbol of `frequencyCoord j` is `ξⱼ` itself. -/
+/-- The principal symbol of {lean}`frequencyCoord (V := V) j` is $`\xi_j` itself. -/
 theorem coefficient_principal_frequencyCoord (j : Fin n)
     (p : CoordinateSpace n × CoordinateSpace n) :
     (frequencyCoord (V := V) j).principal.coefficient p = p.2 j • ContinuousLinearMap.id ℂ V := by
   simp [frequencyCoord, ← Complex.coe_smul]
 
-/-- All homogeneous terms of `frequencyCoord j` after the principal one vanish. -/
+/-- All homogeneous terms of {lean}`frequencyCoord (V := V) j` after the principal one vanish. -/
 @[simp]
 theorem term_frequencyCoord_succ (j : Fin n) (k : ℕ) :
     (frequencyCoord (V := V) j).term (k + 1) = 0 :=
   ClassicalSymbol.term_ofLinear_succ _ k
 
-/-- After any positive number of terms, the remainder of `ξⱼ` is `(1 - χ(ξ)) ξⱼ`. -/
+/-- After any positive number of terms, the remainder of $`\xi_j` is $`(1 - \chi(\xi)) \xi_j`. -/
 theorem coefficient_remainder_frequencyCoord (χ : FrequencyCutoff (CoordinateSpace n)) (j : Fin n)
     {N : ℕ} (hN : 1 ≤ N) (p : CoordinateSpace n × CoordinateSpace n) :
     ((frequencyCoord (V := V) j).remainder χ N).coefficient p =
@@ -499,13 +512,13 @@ theorem coefficient_remainder_frequencyCoord (χ : FrequencyCutoff (CoordinateSp
   rw [frequencyCoord, ClassicalSymbol.coefficient_remainder_ofLinear _ χ hN]
   simp [← Complex.coe_smul, smul_smul]
 
-/-- The remainder of `ξⱼ` after one or more terms is smoothing, since its later terms vanish. -/
+/-- The remainder of $`\xi_j` after one or more terms is smoothing, since its later terms vanish. -/
 theorem isSmoothing_remainder_frequencyCoord (χ : FrequencyCutoff (CoordinateSpace n)) (j : Fin n)
     {N : ℕ} (hN : 1 ≤ N) : ((frequencyCoord (V := V) j).remainder χ N).IsSmoothing :=
   ClassicalSymbol.isSmoothing_remainder_of_term_eq_zero _ χ
     (ClassicalSymbol.term_ofLinear_succ _) hN
 
-/-- At the frequency `ξ = 3 eⱼ` the remainder of `ξⱼ` after one or more terms is `0`. -/
+/-- At the frequency $`\xi = 3 e_j` the remainder of $`\xi_j` after one or more terms is $`0`. -/
 theorem coefficient_remainder_frequencyCoord_three (χ : FrequencyCutoff (CoordinateSpace n))
     (j : Fin n) {N : ℕ} (hN : 1 ≤ N) (x : CoordinateSpace n) :
     ((frequencyCoord (V := V) j).remainder χ N).coefficient (x, EuclideanSpace.single j 3) = 0 := by
@@ -513,7 +526,7 @@ theorem coefficient_remainder_frequencyCoord_three (χ : FrequencyCutoff (Coordi
     χ.apply_eq_one_of_two_le_norm (by norm_num [PiLp.norm_single])]
   simp
 
-/-- At the frequency `ξ = eⱼ` the remainder of `ξⱼ` after one or more terms is `1`: the
+/-- At the frequency $`\xi = e_j` the remainder of $`\xi_j` after one or more terms is $`1`: the
 remainder of a classical expansion need not vanish, it is only smoothing. -/
 theorem coefficient_remainder_frequencyCoord_one (χ : FrequencyCutoff (CoordinateSpace n))
     (j : Fin n) {N : ℕ} (hN : 1 ≤ N) (x : CoordinateSpace n) :

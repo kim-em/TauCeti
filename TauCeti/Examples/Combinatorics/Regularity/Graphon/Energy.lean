@@ -8,26 +8,29 @@ module
 import TauCeti.Combinatorics.Regularity.Graphon.Energy
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regression examples: graphon partition energy of finite graphs
 
 These downstream examples compute graphon partition energies of finite-graph graphons through the
-public bridge `SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon`.
+public bridge {name}`SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon`.
 
-* The complete graph `K₂` over its singleton partition has energy `1 / 2`: the two off-diagonal
-  blocks have density `1` and weight `1 / 4`, the diagonal blocks density `0`.
-* `K₂` over its one-block partition has energy `1 / 4`: the single diagonal block has density
-  `1 / 2`, since edge densities count ordered pairs over `|A|²`.
-* `K₃` over the parts `{0}` and `{1, 2}` has energy `5 / 9`, which tests the size weights
-  `|A||B| / m²` on unequal parts.
+* The complete graph $`K_2` over its singleton partition has energy $`1 / 2`: the two off-diagonal
+  blocks have density $`1` and weight $`1 / 4`, the diagonal blocks density $`0`.
+* $`K_2` over its one-block partition has energy $`1 / 4`: the single diagonal block has density
+  $`1 / 2`, since edge densities count ordered pairs over $`|A|^2`.
+* $`K_3` over the parts {lean}`({0} : Finset (Fin 3))` and {lean}`({1, 2} : Finset (Fin 3))` has
+  energy $`5 / 9`, which tests the size weights $`|A||B| / m^2` on unequal parts.
 * The part of the lifted partition containing a point, selected by its canonical index, is the
-  union of the cells over the part of `P` containing that point's cell.
-* On a nonempty finite vertex type, the canonical equivalence with `Fin (Fintype.card V)` gives the
-  comparison through `SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon_comap_symm`.
-* Relabelling along a rotation of `Fin 3` moves the parts of a partition the expected way, which
-  fixes the direction of the relabelling.
+  union of the cells over the part of $`P` containing that point's cell.
+* On a nonempty finite vertex type, the canonical equivalence with {name}`Fin` of
+  {name}`Fintype.card` $`V` gives the comparison through
+  {name}`SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon_comap_symm`.
+* Relabelling along a rotation of {lean}`Fin 3` moves the parts of a partition the expected way,
+  which fixes the direction of the relabelling.
 * For the empty host both energies vanish: a partition of the empty vertex set has no parts, and
-  the graphon of a graph on `Fin 0` is the zero graphon.
+  the graphon of a graph on {lean}`Fin 0` is the zero graphon.
 -/
 
 open Finset MeasureTheory

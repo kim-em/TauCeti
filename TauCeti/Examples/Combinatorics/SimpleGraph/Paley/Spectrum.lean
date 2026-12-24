@@ -10,22 +10,28 @@ public import TauCeti.Combinatorics.SimpleGraph.Paley.Spectrum
 public import TauCeti.Examples.Combinatorics.SimpleGraph.Paley.Basic
 import Mathlib.Tactic.NormNum.RealSqrt
 
+set_option doc.verso true
+
 /-!
 # Examples of the spectrum of Paley graphs
 
-The adjacency spectrum of small Paley graphs, read off `TauCeti.adjEigenvalues_paleyGraph`, and
-the eigenvalues of the additive characters, read off `TauCeti.adjMatrix_mulVec_stdAddChar`.
+The adjacency spectrum of small Paley graphs, read off {name}`TauCeti.adjEigenvalues_paleyGraph`,
+and the eigenvalues of the additive characters, read off
+{name}`TauCeti.adjMatrix_mulVec_stdAddChar`.
 
-* For `q = 9` and `q = 25` the eigenvalues are integers: `4, 1, -2` and `12, 2, -3`. For `q = 5`
-  the sorted spectrum `2, (√5 - 1)/2, (√5 - 1)/2, -(√5 + 1)/2, -(√5 + 1)/2` has sum `0`, the trace
-  of the adjacency matrix, and sum of squares `10`, twice the number of edges.
-* The quadratic Gauss sum is `3` over `𝔽₉`, `-5` over `𝔽₂₅`, `7` over `𝔽₄₉` and `-9` over `𝔽₈₁`,
-  so its sign is not always `+1`. Accordingly the character `x ↦ ψ(a x)` has eigenvalue `1` or `-2`
-  over `𝔽₉`, `-3` or `2` over `𝔽₂₅`, `3` or `-4` over `𝔽₄₉` and `-5` or `4` over `𝔽₈₁`, as `a` is
-  a nonzero square or not.
-* Primality of `p` in `q = p ^ f` is needed for the sign: `paleySign 25 1 = 1`, while the sign for
-  `𝔽₂₅` is `paleySign 5 2 = -1`.
-* Over `𝔽₃` the Paley graph is the triangle, with largest eigenvalue `2`, not `(q - 1)/2 = 1`.
+* For $`q = 9` and $`q = 25` the eigenvalues are integers: $`4, 1, -2` and $`12, 2, -3`. For
+  $`q = 5` the sorted spectrum
+  $`2, (\sqrt{5} - 1)/2, (\sqrt{5} - 1)/2, -(\sqrt{5} + 1)/2, -(\sqrt{5} + 1)/2` has sum $`0`, the
+  trace of the adjacency matrix, and sum of squares $`10`, twice the number of edges.
+* The quadratic Gauss sum is $`3` over $`\mathbb{F}_9`, $`-5` over $`\mathbb{F}_{25}`, $`7` over
+  $`\mathbb{F}_{49}` and $`-9` over $`\mathbb{F}_{81}`, so its sign is not always $`+1`. Accordingly
+  the character $`x \mapsto \psi(a x)` has eigenvalue $`1` or $`-2` over $`\mathbb{F}_9`, $`-3` or
+  $`2` over $`\mathbb{F}_{25}`, $`3` or $`-4` over $`\mathbb{F}_{49}` and $`-5` or $`4` over
+  $`\mathbb{F}_{81}`, as $`a` is a nonzero square or not.
+* Primality of $`p` in $`q = p^f` is needed for the sign: $`\operatorname{paleySign}(25, 1) = 1`,
+  while the sign for $`\mathbb{F}_{25}` is $`\operatorname{paleySign}(5, 2) = -1`.
+* Over $`\mathbb{F}_3` the Paley graph is the triangle, with largest eigenvalue $`2`, not
+  $`(q - 1)/2 = 1`.
 -/
 
 public section
@@ -34,7 +40,7 @@ open Finset SimpleGraph TauCeti TauCeti.FiniteField
 
 namespace TauCeti.PaleyExample
 
-/-! ### The sorted spectrum -/
+/-! ## The sorted spectrum -/
 
 -- Over `𝔽₉` the sorted spectrum is `4, 1, 1, 1, 1, -2, -2, -2, -2`.
 example (i : Fin (Fintype.card F9)) :

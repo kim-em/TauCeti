@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Neighbours
 
-/-!
-# Examples: the incomplete beta kernel at the slope `(1/3, 1/3)`
+set_option doc.verso true
 
-At `s = t = 1/3` the complex slope is `ξ = e^{πi/3}`, of modulus `1`. The kernel between the
-vertical neighbours `(0, 0)` and `(0, 1)` is `-1/3` going up and `1/3 - √3/(2π)` going down, and
-along a row the kernel is the discrete sine kernel `sin(πm/3) / (πm)`.
+/-!
+# Examples: the incomplete beta kernel at the slope $`(1/3, 1/3)`
+
+At $`s = t = 1/3` the complex slope is $`\xi = e^{\pi i/3}`, of modulus $`1`. The kernel between the
+vertical neighbours $`(0, 0)` and $`(0, 1)` is $`-1/3` going up and $`1/3 - \sqrt{3}/(2\pi)` going
+down, and along a row the kernel is the discrete sine kernel $`\sin(\pi m/3) / (\pi m)`.
 -/
 
 public section
@@ -35,11 +37,11 @@ example : complexSlope (1 / 3) (1 / 3) = exp (↑(π / 3) * I) := by
   rw [complexSlope_def, sin_ratio]
   simp [div_eq_mul_inv, mul_comm]
 
-/-- At `s = t = 1/3` the complex slope has modulus `1`. -/
+/-- At $`s = t = 1/3` the complex slope has modulus $`1`. -/
 theorem norm_complexSlope_third : ‖complexSlope (1 / 3) (1 / 3)‖ = 1 := by
   rw [norm_complexSlope pos pos sum_lt, sin_ratio]
 
-/-- At `s = t = 1/3` the complex slope has imaginary part `√3 / 2`. -/
+/-- At $`s = t = 1/3` the complex slope has imaginary part $`\sqrt{3} / 2`. -/
 theorem im_complexSlope_third : (complexSlope (1 / 3) (1 / 3)).im = √3 / 2 := by
   rw [← norm_mul_sin_arg, norm_complexSlope_third, arg_complexSlope pos pos sum_lt, one_mul,
     show π * (1 / 3) = π / 3 by ring, Real.sin_pi_div_three]

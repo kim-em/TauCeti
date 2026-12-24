@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Kernel
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Examples: the side of crossing matters on the diagonal
 
-On the diagonal `v₁ = v₂` the integrand of the incomplete beta kernel is `z⁻¹`, and the defining
-path from `conj ξ` to `ξ` crosses the real axis in `(0, 1)`, at `1/2`; the kernel is
-`arg ξ / π`, which is `s` at `ξ = ξ(s, t)` (`TauCeti.incompleteBetaKernel_self`). Crossing in
-`(-∞, 0)` instead, through `-1`, gives `(2πi)⁻¹ ∫ z⁻¹ dz = arg (-ξ) / π`, which is `-(1 - s)` at
-`ξ = ξ(s, t)`: the two values differ by `1`, the winding number of the closed path about `0`. So
-the definition must fix the side of crossing.
+On the diagonal $`v_1 = v_2` the integrand of the incomplete beta kernel is $`z^{-1}`, and the
+defining path from $`\operatorname{conj}(\xi)` to $`\xi` crosses the real axis in $`(0, 1)`, at
+$`1/2`; the kernel is $`\arg \xi / \pi`, which is $`s` at $`\xi = \xi(s, t)`
+({name}`TauCeti.incompleteBetaKernel_self`). Crossing in $`(-\infty, 0)` instead, through $`-1`,
+gives $`(2\pi i)^{-1} \int z^{-1} \, dz = \arg(-\xi) / \pi`, which is $`-(1 - s)` at
+$`\xi = \xi(s, t)`: the two values differ by $`1`, the winding number of the closed path about $`0`.
+So the definition must fix the side of crossing.
 -/
 
 public section
@@ -26,8 +29,9 @@ open scoped Real ComplexConjugate
 
 namespace TauCeti.IncompleteBetaDiagonalExample
 
-/-- Crossing the real axis in `(-∞, 0)`, through `-1`, the integral of `z⁻¹` from `conj ξ` to `ξ`
-is `2πi · arg (-ξ) / π`, for `ξ` off `[0, ∞)`. The primitive is `log (-z)`. -/
+/-- Crossing the real axis in $`(-\infty, 0)`, through $`-1`, the integral of $`z^{-1}` from
+{lean}`conj ξ` to {lean}`ξ` is $`2\pi i \cdot \arg(-\xi) / \pi`, for {lean}`ξ` off $`[0, \infty)`.
+The primitive is $`\log (-z)`. -/
 theorem curveIntegral_inv_through_neg_one {ξ : ℂ} (hξ : -ξ ∈ slitPlane) :
     (2 * π * I)⁻¹ * ((∫ᶜ z in Path.segment (conj ξ) (-1 : ℂ),
         ContinuousLinearMap.toSpanSingleton ℂ z⁻¹) +
@@ -47,7 +51,7 @@ theorem curveIntegral_inv_through_neg_one {ξ : ℂ} (hξ : -ξ ∈ slitPlane) :
     convert (hasDerivAt_neg z).clog hz using 1
     field_simp
 
-/-- At the complex slope, crossing in `(-∞, 0)` gives `-(1 - s)`. -/
+/-- At the complex slope, crossing in $`(-\infty, 0)` gives $`-(1 - s)`. -/
 theorem curveIntegral_inv_through_neg_one_complexSlope {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : s + t < 1) :
     (2 * π * I)⁻¹ * ((∫ᶜ z in Path.segment (conj (complexSlope s t)) (-1 : ℂ),
@@ -61,8 +65,9 @@ theorem curveIntegral_inv_through_neg_one_complexSlope {s t : ℝ} (hs : 0 < s) 
   field_simp
   ring
 
-/-- **The side of crossing matters.** At the complex slope, the diagonal kernel `s`, defined by
-crossing in `(0, 1)`, differs from the value `-(1 - s)` obtained by crossing in `(-∞, 0)`. -/
+/-- *The side of crossing matters.* At the complex slope, the diagonal kernel {lean}`s`, defined by
+crossing in $`(0, 1)`, differs from the value $`-(1 - s)` obtained by crossing in $`(-\infty, 0)`.
+-/
 theorem incompleteBetaKernel_self_ne_curveIntegral_inv_through_neg_one {s t : ℝ} (hs : 0 < s)
     (ht : 0 < t) (hst : s + t < 1) (v : ℤ × ℤ) :
     incompleteBetaKernel (complexSlope s t) v v ≠

@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.Graph.Matching.Coloring
 public import TauCeti.Combinatorics.Graph.Matching.Regular
 import Mathlib.Tactic.FinCases
 import TauCeti.Combinatorics.Graph.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of bipartite multigraph edge-colourings
@@ -16,14 +19,14 @@ import TauCeti.Combinatorics.Graph.Union
 These examples illustrate the extremal and boundary cases of Kőnig's edge-colouring theorem
 using the matching-decomposition and regular-completion interfaces.
 
-* Two vertices carrying `k` parallel edges form a `k`-regular bipartite multigraph. Its
-  edges split into `k` perfect matchings and admit a proper colouring by `Fin k`, while the
+* Two vertices carrying $`k` parallel edges form a $`k`-regular bipartite multigraph. Its edges
+  split into $`k` perfect matchings and admit a proper colouring by {forward_lean}`Fin k`, while the
   incidence bound shows that no smaller finite colour type suffices.
 * The three-vertex path is irregular, but its regular-completion theorem embeds it in a finite
-  `2`-regular bipartite multigraph. A perfect-matching decomposition of the completion gives a
+  $`2`-regular bipartite multigraph. A perfect-matching decomposition of the completion gives a
   two-colouring which restricts to the original path.
 * An isolated vertex has no perfect matching. Nevertheless its edgeless graph, and the empty
-  graph, have empty perfect-matching decompositions and proper edge-colourings by `Fin 0`.
+  graph, have empty perfect-matching decompositions and proper edge-colourings by {lean}`Fin 0`.
 
 The examples retain actual edge identities, so the parallel-edge example is genuinely a
 multigraph example rather than a statement about its simplification.
@@ -42,7 +45,7 @@ section Parallel
 
 variable (k : ℕ)
 
-/-- The multigraph on `Bool` with `k` distinct parallel edges between its vertices. -/
+/-- The multigraph on {name}`Bool` with {lean}`k` distinct parallel edges between its vertices. -/
 abbrev parallelGraph : Graph Bool (Fin k) :=
   Graph.banana false true Set.univ
 
@@ -72,8 +75,8 @@ private theorem parallel_regular : (parallelGraph k).IsRegularOfDegree k := by
       simp
   · exact fun _ _ ↦ Set.toFinite _
 
-/-- A nonempty banana graph with `k` parallel edges has a decomposition into `k` perfect
-matchings and a sharp proper edge-colouring by `Fin k`. -/
+/-- A nonempty banana graph with {lean}`k` parallel edges has a decomposition into {lean}`k` perfect
+matchings and a sharp proper edge-colouring by {lean}`Fin k`. -/
 theorem parallel_edges_have_sharp_coloring :
     ∃ M : Fin k → Set E(parallelGraph k),
       (∀ i, (parallelGraph k).IsPerfectMatching (M i)) ∧

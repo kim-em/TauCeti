@@ -12,27 +12,32 @@ import TauCeti.Computability.Partrec.Domain
 import TauCeti.Computability.Enumeration.Range
 import TauCeti.Computability.RE
 
+set_option doc.verso true
+
 /-!
 # Regression examples: relative enumerations, stage comparisons, and index closure
 
-These examples exercise `TauCeti.Computability.Enumeration.Relative.Basic`,
-`TauCeti.Computability.Enumeration.Comparison`, `TauCeti.Computability.SingleOracle.Domain`,
-`TauCeti.Computability.Partrec.Domain`, `TauCeti.Computability.Enumeration.Range`, and
-`TauCeti.Computability.RE` from a downstream module, using public APIs only:
+These examples exercise {module}`TauCeti.Computability.Enumeration.Relative.Basic`,
+{module}`TauCeti.Computability.Enumeration.Comparison`,
+{module}`TauCeti.Computability.SingleOracle.Domain`, {module}`TauCeti.Computability.Partrec.Domain`,
+{module}`TauCeti.Computability.Enumeration.Range`, and {module}`TauCeti.Computability.RE` from a
+downstream module, using public APIs only:
 
 * the empty set is c.e. and admits a partial computable range presentation without any
   nonemptiness hypothesis;
-* concrete c.e. sets (finite sets, even numbers, and the halting set `(∅ : Set ℕ).jump`) combine
-  under union, intersection, computable image, partial preimage, and existential projection;
-* stage comparison witnesses mutual inclusion between two directed enumerations with different
-  entry times (`Finset.range` and the batched enumeration `s ↦ Finset.range (2 * s)`), whereas
-  without directedness of the target enumeration `stageCompare` can diverge even when the limiting
-  sets coincide;
-* `domStage` relative to a nontrivial oracle `Z = {0}` yields a `Z`-computable serialized stage
-  presentation of every `Σ⁰₁(Z)` predicate;
-* uniform oracle-program compilers (`union`, `interList`, `restrictId`, `rangeDom`, `imageDom`,
-  `projDom`) and their ordinary `Nat.Partrec.Code` specializations satisfy their domain equations
-  and primitive-recursiveness certificates.
+* concrete c.e. sets (finite sets, even numbers, and the halting set {lean}`(∅ : Set ℕ).jump`)
+  combine under union, intersection, computable image, partial preimage, and existential projection;
+* stage comparison witnesses mutual inclusion between two directed enumerations with different entry
+  times ({name}`Finset.range` and the batched enumeration {lean}`fun s : ℕ ↦ Finset.range (2 * s)`),
+  whereas without directedness of the target enumeration {name}`TauCeti.Enumeration.stageCompare`
+  can diverge even when the limiting sets coincide;
+* {name}`TauCeti.Oracle.Single.Code.domStage` relative to a nontrivial oracle $`Z = \{0\}` yields a
+  $`Z`-computable serialized stage presentation of every $`\Sigma^0_1(Z)` predicate;
+* uniform oracle-program compilers ({name}`TauCeti.Oracle.Single.Code.union`,
+  {name}`TauCeti.Oracle.Single.Code.interList`, {name}`TauCeti.Oracle.Single.Code.restrictId`,
+  {name}`TauCeti.Oracle.Single.Code.rangeDom`, {name}`TauCeti.Oracle.Single.Code.imageDom`,
+  {name}`TauCeti.Oracle.Single.Code.projDom`) and their ordinary {name}`Nat.Partrec.Code`
+  specializations satisfy their domain equations and primitive-recursiveness certificates.
 -/
 
 open TauCeti.Enumeration TauCeti.ArithmeticalHierarchy

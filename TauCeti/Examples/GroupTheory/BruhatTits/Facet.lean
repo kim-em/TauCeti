@@ -8,13 +8,16 @@ module
 import TauCeti.GroupTheory.BruhatTits.Facet
 import TauCeti.GroupTheory.BruhatTits.SL2
 
-/-!
-# Facets of the `SL₂` apartment
+set_option doc.verso true
 
-For the standard valuation of `SL₂(K)` the base point is special, so its facet is not an alcove.
-When `ω (Kˣ) = ℤ`, the affine roots of either gradient have constants exactly `ℤ`, and a point is
-in an alcove exactly when the roots take non-integral values at its displacement: the alcoves are
-the open strips `n < a (x - φ) < n + 1`. A discrete valuation has an alcove above every facet.
+/-!
+# Facets of the $`\operatorname{SL}_2` apartment
+
+For the standard valuation of $`\operatorname{SL}_2(K)` the base point is special, so its facet is
+not an alcove. When $`\omega (K^x) = \mathbb{Z}`, the affine roots of either gradient have constants
+exactly $`\mathbb{Z}`, and a point is in an alcove exactly when the roots take non-integral values
+at its displacement: the alcoves are the open strips $`n < a (x - \varphi) < n + 1`. A discrete
+valuation has an alcove above every facet.
 -/
 
 namespace TauCeti.BruhatTits

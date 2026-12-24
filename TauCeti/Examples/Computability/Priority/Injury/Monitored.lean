@@ -8,19 +8,24 @@ module
 import TauCeti.Computability.Priority.Initialization
 import TauCeti.Computability.Priority.Injury.Monitored
 
+set_option doc.verso true
+
 /-!
 # Regression examples: multi-oracle injury events and initialization stages
 
-These examples exercise `monitoredInjuryEvents` and `initializationStages` from a downstream module
-through public statements only:
+These examples exercise {name}`TauCeti.Priority.monitoredInjuryEvents` and
+{name}`TauCeti.Priority.initializationStages` from a downstream module through public statements
+only:
 
-* **Label separation:** when `0` enters oracle `false` at stage `1` below an active restraint, it is
-  an injury event on `false`, yet neither `(false, 0, 0)` nor `(true, 0, 0)` belongs to
-  `monitoredInjuryEvents` for a requirement monitoring `true` whose oracle stays empty. Thus an
-  event on one oracle cannot discharge or witness an event claim for another.
-* **Initialization without injury:** a higher-priority action at stage `0` places `1` in
-  `initializationStages` for priority `1` while `injuryStages` remains empty when the entry occurs
-  on the unmonitored oracle (or above the restraint).
+* *Label separation:* when $`0` enters oracle {name}`false` at stage $`1` below an active restraint,
+  it is an injury event on {name}`false`, yet neither {lean}`(false, 0, 0)` nor {lean}`(true, 0, 0)`
+  belongs to {name}`TauCeti.Priority.monitoredInjuryEvents` for a requirement monitoring
+  {name}`true` whose oracle stays empty. Thus an event on one oracle cannot discharge or witness an
+  event claim for another.
+* *Initialization without injury:* a higher-priority action at stage $`0` places $`1` in
+  {name}`TauCeti.Priority.initializationStages` for priority $`1` while
+  {name}`TauCeti.Priority.injuryStages` remains empty when the entry occurs on the unmonitored
+  oracle (or above the restraint).
 -/
 
 open TauCeti.Priority

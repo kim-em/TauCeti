@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.ExtendByZero.Topolo
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import TauCeti.Geometry.Manifold.Boundary.Model
 
+set_option doc.verso true
+
 /-!
 # Open-extension examples for native bundle tests
 

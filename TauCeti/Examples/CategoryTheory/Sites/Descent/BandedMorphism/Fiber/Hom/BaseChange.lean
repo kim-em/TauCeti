@@ -7,17 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Checks for the base change of the fibre morphism sheaves
 
-* The forward comparison followed by its inverse recovers every section, over every `t : T ⟶ V`.
+* The forward comparison followed by its inverse recovers every section, over every
+  $`t : T \longrightarrow V`.
 * The identity coefficient acts trivially before the comparison.
-* The comparison commutes with restriction along every arrow of `Over V`.
+* The comparison commutes with restriction along every arrow of
+  {name (full := CategoryTheory.Over)}`Over` $`V`.
 * The composite of two modifications satisfies the naturality square of the comparison, and so
-  does the inverse of a modification when the fibres of `G` are groupoids.
-* For groupoid fibres, the forward morphism of the transported image of a section `p` over
-  `t ≫ f` is `c_G(y)⁻¹ ≫ p ≫ restrictionIso (t ≫ f) X x ≫ X_T (c_F(x))`: no endpoint factor is
-  dropped.
+  does the inverse of a modification when the fibres of $`G` are groupoids.
+* For groupoid fibres, the forward morphism of the transported image of a section $`p` over
+  $`t \gg f` is
+  $`c_G(y)^{-1} \gg p \gg \operatorname{restrictionIso}(t \gg f, X, x) \gg X_T(c_F(x))`: no endpoint
+  factor is dropped.
 -/
 
 public section

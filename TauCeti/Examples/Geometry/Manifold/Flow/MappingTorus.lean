@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorField.MappingTorus.ReturnDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: return maps of closed orbits of suspensions of linear maps of the line
 
-For a unit `a` of `ℝ`, multiplication `x ↦ x a` is a diffeomorphism of the real line fixing `0`.
-On its mapping torus the suspension vector field `T = ∂_t` has the closed orbit through `[t, 0]`,
-of period `1`, and its `m`-th iterate of period `m`. By
-`TauCeti.SmoothMappingTorus.hasEigenvalue_normalReturnDerivative_timeVectorField_iff`, for every
-local section transverse to `T` the normal return derivative at time `m` has the single eigenvalue
-`a ^ m` (`TauCeti.Examples.SuspensionReturn.hasEigenvalue_normalReturnDerivative_iff`). Transverse
-sections exist at every point, since `T` vanishes nowhere
-(`TauCeti.Examples.SuspensionReturn.exists_transverse_section`).
+For a unit $`a` of $`\mathbb{R}`, multiplication $`x \mapsto x a` is a diffeomorphism of the real
+line fixing $`0`. On its mapping torus the suspension vector field $`T = \partial_t` has the closed
+orbit through $`[t, 0]`, of period $`1`, and its $`m`-th iterate of period $`m`. By
+{name}`TauCeti.SmoothMappingTorus.hasEigenvalue_normalReturnDerivative_timeVectorField_iff`, for
+every local section transverse to $`T` the normal return derivative at time $`m` has the single
+eigenvalue $`a^m`
+({forward}`TauCeti.Examples.SuspensionReturn.hasEigenvalue_normalReturnDerivative_iff`). Transverse
+sections exist at every point, since $`T` vanishes nowhere
+({forward}`TauCeti.Examples.SuspensionReturn.exists_transverse_section`).
 
 These are the two model behaviours of iterates in closed-return genericity.
 
-* For `a = 2`, the closed orbit and all of its iterates are nondegenerate: the `m`-th iterate has
-  return derivative `2 ^ m ≠ 1` (`TauCeti.Examples.SuspensionReturn.not_hasEigenvalue_one_two`).
-* For `a = -1`, the mapping torus is the open Möbius band. The primitive closed orbit is
-  nondegenerate, its return derivative being `-1`
-  (`TauCeti.Examples.SuspensionReturn.not_hasEigenvalue_one_neg_one`), but its second iterate has
-  return derivative `(-1) ^ 2 = 1` and is degenerate
-  (`TauCeti.Examples.SuspensionReturn.hasEigenvalue_one_neg_one_two`). So nondegeneracy of a
-  primitive closed orbit does not imply nondegeneracy of its iterates.
+* For $`a = 2`, the closed orbit and all of its iterates are nondegenerate: the $`m`-th iterate has
+  return derivative $`2^m \ne 1`
+  ({forward}`TauCeti.Examples.SuspensionReturn.not_hasEigenvalue_one_two`).
+* For $`a = -1`, the mapping torus is the open Möbius band. The primitive closed orbit is
+  nondegenerate, its return derivative being $`-1`
+  ({forward}`TauCeti.Examples.SuspensionReturn.not_hasEigenvalue_one_neg_one`), but its second
+  iterate has return derivative $`(-1)^2 = 1` and is degenerate
+  ({forward}`TauCeti.Examples.SuspensionReturn.hasEigenvalue_one_neg_one_two`). So nondegeneracy of
+  a primitive closed orbit does not imply nondegeneracy of its iterates.
 -/
 
 public section
@@ -40,7 +45,8 @@ namespace TauCeti.Examples.SuspensionReturn
 
 open SmoothMappingTorus
 
-/-- Multiplication `x ↦ x a` by a unit `a` of `ℝ`, as a diffeomorphism of the real line. -/
+/-- Multiplication $`x \mapsto x a` by a unit {lean}`a` of $`\mathbb{R}`, as a diffeomorphism of the
+real line. -/
 noncomputable def scalarDiffeomorph (a : ℝˣ) : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ :=
   (ContinuousLinearEquiv.unitsEquivAut ℝ a).toDiffeomorph
 
@@ -48,8 +54,8 @@ noncomputable def scalarDiffeomorph (a : ℝˣ) : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(�
 theorem scalarDiffeomorph_apply (a : ℝˣ) (x : ℝ) : scalarDiffeomorph a x = x * a :=
   (rfl)
 
-/-- The differential of the `m`-th iterate of multiplication by `a` is multiplication by
-`a ^ m`. -/
+/-- The differential of the {lean}`m`-th iterate of multiplication by {lean}`a` is multiplication by
+$`a^m`. -/
 theorem mfderiv_iterate_scalarDiffeomorph (a : ℝˣ) (m : ℕ) (x : ℝ) (u : TangentSpace 𝓘(ℝ) x) :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) (⇑(scalarDiffeomorph a))^[m] x u = (a : ℝ) ^ m • u := by
   -- The `m`-th iterate of multiplication by `a` is multiplication by `a ^ m`.
@@ -62,7 +68,8 @@ theorem mfderiv_iterate_scalarDiffeomorph (a : ℝˣ) (m : ℕ) (x : ℝ) (u : T
     simp [mul_comm]
   exact hmul u
 
-/-- The origin is a fixed point of multiplication by `a`, so a periodic point of every period. -/
+/-- The origin is a fixed point of multiplication by {lean}`a`, so a periodic point of every period.
+-/
 theorem isPeriodicPt_scalarDiffeomorph_zero (a : ℝˣ) (m : ℕ) :
     IsPeriodicPt (scalarDiffeomorph a) m 0 :=
   IsFixedPt.isPeriodicPt (by simp [IsFixedPt]) m
@@ -77,9 +84,9 @@ theorem exists_transverse_section (a : ℝˣ) (y : SmoothMappingTorus (scalarDif
 
 variable {a : ℝˣ} {m : ℕ} {t : ℝ} {g : SmoothMappingTorus (scalarDiffeomorph a) → ℝ}
 
-/-- **The return derivative of the suspension of `x ↦ x a`.** For every local section through
-`[t, 0]` transverse to the suspension vector field, the normal return derivative of the closed
-orbit through `[t, 0]` at time `m` has the single eigenvalue `a ^ m`. -/
+/-- *The return derivative of the suspension of $`x \mapsto x a`.* For every local section through
+$`[t, 0]` transverse to the suspension vector field, the normal return derivative of the closed
+orbit through $`[t, 0]` at time {lean}`m` has the single eigenvalue $`a^m`. -/
 theorem hasEigenvalue_normalReturnDerivative_iff
     (hgT : mvfderiv (𝓘(ℝ).prod 𝓘(ℝ)) g (mk _ t 0)
       (timeVectorField (scalarDiffeomorph a) (mk _ t 0)) ≠ 0)
@@ -96,9 +103,9 @@ theorem hasEigenvalue_normalReturnDerivative_iff
     exact (smul_left_injective ℝ hu0 hu).symm
   · exact (mfderiv_iterate_scalarDiffeomorph a m 0 (1 : ℝ)).trans (by rw [hμ])
 
-/-- **Dilation by `2`: every iterate is nondegenerate.** For the suspension of `x ↦ 2 x`, the
-`m`-th iterate of the closed orbit through `[t, 0]`, for `m ≥ 1`, has return derivative `2 ^ m`,
-which is not `1`. -/
+/-- *Dilation by $`2`: every iterate is nondegenerate.* For the suspension of $`x \mapsto 2 x`, the
+{lean}`m`-th iterate of the closed orbit through $`[t, 0]`, for $`m \ge 1`, has return derivative
+$`2^m`, which is not $`1`. -/
 theorem not_hasEigenvalue_one_two
     {g : SmoothMappingTorus (scalarDiffeomorph (Units.mk0 2 two_ne_zero)) → ℝ} (hm : m ≠ 0)
     (hgT : mvfderiv (𝓘(ℝ).prod 𝓘(ℝ)) g (mk _ t 0)
@@ -113,8 +120,9 @@ theorem not_hasEigenvalue_one_two
   rw [hasEigenvalue_normalReturnDerivative_iff hgT, Units.val_mk0]
   exact (one_lt_pow₀ one_lt_two hm).ne
 
-/-- **Reflection: the primitive closed orbit is nondegenerate.** For the suspension of `x ↦ -x`, the
-closed orbit through `[t, 0]` has return derivative `-1` at time `1`, which is not `1`. -/
+/-- *Reflection: the primitive closed orbit is nondegenerate.* For the suspension of
+$`x \mapsto -x`, the closed orbit through $`[t, 0]` has return derivative $`-1` at time $`1`, which
+is not $`1`. -/
 theorem not_hasEigenvalue_one_neg_one {g : SmoothMappingTorus (scalarDiffeomorph (-1)) → ℝ}
     (hgT : mvfderiv (𝓘(ℝ).prod 𝓘(ℝ)) g (mk _ t 0)
       (timeVectorField (scalarDiffeomorph (-1)) (mk _ t 0)) ≠ 0)
@@ -127,8 +135,8 @@ theorem not_hasEigenvalue_one_neg_one {g : SmoothMappingTorus (scalarDiffeomorph
   rw [hasEigenvalue_normalReturnDerivative_iff hgT]
   norm_num
 
-/-- **Reflection: the second iterate is degenerate.** For the suspension of `x ↦ -x`, the doubly
-traversed closed orbit through `[t, 0]` has return derivative `(-1) ^ 2 = 1` at time `2`. -/
+/-- *Reflection: the second iterate is degenerate.* For the suspension of $`x \mapsto -x`, the
+doubly traversed closed orbit through $`[t, 0]` has return derivative $`(-1)^2 = 1` at time $`2`. -/
 theorem hasEigenvalue_one_neg_one_two {g : SmoothMappingTorus (scalarDiffeomorph (-1)) → ℝ}
     (hgT : mvfderiv (𝓘(ℝ).prod 𝓘(ℝ)) g (mk _ t 0)
       (timeVectorField (scalarDiffeomorph (-1)) (mk _ t 0)) ≠ 0)

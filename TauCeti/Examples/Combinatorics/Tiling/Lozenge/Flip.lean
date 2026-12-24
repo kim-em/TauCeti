@@ -6,17 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Flip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the flip of the unit hexagon
 
-The unit hexagon is the set of six faces round `0`. Its two tilings are
-`T_a = {(0,3), ((−1,0),1), ((0,−1),2)}` (`highFlipEdges 0`) and
-`T_b = {(0,1), (0,2), ((−1,−1),3)}` (`lowFlipEdges 0`).
+The unit hexagon is the set of six faces round $`0`. Its two tilings are
+$`T_a = \{(0,3), ((-1,0),1), ((0,-1),2)\}`
+({forward_lean (ns := TauCeti.Examples.FlipChecks)}`highFlipEdges 0`) and
+$`T_b = \{(0,1), (0,2), ((-1,-1),3)\}`
+({forward_lean (ns := TauCeti.Examples.FlipChecks)}`lowFlipEdges 0`).
 
-* `T_a` admits the flip at `0` and becomes `T_b`, and the flip can be undone.
-* The flip changes the pairs `W(0)–B(0)`, `W(−e₁)–B(−e₃)`, `W(−e₃)–B(−e₂)` matched by `T_a` into
-  `W(0)–B(−e₂)`, `W(−e₁)–B(0)`, `W(−e₃)–B(−e₃)`: a 3-cycle of the black partners.
+* $`T_a` admits the flip at $`0` and becomes $`T_b`, and the flip can be undone.
+* The flip changes the pairs $`W(0)\text{–}B(0)`, $`W(-e_1)\text{–}B(-e_3)`,
+  $`W(-e_3)\text{–}B(-e_2)` matched by $`T_a` into $`W(0)\text{–}B(-e_2)`, $`W(-e_1)\text{–}B(0)`,
+  $`W(-e_3)\text{–}B(-e_3)`: a 3-cycle of the black partners.
 * Both tilings have one lozenge of each type.
 -/
 
@@ -34,7 +40,7 @@ example : IsTiling (vertexFaces (0, 0) : Set TriFace) (highFlipEdges (0, 0)) :=
 example : IsTiling (vertexFaces (0, 0) : Set TriFace) (lowFlipEdges (0, 0)) :=
   isTiling_lowFlipEdges _
 
-/-- `T_a` admits the flip at `0` and becomes `T_b`. -/
+/-- $`T_a` admits the flip at $`0` and becomes $`T_b`. -/
 theorem isFlipAt_highFlipEdges_lowFlipEdges :
     IsFlipAt (0, 0) (highFlipEdges (0, 0)) (lowFlipEdges (0, 0)) :=
   isFlipAt_def.2 (Or.inl ⟨subset_rfl, by rw [Set.sdiff_self, Set.empty_union]⟩)

@@ -10,24 +10,28 @@ import TauCeti.Geometry.Manifold.Gluing.Double
 import TauCeti.Geometry.Manifold.Gluing.OpenSubsets
 import TauCeti.Geometry.Manifold.Gluing.Star
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: complex manifolds from two-chart and finite-star gluings
 
-The compatible-gluing theorem `TopCat.GlueData.IsCompatible.isManifold` makes two-chart and
-finite-star gluings of open subsets of `ℂ` into complex analytic manifolds. These examples show
-that open gluing produces non-Hausdorff complex manifolds and recovers the Riemann sphere:
+The compatible-gluing theorem {name}`TopCat.GlueData.IsCompatible.isManifold` makes two-chart and
+finite-star gluings of open subsets of $`\mathbb{C}` into complex analytic manifolds. These examples
+show that open gluing produces non-Hausdorff complex manifolds and recovers the Riemann sphere:
 
-* the plane with a doubled origin, the double `TauCeti.doubleGlueData ℂ U` with `U = {0}ᶜ`, is a
-  complex analytic manifold whose two copies of `ℂ` include by local biholomorphisms, although it
-  is not Hausdorff;
-* gluing the two chart domains `OnePoint ℂ \ {∞}` and `OnePoint ℂ \ {0}` of the Riemann sphere
-  along their intersection gives a complex analytic manifold biholomorphic to `OnePoint ℂ` by the
+* the plane with a doubled origin, the double {forward_lean}`TauCeti.doubleGlueData ℂ U` with
+  $`U = \{0\}^c`, is a complex analytic manifold whose two copies of $`\mathbb{C}` include by local
+  biholomorphisms, although it is not Hausdorff;
+* gluing the two chart domains $`\operatorname{OnePoint}(\mathbb{C}) \setminus \{\infty\}` and
+  $`\operatorname{OnePoint}(\mathbb{C}) \setminus \{0\}` of the Riemann sphere along their
+  intersection gives a complex analytic manifold biholomorphic to {lean}`OnePoint ℂ` by the
   canonical map;
-* the finite star `TauCeti.starGlueData` with a hub `ℂ` and `n` arms `ℂ`, the arm `k` attached
-  by the identity along the disc of radius `1` about `4 k`, is a complex analytic manifold whose
-  hub and arms include by local biholomorphisms. Every arm meets the hub, and distinct arms do not
-  meet: the overlap graph is a star.
+* the finite star {name}`TauCeti.starGlueData` with a hub $`\mathbb{C}` and $`n` arms $`\mathbb{C}`,
+  the arm $`k` attached by the identity along the disc of radius $`1` about $`4 k`, is a complex
+  analytic manifold whose hub and arms include by local biholomorphisms. Every arm meets the hub,
+  and distinct arms do not meet: the overlap graph is a star.
 -/
 
 open Set Topology TopologicalSpace TauCeti TopCat.GlueData

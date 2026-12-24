@@ -9,26 +9,32 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Coherence
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.TriplePasting
 public import TauCeti.Examples.CategoryTheory.Bicategory.Free
 
+set_option doc.verso true
+
 /-!
 # Non-strict mates double isomorphism checks
 
-This file collects worked checks of `TauCeti.Bicategory.representedMatesDoubleIso`, the coherence
-results in `TauCeti.CategoryTheory.DoubleCategory.Adjunction.Coherence`, the boundary-reduction
-and mates-preservation results in
-`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Representation`, and the path concatenation
-evaluation results in `TauCeti.CategoryTheory.DoubleCategory.Adjunction.Right.Bicategory` and
-`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Right`
-without assuming `CategoryTheory.Bicategory.Strict`.
+This file collects worked checks of {name}`TauCeti.Bicategory.representedMatesDoubleIso`, the
+coherence results in {module}`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Coherence`, the
+boundary-reduction and mates-preservation results in
+{module}`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Representation`, and the path
+concatenation evaluation results in
+{module}`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Right.Bicategory` and
+{module}`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Right` without assuming
+{name}`CategoryTheory.Bicategory.Strict`.
 
-* Singleton horizontal globular squares and their evaluation under `representedMatesDoubleIso`
-  via `mateEquiv_adjunction_id`, as well as singleton vertical globular squares and conjugate
-  recovery with explicit right-adjoint unitors in an arbitrary bicategory.
+* Singleton horizontal globular squares and their evaluation under
+  {name (full := TauCeti.Bicategory.representedMatesDoubleIso)}`representedMatesDoubleIso` via
+  {name (full := CategoryTheory.Bicategory.mateEquiv_adjunction_id)}`mateEquiv_adjunction_id`, as
+  well as singleton vertical globular squares and conjugate recovery with explicit right-adjoint
+  unitors in an arbitrary bicategory.
 * Non-strict length-three horizontal associator compatibility, arbitrary formal boundary
-  rebracketing via `Prefunctor.rebracketIso`, and length-three vertical associator compatibility
-  in `FreeBicategory (Quiver.SingleObj Unit)`, where neither horizontal composition nor vertical
-  adjunction composition is strictly associative.
+  rebracketing via {name (full := CategoryTheory.Prefunctor.rebracketIso)}`Prefunctor.rebracketIso`,
+  and length-three vertical associator compatibility in
+  {lean}`CategoryTheory.FreeBicategory (Quiver.SingleObj Unit)`, where neither horizontal
+  composition nor vertical adjunction composition is strictly associative.
 * Triple horizontal pasting associativity, triple horizontal and vertical pasting with explicit
-  concatenation comparisons, `2 × 2` middle-four interchange grids, arbitrary-path horizontal
+  concatenation comparisons, $`2 \times 2` middle-four interchange grids, arbitrary-path horizontal
   and vertical concatenation comparison evaluation and mates preservation, and four-sided boundary
   reduction under mates in the free loop bicategory.
 -/
@@ -47,17 +53,17 @@ universe w v u
 
 variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
-/-- Construct a horizontal globular square in `leftAdjointDoubleCategory B` between two
-singleton arrows from an ambient 2-cell `σ : S ⟶ T`. -/
+/-- Construct a horizontal globular square in {lean}`leftAdjointDoubleCategory B` between two
+singleton arrows from an ambient 2-cell $`\sigma : S \longrightarrow T`. -/
 def singletonHorizontalSquare {a b : B} {S T : a ⟶ b} (σ : S ⟶ T) :
     (leftAdjointDoubleCategory B).Cell S.toPath T.toPath
       (@Quiver.Path.nil B (adjunctionQuiver B) a)
       (@Quiver.Path.nil B (adjunctionQuiver B) b) :=
   (leftAdjointDoubleCategory.horizontalCellEquiv S.toPath T.toPath).symm σ
 
-/-- Stripping the vertical unitors from `singletonHorizontalSquare σ` recovers `σ`, using
-`Quiver.Path.eval_toPath` for the singleton endpoints `S.toPath.eval = S` and
-`T.toPath.eval = T`. -/
+/-- Stripping the vertical unitors from {lean}`singletonHorizontalSquare σ` recovers {lean}`σ`,
+using {name}`Quiver.Path.eval_toPath` for the singleton endpoints {lean}`S.toPath.eval = S` and
+{lean}`T.toPath.eval = T`. -/
 -- Not `@[simp]`: `Quiver.Path.eval_toPath` simplifies the codomain of `horizontalCellEquiv`.
 theorem horizontalCellEquiv_singletonHorizontalSquare {a b : B} {S T : a ⟶ b} (σ : S ⟶ T) :
     (leftAdjointDoubleCategory.horizontalCellEquiv S.toPath T.toPath
@@ -65,7 +71,7 @@ theorem horizontalCellEquiv_singletonHorizontalSquare {a b : B} {S T : a ⟶ b} 
   Equiv.apply_symm_apply _ σ
 
 /-- Evaluating a singleton horizontal globular left-adjoint square gives
-`(ρ_ S).hom ≫ σ ≫ (λ_ T).inv`. -/
+{lean}`(ρ_ S).hom ≫ σ ≫ (λ_ T).inv`. -/
 theorem cellEquiv_singletonHorizontalSquare {a b : B} {S T : a ⟶ b} (σ : S ⟶ T) :
     leftAdjointDoubleCategory.cellEquiv S.toPath T.toPath
         (@Quiver.Path.nil B (adjunctionQuiver B) a)
@@ -74,8 +80,8 @@ theorem cellEquiv_singletonHorizontalSquare {a b : B} {S T : a ⟶ b} (σ : S �
       (ρ_ S).hom ≫ σ ≫ (λ_ T).inv :=
   leftAdjointDoubleCategory.cellEquiv_horizontalCellEquiv_symm S.toPath T.toPath σ
 
-/-- Under `representedMatesDoubleIso`, a singleton horizontal globular left-adjoint square
-maps to the horizontal globular right-adjoint cell `(λ_ S).hom ≫ σ ≫ (ρ_ T).inv`. -/
+/-- Under {name}`representedMatesDoubleIso`, a singleton horizontal globular left-adjoint square
+maps to the horizontal globular right-adjoint cell {lean}`(λ_ S).hom ≫ σ ≫ (ρ_ T).inv`. -/
 theorem representedMates_singletonHorizontalSquare {a b : B} {S T : a ⟶ b} (σ : S ⟶ T) :
     (representedMatesDoubleIso B).hom.map (singletonHorizontalSquare σ) =
       (λ_ S).hom ≫ σ ≫ (ρ_ T).inv := by
@@ -84,15 +90,15 @@ theorem representedMates_singletonHorizontalSquare {a b : B} {S T : a ⟶ b} (σ
   exact (rightAdjointDoubleCategory.mates_map_horizontalCellEquiv_symm S.toPath T.toPath σ).trans
     (rightAdjointDoubleCategory.horizontalCellEquiv_symm_apply S.toPath T.toPath σ)
 
-/-- On an identity 2-cell and empty vertical boundaries, `representedMatesDoubleIso` sends the
-horizontal globular `L`-cell of `𝟙 S` to `(λ_ S).hom ≫ (ρ_ S).inv`. -/
+/-- On an identity 2-cell and empty vertical boundaries, {name}`representedMatesDoubleIso` sends the
+horizontal globular $`L`-cell of {lean}`𝟙 S` to {lean}`(λ_ S).hom ≫ (ρ_ S).inv`. -/
 theorem representedMates_singletonHorizontalSquare_id {a b : B} (S : a ⟶ b) :
     (representedMatesDoubleIso B).hom.map (singletonHorizontalSquare (𝟙 S)) =
       (λ_ S).hom ≫ (ρ_ S).inv := by
   rw [representedMates_singletonHorizontalSquare, Category.id_comp]
 
-/-- Construct a vertical globular square in `leftAdjointDoubleCategory B` between two
-singleton adjunctions from a 2-cell `τ : F'.l ⟶ F.l` between their left adjoints. -/
+/-- Construct a vertical globular square in {lean}`leftAdjointDoubleCategory B` between two
+singleton adjunctions from a 2-cell {lean}`τ : F'.l ⟶ F.l` between their left adjoints. -/
 noncomputable def singletonConjugateSquare {a b : B} (F F' : Adj.Hom a b) (τ : F'.l ⟶ F.l) :
     (leftAdjointDoubleCategory B).Cell
       (@Quiver.Path.nil B _ a) (@Quiver.Path.nil B _ b)
@@ -110,8 +116,9 @@ theorem verticalCellEquiv_singletonConjugateSquare {a b : B} (F F' : Adj.Hom a b
       (singletonConjugateSquare F F' τ) = τ :=
   Equiv.apply_symm_apply _ τ
 
-/-- Under `representedMatesDoubleIso`, a singleton vertical globular left-adjoint square recovers
-the conjugate of the reversed left component, flanked by the explicit right-adjoint unitors. -/
+/-- Under {name}`representedMatesDoubleIso`, a singleton vertical globular left-adjoint square
+recovers the conjugate of the reversed left component, flanked by the explicit right-adjoint
+unitors. -/
 theorem representedMates_singletonConjugateSquare {a b : B} (F F' : Adj.Hom a b) (τ : F'.l ⟶ F.l) :
     (representedMatesDoubleIso B).hom.map (singletonConjugateSquare F F' τ) =
       (ρ_ F.r).hom ≫ conjugateEquiv F.adj F'.adj τ ≫ (λ_ F'.r).inv := by
@@ -128,8 +135,9 @@ theorem representedMates_singletonConjugateSquare {a b : B} (F F' : Adj.Hom a b)
       (λ_ F'.r).inv) ≫ (λ_ F'.r).hom
   simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- On identical singleton adjunctions and empty horizontal boundaries, `representedMatesDoubleIso`
-sends the identity left component to the composite of right-adjoint unitors. -/
+/-- On identical singleton adjunctions and empty horizontal boundaries,
+{name}`representedMatesDoubleIso` sends the identity left component to the composite of
+right-adjoint unitors. -/
 theorem representedMates_singletonConjugateSquare_id {a b : B} (F : Adj.Hom a b) :
     (representedMatesDoubleIso B).hom.map (singletonConjugateSquare F F (𝟙 F.l)) =
       (ρ_ F.r).hom ≫ (λ_ F.r).inv := by
@@ -146,12 +154,12 @@ section FreeLoopChecks
 bicategory. -/
 abbrev FreeLoop := FreeBicategory (Quiver.SingleObj Unit)
 
-/-- The identity adjunction on the unique object `point` of `FreeLoop`. -/
+/-- The identity adjunction on the unique object {name}`point` of {name}`FreeLoop`. -/
 noncomputable def idAdj : Adj.Hom point point :=
   Adj.Hom.mk (CategoryTheory.Bicategory.Adjunction.id point)
 
-/-- Vertical composition of adjunctions in `FreeLoop` is not strictly associative even on
-identity adjunctions, so length-three vertical associators cannot degenerate to `𝟙`. -/
+/-- Vertical composition of adjunctions in {name}`FreeLoop` is not strictly associative even on
+identity adjunctions, so length-three vertical associators cannot degenerate to $`𝟙`. -/
 theorem idAdj_comp_comp_ne_comp_comp :
     ((idAdj ≫ idAdj) ≫ idAdj : (⟨point⟩ : Adj FreeLoop) ⟶ ⟨point⟩) ≠
       idAdj ≫ (idAdj ≫ idAdj) := by
@@ -160,8 +168,9 @@ theorem idAdj_comp_comp_ne_comp_comp :
   rw [Adj.comp_l, Adj.comp_l, Adj.comp_l, Adj.comp_l] at hl
   cases hl
 
-/-- In `FreeLoop`, taking mates along `representedMatesDoubleIso` maps the length-three horizontal
-associator of `loop` from `L(FreeLoop)` to that of `R(FreeLoop)`. -/
+/-- In {name}`FreeLoop`, taking mates along {name}`representedMatesDoubleIso` maps the length-three
+horizontal associator of {name}`loop` from $`L(\operatorname{FreeLoop})` to that of
+$`R(\operatorname{FreeLoop})`. -/
 theorem freeLoop_horizontalAssociator_mates :
     (representedMatesDoubleIso FreeLoop).hom.map
         (((leftAdjointDoubleCategory FreeLoop).singletonFunctor point point).map
@@ -174,8 +183,8 @@ theorem freeLoop_horizontalAssociator_mates :
           ⟨point⟩ ⟨point⟩ ⟨point⟩ ⟨point⟩ loop loop loop).hom).cell :=
   rightAdjointDoubleCategory.mates_map_horizontalAssociator_hom loop loop loop
 
-/-- The length-three horizontal associator cell in `R(FreeLoop)` evaluates to the genuine
-non-strict associator `(α_ loop loop loop).hom` flanked by its unitors. -/
+/-- The length-three horizontal associator cell in $`R(\operatorname{FreeLoop})` evaluates to the
+genuine non-strict associator {lean}`(α_ loop loop loop).hom` flanked by its unitors. -/
 theorem freeLoop_horizontalAssociator_hom_eq :
     (((rightAdjointDoubleCategory FreeLoop).singletonFunctor point point).map
         (@CategoryTheory.Bicategory.associator
@@ -185,8 +194,9 @@ theorem freeLoop_horizontalAssociator_hom_eq :
         (α_ loop loop loop).hom ≫ (ρ_ (loop ≫ loop ≫ loop)).inv :=
   rightAdjointDoubleCategory.horizontalAssociator_hom_eq loop loop loop
 
-/-- Changing a length-three formal top boundary in `FreeLoop` via `Prefunctor.rebracketIso`
-commutes with taking mates, introducing the genuine associator inverse on `loop`. -/
+/-- Changing a length-three formal top boundary in {name}`FreeLoop` via
+{name}`Prefunctor.rebracketIso` commutes with taking mates, introducing the genuine associator
+inverse on {name}`loop`. -/
 theorem freeLoop_changeTop_rebracket_mates
     {q : Quiver.Path point point}
     {l r : @Quiver.Path FreeLoop (adjunctionQuiver FreeLoop) point point}
@@ -218,8 +228,8 @@ theorem freeLoop_changeTop_rebracket_mates
     (f' := FreeBicategory.Hom.of loop ≫ (FreeBicategory.Hom.of loop ≫ FreeBicategory.Hom.of loop))
     rfl α
 
-/-- Taking mates carries the length-three vertical associator of `idAdj` in `L(FreeLoop)` to
-that of `R(FreeLoop)`. -/
+/-- Taking mates carries the length-three vertical associator of {name}`idAdj` in
+$`L(\operatorname{FreeLoop})` to that of $`R(\operatorname{FreeLoop})`. -/
 theorem freeLoop_verticalAssociator_mates :
     (representedMatesDoubleIso FreeLoop).hom.map
         (((leftAdjointDoubleCategory FreeLoop).transpose.singletonFunctor point point).map
@@ -232,8 +242,9 @@ theorem freeLoop_verticalAssociator_mates :
           ⟨point⟩ ⟨point⟩ ⟨point⟩ ⟨point⟩ idAdj idAdj idAdj).hom).cell :=
   rightAdjointDoubleCategory.mates_map_verticalAssociator_hom idAdj idAdj idAdj
 
-/-- The length-three vertical associator cell of `idAdj` in `R(FreeLoop)` evaluates to the
-inverse ambient associator of `idAdj.r`, flanked by the vertical globular unitors. -/
+/-- The length-three vertical associator cell of {name}`idAdj` in $`R(\operatorname{FreeLoop})`
+evaluates to the inverse ambient associator of {lean}`idAdj.r`, flanked by the vertical globular
+unitors. -/
 theorem freeLoop_verticalAssociator_hom_eq :
     (((rightAdjointDoubleCategory FreeLoop).transpose.singletonFunctor point point).map
         (@CategoryTheory.Bicategory.associator
@@ -244,7 +255,7 @@ theorem freeLoop_verticalAssociator_hom_eq :
         (λ_ (idAdj ≫ (idAdj ≫ idAdj) : (⟨point⟩ : Adj FreeLoop) ⟶ ⟨point⟩).r).inv :=
   rightAdjointDoubleCategory.verticalAssociator_hom_eq idAdj idAdj idAdj
 
-/-- Triple horizontal pasting of singleton squares on `loop` in `FreeLoop` respects path
+/-- Triple horizontal pasting of singleton squares on {name}`loop` in {name}`FreeLoop` respects path
 associativity under taking mates. -/
 theorem freeLoop_tripleHComp_mates
     (α β γ : (leftAdjointDoubleCategory FreeLoop).Cell
@@ -276,8 +287,8 @@ theorem freeLoop_tripleHComp_mates
   -- Mates fixes all path boundaries, so the functor-law casts are reflexive.
   rfl
 
-/-- A `2 × 2` middle-four interchange grid of squares on `loop` and `idAdj` commutes with taking
-mates in the non-strict bicategory `FreeLoop`. -/
+/-- A $`2 \times 2` middle-four interchange grid of squares on {name}`loop` and {name}`idAdj`
+commutes with taking mates in the non-strict bicategory {name}`FreeLoop`. -/
 theorem freeLoop_grid_mates
     (α β γ δ : (leftAdjointDoubleCategory FreeLoop).Cell
       loop.toPath loop.toPath
@@ -436,8 +447,8 @@ example
         ((representedMatesDoubleIso FreeLoop).hom.map α) :=
   rightAdjointDoubleCategory.mates_map_reduceCellEquiv_heq α
 
-/-- Right-associated triple horizontal pasting on `[loop]` in `FreeLoop` respects the non-strict
-concatenation comparison `(α_ loop loop loop)` under taking mates. -/
+/-- Right-associated triple horizontal pasting on {lean}`[loop]` in {name}`FreeLoop` respects the
+non-strict concatenation comparison {lean}`(α_ loop loop loop)` under taking mates. -/
 theorem freeLoop_tripleHComp_concatenation_mates
     (α β γ : (leftAdjointDoubleCategory FreeLoop).Cell
       loop.toPath loop.toPath
@@ -475,8 +486,8 @@ theorem freeLoop_tripleHComp_concatenation_mates
       idAdj.r ◁ (α_ loop loop loop).hom ≫ δ ≫ (α_ loop loop loop).inv ▷ idAdj.r
   simp only [CategoryTheory.Bicategory.whiskerLeft_id, Category.comp_id, Category.id_comp]
 
-/-- Right-associated triple vertical pasting on `[idAdj]` in `FreeLoop` respects the non-strict
-reversed right-adjoint concatenation comparison under taking mates. -/
+/-- Right-associated triple vertical pasting on {lean}`[idAdj]` in {name}`FreeLoop` respects the
+non-strict reversed right-adjoint concatenation comparison under taking mates. -/
 theorem freeLoop_tripleVComp_concatenation_mates
     (α β γ : (leftAdjointDoubleCategory FreeLoop).Cell
       loop.toPath loop.toPath

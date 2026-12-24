@@ -8,33 +8,48 @@ module
 public import TauCeti.Combinatorics.Network.MinCost.ReducedCost
 
 import Mathlib.Algebra.Order.Ring.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimum-cost flows on two parallel arrows
 
-Take two vertices `false` and `true` and two parallel arrows from `false` to `true`: a cheap arrow
-`false` of cost `1` and an expensive arrow `true` of cost `3`, both with bounds `0` and `1`. One
-unit is sent from `false` to `true`, so the prescribed excess is `-1` at `false` and `1` at
-`true`.
+Take two vertices {name}`false` and {name}`true` and two parallel arrows from {name}`false` to
+{name}`true`: a cheap arrow {name}`false` of cost $`1` and an expensive arrow {name}`true` of cost
+$`3`, both with bounds $`0` and $`1`. One unit is sent from {name}`false` to {name}`true`, so the
+prescribed excess is $`-1` at {name}`false` and $`1` at {name}`true`.
 
-* The assignment `expensive`, carrying the unit on the expensive arrow, costs `3`. Its residual
-  network has the cycle `cycle` made of the forward copy of the cheap arrow and the reverse copy
-  of the expensive one, of residual cost `1 - 3 = -2`, so by the negative-cycle criterion it does
-  not have minimum cost.
-* The assignment `cheap`, carrying the unit on the cheap arrow, costs `1`. The potential
-  `oneAtTrue`, with value `0` at `false` and `1` at `true`, has dual value `1`, so `cheap` has
-  minimum cost. By the negative-cycle criterion every residual cycle of `cheap` along arrows of
-  positive residual capacity has nonnegative cost, while `cycle` still has cost `-2`: both of its
-  arrows have residual capacity zero for `cheap`, so the positivity condition of the criterion is
-  needed.
-* By reduced-cost optimality, `oneAtTrue` is a potential for the residual costs on the residual
-  network of `cheap`: the forward copy of the expensive arrow gives `1 ≤ 0 + 3` and the reverse
-  copy of the cheap arrow gives `0 ≤ 1 - 1`. The residual network of `expensive` has no potential.
-* With `t = p true - p false`, the dual value of `p` is `t + min 0 (1 - t) + min 0 (3 - t)`. It
-  equals `1`, the least cost, exactly when `1 ≤ t ≤ 3`, as strong duality predicts, and is smaller
-  otherwise.
-* Feasibility is needed for strong duality: with `oneAtTrue` as the prescribed excess there is
-  no feasible assignment, and the dual values are unbounded above.
+* The assignment {forward (full := TauCeti.Examples.MinCostParallelArrows.expensive)}`expensive`,
+  carrying the unit on the expensive arrow, costs $`3`. Its residual network has the cycle
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.cycle)}`cycle` made of the forward copy
+  of the cheap arrow and the reverse copy of the expensive one, of residual cost $`1 - 3 = -2`, so
+  by the negative-cycle criterion it does not have minimum cost.
+* The assignment {forward (full := TauCeti.Examples.MinCostParallelArrows.cheap)}`cheap`, carrying
+  the unit on the cheap arrow, costs $`1`. The potential
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.oneAtTrue)}`oneAtTrue`, with value $`0`
+  at {name}`false` and $`1` at {name}`true`, has dual value $`1`, so
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.cheap)}`cheap` has minimum cost. By the
+  negative-cycle criterion every residual cycle of
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.cheap)}`cheap` along arrows of positive
+  residual capacity has nonnegative cost, while
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.cycle)}`cycle` still has cost $`-2`: both
+  of its arrows have residual capacity zero for
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.cheap)}`cheap`, so the positivity
+  condition of the criterion is needed.
+* By reduced-cost optimality,
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.oneAtTrue)}`oneAtTrue` is a potential for
+  the residual costs on the residual network of
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.cheap)}`cheap`: the forward copy of the
+  expensive arrow gives $`1 \le 0 + 3` and the reverse copy of the cheap arrow gives $`0 \le 1 - 1`.
+  The residual network of
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.expensive)}`expensive` has no potential.
+* With $`t = p(\mathrm{true}) - p(\mathrm{false})`, the dual value of $`p` is
+  {forward_lean}`t + min 0 (1 - t) + min 0 (3 - t)`. It equals $`1`, the least cost, exactly when
+  $`1 \le t \le 3`, as strong duality predicts, and is smaller otherwise.
+* Feasibility is needed for strong duality: with
+  {forward (full := TauCeti.Examples.MinCostParallelArrows.oneAtTrue)}`oneAtTrue` as the prescribed
+  excess there is no feasible assignment, and the dual values are unbounded above.
 -/
 
 public section
@@ -45,7 +60,8 @@ open Finset
 
 /-! ## The network -/
 
-/-- Two parallel arrows from `false` to `true`, indexed by `Bool`, and no other arrows. -/
+/-- Two parallel arrows from {name}`false` to {name}`true`, indexed by {name}`Bool`, and no other
+arrows. -/
 abbrev Hom : Bool → Bool → Type
   | false, true => Bool
   | _, _ => Empty
@@ -66,7 +82,7 @@ def mk (a b : ℤ) : Assignment Hom ℤ
 @[simp] theorem mk_false (a b : ℤ) : mk a b (x := false) (y := true) false = a := (rfl)
 @[simp] theorem mk_true (a b : ℤ) : mk a b (x := false) (y := true) true = b := (rfl)
 
-/-- The costs: `1` on the cheap arrow and `3` on the expensive arrow. -/
+/-- The costs: $`1` on the cheap arrow and $`3` on the expensive arrow. -/
 abbrev cost : Assignment Hom ℤ := mk 1 3
 
 /-- The lower bounds, zero on both arrows. -/
@@ -75,7 +91,7 @@ abbrev lower : Assignment Hom ℤ := mk 0 0
 /-- The upper bounds, one on both arrows. -/
 abbrev upper : Assignment Hom ℤ := mk 1 1
 
-/-- One unit to send from `false` to `true`. -/
+/-- One unit to send from {name}`false` to {name}`true`. -/
 def demand : Bool → ℤ
   | false => -1
   | true => 1
@@ -85,7 +101,8 @@ theorem flowCost_mk (c₀ c₁ a b : ℤ) : flowCost (mk c₀ c₁) (mk a b) = c
   simp only [flowCost_def, Fintype.sum_bool]
   simp [mk, add_comm]
 
-/-- The excess of an assignment is the total carried from `false` to `true`, with a sign. -/
+/-- The excess of an assignment is the total carried from {name}`false` to {name}`true`, with a
+sign. -/
 theorem excessAt_mk_eq_demand_iff (a b : ℤ) : excessAt (mk a b) = demand ↔ a + b = 1 := by
   constructor
   · intro h
@@ -96,12 +113,12 @@ theorem excessAt_mk_eq_demand_iff (a b : ℤ) : excessAt (mk a b) = demand ↔ a
     funext v
     cases v <;> simp only [excessAt_def, Fintype.sum_bool] <;> simp [mk, demand] <;> omega
 
-/-- An assignment with values between `0` and `1` on both arrows respects the bounds. -/
+/-- An assignment with values between $`0` and $`1` on both arrows respects the bounds. -/
 theorem mk_mem_Icc {a b : ℤ} (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1) :
     mk a b ∈ Set.Icc lower upper := by
   constructor <;> intro x y e <;> cases x <;> cases y <;> cases e <;> simp [ha, hb]
 
-/-- The unit sent along `b`, as a feasible assignment. -/
+/-- The unit sent along {lean}`b`, as a feasible assignment. -/
 def unitFlow (b : Bool) : ExcessFlow lower upper demand :=
   ⟨if b then mk 0 1 else mk 1 0, by cases b <;> exact mk_mem_Icc (by simp) (by simp),
     by cases b <;> simp [excessAt_mk_eq_demand_iff]⟩
@@ -121,14 +138,14 @@ def cycle : ArrowWalk (ResidualHom Hom) false false :=
 theorem isCycle_cycle : cycle.IsCycle := by
   simp [ArrowWalk.isCycle_def, cycle]
 
-/-- The residual cost of `cycle` is `1 - 3 = -2`. -/
+/-- The residual cost of {name}`cycle` is $`1 - 3 = -2`. -/
 theorem walkWeight_cycle : walkWeight (residualCost cost) cycle = -2 := by
   simp [cycle]
 
 /-! ## Optimality -/
 
-/-- The assignment on the expensive arrow does not have minimum cost: its residual cycle `cycle`
-runs along arrows of positive residual capacity and has negative cost. -/
+/-- The assignment on the expensive arrow does not have minimum cost: its residual cycle
+{name}`cycle` runs along arrows of positive residual capacity and has negative cost. -/
 theorem not_isMinCost_expensive : ¬IsMinCost cost expensive := by
   rw [isMinCost_iff_forall_isCycle]
   intro h
@@ -138,9 +155,9 @@ theorem not_isMinCost_expensive : ¬IsMinCost cost expensive := by
   rw [walkWeight_cycle] at this
   omega
 
-/-- The function with value `0` at `false` and `1` at `true`. It is an optimal potential for
-`demand`, and as a prescribed excess it is infeasible: one unit arrives at `true` but none leaves
-`false`. -/
+/-- The function with value $`0` at {name}`false` and $`1` at {name}`true`. It is an optimal
+potential for {name}`demand`, and as a prescribed excess it is infeasible: one unit arrives at
+{name}`true` but none leaves {name}`false`. -/
 def oneAtTrue : Bool → ℤ
   | false => 0
   | true => 1
@@ -151,21 +168,22 @@ theorem oneAtTrue_false : oneAtTrue false = 0 := (rfl)
 @[simp]
 theorem oneAtTrue_true : oneAtTrue true = 1 := (rfl)
 
-/-- The assignment on the cheap arrow has minimum cost: its cost `1` is the dual value of
-`oneAtTrue`. -/
+/-- The assignment on the cheap arrow has minimum cost: its cost $`1` is the dual value of
+{name}`oneAtTrue`. -/
 theorem isMinCost_cheap : IsMinCost cost cheap := by
   refine isMinCost_of_flowCost_le_dualValue (p := oneAtTrue) (le_of_eq ?_)
   simp only [dualValue_def, Fintype.sum_bool]
   simp [unitFlow, flowCost_mk, oneAtTrue, demand]
 
-/-- Both arrows of `cycle` have residual capacity zero for `cheap`. So the positivity condition
-of the negative-cycle criterion is needed: `cheap` has minimum cost (`isMinCost_cheap`), yet
-`cycle` has negative cost (`walkWeight_cycle`). -/
+/-- Both arrows of {name}`cycle` have residual capacity zero for {name}`cheap`. So the positivity
+condition of the negative-cycle criterion is needed: {name}`cheap` has minimum cost
+({name}`isMinCost_cheap`), yet {name}`cycle` has negative cost ({name}`walkWeight_cycle`). -/
 theorem residualCapacity_cheap_eq_zero_of_mem_arrows_cycle :
     ∀ a ∈ cycle.arrows, residualCapacity lower upper cheap.val a.2.2 = 0 := by
   simp [cycle, ArrowWalk.arrows_cons, unitFlow]
 
-/-- `oneAtTrue` is a potential for the residual costs on the residual network of `cheap`. -/
+/-- {name}`oneAtTrue` is a potential for the residual costs on the residual network of
+{name}`cheap`. -/
 theorem isPotential_oneAtTrue_cheap :
     IsPotential (Q := PositiveHom (residualCapacity lower upper cheap.val))
       (fun _ _ a ↦ residualCost cost a.val) oneAtTrue := by
@@ -173,7 +191,7 @@ theorem isPotential_oneAtTrue_cheap :
   rintro u v ⟨a, ha⟩
   cases u <;> cases v <;> rcases a with e | e <;> cases e <;> simp [unitFlow, oneAtTrue] at ha ⊢
 
-/-- The residual network of `expensive` has no potential for the residual costs. -/
+/-- The residual network of {name}`expensive` has no potential for the residual costs. -/
 theorem not_exists_isPotential_expensive :
     ¬∃ p, IsPotential (Q := PositiveHom (residualCapacity lower upper expensive.val))
       (fun _ _ a ↦ residualCost cost a.val) p :=
@@ -181,25 +199,27 @@ theorem not_exists_isPotential_expensive :
 
 /-! ## Duality -/
 
-/-- With `t = p true - p false`, the dual value of `p` is `t + min 0 (1 - t) + min 0 (3 - t)`. -/
+/-- With $`t = p(\mathrm{true}) - p(\mathrm{false})`, the dual value of {lean}`p` is
+{forward_lean}`t + min 0 (1 - t) + min 0 (3 - t)`. -/
 theorem dualValue_eq (p : Bool → ℤ) : dualValue lower upper cost demand p =
     (p true - p false) + min 0 (1 - (p true - p false)) + min 0 (3 - (p true - p false)) := by
   simp only [dualValue_def, Fintype.sum_bool, demand, reweight_apply, mk_false, mk_true, mul_zero,
     mul_one, Fintype.sum_empty, add_zero, zero_add]
   omega
 
-/-- The dual value of `p` is the least cost `1` exactly when `1 ≤ p true - p false ≤ 3`. -/
+/-- The dual value of {lean}`p` is the least cost $`1` exactly when
+{lean}`1 ≤ p true - p false ∧ p true - p false ≤ 3`. -/
 theorem dualValue_eq_one_iff (p : Bool → ℤ) :
     dualValue lower upper cost demand p = 1 ↔ 1 ≤ p true - p false ∧ p true - p false ≤ 3 := by
   rw [dualValue_eq, min_def, min_def]
   split_ifs <;> omega
 
-/-- No assignment has excess `oneAtTrue`, since a feasible excess sums to zero. -/
+/-- No assignment has excess {name}`oneAtTrue`, since a feasible excess sums to zero. -/
 theorem isEmpty_excessFlow_oneAtTrue : IsEmpty (ExcessFlow lower upper oneAtTrue) :=
   ⟨fun f ↦ by simpa [oneAtTrue] using f.sum_eq_zero⟩
 
 /-- Without a feasible assignment strong duality fails: the dual values for the excess
-`oneAtTrue` are unbounded above, the constant function `t` having dual value `t`. -/
+{name}`oneAtTrue` are unbounded above, the constant function $`t` having dual value $`t`. -/
 theorem not_bddAbove_dualValue_oneAtTrue :
     ¬BddAbove (Set.range (dualValue lower upper cost oneAtTrue)) := by
   rintro ⟨M, hM⟩

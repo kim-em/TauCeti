@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.FlatTorusFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: linear flows on `ℂ / Λ`
+# Checks: linear flows on $`\mathbb{C} / \Lambda`
 
-Checks for the linear flow `z ↦ z + tθ` on `ℂ / Λ` (`TauCeti.FlatTorusFlow Λ θ`) and the theorem
-that it is not weakly mixing for discrete `Λ` and `θ ≠ 0`
-(`TauCeti.FlatTorusFlow.not_isWeaklyMixing`).
+Checks for the linear flow $`z \mapsto z + t\theta` on $`\mathbb{C} / \Lambda`
+({forward_lean}`TauCeti.FlatTorusFlow Λ θ`) and the theorem that it is not weakly mixing for
+discrete $`\Lambda` and $`\theta \ne 0` ({name}`TauCeti.FlatTorusFlow.not_isWeaklyMixing`).
 
-* **The square torus.** For the Gaussian integers `Λ = ℤ + iℤ`, which are their own dual lattice,
-  `μ = 1` gives the mode `exp(2πi Re z)` with eigenvalue `⟨1, θ⟩ = Re θ`. The flow in the direction
-  `θ = exp(iπ/4)` closes up at time `√2`: `0 + √2 θ = 1 + i ∈ Λ`. Every linear flow of this torus
-  with `θ ≠ 0` is not weakly mixing.
-* **`θ ≠ 0` is needed.** For `θ = 0` the flow is the identity, and the Dirac measure at `0`, which
-  gives every set measure `0` or `1`, is weakly mixing.
-* **Discreteness is needed.** For `Λ = ℂ` the quotient is a point, on which every probability
-  measure is weakly mixing.
+* *The square torus.* For the Gaussian integers $`\Lambda = \mathbb{Z} + i\mathbb{Z}`, which are
+  their own dual lattice, $`\mu = 1` gives the mode $`\exp(2\pi i \operatorname{Re} z)` with
+  eigenvalue $`\langle1, \theta\rangle = \operatorname{Re} \theta`. The flow in the direction
+  $`\theta = \exp(i\pi/4)` closes up at time $`\sqrt{2}`:
+  $`0 + \sqrt{2} \theta = 1 + i \in \Lambda`. Every linear flow of this torus with $`\theta \ne 0`
+  is not weakly mixing.
+* *$`\theta \ne 0` is needed.* For $`\theta = 0` the flow is the identity, and the Dirac measure at
+  $`0`, which gives every set measure $`0` or $`1`, is weakly mixing.
+* *Discreteness is needed.* For $`\Lambda = \mathbb{C}` the quotient is a point, on which every
+  probability measure is weakly mixing.
 -/
 
 public section
@@ -35,12 +40,13 @@ namespace TauCeti.Examples.FlatTorusFlow
 
 open TauCeti.FlatTorusFlow
 
-/-! ### The square torus -/
+/-! ## The square torus -/
 
-/-- The Gaussian integers `ℤ + iℤ`, the `ℤ`-span of the orthonormal basis `1, i` of `ℂ`. -/
+/-- The Gaussian integers $`\mathbb{Z} + i\mathbb{Z}`, the $`\mathbb{Z}`-span of the orthonormal
+basis $`1, i` of $`\mathbb{C}`. -/
 abbrev gaussianLattice : AddSubgroup ℂ := (span ℤ (Set.range basisOneI)).toAddSubgroup
 
-/-- `1` lies in the dual lattice of the Gaussian integers, which are self-dual. -/
+/-- $`1` lies in the dual lattice of the Gaussian integers, which are self-dual. -/
 theorem one_mem_dual_gaussianLattice : (1 : ℂ) ∈ ZLattice.dual gaussianLattice.toIntSubmodule := by
   rw [gaussianLattice, Submodule.toAddSubgroup_toIntSubmodule, ← toBasis_orthonormalBasisOneI,
     OrthonormalBasis.coe_toBasis, ZLattice.dual_span_orthonormalBasis]
@@ -79,7 +85,7 @@ example {θ : ℂ} (hθ : θ ≠ 0) (ν : Measure (FlatTorusFlow gaussianLattice
 
 /-! ### The hypotheses are needed -/
 
-/-- For `θ = 0` the flow is the identity. -/
+/-- For $`\theta = 0` the flow is the identity. -/
 theorem vadd_eq_self_of_zero {Λ : AddSubgroup ℂ} (t : ℝ) (x : FlatTorusFlow Λ 0) : t +ᵥ x = x := by
   rw [vadd_eq_mk_add, mul_zero, mk_zero, zero_add]
 

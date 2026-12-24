@@ -15,59 +15,78 @@ public import TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.SmulLeft
 public import TauCeti.Examples.Analysis.Pseudodifferential.AsymptoticSum
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks of the composition and adjoint expansions
 
-The composition expansion `a # b ∼ ∑ₖ sharpTerm a b k`, with
-`sharpTerm a b k = ((-i)^k / k!) ∑_{|w| = k} ∂_ξ^w a ∘ ∂_x^w b`, and the adjoint expansion
-`a* ∼ ∑ₖ adjointTerm a k`, with `adjointTerm a k = ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†`
-(`TauCeti.Symbol.sharpTerm`, `TauCeti.Symbol.adjointTerm`), are computed here on three
+The composition expansion $`a \# b \sim \sum_k \operatorname{sharpTerm}(a, b, k)`, with
+$`\operatorname{sharpTerm}(a, b, k) = \frac{(-i)^k}{k!} \sum_{|w| = k} \partial_\xi^w a \circ \partial_x^w b`,
+and the adjoint expansion $`a^* \sim \sum_k \operatorname{adjointTerm}(a, k)`, with
+$`\operatorname{adjointTerm}(a, k) = \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`
+({name}`TauCeti.Symbol.sharpTerm`, {name}`TauCeti.Symbol.adjointTerm`), are computed here on three
 model symbols whose expansions terminate. Each pins down a convention that a sign or a missing
 factor would get wrong.
 
-* **The canonical commutator.** For the frequency coordinate `ξⱼ`
-  (`TauCeti.Symbol.ofInner (EuclideanSpace.single j 1)`, the symbol of `Dⱼ = -i ∂ⱼ`) and the
-  position coordinate `xₖ` (`TauCeti.Symbol.coordSubSymbol 0 k`), the expansion of `ξⱼ # xₖ` is
-  `xₖ ξⱼ - i δⱼₖ` (`sum_coefficient_ofInner_sharpTerm_coordSubSymbol`), with leading term
-  `xₖ ξⱼ`, first correction `-i δⱼₖ` and no further terms, whereas `xₖ # ξⱼ = xₖ ξⱼ`
-  (`coordSubSymbol_sharpTerm_ofInner_succ`). Hence `[Dⱼ, xₖ]` has symbol `-i δⱼₖ`
-  (`sum_coefficient_sharpTerm_sub_sharpTerm`), and on Schwartz functions the operators satisfy
-  `Dⱼ (xₖ u) - xₖ Dⱼ u = -i δⱼₖ u` (`quantizeSchwartzValue_ofInner_smulLeftCLM_sub`). In one
-  dimension: `ξ # x = x ξ - i`, `x # ξ = x ξ` and `[D, x] = -i`.
-* **Matrix units.** For the constant symbols of the matrix units `eᵢₖ` on `ℂ²`, the expansion of
-  `eᵢₖ # eₖᵢ` is the matrix product `eᵢᵢ` (`sum_coefficient_single_sharpTerm_single`), so
-  `e₁₂ # e₂₁ = e₁₁` and `e₂₁ # e₁₂ = e₂₂`. Their commutator `diag(1, -1)`
-  (`sum_coefficient_single_sharpTerm_single_sub`) is a nonzero constant, which in positive
-  dimension is a symbol of no negative order (`not_exists_coefficient_eq_diagonal`): since the
-  leading symbols do not commute, the commutator of these two operators of order `0` is not of
-  lower order.
-* **Commuting principal symbols.** If the principal symbols of two classical symbols `a`, `b`
-  commute, their commutator `a # b - b # a` drops one order, and its next symbol is the Poisson
-  bracket term plus the commutators `[a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]` of each principal
-  symbol with the next term of the other
-  (`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator`). These commutators remain even
-  when one principal symbol is a scalar times the identity. For a cutoff `ψ` equal to `1` near `x`,
-  `a = ψ(x) (ξⱼ + e₁₂)` (`cutoffFreqAddSingle`) has the principal symbol `ψ(x) ξⱼ`, which commutes
-  with everything, and `b = ψ(x) e₂₁` (`cutoffSingle`). Near `x` the Poisson bracket term vanishes,
-  while the commutator has principal symbol `[e₁₂, e₂₁] = diag(1, -1)` of order `0`
-  (`coefficient_principal_eq_diagonal_of_inclusion_eq_sharpCommutator`). So the Poisson bracket
-  formula (`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator_of_forall_commute`), which
-  assumes that every value of the full symbol of `a` is central, fails when only its principal
-  symbol is central (`not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq`,
-  `exists_commute_principal_not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq`).
-* **A position-dependent adjoint.** For `p(x, ξ) = e^{i xⱼ} ξⱼ` (`expMulFreq j`), the adjoint
-  expansion is `e^{-i xⱼ} (ξⱼ - 1)` (`sum_coefficient_adjointTerm_expMulFreq`): besides the
-  pointwise adjoint `e^{-i xⱼ} ξⱼ` it has the correction `-i (∂_{xⱼ} ∂_{ξⱼ} p)† = -e^{-i xⱼ}`, so
-  the formal adjoint is not the pointwise adjoint
-  (`sum_coefficient_adjointTerm_expMulFreq_ne`). In one dimension this is the symbol of
-  `(e^{i x} D)* = D e^{-i x} = e^{-i x} D - e^{-i x}`.
+* *The canonical commutator.* For the frequency coordinate $`\xi_j` ({name}`TauCeti.Symbol.ofInner`
+  of {name}`EuclideanSpace.single` at $`j` with value $`1`, the symbol of $`D_j = -i \partial_j`)
+  and the position coordinate $`x_k` ({name}`TauCeti.Symbol.coordSubSymbol` applied to $`0` and
+  $`k`), the expansion of $`\xi_j \# x_k` is $`x_k \xi_j - i \delta_{jk}`
+  ({forward (full := TauCeti.CompositionExample.sum_coefficient_ofInner_sharpTerm_coordSubSymbol)}`sum_coefficient_ofInner_sharpTerm_coordSubSymbol`),
+  with leading term $`x_k \xi_j`, first correction $`-i \delta_{jk}` and no further terms, whereas
+  $`x_k \# \xi_j = x_k \xi_j`
+  ({forward (full := TauCeti.CompositionExample.coordSubSymbol_sharpTerm_ofInner_succ)}`coordSubSymbol_sharpTerm_ofInner_succ`).
+  Hence $`[D_j, x_k]` has symbol $`-i \delta_{jk}`
+  ({forward (full := TauCeti.CompositionExample.sum_coefficient_sharpTerm_sub_sharpTerm)}`sum_coefficient_sharpTerm_sub_sharpTerm`),
+  and on Schwartz functions the operators satisfy $`D_j (x_k u) - x_k D_j u = -i \delta_{jk} u`
+  ({forward (full := TauCeti.CompositionExample.quantizeSchwartzValue_ofInner_smulLeftCLM_sub)}`quantizeSchwartzValue_ofInner_smulLeftCLM_sub`).
+  In one dimension: $`\xi \# x = x \xi - i`, $`x \# \xi = x \xi` and $`[D, x] = -i`.
+* *Matrix units.* For the constant symbols of the matrix units $`e_{ik}` on $`\mathbb{C}^2`, the
+  expansion of $`e_{ik} \# e_{ki}` is the matrix product $`e_{ii}`
+  ({forward (full := TauCeti.CompositionExample.sum_coefficient_single_sharpTerm_single)}`sum_coefficient_single_sharpTerm_single`),
+  so $`e_{12} \# e_{21} = e_{11}` and $`e_{21} \# e_{12} = e_{22}`. Their commutator
+  $`\operatorname{diag}(1, -1)`
+  ({forward (full := TauCeti.CompositionExample.sum_coefficient_single_sharpTerm_single_sub)}`sum_coefficient_single_sharpTerm_single_sub`)
+  is a nonzero constant, which in positive dimension is a symbol of no negative order
+  ({forward (full := TauCeti.CompositionExample.not_exists_coefficient_eq_diagonal)}`not_exists_coefficient_eq_diagonal`):
+  since the leading symbols do not commute, the commutator of these two operators of order $`0` is
+  not of lower order.
+* *Commuting principal symbols.* If the principal symbols of two classical symbols $`a`, $`b`
+  commute, their commutator $`a \# b - b \# a` drops one order, and its next symbol is the Poisson
+  bracket term plus the commutators $`[a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]` of each principal symbol
+  with the next term of the other
+  ({name}`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator`). These commutators remain
+  even when one principal symbol is a scalar times the identity. For a cutoff $`\psi` equal to $`1`
+  near $`x`, $`a = \psi(x) (\xi_j + e_{12})`
+  ({forward (full := TauCeti.CompositionExample.cutoffFreqAddSingle)}`cutoffFreqAddSingle`) has the
+  principal symbol $`\psi(x) \xi_j`, which commutes with everything, and $`b = \psi(x) e_{21}`
+  ({forward (full := TauCeti.CompositionExample.cutoffSingle)}`cutoffSingle`). Near $`x` the Poisson
+  bracket term vanishes, while the commutator has principal symbol
+  $`[e_{12}, e_{21}] = \operatorname{diag}(1, -1)` of order $`0`
+  ({forward (full := TauCeti.CompositionExample.coefficient_principal_eq_diagonal_of_inclusion_eq_sharpCommutator)}`coefficient_principal_eq_diagonal_of_inclusion_eq_sharpCommutator`).
+  So the Poisson bracket formula
+  ({name}`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator_of_forall_commute`), which
+  assumes that every value of the full symbol of $`a` is central, fails when only its principal
+  symbol is central
+  ({forward (full := TauCeti.CompositionExample.not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq)}`not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq`,
+  {forward (full := TauCeti.CompositionExample.exists_commute_principal_not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq)}`exists_commute_principal_not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq`).
+* *A position-dependent adjoint.* For $`p(x, \xi) = e^{i x_j} \xi_j`
+  ({forward}`TauCeti.CompositionExample.expMulFreq` applied to $`j`), the adjoint expansion is
+  $`e^{-i x_j} (\xi_j - 1)`
+  ({forward (full := TauCeti.CompositionExample.sum_coefficient_adjointTerm_expMulFreq)}`sum_coefficient_adjointTerm_expMulFreq`):
+  besides the pointwise adjoint $`e^{-i x_j} \xi_j` it has the correction
+  $`-i (\partial_{x_j} \partial_{\xi_j} p)^\dagger = -e^{-i x_j}`, so the formal adjoint is not the
+  pointwise adjoint
+  ({forward (full := TauCeti.CompositionExample.sum_coefficient_adjointTerm_expMulFreq_ne)}`sum_coefficient_adjointTerm_expMulFreq_ne`).
+  In one dimension this is the symbol of $`(e^{i x} D)^* = D e^{-i x} = e^{-i x} D - e^{-i x}`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3) for
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3) for
   the adjoint expansion and (2.5)–(2.7) for the composition expansion.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8 and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8 and
   the remarks following it, for the commutator of classical symbols.
 -/
 
@@ -86,7 +105,7 @@ variable {n : ℕ}
 
 /-! ### Coordinate derivatives of the model coefficients -/
 
-/-- The coordinate derivative of `y ↦ exp (i yⱼ) • c` in the direction `eₗ`. -/
+/-- The coordinate derivative of $`y \mapsto \exp(i y_j) \cdot c` in the direction $`e_l`. -/
 private theorem coordinateDeriv_cexp_smul {B : Type*} [NormedAddCommGroup B] [NormedSpace ℂ B]
     (c : B) (j l : Fin n) (x : CoordinateSpace n) :
     coordinateDeriv [l] (fun y : CoordinateSpace n ↦ Complex.exp (Complex.I * (y j : ℂ)) • c) x =
@@ -113,7 +132,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 section Coordinates
 
-/-- The derivative `∂_{xₗ} xₖ` is `(eₗ)ₖ`. -/
+/-- The derivative $`\partial_{x_l} x_k` is $`(e_l)_k`. -/
 private theorem coefficient_spatialDeriv_coordSubSymbol_zero (k l : Fin n)
     (x ξ : CoordinateSpace n) :
     (spatialDeriv l (coordSubSymbol (W := V) 0 k)).coefficient (x, ξ) =
@@ -122,7 +141,7 @@ private theorem coefficient_spatialDeriv_coordSubSymbol_zero (k l : Fin n)
   simp only [coefficient_coordSubSymbol, sub_zero]
   exact congrFun (coordinateDeriv_singleton_coord_smul _ k l) x
 
-/-- **The leading term of `ξⱼ # xₖ`** is the product `ξⱼ xₖ`. -/
+/-- *The leading term of $`\xi_j \# x_k`* is the product $`\xi_j x_k`. -/
 theorem coefficient_ofInner_sharpTerm_coordSubSymbol_zero (j k : Fin n)
     (x ξ : CoordinateSpace n) :
     ((ofInner (EuclideanSpace.single j 1) : Symbol n V V 1).sharpTerm
@@ -130,7 +149,8 @@ theorem coefficient_ofInner_sharpTerm_coordSubSymbol_zero (j k : Fin n)
       (x k * ξ j) • ContinuousLinearMap.id ℂ V := by
   simp [EuclideanSpace.inner_single_right, smul_smul]
 
-/-- **The first correction term of `ξⱼ # xₖ`** is `-i (∂_{ξ} ξⱼ) (∂_{x} xₖ) = -i δⱼₖ`. -/
+/-- *The first correction term of $`\xi_j \# x_k`* is
+$`-i (\partial_{\xi} \xi_j) (\partial_{x} x_k) = -i \delta_{jk}`. -/
 theorem coefficient_ofInner_sharpTerm_coordSubSymbol_one (j k : Fin n)
     (x ξ : CoordinateSpace n) :
     ((ofInner (EuclideanSpace.single j 1) : Symbol n V V 1).sharpTerm
@@ -146,7 +166,7 @@ theorem coefficient_ofInner_sharpTerm_coordSubSymbol_one (j k : Fin n)
     simp
   · simp [ite_smul, Ne.symm h]
 
-/-- The terms of `ξⱼ # xₖ` of order `-1` and below vanish: `ξⱼ` has no second frequency
+/-- The terms of $`\xi_j \# x_k` of order $`-1` and below vanish: $`\xi_j` has no second frequency
 derivatives. -/
 theorem ofInner_sharpTerm_coordSubSymbol_add_two (j k : Fin n) (N : ℕ) :
     (ofInner (EuclideanSpace.single j 1) : Symbol n V V 1).sharpTerm (coordSubSymbol 0 k)
@@ -162,8 +182,8 @@ theorem ofInner_sharpTerm_coordSubSymbol_add_two (j k : Fin n) (N : ℕ) :
   simp only [h, ContinuousLinearMap.zero_comp, Finset.sum_const_zero, smul_zero, coefficient_zero,
     Pi.zero_apply]
 
-/-- **The composition expansion of `ξⱼ # xₖ` is `xₖ ξⱼ - i δⱼₖ`**: every partial sum with at least
-two terms is exact. -/
+/-- *The composition expansion of $`\xi_j \# x_k` is $`x_k \xi_j - i \delta_{jk}`*: every partial
+sum with at least two terms is exact. -/
 theorem sum_coefficient_ofInner_sharpTerm_coordSubSymbol (j k : Fin n) {N : ℕ} (hN : 2 ≤ N)
     (x ξ : CoordinateSpace n) :
     ∑ i ∈ range N, ((ofInner (EuclideanSpace.single j 1) : Symbol n V V 1).sharpTerm
@@ -178,7 +198,7 @@ theorem sum_coefficient_ofInner_sharpTerm_coordSubSymbol (j k : Fin n) {N : ℕ}
   · obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le' hi
     rw [ofInner_sharpTerm_coordSubSymbol_add_two, coefficient_zero, Pi.zero_apply]
 
-/-- **The leading term of `xₖ # ξⱼ`** is the product `xₖ ξⱼ`. -/
+/-- *The leading term of $`x_k \# \xi_j`* is the product $`x_k \xi_j`. -/
 theorem coefficient_coordSubSymbol_sharpTerm_ofInner_zero (j k : Fin n)
     (x ξ : CoordinateSpace n) :
     ((coordSubSymbol 0 k).sharpTerm
@@ -186,14 +206,16 @@ theorem coefficient_coordSubSymbol_sharpTerm_ofInner_zero (j k : Fin n)
       (x k * ξ j) • ContinuousLinearMap.id ℂ V := by
   simp [EuclideanSpace.inner_single_right, smul_smul, mul_comm]
 
-/-- **`xₖ # ξⱼ = xₖ ξⱼ`**: the later terms vanish, since `ξⱼ` does not depend on the position. -/
+/-- *$`x_k \# \xi_j = x_k \xi_j`*: the later terms vanish, since $`\xi_j` does not depend on the
+position. -/
 theorem coordSubSymbol_sharpTerm_ofInner_succ (j k : Fin n) (N : ℕ) :
     (coordSubSymbol 0 k).sharpTerm (ofInner (EuclideanSpace.single j 1) : Symbol n V V 1)
       (N + 1) = 0 :=
   sharpTerm_succ_eq_zero_of_spatialDeriv_eq_zero (spatialDeriv_ofInner _) _ N
 
-/-- **The commutator `[Dⱼ, xₖ]` has symbol `-i δⱼₖ`**: the composition expansions of `ξⱼ # xₖ` and
-`xₖ # ξⱼ` differ by `-i δⱼₖ` as soon as they have at least two terms. -/
+/-- *The commutator $`[D_j, x_k]` has symbol $`-i \delta_{jk}`*: the composition expansions of
+$`\xi_j \# x_k` and $`x_k \# \xi_j` differ by $`-i \delta_{jk}` as soon as they have at least two
+terms. -/
 theorem sum_coefficient_sharpTerm_sub_sharpTerm (j k : Fin n) {N : ℕ} (hN : 2 ≤ N)
     (x ξ : CoordinateSpace n) :
     ∑ i ∈ range N, ((ofInner (EuclideanSpace.single j 1) : Symbol n V V 1).sharpTerm
@@ -207,8 +229,9 @@ theorem sum_coefficient_sharpTerm_sub_sharpTerm (j k : Fin n) {N : ℕ} (hN : 2 
     Finset.sum_const_zero, zero_add, coefficient_coordSubSymbol_sharpTerm_ofInner_zero]
   split_ifs <;> simp
 
-/-- **The commutator `[Dⱼ, xₖ] = -i δⱼₖ` of the operators.** With `Dⱼ = Op(ξⱼ) = -i ∂ⱼ`,
-`Dⱼ (xₖ u) - xₖ Dⱼ u = -i δⱼₖ u` for every Schwartz function `u`. -/
+/-- *The commutator $`[D_j, x_k] = -i \delta_{jk}` of the operators.* With
+$`D_j = \operatorname{Op}(\xi_j) = -i \partial_j`, $`D_j (x_k u) - x_k D_j u = -i \delta_{jk} u` for
+every Schwartz function {lean}`u`. -/
 theorem quantizeSchwartzValue_ofInner_smulLeftCLM_sub [CompleteSpace V] (j k : Fin n)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (ofInner (EuclideanSpace.single j 1) : Symbol n V V 1).coefficient
@@ -232,8 +255,9 @@ section MatrixUnits
 
 open Matrix
 
-/-- **`eᵢₖ # eₖᵢ = eᵢᵢ`**: the composition expansion of the constant matrix units `eᵢₖ` and `eₖᵢ` is
-`eᵢᵢ`. In particular `e₁₂ # e₂₁ = e₁₁` and `e₂₁ # e₁₂ = e₂₂`. -/
+/-- *$`e_{ik} \# e_{ki} = e_{ii}`*: the composition expansion of the constant matrix units $`e_{ik}`
+and $`e_{ki}` is $`e_{ii}`. In particular $`e_{12} \# e_{21} = e_{11}` and
+$`e_{21} \# e_{12} = e_{22}`. -/
 theorem sum_coefficient_single_sharpTerm_single {ι : Type*} [Fintype ι] [DecidableEq ι] (i k : ι)
     (N : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -243,7 +267,8 @@ theorem sum_coefficient_single_sharpTerm_single {ι : Type*} [Fintype ι] [Decid
   rw [sum_coefficient_const_sharpTerm_const, ← ContinuousLinearMap.mul_def, ← map_mul,
     single_mul_single_same, one_mul]
 
-/-- **`[e₁₂, e₂₁] = diag(1, -1)`**: the commutator of the matrix units `e₁₂` and `e₂₁`. -/
+/-- *$`[e_{12}, e_{21}] = \operatorname{diag}(1, -1)`*: the commutator of the matrix units $`e_{12}`
+and $`e_{21}`. -/
 private theorem toEuclideanCLM_single_comp_sub :
     (toEuclideanCLM (𝕜 := ℂ) (single (0 : Fin 2) 1 (1 : ℂ))).comp
         (toEuclideanCLM (𝕜 := ℂ) (single 1 0 1)) -
@@ -255,8 +280,8 @@ private theorem toEuclideanCLM_single_comp_sub :
   ext i k
   fin_cases i <;> fin_cases k <;> simp
 
-/-- **The commutator of `e₁₂` and `e₂₁` is `diag(1, -1)`**: the difference of the composition
-expansions `e₁₂ # e₂₁` and `e₂₁ # e₁₂`. -/
+/-- *The commutator of $`e_{12}` and $`e_{21}` is $`\operatorname{diag}(1, -1)`*: the difference of
+the composition expansions $`e_{12} \# e_{21}` and $`e_{21} \# e_{12}`. -/
 theorem sum_coefficient_single_sharpTerm_single_sub (N : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n) :
     ∑ l ∈ range (N + 1), ((const (n := n) (toEuclideanCLM (𝕜 := ℂ) (single 0 1 1))).sharpTerm
@@ -267,15 +292,15 @@ theorem sum_coefficient_single_sharpTerm_single_sub (N : ℕ)
   rw [sum_coefficient_const_sharpTerm_const, sum_coefficient_const_sharpTerm_const]
   exact toEuclideanCLM_single_comp_sub
 
-/-- The commutator `diag(1, -1)` of `e₁₂` and `e₂₁` is not zero. -/
+/-- The commutator $`\operatorname{diag}(1, -1)` of $`e_{12}` and $`e_{21}` is not zero. -/
 private theorem toEuclideanCLM_diagonal_ne_zero :
     toEuclideanCLM (𝕜 := ℂ) (diagonal ![(1 : ℂ), -1]) ≠ 0 := by
   intro h
   have h' := congrArg (fun T ↦ T (EuclideanSpace.single 0 1) 0) h
   simp at h'
 
-/-- **The commutator of `e₁₂` and `e₂₁` keeps order `0`**: in positive dimension no symbol of
-negative order has the constant coefficient `diag(1, -1)`. -/
+/-- *The commutator of $`e_{12}` and $`e_{21}` keeps order $`0`*: in positive dimension no symbol of
+negative order has the constant coefficient $`\operatorname{diag}(1, -1)`. -/
 theorem not_exists_coefficient_eq_diagonal [NeZero n] {μ : ℝ} (hμ : μ < 0) :
     ¬∃ a : Symbol n (EuclideanSpace ℂ (Fin 2)) (EuclideanSpace ℂ (Fin 2)) μ,
       ∀ p, a.coefficient p = toEuclideanCLM (𝕜 := ℂ) (diagonal ![1, -1]) :=
@@ -291,45 +316,46 @@ open Matrix ClassicalSymbol Examples.AsymptoticSum
 
 variable {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ) (j : Fin n)
 
-/-- The classical symbol `ψ(x) (ξⱼ + e₁₂)` of order `1` on `ℂ²`: its principal symbol
-`ψ(x) ξⱼ` is a scalar times the identity, and its term of degree `0` is `ψ(x) e₁₂`. -/
+/-- The classical symbol $`\psi(x) (\xi_j + e_{12})` of order $`1` on $`\mathbb{C}^2`: its principal
+symbol $`\psi(x) \xi_j` is a scalar times the identity, and its term of degree $`0` is
+$`\psi(x) e_{12}`. -/
 def cutoffFreqAddSingle :
     ClassicalSymbol n (EuclideanSpace ℂ (Fin 2)) (EuclideanSpace ℂ (Fin 2)) 1 :=
   smulLeft hψ (frequencyCoord j + inclusion 1 (by norm_num)
     (ofSpatial (fun _ ↦ toEuclideanCLM (𝕜 := ℂ) (single 0 1 1)) contDiff_const))
 
-/-- The classical symbol `ψ(x) e₂₁` of order `0` on `ℂ²`. -/
+/-- The classical symbol $`\psi(x) e_{21}` of order $`0` on $`\mathbb{C}^2`. -/
 def cutoffSingle :
     ClassicalSymbol n (EuclideanSpace ℂ (Fin 2)) (EuclideanSpace ℂ (Fin 2)) 0 :=
   smulLeft hψ (ofSpatial (fun _ ↦ toEuclideanCLM (𝕜 := ℂ) (single 1 0 1)) contDiff_const)
 
-/-- The principal symbol of `ψ(x) (ξⱼ + e₁₂)` is `ψ(x) ξⱼ` times the identity. -/
+/-- The principal symbol of $`\psi(x) (\xi_j + e_{12})` is $`\psi(x) \xi_j` times the identity. -/
 theorem coefficient_principal_cutoffFreqAddSingle (x ξ : CoordinateSpace n) :
     (cutoffFreqAddSingle hψ j).principal.coefficient (x, ξ) =
       ψ x • ξ j • ContinuousLinearMap.id ℂ (EuclideanSpace ℂ (Fin 2)) := by
   simp [cutoffFreqAddSingle, coefficient_principal_smulLeft, coefficient_principal_frequencyCoord]
 
-/-- The term of degree `0` of `ψ(x) (ξⱼ + e₁₂)` is `ψ(x) e₁₂`. -/
+/-- The term of degree $`0` of $`\psi(x) (\xi_j + e_{12})` is $`\psi(x) e_{12}`. -/
 theorem coefficient_term_one_cutoffFreqAddSingle {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     ((cutoffFreqAddSingle hψ j).term 1).coefficient (x, ξ) =
       ψ x • toEuclideanCLM (𝕜 := ℂ) (single 0 1 1) := by
   simp [cutoffFreqAddSingle, term_inclusion, ← coefficient_principal,
     coefficient_principal_ofSpatial _ _ hξ]
 
-/-- The principal symbol of `ψ(x) e₂₁` is `ψ(x) e₂₁`. -/
+/-- The principal symbol of $`\psi(x) e_{21}` is $`\psi(x) e_{21}`. -/
 theorem coefficient_principal_cutoffSingle {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     (cutoffSingle hψ).principal.coefficient (x, ξ) =
       ψ x • toEuclideanCLM (𝕜 := ℂ) (single 1 0 1) := by
   rw [cutoffSingle, coefficient_principal_smulLeft, coefficient_principal_ofSpatial _ _ hξ]
 
-/-- The symbol `ψ(x) e₂₁` has no term of degree `-1`. -/
+/-- The symbol $`\psi(x) e_{21}` has no term of degree $`-1`. -/
 theorem coefficient_term_one_cutoffSingle (z : CoordinateSpace n × CoordinateSpace n) :
     ((cutoffSingle hψ).term 1).coefficient z = 0 := by
   obtain ⟨x, ξ⟩ := z
   simp [cutoffSingle]
 
-/-- The principal symbols of `ψ(x) (ξⱼ + e₁₂)` and `ψ(x) e₂₁` commute, since the first is a scalar
-times the identity. -/
+/-- The principal symbols of $`\psi(x) (\xi_j + e_{12})` and $`\psi(x) e_{21}` commute, since the
+first is a scalar times the identity. -/
 theorem commute_coefficient_principal_cutoffFreqAddSingle_cutoffSingle
     (z : CoordinateSpace n × CoordinateSpace n) :
     ((cutoffFreqAddSingle hψ j).principal.coefficient z).comp
@@ -339,21 +365,22 @@ theorem commute_coefficient_principal_cutoffFreqAddSingle_cutoffSingle
   obtain ⟨x, ξ⟩ := z
   simp [coefficient_principal_cutoffFreqAddSingle]
 
-/-- For a compactly supported cutoff `ψ`, the symbol `ψ(x) (ξⱼ + e₁₂)` has compact spatial
-support. -/
+/-- For a compactly supported cutoff {lean}`ψ`, the symbol $`\psi(x) (\xi_j + e_{12})` has compact
+spatial support. -/
 theorem hasCompactSpatialSupport_cutoffFreqAddSingle (hψc : HasCompactSupport ψ) :
     (cutoffFreqAddSingle hψ j).toSymbol.HasCompactSpatialSupport :=
   hasCompactSpatialSupport_smulLeft hψ _ hψc
 
-/-- For a compactly supported cutoff `ψ`, the symbol `ψ(x) e₂₁` has compact spatial support. -/
+/-- For a compactly supported cutoff {lean}`ψ`, the symbol $`\psi(x) e_{21}` has compact spatial
+support. -/
 theorem hasCompactSpatialSupport_cutoffSingle (hψc : HasCompactSupport ψ) :
     (cutoffSingle hψ).toSymbol.HasCompactSpatialSupport :=
   hasCompactSpatialSupport_smulLeft hψ _ hψc
 
 variable {hψ j}
 
-/-- Near a point where `ψ = 1`, the principal symbol of `ψ(x) (ξⱼ + e₁₂)` does not depend on the
-position. -/
+/-- Near a point where $`\psi = 1`, the principal symbol of $`\psi(x) (\xi_j + e_{12})` does not
+depend on the position. -/
 theorem coefficient_spatialDeriv_principal_cutoffFreqAddSingle {x : CoordinateSpace n}
     (hψx : ∀ᶠ y in nhds x, ψ y = 1) (v ξ : CoordinateSpace n) :
     ((cutoffFreqAddSingle hψ j).principal.spatialDeriv v).coefficient (x, ξ) = 0 := by
@@ -361,7 +388,7 @@ theorem coefficient_spatialDeriv_principal_cutoffFreqAddSingle {x : CoordinateSp
     hψx, HomogeneousSymbol.coefficient_spatialDeriv]
   simp [coefficient_principal_frequencyCoord]
 
-/-- Near a point where `ψ = 1`, the principal symbol of `ψ(x) e₂₁` does not depend on the
+/-- Near a point where $`\psi = 1`, the principal symbol of $`\psi(x) e_{21}` does not depend on the
 position. -/
 theorem coefficient_spatialDeriv_principal_cutoffSingle {x : CoordinateSpace n}
     (hψx : ∀ᶠ y in nhds x, ψ y = 1) (v ξ : CoordinateSpace n) :
@@ -372,11 +399,12 @@ theorem coefficient_spatialDeriv_principal_cutoffSingle {x : CoordinateSpace n}
   · simp
   · simp [coefficient_principal_ofSpatial _ _ hξ]
 
-/-- **The subprincipal commutator survives.** Although the principal symbols of
-`a = ψ(x) (ξⱼ + e₁₂)` and `b = ψ(x) e₂₁` commute, the principal symbol of order `0` of their
-commutator `a # b - b # a` is `[e₁₂, e₂₁] = diag(1, -1)` at every nonzero frequency over a point
-near which `ψ = 1`. There the Poisson bracket term vanishes, and only the commutator `[a₀, b₀]` of
-the term of degree `0` of `a` with the principal symbol of `b` remains. -/
+/-- *The subprincipal commutator survives.* Although the principal symbols of
+$`a = \psi(x) (\xi_j + e_{12})` and $`b = \psi(x) e_{21}` commute, the principal symbol of order
+$`0` of their commutator $`a \# b - b \# a` is $`[e_{12}, e_{21}] = \operatorname{diag}(1, -1)` at
+every nonzero frequency over a point near which $`\psi = 1`. There the Poisson bracket term
+vanishes, and only the commutator $`[a_0, b_0]` of the term of degree $`0` of $`a` with the
+principal symbol of $`b` remains. -/
 theorem coefficient_principal_eq_diagonal_of_inclusion_eq_sharpCommutator
     (hψc : HasCompactSupport ψ)
     {c : ClassicalSymbol n (EuclideanSpace ℂ (Fin 2)) (EuclideanSpace ℂ (Fin 2)) (1 + 0 - 1)}
@@ -396,12 +424,14 @@ theorem coefficient_principal_eq_diagonal_of_inclusion_eq_sharpCommutator
     Finset.sum_const_zero, smul_zero, ContinuousLinearMap.zero_comp, zero_add, one_smul]
   exact toEuclideanCLM_single_comp_sub
 
-/-- **Commuting principal symbols do not give the Poisson bracket formula.** For a cutoff `ψ`
-equal to `1` near some point, the principal symbols of `a = ψ(x) (ξⱼ + e₁₂)` and `b = ψ(x) e₂₁`
-commute, but no classical symbol `c` of order `0` with `a # b - b # a = c` has the principal symbol
-`-i ∑ₖ (∂_{ξₖ} a₁ ∂_{xₖ} b₀ - ∂_{xₖ} a₁ ∂_{ξₖ} b₀)` of the Poisson bracket formula
-(`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator_of_forall_commute`), which requires
-every value of the full symbol of `a`, not only of its principal symbol, to commute with
+/-- *Commuting principal symbols do not give the Poisson bracket formula.* For a cutoff {lean}`ψ`
+equal to $`1` near some point, the principal symbols of $`a = \psi(x) (\xi_j + e_{12})` and
+$`b = \psi(x) e_{21}` commute, but no classical symbol $`c` of order $`0` with
+$`a \# b - b \# a = c` has the principal symbol
+$`-i \sum_k (\partial_{\xi_k} a_1 \partial_{x_k} b_0 - \partial_{x_k} a_1 \partial_{\xi_k} b_0)` of
+the Poisson bracket formula
+({name}`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator_of_forall_commute`), which
+requires every value of the full symbol of $`a`, not only of its principal symbol, to commute with
 everything. -/
 theorem not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq
     (hψc : HasCompactSupport ψ) {x : CoordinateSpace n} (hψx : ∀ᶠ y in nhds x, ψ y = 1) :
@@ -431,8 +461,8 @@ theorem not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq
   exact toEuclideanCLM_diagonal_ne_zero h
 
 /-- In every positive dimension there are classical symbols of compact spatial support, of orders
-`1` and `0` on `ℂ²`, whose principal symbols commute but whose commutator does not have the
-principal symbol given by the Poisson bracket formula: the commutators of the principal symbols
+$`1` and $`0` on $`\mathbb{C}^2`, whose principal symbols commute but whose commutator does not have
+the principal symbol given by the Poisson bracket formula: the commutators of the principal symbols
 with the terms of the next degree remain. -/
 theorem
     exists_commute_principal_not_exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq
@@ -461,7 +491,7 @@ theorem
 
 end SubprincipalCommutator
 
-/-! ### The adjoint of `e^{i xⱼ} Dⱼ` -/
+/-! ### The adjoint of $`e^{i x_j} D_j` -/
 
 section Adjoint
 
@@ -474,7 +504,7 @@ private theorem contDiff_cexp_smul_id (j : Fin n) :
   (Complex.contDiff_exp.comp (contDiff_const.mul (Complex.ofRealCLM.contDiff.comp
     (EuclideanSpace.proj j : CoordinateSpace n →L[ℝ] ℝ).contDiff))).smul contDiff_const
 
-/-- The symbol `e^{i xⱼ} ξⱼ` of order `1`, the symbol of the operator `e^{i xⱼ} Dⱼ`. -/
+/-- The symbol $`e^{i x_j} \xi_j` of order $`1`, the symbol of the operator $`e^{i x_j} D_j`. -/
 def expMulFreq (j : Fin n) : Symbol n H H 1 :=
   inclusion (zero_add 1).le
     ((ofSpatial _ (contDiff_cexp_smul_id j)).comp (ofInner (EuclideanSpace.single j 1)))
@@ -489,7 +519,8 @@ theorem coefficient_expMulFreq (j : Fin n) (p : CoordinateSpace n × CoordinateS
     ContinuousLinearMap.id_comp]
 
 omit [CompleteSpace H] in
-/-- The mixed derivative `∂_{xₗ} ∂_{ξₗ} (e^{i xⱼ} ξⱼ)` is `i δₗⱼ e^{i xⱼ}`. -/
+/-- The mixed derivative $`\partial_{x_l} \partial_{\xi_l} (e^{i x_j} \xi_j)` is
+$`i \delta_{lj} e^{i x_j}`. -/
 private theorem coefficient_spatialDeriv_frequencyDeriv_expMulFreq (j l : Fin n)
     (x ξ : CoordinateSpace n) :
     (spatialDeriv l (frequencyDeriv l (expMulFreq j : Symbol n H H 1))).coefficient (x, ξ) =
@@ -512,8 +543,8 @@ private theorem coefficient_spatialDeriv_frequencyDeriv_expMulFreq (j l : Fin n)
     simp
   · simp [h, Ne.symm h]
 
-/-- **The leading term of the formal adjoint** of `e^{i xⱼ} ξⱼ` is the pointwise adjoint
-`e^{-i xⱼ} ξⱼ`. -/
+/-- *The leading term of the formal adjoint* of $`e^{i x_j} \xi_j` is the pointwise adjoint
+$`e^{-i x_j} \xi_j`. -/
 theorem coefficient_adjointTerm_expMulFreq_zero (j : Fin n) (x ξ : CoordinateSpace n) :
     ((expMulFreq j : Symbol n H H 1).adjointTerm 0).coefficient (x, ξ) =
       ξ j • Complex.exp (-(Complex.I * (x j : ℂ))) • ContinuousLinearMap.id ℂ H := by
@@ -521,8 +552,9 @@ theorem coefficient_adjointTerm_expMulFreq_zero (j : Fin n) (x ξ : CoordinateSp
     map_smulₛₗ, ContinuousLinearMap.adjoint_id]
   simp [← Complex.exp_conj, mul_smul]
 
-/-- **The first correction term of the formal adjoint** of `e^{i xⱼ} ξⱼ` is
-`-i (∂_{xⱼ} ∂_{ξⱼ} (e^{i xⱼ} ξⱼ))† = -i (i e^{i xⱼ})† = -e^{-i xⱼ}`. -/
+/-- *The first correction term of the formal adjoint* of $`e^{i x_j} \xi_j` is
+$`-i (\partial_{x_j} \partial_{\xi_j} (e^{i x_j} \xi_j))^\dagger = -i (i e^{i x_j})^\dagger = -e^{-i x_j}`.
+-/
 theorem coefficient_adjointTerm_expMulFreq_one (j : Fin n) (x ξ : CoordinateSpace n) :
     ((expMulFreq j : Symbol n H H 1).adjointTerm 1).coefficient (x, ξ) =
       -(Complex.exp (-(Complex.I * (x j : ℂ))) • ContinuousLinearMap.id ℂ H) := by
@@ -532,8 +564,8 @@ theorem coefficient_adjointTerm_expMulFreq_one (j : Fin n) (x ξ : CoordinateSpa
     coefficient_adjointTerm_zero, coefficient_spatialDeriv_frequencyDeriv_expMulFreq]
   simp [map_smulₛₗ, ContinuousLinearMap.adjoint_id, ← Complex.exp_conj, smul_smul, ← mul_assoc]
 
-/-- The terms of the formal adjoint of `e^{i xⱼ} ξⱼ` of order `-1` and below vanish: `ξⱼ` has no
-second frequency derivatives. -/
+/-- The terms of the formal adjoint of $`e^{i x_j} \xi_j` of order $`-1` and below vanish: $`\xi_j`
+has no second frequency derivatives. -/
 theorem adjointTerm_expMulFreq_add_two (j : Fin n) (N : ℕ) :
     (expMulFreq j : Symbol n H H 1).adjointTerm (N + 2) = 0 := by
   ext1
@@ -549,8 +581,8 @@ theorem adjointTerm_expMulFreq_add_two (j : Fin n) (N : ℕ) :
   rw [coefficient_adjointTerm]
   simp only [h, map_zero, Finset.sum_const_zero, smul_zero, coefficient_zero, Pi.zero_apply]
 
-/-- **The formal adjoint of `e^{i xⱼ} ξⱼ` is `e^{-i xⱼ} (ξⱼ - 1)`**: every partial sum of the
-adjoint expansion with at least two terms is exact. -/
+/-- *The formal adjoint of $`e^{i x_j} \xi_j` is $`e^{-i x_j} (\xi_j - 1)`*: every partial sum of
+the adjoint expansion with at least two terms is exact. -/
 theorem sum_coefficient_adjointTerm_expMulFreq (j : Fin n) {N : ℕ} (hN : 2 ≤ N)
     (x ξ : CoordinateSpace n) :
     ∑ i ∈ range N, ((expMulFreq j : Symbol n H H 1).adjointTerm i).coefficient (x, ξ) =
@@ -562,8 +594,8 @@ theorem sum_coefficient_adjointTerm_expMulFreq (j : Fin n) {N : ℕ} (hN : 2 ≤
   · obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le' hi
     rw [adjointTerm_expMulFreq_add_two, coefficient_zero, Pi.zero_apply]
 
-/-- **The formal adjoint of `e^{i xⱼ} ξⱼ` is not just its pointwise adjoint `e^{-i xⱼ} ξⱼ`**: the
-expansion has the nonzero correction `-e^{-i xⱼ}`. -/
+/-- *The formal adjoint of $`e^{i x_j} \xi_j` is not just its pointwise adjoint
+$`e^{-i x_j} \xi_j`*: the expansion has the nonzero correction $`-e^{-i x_j}`. -/
 theorem sum_coefficient_adjointTerm_expMulFreq_ne [Nontrivial H] (j : Fin n) {N : ℕ}
     (hN : 2 ≤ N) (x ξ : CoordinateSpace n) :
     ∑ i ∈ range N, ((expMulFreq j : Symbol n H H 1).adjointTerm i).coefficient (x, ξ) ≠

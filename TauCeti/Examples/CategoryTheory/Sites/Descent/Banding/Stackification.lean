@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Banding.Stackification
 
+set_option doc.verso true
+
 /-!
 # Checks for abelian bandings on stackification
 

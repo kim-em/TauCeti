@@ -10,11 +10,13 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 
+set_option doc.verso true
+
 /-!
 # Complex conjugation of the scalar Cauchy–Riemann operator
 
-Conjugation acts both on the base and on the scalar coefficient. The reflected constant
-form `v ↦ conj v` has the value `-i` in the direction `i`, and the average of the scalar
+Conjugation acts both on the base and on the scalar coefficient. The reflected constant form
+$`v \mapsto \overline{v}` has the value $`-i` in the direction $`i`, and the average of the scalar
 Cauchy–Riemann operator and its reflection commutes with the two actions.
 -/
 
@@ -43,7 +45,7 @@ private theorem mfderiv_conj_apply (z w : ℂ) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (starRingEnd ℂ) z w = starRingEnd ℂ w :=
   congrArg (fun L : ℂ →L[ℝ] ℂ ↦ L w) ((Complex.conjCLE : ℂ →L[ℝ] ℂ).mfderiv_eq (x := z))
 
-/-- Conjugation is antiholomorphic: its derivative anticommutes with multiplication by `I`. -/
+/-- Conjugation is antiholomorphic: its derivative anticommutes with multiplication by $`I`. -/
 private theorem mfderiv_conj_apply_stdJ (z v : ℂ) :
     @Eq ℂ (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (starRingEnd ℂ) z (stdJ.toEndomorphism z v))
       (-(stdJ.toEndomorphism (starRingEnd ℂ z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (starRingEnd ℂ) z v))) := by
@@ -53,7 +55,7 @@ private theorem mfderiv_conj_apply_stdJ (z v : ℂ) :
   -- The two sides differ only in whether the multiplication is typed in `ℂ` or in a tangent space.
   rfl
 
-/-- The reflection on the trivial complex line over `ℂ` given by conjugation. -/
+/-- The reflection on the trivial complex line over $`\mathbb{C}` given by conjugation. -/
 public def conjReflection :
     CauchyRiemannReflection (SmoothAlmostComplexStructure.ofComplexManifold ℂ ℂ)
       ℂ (Bundle.Trivial ℂ ℂ) where

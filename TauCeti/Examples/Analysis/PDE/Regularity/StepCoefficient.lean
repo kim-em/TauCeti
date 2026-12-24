@@ -7,54 +7,59 @@ module
 
 public import TauCeti.Analysis.PDE.Regularity.Hessian.Interval
 public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A step coefficient on the unit interval
 
-On `(0, 1)` let `σ = 1 + 1_{(1/2, ∞)}`, equal to `1` on `(0, 1/2]` and to `2` on `(1/2, 1)`. It
-is bounded, measurable and uniformly elliptic with constants `λ = 1` and `Λ = 2`, but it jumps at
-`1/2`, so it does not have vanishing mean oscillation: on every interval centred at the jump its
-mean oscillation is `1/2`.
+On $`(0, 1)` let $`\sigma = 1 + 1_{(1/2, \infty)}`, equal to $`1` on $`(0, 1/2]` and to $`2` on
+$`(1/2, 1)`. It is bounded, measurable and uniformly elliptic with constants $`\lambda = 1` and
+$`\Lambda = 2`, but it jumps at $`1/2`, so it does not have vanishing mean oscillation: on every
+interval centred at the jump its mean oscillation is $`1/2`.
 
-The `W^{2,2}` theory of the Dirichlet problem
+The $`W^{2,2}` theory of the Dirichlet problem
 
-`-σ u'' = 1` on `(0, 1)`, `u ∈ W^{2,2}(0, 1) ∩ W^{1,2}_0(0, 1)`,
+$`-\sigma u'' = 1` on $`(0, 1)`, $`u \in W^{2,2}(0, 1) \cap W^{1,2}_0(0, 1)`,
 
-does not need that hypothesis in one dimension. The problem has exactly one strong solution, by
-the one-dimensional theory
-`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_eq_of_Ioo`,
-which integrates `u'' = -1/σ` twice. The equation alone fixes the second derivative, `u'' = -1` on
-`(0, 1/2)` and `u'' = -1/2` on `(1/2, 1)`, so every strong solution, whatever its boundary values,
-has
+does not need that hypothesis in one dimension. The problem has exactly one strong solution, by the
+one-dimensional theory
+{name}`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_eq_of_Ioo`,
+which integrates $`u'' = -1/\sigma` twice. The equation alone fixes the second derivative,
+$`u'' = -1` on $`(0, 1/2)` and $`u'' = -1/2` on $`(1/2, 1)`, so every strong solution, whatever its
+boundary values, has
 
-`‖u''‖²_{L²(0, 1)} = 1/2 + 1/8 = 5/8`.
+$`\|u''\|^2_{L^2(0, 1)} = 1/2 + 1/8 = 5/8`.
 
-The datum `1` has norm `1` in `L²(0, 1)`, so the estimate `‖u''‖ ≤ C ‖f‖` holds for it with
-`C = √(5/8)`, below the constant `1/λ = 1` given by the pointwise bound
-`|u''| = |f| / σ ≤ |f| / λ` that the equation implies. (The one-dimensional estimate
-`TauCeti.PDE.norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo` bounds the full `W^{2,2}` norm,
-with constant `(1 + 2 (b - a) + 2 (b - a)²) / λ = 5` here.) In dimension at least two a
-coefficient without vanishing mean oscillation can destroy `W^{2,p}` regularity
-(`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self` and the counterexample beside it); on an
-interval it cannot.
+The datum $`1` has norm $`1` in $`L^2(0, 1)`, so the estimate $`\|u''\| \le C \|f\|` holds for it
+with $`C = \sqrt{5/8}`, below the constant $`1/\lambda = 1` given by the pointwise bound
+$`|u''| = |f| / \sigma \le |f| / \lambda` that the equation implies. (The one-dimensional estimate
+{name}`TauCeti.PDE.norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo` bounds the full $`W^{2,2}` norm,
+with constant $`(1 + 2 (b - a) + 2 (b - a)^2) / \lambda = 5` here.) In dimension at least two a
+coefficient without vanishing mean oscillation can destroy $`W^{2,p}` regularity
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.DiscontinuousCoefficient")}`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`
+and the counterexample beside it); on an interval it cannot.
 
 ## Main declarations
 
-In the namespace `TauCeti.Examples.StepCoefficientInterval`:
+In the namespace {forward}`TauCeti.Examples.StepCoefficientInterval`:
 
-* `stepCoefficient`: the coefficient `σ = 1 + 1_{(1/2, ∞)}`.
-* `not_memVMO_stepCoefficient`: `σ` does not have vanishing mean oscillation.
-* `existsUnique_firstOrder_mem_w1p0Submodule_and_neg_stepCoefficient_mul_iteratedGradient_eq_one`:
-  the Dirichlet problem
-  `-σ u'' = 1` has exactly one strong solution in `W^{2,2}(0, 1) ∩ W^{1,2}_0(0, 1)`.
-* `norm_iteratedGradient_eq_of_neg_stepCoefficient_mul_eq_one`: every strong solution of
-  `-σ u'' = 1` on `(0, 1)` has `‖u''‖_{L²(0, 1)} = √(5/8)`.
+* {forward (full := TauCeti.Examples.StepCoefficientInterval.stepCoefficient)}`stepCoefficient`: the
+  coefficient $`\sigma = 1 + 1_{(1/2, \infty)}`.
+* {forward (full := TauCeti.Examples.StepCoefficientInterval.not_memVMO_stepCoefficient)}`not_memVMO_stepCoefficient`:
+  $`\sigma` does not have vanishing mean oscillation.
+* {forward (full := TauCeti.Examples.StepCoefficientInterval.existsUnique_firstOrder_mem_w1p0Submodule_and_neg_stepCoefficient_mul_iteratedGradient_eq_one)}`existsUnique_firstOrder_mem_w1p0Submodule_and_neg_stepCoefficient_mul_iteratedGradient_eq_one`:
+  the Dirichlet problem $`-\sigma u'' = 1` has exactly one strong solution in
+  $`W^{2,2}(0, 1) \cap W^{1,2}_0(0, 1)`.
+* {forward (full := TauCeti.Examples.StepCoefficientInterval.norm_iteratedGradient_eq_of_neg_stepCoefficient_mul_eq_one)}`norm_iteratedGradient_eq_of_neg_stepCoefficient_mul_eq_one`:
+  every strong solution of $`-\sigma u'' = 1` on $`(0, 1)` has $`\|u''\|_{L^2(0, 1)} = \sqrt{5/8}`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 9, for the `W^{2,p}` theory of strong solutions.
-* F. Chiarenza, M. Frasca, P. Longo, *Interior `W^{2,p}` estimates for non divergence elliptic
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 9, for the $`W^{2,p}` theory of strong solutions.
+* F. Chiarenza, M. Frasca, P. Longo, *Interior $`W^{2,p}` estimates for non divergence elliptic
   equations with discontinuous coefficients*, Ricerche Mat. 40 (1991), 149–168, for the theory
   with coefficients of vanishing mean oscillation.
 -/
@@ -68,31 +73,32 @@ namespace TauCeti.Examples.StepCoefficientInterval
 open MeasureTheory Metric Set Filter
 open scoped ENNReal Topology
 
-/-- The step coefficient `σ = 1 + 1_{(1/2, ∞)}` on the line: `1` up to `1/2` and `2` after. -/
+/-- The step coefficient $`\sigma = 1 + 1_{(1/2, \infty)}` on the line: $`1` up to $`1/2` and $`2`
+after. -/
 def stepCoefficient (x : ℝ) : ℝ :=
   1 + (Ioi (1 / 2 : ℝ)).indicator 1 x
 
-/-- The step coefficient is `1` at and before `1/2`. -/
+/-- The step coefficient is $`1` at and before $`1/2`. -/
 theorem stepCoefficient_of_le {x : ℝ} (hx : x ≤ 1 / 2) : stepCoefficient x = 1 := by
   rw [stepCoefficient, indicator_of_notMem (notMem_Ioi.2 hx), add_zero]
 
-/-- The step coefficient is `2` after `1/2`. -/
+/-- The step coefficient is $`2` after $`1/2`. -/
 theorem stepCoefficient_of_lt {x : ℝ} (hx : 1 / 2 < x) : stepCoefficient x = 2 := by
   rw [stepCoefficient, indicator_of_mem (mem_Ioi.2 hx), Pi.one_apply]
   norm_num
 
-/-- The step coefficient takes only the values `1` and `2`. -/
+/-- The step coefficient takes only the values $`1` and $`2`. -/
 theorem stepCoefficient_eq_one_or_eq_two (x : ℝ) :
     stepCoefficient x = 1 ∨ stepCoefficient x = 2 := by
   rcases le_or_gt x (1 / 2) with hx | hx
   · exact Or.inl (stepCoefficient_of_le hx)
   · exact Or.inr (stepCoefficient_of_lt hx)
 
-/-- The lower ellipticity bound `λ = 1`. -/
+/-- The lower ellipticity bound $`\lambda = 1`. -/
 theorem one_le_stepCoefficient (x : ℝ) : 1 ≤ stepCoefficient x := by
   rcases stepCoefficient_eq_one_or_eq_two x with h | h <;> norm_num [h]
 
-/-- The upper bound `Λ = 2`. -/
+/-- The upper bound $`\Lambda = 2`. -/
 theorem stepCoefficient_le_two (x : ℝ) : stepCoefficient x ≤ 2 := by
   rcases stepCoefficient_eq_one_or_eq_two x with h | h <;> norm_num [h]
 
@@ -102,8 +108,8 @@ theorem measurable_stepCoefficient : Measurable stepCoefficient :=
 
 /-! ### The step coefficient is not of vanishing mean oscillation -/
 
-/-- An integral of `F ∘ σ` over an interval `(a, b]` containing the jump: `σ` is `1` on `(a, 1/2]`
-and `2` on `(1/2, b]`. -/
+/-- An integral of $`F \circ \sigma` over an interval $`(a, b]` containing the jump: $`\sigma` is
+$`1` on $`(a, 1/2]` and $`2` on $`(1/2, b]`. -/
 private theorem setIntegral_Ioc_comp_stepCoefficient (F : ℝ → ℝ) {a b : ℝ} (ha : a ≤ 1 / 2)
     (hb : 1 / 2 ≤ b) :
     ∫ x in Ioc a b, F (stepCoefficient x) = (1 / 2 - a) * F 1 + (b - 1 / 2) * F 2 := by
@@ -119,8 +125,8 @@ private theorem setIntegral_Ioc_comp_stepCoefficient (F : ℝ → ℝ) {a b : �
   simp only [setIntegral_const, Real.volume_real_Ioc, smul_eq_mul, max_eq_left (sub_nonneg.2 ha),
     max_eq_left (sub_nonneg.2 hb)]
 
-/-- On the interval `(1/2 - r, 1/2 + r)` centred at the jump, the step coefficient has
-average `3/2`. -/
+/-- On the interval $`(1/2 - r, 1/2 + r)` centred at the jump, the step coefficient has
+average $`3/2`. -/
 private theorem setAverage_ball_stepCoefficient {r : ℝ} (hr : 0 < r) :
     ⨍ z in ball (1 / 2 : ℝ) r, stepCoefficient z = 3 / 2 := by
   have h := setIntegral_Ioc_comp_stepCoefficient (fun s => s) (a := 1 / 2 - r) (b := 1 / 2 + r)
@@ -130,8 +136,8 @@ private theorem setAverage_ball_stepCoefficient {r : ℝ} (hr : 0 < r) :
   field_simp
   ring
 
-/-- The mean oscillation of the step coefficient on the interval `(1/2 - r, 1/2 + r)` centred at
-the jump is `1/2`, however small `r > 0` is. -/
+/-- The mean oscillation of the step coefficient on the interval $`(1/2 - r, 1/2 + r)` centred at
+the jump is $`1/2`, however small $`r > 0` is. -/
 theorem setLAverage_enorm_sub_setAverage_ball_stepCoefficient {r : ℝ} (hr : 0 < r) :
     ⨍⁻ y in ball (1 / 2 : ℝ) r,
         ‖stepCoefficient y - ⨍ z in ball (1 / 2 : ℝ) r, stepCoefficient z‖ₑ = 2⁻¹ := by
@@ -148,8 +154,8 @@ theorem setLAverage_enorm_sub_setAverage_ball_stepCoefficient {r : ℝ} (hr : 0 
   · rw [Real.volume_ball]
     exact ENNReal.ofReal_ne_top
 
-/-- **The step coefficient does not have vanishing mean oscillation**: its VMO modulus is at least
-`1/2` at every scale, because of the jump at `1/2`. -/
+/-- *The step coefficient does not have vanishing mean oscillation*: its VMO modulus is at least
+$`1/2` at every scale, because of the jump at $`1/2`. -/
 theorem not_memVMO_stepCoefficient : ¬ MemVMO stepCoefficient volume := by
   intro h
   have hle : ∀ᶠ r in 𝓝[>] (0 : ℝ), (2⁻¹ : ℝ≥0∞) ≤ vmoModulus stepCoefficient volume r := by
@@ -159,11 +165,11 @@ theorem not_memVMO_stepCoefficient : ¬ MemVMO stepCoefficient volume := by
   have := ge_of_tendsto h.tendsto_vmoModulus hle
   simp at this
 
-/-! ### The Dirichlet problem `-σ u'' = 1` -/
+/-! ### The Dirichlet problem $`-\sigma u'' = 1` -/
 
-/-- **The Dirichlet problem for the step coefficient.** There is exactly one `u ∈ W^{2,2}(0, 1)`
-with first-order part in `W^{1,2}_0(0, 1)` solving `-σ u'' = 1` almost everywhere on `(0, 1)`,
-although `σ` does not have vanishing mean oscillation. -/
+/-- *The Dirichlet problem for the step coefficient.* There is exactly one $`u \in W^{2,2}(0, 1)`
+with first-order part in $`W^{1,2}_0(0, 1)` solving $`-\sigma u'' = 1` almost everywhere on
+$`(0, 1)`, although $`\sigma` does not have vanishing mean oscillation. -/
 theorem
     existsUnique_firstOrder_mem_w1p0Submodule_and_neg_stepCoefficient_mul_iteratedGradient_eq_one :
     ∃! u : Wkp volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2 2,
@@ -185,12 +191,13 @@ theorem
       rw [hx, hx1]
   refine ⟨u, ⟨hu.1, (hiff u).1 hu.2⟩, fun v hv => huniq v ⟨hv.1, (hiff v).2 hv.2⟩⟩
 
-/-- **The second derivative for the step coefficient.** Every `u ∈ W^{2,2}(0, 1)` solving
-`-σ u'' = 1` almost everywhere on `(0, 1)` has `‖u''‖_{L²(0, 1)} = √(5/8)`: the equation forces
-`u'' = -1` on `(0, 1/2)` and `u'' = -1/2` on `(1/2, 1)`. Since the datum `1` has norm `1` in
-`L²(0, 1)`, this is below the constant `1/λ = 1` of the bound `‖u''‖ ≤ ‖f‖ / λ`, which follows
-from the pointwise bound `|u''| = |f| / σ ≤ |f| / λ` implied by the equation. No boundary condition
-is needed. -/
+/-- *The second derivative for the step coefficient.* Every $`u \in W^{2,2}(0, 1)` solving
+$`-\sigma u'' = 1` almost everywhere on $`(0, 1)` has $`\|u''\|_{L^2(0, 1)} = \sqrt{5/8}`: the
+equation forces $`u'' = -1` on $`(0, 1/2)` and $`u'' = -1/2` on $`(1/2, 1)`. Since the datum $`1`
+has norm $`1` in $`L^2(0, 1)`, this is below the constant $`1/\lambda = 1` of the bound
+$`\|u''\| \le \|f\| / \lambda`, which follows from the pointwise bound
+$`|u''| = |f| / \sigma \le |f| / \lambda` implied by the equation. No boundary condition is needed.
+-/
 theorem norm_iteratedGradient_eq_of_neg_stepCoefficient_mul_eq_one
     {u : Wkp volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2 2}
     (hu : ∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1),

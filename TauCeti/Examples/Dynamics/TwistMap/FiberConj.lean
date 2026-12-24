@@ -9,16 +9,20 @@ public import TauCeti.Dynamics.TwistMap.FiberConj
 public import TauCeti.Examples.Dynamics.TwistMap.OpenStrip.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the height coordinate of a twist map: checks
 
-Checks for `TauCeti.IsMonotoneTwistMap.openStripFiberConj`. The map
-`(x, y) ↦ (x + log y, y)` of the strip `ℝ × (0, ∞)` (`TauCeti.logShear`) read in the height
-`t = log y`, that is conjugated by `(x, y) ↦ (x, log y)`, is the shear `(x, t) ↦ (x + t, t)` of
-the plane (`TauCeti.Examples.TwistMapFiberConj.openStripFiberConj_log_logShear`), and the
-general theorem shows that it is a monotone twist map of the strip `ℝ × ℝ` for every positive
-period; its twist is `∂F₁/∂y · exp t = (1/y) · y = 1`.
+Checks for {name}`TauCeti.IsMonotoneTwistMap.openStripFiberConj`. The map
+$`(x, y) \mapsto (x + \log y, y)` of the strip $`\mathbb{R} \times (0, \infty)`
+({name}`TauCeti.logShear`) read in the height $`t = \log y`, that is conjugated by
+$`(x, y) \mapsto (x, \log y)`, is the shear $`(x, t) \mapsto (x + t, t)` of the plane
+({forward}`TauCeti.Examples.TwistMapFiberConj.openStripFiberConj_log_logShear`), and the general
+theorem shows that it is a monotone twist map of the strip $`\mathbb{R} \times \mathbb{R}` for every
+positive period; its twist is $`\partial F_1/\partial y \cdot \exp t = (1/y) \cdot y = 1`.
 -/
 
 public section
@@ -29,12 +33,12 @@ open Set Real
 
 namespace TauCeti.Examples.TwistMapFiberConj
 
-/-- The logarithm, as an open partial homeomorphism from `(0, ∞)` onto `ℝ`. -/
+/-- The logarithm, as an open partial homeomorphism from $`(0, \infty)` onto $`\mathbb{R}`. -/
 abbrev logPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ :=
   Real.expPartialHomeomorph.symm
 
-/-- Read in the height `t = log y`, the map `(x, y) ↦ (x + log y, y)` is the shear
-`(x, t) ↦ (x + t, t)`. -/
+/-- Read in the height $`t = \log y`, the map $`(x, y) \mapsto (x + \log y, y)` is the shear
+$`(x, t) \mapsto (x + t, t)`. -/
 theorem openStripFiberConj_log_logShear (p : ℝ × ℝ) :
     openStripFiberConj logPartialHomeomorph logShear p = (p.1 + p.2, p.2) := by
   simp

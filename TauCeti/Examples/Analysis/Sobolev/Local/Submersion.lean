@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 import TauCeti.Analysis.Sobolev.Local.FirstOrder.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: pullback of `W^{1,p}_loc` by submersions
+# Checks: pullback of $`W^{1,p}_{\mathrm{loc}}` by submersions
 
 These Checks test the hypotheses of the pullback theorem
-`TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv`, which asks the `C¹` map `θ` to have
-surjective derivative at every point.
+{name}`TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv`, which asks the $`C^1` map $`\theta`
+to have surjective derivative at every point.
 
 * A constant map into a nontrivial space is not a submersion
-  (`TauCeti.Examples.not_surjective_fderiv_const`), and it does not pull null sets back to null
-  sets: the point `{c}` is null, while its preimage is the whole source, of positive measure
-  (`TauCeti.Examples.measure_singleton_eq_zero_and_measure_preimage_const_ne_zero`).
-* Every map into a zero-dimensional space is a `C¹` submersion, so the theorem includes the
-  projection onto a point (`TauCeti.Examples.memW1pLoc_comp_of_subsingleton`).
+  ({forward}`TauCeti.Examples.not_surjective_fderiv_const`), and it does not pull null sets back to
+  null sets: the point $`\{c\}` is null, while its preimage is the whole source, of positive measure
+  ({forward}`TauCeti.Examples.measure_singleton_eq_zero_and_measure_preimage_const_ne_zero`).
+* Every map into a zero-dimensional space is a $`C^1` submersion, so the theorem includes the
+  projection onto a point ({forward}`TauCeti.Examples.memW1pLoc_comp_of_subsingleton`).
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti.Examples
 variable {E₀ E : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- A constant map into a nontrivial space has derivative `0`, which is not surjective. -/
+/-- A constant map into a nontrivial space has derivative $`0`, which is not surjective. -/
 theorem not_surjective_fderiv_const [Nontrivial E] (c : E) (x : E₀) :
     ¬ Function.Surjective (fderiv ℝ (fun _ : E₀ ↦ c) x) := by
   obtain ⟨v, hv⟩ := exists_ne (0 : E)
@@ -46,8 +49,8 @@ variable [MeasurableSpace E₀] [BorelSpace E₀] [FiniteDimensional ℝ E₀] {
   [μ₀.IsAddHaarMeasure] [MeasurableSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [NormedSpace ℝ E₀] [BorelSpace E₀] [FiniteDimensional ℝ E₀] in
-/-- **A constant map does not pull null sets back to null sets.** For a nontrivial target, the
-point `{c}` is null, but its preimage under the constant map `c` is the whole source, which has
+/-- *A constant map does not pull null sets back to null sets.* For a nontrivial target, the point
+$`\{c\}` is null, but its preimage under the constant map {lean}`c` is the whole source, which has
 positive measure. -/
 theorem measure_singleton_eq_zero_and_measure_preimage_const_ne_zero [Nontrivial E] [BorelSpace E]
     (c : E) :
@@ -63,9 +66,9 @@ theorem measure_singleton_eq_zero_and_measure_preimage_const_ne_zero [Nontrivial
   rw [preimage_const_of_mem rfl]
   exact (Measure.measure_univ_pos.2 (NeZero.ne μ₀)).ne'
 
-/-- **Projection onto a point.** Every map into a zero-dimensional space is a `C¹` submersion, so
-the pullback theorem applies to it: every `u ∈ W^{1,p}_loc(Ω; F)` pulls back to
-`W^{1,p}_loc(Ω₀; F)`. -/
+/-- *Projection onto a point.* Every map into a zero-dimensional space is a $`C^1` submersion, so
+the pullback theorem applies to it: every $`u \in W^{1,p}_{\mathrm{loc}}(\Omega; F)` pulls back to
+$`W^{1,p}_{\mathrm{loc}}(\Omega_0; F)`. -/
 theorem memW1pLoc_comp_of_subsingleton [Subsingleton E] [BorelSpace E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞} {Ω : Opens E}
     {Ω₀ : Opens E₀} {u : E → F} {θ : E₀ → E} (hu : MemW1pLoc p Ω u μ)

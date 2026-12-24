@@ -8,25 +8,27 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Multigraph
 public import TauCeti.GroupTheory.GraphOfGroups.PathGroup
 
+set_option doc.verso true
+
 /-!
 # Finite subroses of a rose, and loops versus walks
 
-For a set `s` of petals of the rose on `α`, the darts lying over `s` form a subgraph, the subrose
-on `s`; it is finite when `s` is. Its inclusion into the rose induces an injective homomorphism of
-reduced path groups which sends the petal loop of each `a ∈ s` to the petal generator
-`rosePetal a` of the rose, and whose image contains the petal generator of `a` only when
-`a ∈ s`. So even when `α` is infinite, every finite set of petal generators of the rose comes,
-faithfully, from a finite subrose.
+For a set $`s` of petals of the rose on $`\alpha`, the darts lying over $`s` form a subgraph, the
+subrose on $`s`; it is finite when $`s` is. Its inclusion into the rose induces an injective
+homomorphism of reduced path groups which sends the petal loop of each $`a \in s` to the petal
+generator $`\operatorname{rosePetal}(a)` of the rose, and whose image contains the petal generator
+of $`a` only when $`a \in s`. So even when $`\alpha` is infinite, every finite set of petal
+generators of the rose comes, faithfully, from a finite subrose.
 
 A petal loop and its reverse forget to the same walk in the underlying multigraph, which has one
 component, but they are distinct, mutually inverse elements of the reduced path group. Hence the
 reduced path group does not factor through walks. For the one-petal rose the identification of
-the reduced path group with `ℤ` sends the petal loop to `1` and its reverse to `-1`.
+the reduced path group with $`\mathbb{Z}` sends the petal loop to $`1` and its reverse to $`-1`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §§2.3–3.1.
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2.
+* J.-P. Serre, _Trees_, Chapter I, §§2.3–3.1.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2.
 -/
 
 public section
@@ -47,8 +49,8 @@ theorem finite_restrict_rose_iff :
     fun a b hab => Subtype.ext (congrArg (fun e => e.val.1) hab)
   exact Set.toFinite s
 
-/-- The inclusion of the subrose on `s` sends the petal loop of `a ∈ s` to the petal generator
-of `a` in the rose. -/
+/-- The inclusion of the subrose on {lean}`s` sends the petal loop of $`a \in s` to the petal
+generator of {lean}`a` in the rose. -/
 theorem map_restrictInclusion_ofPath_dart (a : α) (ha : a ∈ s) :
     PathGroup.map ((rose α).restrictInclusion {e | e.1 ∈ s} fun _ h => h) (v := v) rfl
         (PathGroup.ofPath
@@ -68,15 +70,15 @@ theorem map_restrictInclusion_ofPath_dart (a : α) (ha : a ∈ s) :
     (((roseTree α).map_restrictInclusion_loop v _ _ (by simp) rfl ⟨(a, true), ha⟩).trans
       ((congrArg ((roseTree α).loop v) ((rose α).dart_val (a, true))).symm.trans h₂))
 
-/-- The inclusion of the subrose on `s` induces an injective homomorphism of reduced path
+/-- The inclusion of the subrose on {lean}`s` induces an injective homomorphism of reduced path
 groups. -/
 theorem map_restrictInclusion_rose_injective :
     Function.Injective (PathGroup.map ((rose α).restrictInclusion {e | e.1 ∈ s} fun _ h => h)
       (v := v) rfl) :=
   PathGroup.map_restrictInclusion_injective _ _ _
 
-/-- The petal generator of `a` lies in the image of the reduced path group of the subrose on `s`
-exactly when `a ∈ s`. -/
+/-- The petal generator of {lean}`a` lies in the image of the reduced path group of the subrose on
+{lean}`s` exactly when $`a \in s`. -/
 theorem ofPath_rosePetal_mem_range_map_restrictInclusion_iff (a : α) :
     PathGroup.ofPath (rosePetal a) ∈
         (PathGroup.map ((rose α).restrictInclusion {e | e.1 ∈ s} fun _ h => h)

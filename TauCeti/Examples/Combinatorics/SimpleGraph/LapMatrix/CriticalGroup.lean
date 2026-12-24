@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.CriticalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of critical groups
 
 This file checks the order of the critical group on small graphs:
 
-* the path graph on `n + 1` vertices is a tree, so its critical group is trivial;
+* the path graph on $`n + 1` vertices is a tree, so its critical group is trivial;
 * the edgeless graph on two vertices is disconnected, so its critical group is infinite and
-  `Nat.card` is `0`;
-* on the empty vertex type the critical group has one element, while the graph has no spanning
-  tree, so the hypothesis `Nonempty V` of `SimpleGraph.natCard_criticalGroup` is needed.
+  {name}`Nat.card` is $`0`;
+* on the empty vertex type the critical group has one element, while the graph has no spanning tree,
+  so the hypothesis {forward_lean}`Nonempty V` of {name}`SimpleGraph.natCard_criticalGroup` is
+  needed.
 -/
 
 open SimpleGraph

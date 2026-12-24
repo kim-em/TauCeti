@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Action.Factor.RelativeProduct
 public import TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Predecessor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative self-product over the one-sided fair shift is not invariant
 
 The invariance of the relatively independent product
-(`TauCeti.IsFactorMapSMul.relativeSelfJoining_measurePreserving`) is a statement about group
-actions. This file checks that it fails for the endomorphism factor `π = shift` of the one-sided
-fair-coin shift `(ℕ → Bool, fairBernoulli)`, which distinguishes monoid joinings from the
-group-relative construction.
+({name}`TauCeti.IsFactorMapSMul.relativeSelfJoining_measurePreserving`) is a statement about group
+actions. This file checks that it fails for the endomorphism factor $`\pi = \operatorname{shift}` of
+the one-sided fair-coin shift
+{forward_lean (ns := TauCeti.MeasureEntropyExamples)}`(ℕ → Bool, fairBernoulli)`, which
+distinguishes monoid joinings from the group-relative construction.
 
-The disintegration of `fairBernoulli` over the shift is the predecessor kernel: over `y`, the two
-paths `false :: y` and `true :: y` with weight `1/2` each
-(`TauCeti.MeasureEntropyExamples.condDistrib_shift_fairBernoulli`). So the relative self-product
-`λ = relativeSelfJoining (shift Bool) fairBernoulli` is the law of `(b :: y, b' :: y)` with
-`y` a fair path and `b`, `b'` independent fair bits
-(`TauCeti.MeasureEntropyExamples.relativeSelfJoining_shift_fairBernoulli`). Applying the shift in
-both coordinates forgets `b` and `b'`, and carries `λ` to the diagonal measure
-(`TauCeti.map_prodMap_relativeIndependentJoining`). The first coordinates
-differ with probability `1/2` under `λ` and never under the diagonal measure, so `shift × shift`
-does not preserve `λ`
-(`TauCeti.MeasureEntropyExamples.not_measurePreserving_prodMap_shift_relativeSelfJoining`).
+The disintegration of {forward_lean (ns := TauCeti.MeasureEntropyExamples)}`fairBernoulli` over the
+shift is the predecessor kernel: over $`y`, the two paths {forward_lean}`false :: y` and
+{forward_lean}`true :: y` with weight $`1/2` each
+({name}`TauCeti.MeasureEntropyExamples.condDistrib_shift_fairBernoulli`). So the relative
+self-product $`\lambda` =
+{forward_lean (ns := TauCeti.MeasureEntropyExamples)}`relativeSelfJoining (shift Bool) fairBernoulli`
+is the law of $`(b :: y, b' :: y)` with $`y` a fair path and $`b`, $`b'` independent fair bits
+({forward}`TauCeti.MeasureEntropyExamples.relativeSelfJoining_shift_fairBernoulli`). Applying the
+shift in both coordinates forgets $`b` and $`b'`, and carries $`\lambda` to the diagonal measure
+({name}`TauCeti.map_prodMap_relativeIndependentJoining`). The first coordinates differ with
+probability $`1/2` under $`\lambda` and never under the diagonal measure, so
+$`\operatorname{shift} \times \operatorname{shift}` does not preserve $`\lambda`
+({forward}`TauCeti.MeasureEntropyExamples.not_measurePreserving_prodMap_shift_relativeSelfJoining`).
 
 ## Main results
 
-* `TauCeti.MeasureEntropyExamples.relativeSelfJoining_shift_setOf_ne`: under the relative
-  self-product over the shift, the first coordinates differ with probability `1/2`.
-* `TauCeti.MeasureEntropyExamples.not_measurePreserving_prodMap_shift_relativeSelfJoining`: the
-  relative self-product over the shift is not invariant under the shift in both coordinates.
+* {forward}`TauCeti.MeasureEntropyExamples.relativeSelfJoining_shift_setOf_ne`: under the relative
+  self-product over the shift, the first coordinates differ with probability $`1/2`.
+* {forward}`TauCeti.MeasureEntropyExamples.not_measurePreserving_prodMap_shift_relativeSelfJoining`:
+  the relative self-product over the shift is not invariant under the shift in both coordinates.
 -/
 
 public section
@@ -45,7 +51,7 @@ open scoped ENNReal
 namespace TauCeti.MeasureEntropyExamples
 
 /-- The relative self-product of the one-sided fair shift over itself is the law of
-`(b :: y, b' :: y)` for a fair path `y` and independent fair bits `b`, `b'`: the composition of
+$`(b :: y, b' :: y)` for a fair path $`y` and independent fair bits $`b`, $`b'`: the composition of
 the fair Bernoulli law with the square of the predecessor kernel. -/
 theorem relativeSelfJoining_shift_fairBernoulli :
     relativeSelfJoining (shift Bool) fairBernoulli =
@@ -62,7 +68,7 @@ private theorem measurableSet_setOf_fst_zero_ne_snd_zero :
   (measurableSet_eq_fun ((measurable_pi_apply 0).comp measurable_fst)
     ((measurable_pi_apply 0).comp measurable_snd)).compl
 
-/-- Under the square of a predecessor law, the first coordinates differ with probability `1/2`. -/
+/-- Under the square of a predecessor law, the first coordinates differ with probability $`1/2`. -/
 theorem fairBernoulliPredecessorKernel_prod_setOf_ne (y : ℕ → Bool) :
     ((fairBernoulliPredecessorKernel ×ₖ fairBernoulliPredecessorKernel) y)
       {p | p.1 0 ≠ p.2 0} = 2⁻¹ := by
@@ -79,17 +85,17 @@ theorem fairBernoulliPredecessorKernel_prod_setOf_ne (y : ℕ → Bool) :
   rw [← mul_add, ENNReal.inv_two_add_inv_two, mul_one]
 
 /-- Under the relative self-product over the one-sided fair shift, the first coordinates differ
-with probability `1/2`. -/
+with probability $`1/2`. -/
 theorem relativeSelfJoining_shift_setOf_ne :
     relativeSelfJoining (shift Bool) fairBernoulli {p | p.1 0 ≠ p.2 0} = 2⁻¹ := by
   have hs := measurableSet_setOf_fst_zero_ne_snd_zero
   rw [relativeSelfJoining_shift_fairBernoulli, Measure.bind_apply hs (Kernel.aemeasurable _)]
   simp only [fairBernoulliPredecessorKernel_prod_setOf_ne, lintegral_const, measure_univ, mul_one]
 
-/-- **The relative self-product over a noninvertible factor need not be invariant.** For the
-one-sided fair shift, `shift × shift` does not preserve the relative self-product of
-`fairBernoulli` over the shift: it carries it to the diagonal measure, under which the first
-coordinates never differ. -/
+/-- *The relative self-product over a noninvertible factor need not be invariant.* For the one-sided
+fair shift, $`\operatorname{shift} \times \operatorname{shift}` does not preserve the relative
+self-product of {name}`fairBernoulli` over the shift: it carries it to the diagonal measure, under
+which the first coordinates never differ. -/
 theorem not_measurePreserving_prodMap_shift_relativeSelfJoining :
     ¬ MeasurePreserving (Prod.map (shift Bool) (shift Bool))
       (relativeSelfJoining (shift Bool) fairBernoulli)

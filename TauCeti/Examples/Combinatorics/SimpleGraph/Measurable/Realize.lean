@@ -7,16 +7,19 @@ module
 
 import TauCeti.Combinatorics.SimpleGraph.Measurable.Realize
 import TauCeti.ModelTheory.BackAndForth.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: joint measurability of graph-formula realization
 
-* On `Fin 3`, the formula `Adj(x₀, x₁)` gives the measurable joint event of a graph and a pair of
-  vertices that are adjacent in it.
-* On `ℕ`, the formula `x₀ = x₁` gives the measurable joint event of a graph and a pair of equal
-  vertices, which does not depend on the graph.
+* On {lean}`Fin 3`, the formula $`\operatorname{Adj}(x_0, x_1)` gives the measurable joint event of
+  a graph and a pair of vertices that are adjacent in it.
+* On $`\mathbb{N}`, the formula $`x_0 = x_1` gives the measurable joint event of a graph and a pair
+  of equal vertices, which does not depend on the graph.
 * Fixing the assignment recovers the measurable event of the graphs realizing a formula there, on
-  `ℕ` and on `Fin n`.
+  $`\mathbb{N}` and on {forward_lean}`Fin n`.
 -/
 
 open FirstOrder FirstOrder.Language

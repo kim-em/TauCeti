@@ -9,6 +9,8 @@ import TauCeti.Computability.SingleOracle.Staged.Basic
 import TauCeti.Computability.SingleOracle.Staged.Search
 import TauCeti.Computability.Staged.Partial.Race
 
+set_option doc.verso true
+
 /-!
 # Examples of staged oracle computations
 

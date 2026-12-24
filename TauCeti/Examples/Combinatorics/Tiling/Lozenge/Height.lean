@@ -8,19 +8,24 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.Height
 public import TauCeti.Combinatorics.Tiling.Lozenge.RowTiling
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: heights of plane lozenge tilings
 
-* The tilings `M₁`, `M₂`, `M₃` by lozenges of a single type, where `M_j` is
-  `edgesOfDir (j - 1) = {e | e.k = j - 1}` (the field `e.k` counts directions from `0`), have
-  heights `H_{M₁} = x`, `H_{M₂} = y` and `H_{M₃} = 0`.
-* `H(x, y) = ⌊(x + y)/2⌋` is a height function, and its tiling has no lozenge of type 3, since
-  `H(v + e₃) − H(v) = 1` everywhere.
-* `H(x, y) = x + y` is not a height function: its increment along `e₃` is `2`.
-* The row tiling `M_ε` has height `H_{M_ε}(x, y) = Σ_{0 ≤ i < x} ε_i` for `x ≥ 0` and
-  `−Σ_{x ≤ i < 0} ε_i` for `x < 0`, independent of `y`; for the alternating `ε_x = [x odd]` this
-  is `⌊x/2⌋`.
+* The tilings $`M_1`, $`M_2`, $`M_3` by lozenges of a single type, where $`M_j` is
+  {forward_lean (ns := TauCeti.Examples.LozengeHeightChecks)}`edgesOfDir (j - 1) = {e | e.k = j - 1}`
+  (the field $`k` of an edge $`e` counts directions from $`0`), have heights $`H_{M_1} = x`,
+  $`H_{M_2} = y` and $`H_{M_3} = 0`.
+* $`H(x, y) = \lfloor(x + y)/2\rfloor` is a height function, and its tiling has no lozenge of type
+  3, since $`H(v + e_3) - H(v) = 1` everywhere.
+* $`H(x, y) = x + y` is not a height function: its increment along $`e_3` is $`2`.
+* The row tiling $`M_{\varepsilon}` has height
+  $`H_{M_{\varepsilon}}(x, y) = \Sigma_{0 \le i < x} \varepsilon_i` for $`x \ge 0` and
+  $`-\Sigma_{x \le i < 0} \varepsilon_i` for $`x < 0`, independent of $`y`; for the alternating
+  $`\varepsilon_x = [x \text{ odd}]` this is $`\lfloor x/2\rfloor`.
 -/
 
 public section
@@ -30,7 +35,7 @@ namespace TauCeti.Examples.LozengeHeightChecks
 open TauCeti
 
 /-- The height of a single-type tiling is the given function once it has the right increments
-and vanishes at `0`. -/
+and vanishes at $`0`. -/
 theorem tilingHeight_edgesOfDir_eq {j : Fin 3} {g : ℤ × ℤ → ℤ}
     (hg : ∀ e : TriEdge, heightCochain (edgesOfDir j) e = g e.target - g e.v) (hg0 : g 0 = 0) :
     tilingHeight (edgesOfDir j) = g :=
@@ -61,14 +66,14 @@ example : tilingHeight (edgesOfDir 2) = 0 := by
   rw [heightCochain_edgesOfDir]
   fin_cases k <;> simp
 
-/-- `⌊(x + y)/2⌋`, a height function with no lozenge of type 3. -/
+/-- $`\lfloor(x + y)/2\rfloor`, a height function with no lozenge of type 3. -/
 def halfSumHeight (v : ℤ × ℤ) : ℤ :=
   (v.1 + v.2) / 2
 
 theorem halfSumHeight_apply (v : ℤ × ℤ) : halfSumHeight v = (v.1 + v.2) / 2 := by
   rw [halfSumHeight]
 
-/-- `⌊(x + y)/2⌋` is a height function. -/
+/-- $`\lfloor(x + y)/2\rfloor` is a height function. -/
 theorem isHeightFunction_halfSumHeight : IsHeightFunction halfSumHeight := by
   rw [isHeightFunction_def]
   rintro ⟨⟨x, y⟩, k⟩
@@ -86,7 +91,7 @@ example (e : TriEdge) (he : e ∈ tilingOfHeight halfSumHeight) : e.k ≠ 2 := b
 example : ¬ IsHeightFunction fun v => v.1 + v.2 := fun h => by
   rcases isHeightFunction_def.1 h ⟨0, 2⟩ with h | h <;> simp at h
 
-/-! ### Row tilings -/
+/-! ## Row tilings -/
 
 /-- For `x ≥ 0`, `H_{M_ε}(x, y) = Σ_{0 ≤ i < x} ε_i`. -/
 example (ε : ℤ → Bool) {x : ℤ} (hx : 0 ≤ x) (y : ℤ) :

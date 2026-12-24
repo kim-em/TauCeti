@@ -12,12 +12,14 @@ import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
 import TauCeti.GroupTheory.ZStar.Isolated
 
+set_option doc.verso true
+
 /-!
 # Isolated and non-isolated involutions
 
-The transposition `(0 1)` in `S₃` is isolated by weak closure. In contrast, the double
-transposition `(0 1)(2 3)` in `S₄` is central in a Sylow `2`-subgroup but has a distinct
-commuting conjugate. The same conjugacy occurs in `A₅`. We also test the dihedral
+The transposition $`(0\ 1)` in $`S_3` is isolated by weak closure. In contrast, the double
+transposition $`(0\ 1)(2\ 3)` in $`S_4` is central in a Sylow $`2`-subgroup but has a distinct
+commuting conjugate. The same conjugacy occurs in $`A_5`. We also test the dihedral
 half-turn and the need for isolation in product conjugacy.
 -/
 

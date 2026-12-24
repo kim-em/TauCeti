@@ -11,54 +11,61 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Interior
 public import TauCeti.Topology.MappingSpace.FreeLoop
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.AddCircle
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: loops of constant sections of the torus
 
-The seamed paths of the identity of the torus `T² = ℝ² / ℤ²` are its loops, and its mapping torus
-is `T² × S¹`; a constant seamed path `t ↦ x` is a constant section `t ↦ [x, t]` of the mapping
-torus. This file evaluates the period data of a loop of constant sections and locates the
-constant sections among the free homotopy classes of loops.
+The seamed paths of the identity of the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` are its loops,
+and its mapping torus is $`T^2 \times S^1`; a constant seamed path $`t \mapsto x` is a constant
+section $`t \mapsto [x, t]` of the mapping torus. This file evaluates the period data of a loop of
+constant sections and locates the constant sections among the free homotopy classes of loops.
 
-The loop of constant sections `s ↦ (t ↦ ([0], [s]))`
-(`TauCeti.Examples.SeamedConstant.verticalConstantLoop`) runs once around the vertical circle
-`s ↦ ([0], [s])` of the torus. The torus it sweeps out in `T² × S¹` lies over that circle, so it
-encloses no area: its area transgression for `dx ∧ dy` vanishes
-(`TauCeti.Examples.SeamedConstant.areaTransgression_verticalConstantLoop`), although that of the
-horizontal loop `s ↦ (t ↦ ([t], [s]))` is the area `1` of the torus
-(`TauCeti.Examples.SeamedArea.areaTransgression_horizontalLoop`).
+The loop of constant sections $`s \mapsto (t \mapsto ([0], [s]))`
+({forward}`TauCeti.Examples.SeamedConstant.verticalConstantLoop`) runs once around the vertical
+circle $`s \mapsto ([0], [s])` of the torus. The torus it sweeps out in $`T^2 \times S^1` lies over
+that circle, so it encloses no area: its area transgression for $`dx \land dy` vanishes
+({forward}`TauCeti.Examples.SeamedConstant.areaTransgression_verticalConstantLoop`), although that
+of the horizontal loop $`s \mapsto (t \mapsto ([t], [s]))` is the area $`1` of the torus
+({name}`TauCeti.Examples.SeamedArea.areaTransgression_horizontalLoop`).
 
-The constant vector field `X = c ∂_x` is symplectic for `dx ∧ dy`, with flux one-form
-`θ_X = ι_X (dx ∧ dy) = c dy` (`TauCeti.Examples.SeamedConstant.bundleInterior_areaForm`). On the
-class of the loop of constant sections, the period character `P_X` of the action one-form
-(`TauCeti.SmoothMappingTorus.periodCharacter`) is the flux `∮ c dy = c` around the vertical circle
-(`TauCeti.Examples.SeamedConstant.periodCharacter_smul_dy_verticalConstantLoop`), while without a
-vector field it is `P_0 = 0`
-(`TauCeti.Examples.SeamedConstant.periodCharacter_zero_verticalConstantLoop`). So for `c ≠ 0` the
-change `X = 0 ↦ X = c ∂_x` changes the period character, and with it the Novikov character
-`N_X = -P_X`, on this class
-(`TauCeti.Examples.SeamedConstant.periodCharacter_smul_dy_verticalConstantLoop_ne`). A change by a
-Hamiltonian vector field would not: it adds an exact form to the flux one-form
-(`TauCeti.SmoothMappingTorus.periodCharacter_add_mextDeriv`).
+The constant vector field $`X = c \partial_x` is symplectic for $`dx \land dy`, with flux one-form
+$`\theta_X = \iota_X (dx \land dy) = c dy`
+({forward}`TauCeti.Examples.SeamedConstant.bundleInterior_areaForm`). On the class of the loop of
+constant sections, the period character $`P_X` of the action one-form
+({name}`TauCeti.SmoothMappingTorus.periodCharacter`) is the flux $`\oint c \, dy = c` around the
+vertical circle
+({forward}`TauCeti.Examples.SeamedConstant.periodCharacter_smul_dy_verticalConstantLoop`), while
+without a vector field it is $`P_0 = 0`
+({forward}`TauCeti.Examples.SeamedConstant.periodCharacter_zero_verticalConstantLoop`). So for
+$`c \ne 0` the change $`X = 0 \mapsto X = c \partial_x` changes the period character, and with it
+the Novikov character $`N_X = -P_X`, on this class
+({forward}`TauCeti.Examples.SeamedConstant.periodCharacter_smul_dy_verticalConstantLoop_ne`). A
+change by a Hamiltonian vector field would not: it adds an exact form to the flux one-form
+({name}`TauCeti.SmoothMappingTorus.periodCharacter_add_mextDeriv`).
 
-The translations `x ↦ x + ([t], 0)`, `t ∈ [0, 1]`, form a loop of symplectomorphisms of the torus
-starting and ending at the identity. Transport along it carries the constant section at `x` to the
-seamed path `t ↦ x + ([t], 0)` (`TauCeti.Examples.SeamedConstant.translationOrbit`). The two lie in
-different path components of the seamed path space, which are the free homotopy classes of loops
-(`TauCeti.Examples.SeamedConstant.not_joined_const_translationOrbit`): the first coordinate of the
-first is a constant circle map, of degree `0`, and that of the second is a rotation of the circle,
-of degree `1`. So this transport does not preserve the component of the constant sections.
+The translations $`x \mapsto x + ([t], 0)`, $`t \in [0, 1]`, form a loop of symplectomorphisms of
+the torus starting and ending at the identity. Transport along it carries the constant section at
+$`x` to the seamed path $`t \mapsto x + ([t], 0)`
+({forward}`TauCeti.Examples.SeamedConstant.translationOrbit`). The two lie in different path
+components of the seamed path space, which are the free homotopy classes of loops
+({forward}`TauCeti.Examples.SeamedConstant.not_joined_const_translationOrbit`): the first coordinate
+of the first is a constant circle map, of degree $`0`, and that of the second is a rotation of the
+circle, of degree $`1`. So this transport does not preserve the component of the constant sections.
 
 ## Main results
 
-* `TauCeti.Examples.SeamedConstant.areaTransgression_verticalConstantLoop`: the loop of constant
-  sections along the vertical circle has area transgression `0`.
-* `TauCeti.Examples.SeamedConstant.bundleInterior_areaForm`: `ι_{c ∂_x} (dx ∧ dy) = c dy`.
-* `TauCeti.Examples.SeamedConstant.periodCharacter_zero_verticalConstantLoop`,
-  `TauCeti.Examples.SeamedConstant.periodCharacter_smul_dy_verticalConstantLoop`: on its class,
-  `P_0 = 0` and `P_{c ∂_x} = c`.
-* `TauCeti.Examples.SeamedConstant.not_joined_const_translationOrbit`: a constant loop of the torus
-  and its orbit under the loop of horizontal translations are not freely homotopic.
+* {forward}`TauCeti.Examples.SeamedConstant.areaTransgression_verticalConstantLoop`: the loop of
+  constant sections along the vertical circle has area transgression $`0`.
+* {forward}`TauCeti.Examples.SeamedConstant.bundleInterior_areaForm`:
+  $`\iota_{c \partial_x} (dx \land dy) = c dy`.
+* {forward}`TauCeti.Examples.SeamedConstant.periodCharacter_zero_verticalConstantLoop`,
+  {forward}`TauCeti.Examples.SeamedConstant.periodCharacter_smul_dy_verticalConstantLoop`: on its
+  class, $`P_0 = 0` and $`P_{c \partial_x} = c`.
+* {forward}`TauCeti.Examples.SeamedConstant.not_joined_const_translationOrbit`: a constant loop of
+  the torus and its orbit under the loop of horizontal translations are not freely homotopic.
 
 ## References
 
@@ -77,8 +84,9 @@ namespace TauCeti.Examples.SeamedConstant
 
 /-! ### The period character of the loop of constant sections -/
 
-/-- The loop of constant seamed paths `s ↦ (t ↦ ([0], [s]))` of the identity of the torus: each
-path is the constant section of `T² × S¹` at a point of the vertical circle `s ↦ ([0], [s])`. -/
+/-- The loop of constant seamed paths $`s \mapsto (t \mapsto ([0], [s]))` of the identity of the
+torus: each path is the constant section of $`T^2 \times S^1` at a point of the vertical circle
+$`s \mapsto ([0], [s])`. -/
 def verticalConstantLoop :
     C(UnitAddCircle,
       SeamedPath (Diffeomorph.refl (𝓘(ℝ).prod 𝓘(ℝ)) SeamedArea.T2 ∞).toHomeomorph.symm) where
@@ -88,20 +96,22 @@ def verticalConstantLoop :
       (by fun_prop : Continuous fun p : UnitAddCircle × unitInterval ↦
         (((0 : ℝ) : UnitAddCircle), p.1))).subtype_mk fun _ ↦ by simp
 
-/-- The paths of the loop `TauCeti.Examples.SeamedConstant.verticalConstantLoop` are constant. -/
+/-- The paths of the loop {name}`TauCeti.Examples.SeamedConstant.verticalConstantLoop` are constant.
+-/
 theorem verticalConstantLoop_apply (s : UnitAddCircle) (t : unitInterval) :
     (verticalConstantLoop s).val t = (((0 : ℝ) : UnitAddCircle), s) :=
   (rfl)
 
-/-- The vertical circle `s ↦ ([0], [s])` of the torus is smooth. -/
+/-- The vertical circle $`s \mapsto ([0], [s])` of the torus is smooth. -/
 private theorem contMDiff_verticalCircle :
     ContMDiff 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ)) ∞
       fun s : ℝ ↦ (((0 : ℝ) : UnitAddCircle), (s : UnitAddCircle)) :=
   contMDiff_const.prodMk (AddCircle.contMDiff_coe 1 ∞)
 
-/-- **The loop of constant sections along the vertical circle encloses no area.** For the identity
-of `T²` and its area form `dx ∧ dy`, the loop of constant seamed paths `γ_s ≡ ([0], [s])` sweeps
-out a torus lying over the vertical circle, and its area transgression is `0`. -/
+/-- *The loop of constant sections along the vertical circle encloses no area.* For the identity of
+$`T^2` and its area form $`dx \land dy`, the loop of constant seamed paths
+$`\gamma_s \equiv ([0], [s])` sweeps out a torus lying over the vertical circle, and its area
+transgression is $`0`. -/
 theorem areaTransgression_verticalConstantLoop :
     SmoothMappingTorus.areaTransgression (SmoothForm.mpullback_refl SeamedArea.areaForm)
         SeamedArea.isClosed_areaForm
@@ -112,8 +122,9 @@ theorem areaTransgression_verticalConstantLoop :
     (contMDiff_verticalCircle.comp contDiff_fst.contMDiff) (fun _ _ ↦ rfl) verticalConstantLoop
     (fun _ _ ↦ rfl), rectangleIntegral_comp_fst, neg_zero]
 
-/-- **The flux one-form of `c ∂_x` is `c dy`.** For the constant vector field `X = c ∂_x` of the
-torus, inserting `X` into the area form gives `ι_X (dx ∧ dy) = c dy`. -/
+/-- *The flux one-form of $`c \partial_x` is $`c dy`.* For the constant vector field
+$`X = c \partial_x` of the torus, inserting $`X` into the area form gives
+$`\iota_X (dx \land dy) = c dy`. -/
 theorem bundleInterior_areaForm (c : ℝ) :
     bundleInterior
         (fun y ↦ ((c, 0) : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) y))
@@ -129,9 +140,10 @@ theorem bundleInterior_areaForm (c : ℝ) :
     ((SeamedArea.areaForm_apply x _).trans ?_))
   simp
 
-/-- **Without a vector field, the loop of constant sections has period character `0`.** For the
-identity of `T²` with its area form `dx ∧ dy`, the period character `P_0 = -⟨[dx ∧ dy], A⟩` of the
-class `A` swept out by the loop of constant seamed paths along the vertical circle is `0`. -/
+/-- *Without a vector field, the loop of constant sections has period character $`0`.* For the
+identity of $`T^2` with its area form $`dx \land dy`, the period character
+$`P_0 = -\langle[dx \land dy], A\rangle` of the class $`A` swept out by the loop of constant seamed
+paths along the vertical circle is $`0`. -/
 theorem periodCharacter_zero_verticalConstantLoop :
     SmoothMappingTorus.periodCharacter (SmoothForm.mpullback_refl SeamedArea.areaForm)
         SeamedArea.isClosed_areaForm 0
@@ -144,10 +156,11 @@ theorem periodCharacter_zero_verticalConstantLoop :
   refine (DFunLike.congr_fun (SmoothMappingTorus.periodCharacter_zero _ _) _).trans ?_
   exact (congrArg Neg.neg areaTransgression_verticalConstantLoop).trans neg_zero
 
-/-- **For `X = c ∂_x`, the loop of constant sections has period character `c`.** For the identity
-of `T²` with its area form `dx ∧ dy` and the flux one-form `c dy = ι_{c ∂_x} (dx ∧ dy)`, the
-period character of the class swept out by the loop of constant seamed paths along the vertical
-circle is the flux `∮ c dy = c` around that circle. -/
+/-- *For $`X = c \partial_x`, the loop of constant sections has period character {lean}`c`.* For the
+identity of $`T^2` with its area form $`dx \land dy` and the flux one-form
+$`c dy = \iota_{c \partial_x} (dx \land dy)`, the period character of the class swept out by the
+loop of constant seamed paths along the vertical circle is the flux $`\oint c \, dy = c` around that
+circle. -/
 theorem periodCharacter_smul_dy_verticalConstantLoop (c : ℝ) :
     SmoothMappingTorus.periodCharacter (SmoothForm.mpullback_refl SeamedArea.areaForm)
         SeamedArea.isClosed_areaForm (c • SeamedFlux.dy).val
@@ -161,9 +174,9 @@ theorem periodCharacter_smul_dy_verticalConstantLoop (c : ℝ) :
   rw [rectangleIntegral_comp_fst, zero_add, SmoothForm.smul_toRoughForm, pathIntegral_smul]
   exact (congrArg (c • ·) SeamedFlux.pathIntegral_dy_verticalCircle).trans (mul_one c)
 
-/-- **A non-Hamiltonian change of the vector field changes the period character.** On the class
+/-- *A non-Hamiltonian change of the vector field changes the period character.* On the class
 swept out by the loop of constant sections along the vertical circle, the period characters of
-`X = c ∂_x` and of `X = 0` are `c` and `0`, which differ for `c ≠ 0`. -/
+$`X = c \partial_x` and of $`X = 0` are {lean}`c` and $`0`, which differ for $`c \ne 0`. -/
 theorem periodCharacter_smul_dy_verticalConstantLoop_ne {c : ℝ} (hc : c ≠ 0) :
     SmoothMappingTorus.periodCharacter (SmoothForm.mpullback_refl SeamedArea.areaForm)
         SeamedArea.isClosed_areaForm (c • SeamedFlux.dy).val
@@ -180,21 +193,21 @@ theorem periodCharacter_smul_dy_verticalConstantLoop_ne {c : ℝ} (hc : c ≠ 0)
 
 /-! ### Constant sections and the loop of translations -/
 
-/-- The orbit `t ↦ x + ([t], 0)` of a point `x` of the torus under the loop of horizontal
-translations, a seamed path of the identity: the image of the constant section at `x` under the
-transport along that loop. -/
+/-- The orbit $`t \mapsto x + ([t], 0)` of a point {lean}`x` of the torus under the loop of
+horizontal translations, a seamed path of the identity: the image of the constant section at
+{lean}`x` under the transport along that loop. -/
 def translationOrbit (x : SeamedArea.T2) :
     SeamedPath (Diffeomorph.refl (𝓘(ℝ).prod 𝓘(ℝ)) SeamedArea.T2 ∞).toHomeomorph.symm :=
   ⟨⟨fun t ↦ x + (((t : ℝ) : UnitAddCircle), 0), by fun_prop⟩, by simp⟩
 
-/-- The seamed path `TauCeti.Examples.SeamedConstant.translationOrbit x` is the orbit of `x` under
-the horizontal translations. -/
+/-- The seamed path {lean}`TauCeti.Examples.SeamedConstant.translationOrbit x` is the orbit of
+{lean}`x` under the horizontal translations. -/
 theorem translationOrbit_apply (x : SeamedArea.T2) (t : unitInterval) :
     (translationOrbit x).val t = x + (((t : ℝ) : UnitAddCircle), 0) :=
   (rfl)
 
-/-- The first coordinate of a loop of the torus, read in the unit circle of `ℂ` through
-`ℝ / ℤ ≅ S¹`, as a circle map. -/
+/-- The first coordinate of a loop of the torus, read in the unit circle of $`\mathbb{C}` through
+$`\mathbb{R} / \mathbb{Z} \cong S^1`, as a circle map. -/
 private def firstCoordinateCircleMap
     (γ : SeamedPath (Diffeomorph.refl (𝓘(ℝ).prod 𝓘(ℝ)) SeamedArea.T2 ∞).toHomeomorph.symm) :
     C(Circle, Circle) :=
@@ -216,10 +229,10 @@ private theorem firstCoordinateCircleMap_unitToCircle
     circleMapHomeomorphClosedUnitPath_symm_unitToCircle, SeamedPath.coe_idHomeomorph]
   exact congrArg (AddCircle.homeomorphCircle one_ne_zero) (SeamedPath.map_apply _ _ γ t)
 
-/-- **The loop of translations moves the constant sections to another free homotopy class.** For
-every point `x` of the torus, the constant seamed path at `x` and its orbit `t ↦ x + ([t], 0)`
-under the loop of horizontal translations lie in different path components of the space of seamed
-paths of the identity, that is, they are not freely homotopic loops. -/
+/-- *The loop of translations moves the constant sections to another free homotopy class.* For every
+point {lean}`x` of the torus, the constant seamed path at {lean}`x` and its orbit
+$`t \mapsto x + ([t], 0)` under the loop of horizontal translations lie in different path components
+of the space of seamed paths of the identity, that is, they are not freely homotopic loops. -/
 theorem not_joined_const_translationOrbit (x : SeamedArea.T2) :
     ¬ Joined (SeamedPath.const
       (φ := (Diffeomorph.refl (𝓘(ℝ).prod 𝓘(ℝ)) SeamedArea.T2 ∞).toHomeomorph.symm) x rfl)

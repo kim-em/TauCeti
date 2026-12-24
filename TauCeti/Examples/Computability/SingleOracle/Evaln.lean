@@ -7,15 +7,17 @@ module
 
 import TauCeti.Computability.SingleOracle.Evaln
 
+set_option doc.verso true
+
 /-!
 # Regression examples: bounded evaluation of oracle programs, with use
 
 These examples exercise bounded evaluation from a downstream module, through public statements
 only:
 
-* query-free instructions succeed with use `0` against any oracle answers;
-* a query at address `0` succeeds with use `1`, on a positive and on a negative answer;
-* a query-free program supplies a bounded answer even with a use bound of `0`;
+* query-free instructions succeed with use $`0` against any oracle answers;
+* a query at address $`0` succeeds with use $`1`, on a positive and on a negative answer;
+* a query-free program supplies a bounded answer even with a use bound of $`0`;
 * a query beyond a finite oracle string fails: an unanswered query is not a negative answer;
 * by the use principle, a run against a finite string succeeds unchanged against an extension of
   the string, and its output is a value of the program relative to every total oracle extending

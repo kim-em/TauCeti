@@ -8,16 +8,18 @@ module
 public import TauCeti.Dynamics.Billiard.ConvexTable.MonotoneTwist
 public import TauCeti.Dynamics.Billiard.ConvexTable.Exit
 
+set_option doc.verso true
+
 /-!
 # The billiard map is a monotone twist map: checks
 
-Checks for `TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftPartialDiffeomorph`:
+Checks for {name}`TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftPartialDiffeomorph`:
 
-* the billiard lift of the circle of radius `R`, a table of class `C^∞`, is a monotone twist map
-  of the open strip `ℝ × (0, π)` with period `2πR`;
-* on the circle the twist `∂s₁/∂δ`, the first component of the derivative of the lift in the
-  direction `(0, 1)`, is `2R` at every point of the strip, as the exit parameter is
-  `s₁ = s + 2Rδ` (`TauCeti.ConvexTable.exitParam_circle`).
+* the billiard lift of the circle of radius $`R`, a table of class $`C^{\infty}`, is a monotone
+  twist map of the open strip $`\mathbb{R} \times (0, \pi)` with period $`2\pi R`;
+* on the circle the twist $`\partial s_1/\partial\delta`, the first component of the derivative of
+  the lift in the direction $`(0, 1)`, is $`2R` at every point of the strip, as the exit parameter
+  is $`s_1 = s + 2R\delta` ({name}`TauCeti.ConvexTable.exitParam_circle`).
 -/
 
 public section

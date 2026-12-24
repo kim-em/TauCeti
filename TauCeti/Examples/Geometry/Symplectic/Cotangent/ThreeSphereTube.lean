@@ -12,38 +12,48 @@ public import TauCeti.Geometry.Symplectic.Complex.CoordinateSpace
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Shriek
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 public import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Example: a codisc tube in `T*S³` missing the zero section
+# Example: a codisc tube in $`T\cdot S^3` missing the zero section
 
-The cotangent criterion of Barraud, Damian, Humilière and Oancea (their Proposition 5.9) asks of
-a domain `U ⊆ T*Q` that the kernel of the direct map `i_{Q*}` not be contained in the kernel of
-the shriek map `π_{U!}`. Nothing requires `U` to contain the zero section. This file realizes
-their example on the round three-sphere `S³ ⊂ ℝ⁴`: a thin tube around the graph of a one-form
-without zeros misses the zero section, and its map `π_{U!}` is bijective, so `ker π_{U!} = 0`.
-Unqualified names below are in `TauCeti.Examples.ThreeSphereTube`.
+The cotangent criterion of Barraud, Damian, Humilière and Oancea (their Proposition 5.9) asks of a
+domain $`U \subseteq T\cdot Q` that the kernel of the direct map $`i_{Q^*}` not be contained in the
+kernel of the shriek map $`\pi_{U!}`. Nothing requires $`U` to contain the zero section. This file
+realizes their example on the round three-sphere $`S^3 \subset \mathbb{R}^4`: a thin tube around the
+graph of a one-form without zeros misses the zero section, and its map $`\pi_{U!}` is bijective, so
+$`\ker \pi_{U!} = 0`. Unqualified names below are in the namespace of this file's declarations,
+as in {forward}`TauCeti.Examples.ThreeSphereTube.exists_continuous_forall_ne_zero`.
 
-* **`S³` carries a continuous one-form without zeros** (`exists_continuous_forall_ne_zero`): the
-  standard contact form of the unit sphere of a symplectic vector space
-  (`TauCeti.SymplecticForm.sphereContactForm`), a contact form for every linear symplectic form on
-  `ℝ⁴` (`TauCeti.SymplecticForm.isContactForm_sphereContactForm`), so it vanishes nowhere. Here
-  the symplectic form is the standard form of `ℂ²` transported along a linear isomorphism
-  `ℂ² ≃ ℝ⁴`.
-* **`S³` is orientable** (`nonempty_homologicalOrientation`), being simply connected.
-* **The tube** (`exists_forall_snd_centeredCodiscMap_ne_zero_and_bijective`): after scaling a
-  one-form without zeros (`TauCeti.CotangentBundle.exists_pos_forall_norm_smul_add_le_one_and_lt`),
-  a codisc bundle `Ū = {‖p - σ‖ ≤ c}` around its graph lies in the unit codisc bundle `D*S³` and
-  misses the zero section (`TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`), and its map
-  `π_{U!}` is bijective
-  (`TauCeti.CotangentBundle.bijective_subdomainShriek_shriekIntoRel_centeredCodiscMap`).
+* *$`S^3` carries a continuous one-form without zeros*
+  ({forward (full := TauCeti.Examples.ThreeSphereTube.exists_continuous_forall_ne_zero)}`exists_continuous_forall_ne_zero`):
+  the standard contact form of the unit sphere of a symplectic vector space
+  ({name}`TauCeti.SymplecticForm.sphereContactForm`), a contact form for every linear symplectic
+  form on $`\mathbb{R}^4` ({name}`TauCeti.SymplecticForm.isContactForm_sphereContactForm`), so it
+  vanishes nowhere. Here the symplectic form is the standard form of $`\mathbb{C}^2` transported
+  along a linear isomorphism $`\mathbb{C}^2 \simeq \mathbb{R}^4`.
+* *$`S^3` is orientable*
+  ({forward (full := TauCeti.Examples.ThreeSphereTube.nonempty_homologicalOrientation)}`nonempty_homologicalOrientation`),
+  being simply connected.
+* *The tube*
+  ({forward (full := TauCeti.Examples.ThreeSphereTube.exists_forall_snd_centeredCodiscMap_ne_zero_and_bijective)}`exists_forall_snd_centeredCodiscMap_ne_zero_and_bijective`):
+  after scaling a one-form without zeros
+  ({name}`TauCeti.CotangentBundle.exists_pos_forall_norm_smul_add_le_one_and_lt`), a codisc bundle
+  $`\bar{U} = \{\lVert p - \sigma \rVert \le c\}` around its graph lies in the unit codisc bundle
+  $`D\cdot S^3` and misses the zero section
+  ({name}`TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`), and its map $`\pi_{U!}` is
+  bijective
+  ({name}`TauCeti.CotangentBundle.bijective_subdomainShriek_shriekIntoRel_centeredCodiscMap`).
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 5.9, Proposition 5.13 and the
   remark that their theorems cover every domain containing the graph of a one-form.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
-  Example 2.1.7 (the standard contact form on `S²ⁿ⁺¹`).
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
+  Example 2.1.7 (the standard contact form on $`S^{2n+1}`).
 -/
 
 public section
@@ -62,9 +72,10 @@ local instance : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
 -- homological orientations.
 attribute [local instance] chartedSpaceTotalSpaceProd
 
-/-- **The three-sphere carries a continuous one-form without zeros.** The contact form of the unit
-sphere `S³ ⊂ ℝ⁴` for a linear symplectic form on `ℝ⁴`, transported from the standard form of
-`ℂ²`, is a continuous section of the cotangent bundle that vanishes nowhere. -/
+/-- *The three-sphere carries a continuous one-form without zeros.* The contact form of the unit
+sphere $`S^3 \subset \mathbb{R}^4` for a linear symplectic form on $`\mathbb{R}^4`, transported from
+the standard form of $`\mathbb{C}^2`, is a continuous section of the cotangent bundle that vanishes
+nowhere. -/
 theorem exists_continuous_forall_ne_zero :
     ∃ σ : ∀ x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1, TangentSpace (𝓡 3) x →L[ℝ] ℝ,
       (Continuous fun x ↦ (TotalSpace.mk' (EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ) x (σ x) :
@@ -76,7 +87,7 @@ theorem exists_continuous_forall_ne_zero :
     fun x ↦ SmoothForm.degreeOneEquiv_ne_zero
       ((SymplecticForm.isContactForm_sphereContactForm (n := 3) _).apply_ne_zero x)⟩
 
-/-- **The three-sphere is orientable**: being simply connected, it carries a homological
+/-- *The three-sphere is orientable*: being simply connected, it carries a homological
 orientation. -/
 theorem nonempty_homologicalOrientation :
     Nonempty (HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
@@ -84,10 +95,11 @@ theorem nonempty_homologicalOrientation :
   have := simplyConnectedSpace_sphere_euclideanSpace (n := 3) (by norm_num)
   HomologicalOrientation.nonempty_of_simplyConnectedSpace finrank_euclideanSpace_fin
 
-/-- **A codisc tube in `T*S³` missing the zero section has bijective `π_{U!}`.** On the round
-three-sphere there are a continuous one-form `σ` and a radius `c > 0` such that the codisc bundle
-`Ū = {‖p - σ‖ ≤ c}` lies in `D*S³` and misses the zero section, and for every orientation of `S³`
-and of the interior of `D*S³` the map `π_{U!} = j_{U!} ∘ π_!` is bijective. -/
+/-- *A codisc tube in $`T\cdot S^3` missing the zero section has bijective $`\pi_{U!}`.* On the
+round three-sphere there are a continuous one-form $`\sigma` and a radius $`c > 0` such that the
+codisc bundle $`\bar{U} = \{\lVert p - \sigma \rVert \le c\}` lies in $`D\cdot S^3` and misses the
+zero section, and for every orientation of $`S^3` and of the interior of $`D\cdot S^3` the map
+$`\pi_{U!} = j_{U!} \circ \pi_!` is bijective. -/
 theorem exists_forall_snd_centeredCodiscMap_ne_zero_and_bijective :
     ∃ (σ : ∀ x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1, TangentSpace (𝓡 3) x →L[ℝ] ℝ)
       (hσ : Continuous fun x ↦ (TotalSpace.mk' (EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ) x (σ x) :

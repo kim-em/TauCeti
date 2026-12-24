@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curve.GeodesicCurvature.Eucli
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Gauss–Bonnet for disks in the Euclidean plane
 
 For a smooth Euclidean disk the area integral of Gaussian curvature vanishes. The signed
-geodesic curvature of the boundary, integrated against arclength, contributes `2π` for the inward
-unit conormal and `-2π` for the outward one. The circle is parametrized by angle.
+geodesic curvature of the boundary, integrated against arclength, contributes $`2\pi` for the inward
+unit conormal and $`-2\pi` for the outward one. The circle is parametrized by angle.
 -/
 
 public noncomputable section
@@ -28,7 +30,7 @@ local instance : IsContinuousRiemannianBundle ℂ (TangentSpace 𝓘(ℝ, ℂ) :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ, ℂ)) (n := ∞)
 
 /-- The area and boundary terms in Gauss–Bonnet for a Euclidean disk, with its radial inward
-normal. The smooth parametrization by the angular variable has speed `R`. -/
+normal. The smooth parametrization by the angular variable has speed {lean}`R`. -/
 theorem integral_scalarCurvature_div_two_add_integral_geodesicCurvature_disk
     (c : ℂ) {R : ℝ} (hR : 0 < R) :
     (∫ x in Metric.closedBall c R, (leviCivitaConnection 𝓘(ℝ, ℂ) ℂ).scalarCurvature x / 2
@@ -39,7 +41,7 @@ theorem integral_scalarCurvature_div_two_add_integral_geodesicCurvature_disk
   simp [scalarCurvature_leviCivitaConnection_model_space, hR.ne']
 
 /-- Reversing the conormal of the Euclidean disk changes the area-plus-boundary sum to
-`-2π`. In particular, the outward conormal does not give the positive disk formula. -/
+$`-2\pi`. In particular, the outward conormal does not give the positive disk formula. -/
 theorem integral_scalarCurvature_div_two_add_integral_geodesicCurvature_disk_outward
     (c : ℂ) {R : ℝ} (hR : 0 < R) :
     (∫ x in Metric.closedBall c R, (leviCivitaConnection 𝓘(ℝ, ℂ) ℂ).scalarCurvature x / 2

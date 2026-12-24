@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Discrepancy.Determinant
 
+set_option doc.verso true
+
 /-!
 # Sharpness and empty cases of the discrepancy volume bound
 
@@ -21,7 +23,7 @@ public section
 
 namespace TauCeti.DiscrepancyDeterminantChecks
 
-/-- Every number in `[-1, 1]` is within one of a sign. -/
+/-- Every number in $`[-1, 1]` is within one of a sign. -/
 theorem exists_sign_abs_sub_le_one (t : Set.Icc (-1 : ℝ) 1) :
     ∃ s : ℤˣ, |((s : ℤ) : ℝ) - t| ≤ 1 := by
   have h₀ := t.property.1

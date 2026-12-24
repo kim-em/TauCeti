@@ -11,21 +11,23 @@ import TauCeti.Combinatorics.NoncrossingPartition.Narayana
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Regression examples: noncrossing partitions
 
-These examples exercise `Finpartition.IsNoncrossing` and the lattice of noncrossing partitions on
-the four positions `0 < 1 < 2 < 3` of `Fin 4`, with concrete partitions given by the fibres of a
-function:
+These examples exercise {name}`Finpartition.IsNoncrossing` and the lattice of noncrossing partitions
+on the four positions $`0 < 1 < 2 < 3` of {lean}`Fin 4`, with concrete partitions given by the
+fibres of a function:
 
-* the crossing partition `{{0, 2}, {1, 3}}` is not noncrossing, while `{{0, 2}, {1}, {3}}` and
-  `{{0}, {2}, {1, 3}}` are;
-* those two noncrossing partitions have the crossing partition `{{0, 2}, {1, 3}}` as a common
+* the crossing partition $`\{\{0, 2\}, \{1, 3\}\}` is not noncrossing, while
+  $`\{\{0, 2\}, \{1\}, \{3\}\}` and $`\{\{0\}, \{2\}, \{1, 3\}\}` are;
+* those two noncrossing partitions have the crossing partition $`\{\{0, 2\}, \{1, 3\}\}` as a common
   coarsening, but their join among noncrossing partitions is the partition with one part.
 
-Final examples check that `NC(0)`, on the positions of `Fin 0`, has a single element, that
-`NC(3)` has `catalan 3 = 5` elements, and that `NC(4)` has `6` partitions with two parts, the
-Narayana number `N(4, 2)`.
+Final examples check that $`\operatorname{NC}(0)`, on the positions of {lean}`Fin 0`, has a single
+element, that $`\operatorname{NC}(3)` has {lean}`catalan 3 = 5` elements, and that
+$`\operatorname{NC}(4)` has $`6` partitions with two parts, the Narayana number $`N(4, 2)`.
 -/
 
 open Finset Finpartition TauCeti

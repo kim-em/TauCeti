@@ -9,18 +9,22 @@ public import TauCeti.Combinatorics.Regularity.Graph.CutDiscrepancy
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the cut discrepancy of the four-cycle
 
-The four-cycle `0 - 1 - 2 - 3 - 0` is the complete bipartite graph between `{0, 2}` and `{1, 3}`.
-These examples compute its cut discrepancy `SimpleGraph.cutDiscrepancy`, through public statements
-only, and check that it is count-scaled.
+The four-cycle $`0 - 1 - 2 - 3 - 0` is the complete bipartite graph between
+{lean}`({0, 2} : Finset (Fin 4))` and {lean}`({1, 3} : Finset (Fin 4))`. These examples compute its
+cut discrepancy {name}`SimpleGraph.cutDiscrepancy`, through public statements only, and check that
+it is count-scaled.
 
-* Over the bipartition into `{0, 2}` and `{1, 3}` the stepped prediction is exact on every
-  rectangle, so the cut discrepancy is `0`.
-* Over the partition into one part, whose density is `8 / 16 = 1 / 2`, the cut discrepancy is
-  `2 = |V|² / 8`, attained at the rectangle `({0, 2}, {1, 3})`, which carries `4` edges against a
-  prediction of `2`. The normalized cut norm of the same deviation would be `2 / 4² = 1 / 8`.
+* Over the bipartition into {lean}`({0, 2} : Finset (Fin 4))` and {lean}`({1, 3} : Finset (Fin 4))`
+  the stepped prediction is exact on every rectangle, so the cut discrepancy is $`0`.
+* Over the partition into one part, whose density is $`8 / 16 = 1 / 2`, the cut discrepancy is
+  $`2 = |V|^2 / 8`, attained at the rectangle
+  {lean}`(({0, 2}, {1, 3}) : Finset (Fin 4) × Finset (Fin 4))`, which carries $`4` edges against a
+  prediction of $`2`. The normalized cut norm of the same deviation would be $`2 / 4^2 = 1 / 8`.
 -/
 
 open Finset SimpleGraph
@@ -29,7 +33,8 @@ public section
 
 namespace TauCeti.Examples.CutDiscrepancy
 
-/-- The bipartition of the four-cycle into its two color classes `{0, 2}` and `{1, 3}`. -/
+/-- The bipartition of the four-cycle into its two color classes {lean}`({0, 2} : Finset (Fin 4))`
+and {lean}`({1, 3} : Finset (Fin 4))`. -/
 def colorClasses : Finpartition (univ : Finset (Fin 4)) where
   parts := {{0, 2}, {1, 3}}
   supIndep := (Finset.supIndep_pair (by decide)).2 (by decide)
@@ -57,7 +62,7 @@ theorem cutDiscrepancy_cycleGraph_four_colorClasses :
     hEE, hEO, hOE, hOO, hE, hO, hcount A B]
   norm_num
 
-/-- The partition of the four-cycle into one part has cut discrepancy `2`. -/
+/-- The partition of the four-cycle into one part has cut discrepancy $`2`. -/
 theorem cutDiscrepancy_cycleGraph_four_top : (cycleGraph 4).cutDiscrepancy ⊤ = 2 := by
   have hdens : ((cycleGraph 4).edgeDensity univ univ : ℝ) = 1 / 2 := by
     have h : #((cycleGraph 4).interedges univ univ) = 8 := by decide

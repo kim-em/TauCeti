@@ -8,28 +8,31 @@ module
 public import TauCeti.Examples.CategoryTheory.DoubleCategory.Quintet.Comparison
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Coherence
 
+set_option doc.verso true
+
 /-!
 # Empty and length-three boundary comparisons on quintet squares
 
-Using endofunctors on the one-object category `SingleObj ℕ`, this module tests both
-double-category comparisons on cells with empty path boundaries, and `expandExtractIso` and
-its inverse on cells with length-three path boundaries.
+Using endofunctors on the one-object category {lean}`CategoryTheory.SingleObj ℕ`, this module tests
+both double-category comparisons on cells with empty path boundaries, and
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+and its inverse on cells with length-three path boundaries.
 
 For empty boundaries, a scalar natural transformation on the identity endofunctor gives a
-scalar cell with component `n` on four empty paths whose expansion-after-extraction image
+scalar cell with component $`n` on four empty paths whose expansion-after-extraction image
 pastes the four chosen nullary comparisons, whose inverse cancels them, and on which both
-comparisons agree strictly with no boundary casts. The instance with `n = 6` is nontrivial.
+comparisons agree strictly with no boundary casts. The instance with $`n = 6` is nontrivial.
 
 For length-three boundaries, pasting three scalar squares on the cubing endofunctor
-horizontally or vertically gives nontrivial cells with component `69120` whose boundaries
+horizontally or vertically gives nontrivial cells with component $`69120` whose boundaries
 have length three. Applying the expansion-after-extraction isomorphism factors each
 length-three reduction through the whiskered binary comparison followed by the outer binary
 comparison, and its inverse cancels both steps back to the original expanded cell.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12, Proposition 3.13, and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12, Proposition 3.13, and
   Corollary 3.14.
 -/
 
@@ -42,7 +45,7 @@ open CategoryTheory StrictDoubleCategory DoubleCategoryStruct
 /-! ### Empty-boundary cells -/
 
 /-- A quintet square whose four boundaries are the identity functor on
-`natCategory`, with constant natural transformation component `n`. -/
+{name}`natCategory`, with constant natural transformation component {lean}`n`. -/
 noncomputable def emptyScalarSquare (n : ℕ) :
     (quintet Cat).Cell (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory) :=
   (quintet.cellEquiv (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory)).symm
@@ -51,7 +54,7 @@ noncomputable def emptyScalarSquare (n : ℕ) :
       (G := Cat.Hom.toFunctor (𝟙 natCategory) ⋙ Cat.Hom.toFunctor (𝟙 natCategory))
       n (by intro _; exact Nat.mul_comm _ _)).toCatHom₂)
 
-/-- Every component of `emptyScalarSquare n` is `n`. -/
+/-- Every component of {lean}`emptyScalarSquare n` is {lean}`n`. -/
 @[simp]
 theorem emptyScalarSquare_component (n : ℕ) (x : natCategory) :
     (quintet.cellEquiv (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory)
@@ -60,7 +63,8 @@ theorem emptyScalarSquare_component (n : ℕ) (x : natCategory) :
   erw [Equiv.apply_symm_apply]
   rfl
 
-/-- `emptyScalarSquare 6` is not the identity 2-cell on `𝟙 natCategory ≫ 𝟙 natCategory`. -/
+/-- {lean}`emptyScalarSquare 6` is not the identity 2-cell on {lean}`𝟙 natCategory ≫ 𝟙 natCategory`.
+-/
 theorem emptyScalarSquare_six_ne_id :
     quintet.cellEquiv (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory)
       (emptyScalarSquare 6) ≠ 𝟙 (𝟙 natCategory ≫ 𝟙 natCategory) := by
@@ -72,7 +76,7 @@ theorem emptyScalarSquare_six_ne_id :
   change (6 : ℕ) = 1 at hh
   norm_num at hh
 
-/-- View `emptyScalarSquare n` as a cell in `(quintet Cat).expand` with four empty path
+/-- View {lean}`emptyScalarSquare n` as a cell in {lean}`(quintet Cat).expand` with four empty path
 boundaries. -/
 noncomputable def expandedEmptySquare (n : ℕ) :
     (quintet Cat).expand.Cell (@Quiver.Path.nil Cat _ natCategory)
@@ -80,8 +84,9 @@ noncomputable def expandedEmptySquare (n : ℕ) :
       (@Quiver.Path.nil Cat _ natCategory) :=
   emptyScalarSquare n
 
-/-- On four empty paths, `expandExtractIso` conjugates `expandedEmptySquare n` by the four
-chosen nullary comparisons. -/
+/-- On four empty paths,
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+conjugates {lean}`expandedEmptySquare n` by the four chosen nullary comparisons. -/
 theorem expandExtractIso_hom_map_expandedEmptySquare (n : ℕ) :
     (quintet Cat).expandRepresentation.expandExtractIso.hom.map (expandedEmptySquare n) =
       (quintet Cat).expand.changeBottom
@@ -96,7 +101,7 @@ theorem expandExtractIso_hom_map_expandedEmptySquare (n : ℕ) :
   ImplicitDoubleCategory.Representation.expandExtractIso_hom_map_nil
     (quintet Cat).expandRepresentation (expandedEmptySquare n)
 
-/-- Applying the inverse nullary comparisons recovers `expandedEmptySquare n` on its four
+/-- Applying the inverse nullary comparisons recovers {lean}`expandedEmptySquare n` on its four
 empty path boundaries. -/
 theorem changeLeft_changeRight_changeTop_changeBottom_expandExtractIso_hom_map_expandedEmptySquare
     (n : ℕ) :
@@ -115,7 +120,7 @@ theorem changeLeft_changeRight_changeTop_changeBottom_expandExtractIso_hom_map_e
   exact ImplicitDoubleCategory.Representation.expandExtractIso_inv_map_hom_map
     (quintet Cat).expandRepresentation (expandedEmptySquare n)
 
-/-- Both comparisons compose to the identity on `expandedEmptySquare n` with no boundary
+/-- Both comparisons compose to the identity on {lean}`expandedEmptySquare n` with no boundary
 casts. -/
 theorem extractExpandIso_hom_map_expandExtractIso_hom_map_expandedEmptySquare (n : ℕ) :
     (quintet Cat).extractExpandIso.hom.map
@@ -123,14 +128,15 @@ theorem extractExpandIso_hom_map_expandExtractIso_hom_map_expandedEmptySquare (n
       expandedEmptySquare n :=
   (quintet Cat).extractExpandIso_hom_map_expandExtractIso_hom_map_nil (expandedEmptySquare n)
 
-/-- The inverse of `extractExpandIso` agrees with `expandExtractIso` on `emptyScalarSquare n`
-with no boundary casts. -/
+/-- The inverse of {name}`extractExpandIso` agrees with
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso` on
+{lean}`emptyScalarSquare n` with no boundary casts. -/
 theorem extractExpandIso_inv_map_emptyScalarSquare (n : ℕ) :
     (quintet Cat).extractExpandIso.inv.map (emptyScalarSquare n) =
       (quintet Cat).expandRepresentation.expandExtractIso.hom.map (expandedEmptySquare n) :=
   (quintet Cat).extractExpandIso_inv_map_eq_expandExtractIso_hom_map_nil (emptyScalarSquare n)
 
-/-- The scalar round-trip cell on empty boundaries retains its component `n`. -/
+/-- The scalar round-trip cell on empty boundaries retains its component {lean}`n`. -/
 theorem extractExpandIso_hom_map_expandExtractIso_hom_map_expandedEmptySquare_component (n : ℕ) :
     (quintet.cellEquiv (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory) (𝟙 natCategory)
       ((quintet Cat).extractExpandIso.hom.map
@@ -140,8 +146,9 @@ theorem extractExpandIso_hom_map_expandExtractIso_hom_map_expandedEmptySquare_co
   erw [extractExpandIso_hom_map_expandExtractIso_hom_map_expandedEmptySquare]
   exact emptyScalarSquare_component n (SingleObj.star ℕ)
 
-/-- Triangle coherence on `expandedEmptySquare n`: composing `expandExtractIso` with the
-represented expansion of `extractExpandIso` fixes the empty-boundary cell. -/
+/-- Triangle coherence on {lean}`expandedEmptySquare n`: composing
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+with the represented expansion of {name}`extractExpandIso` fixes the empty-boundary cell. -/
 theorem expandExtractIso_trans_extractExpandIso_expandRepresented_hom_map_expandedEmptySquare
       (n : ℕ) :
     ((quintet Cat).expandRepresentation.expandExtractIso.trans
@@ -155,7 +162,7 @@ theorem expandExtractIso_trans_extractExpandIso_expandRepresented_hom_map_expand
 
 /-! ### Length-three horizontal and vertical cells -/
 
-/-- The endofunctor induced by cubing natural numbers in `SingleObj ℕ`. -/
+/-- The endofunctor induced by cubing natural numbers in {lean}`SingleObj ℕ`. -/
 def cubing : natCategory ⟶ natCategory := (powMonoidHom (α := ℕ) 3).toFunctor.toCatHom
 
 /-- Cubing acts on every morphism of the one-object category by its third power. -/
@@ -163,17 +170,18 @@ def cubing : natCategory ⟶ natCategory := (powMonoidHom (α := ℕ) 3).toFunct
 theorem cubing_map {x y : natCategory} (n : ℕ) :
     cubing.toFunctor.map (X := x) (Y := y) n = (n ^ 3 : ℕ) := (rfl)
 
-/-- Singleton path on `cubing` in `Cat`. -/
+/-- Singleton path on {name}`cubing` in {name}`Cat`. -/
 def cubingPath : Quiver.Path natCategory natCategory := cubing.toPath
 
-/-- A path of three cubing functors in `Cat`. -/
+/-- A path of three cubing functors in {name}`Cat`. -/
 abbrev cubingTriplePath : Quiver.Path natCategory natCategory :=
   ((Quiver.Path.nil.cons cubing).cons cubing).cons cubing
 
-/-- `cubingTriplePath` has length three. -/
+/-- {name}`cubingTriplePath` has length three. -/
 theorem cubingTriplePath_length : cubingTriplePath.length = 3 := rfl
 
-/-- A quintet square on `cubing` whose natural transformation has constant component `n`. -/
+/-- A quintet square on {name}`cubing` whose natural transformation has constant component
+{lean}`n`. -/
 noncomputable def cubingSquare (n : ℕ) :
     (quintet Cat).Cell cubing cubing cubing cubing :=
   (quintet.cellEquiv cubing cubing cubing cubing).symm
@@ -181,7 +189,7 @@ noncomputable def cubingSquare (n : ℕ) :
       (G := cubing.toFunctor ⋙ cubing.toFunctor)
       n (by intro _; exact Nat.mul_comm _ _)).toCatHom₂)
 
-/-- Every component of `cubingSquare n` is `n`. -/
+/-- Every component of {lean}`cubingSquare n` is {lean}`n`. -/
 @[simp]
 theorem cubingSquare_component (n : ℕ) (x : natCategory) :
     (quintet.cellEquiv cubing cubing cubing cubing (cubingSquare n)).toNatTrans.app x = n := by
@@ -194,13 +202,13 @@ noncomputable def expandedCubingSquare (n : ℕ) :
     (quintet Cat).expand.Cell cubingPath cubingPath cubingPath cubingPath :=
   ((quintet Cat).expandSquareEquiv cubing cubing cubing cubing).symm (cubingSquare n)
 
-/-- Paste three cubing squares horizontally with components `2`, `3`, and `5`. -/
+/-- Paste three cubing squares horizontally with components $`2`, $`3`, and $`5`. -/
 noncomputable def tripleRow :
     (quintet Cat).Cell ((cubing ≫ cubing) ≫ cubing) ((cubing ≫ cubing) ≫ cubing)
       cubing cubing :=
   (quintet Cat).hComp ((quintet Cat).hComp (cubingSquare 2) (cubingSquare 3)) (cubingSquare 5)
 
-/-- The triple horizontal composite has component `(2³ * 3)³ * 5 = 69120`. -/
+/-- The triple horizontal composite has component $`(2^3 \cdot 3)^3 \cdot 5 = 69120`. -/
 theorem tripleRow_component :
     (quintet.cellEquiv ((cubing ≫ cubing) ≫ cubing) ((cubing ≫ cubing) ≫ cubing)
       cubing cubing tripleRow).toNatTrans.app (SingleObj.star ℕ) = (69120 : ℕ) := by
@@ -224,7 +232,7 @@ noncomputable def expandedTripleRow :
     ((quintet Cat).expand.hComp (expandedCubingSquare 2) (expandedCubingSquare 3))
     (expandedCubingSquare 5)
 
-/-- Evaluating the boundaries of `expandedTripleRow` recovers `tripleRow`. -/
+/-- Evaluating the boundaries of {name}`expandedTripleRow` recovers {name}`tripleRow`. -/
 theorem cast_expandedTripleRow :
     Cell.cast (D := (quintet Cat).toDoubleCategoryStruct)
       (by simp) (by simp)
@@ -236,7 +244,7 @@ theorem cast_expandedTripleRow :
   -- The casts live in the original cell family, behind the expanded path indexing.
   erw [hComp_cast_cast, hComp_cast_cast, Cell.cast_cast, Cell.cast_rfl]
 
-/-- `expandedTripleRow` retains the nontrivial component `69120` after evaluation. -/
+/-- {name}`expandedTripleRow` retains the nontrivial component $`69120` after evaluation. -/
 theorem expandedTripleRow_component :
     (quintet.cellEquiv ((cubing ≫ cubing) ≫ cubing) ((cubing ≫ cubing) ≫ cubing)
       cubing cubing
@@ -247,8 +255,10 @@ theorem expandedTripleRow_component :
   rw [cast_expandedTripleRow]
   exact tripleRow_component
 
-/-- On `expandedTripleRow`, `expandExtractIso` reduces the length-three top and bottom
-paths via the whiskered inner binary comparison followed by the outer binary comparison. -/
+/-- On {name}`expandedTripleRow`,
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+reduces the length-three top and bottom paths via the whiskered inner binary comparison followed by
+the outer binary comparison. -/
 theorem expandExtractIso_hom_map_expandedTripleRow :
     (quintet Cat).expandRepresentation.expandExtractIso.hom.map expandedTripleRow =
       Cell.cast (D := (quintet Cat).expand.toDoubleCategoryStruct)
@@ -287,7 +297,7 @@ theorem expandExtractIso_hom_map_expandedTripleRow :
   rfl
 
 /-- Conjugating back by the inverse two-step comparisons cancels and recovers
-`expandedTripleRow`. -/
+{name}`expandedTripleRow`. -/
 theorem
   changeLeft_changeRight_changeTop_changeBottom_cast_expandExtractIso_hom_map_expandedTripleRow :
     (quintet Cat).expand.changeLeft
@@ -344,13 +354,13 @@ theorem
     Iso.trans_symm, (quintet Cat).expand.changeBottom_trans] at h
   exact h
 
-/-- Paste three cubing squares vertically with components `2`, `3`, and `5`. -/
+/-- Paste three cubing squares vertically with components $`2`, $`3`, and $`5`. -/
 noncomputable def tripleCol :
     (quintet Cat).Cell cubing cubing
       ((cubing ≫ cubing) ≫ cubing) ((cubing ≫ cubing) ≫ cubing) :=
   (quintet Cat).vComp ((quintet Cat).vComp (cubingSquare 2) (cubingSquare 3)) (cubingSquare 5)
 
-/-- The triple vertical composite has component `(2³ * 3)³ * 5 = 69120`. -/
+/-- The triple vertical composite has component $`(2^3 \cdot 3)^3 \cdot 5 = 69120`. -/
 theorem tripleCol_component :
     (quintet.cellEquiv cubing cubing
       ((cubing ≫ cubing) ≫ cubing) ((cubing ≫ cubing) ≫ cubing)
@@ -376,7 +386,7 @@ noncomputable def expandedTripleCol :
     ((quintet Cat).expand.vComp (expandedCubingSquare 2) (expandedCubingSquare 3))
     (expandedCubingSquare 5)
 
-/-- Evaluating the boundaries of `expandedTripleCol` recovers `tripleCol`. -/
+/-- Evaluating the boundaries of {name}`expandedTripleCol` recovers {name}`tripleCol`. -/
 theorem cast_expandedTripleCol :
     Cell.cast (D := (quintet Cat).toDoubleCategoryStruct)
       (by simp [cubingPath]) (by simp [cubingPath])
@@ -389,7 +399,7 @@ theorem cast_expandedTripleCol :
   -- The casts live in the original cell family, behind the expanded path indexing.
   erw [vComp_cast_cast, vComp_cast_cast, Cell.cast_cast, Cell.cast_rfl]
 
-/-- `expandedTripleCol` retains the nontrivial component `69120` after evaluation. -/
+/-- {name}`expandedTripleCol` retains the nontrivial component $`69120` after evaluation. -/
 theorem expandedTripleCol_component :
     (quintet.cellEquiv cubing cubing
       ((cubing ≫ cubing) ≫ cubing) ((cubing ≫ cubing) ≫ cubing)
@@ -400,8 +410,10 @@ theorem expandedTripleCol_component :
   rw [cast_expandedTripleCol]
   exact tripleCol_component
 
-/-- On `expandedTripleCol`, `expandExtractIso` reduces the length-three left and right
-paths via the whiskered inner binary comparison followed by the outer binary comparison. -/
+/-- On {name}`expandedTripleCol`,
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+reduces the length-three left and right paths via the whiskered inner binary comparison followed by
+the outer binary comparison. -/
 theorem expandExtractIso_hom_map_expandedTripleCol :
     (quintet Cat).expandRepresentation.expandExtractIso.hom.map expandedTripleCol =
       Cell.cast (D := (quintet Cat).expand.toDoubleCategoryStruct)
@@ -438,8 +450,9 @@ theorem expandExtractIso_hom_map_expandedTripleCol :
     HorizontalRepresentation.repIso_cons_cons_nil, (quintet Cat).expand.changeLeft_trans]
   exact eq_of_heq (Cell.cast_heq_cast _ _ _ _ _ _ _ _ _)
 
-/-- Applying the inverse of `expandExtractIso` recovers `expandedTripleCol` on its original
-length-three left and right boundaries. -/
+/-- Applying the inverse of
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+recovers {name}`expandedTripleCol` on its original length-three left and right boundaries. -/
 theorem expandExtractIso_inv_map_hom_map_expandedTripleCol :
     (quintet Cat).expandRepresentation.expandExtractIso.inv.map
         ((quintet Cat).expandRepresentation.expandExtractIso.hom.map expandedTripleCol) =
@@ -447,7 +460,7 @@ theorem expandExtractIso_inv_map_hom_map_expandedTripleCol :
   ImplicitDoubleCategory.Representation.expandExtractIso_inv_map_hom_map
     (quintet Cat).expandRepresentation expandedTripleCol
 
-/-- The vertical length-three round-trip still evaluates to `69120`. -/
+/-- The vertical length-three round-trip still evaluates to $`69120`. -/
 theorem expandedTripleCol_roundtrip_component :
     (quintet.cellEquiv cubing cubing
       ((cubing ≫ cubing) ≫ cubing) ((cubing ≫ cubing) ≫ cubing)

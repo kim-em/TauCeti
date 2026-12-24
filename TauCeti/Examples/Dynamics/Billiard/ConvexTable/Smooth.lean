@@ -8,18 +8,22 @@ module
 public import TauCeti.Dynamics.Billiard.ConvexTable.Smooth
 import TauCeti.Examples.Dynamics.Billiard.ConvexTable.ChordLength
 
+set_option doc.verso true
+
 /-!
 # Regularity of the billiard lift of the circle: checks
 
-Checks for `TauCeti.ConvexTable.contDiffOn_billiardLift` on the circle
-`TauCeti.ConvexTable.circle R` of radius `R`, a table of class `C^∞`, whose lift is
-`F(s, δ) = (s + 2Rδ, δ)` on the open strip:
+Checks for {name}`TauCeti.ConvexTable.contDiffOn_billiardLift` on the circle
+{name}`TauCeti.ConvexTable.circle` $`R` of radius $`R`, a table of class $`C^{\infty}`, whose lift
+is $`F(s, \delta) = (s + 2R\delta, \delta)` on the open strip:
 
 * the lift of the circle is smooth on the open strip;
-* the partial derivatives of `s₁` are `∂s₁/∂δ = 2R` and `∂s₁/∂s = 1`;
-* the general formula `∂s₁/∂s = (κL − sin δ) / sin δ₁`
-  (`TauCeti.ConvexTable.hasDerivAt_exitParam_left`) gives `(2 sin δ − sin δ) / sin δ = 1`, with
-  `κ = 1/R` and `L = 2R sin δ`.
+* the partial derivatives of $`s_1` are $`\partial s_1/\partial\delta = 2R` and
+  $`\partial s_1/\partial s = 1`;
+* the general formula $`\partial s_1/\partial s = (\kappa L - \sin \delta) / \sin \delta_1`
+  ({name}`TauCeti.ConvexTable.hasDerivAt_exitParam_left`) gives
+  $`(2 \sin \delta - \sin \delta) / \sin \delta = 1`, with $`\kappa = 1/R` and
+  $`L = 2R \sin \delta`.
 -/
 
 public section
@@ -54,8 +58,10 @@ example (s : ℝ) {δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
   rw [← h]
   exact (hasDerivAt_id s).add_const _
 
-/-- On the circle the general formula `∂s₁/∂s = (κL − sin δ) / sin δ₁`, with `κ = 1/R`,
-`L = 2R sin δ` and `δ₁ = δ`, evaluates to `(2 sin δ − sin δ) / sin δ = 1`. -/
+/-- On the circle the general formula
+$`\partial s_1/\partial s = (\kappa L - \sin \delta) / \sin \delta_1`, with $`\kappa = 1/R`,
+$`L = 2R \sin \delta` and $`\delta_1 = \delta`, evaluates to
+$`(2 \sin \delta - \sin \delta) / \sin \delta = 1`. -/
 theorem curvature_mul_norm_sub_sin_div_sin_circle (s : ℝ) {δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     ((circle R).curvature s * ‖circle R ((circle R).billiardLift (s, δ)).1 - circle R s‖ -
       Real.sin δ) / Real.sin ((circle R).billiardLift (s, δ)).2 = 1 := by

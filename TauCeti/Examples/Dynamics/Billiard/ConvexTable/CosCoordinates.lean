@@ -9,18 +9,22 @@ public import TauCeti.Dynamics.Billiard.ConvexTable.CosCoordinates
 public import TauCeti.Dynamics.Billiard.ConvexTable.Exit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
+set_option doc.verso true
+
 /-!
-# The billiard map in the coordinates `(s, v)`: checks
+# The billiard map in the coordinates $`(s, v)`: checks
 
-Checks for `TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftCos_symm` on the circle
-`TauCeti.ConvexTable.circle R` of radius `R`, whose lift is `F(s, δ) = (s + 2Rδ, δ)` on the open
-strip:
+Checks for {name}`TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftCos_symm` on the circle
+{name}`TauCeti.ConvexTable.circle` of radius $`R`, whose lift is
+$`F(s, \delta) = (s + 2R\delta, \delta)` on the open strip:
 
-* in the coordinates `(s, v)`, `v = cos δ`, the lift of the circle is
-  `(s, v) ↦ (s + 2R arccos v, v)`, and its inverse is a monotone twist map of the open strip
-  `ℝ × (−1, 1)` with period `2πR`;
-* its twist is negative: `∂s₁/∂v = −2R/√(1 − v²) = −2R/sin δ`, while `∂s₁/∂δ = 2R`;
-* the lift `τ_ℓ^{−1} ∘ F` in the coordinates `(s, δ)` is also a monotone twist map.
+* in the coordinates $`(s, v)`, $`v = \cos \delta`, the lift of the circle is
+  $`(s, v) \mapsto (s + 2R \arccos v, v)`, and its inverse is a monotone twist map of the open strip
+  $`\mathbb{R} \times (-1, 1)` with period $`2\pi R`;
+* its twist is negative: $`\partial s_1/\partial v = -2R/\sqrt{1 - v^2} = -2R/\sin \delta`, while
+  $`\partial s_1/\partial\delta = 2R`;
+* the lift $`\tau_{\mathcal{l}}^{-1} \circ F` in the coordinates $`(s, \delta)` is also a monotone
+  twist map.
 -/
 
 public section
@@ -41,8 +45,8 @@ example :
       ((circle R).billiardLiftCos (n := ∞) (by simp)).symm :=
   (circle R).isMonotoneTwistMap_billiardLiftCos_symm le_top _
 
-/-- In the coordinates `(s, v)` the billiard lift of the circle is
-`(s, v) ↦ (s + 2R arccos v, v)`. -/
+/-- In the coordinates $`(s, v)` the billiard lift of the circle is
+$`(s, v) \mapsto (s + 2R \arccos v, v)`. -/
 theorem billiardLiftCos_circle (s : ℝ) {v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     (circle R).billiardLiftCos (n := ∞) (by simp) (s, v) = (s + 2 * R * Real.arccos v, v) := by
   have hδ : Real.arccos v ∈ Ioo 0 Real.pi := Real.cosPartialHomeomorph.map_target hv

@@ -8,19 +8,22 @@ module
 import Mathlib.Analysis.Complex.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Canonical
 
+set_option doc.verso true
+
 /-!
 # Examples: the holomorphic canonical bundle of a complex manifold
 
-Let `M` be a complex manifold modelled on `𝓘(ℂ, E)`, with `E` finite-dimensional. Its canonical
-bundle `TauCeti.CanonicalBundle 𝓘(ℂ, E) M`, with fibres the complex top-degree forms on the
-tangent spaces, is a holomorphic line bundle with no further input:
+Let $`M` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`, with $`E`
+finite-dimensional. Its canonical bundle, {name}`TauCeti.CanonicalBundle` applied to
+$`\mathcal{I}(\mathbb{C}, E)` and $`M`, with fibres the complex top-degree forms on the tangent
+spaces, is a holomorphic line bundle with no further input:
 
 * Mathlib's instance for bundles of continuous alternating maps makes it a holomorphic vector
   bundle;
-* its fibres are complex lines (`TauCeti.CanonicalBundle.finrank_eq_one`);
-* the coordinate form `dz₁ ∧ ⋯ ∧ dzₙ` of every chart is a holomorphic section over the source of
-  the chart (`TauCeti.CanonicalBundle.contMDiffOn_coordForm`) which vanishes nowhere there
-  (`TauCeti.CanonicalBundle.coordForm_ne_zero`).
+* its fibres are complex lines ({name}`TauCeti.CanonicalBundle.finrank_eq_one`);
+* the coordinate form $`dz_1 \land \cdots \land dz_n` of every chart is a holomorphic section over
+  the source of the chart ({name}`TauCeti.CanonicalBundle.contMDiffOn_coordForm`) which vanishes
+  nowhere there ({name}`TauCeti.CanonicalBundle.coordForm_ne_zero`).
 -/
 
 open Bundle Module TauCeti

@@ -12,27 +12,33 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Model
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Icc
 public import TauCeti.Geometry.Manifold.Morse.Triad.Basic
 public import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the homology of the interval cobordism
 
-The interval `X = [0, 1]` is a cobordism from `X₀ = {0}` to `X₁ = {1}`, cut out by the function
-`f(t) = t`. This file records the homological checks of the relative Morse comparison for it.
+The interval $`X = [0, 1]` is a cobordism from $`X_0 = \{0\}` to $`X_1 = \{1\}`, cut out by the
+function $`f(t) = t`. This file records the homological checks of the relative Morse comparison for
+it.
 
-* **No critical points, no relative homology.** The function `f(t) = t` is a triad function for
-  `([0, 1]; {0}, {1})` (`TauCeti.isTriadFunction_Icc`) without critical points
-  (`TauCeti.criticalPoints_subtypeVal_Icc`), so its relative Morse complex modulo the incoming end
-  `X₀` is zero. So is the relative singular homology `H_*([0, 1], {0})` in every degree, as a
-  case of `TauCeti.isZero_localHomology_of_contractibleSpace`, whereas the absolute group
-  `H₀([0, 1])` is the coefficient object, through the augmentation, and is not zero. Comparing
-  the Morse complex of `f` with absolute homology would give the wrong answer.
-* **The complementary relative target of duality.** For the interval, `H⁰(X)` is the coefficient
-  ring (`TauCeti.singularCohomologyZeroEvalEquiv`) and so is `H₁(X, ∂X)`, transported from the
-  cube along `boundaryPairIsoCubeBoundaryPair`, while `H₁(X) = 0`. Poincaré–Lefschetz duality
-  pairs `H⁰(X)` with the relative group `H₁(X, ∂X)`, not with the absolute group `H₁(X)`.
+* *No critical points, no relative homology.* The function $`f(t) = t` is a triad function for
+  $`([0, 1]; \{0\}, \{1\})` ({name}`TauCeti.isTriadFunction_Icc`) without critical points
+  ({name}`TauCeti.criticalPoints_subtypeVal_Icc`), so its relative Morse complex modulo the incoming
+  end $`X_0` is zero. So is the relative singular homology $`H_*([0, 1], \{0\})` in every degree, as
+  a case of {name}`TauCeti.isZero_localHomology_of_contractibleSpace`, whereas the absolute group
+  $`H_0([0, 1])` is the coefficient object, through the augmentation, and is not zero. Comparing the
+  Morse complex of $`f` with absolute homology would give the wrong answer.
+* *The complementary relative target of duality.* For the interval, $`H^0(X)` is the coefficient
+  ring ({name}`TauCeti.singularCohomologyZeroEvalEquiv`) and so is $`H_1(X, \partial X)`,
+  transported from the cube along
+  {forward (full := TauCeti.Examples.IntervalCobordism.boundaryPairIsoCubeBoundaryPair)}`boundaryPairIsoCubeBoundaryPair`,
+  while $`H_1(X) = 0`. Poincaré–Lefschetz duality pairs $`H^0(X)` with the relative group
+  $`H_1(X, \partial X)`, not with the absolute group $`H_1(X)`.
 
-The check that the flow of `-∂ₜ` stopped at its exit from `[0, 1]` ends at `0` is in
-`TauCeti.Examples.Dynamics.Flow.ExitTime`.
+The check that the flow of $`-\partial_t` stopped at its exit from $`[0, 1]` ends at $`0` is in
+{module -checked}`TauCeti.Examples.Dynamics.Flow.ExitTime`.
 -/
 
 public section
@@ -44,11 +50,11 @@ open scoped unitInterval Manifold
 
 namespace TauCeti.Examples.IntervalCobordism
 
-/-! ### The function `f(t) = t` -/
+/-! ## The function $`f(t) = t` -/
 
 section Function
 
-/-- The fact `0 < 1`, needed for the charted-space and manifold instances on `Icc 0 1`. -/
+/-- The fact $`0 < 1`, needed for the charted-space and manifold instances on {lean}`Icc 0 1`. -/
 local instance : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
 
 /-- The function `f(t) = t` on `[0, 1]` has no critical point. -/
@@ -62,17 +68,17 @@ example :
 
 end Function
 
-/-! ### The homology of `[0, 1]` modulo its incoming end -/
+/-! ### The homology of $`[0, 1]` modulo its incoming end -/
 
 section Homology
 
 variable {C : Type*} [Category C] [Abelian C] [HasCoproducts.{0} C] (R : C)
 
-/-- The pair `([0, 1], {0})` of the interval cobordism and its incoming end. -/
+/-- The pair $`([0, 1], \{0\})` of the interval cobordism and its incoming end. -/
 abbrev incomingPair : TopPair.{0} :=
   TopPair.ofSubset ({0} : Set (TopCat.of I))
 
-/-- The pair `([0, 1], {0, 1})` of the interval and its boundary. -/
+/-- The pair $`([0, 1], \{0, 1\})` of the interval and its boundary. -/
 abbrev boundaryPair : TopPair.{0} :=
   TopPair.ofSubset ({0, 1} : Set (TopCat.of I))
 
@@ -93,8 +99,8 @@ example (hR : ¬IsZero R) : ¬IsZero (((singularHomologyFunctor C 0).obj R).obj 
 example : IsZero (((singularHomologyFunctor C 1).obj R).obj (TopCat.of I)) :=
   isZero_singularHomologyFunctor_of_contractibleSpace R (TopCat.of I) one_ne_zero
 
-/-- The interval and its boundary are the cube `I¹` and its boundary `∂I¹`, through the
-homeomorphism `t ↦ (fun _ ↦ t)`. -/
+/-- The interval and its boundary are the cube $`I^1` and its boundary $`\partial I^1`, through the
+homeomorphism {lean}`fun (t : I) ↦ (fun (_ : Fin 1) ↦ t)`. -/
 def boundaryPairIsoCubeBoundaryPair : boundaryPair ≅ cubeBoundaryPair.{0} 1 :=
   TopPair.ofSubsetIso ((Homeomorph.funUnique (Fin 1) I).symm.trans Homeomorph.ulift.symm)
     -- `Homeomorph.ulift` has no `simp` lemma for its inverse; unfolding it exposes the `ULift.up`
@@ -109,7 +115,7 @@ example : Nonempty (boundaryPair.singularHomology R 1 ≅ R) :=
 
 end Homology
 
-/-! ### The cohomology of `[0, 1]` in degree zero -/
+/-! ### The cohomology of $`[0, 1]` in degree zero -/
 
 section Cohomology
 

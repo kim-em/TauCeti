@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Dynamics.Flow.ExitTime.Level
 
+set_option doc.verso true
+
 /-!
-# Checks: the flow of `-∂ₜ` stopped at its exit from `[0, 1]`
+# Checks: the flow of $`-\partial_t` stopped at its exit from $`[0, 1]`
 
-On `ℝ`, the flow `ϕ t x = x - t` of the field `-∂ₜ` lowers `f(t) = t` at unit speed. The band
-`f⁻¹[0, 1] = [0, 1]` is the interval cobordism `X = [0, 1]` from `X₀ = {0}` to `X₁ = {1}`, which
-the flow enters through `1` and leaves through `0`.
+On $`\mathbb{R}`, the flow $`\phi t x = x - t` of the field $`-\partial_t` lowers $`f(t) = t` at
+unit speed. The band $`f^{-1}[0, 1] = [0, 1]` is the interval cobordism $`X = [0, 1]` from
+$`X_0 = \{0\}` to $`X_1 = \{1\}`, which the flow enters through $`1` and leaves through $`0`.
 
-* A point `x ∈ [0, 1]` leaves `[0, 1]` at time `x`, on reaching `0`: every orbit exits, since
-  `f` has no critical point.
-* The point `1/2` exits at time `1/2`, so its trajectory stopped at the exit is at `0` at time `1`,
-  whereas its unstopped trajectory is at `-1/2`, outside `[0, 1]`.
+* A point $`x \in [0, 1]` leaves $`[0, 1]` at time $`x`, on reaching $`0`: every orbit exits, since
+  $`f` has no critical point.
+* The point $`1/2` exits at time $`1/2`, so its trajectory stopped at the exit is at $`0` at time
+  $`1`, whereas its unstopped trajectory is at $`-1/2`, outside $`[0, 1]`.
 -/
 
 public section
@@ -27,7 +29,7 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Examples.FlowExitTime
 
-/-- The flow `ϕ t x = x - t` of the field `-∂ₜ` on `ℝ`. -/
+/-- The flow $`\phi t x = x - t` of the field $`-\partial_t` on $`\mathbb{R}`. -/
 def descentFlow : Flow ℝ ℝ where
   toFun t x := x - t
   cont' := continuous_snd.sub continuous_fst
@@ -46,7 +48,8 @@ private theorem descentFlow_lt {c y : ℝ} (hy : y = c) (t : ℝ) (ht : 0 < t) :
   simp only [descentFlow_apply]
   linarith
 
-/-- **Check.** A point `x ∈ [0, 1]` leaves `[0, 1]` under the flow of `-∂ₜ` at time `x`. -/
+/-- *Check.* A point $`x \in [0, 1]` leaves $`[0, 1]` under the flow of $`-\partial_t` at time
+{lean}`x`. -/
 theorem exitTime_descentFlow {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
     descentFlow.exitTime (Icc 0 1) x = ENNReal.ofReal x := by
   -- The generic lemma is stated for the band `id ⁻¹' [0, 1]` of `f = id`; rewrite it to `[0, 1]`.
@@ -56,7 +59,8 @@ theorem exitTime_descentFlow {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
   rw [preimage_id, id_eq] at h
   exact h.2 (by simp)
 
-/-- **Check.** The exit time from `[0, 1]` under the flow of `-∂ₜ` is continuous on `[0, 1]`. -/
+/-- *Check.* The exit time from $`[0, 1]` under the flow of $`-\partial_t` is continuous on
+$`[0, 1]`. -/
 theorem continuousOn_exitTime_descentFlow :
     ContinuousOn (descentFlow.exitTime (Icc 0 1)) (Icc (0 : ℝ) 1) := by
   -- The generic lemma is stated for the band `id ⁻¹' [0, 1]` of `f = id`; rewrite it to `[0, 1]`.
@@ -66,23 +70,23 @@ theorem continuousOn_exitTime_descentFlow :
     (by simpa only [id_eq] using fun _ ↦ descentFlow_lt)
   rwa [preimage_id] at h
 
-/-- **Check.** The point `1/2` leaves `[0, 1]` at time `1/2`. -/
+/-- *Check.* The point $`1/2` leaves $`[0, 1]` at time $`1/2`. -/
 theorem exitTime_descentFlow_half :
     descentFlow.exitTime (Icc 0 1) (1 / 2) = ENNReal.ofReal (1 / 2) :=
   exitTime_descentFlow ⟨by norm_num, by norm_num⟩
 
-/-- **Check.** The trajectory of `1/2` stopped at its exit from `[0, 1]` is at `0` at time `1`. -/
+/-- *Check.* The trajectory of $`1/2` stopped at its exit from $`[0, 1]` is at $`0` at time $`1`. -/
 theorem stopAtExit_descentFlow_half : descentFlow.stopAtExit (Icc 0 1) 1 (1 / 2) = 0 := by
   rw [Flow.stopAtExit_of_exitTime_le, exitTime_descentFlow_half,
     ENNReal.toReal_ofReal (by norm_num), descentFlow_apply, sub_self]
   rw [exitTime_descentFlow_half, ENNReal.coe_one]
   exact ENNReal.ofReal_le_one.2 (by norm_num)
 
-/-- **Check.** The unstopped trajectory of `1/2` is at `-1/2` at time `1`. -/
+/-- *Check.* The unstopped trajectory of $`1/2` is at $`-1/2` at time $`1`. -/
 theorem descentFlow_one_half : descentFlow 1 (1 / 2) = -1 / 2 := by
   norm_num
 
-/-- **Check.** The unstopped trajectory of `1/2` is outside `[0, 1]` at time `1`. -/
+/-- *Check.* The unstopped trajectory of $`1/2` is outside $`[0, 1]` at time $`1`. -/
 theorem descentFlow_one_half_notMem : descentFlow 1 (1 / 2) ∉ Icc (0 : ℝ) 1 := by
   norm_num
 

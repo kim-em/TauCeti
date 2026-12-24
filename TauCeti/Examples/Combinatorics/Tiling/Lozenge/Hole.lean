@@ -9,16 +9,20 @@ public import TauCeti.Combinatorics.Tiling.Lozenge.HexGraph
 public import TauCeti.Combinatorics.Tiling.Lozenge.Hole
 public import TauCeti.Examples.Combinatorics.Tiling.Lozenge.Cochain
 
+set_option doc.verso true
+
 /-!
 # Checks: holes obstruct simple connectivity
 
-* The ring `R_ring` round `W(0)` (defined in the `Cochain` examples) with the hole `Q = {W(0)}`
-  satisfies the hypothesis of `TauCeti.not_isSimplyConnectedRegion_of_hole`, which shows again that
-  it is not simply connected.
-* The five faces at the origin other than `W(0)` with `Q = {W(0)}` do not: `B(e₁)` shares the edge
-  `(e₁, 2)` with `W(0)` and lies in neither set. That region is simply connected, by shelling, and
-  the faces outside it are connected through shared edges.
-* For `R = ∅` the conclusion holds trivially, since simple connectivity includes nonemptiness.
+* The ring $`R_{\mathrm{ring}}` round $`W(0)` (defined in the
+  {module}`TauCeti.Examples.Combinatorics.Tiling.Lozenge.Cochain` examples) with the hole
+  $`Q = \{W(0)\}` satisfies the hypothesis of {name}`TauCeti.not_isSimplyConnectedRegion_of_hole`,
+  which shows again that it is not simply connected.
+* The five faces at the origin other than $`W(0)` with $`Q = \{W(0)\}` do not: $`B(e_1)` shares the
+  edge $`(e_1, 2)` with $`W(0)` and lies in neither set. That region is simply connected, by
+  shelling, and the faces outside it are connected through shared edges.
+* For $`R = \emptyset` the conclusion holds trivially, since simple connectivity includes
+  nonemptiness.
 -/
 
 public section
@@ -41,8 +45,8 @@ example : ¬ IsSimplyConnectedRegion Examples.Cochain.ringRegion :=
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hadj
       rcases hadj with rfl | rfl | rfl <;> simp [Examples.Cochain.ringRegion])
 
-/-- The five faces at the origin other than `W(0)`: `B(0)`, `W(−e₁)`, `B(−e₃)`, `W(−e₃)`,
-`B(−e₂)`. -/
+/-- The five faces at the origin other than $`W(0)`: $`B(0)`, $`W(-e_1)`, $`B(-e_3)`, $`W(-e_3)`,
+$`B(-e_2)`. -/
 abbrev fiveFaces : Set TriFace :=
   insert ⟨(0, -1), false⟩ (insert ⟨(-1, -1), true⟩ (insert ⟨(-1, -1), false⟩
     (insert ⟨(-1, 0), true⟩ {⟨(0, 0), false⟩})))
@@ -53,8 +57,8 @@ example : ∃ g : TriFace, ∃ e ∈ (⟨(0, 0), true⟩ : TriFace).edges, e ∈
     g ∉ ({⟨(0, 0), true⟩} : Finset TriFace) ∧ g ∉ fiveFaces :=
   ⟨⟨(1, 0), false⟩, ⟨(1, 0), 1⟩, by simp, by simp, by simp, by simp⟩
 
-/-- The five faces at the origin other than `W(0)` are simply connected, by shelling in the order
-`B(0)`, `W(−e₁)`, `B(−e₃)`, `W(−e₃)`, `B(−e₂)`, each glued along one edge, adding one new
+/-- The five faces at the origin other than $`W(0)` are simply connected, by shelling in the order
+$`B(0)`, $`W(-e_1)`, $`B(-e_3)`, $`W(-e_3)`, $`B(-e_2)`, each glued along one edge, adding one new
 vertex. -/
 theorem isSimplyConnectedRegion_fiveFaces : IsSimplyConnectedRegion fiveFaces := by
   have h1 := isSimplyConnectedRegion_singleton (⟨(0, 0), false⟩ : TriFace)

@@ -10,13 +10,15 @@ public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 public import Mathlib.NumberTheory.Real.Irrational
 import TauCeti.Dynamics.Ergodic.AddCircleAdd
 
+set_option doc.verso true
+
 /-!
 # Worked example: irrational rotations have zero entropy
 
-A rotation `x ↦ ↑α + x` of `UnitAddCircle` by an irrational `α` is ergodic for the Haar
-probability, yet it is an isometry, so its measure entropy is `0` and its Pinsker σ-algebra is the
-whole σ-algebra. Ergodicity alone therefore does not force a
-trivial Pinsker σ-algebra.
+A rotation $`x \mapsto \alpha + x` of {name}`UnitAddCircle` by an irrational $`\alpha` is ergodic
+for the Haar probability, yet it is an isometry, so its measure entropy is $`0` and its Pinsker
+σ-algebra is the whole σ-algebra. Ergodicity alone therefore does not force a trivial Pinsker
+σ-algebra.
 -/
 
 public section
@@ -27,12 +29,12 @@ namespace TauCeti.MeasureEntropyExamples
 
 variable {α : ℝ}
 
-/-- Every rotation of `UnitAddCircle` has measure entropy `0`. -/
+/-- Every rotation of {name}`UnitAddCircle` has measure entropy $`0`. -/
 theorem measureEntropy_rotation (α : ℝ) :
     measureEntropy (volume : Measure UnitAddCircle) ((α : UnitAddCircle) + ·) = 0 :=
   (isometry_add_left _).lipschitzWith.measureEntropy_eq_zero (measurePreserving_add_left volume _)
 
-/-- **Check.** The Pinsker σ-algebra of an irrational rotation is the whole σ-algebra, although
+/-- *Check.* The Pinsker σ-algebra of an irrational rotation is the whole σ-algebra, although
 the rotation is ergodic. -/
 theorem ergodic_and_pinsker_eq_rotation (hα : Irrational α) :
     Ergodic ((α : UnitAddCircle) + ·) (volume : Measure UnitAddCircle) ∧

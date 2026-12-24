@@ -17,26 +17,32 @@ public import TauCeti.NumberTheory.NumberField.WorkedExamples.SqrtNegFive.Projec
 public import TauCeti.RingTheory.KrullSchmidt.Ideal
 public import TauCeti.RingTheory.Ideal.IsPrincipal
 
+set_option doc.verso true
+
 /-!
-# Tests: Krull-Schmidt categories on `ℤ/p²ℤ`, `ℤ` and `ℤ[√-5]`
+# Tests: Krull-Schmidt categories on $`\mathbb{Z}/p^2\mathbb{Z}`, $`\mathbb{Z}` and
+$`\mathbb{Z}[\sqrt{-}5]`
 
 These checks exercise the Krull-Schmidt property and uniqueness of decompositions.
 
-* For a prime `p`, `mod (ℤ/p²ℤ)` is Krull-Schmidt. Its indecomposables are `ℤ/p²ℤ`, of length
-  `2`, and the residue field `ℤ/pℤ`, of length `1`. The decompositions `ℤ/pℤ ⊞ ℤ/p²ℤ` and
-  `ℤ/p²ℤ ⊞ ℤ/p²ℤ` are not isomorphic, since their lengths `3` and `4` differ.
-* `ℤ` is an indecomposable `ℤ`-module whose endomorphism ring `ℤ` is not local. So Fitting's lemma
-  needs its Artinian hypothesis, and finitely generated abelian groups do not form a
-  Krull-Schmidt category.
+* For a prime $`p`, $`\operatorname{mod}(\mathbb{Z}/p^2\mathbb{Z})` is Krull-Schmidt. Its
+  indecomposables are $`\mathbb{Z}/p^2\mathbb{Z}`, of length $`2`, and the residue field
+  $`\mathbb{Z}/p\mathbb{Z}`, of length $`1`. The decompositions
+  $`\mathbb{Z}/p\mathbb{Z} \boxplus \mathbb{Z}/p^2\mathbb{Z}` and
+  $`\mathbb{Z}/p^2\mathbb{Z} \boxplus \mathbb{Z}/p^2\mathbb{Z}` are not isomorphic, since their
+  lengths $`3` and $`4` differ.
+* $`\mathbb{Z}` is an indecomposable $`\mathbb{Z}`-module whose endomorphism ring $`\mathbb{Z}` is
+  not local. So Fitting's lemma needs its Artinian hypothesis, and finitely generated abelian groups
+  do not form a Krull-Schmidt category.
 * A category whose objects are all zero, such as the category with one object and one morphism, is
   Krull-Schmidt: every object is the empty biproduct.
-* Without local endomorphism rings uniqueness fails: over `A = ℤ[√-5]`, the ideal
-  `𝔭 = (2, 1 + √-5)` is an indecomposable projective module that is not free, `A` is
-  indecomposable, and `𝔭 ⊕ 𝔭 ≅ A ⊕ A`.
+* Without local endomorphism rings uniqueness fails: over $`A = \mathbb{Z}[\sqrt{-}5]`, the ideal
+  $`\mathfrak{p} = (2, 1 + \sqrt{-}5)` is an indecomposable projective module that is not free, $`A`
+  is indecomposable, and $`\mathfrak{p} \oplus \mathfrak{p} \cong A \oplus A`.
 
 ## References
 
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015), 535-549,
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015), 535-549,
   §4.
 -/
 
@@ -80,13 +86,13 @@ end ZModPrimeSq
 
 section Int
 
-/-- `ℤ` is an indecomposable `ℤ`-module. -/
+/-- $`\mathbb{Z}` is an indecomposable $`\mathbb{Z}`-module. -/
 theorem indecomposable_fgModuleCat_int : Indecomposable (FGModuleCat.of ℤ ℤ) :=
   (FGModuleCat.indecomposable_obj_iff _).1 <|
     (indecomposable_iff_isIndecomposableModule _).2 <|
       isIndecomposableModule_self_of_isDomain ℤ
 
-/-- The endomorphism ring `ℤ` of the `ℤ`-module `ℤ` is not local. -/
+/-- The endomorphism ring $`\mathbb{Z}` of the $`\mathbb{Z}`-module $`\mathbb{Z}` is not local. -/
 theorem not_isLocalRing_end_fgModuleCat_int : ¬ IsLocalRing (End (FGModuleCat.of ℤ ℤ)) :=
   fun _ ↦ not_isLocalRing_def (R := ℤ) (a := 3) (b := -2) (by decide) (by decide) (by norm_num) <|
     IsLocalRing.of_surjective' (((FGModuleCat.endRingEquiv (FGModuleCat.of ℤ ℤ)).trans
@@ -110,7 +116,7 @@ open NumberField.SqrtNegFive
 
 local notation "A" => QuadraticAlgebra ℤ (-5) 0
 
-/-- **Uniqueness fails without local endomorphism rings**: over `A = ℤ[√-5]`, the ideal
+/-- *Uniqueness fails without local endomorphism rings*: over `A = ℤ[√-5]`, the ideal
 `𝔭 = (2, 1 + √-5)` is an indecomposable projective module that is not free, `A` is indecomposable,
 and yet `𝔭 ⊕ 𝔭 ≅ A ⊕ A`. -/
 example : IsIndecomposableModule A primeAboveTwo ∧ Module.Projective A primeAboveTwo ∧

@@ -7,18 +7,22 @@ module
 
 import TauCeti.Computability.FriedbergMuchnik.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the original Friedberg–Muchnik construction
 
-These examples exercise the public interface of `TauCeti.Computability.FriedbergMuchnik` from a
+These examples exercise the public interface of the Friedberg–Muchnik module from a
 downstream module without unfolding stage-machine definitions:
 
-* initial stage sets, column witnesses, inactive restraints, and agreement with `soareMarkers`;
+* initial stage sets, column witnesses, inactive restraints, and agreement with
+  {name}`TauCeti.FriedbergMuchnik.soareMarkers`;
 * separation of witness appointment/reappointment stages from attention stages, and disjointness of
   the two constructed c.e. sets;
-* label separation of `monitoredInjuryEvents` between even (`R_{2e}`) and odd (`R_{2e+1}`)
-  requirements, together with concrete finite-injury bounds at priorities `0`, `1`, and `2`;
-* existence of incomparable c.e. sets and Turing degrees strictly between `0` and `0'`.
+* label separation of {name}`TauCeti.Priority.monitoredInjuryEvents` between even ($`R_{2e}`) and
+  odd ($`R_{2e+1}`) requirements, together with concrete finite-injury bounds at priorities $`0`,
+  $`1`, and $`2`;
+* existence of incomparable c.e. sets and Turing degrees strictly between $`0` and $`0'`.
 -/
 
 open TauCeti TauCeti.FriedbergMuchnik TauCeti.Priority

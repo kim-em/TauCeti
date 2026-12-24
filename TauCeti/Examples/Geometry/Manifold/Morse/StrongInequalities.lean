@@ -8,26 +8,29 @@ module
 import TauCeti.Algebra.Polynomial.AlternatingSum
 import TauCeti.Geometry.Manifold.Morse.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Examples: the weak Morse inequalities and Euler's equality do not imply the strong ones
 
-Let `cⱼ` count the critical points of index `j` of a Morse function on a compact manifold `M`,
-and let `bⱼ` be the Betti numbers of `M` over a division ring. The weak Morse inequalities
-`bⱼ ≤ cⱼ` and Euler's equality `∑ (-1)ʲ bⱼ = ∑ (-1)ʲ cⱼ` are both consequences of the strong
-inequalities `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`, but together they do not imply them.
+Let $`c_j` count the critical points of index $`j` of a Morse function on a compact manifold $`M`,
+and let $`b_j` be the Betti numbers of $`M` over a division ring. The weak Morse inequalities
+$`b_j \le c_j` and Euler's equality $`\sum_j (-1)^j b_j = \sum_j (-1)^j c_j` are both consequences
+of the strong inequalities $`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`, but
+together they do not imply them.
 
-The candidate counts `c = (2, 0, 0, 2)` and Betti numbers `b = (1, 0, 0, 1)`, the Betti numbers of
-`S³`, satisfy the weak inequalities and have equal alternating sums `0`. The strong inequality
-holds for them in degrees `0`, `2` and `3`, but in degree `1` it reads `-1 ≤ -2`, which fails. So
-no polynomial `Q` with natural number coefficients gives
-`2 + 2t³ = (1 + t³) + (1 + t) Q(t)`, by the polynomial form of the strong inequalities
-(`Polynomial.exists_sum_range_monomial_eq_add_one_add_X_mul_iff`), and no Morse function on a
+The candidate counts $`c = (2, 0, 0, 2)` and Betti numbers $`b = (1, 0, 0, 1)`, the Betti numbers of
+$`S^3`, satisfy the weak inequalities and have equal alternating sums $`0`. The strong inequality
+holds for them in degrees $`0`, $`2` and $`3`, but in degree $`1` it reads $`-1 \le -2`, which
+fails. So no polynomial $`Q` with natural number coefficients gives
+$`2 + 2t^3 = (1 + t^3) + (1 + t) Q(t)`, by the polynomial form of the strong inequalities
+({name}`Polynomial.exists_sum_range_monomial_eq_add_one_add_X_mul_iff`), and no Morse function on a
 compact manifold has these critical counts and Betti numbers, by the Morse polynomial identity
-(`TauCeti.morse_inequalities`).
+({name}`TauCeti.morse_inequalities`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -69,7 +72,7 @@ example : ¬∃ Q : ℕ[X], ∑ j ∈ range 4, monomial j ([2, 0, 0, 2].getD j 0
   rintro ⟨hstrong, -⟩
   simpa [sum_range_succ] using hstrong 1 (by norm_num)
 
-/-- **No Morse function has these counts and Betti numbers.** On a compact boundaryless manifold,
+/-- *No Morse function has these counts and Betti numbers.* On a compact boundaryless manifold,
 over any division ring `k`, no Morse function has `cⱼ` critical points of index `j` while `M` has
 Betti numbers `bⱼ`, for `c = (2, 0, 0, 2)` and `b = (1, 0, 0, 1)`. -/
 example {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]

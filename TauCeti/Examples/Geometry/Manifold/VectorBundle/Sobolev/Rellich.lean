@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich.ZeroOneForm
 
+set_option doc.verso true
+
 /-!
 # Native clients of Sobolev order inclusions
 
 These clients use the canonical bundled order maps, their pointwise one-step law,
-Rellich with an infinite source exponent, Ehrling's inequality, and native `(0,1)` projections.
+Rellich with an infinite source exponent, Ehrling's inequality, and native $`(0,1)` projections.
 The finite atlases for the empty base and zero-dimensional complex fibre are constructed by
-`FiniteBundleAtlas.nonempty`.
+{name (full := TauCeti.FiniteBundleAtlas.nonempty)}`FiniteBundleAtlas.nonempty`.
 -/
 
 public noncomputable section

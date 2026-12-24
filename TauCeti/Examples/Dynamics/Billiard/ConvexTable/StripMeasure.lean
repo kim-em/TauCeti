@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.StripMeasure
 
+set_option doc.verso true
+
 /-!
-# The billiard lift preserves `ds ⊗ sin δ dδ`: checks
+# The billiard lift preserves $`ds \otimes \sin \delta \, d\delta`: checks
 
-Checks for `TauCeti.ConvexTable.measurePreserving_billiardLift`:
+Checks for {name}`TauCeti.ConvexTable.measurePreserving_billiardLift`:
 
-* the box `[0, 1] × ℝ` has measure `1 · ∫₀^π sin δ dδ = 2` for `ds ⊗ sin δ dδ`;
-* for every convex table of class `C²` (for instance the circle, of class `C^∞`), the states whose
-  next collision lies in `[0, 1] × ℝ` also have measure `2`.
+* the box $`[0, 1] \times \mathbb{R}` has measure $`1 \cdot \int_0^{\pi} \sin \delta \, d\delta = 2`
+  for $`ds \otimes \sin \delta \, d\delta`;
+* for every convex table of class $`C^2` (for instance the circle, of class $`C^{\infty}`), the
+  states whose next collision lies in $`[0, 1] \times \mathbb{R}` also have measure $`2`.
 
-Checks for `TauCeti.ConvexTable.measurePreserving_billiardLift_negCos`, in the coordinates
-`(s, y)`, `y = −cos δ`, where the invariant measure is Lebesgue measure on `ℝ × (−1, 1)`:
+Checks for {name}`TauCeti.ConvexTable.measurePreserving_billiardLift_negCos`, in the coordinates
+$`(s, y)`, $`y = -\cos \delta`, where the invariant measure is Lebesgue measure on
+$`\mathbb{R} \times (-1, 1)`:
 
-* `−cos` carries `sin δ dδ` to `dy`: the angles with `−cos δ ∈ (−1, 0)` have mass `1`, the
-  length of `(−1, 0)`;
-* the box `[0, 1] × ℝ` has measure `1 · 2 = 2`, and so do the states `(s, y)` whose next collision
-  lies in it, for every table of class `C²`.
+* $`-\cos` carries $`\sin \delta \, d\delta` to $`dy`: the angles with $`-\cos \delta \in (-1, 0)`
+  have mass $`1`, the length of $`(-1, 0)`;
+* the box $`[0, 1] \times \mathbb{R}` has measure $`1 \cdot 2 = 2`, and so do the states $`(s, y)`
+  whose next collision lies in it, for every table of class $`C^2`.
 -/
 
 public section
@@ -33,7 +37,8 @@ open Set MeasureTheory TauCeti ConvexTable
 
 namespace TauCeti.Examples.ConvexTableStripMeasure
 
-/-- The box `[0, 1] × ℝ` has measure `2` for `ds ⊗ sin δ dδ`. -/
+/-- The box $`[0, 1] \times \mathbb{R}` has measure $`2` for $`ds \otimes \sin \delta \, d\delta`.
+-/
 theorem volume_prod_sinAngleMeasure_Icc_prod_univ :
     (volume : Measure ℝ).prod sinAngleMeasure (Icc 0 1 ×ˢ univ) = 2 := by
   rw [Measure.prod_prod, Real.volume_Icc, sinAngleMeasure_univ]
@@ -63,7 +68,8 @@ example : sinAngleMeasure ((fun δ => -Real.cos δ) ⁻¹' Ioo (-1) 0) = 1 := by
     Ioo_inter_Ioo, Real.volume_Ioo]
   norm_num
 
-/-- The box `[0, 1] × ℝ` has measure `2` for Lebesgue measure on the strip `ℝ × (−1, 1)`. -/
+/-- The box $`[0, 1] \times \mathbb{R}` has measure $`2` for Lebesgue measure on the strip
+$`\mathbb{R} \times (-1, 1)`. -/
 theorem volume_restrict_strip_Icc_prod_univ :
     (volume : Measure (ℝ × ℝ)).restrict (univ ×ˢ Ioo (-1) 1) (Icc 0 1 ×ˢ univ) = 2 := by
   rw [Measure.restrict_apply (measurableSet_Icc.prod MeasurableSet.univ), prod_inter_prod,

@@ -13,56 +13,74 @@ public import TauCeti.Geometry.Manifold.Instances.PUnit
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: excess and transverse composition through `T*ℝ`
+# Examples: excess and transverse composition through $`T\cdot\mathbb{R}`
 
-A Lagrangian correspondence from the point to `T*ℝ` is a Lagrangian embedding into
-`pt × T*ℝ`, and one from `T*ℝ` to the point is a Lagrangian embedding into `T*ℝ × pt`. This file
-composes two such pairs and compares them with the two composition theorems of Tau Ceti, the
-transverse one
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.relComp_transverseFiberProduct`) and
-the clean one (`TauCeti.IsCleanComposite.isLagrangianEmbedding`). In the coordinates `(q, p)`
-of `T*ℝ` given by `TauCeti.CotangentBundle.lineDiffeomorph`, the curves are the zero section
-`{p = 0}` (`zeroSectionLine`, the bundle zero section by `zeroSectionLine_eq_zeroSection`) and the
-cotangent fibre `{q = 0}` (`fiberLine`). Unqualified names
-below are in `TauCeti.Examples.CotangentExcess`.
+A Lagrangian correspondence from the point to $`T\cdot\mathbb{R}` is a Lagrangian embedding into
+$`pt \times T\cdot\mathbb{R}`, and one from $`T\cdot\mathbb{R}` to the point is a Lagrangian
+embedding into $`T\cdot\mathbb{R} \times pt`. This file composes two such pairs and compares them
+with the two composition theorems of Tau Ceti, the transverse one
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.relComp_transverseFiberProduct`)
+and the clean one ({name}`TauCeti.IsCleanComposite.isLagrangianEmbedding`). In the coordinates
+$`(q, p)` of $`T\cdot\mathbb{R}` given by {name}`TauCeti.CotangentBundle.lineDiffeomorph`, the
+curves are the zero section $`\{p = 0\}`
+({forward (full := TauCeti.Examples.CotangentExcess.zeroSectionLine)}`zeroSectionLine`, the bundle
+zero section by
+{forward (full := TauCeti.Examples.CotangentExcess.zeroSectionLine_eq_zeroSection)}`zeroSectionLine_eq_zeroSection`)
+and the cotangent fibre $`\{q = 0\}`
+({forward (full := TauCeti.Examples.CotangentExcess.fiberLine)}`fiberLine`). Unqualified names below
+are in the namespace TauCeti.Examples.CotangentExcess.
 
-* **Both curves are Lagrangian correspondences.** Every embedded curve in the two-dimensional
-  symplectic manifold `pt × T*ℝ`, or `T*ℝ × pt`, is Lagrangian, so `{p = 0}` read from the point
-  (`zeroSectionIn`), and `{p = 0}` and `{q = 0}` read to the point (`zeroSectionOut`, `fiberOut`)
-  are Lagrangian embeddings for the twisted product forms
-  (`isLagrangianEmbedding_zeroSectionIn`, `isLagrangianEmbedding_zeroSectionOut`,
-  `isLagrangianEmbedding_fiberOut`).
-* **Excess.** The composite of `{p = 0}` with itself has the fibre product
-  `{(x, y) | (x, 0) = (y, 0)}`, the diagonal of `ℝ × ℝ`
-  (`setOf_zeroSectionIn_zeroSectionOut_eq_range`), which is one-dimensional instead of the
-  expected dimension `1 + 1 - 2 = 0`. The two curves are not transverse: their tangent lines in
-  `T*ℝ` agree, so they do not span the tangent plane (`range_mfderiv_zeroSectionLine_sup_ne_top`),
+* *Both curves are Lagrangian correspondences.* Every embedded curve in the two-dimensional
+  symplectic manifold $`pt \times T\cdot\mathbb{R}`, or $`T\cdot\mathbb{R} \times pt`, is
+  Lagrangian, so $`\{p = 0\}` read from the point
+  ({forward (full := TauCeti.Examples.CotangentExcess.zeroSectionIn)}`zeroSectionIn`), and
+  $`\{p = 0\}` and $`\{q = 0\}` read to the point
+  ({forward (full := TauCeti.Examples.CotangentExcess.zeroSectionOut)}`zeroSectionOut`,
+  {forward (full := TauCeti.Examples.CotangentExcess.fiberOut)}`fiberOut`) are Lagrangian embeddings
+  for the twisted product forms
+  ({forward (full := TauCeti.Examples.CotangentExcess.isLagrangianEmbedding_zeroSectionIn)}`isLagrangianEmbedding_zeroSectionIn`,
+  {forward (full := TauCeti.Examples.CotangentExcess.isLagrangianEmbedding_zeroSectionOut)}`isLagrangianEmbedding_zeroSectionOut`,
+  {forward (full := TauCeti.Examples.CotangentExcess.isLagrangianEmbedding_fiberOut)}`isLagrangianEmbedding_fiberOut`).
+* *Excess.* The composite of $`\{p = 0\}` with itself has the fibre product
+  $`\{(x, y) \mid (x, 0) = (y, 0)\}`, the diagonal of $`\mathbb{R} \times \mathbb{R}`
+  ({forward (full := TauCeti.Examples.CotangentExcess.setOf_zeroSectionIn_zeroSectionOut_eq_range)}`setOf_zeroSectionIn_zeroSectionOut_eq_range`),
+  which is one-dimensional instead of the expected dimension $`1 + 1 - 2 = 0`. The two curves are
+  not transverse: their tangent lines in $`T\cdot\mathbb{R}` agree, so they do not span the tangent
+  plane
+  ({forward (full := TauCeti.Examples.CotangentExcess.range_mfderiv_zeroSectionLine_sup_ne_top)}`range_mfderiv_zeroSectionLine_sup_ne_top`),
   and the transverse composition theorem does not apply. The composition is clean: the diagonal,
-  parametrized by `ℝ`, maps onto the linear fibre products, and every tangent vector of it is an
-  excess direction, killed by the differential of the composite map to `pt × pt`. Its quotient by
-  the excess directions is the point, so these data form a clean composite whose reduced composite
-  is the point (`isCleanComposite_zeroSectionIn_zeroSectionOut`), and the clean composition
-  theorem makes the reduced composite a Lagrangian embedding of the point into `pt × pt`
-  (`isLagrangianEmbedding_const_punit`).
-* **Transversality.** The composite of `{p = 0}` with `{q = 0}` has the fibre product
-  `{(0, 0)}` (`setOf_zeroSectionIn_fiberOut_eq_singleton`), and the tangent lines of the two curves
-  span the tangent plane of `T*ℝ`
-  (`range_mfderiv_zeroSectionLine_sup_range_mfderiv_fiberLine_eq_top`), so the transverse
-  composition theorem applies: on the zero-dimensional transverse fibre product the composite is a
-  Lagrangian immersion (`isLagrangianImmersion_relComp_zeroSectionIn_fiberOut`).
+  parametrized by $`\mathbb{R}`, maps onto the linear fibre products, and every tangent vector of it
+  is an excess direction, killed by the differential of the composite map to $`pt \times pt`. Its
+  quotient by the excess directions is the point, so these data form a clean composite whose reduced
+  composite is the point
+  ({forward (full := TauCeti.Examples.CotangentExcess.isCleanComposite_zeroSectionIn_zeroSectionOut)}`isCleanComposite_zeroSectionIn_zeroSectionOut`),
+  and the clean composition theorem makes the reduced composite a Lagrangian embedding of the point
+  into $`pt \times pt`
+  ({forward (full := TauCeti.Examples.CotangentExcess.isLagrangianEmbedding_const_punit)}`isLagrangianEmbedding_const_punit`).
+* *Transversality.* The composite of $`\{p = 0\}` with $`\{q = 0\}` has the fibre product
+  $`\{(0, 0)\}`
+  ({forward (full := TauCeti.Examples.CotangentExcess.setOf_zeroSectionIn_fiberOut_eq_singleton)}`setOf_zeroSectionIn_fiberOut_eq_singleton`),
+  and the tangent lines of the two curves span the tangent plane of $`T\cdot\mathbb{R}`
+  ({forward (full := TauCeti.Examples.CotangentExcess.range_mfderiv_zeroSectionLine_sup_range_mfderiv_fiberLine_eq_top)}`range_mfderiv_zeroSectionLine_sup_range_mfderiv_fiberLine_eq_top`),
+  so the transverse composition theorem applies: on the zero-dimensional transverse fibre product
+  the composite is a Lagrangian immersion
+  ({forward (full := TauCeti.Examples.CotangentExcess.isLagrangianImmersion_relComp_zeroSectionIn_fiberOut)}`isLagrangianImmersion_relComp_zeroSectionIn_fiberOut`).
 
 The point carries the zero two-form, which is nondegenerate because its tangent spaces are zero
-(`TauCeti.SmoothTwoForm.isNondegenerate_of_subsingleton`). Each curve is a smooth embedding, so it
-is a Lagrangian embedding by
-`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_of_finrank_eq_one`.
+({name}`TauCeti.SmoothTwoForm.isNondegenerate_of_subsingleton`). Each curve is a smooth embedding,
+so it is a Lagrangian embedding by
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_of_finrank_eq_one`.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278
   (clean composition of canonical relations).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.4.
 -/
 
@@ -83,29 +101,30 @@ theorem isNondegenerate_zero_punit :
     (0 : SmoothTwoForm 𝓘(ℝ, PUnit.{1}) PUnit.{1}).IsNondegenerate :=
   SmoothTwoForm.isNondegenerate_of_subsingleton 0
 
-/-- The canonical symplectic form of `T*ℝ` is nondegenerate. -/
+/-- The canonical symplectic form of $`T\cdot\mathbb{R}` is nondegenerate. -/
 theorem isNondegenerate_symplecticForm_line : (symplecticForm 𝓘(ℝ) ℝ).IsNondegenerate :=
   isSymplectic_symplecticForm.isNondegenerate
 
-/-- The zero section `{p = 0}` of `T*ℝ`, parametrized by `q ↦ (q, 0)`. -/
+/-- The zero section $`\{p = 0\}` of $`T\cdot\mathbb{R}`, parametrized by $`q \mapsto (q, 0)`. -/
 def zeroSectionLine (q : ℝ) : CotangentBundle 𝓘(ℝ) ℝ :=
   (lineDiffeomorph ℝ).symm (q, 0)
 
-/-- The cotangent fibre `{q = 0}` of `T*ℝ` over `0`, parametrized by `p ↦ (0, p)`. -/
+/-- The cotangent fibre $`\{q = 0\}` of $`T\cdot\mathbb{R}` over $`0`, parametrized by
+$`p \mapsto (0, p)`. -/
 def fiberLine (p : ℝ) : CotangentBundle 𝓘(ℝ) ℝ :=
   (lineDiffeomorph ℝ).symm (0, p)
 
-/-- The zero section has coordinates `(q, 0)`. -/
+/-- The zero section has coordinates $`(q, 0)`. -/
 theorem lineDiffeomorph_zeroSectionLine (q : ℝ) :
     lineDiffeomorph ℝ (zeroSectionLine q) = (q, 0) :=
   (lineDiffeomorph ℝ).apply_symm_apply _
 
-/-- The cotangent fibre has coordinates `(0, p)`. -/
+/-- The cotangent fibre has coordinates $`(0, p)`. -/
 theorem lineDiffeomorph_fiberLine (p : ℝ) : lineDiffeomorph ℝ (fiberLine p) = (0, p) :=
   (lineDiffeomorph ℝ).apply_symm_apply _
 
-/-- The curve `zeroSectionLine` is the zero section of the cotangent bundle of `ℝ`, written in the
-coordinates `(q, p)`. -/
+/-- The curve {name}`zeroSectionLine` is the zero section of the cotangent bundle of $`\mathbb{R}`,
+written in the coordinates $`(q, p)`. -/
 theorem zeroSectionLine_eq_zeroSection :
     zeroSectionLine = zeroSection (ℝ →L[ℝ] ℝ) (fun x : ℝ ↦ TangentSpace 𝓘(ℝ) x →L[ℝ] ℝ) :=
   funext fun q ↦ by
@@ -118,8 +137,8 @@ theorem contMDiff_fiberLine : ContMDiff 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ 
   (lineDiffeomorph ℝ).symm.contMDiff.comp
     (ContinuousLinearMap.inr ℝ ℝ ℝ).contDiff.contMDiff
 
-/-- The velocity of a curve in `T*ℝ` whose coordinates `(q, p)` depend linearly on the parameter
-through `L`. -/
+/-- The velocity of a curve in $`T\cdot\mathbb{R}` whose coordinates $`(q, p)` depend linearly on
+the parameter through {lean}`L`. -/
 private theorem mfderiv_lineDiffeomorph_symm_comp_apply (L : ℝ →L[ℝ] ℝ × ℝ) (t u : ℝ) :
     mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) (fun s ↦ (lineDiffeomorph ℝ).symm (L s)) t u =
       (((L u).1, ContinuousLinearMap.toSpanSingleton ℝ (L u).2) : ℝ × (ℝ →L[ℝ] ℝ)) := by
@@ -128,7 +147,8 @@ private theorem mfderiv_lineDiffeomorph_symm_comp_apply (L : ℝ →L[ℝ] ℝ �
   rw [ContinuousLinearMap.mfderiv_eq] at h
   exact h.trans (mfderiv_lineDiffeomorph_symm_apply ℝ (L t) (L u))
 
-/-- In the coordinates `T_z(T*ℝ) = ℝ × ℝ*`, the zero section has velocity `(u, 0)`. -/
+/-- In the coordinates $`T_z(T\cdot\mathbb{R}) = \mathbb{R} \times \mathbb{R}^*`, the zero section
+has velocity $`(u, 0)`. -/
 @[simp]
 theorem mfderiv_zeroSectionLine_apply (q u : ℝ) :
     mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) zeroSectionLine q u =
@@ -136,8 +156,8 @@ theorem mfderiv_zeroSectionLine_apply (q u : ℝ) :
   (mfderiv_lineDiffeomorph_symm_comp_apply (ContinuousLinearMap.inl ℝ ℝ ℝ) q u).trans
     (congrArg (Prod.mk u) (ContinuousLinearMap.toSpanSingleton_zero ℝ))
 
-/-- In the coordinates `T_z(T*ℝ) = ℝ × ℝ*`, the cotangent fibre has velocity `(0, u)`, where the
-covector `u` is multiplication by `u`. -/
+/-- In the coordinates $`T_z(T\cdot\mathbb{R}) = \mathbb{R} \times \mathbb{R}^*`, the cotangent
+fibre has velocity $`(0, u)`, where the covector {lean}`u` is multiplication by {lean}`u`. -/
 @[simp]
 theorem mfderiv_fiberLine_apply (p u : ℝ) :
     mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) fiberLine p u =
@@ -159,13 +179,13 @@ theorem mfderiv_fiberLine_injective (p : ℝ) :
   (ContinuousLinearMap.toSpanSingleton_inj (M₂ := ℝ)).mp (Prod.mk.inj
     ((mfderiv_fiberLine_apply p u).symm.trans (h.trans (mfderiv_fiberLine_apply p v)))).2
 
-/-- The zero section is a smooth embedding of `ℝ` into `T*ℝ`, as the zero section of the
-cotangent bundle. -/
+/-- The zero section is a smooth embedding of $`\mathbb{R}` into $`T\cdot\mathbb{R}`, as the zero
+section of the cotangent bundle. -/
 theorem isSmoothEmbedding_zeroSectionLine :
     Manifold.IsSmoothEmbedding 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) ∞ zeroSectionLine :=
   zeroSectionLine_eq_zeroSection ▸ Bundle.isSmoothEmbedding_zeroSection _ (by simp)
 
-/-- The cotangent fibre is a smooth embedding of `ℝ` into `T*ℝ`. -/
+/-- The cotangent fibre is a smooth embedding of $`\mathbb{R}` into $`T\cdot\mathbb{R}`. -/
 theorem isSmoothEmbedding_fiberLine :
     Manifold.IsSmoothEmbedding 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) ∞ fiberLine :=
   ⟨contMDiff_fiberLine.isImmersion_of_injective_mfderiv (by simp) mfderiv_fiberLine_injective,
@@ -173,15 +193,15 @@ theorem isSmoothEmbedding_fiberLine :
 
 /-! ### The correspondences -/
 
-/-- The zero section `{p = 0}` as a correspondence from the point to `T*ℝ`. -/
+/-- The zero section $`\{p = 0\}` as a correspondence from the point to $`T\cdot\mathbb{R}`. -/
 def zeroSectionIn (q : ℝ) : PUnit.{1} × CotangentBundle 𝓘(ℝ) ℝ :=
   (PUnit.unit, zeroSectionLine q)
 
-/-- The zero section `{p = 0}` as a correspondence from `T*ℝ` to the point. -/
+/-- The zero section $`\{p = 0\}` as a correspondence from $`T\cdot\mathbb{R}` to the point. -/
 def zeroSectionOut (q : ℝ) : CotangentBundle 𝓘(ℝ) ℝ × PUnit.{1} :=
   (zeroSectionLine q, PUnit.unit)
 
-/-- The cotangent fibre `{q = 0}` as a correspondence from `T*ℝ` to the point. -/
+/-- The cotangent fibre $`\{q = 0\}` as a correspondence from $`T\cdot\mathbb{R}` to the point. -/
 def fiberOut (p : ℝ) : CotangentBundle 𝓘(ℝ) ℝ × PUnit.{1} :=
   (fiberLine p, PUnit.unit)
 
@@ -197,21 +217,24 @@ theorem contMDiff_fiberOut :
     ContMDiff 𝓘(ℝ) ((𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)).prod 𝓘(ℝ, PUnit.{1})) ∞ fiberOut :=
   contMDiff_fiberLine.prodMk contMDiff_const
 
-/-- The zero section `{p = 0}`, read to the point, is a smooth embedding into `T*ℝ × pt`. -/
+/-- The zero section $`\{p = 0\}`, read to the point, is a smooth embedding into
+$`T\cdot\mathbb{R} \times pt`. -/
 theorem isSmoothEmbedding_zeroSectionOut :
     Manifold.IsSmoothEmbedding 𝓘(ℝ) ((𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)).prod 𝓘(ℝ, PUnit.{1})) ∞
       zeroSectionOut :=
   ⟨isSmoothEmbedding_zeroSectionLine.isImmersion.prodMk contMDiff_const (by simp),
     (isEmbedding_prodMkLeft _).comp isSmoothEmbedding_zeroSectionLine.isEmbedding⟩
 
-/-- The cotangent fibre `{q = 0}`, read to the point, is a smooth embedding into `T*ℝ × pt`. -/
+/-- The cotangent fibre $`\{q = 0\}`, read to the point, is a smooth embedding into
+$`T\cdot\mathbb{R} \times pt`. -/
 theorem isSmoothEmbedding_fiberOut :
     Manifold.IsSmoothEmbedding 𝓘(ℝ) ((𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)).prod 𝓘(ℝ, PUnit.{1})) ∞
       fiberOut :=
   ⟨isSmoothEmbedding_fiberLine.isImmersion.prodMk contMDiff_const (by simp),
     (isEmbedding_prodMkLeft _).comp isEmbedding_fiberLine⟩
 
-/-- The zero section `{p = 0}`, read from the point, is a smooth embedding into `pt × T*ℝ`. -/
+/-- The zero section $`\{p = 0\}`, read from the point, is a smooth embedding into
+$`pt \times T\cdot\mathbb{R}`. -/
 theorem isSmoothEmbedding_zeroSectionIn :
     Manifold.IsSmoothEmbedding 𝓘(ℝ) (𝓘(ℝ, PUnit.{1}).prod (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ))) ∞
       zeroSectionIn :=
@@ -219,7 +242,7 @@ theorem isSmoothEmbedding_zeroSectionIn :
       isSmoothEmbedding_zeroSectionOut.isImmersion,
     (isEmbedding_prodMkRight _).comp isSmoothEmbedding_zeroSectionLine.isEmbedding⟩
 
-/-- **The zero section is a correspondence from the point to `T*ℝ`.** -/
+/-- *The zero section is a correspondence from the point to $`T\cdot\mathbb{R}`.* -/
 theorem isLagrangianEmbedding_zeroSectionIn :
     (isNondegenerate_zero_punit.twistedProd
       isNondegenerate_symplecticForm_line).IsLagrangianEmbedding 𝓘(ℝ) zeroSectionIn :=
@@ -227,7 +250,7 @@ theorem isLagrangianEmbedding_zeroSectionIn :
     isSmoothEmbedding_zeroSectionIn (by simp)
     (by simp [ContinuousLinearMap.dual_finrank_eq, finrank_zero_of_subsingleton (M := PUnit.{1})])
 
-/-- **The zero section is a correspondence from `T*ℝ` to the point.** -/
+/-- *The zero section is a correspondence from $`T\cdot\mathbb{R}` to the point.* -/
 theorem isLagrangianEmbedding_zeroSectionOut :
     (isNondegenerate_symplecticForm_line.twistedProd
       isNondegenerate_zero_punit).IsLagrangianEmbedding 𝓘(ℝ) zeroSectionOut :=
@@ -235,7 +258,7 @@ theorem isLagrangianEmbedding_zeroSectionOut :
     isSmoothEmbedding_zeroSectionOut (by simp)
     (by simp [ContinuousLinearMap.dual_finrank_eq, finrank_zero_of_subsingleton (M := PUnit.{1})])
 
-/-- **The cotangent fibre is a correspondence from `T*ℝ` to the point.** -/
+/-- *The cotangent fibre is a correspondence from $`T\cdot\mathbb{R}` to the point.* -/
 theorem isLagrangianEmbedding_fiberOut :
     (isNondegenerate_symplecticForm_line.twistedProd
       isNondegenerate_zero_punit).IsLagrangianEmbedding 𝓘(ℝ) fiberOut :=
@@ -245,8 +268,9 @@ theorem isLagrangianEmbedding_fiberOut :
 
 /-! ### Excess: the zero section composed with itself -/
 
-/-- The fibre product of `{p = 0}` with itself is the diagonal of `ℝ × ℝ`, one-dimensional
-instead of the expected dimension `1 + 1 - 2 = 0`. -/
+/-- The fibre product of $`\{p = 0\}` with itself is the diagonal of
+$`\mathbb{R} \times \mathbb{R}`, one-dimensional instead of the expected dimension $`1 + 1 - 2 = 0`.
+-/
 theorem setOf_zeroSectionIn_zeroSectionOut_eq_range :
     {p : ℝ × ℝ | (zeroSectionIn p.1).2 = (zeroSectionOut p.2).1} = Set.range fun x ↦ (x, x) := by
   ext ⟨x, y⟩
@@ -254,9 +278,9 @@ theorem setOf_zeroSectionIn_zeroSectionOut_eq_range :
   exact ⟨fun h ↦ ⟨x, rfl, isSmoothEmbedding_zeroSectionLine.isEmbedding.injective h⟩,
     fun ⟨z, hx, hy⟩ ↦ by rw [← hx, ← hy]⟩
 
-/-- **The zero section is not transverse to itself.** At every point, the tangent lines of the two
-copies of `{p = 0}` coincide, so they do not span the tangent plane of `T*ℝ`: the transverse
-composition theorem does not apply. -/
+/-- *The zero section is not transverse to itself.* At every point, the tangent lines of the two
+copies of $`\{p = 0\}` coincide, so they do not span the tangent plane of $`T\cdot\mathbb{R}`: the
+transverse composition theorem does not apply. -/
 theorem range_mfderiv_zeroSectionLine_sup_ne_top (q : ℝ) :
     (mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) zeroSectionLine q).range ⊔
       (mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) zeroSectionLine q).range ≠ ⊤ := by
@@ -270,10 +294,11 @@ theorem range_mfderiv_zeroSectionLine_sup_ne_top (q : ℝ) :
   simpa [ContinuousLinearMap.toSpanSingleton_apply] using
     congrArg (fun φ : ℝ × (ℝ →L[ℝ] ℝ) ↦ φ.2 1) ((mfderiv_zeroSectionLine_apply q u).symm.trans hu)
 
-/-- **The excess composite of `{p = 0}` with itself is clean.** The diagonal, parametrized by
-`ℝ`, maps onto the linear fibre products of the tangent lines, every one of its tangent vectors is
-an excess direction, and its quotient by the excess directions is the point. So the composite
-`pt ⇝ pt` is the point, reached through the excess quotient `ℝ → pt`. -/
+/-- *The excess composite of $`\{p = 0\}` with itself is clean.* The diagonal, parametrized by
+$`\mathbb{R}`, maps onto the linear fibre products of the tangent lines, every one of its tangent
+vectors is an excess direction, and its quotient by the excess directions is the point. So the
+composite $`pt \rightsquigarrow pt` is the point, reached through the excess quotient
+$`\mathbb{R} \to pt`. -/
 theorem isCleanComposite_zeroSectionIn_zeroSectionOut :
     IsCleanComposite 𝓘(ℝ, PUnit.{1}) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) 𝓘(ℝ, PUnit.{1}) 𝓘(ℝ) 𝓘(ℝ)
       𝓘(ℝ) 𝓘(ℝ, PUnit.{1}) zeroSectionIn zeroSectionOut id id (fun _ ↦ PUnit.unit)
@@ -293,9 +318,9 @@ theorem isCleanComposite_zeroSectionIn_zeroSectionOut :
   mfderiv_eq_zero_iff _ _ := iff_of_true (Subsingleton.elim (α := PUnit.{1}) _ _)
     ⟨Subsingleton.elim (α := PUnit.{1}) _ _, Subsingleton.elim (α := PUnit.{1}) _ _⟩
 
-/-- **The reduced excess composite is a correspondence.** By the clean composition theorem, the
-composite of `{p = 0}` with itself, reduced by its excess directions, is a Lagrangian embedding of
-the point into `pt × pt`. -/
+/-- *The reduced excess composite is a correspondence.* By the clean composition theorem, the
+composite of $`\{p = 0\}` with itself, reduced by its excess directions, is a Lagrangian embedding
+of the point into $`pt \times pt`. -/
 theorem isLagrangianEmbedding_const_punit :
     (isNondegenerate_zero_punit.twistedProd isNondegenerate_zero_punit).IsLagrangianEmbedding
       𝓘(ℝ, PUnit.{1}) (fun _ : PUnit.{1} ↦ ((PUnit.unit : PUnit.{1}), (PUnit.unit : PUnit.{1}))) :=
@@ -307,8 +332,8 @@ theorem isLagrangianEmbedding_const_punit :
 
 /-! ### Transversality: the zero section composed with a fibre -/
 
-/-- The fibre product of `{p = 0}` with `{q = 0}` is the single point `(0, 0)`, of the expected
-dimension `1 + 1 - 2 = 0`. -/
+/-- The fibre product of $`\{p = 0\}` with $`\{q = 0\}` is the single point $`(0, 0)`, of the
+expected dimension $`1 + 1 - 2 = 0`. -/
 theorem setOf_zeroSectionIn_fiberOut_eq_singleton :
     {p : ℝ × ℝ | (zeroSectionIn p.1).2 = (fiberOut p.2).1} = {(0, 0)} := by
   ext ⟨x, y⟩
@@ -320,8 +345,8 @@ theorem setOf_zeroSectionIn_fiberOut_eq_singleton :
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- **The zero section and the cotangent fibre are transverse.** Their tangent lines span the
-tangent plane of `T*ℝ` at every point. -/
+/-- *The zero section and the cotangent fibre are transverse.* Their tangent lines span the
+tangent plane of $`T\cdot\mathbb{R}` at every point. -/
 theorem range_mfderiv_zeroSectionLine_sup_range_mfderiv_fiberLine_eq_top (q p : ℝ) :
     (mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) zeroSectionLine q).range ⊔
       (((tangentSpaceCast (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) (fiberLine p)
@@ -337,7 +362,7 @@ theorem range_mfderiv_zeroSectionLine_sup_range_mfderiv_fiberLine_eq_top (q p : 
     (mfderiv_fiberLine_apply p (v.2 1))).trans
       (Prod.ext (add_zero _) (ContinuousLinearMap.ext_ring (by simp)))
 
-/-- The transversality of `{p = 0}` and `{q = 0}`, in the form of the transverse composition
+/-- The transversality of $`\{p = 0\}` and $`\{q = 0\}`, in the form of the transverse composition
 theorem. -/
 theorem transverse_zeroSectionIn_fiberOut (p : ℝ × ℝ) :
     (mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) (fun x ↦ (zeroSectionIn x).2) p.1).range ⊔
@@ -346,9 +371,9 @@ theorem transverse_zeroSectionIn_fiberOut (p : ℝ × ℝ) :
           (mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) (fun y ↦ (fiberOut y).1) p.2)).range = ⊤ :=
   range_mfderiv_zeroSectionLine_sup_range_mfderiv_fiberLine_eq_top p.1 p.2
 
-/-- **The transverse composite is a Lagrangian immersion.** On the transverse fibre product of
-`{p = 0}` and `{q = 0}`, a zero-dimensional manifold, the composite map to `pt × pt` is a
-Lagrangian immersion, by the transverse composition theorem. -/
+/-- *The transverse composite is a Lagrangian immersion.* On the transverse fibre product of
+$`\{p = 0\}` and $`\{q = 0\}`, a zero-dimensional manifold, the composite map to $`pt \times pt` is
+a Lagrangian immersion, by the transverse composition theorem. -/
 theorem isLagrangianImmersion_relComp_zeroSectionIn_fiberOut :
     letI := transverseFiberProductChartedSpace (by simp)
       contMDiff_zeroSectionIn.snd contMDiff_fiberOut.fst fun p _ ↦

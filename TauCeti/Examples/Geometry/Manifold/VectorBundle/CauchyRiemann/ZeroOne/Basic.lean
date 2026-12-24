@@ -11,8 +11,10 @@ import TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
-# Examples: the native `(0,1)`-range bundle
+# Examples: the native $`(0,1)`-range bundle
 
 The standard and negative almost complex structures distinguish the identity from conjugation.
 The bundle clients retain zero coefficient rank, zero base dimension and an empty base. Smooth

@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: regions of the triangular lattice
 
-* **A single face.** For `R = {W(0)}`, no edge is interior, the three edges of `W(0)` are the
-  boundary edges, `∂R = {(0,0), (1,0), (1,1)}`, and the edge count reads `3 = 2·0 + 3`.
-* **The unit hexagon.** For the six faces `R₆` at the origin, the six edges at `0` are interior,
-  the six outer edges are boundary edges, `∂R₆` is the set of the six neighbours of `0`,
-  `V(R₆) ∖ ∂R₆ = {0}`, and the edge count reads `18 = 2·6 + 6`.
-* **Regions spanned by vertex sets.** `Faces({(0,0), (1,0), (1,1), (0,1)}) = {W(0), B(0)}`,
-  while `Faces({(0,0), (1,0)}) = ∅` although these two vertices are the endpoints of the edge
-  `⟨(0, 0), 0⟩` (from `(0,0)` in direction `e₁`): tilings live on sets of faces, and a vertex
-  set is used only through `Faces`.
+* *A single face.* For $`R = \{W(0)\}`, no edge is interior, the three edges of $`W(0)` are the
+  boundary edges, $`\partial R = \{(0,0), (1,0), (1,1)\}`, and the edge count reads
+  $`3 = 2\cdot0 + 3`.
+* *The unit hexagon.* For the six faces $`R_6` at the origin, the six edges at $`0` are interior,
+  the six outer edges are boundary edges, $`\partial R_6` is the set of the six neighbours of $`0`,
+  $`V(R_6) \setminus \partial R_6 = \{0\}`, and the edge count reads $`18 = 2\cdot6 + 6`.
+* *Regions spanned by vertex sets.*
+  $`\operatorname{Faces}(\{(0,0), (1,0), (1,1), (0,1)\}) = \{W(0), B(0)\}`, while
+  $`\operatorname{Faces}(\{(0,0), (1,0)\}) = \emptyset` although these two vertices are the
+  endpoints of the edge $`\langle(0, 0), 0\rangle` (from $`(0,0)` in direction $`e_1`): tilings live
+  on sets of faces, and a vertex set is used only through $`\operatorname{Faces}`.
 -/
 
 public section
@@ -27,12 +31,12 @@ namespace TauCeti.Examples.LozengeRegion
 
 open TauCeti
 
-/-! ### A single face -/
+/-! ## A single face -/
 
-/-- The white face `W(0)`. -/
+/-- The white face $`W(0)`. -/
 abbrev white₀ : TriFace := ⟨(0, 0), true⟩
 
-/-- The black face `B(0)`. -/
+/-- The black face $`B(0)`. -/
 abbrev black₀ : TriFace := ⟨(0, 0), false⟩
 
 /-- A single face has no interior edge. -/
@@ -50,7 +54,7 @@ theorem boundaryEdges_white₀ : boundaryEdges {white₀} = ↑white₀.edges :=
 theorem ncard_boundaryEdges_white₀ : (boundaryEdges {white₀}).ncard = 3 := by
   rw [boundaryEdges_white₀, Set.ncard_coe_finset, TriFace.card_edges]
 
-/-- The boundary vertices of `W(0)` are its three vertices `(0,0)`, `(1,0)`, `(1,1)`. -/
+/-- The boundary vertices of $`W(0)` are its three vertices $`(0,0)`, $`(1,0)`, $`(1,1)`. -/
 theorem boundaryVertices_white₀ : boundaryVertices {white₀} = {(0, 0), (1, 0), (1, 1)} := by
   ext ⟨x, y⟩
   simp [mem_boundaryVertices, boundaryEdges_white₀, TriEdge.endpoints_def, Prod.ext_iff]
@@ -66,7 +70,7 @@ example : 3 * ({white₀} : Finset TriFace).card =
 
 /-! ### The unit hexagon -/
 
-/-- The unit hexagon `R₆`: the six faces at the origin. -/
+/-- The unit hexagon $`R_6`: the six faces at the origin. -/
 abbrev hexagon : Finset TriFace := vertexFaces (0, 0)
 
 /-- The six edges at the origin. -/
@@ -130,14 +134,14 @@ example : 3 * hexagon.card = 2 * (interiorEdges ↑hexagon).ncard + (boundaryEdg
 
 /-! ### Regions spanned by vertex sets -/
 
-/-- The faces spanned by the four vertices of the unit square are `W(0)` and `B(0)`. -/
+/-- The faces spanned by the four vertices of the unit square are $`W(0)` and $`B(0)`. -/
 theorem facesOf_square :
     facesOf {(0, 0), (1, 0), (1, 1), (0, 1)} = {white₀, black₀} := by
   ext ⟨⟨a, b⟩, c⟩
   cases c <;> simp [mem_facesOf, or_imp, forall_and, Prod.ext_iff] <;> omega
 
-/-- The vertices `(0,0)` and `(1,0)` span no face, although they are the endpoints of the edge
-`⟨(0, 0), 0⟩` from `(0,0)` in direction `e₁`. -/
+/-- The vertices $`(0,0)` and $`(1,0)` span no face, although they are the endpoints of the edge
+$`\langle(0, 0), 0\rangle` from $`(0,0)` in direction $`e_1`. -/
 theorem facesOf_pair : facesOf {(0, 0), (1, 0)} = ∅ ∧
     (⟨(0, 0), 0⟩ : TriEdge).endpoints = s((0, 0), (1, 0)) := by
   refine ⟨?_, by simp [TriEdge.endpoints_def]⟩

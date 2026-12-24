@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Collar.VectorBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 
+set_option doc.verso true
+
 /-!
 # Constructed collar comparisons
 
 These clients obtain the comparison from the existence theorem, then evaluate its original
-fibres. The trivial line checks nonzero transport, multiplication by `i`, inverse evaluation and
+fibres. The trivial line checks nonzero transport, multiplication by $`i`, inverse evaluation and
 the zero identity. Literal rank zero, empty boundary and zero-dimensional boundary are included.
 -/
 
@@ -30,7 +32,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [T2Space ↥((𝓡∂ (n + 1)).boundary M)]
   [CompactSpace ↥((𝓡∂ (n + 1)).boundary M)]
 
-/-- The constructed line comparison sends `1` to a nonzero vector and respects `i`, while
+/-- The constructed line comparison sends $`1` to a nonzero vector and respects $`i`, while
 its actual fibrewise inverse recovers every original boundary vector. -/
 theorem exists_lineComparison (c : SmoothCollar n ∞ M) :
     ∃ (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1)

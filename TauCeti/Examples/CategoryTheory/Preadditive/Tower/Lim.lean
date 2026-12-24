@@ -9,16 +9,19 @@ public import Mathlib.Data.ZMod.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Padic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.TowerLim
 
+set_option doc.verso true
+
 /-!
-# `lim` and `lim¹` of three towers of abelian groups
+# $`\lim` and $`\lim^1` of three towers of abelian groups
 
-We compute the categorical `lim` and `lim¹` of `TauCeti.CategoryTheory.Preadditive.Tower.Lim` for
-three towers in `ModuleCat ℤ`:
+We compute the categorical $`\lim` and $`\lim^1` of
+{module}`TauCeti.CategoryTheory.Preadditive.Tower.Lim` for three towers in {lean}`ModuleCat ℤ`:
 
-* the constant tower on `A` with identity transitions has `lim ≅ A` and `lim¹ = 0`;
-* the tower `ℤ ← ℤ ← ⋯` with transitions multiplication by a prime `p` has `lim = 0` and
-  `lim¹ ≅ ℤ_[p] ⧸ ℤ`, which is not zero;
-* the tower `ℤ/ℓ ← ℤ/ℓ ← ⋯` with zero transitions is pro-zero, so `lim = lim¹ = 0`.
+* the constant tower on $`A` with identity transitions has $`\lim \cong A` and $`\lim^1 = 0`;
+* the tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with transitions multiplication by
+  a prime $`p` has $`\lim = 0` and $`\lim^1 \cong \mathbb{Z}_p / \mathbb{Z}`, which is not zero;
+* the tower $`\mathbb{Z}/\mathcal{l} \leftarrow \mathbb{Z}/\mathcal{l} \leftarrow \cdots` with zero
+  transitions is pro-zero, so $`\lim = \lim^1 = 0`.
 -/
 
 public section
@@ -39,7 +42,8 @@ example (A : ModuleCat.{0} ℤ) : IsZero ((Functor.const ℕᵒᵖ).obj A).tower
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The tower `ℤ ← ℤ ← ⋯` with transitions multiplication by a prime `p` has `lim = 0`. -/
+/-- The tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with transitions multiplication
+by a prime {lean}`p` has $`\lim = 0`. -/
 theorem isZero_towerLim_multiplicationTower :
     IsZero (ModuleTower.multiplicationTower (p : ℤ)).towerLim := by
   have hp : ¬IsUnit (p : ℤ) := fun h ↦
@@ -49,15 +53,16 @@ theorem isZero_towerLim_multiplicationTower :
     infer_instance
   exact IsZero.of_iso (ModuleCat.isZero_of_subsingleton _) (ModuleTower.towerLimIso _)
 
-/-- The tower `ℤ ← ℤ ← ⋯` with transitions multiplication by a prime `p` has
-`lim¹ ≅ ℤ_[p] ⧸ ℤ`. -/
+/-- The tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with transitions multiplication
+by a prime {lean}`p` has $`\lim^1 \cong \mathbb{Z}_p / \mathbb{Z}`. -/
 noncomputable def towerLimOneMultiplicationTowerIso :
     (ModuleTower.multiplicationTower (p : ℤ)).towerLimOne ≅
       ModuleCat.of ℤ (ℤ_[p] ⧸ (Int.castAddHom ℤ_[p]).range) :=
   ModuleTower.towerLimOneIso _ ≪≫
     (ModuleTower.limOneMultiplicationTowerEquiv p).toIntLinearEquiv.toModuleIso
 
-/-- The tower `ℤ ← ℤ ← ⋯` with transitions multiplication by a prime `p` has `lim¹ ≠ 0`. -/
+/-- The tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with transitions multiplication
+by a prime {lean}`p` has $`\lim^1 \ne 0`. -/
 theorem not_isZero_towerLimOne_multiplicationTower :
     ¬IsZero (ModuleTower.multiplicationTower (p : ℤ)).towerLimOne := fun h ↦
   not_subsingleton (ModuleTower.multiplicationTower (p : ℤ)).limOne <|
@@ -65,11 +70,12 @@ theorem not_isZero_towerLimOne_multiplicationTower :
 
 variable (ℓ : ℕ)
 
-/-- The tower `ℤ/ℓ ← ℤ/ℓ ← ⋯` with zero transitions. -/
+/-- The tower $`\mathbb{Z}/\mathcal{l} \leftarrow \mathbb{Z}/\mathcal{l} \leftarrow \cdots` with
+zero transitions. -/
 noncomputable abbrev zeroTower : ModuleTower.{0} ℤ :=
   Functor.ofOpSequence (X := fun _ ↦ ModuleCat.of ℤ (ZMod ℓ)) fun _ ↦ 0
 
-/-- The tower `ℤ/ℓ` with zero transitions is pro-zero. -/
+/-- The tower $`\mathbb{Z}/\mathcal{l}` with zero transitions is pro-zero. -/
 theorem isProZero_zeroTower : (zeroTower ℓ).IsProZero :=
   (Functor.isProZero_iff _).2 fun j ↦
     ⟨op (j.unop + 1), (homOfLE (Nat.le_succ j.unop)).op, Functor.ofOpSequence_map_homOfLE_succ _ _⟩

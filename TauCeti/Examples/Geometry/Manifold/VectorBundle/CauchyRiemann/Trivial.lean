@@ -10,15 +10,17 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.AlmostComple
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugate coefficients on the plane, bordered disc, and torus
 
-The coefficient `conj σ • η` gives a real Cauchy–Riemann operator on the native trivial line
-bundle whenever `η` is a `(0,1)`-form. These examples specialize all four decomposition laws to
-the plane, open planar domains, the closed disc with its bordered Cayley atlas, and the square
-torus. The closed-disc coefficient is expressed in the preferred tangent model; its fibrewise
-properties require no assertion that this choice of covectors is a smooth section. The torus
-coefficient is its native `dzbar`.
+The coefficient $`\operatorname{conj}(\sigma) \cdot \eta` gives a real Cauchy–Riemann operator on
+the native trivial line bundle whenever $`\eta` is a $`(0,1)`-form. These examples specialize all
+four decomposition laws to the plane, open planar domains, the closed disc with its bordered Cayley
+atlas, and the square torus. The closed-disc coefficient is expressed in the preferred tangent
+model; its fibrewise properties require no assertion that this choice of covectors is a smooth
+section. The torus coefficient is its native {name}`TauCeti.UnitAddTorus.dzbar`.
 -/
 
 public section
@@ -66,7 +68,7 @@ private theorem torus_dzbar_zeroOne (x : UnitAddCircle × UnitAddCircle) :
 
 section Plane
 
-/-- The conjugate-coefficient operator on the plane `ℂ`. -/
+/-- The conjugate-coefficient operator on the plane $`\mathbb{C}`. -/
 def operatorPlane (σ : ℂ → ℂ) (x : ℂ) : TangentSpace (𝓘(ℝ, ℂ)) x →L[ℝ] ℂ :=
   (ofComplexManifold ℂ ℂ).dbarFunction σ x + conj (σ x) • (modelDzbar (I := 𝓘(ℝ, ℂ))) x
 
@@ -100,7 +102,7 @@ section OpenDomain
 
 variable {U : TopologicalSpace.Opens ℂ}
 
-/-- The conjugate-coefficient operator on an open subset `U` of `ℂ`. -/
+/-- The conjugate-coefficient operator on an open subset {lean}`U` of $`\mathbb{C}`. -/
 def operatorOpenDomain (σ : U → ℂ) (x : U) : TangentSpace (𝓘(ℝ, ℂ)) x →L[ℝ] ℂ :=
   (ofComplexManifold ℂ U).dbarFunction σ x + conj (σ x) • (modelDzbar (I := 𝓘(ℝ, ℂ))) x
 

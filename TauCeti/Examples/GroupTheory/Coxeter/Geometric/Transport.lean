@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.GroupTheory.Coxeter.Geometric.Transport
 public import TauCeti.GroupTheory.Coxeter.Graph
 
+set_option doc.verso true
+
 /-!
 # Faithfulness and transport of the geometric representation in small cases
 
@@ -17,16 +19,17 @@ These checks run the faithfulness and transport API of the geometric representat
 system on small examples.
 
 * With no generators the group is trivial and acts faithfully on the zero space. In rank one the
-  simple reflection acts on `Fin 1 → ℝ` by `-1`, which is not the identity.
-* For an infinite entry the Gram matrix of the two simple roots is `!![1, -1; -1, 1]`, of
-  determinant zero, yet `(sᵢ sⱼ)ⁿ` sends `αᵢ` to `(2 n + 1) αᵢ + 2 n αⱼ`.
-* Reindexing `A₂` by its transposition `Equiv.swap 0 1` sends `α₀` to `α₁`, and conjugates `σ₀`
-  to the reflection `σ'₁` of the reindexed system, not to `σ'₀`. For `w = s₀ s₁` both sides of
-  the transport equation send `α₀` to `α'₀`.
-* For three orthogonal nodes and the cycle `e = (0 1 2)`, the inverse of
-  `CoxeterMatrix.reindexGroupEquiv` sends generator `0` to generator `1`, while the forward map
-  sends the reindexed generator `0` to the original generator `2`.
-* For the parabolic subset `{i}`, extension by zero intertwines the reflections. For the empty
+  simple reflection acts on {lean}`Fin 1 → ℝ` by $`-1`, which is not the identity.
+* For an infinite entry the Gram matrix of the two simple roots is {lean}`!![1, -1; -1, 1]`, of
+  determinant zero, yet $`(s_i s_j)^n` sends $`\alpha_i` to $`(2 n + 1) \alpha_i + 2 n \alpha_j`.
+* Reindexing $`A_2` by its transposition {lean}`Equiv.swap 0 1` sends $`\alpha_0` to $`\alpha_1`,
+  and conjugates $`\sigma_0` to the reflection $`\sigma'_1` of the reindexed system, not to
+  $`\sigma'_0`. For $`w = s_0 s_1` both sides of the transport equation send $`\alpha_0` to
+  $`\alpha'_0`.
+* For three orthogonal nodes and the cycle $`e = (0\ 1\ 2)`, the inverse of
+  {name}`CoxeterMatrix.reindexGroupEquiv` sends generator $`0` to generator $`1`, while the forward
+  map sends the reindexed generator $`0` to the original generator $`2`.
+* For the parabolic subset $`\{i\}`, extension by zero intertwines the reflections. For the empty
   subset it is the zero map out of the zero space, and for the full subset it is the coordinate
   equivalence.
 -/
@@ -37,7 +40,7 @@ open Real
 
 namespace TauCeti
 
-/-! ### Empty index set and rank one -/
+/-! ## Empty index set and rank one -/
 
 /-- With no generators the Coxeter group is trivial, the representation space is zero, and the
 geometric representation is injective. -/
@@ -107,7 +110,7 @@ example (h : M i j = 0) :
 
 end Infinite
 
-/-! ### Reindexing `A₂` by its transposition -/
+/-! ### Reindexing $`A_2` by its transposition -/
 
 section ReindexA₂
 

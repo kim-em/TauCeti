@@ -10,37 +10,47 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Cat
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Comparison
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Expansion
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Extraction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kelly–Street isomorphism on currying adjunctions
 
-In the strict 2-category `Cat.{u, u + 1}`, Bhavik Mehta's currying adjunctions
-`Types.tensorProductAdjunction A : tensorLeft A ⊣ coyoneda.obj (Opposite.op A)`
-supply non-identity specified vertical adjunctions whose composition is strictly
-associative and unital on full adjunction data, including units and counits.
+In the strict 2-category {name}`CategoryTheory.Cat` at universe levels $`u` and $`u + 1`, Bhavik
+Mehta's currying adjunctions
+{name (full := CategoryTheory.Types.tensorProductAdjunction)}`Types.tensorProductAdjunction` $`A` :
+{name (full := CategoryTheory.MonoidalCategory.tensorLeft)}`tensorLeft` $`A` ⊣
+{name (full := CategoryTheory.coyoneda)}`coyoneda`.obj ({name}`Opposite.op` $`A`) supply
+non-identity specified vertical adjunctions whose composition is strictly associative and unital on
+full adjunction data, including units and counits.
 
-On squares between `tensorLeft` functors induced by functions `h : B × M → N × A`,
-we compute the Kelly–Street double isomorphism `ordinaryMatesDoubleIso`, both identity
-squares, both pastings (horizontal and vertical, with reversed right-adjoint order),
-a `2 × 2` middle-four interchange grid, and agreement with both extraction and expansion
-of the general represented mates isomorphism `representedMatesDoubleIso`. Concrete natural-number
-evaluations confirm non-degeneracy. A final section transports the same currying data
-along Adam Topaz's `ULiftHomULiftCategory.equiv` to verify that Mathlib's
-`CategoryTheory.mateEquiv` (in `Mathlib.CategoryTheory.Adjunction.Mates`, by Bhavik Mehta,
-Emily Riehl, and Joël Riou) retains eight independent universe parameters while matching the
-fixed-`Cat` formula.
+On squares between {name (full := CategoryTheory.MonoidalCategory.tensorLeft)}`tensorLeft` functors
+induced by functions $`h : B \times M \to N \times A`, we compute the Kelly–Street double
+isomorphism {name (full := TauCeti.Bicategory.ordinaryMatesDoubleIso)}`ordinaryMatesDoubleIso`, both
+identity squares, both pastings (horizontal and vertical, with reversed right-adjoint order), a
+$`2 \times 2` middle-four interchange grid, and agreement with both extraction and expansion of the
+general represented mates isomorphism
+{name (full := TauCeti.Bicategory.representedMatesDoubleIso)}`representedMatesDoubleIso`. Concrete
+natural-number evaluations confirm non-degeneracy. A final section transports the same currying data
+along Adam Topaz's
+{name (full := CategoryTheory.ULiftHomULiftCategory.equiv)}`ULiftHomULiftCategory.equiv` to verify
+that Mathlib's {name}`CategoryTheory.mateEquiv` (in
+{module}`Mathlib.CategoryTheory.Adjunction.Mates`, by Bhavik Mehta, Emily Riehl, and Joël Riou)
+retains eight independent universe parameters while matching the
+fixed-{name (full := CategoryTheory.Cat)}`Cat` formula.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2.
 * E. Cheng, N. Gurski and E. Riehl, *Cyclic multicategories, multivariable adjunctions
-  and mates*, Journal of K-Theory **13** (2014), Definition 1.1 and Theorem 1.2.
-* Bhavik Mehta, Emily Riehl, and Joël Riou's `CategoryTheory.mateEquiv` in
-  `Mathlib.CategoryTheory.Adjunction.Mates`, Joël Riou's
-  `CategoryTheory.Bicategory.toNatTrans_mateEquiv`, and Jakob von Raumer and Joël Riou's
-  `CategoryTheory.TwoSquare` in Mathlib.
-* Adam Topaz's `CategoryTheory.ULiftHomULiftCategory.equiv` in Mathlib.
+  and mates*, Journal of K-Theory *13* (2014), Definition 1.1 and Theorem 1.2.
+* Bhavik Mehta, Emily Riehl, and Joël Riou's {name}`CategoryTheory.mateEquiv` in
+  {module}`Mathlib.CategoryTheory.Adjunction.Mates`, Joël Riou's
+  {name}`CategoryTheory.Bicategory.toNatTrans_mateEquiv`, and Jakob von Raumer and Joël Riou's
+  {name}`CategoryTheory.TwoSquare` in Mathlib.
+* Adam Topaz's {name}`CategoryTheory.ULiftHomULiftCategory.equiv` in Mathlib.
 -/
 
 public section
@@ -54,16 +64,16 @@ section CurryingAdjunctions
 
 universe u
 
-/-- The category of types in universe `u`, viewed as an object of `Cat.{u, u + 1}`. -/
+/-- The category of types in universe $`u`, viewed as an object of {lean}`Cat.{u, u + 1}`. -/
 abbrev typeCat : Cat.{u, u + 1} := Cat.of (Type u)
 
-/-- Left product with `A : Type u` as a 1-cell in `Cat.{u, u + 1}`. -/
+/-- Left product with {lean}`A : Type u` as a 1-cell in {lean}`Cat.{u, u + 1}`. -/
 @[expose]
 noncomputable def tensorLeftHom (A : Type u) : typeCat.{u} ⟶ typeCat.{u} :=
   (MonoidalCategory.tensorLeft A).toCatHom
 
-/-- The currying adjunction `(A × -) ⊣ (A → -)` as a specified vertical edge in
-`Cat.{u, u + 1}`. -/
+/-- The currying adjunction $`(A \times -) \dashv (A \to -)` as a specified vertical edge in
+{lean}`Cat.{u, u + 1}`. -/
 @[expose]
 noncomputable def curryingAdj (A : Type u) : Adj.Hom typeCat.{u} typeCat.{u} :=
   Adj.Hom.mk (Types.tensorProductAdjunction A).toCat
@@ -110,7 +120,7 @@ example (A B C : Type u) :
     (fun f : (⟨typeCat.{u}⟩ : Adj Cat.{u, u + 1}) ⟶ ⟨typeCat.{u}⟩ ↦ f.adj.counit)
     (Adj.assoc (curryingAdj A) (curryingAdj B) (curryingAdj C))
 
-/-- The currying adjunction for `Bool` is not the identity adjunction. -/
+/-- The currying adjunction for {name}`Bool` is not the identity adjunction. -/
 theorem curryingAdj_bool_ne_id :
     (curryingAdj Bool : (⟨typeCat.{0}⟩ : Adj Cat.{0, 1}) ⟶ ⟨typeCat.{0}⟩) ≠
       𝟙 (⟨typeCat.{0}⟩ : Adj Cat.{0, 1}) := by
@@ -129,8 +139,9 @@ section ParametricSquares
 
 universe u
 
-/-- Natural transformation `(B × M × X) → (N × A × X)` induced by a map
-`h : B × M → N × A`, forming a left-adjoint `TwoSquare` between currying functors. -/
+/-- Natural transformation $`(B \times M \times X) \to (N \times A \times X)` induced by a map
+$`h : B \times M \to N \times A`, forming a left-adjoint {name}`TwoSquare` between currying
+functors. -/
 def curryingNatTrans {A B M N : Type u} (h : B × M → N × A) :
     TwoSquare (MonoidalCategory.tensorLeft M) (MonoidalCategory.tensorLeft A)
       (MonoidalCategory.tensorLeft B) (MonoidalCategory.tensorLeft N) where
@@ -139,21 +150,21 @@ def curryingNatTrans {A B M N : Type u} (h : B × M → N × A) :
     (q.1, q.2, p.2.2)
   naturality _ _ _ := rfl
 
-/-- Evaluate `curryingNatTrans h` at an object `X` and tuple `(b, m, x)`. -/
+/-- Evaluate {lean}`curryingNatTrans h` at an object {lean}`X` and tuple $`(b, m, x)`. -/
 @[simp]
 theorem curryingNatTrans_app {A B M N X : Type u} (h : B × M → N × A)
     (b : B) (m : M) (x : X) :
     dsimp% (curryingNatTrans h).app X (b, m, x) = ((h (b, m)).1, (h (b, m)).2, x) := by
   rfl
 
-/-- View `curryingNatTrans h` as a cell in `ordinaryLeftAdjointDoubleCategory Cat`. -/
+/-- View {lean}`curryingNatTrans h` as a cell in {lean}`ordinaryLeftAdjointDoubleCategory Cat`. -/
 noncomputable def curryingSquare {A B M N : Type u} (h : B × M → N × A) :
     (ordinaryLeftAdjointDoubleCategory Cat.{u, u + 1}).Cell
       (tensorLeftHom M) (tensorLeftHom N) (curryingAdj A) (curryingAdj B) :=
   (ordinaryLeftAdjointDoubleCategory.cellEquiv (tensorLeftHom M) (tensorLeftHom N)
     (curryingAdj A) (curryingAdj B)).symm (curryingNatTrans h).toCatHom₂
 
-/-- Evaluating `curryingSquare h` as an ambient 2-cell recovers `curryingNatTrans h`. -/
+/-- Evaluating {lean}`curryingSquare h` as an ambient 2-cell recovers {lean}`curryingNatTrans h`. -/
 @[simp]
 theorem cellEquiv_curryingSquare {A B M N : Type u} (h : B × M → N × A) :
     ordinaryLeftAdjointDoubleCategory.cellEquiv (tensorLeftHom M) (tensorLeftHom N)
@@ -202,7 +213,7 @@ private theorem mateEquiv_curryingNatTrans_app {A B M N Y : Type u} (h : B × M 
     (CategoryTheory.mateEquiv_counit (Types.tensorProductAdjunction A)
       (Types.tensorProductAdjunction B) (curryingNatTrans h) Y)
 
-/-- Component formula for the Kelly–Street mate of `curryingSquare h`. -/
+/-- Component formula for the Kelly–Street mate of {lean}`curryingSquare h`. -/
 theorem ordinaryMates_curryingSquare_app {A B M N Y : Type u} (h : B × M → N × A) :
     ((ordinaryMatesDoubleIso Cat.{u, u + 1}).hom.map (curryingSquare h)).toNatTrans.app Y =
       TypeCat.ofHom fun p : M × (A ⟶ Y) ↦
@@ -340,8 +351,8 @@ example {A B C M₁ M₂ N₁ N₂ : Type u} (h₁ : B × M₁ → N₁ × A) (h
               (curryingSquare h₂)))) :=
   expandOrdinaryIso_hom_map_representedMates_map _
 
-/-- Horizontal identity squares under `ordinaryMatesDoubleIso` evaluate to the identity
-on `A ⟶ Y`. -/
+/-- Horizontal identity squares under {name}`ordinaryMatesDoubleIso` evaluate to the identity
+on $`A \longrightarrow Y`. -/
 theorem ordinaryMates_hId_curryingAdj_app {A Y : Type u} :
     ((ordinaryMatesDoubleIso Cat.{u, u + 1}).hom.map
       ((ordinaryLeftAdjointDoubleCategory Cat.{u, u + 1}).hId
@@ -360,8 +371,8 @@ theorem ordinaryMates_hId_curryingAdj_app {A Y : Type u} :
   refine ConcreteCategory.hom_ext (C := Type u) _ _ fun g ↦ ?_
   simp
 
-/-- Vertical identity squares under `ordinaryMatesDoubleIso` evaluate to the identity on
-`M × X`. -/
+/-- Vertical identity squares under {name}`ordinaryMatesDoubleIso` evaluate to the identity on
+$`M \times X`. -/
 theorem ordinaryMates_vId_tensorLeft_app {M X : Type u} :
     ((ordinaryMatesDoubleIso Cat.{u, u + 1}).hom.map
       ((ordinaryLeftAdjointDoubleCategory Cat.{u, u + 1}).vId
@@ -380,7 +391,7 @@ theorem ordinaryMates_vId_tensorLeft_app {M X : Type u} :
   refine ConcreteCategory.hom_ext (C := Type u) _ _ fun p ↦ ?_
   simp
 
-/-- Horizontal pasting of two currying squares under `ordinaryMatesDoubleIso`, computed
+/-- Horizontal pasting of two currying squares under {name}`ordinaryMatesDoubleIso`, computed
 at each component. -/
 theorem ordinaryMates_hComp_curryingSquare_app {A B C M₁ M₂ N₁ N₂ Y : Type u}
     (h₁ : B × M₁ → N₁ × A) (h₂ : C × M₂ → N₂ × B) :
@@ -423,7 +434,7 @@ theorem ordinaryMates_hComp_curryingSquare_app {A B C M₁ M₂ N₁ N₂ Y : Ty
   rw [CategoryTheory.whiskerLeft_apply]
   simp only [TypeCat.hom_ofHom, TypeCat.Fun.coe_mk]
 
-/-- Vertical pasting of two currying squares under `ordinaryMatesDoubleIso`, exhibiting the
+/-- Vertical pasting of two currying squares under {name}`ordinaryMatesDoubleIso`, exhibiting the
 reversed composition of right adjoints. -/
 theorem ordinaryMates_vComp_curryingSquare_app {A₁ A₂ B₁ B₂ M N P Y : Type u}
     (h₁ : B₁ × M → N × A₁) (h₃ : B₂ × N → P × A₂) :
@@ -491,16 +502,16 @@ end ParametricSquares
 
 section ConcreteNatComputations
 
-/-- First concrete transition map on `ℕ × ℕ`. -/
+/-- First concrete transition map on $`\mathbb{N} \times \mathbb{N}`. -/
 def map₁ : ℕ × ℕ → ℕ × ℕ := fun p ↦ (2 * p.1 + p.2, p.1 + 3 * p.2)
 
-/-- Second concrete transition map on `ℕ × ℕ`. -/
+/-- Second concrete transition map on $`\mathbb{N} \times \mathbb{N}`. -/
 def map₂ : ℕ × ℕ → ℕ × ℕ := fun p ↦ (p.1 + 5 * p.2, 7 * p.1 + p.2)
 
-/-- Third concrete transition map on `ℕ × ℕ`. -/
+/-- Third concrete transition map on $`\mathbb{N} \times \mathbb{N}`. -/
 def map₃ : ℕ × ℕ → ℕ × ℕ := fun p ↦ (p.1 + 11 * p.2, 13 * p.1 + p.2)
 
-/-- Evaluate the Kelly–Street mate of `curryingSquare map₁` on concrete natural numbers. -/
+/-- Evaluate the Kelly–Street mate of {lean}`curryingSquare map₁` on concrete natural numbers. -/
 theorem concrete_mate_value :
     (TypeCat.Hom.hom (X := ℕ × (ℕ ⟶ ℕ)) (Y := ℕ ⟶ ℕ × ℕ)
       (((ordinaryMatesDoubleIso Cat.{0, 1}).hom.map (curryingSquare map₁)).toNatTrans.app ℕ)
@@ -508,8 +519,8 @@ theorem concrete_mate_value :
   rw [ordinaryMates_curryingSquare_app]
   decide
 
-/-- Evaluate horizontal pasting of `curryingSquare map₁` and `curryingSquare map₂` under
-`ordinaryMatesDoubleIso`. -/
+/-- Evaluate horizontal pasting of {lean}`curryingSquare map₁` and {lean}`curryingSquare map₂` under
+{name}`ordinaryMatesDoubleIso`. -/
 theorem concrete_hComp_mate_value :
     (TypeCat.Hom.hom (X := ℕ × ℕ × (ℕ ⟶ ℕ)) (Y := ℕ ⟶ ℕ × ℕ × ℕ)
       (((ordinaryMatesDoubleIso Cat.{0, 1}).hom.map
@@ -519,8 +530,8 @@ theorem concrete_hComp_mate_value :
   rw [ordinaryMates_hComp_curryingSquare_app]
   decide
 
-/-- Evaluate vertical pasting of `curryingSquare map₁` and `curryingSquare map₃` under
-`ordinaryMatesDoubleIso`. -/
+/-- Evaluate vertical pasting of {lean}`curryingSquare map₁` and {lean}`curryingSquare map₃` under
+{name}`ordinaryMatesDoubleIso`. -/
 theorem concrete_vComp_mate_value :
     ((TypeCat.Hom.hom (X := ℕ × (ℕ ⟶ (ℕ ⟶ ℕ))) (Y := ℕ ⟶ (ℕ ⟶ ℕ × ℕ))
       (((ordinaryMatesDoubleIso Cat.{0, 1}).hom.map
@@ -531,8 +542,8 @@ theorem concrete_vComp_mate_value :
   rw [ordinaryMates_vComp_curryingSquare_app]
   decide
 
-/-- The mates of `curryingSquare map₁` and `curryingSquare map₂` differ, as evaluation
-at `(1, 10 * · + 1)` and `2` shows. -/
+/-- The mates of {lean}`curryingSquare map₁` and {lean}`curryingSquare map₂` differ, as evaluation
+at $`(1, 10 \cdot \cdot + 1)` and $`2` shows. -/
 theorem concrete_mates_ne :
     (ordinaryMatesDoubleIso Cat.{0, 1}).hom.map (curryingSquare map₁) ≠
       (ordinaryMatesDoubleIso Cat.{0, 1}).hom.map (curryingSquare map₂) := by
@@ -553,19 +564,20 @@ universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 attribute [local instance] CategoryTheory.uliftCategory
 
-/-- Lift `Type 0` to independent object universe `max 1 u` and morphism universe `v`. -/
+/-- Lift {lean}`Type 0` to independent object universe {forward_lean}`max 1 u` and morphism universe
+$`v`. -/
 abbrev liftedType.{v, u} : Type (max 1 u) := ULiftHom.{v} (ULift.{u} (Type 0))
 
-/-- Category instance on `liftedType.{v, u}` with morphism universe `v`. -/
+/-- Category instance on {forward_lean}`liftedType.{v, u}` with morphism universe $`v`. -/
 scoped instance liftedTypeCategory : Category.{v} liftedType.{v, u} :=
   ULiftHom.category
 
-/-- Categorical equivalence between `Type 0` and `liftedType.{v, u}`. -/
+/-- Categorical equivalence between {lean}`Type 0` and {forward_lean}`liftedType.{v, u}`. -/
 @[expose]
 noncomputable def liftedTypeEquiv.{v, u} : Type 0 ≌ liftedType.{v, u} :=
   ULiftHomULiftCategory.equiv.{v, u} (Type 0)
 
-/-- Transport left tensoring by `M : Type 0` across two independent lifted type categories. -/
+/-- Transport left tensoring by {lean}`M : Type 0` across two independent lifted type categories. -/
 @[expose]
 noncomputable def liftedTensorLeft.{va, vb, ua, ub} (M : Type 0) :
     liftedType.{va, ua} ⥤ liftedType.{vb, ub} :=
@@ -583,7 +595,7 @@ noncomputable def liftedCurryingAdj.{va, vb, ua, ub} (A : Type 0) :
   (liftedTypeEquiv.{va, ua}.symm.toAdjunction.comp (Types.tensorProductAdjunction A)).comp
     liftedTypeEquiv.{vb, ub}.toAdjunction
 
-/-- `liftedCurryingAdj A` is the composite of `Types.tensorProductAdjunction A` with the
+/-- {lean}`liftedCurryingAdj A` is the composite of {lean}`Types.tensorProductAdjunction A` with the
 source and target universe-lifting equivalences. -/
 theorem liftedCurryingAdj_eq.{va, vb, ua, ub} (A : Type 0) :
     liftedCurryingAdj.{va, vb, ua, ub} A =
@@ -591,7 +603,7 @@ theorem liftedCurryingAdj_eq.{va, vb, ua, ub} (A : Type 0) :
         liftedTypeEquiv.{vb, ub}.toAdjunction := by
   rfl
 
-/-- Transport `curryingNatTrans h` across four categories with independent universe levels. -/
+/-- Transport {lean}`curryingNatTrans h` across four categories with independent universe levels. -/
 noncomputable def liftedCurryingNatTrans.{va, vb, vc, vd, ua, ub, uc, ud}
     {A B M N : Type 0} (h : B × M → N × A) :
     TwoSquare (liftedTensorLeft.{va, vb, ua, ub} M)
@@ -604,7 +616,7 @@ noncomputable def liftedCurryingNatTrans.{va, vb, vc, vd, ua, ub, uc, ud}
     (Functor.whiskerLeft liftedTypeEquiv.{va, ua}.inverse (curryingNatTrans h))
     liftedTypeEquiv.{vd, ud}.functor
 
-/-- Component formula for `liftedCurryingNatTrans h`. -/
+/-- Component formula for {lean}`liftedCurryingNatTrans h`. -/
 @[simp]
 theorem liftedCurryingNatTrans_app.{va, vb, vc, vd, ua, ub, uc, ud}
     {A B M N : Type 0} (h : B × M → N × A) (X : liftedType.{va, ua}) :
@@ -654,8 +666,8 @@ private theorem liftedTypeEquiv_inverse_map_liftedCurryingAdj_counit_app.{va, vb
     liftedTypeEquiv_inverse_map_functor_map, Category.id_comp]
 
 /-- Across four categories with eight independent universe parameters, the mate component,
-transported back to `Type 0`, sends `p` and `b` to
-`((h (b, p.1)).1, p.2 (h (b, p.1)).2)`. -/
+transported back to {lean}`Type 0`, sends $`p` and $`b` to
+{lean}`fun (b : B) (p : M × (A → Y)) => ((h (b, p.1)).1, p.2 (h (b, p.1)).2)`. -/
 theorem independentUniverse_mateEquiv_app {A B M N Y : Type 0} (h : B × M → N × A) :
     liftedTypeEquiv.{v₂, u₂}.inverse.map
       ((CategoryTheory.mateEquiv
@@ -683,8 +695,8 @@ theorem independentUniverse_mateEquiv_app {A B M N Y : Type 0} (h : B × M → N
       liftedTypeEquiv_inverse_map_liftedCurryingAdj_counit_app]
   exact currying_mate_app_of_counit h _ (by exact hc)
 
-/-- The component of `CategoryTheory.mateEquiv` across eight independent universes matches
-`ordinaryMatesDoubleIso` in fixed `Cat.{0, 1}`. -/
+/-- The component of {name}`CategoryTheory.mateEquiv` across eight independent universes matches
+{name}`ordinaryMatesDoubleIso` in fixed {lean}`Cat.{0, 1}`. -/
 theorem independentUniverse_mateEquiv_app_eq_ordinaryMates_app {A B M N Y : Type 0}
     (h : B × M → N × A) :
     TypeCat.Hom.hom (X := M × (A ⟶ Y)) (Y := B ⟶ N × Y)

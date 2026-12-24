@@ -10,17 +10,20 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
+set_option doc.verso true
+
 /-!
-# Growth of the spatial derivative for `∂ₜu − x ∂ₓu = 0`
+# Growth of the spatial derivative for $`\partial_t u - x \partial_x u = 0`
 
-An example showing that bounds on higher derivatives of solutions must depend on the derivatives
-of the coefficients. For the scalar system
-`∂ₜu − x ∂ₓu = 0` (`A⁰ = 1`, `A¹(t, x) = −x`, `B = 0`, so `sup |∂ₓA¹| = 1`) and `u₀` of class `C¹`,
-`u(t, x) = u₀(x eᵗ)` is a classical solution, and its spatial derivative at `x = 0` is
-`∂ₓu(t, 0) = eᵗ u₀'(0)`: it grows at the rate `1`, although the coefficient vanishes at `x = 0`.
+An example showing that bounds on higher derivatives of solutions must depend on the derivatives of
+the coefficients. For the scalar system $`\partial_t u - x \partial_x u = 0` ($`A^0 = 1`,
+$`A^1(t, x) = -x`, $`B = 0`, so $`\sup |\partial_x A^1| = 1`) and $`u_0` of class $`C^1`,
+$`u(t, x) = u_0(x e^t)` is a classical solution, and its spatial derivative at $`x = 0` is
+$`\partial_x u(t, 0) = e^t u_0'(0)`: it grows at the rate $`1`, although the coefficient vanishes at
+$`x = 0`.
 
-The coefficient `−x` used here is unbounded, unlike a bounded cut-off of it. It agrees with any
-such cut-off near `x = 0`, which is where the growth is computed.
+The coefficient $`-x` used here is unbounded, unlike a bounded cut-off of it. It agrees with any
+such cut-off near $`x = 0`, which is where the growth is computed.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Set
 
 namespace TauCeti.SymmetricHyperbolic.Examples
 
-/-- The scalar system `∂ₜu − x ∂ₓu = 0`. -/
+/-- The scalar system $`\partial_t u - x \partial_x u = 0`. -/
 noncomputable def dilationSystem : LinearSystem 1 1 :=
   ⟨fun _ _ ↦ 1, fun _ _ x ↦ (-x 0) • 1, fun _ _ ↦ 0⟩
 

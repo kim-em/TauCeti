@@ -16,46 +16,57 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Symplectic.ExistsCompatible
 import TauCeti.Geometry.Symplectic.Manifold.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: Darboux charts in the plane and in `ℝ⁴`
+# Examples: Darboux charts in the plane and in $`\mathbb{R}^4`
 
 Three explicit two-forms test the statement of Darboux's theorem
-(`TauCeti.SmoothTwoForm.exists_darbouxChart_of_nondegenerate_of_isInteriorPoint`): a chart
-centred at `x₀`, pulling a constant symplectic form back to the given form, exists around an
-interior point `x₀` at which a closed two-form is nondegenerate.
+({name}`TauCeti.SmoothTwoForm.exists_darbouxChart_of_nondegenerate_of_isInteriorPoint`): a chart
+centred at $`x_0`, pulling a constant symplectic form back to the given form, exists around an
+interior point $`x_0` at which a closed two-form is nondegenerate.
 
-* **The area form.** On the plane `ℝ × ℝ` the area form `dx ∧ dy` is the constant form of the
-  standard symplectic form `stdSymplecticForm`, `(u, w) ↦ u₁ w₂ - u₂ w₁`, and the identity is a
-  Darboux chart for it at the origin, with `dx ∧ dy` itself as the model form. Its standard model
-  has `m = 1`: Darboux's theorem gives a chart into
-  `EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)`
-  (`exists_standardDarbouxChart_constSmooth_stdSymplecticForm`).
-* **A Darboux chart need not be linear.** The form `eˣ dx ∧ dy` (`expAreaForm`) is closed, being
-  of top degree, and the chart `(x, y) ↦ (eˣ - 1, y)` (`expChart`), a diffeomorphism of the plane
-  onto the half-plane `u > -1` sending the origin to the origin, pulls `dx ∧ dy` back to it
-  (`eval₂_expAreaForm_eq_mvfderiv_expChart`). So `eˣ dx ∧ dy` is symplectic
-  (`isSymplectic_expAreaForm`). No linear map pulls a constant form back to `eˣ dx ∧ dy` on any
-  neighbourhood of the origin, since pulled back by a linear map a constant form stays constant
-  while `eˣ` does not (`not_exists_continuousLinearMap_eventually_eval₂_expAreaForm_eq`): a
-  version of Darboux's theorem returning only linear charts would fail here.
-* **Nondegeneracy at the point is needed.** On `ℝ⁴`, written `(ℝ × ℝ) × (ℝ × ℝ)` with coordinates
-  `((x₁, x₂), (x₃, x₄))`, the form `x₁ dx₁ ∧ dx₂ + dx₃ ∧ dx₄` (`degenerateForm`) is closed: it is
-  the pullback of the constant form `dy₁ ∧ dy₂ + dy₃ ∧ dy₄` along
-  `((x₁, x₂), (x₃, x₄)) ↦ ((x₁² / 2, x₂), (x₃, x₄))`, since `d (x₁² / 2) = x₁ dx₁`. It is
-  nondegenerate exactly off the hyperplane `x₁ = 0`
-  (`nondegenerate_bilinFormAt_degenerateForm_iff`), so no Darboux chart exists around the origin
-  (`not_exists_darbouxChart_degenerateForm`): a chart pulling back a constant symplectic form
-  forces nondegeneracy on its source
-  (`TauCeti.SmoothTwoForm.nondegenerate_bilinFormAt_of_darbouxChart`). Closedness alone does not
-  suffice, and the pointwise nondegeneracy hypothesis excludes this form.
-* **Odd dimensions.** The odd-dimensional space `ℝ × ℝ × ℝ` carries no nondegenerate two-form at
-  all (`not_isNondegenerate_prod_prod`), since a symplectic vector space has even
-  dimension.
+* *The area form.* On the plane $`\mathbb{R} \times \mathbb{R}` the area form $`dx \land dy` is the
+  constant form of the standard symplectic form {name}`TauCeti.stdSymplecticForm`,
+  $`(u, w) \mapsto u_1 w_2 - u_2 w_1`, and the identity is a Darboux chart for it at the origin,
+  with $`dx \land dy` itself as the model form. Its standard model has $`m = 1`: Darboux's theorem
+  gives a chart into {lean}`EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)`
+  ({forward (full := TauCeti.Examples.Darboux.exists_standardDarbouxChart_constSmooth_stdSymplecticForm)}`exists_standardDarbouxChart_constSmooth_stdSymplecticForm`).
+* *A Darboux chart need not be linear.* The form $`e^x dx \land dy`
+  ({forward (full := TauCeti.Examples.Darboux.expAreaForm)}`expAreaForm`) is closed, being of top
+  degree, and the chart $`(x, y) \mapsto (e^x - 1, y)`
+  ({forward (full := TauCeti.Examples.Darboux.expChart)}`expChart`), a diffeomorphism of the plane
+  onto the half-plane $`u > -1` sending the origin to the origin, pulls $`dx \land dy` back to it
+  ({forward (full := TauCeti.Examples.Darboux.eval₂_expAreaForm_eq_mvfderiv_expChart)}`eval₂_expAreaForm_eq_mvfderiv_expChart`).
+  So $`e^x dx \land dy` is symplectic
+  ({forward (full := TauCeti.Examples.Darboux.isSymplectic_expAreaForm)}`isSymplectic_expAreaForm`).
+  No linear map pulls a constant form back to $`e^x dx \land dy` on any neighbourhood of the origin,
+  since pulled back by a linear map a constant form stays constant while $`e^x` does not
+  ({forward (full := TauCeti.Examples.Darboux.not_exists_continuousLinearMap_eventually_eval₂_expAreaForm_eq)}`not_exists_continuousLinearMap_eventually_eval₂_expAreaForm_eq`):
+  a version of Darboux's theorem returning only linear charts would fail here.
+* *Nondegeneracy at the point is needed.* On $`\mathbb{R}^4`, written
+  $`(\mathbb{R} \times \mathbb{R}) \times (\mathbb{R} \times \mathbb{R})` with coordinates
+  $`((x_1, x_2), (x_3, x_4))`, the form $`x_1 dx_1 \land dx_2 + dx_3 \land dx_4`
+  ({forward (full := TauCeti.Examples.Darboux.degenerateForm)}`degenerateForm`) is closed: it is the
+  pullback of the constant form $`dy_1 \land dy_2 + dy_3 \land dy_4` along
+  $`((x_1, x_2), (x_3, x_4)) \mapsto ((x_1^2 / 2, x_2), (x_3, x_4))`, since
+  $`d (x_1^2 / 2) = x_1 dx_1`. It is nondegenerate exactly off the hyperplane $`x_1 = 0`
+  ({forward (full := TauCeti.Examples.Darboux.nondegenerate_bilinFormAt_degenerateForm_iff)}`nondegenerate_bilinFormAt_degenerateForm_iff`),
+  so no Darboux chart exists around the origin
+  ({forward (full := TauCeti.Examples.Darboux.not_exists_darbouxChart_degenerateForm)}`not_exists_darbouxChart_degenerateForm`):
+  a chart pulling back a constant symplectic form forces nondegeneracy on its source
+  ({name}`TauCeti.SmoothTwoForm.nondegenerate_bilinFormAt_of_darbouxChart`). Closedness alone does
+  not suffice, and the pointwise nondegeneracy hypothesis excludes this form.
+* *Odd dimensions.* The odd-dimensional space $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}`
+  carries no nondegenerate two-form at all
+  ({forward (full := TauCeti.Examples.Darboux.not_isNondegenerate_prod_prod)}`not_isNondegenerate_prod_prod`),
+  since a symplectic vector space has even dimension.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser's argument and Darboux's theorem).
 -/
 
@@ -70,9 +81,9 @@ namespace TauCeti.Examples.Darboux
 
 /-! ### The area form of the plane -/
 
-/-- **The identity is a Darboux chart of `dx ∧ dy`.** The identity of the plane, whose source
-contains the origin and which fixes it, pulls the area form `dx ∧ dy` back to its constant smooth
-form. -/
+/-- *The identity is a Darboux chart of $`dx \land dy`.* The identity of the plane, whose source
+contains the origin and which fixes it, pulls the area form $`dx \land dy` back to its constant
+smooth form. -/
 theorem eval₂_constSmooth_stdSymplecticForm_eq_mvfderiv_refl (x : ℝ × ℝ)
     (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) :
     (stdSymplecticForm (V := ℝ)).constSmooth.eval₂ x v w =
@@ -84,10 +95,10 @@ theorem eval₂_constSmooth_stdSymplecticForm_eq_mvfderiv_refl (x : ℝ × ℝ)
     ContinuousLinearMap.id_comp, ContinuousLinearEquiv.coe_coe,
     SymplecticForm.fromTangentSpace_constSmooth_apply]
 
-/-- **The standard model of `dx ∧ dy` has `m = 1`.** Darboux's theorem in standard coordinates,
-applied to the area form `dx ∧ dy` on the plane, gives a chart centred at the origin into
-`EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)` pulling the standard symplectic form back to
-`dx ∧ dy`. -/
+/-- *The standard model of $`dx \land dy` has $`m = 1`.* Darboux's theorem in standard coordinates,
+applied to the area form $`dx \land dy` on the plane, gives a chart centred at the origin into
+{lean}`EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)` pulling the standard symplectic form
+back to $`dx \land dy`. -/
 theorem exists_standardDarbouxChart_constSmooth_stdSymplecticForm :
     ∃ chart : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ)
       𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (ℝ × ℝ)
@@ -99,32 +110,33 @@ theorem exists_standardDarbouxChart_constSmooth_stdSymplecticForm :
   (SymplecticForm.isSymplectic_constSmooth _).exists_standardDarbouxChart_of_finrank_eq
     (by simp) 0
 
-/-! ### The form `eˣ dx ∧ dy` and the chart `(x, y) ↦ (eˣ - 1, y)` -/
+/-! ### The form $`e^x dx \land dy` and the chart $`(x, y) \mapsto (e^x - 1, y)` -/
 
-/-- The smooth function `(x, y) ↦ eˣ` on the plane. -/
+/-- The smooth function $`(x, y) \mapsto e^x` on the plane. -/
 private def expFst : C^∞⟮𝓘(ℝ, ℝ × ℝ), ℝ × ℝ; ℝ⟯ :=
   ⟨fun p ↦ exp p.1, (contDiff_exp.comp contDiff_fst).contMDiff⟩
 
 private theorem expFst_apply (p : ℝ × ℝ) : expFst p = exp p.1 :=
   (rfl)
 
-/-- The two-form `eˣ dx ∧ dy` on the plane. -/
+/-- The two-form $`e^x dx \land dy` on the plane. -/
 def expAreaForm : SmoothTwoForm 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) :=
   SmoothForm.funSMulₗ expFst (stdSymplecticForm (V := ℝ)).constSmooth
 
-/-- The form `eˣ dx ∧ dy` evaluates as `(v, w) ↦ eˣ (v₁ w₂ - v₂ w₁)` at `(x, y)`. -/
+/-- The form $`e^x dx \land dy` evaluates as $`(v, w) \mapsto e^x (v_1 w_2 - v_2 w_1)` at $`(x, y)`.
+-/
 theorem eval₂_expAreaForm (x : ℝ × ℝ) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) :
     expAreaForm.eval₂ x v w = exp x.1 * (v.1 * w.2 - v.2 * w.1) := by
   rw [SmoothBundleForm.eval₂_apply, expAreaForm, SmoothForm.coe_funSMulₗ]
   simp only [_root_.smul_apply, smul_eq_mul]
   rw [expFst_apply, ← SmoothBundleForm.eval₂_apply, eval₂_constSmooth_stdSymplecticForm]
 
-/-- The form `eˣ dx ∧ dy` is closed, as every two-form on the plane is. -/
+/-- The form $`e^x dx \land dy` is closed, as every two-form on the plane is. -/
 theorem isClosed_expAreaForm : expAreaForm.IsClosed :=
   SmoothForm.isClosed_of_finrank_le (by simp) _
 
-/-- The chart `(x, y) ↦ (eˣ - 1, y)` of the plane onto the half-plane `u > -1`, with inverse
-`(u, v) ↦ (log (1 + u), v)`. -/
+/-- The chart $`(x, y) \mapsto (e^x - 1, y)` of the plane onto the half-plane $`u > -1`, with
+inverse $`(u, v) \mapsto (\log (1 + u), v)`. -/
 def expChart : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) ∞ where
   toFun p := (exp p.1 - 1, p.2)
   invFun q := (log (1 + q.1), q.2)
@@ -156,11 +168,12 @@ theorem expChart_source : expChart.source = univ :=
 theorem expChart_target : expChart.target = Ioi (-1) ×ˢ univ :=
   (rfl)
 
-/-- The chart `(x, y) ↦ (eˣ - 1, y)` fixes the origin. -/
+/-- The chart $`(x, y) \mapsto (e^x - 1, y)` fixes the origin. -/
 theorem expChart_zero : expChart 0 = 0 := by
   simp
 
-/-- The differential of the chart `(x, y) ↦ (eˣ - 1, y)` at `(x, y)` is `v ↦ (eˣ v₁, v₂)`. -/
+/-- The differential of the chart $`(x, y) \mapsto (e^x - 1, y)` at $`(x, y)` is
+$`v \mapsto (e^x v_1, v_2)`. -/
 theorem mvfderiv_expChart_apply (x : ℝ × ℝ) (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) :
     mvfderiv 𝓘(ℝ, ℝ × ℝ) expChart x v = (exp x.1 * v.1, v.2) := by
   have h : HasFDerivAt (fun p : ℝ × ℝ ↦ (exp p.1 - 1, p.2))
@@ -174,8 +187,8 @@ theorem mvfderiv_expChart_apply (x : ℝ × ℝ) (v : TangentSpace 𝓘(ℝ, ℝ
     ContinuousLinearEquiv.coe_coe]
   rw [NormedSpace.fromTangentSpace_apply]
 
-/-- **`(x, y) ↦ (eˣ - 1, y)` is a Darboux chart of `eˣ dx ∧ dy`.** It pulls the area form
-`dx ∧ dy` back to `eˣ dx ∧ dy` at every point of the plane. -/
+/-- *$`(x, y) \mapsto (e^x - 1, y)` is a Darboux chart of $`e^x dx \land dy`.* It pulls the area
+form $`dx \land dy` back to $`e^x dx \land dy` at every point of the plane. -/
 theorem eval₂_expAreaForm_eq_mvfderiv_expChart (x : ℝ × ℝ) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) :
     expAreaForm.eval₂ x v w =
       stdSymplecticForm (mvfderiv 𝓘(ℝ, ℝ × ℝ) expChart x v)
@@ -184,18 +197,18 @@ theorem eval₂_expAreaForm_eq_mvfderiv_expChart (x : ℝ × ℝ) (v w : Tangent
     stdSymplecticForm_real_apply]
   ring
 
-/-- The form `eˣ dx ∧ dy` is symplectic: it is closed, and nondegenerate since the Darboux chart
-`(x, y) ↦ (eˣ - 1, y)` pulls the area form back to it. -/
+/-- The form $`e^x dx \land dy` is symplectic: it is closed, and nondegenerate since the Darboux
+chart $`(x, y) \mapsto (e^x - 1, y)` pulls the area form back to it. -/
 theorem isSymplectic_expAreaForm : expAreaForm.IsSymplectic :=
   ⟨isClosed_expAreaForm, SmoothTwoForm.isNondegenerate_iff_separatingLeft.2 fun x v hv ↦
     (SmoothTwoForm.nondegenerate_bilinFormAt_of_darbouxChart (by simp)
       (fun y _ ↦ eval₂_expAreaForm_eq_mvfderiv_expChart y) (mem_univ x)).1 v fun w ↦ by
         simpa only [SmoothForm.bilinFormAt_apply] using hv w⟩
 
-/-- **No linear Darboux chart for `eˣ dx ∧ dy`.** No continuous linear map pulls a constant
-symplectic form back to `eˣ dx ∧ dy` on a neighbourhood of the origin: the pulled-back form would
-be constant, whereas `eˣ dx ∧ dy` takes the values `1` and `eᵗ` on the pair `(1, 0), (0, 1)` at the
-origin and at `(t, 0)`. -/
+/-- *No linear Darboux chart for $`e^x dx \land dy`.* No continuous linear map pulls a constant
+symplectic form back to $`e^x dx \land dy` on a neighbourhood of the origin: the pulled-back form
+would be constant, whereas $`e^x dx \land dy` takes the values $`1` and $`e^t` on the pair
+$`(1, 0), (0, 1)` at the origin and at $`(t, 0)`. -/
 theorem not_exists_continuousLinearMap_eventually_eval₂_expAreaForm_eq :
     ¬ ∃ (L : (ℝ × ℝ) →L[ℝ] ℝ × ℝ) (ω₀ : SymplecticForm (ℝ × ℝ)),
       ∀ᶠ x in 𝓝 (0 : ℝ × ℝ), ∀ v w : ℝ × ℝ, expAreaForm.eval₂ x v w = ω₀ (L v) (L w) := by
@@ -208,18 +221,20 @@ theorem not_exists_continuousLinearMap_eventually_eval₂_expAreaForm_eq :
   have : exp t = exp 0 := by simpa using h1.trans h0.symm
   exact ht0.ne' (exp_injective this)
 
-/-! ### A closed form on `ℝ⁴` degenerating at the origin -/
+/-! ### A closed form on $`\mathbb{R}^4` degenerating at the origin -/
 
-/-- The two-form `x₁ dx₁ ∧ dx₂ + dx₃ ∧ dx₄` on `ℝ⁴ = (ℝ × ℝ) × (ℝ × ℝ)`, built as the pullback of
-the constant form `dy₁ ∧ dy₂ + dy₃ ∧ dy₄` along `((x₁, x₂), (x₃, x₄)) ↦ ((x₁² / 2, x₂), (x₃, x₄))`;
-its values are recorded in `eval₂_degenerateForm`. -/
+/-- The two-form $`x_1 dx_1 \land dx_2 + dx_3 \land dx_4` on
+$`\mathbb{R}^4 = (\mathbb{R} \times \mathbb{R}) \times (\mathbb{R} \times \mathbb{R})`, built as the
+pullback of the constant form $`dy_1 \land dy_2 + dy_3 \land dy_4` along
+$`((x_1, x_2), (x_3, x_4)) \mapsto ((x_1^2 / 2, x_2), (x_3, x_4))`; its values are recorded in
+{forward}`eval₂_degenerateForm`. -/
 def degenerateForm : SmoothTwoForm 𝓘(ℝ, (ℝ × ℝ) × (ℝ × ℝ)) ((ℝ × ℝ) × (ℝ × ℝ)) :=
   SmoothForm.mpullback (fun x : (ℝ × ℝ) × (ℝ × ℝ) ↦ ((x.1.1 ^ 2 / 2, x.1.2), x.2))
     (by fun_prop : ContDiff ℝ ∞ fun x : (ℝ × ℝ) × (ℝ × ℝ) ↦ ((x.1.1 ^ 2 / 2, x.1.2), x.2)).contMDiff
     ((stdSymplecticForm (V := ℝ)).prod (stdSymplecticForm (V := ℝ))).constSmooth
 
-/-- The form `degenerateForm` is `x₁ dx₁ ∧ dx₂ + dx₃ ∧ dx₄`: at `x` it evaluates as
-`(v, w) ↦ x₁ (v₁ w₂ - v₂ w₁) + (v₃ w₄ - v₄ w₃)`. -/
+/-- The form {name}`degenerateForm` is $`x_1 dx_1 \land dx_2 + dx_3 \land dx_4`: at {lean}`x` it
+evaluates as $`(v, w) \mapsto x_1 (v_1 w_2 - v_2 w_1) + (v_3 w_4 - v_4 w_3)`. -/
 theorem eval₂_degenerateForm (x : (ℝ × ℝ) × (ℝ × ℝ))
     (v w : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × (ℝ × ℝ)) x) :
     degenerateForm.eval₂ x v w =
@@ -247,11 +262,13 @@ theorem eval₂_degenerateForm (x : (ℝ × ℝ) × (ℝ × ℝ))
     stdSymplecticForm_real_apply]
   ring
 
-/-- The form `x₁ dx₁ ∧ dx₂ + dx₃ ∧ dx₄` is closed, as the pullback of a constant form. -/
+/-- The form $`x_1 dx_1 \land dx_2 + dx_3 \land dx_4` is closed, as the pullback of a constant form.
+-/
 theorem isClosed_degenerateForm : degenerateForm.IsClosed :=
   (SymplecticForm.isClosed_constSmooth _).mpullback _ _
 
-/-- The form `x₁ dx₁ ∧ dx₂ + dx₃ ∧ dx₄` is nondegenerate exactly off the hyperplane `x₁ = 0`. -/
+/-- The form $`x_1 dx_1 \land dx_2 + dx_3 \land dx_4` is nondegenerate exactly off the hyperplane
+$`x_1 = 0`. -/
 theorem nondegenerate_bilinFormAt_degenerateForm_iff (x : (ℝ × ℝ) × (ℝ × ℝ)) :
     (degenerateForm.bilinFormAt x).Nondegenerate ↔ x.1.1 ≠ 0 := by
   refine (LinearMap.IsRefl.nondegenerate_iff_separatingLeft
@@ -280,7 +297,7 @@ theorem nondegenerate_bilinFormAt_degenerateForm_iff (x : (ℝ × ℝ) × (ℝ �
       · linarith
     exact Prod.ext (Prod.ext hv1 hv2) (Prod.ext h3 (neg_eq_zero.1 h4))
 
-/-- **No Darboux chart for `x₁ dx₁ ∧ dx₂ + dx₃ ∧ dx₄` around the origin.** No partial
+/-- *No Darboux chart for $`x_1 dx_1 \land dx_2 + dx_3 \land dx_4` around the origin.* No partial
 diffeomorphism whose source contains the origin pulls a constant symplectic form back to this
 closed form, which degenerates at the origin. -/
 theorem not_exists_darbouxChart_degenerateForm :
@@ -296,8 +313,9 @@ theorem not_exists_darbouxChart_degenerateForm :
 
 /-! ### Odd dimensions -/
 
-/-- **`ℝ³` carries no nondegenerate two-form.** A nondegenerate two-form would make each tangent
-space a symplectic vector space, of even dimension, while `ℝ × ℝ × ℝ` has dimension three. -/
+/-- *$`\mathbb{R}^3` carries no nondegenerate two-form.* A nondegenerate two-form would make each
+tangent space a symplectic vector space, of even dimension, while
+$`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` has dimension three. -/
 theorem not_isNondegenerate_prod_prod (form : SmoothTwoForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ)) :
     ¬ form.IsNondegenerate := fun h ↦ by
   have h3 : Module.finrank ℝ (ℝ × ℝ × ℝ) = 3 := by simp

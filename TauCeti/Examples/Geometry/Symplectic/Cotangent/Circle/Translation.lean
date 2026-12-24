@@ -7,35 +7,42 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.AddCircle
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Fiberwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: fibre translation by `dθ` on the cotangent bundle of a circle
+# Examples: fibre translation by $`d\theta` on the cotangent bundle of a circle
 
-On a circle `ℝ / pℤ`, such as `ℝ / 2πℤ`, every covector at `θ` is a multiple `a dθ` of the time
-form `dθ` (`AddCircle.timeForm`), so the cotangent bundle is the cylinder of pairs `(θ, a)`, the
-pair standing for the covector `a dθ` at `θ`. This file computes the fibre translation `τ` by `dθ`
-on this cylinder and shows that it is a symplectomorphism of `T*(ℝ / pℤ)` which is not a cotangent
-lift. Unqualified names below are in
-`TauCeti.Examples.CotangentCircleTranslation`.
+On a circle $`\mathbb{R} / p\mathbb{Z}`, such as $`\mathbb{R} / 2\pi\mathbb{Z}`, every covector at
+$`\theta` is a multiple $`a \, d\theta` of the time form $`d\theta` ({name}`AddCircle.timeForm`), so
+the cotangent bundle is the cylinder of pairs $`(\theta, a)`, the pair standing for the covector
+$`a \, d\theta` at $`\theta`. This file computes the fibre translation $`\tau` by $`d\theta` on this
+cylinder and shows that it is a symplectomorphism of $`T^*(\mathbb{R} / p\mathbb{Z})` which is not a
+cotangent lift. Unqualified names below are in the namespace
+TauCeti.Examples.CotangentCircleTranslation.
 
-* **The translation is `(θ, a) ↦ (θ, a + 1)`.** It adds `dθ` to every covector, so it sends the
-  covector `a dθ` at `θ` to `(a + 1) dθ` at `θ`
-  (`vectorBundleTranslateDiffeomorph_timeForm_mk`).
-* **It is a symplectomorphism.** It preserves the canonical symplectic form `ω = -dλ`, since `dθ`
-  is closed (`mpullback_vectorBundleTranslateDiffeomorph_timeForm_symplecticForm`).
-* **It is not a cotangent lift.** It does not preserve the Liouville form `λ`, since `dθ` is not
-  zero (`mpullback_vectorBundleTranslateDiffeomorph_timeForm_liouvilleForm_ne`). Cotangent lifts
-  of diffeomorphisms preserve `λ` (`Diffeomorph.mpullback_cotangent_liouvilleForm`), so the
-  translation is the cotangent lift of no diffeomorphism of the circle
-  (`cotangent_ne_vectorBundleTranslateDiffeomorph_timeForm`). By
-  `IsLocalDiffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph` it is not even the cotangent
-  map of a local diffeomorphism of the circle.
+* *The translation is $`(\theta, a) \mapsto (\theta, a + 1)`.* It adds $`d\theta` to every covector,
+  so it sends the covector $`a \, d\theta` at $`\theta` to $`(a + 1) \, d\theta` at $`\theta`
+  ({forward (full := TauCeti.Examples.CotangentCircleTranslation.vectorBundleTranslateDiffeomorph_timeForm_mk)}`vectorBundleTranslateDiffeomorph_timeForm_mk`).
+* *It is a symplectomorphism.* It preserves the canonical symplectic form $`\omega = -d\lambda`,
+  since $`d\theta` is closed
+  ({forward (full := TauCeti.Examples.CotangentCircleTranslation.mpullback_vectorBundleTranslateDiffeomorph_timeForm_symplecticForm)}`mpullback_vectorBundleTranslateDiffeomorph_timeForm_symplecticForm`).
+* *It is not a cotangent lift.* It does not preserve the Liouville form $`\lambda`, since $`d\theta`
+  is not zero
+  ({forward (full := TauCeti.Examples.CotangentCircleTranslation.mpullback_vectorBundleTranslateDiffeomorph_timeForm_liouvilleForm_ne)}`mpullback_vectorBundleTranslateDiffeomorph_timeForm_liouvilleForm_ne`).
+  Cotangent lifts of diffeomorphisms preserve $`\lambda`
+  ({name}`Diffeomorph.mpullback_cotangent_liouvilleForm`), so the translation is the cotangent lift
+  of no diffeomorphism of the circle
+  ({forward (full := TauCeti.Examples.CotangentCircleTranslation.cotangent_ne_vectorBundleTranslateDiffeomorph_timeForm)}`cotangent_ne_vectorBundleTranslateDiffeomorph_timeForm`).
+  By {name}`IsLocalDiffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph` it is not even the
+  cotangent map of a local diffeomorphism of the circle.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2.
 -/
 
@@ -50,9 +57,10 @@ namespace TauCeti.Examples.CotangentCircleTranslation
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- **Fibre translation by `dθ` is `(θ, a) ↦ (θ, a + 1)`.** On the circle `ℝ / pℤ`, translating
-the fibres of the cotangent bundle by the time form `dθ` sends the covector `a dθ` at `θ`, where
-`dθ` is the identity of `ℝ` in the chart, to the covector `(a + 1) dθ` at `θ`. -/
+/-- *Fibre translation by $`d\theta` is $`(\theta, a) \mapsto (\theta, a + 1)`.* On the circle
+$`\mathbb{R} / p\mathbb{Z}`, translating the fibres of the cotangent bundle by the time form
+$`d\theta` sends the covector $`a \, d\theta` at {lean}`θ`, where $`d\theta` is the identity of
+$`\mathbb{R}` in the chart, to the covector $`(a + 1) \, d\theta` at {lean}`θ`. -/
 theorem vectorBundleTranslateDiffeomorph_timeForm_mk (θ : AddCircle p) (a : ℝ) :
     vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv (AddCircle.timeForm p))
         (SmoothForm.degreeOneEquiv (AddCircle.timeForm p)).contMDiff
@@ -64,8 +72,9 @@ theorem vectorBundleTranslateDiffeomorph_timeForm_mk (θ : AddCircle p) (a : ℝ
   -- on the right. The fibre is `ℝ →L[ℝ] ℝ` by definition of the tangent space of `ℝ / pℤ`.
   rfl
 
-/-- **Fibre translation by `dθ` is symplectic.** On the circle `ℝ / pℤ`, translating the fibres of
-the cotangent bundle by the closed form `dθ` preserves the canonical symplectic form. -/
+/-- *Fibre translation by $`d\theta` is symplectic.* On the circle $`\mathbb{R} / p\mathbb{Z}`,
+translating the fibres of the cotangent bundle by the closed form $`d\theta` preserves the canonical
+symplectic form. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_timeForm_symplecticForm :
     SmoothForm.mpullback _
         (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv (AddCircle.timeForm p))
@@ -75,8 +84,9 @@ theorem mpullback_vectorBundleTranslateDiffeomorph_timeForm_symplecticForm :
   (mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff _).2
     (AddCircle.isClosed_timeForm p)
 
-/-- **Fibre translation by `dθ` does not preserve `λ`.** On the circle `ℝ / pℤ`, translating the
-fibres of the cotangent bundle by the nonzero form `dθ` does not preserve the Liouville form. -/
+/-- *Fibre translation by $`d\theta` does not preserve $`\lambda`.* On the circle
+$`\mathbb{R} / p\mathbb{Z}`, translating the fibres of the cotangent bundle by the nonzero form
+$`d\theta` does not preserve the Liouville form. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_timeForm_liouvilleForm_ne :
     SmoothForm.mpullback _
         (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv (AddCircle.timeForm p))
@@ -86,9 +96,9 @@ theorem mpullback_vectorBundleTranslateDiffeomorph_timeForm_liouvilleForm_ne :
   (mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm_eq_self_iff _).not.2
     (AddCircle.timeForm_ne_zero p)
 
-/-- **Fibre translation by `dθ` is not a cotangent lift.** On the circle `ℝ / pℤ`, translating the
-fibres of the cotangent bundle by `dθ` is not the cotangent lift of any diffeomorphism of the
-circle. -/
+/-- *Fibre translation by $`d\theta` is not a cotangent lift.* On the circle
+$`\mathbb{R} / p\mathbb{Z}`, translating the fibres of the cotangent bundle by $`d\theta` is not the
+cotangent lift of any diffeomorphism of the circle. -/
 theorem cotangent_ne_vectorBundleTranslateDiffeomorph_timeForm
     (h : AddCircle p ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle p) :
     h.cotangent ≠

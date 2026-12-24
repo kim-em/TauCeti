@@ -10,13 +10,15 @@ public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 public import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+set_option doc.verso true
+
 /-!
 # Worked examples: rotations of the circle
 
-* An irrational rotation of `UnitAddCircle` is uniquely ergodic, and `volume` is its only
-  invariant probability.
-* The rotation by `1/3` is not uniquely ergodic: the uniform probability on the orbit
-  `{0, 1/3, 2/3}` is invariant, as is `volume`.
+* An irrational rotation of {name}`UnitAddCircle` is uniquely ergodic, and
+  {name (full := MeasureTheory.MeasureSpace.volume)}`volume` is its only invariant probability.
+* The rotation by $`1/3` is not uniquely ergodic: the uniform probability on the orbit
+  $`\{0, 1/3, 2/3\}` is invariant, as is {name (full := MeasureTheory.MeasureSpace.volume)}`volume`.
 -/
 
 public section
@@ -39,10 +41,10 @@ example {a : ℝ} (ha : Irrational a) (ν : ProbabilityMeasure UnitAddCircle)
     (ν := ⟨volume, inferInstance⟩) (mem_invariantProbabilities.mpr
       (measurePreserving_add_left (volume : Measure UnitAddCircle) (a : UnitAddCircle))))
 
-/-- The point `1/3` of the circle. -/
+/-- The point $`1/3` of the circle. -/
 noncomputable def third : UnitAddCircle := ((1 / 3 : ℝ) : UnitAddCircle)
 
-/-- The uniform probability on the orbit `{0, 1/3, 2/3}` of the rotation by `1/3`. -/
+/-- The uniform probability on the orbit $`\{0, 1/3, 2/3\}` of the rotation by $`1/3`. -/
 noncomputable def orbitThird : Measure UnitAddCircle :=
   (3 : ENNReal)⁻¹ • (Measure.dirac 0 + Measure.dirac third + Measure.dirac (third + third))
 
@@ -51,7 +53,7 @@ instance instIsProbabilityMeasureOrbitThird : IsProbabilityMeasure orbitThird :=
     simp only [orbitThird, smul_apply, add_apply, measure_univ, smul_eq_mul]
     norm_num [ENNReal.inv_mul_cancel]⟩
 
-/-- The rotation by `1/3` preserves the orbit probability. -/
+/-- The rotation by $`1/3` preserves the orbit probability. -/
 theorem measurePreserving_orbitThird :
     MeasurePreserving (third + · : UnitAddCircle → UnitAddCircle) orbitThird orbitThird := by
   have hm : Measurable (third + · : UnitAddCircle → UnitAddCircle) :=

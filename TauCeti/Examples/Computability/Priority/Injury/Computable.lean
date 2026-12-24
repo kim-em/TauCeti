@@ -8,6 +8,9 @@ module
 public import TauCeti.Computability.Priority.Injury.Computable
 public import Mathlib.Computability.Halting
 import Mathlib.Computability.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: effectivity of the injury objects
@@ -15,12 +18,14 @@ import Mathlib.Computability.Reduce
 The injury set of a requirement is c.e. uniformly in the requirement, but not computable uniformly
 in the requirement, even when the stages and the restraints are computable.
 
-The stages `haltStage s` enumerate the halting set `{x | (eval (ofNat Code x) 0).Dom}` of
-Mathlib's `ComputablePred.halting_problem`: stage `s` holds the indices `x < s` for which the
-bounded evaluator `evaln s` succeeds on input `0`. Under the constant restraint
-`r e s = some e`, the injury set of `e` is the halting set cut off at `e`. The diagonal query
-`e ∈ I_e` would then decide the halting set, so the injury sets are not uniformly computable,
-although they are uniformly c.e. and the injury stages are uniformly computable.
+The stages {forward_lean (ns := TauCeti.HaltingInjuryExample)}`haltStage s` enumerate the halting
+set {lean}`{x | (Nat.Partrec.Code.eval (Denumerable.ofNat Nat.Partrec.Code x) 0).Dom}` of Mathlib's
+{name}`ComputablePred.halting_problem`: stage $`s` holds the indices $`x < s` for which the bounded
+evaluator $`\operatorname{evaln}(s)` succeeds on input $`0`. Under the constant restraint
+{forward_lean (ns := TauCeti.HaltingInjuryExample)}`fun (r : ℕ → ℕ → Option ℕ) (e s : ℕ) => r e s = some e`,
+the injury set of $`e` is the halting set cut off at $`e`. The diagonal query $`e \in I_e` would
+then decide the halting set, so the injury sets are not uniformly computable, although they are
+uniformly c.e. and the injury stages are uniformly computable.
 -/
 
 public section
@@ -29,8 +34,8 @@ open Nat.Partrec Nat.Partrec.Code Computable TauCeti.Priority
 
 namespace TauCeti.HaltingInjuryExample
 
-/-- Stage `s` of the enumeration of the halting set: the indices `x < s` for which the bounded
-evaluator `evaln s` succeeds on input `0`. -/
+/-- Stage {lean}`s` of the enumeration of the halting set: the indices $`x < s` for which the
+bounded evaluator {lean}`evaln s` succeeds on input $`0`. -/
 def haltStage (s : ℕ) : Finset ℕ :=
   (Finset.range s).filter fun x => (evaln s (Denumerable.ofNat Code x) 0).isSome
 
@@ -54,8 +59,8 @@ theorem exists_mem_haltStage {x : ℕ} (h : (eval (Denumerable.ofNat Code x) 0).
   exact ⟨max k (x + 1), mem_haltStage.2
     ⟨by omega, Option.isSome_iff_exists.2 ⟨_, evaln_mono (le_max_left k (x + 1)) hk⟩⟩⟩
 
-/-- Under the constant restraint `some e`, the injury set of `e` is the halting set cut off at
-`e`. -/
+/-- Under the constant restraint {lean}`some e`, the injury set of {lean}`e` is the halting set cut
+off at {lean}`e`. -/
 theorem mem_injurySet_haltStage {e x : ℕ} :
     x ∈ injurySet haltStage (fun e _ => some e) e ↔
       x ≤ e ∧ (eval (Denumerable.ofNat Code x) 0).Dom := by
@@ -77,7 +82,7 @@ theorem mem_injurySet_haltStage {e x : ℕ} :
     rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero hpos)]
     exact Nat.find_spec hex
 
-/-- The constant restraint `some e` is computable. -/
+/-- The constant restraint {forward_lean}`some e` is computable. -/
 theorem computable_const_restraint : Computable₂ fun e _ : ℕ => some e :=
   (option_some.comp fst).to₂
 

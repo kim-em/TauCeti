@@ -7,40 +7,50 @@ module
 
 public import TauCeti.Combinatorics.Network.Hoffman
 public import TauCeti.Combinatorics.Network.Reorient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded circulations with signed bounds
 
-Take two vertices `false` and `true`, with one arrow for each ordered pair, including a loop at
-each vertex. The arrow `false → true` has bounds `[-1, 2]`, crossing zero; the arrow
-`true → false` has the two negative bounds `[-3, -1]`; and each loop has the equal negative bounds
-`[-2, -2]`. These examples exercise feasibility, lower-bound subtraction, reversal, residual
+Take two vertices {name}`false` and {name}`true`, with one arrow for each ordered pair, including a
+loop at each vertex. The arrow {lean}`false → true` has bounds $`[-1, 2]`, crossing zero; the arrow
+{lean}`true → false` has the two negative bounds $`[-3, -1]`; and each loop has the equal negative
+bounds $`[-2, -2]`. These examples exercise feasibility, lower-bound subtraction, reversal, residual
 capacities and shifts by a feasible reference on this one network.
 
-* **Feasibility.** Conservation forces equal values on the two arrows between the vertices, and
-  `-1` is the only value both of their bound intervals allow. So the assignment `circulation`,
-  with value `-1` on both of these arrows and `-2` on both loops, is the unique feasible
-  circulation (`eq_circulation`). No feasible circulation vanishes on any arrow: the flow forced
-  by the bounds cannot be cancelled. Hoffman's cut inequalities hold, while raising the lower
-  bound of `false → true` to `0` makes `{true}` a strict Hoffman cut.
-* **Lower-bound subtraction.** The lower bounds have excess `2` at `true` and `-2` at `false`, so
-  subtracting them turns the circulation problem into a prescribed-excess problem for the
-  capacities `3`, `2`, `0`, `0`, with supply two at `true` and demand two at `false`. The forced
-  circulation becomes two units on `true → false`.
-* **Reversal.** Reversing the arrows whose upper bound is negative, namely `true → false` and both
-  loops, negates their values and bounds: they become an arrow `false → true` with bounds
-  `[1, 3]` and loops with bounds `[2, 2]`. The forced circulation becomes `-1`, `1`, `2`, `2`, and
-  the reoriented circulation problem again has exactly one solution.
-* **Residual capacities.** At the forced circulation, the forward copy of `false → true` has
-  residual capacity `3`, the reverse copy of `true → false` has residual capacity `2`, and every
-  other residual arrow, including the four residual copies of the loops, has capacity zero. Both
-  residual arrows of positive capacity run from `false` to `true`, so the only feasible residual
-  circulation is zero. Updating by two units on the forward copy of `false → true` gives a
-  feasible assignment `reference` with supply two at `false` and demand two at `true`.
-* **Feasible references.** Shifting by `reference` identifies its prescribed-excess problem with
-  a circulation problem. The reference itself becomes the zero circulation, and the other
-  solution `other`, with value `0` on `false → true` and `-2` on `true → false`, becomes the
-  nonzero circulation with value `-1` on both arrows between the vertices.
+* *Feasibility.* Conservation forces equal values on the two arrows between the vertices, and $`-1`
+  is the only value both of their bound intervals allow. So the assignment
+  {forward (full := TauCeti.Examples.SignedBounds.circulation)}`circulation`, with value $`-1` on
+  both of these arrows and $`-2` on both loops, is the unique feasible circulation
+  ({forward (full := TauCeti.Examples.SignedBounds.eq_circulation)}`eq_circulation`). No feasible
+  circulation vanishes on any arrow: the flow forced by the bounds cannot be cancelled. Hoffman's
+  cut inequalities hold, while raising the lower bound of {lean}`false → true` to $`0` makes
+  {lean}`({true} : Set Bool)` a strict Hoffman cut.
+* *Lower-bound subtraction.* The lower bounds have excess $`2` at {name}`true` and $`-2` at
+  {name}`false`, so subtracting them turns the circulation problem into a prescribed-excess problem
+  for the capacities $`3`, $`2`, $`0`, $`0`, with supply two at {name}`true` and demand two at
+  {name}`false`. The forced circulation becomes two units on {lean}`true → false`.
+* *Reversal.* Reversing the arrows whose upper bound is negative, namely {lean}`true → false` and
+  both loops, negates their values and bounds: they become an arrow {lean}`false → true` with bounds
+  $`[1, 3]` and loops with bounds $`[2, 2]`. The forced circulation becomes $`-1`, $`1`, $`2`, $`2`,
+  and the reoriented circulation problem again has exactly one solution.
+* *Residual capacities.* At the forced circulation, the forward copy of {lean}`false → true` has
+  residual capacity $`3`, the reverse copy of {lean}`true → false` has residual capacity $`2`, and
+  every other residual arrow, including the four residual copies of the loops, has capacity zero.
+  Both residual arrows of positive capacity run from {name}`false` to {name}`true`, so the only
+  feasible residual circulation is zero. Updating by two units on the forward copy of
+  {lean}`false → true` gives a feasible assignment
+  {forward (full := TauCeti.Examples.SignedBounds.reference)}`reference` with supply two at
+  {name}`false` and demand two at {name}`true`.
+* *Feasible references.* Shifting by
+  {forward (full := TauCeti.Examples.SignedBounds.reference)}`reference` identifies its
+  prescribed-excess problem with a circulation problem. The reference itself becomes the zero
+  circulation, and the other solution
+  {forward (full := TauCeti.Examples.SignedBounds.other)}`other`, with value $`0` on
+  {lean}`false → true` and $`-2` on {lean}`true → false`, becomes the nonzero circulation with value
+  $`-1` on both arrows between the vertices.
 
 Positive excess denotes demand and negative excess denotes supply throughout.
 -/
@@ -56,14 +66,16 @@ open Finset
 /-- One arrow for each ordered pair of the two vertices, including a loop at each vertex. -/
 abbrev Hom : Bool → Bool → Type := fun _ _ ↦ Unit
 
-/-- Lower bounds: `-1` on `false → true`, `-3` on `true → false`, and `-2` on both loops. -/
+/-- Lower bounds: $`-1` on {lean}`false → true`, $`-3` on {lean}`true → false`, and $`-2` on both
+loops. -/
 def lower : Assignment Hom ℤ
   | false, true, _ => -1
   | true, false, _ => -3
   | false, false, _ => -2
   | true, true, _ => -2
 
-/-- Upper bounds: `2` on `false → true`, `-1` on `true → false`, and `-2` on both loops. -/
+/-- Upper bounds: $`2` on {lean}`false → true`, $`-1` on {lean}`true → false`, and $`-2` on both
+loops. -/
 def upper : Assignment Hom ℤ
   | false, true, _ => 2
   | true, false, _ => -1
@@ -84,15 +96,15 @@ theorem lower_le_upper : lower ≤ upper := by
   intro x y e
   cases x <;> cases y <;> simp
 
-/-- On this network the excess at `true` is the value on `false → true` minus the value on
-`true → false`; the loop contributes to both sums and cancels. -/
+/-- On this network the excess at {name}`true` is the value on {lean}`false → true` minus the value
+on {lean}`true → false`; the loop contributes to both sums and cancels. -/
 private theorem excessAt_true {K : Type*} [AddCommGroup K] (f : Assignment Hom K) :
     excessAt f true = f (x := false) (y := true) () - f (x := true) (y := false) () := by
   simp only [excessAt_def, Fintype.sum_bool, Fintype.univ_punit, sum_singleton]
   abel
 
-/-- On this network the excess at `false` is the value on `true → false` minus the value on
-`false → true`. -/
+/-- On this network the excess at {name}`false` is the value on {lean}`true → false` minus the value
+on {lean}`false → true`. -/
 private theorem excessAt_false {K : Type*} [AddCommGroup K] (f : Assignment Hom K) :
     excessAt f false = f (x := true) (y := false) () - f (x := false) (y := true) () := by
   simp only [excessAt_def, Fintype.sum_bool, Fintype.univ_punit, sum_singleton]
@@ -100,7 +112,7 @@ private theorem excessAt_false {K : Type*} [AddCommGroup K] (f : Assignment Hom 
 
 /-! ## The forced circulation -/
 
-/-- The forced circulation: `-1` on both arrows between the vertices and `-2` on both loops. -/
+/-- The forced circulation: $`-1` on both arrows between the vertices and $`-2` on both loops. -/
 def circulation : Assignment Hom ℤ
   | false, true, _ => -1
   | true, false, _ => -1
@@ -122,8 +134,8 @@ theorem isCirculation_circulation : IsCirculation circulation := by
   · simp [excessAt_false]
   · simp [excessAt_true]
 
-/-- **The forced circulation is the only one.** Every feasible circulation equals
-`circulation`. -/
+/-- *The forced circulation is the only one.* Every feasible circulation equals
+{name}`circulation`. -/
 theorem eq_circulation {f : Assignment Hom ℤ} (hf : f ∈ Set.Icc lower upper)
     (hc : IsCirculation f) : f = circulation := by
   -- Conservation at `true` forces equal values on the two arrows between the vertices; the
@@ -166,7 +178,7 @@ example : ∀ S : Finset Bool, arrowSum lower Sᶜ S ≤ arrowSum upper S Sᶜ :
   (exists_isCirculation_iff lower_le_upper).1
     ⟨circulation, circulation_mem_Icc, isCirculation_circulation⟩
 
-/-- The lower bounds with the lower bound of `false → true` raised from `-1` to `0`. -/
+/-- The lower bounds with the lower bound of {lean}`false → true` raised from $`-1` to $`0`. -/
 def raisedLower : Assignment Hom ℤ
   | false, true, _ => 0
   | true, false, _ => -3
@@ -185,12 +197,12 @@ example : ¬∃ f : Assignment Hom ℤ, f ∈ Set.Icc raisedLower upper ∧ IsCi
 
 /-! ## Lower-bound subtraction -/
 
-/-- The lower bounds carry two units of excess into `true`. -/
+/-- The lower bounds carry two units of excess into {name}`true`. -/
 @[simp]
 theorem excessAt_lower_true : excessAt lower true = 2 := by
   simp [excessAt_true]
 
-/-- The lower bounds carry two units of excess out of `false`. -/
+/-- The lower bounds carry two units of excess out of {name}`false`. -/
 @[simp]
 theorem excessAt_lower_false : excessAt lower false = -2 := by
   simp [excessAt_false]
@@ -214,7 +226,8 @@ example :
 
 /-! ## Reversal -/
 
-/-- Select the arrows with negative upper bound for reversal: `true → false` and both loops. -/
+/-- Select the arrows with negative upper bound for reversal: {lean}`true → false` and both loops.
+-/
 def reversed : ∀ ⦃x y : Bool⦄, Hom x y → Bool :=
   fun _ _ e ↦ decide (upper e < 0)
 
@@ -273,8 +286,8 @@ example :
       residualCapacity lower upper circulation (Sum.inr () : ResidualHom Hom true true) = 0 := by
   simp
 
-/-- Every residual arrow of positive capacity at the forced circulation runs from `false` to
-`true`. -/
+/-- Every residual arrow of positive capacity at the forced circulation runs from {name}`false` to
+{name}`true`. -/
 theorem eq_false_and_eq_true_of_residualCapacity_pos {v w : Bool} (a : ResidualHom Hom v w)
     (ha : 0 < residualCapacity lower upper circulation a) : v = false ∧ w = true := by
   rcases a with ⟨⟩ | ⟨⟩ <;> cases v <;> cases w <;> simp_all
@@ -302,7 +315,7 @@ theorem eq_zero_of_mem_Icc_residualCapacity {r : Assignment (ResidualHom Hom) �
 
 /-! ## A feasible reference -/
 
-/-- Supply two at `false` and demand two at `true`. -/
+/-- Supply two at {name}`false` and demand two at {name}`true`. -/
 def demand : Bool → ℤ
   | false => -2
   | true => 2
@@ -310,7 +323,7 @@ def demand : Bool → ℤ
 @[simp] theorem demand_false : demand false = -2 := (rfl)
 @[simp] theorem demand_true : demand true = 2 := (rfl)
 
-/-- Two units on the forward residual copy of `false → true`, and zero on every other residual
+/-- Two units on the forward residual copy of {lean}`false → true`, and zero on every other residual
 arrow. -/
 noncomputable def push : Assignment (ResidualHom Hom) ℤ :=
   Assignment.single (Sum.inl () : ResidualHom Hom false true) 2
@@ -331,7 +344,7 @@ theorem push_inl_false_false (e : Hom false false) : push (Sum.inl e : ResidualH
 theorem push_inl_true_true (e : Hom true true) : push (Sum.inl e : ResidualHom Hom _ _) = 0 :=
   Assignment.single_apply_of_ne _ _ (by simp)
 
-/-- `push` vanishes on every reverse residual arrow. -/
+/-- {name}`push` vanishes on every reverse residual arrow. -/
 @[simp]
 theorem push_inr {v w : Bool} (e : Hom w v) : push (Sum.inr e : ResidualHom Hom v w) = 0 :=
   Assignment.single_apply_of_ne _ _ (by simp)
@@ -339,8 +352,8 @@ theorem push_inr {v w : Bool} (e : Hom w v) : push (Sum.inr e : ResidualHom Hom 
 theorem push_mem_Icc : push ∈ Set.Icc 0 (residualCapacity lower upper circulation) := by
   constructor <;> intro x y a <;> rcases a with ⟨⟩ | ⟨⟩ <;> cases x <;> cases y <;> simp
 
-/-- The residual update of the forced circulation by `push`: `1` on `false → true`, `-1` on
-`true → false` and `-2` on both loops. -/
+/-- The residual update of the forced circulation by {name}`push`: $`1` on {lean}`false → true`,
+$`-1` on {lean}`true → false` and $`-2` on both loops. -/
 noncomputable def reference : ExcessFlow lower upper demand :=
   ⟨residualUpdate circulation push, residualUpdate_mem_Icc push_mem_Icc, by
     funext v
@@ -356,15 +369,15 @@ theorem reference_val : reference.val = residualUpdate circulation push :=
 example : reference.val (x := false) (y := true) () = 1 := by
   simp
 
-/-- A second solution of the same prescribed-excess problem: `0` on `false → true`, `-2` on
-`true → false` and `-2` on both loops. -/
+/-- A second solution of the same prescribed-excess problem: $`0` on {lean}`false → true`, $`-2` on
+{lean}`true → false` and $`-2` on both loops. -/
 def other : Assignment Hom ℤ
   | false, true, _ => 0
   | true, false, _ => -2
   | false, false, _ => -2
   | true, true, _ => -2
 
-/-- The second solution, as a feasible assignment with excess `demand`. -/
+/-- The second solution, as a feasible assignment with excess {name}`demand`. -/
 def otherFlow : ExcessFlow lower upper demand :=
   ⟨other, by constructor <;> intro x y e <;> cases x <;> cases y <;> simp [other], by
     funext v

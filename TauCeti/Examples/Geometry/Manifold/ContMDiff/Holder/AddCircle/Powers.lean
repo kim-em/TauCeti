@@ -13,34 +13,42 @@ import TauCeti.Analysis.Holder.AbsRpow
 import TauCeti.Analysis.SpecialFunctions.Pow.Regularity
 import TauCeti.Geometry.Manifold.ContMDiff.Holder.Comp.PositiveOrder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder classes of local powers on the circle
 
-On `AddCircle p`, for any period `p > 0`, functions equal near `0` to a power of `|x|` and smooth
-elsewhere separate the classes `C^{k,α}`:
+On {name}`AddCircle` $`p`, for any period $`p > 0`, functions equal near $`0` to a power of $`|x|`
+and smooth elsewhere separate the classes $`C^{k,\alpha}`:
 
-* `x ↦ x |x|` near `0` gives a function that is `C^{1,1}`
-  (`Examples.HolderCircle.contMDiffHolder_mulAbs`) and not `C^2`
-  (`Examples.HolderCircle.not_contMDiffAt_mulAbs_zero`). So `C^{1,1}` is not contained in `C^2`,
-  and `C^2 ≠ C^{1,1}`.
-* `x ↦ |x|^(k + β)` near `0`, for `0 < β ≤ 1`, gives a function that is `C^{k,β}`
-  (`Examples.HolderCircle.contMDiffHolder_absRpow`) and not `C^{k,γ}` at `0` for `β < γ ≤ 1`
-  (`Examples.HolderCircle.not_contMDiffHolderAt_absRpow_zero`). For `k = 1` and `β = 1/2` this is
-  `|x|^{3/2}`, which is `C^{1,1/2}` and not `C^{1,γ}` for `1/2 < γ ≤ 1`.
-* *Composition exponent.* With `f` and `g` equal near `0` to `|x|^{1/2}`, `f` taking values in the
-  circle, the composite `g ∘ f` equals `|x|^{1/4}` near `0`. It is `C^{0,1/4}`
-  (`Examples.HolderCircle.contMDiffHolder_absRpow_comp_sqrtCircle`), as the composition of a
-  `C^{0,1/2}` map with a `C^{0,1/2}` map, and not `C^{0,γ}` for `1/4 < γ ≤ 1`
-  (`Examples.HolderCircle.not_contMDiffHolderAt_absRpow_comp_sqrtCircle_zero`): the product of the
-  exponents is attained.
+* $`x \mapsto x |x|` near $`0` gives a function that is $`C^{1,1}`
+  ({forward (full := TauCeti.Examples.HolderCircle.contMDiffHolder_mulAbs)}`Examples.HolderCircle.contMDiffHolder_mulAbs`)
+  and not $`C^2`
+  ({forward (full := TauCeti.Examples.HolderCircle.not_contMDiffAt_mulAbs_zero)}`Examples.HolderCircle.not_contMDiffAt_mulAbs_zero`).
+  So $`C^{1,1}` is not contained in $`C^2`, and $`C^2 \ne C^{1,1}`.
+* $`x \mapsto |x|^{k + \beta}` near $`0`, for $`0 < \beta \le 1`, gives a function that is
+  $`C^{k,\beta}`
+  ({forward (full := TauCeti.Examples.HolderCircle.contMDiffHolder_absRpow)}`Examples.HolderCircle.contMDiffHolder_absRpow`)
+  and not $`C^{k,\gamma}` at $`0` for $`\beta < \gamma \le 1`
+  ({forward (full := TauCeti.Examples.HolderCircle.not_contMDiffHolderAt_absRpow_zero)}`Examples.HolderCircle.not_contMDiffHolderAt_absRpow_zero`).
+  For $`k = 1` and $`\beta = 1/2` this is $`|x|^{3/2}`, which is $`C^{1,1/2}` and not
+  $`C^{1,\gamma}` for $`1/2 < \gamma \le 1`.
+* _Composition exponent._ With $`f` and $`g` equal near $`0` to $`|x|^{1/2}`, $`f` taking values in
+  the circle, the composite $`g \circ f` equals $`|x|^{1/4}` near $`0`. It is $`C^{0,1/4}`
+  ({forward (full := TauCeti.Examples.HolderCircle.contMDiffHolder_absRpow_comp_sqrtCircle)}`Examples.HolderCircle.contMDiffHolder_absRpow_comp_sqrtCircle`),
+  as the composition of a $`C^{0,1/2}` map with a $`C^{0,1/2}` map, and not $`C^{0,\gamma}` for
+  $`1/4 < \gamma \le 1`
+  ({forward (full := TauCeti.Examples.HolderCircle.not_contMDiffHolderAt_absRpow_comp_sqrtCircle_zero)}`Examples.HolderCircle.not_contMDiffHolderAt_absRpow_comp_sqrtCircle_zero`):
+  the product of the exponents is attained.
 
-The functions are `AddCircle.liftIco` of the power multiplied by a bump equal to one on
-`[-p/8, p/8]` and supported in `(-p/4, p/4)`, so `AddCircle.contMDiffHolder_liftIco` gives their
-Hölder class. All negative statements precompose with the quotient map `ℝ → AddCircle p`. The
-`x |x|` one then reduces to `x |x|` not being `C^2` at `0`
-(`TauCeti.not_contDiffAt_mul_abs_zero`); the `|x|^(k + β)` and composition ones use
-`TauCeti.not_holderOnWith_iteratedFDeriv_abs_rpow`.
+The functions are {name}`AddCircle.liftIco` of the power multiplied by a bump equal to one on
+$`[-p/8, p/8]` and supported in $`(-p/4, p/4)`, so {name}`AddCircle.contMDiffHolder_liftIco` gives
+their Hölder class. All negative statements precompose with the quotient map
+$`\mathbb{R} \to \operatorname{AddCircle}(p)`. The $`x |x|` one then reduces to $`x |x|` not being
+$`C^2` at $`0` ({name}`TauCeti.not_contDiffAt_mul_abs_zero`); the $`|x|^{k + \beta}` and composition
+ones use {name}`TauCeti.not_holderOnWith_iteratedFDeriv_abs_rpow`.
 -/
 
 public section
@@ -52,34 +60,37 @@ namespace TauCeti.Examples.HolderCircle
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- A smooth bump on `ℝ` equal to one on `[-p/8, p/8]` and supported in `(-p/4, p/4)`. -/
+/-- A smooth bump on $`\mathbb{R}` equal to one on $`[-p/8, p/8]` and supported in $`(-p/4, p/4)`.
+-/
 noncomputable def bump : ContDiffBump (0 : ℝ) where
   rIn := p / 8
   rOut := p / 4
   rIn_pos := by have : 0 < p := Fact.out; positivity
   rIn_lt_rOut := by have : 0 < p := Fact.out; linarith
 
-/-- The function on `AddCircle p` equal near `0` to `x ↦ x |x|` and smooth elsewhere. -/
+/-- The function on {lean}`AddCircle p` equal near $`0` to $`x \mapsto x |x|` and smooth elsewhere.
+-/
 noncomputable def mulAbs : AddCircle p → ℝ :=
   AddCircle.liftIco p (-(p / 2)) fun x ↦ bump p x * (x * |x|)
 
-/-- The function on `AddCircle p` equal near `0` to `x ↦ |x|^(k + β)` and smooth elsewhere. -/
+/-- The function on {lean}`AddCircle p` equal near $`0` to $`x \mapsto |x|^{k + \beta}` and smooth
+elsewhere. -/
 noncomputable def absRpow (k : ℕ) (β : ℝ≥0) : AddCircle p → ℝ :=
   AddCircle.liftIco p (-(p / 2)) fun x ↦ bump p x * |x| ^ ((k : ℝ) + β)
 
-/-- The map `AddCircle p → AddCircle p` equal near `0` to `x ↦ |x|^{1/2}`. -/
+/-- The map {lean}`AddCircle p → AddCircle p` equal near $`0` to $`x \mapsto |x|^{1/2}`. -/
 noncomputable def sqrtCircle : AddCircle p → AddCircle p :=
   ((↑) : ℝ → AddCircle p) ∘ absRpow p 0 (1 / 2)
 
 variable {p}
 
-/-- The inner radius of the bump, inside which it is one, is `p/8`. -/
+/-- The inner radius of the bump, inside which it is one, is $`p/8`. -/
 @[simp] theorem bump_rIn : (bump p).rIn = p / 8 := by rfl
 
-/-- The outer radius of the bump, outside which it vanishes, is `p/4`. -/
+/-- The outer radius of the bump, outside which it vanishes, is $`p/4`. -/
 @[simp] theorem bump_rOut : (bump p).rOut = p / 4 := by rfl
 
-/-- The closed support of a product with the bump lies in `(-p/2, p/2)`. -/
+/-- The closed support of a product with the bump lies in $`(-p/2, p/2)`. -/
 theorem tsupport_bump_mul_subset (u : ℝ → ℝ) :
     tsupport (fun x ↦ bump p x * u x) ⊆ Ioo (-(p / 2)) (p / 2) := by
   have hp : 0 < p := Fact.out
@@ -90,7 +101,7 @@ theorem tsupport_bump_mul_subset (u : ℝ → ℝ) :
   obtain ⟨h1, h2⟩ := abs_le.1 hx
   constructor <;> linarith
 
-/-- On `[-p/8, p/8]` the function on the circle given by the bump times `u` is `u`. -/
+/-- On $`[-p/8, p/8]` the function on the circle given by the bump times {lean}`u` is {lean}`u`. -/
 theorem liftIco_bump_mul_coe {u : ℝ → ℝ} {x : ℝ} (hx : |x| ≤ p / 8) :
     AddCircle.liftIco p (-(p / 2)) (fun x ↦ bump p x * u x) x = u x := by
   have hp : 0 < p := Fact.out
@@ -100,17 +111,17 @@ theorem liftIco_bump_mul_coe {u : ℝ → ℝ} {x : ℝ} (hx : |x| ≤ p / 8) :
   · obtain ⟨h1, h2⟩ := abs_le.1 hx
     constructor <;> linarith
 
-/-- Near `0`, `mulAbs p` is `x ↦ x |x|`. -/
+/-- Near $`0`, {lean}`mulAbs p` is $`x \mapsto x |x|`. -/
 theorem mulAbs_coe {x : ℝ} (hx : |x| ≤ p / 8) : mulAbs p x = x * |x| :=
   liftIco_bump_mul_coe hx
 
-/-- Near `0`, `absRpow p k β` is `x ↦ |x|^(k + β)`. -/
+/-- Near $`0`, {lean}`absRpow p k β` is $`x \mapsto |x|^{k + \beta}`. -/
 theorem absRpow_coe (k : ℕ) (β : ℝ≥0) {x : ℝ} (hx : |x| ≤ p / 8) :
     absRpow p k β x = |x| ^ ((k : ℝ) + β) :=
   liftIco_bump_mul_coe hx
 
-/-- The lift of the function on the circle given by the bump times `u` agrees with `u` near
-`0`. -/
+/-- The lift of the function on the circle given by the bump times {lean}`u` agrees with {lean}`u`
+near $`0`. -/
 theorem liftIco_bump_mul_comp_coe_eventuallyEq (u : ℝ → ℝ) :
     AddCircle.liftIco p (-(p / 2)) (fun x ↦ bump p x * u x) ∘ ((↑) : ℝ → AddCircle p) =ᶠ[𝓝 0]
       u := by
@@ -119,18 +130,18 @@ theorem liftIco_bump_mul_comp_coe_eventuallyEq (u : ℝ → ℝ) :
   rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at hx
   exact liftIco_bump_mul_coe hx
 
-/-- The lift of `mulAbs p` agrees with `x ↦ x |x|` near `0`. -/
+/-- The lift of {lean}`mulAbs p` agrees with $`x \mapsto x |x|` near $`0`. -/
 theorem mulAbs_comp_coe_eventuallyEq :
     mulAbs p ∘ ((↑) : ℝ → AddCircle p) =ᶠ[𝓝 0] fun x ↦ x * |x| :=
   liftIco_bump_mul_comp_coe_eventuallyEq _
 
-/-- The lift of `absRpow p k β` agrees with `x ↦ |x|^(k + β)` near `0`. -/
+/-- The lift of {lean}`absRpow p k β` agrees with $`x \mapsto |x|^{k + \beta}` near $`0`. -/
 theorem absRpow_comp_coe_eventuallyEq (k : ℕ) (β : ℝ≥0) :
     absRpow p k β ∘ ((↑) : ℝ → AddCircle p) =ᶠ[𝓝 0] fun x ↦ |x| ^ ((k : ℝ) + β) :=
   liftIco_bump_mul_comp_coe_eventuallyEq _
 
-/-- If the bump times `u` lies in `C_b^{k,α}(ℝ)`, the function on the circle it gives is
-`C^{k,α}`. -/
+/-- If the bump times {lean}`u` lies in $`C_b^{k,\alpha}(\mathbb{R})`, the function on the circle it
+gives is $`C^{k,\alpha}`. -/
 theorem contMDiffHolder_liftIco_bump_mul {k : ℕ} {α : ℝ≥0} {u : ℝ → ℝ}
     (hu : ∃ g : CkHolderSpace k α ℝ ℝ, ⇑g = fun x ↦ bump p x * u x) :
     ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) k α (AddCircle.liftIco p (-(p / 2)) fun x ↦ bump p x * u x) := by
@@ -139,14 +150,14 @@ theorem contMDiffHolder_liftIco_bump_mul {k : ℕ} {α : ℝ≥0} {u : ℝ → �
   rw [hg] at hC
   exact AddCircle.contMDiffHolder_liftIco (hg ▸ g.contDiff) hC (tsupport_bump_mul_subset _)
 
-/-! ### `x |x|` -/
+/-! ## $`x |x|` -/
 
-/-- **`x |x|` on the circle is `C^{1,1}`.** -/
+/-- *$`x |x|` on the circle is $`C^{1,1}`.* -/
 theorem contMDiffHolder_mulAbs : ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) 1 1 (mulAbs p) :=
   contMDiffHolder_liftIco_bump_mul
     (exists_ckHolderSpace_coe_eq_mul_mul_abs (bump p).contDiff (bump p).hasCompactSupport)
 
-/-- **`x |x|` on the circle is not `C^2`** at `0`. -/
+/-- *$`x |x|` on the circle is not $`C^2`* at $`0`. -/
 theorem not_contMDiffAt_mulAbs_zero : ¬ ContMDiffAt 𝓘(ℝ) 𝓘(ℝ) 2 (mulAbs p) 0 := by
   intro h
   rw [← AddCircle.coe_zero] at h
@@ -155,17 +166,17 @@ theorem not_contMDiffAt_mulAbs_zero : ¬ ContMDiffAt 𝓘(ℝ) 𝓘(ℝ) 2 (mulA
   exact not_contDiffAt_mul_abs_zero <|
     (contMDiffAt_iff_contDiffAt.1 hcomp).congr_of_eventuallyEq mulAbs_comp_coe_eventuallyEq.symm
 
-/-! ### `|x|^(k + β)` -/
+/-! ### $`|x|^{k + \beta}` -/
 
-/-- **`|x|^(k + β)` on the circle is `C^{k,β}`** for `0 < β ≤ 1`. -/
+/-- *$`|x|^{k + \beta}` on the circle is $`C^{k,\beta}`* for $`0 < \beta \le 1`. -/
 theorem contMDiffHolder_absRpow (k : ℕ) {β : ℝ≥0} (hβ0 : 0 < β) (hβ1 : β ≤ 1) :
     ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) k β (absRpow p k β) :=
   contMDiffHolder_liftIco_bump_mul
     (exists_ckHolderSpace_coe_eq_mul_abs_rpow k hβ0 hβ1 (bump p).contDiff
       (bump p).hasCompactSupport)
 
-/-- A function on the circle whose lift agrees near `0` with `x ↦ |x|^(k + β)`, `0 < β`, is not
-`C^{k,γ}` at `0` for `β < γ ≤ 1`. -/
+/-- A function on the circle whose lift agrees near $`0` with $`x \mapsto |x|^{k + \beta}`,
+$`0 < \beta`, is not $`C^{k,\gamma}` at $`0` for $`\beta < \gamma \le 1`. -/
 theorem not_contMDiffHolderAt_zero_of_eventuallyEq_abs_rpow {g : AddCircle p → ℝ} {k : ℕ}
     {β γ : ℝ≥0} (hβ : 0 < β) (hβγ : β < γ) (hγ : γ ≤ 1)
     (hg : g ∘ ((↑) : ℝ → AddCircle p) =ᶠ[𝓝 0] fun x ↦ |x| ^ ((k : ℝ) + β)) :
@@ -184,37 +195,38 @@ theorem not_contMDiffHolderAt_zero_of_eventuallyEq_abs_rpow {g : AddCircle p →
     (inter_mem (Metric.ball_mem_nhds 0 hr) (hg.iteratedFDeriv ℝ k)) ?_
   exact (hH'.mono inter_subset_left).congr fun x hx ↦ hx.2
 
-/-- **`|x|^(k + β)` on the circle is not `C^{k,γ}`** at `0` for `0 < β < γ ≤ 1`. -/
+/-- *$`|x|^{k + \beta}` on the circle is not $`C^{k,\gamma}`* at $`0` for
+$`0 < \beta < \gamma \le 1`. -/
 theorem not_contMDiffHolderAt_absRpow_zero (k : ℕ) {β γ : ℝ≥0} (hβ : 0 < β) (hβγ : β < γ)
     (hγ : γ ≤ 1) : ¬ ContMDiffHolderAt 𝓘(ℝ) 𝓘(ℝ) k γ (absRpow p k β) 0 :=
   not_contMDiffHolderAt_zero_of_eventuallyEq_abs_rpow hβ hβγ hγ
     (absRpow_comp_coe_eventuallyEq k β)
 
-/-- **`|x|^{3/2}` on the circle is `C^{1,1/2}`.** -/
+/-- *$`|x|^{3/2}` on the circle is $`C^{1,1/2}`.* -/
 theorem contMDiffHolder_absRpow_three_halves :
     ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) 1 (1 / 2) (absRpow p 1 (1 / 2)) :=
   contMDiffHolder_absRpow 1 (by norm_num) (by norm_num)
 
-/-- **`|x|^{3/2}` on the circle is not `C^{1,γ}`** at `0` for `1/2 < γ ≤ 1`. -/
+/-- *$`|x|^{3/2}` on the circle is not $`C^{1,\gamma}`* at $`0` for $`1/2 < \gamma \le 1`. -/
 theorem not_contMDiffHolderAt_absRpow_three_halves_zero {γ : ℝ≥0} (hγ : 1 / 2 < γ)
     (hγ1 : γ ≤ 1) : ¬ ContMDiffHolderAt 𝓘(ℝ) 𝓘(ℝ) 1 γ (absRpow p 1 (1 / 2)) 0 :=
   not_contMDiffHolderAt_absRpow_zero 1 (by norm_num) hγ hγ1
 
 /-! ### The composition exponent -/
 
-/-- The circle-valued map equal near `0` to `x ↦ |x|^{1/2}` is `C^{0,1/2}`. -/
+/-- The circle-valued map equal near $`0` to $`x \mapsto |x|^{1/2}` is $`C^{0,1/2}`. -/
 theorem contMDiffHolder_sqrtCircle : ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) 0 (1 / 2) (sqrtCircle p) :=
   (AddCircle.contMDiff_coe p _).comp_contMDiffHolder (by norm_num)
     (contMDiffHolder_absRpow 0 (by norm_num) (by norm_num))
 
-/-- **The composite `|x|^{1/4}` is `C^{0,1/4}`.** -/
+/-- *The composite $`|x|^{1/4}` is $`C^{0,1/4}`.* -/
 theorem contMDiffHolder_absRpow_comp_sqrtCircle :
     ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) 0 (1 / 4) (absRpow p 0 (1 / 2) ∘ sqrtCircle p) := by
   have h := (contMDiffHolder_absRpow (p := p) 0 (β := 1 / 2) (by norm_num)
     (by norm_num)).comp_of_order_zero contMDiffHolder_sqrtCircle
   rwa [show (1 / 2 : ℝ≥0) * (1 / 2) = 1 / 4 by norm_num] at h
 
-/-- Near `0`, the lift of the composite is `x ↦ |x|^{1/4}`. -/
+/-- Near $`0`, the lift of the composite is $`x \mapsto |x|^{1/4}`. -/
 theorem absRpow_comp_sqrtCircle_comp_coe_eventuallyEq :
     (absRpow p 0 (1 / 2) ∘ sqrtCircle p) ∘ ((↑) : ℝ → AddCircle p) =ᶠ[𝓝 0]
       fun x ↦ |x| ^ (((0 : ℕ) : ℝ) + ((1 / 4 : ℝ≥0) : ℝ)) := by
@@ -233,8 +245,9 @@ theorem absRpow_comp_sqrtCircle_comp_coe_eventuallyEq :
     ← Real.rpow_mul (abs_nonneg x)]
   norm_num
 
-/-- **The composite `|x|^{1/4}` is not `C^{0,γ}`** at `0` for `1/4 < γ ≤ 1`: the exponent `ab` of
-the composition of `C^{0,a}` and `C^{0,b}` maps is attained (here `a = b = 1/2`). -/
+/-- *The composite $`|x|^{1/4}` is not $`C^{0,\gamma}`* at $`0` for $`1/4 < \gamma \le 1`: the
+exponent $`ab` of the composition of $`C^{0,a}` and $`C^{0,b}` maps is attained (here
+$`a = b = 1/2`). -/
 theorem not_contMDiffHolderAt_absRpow_comp_sqrtCircle_zero {γ : ℝ≥0} (hγ : 1 / 4 < γ)
     (hγ1 : γ ≤ 1) :
     ¬ ContMDiffHolderAt 𝓘(ℝ) 𝓘(ℝ) 0 γ (absRpow p 0 (1 / 2) ∘ sqrtCircle p) 0 :=

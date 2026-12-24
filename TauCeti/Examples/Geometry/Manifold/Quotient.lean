@@ -12,25 +12,27 @@ import TauCeti.Geometry.Manifold.Instances.Quotient
 import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 import TauCeti.Topology.Algebra.GroupAction.Quotient
 
+set_option doc.verso true
+
 /-!
-# Examples: the cylinder `ℂ / ℤ` and compact quotients of `ℂ`
+# Examples: the cylinder $`\mathbb{C} / \mathbb{Z}` and compact quotients of $`\mathbb{C}`
 
-The integers act on `ℂ` by translation through the discrete subgroup
-`AddSubgroup.zmultiples (1 : ℂ)`. This action is free, properly discontinuous and by
-biholomorphisms, so its orbit space, the cylinder `ℂ / ℤ`, receives Mathlib's quotient atlas, and
-the installed quotient-manifold results apply to it with no further input:
+The integers act on $`\mathbb{C}` by translation through the discrete subgroup
+{lean}`AddSubgroup.zmultiples (1 : ℂ)`. This action is free, properly discontinuous and by
+biholomorphisms, so its orbit space, the cylinder $`\mathbb{C} / \mathbb{Z}`, receives Mathlib's
+quotient atlas, and the installed quotient-manifold results apply to it with no further input:
 
-* the cylinder is a Hausdorff complex analytic manifold (`AddAction.instIsManifoldQuotient`);
-* the orbit projection `ℂ → ℂ / ℤ` is a local biholomorphism
-  (`TauCeti.isLocalDiffeomorph_addQuotientMk`) and a covering map with deck group `ℤ`
-  (`isAddQuotientCoveringMap_quotientMk_of_properlyDiscontinuousVAdd`);
+* the cylinder is a Hausdorff complex analytic manifold ({name}`AddAction.instIsManifoldQuotient`);
+* the orbit projection $`\mathbb{C} \to \mathbb{C} / \mathbb{Z}` is a local biholomorphism
+  ({name}`TauCeti.isLocalDiffeomorph_addQuotientMk`) and a covering map with deck group
+  $`\mathbb{Z}` ({name}`isAddQuotientCoveringMap_quotientMk_of_properlyDiscontinuousVAdd`);
 * the cylinder is not compact: translation by integers preserves imaginary parts, so no bounded
   set meets every orbit
-  (`TauCeti.AddAction.compactSpace_orbitRelQuotient_iff_exists_isCompact`).
+  ({name}`TauCeti.AddAction.compactSpace_orbitRelQuotient_iff_exists_isCompact`).
 
-By contrast, the closed unit square meets every orbit of the Gaussian integers `ℤ + ℤ i` acting
-by translation, so their orbit space is compact
-(`TauCeti.AddAction.compactSpace_orbitRelQuotient_of_isCompact`).
+By contrast, the closed unit square meets every orbit of the Gaussian integers
+$`\mathbb{Z} + \mathbb{Z} i` acting by translation, so their orbit space is compact
+({name}`TauCeti.AddAction.compactSpace_orbitRelQuotient_of_isCompact`).
 -/
 
 open Set TauCeti

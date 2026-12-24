@@ -7,6 +7,8 @@ module
 
 import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
 
+set_option doc.verso true
+
 /-!
 # Multigraph vertex-connectivity examples
 

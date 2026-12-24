@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.BilliardMap
 
+set_option doc.verso true
+
 /-!
 # The derivative of the exit parameter on the circle: checks
 
-Checks for `TauCeti.ConvexTable.hasDerivAt_exitParam` on the circle `TauCeti.ConvexTable.circle R`
-of radius `R`, whose billiard lift is `F(s, δ) = (s + 2Rδ, δ)`: the chord leaving at the angle
-`δ` has length `L = 2R sin δ`, so the formula `∂s₁/∂δ = L / sin δ₁` gives
-`2R sin δ / sin δ = 2R`, the derivative of `s + 2Rδ`.
+Checks for {name}`TauCeti.ConvexTable.hasDerivAt_exitParam` on the circle
+$`\operatorname{circle}(R)` of radius $`R`, whose billiard lift is
+$`F(s, \delta) = (s + 2R\delta, \delta)`: the chord leaving at the angle $`\delta` has length
+$`L = 2R \sin \delta`, so the formula $`\partial s_1/\partial\delta = L / \sin \delta_1` gives
+$`2R \sin \delta / \sin \delta = 2R`, the derivative of $`s + 2R\delta`.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti.Examples.ConvexTableBilliardMap
 
 variable (R : ℝ) [Fact (0 < 2 * Real.pi * R)]
 
-/-- On the circle, `L / sin δ₁ = 2R sin δ / sin δ = 2R`. -/
+/-- On the circle, $`L / \sin \delta_1 = 2R \sin \delta / \sin \delta = 2R`. -/
 theorem chord_div_sin_circle (s : ℝ) {δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     ‖circle R ((circle R).billiardLift (s, δ)).1 - circle R s‖ /
         Real.sin ((circle R).billiardLift (s, δ)).2 = 2 * R := by

@@ -7,18 +7,21 @@ module
 
 import TauCeti.Analysis.PDE.SymmetricHyperbolic.Friedrichs.Energy
 
+set_option doc.verso true
+
 /-!
 # Checks for the one-step energy inequality
 
-* The positive-weights inequality fails without positivity: the scalar weights `2` and `-1` sum
-  to `1`, and for `v = (1, -1)` the square of the weighted sum is `|2 + 1|² = 9`, while the sum
-  of the weighted squares is `2 - 1 = 1`.
-* Constant coefficients with `B = 0` and `F = 0`: the Lipschitz and zeroth-order constants vanish,
+* The positive-weights inequality fails without positivity: the scalar weights $`2` and $`-1` sum
+  to $`1`, and for $`v = (1, -1)` the square of the weighted sum is $`|2 + 1|^2 = 9`, while the sum
+  of the weighted squares is $`2 - 1 = 1`.
+* Constant coefficients with $`B = 0` and $`F = 0`: the Lipschitz and zeroth-order constants vanish,
   and under the CFL condition one step does not increase the discrete norm; for the iterates the
-  exponent in the stability bound is `0`, so `‖u^m‖_h ≤ ‖u⁰‖_h + k Σ_{l < m} ‖g l‖_h`.
-* Uniformly in the mesh: for constant coefficients with `B = 0`, `F = 0` and initial value the
-  grid restriction of `f₀`, vanishing outside `‖x‖_∞ ≤ R` with `|f₀|² ≤ M₀`, every iterate has
-  `‖u^m‖_h ≤ √((2R + 2)ⁿ M₀)` for `0 < h ≤ 1`.
+  exponent in the stability bound is $`0`, so
+  $`\|u^m\|_h \le \|u^0\|_h + k \Sigma_{l < m} \|g l\|_h`.
+* Uniformly in the mesh: for constant coefficients with $`B = 0`, $`F = 0` and initial value the
+  grid restriction of $`f_0`, vanishing outside $`\|x\|_{\infty} \le R` with $`|f_0|^2 \le M_0`,
+  every iterate has $`\|u^m\|_h \le \sqrt{(2R + 2)^n M_0}` for $`0 < h \le 1`.
 -/
 
 open Matrix TauCeti.SymmetricHyperbolic.LatticeGrid

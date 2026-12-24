@@ -9,16 +9,20 @@ public import TauCeti.Geometry.Manifold.Complex.ProperEmbedding
 import Mathlib.Topology.Separation.Hausdorff
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper holomorphic embedding of the punctured line as an affine hyperbola
 
-The map `z ↦ ![z, z⁻¹]` embeds the punctured complex line properly onto the complex analytic
-curve `{w : Fin 2 → ℂ | w 0 * w 1 = 1}`. Its open inclusion into `ℂ` is not proper.
+The map {lean}`fun z : ℂ => ![z, z⁻¹]` embeds the punctured complex line properly onto the complex
+analytic curve {lean}`{w : Fin 2 → ℂ | w 0 * w 1 = 1}`. Its open inclusion into $`\mathbb{C}` is not
+proper.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, §2.1.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, §2.1.
 -/
 
 public noncomputable section
@@ -34,12 +38,12 @@ section Hyperbola
 
 open TopologicalSpace
 
-/-- The affine hyperbola map sending `z ∈ (⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)` to
-`![z, z⁻¹] ∈ Fin 2 → ℂ`. -/
+/-- The affine hyperbola map sending {forward_lean}`z ∈ (⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)`
+to {lean}`(![(z : ℂ), (z : ℂ)⁻¹] : Fin 2 → ℂ)`. -/
 def complexHyperbolaEmbedding (z : (⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)) : Fin 2 → ℂ :=
   ![z.val, z.val⁻¹]
 
-/-- Defining formula for `TauCeti.complexHyperbolaEmbedding`. -/
+/-- Defining formula for {name}`TauCeti.complexHyperbolaEmbedding`. -/
 theorem complexHyperbolaEmbedding_def (z : (⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)) :
     complexHyperbolaEmbedding z = ![z.val, z.val⁻¹] :=
   (rfl)
@@ -54,8 +58,8 @@ theorem complexHyperbolaEmbedding_apply_one (z : (⟨{0}ᶜ, isOpen_compl_single
     complexHyperbolaEmbedding z 1 = z.val⁻¹ :=
   (rfl)
 
-/-- The image of `TauCeti.complexHyperbolaEmbedding` is the smooth affine hyperbola
-`{w : Fin 2 → ℂ | w 0 * w 1 = 1}`. -/
+/-- The image of {name}`TauCeti.complexHyperbolaEmbedding` is the smooth affine hyperbola
+{lean}`{w : Fin 2 → ℂ | w 0 * w 1 = 1}`. -/
 @[simp]
 theorem range_complexHyperbolaEmbedding :
     Set.range complexHyperbolaEmbedding = {w : Fin 2 → ℂ | w 0 * w 1 = 1} := by
@@ -73,11 +77,12 @@ theorem range_complexHyperbolaEmbedding :
     · exact complexHyperbolaEmbedding_apply_zero _
     · exact (complexHyperbolaEmbedding_apply_one _).trans (eq_inv_of_mul_eq_one_right hw).symm
 
-/-- `TauCeti.complexHyperbolaEmbedding` is injective. -/
+/-- {name}`TauCeti.complexHyperbolaEmbedding` is injective. -/
 theorem complexHyperbolaEmbedding_injective : Injective complexHyperbolaEmbedding :=
   fun _ _ h ↦ Subtype.ext (congrFun h 0)
 
-/-- `TauCeti.complexHyperbolaEmbedding` is a closed topological embedding into `Fin 2 → ℂ`. -/
+/-- {name}`TauCeti.complexHyperbolaEmbedding` is a closed topological embedding into
+{lean}`Fin 2 → ℂ`. -/
 theorem isClosedEmbedding_complexHyperbolaEmbedding :
     IsClosedEmbedding complexHyperbolaEmbedding := by
   have hcont : Continuous complexHyperbolaEmbedding := by
@@ -91,12 +96,12 @@ theorem isClosedEmbedding_complexHyperbolaEmbedding :
   rw [range_complexHyperbolaEmbedding]
   exact isClosed_eq ((continuous_apply 0).mul (continuous_apply 1)) continuous_const
 
-/-- `TauCeti.complexHyperbolaEmbedding` is a proper map into `Fin 2 → ℂ`. -/
+/-- {name}`TauCeti.complexHyperbolaEmbedding` is a proper map into {lean}`Fin 2 → ℂ`. -/
 theorem isProperMap_complexHyperbolaEmbedding : IsProperMap complexHyperbolaEmbedding :=
   isClosedEmbedding_complexHyperbolaEmbedding.isProperMap
 
-/-- `TauCeti.complexHyperbolaEmbedding` is holomorphic on
-`(⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)`. -/
+/-- {name}`TauCeti.complexHyperbolaEmbedding` is holomorphic on
+{lean}`(⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)`. -/
 theorem mdifferentiable_complexHyperbolaEmbedding :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) complexHyperbolaEmbedding := by
   intro z
@@ -112,8 +117,8 @@ theorem mdifferentiable_complexHyperbolaEmbedding :
       |>.contMDiff.mdifferentiableAt one_ne_zero
   exact hF.mdifferentiableAt.comp z hsub
 
-/-- `TauCeti.complexHyperbolaEmbedding` has injective differential at every point of
-`(⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)`. -/
+/-- {name}`TauCeti.complexHyperbolaEmbedding` has injective differential at every point of
+{lean}`(⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)`. -/
 theorem injective_mfderiv_complexHyperbolaEmbedding
     (z : (⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)) :
     Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) complexHyperbolaEmbedding z) := by
@@ -128,14 +133,15 @@ theorem injective_mfderiv_complexHyperbolaEmbedding
   exact injective_mfderiv_of_injective_mfderiv_comp π₀.mdifferentiableAt
     (mdifferentiable_complexHyperbolaEmbedding z) (by rwa [hcomp])
 
-/-- `TauCeti.complexHyperbolaEmbedding` is a `C^n` smooth embedding for every `n : ℕ∞ω`. -/
+/-- {name}`TauCeti.complexHyperbolaEmbedding` is a $`C^n` smooth embedding for every
+{lean}`n : ℕ∞ω`. -/
 theorem isSmoothEmbedding_complexHyperbolaEmbedding (n : ℕ∞ω) :
     IsSmoothEmbedding 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) n complexHyperbolaEmbedding :=
   isSmoothEmbedding_of_isProperMap_of_injective_mfderiv complexHyperbolaEmbedding_injective
     isProperMap_complexHyperbolaEmbedding injective_mfderiv_complexHyperbolaEmbedding n
 
-/-- The smooth affine hyperbola `{w : Fin 2 → ℂ | w 0 * w 1 = 1}` is a `1`-dimensional complex
-analytic submanifold of `Fin 2 → ℂ`. -/
+/-- The smooth affine hyperbola {lean}`{w : Fin 2 → ℂ | w 0 * w 1 = 1}` is a $`1`-dimensional
+complex analytic submanifold of {lean}`Fin 2 → ℂ`. -/
 theorem isAnalyticSubmanifold_setOf_mul_eq_one :
     IsAnalyticSubmanifold 1 {w : Fin 2 → ℂ | w 0 * w 1 = 1} := by
   have hne : Nonempty (⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ) :=
@@ -148,9 +154,9 @@ theorem isAnalyticSubmanifold_setOf_mul_eq_one :
     at hsub
   exact hsub
 
-/-- In contrast with `TauCeti.isProperMap_complexHyperbolaEmbedding`, the open inclusion
-`(⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ) → ℂ` is not a proper map, since `{0}ᶜ` is not closed
-in `ℂ`. -/
+/-- In contrast with {name}`TauCeti.isProperMap_complexHyperbolaEmbedding`, the open inclusion
+{lean}`(⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ) → ℂ` is not a proper map, since
+{lean}`({0}ᶜ : Set ℂ)` is not closed in $`\mathbb{C}`. -/
 theorem not_isProperMap_subtypeVal_compl_zero :
     ¬ IsProperMap (Subtype.val : (⟨{0}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ) → ℂ) := by
   rw [IsInducing.subtypeVal.isProperMap_iff_isClosed_range, Subtype.range_coe]

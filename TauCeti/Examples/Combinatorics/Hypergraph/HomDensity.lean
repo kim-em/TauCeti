@@ -8,31 +8,33 @@ module
 public import TauCeti.Combinatorics.Hypergraph.HomDensity
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regression examples: homomorphism densities of uniform hypergraphs
 
 These examples compute homomorphism densities of small uniform hypergraphs from a downstream
 module, through public statements only:
 
-* a single `3`-uniform edge in the complete `3`-uniform hypergraph on four vertices:
-  `3! · 4` of the `4³` vertex maps are homomorphisms, while every vertex embedding is one;
-* a single `2`-uniform edge, `K₂`, in the complete `2`-uniform hypergraph on three vertices;
-* homomorphisms out of a single edge are injective, so a single `3`-uniform edge has `3!`
+* a single $`3`-uniform edge in the complete $`3`-uniform hypergraph on four vertices:
+  $`3! \cdot 4` of the $`4^3` vertex maps are homomorphisms, while every vertex embedding is one;
+* a single $`2`-uniform edge, $`K_2`, in the complete $`2`-uniform hypergraph on three vertices;
+* homomorphisms out of a single edge are injective, so a single $`3`-uniform edge has $`3!`
   homomorphic relabellings to itself and no others;
 * the empty host, the empty pattern, and a host with fewer vertices than the pattern;
-* the edge density of a simple graph, recovered from its `2`-uniform hypergraph;
-* a single `3`-uniform edge in a host with four edges on six vertices, and a single `2`-uniform
+* the edge density of a simple graph, recovered from its $`2`-uniform hypergraph;
+* a single $`3`-uniform edge in a host with four edges on six vertices, and a single $`2`-uniform
   edge in the path on three vertices;
-* two `3`-uniform edges sharing a pair, in the complete `3`-uniform hypergraph on four vertices
-  minus one edge: `12` injective homomorphisms against `30` homomorphisms, the other `18`
-  identifying the two vertices outside the shared pair, and `24` against `48` in the complete
+* two $`3`-uniform edges sharing a pair, in the complete $`3`-uniform hypergraph on four vertices
+  minus one edge: $`12` injective homomorphisms against $`30` homomorphisms, the other $`18`
+  identifying the two vertices outside the shared pair, and $`24` against $`48` in the complete
   host;
 * monotonicity of the counts in the host, and their invariance under relabelling the host.
 -/
 
 open Finset TauCeti TauCeti.UniformHypergraph
 
-/-! ### Single edges in complete hosts -/
+/-! ## Single edges in complete hosts -/
 
 -- A single `3`-uniform edge in the complete `3`-uniform hypergraph on four vertices:
 -- `3! · 4 = 24` of the `4³ = 64` vertex maps are homomorphisms.
@@ -92,7 +94,7 @@ namespace TauCeti.Examples.HypergraphHomDensity
 
 /-! ### Single edges in small hosts -/
 
-/-- A `3`-uniform host with four edges on six vertices. -/
+/-- A $`3`-uniform host with four edges on six vertices. -/
 def sixVertexHost : UniformHypergraph 3 (Fin 6) :=
   ⟨{{0, 1, 2}, {0, 1, 3}, {0, 1, 4}, {0, 1, 5}}, by decide⟩
 
@@ -111,7 +113,7 @@ example : (complete 3 (Fin 3)).injHomDensity sixVertexHost = 1 / 5 := by
     show #sixVertexHost.edges = 4 by decide]
   norm_num [Nat.choose]
 
-/-- The path `0 - 1 - 2` as a `2`-uniform hypergraph. -/
+/-- The path $`0 - 1 - 2` as a $`2`-uniform hypergraph. -/
 def pathHost : UniformHypergraph 2 (Fin 3) := ⟨{{0, 1}, {1, 2}}, by decide⟩
 
 -- `K₂` has `2 · 2 = 4` homomorphisms into the path, out of `3² = 9` vertex maps.
@@ -135,14 +137,16 @@ example : (empty 2 (Fin 4)).injHomDensity pathHost = 0 := by
 
 /-! ### Two edges sharing a pair -/
 
-/-- The complete `3`-uniform hypergraph on four vertices minus the edge `{1, 2, 3}`. -/
+/-- The complete $`3`-uniform hypergraph on four vertices minus the edge
+{lean}`({1, 2, 3} : Finset (Fin 4))`. -/
 def missingEdgeHost : UniformHypergraph 3 (Fin 4) :=
   ⟨{{0, 1, 2}, {0, 1, 3}, {0, 2, 3}}, by decide⟩
 
-/-- Two `3`-uniform edges `{0, 1, 2}` and `{0, 1, 3}` sharing the pair `{0, 1}`. -/
+/-- Two $`3`-uniform edges {lean}`({0, 1, 2} : Finset (Fin 4))` and
+{lean}`({0, 1, 3} : Finset (Fin 4))` sharing the pair {lean}`({0, 1} : Finset (Fin 4))`. -/
 def sharedPairPattern : UniformHypergraph 3 (Fin 4) := ⟨{{0, 1, 2}, {0, 1, 3}}, by decide⟩
 
-/-- Twelve vertex embeddings are homomorphisms, half of the `24`. -/
+/-- Twelve vertex embeddings are homomorphisms, half of the $`24`. -/
 theorem injHomCount_sharedPairPattern : sharedPairPattern.injHomCount missingEdgeHost = 12 := by
   rw [injHomCount_eq_card_filter]
   decide
@@ -151,8 +155,8 @@ example : sharedPairPattern.injHomDensity missingEdgeHost = 1 / 2 := by
   rw [injHomDensity_def, injHomCount_sharedPairPattern]
   norm_num [Nat.descFactorial]
 
-/-- Thirty vertex maps are homomorphisms: the twelve embeddings and eighteen maps sending `2` and
-`3` to one vertex. -/
+/-- Thirty vertex maps are homomorphisms: the twelve embeddings and eighteen maps sending $`2` and
+$`3` to one vertex. -/
 theorem homCount_sharedPairPattern : sharedPairPattern.homCount missingEdgeHost = 30 := by
   rw [homCount_def]
   decide
@@ -166,7 +170,7 @@ example : sharedPairPattern.injHomCount (complete 3 (Fin 4)) = 24 := by
   simp [Nat.descFactorial]
 
 /-- In the complete host forty-eight vertex maps are homomorphisms: the twenty-four embeddings and
-twenty-four maps sending `2` and `3` to one vertex outside the image of the shared pair. -/
+twenty-four maps sending $`2` and $`3` to one vertex outside the image of the shared pair. -/
 theorem homCount_sharedPairPattern_complete :
     sharedPairPattern.homCount (complete 3 (Fin 4)) = 48 := by
   have hcomplete :

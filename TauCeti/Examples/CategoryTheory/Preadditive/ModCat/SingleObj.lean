@@ -8,24 +8,27 @@ module
 public import Mathlib.Algebra.Polynomial.Module.AEval
 public import TauCeti.CategoryTheory.Preadditive.ModCat.SingleObj
 
+set_option doc.verso true
+
 /-!
-# Modules over the one-object category of `k[X]`
+# Modules over the one-object category of $`k[X]`
 
-Let `k` be a ring and `F` a module over `SingleObj k[X]ᵐᵒᵖ`. The action of `X` on `F(∗)`
-commutes with the action of every polynomial, in particular with the actions of the constants
-`c ∈ k`; the first two examples check this. Through `TauCeti.moduleCatEquivModCat`, `F(∗)` is a
-`k[X]`-module, so for commutative `k` it is a `k`-module on which `X` acts as a `k`-linear
-endomorphism.
+Let $`k` be a ring and $`F` a module over $`\operatorname{SingleObj}(k[X]^{\mathrm{mop}})`. The
+action of $`X` on $`F(*)` commutes with the action of every polynomial, in particular with the
+actions of the constants $`c \in k`; the first two examples check this. Through
+{name}`TauCeti.moduleCatEquivModCat`, $`F(*)` is a $`k[X]`-module, so for commutative $`k` it is a
+$`k`-module on which $`X` acts as a $`k`-linear endomorphism.
 
-Conversely, for a commutative ring `k`, a `k`-module `V` with an endomorphism `φ` gives the
-`k[X]`-module `Module.AEval' φ`, and its image under `TauCeti.moduleCatEquivModCat` is a module
-over `SingleObj k[X]ᵐᵒᵖ` on which `X` acts as `φ` and each constant `c` as `c • -`; the two
-examples at the end of this file check these action formulas.
+Conversely, for a commutative ring $`k`, a $`k`-module $`V` with an endomorphism $`\varphi` gives
+the $`k[X]`-module {name}`Module.AEval'` applied to φ, and its image under
+{name}`TauCeti.moduleCatEquivModCat` is a module over
+$`\operatorname{SingleObj}(k[X]^{\mathrm{mop}})` on which $`X` acts as $`\varphi` and each constant
+$`c` as $`c \cdot -`; the two examples at the end of this file check these action formulas.
 
-On `SingleObj A` itself, contravariant functors follow the right-module multiplication convention
-`F(a b) = F(b) ∘ F(a)`; this is checked by the example stating that `F.map` of the opposite of
-`a * b` is `F.map (op a) ≫ F.map (op b)`, in
-`TauCeti/CategoryTheory/Preadditive/ModCat/SingleObj.lean`.
+On {forward_lean}`CategoryTheory.SingleObj A` itself, contravariant functors follow the right-module
+multiplication convention $`F(a b) = F(b) \circ F(a)`; this is checked by the example stating that
+$`F(\operatorname{op}(a \cdot b)) = F(\operatorname{op}(a)) \gg F(\operatorname{op}(b))`, in
+{module}`TauCeti.CategoryTheory.Preadditive.ModCat.SingleObj`.
 -/
 
 public section

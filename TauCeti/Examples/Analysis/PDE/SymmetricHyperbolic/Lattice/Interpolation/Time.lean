@@ -8,17 +8,22 @@ module
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Interpolation.Time
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the space-time interpolant
 
-On a time step `[m k, (m + 1) k]`, `m < N`:
-* a sequence of grid functions constant in time has the interpolant `interp h v`
-  (`timeInterp_const`);
-* the samples `v m = (m k) • w` of a function linear in time are interpolated exactly:
-  `U(t, x) = t • interp h w x` (`timeInterp_natCast_mul_smul`);
-* at the midpoint `(m + 1/2) k` the interpolant is the mean of the interpolants of `v m` and
-  `v (m + 1)` (`timeInterp_midpoint`).
+On a time step $`[m k, (m + 1) k]`, $`m < N`:
+* a sequence of grid functions constant in time has the interpolant $`\operatorname{interp}(h, v)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.timeInterp_const)}`timeInterp_const`);
+* the samples $`v m = (m k) \cdot w` of a function linear in time are interpolated exactly:
+  $`U(t, x) = t \cdot \operatorname{interp}(h, w, x)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.timeInterp_natCast_mul_smul)}`timeInterp_natCast_mul_smul`);
+* at the midpoint $`(m + 1/2) k` the interpolant is the mean of the interpolants of $`v(m)` and
+  $`v(m + 1)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.timeInterp_midpoint)}`timeInterp_midpoint`).
 -/
 
 public section
@@ -29,7 +34,7 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid.Examples
 
 variable {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E] {h k t : ℝ} {N m : ℕ}
 
-/-- A sequence constant in time has the interpolant `interp h v`. -/
+/-- A sequence constant in time has the interpolant {lean}`interp h v`. -/
 theorem timeInterp_const (hk : 0 < k) (hm : m < N) (v : (Fin n → ℤ) → E)
     (ht : t ∈ Icc (m * k) ((m + 1) * k)) (x : EuclideanSpace ℝ (Fin n)) :
     timeInterp h k N (fun _ ↦ v) t x = interp h v x := by

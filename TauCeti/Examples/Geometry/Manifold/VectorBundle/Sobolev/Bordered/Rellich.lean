@@ -8,17 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.InfiniteDimensional.Disc
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Rellich
 
+set_option doc.verso true
+
 /-!
 # Rellich compactness on the closed disc
 
 The closed-disc check of Rellich's theorem over a base with boundary. On the closed unit disc
-`Complex.UnitClosedDisc` with the trivial bundle of a finite-dimensional fibre `F`, for every
-finite bundle atlas, every order `k` and `1 ≤ p ≤ ∞`, the inclusion `W^{k+1,p} → W^{k,p}` of the
-bordered Sobolev spaces is compact; at `k = 0` this is the compactness of `W^{1,p} → Lᵖ`. This is
-`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrderL`, whose hypotheses the closed disc
-and the trivial bundle satisfy through their existing instances. For a nonzero fibre the identity of
-`W^{k,p}` is not compact (`TauCeti.BorderedSobolevSection.not_isCompactOperator_id_unitClosedDisc`),
-so the loss of one derivative is what makes the inclusion compact.
+{name}`Complex.UnitClosedDisc` with the trivial bundle of a finite-dimensional fibre $`F`, for every
+finite bundle atlas, every order $`k` and $`1 \le p \le \infty`, the inclusion
+$`W^{k+1,p} \to W^{k,p}` of the bordered Sobolev spaces is compact; at $`k = 0` this is the
+compactness of $`W^{1,p} \to L^p`. This is
+{name}`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrderL`, whose hypotheses the closed
+disc and the trivial bundle satisfy through their existing instances. For a nonzero fibre the
+identity of $`W^{k,p}` is not compact
+({name}`TauCeti.BorderedSobolevSection.not_isCompactOperator_id_unitClosedDisc`), so the loss of one
+derivative is what makes the inclusion compact.
 -/
 
 public noncomputable section

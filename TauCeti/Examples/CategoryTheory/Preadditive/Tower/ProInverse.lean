@@ -8,15 +8,19 @@ module
 public import TauCeti.CategoryTheory.Preadditive.Tower.ProInverse
 public import TauCeti.Examples.CategoryTheory.Preadditive.Tower.Lim
 
+set_option doc.verso true
+
 /-!
 # Cofinal subsequences of towers of abelian groups
 
-Passing to a cofinal subsequence does not change `lim` and `lim¹`
-(`TauCeti.CategoryTheory.Preadditive.Tower.ProInverse`):
+Passing to a cofinal subsequence does not change $`\lim` and $`\lim^1`
+({module}`TauCeti.CategoryTheory.Preadditive.Tower.ProInverse`):
 
-* the shifted tower `n ↦ F_{n + 1}` of any tower of abelian groups has the same `lim` and `lim¹`;
-* the tower `ℤ ← ℤ ← ⋯` with transitions multiplication by `p²`, the even terms of the tower with
-  transitions multiplication by a prime `p`, has `lim¹ ≅ ℤ_[p] ⧸ ℤ`, which is not zero.
+* the shifted tower $`n \mapsto F_{n + 1}` of any tower of abelian groups has the same $`\lim` and
+  $`\lim^1`;
+* the tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with transitions multiplication by
+  $`p^2`, the even terms of the tower with transitions multiplication by a prime $`p`, has
+  $`\lim^1 \cong \mathbb{Z}_p / \mathbb{Z}`, which is not zero.
 -/
 
 public section
@@ -39,8 +43,9 @@ noncomputable example (F : ModuleTower.{0} ℤ) :
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The even terms of the tower `ℤ ← ℤ ← ⋯` with transitions multiplication by a prime `p`, a
-tower with transitions multiplication by `p²`, have `lim¹ ≅ ℤ_[p] ⧸ ℤ`. -/
+/-- The even terms of the tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with
+transitions multiplication by a prime {lean}`p`, a tower with transitions multiplication by $`p^2`,
+have $`\lim^1 \cong \mathbb{Z}_p / \mathbb{Z}`. -/
 noncomputable def towerLimOneEvenMultiplicationTowerIso :
     ((mul_right_mono (a := (2 : ℕ))).functor.op ⋙
       ModuleTower.multiplicationTower (p : ℤ)).towerLimOne ≅
@@ -49,7 +54,8 @@ noncomputable def towerLimOneEvenMultiplicationTowerIso :
     (mul_right_mono (a := (2 : ℕ))) (fun n ↦ Nat.le_mul_of_pos_left n two_pos) ≪≫
     TowerLimExamples.towerLimOneMultiplicationTowerIso p
 
-/-- The even terms of the tower with transitions multiplication by a prime `p` have `lim¹ ≠ 0`. -/
+/-- The even terms of the tower with transitions multiplication by a prime {lean}`p` have
+$`\lim^1 \ne 0`. -/
 theorem not_isZero_towerLimOne_evenMultiplicationTower :
     ¬IsZero ((mul_right_mono (a := (2 : ℕ))).functor.op ⋙
       ModuleTower.multiplicationTower (p : ℤ)).towerLimOne := fun h ↦

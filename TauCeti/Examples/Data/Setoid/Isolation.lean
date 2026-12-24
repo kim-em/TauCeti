@@ -8,17 +8,19 @@ module
 import TauCeti.Data.Setoid.Isolation
 import Mathlib.Order.Setoid.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: isolation is a genuine hypothesis
 
-On Cantor space `ℕ → Bool`, let `E n` relate two points that agree on their first `n`
+On Cantor space {lean}`ℕ → Bool`, let $`E(n)` relate two points that agree on their first $`n`
 coordinates. These examples check, through public statements only:
 
-* each `E n` has countably many classes (there are at most `2 ^ n` of them);
-* the intersection of the `E n` is equality;
-* equality is not isolated by the `E n`: changing the coordinate `n` of a point keeps it
-  `E n`-equivalent to the original one. Equality has continuum many classes, so countably many
-  classes at every `E n` do not bound the classes of their intersection without isolation.
+* each $`E(n)` has countably many classes (there are at most $`2^n` of them);
+* the intersection of the $`E(n)` is equality;
+* equality is not isolated by the $`E(n)`: changing the coordinate $`n` of a point keeps it
+  $`E(n)`-equivalent to the original one. Equality has continuum many classes, so countably many
+  classes at every $`E(n)` do not bound the classes of their intersection without isolation.
 -/
 
 -- Each relation `E n` has countably many classes: a class is determined by the first `n`

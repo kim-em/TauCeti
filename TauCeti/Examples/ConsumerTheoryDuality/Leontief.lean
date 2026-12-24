@@ -11,38 +11,54 @@ import Mathlib.Topology.Order.Lattice
 import TauCeti.Analysis.Calculus.FDeriv.Div
 import TauCeti.ConsumerTheoryDuality.Shephard
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked example: Leontief utility
 
-The Leontief utility `leontief x = min(x₁, …, x_ℓ)` of perfect complements is continuous but,
-with two or more goods, not differentiable where the least coordinate is attained twice, as on the
-diagonal where demanded bundles lie. So it tests the statements of consumer theory that assume no
-differentiability of the utility. At prices `p` with positive coordinates, write
-`P = ∑ i, p i`.
+The Leontief utility $`\operatorname{leontief}(x) = \min(x_1, \ldots, x_\ell)` of perfect
+complements is continuous but, with two or more goods, not differentiable where the least coordinate
+is attained twice, as on the diagonal where demanded bundles lie. So it tests the statements of
+consumer theory that assume no differentiability of the utility. At prices $`p` with positive
+coordinates, write $`P = \sum_i p_i`.
 
-* `marshallianDemand_leontief`: at income `m ≥ 0` the Marshallian demand is the single bundle
-  `leontiefDemand p m`, with every coordinate `m / P`, and `indirectUtility_leontief` gives
-  `v(p, m) = m / P`.
-* `hicksianDemand_leontief`, `expenditure_leontief`: at a level `ū ≥ 0` the Hicksian demand is the
-  single bundle with every coordinate `ū`, and `e(p, ū) = ū P`; the formula for `e` holds at all
-  nonnegative prices.
-* `hasFDerivAt_expenditure_leontief`: Shephard's lemma applies with no differentiability of
-  `leontief`, and the gradient of `e(·, ū)` is the Hicksian bundle `(ū, …, ū)`.
-* `hasFDerivAt_indirectUtility_leontief`, `fderiv_indirectUtility_leontief_apply`: at income
-  `m > 0` the indirect utility is differentiable in prices and income jointly, with
-  `∂v/∂pⱼ = -m / P²` and `∂v/∂m = 1 / P`; so `-(∂v/∂pⱼ)/(∂v/∂m) = m / P` recovers the demand, as
-  Roy's identity says.
-* `hasFDerivAt_leontiefDemand`: where `P ≠ 0` the demand function `leontiefDemand` is
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.marshallianDemand_leontief)}`marshallianDemand_leontief`:
+  at income $`m \ge 0` the Marshallian demand is the single bundle
+  {forward}`TauCeti.ConsumerTheoryDuality.Examples.leontiefDemand` at $`p` and $`m`, with every
+  coordinate $`m / P`, and
+  {forward (full := TauCeti.ConsumerTheoryDuality.Examples.indirectUtility_leontief)}`indirectUtility_leontief`
+  gives $`v(p, m) = m / P`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.hicksianDemand_leontief)}`hicksianDemand_leontief`,
+  {forward (full := TauCeti.ConsumerTheoryDuality.Examples.expenditure_leontief)}`expenditure_leontief`:
+  at a level {forward_lean}`ū ≥ 0` the Hicksian demand is the single bundle with every coordinate
+  {forward_lean}`ū`, and $`e(p, \bar u) = \bar u P`; the formula for $`e` holds at all nonnegative
+  prices.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.hasFDerivAt_expenditure_leontief)}`hasFDerivAt_expenditure_leontief`:
+  Shephard's lemma applies with no differentiability of
+  {forward (full := TauCeti.ConsumerTheoryDuality.Examples.leontief)}`leontief`, and the gradient of
+  $`e(\cdot, \bar u)` is the Hicksian bundle $`(\bar u, \ldots, \bar u)`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.hasFDerivAt_indirectUtility_leontief)}`hasFDerivAt_indirectUtility_leontief`,
+  {forward (full := TauCeti.ConsumerTheoryDuality.Examples.fderiv_indirectUtility_leontief_apply)}`fderiv_indirectUtility_leontief_apply`:
+  at income $`m > 0` the indirect utility is differentiable in prices and income jointly, with
+  $`\partial v/\partial p_j = -m / P^2` and $`\partial v/\partial m = 1 / P`; so
+  $`-(\partial v/\partial p_j)/(\partial v/\partial m) = m / P` recovers the demand, as Roy's
+  identity says.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.hasFDerivAt_leontiefDemand)}`hasFDerivAt_leontiefDemand`:
+  where $`P \ne 0` the demand function
+  {forward (full := TauCeti.ConsumerTheoryDuality.Examples.leontiefDemand)}`leontiefDemand` is
   differentiable in prices and income jointly.
-* `slutskyMatrix_leontiefDemand`: the Slutsky matrix of the demand function `leontiefDemand` is
-  `0`, matching the Hicksian demand `(ū, …, ū)`, which does not depend on the prices. For one good
-  this is the Slutsky matrix `-m / p² + (m / p)(1 / p) = 0` of the demand `m / p`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.slutskyMatrix_leontiefDemand)}`slutskyMatrix_leontiefDemand`:
+  the Slutsky matrix of the demand function
+  {forward (full := TauCeti.ConsumerTheoryDuality.Examples.leontiefDemand)}`leontiefDemand` is $`0`,
+  matching the Hicksian demand $`(\bar u, \ldots, \bar u)`, which does not depend on the prices. For
+  one good this is the Slutsky matrix $`-m / p^2 + (m / p)(1 / p) = 0` of the demand $`m / p`.
 
 ## References
 
-* Kim C. Border, *Traditional Derivation of Demand Properties*, Caltech lecture notes (2016).
-* Kim C. Border, *Duality Approach to Demand Properties*, Caltech lecture notes (2020).
+* Kim C. Border, _Traditional Derivation of Demand Properties_, Caltech lecture notes (2016).
+* Kim C. Border, _Duality Approach to Demand Properties_, Caltech lecture notes (2020).
 -/
 
 public section
@@ -55,17 +71,17 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### The demand function -/
 
-/-- The Leontief demand function: at prices `q` and income `m`, the bundle with every coordinate
-`m / ∑ i, q i`. -/
+/-- The Leontief demand function: at prices {lean}`q` and income {lean}`m`, the bundle with every
+coordinate {lean}`m / ∑ i, q i`. -/
 noncomputable def leontiefDemand (q : ι → ℝ) (m : ℝ) : ι → ℝ :=
   fun _ => m / ∑ i, q i
 
-/-- The Leontief demand function is the bundle with every coordinate `m / ∑ i, q i`. -/
+/-- The Leontief demand function is the bundle with every coordinate {lean}`m / ∑ i, q i`. -/
 theorem leontiefDemand_def (q : ι → ℝ) (m : ℝ) :
     leontiefDemand q m = fun _ => m / ∑ i, q i :=
   (rfl)
 
-/-- Each coordinate of the Leontief demand is `m / ∑ i, q i`. -/
+/-- Each coordinate of the Leontief demand is {lean}`m / ∑ i, q i`. -/
 @[simp]
 theorem leontiefDemand_apply (q : ι → ℝ) (m : ℝ) (i : ι) :
     leontiefDemand q m i = m / ∑ i, q i :=
@@ -73,8 +89,8 @@ theorem leontiefDemand_apply (q : ι → ℝ) (m : ℝ) (i : ι) :
 
 variable {p : ι → ℝ}
 
-/-- The total price `r ↦ ∑ i, r.1 i` is the continuous linear map `∑ i, proj i ∘ fst`, so it is
-its own derivative. -/
+/-- The total price {lean}`fun r : (ι → ℝ) × ℝ => ∑ i, r.1 i` is the continuous linear map
+$`\sum_i \operatorname{proj}_i \circ \operatorname{fst}`, so it is its own derivative. -/
 private theorem hasFDerivAt_sum_fst (x : (ι → ℝ) × ℝ) :
     HasFDerivAt (fun r : (ι → ℝ) × ℝ => ∑ i, r.1 i)
       (∑ i, (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i).comp
@@ -83,8 +99,10 @@ private theorem hasFDerivAt_sum_fst (x : (ι → ℝ) × ℝ) :
   ext r
   simp
 
-/-- Where the total price `P = ∑ i, p i` is nonzero, `(q, m) ↦ m / ∑ i, q i` has at `(p, m)` the
-quotient-rule derivative `P⁻¹ (snd - (m / P) ∑ i, proj i ∘ fst)`. -/
+/-- Where the total price $`P = \sum_i p_i` is nonzero, $`(q, m) \mapsto m / \sum_i q_i` has at
+$`(p, m)` the quotient-rule derivative
+$`P^{-1} \left(\operatorname{snd} - (m / P) \sum_i \operatorname{proj}_i \circ \operatorname{fst}\right)`.
+-/
 private theorem hasFDerivAt_div_sum (hP : ∑ i, p i ≠ 0) (m : ℝ) :
     HasFDerivAt (fun r : (ι → ℝ) × ℝ => r.2 / ∑ i, r.1 i)
       ((∑ i, p i)⁻¹ • (ContinuousLinearMap.snd ℝ (ι → ℝ) ℝ - (m / ∑ i, p i) •
@@ -93,8 +111,8 @@ private theorem hasFDerivAt_div_sum (hP : ∑ i, p i ≠ 0) (m : ℝ) :
   HasFDerivAt.fun_div (f := Prod.snd) (g := fun r : (ι → ℝ) × ℝ => ∑ i, r.1 i) hasFDerivAt_snd
     (hasFDerivAt_sum_fst (p, m)) hP
 
-/-- The quotient-rule derivative of `(q, m) ↦ m / ∑ i, q i` at `(p, m)` sends `(w, s)` to
-`s / P - m (∑ i, w i) / P²`. -/
+/-- The quotient-rule derivative of $`(q, m) \mapsto m / \sum_i q_i` at $`(p, m)` sends $`(w, s)` to
+$`s / P - m \left(\sum_i w_i\right) / P^2`. -/
 private theorem divSum_fderiv_apply (hP : ∑ i, p i ≠ 0) (m : ℝ) (w : ι → ℝ) (s : ℝ) :
     ((∑ i, p i)⁻¹ • (ContinuousLinearMap.snd ℝ (ι → ℝ) ℝ - (m / ∑ i, p i) •
         ∑ i, (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i).comp
@@ -105,9 +123,11 @@ private theorem divSum_fderiv_apply (hP : ∑ i, p i ≠ 0) (m : ℝ) (w : ι �
     ContinuousLinearMap.coe_snd', smul_eq_mul]
   field_simp
 
-/-- **The derivative of the Leontief demand function.** Where the total price `P = ∑ i, p i` is
-nonzero, the Leontief demand function is differentiable in prices and income jointly at `(p, m)`,
-with every coordinate having derivative `P⁻¹ (snd - (m / P) ∑ i, proj i ∘ fst)`. -/
+/-- *The derivative of the Leontief demand function.* Where the total price $`P = \sum_i p_i` is
+nonzero, the Leontief demand function is differentiable in prices and income jointly at $`(p, m)`,
+with every coordinate having derivative
+$`P^{-1} \left(\operatorname{snd} - (m / P) \sum_i \operatorname{proj}_i \circ \operatorname{fst}\right)`.
+-/
 theorem hasFDerivAt_leontiefDemand (hP : ∑ i, p i ≠ 0) (m : ℝ) :
     HasFDerivAt (Function.uncurry leontiefDemand)
       (ContinuousLinearMap.pi fun _ : ι => (∑ i, p i)⁻¹ • (ContinuousLinearMap.snd ℝ (ι → ℝ) ℝ -
@@ -118,16 +138,16 @@ theorem hasFDerivAt_leontiefDemand (hP : ∑ i, p i ≠ 0) (m : ℝ) :
   rw [this]
   exact hasFDerivAt_pi.2 fun _ => hasFDerivAt_div_sum hP m
 
-/-- Where the total price is nonzero, the derivative of the Leontief demand function at `(p, m)`
-sends `(w, s)` to the bundle with every coordinate `s / P - m (∑ i, w i) / P²`. -/
+/-- Where the total price is nonzero, the derivative of the Leontief demand function at $`(p, m)`
+sends $`(w, s)` to the bundle with every coordinate $`s / P - m \left(\sum_i w_i\right) / P^2`. -/
 theorem fderiv_leontiefDemand_apply (hP : ∑ i, p i ≠ 0) (m : ℝ) (w : ι → ℝ) (s : ℝ) (i : ι) :
     fderiv ℝ (Function.uncurry leontiefDemand) (p, m) (w, s) i =
       s / ∑ i, p i - m * (∑ i, w i) / (∑ i, p i) ^ 2 := by
   rw [(hasFDerivAt_leontiefDemand hP m).fderiv, ContinuousLinearMap.pi_apply,
     divSum_fderiv_apply hP]
 
-/-- **The Slutsky matrix of Leontief demand vanishes.** Where the total price is nonzero, the
-Slutsky matrix of `leontiefDemand` is `0`: perfect complements have no substitution effect. -/
+/-- *The Slutsky matrix of Leontief demand vanishes.* Where the total price is nonzero, the Slutsky
+matrix of {name}`leontiefDemand` is $`0`: perfect complements have no substitution effect. -/
 theorem slutskyMatrix_leontiefDemand [DecidableEq ι] (hP : ∑ i, p i ≠ 0) (m : ℝ) :
     slutskyMatrix leontiefDemand p m = 0 := by
   ext i j
@@ -159,7 +179,7 @@ theorem le_leontief_iff {t : ℝ} {x : ι → ℝ} : t ≤ leontief x ↔ ∀ i,
 theorem leontief_le (x : ι → ℝ) (i : ι) : leontief x ≤ x i :=
   le_leontief_iff.1 le_rfl i
 
-/-- The Leontief utility of a bundle with all coordinates equal to `t` is `t`. -/
+/-- The Leontief utility of a bundle with all coordinates equal to {lean}`t` is {lean}`t`. -/
 @[simp] theorem leontief_const (t : ℝ) : leontief (fun _ : ι => t) = t :=
   (leontief_def _).trans (Finset.inf'_const _ t)
 
@@ -169,7 +189,7 @@ theorem continuous_leontief : Continuous (leontief : (ι → ℝ) → ℝ) := by
   exact Continuous.finset_inf'_apply _ fun i _ => continuous_apply i
 
 /-- At prices with positive coordinates and nonnegative income, the Leontief consumer demands the
-single bundle `leontiefDemand p m`, with every coordinate `m / ∑ i, p i`. -/
+single bundle {lean}`leontiefDemand p m`, with every coordinate {lean}`m / ∑ i, p i`. -/
 theorem marshallianDemand_leontief (hp : ∀ i, 0 < p i) {m : ℝ} (hm : 0 ≤ m) :
     marshallianDemand leontief p m = {leontiefDemand p m} := by
   have hP : 0 < ∑ i, p i := Finset.sum_pos (fun i _ => hp i) Finset.univ_nonempty
@@ -194,29 +214,29 @@ theorem marshallianDemand_leontief (hp : ∀ i, 0 < p i) {m : ℝ} (hm : 0 ≤ m
     exact eq_of_le_of_dotProduct_le hp hle ((mem_budgetSet_iff.1 hxb).2.trans hcost.ge)
 
 /-- At prices with positive coordinates and nonnegative income, the Leontief indirect utility is
-`m / ∑ i, p i`. -/
+{lean}`m / ∑ i, p i`. -/
 theorem indirectUtility_leontief (hp : ∀ i, 0 < p i) {m : ℝ} (hm : 0 ≤ m) :
     indirectUtility leontief p m = m / ∑ i, p i := by
   rw [indirectUtility_eq_of_mem_marshallianDemand
     ((marshallianDemand_leontief hp hm).symm ▸ mem_singleton _), leontiefDemand_def,
     leontief_const]
 
-/-- At nonnegative prices and a nonnegative level `ū`, the bundle with every coordinate `ū` is a
-cheapest bundle of Leontief utility at least `ū`. -/
+/-- At nonnegative prices and a nonnegative level {lean}`ū`, the bundle with every coordinate
+{lean}`ū` is a cheapest bundle of Leontief utility at least {lean}`ū`. -/
 private theorem const_mem_hicksianDemand_leontief (hp : 0 ≤ p) {ū : ℝ} (hū : 0 ≤ ū) :
     (fun _ => ū) ∈ hicksianDemand leontief p ū :=
   mem_hicksianDemand_iff.2 ⟨fun _ => hū, (leontief_const ū).ge, fun _ _ hyu =>
     dotProduct_le_dotProduct_of_nonneg_left (le_leontief_iff.1 hyu) hp⟩
 
-/-- At nonnegative prices and a nonnegative level `ū`, the Leontief expenditure function is
-`ū ∑ i, p i`. -/
+/-- At nonnegative prices and a nonnegative level {lean}`ū`, the Leontief expenditure function is
+{lean}`ū * ∑ i, p i`. -/
 theorem expenditure_leontief (hp : 0 ≤ p) {ū : ℝ} (hū : 0 ≤ ū) :
     expenditure leontief p ū = ū * ∑ i, p i := by
   rw [expenditure_eq_dotProduct_of_mem_hicksianDemand (const_mem_hicksianDemand_leontief hp hū),
     dotProduct_const, mul_comm]
 
-/-- At prices with positive coordinates and a nonnegative level `ū`, the Leontief Hicksian demand
-is the single bundle with every coordinate `ū`. -/
+/-- At prices with positive coordinates and a nonnegative level {lean}`ū`, the Leontief Hicksian
+demand is the single bundle with every coordinate {lean}`ū`. -/
 theorem hicksianDemand_leontief (hp : ∀ i, 0 < p i) {ū : ℝ} (hū : 0 ≤ ū) :
     hicksianDemand leontief p ū = {fun _ => ū} := by
   have hc := const_mem_hicksianDemand_leontief (fun i => (hp i).le) hū
@@ -225,19 +245,20 @@ theorem hicksianDemand_leontief (hp : ∀ i, 0 < p i) {ū : ℝ} (hū : 0 ≤ ū
   exact eq_of_le_of_dotProduct_le hp (le_leontief_iff.1 hxu)
     (hxmin _ (fun _ => hū) (leontief_const ū).ge)
 
-/-- **Shephard's lemma for Leontief utility.** At prices with positive coordinates and a level
-`ū ≥ 0`, the expenditure function has gradient `(ū, …, ū)`, the Hicksian bundle. No
-differentiability of the utility is needed. -/
+/-- *Shephard's lemma for Leontief utility.* At prices with positive coordinates and a level
+{lean}`ū ≥ 0`, the expenditure function has gradient $`(\bar u, \ldots, \bar u)`, the Hicksian
+bundle. No differentiability of the utility is needed. -/
 theorem hasFDerivAt_expenditure_leontief (hp : ∀ i, 0 < p i) {ū : ℝ} (hū : 0 ≤ ū) :
     HasFDerivAt (fun q => expenditure leontief q ū)
       (∑ i, ū • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i) p :=
   hasFDerivAt_expenditure (continuous_leontief.upperSemicontinuous.upperSemicontinuousOn _) hp
     (hicksianDemand_leontief hp hū)
 
-/-- **The derivative of the Leontief indirect utility.** At prices with positive coordinates and
-income `m > 0`, the indirect utility is differentiable in prices and income jointly, with
-derivative `P⁻¹ (snd - (m / P) ∑ i, proj i ∘ fst)` at `(p, m)`, the derivative of
-`(q, m) ↦ m / ∑ i, q i`. -/
+/-- *The derivative of the Leontief indirect utility.* At prices with positive coordinates and
+income $`m > 0`, the indirect utility is differentiable in prices and income jointly, with
+derivative
+$`P^{-1} \left(\operatorname{snd} - (m / P) \sum_i \operatorname{proj}_i \circ \operatorname{fst}\right)`
+at $`(p, m)`, the derivative of $`(q, m) \mapsto m / \sum_i q_i`. -/
 theorem hasFDerivAt_indirectUtility_leontief (hp : ∀ i, 0 < p i) {m : ℝ} (hm : 0 < m) :
     HasFDerivAt (Function.uncurry (indirectUtility leontief))
       ((∑ i, p i)⁻¹ • (ContinuousLinearMap.snd ℝ (ι → ℝ) ℝ - (m / ∑ i, p i) •
@@ -257,10 +278,11 @@ theorem hasFDerivAt_indirectUtility_leontief (hp : ∀ i, 0 < p i) {m : ℝ} (hm
     exact indirectUtility_leontief hr hr'.le
   exact (hasFDerivAt_div_sum hP m).congr_of_eventuallyEq hev
 
-/-- **The partial derivatives of the Leontief indirect utility.** At prices with positive
-coordinates and income `m > 0`, the derivative of the indirect utility at `(p, m)` sends `(w, s)`
-to `s / P - m (∑ i, w i) / P²`. In particular `∂v/∂pⱼ = -m / P²` and `∂v/∂m = 1 / P`, so
-`-(∂v/∂pⱼ)/(∂v/∂m) = m / P` is the demanded amount of good `j`, as Roy's identity says. -/
+/-- *The partial derivatives of the Leontief indirect utility.* At prices with positive coordinates
+and income $`m > 0`, the derivative of the indirect utility at $`(p, m)` sends $`(w, s)` to
+$`s / P - m \left(\sum_i w_i\right) / P^2`. In particular $`\partial v/\partial p_j = -m / P^2` and
+$`\partial v/\partial m = 1 / P`, so $`-(\partial v/\partial p_j)/(\partial v/\partial m) = m / P`
+is the demanded amount of good $`j`, as Roy's identity says. -/
 theorem fderiv_indirectUtility_leontief_apply (hp : ∀ i, 0 < p i) {m : ℝ} (hm : 0 < m) (w : ι → ℝ)
     (s : ℝ) :
     fderiv ℝ (Function.uncurry (indirectUtility leontief)) (p, m) (w, s) =

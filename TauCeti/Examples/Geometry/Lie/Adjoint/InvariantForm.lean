@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Lie.Exponential.Circle
 public import TauCeti.Geometry.Manifold.Instances.PUnit
 import TauCeti.Geometry.Lie.Subgroup.Commutative
 import Mathlib.Algebra.Lie.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary cases for the compact Lie-algebra Haar average
@@ -20,14 +23,17 @@ group, the Lie algebra and every starting form are zero.
 
 ## Main results
 
-* `TauCeti.Examples.LieGroups.circle_averageAdjointBilinForm`: circle forms are fixed by averaging.
-* `TauCeti.Examples.LieGroups.circle_lieAlgebra_center_derived`: its dimension and ideals.
-* `TauCeti.Examples.LieGroups.point_lieAlgebra_center_derived`: dimension and ideals for the point.
-* `TauCeti.Examples.LieGroups.point_averageAdjointBilinForm`: every point form has zero average.
+* {forward}`TauCeti.Examples.LieGroups.circle_averageAdjointBilinForm`: circle forms are fixed by
+  averaging.
+* {forward}`TauCeti.Examples.LieGroups.circle_lieAlgebra_center_derived`: its dimension and ideals.
+* {forward}`TauCeti.Examples.LieGroups.point_lieAlgebra_center_derived`: dimension and ideals for
+  the point.
+* {forward}`TauCeti.Examples.LieGroups.point_averageAdjointBilinForm`: every point form has zero
+  average.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), Lemma 10.4.14, for the Haar average.
 -/
 

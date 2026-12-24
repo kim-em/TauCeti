@@ -17,39 +17,44 @@ import TauCeti.Geometry.Manifold.Riemannian.Sphere.Gradient
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Immersion
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback
 
+set_option doc.verso true
+
 /-!
 # The normal strip of a latitude of the round sphere
 
-Let `e₀, e₁, e₂` be orthonormal vectors of `E` and `0 < φ < π`. On the unit sphere of `E`, the
-latitude at polar angle `φ` from the pole `e₀`, parametrized by arclength, is
-`σ(s) = cos φ e₀ + sin φ u(s)`, with `u(s) = cos (s / sin φ) e₁ + sin (s / sin φ) e₂`. Its unit
-normal pointing toward the pole is the normalized gradient `n = (sin φ)⁻¹ ∇h` of the height
-`h = ⟪·, e₀⟫` (`TauCeti.sphereHeight`), which is `sin φ e₀ − cos φ u(s)` in ambient coordinates.
+Let $`e_0, e_1, e_2` be orthonormal vectors of $`E` and $`0 < \varphi < \pi`. On the unit sphere of
+$`E`, the latitude at polar angle $`\varphi` from the pole $`e_0`, parametrized by arclength, is
+$`\sigma(s) = \cos \varphi e_0 + \sin \varphi u(s)`, with
+$`u(s) = \cos(s / \sin \varphi, e_1) + \sin(s / \sin \varphi, e_2)`. Its unit normal pointing toward
+the pole is the normalized gradient $`n = (\sin \varphi)^{-1} \nabla h` of the height
+$`h = \langle \cdot, e_0 \rangle` ({name}`TauCeti.sphereHeight`), which is
+$`\sin \varphi e_0 - \cos \varphi u(s)` in ambient coordinates.
 
-The moving exponential `F(s, t) = exp_(σ(s)) (t n(s))` is the latitude at polar angle `φ − t`:
-`F(s, t) = cos (φ − t) e₀ + sin (φ − t) u(s)`. Hence
+The moving exponential $`F(s, t) = \exp_{\sigma(s)} (t n(s))` is the latitude at polar angle
+$`\varphi - t`: $`F(s, t) = \cos (\varphi - t) e_0 + \sin (\varphi - t) u(s)`. Hence
 
-* the parallel-curve density is `a(s, t) = |sin (φ − t)| / sin φ`;
-* the signed geodesic curvature with respect to `n` is `k_g = cot φ`, computed from the Gauss
-  formula: the ambient acceleration of `σ` is `−(sin φ)⁻¹ u(s)`;
-* the strip density has initial derivative `−k_g`, and its second normal derivative on
-  the regular strip `φ − π < t < φ` is `−a`, the Jacobi equation on the round sphere;
-* the parallel latitude has length `2π |sin (φ − t)|` and, on the regular strip,
-  derivative `−2π cos (φ − t)`;
-* the equator is the latitude at `φ = π / 2`, with strip density `|cos t|` and zero
+* the parallel-curve density is $`a(s, t) = |\sin (\varphi - t)| / \sin \varphi`;
+* the signed geodesic curvature with respect to $`n` is $`k_g = \operatorname{cot}(\varphi)`,
+  computed from the Gauss formula: the ambient acceleration of $`\sigma` is
+  $`-(\sin \varphi)^{-1} u(s)`;
+* the strip density has initial derivative $`-k_g`, and its second normal derivative on the regular
+  strip $`\varphi - \pi < t < \varphi` is $`-a`, the Jacobi equation on the round sphere;
+* the parallel latitude has length $`2\pi |\sin (\varphi - t)|` and, on the regular strip,
+  derivative $`-2\pi \cos (\varphi - t)`;
+* the equator is the latitude at $`\varphi = \pi / 2`, with strip density $`|\cos t|` and zero
   geodesic curvature.
 
 ## References
 
-Adapted from Riccardo Brasca's formalization in
-[ColdingMinicozziTheory, SphereLatitudeStrip.lean at 31761180](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/31761180fd2c993e7c2e9ebdd6957bd73a59130f/ForTauCeti/Geometry/Manifold/Riemannian/Examples/Surfaces/Layer1/SphereLatitudeStrip.lean),
+Adapted from Riccardo Brasca's formalization in [ColdingMinicozziTheory, SphereLatitudeStrip.lean at
+31761180](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/31761180fd2c993e7c2e9ebdd6957bd73a59130f/ForTauCeti/Geometry/Manifold/Riemannian/Examples/Surfaces/Layer1/SphereLatitudeStrip.lean),
 with native sphere-height reuse from
 [bbd2f908](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/bbd2f908b45b467a64314239d9fe8601dd96aa69).
 This adaptation uses Tau Ceti's sphere exponential, height gradient and covariant acceleration.
 
-* I. Chavel, *Riemannian Geometry: A Modern Introduction*, 2nd ed., Cambridge University Press
+* I. Chavel, _Riemannian Geometry: A Modern Introduction_, 2nd ed., Cambridge University Press
   (2006), §III.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 5 (geodesics of the sphere) and Chapter 8 (the Gauss formula).
 -/
 
@@ -69,17 +74,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 local notation "ι" => ((↑) : sphere (0 : E) 1 → E)
 
-/-- For orthonormal `e`, the ambient unit circle
-`u(s) = cos (s / sin φ) e₁ + sin (s / sin φ) e₂` of a latitude. -/
+/-- For orthonormal {lean}`e`, the ambient unit circle
+$`u(s) = \cos(s / \sin \varphi, e_1) + \sin(s / \sin \varphi, e_2)` of a latitude. -/
 def latitudeDirection (e : Fin 3 → E) (φ s : ℝ) : E :=
   cos (s / sin φ) • e 1 + sin (s / sin φ) • e 2
 
-/-- The phase derivative direction `−sin (s / sin φ) e₁ + cos (s / sin φ) e₂`.
-The derivative with respect to `s` is `(sin φ)⁻¹` times this vector. -/
+/-- The phase derivative direction $`-\sin(s / \sin \varphi, e_1) + \cos(s / \sin \varphi, e_2)`.
+The derivative with respect to {lean}`s` is {lean}`(sin φ)⁻¹` times this vector. -/
 private def latitudeDirectionDeriv (e : Fin 3 → E) (φ s : ℝ) : E :=
   -sin (s / sin φ) • e 1 + cos (s / sin φ) • e 2
 
-/-- The latitude at polar angle `φ − t` from `e₀`, in ambient coordinates. -/
+/-- The latitude at polar angle $`\varphi - t` from $`e_0`, in ambient coordinates. -/
 def latitudeAmbient (e : Fin 3 → E) (φ t s : ℝ) : E :=
   cos (φ - t) • e 0 + sin (φ - t) • latitudeDirection e φ s
 
@@ -130,7 +135,7 @@ private theorem norm_latitudeDirectionDeriv (φ s : ℝ) : ‖latitudeDirectionD
     norm_cos_smul_add_sin_smul ⟨e 1, mem_sphere_zero_iff_norm.2 (he.1 1)⟩
       ⟨e 2, mem_sphere_zero_iff_norm.2 (he.1 2)⟩ (he.2 (by decide)) (s / sin φ + π / 2)
 
-/-- Every combination `cos α e₀ + sin α u(s)` is a unit vector. -/
+/-- Every combination $`\cos \alpha e_0 + \sin \alpha u(s)` is a unit vector. -/
 private theorem norm_cos_smul_add_sin_smul_latitudeDirection (α φ s : ℝ) :
     ‖cos α • e 0 + sin α • latitudeDirection e φ s‖ = 1 :=
   norm_cos_smul_add_sin_smul ⟨e 0, mem_sphere_zero_iff_norm.2 (he.1 0)⟩
@@ -141,9 +146,9 @@ end Orthonormal
 
 variable (he : Orthonormal ℝ e)
 
-/-- The latitude at polar angle `φ − t` from `e₀`, as a curve in the unit sphere parametrized
-by `s`. For `t = 0` and `sin φ > 0` it is the arclength parametrization of the latitude at
-polar angle `φ`. -/
+/-- The latitude at polar angle $`\varphi - t` from $`e_0`, as a curve in the unit sphere
+parametrized by $`s`. For $`t = 0` and {lean}`sin φ > 0` it is the arclength parametrization of the
+latitude at polar angle {lean}`φ`. -/
 def latitudeCurve (φ t : ℝ) : ℝ → sphere (0 : E) 1 :=
   Set.codRestrict (latitudeAmbient e φ t) (sphere (0 : E) 1)
     fun s ↦ mem_sphere_zero_iff_norm.2
@@ -168,8 +173,8 @@ private theorem hasDerivAt_latitudeDirection (φ s : ℝ) :
     simp only [latitudeDirectionDeriv, one_div]
     module)
 
-/-- The derivative with respect to `s` of the phase derivative direction is
-`−(sin φ)⁻¹ u(s)`. -/
+/-- The derivative with respect to {lean}`s` of the phase derivative direction is
+$`-(\sin \varphi)^{-1} u(s)`. -/
 private theorem hasDerivAt_latitudeDirectionDeriv (φ s : ℝ) :
     HasDerivAt (latitudeDirectionDeriv e φ) (-(sin φ)⁻¹ • latitudeDirection e φ s) s := by
   have h1 := (hasDerivAt_id' s).div_const (sin φ)
@@ -193,35 +198,36 @@ private theorem mvfderiv_coe_curveVelocity_latitudeCurve (φ t s : ℝ) :
     ((contMDiff_coe_sphere (m := 1)).mdifferentiableAt (by simp))
     (hasMFDerivAt_curveVelocity hγ)).unique (hasDerivAt_latitudeAmbient φ t s)
 
-/-- The speed of the latitude at polar angle `φ − t`, in the parameter of the latitude at
-polar angle `φ`, is `|sin (φ − t)| / |sin φ|`. -/
+/-- The speed of the latitude at polar angle $`\varphi - t`, in the parameter of the latitude at
+polar angle {lean}`φ`, is $`|\sin (\varphi - t)| / |\sin \varphi|`. -/
 private theorem norm_curveVelocity_latitudeCurve (φ t s : ℝ) :
     ‖curveVelocity (𝓡 n) (latitudeCurve he φ t) s‖ = |sin (φ - t)| / |sin φ| := by
   rw [norm_tangentSpace_sphere, mvfderiv_coe_curveVelocity_latitudeCurve, norm_smul,
     norm_latitudeDirectionDeriv he, mul_one, Real.norm_eq_abs, abs_div]
 
-/-- The latitude at polar angle `φ` has unit speed. -/
+/-- The latitude at polar angle {lean}`φ` has unit speed. -/
 private theorem norm_curveVelocity_latitudeCurve_zero {φ : ℝ} (hφ : sin φ ≠ 0) (s : ℝ) :
     ‖curveVelocity (𝓡 n) (latitudeCurve he φ 0) s‖ = 1 := by
   rw [norm_curveVelocity_latitudeCurve he, sub_zero, div_self (abs_ne_zero.mpr hφ)]
 
-/-- The pole `e₀` as a point of the unit sphere. -/
+/-- The pole $`e_0` as a point of the unit sphere. -/
 private def latitudePole : sphere (0 : E) 1 :=
   ⟨e 0, mem_sphere_zero_iff_norm.2 (he.1 0)⟩
 
-/-- The pole, read in `E`, is `e₀`. -/
+/-- The pole, read in {lean}`E`, is $`e_0`. -/
 @[simp]
 private theorem coe_latitudePole : (latitudePole he : E) = e 0 := by
   unfold latitudePole
   rfl
 
-/-- The signed normalization `(sin φ)⁻¹ ∇h` of the height gradient, for `h = ⟪·, e₀⟫`.
-It is unit when `sin φ ≠ 0`, points toward the pole `e₀` when `sin φ > 0`, and points away
-when `sin φ < 0`. At polar angles (`sin φ = 0`) it is the zero vector. -/
+/-- The signed normalization $`(\sin \varphi)^{-1} \nabla h` of the height gradient, for
+$`h = \langle \cdot, e_0 \rangle`. It is unit when {lean}`sin φ ≠ 0`, points toward the pole $`e_0`
+when {lean}`sin φ > 0`, and points away when {lean}`sin φ < 0`. At polar angles ({lean}`sin φ = 0`)
+it is the zero vector. -/
 def latitudeNormal (φ s : ℝ) : TangentSpace (𝓡 n) (latitudeCurve he φ 0 s) :=
   (sin φ)⁻¹ • mgradient (𝓡 n) (sphereHeight (latitudePole he)) (latitudeCurve he φ 0 s)
 
-/-- In ambient coordinates the latitude normal is `sin φ e₀ − cos φ u(s)`. -/
+/-- In ambient coordinates the latitude normal is $`\sin \varphi e_0 - \cos \varphi u(s)`. -/
 theorem mvfderiv_coe_latitudeNormal {φ : ℝ} (hφ : sin φ ≠ 0) (s : ℝ) :
     mvfderiv (𝓡 n) ι (latitudeCurve he φ 0 s) (latitudeNormal he φ s) =
       sin φ • e 0 - cos φ • latitudeDirection e φ s := by
@@ -247,9 +253,9 @@ theorem norm_latitudeNormal {φ : ℝ} (hφ : sin φ ≠ 0) (s : ℝ) :
   have h := norm_cos_smul_add_sin_smul_latitudeDirection he (φ - π / 2) φ s
   rwa [Real.cos_sub_pi_div_two, Real.sin_sub_pi_div_two, neg_smul, ← sub_eq_add_neg] at h
 
-/-- **The normal exponential strip of a latitude.** At signed geodesic time `t`, the
-exponential along `latitudeNormal` gives the ambient latitude at angle `φ − t`.
-For `0 < φ < π`, the normal points toward the pole; for negative sine it points away.
+/-- *The normal exponential strip of a latitude.* At signed geodesic time {lean}`t`, the
+exponential along {name}`latitudeNormal` gives the ambient latitude at angle $`\varphi - t`.
+For $`0 < \varphi < \pi`, the normal points toward the pole; for negative sine it points away.
 Polar angles are excluded because their normal is zero. -/
 theorem exponentialVariation_latitude {φ : ℝ} (hφ : sin φ ≠ 0) (s t : ℝ) :
     exponentialVariation (𝓡 n) (latitudeCurve he φ 0) (latitudeNormal he φ) t s =
@@ -277,10 +283,10 @@ theorem inner_latitudeNormal_curveVelocity (φ s : ℝ) :
     inner_latitudeDirectionDeriv_of_e_zero he, inner_latitudeDirection_latitudeDirectionDeriv he]
   ring
 
-/-- **The geodesic curvature of a latitude.** The latitude at polar angle `φ` has signed
-geodesic curvature `cot φ` with respect to `latitudeNormal`, which points toward the pole
-for `0 < φ < π` (and whenever `sin φ > 0`). For negative sine the chosen normal points away;
-at polar angles both the normal and the totalized curvature are zero. -/
+/-- *The geodesic curvature of a latitude.* The latitude at polar angle {lean}`φ` has signed
+geodesic curvature {lean}`cot φ` with respect to {name}`latitudeNormal`, which points toward the
+pole for $`0 < \varphi < \pi` (and whenever {lean}`sin φ > 0`). For negative sine the chosen normal
+points away; at polar angles both the normal and the totalized curvature are zero. -/
 theorem geodesicCurvature_latitude (φ s : ℝ) :
     geodesicCurvature (I := 𝓡 n) (latitudeCurve he φ 0 : ℝ → sphere (0 : E) 1)
       (latitudeNormal he φ) s = cos φ / sin φ := by
@@ -308,8 +314,8 @@ theorem geodesicCurvature_latitude (φ s : ℝ) :
     inner_self_eq_one_of_norm_eq_one (norm_latitudeDirection he φ s)]
   ring
 
-/-- The density of the normal strip is `|sin (φ − t)| / |sin φ|`, interpreted as zero at the poles.
-For a polar angle in `(0, π)` the denominator is `sin φ`. -/
+/-- The density of the normal strip is $`|\sin (\varphi - t)| / |\sin \varphi|`, interpreted as zero
+at the poles. For a polar angle in $`(0, \pi)` the denominator is {lean}`sin φ`. -/
 theorem norm_curveVelocity_exponentialVariation_latitude (φ s t : ℝ) :
     ‖curveVelocity (𝓡 n)
       (exponentialVariation (𝓡 n) (latitudeCurve he φ 0) (latitudeNormal he φ) t) s‖ =
@@ -328,7 +334,7 @@ private theorem sin_sub_pos_of_mem_Ioo {φ t : ℝ} (ht : t ∈ Ioo (φ - π) φ
     0 < sin (φ - t) :=
   sin_pos_of_pos_of_lt_pi (by linarith [ht.2]) (by linarith [ht.1])
 
-/-- The normal derivative of the strip density on `φ − π < t < φ`. -/
+/-- The normal derivative of the strip density on $`\varphi - \pi < t < \varphi`. -/
 theorem hasDerivAt_norm_curveVelocity_exponentialVariation_latitude {φ : ℝ}
     (hφ : 0 < sin φ) (s : ℝ) {t : ℝ} (ht : t ∈ Ioo (φ - π) φ) :
     HasDerivAt (fun τ ↦ ‖curveVelocity (𝓡 n)
@@ -357,7 +363,7 @@ theorem hasDerivAt_norm_curveVelocity_exponentialVariation_latitude_zero (φ s :
     refine (((hasDerivAt_abs_pos h0).comp 0 h).div_const |sin φ|).congr_deriv ?_
     simp [abs_of_pos hpos, neg_div]
 
-/-- The density of the equator's normal strip is `|cos t|`. -/
+/-- The density of the equator's normal strip is {lean}`|cos t|`. -/
 theorem norm_curveVelocity_exponentialVariation_equator (s t : ℝ) :
     ‖curveVelocity (𝓡 n) (exponentialVariation (𝓡 n) (latitudeCurve he (π / 2) 0)
       (latitudeNormal he (π / 2)) t) s‖ = |cos t| := by
@@ -369,8 +375,8 @@ theorem geodesicCurvature_equator (s : ℝ) :
       (latitudeNormal he (π / 2)) s = 0 := by
   simp [geodesicCurvature_latitude he]
 
-/-- The latitude's normal strip density satisfies the scalar Jacobi equation `a'' + a = 0` on
-the interval `φ − π < t < φ`. -/
+/-- The latitude's normal strip density satisfies the scalar Jacobi equation $`a'' + a = 0` on
+the interval $`\varphi - \pi < t < \varphi`. -/
 theorem deriv_deriv_norm_curveVelocity_exponentialVariation_latitude_add_self {φ : ℝ}
     (hφ : 0 < sin φ) (s : ℝ) {t : ℝ} (ht : t ∈ Ioo (φ - π) φ) :
     let a : ℝ → ℝ := fun τ ↦ ‖curveVelocity (𝓡 n)
@@ -390,8 +396,8 @@ theorem deriv_deriv_norm_curveVelocity_exponentialVariation_latitude_add_self {�
   rw [heq.deriv_eq, hd.deriv]
   ring
 
-/-- The latitude strip of the round two-sphere satisfies `a'' + (Scal / 2) a = 0`
-on `φ − π < t < φ`. -/
+/-- The latitude strip of the round two-sphere satisfies $`a'' + (\operatorname{Scal} / 2) a = 0`
+on $`\varphi - \pi < t < \varphi`. -/
 theorem deriv_deriv_norm_curveVelocity_exponentialVariation_latitude_add_scalarCurvature_mul
     [Fact (finrank ℝ E = 2 + 1)] {φ : ℝ} (hφ : 0 < sin φ) (s : ℝ) {t : ℝ}
     (ht : t ∈ Ioo (φ - π) φ) :
@@ -415,7 +421,8 @@ theorem integral_norm_curveVelocity_exponentialVariation_latitude {φ : ℝ}
     intervalIntegral.integral_const, sub_zero, smul_eq_mul]
   field_simp
 
-/-- The parallel latitude's length has derivative `−2π cos (φ − t)` on `φ − π < t < φ`. -/
+/-- The parallel latitude's length has derivative $`-2\pi \cos (\varphi - t)` on
+$`\varphi - \pi < t < \varphi`. -/
 theorem hasDerivAt_integral_norm_curveVelocity_exponentialVariation_latitude {φ : ℝ}
     (hφ : 0 < sin φ) {t : ℝ} (ht : t ∈ Ioo (φ - π) φ) :
     HasDerivAt (fun τ ↦ ∫ s in 0..2 * π * sin φ, ‖curveVelocity (𝓡 n)
@@ -428,7 +435,8 @@ theorem hasDerivAt_integral_norm_curveVelocity_exponentialVariation_latitude {φ
     abs_of_pos (sin_sub_pos_of_mem_Ioo hx)]
 
 /-- The integral of the normal derivative of the strip density over one period is
-`−2π cos (φ − t)` on `φ − π < t < φ`, the derivative of the parallel latitude's length. -/
+$`-2\pi \cos (\varphi - t)` on $`\varphi - \pi < t < \varphi`, the derivative of the parallel
+latitude's length. -/
 theorem integral_deriv_norm_curveVelocity_exponentialVariation_latitude {φ : ℝ}
     (hφ : 0 < sin φ) {t : ℝ} (ht : t ∈ Ioo (φ - π) φ) :
     (∫ s in 0..2 * π * sin φ, deriv (fun τ ↦ ‖curveVelocity (𝓡 n)

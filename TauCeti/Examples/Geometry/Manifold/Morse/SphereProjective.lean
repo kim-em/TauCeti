@@ -13,37 +13,44 @@ import TauCeti.Geometry.Manifold.Morse.Sphere.Degenerate
 import TauCeti.Geometry.Manifold.Morse.Sphere.Saddle
 import TauCeti.Geometry.Manifold.Morse.TwoCriticalPoints
 
+set_option doc.verso true
+
 /-!
-# Examples: Morse functions on the sphere `S²` and the projective line `ℂℙ¹`
+# Examples: Morse functions on the sphere $`S^2` and the projective line $`\mathbb{CP}^1`
 
 This file tests the sphere theorems and the critical counts of Morse functions on three explicit
-functions on `S²`, the unit sphere of `EuclideanSpace ℝ (Fin 3)`, and one on `ℂℙ¹`.
+functions on $`S^2`, the unit sphere of {lean}`EuclideanSpace ℝ (Fin 3)`, and one on
+$`\mathbb{CP}^1`.
 
-* **The height.** The height `h = ⟪·, v⟫` (`TauCeti.sphereHeight`) has exactly two critical
-  points, the poles, of indices `0` and `2`, both nondegenerate. So Reeb's theorem for Morse
-  functions (`TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`) applies to
-  it. Its Morse polynomial `c₀ + c₁ t + c₂ t²` is `1 + t²`, which over every division ring is
-  also the Betti polynomial of `S²`. So the height is a perfect Morse function and the polynomial
-  `Q` of the Morse polynomial identity `∑ cⱼ tʲ = ∑ bⱼ tʲ + (1 + t) Q(t)`
-  (`TauCeti.morse_inequalities`) is `0`.
-* **A degenerate function with two critical points.** The function `h - h³ / 3` still has only the
+* *The height.* The height $`h = \langle \cdot, v \rangle` ({name}`TauCeti.sphereHeight`) has
+  exactly two critical points, the poles, of indices $`0` and $`2`, both nondegenerate. So Reeb's
+  theorem for Morse functions
+  ({name}`TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`) applies to it.
+  Its Morse polynomial $`c_0 + c_1 t + c_2 t^2` is $`1 + t^2`, which over every division ring is
+  also the Betti polynomial of $`S^2`. So the height is a perfect Morse function and the polynomial
+  $`Q` of the Morse polynomial identity $`\sum c_j t^j = \sum b_j t^j + (1 + t) Q(t)`
+  ({name}`TauCeti.morse_inequalities`) is $`0`.
+* *A degenerate function with two critical points.* The function $`h - h^3 / 3` still has only the
   poles as critical points, but both critical Hessians vanish, so it is not a Morse function and
   Reeb's theorem does not apply. The sphere theorem for smooth functions with two possibly
-  degenerate critical points (`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`) does.
-* **Asymmetric critical counts.** For orthogonal unit vectors `u`, `v` the function
-  `f = -(hᵤ² + hᵥ)` has two minima, one saddle and one maximum, so its critical counts in the
-  indices `0, 1, 2` are `(2, 1, 1)`, while those of `-f` are `(1, 1, 2) = (c₂, c₁, c₀)`. The
-  counts of a single Morse function need not be symmetric under `j ↦ 2 - j`. Both signed counts
-  `c₀ - c₁ + c₂` equal `2`, the Euler characteristic of `S²` (`TauCeti.eulerChar_sphere`).
-* **The projective line.** The moment function `[z₀ : z₁] ↦ ‖z₁‖² / (‖z₀‖² + ‖z₁‖²)` on `ℂℙ¹`
-  (`TauCeti.projectiveMomentFunction` with the weights `(0, 1)`) is well defined, its
-  denominator being positive at every nonzero vector. Its critical values are `0` and `1`,
-  attained at `[1 : 0]` and `[0 : 1]` with Morse indices `0` and `2`, and it has no other critical
-  point.
+  degenerate critical points ({name}`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`)
+  does.
+* *Asymmetric critical counts.* For orthogonal unit vectors $`u`, $`v` the function
+  $`f = -(h_u^2 + h_v)` has two minima, one saddle and one maximum, so its critical counts in the
+  indices $`0, 1, 2` are $`(2, 1, 1)`, while those of $`-f` are $`(1, 1, 2) = (c_2, c_1, c_0)`. The
+  counts of a single Morse function need not be symmetric under $`j \mapsto 2 - j`. Both signed
+  counts $`c_0 - c_1 + c_2` equal $`2`, the Euler characteristic of $`S^2`
+  ({name}`TauCeti.eulerChar_sphere`).
+* *The projective line.* The moment function
+  $`[z_0 : z_1] \mapsto \|z_1\|^2 / (\|z_0\|^2 + \|z_1\|^2)` on $`\mathbb{CP}^1`
+  ({name}`TauCeti.projectiveMomentFunction` with the weights $`(0, 1)`) is well defined, its
+  denominator being positive at every nonzero vector. Its critical values are $`0` and $`1`,
+  attained at $`[1 : 0]` and $`[0 : 1]` with Morse indices $`0` and $`2`, and it has no other
+  critical point.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 4.1 and Remark 1 after it.
 -/
 
@@ -55,7 +62,7 @@ namespace TauCeti
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-! ### The height on `S²` -/
+/-! ### The height on $`S^2` -/
 
 -- The height on `S²` is a Morse function whose critical points are the two poles, the south pole
 -- of index `0` and the north pole of index `2`, both nondegenerate.
@@ -99,7 +106,7 @@ example (v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (k : Type) [DivisionRing
         ℕ∞)) ↔ Q = 0 :=
   (isPerfectMorse_sphereHeight v k).forall_criticalCount_eq_bettiNumber_add_coeff_iff_eq_zero
 
-/-! ### The degenerate function `h - h³ / 3` on `S²` -/
+/-! ### The degenerate function $`h - h^3 / 3` on $`S^2` -/
 
 -- The function `h - h³ / 3` has the same critical points as the height, but both its critical
 -- Hessians vanish, so it is not a Morse function and Reeb's theorem does not apply to it.
@@ -121,7 +128,7 @@ example (v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     ((contDiff_id.sub ((contDiff_id.pow 3).div_const 3)).comp_contMDiff (contMDiff_sphereHeight v))
     (totalCriticalCount_cubic_comp_sphereHeight v)
 
-/-! ### Two minima, a saddle and a maximum on `S²` -/
+/-! ### Two minima, a saddle and a maximum on $`S^2` -/
 
 section Saddle
 
@@ -159,7 +166,7 @@ example (huv : ⟪(u : EuclideanSpace ℝ (Fin 3)), v⟫ = 0) :
 
 end Saddle
 
-/-! ### The moment function on `ℂℙ¹` -/
+/-! ### The moment function on $`\mathbb{CP}^1` -/
 
 section ProjectiveLine
 

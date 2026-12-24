@@ -12,6 +12,8 @@ import Mathlib.Tactic.NormNum
 public import TauCeti.Combinatorics.Graph.Connectivity.CutCapacity
 public import TauCeti.Combinatorics.Graph.Union
 
+set_option doc.verso true
+
 /-!
 # Aggregating weighted multigraph cuts
 
@@ -65,7 +67,7 @@ private theorem isLink_graph (e : Edge) (x y : Fin 3) :
         (e = 3 ∧ ((x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1))) := by
   simp [graph, parallelLoopPart, parallelPart, loopPart, zeroPart]
 
-/-- Every ambient vertex is an actual vertex of `graph`. -/
+/-- Every ambient vertex is an actual vertex of {name}`graph`. -/
 @[simp]
 theorem vertexSet_graph : V(graph) = Set.univ := by
   ext x
@@ -75,7 +77,7 @@ theorem vertexSet_graph : V(graph) = Set.univ := by
   · exact ((isLink_graph 0 0 1).2 (by simp)).right_mem
   · exact ((isLink_graph 3 1 2).2 (by simp)).right_mem
 
-/-- Every ambient edge identity is an actual edge of `graph`. -/
+/-- Every ambient edge identity is an actual edge of {name}`graph`. -/
 @[simp]
 theorem edgeSet_graph : E(graph) = Set.univ := by
   ext e
@@ -101,7 +103,7 @@ private theorem sum_edges (f : E(graph) → ℕ) :
   exact Fintype.sum_equiv
     (Equiv.subtypeUnivEquiv (p := (· ∈ E(graph))) (by simp)) _ _ (fun _ ↦ rfl)
 
-/-- Include one of the three ambient vertices into the actual vertex set of `graph`. -/
+/-- Include one of the three ambient vertices into the actual vertex set of {name}`graph`. -/
 abbrev vertex (i : Fin 3) : V(graph) :=
   ⟨i, by simp⟩
 

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.Computability.Priority.Breach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: use-prefix breaches and boundary injuries
@@ -14,10 +17,10 @@ These examples exercise the use-prefix breach and boundary injury objects from a
 through public statements only:
 
 * an entry exactly at the restraint is a boundary injury and not a use-prefix breach;
-* under the restraint `some 0` an entry `0` injures, but breaches no use prefix;
-* with stages `[0, s)` and the growing restraint `some s`, every number injures as a boundary
-  injury while nothing breaches the use prefix: finitely many use-prefix breaches do not give
-  finite injury without control of the restraint.
+* under the restraint {lean}`some 0` an entry $`0` injures, but breaches no use prefix;
+* with stages $`[0, s)` and the growing restraint {forward_lean}`some s`, every number injures as a
+  boundary injury while nothing breaches the use prefix: finitely many use-prefix breaches do not
+  give finite injury without control of the restraint.
 -/
 
 open TauCeti.Priority

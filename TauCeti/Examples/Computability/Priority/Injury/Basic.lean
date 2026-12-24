@@ -7,14 +7,16 @@ module
 
 import TauCeti.Computability.Priority.Injury.Causes
 
+set_option doc.verso true
+
 /-!
 # Regression examples: injury bookkeeping
 
 These examples exercise the injury objects from a downstream module, through public statements
 only:
 
-* no restraint against restraint `0`: a fresh entry `0` injures nothing under `none`, but injures
-  under `some 0`;
+* no restraint against restraint $`0`: a fresh entry $`0` injures nothing under {name}`none`, but
+  injures under {lean}`some 0`;
 * two numbers injuring at one stage give two injuring numbers but one injury stage, so the
   cardinal inequality is strict;
 * without monotone stages, a single number can leave and re-enter, injuring at infinitely many

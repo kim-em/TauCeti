@@ -8,14 +8,17 @@ module
 public import TauCeti.Combinatorics.Regularity.Partition.AlmostRefines
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Regression examples: almost-refinement is measured cell by cell
 
-Take the ten vertices `0, …, 9`, the seed `P₀` with parts `{0}` and `{1, …, 9}`, and `P` with
-parts `{0, 1}` and `{2, …, 9}`. No part of `P` lies in the cell `{0}`, which is therefore missed
-entirely, so `P` almost refines `P₀` exactly up to the tolerances `δ ≥ 1`. A global count of the
-vertices outside the parts of `P` lying in some part of `P₀` would find only the two vertices `0`
-and `1`, a fifth of the vertices, and would accept `δ = 1 / 5` although the cell `{0}` is lost.
+Take the ten vertices $`0, \ldots, 9`, the seed $`P_0` with parts $`\{0\}` and $`\{1, \ldots, 9\}`,
+and $`P` with parts $`\{0, 1\}` and $`\{2, \ldots, 9\}`. No part of $`P` lies in the cell $`\{0\}`,
+which is therefore missed entirely, so $`P` almost refines $`P_0` exactly up to the tolerances
+$`\delta \ge 1`. A global count of the vertices outside the parts of $`P` lying in some part of
+$`P_0` would find only the two vertices $`0` and $`1`, a fifth of the vertices, and would accept
+$`\delta = 1 / 5` although the cell $`\{0\}` is lost.
 -/
 
 open Finset Finpartition
@@ -24,23 +27,23 @@ public section
 
 namespace TauCeti.Examples.AlmostRefines
 
-/-- The seed partition of `Fin 10` into `{0}` and `{1, …, 9}`. -/
+/-- The seed partition of {lean}`Fin 10` into $`\{0\}` and $`\{1, \ldots, 9\}`. -/
 def seed : Finpartition (univ : Finset (Fin 10)) where
   parts := {{0}, univ.erase 0}
   supIndep := (Finset.supIndep_pair (by decide)).2 (by decide)
   sup_parts := by decide
   bot_notMem := by decide
 
-/-- The partition of `Fin 10` into `{0, 1}` and `{2, …, 9}`, which straddles the cells of
-`TauCeti.Examples.AlmostRefines.seed`. -/
+/-- The partition of {lean}`Fin 10` into $`\{0, 1\}` and $`\{2, \ldots, 9\}`, which straddles the
+cells of {name}`TauCeti.Examples.AlmostRefines.seed`. -/
 def straddling : Finpartition (univ : Finset (Fin 10)) where
   parts := {{0, 1}, (univ.erase 0).erase 1}
   supIndep := (Finset.supIndep_pair (by decide)).2 (by decide)
   sup_parts := by decide
   bot_notMem := by decide
 
-/-- The straddling partition almost refines the seed exactly up to the tolerances `δ ≥ 1`: the
-cell `{0}` contains no part of it. -/
+/-- The straddling partition almost refines the seed exactly up to the tolerances $`\delta \ge 1`:
+the cell $`\{0\}` contains no part of it. -/
 theorem straddling_almostRefines_seed_iff {δ : ℝ} :
     straddling.AlmostRefines seed δ ↔ 1 ≤ δ := by
   have h₀ : #(({0} : Finset (Fin 10)) \ {B ∈ straddling.parts | B ⊆ {0}}.biUnion id) = 1 := by

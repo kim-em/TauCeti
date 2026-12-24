@@ -11,37 +11,39 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
 import TauCeti.Data.Finset.Powerset
 
+set_option doc.verso true
+
 /-!
 # Examples of set pairs
 
-These examples exercise Bollobás's set-pairs inequality `Finset.sum_inv_choose_le_one`, its
-corollary `Finset.card_le_choose_of_card_le`, and Frankl's skew set-pairs theorem
-`Finset.card_le_choose_of_skew` (with its form `Fintype.card_le_choose_of_skew` for a finite
-linearly ordered index type).
+These examples exercise Bollobás's set-pairs inequality {name}`Finset.sum_inv_choose_le_one`, its
+corollary {name}`Finset.card_le_choose_of_card_le`, and Frankl's skew set-pairs theorem
+{name}`Finset.card_le_choose_of_skew` (with its form {name}`Fintype.card_le_choose_of_skew` for a
+finite linearly ordered index type).
 
-* The splittings of a set `U` of `a + b` elements: the pairs `(S, U \ S)` with `S` an
-  `a`-element subset of `U`. Two distinct `a`-element subsets `S`, `T` of `U` satisfy
-  `S ∩ (U \ T) ≠ ∅` (`Finset.inter_sdiff_nonempty_of_mem_powersetCard`), so the
-  splittings satisfy the hypotheses of Bollobás's inequality, with equality: they are
-  `C(a + b, a)` pairs, each of weight `1 / C(a + b, a)`. Listed in any linear order they satisfy
-  those of the skew theorem as well, and attain its bound `C(a + b, a)`.
-* Taking for `B` the complement of `A` in a finite ground type turns the hypotheses of Bollobás's
+* The splittings of a set $`U` of $`a + b` elements: the pairs $`(S, U \setminus S)` with $`S` an
+  $`a`-element subset of $`U`. Two distinct $`a`-element subsets $`S`, $`T` of $`U` satisfy
+  $`S \cap (U \setminus T) \ne \emptyset` ({name}`Finset.inter_sdiff_nonempty_of_mem_powersetCard`),
+  so the splittings satisfy the hypotheses of Bollobás's inequality, with equality: they are
+  $`C(a + b, a)` pairs, each of weight $`1 / C(a + b, a)`. Listed in any linear order they satisfy
+  those of the skew theorem as well, and attain its bound $`C(a + b, a)`.
+* Taking for $`B` the complement of $`A` in a finite ground type turns the hypotheses of Bollobás's
   inequality into the condition that no member contains another, and the inequality into the
   Lubell–Yamamoto–Meshalkin inequality (Mathlib's
-  `Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose`).
-* The weighted inequality needs the condition for all `i ≠ j`. The pairs `({x}, ∅)` and
-  `(∅, {x})` satisfy it for `i < j`, and their weights add up to `1 + 1 = 2`. Their sizes are at
-  most `1` and `1`, so they satisfy the hypotheses of the skew theorem, whose bound
-  `C(1 + 1, 1) = 2` they attain.
-* For `k = l = 1` the pairs `({1}, {2})` and `({2}, {1})` satisfy the hypotheses of the skew
-  theorem, and `2 = C(2, 1)`.
-* For `k = 0` every `A i` is empty and meets no `B j`, so there is at most `1 = C(l, 0)` pair.
+  {name (scope := "Mathlib.Combinatorics.SetFamily.LYM")}`Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose`).
+* The weighted inequality needs the condition for all $`i \ne j`. The pairs $`(\{x\}, \emptyset)`
+  and $`(\emptyset, \{x\})` satisfy it for $`i < j`, and their weights add up to $`1 + 1 = 2`. Their
+  sizes are at most $`1` and $`1`, so they satisfy the hypotheses of the skew theorem, whose bound
+  $`C(1 + 1, 1) = 2` they attain.
+* For $`k = l = 1` the pairs $`(\{1\}, \{2\})` and $`(\{2\}, \{1\})` satisfy the hypotheses of the
+  skew theorem, and $`2 = C(2, 1)`.
+* For $`k = 0` every $`A_i` is empty and meets no $`B_j`, so there is at most $`1 = C(l, 0)` pair.
 
 ## References
 
-* J. Matoušek, *Thirty-three Miniatures*, Student Mathematical Library 53, AMS (2010),
+* J. Matoušek, _Thirty-three Miniatures_, Student Mathematical Library 53, AMS (2010),
   Miniature 33.
-* J. O'Neill and J. Verstraëte, *Bollobás-type inequalities on set k-tuples*, arXiv:1812.00537,
+* J. O'Neill and J. Verstraëte, _Bollobás-type inequalities on set k-tuples_, arXiv:1812.00537,
   Theorem 1.
 -/
 
@@ -53,7 +55,7 @@ namespace TauCeti.Examples.SetPairs
 
 variable {β : Type*} [DecidableEq β]
 
-/-! ### The splittings of a set of `a + b` elements -/
+/-! ### The splittings of a set of $`a + b` elements -/
 
 section Splittings
 
@@ -139,7 +141,7 @@ example :
       Fintype.card (Fin 2) = (1 + 1).choose 1 := by
   decide
 
-/-! ### The case `k = 0` -/
+/-! ### The case $`k = 0` -/
 
 -- For `k = 0` every `A i` is empty and cannot meet any `B j`, so the skew set-pairs theorem
 -- allows at most `C(0 + l, 0) = 1` pair.

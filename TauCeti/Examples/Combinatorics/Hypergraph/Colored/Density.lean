@@ -9,14 +9,16 @@ import TauCeti.Combinatorics.Hypergraph.Colored.Density
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regression examples for relative color densities
 
 These downstream examples check relative densities through the public API. On the empty support
-every density is `0`, so the densities sum to `0` rather than `1`. A constant coloring has density
-`1` in its color and `0` in any other. On a mixed support, colors are read through the underlying
-unordered triple and normalized by the number of ordered injections: two orderings of one triple
-count twice.
+every density is $`0`, so the densities sum to $`0` rather than $`1`. A constant coloring has
+density $`1` in its color and $`0` in any other. On a mixed support, colors are read through the
+underlying unordered triple and normalized by the number of ordered injections: two orderings of one
+triple count twice.
 -/
 
 namespace TauCeti

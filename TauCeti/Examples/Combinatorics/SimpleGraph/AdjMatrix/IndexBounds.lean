@@ -9,11 +9,13 @@ import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.TriangleFree
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.Combinatorics.SimpleGraph.Degree
 
+set_option doc.verso true
+
 /-!
 # Examples of Nosal's and Hofmeister's bounds
 
-* Nosal's bound on the triangle-free cycle `C₅`: `θ₁ = 2 ≤ √5`.
-* Triangle-freeness is needed in Nosal's bound: the triangle `K₃` has `θ₁ = 2 > √3`.
+* Nosal's bound on the triangle-free cycle $`C_5`: $`\theta_1 = 2 \le \sqrt{5}`.
+* Triangle-freeness is needed in Nosal's bound: the triangle $`K_3` has $`\theta_1 = 2 > \sqrt{3}`.
 * Hofmeister's bound is an equality for every regular graph.
 -/
 

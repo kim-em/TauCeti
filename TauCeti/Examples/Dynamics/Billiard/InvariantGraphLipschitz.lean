@@ -9,15 +9,18 @@ public import TauCeti.Dynamics.Billiard.Circle
 public import TauCeti.Dynamics.Billiard.InvariantGraph.Lipschitz
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
+set_option doc.verso true
+
 /-!
 # The Lipschitz bound for invariant graphs on the circular table: checks
 
-Checks for `TauCeti.StrictConvexBilliardTable.IsInvariantGraph.lipschitzWith_of_forall_le` on the
-circular table of radius `R` (`TauCeti.StrictConvexBilliardTable.circle`).
+Checks for {name}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.lipschitzWith_of_forall_le` on
+the circular table of radius $`R` ({name}`TauCeti.StrictConvexBilliardTable.circle`).
 
-* The slope of the image of the vertical through `(s, v)` is `∂_v w / ∂_v t = -√(1 - v²) / (2 R)`,
-  since `w(s, v) = v` and `t(s, v) = s + 2 R arccos v`; its absolute value is at most `1 / (2 R)`.
-* So the bound of the theorem shows that the constant graphs are `1 / (2 R)`-Lipschitz, a nonsharp
+* The slope of the image of the vertical through $`(s, v)` is
+  $`\partial_v w / \partial_v t = -\sqrt{1 - v^2} / (2 R)`, since $`w(s, v) = v` and
+  $`t(s, v) = s + 2 R \arccos(v)`; its absolute value is at most $`1 / (2 R)`.
+* So the bound of the theorem shows that the constant graphs are $`1 / (2 R)`-Lipschitz, a nonsharp
   bound for these constant functions.
 -/
 
@@ -33,8 +36,8 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {R : ℝ}
 
-/-- On the circular table the image of the vertical through `(s, v)` has slope
-`-√(1 - v²) / (2 R)` at `B(s, v)`. -/
+/-- On the circular table the image of the vertical through $`(s, v)` has slope
+$`-\sqrt{1 - v^2} / (2 R)` at $`B(s, v)`. -/
 theorem verticalImageSlope_circle (hR : 0 < R) (s : ℝ) {v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     (circle hR).verticalImageSlope s v = -√(1 - v ^ 2) / (2 * R) := by
   have hnhds := Ioo_mem_nhds hv.1 hv.2
@@ -47,15 +50,15 @@ theorem verticalImageSlope_circle (hR : 0 < R) (s : ℝ) {v : ℝ} (hv : v ∈ I
     deriv_const_mul _ (differentiableAt_arccos.2 ⟨hv.1.ne', hv.2.ne⟩), deriv_arccos]
   field_simp
 
-/-- The slopes of the images of the verticals of the circular table are at least `-1 / (2 R)`. -/
+/-- The slopes of the images of the verticals of the circular table are at least $`-1 / (2 R)`. -/
 theorem neg_le_verticalImageSlope_circle (hR : 0 < R) (s : ℝ) {v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     -(1 / (2 * R)) ≤ (circle hR).verticalImageSlope s v := by
   rw [verticalImageSlope_circle hR s hv, neg_div, neg_le_neg_iff]
   gcongr
   exact sqrt_le_one.2 (by nlinarith)
 
-/-- The constant graphs of the circular table are `1 / (2 R)`-Lipschitz by the bound of
-`IsInvariantGraph.lipschitzWith_of_forall_le`. -/
+/-- The constant graphs of the circular table are $`1 / (2 R)`-Lipschitz by the bound of
+{name}`IsInvariantGraph.lipschitzWith_of_forall_le`. -/
 theorem lipschitzWith_circle (hR : 0 < R) {c : ℝ} (hc : c ∈ Ioo (-1) 1) :
     LipschitzWith (1 / (2 * R)).toNNReal fun _ : ℝ ↦ c := by
   have hpos : 0 ≤ 1 / (2 * R) := by positivity

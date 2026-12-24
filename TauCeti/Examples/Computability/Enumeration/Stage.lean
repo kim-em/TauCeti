@@ -8,6 +8,8 @@ module
 import TauCeti.Computability.Enumeration.Stage
 import Mathlib.Algebra.Group.Nat.Even
 
+set_option doc.verso true
+
 /-!
 # Regression examples: limits of finite-stage enumerations
 
@@ -20,10 +22,10 @@ These examples exercise the limit API from a downstream module, through public s
   absent;
 * a number already present at the first stage is in the limit but never fresh, so the entry-stage
   lemma needs its hypothesis;
-* the enumeration of all numbers in order agrees with its limit below `u` from stage `u` on, since
-  nothing below `u` enters later;
+* the enumeration of all numbers in order agrees with its limit below $`u` from stage $`u` on, since
+  nothing below $`u` enters later;
 * the no-new-entry lemma needs monotone stages: a number present only at the first stage is in the
-  limit but not in stage `1`, although nothing enters after stage `1`.
+  limit but not in stage $`1`, although nothing enters after stage $`1`.
 -/
 
 open TauCeti.Enumeration

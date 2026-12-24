@@ -9,21 +9,24 @@ public import TauCeti.Dynamics.Billiard.Circle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.NumberTheory.Real.Irrational
 
+set_option doc.verso true
+
 /-!
 # Strict comparison of rotation numbers and periodic orbits: checks
 
-Checks for `CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_left` and for the
+Checks for {name}`CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_left` and for the
 periodic orbits on invariant graphs of the billiard map
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_eq_div_iff`,
-`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.iterate_nextCollision_ne_of_irrational`).
+({name}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_eq_div_iff`,
+{name}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.iterate_nextCollision_ne_of_irrational`).
 
-* The translations `g₁(x) = x + α` and `g₂(x) = x + α + 1/10`, with `α = √2/2`: `q = 7`, `p = 5`
-  is one admissible choice of the `q`, `p` given by `Irrational.exists_int_sub_nat_mul_mem_Ioo`
-  for `ε = 1/10`, that is `0 < p - q α < 1/10`, and the translation number of `g₂` is larger
-  than `α`.
-* On the circular table of radius `R`, the constant graph `v = 0` (angle `δ = π / 2`) has
-  rotation number `1/2` and carries a periodic orbit of type `(1, 2)`; the constant graph
-  `v = cos (π √2/2)` (angle `δ = π √2/2`) has rotation number `√2/2` and carries no periodic orbit.
+* The translations $`g_1(x) = x + \alpha` and $`g_2(x) = x + \alpha + 1/10`, with
+  $`\alpha = \sqrt{2}/2`: $`q = 7`, $`p = 5` is one admissible choice of the $`q`, $`p` given by
+  {name}`Irrational.exists_int_sub_nat_mul_mem_Ioo` for $`\varepsilon = 1/10`, that is
+  $`0 < p - q \alpha < 1/10`, and the translation number of $`g_2` is larger than $`\alpha`.
+* On the circular table of radius $`R`, the constant graph $`v = 0` (angle $`\delta = \pi / 2`) has
+  rotation number $`1/2` and carries a periodic orbit of type $`(1, 2)`; the constant graph
+  $`v = \cos (\pi \sqrt{2}/2)` (angle $`\delta = \pi \sqrt{2}/2`) has rotation number $`\sqrt{2}/2`
+  and carries no periodic orbit.
 -/
 
 public section
@@ -34,7 +37,8 @@ open Real Set
 
 namespace TauCeti.Examples.BilliardRotationNumber
 
-/-- An admissible choice `q = 7`, `p = 5` for `α = √2/2` and `ε = 1/10`: `0 < 5 - 7 α < 1/10`. -/
+/-- An admissible choice $`q = 7`, $`p = 5` for $`\alpha = \sqrt{2}/2` and $`\varepsilon = 1/10`:
+$`0 < 5 - 7 \alpha < 1/10`. -/
 theorem five_sub_seven_mul_mem_Ioo : (5 : ℝ) - 7 * (√2 / 2) ∈ Ioo 0 (1 / 10) := by
   have h₁ : √2 < 1.4143 := by
     rw [sqrt_lt' (by norm_num)]
@@ -44,8 +48,8 @@ theorem five_sub_seven_mul_mem_Ioo : (5 : ℝ) - 7 * (√2 / 2) ∈ Ioo 0 (1 / 1
     norm_num
   constructor <;> linarith
 
-/-- Strict comparison at the irrational value `α = √2/2`: the translation by `α + 1/10` has
-translation number larger than `α`. -/
+/-- Strict comparison at the irrational value $`\alpha = \sqrt{2}/2`: the translation by
+$`\alpha + 1/10` has translation number larger than $`\alpha`. -/
 theorem translationNumber_lt_translate :
     (√2 / 2 : ℝ) <
       (CircleDeg1Lift.translate (Multiplicative.ofAdd (√2 / 2 + 1 / 10)) :
@@ -66,8 +70,8 @@ variable {R : ℝ} (hR : 0 < R)
 
 open StrictConvexBilliardTable
 
-/-- The angle `δ = π / 2` of the circular table: the graph `v = 0` has rotation number `1/2` and
-carries a periodic orbit of type `(1, 2)`. -/
+/-- The angle $`\delta = \pi / 2` of the circular table: the graph $`v = 0` has rotation number
+$`1/2` and carries a periodic orbit of type $`(1, 2)`. -/
 theorem exists_periodic_circle_zero :
     ∃ s, (circle hR).nextCollision^[2] (s, 0) = (s + (circle hR).period, 0) := by
   have hc : (0 : ℝ) ∈ Ioo (-1) 1 := by norm_num
@@ -77,8 +81,9 @@ theorem exists_periodic_circle_zero :
     (p := 1) (q := 2) two_pos).1 (by rw [hρ]; norm_num)
   exact ⟨s, by simpa using hs⟩
 
-/-- The angle `δ = π √2/2` of the circular table: the graph `v = cos (π √2/2)` has rotation
-number `√2/2`, which is irrational, and carries no periodic orbit. -/
+/-- The angle $`\delta = \pi \sqrt{2}/2` of the circular table: the graph
+$`v = \cos (\pi \sqrt{2}/2)` has rotation number $`\sqrt{2}/2`, which is irrational, and carries no
+periodic orbit. -/
 theorem iterate_nextCollision_ne_circle_sqrt_two {q : ℕ} (hq : 0 < q) (p : ℤ) (s : ℝ) :
     (circle hR).nextCollision^[q] (s, cos (π * (√2 / 2))) ≠
       (s + p * (circle hR).period, cos (π * (√2 / 2))) := by

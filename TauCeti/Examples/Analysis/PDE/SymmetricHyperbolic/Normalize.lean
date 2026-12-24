@@ -8,15 +8,19 @@ module
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Normalize.Basic
 import TauCeti.Analysis.Matrix.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Checks for the normalization of the time coefficient
 
-* Constant `A⁰ = λ • 1` with `0 < λ`: `P = λ^{-1/2} • 1`, so `Aʲ' = Aʲ/λ` and `B' = B/λ`.
-* `n = 1`, `A⁰ = diag(1, 4)`, `A¹ = 1`, `B = 0`: `P = diag(1, 1/2)`, `A¹' = diag(1, 1/4)` and
-  `B' = 0`, so the components of the normalized system travel at speeds `1` and `1/4`; the least
-  speed of both systems is `1`.
-* `n = N = 1`, `A⁰ = e^{2t}`, `A¹ = 0`, `B = 0`: `P = e^{-t}` and `B' = P A⁰ ∂ₜP = -1`, while the
-  wrong model `B' = P B P` would give `0`.
+* Constant $`A^0 = \lambda \cdot 1` with $`0 < \lambda`: $`P = \lambda^{-1/2} \cdot 1`, so
+  $`A^{j\prime} = A^j/\lambda` and $`B' = B/\lambda`.
+* $`n = 1`, $`A^0 = \operatorname{diag}(1, 4)`, $`A^1 = 1`, $`B = 0`:
+  $`P = \operatorname{diag}(1, 1/2)`, $`A^{1\prime} = \operatorname{diag}(1, 1/4)` and $`B' = 0`, so
+  the components of the normalized system travel at speeds $`1` and $`1/4`; the least speed of both
+  systems is $`1`.
+* $`n = N = 1`, $`A^0 = e^{2t}`, $`A^1 = 0`, $`B = 0`: $`P = e^{-t}` and
+  $`B' = P A^0 \partial_t P = -1`, while the wrong model $`B' = P B P` would give $`0`.
 -/
 
 public section
@@ -28,7 +32,7 @@ namespace TauCeti.SymmetricHyperbolic.Examples
 
 variable {n N : ℕ}
 
-/-- The system with constant time coefficient `c • 1`. -/
+/-- The system with constant time coefficient $`c \cdot 1`. -/
 def scalarTimeSystem (c : ℝ) (A : Fin n → ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ)
     (B : ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ) : LinearSystem n N :=
   ⟨fun _ _ ↦ c • 1, A, B⟩
@@ -49,8 +53,8 @@ example {c : ℝ} (hc : 0 < c)
   · rw [LinearSystem.normalize_B, hP]
     simp [scalarTimeSystem, smul_smul, hc']
 
-/-- The one-dimensional system with time coefficient `diag(1, 4)`, spatial coefficient `1` and
-no zeroth-order coefficient. -/
+/-- The one-dimensional system with time coefficient $`\operatorname{diag}(1, 4)`, spatial
+coefficient $`1` and no zeroth-order coefficient. -/
 noncomputable def diagTimeSystem : LinearSystem 1 2 :=
   ⟨fun _ _ ↦ diagonal ![1, 4], fun _ _ _ ↦ 1, fun _ _ ↦ 0⟩
 
@@ -82,7 +86,7 @@ example (j : Fin 1) (t : ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
   · rw [LinearSystem.normalize_B, hP]
     simp [diagTimeSystem]
 
-/-- The least speed of the system with time coefficient `diag(1, 4)` is `1`. -/
+/-- The least speed of the system with time coefficient $`\operatorname{diag}(1, 4)` is $`1`. -/
 theorem isPropagationSpeed_diagTimeSystem_iff (c : ℝ) :
     diagTimeSystem.IsPropagationSpeed c ↔ 1 ≤ c := by
   simp only [LinearSystem.isPropagationSpeed_iff, diagTimeSystem, Fin.sum_univ_one]
@@ -114,7 +118,7 @@ example (c : ℝ) : diagTimeSystem.normalize.IsPropagationSpeed c ↔ 1 ≤ c :=
   intro _ _
   exact posDef_diagonal_iff.2 fun i ↦ by fin_cases i <;> norm_num
 
-/-- The one-dimensional system with time coefficient `e^{2t}` and no other coefficients. -/
+/-- The one-dimensional system with time coefficient $`e^{2t}` and no other coefficients. -/
 noncomputable def expTimeSystem : LinearSystem 1 1 :=
   ⟨fun t _ ↦ Real.exp (2 * t) • 1, fun _ _ _ ↦ 0, fun _ _ ↦ 0⟩
 

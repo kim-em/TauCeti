@@ -11,66 +11,77 @@ public import TauCeti.Geometry.Manifold.Instances.PUnit
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.InvariantValue
 import TauCeti.Algebra.AddCircle
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: reduction in stages for the product torus on `ℂ²`
+# Examples: reduction in stages for the product torus on $`\mathbb{C}^2`
 
-The torus `T² = S¹ × S¹`, `S¹ = ℝ / 2πℤ`, acts on `ℂ² = ℝ² × ℝ²`, with coordinates
-`z_j = q_j + i p_j` and the standard symplectic form `ω = Σ dq_j ∧ dp_j`
-(`TauCeti.stdSymplecticForm`), factorwise by `θ • (z₀, z₁) = (e^{iθ₀} z₀, e^{iθ₁} z₁)`. It acts by
-linear symplectomorphisms, with the quadratic moment map
-`μ(z)(ξ) = -½ (ξ₀ |z₀|² + ξ₁ |z₁|²)` (`TauCeti.Examples.ProductTorusStages.torusMomentMap_apply`).
-This file checks reduction in stages on this example, reducing at `c = (-½, -½)`
-(`TauCeti.Examples.ProductTorusStages.torusValue`) in two ways.
+The torus $`T^2 = S^1 \times S^1`, $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, acts on
+$`\mathbb{C}^2 = \mathbb{R}^2 \times \mathbb{R}^2`, with coordinates $`z_j = q_j + i p_j` and the
+standard symplectic form $`\omega = \Sigma dq_j \land dp_j` ({name}`TauCeti.stdSymplecticForm`),
+factorwise by $`\theta \cdot (z_0, z_1) = (e^{i\theta_0} z_0, e^{i\theta_1} z_1)`. It acts by linear
+symplectomorphisms, with the quadratic moment map
+$`\mu(z)(\xi) = -\tfrac{1}{2} (\xi_0 |z_0|^2 + \xi_1 |z_1|^2)`
+({forward}`TauCeti.Examples.ProductTorusStages.torusMomentMap_apply`). This file checks reduction in
+stages on this example, reducing at $`c = (-\tfrac{1}{2}, -\tfrac{1}{2})`
+({forward}`TauCeti.Examples.ProductTorusStages.torusValue`) in two ways.
 
-* **Directly.** The level `μ⁻¹(c)` is the torus `{|z₀| = |z₁| = 1}`
-  (`TauCeti.Examples.ProductTorusStages.mem_levelSubMulAction_torus_iff`), a regular level on which
-  `T²` acts freely and transitively, so the reduced space is a point. The level is Lagrangian: `ω`
-  restricts to zero on it (`TauCeti.Examples.ProductTorusStages.mpullback_coe_torusLevel_eq_zero`).
-* **In stages.** The first circle `K = S¹ × 1` acts through the inclusion
-  `ι : θ ↦ (θ, 0)`, with moment map `(μ - c) ∘ dι`. Its zero level is `{|z₀| = 1}`, the level `-½`
-  of the first circle, and the projection `π₁ : (z₀, z₁) ↦ z₁` onto `ℂ` presents the first reduced
-  space: it is a surjective submersion whose fibres are the orbits of `K`
-  (`TauCeti.Examples.ProductTorusStages.isSubmersion_firstStageProjection`,
-  `TauCeti.Examples.ProductTorusStages.firstStageProjection_eq_iff`), and it pulls the standard form
-  of `ℂ` back to the restriction of `ω` (`mpullback_firstStageProjection`). The residual circle
-  acts on `ℂ` through the projection `p : (θ₀, θ₁) ↦ θ₁`, compatibly with `π₁`
-  (`TauCeti.Examples.ProductTorusStages.firstStageProjection_smul`), with the moment map
-  `μ₁(w) = -½ (|w|² - 1)` satisfying `μ₁ (π₁ z) ∘ dp = μ z - c`
-  (`TauCeti.Examples.ProductTorusStages.residualMomentMap_firstStageProjection_comp`). Its zero
-  level is the unit circle of `ℂ`, on which the residual circle acts freely and transitively
-  (`TauCeti.Examples.ProductTorusStages.exists_smul_eq_residual`), and which is isotropic
-  (`TauCeti.Examples.ProductTorusStages.mpullback_coe_residualLevel_eq_zero`): the second reduced
-  space is a point.
+* *Directly.* The level $`\mu^{-1}(c)` is the torus $`\{|z_0| = |z_1| = 1\}`
+  ({forward}`TauCeti.Examples.ProductTorusStages.mem_levelSubMulAction_torus_iff`), a regular level
+  on which $`T^2` acts freely and transitively, so the reduced space is a point. The level is
+  Lagrangian: $`\omega` restricts to zero on it
+  ({forward}`TauCeti.Examples.ProductTorusStages.mpullback_coe_torusLevel_eq_zero`).
+* *In stages.* The first circle $`K = S^1 \times 1` acts through the inclusion
+  $`\iota : \theta \mapsto (\theta, 0)`, with moment map $`(\mu - c) \circ d\iota`. Its zero level
+  is $`\{|z_0| = 1\}`, the level $`-\tfrac{1}{2}` of the first circle, and the projection
+  $`\pi_1 : (z_0, z_1) \mapsto z_1` onto $`\mathbb{C}` presents the first reduced space: it is a
+  surjective submersion whose fibres are the orbits of $`K`
+  ({forward}`TauCeti.Examples.ProductTorusStages.isSubmersion_firstStageProjection`,
+  {forward}`TauCeti.Examples.ProductTorusStages.firstStageProjection_eq_iff`), and it pulls the
+  standard form of $`\mathbb{C}` back to the restriction of $`\omega`
+  ({forward (full := TauCeti.Examples.ProductTorusStages.mpullback_firstStageProjection)}`mpullback_firstStageProjection`).
+  The residual circle acts on $`\mathbb{C}` through the projection
+  $`p : (\theta_0, \theta_1) \mapsto \theta_1`, compatibly with $`\pi_1`
+  ({forward}`TauCeti.Examples.ProductTorusStages.firstStageProjection_smul`), with the moment map
+  $`\mu_1(w) = -\tfrac{1}{2} (|w|^2 - 1)` satisfying $`\mu_1(\pi_1(z)) \circ dp = \mu(z) - c`
+  ({forward}`TauCeti.Examples.ProductTorusStages.residualMomentMap_firstStageProjection_comp`). Its
+  zero level is the unit circle of $`\mathbb{C}`, on which the residual circle acts freely and
+  transitively ({forward}`TauCeti.Examples.ProductTorusStages.exists_smul_eq_residual`), and which
+  is isotropic ({forward}`TauCeti.Examples.ProductTorusStages.mpullback_coe_residualLevel_eq_zero`):
+  the second reduced space is a point.
 
 Together these are exactly the hypotheses of reduction in stages at a coadjoint-invariant value
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub`, in
-the namespace `TauCeti.SmoothTwoForm`), for the homomorphisms `K →ι T² →p S¹` whose Lie algebra
-sequence `0 → ℝ → ℝ² → ℝ → 0` is exact in the middle
-(`TauCeti.Examples.ProductTorusStages.ker_secondFactor_le_range_firstFactor`). The closing example
-applies that theorem to these presentations: reducing by the first circle at `-½` and then by the
-second at `-½` gives a point, as does the direct reduction by `T²` at `(-½, -½)`, and every
-presentation is checked on its pulled-back form, not only on its points.
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub`,
+in the namespace {name}`TauCeti.SmoothTwoForm`), for the homomorphisms $`K \to\iota T^2 \to p S^1`
+whose Lie algebra sequence $`0 \to \mathbb{R} \to \mathbb{R}^2 \to \mathbb{R} \to 0` is exact in the
+middle ({forward}`TauCeti.Examples.ProductTorusStages.ker_secondFactor_le_range_firstFactor`). The
+closing example applies that theorem to these presentations: reducing by the first circle at
+$`-\tfrac{1}{2}` and then by the second at $`-\tfrac{1}{2}` gives a point, as does the direct
+reduction by $`T^2` at $`(-\tfrac{1}{2}, -\tfrac{1}{2})`, and every presentation is checked on its
+pulled-back form, not only on its points.
 
 ## Main results
 
-* `TauCeti.Examples.ProductTorusStages.torusMomentMap_apply`: the moment map of `T²` on `ℂ²`.
-* `TauCeti.Examples.ProductTorusStages.isSubmersion_firstStageProjection`,
-  `TauCeti.Examples.ProductTorusStages.firstStageProjection_eq_iff`,
-  `TauCeti.Examples.ProductTorusStages.mpullback_firstStageProjection`: the first reduced space is
-  `(ℂ, ω)`.
-* `TauCeti.Examples.ProductTorusStages.exists_smul_eq_residual`,
-  `TauCeti.Examples.ProductTorusStages.mpullback_coe_residualLevel_eq_zero`: the second reduced
-  space is a point.
-* `TauCeti.Examples.ProductTorusStages.exists_smul_eq_torus`,
-  `TauCeti.Examples.ProductTorusStages.mpullback_coe_torusLevel_eq_zero`: the direct reduced space
-  is a point, and the level is a Lagrangian torus.
+* {forward}`TauCeti.Examples.ProductTorusStages.torusMomentMap_apply`: the moment map of $`T^2` on
+  $`\mathbb{C}^2`.
+* {forward}`TauCeti.Examples.ProductTorusStages.isSubmersion_firstStageProjection`,
+  {forward}`TauCeti.Examples.ProductTorusStages.firstStageProjection_eq_iff`,
+  {forward}`TauCeti.Examples.ProductTorusStages.mpullback_firstStageProjection`: the first reduced
+  space is $`(\mathbb{C}, \omega)`.
+* {forward}`TauCeti.Examples.ProductTorusStages.exists_smul_eq_residual`,
+  {forward}`TauCeti.Examples.ProductTorusStages.mpullback_coe_residualLevel_eq_zero`: the second
+  reduced space is a point.
+* {forward}`TauCeti.Examples.ProductTorusStages.exists_smul_eq_torus`,
+  {forward}`TauCeti.Examples.ProductTorusStages.mpullback_coe_torusLevel_eq_zero`: the direct
+  reduced space is a point, and the level is a Lagrangian torus.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction for product groups, in stages).
-* E. Meinrenken, *Symplectic geometry*, lecture notes, University of Toronto, 2000,
+* E. Meinrenken, _Symplectic geometry_, lecture notes, University of Toronto, 2000,
   Proposition 8.13 (reduction in stages for a product group).
 -/
 
@@ -104,18 +115,19 @@ local notation "ℂ²" => EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 
 /-- `ℂ = ℝ¹ × ℝ¹`, with coordinate `w = q + i p`. -/
 local notation "ℂ¹" => EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
-/-! ### The torus action on `ℂ²` -/
+/-! ### The torus action on $`\mathbb{C}^2` -/
 
-/-- The torus `T²` acts on `ℂ²` factorwise, `θ • (z₀, z₁) = (e^{iθ₀} z₀, e^{iθ₁} z₁)`: the
-rotation torus `TauCeti.torusRotation` at the opposite angles. -/
+/-- The torus $`T^2` acts on $`\mathbb{C}^2` factorwise,
+$`\theta \cdot (z_0, z_1) = (e^{i\theta_0} z_0, e^{i\theta_1} z_1)`: the rotation torus
+{name}`TauCeti.torusRotation` at the opposite angles. -/
 local instance torusSMul : SMul T² ℂ² :=
   ⟨fun θ z ↦ torusRotation (-θ.toAdd) z⟩
 
-/-- The action of `T²` on `ℂ²` is the rotation torus at the opposite angles. -/
+/-- The action of $`T^2` on $`\mathbb{C}^2` is the rotation torus at the opposite angles. -/
 theorem smul_eq_torusRotation (θ : T²) (z : ℂ²) : θ • z = torusRotation (-θ.toAdd) z :=
   (rfl)
 
-/-- The factorwise rotations form a linear action of `T²` on `ℂ²`. -/
+/-- The factorwise rotations form a linear action of $`T^2` on $`\mathbb{C}^2`. -/
 local instance torusDistribMulAction : DistribMulAction T² ℂ² where
   one_smul z := by rw [smul_eq_torusRotation, toAdd_one, neg_zero, torusRotation_zero]; rfl
   mul_smul θ θ' z := by
@@ -128,7 +140,7 @@ local instance torusDistribMulAction : DistribMulAction T² ℂ² where
 local instance torusSMulCommClass : SMulCommClass T² ℝ ℂ² :=
   ⟨fun θ r z ↦ by simp only [smul_eq_torusRotation, map_smul]⟩
 
-/-- The torus action `(θ, z) ↦ θ • z` is jointly smooth. -/
+/-- The torus action $`(\theta, z) \mapsto \theta \cdot z` is jointly smooth. -/
 local instance torusContMDiffSMul : ContMDiffSMul 𝓘² 𝓘(ℝ, ℂ²) ∞ T² ℂ² where
   contMDiff_smul := by
     have hangle : ContMDiff 𝓘² 𝓘² ∞ fun θ : T² ↦ -θ.toAdd :=
@@ -140,8 +152,9 @@ theorem stdSymplecticForm_torus_smul (θ : T²) (u w : ℂ²) :
     stdSymplecticForm (θ • u) (θ • w) = stdSymplecticForm u w :=
   stdSymplecticForm_torusRotation _ u w
 
-/-- **The fundamental vector fields of the torus are infinitesimal rotations.** The element `ξ` of
-the Lie algebra `ℝ²` of `T²` acts on `ℂ²` by `z_j ↦ i ξ_j z_j`. -/
+/-- *The fundamental vector fields of the torus are infinitesimal rotations.* The element {lean}`ξ`
+of the Lie algebra $`\mathbb{R}^2` of $`T^2` acts on $`\mathbb{C}^2` by $`z_j \mapsto i \xi_j z_j`.
+-/
 theorem fundamentalLinearMap_torus_apply (ξ : GroupLieAlgebra 𝓘² T²) (z : ℂ²) :
     fundamentalLinearMap 𝓘² T² ℂ² ξ z = weightGenerator ξ z := by
   rw [fundamentalLinearMap_apply, mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply,
@@ -170,8 +183,8 @@ theorem fundamentalLinearMap_torus_apply (ξ : GroupLieAlgebra 𝓘² T²) (z : 
   refine (mfderiv_torusRotation_zero z (-ξ)).trans ?_
   exact congrArg (fun t : Fin 2 → ℝ ↦ weightGenerator t z) (neg_neg _)
 
-/-- The **moment map of the torus action** on `ℂ²`: the quadratic moment map
-`μ(z)(ξ) = ½ ω(ξ_V z, z)` of the linear symplectic action. -/
+/-- The *moment map of the torus action* on $`\mathbb{C}^2`: the quadratic moment map
+$`\mu(z)(\xi) = \tfrac{1}{2} \omega(\xi_V z, z)` of the linear symplectic action. -/
 def torusMomentMap (z : ℂ²) : Dual ℝ (GroupLieAlgebra 𝓘² T²) :=
   SymplecticForm.linearActionMomentMap 𝓘² T² stdSymplecticForm z
 
@@ -182,7 +195,8 @@ theorem isEquivariantMomentMap_torusMomentMap :
       torusMomentMap :=
   SymplecticForm.isEquivariantMomentMap_linearActionMomentMap _ stdSymplecticForm_torus_smul
 
-/-- **The torus on `ℂ²` has moment map `μ(z)(ξ) = -½ (ξ₀ |z₀|² + ξ₁ |z₁|²)`.** -/
+/-- *The torus on $`\mathbb{C}^2` has moment map
+$`\mu(z)(\xi) = -\tfrac{1}{2} (\xi_0 |z_0|^2 + \xi_1 |z_1|^2)`.* -/
 theorem torusMomentMap_apply (z : ℂ²) (ξ : GroupLieAlgebra 𝓘² T²) :
     torusMomentMap z ξ = -(ξ 0 * (z.1 0 ^ 2 + z.2 0 ^ 2) + ξ 1 * (z.1 1 ^ 2 + z.2 1 ^ 2)) / 2 := by
   rw [torusMomentMap, SymplecticForm.linearActionMomentMap_apply, fundamentalLinearMap_torus_apply,
@@ -192,8 +206,9 @@ theorem torusMomentMap_apply (z : ℂ²) (ξ : GroupLieAlgebra 𝓘² T²) :
   simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial, h1, h2]
   ring
 
-/-- **The differential of the torus moment map**:
-`dμ_z(v)(ξ) = -(ξ₀ ⟪z₀, v₀⟫ + ξ₁ ⟪z₁, v₁⟫)`, for the real inner products of the coordinates. -/
+/-- *The differential of the torus moment map*:
+$`d\mu_z(v)(\xi) = -(\xi_0 \langle z_0, v_0 \rangle + \xi_1 \langle z_1, v_1 \rangle)`, for the real
+inner products of the coordinates. -/
 theorem differential_torusMomentMap_apply (z : ℂ²) (v : TangentSpace 𝓘(ℝ, ℂ²) z)
     (ξ : GroupLieAlgebra 𝓘² T²) :
     isEquivariantMomentMap_torusMomentMap.differential z v ξ =
@@ -210,20 +225,21 @@ theorem differential_torusMomentMap_apply (z : ℂ²) (v : TangentSpace 𝓘(ℝ
 
 /-! ### The two circle factors -/
 
-/-- The inclusion `θ ↦ (θ, 0)` of the circle as the first factor of `T²`. -/
+/-- The inclusion $`\theta \mapsto (\theta, 0)` of the circle as the first factor of $`T^2`. -/
 def firstFactor : S¹ →* T² :=
   AddMonoidHom.toMultiplicative (AddMonoidHom.single (fun _ : Fin 2 ↦ AddCircle (2 * π)) 0)
 
-/-- In additive notation, the first-factor inclusion is `θ ↦ Pi.single 0 θ`. -/
+/-- In additive notation, the first-factor inclusion is
+{lean}`fun θ : ℝ ↦ (Pi.single 0 θ : Fin 2 → ℝ)`. -/
 @[simp]
 theorem toAdd_firstFactor (θ : S¹) : (firstFactor θ).toAdd = Pi.single 0 θ.toAdd :=
   (rfl)
 
-/-- The projection `(θ₀, θ₁) ↦ θ₁` of `T²` onto its second factor. -/
+/-- The projection $`(\theta_0, \theta_1) \mapsto \theta_1` of $`T^2` onto its second factor. -/
 def secondFactor : T² →* S¹ :=
   AddMonoidHom.toMultiplicative (Pi.evalAddMonoidHom (fun _ : Fin 2 ↦ AddCircle (2 * π)) 1)
 
-/-- In additive notation, the second-factor projection is evaluation at `1`. -/
+/-- In additive notation, the second-factor projection is evaluation at $`1`. -/
 @[simp]
 theorem toAdd_secondFactor (θ : T²) : (secondFactor θ).toAdd = θ.toAdd 1 :=
   (rfl)
@@ -233,7 +249,7 @@ theorem secondFactor_surjective : Surjective secondFactor := fun θ ↦
   ⟨.ofAdd (Pi.single 1 θ.toAdd), Multiplicative.toAdd.injective (by
     rw [toAdd_secondFactor, toAdd_ofAdd, Pi.single_eq_same])⟩
 
-/-- The derivative of the first-factor inclusion is `a ↦ (a, 0)`. -/
+/-- The derivative of the first-factor inclusion is $`a \mapsto (a, 0)`. -/
 theorem hasMFDerivAt_firstFactor (θ : S¹) :
     HasMFDerivAt 𝓘(ℝ) 𝓘² firstFactor θ
       (ContinuousLinearMap.pi ![ContinuousLinearMap.id ℝ ℝ, 0]) := by
@@ -255,7 +271,8 @@ theorem contMDiff_firstFactor : ContMDiff 𝓘(ℝ) 𝓘² ∞ firstFactor := by
   · exact (contMDiff_const (c := (0 : AddCircle (2 * π)))).congr fun z ↦ Pi.single_eq_of_ne
       (M := fun _ : Fin 2 ↦ AddCircle (2 * π)) (by decide : (1 : Fin 2) ≠ 0) z.toAdd
 
-/-- The differential of the first-factor inclusion is `ξ ↦ (ξ, 0)`: its first component. -/
+/-- The differential of the first-factor inclusion is $`\xi \mapsto (\xi, 0)`: its first component.
+-/
 @[simp]
 theorem firstFactor_groupLieAlgebraMap_apply_zero (ξ : GroupLieAlgebra 𝓘(ℝ) S¹) :
     firstFactor.groupLieAlgebraMap 𝓘(ℝ) 𝓘² ξ 0 = angularVelocity ξ := by
@@ -263,14 +280,15 @@ theorem firstFactor_groupLieAlgebraMap_apply_zero (ξ : GroupLieAlgebra 𝓘(ℝ
     angularVelocity_apply]
   exact (ContinuousLinearMap.pi_apply _ _ _).trans (ContinuousLinearMap.id_apply ξ)
 
-/-- The differential of the first-factor inclusion is `ξ ↦ (ξ, 0)`: its second component. -/
+/-- The differential of the first-factor inclusion is $`\xi \mapsto (\xi, 0)`: its second component.
+-/
 @[simp]
 theorem firstFactor_groupLieAlgebraMap_apply_one (ξ : GroupLieAlgebra 𝓘(ℝ) S¹) :
     firstFactor.groupLieAlgebraMap 𝓘(ℝ) 𝓘² ξ 1 = 0 := by
   rw [MonoidHom.groupLieAlgebraMap_apply, (hasMFDerivAt_firstFactor 1).mfderiv]
   exact (ContinuousLinearMap.pi_apply _ _ _).trans (zero_apply ξ)
 
-/-- The differential of the second-factor projection is `ξ ↦ ξ₁`. -/
+/-- The differential of the second-factor projection is $`\xi \mapsto \xi_1`. -/
 @[simp]
 theorem secondFactor_groupLieAlgebraMap_apply (ξ : GroupLieAlgebra 𝓘² T²) :
     secondFactor.groupLieAlgebraMap 𝓘² 𝓘(ℝ) ξ = ξ 1 := by
@@ -288,12 +306,13 @@ theorem secondFactor_groupLieAlgebraMap_apply (ξ : GroupLieAlgebra 𝓘² T²) 
 local instance torusIsMulCommutative : IsMulCommutative T² :=
   ⟨⟨mul_comm⟩⟩
 
-/-- The value `c = (-½, -½)` of the moment map of `T²`, `c(ξ) = -(ξ₀ + ξ₁) / 2`. -/
+/-- The value $`c = (-\tfrac{1}{2}, -\tfrac{1}{2})` of the moment map of $`T^2`,
+$`c(\xi) = -(\xi_0 + \xi_1) / 2`. -/
 def torusValue : Dual ℝ (GroupLieAlgebra 𝓘² T²) :=
   (-(1 / 2 : ℝ)) • (LinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 ↦ ℝ) 0 +
     LinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 ↦ ℝ) 1)
 
-/-- The value `c` evaluated on `ξ`. -/
+/-- The value $`c` evaluated on {lean}`ξ`. -/
 @[simp]
 theorem torusValue_apply (ξ : GroupLieAlgebra 𝓘² T²) : torusValue ξ = -(ξ 0 + ξ 1) / 2 := by
   -- The Lie algebra of `T²` is its tangent space `ℝ²` at the identity, on which `LinearMap.proj j`
@@ -303,14 +322,14 @@ theorem torusValue_apply (ξ : GroupLieAlgebra 𝓘² T²) : torusValue ξ = -(�
   rw [h]
   ring
 
-/-- The shifted moment map `μ - c` of the torus, a moment map since `T²` is commutative. -/
+/-- The shifted moment map $`\mu - c` of the torus, a moment map since $`T^2` is commutative. -/
 theorem isEquivariantMomentMap_torusMomentMap_sub :
     (stdSymplecticForm (V := EuclideanSpace ℝ (Fin 2))).constSmooth.IsEquivariantMomentMap
       fun z ↦ torusMomentMap z - torusValue := by
   simpa only [sub_eq_add_neg] using isEquivariantMomentMap_torusMomentMap.add_const
     fun g ↦ Representation.isTrivial_apply _ g _
 
-/-- The first circle acts on `ℂ²` through the first factor of `T²`, rotating `z₀`. -/
+/-- The first circle acts on $`\mathbb{C}^2` through the first factor of $`T^2`, rotating $`z_0`. -/
 local instance firstCircleMulAction : MulAction S¹ ℂ² :=
   MulAction.compHom ℂ² firstFactor
 
@@ -318,13 +337,13 @@ local instance firstCircleMulAction : MulAction S¹ ℂ² :=
 theorem firstCircle_smul_eq (θ : S¹) (z : ℂ²) : θ • z = firstFactor θ • z :=
   (rfl)
 
-/-- The action of the first circle on `ℂ²` is jointly smooth. -/
+/-- The action of the first circle on $`\mathbb{C}^2` is jointly smooth. -/
 local instance firstCircleContMDiffSMul : ContMDiffSMul 𝓘(ℝ) 𝓘(ℝ, ℂ²) ∞ S¹ ℂ² where
   contMDiff_smul := torusContMDiffSMul.contMDiff_smul.comp
     ((contMDiff_firstFactor.comp contMDiff_fst).prodMk contMDiff_snd)
 
-/-- The moment map of the first circle: the restriction `x ↦ (μ x - c) ∘ dι` of the shifted
-moment map of `T²` along the first-factor inclusion `ι`. -/
+/-- The moment map of the first circle: the restriction $`x \mapsto (\mu(x) - c) \circ d\iota` of
+the shifted moment map of $`T^2` along the first-factor inclusion $`\iota`. -/
 theorem isEquivariantMomentMap_firstCircle :
     (stdSymplecticForm (V := EuclideanSpace ℝ (Fin 2))).constSmooth.IsEquivariantMomentMap
       fun z ↦ (torusMomentMap z - torusValue).comp
@@ -332,7 +351,7 @@ theorem isEquivariantMomentMap_firstCircle :
   isEquivariantMomentMap_torusMomentMap_sub.comp_monoidHom firstFactor
     (hasMFDerivAt_firstFactor 1).mdifferentiableAt firstCircle_smul_eq
 
-/-- The residual circle acts on `ℂ` by `θ • w = e^{iθ} w`. -/
+/-- The residual circle acts on $`\mathbb{C}` by $`\theta \cdot w = e^{i\theta} w`. -/
 local instance residualDistribMulAction : DistribMulAction S¹ ℂ¹ :=
   circleDistribMulAction
 
@@ -340,13 +359,13 @@ local instance residualDistribMulAction : DistribMulAction S¹ ℂ¹ :=
 local instance residualSMulCommClass : SMulCommClass S¹ ℝ ℂ¹ :=
   circleSMulCommClass
 
-/-- The action of the residual circle on `ℂ` is jointly smooth. -/
+/-- The action of the residual circle on $`\mathbb{C}` is jointly smooth. -/
 local instance residualContMDiffSMul : ContMDiffSMul 𝓘(ℝ) 𝓘(ℝ, ℂ¹) ∞ S¹ ℂ¹ :=
   circleContMDiffSMul
 
-/-- The moment map `-½ (|w|² - 1)` of the residual circle on `ℂ`: the moment map
-`TauCeti.Examples.ShiftingCircle.circleMomentMap` of the circle, shifted by `½`, so that its zero
-level is the level `-½` of the circle. -/
+/-- The moment map $`-\tfrac{1}{2} (|w|^2 - 1)` of the residual circle on $`\mathbb{C}`: the moment
+map {name}`TauCeti.Examples.ShiftingCircle.circleMomentMap` of the circle, shifted by
+$`\tfrac{1}{2}`, so that its zero level is the level $`-\tfrac{1}{2}` of the circle. -/
 def residualMomentMap (w : ℂ¹) : Dual ℝ (GroupLieAlgebra 𝓘(ℝ) S¹) :=
   circleMomentMap w + (1 / 2 : ℝ) • angularVelocity
 
@@ -358,14 +377,15 @@ theorem isEquivariantMomentMap_residualMomentMap :
 
 /-! ### The differentials and the levels -/
 
-/-- The shifted moment map of the torus: `(μ z - c)(ξ) = -(ξ₀ (|z₀|² - 1) + ξ₁ (|z₁|² - 1)) / 2`. -/
+/-- The shifted moment map of the torus:
+$`(\mu(z) - c)(\xi) = -(\xi_0 (|z_0|^2 - 1) + \xi_1 (|z_1|^2 - 1)) / 2`. -/
 theorem torusMomentMap_sub_apply (z : ℂ²) (ξ : GroupLieAlgebra 𝓘² T²) :
     (torusMomentMap z - torusValue) ξ =
       -(ξ 0 * (z.1 0 ^ 2 + z.2 0 ^ 2 - 1) + ξ 1 * (z.1 1 ^ 2 + z.2 1 ^ 2 - 1)) / 2 := by
   rw [LinearMap.sub_apply, torusMomentMap_apply, torusValue_apply]
   ring
 
-/-- The moment map of the first circle is `a ↦ -a (|z₀|² - 1) / 2`. -/
+/-- The moment map of the first circle is $`a \mapsto -a (|z_0|^2 - 1) / 2`. -/
 theorem torusMomentMap_sub_comp_firstFactor_apply (z : ℂ²) (a : GroupLieAlgebra 𝓘(ℝ) S¹) :
     (torusMomentMap z - torusValue).comp (firstFactor.groupLieAlgebraMap 𝓘(ℝ) 𝓘²).toLinearMap a =
       -(angularVelocity a * (z.1 0 ^ 2 + z.2 0 ^ 2 - 1)) / 2 := by
@@ -373,7 +393,7 @@ theorem torusMomentMap_sub_comp_firstFactor_apply (z : ℂ²) (a : GroupLieAlgeb
     firstFactor_groupLieAlgebraMap_apply_zero, firstFactor_groupLieAlgebraMap_apply_one]
   ring
 
-/-- The moment map of the residual circle is `a ↦ -a (|w|² - 1) / 2`. -/
+/-- The moment map of the residual circle is $`a \mapsto -a (|w|^2 - 1) / 2`. -/
 theorem residualMomentMap_apply (w : ℂ¹) (a : GroupLieAlgebra 𝓘(ℝ) S¹) :
     residualMomentMap w a = -(angularVelocity a * (w.1 0 ^ 2 + w.2 0 ^ 2 - 1)) / 2 := by
   rw [residualMomentMap, LinearMap.add_apply, circleMomentMap_eq_smul, LinearMap.smul_apply,
@@ -381,8 +401,8 @@ theorem residualMomentMap_apply (w : ℂ¹) (a : GroupLieAlgebra 𝓘(ℝ) S¹) 
     Fin.sum_univ_one, Fin.sum_univ_one, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- A linear functional `f a = r₀ * (a * r)` on the Lie algebra `ℝ` of the circle, with `r₀ ≠ 0`,
-vanishes exactly when `r = 0`. -/
+/-- A linear functional $`f(a) = r_0 \cdot (a \cdot r)` on the Lie algebra $`\mathbb{R}` of the
+circle, with $`r_0 \ne 0`, vanishes exactly when $`r = 0`. -/
 private theorem eq_zero_iff_of_apply_eq_mul_angularVelocity_mul
     {f : Dual ℝ (GroupLieAlgebra 𝓘(ℝ) S¹)} {r₀ r : ℝ} (hr₀ : r₀ ≠ 0)
     (hf : ∀ a, f a = r₀ * (angularVelocity a * r)) : f = 0 ↔ r = 0 := by
@@ -395,12 +415,13 @@ private theorem eq_zero_iff_of_apply_eq_mul_angularVelocity_mul
   rw [h, LinearMap.zero_apply, he, one_mul, eq_comm, mul_eq_zero] at h1
   exact h1.resolve_left hr₀
 
-/-- An element of the Lie algebra `ℝ²` of `T²` with prescribed coordinates. -/
+/-- An element of the Lie algebra $`\mathbb{R}^2` of $`T^2` with prescribed coordinates. -/
 private theorem exists_apply_zero_eq_and_apply_one_eq (x y : ℝ) :
     ∃ ξ : GroupLieAlgebra 𝓘² T², ξ 0 = x ∧ ξ 1 = y :=
   ⟨(![x, y] : Fin 2 → ℝ), rfl, rfl⟩
 
-/-- **The first-stage level** `μ_K⁻¹(0)` is `{|z₀| = 1}`, the level `-½` of the first circle. -/
+/-- *The first-stage level* $`\mu_K^{-1}(0)` is $`\{|z_0| = 1\}`, the level $`-\tfrac{1}{2}` of the
+first circle. -/
 theorem mem_levelSubMulAction_firstCircle_iff {z : ℂ²} :
     z ∈ isEquivariantMomentMap_firstCircle.levelSubMulAction 0 ↔ z.1 0 ^ 2 + z.2 0 ^ 2 = 1 := by
   rw [SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction,
@@ -409,7 +430,7 @@ theorem mem_levelSubMulAction_firstCircle_iff {z : ℂ²} :
         rw [torusMomentMap_sub_comp_firstFactor_apply]; ring,
     sub_eq_zero]
 
-/-- **The residual level** `μ₁⁻¹(0)` is the unit circle `{|w| = 1}` of `ℂ`. -/
+/-- *The residual level* $`\mu_1^{-1}(0)` is the unit circle $`\{|w| = 1\}` of $`\mathbb{C}`. -/
 theorem mem_levelSubMulAction_residual_iff {w : ℂ¹} :
     w ∈ isEquivariantMomentMap_residualMomentMap.levelSubMulAction 0 ↔
       w.1 0 ^ 2 + w.2 0 ^ 2 = 1 := by
@@ -419,7 +440,8 @@ theorem mem_levelSubMulAction_residual_iff {w : ℂ¹} :
         rw [residualMomentMap_apply]; ring,
     sub_eq_zero]
 
-/-- **The direct level** `μ⁻¹(c)` at `c = (-½, -½)` is the torus `{|z₀| = |z₁| = 1}`. -/
+/-- *The direct level* $`\mu^{-1}(c)` at $`c = (-\tfrac{1}{2}, -\tfrac{1}{2})` is the torus
+$`\{|z_0| = |z_1| = 1\}`. -/
 theorem mem_levelSubMulAction_torus_iff {z : ℂ²} :
     z ∈ isEquivariantMomentMap_torusMomentMap.levelSubMulAction torusValue ↔
       z.1 0 ^ 2 + z.2 0 ^ 2 = 1 ∧ z.1 1 ^ 2 + z.2 1 ^ 2 = 1 := by
@@ -438,7 +460,8 @@ theorem mem_levelSubMulAction_torus_iff {z : ℂ²} :
     rw [torusMomentMap_sub_apply, LinearMap.zero_apply, h0, h1]
     ring
 
-/-- The differential of the moment map of the first circle: `dμ_K(v)(a) = -a ⟪z₀, v₀⟫`. -/
+/-- The differential of the moment map of the first circle:
+$`d\mu_K(v)(a) = -a \langle z_0, v_0 \rangle`. -/
 theorem differential_firstCircle_apply (z : ℂ²) (v : TangentSpace 𝓘(ℝ, ℂ²) z)
     (a : GroupLieAlgebra 𝓘(ℝ) S¹) :
     isEquivariantMomentMap_firstCircle.differential z v a =
@@ -455,7 +478,8 @@ theorem differential_firstCircle_apply (z : ℂ²) (v : TangentSpace 𝓘(ℝ, �
     firstFactor_groupLieAlgebraMap_apply_zero, firstFactor_groupLieAlgebraMap_apply_one]
   ring
 
-/-- The differential of the moment map of the residual circle: `dμ₁(v)(a) = -a ⟪w, v⟫`. -/
+/-- The differential of the moment map of the residual circle:
+$`d\mu_1(v)(a) = -a \langle w, v \rangle`. -/
 theorem differential_residual_apply (w : ℂ¹) (v : TangentSpace 𝓘(ℝ, ℂ¹) w)
     (a : GroupLieAlgebra 𝓘(ℝ) S¹) :
     isEquivariantMomentMap_residualMomentMap.differential w v a =
@@ -474,7 +498,8 @@ theorem differential_residual_apply (w : ℂ¹) (v : TangentSpace 𝓘(ℝ, ℂ�
 
 /-! ### The actions on real representatives of the angles -/
 
-/-- On real representatives `t` of the angles, `T²` acts by the rotation `weightRotation t`. -/
+/-- On real representatives {lean}`t` of the angles, $`T^2` acts by the rotation
+{lean}`weightRotation t`. -/
 theorem torus_smul_ofAdd_coe (t : Fin 2 → ℝ) (z : ℂ²) :
     (Multiplicative.ofAdd (fun j ↦ (t j : AddCircle (2 * π))) : T²) • z = weightRotation t z := by
   have h : -(fun j ↦ (t j : AddCircle (2 * π))) = fun j ↦ ((-t j : ℝ) : AddCircle (2 * π)) := by
@@ -485,7 +510,8 @@ theorem torus_smul_ofAdd_coe (t : Fin 2 → ℝ) (z : ℂ²) :
   funext j
   simp
 
-/-- On a real representative `t`, the first circle rotates `z₀` by `t` and fixes `z₁`. -/
+/-- On a real representative {lean}`t`, the first circle rotates $`z_0` by {lean}`t` and fixes
+$`z_1`. -/
 theorem firstCircle_smul_ofAdd_coe (t : ℝ) (z : ℂ²) :
     (Multiplicative.ofAdd (t : AddCircle (2 * π)) : S¹) • z = weightRotation (Pi.single 0 t) z := by
   have h : firstFactor (.ofAdd (t : AddCircle (2 * π))) =
@@ -498,12 +524,12 @@ theorem firstCircle_smul_ofAdd_coe (t : ℝ) (z : ℂ²) :
     · simp [hj]
   rw [firstCircle_smul_eq, h, torus_smul_ofAdd_coe]
 
-/-- On a real representative `t`, the residual circle rotates `ℂ` by `t`. -/
+/-- On a real representative {lean}`t`, the residual circle rotates $`\mathbb{C}` by {lean}`t`. -/
 theorem residual_smul_ofAdd_coe (t : ℝ) (w : ℂ¹) :
     (Multiplicative.ofAdd (t : AddCircle (2 * π)) : S¹) • w = weightRotation (fun _ ↦ t) w :=
   (smul_eq_circleRotation _ w).trans (by rw [circleRotation_ofAdd_coe])
 
-/-- A point `(q, p)` of the unit circle has a nonzero coordinate. -/
+/-- A point $`(q, p)` of the unit circle has a nonzero coordinate. -/
 private theorem ne_zero_or_ne_zero_of_sq_add_sq_eq_one {q p : ℝ} (h : q ^ 2 + p ^ 2 = 1) :
     q ≠ 0 ∨ p ≠ 0 := by
   by_contra! h'
@@ -517,7 +543,7 @@ private theorem mul_sub_mul_eq_zero_of_inner_eq_zero {q p a b c d : ℝ} (h : q 
 
 /-! ### Regularity -/
 
-/-- The first circle acts freely on its level `|z₀| = 1`. -/
+/-- The first circle acts freely on its level $`|z_0| = 1`. -/
 theorem stabilizer_firstCircle_eq_bot {z : ℂ²} (hz : z.1 0 ^ 2 + z.2 0 ^ 2 = 1) :
     MulAction.stabilizer S¹ z = ⊥ := by
   refine eq_bot_iff.2 fun θ hθ ↦ ?_
@@ -527,7 +553,7 @@ theorem stabilizer_firstCircle_eq_bot {z : ℂ²} (hz : z.1 0 ^ 2 + z.2 0 ^ 2 = 
   rw [Pi.neg_apply, toAdd_firstFactor, Pi.single_eq_same, neg_eq_zero, toAdd_eq_zero] at h
   exact Subgroup.mem_bot.2 h
 
-/-- The residual circle acts freely on the unit circle of `ℂ`. -/
+/-- The residual circle acts freely on the unit circle of $`\mathbb{C}`. -/
 theorem stabilizer_residual_eq_bot {w : ℂ¹} (hw : w.1 0 ^ 2 + w.2 0 ^ 2 = 1) :
     MulAction.stabilizer S¹ w = ⊥ := by
   refine eq_bot_iff.2 fun θ hθ ↦ ?_
@@ -537,8 +563,8 @@ theorem stabilizer_residual_eq_bot {w : ℂ¹} (hw : w.1 0 ^ 2 + w.2 0 ^ 2 = 1) 
   rw [neg_eq_zero, toAdd_eq_zero] at h
   exact Subgroup.mem_bot.2 h
 
-/-- **The first-stage level is regular**: the moment map of the first circle is a submersion
-along `|z₀| = 1`. -/
+/-- *The first-stage level is regular*: the moment map of the first circle is a submersion
+along $`|z_0| = 1`. -/
 theorem differential_firstCircle_surjective (z : ℂ²)
     (hz : (torusMomentMap z - torusValue).comp
       (firstFactor.groupLieAlgebraMap 𝓘(ℝ) 𝓘²).toLinearMap = 0) :
@@ -548,7 +574,7 @@ theorem differential_firstCircle_surjective (z : ℂ²)
     (stabilizer_firstCircle_eq_bot (mem_levelSubMulAction_firstCircle_iff.1
       (isEquivariantMomentMap_firstCircle.mem_levelSubMulAction.2 hz)))
 
-/-- **The residual level is regular**: the moment map of the residual circle is a submersion along
+/-- *The residual level is regular*: the moment map of the residual circle is a submersion along
 the unit circle. -/
 theorem differential_residual_surjective (w : ℂ¹) (hw : residualMomentMap w = 0) :
     Surjective (isEquivariantMomentMap_residualMomentMap.differential w) :=
@@ -558,21 +584,21 @@ theorem differential_residual_surjective (w : ℂ¹) (hw : residualMomentMap w =
     (stabilizer_residual_eq_bot (mem_levelSubMulAction_residual_iff.1
       (isEquivariantMomentMap_residualMomentMap.mem_levelSubMulAction.2 hw)))
 
-/-- The first-stage level has dimension `4 - 1 = 3`. -/
+/-- The first-stage level has dimension $`4 - 1 = 3`. -/
 theorem finrank_firstStage :
     finrank ℝ ℂ² - finrank ℝ (GroupLieAlgebra 𝓘(ℝ) S¹) = 3 := by
   have h : finrank ℝ (GroupLieAlgebra 𝓘(ℝ) S¹) = 1 := finrank_self ℝ
   rw [h]
   simp
 
-/-- The residual level has dimension `2 - 1 = 1`. -/
+/-- The residual level has dimension $`2 - 1 = 1`. -/
 theorem finrank_residual :
     finrank ℝ ℂ¹ - finrank ℝ (GroupLieAlgebra 𝓘(ℝ) S¹) = 1 := by
   have h : finrank ℝ (GroupLieAlgebra 𝓘(ℝ) S¹) = 1 := finrank_self ℝ
   rw [h]
   simp
 
-/-- The direct level has dimension `4 - 2 = 2`. -/
+/-- The direct level has dimension $`4 - 2 = 2`. -/
 theorem finrank_torus :
     finrank ℝ ℂ² - finrank ℝ (GroupLieAlgebra 𝓘² T²) = 2 := by
   have h : finrank ℝ (GroupLieAlgebra 𝓘² T²) = 2 := by
@@ -582,24 +608,25 @@ theorem finrank_torus :
 
 /-! ### The first stage: reduction by the first circle -/
 
-/-- The projection `(z₀, z₁) ↦ z₁` of `ℂ²` onto its second coordinate. -/
+/-- The projection $`(z_0, z_1) \mapsto z_1` of $`\mathbb{C}^2` onto its second coordinate. -/
 def secondCoordinate : ℂ² →L[ℝ] ℂ¹ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun z ↦ (WithLp.toLp 2 fun _ ↦ z.1 1, WithLp.toLp 2 fun _ ↦ z.2 1)
       map_add' := fun z w ↦ by ext <;> simp
       map_smul' := fun a z ↦ by ext <;> simp }
 
-/-- The `q`-coordinate of the projection to the second coordinate. -/
+/-- The $`q`-coordinate of the projection to the second coordinate. -/
 @[simp]
 theorem secondCoordinate_apply_fst (z : ℂ²) (i : Fin 1) : (secondCoordinate z).1 i = z.1 1 :=
   (rfl)
 
-/-- The `p`-coordinate of the projection to the second coordinate. -/
+/-- The $`p`-coordinate of the projection to the second coordinate. -/
 @[simp]
 theorem secondCoordinate_apply_snd (z : ℂ²) (i : Fin 1) : (secondCoordinate z).2 i = z.2 1 :=
   (rfl)
 
-/-- The standard symplectic form of `ℂ²` splits as the sum of those of its two coordinates. -/
+/-- The standard symplectic form of $`\mathbb{C}^2` splits as the sum of those of its two
+coordinates. -/
 theorem stdSymplecticForm_secondCoordinate (a b : ℂ²) :
     stdSymplecticForm (secondCoordinate a) (secondCoordinate b) =
       stdSymplecticForm a b - (a.1 0 * b.2 0 - a.2 0 * b.1 0) := by
@@ -615,7 +642,8 @@ local notation "Z₁" => isEquivariantMomentMap_firstCircle.levelSubMulAction 0
 local notation "firstStageAtlas" => isEquivariantMomentMap_firstCircle.levelSubMulActionChartedSpace
   0 differential_firstCircle_surjective finrank_firstStage
 
-/-- The **first-stage projection** `π₁ : {|z₀| = 1} → ℂ`, `(z₀, z₁) ↦ z₁`. -/
+/-- The *first-stage projection* $`\pi_1 : \{|z_0| = 1\} \to \mathbb{C}`, $`(z_0, z_1) \mapsto z_1`.
+-/
 def firstStageProjection (z : Z₁) : ℂ¹ :=
   secondCoordinate z
 
@@ -624,13 +652,13 @@ def firstStageProjection (z : Z₁) : ℂ¹ :=
 theorem firstStageProjection_apply (z : Z₁) : firstStageProjection z = secondCoordinate z :=
   (rfl)
 
-/-- Every `w ∈ ℂ` is the second coordinate of `(1, w)` on the first-stage level. -/
+/-- Every $`w \in \mathbb{C}` is the second coordinate of $`(1, w)` on the first-stage level. -/
 theorem firstStageProjection_surjective : Surjective firstStageProjection := fun w ↦ by
   refine ⟨⟨(WithLp.toLp 2 ![1, w.1 0], WithLp.toLp 2 ![0, w.2 0]),
     mem_levelSubMulAction_firstCircle_iff.2 (by simp)⟩, ?_⟩
   ext i <;> obtain rfl := Subsingleton.elim i 0 <;> simp [firstStageProjection]
 
-/-- **The fibres of the first-stage projection are the orbits of the first circle.** -/
+/-- *The fibres of the first-stage projection are the orbits of the first circle.* -/
 theorem firstStageProjection_eq_iff (z z' : Z₁) :
     firstStageProjection z = firstStageProjection z' ↔ ∃ k : S¹, k • (z' : ℂ²) = z := by
   have hz := mem_levelSubMulAction_firstCircle_iff.1 z.property
@@ -662,8 +690,8 @@ theorem firstStageProjection_eq_iff (z z' : Z₁) :
     rw [← hk]
     constructor <;> simp
 
-/-- **The first-stage projection is equivariant** for the second-factor projection
-`p : T² → S¹`: `π₁ (g • z) = p g • π₁ z`. -/
+/-- *The first-stage projection is equivariant* for the second-factor projection
+$`p : T^2 \to S^1`: $`\pi_1 (g \cdot z) = p g \cdot \pi_1 z`. -/
 theorem firstStageProjection_smul (g : T²) (z z' : Z₁) (hz : (z' : ℂ²) = g • (z : ℂ²)) :
     firstStageProjection z' = secondFactor g • firstStageProjection z := by
   obtain ⟨t, ht⟩ := AddCircle.exists_pi_coe_eq g.toAdd
@@ -675,7 +703,8 @@ theorem firstStageProjection_smul (g : T²) (z z' : Z₁) (hz : (z' : ℂ²) = g
     hg, torus_smul_ofAdd_coe]
   ext i <;> obtain rfl := Subsingleton.elim i 0 <;> simp
 
-/-- **The residual moment map**: on the first-stage level, `μ₁ (π₁ z) ∘ dp = μ z - c`. -/
+/-- *The residual moment map*: on the first-stage level, $`\mu_1(\pi_1(z)) \circ dp = \mu(z) - c`.
+-/
 theorem residualMomentMap_firstStageProjection_comp (z : Z₁) :
     (residualMomentMap (firstStageProjection z)).comp
         (secondFactor.groupLieAlgebraMap 𝓘² 𝓘(ℝ)).toLinearMap =
@@ -687,14 +716,14 @@ theorem residualMomentMap_firstStageProjection_comp (z : Z₁) :
     firstStageProjection_apply]
   simp
 
-/-- A tangent vector `v` of the first-stage level at `z` is orthogonal to `z₀`. -/
+/-- A tangent vector {lean}`v` of the first-stage level at {lean}`z` is orthogonal to $`z_0`. -/
 private theorem inner_fst_eq_zero_of_mem_ker {z : ℂ²} {v : TangentSpace 𝓘(ℝ, ℂ²) z}
     (hv : isEquivariantMomentMap_firstCircle.differential z v = 0) :
     z.1 0 * v.1 0 + z.2 0 * v.2 0 = 0 :=
   (eq_zero_iff_of_apply_eq_mul_angularVelocity_mul (r₀ := -1) (by norm_num) fun a ↦ by
     rw [differential_firstCircle_apply]; ring).1 hv
 
-/-- **The first-stage projection is a submersion.** -/
+/-- *The first-stage projection is a submersion.* -/
 theorem isSubmersion_firstStageProjection :
     letI := firstStageAtlas
     Manifold.IsSubmersion 𝓘(ℝ, Fin 3 → ℝ) 𝓘(ℝ, ℂ¹) ∞ firstStageProjection := by
@@ -723,9 +752,9 @@ theorem isSubmersion_firstStageProjection :
   refine (congrArg secondCoordinate hu).trans ?_
   ext i <;> obtain rfl := Subsingleton.elim i 0 <;> simp [v]
 
-/-- **The first-stage reduced form is the standard form of `ℂ`**: the first-stage projection
-pulls the standard symplectic form of `ℂ` back to the restriction of the standard symplectic form
-of `ℂ²` to the level `|z₀| = 1`. -/
+/-- *The first-stage reduced form is the standard form of $`\mathbb{C}`*: the first-stage projection
+pulls the standard symplectic form of $`\mathbb{C}` back to the restriction of the standard
+symplectic form of $`\mathbb{C}^2` to the level $`|z_0| = 1`. -/
 theorem mpullback_firstStageProjection :
     letI := firstStageAtlas
     haveI := isEquivariantMomentMap_firstCircle.isManifold_levelSubMulAction
@@ -760,7 +789,7 @@ theorem mpullback_firstStageProjection :
   -- Both sides are evaluated on the same vectors of the model space `ℂ²`.
   exact (stdSymplecticForm_secondCoordinate _ _).trans (sub_eq_self.2 h0)
 
-/-! ### The second stage: reduction of `ℂ` by the residual circle -/
+/-! ### The second stage: reduction of $`\mathbb{C}` by the residual circle -/
 
 /-- The residual level `μ₁⁻¹(0)`, the unit circle of `ℂ`. -/
 local notation "Z₂" => isEquivariantMomentMap_residualMomentMap.levelSubMulAction 0
@@ -770,8 +799,8 @@ local notation "residualAtlas" =>
   isEquivariantMomentMap_residualMomentMap.levelSubMulActionChartedSpace 0
     differential_residual_surjective finrank_residual
 
-/-- **The residual circle acts transitively on its level**, the unit circle of `ℂ`: the second
-reduced space is a point. -/
+/-- *The residual circle acts transitively on its level*, the unit circle of $`\mathbb{C}`: the
+second reduced space is a point. -/
 theorem exists_smul_eq_residual (y y' : Z₂) : ∃ r : S¹, r • (y' : ℂ¹) = y := by
   have hy := mem_levelSubMulAction_residual_iff.1 y.property
   have hy' := mem_levelSubMulAction_residual_iff.1 y'.property
@@ -782,16 +811,16 @@ theorem exists_smul_eq_residual (y y' : Z₂) : ∃ r : S¹, r • (y' : ℂ¹) 
   rw [residual_smul_ofAdd_coe, ← hθ, show (fun _ : Fin 1 ↦ θ 0) = θ from
     funext fun j ↦ by rw [Subsingleton.elim j 0]]
 
-/-- A tangent vector `v` of the residual level at `w` is orthogonal to `w`. -/
+/-- A tangent vector {lean}`v` of the residual level at {lean}`w` is orthogonal to {lean}`w`. -/
 private theorem inner_eq_zero_of_mem_ker_residual {w : ℂ¹} {v : TangentSpace 𝓘(ℝ, ℂ¹) w}
     (hv : isEquivariantMomentMap_residualMomentMap.differential w v = 0) :
     w.1 0 * v.1 0 + w.2 0 * v.2 0 = 0 :=
   (eq_zero_iff_of_apply_eq_mul_angularVelocity_mul (r₀ := -1) (by norm_num) fun a ↦ by
     rw [differential_residual_apply]; ring).1 hv
 
-/-- **The residual level is isotropic**: the standard symplectic form of `ℂ` restricts to zero on
-the unit circle, so the second reduced form on the point pulls back to the restriction of the first
-reduced form. -/
+/-- *The residual level is isotropic*: the standard symplectic form of $`\mathbb{C}` restricts to
+zero on the unit circle, so the second reduced form on the point pulls back to the restriction of
+the first reduced form. -/
 theorem mpullback_coe_residualLevel_eq_zero :
     letI := residualAtlas
     haveI := isEquivariantMomentMap_residualMomentMap.isManifold_levelSubMulAction
@@ -822,7 +851,7 @@ theorem mpullback_coe_residualLevel_eq_zero :
 /-- The direct level `μ⁻¹(c) = {|z₀| = |z₁| = 1}`. -/
 local notation "Zc" => isEquivariantMomentMap_torusMomentMap.levelSubMulAction torusValue
 
-/-- The torus acts freely on its level `|z₀| = |z₁| = 1`. -/
+/-- The torus acts freely on its level $`|z_0| = |z_1| = 1`. -/
 theorem stabilizer_torus_eq_bot {z : ℂ²}
     (hz : z.1 0 ^ 2 + z.2 0 ^ 2 = 1 ∧ z.1 1 ^ 2 + z.2 1 ^ 2 = 1) :
     MulAction.stabilizer T² z = ⊥ := by
@@ -833,7 +862,7 @@ theorem stabilizer_torus_eq_bot {z : ℂ²}
   rw [neg_eq_zero, toAdd_eq_zero] at h
   exact Subgroup.mem_bot.2 h
 
-/-- **The direct level is regular.** -/
+/-- *The direct level is regular.* -/
 theorem differential_torus_surjective (z : ℂ²) (hz : torusMomentMap z = torusValue) :
     Surjective (isEquivariantMomentMap_torusMomentMap.differential z) :=
   SmoothTwoForm.IsMomentMap.differential_surjective_of_stabilizer_eq_bot
@@ -847,7 +876,7 @@ local notation "torusAtlas" =>
   isEquivariantMomentMap_torusMomentMap.levelSubMulActionChartedSpace torusValue
     differential_torus_surjective finrank_torus
 
-/-- **The torus acts transitively on its level**: the direct reduced space is a point. -/
+/-- *The torus acts transitively on its level*: the direct reduced space is a point. -/
 theorem exists_smul_eq_torus (z z' : Zc) : ∃ g : T², g • (z' : ℂ²) = z := by
   obtain ⟨hz₀, hz₁⟩ := mem_levelSubMulAction_torus_iff.1 z.property
   obtain ⟨hz₀', hz₁'⟩ := mem_levelSubMulAction_torus_iff.1 z'.property
@@ -855,7 +884,8 @@ theorem exists_smul_eq_torus (z z' : Zc) : ∃ g : T², g • (z' : ℂ²) = z :
     (Fin.forall_fin_two.2 ⟨by rw [hz₀, hz₀'], by rw [hz₁, hz₁']⟩)
   exact ⟨.ofAdd fun j ↦ (θ j : AddCircle (2 * π)), by rw [torus_smul_ofAdd_coe, hθ]⟩
 
-/-- A tangent vector `v` of the direct level at `z` is orthogonal to both coordinates of `z`. -/
+/-- A tangent vector {lean}`v` of the direct level at {lean}`z` is orthogonal to both coordinates of
+{lean}`z`. -/
 private theorem inner_eq_zero_of_mem_ker_torus {z : ℂ²} {v : TangentSpace 𝓘(ℝ, ℂ²) z}
     (hv : isEquivariantMomentMap_torusMomentMap.differential z v = 0) :
     z.1 0 * v.1 0 + z.2 0 * v.2 0 = 0 ∧ z.1 1 * v.1 1 + z.2 1 * v.2 1 = 0 := by
@@ -867,9 +897,9 @@ private theorem inner_eq_zero_of_mem_ker_torus {z : ℂ²} {v : TangentSpace �
   rw [hv, LinearMap.zero_apply, he₁.1, he₁.2] at h₁
   constructor <;> linarith
 
-/-- **The direct level is a Lagrangian torus**: the standard symplectic form of `ℂ²` restricts to
-zero on `{|z₀| = |z₁| = 1}`, so the reduced form on the point pulls back to the restriction of the
-symplectic form. -/
+/-- *The direct level is a Lagrangian torus*: the standard symplectic form of $`\mathbb{C}^2`
+restricts to zero on $`\{|z_0| = |z_1| = 1\}`, so the reduced form on the point pulls back to the
+restriction of the symplectic form. -/
 theorem mpullback_coe_torusLevel_eq_zero :
     letI := torusAtlas
     haveI := isEquivariantMomentMap_torusMomentMap.isManifold_levelSubMulAction
@@ -910,8 +940,8 @@ theorem secondFactor_groupLieAlgebraMap_surjective :
     ⟨(Pi.single 1 (angularVelocity a) : Fin 2 → ℝ), by simp⟩
   exact ⟨ξ, by rw [secondFactor_groupLieAlgebraMap_apply, hξ, angularVelocity_apply]⟩
 
-/-- The Lie algebra sequence `0 → ℝ → ℝ² → ℝ → 0` of the two factors is exact in the middle:
-`ker dp ≤ range dι`. -/
+/-- The Lie algebra sequence $`0 \to \mathbb{R} \to \mathbb{R}^2 \to \mathbb{R} \to 0` of the two
+factors is exact in the middle: $`\ker dp \le \operatorname{range} d\iota`. -/
 theorem ker_secondFactor_le_range_firstFactor :
     LinearMap.ker (secondFactor.groupLieAlgebraMap 𝓘² 𝓘(ℝ)).toLinearMap ≤
       LinearMap.range (firstFactor.groupLieAlgebraMap 𝓘(ℝ) 𝓘²).toLinearMap := by
@@ -933,7 +963,7 @@ private def torusLevelPoint : Zc :=
   ⟨(WithLp.toLp 2 ![1, 1], WithLp.toLp 2 ![0, 0]), mem_levelSubMulAction_torus_iff.2 (by simp)⟩
 
 open SmoothTwoForm.IsEquivariantMomentMap in
-/-- **Reduction in stages for the product torus.** Reducing `ℂ²` first by the first circle at `-½`
+/-- *Reduction in stages for the product torus.* Reducing `ℂ²` first by the first circle at `-½`
 (the first stage `{|z₀| = 1} → ℂ`, with its residual circle action and moment map) and then by the
 residual circle at `-½` (the unit circle of `ℂ` onto a point) agrees with the direct reduction by
 `T²` at `(-½, -½)` (the Lagrangian torus `{|z₀| = |z₁| = 1}` onto a point): the explicit

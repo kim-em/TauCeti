@@ -8,28 +8,35 @@ module
 public import TauCeti.ConsumerTheoryDuality.Marshallian
 public import TauCeti.ConsumerTheoryDuality.Shephard
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked example: linear utility
 
-The linear utility `x ↦ ∑ i, x i` of perfect substitutes values every good equally, so the
-consumer buys only the cheapest goods. Write `c = min(p₁, …, p_ℓ)` for the least price, the value
-`Finset.univ.inf' Finset.univ_nonempty p`.
+The linear utility $`x \mapsto \sum_i x_i` of perfect substitutes values every good equally, so the
+consumer buys only the cheapest goods. Write $`c = \min(p_1, \ldots, p_{\mathcal{l}})` for the least
+price, the value $`\min_i p_i`.
 
-* `indirectUtility_sum`: at prices with positive coordinates and income `m ≥ 0`,
-  `v(p, m) = m / c`.
-* `expenditure_sum`: at nonnegative prices and a level `ū ≥ 0`, `e(p, ū) = ū c`. For two goods this
-  is `ū min(p₁, p₂)`: concave in the prices, as every expenditure function is, but not linear.
-* `hicksianDemand_sum_const`: when every good costs `c > 0`, the Hicksian demand at `ū ≥ 0` is the
-  whole simplex `{x | 0 ≤ x ∧ ∑ i, x i = ū}`, a segment for two goods.
-* `not_differentiableAt_expenditure_sum`: with at least two goods, at equal prices and a level
-  `ū > 0`, the expenditure function is not differentiable. So the hypothesis of Shephard's lemma
-  that the Hicksian demand be a single bundle cannot be dropped.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.indirectUtility_sum)}`indirectUtility_sum`:
+  at prices with positive coordinates and income $`m \ge 0`, $`v(p, m) = m / c`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.expenditure_sum)}`expenditure_sum`: at
+  nonnegative prices and a level {forward_lean}`ū ≥ 0`, $`e(p, \bar{u}) = \bar{u} c`. For two goods
+  this is $`\bar{u} \min(p_1, p_2)`: concave in the prices, as every expenditure function is, but
+  not linear.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.hicksianDemand_sum_const)}`hicksianDemand_sum_const`:
+  when every good costs $`c > 0`, the Hicksian demand at {forward_lean}`ū ≥ 0` is the whole simplex
+  $`\{x \mid 0 \le x \land \sum_i x_i = \bar{u}\}`, a segment for two goods.
+* {forward (full := TauCeti.ConsumerTheoryDuality.Examples.not_differentiableAt_expenditure_sum)}`not_differentiableAt_expenditure_sum`:
+  with at least two goods, at equal prices and a level {forward_lean}`ū > 0`, the expenditure
+  function is not differentiable. So the hypothesis of Shephard's lemma that the Hicksian demand be
+  a single bundle cannot be dropped.
 
 ## References
 
-* Kim C. Border, *Convex analysis and profit/cost/support functions*, Caltech lecture notes (2016).
-* Kim C. Border, *Duality Approach to Demand Properties*, Caltech lecture notes (2020).
+* Kim C. Border, _Convex analysis and profit/cost/support functions_, Caltech lecture notes (2016).
+* Kim C. Border, _Duality Approach to Demand Properties_, Caltech lecture notes (2020).
 -/
 
 public section
@@ -41,7 +48,7 @@ namespace TauCeti.ConsumerTheoryDuality.Examples
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {p : ι → ℝ}
 
 /-- At prices with positive coordinates and nonnegative income, the indirect utility of the
-linear utility `x ↦ ∑ i, x i` is the income divided by the least price. -/
+linear utility $`x \mapsto \sum_i x_i` is the income divided by the least price. -/
 theorem indirectUtility_sum (hp : ∀ i, 0 < p i) {m : ℝ} (hm : 0 ≤ m) :
     indirectUtility (fun x => ∑ i, x i) p m = m / Finset.univ.inf' Finset.univ_nonempty p := by
   classical
@@ -59,8 +66,8 @@ theorem indirectUtility_sum (hp : ∀ i, 0 < p i) {m : ℝ} (hm : 0 ≤ m) :
       exact (inf'_mul_sum_le_dotProduct p hy).trans hym
   rw [indirectUtility_eq_of_mem_marshallianDemand hmem, Fintype.sum_pi_single']
 
-/-- At nonnegative prices and a nonnegative level `ū`, the expenditure function of the linear
-utility `x ↦ ∑ i, x i` is `ū` times the least price. -/
+/-- At nonnegative prices and a nonnegative level {lean}`ū`, the expenditure function of the linear
+utility $`x \mapsto \sum_i x_i` is {lean}`ū` times the least price. -/
 theorem expenditure_sum (hp : 0 ≤ p) {ū : ℝ} (hū : 0 ≤ ū) :
     expenditure (fun x => ∑ i, x i) p ū = ū * Finset.univ.inf' Finset.univ_nonempty p := by
   classical
@@ -74,8 +81,9 @@ theorem expenditure_sum (hp : 0 ≤ p) {ū : ℝ} (hū : 0 ≤ ū) :
     exact (mul_le_mul_of_nonneg_left hyu hc).trans (inf'_mul_sum_le_dotProduct p hy)
   rw [expenditure_eq_dotProduct_of_mem_hicksianDemand hmem, dotProduct_single, ← hi₀, mul_comm]
 
-/-- When every good costs `c > 0`, the Hicksian demand of the linear utility `x ↦ ∑ i, x i` at a
-level `ū ≥ 0` consists of all nonnegative bundles of total quantity `ū`. -/
+/-- When every good costs $`c > 0`, the Hicksian demand of the linear utility
+$`x \mapsto \sum_i x_i` at a level {lean}`ū ≥ 0` consists of all nonnegative bundles of total
+quantity {lean}`ū`. -/
 theorem hicksianDemand_sum_const {c : ℝ} (hc : 0 < c) {ū : ℝ} (hū : 0 ≤ ū) :
     hicksianDemand (fun x => ∑ i, x i) (fun _ : ι => c) ū = {x | 0 ≤ x ∧ ∑ i, x i = ū} := by
   ext x
@@ -83,9 +91,9 @@ theorem hicksianDemand_sum_const {c : ℝ} (hc : 0 < c) {ū : ℝ} (hū : 0 ≤ 
     Finset.inf'_const, const_dotProduct, mem_ofPred_eq, mul_comm ū, mul_right_inj' hc.ne']
   exact ⟨fun ⟨hx, _, hsum⟩ => ⟨hx, hsum⟩, fun ⟨hx, hsum⟩ => ⟨hx, hsum.ge, hsum⟩⟩
 
-/-- **A kink in the expenditure function.** With at least two goods, when every good costs
-`c > 0`, the expenditure function of the linear utility `x ↦ ∑ i, x i` at a level `ū > 0` is not
-differentiable in the prices: the Hicksian demand there is not a single bundle. -/
+/-- *A kink in the expenditure function.* With at least two goods, when every good costs $`c > 0`,
+the expenditure function of the linear utility $`x \mapsto \sum_i x_i` at a level {lean}`ū > 0` is
+not differentiable in the prices: the Hicksian demand there is not a single bundle. -/
 theorem not_differentiableAt_expenditure_sum [Nontrivial ι] {c : ℝ} (hc : 0 < c) {ū : ℝ}
     (hū : 0 < ū) :
     ¬DifferentiableAt ℝ (fun q => expenditure (fun x => ∑ i, x i) q ū) (fun _ : ι => c) := by

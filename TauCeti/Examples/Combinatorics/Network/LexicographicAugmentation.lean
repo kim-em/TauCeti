@@ -9,22 +9,24 @@ public import Mathlib.Algebra.Order.Monoid.Prod
 public import TauCeti.Combinatorics.Network.ShortestAugmentation
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Full-bottleneck augmentation need not terminate
 
-On four vertices `s = 0`, `a = 1`, `b = 2`, `t = 3`, give the four outer arrows
-`s → a`, `s → b`, `a → t`, `b → t` capacity `(1, 0)` in lexicographically ordered
-`ℤ × ℤ`, and give `a → b` capacity `(0, 1)`.
+On four vertices $`s = 0`, $`a = 1`, $`b = 2`, $`t = 3`, give the four outer arrows
+$`s \to a`, $`s \to b`, $`a \to t`, $`b \to t` capacity $`(1, 0)` in lexicographically ordered
+$`\mathbb{Z} \times \mathbb{Z}`, and give $`a \to b` capacity $`(0, 1)`.
 
-Alternately augment along `s → a → b → t` and `s → b → a → t`, using the reverse
-residual copy of `a → b` in the latter path. Every full bottleneck is `(0, 1)`.
-The flow after `n` steps has value `(0, n)`, and after `2m` steps every outer arrow
-carries `(0, m)` and the middle arrow carries zero. Thus full-bottleneck augmentation
+Alternately augment along $`s \to a \to b \to t` and $`s \to b \to a \to t`, using the reverse
+residual copy of $`a \to b` in the latter path. Every full bottleneck is $`(0, 1)`.
+The flow after $`n` steps has value $`(0, n)`, and after $`2m` steps every outer arrow
+carries $`(0, m)` and the middle arrow carries zero. Thus full-bottleneck augmentation
 can continue forever on a finite network. Shortest augmentation instead uses the two
-length-two paths and reaches value `(2, 0)`, certified by the cut `{s}`.
+length-two paths and reaches value $`(2, 0)`, certified by the cut $`\{s\}`.
 
 The example illustrates the distinction between arbitrary and shortest-path augmentation
-in Ford and Fulkerson's method; see Schrijver, *Combinatorial Optimization*, Chapter 10.
+in Ford and Fulkerson's method; see Schrijver, _Combinatorial Optimization_, Chapter 10.
 -/
 
 namespace TauCeti.Examples.LexicographicAugmentation
@@ -49,7 +51,7 @@ private abbrev K := ℤ ×ₗ ℤ
 private def big : K := toLex (1, 0)
 private def small : K := toLex (0, 1)
 
-/-- Outer capacities are `(1, 0)`; the middle capacity is `(0, 1)`. -/
+/-- Outer capacities are $`(1, 0)`; the middle capacity is $`(0, 1)`. -/
 def capacity : Assignment Hom K
   | _, _, .ab => small
   | _, _, .sa | _, _, .sb | _, _, .at | _, _, .bt => big
@@ -83,7 +85,7 @@ private theorem assignment_feasible (n : ℕ) : assignment n ∈ Set.Icc 0 capac
   constructor <;> intro x y e <;> cases e <;>
     simp [capacity, big, small, ← toLex_zero, Prod.Lex.toLex_le_toLex] <;> omega
 
-/-- The assignment after `n` alternating augmentations, bundled as a feasible flow. -/
+/-- The assignment after {lean}`n` alternating augmentations, bundled as a feasible flow. -/
 noncomputable def flow (n : ℕ) : Flow capacity 0 3 where
   toFun := assignment n
   mem_Icc := assignment_feasible n
@@ -94,11 +96,11 @@ noncomputable def flow (n : ℕ) : Flow capacity 0 3 where
 
 @[simp] private theorem flow_toFun (n : ℕ) : (flow n).toFun = assignment n := rfl
 
-/-- The value after `n` augmentations is infinitesimal compared with `(1, 0)`. -/
+/-- The value after {lean}`n` augmentations is infinitesimal compared with $`(1, 0)`. -/
 theorem flow_val (n : ℕ) : (flow n).val = toLex (0, (n : ℤ)) := by
   simp [BoundedFlow.val_def]
 
-/-- After an even number of steps all four outer arrows carry `(0, m)` and the middle is zero. -/
+/-- After an even number of steps all four outer arrows carry $`(0, m)` and the middle is zero. -/
 theorem flow_even (m : ℕ) :
     (flow (2 * m)).toFun Hom.sa = toLex (0, (m : ℤ)) ∧
     (flow (2 * m)).toFun Hom.sb = toLex (0, (m : ℤ)) ∧
@@ -137,7 +139,7 @@ private theorem alternatingPath_capacity (n : ℕ) :
       capacity, small, big, ← toLex_sub,
       ← toLex_zero, Prod.Lex.toLex_le_toLex]
 
-/-- Every chosen augmenting path has full bottleneck `(0, 1)`. -/
+/-- Every chosen augmenting path has full bottleneck $`(0, 1)`. -/
 theorem alternatingPath_bottleneck (n : ℕ) :
     (alternatingPath n).bottleneck (residualCapacity 0 capacity (flow n).toFun)
       (alternatingPath_ne_nil n) = small := by
@@ -236,7 +238,7 @@ private theorem two_le_positiveEDist (c : Assignment (ResidualHom Hom) K) :
         simp only [rank, Fin.reduceEq, ↓reduceIte] <;> decide) 3
   simpa [rank] using hr
 
-/-- Both steps use a shortest positive-residual path and its full bottleneck `(1, 0)`. -/
+/-- Both steps use a shortest positive-residual path and its full bottleneck $`(1, 0)`. -/
 theorem fastFlow_shortestAugmentationStep (b : Bool) :
     (fastFlow (if b then 1 else 0)).toBoundedFlow.ShortestAugmentationStep
       (fastFlow (if b then 2 else 1)).toBoundedFlow := by
@@ -264,11 +266,12 @@ theorem fastFlow_zero : fastFlow 0 = flow 0 := by
   funext x y e
   cases e <;> simp
 
-/-- Two shortest augmentations reach value `(2, 0)`. -/
+/-- Two shortest augmentations reach value $`(2, 0)`. -/
 theorem fastFlow_two_val : (fastFlow 2).val = toLex (2, 0) := by
   simp [BoundedFlow.val_def, big, ← toLex_add]
 
-/-- After two shortest augmentations the flow value equals the capacity of the source cut `{0}`. -/
+/-- After two shortest augmentations the flow value equals the capacity of the source cut
+{lean}`({0} : Finset (Fin 4))`. -/
 theorem fastFlow_two_val_eq_cut : (fastFlow 2).val = arrowSum capacity {0} {0}ᶜ := by
   have h := (fastFlow 2).toBoundedFlow.val_eq_cutBound_iff (S := {0}) (by simp) (by simp)
   simp only [cutBound_zero_left] at h
@@ -278,16 +281,16 @@ theorem fastFlow_two_val_eq_cut : (fastFlow 2).val = arrowSum capacity {0} {0}�
   rcases e with e | e <;> cases e <;>
     simp [capacity]
 
-/-- The source cut certifies that the value `(2, 0)` reached after two steps is maximum. -/
+/-- The source cut certifies that the value $`(2, 0)` reached after two steps is maximum. -/
 theorem fastFlow_two_isMaximum : (fastFlow 2).IsMaximum := by
   apply ((Flow.tfae_isMaximum (by decide : (0 : Fin 4) ≠ 3) (fastFlow 2)).out 3 1).1
   exact ⟨{0}, by simp, by simp, fastFlow_two_val_eq_cut⟩
 
-/-- The five-arrow network with outer capacities `(1, 0)` and middle capacity `(0, 1)`
-admits an infinite chain from zero with simple augmenting paths of full bottleneck `(0, 1)`
-and values `(0, n)`. After `2m` steps every outer arrow carries `(0, m)` and the middle
+/-- The five-arrow network with outer capacities $`(1, 0)` and middle capacity $`(0, 1)`
+admits an infinite chain from zero with simple augmenting paths of full bottleneck $`(0, 1)`
+and values $`(0, n)`. After $`2m` steps every outer arrow carries $`(0, m)` and the middle
 arrow is zero. Two shortest augmentations from the same zero flow instead reach a maximum
-of value `(2, 0)`, certified by the source cut `{0}`. -/
+of value $`(2, 0)`, certified by the source cut {lean}`({0} : Finset (Fin 4))`. -/
 public theorem exists_infinite_augmentation_and_shortest_termination :
     ∃ (Q : Fin 4 → Fin 4 → Type) (inst : ∀ x y, Fintype (Q x y)),
       letI := inst

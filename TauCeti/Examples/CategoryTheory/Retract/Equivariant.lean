@@ -8,13 +8,15 @@ module
 import TauCeti.CategoryTheory.Retract.Equivariant
 import Mathlib.Algebra.Category.ModuleCat.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for equivariant retracts
 
 The identity maps of an object form an equivariant retract for any indexed family, and forgetting
-the equations gives `Retract.refl`. The integers with multiplication by `1` are not an equivariant
-retract of the integers with multiplication by `2`: identity inclusion and retraction fail, and in
-fact no inclusion and retraction succeed.
+the equations gives {name (full := CategoryTheory.Retract.refl)}`Retract.refl`. The integers with
+multiplication by $`1` are not an equivariant retract of the integers with multiplication by $`2`:
+identity inclusion and retraction fail, and in fact no inclusion and retraction succeed.
 -/
 
 open CategoryTheory TauCeti

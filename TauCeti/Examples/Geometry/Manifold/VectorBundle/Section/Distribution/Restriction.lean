@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Restriction
 public import Mathlib.Geometry.Manifold.Instances.Real
 
+set_option doc.verso true
+
 /-!
 # Examples of intrinsic restriction of native bundle distributions
 

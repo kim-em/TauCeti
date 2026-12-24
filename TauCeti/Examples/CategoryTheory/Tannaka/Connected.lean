@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Regular
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular
 
+set_option doc.verso true
+
 /-!
 # Checks of the tensor-hull connectedness criterion
 
@@ -21,7 +23,7 @@ criterion without imposing semisimplicity.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, Corollary 2.22.
+* P. Deligne and J. S. Milne, _Tannakian categories_, Corollary 2.22.
 -/
 
 public section

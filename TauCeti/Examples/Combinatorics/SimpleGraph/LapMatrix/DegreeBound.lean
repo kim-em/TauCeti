@@ -10,13 +10,15 @@ import Mathlib.Combinatorics.SimpleGraph.Hasse
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.DegreeBound
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.LargestEigenvalue
 
+set_option doc.verso true
+
 /-!
 # Sharpness of Grone's bound on Laplacian eigenvalue sums
 
-Two cases of equality in `SimpleGraph.card_add_sum_degree_le`.
+Two cases of equality in {name}`SimpleGraph.card_add_sum_degree_le`.
 
-* On the path `0 - 1 - 2`, with Laplacian eigenvalues `3, 1, 0`, the set `{1}` has degree sum `2`
-  and one component with an edge leaving it, and `1 + 2 = 3` is the largest eigenvalue.
+* On the path $`0 - 1 - 2`, with Laplacian eigenvalues $`3, 1, 0`, the set $`\{1\}` has degree sum
+  $`2` and one component with an edge leaving it, and $`1 + 2 = 3` is the largest eigenvalue.
 * On every graph, the whole vertex set has degree sum equal to the sum of all the eigenvalues, so
   a component without an edge leaving the set cannot be counted.
 -/

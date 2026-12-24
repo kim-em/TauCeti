@@ -14,26 +14,37 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of the unit circle
 
-The unit circle `C ⊆ ℂ = ℝ²`, with its tangent line at each point, is a `1`-varifold `[C]` on the
-plane: the image of Lebesgue measure on `[0, 2π]` under `θ ↦ (e^{iθ}, span {i e^{iθ}})`
-(`TauCeti.Examples.CircleVarifold.circleVarifold`), whose weight is `‖[C]‖ = H¹⌞C`
-(`weight_circleVarifold`). Its first variation is
-`δ[C](X) = ∫_0^{2π} ⟪γ(θ), X(γ(θ))⟫ dθ` for `γ(θ) = e^{iθ}` (`firstVariation_circleVarifold_apply`):
-along the circle the tangential divergence is `⟪τ, DX τ⟫ = g' + ⟪X(γ), γ⟫` for
-`g(θ) = ⟪X(γ(θ)), τ(θ)⟫`, and `g'` integrates to `0` over a period. Against the weight this reads
-`δ[C](X) = ∫_C ⟪x, X(x)⟫ dH¹(x)` (`firstVariation_circleVarifold_eq_integral`). The field
-`x ↦ x` has norm one on `C`, so `[C]` has locally bounded first variation
-(`hasLocallyBoundedFirstVariation_circleVarifold`), and its total variation measure, read in the
-plane, is the length measure of the circle: `‖δ[C]‖ = H¹⌞C`
-(`map_firstVariationMeasure_circleVarifold`).
+The unit circle $`C \subseteq \mathbb{C} = \mathbb{R}^2`, with its tangent line at each point, is a
+$`1`-varifold $`[C]` on the plane: the image of Lebesgue measure on $`[0, 2\pi]` under
+$`\theta \mapsto (e^{i\theta}, \operatorname{span}\{i e^{i\theta}\})`
+({forward}`TauCeti.Examples.CircleVarifold.circleVarifold`), whose weight is
+$`\|[C]\| = H^1 \llcorner C`
+({forward (full := TauCeti.Examples.CircleVarifold.weight_circleVarifold)}`weight_circleVarifold`).
+Its first variation is
+$`\delta[C](X) = \int_0^{2\pi} \langle \gamma(\theta), X(\gamma(\theta)) \rangle \, d\theta` for
+$`\gamma(\theta) = e^{i\theta}`
+({forward (full := TauCeti.Examples.CircleVarifold.firstVariation_circleVarifold_apply)}`firstVariation_circleVarifold_apply`):
+along the circle the tangential divergence is
+$`\langle \tau, DX \tau \rangle = g' + \langle X(\gamma), \gamma \rangle` for
+$`g(\theta) = \langle X(\gamma(\theta)), \tau(\theta) \rangle`, and $`g'` integrates to $`0` over a
+period. Against the weight this reads $`\delta[C](X) = \int_C \langle x, X(x) \rangle \, dH^1(x)`
+({forward (full := TauCeti.Examples.CircleVarifold.firstVariation_circleVarifold_eq_integral)}`firstVariation_circleVarifold_eq_integral`).
+The field $`x \mapsto x` has norm one on $`C`, so $`[C]` has locally bounded first variation
+({forward (full := TauCeti.Examples.CircleVarifold.hasLocallyBoundedFirstVariation_circleVarifold)}`hasLocallyBoundedFirstVariation_circleVarifold`),
+and its total variation measure, read in the plane, is the length measure of the circle:
+$`\|\delta[C]\| = H^1 \llcorner C`
+({forward (full := TauCeti.Examples.CircleVarifold.map_firstVariationMeasure_circleVarifold)}`map_firstVariationMeasure_circleVarifold`).
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §39.
+* L. Simon, _Lectures on Geometric Measure Theory_, §39.
 -/
 
 public section
@@ -45,7 +56,7 @@ open scoped Distributions RealInnerProductSpace
 
 namespace TauCeti.Examples.CircleVarifold
 
-/-- The unit tangent `i e^{iθ}` of the unit circle at `e^{iθ}`. -/
+/-- The unit tangent $`i e^{i\theta}` of the unit circle at $`e^{i\theta}`. -/
 private def circleTangent (θ : ℝ) : ℂ := circleMap 0 1 θ * I
 
 /-- The unit tangent has norm one. -/
@@ -56,7 +67,8 @@ private theorem norm_circleTangent (θ : ℝ) : ‖circleTangent θ‖ = 1 := by
 private theorem circleTangent_ne_zero (θ : ℝ) : circleTangent θ ≠ 0 :=
   norm_ne_zero_iff.1 (by simp [norm_circleTangent])
 
-/-- The tangent line `span {i e^{iθ}}` of the unit circle at `e^{iθ}`. -/
+/-- The tangent line $`\operatorname{span}\{i e^{i\theta}\}` of the unit circle at $`e^{i\theta}`.
+-/
 private def circleTangentLine (θ : ℝ) : grassmannian ℝ ℂ 1 :=
   grassmannian.spanLine ℝ (circleTangent θ) (circleTangent_ne_zero θ)
 
@@ -68,18 +80,19 @@ private theorem continuous_circleTangent : Continuous circleTangent :=
 private theorem continuous_circleTangentLine : Continuous circleTangentLine :=
   grassmannian.continuous_spanLine continuous_circleTangent circleTangent_ne_zero
 
-/-- The point `e^{iθ}` of the circle, in the plane `(⊤ : Opens ℂ)`. -/
+/-- The point $`e^{i\theta}` of the circle, in the plane {lean}`(⊤ : Opens ℂ)`. -/
 private def circlePoint (θ : ℝ) : (⊤ : Opens ℂ) := ⟨circleMap 0 1 θ, by simp⟩
 
-/-- The point `circlePoint θ` is `e^{iθ}`. -/
+/-- The point {lean}`circlePoint θ` is $`e^{i\theta}`. -/
 @[simp]
 private theorem coe_circlePoint (θ : ℝ) : (circlePoint θ : ℂ) = circleMap 0 1 θ := (rfl)
 
-/-- The point `e^{iθ}` depends continuously on the angle. -/
+/-- The point $`e^{i\theta}` depends continuously on the angle. -/
 private theorem continuous_circlePoint : Continuous circlePoint :=
   (continuous_circleMap 0 1).subtype_mk _
 
-/-- The parametrization `θ ↦ (e^{iθ}, span {i e^{iθ}})` of the circle varifold. -/
+/-- The parametrization $`\theta \mapsto (e^{i\theta}, \operatorname{span}\{i e^{i\theta}\})` of the
+circle varifold. -/
 private def circleVarifoldParam (θ : ℝ) : (⊤ : Opens ℂ) × grassmannian ℝ ℂ 1 :=
   (circlePoint θ, circleTangentLine θ)
 
@@ -87,8 +100,8 @@ private def circleVarifoldParam (θ : ℝ) : (⊤ : Opens ℂ) × grassmannian �
 private theorem continuous_circleVarifoldParam : Continuous circleVarifoldParam :=
   continuous_circlePoint.prodMk continuous_circleTangentLine
 
-/-- The **varifold `[C]` of the unit circle**: the image of Lebesgue measure on `[0, 2π]` under
-`θ ↦ (e^{iθ}, span {i e^{iθ}})`. -/
+/-- The *varifold $`[C]` of the unit circle*: the image of Lebesgue measure on $`[0, 2\pi]` under
+$`\theta \mapsto (e^{i\theta}, \operatorname{span}\{i e^{i\theta}\})`. -/
 def circleVarifold : Measure ((⊤ : Opens ℂ) × grassmannian ℝ ℂ 1) :=
   (volume.restrict (Icc 0 (2 * π))).map circleVarifoldParam
 
@@ -97,18 +110,18 @@ instance isFiniteMeasure_circleVarifold : IsFiniteMeasure circleVarifold := by
   rw [circleVarifold]
   infer_instance
 
-/-- The image of Lebesgue measure on `[0, 2π]` under `θ ↦ e^{iθ}`, a measure on the plane
-`(⊤ : Opens ℂ)`. -/
+/-- The image of Lebesgue measure on $`[0, 2\pi]` under $`\theta \mapsto e^{i\theta}`, a measure on
+the plane {lean}`(⊤ : Opens ℂ)`. -/
 private def circleMeasure : Measure (⊤ : Opens ℂ) :=
   (volume.restrict (Icc 0 (2 * π))).map circlePoint
 
-/-- The image of Lebesgue measure on `[0, 2π]` under `θ ↦ e^{iθ}` is finite. -/
+/-- The image of Lebesgue measure on $`[0, 2\pi]` under $`\theta \mapsto e^{i\theta}` is finite. -/
 private instance isFiniteMeasure_circleMeasure : IsFiniteMeasure circleMeasure := by
   rw [circleMeasure]
   infer_instance
 
-/-- The weight of the circle varifold is the image of Lebesgue measure on `[0, 2π]` under
-`θ ↦ e^{iθ}`. -/
+/-- The weight of the circle varifold is the image of Lebesgue measure on $`[0, 2\pi]` under
+$`\theta \mapsto e^{i\theta}`. -/
 private theorem weight_circleVarifold_eq_map :
     weight circleVarifold = (volume.restrict (Icc 0 (2 * π))).map (circleMap 0 1) := by
   have hγ : (fun p : (⊤ : Opens ℂ) × grassmannian ℝ ℂ 1 ↦ (p.1 : ℂ)) ∘ circleVarifoldParam =
@@ -116,13 +129,13 @@ private theorem weight_circleVarifold_eq_map :
   rw [weight_def, circleVarifold, Measure.map_map (by fun_prop)
     continuous_circleVarifoldParam.measurable, hγ]
 
-/-- **`‖[C]‖ = H¹⌞C`**: the weight of the circle varifold is the one-dimensional Hausdorff measure
-on the unit circle. -/
+/-- *$`\|[C]\| = H^1 \llcorner C`*: the weight of the circle varifold is the one-dimensional
+Hausdorff measure on the unit circle. -/
 theorem weight_circleVarifold : weight circleVarifold = μHE[1].restrict (sphere (0 : ℂ) 1) := by
   rw [weight_circleVarifold_eq_map]
   simpa using TauCeti.smul_map_volume_restrict_circleMap 0 1 0
 
-/-- The derivative of `g(θ) = ⟪X(γ(θ)), τ(θ)⟫`. -/
+/-- The derivative of $`g(\theta) = \langle X(\gamma(\theta)), \tau(\theta) \rangle`. -/
 private theorem hasDerivAt_inner_circleTangent {X : ℂ → ℂ} (hX : Differentiable ℝ X) (θ : ℝ) :
     HasDerivAt (fun t => ⟪X (circleMap 0 1 t), circleTangent t⟫)
       (⟪circleTangent θ, fderiv ℝ X (circleMap 0 1 θ) (circleTangent θ)⟫ -
@@ -141,8 +154,9 @@ private theorem hasDerivAt_inner_circleTangent {X : ℂ → ℂ} (hX : Different
   rw [inner_neg_right, real_inner_comm (circleMap 0 1 θ), real_inner_comm (circleTangent θ)]
   ring
 
-/-- **The first variation of the circle** as an integral over the parameter interval:
-`δ[C](X) = ∫_0^{2π} ⟪γ(θ), X(γ(θ))⟫ dθ` with `γ(θ) = e^{iθ}`. -/
+/-- *The first variation of the circle* as an integral over the parameter interval:
+$`\delta[C](X) = \int_0^{2\pi} \langle \gamma(\theta), X(\gamma(\theta)) \rangle \, d\theta` with
+$`\gamma(\theta) = e^{i\theta}`. -/
 theorem firstVariation_circleVarifold_apply (X : 𝓓^{1}((⊤ : Opens ℂ), ℂ)) :
     firstVariation circleVarifold X =
       ∫ θ in Icc 0 (2 * π), ⟪circleMap 0 1 θ, X (circleMap 0 1 θ)⟫ := by
@@ -171,7 +185,7 @@ theorem firstVariation_circleVarifold_apply (X : 𝓓^{1}((⊤ : Opens ℂ), ℂ
     intervalIntegral.integral_of_le two_pi_pos.le] at hFTC
   rwa [integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc]
 
-/-- The first variation of the circle as an integral against `circleMeasure`. -/
+/-- The first variation of the circle as an integral against {name}`circleMeasure`. -/
 private theorem firstVariation_circleVarifold_eq_integral_circleMeasure
     (X : 𝓓^{1}((⊤ : Opens ℂ), ℂ)) :
     firstVariation circleVarifold X = ∫ x, ⟪(x : ℂ), X x⟫ ∂circleMeasure := by
@@ -180,8 +194,8 @@ private theorem firstVariation_circleVarifold_eq_integral_circleMeasure
       (continuous_subtypeVal.inner (X.continuous.comp continuous_subtypeVal)).aestronglyMeasurable]
   simp only [coe_circlePoint]
 
-/-- **The first variation of the circle** against its weight `‖[C]‖ = H¹⌞C`:
-`δ[C](X) = ∫_C ⟪x, X(x)⟫ dH¹(x)`. -/
+/-- *The first variation of the circle* against its weight $`\|[C]\| = H^1 \llcorner C`:
+$`\delta[C](X) = \int_C \langle x, X(x) \rangle \, dH^1(x)`. -/
 theorem firstVariation_circleVarifold_eq_integral (X : 𝓓^{1}((⊤ : Opens ℂ), ℂ)) :
     firstVariation circleVarifold X = ∫ x, ⟪x, X x⟫ ∂weight circleVarifold := by
   rw [firstVariation_circleVarifold_apply, weight_circleVarifold_eq_map,
@@ -189,7 +203,7 @@ theorem firstVariation_circleVarifold_eq_integral (X : 𝓓^{1}((⊤ : Opens ℂ
       (continuous_id.inner X.continuous).aestronglyMeasurable,
     integral_Icc_eq_integral_Ioc]
 
-/-- The field `x ↦ x` has norm one at `circleMeasure`-almost every point. -/
+/-- The field $`x \mapsto x` has norm one at {name}`circleMeasure`-almost every point. -/
 private theorem ae_norm_eq_one_circleMeasure :
     ∀ᵐ x : (⊤ : Opens ℂ) ∂circleMeasure, ‖(x : ℂ)‖ = 1 := by
   rw [circleMeasure]
@@ -197,7 +211,7 @@ private theorem ae_norm_eq_one_circleMeasure :
     (Filter.Eventually.of_forall fun θ => by simp)
   exact (isClosed_eq (continuous_norm.comp continuous_subtypeVal) continuous_const).measurableSet
 
-/-- The total variation measure of the circle varifold is `circleMeasure`. -/
+/-- The total variation measure of the circle varifold is {name}`circleMeasure`. -/
 private theorem firstVariationMeasure_circleVarifold_eq :
     firstVariationMeasure circleVarifold = circleMeasure := by
   rw [firstVariationMeasure_def]
@@ -206,15 +220,15 @@ private theorem firstVariationMeasure_circleVarifold_eq :
     ae_norm_eq_one_circleMeasure firstVariation_circleVarifold_eq_integral_circleMeasure
 
 /-- The circle varifold has locally bounded first variation: its first variation is represented
-against the finite measure `circleMeasure` by the unit field `x ↦ x`. -/
+against the finite measure {name}`circleMeasure` by the unit field $`x \mapsto x`. -/
 theorem hasLocallyBoundedFirstVariation_circleVarifold :
     HasLocallyBoundedFirstVariation circleVarifold :=
   hasLocallyBoundedFirstVariation_iff_hasLocallyFiniteMass.2 <|
     Distribution.hasLocallyFiniteMass_of_apply_eq_integral_inner ae_norm_eq_one_circleMeasure
       firstVariation_circleVarifold_eq_integral_circleMeasure
 
-/-- **`‖δ[C]‖ = H¹⌞C`**: the total variation measure of the first variation of the unit circle,
-read in the plane, is the one-dimensional Hausdorff measure on the circle. -/
+/-- *$`\|\delta[C]\| = H^1 \llcorner C`*: the total variation measure of the first variation of the
+unit circle, read in the plane, is the one-dimensional Hausdorff measure on the circle. -/
 theorem map_firstVariationMeasure_circleVarifold :
     (firstVariationMeasure circleVarifold).map ((↑) : (⊤ : Opens ℂ) → ℂ) =
       μHE[1].restrict (sphere (0 : ℂ) 1) := by

@@ -13,23 +13,28 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of monotone twist maps of an open strip
 
-Checks for `TauCeti.IsMonotoneTwistMap` (Katok–Hasselblatt, *Introduction to the Modern Theory of
-Dynamical Systems*, Section 9.3).
+Checks for {name}`TauCeti.IsMonotoneTwistMap` (Katok–Hasselblatt, *Introduction to the Modern Theory
+of Dynamical Systems*, Section 9.3).
 
-* The standard map `(x, y) ↦ (x + y + ε sin 2πx, y + ε sin 2πx)` of the plane, the open strip
-  `ℝ × ℝ`, is a monotone twist map with period `1` for every `ε`, with `∂F₁/∂y = 1`
-  (`TauCeti.isMonotoneTwistMap_standardMap`).
-* On the strip `ℝ × (0, ∞)`, the map `(x, y) ↦ (x + log y, y)` preserves both ends, which here
-  are `0` and `∞`, and has `∂F₁/∂y = 1/y > 0` (`TauCeti.isMonotoneTwistMap_logShear`). Conjugating
-  it by the decreasing involution `y ↦ 1/y` of `(0, ∞)` gives `(x, y) ↦ (x - log y, y)`, whose
-  first coordinate decreases in `y`, with derivative `-1/y`
-  (`TauCeti.logShear_conj_inv`, `TauCeti.strictAntiOn_conj_logShear_fst`,
-  `TauCeti.hasDerivAt_conj_logShear_fst`). This illustrates, for this map, that conjugation by a
-  decreasing map of the heights reverses the sign of the twist.
+* The standard map $`(x, y) \mapsto (x + y + \varepsilon \sin 2\pi x, y + \varepsilon \sin 2\pi x)`
+  of the plane, the open strip $`\mathbb{R} \times \mathbb{R}`, is a monotone twist map with period
+  $`1` for every $`\varepsilon`, with $`\partial F_1/\partial y = 1`
+  ({forward}`TauCeti.isMonotoneTwistMap_standardMap`).
+* On the strip $`\mathbb{R} \times (0, \infty)`, the map $`(x, y) \mapsto (x + \log y, y)` preserves
+  both ends, which here are $`0` and $`\infty`, and has $`\partial F_1/\partial y = 1/y > 0`
+  ({forward}`TauCeti.isMonotoneTwistMap_logShear`). Conjugating it by the decreasing involution
+  $`y \mapsto 1/y` of $`(0, \infty)` gives $`(x, y) \mapsto (x - \log y, y)`, whose first coordinate
+  decreases in $`y`, with derivative $`-1/y` ({forward}`TauCeti.logShear_conj_inv`,
+  {forward}`TauCeti.strictAntiOn_conj_logShear_fst`,
+  {forward}`TauCeti.hasDerivAt_conj_logShear_fst`). This illustrates, for this map, that conjugation
+  by a decreasing map of the heights reverses the sign of the twist.
 -/
 
 public section
@@ -40,8 +45,9 @@ open Set Real
 
 namespace TauCeti
 
-/-- The **standard map** `(x, y) ↦ (x + y + ε sin 2πx, y + ε sin 2πx)` of the plane, a
-homeomorphism with inverse `(x, y) ↦ (x - y, y - ε sin 2π(x - y))`. -/
+/-- The *standard map*
+$`(x, y) \mapsto (x + y + \varepsilon \sin 2\pi x, y + \varepsilon \sin 2\pi x)` of the plane, a
+homeomorphism with inverse $`(x, y) \mapsto (x - y, y - \varepsilon \sin 2\pi(x - y))`. -/
 def standardMap (ε : ℝ) : ℝ × ℝ ≃ₜ ℝ × ℝ where
   toFun p := (p.1 + p.2 + ε * sin (2 * π * p.1), p.2 + ε * sin (2 * π * p.1))
   invFun p := (p.1 - p.2, p.2 - ε * sin (2 * π * (p.1 - p.2)))
@@ -70,8 +76,9 @@ theorem coe_standardMap_symm (ε : ℝ) :
     ⇑(standardMap ε).symm = fun p => (p.1 - p.2, p.2 - ε * sin (2 * π * (p.1 - p.2))) :=
   funext (standardMap_symm_apply ε)
 
-/-- The derivative of the standard map at `(x, y)` is
-`(u, v) ↦ ((1 + 2πε cos 2πx) u + v, 2πε cos 2πx · u + v)`. -/
+/-- The derivative of the standard map at $`(x, y)` is
+$`(u, v) \mapsto ((1 + 2\pi\varepsilon \cos 2\pi x) u + v, 2\pi\varepsilon \cos 2\pi x \cdot u + v)`.
+-/
 theorem hasFDerivAt_standardMap (ε : ℝ) (p : ℝ × ℝ) :
     HasFDerivAt (standardMap ε)
       (((1 + ε * (cos (2 * π * p.1) * (2 * π))) • ContinuousLinearMap.fst ℝ ℝ ℝ +
@@ -89,7 +96,7 @@ theorem hasFDerivAt_standardMap (ε : ℝ) (p : ℝ × ℝ) :
   ext <;> simp <;> ring
 
 /-- The first component of the derivative of the standard map is
-`(1 + 2πε cos 2πx) dx + dy`. -/
+$`(1 + 2\pi\varepsilon \cos 2\pi x)\, dx + dy`. -/
 theorem fst_comp_fderiv_standardMap (ε : ℝ) (p : ℝ × ℝ) :
     (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (fderiv ℝ (standardMap ε) p) =
       (1 + ε * (cos (2 * π * p.1) * (2 * π))) • ContinuousLinearMap.fst ℝ ℝ ℝ +
@@ -97,7 +104,7 @@ theorem fst_comp_fderiv_standardMap (ε : ℝ) (p : ℝ × ℝ) :
   rw [(hasFDerivAt_standardMap ε p).fderiv]
   exact ContinuousLinearMap.fst_comp_prod _ _
 
-/-- The standard map is a monotone twist map of the plane with period `1`, for every `ε`. -/
+/-- The standard map is a monotone twist map of the plane with period $`1`, for every {lean}`ε`. -/
 theorem isMonotoneTwistMap_standardMap (ε : ℝ) :
     IsMonotoneTwistMap 1 univ (standardMap ε).toOpenPartialHomeomorph := by
   have hs : ContDiff ℝ 1 (standardMap ε) := by
@@ -137,8 +144,8 @@ theorem isMonotoneTwistMap_standardMap (ε : ℝ) :
   · rw [Homeomorph.toOpenPartialHomeomorph_apply, (hasFDerivAt_standardMap ε p).fderiv]
     simp
 
-/-- The map `(x, y) ↦ (x + log y, y)` as a homeomorphism of the strip `ℝ × (0, ∞)`, with inverse
-`(x, y) ↦ (x - log y, y)`. -/
+/-- The map $`(x, y) \mapsto (x + \log y, y)` as a homeomorphism of the strip
+$`\mathbb{R} \times (0, \infty)`, with inverse $`(x, y) \mapsto (x - \log y, y)`. -/
 def logShear : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) where
   toFun p := (p.1 + log p.2, p.2)
   invFun p := (p.1 - log p.2, p.2)
@@ -173,8 +180,9 @@ theorem logShear_source : logShear.source = univ ×ˢ Ioi 0 :=
 theorem logShear_target : logShear.target = univ ×ˢ Ioi 0 :=
   (rfl)
 
-/-- The map `(x, y) ↦ (x + log y, y)` is a monotone twist map of the strip `ℝ × (0, ∞)`, for every
-positive period: it preserves both ends `0` and `∞`, and `∂F₁/∂y = 1/y > 0`. -/
+/-- The map $`(x, y) \mapsto (x + \log y, y)` is a monotone twist map of the strip
+$`\mathbb{R} \times (0, \infty)`, for every positive period: it preserves both ends $`0` and
+$`\infty`, and $`\partial F_1/\partial y = 1/y > 0`. -/
 theorem isMonotoneTwistMap_logShear {ℓ : ℝ} (hℓ : 0 < ℓ) :
     IsMonotoneTwistMap ℓ (Ioi 0) logShear := by
   have hU : IsOpen (univ ×ˢ Ioi (0 : ℝ)) := (isOpen_univ (X := ℝ)).prod isOpen_Ioi
@@ -210,8 +218,8 @@ theorem isMonotoneTwistMap_logShear {ℓ : ℝ} (hℓ : 0 < ℓ) :
     rw [fderiv_apply_fst hF hL]
     simpa using hp.2
 
-/-- The height inversion `(x, y) ↦ (x, y⁻¹)`, an involution of the strip `ℝ × (0, ∞)` decreasing
-in `y`, used to conjugate `logShear`. -/
+/-- The height inversion $`(x, y) \mapsto (x, y^{-1})`, an involution of the strip
+$`\mathbb{R} \times (0, \infty)` decreasing in $`y`, used to conjugate {name}`logShear`. -/
 def invHeight (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.1, p.2⁻¹)
 
@@ -219,19 +227,20 @@ def invHeight (p : ℝ × ℝ) : ℝ × ℝ :=
 theorem invHeight_apply (p : ℝ × ℝ) : invHeight p = (p.1, p.2⁻¹) :=
   (rfl)
 
-/-- Conjugating `(x, y) ↦ (x + log y, y)` by `y ↦ 1/y` gives `(x, y) ↦ (x - log y, y)`. -/
+/-- Conjugating $`(x, y) \mapsto (x + \log y, y)` by $`y \mapsto 1/y` gives
+$`(x, y) \mapsto (x - \log y, y)`. -/
 theorem logShear_conj_inv (p : ℝ × ℝ) : invHeight (logShear (invHeight p)) = logShear.symm p := by
   simp [log_inv, sub_eq_add_neg]
 
-/-- The conjugate `(x, y) ↦ (x - log y, y)` twists negatively on `ℝ × (0, ∞)`: its first
-coordinate is strictly decreasing on every vertical. -/
+/-- The conjugate $`(x, y) \mapsto (x - \log y, y)` twists negatively on
+$`\mathbb{R} \times (0, \infty)`: its first coordinate is strictly decreasing on every vertical. -/
 theorem strictAntiOn_conj_logShear_fst (x : ℝ) :
     StrictAntiOn (fun y => (invHeight (logShear (invHeight (x, y)))).1) (Ioi 0) := by
   simp only [logShear_conj_inv, logShear_symm_apply]
   exact fun y₁ hy₁ y₂ _ h => by simpa using log_lt_log hy₁ h
 
-/-- The first coordinate of the conjugate `(x, y) ↦ (x - log y, y)` has derivative `-1/y` in `y`
-at every `y > 0`. -/
+/-- The first coordinate of the conjugate $`(x, y) \mapsto (x - \log y, y)` has derivative $`-1/y`
+in {lean}`y` at every $`y > 0`. -/
 theorem hasDerivAt_conj_logShear_fst (x : ℝ) {y : ℝ} (hy : 0 < y) :
     HasDerivAt (fun y => (invHeight (logShear (invHeight (x, y)))).1) (-y⁻¹) y := by
   simp only [logShear_conj_inv, logShear_symm_apply]

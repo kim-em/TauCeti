@@ -10,18 +10,22 @@ import TauCeti.Analysis.Fourier.InvAddMulExp
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Checks: zeros of the characteristic function of lozenge type weights
 
-* `w = (1, 1, 1)` is liquid, with zero angles `θ₀ = φ₀ = 2π/3`: the zeros of
-  `P_w(θ, φ) = 1 + e^{iθ} + e^{−iφ}` are `±(2π/3, 2π/3)` modulo `2π`.
-* `w = (1, 1, 2)` is not liquid (`w₃ = w₁ + w₂`): `P_w` vanishes only at `(π, π)` modulo `2π`,
-  and there `sin(θ + φ) = 0`, so the real Jacobian `w₁ w₂ sin(θ + φ)` is singular; such
-  degenerate weights are excluded from "liquid".
-* `w = (1, 1, 3)` is not liquid: `‖P_w‖ ≥ 1` everywhere, and `w₃ G_w(0) = 1`, the frozen value
-  in which every lozenge has type `3`. The value comes from integrating `φ` and then `θ` with the
-  Fourier coefficients of `1 / (b + c e^{iθ})` and `1 / (b + c e^{−iθ})`
-  (`TauCeti.integral_exp_div_add_of_norm_lt_of_nonpos`, `TauCeti.integral_inv_add_mul_exp_neg`).
+* $`w = (1, 1, 1)` is liquid, with zero angles $`\theta_0 = \varphi_0 = 2\pi/3`: the zeros of
+  $`P_w(\theta, \varphi) = 1 + e^{i\theta} + e^{-i\varphi}` are $`\pm(2\pi/3, 2\pi/3)` modulo
+  $`2\pi`.
+* $`w = (1, 1, 2)` is not liquid ($`w_3 = w_1 + w_2`): $`P_w` vanishes only at $`(\pi, \pi)` modulo
+  $`2\pi`, and there $`\sin(\theta + \varphi) = 0`, so the real Jacobian
+  $`w_1 w_2 \sin(\theta + \varphi)` is singular; such degenerate weights are excluded from "liquid".
+* $`w = (1, 1, 3)` is not liquid: $`\|P_w\| \ge 1` everywhere, and $`w_3 G_w(0) = 1`, the frozen
+  value in which every lozenge has type $`3`. The value comes from integrating $`\varphi` and then
+  $`\theta` with the Fourier coefficients of $`1 / (b + c e^{i\theta})` and
+  $`1 / (b + c e^{-i\theta})` ({name}`TauCeti.integral_exp_div_add_of_norm_lt_of_nonpos`,
+  {name}`TauCeti.integral_inv_add_mul_exp_neg`).
 -/
 
 public section
@@ -32,21 +36,21 @@ open Complex Set MeasureTheory Filter
 
 namespace TauCeti.Examples.LozengeCharFun
 
-/-! ### `w = (1, 1, 1)` -/
+/-! ## $`w = (1, 1, 1)` -/
 
 /-- Uniform weights are liquid. -/
 theorem isLiquidWeights_one_one_one : IsLiquidWeights 1 1 1 := by
   rw [isLiquidWeights_iff]; norm_num
 
-/-- For uniform weights `θ₀ = 2π/3`. -/
+/-- For uniform weights $`\theta_0 = 2\pi/3`. -/
 theorem lozengeZeroAngleFst_one_one_one : lozengeZeroAngleFst 1 1 1 = 2 * Real.pi / 3 := by
   rw [lozengeZeroAngleFst_def, ← Real.arccos_neg_one_half]; norm_num
 
-/-- For uniform weights `φ₀ = 2π/3`. -/
+/-- For uniform weights $`\varphi_0 = 2\pi/3`. -/
 theorem lozengeZeroAngleSnd_one_one_one : lozengeZeroAngleSnd 1 1 1 = 2 * Real.pi / 3 := by
   rw [lozengeZeroAngleSnd_def, ← Real.arccos_neg_one_half]; norm_num
 
-/-- For uniform weights the zeros of `P_w` are `±(2π/3, 2π/3)` modulo `2π`. -/
+/-- For uniform weights the zeros of $`P_w` are $`\pm(2\pi/3, 2\pi/3)` modulo $`2\pi`. -/
 theorem lozengeCharFun_one_one_one_eq_zero_iff {θ φ : ℝ} :
     lozengeCharFun 1 1 1 θ φ = 0 ↔ ∃ m n : ℤ,
       (θ = 2 * m * Real.pi + 2 * Real.pi / 3 ∧ φ = 2 * n * Real.pi + 2 * Real.pi / 3) ∨
@@ -54,13 +58,13 @@ theorem lozengeCharFun_one_one_one_eq_zero_iff {θ φ : ℝ} :
   rw [lozengeCharFun_eq_zero_iff isLiquidWeights_one_one_one, lozengeZeroAngleFst_one_one_one,
     lozengeZeroAngleSnd_one_one_one]
 
-/-! ### `w = (1, 1, 2)` -/
+/-! ### $`w = (1, 1, 2)` -/
 
-/-- `(1, 1, 2)` is not liquid: `w₃ = w₁ + w₂`. -/
+/-- $`(1, 1, 2)` is not liquid: $`w_3 = w_1 + w_2`. -/
 theorem not_isLiquidWeights_one_one_two : ¬IsLiquidWeights 1 1 2 := by
   rw [isLiquidWeights_iff]; norm_num
 
-/-- For `w = (1, 1, 2)` the only zero of `P_w` is `(π, π)` modulo `2π`. -/
+/-- For $`w = (1, 1, 2)` the only zero of $`P_w` is $`(\pi, \pi)` modulo $`2\pi`. -/
 theorem lozengeCharFun_one_one_two_eq_zero_iff {θ φ : ℝ} :
     lozengeCharFun 1 1 2 θ φ = 0 ↔ ∃ m n : ℤ,
       θ = Real.pi + m * (2 * Real.pi) ∧ φ = Real.pi + n * (2 * Real.pi) := by
@@ -79,17 +83,17 @@ theorem lozengeCharFun_one_one_two_eq_zero_iff {θ φ : ℝ} :
       Real.sin_pi]
     norm_num
 
-/-- At the zero `(π, π)` of `P_w` for `w = (1, 1, 2)`, `sin(θ + φ) = 0`: the real Jacobian
-`w₁ w₂ sin(θ + φ)` is singular. -/
+/-- At the zero $`(\pi, \pi)` of $`P_w` for $`w = (1, 1, 2)`, $`\sin(\theta + \varphi) = 0`: the
+real Jacobian $`w_1 w_2 \sin(\theta + \varphi)` is singular. -/
 theorem sin_add_eq_zero_of_lozengeCharFun_one_one_two_eq_zero {θ φ : ℝ}
     (h : lozengeCharFun 1 1 2 θ φ = 0) : Real.sin (θ + φ) = 0 := by
   obtain ⟨m, n, rfl, rfl⟩ := lozengeCharFun_one_one_two_eq_zero_iff.1 h
   rw [show Real.pi + m * (2 * Real.pi) + (Real.pi + n * (2 * Real.pi)) =
     ((2 * (m + n + 1) : ℤ) : ℝ) * Real.pi by push_cast; ring, Real.sin_int_mul_pi]
 
-/-! ### `w = (1, 1, 3)` -/
+/-! ### $`w = (1, 1, 3)` -/
 
-/-- `(1, 1, 3)` is not liquid: `w₃ > w₁ + w₂`. -/
+/-- $`(1, 1, 3)` is not liquid: $`w_3 > w_1 + w_2`. -/
 theorem not_isLiquidWeights_one_one_three : ¬IsLiquidWeights 1 1 3 := by
   rw [isLiquidWeights_iff]; norm_num
 
@@ -99,7 +103,7 @@ private theorem two_le_norm_three_add_exp (θ : ℝ) : 2 ≤ ‖(3 : ℂ) + exp 
   norm_num at h
   linarith
 
-/-- For `w = (1, 1, 3)`, `‖P_w‖ ≥ 1` everywhere. -/
+/-- For $`w = (1, 1, 3)`, $`\|P_w\| \ge 1` everywhere. -/
 theorem one_le_norm_lozengeCharFun_one_one_three (θ φ : ℝ) :
     1 ≤ ‖lozengeCharFun 1 1 3 θ φ‖ := by
   have h := norm_sub_norm_le ((3 : ℂ) + exp (θ * I)) (-exp (-(φ * I)))
@@ -109,7 +113,8 @@ theorem one_le_norm_lozengeCharFun_one_one_three (θ φ : ℝ) :
   simp only [one_mul]
   linarith [two_le_norm_three_add_exp θ]
 
-/-- For `w = (1, 1, 3)`, `w₃ G_w(0) = 1`: the frozen value in which every lozenge has type `3`. -/
+/-- For $`w = (1, 1, 3)`, $`w_3 G_w(0) = 1`: the frozen value in which every lozenge has type $`3`.
+-/
 theorem three_mul_lozengeKernel_one_one_three_zero : 3 * lozengeKernel 1 1 3 0 = 1 := by
   have hcont : Continuous fun p : ℝ × ℝ => (lozengeCharFun 1 1 3 p.1 p.2)⁻¹ := by
     refine Continuous.inv₀ ?_ fun p h => ?_

@@ -8,36 +8,39 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Cube
 public import TauCeti.Analysis.Sobolev.Wkp.BrambleHilbert
 public import TauCeti.NumericalAnalysis.FiniteElement.Cell
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bramble–Hilbert lemma on cubes and simplices
 
-The Bramble–Hilbert lemma `TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le` holds
-on a bounded open set `Ω ⊆ ℝⁿ` star-convex about every point of a ball of radius `ρ > 0`, with
-`diam Ω ≤ γ ρ`, and bounds the error of the averaged Taylor polynomial `Q^m u` of degree `m` of
-`u ∈ W^{m+1,p}(Ω)` by
+The Bramble–Hilbert lemma {name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`
+holds on a bounded open set $`\Omega \subseteq \mathbb{R}^n` star-convex about every point of a ball
+of radius $`\rho > 0`, with $`\operatorname{diam} \Omega \le \gamma \rho`, and bounds the error of
+the averaged Taylor polynomial $`Q^m u` of degree $`m` of $`u \in W^{m+1,p}(\Omega)` by
 
-`|u - Q^m u|_{j,p} ≤ n^j (4γ)^n / (m+1-j)! · (diam Ω)^{m+1-j} · |u|_{m+1,p}`
+$`|u - Q^m u|_{j,p} \le n^j (4\gamma)^n / (m+1-j)! \cdot (\operatorname{diam} \Omega)^{m+1-j} \cdot |u|_{m+1,p}`
 
-for `j ≤ m` and `1 ≤ p ≤ ∞`. This file instantiates it on the two kinds of cells used by finite
-elements, where the geometric hypotheses can be read off.
+for $`j \le m` and $`1 \le p \le \infty`. This file instantiates it on the two kinds of cells used
+by finite elements, where the geometric hypotheses can be read off.
 
-* An open cube of half-side `r`, in any orientation, is convex and contains the ball of radius `r`
-  about its centre, and its diameter is at most `2 √n r`. Its chunkiness is therefore at most
-  `2 √n`, so the constant depends on `n`, `m` and `j` alone
-  (`TauCeti.Examples.BrambleHilbert.seminorm_sub_averagedTaylorPolynomialL_cube_le`).
-* An open `n`-simplex `K` of `ℝⁿ` is convex and contains its inscribed ball, of radius the
-  inradius `r_K`, so its chunkiness is at most `h_K / r_K`, where `h_K` is its diameter
-  (`TauCeti.Examples.BrambleHilbert.seminorm_sub_averagedTaylorPolynomialL_cellOpen_le`).
+* An open cube of half-side $`r`, in any orientation, is convex and contains the ball of radius $`r`
+  about its centre, and its diameter is at most $`2 \sqrt{n} r`. Its chunkiness is therefore at most
+  $`2 \sqrt{n}`, so the constant depends on $`n`, $`m` and $`j` alone
+  ({forward}`TauCeti.Examples.BrambleHilbert.seminorm_sub_averagedTaylorPolynomialL_cube_le`).
+* An open $`n`-simplex $`K` of $`\mathbb{R}^n` is convex and contains its inscribed ball, of radius
+  the inradius $`r_K`, so its chunkiness is at most $`h_K / r_K`, where $`h_K` is its diameter
+  ({forward}`TauCeti.Examples.BrambleHilbert.seminorm_sub_averagedTaylorPolynomialL_cellOpen_le`).
 
 In both cases the averaged Taylor polynomial is taken against the normalized bump of the
-inscribed ball, the constant does not depend on the exponent `p`, the Haar measure, or the
+inscribed ball, the constant does not depend on the exponent $`p`, the Haar measure, or the
 position and size of the cell, and it depends on the shape of the cell only through the
 chunkiness.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), Lemma 4.3.8.
 -/
 
@@ -54,11 +57,13 @@ section Cube
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **The Bramble–Hilbert lemma on a cube.** Let `Ω ⊆ ℝⁿ` be the open cube `b.cube c r` of
-half-side `r > 0` and centre `c`, with edges parallel to an orthonormal basis `b`, and let `Q^m u`
-be the averaged Taylor polynomial of degree `m` of `u ∈ W^{m+1,p}(Ω)`, `1 ≤ p ≤ ∞`, against the
-normalized bump of the ball of radius `r` about `c`. Then for every `j ≤ m`,
-`|u - Q^m u|_{j,p} ≤ n^j (8 √n)^n / (m+1-j)! · (2 √n r)^{m+1-j} · |u|_{m+1,p}`. -/
+/-- *The Bramble–Hilbert lemma on a cube.* Let $`\Omega \subseteq \mathbb{R}^n` be the open cube
+{lean}`b.cube c r` of half-side $`r > 0` and centre {lean}`c`, with edges parallel to an orthonormal
+basis {lean}`b`, and let $`Q^m u` be the averaged Taylor polynomial of degree {lean}`m` of
+$`u \in W^{m+1,p}(\Omega)`, $`1 \le p \le \infty`, against the normalized bump of the ball of radius
+{lean}`r` about {lean}`c`. Then for every $`j \le m`,
+$`|u - Q^m u|_{j,p} \le n^j (8 \sqrt{n})^n / (m+1-j)! \cdot (2 \sqrt{n} r)^{m+1-j} \cdot |u|_{m+1,p}`.
+-/
 theorem seminorm_sub_averagedTaylorPolynomialL_cube_le
     {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
     (b : OrthonormalBasis κ ℝ (EuclideanSpace ℝ ι)) (c : EuclideanSpace ℝ ι) {r : ℝ}
@@ -86,11 +91,11 @@ section Simplex
 
 variable {n : ℕ} [NeZero n]
 
-/-- **The Bramble–Hilbert lemma on a simplex.** Let `Ω ⊆ ℝⁿ` be the open `n`-simplex `K`, of
-diameter `h_K` and inradius `r_K`, and let `Q^m u` be the averaged Taylor polynomial of degree `m`
-of `u ∈ W^{m+1,p}(Ω)`, `1 ≤ p ≤ ∞`, against the normalized bump of the inscribed ball. Then for
-every `j ≤ m`,
-`|u - Q^m u|_{j,p} ≤ n^j (4 h_K / r_K)^n / (m+1-j)! · h_K^{m+1-j} · |u|_{m+1,p}`. -/
+/-- *The Bramble–Hilbert lemma on a simplex.* Let $`\Omega \subseteq \mathbb{R}^n` be the open
+{lean}`n`-simplex {lean}`K`, of diameter $`h_K` and inradius $`r_K`, and let $`Q^m u` be the
+averaged Taylor polynomial of degree {lean}`m` of $`u \in W^{m+1,p}(\Omega)`, $`1 \le p \le \infty`,
+against the normalized bump of the inscribed ball. Then for every $`j \le m`,
+$`|u - Q^m u|_{j,p} \le n^j (4 h_K / r_K)^n / (m+1-j)! \cdot h_K^{m+1-j} \cdot |u|_{m+1,p}`. -/
 theorem seminorm_sub_averagedTaylorPolynomialL_cellOpen_le
     {μ : Measure (EuclideanSpace ℝ (Fin n))} [μ.IsAddHaarMeasure]
     (K : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin n)) n) {j m : ℕ} (hj : j ≤ m)

@@ -12,28 +12,34 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.FieldTheory.PrimeToClosure
 import TauCeti.RingTheory.MilnorK.Sign
 
+set_option doc.verso true
+
 /-!
 # Checks for the kernel of restriction on Milnor K-groups
 
-These checks run the results of `TauCeti.FieldTheory.MilnorK.RestrictionKernel` on `ℂ / ℝ`, and
-assemble the prime-to-`p` detection of Weibel's K-book (III.7.6.1–7.6.2) from them.
+These checks run the results of {module}`TauCeti.FieldTheory.MilnorK.RestrictionKernel` on
+$`\mathbb{C} / \mathbb{R}`, and assemble the prime-to-$`p` detection of Weibel's K-book
+(III.7.6.1–7.6.2) from them.
 
-* `ℂ / ℝ` is a `P`-extension exactly when `2 ∈ P`, since `[ℂ : ℝ] = 2`. So for `p ≠ 2`, `ℂ` is a
-  maximal `{p}ᶜ`-extension of `ℝ`; for an odd prime `p`, this says that `ℂ` is the prime-to-`p`
-  closure of `ℝ`.
-* The kernel need not vanish: the symbol `{-1, -1} ∈ K_2ᴹ(ℝ)` is nonzero, as its sign shows, and
-  it vanishes in `K_2ᴹ(ℂ)` because `-1 = i²` there. It is killed by `2`, which is the degree
-  `[ℂ : ℝ]` and is coprime to every odd prime `p`.
-* For an odd prime `p`, restriction to `ℂ` is injective on the `p`-primary torsion of `K_nᴹ(ℝ)`.
-  The hypotheses of `TauCeti.MilnorK.eq_zero_of_pow_nsmul_eq_zero_of_degreeMap_algebraMap_eq_zero`
-  cannot be dropped. `{-1, -1}` is a nonzero `2`-torsion element of the kernel, and `ℂ / ℝ` is a
-  `{3}ᶜ`-extension, although `2 ∈ {3}ᶜ`. It is also a `{6}ᶜ`-extension, with `6 ∉ {6}ᶜ`, but
-  `6` is not prime and kills `{-1, -1}`.
-* For every field `F` and prime `p`, a prime-to-`p` closure `K` of `F` exists (Zorn's lemma,
-  `TauCeti.exists_maximal_isPExtension`), every finite extension of `K` has `p`-power degree (a
-  Sylow argument, `TauCeti.exists_finrank_eq_pow_of_maximal_isPExtension_of_isAlgClosure`), every
-  element of the kernel of restriction to `K` is killed by a positive integer prime to `p`, and
-  restriction to `K` is injective on `p`-primary torsion.
+* $`\mathbb{C} / \mathbb{R}` is a $`P`-extension exactly when $`2 \in P`, since
+  $`[\mathbb{C} : \mathbb{R}] = 2`. So for $`p \ne 2`, $`\mathbb{C}` is a maximal
+  $`\{p\}^c`-extension of $`\mathbb{R}`; for an odd prime $`p`, this says that $`\mathbb{C}` is the
+  prime-to-$`p` closure of $`\mathbb{R}`.
+* The kernel need not vanish: the symbol $`\{-1, -1\} \in K_2^M(\mathbb{R})` is nonzero, as its sign
+  shows, and it vanishes in $`K_2^M(\mathbb{C})` because $`-1 = i^2` there. It is killed by $`2`,
+  which is the degree $`[\mathbb{C} : \mathbb{R}]` and is coprime to every odd prime $`p`.
+* For an odd prime $`p`, restriction to $`\mathbb{C}` is injective on the $`p`-primary torsion of
+  $`K_n^M(\mathbb{R})`. The hypotheses of
+  {name}`TauCeti.MilnorK.eq_zero_of_pow_nsmul_eq_zero_of_degreeMap_algebraMap_eq_zero` cannot be
+  dropped. $`\{-1, -1\}` is a nonzero $`2`-torsion element of the kernel, and
+  $`\mathbb{C} / \mathbb{R}` is a {lean}`({3}ᶜ : Set ℕ)`-extension, although
+  {lean}`(2 : ℕ) ∈ ({3}ᶜ : Set ℕ)`. It is also a {lean}`({6}ᶜ : Set ℕ)`-extension, with
+  {lean}`(6 : ℕ) ∉ ({6}ᶜ : Set ℕ)`, but $`6` is not prime and kills $`\{-1, -1\}`.
+* For every field $`F` and prime $`p`, a prime-to-$`p` closure $`K` of $`F` exists (Zorn's lemma,
+  {name}`TauCeti.exists_maximal_isPExtension`), every finite extension of $`K` has $`p`-power degree
+  (a Sylow argument, {name}`TauCeti.exists_finrank_eq_pow_of_maximal_isPExtension_of_isAlgClosure`),
+  every element of the kernel of restriction to $`K` is killed by a positive integer prime to $`p`,
+  and restriction to $`K` is injective on $`p`-primary torsion.
 -/
 
 public section
@@ -42,27 +48,30 @@ open Module
 
 namespace TauCeti.MilnorK.RestrictionKernelChecks
 
-/-- `ℂ / ℝ` is a `P`-extension exactly when `2 ∈ P`: its degree is the prime `2`. -/
+/-- $`\mathbb{C} / \mathbb{R}` is a {lean}`P`-extension exactly when $`2 \in P`: its degree is the
+prime $`2`. -/
 theorem isPExtension_real_complex_iff {P : Set ℕ} : IsPExtension P ℝ ℂ ↔ 2 ∈ P := by
   rw [isPExtension_iff_isPNumber_finrank, Complex.finrank_real_complex,
     isPNumber_prime_iff Nat.prime_two]
 
-/-- For `p ≠ 2`, `ℂ / ℝ` is a `{p}ᶜ`-extension. -/
+/-- For $`p \ne 2`, $`\mathbb{C} / \mathbb{R}` is a $`\{p\}^c`-extension. -/
 theorem isPExtension_real_complex {p : ℕ} (hp2 : p ≠ 2) : IsPExtension {p}ᶜ ℝ ℂ :=
   isPExtension_real_complex_iff.2 (Set.mem_compl_singleton_iff.2 hp2.symm)
 
-/-- For `p ≠ 2`, the whole of `ℂ` is a maximal `{p}ᶜ`-extension of `ℝ` inside its algebraic
-closure `ℂ`. For an odd prime `p`, this says that `ℂ` is the prime-to-`p` closure of `ℝ`. -/
+/-- For $`p \ne 2`, the whole of $`\mathbb{C}` is a maximal $`\{p\}^c`-extension of $`\mathbb{R}`
+inside its algebraic closure $`\mathbb{C}`. For an odd prime {lean}`p`, this says that $`\mathbb{C}`
+is the prime-to-{lean}`p` closure of $`\mathbb{R}`. -/
 theorem maximal_isPExtension_top {p : ℕ} (hp2 : p ≠ 2) :
     Maximal (fun M : IntermediateField ℝ ℂ ↦ IsPExtension {p}ᶜ ℝ M) ⊤ :=
   ⟨(isPExtension_congr IntermediateField.topEquiv).2 (isPExtension_real_complex hp2),
     fun _ _ _ ↦ le_top⟩
 
-/-- The symbol `{-1, -1} ∈ K_2ᴹ(ℝ)`. -/
+/-- The symbol $`\{-1, -1\} \in K_2^M(\mathbb{R})`. -/
 noncomputable abbrev negOneSymbol : degree ℝ 2 :=
   ⟨ofUnit (-1 : ℝˣ) ^ 2, ofUnit_pow_mem_degree _ 2⟩
 
-/-- `{-1, -1}` vanishes in `K_2ᴹ(ℂ)`: there `-1 = i²`, so `{-1, -1} = 2 {i, -1} = {i, 1} = 0`. -/
+/-- $`\{-1, -1\}` vanishes in $`K_2^M(\mathbb{C})`: there $`-1 = i^2`, so
+$`\{-1, -1\} = 2 \{i, -1\} = \{i, 1\} = 0`. -/
 theorem degreeMap_negOneSymbol : degreeMap (algebraMap ℝ ℂ) 2 negOneSymbol = 0 := by
   have hneg : Units.map (algebraMap ℝ ℂ : ℝ →* ℂ) (-1) = -1 := Units.ext (by simp)
   have hI : (-1 : ℂˣ) = Units.mk0 Complex.I Complex.I_ne_zero ^ 2 := Units.ext (by simp)
@@ -71,11 +80,12 @@ theorem degreeMap_negOneSymbol : degreeMap (algebraMap ℝ ℂ) 2 negOneSymbol =
   conv_lhs => enter [1]; rw [hI, ofUnit_pow]
   rw [smul_mul_assoc, ← mul_smul_comm, two_nsmul_ofUnit_neg_one, mul_zero]
 
-/-- `{-1, -1}` is nonzero in `K_2ᴹ(ℝ)`, so the kernel of `K_2ᴹ(ℝ) → K_2ᴹ(ℂ)` is not zero. -/
+/-- $`\{-1, -1\}` is nonzero in $`K_2^M(\mathbb{R})`, so the kernel of
+$`K_2^M(\mathbb{R}) \to K_2^M(\mathbb{C})` is not zero. -/
 theorem negOneSymbol_ne_zero : negOneSymbol ≠ 0 := fun h ↦
   ofUnit_neg_one_pow_ne_zero (R := ℝ) 2 (congrArg Subtype.val h)
 
-/-- `{-1, -1}` is killed by `2`. -/
+/-- $`\{-1, -1\}` is killed by $`2`. -/
 theorem two_nsmul_negOneSymbol : 2 • negOneSymbol = 0 :=
   Subtype.ext (two_nsmul_ofUnit_neg_one_pow (R := ℝ) two_ne_zero)
 
@@ -116,7 +126,7 @@ example : IsPExtension {6}ᶜ ℝ ℂ ∧ 6 ∉ ({6}ᶜ : Set ℕ) ∧ 6 ^ 1 •
     degreeMap_negOneSymbol, negOneSymbol_ne_zero⟩
   rw [pow_one, show (6 : ℕ) = 3 * 2 from rfl, mul_nsmul', two_nsmul_negOneSymbol, smul_zero]
 
-/-- **Prime-to-`p` detection.** For a field `F` and a prime `p`, `F` has a prime-to-`p` closure
+/-- *Prime-to-`p` detection.* For a field `F` and a prime `p`, `F` has a prime-to-`p` closure
 `K` in an algebraic closure: a maximal `{p}ᶜ`-extension of `F` there. Every finite extension of
 `K` has `p`-power degree, every element of the kernel of `K_nᴹ(F) → K_nᴹ(K)` is killed by a
 positive integer prime to `p`, and restriction is injective on `p`-primary torsion. -/

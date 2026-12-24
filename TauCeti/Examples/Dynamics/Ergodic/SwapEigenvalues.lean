@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Eigenfunction
 public import TauCeti.Dynamics.Ergodic.IsomorphicModNull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: Koopman eigenvalues of the swap and of the identity on two points
 
 Checks for the eigenvalues of the Koopman operator of an ergodic map
-(`TauCeti/Dynamics/Ergodic/Eigenfunction.lean`), on two points of equal mass
-(`Measure.count` on `Bool`).
+({module}`TauCeti.Dynamics.Ergodic.Eigenfunction`), on two points of equal mass
+({name (full := MeasureTheory.Measure.count)}`Measure.count` on {name}`Bool`).
 
-* **The swap.** The swap `not` is ergodic (`TauCeti.ergodic_not_count`). The function equal to `1`
-  at `true` and to `-1` at `false` changes sign under the swap, so `-1` is an eigenvalue, and since
-  the swap is an involution every eigenvalue squares to `1`. Its eigenvalue group is therefore
-  `{1, -1}` (`koopmanEigenvalues_not_count`), and each eigenvalue is simple by
-  `Ergodic.finrank_eigenspace_eq_one`.
-* **The identity.** The identity is not ergodic (`TauCeti.not_ergodic_id_count`), and the
-  conclusion `Ergodic.eigenspace_one_eq_span_const` fails for it: the indicator of `{true}` is
-  fixed but is not constant, so the eigenvalue `1` is not simple
-  (`eigenspace_one_id_count_ne_span_const`).
+* *The swap.* The swap {name}`not` is ergodic ({name}`TauCeti.ergodic_not_count`). The function
+  equal to $`1` at {name}`true` and to $`-1` at {name}`false` changes sign under the swap, so $`-1`
+  is an eigenvalue, and since the swap is an involution every eigenvalue squares to $`1`. Its
+  eigenvalue group is therefore {lean}`({1, -1} : Set ℂ)`
+  ({forward (full := TauCeti.Examples.SwapEigenvalues.koopmanEigenvalues_not_count)}`koopmanEigenvalues_not_count`),
+  and each eigenvalue is simple by {name}`Ergodic.finrank_eigenspace_eq_one`.
+* *The identity.* The identity is not ergodic ({name}`TauCeti.not_ergodic_id_count`), and the
+  conclusion {name}`Ergodic.eigenspace_one_eq_span_const` fails for it: the indicator of
+  {lean}`({true} : Set Bool)` is fixed but is not constant, so the eigenvalue $`1` is not simple
+  ({forward (full := TauCeti.Examples.SwapEigenvalues.eigenspace_one_id_count_ne_span_const)}`eigenspace_one_id_count_ne_span_const`).
 -/
 
 public section
@@ -37,11 +41,12 @@ namespace TauCeti.Examples.SwapEigenvalues
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The function `1` at `true` and `-1` at `false`, which the swap changes into its negative. -/
+/-- The function $`1` at {name}`true` and $`-1` at {name}`false`, which the swap changes into its
+negative. -/
 def signFun (b : Bool) : ℂ := if b then 1 else -1
 
-/-- `-1` is an eigenvalue of the Koopman operator of the swap of two points of equal mass, with
-eigenfunction `signFun`. -/
+/-- $`-1` is an eigenvalue of the Koopman operator of the swap of two points of equal mass, with
+eigenfunction {name}`signFun`. -/
 theorem neg_one_mem_koopmanEigenvalues_not_count :
     (-1 : Circle) ∈ ergodic_not_count.koopmanEigenvalues p := by
   rw [Ergodic.mem_koopmanEigenvalues_iff, Circle.coe_neg, Circle.coe_one]
@@ -58,8 +63,8 @@ theorem neg_one_mem_koopmanEigenvalues_not_count :
       (Lp.eq_zero_iff_ae_eq_zero.1 h0)) true
     simp [signFun] at h
 
-/-- **The eigenvalues of the swap.** The Koopman eigenvalues of the swap of two points of equal
-mass are `1` and `-1`. -/
+/-- *The eigenvalues of the swap.* The Koopman eigenvalues of the swap of two points of equal
+mass are $`1` and $`-1`. -/
 theorem koopmanEigenvalues_not_count :
     (ergodic_not_count.koopmanEigenvalues p : Set Circle) = {1, -1} := by
   refine Set.Subset.antisymm (fun z hz ↦ ?_) (Set.insert_subset_iff.2
@@ -82,9 +87,9 @@ theorem koopmanEigenvalues_not_count :
   · exact .inl (Circle.ext (by simpa using h))
   · exact .inr (Circle.ext (by simpa using h))
 
-/-- **The identity is not simple at `1`.** For the identity of two points of equal mass, which is
+/-- *The identity is not simple at $`1`.* For the identity of two points of equal mass, which is
 not ergodic, the fixed vectors of the Koopman operator are not only the constants: the indicator
-of `{true}` is fixed. -/
+of {lean}`({true} : Set Bool)` is fixed. -/
 theorem eigenspace_one_id_count_ne_span_const :
     eigenspace (Lp.compMeasurePreservingₗᵢ (E := ℂ) (p := p) ℂ id
       (MeasurePreserving.id Measure.count)).toLinearMap 1 ≠

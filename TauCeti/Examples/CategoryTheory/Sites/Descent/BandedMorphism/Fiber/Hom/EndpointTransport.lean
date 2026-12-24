@@ -7,12 +7,14 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.EndpointTransport
 
+set_option doc.verso true
+
 /-!
 # Checks for the endpoint transport of the fibre morphism sheaves
 
-* On every section, transport has exactly the inverse `y`-endpoint factor and the forward
-  `X_U x`-endpoint factor.
-* The inverse sends `p` to `t^* d ≫ p ≫ t^* (X_U e⁻¹)`: both endpoint factors reverse.
+* On every section, transport has exactly the inverse $`y`-endpoint factor and the forward
+  $`X_U x`-endpoint factor.
+* The inverse sends $`p` to $`t^* d \gg p \gg t^* (X_U e^{-1})`: both endpoint factors reverse.
 * If the sections over a slice object are empty before transport, they are empty after.
 -/
 

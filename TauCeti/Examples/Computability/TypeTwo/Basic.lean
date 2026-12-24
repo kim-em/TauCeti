@@ -7,14 +7,16 @@ module
 
 import TauCeti.Computability.TypeTwo.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: joins, prefix codes and the continuity criterion
 
-The join of the constant streams `0` and `1` is the parity stream. Prefix codes of different
-lengths differ, even for the zero stream. The map sending the zero stream to `0` and every other
-stream to `1` is not continuous. The map `x ↦ (n ↦ x (x 0))` is continuous, and the prefix length
-the criterion needs at `x` is `max 1 (x 0 + 1)`: no single length serves every input. The shift is
-continuous.
+The join of the constant streams $`0` and $`1` is the parity stream. Prefix codes of different
+lengths differ, even for the zero stream. The map sending the zero stream to $`0` and every other
+stream to $`1` is not continuous. The map $`x \mapsto (n \mapsto x (x 0))` is continuous, and the
+prefix length the criterion needs at $`x` is $`\max(1, x(0) + 1)`: no single length serves every
+input. The shift is continuous.
 -/
 
 open TauCeti.TypeTwo

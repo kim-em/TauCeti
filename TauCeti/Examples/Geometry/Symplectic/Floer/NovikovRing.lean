@@ -12,31 +12,37 @@ public import TauCeti.Geometry.Symplectic.Floer.NovikovRing
 public import TauCeti.RingTheory.NovikovSeries.Flat
 public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
 
+set_option doc.verso true
+
 /-!
 # Checks for the Floer Novikov ring
 
 The flatness and homology readout checks are the integral ones. The integral Floer Novikov ring
-`Λ_ℤ` is flat over `ℤ` (`TauCeti.NovikovSeries.flat`), so singular homology with coefficients in
-`Λ_ℤ` is `Λ_ℤ ⊗[ℤ] Hₙ(X; ℤ)`. This is the readout
-`H_{i+n}(X; Λ_ℤ) ≅ H_{i+n}(X; ℤ) ⊗ Λ_ℤ` of the completed `c₁`-zero PSS comparison of
-Barraud–Damian–Humilière–Oancea over the integers. For the same reason the homology of an integral
-complex of graded matrices, such as a Morse complex, with its entries read in `Λ_ℤ`, is
-`Λ_ℤ ⊗[ℤ]` its integral homology, which is the readout
-`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero` of Floer homology over `ℤ`.
+$`\Lambda_{\mathbb{Z}}` is flat over $`\mathbb{Z}` ({name}`TauCeti.NovikovSeries.flat`), so singular
+homology with coefficients in $`\Lambda_{\mathbb{Z}}` is
+$`\Lambda_{\mathbb{Z}} \otimes_{\mathbb{Z}} H_n(X; \mathbb{Z})`. This is the readout
+$`H_{i+n}(X; \Lambda_{\mathbb{Z}}) \cong H_{i+n}(X; \mathbb{Z}) \otimes \Lambda_{\mathbb{Z}}` of the
+completed $`c_1`-zero PSS comparison of Barraud–Damian–Humilière–Oancea over the integers. For the
+same reason the homology of an integral complex of graded matrices, such as a Morse complex, with
+its entries read in $`\Lambda_{\mathbb{Z}}`, is $`\Lambda_{\mathbb{Z}} \otimes_{\mathbb{Z}}` its
+integral homology, which is the readout
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.ChainRank.BaseChange")}`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero`
+of Floer homology over $`\mathbb{Z}`.
 
-The Floer Novikov ring is completed in the direction of the valuation `ν = -ω`: a series may have
-infinitely many terms only as `ν` tends to `+∞`. On `CPⁿ⁺¹` with its Fubini–Study form, the class
-`ℓ` of a line has area `1`, so the monomial `t = e^ℓ` has `ν(t) = -1` and `t⁻¹ = e^(-ℓ)` has
-`ν(t⁻¹) = 1`. The geometric series `∑ₖ t⁻ᵏ` converges, while over nontrivial coefficients
-`∑ₖ tᵏ` does not (`TauCeti.NovikovSeries.summable_single_nsmul_pow_iff`). So
-`(1 - t⁻¹)⁻¹ = ∑ₖ t⁻ᵏ`, and `1 - t = -(1 - t⁻¹) t` is a unit as well, with inverse `-∑ₖ t⁻⁽ᵏ⁺¹⁾`
-(`TauCeti.NovikovSeries.ringInverse_one_sub_single_of_neg`). The completion in the opposite
-direction, `ν = ω`, inverts `1 - t` through `∑ₖ tᵏ` instead: the convergent expansion, not the
-unit itself, pins the direction of completion.
+The Floer Novikov ring is completed in the direction of the valuation $`\nu = -\omega`: a series may
+have infinitely many terms only as $`\nu` tends to $`+\infty`. On $`\mathbb{CP}^{n+1}` with its
+Fubini–Study form, the class $`\mathcal{l}` of a line has area $`1`, so the monomial
+$`t = e^{\mathcal{l}}` has $`\nu(t) = -1` and $`t^{-1} = e^{-\mathcal{l}}` has $`\nu(t^{-1}) = 1`.
+The geometric series $`\sum_k t^{-k}` converges, while over nontrivial coefficients $`\sum_k t^k`
+does not ({name}`TauCeti.NovikovSeries.summable_single_nsmul_pow_iff`). So
+$`(1 - t^{-1})^{-1} = \sum_k t^{-k}`, and $`1 - t = -(1 - t^{-1}) t` is a unit as well, with inverse
+$`-\sum_k t^{-(k+1)}` ({name}`TauCeti.NovikovSeries.ringInverse_one_sub_single_of_neg`). The
+completion in the opposite direction, $`\nu = \omega`, inverts $`1 - t` through $`\sum_k t^k`
+instead: the convergent expansion, not the unit itself, pins the direction of completion.
 
-The period filtration `F^a` of the Floer Novikov ring, by support in `ν ≥ a`, is separated
-(`TauCeti.NovikovSeries.iInf_periodFiltration`). For a trivial period group it is the trivial
-filtration: `F^a` is the whole ring for `a ≤ 0` and `0` for `a > 0`.
+The period filtration $`F^a` of the Floer Novikov ring, by support in $`\nu \ge a`, is separated
+({name}`TauCeti.NovikovSeries.iInf_periodFiltration`). For a trivial period group it is the trivial
+filtration: $`F^a` is the whole ring for $`a \le 0` and $`0` for $`a > 0`.
 -/
 
 public section
@@ -74,12 +80,12 @@ example {S : Type} [AddCommGroup S] (ω : S →+ ℝ) (c : S →+ ℤ) {ι : Typ
         (gradedMatrix_map_mul_map_eq_zero hMM _)).homology a :=
   gradedMatrixComplexHomologyTensorIso _ e M hM hMM a
 
-/-! ### The direction of completion
+/-! ## The direction of completion
 
-Let `γ` be a class of area `1` in the period group, such as the class of a line in `CPⁿ⁺¹` with
-its Fubini–Study form
-(`TauCeti.Floer.SphericalPeriodGroup.area_projectiveSpaceGenerator_fubiniStudyForm`), and
-`t = e^γ`. -/
+Let $`\gamma` be a class of area $`1` in the period group, such as the class of a line in
+$`\mathbb{CP}^{n+1}` with its Fubini–Study form
+({name}`TauCeti.Floer.SphericalPeriodGroup.area_projectiveSpaceGenerator_fubiniStudyForm`), and
+$`t = e^{\gamma}`. -/
 
 section Direction
 

@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Intrinsic zero-one pairing examples
 

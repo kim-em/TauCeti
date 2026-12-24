@@ -9,39 +9,48 @@ public import TauCeti.Geometry.Manifold.Boundary.Model
 public import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
 public import TauCeti.Geometry.Manifold.Morse.Examples.QuadraticWell
 public import TauCeti.Geometry.Manifold.Morse.NormalizedChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for model transport, critical Hessians and normalized Morse charts
 
-Examples on `ℝ` and on the plane `ℝ × ℝ` of the conventions behind the critical Hessian, the Morse
-index and the normalized Morse chart of a function on a manifold.
+Examples on $`\mathbb{R}` and on the plane $`\mathbb{R} \times \mathbb{R}` of the conventions behind
+the critical Hessian, the Morse index and the normalized Morse chart of a function on a manifold.
 
-* *Model transport.* For the plane with its self-model `𝓘(ℝ, ℝ × ℝ)`, the transport
-  `TauCeti.BoundarylessModel` of a boundaryless model to its vector space changes nothing: the
-  charts of the copy are the identity, and the derivative `(1, 0)` of the first coordinate, read
-  through the source-side comparison `TauCeti.BoundarylessModel.mfderiv_source`, stays `(1, 0)`.
-  The same holds for the target-side comparison `TauCeti.BoundarylessModel.mfderiv_target`. The
-  half-line model `𝓡∂ 1` has range the half-line `[0, ∞)` of `ℝ¹`, not all of `ℝ¹`, so it is not
-  boundaryless (`TauCeti.not_boundaryless_modelWithCornersEuclideanHalfSpace`) and the transport
-  does not apply to it.
-* *Complementary indices need nondegeneracy.* At a nondegenerate critical point the Morse indices
-  of `f` and `-f` add to the dimension (`manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank`,
-  in the namespace `TauCeti.IsManifoldNondegenerateCriticalPoint`).
-  For `f = 0` on `ℝ` both indices are `0`, so their sum is `0 ≠ 1`, and the critical point `0` of
-  `f` is degenerate. For `f = x²` they are `0` and `1`, with sum `1`.
-* *The normalization of the Hessian and of the Morse chart.* The critical Hessian is the second
-  derivative, with no factor `1 / 2`: for `f = x²` it is `(u, v) ↦ 2 u v`
-  (`TauCeti.criticalHessian_sq_real_apply`). A normalized Morse chart writes
-  `f = f(p) - Σ_{i<λ} yᵢ² + Σ_{i≥λ} yᵢ²`, so `x²` reads `y²` in it rather than `y² / 2`, and the
-  coordinate is not rescaled: every normalized Morse chart `ψ` of `x²` at `0` has `‖ψ x‖ = |x|`
-  (`norm_eq_abs_of_normalized_morseChart_sq`), and one exists
-  (`exists_normalized_morseChart_sq`). The halved normal form `y² / 2` would need `y = ±√2 x`.
+* _Model transport._ For the plane with its self-model
+  $`\mathcal{I}(\mathbb{R}, \mathbb{R} \times \mathbb{R})`, the transport
+  {name}`TauCeti.BoundarylessModel` of a boundaryless model to its vector space changes nothing: the
+  charts of the copy are the identity, and the derivative $`(1, 0)` of the first coordinate, read
+  through the source-side comparison {name}`TauCeti.BoundarylessModel.mfderiv_source`, stays
+  $`(1, 0)`. The same holds for the target-side comparison
+  {name}`TauCeti.BoundarylessModel.mfderiv_target`. The half-line model $`\mathcal{R}\partial 1` has
+  range the half-line $`[0, \infty)` of $`\mathbb{R}^1`, not all of $`\mathbb{R}^1`, so it is not
+  boundaryless ({name}`TauCeti.not_boundaryless_modelWithCornersEuclideanHalfSpace`) and the
+  transport does not apply to it.
+* _Complementary indices need nondegeneracy._ At a nondegenerate critical point the Morse indices of
+  $`f` and $`-f` add to the dimension
+  ({name (full := TauCeti.IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank)}`manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank`,
+  in the namespace {name}`TauCeti.IsManifoldNondegenerateCriticalPoint`). For $`f = 0` on
+  $`\mathbb{R}` both indices are $`0`, so their sum is $`0 \ne 1`, and the critical point $`0` of
+  $`f` is degenerate. For $`f = x^2` they are $`0` and $`1`, with sum $`1`.
+* _The normalization of the Hessian and of the Morse chart._ The critical Hessian is the second
+  derivative, with no factor $`1 / 2`: for $`f = x^2` it is $`(u, v) \mapsto 2 u v`
+  ({name}`TauCeti.criticalHessian_sq_real_apply`). A normalized Morse chart writes
+  $`f = f(p) - \sum_{i<\lambda} y_i^2 + \sum_{i\ge\lambda} y_i^2`, so $`x^2` reads $`y^2` in it
+  rather than $`y^2 / 2`, and the coordinate is not rescaled: every normalized Morse chart $`\psi`
+  of $`x^2` at $`0` has $`\|\psi x\| = |x|`
+  ({forward (full := TauCeti.Examples.MorseCriticalHessian.norm_eq_abs_of_normalized_morseChart_sq)}`norm_eq_abs_of_normalized_morseChart_sq`),
+  and one exists
+  ({forward (full := TauCeti.Examples.MorseCriticalHessian.exists_normalized_morseChart_sq)}`exists_normalized_morseChart_sq`).
+  The halved normal form $`y^2 / 2` would need $`y = \pm\sqrt{2} x`.
 
 ## References
 
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 5.3 (the Morse lemma in the normalization used here).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §2, Lemma 2.2.
 -/
 
@@ -118,10 +127,10 @@ example : manifoldMorseIndex 𝓘(ℝ, ℝ) (fun x : ℝ ↦ -x ^ 2) 0 +
 example : criticalHessian 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2) 0 1 1 = 2 :=
   (criticalHessian_sq_real_apply 0 1 1).trans (by norm_num)
 
-/-- **A normalized Morse chart of `x²` at `0` does not rescale.** The Morse index of `x²` at `0`
-is `0`, so the normal form `x² = 0² + Σ_{i<λ} -(yᵢ)² + Σ_{i≥λ} (yᵢ)²` of
-`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart` reads `x² = ‖y‖²`, and
-the coordinate `y = ψ x` has `‖ψ x‖ = |x|`. -/
+/-- *A normalized Morse chart of $`x^2` at $`0` does not rescale.* The Morse index of $`x^2` at $`0`
+is $`0`, so the normal form $`x^2 = 0^2 + \sum_{i<\lambda} -(y_i)^2 + \sum_{i\ge\lambda} (y_i)^2` of
+{name}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart` reads
+$`x^2 = \|y\|^2`, and the coordinate $`y = \psi x` has {lean}`‖ψ x‖ = |x|`. -/
 theorem norm_eq_abs_of_normalized_morseChart_sq
     {ψ : ℝ → EuclideanSpace ℝ (Fin (finrank ℝ ℝ))} {x : ℝ}
     (h : x ^ 2 = (0 : ℝ) ^ 2 + ∑ i, (if i.val < manifoldMorseIndex 𝓘(ℝ, ℝ)
@@ -132,9 +141,9 @@ theorem norm_eq_abs_of_normalized_morseChart_sq
   rw [← sq_eq_sq₀ (norm_nonneg _) (abs_nonneg x), sq_abs, h, EuclideanSpace.norm_sq_eq]
   simp
 
-/-- **The normalized Morse chart of `x²` at its minimum.** There is a normalized Morse chart `ψ`
-of `x ↦ x²` at `0` in which `x² = ‖ψ x‖²` on the whole source, so that `‖ψ x‖ = |x|`: the
-function reads `y²`, not `y² / 2`. -/
+/-- *The normalized Morse chart of $`x^2` at its minimum.* There is a normalized Morse chart $`\psi`
+of $`x \mapsto x^2` at $`0` in which $`x^2 = \|\psi x\|^2` on the whole source, so that
+$`\|\psi x\| = |x|`: the function reads $`y^2`, not $`y^2 / 2`. -/
 theorem exists_normalized_morseChart_sq :
     ∃ ψ : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin (finrank ℝ ℝ))) ℝ
         (EuclideanSpace ℝ (Fin (finrank ℝ ℝ))) ∞,

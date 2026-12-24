@@ -7,18 +7,21 @@ module
 
 import TauCeti.Combinatorics.Digraph.Ear
 
+set_option doc.verso true
+
 /-!
 # Directed ear decomposition examples
 
 Concrete examples exercising directed ear decompositions across networks and digraphs:
 
-1. An isolated single-vertex network on `Unit`, decomposed by zero ears (`length = 0`).
-2. A single-vertex network on `Unit` with two parallel loops (`Bool`), decomposed by two closed
-   ears of length one (`length = 2`).
-3. A two-vertex network on `Bool` with two parallel arrows `false → true` and one return arrow
-   `true → false`, admitting a cycle-starting ear decomposition.
-4. A strongly connected three-vertex digraph on `Fin 3` with a chord and a self-loop, yielding a
-   cycle-starting ear decomposition in which every directed edge (including the loop) belongs to a
+1. An isolated single-vertex network on {name}`Unit`, decomposed by zero ears
+   ($`\operatorname{length} = 0`).
+2. A single-vertex network on {name}`Unit` with two parallel loops ({name}`Bool`), decomposed by two
+   closed ears of length one ($`\operatorname{length} = 2`).
+3. A two-vertex network on {name}`Bool` with two parallel arrows {lean}`false → true` and one return
+   arrow {lean}`true → false`, admitting a cycle-starting ear decomposition.
+4. A strongly connected three-vertex digraph on {lean}`Fin 3` with a chord and a self-loop, yielding
+   a cycle-starting ear decomposition in which every directed edge (including the loop) belongs to a
    unique ear.
 -/
 

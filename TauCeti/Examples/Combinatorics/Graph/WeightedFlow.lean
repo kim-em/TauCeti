@@ -9,6 +9,8 @@ import Mathlib.Tactic.FinCases
 public import TauCeti.Combinatorics.Graph.Connectivity.Flow.Basic
 public import TauCeti.Combinatorics.Graph.Union
 
+set_option doc.verso true
+
 /-!
 # A bidirected flow on a weighted multigraph
 
@@ -36,7 +38,7 @@ private def loopPart : Graph (Fin 2) Edge := Graph.bouquet 0 {2}
 private theorem edgeSets_disjoint : Disjoint E(parallelPart) E(loopPart) := by
   simp [parallelPart, loopPart]
 
-/-- The two-vertex multigraph with parallel edges `0` and `1`, and loop `2` at vertex `0`. -/
+/-- The two-vertex multigraph with parallel edges $`0` and $`1`, and loop $`2` at vertex $`0`. -/
 def graph : Graph (Fin 2) Edge :=
   (Graph.Compatible.of_disjoint_edgeSet edgeSets_disjoint).union
 

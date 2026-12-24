@@ -8,14 +8,18 @@ module
 public import TauCeti.CategoryTheory.Preadditive.LeftPerfect.Free
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Semiperfect
 
-/-!
-# Tests: perfectness of linear `A_∞` and of the arrow category `0 ⟶ 1`
+set_option doc.verso true
 
-* Linear `A_∞`, the `k`-linearization `Free k ℕ` of the order `0 ⟶ 1 ⟶ 2 ⟶ ⋯`, is semilocal and
-  right perfect but not left perfect, and the Bass module of its arrows `i ⟶ i + 1` is a nonzero
-  module `B` with `J · B = B`.
-* The `k`-linearization `Free k (Fin 2)` of the arrow `0 ⟶ 1` is perfect on both sides, and its
-  finitely generated projective modules form a Krull–Schmidt category.
+/-!
+# Tests: perfectness of linear $`A_{\infty}` and of the arrow category $`0 \longrightarrow 1`
+
+* Linear $`A_{\infty}`, the $`k`-linearization {forward_lean (ns := CategoryTheory)}`Free k ℕ` of
+  the order $`0 \longrightarrow 1 \longrightarrow 2 \longrightarrow \cdots`, is semilocal and
+  right perfect but not left perfect, and the Bass module of its arrows $`i \longrightarrow i + 1`
+  is a nonzero module $`B` with $`J \cdot B = B`.
+* The $`k`-linearization {forward_lean (ns := CategoryTheory)}`Free k (Fin 2)` of the arrow
+  $`0 \longrightarrow 1` is perfect on both sides, and its finitely generated projective modules
+  form a Krull–Schmidt category.
 -/
 
 public section

@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Convex.LinearProgramming.Duality
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of optimality and unboundedness in linear programming
 
-On the unit simplex the cost vector `(1, 2)` gives value one at the vertex `(1, 0)`.
-The dual witness `y = 1` certifies optimality by weak duality. On the nonnegative diagonal
-the cost vector `(-1, 0)` instead decreases without bound, and the dual is infeasible.
+On the unit simplex the cost vector $`(1, 2)` gives value one at the vertex $`(1, 0)`.
+The dual witness $`y = 1` certifies optimality by weak duality. On the nonnegative diagonal
+the cost vector $`(-1, 0)` instead decreases without bound, and the dual is infeasible.
 -/
 
 @[expose] public section
@@ -32,8 +34,8 @@ def cost : Fin 2 → ℝ := ![1, 2]
 /-- The first coordinate vertex of the unit simplex. -/
 def vertex : Fin 2 → ℝ := ![1, 0]
 
-/-- The feasible witnesses `(1,0)` and `1` have common value one and satisfy both slackness
-equations for the unit simplex with cost `(1,2)`. -/
+/-- The feasible witnesses $`(1,0)` and $`1` have common value one and satisfy both slackness
+equations for the unit simplex with cost $`(1,2)`. -/
 theorem vertex_certificate :
     0 ≤ vertex ∧ sumRow *ᵥ vertex = 1 ∧
     sumRowᵀ *ᵥ (1 : Fin 1 → ℝ) ≤ cost ∧
@@ -64,8 +66,8 @@ def differenceRow : Matrix (Fin 1) (Fin 2) ℝ := fun _ ↦ ![1, -1]
 /-- The objective on the diagonal is the negative of its first coordinate. -/
 def negativeCost : Fin 2 → ℝ := ![-1, 0]
 
-/-- The ray `(t,t)`, `t ≥ 0`, is primal feasible with objective `-t`. Its dual would require
-`0 ≤ y ≤ -1`. -/
+/-- The ray $`(t,t)`, $`t \ge 0`, is primal feasible with objective $`-t`. Its dual would require
+$`0 \le y \le -1`. -/
 theorem diagonal_unbounded_and_dual_infeasible :
     (∀ B : ℝ, ∃ x : Fin 2 → ℝ, 0 ≤ x ∧ differenceRow *ᵥ x = 0 ∧ negativeCost ⬝ᵥ x < B) ∧
     ¬ ∃ y : Fin 1 → ℝ, differenceRowᵀ *ᵥ y ≤ negativeCost := by

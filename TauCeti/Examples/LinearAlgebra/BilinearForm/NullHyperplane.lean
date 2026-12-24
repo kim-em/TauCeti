@@ -10,15 +10,19 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.LinearAlgebra.BilinearForm.NullHyperplane
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
+set_option doc.verso true
+
 /-!
 # Orthogonal subspaces and null hyperplanes: checks
 
-* In `diag(−1, −1, 1, 1)` the span of `e₀ + e₂` and `e₁ + e₃` is totally null of dimension two.
-* `diag(−1, 1, 1)` has indices `(p, q) = (2, 1)`. For `ξ = dx` (the coordinate `x₁`),
-  `ξ^♯ = e₁` has square `1` and `ker dx` has indices `(1, 1) = (p − 1, q)`; for `ξ = dt` (the
-  coordinate `x₀`), `ξ^♯ = −e₀` has square `−1` and `ker dt` has indices `(2, 0) = (p, q − 1)`.
-* In `diag(−1, 1)` the null line `W = ℝ (1, 1)` has `W^⊥ = W`, so `dim W + dim W^⊥ = 2` while
-  `W + W^⊥ ≠ ℝ²`.
+* In $`\operatorname{diag}(-1, -1, 1, 1)` the span of $`e_0 + e_2` and $`e_1 + e_3` is totally null
+  of dimension two.
+* $`\operatorname{diag}(-1, 1, 1)` has indices $`(p, q) = (2, 1)`. For $`\xi = dx` (the coordinate
+  $`x_1`), $`\xi^\sharp = e_1` has square $`1` and $`\ker dx` has indices $`(1, 1) = (p - 1, q)`;
+  for $`\xi = dt` (the coordinate $`x_0`), $`\xi^\sharp = -e_0` has square $`-1` and $`\ker dt` has
+  indices $`(2, 0) = (p, q - 1)`.
+* In $`\operatorname{diag}(-1, 1)` the null line $`W = \mathbb{R} (1, 1)` has $`W^\perp = W`, so
+  $`\dim W + \dim W^\perp = 2` while $`W + W^\perp \neq \mathbb{R}^2`.
 -/
 
 public noncomputable section
@@ -27,7 +31,7 @@ open LinearMap.BilinForm Module
 
 namespace TauCeti.Examples.NullHyperplane
 
-/-- The diagonal form with entries `w`. -/
+/-- The diagonal form with entries {lean}`w`. -/
 abbrev diagForm {n : ℕ} (w : Fin n → ℝ) : LinearMap.BilinForm ℝ (Fin n → ℝ) :=
   Matrix.toLinearMap₂' ℝ (Matrix.diagonal w)
 

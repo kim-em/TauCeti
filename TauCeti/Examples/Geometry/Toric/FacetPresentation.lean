@@ -9,58 +9,67 @@ public import TauCeti.Geometry.Toric.Delzant.Interior
 public import TauCeti.Geometry.Toric.Delzant.Interval
 
 import TauCeti.Analysis.Normed.Module.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: facet presentations of intervals, points and half-lines
 
-A facet presentation in an integral lattice `i : N →+ V` lists inward normals `u j ∈ N` and
-support constants `c j`, and cuts out `Δ = {x ∈ V* | c j ≤ ⟨x, u j⟩}`
-(`TauCeti.Toric.facetPolyhedron`). It is Delzant (`TauCeti.Toric.IsDelzant`) when `Δ` is bounded,
-the active normals at every vertex form a basis of `N`, and each facet is the only one active at
-some point of `Δ`. This file works out, on the line `ℝ` with its lattice `ℤ` and in rank zero,
-which of these conditions separate genuine Delzant presentations from presentations of the same
-region that are not.
+A facet presentation in an integral lattice $`i : N \to V` (an additive group homomorphism) lists
+inward normals $`u j \in N` and support constants $`c j`, and cuts out
+$`\Delta = \{x \in V^* \mid c j \le \langle x, u j \rangle\}`
+({name}`TauCeti.Toric.facetPolyhedron`). It is Delzant ({name}`TauCeti.Toric.IsDelzant`) when
+$`\Delta` is bounded, the active normals at every vertex form a basis of $`N`, and each facet is the
+only one active at some point of $`\Delta`. This file works out, on the line $`\mathbb{R}` with its
+lattice $`\mathbb{Z}` and in rank zero, which of these conditions separate genuine Delzant
+presentations from presentations of the same region that are not.
 
-* **Translation.** The normals `1, -1` with supports `0, -1` give `[0, 1]`
-  (`TauCeti.Toric.mem_facetPolyhedron_interval_iff`), a Delzant polytope
-  (`TauCeti.Toric.isDelzant_interval`) whose interior is `(0, 1)`
-  (`TauCeti.Examples.FacetPresentation.interior_unitInterval`); at each endpoint the one active
-  normal is a basis of `ℤ` (`TauCeti.Examples.FacetPresentation.isSmoothVertex_unitInterval_zero`,
-  `TauCeti.Examples.FacetPresentation.isSmoothVertex_unitInterval_one`). Translating by `2`
-  changes the supports to `2, -3` and gives `[2, 3]`, again Delzant
-  (`TauCeti.Examples.FacetPresentation.isDelzant_translatedInterval`). Changing only the second
-  support to `-2` gives `[0, 2]`, which is no translate of `[0, 1]`
-  (`TauCeti.Examples.FacetPresentation.facetPolyhedron_ne_vadd_unitInterval`).
-* **Rank zero and the empty list.** In rank zero, in the integral lattice `ℤ⁰ ⊆ ℝ⁰`
-  (`TauCeti.Toric.isIntegralLattice_intCast 0`), the empty presentation cuts out the single point
-  of `(ℝ⁰)*` and is Delzant, with the empty active list and the empty basis of `ℤ⁰`, and its
-  interior is that point (`TauCeti.Examples.FacetPresentation.isDelzant_rankZero`,
-  `TauCeti.Examples.FacetPresentation.interior_rankZero`). On the line the empty list cuts out all
-  of `ℝ*`, which is unbounded, so a finite presentation need not describe a polytope
-  (`TauCeti.Examples.FacetPresentation.not_isDelzant_empty`).
-* **Doubled normals.** The normals `2, -2` with supports `0, -2` cut out the same interval
-  `[0, 1]`, but the active normal `2` at the endpoint `0` is not a basis of `ℤ`
-  (`TauCeti.Examples.FacetPresentation.not_isSmoothVertex_doubled`), so this presentation is not
-  Delzant (`TauCeti.Examples.FacetPresentation.not_isDelzant_doubled`).
-* **A duplicated facet.** The normals `1, 1, -1` with supports `0, 0, -1` cut out `[0, 1]` too,
-  but two constraints are active at `0`, one more than the rank of `ℤ`, so `0` is not a smooth
-  vertex, and the first facet is active at no point without the second
-  (`TauCeti.Examples.FacetPresentation.not_isSmoothVertex_duplicated`,
-  `TauCeti.Examples.FacetPresentation.not_isDelzant_duplicated`).
-* **No interior.** The normals `1, -1` with both supports `0` cut out the point `{0}`, which has
-  empty interior in `ℝ*`; since a Delzant polytope has nonempty interior
-  (`TauCeti.Toric.IsDelzant.interior_nonempty`), it is not Delzant
-  (`TauCeti.Examples.FacetPresentation.not_isDelzant_point`).
-* **No compactness.** The single inequality `0 ≤ x` cuts out the half-line `[0, ∞)`, which is
+* *Translation.* The normals $`1, -1` with supports $`0, -1` give $`[0, 1]`
+  ({name}`TauCeti.Toric.mem_facetPolyhedron_interval_iff`), a Delzant polytope
+  ({name}`TauCeti.Toric.isDelzant_interval`) whose interior is $`(0, 1)`
+  ({forward}`TauCeti.Examples.FacetPresentation.interior_unitInterval`); at each endpoint the one
+  active normal is a basis of $`\mathbb{Z}`
+  ({forward}`TauCeti.Examples.FacetPresentation.isSmoothVertex_unitInterval_zero`,
+  {forward}`TauCeti.Examples.FacetPresentation.isSmoothVertex_unitInterval_one`). Translating by
+  $`2` changes the supports to $`2, -3` and gives $`[2, 3]`, again Delzant
+  ({forward}`TauCeti.Examples.FacetPresentation.isDelzant_translatedInterval`). Changing only the
+  second support to $`-2` gives $`[0, 2]`, which is no translate of $`[0, 1]`
+  ({forward}`TauCeti.Examples.FacetPresentation.facetPolyhedron_ne_vadd_unitInterval`).
+* *Rank zero and the empty list.* In rank zero, in the integral lattice
+  $`\mathbb{Z}^0 \subseteq \mathbb{R}^0`
+  ({name (scope := "TauCeti.Geometry.Toric.Algebraic.Lattice.Basic")}`TauCeti.Toric.isIntegralLattice_intCast`
+  at $`n = 0`), the empty presentation cuts out the single
+  point of $`(\mathbb{R}^0)^*` and is Delzant, with the empty active list and the empty basis of
+  $`\mathbb{Z}^0`, and its interior is that point
+  ({forward}`TauCeti.Examples.FacetPresentation.isDelzant_rankZero`,
+  {forward}`TauCeti.Examples.FacetPresentation.interior_rankZero`). On the line the empty list cuts
+  out all of $`\mathbb{R}^*`, which is unbounded, so a finite presentation need not describe a
+  polytope ({forward}`TauCeti.Examples.FacetPresentation.not_isDelzant_empty`).
+* *Doubled normals.* The normals $`2, -2` with supports $`0, -2` cut out the same interval
+  $`[0, 1]`, but the active normal $`2` at the endpoint $`0` is not a basis of $`\mathbb{Z}`
+  ({forward}`TauCeti.Examples.FacetPresentation.not_isSmoothVertex_doubled`), so this presentation
+  is not Delzant ({forward}`TauCeti.Examples.FacetPresentation.not_isDelzant_doubled`).
+* *A duplicated facet.* The normals $`1, 1, -1` with supports $`0, 0, -1` cut out $`[0, 1]` too, but
+  two constraints are active at $`0`, one more than the rank of $`\mathbb{Z}`, so $`0` is not a
+  smooth vertex, and the first facet is active at no point without the second
+  ({forward}`TauCeti.Examples.FacetPresentation.not_isSmoothVertex_duplicated`,
+  {forward}`TauCeti.Examples.FacetPresentation.not_isDelzant_duplicated`).
+* *No interior.* The normals $`1, -1` with both supports $`0` cut out the point $`\{0\}`, which has
+  empty interior in $`\mathbb{R}^*`; since a Delzant polytope has nonempty interior
+  ({name}`TauCeti.Toric.IsDelzant.interior_nonempty`), it is not Delzant
+  ({forward}`TauCeti.Examples.FacetPresentation.not_isDelzant_point`).
+* *No compactness.* The single inequality $`0 \le x` cuts out the half-line $`[0, \infty)`, which is
   unbounded, so it is not Delzant
-  (`TauCeti.Examples.FacetPresentation.not_isDelzant_halfLine`).
+  ({forward}`TauCeti.Examples.FacetPresentation.not_isDelzant_halfLine`).
 
-Points of `ℝ* = StrongDual ℝ ℝ` are read through their value `x 1` at `1`; a functional on `ℝ`
-is determined by it (`ContinuousLinearMap.ext_ring_iff`).
+Points of $`\mathbb{R}^* = \operatorname{StrongDual}(\mathbb{R}, \mathbb{R})` are read through their
+value $`x(1)` at $`1`; a functional on $`\mathbb{R}` is determined by it
+({name}`ContinuousLinearMap.ext_ring_iff`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Definition 28.1 and Section 28.
 -/
 
@@ -80,16 +89,16 @@ local notation "ι₀" => AddMonoidHom.compLeft (Int.castAddHom ℝ) (Fin 0)
 
 /-! ### The interval and its translates -/
 
-/-- At the endpoint `0` of `[0, 1]` the active normal `1` is a basis of `ℤ`. -/
+/-- At the endpoint $`0` of $`[0, 1]` the active normal $`1` is a basis of $`\mathbb{Z}`. -/
 theorem isSmoothVertex_unitInterval_zero : IsSmoothVertex ι₁ ![1, -1] ![0, -1] 0 :=
   isSmoothVertex_interval_of_activeSet_eq (activeSet_interval_of_eq_zero one_ne_zero (by simp))
 
-/-- At the endpoint `1` of `[0, 1]` the active normal `-1` is a basis of `ℤ`. -/
+/-- At the endpoint $`1` of $`[0, 1]` the active normal $`-1` is a basis of $`\mathbb{Z}`. -/
 theorem isSmoothVertex_unitInterval_one :
     IsSmoothVertex ι₁ ![1, -1] ![0, -1] (ContinuousLinearMap.id ℝ ℝ) :=
   isSmoothVertex_interval_of_activeSet_eq (activeSet_interval_of_eq one_ne_zero (by simp))
 
-/-- The interior of `[0, 1]` in `ℝ*` is `(0, 1)`. -/
+/-- The interior of $`[0, 1]` in $`\mathbb{R}^*` is $`(0, 1)`. -/
 theorem interior_unitInterval :
     interior (facetPolyhedron ι₁ ![1, -1] ![0, -1]) = {x | x 1 ∈ Ioo 0 1} := by
   rw [interior_facetPolyhedron
@@ -97,7 +106,7 @@ theorem interior_unitInterval :
   ext x
   simp [Fin.forall_fin_two, neg_lt_neg_iff]
 
-/-- Translating `[0, 1]` by `2` changes the supports `0, -1` to `2, -3`. -/
+/-- Translating $`[0, 1]` by $`2` changes the supports $`0, -1` to $`2, -3`. -/
 theorem facetPolyhedron_translatedInterval :
     facetPolyhedron ι₁ ![1, -1] ![2, -3] =
       (2 • ContinuousLinearMap.id ℝ ℝ) +ᵥ facetPolyhedron ι₁ ![1, -1] ![0, -1] := by
@@ -106,12 +115,12 @@ theorem facetPolyhedron_translatedInterval :
   ext j
   fin_cases j <;> norm_num
 
-/-- The translated presentation cuts out `[2, 3]`. -/
+/-- The translated presentation cuts out $`[2, 3]`. -/
 theorem mem_translatedInterval_iff {x : StrongDual ℝ ℝ} :
     x ∈ facetPolyhedron ι₁ ![1, -1] ![2, -3] ↔ x 1 ∈ Icc 2 3 := by
   simp [Fin.forall_fin_two]
 
-/-- The translate `[2, 3]` is again a Delzant polytope. -/
+/-- The translate $`[2, 3]` is again a Delzant polytope. -/
 theorem isDelzant_translatedInterval : IsDelzant ι₁ ![1, -1] ![2, -3] := by
   have h := (isDelzant_add_iff (i := ι₁) (u := ![1, -1]) (c := ![0, -1])
     (2 • ContinuousLinearMap.id ℝ ℝ)).2 (isDelzant_interval one_pos)
@@ -119,9 +128,9 @@ theorem isDelzant_translatedInterval : IsDelzant ι₁ ![1, -1] ![2, -3] := by
   ext j
   fin_cases j <;> norm_num
 
-/-- **Changing one support constant is not a translation.** The normals `1, -1` with supports
-`0, -2` cut out `[0, 2]`, which is no translate of `[0, 1]`: it contains two points at distance
-`2`. -/
+/-- *Changing one support constant is not a translation.* The normals $`1, -1` with supports
+$`0, -2` cut out $`[0, 2]`, which is no translate of $`[0, 1]`: it contains two points at distance
+$`2`. -/
 theorem facetPolyhedron_ne_vadd_unitInterval (y : StrongDual ℝ ℝ) :
     facetPolyhedron ι₁ ![1, -1] ![0, -2] ≠
       y +ᵥ facetPolyhedron ι₁ ![1, -1] ![0, -1] := by
@@ -137,15 +146,15 @@ theorem facetPolyhedron_ne_vadd_unitInterval (y : StrongDual ℝ ℝ) :
 
 /-! ### Rank zero and the empty presentation -/
 
-/-- In rank zero the empty presentation cuts out the unique point of `(ℝ⁰)*`. -/
+/-- In rank zero the empty presentation cuts out the unique point of $`(\mathbb{R}^0)^*`. -/
 theorem facetPolyhedron_rankZero :
     facetPolyhedron ι₀ (![] : Fin 0 → Fin 0 → ℤ) ![] = {0} := by
   ext x
   simp [Subsingleton.elim x 0]
 
-/-- **The rank-zero empty presentation is Delzant.** Its polyhedron is a point, compact, its only
-vertex has no active constraint, and the empty family is a basis of `ℤ⁰`; irredundancy is vacuous
-since there are no facets. -/
+/-- *The rank-zero empty presentation is Delzant.* Its polyhedron is a point, compact, its only
+vertex has no active constraint, and the empty family is a basis of $`\mathbb{Z}^0`; irredundancy is
+vacuous since there are no facets. -/
 theorem isDelzant_rankZero : IsDelzant ι₀ (![] : Fin 0 → Fin 0 → ℤ) ![] := by
   refine ⟨?_, fun x _ ↦ isSmoothVertex_def.2 ⟨Module.Basis.empty _, fun j ↦ j.val.elim0⟩,
     fun j ↦ j.elim0⟩
@@ -165,14 +174,14 @@ theorem interior_rankZero :
   ext x
   simp [Subsingleton.elim x 0]
 
-/-- On the line the empty presentation cuts out all of `ℝ*`. -/
+/-- On the line the empty presentation cuts out all of $`\mathbb{R}^*`. -/
 theorem facetPolyhedron_empty :
     facetPolyhedron ι₁ (![] : Fin 0 → ℤ) ![] = univ := by
   ext x
   simp
 
-/-- **A finite presentation need not be bounded.** On the line the empty presentation cuts out all
-of `ℝ*`, which is unbounded, so it is not Delzant. -/
+/-- *A finite presentation need not be bounded.* On the line the empty presentation cuts out all
+of $`\mathbb{R}^*`, which is unbounded, so it is not Delzant. -/
 theorem not_isDelzant_empty : ¬IsDelzant ι₁ (![] : Fin 0 → ℤ) ![] := fun h ↦ by
   have : Nontrivial (StrongDual ℝ ℝ) :=
     ⟨⟨ContinuousLinearMap.id ℝ ℝ, 0, fun h ↦ by simpa using congrArg (· 1) h⟩⟩
@@ -180,28 +189,28 @@ theorem not_isDelzant_empty : ¬IsDelzant ι₁ (![] : Fin 0 → ℤ) ![] := fun
 
 /-! ### Doubled normals -/
 
-/-- The normals `2, -2` with supports `0, -2` are the normals `1, -1` with supports `0, -1`, both
-labelled `2`. -/
+/-- The normals $`2, -2` with supports $`0, -2` are the normals $`1, -1` with supports $`0, -1`,
+both labelled $`2`. -/
 private theorem doubled_eq :
     (![2, -2] : Fin 2 → ℤ) = (fun j ↦ (fun _ ↦ 2 : Fin 2 → ℕ) j • ![1, -1] j) ∧
       (![0, -2] : Fin 2 → ℝ) = (fun j ↦ ((fun _ ↦ 2 : Fin 2 → ℕ) j : ℝ) * ![0, -1] j) := by
   constructor <;> ext j <;> fin_cases j <;> norm_num
 
-/-- The normals `2, -2` with supports `0, -2` cut out the same interval `[0, 1]`. -/
+/-- The normals $`2, -2` with supports $`0, -2` cut out the same interval $`[0, 1]`. -/
 theorem facetPolyhedron_doubled :
     facetPolyhedron ι₁ ![2, -2] ![0, -2] =
       facetPolyhedron ι₁ ![1, -1] ![0, -1] := by
   rw [doubled_eq.1, doubled_eq.2]
   exact facetPolyhedron_nsmul fun _ ↦ two_ne_zero
 
-/-- **Doubled normals fail the integral basis test.** At the endpoint `0` of `[0, 1]` the active
-normal `2` of the doubled presentation is not a basis of `ℤ`. -/
+/-- *Doubled normals fail the integral basis test.* At the endpoint $`0` of $`[0, 1]` the active
+normal $`2` of the doubled presentation is not a basis of $`\mathbb{Z}`. -/
 theorem not_isSmoothVertex_doubled : ¬IsSmoothVertex ι₁ ![2, -2] ![0, -2] 0 := by
   rw [doubled_eq.1, doubled_eq.2, isSmoothVertex_nsmul_iff fun _ ↦ two_ne_zero]
   rintro ⟨h, -⟩
   exact absurd (h 0 (by simp)) (by norm_num)
 
-/-- The doubled presentation of `[0, 1]` is not Delzant. -/
+/-- The doubled presentation of $`[0, 1]` is not Delzant. -/
 theorem not_isDelzant_doubled : ¬IsDelzant ι₁ ![2, -2] ![0, -2] := by
   rw [doubled_eq.1, doubled_eq.2, isDelzant_nsmul_iff fun _ ↦ two_ne_zero]
   rintro ⟨h, -⟩
@@ -209,26 +218,26 @@ theorem not_isDelzant_doubled : ¬IsDelzant ι₁ ![2, -2] ![0, -2] := by
 
 /-! ### A duplicated facet -/
 
-/-- The normals `1, 1, -1` with supports `0, 0, -1` cut out the interval `[0, 1]`. -/
+/-- The normals $`1, 1, -1` with supports $`0, 0, -1` cut out the interval $`[0, 1]`. -/
 theorem mem_duplicated_iff {x : StrongDual ℝ ℝ} :
     x ∈ facetPolyhedron ι₁ ![1, 1, -1] ![0, 0, -1] ↔ x 1 ∈ Icc 0 1 := by
   simp [Fin.forall_fin_succ]
 
-/-- At `0`, both copies of the facet `x = 0` are active. -/
+/-- At $`0`, both copies of the facet $`x = 0` are active. -/
 theorem activeSet_duplicated_zero :
     activeSet (facetPairing ι₁ ![1, 1, -1]) ![0, 0, -1] 0 = {0, 1} := by
   ext j
   fin_cases j <;> simp
 
-/-- **A duplicated facet fails the exact active-facet count.** Two constraints are active at the
-endpoint `0`, one more than the rank of `ℤ`, so `0` is not a smooth vertex. -/
+/-- *A duplicated facet fails the exact active-facet count.* Two constraints are active at the
+endpoint $`0`, one more than the rank of $`\mathbb{Z}`, so $`0` is not a smooth vertex. -/
 theorem not_isSmoothVertex_duplicated : ¬IsSmoothVertex ι₁ ![1, 1, -1] ![0, 0, -1] 0 := by
   intro h
   have := h.ncard_activeSet
   rw [activeSet_duplicated_zero, ncard_pair (by decide), Module.finrank_self] at this
   exact absurd this (by norm_num)
 
-/-- The presentation with a duplicated facet is not Delzant: the first copy of the facet `x = 0`
+/-- The presentation with a duplicated facet is not Delzant: the first copy of the facet $`x = 0`
 is never the only active constraint. -/
 theorem not_isDelzant_duplicated : ¬IsDelzant ι₁ ![1, 1, -1] ![0, 0, -1] := by
   rintro ⟨-, -, hirr⟩
@@ -242,30 +251,30 @@ theorem not_isDelzant_duplicated : ¬IsDelzant ι₁ ![1, 1, -1] ![0, 0, -1] := 
 
 /-! ### No interior and no compactness -/
 
-/-- The normals `1, -1` with both supports `0` cut out the point `{0}`. -/
+/-- The normals $`1, -1` with both supports $`0` cut out the point $`\{0\}`. -/
 theorem facetPolyhedron_point : facetPolyhedron ι₁ ![1, -1] ![0, 0] = {0} := by
   ext x
   rw [mem_singleton_iff, ContinuousLinearMap.ext_ring_iff]
   simp only [mem_facetPolyhedron, Fin.forall_fin_two]
   simpa using ⟨fun h ↦ le_antisymm h.2 h.1, fun h ↦ ⟨h.ge, h.le⟩⟩
 
-/-- The point `{0}` has empty interior in `ℝ*`. -/
+/-- The point $`\{0\}` has empty interior in $`\mathbb{R}^*`. -/
 theorem interior_point : interior (facetPolyhedron ι₁ ![1, -1] ![0, 0]) = ∅ := by
   rw [facetPolyhedron_point, interior_singleton]
 
-/-- **A presentation without interior is not Delzant.** The point `{0}` cut out by the normals
-`1, -1` with supports `0, 0` is compact, but it has empty interior, whereas a Delzant polytope has
+/-- *A presentation without interior is not Delzant.* The point $`\{0\}` cut out by the normals
+$`1, -1` with supports $`0, 0` is compact, but it has empty interior, whereas a Delzant polytope has
 nonempty interior. -/
 theorem not_isDelzant_point : ¬IsDelzant ι₁ ![1, -1] ![0, 0] := fun h ↦ by
   simpa [interior_point] using h.interior_nonempty Int.cast_injective
 
-/-- The single inequality `0 ≤ x` cuts out the half-line `[0, ∞)`. -/
+/-- The single inequality $`0 \le x` cuts out the half-line $`[0, \infty)`. -/
 theorem mem_halfLine_iff {x : StrongDual ℝ ℝ} :
     x ∈ facetPolyhedron ι₁ ![1] ![0] ↔ 0 ≤ x 1 := by
   simp
 
-/-- **A presentation without compactness is not Delzant.** The half-line `[0, ∞)` cut out by the
-single inequality `0 ≤ x` is unbounded. -/
+/-- *A presentation without compactness is not Delzant.* The half-line $`[0, \infty)` cut out by the
+single inequality $`0 \le x` is unbounded. -/
 theorem not_isDelzant_halfLine : ¬IsDelzant ι₁ ![1] ![0] := by
   rintro ⟨hb, -, -⟩
   -- The half-line contains the strict half-space `{x | 0 < x 1}`, which is unbounded.

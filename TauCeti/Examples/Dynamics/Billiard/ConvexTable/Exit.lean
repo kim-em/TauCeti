@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.Exit
 
+set_option doc.verso true
+
 /-!
 # Exit points on the unit circle: checks
 
-Checks for `TauCeti.ConvexTable.exitParam` on the unit circle `s ↦ exp(is)`, the convex table
-`TauCeti.ConvexTable.circle 1` of perimeter `2π`: leaving `γ(0) = 1` at the angle `π/2` the ball
-exits at the antipodal point `s₁ = π`, and at the angle `π/3` it exits at `s₁ = 2π/3`.
+Checks for {name}`TauCeti.ConvexTable.exitParam` on the unit circle $`s \mapsto \exp(is)`, the
+convex table {lean}`TauCeti.ConvexTable.circle 1` of perimeter $`2\pi`: leaving $`\gamma(0) = 1` at
+the angle $`\pi/2` the ball exits at the antipodal point $`s_1 = \pi`, and at the angle $`\pi/3` it
+exits at $`s_1 = 2\pi/3`.
 -/
 
 public section
@@ -23,7 +26,7 @@ open Set TauCeti ConvexTable
 
 namespace TauCeti.Examples.ConvexTableExit
 
-/-- The unit circle has positive perimeter `2π`. -/
+/-- The unit circle has positive perimeter $`2\pi`. -/
 instance instFactPosTwoPiMulOne : Fact (0 < 2 * Real.pi * 1) := ⟨by positivity⟩
 
 /-- On the unit circle the chord leaving `γ(0)` at the angle `π/2` exits at the antipodal point

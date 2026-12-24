@@ -12,16 +12,18 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fin.VecNotation
 public import TauCeti.Combinatorics.Network.Decomposition
 
+set_option doc.verso true
+
 /-!
 # Path–cycle decompositions of zero-excess assignments
 
 A path–cycle decomposition may have empty families of paths and of cycles, and its cycles may be
-loops. These examples exercise both conventions on two vertices `0` and `1`, with one arrow for
+loops. These examples exercise both conventions on two vertices $`0` and $`1`, with one arrow for
 each ordered pair, including a loop at each vertex.
 
 The zero assignment has the decomposition with no paths and no cycles, and this is its only
-decomposition. The assignment with one unit on the loop at `0` and two units on each of the arrows
-`0 → 1` and `1 → 0` is nonnegative and has zero excess everywhere. Every decomposition of it
+decomposition. The assignment with one unit on the loop at $`0` and two units on each of the arrows
+$`0 \to 1` and $`1 \to 0` is nonnegative and has zero excess everywhere. Every decomposition of it
 therefore has no paths, its cycles account for the whole assignment, and one of its cycles
 traverses the loop. An explicit decomposition consists of the loop with weight one and the
 two-arrow cycle with weight two.
@@ -33,7 +35,7 @@ open Finset
 
 private abbrev Hom (_ _ : Fin 2) : Type := Unit
 
-/-! ### The zero assignment -/
+/-! ## The zero assignment -/
 
 /-- The decomposition of the zero assignment with no components. -/
 private def emptyDecomposition : PathCycleDecomposition (0 : Assignment Hom ℤ) where
@@ -57,7 +59,7 @@ public theorem nonempty_pathCycleDecomposition_zero_and_forall_eq_nil :
 
 /-! ### A circulation through a loop -/
 
-/-- One unit on the loop at `0` and two units on each of `0 → 1` and `1 → 0`. -/
+/-- One unit on the loop at $`0` and two units on each of $`0 \to 1` and $`1 \to 0`. -/
 private def circulation : Assignment Hom ℤ := fun v w _ ↦
   ![![1, 2],
     ![2, 0]] v w
@@ -69,11 +71,11 @@ private theorem isCirculation_circulation : IsCirculation circulation := by
   refine (isCirculation_iff _).2 fun v ↦ ?_
   fin_cases v <;> simp [circulation, excessAt_def, Fin.sum_univ_succ]
 
-/-- The one-arrow cycle along the loop at `0`. -/
+/-- The one-arrow cycle along the loop at $`0`. -/
 private def loopCycle : ArrowWalk Hom 0 0 :=
   (ArrowWalk.nil 0).cons (x := 0) ()
 
-/-- The two-arrow cycle `0 → 1 → 0`. -/
+/-- The two-arrow cycle $`0 \to 1 \to 0`. -/
 private def swapCycle : ArrowWalk Hom 0 0 :=
   ((ArrowWalk.nil 0).cons (x := 1) ()).cons (x := 0) ()
 

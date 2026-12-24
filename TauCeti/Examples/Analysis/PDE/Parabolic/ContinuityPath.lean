@@ -14,27 +14,29 @@ set_option doc.verso true
 /-!
 # Separated solutions along the method-of-continuity path from $`\Delta` to $`2 \Delta`
 
-The Cauchy problem $`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f`, $`u(\cdot, 0) = g` on
-$`\mathbb{R}^n \times [0, T]` is solved in $`C_b^{2+\alpha,1+\alpha/2}` by the method of continuity,
-starting from the heat operator $`\partial_t - \Delta`
+The Cauchy problem $`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f`,
+$`u(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T]` is solved in $`C_b^{2+\alpha,1+\alpha/2}` by the
+method of continuity, starting from the heat operator $`\partial_t - \Delta`
 ({name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`). This file follows the simplest
 such path, the scalar coefficients $`a = \theta I`, $`1 \le \theta \le 2`, from the heat operator to
 $`\partial_t - 2 \Delta`, on explicit solutions.
 
-The solutions are separated maps $`(x, t) \mapsto \exp(-\mu t) g(x)`: when $`\theta \Delta g = -\mu g`, the solution of
-$`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = g` is the separated map
+The solutions are separated maps $`(x, t) \mapsto \exp(-\mu t) g(x)`: when
+$`\theta \Delta g = -\mu g`, the solution of $`\partial_t u - \theta \Delta u = 0`,
+$`u(\cdot, 0) = g` is the separated map
 ({name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_zero_eq_separatedMap`), whose
 norm is bounded through $`\max (1, \mu)` alone
 ({name}`TauCeti.ParabolicC2HolderSpace.norm_separatedMap_le`).
 
-For the plane wave $`g = \cos \langle \xi, \cdot \rangle`, with $`\Delta g = -\|\xi\|^2 g`, this gives the solutions
-$`u_\theta(x, t) = \exp(-\theta \|\xi\|^2 t) \cos \langle \xi, x \rangle` of $`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = \cos \langle \xi, \cdot \rangle`, along the
+For the plane wave $`g = \cos \langle \xi, \cdot \rangle`, with $`\Delta g = -\|\xi\|^2 g`, this
+gives the solutions $`u_\theta(x, t) = \exp(-\theta \|\xi\|^2 t) \cos \langle \xi, x \rangle` of
+$`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = \cos \langle \xi, \cdot \rangle`, along the
 whole path $`1 \le \theta \le 2`, and their norms are bounded uniformly in $`\theta` (in the
-namespace {name}`TauCeti.Examples.ParabolicContinuityPath`,
+namespace TauCeti.Examples.ParabolicContinuityPath,
 {forward (full := TauCeti.Examples.ParabolicContinuityPath.exists_forall_euclideanInitialDataCLE_symm_apply_eq_and_norm_le)}`exists_forall_euclideanInitialDataCLE_symm_apply_eq_and_norm_le`).
 On the line with $`\xi = 1` these are $`e^{-\theta t} \cos x`, and at $`\theta = 2` the solution of
-$`\partial_t u - 2 \partial_x^2 u = 0`, $`u(\cdot, 0) = \cos`, is $`e^{-2t} \cos x`. A uniform bound along the path is
-what the a priori estimate of the method of continuity provides
+$`\partial_t u - 2 \partial_x^2 u = 0`, $`u(\cdot, 0) = \cos`, is $`e^{-2t} \cos x`. A uniform bound
+along the path is what the a priori estimate of the method of continuity provides
 ({name}`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_symm_le`); here it is
 computed directly on the solutions.
 
@@ -62,10 +64,12 @@ section Euclidean
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- *The plane waves along the method-of-continuity path.* Let $`\xi \in \mathbb{R}^n` and let
-$`g \in C_b^{2,\alpha}(\mathbb{R}^n)` be the plane wave $`\cos \langle \xi, \cdot \rangle`. Along the path of coefficients
-$`a = \theta I`, $`1 \le \theta \le 2`, from the heat operator $`\partial_t - \Delta` to $`\partial_t - 2 \Delta`, the solution
-of $`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = g` is $`\exp(-\theta \|\xi\|^2 t) \cos \langle \xi, x \rangle`, and the norms of these
-solutions in $`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` are bounded by one constant.
+$`g \in C_b^{2,\alpha}(\mathbb{R}^n)` be the plane wave $`\cos \langle \xi, \cdot \rangle`. Along
+the path of coefficients $`a = \theta I`, $`1 \le \theta \le 2`, from the heat operator
+$`\partial_t - \Delta` to $`\partial_t - 2 \Delta`, the solution of
+$`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = g` is
+$`\exp(-\theta \|\xi\|^2 t) \cos \langle \xi, x \rangle`, and the norms of these solutions in
+$`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` are bounded by one constant.
 -/
 theorem exists_forall_euclideanInitialDataCLE_symm_apply_eq_and_norm_le (hα₀ : 0 < α)
     (hα₁ : α < 1) (ξ : EuclideanSpace ℝ ι) {g : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ}

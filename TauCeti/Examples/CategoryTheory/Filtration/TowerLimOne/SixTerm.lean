@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Category.ModuleCat.Replete
 public import TauCeti.CategoryTheory.Filtration.TowerLimOne.SixTerm
 public import TauCeti.Examples.CategoryTheory.Filtration.Decreasing
 
+set_option doc.verso true
+
 /-!
-# Checks: completeness through `lim¹` on `ℤ`
+# Checks: completeness through $`\lim^1` on $`\mathbb{Z}`
 
 Countable products of abelian groups are exact, so a decreasing filtration of an abelian group is
-complete exactly when it is separated and its steps `F^n` (`n : ℕ`) have `lim¹ = 0`
-(`CategoryTheory.FilteredObject.isComplete_iff_isSeparated_and_isZero_towerLimOne`).
+complete exactly when it is separated and its steps $`F^n` ($`n : \mathbb{N}`) have $`\lim^1 = 0`
+({name}`CategoryTheory.FilteredObject.isComplete_iff_isSeparated_and_isZero_towerLimOne`).
 
-* The `ℓ`-adic filtration of `ℤ`, for `ℓ ≥ 2`, is separated and not complete, so its steps
-  `ℓ^n ℤ` have `lim¹ ≠ 0`.
-* The constant filtration `F^p = ℤ` has `lim¹ = 0`, its transitions being isomorphisms, and it is
-  not complete, since it is not separated: separation cannot be dropped from the converse.
+* The $`\mathcal{l}`-adic filtration of $`\mathbb{Z}`, for $`\mathcal{l} \ge 2`, is separated and
+  not complete, so its steps $`\mathcal{l}^n \mathbb{Z}` have $`\lim^1 \ne 0`.
+* The constant filtration $`F^p = \mathbb{Z}` has $`\lim^1 = 0`, its transitions being isomorphisms,
+  and it is not complete, since it is not separated: separation cannot be dropped from the converse.
 -/
 
 public section
@@ -28,15 +30,15 @@ open CategoryTheory Limits Opposite FilteredObject
 
 namespace TauCeti.Examples.DecreasingFiltration
 
-/-- The steps `ℓ^n ℤ` of the `ℓ`-adic filtration of `ℤ`, for `ℓ ≥ 2`, have `lim¹ ≠ 0`: the
-filtration is separated and not complete. -/
+/-- The steps $`\mathcal{l}^n \mathbb{Z}` of the {lean}`ℓ`-adic filtration of $`\mathbb{Z}`, for
+$`\mathcal{l} \ge 2`, have $`\lim^1 \ne 0`: the filtration is separated and not complete. -/
 theorem not_isZero_towerLimOne_stepTower_adicFiltration {ℓ : ℤ} (hℓ : 2 ≤ ℓ) :
     ¬ IsZero (adicFiltration (Ideal.span {ℓ}) ℤ).stepTower.towerLimOne := fun h ↦
   not_isComplete_adicFiltration hℓ <|
     isComplete_of_isSeparated_of_isZero_towerLimOne (isSeparated_adicFiltration (by omega)) h
 
-/-- The constant filtration `F^p = ℤ` of `ℤ` has `lim¹ = 0` on its steps: every transition is an
-isomorphism. -/
+/-- The constant filtration $`F^p = \mathbb{Z}` of $`\mathbb{Z}` has $`\lim^1 = 0` on its steps:
+every transition is an isomorphism. -/
 theorem isZero_towerLimOne_stepTower_const_top :
     IsZero (ofSubmodules (fun _ : ℤᵒᵖ ↦ (⊤ : Submodule ℤ ℤ))
       fun _ _ _ ↦ le_rfl).stepTower.towerLimOne := by
@@ -55,8 +57,8 @@ theorem isZero_towerLimOne_stepTower_const_top :
     (F.stepTowerι n)
   infer_instance
 
-/-- The constant filtration `F^p = ℤ` of `ℤ` is not complete, although its steps have
-`lim¹ = 0`: it is not separated. -/
+/-- The constant filtration $`F^p = \mathbb{Z}` of $`\mathbb{Z}` is not complete, although its steps
+have $`\lim^1 = 0`: it is not separated. -/
 theorem not_isComplete_const_top :
     ¬ (ofSubmodules (fun _ : ℤᵒᵖ ↦ (⊤ : Submodule ℤ ℤ)) fun _ _ _ ↦ le_rfl).IsComplete :=
   fun h ↦ not_isSeparated_const_top h.isSeparated

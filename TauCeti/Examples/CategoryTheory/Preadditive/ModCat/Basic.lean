@@ -12,51 +12,60 @@ import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import TauCeti.CategoryTheory.Linear.LinearFunctor
 import TauCeti.CategoryTheory.Preadditive.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Modules over the `k`-linear quiver `1 → 2` and over `ℤ`
+# Modules over the $`k`-linear quiver $`1 \to 2` and over $`\mathbb{Z}`
 
-Two checks on modules over a preadditive category, `TauCeti.ModCat C`.
+Two checks on modules over a preadditive category, {name}`TauCeti.ModCat` over $`C`.
 
-**The quiver `1 → 2`.** Let `k` be a commutative ring and `TauCeti.ArrowQuiverCat k` the
-`k`-linear path category of `1 → 2`. A module `F` over it is contravariant, so the arrow acts as an
-additive map `F(2) → F(1)`. With the scalar actions of `k` on `F(1)` and `F(2)` given by
-`r • 𝟙`, this map is `k`-linear: `TauCeti.ArrowQuiverCat.arrowLinearMap F` is the arrow action as
-a morphism of `k`-modules, and `TauCeti.ArrowQuiverCat.map_smul_id_comp_map_arrow` is the
-scalar-commutation identity behind it. Over the opposite category the arrow acts by a `k`-linear
-map `V₁ → V₂` (`TauCeti.ArrowQuiverCat.arrowLinearMapOp`), the arrow map of the module
-`TauCeti.ArrowQuiverCat.revMod G` read through the vertex reversal.
+*The quiver $`1 \to 2`.* Let $`k` be a commutative ring and {forward_lean}`TauCeti.ArrowQuiverCat k`
+the $`k`-linear path category of $`1 \to 2`. A module $`F` over it is contravariant, so the arrow
+acts as an additive map $`F(2) \to F(1)`. With the scalar actions of $`k` on $`F(1)` and $`F(2)`
+given by $`r \cdot 𝟙`, this map is $`k`-linear: {forward}`TauCeti.ArrowQuiverCat.arrowLinearMap`
+applied to $`F` is the arrow action as a morphism of $`k`-modules, and
+{forward}`TauCeti.ArrowQuiverCat.map_smul_id_comp_map_arrow` is the scalar-commutation identity
+behind it. Over the opposite category the arrow acts by a $`k`-linear map $`V_1 \to V_2`
+({forward}`TauCeti.ArrowQuiverCat.arrowLinearMapOp`), the arrow map of the module
+{forward}`TauCeti.ArrowQuiverCat.revMod` of $`G` read through the vertex reversal.
 
-Conversely, every `k`-linear map `f : V₂ → V₁` is the arrow action of a module: in
-`LinearMap.toArrowQuiverMod f` the values at `1` and `2` are identified with `V₁` and `V₂`
-(`LinearMap.toArrowQuiverModOneEquiv`, `LinearMap.toArrowQuiverModTwoEquiv`), and under these
-identifications the arrow acts as `f` and `r • 𝟙` as multiplication by `r`. Likewise every
-`f : V₁ → V₂` gives the module `LinearMap.toArrowQuiverModOp f` over the opposite category; it is
-obtained from the first construction through the vertex reversal `TauCeti.ArrowQuiverCat.rev`.
+Conversely, every $`k`-linear map $`f : V_2 \to V_1` is the arrow action of a module: in
+{forward}`LinearMap.toArrowQuiverMod` of $`f` the values at $`1` and $`2` are identified with $`V_1`
+and $`V_2` ({forward}`LinearMap.toArrowQuiverModOneEquiv`,
+{forward}`LinearMap.toArrowQuiverModTwoEquiv`), and under these identifications the arrow acts as
+$`f` and $`r \cdot 𝟙` as multiplication by $`r`. Likewise every $`f : V_1 \to V_2` gives the module
+{forward}`LinearMap.toArrowQuiverModOp` of $`f` over the opposite category; it is obtained from the
+first construction through the vertex reversal {name}`TauCeti.ArrowQuiverCat.rev`.
 
-Every module is recovered from its arrow map: `TauCeti.ArrowQuiverCat.isoToArrowQuiverMod F` is an
-isomorphism `F ≅ (arrowLinearMap F).hom.toArrowQuiverMod` whose components at `1` and `2` become
-the identity after applying the value identifications with `V₁` and `V₂`, and
-`TauCeti.ArrowQuiverCat.isoToArrowQuiverModOp G` is the same statement over the opposite category.
-So every module over the quiver is isomorphic to one constructed from a linear map
-`V₂ → V₁`, and every module over the opposite category to one constructed from a linear map
-`V₁ → V₂`.
+Every module is recovered from its arrow map: {forward}`TauCeti.ArrowQuiverCat.isoToArrowQuiverMod`
+of $`F` is an isomorphism
+{forward_lean (ns := TauCeti.ArrowQuiverCat)}`F ≅ (arrowLinearMap F).hom.toArrowQuiverMod` whose
+components at $`1` and $`2` become the identity after applying the value identifications with
+$`V_1` and $`V_2`, and
+{forward}`TauCeti.ArrowQuiverCat.isoToArrowQuiverModOp` of $`G` is the same statement over the
+opposite category. So every module over the quiver is isomorphic to one constructed from a linear
+map $`V_2 \to V_1`, and every module over the opposite category to one constructed from a linear map
+$`V_1 \to V_2`.
 
-The two representable modules, which are projective, are `Hom(-, 1) = (0 → k)` and
-`Hom(-, 2) = (k → k)`, the latter with a bijective arrow action
-(`TauCeti.ArrowQuiverCat.isZero_yoneda_one_obj_two`,
-`TauCeti.ArrowQuiverCat.yoneda_two_map_arrow_bijective`).
+The two representable modules, which are projective, are $`\operatorname{Hom}(-, 1) = (0 \to k)` and
+$`\operatorname{Hom}(-, 2) = (k \to k)`, the latter with a bijective arrow action
+({forward}`TauCeti.ArrowQuiverCat.isZero_yoneda_one_obj_two`,
+{forward}`TauCeti.ArrowQuiverCat.yoneda_two_map_arrow_bijective`).
 
-**The ring `ℤ`.** The module docstring of `TauCeti.CategoryTheory.FinitelyPresentedFunctor.Basic`
-cites the free module `ℤ²` over the ring `ℤ`, seen as a preadditive category with one object. This
+*The ring $`\mathbb{Z}`.* The module docstring of
+{module}`TauCeti.CategoryTheory.FinitelyPresentedFunctor.Basic` cites the free module
+$`\mathbb{Z}^2` over the ring $`\mathbb{Z}`, seen as a preadditive category with one object. This
 file proves the two facts about it: it is finitely presented by finite sums of representable
-functors, and no single representable functor maps onto it. Over `SingleObj ℤᵐᵒᵖ`, whose modules
-are the abelian groups (`TauCeti.moduleCatEquivModCat`), `ℤ²` is finitely presented by finite sums
-of representable functors (`TauCeti.isFinitelyPresentedFunctor_intSquare`), but no representable
-functor has an epimorphism onto it, since `ℤ²` is not cyclic
-(`CategoryTheory.SingleObj.not_exists_epi_preadditiveYoneda_obj_intSquare`). Finite biproducts in
-`C` suffice for the single-representable form of finite presentation
-(`TauCeti.isFinitelyPresentedFunctor_iff_exists_single`); this example shows that it can fail
+functors, and no single representable functor maps onto it. Over
+{forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj ℤᵐᵒᵖ`, whose modules are the abelian
+groups ({name}`TauCeti.moduleCatEquivModCat`), $`\mathbb{Z}^2` is finitely presented by finite sums
+of representable functors ({forward}`TauCeti.isFinitelyPresentedFunctor_intSquare`), but no
+representable functor has an epimorphism onto it, since $`\mathbb{Z}^2` is not cyclic
+({forward}`CategoryTheory.SingleObj.not_exists_epi_preadditiveYoneda_obj_intSquare`). Finite
+biproducts in $`C` suffice for the single-representable form of finite presentation
+({name}`TauCeti.isFinitelyPresentedFunctor_iff_exists_single`); this example shows that it can fail
 without them.
 -/
 
@@ -70,56 +79,57 @@ namespace TauCeti.ArrowQuiverCat
 
 variable {k : Type u} [CommRing k]
 
-/-! ### Modules give `k`-linear maps -/
+/-! ## Modules give $`k`-linear maps -/
 
 variable (F : ModCat.{v} (ArrowQuiverCat k)) (G : ModCat.{v} (ArrowQuiverCat k)ᵒᵖ)
 
-/-- The action of the arrow `1 → 2` on a module `F`, as a `k`-linear map `F(2) → F(1)` between the
-values with the scalar actions given by `r • 𝟙`. -/
+/-- The action of the arrow $`1 \to 2` on a module {lean}`F`, as a {lean}`k`-linear map
+$`F(2) \to F(1)` between the values with the scalar actions given by $`r \cdot 𝟙`. -/
 noncomputable abbrev arrowLinearMap :
     (AdditiveFunctor.liftToModuleCat k F).obj (op (two k)) ⟶
       (AdditiveFunctor.liftToModuleCat k F).obj (op (one k)) :=
   (AdditiveFunctor.liftToModuleCat k F).map (arrow k).op
 
-/-- The `k`-linear arrow map acts as the arrow action of `F`. -/
+/-- The {lean}`k`-linear arrow map acts as the arrow action of {lean}`F`. -/
 theorem arrowLinearMap_apply (x : (AdditiveFunctor.liftToModuleCat k F).obj (op (two k))) :
     (arrowLinearMap F).hom x = F.obj.map (arrow k).op x :=
   AdditiveFunctor.liftToModuleCat_map_apply k F _ x
 
-/-- A module `G` over the opposite category read through the vertex reversal: a module over the
-quiver whose value at `1` is `G(2)` and whose value at `2` is `G(1)`. -/
+/-- A module {lean}`G` over the opposite category read through the vertex reversal: a module over
+the quiver whose value at $`1` is $`G(2)` and whose value at $`2` is $`G(1)`. -/
 abbrev revMod : ModCat.{v} (ArrowQuiverCat k) :=
   ⟨(rev k).op ⋙ G.obj, (additiveFunctor_iff _).2 inferInstance⟩
 
-/-- The action of the arrow on a module `G` over the opposite category, as a `k`-linear map
-`G(1) → G(2)`: the arrow map of `revMod G`. -/
+/-- The action of the arrow on a module {lean}`G` over the opposite category, as a {lean}`k`-linear
+map $`G(1) \to G(2)`: the arrow map of {lean}`revMod G`. -/
 noncomputable abbrev arrowLinearMapOp :
     (AdditiveFunctor.liftToModuleCat k (revMod G)).obj (op (two k)) ⟶
       (AdditiveFunctor.liftToModuleCat k (revMod G)).obj (op (one k)) :=
   arrowLinearMap (revMod G)
 
-/-- The `k`-linear arrow map acts as the arrow action of `G`. -/
+/-- The {lean}`k`-linear arrow map acts as the arrow action of {lean}`G`. -/
 theorem arrowLinearMapOp_apply (x : G.obj.obj (op (op (one k)))) :
     (arrowLinearMapOp G).hom x = G.obj.map (arrow k).op.op x :=
   -- The reversal sends the arrow to the opposite of the arrow (`rev_map_arrow`).
   arrowLinearMap_apply (revMod G) x
 
-/-- The scalars act on the values of `G` through `revMod G` by `r • 𝟙`. -/
+/-- The scalars act on the values of {lean}`G` through {lean}`revMod G` by $`r \cdot 𝟙`. -/
 theorem revMod_smul {X : ArrowQuiverCat k} (r : k)
     (x : (AdditiveFunctor.liftToModuleCat k (revMod G)).obj (op X)) :
     r • x = G.obj.map (r • 𝟙 (⟨X.vertex.rev⟩ : ArrowQuiverCat k)).op.op x := by
   rw [AdditiveFunctor.liftToModuleCat_smul]
   rfl
 
-/-- The scalar-commutation identity for the arrow action of a module: `F(arrow)` commutes with
-the actions of `r ∈ k` through `r • 𝟙`. It is the linearity of `arrowLinearMap F`. -/
+/-- The scalar-commutation identity for the arrow action of a module: $`F(\mathrm{arrow})` commutes
+with the actions of $`r \in k` through $`r \cdot 𝟙`. It is the linearity of
+{lean}`arrowLinearMap F`. -/
 theorem map_smul_id_comp_map_arrow (r : k) :
     F.obj.map (r • 𝟙 (two k)).op ≫ F.obj.map (arrow k).op =
       F.obj.map (arrow k).op ≫ F.obj.map (r • 𝟙 (one k)).op :=
   F.obj.map_smul_id_comp_map (arrow k).op r
 
 /-- The scalar-commutation identity for the arrow action of a module over the opposite category.
-It is the linearity of `arrowLinearMapOp G`. -/
+It is the linearity of {lean}`arrowLinearMapOp G`. -/
 theorem map_arrow_comp_map_smul_id_of_op (r : k) :
     G.obj.map (arrow k).op.op ≫ G.obj.map (r • 𝟙 (two k)).op.op =
       G.obj.map (r • 𝟙 (one k)).op.op ≫ G.obj.map (arrow k).op.op :=
@@ -132,7 +142,7 @@ section Construction
 variable {V₁ V₂ : Type v} [AddCommGroup V₁] [Module k V₁] [AddCommGroup V₂] [Module k V₂]
 
 variable (V₁ V₂) in
-/-- The copy of `V₁` (at `i = 0`) or of `V₂` (at `i = 1`) inside `V₁ × V₂`. -/
+/-- The copy of {lean}`V₁` (at $`i = 0`) or of {lean}`V₂` (at $`i = 1`) inside $`V_1 \times V_2`. -/
 private def valueSubmodule (i : Fin 2) : Submodule k (V₁ × V₂) :=
   if i = 0 then LinearMap.range (LinearMap.inl k V₁ V₂) else LinearMap.range (LinearMap.inr k V₁ V₂)
 
@@ -158,12 +168,12 @@ private theorem contraAction_mem (f : V₂ →ₗ[k] V₁) (i : Fin 2) (c : k) (
   rw [mem_valueSubmodule, contraAction_apply]
   split_ifs <;> simp
 
-/-- The value at `1`, the copy of `V₁`, is `V₁`. -/
+/-- The value at $`1`, the copy of {lean}`V₁`, is {lean}`V₁`. -/
 private def fstEquiv : valueSubmodule (k := k) V₁ V₂ 0 ≃+ V₁ :=
   ((LinearEquiv.ofEq _ _ (by simp [valueSubmodule])).trans (LinearEquiv.ofLeftInverse
     (f := LinearMap.inl k V₁ V₂) (g := Prod.fst) fun _ ↦ rfl).symm).toAddEquiv
 
-/-- The value at `2`, the copy of `V₂`, is `V₂`. -/
+/-- The value at $`2`, the copy of {lean}`V₂`, is {lean}`V₂`. -/
 private def sndEquiv : valueSubmodule (k := k) V₁ V₂ 1 ≃+ V₂ :=
   ((LinearEquiv.ofEq _ _ (by simp [valueSubmodule])).trans (LinearEquiv.ofLeftInverse
     (f := LinearMap.inr k V₁ V₂) (g := Prod.snd) fun _ ↦ rfl).symm).toAddEquiv
@@ -179,9 +189,10 @@ open TauCeti TauCeti.ArrowQuiverCat
 variable {k : Type u} [CommRing k] {V₁ V₂ : Type v} [AddCommGroup V₁] [Module k V₁]
   [AddCommGroup V₂] [Module k V₂]
 
-/-- **The module of a `k`-linear map `f : V₂ → V₁`** over the quiver `1 → 2`. Its values are the
-copies of `V₁` and `V₂` in `V₁ × V₂`; under the identifications `toArrowQuiverModOneEquiv` and
-`toArrowQuiverModTwoEquiv`, the arrow acts as `f` and `r • 𝟙` as multiplication by `r`. -/
+/-- *The module of a {lean}`k`-linear map $`f : V_2 \to V_1`* over the quiver $`1 \to 2`. Its values
+are the copies of {lean}`V₁` and {lean}`V₂` in $`V_1 \times V_2`; under the identifications
+{forward}`toArrowQuiverModOneEquiv` and {forward}`toArrowQuiverModTwoEquiv`, the arrow acts as
+{lean}`f` and $`r \cdot 𝟙` as multiplication by $`r`. -/
 def toArrowQuiverMod (f : V₂ →ₗ[k] V₁) : ModCat.{v} (ArrowQuiverCat k) where
   obj :=
     { obj X := AddCommGrpCat.of (valueSubmodule V₁ V₂ X.unop.vertex)
@@ -198,17 +209,17 @@ def toArrowQuiverMod (f : V₂ →ₗ[k] V₁) : ModCat.{v} (ArrowQuiverCat k) w
     ext ⟨x, hx⟩ <;> simp [contraAction_apply] <;> split_ifs <;> simp [add_smul]
     abel⟩
 
-/-- The value of `f.toArrowQuiverMod` at `1` is `V₁`. -/
+/-- The value of {lean}`f.toArrowQuiverMod` at $`1` is {lean}`V₁`. -/
 noncomputable def toArrowQuiverModOneEquiv (f : V₂ →ₗ[k] V₁) :
     (f.toArrowQuiverMod).obj.obj (op (one k)) ≃+ V₁ :=
   fstEquiv
 
-/-- The value of `f.toArrowQuiverMod` at `2` is `V₂`. -/
+/-- The value of {lean}`f.toArrowQuiverMod` at $`2` is {lean}`V₂`. -/
 noncomputable def toArrowQuiverModTwoEquiv (f : V₂ →ₗ[k] V₁) :
     (f.toArrowQuiverMod).obj.obj (op (two k)) ≃+ V₂ :=
   sndEquiv
 
-/-- In the module of `f`, the arrow acts as `f`. -/
+/-- In the module of {lean}`f`, the arrow acts as {lean}`f`. -/
 @[simp]
 theorem toArrowQuiverMod_map_arrow (f : V₂ →ₗ[k] V₁) (b : V₂) :
     f.toArrowQuiverModOneEquiv (((f.toArrowQuiverMod).obj.map (arrow k).op).hom
@@ -217,7 +228,8 @@ theorem toArrowQuiverMod_map_arrow (f : V₂ →ₗ[k] V₁) (b : V₂) :
   change (contraAction f 0 (Subtype.val (arrow k)) (0, b)).1 = f b
   simp [contraAction_apply]
 
-/-- In the module of `f`, `r • 𝟙` acts on the value at `1` as multiplication by `r`. -/
+/-- In the module of {lean}`f`, $`r \cdot 𝟙` acts on the value at $`1` as multiplication by
+{lean}`r`. -/
 @[simp]
 theorem toArrowQuiverMod_map_smul_one (f : V₂ →ₗ[k] V₁) (r : k) (a : V₁) :
     f.toArrowQuiverModOneEquiv (((f.toArrowQuiverMod).obj.map (r • 𝟙 (op (one k)))).hom
@@ -226,7 +238,8 @@ theorem toArrowQuiverMod_map_smul_one (f : V₂ →ₗ[k] V₁) (r : k) (a : V�
   change (contraAction f 0 (Subtype.val (r • 𝟙 (one k))) (a, 0)).1 = r • a
   simp [contraAction_apply]
 
-/-- In the module of `f`, `r • 𝟙` acts on the value at `2` as multiplication by `r`. -/
+/-- In the module of {lean}`f`, $`r \cdot 𝟙` acts on the value at $`2` as multiplication by
+{lean}`r`. -/
 @[simp]
 theorem toArrowQuiverMod_map_smul_two (f : V₂ →ₗ[k] V₁) (r : k) (b : V₂) :
     f.toArrowQuiverModTwoEquiv (((f.toArrowQuiverMod).obj.map (r • 𝟙 (op (two k)))).hom
@@ -235,24 +248,25 @@ theorem toArrowQuiverMod_map_smul_two (f : V₂ →ₗ[k] V₁) (r : k) (b : V�
   change (contraAction f 1 (Subtype.val (r • 𝟙 (two k))) (0, b)).2 = r • b
   simp [contraAction_apply]
 
-/-- **The module over the opposite of the quiver `1 → 2` of a `k`-linear map `f : V₁ → V₂`**: the
-module `f.toArrowQuiverMod` over the quiver (with the roles of `V₁` and `V₂` exchanged) read
-through the vertex reversal `TauCeti.ArrowQuiverCat.rev`. -/
+/-- *The module over the opposite of the quiver $`1 \to 2` of a {lean}`k`-linear map
+$`f : V_1 \to V_2`*: the module {lean}`f.toArrowQuiverMod` over the quiver (with the roles of
+{lean}`V₁` and {lean}`V₂` exchanged) read through the vertex reversal
+{name}`TauCeti.ArrowQuiverCat.rev`. -/
 def toArrowQuiverModOp (f : V₁ →ₗ[k] V₂) : ModCat.{v} (ArrowQuiverCat k)ᵒᵖ :=
   ⟨unopUnop (ArrowQuiverCat k) ⋙ rev k ⋙ (f.toArrowQuiverMod).obj,
     (additiveFunctor_iff _).2 inferInstance⟩
 
-/-- The value of `f.toArrowQuiverModOp` at `1` is `V₁`. -/
+/-- The value of {lean}`f.toArrowQuiverModOp` at $`1` is {lean}`V₁`. -/
 noncomputable def toArrowQuiverModOpOneEquiv (f : V₁ →ₗ[k] V₂) :
     (f.toArrowQuiverModOp).obj.obj (op (op (one k))) ≃+ V₁ :=
   f.toArrowQuiverModTwoEquiv
 
-/-- The value of `f.toArrowQuiverModOp` at `2` is `V₂`. -/
+/-- The value of {lean}`f.toArrowQuiverModOp` at $`2` is {lean}`V₂`. -/
 noncomputable def toArrowQuiverModOpTwoEquiv (f : V₁ →ₗ[k] V₂) :
     (f.toArrowQuiverModOp).obj.obj (op (op (two k))) ≃+ V₂ :=
   f.toArrowQuiverModOneEquiv
 
-/-- In the module of `f` over the opposite category, the arrow acts as `f`. -/
+/-- In the module of {lean}`f` over the opposite category, the arrow acts as {lean}`f`. -/
 @[simp]
 theorem toArrowQuiverModOp_map_arrow (f : V₁ →ₗ[k] V₂) (a : V₁) :
     f.toArrowQuiverModOpTwoEquiv (((f.toArrowQuiverModOp).obj.map (arrow k).op.op).hom
@@ -260,8 +274,8 @@ theorem toArrowQuiverModOp_map_arrow (f : V₁ →ₗ[k] V₂) (a : V₁) :
   -- The reversal sends the arrow to the opposite of the arrow (`rev_map_arrow`).
   f.toArrowQuiverMod_map_arrow a
 
-/-- In the module of `f` over the opposite category, `r • 𝟙` acts on the value at `1` as
-multiplication by `r`. -/
+/-- In the module of {lean}`f` over the opposite category, $`r \cdot 𝟙` acts on the value at $`1` as
+multiplication by {lean}`r`. -/
 @[simp]
 theorem toArrowQuiverModOp_map_smul_one (f : V₁ →ₗ[k] V₂) (r : k) (a : V₁) :
     f.toArrowQuiverModOpOneEquiv (((f.toArrowQuiverModOp).obj.map (r • 𝟙 (op (op (one k))))).hom
@@ -269,8 +283,8 @@ theorem toArrowQuiverModOp_map_smul_one (f : V₁ →ₗ[k] V₂) (r : k) (a : V
   -- The reversal keeps coefficients and sends `1` to `2`.
   f.toArrowQuiverMod_map_smul_two r a
 
-/-- In the module of `f` over the opposite category, `r • 𝟙` acts on the value at `2` as
-multiplication by `r`. -/
+/-- In the module of {lean}`f` over the opposite category, $`r \cdot 𝟙` acts on the value at $`2` as
+multiplication by {lean}`r`. -/
 @[simp]
 theorem toArrowQuiverModOp_map_smul_two (f : V₁ →ₗ[k] V₂) (r : k) (b : V₂) :
     f.toArrowQuiverModOpTwoEquiv (((f.toArrowQuiverModOp).obj.map (r • 𝟙 (op (op (two k))))).hom
@@ -330,8 +344,10 @@ private theorem smul_eq_map {X : ArrowQuiverCat k} (r : k)
     r • x = F.obj.map (r • 𝟙 X).op x := by
   rw [AdditiveFunctor.liftToModuleCat_smul, Linear.op_smul, op_id]
 
-/-- The value of `F` at `X` is the copy of its value at `1` or `2` in the module of the arrow
-map of `F`: the inverse of `toArrowQuiverModOneEquiv` or of `toArrowQuiverModTwoEquiv`. -/
+/-- The value of {lean}`F` at {lean}`X` is the copy of its value at $`1` or $`2` in the module of
+the arrow map of {lean}`F`: the inverse of
+{name (full := LinearMap.toArrowQuiverModOneEquiv)}`toArrowQuiverModOneEquiv` or of
+{name (full := LinearMap.toArrowQuiverModTwoEquiv)}`toArrowQuiverModTwoEquiv`. -/
 private noncomputable def valueEquiv : (X : ArrowQuiverCat k) →
     F.obj.obj (op X) ≃+ valueSubmodule (k := k) ((AdditiveFunctor.liftToModuleCat k F).obj
       (op (one k))) ((AdditiveFunctor.liftToModuleCat k F).obj (op (two k))) X.vertex
@@ -349,9 +365,10 @@ private theorem val_valueEquiv (X : ArrowQuiverCat k) (x : F.obj.obj (op X)) :
   · exact (Prod.ext (map_eq_zero_of_val F (by simp [fromOne]) x)
       (map_eq_self_of_val F (by simp [fromTwo]) x)).symm
 
-/-- **Every module over the quiver `1 → 2` is the module of its arrow map**: `F` is isomorphic to
-`(arrowLinearMap F).hom.toArrowQuiverMod`; its components at `1` and `2` become the identity after
-applying the value identifications (`isoToArrowQuiverMod_hom_one`, `isoToArrowQuiverMod_hom_two`).
+/-- *Every module over the quiver $`1 \to 2` is the module of its arrow map*: {lean}`F` is
+isomorphic to {lean}`(arrowLinearMap F).hom.toArrowQuiverMod`; its components at $`1` and $`2`
+become the identity after applying the value identifications
+({forward}`isoToArrowQuiverMod_hom_one`, {forward}`isoToArrowQuiverMod_hom_two`).
 -/
 noncomputable def isoToArrowQuiverMod : F ≅ (arrowLinearMap F).hom.toArrowQuiverMod :=
   ObjectProperty.isoMk _ (NatIso.ofComponents (fun X ↦ (valueEquiv F X.unop).toAddCommGrpIso)
@@ -389,16 +406,16 @@ noncomputable def isoToArrowQuiverMod : F ≅ (arrowLinearMap F).hom.toArrowQuiv
           simp [fromTwo, hX]
         · simp only [fromTwo, hY, hX, ↓reduceIte, mul_one, one_mul])
 
-/-- The component of `isoToArrowQuiverMod F` at `1`, followed by the identification with `V₁`, is
-the identity. -/
+/-- The component of {lean}`isoToArrowQuiverMod F` at $`1`, followed by the identification with
+$`V_1`, is the identity. -/
 @[simp]
 theorem isoToArrowQuiverMod_hom_one (x : F.obj.obj (op (one k))) :
     (arrowLinearMap F).hom.toArrowQuiverModOneEquiv
       (((isoToArrowQuiverMod F).hom.hom.app (op (one k))).hom x) = x :=
   (arrowLinearMap F).hom.toArrowQuiverModOneEquiv.apply_symm_apply x
 
-/-- The component of `isoToArrowQuiverMod F` at `2`, followed by the identification with `V₂`, is
-the identity. -/
+/-- The component of {lean}`isoToArrowQuiverMod F` at $`2`, followed by the identification with
+$`V_2`, is the identity. -/
 @[simp]
 theorem isoToArrowQuiverMod_hom_two (x : F.obj.obj (op (two k))) :
     (arrowLinearMap F).hom.toArrowQuiverModTwoEquiv
@@ -415,9 +432,9 @@ private theorem revRevIso_inv_app_two :
     (revRevIso k).inv.app (op (op (two k))) = 𝟙 (op (op (two k))) :=
   Quiver.Hom.unop_inj (Quiver.Hom.unop_inj (Subtype.ext (val_revRevIso_inv_app _)))
 
-/-- **Every module over the opposite of the quiver `1 → 2` is the module of its arrow map**: `G`
-is isomorphic to `(arrowLinearMapOp G).hom.toArrowQuiverModOp`. It is `isoToArrowQuiverMod`
-transported along the vertex reversal. -/
+/-- *Every module over the opposite of the quiver $`1 \to 2` is the module of its arrow map*:
+{lean}`G` is isomorphic to {lean}`(arrowLinearMapOp G).hom.toArrowQuiverModOp`. It is
+{name}`isoToArrowQuiverMod` transported along the vertex reversal. -/
 noncomputable def isoToArrowQuiverModOp (G : ModCat.{v} (ArrowQuiverCat k)ᵒᵖ) :
     G ≅ (arrowLinearMapOp G).hom.toArrowQuiverModOp :=
   ObjectProperty.isoMk _ (G.obj.leftUnitor.symm ≪≫
@@ -425,8 +442,8 @@ noncomputable def isoToArrowQuiverModOp (G : ModCat.{v} (ArrowQuiverCat k)ᵒᵖ
     Functor.isoWhiskerLeft (unopUnop (ArrowQuiverCat k) ⋙ rev k)
       ((ObjectProperty.ι _).mapIso (isoToArrowQuiverMod (revMod G))))
 
-/-- The component of `isoToArrowQuiverModOp G` at `1`, followed by the identification with `V₁`,
-is the identity. -/
+/-- The component of {lean}`isoToArrowQuiverModOp G` at $`1`, followed by the identification with
+$`V_1`, is the identity. -/
 @[simp]
 theorem isoToArrowQuiverModOp_hom_one (G : ModCat.{v} (ArrowQuiverCat k)ᵒᵖ)
     (x : G.obj.obj (op (op (one k)))) :
@@ -440,8 +457,8 @@ theorem isoToArrowQuiverModOp_hom_one (G : ModCat.{v} (ArrowQuiverCat k)ᵒᵖ)
     rw [revRevIso_inv_app_one]; exact G.obj.map_id _]
   exact isoToArrowQuiverMod_hom_two (revMod G) x
 
-/-- The component of `isoToArrowQuiverModOp G` at `2`, followed by the identification with `V₂`,
-is the identity. -/
+/-- The component of {lean}`isoToArrowQuiverModOp G` at $`2`, followed by the identification with
+$`V_2`, is the identity. -/
 @[simp]
 theorem isoToArrowQuiverModOp_hom_two (G : ModCat.{v} (ArrowQuiverCat k)ᵒᵖ)
     (x : G.obj.obj (op (op (two k)))) :
@@ -459,14 +476,15 @@ end Classification
 
 /-! ### The two projective representable modules -/
 
-/-- The representable module `Hom(-, 1)` vanishes at `2`, so `Hom(-, 1) = (0 → k)`. -/
+/-- The representable module $`\operatorname{Hom}(-, 1)` vanishes at $`2`, so
+$`\operatorname{Hom}(-, 1) = (0 \to k)`. -/
 theorem isZero_yoneda_one_obj_two :
     IsZero (((ModCat.yoneda (ArrowQuiverCat k)).obj (one k)).obj.obj (op (two k))) :=
   @AddCommGrpCat.isZero_of_subsingleton _ (inferInstanceAs (Subsingleton (two k ⟶ one k)))
 
-/-- The representable module `Hom(-, 2)` is `k → k`: the arrow acts by `x ↦ arrow ≫ x`, which is
-the identification of `Hom(2, 2)` with `k` followed by the inverse identification of `Hom(1, 2)`
-with `k`. -/
+/-- The representable module $`\operatorname{Hom}(-, 2)` is $`k \to k`: the arrow acts by
+$`x \mapsto \mathrm{arrow} \gg x`, which is the identification of $`\operatorname{Hom}(2, 2)` with
+{lean}`k` followed by the inverse identification of $`\operatorname{Hom}(1, 2)` with {lean}`k`. -/
 theorem yoneda_two_map_arrow_bijective :
     Function.Bijective
       (((ModCat.yoneda (ArrowQuiverCat k)).obj (two k)).obj.map (arrow k).op).hom := by
@@ -488,13 +506,14 @@ end TauCeti.ArrowQuiverCat
 
 namespace TauCeti
 
-/-! ### `ℤ²` over `SingleObj ℤᵐᵒᵖ` -/
+/-! ### $`\mathbb{Z}^2` over {lean}`SingleObj ℤᵐᵒᵖ` -/
 
-/-- The free abelian group `ℤ²` as a module over the one-object category `SingleObj ℤᵐᵒᵖ`. -/
+/-- The free abelian group $`\mathbb{Z}^2` as a module over the one-object category
+{lean}`SingleObj ℤᵐᵒᵖ`. -/
 noncomputable abbrev intSquare : ModCat.{0} (SingleObj ℤᵐᵒᵖ) :=
   (moduleCatEquivModCat ℤ).functor.obj (ModuleCat.of ℤ (Fin 2 → ℤ))
 
-/-- `ℤ²` is finitely presented by finite sums of representable functors. -/
+/-- $`\mathbb{Z}^2` is finitely presented by finite sums of representable functors. -/
 theorem isFinitelyPresentedFunctor_intSquare : IsFinitelyPresentedFunctor intSquare.obj :=
   (ModuleCat.isFinitelyPresentedFunctor_moduleCatEquivModCat_iff _).mpr inferInstance
 
@@ -504,8 +523,8 @@ namespace CategoryTheory.SingleObj
 
 open TauCeti
 
-/-- `ℤ²` is not a quotient of a single representable functor: such a quotient map would make the
-group `ℤ²` cyclic. -/
+/-- $`\mathbb{Z}^2` is not a quotient of a single representable functor: such a quotient map would
+make the group $`\mathbb{Z}^2` cyclic. -/
 theorem not_exists_epi_preadditiveYoneda_obj_intSquare (Y : SingleObj ℤᵐᵒᵖ) :
     ¬ ∃ p : preadditiveYoneda.obj Y ⟶ intSquare.obj, Epi p := by
   rintro ⟨p, hp⟩

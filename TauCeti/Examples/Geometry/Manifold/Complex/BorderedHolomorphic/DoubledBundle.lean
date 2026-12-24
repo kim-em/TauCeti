@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle
 
+set_option doc.verso true
+
 /-!
 # The doubled bundle over the double of the closed upper half-plane
 
-On the closed upper half-plane the vertical projection `z ↦ re z` is a collar projection onto the
-real axis, and read on the Schottky double through the fold it is `w ↦ re w` in the doubled chart,
-so it is smooth across the seam. Every complex core whose transitions are smooth and constant along
-vertical lines therefore has a smooth double; the trivial core is the basic instance. The lifted
-involution of the doubled bundle is smooth with no hypothesis on the transitions.
+On the closed upper half-plane the vertical projection $`z \mapsto re z` is a collar projection onto
+the real axis, and read on the Schottky double through the fold it is $`w \mapsto re w` in the
+doubled chart, so it is smooth across the seam. Every complex core whose transitions are smooth and
+constant along vertical lines therefore has a smooth double; the trivial core is the basic instance.
+The lifted involution of the doubled bundle is smooth with no hypothesis on the transitions.
 -/
 
 public section
@@ -41,7 +43,7 @@ theorem verticalProjection_mem_boundary (z : B) : verticalProjection z ∈ A := 
   simp [verticalProjection, ClosedUpperHalfPlane.coe_ofReal]
 
 /-- Read on the Schottky double through the fold, the vertical projection is smooth across the
-seam: in the doubled chart it is `w ↦ re w`. -/
+seam: in the doubled chart it is $`w \mapsto re w`. -/
 theorem contMDiff_verticalProjection_comp_fold {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, ℂ) closedUpperHalfPlaneModel n
       (verticalProjection ∘ DoubleAlong.fold A) := by

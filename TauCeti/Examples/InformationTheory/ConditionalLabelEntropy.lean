@@ -7,15 +7,19 @@ module
 
 public import TauCeti.InformationTheory.ConditionalLabelEntropy
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples: conditional entropy of standard-Borel labels
 
-* `atomInformation` is `∞` at `0`, `0` at `1` and `log 2` at `1/2`.
-* For the uniform probability on `[0, 1)`, which has no atoms, the point label conditioned on a
-  constant has conditional entropy `∞`, while the point label conditioned on itself has
-  conditional entropy `0`.
-* For the Dirac probability on a one-point space both conditional entropies are `0`.
+* {forward_lean (ns := TauCeti.ConditionalLabelEntropyExamples)}`atomInformation` is $`\infty` at
+  $`0`, $`0` at $`1` and $`\log 2` at $`1/2`.
+* For the uniform probability on $`[0, 1)`, which has no atoms, the point label conditioned on a
+  constant has conditional entropy $`\infty`, while the point label conditioned on itself has
+  conditional entropy $`0`.
+* For the Dirac probability on a one-point space both conditional entropies are $`0`.
 -/
 
 public section
@@ -31,7 +35,7 @@ example : atomInformation 1 = 0 := atomInformation_one
 
 example : atomInformation 2⁻¹ = ENNReal.ofReal (log 2) := atomInformation_half
 
-/-- The uniform probability on `[0, 1)`. -/
+/-- The uniform probability on $`[0, 1)`. -/
 noncomputable abbrev unitUniform : Measure ℝ := volume.restrict (Set.Ico 0 1)
 
 instance instIsProbabilityMeasureUnitUniform : IsProbabilityMeasure unitUniform :=

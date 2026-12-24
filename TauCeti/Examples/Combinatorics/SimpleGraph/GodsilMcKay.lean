@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.GodsilMcKay.Basic
 
-/-!
-# A Godsil–McKay switching of the tree `T(2, 2, 2)`
+set_option doc.verso true
 
-On `Fin 7`, the tree `T(2, 2, 2)` with edges `04, 05, 06, 14, 25, 36` carries a Godsil–McKay
-partition with the single cell `X = {0, 1, 2, 3}`, which is independent, and `Y = {4, 5, 6}`:
-each vertex of `Y` has exactly two neighbours in `X`. Switching complements all adjacencies
-between `Y` and `X` and gives the graph with edges `15, 16, 24, 26, 34, 35`, a hexagon together
-with the isolated vertex `0`. The two graphs are cospectral, with cospectral complements.
+/-!
+# A Godsil–McKay switching of the tree $`T(2, 2, 2)`
+
+On {lean}`Fin 7`, the tree $`T(2, 2, 2)` with edges $`04, 05, 06, 14, 25, 36` carries a Godsil–McKay
+partition with the single cell $`X = \{0, 1, 2, 3\}`, which is independent, and $`Y = \{4, 5, 6\}`:
+each vertex of $`Y` has exactly two neighbours in $`X`. Switching complements all adjacencies
+between $`Y` and $`X` and gives the graph with edges $`15, 16, 24, 26, 34, 35`, a hexagon together
+with the isolated vertex $`0`. The two graphs are cospectral, with cospectral complements.
 -/
 
 @[expose] public section
@@ -23,14 +25,14 @@ open SimpleGraph
 
 namespace TauCeti.GodsilMcKayExample
 
-/-- The tree `T(2, 2, 2)` on `Fin 7`, with centre `0`. -/
+/-- The tree $`T(2, 2, 2)` on {lean}`Fin 7`, with centre $`0`. -/
 def tree222 : SimpleGraph (Fin 7) :=
   fromRel fun i j ↦ (i, j) ∈ [(0, 4), (0, 5), (0, 6), (1, 4), (2, 5), (3, 6)]
 
-/-- Adjacency in `T(2, 2, 2)` is decidable. -/
+/-- Adjacency in $`T(2, 2, 2)` is decidable. -/
 instance : DecidableRel tree222.Adj := fun i j ↦ by unfold tree222; infer_instance
 
-/-- The Godsil–McKay partition of `T(2, 2, 2)` with the cell `{0, 1, 2, 3}`. -/
+/-- The Godsil–McKay partition of $`T(2, 2, 2)` with the cell $`\{0, 1, 2, 3\}`. -/
 def tree222Partition : tree222.GodsilMcKayPartition Unit where
   cell x := if x.val < 4 then some () else none
   equitable := by decide

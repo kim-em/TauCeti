@@ -9,13 +9,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Category.Homotopy
 public import TauCeti.CategoryTheory.Monoidal.Action.ActionCategory.KGroup
 
-/-!
-# Checks for Quillen's category `S⁻¹S` and the K-theory space `K(S) = B(S⁻¹S)`
+set_option doc.verso true
 
-* On objects, the coordinate swap carries the inclusion `s ↦ (s, 𝟙_ S)` to the inclusion
-  `s ↦ (𝟙_ S, s)` of `S` as the second factor.
-* For the trivial monoidal groupoid, with one object and one morphism, `S⁻¹S` again has one object
-  and one morphism, so `K(S)` is contractible.
+/-!
+# Checks for Quillen's category $`S^{-1}S` and the K-theory space $`K(S) = B(S^{-1}S)`
+
+* On objects, the coordinate swap carries the inclusion $`s \mapsto (s, 𝟙_S)` to the inclusion
+  $`s \mapsto (𝟙_S, s)` of $`S` as the second factor.
+* For the trivial monoidal groupoid, with one object and one morphism, $`S^{-1}S` again has one
+  object and one morphism, so $`K(S)` is contractible.
 * The construction needs a groupoid as input: the category of finitely generated projective
   modules over a ring, with all linear maps, has the zero module as an initial object, so its
   classifying space is contractible.

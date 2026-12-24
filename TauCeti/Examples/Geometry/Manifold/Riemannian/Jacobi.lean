@@ -13,36 +13,38 @@ import TauCeti.Geometry.Manifold.Riemannian.Jacobi.ConstantGeodesic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Curvature
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Examples: Jacobi fields in flat space, on the round sphere and along a constant geodesic
 
 Model computations and conditional sphere formulas for the Jacobi equation
-`D_t² J + R(J, γ') γ' = 0`.
+$`D_t^2 J + R(J, \gamma') \gamma' = 0`.
 
 * Flat space. Along a unit-speed affine geodesic of an inner-product space the field
-  `J t = u + t • w` is a Jacobi field with initial value `u` and initial covariant derivative `w`,
-  including `u = w = 0`. The field `t ↦ t² • e` has residual `2 • e`, so it is not a Jacobi field
-  for `e ≠ 0`: vanishing at one parameter does not impose the equation.
-* The unit sphere. A normal Jacobi field along a unit-speed geodesic of the unit sphere `Sⁿ`
-  vanishing at `a` has norm `|sin (t - a)| ‖D_t J (a)‖`, so it vanishes again at `a + π`.
+  $`J t = u + t \cdot w` is a Jacobi field with initial value $`u` and initial covariant derivative
+  $`w`, including $`u = w = 0`. The field $`t \mapsto t^2 \cdot e` has residual $`2 \cdot e`, so it
+  is not a Jacobi field for $`e \ne 0`: vanishing at one parameter does not impose the equation.
+* The unit sphere. A normal Jacobi field along a unit-speed geodesic of the unit sphere $`S^n`
+  vanishing at $`a` has norm $`|\sin (t - a)| \|D_t J (a)\|`, so it vanishes again at $`a + \pi`.
   These are conditional formulas for an assumed Jacobi field; they do not construct a nonzero
   field or establish conjugacy on the sphere.
 * A constant geodesic. Along a constant curve the Jacobi fields are the affine fields, so a
-  quadratic field with nonzero coefficient is not a Jacobi field even on `[0, 1]`.
+  quadratic field with nonzero coefficient is not a Jacobi field even on $`[0, 1]`.
 
 ## Used results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.isJacobiFieldOn_add_smul_model_space`,
-  `TauCeti.Manifold.alongCurveWithin_add_smul_model_space` and
-  `TauCeti.Manifold.jacobiResidual_model_space`: affine fields and residuals in flat space.
-* `TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_sin_mul_norm` and
-  `TauCeti.hasConstantSectionalCurvature_sphere`: the norm of a normal Jacobi field in positive
-  constant curvature, specialized here to curvature `1` on the unit sphere.
-* `TauCeti.Manifold.isJacobiFieldOn_const_iff`: Jacobi fields along a constant geodesic.
+* {name}`TauCeti.Manifold.IsGeodesicCurveOn.isJacobiFieldOn_add_smul_model_space`,
+  {name}`TauCeti.Manifold.alongCurveWithin_add_smul_model_space` and
+  {name}`TauCeti.Manifold.jacobiResidual_model_space`: affine fields and residuals in flat space.
+* {name}`TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_sin_mul_norm` and
+  {name}`TauCeti.hasConstantSectionalCurvature_sphere`: the norm of a normal Jacobi field in
+  positive constant curvature, specialized here to curvature $`1` on the unit sphere.
+* {name}`TauCeti.Manifold.isJacobiFieldOn_const_iff`: Jacobi fields along a constant geodesic.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §14.
 -/
 
@@ -84,7 +86,7 @@ example {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   · simp only [curvatureTensor_leviCivitaConnection_model_space, LinearMap.zero_apply,
       implies_true]
 
-/-- The quadratic field has residual `2 • e` along any curve, within any parameter set
+/-- The quadratic field has residual $`2 \cdot e` along any curve, within any parameter set
 with unique derivatives. -/
 public theorem jacobiResidual_sq_smul_model_space
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]

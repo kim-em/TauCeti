@@ -9,21 +9,33 @@ import TauCeti.Computability.KleenePost
 import TauCeti.Computability.SingleOracle.Probe
 import TauCeti.Data.PFun.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the Kleene–Post construction
 
-These examples exercise the public interface of `TauCeti.Computability.SingleOracle.BitString` and
-`TauCeti.Computability.KleenePost` from a downstream module without unfolding unexposed
+These examples exercise the public interface of
+{module}`TauCeti.Computability.SingleOracle.BitString` and
+{module}`TauCeti.Computability.KleenePost` from a downstream module without unfolding unexposed
 definitions:
 
-* finite binary string extension, `Code.bitAnswers`, and concrete membership in
-  `Code.findConvergentExt` via `Code.mem_findConvergentExt_iff`;
-* concrete `diagStep` evaluation on `Code.zero`, initial stages, and parity transitions for
-  `stageStep`, `stage`, `stageA`, and `stageB`;
-* convergent query-free (`Code.zero`), convergent oracle-query (`Code.oracle`), and permanently
-  divergent (`Code.comp (Code.diagonalProbe 0 0) Code.succ`) witnesses on both `kleenePostSetA`
-  and `kleenePostSetB`;
-* the Kleene–Post theorem in set and Turing-degree forms strictly between `0` and `0'`.
+* finite binary string extension,
+  {name (full := TauCeti.Oracle.Single.Code.bitAnswers)}`Code.bitAnswers`, and concrete membership
+  in {name (full := TauCeti.Oracle.Single.Code.findConvergentExt)}`Code.findConvergentExt` via
+  {name (full := TauCeti.Oracle.Single.Code.mem_findConvergentExt_iff)}`Code.mem_findConvergentExt_iff`;
+* concrete {name (full := TauCeti.KleenePost.diagStep)}`diagStep` evaluation on
+  {name (full := TauCeti.Oracle.Single.Code.zero)}`Code.zero`, initial stages, and parity
+  transitions for {name (full := TauCeti.KleenePost.stageStep)}`stageStep`,
+  {name (full := TauCeti.KleenePost.stage)}`stage`,
+  {name (full := TauCeti.KleenePost.stageA)}`stageA`, and
+  {name (full := TauCeti.KleenePost.stageB)}`stageB`;
+* convergent query-free ({name (full := TauCeti.Oracle.Single.Code.zero)}`Code.zero`), convergent
+  oracle-query ({name (full := TauCeti.Oracle.Single.Code.oracle)}`Code.oracle`), and permanently
+  divergent
+  ({lean}`TauCeti.Oracle.Single.Code.comp (TauCeti.Oracle.Single.Code.diagonalProbe 0 0) TauCeti.Oracle.Single.Code.succ`)
+  witnesses on both {name (full := TauCeti.kleenePostSetA)}`kleenePostSetA` and
+  {name (full := TauCeti.kleenePostSetB)}`kleenePostSetB`;
+* the Kleene–Post theorem in set and Turing-degree forms strictly between $`0` and $`0'`.
 -/
 
 open Denumerable Encodable TauCeti TauCeti.KleenePost TauCeti.Oracle.Single

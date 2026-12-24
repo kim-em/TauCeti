@@ -7,12 +7,16 @@ module
 
 public import TauCeti.Computability.SingleOracle.FiniteUse
 
+set_option doc.verso true
+
 /-!
 # Regression examples: finite use on total oracles
 
-The program `comp oracle oracle` computes `O (O n)`. At every oracle its value on input `0` is
-determined by a finite prefix of the oracle, but by no single prefix length for every oracle: the
-use, `O 0 + 1`, depends on the oracle.
+The program
+{lean}`TauCeti.Oracle.Single.Code.comp TauCeti.Oracle.Single.Code.oracle TauCeti.Oracle.Single.Code.oracle`
+computes $`O(O(n))`. At every oracle its value on input $`0` is determined by a finite prefix of the
+oracle, but by no single prefix length for every oracle: the use, $`O(0) + 1`, depends on the
+oracle.
 -/
 
 public section
@@ -21,7 +25,9 @@ open TauCeti.Oracle.Single
 
 namespace TauCeti.Examples.FiniteUse
 
-/-- The program `comp oracle oracle` computes `O (O n)`. -/
+/-- The program
+{lean}`TauCeti.Oracle.Single.Code.comp TauCeti.Oracle.Single.Code.oracle TauCeti.Oracle.Single.Code.oracle`
+computes {lean}`O (O n)`. -/
 theorem eval_comp_oracle_oracle (O : ℕ → ℕ) (n : ℕ) :
     Code.eval (O : ℕ →. ℕ) (.comp .oracle .oracle) n = Part.some (O (O n)) := by
   rw [Code.eval_comp, Code.eval_oracle, PFun.coe_val]

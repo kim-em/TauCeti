@@ -10,22 +10,27 @@ public import TauCeti.Dynamics.HardSphere.Scattering
 public import TauCeti.Examples.Dynamics.HardSphere.Contact.Scatter
 public import TauCeti.Examples.Dynamics.HardSphere.Contact.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples: the scattering map and collision invariants
 
-Checks of the scattering map `σ_ν(v, w) = (v − ⟨v − w, ν⟩ν, w + ⟨v − w, ν⟩ν)`
-(`TauCeti.HardSphere.scatter`) in the plane, with `e₀ = (1, 0)` (`TauCeti.Examples.HardSphere.e₀`),
-`ey = (0, 1)` (`TauCeti.Examples.HardSphere.ey`) and `ν = e₀`, and of the total momentum `P` and
-kinetic energy `H` of velocity configurations.
+Checks of the scattering map
+$`\sigma_{\nu}(v, w) = (v - \langle v - w, \nu\rangle\nu, w + \langle v - w, \nu\rangle\nu)`
+({name}`TauCeti.HardSphere.scatter`) in the plane, with $`e_0 = (1, 0)`
+({name}`TauCeti.Examples.HardSphere.e₀`), $`e_y = (0, 1)` ({name}`TauCeti.Examples.HardSphere.ey`)
+and $`\nu = e_0`, and of the total momentum $`P` and kinetic energy $`H` of velocity configurations.
 
-* **The witness.** For `v = (0, 0.9)` and `w = (0.9, 0)`, `⟨v − w, ν⟩ = −0.9` (an incoming pair)
-  and `σ_ν(v, w) = ((0.9, 0.9), 0)`, with `|v'|² + |w'|² = 1.62 + 0 = 0.81 + 0.81`. The momentum
-  `(0.9, 0.9)` and the energy `H = 0.81` of the pair are unchanged.
-* **Head-on.** `σ_ν((1, 0), (−1, 0)) = ((−1, 0), (1, 0))`: equal masses exchange normal velocities.
-* **Fixed pairs.** `v = w` is fixed, and so is the grazing pair `v = (0, 1)`, `w = 0`.
-* **Non-example: separate reflection.** Reflecting each velocity separately,
-  `v ↦ v − 2⟨v, ν⟩ν`, sends `((1, 0), 0)` to `((−1, 0), 0)`: it preserves `H` but changes `P`
-  from `(1, 0)` to `(−1, 0)`.
+* *The witness.* For $`v = (0, 0.9)` and $`w = (0.9, 0)`, $`\langle v - w, \nu\rangle = -0.9` (an
+  incoming pair) and $`\sigma_{\nu}(v, w) = ((0.9, 0.9), 0)`, with
+  $`|v'|^2 + |w'|^2 = 1.62 + 0 = 0.81 + 0.81`. The momentum $`(0.9, 0.9)` and the energy $`H = 0.81`
+  of the pair are unchanged.
+* *Head-on.* $`\sigma_{\nu}((1, 0), (-1, 0)) = ((-1, 0), (1, 0))`: equal masses exchange normal
+  velocities.
+* *Fixed pairs.* $`v = w` is fixed, and so is the grazing pair $`v = (0, 1)`, $`w = 0`.
+* *Non-example: separate reflection.* Reflecting each velocity separately,
+  $`v \mapsto v - 2\langle v, \nu\rangle\nu`, sends $`((1, 0), 0)` to $`((-1, 0), 0)`: it preserves
+  $`H` but changes $`P` from $`(1, 0)` to $`(-1, 0)`.
 -/
 
 public section
@@ -37,29 +42,29 @@ namespace TauCeti.Examples.HardSphere
 open TauCeti.HardSphere
 open scoped InnerProductSpace
 
-/-- The incoming velocity `v = (0, 0.9)` of the witness. -/
+/-- The incoming velocity $`v = (0, 0.9)` of the witness. -/
 abbrev witnessV : EuclideanSpace ℝ (Fin 2) := (9 / 10 : ℝ) • ey
 
-/-- The incoming velocity `w = (0.9, 0)` of the witness. -/
+/-- The incoming velocity $`w = (0.9, 0)` of the witness. -/
 abbrev witnessW : EuclideanSpace ℝ (Fin 2) := (9 / 10 : ℝ) • e₀
 
-/-- **Check: the witness is incoming.** `⟨v − w, e₀⟩ = −0.9`. -/
+/-- *Check: the witness is incoming.* $`\langle v - w, e_0\rangle = -0.9`. -/
 theorem inner_witness : ⟪witnessV - witnessW, e₀⟫_ℝ = -(9 / 10) := by
   simp [inner_sub_left, inner_smul_left, EuclideanSpace.inner_single_left]
 
-/-- **Check: scattering the witness.** `σ_{e₀}((0, 0.9), (0.9, 0)) = ((0.9, 0.9), 0)`. -/
+/-- *Check: scattering the witness.* $`\sigma_{e_0}((0, 0.9), (0.9, 0)) = ((0.9, 0.9), 0)`. -/
 theorem scatter_witness :
     scatter e₀ (witnessV, witnessW) = ((9 / 10 : ℝ) • (e₀ + ey), 0) := by
   rw [scatter_apply]
   simp only [inner_witness, Prod.mk.injEq]
   constructor <;> module
 
-/-- `|(0.9, 0.9)|² = 1.62`. -/
+/-- $`|(0.9, 0.9)|^2 = 1.62`. -/
 theorem norm_sq_witness_out : ‖(9 / 10 : ℝ) • (e₀ + ey)‖ ^ 2 = 81 / 50 := by
   rw [EuclideanSpace.norm_sq_eq]
   norm_num [Fin.sum_univ_two]
 
-/-- **Check: energy at the witness.** `|v'|² + |w'|² = 1.62 + 0 = 0.81 + 0.81 = |v|² + |w|²`. -/
+/-- *Check: energy at the witness.* $`|v'|^2 + |w'|^2 = 1.62 + 0 = 0.81 + 0.81 = |v|^2 + |w|^2`. -/
 theorem norm_sq_add_scatter_witness :
     ‖(scatter e₀ (witnessV, witnessW)).1‖ ^ 2 + ‖(scatter e₀ (witnessV, witnessW)).2‖ ^ 2 =
       81 / 50 ∧ ‖witnessV‖ ^ 2 + ‖witnessW‖ ^ 2 = 81 / 50 := by
@@ -68,7 +73,7 @@ theorem norm_sq_add_scatter_witness :
     simp
   · norm_num [norm_smul]
 
-/-- **Check: momentum at the witness.** The total momentum `(0.9, 0.9)` is unchanged. -/
+/-- *Check: momentum at the witness.* The total momentum $`(0.9, 0.9)` is unchanged. -/
 theorem totalMomentum_scatter_witness :
     totalMomentum ![(scatter e₀ (witnessV, witnessW)).1, (scatter e₀ (witnessV, witnessW)).2] =
         (9 / 10 : ℝ) • (e₀ + ey) ∧
@@ -78,7 +83,7 @@ theorem totalMomentum_scatter_witness :
   · simp only [totalMomentum_def, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
     module
 
-/-- **Check: energy at the witness.** The kinetic energy `0.81` is unchanged. -/
+/-- *Check: energy at the witness.* The kinetic energy $`0.81` is unchanged. -/
 theorem kineticEnergy_scatter_witness :
     kineticEnergy ![(scatter e₀ (witnessV, witnessW)).1, (scatter e₀ (witnessV, witnessW)).2] =
         81 / 100 ∧
@@ -89,33 +94,33 @@ theorem kineticEnergy_scatter_witness :
     norm_num
   · norm_num [kineticEnergy_def, Fin.sum_univ_two, norm_smul]
 
-/-- **Check: head-on collision.** `σ_{e₀}((1, 0), (−1, 0)) = ((−1, 0), (1, 0))`. -/
+/-- *Check: head-on collision.* $`\sigma_{e_0}((1, 0), (-1, 0)) = ((-1, 0), (1, 0))`. -/
 theorem scatter_headOn : scatter e₀ (e₀, -e₀) = (-e₀, e₀) := by
   rw [scatter_apply]
   simp only [sub_neg_eq_add, inner_add_left, inner_e₀_self, Prod.mk.injEq]
   constructor <;> module
 
-/-- **Check: a grazing pair is fixed.** `σ_{e₀}((0, 1), 0) = ((0, 1), 0)`. -/
+/-- *Check: a grazing pair is fixed.* $`\sigma_{e_0}((0, 1), 0) = ((0, 1), 0)`. -/
 theorem scatter_grazing : scatter e₀ (ey, 0) = (ey, 0) :=
   scatter_eq_self_of_inner_sub_eq_zero _ _ (by simp [EuclideanSpace.inner_single_left])
 
-/-- **Check: equal velocities are fixed**, by the general `TauCeti.HardSphere.scatter_diag`. -/
+/-- *Check: equal velocities are fixed*, by the general `TauCeti.HardSphere.scatter_diag`. -/
 example (v : EuclideanSpace ℝ (Fin 2)) : scatter e₀ (v, v) = (v, v) :=
   scatter_diag _ v
 
-/-- The separate reflection of each velocity in the hyperplane `ν^⊥`, which for a unit `ν` is
-`(v, w) ↦ (v − 2⟨v, ν⟩ν, w − 2⟨w, ν⟩ν)`. -/
+/-- The separate reflection of each velocity in the hyperplane $`\nu^{\perp}`, which for a unit
+{lean}`ν` is $`(v, w) \mapsto (v - 2\langle v, \nu\rangle\nu, w - 2\langle w, \nu\rangle\nu)`. -/
 def separateReflection (ν : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) →
       EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) :=
   Prod.map (ℝ ∙ ν)ᗮ.reflection (ℝ ∙ ν)ᗮ.reflection
 
-/-- The separate reflection sends `((1, 0), 0)` to `((−1, 0), 0)`. -/
+/-- The separate reflection sends $`((1, 0), 0)` to $`((-1, 0), 0)`. -/
 theorem separateReflection_e₀_zero : separateReflection e₀ (e₀, 0) = (-e₀, 0) :=
   Prod.ext (Submodule.reflection_orthogonalComplement_singleton_eq_neg e₀) (map_zero _)
 
-/-- **Non-example: separate reflection.** It preserves the kinetic energy of `((1, 0), 0)` but
-changes its total momentum from `(1, 0)` to `(−1, 0)`. -/
+/-- *Non-example: separate reflection.* It preserves the kinetic energy of $`((1, 0), 0)` but
+changes its total momentum from $`(1, 0)` to $`(-1, 0)`. -/
 theorem kineticEnergy_separateReflection_and_totalMomentum_eq_neg :
     kineticEnergy ![(separateReflection e₀ (e₀, 0)).1, (separateReflection e₀ (e₀, 0)).2] =
         kineticEnergy ![e₀, 0] ∧

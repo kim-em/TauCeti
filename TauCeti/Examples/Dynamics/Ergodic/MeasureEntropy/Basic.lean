@@ -10,22 +10,24 @@ public import TauCeti.InformationTheory.PartitionEntropy.Finite
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.Count
 
+set_option doc.verso true
+
 /-!
 # Worked examples: partition entropy and Kolmogorov–Sinai entropy
 
-These examples check the conventions of `TauCeti.countablePartitionEntropy`,
-`TauCeti.conditionalPartitionEntropy`, `TauCeti.iteratedPartitionLabel` and
-`TauCeti.measureEntropy`.
+These examples check the conventions of {name}`TauCeti.countablePartitionEntropy`,
+{name}`TauCeti.conditionalPartitionEntropy`, {name}`TauCeti.iteratedPartitionLabel` and
+{name}`TauCeti.measureEntropy`.
 
-* A one-atom label has entropy `0`; a fair binary label has entropy `log 2`; the uniform
-  probability on `Bool × Bool` with the identity label has entropy `2 log 2`.
-* Independent fair binary labels have conditional entropy `log 2`, while conditioning a label on
-  itself gives `0`. The zero measure gives entropy `0`.
-* Iterating a binary label under the identity gives `(i, i, i)`; iterating the two-point flip
-  from `false` gives `(false, true, false)`. The length-zero itinerary is the empty function.
-* The identity and the two-point flip have entropy `0`, and every map has entropy `0` under a
+* A one-atom label has entropy $`0`; a fair binary label has entropy $`\log 2`; the uniform
+  probability on {lean}`Bool × Bool` with the identity label has entropy $`2 \log 2`.
+* Independent fair binary labels have conditional entropy $`\log 2`, while conditioning a label on
+  itself gives $`0`. The zero measure gives entropy $`0`.
+* Iterating a binary label under the identity gives $`(i, i, i)`; iterating the two-point flip from
+  {name}`false` gives {lean}`(false, true, false)`. The length-zero itinerary is the empty function.
+* The identity and the two-point flip have entropy $`0`, and every map has entropy $`0` under a
   Dirac probability or the zero measure.
-* Joining two fair bits obeys subadditivity `H(a ∨ b) ≤ H(a) + H(b)`.
+* Joining two fair bits obeys subadditivity $`H(a \lor b) \le H(a) + H(b)`.
 -/
 
 public section
@@ -35,10 +37,10 @@ open scoped ENNReal
 
 namespace TauCeti.MeasureEntropyExamples
 
-/-- The fair bit: the uniform probability on `Bool`. -/
+/-- The fair bit: the uniform probability on {name}`Bool`. -/
 noncomputable abbrev fairBit : Measure Bool := (2 : ℝ≥0∞)⁻¹ • Measure.count
 
-/-- Each point has mass `1 / 2` under the fair bit. -/
+/-- Each point has mass $`1 / 2` under the fair bit. -/
 theorem fairBit_singleton (b : Bool) : fairBit {b} = 2⁻¹ := by
   simp
 
@@ -50,7 +52,7 @@ instance instIsProbabilityMeasureFairBit : IsProbabilityMeasure fairBit :=
     rw [smul_apply, Measure.count_univ]
     simp [ENNReal.inv_mul_cancel]⟩
 
-/-- Two independent fair bits: the uniform probability on `Bool × Bool`. -/
+/-- Two independent fair bits: the uniform probability on {lean}`Bool × Bool`. -/
 noncomputable abbrev twoBits : Measure (Bool × Bool) := fairBit.prod fairBit
 
 theorem twoBits_real_cell (i j : Bool) :
@@ -63,7 +65,7 @@ theorem twoBits_real_snd (j : Bool) : twoBits.real (Prod.snd ⁻¹' {j}) = 1 / 2
   rw [show Prod.snd ⁻¹' {j} = (Set.univ : Set Bool) ×ˢ ({j} : Set Bool) by ext; simp,
     measureReal_prod_prod, fairBit_real_singleton, probReal_univ, one_mul]
 
-/-- A fair binary label has entropy `log 2`. -/
+/-- A fair binary label has entropy {lean}`log 2`. -/
 theorem countablePartitionEntropy_fairBit_id :
     countablePartitionEntropy fairBit id = ENNReal.ofReal (log 2) := by
   rw [countablePartitionEntropy_eq_ofReal_labelEntropy, labelEntropy_def]
@@ -136,7 +138,7 @@ theorem measurePreserving_not_fairBit : MeasurePreserving not fairBit fairBit :=
   rw [Measure.map_apply (measurable_of_finite _) (measurableSet_singleton b)]
   cases b <;> simp [Set.preimage]
 
-/-- The two-point flip has entropy `0`: it squares to the identity. -/
+/-- The two-point flip has entropy $`0`: it squares to the identity. -/
 theorem measureEntropy_not_fairBit : measureEntropy fairBit not = 0 :=
   measureEntropy_eq_zero_of_iterate_eq_id measurePreserving_not_fairBit two_pos
     (funext fun b ↦ by cases b <;> rfl)

@@ -10,36 +10,41 @@ public import TauCeti.FieldTheory.Galois.Complex
 public import TauCeti.Geometry.Lie.Discrete
 public import TauCeti.Geometry.Symplectic.Complex.Line
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: complex conjugation and the preservation clause of Hamiltonian torus data
 
-Hamiltonian torus data (`TauCeti.SmoothTwoForm.HamiltonianTorusData`) for an action of a
-commutative Lie group `G` on `(M, σ)` with moment map `μ` ask for three things: every `μ_ξ` is a
-smooth function with Hamiltonian vector field the fundamental field `ξ_M`, `μ` is invariant, and
-every element of `G` preserves `σ`. This file checks that the last clause does not follow from the
-other two when `G` is disconnected.
+Hamiltonian torus data ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`) for an action of a
+commutative Lie group $`G` on $`(M, \sigma)` with moment map $`\mu` ask for three things: every
+$`\mu_{\xi}` is a smooth function with Hamiltonian vector field the fundamental field $`\xi_M`,
+$`\mu` is invariant, and every element of $`G` preserves $`\sigma`. This file checks that the last
+clause does not follow from the other two when $`G` is disconnected.
 
-The Galois group `Gal(ℂ/ℝ) = ℂ ≃ₐ[ℝ] ℂ` has two elements, the identity and complex conjugation
-`conj(x + i y) = x - i y` (`TauCeti.zpowers_conjAe_eq_top`), so it is commutative
-(`IsCyclic.commGroup`), and its Krull topology is discrete. With the constant charts over the zero
-space it is a Lie group of dimension zero (`TauCeti.lieGroup_of_discreteTopology`), acting smoothly
-on `ℂ` (`TauCeti.Examples.ComplexConjugation.contMDiffSMul`). Its Lie algebra is zero
-(`TauCeti.subsingleton_groupLieAlgebra_of_discreteTopology`), so every map
-`μ : ℂ → 𝔤*` (there is only `μ = 0`) is a coadjoint-equivariant moment map
-(`TauCeti.Examples.ComplexConjugation.isEquivariantMomentMap`): the moment equation and the
-invariance hold. But conjugation reverses the standard area form `σ = dx ∧ dy` of `ℂ`
-(`TauCeti.stdComplexSymplecticForm`): it pulls `σ` back to `-σ`
-(`TauCeti.Examples.ComplexConjugation.mpullback_conjAe_smul`). So the action carries no
-Hamiltonian torus data (`TauCeti.Examples.ComplexConjugation.not_hamiltonianTorusData`).
+The Galois group $`\operatorname{Gal}(\mathbb{C}/\mathbb{R})` $`=` {lean}`ℂ ≃ₐ[ℝ] ℂ` has two
+elements, the identity and complex conjugation $`\operatorname{conj}(x + i(y)) = x - i(y)`
+({name}`TauCeti.zpowers_conjAe_eq_top`), so it is commutative ({name}`IsCyclic.commGroup`), and its
+Krull topology is discrete. With the constant charts over the zero space it is a Lie group of
+dimension zero ({name}`TauCeti.lieGroup_of_discreteTopology`), acting smoothly on $`\mathbb{C}`
+({forward}`TauCeti.Examples.ComplexConjugation.contMDiffSMul`). Its Lie algebra is zero
+({name}`TauCeti.subsingleton_groupLieAlgebra_of_discreteTopology`), so every map
+$`\mu : \mathbb{C} \to \mathfrak{g}^*` (there is only $`\mu = 0`) is a coadjoint-equivariant moment
+map ({forward}`TauCeti.Examples.ComplexConjugation.isEquivariantMomentMap`): the moment equation and
+the invariance hold. But conjugation reverses the standard area form $`\sigma = dx \land dy` of
+$`\mathbb{C}` ({name}`TauCeti.stdComplexSymplecticForm`): it pulls $`\sigma` back to $`-\sigma`
+({forward}`TauCeti.Examples.ComplexConjugation.mpullback_conjAe_smul`). So the action carries no
+Hamiltonian torus data ({forward}`TauCeti.Examples.ComplexConjugation.not_hamiltonianTorusData`).
 
-The group `Gal(ℂ/ℝ)` is disconnected. For a connected group acting on a manifold with a closed form
-`σ`, the moment equation makes every fundamental vector field symplectic, and the flows of these
-fields generate the action, so the preservation clause then follows from the moment equation.
+The group $`\operatorname{Gal}(\mathbb{C}/\mathbb{R})` is disconnected. For a connected group acting
+on a manifold with a closed form $`\sigma`, the moment equation makes every fundamental vector field
+symplectic, and the flows of these fields generate the action, so the preservation clause then
+follows from the moment equation.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §22 (Hamiltonian actions).
 -/
 
@@ -58,14 +63,16 @@ attribute [local instance] ChartedSpace.ofDiscreteTopology lieGroup_of_discreteT
 -- (`Algebra.IsQuadraticExtension.isCyclic`), hence commutative.
 attribute [local instance] IsCyclic.commGroup
 
-/-- `Gal(ℂ/ℝ)` acts on `ℂ` by `ℝ`-linear maps, which are smooth. -/
+/-- $`\operatorname{Gal}(\mathbb{C}/\mathbb{R})` acts on $`\mathbb{C}` by $`\mathbb{R}`-linear maps,
+which are smooth. -/
 theorem contMDiffConstSMul : ContMDiffConstSMul 𝓘(ℝ, ℂ) ∞ (ℂ ≃ₐ[ℝ] ℂ) ℂ :=
   ⟨fun g ↦ (LinearMap.toContinuousLinearMap g.toLinearMap).contMDiff⟩
 
 attribute [local instance] contMDiffConstSMul
 
-/-- **`Gal(ℂ/ℝ)` acts smoothly on `ℂ`**, as a discrete group whose elements act by smooth maps,
-for the constant charts of `Gal(ℂ/ℝ)` over the zero space `Fin 0 → ℝ`. -/
+/-- *$`\operatorname{Gal}(\mathbb{C}/\mathbb{R})` acts smoothly on $`\mathbb{C}`*, as a discrete
+group whose elements act by smooth maps, for the constant charts of
+$`\operatorname{Gal}(\mathbb{C}/\mathbb{R})` over the zero space {lean}`Fin 0 → ℝ`. -/
 theorem contMDiffSMul : ContMDiffSMul 𝓘(ℝ, Fin 0 → ℝ) 𝓘(ℝ, ℂ) ∞ (ℂ ≃ₐ[ℝ] ℂ) ℂ :=
   contMDiffSMul_of_discreteTopology
 
@@ -73,15 +80,17 @@ attribute [local instance] contMDiffSMul
 
 attribute [local instance] subsingleton_groupLieAlgebra_of_discreteTopology
 
-/-- **The moment equation and the invariance hold.** Since the Lie algebra of `Gal(ℂ/ℝ)` is zero,
-every `μ : ℂ → 𝔤*` is a coadjoint-equivariant moment map of its action on `(ℂ, dx ∧ dy)`. -/
+/-- *The moment equation and the invariance hold.* Since the Lie algebra of
+$`\operatorname{Gal}(\mathbb{C}/\mathbb{R})` is zero, every $`\mu : \mathbb{C} \to \mathfrak{g}^*`
+is a coadjoint-equivariant moment map of its action on $`(\mathbb{C}, dx \land dy)`. -/
 theorem isEquivariantMomentMap
     (μ : ℂ → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, Fin 0 → ℝ) (ℂ ≃ₐ[ℝ] ℂ))) :
     stdComplexSymplecticForm.constSmooth.IsEquivariantMomentMap μ :=
   SmoothTwoForm.isEquivariantMomentMap_of_subsingleton μ
 
-/-- **Complex conjugation reverses the area form.** Conjugation, acting as the nontrivial element
-of `Gal(ℂ/ℝ)`, pulls the standard area form `dx ∧ dy` of `ℂ` back to `-dx ∧ dy`. -/
+/-- *Complex conjugation reverses the area form.* Conjugation, acting as the nontrivial element of
+$`\operatorname{Gal}(\mathbb{C}/\mathbb{R})`, pulls the standard area form $`dx \land dy` of
+$`\mathbb{C}` back to $`-dx \land dy`. -/
 theorem mpullback_conjAe_smul :
     SmoothForm.mpullback (fun z : ℂ ↦ conjAe • z)
         (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, Fin 0 → ℝ)) conjAe)
@@ -95,7 +104,7 @@ theorem mpullback_conjAe_smul :
     fun v w ↦ by simp [stdComplexSymplecticForm_apply]; ring).trans
       (neg_one_smul ℝ stdComplexSymplecticForm.constSmooth)
 
-/-- **Conjugation does not preserve the area form** `dx ∧ dy` of `ℂ`. -/
+/-- *Conjugation does not preserve the area form* $`dx \land dy` of $`\mathbb{C}`. -/
 theorem mpullback_conjAe_smul_ne :
     SmoothForm.mpullback (fun z : ℂ ↦ conjAe • z)
         (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, Fin 0 → ℝ)) conjAe)
@@ -110,10 +119,11 @@ theorem mpullback_conjAe_smul_ne :
     ContinuousLinearEquiv.apply_symm_apply, stdComplexSymplecticForm_apply] at h₁
   norm_num at h₁
 
-/-- **Preservation of the form does not follow from the other clauses.** The action of the
-zero-dimensional commutative Lie group `Gal(ℂ/ℝ)` on `(ℂ, dx ∧ dy)` by conjugation carries no
-Hamiltonian torus data, for any `μ`, although every `μ` is a coadjoint-equivariant moment map
-(`TauCeti.Examples.ComplexConjugation.isEquivariantMomentMap`). -/
+/-- *Preservation of the form does not follow from the other clauses.* The action of the
+zero-dimensional commutative Lie group $`\operatorname{Gal}(\mathbb{C}/\mathbb{R})` on
+$`(\mathbb{C}, dx \land dy)` by conjugation carries no Hamiltonian torus data, for any {lean}`μ`,
+although every {lean}`μ` is a coadjoint-equivariant moment map
+({name}`TauCeti.Examples.ComplexConjugation.isEquivariantMomentMap`). -/
 theorem not_hamiltonianTorusData
     (μ : ℂ → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, Fin 0 → ℝ) (ℂ ≃ₐ[ℝ] ℂ))) :
     ¬stdComplexSymplecticForm.constSmooth.HamiltonianTorusData μ := by

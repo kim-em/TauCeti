@@ -11,34 +11,46 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Examples.Geometry.MeasureTheory.ApproximateTangentSpace
 import TauCeti.Analysis.Normed.Module.FiniteDimension.Closedness
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Check: the union of the two coordinate axes
 
-Let `M = L₁ ∪ L₂` be the union of two distinct lines through `0` in a finite-dimensional real
-inner product space `V`, for instance the two coordinate axes of `ℝ²`, and `k = 1`.
+Let $`M = L_1 \cup L_2` be the union of two distinct lines through $`0` in a finite-dimensional real
+inner product space $`V`, for instance the two coordinate axes of $`\mathbb{R}^2`, and $`k = 1`.
 
-* *At the origin.* `M` is a cone, so the blow-ups of `H¹⌞M` at `0` are `H¹⌞M` itself
-  (`blowUp_euclideanHausdorffMeasure_restrict_union`), which is not a multiple of `H¹` on a line:
-  `H¹⌞M` has no approximate tangent line at `0` in the integral formulation
-  (`not_hasApproxTangentSpace_zero`). In the density formulation of Tau Ceti's
-  `TauCeti.IsApproximateTangentPlane`, `M` has no approximate tangent line at `0` either
-  (`not_exists_isApproximateTangentPlane_zero`), since the line not contained in a candidate `P`
-  lies outside a cone about `P` and has density one
-  (`TauCeti.not_densityZeroOutsideCones_of_not_le`).
-* *Away from the origin.* At every other point `x` of `L₁` the tangent line is `L₁`, in both
-  formulations (`hasApproxTangentSpace_of_mem`, `isApproximateTangentPlane_iff_of_mem`), because
-  near `x` the set `M` coincides with `L₁`.
+* _At the origin._ $`M` is a cone, so the blow-ups of $`H^1 \llcorner M` at $`0` are
+  $`H^1 \llcorner M` itself
+  ({forward (full := TauCeti.Examples.CoordinateAxes.blowUp_euclideanHausdorffMeasure_restrict_union)}`blowUp_euclideanHausdorffMeasure_restrict_union`),
+  which is not a multiple of $`H^1` on a line: $`H^1 \llcorner M` has no approximate tangent line at
+  $`0` in the integral formulation
+  ({forward (full := TauCeti.Examples.CoordinateAxes.not_hasApproxTangentSpace_zero)}`not_hasApproxTangentSpace_zero`).
+  In the density formulation of Tau Ceti's {name}`TauCeti.IsApproximateTangentPlane`, $`M` has no
+  approximate tangent line at $`0` either
+  ({forward (full := TauCeti.Examples.CoordinateAxes.not_exists_isApproximateTangentPlane_zero)}`not_exists_isApproximateTangentPlane_zero`),
+  since the line not contained in a candidate $`P` lies outside a cone about $`P` and has density
+  one ({name}`TauCeti.not_densityZeroOutsideCones_of_not_le`).
+* _Away from the origin._ At every other point $`x` of $`L_1` the tangent line is $`L_1`, in both
+  formulations
+  ({forward (full := TauCeti.Examples.CoordinateAxes.hasApproxTangentSpace_of_mem)}`hasApproxTangentSpace_of_mem`,
+  {forward (full := TauCeti.Examples.CoordinateAxes.isApproximateTangentPlane_iff_of_mem)}`isApproximateTangentPlane_iff_of_mem`),
+  because near $`x` the set $`M` coincides with $`L_1`.
 
 So the almost-everywhere existence theorem
-(`TauCeti.CountablyRectifiable.ae_existsUnique_isApproximateTangentPlane`) could not hold at every
-point. The statements for the coordinate axes of `ℝ²` are `not_hasApproxTangentSpace_axes_zero`,
-`not_exists_isApproximateTangentPlane_axes_zero`, `hasApproxTangentSpace_axes_of_mem_xAxis` and
-`isApproximateTangentPlane_axes_iff_of_mem_xAxis`, and their `y`-axis versions.
+({name}`TauCeti.CountablyRectifiable.ae_existsUnique_isApproximateTangentPlane`) could not hold at
+every point. The statements for the coordinate axes of $`\mathbb{R}^2` are
+{forward (full := TauCeti.Examples.CoordinateAxes.not_hasApproxTangentSpace_axes_zero)}`not_hasApproxTangentSpace_axes_zero`,
+{forward (full := TauCeti.Examples.CoordinateAxes.not_exists_isApproximateTangentPlane_axes_zero)}`not_exists_isApproximateTangentPlane_axes_zero`,
+{forward (full := TauCeti.Examples.CoordinateAxes.hasApproxTangentSpace_axes_of_mem_xAxis)}`hasApproxTangentSpace_axes_of_mem_xAxis`
+and
+{forward (full := TauCeti.Examples.CoordinateAxes.isApproximateTangentPlane_axes_iff_of_mem_xAxis)}`isApproximateTangentPlane_axes_iff_of_mem_xAxis`,
+and their $`y`-axis versions.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (approximate tangent spaces).
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (approximate tangent spaces).
 -/
 
 open MeasureTheory Measure Set Metric Module Filter Topology
@@ -58,8 +70,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable [MeasurableSpace V] [BorelSpace V]
 
 omit [FiniteDimensional ℝ V] in
-/-- A union of two subspaces is a cone, so its `k`-dimensional blow-ups at `0` are the
-restriction of `μHE[k]` to it. -/
+/-- A union of two subspaces is a cone, so its {lean}`k`-dimensional blow-ups at $`0` are the
+restriction of {lean}`(μHE[k] : Measure V)` to it. -/
 theorem blowUp_euclideanHausdorffMeasure_restrict_union {k : ℕ} {r : ℝ} (hr : 0 < r) :
     (μHE[k].restrict ((L₁ : Set V) ∪ L₂)).blowUp k 0 r = μHE[k].restrict ((L₁ : Set V) ∪ L₂) := by
   rw [blowUp_restrict hr.ne', blowUp_euclideanHausdorffMeasure hr]
@@ -68,9 +80,9 @@ theorem blowUp_euclideanHausdorffMeasure_restrict_union {k : ℕ} {r : ℝ} (hr 
   simp [Submodule.smul_mem_iff _ hr.ne']
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Reduction at the vertex: since two distinct lines cannot both lie in a line `T`, the union
-`L₁ ∪ L₂` is `L ∪ L'` for lines `L` and `L'` that meet only at `0`, with `L` not contained in
-`T`. -/
+/-- Reduction at the vertex: since two distinct lines cannot both lie in a line {lean}`T`, the union
+$`L_1 \cup L_2` is $`L \cup L'` for lines $`L` and $`L'` that meet only at $`0`, with $`L` not
+contained in {lean}`T`. -/
 private theorem exists_union_eq_of_not_le (h₁ : finrank ℝ L₁ = 1) (h₂ : finrank ℝ L₂ = 1)
     (hne : L₁ ≠ L₂) (hT : finrank ℝ T = 1) :
     ∃ L L' : Submodule ℝ V, finrank ℝ L = 1 ∧ finrank ℝ L' = 1 ∧ Disjoint L L' ∧ ¬ L ≤ T ∧
@@ -83,8 +95,8 @@ private theorem exists_union_eq_of_not_le (h₁ : finrank ℝ L₁ = 1) (h₂ : 
   · exact ⟨L₁, L₂, h₁, h₂, a₁.disjoint_of_ne a₂ hne, h, rfl⟩
   · exact ⟨L₂, L₁, h₂, h₁, a₂.disjoint_of_ne a₁ hne.symm, h, union_comm _ _⟩
 
-/-- **No approximate tangent line at the vertex, density formulation.** The union of two distinct
-lines through `0` has no approximate tangent `1`-plane at `0`. -/
+/-- *No approximate tangent line at the vertex, density formulation.* The union of two distinct
+lines through $`0` has no approximate tangent $`1`-plane at $`0`. -/
 theorem not_exists_isApproximateTangentPlane_zero (h₁ : finrank ℝ L₁ = 1)
     (h₂ : finrank ℝ L₂ = 1) (hne : L₁ ≠ L₂) :
     ¬ ∃ P : Submodule ℝ V, IsApproximateTangentPlane 1 ((L₁ : Set V) ∪ L₂) 0 P := by
@@ -94,14 +106,15 @@ theorem not_exists_isApproximateTangentPlane_zero (h₁ : finrank ℝ L₁ = 1)
   exact not_densityZeroOutsideCones_of_not_le
     (fun z hz ↦ (zero_add z).symm ▸ subset_union_left hz) hLP hP.densityZeroOutsideCones
 
-/-- The canonical approximate tangent line of the union of two distinct lines at `0` is the
-default `⊥`. -/
+/-- The canonical approximate tangent line of the union of two distinct lines at $`0` is the
+default {lean}`(⊥ : Submodule ℝ V)`. -/
 theorem approximateTangentPlane_union_zero_eq_bot (h₁ : finrank ℝ L₁ = 1) (h₂ : finrank ℝ L₂ = 1)
     (hne : L₁ ≠ L₂) : approximateTangentPlane 1 ((L₁ : Set V) ∪ L₂) 0 = ⊥ :=
   approximateTangentPlane_eq_bot_of_not_exists (not_exists_isApproximateTangentPlane_zero h₁ h₂ hne)
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- Near a point `x ≠ 0` of `L₁`, the union `L₁ ∪ L₂` of two distinct lines coincides with `L₁`. -/
+/-- Near a point $`x \ne 0` of {lean}`L₁`, the union $`L_1 \cup L_2` of two distinct lines coincides
+with {lean}`L₁`. -/
 private theorem union_eventuallyEq (h₁ : finrank ℝ L₁ = 1) (h₂ : finrank ℝ L₂ = 1)
     (hne : L₁ ≠ L₂) {x : V} (hx : x ∈ L₁) (hx0 : x ≠ 0) :
     ((L₁ : Set V) ∪ L₂ : Set V) =ᶠ[𝓝 x] (L₁ : Set V) := by
@@ -112,16 +125,16 @@ private theorem union_eventuallyEq (h₁ : finrank ℝ L₁ = 1) (h₂ : finrank
   simp only [mem_compl_iff, SetLike.mem_coe] at hy
   simp [hy]
 
-/-- **The tangent line away from the vertex, density formulation.** At a point `x ≠ 0` of `L₁`,
-the approximate tangent `1`-planes of `L₁ ∪ L₂` are exactly `L₁`. -/
+/-- *The tangent line away from the vertex, density formulation.* At a point $`x \ne 0` of
+{lean}`L₁`, the approximate tangent $`1`-planes of $`L_1 \cup L_2` are exactly {lean}`L₁`. -/
 theorem isApproximateTangentPlane_iff_of_mem (h₁ : finrank ℝ L₁ = 1) (h₂ : finrank ℝ L₂ = 1)
     (hne : L₁ ≠ L₂) {x : V} (hx : x ∈ L₁) (hx0 : x ≠ 0) {Q : Submodule ℝ V} :
     IsApproximateTangentPlane 1 ((L₁ : Set V) ∪ L₂) x Q ↔ Q = L₁ := by
   rw [IsApproximateTangentPlane.congr_nhds (union_eventuallyEq h₁ h₂ hne hx hx0), ← h₁]
   exact L₁.isApproximateTangentPlane_iff hx
 
-/-- No approximate tangent line at the vertex, integral formulation, for a line `L₁` that is not
-contained in the candidate `T`. -/
+/-- No approximate tangent line at the vertex, integral formulation, for a line {lean}`L₁` that is
+not contained in the candidate {lean}`T`. -/
 private theorem not_hasApproxTangentSpace_zero_of_not_le (h₁ : finrank ℝ L₁ = 1)
     (h₂ : finrank ℝ L₂ = 1) (h₁₂ : Disjoint L₁ L₂) (hT : finrank ℝ T = 1) (hLT : ¬ L₁ ≤ T)
     (θ : ℝ≥0) : ¬ (μHE[1].restrict ((L₁ : Set V) ∪ L₂)).HasApproxTangentSpace 0 T θ := by
@@ -162,9 +175,10 @@ private theorem not_hasApproxTangentSpace_zero_of_not_le (h₁ : finrank ℝ L�
   exact (measure_ball_pos volume (0 : EuclideanSpace ℝ (Fin 1)) hd).ne'
     (tendsto_nhds_unique (tendsto_const_nhds.congr' (hconst.mono fun _ h ↦ h.symm)) hlim)
 
-/-- **No approximate tangent line at the vertex, integral formulation.** The blow-ups of `H¹⌞M` at
-`0`, for `M` the union of two distinct lines through `0`, are `H¹⌞M` itself, which is not a
-multiple of `H¹` on a line: `H¹⌞M` has no approximate tangent line at `0`. -/
+/-- *No approximate tangent line at the vertex, integral formulation.* The blow-ups of
+$`H^1 \llcorner M` at $`0`, for $`M` the union of two distinct lines through $`0`, are
+$`H^1 \llcorner M` itself, which is not a multiple of $`H^1` on a line: $`H^1 \llcorner M` has no
+approximate tangent line at $`0`. -/
 theorem not_hasApproxTangentSpace_zero (h₁ : finrank ℝ L₁ = 1) (h₂ : finrank ℝ L₂ = 1)
     (hne : L₁ ≠ L₂) (hT : finrank ℝ T = 1) (θ : ℝ≥0) :
     ¬ (μHE[1].restrict ((L₁ : Set V) ∪ L₂)).HasApproxTangentSpace 0 T θ := by
@@ -172,8 +186,9 @@ theorem not_hasApproxTangentSpace_zero (h₁ : finrank ℝ L₁ = 1) (h₂ : fin
   rw [← hM]
   exact not_hasApproxTangentSpace_zero_of_not_le hL hL' hLL' hT hLT θ
 
-/-- **The tangent line away from the vertex, integral formulation.** At a point `x ≠ 0` of `L₁`,
-`H¹⌞(L₁ ∪ L₂)` has approximate tangent space `L₁` with multiplicity `1`. -/
+/-- *The tangent line away from the vertex, integral formulation.* At a point $`x \ne 0` of
+{lean}`L₁`, $`H^1 \llcorner (L_1 \cup L_2)` has approximate tangent space {lean}`L₁` with
+multiplicity $`1`. -/
 theorem hasApproxTangentSpace_of_mem (h₁ : finrank ℝ L₁ = 1) (h₂ : finrank ℝ L₂ = 1)
     (hne : L₁ ≠ L₂) {x : V} (hx : x ∈ L₁) (hx0 : x ≠ 0) :
     (μHE[1].restrict ((L₁ : Set V) ∪ L₂)).HasApproxTangentSpace x L₁ 1 := by
@@ -194,15 +209,15 @@ section Axes
 
 open TauCeti.Examples.ApproxTangentSpace
 
-/-- The `y`-axis `ℝ e₁` of the plane. -/
+/-- The $`y`-axis $`\mathbb{R} e_1` of the plane. -/
 def yAxis : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) :=
   ℝ ∙ EuclideanSpace.single 1 1
 
-/-- The `y`-axis is the span of `e₁`. -/
+/-- The $`y`-axis is the span of $`e_1`. -/
 theorem yAxis_eq_span : yAxis = ℝ ∙ EuclideanSpace.single 1 1 :=
   (rfl)
 
-/-- The `y`-axis is a line. -/
+/-- The $`y`-axis is a line. -/
 theorem finrank_yAxis : finrank ℝ yAxis = 1 :=
   finrank_span_singleton (by simp)
 
@@ -214,59 +229,60 @@ theorem xAxis_ne_yAxis : xAxis ≠ yAxis := by
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp (yAxis_eq_span ▸ this)
   simpa using congrArg (· 0) ha
 
-/-- The union of the coordinate axes of `ℝ²`. -/
+/-- The union of the coordinate axes of $`\mathbb{R}^2`. -/
 def axes : Set (EuclideanSpace ℝ (Fin 2)) :=
   (xAxis : Set (EuclideanSpace ℝ (Fin 2))) ∪ yAxis
 
-/-- The union of the coordinate axes is `xAxis ∪ yAxis`. -/
+/-- The union of the coordinate axes is {lean}`(xAxis : Set (EuclideanSpace ℝ (Fin 2))) ∪ yAxis`. -/
 theorem axes_def : axes = (xAxis : Set (EuclideanSpace ℝ (Fin 2))) ∪ yAxis :=
   (rfl)
 
-/-- The blow-ups of `H¹⌞M` at `0`, for `M` the union of the coordinate axes, are `H¹⌞M`. -/
+/-- The blow-ups of $`H^1 \llcorner M` at $`0`, for $`M` the union of the coordinate axes, are
+$`H^1 \llcorner M`. -/
 theorem blowUp_axes {r : ℝ} (hr : 0 < r) :
     (μHE[1].restrict axes).blowUp 1 0 r = μHE[1].restrict axes := by
   rw [axes_def]
   exact blowUp_euclideanHausdorffMeasure_restrict_union hr
 
-/-- `H¹⌞M`, for `M` the union of the coordinate axes of `ℝ²`, has no approximate tangent line at
-the origin. -/
+/-- $`H^1 \llcorner M`, for $`M` the union of the coordinate axes of $`\mathbb{R}^2`, has no
+approximate tangent line at the origin. -/
 theorem not_hasApproxTangentSpace_axes_zero {T : Submodule ℝ (EuclideanSpace ℝ (Fin 2))}
     (hT : finrank ℝ T = 1) (θ : ℝ≥0) :
     ¬ (μHE[1].restrict axes).HasApproxTangentSpace 0 T θ := by
   rw [axes_def]
   exact not_hasApproxTangentSpace_zero finrank_xAxis finrank_yAxis xAxis_ne_yAxis hT θ
 
-/-- The union of the coordinate axes of `ℝ²` has no approximate tangent `1`-plane at the origin,
-in the density formulation. -/
+/-- The union of the coordinate axes of $`\mathbb{R}^2` has no approximate tangent $`1`-plane at the
+origin, in the density formulation. -/
 theorem not_exists_isApproximateTangentPlane_axes_zero :
     ¬ ∃ P : Submodule ℝ (EuclideanSpace ℝ (Fin 2)), IsApproximateTangentPlane 1 axes 0 P := by
   rw [axes_def]
   exact not_exists_isApproximateTangentPlane_zero finrank_xAxis finrank_yAxis xAxis_ne_yAxis
 
-/-- At a point `x ≠ 0` of the `x`-axis, `H¹⌞M` has approximate tangent space the `x`-axis with
-multiplicity `1`. -/
+/-- At a point $`x \ne 0` of the {lean}`x`-axis, $`H^1 \llcorner M` has approximate tangent space
+the {lean}`x`-axis with multiplicity $`1`. -/
 theorem hasApproxTangentSpace_axes_of_mem_xAxis {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ xAxis)
     (hx0 : x ≠ 0) : (μHE[1].restrict axes).HasApproxTangentSpace x xAxis 1 := by
   rw [axes_def]
   exact hasApproxTangentSpace_of_mem finrank_xAxis finrank_yAxis xAxis_ne_yAxis hx hx0
 
-/-- At a point `x ≠ 0` of the `y`-axis, `H¹⌞M` has approximate tangent space the `y`-axis with
-multiplicity `1`. -/
+/-- At a point $`x \ne 0` of the $`y`-axis, $`H^1 \llcorner M` has approximate tangent space the
+$`y`-axis with multiplicity $`1`. -/
 theorem hasApproxTangentSpace_axes_of_mem_yAxis {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ yAxis)
     (hx0 : x ≠ 0) : (μHE[1].restrict axes).HasApproxTangentSpace x yAxis 1 := by
   rw [axes_def, union_comm]
   exact hasApproxTangentSpace_of_mem finrank_yAxis finrank_xAxis xAxis_ne_yAxis.symm hx hx0
 
-/-- At a point `x ≠ 0` of the `x`-axis, the approximate tangent `1`-planes of the union of the
-axes are exactly the `x`-axis. -/
+/-- At a point $`x \ne 0` of the {lean}`x`-axis, the approximate tangent $`1`-planes of the union of
+the axes are exactly the {lean}`x`-axis. -/
 theorem isApproximateTangentPlane_axes_iff_of_mem_xAxis {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ xAxis) (hx0 : x ≠ 0) {Q : Submodule ℝ (EuclideanSpace ℝ (Fin 2))} :
     IsApproximateTangentPlane 1 axes x Q ↔ Q = xAxis := by
   rw [axes_def]
   exact isApproximateTangentPlane_iff_of_mem finrank_xAxis finrank_yAxis xAxis_ne_yAxis hx hx0
 
-/-- At a point `x ≠ 0` of the `y`-axis, the approximate tangent `1`-planes of the union of the
-axes are exactly the `y`-axis. -/
+/-- At a point $`x \ne 0` of the $`y`-axis, the approximate tangent $`1`-planes of the union of the
+axes are exactly the $`y`-axis. -/
 theorem isApproximateTangentPlane_axes_iff_of_mem_yAxis {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ yAxis) (hx0 : x ≠ 0) {Q : Submodule ℝ (EuclideanSpace ℝ (Fin 2))} :
     IsApproximateTangentPlane 1 axes x Q ↔ Q = yAxis := by

@@ -12,30 +12,43 @@ public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the weight of a varifold
 
-Examples in the plane `ℝ² = EuclideanSpace ℝ (Fin 2)` of `1`-varifolds on `W = ℝ²` in the
-Euclidean form `Measure (W × G(ℝ², 1))`. The line `ℝ e₀` (the `x`-axis), parametrized by Lebesgue
-measure, is lifted with the horizontal plane `ℝ e₀` (`horizontalLift`) and with the vertical
-plane `ℝ e₁` (`Euclidean.verticalLift 0 (e 0) (e 1) _`).
+Examples in the plane $`\mathbb{R}^2` = {lean}`EuclideanSpace ℝ (Fin 2)` of $`1`-varifolds on
+$`W = \mathbb{R}^2` in the Euclidean form $`\operatorname{Measure}(W \times G(\mathbb{R}^2, 1))`.
+The line $`\mathbb{R} e_0` (the $`x`-axis), parametrized by Lebesgue measure, is lifted with the
+horizontal plane $`\mathbb{R} e_0`
+({forward (full := TauCeti.Examples.VarifoldWeight.horizontalLift)}`horizontalLift`) and with the
+vertical plane $`\mathbb{R} e_1`
+({forward_lean (ns := TauCeti.Examples.VarifoldWeight)}`Euclidean.verticalLift 0 (e 0) (e 1) _`).
 
-* *The weight does not determine the varifold.* The two lifts have the same weight
-  (`weight_horizontalLift_eq_weight_verticalLift`) but are different
-  (`horizontalLift_ne_verticalLift`): the test function `χ(x) tr(P ∘ diag(1, 0))`, where
-  `diag(1, 0)` is the projection onto `ℝ e₀`, integrates to `∫ χ(t e₀) dt` against the first and
-  to `0` against the second (`integral_mul_traceDiag_horizontalLift`,
-  `integral_mul_traceDiag_verticalLift`).
-* *Mass on the unit disc.* The horizontal lift has mass `2` on the open unit disc
-  (`weight_horizontalLift_ball`).
-* *The support of a restriction is relative.* The horizontal lift of the segment `[0, 1] e₀`
-  (`segmentLift`), restricted to the open disc `W'` of radius `½` about `0`, has support
-  `[0, ½) e₀ = spt ‖V‖ ∩ W'` relative to `W'`, a set that is not closed in `ℝ²`: its closure
-  adds the point `½ e₀` outside `W'` (`support_restrictOpens_segmentLift`).
-* *Dirac varifolds and trivial restrictions.* `spt ‖δ_{(x, P)}‖ = {x}`
-  (`support_weight_dirac`), `V⌞∅ = 0` and `V⌞W = V` (`restrict_preimage_empty`,
-  `restrict_preimage_opens`).
+* _The weight does not determine the varifold._ The two lifts have the same weight
+  ({forward (full := TauCeti.Examples.VarifoldWeight.weight_horizontalLift_eq_weight_verticalLift)}`weight_horizontalLift_eq_weight_verticalLift`)
+  but are different
+  ({forward (full := TauCeti.Examples.VarifoldWeight.horizontalLift_ne_verticalLift)}`horizontalLift_ne_verticalLift`):
+  the test function $`\chi(x) \operatorname{tr}(P \circ \operatorname{diag}(1, 0))`, where
+  $`\operatorname{diag}(1, 0)` is the projection onto $`\mathbb{R} e_0`, integrates to
+  $`\int \chi(t e_0) \, dt` against the first and to $`0` against the second
+  ({forward (full := TauCeti.Examples.VarifoldWeight.integral_mul_traceDiag_horizontalLift)}`integral_mul_traceDiag_horizontalLift`,
+  {forward (full := TauCeti.Examples.VarifoldWeight.integral_mul_traceDiag_verticalLift)}`integral_mul_traceDiag_verticalLift`).
+* _Mass on the unit disc._ The horizontal lift has mass $`2` on the open unit disc
+  ({forward (full := TauCeti.Examples.VarifoldWeight.weight_horizontalLift_ball)}`weight_horizontalLift_ball`).
+* _The support of a restriction is relative._ The horizontal lift of the segment $`[0, 1] e_0`
+  ({forward (full := TauCeti.Examples.VarifoldWeight.segmentLift)}`segmentLift`), restricted to the
+  open disc $`W'` of radius $`\frac{1}{2}` about $`0`, has support
+  $`[0, \frac{1}{2}) e_0 = \operatorname{spt} \|V\| \cap W'` relative to $`W'`, a set that is not
+  closed in $`\mathbb{R}^2`: its closure adds the point $`\frac{1}{2} e_0` outside $`W'`
+  ({forward (full := TauCeti.Examples.VarifoldWeight.support_restrictOpens_segmentLift)}`support_restrictOpens_segmentLift`).
+* _Dirac varifolds and trivial restrictions._ $`\operatorname{spt} \|\delta_{(x, P)}\| = \{x\}`
+  ({forward (full := TauCeti.Examples.VarifoldWeight.support_weight_dirac)}`support_weight_dirac`),
+  $`V \llcorner \emptyset = 0` and $`V \llcorner W = V`
+  ({forward (full := TauCeti.Examples.VarifoldWeight.restrict_preimage_empty)}`restrict_preimage_empty`,
+  {forward (full := TauCeti.Examples.VarifoldWeight.restrict_preimage_opens)}`restrict_preimage_opens`).
 -/
 
 open MeasureTheory Set TopologicalSpace Metric Module Euclidean
@@ -45,36 +58,36 @@ public noncomputable section
 
 namespace TauCeti.Examples.VarifoldWeight
 
-/-! ### Dirac varifolds and trivial restrictions -/
+/-! ## Dirac varifolds and trivial restrictions -/
 
 section General
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] {k : ℕ}
 
-/-- The weight of the Dirac varifold `δ_{(x, P)}` has support `{x}`. -/
+/-- The weight of the Dirac varifold $`\delta_{(x, P)}` has support $`\{x\}`. -/
 theorem support_weight_dirac [OpensMeasurableSpace E] {W : Opens E}
     (p : W × grassmannian ℝ E k) : (weight (Measure.dirac p)).support = {(p.1 : E)} := by
   simp
 
-/-- Restricting a varifold to the pairs over the empty set gives `0`. -/
+/-- Restricting a varifold to the pairs over the empty set gives $`0`. -/
 theorem restrict_preimage_empty {W : Opens E} (V : Measure (W × grassmannian ℝ E k)) :
     V.restrict (Prod.fst ⁻¹' (Subtype.val ⁻¹' (∅ : Set E))) = 0 := by
   simp
 
-/-- Restricting a varifold on `W` to the pairs over `W` does nothing. -/
+/-- Restricting a varifold on {lean}`W` to the pairs over {lean}`W` does nothing. -/
 theorem restrict_preimage_opens {W : Opens E} (V : Measure (W × grassmannian ℝ E k)) :
     V.restrict (Prod.fst ⁻¹' (Subtype.val ⁻¹' (W : Set E))) = V := by
   rw [Subtype.coe_preimage_self, preimage_univ, Measure.restrict_univ]
 
 end General
 
-/-! ### The horizontal and the vertical lift of the `x`-axis -/
+/-! ### The horizontal and the vertical lift of the $`x`-axis -/
 
-/-- The plane `ℝ²`. -/
+/-- The plane $`\mathbb{R}^2`. -/
 abbrev Plane : Type := EuclideanSpace ℝ (Fin 2)
 
-/-- The `i`-th standard basis vector of `ℝ²`. -/
+/-- The {lean}`i`-th standard basis vector of $`\mathbb{R}^2`. -/
 abbrev e (i : Fin 2) : Plane :=
   EuclideanSpace.single i 1
 
@@ -86,17 +99,18 @@ theorem e_ne_zero (i : Fin 2) : e i ≠ 0 := by
 theorem norm_e (i : Fin 2) : ‖e i‖ = 1 := by
   simp [e]
 
-/-- The line `ℝ eᵢ` as a point of `G(ℝ², 1)`, the orthogonal projection onto it. -/
+/-- The line $`\mathbb{R} e_i` as a point of $`G(\mathbb{R}^2, 1)`, the orthogonal projection onto
+it. -/
 abbrev line (i : Fin 2) : grassmannian ℝ Plane 1 :=
   grassmannian.spanLine ℝ (e i) (e_ne_zero i)
 
-/-- The value of `line i` is the orthogonal projection onto `ℝ eᵢ`. -/
+/-- The value of {lean}`line i` is the orthogonal projection onto $`\mathbb{R} e_i`. -/
 theorem coe_line (i : Fin 2) : (line i : Plane →L[ℝ] Plane) =
     (ℝ ∙ e i).starProjection :=
   grassmannian.coe_spanLine _ _
 
-/-- The horizontal lift of the `x`-axis: the line `ℝ e₀`, parametrized by Lebesgue measure, with
-the horizontal plane `ℝ e₀` at every point. -/
+/-- The horizontal lift of the $`x`-axis: the line $`\mathbb{R} e_0`, parametrized by Lebesgue
+measure, with the horizontal plane $`\mathbb{R} e_0` at every point. -/
 def horizontalLift : Measure ((⊤ : Opens Plane) ×
     grassmannian ℝ Plane 1) :=
   verticalLift 0 (e 0) (e 0) (e_ne_zero 0)
@@ -107,7 +121,7 @@ theorem weight_horizontalLift_eq_weight_verticalLift :
   rw [horizontalLift, verticalLift_def, verticalLift_def, weight_lineVarifold,
     weight_lineVarifold]
 
-/-- The two lines are different points of `G(ℝ², 1)`. -/
+/-- The two lines are different points of $`G(\mathbb{R}^2, 1)`. -/
 theorem line_zero_ne_line_one : line 0 ≠ line 1 := by
   intro h
   have h' := congrArg (fun P : grassmannian ℝ Plane 1 => (P : Plane →L[ℝ] Plane) (e 0))
@@ -118,8 +132,8 @@ theorem line_zero_ne_line_one : line 0 ≠ line 1 := by
   have := congrArg (fun v : Plane => v 0) h'
   simp [e] at this
 
-/-- **The weight does not determine the varifold**: the horizontal and the vertical lift of the
-`x`-axis have the same weight but are different. -/
+/-- *The weight does not determine the varifold*: the horizontal and the vertical lift of the
+$`x`-axis have the same weight but are different. -/
 theorem horizontalLift_ne_verticalLift :
     horizontalLift ≠ verticalLift 0 (e 0) (e 1) (e_ne_zero 1) := by
   intro h
@@ -137,18 +151,21 @@ theorem horizontalLift_ne_verticalLift :
   rw [h₀, h₁, measure_empty, Real.volume_univ] at h'
   exact ENNReal.zero_ne_top h'
 
-/-- `tr (P ∘ diag(1, 0))`, where `diag(1, 0)` is the projection onto `ℝ e₀`. -/
+/-- $`tr(P \circ \operatorname{diag}(1, 0))`, where $`\operatorname{diag}(1, 0)` is the projection
+onto $`\mathbb{R} e_0`. -/
 def traceDiag (P : Plane →L[ℝ] Plane) : ℝ :=
   TauCeti.traceCLM ℝ Plane (P ∘L (line 0 : Plane →L[ℝ] Plane))
 
-/-- `tr (P ∘ diag(1, 0))` for the horizontal plane `P = ℝ e₀` is `1`. -/
+/-- $`tr(P \circ \operatorname{diag}(1, 0))` for the horizontal plane $`P = \mathbb{R} e_0` is $`1`.
+-/
 theorem traceDiag_line_zero : traceDiag (line 0) = 1 := by
   have hidem := (isStarProjection_starProjection (U := ℝ ∙ e 0)).isIdempotentElem
   rw [IsIdempotentElem, ContinuousLinearMap.mul_def] at hidem
   rw [traceDiag, coe_line, hidem, TauCeti.traceCLM_apply, ← coe_line]
   exact_mod_cast grassmannian.trace_eq (line 0).property
 
-/-- `tr (P ∘ diag(1, 0))` for the vertical plane `P = ℝ e₁` is `0`. -/
+/-- $`tr(P \circ \operatorname{diag}(1, 0))` for the vertical plane $`P = \mathbb{R} e_1` is $`0`.
+-/
 theorem traceDiag_line_one : traceDiag (line 1) = 0 := by
   have h : (ℝ ∙ e 1).starProjection ∘L (ℝ ∙ e 0).starProjection = 0 :=
     Submodule.starProjection_comp_starProjection_eq_zero_iff.2
@@ -157,25 +174,28 @@ theorem traceDiag_line_one : traceDiag (line 1) = 0 := by
         simp [e, EuclideanSpace.inner_single_left])
   rw [traceDiag, coe_line, coe_line, h, map_zero]
 
-/-- `P ↦ tr (P ∘ diag(1, 0))` is continuous. -/
+/-- $`P \mapsto \operatorname{tr}(P \circ \operatorname{diag}(1, 0))` is continuous. -/
 theorem continuous_traceDiag : Continuous traceDiag :=
   (TauCeti.traceCLM ℝ Plane).continuous.comp (continuous_id.clm_comp continuous_const)
 
-/-- The test function `χ(x) tr(P ∘ diag(1, 0))` is continuous for continuous `χ`. -/
+/-- The test function $`\chi(x) \operatorname{tr}(P \circ \operatorname{diag}(1, 0))` is continuous
+for continuous {lean}`χ`. -/
 theorem continuous_mul_traceDiag {χ : Plane → ℝ} (hχ : Continuous χ) :
     Continuous fun z : (⊤ : Opens Plane) × grassmannian ℝ Plane 1 =>
       χ z.1 * traceDiag (z.2 : Plane →L[ℝ] Plane) :=
   (hχ.comp (continuous_subtypeVal.comp continuous_fst)).mul
     (continuous_traceDiag.comp (continuous_subtypeVal.comp continuous_snd))
 
-/-- Against the horizontal lift, `χ(x) tr(P ∘ diag(1, 0))` integrates to `∫ χ(t e₀) dt`. -/
+/-- Against the horizontal lift, $`\chi(x) \operatorname{tr}(P \circ \operatorname{diag}(1, 0))`
+integrates to $`\int \chi(t e_0) \, dt`. -/
 theorem integral_mul_traceDiag_horizontalLift {χ : Plane → ℝ} (hχ : Continuous χ) :
     ∫ z, χ z.1 * traceDiag (z.2 : Plane →L[ℝ] Plane) ∂horizontalLift = ∫ t : ℝ, χ (t • e 0) := by
   rw [horizontalLift, verticalLift_def, integral_lineVarifold _ _ _
     (continuous_mul_traceDiag hχ).aestronglyMeasurable]
   simp only [lineVarifoldParam_apply, traceDiag_line_zero, mul_one, zero_add]
 
-/-- Against the vertical lift, `χ(x) tr(P ∘ diag(1, 0))` integrates to `0`. -/
+/-- Against the vertical lift, $`\chi(x) \operatorname{tr}(P \circ \operatorname{diag}(1, 0))`
+integrates to $`0`. -/
 theorem integral_mul_traceDiag_verticalLift {χ : Plane → ℝ} (hχ : Continuous χ) :
     ∫ z, χ z.1 * traceDiag (z.2 : Plane →L[ℝ] Plane) ∂verticalLift 0 (e 0) (e 1) (e_ne_zero 1) =
       0 := by
@@ -183,7 +203,7 @@ theorem integral_mul_traceDiag_verticalLift {χ : Plane → ℝ} (hχ : Continuo
     (continuous_mul_traceDiag hχ).aestronglyMeasurable]
   simp only [lineVarifoldParam_apply, traceDiag_line_one, mul_zero, integral_zero]
 
-/-- **The horizontal lift of the `x`-axis has mass `2` on the open unit disc.** -/
+/-- *The horizontal lift of the $`x`-axis has mass $`2` on the open unit disc.* -/
 theorem weight_horizontalLift_ball : weight horizontalLift (ball 0 1) = 2 := by
   rw [horizontalLift, verticalLift_def, weight_lineVarifold,
     Measure.map_apply (by fun_prop) measurableSet_ball]
@@ -195,33 +215,35 @@ theorem weight_horizontalLift_ball : weight horizontalLift (ball 0 1) = 2 := by
 
 /-! ### The support of a restriction -/
 
-/-- The map `t ↦ t e₀` parametrizing the `x`-axis. -/
+/-- The map $`t \mapsto t e_0` parametrizing the $`x`-axis. -/
 def axisMap (t : ℝ) : Plane :=
   t • e 0
 
-/-- Unfolding lemma for `axisMap`. -/
+/-- Unfolding lemma for {name}`axisMap`. -/
 theorem axisMap_def (t : ℝ) : axisMap t = t • e 0 :=
   (rfl)
 
-/-- `‖t e₀‖ = |t|`. -/
+/-- $`\|t e_0\| = |t|`. -/
 theorem norm_axisMap (t : ℝ) : ‖axisMap t‖ = |t| := by
   simp [axisMap_def, norm_smul]
 
-/-- The `x`-axis is a closed embedding of `ℝ`. -/
+/-- The $`x`-axis is a closed embedding of $`\mathbb{R}`. -/
 theorem isClosedEmbedding_axisMap : Topology.IsClosedEmbedding axisMap := by
   have h := TauCeti.isClosedEmbedding_add_smul_left (0 : Plane) (e_ne_zero 0) (𝕜 := ℝ)
   simpa only [zero_add, ← axisMap_def] using h
 
-/-- The horizontal lift of `H¹⌞([0, 1] × {0})`: Lebesgue measure on `[0, 1]` transported to the
-segment `[0, 1] e₀`, with the horizontal plane `ℝ e₀` at every point. -/
+/-- The horizontal lift of $`H^1 \llcorner ([0, 1] \times \{0\})`: Lebesgue measure on $`[0, 1]`
+transported to the segment $`[0, 1] e_0`, with the horizontal plane $`\mathbb{R} e_0` at every
+point. -/
 def segmentLift : Measure ((⊤ : Opens Plane) × grassmannian ℝ Plane 1) :=
   (volume.restrict (Icc (0 : ℝ) 1)).map (lineVarifoldParam 0 (e 0) (line 0))
 
-/-- The open disc of radius `½` about `0`. -/
+/-- The open disc of radius $`\frac{1}{2}` about $`0`. -/
 def halfDisc : Opens Plane :=
   ⟨ball 0 (1 / 2), isOpen_ball⟩
 
-/-- The weight of `segmentLift` is Lebesgue measure on `[0, 1]` transported by `t ↦ t e₀`. -/
+/-- The weight of {name}`segmentLift` is Lebesgue measure on $`[0, 1]` transported by
+$`t \mapsto t e_0`. -/
 theorem weight_segmentLift :
     weight segmentLift = ((volume : Measure ℝ).restrict (Icc 0 1)).map axisMap := by
   rw [segmentLift, weight_map_lineVarifoldParam]
@@ -229,14 +251,15 @@ theorem weight_segmentLift :
   funext t
   rw [zero_add, axisMap_def]
 
-/-- `spt ‖V‖` is the segment `[0, 1] e₀`. -/
+/-- $`\operatorname{spt} \|V\|` is the segment $`[0, 1] e_0`. -/
 theorem support_weight_segmentLift : (weight segmentLift).support = axisMap '' Icc 0 1 := by
   rw [weight_segmentLift, Measure.support_map_of_isInducing_of_isClosed_range _
     isClosedEmbedding_axisMap.isInducing isClosedEmbedding_axisMap.isClosed_range,
     ← Measure.restrict_congr_set Ioo_ae_eq_Icc, Measure.support_restrict_of_isOpen _ isOpen_Ioo,
     closure_Ioo zero_ne_one]
 
-/-- The part of the segment `[0, 1] e₀` in the disc of radius `½` is `[0, ½) e₀`. -/
+/-- The part of the segment $`[0, 1] e_0` in the disc of radius $`\frac{1}{2}` is
+$`[0, \frac{1}{2}) e_0`. -/
 theorem image_Icc_inter_halfDisc :
     axisMap '' Icc 0 1 ∩ (halfDisc : Set Plane) = axisMap '' Ico 0 (1 / 2) := by
   ext x
@@ -250,10 +273,11 @@ theorem image_Icc_inter_halfDisc :
     refine ⟨⟨t, ⟨ht0, by linarith⟩, rfl⟩, ?_⟩
     rwa [norm_axisMap, abs_of_nonneg ht0]
 
-/-- **The support of a restriction is relative to the open set.** For the horizontal lift `V` of
-the segment `[0, 1] e₀` and its restriction `V'` to the open disc `W'` of radius `½`, the support
-of `‖V'‖` in `W'` is `[0, ½) e₀ = spt ‖V‖ ∩ W'`. This set is not closed in `ℝ²`: its closure in
-`ℝ²` contains the point `½ e₀`, which lies outside `W'`. -/
+/-- *The support of a restriction is relative to the open set.* For the horizontal lift $`V` of the
+segment $`[0, 1] e_0` and its restriction $`V'` to the open disc $`W'` of radius $`\frac{1}{2}`, the
+support of $`\|V'\|` in $`W'` is $`[0, \frac{1}{2}) e_0 = \operatorname{spt} \|V\| \cap W'`. This
+set is not closed in $`\mathbb{R}^2`: its closure in $`\mathbb{R}^2` contains the point
+$`\frac{1}{2} e_0`, which lies outside $`W'`. -/
 theorem support_restrictOpens_segmentLift :
     (weight (restrictOpens segmentLift (le_top : halfDisc ≤ ⊤))).support ∩ halfDisc =
         axisMap '' Ico 0 (1 / 2) ∧

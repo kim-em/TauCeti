@@ -12,16 +12,23 @@ import Mathlib.Algebra.Ring.CharZero
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The factor `2 h⁻¹` in the difference quotient bound is sharp
+# The factor $`2 h^{-1}` in the difference quotient bound is sharp
 
 In one dimension with one component, the forward difference quotient satisfies
-`‖D₊ v‖²_h ≤ (2 h⁻¹)² ‖v‖²_h` (`gridNormSq_fwdQuot_le`). The alternating block
-`v(j) = (-1)^j` for `0 ≤ j < L`, cut off to zero elsewhere, has `‖v‖²_h = h L`
-(`gridNormSq_altBlock`) and `‖D₊ v‖²_h ≥ h (L - 1) (2 h⁻¹)²` (`le_gridNormSq_fwdQuot_altBlock`),
-so the factor `2 h⁻¹` is attained in the limit `L → ∞`: no smaller factor works
-(`exists_mul_gridNormSq_lt_gridNormSq_fwdQuot`).
+$`\|D_+ v\|_h^2 \le (2 h^{-1})^2 \|v\|_h^2`
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNormSq_fwdQuot_le)}`gridNormSq_fwdQuot_le`).
+The alternating block $`v(j) = (-1)^j` for $`0 \le j < L`, cut off to zero elsewhere, has
+$`\|v\|_h^2 = h L`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.gridNormSq_altBlock)}`gridNormSq_altBlock`)
+and $`\|D_+ v\|_h^2 \ge h (L - 1) (2 h^{-1})^2`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.le_gridNormSq_fwdQuot_altBlock)}`le_gridNormSq_fwdQuot_altBlock`),
+so the factor $`2 h^{-1}` is attained in the limit $`L \to \infty`: no smaller factor works
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.exists_mul_gridNormSq_lt_gridNormSq_fwdQuot)}`exists_mul_gridNormSq_lt_gridNormSq_fwdQuot`).
 -/
 
 public section
@@ -30,15 +37,15 @@ open Matrix
 
 namespace TauCeti.SymmetricHyperbolic.LatticeGrid.Examples
 
-/-- The natural number `j` as the point `j` of the one-dimensional lattice. -/
+/-- The natural number $`j` as the point $`j` of the one-dimensional lattice. -/
 def latticePt : ℕ ↪ (Fin 1 → ℤ) :=
   (Nat.castEmbedding (R := ℤ)).trans ⟨Function.const _, Function.const_injective⟩
 
-/-- The natural number `j` as a lattice point is the constant function `j`. -/
+/-- The natural number {lean}`j` as a lattice point is the constant function {lean}`j`. -/
 @[simp] theorem latticePt_apply (j : ℕ) : latticePt j = Function.const (Fin 1) (j : ℤ) := by
   simp [latticePt]
 
-/-- The alternating block of length `L`: `(-1)^j` for `0 ≤ j < L`, and `0` elsewhere. -/
+/-- The alternating block of length {lean}`L`: $`(-1)^j` for $`0 \le j < L`, and $`0` elsewhere. -/
 noncomputable def altBlock (L : ℕ) : State 1 1 :=
   Finsupp.onFinset ((Finset.range L).map latticePt)
     (fun k ↦ if 0 ≤ k 0 ∧ k 0 < L then (fun _ ↦ (-1 : ℝ) ^ (k 0).toNat : Fin 1 → ℝ) else 0)
@@ -55,20 +62,20 @@ theorem altBlock_apply (L : ℕ) (k : Fin 1 → ℤ) :
       if 0 ≤ k 0 ∧ k 0 < L then (fun _ ↦ (-1 : ℝ) ^ (k 0).toNat : Fin 1 → ℝ) else 0 := by
   rw [altBlock, Finsupp.onFinset_apply]
 
-/-- Inside the block, at the point `j < L`, the alternating block is `(-1)^j`. -/
+/-- Inside the block, at the point $`j < L`, the alternating block is $`(-1)^j`. -/
 @[simp] theorem altBlock_const_of_lt {L j : ℕ} (hj : j < L) :
     altBlock L (Function.const (Fin 1) (j : ℤ)) = fun _ ↦ (-1 : ℝ) ^ j := by
   have hjL : (j : ℤ) < L := by exact_mod_cast hj
   rw [altBlock_apply, ite_eq_left ⟨Int.natCast_nonneg j, hjL⟩]
   simp only [Function.const_apply, Int.toNat_natCast]
 
-/-- The alternating block of length `L` is supported in `{0, …, L - 1}`. -/
+/-- The alternating block of length {lean}`L` is supported in $`\{0, \ldots, L - 1\}`. -/
 theorem support_altBlock_subset (L : ℕ) :
     (altBlock L).support ⊆ (Finset.range L).map latticePt := by
   rw [altBlock]
   exact Finsupp.support_onFinset_subset
 
-/-- The alternating block of length `L` has `‖v‖²_h = h L`. -/
+/-- The alternating block of length {lean}`L` has $`\|v\|_h^2 = h L`. -/
 theorem gridNormSq_altBlock (h : ℝ) (L : ℕ) : gridNormSq h (altBlock L) = h * L := by
   rw [gridNormSq_eq_sum_of_subset h _ (support_altBlock_subset L), Finset.sum_map, pow_one]
   have h1 (j : ℕ) (hj : j ∈ Finset.range L) :
@@ -81,7 +88,7 @@ theorem gridNormSq_altBlock (h : ℝ) (L : ℕ) : gridNormSq h (altBlock L) = h 
   rw [Finset.sum_congr rfl h1, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
 
 /-- Inside the block the forward difference quotient of the alternating block is
-`-2 h⁻¹ (-1)^j`. -/
+$`-2 h^{-1} (-1)^j`. -/
 theorem fwdQuot_altBlock_apply (h : ℝ) {L j : ℕ} (hj : j + 1 < L) :
     fwdQuot h (Function.const (Fin 1) 1) (altBlock L) (Function.const (Fin 1) (j : ℤ)) =
       fun _ ↦ -(2 * h⁻¹ * (-1 : ℝ) ^ j) := by
@@ -95,7 +102,7 @@ theorem fwdQuot_altBlock_apply (h : ℝ) {L j : ℕ} (hj : j + 1 < L) :
   ring
 
 /-- Inside the block the forward difference quotient of the alternating block has squared length
-`(2 h⁻¹)²`. -/
+$`(2 h^{-1})^2`. -/
 theorem fwdQuot_altBlock_dotProduct_self (h : ℝ) {L j : ℕ} (hj : j + 1 < L) :
     fwdQuot h (Function.const (Fin 1) 1) (altBlock L) (Function.const (Fin 1) (j : ℤ)) ⬝ᵥ
         fwdQuot h (Function.const (Fin 1) 1) (altBlock L) (Function.const (Fin 1) (j : ℤ)) =
@@ -104,7 +111,7 @@ theorem fwdQuot_altBlock_dotProduct_self (h : ℝ) {L j : ℕ} (hj : j + 1 < L) 
   simp only [dotProduct, Finset.univ_unique, Finset.sum_singleton]
   linear_combination (2 * h⁻¹) ^ 2 * pow_mul_pow_eq_one j (by norm_num : (-1 : ℝ) * -1 = 1)
 
-/-- The alternating block of length `L` has `‖D₊ v‖²_h ≥ h (L - 1) (2 h⁻¹)²`. -/
+/-- The alternating block of length {lean}`L` has $`\|D_+ v\|_h^2 \ge h (L - 1) (2 h^{-1})^2`. -/
 theorem le_gridNormSq_fwdQuot_altBlock {h : ℝ} (hh : 0 ≤ h) (L : ℕ) :
     h * ((L - 1 : ℕ) * (2 * h⁻¹) ^ 2) ≤
       gridNormSq h (fwdQuot h (Function.const (Fin 1) 1) (altBlock L)) := by
@@ -126,8 +133,9 @@ theorem le_gridNormSq_fwdQuot_altBlock {h : ℝ} (hh : 0 ≤ h) (L : ℕ) :
         Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_right fun k _ _ ↦
           dotProduct_self_nonneg _
 
-/-- **The factor `2 h⁻¹` is sharp.** For `h > 0` and every `c < (2 h⁻¹)²` there is a state with
-`c ‖v‖²_h < ‖D₊ v‖²_h`, so `‖D₊ v‖²_h ≤ (2 h⁻¹)² ‖v‖²_h` holds with no smaller constant. -/
+/-- *The factor $`2 h^{-1}` is sharp.* For $`h > 0` and every $`c < (2 h^{-1})^2` there is a state
+with $`c \|v\|_h^2 < \|D_+ v\|_h^2`, so $`\|D_+ v\|_h^2 \le (2 h^{-1})^2 \|v\|_h^2` holds with no
+smaller constant. -/
 theorem exists_mul_gridNormSq_lt_gridNormSq_fwdQuot {h : ℝ} (hh : 0 < h) {c : ℝ}
     (hc : c < (2 * h⁻¹) ^ 2) :
     ∃ v : State 1 1,

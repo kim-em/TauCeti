@@ -7,15 +7,17 @@ module
 
 import TauCeti.GroupTheory.Perm.Cycle.Product
 
+set_option doc.verso true
+
 /-!
 # Examples: cycle products and cycle terms
 
-* `Equiv.Perm.cycleProduct`: the identity permutation returns the chosen entry; the
-  transposition starting at `0` gives `x₀x₁`, starting at `1` gives `x₁x₀`, and a function with
-  `T(ab) = T(ba)` takes the same value on both.
-* `cycleTerm`: the empty tuple gives `1`; the identity on two entries gives `T(x₀)T(x₁)`; the
-  transposition gives `T(x₀x₁)`, with one cycle factor; for `T(ab) = T(ba)`, relabelling the
-  entries does not change it.
+* {name}`Equiv.Perm.cycleProduct`: the identity permutation returns the chosen entry; the
+  transposition starting at $`0` gives $`x_0x_1`, starting at $`1` gives $`x_1x_0`, and a function
+  with $`T(ab) = T(ba)` takes the same value on both.
+* {name}`TauCeti.cycleTerm`: the empty tuple gives $`1`; the identity on two entries gives
+  $`T(x_0)T(x_1)`; the transposition gives $`T(x_0x_1)`, with one cycle factor; for
+  $`T(ab) = T(ba)`, relabelling the entries does not change it.
 -/
 
 open TauCeti Equiv

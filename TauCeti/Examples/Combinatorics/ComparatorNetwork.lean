@@ -11,39 +11,42 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.FinCases
 import TauCeti.Combinatorics.ComparatorNetwork.Primitive
 
+set_option doc.verso true
+
 /-!
 # Examples of comparator networks
 
-The network `(0, 1), (2, 3), (0, 2), (1, 3), (1, 2)` on four wires sorts every input of zeros and
+The network $`(0, 1), (2, 3), (0, 2), (1, 3), (1, 2)` on four wires sorts every input of zeros and
 ones, which a finite check confirms; by the zero-one principle it sorts every linear order. On the
-input `(3, 1, 2, 0)` its output is `(0, 1, 2, 3)`.
+input $`(3, 1, 2, 0)` its output is $`(0, 1, 2, 3)`.
 
 A comparator puts the smaller value on its first wire, whatever the order of the two wires: the
-comparator `(2, 0)` on three wires sends `(5, 6, 7)` to `(7, 6, 5)`. The single comparator
-`(0, 2)` on three wires sends `(7, 6, 5)` to `(5, 6, 7)` and leaves `(0, 1, 0)` unchanged, but it
-does not sort: its output on `(2, 0, 1)` is `(1, 0, 2)`, and the threshold at the value `1` gives
-the input `(1, 0, 1)` of zeros and ones, which it leaves unchanged. On one wire the network
-`(0, 0), (0, 0)` changes nothing, and the empty network on `n` wires sorts `Bool` exactly when
-`n ≤ 1`.
+comparator $`(2, 0)` on three wires sends $`(5, 6, 7)` to $`(7, 6, 5)`. The single comparator
+$`(0, 2)` on three wires sends $`(7, 6, 5)` to $`(5, 6, 7)` and leaves $`(0, 1, 0)` unchanged, but
+it does not sort: its output on $`(2, 0, 1)` is $`(1, 0, 2)`, and the threshold at the value $`1`
+gives the input $`(1, 0, 1)` of zeros and ones, which it leaves unchanged. On one wire the network
+$`(0, 0), (0, 0)` changes nothing, and the empty network on $`n` wires sorts {name}`Bool` exactly
+when $`n \le 1`.
 
-The hypothesis of `TauCeti.ComparatorNetwork.apply_comp_of_monotone` is needed: negation on
-`Bool` does not commute with the comparator `(0, 1)` on the input `(false, true)`.
+The hypothesis of {name}`TauCeti.ComparatorNetwork.apply_comp_of_monotone` is needed: negation on
+{name}`Bool` does not commute with the comparator $`(0, 1)` on the input {lean}`(false, true)`.
 
-Exchanges and inversions: the comparator `(0, 2)`, which is not primitive, sends `(2, 1, 0)` to
-`(0, 1, 2)` with one exchange, while the input has three inversions, so the identity of
-`TauCeti.ComparatorNetwork.IsPrimitive.exchanges_add_card_inversions` needs the network to be
-primitive. Ties are neither exchanges nor inversions: on `(1, 1)` the comparator `(0, 1)` does not
-exchange. On the input `(1, 0, 0)`, which has repeated values and two inversions, the primitive
-network `(0, 1), (1, 2)` makes two exchanges. The bound
-`TauCeti.ComparatorNetwork.IsPrimitive.choose_two_le_length` needs the network to be primitive:
-the sorting network above on four wires has `5` comparators, fewer than `Nat.choose 4 2 = 6`.
+Exchanges and inversions: the comparator $`(0, 2)`, which is not primitive, sends $`(2, 1, 0)` to
+$`(0, 1, 2)` with one exchange, while the input has three inversions, so the identity of
+{name}`TauCeti.ComparatorNetwork.IsPrimitive.exchanges_add_card_inversions` needs the network to be
+primitive. Ties are neither exchanges nor inversions: on $`(1, 1)` the comparator $`(0, 1)` does not
+exchange. On the input $`(1, 0, 0)`, which has repeated values and two inversions, the primitive
+network $`(0, 1), (1, 2)` makes two exchanges. The bound
+{name}`TauCeti.ComparatorNetwork.IsPrimitive.choose_two_le_length` needs the network to be
+primitive: the sorting network above on four wires has $`5` comparators, fewer than
+{lean}`Nat.choose 4 2 = 6`.
 
-De Bruijn's criterion `TauCeti.ComparatorNetwork.IsPrimitive.sorts_iff_monotone_apply_rev`: the
-primitive network `(0, 1), (1, 2), (0, 1)` on three wires sends the decreasing input `(2, 1, 0)` to
-`(0, 1, 2)`, so it sorts `Bool`. The primitive network `(0, 1), (1, 2)` sends `(2, 1, 0)` to
-`(1, 0, 2)`, so it does not, and indeed it sends the input `(1, 1, 0)` of zeros and ones to
-`(1, 0, 1)`. The criterion needs the network to be primitive: the comparator `(0, 2)` sorts the
-decreasing input `(2, 1, 0)` but not the input `(1, 0, 1)` of zeros and ones.
+De Bruijn's criterion {name}`TauCeti.ComparatorNetwork.IsPrimitive.sorts_iff_monotone_apply_rev`:
+the primitive network $`(0, 1), (1, 2), (0, 1)` on three wires sends the decreasing input
+$`(2, 1, 0)` to $`(0, 1, 2)`, so it sorts {name}`Bool`. The primitive network $`(0, 1), (1, 2)`
+sends $`(2, 1, 0)` to $`(1, 0, 2)`, so it does not, and indeed it sends the input $`(1, 1, 0)` of
+zeros and ones to $`(1, 0, 1)`. The criterion needs the network to be primitive: the comparator
+$`(0, 2)` sorts the decreasing input $`(2, 1, 0)` but not the input $`(1, 0, 1)` of zeros and ones.
 -/
 
 namespace TauCeti.Examples.ComparatorNetwork

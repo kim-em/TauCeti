@@ -7,6 +7,8 @@ module
 
 import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.ChangeDegree
 
+set_option doc.verso true
+
 /-!
 # Doubling the degree of a homogeneous exponential
 

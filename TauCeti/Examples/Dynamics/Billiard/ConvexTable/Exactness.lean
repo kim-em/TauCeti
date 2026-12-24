@@ -10,18 +10,21 @@ public import TauCeti.Examples.Dynamics.Billiard.ConvexTable.BilliardMap
 public import TauCeti.Examples.Dynamics.Billiard.ConvexTable.ChordLength
 public import TauCeti.Examples.Dynamics.Billiard.ConvexTable.Smooth
 
+set_option doc.verso true
+
 /-!
 # Exactness of the billiard ball map on the circle: checks
 
-Checks for `TauCeti.ConvexTable.hasDerivAt_chordLength_exitParam` and
-`TauCeti.ConvexTable.hasDerivAt_chordLength_exitParam_left` on the circle of radius `R`, whose
-billiard lift is `F(s, δ) = (s + 2Rδ, δ)`. Along the lift the generating function is
-`S = −L(s, F₁) = −2R sin δ`, and
+Checks for {name}`TauCeti.ConvexTable.hasDerivAt_chordLength_exitParam` and
+{name}`TauCeti.ConvexTable.hasDerivAt_chordLength_exitParam_left` on the circle of radius $`R`,
+whose billiard lift is $`F(s, \delta) = (s + 2R\delta, \delta)`. Along the lift the generating
+function is $`S = -L(s, F_1) = -2R \sin \delta`, and
 
-* `∂_δ S = −2R cos δ`, which is `g(F) ∂_δ F₁ = −cos δ · 2R` with `g = −cos δ`;
-* `∂_s F₁ = 1`, so `∂_s (L(s, F₁)) = cos δ · 1 − cos δ = 0`: the chord length along the lift does
-  not depend on `s`; the same value comes from the `C²` formula
-  `TauCeti.ConvexTable.hasDerivAt_chordLength_exitParam_left_of_two_le`.
+* $`\partial_\delta S = -2R \cos \delta`, which is
+  $`g(F) \, \partial_\delta F_1 = -\cos \delta \cdot 2R` with $`g = -\cos \delta`;
+* $`\partial_s F_1 = 1`, so $`\partial_s (L(s, F_1)) = \cos \delta \cdot 1 - \cos \delta = 0`: the
+  chord length along the lift does not depend on $`s`; the same value comes from the $`C^2` formula
+  {name}`TauCeti.ConvexTable.hasDerivAt_chordLength_exitParam_left_of_two_le`.
 -/
 
 public section

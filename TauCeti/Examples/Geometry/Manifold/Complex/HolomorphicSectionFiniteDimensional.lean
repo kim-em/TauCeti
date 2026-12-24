@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.FiniteDimensional
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite determination on native compact complex curves
 

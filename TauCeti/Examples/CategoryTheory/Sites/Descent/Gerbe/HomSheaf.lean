@@ -9,19 +9,22 @@ public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.Data.ZMod.Defs
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.HomSheaf
 
+set_option doc.verso true
+
 /-!
 # Checks for the sheaves of morphisms of a band-preserving morphism of gerbes
 
-For a strong transformation `η : F ⟶ G`, the identity transformation induces the identity of the
-presheaf of morphisms, and the transport commutes with `pullHom` for an arbitrary local morphism.
-For a band-preserving morphism of gerbes, the inverse of the isomorphism of sheaves of morphisms
-undoes the forward map on every local arrow and conversely, two local arrows with the same
-transport are equal, and an empty source `Hom` type forces an empty target `Hom` type, with no
-anchor supplied.
+For a strong transformation $`\eta : F \longrightarrow G`, the identity transformation induces the
+identity of the presheaf of morphisms, and the transport commutes with
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` for an
+arbitrary local morphism. For a band-preserving morphism of gerbes, the inverse of the isomorphism
+of sheaves of morphisms undoes the forward map on every local arrow and conversely, two local arrows
+with the same transport are equal, and an empty source $`\operatorname{Hom}` type forces an empty
+target $`\operatorname{Hom}` type, with no anchor supplied.
 
 A functor on a one-object category that does not act as the identity on automorphisms (the band)
 need not be full: the one-object functor of the constant monoid endomorphism of
-`Multiplicative (ZMod 2)` is not full.
+{lean}`Multiplicative (ZMod 2)` is not full.
 -/
 
 public section

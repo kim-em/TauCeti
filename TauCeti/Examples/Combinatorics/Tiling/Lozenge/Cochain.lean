@@ -7,23 +7,25 @@ module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Hole
 
+set_option doc.verso true
+
 /-!
 # Regression examples: edge cochains and simply connected regions
 
-* A single face `W(0)` is simply connected.
-* The ring `R_ring` of the twelve faces other than `W(0)` that meet `W(0)` is connected but not
-  simply connected: the ray cochain `TauCeti.rayCochain W(0)`, equal to `1` on the edges
-  `((i, 0), 2)` and `((i, 0), 3)` for `i ≥ 1` (those crossed by the path of faces `B(1,0), W(1,0),
-  B(2,0), W(2,0), …`) and `0` elsewhere, is closed on every face except `W(0)`, while it sums to
-  `1` around the boundary of `W(0)`, whose three edges are edges of `R_ring`. The same cochain
-  shows that the plane minus `W(0)` is not simply connected, so the simple connectivity of the
-  plane needs every face.
-* The unit hexagon around `0` is simply connected, by shelling in the order `W(0)`, `B(0)`,
-  `W(−e₁)`, `B(−e₃)`, `W(−e₃)` (each glued along one edge, adding one new vertex) and `B(−e₂)`
-  (glued along two edges).
-* The neutral cochain `c₀` is not closed on any face; the cochain of the all-type-1 tiling `M₁`
-  (`1` along `e₁` and `e₃`, `0` along `e₂`) has primitive `x`, and that of the all-type-3 tiling
-  `M₃` is `0`, with primitive `0`.
+* A single face $`W(0)` is simply connected.
+* The ring $`R_{\mathrm{ring}}` of the twelve faces other than $`W(0)` that meet $`W(0)` is
+  connected but not simply connected: the ray cochain {name}`TauCeti.rayCochain` of $`W(0)`, equal
+  to $`1` on the edges $`((i, 0), 2)` and $`((i, 0), 3)` for $`i \ge 1` (those crossed by the path
+  of faces $`B(1,0), W(1,0), B(2,0), W(2,0), \ldots`) and $`0` elsewhere, is closed on every face
+  except $`W(0)`, while it sums to $`1` around the boundary of $`W(0)`, whose three edges are edges
+  of $`R_{\mathrm{ring}}`. The same cochain shows that the plane minus $`W(0)` is not simply
+  connected, so the simple connectivity of the plane needs every face.
+* The unit hexagon around $`0` is simply connected, by shelling in the order $`W(0)`, $`B(0)`,
+  $`W(-e_1)`, $`B(-e_3)`, $`W(-e_3)` (each glued along one edge, adding one new vertex) and
+  $`B(-e_2)` (glued along two edges).
+* The neutral cochain $`c_0` is not closed on any face; the cochain of the all-type-1 tiling $`M_1`
+  ($`1` along $`e_1` and $`e_3`, $`0` along $`e_2`) has primitive $`x`, and that of the all-type-3
+  tiling $`M_3` is $`0`, with primitive $`0`.
 -/
 
 public section
@@ -36,14 +38,14 @@ open TauCeti
 example : IsSimplyConnectedRegion {(⟨(0, 0), true⟩ : TriFace)} :=
   isSimplyConnectedRegion_singleton _
 
-/-- The ray cochain of `W(0)`, equal to `1` on the edges `((i, 0), 2)` and `((i, 0), 3)` for
-`i ≥ 1` and `0` elsewhere, is closed on every face other than `W(0)`. -/
+/-- The ray cochain of $`W(0)`, equal to $`1` on the edges $`((i, 0), 2)` and $`((i, 0), 3)` for
+$`i \ge 1` and $`0` elsewhere, is closed on every face other than $`W(0)`. -/
 theorem isClosedCochainOn_rayCochain_whiteZero :
     IsClosedCochainOn {f | f ≠ ⟨(0, 0), true⟩} (rayCochain ⟨(0, 0), true⟩) :=
   isClosedCochainOn_iff_faceSum.2 fun _ hf => faceSum_rayCochain_of_ne hf
 
-/-- The ray cochain of `W(0)` is not exact on any region containing the three faces `B(0, −1)`,
-`B(1, 0)` and `B(0, 0)`, which carry the three edges of `W(0)`. -/
+/-- The ray cochain of $`W(0)` is not exact on any region containing the three faces $`B(0, -1)`,
+$`B(1, 0)` and $`B(0, 0)`, which carry the three edges of $`W(0)`. -/
 theorem not_isExactCochainOn_rayCochain_whiteZero {R : Set TriFace} (h₁ : ⟨(0, -1), false⟩ ∈ R)
     (h₂ : ⟨(1, 0), false⟩ ∈ R) (h₃ : ⟨(0, 0), false⟩ ∈ R) :
     ¬ IsExactCochainOn R (rayCochain ⟨(0, 0), true⟩) := by
@@ -63,15 +65,15 @@ example : ¬ IsSimplyConnectedRegion {f | f ≠ ⟨(0, 0), true⟩} := fun h =>
   not_isExactCochainOn_rayCochain_whiteZero (by simp) (by simp) (by simp)
     (h.isExactCochainOn_of_isClosedCochainOn _ isClosedCochainOn_rayCochain_whiteZero)
 
-/-- The ring `R_ring` of the twelve faces other than `W(0)` that meet `W(0)`. -/
+/-- The ring $`R_{\mathrm{ring}}` of the twelve faces other than $`W(0)` that meet $`W(0)`. -/
 @[expose] def ringRegion : Set TriFace :=
   {⟨(-1, 0), true⟩, ⟨(-1, -1), true⟩, ⟨(0, -1), true⟩, ⟨(1, 0), true⟩, ⟨(1, 1), true⟩,
     ⟨(0, 1), true⟩, ⟨(0, 0), false⟩, ⟨(0, -1), false⟩, ⟨(-1, -1), false⟩, ⟨(1, -1), false⟩,
     ⟨(1, 0), false⟩, ⟨(1, 1), false⟩}
 
-/-- The ring `R_ring` listed face by face, each face sharing a vertex with an earlier one: first
-`B(0)`, then faces at the vertex `0` or at `e₃`, both vertices of `B(0)`, or at `e₁`, a vertex of
-`B(0, −1)`. -/
+/-- The ring $`R_{\mathrm{ring}}` listed face by face, each face sharing a vertex with an earlier
+one: first $`B(0)`, then faces at the vertex $`0` or at $`e_3`, both vertices of $`B(0)`, or at
+$`e_1`, a vertex of $`B(0, -1)`. -/
 theorem ringRegion_eq : ringRegion =
     insert ⟨(1, -1), false⟩ (insert ⟨(0, -1), true⟩ (insert ⟨(1, 1), false⟩
       (insert ⟨(1, 0), false⟩ (insert ⟨(1, 0), true⟩ (insert ⟨(0, 1), true⟩
@@ -81,7 +83,7 @@ theorem ringRegion_eq : ringRegion =
   simp only [ringRegion, Set.mem_insert_iff, Set.mem_singleton_iff]
   tauto
 
-/-- **The ring `R_ring` is connected**, although it is not simply connected (below). -/
+/-- *The ring $`R_{\mathrm{ring}}` is connected*, although it is not simply connected (below). -/
 theorem isConnectedRegion_ringRegion : IsConnectedRegion ringRegion := by
   rw [ringRegion_eq]
   have hB₀ : ∀ S : Set TriFace, (⟨(0, 0), false⟩ : TriFace) ∈ S →

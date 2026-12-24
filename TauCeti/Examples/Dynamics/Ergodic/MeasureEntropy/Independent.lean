@@ -9,14 +9,16 @@ public import TauCeti.Examples.Dynamics.Ergodic.MeasureEntropy.Basic
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Independent
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Congr
 
+set_option doc.verso true
+
 /-!
 # Worked example: the swap on two points
 
-For the swap `not` on two equiprobable points with the partition into points, the label has
-entropy `log 2` but rate `0`: the rate is strictly below the entropy. The labels `id` and
-`not ∘ id = not` generate the same partition, so they are not independent, and accordingly the
-iterates of the label are not independent (`TauCeti.partitionEntropyRate_of_iIndepFun` would
-force rate `log 2`).
+For the swap {name}`not` on two equiprobable points with the partition into points, the label has
+entropy $`\log 2` but rate $`0`: the rate is strictly below the entropy. The labels {name}`id` and
+{lean}`not ∘ id = not` generate the same partition, so they are not independent, and accordingly the
+iterates of the label are not independent ({name}`TauCeti.partitionEntropyRate_of_iIndepFun` would
+force rate $`\log 2`).
 -/
 
 public section
@@ -26,21 +28,21 @@ open scoped ENNReal
 
 namespace TauCeti.MeasureEntropyExamples
 
-/-- Under the swap the partition into points has rate `0`. -/
+/-- Under the swap the partition into points has rate $`0`. -/
 theorem partitionEntropyRate_not_id : partitionEntropyRate fairBit not id = 0 :=
   nonpos_iff_eq_zero.mp <|
     (partitionEntropyRate_le_measureEntropy_of_finite not measurable_id).trans
       measureEntropy_not_fairBit.le
 
-/-- **Check.** For the swap the rate of the partition into points is strictly below its entropy
-`log 2`. -/
+/-- *Check.* For the swap the rate of the partition into points is strictly below its entropy
+{lean}`log 2`. -/
 theorem partitionEntropyRate_not_id_lt :
     partitionEntropyRate fairBit not id < countablePartitionEntropy fairBit id := by
   rw [partitionEntropyRate_not_id, countablePartitionEntropy_fairBit_id]
   exact ENNReal.ofReal_pos.mpr (log_pos one_lt_two)
 
-/-- **Check.** The label `id` and its image `not ∘ id` under the swap are not independent: the
-cell `{true} ∩ not ⁻¹' {true}` is empty, while both atoms have mass `1 / 2`. -/
+/-- *Check.* The label {name}`id` and its image {lean}`not ∘ id` under the swap are not independent:
+the cell {lean}`{true} ∩ not ⁻¹' {true}` is empty, while both atoms have mass $`1 / 2`. -/
 theorem not_indepFun_id_not : ¬ IndepFun id not fairBit := by
   intro h
   have := h.measure_inter_preimage_eq_mul {true} {true} (measurableSet_singleton _)
@@ -55,7 +57,7 @@ theorem not_indepFun_id_not : ¬ IndepFun id not fairBit := by
   rw [hempty, measure_empty, h1, h2] at this
   exact absurd this.symm (by simp)
 
-/-- **Check.** The iterates of the partition into points under the swap are not independent,
+/-- *Check.* The iterates of the partition into points under the swap are not independent,
 since independence would make the rate equal to the entropy. -/
 theorem not_iIndepFun_iterate_not : ¬ iIndepFun (fun k (x : Bool) ↦ id (not^[k] x)) fairBit :=
   fun h ↦ partitionEntropyRate_not_id_lt.ne

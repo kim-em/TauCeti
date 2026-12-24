@@ -9,11 +9,13 @@ import TauCeti.GroupTheory.DoubleCoset.Cover
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # A two-block double-coset cover of the symmetric group on three letters
 
-Cover the cosets of the stabilizer of `0` by two double-coset blocks. Check the generator
-transitions in these blocks and obtain the index bound `1 + 2 = 3`. The transition
+Cover the cosets of the stabilizer of $`0` by two double-coset blocks. Check the generator
+transitions in these blocks and obtain the index bound $`1 + 2 = 3`. The transition
 witnesses are permutations in the actual group, not just a permutation action of an
 unidentified presented group. A failed one-block cover tests the identity-only boundary.
 -/

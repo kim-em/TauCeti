@@ -8,12 +8,15 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.BoundaryPart
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
-/-!
-# Example: no Poincaré–Friedrichs inequality on `W^{1,p}_∅(0, 1)`
+set_option doc.verso true
 
-With `Γ = ∅`, the restriction to `(0, 1)` of a bump on `ℝ` equal to `1` on `[0, 1]` is a
-generator of `W^{1,p}_∅(0, 1)`: a constant with zero weak gradient and nonzero `Lᵖ` norm. So no
-inequality `‖u‖_p ≤ C ‖∇u‖_p` holds on `W^{1,p}_∅(0, 1)`.
+/-!
+# Example: no Poincaré–Friedrichs inequality on $`W^{1,p}_{\emptyset}(0, 1)`
+
+With $`\Gamma = \emptyset`, the restriction to $`(0, 1)` of a bump on $`\mathbb{R}` equal to $`1` on
+$`[0, 1]` is a generator of $`W^{1,p}_{\emptyset}(0, 1)`: a constant with zero weak gradient and
+nonzero $`L^p` norm. So no inequality $`\|u\|_p \le C \|\nabla u\|_p` holds on
+$`W^{1,p}_{\emptyset}(0, 1)`.
 -/
 
 public section

@@ -7,21 +7,25 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests: Tor against representable modules
 
-Over an essentially small preadditive category `C`, a representable module is projective and
+Over an essentially small preadditive category $`C`, a representable module is projective and
 tensoring with it is evaluation. So Tor against a representable, in either variable, is
 evaluation in degree zero and vanishes in positive degrees:
 
-* `Tor_0(G, Hom_C(-, X)) ≅ G(X)` and `Tor_{n+1}(G, Hom_C(-, X)) = 0`;
-* `Tor_0(Hom_C(X, -), F) ≅ F(X)` and `Tor_{n+1}(Hom_C(X, -), F) = 0`.
+* $`\operatorname{Tor}_0(G, \operatorname{Hom}_C(-, X)) \cong G(X)` and
+  $`\operatorname{Tor}_{n+1}(G, \operatorname{Hom}_C(-, X)) = 0`;
+* $`\operatorname{Tor}_0(\operatorname{Hom}_C(X, -), F) \cong F(X)` and
+  $`\operatorname{Tor}_{n+1}(\operatorname{Hom}_C(X, -), F) = 0`.
 
 The isomorphisms are natural in the other module.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §6, formula (1), p. 26, and
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §6, formula (1), p. 26, and
   p. 32.
 -/
 

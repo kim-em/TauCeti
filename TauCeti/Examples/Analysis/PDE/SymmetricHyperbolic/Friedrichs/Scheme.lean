@@ -8,19 +8,26 @@ module
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Friedrichs.Scheme
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Norm
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Friedrichs' scheme
 
-* **Lax–Friedrichs** (Lax, *Hyperbolic Partial Differential Equations* (2006), (8.9)–(8.10),
-  p. 84). For `n = 1`, `A¹ = c`, `B = 0` and `F = 0`, one step is
-  `u^{m+1}_j = ½(1 − μc) u^m_{j+1} + ½(1 + μc) u^m_{j−1}` with `μ = k/h`
-  (`friedrichsStep_laxFriedrichs`).
-* At `μ c = 1` this is the exact transport `u^{m+1}_j = u^m_{j−1}`
-  (`friedrichsStep_laxFriedrichs_of_mul_eq`).
-* For `n = N = 1`, `A¹ = 0`, `B = 0`, `F = 0` and `v = δ₀`, one step averages `δ₀` to
-  `½(δ₁ + δ₋₁)` (`friedrichsStep_delta`), of squared norm `h/2` (`gridNormSq_friedrichsStep_delta`);
-  without the averaging term the step would return `δ₀`.
+* *Lax–Friedrichs* (Lax, _Hyperbolic Partial Differential Equations_ (2006), (8.9)–(8.10), p. 84).
+  For $`n = 1`, $`A^1 = c`, $`B = 0` and $`F = 0`, one step is
+  $`u^{m+1}_j = \tfrac{1}{2}(1 - \mu c)\, u^m_{j+1} + \tfrac{1}{2}(1 + \mu c)\, u^m_{j-1}` with
+  $`\mu = k/h`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.friedrichsStep_laxFriedrichs)}`friedrichsStep_laxFriedrichs`).
+* At $`\mu c = 1` this is the exact transport $`u^{m+1}_j = u^m_{j-1}`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.friedrichsStep_laxFriedrichs_of_mul_eq)}`friedrichsStep_laxFriedrichs_of_mul_eq`).
+* For $`n = N = 1`, $`A^1 = 0`, $`B = 0`, $`F = 0` and $`v = \delta_0`, one step averages
+  $`\delta_0` to $`\tfrac{1}{2}(\delta_1 + \delta_{-1})`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.friedrichsStep_delta)}`friedrichsStep_delta`),
+  of squared norm $`h/2`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.gridNormSq_friedrichsStep_delta)}`gridNormSq_friedrichsStep_delta`);
+  without the averaging term the step would return $`\delta_0`.
 -/
 
 public section
@@ -31,8 +38,10 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid.Examples
 
 variable {N : ℕ}
 
-/-- **Lax–Friedrichs.** For `n = 1`, constant coefficient `A¹ = c`, `B = 0` and `F = 0`, one step
-of Friedrichs' scheme is `u_j ↦ ½(1 − μc) u_{j+1} + ½(1 + μc) u_{j−1}` with `μ = k/h`. -/
+/-- *Lax–Friedrichs.* For $`n = 1`, constant coefficient $`A^1 = c`, $`B = 0` and $`F = 0`, one step
+of Friedrichs' scheme is
+$`u_j \mapsto \tfrac{1}{2}(1 - \mu c)\, u_{j+1} + \tfrac{1}{2}(1 + \mu c)\, u_{j-1}` with
+$`\mu = k/h`. -/
 theorem friedrichsStep_laxFriedrichs (h k c : ℝ) (v : State 1 N) (j : Fin 1 → ℤ) :
     friedrichsStep h k (fun _ _ ↦ c • (1 : Matrix (Fin N) (Fin N) ℝ)) 0 0 v j =
       ((1 - k / h * c) / 2) • v (j + 1) + ((1 + k / h * c) / 2) • v (j - 1) := by
@@ -44,18 +53,18 @@ theorem friedrichsStep_laxFriedrichs (h k c : ℝ) (v : State 1 N) (j : Fin 1 �
   rw [smul_smul, this]
   module
 
-/-- At `μ c = 1` the Lax–Friedrichs step is the exact transport `u_j ↦ u_{j−1}`. -/
+/-- At $`\mu c = 1` the Lax–Friedrichs step is the exact transport $`u_j \mapsto u_{j-1}`. -/
 theorem friedrichsStep_laxFriedrichs_of_mul_eq {h k c : ℝ} (hkc : k / h * c = 1)
     (v : State 1 N) (j : Fin 1 → ℤ) :
     friedrichsStep h k (fun _ _ ↦ c • (1 : Matrix (Fin N) (Fin N) ℝ)) 0 0 v j = v (j - 1) := by
   rw [friedrichsStep_laxFriedrichs, hkc]
   norm_num
 
-/-- The unit state `δ₀` with one component. -/
+/-- The unit state $`\delta_0` with one component. -/
 noncomputable def delta : State 1 1 := Finsupp.single 0 fun _ ↦ 1
 
-/-- **Averaging.** For `n = N = 1`, `A¹ = 0`, `B = 0` and `F = 0`, one step of the scheme sends
-`δ₀` to `½(δ₁ + δ₋₁)`. -/
+/-- *Averaging.* For $`n = N = 1`, $`A^1 = 0`, $`B = 0` and $`F = 0`, one step of the scheme sends
+$`\delta_0` to $`\tfrac{1}{2}(\delta_1 + \delta_{-1})`. -/
 theorem friedrichsStep_delta (h k : ℝ) :
     friedrichsStep h k 0 0 0 delta =
       (1 / 2 : ℝ) • (Finsupp.single 1 (fun _ ↦ 1) + Finsupp.single (-1) fun _ ↦ 1) := by
@@ -70,7 +79,7 @@ theorem friedrichsStep_delta (h k : ℝ) :
   simp only [h1, h2]
   split_ifs <;> norm_num
 
-/-- The averaged state `½(δ₁ + δ₋₁)` has squared norm `h/2`. -/
+/-- The averaged state $`\tfrac{1}{2}(\delta_1 + \delta_{-1})` has squared norm $`h/2`. -/
 theorem gridNormSq_friedrichsStep_delta (h k : ℝ) :
     gridNormSq h (friedrichsStep h k 0 0 0 delta) = h / 2 := by
   have hne : (1 : Fin 1 → ℤ) ≠ -1 := fun e ↦ by simpa using congrFun e 0

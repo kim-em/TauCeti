@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Matching.Hall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of multiset capacitated matchings
@@ -17,14 +20,14 @@ The first example is a single edge with capacity two at both ends. Its largest m
 capacitated matching uses that edge twice, so it is not an ordinary matching, and its least
 vertex cover is one end, of weight two.
 
-The second example is a star with centre `0` and leaves `1` and `2`, together with an isolated
-vertex `3`, with sides `{0, 3}` and `{1, 2}`. The capacity of leaf `1` is zero, so no multiset
-capacitated matching uses the edge to it. With capacity two at the centre and one at leaf `2` and
-at the isolated vertex, each of `{0}` and `{3}` is an explicit subset of the side `{0, 3}`
-violating Hall's condition, the largest deficiency is two and the largest multiset capacitated
-matching has size one. Lowering the capacities of the centre and of the isolated vertex to one and
-zero restores Hall's condition, and some multiset capacitated matching then saturates every vertex,
-including those of capacity zero.
+The second example is a star with centre $`0` and leaves $`1` and $`2`, together with an isolated
+vertex $`3`, with sides $`\{0, 3\}` and $`\{1, 2\}`. The capacity of leaf $`1` is zero, so no
+multiset capacitated matching uses the edge to it. With capacity two at the centre and one at leaf
+$`2` and at the isolated vertex, each of $`\{0\}` and $`\{3\}` is an explicit subset of the side
+$`\{0, 3\}` violating Hall's condition, the largest deficiency is two and the largest multiset
+capacitated matching has size one. Lowering the capacities of the centre and of the isolated vertex
+to one and zero restores Hall's condition, and some multiset capacitated matching then saturates
+every vertex, including those of capacity zero.
 -/
 
 public section
@@ -36,20 +39,20 @@ namespace TauCeti.Examples.CapacitatedMatching
 
 open Graph
 
-/-! ### One edge used twice -/
+/-! ## One edge used twice -/
 
 /-- One edge joining two vertices. -/
 abbrev singleEdge : Graph Bool Unit :=
   banana false true Set.univ
 
-/-- The edge type of `singleEdge` is finite. -/
+/-- The edge type of {name}`singleEdge` is finite. -/
 noncomputable local instance : Fintype E(singleEdge) := Fintype.ofFinite _
 
-/-- An end of the edge of `singleEdge`, as an actual vertex. -/
+/-- An end of the edge of {name}`singleEdge`, as an actual vertex. -/
 abbrev endpoint (b : Bool) : V(singleEdge) :=
   ⟨b, by cases b <;> simp⟩
 
-/-- The edge of `singleEdge`. -/
+/-- The edge of {name}`singleEdge`. -/
 abbrev edge : E(singleEdge) :=
   ⟨(), by simp⟩
 
@@ -64,7 +67,7 @@ private theorem incidentEdges_singleton (v : V(singleEdge)) :
     Subsingleton.elim e edge, iff_true]
   cases b <;> simp
 
-/-- The two ends of `singleEdge` form a bipartition. -/
+/-- The two ends of {name}`singleEdge` form a bipartition. -/
 theorem isBipartition_singleEdge :
     singleEdge.IsBipartition {endpoint false} {endpoint true} where
   disjoint := by simp
@@ -76,7 +79,7 @@ theorem isBipartition_singleEdge :
     simp only [banana_isLink, Set.mem_univ, true_and] at h
     rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp
 
-/-- Capacity two at both ends of `singleEdge`. -/
+/-- Capacity two at both ends of {name}`singleEdge`. -/
 abbrev capTwo : V(singleEdge) → ℕ := fun _ ↦ 2
 
 /-- Using the edge twice is a multiset capacitated matching for capacity two at both ends. -/
@@ -120,23 +123,23 @@ example : ∃ (x : E(singleEdge) → ℕ) (C : Finset V(singleEdge)),
 
 /-! ### Zero capacities, an isolated vertex and Hall obstructions -/
 
-/-- The leaves `1` and `2` reached by the edges `0` and `1` of `star`. -/
+/-- The leaves $`1` and $`2` reached by the edges $`0` and $`1` of {forward}`star`. -/
 def starEnd : Fin 2 → Fin 4
   | 0 => 1
   | 1 => 2
 
-/-- Edge `0` of `star` ends at leaf `1`. -/
+/-- Edge $`0` of {forward}`star` ends at leaf $`1`. -/
 @[simp]
 theorem starEnd_zero : starEnd 0 = 1 :=
   by simp [starEnd]
 
-/-- Edge `1` of `star` ends at leaf `2`. -/
+/-- Edge $`1` of {forward}`star` ends at leaf $`2`. -/
 @[simp]
 theorem starEnd_one : starEnd 1 = 2 :=
   by simp [starEnd]
 
-/-- The star with centre `0`, joined to leaf `1` by edge `0` and to leaf `2` by edge `1`, together
-with an isolated vertex `3`. -/
+/-- The star with centre $`0`, joined to leaf $`1` by edge $`0` and to leaf $`2` by edge $`1`,
+together with an isolated vertex $`3`. -/
 def star : Graph (Fin 4) (Fin 2) where
   vertexSet := Set.univ
   edgeSet := Set.univ
@@ -149,26 +152,26 @@ def star : Graph (Fin 4) (Fin 2) where
   edge_mem_iff_exists_isLink e := ⟨fun _ ↦ ⟨0, starEnd e, rfl⟩, fun _ ↦ trivial⟩
   left_mem_of_isLink := by simp
 
-/-- Every vertex of `Fin 4` is an actual vertex of `star`. -/
+/-- Every vertex of {lean}`Fin 4` is an actual vertex of {name}`star`. -/
 theorem vertexSet_star : V(star) = Set.univ :=
   by simp [star]
 
-/-- Every edge identity of `Fin 2` is an actual edge of `star`. -/
+/-- Every edge identity of {lean}`Fin 2` is an actual edge of {name}`star`. -/
 theorem edgeSet_star : E(star) = Set.univ :=
   by simp [star]
 
-/-- The edge type of `star` is finite. -/
+/-- The edge type of {name}`star` is finite. -/
 noncomputable local instance : Fintype E(star) := Fintype.ofFinite _
 
-/-- A vertex of `star`, as an actual vertex. -/
+/-- A vertex of {name}`star`, as an actual vertex. -/
 abbrev vtx (i : Fin 4) : V(star) :=
   ⟨i, vertexSet_star ▸ Set.mem_univ i⟩
 
-/-- An edge of `star`, as an actual edge. -/
+/-- An edge of {name}`star`, as an actual edge. -/
 abbrev edg (i : Fin 2) : E(star) :=
   ⟨i, edgeSet_star ▸ Set.mem_univ i⟩
 
-/-- An edge of `star` links its centre to the leaf selected by its identity. -/
+/-- An edge of {name}`star` links its centre to the leaf selected by its identity. -/
 @[simp]
 theorem star_isLink {e : Fin 2} {x y : Fin 4} :
     star.IsLink e x y ↔ s(x, y) = s(0, starEnd e) :=
@@ -216,7 +219,7 @@ private theorem not_star_adj_three (y : Fin 4) : ¬star.Adj 3 y := by
   rw [star_isLink, Sym2.eq_iff] at he
   fin_cases e <;> simp [starEnd] at he
 
-/-- The sides `{0, 3}` and `{1, 2}` form a bipartition of `star`. -/
+/-- The sides $`\{0, 3\}` and $`\{1, 2\}` form a bipartition of {name}`star`. -/
 theorem isBipartition_star : star.IsBipartition {vtx 0, vtx 3} {vtx 1, vtx 2} where
   disjoint := by simp
   mem_or_mem := by
@@ -228,7 +231,7 @@ theorem isBipartition_star : star.IsBipartition {vtx 0, vtx 3} {vtx 1, vtx 2} wh
     revert h
     fin_cases e <;> rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> simp [starEnd]
 
-/-- Capacities two, zero, one and one at the vertices `0`, `1`, `2` and `3` of `star`. -/
+/-- Capacities two, zero, one and one at the vertices $`0`, $`1`, $`2` and $`3` of {name}`star`. -/
 def capacity (v : V(star)) : ℕ :=
   match v.val with
   | 0 => 2
@@ -236,32 +239,32 @@ def capacity (v : V(star)) : ℕ :=
   | 2 => 1
   | 3 => 1
 
-/-- The centre of `star` has capacity two. -/
+/-- The centre of {name}`star` has capacity two. -/
 @[simp]
 theorem capacity_vtx_zero : capacity (vtx 0) = 2 :=
   by simp [capacity]
 
-/-- Leaf `1` of `star` has capacity zero. -/
+/-- Leaf $`1` of {name}`star` has capacity zero. -/
 @[simp]
 theorem capacity_vtx_one : capacity (vtx 1) = 0 :=
   by simp [capacity]
 
-/-- Leaf `2` of `star` has capacity one. -/
+/-- Leaf $`2` of {name}`star` has capacity one. -/
 @[simp]
 theorem capacity_vtx_two : capacity (vtx 2) = 1 :=
   by simp [capacity]
 
-/-- The isolated vertex `3` of `star` has capacity one. -/
+/-- The isolated vertex $`3` of {name}`star` has capacity one. -/
 @[simp]
 theorem capacity_vtx_three : capacity (vtx 3) = 1 :=
   by simp [capacity]
 
-/-- No multiset capacitated matching uses edge `0`, since leaf `1` has capacity zero. -/
+/-- No multiset capacitated matching uses edge $`0`, since leaf $`1` has capacity zero. -/
 theorem eq_zero_of_isCapacitatedMatching {x : E(star) → ℕ}
     (hx : star.IsCapacitatedMatching capacity x) : x (edg 0) = 0 := by
   simpa [incidentEdges_vtx_one, capacity] using isCapacitatedMatching_def.1 hx (vtx 1)
 
-/-- Using edge `1` once is a multiset capacitated matching. -/
+/-- Using edge $`1` once is a multiset capacitated matching. -/
 theorem isCapacitatedMatching_single :
     star.IsCapacitatedMatching capacity (Pi.single (edg 1) 1) := by
   rw [isCapacitatedMatching_def, forall_vtx]
@@ -269,7 +272,7 @@ theorem isCapacitatedMatching_single :
     incidentEdges_vtx_three, capacity]
 
 /-- The largest multiset capacitated matching has size one, by the Kőnig–Ore inequality for the
-whole side `{0, 3}`. -/
+whole side $`\{0, 3\}`. -/
 theorem isGreatest_sum_star :
     IsGreatest {n | ∃ x, star.IsCapacitatedMatching capacity x ∧ ∑ e, x e = n} 1 := by
   refine ⟨⟨_, isCapacitatedMatching_single, by simp [univ_edgeSet_star]⟩, ?_⟩
@@ -281,9 +284,9 @@ theorem isGreatest_sum_star :
     sum_singleton, capacity] at h₁ h₂
   omega
 
-/-- Each vertex of the side `{0, 3}` alone violates Hall's condition: the centre `0` has capacity
-two while its neighbours have total capacity one, and the isolated vertex `3` has capacity one but
-no neighbours. -/
+/-- Each vertex of the side $`\{0, 3\}` alone violates Hall's condition: the centre $`0` has
+capacity two while its neighbours have total capacity one, and the isolated vertex $`3` has capacity
+one but no neighbours. -/
 theorem sum_neighborsIn_lt {v : V(star)} (hv : v ∈ ({vtx 0, vtx 3} : Finset V(star))) :
     ∑ w ∈ star.neighborsIn {v} {vtx 1, vtx 2}, capacity w < ∑ w ∈ {v}, capacity w := by
   rw [mem_insert, mem_singleton] at hv
@@ -296,16 +299,16 @@ theorem sum_neighborsIn_lt {v : V(star)} (hv : v ∈ ({vtx 0, vtx 3} : Finset V(
       simp [not_star_adj_three]
     simp [this, capacity]
 
-/-- **A capacitated Hall obstruction.** No multiset capacitated matching saturates the side
-`{0, 3}`, as the subset `{3}` witnesses. -/
+/-- *A capacitated Hall obstruction.* No multiset capacitated matching saturates the side
+$`\{0, 3\}`, as the subset $`\{3\}` witnesses. -/
 theorem not_exists_saturating_left :
     ¬∃ x, star.IsCapacitatedMatching capacity x ∧
       ∀ v ∈ ({vtx 0, vtx 3} : Finset V(star)), ∑ e ∈ star.incidentEdges {v}, x e = capacity v := by
   rw [isBipartition_star.exists_isCapacitatedMatching_saturating_left_iff]
   exact fun h ↦ (sum_neighborsIn_lt (v := vtx 3) (by simp)).not_ge (h {vtx 3} (by simp))
 
-/-- By the Kőnig–Ore formula, the largest deficiency `b(S) - b(N(S))` of a subset `S` of the side
-`{0, 3}` is two. -/
+/-- By the Kőnig–Ore formula, the largest deficiency $`b(S) - b(N(S))` of a subset $`S` of the side
+$`\{0, 3\}` is two. -/
 theorem sup_deficiency_eq_two :
     (({vtx 0, vtx 3} : Finset V(star)).powerset.sup fun S ↦
       ∑ v ∈ S, capacity v - ∑ v ∈ star.neighborsIn S {vtx 1, vtx 2}, capacity v) = 2 := by
@@ -314,7 +317,7 @@ theorem sup_deficiency_eq_two :
   have hL : ∑ v ∈ ({vtx 0, vtx 3} : Finset V(star)), capacity v = 3 := by simp [capacity]
   omega
 
-/-- Capacities one, zero, one and zero at the vertices `0`, `1`, `2` and `3` of `star`. -/
+/-- Capacities one, zero, one and zero at the vertices $`0`, $`1`, $`2` and $`3` of {name}`star`. -/
 def balancedCapacity (v : V(star)) : ℕ :=
   match v.val with
   | 0 => 1
@@ -322,27 +325,27 @@ def balancedCapacity (v : V(star)) : ℕ :=
   | 2 => 1
   | 3 => 0
 
-/-- The centre of `star` has balanced capacity one. -/
+/-- The centre of {name}`star` has balanced capacity one. -/
 @[simp]
 theorem balancedCapacity_vtx_zero : balancedCapacity (vtx 0) = 1 :=
   by simp [balancedCapacity]
 
-/-- Leaf `1` of `star` has balanced capacity zero. -/
+/-- Leaf $`1` of {name}`star` has balanced capacity zero. -/
 @[simp]
 theorem balancedCapacity_vtx_one : balancedCapacity (vtx 1) = 0 :=
   by simp [balancedCapacity]
 
-/-- Leaf `2` of `star` has balanced capacity one. -/
+/-- Leaf $`2` of {name}`star` has balanced capacity one. -/
 @[simp]
 theorem balancedCapacity_vtx_two : balancedCapacity (vtx 2) = 1 :=
   by simp [balancedCapacity]
 
-/-- The isolated vertex `3` of `star` has balanced capacity zero. -/
+/-- The isolated vertex $`3` of {name}`star` has balanced capacity zero. -/
 @[simp]
 theorem balancedCapacity_vtx_three : balancedCapacity (vtx 3) = 0 :=
   by simp [balancedCapacity]
 
-/-- With zero capacity at leaf `1` and at the isolated vertex `3`, Hall's condition holds and both
+/-- With zero capacity at leaf $`1` and at the isolated vertex $`3`, Hall's condition holds and both
 sides have total capacity one, so some multiset capacitated matching saturates every vertex. -/
 theorem exists_saturating :
     ∃ x, star.IsCapacitatedMatching balancedCapacity x ∧

@@ -6,30 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Euclidean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: the normal connection of a plane in `ℝ⁴`
+# Examples: the normal connection of a plane in $`\mathbb{R}^4`
 
-Let `f : ℝ² → ℝ⁴`, `(x₀, x₁) ↦ (x₀, x₁, 0, 0)` be the inclusion of a coordinate plane, and `∂x` the
-constant field `e₀` on `ℝ²`. The normal space at every point is spanned by `e₂` and `e₃`. The
-normal connection of a field `ν` along `f` is the normal part of the derivative of `ν`
-(`TauCeti.immersionNormalConnection_model_space`), so when the `∂x`-derivative of `ν` is normal it
-is `∇^⊥_{∂x} ν` (`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_incl`). Basis
-vectors are indexed from `0`. With `x = x₀`:
+Let $`f : \mathbb{R}^2 \to \mathbb{R}^4`, $`(x_0, x_1) \mapsto (x_0, x_1, 0, 0)` be the inclusion of
+a coordinate plane, and $`\partial x` the constant field $`e_0` on $`\mathbb{R}^2`. The normal space
+at every point is spanned by $`e_2` and $`e_3`. The normal connection of a field $`\nu` along $`f`
+is the normal part of the derivative of $`\nu`
+({name}`TauCeti.immersionNormalConnection_model_space`), so when the $`\partial x`-derivative of
+$`\nu` is normal it is $`\nabla^{\perp}_{\partial x} \nu`
+({forward}`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_incl`). Basis vectors are
+indexed from $`0`. With $`x = x_0`:
 
-* the constant normal field `e₂` is parallel: `∇^⊥_{∂x} e₂ = 0`
-  (`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_const`);
-* `∇^⊥_{∂x} (x e₂) = e₂ ≠ 0`, consistent with the Leibniz rule since `∂x x = 1` and `e₂` is
-  parallel; the operation that is identically `0` agrees with `∇^⊥` on `e₂` but not on `x e₂`
-  (`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_coord_smul`);
-* for the rotating normal frame `n₁ = cos x e₂ + sin x e₃`, `n₂ = -sin x e₂ + cos x e₃`,
-  `∇^⊥_{∂x} n₁ = n₂` and `∇^⊥_{∂x} n₂ = -n₁`
-  (`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_n₁`,
-  `TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_n₂`);
-* `⟪∇^⊥_{∂x} n₁, n₂⟫ = 1` and `⟪n₁, ∇^⊥_{∂x} n₂⟫ = -1`
-  (`TauCeti.NormalConnectionPlaneCheck.inner_immersionNormalConnection_n₁_n₂`,
-  `TauCeti.NormalConnectionPlaneCheck.inner_n₁_immersionNormalConnection_n₂`). Their sum is `0`,
-  as metric compatibility requires of the derivative of the constant `⟪n₁, n₂⟫ = 0`.
+* the constant normal field $`e_2` is parallel: $`\nabla^{\perp}_{\partial x} e_2 = 0`
+  ({forward}`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_const`);
+* $`\nabla^{\perp}_{\partial x} (x e_2) = e_2 \ne 0`, consistent with the Leibniz rule since
+  $`\partial x x = 1` and $`e_2` is parallel; the operation that is identically $`0` agrees with
+  $`\nabla^{\perp}` on $`e_2` but not on $`x e_2`
+  ({forward}`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_coord_smul`);
+* for the rotating normal frame $`n_1 = \cos x e_2 + \sin x e_3`, $`n_2 = -\sin x e_2 + \cos x e_3`,
+  $`\nabla^{\perp}_{\partial x} n_1 = n_2` and $`\nabla^{\perp}_{\partial x} n_2 = -n_1`
+  ({forward}`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_n₁`,
+  {forward}`TauCeti.NormalConnectionPlaneCheck.immersionNormalConnection_n₂`);
+* $`\langle \nabla^{\perp}_{\partial x} n_1, n_2 \rangle = 1` and
+  $`\langle n_1, \nabla^{\perp}_{\partial x} n_2 \rangle = -1`
+  ({forward}`TauCeti.NormalConnectionPlaneCheck.inner_immersionNormalConnection_n₁_n₂`,
+  {forward}`TauCeti.NormalConnectionPlaneCheck.inner_n₁_immersionNormalConnection_n₂`). Their sum is
+  $`0`, as metric compatibility requires of the derivative of the constant
+  $`\langle n_1, n_2 \rangle = 0`.
 -/
 
 public section
@@ -53,17 +61,18 @@ local notation "π₀" => (EuclideanSpace.proj (0 : Fin 2) : EuclideanSpace ℝ 
 /-- The second coordinate of the plane. -/
 local notation "π₁" => (EuclideanSpace.proj (1 : Fin 2) : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ)
 
-/-- The standard basis vectors of `ℝ⁴`. -/
+/-- The standard basis vectors of $`\mathbb{R}^4`. -/
 abbrev e (i : Fin 4) : ℝ⁴ := EuclideanSpace.single i 1
 
-/-- The inclusion `(x₀, x₁) ↦ (x₀, x₁, 0, 0)` of the coordinate plane into `ℝ⁴`. -/
+/-- The inclusion $`(x_0, x_1) \mapsto (x_0, x_1, 0, 0)` of the coordinate plane into
+$`\mathbb{R}^4`. -/
 def incl : ℝ² →L[ℝ] ℝ⁴ :=
   (π₀).smulRight (e 0) + (π₁).smulRight (e 1)
 
 theorem incl_apply (y : ℝ²) : incl y = y 0 • e 0 + y 1 • e 1 := by
   simp [incl]
 
-/-- The coordinate field `∂x = e₀` on the plane. -/
+/-- The coordinate field $`\partial x = e_0` on the plane. -/
 abbrev dx : Π y : ℝ², TangentSpace 𝓘(ℝ, ℝ²) y := fun _ ↦ EuclideanSpace.single 0 1
 
 /-- The vectors with vanishing first two coordinates are orthogonal to the plane. -/
@@ -81,8 +90,8 @@ theorem mem_orthogonalNormalSpace_incl {x : ℝ²} {w : ℝ⁴} (h0 : w 0 = 0) (
   rw [incl.hasFDerivAt.hasMFDerivAt.mfderiv]
   exact inner_incl_eq_zero u h0 h1
 
-/-- The normal connection along `∂x` of a field `n` along the plane whose derivative in the
-direction `e₀` has vanishing first two coordinates is that derivative. -/
+/-- The normal connection along $`\partial x` of a field {lean}`n` along the plane whose derivative
+in the direction $`e_0` has vanishing first two coordinates is that derivative. -/
 theorem immersionNormalConnection_incl {n : ℝ² → ℝ⁴} {n' : ℝ² →L[ℝ] ℝ⁴} {x : ℝ²} {d : ℝ⁴}
     (hn : HasFDerivAt n n' x) (hd : n' (EuclideanSpace.single 0 1) = d)
     (h0 : d 0 = 0) (h1 : d 1 = 0) :
@@ -96,14 +105,14 @@ theorem immersionNormalConnection_incl {n : ℝ² → ℝ⁴} {n' : ℝ² →L[�
   rw [hm]
   exact (Submodule.starProjection_eq_self_iff).2 (mem_orthogonalNormalSpace_incl h0 h1)
 
-/-- **A constant normal field is parallel**: `∇^⊥_{∂x} e₂ = 0`. -/
+/-- *A constant normal field is parallel*: $`\nabla^{\perp}_{\partial x} e_2 = 0`. -/
 theorem immersionNormalConnection_const (x : ℝ²) :
     immersionNormalConnection (leviCivitaConnection 𝓘(ℝ, ℝ⁴) ℝ⁴) (fun y ↦ incl y)
       (fun y ↦ (e 2 : TangentSpace 𝓘(ℝ, ℝ⁴) (incl y))) dx x = 0 :=
   immersionNormalConnection_incl (d := 0) (hasFDerivAt_const (e 2) x) (by simp) (by simp) (by simp)
 
-/-- **`∇^⊥_{∂x} (x e₂) = e₂`**, which is nonzero, consistent with the Leibniz rule since `∂x x = 1`
-and `e₂` is parallel. -/
+/-- *$`\nabla^{\perp}_{\partial x} (x e_2) = e_2`*, which is nonzero, consistent with the Leibniz
+rule since $`\partial x x = 1` and $`e_2` is parallel. -/
 theorem immersionNormalConnection_coord_smul (x : ℝ²) :
     immersionNormalConnection (leviCivitaConnection 𝓘(ℝ, ℝ⁴) ℝ⁴) (fun y ↦ incl y)
       (fun y ↦ (y 0 • e 2 : TangentSpace 𝓘(ℝ, ℝ⁴) (incl y))) dx x = e 2 ∧ e 2 ≠ 0 := by
@@ -116,13 +125,13 @@ theorem immersionNormalConnection_coord_smul (x : ℝ²) :
   refine ⟨immersionNormalConnection_incl hn (by simp) (by simp) (by simp), ?_⟩
   simp
 
-/-- The first vector `n₁ = cos x e₂ + sin x e₃` of the rotating normal frame. -/
+/-- The first vector $`n_1 = \cos x e_2 + \sin x e_3` of the rotating normal frame. -/
 def n₁ (y : ℝ²) : ℝ⁴ := cos (y 0) • e 2 + sin (y 0) • e 3
 
-/-- The second vector `n₂ = -sin x e₂ + cos x e₃` of the rotating normal frame. -/
+/-- The second vector $`n_2 = -\sin x e_2 + \cos x e_3` of the rotating normal frame. -/
 def n₂ (y : ℝ²) : ℝ⁴ := -sin (y 0) • e 2 + cos (y 0) • e 3
 
-/-- The derivative of `n₁` is `(π₀ ·) • n₂`. -/
+/-- The derivative of {name}`n₁` is $`(\pi_0 \cdot) \cdot n_2`. -/
 theorem hasFDerivAt_n₁ (x : ℝ²) : HasFDerivAt n₁ ((π₀).smulRight (n₂ x)) x := by
   have hfun : n₁ = fun y ↦ cos (π₀ y) • e 2 + sin (π₀ y) • e 3 := by
     funext y
@@ -134,7 +143,7 @@ theorem hasFDerivAt_n₁ (x : ℝ²) : HasFDerivAt n₁ ((π₀).smulRight (n₂
   ext1 v
   simp [n₂, smul_smul, mul_comm]
 
-/-- The derivative of `n₂` is `-(π₀ ·) • n₁`. -/
+/-- The derivative of {name}`n₂` is $`-(\pi_0 \cdot) \cdot n_1`. -/
 theorem hasFDerivAt_n₂ (x : ℝ²) : HasFDerivAt n₂ ((π₀).smulRight (-n₁ x)) x := by
   have hfun : n₂ = fun y ↦ -sin (π₀ y) • e 2 + cos (π₀ y) • e 3 := by
     funext y
@@ -147,19 +156,19 @@ theorem hasFDerivAt_n₂ (x : ℝ²) : HasFDerivAt n₂ ((π₀).smulRight (-n�
   simp [n₁, smul_smul, mul_comm]
   abel
 
-/-- **The rotating normal frame, first vector**: `∇^⊥_{∂x} n₁ = n₂`. -/
+/-- *The rotating normal frame, first vector*: $`\nabla^{\perp}_{\partial x} n_1 = n_2`. -/
 theorem immersionNormalConnection_n₁ (x : ℝ²) :
     immersionNormalConnection (leviCivitaConnection 𝓘(ℝ, ℝ⁴) ℝ⁴) (fun y ↦ incl y)
       (fun y ↦ (n₁ y : TangentSpace 𝓘(ℝ, ℝ⁴) (incl y))) dx x = n₂ x :=
   immersionNormalConnection_incl (hasFDerivAt_n₁ x) (by simp) (by simp [n₂]) (by simp [n₂])
 
-/-- **The rotating normal frame, second vector**: `∇^⊥_{∂x} n₂ = -n₁`. -/
+/-- *The rotating normal frame, second vector*: $`\nabla^{\perp}_{\partial x} n_2 = -n_1`. -/
 theorem immersionNormalConnection_n₂ (x : ℝ²) :
     immersionNormalConnection (leviCivitaConnection 𝓘(ℝ, ℝ⁴) ℝ⁴) (fun y ↦ incl y)
       (fun y ↦ (n₂ y : TangentSpace 𝓘(ℝ, ℝ⁴) (incl y))) dx x = -n₁ x :=
   immersionNormalConnection_incl (hasFDerivAt_n₂ x) (by simp) (by simp [n₁]) (by simp [n₁])
 
-/-- `⟪∇^⊥_{∂x} n₁, n₂⟫ = 1`. -/
+/-- $`\langle \nabla^{\perp}_{\partial x} n_1, n_2 \rangle = 1`. -/
 theorem inner_immersionNormalConnection_n₁_n₂ (x : ℝ²) :
     ⟪immersionNormalConnection (leviCivitaConnection 𝓘(ℝ, ℝ⁴) ℝ⁴) (fun y ↦ incl y)
         (fun y ↦ (n₁ y : TangentSpace 𝓘(ℝ, ℝ⁴) (incl y))) dx x, n₂ x⟫_ℝ = 1 := by
@@ -169,7 +178,7 @@ theorem inner_immersionNormalConnection_n₁_n₂ (x : ℝ²) :
   rw [immersionNormalConnection_n₁]
   exact h
 
-/-- `⟪n₁, ∇^⊥_{∂x} n₂⟫ = -1`. -/
+/-- $`\langle n_1, \nabla^{\perp}_{\partial x} n_2 \rangle = -1`. -/
 theorem inner_n₁_immersionNormalConnection_n₂ (x : ℝ²) :
     ⟪(n₁ x : TangentSpace 𝓘(ℝ, ℝ⁴) (incl x)),
       immersionNormalConnection (leviCivitaConnection 𝓘(ℝ, ℝ⁴) ℝ⁴) (fun y ↦ incl y)

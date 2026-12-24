@@ -8,35 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Approximation
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: approximating a constant loop of the flat circle by broken geodesics
 
-The free loop space of a compact Riemannian manifold is approximated by closed broken geodesics:
-a compact family `K` of free Moore loops is sampled at `n + 1` equally spaced times by `evₙ`, and
-the closed broken geodesics `geoⁿ ∘ evₙ` through the samples are homotopic to the loops of `K`
-once `n` is large (`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic`).
-This file evaluates that approximation on the constant loop `c` of duration `1` at the origin of
-the flat circle `𝕋¹ = ℝ / ℤ` (`TauCeti.FlatTorus 1`), which has a radius `r > 0` at which every
-tangent ball is a normal domain, since it is compact
-(`TauCeti.Examples.FlatCircleLoop.exists_pos_forall_isNormalDomain_ball`).
+The free loop space of a compact Riemannian manifold is approximated by closed broken geodesics: a
+compact family $`K` of free Moore loops is sampled at $`n + 1` equally spaced times by $`ev_n`, and
+the closed broken geodesics $`\operatorname{geo}^n \circ ev_n` through the samples are homotopic to
+the loops of $`K` once $`n` is large
+({name}`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic`). This file
+evaluates that approximation on the constant loop $`c` of duration $`1` at the origin of the flat
+circle $`\mathbb{T}^1 = \mathbb{R} / \mathbb{Z}` ({lean}`TauCeti.FlatTorus 1`), which has a radius
+$`r > 0` at which every tangent ball is a normal domain, since it is compact
+({forward}`TauCeti.Examples.FlatCircleLoop.exists_pos_forall_isNormalDomain_ball`).
 
-* Every sample of `c` is the origin, and the broken geodesic through the samples is the constant
-  loop of duration `0`, not `c` itself: the durations differ. So `geoⁿ ∘ evₙ` is not the identity
-  on `K = {c}`, and the approximation is only up to homotopy
-  (`TauCeti.Examples.FlatCircleLoop.sampleBrokenGeodesicLoop_constantLoop`).
+* Every sample of $`c` is the origin, and the broken geodesic through the samples is the constant
+  loop of duration $`0`, not $`c` itself: the durations differ. So
+  $`\operatorname{geo}^n \circ ev_n` is not the identity on $`K = \{c\}`, and the approximation is
+  only up to homotopy
+  ({forward}`TauCeti.Examples.FlatCircleLoop.sampleBrokenGeodesicLoop_constantLoop`).
 * The homotopy of the approximation is the linear interpolation of the durations: it is
   stationary while it straightens the arcs, which are already constant, and then the duration
-  decreases linearly from `1` to `0`
-  (`TauCeti.Examples.FlatCircleLoop.sampleBrokenGeodesicLoopHomotopy_constantLoop`).
-* For `K = {c}` a single sample suffices: the approximation holds with `n = 0`
-  (`TauCeti.Examples.FlatCircleLoop.exists_homotopic_constantLoop_one_sample`).
+  decreases linearly from $`1` to $`0`
+  ({forward}`TauCeti.Examples.FlatCircleLoop.sampleBrokenGeodesicLoopHomotopy_constantLoop`).
+* For $`K = \{c\}` a single sample suffices: the approximation holds with $`n = 0`
+  ({forward}`TauCeti.Examples.FlatCircleLoop.exists_homotopic_constantLoop_one_sample`).
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2.
 -/
 
@@ -53,7 +58,7 @@ open TauCeti.Manifold
 
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-/-- The flat circle has a radius `r > 0` at which the tangent ball at every point is a normal
+/-- The flat circle has a radius $`r > 0` at which the tangent ball at every point is a normal
 domain, since it is compact. -/
 theorem exists_pos_forall_isNormalDomain_ball :
     ∃ r : ℝ, 0 < r ∧ ∀ q : FlatTorus 1, IsNormalDomain 𝓘(ℝ, ℝ¹) (FlatTorus 1) q (ball 0 r) :=
@@ -64,9 +69,9 @@ theorem exists_pos_forall_isNormalDomain_ball :
 variable {r : ℝ} (hr : ∀ q : FlatTorus 1, IsNormalDomain 𝓘(ℝ, ℝ¹) (FlatTorus 1) q (ball 0 r))
   (n : ℕ)
 
-/-- **The broken geodesic through the samples of the constant loop** of duration `1` of the flat
-circle, for any number `n + 1` of samples, is the constant loop of duration `0`, and so differs
-from the constant loop of duration `1`. -/
+/-- *The broken geodesic through the samples of the constant loop* of duration $`1` of the flat
+circle, for any number $`n + 1` of samples, is the constant loop of duration $`0`, and so differs
+from the constant loop of duration $`1`. -/
 theorem sampleBrokenGeodesicLoop_constantLoop :
     sampleBrokenGeodesicLoop hr n ⟨(MooreLoopSpace.constOfLength (FlatTorus.mk 0) 1).toFreeLoop,
           constOfLength_toFreeLoop_mem_arcsWithin hr n _ _⟩ =
@@ -77,9 +82,9 @@ theorem sampleBrokenGeodesicLoop_constantLoop :
   ⟨sampleBrokenGeodesicLoop_constOfLength hr n (FlatTorus.mk 0) 1,
     sampleBrokenGeodesicLoop_constOfLength_ne hr n (FlatTorus.mk 0) 1 one_ne_zero⟩
 
-/-- **The homotopy of the approximation at the constant loop** of duration `1` of the flat circle
-is the linear interpolation of durations: at time `s` it is the constant loop at the origin of
-duration `min 1 (2 (1 - s))`. -/
+/-- *The homotopy of the approximation at the constant loop* of duration $`1` of the flat circle
+is the linear interpolation of durations: at time {lean}`s` it is the constant loop at the origin of
+duration {lean}`min 1 (2 * (1 - (s : ℝ)))`. -/
 theorem sampleBrokenGeodesicLoopHomotopy_constantLoop (s : unitInterval) :
     sampleBrokenGeodesicLoopHomotopy hr n
         (s, ⟨(MooreLoopSpace.constOfLength (FlatTorus.mk 0) 1).toFreeLoop,
@@ -88,10 +93,11 @@ theorem sampleBrokenGeodesicLoopHomotopy_constantLoop (s : unitInterval) :
         (min 1 (2 * (1 - (s : ℝ)))).toNNReal).toFreeLoop := by
   rw [sampleBrokenGeodesicLoopHomotopy_constOfLength, mul_one]
 
-/-- **A single sample suffices for the constant loop.** For `K = {c}`, with `c` the constant loop
-of duration `1` of the flat circle, the conclusion of the compact-family approximation holds with
-one sample, `n = 0`, and any cut-off `0 ≤ δ < r`: `ev₀` maps `K` into the distance cut `𝓛⁰`, and
-`geo⁰ ∘ ev₀` is homotopic to the inclusion of `K` through loops based at the origin. -/
+/-- *A single sample suffices for the constant loop.* For $`K = \{c\}`, with $`c` the constant loop
+of duration $`1` of the flat circle, the conclusion of the compact-family approximation holds with
+one sample, $`n = 0`, and any cut-off $`0 \le \delta < r`: $`ev_0` maps $`K` into the distance cut
+$`\mathcal{L}^0`, and $`\operatorname{geo}^0 \circ ev_0` is homotopic to the inclusion of $`K`
+through loops based at the origin. -/
 theorem exists_homotopic_constantLoop_one_sample {δ : Fin 1 → ℝ} (hδ0 : ∀ i, 0 ≤ δ i)
     (hδ : ∀ i, δ i < r) :
     ∃ (e : C(({(MooreLoopSpace.constOfLength (FlatTorus.mk 0) 1).toFreeLoop} :

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.NonwanderingSet
 
+set_option doc.verso true
+
 /-!
 # The billiard ball map of a convex table has no wandering points: checks
 
-Checks for `TauCeti.ConvexTable.nonwanderingSet_closedBilliardHomeomorph`: every point of the
-closed cylinder `AddCircle ℓ × [0, π]` is non-wandering for the extended billiard map `T'`:
+Checks for {name}`TauCeti.ConvexTable.nonwanderingSet_closedBilliardHomeomorph`: every point of the
+closed cylinder $`\operatorname{AddCircle}(\ell) \times [0, \pi]` is non-wandering for the extended
+billiard map $`T'`:
 
-* on the circle of radius `R`, a table of class `C^∞`, every point of the closed cylinder is
-  non-wandering;
-* the theorem needs no second derivative: on a table of class `C¹`, a state of the open
+* on the circle of radius $`R`, a table of class $`C^{\infty}`, every point of the closed cylinder
+  is non-wandering;
+* the theorem needs no second derivative: on a table of class $`C^1`, a state of the open
   cylinder is non-wandering;
-* for every table, the points of the boundary circle `δ = 0` are non-wandering because they are
-  fixed by `T'`, independently of the measure argument for the interior.
+* for every table, the points of the boundary circle $`\delta = 0` are non-wandering because they
+  are fixed by $`T'`, independently of the measure argument for the interior.
 -/
 
 public section

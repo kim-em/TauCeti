@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.Height.Lattice
 
+set_option doc.verso true
+
 /-!
 # Checks: the lattice of height functions and flips of heights
 
-On the unit hexagon, the six faces round `0`, with its tilings `T_a = highFlipEdges 0` and
-`T_b = lowFlipEdges 0`:
+On the unit hexagon, the six faces round $`0`, with its tilings
+$`T_a = \operatorname{highFlipEdges}(0)` and $`T_b = \operatorname{lowFlipEdges}(0)`:
 
-* a height function with free tiling `T_a` has `H(e_k) = H(0) = H(−e_k) + 1`;
-* lowering it at `0` by one gives a height function with free tiling `T_b`, and raising a height
-  function with free tiling `T_b` at `0` by one gives one with free tiling `T_a`;
-* the pointwise minimum of the two height functions related by the flip at `0` is the one of
-  `T_b`, the maximum is the one of `T_a`, and they differ at `0` by one.
+* a height function with free tiling $`T_a` has $`H(e_k) = H(0) = H(-e_k) + 1`;
+* lowering it at $`0` by one gives a height function with free tiling $`T_b`, and raising a height
+  function with free tiling $`T_b` at $`0` by one gives one with free tiling $`T_a`;
+* the pointwise minimum of the two height functions related by the flip at $`0` is the one of
+  $`T_b`, the maximum is the one of $`T_a`, and they differ at $`0` by one.
 -/
 
 public section
@@ -26,7 +28,7 @@ namespace TauCeti.Examples.LozengeHeightLatticeChecks
 
 open TauCeti
 
-/-- The unit hexagon: the six faces round `0`. -/
+/-- The unit hexagon: the six faces round $`0`. -/
 abbrev hexagon : Set TriFace := vertexFaces (0, 0)
 
 /-- A height function on the hexagon with free tiling `T_a` has `H(e_k) = H(0)` and
@@ -37,8 +39,8 @@ example {H : ℤ × ℤ → ℤ} (hH : IsHeightFunctionOn hexagon H)
       H (-1, 0) = H (0, 0) - 1 ∧ H (0, -1) = H (0, 0) - 1 ∧ H (-1, -1) = H (0, 0) - 1 := by
   simpa using (hH.highFlipEdges_subset_tilingOfHeightOn_iff subset_rfl).1 hT.symm.subset
 
-/-- Lowering at `0` a height function with free tiling `T_a` gives a height function with free
-tiling `T_b`. -/
+/-- Lowering at $`0` a height function with free tiling $`T_a` gives a height function with free
+tiling $`T_b`. -/
 theorem update_sub_one_hexagon {H : ℤ × ℤ → ℤ} (hH : IsHeightFunctionOn hexagon H)
     (hT : tilingOfHeightOn hexagon H = highFlipEdges (0, 0)) :
     IsHeightFunctionOn hexagon (Function.update H (0, 0) (H (0, 0) - 1)) ∧

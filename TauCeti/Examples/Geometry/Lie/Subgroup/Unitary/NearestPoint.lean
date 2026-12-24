@@ -9,18 +9,23 @@ public import TauCeti.Geometry.Lie.Subgroup.Unitary.Examples
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.NearestPoint
 import TauCeti.Analysis.InnerProductSpace.Normalize
 import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the nearest-point retraction onto a closed subgroup of `U(n)`
+# Checks for the nearest-point retraction onto a closed subgroup of $`U(n)`
 
-Explicit computations of the nearest-point retraction `π_G = ClosedSubgroup.matrixNearestPoint`
-for `G ⊆ {±1}` and `G = U(1)`.
+Explicit computations of the nearest-point retraction $`\pi_G` =
+{name}`ClosedSubgroup.matrixNearestPoint` for $`G \subseteq \{\pm 1\}` and $`G = U(1)`.
 
-* `G = {±1}`: if every element of `G` is `1` or `-1`, then `π_G M = 1` whenever `re tr M > 0`, and
-  `π_G M = -1` whenever `re tr M < 0` and `-1 ∈ G`. For `G = TauCeti.Lie.pmOneSubgroup` and
-  `1 × 1` matrices this is `π_G z = 1` for `Re z > 0` and `π_G z = -1` for `Re z < 0`.
-* `G = U(1)`: `π_G (r e^{iθ}) = e^{iθ}` for `r > 0`, so `π_G (1 + i) = (1 + i) / √2`, and
-  `dπ_G(1)(a + ib) = ib`.
+* $`G = \{\pm 1\}`: if every element of $`G` is $`1` or $`-1`, then $`\pi_G M = 1` whenever
+  $`\operatorname{Re} \operatorname{tr} M > 0`, and $`\pi_G M = -1` whenever
+  $`\operatorname{Re} \operatorname{tr} M < 0` and $`-1 \in G`. For
+  {forward_lean}`G = TauCeti.Lie.pmOneSubgroup` and $`1 \times 1` matrices this is $`\pi_G z = 1`
+  for $`\operatorname{Re} z > 0` and $`\pi_G z = -1` for $`\operatorname{Re} z < 0`.
+* $`G = U(1)`: $`\pi_G (r e^{i\theta}) = e^{i\theta}` for $`r > 0`, so
+  $`\pi_G (1 + i) = (1 + i) / \sqrt{2}`, and $`d\pi_G(1)(a + ib) = ib`.
 -/
 
 public section
@@ -33,8 +38,8 @@ section PlusMinusOne
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- **`π_G` for `G ⊆ {±1}`.** If every element of `G` is `1` or `-1`, then `π_G M = 1` whenever
-`re tr M > 0`. -/
+/-- *$`\pi_G` for $`G \subseteq \{\pm 1\}`.* If every element of {lean}`G` is $`1` or $`-1`, then
+$`\pi_G M = 1` whenever $`\operatorname{Re} \operatorname{tr} M > 0`. -/
 theorem matrixNearestPoint_eq_one_of_re_trace_pos (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     (hG : ∀ g ∈ G, (g : Matrix n n 𝕜) = 1 ∨ (g : Matrix n n 𝕜) = -1) {M : Matrix n n 𝕜}
     (hM : 0 < RCLike.re M.trace) : G.matrixNearestPoint M = 1 := by
@@ -48,8 +53,8 @@ theorem matrixNearestPoint_eq_one_of_re_trace_pos (G : ClosedSubgroup (Matrix.un
   nlinarith [Matrix.frobenius_norm_add_one_sq_sub_norm_sub_one_sq M, norm_nonneg (M + 1),
     norm_nonneg (M - 1)]
 
-/-- **`π_G` for `G = {±1}`.** If every element of `G` is `1` or `-1` and `-1 ∈ G`, then
-`π_G M = -1` whenever `re tr M < 0`. -/
+/-- *$`\pi_G` for $`G = \{\pm 1\}`.* If every element of {lean}`G` is $`1` or $`-1` and $`-1 \in G`,
+then $`\pi_G M = -1` whenever $`\operatorname{Re} \operatorname{tr} M < 0`. -/
 theorem matrixNearestPoint_eq_neg_one_of_re_trace_neg
     (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     (hG : ∀ g ∈ G, (g : Matrix n n 𝕜) = 1 ∨ (g : Matrix n n 𝕜) = -1)
@@ -66,12 +71,12 @@ theorem matrixNearestPoint_eq_neg_one_of_re_trace_neg
   nlinarith [Matrix.frobenius_norm_add_one_sq_sub_norm_sub_one_sq M, norm_nonneg (M + 1),
     norm_nonneg (M - 1)]
 
-/-- **`π_{±1} z = 1` for `Re z > 0`.** -/
+/-- *`π_{±1} z = 1` for `Re z > 0`.* -/
 example {z : ℂ} (hz : 0 < z.re) : TauCeti.Lie.pmOneSubgroup.matrixNearestPoint !![z] = 1 :=
   matrixNearestPoint_eq_one_of_re_trace_pos _ (fun _ hg ↦ TauCeti.Lie.mem_pmOneSubgroup_iff.1 hg)
     (by simpa using hz)
 
-/-- **`π_{±1} z = -1` for `Re z < 0`.** -/
+/-- *`π_{±1} z = -1` for `Re z < 0`.* -/
 example {z : ℂ} (hz : z.re < 0) : TauCeti.Lie.pmOneSubgroup.matrixNearestPoint !![z] = -1 :=
   matrixNearestPoint_eq_neg_one_of_re_trace_neg _
     (fun _ hg ↦ TauCeti.Lie.mem_pmOneSubgroup_iff.1 hg) (u := -1)
@@ -82,8 +87,8 @@ end PlusMinusOne
 
 section UnitaryOne
 
-/-- **`π_G` for `G = U(1)`.** For `z ≠ 0`, `π_{U(1)} z = z / |z|`: in polar form
-`π (r e^{iθ}) = e^{iθ}` for `r > 0`. -/
+/-- *$`\pi_G` for $`G = U(1)`.* For $`z \ne 0`, $`\pi_{U(1)} z = z / |z|`: in polar form
+$`\pi (r e^{i\theta}) = e^{i\theta}` for $`r > 0`. -/
 theorem matrixNearestPoint_eq_div_norm_of_forall_mem
     (G : ClosedSubgroup (Matrix.unitaryGroup (Fin 1) ℂ)) (hG : ∀ g, g ∈ G) {z : ℂ} (hz : z ≠ 0) :
     G.matrixNearestPoint !![z] = !![z / ‖z‖] := by
@@ -107,7 +112,7 @@ theorem matrixNearestPoint_eq_div_norm_of_forall_mem
     simpa [dist_eq_norm, Matrix.of_sub_of] using hmin
   rw [← hgM, hg, NormedSpace.eq_normalize_of_norm_sub_le hw hle]
 
-/-- **`π_{U(1)} (1 + i) = (1 + i) / √2`.** -/
+/-- *`π_{U(1)} (1 + i) = (1 + i) / √2`.* -/
 example (G : ClosedSubgroup (Matrix.unitaryGroup (Fin 1) ℂ)) (hG : ∀ g, g ∈ G) :
     G.matrixNearestPoint !![1 + Complex.I] = !![(1 + Complex.I) / √2] := by
   have h : ‖1 + Complex.I‖ = √2 := by
@@ -115,7 +120,7 @@ example (G : ClosedSubgroup (Matrix.unitaryGroup (Fin 1) ℂ)) (hG : ∀ g, g �
     norm_num
   rw [matrixNearestPoint_eq_div_norm_of_forall_mem G hG (by simp [Complex.ext_iff]), h]
 
-/-- **The derivative of `π_{U(1)}` at `1`** is `a + ib ↦ ib`, the projection onto `𝔤 = iℝ`. -/
+/-- *The derivative of `π_{U(1)}` at `1`* is `a + ib ↦ ib`, the projection onto `𝔤 = iℝ`. -/
 example (G : ClosedSubgroup (Matrix.unitaryGroup (Fin 1) ℂ)) (hG : ∀ g, g ∈ G) (a b : ℝ) :
     fderiv ℝ G.matrixNearestPoint 1 !![a + b * Complex.I] = !![b * Complex.I] := by
   rw [ClosedSubgroup.fderiv_matrixNearestPoint_one_of_forall_mem hG]

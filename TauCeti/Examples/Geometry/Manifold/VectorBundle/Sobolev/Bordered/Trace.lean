@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Atlas.ClosedDisc
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition.Trace
 
+set_option doc.verso true
+
 /-!
 # The real trace condition at exponent two on the closed disc
 
 On the trivial complex line over the closed unit disc, the real trace domain at order one
-and exponent two contains the constant section `1`, and the constant section `i` fails
+and exponent two contains the constant section $`1`, and the constant section $`i` fails
 the condition. The chart frames are those of the trivial bundle. These checks use traces
 at the Sobolev exponent at which the order-one Morrey embedding does not give pointwise
 boundary values for every section.

@@ -9,6 +9,8 @@ import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Smooth
 
+set_option doc.verso true
+
 /-!
 # Smooth recognition of a nonconstant section
 

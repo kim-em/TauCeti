@@ -8,18 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle.MaslovIndex
 public import TauCeti.Examples.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle.CollarForm
 
+set_option doc.verso true
+
 /-!
 # The Maslov index of bundle pairs over the closed unit disc
 
 The closed unit disc is a compact Riemann surface with boundary the unit circle, whose Schottky
-double is the Riemann sphere. The trivial pair `(ℂʳ, ℝʳ)`, the case `k = 0` of the pairs
-`(ℂ, e^{ikθ/2}ℝ)` of the normalization axiom, has Maslov index `0`: its doubled bundle is the
-trivial bundle over the sphere. The Maslov index of a smooth bundle pair over the disc is
-independent of the choices made to give its doubled bundle a smooth structure: a collar form comes
-with an isomorphism to the pair commuting with conjugation over the circle, so it has the Maslov
-index of the pair (`TauCeti.FiniteRankBundleCore.maslovIndex_eq_of_iso`). Adding the trivial pair
-`(ℂᵐ, ℝᵐ)` as a direct summand to any bundle pair over the disc does not change its Maslov index,
-by the additivity axiom (`TauCeti.FiniteRankBundleCore.maslovIndex_whitneySum`).
+double is the Riemann sphere. The trivial pair $`(\mathbb{C}^r, \mathbb{R}^r)`, the case $`k = 0` of
+the pairs $`(\mathbb{C}, e^{ik\theta/2}\mathbb{R})` of the normalization axiom, has Maslov index
+$`0`: its doubled bundle is the trivial bundle over the sphere. The Maslov index of a smooth bundle
+pair over the disc is independent of the choices made to give its doubled bundle a smooth structure:
+a collar form comes with an isomorphism to the pair commuting with conjugation over the circle, so
+it has the Maslov index of the pair ({name}`TauCeti.FiniteRankBundleCore.maslovIndex_eq_of_iso`).
+Adding the trivial pair $`(\mathbb{C}^m, \mathbb{R}^m)` as a direct summand to any bundle pair over
+the disc does not change its Maslov index, by the additivity axiom
+({name}`TauCeti.FiniteRankBundleCore.maslovIndex_whitneySum`).
 -/
 
 public section

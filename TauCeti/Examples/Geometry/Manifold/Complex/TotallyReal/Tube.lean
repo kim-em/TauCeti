@@ -9,15 +9,17 @@ public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Manifold.Complex.TotallyReal.Tube
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean
 
-/-!
-# Regression examples: the `J`-normal tube of the real line in `ℂ`
+set_option doc.verso true
 
-For the inclusion of the real line into `ℂ`, with multiplication by `I` as almost complex
-structure (`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold`) and the Euclidean metric,
-the `J`-normal exponential sends the tangent vector `y` at `x` to `x + y I`, and its differential
-at the zero section sends the vertical vector `1` to `I`. So the tube is normalized: the length of
-a tangent vector of the real line is the distance travelled in the normal direction, which a
-reparametrization of the fibres, such as `y ↦ 2 y`, would change.
+/-!
+# Regression examples: the $`J`-normal tube of the real line in $`\mathbb{C}`
+
+For the inclusion of the real line into $`\mathbb{C}`, with multiplication by $`I` as almost complex
+structure ({name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold`) and the Euclidean metric,
+the $`J`-normal exponential sends the tangent vector $`y` at $`x` to $`x + y I`, and its
+differential at the zero section sends the vertical vector $`1` to $`I`. So the tube is normalized:
+the length of a tangent vector of the real line is the distance travelled in the normal direction,
+which a reparametrization of the fibres, such as $`y \mapsto 2 y`, would change.
 -/
 
 public section

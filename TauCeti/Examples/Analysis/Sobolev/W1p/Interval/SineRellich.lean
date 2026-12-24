@@ -8,30 +8,34 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Orthogonality
 import TauCeti.MeasureTheory.Function.Lp.Integral.L2NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rellich compactness on `(0, π)`: `sin (j x) / j` against `sin (j x)`
+# Rellich compactness on $`(0, \pi)`: $`\sin(j(x)) / j` against $`\sin(j(x))`
 
-Rellich's theorem says that a sequence bounded in `H¹(0, π)` has a subsequence converging in
-`L²(0, π)`. The two sequences of this file show what the hypothesis and the conclusion say.
+Rellich's theorem says that a sequence bounded in $`H^1(0, \pi)` has a subsequence converging in
+$`L^2(0, \pi)`. The two sequences of this file show what the hypothesis and the conclusion say.
 
-* **A sequence bounded in `H¹`.** For `j ≥ 1`, `u_j(x) = sin (j x) / j` lies in `H¹(0, π)` with
-  `‖u_j‖² = π / (2 j²)` and `‖u_j'‖² = ‖cos (j x)‖² = π / 2`
-  (`TauCeti.Examples.SineRellich.norm_value_sq_eq_and_norm_gradient_sq_eq`). So the sequence is
-  bounded in `H¹(0, π)`, and it converges to `0` in `L²(0, π)`
-  (`TauCeti.Examples.SineRellich.exists_tendsto_value_nhds_zero`), as Rellich predicts.
-* **A sequence bounded only in `L²`.** The sine modes `v_j(x) = sin (j x)` are orthogonal in
-  `L²(0, π)`, each of squared norm `π / 2`, so any two distinct modes with `j, k ≥ 1` are at
-  distance `‖v_j - v_k‖ = √π` (`TauCeti.Examples.SineRellich.norm_sub_sq_eq`). Hence no
-  subsequence is Cauchy, let alone convergent
-  (`TauCeti.Examples.SineRellich.not_cauchySeq_comp`). The `v_j = j u_j` are themselves values of
-  classes of `H¹(0, π)`, but their gradients `j cos (j x)` have squared norms `j² π / 2`, unbounded
-  in `j` (`TauCeti.Examples.SineRellich.exists_value_ae_eq_sin_and_not_cauchySeq`): the compactness
-  in Rellich's theorem genuinely uses the bound on the gradient.
+* *A sequence bounded in $`H^1`.* For $`j \ge 1`, $`u_j(x) = \sin(j(x)) / j` lies in $`H^1(0, \pi)`
+  with $`\|u_j\|^2 = \pi / (2 j^2)` and $`\|u_j'\|^2 = \|\cos(j x)\|^2 = \pi / 2`
+  ({forward}`TauCeti.Examples.SineRellich.norm_value_sq_eq_and_norm_gradient_sq_eq`). So the
+  sequence is bounded in $`H^1(0, \pi)`, and it converges to $`0` in $`L^2(0, \pi)`
+  ({forward}`TauCeti.Examples.SineRellich.exists_tendsto_value_nhds_zero`), as Rellich predicts.
+* *A sequence bounded only in $`L^2`.* The sine modes $`v_j(x) = \sin(j(x))` are orthogonal in
+  $`L^2(0, \pi)`, each of squared norm $`\pi / 2`, so any two distinct modes with $`j, k \ge 1` are
+  at distance $`\|v_j - v_k\| = \sqrt{\pi}`
+  ({forward}`TauCeti.Examples.SineRellich.norm_sub_sq_eq`). Hence no subsequence is Cauchy, let
+  alone convergent ({forward}`TauCeti.Examples.SineRellich.not_cauchySeq_comp`). The $`v_j = j u_j`
+  are themselves values of classes of $`H^1(0, \pi)`, but their gradients $`j \cos(j x)` have
+  squared norms $`j^2 \pi / 2`, unbounded in $`j`
+  ({forward}`TauCeti.Examples.SineRellich.exists_value_ae_eq_sin_and_not_cauchySeq`): the
+  compactness in Rellich's theorem genuinely uses the bound on the gradient.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 8.8 (Rellich–Kondrachov on an interval).
 -/
 
@@ -43,10 +47,10 @@ namespace TauCeti.Examples.SineRellich
 
 open W1p
 
-/-! ### The sequence `sin (j x) / j` -/
+/-! ### The sequence $`\sin(j(x)) / j` -/
 
-/-- For `j ≥ 1`, `sin (j x) / j` is the value of a class of `H¹(0, π)` whose weak gradient is
-`cos (j x)`. -/
+/-- For $`j \ge 1`, $`\sin(j(x)) / j` is the value of a class of $`H^1(0, \pi)` whose weak gradient
+is $`\cos(j(x))`. -/
 theorem exists_value_ae_eq_sin_div {j : ℕ} (hj : j ≠ 0) :
     ∃ u : W1p volume ⟨Ioo (0 : ℝ) π, isOpen_Ioo⟩ 2,
       value u =ᵐ[volume.restrict (Ioo 0 π)] (fun x => sin (j * x) / j) ∧
@@ -58,7 +62,8 @@ theorem exists_value_ae_eq_sin_div {j : ℕ} (hj : j ≠ 0) :
   exact (((hasDerivAt_id' x).const_mul (j : ℝ)).sin.div_const (j : ℝ)).deriv.trans
     (by field_simp)
 
-/-- For `j ≥ 1`, a class of `H¹(0, π)` with value `sin (j x) / j` has weak gradient `cos (j x)`. -/
+/-- For $`j \ge 1`, a class of $`H^1(0, \pi)` with value $`\sin(j(x)) / j` has weak gradient
+$`\cos(j(x))`. -/
 private theorem gradient_ae_eq_cos {j : ℕ} (hj : j ≠ 0)
     {u : W1p volume ⟨Ioo (0 : ℝ) π, isOpen_Ioo⟩ 2}
     (hv : value u =ᵐ[volume.restrict (Ioo 0 π)] (fun x => sin (j * x) / j)) :
@@ -66,8 +71,8 @@ private theorem gradient_ae_eq_cos {j : ℕ} (hj : j ≠ 0)
   obtain ⟨w, hw, hg⟩ := exists_value_ae_eq_sin_div hj
   rwa [W1p.ext_value (Lp.ext (hv.trans hw.symm))]
 
-/-- For `j ≥ 1`, a class of `H¹(0, π)` with value `sin (j x) / j`, hence with weak gradient
-`cos (j x)`, has `‖u‖² = π / (2 j²)` and `‖u'‖² = π / 2`. -/
+/-- For $`j \ge 1`, a class of $`H^1(0, \pi)` with value $`\sin(j(x)) / j`, hence with weak gradient
+$`\cos(j(x))`, has $`\|u\|^2 = \pi / (2 j^2)` and $`\|u'\|^2 = \pi / 2`. -/
 theorem norm_value_sq_eq_and_norm_gradient_sq_eq {j : ℕ} (hj : j ≠ 0)
     {u : W1p volume ⟨Ioo (0 : ℝ) π, isOpen_Ioo⟩ 2}
     (hv : value u =ᵐ[volume.restrict (Ioo 0 π)] (fun x => sin (j * x) / j)) :
@@ -82,9 +87,9 @@ theorem norm_value_sq_eq_and_norm_gradient_sq_eq {j : ℕ} (hj : j ≠ 0)
   rw [intervalIntegral.integral_div, h]
   field_simp
 
-/-- **The sequence `sin (j x) / j` converges in `L²`.** There are classes `u_j` of `H¹(0, π)`,
-`j ≥ 1`, with values `sin (j x) / j` and weak gradients `cos (j x)`, bounded in `H¹(0, π)` since
-`‖u_j'‖² = π / 2`, whose values converge to `0` in `L²(0, π)`. -/
+/-- *The sequence $`\sin(j(x)) / j` converges in $`L^2`.* There are classes $`u_j` of
+$`H^1(0, \pi)`, $`j \ge 1`, with values $`\sin(j(x)) / j` and weak gradients $`\cos(j(x))`, bounded
+in $`H^1(0, \pi)` since $`\|u_j'\|^2 = \pi / 2`, whose values converge to $`0` in $`L^2(0, \pi)`. -/
 theorem exists_tendsto_value_nhds_zero :
     ∃ u : ℕ → W1p volume ⟨Ioo (0 : ℝ) π, isOpen_Ioo⟩ 2,
       (∀ j ≠ 0, value (u j) =ᵐ[volume.restrict (Ioo 0 π)] (fun x => sin (j * x) / j) ∧
@@ -105,8 +110,9 @@ theorem exists_tendsto_value_nhds_zero :
 
 /-! ### The sine modes -/
 
-/-- **The sine modes are at distance `√π`.** In `L²(0, π)`, classes with values `sin (j x)` and
-`sin (k x)`, for distinct positive integers `j` and `k`, satisfy `‖v_j - v_k‖² = π`. -/
+/-- *The sine modes are at distance $`\sqrt{\pi}`.* In $`L^2(0, \pi)`, classes with values
+$`\sin(j(x))` and $`\sin(k(x))`, for distinct positive integers {lean}`j` and {lean}`k`, satisfy
+$`\|v_j - v_k\|^2 = \pi`. -/
 theorem norm_sub_sq_eq {j k : ℕ} (hj : j ≠ 0) (hk : k ≠ 0) (hjk : j ≠ k)
     {f g : Lp ℝ 2 (volume.restrict (Ioo (0 : ℝ) π))}
     (hf : f =ᵐ[volume.restrict (Ioo 0 π)] fun x => sin (j * x))
@@ -134,9 +140,9 @@ theorem norm_sub_sq_eq {j k : ℕ} (hj : j ≠ 0) (hk : k ≠ 0) (hjk : j ≠ k)
     intervalIntegral.integral_const_mul, hsq hj, hsq hk, hjk']
   ring
 
-/-- **No subsequence of the sine modes is Cauchy in `L²`.** If `v_j` has value `sin (j x)` in
-`L²(0, π)` for every `j`, then `j ↦ v_{φ j}` is not a Cauchy sequence for any strictly increasing
-`φ`. -/
+/-- *No subsequence of the sine modes is Cauchy in $`L^2`.* If $`v_j` has value $`\sin(j(x))` in
+$`L^2(0, \pi)` for every $`j`, then $`j \mapsto v_{\varphi j}` is not a Cauchy sequence for any
+strictly increasing {lean}`φ`. -/
 theorem not_cauchySeq_comp {v : ℕ → Lp ℝ 2 (volume.restrict (Ioo (0 : ℝ) π))}
     (hv : ∀ j, v j =ᵐ[volume.restrict (Ioo 0 π)] fun x => sin (j * x)) {φ : ℕ → ℕ}
     (hφ : StrictMono φ) : ¬ CauchySeq (v ∘ φ) := by
@@ -151,9 +157,9 @@ theorem not_cauchySeq_comp {v : ℕ → Lp ℝ 2 (volume.restrict (Ioo (0 : ℝ)
     ← Real.sqrt_sq (norm_nonneg _), norm_sub_sq_eq h₁ h₂ h₁₂ (hv _) (hv _)] at hd
   exact lt_irrefl _ hd
 
-/-- **The sine modes are values of classes with unbounded gradients.** There are classes `w_j` of
-`H¹(0, π)` with values `sin (j x)` whose gradients have squared norms `j² π / 2`, and no
-subsequence of their values is Cauchy in `L²(0, π)`. -/
+/-- *The sine modes are values of classes with unbounded gradients.* There are classes $`w_j` of
+$`H^1(0, \pi)` with values $`\sin(j(x))` whose gradients have squared norms $`j^2 \pi / 2`, and no
+subsequence of their values is Cauchy in $`L^2(0, \pi)`. -/
 theorem exists_value_ae_eq_sin_and_not_cauchySeq :
     ∃ w : ℕ → W1p volume ⟨Ioo (0 : ℝ) π, isOpen_Ioo⟩ 2,
       (∀ j, value (w j) =ᵐ[volume.restrict (Ioo 0 π)] fun x => sin (j * x)) ∧

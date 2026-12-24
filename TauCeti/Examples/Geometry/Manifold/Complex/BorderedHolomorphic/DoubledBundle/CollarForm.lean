@@ -8,14 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle.CollarForm
 public import TauCeti.Examples.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDouble.CollarProjection
 
+set_option doc.verso true
+
 /-!
 # Smooth doubled bundles over the Riemann sphere
 
 The closed unit disc is a compact Riemann surface with boundary the unit circle, and its Schottky
 double is a sphere. Every smooth bundle pair over the closed disc is isomorphic, compatibly with the
 real subbundles over the circle, to a smooth bundle pair whose doubled bundle over the sphere is
-smooth. This applies for instance to the pairs `(ℂ, e^{ikθ/2}ℝ)` of the normalization axiom of the
-Maslov index, once they are presented by a complex core real along the circle.
+smooth. This applies for instance to the pairs $`(\mathbb{C}, e^{ik\theta/2}\mathbb{R})` of the
+normalization axiom of the Maslov index, once they are presented by a complex core real along the
+circle.
 -/
 
 public section

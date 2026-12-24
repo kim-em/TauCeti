@@ -11,12 +11,14 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Mixed vertex and arrow capacity examples
 
 Consider two routes from a source to a sink. One route passes through a vertex of capacity
-`1 / 2`; the other is a direct arrow of capacity `1 / 3`. Sending both amounts gives a flow of
-value `5 / 6`. The intermediate vertex together with the direct arrow is a mixed separator of the
+$`1 / 2`; the other is a direct arrow of capacity $`1 / 3`. Sending both amounts gives a flow of
+value $`5 / 6`. The intermediate vertex together with the direct arrow is a mixed separator of the
 same weight. Weak duality therefore certifies both objects as optimal, and neither part of the
 separator is redundant.
 
@@ -43,7 +45,7 @@ instance {x y} : Subsingleton (Hom x y) := ⟨by
 
 noncomputable instance {x y} : Fintype (Hom x y) := Fintype.ofFinite _
 
-/-- The intermediate vertex has capacity `1 / 2`; terminal capacities are immaterial. -/
+/-- The intermediate vertex has capacity $`1 / 2`; terminal capacities are immaterial. -/
 def vertexCapacity : Fin 3 → ℚ
   | 1 => 1 / 2
   | _ => 0
@@ -64,8 +66,8 @@ private def sourceSinkPath : ArrowWalk Hom 0 2 :=
 private def viaMiddlePath : ArrowWalk Hom 0 2 :=
   sourceMiddlePath.cons Hom.middleSink
 
-/-- The arrow capacities, expressed as the sum of the three weighted one-arrow routes: `1 / 2`
-on the two-arrow route and `1 / 3` on the direct route. -/
+/-- The arrow capacities, expressed as the sum of the three weighted one-arrow routes: $`1 / 2`
+on the two-arrow route and $`1 / 3` on the direct route. -/
 noncomputable def capacity : Assignment Hom ℚ :=
   walkAssignment sourceMiddlePath (1 / 2) +
     walkAssignment middleSinkPath (1 / 2) + walkAssignment sourceSinkPath (1 / 3)
@@ -151,18 +153,18 @@ theorem flow_respectsVertexCapacity : flow.RespectsVertexCapacity vertexCapacity
       sourceSinkPath, ArrowWalk.vertices, Quiver.Path.vertices_cons]
   · exact (hv₂ rfl).elim
 
-/-- The explicit flow has value `5 / 6`. -/
+/-- The explicit flow has value $`5 / 6`. -/
 theorem flow_val : flow.val = 5 / 6 := by
   norm_num [BoundedFlow.val_def, flow, capacity, excessAt_add_apply, excessAt_walkAssignment]
 
-/-- The displayed mixed separator has the same weight `5 / 6` as the flow. -/
+/-- The displayed mixed separator has the same weight $`5 / 6` as the flow. -/
 theorem separator_weight :
     ∑ v ∈ ({1} : Finset (Fin 3)), vertexCapacity v +
         ∑ a ∈ separatorArrows, capacity a.2.2 = 5 / 6 := by
   norm_num [vertexCapacity, separatorArrows]
 
 /-- The rational example has an optimal mixed separator using both a vertex and an arrow.
-Every capacity-respecting flow has value at most `5 / 6`, and the displayed flow attains it. -/
+Every capacity-respecting flow has value at most $`5 / 6`, and the displayed flow attains it. -/
 theorem rational_optimal_mixed_separator :
     ({1} : Finset (Fin 3)).Nonempty ∧ separatorArrows.Nonempty ∧
       ¬IsMixedSeparator ∅ separatorArrows 0 2 ∧

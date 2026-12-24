@@ -8,16 +8,18 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Energy
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the size-weighted energy of a uniform hypergraph
 
-These examples compute box densities and the size-weighted energy of the complete `3`-uniform
+These examples compute box densities and the size-weighted energy of the complete $`3`-uniform
 hypergraph on three vertices, through public statements only. They check that the box of a
-repeated part keeps every ordered tuple in its denominator: only the `3! = 6` injective tuples
-among the `3³ = 27` tuples of the box `V × V × V` form an edge.
+repeated part keeps every ordered tuple in its denominator: only the $`3! = 6` injective tuples
+among the $`3^3 = 27` tuples of the box $`V \times V \times V` form an edge.
 
-* The box density of `V × V × V` is `6 / 27 = 2 / 9`, not `1`.
-* The partition into one part has energy `(2 / 9)² = 4 / 81`.
+* The box density of $`V \times V \times V` is $`6 / 27 = 2 / 9`, not $`1`.
+* The partition into one part has energy $`(2 / 9)^2 = 4 / 81`.
 -/
 
 open Finset TauCeti TauCeti.UniformHypergraph
@@ -26,8 +28,8 @@ public section
 
 namespace TauCeti.Examples.HypergraphEnergy
 
-/-- The box `V × V × V` of the complete `3`-uniform hypergraph on three vertices has density
-`2 / 9`: six of its twenty-seven ordered tuples have distinct entries. -/
+/-- The box $`V \times V \times V` of the complete $`3`-uniform hypergraph on three vertices has
+density $`2 / 9`: six of its twenty-seven ordered tuples have distinct entries. -/
 theorem boxDensity_complete_univ : (complete 3 (Fin 3)).boxDensity (fun _ ↦ univ) = 2 / 9 := by
   have h : #((complete 3 (Fin 3)).boxEdges fun _ ↦ univ) = 6 := by
     have hset : (complete 3 (Fin 3)).boxEdges (fun _ ↦ univ) =

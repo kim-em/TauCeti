@@ -10,29 +10,32 @@ public import Mathlib.Data.Fintype.Pi
 public import TauCeti.Combinatorics.SetFamily.Sunflower
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of sunflowers
 
-These examples exercise `Finset.IsSunflower` and the sunflower lemma
-`Finset.exists_isSunflower_of_lt_card`, which says that a family of more than `k! (p - 1) ^ k`
-sets with at most `k` elements each contains a sunflower with `p` members.
+These examples exercise {name}`Finset.IsSunflower` and the sunflower lemma
+{name}`Finset.exists_isSunflower_of_lt_card`, which says that a family of more than $`k! (p - 1)^k`
+sets with at most $`k` elements each contains a sunflower with $`p` members.
 
-* Three pairwise disjoint sets form a sunflower, with empty kernel, while the sets `{1, 2}`,
-  `{1, 3}`, `{2, 3}` do not: their pairwise intersections `{1}`, `{2}`, `{3}` differ.
-* The strict inequality in the lemma is needed. For `k = 1` and `p = 3` the family `{1}`, `{2}`
-  has `2 = 1! (3 - 1) ^ 1` members and no three members at all.
-* The bound is attained for `k = 1`. Sets with at most one element form a sunflower, since
-  distinct ones are disjoint, so with more than `p - 1` of them any `p` form a sunflower; and for
-  `p ≥ 1` the `p - 1 = 1! (p - 1) ^ 1` one-element sets `{0}, …, {p - 2}` have no `p` members at
-  all.
-* The transversals of disjoint blocks. The sets with one element in each of the blocks `{i} × α`
-  (`TauCeti.Examples.Sunflower.transversals`) number `n ^ k` for `k` blocks of `n` elements, and a
-  sunflower of at least two of them has at most `n` members
-  (`TauCeti.Examples.Sunflower.card_le_of_isSunflower_of_subset_transversals`). So `k` blocks of
-  `p - 1` elements give `(p - 1) ^ k` sets with `k` elements each and no sunflower with `p`
-  members, for `p ≥ 2`; for `k = 2` and `p = 3` these are four sets, below the bound
-  `2! (3 - 1) ^ 2 = 8`.
+* Three pairwise disjoint sets form a sunflower, with empty kernel, while the sets $`\{1, 2\}`,
+  $`\{1, 3\}`, $`\{2, 3\}` do not: their pairwise intersections $`\{1\}`, $`\{2\}`, $`\{3\}` differ.
+* The strict inequality in the lemma is needed. For $`k = 1` and $`p = 3` the family $`\{1\}`,
+  $`\{2\}` has $`2 = 1! (3 - 1)^1` members and no three members at all.
+* The bound is attained for $`k = 1`. Sets with at most one element form a sunflower, since distinct
+  ones are disjoint, so with more than $`p - 1` of them any $`p` form a sunflower; and for
+  $`p \ge 1` the $`p - 1 = 1! (p - 1)^1` one-element sets $`\{0\}, \ldots, \{p - 2\}` have no $`p`
+  members at all.
+* The transversals of disjoint blocks. The sets with one element in each of the blocks
+  $`\{i\} \times \alpha` ({forward}`TauCeti.Examples.Sunflower.transversals`) number $`n^k` for $`k`
+  blocks of $`n` elements, and a sunflower of at least two of them has at most $`n` members
+  ({forward}`TauCeti.Examples.Sunflower.card_le_of_isSunflower_of_subset_transversals`). So $`k`
+  blocks of $`p - 1` elements give $`(p - 1)^k` sets with $`k` elements each and no sunflower with
+  $`p` members, for $`p \ge 2`; for $`k = 2` and $`p = 3` these are four sets, below the bound
+  $`2! (3 - 1)^2 = 8`.
 
 ## References
 
@@ -112,8 +115,8 @@ section Transversals
 
 variable {ι α : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq α]
 
-/-- The transversal of the disjoint blocks `{i} × α` chosen by `f`: the set of the pairs
-`(i, f i)`, which has one element in each block. -/
+/-- The transversal of the disjoint blocks $`\{i\} \times \alpha` chosen by {lean}`f`: the set of
+the pairs $`(i, f(i))`, which has one element in each block. -/
 def transversal (f : ι → α) : Finset (ι × α) := univ.image fun i ↦ (i, f i)
 
 @[simp]
@@ -138,8 +141,8 @@ theorem card_transversal (f : ι → α) : #(transversal f) = Fintype.card ι :=
 variable [Fintype α]
 
 variable (ι α) in
-/-- The transversals of the disjoint blocks `{i} × α`, for `i : ι`: the sets with exactly one
-element in each block. -/
+/-- The transversals of the disjoint blocks $`\{i\} \times \alpha`, for $`i : \iota`: the sets with
+exactly one element in each block. -/
 def transversals : Finset (Finset (ι × α)) := univ.image transversal
 
 @[simp]
@@ -147,13 +150,13 @@ theorem mem_transversals {A : Finset (ι × α)} :
     A ∈ transversals ι α ↔ ∃ f : ι → α, transversal f = A := by
   simp [transversals]
 
-/-- With `k` blocks of `n` elements each there are `n ^ k` transversals. -/
+/-- With $`k` blocks of $`n` elements each there are $`n^k` transversals. -/
 @[simp]
 theorem card_transversals : #(transversals ι α) = Fintype.card α ^ Fintype.card ι := by
   rw [transversals, card_image_of_injective _ transversal_injective, card_univ, Fintype.card_fun]
 
-/-- A sunflower with at least two members, all of them transversals of blocks of `n` elements, has
-at most `n` members: two members that agree on a block have their common element of that block in
+/-- A sunflower with at least two members, all of them transversals of blocks of $`n` elements, has
+at most $`n` members: two members that agree on a block have their common element of that block in
 the kernel, so all members agree there, and distinct transversals cannot agree on every block. -/
 theorem card_le_of_isSunflower_of_subset_transversals {S : Finset (Finset (ι × α))}
     (hS : S.IsSunflower) (hSt : S ⊆ transversals ι α) (hS1 : 1 < #S) : #S ≤ Fintype.card α := by
@@ -186,8 +189,8 @@ theorem card_le_of_isSunflower_of_subset_transversals {S : Finset (Finset (ι ×
     rw [ha f hf, ha g hg]
   omega
 
-/-- The transversals of blocks of `p - 1` elements contain no sunflower with `p` members, for
-`p ≥ 2`. -/
+/-- The transversals of blocks of $`p - 1` elements contain no sunflower with {lean}`p` members, for
+$`p \ge 2`. -/
 theorem not_exists_isSunflower_subset_transversals {p : ℕ} (hp : 2 ≤ p)
     (hα : Fintype.card α = p - 1) :
     ¬∃ S ⊆ transversals ι α, #S = p ∧ S.IsSunflower := by

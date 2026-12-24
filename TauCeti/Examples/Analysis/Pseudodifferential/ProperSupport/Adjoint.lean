@@ -16,6 +16,8 @@ public import TauCeti.Analysis.Pseudodifferential.Kernel
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Checks of the explicit properly cut-off adjoint
 

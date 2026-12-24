@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Action.Mixing
 
+set_option doc.verso true
+
 /-!
 # Checks for mixing of actions along a filter
 
-Checks for `TauCeti.MixingAlong` and `TauCeti.WeakMixingSMul`.
+Checks for {name}`TauCeti.MixingAlong` and {name}`TauCeti.WeakMixingSMul`.
 
-* Mixing along `⊥` is vacuous (`TauCeti.mixingAlong_bot`), so the theorems deducing ergodicity
-  assume a nontrivial filter.
-* Mixing along the principal filter `pure m₀` of an invariant measure forces `μ(B) ∈ {0, 1}` for
-  every measurable `B`: testing `A = (m₀ • ·)⁻¹' B` gives `μ(B) = μ(B)²` by invariance. Since
-  `pure m₀` is nontrivial, such a probability measure is weakly mixing.
+* Mixing along {forward_lean}`(⊥ : Filter M)` is vacuous ({name}`TauCeti.mixingAlong_bot`), so the
+  theorems deducing ergodicity assume a nontrivial filter.
+* Mixing along the principal filter $`\operatorname{pure}(m_0)` of an invariant measure forces
+  $`\mu(B) \in \{0, 1\}` for every measurable $`B`: testing $`A = (m_0 \bullet \cdot)^{-1}(B)` gives
+  $`\mu(B) = \mu(B)^2` by invariance. Since $`\operatorname{pure}(m_0)` is nontrivial, such a
+  probability measure is weakly mixing.
 -/
 
 public section
@@ -30,8 +33,8 @@ variable {M X : Type*} [MeasurableSpace X] [SMul M X] {μ : Measure X}
 /-- Every action is mixing along `⊥`, whatever the measure. -/
 example : MixingAlong M X μ ⊥ := mixingAlong_bot
 
-/-- Mixing along the principal filter `pure m₀` of an invariant measure forces every measurable
-set to have real measure `0` or `1`. -/
+/-- Mixing along the principal filter $`\operatorname{pure}(m_0)` of an invariant measure forces
+every measurable set to have real measure $`0` or $`1`. -/
 theorem measureReal_eq_zero_or_one_of_mixingAlong_pure [MeasurableConstSMul M X]
     [SMulInvariantMeasure M X μ] {m₀ : M} (h : MixingAlong M X μ (pure m₀)) {B : Set X}
     (hB : MeasurableSet B) : μ.real B = 0 ∨ μ.real B = 1 := by

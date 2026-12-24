@@ -12,34 +12,41 @@ public import Mathlib.NumberTheory.Real.GoldenRatio
 import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.Analysis.Normed.Module.EigenlineIterate
 import TauCeti.Dynamics.CatMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverses and iterates of hyperbolic linear fixed points
 
-Checks of the inverse and iterate statements of `TauCeti.Dynamics.HyperbolicSet.Inverse` on two
-linear maps of `ℝ²` (the Euclidean plane `EuclideanSpace ℝ (Fin 2)`).
+Checks of the inverse and iterate statements of {module}`TauCeti.Dynamics.HyperbolicSet.Inverse` on
+two linear maps of $`\mathbb{R}^2` (the Euclidean plane {lean}`EuclideanSpace ℝ (Fin 2)`).
 
-* **The square of `diag(2, 1/2)`.** The fixed point `0` of `f = diag(2, 1/2)` has the hyperbolic
-  splitting `TauCeti.Examples.diagTwoHalfSplitting` with `E^s` the second axis, `E^u` the first,
-  `C = 1` and rate `1/2`. Its square `f² = diag(4, 1/4)`
-  (`TauCeti.Examples.diagCLE_four_quarter_eq_iterate_two`) has rate `1/4 = (1/2)²` and the same
-  subspaces (`TauCeti.Examples.diagTwoHalfSplitting_iterate_two_rate`,
-  `TauCeti.Examples.diagTwoHalfSplitting_iterate_two_stable`,
-  `TauCeti.Examples.diagTwoHalfSplitting_iterate_two_unstable`).
-* **The cat map and its inverse.** The cat map `A = (2 1; 1 1)` (`TauCeti.Examples.catCLE`, the
-  action of the integer matrix `TauCeti.catMap` on `ℝ²`) has inverse `A⁻¹ = (1 −1; −1 2)`
-  (`TauCeti.Examples.catCLE_symm_apply`). With the golden ratio `φ = (1 + √5)/2` and its
-  conjugate `ψ = (1 − √5)/2`, the eigenvalues of `A` are `φ² = (3 + √5)/2` and
-  `ψ² = (3 − √5)/2`, and the vectors `v₊ = (φ, 1)` and `v₋ = (ψ, 1)` satisfy `A v₊ = φ² v₊`,
-  `A v₋ = ψ² v₋`, `A⁻¹ v₊ = ψ² v₊` and `A⁻¹ v₋ = φ² v₋`
-  (`TauCeti.Examples.catCLE_vPlus`, `TauCeti.Examples.catCLE_vMinus`,
-  `TauCeti.Examples.catCLE_symm_vPlus`, `TauCeti.Examples.catCLE_symm_vMinus`): `A⁻¹` has the
-  same eigenlines, with the roles of the eigenvalues exchanged. The fixed point `0` is hyperbolic
-  for `A`, with `E^s = ℝ v₋`, `E^u = ℝ v₊`, `C = 1` and rate `ψ²`
-  (`TauCeti.Examples.catSplitting`); the splitting of `A⁻¹` exchanges the subspaces and keeps the
-  rate (`TauCeti.Examples.catSplitting_symm_stable`,
-  `TauCeti.Examples.catSplitting_symm_unstable`, `TauCeti.Examples.catSplitting_symm_rate`), and
-  `0` is a hyperbolic set of `A⁻¹` (`TauCeti.Examples.isHyperbolicSet_catCLE_symm`).
+* *The square of $`\operatorname{diag}(2, 1/2)`.* The fixed point $`0` of
+  $`f = \operatorname{diag}(2, 1/2)` has the hyperbolic splitting
+  {name}`TauCeti.Examples.diagTwoHalfSplitting` with $`E^s` the second axis, $`E^u` the first,
+  $`C = 1` and rate $`1/2`. Its square $`f^2 = \operatorname{diag}(4, 1/4)`
+  ({forward}`TauCeti.Examples.diagCLE_four_quarter_eq_iterate_two`) has rate $`1/4 = (1/2)^2` and
+  the same subspaces ({forward}`TauCeti.Examples.diagTwoHalfSplitting_iterate_two_rate`,
+  {forward}`TauCeti.Examples.diagTwoHalfSplitting_iterate_two_stable`,
+  {forward}`TauCeti.Examples.diagTwoHalfSplitting_iterate_two_unstable`).
+* *The cat map and its inverse.* The cat map $`A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}`
+  ({forward}`TauCeti.Examples.catCLE`, the action of the integer matrix {name}`TauCeti.catMap` on
+  $`\mathbb{R}^2`) has inverse $`A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}`
+  ({forward}`TauCeti.Examples.catCLE_symm_apply`). With the golden ratio
+  $`\varphi = (1 + \sqrt{5})/2` and its conjugate $`\psi = (1 - \sqrt{5})/2`, the eigenvalues of
+  $`A` are $`\varphi^2 = (3 + \sqrt{5})/2` and $`\psi^2 = (3 - \sqrt{5})/2`, and the vectors
+  $`v_+ = (\varphi, 1)` and $`v_- = (\psi, 1)` satisfy $`A v_+ = \varphi^2 v_+`,
+  $`A v_- = \psi^2 v_-`, $`A^{-1} v_+ = \psi^2 v_+` and $`A^{-1} v_- = \varphi^2 v_-`
+  ({forward}`TauCeti.Examples.catCLE_vPlus`, {forward}`TauCeti.Examples.catCLE_vMinus`,
+  {forward}`TauCeti.Examples.catCLE_symm_vPlus`, {forward}`TauCeti.Examples.catCLE_symm_vMinus`):
+  $`A^{-1}` has the same eigenlines, with the roles of the eigenvalues exchanged. The fixed point
+  $`0` is hyperbolic for $`A`, with $`E^s = \mathbb{R} v_-`, $`E^u = \mathbb{R} v_+`, $`C = 1` and
+  rate $`\psi^2` ({forward}`TauCeti.Examples.catSplitting`); the splitting of $`A^{-1}` exchanges
+  the subspaces and keeps the rate ({forward}`TauCeti.Examples.catSplitting_symm_stable`,
+  {forward}`TauCeti.Examples.catSplitting_symm_unstable`,
+  {forward}`TauCeti.Examples.catSplitting_symm_rate`), and $`0` is a hyperbolic set of $`A^{-1}`
+  ({forward}`TauCeti.Examples.isHyperbolicSet_catCLE_symm`).
 -/
 
 public section
@@ -52,9 +59,9 @@ open scoped Manifold goldenRatio
 
 namespace TauCeti.Examples
 
-/-! ### The square of `diag(2, 1/2)` -/
+/-! ## The square of $`\operatorname{diag}(2, 1/2)` -/
 
-/-- `diag(2, 1/2)² = diag(4, 1/4)`. -/
+/-- $`\operatorname{diag}(2, 1/2)^2 = \operatorname{diag}(4, 1/4)`. -/
 theorem diagCLE_four_quarter_eq_iterate_two :
     ⇑((diagCLE ![4, 1 / 4] (by intro i; fin_cases i <;> norm_num)).toContDiffDiffeomorph 1) =
       (⇑(diagTwoHalf.toContDiffDiffeomorph 1))^[2] := by
@@ -62,24 +69,26 @@ theorem diagCLE_four_quarter_eq_iterate_two :
   ext i
   fin_cases i <;> simp <;> ring
 
-/-- **Check: the square of `diag(2, 1/2)`.** The splitting of `f² = diag(4, 1/4)` obtained from
-that of `f` has rate `1/4 = (1/2)²`. -/
+/-- *Check: the square of $`\operatorname{diag}(2, 1/2)`.* The splitting of
+$`f^2 = \operatorname{diag}(4, 1/4)` obtained from that of $`f` has rate $`1/4 = (1/2)^2`. -/
 theorem diagTwoHalfSplitting_iterate_two_rate :
     (diagTwoHalfSplitting.iterate two_ne_zero diagCLE_four_quarter_eq_iterate_two).rate =
       1 / 4 := by
   rw [HyperbolicSplitting.iterate_rate, diagTwoHalfSplitting_rate]
   norm_num
 
-/-- **Check: the square of `diag(2, 1/2)`.** The splitting of `f² = diag(4, 1/4)` obtained from
-that of `f` has the same stable subspace, the second axis. -/
+/-- *Check: the square of $`\operatorname{diag}(2, 1/2)`.* The splitting of
+$`f^2 = \operatorname{diag}(4, 1/4)` obtained from that of $`f` has the same stable subspace, the
+second axis. -/
 theorem diagTwoHalfSplitting_iterate_two_stable :
     (diagTwoHalfSplitting.iterate two_ne_zero diagCLE_four_quarter_eq_iterate_two).stable =
       fun _ ↦ axisKer 0 := by
   funext x
   rw [HyperbolicSplitting.iterate_stable, stable_diagTwoHalf]
 
-/-- **Check: the square of `diag(2, 1/2)`.** The splitting of `f² = diag(4, 1/4)` obtained from
-that of `f` has the same unstable subspace, the first axis. -/
+/-- *Check: the square of $`\operatorname{diag}(2, 1/2)`.* The splitting of
+$`f^2 = \operatorname{diag}(4, 1/4)` obtained from that of $`f` has the same unstable subspace, the
+first axis. -/
 theorem diagTwoHalfSplitting_iterate_two_unstable :
     (diagTwoHalfSplitting.iterate two_ne_zero diagCLE_four_quarter_eq_iterate_two).unstable =
       fun _ ↦ axisKer 1 := by
@@ -88,8 +97,9 @@ theorem diagTwoHalfSplitting_iterate_two_unstable :
 
 /-! ### The cat map -/
 
-/-- The cat map `A = (2 1; 1 1)` as a continuous linear automorphism of `ℝ²`: the action of the
-integer matrix `TauCeti.catMap`, of determinant `1`, in the standard basis. -/
+/-- The cat map $`A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}` as a continuous linear
+automorphism of $`\mathbb{R}^2`: the action of the integer matrix {name}`TauCeti.catMap`, of
+determinant $`1`, in the standard basis. -/
 def catCLE : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (Matrix.toLinearEquiv (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis (catMap.map ((↑) : ℤ → ℝ))
     (by simp [← Int.cast_det, det_catMap])).toContinuousLinearEquiv
@@ -101,7 +111,8 @@ theorem catCLE_apply (x : EuclideanSpace ℝ (Fin 2)) :
   fin_cases i <;>
     simp [catCLE, catMap_def, Matrix.toLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
-/-- **Check: the inverse of the cat map** is `A⁻¹ = (1 −1; −1 2)`. -/
+/-- *Check: the inverse of the cat map* is
+$`A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}`. -/
 @[simp]
 theorem catCLE_symm_apply (x : EuclideanSpace ℝ (Fin 2)) :
     catCLE.symm x = !₂[x 0 - x 1, -x 0 + 2 * x 1] :=
@@ -109,13 +120,13 @@ theorem catCLE_symm_apply (x : EuclideanSpace ℝ (Fin 2)) :
     ext i
     fin_cases i <;> simp <;> ring
 
-/-- The expanding eigenvector `v₊ = (φ, 1)` of the cat map. -/
+/-- The expanding eigenvector $`v_+ = (\varphi, 1)` of the cat map. -/
 def vPlus : EuclideanSpace ℝ (Fin 2) := !₂[φ, 1]
 
-/-- The contracting eigenvector `v₋ = (ψ, 1)` of the cat map. -/
+/-- The contracting eigenvector $`v_- = (\psi, 1)` of the cat map. -/
 def vMinus : EuclideanSpace ℝ (Fin 2) := !₂[ψ, 1]
 
-/-- `A v₊ = φ² v₊`. -/
+/-- $`A v_+ = \varphi^2 v_+`. -/
 theorem catCLE_vPlus : catCLE vPlus = φ ^ 2 • vPlus := by
   ext i
   fin_cases i
@@ -123,7 +134,7 @@ theorem catCLE_vPlus : catCLE vPlus = φ ^ 2 • vPlus := by
     linear_combination -goldenRatio_sq
   · simp [vPlus]
 
-/-- `A v₋ = ψ² v₋`. -/
+/-- $`A v_- = \psi^2 v_-`. -/
 theorem catCLE_vMinus : catCLE vMinus = ψ ^ 2 • vMinus := by
   ext i
   fin_cases i
@@ -131,7 +142,8 @@ theorem catCLE_vMinus : catCLE vMinus = ψ ^ 2 • vMinus := by
     linear_combination -goldenConj_sq
   · simp [vMinus]
 
-/-- **Check: `A⁻¹ v₊ = ψ² v₊`**: the expanding eigenline of `A` is contracting for `A⁻¹`. -/
+/-- *Check: $`A^{-1} v_+ = \psi^2 v_+`*: the expanding eigenline of $`A` is contracting for
+$`A^{-1}`. -/
 theorem catCLE_symm_vPlus : catCLE.symm vPlus = ψ ^ 2 • vPlus := by
   ext i
   fin_cases i
@@ -140,7 +152,8 @@ theorem catCLE_symm_vPlus : catCLE.symm vPlus = ψ ^ 2 • vPlus := by
   · simp [vPlus]
     linear_combination -goldenRatio_add_goldenConj
 
-/-- **Check: `A⁻¹ v₋ = φ² v₋`**: the contracting eigenline of `A` is expanding for `A⁻¹`. -/
+/-- *Check: $`A^{-1} v_- = \varphi^2 v_-`*: the contracting eigenline of $`A` is expanding for
+$`A^{-1}`. -/
 theorem catCLE_symm_vMinus : catCLE.symm vMinus = φ ^ 2 • vMinus := by
   ext i
   fin_cases i
@@ -149,7 +162,7 @@ theorem catCLE_symm_vMinus : catCLE.symm vMinus = φ ^ 2 • vMinus := by
   · simp [vMinus]
     linear_combination -goldenRatio_add_goldenConj
 
-/-- The lines `ℝ v₋` and `ℝ v₊` are complementary in `ℝ²`. -/
+/-- The lines $`\mathbb{R} v_-` and $`\mathbb{R} v_+` are complementary in $`\mathbb{R}^2`. -/
 theorem isCompl_span_vMinus_vPlus : IsCompl (ℝ ∙ vMinus) (ℝ ∙ vPlus) := by
   have h5 : √5 ≠ 0 := by positivity
   refine ⟨Submodule.disjoint_def.2 fun x h₁ h₂ ↦ ?_,
@@ -174,8 +187,8 @@ theorem isCompl_span_vMinus_vPlus : IsCompl (ℝ ∙ vMinus) (ℝ ∙ vPlus) := 
     · simp [vPlus, vMinus]
       linear_combination x 1 * (√5)⁻¹ * goldenRatio_sub_goldenConj + x 1 * mul_inv_cancel₀ h5
 
-/-- **The hyperbolic splitting of the cat map** at its fixed point `0`: `E^s = ℝ v₋`,
-`E^u = ℝ v₊`, `C = 1` and rate `ψ²`. -/
+/-- *The hyperbolic splitting of the cat map* at its fixed point $`0`: $`E^s = \mathbb{R} v_-`,
+$`E^u = \mathbb{R} v_+`, $`C = 1` and rate $`\psi^2`. -/
 def catSplitting :
     HyperbolicSplitting 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (catCLE.toContDiffDiffeomorph 1) {0} :=
   catCLE.hyperbolicSplittingSingletonZero isCompl_span_vMinus_vPlus
@@ -211,23 +224,23 @@ theorem catSplitting_unstable (x : ({0} : Set (EuclideanSpace ℝ (Fin 2)))) :
     catSplitting.unstable x = ℝ ∙ vPlus := by
   rw [catSplitting, ContinuousLinearEquiv.hyperbolicSplittingSingletonZero_unstable]
 
-/-- **Check: the inverse of the cat map** has the splitting with `E^s` and `E^u` exchanged: its
-stable line is `ℝ v₊`. -/
+/-- *Check: the inverse of the cat map* has the splitting with $`E^s` and $`E^u` exchanged: its
+stable line is $`\mathbb{R} v_+`. -/
 theorem catSplitting_symm_stable (x : ({0} : Set (EuclideanSpace ℝ (Fin 2)))) :
     (catSplitting.symm (by simp [MapsTo])).stable x = ℝ ∙ vPlus := by
   rw [HyperbolicSplitting.symm_stable, catSplitting_unstable]
 
-/-- **Check: the inverse of the cat map** has the splitting with `E^s` and `E^u` exchanged: its
-unstable line is `ℝ v₋`. -/
+/-- *Check: the inverse of the cat map* has the splitting with $`E^s` and $`E^u` exchanged: its
+unstable line is $`\mathbb{R} v_-`. -/
 theorem catSplitting_symm_unstable (x : ({0} : Set (EuclideanSpace ℝ (Fin 2)))) :
     (catSplitting.symm (by simp [MapsTo])).unstable x = ℝ ∙ vMinus := by
   rw [HyperbolicSplitting.symm_unstable, catSplitting_stable]
 
-/-- **Check: the inverse of the cat map** has the same rate `ψ²` as the cat map. -/
+/-- *Check: the inverse of the cat map* has the same rate $`\psi^2` as the cat map. -/
 theorem catSplitting_symm_rate : (catSplitting.symm (by simp [MapsTo])).rate = ψ ^ 2 := by
   rw [HyperbolicSplitting.symm_rate, catSplitting_rate]
 
-/-- The fixed point `0` is a hyperbolic set of the inverse of the cat map. -/
+/-- The fixed point $`0` is a hyperbolic set of the inverse of the cat map. -/
 theorem isHyperbolicSet_catCLE_symm :
     IsHyperbolicSet 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (catCLE.toContDiffDiffeomorph 1).symm {0} :=
   (catCLE.isHyperbolicSet_singleton_zero_of_hyperbolicSplitting catSplitting).symm

@@ -8,11 +8,13 @@ module
 import TauCeti.GroupTheory.SpecificGroups.MotionGroup.Complex
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Values
 
+set_option doc.verso true
+
 /-!
 # Quarter turns and translations in the plane
 
 These examples fix the sign and order conventions in the polar product law of
-Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
+Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
 §4.1.1 (4). A quarter turn in the first factor redirects the second translation,
 whereas a quarter turn in the second factor leaves the combined translation unchanged.
 -/

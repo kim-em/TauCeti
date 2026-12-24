@@ -6,44 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Annulus.PoincareBirkhoffLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: rigid rotations of the annulus and the boundary twist
 
-The strict annulus fixed-point theorem (the Poincaré–Birkhoff theorem) asks of a lift `F` of an
-area-preserving diffeomorphism of the annulus `(ℝ / ℤ) × [0, 1]` that it displace the two boundary
-circles strictly in opposite directions (`TauCeti.IsPoincareBirkhoffLift`). This file shows that
-this hypothesis cannot be dropped.
+The strict annulus fixed-point theorem (the Poincaré–Birkhoff theorem) asks of a lift $`F` of an
+area-preserving diffeomorphism of the annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` that it
+displace the two boundary circles strictly in opposite directions
+({name}`TauCeti.IsPoincareBirkhoffLift`). This file shows that this hypothesis cannot be dropped.
 
-The rigid rotation `R_α(x, y) = (x + α, y)` of the strip `ℝ × [0, 1]`
-(`TauCeti.Examples.Annulus.rigidRotation`) is the lift of the rotation of the annulus by `α`. It
-satisfies every other clause of `TauCeti.IsPoincareBirkhoffLift` for the standard area form
-`dx ∧ dy`: it is a smooth diffeomorphism of the plane with smooth inverse, maps the strip onto
-itself, commutes with the deck translation `(x, y) ↦ (x + 1, y)`, has Jacobian determinant `1`, and
-preserves both boundary lines. But it displaces both boundary lines by the same amount `α`, so it
-is a Poincaré–Birkhoff lift for no density and no `α`
-(`TauCeti.Examples.Annulus.not_isPoincareBirkhoffLift_rigidRotation`).
+The rigid rotation $`R_{\alpha}(x, y) = (x + \alpha, y)` of the strip $`\mathbb{R} \times [0, 1]`
+({forward}`TauCeti.Examples.Annulus.rigidRotation`) is the lift of the rotation of the annulus by
+$`\alpha`. It satisfies every other clause of {name}`TauCeti.IsPoincareBirkhoffLift` for the
+standard area form $`dx \land dy`: it is a smooth diffeomorphism of the plane with smooth inverse,
+maps the strip onto itself, commutes with the deck translation $`(x, y) \mapsto (x + 1, y)`, has
+Jacobian determinant $`1`, and preserves both boundary lines. But it displaces both boundary lines
+by the same amount $`\alpha`, so it is a Poincaré–Birkhoff lift for no density and no $`\alpha`
+({forward}`TauCeti.Examples.Annulus.not_isPoincareBirkhoffLift_rigidRotation`).
 
-For `α` not an integer the rotation of the annulus has no fixed point at all: no point `p` of the
-plane satisfies `R_α p = p + (n, 0)` for an integer `n`
-(`TauCeti.Examples.Annulus.rigidRotation_eq_add_iff`), so no lift of the rotation has a fixed point.
-For `α = 1 / 4`, both boundary circles turn a quarter of the way in the same direction and there
-is no fixed point (`TauCeti.Examples.Annulus.rigidRotation_quarter_ne_add`), whereas the
-Poincaré–Birkhoff theorem gives every Poincaré–Birkhoff lift two fixed points in the fundamental
-domain `[0, 1) × (0, 1)`.
+For $`\alpha` not an integer the rotation of the annulus has no fixed point at all: no point $`p` of
+the plane satisfies $`R_{\alpha} p = p + (n, 0)` for an integer $`n`
+({forward}`TauCeti.Examples.Annulus.rigidRotation_eq_add_iff`), so no lift of the rotation has a
+fixed point. For $`\alpha = 1 / 4`, both boundary circles turn a quarter of the way in the same
+direction and there is no fixed point
+({forward}`TauCeti.Examples.Annulus.rigidRotation_quarter_ne_add`), whereas the Poincaré–Birkhoff
+theorem gives every Poincaré–Birkhoff lift two fixed points in the fundamental domain
+$`[0, 1) \times (0, 1)`.
 
 ## Main results
 
-* `TauCeti.Examples.Annulus.not_isPoincareBirkhoffLift_rigidRotation`: a rigid rotation is never a
-  Poincaré–Birkhoff lift.
-* `TauCeti.Examples.Annulus.rigidRotation_eq_add_iff`: a point is moved by an integer translation
-  `(n, 0)` exactly when the angle of rotation is `n`.
-* `TauCeti.Examples.Annulus.rigidRotation_quarter_ne_add`: the quarter rotation, which preserves
-  area and both boundary circles, moves every point of the annulus.
+* {forward}`TauCeti.Examples.Annulus.not_isPoincareBirkhoffLift_rigidRotation`: a rigid rotation is
+  never a Poincaré–Birkhoff lift.
+* {forward}`TauCeti.Examples.Annulus.rigidRotation_eq_add_iff`: a point is moved by an integer
+  translation $`(n, 0)` exactly when the angle of rotation is $`n`.
+* {forward}`TauCeti.Examples.Annulus.rigidRotation_quarter_ne_add`: the quarter rotation, which
+  preserves area and both boundary circles, moves every point of the annulus.
 
 ## References
 
-* P. Le Calvez and J. Wang, *Some remarks on the Poincaré–Birkhoff theorem*, Proc. Amer. Math.
+* P. Le Calvez and J. Wang, _Some remarks on the Poincaré–Birkhoff theorem_, Proc. Amer. Math.
   Soc. 138 (2010), 703–715, Theorem 1.
 -/
 
@@ -56,8 +60,9 @@ open scoped ContDiff
 
 namespace TauCeti.Examples.Annulus
 
-/-- The rigid rotation `(x, y) ↦ (x + α, y)` of the plane, the lift to the strip `ℝ × [0, 1]` of the
-rotation of the annulus `(ℝ / ℤ) × [0, 1]` by `α`. -/
+/-- The rigid rotation $`(x, y) \mapsto (x + \alpha, y)` of the plane, the lift to the strip
+$`\mathbb{R} \times [0, 1]` of the rotation of the annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` by {lean}`α`. -/
 def rigidRotation (α : ℝ) : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) :=
   (Homeomorph.addRight ((α, 0) : ℝ × ℝ)).toOpenPartialHomeomorph
 
@@ -73,11 +78,11 @@ theorem rigidRotation_symm_apply (α : ℝ) (p : ℝ × ℝ) :
   rw [eq_comm, (rigidRotation α).eq_symm_apply (by simp [rigidRotation]) (by simp [rigidRotation]),
     rigidRotation_apply, sub_add_cancel]
 
-/-- A rigid rotation is the translation by `(α, 0)`. -/
+/-- A rigid rotation is the translation by $`(\alpha, 0)`. -/
 theorem coe_rigidRotation (α : ℝ) : ⇑(rigidRotation α) = (· + ((α, 0) : ℝ × ℝ)) := by
   ext <;> simp
 
-/-- The inverse of a rigid rotation is the translation by `-(α, 0)`. -/
+/-- The inverse of a rigid rotation is the translation by $`-(\alpha, 0)`. -/
 theorem coe_rigidRotation_symm (α : ℝ) : ⇑(rigidRotation α).symm = (· - ((α, 0) : ℝ × ℝ)) := by
   ext <;> simp
 
@@ -99,8 +104,8 @@ theorem contDiff_rigidRotation_symm (α : ℝ) : ContDiff ℝ ∞ (rigidRotation
   rw [coe_rigidRotation_symm]
   fun_prop
 
-/-- A rigid rotation maps every horizontal band `ℝ × s`, such as the strip and its boundary lines,
-onto itself. -/
+/-- A rigid rotation maps every horizontal band $`\mathbb{R} \times s`, such as the strip and its
+boundary lines, onto itself. -/
 theorem image_rigidRotation_univ_prod (α : ℝ) (s : Set ℝ) :
     rigidRotation α '' (univ ×ˢ s) = univ ×ˢ s := by
   ext ⟨x, y⟩
@@ -108,7 +113,7 @@ theorem image_rigidRotation_univ_prod (α : ℝ) (s : Set ℝ) :
     Prod.exists]
   exact ⟨fun ⟨_, _, hb, _, hy⟩ ↦ hy ▸ hb, fun hy ↦ ⟨x - α, y, hy, by ring, rfl⟩⟩
 
-/-- A rigid rotation commutes with the deck translation `(x, y) ↦ (x + 1, y)`. -/
+/-- A rigid rotation commutes with the deck translation $`(x, y) \mapsto (x + 1, y)`. -/
 theorem rigidRotation_add_fst (α : ℝ) (p : ℝ × ℝ) :
     rigidRotation α (p + (1, 0)) = rigidRotation α p + (1, 0) := by
   ext <;> simp [add_right_comm]
@@ -119,19 +124,20 @@ theorem fderiv_rigidRotation (α : ℝ) (p : ℝ × ℝ) :
     fderiv ℝ (rigidRotation α) p = ContinuousLinearMap.id ℝ (ℝ × ℝ) := by
   rw [coe_rigidRotation, fderiv_add_const, fderiv_fun_id]
 
-/-- A rigid rotation preserves the area form `dx ∧ dy`: its Jacobian determinant is `1`. -/
+/-- A rigid rotation preserves the area form $`dx \land dy`: its Jacobian determinant is $`1`. -/
 theorem det_fderiv_rigidRotation (α : ℝ) (p : ℝ × ℝ) :
     (fderiv ℝ (rigidRotation α) p).det = 1 := by
   rw [fderiv_rigidRotation, ContinuousLinearMap.det, ContinuousLinearMap.coe_id, LinearMap.det_id]
 
 /-- A rigid rotation moves every point, in particular every point of the two boundary lines of the
-strip, by `α` in the first coordinate: it displaces both boundary circles in the same direction. -/
+strip, by {lean}`α` in the first coordinate: it displaces both boundary circles in the same
+direction. -/
 theorem fst_rigidRotation_sub (α : ℝ) (p : ℝ × ℝ) : (rigidRotation α p).1 - p.1 = α := by
   simp
 
-/-- **A rigid rotation is not a Poincaré–Birkhoff lift.** It displaces the lower boundary line by
-`α`, which a Poincaré–Birkhoff lift needs negative, and the upper one by `α`, which it needs
-positive. This holds for every density `ρ`. -/
+/-- *A rigid rotation is not a Poincaré–Birkhoff lift.* It displaces the lower boundary line by
+{lean}`α`, which a Poincaré–Birkhoff lift needs negative, and the upper one by {lean}`α`, which it
+needs positive. This holds for every density {lean}`ρ`. -/
 theorem not_isPoincareBirkhoffLift_rigidRotation (ρ : ℝ × ℝ → ℝ) (α : ℝ) :
     ¬ IsPoincareBirkhoffLift ρ (rigidRotation α) := fun hF ↦ by
   have h₀ := hF.fst_apply_mk_zero_lt 0
@@ -139,21 +145,22 @@ theorem not_isPoincareBirkhoffLift_rigidRotation (ρ : ℝ × ℝ → ℝ) (α :
   simp only [rigidRotation_apply, zero_add] at h₀ h₁
   exact lt_asymm h₀ h₁
 
-/-- A rigid rotation by `α` moves a point `p` of the plane to its translate `p + (n, 0)` by an
-integer `n`, which has the same image in the annulus, exactly when `α = n`. So for `α` not an
-integer, the rotation of the annulus by `α` fixes no point. -/
+/-- A rigid rotation by {lean}`α` moves a point {lean}`p` of the plane to its translate
+$`p + (n, 0)` by an integer {lean}`n`, which has the same image in the annulus, exactly when
+$`\alpha = n`. So for {lean}`α` not an integer, the rotation of the annulus by {lean}`α` fixes no
+point. -/
 theorem rigidRotation_eq_add_iff {p : ℝ × ℝ} {n : ℤ} :
     rigidRotation α p = p + ((n : ℝ), 0) ↔ α = n := by
   simp [Prod.ext_iff]
 
-/-- A rigid rotation by `α ≠ 0` has no fixed point in the plane. -/
+/-- A rigid rotation by $`\alpha \ne 0` has no fixed point in the plane. -/
 theorem rigidRotation_ne_self (hα : α ≠ 0) (p : ℝ × ℝ) : rigidRotation α p ≠ p := by
   simpa [Prod.ext_iff] using hα
 
-/-- **The opposite boundary twist cannot be dropped from the Poincaré–Birkhoff theorem.** The
+/-- *The opposite boundary twist cannot be dropped from the Poincaré–Birkhoff theorem.* The
 rotation of the annulus by a quarter turn preserves the area form and both boundary circles, but
 it turns both boundary circles in the same direction, and it fixes no point of the annulus: no
-point `p` of the plane is moved to an integer translate `p + (n, 0)`. -/
+point {lean}`p` of the plane is moved to an integer translate $`p + (n, 0)`. -/
 theorem rigidRotation_quarter_ne_add (p : ℝ × ℝ) (n : ℤ) :
     rigidRotation 4⁻¹ p ≠ p + ((n : ℝ), 0) := by
   rw [Ne, rigidRotation_eq_add_iff]

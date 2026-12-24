@@ -8,11 +8,15 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.ElementaryDivisors
 import TauCeti.LinearAlgebra.Matrix.Determinant.FromBlocks
 
+set_option doc.verso true
+
 /-!
 # Types of integral alternating forms: examples
 
-The alternating form on `ℤ⁴ = ℤ^(Fin 2 ⊕ Fin 2)` with matrix `[[0, D], [-D, 0]]`,
-`D = diag(1, 2)`, is nondegenerate of type `(1, 2)`, and its determinant is `4 = (1 · 2)²`.
+The alternating form on
+$`\mathbb{Z}^4 = \mathbb{Z}^{\operatorname{Fin} 2 \oplus \operatorname{Fin} 2}` with matrix
+$`[[0, D], [-D, 0]]`, $`D = \operatorname{diag}(1, 2)`, is nondegenerate of type $`(1, 2)`, and its
+determinant is $`4 = (1 \cdot 2)^2`.
 -/
 
 public section
@@ -21,11 +25,11 @@ open Matrix Module LinearMap
 
 namespace TauCeti.PolarizationTypeExamples
 
-/-- The matrix `[[0, D], [-D, 0]]` with `D = diag(1, 2)`. -/
+/-- The matrix $`[[0, D], [-D, 0]]` with $`D = \operatorname{diag}(1, 2)`. -/
 abbrev typeOneTwo : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ :=
   fromBlocks 0 (diagonal ![1, 2]) (-diagonal ![1, 2]) 0
 
-/-- The form of `typeOneTwo` is alternating. -/
+/-- The form of {name}`typeOneTwo` is alternating. -/
 theorem isAlt_typeOneTwo : (Matrix.toBilin' typeOneTwo).IsAlt := fun x ↦ by
   simp only [Matrix.toBilin'_apply', dotProduct, mulVec, Fintype.sum_sum_type, Fin.sum_univ_two,
     fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁, fromBlocks_apply₂₂,
@@ -33,16 +37,16 @@ theorem isAlt_typeOneTwo : (Matrix.toBilin' typeOneTwo).IsAlt := fun x ↦ by
   simp
   ring
 
-/-- The determinant of `typeOneTwo` is `4`. -/
+/-- The determinant of {name}`typeOneTwo` is $`4`. -/
 theorem det_typeOneTwo : typeOneTwo.det = 4 := by
   rw [det_fromBlocks_zero₁₁_zero₂₂, det_neg, det_diagonal]
   simp [Fin.prod_univ_two]
 
-/-- The form of `typeOneTwo` is nondegenerate. -/
+/-- The form of {name}`typeOneTwo` is nondegenerate. -/
 theorem nondegenerate_typeOneTwo : (Matrix.toBilin' typeOneTwo).Nondegenerate :=
   BilinForm.nondegenerate_toBilin'_of_det_ne_zero' _ (by rw [det_typeOneTwo]; decide)
 
-/-- `ℤ⁴` has half-rank `2`. -/
+/-- $`\mathbb{Z}^4` has half-rank $`2`. -/
 theorem finrank_div_two : finrank ℤ (Fin 2 ⊕ Fin 2 → ℤ) / 2 = 2 := by
   simp
 

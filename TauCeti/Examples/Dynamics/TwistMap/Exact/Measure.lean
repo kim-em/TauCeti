@@ -8,15 +8,17 @@ module
 public import TauCeti.Dynamics.TwistMap.Exact.Measure
 public import TauCeti.Examples.Dynamics.TwistMap.Exact.Area
 
-/-!
-# Exact monotone twist maps preserve `ρ dx dy`: checks
+set_option doc.verso true
 
-Checks for `TauCeti.IsExactForPrimitive.map_withDensity_eq_self`, for the primitive
-`λ = y dx` (`ρ = 1`) on the plane (`J = ℝ`): the standard map
-`(x, y) ↦ (x + y + ε sin 2πx, y + ε sin 2πx)`, a monotone twist map
-(`TauCeti.isMonotoneTwistMap_standardMap`) exact for `y dx`
-(`TauCeti.Examples.ExactTwistMap.isExactForPrimitive_standardMap`), preserves Lebesgue measure
-on `ℝ²`, for every `ε`.
+/-!
+# Exact monotone twist maps preserve $`\rho dx dy`: checks
+
+Checks for {name}`TauCeti.IsExactForPrimitive.map_withDensity_eq_self`, for the primitive
+$`\lambda = y\,dx` ($`\rho = 1`) on the plane ($`J = \mathbb{R}`): the standard map
+$`(x, y) \mapsto (x + y + \varepsilon \sin 2\pi x, y + \varepsilon \sin 2\pi x)`, a monotone twist
+map ({name}`TauCeti.isMonotoneTwistMap_standardMap`) exact for $`y\,dx`
+({name}`TauCeti.Examples.ExactTwistMap.isExactForPrimitive_standardMap`), preserves Lebesgue measure
+on $`\mathbb{R}^2`, for every $`\varepsilon`.
 -/
 
 public section
@@ -27,8 +29,8 @@ open Set MeasureTheory TauCeti.Examples.ExactTwistMap TauCeti.Examples.TwistMapE
 
 namespace TauCeti.Examples.TwistMapExactMeasure
 
-/-- The standard map preserves Lebesgue measure on `ℝ²`, for every `ε`, because it is an exact
-monotone twist map for `y dx`. -/
+/-- The standard map preserves Lebesgue measure on $`\mathbb{R}^2`, for every {lean}`ε`, because it
+is an exact monotone twist map for $`y\,dx`. -/
 theorem measurePreserving_standardMap (ε : ℝ) :
     MeasurePreserving (standardMap ε) volume volume := by
   have hF := isMonotoneTwistMap_standardMap ε

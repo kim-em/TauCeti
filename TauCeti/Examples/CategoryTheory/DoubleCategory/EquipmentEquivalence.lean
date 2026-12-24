@@ -12,42 +12,49 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Instances
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Terminal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Flat
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Strict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A double category equivalent to the terminal one that is not an equipment
 
-For a type `α`, `CodiscreteTightDouble α` is the strict pseudo double category whose tight
-category is the codiscrete category on `α` (exactly one tight arrow between any two objects),
-whose only loose arrows are the loose identities, and which has exactly one cell for each
-boundary that has a loose arrow on top and bottom. Every hom-category of `DblCat` into it has
-exactly one morphism between any two pseudo double functors, and for `α : Type` it is equivalent
-in `DblCat` to the terminal double category exactly when `α` is inhabited.
+For a type $`\alpha`, {forward_lean (ns := TauCeti.CodiscreteTightDouble)}`CodiscreteTightDouble α`
+is the strict pseudo double category whose tight category is the codiscrete category on $`\alpha`
+(exactly one tight arrow between any two objects), whose only loose arrows are the loose identities,
+and which has exactly one cell for each boundary that has a loose arrow on top and bottom. Every
+hom-category of {forward_lean (ns := TauCeti.CodiscreteTightDouble)}`DblCat` into it has exactly one
+morphism between any two pseudo double functors, and for $`\alpha : \mathrm{Type}` it is equivalent
+in {forward_lean (ns := TauCeti.CodiscreteTightDouble)}`DblCat` to the terminal double category
+exactly when $`\alpha` is inhabited.
 
-A tight arrow `a ⟶ b` has a companion or a conjoint only when `a = b`, since a companion is a
-loose arrow from `a` to `b`. So `CodiscreteTightDouble α` is an equipment exactly when `α` is a
-subsingleton. For `α = Bool` this shows that the equipment property is not invariant under
-equivalence of pseudo double categories: the terminal double category is an equipment, while
-the equivalent `CodiscreteTightDouble Bool` is not, because its tight isomorphism between the
-two objects has no companion.
+A tight arrow $`a \longrightarrow b` has a companion or a conjoint only when $`a = b`, since a
+companion is a loose arrow from $`a` to $`b`. So
+{forward_lean (ns := TauCeti.CodiscreteTightDouble)}`CodiscreteTightDouble α` is an equipment
+exactly when $`\alpha` is a subsingleton. For {forward_lean}`α = Bool` this shows that the equipment
+property is not invariant under equivalence of pseudo double categories: the terminal double
+category is an equipment, while the equivalent
+{forward_lean (ns := TauCeti.CodiscreteTightDouble)}`CodiscreteTightDouble Bool` is not, because its
+tight isomorphism between the two objects has no companion.
 
 ## Main declarations
 
-* `TauCeti.CodiscreteTightDouble`: the pseudo double category described above.
-* `TauCeti.CodiscreteTightDouble.equivalenceTerminal` and
-  `TauCeti.CodiscreteTightDouble.nonempty_equivalence_terminal_iff`: its equivalence with the
-  terminal double category in `DblCat`.
-* `TauCeti.CodiscreteTightDouble.nonempty_companion_iff_eq` and
-  `TauCeti.CodiscreteTightDouble.nonempty_conjoint_iff_eq`: a tight arrow has a companion, or a
-  conjoint, iff its source and target are equal.
-* `TauCeti.CodiscreteTightDouble.isEquipment_iff_subsingleton`: it is an equipment iff `α` is a
-  subsingleton.
-* `TauCeti.DblCat.exists_equivalence_isEquipment_not_isEquipment`: being an equipment is not
-  invariant under equivalence in `DblCat`.
+* {forward}`TauCeti.CodiscreteTightDouble`: the pseudo double category described above.
+* {forward}`TauCeti.CodiscreteTightDouble.equivalenceTerminal` and
+  {forward}`TauCeti.CodiscreteTightDouble.nonempty_equivalence_terminal_iff`: its equivalence with
+  the terminal double category in {forward_lean (ns := TauCeti.CodiscreteTightDouble)}`DblCat`.
+* {forward}`TauCeti.CodiscreteTightDouble.nonempty_companion_iff_eq` and
+  {forward}`TauCeti.CodiscreteTightDouble.nonempty_conjoint_iff_eq`: a tight arrow has a companion,
+  or a conjoint, iff its source and target are equal.
+* {forward}`TauCeti.CodiscreteTightDouble.isEquipment_iff_subsingleton`: it is an equipment iff
+  $`\alpha` is a subsingleton.
+* {forward}`TauCeti.DblCat.exists_equivalence_isEquipment_not_isEquipment`: being an equipment is
+  not invariant under equivalence in {forward_lean (ns := TauCeti.CodiscreteTightDouble)}`DblCat`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Theorem 7.8 and Corollary 7.9.
 -/
 
@@ -60,9 +67,9 @@ namespace TauCeti
 open CategoryTheory PseudoDoubleCategoryStruct
 open scoped PseudoDoubleCategoryStruct
 
-/-- The pseudo double category whose tight category is the codiscrete category on `α`, whose only
-loose arrows are loose identities, and whose cells are unique whenever their top and bottom loose
-arrows exist. -/
+/-- The pseudo double category whose tight category is the codiscrete category on {lean}`α`, whose
+only loose arrows are loose identities, and whose cells are unique whenever their top and bottom
+loose arrows exist. -/
 -- Exposed because the compiler must see that this type synonym is `Codiscrete α`.
 @[expose]
 def CodiscreteTightDouble (α : Type u) : Type u := Codiscrete α
@@ -74,10 +81,10 @@ variable {α : Type u}
 instance : Category.{0} (CodiscreteTightDouble α) :=
   inferInstanceAs (Category (Codiscrete α))
 
-/-- The object of `CodiscreteTightDouble α` given by an element of `α`. -/
+/-- The object of {lean}`CodiscreteTightDouble α` given by an element of {lean}`α`. -/
 def of (a : α) : CodiscreteTightDouble α := Codiscrete.mk a
 
-/-- The element of `α` underlying an object of `CodiscreteTightDouble α`. -/
+/-- The element of {lean}`α` underlying an object of {lean}`CodiscreteTightDouble α`. -/
 def as (a : CodiscreteTightDouble α) : α := Codiscrete.as a
 
 @[simp]
@@ -99,7 +106,7 @@ instance isGroupoid : IsGroupoid (CodiscreteTightDouble α) :=
 instance [Subsingleton α] : Subsingleton (CodiscreteTightDouble α) :=
   ⟨fun _ _ ↦ codiscreteEquiv.injective (Subsingleton.elim _ _)⟩
 
-/-- The pseudo double category structure: a loose arrow from `a` to `b` is a proof of `a = b`,
+/-- The pseudo double category structure: a loose arrow from $`a` to $`b` is a proof of $`a = b`,
 and every cell is unique. -/
 instance instPseudoDoubleCategoryStruct :
     PseudoDoubleCategoryStruct.{u, 0, w, x} (CodiscreteTightDouble α) where
@@ -129,7 +136,7 @@ instance instPseudoDoubleCategory :
     PseudoDoubleCategory.{u, 0, w, x} (CodiscreteTightDouble α) :=
   PseudoDoubleCategory.ofFlat _
 
-/-- A loose arrow from `a` to `b` is the same as a proof of `a = b`. -/
+/-- A loose arrow from {lean}`a` to {lean}`b` is the same as a proof of $`a = b`. -/
 def looseEquiv (a b : CodiscreteTightDouble α) :
     Loose.{u, 0, w, x} a b ≃ PLift (a = b) :=
   Equiv.ulift
@@ -141,7 +148,7 @@ instance subsingletonLoose (a b : CodiscreteTightDouble α) :
     Subsingleton (Loose.{u, 0, w, x} a b) :=
   (looseEquiv.{u, w, x} a b).subsingleton
 
-/-- `CodiscreteTightDouble α` is a strict double category. -/
+/-- {lean}`CodiscreteTightDouble α` is a strict double category. -/
 instance strict : PseudoDoubleCategory.Strict.{u, 0, w, x} (CodiscreteTightDouble α) where
   looseId_looseComp _ := Subsingleton.elim _ _
   looseComp_looseId _ := Subsingleton.elim _ _
@@ -152,41 +159,41 @@ instance strict : PseudoDoubleCategory.Strict.{u, 0, w, x} (CodiscreteTightDoubl
 
 /-! ### Companions and conjoints -/
 
-/-- A tight arrow `a ⟶ b` has a companion iff `a = b`. -/
+/-- A tight arrow $`a \longrightarrow b` has a companion iff $`a = b`. -/
 theorem nonempty_companion_iff_eq {a b : CodiscreteTightDouble α} (f : a ⟶ b) :
     Nonempty (Companion.{u, 0, w, x} f) ↔ a = b := by
   refine ⟨fun ⟨F⟩ ↦ eq_of_loose.{u, w, x} F.loose, fun h ↦ ?_⟩
   subst h
   exact ⟨(Companion.id a).cast (Subsingleton.elim _ f)⟩
 
-/-- A tight arrow `a ⟶ b` has a conjoint iff `a = b`. -/
+/-- A tight arrow $`a \longrightarrow b` has a conjoint iff $`a = b`. -/
 theorem nonempty_conjoint_iff_eq {a b : CodiscreteTightDouble α} (f : a ⟶ b) :
     Nonempty (Conjoint.{u, 0, w, x} f) ↔ a = b := by
   refine ⟨fun ⟨G⟩ ↦ (eq_of_loose.{u, w, x} G.loose).symm, fun h ↦ ?_⟩
   subst h
   exact ⟨(Conjoint.id a).cast (Subsingleton.elim _ f)⟩
 
-/-- `CodiscreteTightDouble α` is an equipment iff `α` is a subsingleton. -/
+/-- {lean}`CodiscreteTightDouble α` is an equipment iff {lean}`α` is a subsingleton. -/
 theorem isEquipment_iff_subsingleton :
     IsEquipment.{u, 0, w, x} (CodiscreteTightDouble α) ↔ Subsingleton α := by
   refine ⟨fun h ↦ ⟨fun a b ↦ ?_⟩, fun _ ↦ IsEquipment.of_subsingleton_isThin⟩
   have hab := (nonempty_companion_iff_eq _).1 (h.nonempty_companion (default : of a ⟶ of b))
   simpa using congrArg as hab
 
-/-! ### Tight transformations into `CodiscreteTightDouble α` -/
+/-! ### Tight transformations into {forward_lean}`CodiscreteTightDouble α` -/
 
 section TightTrans
 
 variable {D : Type*} [Category* D] [PseudoDoubleCategory D]
 
-/-- Any two pseudo double functors into `CodiscreteTightDouble α` have exactly one tight
+/-- Any two pseudo double functors into {lean}`CodiscreteTightDouble α` have exactly one tight
 transformation between them, with the unique tight arrows and cells as components. -/
 instance uniqueTightTrans (F G : PseudoDoubleFunctor D (CodiscreteTightDouble.{u} α)) :
     Unique (F ⟶ G) :=
   PseudoDoubleFunctor.uniqueHomOfUnique D F G
 
-/-- Any two pseudo double functors into `CodiscreteTightDouble α` are isomorphic, by the unique
-tight transformations between them. -/
+/-- Any two pseudo double functors into {lean}`CodiscreteTightDouble α` are isomorphic, by the
+unique tight transformations between them. -/
 def tightTransIso (F G : PseudoDoubleFunctor D (CodiscreteTightDouble.{u} α)) : F ≅ G :=
   ⟨default, default, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
@@ -198,7 +205,7 @@ section Terminal
 
 variable {α : Type}
 
-/-- The strict double functor from the terminal double category picking the object `of a`. -/
+/-- The strict double functor from the terminal double category picking the object {lean}`of a`. -/
 def fromTerminal (a : α) :
     StrictPseudoDoubleFunctor.{0, 0, w, x, 0, 0, w, x} (Discrete PUnit.{1})
       (CodiscreteTightDouble α) where
@@ -219,8 +226,8 @@ def fromTerminal (a : α) :
   mapUnit_eq_eqToIso _ := (GlobularIso.eqToIso_rfl _).symm
   mapComp_eq_eqToIso _ _ := rfl
 
-/-- For `a : α`, the equivalence in `DblCat` between `CodiscreteTightDouble α` and the terminal
-double category whose inverse picks the object `of a`. -/
+/-- For $`a : \alpha`, the equivalence in {name}`DblCat` between {lean}`CodiscreteTightDouble α` and
+the terminal double category whose inverse picks the object {lean}`of a`. -/
 def equivalenceTerminal (a : α) :
     Bicategory.Equivalence (DblCat.of.{0, 0, w, x} (CodiscreteTightDouble α))
       DblCat.terminal.{0, w, x} where
@@ -231,8 +238,8 @@ def equivalenceTerminal (a : α) :
   left_triangle :=
     Iso.ext ((PseudoDoubleFunctor.uniqueToTerminalHom _ _ _).instSubsingleton.elim _ _)
 
-/-- `CodiscreteTightDouble α` is equivalent in `DblCat` to the terminal double category iff `α` is
-inhabited. -/
+/-- {lean}`CodiscreteTightDouble α` is equivalent in {name}`DblCat` to the terminal double category
+iff {lean}`α` is inhabited. -/
 theorem nonempty_equivalence_terminal_iff :
     Nonempty (Bicategory.Equivalence (DblCat.of.{0, 0, w, x} (CodiscreteTightDouble α))
       DblCat.terminal.{0, w, x}) ↔ Nonempty α :=
@@ -242,8 +249,8 @@ end Terminal
 
 end CodiscreteTightDouble
 
-/-- Being an equipment is not invariant under equivalence in `DblCat`: the terminal double
-category is an equipment, and `CodiscreteTightDouble Bool` is equivalent to it but is not an
+/-- Being an equipment is not invariant under equivalence in {name}`DblCat`: the terminal double
+category is an equipment, and {lean}`CodiscreteTightDouble Bool` is equivalent to it but is not an
 equipment. -/
 theorem DblCat.exists_equivalence_isEquipment_not_isEquipment :
     ∃ D E : DblCat.{0, 0, w, x}, Nonempty (Bicategory.Equivalence D E) ∧ IsEquipment E ∧

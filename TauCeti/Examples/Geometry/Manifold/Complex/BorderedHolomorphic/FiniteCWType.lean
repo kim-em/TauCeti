@@ -9,6 +9,8 @@ import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedAnnulus
 import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.FiniteCWType
 
+set_option doc.verso true
+
 /-!
 # Finite CW models of the closed disc and annulus
 

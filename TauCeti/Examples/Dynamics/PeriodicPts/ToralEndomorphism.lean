@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Dynamics.CatMap
 public import TauCeti.Dynamics.PeriodicPts.ToralEndomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples: periodic points of the cat map and of the doubling map
 
-The cat map `TauCeti.catMap = !![2, 1; 1, 1]` has determinant `1` and `det (1 - catMap ^ n) < 0`
-for every `n ≠ 0` (`TauCeti.det_one_sub_catMap_pow_neg`), so the periodic points of its toral
-automorphism are exactly the points of finite order of the two-torus
-(`TauCeti.mem_periodicPts_toralEndomorphism_catMap_iff`). Its square has
-`|det (1 - catMap ^ 2)| = |det !![-4, -3; -3, -1]| = 5` fixed points
-(`TauCeti.natCard_fixedPoints_iterate_two_toralEndomorphism_catMap`).
+The cat map {lean}`TauCeti.catMap = !![2, 1; 1, 1]` has determinant $`1` and
+{forward_lean (ns := TauCeti)}`Matrix.det (1 - catMap ^ n) < 0` for every $`n \ne 0`
+({name}`TauCeti.det_one_sub_catMap_pow_neg`), so the periodic points of its toral automorphism are
+exactly the points of finite order of the two-torus
+({forward}`TauCeti.mem_periodicPts_toralEndomorphism_catMap_iff`). Its square has
+{lean}`|Matrix.det (1 - TauCeti.catMap ^ 2)| = |Matrix.det !![(-4 : ℤ), -3; -3, -1]|` $`= 5` fixed
+points ({forward}`TauCeti.natCard_fixedPoints_iterate_two_toralEndomorphism_catMap`).
 
-The hypothesis `det A = ±1` cannot be dropped from
-`TauCeti.mem_periodicPts_toralEndomorphism_iff_isOfFinAddOrder`. The `1 × 1` matrix `(2)` induces
-the doubling map of the circle, and no power of `2` is `1`, but the point `1/2` has order `2` and is
-not periodic: the doubling map sends it to the fixed point `0`
-(`TauCeti.exists_isOfFinAddOrder_notMem_periodicPts_toralEndomorphism_two`).
+The hypothesis $`\det A = \pm1` cannot be dropped from
+{name}`TauCeti.mem_periodicPts_toralEndomorphism_iff_isOfFinAddOrder`. The $`1 \times 1` matrix
+$`(2)` induces the doubling map of the circle, and no power of $`2` is $`1`, but the point $`1/2`
+has order $`2` and is not periodic: the doubling map sends it to the fixed point $`0`
+({forward}`TauCeti.exists_isOfFinAddOrder_notMem_periodicPts_toralEndomorphism_two`).
 -/
 
 public section
@@ -31,21 +35,22 @@ open Function
 
 namespace TauCeti
 
-/-- **Periodic points of the cat map.** The periodic points of the toral automorphism of the cat
-map `!![2, 1; 1, 1]` are exactly the points of finite order of the two-torus. -/
+/-- *Periodic points of the cat map.* The periodic points of the toral automorphism of the cat
+map {lean}`!![2, 1; 1, 1]` are exactly the points of finite order of the two-torus. -/
 theorem mem_periodicPts_toralEndomorphism_catMap_iff (x : UnitAddTorus (Fin 2)) :
     x ∈ periodicPts (toralEndomorphism catMap) ↔ IsOfFinAddOrder x :=
   mem_periodicPts_toralEndomorphism_iff_isOfFinAddOrder (by simp [det_catMap])
     (fun _ hn ↦ (det_one_sub_catMap_pow_neg hn.ne').ne) x
 
-/-- **Check.** The square of the toral automorphism of the cat map has `5` fixed points. -/
+/-- *Check.* The square of the toral automorphism of the cat map has $`5` fixed points. -/
 theorem natCard_fixedPoints_iterate_two_toralEndomorphism_catMap :
     Nat.card (fixedPoints (⇑(toralEndomorphism catMap))^[2]) = 5 := by
   rw [natCard_fixedPoints_iterate_toralEndomorphism, catMap_def]
   decide
 
-/-- **Check.** The doubling map of the circle, the toral endomorphism of the `1 × 1` matrix `(2)`,
-has a point of finite order that is not periodic: the point `1/2`, sent to the fixed point `0`. -/
+/-- *Check.* The doubling map of the circle, the toral endomorphism of the $`1 \times 1` matrix
+$`(2)`, has a point of finite order that is not periodic: the point $`1/2`, sent to the fixed point
+$`0`. -/
 theorem exists_isOfFinAddOrder_notMem_periodicPts_toralEndomorphism_two :
     ∃ x : UnitAddTorus (Fin 1), IsOfFinAddOrder x ∧
       x ∉ periodicPts (toralEndomorphism !![(2 : ℤ)]) := by

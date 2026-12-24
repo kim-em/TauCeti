@@ -8,6 +8,8 @@ module
 import TauCeti.Computability.SingleOracle.Recursion
 import TauCeti.Data.PFun.Basic
 
+set_option doc.verso true
+
 /-!
 # Parameter compilation and genuine self-reference
 

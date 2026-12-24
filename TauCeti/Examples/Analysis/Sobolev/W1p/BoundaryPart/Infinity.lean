@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Infinity
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 
-/-!
-# Example: `x ∉ W^{1,∞}_{{0}}(0, 1)`
+set_option doc.verso true
 
-On `(0, 1)` with `Γ = {0}`, every generator of `W^{1,∞}_Γ(0, 1)` has derivative `0` near `0`,
-while `u(x) = x` has `u' = 1`; so `u` is at `W^{1,∞}` distance at least `1` from
-`W^{1,∞}_Γ(0, 1)` and does not lie in it, although its trace `u(0)` is `0`. Thus the kernel of
-the trace at `0` is not contained in `W^{1,∞}_Γ(0, 1)`.
+/-!
+# Example: $`x \notin W^{1,\infty}_{\{0\}}(0, 1)`
+
+On $`(0, 1)` with $`\Gamma = \{0\}`, every generator of $`W^{1,\infty}_{\Gamma}(0, 1)` has
+derivative $`0` near $`0`, while $`u(x) = x` has $`u' = 1`; so $`u` is at $`W^{1,\infty}` distance
+at least $`1` from $`W^{1,\infty}_{\Gamma}(0, 1)` and does not lie in it, although its trace $`u(0)`
+is $`0`. Thus the kernel of the trace at $`0` is not contained in $`W^{1,\infty}_{\Gamma}(0, 1)`.
 -/
 
 public section

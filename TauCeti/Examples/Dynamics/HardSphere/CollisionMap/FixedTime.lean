@@ -8,27 +8,32 @@ module
 public import TauCeti.Dynamics.HardSphere.TwoBody.Collision.FixedTime
 public import TauCeti.Examples.Dynamics.HardSphere.CollisionMap.Basic
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the derivative of the two-body map at a fixed time
 
-**Explicit derivative.** For a unit vector `e`, diameter `ε = 1`, `a = 2e` and `u = −e`, write
-`z^⊥ = z − ⟪e, z⟫ e`. The derivative of the collision map is
-`DC(x, y) = (−x − 2 y^⊥, y − 2 ⟪e, y⟫ e + 2 (x + y)^⊥)`
-(`TauCeti.Examples.HardSphere.fderiv_collisionMap_headOn`). In `ℝ²` with `e = (1, 0)` and the
-coordinate order `(a₁, a₂, u₁, u₂)`, its rows are `(−1, 0, 0, 0)`, `(0, −1, 0, −2)`,
-`(0, 0, −1, 0)`, `(0, 2, 0, 3)`. The collision happens at time `1 < 3`, so the derivative of `B_3`
-with the time held fixed has determinant `1`
-(`TauCeti.Examples.HardSphere.det_fderiv_twoBodyMap_headOn`).
+*Explicit derivative.* For a unit vector $`e`, diameter $`\varepsilon = 1`, $`a = 2e` and $`u = -e`,
+write $`z^\perp = z - \langle e, z \rangle e`. The derivative of the collision map is
+$`DC(x, y) = (-x - 2 y^\perp, y - 2 \langle e, y \rangle e + 2 (x + y)^\perp)`
+({forward}`TauCeti.Examples.HardSphere.fderiv_collisionMap_headOn`). In $`\mathbb{R}^2` with
+$`e = (1, 0)` and the coordinate order $`(a_1, a_2, u_1, u_2)`, its rows are $`(-1, 0, 0, 0)`,
+$`(0, -1, 0, -2)`, $`(0, 0, -1, 0)`, $`(0, 2, 0, 3)`. The collision happens at time $`1 < 3`, so the
+derivative of $`B_3` with the time held fixed has determinant $`1`
+({forward}`TauCeti.Examples.HardSphere.det_fderiv_twoBodyMap_headOn`).
 
-**The time must be fixed.** In dimension one with `ε = 1`, for `u < 0` the collision time
-is `τ = (1 − a)/u` (`TauCeti.Examples.HardSphere.collisionTime_real`) and the contact point is
-`1` (`TauCeti.Examples.HardSphere.collisionPoint_real`). For `a > 0` (the physical states have
-`a > 1`) and `τ < s`, the fixed-time map is `B_s(a, u) = (2 − a − s u, −u)`
-(`TauCeti.Examples.HardSphere.twoBodyMap_real`), with determinant `1`. On `{a > 0, u < 0}` the
-variable-time map `(a, u) ↦ B_{τ(a, u) + 7/10}(a, u) = (1 − (7/10) u, −u)`
-(`TauCeti.Examples.HardSphere.twoBodyMap_collisionTime_add_real`) has derivative of determinant `0`
-(`TauCeti.Examples.HardSphere.det_fderiv_twoBodyMap_collisionTime_add_real`).
+*The time must be fixed.* In dimension one with $`\varepsilon = 1`, for $`u < 0` the collision time
+is $`\tau = (1 - a)/u` ({forward}`TauCeti.Examples.HardSphere.collisionTime_real`) and the contact
+point is $`1` ({forward}`TauCeti.Examples.HardSphere.collisionPoint_real`). For $`a > 0` (the
+physical states have $`a > 1`) and $`\tau < s`, the fixed-time map is
+$`B_s(a, u) = (2 - a - s u, -u)` ({forward}`TauCeti.Examples.HardSphere.twoBodyMap_real`), with
+determinant $`1`. On $`\{a > 0, u < 0\}` the variable-time map
+$`(a, u) \mapsto B_{\tau(a, u) + 7/10}(a, u) = (1 - (7/10) u, -u)`
+({forward}`TauCeti.Examples.HardSphere.twoBodyMap_collisionTime_add_real`) has derivative of
+determinant $`0`
+({forward}`TauCeti.Examples.HardSphere.det_fderiv_twoBodyMap_collisionTime_add_real`).
 -/
 
 public section
@@ -46,8 +51,9 @@ section HeadOn
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e : E}
 
-/-- **Check: the derivative of the collision map at the head-on collision.** With
-`z^⊥ = z − ⟪e, z⟫ e`, `DC(x, y) = (−x − 2 y^⊥, y − 2 ⟪e, y⟫ e + 2 (x + y)^⊥)`. -/
+/-- *Check: the derivative of the collision map at the head-on collision.* With
+$`z^\perp = z - \langle e, z \rangle e`,
+$`DC(x, y) = (-x - 2 y^\perp, y - 2 \langle e, y \rangle e + 2 (x + y)^\perp)`. -/
 theorem fderiv_collisionMap_headOn (he : ‖e‖ = 1) (v : E × E) :
     fderiv ℝ (collisionMap 1) ((2 : ℝ) • e, -e) v =
       (-v.1 - (2 : ℝ) • (v.2 - ⟪e, v.2⟫_ℝ • e),
@@ -64,7 +70,7 @@ theorem fderiv_collisionMap_headOn (he : ‖e‖ = 1) (v : E × E) :
   simp only [real_inner_comm v.1 e, real_inner_comm v.2 e]
   refine Prod.ext ?_ ?_ <;> dsimp only <;> module
 
-/-- **Check: `det DB_3 = 1` at the head-on collision**, the time `3` being held fixed. -/
+/-- *Check: $`\det DB_3 = 1` at the head-on collision*, the time $`3` being held fixed. -/
 theorem det_fderiv_twoBodyMap_headOn (he : ‖e‖ = 1) :
     LinearMap.det (fderiv ℝ (fun z : E × E ↦ twoBodyMap 1 3 z.1 z.2) ((2 : ℝ) • e, -e) :
       (E × E) →ₗ[ℝ] (E × E)) = 1 := by
@@ -80,14 +86,14 @@ end HeadOn
 
 section Real
 
-/-- In dimension one with `ε = 1`, the reduced discriminant is `u²`. -/
+/-- In dimension one with $`\varepsilon = 1`, the reduced discriminant is $`u^2`. -/
 theorem collisionDiscriminant_real (a u : ℝ) : collisionDiscriminant 1 a u = u ^ 2 := by
   rw [collisionDiscriminant_def, Real.norm_eq_abs, sq_abs, Real.norm_eq_abs, sq_abs,
     Real.inner_apply]
   ring
 
-/-- **Check: the collision time in dimension one.** For `ε = 1` and `u < 0`, the collision time
-is `(1 − a)/u`. -/
+/-- *Check: the collision time in dimension one.* For $`\varepsilon = 1` and $`u < 0`, the collision
+time is $`(1 - a)/u`. -/
 theorem collisionTime_real {a u : ℝ} (hu : u < 0) : collisionTime 1 a u = (1 - a) / u := by
   have hu0 : u ≠ 0 := hu.ne
   rw [collisionTime_def, collisionDiscriminant_real, Real.sqrt_sq_eq_abs, abs_of_neg hu,
@@ -95,14 +101,14 @@ theorem collisionTime_real {a u : ℝ} (hu : u < 0) : collisionTime 1 a u = (1 -
   field_simp
   ring
 
-/-- In dimension one with `ε = 1` and `u < 0`, the contact point is `1`. -/
+/-- In dimension one with $`\varepsilon = 1` and $`u < 0`, the contact point is $`1`. -/
 theorem collisionPoint_real {a u : ℝ} (hu : u < 0) : collisionPoint 1 a u = 1 := by
   have hu0 : u ≠ 0 := hu.ne
   rw [collisionPoint_def, collisionTime_real hu, smul_eq_mul]
   field_simp
   ring
 
-/-- In dimension one with `ε = 1` and `u < 0`, the collision map is `(2 − a, −u)`. -/
+/-- In dimension one with $`\varepsilon = 1` and $`u < 0`, the collision map is $`(2 - a, -u)`. -/
 theorem collisionMap_real {a u : ℝ} (hu : u < 0) :
     collisionMap 1 (a, u) = (2 - a, -u) := by
   have hR : (ℝ ∙ (1 : ℝ))ᗮ.reflection u = -u := by
@@ -117,8 +123,8 @@ theorem collisionMap_real {a u : ℝ} (hu : u < 0) :
   field_simp
   ring
 
-/-- In dimension one with `ε = 1`, the states `a > 0`, `u < 0` with `(1 − a)/u < s` collide
-strictly before time `s`; the physical states are those with `a > 1`. -/
+/-- In dimension one with $`\varepsilon = 1`, the states $`a > 0`, $`u < 0` with $`(1 - a)/u < s`
+collide strictly before time {lean}`s`; the physical states are those with $`a > 1`. -/
 theorem mem_collidesBefore_real {a u s : ℝ} (ha : 0 < a) (hu : u < 0) (hs : (1 - a) / u < s) :
     ((a, u) : ℝ × ℝ) ∈ collidesBefore 1 s := by
   refine mem_collidesBefore.2 ⟨?_, ?_, ?_⟩
@@ -128,8 +134,8 @@ theorem mem_collidesBefore_real {a u s : ℝ} (ha : 0 < a) (hu : u < 0) (hs : (1
     nlinarith
   · rwa [collisionTime_real hu]
 
-/-- **Check: the fixed-time map in dimension one.** For `ε = 1`, `a > 0`, `u < 0` and
-`(1 − a)/u < s`, `B_s(a, u) = (2 − a − s u, −u)`. -/
+/-- *Check: the fixed-time map in dimension one.* For $`\varepsilon = 1`, $`a > 0`, $`u < 0` and
+$`(1 - a)/u < s`, $`B_s(a, u) = (2 - a - s u, -u)`. -/
 theorem twoBodyMap_real {a u s : ℝ} (ha : 0 < a) (hu : u < 0) (hs : (1 - a) / u < s) :
     twoBodyMap 1 s a u = (2 - a - s * u, -u) := by
   rw [twoBodyMap_eq_collisionMap (hasCollisionBy_of_mem_collidesBefore
@@ -137,8 +143,8 @@ theorem twoBodyMap_real {a u s : ℝ} (ha : 0 < a) (hu : u < 0) (hs : (1 - a) / 
   simp only [smul_eq_mul, Prod.mk.injEq, and_true]
   ring
 
-/-- **Check: the variable-time map in dimension one.** For `ε = 1`, `a > 0` and `u < 0`,
-`B_{τ(a, u) + 7/10}(a, u) = (1 − (7/10) u, −u)`. -/
+/-- *Check: the variable-time map in dimension one.* For $`\varepsilon = 1`, $`a > 0` and $`u < 0`,
+$`B_{\tau(a, u) + 7/10}(a, u) = (1 - (7/10) u, -u)`. -/
 theorem twoBodyMap_collisionTime_add_real {a u : ℝ} (ha : 0 < a) (hu : u < 0) :
     twoBodyMap 1 (collisionTime 1 a u + 7 / 10) a u = (1 - 7 / 10 * u, -u) := by
   have hu0 : u ≠ 0 := hu.ne
@@ -147,8 +153,9 @@ theorem twoBodyMap_collisionTime_add_real {a u : ℝ} (ha : 0 < a) (hu : u < 0) 
   field_simp
   ring
 
-/-- **Check: the time must be fixed.** For `ε = 1`, `a > 0` and `u < 0`, the variable-time map
-`(a, u) ↦ B_{τ(a, u) + 7/10}(a, u)` has derivative of determinant `0`. -/
+/-- *Check: the time must be fixed.* For $`\varepsilon = 1`, $`a > 0` and $`u < 0`, the
+variable-time map $`(a, u) \mapsto B_{\tau(a, u) + 7/10}(a, u)` has derivative of determinant $`0`.
+-/
 theorem det_fderiv_twoBodyMap_collisionTime_add_real {p : ℝ × ℝ} (ha : 0 < p.1) (hu : p.2 < 0) :
     LinearMap.det (fderiv ℝ (fun z : ℝ × ℝ ↦
         twoBodyMap 1 (collisionTime 1 z.1 z.2 + 7 / 10) z.1 z.2) p :

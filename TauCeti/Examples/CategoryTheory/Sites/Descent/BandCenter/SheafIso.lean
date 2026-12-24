@@ -7,17 +7,19 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.SheafIso
 
+set_option doc.verso true
+
 /-!
 # Checks for the coefficient sheaf of a banding as the intrinsic band
 
-For a gerbe `F` with an `A`-banding `b`:
+For a gerbe $`F` with an $`A`-banding $`b`:
 
 * the presheaf comparison sends the zero coefficient to the zero section; its inverse undoes it on
   both sides; its inverse commutes with restriction along any arrow; a nonzero coefficient has a
   nonzero image, so the comparison is not the zero transformation;
-* the sheaf comparison, read back in `U ↦ Additive ZF(U)`, is the coefficient transformation and
-  its inverse; its two composites are identities;
-* any sheaf isomorphism with the evaluations `b(V, x)(a|_V)` is the comparison;
+* the sheaf comparison, read back in $`U \mapsto \operatorname{Additive}(ZF(U))`, is the coefficient
+  transformation and its inverse; its two composites are identities;
+* any sheaf isomorphism with the evaluations $`b(V, x)(a|_V)` is the comparison;
 * two bandings that differ at one coefficient and one object give different comparisons, so a
   different coefficient identification is not identified with the comparison.
 -/

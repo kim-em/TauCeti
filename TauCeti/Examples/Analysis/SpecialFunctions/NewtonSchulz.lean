@@ -8,30 +8,35 @@ module
 public import TauCeti.Analysis.SpecialFunctions.NewtonSchulz
 import Mathlib.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+
 /-!
 # Checks for the cubic and quintic Newton–Schulz maps and Muon's quintic
 
-These checks pin down the conventions of `TauCeti.oddScalar`, `TauCeti.cubicCoeffs`,
-`TauCeti.quinticCoeffs` and `TauCeti.muonCoeffs`, and show where the convergence statements stop.
+These checks pin down the conventions of {name}`TauCeti.oddScalar`, {name}`TauCeti.cubicCoeffs`,
+{name}`TauCeti.quinticCoeffs` and {name}`TauCeti.muonCoeffs`, and show where the convergence
+statements stop.
 
-* The cubic map sends `1/2` to `11/16`, and its error recursion `e' = e² (3 - e) / 2` agrees with
-  the map at `e = 2/5`.
-* The cubic orbit from `√3` is `√3, 0, 0, …`, so `(0, √3)` is the largest interval of the form
-  `(0, r)` on which the cubic orbits converge to `1`.
-* A real root `s ≈ 2.196` of `s³ - 3s - 4` lies above `√3`, yet its orbit is `s, -2, 1, 1, …`:
-  convergence on `(0, √3)` does not describe the orbits above `√3`.
-* The defect `1 - q(t)` of the quintic map at `t = 3/10, 7/10, 13/10` takes the same values from
+* The cubic map sends $`1/2` to $`11/16`, and its error recursion $`e' = e^2 (3 - e) / 2` agrees
+  with the map at $`e = 2/5`.
+* The cubic orbit from $`\sqrt{3}` is $`\sqrt{3}, 0, 0, \ldots`, so $`(0, \sqrt{3})` is the largest
+  interval of the form $`(0, r)` on which the cubic orbits converge to $`1`.
+* A real root $`s \approx 2.196` of $`s^3 - 3s - 4` lies above $`\sqrt{3}`, yet its orbit is
+  $`s, -2, 1, 1, \ldots`: convergence on $`(0, \sqrt{3})` does not describe the orbits above
+  $`\sqrt{3}`.
+* The defect $`1 - q(t)` of the quintic map at $`t = 3/10, 7/10, 13/10` takes the same values from
   its definition and from its factorization; the last one is negative.
-* `q(1) = 1` and `q'(1) = 0`, and the cofactor `(3t² + 9t + 8)/8` of the quintic defect has
-  greatest value `5/2` on `[0, 1]`, so the constant `5/2` in `1 - q(t) ≤ (5/2) (1 - t)³` cannot
-  be lowered.
-* Muon's quintic sends `1/2` to `1.188859375` and `5/4` to `482959/409600 ≈ 1.1791`.
-* Its positive fixed points lie in `(0.86, 0.87)` and `(1.26, 1.27)`, on either side of `1`.
-* It maps the band `[17/25, 5/4]` into `[0.6818, 482959/409600]`, and `m(1.05) < 0.682`, so the
-  lower end `17/25` of the band leaves a margin of less than `0.002`.
-* On `(0, 3/10]` the least value of `m(t)/t` is `3.03120515`, at `3/10`, so the factor `3` in
-  `three_mul_le_oddScalar_muonCoeffs` is close to optimal there.
-* The entry time `1 + ⌈log₃ (3 / (10 s))⌉₊` at `s = 1/1000` is `7`.
+* $`q(1) = 1` and $`q'(1) = 0`, and the cofactor $`(3t^2 + 9t + 8)/8` of the quintic defect has
+  greatest value $`5/2` on $`[0, 1]`, so the constant $`5/2` in $`1 - q(t) \le (5/2) (1 - t)^3`
+  cannot be lowered.
+* Muon's quintic sends $`1/2` to $`1.188859375` and $`5/4` to $`482959/409600 \approx 1.1791`.
+* Its positive fixed points lie in $`(0.86, 0.87)` and $`(1.26, 1.27)`, on either side of $`1`.
+* It maps the band $`[17/25, 5/4]` into $`[0.6818, 482959/409600]`, and $`m(1.05) < 0.682`, so the
+  lower end $`17/25` of the band leaves a margin of less than $`0.002`.
+* On $`(0, 3/10]` the least value of $`m(t)/t` is $`3.03120515`, at $`3/10`, so the factor $`3` in
+  {name (full := TauCeti.three_mul_le_oddScalar_muonCoeffs)}`three_mul_le_oddScalar_muonCoeffs` is
+  close to optimal there.
+* The entry time $`1 + \lceil\log_3 (3 / (10 s))\rceil_+` at $`s = 1/1000` is $`7`.
 -/
 
 public section

@@ -10,20 +10,25 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the groupoid of lines over a field
 
-The groupoid of one-dimensional vector spaces over a field `K` is the fibre over a point of the
-stack of line bundles. When `K` has an element other than `0` and `1`, it is not equivalent to a
+The groupoid of one-dimensional vector spaces over a field $`K` is the fibre over a point of the
+stack of line bundles. When $`K` has an element other than $`0` and $`1`, it is not equivalent to a
 set: scalar multiplication by that element is a nontrivial automorphism of every line, while all
 lines are isomorphic, so passing to isomorphism classes (a single point) loses these
 automorphisms. This is why stacks need groupoid-valued fibres rather than set-valued ones.
 
-* `nontrivial_aut`: a nonzero vector space has a nontrivial automorphism when `K` has an element
-  other than `0` and `1`.
-* `nontrivial_aut_of_finrank_eq_one`: in particular, so does a line.
-* `nonempty_iso_of_finrank_eq_one`: any two lines are isomorphic.
+* {forward (full := TauCeti.Examples.LineGroupoid.nontrivial_aut)}`nontrivial_aut`: a nonzero vector
+  space has a nontrivial automorphism when $`K` has an element other than $`0` and $`1`.
+* {forward (full := TauCeti.Examples.LineGroupoid.nontrivial_aut_of_finrank_eq_one)}`nontrivial_aut_of_finrank_eq_one`:
+  in particular, so does a line.
+* {forward (full := TauCeti.Examples.LineGroupoid.nonempty_iso_of_finrank_eq_one)}`nonempty_iso_of_finrank_eq_one`:
+  any two lines are isomorphic.
 -/
 
 public section
@@ -36,8 +41,8 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- A nonzero vector space has a nontrivial automorphism, scalar multiplication by `a`, when the
-field has an element `a` other than `0` and `1`. -/
+/-- A nonzero vector space has a nontrivial automorphism, scalar multiplication by $`a`, when the
+field has an element $`a` other than $`0` and $`1`. -/
 theorem nontrivial_aut (V : ModuleCat.{v} K) [Nontrivial V] (h : ∃ a : K, a ≠ 0 ∧ a ≠ 1) :
     Nontrivial (Aut V) := by
   obtain ⟨a, ha₀, ha₁⟩ := h
@@ -48,7 +53,7 @@ theorem nontrivial_aut (V : ModuleCat.{v} K) [Nontrivial V] (h : ∃ a : K, a �
   exact smul_left_injective K hv (hav.trans (one_smul K v).symm)
 
 /-- A one-dimensional vector space has a nontrivial automorphism when the field has an element
-other than `0` and `1`. -/
+other than $`0` and $`1`. -/
 theorem nontrivial_aut_of_finrank_eq_one (V : ModuleCat.{v} K) (hV : finrank K V = 1)
     (h : ∃ a : K, a ≠ 0 ∧ a ≠ 1) : Nontrivial (Aut V) :=
   have : Nontrivial V := Module.nontrivial_of_finrank_pos (hV ▸ Nat.one_pos)

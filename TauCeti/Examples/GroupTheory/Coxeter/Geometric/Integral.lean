@@ -7,19 +7,23 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.Geometric.Integral
 
+set_option doc.verso true
+
 /-!
 # Integral geometric realizations in rank one and two
 
-Run `CoxeterSystem.reflectionRepresentation` over `ℤ` on three matrices. In rank one the matrix
-`[2]` gives `s₀ e₀ = -e₀`, while `[1]` fails the Gram hypothesis and its reflection would send `1`
-to `0`. For `A₂` the matrix `!![2, -1; -1, 2]` gives `s₀ e₁ = e₀ + e₁`. For the infinite dihedral
-group, a Coxeter matrix on `Fin 2` with off-diagonal entry `0` (standing for `∞`), the degenerate
-matrix `!![2, -2; -2, 2]` is allowed, and `s₀ s₁` sends `e₀` to `3 e₀ + 2 e₁`. We also check that
-`(CoxeterMatrix.I 1).integralGramMatrix` recovers `!![2, -1; -1, 2]`, that reducing the rank-one
-integral representation modulo `2` makes `s₀` act trivially, and that transporting `A₂` to
-`Fin 2 → ℤ` along `Pi.basisFun` sends `1 ⊗ₜ Pi.single i 1` to `eᵢ` after extending scalars to `ℝ`.
-Each Gram hypothesis is checked in its own example; the reflection examples take it as a hypothesis,
-which by proof irrelevance loses nothing.
+Run {name}`CoxeterSystem.reflectionRepresentation` over $`\mathbb{Z}` on three matrices. In rank one
+the matrix $`[2]` gives $`s_0 e_0 = -e_0`, while $`[1]` fails the Gram hypothesis and its reflection
+would send $`1` to $`0`. For $`A_2` the matrix {lean}`!![2, -1; -1, 2]` gives
+$`s_0 e_1 = e_0 + e_1`. For the infinite dihedral group, a Coxeter matrix on {lean}`Fin 2` with
+off-diagonal entry $`0` (standing for $`\infty`), the degenerate matrix {lean}`!![2, -2; -2, 2]` is
+allowed, and $`s_0 s_1` sends $`e_0` to $`3 e_0 + 2 e_1`. We also check that
+{lean}`(CoxeterMatrix.I 1).integralGramMatrix` recovers {lean}`!![2, -1; -1, 2]`, that reducing the
+rank-one integral representation modulo $`2` makes $`s_0` act trivially, and that transporting
+$`A_2` to {lean}`Fin 2 → ℤ` along {name}`Pi.basisFun` sends
+{forward_lean}`(1 : ℝ) ⊗ₜ[ℤ] (Pi.single i 1 : Fin 2 → ℤ)` to $`e_i` after extending scalars to
+$`\mathbb{R}`. Each Gram hypothesis is checked in its own example; the reflection examples take it
+as a hypothesis, which by proof irrelevance loses nothing.
 -/
 
 public section

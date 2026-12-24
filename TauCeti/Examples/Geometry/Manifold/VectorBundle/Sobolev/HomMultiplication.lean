@@ -11,13 +11,15 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugation as a compact rough bundle multiplier
 
 For a finite atlas of the trivial complex line bundle over a closed surface, conjugation is an
-actual order-zero Sobolev section of the real hom bundle. Its action conjugates the chart
-readings. At coefficient exponent `p = 3` it is compact for `q = 3`, `q = 2`, `q = 3/2` and `q = 1`.
-It is nonzero on a nonempty base and cannot be replaced by a complex-linear fibre map.
+actual order-zero Sobolev section of the real hom bundle. Its action conjugates the chart readings.
+At coefficient exponent $`p = 3` it is compact for $`q = 3`, $`q = 2`, $`q = 3/2` and $`q = 1`. It
+is nonzero on a nonempty base and cannot be replaced by a complex-linear fibre map.
 -/
 
 public section

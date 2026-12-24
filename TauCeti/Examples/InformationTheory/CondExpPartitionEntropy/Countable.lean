@@ -8,14 +8,17 @@ module
 public import TauCeti.InformationTheory.CondExpPartitionEntropy.Countable
 public import Mathlib.Probability.UniformOn
 
+set_option doc.verso true
+
 /-!
 # Worked examples: conditional entropy of a countable label given a σ-algebra
 
-These examples check the conventions of `TauCeti.condExpCountablePartitionEntropy`.
+These examples check the conventions of {name}`TauCeti.condExpCountablePartitionEntropy`.
 
-* A fair bit, the uniform probability `ProbabilityTheory.uniformOn Set.univ` on `Bool`,
-  conditioned on the trivial σ-algebra has entropy `log 2`, and conditioning it on the bit itself
-  gives `0`.
+* A fair bit, the uniform probability
+  {lean}`(ProbabilityTheory.uniformOn Set.univ : MeasureTheory.Measure Bool)` on {name}`Bool`,
+  conditioned on the trivial σ-algebra has entropy $`\log 2`, and conditioning it on the bit itself
+  gives $`0`.
 -/
 
 public section
@@ -25,7 +28,7 @@ open scoped ENNReal
 
 namespace TauCeti.CondExpCountablePartitionEntropyExamples
 
-/-- A fair bit conditioned on the trivial σ-algebra has entropy `log 2`. -/
+/-- A fair bit conditioned on the trivial σ-algebra has entropy {lean}`log 2`. -/
 theorem condExpCountablePartitionEntropy_fairBit_bot :
     condExpCountablePartitionEntropy (uniformOn (Set.univ : Set Bool)) ⊥ id =
       ENNReal.ofReal (log 2) := by

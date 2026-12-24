@@ -7,17 +7,20 @@ module
 
 import TauCeti.Combinatorics.Enumerative.Partition.RankCrank
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the rank and the crank of a partition
 
-These examples evaluate `Nat.Partition.rank` and `Nat.Partition.crank` on small partitions:
+These examples evaluate {name}`Nat.Partition.rank` and {name}`Nat.Partition.crank` on small
+partitions:
 
-* `(3, 2, 1, 1)` has two parts equal to `1` and one part larger than `2`, so its rank and its
-  crank are both `-1`; counting the parts at least `2` instead would give crank `0`;
-* `(3, 3)` has no part equal to `1`, so its crank is its largest part `3`, while its rank is `1`;
-  its conjugate `(2, 2, 2)` has rank `-1`;
-* the coefficient of `X` in the crank generating series is `z⁻¹`, so the crank counts of size one
-  are not symmetric.
+* $`(3, 2, 1, 1)` has two parts equal to $`1` and one part larger than $`2`, so its rank and its
+  crank are both $`-1`; counting the parts at least $`2` instead would give crank $`0`;
+* $`(3, 3)` has no part equal to $`1`, so its crank is its largest part $`3`, while its rank is
+  $`1`; its conjugate $`(2, 2, 2)` has rank $`-1`;
+* the coefficient of $`X` in the crank generating series is $`z^{-1}`, so the crank counts of size
+  one are not symmetric.
 -/
 
 open Nat.Partition LaurentPolynomial

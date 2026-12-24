@@ -9,16 +9,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Complexification.Ho
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Native density-valued Hom test coefficients
 
 The density examples specialize the native Hom comparison
-`TauCeti.BundleTest.homComplexificationCLE` to the actual `DensityBundle`, with an arbitrary normed
-source model and a constructed nonzero density-valued value. The rank-zero source and concrete
-empty-base examples use trivial target bundles. The last example applies the generic native
-transport `TauCeti.BundleTest.mapCLE` to a non-Hom fibre map, negation on the trivial line bundle.
-No complex module structure is added to `BundleTest` and no distribution-dual identification is
-asserted.
+{name}`TauCeti.BundleTest.homComplexificationCLE` to the actual
+{name (full := TauCeti.DensityBundle)}`DensityBundle`, with an arbitrary normed source model and a
+constructed nonzero density-valued value. The rank-zero source and concrete empty-base examples use
+trivial target bundles. The last example applies the generic native transport
+{name}`TauCeti.BundleTest.mapCLE` to a non-Hom fibre map, negation on the trivial line bundle. No
+complex module structure is added to {name (full := TauCeti.BundleTest)}`BundleTest` and no
+distribution-dual identification is asserted.
 -/
 
 public section

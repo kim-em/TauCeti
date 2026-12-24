@@ -11,32 +11,42 @@ import Mathlib.Tactic.FinCases
 import TauCeti.Analysis.Polynomial.HermiteInterpolation
 import TauCeti.NumberTheory.LocalField.NormedField
 import TauCeti.RingTheory.LaurentSeries.LocalField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of ultrametric Hermite interpolation bounds
 
 Concrete evaluations and sharpness witnesses for the ultrametric Hermite interpolation bounds in
-`TauCeti.Analysis.Polynomial.HermiteInterpolation`:
+{module}`TauCeti.Analysis.Polynomial.HermiteInterpolation`:
 
-* Over `ℚ_[3]` with single node `0`, `S = 3`, and `s = 2`, the ordinary-derivative Hermite witness
-  is `(1 / 2) X ^ 2`; both its maximum coefficient norm and the bound
-  `‖((2! : ℕ) : ℚ_[3])⁻¹‖ * (1 ^ 3)⁻¹` equal `1`.
-* Over `ℚ_[2]` with the same data, `‖((2! : ℕ) : ℚ_[2])⁻¹‖ = 2`, and every polynomial `W` with
-  `(derivative^[2] W).eval 0 = 1` satisfies `‖W.coeff 2‖ = 2`, showing the factorial denominator
-  factor is sharp across all witnesses.
-* Over the characteristic-`2` ultrametric normed field `LaurentSeries (ZMod 2)`, no polynomial `W`
-  satisfies `(derivative^[2] W).eval 0 = 1` (while
-  `‖((2! : ℕ) : LaurentSeries (ZMod 2))⁻¹‖ = 0`), whereas the Hasse-derivative basis polynomial
-  `hermiteBasis _ ![3] ⟨0, 2⟩ = X ^ 2` exists and has coefficient norms at most `1`.
-* Over `ℚ_[3]` at the two close nodes `![0, 3]` (`ϱ = 1 / 3`) with multiplicities `![2, 2]` and
-  jet `(0, 0)`, `Polynomial.norm_coeff_hermiteBasis_le_inv_pow_sub` gives the bound
-  `((1 / 3) ^ 3)⁻¹ = 27`, which is attained by the leading coefficient `(2 / 27) X ^ 3` of
-  `(X - 3) ^ 2 * (1 / 9 + (2 / 27) X)`.
-* At `![0, 1, 10]` in `ℚ_[3]` with multiplicities `![1, 1, 1]` and base node `0`,
-  `Polynomial.norm_coeff_hermiteBasis_le_inv_prod_mul_inv_pow` uses only the distances from `0`
-  (both equal to `1`) and bounds all coefficients by `1` despite `‖(1 : ℚ_[3]) - 10‖ = 1 / 9`.
-* Dropping `[IsUltrametricDist K]` (over `ℝ` at node `1`, `m = ![3]`, `s = 2`) or `∀ i, ‖a i‖ ≤ 1`
-  (over `ℚ_[3]` at `![3⁻¹, 3⁻¹ + 1]`, `m = ![1, 1]`) breaks the unit bound on `hermiteBasis`.
+* Over {lean}`ℚ_[3]` with single node $`0`, $`S = 3`, and $`s = 2`, the ordinary-derivative Hermite
+  witness is $`(1 / 2) X^2`; both its maximum coefficient norm and the bound
+  {lean}`‖((Nat.factorial 2 : ℕ) : ℚ_[3])⁻¹‖ * (1 ^ 3 : ℝ)⁻¹` equal $`1`.
+* Over {lean}`ℚ_[2]` with the same data, {lean}`‖((Nat.factorial 2 : ℕ) : ℚ_[2])⁻¹‖ = 2`, and every
+  polynomial $`W` with $`(\operatorname{derivative}^{[2]} W)(0) = 1` satisfies
+  {forward_lean}`‖(W : Polynomial ℚ_[2]).coeff 2‖ = 2`, showing the factorial denominator factor is
+  sharp across all witnesses.
+* Over the characteristic-$`2` ultrametric normed field {lean}`LaurentSeries (ZMod 2)`, no
+  polynomial $`W` satisfies $`(\operatorname{derivative}^{[2]} W)(0) = 1` (while
+  $`\|(2!)^{-1}\| = 0`), whereas the Hasse-derivative basis polynomial
+  {lean}`(Polynomial.hermiteBasis (a := (![0] : Fin 1 → LaurentSeries (ZMod 2)))
+  (fun i j h ↦ absurd (Subsingleton.elim i j) h) ![3] ⟨0, ⟨2, by decide⟩⟩ :
+  Polynomial (LaurentSeries (ZMod 2))) = Polynomial.X ^ 2` exists and has coefficient norms
+  at most $`1`.
+* Over {lean}`ℚ_[3]` at the two close nodes {lean}`![0, 3]` ($`\varrho = 1 / 3`) with multiplicities
+  {lean}`![2, 2]` and jet $`(0, 0)`, {name}`Polynomial.norm_coeff_hermiteBasis_le_inv_pow_sub` gives
+  the bound $`((1 / 3)^3)^{-1} = 27`, which is attained by the leading coefficient $`(2 / 27) X^3`
+  of $`(X - 3)^2 \left(\frac{1}{9} + \frac{2}{27} X\right)`.
+* At {lean}`![0, 1, 10]` in {lean}`ℚ_[3]` with multiplicities {lean}`![1, 1, 1]` and base node $`0`,
+  {name}`Polynomial.norm_coeff_hermiteBasis_le_inv_prod_mul_inv_pow` uses only the distances from
+  $`0` (both equal to $`1`) and bounds all coefficients by $`1` despite
+  {lean}`‖(1 : ℚ_[3]) - 10‖ = 1 / 9`.
+* Dropping the assumption {name}`IsUltrametricDist` on $`K` (over $`\mathbb{R}` at node $`1`,
+  {forward_lean}`m = ![3]`, $`s = 2`) or $`\forall i,\ \|a_i\| \le 1` (over {lean}`ℚ_[3]` at
+  {lean}`(![3⁻¹, 3⁻¹ + 1] : Fin 2 → ℚ_[3])`, {forward_lean}`m = ![1, 1]`) breaks the unit bound on
+  {name}`Polynomial.hermiteBasis`.
 -/
 
 namespace TauCeti.HermiteInterpolationExample
@@ -126,7 +136,7 @@ example :
       (fun i j hij ↦ absurd (Subsingleton.elim i j) hij) ![3] ⟨0, ⟨2, by decide⟩⟩
       (by simp) zero_lt_one le_rfl (fun i hi ↦ absurd (Subsingleton.elim i 0) hi) n
 
-/-- **Sharpness of `norm_coeff_hermiteBasis_le_inv_pow_sub` on close `3`-adic nodes.** At
+/-- *Sharpness of `norm_coeff_hermiteBasis_le_inv_pow_sub` on close `3`-adic nodes.* At
 `a = ![0, 3]` in `ℚ_[3]` (`ϱ = 1 / 3`) with multiplicities `![2, 2]` and jet `(0, 0)`,
 `hermiteBasis ha ![2, 2] ⟨0, 0⟩` equals `(2 / 27) X ^ 3 - (1 / 3) X ^ 2 + 1`, every coefficient
 has norm at most `((1 / 3) ^ 3)⁻¹ = 27`, and its degree-`3` coefficient attains norm `27`. -/
@@ -192,7 +202,7 @@ example :
     rw [hc3, norm_div, h2, h27, norm_pow, h3]
     norm_num
 
-/-- **Local-separation advantage on unevenly spaced nodes.** At `a = ![0, 1, 10]` in `ℚ_[3]` with
+/-- *Local-separation advantage on unevenly spaced nodes.* At `a = ![0, 1, 10]` in `ℚ_[3]` with
 multiplicities `![1, 1, 1]` and base node `0`, the nodes `1` and `10` have distance `1 / 9`, yet
 `Polynomial.norm_coeff_hermiteBasis_le_inv_prod_mul_inv_pow` bounds all coefficients at node `0`
 by `1` because both `1` and `10` have distance `1` from `0`. -/

@@ -10,24 +10,29 @@ public import TauCeti.Geometry.Manifold.DeRham.Wedge
 public import TauCeti.Geometry.Manifold.DifferentialForm.AddCircle
 public import TauCeti.Geometry.Manifold.SmoothSingular.Torus
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the area transgression on the torus
 
 The area transgression of loops of seamed paths
-(`TauCeti.SmoothMappingTorus.areaTransgression`) is evaluated here for the identity of the torus
-`T² = ℝ² / ℤ²` with its area form `dx ∧ dy` (`TauCeti.Examples.SeamedArea.areaForm`). The seamed
-paths of the identity are the loops of `T²`, and its mapping torus is `T² × S¹`.
+({name}`TauCeti.SmoothMappingTorus.areaTransgression`) is evaluated here for the identity of the
+torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` with its area form $`dx \land dy`
+({forward}`TauCeti.Examples.SeamedArea.areaForm`). The seamed paths of the identity are the loops of
+$`T^2`, and its mapping torus is $`T^2 \times S^1`.
 
-The loop of loops `γ_s(t) = ([t], [s])` (`TauCeti.Examples.SeamedArea.horizontalLoop`) sweeps out
-the torus `(t, s) ↦ [γ_s(t), t]`, which projects onto `T²` by the identity in the orientation
-`dt ∧ ds`. Its area transgression is `∫_{T²} dx ∧ dy = 1`
-(`TauCeti.Examples.SeamedArea.areaTransgression_horizontalLoop`). Every map of a sphere into `T²`
-is null-homotopic, so `dx ∧ dy` has zero area on spheres; the transgression is nonzero all the
-same, because the swept torus is a torus in the mapping torus, not the image of a sphere of `T²`.
-A loop of constant loops `γ_s ≡ x_s` sweeps out a torus
-lying over the circle `s ↦ x_s` instead, and has area transgression `0`
-(`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_zero_of_const`).
+The loop of loops $`\gamma_s(t) = ([t], [s])`
+({forward}`TauCeti.Examples.SeamedArea.horizontalLoop`) sweeps out the torus
+$`(t, s) \mapsto [\gamma_s(t), t]`, which projects onto $`T^2` by the identity in the orientation
+$`dt \land ds`. Its area transgression is $`\int_{T^2} dx \land dy = 1`
+({forward}`TauCeti.Examples.SeamedArea.areaTransgression_horizontalLoop`). Every map of a sphere
+into $`T^2` is null-homotopic, so $`dx \land dy` has zero area on spheres; the transgression is
+nonzero all the same, because the swept torus is a torus in the mapping torus, not the image of a
+sphere of $`T^2`. A loop of constant loops $`\gamma_s \equiv x_s` sweeps out a torus lying over the
+circle $`s \mapsto x_s` instead, and has area transgression $`0`
+({name}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_zero_of_const`).
 -/
 
 public section
@@ -39,15 +44,16 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.Examples.SeamedArea
 
-/-- The torus `T² = ℝ² / ℤ²`. -/
+/-- The torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2`. -/
 abbrev T2 : Type := UnitAddCircle × UnitAddCircle
 
-/-- The area form `dx ∧ dy` of the torus, the wedge of the time forms of the two circles
-(`AddCircle.wedgeTimeForm`). -/
+/-- The area form $`dx \land dy` of the torus, the wedge of the time forms of the two circles
+({name}`AddCircle.wedgeTimeForm`). -/
 def areaForm : SmoothTwoForm (𝓘(ℝ).prod 𝓘(ℝ)) T2 :=
   (AddCircle.wedgeTimeForm 1 1).val
 
-/-- The area form `dx ∧ dy` evaluates on two tangent vectors of the torus as their determinant. -/
+/-- The area form $`dx \land dy` evaluates on two tangent vectors of the torus as their determinant.
+-/
 @[simp]
 theorem areaForm_apply (x : T2) (v : Fin 2 → TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) x) :
     areaForm.val x v = (v 0).1 * (v 1).2 - (v 1).1 * (v 0).2 := by
@@ -62,8 +68,8 @@ theorem areaForm_apply (x : T2) (v : Fin 2 → TangentSpace (𝓘(ℝ).prod 𝓘
 theorem isClosed_areaForm : areaForm.IsClosed :=
   SmoothForm.mem_closedForms_iff_isClosed.1 (AddCircle.wedgeTimeForm 1 1).property
 
-/-- The loop of seamed paths `s ↦ (t ↦ ([t], [s]))` of the identity of the torus: each path runs
-once around the first circle, at the height `[s]` in the second. -/
+/-- The loop of seamed paths $`s \mapsto (t \mapsto ([t], [s]))` of the identity of the torus: each
+path runs once around the first circle, at the height $`[s]` in the second. -/
 def horizontalLoop :
     C(UnitAddCircle, SeamedPath (Diffeomorph.refl (𝓘(ℝ).prod 𝓘(ℝ)) T2 ∞).toHomeomorph.symm) where
   toFun s := ⟨⟨fun t ↦ (((t : ℝ) : UnitAddCircle), s), by fun_prop⟩, by simp⟩
@@ -72,16 +78,17 @@ def horizontalLoop :
       (by fun_prop : Continuous fun p : UnitAddCircle × unitInterval ↦
         (((p.2 : ℝ) : UnitAddCircle), p.1))).subtype_mk fun _ ↦ by simp
 
-/-- The paths of the loop `TauCeti.Examples.SeamedArea.horizontalLoop`. -/
+/-- The paths of the loop {name}`TauCeti.Examples.SeamedArea.horizontalLoop`. -/
 theorem horizontalLoop_apply (s : UnitAddCircle) (t : unitInterval) :
     (horizontalLoop s).val t = (((t : ℝ) : UnitAddCircle), s) :=
   (rfl)
 
-/-- **The area transgression of the horizontal loop of the torus is the area of the torus.** For
-the identity of `T²` and its area form `dx ∧ dy`, the loop of seamed paths `γ_s(t) = ([t], [s])`
-(`TauCeti.Examples.SeamedArea.horizontalLoop`) sweeps out the torus `(t, s) ↦ [γ_s(t), t]` in the
-mapping torus `T² × S¹`, which projects onto `T²` by the identity in the orientation `dt ∧ ds`. Its
-area transgression is `∫_{T²} dx ∧ dy = 1`. -/
+/-- *The area transgression of the horizontal loop of the torus is the area of the torus.* For the
+identity of $`T^2` and its area form $`dx \land dy`, the loop of seamed paths
+$`\gamma_s(t) = ([t], [s])` ({name}`TauCeti.Examples.SeamedArea.horizontalLoop`) sweeps out the
+torus $`(t, s) \mapsto [\gamma_s(t), t]` in the mapping torus $`T^2 \times S^1`, which projects onto
+$`T^2` by the identity in the orientation $`dt \land ds`. Its area transgression is
+$`\int_{T^2} dx \land dy = 1`. -/
 theorem areaTransgression_horizontalLoop :
     SmoothMappingTorus.areaTransgression (SmoothForm.mpullback_refl areaForm) isClosed_areaForm
       (ContinuousMap.singularHomologyMap ℤ 2

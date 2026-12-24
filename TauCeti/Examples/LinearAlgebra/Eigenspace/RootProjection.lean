@@ -10,25 +10,29 @@ public import Mathlib.Data.Fin.VecNotation
 public import TauCeti.LinearAlgebra.Eigenspace.RootProjection
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 
+set_option doc.verso true
+
 /-!
 # Examples of the projection of an isolated root
 
-Let `f` be the endomorphism of `K⁴` whose matrix has diagonal entries `a, b, b, c` and one further
-entry `n`, in the second row and the third column. For `n = 0` it is diagonal; for `n ≠ 0` the block
-of `b` is not diagonalizable. A polynomial `q` in `f` acts in coordinates through the values `q(a)`,
-`q(b)` and `q(c)`, and the entry `n` contributes the derivative of `q` at `b`.
+Let $`f` be the endomorphism of $`K^4` whose matrix has diagonal entries $`a, b, b, c` and one
+further entry $`n`, in the second row and the third column. For $`n = 0` it is diagonal; for
+$`n \ne 0` the block of $`b` is not diagonalizable. A polynomial $`q` in $`f` acts in coordinates
+through the values $`q(a)`, $`q(b)` and $`q(c)`, and the entry $`n` contributes the derivative of
+$`q` at $`b`.
 
-The characteristic polynomial of `f` is `(X - a) q` with `q = (X - b)² (X - c)`. Suppose that `a` is
-different from `b` and `c`; the case `b = c` is allowed.
+The characteristic polynomial of $`f` is `(X - a) q` with $`q = (X - b)^2 (X - c)`. Suppose that
+$`a` is different from $`b` and $`c`; the case $`b = c` is allowed.
 
-* The projection `q(a)⁻¹ q(f)` is the projection onto the first coordinate, for every `n`.
-* With a single factor `X - b`, the polynomial `r = (X - b) (X - c)` still takes the value `0` at
-  `b` and `c`, but its derivative at `b` is `b - c`. So if `n ≠ 0` and `b ≠ c`, then `r(a)⁻¹ r(f)`
-  does not kill the third basis vector, and it is not a projection onto the `a`-eigenspace.
-* The first coordinate `l` satisfies `l ∘ f = a • l`, so every line on which `l` is nonzero projects
-  isomorphically onto the `a`-eigenspace.
+* The projection $`q(a)^{-1} q(f)` is the projection onto the first coordinate, for every $`n`.
+* With a single factor $`X - b`, the polynomial `r = (X - b) (X - c)` still takes the value $`0` at
+  $`b` and $`c`, but its derivative at $`b` is $`b - c`. So if $`n \ne 0` and $`b \ne c`, then
+  $`r(a)^{-1} r(f)` does not kill the third basis vector, and it is not a projection onto the
+  $`a`-eigenspace.
+* The first coordinate $`l` satisfies $`l \circ f = a \cdot l`, so every line on which $`l` is
+  nonzero projects isomorphically onto the $`a`-eigenspace.
 
-If `a` is also a root of `q`, then `q(a)` is not a unit and the formula gives `0`.
+If $`a` is also a root of $`q`, then $`q(a)` is not a unit and the formula gives $`0`.
 -/
 
 public section
@@ -39,18 +43,18 @@ namespace TauCeti.Examples.IsolatedRootProjection
 
 variable {K : Type*} [Field K] {a b c n : K}
 
-/-- The endomorphism of `K⁴` whose matrix has diagonal entries `a, b, b, c` and the entry `n` in the
-second row and the third column. -/
+/-- The endomorphism of $`K^4` whose matrix has diagonal entries $`a, b, b, c` and the entry
+{lean}`n` in the second row and the third column. -/
 def blockEnd (a b c n : K) : End K (Fin 4 → K) :=
   Matrix.mulVecLin !![a, 0, 0, 0; 0, b, n, 0; 0, 0, b, 0; 0, 0, 0, c]
 
-/-- `blockEnd a b c n` in coordinates. -/
+/-- {lean}`blockEnd a b c n` in coordinates. -/
 theorem blockEnd_apply (x : Fin 4 → K) :
     blockEnd a b c n x = ![a * x 0, b * x 1 + n * x 2, b * x 2, c * x 3] := by
   ext i
   fin_cases i <;> simp [blockEnd, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
-/-- The characteristic polynomial of `blockEnd a b c n` is `(X - a) (X - b)² (X - c)`. -/
+/-- The characteristic polynomial of {lean}`blockEnd a b c n` is $`(X - a) (X - b)^2 (X - c)`. -/
 theorem charpoly_blockEnd :
     (blockEnd a b c n).charpoly = (X - C a) * ((X - C b) ^ 2 * (X - C c)) := by
   rw [blockEnd, Matrix.charpoly_mulVecLin, Matrix.charpoly_of_isUpperTriangular]
@@ -58,8 +62,8 @@ theorem charpoly_blockEnd :
   · intro i j h
     fin_cases i <;> fin_cases j <;> simp_all
 
-/-- A polynomial in `blockEnd a b c n`, in coordinates. The entry `n` contributes the derivative of
-`q` at `b`. -/
+/-- A polynomial in {lean}`blockEnd a b c n`, in coordinates. The entry {lean}`n` contributes the
+derivative of {lean}`q` at {lean}`b`. -/
 theorem aeval_blockEnd (q : K[X]) (x : Fin 4 → K) :
     aeval (blockEnd a b c n) q x =
       ![q.eval a * x 0, q.eval b * x 1 + n * (derivative q).eval b * x 2, q.eval b * x 2,
@@ -75,7 +79,8 @@ theorem aeval_blockEnd (q : K[X]) (x : Fin 4 → K) :
     ext i
     fin_cases i <;> simp [derivative_mul] <;> ring
 
-/-- The projection of the root `a` in coordinates, for a polynomial `q` with `q(a) ≠ 0`. -/
+/-- The projection of the root {lean}`a` in coordinates, for a polynomial {lean}`q` with
+$`q(a) \ne 0`. -/
 theorem isolatedRootProjection_blockEnd {q : K[X]} (hq : q.eval a ≠ 0) (x : Fin 4 → K) :
     (blockEnd a b c n).isolatedRootProjection a q x =
       ![x 0, (q.eval b * x 1 + n * (derivative q).eval b * x 2) / q.eval a,

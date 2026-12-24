@@ -11,29 +11,32 @@ import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Dynamics.PeriodicPts.Defs
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The swap of two points: weak specification without strong specification
 
 The swap of two points has weak specification but no strong specification.
 
-The statements are proved for a map `T` that moves every point to every other point
-(`∀ z w, z = w ∨ T z = w`); this says that the space has at most two points and that `T` swaps
-them. In particular `T^[2] = id`.
+The statements are proved for a map $`T` that moves every point to every other point
+($`\forall z\, w,\ z = w \lor T(z) = w`); this says that the space has at most two points and that
+$`T` swaps them. In particular {forward_lean}`T^[2] = id`.
 
 ## Main results
 
-* `TauCeti.Examples.hasWeakSpecification_of_eq_or_apply_eq`: such a map on a nonempty space has
-  weak specification.
-* `TauCeti.Examples.not_hasStrongSpecification_of_eq_or_apply_eq`: such a map with a point `a`
-  satisfying `0 < dist a (T a)` has no strong specification.
+* {forward}`TauCeti.Examples.hasWeakSpecification_of_eq_or_apply_eq`: such a map on a nonempty space
+  has weak specification.
+* {forward}`TauCeti.Examples.not_hasStrongSpecification_of_eq_or_apply_eq`: such a map with a point
+  $`a` satisfying $`0 < \operatorname{dist}(a, T(a))` has no strong specification.
 
 ## Implementation notes
 
-The proof of weak specification takes every gap to be `0` or `1`, chosen so that the shadowing
-orbit is at the starting point of the next segment at the right time. Strong specification fails
-at the scale `dist a (T a)`: with a constant gap `τ`, the segments `(a, 1), (a, 1)` need `1 + τ`
-even, and the segments `(a, 1), (T a, 1)` need it odd.
+The proof of weak specification takes every gap to be $`0` or $`1`, chosen so that the shadowing
+orbit is at the starting point of the next segment at the right time. Strong specification fails at
+the scale $`\operatorname{dist}(a, T(a))`: with a constant gap $`\tau`, the segments
+$`(a, 1), (a, 1)` need $`1 + \tau` even, and the segments $`(a, 1), (T(a), 1)` need it odd.
 -/
 
 public section
@@ -51,7 +54,7 @@ private theorem involutive_of_eq_or_apply_eq (hswap : ∀ z w : X, z = w ∨ T z
 
 variable [PseudoMetricSpace X]
 
-/-- **The swap has weak specification.** A map `T` on a nonempty space that moves every point
+/-- *The swap has weak specification.* A map {lean}`T` on a nonempty space that moves every point
 to every other point has weak specification. -/
 theorem hasWeakSpecification_of_eq_or_apply_eq [Nonempty X]
     (hswap : ∀ z w : X, z = w ∨ T z = w) : HasWeakSpecification T := by
@@ -90,8 +93,8 @@ theorem hasWeakSpecification_of_eq_or_apply_eq [Nonempty X]
     ← IsPeriodicPt.iterate_mod_apply (congrFun hT y) (∑ l ∈ Finset.Iio i, _), hmod, hc, dist_self]
   exact hε
 
-/-- **The swap has no strong specification.** If `T` moves every point to every other point and
-some point `a` has `0 < dist a (T a)`, then `T` has no strong specification. -/
+/-- *The swap has no strong specification.* If {lean}`T` moves every point to every other point and
+some point {lean}`a` has {lean}`0 < dist a (T a)`, then {lean}`T` has no strong specification. -/
 theorem not_hasStrongSpecification_of_eq_or_apply_eq
     (hswap : ∀ z w : X, z = w ∨ T z = w) {a : X} (ha : 0 < dist a (T a)) :
     ¬ HasStrongSpecification T := by

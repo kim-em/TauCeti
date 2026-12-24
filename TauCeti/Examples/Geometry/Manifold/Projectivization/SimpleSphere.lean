@@ -8,34 +8,49 @@ module
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.HolomorphicSphere
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.SimpleSphere
 public import TauCeti.Geometry.Manifold.Projectivization.HolomorphicSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: simple and multiply covered spheres in the projective plane
 
-A nonconstant map `u` of the Riemann sphere is simple (`TauCeti.IsSimpleSphere`) when it does not
-factor through a holomorphic map of the sphere to itself of degree greater than one. Two explicit
-holomorphic spheres in `ℂℙ²`, built from polynomials by `TauCeti.RiemannSurface.polynomialSphere`,
-show how this notion sits between injectivity and multiple covering.
+A nonconstant map $`u` of the Riemann sphere is simple ({name}`TauCeti.IsSimpleSphere`) when it does
+not factor through a holomorphic map of the sphere to itself of degree greater than one. Two
+explicit holomorphic spheres in $`\mathbb{CP}^2`, built from polynomials by
+{name}`TauCeti.RiemannSurface.polynomialSphere`, show how this notion sits between injectivity and
+multiple covering.
 
-* **The nodal cubic** `z ↦ [1 : z² - 1 : z³ - z]` is simple (`isSimpleSphere_nodalCubic`) but not
-  injective (`not_injective_nodalCubic`): its image is the cubic `y² = x² (x + 1)` in the affine
-  chart, whose node at the origin is the image of the two points `±1`. These are the only points
-  sharing their image with another point (`setOf_exists_ne_nodalCubic_eq`), so the noninjective
-  set `{1, -1}` is finite, and the two branches through the node are not identified with each
-  other. Simplicity is therefore weaker than injectivity. The class of the cubic has Fubini–Study
-  area `3` (`sphereIntegral_fubiniStudyForm_nodalCubic`).
-* **The double line** `z ↦ [1 : z² : 0]` is the line `z ↦ [1 : z : 0]` composed with the power map
-  `z ↦ z²` of the sphere (`doubleLine_eq_line_comp`). The line is injective
-  (`line_injective`), hence simple (`isSimpleSphere_line`), and the double line is not
-  (`not_isSimpleSphere_doubleLine`), as it factors through a map of degree `2`; accordingly its
-  class has area `2`, twice the area `1` of the line (`sphereIntegral_fubiniStudyForm_doubleLine`,
-  `sphereIntegral_fubiniStudyForm_line`). The simple factor of the double line is the line itself.
+* *The nodal cubic* $`z \mapsto [1 : z^2 - 1 : z^3 - z]` is simple
+  ({forward (full := TauCeti.Examples.SimpleSphere.isSimpleSphere_nodalCubic)}`isSimpleSphere_nodalCubic`)
+  but not injective
+  ({forward (full := TauCeti.Examples.SimpleSphere.not_injective_nodalCubic)}`not_injective_nodalCubic`):
+  its image is the cubic $`y^2 = x^2 (x + 1)` in the affine chart, whose node at the origin is the
+  image of the two points $`\pm1`. These are the only points sharing their image with another point
+  ({forward (full := TauCeti.Examples.SimpleSphere.setOf_exists_ne_nodalCubic_eq)}`setOf_exists_ne_nodalCubic_eq`),
+  so the noninjective set $`\{1, -1\}` is finite, and the two branches through the node are not
+  identified with each other. Simplicity is therefore weaker than injectivity. The class of the
+  cubic has Fubini–Study area $`3`
+  ({forward (full := TauCeti.Examples.SimpleSphere.sphereIntegral_fubiniStudyForm_nodalCubic)}`sphereIntegral_fubiniStudyForm_nodalCubic`).
+* *The double line* $`z \mapsto [1 : z^2 : 0]` is the line $`z \mapsto [1 : z : 0]` composed with
+  the power map $`z \mapsto z^2` of the sphere
+  ({forward (full := TauCeti.Examples.SimpleSphere.doubleLine_eq_line_comp)}`doubleLine_eq_line_comp`).
+  The line is injective
+  ({forward (full := TauCeti.Examples.SimpleSphere.line_injective)}`line_injective`), hence simple
+  ({forward (full := TauCeti.Examples.SimpleSphere.isSimpleSphere_line)}`isSimpleSphere_line`), and
+  the double line is not
+  ({forward (full := TauCeti.Examples.SimpleSphere.not_isSimpleSphere_doubleLine)}`not_isSimpleSphere_doubleLine`),
+  as it factors through a map of degree $`2`; accordingly its class has area $`2`, twice the area
+  $`1` of the line
+  ({forward (full := TauCeti.Examples.SimpleSphere.sphereIntegral_fubiniStudyForm_doubleLine)}`sphereIntegral_fubiniStudyForm_doubleLine`,
+  {forward (full := TauCeti.Examples.SimpleSphere.sphereIntegral_fubiniStudyForm_line)}`sphereIntegral_fubiniStudyForm_line`).
+  The simple factor of the double line is the line itself.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, §2.5 (simple and multiply covered curves).
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_,
   arXiv:1011.1690, §4 (somewhere injective curves and the factorization of multiple covers).
 -/
 
@@ -50,7 +65,7 @@ open RiemannSurface
 
 /-! ### The nodal cubic -/
 
-/-- The polynomials `1`, `X² - 1` and `X³ - X` of the parametrization of the nodal cubic. -/
+/-- The polynomials $`1`, $`X^2 - 1` and $`X^3 - X` of the parametrization of the nodal cubic. -/
 noncomputable def nodalCubicPoly : Fin 3 → ℂ[X] := ![1, X ^ 2 - 1, X ^ 3 - X]
 
 private theorem nodalCubicPoly_coeff_ne_zero : (fun j ↦ (nodalCubicPoly j).coeff 3) ≠ 0 :=
@@ -60,8 +75,9 @@ private theorem nodalCubicPoly_eval_ne_zero (z : ℂ) :
     (fun j ↦ (nodalCubicPoly j).eval z) ≠ 0 :=
   fun h ↦ by simpa [nodalCubicPoly] using congr_fun h 0
 
-/-- The **nodal cubic** `z ↦ [1 : z² - 1 : z³ - z]`, `∞ ↦ [0 : 0 : 1]`, a holomorphic sphere in
-`ℂℙ²` whose image is the cubic `y² = x² (x + 1)` in the affine chart, with a node at the origin. -/
+/-- The *nodal cubic* $`z \mapsto [1 : z^2 - 1 : z^3 - z]`, $`\infty \mapsto [0 : 0 : 1]`, a
+holomorphic sphere in $`\mathbb{CP}^2` whose image is the cubic $`y^2 = x^2 (x + 1)` in the affine
+chart, with a node at the origin. -/
 noncomputable def nodalCubic : OnePoint ℂ → ℙ ℂ (Fin 3 → ℂ) :=
   polynomialSphere nodalCubicPoly 3 nodalCubicPoly_coeff_ne_zero nodalCubicPoly_eval_ne_zero
 
@@ -73,7 +89,7 @@ theorem contMDiff_nodalCubic : ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) ω n
   contMDiff_polynomialSphere natDegree_nodalCubicPoly_le
 
 /-- Two finite points have the same image on the nodal cubic exactly when they are equal or are
-the two preimages `±1` of the node. -/
+the two preimages $`\pm1` of the node. -/
 private theorem nodalCubic_coe_eq_coe_iff (z w : ℂ) :
     nodalCubic z = nodalCubic w ↔ z = w ∨ z = 1 ∧ w = -1 ∨ z = -1 ∧ w = 1 := by
   simp only [nodalCubic, polynomialSphere_coe, mk_eq_mk_iff']
@@ -108,17 +124,18 @@ private theorem nodalCubic_infty_ne_coe (z : ℂ) : nodalCubic ∞ ≠ nodalCubi
   simp [nodalCubicPoly, coeff_X, coeff_one] at h0 h2
   simp [h0] at h2
 
-/-- The two branches of the nodal cubic through the node: `±1` have the same image `[1 : 0 : 0]`. -/
+/-- The two branches of the nodal cubic through the node: $`\pm1` have the same image
+$`[1 : 0 : 0]`. -/
 theorem nodalCubic_one_eq_neg_one : nodalCubic (1 : ℂ) = nodalCubic (-1 : ℂ) :=
   (nodalCubic_coe_eq_coe_iff 1 (-1)).2 (Or.inr (Or.inl ⟨rfl, rfl⟩))
 
-/-- **The nodal cubic is not injective**: the node has the two preimages `±1`. -/
+/-- *The nodal cubic is not injective*: the node has the two preimages $`\pm1`. -/
 theorem not_injective_nodalCubic : ¬Injective nodalCubic := fun h ↦ by
   have := h nodalCubic_one_eq_neg_one
   norm_num [OnePoint.coe_eq_coe] at this
 
-/-- The image of a point `x` of the nodal cubic has a second preimage exactly at the two points
-`±1` over the node: the noninjective set of the nodal cubic is `{1, -1}`, which is finite. -/
+/-- The image of a point $`x` of the nodal cubic has a second preimage exactly at the two points
+$`\pm1` over the node: the noninjective set of the nodal cubic is $`\{1, -1\}`, which is finite. -/
 theorem setOf_exists_ne_nodalCubic_eq :
     {x : OnePoint ℂ | ∃ y ≠ x, nodalCubic y = nodalCubic x} =
       {((1 : ℂ) : OnePoint ℂ), ((-1 : ℂ) : OnePoint ℂ)} := by
@@ -143,8 +160,9 @@ theorem setOf_exists_ne_nodalCubic_eq :
     · exact ⟨(-1 : ℂ), by norm_num [OnePoint.coe_eq_coe], nodalCubic_one_eq_neg_one.symm⟩
     · exact ⟨(1 : ℂ), by norm_num [OnePoint.coe_eq_coe], nodalCubic_one_eq_neg_one⟩
 
-/-- **The nodal cubic is simple:** it does not factor through a holomorphic map of the sphere to
-itself of degree greater than one, although it is not injective (`not_injective_nodalCubic`). -/
+/-- *The nodal cubic is simple:* it does not factor through a holomorphic map of the sphere to
+itself of degree greater than one, although it is not injective ({name}`not_injective_nodalCubic`).
+-/
 theorem isSimpleSphere_nodalCubic : IsSimpleSphere nodalCubic := by
   have hinj : InjOn nodalCubic {((1 : ℂ) : OnePoint ℂ), ((-1 : ℂ) : OnePoint ℂ)}ᶜ := by
     intro x hx y _ hxy
@@ -162,9 +180,9 @@ theorem isSimpleSphere_nodalCubic : IsSimpleSphere nodalCubic := by
     rw [setOf_exists_ne_nodalCubic_eq] at hmem
     norm_num [OnePoint.coe_eq_coe] at hmem
 
-/-- **The nodal cubic has area `3`**: read in the model `ℂℙ²` of
-`TauCeti.ComplexProjectiveSpace`, its class has Fubini–Study area `3`, three times that of a line,
-as its parametrizing polynomials have degree `3`. -/
+/-- *The nodal cubic has area $`3`*: read in the model $`\mathbb{CP}^2` of
+{name}`TauCeti.ComplexProjectiveSpace`, its class has Fubini–Study area $`3`, three times that of a
+line, as its parametrizing polynomials have degree $`3`. -/
 theorem sphereIntegral_fubiniStudyForm_nodalCubic :
     let u : C(OnePoint ℂ, ComplexProjectiveSpace 2) :=
       (ComplexProjectiveSpace.homeomorphProjectivization 2).symm.toContinuousMap.comp
@@ -178,7 +196,7 @@ theorem sphereIntegral_fubiniStudyForm_nodalCubic :
 
 /-! ### A double cover of a line -/
 
-/-- The polynomials `1`, `X` and `0` of a line. -/
+/-- The polynomials $`1`, {name}`X` and $`0` of a line. -/
 noncomputable def linePoly : Fin 3 → ℂ[X] := ![1, X, 0]
 
 private theorem linePoly_coeff_ne_zero : (fun j ↦ (linePoly j).coeff 1) ≠ 0 :=
@@ -187,11 +205,11 @@ private theorem linePoly_coeff_ne_zero : (fun j ↦ (linePoly j).coeff 1) ≠ 0 
 private theorem linePoly_eval_ne_zero (z : ℂ) : (fun j ↦ (linePoly j).eval z) ≠ 0 :=
   fun h ↦ by simpa [linePoly] using congr_fun h 0
 
-/-- The line `z ↦ [1 : z : 0]`, `∞ ↦ [0 : 1 : 0]` of `ℂℙ²`. -/
+/-- The line $`z \mapsto [1 : z : 0]`, $`\infty \mapsto [0 : 1 : 0]` of $`\mathbb{CP}^2`. -/
 noncomputable def line : OnePoint ℂ → ℙ ℂ (Fin 3 → ℂ) :=
   polynomialSphere linePoly 1 linePoly_coeff_ne_zero linePoly_eval_ne_zero
 
-/-- The polynomials `1`, `X²` and `0` of the double line. -/
+/-- The polynomials $`1`, $`X^2` and $`0` of the double line. -/
 noncomputable def doubleLinePoly : Fin 3 → ℂ[X] := ![1, X ^ 2, 0]
 
 private theorem doubleLinePoly_coeff_ne_zero : (fun j ↦ (doubleLinePoly j).coeff 2) ≠ 0 :=
@@ -200,8 +218,9 @@ private theorem doubleLinePoly_coeff_ne_zero : (fun j ↦ (doubleLinePoly j).coe
 private theorem doubleLinePoly_eval_ne_zero (z : ℂ) : (fun j ↦ (doubleLinePoly j).eval z) ≠ 0 :=
   fun h ↦ by simpa [doubleLinePoly] using congr_fun h 0
 
-/-- The **double line** `z ↦ [1 : z² : 0]`, `∞ ↦ [0 : 1 : 0]`, the line `z ↦ [1 : z : 0]` composed
-with the power map `z ↦ z²` of the sphere (`doubleLine_eq_line_comp`). -/
+/-- The *double line* $`z \mapsto [1 : z^2 : 0]`, $`\infty \mapsto [0 : 1 : 0]`, the line
+$`z \mapsto [1 : z : 0]` composed with the power map $`z \mapsto z^2` of the sphere
+({forward}`doubleLine_eq_line_comp`). -/
 noncomputable def doubleLine : OnePoint ℂ → ℙ ℂ (Fin 3 → ℂ) :=
   polynomialSphere doubleLinePoly 2 doubleLinePoly_coeff_ne_zero doubleLinePoly_eval_ne_zero
 
@@ -219,7 +238,7 @@ theorem contMDiff_line : ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) ω line :=
 theorem contMDiff_doubleLine : ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) ω doubleLine :=
   contMDiff_polynomialSphere natDegree_doubleLinePoly_le
 
-/-- The double line is the line composed with the power map `z ↦ z²` of the sphere. -/
+/-- The double line is the line composed with the power map $`z \mapsto z^2` of the sphere. -/
 theorem doubleLine_eq_line_comp : doubleLine = line ∘ OnePoint.map fun z : ℂ ↦ z ^ 2 := by
   funext x
   induction x using OnePoint.rec with
@@ -234,7 +253,7 @@ theorem doubleLine_eq_line_comp : doubleLine = line ∘ OnePoint.map fun z : ℂ
     funext j
     fin_cases j <;> simp [doubleLinePoly, linePoly]
 
-/-- **The line is injective**: distinct points of the sphere have distinct images. -/
+/-- *The line is injective*: distinct points of the sphere have distinct images. -/
 theorem line_injective : Injective line := by
   -- A finite point `z` and `∞` have distinct images: the first coordinate of `[1 : z : 0]` is
   -- nonzero while that of `[0 : 1 : 0]` vanishes.
@@ -262,13 +281,13 @@ theorem line_injective : Injective line := by
       rw [h0, one_mul] at h1
       rw [h1]
 
-/-- **The line is simple**: it is injective. -/
+/-- *The line is simple*: it is injective. -/
 theorem isSimpleSphere_line : IsSimpleSphere line :=
   isSimpleSphere_of_injOn (z := ∞) Filter.univ_mem line_injective.injOn
     fun _ hw ↦ line_injective hw
 
-/-- **The double line is not simple**: it factors through the power map `z ↦ z²` of the sphere,
-of degree `2`, over the simple line. -/
+/-- *The double line is not simple*: it factors through the power map $`z \mapsto z^2` of the
+sphere, of degree $`2`, over the simple line. -/
 theorem not_isSimpleSphere_doubleLine : ¬IsSimpleSphere doubleLine := by
   have hdeg : 1 < RiemannSurface.degree
       (FiniteHolomorphicMap.spherePow (two_ne_zero : (2 : ℕ) ≠ 0)) := by
@@ -277,8 +296,8 @@ theorem not_isSimpleSphere_doubleLine : ¬IsSimpleSphere doubleLine := by
   rw [doubleLine_eq_line_comp, ← FiniteHolomorphicMap.coe_spherePow two_ne_zero]
   exact not_isSimpleSphere_comp hdeg line
 
-/-- **The line has area `1`**: read in the model `ℂℙ²` of `TauCeti.ComplexProjectiveSpace`, its
-class has Fubini–Study area `1`, the area of a line. -/
+/-- *The line has area $`1`*: read in the model $`\mathbb{CP}^2` of
+{name}`TauCeti.ComplexProjectiveSpace`, its class has Fubini–Study area $`1`, the area of a line. -/
 theorem sphereIntegral_fubiniStudyForm_line :
     let u : C(OnePoint ℂ, ComplexProjectiveSpace 2) :=
       (ComplexProjectiveSpace.homeomorphProjectivization 2).symm.toContinuousMap.comp
@@ -290,8 +309,9 @@ theorem sphereIntegral_fubiniStudyForm_line :
     (n := 1) (hc := linePoly_coeff_ne_zero) (hP := linePoly_eval_ne_zero)
     natDegree_linePoly_le (u := u) fun x ↦ by simp [u, line]
 
-/-- **The double line has area `2`**: read in the model `ℂℙ²` of `TauCeti.ComplexProjectiveSpace`,
-its class has Fubini–Study area `2`, twice the area of the line, as it covers the line twice. -/
+/-- *The double line has area $`2`*: read in the model $`\mathbb{CP}^2` of
+{name}`TauCeti.ComplexProjectiveSpace`, its class has Fubini–Study area $`2`, twice the area of the
+line, as it covers the line twice. -/
 theorem sphereIntegral_fubiniStudyForm_doubleLine :
     let u : C(OnePoint ℂ, ComplexProjectiveSpace 2) :=
       (ComplexProjectiveSpace.homeomorphProjectivization 2).symm.toContinuousMap.comp

@@ -8,14 +8,16 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Complexification
 import Mathlib.Geometry.Manifold.Instances.Sphere
 
+set_option doc.verso true
+
 /-!
 # Native complexified-section topology examples
 
-Constant sections with values `2 + 3i` compute the real/imaginary product, its inverse, the
+Constant sections with values $`2 + 3i` compute the real/imaginary product, its inverse, the
 quarter-turn and conjugation at finite, smooth, analytic, and zero regularity. A nonzero
-coordinate in the infinite fibre `C([0,1], ℝ)` exercises the API without finite-rank or
+coordinate in the infinite fibre $`C([0,1], \mathbb{R})` exercises the API without finite-rank or
 locally compact fibre hypotheses. Further clients use rank zero, an empty base and frame family, a
-disconnected base with distinct component values, and the actual native tangent bundle of `S²`.
+disconnected base with distinct component values, and the actual native tangent bundle of $`S^2`.
 -/
 
 public section
@@ -75,7 +77,8 @@ private def complexSectionTopology (F : Type*) [NormedAddCommGroup F] [NormedSpa
 
 attribute [local instance] realSectionTopology complexSectionTopology
 
-/-- The native complexified constant section with real value `a` and imaginary value `b`. -/
+/-- The native complexified constant section with real value {lean}`a` and imaginary value
+{lean}`b`. -/
 def constantPair (n : ℕ∞ω) (a b : ℝ) :
     Cₛ^n⟮𝓘(ℝ, ℝ); Complexification ℝ, fun _ : ℝ ↦ ℂ ⊗[ℝ] ℝ⟯ :=
   ContMDiffSection.oneTmulLinearMap 𝓘(ℝ, ℝ) ℝ n (Bundle.Trivial ℝ ℝ)

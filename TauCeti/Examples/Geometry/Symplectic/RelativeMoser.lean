@@ -12,49 +12,73 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: relative Poincaré and relative Moser along the `x`-axis
+# Examples: relative Poincaré and relative Moser along the $`x`-axis
 
-Let `Q` be the `x`-axis `ℝ × {0}` of the plane `ℝ × ℝ`. Three explicit computations test what
-the relative Poincaré lemma and the relative Moser theorems say along `Q`, and which hypotheses
-they need.
+Let $`Q` be the $`x`-axis $`\mathbb{R} \times \{0\}` of the plane $`\mathbb{R} \times \mathbb{R}`.
+Three explicit computations test what the relative Poincaré lemma and the relative Moser theorems
+say along $`Q`, and which hypotheses they need.
 
-* **The relative primitive of `dx ∧ dy`.** The area form `dx ∧ dy` restricts to zero on `Q`.
-  The relative Poincaré operator `TauCeti.fiberwisePoincareHomotopy`, which contracts along the
-  fibre scaling `(x, y) ↦ (x, t y)`, turns it into the primitive `-y dx`
-  (`fiberwisePoincareHomotopy_realPlaneDx_wedge_realPlaneDy`), which vanishes along `Q`
-  (`neg_realPlaneYDx_mk_zero`). The form `x dy` is also a primitive of `dx ∧ dy`
-  (`Prod.extDeriv_realPlaneXDy`), but it does not vanish along `Q`
-  (`realPlaneXDy_mk_zero_ne_zero`): among the primitives, fibre scaling selects one vanishing
-  along `Q`.
-* **Forms agreeing along `Q`.** The forms `dx ∧ dy` and `(1 + y²) dx ∧ dy`
-  (`oneAddSqAreaForm`) agree as full ambient tensors at every point of `Q`
-  (`oneAddSqAreaForm_val_eq`). Let `g` be the inverse of the homeomorphism `u ↦ u + u³ / 3`
-  (`cubicHomeomorph`), so that `(1 + g²) g' = 1` (`hasDerivAt_cubicHomeomorph_symm`). The
-  diffeomorphism `φ(x, y) = (x, g y)` (`cubicReparamSnd`) pulls `(1 + y²) dx ∧ dy` back to
-  `dx ∧ dy` (`mpullback_cubicReparamSnd_oneAddSqAreaForm`), fixes `Q` pointwise
-  (`cubicReparamSnd_mk_zero`) and has differential the identity along `Q`
-  (`mfderiv_cubicReparamSnd_mk_zero`). This is the conclusion of the relative Moser theorem with
-  prescribed first jet,
-  `TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`, made explicit
-  along the noncompact axis `Q`.
-* **Forms agreeing only after restriction to `Q`.** The forms `dx ∧ dy` and `2 dx ∧ dy` both
-  restrict to zero on `Q` (`mpullback_inclX_two_smul_constSmooth`), but differ at every point
-  (`two_smul_constSmooth_val_ne`). The diffeomorphism `(x, y) ↦ (x, y / 2)` (`halfScaleSnd`) pulls
-  `2 dx ∧ dy` back to `dx ∧ dy` (`mpullback_halfScaleSnd_two_smul_constSmooth`) and fixes `Q`
-  (`halfScaleSnd_mk_zero`), with differential `diag(1, 1 / 2)` (`mfderiv_halfScaleSnd_apply`).
-  Every smooth map pulling `2 dx ∧ dy` back to `dx ∧ dy` at a point has Jacobian determinant `1 / 2`
-  there (`det_fderiv_eq_of_mpullback_two_smul_constSmooth`), so none has differential the identity
-  (`fderiv_ne_id_of_mpullback_two_smul_constSmooth`). When two forms agree only after restriction
-  to `Q`, a diffeomorphism fixing `Q` can still exist, but its first jet along `Q` cannot be
-  prescribed: the full ambient agreement along the submanifold assumed by
-  `TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq` cannot be
-  weakened to agreement of the restrictions.
+* *The relative primitive of $`dx \land dy`.* The area form $`dx \land dy` restricts to zero on
+  $`Q`. The relative Poincaré operator {name}`TauCeti.fiberwisePoincareHomotopy`, which contracts
+  along the fibre scaling $`(x, y) \mapsto (x, t y)`, turns it into the primitive $`-y \, dx`
+  ({forward (full := TauCeti.Examples.RelativeMoser.fiberwisePoincareHomotopy_realPlaneDx_wedge_realPlaneDy)}`fiberwisePoincareHomotopy_realPlaneDx_wedge_realPlaneDy`),
+  which vanishes along $`Q`
+  ({forward (full := TauCeti.Examples.RelativeMoser.neg_realPlaneYDx_mk_zero)}`neg_realPlaneYDx_mk_zero`).
+  The form $`x \, dy` is also a primitive of $`dx \land dy` ({name}`Prod.extDeriv_realPlaneXDy`),
+  but it does not vanish along $`Q`
+  ({forward (full := TauCeti.Examples.RelativeMoser.realPlaneXDy_mk_zero_ne_zero)}`realPlaneXDy_mk_zero_ne_zero`):
+  among the primitives, fibre scaling selects one vanishing along $`Q`.
+* *Forms agreeing along $`Q`.* The forms $`dx \land dy` and $`(1 + y^2) dx \land dy`
+  ({forward (full := TauCeti.Examples.RelativeMoser.oneAddSqAreaForm)}`oneAddSqAreaForm`) agree as
+  full ambient tensors at every point of $`Q`
+  ({forward (full := TauCeti.Examples.RelativeMoser.oneAddSqAreaForm_val_eq)}`oneAddSqAreaForm_val_eq`).
+  Let $`g` be the inverse of the homeomorphism $`u \mapsto u + u^3 / 3`
+  ({forward (full := TauCeti.Examples.RelativeMoser.cubicHomeomorph)}`cubicHomeomorph`), so that
+  $`(1 + g^2) g' = 1`
+  ({forward (full := TauCeti.Examples.RelativeMoser.hasDerivAt_cubicHomeomorph_symm)}`hasDerivAt_cubicHomeomorph_symm`).
+  The diffeomorphism $`\varphi(x, y) = (x, g y)`
+  ({forward (full := TauCeti.Examples.RelativeMoser.cubicReparamSnd)}`cubicReparamSnd`) pulls
+  $`(1 + y^2) dx \land dy` back to $`dx \land dy`
+  ({forward (full := TauCeti.Examples.RelativeMoser.mpullback_cubicReparamSnd_oneAddSqAreaForm)}`mpullback_cubicReparamSnd_oneAddSqAreaForm`),
+  fixes $`Q` pointwise
+  ({forward (full := TauCeti.Examples.RelativeMoser.cubicReparamSnd_mk_zero)}`cubicReparamSnd_mk_zero`)
+  and has differential the identity along $`Q`
+  ({forward (full := TauCeti.Examples.RelativeMoser.mfderiv_cubicReparamSnd_mk_zero)}`mfderiv_cubicReparamSnd_mk_zero`).
+  This is the conclusion of the relative Moser theorem with prescribed first jet,
+  {name (scope := "TauCeti.Geometry.Symplectic.Manifold.RelativeMoser")}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`,
+  made explicit along the noncompact axis $`Q`.
+* *Forms agreeing only after restriction to $`Q`.* The forms $`dx \land dy` and $`2 dx \land dy`
+  both restrict to zero on $`Q`
+  ({forward (full := TauCeti.Examples.RelativeMoser.mpullback_inclX_two_smul_constSmooth)}`mpullback_inclX_two_smul_constSmooth`),
+  but differ at every point
+  ({forward (full := TauCeti.Examples.RelativeMoser.two_smul_constSmooth_val_ne)}`two_smul_constSmooth_val_ne`).
+  The diffeomorphism $`(x, y) \mapsto (x, y / 2)`
+  ({forward (full := TauCeti.Examples.RelativeMoser.halfScaleSnd)}`halfScaleSnd`) pulls
+  $`2 dx \land dy` back to $`dx \land dy`
+  ({forward (full := TauCeti.Examples.RelativeMoser.mpullback_halfScaleSnd_two_smul_constSmooth)}`mpullback_halfScaleSnd_two_smul_constSmooth`)
+  and fixes $`Q`
+  ({forward (full := TauCeti.Examples.RelativeMoser.halfScaleSnd_mk_zero)}`halfScaleSnd_mk_zero`),
+  with differential $`\operatorname{diag}(1, 1 / 2)`
+  ({forward (full := TauCeti.Examples.RelativeMoser.mfderiv_halfScaleSnd_apply)}`mfderiv_halfScaleSnd_apply`).
+  Every smooth map pulling $`2 dx \land dy` back to $`dx \land dy` at a point has Jacobian
+  determinant $`1 / 2` there
+  ({forward (full := TauCeti.Examples.RelativeMoser.det_fderiv_eq_of_mpullback_two_smul_constSmooth)}`det_fderiv_eq_of_mpullback_two_smul_constSmooth`),
+  so none has differential the identity
+  ({forward (full := TauCeti.Examples.RelativeMoser.fderiv_ne_id_of_mpullback_two_smul_constSmooth)}`fderiv_ne_id_of_mpullback_two_smul_constSmooth`).
+  When two forms agree only after restriction to $`Q`, a diffeomorphism fixing $`Q` can still exist,
+  but its first jet along $`Q` cannot be prescribed: the full ambient agreement along the
+  submanifold assumed by
+  {name (scope := "TauCeti.Geometry.Symplectic.Manifold.RelativeMoser")}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`
+  cannot be weakened to agreement of the restrictions.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Proposition 6.8 (the relative Poincaré lemma) and Theorem 7.4 (relative Moser).
 -/
 
@@ -67,11 +91,11 @@ open scoped ContDiff Manifold
 
 namespace TauCeti.Examples.RelativeMoser
 
-/-! ### The relative primitive of `dx ∧ dy` -/
+/-! ### The relative primitive of $`dx \land dy` -/
 
-/-- **Fibre scaling turns `dx ∧ dy` into `-y dx`.** The relative Poincaré operator of the area
-form `dx ∧ dy`, which integrates its contraction along the fibre scaling `(x, y) ↦ (x, t y)`
-towards the `x`-axis, is the one-form `-y dx`. -/
+/-- *Fibre scaling turns $`dx \land dy` into $`-y \, dx`.* The relative Poincaré operator of the
+area form $`dx \land dy`, which integrates its contraction along the fibre scaling
+$`(x, y) \mapsto (x, t y)` towards the $`x`-axis, is the one-form $`-y \, dx`. -/
 theorem fiberwisePoincareHomotopy_realPlaneDx_wedge_realPlaneDy :
     fiberwisePoincareHomotopy (fun p : ℝ × ℝ ↦ (Prod.realPlaneDx p).wedge (Prod.realPlaneDy p)) =
       -Prod.realPlaneYDx := by
@@ -94,51 +118,53 @@ theorem fiberwisePoincareHomotopy_realPlaneDx_wedge_realPlaneDy :
     simp [mul_comm]
   simp only [h, intervalIntegral.integral_const, sub_zero, one_smul, Pi.neg_apply]
 
-/-- **The relative primitive `-y dx` vanishes along the `x`-axis**, and its exterior derivative is
-`dx ∧ dy` (`Prod.extDeriv_realPlaneYDx`), as the relative Poincaré lemma asserts for a closed form
-restricting to zero on the `x`-axis. -/
+/-- *The relative primitive $`-y \, dx` vanishes along the {lean}`x`-axis*, and its exterior
+derivative is $`dx \land dy` ({name}`Prod.extDeriv_realPlaneYDx`), as the relative Poincaré lemma
+asserts for a closed form restricting to zero on the {lean}`x`-axis. -/
 theorem neg_realPlaneYDx_mk_zero (x : ℝ) : -Prod.realPlaneYDx (x, 0) = 0 := by
   rw [← Pi.neg_apply, ← fiberwisePoincareHomotopy_realPlaneDx_wedge_realPlaneDy,
     fiberwisePoincareHomotopy_zeroSection]
 
-/-- **The primitive `x dy` of `dx ∧ dy` does not vanish along the `x`-axis**: it is nonzero at
-every point `(x, 0)` with `x ≠ 0`. So the primitive is not determined by `d β = dx ∧ dy`, and
-fibre scaling selects one vanishing along the axis. That `x dy` is a primitive of `dx ∧ dy` is
-`Prod.extDeriv_realPlaneXDy`. -/
+/-- *The primitive $`x \, dy` of $`dx \land dy` does not vanish along the {lean}`x`-axis*: it is
+nonzero at every point $`(x, 0)` with $`x \ne 0`. So the primitive is not determined by
+$`d \beta = dx \land dy`, and fibre scaling selects one vanishing along the axis. That $`x \, dy` is
+a primitive of $`dx \land dy` is {name}`Prod.extDeriv_realPlaneXDy`. -/
 theorem realPlaneXDy_mk_zero_ne_zero {x : ℝ} (hx : x ≠ 0) : Prod.realPlaneXDy (x, 0) ≠ 0 := by
   intro h
   have := congrArg (fun α : (ℝ × ℝ) [⋀^Fin 1]→L[ℝ] ℝ ↦ α ![(0, 1)]) h
   simp [hx] at this
 
-/-! ### Forms agreeing along the `x`-axis: `(1 + y²) dx ∧ dy` and `dx ∧ dy` -/
+/-! ### Forms agreeing along the $`x`-axis: $`(1 + y^2) dx \land dy` and $`dx \land dy` -/
 
-/-- The smooth function `(x, y) ↦ 1 + y²` on the plane. -/
+/-- The smooth function $`(x, y) \mapsto 1 + y^2` on the plane. -/
 private def oneAddSq : C^∞⟮𝓘(ℝ, ℝ × ℝ), ℝ × ℝ; ℝ⟯ :=
   ⟨fun p ↦ 1 + p.2 ^ 2, (by fun_prop : ContDiff ℝ ∞ fun p : ℝ × ℝ ↦ 1 + p.2 ^ 2).contMDiff⟩
 
 private theorem oneAddSq_apply (p : ℝ × ℝ) : oneAddSq p = 1 + p.2 ^ 2 :=
   (rfl)
 
-/-- The two-form `(1 + y²) dx ∧ dy` on the plane. -/
+/-- The two-form $`(1 + y^2) dx \land dy` on the plane. -/
 def oneAddSqAreaForm : SmoothTwoForm 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) :=
   SmoothForm.funSMulₗ oneAddSq (stdSymplecticForm (V := ℝ)).constSmooth
 
-/-- The form `(1 + y²) dx ∧ dy` evaluates as `(v, w) ↦ (1 + y²) (v₁ w₂ - v₂ w₁)` at `(x, y)`. -/
+/-- The form $`(1 + y^2) dx \land dy` evaluates as $`(v, w) \mapsto (1 + y^2) (v_1 w_2 - v_2 w_1)`
+at $`(x, y)`. -/
 theorem eval₂_oneAddSqAreaForm (x : ℝ × ℝ) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) :
     oneAddSqAreaForm.eval₂ x v w = (1 + x.2 ^ 2) * (v.1 * w.2 - v.2 * w.1) := by
   rw [SmoothBundleForm.eval₂_apply, oneAddSqAreaForm, SmoothForm.coe_funSMulₗ]
   simp only [smul_apply, smul_eq_mul]
   rw [oneAddSq_apply, ← SmoothBundleForm.eval₂_apply, eval₂_constSmooth_stdSymplecticForm]
 
-/-- **`(1 + y²) dx ∧ dy` and `dx ∧ dy` agree along the `x`-axis**, as full ambient tensors. -/
+/-- *$`(1 + y^2) dx \land dy` and $`dx \land dy` agree along the {lean}`x`-axis*, as full ambient
+tensors. -/
 theorem oneAddSqAreaForm_val_eq (x : ℝ) :
     oneAddSqAreaForm.val (x, 0) = (stdSymplecticForm (V := ℝ)).constSmooth.val (x, 0) :=
   SmoothBundleForm.apply_eq_of_eval₂_eq fun v w ↦ by
     rw [eval₂_oneAddSqAreaForm, eval₂_constSmooth_stdSymplecticForm]
     simp
 
-/-- The homeomorphism `u ↦ u + u³ / 3` of the real line, strictly increasing with derivative
-`1 + u² > 0`. -/
+/-- The homeomorphism $`u \mapsto u + u^3 / 3` of the real line, strictly increasing with derivative
+$`1 + u^2 > 0`. -/
 def cubicHomeomorph : ℝ ≃ₜ ℝ :=
   (StrictMono.orderIsoOfSurjective (fun u : ℝ ↦ u + u ^ 3 / 3)
     (strictMono_id.add ((Odd.strictMono_pow (by decide)).div_const (by norm_num)))
@@ -148,32 +174,32 @@ def cubicHomeomorph : ℝ ≃ₜ ℝ :=
       (Filter.tendsto_atBot_mono' _ (Filter.eventually_le_atBot 0 |>.mono fun u hu ↦ by
         dsimp; nlinarith [Odd.pow_nonpos (n := 3) (by decide) hu]) Filter.tendsto_id))).toHomeomorph
 
-/-- The homeomorphism `cubicHomeomorph` is `u ↦ u + u³ / 3`. -/
+/-- The homeomorphism {name}`cubicHomeomorph` is $`u \mapsto u + u^3 / 3`. -/
 @[simp]
 theorem cubicHomeomorph_apply (u : ℝ) : cubicHomeomorph u = u + u ^ 3 / 3 :=
   (rfl)
 
-/-- The derivative of `u ↦ u + u³ / 3` is `1 + u²`. -/
+/-- The derivative of $`u \mapsto u + u^3 / 3` is $`1 + u^2`. -/
 theorem hasDerivAt_cubicHomeomorph (u : ℝ) : HasDerivAt cubicHomeomorph (1 + u ^ 2) u := by
   have h := (hasDerivAt_id u).add ((hasDerivAt_pow 3 u).div_const 3)
   convert h using 1
   · ext; simp
   · simp
 
-/-- The inverse `g` of `u ↦ u + u³ / 3` is smooth. -/
+/-- The inverse $`g` of $`u \mapsto u + u^3 / 3` is smooth. -/
 theorem contDiff_cubicHomeomorph_symm : ContDiff ℝ ∞ cubicHomeomorph.symm :=
   cubicHomeomorph.contDiff_symm_deriv (fun u ↦ by positivity) hasDerivAt_cubicHomeomorph
     (by fun_prop : ContDiff ℝ ∞ fun u : ℝ ↦ u + u ^ 3 / 3)
 
-/-- **The inverse `g` of `u ↦ u + u³ / 3` satisfies `(1 + g²) g' = 1`.** -/
+/-- *The inverse $`g` of $`u \mapsto u + u^3 / 3` satisfies $`(1 + g^2) g' = 1`.* -/
 theorem hasDerivAt_cubicHomeomorph_symm (y : ℝ) :
     HasDerivAt cubicHomeomorph.symm (1 + cubicHomeomorph.symm y ^ 2)⁻¹ y :=
   HasDerivAt.of_local_left_inverse cubicHomeomorph.symm.continuous.continuousAt
     (hasDerivAt_cubicHomeomorph _) (by positivity)
     (Filter.Eventually.of_forall cubicHomeomorph.apply_symm_apply)
 
-/-- The diffeomorphism `φ(x, y) = (x, g y)` of the plane, where `g` is the inverse of
-`u ↦ u + u³ / 3`. -/
+/-- The diffeomorphism $`\varphi(x, y) = (x, g y)` of the plane, where $`g` is the inverse of
+$`u \mapsto u + u^3 / 3`. -/
 def cubicReparamSnd : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ) where
   toFun p := (p.1, cubicHomeomorph.symm p.2)
   invFun p := (p.1, cubicHomeomorph p.2)
@@ -184,21 +210,22 @@ def cubicReparamSnd : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ
   contMDiff_invFun := (by fun_prop : ContDiff ℝ ∞ fun p : ℝ × ℝ ↦
     (p.1, p.2 + p.2 ^ 3 / 3)).contMDiff
 
-/-- The diffeomorphism `cubicReparamSnd` is `(x, y) ↦ (x, g y)`. -/
+/-- The diffeomorphism {name}`cubicReparamSnd` is $`(x, y) \mapsto (x, g y)`. -/
 @[simp]
 theorem cubicReparamSnd_apply (p : ℝ × ℝ) : cubicReparamSnd p = (p.1, cubicHomeomorph.symm p.2) :=
   (rfl)
 
-/-- The inverse `g` of `u ↦ u + u³ / 3` fixes `0`. -/
+/-- The inverse $`g` of $`u \mapsto u + u^3 / 3` fixes $`0`. -/
 @[simp]
 theorem cubicHomeomorph_symm_zero : cubicHomeomorph.symm 0 = 0 :=
   cubicHomeomorph.symm_apply_eq.2 (by simp)
 
-/-- `φ(x, y) = (x, g y)` fixes the `x`-axis pointwise. -/
+/-- $`\varphi(x, y) = (x, g y)` fixes the {lean}`x`-axis pointwise. -/
 theorem cubicReparamSnd_mk_zero (x : ℝ) : cubicReparamSnd (x, 0) = (x, 0) := by
   simp
 
-/-- The differential of `φ(x, y) = (x, g y)` at `(x, y)` is `v ↦ (v₁, v₂ / (1 + g(y)²))`. -/
+/-- The differential of $`\varphi(x, y) = (x, g y)` at $`(x, y)` is
+$`v \mapsto (v_1, v_2 / (1 + g(y)^2))`. -/
 theorem mfderiv_cubicReparamSnd_apply (p : ℝ × ℝ) (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) p) :
     mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) cubicReparamSnd p v =
       (v.1, (1 + cubicHomeomorph.symm p.2 ^ 2)⁻¹ * v.2) := by
@@ -214,7 +241,7 @@ theorem mfderiv_cubicReparamSnd_apply (p : ℝ × ℝ) (v : TangentSpace 𝓘(�
     smul_apply, ContinuousLinearMap.coe_snd', smul_eq_mul]
   rw [NormedSpace.fromTangentSpace_apply]
 
-/-- **`φ` has differential the identity along the `x`-axis.** -/
+/-- *$`\varphi` has differential the identity along the {lean}`x`-axis.* -/
 theorem mfderiv_cubicReparamSnd_mk_zero (x : ℝ) :
     mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) cubicReparamSnd (x, 0) =
       ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, ℝ × ℝ) (x, 0)) := by
@@ -224,8 +251,8 @@ theorem mfderiv_cubicReparamSnd_mk_zero (x : ℝ) :
   -- A tangent vector of the plane is a pair of reals, so it is the pair of its components.
   exact Prod.mk.eta.trans (ContinuousLinearMap.id_apply v).symm
 
-/-- **`φ(x, y) = (x, g y)` pulls `(1 + y²) dx ∧ dy` back to `dx ∧ dy`**, since
-`(1 + g²) g' = 1`. -/
+/-- *$`\varphi(x, y) = (x, g y)` pulls $`(1 + y^2) dx \land dy` back to $`dx \land dy`*, since
+$`(1 + g^2) g' = 1`. -/
 theorem mpullback_cubicReparamSnd_oneAddSqAreaForm :
     SmoothForm.mpullback cubicReparamSnd cubicReparamSnd.contMDiff oneAddSqAreaForm =
       (stdSymplecticForm (V := ℝ)).constSmooth :=
@@ -235,16 +262,16 @@ theorem mpullback_cubicReparamSnd_oneAddSqAreaForm :
     have : (1 + cubicHomeomorph.symm p.2 ^ 2) ≠ 0 := by positivity
     field_simp
 
-/-! ### Forms agreeing only after restriction: `2 dx ∧ dy` and `dx ∧ dy` -/
+/-! ### Forms agreeing only after restriction: $`2 dx \land dy` and $`dx \land dy` -/
 
-/-- The inclusion `x ↦ (x, 0)` of the `x`-axis into the plane. -/
+/-- The inclusion $`x \mapsto (x, 0)` of the {lean}`x`-axis into the plane. -/
 def inclX (x : ℝ) : ℝ × ℝ := (x, 0)
 
-/-- The inclusion of the `x`-axis is smooth. -/
+/-- The inclusion of the {lean}`x`-axis is smooth. -/
 theorem contMDiff_inclX : ContMDiff 𝓘(ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ inclX :=
   (contDiff_id.prodMk contDiff_const).contMDiff
 
-/-- `dx ∧ dy` restricts to zero on the `x`-axis. -/
+/-- $`dx \land dy` restricts to zero on the $`x`-axis. -/
 theorem mpullback_inclX_constSmooth :
     SmoothForm.mpullback inclX contMDiff_inclX (stdSymplecticForm (V := ℝ)).constSmooth = 0 :=
   SmoothBundleForm.ext_eval₂ fun x v w ↦ by
@@ -256,14 +283,15 @@ theorem mpullback_inclX_constSmooth :
     rw [SmoothForm.eval₂_mpullback, eval₂_constSmooth_stdSymplecticForm, h, h]
     simp
 
-/-- **`2 dx ∧ dy` and `dx ∧ dy` have the same restriction to the `x`-axis**, namely zero. -/
+/-- *$`2 dx \land dy` and $`dx \land dy` have the same restriction to the $`x`-axis*, namely zero.
+-/
 theorem mpullback_inclX_two_smul_constSmooth :
     SmoothForm.mpullback inclX contMDiff_inclX
         ((2 : ℝ) • (stdSymplecticForm (V := ℝ)).constSmooth) =
       SmoothForm.mpullback inclX contMDiff_inclX (stdSymplecticForm (V := ℝ)).constSmooth := by
   rw [map_smul, mpullback_inclX_constSmooth, smul_zero]
 
-/-- The constant form `2 dx ∧ dy` evaluates as `(v, w) ↦ 2 (v₁ w₂ - v₂ w₁)`. -/
+/-- The constant form $`2 dx \land dy` evaluates as $`(v, w) \mapsto 2 (v_1 w_2 - v_2 w_1)`. -/
 theorem eval₂_two_smul_constSmooth (x : ℝ × ℝ) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) :
     ((2 : ℝ) • (stdSymplecticForm (V := ℝ)).constSmooth).eval₂ x v w =
       2 * (v.1 * w.2 - v.2 * w.1) := by
@@ -271,7 +299,8 @@ theorem eval₂_two_smul_constSmooth (x : ℝ × ℝ) (v w : TangentSpace 𝓘(�
     smul_apply, ← SmoothBundleForm.eval₂_apply,
     eval₂_constSmooth_stdSymplecticForm, smul_eq_mul]
 
-/-- **`2 dx ∧ dy` and `dx ∧ dy` differ at every point**, in particular along the `x`-axis. -/
+/-- *$`2 dx \land dy` and $`dx \land dy` differ at every point*, in particular along the $`x`-axis.
+-/
 theorem two_smul_constSmooth_val_ne (p : ℝ × ℝ) :
     ((2 : ℝ) • (stdSymplecticForm (V := ℝ)).constSmooth).val p ≠
       (stdSymplecticForm (V := ℝ)).constSmooth.val p := by
@@ -283,7 +312,7 @@ theorem two_smul_constSmooth_val_ne (p : ℝ × ℝ) :
   have := h2 (1, 0) (0, 1)
   norm_num at this
 
-/-- The linear diffeomorphism `(x, y) ↦ (x, y / 2)` of the plane. -/
+/-- The linear diffeomorphism $`(x, y) \mapsto (x, y / 2)` of the plane. -/
 def halfScaleSnd : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ) where
   toFun p := (p.1, p.2 / 2)
   invFun p := (p.1, 2 * p.2)
@@ -292,16 +321,17 @@ def halfScaleSnd : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ ×
   contMDiff_toFun := (by fun_prop : ContDiff ℝ ∞ fun p : ℝ × ℝ ↦ (p.1, p.2 / 2)).contMDiff
   contMDiff_invFun := (by fun_prop : ContDiff ℝ ∞ fun p : ℝ × ℝ ↦ (p.1, 2 * p.2)).contMDiff
 
-/-- The diffeomorphism `halfScaleSnd` is `(x, y) ↦ (x, y / 2)`. -/
+/-- The diffeomorphism {name}`halfScaleSnd` is $`(x, y) \mapsto (x, y / 2)`. -/
 @[simp]
 theorem halfScaleSnd_apply (p : ℝ × ℝ) : halfScaleSnd p = (p.1, p.2 / 2) :=
   (rfl)
 
-/-- `(x, y) ↦ (x, y / 2)` fixes the `x`-axis pointwise. -/
+/-- $`(x, y) \mapsto (x, y / 2)` fixes the {lean}`x`-axis pointwise. -/
 theorem halfScaleSnd_mk_zero (x : ℝ) : halfScaleSnd (x, 0) = (x, 0) := by
   simp
 
-/-- The differential of `(x, y) ↦ (x, y / 2)` is `v ↦ (v₁, v₂ / 2)` at every point. -/
+/-- The differential of $`(x, y) \mapsto (x, y / 2)` is $`v \mapsto (v_1, v_2 / 2)` at every point.
+-/
 theorem mfderiv_halfScaleSnd_apply (p : ℝ × ℝ) (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) p) :
     mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) halfScaleSnd p v = (v.1, v.2 / 2) := by
   have h : HasFDerivAt (fun p : ℝ × ℝ ↦ (p.1, p.2 / 2))
@@ -314,7 +344,7 @@ theorem mfderiv_halfScaleSnd_apply (p : ℝ × ℝ) (v : TangentSpace 𝓘(ℝ, 
     smul_apply, ContinuousLinearMap.coe_snd', smul_eq_mul, div_eq_inv_mul]
   rw [NormedSpace.fromTangentSpace_apply]
 
-/-- **`(x, y) ↦ (x, y / 2)` pulls `2 dx ∧ dy` back to `dx ∧ dy`.** -/
+/-- *$`(x, y) \mapsto (x, y / 2)` pulls $`2 dx \land dy` back to $`dx \land dy`.* -/
 theorem mpullback_halfScaleSnd_two_smul_constSmooth :
     SmoothForm.mpullback halfScaleSnd halfScaleSnd.contMDiff
         ((2 : ℝ) • (stdSymplecticForm (V := ℝ)).constSmooth) =
@@ -324,9 +354,10 @@ theorem mpullback_halfScaleSnd_two_smul_constSmooth :
       eval₂_constSmooth_stdSymplecticForm, mfderiv_halfScaleSnd_apply, mfderiv_halfScaleSnd_apply]
     ring
 
-/-- **A map pulling `2 dx ∧ dy` back to `dx ∧ dy` has Jacobian determinant `1 / 2`.** If the
-pullback of `2 dx ∧ dy` along a smooth map `f` of the plane agrees with `dx ∧ dy` at `p`, then the
-differential of `f` at `p` has determinant `1 / 2`. -/
+/-- *A map pulling $`2 dx \land dy` back to $`dx \land dy` has Jacobian determinant $`1 / 2`.* If
+the pullback of $`2 dx \land dy` along a smooth map {lean}`f` of the plane agrees with
+$`dx \land dy` at {lean}`p`, then the differential of {lean}`f` at {lean}`p` has determinant
+$`1 / 2`. -/
 theorem det_fderiv_eq_of_mpullback_two_smul_constSmooth {f : ℝ × ℝ → ℝ × ℝ}
     (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ f) {p : ℝ × ℝ}
     (h : (SmoothForm.mpullback f hf ((2 : ℝ) • (stdSymplecticForm (V := ℝ)).constSmooth)).val p =
@@ -344,11 +375,12 @@ theorem det_fderiv_eq_of_mpullback_two_smul_constSmooth {f : ℝ × ℝ → ℝ 
   norm_num at this
   linarith
 
-/-- **No map pulling `2 dx ∧ dy` back to `dx ∧ dy` has differential the identity.** At a point
-where the pullback of `2 dx ∧ dy` along a smooth map `f` agrees with `dx ∧ dy`, the differential
-of `f` has determinant `1 / 2` and so is not the identity. Hence the conclusion
-`mfderiv Φ = id` along the `x`-axis of the relative Moser theorem with prescribed first jet fails
-for these two forms, which agree only after restriction to the `x`-axis. -/
+/-- *No map pulling $`2 dx \land dy` back to $`dx \land dy` has differential the identity.* At a
+point where the pullback of $`2 dx \land dy` along a smooth map {lean}`f` agrees with
+$`dx \land dy`, the differential of {lean}`f` has determinant $`1 / 2` and so is not the identity.
+Hence the conclusion $`\operatorname{mfderiv}(\Phi) = id` along the $`x`-axis of the relative Moser
+theorem with prescribed first jet fails for these two forms, which agree only after restriction to
+the $`x`-axis. -/
 theorem fderiv_ne_id_of_mpullback_two_smul_constSmooth {f : ℝ × ℝ → ℝ × ℝ}
     (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ f) {p : ℝ × ℝ}
     (h : (SmoothForm.mpullback f hf ((2 : ℝ) • (stdSymplecticForm (V := ℝ)).constSmooth)).val p =

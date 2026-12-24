@@ -12,49 +12,57 @@ public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Polar
 public import TauCeti.Geometry.Symplectic.Manifold.Opens
 import TauCeti.LinearAlgebra.Determinant.Cons
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the Lagrangian neighbourhood of the unit circle in the plane
 
-The unit circle is a compact Lagrangian submanifold of the plane `ℂ = ℝ²` with its area form
-`dx ∧ dy = Im ⟪·, ·⟫_ℂ` (`TauCeti.imInnerSymplecticForm`), so by Weinstein's Lagrangian
-neighbourhood theorem
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`)
+The unit circle is a compact Lagrangian submanifold of the plane $`\mathbb{C} = \mathbb{R}^2` with
+its area form $`dx \land dy = \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+({name}`TauCeti.imInnerSymplecticForm`), so by Weinstein's Lagrangian neighbourhood theorem
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Neighborhood")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`)
 a neighbourhood of it is symplectomorphic to a neighbourhood of the zero section of the cotangent
-bundle of the circle `S¹ = Fin 1 → ℝ / 2πℤ`, with its canonical form `dθ ∧ dI`. This file writes
-such a symplectomorphism down, in the shape of that theorem, and shows that the naive chart agreeing
-with it along the circle is not one. Unqualified names below are in
-`TauCeti.Examples.CotangentCircleNeighborhood`.
+bundle of the circle $`S^1 = \operatorname{Fin}(1) \to \mathbb{R} / 2\pi\mathbb{Z}`, with its
+canonical form $`d\theta \land dI`. This file writes such a symplectomorphism down, in the shape of
+that theorem, and shows that the naive chart agreeing with it along the circle is not one.
+Unqualified names below are in the namespace TauCeti.Examples.CotangentCircleNeighborhood.
 
-Both charts are the covector fields `Φ_h : q ↦ h(‖q‖) dθ` over the polar angle of `q`
-(`TauCeti.CotangentBundle.polarCovector`), which in polar coordinates are `(r, θ) ↦ (θ, I = h(r))`
-and pull `dθ ∧ dI` back to `-(h'(r) / r) dx ∧ dy`.
+Both charts are the covector fields $`\Phi_h : q \mapsto h(\|q\|) \, d\theta` over the polar angle
+of $`q` ({name}`TauCeti.CotangentBundle.polarCovector`), which in polar coordinates are
+$`(r, \theta) \mapsto (\theta, I = h(r))` and pull $`d\theta \land dI` back to
+$`-(h'(r) / r) dx \land dy`.
 
-* **The chart `I = (1 - r²) / 2` is a symplectomorphism.** It restricts to a diffeomorphism from
-  the punctured plane onto the half-cylinder `{I < 1 / 2}` of `T*S¹`, which pulls `dθ ∧ dI` back to
-  `dx ∧ dy` and sends each point `e^{iθ}` of the unit circle to the zero covector at `θ`
-  (`exists_diffeomorph_opens_cotangent_unitCircle`): in polar coordinates,
-  `dθ ∧ dI = dθ ∧ (-r dr) = r dr ∧ dθ = dx ∧ dy`.
-* **The chart `I = 1 - r` is not.** It also sends the unit circle to the zero section, but it pulls
-  `dθ ∧ dI` back to `(1 / r) dx ∧ dy`
-  (`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub`), so it is
-  symplectic at no point off the circle (`exists_eval₂_mfderiv_polarCovector_one_sub_ne`). A chart
-  sending the Lagrangian circle to the zero section need not be symplectic: the forms must also be
-  matched off the submanifold, which is the work done by the Moser argument in Weinstein's theorem.
+* *The chart $`I = (1 - r^2) / 2` is a symplectomorphism.* It restricts to a diffeomorphism from the
+  punctured plane onto the half-cylinder $`\{I < 1 / 2\}` of $`T\cdot S^1`, which pulls
+  $`d\theta \land dI` back to $`dx \land dy` and sends each point $`e^{i\theta}` of the unit circle
+  to the zero covector at $`\theta`
+  ({forward (full := TauCeti.Examples.CotangentCircleNeighborhood.exists_diffeomorph_opens_cotangent_unitCircle)}`exists_diffeomorph_opens_cotangent_unitCircle`):
+  in polar coordinates,
+  $`d\theta \land dI = d\theta \land (-r \, dr) = r \, dr \land d\theta = dx \land dy`.
+* *The chart $`I = 1 - r` is not.* It also sends the unit circle to the zero section, but it pulls
+  $`d\theta \land dI` back to $`(1 / r) dx \land dy`
+  ({name}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub`), so it is
+  symplectic at no point off the circle
+  ({forward (full := TauCeti.Examples.CotangentCircleNeighborhood.exists_eval₂_mfderiv_polarCovector_one_sub_ne)}`exists_eval₂_mfderiv_polarCovector_one_sub_ne`).
+  A chart sending the Lagrangian circle to the zero section need not be symplectic: the forms must
+  also be matched off the submanifold, which is the work done by the Moser argument in Weinstein's
+  theorem.
 
 ## Main results
 
-* `exists_diffeomorph_opens_cotangent_unitCircle`: the chart `I = (1 - r²) / 2` is a
-  symplectomorphism from the punctured plane onto `{I < 1 / 2}`, sending the unit circle to the
-  zero section.
-* `exists_eval₂_mfderiv_polarCovector_one_sub_ne`: the chart `I = 1 - r` is symplectic at no point
-  off the unit circle.
+* {forward (full := TauCeti.Examples.CotangentCircleNeighborhood.exists_diffeomorph_opens_cotangent_unitCircle)}`exists_diffeomorph_opens_cotangent_unitCircle`:
+  the chart $`I = (1 - r^2) / 2` is a symplectomorphism from the punctured plane onto
+  $`\{I < 1 / 2\}`, sending the unit circle to the zero section.
+* {forward (full := TauCeti.Examples.CotangentCircleNeighborhood.exists_eval₂_mfderiv_polarCovector_one_sub_ne)}`exists_eval₂_mfderiv_polarCovector_one_sub_ne`:
+  the chart $`I = 1 - r` is symplectic at no point off the unit circle.
 
 ## References
 
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in
   Mathematics 6 (1971), 329–346.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorems 8.4 and 9.3.
 -/
 
@@ -69,11 +77,13 @@ namespace TauCeti.Examples.CotangentCircleNeighborhood
 
 local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- **The Lagrangian neighbourhood of the unit circle.** The punctured plane `ℂ ∖ {0}`, with the
-area form `dx ∧ dy`, is symplectomorphic to the half-cylinder `{I < 1 / 2}` of the cotangent bundle
-of `S¹ = Fin 1 → ℝ / 2πℤ`, with its canonical form `dθ ∧ dI`, by the chart
-`(r, θ) ↦ (θ, I = (1 - r²) / 2)` (`TauCeti.CotangentBundle.polarCovector`). It sends each point
-`e^{iθ}` of the unit circle to the zero covector at `θ`. -/
+/-- *The Lagrangian neighbourhood of the unit circle.* The punctured plane
+$`\mathbb{C} \setminus \{0\}`, with the area form $`dx \land dy`, is symplectomorphic to the
+half-cylinder $`\{I < 1 / 2\}` of the cotangent bundle of
+$`S^1 = \operatorname{Fin}(1) \to \mathbb{R} / 2\pi\mathbb{Z}`, with its canonical form
+$`d\theta \land dI`, by the chart $`(r, \theta) \mapsto (\theta, I = (1 - r^2) / 2)`
+({name}`TauCeti.CotangentBundle.polarCovector`). It sends each point $`e^{i\theta}` of the unit
+circle to the zero covector at $`\theta`. -/
 theorem exists_diffeomorph_opens_cotangent_unitCircle :
     ∃ (U : Opens ℂ)
       (W : Opens (CotangentBundle (ModelWithCorners.pi fun _ : Fin 1 ↦ 𝓘(ℝ))
@@ -136,11 +146,11 @@ theorem exists_diffeomorph_opens_cotangent_unitCircle :
       ((det_orthonormalBasisOneI_eq_imInnerSymplecticForm u v).trans
         (SymplecticForm.fromTangentSpace_constSmooth_apply _ _ u v).symm)
 
-/-- **The chart `I = 1 - r` is not symplectic off the unit circle.** At every point `q` of the
-punctured plane with `‖q‖ ≠ 1`, the chart `(r, θ) ↦ (θ, I = 1 - r)` does not pull `dθ ∧ dI` back to
-the area form `dx ∧ dy`, although like the chart `I = (1 - r²) / 2` of
-`exists_diffeomorph_opens_cotangent_unitCircle` it sends the unit circle to the zero section
-(`TauCeti.CotangentBundle.polarCovector_eq_zeroSection_iff`). -/
+/-- *The chart $`I = 1 - r` is not symplectic off the unit circle.* At every point {lean}`q` of the
+punctured plane with $`\|q\| \ne 1`, the chart $`(r, \theta) \mapsto (\theta, I = 1 - r)` does not
+pull $`d\theta \land dI` back to the area form $`dx \land dy`, although like the chart
+$`I = (1 - r^2) / 2` of {name}`exists_diffeomorph_opens_cotangent_unitCircle` it sends the unit
+circle to the zero section ({name}`TauCeti.CotangentBundle.polarCovector_eq_zeroSection_iff`). -/
 theorem exists_eval₂_mfderiv_polarCovector_one_sub_ne {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (b : OrthonormalBasis (Fin 2) ℝ V) {q : V} (hq : q ≠ 0)
     (h1 : ‖q‖ ≠ 1) :

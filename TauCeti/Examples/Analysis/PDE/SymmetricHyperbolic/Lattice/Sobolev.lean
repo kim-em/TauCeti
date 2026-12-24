@@ -9,20 +9,25 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Sobolev
 public import TauCeti.Examples.Analysis.PDE.SymmetricHyperbolic.Lattice.UnitAtOrigin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the discrete Sobolev inequality
 
 Checks of the discrete Sobolev inequality with one component, for the unit state
-`δ₀ = unitAtOrigin n` at the origin of the `n`-dimensional lattice:
+$`\delta_0 = \operatorname{unitAtOrigin}(n)` at the origin of the $`n`-dimensional lattice:
 
-* in one dimension the right side `Σ_s ‖D₊^{1_s} δ₀‖²_h` is `h + 2/h`, while the left side
-  `|δ₀ 0|²` is `1`;
-* the difference terms are needed: no bound `|v 0|² ≤ C ‖v‖²_h` holds for all `h > 0`, since
-  `‖unitAtOrigin 1‖²_h = h`;
-* in two dimensions the right side is `h² + 2h² (2/h²) + h² (4/h⁴) = h² + 4 + 4/h²` for `h ≠ 0`
-  (`sum_gridNormSq_fwdQuotPow_unitAtOrigin_two`), at least the left side `1`
-  (`unitAtOrigin_two_dotProduct_self_le_sum`).
+* in one dimension the right side $`\sum_s \|D_+^{1_s} \delta_0\|_h^2` is $`h + 2/h`, while the left
+  side $`|\delta_0(0)|^2` is $`1`;
+* the difference terms are needed: no bound $`|v(0)|^2 \le C \|v\|_h^2` holds for all $`h > 0`,
+  since $`\|\operatorname{unitAtOrigin}(1)\|_h^2 = h`;
+* in two dimensions the right side is $`h^2 + 2h^2 (2/h^2) + h^2 (4/h^4) = h^2 + 4 + 4/h^2` for
+  $`h \ne 0`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.sum_gridNormSq_fwdQuotPow_unitAtOrigin_two)}`sum_gridNormSq_fwdQuotPow_unitAtOrigin_two`),
+  at least the left side $`1`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.unitAtOrigin_two_dotProduct_self_le_sum)}`unitAtOrigin_two_dotProduct_self_le_sum`).
 -/
 
 public section
@@ -31,36 +36,40 @@ open Matrix
 
 namespace TauCeti.SymmetricHyperbolic.LatticeGrid.Examples
 
-/-- The value of `unitAtOrigin n` at the origin has squared length `1`. -/
+/-- The value of {lean}`unitAtOrigin n` at the origin has squared length $`1`. -/
 theorem unitAtOrigin_dotProduct_self (n : ℕ) : unitAtOrigin n 0 ⬝ᵥ unitAtOrigin n 0 = 1 := by
   simp [dotProduct]
 
-/-- The discrete squared norm of `unitAtOrigin n` is `hⁿ`. -/
+/-- The discrete squared norm of {lean}`unitAtOrigin n` is $`h^n`. -/
 theorem gridNormSq_unitAtOrigin (n : ℕ) (h : ℝ) : gridNormSq h (unitAtOrigin n) = h ^ n := by
   rw [gridNormSq_eq_sum_of_subset h (unitAtOrigin n) (support_unitAtOrigin n).subset]
   simp [dotProduct]
 
-/-- A forward difference of `unitAtOrigin n` in direction `d` is supported on `{-d, 0}`. -/
+/-- A forward difference of {lean}`unitAtOrigin n` in direction {lean}`d` is supported on
+{lean}`({-d, 0} : Finset (Fin n → ℤ))`.
+-/
 private theorem support_fwdQuot_unitAtOrigin_subset {n : ℕ} (h : ℝ) (d : Fin n → ℤ) :
     (fwdQuot h d (unitAtOrigin n)).support ⊆ {-d, 0} := by
   simpa using (support_fwdQuot_subset h d (unitAtOrigin n)).trans
     (Finset.union_subset_union (Finset.image_subset_image (support_unitAtOrigin n).subset)
       (support_unitAtOrigin n).subset)
 
-/-- A forward difference of `unitAtOrigin n` in a direction `d ≠ 0` is `h⁻¹` at `-d`. -/
+/-- A forward difference of {lean}`unitAtOrigin n` in a direction $`d \ne 0` is $`h^{-1}` at $`-d`.
+-/
 private theorem fwdQuot_unitAtOrigin_apply_neg {n : ℕ} (h : ℝ) {d : Fin n → ℤ} (hd : d ≠ 0) :
     fwdQuot h d (unitAtOrigin n) (-d) = fun _ ↦ h⁻¹ := by
   funext
   simp [hd]
 
-/-- A forward difference of `unitAtOrigin n` in a direction `d ≠ 0` is `-h⁻¹` at the origin. -/
+/-- A forward difference of {lean}`unitAtOrigin n` in a direction $`d \ne 0` is $`-h^{-1}` at the
+origin. -/
 private theorem fwdQuot_unitAtOrigin_apply_zero {n : ℕ} (h : ℝ) {d : Fin n → ℤ} (hd : d ≠ 0) :
     fwdQuot h d (unitAtOrigin n) 0 = fun _ ↦ -h⁻¹ := by
   funext
   simp [hd]
 
-/-- The discrete squared norm of a forward difference of `unitAtOrigin n` in a direction
-`d ≠ 0` is `2 hⁿ / h²`. -/
+/-- The discrete squared norm of a forward difference of {lean}`unitAtOrigin n` in a direction
+$`d \ne 0` is $`2 h^n / h^2`. -/
 theorem gridNormSq_fwdQuot_unitAtOrigin {n : ℕ} (h : ℝ) {d : Fin n → ℤ} (hd : d ≠ 0) :
     gridNormSq h (fwdQuot h d (unitAtOrigin n)) = 2 * h ^ n / h ^ 2 := by
   rw [gridNormSq_eq_sum_of_subset h _ (support_fwdQuot_unitAtOrigin_subset h d),
@@ -69,7 +78,7 @@ theorem gridNormSq_fwdQuot_unitAtOrigin {n : ℕ} (h : ℝ) {d : Fin n → ℤ} 
   simp [dotProduct]
   ring
 
-/-- The right side of the discrete Sobolev inequality for `unitAtOrigin 1` is `h + 2 / h`. -/
+/-- The right side of the discrete Sobolev inequality for {lean}`unitAtOrigin 1` is $`h + 2 / h`. -/
 theorem sum_gridNormSq_fwdQuotPow_unitAtOrigin_one (h : ℝ) :
     ∑ s : Finset (Fin 1), gridNormSq h (fwdQuotPow h (indicatorIdx s) (unitAtOrigin 1)) =
       h + 2 / h := by
@@ -82,7 +91,8 @@ theorem sum_gridNormSq_fwdQuotPow_unitAtOrigin_one (h : ℝ) :
   · simp
   · field_simp
 
-/-- The difference terms are needed: no bound `|v 0|² ≤ C ‖v‖²_h` holds uniformly in `h > 0`. -/
+/-- The difference terms are needed: no bound $`|v(0)|^2 \le C \|v\|_h^2` holds uniformly in
+$`h > 0`. -/
 theorem not_exists_forall_dotProduct_self_le_mul_gridNormSq :
     ¬ ∃ C : ℝ, ∀ h > 0, ∀ v : State 1 1, v 0 ⬝ᵥ v 0 ≤ C * gridNormSq h v := by
   rintro ⟨C, hC⟩
@@ -92,7 +102,7 @@ theorem not_exists_forall_dotProduct_self_le_mul_gridNormSq :
     le_div_iff₀ hpos] at this
   linarith [le_abs_self C]
 
-/-! ### Two dimensions -/
+/-! ## Two dimensions -/
 
 /-- The first coordinate direction of the two-dimensional lattice. -/
 private abbrev e₀ : Fin 2 → ℤ := Pi.single 0 1
@@ -100,8 +110,8 @@ private abbrev e₀ : Fin 2 → ℤ := Pi.single 0 1
 /-- The second coordinate direction of the two-dimensional lattice. -/
 private abbrev e₁ : Fin 2 → ℤ := Pi.single 1 1
 
-/-- The mixed difference `D₊₀ D₊₁ (unitAtOrigin 2)` has squared length `h⁻⁴` at each of the
-four corners `-e₁, -e₁ - e₀, -e₀, 0` of its support. -/
+/-- The mixed difference $`D_{+0}(D_{+1}, \operatorname{unitAtOrigin}(2))` has squared length
+$`h^{-4}` at each of the four corners $`-e_1, -e_1 - e_0, -e_0, 0` of its support. -/
 private theorem fwdQuot_fwdQuot_unitAtOrigin_two_dotProduct_self (h : ℝ) {j : Fin 2 → ℤ}
     (hj : j ∈ ({-e₁, -e₁ - e₀, -e₀, 0} : Finset (Fin 2 → ℤ))) :
     fwdQuot h e₀ (fwdQuot h e₁ (unitAtOrigin 2)) j ⬝ᵥ
@@ -110,7 +120,8 @@ private theorem fwdQuot_fwdQuot_unitAtOrigin_two_dotProduct_self (h : ℝ) {j : 
   rcases hj with rfl | rfl | rfl | rfl <;>
     simp +decide [dotProduct] <;> ring
 
-/-- The discrete squared norm of the mixed difference `D₊₀ D₊₁ (unitAtOrigin 2)` is `4/h²`. -/
+/-- The discrete squared norm of the mixed difference
+$`D_{+0}(D_{+1}, \operatorname{unitAtOrigin}(2))` is $`4/h^2`. -/
 private theorem gridNormSq_fwdQuot_fwdQuot_unitAtOrigin_two (h : ℝ) :
     gridNormSq h (fwdQuot h e₀ (fwdQuot h e₁ (unitAtOrigin 2))) = 4 / h ^ 2 := by
   have hsub :
@@ -128,8 +139,8 @@ private theorem gridNormSq_fwdQuot_fwdQuot_unitAtOrigin_two (h : ℝ) :
   · field_simp
     ring
 
-/-- **Two dimensions.** The right side of the discrete Sobolev inequality for `unitAtOrigin 2` is
-`h² + 2h² (2/h²) + h² (4/h⁴) = h² + 4 + 4/h²` for `h ≠ 0`. -/
+/-- *Two dimensions.* The right side of the discrete Sobolev inequality for {lean}`unitAtOrigin 2`
+is $`h^2 + 2h^2 (2/h^2) + h^2 (4/h^4) = h^2 + 4 + 4/h^2` for $`h \ne 0`. -/
 theorem sum_gridNormSq_fwdQuotPow_unitAtOrigin_two {h : ℝ} (hh : h ≠ 0) :
     ∑ s : Finset (Fin 2), gridNormSq h (fwdQuotPow h (indicatorIdx s) (unitAtOrigin 2)) =
       h ^ 2 + 4 + 4 / h ^ 2 := by
@@ -145,8 +156,8 @@ theorem sum_gridNormSq_fwdQuotPow_unitAtOrigin_two {h : ℝ} (hh : h ≠ 0) :
   field_simp
   ring
 
-/-- **Two dimensions.** The discrete Sobolev inequality for `unitAtOrigin 2` at the origin,
-checked from the closed form `1 ≤ h² + 4 + 4/h²` of its right side. -/
+/-- *Two dimensions.* The discrete Sobolev inequality for {lean}`unitAtOrigin 2` at the origin,
+checked from the closed form $`1 \le h^2 + 4 + 4/h^2` of its right side. -/
 theorem unitAtOrigin_two_dotProduct_self_le_sum {h : ℝ} (hh : h ≠ 0) :
     unitAtOrigin 2 0 ⬝ᵥ unitAtOrigin 2 0 ≤
       ∑ s : Finset (Fin 2), gridNormSq h (fwdQuotPow h (indicatorIdx s) (unitAtOrigin 2)) := by

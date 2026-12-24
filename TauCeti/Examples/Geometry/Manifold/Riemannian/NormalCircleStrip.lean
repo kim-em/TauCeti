@@ -13,27 +13,30 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean
 import TauCeti.Geometry.Manifold.Riemannian.Orientation.Rotation
 
+set_option doc.verso true
+
 /-!
 # Parallel circles in the Euclidean plane
 
-In the oriented normal exponential variation of a circle of nonzero signed radius `ρ`
-parametrized by arclength, the parallel circles have density `|1 - t / ρ|`. Positive normal time
-points inward for `ρ > 0` and outward for `ρ < 0`. For `ρ > 0` the density vanishes at the
-centre at time `t = ρ`, then the parallels expand. Their lengths are `2π |ρ - t|`.
+In the oriented normal exponential variation of a circle of nonzero signed radius $`\rho`
+parametrized by arclength, the parallel circles have density $`|1 - t / \rho|`. Positive normal time
+points inward for $`\rho > 0` and outward for $`\rho < 0`. For $`\rho > 0` the density vanishes at
+the centre at time $`t = \rho`, then the parallels expand. Their lengths are $`2\pi |\rho - t|`.
 
 ## References
 
-* I. Chavel, *Riemannian Geometry: A Modern Introduction*, second edition, §III.6.
-* Giada Franz, parallel-length and density checks in `ForTauCeti`,
+* I. Chavel, _Riemannian Geometry: A Modern Introduction_, second edition, §III.6.
+* Giada Franz, parallel-length and density checks in ForTauCeti,
   [b815111e](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/b815111ef73eb23b94b05d9ba53f6054afb2ff92)
-  and [677e23da](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/677e23dad7c917070ba391535fd64e70228ed249),
-  `ForTauCeti/Geometry/Manifold/Riemannian/Examples/Euclidean/CircleStrip.lean`.
-* Riccardo Brasca, normal-line and circle computations in `ForTauCeti`,
+  and
+  [677e23da](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/677e23dad7c917070ba391535fd64e70228ed249),
+  ForTauCeti/Geometry/Manifold/Riemannian/Examples/Euclidean/CircleStrip.lean.
+* Riccardo Brasca, normal-line and circle computations in ForTauCeti,
   [58656ee4](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/58656ee4a94e20b7e92232a84ba06e097f85d541),
-  `ForTauCeti/Geometry/Manifold/Riemannian/Examples/Euclidean/NormalStrip.lean`.
-* Giada Franz, unit-disk orientation check in `ForTauCeti`,
+  ForTauCeti/Geometry/Manifold/Riemannian/Examples/Euclidean/NormalStrip.lean.
+* Giada Franz, unit-disk orientation check in ForTauCeti,
   [8502f52e](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/8502f52e18020541617643a93db6b41c83b93064),
-  `ForTauCeti/Geometry/Manifold/Riemannian/Surface/Polygon/Checks.lean`.
+  ForTauCeti/Geometry/Manifold/Riemannian/Surface/Polygon/Checks.lean.
 -/
 
 public noncomputable section
@@ -63,7 +66,7 @@ theorem orientedUnitNormal_circleMap_div_radius (c : ℂ) {ρ : ℝ} (hρ : ρ �
   rw [mul_left_comm, Complex.I_mul_I, mul_neg_one]
 
 /-- At fixed normal time the exponential variation of a circle is another circle with signed
-radius `ρ - t`, expressed in the arclength parameter of the original circle. -/
+radius $`\rho - t`, expressed in the arclength parameter of the original circle. -/
 theorem exponentialVariation_orientedUnitNormal_circleMap (c : ℂ) {ρ : ℝ} (hρ : ρ ≠ 0) (t : ℝ) :
     exponentialVariation 𝓘(ℝ, ℂ) (fun s : ℝ ↦ circleMap c ρ (s / ρ))
       (orientedUnitNormal (TauCeti.Manifold.Orientation.model (I := 𝓘(ℝ, ℂ)) Complex.orientation
@@ -78,7 +81,7 @@ theorem exponentialVariation_orientedUnitNormal_circleMap (c : ℂ) {ρ : ℝ} (
   simp [circleMap, Complex.real_smul, sub_mul]
   ring
 
-/-- The normal strip density about a circle is `|1 - t / ρ|`, including the focal time. -/
+/-- The normal strip density about a circle is $`|1 - t / \rho|`, including the focal time. -/
 theorem norm_curveVelocity_exponentialVariation_orientedUnitNormal_circleMap (c : ℂ) {ρ : ℝ}
     (hρ : ρ ≠ 0) (s t : ℝ) :
     ‖curveVelocity 𝓘(ℝ, ℂ) (exponentialVariation 𝓘(ℝ, ℂ) (fun q : ℝ ↦ circleMap c ρ (q / ρ))
@@ -99,7 +102,7 @@ theorem norm_curveVelocity_exponentialVariation_orientedUnitNormal_circleMap (c 
   congr 1
   field_simp
 
-/-- The density of the oriented normal strip has initial derivative `-1 / ρ`. -/
+/-- The density of the oriented normal strip has initial derivative $`-1 / \rho`. -/
 theorem hasDerivAt_norm_curveVelocity_exponentialVariation_orientedUnitNormal_circleMap_zero
     (c : ℂ) {ρ : ℝ} (hρ : ρ ≠ 0) (s : ℝ) :
     HasDerivAt (fun t ↦ ‖curveVelocity 𝓘(ℝ, ℂ) (exponentialVariation 𝓘(ℝ, ℂ)

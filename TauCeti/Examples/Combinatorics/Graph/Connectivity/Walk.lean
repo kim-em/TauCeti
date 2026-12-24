@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.OfSimpleGraph
 
+set_option doc.verso true
+
 /-!
 # Basic multigraph walk examples
 
-These examples exercise the edge-identity conventions for `Graph.Walk`. A loop has a unique
+These examples exercise the edge-identity conventions for {name}`Graph.Walk`. A loop has a unique
 length-one traversal, two distinct parallel edges form a two-edge cycle, and traversing one edge
 out and back is not a cycle. The two parallel-edge walks have the same vertex sequence after
 simplification, where the resulting closed walk is not a simple-graph cycle.
@@ -24,7 +26,7 @@ namespace TauCeti.Examples.MultigraphWalk
 
 open Graph
 
-/-! ### A single loop -/
+/-! ## A single loop -/
 
 /-- The unique length-one traversal of the graph with one vertex and one loop. -/
 def loopWalk : (bouquet () (Set.univ : Set Unit)).Walk () () :=
@@ -56,12 +58,12 @@ theorem isCycle_loopWalk : loopWalk.IsCycle := by
 
 /-! ### Two parallel edges -/
 
-/-- The closed walk that goes from `false` to `true` along the edge `false` and returns along the
-distinct edge `true`. -/
+/-- The closed walk that goes from {name}`false` to {name}`true` along the edge {name}`false` and
+returns along the distinct edge {name}`true`. -/
 def parallelCycle : (banana false true (Set.univ : Set Bool)).Walk false false :=
   .cons (y := true) false (by simp) (.cons (y := false) true (by simp) .nil)
 
-/-- The closed walk that traverses the edge `false` in both directions. -/
+/-- The closed walk that traverses the edge {name}`false` in both directions. -/
 def repeatedEdgeWalk : (banana false true (Set.univ : Set Bool)).Walk false false :=
   .cons (y := true) false (by simp) (.cons (y := false) false (by simp) .nil)
 
@@ -85,19 +87,19 @@ theorem length_repeatedEdgeWalk : repeatedEdgeWalk.length = 2 := by
 theorem not_isCycle_repeatedEdgeWalk : ¬repeatedEdgeWalk.IsCycle := by
   simp [Graph.Walk.isCycle_def, repeatedEdgeWalk]
 
-/-- The closed walk in the simplification with the common vertex sequence of `parallelCycle` and
-`repeatedEdgeWalk`. -/
+/-- The closed walk in the simplification with the common vertex sequence of {name}`parallelCycle`
+and {name}`repeatedEdgeWalk`. -/
 def simplifiedClosedWalk :
     (banana false true (Set.univ : Set Bool)).toSimpleGraph.Walk
       ⟨false, by simp⟩ ⟨false, by simp⟩ :=
   .cons (v := ⟨true, by simp⟩) (by simp) (.cons (v := ⟨false, by simp⟩) (by simp) .nil)
 
-/-- `simplifiedClosedWalk` has the same vertex sequence as `parallelCycle`. -/
+/-- {name}`simplifiedClosedWalk` has the same vertex sequence as {name}`parallelCycle`. -/
 theorem simplifiedClosedWalk_support_unattach_eq_parallelCycle_support :
     simplifiedClosedWalk.support.unattach = parallelCycle.support := by
   simp [simplifiedClosedWalk, parallelCycle]
 
-/-- `simplifiedClosedWalk` has the same vertex sequence as `repeatedEdgeWalk`. -/
+/-- {name}`simplifiedClosedWalk` has the same vertex sequence as {name}`repeatedEdgeWalk`. -/
 theorem simplifiedClosedWalk_support_unattach_eq_repeatedEdgeWalk_support :
     simplifiedClosedWalk.support.unattach = repeatedEdgeWalk.support := by
   simp [simplifiedClosedWalk, repeatedEdgeWalk]
@@ -113,7 +115,8 @@ theorem not_exists_isCycle_support_eq_parallelCycle_support :
   have hthree := hp.three_le_length
   omega
 
-/-- The closed walk `simplifiedClosedWalk` of length two in the simplification is not a cycle. -/
+/-- The closed walk {name}`simplifiedClosedWalk` of length two in the simplification is not a cycle.
+-/
 @[simp]
 theorem not_isCycle_simplifiedClosedWalk : ¬simplifiedClosedWalk.IsCycle := by
   intro hcycle

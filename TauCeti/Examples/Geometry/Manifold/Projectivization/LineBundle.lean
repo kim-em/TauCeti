@@ -8,17 +8,20 @@ module
 import Mathlib.Analysis.Complex.Basic
 import TauCeti.Geometry.Manifold.Projectivization.LineBundle
 
+set_option doc.verso true
+
 /-!
-# Examples: the line bundles `𝒪(k)` on `ℂℙⁿ`
+# Examples: the line bundles $`\mathcal{O}(k)` on $`\mathbb{CP}^n`
 
-These examples check the line bundles `𝒪(k)` on complex projective space `ℂℙⁿ`, constructed as
-the vector-bundle cores `Projectivization.twistCore k`:
+These examples check the line bundles $`\mathcal{O}(k)` on complex projective space
+$`\mathbb{CP}^n`, constructed as the vector-bundle cores {name}`Projectivization.twistCore` of $`k`:
 
-* for every integer `k`, instance search finds that `𝒪(k)` is a holomorphic vector bundle;
-* the coordinate function `X 0` gives a holomorphic section of the hyperplane bundle `𝒪(1)`,
-  vanishing exactly on the hyperplane `{v 0 = 0}`;
-* the transitions of `𝒪(-1)` are the coordinate changes of vectors in the line, so `𝒪(-1)` is
-  the tautological line bundle.
+* for every integer $`k`, instance search finds that $`\mathcal{O}(k)` is a holomorphic vector
+  bundle;
+* the coordinate function $`X_0` gives a holomorphic section of the hyperplane bundle
+  $`\mathcal{O}(1)`, vanishing exactly on the hyperplane $`\{v_0 = 0\}`;
+* the transitions of $`\mathcal{O}(-1)` are the coordinate changes of vectors in the line, so
+  $`\mathcal{O}(-1)` is the tautological line bundle.
 -/
 
 open Bundle MvPolynomial Projectivization

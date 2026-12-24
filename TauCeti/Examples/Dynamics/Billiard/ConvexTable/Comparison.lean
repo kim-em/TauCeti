@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.Comparison
 
+set_option doc.verso true
+
 /-!
-# The billiard ball map of the circle in the coordinates `(s, δ)` and `(s, cos δ)`: checks
+# The billiard ball map of the circle in the coordinates $`(s, \delta)` and $`(s, \cos \delta)`:
+checks
 
-Checks for `TauCeti.cosPhaseHomeomorph` and the billiard ball map
-`TauCeti.ConvexTable.billiardHomeomorph` of the circle `TauCeti.ConvexTable.circle R`:
+Checks for {name}`TauCeti.cosPhaseHomeomorph` and the billiard ball map
+{name}`TauCeti.ConvexTable.billiardHomeomorph` of the circle {name}`TauCeti.ConvexTable.circle` of
+radius $`R`:
 
-* `Ψ(T(s, δ)) = (s + 2Rδ, cos δ)`, which is the circular formula `β(s, v) = (s + 2R arccos v, v)`
-  of the billiard map at `v = cos δ`;
-* `δ = π/2` gives the diameters, which return after two bounces and not after one;
-* `δ = 2π/3` gives the triangle traversed backwards, and `δ = π/3` the triangle traversed
-  forwards, with increment `2Rπ/3`: both return after three bounces and not after one or two;
-* `δ = π√2/2` gives no periodic orbit.
+* $`\Psi(T(s, \delta)) = (s + 2R\delta, \cos \delta)`, which is the circular formula
+  $`\beta(s, v) = (s + 2R \arccos v, v)` of the billiard map at $`v = \cos \delta`;
+* $`\delta = \pi/2` gives the diameters, which return after two bounces and not after one;
+* $`\delta = 2\pi/3` gives the triangle traversed backwards, and $`\delta = \pi/3` the triangle
+  traversed forwards, with increment $`2R\pi/3`: both return after three bounces and not after one
+  or two;
+* $`\delta = \pi\sqrt{2}/2` gives no periodic orbit.
 -/
 
 public section
@@ -47,16 +52,16 @@ example (s : ℝ) (δ : Ioo 0 Real.pi) :
   rw [billiardHomeomorph_circle_mk, cosPhaseHomeomorph_apply_fst,
     Real.arccos_cos δ.property.1.le δ.property.2.le]
 
-/-- The state at the angle `π / 2`, in `(0, π)`. -/
+/-- The state at the angle $`\pi / 2`, in $`(0, \pi)`. -/
 def halfPi : Ioo 0 Real.pi := ⟨Real.pi / 2, by constructor <;> linarith [Real.pi_pos]⟩
 
-/-- The state at the angle `2π / 3`, in `(0, π)`. -/
+/-- The state at the angle $`2\pi / 3`, in $`(0, \pi)`. -/
 def twoThirdsPi : Ioo 0 Real.pi := ⟨2 * Real.pi / 3, by constructor <;> linarith [Real.pi_pos]⟩
 
-/-- The state at the angle `π / 3`, in `(0, π)`. -/
+/-- The state at the angle $`\pi / 3`, in $`(0, \pi)`. -/
 def thirdPi : Ioo 0 Real.pi := ⟨Real.pi / 3, by constructor <;> linarith [Real.pi_pos]⟩
 
-/-- The state at the angle `π √2 / 2`, in `(0, π)`. -/
+/-- The state at the angle $`\pi \sqrt{2} / 2`, in $`(0, \pi)`. -/
 def sqrtTwoHalfPi : Ioo 0 Real.pi :=
   ⟨Real.pi * Real.sqrt 2 / 2, by
     have h := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)

@@ -10,38 +10,49 @@ public import TauCeti.Analysis.Complex.RiemannSurface.SomewhereInjective
 public import TauCeti.Examples.Geometry.Manifold.Projectivization.SimpleSphere
 public import TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Sphere
 import TauCeti.Data.Set.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks of the injective-point hypothesis of transversality
 
 The surjectivity of the universal linearized Cauchy–Riemann operator
-(`TauCeti.range_sobolevL_linearizedCauchyRiemannOperator_sup_span_structureVariations_eq_top`)
-assumes that the curve `u` is somewhere injective: some point `z` has injective differential and
-is the only point with image `u z` (`TauCeti.IsInjectivePoint`). Near the image of such a point,
-a variation of the almost complex structure `J` localized there is felt by `u` only near `z`. This
-file checks the hypothesis on three curves.
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Universal")}`TauCeti.range_sobolevL_linearizedCauchyRiemannOperator_sup_span_structureVariations_eq_top`)
+assumes that the curve $`u` is somewhere injective: some point $`z` has injective differential and
+is the only point with image $`u(z)` ({name}`TauCeti.IsInjectivePoint`). Near the image of such a
+point, a variation of the almost complex structure $`J` localized there is felt by $`u` only near
+$`z`. This file checks the hypothesis on three curves.
 
-* **An embedded line.** The line `ι : z ↦ [1 : z : 0]` of `ℂℙ²`
-  (`TauCeti.Examples.SimpleSphere.line`) is injective, so the preimage of every image point is a
-  single point (`preimage_singleton_line`), and its injective points are exactly its regular points
-  (`isInjectivePoint_line_iff`, from `Function.Injective.isInjectivePoint_iff`). It is somewhere
-  injective (`isSomewhereInjective_line`), so a variation of `J` near any regular image point can
-  be isolated.
-* **A double cover.** The squaring map `z ↦ z²` of the Riemann sphere has two preimages `±w` over
-  every point `w²` with `w ≠ 0` (`preimage_sq_coe_sq`, `ncard_preimage_sq_coe_sq`), and is not
-  somewhere injective (`not_isSomewhereInjective_sq`): over the two remaining points `0` and `∞`
-  it is not immersed. A variation of `J` near a generic image point is felt near both preimages.
-* **A constant map.** The general library covers this case. A constant map has `du = 0`, so its
-  variation forms `½ Y(u) ∘ du ∘ j` vanish
-  (`TauCeti.structureVariationForm_eq_zero_of_mfderiv_eq_zero`) and span nothing
-  (`TauCeti.span_structureVariations_const_eq_bot`): varying `J` adds nothing to the range of the
-  linearized operator. It is not somewhere injective either
-  (`TauCeti.not_isSomewhereInjective_const`), so the injective-point argument supplies no
-  surjectivity for it.
+* *An embedded line.* The line $`\iota : z \mapsto [1 : z : 0]` of $`\mathbb{CP}^2`
+  ({name}`TauCeti.Examples.SimpleSphere.line`) is injective, so the preimage of every image point is
+  a single point
+  ({forward (full := TauCeti.Examples.Transversality.preimage_singleton_line)}`preimage_singleton_line`),
+  and its injective points are exactly its regular points
+  ({forward (full := TauCeti.Examples.Transversality.isInjectivePoint_line_iff)}`isInjectivePoint_line_iff`,
+  from {name}`Function.Injective.isInjectivePoint_iff`). It is somewhere injective
+  ({forward (full := TauCeti.Examples.Transversality.isSomewhereInjective_line)}`isSomewhereInjective_line`),
+  so a variation of $`J` near any regular image point can be isolated.
+* *A double cover.* The squaring map $`z \mapsto z^2` of the Riemann sphere has two preimages
+  $`\pm w` over every point $`w^2` with $`w \ne 0`
+  ({forward (full := TauCeti.Examples.Transversality.preimage_sq_coe_sq)}`preimage_sq_coe_sq`,
+  {forward (full := TauCeti.Examples.Transversality.ncard_preimage_sq_coe_sq)}`ncard_preimage_sq_coe_sq`),
+  and is not somewhere injective
+  ({forward (full := TauCeti.Examples.Transversality.not_isSomewhereInjective_sq)}`not_isSomewhereInjective_sq`):
+  over the two remaining points $`0` and $`\infty` it is not immersed. A variation of $`J` near a
+  generic image point is felt near both preimages.
+* *A constant map.* The general library covers this case. A constant map has $`du = 0`, so its
+  variation forms $`\tfrac{1}{2} Y(u) \circ du \circ j` vanish
+  ({name (scope := "TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Cokernel")}`TauCeti.structureVariationForm_eq_zero_of_mfderiv_eq_zero`)
+  and span nothing
+  ({name (scope := "TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Universal")}`TauCeti.span_structureVariations_const_eq_bot`):
+  varying $`J` adds nothing to the range of the linearized operator. It is not somewhere injective
+  either ({name}`TauCeti.not_isSomewhereInjective_const`), so the injective-point argument supplies
+  no surjectivity for it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, §2.5 (somewhere injective curves) and §3.2 (Proposition 3.2.1,
   the surjectivity of the universal operator).
 -/
@@ -61,20 +72,22 @@ open RiemannSurface SimpleSphere SmoothAlmostComplexStructure
 local instance : IsManifold 𝓘(ℝ, Fin 2 → ℂ) ∞ (ℙ ℂ (Fin 3 → ℂ)) :=
   IsManifold.restrictScalars_of_ne_zero ∞ (m := ω) (by simp) inferInstance
 
-/-- The preimage of every point of the line `z ↦ [1 : z : 0]` of `ℂℙ²` is a single point. -/
+/-- The preimage of every point of the line $`z \mapsto [1 : z : 0]` of $`\mathbb{CP}^2` is a single
+point. -/
 theorem preimage_singleton_line (z : OnePoint ℂ) : line ⁻¹' {line z} = {z} :=
   line_injective.preimage_singleton z
 
-/-- **The regular points of the line are injective points**: since the line is injective, a point
-of `ℂℙ¹` is an injective point of the line `z ↦ [1 : z : 0]` of `ℂℙ²` exactly when the line is
-immersed there. -/
+/-- *The regular points of the line are injective points*: since the line is injective, a point of
+$`\mathbb{CP}^1` is an injective point of the line $`z \mapsto [1 : z : 0]` of $`\mathbb{CP}^2`
+exactly when the line is immersed there. -/
 theorem isInjectivePoint_line_iff (z : OnePoint ℂ) :
     IsInjectivePoint 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin 2 → ℂ) line z ↔
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin 2 → ℂ) line z) :=
   line_injective.isInjectivePoint_iff
 
-/-- **The line of `ℂℙ²` is somewhere injective**: it is a simple holomorphic sphere
-(`TauCeti.Examples.SimpleSphere.isSimpleSphere_line`), and simple spheres have injective points. -/
+/-- *The line of $`\mathbb{CP}^2` is somewhere injective*: it is a simple holomorphic sphere
+({name}`TauCeti.Examples.SimpleSphere.isSimpleSphere_line`), and simple spheres have injective
+points. -/
 theorem isSomewhereInjective_line : IsSomewhereInjective 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin 2 → ℂ) line :=
   (isSimpleSphere_iff_isSomewhereInjective (J := ofComplexManifold (Fin 2 → ℂ) (ℙ ℂ (Fin 3 → ℂ)))
     (contMDiff_line.mdifferentiable (by simp)).contMDiff_real
@@ -83,7 +96,7 @@ theorem isSomewhereInjective_line : IsSomewhereInjective 𝓘(ℝ, ℂ) 𝓘(ℝ
 
 /-! ### A double cover of the sphere -/
 
-/-- The preimage of `w²` under the squaring map of the Riemann sphere is `{w, -w}`. -/
+/-- The preimage of $`w^2` under the squaring map of the Riemann sphere is $`\{w, -w\}`. -/
 theorem preimage_sq_coe_sq (w : ℂ) :
     OnePoint.map (fun z : ℂ ↦ z ^ 2) ⁻¹' {((w ^ 2 : ℂ) : OnePoint ℂ)} =
       {(w : OnePoint ℂ), ((-w : ℂ) : OnePoint ℂ)} := by
@@ -92,15 +105,15 @@ theorem preimage_sq_coe_sq (w : ℂ) :
   | infty => simp
   | coe z => simp [sq_eq_sq_iff_eq_or_eq_neg]
 
-/-- **A generic point has two preimages under the squaring map**: over `w²` with `w ≠ 0` the
-squaring map of the Riemann sphere has the two preimages `±w`. -/
+/-- *A generic point has two preimages under the squaring map*: over $`w^2` with $`w \ne 0` the
+squaring map of the Riemann sphere has the two preimages $`\pm w`. -/
 theorem ncard_preimage_sq_coe_sq {w : ℂ} (hw : w ≠ 0) :
     (OnePoint.map (fun z : ℂ ↦ z ^ 2) ⁻¹' {((w ^ 2 : ℂ) : OnePoint ℂ)}).ncard = 2 := by
   rw [preimage_sq_coe_sq, ncard_pair]
   rw [Ne, OnePoint.coe_eq_coe, eq_neg_iff_add_eq_zero, ← two_mul]
   simpa using hw
 
-/-- **The squaring map of the Riemann sphere is not somewhere injective**: somewhere injective
+/-- *The squaring map of the Riemann sphere is not somewhere injective*: somewhere injective
 spheres are simple, and the squaring map is a cover of degree two, so it is not simple. -/
 theorem not_isSomewhereInjective_sq :
     ¬IsSomewhereInjective 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (OnePoint.map fun z : ℂ ↦ z ^ 2) := by

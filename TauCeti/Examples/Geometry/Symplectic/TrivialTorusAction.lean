@@ -9,38 +9,47 @@ public import TauCeti.AlgebraicTopology.Singular.Torus.AddCircle
 public import TauCeti.Geometry.Lie.FundamentalVectorField
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap
 public import TauCeti.Geometry.Symplectic.Manifold.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: a trivial torus action on a symplectic torus keeps its odd cohomology
 
-For a torus `G` acting smoothly by symplectomorphisms of a compact symplectic manifold `(M, σ)`
-with a moment map, if every fixed point is isolated then the odd Betti numbers of `M` vanish
-(`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd`), because a generic component of
-the moment map is then a Morse function with only even indices. This file checks that the
-isolation of the fixed points cannot be dropped.
+For a torus $`G` acting smoothly by symplectomorphisms of a compact symplectic manifold
+$`(M, \sigma)` with a moment map, if every fixed point is isolated then the odd Betti numbers of
+$`M` vanish
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Perfect")}`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd`),
+because a generic component of the moment map is then a Morse function with only even indices. This
+file checks that the isolation of the fixed points cannot be dropped.
 
-Let `G` act trivially on the torus `T = ∀ i : ι ⊕ ι, AddCircle (p i)` of dimension `2 |ι|`, with
-its standard symplectic form `ω_T = ∑ j, dt_(inl j) ∧ dt_(inr j)`
-(`TauCeti.torusSymplecticForm`). Every hypothesis of that theorem other than isolation holds:
+Let $`G` act trivially on the torus
+$`T = \prod_{i : \iota \oplus \iota} \operatorname{AddCircle}(p(i))` of dimension $`2 |\iota|`, with
+its standard symplectic form
+$`\omega_T = \sum_j dt_{\operatorname{inl}(j)} \wedge dt_{\operatorname{inr}(j)}`
+({name}`TauCeti.torusSymplecticForm`). Every hypothesis of that theorem other than isolation holds:
 
 * the fundamental vector fields of a trivial action vanish, so the zero map is a moment map
-  (`TauCeti.Examples.TrivialTorusAction.isMomentMap_zero`);
-* `ω_T` is nondegenerate (`TauCeti.isSymplectic_torusSymplecticForm`) and every element of `G`,
-  acting as the identity, preserves it (`TauCeti.Examples.TrivialTorusAction.eval₂_mfderiv_smul`).
+  ({forward}`TauCeti.Examples.TrivialTorusAction.isMomentMap_zero`);
+* $`\omega_T` is nondegenerate ({name}`TauCeti.isSymplectic_torusSymplecticForm`) and every element
+  of $`G`, acting as the identity, preserves it
+  ({forward}`TauCeti.Examples.TrivialTorusAction.eval₂_mfderiv_smul`).
 
-But every point of `T` is fixed (`TauCeti.Examples.TrivialTorusAction.fixedPoints_eq_univ`), so
-there is a single fixed component, `T` itself, and for `ι` nonempty not every fixed point is
-isolated (`TauCeti.Examples.TrivialTorusAction.not_forall_mem_fixedPoints_eventually_eq`). And the
-first Betti number of `T` is `2 |ι|` over every nontrivial commutative ring
-(`TauCeti.Examples.TrivialTorusAction.bettiNumber_one`), in particular `2` for the two-torus, so it
-does not vanish (`TauCeti.Examples.TrivialTorusAction.bettiNumber_one_ne_zero`). The trivial
-action of any Lie group, for instance of the circle, is smooth
-(`TauCeti.Examples.TrivialTorusAction.contMDiffSMul_trivialMulAction`), so these statements are
-not vacuous.
+But every point of $`T` is fixed
+({forward}`TauCeti.Examples.TrivialTorusAction.fixedPoints_eq_univ`), so there is a single fixed
+component, $`T` itself, and for $`\iota` nonempty not every fixed point is isolated
+({forward}`TauCeti.Examples.TrivialTorusAction.not_forall_mem_fixedPoints_eventually_eq`). And the
+first Betti number of $`T` is $`2 |\iota|` over every nontrivial commutative ring
+({forward}`TauCeti.Examples.TrivialTorusAction.bettiNumber_one`), in particular $`2` for the
+two-torus, so it does not vanish
+({forward}`TauCeti.Examples.TrivialTorusAction.bettiNumber_one_ne_zero`). The trivial action of any
+Lie group, for instance of the circle, is smooth
+({forward}`TauCeti.Examples.TrivialTorusAction.contMDiffSMul_trivialMulAction`), so these statements
+are not vacuous.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
 -/
 
@@ -63,8 +72,8 @@ section TrivialAction
 
 variable (G : Type*) [Monoid G]
 
-/-- The trivial action of a monoid `G` on the torus `∀ i, AddCircle (p i)`: every element acts as
-the identity. -/
+/-- The trivial action of a monoid {lean}`G` on the torus {lean}`∀ i, AddCircle (p i)`: every
+element acts as the identity. -/
 abbrev trivialMulAction : MulAction G (∀ i, AddCircle (p i)) where
   smul _ x := x
   one_smul _ := rfl
@@ -76,8 +85,8 @@ theorem trivialMulAction_smul (g : G) (x : ∀ i, AddCircle (p i)) :
     g • x = x :=
   (rfl)
 
-/-- **The trivial action is smooth.** For every Lie group `G`, for instance the circle, the
-trivial action of `G` on the torus is a smooth action. -/
+/-- *The trivial action is smooth.* For every Lie group {lean}`G`, for instance the circle, the
+trivial action of {lean}`G` on the torus is a smooth action. -/
 theorem contMDiffSMul_trivialMulAction [Fintype ι] [∀ i, Fact (0 < p i)] {E H : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     [TopologicalSpace G] [ChartedSpace H G] :
@@ -95,7 +104,7 @@ section Hypotheses
 
 variable {G : Type*} [Group G] [MulAction G (∀ i, AddCircle (p i))] {p}
 
-/-- **The zero map is a moment map of a trivial action.** If a Lie group `G` acts smoothly and
+/-- *The zero map is a moment map of a trivial action.* If a Lie group {lean}`G` acts smoothly and
 trivially on the torus, the zero map is a moment map of its infinitesimal action for the standard
 symplectic form. -/
 theorem isMomentMap_zero [Fintype ι] [∀ i, Fact (0 < p i)] {E H : Type*} [NormedAddCommGroup E]
@@ -109,8 +118,8 @@ theorem isMomentMap_zero [Fintype ι] [∀ i, Fact (0 < p i)] {E H : Type*} [Nor
   rw [InfinitesimalAction.fundamental_eq_zero_of_forall_smul_eq htriv]
   exact SmoothTwoForm.isMomentMap_zero_const 0
 
-/-- **A trivial action preserves the symplectic form.** If `G` acts trivially on the torus, every
-element of `G` acts as the identity, which preserves the standard symplectic form. -/
+/-- *A trivial action preserves the symplectic form.* If {lean}`G` acts trivially on the torus,
+every element of {lean}`G` acts as the identity, which preserves the standard symplectic form. -/
 theorem eval₂_mfderiv_smul [Fintype ι] [∀ i, Fact (0 < p i)]
     (htriv : ∀ (g : G) (x : ∀ i, AddCircle (p i)), g • x = x) (a : G)
     (x : ∀ i, AddCircle (p i))
@@ -133,17 +142,18 @@ theorem eval₂_mfderiv_smul [Fintype ι] [∀ i, Fact (0 < p i)]
     simp
   exact key _ (funext (htriv a))
 
-/-- **Every point is fixed** by a trivial action. -/
+/-- *Every point is fixed* by a trivial action. -/
 theorem fixedPoints_eq_univ (htriv : ∀ (g : G) (x : ∀ i, AddCircle (p i)), g • x = x) :
     MulAction.fixedPoints G (∀ i, AddCircle (p i)) = univ :=
   eq_univ_of_forall fun x g ↦ htriv g x
 
 /-! ### Isolation fails, and so does the conclusion -/
 
-/-- **The fixed points of a trivial action are not all isolated.** If `G` acts trivially on a torus
-of positive dimension, not every fixed point is isolated among the fixed points, so the isolation
-hypothesis of `TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd` fails: the fixed
-points form the whole torus, which has no isolated points. -/
+/-- *The fixed points of a trivial action are not all isolated.* If {lean}`G` acts trivially on a
+torus of positive dimension, not every fixed point is isolated among the fixed points, so the
+isolation hypothesis of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Perfect")}`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd`
+fails: the fixed points form the whole torus, which has no isolated points. -/
 theorem not_forall_mem_fixedPoints_eventually_eq [Nonempty ι] [∀ i, Fact (0 < p i)]
     (htriv : ∀ (g : G) (x : ∀ i, AddCircle (p i)), g • x = x) :
     ¬ ∀ x ∈ MulAction.fixedPoints G (∀ i, AddCircle (p i)),
@@ -158,19 +168,19 @@ theorem not_forall_mem_fixedPoints_eventually_eq [Nonempty ι] [∀ i, Fact (0 <
 
 end Hypotheses
 
-/-- **The first Betti number of the symplectic torus.** Over every nontrivial commutative ring
-`k`, the torus `∀ i : ι ⊕ ι, AddCircle (p i)` of dimension `2 |ι|` has first Betti number
-`2 |ι|`; for the two-torus it is `2`. -/
+/-- *The first Betti number of the symplectic torus.* Over every nontrivial commutative ring
+{lean}`k`, the torus {lean}`∀ i : ι ⊕ ι, AddCircle (p i)` of dimension $`2 |\iota|` has first Betti
+number $`2 |\iota|`; for the two-torus it is $`2`. -/
 theorem bettiNumber_one [Finite ι] [∀ i, Fact (0 < p i)] (k : Type) [CommRing k] [Nontrivial k] :
     bettiNumber k (∀ i, AddCircle (p i)) 1 = 2 * Nat.card ι := by
   have (i : ι ⊕ ι) : NeZero (p i) := ⟨(Fact.out : 0 < p i).ne'⟩
   rw [bettiNumber_pi_addCircle, Nat.choose_one_right, Nat.card_sum, two_mul]
 
-/-- **A trivial torus action keeps the odd cohomology.** The first Betti number of a symplectic
-torus of positive dimension does not vanish, although the trivial action of a torus on it has a
-moment map and preserves its symplectic form: the vanishing of the odd Betti numbers for
-isolated fixed points (`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd`) needs
-the isolation. -/
+/-- *A trivial torus action keeps the odd cohomology.* The first Betti number of a symplectic torus
+of positive dimension does not vanish, although the trivial action of a torus on it has a moment map
+and preserves its symplectic form: the vanishing of the odd Betti numbers for isolated fixed points
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Perfect")}`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd`)
+needs the isolation. -/
 theorem bettiNumber_one_ne_zero [Finite ι] [Nonempty ι] [∀ i, Fact (0 < p i)] (k : Type)
     [CommRing k] [Nontrivial k] : bettiNumber k (∀ i, AddCircle (p i)) 1 ≠ 0 := by
   rw [bettiNumber_one]

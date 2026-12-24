@@ -7,14 +7,16 @@ module
 
 import TauCeti.Combinatorics.Network.Nonnegative
 
+set_option doc.verso true
+
 /-!
 # Nonnegative coefficient examples
 
-On two vertices with two arrows for each ordered pair, the only positive capacities are on the
-two parallel arrows from `false` to `true`. Saturating them gives an optimal flow, with the
-singleton source cut as certificate. The natural example has capacity three on each arrow;
-the nonnegative rational and real examples have capacity one half on each arrow. All examples
-also include zero-capacity loops and reverse arrows.
+On two vertices with two arrows for each ordered pair, the only positive capacities are on the two
+parallel arrows from {name}`false` to {name}`true`. Saturating them gives an optimal flow, with the
+singleton source cut as certificate. The natural example has capacity three on each arrow; the
+nonnegative rational and real examples have capacity one half on each arrow. All examples also
+include zero-capacity loops and reverse arrows.
 -/
 
 namespace TauCeti

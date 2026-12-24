@@ -11,16 +11,19 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
+set_option doc.verso true
+
 /-!
 # One-dimensional examples for the derivatives of square roots
 
-Scalar examples of derivative bounds for the square root of a uniformly positive family `A`:
+Scalar examples of derivative bounds for the square root of a uniformly positive family $`A`:
 
-* `A(x) = 2 + sin x`, with lower bound `1` and upper bound `3`: `(A x)^{-1/2}` has derivative
-  `-½ cos x (2 + sin x)^{-3/2}`, whose absolute value is at most `½`;
-* such bounds depend on the lower bound of `A`: `A(x) = sin² x + ε` has lower bound `ε` and
-  derivatives bounded independently of `ε`, but the second derivative of `√(A x)` at `0` is
-  `ε^{-1/2}`, and for `ε = 0`, `√(sin² x) = |sin x|` is not differentiable at `0`.
+* $`A(x) = 2 + \sin x`, with lower bound $`1` and upper bound $`3`: $`(A x)^{-1/2}` has derivative
+  $`-\tfrac{1}{2} \cos x \, (2 + \sin x)^{-3/2}`, whose absolute value is at most $`\tfrac{1}{2}`;
+* such bounds depend on the lower bound of $`A`: $`A(x) = \sin^2 x + \varepsilon` has lower bound
+  $`\varepsilon` and derivatives bounded independently of $`\varepsilon`, but the second derivative
+  of $`\sqrt{A x}` at $`0` is $`\varepsilon^{-1/2}`, and for $`\varepsilon = 0`,
+  $`\sqrt{\sin^2 x} = |\sin x|` is not differentiable at $`0`.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Real
 
 namespace TauCeti.Examples.SymmetricHyperbolicSqrtDerivative
 
-/-- The derivative of `(2 + sin x)^{-1/2}` is `-½ cos x (2 + sin x)^{-3/2}`. -/
+/-- The derivative of $`(2 + \sin x)^{-1/2}` is $`-\tfrac{1}{2} \cos x \, (2 + \sin x)^{-3/2}`. -/
 theorem hasDerivAt_two_add_sin_rpow (x : ℝ) :
     HasDerivAt (fun x ↦ (2 + sin x) ^ (-(1 / 2) : ℝ))
       (-(1 / 2) * cos x * (2 + sin x) ^ (-(3 / 2) : ℝ)) x := by
@@ -38,7 +41,7 @@ theorem hasDerivAt_two_add_sin_rpow (x : ℝ) :
   rw [show (-(1 / 2) : ℝ) - 1 = -(3 / 2) by norm_num]
   ring
 
-/-- The derivative of `(2 + sin x)^{-1/2}` has absolute value at most `½`. -/
+/-- The derivative of $`(2 + \sin x)^{-1/2}` has absolute value at most $`\tfrac{1}{2}`. -/
 theorem abs_deriv_two_add_sin_rpow_le (x : ℝ) :
     |deriv (fun x ↦ (2 + sin x) ^ (-(1 / 2) : ℝ)) x| ≤ 1 / 2 := by
   rw [(hasDerivAt_two_add_sin_rpow x).deriv]
@@ -53,7 +56,8 @@ theorem abs_deriv_two_add_sin_rpow_le (x : ℝ) :
         norm_num
     _ = 1 / 2 := by norm_num
 
-/-- The derivative of `√(sin² x + ε)` is `sin x cos x / √(sin² x + ε)`. -/
+/-- The derivative of $`\sqrt{\sin^2 x + \varepsilon}` is
+$`\sin x \cos x / \sqrt{\sin^2 x + \varepsilon}`. -/
 theorem hasDerivAt_sqrt_sin_sq_add {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
     HasDerivAt (fun x ↦ √(sin x ^ 2 + ε)) (sin x * cos x / √(sin x ^ 2 + ε)) x := by
   have h := (((hasDerivAt_sin x).pow 2).add_const ε).sqrt
@@ -63,8 +67,9 @@ theorem hasDerivAt_sqrt_sin_sq_add {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
   field_simp
   ring
 
-/-- **The bound depends on the lower bound.** The second derivative of `√(sin² x + ε)` at `0` is
-`ε^{-1/2}`, although `sin² x + ε` has derivatives bounded independently of `ε`. -/
+/-- *The bound depends on the lower bound.* The second derivative of
+$`\sqrt{\sin^2 x + \varepsilon}` at $`0` is $`\varepsilon^{-1/2}`, although
+$`\sin^2 x + \varepsilon` has derivatives bounded independently of {lean}`ε`. -/
 theorem deriv_deriv_sqrt_sin_sq_add_zero {ε : ℝ} (hε : 0 < ε) :
     deriv (deriv fun x ↦ √(sin x ^ 2 + ε)) 0 = (√ε)⁻¹ := by
   have hd : deriv (fun x ↦ √(sin x ^ 2 + ε)) = fun x ↦ sin x * cos x / √(sin x ^ 2 + ε) :=
@@ -78,7 +83,8 @@ theorem deriv_deriv_sqrt_sin_sq_add_zero {ε : ℝ} (hε : 0 < ε) :
   rw [(hnum.fun_div hsq hne).deriv]
   simp [sq_sqrt hε.le, sqrt_div_self]
 
-/-- For `ε = 0` the square root `√(sin² x) = |sin x|` is not differentiable at `0`. -/
+/-- For $`\varepsilon = 0` the square root $`\sqrt{\sin^2 x} = |\sin x|` is not differentiable at
+$`0`. -/
 theorem not_differentiableAt_sqrt_sin_sq : ¬ DifferentiableAt ℝ (fun x ↦ √(sin x ^ 2)) 0 := by
   intro hd
   have heq : (fun x ↦ √(sin x ^ 2)) = fun x ↦ |sin x| := funext fun x ↦ sqrt_sq_eq_abs _

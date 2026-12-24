@@ -8,12 +8,15 @@ module
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.RestrictionComparison
 public import Mathlib.CategoryTheory.Sites.Over
 
+set_option doc.verso true
+
 /-!
 # Extension and restriction on slice sites
 
-The extension comparison applies to `Over.map` on a site whose object universe is larger
-than its arrow and coefficient universes. These examples also compute its generator formula
-at an actual object of the slice, retaining an arbitrary equivariant sheaf identification.
+The extension comparison applies to {name (full := CategoryTheory.Over.map)}`Over.map` on a site
+whose object universe is larger than its arrow and coefficient universes. These examples also
+compute its generator formula at an actual object of the slice, retaining an arbitrary equivariant
+sheaf identification.
 -/
 
 public section

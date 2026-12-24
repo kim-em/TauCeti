@@ -44,7 +44,7 @@ of them
 
 ## Main declarations
 
-All declarations are in the namespace `TauCeti.Examples.NeumannUnitInterval`.
+All declarations are in the namespace {forward}`TauCeti.Examples.NeumannUnitInterval`.
 
 * {forward (full := TauCeti.Examples.NeumannUnitInterval.hasEigenvalue_mixedSolutionOperator_unitInterval_iff)}`hasEigenvalue_mixedSolutionOperator_unitInterval_iff`:
   the eigenvalues of $`(-\Delta_\emptyset + 1)^{-1}` on $`(0, 1)` are the numbers

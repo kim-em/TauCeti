@@ -7,49 +7,54 @@ module
 
 import TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Basic
 
+set_option doc.verso true
+
 /-!
-# Checks: the VMO `W^{2,p}` estimates for constant coefficients
+# Checks: the VMO $`W^{2,p}` estimates for constant coefficients
 
 The interior and whole-space Calderón–Zygmund estimates for coefficients of vanishing mean
-oscillation (`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le` and
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le`) hold on balls
-of radius `R`, respectively with the lower-order term `r₀⁻² ‖u‖`, as soon as the VMO modulus of the
-coefficients at the scale `16 R`, respectively `16 r₀`, is below a threshold `δ` that depends only
-on `n`, `p`, `λ` and `Λ`. In the representation-formula proof of Chiarenza, Frasca and Longo, the
-VMO hypothesis controls the commutator of the coefficients with the Riesz transforms; in the proof
-used here it controls the mean deviation of the coefficients from their averages on balls. Both
-vanish for constant coefficients, in particular for `a = I`, where the equation is `Δu = f`. These
-checks confirm that the estimates then reduce to the constant-coefficient ones, with the small
-radius `r₀` arbitrary.
+oscillation ({name}`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le` and
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le`) hold on
+balls of radius $`R`, respectively with the lower-order term $`r_0^{-2} \|u\|`, as soon as the VMO
+modulus of the coefficients at the scale $`16 R`, respectively $`16 r_0`, is below a threshold
+$`\delta` that depends only on $`n`, $`p`, $`\lambda` and $`\Lambda`. In the representation-formula
+proof of Chiarenza, Frasca and Longo, the VMO hypothesis controls the commutator of the coefficients
+with the Riesz transforms; in the proof used here it controls the mean deviation of the coefficients
+from their averages on balls. Both vanish for constant coefficients, in particular for $`a = I`,
+where the equation is $`\Delta u = f`. These checks confirm that the estimates then reduce to the
+constant-coefficient ones, with the small radius $`r_0` arbitrary.
 
-* A constant coefficient field has VMO modulus `0` at every scale (`TauCeti.vmoModulus_const`), so
-  it is below every threshold.
-* **The interior estimate at every radius.** For constant `A`, uniformly elliptic with constants
-  `λ, Λ`, every ball `B(x₀, 2 r) ⊆ Ω` of any radius `r > 0` and every `u ∈ W^{2,p}(Ω)` with
-  `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f` on `B(x₀, 2 r)`,
-  `‖D²u‖_{Lᵖ(B_r)} ≤ C (‖f‖_{Lᵖ(B_{2r})} + r⁻² ‖u‖_{Lᵖ(B_{2r})})`,
-  with `C` depending only on `n`, `p`, `λ` and `Λ`. For a general coefficient field of vanishing
-  mean oscillation this needs `r ≤ r₀`
-  (`TauCeti.PDE.exists_lpNorm_iteratedGradient_ball_le_of_memVMO`).
-* **The whole-space estimate at every radius.** For the same `A`, every `r₀ > 0` and every
-  `u ∈ W^{2,p}(ℝ^{n+1})` with `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f`, `‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} + r₀⁻² ‖u‖_{Lᵖ})`.
-* **The constant-coefficient estimate.** Since `C` does not depend on `r₀`, letting `r₀ → ∞`
-  removes the lower-order term: `‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`. This is the scale-invariant
-  constant-coefficient estimate, proved independently through the singular-integral estimate for
-  the Hessian in `TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq` (with the
-  sharper dependence `C / λ` on the coefficients). A constant `C` depending on `r₀`, or a
-  lower-order term not scaling like `r₀⁻²`, would fail this check.
-* **The Laplacian.** For `a = I`, uniformly elliptic with `λ = Λ = 1`, the equation is
-  `∑ᵢ ∂ᵢ∂ᵢu = f`, and the estimate is the Calderón–Zygmund estimate `‖D²u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}`
-  (`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq`).
+* A constant coefficient field has VMO modulus $`0` at every scale
+  ({name}`TauCeti.vmoModulus_const`), so it is below every threshold.
+* *The interior estimate at every radius.* For constant $`A`, uniformly elliptic with constants
+  $`\lambda, \Lambda`, every ball $`B(x_0, 2 r) \subseteq \Omega` of any radius $`r > 0` and every
+  $`u \in W^{2,p}(\Omega)` with $`\sum_{i,j} A_{ij} \partial_i \partial_j u = f` on $`B(x_0, 2 r)`,
+  $`\|D^2u\|_{L^p(B_r)} \le C (\|f\|_{L^p(B_{2r})} + r^{-2} \|u\|_{L^p(B_{2r})})`, with $`C`
+  depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`. For a general coefficient field of
+  vanishing mean oscillation this needs $`r \le r_0`
+  ({name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_ball_le_of_memVMO`).
+* *The whole-space estimate at every radius.* For the same $`A`, every $`r_0 > 0` and every
+  $`u \in W^{2,p}(\mathbb{R}^{n+1})` with $`\sum_{i,j} A_{ij} \partial_i \partial_j u = f`,
+  $`\|D^2u\|_{L^p} \le C (\|f\|_{L^p} + r_0^{-2} \|u\|_{L^p})`.
+* *The constant-coefficient estimate.* Since $`C` does not depend on $`r_0`, letting
+  $`r_0 \to \infty` removes the lower-order term: $`\|D^2u\|_{L^p} \le C \|f\|_{L^p}`. This is the
+  scale-invariant constant-coefficient estimate, proved independently through the singular-integral
+  estimate for the Hessian in
+  {name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Sobolev")}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq`
+  (with the sharper dependence $`C / \lambda` on the coefficients). A constant $`C` depending on
+  $`r_0`, or a lower-order term not scaling like $`r_0^{-2}`, would fail this check.
+* *The Laplacian.* For $`a = I`, uniformly elliptic with $`\lambda = \Lambda = 1`, the equation is
+  $`\sum_i \partial_i \partial_i u = f`, and the estimate is the Calderón–Zygmund estimate
+  $`\|D^2u\|_{L^p} \le C \|\Delta u\|_{L^p}`
+  ({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Sobolev")}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq`).
 
 ## References
 
-* F. Chiarenza, M. Frasca, P. Longo, *Interior `W^{2,p}` estimates for non divergence elliptic
+* F. Chiarenza, M. Frasca, P. Longo, *Interior $`W^{2,p}` estimates for non divergence elliptic
   equations with discontinuous coefficients*, Ricerche Mat. 40 (1991), 149–168.
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, Theorem 2.6.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, Theorem 2.6.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9 (the constant-coefficient estimate).
 -/
 
@@ -70,7 +75,7 @@ example (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (r : ℝ) :
 
 /-! ### The interior estimate at every radius -/
 
-/-- **The interior VMO estimate for constant coefficients, on balls of every radius.** The VMO
+/-- *The interior VMO estimate for constant coefficients, on balls of every radius.* The VMO
 threshold holds at every scale, so the estimate needs no small radius `r₀`:
 `‖D²u‖_{Lᵖ(B_r)} ≤ C (‖f‖_{Lᵖ(B_{2r})} + r⁻² ‖u‖_{Lᵖ(B_{2r})})` for every `r > 0`. -/
 example (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
@@ -116,7 +121,7 @@ example (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
 
 /-! ### The whole-space estimate at every radius, and its limit -/
 
-/-- **The whole-space VMO estimate for constant coefficients, at every radius.** The estimate
+/-- *The whole-space VMO estimate for constant coefficients, at every radius.* The estimate
 `‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} + r₀⁻² ‖u‖_{Lᵖ})` holds for every `r₀ > 0`, with one constant `C`. -/
 example (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∀ {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -133,7 +138,7 @@ example (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
   exact ⟨C, fun {A} hell {r₀} hr₀ u f heq =>
     h (a := fun _ => A) (locallyIntegrable_const _) hell hr₀ (by simp) u f heq⟩
 
-/-- **The constant-coefficient estimate as the limit `r₀ → ∞`.** The constant of the whole-space
+/-- *The constant-coefficient estimate as the limit `r₀ → ∞`.* The constant of the whole-space
 VMO estimate does not depend on `r₀`, so for constant coefficients the term `r₀⁻² ‖u‖_{Lᵖ}` can be
 sent to zero, leaving the scale-invariant estimate `‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`, with `C` depending
 only on `n`, `p`, `λ` and `Λ`. -/
@@ -159,7 +164,7 @@ example (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
 
 /-! ### The Laplacian -/
 
-/-- **`a = I`.** The identity coefficient field is uniformly elliptic with `λ = Λ = 1`, and
+/-- *`a = I`.* The identity coefficient field is uniformly elliptic with `λ = Λ = 1`, and
 contracting an array `tᵢⱼ`, such as the Hessian `⟪D²u eᵢ, eⱼ⟫`, with it keeps the diagonal, so
 its equation is `∑ᵢ ∂ᵢ∂ᵢu = Δu = f`. The checks above therefore give, for `a = I`, the interior
 estimate on balls of every radius and, in the limit `r₀ → ∞`, the Calderón–Zygmund estimate

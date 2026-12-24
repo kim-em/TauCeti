@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # A quintet grid with nonidentity arrows and 2-cells
 
@@ -17,11 +19,11 @@ In the one-object category associated to the multiplicative monoid of natural nu
 the squaring homomorphism defines a nonidentity endofunctor. A natural endomorphism of its
 square is specified by any natural number, since multiplication is commutative.
 
-Four quintet squares with components 2, 3, 5 and 7 form a grid. Whiskering on the right
-squares a component, whereas whiskering on the left leaves it unchanged. Pasting rows first
-has component `(2² * 3)² * (5² * 7) = 25200`. The double-category interchange law identifies
-this with the column-first pasting. Thus the grid tests both orders on genuine 2-cells and
-nonidentity boundaries.
+Four quintet squares with components 2, 3, 5 and 7 form a grid. Whiskering on the right squares a
+component, whereas whiskering on the left leaves it unchanged. Pasting rows first has component
+$`(2^2 \cdot 3)^2 \cdot (5^2 \cdot 7) = 25200`. The double-category interchange law identifies this
+with the column-first pasting. Thus the grid tests both orders on genuine 2-cells and nonidentity
+boundaries.
 -/
 
 public section
@@ -37,14 +39,14 @@ abbrev natCategory : Cat := Cat.of (SingleObj ℕ)
 /-- The endofunctor induced by squaring natural numbers. -/
 def squaring : natCategory ⟶ natCategory := (powMonoidHom (α := ℕ) 2).toFunctor.toCatHom
 
-/-- A quintet square whose natural transformation has constant component `n`. -/
+/-- A quintet square whose natural transformation has constant component {lean}`n`. -/
 noncomputable def scalarSquare (n : ℕ) : (quintet Cat).Cell squaring squaring squaring squaring :=
   (quintet.cellEquiv squaring squaring squaring squaring).symm
     ((SingleObj.natTrans (F := squaring.toFunctor ⋙ squaring.toFunctor)
       (G := squaring.toFunctor ⋙ squaring.toFunctor)
       n (by intro a; exact Nat.mul_comm _ _)).toCatHom₂)
 
-/-- Every component of the 2-cell defining `scalarSquare n` is `n`. -/
+/-- Every component of the 2-cell defining {lean}`scalarSquare n` is {lean}`n`. -/
 @[simp]
 theorem scalarSquare_component (n : ℕ) (x : natCategory) :
     (quintet.cellEquiv squaring squaring squaring squaring (scalarSquare n)).toNatTrans.app x =

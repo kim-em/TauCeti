@@ -7,6 +7,8 @@ module
 
 import TauCeti.Computability.SingleOracle.Race
 
+set_option doc.verso true
+
 /-!
 # Regression examples for earliest-discovery racing
 

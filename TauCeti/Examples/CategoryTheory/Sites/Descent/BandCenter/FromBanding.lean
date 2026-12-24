@@ -7,19 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.FromBanding
 
+set_option doc.verso true
+
 /-!
 # Checks for the coefficients of a banding as intrinsic central sections
 
-For a gerbe `F` with an `A`-banding `b`:
+For a gerbe $`F` with an $`A`-banding $`b`:
 
 * the local coefficient of the unit section is zero on every arrow;
-* the local coefficient of `c_b(U)(a)` at `f` is the restriction of `a` along `f`;
+* the local coefficient of $`c_b(U)(a)` at $`f` is the restriction of $`a` along $`f`;
 * two families of local objects on the same sieve give the same local coefficients, with no
   isomorphisms between the chosen objects;
-* the inverse map `(centerFromBandingEquiv U).symm` sends the unit section to the unit, `c_b(U)(a)`
-  to `a` and `z⁻¹` to the inverse coefficient; `c_b(U)` of the preimage
-  `(centerFromBandingEquiv U).symm z` is `z`; the inverse map sends a restricted section to the
-  restricted coefficient; a section other than the unit has a coefficient other than the unit.
+* the inverse map the inverse $`\operatorname{centerFromBandingEquiv}(U)^{-1}` sends the unit
+  section to the unit, $`c_b(U)(a)` to $`a` and $`z^{-1}` to the inverse coefficient; $`c_b(U)` of
+  the preimage $`\operatorname{centerFromBandingEquiv}(U)^{-1}(z)` is $`z`; the inverse map sends a
+  restricted section to the restricted coefficient; a section other than the unit has a coefficient
+  other than the unit.
 -/
 
 public section

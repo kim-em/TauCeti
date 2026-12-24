@@ -11,17 +11,24 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hölder class at a boundary point
 
-On `Set.Icc (0 : ℝ) 1` with its half-space model `𝓡∂ 1`, the map `x ↦ x^{1/2}` is `C^{0,1/2}`
-(`Examples.contMDiffHolder_sqrt_Icc`) and not `C^{0,β}` for `β > 1/2`
-(`Examples.not_contMDiffHolderAt_sqrt_Icc_zero`): at the boundary point `0` the quotient
-`t^{1/2} / t^β` is unbounded as `t → 0⁺`. The map is smooth on `(0, 1]`, so a definition testing
-only interior points would accept it in every class `C^{k,β}` with `β ≤ 1`; `ContMDiffHolderAt`
-tests the relative ball `range (𝓡∂ 1) ∩ ball 0 r` of the half-space model, which contains the
-boundary.
+On {lean}`Set.Icc (0 : ℝ) 1` with its half-space model $`\mathcal{R}\partial 1`, the map
+$`x \mapsto x^{1/2}` is $`C^{0,1/2}`
+({forward (full := TauCeti.Examples.contMDiffHolder_sqrt_Icc)}`Examples.contMDiffHolder_sqrt_Icc`)
+and not $`C^{0,\beta}` for $`\beta > 1/2`
+({forward (full := TauCeti.Examples.not_contMDiffHolderAt_sqrt_Icc_zero)}`Examples.not_contMDiffHolderAt_sqrt_Icc_zero`):
+at the boundary point $`0` the quotient $`t^{1/2} / t^{\beta}` is unbounded as $`t \to 0^+`. The map
+is smooth on $`(0, 1]`, so a definition testing only interior points would accept it in every class
+$`C^{k,\beta}` with $`\beta \le 1`; {name (full := TauCeti.ContMDiffHolderAt)}`ContMDiffHolderAt`
+tests the relative ball
+$`\operatorname{range}(\mathcal{R}\partial 1) \cap \operatorname{ball}(0, r)` of the half-space
+model, which contains the boundary.
 -/
 
 public section
@@ -31,17 +38,17 @@ open scoped Manifold NNReal
 
 namespace TauCeti.Examples
 
-/-- The square root is `C^{0,1/2}` as a map `ℝ → ℝ`. -/
+/-- The square root is $`C^{0,1/2}` as a map $`\mathbb{R} \to \mathbb{R}`. -/
 theorem contMDiffHolder_sqrt : ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ) 0 (1 / 2) Real.sqrt :=
   Real.holderWith_sqrt.contMDiffHolder_zero Real.continuous_sqrt
 
-/-- On `Icc 0 1` with the half-space model, `x ↦ x^{1/2}` is `C^{0,1/2}`. -/
+/-- On {lean}`Icc 0 1` with the half-space model, $`x \mapsto x^{1/2}` is $`C^{0,1/2}`. -/
 theorem contMDiffHolder_sqrt_Icc :
     ContMDiffHolder (𝓡∂ 1) 𝓘(ℝ) 0 (1 / 2) fun x : Icc (0 : ℝ) 1 ↦ √(x : ℝ) :=
   contMDiffHolder_sqrt.comp_of_order_zero_of_contMDiff_right contMDiff_subtypeVal_Icc
 
-/-- On `Icc 0 1` with the half-space model, `x ↦ x^{1/2}` is not `C^{0,β}` at the
-boundary point `0` for `β > 1/2`. -/
+/-- On {lean}`Icc 0 1` with the half-space model, $`x \mapsto x^{1/2}` is not $`C^{0,\beta}` at the
+boundary point $`0` for $`\beta > 1/2`. -/
 theorem not_contMDiffHolderAt_sqrt_Icc_zero {β : ℝ≥0} (hβ : 1 / 2 < β) :
     ¬ ContMDiffHolderAt (𝓡∂ 1) 𝓘(ℝ) 0 β (fun x : Icc (0 : ℝ) 1 ↦ √(x : ℝ)) ⊥ := by
   intro h

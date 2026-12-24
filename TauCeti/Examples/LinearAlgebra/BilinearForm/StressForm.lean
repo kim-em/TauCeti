@@ -7,14 +7,16 @@ module
 
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.StressForm
 
+set_option doc.verso true
+
 /-!
 # The energy–momentum tensor: checks
 
-* A scalar field on Minkowski space with `∂ₜu = 2`, `|∇ₓu| = 3`, `m = 1` and `u = 4` has energy
-  density `T(∂ₜ, ∂ₜ) = (4 + 9 + 16)/2 = 29/2`.
-* On `ℝ^{1,1} = ℝ × ℝ`, the future null `X = (1, 1)`, the past null `Y = -X` and `u = x`, so
-  `w = grad u = (0, 1)`, give `T(X, Y) = -1 < 0` with `s = 0`: the dominant energy condition
-  needs both vectors in the closure of one time cone.
+* A scalar field on Minkowski space with $`\partial_t u = 2`, $`|\nabla_x u| = 3`, $`m = 1` and
+  $`u = 4` has energy density $`T(\partial_t, \partial_t) = (4 + 9 + 16)/2 = 29/2`.
+* On $`\mathbb{R}^{1,1} = \mathbb{R} \times \mathbb{R}`, the future null $`X = (1, 1)`, the past
+  null $`Y = -X` and $`u = x`, so $`w = \operatorname{grad}(u) = (0, 1)`, give $`T(X, Y) = -1 < 0`
+  with $`s = 0`: the dominant energy condition needs both vectors in the closure of one time cone.
 -/
 
 public section

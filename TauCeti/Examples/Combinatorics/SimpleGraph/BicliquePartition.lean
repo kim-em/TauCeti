@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.BicliquePartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of biclique decompositions of the complete graph
 
-These examples exercise `TauCeti.IsBicliqueDecomposition` and the Graham–Pollak theorem
-`TauCeti.card_le_of_isBicliqueDecomposition`, which says that a decomposition of the complete
-graph on `n` vertices into `m` complete bipartite graphs has `n ≤ m + 1`.
+These examples exercise {name}`TauCeti.IsBicliqueDecomposition` and the Graham–Pollak theorem
+{name}`TauCeti.card_le_of_isBicliqueDecomposition`, which says that a decomposition of the complete
+graph on $`n` vertices into $`m` complete bipartite graphs has $`n \le m + 1`.
 
-* The stars. On the vertices `0, …, n`, the bicliques with sides `{k}` and `{k + 1, …, n}`, for
-  `k < n`, form a decomposition (`TauCeti.Examples.BicliquePartition.isBicliqueDecomposition_star`).
-  It has `n + 1` vertices and `n` bicliques, so the bound of the Graham–Pollak theorem is attained
-  for every positive number of vertices.
+* The stars. On the vertices $`0, \ldots, n`, the bicliques with sides $`\{k\}` and
+  $`\{k + 1, \ldots, n\}`, for $`k < n`, form a decomposition
+  ({forward}`TauCeti.Examples.BicliquePartition.isBicliqueDecomposition_star`). It has $`n + 1`
+  vertices and $`n` bicliques, so the bound of the Graham–Pollak theorem is attained for every
+  positive number of vertices.
 * Degenerate cases. On at most one vertex the family of no bicliques is a decomposition, which
   for one vertex gives equality in the bound; on no vertices every family is a decomposition, so
-  that the bound `0 ≤ m + 1` holds for every `m`.
+  that the bound $`0 \le m + 1` holds for every $`m`.
 * The triangle. A complete bipartite graph on three vertices misses one of the three edges, a
   decomposition of the triangle has at least two bicliques, and the two stars are one.
-* Exactly one is not at least one. On four vertices the bicliques with sides `{0, 1}`, `{2, 3}`
-  and `{0, 2}`, `{1, 3}` join any two distinct vertices, but they both join `0` to `3` and `1` to
-  `2`, so they are not a decomposition. They are one fewer than the three bicliques that the
-  Graham–Pollak theorem requires of a decomposition: the theorem concerns partitions of the edges,
-  not covers.
+* Exactly one is not at least one. On four vertices the bicliques with sides $`\{0, 1\}`,
+  $`\{2, 3\}` and $`\{0, 2\}`, $`\{1, 3\}` join any two distinct vertices, but they both join $`0`
+  to $`3` and $`1` to $`2`, so they are not a decomposition. They are one fewer than the three
+  bicliques that the Graham–Pollak theorem requires of a decomposition: the theorem concerns
+  partitions of the edges, not covers.
 
 ## References
 
@@ -43,9 +47,9 @@ namespace TauCeti.Examples.BicliquePartition
 
 /-! ### The stars -/
 
-/-- The stars: on the vertices `0, …, n`, the bicliques with sides `{k}` and `{k + 1, …, n}`, for
-`k < n`, form a decomposition of the complete graph. Two vertices `u < v` are joined by the
-biclique `k = u` only. -/
+/-- The stars: on the vertices $`0, \ldots, n`, the bicliques with sides $`\{k\}` and
+$`\{k + 1, \ldots, n\}`, for $`k < n`, form a decomposition of the complete graph. Two vertices
+$`u < v` are joined by the biclique $`k = u` only. -/
 theorem isBicliqueDecomposition_star (n : ℕ) :
     IsBicliqueDecomposition (fun k : Fin n ↦ ({k.castSucc} : Finset (Fin (n + 1))))
       fun k ↦ Ioi k.castSucc := by
@@ -100,12 +104,12 @@ example : IsBicliqueDecomposition (fun k : Fin 2 ↦ ({k.castSucc} : Finset (Fin
 
 /-! ### A double cover of the complete graph on four vertices -/
 
-/-- The first sides `{0, 1}` and `{0, 2}` of two bicliques that cover the complete graph on four
-vertices. -/
+/-- The first sides $`\{0, 1\}` and $`\{0, 2\}` of two bicliques that cover the complete graph on
+four vertices. -/
 def coverLeft : Fin 2 → Finset (Fin 4) := ![{0, 1}, {0, 2}]
 
-/-- The second sides `{2, 3}` and `{1, 3}` of two bicliques that cover the complete graph on four
-vertices. -/
+/-- The second sides $`\{2, 3\}` and $`\{1, 3\}` of two bicliques that cover the complete graph on
+four vertices. -/
 def coverRight : Fin 2 → Finset (Fin 4) := ![{2, 3}, {1, 3}]
 
 -- The two sides of each biclique are disjoint.

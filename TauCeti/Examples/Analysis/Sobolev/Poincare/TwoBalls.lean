@@ -9,34 +9,42 @@ public import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.Components
 public import TauCeti.Analysis.Sobolev.W1p.ConnectedComponents
 import TauCeti.Algebra.Group.Indicator
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré–Wirtinger inequality on two disjoint balls
 
-Let `Ω = B(c₁, r₁) ∪ B(c₂, r₂)` be the union of two disjoint open balls in a finite-dimensional
-real inner product space, with an additive Haar measure. This file works out, on this domain, how
-the Poincaré–Wirtinger inequality `‖u - ⨍ u‖_{Lᵖ} ≤ C ‖∇u‖_{Lᵖ}` depends on connectedness.
+Let $`\Omega = B(c_1, r_1) \cup B(c_2, r_2)` be the union of two disjoint open balls in a
+finite-dimensional real inner product space, with an additive Haar measure. This file works out, on
+this domain, how the Poincaré–Wirtinger inequality $`\|u - ⨍ u\|_{L^p} \le C \|\nabla u\|_{L^p}`
+depends on connectedness.
 
-* **Means on each ball.** Subtracting from `u ∈ W^{1,p}(Ω)` its mean on each ball separately,
-  the inequality holds with the constant `2 ^ (n + 1) max r₁ r₂`, `n = dim E`, for every
-  `1 ≤ p ≤ ∞` (`TauCeti.Examples.PoincareTwoBalls.exists_eqOn_setAverage_and_eLpNorm_value_sub_le`).
-  This is the ball inequality `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball` on each
-  ball, glued by `TauCeti.W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_pairwise_disjoint`.
-* **No single mean.** For two balls of the same radius `r > 0`, the function `u` equal to `1` on
-  `B(c₁, r)` and to `-1` on `B(c₂, r)` lies in `W^{1,p}(Ω)`, has vanishing weak gradient and mean
-  `⨍_Ω u = 0`, since the balls have equal volumes, so that `‖u - ⨍_Ω u‖_{Lᵖ(Ω)} = μ(Ω) ^ (1 / p)`
-  is positive while `‖∇u‖_{Lᵖ(Ω)} = 0`. Its deviation from its means on the two balls is `0`, so
-  the componentwise inequality holds for it with the constant `0`
-  (`TauCeti.Examples.PoincareTwoBalls.exists_gradient_eq_zero_and_eLpNorm_value_sub_setAverage_eq`).
+* *Means on each ball.* Subtracting from $`u \in W^{1,p}(\Omega)` its mean on each ball separately,
+  the inequality holds with the constant $`2^{n + 1} \max r_1 r_2`, $`n = \dim E`, for every
+  $`1 \le p \le \infty`
+  ({forward}`TauCeti.Examples.PoincareTwoBalls.exists_eqOn_setAverage_and_eLpNorm_value_sub_le`).
+  This is the ball inequality {name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball` on each
+  ball, glued by
+  {name}`TauCeti.W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_pairwise_disjoint`.
+* *No single mean.* For two balls of the same radius $`r > 0`, the function $`u` equal to $`1` on
+  $`B(c_1, r)` and to $`-1` on $`B(c_2, r)` lies in $`W^{1,p}(\Omega)`, has vanishing weak gradient
+  and mean $`⨍_\Omega u = 0`, since the balls have equal volumes, so that
+  $`\|u - ⨍_\Omega u\|_{L^p(\Omega)} = \mu(\Omega)^{1 / p}` is positive while
+  $`\|\nabla u\|_{L^p(\Omega)} = 0`. Its deviation from its means on the two balls is $`0`, so the
+  componentwise inequality holds for it with the constant $`0`
+  ({forward}`TauCeti.Examples.PoincareTwoBalls.exists_gradient_eq_zero_and_eLpNorm_value_sub_setAverage_eq`).
 
-So the inequality with a single mean over `Ω` fails on two disjoint balls, as it does on every
+So the inequality with a single mean over $`\Omega` fails on two disjoint balls, as it does on every
 open set of finite measure that is not preconnected
-(`TauCeti.W1p.not_exists_eLpNorm_value_sub_setAverage_le_of_not_isPreconnected`): connectedness
-is needed for it, while the componentwise inequality holds with the constant of a single ball.
+({name}`TauCeti.W1p.not_exists_eLpNorm_value_sub_setAverage_le_of_not_isPreconnected`):
+connectedness is needed for it, while the componentwise inequality holds with the constant of a
+single ball.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.1: the Poincaré–Wirtinger
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.1: the Poincaré–Wirtinger
   inequality on a connected domain.
 -/
 
@@ -53,11 +61,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens E} {c₁ c₂ : E}
 
-/-- **Poincaré–Wirtinger on two disjoint balls, with a mean on each ball.** If
-`Ω = B(c₁, r₁) ∪ B(c₂, r₂)` with `r₁ + r₂ ≤ dist c₁ c₂`, then for every `u ∈ W^{1,p}(Ω)` the
-function `m` equal to the mean of `u` over `B(c₁, r₁)` on that ball and to its mean over
-`B(c₂, r₂)` on the other satisfies `‖u - m‖_{Lᵖ(Ω)} ≤ 2 ^ (n + 1) max r₁ r₂ ‖∇u‖_{Lᵖ(Ω)}`, with
-`n = dim E`, for every `1 ≤ p ≤ ∞`. -/
+/-- *Poincaré–Wirtinger on two disjoint balls, with a mean on each ball.* If
+$`\Omega = B(c_1, r_1) \cup B(c_2, r_2)` with {lean}`r₁ + r₂ ≤ dist c₁ c₂`, then for every
+$`u \in W^{1,p}(\Omega)` the function $`m` equal to the mean of {lean}`u` over $`B(c_1, r_1)` on
+that ball and to its mean over $`B(c_2, r_2)` on the other satisfies
+$`\|u - m\|_{L^p(\Omega)} \le 2^{n + 1} \max r_1 r_2 \|\nabla u\|_{L^p(\Omega)}`, with
+$`n = \dim E`, for every $`1 \le p \le \infty`. -/
 theorem exists_eqOn_setAverage_and_eLpNorm_value_sub_le {r₁ r₂ : ℝ}
     (hΩ : (Ω : Set E) = ball c₁ r₁ ∪ ball c₂ r₂) (hr : r₁ + r₂ ≤ dist c₁ c₂)
     (u : W1p mu Ω p) :
@@ -84,11 +93,13 @@ theorem exists_eqOn_setAverage_and_eLpNorm_value_sub_le {r₁ r₂ : ℝ}
   cases b <;> exact (W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball rfl v).trans
     (mul_le_mul' (ENNReal.ofReal_le_ofReal (by gcongr; simp)) le_rfl)
 
-/-- **On two disjoint balls of equal radius, a single mean fails.** If `Ω = B(c₁, r) ∪ B(c₂, r)`
-with `0 < r` and `2 r ≤ dist c₁ c₂`, the function `u ∈ W^{1,p}(Ω)` equal to `1` on `B(c₁, r)` and
-to `-1` on `B(c₂, r)` has vanishing weak gradient and mean `0` over `Ω`, and
-`‖u - ⨍_Ω u‖_{Lᵖ(Ω)} = μ(Ω) ^ (1 / p)`, which is positive. Subtracting instead its means on the
-two balls leaves `0`, so for this `u` the componentwise inequality holds with the constant `0`. -/
+/-- *On two disjoint balls of equal radius, a single mean fails.* If
+$`\Omega = B(c_1, r) \cup B(c_2, r)` with $`0 < r` and $`2 r \le \operatorname{dist} c_1 c_2`, the
+function $`u \in W^{1,p}(\Omega)` equal to $`1` on $`B(c_1, r)` and to $`-1` on $`B(c_2, r)` has
+vanishing weak gradient and mean $`0` over {lean}`Ω`, and
+$`\|u - ⨍_\Omega u\|_{L^p(\Omega)} = \mu(\Omega)^{1 / p}`, which is positive. Subtracting instead
+its means on the two balls leaves $`0`, so for this $`u` the componentwise inequality holds with the
+constant $`0`. -/
 theorem exists_gradient_eq_zero_and_eLpNorm_value_sub_setAverage_eq {r : ℝ}
     (hΩ : (Ω : Set E) = ball c₁ r ∪ ball c₂ r) (hr : 0 < r) (hc : 2 * r ≤ dist c₁ c₂) :
     ∃ u : W1p mu Ω p,

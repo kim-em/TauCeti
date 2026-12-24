@@ -8,18 +8,26 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.FiniteChange
 public import TauCeti.Combinatorics.Tiling.Lozenge.Flip
 public import TauCeti.Combinatorics.Tiling.Lozenge.RowTiling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: finite changes preserve lozenge counts
 
-* `T_a ∖ T_b = {(0,3), ((−1,0),1), ((0,−1),2)}` and `T_b ∖ T_a = {(0,1), (0,2), ((−1,−1),3)}`,
-  where `T_a = highFlipEdges 0` and `T_b = lowFlipEdges 0` are the two tilings of the unit
-  hexagon: one edge of each direction on each side. A flip of a plane tiling changes it on these
-  six edges, and the counts agree, as `IsTiling.ncard_sdiff_inter_eq` predicts.
-* The tilings `M₁ = edgesOfDir 0` and `M₃ = edgesOfDir 2` differ on infinitely many edges, so the
-  theorem says nothing about them, although their numbers of type-1 lozenges differ.
-* Row tilings `M_ε`, `M_ε'` with `ε`, `ε'` differing at one coordinate `x₀` differ along the whole
-  column of edges `((x₀, y), 1)`, and the theorem says nothing about them either.
+* $`T_a \setminus T_b = \{(0,3), ((-1,0),1), ((0,-1),2)\}` and
+  $`T_b \setminus T_a = \{(0,1), (0,2), ((-1,-1),3)\}`, where
+  $`T_a = \operatorname{highFlipEdges}(0)` and $`T_b = \operatorname{lowFlipEdges}(0)` are the two
+  tilings of the unit hexagon: one edge of each direction on each side. A flip of a plane tiling
+  changes it on these six edges, and the counts agree, as
+  {name (full := TauCeti.IsTiling.ncard_sdiff_inter_eq)}`IsTiling.ncard_sdiff_inter_eq` predicts.
+* The tilings {forward_lean (ns := TauCeti.Examples.LozengeFiniteChangeChecks)}`M₁ = edgesOfDir 0`
+  and {forward_lean (ns := TauCeti.Examples.LozengeFiniteChangeChecks)}`M₃ = edgesOfDir 2` differ on
+  infinitely many edges, so the theorem says nothing about them, although their numbers of type-1
+  lozenges differ.
+* Row tilings $`M_{\varepsilon}`, $`M_{\varepsilon}'` with $`\varepsilon`, $`\varepsilon'` differing
+  at one coordinate $`x_0` differ along the whole column of edges $`((x_0, y), 1)`, and the theorem
+  says nothing about them either.
 -/
 
 public section
@@ -35,7 +43,7 @@ theorem ncard_eq_one_of_existsUnique {s : Set TriEdge} {k : Fin 3}
   exact Set.ncard_eq_one.2 ⟨e, Set.eq_singleton_iff_unique_mem.2
     ⟨⟨he.1, mem_edgesOfDir.2 he.2⟩, fun x hx => hu x ⟨hx.1, mem_edgesOfDir.1 hx.2⟩⟩⟩
 
-/-! ### The two tilings of the unit hexagon -/
+/-! ## The two tilings of the unit hexagon -/
 
 /-- `T_a ∖ T_b = T_a = {(0,3), ((−1,0),1), ((0,−1),2)}`. -/
 example : highFlipEdges 0 \ lowFlipEdges 0 = {⟨0, 2⟩, ⟨(-1, 0), 0⟩, ⟨(0, -1), 1⟩} := by
@@ -66,7 +74,7 @@ example {M M' : Set TriEdge} {v : ℤ × ℤ} (hM : IsTiling Set.univ M) (hf : I
 
 /-! ### Tilings differing on infinitely many edges -/
 
-/-- A set containing every edge `((x, 0), k)`, `x ∈ ℤ`, is infinite. -/
+/-- A set containing every edge $`((x, 0), k)`, $`x \in \mathbb{Z}`, is infinite. -/
 theorem infinite_of_forall_mem {s : Set TriEdge} {k : Fin 3} (h : ∀ x : ℤ, ⟨(x, 0), k⟩ ∈ s) :
     s.Infinite :=
   Set.infinite_of_injective_forall_mem (f := fun x : ℤ => (⟨(x, 0), k⟩ : TriEdge))

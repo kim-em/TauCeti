@@ -8,12 +8,15 @@ module
 import TauCeti.GroupTheory.BruhatTits.AffineRoot
 import TauCeti.GroupTheory.BruhatTits.SL2
 
-/-!
-# Affine roots of `SL₂`
+set_option doc.verso true
 
-For a real valuation with value group `ℤ`, the standard `SL₂` apartment has affine roots
-`a + n`, with `n ∈ ℤ`, in each of its two gradient directions. The base point lies on
-the wall with constant zero. Moving by the coroot raises the affine root value by two.
+/-!
+# Affine roots of $`\operatorname{SL}_2`
+
+For a real valuation with value group $`\mathbb{Z}`, the standard $`\operatorname{SL}_2` apartment
+has affine roots $`a + n`, with $`n \in \mathbb{Z}`, in each of its two gradient directions. The
+base point lies on the wall with constant zero. Moving by the coroot raises the affine root value by
+two.
 -/
 
 namespace TauCeti.BruhatTits

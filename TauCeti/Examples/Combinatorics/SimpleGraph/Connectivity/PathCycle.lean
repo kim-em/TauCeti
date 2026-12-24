@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.OfSimpleGraph
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Block
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.CommonCycle
 
+set_option doc.verso true
+
 /-!
 # Connectivity of a path and a cycle
 
@@ -18,7 +20,7 @@ the path is connected but is neither two-edge- nor two-vertex-connected. The cyc
 has the whole vertex set as its unique block, and is both two-edge- and two-vertex-connected.
 
 The examples also verify the same bridge statements after regarding the simple graphs as
-edge-labelled multigraphs with `Graph.ofSimpleGraph`.
+edge-labelled multigraphs with {name}`Graph.ofSimpleGraph`.
 -/
 
 public section

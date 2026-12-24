@@ -10,13 +10,16 @@ import TauCeti.Algebra.Category.ModuleCat.CartanMap.FiniteBiproducts
 import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.WeakKernels
 import TauCeti.CategoryTheory.FinitelyPresentedFunctor.WeakKernels
 
+set_option doc.verso true
+
 /-!
 # Tests: weak kernels of finitely generated free and projective modules
 
 * Over a Noetherian ring, the finitely generated free modules have weak kernels, given by a finite
   free module mapping onto the kernel. So do the finitely generated projective modules, and by the
   Freyd-Auslander criterion the finitely presented functors on them form an abelian category.
-* For `B = k[ε]/(ε²)`, the category `proj B` has weak kernels.
+* For $`B = k[\varepsilon]/(\varepsilon^2)`, the category $`\operatorname{proj}(B)` has weak
+  kernels.
 -/
 
 open CategoryTheory CategoryTheory.Limits

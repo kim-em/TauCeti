@@ -7,14 +7,16 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.BandEquivalence
 
+set_option doc.verso true
+
 /-!
 # Checks for band preservation along modifications and inverse equivalences
 
-* The identity invertible modification of `η` leaves its band preservation unchanged.
-* For an invertible modification `e : η ≅ θ`, band preservation of `θ` gives back that of `η`
-  through `e.symm`.
-* The inverse of a band-carrying fibre equivalence sends the band automorphism of `a` at `y` to
-  that of the same coefficient `a` at `P⁻¹ y`.
+* The identity invertible modification of $`\eta` leaves its band preservation unchanged.
+* For an invertible modification $`e : \eta \cong \theta`, band preservation of $`\theta` gives back
+  that of $`\eta` through {name}`CategoryTheory.Iso.symm` of $`e`.
+* The inverse of a band-carrying fibre equivalence sends the band automorphism of $`a` at $`y` to
+  that of the same coefficient $`a` at $`P^{-1} y`.
 -/
 
 public section

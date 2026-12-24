@@ -9,30 +9,41 @@ public import TauCeti.Geometry.MeasureTheory.ApproximateTangentSpace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for approximate tangent spaces of measures
 
 Worked examples of approximate tangent spaces of measures
-(`MeasureTheory.Measure.HasApproxTangentSpace`) in the plane `ℝ² = EuclideanSpace ℝ (Fin 2)`, for
-`k = 1`.
+({name}`MeasureTheory.Measure.HasApproxTangentSpace`) in the plane
+$`\mathbb{R}^2 = \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(2))`, for $`k = 1`.
 
-* *Multiplicity.* `H¹⌞L`, for the `x`-axis `L`, has approximate tangent space `L` with
-  multiplicity `1` at every point of `L`, and `2 H¹⌞L` has multiplicity `2`
-  (`hasApproxTangentSpace_xAxis`, `hasApproxTangentSpace_two_smul_xAxis`). The normalisation
-  matters: `H¹⌞L (x + λ B₁(0)) = 2λ` (`euclideanHausdorffMeasure_restrict_xAxis_apply_ball`), so
-  a normalisation by `λ⁰` would give blow-up masses `2λ → 0` and one by `λ⁻²` masses `2/λ → ∞`
-  (`tendsto_euclideanHausdorffMeasure_restrict_xAxis_apply_ball`,
-  `tendsto_inv_sq_mul_euclideanHausdorffMeasure_restrict_xAxis_apply_ball`).
-* *Lebesgue measure.* Lebesgue measure on `ℝ²` has no approximate tangent line at any point
-  (`not_hasApproxTangentSpace_volume`): the blow-up masses `λ⁻¹ π λ² = π λ` of the unit disc tend
-  to `0`.
-* *A point mass.* `δ₀` has no approximate tangent line at `0`
-  (`not_hasApproxTangentSpace_dirac`): its blow-up masses `λ⁻¹` tend to `∞`.
-* *Chart comparison.* For `φ(y) = 2y`, `φ_*(H¹⌞L) = ½ H¹⌞L`
-  (`map_two_smul_euclideanHausdorffMeasure_restrict_xAxis`), which has approximate tangent space
-  `L` with multiplicity `1 / J_L(2 · id) = ½`
-  (`hasApproxTangentSpace_map_two_smul_euclideanHausdorffMeasure_restrict_xAxis`).
+* _Multiplicity._ $`\mathcal{H}^1 \llcorner L`, for the $`x`-axis $`L`, has approximate tangent
+  space $`L` with multiplicity $`1` at every point of $`L`, and $`2 \mathcal{H}^1 \llcorner L` has
+  multiplicity $`2`
+  ({forward (full := TauCeti.Examples.ApproxTangentSpace.hasApproxTangentSpace_xAxis)}`hasApproxTangentSpace_xAxis`,
+  {forward (full := TauCeti.Examples.ApproxTangentSpace.hasApproxTangentSpace_two_smul_xAxis)}`hasApproxTangentSpace_two_smul_xAxis`).
+  The normalisation matters: $`\mathcal{H}^1 \llcorner L(x + \lambda B_1(0)) = 2\lambda`
+  ({forward (full := TauCeti.Examples.ApproxTangentSpace.euclideanHausdorffMeasure_restrict_xAxis_apply_ball)}`euclideanHausdorffMeasure_restrict_xAxis_apply_ball`),
+  so a normalisation by $`\lambda^0` would give blow-up masses $`2\lambda \to 0` and one by
+  $`\lambda^{-2}` masses $`2/\lambda \to \infty`
+  ({forward (full := TauCeti.Examples.ApproxTangentSpace.tendsto_euclideanHausdorffMeasure_restrict_xAxis_apply_ball)}`tendsto_euclideanHausdorffMeasure_restrict_xAxis_apply_ball`,
+  {forward (full := TauCeti.Examples.ApproxTangentSpace.tendsto_inv_sq_mul_euclideanHausdorffMeasure_restrict_xAxis_apply_ball)}`tendsto_inv_sq_mul_euclideanHausdorffMeasure_restrict_xAxis_apply_ball`).
+* _Lebesgue measure._ Lebesgue measure on $`\mathbb{R}^2` has no approximate tangent line at any
+  point
+  ({forward (full := TauCeti.Examples.ApproxTangentSpace.not_hasApproxTangentSpace_volume)}`not_hasApproxTangentSpace_volume`):
+  the blow-up masses $`\lambda^{-1} \pi \lambda^2 = \pi \lambda` of the unit disc tend to $`0`.
+* _A point mass._ $`\delta_0` has no approximate tangent line at $`0`
+  ({forward (full := TauCeti.Examples.ApproxTangentSpace.not_hasApproxTangentSpace_dirac)}`not_hasApproxTangentSpace_dirac`):
+  its blow-up masses $`\lambda^{-1}` tend to $`\infty`.
+* _Chart comparison._ For $`\varphi(y) = 2y`,
+  $`\varphi_*(\mathcal{H}^1 \llcorner L) = \tfrac{1}{2} \mathcal{H}^1 \llcorner L`
+  ({forward (full := TauCeti.Examples.ApproxTangentSpace.map_two_smul_euclideanHausdorffMeasure_restrict_xAxis)}`map_two_smul_euclideanHausdorffMeasure_restrict_xAxis`),
+  which has approximate tangent space $`L` with multiplicity
+  $`1 / J_L(2 \cdot \operatorname{id}) = \tfrac{1}{2}`
+  ({forward (full := TauCeti.Examples.ApproxTangentSpace.hasApproxTangentSpace_map_two_smul_euclideanHausdorffMeasure_restrict_xAxis)}`hasApproxTangentSpace_map_two_smul_euclideanHausdorffMeasure_restrict_xAxis`).
 -/
 
 open MeasureTheory Measure Set Metric Module Filter Topology
@@ -42,20 +53,20 @@ public noncomputable section
 
 namespace TauCeti.Examples.ApproxTangentSpace
 
-/-- The `x`-axis `ℝ e₀` of the plane. -/
+/-- The $`x`-axis $`\mathbb{R} e_0` of the plane. -/
 def xAxis : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) :=
   ℝ ∙ EuclideanSpace.single 0 1
 
-/-- The `x`-axis is the span of `e₀`. -/
+/-- The $`x`-axis is the span of $`e_0`. -/
 theorem xAxis_eq_span : xAxis = ℝ ∙ EuclideanSpace.single 0 1 :=
   (rfl)
 
-/-- The `x`-axis is a line. -/
+/-- The $`x`-axis is a line. -/
 theorem finrank_xAxis : finrank ℝ xAxis = 1 :=
   finrank_span_singleton (by simp)
 
-/-- `θ H¹⌞L` has approximate tangent space `L` with multiplicity `θ` at every point of the
-`x`-axis `L`, for `θ ≠ 0`. -/
+/-- $`\theta \mathcal{H}^1 \llcorner L` has approximate tangent space $`L` with multiplicity
+{lean}`θ` at every point of the {lean}`x`-axis $`L`, for $`\theta \ne 0`. -/
 theorem hasApproxTangentSpace_smul_euclideanHausdorffMeasure_restrict_xAxis
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ xAxis) {θ : ℝ≥0} (hθ : θ ≠ 0) :
     (θ • μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2)))).HasApproxTangentSpace
@@ -64,28 +75,28 @@ theorem hasApproxTangentSpace_smul_euclideanHausdorffMeasure_restrict_xAxis
     (by simpa using hx) hθ
   rwa [Submodule.toAffineSubspace_direction, finrank_xAxis] at h
 
-/-- `H¹⌞L` has approximate tangent space `L` with multiplicity `1` at every point of the
-`x`-axis `L`. -/
+/-- $`\mathcal{H}^1 \llcorner L` has approximate tangent space $`L` with multiplicity $`1` at every
+point of the {lean}`x`-axis $`L`. -/
 theorem hasApproxTangentSpace_xAxis {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ xAxis) :
     (μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2)))).HasApproxTangentSpace x xAxis 1 := by
   simpa using hasApproxTangentSpace_smul_euclideanHausdorffMeasure_restrict_xAxis hx one_ne_zero
 
-/-- `2 H¹⌞L` has approximate tangent space `L` with multiplicity `2` at every point of the
-`x`-axis `L`. -/
+/-- $`2 \mathcal{H}^1 \llcorner L` has approximate tangent space $`L` with multiplicity $`2` at
+every point of the {lean}`x`-axis $`L`. -/
 theorem hasApproxTangentSpace_two_smul_xAxis {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ xAxis) :
     ((2 : ℝ≥0) • μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2)))).HasApproxTangentSpace
       x xAxis 2 :=
   hasApproxTangentSpace_smul_euclideanHausdorffMeasure_restrict_xAxis hx two_ne_zero
 
-/-- `ENNReal.ofReal (c * r) → 0` as `r → 0⁺`. -/
+/-- {name}`ENNReal.ofReal` of $`c r` tends to $`0` as $`r \to 0^+`. -/
 private theorem tendsto_ofReal_const_mul_nhdsGT (c : ℝ) :
     Tendsto (fun r : ℝ ↦ ENNReal.ofReal (c * r)) (𝓝[>] 0) (𝓝 0) := by
   rw [← ENNReal.ofReal_zero]
   exact ENNReal.tendsto_ofReal ((continuous_const.mul continuous_id).tendsto' 0 0 (by simp)
     |>.mono_left nhdsWithin_le_nhds)
 
-/-- The `x`-axis meets a disc of radius `λ` about one of its points in a segment of length
-`2λ`. -/
+/-- The {lean}`x`-axis meets a disc of radius $`\lambda` about one of its points in a segment of
+length $`2\lambda`. -/
 theorem euclideanHausdorffMeasure_restrict_xAxis_apply_ball {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ xAxis) (r : ℝ) :
     μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2))) (ball x r) =
@@ -94,7 +105,7 @@ theorem euclideanHausdorffMeasure_restrict_xAxis_apply_ball {x : EuclideanSpace 
   rw [finrank_xAxis] at h
   rw [h, EuclideanSpace.volume_ball_fin_one]
 
-/-- Without normalisation the masses `2λ` of the discs of radius `λ` tend to `0`. -/
+/-- Without normalisation the masses $`2\lambda` of the discs of radius $`\lambda` tend to $`0`. -/
 theorem tendsto_euclideanHausdorffMeasure_restrict_xAxis_apply_ball
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ xAxis) :
     Tendsto (fun r ↦ μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2))) (ball x r))
@@ -102,7 +113,8 @@ theorem tendsto_euclideanHausdorffMeasure_restrict_xAxis_apply_ball
   simp_rw [euclideanHausdorffMeasure_restrict_xAxis_apply_ball hx]
   exact tendsto_ofReal_const_mul_nhdsGT 2
 
-/-- Normalised by `λ⁻²`, the masses `2/λ` of the discs of radius `λ` tend to `∞`. -/
+/-- Normalised by $`\lambda^{-2}`, the masses $`2/\lambda` of the discs of radius $`\lambda` tend to
+$`\infty`. -/
 theorem tendsto_inv_sq_mul_euclideanHausdorffMeasure_restrict_xAxis_apply_ball
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ xAxis) :
     Tendsto (fun r ↦ (ENNReal.ofReal r)⁻¹ ^ 2 *
@@ -118,9 +130,10 @@ theorem tendsto_inv_sq_mul_euclideanHausdorffMeasure_restrict_xAxis_apply_ball
     ENNReal.ofReal_ofNat, sq, mul_mul_mul_comm, ENNReal.inv_mul_cancel ha ENNReal.ofReal_ne_top,
     mul_one, mul_comm]
 
-/-- **Lebesgue measure on `ℝ²` has no approximate tangent line anywhere**: the masses `π λ²` of
-the discs of radius `λ`, divided by the lengths `2λ` of the segments, tend to `0`, while along an
-approximate tangent line they would tend to the positive multiplicity. -/
+/-- *Lebesgue measure on $`\mathbb{R}^2` has no approximate tangent line anywhere*: the masses
+$`\pi \lambda^2` of the discs of radius $`\lambda`, divided by the lengths $`2\lambda` of the
+segments, tend to $`0`, while along an approximate tangent line they would tend to the positive
+multiplicity. -/
 theorem not_hasApproxTangentSpace_volume (x : EuclideanSpace ℝ (Fin 2))
     {T : Submodule ℝ (EuclideanSpace ℝ (Fin 2))} (hT : finrank ℝ T = 1) (θ : ℝ≥0) :
     ¬ (volume : Measure (EuclideanSpace ℝ (Fin 2))).HasApproxTangentSpace x T θ := by
@@ -138,8 +151,8 @@ theorem not_hasApproxTangentSpace_volume (x : EuclideanSpace ℝ (Fin 2))
     field_simp
   exact h.ne_zero (by exact_mod_cast tendsto_nhds_unique hlim h0)
 
-/-- **The point mass `δ₀` has no approximate tangent line at `0`**: the mass `1` of the discs of
-radius `λ` about `0`, divided by the lengths `2λ`, tends to `∞`. -/
+/-- *The point mass $`\delta_0` has no approximate tangent line at $`0`*: the mass $`1` of the discs
+of radius $`\lambda` about $`0`, divided by the lengths $`2\lambda`, tends to $`\infty`. -/
 theorem not_hasApproxTangentSpace_dirac {T : Submodule ℝ (EuclideanSpace ℝ (Fin 2))}
     (hT : finrank ℝ T = 1) (θ : ℝ≥0) :
     ¬ (Measure.dirac (0 : EuclideanSpace ℝ (Fin 2))).HasApproxTangentSpace 0 T θ := by
@@ -155,8 +168,9 @@ theorem not_hasApproxTangentSpace_dirac {T : Submodule ℝ (EuclideanSpace ℝ (
     rw [EuclideanSpace.volume_ball_fin_one, dirac_apply_of_mem (mem_ball_self hr), one_div]
   exact ENNReal.coe_ne_top (tendsto_nhds_unique hlim hinf)
 
-/-- **Chart comparison**: the push-forward of `H¹⌞L` under `y ↦ 2y` is `½ H¹⌞L`, since the
-homothety maps `L` onto itself and multiplies lengths by `2`. -/
+/-- *Chart comparison*: the push-forward of $`\mathcal{H}^1 \llcorner L` under $`y \mapsto 2y` is
+$`\tfrac{1}{2} \mathcal{H}^1 \llcorner L`, since the homothety maps $`L` onto itself and multiplies
+lengths by $`2`. -/
 theorem map_two_smul_euclideanHausdorffMeasure_restrict_xAxis :
     (μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2)))).map ((2 : ℝ) • ·) =
       (2⁻¹ : ℝ≥0) • μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2))) := by
@@ -173,8 +187,9 @@ theorem map_two_smul_euclideanHausdorffMeasure_restrict_xAxis :
     Measure.restrict_apply hs]
   simp [ENNReal.smul_def]
 
-/-- The push-forward of `H¹⌞L` under `y ↦ 2y` has approximate tangent space `L` with multiplicity
-`1 / J_L(2 · id) = ½` at every point of `L`. -/
+/-- The push-forward of $`\mathcal{H}^1 \llcorner L` under $`y \mapsto 2y` has approximate tangent
+space $`L` with multiplicity $`1 / J_L(2 \cdot \operatorname{id}) = \tfrac{1}{2}` at every point of
+$`L`. -/
 theorem hasApproxTangentSpace_map_two_smul_euclideanHausdorffMeasure_restrict_xAxis
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ xAxis) :
     ((μHE[1].restrict (xAxis : Set (EuclideanSpace ℝ (Fin 2)))).map ((2 : ℝ) • ·))

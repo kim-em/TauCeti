@@ -10,15 +10,17 @@ public import TauCeti.Dynamics.Ergodic.NaturalExtension.Space
 public import TauCeti.Topology.Covering.AddCircle
 import TauCeti.Topology.Circle.AddCircle
 
+set_option doc.verso true
+
 /-!
 # Worked example: histories of the doubling map
 
-For the doubling map `x ↦ 2 • x` of `UnitAddCircle` (`TauCeti.addCircleDoubleCover`), the
-histories `(0, 0, 0, …)` and `(0, 1/2, 1/4, …)` are distinct and both project to `0`, so the
-present projection `TauCeti.naturalExtensionProjection` is not injective, while the forward shift
-of histories is invertible (`TauCeti.naturalExtensionEquiv`). On all sequences
-`ℕ → UnitAddCircle`, without the compatibility condition, prepending `2 • x 0` is injective but
-not surjective.
+For the doubling map $`x \mapsto 2 \cdot x` of {name}`UnitAddCircle`
+({name}`TauCeti.addCircleDoubleCover`), the histories $`(0, 0, 0, \ldots)` and
+$`(0, 1/2, 1/4, \ldots)` are distinct and both project to $`0`, so the present projection
+{name}`TauCeti.naturalExtensionProjection` is not injective, while the forward shift of histories is
+invertible ({name}`TauCeti.naturalExtensionEquiv`). On all sequences {lean}`ℕ → UnitAddCircle`,
+without the compatibility condition, prepending $`2 \cdot x 0` is injective but not surjective.
 -/
 
 public section
@@ -27,12 +29,12 @@ open TauCeti
 
 namespace TauCeti.NaturalExtensionDoublingExamples
 
-/-- The constant history `(0, 0, 0, …)`. -/
+/-- The constant history $`(0, 0, 0, \ldots)`. -/
 noncomputable def zeroHistory : NaturalExtensionSpace addCircleDoubleCover :=
   ⟨fun _ ↦ ((0 : ℝ) : UnitAddCircle),
     mem_naturalExtensionHistories.2 fun _ ↦ addCircleDoubleCover_zero⟩
 
-/-- The history `(0, 1/2, 1/4, …)`: its coordinate `k` is `1 / 2 ^ k`. -/
+/-- The history $`(0, 1/2, 1/4, \ldots)`: its coordinate $`k` is $`1 / 2^k`. -/
 noncomputable def halvingHistory : NaturalExtensionSpace addCircleDoubleCover :=
   ⟨fun k ↦ ((1 / 2 ^ k : ℝ) : UnitAddCircle), mem_naturalExtensionHistories.2 fun k ↦ by
     rw [addCircleDoubleCover_apply, ← AddCircle.coe_nsmul, nsmul_eq_mul]
@@ -41,7 +43,7 @@ noncomputable def halvingHistory : NaturalExtensionSpace addCircleDoubleCover :=
     push_cast
     field_simp⟩
 
-/-- **Check.** The two histories are distinct and both project to `0`, so the present projection
+/-- *Check.* The two histories are distinct and both project to `0`, so the present projection
 of the natural extension of the doubling map is not injective. -/
 example : zeroHistory ≠ halvingHistory ∧
     naturalExtensionProjection zeroHistory = naturalExtensionProjection halvingHistory ∧
@@ -55,12 +57,12 @@ example : zeroHistory ≠ halvingHistory ∧
     simp [zeroHistory, halvingHistory, AddCircle.coe_period]
   exact ⟨hne, hproj, fun h ↦ hne (h hproj)⟩
 
-/-- Prepending `2 • x 0` to an arbitrary sequence. -/
+/-- Prepending {lean}`2 • x 0` to an arbitrary sequence. -/
 noncomputable def prepend (x : ℕ → UnitAddCircle) : ℕ → UnitAddCircle
   | 0 => addCircleDoubleCover (x 0)
   | n + 1 => x n
 
-/-- **Check.** On all sequences, without the compatibility condition, prepending `2 • x 0` is
+/-- *Check.* On all sequences, without the compatibility condition, prepending `2 • x 0` is
 injective but not surjective: the constant sequence `1/2` is not of that form. -/
 example : Function.Injective prepend ∧ ¬ Function.Surjective prepend := by
   refine ⟨fun x y h ↦ funext fun n ↦ congrFun h (n + 1), fun h ↦ ?_⟩

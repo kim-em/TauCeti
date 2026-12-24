@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Algebra.Field.Rat
 public import TauCeti.Dynamics.RationalMap.HomogeneousLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for homogeneous lifts
 
-* `(X₀², X₁²)` is a homogeneous lift of degree `2`, of the squaring map `z ↦ z²`
-  (`TauCeti.Examples.HomogeneousLift.sq`).
-* `(X₀², X₀ X₁)` is not a homogeneous lift: both forms vanish at `[0 : 1]`
-  (`TauCeti.Examples.HomogeneousLift.not_exists_forms_eq_X_sq_X_mul_X`).
+* $`(X_0^2, X_1^2)` is a homogeneous lift of degree $`2`, of the squaring map $`z \mapsto z^2`
+  ({forward}`TauCeti.Examples.HomogeneousLift.sq`).
+* $`(X_0^2, X_0 X_1)` is not a homogeneous lift: both forms vanish at $`[0 : 1]`
+  ({forward}`TauCeti.Examples.HomogeneousLift.not_exists_forms_eq_X_sq_X_mul_X`).
 * A homogeneous lift of degree zero is a nonzero pair of constants
-  (`TauCeti.Examples.HomogeneousLift.exists_eq_ofConst`).
-* `(X₀² + 2 X₁², X₀ X₁)` is a homogeneous lift over `ℚ` of `z ↦ (z² + 2) / z`, with resultant `2`
-  (`TauCeti.Examples.HomogeneousLift.binaryResultant_X_sq_add_two_X_mul_X`), and it sends
-  `(1, 1)` to `(3, 1)` (`TauCeti.Examples.HomogeneousLift.eval_sqAddTwoDiv_one_one`).
-* `(X₀², X₁²) ∘ (X₀², X₁²) = (X₀⁴, X₁⁴)` (`TauCeti.Examples.HomogeneousLift.forms_sq_comp_sq`).
-* Over `ℚ`, `(X₀², X₁²) ∘ (X₀ + X₁, X₁) ≠ (X₀ + X₁, X₁) ∘ (X₀², X₁²)`
-  (`TauCeti.Examples.HomogeneousLift.forms_sq_comp_translate_ne`), while in characteristic `2`
-  both composites are `(X₀² + X₁², X₁²)`
-  (`TauCeti.Examples.HomogeneousLift.forms_sq_comp_translate_of_charP_two`).
+  ({forward}`TauCeti.Examples.HomogeneousLift.exists_eq_ofConst`).
+* $`(X_0^2 + 2 X_1^2, X_0 X_1)` is a homogeneous lift over $`\mathbb{Q}` of
+  $`z \mapsto (z^2 + 2) / z`, with resultant $`2`
+  ({forward}`TauCeti.Examples.HomogeneousLift.binaryResultant_X_sq_add_two_X_mul_X`), and it sends
+  $`(1, 1)` to $`(3, 1)` ({forward}`TauCeti.Examples.HomogeneousLift.eval_sqAddTwoDiv_one_one`).
+* $`(X_0^2, X_1^2) \circ (X_0^2, X_1^2) = (X_0^4, X_1^4)`
+  ({forward}`TauCeti.Examples.HomogeneousLift.forms_sq_comp_sq`).
+* Over $`\mathbb{Q}`,
+  $`(X_0^2, X_1^2) \circ (X_0 + X_1, X_1) \ne (X_0 + X_1, X_1) \circ (X_0^2, X_1^2)`
+  ({forward}`TauCeti.Examples.HomogeneousLift.forms_sq_comp_translate_ne`), while in characteristic
+  $`2` both composites are $`(X_0^2 + X_1^2, X_1^2)`
+  ({forward}`TauCeti.Examples.HomogeneousLift.forms_sq_comp_translate_of_charP_two`).
 -/
 
 open MvPolynomial
@@ -39,7 +45,8 @@ open TauCeti.HomogeneousLift
 variable {K : Type*} [Field K]
 
 variable (K) in
-/-- The lift `(X₀², X₁²)` of the squaring map `z ↦ z²`, of degree `2` and resultant `1`. -/
+/-- The lift $`(X_0^2, X_1^2)` of the squaring map $`z \mapsto z^2`, of degree $`2` and resultant
+$`1`. -/
 noncomputable def sq : TauCeti.HomogeneousLift K 2 where
   forms := ![X 0 ^ 2, X 1 ^ 2]
   isHomogeneous_forms i := by
@@ -49,7 +56,7 @@ noncomputable def sq : TauCeti.HomogeneousLift K 2 where
   forms_ne_zero h := pow_ne_zero 2 (X_ne_zero (1 : Fin 2)) (congrFun h 1)
   binaryResultant_forms_ne_zero := by simp
 
-/-- `(X₀², X₀ X₁)` is not a homogeneous lift: both forms vanish at `(0, 1)`. -/
+/-- $`(X_0^2, X_0 X_1)` is not a homogeneous lift: both forms vanish at $`(0, 1)`. -/
 theorem not_exists_forms_eq_X_sq_X_mul_X :
     ¬ ∃ F : TauCeti.HomogeneousLift K 2, F.forms = ![X 0 ^ 2, X 0 * X 1] := by
   rintro ⟨F, hF⟩
@@ -62,12 +69,12 @@ theorem exists_eq_ofConst (F : TauCeti.HomogeneousLift K 0) :
     ∃ (c : Fin 2 → K) (hc : c ≠ 0), F = ofConst c hc :=
   ⟨_, _, F.eq_ofConst⟩
 
-/-- `X₀² + 2 X₁²` is homogeneous of degree `2`. -/
+/-- $`X_0^2 + 2 X_1^2` is homogeneous of degree $`2`. -/
 theorem isHomogeneous_X_sq_add_two :
     (X 0 ^ 2 + C 2 * X 1 ^ 2 : MvPolynomial (Fin 2) ℚ).IsHomogeneous 2 :=
   (isHomogeneous_X_pow 0 2).add ((isHomogeneous_X_pow 1 2).C_mul 2)
 
-/-- `Res_{2,2}(X₀² + 2 X₁², X₀ X₁) = 2`. -/
+/-- $`\operatorname{Res}_{2,2}(X_0^2 + 2 X_1^2, X_0 X_1) = 2`. -/
 theorem binaryResultant_X_sq_add_two_X_mul_X :
     (X 0 ^ 2 + C 2 * X 1 ^ 2 : MvPolynomial (Fin 2) ℚ).binaryResultant (X 0 * X 1) 2 2 = 2 := by
   have eF : (aeval ![Polynomial.X, 1] (X 0 ^ 2 + C 2 * X 1 ^ 2 : MvPolynomial (Fin 2) ℚ) : ℚ[X]) =
@@ -84,8 +91,8 @@ theorem binaryResultant_X_sq_add_two_X_mul_X :
     simp [Polynomial.coeff_X_pow]
   rw [binaryResultant_mul_right (isHomogeneous_X ℚ 0) (isHomogeneous_X ℚ 1), h₀, h₁, mul_one]
 
-/-- The lift `(X₀² + 2 X₁², X₀ X₁)` over `ℚ` of `z ↦ (z² + 2) / z`, of degree `2` and
-resultant `2`. -/
+/-- The lift $`(X_0^2 + 2 X_1^2, X_0 X_1)` over $`\mathbb{Q}` of $`z \mapsto (z^2 + 2) / z`, of
+degree $`2` and resultant $`2`. -/
 noncomputable def sqAddTwoDiv : TauCeti.HomogeneousLift ℚ 2 where
   forms := ![X 0 ^ 2 + C 2 * X 1 ^ 2, X 0 * X 1]
   isHomogeneous_forms i := by
@@ -99,20 +106,21 @@ noncomputable def sqAddTwoDiv : TauCeti.HomogeneousLift ℚ 2 where
 theorem forms_sqAddTwoDiv : sqAddTwoDiv.forms = ![X 0 ^ 2 + C 2 * X 1 ^ 2, X 0 * X 1] :=
   (rfl)
 
-/-- The lift `(X₀² + 2 X₁², X₀ X₁)` sends `(1, 1)` to `(3, 1)`. -/
+/-- The lift $`(X_0^2 + 2 X_1^2, X_0 X_1)` sends $`(1, 1)` to $`(3, 1)`. -/
 theorem eval_sqAddTwoDiv_one_one : sqAddTwoDiv.eval ![1, 1] = ![3, 1] := by
   ext i
   fin_cases i <;> norm_num [sqAddTwoDiv]
 
-/-! ### Composition -/
+/-! ## Composition -/
 
-/-- `(X₀², X₁²) ∘ (X₀², X₁²) = (X₀⁴, X₁⁴)`: the lift of `z ↦ z⁴`. -/
+/-- $`(X_0^2, X_1^2) \circ (X_0^2, X_1^2) = (X_0^4, X_1^4)`: the lift of $`z \mapsto z^4`. -/
 theorem forms_sq_comp_sq : ((sq K).comp (sq K)).forms = ![X 0 ^ 4, X 1 ^ 4] := by
   ext1 i
   fin_cases i <;> simp [sq, ← pow_mul]
 
 variable (K) in
-/-- The lift `(X₀ + X₁, X₁)` of the translation `z ↦ z + 1`, of degree `1` and resultant `1`. -/
+/-- The lift $`(X_0 + X_1, X_1)` of the translation $`z \mapsto z + 1`, of degree $`1` and resultant
+$`1`. -/
 noncomputable def translate : TauCeti.HomogeneousLift K 1 where
   forms := ![X 0 + X 1, X 1]
   isHomogeneous_forms i := by
@@ -125,9 +133,10 @@ noncomputable def translate : TauCeti.HomogeneousLift K 1 where
     simp only [map_one, one_mul, map_zero, zero_mul, zero_add, mul_one, sub_zero] at h
     simp [h]
 
-/-- Composition of lifts is not commutative: over `ℚ`, `(X₀², X₁²) ∘ (X₀ + X₁, X₁)`, a lift of
-`z ↦ (z + 1)²`, and `(X₀ + X₁, X₁) ∘ (X₀², X₁²)`, a lift of `z ↦ z² + 1`, have different forms;
-at `(1, 1)` their first forms take the values `4` and `2`. -/
+/-- Composition of lifts is not commutative: over $`\mathbb{Q}`,
+$`(X_0^2, X_1^2) \circ (X_0 + X_1, X_1)`, a lift of $`z \mapsto (z + 1)^2`, and
+$`(X_0 + X_1, X_1) \circ (X_0^2, X_1^2)`, a lift of $`z \mapsto z^2 + 1`, have different forms; at
+$`(1, 1)` their first forms take the values $`4` and $`2`. -/
 theorem forms_sq_comp_translate_ne :
     ((sq ℚ).comp (translate ℚ)).forms ≠ ((translate ℚ).comp (sq ℚ)).forms := by
   intro h
@@ -135,8 +144,8 @@ theorem forms_sq_comp_translate_ne :
   simp only [← eval_apply, eval_comp] at h₀
   norm_num [sq, translate] at h₀
 
-/-- In characteristic `2` the two composites `(X₀², X₁²) ∘ (X₀ + X₁, X₁)` and
-`(X₀ + X₁, X₁) ∘ (X₀², X₁²)` are equal, both being `(X₀² + X₁², X₁²)`. -/
+/-- In characteristic $`2` the two composites $`(X_0^2, X_1^2) \circ (X_0 + X_1, X_1)` and
+$`(X_0 + X_1, X_1) \circ (X_0^2, X_1^2)` are equal, both being $`(X_0^2 + X_1^2, X_1^2)`. -/
 theorem forms_sq_comp_translate_of_charP_two [CharP K 2] :
     ((sq K).comp (translate K)).forms = ((translate K).comp (sq K)).forms := by
   ext1 i

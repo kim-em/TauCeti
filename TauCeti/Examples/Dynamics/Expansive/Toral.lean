@@ -10,18 +10,22 @@ public import TauCeti.Dynamics.Expansive.Toral
 import Mathlib.NumberTheory.Real.GoldenRatio
 import TauCeti.Analysis.Normed.Group.AddCircle.Basic
 
+set_option doc.verso true
+
 /-!
-# Worked examples: `!![2, 0; 0, 2]` and the cat map `!![2, 1; 1, 1]`
+# Worked examples: {lean}`!![2, 0; 0, 2]` and the cat map {lean}`!![2, 1; 1, 1]`
 
-The toral endomorphism of `!![2, 0; 0, 2]` has both eigenvalues `2`, so it is positively expansive
-(`TauCeti.exists_isPositivelyExpansive_toralEndomorphism`), although it is not injective: it sends
-`([1/2], 0)` and `0` to `0`. Positive expansiveness does not need injectivity.
+The toral endomorphism of {lean}`!![2, 0; 0, 2]` has both eigenvalues $`2`, so it is positively
+expansive ({name}`TauCeti.exists_isPositivelyExpansive_toralEndomorphism`), although it is not
+injective: it sends $`([1/2], 0)` and $`0` to $`0`. Positive expansiveness does not need
+injectivity.
 
-The cat map `TauCeti.catMap = !![2, 1; 1, 1]` has determinant `1` and eigenvalues `(3 ± √5)/2`,
-none of modulus `1` (`TauCeti.norm_ne_one_of_mem_aroots_catMap`), so its toral automorphism is
-expansive (`TauCeti.exists_isExpansive_toralAutomorphism`). It is not positively expansive: points
-`t (1, λ - 2)` of the contracting eigenline, `λ = (3 - √5)/2`, are multiplied by `λⁿ` and stay near
-`0` under all forward iterates.
+The cat map {lean}`TauCeti.catMap = !![2, 1; 1, 1]` has determinant $`1` and eigenvalues
+$`(3 \pm \sqrt{5})/2`, none of modulus $`1` ({name}`TauCeti.norm_ne_one_of_mem_aroots_catMap`), so
+its toral automorphism is expansive ({name}`TauCeti.exists_isExpansive_toralAutomorphism`). It is
+not positively expansive: points $`t(1, \lambda - 2)` of the contracting eigenline,
+$`\lambda = (3 - \sqrt{5})/2`, are multiplied by $`\lambda^n` and stay near $`0` under all forward
+iterates.
 -/
 
 public section
@@ -30,7 +34,7 @@ open Matrix Polynomial
 
 namespace TauCeti.ToralExpansiveExamples
 
-/-- Every complex root of the characteristic polynomial of `!![2, 0; 0, 2]` is `2`. -/
+/-- Every complex root of the characteristic polynomial of {lean}`!![2, 0; 0, 2]` is $`2`. -/
 theorem eq_two_of_mem_aroots {z : ℂ}
     (hz : z ∈ ((!![(2 : ℤ), 0; 0, 2]).map ((↑) : ℤ → ℝ)).charpoly.aroots ℂ) : z = 2 := by
   have hA : (!![(2 : ℤ), 0; 0, 2]).map ((↑) : ℤ → ℝ) = diagonal ![2, 2] := by
@@ -39,13 +43,13 @@ theorem eq_two_of_mem_aroots {z : ℂ}
   rw [hA, charpoly_diagonal, mem_aroots] at hz
   simpa [Fin.prod_univ_two, sub_eq_zero] using hz.2
 
-/-- **Check.** The toral endomorphism of `!![2, 0; 0, 2]` is positively expansive. -/
+/-- *Check.* The toral endomorphism of `!![2, 0; 0, 2]` is positively expansive. -/
 example : ∃ δ > 0, IsPositivelyExpansive (toralEndomorphism !![(2 : ℤ), 0; 0, 2]) δ :=
   exists_isPositivelyExpansive_toralEndomorphism _ fun z hz ↦ by
     rw [eq_two_of_mem_aroots hz]
     norm_num
 
-/-- **Check.** The toral endomorphism of `!![2, 0; 0, 2]` is not injective: it sends `([1/2], 0)`
+/-- *Check.* The toral endomorphism of `!![2, 0; 0, 2]` is not injective: it sends `([1/2], 0)`
 and `0` to `0`. -/
 example : ¬ Function.Injective (toralEndomorphism !![(2 : ℤ), 0; 0, 2]) := by
   have hmul : !![(2 : ℤ), 0; 0, 2] = !![1, 0; 0, 2] * !![2, 0; 0, 1] := by
@@ -54,13 +58,14 @@ example : ¬ Function.Injective (toralEndomorphism !![(2 : ℤ), 0; 0, 2]) := by
   rw [hmul, toralEndomorphism_mul, ContinuousAddMonoidHom.coe_comp]
   exact fun h ↦ not_injective_toralEndomorphism_two_zero_zero_one (Function.Injective.of_comp h)
 
-/-- **Check.** The toral automorphism of the cat map `!![2, 1; 1, 1]` is expansive. -/
+/-- *Check.* The toral automorphism of the cat map `!![2, 1; 1, 1]` is expansive. -/
 example : ∃ δ > 0, IsExpansive (toralAutomorphism catMap (det_catMap ▸ isUnit_one)).toEquiv δ :=
   exists_isExpansive_toralAutomorphism _ _ fun _ hz ↦ norm_ne_one_of_mem_aroots_catMap hz
 
-/-- **Check.** The toral endomorphism of the cat map is not positively expansive, with any
-constant `δ > 0`: the point `t (1, λ - 2)` of the contracting eigenline, `λ = (3 - √5)/2`, stays
-within `δ` of the fixed point `0` under all forward iterates. -/
+/-- *Check.* The toral endomorphism of the cat map is not positively expansive, with any constant
+$`\delta > 0`: the point $`t(1, \lambda - 2)` of the contracting eigenline,
+$`\lambda = (3 - \sqrt{5})/2`, stays within {lean}`δ` of the fixed point $`0` under all forward
+iterates. -/
 theorem not_isPositivelyExpansive_toralEndomorphism_catMap {δ : ℝ} (hδ : 0 < δ) :
     ¬ IsPositivelyExpansive (toralEndomorphism catMap) δ := by
   -- The contracting eigenvalue `λ = (3 - √5)/2` is `1 + ψ` for the golden conjugate `ψ`.

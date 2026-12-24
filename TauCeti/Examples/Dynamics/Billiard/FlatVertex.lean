@@ -8,20 +8,24 @@ module
 public import TauCeti.Dynamics.Billiard.PolygonalTable
 public import TauCeti.Analysis.Complex.Rectangle
 import TauCeti.Analysis.Complex.PlaneSeparation.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A polygonal billiard table with a flat vertex
 
-The polygon with vertices `0, 1, 2, 2 + i, i` in this order is simple
-(`TauCeti.Examples.FlatVertex.isSimple_flatPolygon`), although its vertex `1` lies on the open
-segment between its neighbours `0` and `2`, so that the interior angle there is `π`
-(`TauCeti.Examples.FlatVertex.flatPolygon_one_mem_openSegment`). Its boundary is the frontier of
-the closed rectangle `[0, 2] × [0, 1]` (`TauCeti.Examples.FlatVertex.boundary_flatPolygon`), so
-it bounds a polygonal table (`TauCeti.Examples.FlatVertex.flatVertexTable`) with this rectangle
-as carrier (`TauCeti.Examples.FlatVertex.carrier_flatVertexTable`), `h = 0` holes, and `n = 5`
-vertices, the flat vertex `1` among them
-(`TauCeti.Examples.FlatVertex.one_mem_vertexSet_flatVertexTable`,
-`TauCeti.Examples.FlatVertex.ncard_vertexSet_flatVertexTable`).
+The polygon with vertices $`0, 1, 2, 2 + i, i` in this order is simple
+({forward}`TauCeti.Examples.FlatVertex.isSimple_flatPolygon`), although its vertex $`1` lies on the
+open segment between its neighbours $`0` and $`2`, so that the interior angle there is $`\pi`
+({forward}`TauCeti.Examples.FlatVertex.flatPolygon_one_mem_openSegment`). Its boundary is the
+frontier of the closed rectangle $`[0, 2] \times [0, 1]`
+({forward}`TauCeti.Examples.FlatVertex.boundary_flatPolygon`), so it bounds a polygonal table
+({forward}`TauCeti.Examples.FlatVertex.flatVertexTable`) with this rectangle as carrier
+({forward}`TauCeti.Examples.FlatVertex.carrier_flatVertexTable`), $`h = 0` holes, and $`n = 5`
+vertices, the flat vertex $`1` among them
+({forward}`TauCeti.Examples.FlatVertex.one_mem_vertexSet_flatVertexTable`,
+{forward}`TauCeti.Examples.FlatVertex.ncard_vertexSet_flatVertexTable`).
 -/
 
 open Complex Set
@@ -30,22 +34,22 @@ public noncomputable section
 
 namespace TauCeti.Examples.FlatVertex
 
-/-- The polygon with vertices `0, 1, 2, 2 + i, i`, in counterclockwise order. -/
+/-- The polygon with vertices $`0, 1, 2, 2 + i, i`, in counterclockwise order. -/
 def flatPolygon : Polygon ℂ 5 := ⟨![0, 1, 2, 2 + I, I]⟩
 
-/-- The first vertex of the flat polygon is `0`. -/
+/-- The first vertex of the flat polygon is $`0`. -/
 @[simp] theorem flatPolygon_zero : flatPolygon 0 = 0 := (rfl)
 
-/-- The second vertex of the flat polygon is `1`. -/
+/-- The second vertex of the flat polygon is $`1`. -/
 @[simp] theorem flatPolygon_one : flatPolygon 1 = 1 := (rfl)
 
-/-- The third vertex of the flat polygon is `2`. -/
+/-- The third vertex of the flat polygon is $`2`. -/
 @[simp] theorem flatPolygon_two : flatPolygon 2 = 2 := (rfl)
 
-/-- The fourth vertex of the flat polygon is `2 + I`. -/
+/-- The fourth vertex of the flat polygon is $`2 + I`. -/
 @[simp] theorem flatPolygon_three : flatPolygon 3 = 2 + I := (rfl)
 
-/-- The fifth vertex of the flat polygon is `I`. -/
+/-- The fifth vertex of the flat polygon is {name}`I`. -/
 @[simp] theorem flatPolygon_four : flatPolygon 4 = I := (rfl)
 
 /-- The edges of the flat polygon, as horizontal and vertical segments. -/
@@ -60,7 +64,7 @@ theorem edgeSet_flatPolygon (i : Fin 5) :
   · rw [segment_eq_reProdIm_of_im_eq] <;> simp [flatPolygon, uIcc_of_ge]
   · rw [segment_eq_reProdIm_of_re_eq] <;> simp [flatPolygon, uIcc_of_ge]
 
-/-- **The flat polygon is simple.** -/
+/-- *The flat polygon is simple.* -/
 theorem isSimple_flatPolygon : flatPolygon.IsSimple ℝ := by
   refine ⟨fun i => ?_, fun i j x hij hi hj => ?_⟩
   · rw [finRotate_apply]
@@ -70,8 +74,8 @@ theorem isSimple_flatPolygon : flatPolygon.IsSimple ℝ := by
     fin_cases i <;> fin_cases j <;>
       simp [mem_reProdIm, Complex.ext_iff] at hi hj ⊢ <;> grind
 
-/-- The vertex `1` of the flat polygon is flat: it lies on the open segment between its
-neighbours `0` and `2`. -/
+/-- The vertex $`1` of the flat polygon is flat: it lies on the open segment between its
+neighbours $`0` and $`2`. -/
 theorem flatPolygon_one_mem_openSegment :
     flatPolygon 1 ∈ openSegment ℝ (flatPolygon 0) (flatPolygon 2) := by
   refine ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩
@@ -85,7 +89,7 @@ def flatSimplePolygon : SimplePolygon ℝ ℂ where
   isSimple := isSimple_flatPolygon
 
 /-- The boundary of the flat polygon is the frontier of the closed rectangle
-`Rectangle 0 (2 + I) = [0, 2] × [0, 1]`. -/
+{lean}`Rectangle 0 (2 + I)` $`= [0, 2] \times [0, 1]`. -/
 theorem boundary_flatPolygon : flatPolygon.boundary ℝ = frontier (Rectangle 0 (2 + I)) := by
   rw [frontier_rectangle, Polygon.boundary]
   ext x
@@ -111,7 +115,7 @@ def flatVertexTable : PolygonalTable :=
 theorem numHoles_flatVertexTable : flatVertexTable.numHoles = 0 :=
   PolygonalTable.ofSimplePolygon_numHoles _
 
-/-- **The carrier of the flat-vertex table is the closed rectangle** `[0, 2] × [0, 1]`. -/
+/-- *The carrier of the flat-vertex table is the closed rectangle* $`[0, 2] \times [0, 1]`. -/
 theorem carrier_flatVertexTable : flatVertexTable.carrier = Rectangle 0 (2 + I) := by
   rw [flatVertexTable, PolygonalTable.ofSimplePolygon_carrier]
   -- `flatSimplePolygon.toPolygon` is `flatPolygon` by definition, up to the dependent vertex
@@ -122,12 +126,12 @@ theorem carrier_flatVertexTable : flatVertexTable.carrier = Rectangle 0 (2 + I) 
       (interior_rectangle_nonempty (by simp) (by simp)) (isCompact_rectangle 0 (2 + I)).isBounded,
     (isClosed_rectangle 0 (2 + I)).closure_eq]
 
-/-- **The flat vertex is a vertex of the table.** -/
+/-- *The flat vertex is a vertex of the table.* -/
 theorem one_mem_vertexSet_flatVertexTable : (1 : ℂ) ∈ flatVertexTable.vertexSet := by
   rw [flatVertexTable, PolygonalTable.vertexSet_ofSimplePolygon]
   exact ⟨(1 : Fin 5), rfl⟩
 
-/-- **The flat-vertex table has five vertices.** -/
+/-- *The flat-vertex table has five vertices.* -/
 theorem ncard_vertexSet_flatVertexTable : flatVertexTable.vertexSet.ncard = 5 := by
   rw [flatVertexTable, PolygonalTable.vertexSet_ofSimplePolygon]
   -- As in `carrier_flatVertexTable`, `flatSimplePolygon.toPolygon` is `flatPolygon`.

@@ -11,18 +11,20 @@ public import TauCeti.Topology.Instances.AddCircle.Flow
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Metrizable.Urysohn
 
+set_option doc.verso true
+
 /-!
 # Checks: topologically transitive flows
 
-* The translation flow on `AddCircle p` is topologically transitive for every `p`; for `p ≠ 0`
-  this is the circle, and the flow is the flow on a periodic orbit of period `|p|`. For the
-  unit-speed flow on `UnitAddCircle` the time-`1` map is the identity, which is not transitive:
-  transitivity of the flow does not pass to its time-`t` maps.
-* The translation flow `x ↦ x + t` on `EReal`, a compact metrizable space without isolated points,
-  is topologically transitive, since the orbit of `0` is the dense set of reals. No forward orbit
-  is dense, as the forward orbit of `x` lies in `[x, ⊤]`. So a transitive flow on a compact metric
-  space without isolated points need not have a dense forward orbit; it has a dense orbit
-  (`Flow.isTopologicallyTransitive_iff_exists_dense_orbit`).
+* The translation flow on {name}`AddCircle` $`p` is topologically transitive for every $`p`; for
+  $`p \ne 0` this is the circle, and the flow is the flow on a periodic orbit of period $`|p|`. For
+  the unit-speed flow on {name}`UnitAddCircle` the time-$`1` map is the identity, which is not
+  transitive: transitivity of the flow does not pass to its time-$`t` maps.
+* The translation flow $`x \mapsto x + t` on {name}`EReal`, a compact metrizable space without
+  isolated points, is topologically transitive, since the orbit of $`0` is the dense set of reals.
+  No forward orbit is dense, as the forward orbit of $`x` lies in $`[x, \top]`. So a transitive flow
+  on a compact metric space without isolated points need not have a dense forward orbit; it has a
+  dense orbit ({name}`Flow.isTopologicallyTransitive_iff_exists_dense_orbit`).
 -/
 
 public section
@@ -31,11 +33,11 @@ open Set Filter Topology
 
 namespace TauCeti.Examples.FlowTransitive
 
-/-! ### Translation flows on the circle -/
+/-! ## Translation flows on the circle -/
 
-/-- **Check.** The translation flow on `AddCircle p` is topologically transitive, for every `p`:
-every orbit is the whole space. For `p ≠ 0` this is the flow on a periodic orbit of period `|p|`,
-and for `p = 0` it is the translation flow on `ℝ`. -/
+/-- *Check.* The translation flow on {lean}`AddCircle p` is topologically transitive, for every
+{lean}`p`: every orbit is the whole space. For $`p \ne 0` this is the flow on a periodic orbit of
+period $`|p|`, and for $`p = 0` it is the translation flow on $`\mathbb{R}`. -/
 theorem isTopologicallyTransitive_translationFlow (p : ℝ) :
     (AddCircle.translationFlow p).IsTopologicallyTransitive := by
   refine Flow.isTopologicallyTransitive_of_dense_orbit (x := 0) ?_
@@ -45,8 +47,8 @@ theorem isTopologicallyTransitive_translationFlow (p : ℝ) :
   | H z =>
     exact (Flow.mem_orbit_iff _).2 ⟨z, by simp⟩
 
-/-- **Check.** The time-`1` map of the unit-speed flow on the circle is the identity, and its
-iterates are not topologically transitive: the time-`t` map of a transitive flow need not be
+/-- *Check.* The time-$`1` map of the unit-speed flow on the circle is the identity, and its
+iterates are not topologically transitive: the time-$`t` map of a transitive flow need not be
 transitive. -/
 theorem not_isTopologicallyTransitive_translationFlow_one :
     AddCircle.translationFlow (1 : ℝ) 1 = id ∧
@@ -56,9 +58,10 @@ theorem not_isTopologicallyTransitive_translationFlow_one :
     (AddCircle.translationFlow_eq_id_iff 1).2 (AddSubgroup.mem_zmultiples 1)
   ⟨hid, hid ▸ TauCeti.not_isTopologicallyTransitive_id⟩
 
-/-! ### The translation flow on `EReal` -/
+/-! ### The translation flow on {name}`EReal` -/
 
-/-- The translation flow `x ↦ x + t` of `ℝ` on the extended reals, fixing `⊥` and `⊤`. -/
+/-- The translation flow $`x \mapsto x + t` of $`\mathbb{R}` on the extended reals, fixing
+{lean}`(⊥ : EReal)` and {lean}`(⊤ : EReal)`. -/
 noncomputable def erealTranslationFlow : Flow ℝ EReal where
   toFun t x := x + t
   cont' := by
@@ -77,7 +80,7 @@ noncomputable def erealTranslationFlow : Flow ℝ EReal where
 theorem erealTranslationFlow_apply (t : ℝ) (x : EReal) : erealTranslationFlow t x = x + t :=
   (rfl)
 
-/-- **Check.** The translation flow on `EReal` is topologically transitive: the orbit of `0` is
+/-- *Check.* The translation flow on {name}`EReal` is topologically transitive: the orbit of $`0` is
 the dense set of reals. -/
 theorem isTopologicallyTransitive_erealTranslationFlow :
     erealTranslationFlow.IsTopologicallyTransitive := by
@@ -88,14 +91,16 @@ theorem isTopologicallyTransitive_erealTranslationFlow :
   ext y
   simp [Flow.orbit_eq_range]
 
-/-- The forward orbit of `x` under the translation flow on `EReal` lies in `[x, ⊤]`. -/
+/-- The forward orbit of {lean}`x` under the translation flow on {name}`EReal` lies in $`[x, \top]`.
+-/
 theorem forwardOrbit_erealTranslationFlow_subset (x : EReal) :
     erealTranslationFlow.forwardOrbit x ⊆ Ici x := by
   rintro _ ⟨⟨t, ht⟩, rfl⟩
   exact le_add_of_nonneg_right (EReal.coe_nonneg.2 ht)
 
-/-- **Check.** No forward orbit of the translation flow on `EReal` is dense, although `EReal` is a
-compact metrizable space without isolated points and the flow is topologically transitive. -/
+/-- *Check.* No forward orbit of the translation flow on {name}`EReal` is dense, although
+{name}`EReal` is a compact metrizable space without isolated points and the flow is topologically
+transitive. -/
 theorem not_dense_forwardOrbit_erealTranslationFlow (x : EReal) :
     ¬ Dense (erealTranslationFlow.forwardOrbit x) := by
   intro h

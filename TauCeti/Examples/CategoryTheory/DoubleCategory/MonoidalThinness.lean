@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.CategoryTheory.SingleObj
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight thinness is necessary for the monoidal correspondence
 
-On the one-object category `CategoryTheory.SingleObj M` of a monoid `M` with a non-identity
-element (such as `M = ℕ`), `TauCeti.SingleObjFull M` and `TauCeti.SingleObjDiag M` have
-monoidally equivalent globular hom-categories `EndMonoidal`, yet a nonempty cell type in the
-former and an empty cell type in the latter over the same non-identity tight frame `(f, 𝟙)`.
-Thus tight thinness is essential when recovering all cells from the endomorphism monoidal category.
+On the one-object category {forward_lean}`CategoryTheory.SingleObj M` of a monoid $`M` with a
+non-identity element (such as $`M = \mathbb{N}`), {forward_lean}`TauCeti.SingleObjFull M` and
+{forward_lean}`TauCeti.SingleObjDiag M` have monoidally equivalent globular hom-categories
+{name}`CategoryTheory.EndMonoidal`, yet a nonempty cell type in the former and an empty cell type in
+the latter over the same non-identity tight frame $`(f, 𝟙)`. Thus tight thinness is essential when
+recovering all cells from the endomorphism monoidal category.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
 -/
 
 public section
@@ -33,18 +37,18 @@ namespace TauCeti
 open CategoryTheory PseudoDoubleCategoryStruct LooseBicat
 open scoped PseudoDoubleCategoryStruct MonoidalCategory
 
-/-- Wrapper around `CategoryTheory.SingleObj M` carrying a pseudo double category with a unique
-cell for every boundary, including non-identity tight frames. -/
+/-- Wrapper around {lean}`CategoryTheory.SingleObj M` carrying a pseudo double category with a
+unique cell for every boundary, including non-identity tight frames. -/
 @[ext]
 structure SingleObjFull (M : Type u) where
-  /-- The underlying object of `SingleObj M`. -/
+  /-- The underlying object of {lean}`SingleObj M`. -/
   obj : SingleObj M
 
-/-- Wrapper around `CategoryTheory.SingleObj M` carrying a pseudo double category whose cells
+/-- Wrapper around {lean}`CategoryTheory.SingleObj M` carrying a pseudo double category whose cells
 exist only when the left and right tight frames are equal. -/
 @[ext]
 structure SingleObjDiag (M : Type u) where
-  /-- The underlying object of `SingleObj M`. -/
+  /-- The underlying object of {lean}`SingleObj M`. -/
   obj : SingleObj M
 
 section SingleObjInstances
@@ -69,7 +73,8 @@ instance : Category.{u} (SingleObjDiag M) where
   id a := 𝟙 a.obj
   comp f g := f ≫ g
 
-/-- Pseudo double category data with a unique loose arrow and a `PUnit` cell at every boundary. -/
+/-- Pseudo double category data with a unique loose arrow and a {name}`PUnit` cell at every
+boundary. -/
 instance : PseudoDoubleCategoryStruct.{0, u, 0, 0} (SingleObjFull M) where
   Loose _ _ := PUnit
   Cell _ _ _ _ := PUnit
@@ -107,7 +112,8 @@ instance : PseudoDoubleCategory.{0, u, 0, 0} (SingleObjFull M) where
   pentagon _ _ _ _ := rfl
   triangle _ _ := rfl
 
-/-- Pseudo double category data with a unique loose arrow and cells `PLift (f = g)`. -/
+/-- Pseudo double category data with a unique loose arrow and cells {forward_lean}`PLift (f = g)`.
+-/
 instance : PseudoDoubleCategoryStruct.{0, u, 0, 0} (SingleObjDiag M) where
   Loose _ _ := PUnit
   Cell _ _ f g := PLift (f = g)
@@ -124,7 +130,7 @@ instance : PseudoDoubleCategoryStruct.{0, u, 0, 0} (SingleObjDiag M) where
   associator _ _ _ := ⟨rfl⟩
   associatorInv _ _ _ := ⟨rfl⟩
 
-/-- Every cell type in `SingleObjDiag M` is a subsingleton. -/
+/-- Every cell type in {lean}`SingleObjDiag M` is a subsingleton. -/
 instance SingleObjDiag.subsingletonCell {M : Type u} [Monoid M]
     {a b c d : SingleObjDiag M} (m : Loose a b) (n : Loose c d) (f : a ⟶ c) (g : b ⟶ d) :
     Subsingleton (Cell m n f g) :=
@@ -151,7 +157,7 @@ instance : PseudoDoubleCategory.{0, u, 0, 0} (SingleObjDiag M) where
   pentagon _ _ _ _ := Subsingleton.elim _ _
   triangle _ _ := Subsingleton.elim _ _
 
-/-- Any two morphisms in `EndMonoidal` of `LooseBicat (SingleObjDiag M)` are equal. -/
+/-- Any two morphisms in {name}`EndMonoidal` of {lean}`LooseBicat (SingleObjDiag M)` are equal. -/
 theorem singleObjDiag_endHom_eq {M : Type u} [Monoid M]
     {X Y : EndMonoidal (⟨⟨SingleObj.star M⟩⟩ : LooseBicat (SingleObjDiag M))} (α β : X ⟶ Y) :
     α = β :=
@@ -159,8 +165,8 @@ theorem singleObjDiag_endHom_eq {M : Type u} [Monoid M]
     (X : Loose (⟨SingleObj.star M⟩ : SingleObjDiag M) ⟨SingleObj.star M⟩)
     (Y : Loose (⟨SingleObj.star M⟩ : SingleObjDiag M) ⟨SingleObj.star M⟩) (𝟙 _) (𝟙 _)).elim α β
 
-/-- The globular endomorphism monoidal categories of `SingleObjFull M` and `SingleObjDiag M`
-are equivalent as categories (and monoidal categories). -/
+/-- The globular endomorphism monoidal categories of {lean}`SingleObjFull M` and
+{lean}`SingleObjDiag M` are equivalent as categories (and monoidal categories). -/
 @[expose]
 def singleObjFullDiagEndEquivalence :
     EndMonoidal (⟨⟨SingleObj.star M⟩⟩ : LooseBicat (SingleObjFull M)) ≌
@@ -186,7 +192,7 @@ instance : (singleObjFullDiagEndEquivalence M).functor.Monoidal :=
       left_unitality := fun _ ↦ singleObjDiag_endHom_eq _ _
       right_unitality := fun _ ↦ singleObjDiag_endHom_eq _ _ }
 
-/-- The full example has a cell over every frame `(f, 𝟙)`. -/
+/-- The full example has a cell over every frame $`(f, 𝟙)`. -/
 theorem singleObjFull_cell_nonempty
     (f : (⟨SingleObj.star M⟩ : SingleObjFull M) ⟶ ⟨SingleObj.star M⟩) :
     Nonempty (Cell (D := SingleObjFull M)
@@ -195,7 +201,7 @@ theorem singleObjFull_cell_nonempty
       PUnit.unit PUnit.unit f (𝟙 (⟨SingleObj.star M⟩ : SingleObjFull M))) :=
   ⟨PUnit.unit⟩
 
-/-- The diagonal example has no cell over `(f, 𝟙)` when `f` is not the identity. -/
+/-- The diagonal example has no cell over $`(f, 𝟙)` when {lean}`f` is not the identity. -/
 theorem singleObjDiag_cell_isEmpty_of_ne
     {f : (⟨SingleObj.star M⟩ : SingleObjDiag M) ⟶ ⟨SingleObj.star M⟩} (hf : f ≠ 𝟙 _) :
     IsEmpty (Cell (D := SingleObjDiag M)
@@ -204,9 +210,10 @@ theorem singleObjDiag_cell_isEmpty_of_ne
       PUnit.unit PUnit.unit f (𝟙 (⟨SingleObj.star M⟩ : SingleObjDiag M))) :=
   ⟨fun α ↦ hf α.down⟩
 
-/-- For a non-identity tight arrow `f`, the cell types over `(f, 𝟙)` in `SingleObjFull M`
-and `SingleObjDiag M` admit no bijection: the former is nonempty and the latter empty.
-See `singleObjFullDiagEndEquivalence` for the monoidal equivalence of their globular categories. -/
+/-- For a non-identity tight arrow {lean}`f`, the cell types over $`(f, 𝟙)` in
+{lean}`SingleObjFull M` and {lean}`SingleObjDiag M` admit no bijection: the former is nonempty and
+the latter empty. See {name}`singleObjFullDiagEndEquivalence` for the monoidal equivalence of their
+globular categories. -/
 theorem isEmpty_cell_equiv_singleObjFull_singleObjDiag
     {f : SingleObj.star M ⟶ SingleObj.star M} (hf : f ≠ 𝟙 _) :
     IsEmpty (Cell (D := SingleObjFull M)
@@ -225,8 +232,9 @@ theorem isEmpty_cell_equiv_singleObjFull_singleObjDiag
 
 end SingleObjInstances
 
-/-- Concrete witness on the multiplicative monoid `ℕ`: the non-identity endomorphism `0 ≠ 1`
-gives non-bijective cell types over `(0, 𝟙)` in `SingleObjFull ℕ` and `SingleObjDiag ℕ`. -/
+/-- Concrete witness on the multiplicative monoid $`\mathbb{N}`: the non-identity endomorphism
+$`0 \ne 1` gives non-bijective cell types over $`(0, 𝟙)` in {lean}`SingleObjFull ℕ` and
+{lean}`SingleObjDiag ℕ`. -/
 theorem isEmpty_cell_equiv_singleObjFull_singleObjDiag_nat :
     IsEmpty (Cell (D := SingleObjFull ℕ)
       (a := ⟨SingleObj.star ℕ⟩) (b := ⟨SingleObj.star ℕ⟩)

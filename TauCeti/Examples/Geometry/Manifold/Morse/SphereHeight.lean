@@ -8,33 +8,36 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Sublevel
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Cell
 
+set_option doc.verso true
+
 /-!
 # Examples: the homology of the sphere from the cells of the height function
 
-The height function `h x = ⟪x, v⟫` on the unit sphere `Sⁿ` has a minimum of index `0` at the
-south pole and a maximum of index `n` at the north pole. For `-1 ≤ a < 1` its sublevels
-`{h ≤ a}` are contractible (`TauCeti.contractibleSpace_sublevel_sphereHeight`), and the band across
-the maximum has the relative homology of one `n`-cell
-(`TauCeti.nonempty_singularHomology_sublevelPair_sphereHeight_iso`,
-`TauCeti.isZero_singularHomology_sublevelPair_sphereHeight`). Since the sublevel above the maximum
-is the whole sphere, the homology of `Sⁿ` in positive degrees is this relative homology
-(`TauCeti.singularHomologyIsoSublevelPairOfContractibleSpace`). The examples below read off the
-homology of the sphere from the cells of the height in this way:
+The height function $`h(x) = \langle x, v \rangle` on the unit sphere $`S^n` has a minimum of index
+$`0` at the south pole and a maximum of index $`n` at the north pole. For $`-1 \le a < 1` its
+sublevels $`\{h \le a\}` are contractible ({name}`TauCeti.contractibleSpace_sublevel_sphereHeight`),
+and the band across the maximum has the relative homology of one $`n`-cell
+({name}`TauCeti.nonempty_singularHomology_sublevelPair_sphereHeight_iso`,
+{name}`TauCeti.isZero_singularHomology_sublevelPair_sphereHeight`). Since the sublevel above the
+maximum is the whole sphere, the homology of $`S^n` in positive degrees is this relative homology
+({name}`TauCeti.singularHomologyIsoSublevelPairOfContractibleSpace`). The examples below read off
+the homology of the sphere from the cells of the height in this way:
 
-* in positive degrees `k + 1`, the homology `Hₖ₊₁(Sᵐ)` of the sphere of dimension `m = n + 1` is
-  one copy of the coefficients for `k = n`, carried by the cell at the north pole, and vanishes
+* in positive degrees $`k + 1`, the homology $`H_{k+1}(S^m)` of the sphere of dimension $`m = n + 1`
+  is one copy of the coefficients for $`k = n`, carried by the cell at the north pole, and vanishes
   otherwise;
 * on the circle, the cell at the maximum is made of two descending arcs, whose ends both attach to
   the lower sublevel, an arc around the minimum: the connecting map
-  `H₁({h ≤ 2}, {h ≤ 0}; ℤ) ⟶ H₀({h ≤ 0}; ℤ)` vanishes
-  (`TauCeti.singularHomologyδ_sublevelPair_sphereHeight_eq_zero`), and `H₁(S¹; ℤ) ≅ ℤ`.
+  $`H_1(\{h \le 2\}, \{h \le 0\}; \mathbb{Z}) \longrightarrow H_0(\{h \le 0\}; \mathbb{Z})` vanishes
+  ({name}`TauCeti.singularHomologyδ_sublevelPair_sphereHeight_eq_zero`), and
+  $`H_1(S^1; \mathbb{Z}) \cong \mathbb{Z}`.
 
 The same homology is computed, independently of Morse theory, by the Mayer–Vietoris sequence
-(`TauCeti.reducedSingularHomologySphereIso`).
+({name}`TauCeti.reducedSingularHomologySphereIso`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Theorems 3.1, 3.2 and 3.5.
 -/
 

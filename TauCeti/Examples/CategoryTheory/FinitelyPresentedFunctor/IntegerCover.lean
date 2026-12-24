@@ -8,22 +8,26 @@ module
 import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.SMul
 import TauCeti.CategoryTheory.FinitelyPresentedFunctor.ProjectiveCover
 
-/-!
-# Tests: a finitely presented functor on `proj ℤ` without a projective cover
+set_option doc.verso true
 
-In `proj ℤ`, the category of finitely generated projective (that is, free) abelian groups, the
-cokernel `F` of `(-, 2) : (-, ℤ) ⟶ (-, ℤ)` has no projective cover by a representable functor, just
-as `ℤ/2ℤ` has no projective cover over `ℤ`. The category `proj ℤ` is not Krull-Schmidt, so the
-existence theorem `TauCeti.IsKrullSchmidt.exists_isRepresentableProjectiveCover` does not apply.
-The proof uses the radical criterion `TauCeti.isRepresentableProjectiveCover_iff` and
-`TauCeti.subsingleton_obj_of_isIso_of_forall_eq_smul`.
+/-!
+# Tests: a finitely presented functor on $`\operatorname{proj}(\mathbb{Z})` without a projective
+cover
+
+In $`\operatorname{proj}(\mathbb{Z})`, the category of finitely generated projective (that is, free)
+abelian groups, the cokernel $`F` of $`(-, 2) : (-, \mathbb{Z}) \longrightarrow (-, \mathbb{Z})` has
+no projective cover by a representable functor, just as $`\mathbb{Z}/2\mathbb{Z}` has no projective
+cover over $`\mathbb{Z}`. The category $`\operatorname{proj}(\mathbb{Z})` is not Krull-Schmidt, so
+the existence theorem {name}`TauCeti.IsKrullSchmidt.exists_isRepresentableProjectiveCover` does not
+apply. The proof uses the radical criterion {name}`TauCeti.isRepresentableProjectiveCover_iff` and
+{name}`TauCeti.subsingleton_obj_of_isIso_of_forall_eq_smul`.
 -/
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace TauCeti
 
-/-- **The cokernel of `(-, 2) : (-, ℤ) ⟶ (-, ℤ)` on `proj ℤ` has no projective cover.** If
+/-- *The cokernel of `(-, 2) : (-, ℤ) ⟶ (-, ℤ)` on `proj ℤ` has no projective cover.* If
 `p : (-, P) ⟶ F` were one, then `(-, 2 • 𝟙 P) ≫ p = 2 • p = 0`, since `F` is killed by `2`, so
 `2 • 𝟙 P` would lie in the radical and `3 • 𝟙 P = 𝟙 P - (2 • 𝟙 P) ≫ (-𝟙 P)` would be invertible.
 In the free abelian group `P` this forces `P = 0`. Then `F = 0`, so `(-, 2)` is an epimorphism

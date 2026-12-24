@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Holder.ContMDiffSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The constant section of the trivial line in `C^{k,α}`
+# The constant section of the trivial line in $`C^{k,\alpha}`
 
-The Hölder norm of a section of a vector bundle (`TauCeti.HolderSection`) is the maximum over the
-charts of a finite bundle atlas of the `C^{k,α}` norms of its readings, each the sum of the
-supremum norms of the derivatives through order `k` and of the `α`-Hölder seminorm of the `k`-th
-derivative. On the trivial line over a nonempty base, the constant section `1` reads as the
-constant `1` in every chart. So its supremum norm is `1`, its derivatives of positive order and
-its Hölder seminorm vanish, and its Hölder norm is `1`
-(`TauCeti.Examples.HolderSectionTrivial.norm_ofSection_one`). The seminorm alone would give `0`
-here: the supremum term is what makes the Hölder norm a norm.
+The Hölder norm of a section of a vector bundle ({name}`TauCeti.HolderSection`) is the maximum over
+the charts of a finite bundle atlas of the $`C^{k,\alpha}` norms of its readings, each the sum of
+the supremum norms of the derivatives through order $`k` and of the $`\alpha`-Hölder seminorm of the
+$`k`-th derivative. On the trivial line over a nonempty base, the constant section $`1` reads as the
+constant $`1` in every chart. So its supremum norm is $`1`, its derivatives of positive order and
+its Hölder seminorm vanish, and its Hölder norm is $`1`
+({forward}`TauCeti.Examples.HolderSectionTrivial.norm_ofSection_one`). The seminorm alone would give
+$`0` here: the supremum term is what makes the Hölder norm a norm.
 -/
 
 public section
@@ -35,11 +38,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [Top
   {α : ℝ≥0} (hα : α ≤ 1)
 
 include hα in
-/-- The constant section `1` of the trivial line has `C^{k,α}` readings, for `α ≤ 1`. -/
+/-- The constant section $`1` of the trivial line has $`C^{k,\alpha}` readings, for $`\alpha \le 1`.
+-/
 theorem memHolderSection_one : A.MemHolderSection k α (fun _ ↦ (1 : ℝ) : ∀ x, Trivial M ℝ x) :=
   A.memHolderSection_of_contMDiff (n := ∞) (mod_cast le_top) hα (Trivial.contMDiff_mk_const 1)
 
-/-- **The constant section `1` of the trivial line has Hölder norm `1`** over a nonempty base. -/
+/-- *The constant section $`1` of the trivial line has Hölder norm $`1`* over a nonempty base. -/
 theorem norm_ofSection_one [Nonempty M] :
     ‖HolderSection.ofSection _ (memHolderSection_one A k hα)‖ = 1 := by
   set w := HolderSection.ofSection _ (memHolderSection_one A k hα)

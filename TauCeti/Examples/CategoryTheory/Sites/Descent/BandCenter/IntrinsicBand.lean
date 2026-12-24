@@ -7,15 +7,18 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.IntrinsicBand
 
+set_option doc.verso true
+
 /-!
 # Checks for the intrinsic band of a gerbe with abelian inertia
 
 For a gerbe with abelian inertia:
 
-* the band automorphism of a section at `x` is its evaluation at `(𝟙, x)`, and the band
-  automorphism of the lift `L_x(a)` at `x` is `a`;
+* the band automorphism of a section at $`x` is its evaluation at $`(𝟙, x)`, and the band
+  automorphism of the lift $`L_x(a)` at $`x` is $`a`;
 * the band automorphism of a section other than the unit is not the identity, at every object;
-* the banding is compatible with pullback, as an instance of the `AbelianBanding` field;
+* the banding is compatible with pullback, as an instance of the
+  {name}`CategoryTheory.Pseudofunctor.AbelianBanding` field;
 * the central section of a coefficient of the intrinsic banding is the coefficient itself.
 -/
 

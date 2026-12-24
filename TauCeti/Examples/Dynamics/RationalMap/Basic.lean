@@ -9,22 +9,27 @@ public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import TauCeti.Dynamics.RationalMap.Basic
 public import TauCeti.Examples.Dynamics.RationalMap.HomogeneousLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for rational self-maps of the projective line
 
-* `z ↦ z²` has degree `2` (`TauCeti.Examples.RationalMap.degree_ofPolynomial_X_sq`).
-* `(z²) ^ n = z ^ (2 ^ n)` in the monoid of rational maps, so iterates are equal as maps
-  (`TauCeti.Examples.RationalMap.ofPolynomial_X_sq_pow`).
-* The maps of degree `0` correspond bijectively to `ℙ¹(K)`, through the constant maps
-  (`TauCeti.Examples.RationalMap.constEquiv`).
-* The map with lift `(X₀² + 2 X₁², X₀ X₁)` has rational function `(X² + 2) / X`
-  (`TauCeti.Examples.RationalMap.toRatFunc_mk_sqAddTwoDiv`).
-* `z ↦ zⁿ` is not the identity for `n ≠ 1`; in particular `z ↦ zᵖ` over `𝔽_p` is not the identity
-  as a rational map (`TauCeti.Examples.RationalMap.ofPolynomial_X_pow_ne_one`).
-* The constant maps `0` and `∞` are different but have the same rational function `0`, so the
-  rational function does not determine maps of degree `0`
-  (`TauCeti.Examples.RationalMap.toRatFunc_const_zero_one`).
+* $`z \mapsto z^2` has degree $`2`
+  ({forward}`TauCeti.Examples.RationalMap.degree_ofPolynomial_X_sq`).
+* $`(z^2)^n = z^{2^n}` in the monoid of rational maps, so iterates are equal as maps
+  ({forward}`TauCeti.Examples.RationalMap.ofPolynomial_X_sq_pow`).
+* The maps of degree $`0` correspond bijectively to $`\mathbb{P}^1(K)`, through the constant maps
+  ({forward}`TauCeti.Examples.RationalMap.constEquiv`).
+* The map with lift $`(X_0^2 + 2 X_1^2, X_0 X_1)` has rational function $`(X^2 + 2) / X`
+  ({forward}`TauCeti.Examples.RationalMap.toRatFunc_mk_sqAddTwoDiv`).
+* $`z \mapsto z^n` is not the identity for $`n \ne 1`; in particular $`z \mapsto z^p` over
+  $`\mathbb{F}_p` is not the identity as a rational map
+  ({forward}`TauCeti.Examples.RationalMap.ofPolynomial_X_pow_ne_one`).
+* The constant maps $`0` and $`\infty` are different but have the same rational function $`0`, so
+  the rational function does not determine maps of degree $`0`
+  ({forward}`TauCeti.Examples.RationalMap.toRatFunc_const_zero_one`).
 -/
 
 open Polynomial
@@ -38,22 +43,22 @@ open TauCeti.RationalMap
 
 variable {K : Type*} [Field K]
 
-/-- `z ↦ z²` has degree `2`. -/
+/-- $`z \mapsto z^2` has degree $`2`. -/
 theorem degree_ofPolynomial_X_sq : (ofPolynomial (X ^ 2 : K[X])).degree = 2 := by
   simp
 
-/-- The iterates of `z ↦ z²` are the maps `z ↦ z ^ (2 ^ n)`, as rational maps. -/
+/-- The iterates of $`z \mapsto z^2` are the maps $`z \mapsto z^{2^n}`, as rational maps. -/
 theorem ofPolynomial_X_sq_pow (n : ℕ) :
     ofPolynomial (X ^ 2 : K[X]) ^ n = ofPolynomial (X ^ 2 ^ n) := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, ih, ← ofPolynomial_comp, X_pow_comp, ← pow_mul, ← pow_succ']
 
-/-! ### Maps of degree zero -/
+/-! ## Maps of degree zero -/
 
 variable (K) in
-/-- The constant map `ℙ¹ → ℙ¹` with value a point of `ℙ¹(K)`, the class of a constant lift of
-degree zero. -/
+/-- The constant map $`\mathbb{P}^1 \to \mathbb{P}^1` with value a point of $`\mathbb{P}^1(K)`, the
+class of a constant lift of degree zero. -/
 noncomputable def const : ℙ K (Fin 2 → K) → TauCeti.RationalMap K :=
   Projectivization.lift (fun v ↦ mk (HomogeneousLift.ofConst v.val v.property)) <| by
     rintro ⟨-, hv⟩ ⟨w, hw⟩ t rfl
@@ -90,12 +95,12 @@ theorem range_const : Set.range (const K) = {f | f.degree = 0} := by
       (congrArg mk F.eq_ofConst).symm⟩
 
 variable (K) in
-/-- **The maps of degree zero correspond to the points of `ℙ¹(K)`.** -/
+/-- *The maps of degree zero correspond to the points of $`\mathbb{P}^1(K)`.* -/
 noncomputable def constEquiv : ℙ K (Fin 2 → K) ≃ {f : TauCeti.RationalMap K // f.degree = 0} :=
   (Equiv.ofInjective _ const_injective).trans (Set.equivOfEq range_const)
 
-/-- The rational function of the constant map `0 = [0 : 1]` and that of the constant map
-`∞ = [1 : 0]` are both `0`, although the two maps are different. -/
+/-- The rational function of the constant map $`0 = [0 : 1]` and that of the constant map
+$`\infty = [1 : 0]` are both $`0`, although the two maps are different. -/
 theorem toRatFunc_const_zero_one :
     (const K (Projectivization.mk K ![0, 1] (by simp))).toRatFunc = 0 ∧
       (const K (Projectivization.mk K ![1, 0] (by simp))).toRatFunc = 0 ∧
@@ -107,15 +112,16 @@ theorem toRatFunc_const_zero_one :
 
 /-! ### Rational functions -/
 
-/-- The map with lift `(X₀² + 2 X₁², X₀ X₁)` has rational function `(X² + 2) / X`. -/
+/-- The map with lift $`(X_0^2 + 2 X_1^2, X_0 X_1)` has rational function $`(X^2 + 2) / X`. -/
 theorem toRatFunc_mk_sqAddTwoDiv :
     (mk HomogeneousLift.sqAddTwoDiv).toRatFunc =
       algebraMap ℚ[X] (RatFunc ℚ) (X ^ 2 + 2) / RatFunc.X := by
   rw [toRatFunc_mk, RatFunc.mk_eq_div, ← RatFunc.algebraMap_X]
   congr 2 <;> simp [map_ofNat]
 
-/-- For `n ≠ 1` the map `z ↦ zⁿ` is not the identity: its degree is `n`. Over `𝔽_p` this applies
-to `z ↦ zᵖ`, which fixes every point of `ℙ¹(𝔽_p)`. -/
+/-- For $`n \ne 1` the map $`z \mapsto z^n` is not the identity: its degree is {lean}`n`. Over
+$`\mathbb{F}_p` this applies to $`z \mapsto z^p`, which fixes every point of
+$`\mathbb{P}^1(\mathbb{F}_p)`. -/
 theorem ofPolynomial_X_pow_ne_one {n : ℕ} (hn : n ≠ 1) : ofPolynomial (X ^ n : K[X]) ≠ 1 :=
   fun h ↦ hn (by simpa using congrArg TauCeti.RationalMap.degree h)
 

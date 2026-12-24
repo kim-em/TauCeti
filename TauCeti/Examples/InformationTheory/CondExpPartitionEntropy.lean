@@ -8,16 +8,19 @@ module
 public import TauCeti.InformationTheory.CondExpPartitionEntropy
 public import Mathlib.MeasureTheory.Measure.Count
 
+set_option doc.verso true
+
 /-!
 # Worked examples: conditional entropy of a finite partition given a σ-algebra
 
-These examples check the conventions of `TauCeti.condExpPartitionEntropy`.
+These examples check the conventions of {name}`TauCeti.condExpPartitionEntropy`.
 
-* A one-atom partition has conditional entropy `0` given every sub-σ-algebra, including when its
+* A one-atom partition has conditional entropy $`0` given every sub-σ-algebra, including when its
   alphabet carries empty atoms.
-* A fair bit conditioned on the trivial σ-algebra has entropy `log 2`, while conditioning it on
-  the bit itself gives `0`; reversing the monotonicity of `condExpPartitionEntropy_anti` would
-  fail here.
+* A fair bit conditioned on the trivial σ-algebra has entropy $`\log 2`, while conditioning it on
+  the bit itself gives $`0`; reversing the monotonicity of
+  {name (full := TauCeti.condExpPartitionEntropy_anti)}`condExpPartitionEntropy_anti` would fail
+  here.
 -/
 
 public section
@@ -27,7 +30,7 @@ open scoped ENNReal
 
 namespace TauCeti.CondExpPartitionEntropyExamples
 
-/-- The fair bit: the uniform probability on `Bool`. -/
+/-- The fair bit: the uniform probability on {name}`Bool`. -/
 noncomputable abbrev fairBit : Measure Bool := (2 : ℝ≥0∞)⁻¹ • Measure.count
 
 instance instIsProbabilityMeasureFairBit : IsProbabilityMeasure fairBit :=

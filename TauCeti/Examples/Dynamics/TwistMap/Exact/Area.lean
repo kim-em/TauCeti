@@ -11,17 +11,19 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.LinearAlgebra.Determinant.Prod
 
+set_option doc.verso true
+
 /-!
 # Exact maps preserve area: checks
 
-Checks for `TauCeti.IsExactForPrimitive.fderiv_apply_zero_one_mul_det`, for the primitive `λ = y dx`
-(`ρ = ∂_y y = 1`):
+Checks for {name}`TauCeti.IsExactForPrimitive.fderiv_apply_zero_one_mul_det`, for the primitive
+$`\lambda = y\, dx` ($`\rho = \partial_y y = 1`):
 
-* the standard map `(x, y) ↦ (x + y + ε sin 2πx, y + ε sin 2πx)`, exact by
-  `TauCeti.Examples.ExactTwistMap.isExactForPrimitive_standardMap`, has Jacobian determinant `1`
-  at every point;
-* the shifted shear `(x, y) ↦ (x + y, y + c)` also has Jacobian determinant `1` for every `c`,
-  but is exact only for `c = 0`: area preservation does not imply exactness, and the converse
+* the standard map $`(x, y) \mapsto (x + y + \varepsilon \sin 2\pi x, y + \varepsilon \sin 2\pi x)`,
+  exact by {name}`TauCeti.Examples.ExactTwistMap.isExactForPrimitive_standardMap`, has Jacobian
+  determinant $`1` at every point;
+* the shifted shear $`(x, y) \mapsto (x + y, y + c)` also has Jacobian determinant $`1` for every
+  $`c`, but is exact only for $`c = 0`: area preservation does not imply exactness, and the converse
   direction proved here is the only one.
 -/
 
@@ -33,12 +35,12 @@ open Set Real TauCeti.Examples.ExactTwistMap
 
 namespace TauCeti.Examples.TwistMapExactArea
 
-/-- The second coordinate `y` has partial derivative `1` in `y`. -/
+/-- The second coordinate $`y` has partial derivative $`1` in $`y`. -/
 theorem fderiv_snd_zero_one (p : ℝ × ℝ) :
     fderiv ℝ (fun q : ℝ × ℝ => q.2) p (0, 1) = 1 := by
   rw [fderiv_snd, ContinuousLinearMap.coe_snd']
 
-/-- The standard map has Jacobian determinant `1`, because it is exact for `y dx`. -/
+/-- The standard map has Jacobian determinant $`1`, because it is exact for $`y\, dx`. -/
 theorem det_fderiv_standardMap (ε : ℝ) (p : ℝ × ℝ) : (fderiv ℝ (standardMap ε) p).det = 1 := by
   have hC : ContDiff ℝ 1 (standardMap ε) := by
     rw [coe_standardMap]

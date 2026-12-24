@@ -8,19 +8,23 @@ module
 public import TauCeti.GroupTheory.Presentation.Tietze
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of changing generators in presentations
 
-The presentation `⟨a, b | b = a², b²a = 1⟩` reduces to `⟨a | a⁵ = 1⟩`.
-The latter has a nontrivial image in the cyclic group of order five. These checks also
-exercise the public word and inverse-word equations without unfolding the equivalence.
-A second change of generators squares the generator of `⟨a | a⁵ = 1⟩` and recovers it by
-cubing. These substitutions are inverse only modulo the relation, not in the free group.
+The presentation $`\langle a, b | b = a^2, b^2a = 1\rangle` reduces to
+$`\langle a | a^5 = 1\rangle`. The latter has a nontrivial image in the cyclic group of order five.
+These checks also exercise the public word and inverse-word equations without unfolding the
+equivalence. A second change of generators squares the generator of $`\langle a | a^5 = 1\rangle`
+and recovers it by cubing. These substitutions are inverse only modulo the relation, not in the free
+group.
 
-Adjoining the generator `b = a²` to `⟨a | a⁵⟩` and eliminating it again returns `a`. Splitting
-the projective-plane relator `a²` along a fresh generator `d` gives `⟨a, d | a d, d⁻¹ a⟩`, which
-is isomorphic to `⟨a | a²⟩` but not to `⟨a | a, a²⟩`, the group obtained by imposing the half `a`
-as an additional relator: cutting along a fresh side is not the same as adding a relation.
+Adjoining the generator $`b = a^2` to $`\langle a | a^5\rangle` and eliminating it again returns
+$`a`. Splitting the projective-plane relator $`a^2` along a fresh generator $`d` gives
+$`\langle a, d | a d, d^{-1} a\rangle`, which is isomorphic to $`\langle a | a^2\rangle` but not to
+$`\langle a | a, a^2\rangle`, the group obtained by imposing the half $`a` as an additional relator:
+cutting along a fresh side is not the same as adding a relation.
 -/
 
 public section
@@ -132,10 +136,11 @@ example {α : Type*} (R : Set (FreeGroup α)) (u v r : FreeGroup α) :
     (splitRelator R u v).symm (splitRelator R u v (mk _ r)) = mk _ r := by
   simp
 
-/-- Splitting the relator `a²` of `⟨a | a²⟩` along a fresh generator `d` gives
-`⟨a, d | a d, d⁻¹ a⟩`, the target of `PresentedGroup.splitRelator ∅ a a`. This group is not
-isomorphic to `⟨a | a, a²⟩`, the group obtained by imposing the half `a` of the split relator as
-an additional relation instead of introducing a fresh side. -/
+/-- Splitting the relator $`a^2` of $`\langle a | a^2\rangle` along a fresh generator $`d` gives
+$`\langle a, d | a d, d^{-1} a\rangle`, the target of {lean}`PresentedGroup.splitRelator ∅ a a`.
+This group is not isomorphic to $`\langle a | a, a^2\rangle`, the group obtained by imposing the
+half {name}`a` of the split relator as an additional relation instead of introducing a fresh side.
+-/
 theorem not_nonempty_tietzeCyclicTwo_split_mulEquiv_pair : ¬Nonempty (PresentedGroup
     ({FreeGroup.map Sum.inl (FreeGroup.of ()) * FreeGroup.of (Sum.inr ()),
         (FreeGroup.of (Sum.inr ()))⁻¹ * FreeGroup.map Sum.inl (FreeGroup.of ())} ∪

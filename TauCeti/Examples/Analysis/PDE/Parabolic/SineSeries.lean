@@ -9,49 +9,68 @@ public import TauCeti.Analysis.PDE.Parabolic.DirichletProblem
 public import TauCeti.Analysis.PDE.Parabolic.SineSeries
 import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.InnerProductSpace.Parseval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The heat flow of the sine series `∑ₖ sin (k x) / k` on `(0, π)`
+# The heat flow of the sine series $`\sum_k \sin(k x) / k` on $`(0, \pi)`
 
-On `(0, π)` the Dirichlet eigenvalues of `-Δ` are `k²`, `k ≥ 1`, with eigenfunctions `sin (k x)`.
-Let `sₖ` be the class of `x ↦ sin ((k + 1) x)` in `L²(0, π)` (`sinClass`), which is `√(π / 2)`
-times the `k`-th vector of the orthonormal sine basis `TauCeti.PDE.sineHilbertBasis`. The series
-`u₀ = ∑ₖ sin (k x) / k`, `k ≥ 1` (`sinSeries`), converges in `L²(0, π)`
-(`summable_inv_smul_sinClass`); its coefficients in the orthonormal sine basis are `√(π / 2) / k`.
-It is not in `H¹₀(0, π)` (`not_exists_value_eq_sinSeries`): against the eigenvalues `k²` its
-coefficients give the divergent energy series `∑ₖ k² (π / 2) / k² = (π / 2) ∑ₖ 1`.
+On $`(0, \pi)` the Dirichlet eigenvalues of $`-\Delta` are $`k^2`, $`k \ge 1`, with eigenfunctions
+$`\sin(k(x))`. Let $`s_k` be the class of $`x \mapsto \sin ((k + 1) x)` in $`L^2(0, \pi)`
+({forward (full := TauCeti.Examples.HeatSineSeries.sinClass)}`sinClass`), which is $`\sqrt{\pi / 2}`
+times the $`k`-th vector of the orthonormal sine basis {name}`TauCeti.PDE.sineHilbertBasis`. The
+series $`u_0 = \sum_k \sin(k x) / k`, $`k \ge 1`
+({forward (full := TauCeti.Examples.HeatSineSeries.sinSeries)}`sinSeries`), converges in
+$`L^2(0, \pi)`
+({forward (full := TauCeti.Examples.HeatSineSeries.summable_inv_smul_sinClass)}`summable_inv_smul_sinClass`);
+its coefficients in the orthonormal sine basis are $`\sqrt{\pi / 2} / k`. It is not in
+$`H^1_0(0, \pi)`
+({forward (full := TauCeti.Examples.HeatSineSeries.not_exists_value_eq_sinSeries)}`not_exists_value_eq_sinSeries`):
+against the eigenvalues $`k^2` its coefficients give the divergent energy series
+$`\sum_k k^2 (\pi / 2) / k^2 = (\pi / 2) \sum_k 1`.
 
-Let `u` be a weak solution of `∂ₜu - Δu = 0` in `(0, T) × (0, π)` with zero boundary values, `w`
-its continuous `L²(0, π)`-valued representative, and `w 0 = u₀`. Then:
+Let $`u` be a weak solution of $`\partial_t u - \Delta u = 0` in $`(0, T) \times (0, \pi)` with zero
+boundary values, $`w` its continuous $`L^2(0, \pi)`-valued representative, and $`w 0 = u_0`. Then:
 
-* `w t = ∑ₖ e^{-k² t} sin (k x) / k` in `L²(0, π)` for every `t ∈ [0, T]`
-  (`hasSum_exp_div_smul_sinClass`);
-* for almost every `t ∈ (0, T)` the Dirichlet energy of `u` is
-  `∫_0^π |∂ₓu(t)|² = (π / 2) ∑ₖ e^{-2 k² t}` (`ae_hasSum_energyFormH1_sinSeries`);
-* this energy tends to infinity as `t ↓ 0` outside a null set of times
-  (`tendsto_energyFormH1_atTop_sinSeries`). So no representative of `u` is continuous into
-  `H¹₀(0, π)` at `t = 0`, although `w` is continuous into `L²(0, π)`.
+* $`w(t) = \sum_k e^{-k^2 t} \sin(k x) / k` in $`L^2(0, \pi)` for every $`t \in [0, T]`
+  ({forward (full := TauCeti.Examples.HeatSineSeries.hasSum_exp_div_smul_sinClass)}`hasSum_exp_div_smul_sinClass`);
+* for almost every $`t \in (0, T)` the Dirichlet energy of $`u` is
+  $`\int_0^\pi |\partial_x u(t)|^2 = (\pi / 2) \sum_k e^{-2 k^2 t}`
+  ({forward (full := TauCeti.Examples.HeatSineSeries.ae_hasSum_energyFormH1_sinSeries)}`ae_hasSum_energyFormH1_sinSeries`);
+* this energy tends to infinity as $`t \downarrow 0` outside a null set of times
+  ({forward (full := TauCeti.Examples.HeatSineSeries.tendsto_energyFormH1_atTop_sinSeries)}`tendsto_energyFormH1_atTop_sinSeries`).
+  So no representative of $`u` is continuous into $`H^1_0(0, \pi)` at $`t = 0`, although $`w` is
+  continuous into $`L^2(0, \pi)`.
 
-Such a weak solution exists for every `T > 0`, and it lies in `L²(0, T; H¹₀(0, π))`
-(`exists_hasWeakLineDerivOn_gelfandDual_sinSeries`, from
-`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`): `L²(0, π)`, not `H¹₀(0, π)`,
-is the space of initial values of the energy space.
+Such a weak solution exists for every $`T > 0`, and it lies in $`L^2(0, T; H^1_0(0, \pi))`
+({forward (full := TauCeti.Examples.HeatSineSeries.exists_hasWeakLineDerivOn_gelfandDual_sinSeries)}`exists_hasWeakLineDerivOn_gelfandDual_sinSeries`,
+from {name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`): $`L^2(0, \pi)`, not
+$`H^1_0(0, \pi)`, is the space of initial values of the energy space.
 
 ## Main declarations
 
-All declarations are in the namespace `TauCeti.Examples.HeatSineSeries`.
+All declarations are in the namespace TauCeti.Examples.HeatSineSeries.
 
-* `sinClass`, `sinClass_ae_eq`: the class of `sin ((k + 1) x)` in `L²(0, π)`.
-* `sinSeries`, `hasSum_inv_smul_sinClass`: the initial value `∑ₖ sin (k x) / k`.
-* `not_exists_value_eq_sinSeries`: it is not in `H¹₀(0, π)`.
-* `hasSum_exp_div_smul_sinClass`, `ae_hasSum_energyFormH1_sinSeries`,
-  `tendsto_energyFormH1_atTop_sinSeries`: the heat flow, its energy, and the blow-up.
-* `exists_hasWeakLineDerivOn_gelfandDual_sinSeries`: the weak solution in the energy space.
+* {forward (full := TauCeti.Examples.HeatSineSeries.sinClass)}`sinClass`,
+  {forward (full := TauCeti.Examples.HeatSineSeries.sinClass_ae_eq)}`sinClass_ae_eq`: the class of
+  $`\sin((k + 1)(x))` in $`L^2(0, \pi)`.
+* {forward (full := TauCeti.Examples.HeatSineSeries.sinSeries)}`sinSeries`,
+  {forward (full := TauCeti.Examples.HeatSineSeries.hasSum_inv_smul_sinClass)}`hasSum_inv_smul_sinClass`:
+  the initial value $`\sum_k \sin(k x) / k`.
+* {forward (full := TauCeti.Examples.HeatSineSeries.not_exists_value_eq_sinSeries)}`not_exists_value_eq_sinSeries`:
+  it is not in $`H^1_0(0, \pi)`.
+* {forward (full := TauCeti.Examples.HeatSineSeries.hasSum_exp_div_smul_sinClass)}`hasSum_exp_div_smul_sinClass`,
+  {forward (full := TauCeti.Examples.HeatSineSeries.ae_hasSum_energyFormH1_sinSeries)}`ae_hasSum_energyFormH1_sinSeries`,
+  {forward (full := TauCeti.Examples.HeatSineSeries.tendsto_energyFormH1_atTop_sinSeries)}`tendsto_energyFormH1_atTop_sinSeries`:
+  the heat flow, its energy, and the blow-up.
+* {forward (full := TauCeti.Examples.HeatSineSeries.exists_hasWeakLineDerivOn_gelfandDual_sinSeries)}`exists_hasWeakLineDerivOn_gelfandDual_sinSeries`:
+  the weak solution in the energy space.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.9.2 and §7.1.
-* G. B. Folland, *Fourier Analysis and its Applications*, §4.2 (the heat equation on an interval
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.9.2 and §7.1.
+* G. B. Folland, _Fourier Analysis and its Applications_, §4.2 (the heat equation on an interval
   by sine series).
 -/
 
@@ -67,13 +86,13 @@ open scoped Real InnerProductSpace Topology
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
   W1p0.instStrongDualNormedAddCommGroup
 
-/-- The class of `x ↦ sin ((k + 1) x)` in `L²(0, π)`: `√(π / 2)` times the `k`-th vector of the
-sine basis (`sinClass_ae_eq`). -/
+/-- The class of $`x \mapsto \sin ((k + 1) x)` in $`L^2(0, \pi)`: $`\sqrt{\pi / 2}` times the
+{lean}`k`-th vector of the sine basis ({forward}`sinClass_ae_eq`). -/
 def sinClass (k : ℕ) :
     Lp ℝ 2 (volume.restrict (intervalDomain 0 π : Set (EuclideanSpace ℝ (Fin 1)))) :=
   √(π / 2) • sineHilbertBasis Real.pi_pos k
 
-/-- `sinClass k` is the class of `x ↦ sin ((k + 1) x)`. -/
+/-- {lean}`sinClass k` is the class of $`x \mapsto \sin ((k + 1) x)`. -/
 theorem sinClass_ae_eq (k : ℕ) :
     sinClass k =ᵐ[volume.restrict (intervalDomain 0 π : Set (EuclideanSpace ℝ (Fin 1)))]
       fun x => Real.sin (((k : ℝ) + 1) * x 0) := by
@@ -85,7 +104,7 @@ theorem sinClass_ae_eq (k : ℕ) :
   congr 1
   field_simp
 
-/-- **The series `∑ₖ sin (k x) / k` converges in `L²(0, π)`.** -/
+/-- *The series $`\sum_k \sin(k x) / k` converges in $`L^2(0, \pi)`.* -/
 theorem summable_inv_smul_sinClass : Summable fun k : ℕ => ((k : ℝ) + 1)⁻¹ • sinClass k := by
   have hg : Memℓp (fun k : ℕ => √(π / 2) * ((k : ℝ) + 1)⁻¹) 2 := by
     refine memℓp_gen ?_
@@ -98,22 +117,23 @@ theorem summable_inv_smul_sinClass : Summable fun k : ℕ => ((k : ℝ) + 1)⁻�
   rw [sinClass, smul_smul, mul_comm]
   rfl
 
-/-- The initial value `∑ₖ sin (k x) / k`, `k ≥ 1`, in `L²(0, π)`. -/
+/-- The initial value $`\sum_k \sin(k x) / k`, $`k \ge 1`, in $`L^2(0, \pi)`. -/
 def sinSeries : Lp ℝ 2 (volume.restrict (intervalDomain 0 π : Set (EuclideanSpace ℝ (Fin 1)))) :=
   ∑' k : ℕ, ((k : ℝ) + 1)⁻¹ • sinClass k
 
-/-- `sinSeries` is the sum of `∑ₖ sin (k x) / k` in `L²(0, π)`. -/
+/-- {name}`sinSeries` is the sum of $`\sum_k \sin(k x) / k` in $`L^2(0, \pi)`. -/
 theorem hasSum_inv_smul_sinClass :
     HasSum (fun k : ℕ => ((k : ℝ) + 1)⁻¹ • sinClass k) sinSeries :=
   summable_inv_smul_sinClass.hasSum
 
-/-- On `(0, π)` the eigenvalues `((k + 1) π / (π - 0))²` of the sine basis are `(k + 1)²`. -/
+/-- On $`(0, \pi)` the eigenvalues $`((k + 1) \pi / (\pi - 0))^2` of the sine basis are
+$`(k + 1)^2`. -/
 private theorem sq_mul_pi_div_pi_sub_zero (k : ℕ) :
     (((k : ℝ) + 1) * π / (π - 0)) ^ 2 = ((k : ℝ) + 1) ^ 2 := by
   rw [sub_zero, mul_div_assoc, div_self Real.pi_ne_zero, mul_one]
 
-/-- The coefficients of `∑ₖ sin (k x) / k` in the orthonormal sine basis are
-`⟪eₖ, u₀⟫ = √(π / 2) / (k + 1)`. -/
+/-- The coefficients of $`\sum_k \sin(k x) / k` in the orthonormal sine basis are
+$`\langle e_k, u_0 \rangle = \sqrt{\pi / 2} / (k + 1)`. -/
 private theorem inner_sineHilbertBasis_sinSeries (k : ℕ) :
     ⟪sineHilbertBasis Real.pi_pos k, sinSeries⟫_ℝ = √(π / 2) / ((k : ℝ) + 1) := by
   have h := hasSum_inv_smul_sinClass
@@ -121,8 +141,9 @@ private theorem inner_sineHilbertBasis_sinSeries (k : ℕ) :
   rw [(sineHilbertBasis Real.pi_pos).orthonormal.inner_eq_of_hasSum h k]
   ring
 
-/-- **`∑ₖ sin (k x) / k` is not in `H¹₀(0, π)`.** Its coefficients `√(π / 2) / k` in the
-orthonormal sine basis against the eigenvalues `k²` give `∑ₖ k² (π / 2) / k² = ∞`. -/
+/-- *$`\sum_k \sin(k x) / k` is not in $`H^1_0(0, \pi)`.* Its coefficients $`\sqrt{\pi / 2} / k` in
+the orthonormal sine basis against the eigenvalues $`k^2` give
+$`\sum_k k^2 (\pi / 2) / k^2 = \infty`. -/
 theorem not_exists_value_eq_sinSeries :
     ¬∃ v : W1p0 volume (intervalDomain 0 π) 2,
       W1p.value (v : W1p volume (intervalDomain 0 π) 2) = sinSeries := by
@@ -136,10 +157,11 @@ variable {T : ℝ} {u : ℝ → W1p0 volume (intervalDomain 0 π) 2}
   {u' : ℝ → StrongDual ℝ (W1p0 volume (intervalDomain 0 π) 2)}
   {w : ℝ → Lp ℝ 2 (volume.restrict (intervalDomain 0 π : Set (EuclideanSpace ℝ (Fin 1))))}
 
-/-- **The heat flow of `∑ₖ sin (k x) / k` on `(0, π)`.** Let `u` be a weak solution of
-`∂ₜu - Δu = 0` in `(0, T) × (0, π)` with zero boundary values, integrable in time, whose
-continuous `L²(0, π)`-valued representative `w` starts at `w 0 = ∑ₖ sin (k x) / k`. Then
-`w t = ∑ₖ e^{-k² t} sin (k x) / k` in `L²(0, π)` for every `t ∈ [0, T]`. -/
+/-- *The heat flow of $`\sum_k \sin(k x) / k` on $`(0, \pi)`.* Let {lean}`u` be a weak solution of
+$`\partial_t u - \Delta u = 0` in $`(0, T) \times (0, \pi)` with zero boundary values, integrable in
+time, whose continuous $`L^2(0, \pi)`-valued representative {lean}`w` starts at
+$`w(0) = \sum_k \sin(k x) / k`. Then $`w(t) = \sum_k e^{-k^2 t} \sin(k x) / k` in $`L^2(0, \pi)` for
+every $`t \in [0, T]`. -/
 theorem hasSum_exp_div_smul_sinClass
     (hd : HasWeakLineDerivOn volume ⟨Ioo 0 T, isOpen_Ioo⟩
       (fun t => (W1p0.valueL (mu := volume) (Omega := intervalDomain 0 π) (p := 2)).gelfandDual
@@ -160,13 +182,14 @@ theorem hasSum_exp_div_smul_sinClass
     smul_smul]
   ring_nf
 
-/-- **The Dirichlet energy of the heat flow of `∑ₖ sin (k x) / k`.** For a weak solution `u` of
-`∂ₜu - Δu = 0` in `(0, T) × (0, π)` with zero boundary values, integrable in time, whose continuous
-`L²(0, π)`-valued representative starts at `∑ₖ sin (k x) / k`, for almost every `t ∈ (0, T)`
+/-- *The Dirichlet energy of the heat flow of $`\sum_k \sin(k x) / k`.* For a weak solution
+{lean}`u` of $`\partial_t u - \Delta u = 0` in $`(0, T) \times (0, \pi)` with zero boundary values,
+integrable in time, whose continuous $`L^2(0, \pi)`-valued representative starts at
+$`\sum_k \sin(k x) / k`, for almost every $`t \in (0, T)`
 
-`∫_0^π |∂ₓu(t)|² = (π / 2) ∑ₖ e^{-2 k² t}`,
+$`\int_0^\pi |\partial_x u(t)|^2 = (\pi / 2) \sum_k e^{-2 k^2 t}`,
 
-the sum running over `k ≥ 1`. -/
+the sum running over $`k \ge 1`. -/
 theorem ae_hasSum_energyFormH1_sinSeries
     (hd : HasWeakLineDerivOn volume ⟨Ioo 0 T, isOpen_Ioo⟩
       (fun t => (W1p0.valueL (mu := volume) (Omega := intervalDomain 0 π) (p := 2)).gelfandDual
@@ -188,12 +211,14 @@ theorem ae_hasSum_energyFormH1_sinSeries
     Real.sq_sqrt (by positivity)]
   field_simp
 
-/-- **The heat flow of `∑ₖ sin (k x) / k` is not continuous into `H¹₀(0, π)`.** For a weak
-solution `u` of `∂ₜu - Δu = 0` in `(0, T) × (0, π)` with zero boundary values, integrable in time,
-whose continuous `L²(0, π)`-valued representative starts at `∑ₖ sin (k x) / k`, the energy
-`∫_0^π |∂ₓu(t)|² = (π / 2) ∑ₖ e^{-2 k² t}` tends to infinity as `t ↓ 0`, outside a null set of
-times. So no representative of `u` is continuous into `H¹₀(0, π)` at `t = 0`, although the weak
-solution of `exists_hasWeakLineDerivOn_gelfandDual_sinSeries` lies in `L²(0, T; H¹₀(0, π))`. -/
+/-- *The heat flow of $`\sum_k \sin(k x) / k` is not continuous into $`H^1_0(0, \pi)`.* For a weak
+solution {lean}`u` of $`\partial_t u - \Delta u = 0` in $`(0, T) \times (0, \pi)` with zero boundary
+values, integrable in time, whose continuous $`L^2(0, \pi)`-valued representative starts at
+$`\sum_k \sin(k x) / k`, the energy
+$`\int_0^\pi |\partial_x u(t)|^2 = (\pi / 2) \sum_k e^{-2 k^2 t}` tends to infinity as
+$`t \downarrow 0`, outside a null set of times. So no representative of {lean}`u` is continuous into
+$`H^1_0(0, \pi)` at $`t = 0`, although the weak solution of
+{forward}`exists_hasWeakLineDerivOn_gelfandDual_sinSeries` lies in $`L^2(0, T; H^1_0(0, \pi))`. -/
 theorem tendsto_energyFormH1_atTop_sinSeries (hT : 0 < T)
     (hd : HasWeakLineDerivOn volume ⟨Ioo 0 T, isOpen_Ioo⟩
       (fun t => (W1p0.valueL (mu := volume) (Omega := intervalDomain 0 π) (p := 2)).gelfandDual
@@ -224,18 +249,20 @@ theorem tendsto_energyFormH1_atTop_sinSeries (hT : 0 < T)
     (inf_le_right : 𝓝[>] (0 : ℝ) ⊓ ae volume ≤ ae volume) hae'] with t h₁ h₂ h₃
   exact h₁.le.trans (sum_le_hasSum _ (fun k _ => by positivity) (h₃ h₂))
 
-/-- The zero forcing term lies in `L²(ℝ; H⁻¹(Ω))`. Stated for an arbitrary domain: on
-`intervalDomain 0 π` itself, unifying the normed structures of the dual of `H¹₀(0, π)` times out. -/
+/-- The zero forcing term lies in $`L^2(\mathbb{R}; H^{-1}(\Omega))`. Stated for an arbitrary
+domain: on {forward_lean}`intervalDomain 0 π` itself, unifying the normed structures of the dual of
+$`H^1_0(0, \pi)` times out. -/
 private theorem memLp_zero_strongDual {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
     [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)} (ν : Measure ℝ) :
     MemLp (0 : ℝ → StrongDual ℝ (W1p0 mu Omega 2)) 2 ν :=
   MemLp.zero (ε := StrongDual ℝ (W1p0 mu Omega 2))
 
-/-- **The heat flow of `∑ₖ sin (k x) / k` in the energy space.** For every `T > 0` there is a weak
-solution `u ∈ L²(0, T; H¹₀(0, π))` of `∂ₜu - Δu = 0` in `(0, T) × (0, π)` with zero boundary values,
-whose continuous `L²(0, π)`-valued representative `w` starts at `w 0 = ∑ₖ sin (k x) / k` and is
-`w t = ∑ₖ e^{-k² t} sin (k x) / k` for `t ∈ [0, T]`, and whose Dirichlet energy tends to infinity
-as `t ↓ 0`, outside a null set of times. -/
+/-- *The heat flow of $`\sum_k \sin(k x) / k` in the energy space.* For every $`T > 0` there is a
+weak solution $`u \in L^2(0, T; H^1_0(0, \pi))` of $`\partial_t u - \Delta u = 0` in
+$`(0, T) \times (0, \pi)` with zero boundary values, whose continuous $`L^2(0, \pi)`-valued
+representative $`w` starts at $`w(0) = \sum_k \sin(k x) / k` and is
+$`w(t) = \sum_k e^{-k^2 t} \sin(k x) / k` for $`t \in [0, T]`, and whose Dirichlet energy tends to
+infinity as $`t \downarrow 0`, outside a null set of times. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_sinSeries (hT : 0 < T) :
     ∃ u : ℝ → W1p0 volume (intervalDomain 0 π) 2,
     ∃ u' : ℝ → StrongDual ℝ (W1p0 volume (intervalDomain 0 π) 2),

@@ -8,15 +8,17 @@ module
 import Mathlib.GroupTheory.SpecificGroups.Alternating
 import TauCeti.GroupTheory.LeftMultipliers
 
+set_option doc.verso true
+
 /-!
 # Regression examples: left multipliers and conjugation stabilizers
 
-These examples exercise `TauCeti.GroupTheory.LeftMultipliers` on the symmetric group `S₃`:
+These examples exercise {module}`TauCeti.GroupTheory.LeftMultipliers` on the symmetric group $`S_3`:
 
-* for the identity of `S₃`, the conjugation stabilizer is the trivial centre, although every
+* for the identity of $`S_3`, the conjugation stabilizer is the trivial centre, although every
   conjugation preserves the kernel;
-* for the squaring map of `S₃`, the conjugation stabilizer is `A₃` while the left multipliers are
-  trivial, so the conjugation stabilizer can be nontrivial and proper while the multiplier
+* for the squaring map of $`S_3`, the conjugation stabilizer is $`A_3` while the left multipliers
+  are trivial, so the conjugation stabilizer can be nontrivial and proper while the multiplier
   subgroup is trivial.
 -/
 

@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Basic.Complex.Basic
 public import TauCeti.LinearAlgebra.Matrix.ColZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A one-sided matrix ideal
 
-`Matrix.colZero` is the left `Ideal` of matrices vanishing in a fixed column.
-`Matrix.not_isTwoSided_colZero` shows that over a nontrivial semiring this ideal is
+{name}`Matrix.colZero` is the left {name}`Ideal` of matrices vanishing in a fixed column.
+{name}`Matrix.not_isTwoSided_colZero` shows that over a nontrivial semiring this ideal is
 not two-sided if there is another column. In particular,
-`TauCeti.complex_not_isTwoSided_colZero` gives a one-sided ideal in the algebra of
+{forward}`TauCeti.complex_not_isTwoSided_colZero` gives a one-sided ideal in the algebra of
 two-by-two complex matrices.
 -/
 
@@ -22,7 +25,7 @@ public section
 
 namespace TauCeti
 
-/-- The unit `E₀₁` has zero first column, but `E₀₁ * E₁₀` does not. -/
+/-- The unit $`E_{01}` has zero first column, but $`E_{01} \cdot E_{10}` does not. -/
 theorem complex_single_mem_colZero_and_mul_notMem :
     Matrix.single 0 1 (1 : ℂ) ∈ Matrix.colZero (0 : Fin 2) ∧
       Matrix.single 0 1 (1 : ℂ) * Matrix.single 1 0 1 ∉ Matrix.colZero (0 : Fin 2) :=

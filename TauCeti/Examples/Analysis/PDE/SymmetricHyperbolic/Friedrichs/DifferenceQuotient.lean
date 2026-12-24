@@ -7,14 +7,19 @@ module
 
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Friedrichs.DifferenceQuotient
 import Mathlib.Algebra.Order.Sub.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the difference quotients of Friedrichs' scheme
 
-* **Constant coefficients.** For constant `Aⁱ` and `B`, the remainder is
-  `R_α = −B D₊^α v + D₊^α g` (`friedrichsRemainder_const`), the translated operator `P^{(α)}` is
-  `P`, and `D₊^α` commutes with one step of the scheme, the source becoming `D₊^α g`
-  (`fwdQuotPow_friedrichsStep_const`).
+* *Constant coefficients.* For constant $`A^i` and $`B`, the remainder is
+  $`R_{\alpha} = -B D_+^{\alpha} v + D_+^{\alpha} g`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.friedrichsRemainder_const)}`friedrichsRemainder_const`),
+  the translated operator $`P^{(\alpha)}` is $`P`, and $`D_+^{\alpha}` commutes with one step of the
+  scheme, the source becoming $`D_+^{\alpha} g`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.Examples.fwdQuotPow_friedrichsStep_const)}`fwdQuotPow_friedrichsStep_const`).
 -/
 
 public section
@@ -25,8 +30,8 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid.Examples
 
 variable {n N : ℕ}
 
-/-- **Constant coefficients.** For constant coefficients `aᵢ = Aᵢ` and `b = B`, the remainder of
-the differentiated scheme is `R_α = −B D₊^α v + D₊^α g`. -/
+/-- *Constant coefficients.* For constant coefficients $`a_i = A_i` and $`b = B`, the remainder of
+the differentiated scheme is $`R_{\alpha} = -B D_+^{\alpha} v + D_+^{\alpha} g`. -/
 theorem friedrichsRemainder_const (h : ℝ) (α : Fin n → ℕ) (A : Fin n → Matrix (Fin N) (Fin N) ℝ)
     (B : Matrix (Fin N) (Fin N) ℝ) (g v : State n N) :
     friedrichsRemainder h α (fun i _ ↦ A i) (fun _ ↦ B) g v =
@@ -39,8 +44,8 @@ theorem friedrichsRemainder_const (h : ℝ) (α : Fin n → ℕ) (A : Fin n → 
   ext j : 1
   simp [translate_apply]
 
-/-- **Constant coefficients.** For constant coefficients, `D₊^α` commutes with one step of
-Friedrichs' scheme, the source `g` becoming `D₊^α g`. -/
+/-- *Constant coefficients.* For constant coefficients, $`D_+^{\alpha}` commutes with one step of
+Friedrichs' scheme, the source {lean}`g` becoming $`D_+^{\alpha} g`. -/
 theorem fwdQuotPow_friedrichsStep_const (h k : ℝ) (α : Fin n → ℕ)
     (A : Fin n → Matrix (Fin N) (Fin N) ℝ) (B : Matrix (Fin N) (Fin N) ℝ) (g v : State n N) :
     fwdQuotPow h α (friedrichsStep h k (fun i _ ↦ A i) (fun _ ↦ B) g v) =

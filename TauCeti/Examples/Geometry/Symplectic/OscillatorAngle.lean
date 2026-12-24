@@ -11,51 +11,70 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.DarbouxChart
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.ActionAngle
 public import TauCeti.Geometry.Symplectic.Manifold.Plane
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the orientation of the angle of the harmonic oscillator
 
-On the standard symplectic plane `(ℝ², dq ∧ dp)`, the constant two-form
-`(stdSymplecticForm (V := ℝ)).constSmooth`, the oscillator `f = (q² + p²) / 2`
-(`TauCeti.oscillatorHamiltonian 1 1`) has polar coordinates of two orientations. This file shows
-that only one of them is a canonical chart, in the sense of `TauCeti.SmoothTwoForm.IsDarbouxChart`,
-with `f` as its momentum. All declarations are in the namespace
-`TauCeti.Examples.OscillatorAngle`.
+On the standard symplectic plane $`(\mathbb{R}^2, dq \land dp)`, the constant two-form
+{forward_lean (ns := TauCeti.Examples.OscillatorAngle)}`(stdSymplecticForm (V := ℝ)).constSmooth`,
+the oscillator $`f = (q^2 + p^2) / 2` ({lean}`TauCeti.oscillatorHamiltonian 1 1`) has polar
+coordinates of two orientations. This file shows that only one of them is a canonical chart, in the
+sense of {name}`TauCeti.SmoothTwoForm.IsDarbouxChart`, with $`f` as its momentum. All declarations
+are in the namespace TauCeti.Examples.OscillatorAngle.
 
-On the right half-plane `q > 0`, which contains the point `(1, 0)`, write `r = √(q² + p²)` and
-`I = f = r² / 2`.
+On the right half-plane $`q > 0`, which contains the point $`(1, 0)`, write $`r = \sqrt{q^2 + p^2}`
+and $`I = f = r^2 / 2`.
 
-* **The clockwise angle.** Let `θ ∈ (0, π)` be the angle of `(q, p)` measured clockwise from the
-  `p`-axis, so that `(q, p) = (√(2I) sin θ, √(2I) cos θ)` (`clockwiseAngle`), a real lift of the
-  oscillator angle `TauCeti.oscillatorAngle 1 1` (`coe_clockwiseAngle`). The chart
-  `(q, p) ↦ (θ, I)` (`clockwiseChart`), with target `(0, π) × (0, ∞)`, is the inverse of Tau
-  Ceti's action–angle parametrization `TauCeti.oscillatorActionAngle 1 1`
-  (`clockwiseChart_symm_apply`). Since `dθ = (p dq - q dp) / r²` and `dI = q dq + p dp`, it pulls
-  `dθ ∧ dI` back to `dq ∧ dp`: it is a Darboux chart (`isDarbouxChart_clockwiseChart`) whose
-  momentum is `f`. So `(θ, I)` is a canonical chart with `f` as its momentum, around `(1, 0)`,
-  where `(θ, I) = (π / 2, 1 / 2)` (`clockwiseChart_one_zero`), and the Hamiltonian vector field of
-  `f` is the coordinate field `∂_θ` (`mvfderiv_clockwiseChart_hamiltonianVectorField`).
-* **The counterclockwise angle.** Let `φ = π / 2 - θ ∈ (-π / 2, π / 2)` be the angle measured
-  counterclockwise from the `q`-axis, so that `(q, p) = (√(2I) cos φ, √(2I) sin φ)`
-  (`counterclockwiseAngle`), the polar angle of Mathlib's `polarCoord`
-  (`counterclockwiseAngle_eq_polarCoord_snd`). The chart `(q, p) ↦ (φ, I)`
-  (`counterclockwiseChart`) reverses the sign of the angle, so it pulls `dφ ∧ dI` back to
-  `-dq ∧ dp`: it is a Darboux chart for the negative form
-  (`isDarbouxChart_neg_counterclockwiseChart`), and therefore not for `dq ∧ dp` itself
-  (`not_isDarbouxChart_counterclockwiseChart`). Accordingly the oscillator turns the
-  plane clockwise: the Hamiltonian vector field of `f` is `-∂_φ`
-  (`mvfderiv_counterclockwiseChart_hamiltonianVectorField`), whereas a Darboux chart sends the
-  Hamiltonian vector field of its momentum to `+∂_φ`
-  (`TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd`).
+* *The clockwise angle.* Let $`\theta \in (0, \pi)` be the angle of $`(q, p)` measured clockwise
+  from the $`p`-axis, so that $`(q, p) = (\sqrt{2I} \sin \theta, \sqrt{2I} \cos \theta)`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.clockwiseAngle)}`clockwiseAngle`), a real lift
+  of the oscillator angle {lean}`TauCeti.oscillatorAngle 1 1`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.coe_clockwiseAngle)}`coe_clockwiseAngle`). The
+  chart $`(q, p) \mapsto (\theta, I)`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.clockwiseChart)}`clockwiseChart`), with target
+  $`(0, \pi) \times (0, \infty)`, is the inverse of Tau Ceti's action–angle parametrization
+  {lean}`TauCeti.oscillatorActionAngle 1 1`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.clockwiseChart_symm_apply)}`clockwiseChart_symm_apply`).
+  Since $`d\theta = (p\,dq - q\,dp) / r^2` and $`dI = q\,dq + p\,dp`, it pulls $`d\theta \land dI`
+  back to $`dq \land dp`: it is a Darboux chart
+  ({forward (full := TauCeti.Examples.OscillatorAngle.isDarbouxChart_clockwiseChart)}`isDarbouxChart_clockwiseChart`)
+  whose momentum is $`f`. So $`(\theta, I)` is a canonical chart with $`f` as its momentum, around
+  $`(1, 0)`, where $`(\theta, I) = (\pi / 2, 1 / 2)`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.clockwiseChart_one_zero)}`clockwiseChart_one_zero`),
+  and the Hamiltonian vector field of $`f` is the coordinate field $`\partial_\theta`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.mvfderiv_clockwiseChart_hamiltonianVectorField)}`mvfderiv_clockwiseChart_hamiltonianVectorField`).
+* *The counterclockwise angle.* Let $`\varphi = \pi / 2 - \theta \in (-\pi / 2, \pi / 2)` be the
+  angle measured counterclockwise from the $`q`-axis, so that
+  $`(q, p) = (\sqrt{2I} \cos \varphi, \sqrt{2I} \sin \varphi)`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.counterclockwiseAngle)}`counterclockwiseAngle`),
+  the polar angle of Mathlib's {name}`polarCoord`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.counterclockwiseAngle_eq_polarCoord_snd)}`counterclockwiseAngle_eq_polarCoord_snd`).
+  The chart $`(q, p) \mapsto (\varphi, I)`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.counterclockwiseChart)}`counterclockwiseChart`)
+  reverses the sign of the angle, so it pulls $`d\varphi \land dI` back to $`-dq \land dp`: it is a
+  Darboux chart for the negative form
+  ({forward (full := TauCeti.Examples.OscillatorAngle.isDarbouxChart_neg_counterclockwiseChart)}`isDarbouxChart_neg_counterclockwiseChart`),
+  and therefore not for $`dq \land dp` itself
+  ({forward (full := TauCeti.Examples.OscillatorAngle.not_isDarbouxChart_counterclockwiseChart)}`not_isDarbouxChart_counterclockwiseChart`).
+  Accordingly the oscillator turns the plane clockwise: the Hamiltonian vector field of $`f` is
+  $`-\partial_\varphi`
+  ({forward (full := TauCeti.Examples.OscillatorAngle.mvfderiv_counterclockwiseChart_hamiltonianVectorField)}`mvfderiv_counterclockwiseChart_hamiltonianVectorField`),
+  whereas a Darboux chart sends the Hamiltonian vector field of its momentum to $`+\partial_\varphi`
+  ({name}`TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd`).
 
-With the conventions `ι_{X_f} σ = df` and `σ = ∑ dqᵢ ∧ dpᵢ` in Darboux coordinates `(q, p)`, the
-oscillator is thus brought into the normal form of the Carathéodory–Jacobi–Lie theorem
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_castAdd_eq`) by its clockwise angle,
-and the counterclockwise angle, the more familiar polar angle, has the wrong orientation.
+With the conventions $`\iota_{X_f} \sigma = df` and $`\sigma = \sum dq_i \land dp_i` in Darboux
+coordinates $`(q, p)`, the oscillator is thus brought into the normal form of the
+Carathéodory–Jacobi–Lie theorem
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Involutive.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_castAdd_eq`)
+by its clockwise angle, and the counterclockwise angle, the more familiar polar angle, has the wrong
+orientation.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, §50 (action–angle variables of the harmonic oscillator).
 * C. Laurent-Gengoux, E. Miranda and P. Vanhaecke, *Action-angle coordinates for integrable
   systems on Poisson manifolds*, International Mathematics Research Notices 2011, Theorem 2.1.
@@ -72,16 +91,18 @@ namespace TauCeti.Examples.OscillatorAngle
 
 /-! ### The two angles of a point of the right half-plane -/
 
-/-- The angle of a point `(q, p)` of the right half-plane `q > 0` measured counterclockwise from
-the `q`-axis: the `φ ∈ (-π / 2, π / 2)` with `(q, p) = r (cos φ, sin φ)`, `r = √(q² + p²)`. -/
+/-- The angle of a point $`(q, p)` of the right half-plane $`q > 0` measured counterclockwise from
+the $`q`-axis: the $`\varphi \in (-\pi / 2, \pi / 2)` with
+$`(q, p) = r(\cos \varphi, \sin \varphi)`, $`r = \sqrt{q^2 + p^2}`. -/
 def counterclockwiseAngle (y : ℝ × ℝ) : ℝ :=
   arctan (y.2 / y.1)
 
 theorem counterclockwiseAngle_apply (y : ℝ × ℝ) : counterclockwiseAngle y = arctan (y.2 / y.1) :=
   (rfl)
 
-/-- The angle of a point `(q, p)` of the right half-plane `q > 0` measured clockwise from the
-`p`-axis: the `θ ∈ (0, π)` with `(q, p) = r (sin θ, cos θ)`, `r = √(q² + p²)`. -/
+/-- The angle of a point $`(q, p)` of the right half-plane $`q > 0` measured clockwise from the
+$`p`-axis: the $`\theta \in (0, \pi)` with $`(q, p) = r(\sin \theta, \cos \theta)`,
+$`r = \sqrt{q^2 + p^2}`. -/
 def clockwiseAngle (y : ℝ × ℝ) : ℝ :=
   π / 2 - counterclockwiseAngle y
 
@@ -96,7 +117,8 @@ theorem clockwiseAngle_mem_Ioo (y : ℝ × ℝ) : clockwiseAngle y ∈ Ioo 0 π 
   have h := counterclockwiseAngle_mem_Ioo y
   constructor <;> rw [clockwiseAngle] <;> linarith [h.1, h.2]
 
-/-- The derivative of the counterclockwise angle off the `p`-axis: `dφ = (q dp - p dq) / r²`. -/
+/-- The derivative of the counterclockwise angle off the $`p`-axis:
+$`d\varphi = (q\,dp - p\,dq) / r^2`. -/
 theorem hasFDerivAt_counterclockwiseAngle {y : ℝ × ℝ} (hy : y.1 ≠ 0) :
     HasFDerivAt counterclockwiseAngle
       ((y.1 ^ 2 + y.2 ^ 2)⁻¹ • (y.1 • snd ℝ ℝ ℝ - y.2 • fst ℝ ℝ ℝ)) y := by
@@ -109,13 +131,13 @@ theorem hasFDerivAt_counterclockwiseAngle {y : ℝ × ℝ} (hy : y.1 ≠ 0) :
     ext <;> simp [field]
   · simp [counterclockwiseAngle, div_eq_mul_inv]
 
-/-- The derivative of the clockwise angle off the `p`-axis: `dθ = (p dq - q dp) / r²`. -/
+/-- The derivative of the clockwise angle off the $`p`-axis: $`d\theta = (p\,dq - q\,dp) / r^2`. -/
 theorem hasFDerivAt_clockwiseAngle {y : ℝ × ℝ} (hy : y.1 ≠ 0) :
     HasFDerivAt clockwiseAngle
       (-((y.1 ^ 2 + y.2 ^ 2)⁻¹ • (y.1 • snd ℝ ℝ ℝ - y.2 • fst ℝ ℝ ℝ))) y :=
   (hasFDerivAt_counterclockwiseAngle hy).const_sub (π / 2)
 
-/-- For `q > 0`, `√(1 + (p / q)²) = r / q` with `r = √(q² + p²)`. -/
+/-- For $`q > 0`, $`\sqrt{1 + (p / q)^2} = r / q` with $`r = \sqrt{q^2 + p^2}`. -/
 private theorem sqrt_one_add_div_sq {y : ℝ × ℝ} (hy : 0 < y.1) :
     √(1 + (y.2 / y.1) ^ 2) = √(y.1 ^ 2 + y.2 ^ 2) / y.1 := by
   rw [show 1 + (y.2 / y.1) ^ 2 = (√(y.1 ^ 2 + y.2 ^ 2) / y.1) ^ 2 by
@@ -124,7 +146,7 @@ private theorem sqrt_one_add_div_sq {y : ℝ × ℝ} (hy : 0 < y.1) :
   exact sqrt_sq (by positivity)
 
 /-- On the right half-plane the counterclockwise angle is the angle of Mathlib's polar
-coordinates `polarCoord`, there the argument of `q + i p`. -/
+coordinates {name}`polarCoord`, there the argument of $`q + i p`. -/
 theorem counterclockwiseAngle_eq_polarCoord_snd {y : ℝ × ℝ} (hy : 0 < y.1) :
     counterclockwiseAngle y = (polarCoord y).2 := by
   have hr0 : √(y.1 ^ 2 + y.2 ^ 2) ≠ 0 := by positivity
@@ -134,8 +156,9 @@ theorem counterclockwiseAngle_eq_polarCoord_snd {y : ℝ × ℝ} (hy : 0 < y.1) 
   rw [Complex.norm_def, Complex.normSq_apply]
   simp [field, ← sq]
 
-/-- On the right half-plane, the point with clockwise angle `θ` and action `I = (q² + p²) / 2` is
-`(√(2I) sin θ, √(2I) cos θ)`: the action–angle parametrization recovers the point. -/
+/-- On the right half-plane, the point with clockwise angle $`\theta` and action
+$`I = (q^2 + p^2) / 2` is $`(\sqrt{2I} \sin \theta, \sqrt{2I} \cos \theta)`: the action–angle
+parametrization recovers the point. -/
 theorem oscillatorActionAngle_clockwiseAngle {y : ℝ × ℝ} (hy : 0 < y.1) :
     oscillatorActionAngle 1 1 (clockwiseAngle y, oscillatorHamiltonian 1 1 y) = y := by
   have hr : √(2 * oscillatorHamiltonian 1 1 y) = √(y.1 ^ 2 + y.2 ^ 2) := by
@@ -146,8 +169,8 @@ theorem oscillatorActionAngle_clockwiseAngle {y : ℝ × ℝ} (hy : 0 < y.1) :
     cos_arctan, sin_arctan, sqrt_one_add_div_sq hy, hr]
   ext <;> simp [field]
 
-/-- At a point `(√(2I) sin θ, √(2I) cos θ)` with `θ ∈ (0, π)` and `I > 0`, the clockwise angle is
-`θ`. -/
+/-- At a point $`(\sqrt{2I} \sin \theta, \sqrt{2I} \cos \theta)` with $`\theta \in (0, \pi)` and
+$`I > 0`, the clockwise angle is {lean}`θ`. -/
 theorem clockwiseAngle_oscillatorActionAngle {θ I : ℝ} (hθ : θ ∈ Ioo 0 π) (hI : 0 < I) :
     clockwiseAngle (oscillatorActionAngle 1 1 (θ, I)) = θ := by
   have hsin : 0 < sin θ := sin_pos_of_pos_of_lt_pi hθ.1 hθ.2
@@ -160,14 +183,14 @@ theorem clockwiseAngle_oscillatorActionAngle {θ I : ℝ} (hθ : θ ∈ Ioo 0 π
   rw [clockwiseAngle_apply, hcot, arctan_tan (by linarith [hθ.2]) (by linarith [hθ.1])]
   ring
 
-/-- The oscillator energy is positive off the `p`-axis. -/
+/-- The oscillator energy is positive off the $`p`-axis. -/
 private theorem oscillatorHamiltonian_pos {y : ℝ × ℝ} (hy : y.1 ≠ 0) :
     0 < oscillatorHamiltonian 1 1 y := by
   rw [oscillatorHamiltonian_apply]
   positivity
 
 /-- On the right half-plane the clockwise angle is a real lift of the oscillator angle
-`TauCeti.oscillatorAngle 1 1`, which takes values in `ℝ / 2πℤ`. -/
+{lean}`TauCeti.oscillatorAngle 1 1`, which takes values in $`\mathbb{R} / 2\pi\mathbb{Z}`. -/
 theorem coe_clockwiseAngle {y : ℝ × ℝ} (hy : 0 < y.1) :
     (clockwiseAngle y : Real.Angle) = oscillatorAngle 1 1 y := by
   conv_rhs => rw [← oscillatorActionAngle_clockwiseAngle hy]
@@ -177,8 +200,8 @@ theorem coe_clockwiseAngle {y : ℝ × ℝ} (hy : 0 < y.1) :
 
 /-! ### The clockwise chart -/
 
-/-- The first coordinate of `(√(2I) sin θ, √(2I) cos θ)` is positive for `θ ∈ (0, π)` and
-`I > 0`. -/
+/-- The first coordinate of $`(\sqrt{2I} \sin \theta, \sqrt{2I} \cos \theta)` is positive for
+$`\theta \in (0, \pi)` and $`I > 0`. -/
 private theorem oscillatorActionAngle_fst_pos {θ I : ℝ} (hθ : θ ∈ Ioo 0 π) (hI : 0 < I) :
     0 < (oscillatorActionAngle 1 1 (θ, I)).1 := by
   rw [oscillatorActionAngle_apply]
@@ -186,11 +209,12 @@ private theorem oscillatorActionAngle_fst_pos {θ I : ℝ} (hθ : θ ∈ Ioo 0 �
   simp only [mul_one, sqrt_one, div_one]
   positivity
 
-/-- The **clockwise angle–action chart** `(q, p) ↦ (θ, I)` of the oscillator, from the right
-half-plane `q > 0` onto `(0, π) × (0, ∞)`, where `θ` is the angle measured clockwise from the
-`p`-axis and `I = (q² + p²) / 2`. Its inverse is the action–angle parametrization
-`(θ, I) ↦ (√(2I) sin θ, √(2I) cos θ)` (`TauCeti.oscillatorActionAngle 1 1`). The coordinates are
-indexed by `Fin 1`, as for the Darboux charts of `TauCeti.SmoothTwoForm.IsDarbouxChart`. -/
+/-- The *clockwise angle–action chart* $`(q, p) \mapsto (\theta, I)` of the oscillator, from the
+right half-plane $`q > 0` onto $`(0, \pi) \times (0, \infty)`, where $`\theta` is the angle measured
+clockwise from the $`p`-axis and $`I = (q^2 + p^2) / 2`. Its inverse is the action–angle
+parametrization $`(\theta, I) \mapsto (\sqrt{2I} \sin \theta, \sqrt{2I} \cos \theta)`
+({lean}`TauCeti.oscillatorActionAngle 1 1`). The coordinates are indexed by {lean}`Fin 1`, as for
+the Darboux charts of {name}`TauCeti.SmoothTwoForm.IsDarbouxChart`. -/
 def clockwiseChart : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, (Fin 1 → ℝ) × (Fin 1 → ℝ)) (ℝ × ℝ)
     ((Fin 1 → ℝ) × (Fin 1 → ℝ)) ∞ where
   toFun y := (fun _ ↦ clockwiseAngle y, fun _ ↦ oscillatorHamiltonian 1 1 y)
@@ -233,23 +257,23 @@ theorem mem_clockwiseChart_target {z : (Fin 1 → ℝ) × (Fin 1 → ℝ)} :
     z ∈ clockwiseChart.target ↔ z.1 0 ∈ Ioo 0 π ∧ 0 < z.2 0 :=
   Iff.rfl
 
-/-- The clockwise chart sends `(1, 0)` to `(θ, I) = (π / 2, 1 / 2)`. -/
+/-- The clockwise chart sends $`(1, 0)` to $`(\theta, I) = (\pi / 2, 1 / 2)`. -/
 theorem clockwiseChart_one_zero :
     clockwiseChart (1, 0) = (fun _ ↦ π / 2, fun _ ↦ 1 / 2) := by
   simp [clockwiseAngle_apply, oscillatorHamiltonian_apply]
 
-/-- The momentum of the clockwise chart is the oscillator energy `f = (q² + p²) / 2`. -/
+/-- The momentum of the clockwise chart is the oscillator energy $`f = (q^2 + p^2) / 2`. -/
 theorem eqOn_oscillatorHamiltonian_clockwiseChart :
     EqOn (oscillatorHamiltonian 1 1) (fun y ↦ (clockwiseChart y).2 0) clockwiseChart.source :=
   fun _ _ ↦ rfl
 
-/-- The derivative of the oscillator energy is `dI = q dq + p dp`. -/
+/-- The derivative of the oscillator energy is $`dI = q\,dq + p\,dp`. -/
 private theorem hasFDerivAt_oscillatorHamiltonian_one (y : ℝ × ℝ) :
     HasFDerivAt (oscillatorHamiltonian 1 1) (y.1 • fst ℝ ℝ ℝ + y.2 • snd ℝ ℝ ℝ) y := by
   simpa using hasFDerivAt_oscillatorHamiltonian 1 1 y
 
-/-- The differential of an angle–action chart `(q, p) ↦ (α, I)` whose angle `α` has derivative
-`L` at `y`: `(dα, dI) = (L, q dq + p dp)`. -/
+/-- The differential of an angle–action chart $`(q, p) \mapsto (\alpha, I)` whose angle {lean}`α`
+has derivative {lean}`L` at {lean}`y`: $`(d\alpha, dI) = (L, q\,dq + p\,dp)`. -/
 private theorem mvfderiv_angleChart_apply {α : ℝ × ℝ → ℝ} {L : ℝ × ℝ →L[ℝ] ℝ} {y : ℝ × ℝ}
     (hα : HasFDerivAt α L y) (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) y) :
     mvfderiv 𝓘(ℝ, ℝ × ℝ)
@@ -264,7 +288,8 @@ private theorem mvfderiv_angleChart_apply {α : ℝ × ℝ → ℝ} {L : ℝ × 
   all_goals simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.pi_apply, add_apply,
     smul_apply, coe_fst', coe_snd', smul_eq_mul]
 
-/-- The differential of the clockwise chart: `(dθ, dI) = ((p dq - q dp) / r², q dq + p dp)`. -/
+/-- The differential of the clockwise chart:
+$`(d\theta, dI) = ((p\,dq - q\,dp) / r^2, q\,dq + p\,dp)`. -/
 theorem mvfderiv_clockwiseChart_apply {y : ℝ × ℝ} (hy : 0 < y.1)
     (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) y) :
     mvfderiv 𝓘(ℝ, ℝ × ℝ) clockwiseChart y v =
@@ -277,8 +302,8 @@ theorem mvfderiv_clockwiseChart_apply {y : ℝ × ℝ} (hy : 0 < y.1)
   simp only [neg_apply, smul_apply, sub_apply, coe_fst', coe_snd', smul_eq_mul]
   ring
 
-/-- **The clockwise angle–action chart is a Darboux chart.** It pulls `dθ ∧ dI` back to
-`dq ∧ dp` on the right half-plane. -/
+/-- *The clockwise angle–action chart is a Darboux chart.* It pulls $`d\theta \land dI` back to
+$`dq \land dp` on the right half-plane. -/
 theorem isDarbouxChart_clockwiseChart :
     (stdSymplecticForm (V := ℝ)).constSmooth.IsDarbouxChart clockwiseChart where
   eval₂_eq y hy v w := by
@@ -290,9 +315,9 @@ theorem isDarbouxChart_clockwiseChart :
     field_simp
     ring
 
-/-- **The oscillator flow in the clockwise chart.** The Hamiltonian vector field of
-`f = (q² + p²) / 2` is the coordinate field `∂_θ` of the clockwise chart, since `f` is its
-momentum. -/
+/-- *The oscillator flow in the clockwise chart.* The Hamiltonian vector field of
+$`f = (q^2 + p^2) / 2` is the coordinate field $`\partial_\theta` of the clockwise chart, since $`f`
+is its momentum. -/
 theorem mvfderiv_clockwiseChart_hamiltonianVectorField {y : ℝ × ℝ} (hy : 0 < y.1) :
     mvfderiv 𝓘(ℝ, ℝ × ℝ) clockwiseChart y
         ((stdSymplecticForm (V := ℝ)).constSmooth.hamiltonianVectorField
@@ -303,17 +328,17 @@ theorem mvfderiv_clockwiseChart_hamiltonianVectorField {y : ℝ × ℝ} (hy : 0 
 
 /-! ### The counterclockwise chart -/
 
-/-- The clockwise angle `π / 2 - φ` of a counterclockwise angle `φ ∈ (-π / 2, π / 2)` lies in
-`(0, π)`. -/
+/-- The clockwise angle $`\pi / 2 - \varphi` of a counterclockwise angle
+$`\varphi \in (-\pi / 2, \pi / 2)` lies in $`(0, \pi)`. -/
 private theorem pi_div_two_sub_mem_Ioo {φ : ℝ} (hφ : φ ∈ Ioo (-(π / 2)) (π / 2)) :
     π / 2 - φ ∈ Ioo 0 π :=
   ⟨by linarith [hφ.2], by linarith [hφ.1, pi_pos]⟩
 
-/-- The **counterclockwise angle–action chart** `(q, p) ↦ (φ, I)` of the oscillator, from the
-right half-plane `q > 0` onto `(-π / 2, π / 2) × (0, ∞)`, where `φ` is the angle measured
-counterclockwise from the `q`-axis and `I = (q² + p²) / 2`. Its inverse is
-`(φ, I) ↦ (√(2I) cos φ, √(2I) sin φ)`, the action–angle parametrization at the clockwise angle
-`π / 2 - φ`. -/
+/-- The *counterclockwise angle–action chart* $`(q, p) \mapsto (\varphi, I)` of the oscillator, from
+the right half-plane $`q > 0` onto $`(-\pi / 2, \pi / 2) \times (0, \infty)`, where $`\varphi` is
+the angle measured counterclockwise from the $`q`-axis and $`I = (q^2 + p^2) / 2`. Its inverse is
+$`(\varphi, I) \mapsto (\sqrt{2I} \cos \varphi, \sqrt{2I} \sin \varphi)`, the action–angle
+parametrization at the clockwise angle $`\pi / 2 - \varphi`. -/
 def counterclockwiseChart :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, (Fin 1 → ℝ) × (Fin 1 → ℝ)) (ℝ × ℝ)
       ((Fin 1 → ℝ) × (Fin 1 → ℝ)) ∞ where
@@ -352,7 +377,7 @@ theorem counterclockwiseChart_apply (y : ℝ × ℝ) :
   (rfl)
 
 /-- The inverse of the counterclockwise chart is the action–angle parametrization at the
-clockwise angle `π / 2 - φ`. -/
+clockwise angle $`\pi / 2 - \varphi`. -/
 @[simp]
 theorem counterclockwiseChart_symm_apply (z : (Fin 1 → ℝ) × (Fin 1 → ℝ)) :
     counterclockwiseChart.toPartialEquiv.symm z =
@@ -369,14 +394,14 @@ theorem mem_counterclockwiseChart_target {z : (Fin 1 → ℝ) × (Fin 1 → ℝ)
     z ∈ counterclockwiseChart.target ↔ z.1 0 ∈ Ioo (-(π / 2)) (π / 2) ∧ 0 < z.2 0 :=
   Iff.rfl
 
-/-- The momentum of the counterclockwise chart is the oscillator energy `f = (q² + p²) / 2`. -/
+/-- The momentum of the counterclockwise chart is the oscillator energy $`f = (q^2 + p^2) / 2`. -/
 theorem eqOn_oscillatorHamiltonian_counterclockwiseChart :
     EqOn (oscillatorHamiltonian 1 1) (fun y ↦ (counterclockwiseChart y).2 0)
       counterclockwiseChart.source :=
   fun _ _ ↦ rfl
 
 /-- The differential of the counterclockwise chart:
-`(dφ, dI) = ((q dp - p dq) / r², q dq + p dp)`. -/
+$`(d\varphi, dI) = ((q\,dp - p\,dq) / r^2, q\,dq + p\,dp)`. -/
 theorem mvfderiv_counterclockwiseChart_apply {y : ℝ × ℝ} (hy : 0 < y.1)
     (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) y) :
     mvfderiv 𝓘(ℝ, ℝ × ℝ) counterclockwiseChart y v =
@@ -389,8 +414,9 @@ theorem mvfderiv_counterclockwiseChart_apply {y : ℝ × ℝ} (hy : 0 < y.1)
   simp only [smul_apply, sub_apply, coe_fst', coe_snd', smul_eq_mul]
   ring
 
-/-- **The counterclockwise chart is a Darboux chart of `-dq ∧ dp`.** It pulls `dφ ∧ dI` back to
-`-dq ∧ dp` on the right half-plane: `dq ∧ dp = -dφ ∧ dI`. -/
+/-- *The counterclockwise chart is a Darboux chart of $`-dq \land dp`.* It pulls
+$`d\varphi \land dI` back to $`-dq \land dp` on the right half-plane:
+$`dq \land dp = -d\varphi \land dI`. -/
 theorem isDarbouxChart_neg_counterclockwiseChart :
     (-(stdSymplecticForm (V := ℝ)).constSmooth).IsDarbouxChart counterclockwiseChart where
   eval₂_eq y hy v w := by
@@ -402,8 +428,8 @@ theorem isDarbouxChart_neg_counterclockwiseChart :
     field_simp
     ring
 
-/-- **The counterclockwise angle–action chart is not canonical.** It is not a Darboux chart of
-`dq ∧ dp`, as it is one of `-dq ∧ dp`. -/
+/-- *The counterclockwise angle–action chart is not canonical.* It is not a Darboux chart of
+$`dq \land dp`, as it is one of $`-dq \land dp`. -/
 theorem not_isDarbouxChart_counterclockwiseChart :
     ¬(stdSymplecticForm (V := ℝ)).constSmooth.IsDarbouxChart counterclockwiseChart := by
   intro h
@@ -419,9 +445,10 @@ theorem not_isDarbouxChart_counterclockwiseChart :
   have h₀ := key (1, 0) (mem_counterclockwiseChart_source.2 one_pos) (1, 0) (0, 1)
   norm_num at h₀
 
-/-- **The oscillator flow in the counterclockwise chart.** The Hamiltonian vector field of
-`f = (q² + p²) / 2` is `-∂_φ`: the oscillator decreases the counterclockwise angle, whereas a
-Darboux chart sends the Hamiltonian vector field of its momentum to `+∂_φ`. -/
+/-- *The oscillator flow in the counterclockwise chart.* The Hamiltonian vector field of
+$`f = (q^2 + p^2) / 2` is $`-\partial_\varphi`: the oscillator decreases the counterclockwise angle,
+whereas a Darboux chart sends the Hamiltonian vector field of its momentum to $`+\partial_\varphi`.
+-/
 theorem mvfderiv_counterclockwiseChart_hamiltonianVectorField {y : ℝ × ℝ} (hy : 0 < y.1) :
     mvfderiv 𝓘(ℝ, ℝ × ℝ) counterclockwiseChart y
         ((stdSymplecticForm (V := ℝ)).constSmooth.hamiltonianVectorField

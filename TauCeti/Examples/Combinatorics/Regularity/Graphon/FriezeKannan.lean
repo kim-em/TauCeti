@@ -7,22 +7,29 @@ module
 
 import TauCeti.Combinatorics.Regularity.Graphon.FriezeKannan
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: finite and analytic Frieze–Kannan weak regularity
 
-These downstream examples exercise the public comparison between finite `cutDiscrepancy` weak
-regularity and analytic `cutNorm` / `cutDist` weak regularity for `finiteGraphGraphon`:
+These downstream examples exercise the public comparison between finite
+{name}`SimpleGraph.cutDiscrepancy` weak regularity and analytic
+{name}`TauCeti.DenseGraphLimits.cutNorm` / {name}`TauCeti.DenseGraphLimits.cutDist` weak regularity
+for {name}`TauCeti.DenseGraphLimits.finiteGraphGraphon`:
 
-* At `ε = 3 / 4`, `1 / ε² = 16 / 9` is non-integral with ceiling `2`, so every graph on `Fin m`
-  (`0 < m`) admits a `stepGraphonOfFinpartition` approximation with at most `4 ^ 2 = 16` parts and
-  cut distance at most `3 / 4`.
-* Refining an initial vertex partition `P₀` preserves cell boundaries on the unit interval through
-  `SimpleGraph.frieze_kannan_cellPartition_refining`.
-* On a nonempty finite vertex type `V`, `Fintype.equivFin V` transports the weak-regularity bound
-  through `SimpleGraph.frieze_kannan_cellPartition_comap_symm`, without `[DecidableRel G.Adj]`.
-* On the empty host `Fin 0`, `SimpleGraph.frieze_kannan_cutDiscrepancy` still applies directly for
-  every `ε > 0`.
+* At $`\varepsilon = 3 / 4`, $`1 / \varepsilon^2 = 16 / 9` is non-integral with ceiling $`2`, so
+  every graph on {forward_lean}`Fin m` ($`0 < m`) admits a
+  {name}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition` approximation with at most $`4^2 = 16`
+  parts and cut distance at most $`3 / 4`.
+* Refining an initial vertex partition $`P_0` preserves cell boundaries on the unit interval through
+  {name}`SimpleGraph.frieze_kannan_cellPartition_refining`.
+* On a nonempty finite vertex type $`V`, {name}`Fintype.equivFin` applied to $`V` transports the
+  weak-regularity bound through {name}`SimpleGraph.frieze_kannan_cellPartition_comap_symm`, without
+  a {name}`DecidableRel` instance for the adjacency relation {name}`SimpleGraph.Adj`.
+* On the empty host {lean}`Fin 0`, {name}`SimpleGraph.frieze_kannan_cutDiscrepancy` still applies
+  directly for every $`\varepsilon > 0`.
 -/
 
 open Finset MeasureTheory

@@ -7,26 +7,34 @@ module
 
 public import TauCeti.Examples.Analysis.Normed.Lp.Diagonal.HarmonicDiagonal
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A weak pairing on `ℓ²`
+# A weak pairing on $`\mathcal{l}^2`
 
-On real `ℓ²`, the constant pairing `g(u, v) = Σ_{n ≥ 0} u_n v_n / (n + 1)²` is a continuous,
-symmetric and positive-definite bilinear form, hence nondegenerate, but its flat map `u ↦ g(u, ·)`
-into the continuous dual is not a continuous linear isomorphism: the images of the standard unit
-vectors `e_n` have dual norms at most `1 / (n + 1)`, which tend to zero while `‖e_n‖ = 1`. A
-constant metric with this value is therefore a weak metric, nondegenerate without being strong.
+On real $`\mathcal{l}^2`, the constant pairing $`g(u, v) = \Sigma_{n \ge 0} u_n v_n / (n + 1)^2` is
+a continuous, symmetric and positive-definite bilinear form, hence nondegenerate, but its flat map
+$`u \mapsto g(u, \cdot)` into the continuous dual is not a continuous linear isomorphism: the images
+of the standard unit vectors $`e_n` have dual norms at most $`1 / (n + 1)`, which tend to zero while
+$`\|e_n\| = 1`. A constant metric with this value is therefore a weak metric, nondegenerate without
+being strong.
 
-The pairing is `⟪D u, D v⟫` for the diagonal operator `D = ⊕_n (n + 1)⁻¹`, the operator
-`TauCeti.Examples.HarmonicDiagonal.j ℝ` on `TauCeti.Examples.HarmonicDiagonal.L2 ℝ`.
+The pairing is $`\langle D u, D v \rangle` for the diagonal operator
+$`D = \bigoplus_n (n + 1)^{-1}`, the operator {lean}`TauCeti.Examples.HarmonicDiagonal.j ℝ` on
+{lean}`TauCeti.Examples.HarmonicDiagonal.L2 ℝ`.
 
 ## Main results
 
-* `TauCeti.Examples.WeakPairing.weakPairing_apply`: `g(u, v) = Σ' n, u_n v_n / (n + 1)²`.
-* `TauCeti.Examples.WeakPairing.isSymm_weakPairing`, `posDef_weakPairing`,
-  `nondegenerate_weakPairing`: `g` is symmetric, positive definite and nondegenerate.
-* `TauCeti.Examples.WeakPairing.not_isInvertible_weakPairing`: the flat map of `g` is not a
-  continuous linear isomorphism onto the continuous dual.
+* {forward}`TauCeti.Examples.WeakPairing.weakPairing_apply`:
+  $`g(u, v) = \Sigma' n, u_n v_n / (n + 1)^2`.
+* {forward}`TauCeti.Examples.WeakPairing.isSymm_weakPairing`,
+  {forward (full := TauCeti.Examples.WeakPairing.posDef_weakPairing)}`posDef_weakPairing`,
+  {forward (full := TauCeti.Examples.WeakPairing.nondegenerate_weakPairing)}`nondegenerate_weakPairing`:
+  $`g` is symmetric, positive definite and nondegenerate.
+* {forward}`TauCeti.Examples.WeakPairing.not_isInvertible_weakPairing`: the flat map of $`g` is not
+  a continuous linear isomorphism onto the continuous dual.
 -/
 
 public section
@@ -39,15 +47,16 @@ namespace TauCeti.Examples.WeakPairing
 
 open HarmonicDiagonal
 
-/-- The weak pairing `g(u, v) = ⟪D u, D v⟫ = Σ u_n v_n / (n + 1)²` on `ℓ²`. -/
+/-- The weak pairing $`g(u, v) = \langle D u, D v \rangle = \sum u_n v_n / (n + 1)^2` on
+$`\mathcal{l}^2`. -/
 def weakPairing : L2 ℝ →L[ℝ] L2 ℝ →L[ℝ] ℝ :=
   (innerSL ℝ : L2 ℝ →L[ℝ] L2 ℝ →L[ℝ] ℝ).bilinearComp (j ℝ) (j ℝ)
 
-/-- The weak pairing is the inner product of the images under `D`. -/
+/-- The weak pairing is the inner product of the images under $`D`. -/
 theorem weakPairing_apply_eq_inner (u v : L2 ℝ) : weakPairing u v = ⟪j ℝ u, j ℝ v⟫_ℝ := by
   simp only [weakPairing, ContinuousLinearMap.bilinearComp_apply, innerSL_apply_apply]
 
-/-- The weak pairing in coordinates: `g(u, v) = Σ' n, u_n v_n / (n + 1)²`. -/
+/-- The weak pairing in coordinates: $`g(u, v) = \Sigma' n, u_n v_n / (n + 1)^2`. -/
 theorem weakPairing_apply (u v : L2 ℝ) :
     weakPairing u v = ∑' n : ℕ, u n * v n / ((n : ℝ) + 1) ^ 2 := by
   rw [weakPairing_apply_eq_inner, lp.inner_eq_tsum]
@@ -71,7 +80,7 @@ theorem nondegenerate_weakPairing : weakPairing.toBilinForm.Nondegenerate :=
   isSymm_weakPairing.isRefl.nondegenerate_iff_separatingLeft.2
     (LinearMap.BilinForm.separatingLeft_of_anisotropic posDef_weakPairing.anisotropic)
 
-/-- The flat map sends the unit vector `e_n` to a covector of norm at most `1 / (n + 1)`. -/
+/-- The flat map sends the unit vector $`e_n` to a covector of norm at most $`1 / (n + 1)`. -/
 theorem norm_weakPairing_single_le (n : ℕ) :
     ‖weakPairing (lp.single 2 n 1)‖ ≤ ((n : ℝ) + 1)⁻¹ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -81,7 +90,7 @@ theorem norm_weakPairing_single_le (n : ℕ) :
   gcongr
   exact norm_j_le v
 
-/-- The flat map of the weak pairing on `ℓ²` is not a continuous linear isomorphism
+/-- The flat map of the weak pairing on $`\mathcal{l}^2` is not a continuous linear isomorphism
 onto the continuous dual, although the pairing is positive definite. -/
 theorem not_isInvertible_weakPairing : ¬weakPairing.IsInvertible := by
   intro h

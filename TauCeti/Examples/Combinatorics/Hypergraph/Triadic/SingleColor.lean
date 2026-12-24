@@ -7,23 +7,28 @@ module
 
 import TauCeti.Combinatorics.Hypergraph.Triadic.SingleColor
 
+set_option doc.verso true
+
 /-!
 # Regression examples for strong regular approximations over a single pair color
 
-These downstream examples check the calibration of `IsStrongRegularApproximation3` through the
-public API of the complexes `TriadicComplex3.ofFinpartition`.
+These downstream examples check the calibration of
+{name (full := TauCeti.Colored3Graph.IsStrongRegularApproximation3)}`IsStrongRegularApproximation3`
+through the public API of the complexes
+{name (full := TauCeti.TriadicComplex3.ofFinpartition)}`TriadicComplex3.ofFinpartition`.
 
 * With one vertex cell and one pair color there is a single polyad, its support is all
-  `n (n - 1) (n - 2)` injective triples, the complexity is `3`, and for `f > 0` the lower
-  skeleton is regular at `f` exactly when `n = 1` or `n > 1 / f`.
+  $`n (n - 1) (n - 2)` injective triples, the complexity is $`3`, and for $`f > 0` the lower
+  skeleton is regular at $`f` exactly when $`n = 1` or $`n > 1 / f`.
 * Over any partition, distinct cells of the constant pair coloring form regular pairs at every
   positive parameter: a test of the pairs of distinct cells alone accepts every partition, so the
   diagonal tests carry the regularity condition.
-* A bound `B` with the property of `Colored3Graph.exists_strong_regular_approximation3`, asking for
-  `t₀` equitable cells, satisfies `t₀ ≤ B` as soon as the palette is nonempty, and the empty host
-  carries no complex with a positive number of controlled cells. So no version of the theorem
-  without a large-host hypothesis holds.
-* For a schedule at least one, `B = t₀³ + t₀ + 1` is such a bound.
+* A bound $`B` with the property of
+  {name (full := TauCeti.Colored3Graph.exists_strong_regular_approximation3)}`Colored3Graph.exists_strong_regular_approximation3`,
+  asking for $`t_0` equitable cells, satisfies $`t_0 \le B` as soon as the palette is nonempty, and
+  the empty host carries no complex with a positive number of controlled cells. So no version of the
+  theorem without a large-host hypothesis holds.
+* For a schedule at least one, $`B = t_0^3 + t_0 + 1` is such a bound.
 -/
 
 open Finset

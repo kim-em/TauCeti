@@ -9,13 +9,15 @@ public import TauCeti.GroupTheory.DoubleCoset.TransitionCheck
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # A checked two-cell cover in the symmetric group on three letters
 
-The stabilizer of `0` in `S₃` has normal forms `1` and `(1 2)`. Eight correction triples
-certify all signed transitions between its two double cosets, represented by `1` and `(0 1)`.
+The stabilizer of $`0` in $`S_3` has normal forms $`1` and $`(1\ 2)`. Eight correction triples
+certify all signed transitions between its two double cosets, represented by $`1` and $`(0\ 1)`.
 The inverse transitions reuse the same triples because the generators are involutions.
-The accepted check gives finite index and the bound `1 + 2 = 3`, without using the ambient
+The accepted check gives finite index and the bound $`1 + 2 = 3`, without using the ambient
 order as an input. Replacing the corrections by identity triples makes the check fail.
 -/
 
@@ -30,10 +32,10 @@ namespace TauCeti.Examples.DoubleCosetTransition
 abbrev H : Subgroup (Perm (Fin 3)) :=
   MulAction.stabilizer (Perm (Fin 3)) (0 : Fin 3)
 
-/-- The adjacent transpositions generating `S₃`. -/
+/-- The adjacent transpositions generating $`S_3`. -/
 def generators (i : Fin 2) : Perm (Fin 3) := swap i.castSucc i.succ
 
-/-- The identity cell and the cell of `(0 1)`. -/
+/-- The identity cell and the cell of $`(0\ 1)`. -/
 def representatives (i : Fin 2) : Perm (Fin 3) :=
   if i = 0 then 1 else generators 0
 
@@ -41,8 +43,8 @@ def representatives (i : Fin 2) : Perm (Fin 3) :=
 def normalForm (i : Fin 2) : H :=
   if i = 0 then 1 else ⟨swap 1 2, by decide⟩
 
-/-- The correction indices `(l, j, r)` for each generator, subgroup normal form and source cell.
-Both factors indexed by `l` and `r` are evaluated in the subgroup normal form. -/
+/-- The correction indices $`(l, j, r)` for each generator, subgroup normal form and source cell.
+Both factors indexed by $`l` and $`r` are evaluated in the subgroup normal form. -/
 def correctionIndices (s t i : Fin 2) : Fin 2 × Fin 2 × Fin 2 :=
   if s = 0 then
     if t = 0 then

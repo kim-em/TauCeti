@@ -10,18 +10,20 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.LinearAlgebra.BilinearForm.CausalCharacter
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 
+set_option doc.verso true
+
 /-!
 # Signatures and causal characters: checks
 
 These examples check the signature algebra and the causal characters of real bilinear forms:
 
-* orthogonal sums of signatures `(2, 1)` and `(1, 2)` have signature `(3, 3)`, and multiplication
-  by `−1` exchanges the two indices of inertia;
-* for `diag(−1, −1, 1)` on `ℝ³`, `e₀` is timelike, `e₀ + e₂` is null, `e₂` and `0` are
-  spacelike, and `0` is not causal;
-* the form `x₁y₂ + x₂y₁` on `ℝ²` takes the values `−1` and `1` on the orthogonal vectors
-  `(e₁ − e₂)/√2` and `(e₁ + e₂)/√2`, and has signature `(1, 1)`, although the diagonal of its
-  standard Gram matrix vanishes.
+* orthogonal sums of signatures $`(2, 1)` and $`(1, 2)` have signature $`(3, 3)`, and multiplication
+  by $`-1` exchanges the two indices of inertia;
+* for $`\operatorname{diag}(-1, -1, 1)` on $`\mathbb{R}^3`, $`e_0` is timelike, $`e_0 + e_2` is
+  null, $`e_2` and $`0` are spacelike, and $`0` is not causal;
+* the form $`x_1y_2 + x_2y_1` on $`\mathbb{R}^2` takes the values $`-1` and $`1` on the orthogonal
+  vectors $`(e_1 - e_2)/\sqrt{2}` and $`(e_1 + e_2)/\sqrt{2}`, and has signature $`(1, 1)`, although
+  the diagonal of its standard Gram matrix vanishes.
 -/
 
 public noncomputable section
@@ -42,7 +44,7 @@ example {M : Type*} [AddCommGroup M] [Module ℝ M] (Q : QuadraticForm ℝ M) :
     sigPos ((-1 : ℝ) • Q) = sigNeg Q ∧ sigNeg ((-1 : ℝ) • Q) = sigPos Q := by
   simp
 
-/-- The form `diag(−1, −1, 1)` on `ℝ³`. -/
+/-- The form $`\operatorname{diag}(-1, -1, 1)` on $`\mathbb{R}^3`. -/
 abbrev diagForm : LinearMap.BilinForm ℝ (Fin 3 → ℝ) :=
   Matrix.toBilin' (Matrix.diagonal ![-1, -1, 1])
 
@@ -66,7 +68,7 @@ example :
   · rw [diagForm_apply]
     norm_num
 
-/-- The form `x₁y₂ + x₂y₁` on `ℝ²`. -/
+/-- The form $`x_1y_2 + x_2y_1` on $`\mathbb{R}^2`. -/
 abbrev hypForm : LinearMap.BilinForm ℝ (Fin 2 → ℝ) :=
   Matrix.toBilin' !![0, 1; 1, 0]
 

@@ -15,21 +15,27 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import TauCeti.Examples.Dynamics.TwistMap.OpenStrip.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for exact maps of the strip
 
-For the primitive `λ = y dx` of the area form on the plane, with period `1`:
+For the primitive $`\lambda = y\,dx` of the area form on the plane, with period $`1`:
 
-* the shear `(x, y) ↦ (x + y, y)` is exact, with `S = y²/2`: `F*(y dx) − y dx = y dy`;
-* the shifted shear `(x, y) ↦ (x + y, y + c)` with `c ≠ 0` is a monotone twist map preserving
-  Lebesgue measure, and it is not exact: `F*(y dx) − y dx = (y + c)(dx + dy) − y dx` has
-  `dx`-coefficient `c` along `y = 0`, the flux of `F`. Area preservation alone does not imply
-  exactness on the open strip.
-* the standard map `(x, y) ↦ (x + y + ε sin 2πx, y + ε sin 2πx)` is exact for every `ε`: with
-  `Y = y + ε sin 2πx`, `F*(y dx) − y dx = ε sin(2πx) dx + d(Y²/2)`, and since
-  `∫₀¹ ε sin 2πx dx = 0` this is `dS` for the periodic `S = −ε cos(2πx)/(2π) + Y²/2`
-  (`isExactForPrimitive_standardMap`).
+* the shear $`(x, y) \mapsto (x + y, y)` is exact, with $`S = y^2/2`:
+  $`F\cdot(y(dx)) - y(dx) = y(dy)`;
+* the shifted shear $`(x, y) \mapsto (x + y, y + c)` with $`c \ne 0` is a monotone twist map
+  preserving Lebesgue measure, and it is not exact:
+  $`F\cdot(y(dx)) - y(dx) = (y + c)(dx + dy) - y(dx)` has $`dx`-coefficient $`c` along $`y = 0`, the
+  flux of $`F`. Area preservation alone does not imply exactness on the open strip.
+* the standard map $`(x, y) \mapsto (x + y + \varepsilon \sin 2\pi x, y + \varepsilon \sin 2\pi x)`
+  is exact for every $`\varepsilon`: with $`Y = y + \varepsilon \sin 2\pi x`,
+  $`F^*(y\,dx) - y\,dx = \varepsilon \sin(2\pi x)\,dx + d(Y^2/2)`, and since
+  $`\int_0^1 \varepsilon \sin 2\pi x\,dx = 0` this is $`dS` for the periodic
+  $`S = -\varepsilon \cos(2\pi x)/(2\pi) + Y^2/2`
+  ({forward (full := TauCeti.Examples.ExactTwistMap.isExactForPrimitive_standardMap)}`isExactForPrimitive_standardMap`).
 -/
 
 open Set MeasureTheory
@@ -38,8 +44,8 @@ public noncomputable section
 
 namespace TauCeti.Examples.ExactTwistMap
 
-/-- The shifted shear `(x, y) ↦ (x + y, y + c)` of the plane, with inverse
-`(x, y) ↦ (x − y + c, y − c)`. -/
+/-- The shifted shear $`(x, y) \mapsto (x + y, y + c)` of the plane, with inverse
+$`(x, y) \mapsto (x - y + c, y - c)`. -/
 def shiftedShear (c : ℝ) : ℝ × ℝ ≃ₜ ℝ × ℝ where
   toFun p := (p.1 + p.2, p.2 + c)
   invFun p := (p.1 - p.2 + c, p.2 - c)
@@ -66,7 +72,7 @@ theorem coe_shiftedShear_symm (c : ℝ) :
     ⇑(shiftedShear c).symm = fun p => (p.1 - p.2 + c, p.2 - c) :=
   funext (shiftedShear_symm_apply c)
 
-/-- The derivative of the shifted shear is `(u, v) ↦ (u + v, v)`. -/
+/-- The derivative of the shifted shear is $`(u, v) \mapsto (u + v, v)`. -/
 theorem hasFDerivAt_shiftedShear (c : ℝ) (p : ℝ × ℝ) :
     HasFDerivAt (shiftedShear c) ((ContinuousLinearMap.fst ℝ ℝ ℝ +
       ContinuousLinearMap.snd ℝ ℝ ℝ).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)) p := by
@@ -77,14 +83,14 @@ theorem hasFDerivAt_shiftedShear (c : ℝ) (p : ℝ × ℝ) :
   rw [coe_shiftedShear]
   exact (hfst.add hsnd).prodMk (hsnd.add_const c)
 
-/-- The first component of the derivative of the shifted shear is `dx + dy`. -/
+/-- The first component of the derivative of the shifted shear is $`dx + dy`. -/
 theorem fst_comp_fderiv_shiftedShear (c : ℝ) (p : ℝ × ℝ) :
     (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (fderiv ℝ (shiftedShear c) p) =
       ContinuousLinearMap.fst ℝ ℝ ℝ + ContinuousLinearMap.snd ℝ ℝ ℝ := by
   rw [(hasFDerivAt_shiftedShear c p).fderiv]
   exact ContinuousLinearMap.fst_comp_prod _ _
 
-/-- The shifted shear is a monotone twist map of the plane with period `1`. -/
+/-- The shifted shear is a monotone twist map of the plane with period $`1`. -/
 theorem isMonotoneTwistMap_shiftedShear (c : ℝ) :
     IsMonotoneTwistMap 1 univ (shiftedShear c).toOpenPartialHomeomorph := by
   have hs : ContDiff ℝ 1 (shiftedShear c) := by
@@ -135,8 +141,8 @@ theorem measurePreserving_shiftedShear (c : ℝ) :
   funext p
   simp
 
-/-- For the shear `F(x, y) = (x + y, y)`, `S = y²/2` is a primitive of `F*(y dx) − y dx = y dy`:
-`dS_p = (F p)₂ (dF_p)₁ − p₂ dx`. -/
+/-- For the shear $`F(x, y) = (x + y, y)`, $`S = y^2/2` is a primitive of
+$`F\cdot(y(dx)) - y(dx) = y(dy)`: $`dS_p = (F(p))_2 (dF_p)_1 - p_2\,dx`. -/
 theorem hasFDerivAt_primitive_shiftedShear_zero (p : ℝ × ℝ) :
     HasFDerivAt (fun p : ℝ × ℝ => p.2 ^ 2 / 2) ((shiftedShear 0 p).2 •
       (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (fderiv ℝ (shiftedShear 0) p) -
@@ -167,8 +173,8 @@ example {c : ℝ} (hc : c ≠ 0) :
   rw [h1, shiftedShear_apply]
   simp
 
-/-- The standard map is exact for `λ = y dx` for every `ε`, with
-`S = −ε cos(2πx)/(2π) + (y + ε sin 2πx)²/2`. -/
+/-- The standard map is exact for $`\lambda = y\,dx` for every {lean}`ε`, with
+$`S = -\varepsilon \cos(2\pi x)/(2\pi) + (y + \varepsilon \sin 2\pi x)^2/2`. -/
 theorem isExactForPrimitive_standardMap (ε : ℝ) :
     IsExactForPrimitive 1 univ (standardMap ε) fun p => p.2 := by
   refine isExactForPrimitive_iff.2 ⟨fun p => -ε * Real.cos (2 * Real.pi * p.1) * (2 * Real.pi)⁻¹ +

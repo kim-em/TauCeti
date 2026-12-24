@@ -8,19 +8,25 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.Torus.Boltzmann
 public import TauCeti.Examples.Combinatorics.Tiling.Lozenge.Torus.Kasteleyn
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: Boltzmann measures on torus tilings
 
-* On the `1 × 1` torus with type weights `(t₁, t₂, t₃)` (the Lean `t 0`, `t 1`, `t 2`), the
-  Boltzmann measure gives the tiling by lozenges of type `k + 1` the mass `t_k / (t₁ + t₂ + t₃)`
-  (`torusBoltzmannMeasure_one_one_singleton`), and for positive weights it is a
-  translation-invariant probability measure; at unit weights each of the three tilings has mass
-  `1/3`, and on every torus the unit-weight measure is translation-invariant.
-* The `2 × 2` torus has nine torus tilings (`ncard_setOf_isTorusTiling_two_two`), counted by the
-  direction choices `f` at its four white faces for which `u ↦ torusColumn u (f u)` is a
-  permutation; at unit weights the partition function is `9` and the Boltzmann measure gives each
-  tiling the mass `1/9`.
+* On the $`1 \times 1` torus with type weights $`(t_1, t_2, t_3)` (the Lean $`t(0)`, $`t(1)`,
+  $`t(2)`), the Boltzmann measure gives the tiling by lozenges of type $`k + 1` the mass
+  $`t_k / (t_1 + t_2 + t_3)`
+  ({forward (full := TauCeti.Examples.TorusBoltzmannChecks.torusBoltzmannMeasure_one_one_singleton)}`torusBoltzmannMeasure_one_one_singleton`),
+  and for positive weights it is a translation-invariant probability measure; at unit weights each
+  of the three tilings has mass $`1/3`, and on every torus the unit-weight measure is
+  translation-invariant.
+* The $`2 \times 2` torus has nine torus tilings
+  ({forward (full := TauCeti.Examples.TorusBoltzmannChecks.ncard_setOf_isTorusTiling_two_two)}`ncard_setOf_isTorusTiling_two_two`),
+  counted by the direction choices $`f` at its four white faces for which
+  $`u \mapsto \operatorname{torusColumn}(u, f(u))` is a permutation; at unit weights the partition
+  function is $`9` and the Boltzmann measure gives each tiling the mass $`1/9`.
 -/
 
 public section
@@ -31,7 +37,8 @@ namespace TauCeti.Examples.TorusBoltzmannChecks
 
 open TauCeti TauCeti.Examples.LozengeTorusChecks TauCeti.Examples.TorusKasteleynChecks
 
-/-- The configuration of the tiling by lozenges of type `k + 1`: all edges of direction `k`. -/
+/-- The configuration of the tiling by lozenges of type $`k + 1`: all edges of direction {lean}`k`.
+-/
 def frozen (k : Fin 3) (e : TriEdge) : Bool :=
   decide (e.k = k)
 
@@ -39,7 +46,8 @@ theorem setOf_frozen (k : Fin 3) : {e | frozen k e = true} = edgesOfDir k := by
   ext e
   simp [frozen]
 
-/-- On the `1 × 1` torus the weight of the tiling by lozenges of type `k + 1` is `w ⟨0, k⟩`. -/
+/-- On the $`1 \times 1` torus the weight of the tiling by lozenges of type $`k + 1` is
+$`w \langle0, k\rangle`. -/
 theorem torusTilingWeight_one_one_frozen (w : TriEdge → ℝ) (k : Fin 3) :
     torusTilingWeight 1 1 w (frozen k) = w ⟨0, k⟩ := by
   have hdom : {e | frozen k e = true} ∩ {e : TriEdge | e.v ∈ torusDomain 1 1} = {⟨0, k⟩} := by
@@ -49,8 +57,8 @@ theorem torusTilingWeight_one_one_frozen (w : TriEdge → ℝ) (k : Fin 3) :
     omega
   rw [torusTilingWeight_def, hdom, finprod_mem_singleton]
 
-/-- **The `1 × 1` torus Boltzmann measure**: for type weights `t`, the tiling by lozenges of
-type `k + 1` has mass `t_k / (t₁ + t₂ + t₃)`. -/
+/-- *The $`1 \times 1` torus Boltzmann measure*: for type weights {lean}`t`, the tiling by lozenges
+of type $`k + 1` has mass $`t_k / (t_1 + t_2 + t_3)`. -/
 theorem torusBoltzmannMeasure_one_one_singleton (t : Fin 3 → ℝ) (k : Fin 3) :
     torusBoltzmannMeasure 1 1 (fun e => t e.k) {frozen k} =
       ENNReal.ofReal (t k / (t 0 + t 1 + t 2)) := by
@@ -78,10 +86,10 @@ example (n₁ n₂ : ℕ) [NeZero n₁] [NeZero n₂] :
     VAddInvariantMeasure (ℤ × ℤ) (TriEdge → Bool) (torusBoltzmannMeasure n₁ n₂ fun _ => 1) :=
   vaddInvariantMeasure_torusBoltzmannMeasure (fun _ => 1) fun _ => rfl
 
-/-! ### The `2 × 2` torus at unit weights -/
+/-! ## The $`2 \times 2` torus at unit weights -/
 
-/-- The column of the black face across `W(u)` along direction `k` on the `2 × 2` torus, written
-out: `u − e₂`, `u + e₁` and `u`. -/
+/-- The column of the black face across $`W(u)` along direction {lean}`k` on the $`2 \times 2`
+torus, written out: $`u - e_2`, $`u + e_1` and {lean}`u`. -/
 def columnTwoTwo (u : Fin 2 × Fin 2) (k : Fin 3) : Fin 2 × Fin 2 :=
   ![(u.1, u.2 - 1), (u.1 + 1, u.2), u] k
 
@@ -89,8 +97,8 @@ theorem torusColumn_eq_columnTwoTwo (u : Fin 2 × Fin 2) (k : Fin 3) :
     torusColumn u k = columnTwoTwo u k := by
   fin_cases k <;> simp [columnTwoTwo]
 
-/-- The choices `f` making `u ↦ torusColumn u (f u)` bijective, with a property `P`, counted with
-the written-out columns. -/
+/-- The choices $`f` making $`u \mapsto \operatorname{torusColumn}(u, f(u))` bijective, with a
+property {lean}`P`, counted with the written-out columns. -/
 theorem card_bijective_torusColumn_two_two_eq_card_bijective_columnTwoTwo
     (P : (Fin 2 × Fin 2 → Fin 3) → Prop) :
     Nat.card {f : Fin 2 × Fin 2 → Fin 3 //
@@ -99,7 +107,7 @@ theorem card_bijective_torusColumn_two_two_eq_card_bijective_columnTwoTwo
         Function.Bijective (fun u => columnTwoTwo u (f u)) ∧ P f} := by
   simp only [torusColumn_eq_columnTwoTwo]
 
-/-- **The `2 × 2` torus has nine torus tilings**, counted by their direction choices. -/
+/-- *The $`2 \times 2` torus has nine torus tilings*, counted by their direction choices. -/
 theorem ncard_setOf_isTorusTiling_two_two :
     {M : Set TriEdge | IsTorusTiling 2 2 M}.ncard = 9 := by
   have h := card_bijective_torusColumn_two_two_eq_card_bijective_columnTwoTwo fun _ => True
@@ -107,27 +115,27 @@ theorem ncard_setOf_isTorusTiling_two_two :
   rw [ncard_setOf_isTorusTiling, h, Nat.card_eq_fintype_card]
   decide
 
-/-- The nine `2 × 2` torus tilings as direction choices. -/
+/-- The nine $`2 \times 2` torus tilings as direction choices. -/
 theorem card_bijective_torusColumn_two_two_eq_nine :
     Nat.card {f : Fin 2 × Fin 2 → Fin 3 //
       Function.Bijective fun u => torusColumn u (f u)} = 9 := by
   rw [← ncard_setOf_isTorusTiling, ncard_setOf_isTorusTiling_two_two]
 
-/-- Three of the nine `2 × 2` direction choices pick direction `0` at `(0, 0)`. -/
+/-- Three of the nine $`2 \times 2` direction choices pick direction $`0` at $`(0, 0)`. -/
 theorem card_bijective_columnTwoTwo_and_apply_zero_zero_eq_three :
     Nat.card {f : Fin 2 × Fin 2 → Fin 3 //
       Function.Bijective (fun u => columnTwoTwo u (f u)) ∧ (0 : Fin 3) = f (0, 0)} = 3 := by
   rw [Nat.card_eq_fintype_card]
   decide
 
-/-- Three of the nine `2 × 2` direction choices pick direction `1` at `(1, 0)`. -/
+/-- Three of the nine $`2 \times 2` direction choices pick direction $`1` at $`(1, 0)`. -/
 theorem card_bijective_columnTwoTwo_and_apply_one_zero_eq_three :
     Nat.card {f : Fin 2 × Fin 2 → Fin 3 //
       Function.Bijective (fun u => columnTwoTwo u (f u)) ∧ (1 : Fin 3) = f (1, 0)} = 3 := by
   rw [Nat.card_eq_fintype_card]
   decide
 
-/-- At unit weights the `2 × 2` torus partition function counts the nine torus tilings. -/
+/-- At unit weights the $`2 \times 2` torus partition function counts the nine torus tilings. -/
 theorem torusPartitionFunction_two_two_one : torusPartitionFunction 2 2 (fun _ => 1) = 9 := by
   rw [torusPartitionFunction_one two_pos two_pos, ncard_setOf_isTorusTiling_two_two]
   norm_num

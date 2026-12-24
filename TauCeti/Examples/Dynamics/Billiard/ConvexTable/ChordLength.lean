@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.ChordLength
 
+set_option doc.verso true
+
 /-!
 # The chord length of the circle: checks
 
-Checks for `TauCeti.ConvexTable.chordLength` on the circle `TauCeti.ConvexTable.circle R` of
-radius `R`, whose billiard lift is `F(s, δ) = (s + 2Rδ, δ)`:
+Checks for {name}`TauCeti.ConvexTable.chordLength` on the circle {name}`TauCeti.ConvexTable.circle`
+$`R` of radius $`R`, whose billiard lift is $`F(s, \delta) = (s + 2R\delta, \delta)`:
 
-* `L(s, s₁) = 2R sin((s₁ − s)/(2R))` for `s ≤ s₁ ≤ s + 2πR`;
-* `∂L/∂s₁ = cos δ` at `s₁ = s + 2Rδ`;
-* `∂_{s₁}∂_s L = sin²δ / L = sin δ / (2R)` at `s₁ = s + 2Rδ`;
-* on the diagonal `L` is not differentiable, with one-sided derivative `+1` in `s₁` from the right.
+* $`L(s, s_1) = 2R \sin((s_1 - s)/(2R))` for $`s \le s_1 \le s + 2\pi R`;
+* $`\partial L/\partial s_1 = \cos \delta` at $`s_1 = s + 2R\delta`;
+* $`\partial_{s_1}\partial_s L = \sin^2\delta / L = \sin\delta / (2R)` at $`s_1 = s + 2R\delta`;
+* on the diagonal $`L` is not differentiable, with one-sided derivative $`+1` in $`s_1` from the
+  right.
 -/
 
 public section
@@ -29,7 +32,7 @@ namespace TauCeti.Examples.ConvexTableChordLength
 
 variable (R : ℝ) [Fact (0 < 2 * Real.pi * R)]
 
-/-- On the circle, `L(s, s₁) = 2R sin((s₁ − s)/(2R))` for `s ≤ s₁ ≤ s + 2πR`. -/
+/-- On the circle, $`L(s, s_1) = 2R \sin((s_1 - s)/(2R))` for $`s \le s_1 \le s + 2\pi R`. -/
 theorem chordLength_circle {s s₁ : ℝ} (h : s₁ ∈ Icc s (s + 2 * Real.pi * R)) :
     (circle R).chordLength s s₁ = 2 * R * Real.sin ((s₁ - s) / (2 * R)) := by
   have hR : 0 < R := Real.pos_of_fact_two_pi_mul_pos
@@ -41,7 +44,7 @@ theorem chordLength_circle {s s₁ : ℝ} (h : s₁ ∈ Icc s (s + 2 * Real.pi *
   · rw [div_le_iff₀ (by positivity)]
     linarith [h.2]
 
-/-- On the circle the chord leaving at the angle `δ` has length `L = 2R sin δ`. -/
+/-- On the circle the chord leaving at the angle {lean}`δ` has length $`L = 2R \sin \delta`. -/
 theorem chordLength_circle_billiardLift (s : ℝ) {δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     (circle R).chordLength s ((circle R).billiardLift (s, δ)).1 = 2 * R * Real.sin δ := by
   have hR : 0 < R := Real.pos_of_fact_two_pi_mul_pos

@@ -7,13 +7,15 @@ module
 
 import TauCeti.Computability.TypeTwo.Interpreter
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the fixed interpreter
 
-The program of the interpreter is chosen before the map: one program computes both the identity
-and the shift, each from its own advice table. By the characterization, the map
-`x ↦ (n ↦ x (x 0))`, which needs prefixes of unbounded length, is computable relative to some
-advice stream.
+The program of the interpreter is chosen before the map: one program computes both the identity and
+the shift, each from its own advice table. By the characterization, the map
+$`x \mapsto (n \mapsto x (x 0))`, which needs prefixes of unbounded length, is computable relative
+to some advice stream.
 -/
 
 open TauCeti.Oracle.Single TauCeti.TypeTwo

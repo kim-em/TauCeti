@@ -8,15 +8,18 @@ module
 import TauCeti.Computability.TypeTwo.Cantor
 import TauCeti.Computability.TypeTwo.Computable
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the uniform modulus on Cantor space
 
 The identity of Cantor space is computable relative to every advice, by the program that reads the
-input at the odd address `2 n + 1`. Its uniform modulus satisfies `n < μ n`: the `n`-th output is
-the `n`-th input bit, so it is not determined by the input below `n`.
+input at the odd address $`2 n + 1`. Its uniform modulus satisfies $`n < \mu n`: the $`n`-th output
+is the $`n`-th input bit, so it is not determined by the input below $`n`.
 
-The contrast on Baire space, where `x ↦ (n ↦ x (x 0))` has no prefix length serving every input,
-is a regression example in `TauCeti/Examples/Computability/TypeTwo/Basic.lean`.
+The contrast on Baire space, where $`x \mapsto (n \mapsto x (x 0))` has no prefix length serving
+every input, is a regression example in
+{module -checked}`TauCeti.Examples.Computability.TypeTwo.Basic`.
 -/
 
 open TauCeti.TypeTwo

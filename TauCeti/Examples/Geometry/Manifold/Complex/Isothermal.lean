@@ -11,6 +11,8 @@ import TauCeti.Analysis.Complex.Beltrami.Isothermal
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples: smooth isothermal comparisons
 
@@ -20,9 +22,9 @@ The comparisons use the tangent endomorphisms and isothermal identity maps.
 
 ## Used results
 
-* `TauCeti.Beltrami.exists_centered_smooth_isothermal_chart`
-* `TauCeti.IsothermalSurface.contMDiff_homeomorph`
-* `TauCeti.IsothermalSurface.contMDiff_homeomorph_symm`
+* {name}`TauCeti.Beltrami.exists_centered_smooth_isothermal_chart`
+* {name}`TauCeti.IsothermalSurface.contMDiff_homeomorph`
+* {name}`TauCeti.IsothermalSurface.contMDiff_homeomorph_symm`
 -/
 
 public section

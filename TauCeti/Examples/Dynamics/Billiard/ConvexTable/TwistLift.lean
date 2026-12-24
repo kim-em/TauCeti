@@ -9,18 +9,21 @@ public import TauCeti.Dynamics.Billiard.ConvexTable.TwistLift
 public import TauCeti.Dynamics.Billiard.ConvexTable.Exit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
+set_option doc.verso true
+
 /-!
 # The billiard map is a twist map: checks
 
-Checks for `TauCeti.ConvexTable.isTwistLift_closedBilliardLift`:
+Checks for {name}`TauCeti.ConvexTable.isTwistLift_closedBilliardLift`:
 
-* on the circle of radius `R`, whose exit parameter is `s₁ = s + 2Rδ`
-  (`TauCeti.ConvexTable.exitParam_circle`), in the coordinate `y = -cos δ` the twist is
-  `∂s₁/∂y = 2R / sin δ > 0`, and in the coordinate `v = cos δ` of the strictly convex billiard
-  table it is `∂s₁/∂v = -2R / sin δ < 0`, a negative twist;
-* for every convex table, composing `F'` with a deck translation `τ_ℓ^m` gives a twist lift, and
-  the lift `τ_ℓ⁻¹ ∘ F'` is the translation `(s, 0) ↦ (s - ℓ, 0)` on `δ = 0` and the identity on
-  `δ = π`.
+* on the circle of radius $`R`, whose exit parameter is $`s_1 = s + 2R\delta`
+  ({name}`TauCeti.ConvexTable.exitParam_circle`), in the coordinate $`y = -\cos \delta` the twist is
+  $`\partial s_1/\partial y = 2R / \sin \delta > 0`, and in the coordinate $`v = \cos \delta` of the
+  strictly convex billiard table it is $`\partial s_1/\partial v = -2R / \sin \delta < 0`, a
+  negative twist;
+* for every convex table, composing $`F'` with a deck translation $`\tau_{\mathcal{l}}^m` gives a
+  twist lift, and the lift $`\tau_{\mathcal{l}}^{-1} \circ F'` is the translation
+  $`(s, 0) \mapsto (s - \mathcal{l}, 0)` on $`\delta = 0` and the identity on $`\delta = \pi`.
 -/
 
 public section
@@ -35,7 +38,9 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable (R : ℝ) [Fact (0 < 2 * Real.pi * R)]
 
-/-- On the circle, the exit parameter at the angle `arccos x` is `s + 2R arccos x`. -/
+/-- On the circle, the exit parameter at the angle $`\operatorname{arccos}(x)` is
+{lean}`s + 2 * R * Real.arccos x`.
+-/
 theorem exitParam_arccos_circle (s x : ℝ) :
     (circle R).exitParam s (Real.arccos x) = s + 2 * R * Real.arccos x :=
   exitParam_circle R s ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩

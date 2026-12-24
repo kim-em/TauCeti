@@ -7,40 +7,51 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.L2
 public import TauCeti.Analysis.Pseudodifferential.UniformSobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the `L²` mapping of quantizations
+# Checks for the $`L^2` mapping of quantizations
 
-Three examples calibrate the Sobolev mapping theorems for pseudodifferential operators on `ℝⁿ` at
-the orders `s = m = 0`, where `H^0 = L²`: `TauCeti.Symbol.quantizeSobolev` for symbols with compact
-spatial support, and `TauCeti.Symbol.quantizeUniformOrderZero` (Calderón–Vaillancourt) for
-symbols whose estimates are uniform in the position.
+Three examples calibrate the Sobolev mapping theorems for pseudodifferential operators on
+$`\mathbb{R}^n` at the orders $`s = m = 0`, where $`H^0 = L^2`:
+{name}`TauCeti.Symbol.quantizeSobolev` for symbols with compact spatial support, and
+{name}`TauCeti.Symbol.quantizeUniformOrderZero` (Calderón–Vaillancourt) for symbols whose estimates
+are uniform in the position.
 
-* **The identity symbol.** The constant symbol `1 = id` is uniform, and its bounded extension to
-  `H^0` is the identity (`quantizeUniformOrderZero_const_id`), of operator norm `1` on a nonzero
-  fibre (`norm_quantizeUniformOrderZero_const_id`). In positive dimension a nonzero constant symbol
-  does not have compact spatial support (`TauCeti.Symbol.not_hasCompactSpatialSupport_const`), so
-  here the uniform theorem is needed: compact spatial support is not necessary for `L²`
-  boundedness.
-* **Multiplication by a compactly supported function.** For a compactly supported smooth
-  `f : ℝⁿ → (V →L[ℂ] W)`, the operator `H^0 → H^0` quantizing the symbol `f(x)` has norm at most
-  `sup ‖f‖` (`TauCeti.Symbol.norm_quantizeSobolev_ofSpatial_le`). For `f = χ id` with a scalar `χ`
-  this operator is multiplication by `χ` (`TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`), of
-  norm at most `sup |χ|` (`norm_quantizeSobolev_ofSpatial_smul_id_le`), and `χ = 0` gives the zero
-  map (`quantizeSobolev_ofSpatial_smul_id_eq_zero`).
-* **Multiplication by a coordinate.** For `T ≠ 0` the symbol `x_j T` satisfies the local estimates
-  of order `0`, but not uniformly in the position (`TauCeti.Symbol.not_isUniform_ofSpatial_smul`),
-  and its quantization `u ↦ x_j T u` is not bounded on `L²`: no `L²` estimate holds on Schwartz
-  functions (`not_exists_eLpNorm_quantizeSchwartzValue_ofSpatial_smul_le`), and no bounded operator
-  on `H^0` extends it (`not_exists_quantizeOrderZero_ofSpatial_smul`). The test functions are the
-  translates by `k e_j` of a fixed bump, supported in the ball of radius `2`: their `L²` norms do
-  not depend on `k`, and multiplication by `x_j` scales them by at least `k - 2`. So the local
-  symbol estimates alone give no global `L²` bound, which is why the Calderón–Vaillancourt theorem
-  asks for estimates uniform in the position.
+* *The identity symbol.* The constant symbol $`1 = \operatorname{id}` is uniform, and its bounded
+  extension to $`H^0` is the identity
+  ({forward (full := TauCeti.HilbertScaleExample.quantizeUniformOrderZero_const_id)}`quantizeUniformOrderZero_const_id`),
+  of operator norm $`1` on a nonzero fibre
+  ({forward (full := TauCeti.HilbertScaleExample.norm_quantizeUniformOrderZero_const_id)}`norm_quantizeUniformOrderZero_const_id`).
+  In positive dimension a nonzero constant symbol does not have compact spatial support
+  ({name}`TauCeti.Symbol.not_hasCompactSpatialSupport_const`), so here the uniform theorem is
+  needed: compact spatial support is not necessary for $`L^2` boundedness.
+* *Multiplication by a compactly supported function.* For a compactly supported smooth $`f`, a
+  function from $`\mathbb{R}^n` to continuous $`\mathbb{C}`-linear maps $`V \to W`, the operator
+  $`H^0 \to H^0` quantizing the symbol $`f(x)` has norm at most $`\sup \|f\|`
+  ({name}`TauCeti.Symbol.norm_quantizeSobolev_ofSpatial_le`). For $`f = \chi id` with a scalar
+  $`\chi` this operator is multiplication by $`\chi`
+  ({name}`TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`), of norm at most $`\sup |\chi|`
+  ({forward (full := TauCeti.HilbertScaleExample.norm_quantizeSobolev_ofSpatial_smul_id_le)}`norm_quantizeSobolev_ofSpatial_smul_id_le`),
+  and $`\chi = 0` gives the zero map
+  ({forward (full := TauCeti.HilbertScaleExample.quantizeSobolev_ofSpatial_smul_id_eq_zero)}`quantizeSobolev_ofSpatial_smul_id_eq_zero`).
+* *Multiplication by a coordinate.* For $`T \ne 0` the symbol $`x_j T` satisfies the local estimates
+  of order $`0`, but not uniformly in the position
+  ({name}`TauCeti.Symbol.not_isUniform_ofSpatial_smul`), and its quantization $`u \mapsto x_j T u`
+  is not bounded on $`L^2`: no $`L^2` estimate holds on Schwartz functions
+  ({forward (full := TauCeti.HilbertScaleExample.not_exists_eLpNorm_quantizeSchwartzValue_ofSpatial_smul_le)}`not_exists_eLpNorm_quantizeSchwartzValue_ofSpatial_smul_le`),
+  and no bounded operator on $`H^0` extends it
+  ({forward (full := TauCeti.HilbertScaleExample.not_exists_quantizeOrderZero_ofSpatial_smul)}`not_exists_quantizeOrderZero_ofSpatial_smul`).
+  The test functions are the translates by $`k e_j` of a fixed bump, supported in the ball of radius
+  $`2`: their $`L^2` norms do not depend on $`k`, and multiplication by $`x_j` scales them by at
+  least $`k - 2`. So the local symbol estimates alone give no global $`L^2` bound, which is why the
+  Calderón–Vaillancourt theorem asks for estimates uniform in the position.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3.
 -/
 
 public section
@@ -60,8 +71,8 @@ section Bump
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- A fixed smooth bump on `ℝⁿ`, supported in the ball of radius `2` about the origin and equal to
-`1` on the unit ball. -/
+/-- A fixed smooth bump on $`\mathbb{R}^n`, supported in the ball of radius $`2` about the origin
+and equal to $`1` on the unit ball. -/
 private def bump (n : ℕ) : ContDiffBump (0 : CoordinateSpace n) :=
   ⟨1, 2, one_pos, one_lt_two⟩
 
@@ -77,8 +88,8 @@ private theorem hasCompactSupport_bump_smul (c : CoordinateSpace n) (v : F) :
   simp only [Function.comp_def, Homeomorph.subRight_apply] at h
   exact h.smul_right
 
-/-- The translate `x ↦ b(x - c) v` of the bump `b` by `c`, with value `v`, as a Schwartz
-function. -/
+/-- The translate $`x \mapsto b(x - c) v` of the bump $`b` by {lean}`c`, with value {lean}`v`, as a
+Schwartz function. -/
 private def bumpSmul (c : CoordinateSpace n) (v : F) : 𝓢(CoordinateSpace n, F) :=
   (hasCompactSupport_bump_smul c v).toSchwartzMap (contDiff_bump_smul c v)
 
@@ -91,7 +102,7 @@ private theorem hasCompactSupport_bumpSmul (c : CoordinateSpace n) (v : F) :
   rw [funext (bumpSmul_apply c v)]
   exact hasCompactSupport_bump_smul c v
 
-/-- The translates of `x ↦ r b(x)` all have the same `L²` norm. -/
+/-- The translates of $`x \mapsto r b(x)` all have the same $`L^2` norm. -/
 private theorem eLpNorm_bump_sub (c : CoordinateSpace n) (r : ℝ) :
     eLpNorm (fun x : CoordinateSpace n ↦ r * bump n (x - c)) 2 volume =
       ‖r‖ₑ * eLpNorm (bump n) 2 volume := by
@@ -120,8 +131,8 @@ private theorem eLpNorm_bump_ne_top : eLpNorm (bump n) 2 volume ≠ ⊤ := by
   have h := ((bumpSmul (0 : CoordinateSpace n) (1 : ℂ)).memLp 2 two_ne_zero).eLpNorm_ne_top
   rwa [eLpNorm_bumpSmul, eNorm_one, one_mul] at h
 
-/-- On the support of the translate of the bump by `k e_j`, the coordinate `x_j` exceeds
-`k - 2`. -/
+/-- On the support of the translate of the bump by $`k e_j`, the coordinate $`x_j` exceeds
+$`k - 2`. -/
 private theorem sub_two_mul_le_abs_mul (j : Fin n) (k : ℝ) (x : CoordinateSpace n) :
     (k - 2) * |bump n (x - EuclideanSpace.single j k)| ≤
       |x j| * |bump n (x - EuclideanSpace.single j k)| := by
@@ -146,9 +157,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteS
 
 /-! ### The identity symbol -/
 
-/-- **The identity symbol quantizes to the identity on `L²`.** The constant symbol `1 = id` is
-uniform of order `0`, and the bounded extension of its quantization to `H^0 = L²` is the
-identity. -/
+/-- *The identity symbol quantizes to the identity on $`L^2`.* The constant symbol
+$`1 = \operatorname{id}` is uniform of order $`0`, and the bounded extension of its quantization to
+$`H^0 = L^2` is the identity. -/
 theorem quantizeUniformOrderZero_const_id :
     (const (ContinuousLinearMap.id ℂ V) : Symbol n V V 0).quantizeUniformOrderZero
       (isUniform_const _) = ContinuousLinearMap.id ℂ _ := by
@@ -160,7 +171,7 @@ theorem quantizeUniformOrderZero_const_id :
   ext x
   rw [quantizeUniformCLM_apply, quantizeSchwartzValue_const, ContinuousLinearMap.id_apply]
 
-/-- **The identity symbol has operator norm `1` on `L²`**, on a nonzero fibre. -/
+/-- *The identity symbol has operator norm $`1` on $`L^2`*, on a nonzero fibre. -/
 theorem norm_quantizeUniformOrderZero_const_id [Nontrivial V] :
     ‖(const (ContinuousLinearMap.id ℂ V) : Symbol n V V 0).quantizeUniformOrderZero
       (isUniform_const _)‖ = 1 := by
@@ -177,10 +188,10 @@ theorem norm_quantizeUniformOrderZero_const_id [Nontrivial V] :
 
 /-! ### Multiplication by a compactly supported function -/
 
-/-- **Multiplication by a compactly supported scalar function on `L²`.** For a compactly
-supported Schwartz function `χ` with `|χ| ≤ C`, the quantization of the symbol `χ(x)`, which is
-multiplication by `χ` (`TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`), has norm at most `C` as
-an operator `H^0 → H^0`. -/
+/-- *Multiplication by a compactly supported scalar function on $`L^2`.* For a compactly supported
+Schwartz function {lean}`χ` with $`|\chi| \le C`, the quantization of the symbol $`\chi(x)`, which
+is multiplication by {lean}`χ` ({name}`TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`), has norm at
+most {lean}`C` as an operator $`H^0 \to H^0`. -/
 theorem norm_quantizeSobolev_ofSpatial_smul_id_le {χ : 𝓢(CoordinateSpace n, ℂ)}
     (hχ : ContDiff ℝ ∞ fun x ↦ χ x • ContinuousLinearMap.id ℂ V)
     (h : (ofSpatial (fun x ↦ χ x • ContinuousLinearMap.id ℂ V) hχ).HasCompactSpatialSupport)
@@ -190,8 +201,8 @@ theorem norm_quantizeSobolev_ofSpatial_smul_id_le {χ : 𝓢(CoordinateSpace n, 
     (ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg (χ x)) fun v ↦ by
       rw [smul_apply, ContinuousLinearMap.id_apply, norm_smul]).trans (hC x)
 
-/-- **The zero cutoff gives the zero map.** The symbol `χ(x)` with `χ = 0` quantizes to the zero
-operator on `L²`. -/
+/-- *The zero cutoff gives the zero map.* The symbol $`\chi(x)` with $`\chi = 0` quantizes to the
+zero operator on $`L^2`. -/
 theorem quantizeSobolev_ofSpatial_smul_id_eq_zero
     (hχ : ContDiff ℝ ∞ fun x ↦ (0 : 𝓢(CoordinateSpace n, ℂ)) x • ContinuousLinearMap.id ℂ V)
     (h : (ofSpatial (fun x ↦ (0 : 𝓢(CoordinateSpace n, ℂ)) x • ContinuousLinearMap.id ℂ V)
@@ -208,7 +219,8 @@ section Coordinate
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] (j : Fin n) {T : V →L[ℂ] W}
 
-/-- For every `C`, a translated bump `u` violates the estimate `‖x_j T u‖_{L²} ≤ C ‖u‖_{L²}`. -/
+/-- For every {lean}`C`, a translated bump $`u` violates the estimate
+$`\|x_j T u\|_{L^2} \le C \|u\|_{L^2}`. -/
 private theorem exists_lt_eLpNorm_smul (hT : T ≠ 0) (C : ℝ) :
     ∃ u : 𝓢(CoordinateSpace n, V), HasCompactSupport u ∧
       ENNReal.ofReal C * eLpNorm u 2 volume <
@@ -245,9 +257,9 @@ private theorem exists_lt_eLpNorm_smul (hT : T ≠ 0) (C : ℝ) :
     _ < ENNReal.ofReal ((k - 2) * ‖T v‖) :=
         (ENNReal.ofReal_lt_ofReal_iff ((by positivity : 0 ≤ |C| * ‖v‖).trans_lt hk₂)).2 hk₂
 
-/-- **Multiplication by a coordinate admits no `L²` estimate.** For `T ≠ 0` the symbol `x_j T` of
-order `0`, which satisfies the local symbol estimates but not uniformly in the position, admits no
-estimate `‖Op(x_j T) u‖_{L²} ≤ C ‖u‖_{L²}` on Schwartz functions. -/
+/-- *Multiplication by a coordinate admits no $`L^2` estimate.* For $`T \ne 0` the symbol $`x_j T`
+of order $`0`, which satisfies the local symbol estimates but not uniformly in the position, admits
+no estimate $`\|\operatorname{Op}(x_j T) u\|_{L^2} \le C \|u\|_{L^2}` on Schwartz functions. -/
 theorem not_exists_eLpNorm_quantizeSchwartzValue_ofSpatial_smul_le [CompleteSpace V]
     [CompleteSpace W] (hT : T ≠ 0)
     (hf : ContDiff ℝ ∞ fun x : CoordinateSpace n ↦ x j • T) :
@@ -267,10 +279,11 @@ section CoordinateL2
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] (j : Fin n) {T : V →L[ℂ] W}
 
-/-- **Multiplication by a coordinate is not bounded on `L²`.** For `T ≠ 0`, no bounded operator
-on `H^0 = L²` agrees with the quantization of the symbol `x_j T` on Schwartz functions, in contrast
-with symbols that have compact spatial support (`TauCeti.Symbol.exists_quantizeSobolev`) or
-estimates uniform in the position (`TauCeti.Symbol.exists_quantizeUniformOrderZero`). -/
+/-- *Multiplication by a coordinate is not bounded on $`L^2`.* For $`T \ne 0`, no bounded operator
+on $`H^0 = L^2` agrees with the quantization of the symbol $`x_j T` on Schwartz functions, in
+contrast with symbols that have compact spatial support
+({name}`TauCeti.Symbol.exists_quantizeSobolev`) or estimates uniform in the position
+({name}`TauCeti.Symbol.exists_quantizeUniformOrderZero`). -/
 theorem not_exists_quantizeOrderZero_ofSpatial_smul (hT : T ≠ 0)
     (hf : ContDiff ℝ ∞ fun x : CoordinateSpace n ↦ x j • T) :
     ¬∃ A : H^{0}(CoordinateSpace n, V) →L[ℂ] H^{0}(CoordinateSpace n, W),

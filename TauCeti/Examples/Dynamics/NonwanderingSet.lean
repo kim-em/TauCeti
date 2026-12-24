@@ -8,18 +8,21 @@ module
 public import TauCeti.Dynamics.NonwanderingSet
 public import Mathlib.Topology.Instances.AddCircle.Defs
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the non-wandering set
 
-* The translation `x ↦ x + 1` of `ℝ` has empty non-wandering set
-  (`TauCeti.Examples.NonwanderingSet.nonwanderingSet_add_one`): the open interval of length `1`
-  about a point is disjoint from all its translates.
-* The map `(x, y) ↦ (x, y²)` of the closed cylinder `AddCircle 1 × [0, 1]` has non-wandering set
-  the two boundary circles `y = 0` and `y = 1`
-  (`TauCeti.Examples.NonwanderingSet.nonwanderingSet_sqMap`). The boundary points are fixed. For
-  `0 < y < 1`, choose `a < y < b` with `b² < a`; every point of the band `a < y' < b` is sent by
-  each iterate below `b² < a`, so the band never returns to itself.
+* The translation $`x \mapsto x + 1` of $`\mathbb{R}` has empty non-wandering set
+  ({forward}`TauCeti.Examples.NonwanderingSet.nonwanderingSet_add_one`): the open interval of length
+  $`1` about a point is disjoint from all its translates.
+* The map $`(x, y) \mapsto (x, y^2)` of the closed cylinder {lean}`AddCircle (1 : ℝ) × unitInterval`
+  has non-wandering set the two boundary circles $`y = 0` and $`y = 1`
+  ({forward}`TauCeti.Examples.NonwanderingSet.nonwanderingSet_sqMap`). The boundary points are
+  fixed. For $`0 < y < 1`, choose $`a < y < b` with $`b^2 < a`; every point of the band
+  $`a < y' < b` is sent by each iterate below $`b^2 < a`, so the band never returns to itself.
 -/
 
 open Set Function Filter Topology unitInterval
@@ -28,7 +31,7 @@ public noncomputable section
 
 namespace TauCeti.Examples.NonwanderingSet
 
-/-- **The translation of the line by `1` has no non-wandering point.** -/
+/-- *The translation of the line by $`1` has no non-wandering point.* -/
 theorem nonwanderingSet_add_one : nonwanderingSet (· + 1 : ℝ → ℝ) = ∅ := by
   refine eq_empty_of_forall_notMem fun x hx => ?_
   obtain ⟨n, hn, y, hy, hny⟩ := mem_nonwanderingSet_iff_exists_iterate_mem.1 hx
@@ -37,11 +40,12 @@ theorem nonwanderingSet_add_one : nonwanderingSet (· + 1 : ℝ → ℝ) = ∅ :
   have : (1 : ℝ) ≤ n := by exact_mod_cast hn
   linarith [hy.1, hny.2]
 
-/-- The map `(x, y) ↦ (x, y²)` of the closed cylinder `AddCircle 1 × [0, 1]`. -/
+/-- The map $`(x, y) \mapsto (x, y^2)` of the closed cylinder
+{lean}`AddCircle (1 : ℝ) × unitInterval`. -/
 def sqMap (p : AddCircle (1 : ℝ) × I) : AddCircle (1 : ℝ) × I :=
   (p.1, p.2 * p.2)
 
-/-- The second coordinate of an iterate of `sqMap` is the `2ⁿ`-th power. -/
+/-- The second coordinate of an iterate of {name}`sqMap` is the $`2^n`-th power. -/
 theorem coe_iterate_sqMap_snd (n : ℕ) (p : AddCircle (1 : ℝ) × I) :
     ((sqMap^[n] p).2 : ℝ) = (p.2 : ℝ) ^ (2 ^ n) := by
   induction n generalizing p with
@@ -50,8 +54,9 @@ theorem coe_iterate_sqMap_snd (n : ℕ) (p : AddCircle (1 : ℝ) × I) :
     rw [iterate_succ_apply', sqMap, Set.Icc.coe_mul, ih]
     ring
 
-/-- **The non-wandering set of `(x, y) ↦ (x, y²)`** on `AddCircle 1 × [0, 1]` is the union of the
-two boundary circles `y = 0` and `y = 1`. -/
+/-- *The non-wandering set of $`(x, y) \mapsto (x, y^2)`* on
+{lean}`AddCircle (1 : ℝ) × unitInterval` is the union of the two boundary circles $`y = 0` and
+$`y = 1`. -/
 theorem nonwanderingSet_sqMap :
     nonwanderingSet sqMap = {p | (p.2 : ℝ) = 0 ∨ (p.2 : ℝ) = 1} := by
   ext ⟨x, y⟩

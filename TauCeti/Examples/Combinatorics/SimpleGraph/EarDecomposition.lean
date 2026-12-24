@@ -7,17 +7,20 @@ module
 
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Ear.Open
 
+set_option doc.verso true
+
 /-!
 # Examples of open ear decompositions on the diamond graph
 
 This file exercises the public API of open ear decompositions on the four-cycle with a diagonal
-(the diamond graph `(completeGraph (Fin 4)).deleteEdges {s(1, 3)}` on `Fin 4`):
+(the diamond graph {lean}`(SimpleGraph.completeGraph (Fin 4)).deleteEdges {s(1, 3)}` on
+{lean}`Fin 4`):
 
-* an explicit open ear decomposition starting from the spanning four-cycle `0 - 1 - 2 - 3 - 0` and
-  adjoining the diagonal `0 - 2` as a single-edge open ear (a chord with no internal vertices);
-* an explicit open ear decomposition starting from the triangle `0 - 1 - 2 - 0` and adjoining the
-  two-edge path `0 - 3 - 2` through vertex `3` as an open ear;
-* certification of `2`-vertex-connectivity, `2`-edge-connectivity, and prescribed-edge open ear
+* an explicit open ear decomposition starting from the spanning four-cycle $`0 - 1 - 2 - 3 - 0` and
+  adjoining the diagonal $`0 - 2` as a single-edge open ear (a chord with no internal vertices);
+* an explicit open ear decomposition starting from the triangle $`0 - 1 - 2 - 0` and adjoining the
+  two-edge path $`0 - 3 - 2` through vertex $`3` as an open ear;
+* certification of $`2`-vertex-connectivity, $`2`-edge-connectivity, and prescribed-edge open ear
   decompositions through the public characterization theorems.
 -/
 

@@ -10,23 +10,30 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import Mathlib.Tactic.LinearCombination
 public import TauCeti.Algebra.Group.Action.End
 public import TauCeti.GroupTheory.CoprimeAction.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed classes under a coprime action of a nonsolvable group
 
-The comparison of the conjugacy classes of `C = C_Γ(S)` with the `S`-invariant conjugacy classes of
-`Γ` (`TauCeti.natCard_conjClasses_fixedPoints_subgroup_eq_natCard_invariant_conjClasses_of_coprime`)
+The comparison of the conjugacy classes of $`C = C_{\Gamma}(S)` with the $`S`-invariant conjugacy
+classes of $`\Gamma`
+({name}`TauCeti.natCard_conjClasses_fixedPoints_subgroup_eq_natCard_invariant_conjClasses_of_coprime`)
 and the fixed point in an invariant coset
-(`TauCeti.exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime`) need `S` or `Γ` (for the coset,
-`S` or the subgroup) solvable, not both. Here `S = A₅`, which is not solvable, permutes the
-coordinates of `Γ = 𝔽₇⁵`, written multiplicatively, of order `7⁵` coprime to `|A₅| = 60`.
+({name}`TauCeti.exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime`) need $`S` or $`\Gamma` (for
+the coset, $`S` or the subgroup) solvable, not both. Here $`S = A_5`, which is not solvable,
+permutes the coordinates of $`\Gamma = \mathbb{F}_7^5`, written multiplicatively, of order $`7^5`
+coprime to $`|A_5| = 60`.
 
-* `C` is the line of constant vectors, of `7` elements, since `A₅` is transitive on five points;
-  the classes of the abelian `Γ` are its elements, and `Γ` has `7` invariant classes.
-* The `S`-invariant subgroup `H = {v | ∑ v_i = 0}` has the `S`-invariant cosets `{∑ v_i = c}`,
-  each containing a constant vector, the one with entries `3 c = c / 5`.
-* Over `𝔽₅`, where `5 ∣ |A₅|`, the coset `{∑ v_i = 1}` contains no constant vector, since
-  `5 c = 0`.
+* $`C` is the line of constant vectors, of $`7` elements, since
+  {forward (full := TauCeti.Examples.GroupTheory.CoprimeActionAlternating.A₅)}`A₅` is transitive on
+  five points; the classes of the abelian $`\Gamma` are its elements, and $`\Gamma` has $`7`
+  invariant classes.
+* The $`S`-invariant subgroup $`H = \{v \mid \sum v_i = 0\}` has the $`S`-invariant cosets
+  $`\{\sum v_i = c\}`, each containing a constant vector, the one with entries $`3 c = c / 5`.
+* Over $`\mathbb{F}_5`, where $`5 \mid |A_5|`, the coset $`\{\sum v_i = 1\}` contains no constant
+  vector, since $`5 c = 0`.
 -/
 
 public section
@@ -35,18 +42,18 @@ open MulAction Equiv
 
 namespace TauCeti.Examples.GroupTheory.CoprimeActionAlternating
 
-/-- `A₅ = alternatingGroup (Fin 5)`. -/
+/-- {lean}`A₅ = alternatingGroup (Fin 5)`. -/
 abbrev A₅ : Type := alternatingGroup (Fin 5)
 
-/-- `(ZMod n)⁵`, written multiplicatively. -/
+/-- $`(\operatorname{ZMod}(n))^5`, written multiplicatively. -/
 abbrev Vec (n : ℕ) : Type := Fin 5 → Multiplicative (ZMod n)
 
 /- `A₅` permutes the coordinates through Mathlib's `arrowMulDistribMulAction`:
 `(σ • v) i = v (σ⁻¹ • i)`, see `TauCeti.arrowAction_smul_apply`. -/
 attribute [local instance] arrowMulDistribMulAction
 
-/-- `C_Γ(A₅)` is the line of constant vectors: a vector fixed by the `3`-cycles `(0 1 2)` and
-`(2 3 4)` is constant. -/
+/-- $`C_{\Gamma}(A_5)` is the line of constant vectors: a vector fixed by the $`3`-cycles
+$`(0\ 1\ 2)` and $`(2\ 3\ 4)` is constant. -/
 theorem mem_fixedPoints_subgroup_iff {n : ℕ} (v : Vec n) :
     v ∈ FixedPoints.subgroup A₅ (Vec n) ↔ ∀ i, v i = v 0 := by
   rw [FixedPoints.mem_subgroup]
@@ -69,66 +76,69 @@ theorem mem_fixedPoints_subgroup_iff {n : ℕ} (v : Vec n) :
   · ext i
     rw [arrowAction_smul_apply, h, h i]
 
-/-- The sum of the coordinates, `(ZMod n)⁵ → ZMod n`, written multiplicatively. -/
+/-- The sum of the coordinates, $`(\operatorname{ZMod}(n))^5 \to \operatorname{ZMod}(n)`, written
+multiplicatively. -/
 def sumHom (n : ℕ) : Vec n →* Multiplicative (ZMod n) where
   toFun v := ∏ i, v i
   map_one' := by simp
   map_mul' v w := by simp [Finset.prod_mul_distrib]
 
-/-- `sumHom n v` is the product `∏ i, v i`, that is the sum of the coordinates of `v`. -/
+/-- {lean}`sumHom n v` is the product {lean}`∏ i, v i`, that is the sum of the coordinates of
+{lean}`v`. -/
 @[simp]
 theorem sumHom_apply {n : ℕ} (v : Vec n) : sumHom n v = ∏ i, v i :=
   (rfl)
 
-/-- The `A₅`-invariant subgroup `H = {v | ∑ v_i = 0}` of `(ZMod n)⁵`. -/
+/-- The {name}`A₅`-invariant subgroup $`H = \{v \mid \sum v_i = 0\}` of
+$`(\operatorname{ZMod}(n))^5`. -/
 def sumZero (n : ℕ) : Subgroup (Vec n) :=
   (sumHom n).ker
 
-/-- `v ∈ H` exactly when the coordinates of `v` sum to `0`. -/
+/-- $`v \in H` exactly when the coordinates of {lean}`v` sum to $`0`. -/
 @[simp]
 theorem mem_sumZero {n : ℕ} (v : Vec n) : v ∈ sumZero n ↔ ∑ i, (v i).toAdd = 0 := by
   rw [sumZero, MonoidHom.mem_ker, sumHom_apply, ← toAdd_eq_zero, toAdd_prod]
 
-/-- `H` is `A₅`-invariant. -/
+/-- $`H` is {name}`A₅`-invariant. -/
 theorem smul_mem_sumZero {n : ℕ} (σ : A₅) {v : Vec n} (hv : v ∈ sumZero n) :
     σ • v ∈ sumZero n := by
   rw [mem_sumZero] at hv ⊢
   simp only [arrowAction_smul_apply]
   rw [(MulAction.bijective σ⁻¹).sum_comp fun i ↦ (v i).toAdd, hv]
 
-/-- Every coset of `H` is `A₅`-invariant: `g⁻¹ (σ • g) ∈ H`. -/
+/-- Every coset of $`H` is {name}`A₅`-invariant: $`g^{-1} (\sigma \cdot g) \in H`. -/
 theorem inv_mul_smul_mem_sumZero {n : ℕ} (σ : A₅) (g : Vec n) : g⁻¹ * (σ • g) ∈ sumZero n := by
   simp [arrowAction_smul_apply, Finset.sum_add_distrib,
     (MulAction.bijective σ⁻¹).sum_comp fun i ↦ (g i).toAdd]
 
-/-! ### Over `𝔽₇`: `|A₅| = 60` is coprime to `|𝔽₇⁵| = 7⁵` -/
+/-! ## Over $`\mathbb{F}_7`: $`|A_5| = 60` is coprime to $`|\mathbb{F}_7^5| = 7^5` -/
 
-/-- `|A₅| = 60` is coprime to `|𝔽₇⁵| = 7⁵`. -/
+/-- $`|A_5| = 60` is coprime to $`|\mathbb{F}_7^5| = 7^5`. -/
 theorem coprime_card : Nat.Coprime (Nat.card A₅) (Nat.card (Vec 7)) := by
   rw [nat_card_alternatingGroup]
   norm_num [Nat.card_fun, Nat.factorial]
 
-/-- The constant vectors of `𝔽₇⁵` are in bijection with `𝔽₇` (written multiplicatively), through
-the common value of their coordinates. -/
+/-- The constant vectors of $`\mathbb{F}_7^5` are in bijection with $`\mathbb{F}_7` (written
+multiplicatively), through the common value of their coordinates. -/
 def fixedPointsEquiv : FixedPoints.subgroup A₅ (Vec 7) ≃ Multiplicative (ZMod 7) where
   toFun v := (v : Vec 7) 0
   invFun c := ⟨fun _ ↦ c, (mem_fixedPoints_subgroup_iff _).2 fun _ ↦ rfl⟩
   left_inv v := Subtype.ext <| funext fun i ↦ ((mem_fixedPoints_subgroup_iff _).1 v.property i).symm
   right_inv _ := rfl
 
-/-- `fixedPointsEquiv` reads off the first coordinate of a constant vector. -/
+/-- {name}`fixedPointsEquiv` reads off the first coordinate of a constant vector. -/
 @[simp]
 theorem fixedPointsEquiv_apply (v : FixedPoints.subgroup A₅ (Vec 7)) :
     fixedPointsEquiv v = (v : Vec 7) 0 :=
   (rfl)
 
-/-- `fixedPointsEquiv.symm c` is the constant vector with entries `c`. -/
+/-- {lean}`fixedPointsEquiv.symm c` is the constant vector with entries {lean}`c`. -/
 @[simp]
 theorem fixedPointsEquiv_symm_apply_coe (c : Multiplicative (ZMod 7)) :
     (fixedPointsEquiv.symm c : Vec 7) = fun _ ↦ c :=
   (rfl)
 
-/-- **`𝔽₇⁵` has `7` invariant conjugacy classes under `A₅`**, as many as the `7` classes of the
+/-- *`𝔽₇⁵` has `7` invariant conjugacy classes under `A₅`*, as many as the `7` classes of the
 line `C` of constant vectors, although `A₅` is not solvable: `𝔽₇⁵` is abelian. -/
 example : Nat.card {K : ConjClasses (Vec 7) //
     ∀ s : A₅, MulDistribMulAction.toMulAut A₅ (Vec 7) s • K = K} = 7 := by
@@ -136,14 +146,14 @@ example : Nat.card {K : ConjClasses (Vec 7) //
     coprime_card (Or.inr (Group.isSolvable_of_comm mul_comm)), ← Nat.card_congr ConjClasses.mkEquiv,
     Nat.card_congr fixedPointsEquiv, Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
 
-/-- **Each invariant coset of `H = {∑ v_i = 0}` meets `C`**, by the coprime theorem (`H ≤ 𝔽₇⁵` is
+/-- *Each invariant coset of `H = {∑ v_i = 0}` meets `C`*, by the coprime theorem (`H ≤ 𝔽₇⁵` is
 abelian, hence solvable, and its order divides `7⁵`). -/
 example (g : Vec 7) : ∃ c ∈ FixedPoints.subgroup A₅ (Vec 7), g⁻¹ * c ∈ sumZero 7 :=
   exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime
     (coprime_card.coprime_dvd_right (sumZero 7).card_subgroup_dvd_card)
     (Or.inr (Group.isSolvable_of_comm mul_comm)) fun σ ↦ inv_mul_smul_mem_sumZero σ g
 
-/-- **The constant vector in the coset `{∑ v_i = c}` has entries `3 c = c / 5`.** -/
+/-- *The constant vector in the coset `{∑ v_i = c}` has entries `3 c = c / 5`.* -/
 example (g : Vec 7) :
     g⁻¹ * (fun _ ↦ Multiplicative.ofAdd (3 * ∑ i, (g i).toAdd)) ∈ sumZero 7 := by
   rw [mem_sumZero]
@@ -154,9 +164,9 @@ example (g : Vec 7) :
   have h14 : (14 : ZMod 7) = 0 := by decide
   linear_combination (∑ j, (g j).toAdd) * h14
 
-/-! ### Over `𝔽₅`, where `5` divides `|A₅|` -/
+/-! ### Over $`\mathbb{F}_5`, where $`5` divides $`|A_5|` -/
 
-/-- **Over `𝔽₅` the invariant coset `{∑ v_i = 1}` contains no constant vector**, since the
+/-- *Over `𝔽₅` the invariant coset `{∑ v_i = 1}` contains no constant vector*, since the
 coordinates of a constant vector sum to `5 c = 0`; the coset is invariant like every coset of `H`,
 but `5` divides `|A₅| = 60`. -/
 example : ¬ ∃ c ∈ FixedPoints.subgroup A₅ (Vec 5),

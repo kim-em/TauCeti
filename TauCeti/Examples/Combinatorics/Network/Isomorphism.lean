@@ -10,6 +10,8 @@ import TauCeti.Data.Sum.Basic
 import Mathlib.Logic.Equiv.Bool
 import Mathlib.Algebra.Order.Group.Int
 
+set_option doc.verso true
+
 /-!
 # Relabelling a signed residual network
 
@@ -22,7 +24,7 @@ tags distinct and commutes with a canonical adjustment to zero.
 namespace TauCeti.Examples.ResidualIsomorphism
 
 /-- A network with two arrows per ordered pair and signed bounds. Exposed so its arrow types
-compute as `Bool` in the relabelling and residual examples. -/
+compute as {name}`Bool` in the relabelling and residual examples. -/
 @[expose, reducible]
 public def network : Network ℤ Bool where
   Hom _ _ := Bool

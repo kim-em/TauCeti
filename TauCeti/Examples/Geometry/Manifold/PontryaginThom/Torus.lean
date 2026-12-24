@@ -7,52 +7,60 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.TopCatSphere
 public import TauCeti.Geometry.Manifold.PontryaginThom.FundamentalClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of the Pontryagin–Thom cap formula on the torus
 
-Let `T² = S¹ × S¹`, with `S¹ = TopCat.sphere 1`, and let `N = S¹ × {y₀}` be the circle framed by
-the second factor: an open embedding `e : ℝ → S¹` with `e 0 = y₀`, such as the inverse of a
-stereographic projection (`TauCeti.TopCat.exists_isOpenEmbedding_sphere`), gives the framed tube
-`(x, v) ↦ (x, e v)` around `N` (`Topology.IsOpenEmbedding.isFramedTube_prodMap`), with collapse
-`c : T² → ℝ⁺ ≅ S¹`. Orient `N` so that its orientation followed by that of the fibre is the
-orientation of `T²`, the convention of Barraud, Damian, Humilière and Oancea (Remark 9.2.4): a
-class `y ∈ H₁(S¹; k)` whose local image at each point `x`, times the generator `o` of the fibre,
-is the local image of the class `z ∈ H₂(T²; k)` at `(x, y₀)`. For a class `u` of `(ℝ⁺, ℝ⁺ ∖ 0)`
-taking the value `1` on `o`, the general formula
-`[M] ⌢ c^* u = (-1)^(n k) i_*[N]`, for a core of dimension `n` and a fibre of dimension `k`, reads
+Let $`T^2 = S^1 \times S^1`, with $`S^1 = ` {lean}`TopCat.sphere 1`, and let
+$`N = S^1 \times \{y_0\}` be the circle framed by the second factor: an open embedding
+$`e : \mathbb{R} \to S^1` with $`e 0 = y_0`, such as the inverse of a stereographic projection
+({name}`TauCeti.TopCat.exists_isOpenEmbedding_sphere`), gives the framed tube
+$`(x, v) \mapsto (x, e v)` around $`N` ({name}`Topology.IsOpenEmbedding.isFramedTube_prodMap`), with
+collapse $`c : T^2 \to \mathbb{R}^+ \cong S^1`. Orient $`N` so that its orientation followed by that
+of the fibre is the orientation of $`T^2`, the convention of Barraud, Damian, Humilière and Oancea
+(Remark 9.2.4): a class $`y \in H_1(S^1; k)` whose local image at each point $`x`, times the
+generator $`o` of the fibre, is the local image of the class $`z \in H_2(T^2; k)` at $`(x, y_0)`.
+For a class $`u` of $`(\mathbb{R}^+, \mathbb{R}^+ \setminus 0)` taking the value $`1` on $`o`, the
+general formula $`[M] \frown c^* u = (-1)^{n k} i_*[N]`, for a core of dimension $`n` and a fibre of
+dimension $`k`, reads
 
-`z ⌢ c^* u = -i_* y`
+$`z \frown c^* u = -i_* y`
 
-(`TauCeti.singularCap_pontryaginThomCollapse_torus`). The same sign appears in Hatcher's direct
-computation `[T²] ⌢ β = -a` in his Example 3.31, for the class `β` dual to the circle `pt × S¹`,
-which crosses the tube once, and `a` the class of `S¹ × pt`; that computation is carried out on
-singular chains in
-`TauCeti.singularCap_addCircleProdFundamentalClass_singularCohomologyMap_snd_angularClass`.
-The formula without the sign is false on the torus as soon as `2 ≠ 0` in `k`:
-`z ⌢ c^* u ≠ i_* y` for a fundamental class `y`
-(`TauCeti.singularCap_pontryaginThomCollapse_torus_ne`), since the projection `T² → S¹` is a
-left inverse of `i`, so that `i_* y` is not `2`-torsion.
+({forward}`TauCeti.singularCap_pontryaginThomCollapse_torus`). The same sign appears in Hatcher's
+direct computation $`[T^2] \frown \beta = -a` in his Example 3.31, for the class $`\beta` dual to
+the circle $`pt \times S^1`, which crosses the tube once, and $`a` the class of $`S^1 \times pt`;
+that computation is carried out on singular chains in
+{name (scope := "TauCeti.Examples.AlgebraicTopology.Cohomology.Cap.Torus")}`TauCeti.singularCap_addCircleProdFundamentalClass_singularCohomologyMap_snd_angularClass`.
+The formula without the sign is false on the torus as soon as $`2 \ne 0` in $`k`:
+$`z \frown c^* u \ne i_* y` for a fundamental class $`y`
+({forward}`TauCeti.singularCap_pontryaginThomCollapse_torus_ne`), since the projection
+$`T^2 \to S^1` is a left inverse of $`i`, so that $`i_* y` is not $`2`-torsion.
 
-Every fundamental class `z` of the torus, such as the cross product `[S¹] × [S¹]` over a principal
-ideal domain
-(`TauCeti.IsFundamentalClass.singularHomologyTopCatSphereGenerator_singularHomologyCross`),
-determines such a class `y`, which is again fundamental, so both statements apply to it
-(`TauCeti.exists_singularCap_pontryaginThomCollapse_torus`); generators `o` and dual classes `u`
-exist by `TauCeti.exists_span_singularHomology_complSingleton_eq_top` and
-`TauCeti.exists_singularKronecker_onePointThomPairIncl_eq_one`.
+Every fundamental class $`z` of the torus, such as the cross product $`[S^1] \times [S^1]` over a
+principal ideal domain
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod")}`TauCeti.IsFundamentalClass.singularHomologyTopCatSphereGenerator_singularHomologyCross`),
+determines such a class $`y`, which is again fundamental, so both statements apply to it
+({forward}`TauCeti.exists_singularCap_pontryaginThomCollapse_torus`); generators $`o` and dual
+classes $`u` exist by
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Cross")}`TauCeti.exists_span_singularHomology_complSingleton_eq_top`
+and {name}`TauCeti.exists_singularKronecker_onePointThomPairIncl_eq_one`.
 
 ## Main results
 
-* `TauCeti.singularCap_pontryaginThomCollapse_torus`: `z ⌢ c^* u = -i_* y` on the torus.
-* `TauCeti.singularCap_pontryaginThomCollapse_torus_ne`: `z ⌢ c^* u ≠ i_* y` when `2 ≠ 0`.
-* `TauCeti.exists_singularCap_pontryaginThomCollapse_torus`: every fundamental class of the torus
-  determines a fundamental class of `N` in the convention "core followed by fibre", for which both
-  hold.
+* {forward}`TauCeti.singularCap_pontryaginThomCollapse_torus`: $`z \frown c^* u = -i_* y` on the
+  torus.
+* {forward}`TauCeti.singularCap_pontryaginThomCollapse_torus_ne`: $`z \frown c^* u \ne i_* y` when
+  $`2 \ne 0`.
+* {forward}`TauCeti.exists_singularCap_pontryaginThomCollapse_torus`: every fundamental class of the
+  torus determines a fundamental class of $`N` in the convention "core followed by fibre", for which
+  both hold.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Example 3.31 (cap products on the torus).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Remark 9.2.4.
@@ -81,10 +89,11 @@ variable {e : EuclideanSpace ℝ (Fin 1) → TopCat.sphere.{0} 1} (he : IsOpenEm
     (TopCat.sphere.{0} 1)}
 
 include ho hu in
-/-- **The Pontryagin–Thom cap formula on the torus.** For the circle `S¹ × {e 0}` of the torus,
-framed by an open embedding `e : ℝ → S¹` of the second factor, a class `u` with `⟨u, o⟩ = 1` and a
-class `y` of the circle related to `z ∈ H₂(T²; k)` by the convention "core followed by fibre",
-`z ⌢ c^* u = -i_* y`: the sign `(-1)^(1 * 1)` of the general formula. -/
+/-- *The Pontryagin–Thom cap formula on the torus.* For the circle $`S^1 \times \{e(0)\}` of the
+torus, framed by an open embedding $`e : \mathbb{R} \to S^1` of the second factor, a class {lean}`u`
+with $`\langle u, o\rangle = 1` and a class {lean}`y` of the circle related to $`z \in H_2(T^2; k)`
+by the convention "core followed by fibre", $`z \frown c^* u = -i_* y`: the sign $`(-1)^{1 \cdot 1}`
+of the general formula. -/
 theorem singularCap_pontryaginThomCollapse_torus
     (hy : ∀ s : TopCat.sphere.{0} 1,
       singularHomologyToLocalHomology (𝟙_ (ModuleCat.{0} k) ⊗ 𝟙_ (ModuleCat.{0} k)) (s, e 0)
@@ -110,9 +119,10 @@ theorem singularCap_pontryaginThomCollapse_torus
   simp
 
 include ho hu in
-/-- **The Pontryagin–Thom cap formula on the torus needs its sign.** In the setting of
-`TauCeti.singularCap_pontryaginThomCollapse_torus`, if `2 ≠ 0` in `k` and `y` is a fundamental
-class of the circle, then `z ⌢ c^* u ≠ i_* y`: the formula without the sign `(-1)^(n k)` fails. -/
+/-- *The Pontryagin–Thom cap formula on the torus needs its sign.* In the setting of
+{name}`TauCeti.singularCap_pontryaginThomCollapse_torus`, if $`2 \ne 0` in {lean}`k` and {lean}`y`
+is a fundamental class of the circle, then $`z \frown c^* u \ne i_* y`: the formula without the sign
+$`(-1)^{n k}` fails. -/
 theorem singularCap_pontryaginThomCollapse_torus_ne (h2 : (2 : k) ≠ 0)
     (hyμ : IsFundamentalClass y)
     (hy : ∀ s : TopCat.sphere.{0} 1,
@@ -142,10 +152,10 @@ theorem singularCap_pontryaginThomCollapse_torus_ne (h2 : (2 : k) ≠ 0)
   rwa [hu, one_smul] at hne
 
 include he ho hu in
-/-- **The torus check for every fundamental class.** Every fundamental class `z` of the torus
-`T² = S¹ × S¹`, such as `[S¹] × [S¹]`, determines a fundamental class `y` of the circle
-`S¹ × {e 0}` in the convention "core followed by fibre", and `z ⌢ c^* u = -i_* y`; when `2 ≠ 0`
-in `k`, moreover `z ⌢ c^* u ≠ i_* y`. -/
+/-- *The torus check for every fundamental class.* Every fundamental class {lean}`z` of the torus
+$`T^2 = S^1 \times S^1`, such as $`[S^1] \times [S^1]`, determines a fundamental class $`y` of the
+circle $`S^1 \times \{e(0)\}` in the convention "core followed by fibre", and
+$`z \frown c^* u = -i_* y`; when $`2 \ne 0` in {lean}`k`, moreover $`z \frown c^* u \ne i_* y`. -/
 theorem exists_singularCap_pontryaginThomCollapse_torus (hz : IsFundamentalClass z) :
     ∃ y : ((singularHomologyFunctor (ModuleCat.{0} k) 1).obj (𝟙_ (ModuleCat.{0} k))).obj
         (TopCat.sphere.{0} 1),

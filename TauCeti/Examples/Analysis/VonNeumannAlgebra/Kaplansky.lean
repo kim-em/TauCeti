@@ -13,6 +13,9 @@ public import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
 public import TauCeti.Analysis.VonNeumannAlgebra.Kaplansky
 public import TauCeti.Analysis.VonNeumannAlgebra.Lattice
 import Mathlib.Analysis.InnerProductSpace.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples and negative controls for Kaplansky's density theorem
@@ -20,20 +23,30 @@ import Mathlib.Analysis.InnerProductSpace.LinearMap
 We verify two opposite regimes of Kaplansky's density theorem and show that operator-norm closure
 cannot replace strong-operator closure in the positive-contraction clause:
 
-* For the scalar star subalgebra `⊥` (`ℂ • 1`), the double commutant is `⊥` itself, so the unit
-  balls of `⊥` and `⊥''` coincide and the strong-operator unit ball of `⊥` is already closed.
-* For the unital star subalgebra `finiteRankPlusScalars H` of finite-rank perturbations of scalars
-  on a complete complex Hilbert space `H`, the commutant consists of the scalars and the double
-  commutant is all of `H →L[ℂ] H`. By Kaplansky's density theorem, the strong-operator closure of
-  its unit ball is the entire unit ball of `H →L[ℂ] H`, and the strong-operator closure of its
-  positive contractions is all of `Set.Icc 0 1`.
-* On `ℓ^2(ℕ, ℂ)`, the diagonal orthogonal projection `evenProjection` onto the even coordinates is
-  a positive contraction in `(finiteRankPlusScalars ℓ^2(ℕ, ℂ))'' = Set.univ`, approximated in the
-  strong operator topology by its finite-rank coordinate truncations `evenProjectionTrunc n`. Yet
-  for every scalar `c : ℂ` and compact operator `K`, we have
-  `max ‖1 - c‖ ‖c‖ ≤ ‖evenProjection - (algebraMap ℂ _ c + K)‖`, hence
-  `1 / 2 ≤ ‖evenProjection - a‖` for every `a ∈ finiteRankPlusScalars ℓ^2(ℕ, ℂ)`. Thus
-  `evenProjection` lies at operator-norm distance at least `1 / 2` from `finiteRankPlusScalars`,
+* For the scalar star subalgebra $`\bot` ($`\mathbb{C} \cdot 1`), the double commutant is $`\bot`
+  itself, so the unit balls of $`\bot` and $`\bot''` coincide and the strong-operator unit ball of
+  $`\bot` is already closed.
+* For the unital star subalgebra
+  {forward (full := TauCeti.KaplanskyExample.finiteRankPlusScalars)}`finiteRankPlusScalars` applied
+  to $`H` of finite-rank perturbations of scalars on a complete complex Hilbert space $`H`, the
+  commutant consists of the scalars and the double commutant is the whole algebra
+  $`\mathcal{B}(H)` of continuous $`\mathbb{C}`-linear operators on $`H`. By Kaplansky's density
+  theorem, the strong-operator closure of its unit ball is the entire unit ball of
+  $`\mathcal{B}(H)`, and the strong-operator closure of its positive contractions is all of
+  {lean}`Set.Icc 0 1`.
+* On $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`, the diagonal orthogonal projection
+  {forward (full := TauCeti.KaplanskyExample.evenProjection)}`evenProjection` onto the even
+  coordinates is a positive contraction in
+  $`(\operatorname{finiteRankPlusScalars}(\ell^2(\mathbb{N}, \mathbb{C})))''`, which is the whole
+  set of bounded operators, approximated in the strong operator topology by its finite-rank
+  coordinate truncations {forward_lean (ns := TauCeti.KaplanskyExample)}`evenProjectionTrunc n`. Yet
+  for every scalar $`c : \mathbb{C}` and compact operator $`K`, we have
+  {forward_lean (ns := TauCeti.KaplanskyExample)}`max ‖1 - c‖ ‖c‖ ≤ ‖evenProjection - (algebraMap ℂ _ c + K)‖`,
+  hence {forward_lean (ns := TauCeti.KaplanskyExample)}`1 / 2 ≤ ‖evenProjection - a‖` for every
+  $`a \in \operatorname{finiteRankPlusScalars}(\ell^2(\mathbb{N}, \mathbb{C}))`. Thus
+  {forward (full := TauCeti.KaplanskyExample.evenProjection)}`evenProjection` lies at operator-norm
+  distance at least $`1 / 2` from
+  {forward (full := TauCeti.KaplanskyExample.finiteRankPlusScalars)}`finiteRankPlusScalars`,
   demonstrating that strong-operator density in Kaplansky's theorem cannot be upgraded to norm
   density.
 -/
@@ -47,20 +60,21 @@ open scoped ComplexOrder ENNReal InnerProductSpace lp Topology
 
 namespace TauCeti.KaplanskyExample
 
-/-! ### Positive trivial check: the scalar star subalgebra `⊥` -/
+/-! ## Positive trivial check: the scalar star subalgebra $`\bot` -/
 
 section Bot
 
 variable (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The double commutant of the scalar star subalgebra `⊥` equals `⊥`. -/
+/-- The double commutant of the scalar star subalgebra $`\bot` equals $`\bot`. -/
 theorem centralizer_centralizer_coe_bot :
     ((⊥ : StarSubalgebra ℂ (H →L[ℂ] H)) : Set (H →L[ℂ] H)).centralizer.centralizer =
       ((⊥ : StarSubalgebra ℂ (H →L[ℂ] H)) : Set (H →L[ℂ] H)) := by
   rw [← VonNeumannAlgebra.toStarSubalgebra_bot]
   exact (⊥ : VonNeumannAlgebra H).centralizer_centralizer
 
-/-- For `⊥ = ℂ • 1`, the strong-operator closure of the unit ball is the unit ball of `⊥` itself. -/
+/-- For $`\bot = \mathbb{C} \cdot 1`, the strong-operator closure of the unit ball is the unit ball
+of $`\bot` itself. -/
 theorem closure_unitBall_bot_eq_image :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
         {x : H →L[ℂ] H | x ∈ (⊥ : StarSubalgebra ℂ (H →L[ℂ] H)) ∧ ‖x‖ ≤ 1}) =
@@ -78,8 +92,8 @@ section FiniteRankPlusScalars
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 variable (H) in
-/-- The unital star subalgebra of bounded operators of the form `algebraMap ℂ _ c + F` with `F` of
-finite rank. -/
+/-- The unital star subalgebra of bounded operators of the form $`\operatorname{algebraMap}(c) + F`
+with $`F` of finite rank. -/
 def finiteRankPlusScalars : StarSubalgebra ℂ (H →L[ℂ] H) :=
   (NonUnitalStarSubalgebra.unitization (ContinuousLinearMap.finiteRankOperators ℂ H)).range
 
@@ -97,12 +111,13 @@ theorem mem_finiteRankPlusScalars {T : H →L[ℂ] H} :
         ContinuousLinearMap.finiteRankOperators ℂ H), ?_⟩
     simp [NonUnitalStarSubalgebra.unitization_apply]
 
-/-- Every finite-rank operator belongs to `finiteRankPlusScalars H`. -/
+/-- Every finite-rank operator belongs to {lean}`finiteRankPlusScalars H`. -/
 theorem mem_finiteRankPlusScalars_of_hasFiniteRange {F : H →L[ℂ] H}
     (hF : (F : H →ₗ[ℂ] H).HasFiniteRange) : F ∈ finiteRankPlusScalars H :=
   mem_finiteRankPlusScalars.2 ⟨0, F, hF, by simp⟩
 
-/-- The commutant of `finiteRankPlusScalars H` consists strictly of scalar multiples of `1`. -/
+/-- The commutant of {lean}`finiteRankPlusScalars H` consists strictly of scalar multiples of $`1`.
+-/
 theorem centralizer_coe_finiteRankPlusScalars :
     (finiteRankPlusScalars H : Set (H →L[ℂ] H)).centralizer =
       Set.range (algebraMap ℂ (H →L[ℂ] H)) := by
@@ -126,14 +141,15 @@ theorem centralizer_coe_finiteRankPlusScalars :
   · rintro _ ⟨c, rfl⟩ S _
     exact (Algebra.commutes c S).symm
 
-/-- The double commutant of `finiteRankPlusScalars H` is the entire algebra `H →L[ℂ] H`. -/
+/-- The double commutant of {lean}`finiteRankPlusScalars H` is the entire algebra {lean}`H →L[ℂ] H`.
+-/
 theorem centralizer_centralizer_coe_finiteRankPlusScalars :
     (finiteRankPlusScalars H : Set (H →L[ℂ] H)).centralizer.centralizer = Set.univ := by
   rw [centralizer_coe_finiteRankPlusScalars, ← VonNeumannAlgebra.coe_bot,
     ← VonNeumannAlgebra.coe_commutant, VonNeumannAlgebra.commutant_bot, VonNeumannAlgebra.coe_top]
 
 /-- By Kaplansky's density theorem, the strong-operator closure of the unit ball of
-`finiteRankPlusScalars H` is the entire unit ball of `H →L[ℂ] H`. -/
+{lean}`finiteRankPlusScalars H` is the entire unit ball of {lean}`H →L[ℂ] H`. -/
 theorem closure_unitBall_finiteRankPlusScalars :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
         {x : H →L[ℂ] H | x ∈ finiteRankPlusScalars H ∧ ‖x‖ ≤ 1}) =
@@ -143,7 +159,7 @@ theorem closure_unitBall_finiteRankPlusScalars :
     (finiteRankPlusScalars H).closure_unitBall_eq_unitBall_double_centralizer
 
 /-- By the positive-part Kaplansky density theorem, the strong-operator closure of the positive
-contractions of `finiteRankPlusScalars H` is the entire order interval `Set.Icc 0 1`. -/
+contractions of {lean}`finiteRankPlusScalars H` is the entire order interval {lean}`Set.Icc 0 1`. -/
 theorem closure_inter_Icc_zero_one_finiteRankPlusScalars :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
         ((finiteRankPlusScalars H : Set (H →L[ℂ] H)) ∩ Icc 0 1)) =
@@ -166,9 +182,10 @@ theorem closure_inter_Icc_zero_one_finiteRankPlusScalars :
 
 end FiniteRankPlusScalars
 
-/-! ### Negative control on `ℓ^2(ℕ, ℂ)`: strong density vs. operator-norm distance `≥ 1 / 2` -/
+/-! ### Negative control on $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`: strong density vs.
+operator-norm distance $`\ge 1 / 2` -/
 
-/-- Bounded sequence on `ℕ` equal to `1` on even indices and `0` on odd indices. -/
+/-- Bounded sequence on $`\mathbb{N}` equal to $`1` on even indices and $`0` on odd indices. -/
 def evenSeq : ℓ^∞(ℕ, ℂ) :=
   ⟨fun n ↦ if Even n then 1 else 0,
     memℓp_infty ⟨1, by rintro _ ⟨n, rfl⟩; dsimp; split_ifs <;> simp⟩⟩
@@ -176,21 +193,22 @@ def evenSeq : ℓ^∞(ℕ, ℂ) :=
 @[simp]
 theorem evenSeq_apply (n : ℕ) : evenSeq n = if Even n then 1 else 0 := (rfl)
 
-/-- Diagonal orthogonal projection on `ℓ^2(ℕ, ℂ)` onto the closed span of the even basis vectors. -/
+/-- Diagonal orthogonal projection on $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` onto the closed span
+of the even basis vectors. -/
 def evenProjection : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ) :=
   lp.diagonalCLM evenSeq
 
-/-- `evenProjection` is the diagonal operator with symbol `evenSeq`. -/
+/-- {name}`evenProjection` is the diagonal operator with symbol {name}`evenSeq`. -/
 theorem evenProjection_def : evenProjection = lp.diagonalCLM evenSeq :=
   (rfl)
 
-/-- On coordinates, `evenProjection` retains even entries and zeroes odd entries. -/
+/-- On coordinates, {name}`evenProjection` retains even entries and zeroes odd entries. -/
 @[simp]
 theorem evenProjection_apply (x : ℓ^2(ℕ, ℂ)) (n : ℕ) :
     evenProjection x n = if Even n then x n else 0 := by
   simp [evenProjection_def]
 
-/-- `evenProjection` is an orthogonal projection (`IsStarProjection`). -/
+/-- {name}`evenProjection` is an orthogonal projection ({name}`IsStarProjection`). -/
 theorem isStarProjection_evenProjection : IsStarProjection evenProjection where
   isIdempotentElem := by
     ext x n
@@ -202,29 +220,31 @@ theorem isStarProjection_evenProjection : IsStarProjection evenProjection where
     simp only [evenSeq_apply]
     split_ifs <;> simp
 
-/-- Finite-rank coordinate truncations of `evenProjection` along `Finset.range n`. -/
+/-- Finite-rank coordinate truncations of {name}`evenProjection` along {lean}`Finset.range n`. -/
 def evenProjectionTrunc (n : ℕ) : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ) :=
   lp.diagonalTruncation evenSeq (Finset.range n)
 
-/-- `evenProjectionTrunc n` is the `Finset.range n` diagonal truncation of `evenSeq`. -/
+/-- {lean}`evenProjectionTrunc n` is the {lean}`Finset.range n` diagonal truncation of
+{name}`evenSeq`. -/
 theorem evenProjectionTrunc_def (n : ℕ) :
     evenProjectionTrunc n = lp.diagonalTruncation evenSeq (Finset.range n) :=
   (rfl)
 
-/-- On coordinates, `evenProjectionTrunc n` retains even entries strictly below `n`. -/
+/-- On coordinates, {lean}`evenProjectionTrunc n` retains even entries strictly below {lean}`n`. -/
 @[simp]
 theorem evenProjectionTrunc_apply (n : ℕ) (x : ℓ^2(ℕ, ℂ)) (k : ℕ) :
     evenProjectionTrunc n x k = if k < n ∧ Even k then x k else 0 := by
   simp only [evenProjectionTrunc_def, lp.diagonalTruncation_apply, Finset.mem_range, evenSeq_apply]
   split_ifs <;> simp_all
 
-/-- `evenProjection` is a positive contraction (`0 ≤ evenProjection` and `evenProjection ≤ 1`). -/
+/-- {name}`evenProjection` is a positive contraction ({lean}`0 ≤ evenProjection` and
+{lean}`evenProjection ≤ 1`). -/
 theorem evenProjection_mem_Icc :
     evenProjection ∈ Icc (0 : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ)) 1 :=
   isStarProjection_evenProjection.mem_Icc
 
-/-- Each finite-rank truncation `evenProjectionTrunc n` is a positive contraction in
-`finiteRankPlusScalars ℓ^2(ℕ, ℂ)`. -/
+/-- Each finite-rank truncation {lean}`evenProjectionTrunc n` is a positive contraction in
+{lean}`finiteRankPlusScalars ℓ^2(ℕ, ℂ)`. -/
 theorem evenProjectionTrunc_mem_inter_Icc (n : ℕ) :
     evenProjectionTrunc n ∈
       (finiteRankPlusScalars ℓ^2(ℕ, ℂ) : Set (ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ))) ∩ Icc 0 1 := by
@@ -237,8 +257,8 @@ theorem evenProjectionTrunc_mem_inter_Icc (n : ℕ) :
       ((lp.isPositive_diagonalTruncation_iff evenSeq (Finset.range n)).2 fun k _ ↦ hd0 k),
     (lp.diagonalTruncation_le_diagonalCLM hd0 (Finset.range n)).trans evenProjection_mem_Icc.2⟩
 
-/-- The finite-rank positive contractions `evenProjectionTrunc n` converge to `evenProjection` in
-the strong operator topology. -/
+/-- The finite-rank positive contractions {forward_lean}`evenProjectionTrunc n` converge to
+{name}`evenProjection` in the strong operator topology. -/
 theorem tendsto_toPointwiseConvergenceCLM_evenProjectionTrunc :
     Tendsto (fun n ↦ ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ)
         ℓ^2(ℕ, ℂ) ℓ^2(ℕ, ℂ) (evenProjectionTrunc n))
@@ -249,8 +269,8 @@ theorem tendsto_toPointwiseConvergenceCLM_evenProjectionTrunc :
   exact (lp.tendsto_diagonalTruncation_apply (p := 2) ENNReal.ofNat_ne_top evenSeq x).comp
     tendsto_finset_range
 
-/-- `evenProjection` belongs to the strong-operator closure of the positive contractions in
-`finiteRankPlusScalars ℓ^2(ℕ, ℂ)`. -/
+/-- {name}`evenProjection` belongs to the strong-operator closure of the positive contractions in
+{lean}`finiteRankPlusScalars ℓ^2(ℕ, ℂ)`. -/
 theorem toPointwiseConvergenceCLM_evenProjection_mem_closure_inter_Icc :
     ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) ℓ^2(ℕ, ℂ) ℓ^2(ℕ, ℂ)
         evenProjection ∈
@@ -260,8 +280,9 @@ theorem toPointwiseConvergenceCLM_evenProjection_mem_closure_inter_Icc :
   rw [closure_inter_Icc_zero_one_finiteRankPlusScalars]
   exact ⟨evenProjection, evenProjection_mem_Icc, rfl⟩
 
-/-- Every compact perturbation of a scalar `c • 1 + K` on `ℓ^2(ℕ, ℂ)` has operator-norm distance at
-least `max ‖1 - c‖ ‖c‖` from `evenProjection`. -/
+/-- Every compact perturbation of a scalar $`c \cdot 1 + K` on
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` has operator-norm distance at least $`\max \|1 - c\| \|c\|`
+from {name}`evenProjection`. -/
 theorem max_norm_le_norm_evenProjection_sub_algebraMap_add_compact (c : ℂ)
     {K : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ)} (hK : IsCompactOperator K) :
     max ‖1 - c‖ ‖c‖ ≤
@@ -291,8 +312,8 @@ theorem max_norm_le_norm_evenProjection_sub_algebraMap_add_compact (c : ℂ)
     (fun _ _ h ↦ Nat.add_lt_add_right (Nat.mul_lt_mul_of_pos_left h two_pos) 1) 0 fun k ↦ by
       simp [evenProjection_def, e, lp.diagonalCLM_single]
 
-/-- Every element of `finiteRankPlusScalars ℓ^2(ℕ, ℂ)` lies at operator-norm distance at least
-`1 / 2` from `evenProjection`. -/
+/-- Every element of {lean}`finiteRankPlusScalars ℓ^2(ℕ, ℂ)` lies at operator-norm distance at least
+$`1 / 2` from {name}`evenProjection`. -/
 theorem half_le_norm_evenProjection_sub {a : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ)}
     (ha : a ∈ finiteRankPlusScalars ℓ^2(ℕ, ℂ)) :
     (1 / 2 : ℝ) ≤ ‖evenProjection - a‖ := by
@@ -301,9 +322,9 @@ theorem half_le_norm_evenProjection_sub {a : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ
   have h1 : (1 : ℝ) ≤ ‖1 - c‖ + ‖c‖ := by simpa using norm_add_le (1 - c) c
   linarith [le_max_left ‖1 - c‖ ‖c‖, le_max_right ‖1 - c‖ ‖c‖]
 
-/-- `evenProjection` does not lie in the operator-norm closure of
-`finiteRankPlusScalars ℓ^2(ℕ, ℂ)`, so the strong-operator closure in Kaplansky's density theorem
-cannot be strengthened to operator-norm closure. -/
+/-- {name}`evenProjection` does not lie in the operator-norm closure of
+{lean}`finiteRankPlusScalars ℓ^2(ℕ, ℂ)`, so the strong-operator closure in Kaplansky's density
+theorem cannot be strengthened to operator-norm closure. -/
 theorem evenProjection_notMem_closure_finiteRankPlusScalars :
     evenProjection ∉
       closure (finiteRankPlusScalars ℓ^2(ℕ, ℂ) : Set (ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ))) := fun hcl ↦ by

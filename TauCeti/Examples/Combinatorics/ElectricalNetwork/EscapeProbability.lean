@@ -10,23 +10,26 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 public import TauCeti.Combinatorics.ElectricalNetwork.EscapeProbability
 
+set_option doc.verso true
+
 /-!
 # Escape probabilities on a path, a triangle and an edge with a loop
 
-Three checks of the escape probability formula `P_a(τ_z < τ_a⁺) = 1 / (c a * R(a ↔ z))` of
-`TauCeti.ElectricalNetwork.escapeProb_eq`. Each effective resistance is read off an explicit
+Three checks of the escape probability formula
+$`P_a(\tau_z < \tau_a^+) = 1 / (c(a) \cdot R(a \leftrightarrow z))` of
+{name}`TauCeti.ElectricalNetwork.escapeProb_eq`. Each effective resistance is read off an explicit
 potential that is harmonic away from the two terminals, through
-`TauCeti.ElectricalNetwork.effResistance_eq_div`.
+{name}`TauCeti.ElectricalNetwork.effResistance_eq_div`.
 
-* On the unit path `0 — 1 — 2`, `c 0 = 1` and `R(0 ↔ 2) = 2`, so the walk started at `0` reaches
-  `2` before it returns to `0` with probability `1/2`.
-* On the unit triangle, `c 0 = 2` and `R(0 ↔ 2) = 2/3`, the value of a unit resistor in parallel
-  with two in series, so the escape probability is `3/4`. A direct first-step count agrees: the
-  walk steps to `2` with probability `1/2`, or to `1` and from there to `2` with probability
-  `1/2 · 1/2`.
-* On the unit edge `0 — 1` with a unit loop at `0`, the weight `c 0 = 2` counts the loop,
-  `R(0 ↔ 1) = 1`, and the escape probability is `1/2`, the probability that the first step leaves
-  `0`. Leaving the loop out of `c 0` would give the wrong value `1`.
+* On the unit path $`0 - 1 - 2`, $`c(0) = 1` and $`R(0 \leftrightarrow 2) = 2`, so the walk started
+  at $`0` reaches $`2` before it returns to $`0` with probability $`1/2`.
+* On the unit triangle, $`c(0) = 2` and $`R(0 \leftrightarrow 2) = 2/3`, the value of a unit
+  resistor in parallel with two in series, so the escape probability is $`3/4`. A direct first-step
+  count agrees: the walk steps to $`2` with probability $`1/2`, or to $`1` and from there to $`2`
+  with probability $`1/2 \cdot 1/2`.
+* On the unit edge $`0 - 1` with a unit loop at $`0`, the weight $`c(0) = 2` counts the loop,
+  $`R(0 \leftrightarrow 1) = 1`, and the escape probability is $`1/2`, the probability that the
+  first step leaves $`0`. Leaving the loop out of $`c(0)` would give the wrong value $`1`.
 -/
 
 public section
@@ -35,9 +38,9 @@ namespace TauCeti.Examples.ElectricalNetworkEscapeProbability
 
 open TauCeti ElectricalNetwork
 
-/-! ### The unit path -/
+/-! ## The unit path -/
 
-/-- The path `0 — 1 — 2` with unit conductances. -/
+/-- The path $`0 - 1 - 2` with unit conductances. -/
 noncomputable def unitPath : ElectricalNetwork (Fin 3) where
   cond i j := ![![0, 1, 0], ![1, 0, 1], ![0, 1, 0]] i j
   symm i j := by fin_cases i <;> fin_cases j <;> rfl
@@ -54,7 +57,7 @@ theorem preconnected_unitPath : unitPath.graph.Preconnected := by
     · exact h12.symm.reachable.trans h01.symm.reachable
   exact fun u v => (h u).trans (h v).symm
 
-/-- Two unit resistors in series: `R(0 ↔ 2) = 2` on the unit path. -/
+/-- Two unit resistors in series: $`R(0 \leftrightarrow 2) = 2` on the unit path. -/
 theorem effResistance_unitPath : unitPath.effResistance 0 2 = 2 := by
   have hW : ∀ x ∉ ({0, 2} : Set (Fin 3)), unitPath.HarmonicAt ![2, 1, 0] x := by
     intro x hx
@@ -65,8 +68,8 @@ theorem effResistance_unitPath : unitPath.effResistance 0 2 = 2 := by
   rw [unitPath.effResistance_eq_div preconnected_unitPath hW (by simp), Fin.sum_univ_three]
   norm_num [unitPath]
 
-/-- On the unit path, the walk started at `0` reaches `2` before it returns to `0` with
-probability `1/2`. -/
+/-- On the unit path, the walk started at $`0` reaches $`2` before it returns to $`0` with
+probability $`1/2`. -/
 theorem escapeProb_unitPath : unitPath.escapeProb {0} {2} 0 = 1 / 2 := by
   rw [escapeProb_eq preconnected_unitPath (by decide), effResistance_unitPath, weight_def,
     Fin.sum_univ_three]
@@ -74,7 +77,7 @@ theorem escapeProb_unitPath : unitPath.escapeProb {0} {2} 0 = 1 / 2 := by
 
 /-! ### The unit triangle -/
 
-/-- The triangle on `0, 1, 2` with unit conductances. -/
+/-- The triangle on $`0, 1, 2` with unit conductances. -/
 noncomputable def unitTriangle : ElectricalNetwork (Fin 3) where
   cond i j := ![![0, 1, 1], ![1, 0, 1], ![1, 1, 0]] i j
   symm i j := by fin_cases i <;> fin_cases j <;> rfl
@@ -89,7 +92,8 @@ theorem preconnected_unitTriangle : unitTriangle.graph.Preconnected := by
     · exact (unitTriangle.graph_adj.2 ⟨by decide, by simp [unitTriangle]⟩).reachable
   exact fun u v => (h u).trans (h v).symm
 
-/-- A unit resistor in parallel with two in series: `R(0 ↔ 2) = 2/3` on the unit triangle. -/
+/-- A unit resistor in parallel with two in series: $`R(0 \leftrightarrow 2) = 2/3` on the unit
+triangle. -/
 theorem effResistance_unitTriangle : unitTriangle.effResistance 0 2 = 2 / 3 := by
   have hW : ∀ x ∉ ({0, 2} : Set (Fin 3)), unitTriangle.HarmonicAt ![1, 1 / 2, 0] x := by
     intro x hx
@@ -101,8 +105,8 @@ theorem effResistance_unitTriangle : unitTriangle.effResistance 0 2 = 2 / 3 := b
     Fin.sum_univ_three]
   norm_num [unitTriangle]
 
-/-- On the unit triangle, the walk started at `0` reaches `2` before it returns to `0` with
-probability `3/4`. -/
+/-- On the unit triangle, the walk started at $`0` reaches $`2` before it returns to $`0` with
+probability $`3/4`. -/
 theorem escapeProb_unitTriangle : unitTriangle.escapeProb {0} {2} 0 = 3 / 4 := by
   rw [escapeProb_eq preconnected_unitTriangle (by decide), effResistance_unitTriangle,
     weight_def, Fin.sum_univ_three]
@@ -110,7 +114,7 @@ theorem escapeProb_unitTriangle : unitTriangle.escapeProb {0} {2} 0 = 3 / 4 := b
 
 /-! ### An edge with a loop -/
 
-/-- The unit edge `0 — 1` with a unit loop at `0`. -/
+/-- The unit edge $`0 - 1` with a unit loop at $`0`. -/
 noncomputable def loopEdge : ElectricalNetwork (Fin 2) where
   cond i j := ![![1, 1], ![1, 0]] i j
   symm i j := by fin_cases i <;> fin_cases j <;> rfl
@@ -129,7 +133,8 @@ theorem preconnected_loopEdge : loopEdge.graph.Preconnected := by
     · exact h01.symm.reachable
   exact fun u v => (h u).trans (h v).symm
 
-/-- The loop does not change the effective resistance of the unit edge: `R(0 ↔ 1) = 1`. -/
+/-- The loop does not change the effective resistance of the unit edge:
+$`R(0 \leftrightarrow 1) = 1`. -/
 theorem effResistance_loopEdge : loopEdge.effResistance 0 1 = 1 := by
   have hW : ∀ x ∉ ({0, 1} : Set (Fin 2)), loopEdge.HarmonicAt ![1, 0] x := by
     intro x hx
@@ -137,8 +142,8 @@ theorem effResistance_loopEdge : loopEdge.effResistance 0 1 = 1 := by
   rw [loopEdge.effResistance_eq_div preconnected_loopEdge hW (by simp), Fin.sum_univ_two]
   norm_num [loopEdge]
 
-/-- On the unit edge with a loop at `0`, the walk started at `0` reaches `1` before it returns to
-`0` with probability `1/2`: the loop counts in the weight `c 0 = 2`. -/
+/-- On the unit edge with a loop at $`0`, the walk started at $`0` reaches $`1` before it returns to
+$`0` with probability $`1/2`: the loop counts in the weight $`c(0) = 2`. -/
 theorem escapeProb_loopEdge : loopEdge.escapeProb {0} {1} 0 = 1 / 2 := by
   rw [escapeProb_eq preconnected_loopEdge (by decide), effResistance_loopEdge, weight_def,
     Fin.sum_univ_two]

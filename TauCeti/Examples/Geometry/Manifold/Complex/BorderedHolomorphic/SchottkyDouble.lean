@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDoub
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import Mathlib.Topology.Order.IntermediateValue
+
+set_option doc.verso true
 /-!
 # Native Schottky sheet and boundary examples
 

@@ -10,25 +10,27 @@ import TauCeti.Combinatorics.Ramsey.SmallValues
 import TauCeti.Combinatorics.Ramsey.Uniformity.One
 import TauCeti.Combinatorics.Ramsey.Uniformity.Two
 
+set_option doc.verso true
+
 /-!
 # Regression examples: hypergraph Ramsey numbers in small uniformities
 
 These examples compute hypergraph Ramsey numbers from a downstream module, through public
 statements only:
 
-* uniformity `0`: colouring the one empty subset chooses a colour, so the number is the largest
-  demand, and `0` with no colours;
-* uniformity `1`: colourings of the points, where the number is `1 + ∑ₖ (f k - 1)` when every
-  demand is positive (so `1` with no colours), and `0` when some demand is `0`;
-* uniformity `2`: the graph Ramsey numbers, such as `R(3, 3) = 6`, and `2` with no colours;
-* uniformity `3`: a demand smaller than the uniformity is met by every set of that size, so the
-  demands `(2, 5)` and `(2, 4, 4)` give `2` and `(1, 4)` gives `1`; the demands `(3, 3)` give `3`
-  (the one triple of a three-element set has some colour), and `(4, 3)` give `4`.
+* uniformity $`0`: colouring the one empty subset chooses a colour, so the number is the largest
+  demand, and $`0` with no colours;
+* uniformity $`1`: colourings of the points, where the number is $`1 + \sum_k (f(k) - 1)` when every
+  demand is positive (so $`1` with no colours), and $`0` when some demand is $`0`;
+* uniformity $`2`: the graph Ramsey numbers, such as $`R(3, 3) = 6`, and $`2` with no colours;
+* uniformity $`3`: a demand smaller than the uniformity is met by every set of that size, so the
+  demands $`(2, 5)` and $`(2, 4, 4)` give $`2` and $`(1, 4)` gives $`1`; the demands $`(3, 3)` give
+  $`3` (the one triple of a three-element set has some colour), and $`(4, 3)` give $`4`.
 -/
 
 open Finset TauCeti
 
-/-! ### Uniformity zero -/
+/-! ## Uniformity zero -/
 
 -- The number is the largest demand.
 example : hypergraphRamseyNumber 0 ![2, 5] = 5 := by

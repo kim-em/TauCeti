@@ -7,6 +7,8 @@ module
 
 import TauCeti.Computability.Priority.Records
 
+set_option doc.verso true
+
 /-!
 # Regression examples: priority records
 
@@ -14,17 +16,17 @@ These examples exercise priority records from a downstream module, through publi
 only:
 
 * the guard is load-bearing: on the empty records, the unguarded truncation for an update at
-  priority `3` changes the record at priority `0`, of strictly higher priority, while the guarded
+  priority $`3` changes the record at priority $`0`, of strictly higher priority, while the guarded
   update changes nothing;
-* a genuine reset: priority `1` holds a record, attention to priority `0` resets it, and priority
-  `1` then recovers with a different record;
-* local finiteness without global silence: when requirement `e` receives attention exactly at
-  stage `e`, some requirement receives attention at every stage and the records grow without
+* a genuine reset: priority $`1` holds a record, attention to priority $`0` resets it, and priority
+  $`1` then recovers with a different record;
+* local finiteness without global silence: when requirement $`e` receives attention exactly at
+  stage $`e`, some requirement receives attention at every stage and the records grow without
   bound, yet every record settles.
 
-Requirement `e` attends at stage `n` when the update scheduled at stage `n` has priority `e`; it
-has then been applied in the records `run sched init (n + 1)`, and `attentionStages` records the
-run index `n + 1`.
+Requirement $`e` attends at stage $`n` when the update scheduled at stage $`n` has priority $`e`; it
+has then been applied in the records $`\operatorname{run}(\mathit{sched}, \mathit{init}, n + 1)`,
+and {name}`TauCeti.Priority.attentionStages` records the run index $`n + 1`.
 -/
 
 open TauCeti.Priority

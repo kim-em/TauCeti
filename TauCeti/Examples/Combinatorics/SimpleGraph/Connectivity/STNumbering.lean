@@ -7,23 +7,30 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.STNumbering
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `st`-numberings and bipolar orientations on the diamond graph
+# $`st`-numberings and bipolar orientations on the diamond graph
 
-The diamond graph on `Fin 4` is the four-cycle `0 — 1 — 2 — 3 — 0` together with the diagonal
-`0 — 2`, obtained from `⊤` by deleting the single edge `s(1, 3)`. These examples exercise the
-public API of `SimpleGraph.STNumbering` and its induced `TauCeti.DoubledQuiver.Orientation` on:
+The diamond graph on {lean}`Fin 4` is the four-cycle
+$`0 \text{ — } 1 \text{ — } 2 \text{ — } 3 \text{ — } 0` together with the diagonal
+$`0 \text{ — } 2`, obtained from {lean}`(⊤ : SimpleGraph (Fin 4))` by deleting the single edge
+$`s(1, 3)`. These examples exercise the public API of {name}`SimpleGraph.STNumbering` and its
+induced {name}`TauCeti.DoubledQuiver.Orientation` on:
 
-* a cycle edge (`s = 0`, `t = 3`), ordered `[0, 1, 2, 3]` along the four-cycle arc `0 — 1 — 2 — 3`
-  with the chord `0 — 2` oriented forward;
-* the diagonal edge (`s = 0`, `t = 2`), ordered `[0, 1, 3, 2]` by starting at the triangle
-  `0 — 1 — 2 — 0` and inserting the open ear `0 — 3 — 2` before `2`;
-* the nonadjacent pair (`s = 1`, `t = 3`), ordered `[1, 0, 2, 3]`, certifying
-  `2`-vertex-connectivity of `diamond ⊔ SimpleGraph.edge 1 3` and illustrating the
-  Lempel–Even–Cederbaum equivalence
-  `SimpleGraph.nonempty_stNumbering_iff_isVertexConnected_two_sup_edge` when `s` and `t` are not
-  adjacent.
+* a cycle edge ($`s = 0`, $`t = 3`), ordered $`[0, 1, 2, 3]` along the four-cycle arc
+  $`0 \text{ — } 1 \text{ — } 2 \text{ — } 3` with the chord $`0 \text{ — } 2` oriented forward;
+* the diagonal edge ($`s = 0`, $`t = 2`), ordered $`[0, 1, 3, 2]` by starting at the triangle
+  $`0 \text{ — } 1 \text{ — } 2 \text{ — } 0` and inserting the open ear
+  $`0 \text{ — } 3 \text{ — } 2` before $`2`;
+* the nonadjacent pair ($`s = 1`, $`t = 3`), ordered $`[1, 0, 2, 3]`, certifying
+  $`2`-vertex-connectivity of
+  {forward_lean (ns := TauCeti.STNumberingExample)}`diamond ⊔ SimpleGraph.edge 1 3` and illustrating
+  the Lempel–Even–Cederbaum equivalence
+  {name}`SimpleGraph.nonempty_stNumbering_iff_isVertexConnected_two_sup_edge` when $`s` and $`t` are
+  not adjacent.
 -/
 
 public section
@@ -32,7 +39,8 @@ namespace TauCeti.STNumberingExample
 
 open SimpleGraph TauCeti.DoubledQuiver
 
-/-- The diamond graph on `Fin 4`: four-cycle `0 — 1 — 2 — 3 — 0` with diagonal `0 — 2`. -/
+/-- The diamond graph on {lean}`Fin 4`: four-cycle
+$`0 \text{ — } 1 \text{ — } 2 \text{ — } 3 \text{ — } 0` with diagonal $`0 \text{ — } 2`. -/
 abbrev diamond : SimpleGraph (Fin 4) :=
   (⊤ : SimpleGraph (Fin 4)).deleteEdges {s(1, 3)}
 
@@ -40,7 +48,7 @@ private theorem diamond_adj {u v : Fin 4} :
     diamond.Adj u v ↔ u ≠ v ∧ ¬(u = 1 ∧ v = 3) ∧ ¬(u = 3 ∧ v = 1) := by
   simp [diamond, deleteEdges_adj]
 
-/-- Explicit `st`-numbering `[0, 1, 2, 3]` across the cycle edge `0 — 3`. -/
+/-- Explicit $`st`-numbering $`[0, 1, 2, 3]` across the cycle edge $`0 \text{ — } 3`. -/
 def diamondCycleST : diamond.STNumbering 0 3 where
   numbering := Equiv.refl (Fin 4)
   source_first := rfl
@@ -63,8 +71,9 @@ private theorem val_diamondCycleST_numbering (v : Fin 4) :
     (diamondCycleST.numbering v).val = v.val :=
   (rfl)
 
-/-- Explicit `st`-numbering `[0, 1, 3, 2]` (values `0 ↦ 0, 1 ↦ 1, 2 ↦ 3, 3 ↦ 2`) across the
-diagonal edge `0 — 2`. -/
+/-- Explicit $`st`-numbering $`[0, 1, 3, 2]` (values
+$`0 \mapsto 0, 1 \mapsto 1, 2 \mapsto 3, 3 \mapsto 2`) across the diagonal edge $`0 \text{ — } 2`.
+-/
 def diamondDiagST : diamond.STNumbering 0 2 where
   numbering := Equiv.swap (2 : Fin 4) 3
   source_first := by decide
@@ -82,7 +91,8 @@ def diamondDiagST : diamond.STNumbering 0 2 where
     · exact (hv2 rfl).elim
     · exact ⟨2, by rw [diamond_adj]; decide, by decide⟩
 
-/-- Explicit `st`-numbering across the nonadjacent pair `(1, 3)` (`1 ↦ 0, 0 ↦ 1, 2 ↦ 2, 3 ↦ 3`). -/
+/-- Explicit $`st`-numbering across the nonadjacent pair $`(1, 3)`
+($`1 \mapsto 0, 0 \mapsto 1, 2 \mapsto 2, 3 \mapsto 3`). -/
 def diamondNonEdgeST : diamond.STNumbering 1 3 where
   numbering := Equiv.swap (0 : Fin 4) 1
   source_first := by decide

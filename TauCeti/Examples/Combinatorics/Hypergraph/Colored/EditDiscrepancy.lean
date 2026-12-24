@@ -8,13 +8,15 @@ module
 import TauCeti.Combinatorics.Hypergraph.Colored.EditDiscrepancy
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regression examples for the edit discrepancy of colored three-graphs
 
 These downstream examples check the normalization of the edit discrepancy through the public API:
 hosts with fewer than three vertices, including the empty host, have no triples and hence
-discrepancy `0`, while recoloring the one triple of a three-vertex host gives `6 / 3³ = 2 / 9`,
-not the fraction `1` of disagreeing unordered triples.
+discrepancy $`0`, while recoloring the one triple of a three-vertex host gives $`6 / 3^3 = 2 / 9`,
+not the fraction $`1` of disagreeing unordered triples.
 -/
 
 namespace TauCeti

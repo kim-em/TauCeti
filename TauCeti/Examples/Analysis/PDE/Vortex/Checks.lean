@@ -10,55 +10,68 @@ public import TauCeti.Analysis.PDE.Vortex.Index
 public import TauCeti.Analysis.PDE.Vortex.Moduli.Symmetry
 public import TauCeti.Analysis.PDE.Vortex.Moduli.Topology
 public import TauCeti.Topology.Sym.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalization checks for framed plane vortices
 
-The plane vortex equations `∂bar_a α = 0`, `*iF_a = (1 - |α|²) / 8` on the trivial line over `ℂ`
-are written in the real coordinates `x = (b₁, b₂, p, q)`, `a = i (b₁ ds + b₂ dt)`,
-`α = 2 (p + i q)` (`TauCeti.Vortex.equation`). This file tests that normalization, and the
-framed gauge group and zero divisors built on it, on explicit fields, and contrasts each value
-with the one a competing convention would give.
+The plane vortex equations $`\bar\partial_a \alpha = 0`, $`{*iF_a} = (1 - |\alpha|^2) / 8` on the
+trivial line over $`\mathbb{C}` are written in the real coordinates $`x = (b_1, b_2, p, q)`,
+$`a = i (b_1 \, ds + b_2 \, dt)`, $`\alpha = 2 (p + i q)` ({name}`TauCeti.Vortex.equation`). This
+file tests that normalization, and the framed gauge group and zero divisors built on it, on explicit
+fields, and contrasts each value with the one a competing convention would give.
 
-* **Flux.** A framed degree-`m` vortex has `∫ (1 - |α|²) = 16 π m`. The equation with curvature
-  coefficient `1/4` in place of `1/8`, coupling `2`, gives `8 π m` instead
-  (`integral_one_sub_sq_norm_sectionValue_eq_div`). The vacuum `(0, 1)`, the framed degree-`0`
-  vortex `TauCeti.Vortex.vacuumField_mem_framedVortexSubMulAction`, has `|α| ≡ 1` and empty zero
-  divisor (`isZeroMultiplicity_sectionValue_vacuumField`).
-* **The vacuum operator.** On constant fields the gauge-fixed operator at the vacuum is its
-  zeroth-order part `(b₁, b₂, p, q) ↦ (q, p, -b₂, b₁) / 2`, one half of an orthogonal map, so
-  `|L₀ x| = |x| / 2` (`gaugeFixedOperator_vacuumField_const`,
-  `norm_gaugeFixedOperator_vacuumField_const`). At `m = 0` the index `2m` is `0`: the Sobolev
-  realization at the vacuum is bijective (`bijective_sobolevGaugeFixedOperator_vacuumField`).
-  At `m = 1` the kernel is spanned by the two covariant translations of the vortex, the
+* *Flux.* A framed degree-$`m` vortex has $`\int (1 - |\alpha|^2) = 16 \pi m`. The equation with
+  curvature coefficient $`1/4` in place of $`1/8`, coupling $`2`, gives $`8 \pi m` instead
+  ({forward (full := TauCeti.Examples.PlaneVortex.integral_one_sub_sq_norm_sectionValue_eq_div)}`integral_one_sub_sq_norm_sectionValue_eq_div`).
+  The vacuum $`(0, 1)`, the framed degree-$`0` vortex
+  {name}`TauCeti.Vortex.vacuumField_mem_framedVortexSubMulAction`, has $`|\alpha| \equiv 1` and
+  empty zero divisor
+  ({forward (full := TauCeti.Examples.PlaneVortex.isZeroMultiplicity_sectionValue_vacuumField)}`isZeroMultiplicity_sectionValue_vacuumField`).
+* *The vacuum operator.* On constant fields the gauge-fixed operator at the vacuum is its
+  zeroth-order part $`(b_1, b_2, p, q) \mapsto (q, p, -b_2, b_1) / 2`, one half of an orthogonal
+  map, so $`|L_0 x| = |x| / 2`
+  ({forward (full := TauCeti.Examples.PlaneVortex.gaugeFixedOperator_vacuumField_const)}`gaugeFixedOperator_vacuumField_const`,
+  {forward (full := TauCeti.Examples.PlaneVortex.norm_gaugeFixedOperator_vacuumField_const)}`norm_gaugeFixedOperator_vacuumField_const`).
+  At $`m = 0` the index $`2m` is $`0`: the Sobolev realization at the vacuum is bijective
+  ({forward (full := TauCeti.Examples.PlaneVortex.bijective_sobolevGaugeFixedOperator_vacuumField)}`bijective_sobolevGaugeFixedOperator_vacuumField`).
+  At $`m = 1` the kernel is spanned by the two covariant translations of the vortex, the
   translations corrected by a gauge direction; that is already
-  `TauCeti.Vortex.range_covariantTranslationLinearMap`.
-* **The moduli space.** For `m = 0` the symmetric product is a point and every framed degree-`0`
-  vortex is gauge equivalent to the vacuum (`exists_framedGaugeGroup_smul_vacuumField_eq`). The
-  framed gauge group has no base-point condition: its values at `0` exhaust the circle
-  (`exists_mem_framedGaugeGroup_apply_zero_eq`), and two gauge transforms of the vacuum are
-  related by a gauge with `u(0) = 1` only when they agree at `0`
-  (`exists_smul_smul_vacuumField_eq_and_apply_zero_eq_one_iff`); the based quotient would carry
-  a free action of that circle. For `m = 1` the moduli space is homeomorphic to `ℂ`, and the
-  vortex with zero divisor `{z₀}` is the translate by `z₀` of the vortex centred at `0`
-  (`framedVortexModuliHomeomorphOne`,
-  `exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff_framedVortexDivisor_eq_oneEquiv`).
-* **Zero divisors record oriented order.** The section `w ↦ conj w` has no zero divisor at
-  all (`not_isZeroMultiplicity_conj`), although `|conj w| = |w|`: a definition of the order of
-  vanishing by the growth of `|α|` would give it order `1`.
-* **Flat scaling.** In the coordinate `w = √(2r) y` the coefficient `r/4` becomes `1/8`
-  (`TauCeti.Vortex.equation_dilateField_inv_sqrt_eq_zero_iff`); the coordinate `w = √r y` gives
-  the coupling-`2` equation, with coefficient `1/4`
-  (`coupledEquation_two_dilateField_inv_sqrt_eq_zero_iff`, `coupledEquation_two_apply_zero`),
-  whose vortices have the flux `8 π m` above.
+  {name}`TauCeti.Vortex.range_covariantTranslationLinearMap`.
+* *The moduli space.* For $`m = 0` the symmetric product is a point and every framed degree-$`0`
+  vortex is gauge equivalent to the vacuum
+  ({forward (full := TauCeti.Examples.PlaneVortex.exists_framedGaugeGroup_smul_vacuumField_eq)}`exists_framedGaugeGroup_smul_vacuumField_eq`).
+  The framed gauge group has no base-point condition: its values at $`0` exhaust the circle
+  ({forward (full := TauCeti.Examples.PlaneVortex.exists_mem_framedGaugeGroup_apply_zero_eq)}`exists_mem_framedGaugeGroup_apply_zero_eq`),
+  and two gauge transforms of the vacuum are related by a gauge with $`u(0) = 1` only when they
+  agree at $`0`
+  ({forward (full := TauCeti.Examples.PlaneVortex.exists_smul_smul_vacuumField_eq_and_apply_zero_eq_one_iff)}`exists_smul_smul_vacuumField_eq_and_apply_zero_eq_one_iff`);
+  the based quotient would carry a free action of that circle. For $`m = 1` the moduli space is
+  homeomorphic to $`\mathbb{C}`, and the vortex with zero divisor $`\{z_0\}` is the translate by
+  $`z_0` of the vortex centred at $`0`
+  ({forward (full := TauCeti.Examples.PlaneVortex.framedVortexModuliHomeomorphOne)}`framedVortexModuliHomeomorphOne`,
+  {forward (full := TauCeti.Examples.PlaneVortex.exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff_framedVortexDivisor_eq_oneEquiv)}`exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff_framedVortexDivisor_eq_oneEquiv`).
+* *Zero divisors record oriented order.* The section $`w \mapsto \overline{w}` has no zero divisor
+  at all
+  ({forward (full := TauCeti.Examples.PlaneVortex.not_isZeroMultiplicity_conj)}`not_isZeroMultiplicity_conj`),
+  although $`|\overline{w}| = |w|`: a definition of the order of vanishing by the growth of
+  $`|\alpha|` would give it order $`1`.
+* *Flat scaling.* In the coordinate $`w = \sqrt{2r} y` the coefficient $`r/4` becomes $`1/8`
+  ({name}`TauCeti.Vortex.equation_dilateField_inv_sqrt_eq_zero_iff`); the coordinate
+  $`w = \sqrt{r} y` gives the coupling-$`2` equation, with coefficient $`1/4`
+  ({forward (full := TauCeti.Examples.PlaneVortex.coupledEquation_two_dilateField_inv_sqrt_eq_zero_iff)}`coupledEquation_two_dilateField_inv_sqrt_eq_zero_iff`,
+  {forward (full := TauCeti.Examples.PlaneVortex.coupledEquation_two_apply_zero)}`coupledEquation_two_apply_zero`),
+  whose vortices have the flux $`8 \pi m` above.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Proposition 4.1.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -84,11 +97,11 @@ theorem isZeroMultiplicity_sectionValue_vacuumField :
 
 /-! ### The flux -/
 
-/-- **The flux at coupling `c`.** A smooth framed degree-`m` vortex of the equation
-`*iF_a = c (1 - |α|²) / 8`, `c > 0`, has `∫ (1 - |α|²) = 16 π m / c`. At `c = 1` this is the
-flux identity `∫ (1 - |α|²) = 16 π m` of the normalized equation
-(`TauCeti.Vortex.integral_one_sub_sq_norm_sectionValue_eq_mul_card`); the coefficient `1/4`,
-coupling `2`, gives `8 π m` (`integral_one_sub_sq_norm_sectionValue_eq_eight_mul`). -/
+/-- *The flux at coupling {lean}`c`.* A smooth framed degree-{lean}`m` vortex of the equation
+$`{*iF_a} = c (1 - |\alpha|^2) / 8`, $`c > 0`, has $`\int (1 - |\alpha|^2) = 16 \pi m / c`. At
+$`c = 1` this is the flux identity $`\int (1 - |\alpha|^2) = 16 \pi m` of the normalized equation
+({name}`TauCeti.Vortex.integral_one_sub_sq_norm_sectionValue_eq_mul_card`); the coefficient $`1/4`,
+coupling $`2`, gives $`8 \pi m` ({forward}`integral_one_sub_sq_norm_sectionValue_eq_eight_mul`). -/
 theorem integral_one_sub_sq_norm_sectionValue_eq_div {c : ℝ} (hc : 0 < c) {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedVortexSubMulAction c m) :
     ∫ z, (1 - ‖sectionValue x z‖ ^ 2) = 16 * π * m / c := by
@@ -107,9 +120,9 @@ theorem integral_one_sub_sq_norm_sectionValue_eq_div {c : ℝ} (hc : 0 < c) {m :
   rw [hcomp] at hflux
   rw [eq_div_iff hc.ne', ← hflux, mul_comm]
 
-/-- **The coefficient `1/4` gives flux `8 π m`.** A smooth framed degree-`m` vortex of
-`*iF_a = (1 - |α|²) / 4` has `∫ (1 - |α|²) = 8 π m`, not the value `16 π m` of the normalized
-equation. -/
+/-- *The coefficient $`1/4` gives flux $`8 \pi m`.* A smooth framed degree-{lean}`m` vortex of
+$`{*iF_a} = (1 - |\alpha|^2) / 4` has $`\int (1 - |\alpha|^2) = 8 \pi m`, not the value $`16 \pi m`
+of the normalized equation. -/
 theorem integral_one_sub_sq_norm_sectionValue_eq_eight_mul {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedVortexSubMulAction 2 m) :
     ∫ z, (1 - ‖sectionValue x z‖ ^ 2) = 8 * π * m := by
@@ -118,9 +131,10 @@ theorem integral_one_sub_sq_norm_sectionValue_eq_eight_mul {m : ℕ}
 
 /-! ### The vacuum operator -/
 
-/-- **The vacuum operator on constant fields** is its zeroth-order part
-`(b₁, b₂, p, q) ↦ (q, p, -b₂, b₁) / 2`. The entry `b₁ / 2` of the last row `H₂` is the one that
-makes the adjoint carry `+H₂ / 2` in its first row (`TauCeti.Vortex.vacuumAdjoint_apply_zero`). -/
+/-- *The vacuum operator on constant fields* is its zeroth-order part
+$`(b_1, b_2, p, q) \mapsto (q, p, -b_2, b_1) / 2`. The entry $`b_1 / 2` of the last row $`H_2` is
+the one that makes the adjoint carry $`+H_2 / 2` in its first row
+({name}`TauCeti.Vortex.vacuumAdjoint_apply_zero`). -/
 theorem gaugeFixedOperator_vacuumField_const (v : EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedOperator vacuumField (fun _ ↦ v) z = !₂[v 3 / 2, v 2 / 2, -v 1 / 2, v 0 / 2] := by
   ext i
@@ -130,8 +144,8 @@ theorem gaugeFixedOperator_vacuumField_const (v : EuclideanSpace ℝ (Fin 4)) (z
       linearizedEquation_apply_zero, linearizedEquation_apply_one, linearizedEquation_apply_two,
       vacuumField_apply] <;> ring
 
-/-- **On constant fields the vacuum operator has norm `1/2`.** There it is one half of an
-orthogonal map: `|L₀ v| = |v| / 2`. -/
+/-- *On constant fields the vacuum operator has norm $`1/2`.* There it is one half of an
+orthogonal map: $`|L_0 v| = |v| / 2`. -/
 theorem norm_gaugeFixedOperator_vacuumField_const (v : EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ‖gaugeFixedOperator vacuumField (fun _ ↦ v) z‖ = ‖v‖ / 2 := by
   refine (sq_eq_sq₀ (norm_nonneg _) (by positivity)).1 ?_
@@ -140,8 +154,8 @@ theorem norm_gaugeFixedOperator_vacuumField_const (v : EuclideanSpace ℝ (Fin 4
   simp [Fin.sum_univ_four]
   ring
 
-/-- **Index `0` at the vacuum.** The Sobolev realization `H¹ → L²` of the gauge-fixed operator at
-the vacuum, the framed degree-`0` vortex, is bijective. -/
+/-- *Index $`0` at the vacuum.* The Sobolev realization $`H^1 \to L^2` of the gauge-fixed operator
+at the vacuum, the framed degree-$`0` vortex, is bijective. -/
 theorem bijective_sobolevGaugeFixedOperator_vacuumField {a : Lp (EuclideanSpace ℝ (Fin 4)) ⊤ μ⊤}
     (ha : a =ᵐ[μ⊤] vacuumField) : Function.Bijective (sobolevGaugeFixedOperator a) := by
   refine bijective_sobolevGaugeFixedOperator contDiff_vacuumField
@@ -151,9 +165,9 @@ theorem bijective_sobolevGaugeFixedOperator_vacuumField {a : Lp (EuclideanSpace 
 
 /-! ### The moduli space -/
 
-/-- **The degree-`0` moduli space is the orbit of the vacuum.** At every positive coupling, every
-smooth framed degree-`0` vortex is gauge equivalent to the vacuum, matching the one-point
-symmetric product `Sym ℂ 0`. -/
+/-- *The degree-$`0` moduli space is the orbit of the vacuum.* At every positive coupling, every
+smooth framed degree-$`0` vortex is gauge equivalent to the vacuum, matching the one-point
+symmetric product {lean}`Sym ℂ 0`. -/
 theorem exists_framedGaugeGroup_smul_vacuumField_eq {c : ℝ} (hc : 0 < c)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedVortexSubMulAction c 0) :
     ∃ u : framedGaugeGroup, u • vacuumField = x := by
@@ -161,8 +175,8 @@ theorem exists_framedGaugeGroup_smul_vacuumField_eq {c : ℝ} (hc : 0 < c)
     (y := ⟨vacuumField, vacuumField_mem_framedVortexSubMulAction c⟩)).1 (Subsingleton.elim _ _)
   exact ⟨u, congrArg Subtype.val hu⟩
 
-/-- **The framed gauge group has no base-point condition.** For every unit complex number `c`
-there is a smooth gauge tending to one at infinity with value `c` at the origin. -/
+/-- *The framed gauge group has no base-point condition.* For every unit complex number {lean}`c`
+there is a smooth gauge tending to one at infinity with value {lean}`c` at the origin. -/
 theorem exists_mem_framedGaugeGroup_apply_zero_eq (c : Circle) :
     ∃ u ∈ framedGaugeGroup, u 0 = c := by
   obtain ⟨θ, rfl⟩ := Circle.exp_surjective c
@@ -173,11 +187,11 @@ theorem exists_mem_framedGaugeGroup_apply_zero_eq (c : Circle) :
     (by simpa using (φ.hasCompactSupport.is_zero_at_infty).const_mul θ), ?_⟩
   simp [φ.one_of_mem_closedBall (Metric.mem_closedBall_self zero_le_one)]
 
-/-- **Based gauges see the value at the origin.** Two gauge transforms `u • (0, 1)` and
-`v • (0, 1)` of the vacuum are related by a framed gauge `w` with `w(0) = 1` exactly when
-`u(0) = v(0)`. With a base-point condition the circle of values at `0`
-(`exists_mem_framedGaugeGroup_apply_zero_eq`) would act freely on the degree-`0` moduli space,
-which would no longer be the point `Sym ℂ 0`. -/
+/-- *Based gauges see the value at the origin.* Two gauge transforms $`u \cdot (0, 1)` and
+$`v \cdot (0, 1)` of the vacuum are related by a framed gauge $`w` with $`w(0) = 1` exactly when
+$`u(0) = v(0)`. With a base-point condition the circle of values at $`0`
+({name}`exists_mem_framedGaugeGroup_apply_zero_eq`) would act freely on the degree-$`0` moduli
+space, which would no longer be the point {lean}`Sym ℂ 0`. -/
 theorem exists_smul_smul_vacuumField_eq_and_apply_zero_eq_one_iff (u v : framedGaugeGroup) :
     (∃ w : framedGaugeGroup, w • u • vacuumField = v • vacuumField ∧ (w : ℂ → Circle) 0 = 1) ↔
       (u : ℂ → Circle) 0 = (v : ℂ → Circle) 0 := by
@@ -191,22 +205,23 @@ theorem exists_smul_smul_vacuumField_eq_and_apply_zero_eq_one_iff (u v : framedG
     refine ⟨v * u⁻¹, by rw [smul_smul, inv_mul_cancel_right], ?_⟩
     simp [h]
 
-/-- **The degree-`1` moduli space is `ℂ`.** The zero divisor identifies the orbit space of the
-smooth framed gauge group on the smooth framed degree-`1` vortices with `ℂ`, through
-`Sym ℂ 1 ≃ₜ ℂ`. -/
+/-- *The degree-$`1` moduli space is $`\mathbb{C}`.* The zero divisor identifies the orbit space of
+the smooth framed gauge group on the smooth framed degree-$`1` vortices with $`\mathbb{C}`, through
+{lean}`Sym ℂ 1 ≃ₜ ℂ`. -/
 def framedVortexModuliHomeomorphOne :
     MulAction.orbitRel.Quotient framedGaugeGroup (framedVortices 1 1) ≃ₜ ℂ :=
   (framedVortexModuliHomeomorph one_pos 1).trans Sym.oneHomeomorph.symm
 
-/-- The orbit of a framed degree-`1` vortex goes to the zero of its section. -/
+/-- The orbit of a framed degree-$`1` vortex goes to the zero of its section. -/
 theorem framedVortexModuliHomeomorphOne_mk (x : framedVortices 1 1) :
     Sym.oneEquiv (framedVortexModuliHomeomorphOne (Quotient.mk'' x)) =
       framedVortexDivisor ((framedVortexEquiv 1 1).symm x) := by
   simp [framedVortexModuliHomeomorphOne]
 
-/-- **A degree-`1` vortex is a translate of the centred one.** If `y` is a framed degree-`1`
-vortex with zero divisor `{0}`, then a framed degree-`1` vortex `x` has zero divisor `{z₀}`
-exactly when it is the translate of `y` by `z₀`, `z ↦ y (z - z₀)`, up to framed gauge. -/
+/-- *A degree-$`1` vortex is a translate of the centred one.* If {lean}`y` is a framed degree-$`1`
+vortex with zero divisor $`\{0\}`, then a framed degree-$`1` vortex {lean}`x` has zero divisor
+$`\{z_0\}` exactly when it is the translate of {lean}`y` by {lean}`z₀`, $`z \mapsto y (z - z_0)`, up
+to framed gauge. -/
 theorem exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff_framedVortexDivisor_eq_oneEquiv
     {x y : framedVortexSubMulAction 1 1} (hy : framedVortexDivisor y = Sym.oneEquiv 0) (z₀ : ℂ) :
     (∃ g : framedGaugeGroup, g • translateFramedVortex (-z₀) y = x) ↔
@@ -217,9 +232,9 @@ theorem exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff_framedVortexDi
 
 /-! ### Zero divisors record the oriented order of vanishing -/
 
-/-- **The section `w ↦ conj w` has no zero divisor.** Although `|conj w| = |w|`, for no
-multiplicity function `n` does it factor as `(w - z) ^ n z * v w` near each `z` with `v` continuous
-and nonvanishing at `z`: its vanishing at `0` has the wrong orientation. -/
+/-- *The section $`w \mapsto \overline{w}` has no zero divisor.* Although $`|\overline{w}| = |w|`,
+for no multiplicity function {lean}`n` does it factor as $`(w - z)^{n(z)} v(w)` near each $`z` with
+$`v` continuous and nonvanishing at $`z`: its vanishing at $`0` has the wrong orientation. -/
 theorem not_isZeroMultiplicity_conj (n : ℂ → ℕ) : ¬IsZeroMultiplicity (starRingEnd ℂ) n := by
   intro h
   -- Since `conj 0 = 0`, the order at the origin is some `n 0 ≥ 1`.
@@ -264,19 +279,19 @@ theorem not_isZeroMultiplicity_conj (n : ℂ → ℕ) : ¬IsZeroMultiplicity (st
 
 /-! ### The flat scaling -/
 
-/-- **The coupling-`2` equation has coefficient `1/4`.** Its curvature row is
-`*iF_a - (1 - |α|²) / 4`. -/
+/-- *The coupling-$`2` equation has coefficient $`1/4`.* Its curvature row is
+$`{*iF_a} - (1 - |\alpha|^2) / 4`. -/
 theorem coupledEquation_two_apply_zero (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     coupledEquation 2 x z 0 = fderiv ℝ (fun w ↦ x w 0) z I - fderiv ℝ (fun w ↦ x w 1) z 1 -
       (1 - ‖sectionValue x z‖ ^ 2) / 4 := by
   rw [coupledEquation_apply_zero, sq_norm_sectionValue]
   ring
 
-/-- **The coordinate `w = √r y` gives coefficient `1/4`.** A field solves the equation
-`*iF_a = (r/4) (1 - |α|²)`, of coupling `2 r`, exactly when its pullback to the coordinate
-`w = √r y` solves the coupling-`2` equation `*iF_a = (1 - |α|²) / 4`, not the normalized plane
-vortex equation of the coordinate `w = √(2r) y`
-(`TauCeti.Vortex.equation_dilateField_inv_sqrt_eq_zero_iff`). -/
+/-- *The coordinate $`w = \sqrt{r} y` gives coefficient $`1/4`.* A field solves the equation
+$`{*iF_a} = (r/4) (1 - |\alpha|^2)`, of coupling {lean}`2 * r`, exactly when its pullback to the
+coordinate $`w = \sqrt{r} y` solves the coupling-$`2` equation $`{*iF_a} = (1 - |\alpha|^2) / 4`,
+not the normalized plane vortex equation of the coordinate $`w = \sqrt{2r} y`
+({name}`TauCeti.Vortex.equation_dilateField_inv_sqrt_eq_zero_iff`). -/
 theorem coupledEquation_two_dilateField_inv_sqrt_eq_zero_iff {r : ℝ} (hr : 0 < r)
     (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     coupledEquation 2 (dilateField (√r)⁻¹ x) = 0 ↔ coupledEquation (2 * r) x = 0 := by

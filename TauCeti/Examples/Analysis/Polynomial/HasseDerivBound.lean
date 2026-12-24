@@ -11,22 +11,27 @@ import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.IntervalCases
 public import TauCeti.Analysis.Polynomial.HasseDerivBound
 
+set_option doc.verso true
+
 /-!
 # Examples of bounds on evaluated Hasse derivatives
 
-For `f = X²` the binomial bound on `‖D^[1] f (2)‖ = 4` is `choose 1 1 + choose 2 1 · 2 = 5`; at the
-point `10` it is `21` against the true value `20`, while the coarse bound is `3 · 4 · 100 = 1200`.
-For `k = 3 > 2` the binomial sum is empty. For `f = 1 + X + X²` at `1` the binomial bound `3` is an
-equality and the coarse bound is `12`.
+For $`f = X^2` the binomial bound on $`\|D^1 f(2)\| = 4` is
+{lean}`Nat.choose 1 1 + Nat.choose 2 1 * 2 = 5`; at the point $`10` it is $`21` against the true
+value $`20`, while the coarse bound is $`3 \cdot 4 \cdot 100 = 1200`. For $`k = 3 > 2` the binomial
+sum is empty. For $`f = 1 + X + X^2` at $`1` the binomial bound $`3` is an equality and the coarse
+bound is $`12`.
 
-For ordinary derivatives the bound carries the extra factor `k!`: for `f = X²` and `k = 2` it is
-`2! · choose 2 2 = 2`, which is the value `f'' = 2`, while the Hasse bound `1` is below it.
+For ordinary derivatives the bound carries the extra factor $`k!`: for $`f = X^2` and $`k = 2` it is
+{lean}`Nat.factorial 2 * Nat.choose 2 2 = 2`, which is the value $`f'' = 2`, while the Hasse bound
+$`1` is below it.
 
-The confluent Vandermonde matrix for the nodes `(0, 1)` with multiplicities `(2, 1)` has rows
-`[1, 0, 0]`, `[0, 1, 0]`, `[1, 1, 1]`: its row of the jet `(i, k)` is `j ↦ D^[k] (X ^ j) (a i)` for
-`j ∈ {0, 1, 2}`. With the per-node bounds `(0, 1)` its second row, the jet `(0, 1)`, is bounded by
-`1`; with the common bound `1` at both nodes, by `choose 2 1 = 2`. Its third row, the jet
-`(1, 0)`, has squared Euclidean length at most `3`.
+The confluent Vandermonde matrix for the nodes $`(0, 1)` with multiplicities $`(2, 1)` has rows
+$`[1, 0, 0]`, $`[0, 1, 0]`, $`[1, 1, 1]`: its row of the jet $`(i, k)` is
+$`j \mapsto D^k (X^j) (a i)` for $`j \in \{0, 1, 2\}`. With the per-node bounds $`(0, 1)` its second
+row, the jet $`(0, 1)`, is bounded by $`1`; with the common bound $`1` at both nodes, by
+{lean}`Nat.choose 2 1 = 2`. Its third row, the jet $`(1, 0)`, has squared Euclidean length at most
+$`3`.
 -/
 
 public section

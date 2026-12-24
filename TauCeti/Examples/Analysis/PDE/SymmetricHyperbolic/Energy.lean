@@ -9,17 +9,20 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Energy
 public import TauCeti.Examples.Analysis.PDE.SymmetricHyperbolic.Transport
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 
+set_option doc.verso true
+
 /-!
 # Checks for the energy identity
 
-* Transport `∂ₜu + a ∂ₓu = 0` with constant `a`: the energy matrix vanishes, so the identity is
-  `∂ₜ(u²) + a ∂ₓ(u²) = 2 u (∂ₜu + a ∂ₓu)`.
-* Symmetry is needed in `∂ⱼ⟪Aʲu, u⟫ = ⟪(∂ⱼAʲ)u, u⟫ + 2⟪Aʲ∂ⱼu, u⟫`: for the constant Jordan block
-  `A = [[0, 1], [0, 0]]` and `u(x) = (1, x)`, the left side is `∂ₓ(u₁u₂) = 1` while
-  `2⟪A∂ₓu, u⟫ = 2`.
-* Constant symmetric coefficients with `B = 0` and `F = 0`: the energy matrix vanishes, and the
-  integrated energy identity shows that `∫ ⟪A⁰u, u⟫` is conserved by every classical solution
-  vanishing outside a fixed ball.
+* Transport $`\partial_t u + a \partial_x u = 0` with constant $`a`: the energy matrix vanishes, so
+  the identity is $`\partial_t(u^2) + a \partial_x(u^2) = 2 u (\partial_t u + a \partial_x u)`.
+* Symmetry is needed in
+  $`\partial_j\langle A^j u, u\rangle = \langle(\partial_j A^j)u, u\rangle + 2\langle A^j\partial_j u, u\rangle`:
+  for the constant Jordan block $`A = [[0, 1], [0, 0]]` and $`u(x) = (1, x)`, the left side is
+  $`\partial_x(u_1 u_2) = 1` while $`2\langle A\partial_x u, u\rangle = 2`.
+* Constant symmetric coefficients with $`B = 0` and $`F = 0`: the energy matrix vanishes, and the
+  integrated energy identity shows that $`\int \langle A^0 u, u\rangle` is conserved by every
+  classical solution vanishing outside a fixed ball.
 -/
 
 public section
@@ -55,13 +58,13 @@ example (a t : ℝ) (x : EuclideanSpace ℝ (Fin 1)) (u : ℝ → EuclideanSpace
   simp only [transportSystem_A0, transportSystem_A, transportSystem_B, one_mulVec, smul_mulVec,
     zero_mulVec, add_zero]
 
-/-- The constant Jordan block `[[0, 1], [0, 0]]`. -/
+/-- The constant Jordan block $`[[0, 1], [0, 0]]`. -/
 def jordanBlock : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 0, 0]
 
-/-- The vector field `u(x) = (1, x)` on the line. -/
+/-- The vector field $`u(x) = (1, x)` on the line. -/
 noncomputable def jordanField (y : EuclideanSpace ℝ (Fin 1)) : Fin 2 → ℝ := ![1, y 0]
 
-/-- The derivative of `u(x) = (1, x)` is `v ↦ (0, v)`. -/
+/-- The derivative of $`u(x) = (1, x)` is $`v \mapsto (0, v)`. -/
 theorem hasFDerivAt_jordanField (x : EuclideanSpace ℝ (Fin 1)) :
     HasFDerivAt jordanField
       ((ContinuousLinearMap.pi ![0, EuclideanSpace.proj (0 : Fin 1)]) :
@@ -86,7 +89,7 @@ example (x : EuclideanSpace ℝ (Fin 1)) :
   · simp
   · simp [jordanField, jordanBlock, dotProduct, Fin.sum_univ_two, mulVec]
 
-/-- The system with constant coefficients `A⁰` and `Aʲ` and no zeroth-order term. -/
+/-- The system with constant coefficients $`A^0` and $`A^j` and no zeroth-order term. -/
 def constSystem {n N : ℕ} (A0 : Matrix (Fin N) (Fin N) ℝ) (A : Fin n → Matrix (Fin N) (Fin N) ℝ) :
     LinearSystem n N :=
   ⟨fun _ _ ↦ A0, fun j _ _ ↦ A j, fun _ _ ↦ 0⟩
@@ -98,8 +101,9 @@ theorem constSystem_energyMatrix {n N : ℕ} (A0 : Matrix (Fin N) (Fin N) ℝ)
   ext p q
   simp [LinearSystem.energyMatrix_def, constSystem]
 
-/-- For constant symmetric coefficients, `B = 0` and `F = 0`, the energy `∫ ⟪A⁰u, u⟫` of a classical
-solution vanishing outside a fixed ball is conserved. -/
+/-- For constant symmetric coefficients, $`B = 0` and $`F = 0`, the energy
+$`\int \langle A^0 u, u\rangle` of a classical solution vanishing outside a fixed ball is conserved.
+-/
 theorem constSystem_integral_dotProduct_A0_eq {n N : ℕ} {A0 : Matrix (Fin N) (Fin N) ℝ}
     {A : Fin n → Matrix (Fin N) (Fin N) ℝ} (hA0 : A0.IsSymm) (hA : ∀ j, (A j).IsSymm)
     {u : ℝ → EuclideanSpace ℝ (Fin n) → Fin N → ℝ} {T R : ℝ}

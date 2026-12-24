@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.Enumeration.Encoded
 import TauCeti.Computability.Enumeration.Unpaused
 
+set_option doc.verso true
+
 /-!
 # Examples of serialization and pause removal
 

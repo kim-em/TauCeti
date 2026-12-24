@@ -10,15 +10,17 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import TauCeti.Data.Nat.Choose.Binomial.Mode
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the mode of the binomial law
 
-At the boundary rates the binomial law is a point mass: at `p = 0` all trials fail, and at `p = 1`
-all succeed, so the probability at the mode is `1`. With no trials the only outcome has probability
-`1` at every rate. The bound applies at modes whose mean `n p` is not an integer: `Bin(4, 1/3)` has
-mean `4/3` and mode `1`, of probability `32 / 81 ≥ 1 / 5`. At `n = 4` and `p = 1/2` the mode `2` has
-probability `6 / 16 ≥ 1 / 5`. The bound holds in any ordered commutative ring, for instance at
-the rational rate `1/3`.
+At the boundary rates the binomial law is a point mass: at $`p = 0` all trials fail, and at $`p = 1`
+all succeed, so the probability at the mode is $`1`. With no trials the only outcome has probability
+$`1` at every rate. The bound applies at modes whose mean $`n p` is not an integer:
+$`\operatorname{Bin}(4, 1/3)` has mean $`4/3` and mode $`1`, of probability $`32 / 81 \ge 1 / 5`. At
+$`n = 4` and $`p = 1/2` the mode $`2` has probability $`6 / 16 \ge 1 / 5`. The bound holds in any
+ordered commutative ring, for instance at the rational rate $`1/3`.
 -/
 
 open TauCeti

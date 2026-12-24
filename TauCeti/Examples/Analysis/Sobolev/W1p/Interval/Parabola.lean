@@ -9,34 +9,40 @@ public import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Real.Pi.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The parabola `x (1 - x)` on `(0, 1)`: Poincaré and `W^{1,1}_0` constants
+# The parabola $`x(1 - x)` on $`(0, 1)`: Poincaré and $`W^{1,1}_0` constants
 
-The parabola `u(x) = x (1 - x)` vanishes at both ends of `(0, 1)` and has derivative `1 - 2x`, so
-for every `1 ≤ p < ∞` it lies in `W^{1,p}_0(0, 1)`
-(`TauCeti.Examples.UnitIntervalParabola.exists_mem_w1p0Submodule`). It tests two constants of the
-one-dimensional theory.
+The parabola $`u(x) = x(1 - x)` vanishes at both ends of $`(0, 1)` and has derivative $`1 - 2x`, so
+for every $`1 \le p < \infty` it lies in $`W^{1,p}_0(0, 1)`
+({forward}`TauCeti.Examples.UnitIntervalParabola.exists_mem_w1p0Submodule`). It tests two constants
+of the one-dimensional theory.
 
-* **Poincaré.** In `L²`, `‖u‖² = ∫_0^1 x² (1 - x)² = 1/30` and `‖u'‖² = ∫_0^1 (1 - 2x)² = 1/3`, so
-  `‖u‖ / ‖u'‖ = 1 / √10` (`TauCeti.Examples.UnitIntervalParabola.sqrt_ten_mul_norm_value_eq`).
-  Since `π² < 10`, this ratio is below `1 / π`
-  (`TauCeti.Examples.UnitIntervalParabola.pi_mul_norm_value_lt`), the optimal constant of the
-  Poincaré inequality `‖v‖ ≤ C ‖v'‖` on `H¹₀(0, 1)`
-  (`TauCeti.W1p.norm_value_le_div_pi_mul_norm_gradient_of_mem_w1p0Submodule`), whose extremal is
-  `sin (π x)`. The width `1` of the interval, the constant of the one-endpoint Poincaré inequality
-  `TauCeti.W1p.norm_value_le_mul_norm_gradient_of_intervalTraceL_fst_eq_zero` (left endpoint value
-  zero), is finite but not sharp.
-* **`W^{1,1}_0` in `L^∞`.** A class of `W^{1,1}_0(0, 1)` satisfies `|u(t)| ≤ ‖u'‖_{L¹} / 2`
-  (`TauCeti.W1p.abs_intervalRepresentativeL_le_of_intervalTraceL_eq_zero`). For the parabola
-  `‖u'‖_{L¹} = ∫_0^1 |1 - 2x| = 1/2` and `u(1/2) = 1/4`, so the bound is an equality at the
-  midpoint, and `1/2` is the least constant
-  (`isLeast_abs_intervalRepresentativeL_le_mul_norm_gradient`, in the namespace of this file).
-  In particular `‖u‖_∞ = 1/4 ≤ ‖u'‖_{L¹} = 1/2`.
+* *Poincaré.* In $`L^2`, $`\|u\|^2 = \int_0^1 x^2 (1 - x)^2 = 1/30` and
+  $`\|u'\|^2 = \int_0^1 (1 - 2x)^2 = 1/3`, so $`\|u\| / \|u'\| = 1 / \sqrt{10}`
+  ({forward}`TauCeti.Examples.UnitIntervalParabola.sqrt_ten_mul_norm_value_eq`). Since
+  $`\pi^2 < 10`, this ratio is below $`1 / \pi`
+  ({forward}`TauCeti.Examples.UnitIntervalParabola.pi_mul_norm_value_lt`), the optimal constant of
+  the Poincaré inequality $`\|v\| \le C \|v'\|` on $`H^1_0(0, 1)`
+  ({name (scope := "TauCeti.Analysis.PDE.Spectrum.Interval.Basic")}`TauCeti.W1p.norm_value_le_div_pi_mul_norm_gradient_of_mem_w1p0Submodule`),
+  whose extremal is $`\sin(\pi(x))`. The width $`1` of the interval, the constant of the
+  one-endpoint Poincaré inequality
+  {name (scope := "TauCeti.Analysis.Sobolev.W1p.Interval.OneEndpoint")}`TauCeti.W1p.norm_value_le_mul_norm_gradient_of_intervalTraceL_fst_eq_zero`
+  (left endpoint value zero), is finite but not sharp.
+* *$`W^{1,1}_0` in $`L^{\infty}`.* A class of $`W^{1,1}_0(0, 1)` satisfies
+  $`|u(t)| \le \|u'\|_{L^1} / 2`
+  ({name}`TauCeti.W1p.abs_intervalRepresentativeL_le_of_intervalTraceL_eq_zero`). For the parabola
+  $`\|u'\|_{L^1} = \int_0^1 |1 - 2x| = 1/2` and $`u(1/2) = 1/4`, so the bound is an equality at the
+  midpoint, and $`1/2` is the least constant
+  ({forward (full := TauCeti.Examples.UnitIntervalParabola.isLeast_abs_intervalRepresentativeL_le_mul_norm_gradient)}`isLeast_abs_intervalRepresentativeL_le_mul_norm_gradient`,
+  in the namespace of this file). In particular $`\|u\|_{\infty} = 1/4 \le \|u'\|_{L^1} = 1/2`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 8.8 and Proposition 8.13.
 -/
 
@@ -49,13 +55,14 @@ namespace TauCeti.Examples.UnitIntervalParabola
 
 open W1p
 
-/-- The parabola has derivative `1 - 2x`. -/
+/-- The parabola has derivative $`1 - 2x`. -/
 private theorem hasDerivAt_parabola (x : ℝ) :
     HasDerivAt (fun x : ℝ => x * (1 - x)) (1 - 2 * x) x := by
   exact ((hasDerivAt_id' x).mul ((hasDerivAt_id' x).const_sub 1)).congr_deriv (by ring)
 
-/-- `x (1 - x)` is the continuous representative of a class of `W^{1,p}(0, 1)`, whose value is
-`x (1 - x)` and whose weak gradient is `1 - 2x` almost everywhere, for every `1 ≤ p ≤ ∞`. -/
+/-- $`x(1 - x)` is the continuous representative of a class of $`W^{1,p}(0, 1)`, whose value is
+$`x(1 - x)` and whose weak gradient is $`1 - 2x` almost everywhere, for every $`1 \le p \le \infty`.
+-/
 theorem exists_intervalRepresentativeL_eq (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ∃ u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p,
       (∀ t : Icc (0 : ℝ) 1, intervalRepresentativeL zero_lt_one u t = t * (1 - t)) ∧
@@ -66,7 +73,7 @@ theorem exists_intervalRepresentativeL_eq (p : ℝ≥0∞) [Fact (1 ≤ p)] :
   refine ⟨u, hrep, hv, hg.trans (Filter.Eventually.of_forall fun x => ?_)⟩
   exact (hasDerivAt_parabola x).deriv
 
-/-- A class of `W^{1,p}(0, 1)` with value `x (1 - x)` has weak gradient `1 - 2x`. -/
+/-- A class of $`W^{1,p}(0, 1)` with value $`x(1 - x)` has weak gradient $`1 - 2x`. -/
 private theorem gradient_ae_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p}
     (hv : value u =ᵐ[volume.restrict (Ioo 0 1)] (fun x => x * (1 - x))) :
@@ -74,7 +81,7 @@ private theorem gradient_ae_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
   obtain ⟨w, -, hw, hg⟩ := exists_intervalRepresentativeL_eq p
   rwa [W1p.ext_value (Lp.ext (hv.trans hw.symm))]
 
-/-- The endpoint values of a class represented by `x (1 - x)` vanish. -/
+/-- The endpoint values of a class represented by $`x(1 - x)` vanish. -/
 private theorem intervalTraceL_eq_zero {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p}
     (hrep : ∀ t : Icc (0 : ℝ) 1, intervalRepresentativeL zero_lt_one u t = t * (1 - t)) :
@@ -82,7 +89,7 @@ private theorem intervalTraceL_eq_zero {p : ℝ≥0∞} [Fact (1 ≤ p)]
   rw [intervalTraceL_apply, hrep, hrep]
   simp
 
-/-- For `1 ≤ p < ∞`, the parabola `x (1 - x)` lies in `W^{1,p}_0(0, 1)`. -/
+/-- For $`1 \le p < \infty`, the parabola $`x(1 - x)` lies in $`W^{1,p}_0(0, 1)`. -/
 theorem exists_mem_w1p0Submodule {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     ∃ u ∈ w1p0Submodule volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p,
       value u =ᵐ[volume.restrict (Ioo 0 1)] (fun x => x * (1 - x)) ∧
@@ -93,7 +100,7 @@ theorem exists_mem_w1p0Submodule {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ �
 
 /-! ### The Poincaré ratio -/
 
-/-- `∫_0^1 x² (1 - x)² = 1/30`. -/
+/-- $`\int_0^1 x^2 (1 - x)^2 = 1/30`. -/
 private theorem integral_parabola_sq : ∫ x in (0 : ℝ)..1, (x * (1 - x)) ^ 2 = 1 / 30 := by
   have h : ∀ x ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun x : ℝ => x ^ 3 / 3 - x ^ 4 / 2 + x ^ 5 / 5)
       ((x * (1 - x)) ^ 2) x := fun x _ => by
@@ -105,7 +112,7 @@ private theorem integral_parabola_sq : ∫ x in (0 : ℝ)..1, (x * (1 - x)) ^ 2 
     (Continuous.intervalIntegrable (by fun_prop) _ _)]
   norm_num
 
-/-- `∫_0^1 (1 - 2x)² = 1/3`. -/
+/-- $`\int_0^1 (1 - 2x)^2 = 1/3`. -/
 private theorem integral_one_sub_two_mul_sq : ∫ x in (0 : ℝ)..1, (1 - 2 * x) ^ 2 = 1 / 3 := by
   have h : ∀ x ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun x : ℝ => x - 2 * x ^ 2 + 4 * x ^ 3 / 3)
       ((1 - 2 * x) ^ 2) x := fun x _ => by
@@ -117,8 +124,8 @@ private theorem integral_one_sub_two_mul_sq : ∫ x in (0 : ℝ)..1, (1 - 2 * x)
     (Continuous.intervalIntegrable (by fun_prop) _ _)]
   norm_num
 
-/-- In `H¹(0, 1)`, a class with value `x (1 - x)`, hence with weak gradient `1 - 2x`, has
-`‖u‖² = 1/30` and `‖u'‖² = 1/3`. -/
+/-- In $`H^1(0, 1)`, a class with value $`x(1 - x)`, hence with weak gradient $`1 - 2x`, has
+$`\|u\|^2 = 1/30` and $`\|u'\|^2 = 1/3`. -/
 theorem norm_value_sq_eq_and_norm_gradient_sq_eq
     {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2}
     (hv : value u =ᵐ[volume.restrict (Ioo 0 1)] (fun x => x * (1 - x))) :
@@ -127,8 +134,8 @@ theorem norm_value_sq_eq_and_norm_gradient_sq_eq
     (norm_gradient_sq_eq_intervalIntegral_of_ae_eq zero_lt_one (gradient_ae_eq hv)).trans
       integral_one_sub_two_mul_sq⟩
 
-/-- **The Poincaré ratio of the parabola.** In `H¹(0, 1)`, a class with value `x (1 - x)` has
-`√10 ‖u‖ = ‖u'‖`. -/
+/-- *The Poincaré ratio of the parabola.* In $`H^1(0, 1)`, a class with value $`x(1 - x)` has
+$`\sqrt{10} \|u\| = \|u'\|`. -/
 theorem sqrt_ten_mul_norm_value_eq {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2}
     (hv : value u =ᵐ[volume.restrict (Ioo 0 1)] (fun x => x * (1 - x))) :
     √10 * ‖value u‖ = ‖gradient u‖ := by
@@ -137,9 +144,9 @@ theorem sqrt_ten_mul_norm_value_eq {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Io
     ← Real.sqrt_mul (by norm_num)]
   norm_num
 
-/-- **The parabola is not extremal for Poincaré.** In `H¹(0, 1)`, a class with value
-`x (1 - x)` has `π ‖u‖ < ‖u'‖`: its ratio `1 / √10` is below the optimal constant `1 / π` of the
-Poincaré inequality on `H¹₀(0, 1)`. -/
+/-- *The parabola is not extremal for Poincaré.* In $`H^1(0, 1)`, a class with value $`x(1 - x)` has
+$`\pi \|u\| < \|u'\|`: its ratio $`1 / \sqrt{10}` is below the optimal constant $`1 / \pi` of the
+Poincaré inequality on $`H^1_0(0, 1)`. -/
 theorem pi_mul_norm_value_lt {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2}
     (hv : value u =ᵐ[volume.restrict (Ioo 0 1)] (fun x => x * (1 - x))) :
     Real.pi * ‖value u‖ < ‖gradient u‖ := by
@@ -152,9 +159,9 @@ theorem pi_mul_norm_value_lt {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2
   refine Real.sqrt_lt_sqrt (sq_nonneg _) ?_
   nlinarith [Real.pi_lt_d2, Real.pi_pos]
 
-/-! ### The constant of `W^{1,1}_0` in `L^∞` -/
+/-! ### The constant of $`W^{1,1}_0` in $`L^{\infty}` -/
 
-/-- `∫_0^1 |1 - 2x| = 1/2`. -/
+/-- $`\int_0^1 |1 - 2x| = 1/2`. -/
 private theorem integral_abs_one_sub_two_mul :
     ∫ x in Ioo (0 : ℝ) 1, |1 - 2 * x| = 1 / 2 := by
   have hc : Continuous fun x : ℝ => |1 - 2 * x| := by fun_prop
@@ -181,11 +188,11 @@ private theorem integral_abs_one_sub_two_mul :
       (hc.intervalIntegrable _ _) (hc.intervalIntegrable _ _), h₁, h₂]
   norm_num
 
-/-- **The sharp constant of `W^{1,1}_0(0, 1)` in `L^∞`.** The least `C` with
-`|u(t)| ≤ C ‖u'‖_{L¹(0,1)}` for every `u ∈ W^{1,1}_0(0, 1)` and every `t ∈ [0, 1]` is `1/2`. The
-bound holds by
-`TauCeti.W1p.abs_intervalRepresentativeL_le_norm_gradient_div_two_of_mem_w1p0Submodule`, and the
-parabola `x (1 - x)`, with `u(1/2) = 1/4` and `‖u'‖_{L¹} = 1/2`, attains it. -/
+/-- *The sharp constant of $`W^{1,1}_0(0, 1)` in $`L^{\infty}`.* The least $`C` with
+$`|u(t)| \le C \|u'\|_{L^1(0,1)}` for every $`u \in W^{1,1}_0(0, 1)` and every $`t \in [0, 1]` is
+$`1/2`. The bound holds by
+{name}`TauCeti.W1p.abs_intervalRepresentativeL_le_norm_gradient_div_two_of_mem_w1p0Submodule`, and
+the parabola $`x(1 - x)`, with $`u(1/2) = 1/4` and $`\|u'\|_{L^1} = 1/2`, attains it. -/
 theorem isLeast_abs_intervalRepresentativeL_le_mul_norm_gradient :
     IsLeast {C : ℝ | ∀ u ∈ w1p0Submodule volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 1,
       ∀ t : Icc (0 : ℝ) 1, |intervalRepresentativeL zero_lt_one u t| ≤ C * ‖gradient u‖}

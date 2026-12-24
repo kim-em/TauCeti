@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Incidence.Deletion
 
+set_option doc.verso true
+
 /-!
 # Counting surviving parallel edges and loops
 

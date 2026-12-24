@@ -8,28 +8,31 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.AddCircle
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.FiniteAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks of the finite-atlas `C^k` seminorms on the circle
+# Checks of the finite-atlas $`C^k` seminorms on the circle
 
 The compact chart seminorms of a function on a manifold measure its coordinate derivatives on
-compact subsets of chart targets (`ContMDiffMap.chartDerivativeSeminorm`), and a finite atlas of
-such pieces covering the manifold gives the finite-atlas `C^k` norm
-(`ContMDiffMap.finiteAtlasSeminorm`). On the circle `ℝ / 2πℤ` the charts are local lifts to `ℝ`,
-so the coordinate derivatives are the derivatives of the periodic lift
-(`ContMDiffMap.chartIteratedFDeriv_addCircle_apply`). This file computes them for `sin θ`
-(`TauCeti.Examples.SinCircle.sinCircle`).
+compact subsets of chart targets ({name}`ContMDiffMap.chartDerivativeSeminorm`), and a finite atlas
+of such pieces covering the manifold gives the finite-atlas $`C^k` norm
+({name}`ContMDiffMap.finiteAtlasSeminorm`). On the circle $`\mathbb{R} / 2\pi\mathbb{Z}` the charts
+are local lifts to $`\mathbb{R}`, so the coordinate derivatives are the derivatives of the periodic
+lift ({name}`ContMDiffMap.chartIteratedFDeriv_addCircle_apply`). This file computes them for
+$`\sin \theta` ({forward}`TauCeti.Examples.SinCircle.sinCircle`).
 
-Every derivative of `sin` is `± sin` or `± cos`, so it is bounded by `1`
-(`TauCeti.Examples.SinCircle.chartDerivativeSeminorm_sinCircle_le_one`). A covering atlas reaches
-the point `π/2` of the circle, where `|sin| = 1` in every lift, and the point `0`, where
-`|cos| = 1`. So for every finite atlas covering the circle, the largest derivative seminorm of
-order `j` over its pieces is `1` for every `j`
-(`TauCeti.Examples.SinCircle.iSup_chartDerivativeSeminorm_sinCircle`), and the finite-atlas
-`C^k` norm of `sin θ` is `1` for every `k`
-(`TauCeti.Examples.SinCircle.finiteAtlasSeminorm_sinCircle`). The coordinate derivative is the
-derivative in `θ` itself, with no rescaling by the period, and the value does not depend on the
-choice of the covering atlas.
+Every derivative of $`\sin` is $`\pm \sin` or $`\pm \cos`, so it is bounded by $`1`
+({forward}`TauCeti.Examples.SinCircle.chartDerivativeSeminorm_sinCircle_le_one`). A covering atlas
+reaches the point $`\pi/2` of the circle, where $`|\sin| = 1` in every lift, and the point $`0`,
+where $`|\cos| = 1`. So for every finite atlas covering the circle, the largest derivative seminorm
+of order $`j` over its pieces is $`1` for every $`j`
+({forward}`TauCeti.Examples.SinCircle.iSup_chartDerivativeSeminorm_sinCircle`), and the finite-atlas
+$`C^k` norm of $`\sin \theta` is $`1` for every $`k`
+({forward}`TauCeti.Examples.SinCircle.finiteAtlasSeminorm_sinCircle`). The coordinate derivative is
+the derivative in $`\theta` itself, with no rescaling by the period, and the value does not depend
+on the choice of the covering atlas.
 -/
 
 public section
@@ -39,24 +42,25 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.Examples.SinCircle
 
-/-- The period `2π` of the circle `ℝ / 2πℤ` is positive. -/
+/-- The period $`2\pi` of the circle $`\mathbb{R} / 2\pi\mathbb{Z}` is positive. -/
 local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The function `sin θ` on the circle `ℝ / 2πℤ`, the lift of the `2π`-periodic function `sin`. -/
+/-- The function $`\sin \theta` on the circle $`\mathbb{R} / 2\pi\mathbb{Z}`, the lift of the
+$`2\pi`-periodic function {name}`sin`. -/
 noncomputable def sinCircle : C^∞⟮𝓘(ℝ), AddCircle (2 * π); 𝓘(ℝ), ℝ⟯ :=
   ⟨sin_periodic.lift, sin_periodic.contMDiff_lift contDiff_sin⟩
 
-/-- `sin θ` at the class of a real number `t` is `sin t`. -/
+/-- $`\sin \theta` at the class of a real number {lean}`t` is {lean}`sin t`. -/
 @[simp]
 theorem sinCircle_coe (t : ℝ) : sinCircle (t : AddCircle (2 * π)) = sin t :=
   sin_periodic.lift_coe t
 
-/-- The lift of `sin θ` to `ℝ` is `sin`. -/
+/-- The lift of $`\sin \theta` to $`\mathbb{R}` is {name}`sin`. -/
 theorem sinCircle_comp_coe : sinCircle ∘ ((↑) : ℝ → AddCircle (2 * π)) = sin :=
   funext sinCircle_coe
 
-/-- The norms of the coordinate derivatives of `sin θ` in every chart of the circle are the
-absolute values of the derivatives of `sin`. -/
+/-- The norms of the coordinate derivatives of $`\sin \theta` in every chart of the circle are the
+absolute values of the derivatives of {name}`sin`. -/
 theorem norm_chartIteratedFDeriv_sinCircle (x : AddCircle (2 * π)) (m : ℕ)
     (y : (extChartAt 𝓘(ℝ) x).target) :
     ‖ContMDiffMap.chartIteratedFDeriv sinCircle x m (by exact_mod_cast le_top) y‖ =
@@ -64,8 +68,8 @@ theorem norm_chartIteratedFDeriv_sinCircle (x : AddCircle (2 * π)) (m : ℕ)
   rw [ContMDiffMap.chartIteratedFDeriv_addCircle_apply, sinCircle_comp_coe,
     norm_iteratedFDeriv_eq_norm_iteratedDeriv, Real.norm_eq_abs]
 
-/-- **The derivative seminorms of `sin θ` are at most `1`**, on every compact piece of every
-chart target, since every derivative of `sin` is `± sin` or `± cos`. -/
+/-- *The derivative seminorms of $`\sin \theta` are at most $`1`*, on every compact piece of every
+chart target, since every derivative of {name}`sin` is $`\pm \sin` or $`\pm \cos`. -/
 theorem chartDerivativeSeminorm_sinCircle_le_one (x : AddCircle (2 * π))
     (K : TopologicalSpace.Compacts (extChartAt 𝓘(ℝ) x).target) (m : ℕ) :
     ContMDiffMap.chartDerivativeSeminorm x K m (by exact_mod_cast le_top) sinCircle ≤ 1 :=
@@ -73,8 +77,9 @@ theorem chartDerivativeSeminorm_sinCircle_le_one (x : AddCircle (2 * π))
     rw [norm_chartIteratedFDeriv_sinCircle]
     exact abs_iteratedDeriv_sin_le_one m y
 
-/-- A lift `t` of the point `π/2` of the circle has `|sin t| = 1`, and a lift of `0` has
-`|cos t| = 1`; so every derivative of `sin` has absolute value `1` at a lift of one of them. -/
+/-- A lift {lean}`t` of the point $`\pi/2` of the circle has {lean}`|sin t| = 1`, and a lift of $`0`
+has {lean}`|cos t| = 1`; so every derivative of {name}`sin` has absolute value $`1` at a lift of one
+of them. -/
 theorem abs_iteratedDeriv_sin_eq_one (m : ℕ) {t : ℝ}
     (ht : (t : AddCircle (2 * π)) = if Even m then ((π / 2 : ℝ) : AddCircle (2 * π)) else 0) :
     |iteratedDeriv m sin t| = 1 := by
@@ -90,9 +95,9 @@ theorem abs_iteratedDeriv_sin_eq_one (m : ℕ) {t : ℝ}
       rw [← hk, zsmul_eq_mul, cos_int_mul_two_pi]
     simp [hcos]
 
-/-- **Each derivative seminorm of `sin θ` over a covering atlas is `1`.** For a finite atlas of the
-circle whose compact pieces `K i` cover it, the largest coordinate derivative of order `m` of
-`sin θ` over the pieces is `1`, for every `m`. -/
+/-- *Each derivative seminorm of $`\sin \theta` over a covering atlas is $`1`.* For a finite atlas
+of the circle whose compact pieces $`K_i` cover it, the largest coordinate derivative of order
+{lean}`m` of $`\sin \theta` over the pieces is $`1`, for every {lean}`m`. -/
 theorem iSup_chartDerivativeSeminorm_sinCircle {ι : Type*} [Finite ι]
     (c : ι → AddCircle (2 * π)) (K : ∀ i, TopologicalSpace.Compacts (extChartAt 𝓘(ℝ) (c i)).target)
     (hK : ∀ y : AddCircle (2 * π), ∃ i, ∃ hy : y ∈ (extChartAt 𝓘(ℝ) (c i)).source,
@@ -116,8 +121,8 @@ theorem iSup_chartDerivativeSeminorm_sinCircle {ι : Type*} [Finite ι]
   exact ContinuousMap.norm_coe_le_norm
     ((ContMDiffMap.chartIteratedFDeriv sinCircle (c i) m _).restrict (K i : Set _)) ⟨z, hyK⟩
 
-/-- **The finite-atlas `C^k` norm of `sin θ` is `1`**, for every finite atlas of the circle whose
-compact pieces cover it, and every `k`. -/
+/-- *The finite-atlas $`C^k` norm of $`\sin \theta` is $`1`*, for every finite atlas of the circle
+whose compact pieces cover it, and every {lean}`k`. -/
 theorem finiteAtlasSeminorm_sinCircle {ι : Type*} [Fintype ι]
     (c : ι → AddCircle (2 * π)) (K : ∀ i, TopologicalSpace.Compacts (extChartAt 𝓘(ℝ) (c i)).target)
     (hK : ∀ y : AddCircle (2 * π), ∃ i, ∃ hy : y ∈ (extChartAt 𝓘(ℝ) (c i)).source,

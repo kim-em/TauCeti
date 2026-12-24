@@ -10,23 +10,26 @@ public import TauCeti.Dynamics.HardSphere.FreeFlow.Invariants
 public import TauCeti.Dynamics.HardSphere.PositionSpace.UnitTorus
 public import TauCeti.Examples.Dynamics.HardSphere.Scattering
 
+set_option doc.verso true
+
 /-!
 # Examples: free transport of hard spheres
 
-Checks of the free flow `S_t(X, V) = (X + π(t V), V)` (`TauCeti.HardSphere.freeFlow`).
+Checks of the free flow $`S_t(X, V) = (X + \pi(t V), V)` ({name}`TauCeti.HardSphere.freeFlow`).
 
-* **Unit torus.** In the unit flat torus of dimension `2`, `S_1(π 0, e₁) = (π 0, e₁)`: the
-  displacement `e₁` lies in the lattice.
-* **Euclidean plane.** `S_2(0, (1, 0)) = ((2, 0), (1, 0))`.
-* **`S_t` does not preserve the hard-core set.** In the plane with `ε = 1`, positions `(2, 0)`,
-  `0` and velocities `(−1, 0)`, `0` lie in the closed hard-core set `hardCoreSet 1 2`, but at
-  time `1.5` the distance is `0.5` and the configuration has left it.
-* **The boost needs the position correction.** For one particle on the line with `x = v = 0` and
-  `t = c = 1`, `S_1 B_1(0, 0) = (1, 1)` while `B_1 S_1(0, 0) = (0, 1)`; the corrected right side
-  `A_1 B_1 S_1(0, 0) = (1, 1)` agrees.
-* **Collision invariants.** The free flow moves the positions of the scattering witness pair,
-  velocities `(0, 0.9)` and `(0.9, 0)`, but changes neither the total momentum `P = (0.9, 0.9)`
-  nor the kinetic energy `H = 0.81`.
+* *Unit torus.* In the unit flat torus of dimension $`2`, $`S_1(\pi 0, e_1) = (\pi 0, e_1)`: the
+  displacement $`e_1` lies in the lattice.
+* *Euclidean plane.* $`S_2(0, (1, 0)) = ((2, 0), (1, 0))`.
+* *$`S_t` does not preserve the hard-core set.* In the plane with $`\varepsilon = 1`, positions
+  $`(2, 0)`, $`0` and velocities $`(-1, 0)`, $`0` lie in the closed hard-core set
+  $`\operatorname{hardCoreSet}(1, 2)`, but at time $`1.5` the distance is $`0.5` and the
+  configuration has left it.
+* *The boost needs the position correction.* For one particle on the line with $`x = v = 0` and
+  $`t = c = 1`, $`S_1 B_1(0, 0) = (1, 1)` while $`B_1 S_1(0, 0) = (0, 1)`; the corrected right side
+  $`A_1 B_1 S_1(0, 0) = (1, 1)` agrees.
+* *Collision invariants.* The free flow moves the positions of the scattering witness pair,
+  velocities $`(0, 0.9)` and $`(0.9, 0)`, but changes neither the total momentum $`P = (0.9, 0.9)`
+  nor the kinetic energy $`H = 0.81`.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti.Examples.HardSphere
 
 open TauCeti.HardSphere _root_.HardSphere FlatPositionSpace
 
-/-- **Check: free flow on the unit torus.** `S_1(π 0, e₁) = (π 0, e₁)` in `𝕋²`, where
-`e₁ = EuclideanSpace.single 0 1 = (1, 0)`. -/
+/-- *Check: free flow on the unit torus.* $`S_1(\pi 0, e_1) = (\pi 0, e_1)` in $`\mathbb{T}^2`,
+where $`e_1` = {lean}`(EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 2))` = $`(1, 0)`. -/
 theorem freeFlow_unitTorus :
     freeFlow 2 (UnitFlatTorus 2) 1 1 ![(0, EuclideanSpace.single 0 1)] =
       ![(0, EuclideanSpace.single 0 1)] := by
@@ -46,8 +49,8 @@ theorem freeFlow_unitTorus :
   fin_cases i
   simp [LatticeTorus.cover_eq]
 
-/-- **Check: free flow in the plane.** `S_2(0, (1, 0)) = ((2, 0), (1, 0))`, where
-`(1, 0) = EuclideanSpace.single 0 1`. -/
+/-- *Check: free flow in the plane.* $`S_2(0, (1, 0)) = ((2, 0), (1, 0))`, where
+$`(1, 0)` = {lean}`(EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 2))`. -/
 theorem freeFlow_euclidean_two :
     freeFlow 2 (EuclideanSpace ℝ (Fin 2)) 1 2 ![(0, EuclideanSpace.single 0 1)] =
       ![((2 : ℝ) • EuclideanSpace.single 0 1, EuclideanSpace.single 0 1)] := by
@@ -55,8 +58,8 @@ theorem freeFlow_euclidean_two :
   fin_cases i
   simp
 
-/-- Two spheres at `(2, 0)` and `0` with velocities `(−1, 0)` and `0` start in the closed
-hard-core set at `ε = 1`. -/
+/-- Two spheres at $`(2, 0)` and $`0` with velocities $`(-1, 0)` and $`0` start in the closed
+hard-core set at $`\varepsilon = 1`. -/
 theorem approaching_mem_hardCoreSet :
     (![((2 : ℝ) • EuclideanSpace.single 0 1, -EuclideanSpace.single 0 1), (0, 0)] :
       Fin 2 → EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) ∈ hardCoreSet 1 2 := by
@@ -68,9 +71,9 @@ theorem approaching_mem_hardCoreSet :
   · simp [norm_smul]
   · exact absurd rfl hij
 
-/-- **Check: `S_t` does not preserve the closed hard-core set.** The two spheres of
-`approaching_mem_hardCoreSet`, at `(2, 0)` and `0` with velocities `(−1, 0)` and `0`, are at
-distance `0.5 < 1` at time `1.5`. -/
+/-- *Check: $`S_t` does not preserve the closed hard-core set.* The two spheres of
+{name}`approaching_mem_hardCoreSet`, at $`(2, 0)` and $`0` with velocities $`(-1, 0)` and $`0`, are
+at distance $`0.5 < 1` at time $`1.5`. -/
 theorem freeFlow_approaching_notMem_hardCoreSet :
     freeFlow 2 (EuclideanSpace ℝ (Fin 2)) 2 (3 / 2)
       ![((2 : ℝ) • EuclideanSpace.single 0 1, -EuclideanSpace.single 0 1), (0, 0)] ∉
@@ -81,9 +84,9 @@ theorem freeFlow_approaching_notMem_hardCoreSet :
   simp [freeFlow_apply, ← neg_smul, ← add_smul, norm_smul] at h01
   norm_num at h01
 
-/-- **Check: the boost needs the position correction.** For one particle on the line at rest at
-`0`, with `t = c = 1` and the unit vector `EuclideanSpace.single 0 1` of the line:
-`S_1 B_1 = (1, 1)`, `B_1 S_1 = (0, 1)`, and `A_1 B_1 S_1 = (1, 1)`. -/
+/-- *Check: the boost needs the position correction.* For one particle on the line at rest at $`0`,
+with $`t = c = 1` and the unit vector {lean}`(EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 1))`
+of the line: $`S_1 B_1 = (1, 1)`, $`B_1 S_1 = (0, 1)`, and $`A_1 B_1 S_1 = (1, 1)`. -/
 theorem freeFlow_boostVelocities_line :
     let e : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
     freeFlow 1 (EuclideanSpace ℝ (Fin 1)) 1 1 (boostVelocities e ![(0, 0)]) = ![(e, e)] ∧
@@ -94,17 +97,18 @@ theorem freeFlow_boostVelocities_line :
   intro e
   refine ⟨?_, ?_, ?_⟩ <;> funext i <;> fin_cases i <;> simp [e]
 
-/-- The scattering witness pair `witnessV`, `witnessW` placed at the origin of the plane. -/
+/-- The scattering witness pair {name}`witnessV`, {name}`witnessW` placed at the origin of the
+plane. -/
 abbrev witnessState : Fin 2 → EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) :=
   ![(0, witnessV), (0, witnessW)]
 
-/-- **Check: the free flow moves positions.** At time `1` the first particle of the witness
-state has moved from `0` to `(0, 0.9)`. -/
+/-- *Check: the free flow moves positions.* At time $`1` the first particle of the witness
+state has moved from $`0` to $`(0, 0.9)`. -/
 theorem freeFlow_witnessState_fst :
     (freeFlow 2 (EuclideanSpace ℝ (Fin 2)) 2 1 witnessState 0).1 = witnessV := by
   simp
 
-/-- **Check: the free flow keeps `P` and `H`** of the witness state, `(0.9, 0.9)` and `0.81`. -/
+/-- *Check: the free flow keeps $`P` and $`H`* of the witness state, $`(0.9, 0.9)` and $`0.81`. -/
 theorem totalMomentum_freeFlow_witnessState_and_kineticEnergy :
     totalMomentum (fun i ↦ (freeFlow 2 (EuclideanSpace ℝ (Fin 2)) 2 1 witnessState i).2) =
         (9 / 10 : ℝ) • (e₀ + ey) ∧

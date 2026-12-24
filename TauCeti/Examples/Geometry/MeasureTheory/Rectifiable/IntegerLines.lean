@@ -11,29 +11,41 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: the tangential area formula on `ℝ × ℤ`
+# Check: the tangential area formula on $`\mathbb{R} \times \mathbb{Z}`
 
-Let `M = ℝ × ℤ ⊆ ℝ²` be the union of the horizontal lines at integer heights (`integerLines`),
-`k = 1`, `f(t, m) = t` (`firstCoord`) and `g(t, m) = 2^{-|m|}` for `t ∈ [0, 1]`, `0` otherwise
-(`weight`). Both sides of the tangential area formula
-`∫_M g J dH¹ = ∫_ℝ Σ_{x ∈ M ∩ f⁻¹(y)} g(x) dy` are `3`:
+Let $`M = \mathbb{R} \times \mathbb{Z} \subseteq \mathbb{R}^2` be the union of the horizontal lines
+at integer heights ({forward (full := TauCeti.Examples.IntegerLines.integerLines)}`integerLines`),
+$`k = 1`, $`f(t, m) = t` ({forward (full := TauCeti.Examples.IntegerLines.firstCoord)}`firstCoord`)
+and $`g(t, m) = 2^{-|m|}` for $`t \in [0, 1]`, $`0` otherwise
+({forward (full := TauCeti.Examples.IntegerLines.weight)}`weight`). Both sides of the tangential
+area formula
+$`\int_M g J \, d\mathcal{H}^1 = \int_{\mathbb{R}} \sum_{x \in M \cap f^{-1}(y)} g(x) \, dy` are
+$`3`:
 
-* the tangential Jacobian of `f` along `M` is `1` at every point of `M`
-  (`tangentialJacobian_integerLines`), computed from the chart `t ↦ (t, m)` by
-  `HasFDerivWithinAt.tangentialJacobian_mul_normDet`;
-* so the left side is `Σ_{m ∈ ℤ} 2^{-|m|} = 1 + 2 · 1 = 3` (`lintegral_integerLines`);
-* every fibre `M ∩ f⁻¹(y)`, `y ∈ [0, 1]`, is `{(y, m) : m ∈ ℤ}`, with sum `3`
-  (`tsum_fiber`), so the right side is `3` (`lintegral_tsum_fiber`).
+* the tangential Jacobian of $`f` along $`M` is $`1` at every point of $`M`
+  ({forward (full := TauCeti.Examples.IntegerLines.tangentialJacobian_integerLines)}`tangentialJacobian_integerLines`),
+  computed from the chart $`t \mapsto (t, m)` by
+  {name}`HasFDerivWithinAt.tangentialJacobian_mul_normDet`;
+* so the left side is $`\Sigma_{m \in \mathbb{Z}} 2^{-|m|} = 1 + 2 \cdot 1 = 3`
+  ({forward (full := TauCeti.Examples.IntegerLines.lintegral_integerLines)}`lintegral_integerLines`);
+* every fibre $`M \cap f^{-1}(y)`, $`y \in [0, 1]`, is $`\{(y, m) : m \in \mathbb{Z}\}`, with sum
+  $`3` ({forward (full := TauCeti.Examples.IntegerLines.tsum_fiber)}`tsum_fiber`), so the right side
+  is $`3`
+  ({forward (full := TauCeti.Examples.IntegerLines.lintegral_tsum_fiber)}`lintegral_tsum_fiber`).
 
-The fibres are infinite, and over `[0, 1]` the weight is positive on all of their points
-(`infinite_fiber`, `weight_pos`): a fibre sum set to `∞` whenever infinitely many terms are
-positive would make the right side `∞`.
+The fibres are infinite, and over $`[0, 1]` the weight is positive on all of their points
+({forward (full := TauCeti.Examples.IntegerLines.infinite_fiber)}`infinite_fiber`,
+{forward (full := TauCeti.Examples.IntegerLines.weight_pos)}`weight_pos`): a fibre sum set to
+$`\infty` whenever infinitely many terms are positive would make the right side $`\infty`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §12 (the area formula on rectifiable sets).
+* L. Simon, _Lectures on Geometric Measure Theory_, §12 (the area formula on rectifiable sets).
 -/
 
 open MeasureTheory Measure Set Metric Module Filter Topology Function
@@ -45,20 +57,21 @@ namespace TauCeti.Examples.IntegerLines
 
 open TauCeti
 
-/-- Each horizontal line `t ↦ (t, s)` is an isometric embedding of `ℝ`. -/
+/-- Each horizontal line $`t \mapsto (t, s)` is an isometric embedding of $`\mathbb{R}`. -/
 private theorem isometry_line (s : ℝ) : Isometry fun t : ℝ ↦ !₂[t, s] :=
   Isometry.of_dist_eq fun a b ↦ by
     simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, Real.sqrt_sq_eq_abs]
 
-/-- `ℝ × ℤ`: the union of the horizontal lines of `ℝ²` at integer heights. -/
+/-- $`\mathbb{R} \times \mathbb{Z}`: the union of the horizontal lines of $`\mathbb{R}^2` at integer
+heights. -/
 def integerLines : Set (EuclideanSpace ℝ (Fin 2)) :=
   {x | ∃ m : ℤ, x 1 = m}
 
-/-- The first coordinate `f(t, s) = t`. -/
+/-- The first coordinate $`f(t, s) = t`. -/
 def firstCoord (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   x 0
 
-/-- The weight `g(t, s) = 2^{-|s|}` for `t ∈ [0, 1]`, `0` otherwise. -/
+/-- The weight $`g(t, s) = 2^{-|s|}` for $`t \in [0, 1]`, $`0` otherwise. -/
 def weight (x : EuclideanSpace ℝ (Fin 2)) : ℝ≥0∞ :=
   (Icc (0 : ℝ) 1).indicator 1 (x 0) * ENNReal.ofReal ((2 : ℝ) ^ (-|x 1|))
 
@@ -69,7 +82,8 @@ theorem measurable_weight : Measurable weight := by
     (ENNReal.measurable_ofReal.comp ?_)
   exact measurable_const.pow (PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) 1).abs.neg.measurable
 
-/-- `ℝ × ℤ` is the union of the lines `t ↦ (t, m)`, `m ∈ ℤ`. -/
+/-- $`\mathbb{R} \times \mathbb{Z}` is the union of the lines $`t \mapsto (t, m)`,
+$`m \in \mathbb{Z}`. -/
 theorem integerLines_eq_iUnion : integerLines = ⋃ m : ℤ, range fun t : ℝ ↦ !₂[t, (m : ℝ)] := by
   ext x
   simp only [integerLines, mem_ofPred_eq, mem_iUnion, mem_range]
@@ -79,7 +93,7 @@ theorem integerLines_eq_iUnion : integerLines = ⋃ m : ℤ, range fun t : ℝ �
   · rintro ⟨m, t, rfl⟩
     exact ⟨m, by simp⟩
 
-/-- The line `t ↦ (t, s)` is the set of points with second coordinate `s`. -/
+/-- The line $`t \mapsto (t, s)` is the set of points with second coordinate {lean}`s`. -/
 private theorem range_line (s : ℝ) : (range fun t : ℝ ↦ !₂[t, s]) = {x | x 1 = s} := by
   ext x
   refine ⟨?_, fun hx ↦ ⟨x 0, ?_⟩⟩
@@ -95,13 +109,13 @@ private theorem measurableSet_range_line (s : ℝ) : MeasurableSet (range fun t 
   exact measurableSet_eq_fun (PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) 1).measurable
     measurable_const
 
-/-- `ℝ × ℤ` is measurable. -/
+/-- $`\mathbb{R} \times \mathbb{Z}` is measurable. -/
 theorem measurableSet_integerLines : MeasurableSet integerLines := by
   rw [integerLines_eq_iUnion]
   exact MeasurableSet.iUnion fun m ↦ measurableSet_range_line m
 
-/-- Two points of `ℝ²` whose second coordinates are distinct integers are at distance at
-least `1`. -/
+/-- Two points of $`\mathbb{R}^2` whose second coordinates are distinct integers are at distance at
+least $`1`. -/
 private theorem one_le_dist_of_ne {x y : EuclideanSpace ℝ (Fin 2)} {m m' : ℤ} (hx : x 1 = m)
     (hy : y 1 = m') (hmm' : m ≠ m') : 1 ≤ dist x y := by
   have h1 : (1 : ℝ) ≤ |(m : ℝ) - m'| := by
@@ -111,7 +125,8 @@ private theorem one_le_dist_of_ne {x y : EuclideanSpace ℝ (Fin 2)} {m m' : ℤ
     _ ≤ ‖x - y‖ := PiLp.norm_apply_le _ _
     _ = dist x y := (dist_eq_norm x y).symm
 
-/-- Within distance `r < 1` of a point of the line at height `m`, `ℝ × ℤ` is that line. -/
+/-- Within distance $`r < 1` of a point of the line at height {lean}`m`,
+$`\mathbb{R} \times \mathbb{Z}` is that line. -/
 private theorem diff_image_inter_closedBall_eq_empty (m : ℤ) (t : ℝ) {r : ℝ} (hr : r < 1) :
     (integerLines \ (fun t : ℝ ↦ !₂[t, (m : ℝ)]) '' univ) ∩ closedBall !₂[t, (m : ℝ)] r = ∅ := by
   refine eq_empty_of_forall_notMem fun z ⟨⟨⟨m', hm'⟩, hz⟩, hzr⟩ ↦ ?_
@@ -122,8 +137,8 @@ private theorem diff_image_inter_closedBall_eq_empty (m : ℤ) (t : ℝ) {r : �
     fin_cases i <;> simp [hm']
   exact (one_le_dist_of_ne hm' (by simp) hne).not_gt ((mem_closedBall.mp hzr).trans_lt hr)
 
-/-- **The tangential Jacobian is `1`.** At every point of `ℝ × ℤ` the tangential Jacobian of the
-first coordinate along `ℝ × ℤ` is `1`. -/
+/-- *The tangential Jacobian is $`1`.* At every point of $`\mathbb{R} \times \mathbb{Z}` the
+tangential Jacobian of the first coordinate along $`\mathbb{R} \times \mathbb{Z}` is $`1`. -/
 theorem tangentialJacobian_integerLines {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ integerLines) :
     tangentialJacobian 1 integerLines firstCoord x = 1 := by
   -- On the chart `t ↦ (t, m)`, both the chart and `f` composed with it have norm determinant `1`.
@@ -174,7 +189,7 @@ theorem tangentialJacobian_integerLines {x : EuclideanSpace ℝ (Fin 2)} (hx : x
     fin_cases i <;> simp [hm]
   simpa [hnA, hx] using h
 
-/-- `Σ_{m ∈ ℤ} 2^{-|m|} = 3`. -/
+/-- $`\Sigma_{m \in \mathbb{Z}} 2^{-|m|} = 3`. -/
 private theorem tsum_two_rpow_neg_abs : ∑' m : ℤ, ENNReal.ofReal ((2 : ℝ) ^ (-|(m : ℝ)|)) = 3 := by
   have h (m : ℤ) : (2 : ℝ) ^ (-|(m : ℝ)|) = 2⁻¹ ^ m.natAbs := by
     rw [← Int.cast_abs, ← Nat.cast_natAbs, Real.rpow_neg zero_le_two,
@@ -184,7 +199,7 @@ private theorem tsum_two_rpow_neg_abs : ∑' m : ℤ, ENNReal.ofReal ((2 : ℝ) 
     (summable_pow_natAbs (by norm_num) (by norm_num)), tsum_pow_natAbs (by norm_num) (by norm_num)]
   norm_num
 
-/-- On `ℝ`, the constant `c` on `[0, 1]` integrates to `c` against `H¹`. -/
+/-- On $`\mathbb{R}`, the constant {lean}`c` on $`[0, 1]` integrates to {lean}`c` against $`H^1`. -/
 private theorem lintegral_indicator_Icc (c : ℝ≥0∞) :
     ∫⁻ t, (Icc (0 : ℝ) 1).indicator (fun _ ↦ c) t ∂μHE[1] = c := by
   rw [show (μHE[1] : Measure ℝ) = volume by
@@ -192,7 +207,7 @@ private theorem lintegral_indicator_Icc (c : ℝ≥0∞) :
     lintegral_indicator measurableSet_Icc]
   simp [Real.volume_Icc]
 
-/-- The weight integrates to `2^{-|m|}` over the line at height `m`. -/
+/-- The weight integrates to $`2^{-|m|}` over the line at height {lean}`m`. -/
 private theorem lintegral_range_line (m : ℤ) :
     ∫⁻ x in range (fun t : ℝ ↦ !₂[t, (m : ℝ)]), weight x ∂μHE[1] =
       ENNReal.ofReal ((2 : ℝ) ^ (-|(m : ℝ)|)) := by
@@ -200,7 +215,8 @@ private theorem lintegral_range_line (m : ℤ) :
     lintegral_map measurable_weight (isometry_line m).continuous.measurable]
   simpa [weight, ← indicator_mul_const] using lintegral_indicator_Icc _
 
-/-- **The left side is `3`.** `∫_M J g dH¹ = Σ_{m ∈ ℤ} 2^{-|m|} = 3`. -/
+/-- *The left side is $`3`.* $`\int_M J g \, d\mathcal{H}^1 = \sum_{m \in \mathbb{Z}} 2^{-|m|} = 3`.
+-/
 theorem lintegral_integerLines :
     ∫⁻ x in integerLines, ENNReal.ofReal (tangentialJacobian 1 integerLines firstCoord x) *
       weight x ∂μHE[1] = 3 := by
@@ -213,11 +229,12 @@ theorem lintegral_integerLines :
     rw [Function.onFun, range_line, range_line]
     exact disjoint_left.mpr fun x hx hx' ↦ hmm' (by exact_mod_cast hx.symm.trans hx')
 
-/-- The points `(y, m)`, `m ∈ ℤ`, are pairwise distinct. -/
+/-- The points $`(y, m)`, $`m \in \mathbb{Z}`, are pairwise distinct. -/
 private theorem injective_line_int (y : ℝ) : Injective fun m : ℤ ↦ !₂[y, (m : ℝ)] :=
   fun a b h ↦ by simpa using congrArg (· 1) h
 
-/-- The fibre of `f` over `y` in `ℝ × ℤ` is `{(y, m) : m ∈ ℤ}`. -/
+/-- The fibre of $`f` over {lean}`y` in $`\mathbb{R} \times \mathbb{Z}` is
+$`\{(y, m) : m \in \mathbb{Z}\}`. -/
 theorem integerLines_inter_preimage (y : ℝ) :
     integerLines ∩ firstCoord ⁻¹' {y} = range fun m : ℤ ↦ !₂[y, (m : ℝ)] := by
   ext x
@@ -229,8 +246,8 @@ theorem integerLines_inter_preimage (y : ℝ) :
   · rintro ⟨m, rfl⟩
     exact ⟨⟨m, by simp⟩, by simp⟩
 
-/-- **The fibre sums.** Over `y ∈ [0, 1]` the fibre sum is `Σ_{m ∈ ℤ} 2^{-|m|} = 3`, and it is `0`
-elsewhere. -/
+/-- *The fibre sums.* Over $`y \in [0, 1]` the fibre sum is
+$`\Sigma_{m \in \mathbb{Z}} 2^{-|m|} = 3`, and it is $`0` elsewhere. -/
 theorem tsum_fiber (y : ℝ) :
     ∑' x : ↥(integerLines ∩ firstCoord ⁻¹' {y}), weight x = (Icc (0 : ℝ) 1).indicator 3 y := by
   rw [tsum_congr_set_coe weight (integerLines_inter_preimage y),
@@ -239,18 +256,19 @@ theorem tsum_fiber (y : ℝ) :
   rw [ENNReal.tsum_mul_left, tsum_two_rpow_neg_abs]
   by_cases hy : y ∈ Icc (0 : ℝ) 1 <;> simp [hy]
 
-/-- **The right side is `3`.** `∫_ℝ Σ_{x ∈ M ∩ f⁻¹(y)} g(x) dy = ∫_0^1 3 dy = 3`. -/
+/-- *The right side is $`3`.*
+$`\int_{\mathbb{R}} \Sigma_{x \in M \cap f^{-1}(y)} g(x) dy = \int_0^1 3 dy = 3`. -/
 theorem lintegral_tsum_fiber :
     ∫⁻ y, ∑' x : ↥(integerLines ∩ firstCoord ⁻¹' {y}), weight x ∂μHE[1] = 3 := by
   simp_rw [tsum_fiber]
   exact lintegral_indicator_Icc 3
 
-/-- Every fibre of `f` in `ℝ × ℤ` is infinite. -/
+/-- Every fibre of $`f` in $`\mathbb{R} \times \mathbb{Z}` is infinite. -/
 theorem infinite_fiber (y : ℝ) : (integerLines ∩ firstCoord ⁻¹' {y}).Infinite := by
   rw [integerLines_inter_preimage]
   exact infinite_range_of_injective (injective_line_int y)
 
-/-- The weight is positive on the fibres over `[0, 1]`. -/
+/-- The weight is positive on the fibres over $`[0, 1]`. -/
 theorem weight_pos {x : EuclideanSpace ℝ (Fin 2)} (hx : x 0 ∈ Icc (0 : ℝ) 1) : 0 < weight x := by
   simp only [weight, indicator_of_mem hx, Pi.one_apply, one_mul, ENNReal.ofReal_pos]
   positivity

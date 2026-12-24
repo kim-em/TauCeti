@@ -11,43 +11,48 @@ public import Mathlib.Tactic.Linarith
 public import TauCeti.Combinatorics.Network.Potential
 public import TauCeti.Combinatorics.Network.WeightedDistance.Dijkstra
 
+set_option doc.verso true
+
 /-!
 # The invariant behind Dijkstra's method on small arrow families
 
-Three arrow families on the vertices `0`, `1` and `2` test the hypotheses of
-`TauCeti.isDist_add_of_min_leaving`.
+Three arrow families on the vertices $`0`, $`1` and $`2` test the hypotheses of
+{name}`TauCeti.isDist_add_of_min_leaving`.
 
-* *A negative arrow breaks it.* Arrows `0 → 1` of weight `2`, `0 → 2` of weight `3` and `2 → 1` of
-  weight `-2`, with `S = {0}`. The arrow `0 → 1` minimises `d x + w e'` over the arrows leaving
-  `S`, with value `2`, but the distance from `0` to `1` is `1`, along `0 → 2 → 1`.
-* *A minimum at an unreachable vertex.* One arrow `1 → 2` of weight `1`, with `S = {0, 1}`. The
-  vertex `1` is not reachable from `0`, so `d 1 = ⊤`, and the distance from `0` to `2` is `⊤` too.
-* *The source must lie in `S`.* Arrows `0 → 1` of weight `1`, `0 → 2` and `2 → 1` of weight `5`,
-  with `S = {2}`. The only arrow leaving `S` is `2 → 1`, with `d 2 + 5 = 10`, while the distance
-  from `0` to `1` is `1`.
+* _A negative arrow breaks it._ Arrows $`0 \to 1` of weight $`2`, $`0 \to 2` of weight $`3` and
+  $`2 \to 1` of weight $`-2`, with $`S = \{0\}`. The arrow $`0 \to 1` minimises $`d(x) + w(e')` over
+  the arrows leaving $`S`, with value $`2`, but the distance from $`0` to $`1` is $`1`, along
+  $`0 \to 2 \to 1`.
+* _A minimum at an unreachable vertex._ One arrow $`1 \to 2` of weight $`1`, with $`S = \{0, 1\}`.
+  The vertex $`1` is not reachable from $`0`, so $`d 1 = \top`, and the distance from $`0` to $`2`
+  is $`\top` too.
+* _The source must lie in $`S`._ Arrows $`0 \to 1` of weight $`1`, $`0 \to 2` and $`2 \to 1` of
+  weight $`5`, with $`S = \{2\}`. The only arrow leaving $`S` is $`2 \to 1`, with $`d(2) + 5 = 10`,
+  while the distance from $`0` to $`1` is $`1`.
 -/
 
 public section
 
 namespace TauCeti.Examples.Dijkstra
 
-/-! ### A negative arrow -/
+/-! ## A negative arrow -/
 
 namespace Negative
 
-/-- The arrows `0 → 1`, `0 → 2` and `2 → 1`. -/
+/-- The arrows $`0 \to 1`, $`0 \to 2` and $`2 \to 1`. -/
 abbrev Hom (x y : Fin 3) : Type :=
   PLift (x = 0 ∧ y ≠ 0 ∨ x = 2 ∧ y = 1)
 
-/-- Weight `2` on `0 → 1`, `3` on `0 → 2` and `-2` on `2 → 1`. -/
+/-- Weight $`2` on $`0 \to 1`, $`3` on $`0 \to 2` and $`-2` on $`2 \to 1`. -/
 def weight : Assignment Hom ℤ :=
   fun x y _ ↦ if x = 2 then -2 else if y = 1 then 2 else 3
 
-/-- The distances from `0`. -/
+/-- The distances from $`0`. -/
 def dist : Fin 3 → WithTop ℤ :=
   fun v ↦ ((![0, 1, 3] v : ℤ) : WithTop ℤ)
 
-/-- Every walk from `0` to `v` weighs at least `0`, `1` or `3`, for `v = 0`, `1` or `2`. -/
+/-- Every walk from $`0` to {lean}`v` weighs at least $`0`, $`1` or $`3`, for $`v = 0`, $`1` or
+$`2`. -/
 private theorem le_walkWeight {v : Fin 3} (p : ArrowWalk Hom 0 v) :
     ![0, 1, 3] v ≤ walkWeight weight p := by
   have key : ∀ x y : Fin 3, (x = 0 ∧ y ≠ 0 ∨ x = 2 ∧ y = 1) →
@@ -57,7 +62,7 @@ private theorem le_walkWeight {v : Fin 3} (p : ArrowWalk Hom 0 v) :
     isPotential_def.2 fun x y e ↦ by simpa [weight] using key x y e.down
   simpa using hy.le_add_walkWeight p
 
-/-- The walk `0 → 2 → 1` of weight `1`. -/
+/-- The walk $`0 \to 2 \to 1` of weight $`1`. -/
 private def viaTwo : ArrowWalk Hom 0 1 :=
   ((ArrowWalk.nil 0).cons (x := 2) ⟨by decide⟩).cons (x := 1) ⟨by decide⟩
 
@@ -65,7 +70,7 @@ private theorem walkWeight_viaTwo : walkWeight weight viaTwo = 1 := by
   rw [viaTwo, walkWeight_cons, walkWeight_cons, walkWeight_nil]
   decide
 
-/-- The distance from `0` to `0` is `0`. -/
+/-- The distance from $`0` to $`0` is $`0`. -/
 private theorem isDist_zero : IsDist weight 0 0 (dist 0) := by
   have h : IsShortest weight (ArrowWalk.nil 0) := isShortest_def.2 fun q ↦ by
     simpa [walkWeight_nil] using le_walkWeight q
@@ -76,8 +81,8 @@ example : IsDist weight 0 1 1 :=
   isDist_coe_iff.2 ⟨viaTwo, isShortest_def.2 fun q ↦ by
     simpa [walkWeight_viaTwo] using le_walkWeight q, walkWeight_viaTwo⟩
 
-/-- All hypotheses of `TauCeti.isDist_add_of_min_leaving` other than nonnegativity hold for
-`S = {0}` and the arrow `0 → 1`, but `d 0 + 2 = 2` is not the distance from `0` to `1`. -/
+/-- All hypotheses of {name}`TauCeti.isDist_add_of_min_leaving` other than nonnegativity hold for
+$`S = \{0\}` and the arrow $`0 \to 1`, but $`d(0) + 2 = 2` is not the distance from $`0` to $`1`. -/
 theorem not_isDist_add_of_min_leaving :
     (∀ x ∈ ({0} : Set (Fin 3)), IsDist weight 0 x (dist x)) ∧
     (∀ x ∈ ({0} : Set (Fin 3)), ∀ y ∉ ({0} : Set (Fin 3)), ∀ e' : Hom x y,
@@ -100,15 +105,15 @@ end Negative
 
 namespace Unreachable
 
-/-- The single arrow `1 → 2`. -/
+/-- The single arrow $`1 \to 2`. -/
 abbrev Hom (x y : Fin 3) : Type :=
   PLift (x = 1 ∧ y = 2)
 
-/-- Weight `1` on every arrow. -/
+/-- Weight $`1` on every arrow. -/
 def weight : Assignment Hom ℤ :=
   fun _ _ _ ↦ 1
 
-/-- Every walk from `0` stays at `0`. -/
+/-- Every walk from $`0` stays at $`0`. -/
 private theorem eq_zero_of_arrowWalk {v : Fin 3} (p : ArrowWalk Hom 0 v) : v = 0 := by
   induction p with
   | nil => rfl
@@ -130,19 +135,20 @@ example : IsDist weight 0 2 ⊤ := by
 
 end Unreachable
 
-/-! ### The source outside `S` -/
+/-! ### The source outside $`S` -/
 
 namespace SourceOutside
 
-/-- The arrows `0 → 1`, `0 → 2` and `2 → 1`. -/
+/-- The arrows $`0 \to 1`, $`0 \to 2` and $`2 \to 1`. -/
 abbrev Hom (x y : Fin 3) : Type :=
   PLift (x = 0 ∧ y ≠ 0 ∨ x = 2 ∧ y = 1)
 
-/-- Weight `1` on `0 → 1` and `5` on the other two arrows. -/
+/-- Weight $`1` on $`0 \to 1` and $`5` on the other two arrows. -/
 def weight : Assignment Hom ℤ :=
   fun x y _ ↦ if x = 0 ∧ y = 1 then 1 else 5
 
-/-- Every walk from `0` to `v` weighs at least `0`, `1` or `5`, for `v = 0`, `1` or `2`. -/
+/-- Every walk from $`0` to {lean}`v` weighs at least $`0`, $`1` or $`5`, for $`v = 0`, $`1` or
+$`2`. -/
 private theorem le_walkWeight {v : Fin 3} (p : ArrowWalk Hom 0 v) :
     ![0, 1, 5] v ≤ walkWeight weight p := by
   have key : ∀ x y : Fin 3, (x = 0 ∧ y ≠ 0 ∨ x = 2 ∧ y = 1) →
@@ -152,16 +158,16 @@ private theorem le_walkWeight {v : Fin 3} (p : ArrowWalk Hom 0 v) :
     isPotential_def.2 fun x y e ↦ by simpa [weight] using key x y e.down
   simpa using hy.le_add_walkWeight p
 
-/-- The arrow `0 → 2`, a shortest walk of weight `5`. -/
+/-- The arrow $`0 \to 2`, a shortest walk of weight $`5`. -/
 private def toTwo : ArrowWalk Hom 0 2 :=
   (ArrowWalk.nil 0).cons (x := 2) ⟨by decide⟩
 
-/-- The arrow `0 → 1`, a walk of weight `1`. -/
+/-- The arrow $`0 \to 1`, a walk of weight $`1`. -/
 private def toOne : ArrowWalk Hom 0 1 :=
   (ArrowWalk.nil 0).cons (x := 1) ⟨by decide⟩
 
-/-- For `S = {2}` the distances on `S` are known and `2 → 1` is the only arrow leaving `S`, but
-`d 2 + 5 = 10` is not the distance from `0` to `1`. -/
+/-- For $`S = \{2\}` the distances on $`S` are known and $`2 \to 1` is the only arrow leaving $`S`,
+but $`d(2) + 5 = 10` is not the distance from $`0` to $`1`. -/
 theorem not_isDist_add_of_min_leaving :
     (∀ x ∈ ({2} : Set (Fin 3)), IsDist weight 0 x 5) ∧
     (∀ x ∈ ({2} : Set (Fin 3)), ∀ y ∉ ({2} : Set (Fin 3)), ∀ e' : Hom x y,

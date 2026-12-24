@@ -12,44 +12,50 @@ import TauCeti.Geometry.Manifold.Complex.SquaredDistance
 import TauCeti.Geometry.Manifold.MFDeriv.Inner
 import TauCeti.Topology.Homotopy.Punctured.StarConvex
 import TauCeti.Topology.Maps.Proper.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: squared distance on a punctured complex space
 
-Milnor's proof that a closed complex submanifold of `ℂᴺ` of complex dimension `n` has the
-homotopy type of a CW complex of dimension at most `n` uses two properties of the squared
-distance `ρ_a x = ‖x - a‖²` along the inclusion. It is strictly plurisubharmonic, so that its
-critical points have Morse index at most `n`; this holds along every holomorphic immersion. And
+Milnor's proof that a closed complex submanifold of $`\mathbb{C}^N` of complex dimension $`n` has
+the homotopy type of a CW complex of dimension at most $`n` uses two properties of the squared
+distance $`\rho_a(x) = \|x - a\|^2` along the inclusion. It is strictly plurisubharmonic, so that
+its critical points have Morse index at most $`n`; this holds along every holomorphic immersion. And
 it is proper, so that its sublevels are compact; this needs the inclusion to be closed.
 
-The punctured space `ℂ² ∖ {0}`, with its ordinary inclusion into `ℂ²`, shows that closedness
-cannot be dropped. It is an open subset of `ℂ²`, hence a complex manifold whose inclusion is a
-holomorphic open embedding. Along it every `ρ_a` is strictly plurisubharmonic, and its only
-possible critical point is the centre `a` itself. Nevertheless, for `r > ‖a‖²` the bounded
-sublevel `{x ∈ ℂ² ∖ {0} | ρ_a x ≤ r}` accumulates at the missing origin and is not compact, and
-`ρ_a` is not a proper map. The punctured space is homotopy equivalent to the unit sphere
-(`TauCeti.complSingletonHomotopyEquivSphere`), here the three-sphere, which has nontrivial third
-rational homology and therefore admits no Hausdorff CW homotopy model without cells above dimension
-`2` (`TauCeti.not_exists_cwComplex_homotopyEquiv_isEmpty_cell_gt_compl_zero_fin_two`).
+The punctured space $`\mathbb{C}^2 \setminus \{0\}`, with its ordinary inclusion into
+$`\mathbb{C}^2`, shows that closedness cannot be dropped. It is an open subset of $`\mathbb{C}^2`,
+hence a complex manifold whose inclusion is a holomorphic open embedding. Along it every $`\rho_a`
+is strictly plurisubharmonic, and its only possible critical point is the centre $`a` itself.
+Nevertheless, for $`r > \|a\|^2` the bounded sublevel
+$`\{x \in \mathbb{C}^2 \setminus \{0\} \mid \rho_a(x) \le r\}` accumulates at the missing origin and
+is not compact, and $`\rho_a` is not a proper map. The punctured space is homotopy equivalent to the
+unit sphere ({name}`TauCeti.complSingletonHomotopyEquivSphere`), here the three-sphere, which has
+nontrivial third rational homology and therefore admits no Hausdorff CW homotopy model without cells
+above dimension $`2`
+({forward}`TauCeti.not_exists_cwComplex_homotopyEquiv_isEmpty_cell_gt_compl_zero_fin_two`).
 
-The general results live with the APIs they extend; this file assembles them for `ℂ² ∖ {0}`.
+The general results live with the APIs they extend; this file assembles them for
+$`\mathbb{C}^2 \setminus \{0\}`.
 
 ## Used results
 
-* `TauCeti.isManifoldStrictlyPlurisubharmonicAt_norm_sq_sub_subtypeVal`: along the inclusion of
-  an open subset, squared distance is strictly plurisubharmonic at every point.
-* `TauCeti.mvfderiv_norm_sq_sub_subtypeVal_eq_zero_iff`: along the inclusion of an open subset,
-  the only critical point of `ρ_a` is `a`.
-* `TauCeti.not_isCompact_compl_singleton_inter_preimage_Iic`: the sublevel `{ρ_a ≤ r}` of the
-  space punctured at `y` is not compact when `ρ_a y < r`.
-* `TauCeti.not_isProperMap_norm_sq_sub_compl_singleton`: `ρ_a` is not proper on a normed group
-  punctured at a non-isolated point.
-* `Manifold.IsImmersion.exists_cwComplex_homotopyEquiv_of_isClosedEmbedding`: closedness /
+* {name}`TauCeti.isManifoldStrictlyPlurisubharmonicAt_norm_sq_sub_subtypeVal`: along the inclusion
+  of an open subset, squared distance is strictly plurisubharmonic at every point.
+* {name}`TauCeti.mvfderiv_norm_sq_sub_subtypeVal_eq_zero_iff`: along the inclusion of an open
+  subset, the only critical point of $`\rho_a` is $`a`.
+* {name}`TauCeti.not_isCompact_compl_singleton_inter_preimage_Iic`: the sublevel $`\{\rho_a \le r\}`
+  of the space punctured at $`y` is not compact when $`\rho_a y < r`.
+* {name}`TauCeti.not_isProperMap_norm_sq_sub_compl_singleton`: $`\rho_a` is not proper on a normed
+  group punctured at a non-isolated point.
+* {name}`Manifold.IsImmersion.exists_cwComplex_homotopyEquiv_of_isClosedEmbedding`: closedness /
   properness is sharp in the Andreotti–Frankel CW homotopy theorem.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
 -/
 
 public section
@@ -82,10 +88,11 @@ example (a : EuclideanSpace ℂ (Fin 2))
       (x : EuclideanSpace ℂ (Fin 2)) = a :=
   mvfderiv_norm_sq_sub_subtypeVal_eq_zero_iff _ a x
 
-/-- **Closedness and properness are sharp in the Andreotti–Frankel CW theorem.** Although
-`({0}ᶜ : Set (Fin 2 → ℂ))` is an open complex submanifold of `Fin 2 → ℂ` of complex dimension
-`finrank ℂ (Fin 2 → ℂ) = 2`, it is not homotopy equivalent to any Hausdorff CW complex without cells
-above dimension `2` (indeed `ℂ² \ {0} ≃ₕ S³` has nontrivial third rational homology). -/
+/-- *Closedness and properness are sharp in the Andreotti–Frankel CW theorem.* Although
+{lean}`({0}ᶜ : Set (Fin 2 → ℂ))` is an open complex submanifold of {lean}`Fin 2 → ℂ` of complex
+dimension {lean}`finrank ℂ (Fin 2 → ℂ) = 2`, it is not homotopy equivalent to any Hausdorff CW
+complex without cells above dimension $`2` (indeed $`\mathbb{C}^2 \setminus \{0\} \simeq_h S^3` has
+nontrivial third rational homology). -/
 theorem not_exists_cwComplex_homotopyEquiv_isEmpty_cell_gt_compl_zero_fin_two :
     ¬ ∃ (X : Type u) (_ : TopologicalSpace X) (_ : T2Space X) (_ : CWComplex (univ : Set X)),
         Nonempty (({0}ᶜ : Set (Fin 2 → ℂ)) ≃ₕ X) ∧
@@ -110,7 +117,7 @@ theorem not_exists_cwComplex_homotopyEquiv_isEmpty_cell_gt_compl_zero_fin_two :
   simp only [↓reduceIte, OfNat.ofNat_ne_zero, add_zero, hK] at hbetti
   omega
 
-/-- **Check: non-closed holomorphic immersion.** The open inclusion
+/-- *Check: non-closed holomorphic immersion.* The open inclusion
 `({0}ᶜ : Opens (Fin 2 → ℂ)) → (Fin 2 → ℂ)` is a smooth holomorphic immersion, yet the conclusion of
 `Manifold.IsImmersion.exists_cwComplex_homotopyEquiv_of_isClosedEmbedding` fails without closedness
 or properness. -/

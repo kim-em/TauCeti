@@ -56,7 +56,7 @@ $`\lambda_0 = \lambda_1 = 0 < \lambda_2`.
 * {forward (full := TauCeti.Examples.NeumannTwoIntervals.exists_ae_eq_indicator_add_indicator_and_gradient_eq_zero_and_setIntegral_eq_zero_twoIntervals)}`exists_ae_eq_indicator_add_indicator_and_gradient_eq_zero_and_setIntegral_eq_zero_twoIntervals`
   and
   {forward (full := TauCeti.Examples.NeumannTwoIntervals.isLeast_rayleigh_meanZero_twoIntervals)}`isLeast_rayleigh_meanZero_twoIntervals`,
-  in the namespace `TauCeti.Examples.NeumannTwoIntervals`: $`1_{(0,1)} - 1_{(2,3)}` has mean zero
+  in the namespace TauCeti.Examples.NeumannTwoIntervals: $`1_{(0,1)} - 1_{(2,3)}` has mean zero
   and vanishing gradient, and the least Rayleigh quotient of mean zero is $`0`.
 * {forward}`TauCeti.Examples.NeumannTwoIntervals.mixedEigenvalue_laplacian_empty_twoIntervals_eq_zero`:
   the min–max values $`\lambda_0` and $`\lambda_1` of $`-\Delta` with $`\Gamma = \emptyset` both

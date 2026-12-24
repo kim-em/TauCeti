@@ -7,14 +7,16 @@ module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.Local
 
+set_option doc.verso true
+
 /-!
 # Local lifts along a homomorphism with a right inverse
 
-For a homomorphism `φ : B ⟶ D` of sheaves of groups on a slice site with a right inverse `s`, every
-`D`-torsor `P` has a lift, so its restriction along every `f : V ⟶ U` has the restricted lift,
-without passing to a cover. The homomorphism `φ` is locally surjective, so any two lifts are locally
-isomorphic. The site is one whose object universe is larger than its arrow and coefficient
-universes, as for the big étale site.
+For a homomorphism $`\varphi : B \longrightarrow D` of sheaves of groups on a slice site with a
+right inverse $`s`, every $`D`-torsor $`P` has a lift, so its restriction along every
+$`f : V \longrightarrow U` has the restricted lift, without passing to a cover. The homomorphism
+$`\varphi` is locally surjective, so any two lifts are locally isomorphic. The site is one whose
+object universe is larger than its arrow and coefficient universes, as for the big étale site.
 -/
 
 public section

@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Menger
 public import TauCeti.Combinatorics.Network.Menger.Adjacent
 public import TauCeti.Examples.Combinatorics.Graph.InfiniteEdgeMenger
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacent-terminal examples for Menger's theorem
@@ -101,7 +104,7 @@ theorem triangle_reachability_and_path_count :
 
 /-! ## Parallel direct edges in a multigraph -/
 
-/-- The endpoint pair of each edge in `parallelGraph`. -/
+/-- The endpoint pair of each edge in {forward}`parallelGraph`. -/
 def parallelEnds : Fin 4 → Sym2 (Fin 3)
   | 0 | 1 => s(0, 2)
   | 2 => s(0, 1)

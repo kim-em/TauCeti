@@ -7,6 +7,8 @@ module
 
 import TauCeti.Computability.SingleOracle.Race.Family
 
+set_option doc.verso true
+
 /-!
 # Examples of finite-family races
 

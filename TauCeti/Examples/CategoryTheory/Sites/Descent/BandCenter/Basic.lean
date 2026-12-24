@@ -7,24 +7,32 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandFixtures.Component.Center
 public import TauCeti.Examples.CategoryTheory.Sites.Descent.BandFixtures.Constant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the evaluation of intrinsic central sections
 
-On the point site `Discrete PUnit`, the constant pseudofunctor `B(G)` (`Pseudofunctor.constant`)
-has as its only fibre the one-object groupoid of a group `G`. The evaluation of an intrinsic
-central section of `B(G)` is a central element of `G` (`IntrinsicBandSections.evaluation_comm`).
+On the point site {name}`CategoryTheory.Discrete` {name}`PUnit`, the constant pseudofunctor $`B(G)`
+({name (full := CategoryTheory.Pseudofunctor.constant)}`Pseudofunctor.constant`) has as its only
+fibre the one-object groupoid of a group $`G`. The evaluation of an intrinsic central section of
+$`B(G)` is a central element of $`G`
+({name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_comm)}`IntrinsicBandSections.evaluation_comm`).
 
-For `G = S₃` the centre of `S₃` is trivial, so `B(S₃)` has only the identity section (the point
-case of the Checks for `BandFixtures.constantSectionsEquiv`), every evaluation is the identity and
-the transposition `(0 1)` is not the evaluation of any central section: evaluation onto all six
-automorphisms fails without abelian inertia.
+For $`G = S_3` the centre of $`S_3` is trivial, so $`B(S_3)` has only the identity section (the
+point case of the Checks for
+{name (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSectionsEquiv)}`BandFixtures.constantSectionsEquiv`),
+every evaluation is the identity and the transposition {lean}`(Equiv.swap 0 1 : Equiv.Perm (Fin 3))`
+is not the evaluation of any central section: evaluation onto all six automorphisms fails without
+abelian inertia.
 
-For a commutative group `G` every element `g` gives a central section acting by `g`
-(`centralSection`, the constant section of the centre unit
-`BandFixtures.singleCenterUnit g`), and these are all the sections: for
-`G = C₃` there are exactly three, and the section of the generator evaluates to the nonidentity
-automorphism `Multiplicative.ofAdd 1`.
+For a commutative group $`G` every element $`g` gives a central section acting by $`g`
+({forward (full := TauCeti.Examples.BandCenter.centralSection)}`centralSection`, the constant
+section of the centre unit
+{lean}`fun (G : Type) [CommGroup G] (g : G) => CategoryTheory.Pseudofunctor.BandFixtures.singleCenterUnit g`),
+and these are all the sections: for $`G = C_3` there are exactly three, and the section of the
+generator evaluates to the nonidentity automorphism {lean}`Multiplicative.ofAdd 1`.
 -/
 
 @[expose] public section
@@ -36,24 +44,24 @@ namespace TauCeti.Examples.BandCenter
 open CategoryTheory CategoryTheory.Pseudofunctor CategoryTheory.Pseudofunctor.BandFixtures
   Opposite Bicategory
 
-/-- The constant pseudofunctor `B(G)` on the point site, with fibre the one-object groupoid of
-`G`. -/
+/-- The constant pseudofunctor $`B(G)` on the point site, with fibre the one-object groupoid of
+{lean}`G`. -/
 abbrev pointBG (G : Type) [Group G] : LocallyDiscrete (Discrete PUnit.{1})ᵒᵖ ⥤ᵖ Cat.{0, 0} :=
   constant (Discrete PUnit.{1}) (SingleObj G)
 
 /-- The point of the site. -/
 abbrev pt : Discrete PUnit.{1} := ⟨⟨⟩⟩
 
-/-- The object of `B(G)` over the point. -/
+/-- The object of $`B(G)` over the point. -/
 abbrev ptObj (G : Type) [Group G] : (pointBG G).obj (.mk (op pt)) :=
   SingleObj.star G
 
-/-- The element of `G` underlying an endomorphism of an object of `B(G)`. -/
+/-- The element of {lean}`G` underlying an endomorphism of an object of $`B(G)`. -/
 abbrev toElem {G : Type} [Group G] {V : Discrete PUnit.{1}} {x : (pointBG G).obj (.mk (op V))}
     (f : x ⟶ x) : G :=
   f
 
-/-- An evaluation of a central section of `B(G)` commutes with every element of `G`. -/
+/-- An evaluation of a central section of $`B(G)` commutes with every element of {lean}`G`. -/
 theorem mul_evaluation_comm {G : Type} [Group G] {V : Discrete PUnit.{1}} (a : V ⟶ pt)
     (x : (pointBG G).obj (.mk (op V))) (s : IntrinsicBandSections (pointBG G) pt) (h : G) :
     toElem (IntrinsicBandSections.evaluation a x s).asIso.hom * h =
@@ -63,22 +71,23 @@ theorem mul_evaluation_comm {G : Type} [Group G] {V : Discrete PUnit.{1}} (a : V
   (SingleObj.comp_as_mul G _ _).symm.trans
     ((IntrinsicBandSections.evaluation_comm a x s h).trans (SingleObj.comp_as_mul G _ _))
 
-/-- **The `B(S₃)` Check, sections.** `B(S₃)` has only the identity central section over the point,
+/-- *The $`B(S_3)` Check, sections.* $`B(S_3)` has only the identity central section over the point,
 rather than one for each of the six automorphisms of its object: the point-site case of the
-`B(S₃)` Check for `BandFixtures.constantSectionsEquiv`. -/
+$`B(S_3)` Check for {name}`BandFixtures.constantSectionsEquiv`. -/
 instance : Subsingleton (IntrinsicBandSections (pointBG (Equiv.Perm (Fin 3))) pt) :=
   inferInstance
 
-/-- **The `B(S₃)` Check, trivial centre.** Every evaluation of a central section of `B(S₃)` is the
-identity, since `B(S₃)` has only the identity central section. -/
+/-- *The $`B(S_3)` Check, trivial centre.* Every evaluation of a central section of $`B(S_3)` is the
+identity, since $`B(S_3)` has only the identity central section. -/
 theorem evaluation_eq_one {V : Discrete PUnit.{1}} (a : V ⟶ pt)
     (x : (pointBG (Equiv.Perm (Fin 3))).obj (.mk (op V)))
     (s : IntrinsicBandSections (pointBG (Equiv.Perm (Fin 3))) pt) :
     IntrinsicBandSections.evaluation a x s = 1 := by
   rw [Subsingleton.elim s 1, map_one]
 
-/-- **The `B(S₃)` Check, transposition.** The transposition `(0 1)` is not the evaluation of any
-central section of `B(S₃)`. -/
+/-- *The $`B(S_3)` Check, transposition.* The transposition
+{lean}`(Equiv.swap 0 1 : Equiv.Perm (Fin 3))` is not the evaluation of any central section of
+$`B(S_3)`. -/
 theorem evaluation_ne_swap {V : Discrete PUnit.{1}} (a : V ⟶ pt)
     (x : (pointBG (Equiv.Perm (Fin 3))).obj (.mk (op V)))
     (s : IntrinsicBandSections (pointBG (Equiv.Perm (Fin 3))) pt) :
@@ -88,10 +97,10 @@ theorem evaluation_ne_swap {V : Discrete PUnit.{1}} (a : V ⟶ pt)
   -- (`SingleObj.id_as_one`).
   exact (SingleObj.id_as_one _ _).trans_ne (by decide : (1 : Equiv.Perm (Fin 3)) ≠ Equiv.swap 0 1)
 
-/-! ### `B(G)` for a commutative group -/
+/-! ## $`B(G)` for a commutative group -/
 
-/-- The component of the central endomorphism `BandFixtures.singleCenter g` at an
-object of `B(G)` is `g`. -/
+/-- The component of the central endomorphism {lean}`BandFixtures.singleCenter g` at an
+object of $`B(G)` is {lean}`g`. -/
 @[simp]
 theorem toElem_singleCenter_app {G : Type} [CommGroup G] (g : G) {V : Discrete PUnit.{1}}
     (x : (pointBG G).obj (.mk (op V))) :
@@ -99,25 +108,26 @@ theorem toElem_singleCenter_app {G : Type} [CommGroup G] (g : G) {V : Discrete P
   -- The fibre of `pointBG G` is `SingleObj G` by definition, so this is `singleCenter_app`.
   BandFixtures.singleCenter_app g x
 
-/-- For a commutative group `G`, the central section of `B(G)` over the point acting by `g`
-on every fibre. -/
+/-- For a commutative group {lean}`G`, the central section of $`B(G)` over the point acting by
+{lean}`g` on every fibre. -/
 def centralSection {G : Type} [CommGroup G] (g : G) : IntrinsicBandSections (pointBG G) pt :=
   constantSection pt (BandFixtures.singleCenterUnit g)
 
-/-- The components of `centralSection g` are `BandFixtures.singleCenterUnit g`. -/
+/-- The components of {lean}`centralSection g` are {lean}`BandFixtures.singleCenterUnit g`. -/
 @[simp]
 theorem val_centralSection {G : Type} [CommGroup G] (g : G) (V : Discrete PUnit.{1})
     (a : V ⟶ pt) : (centralSection g).val V a = BandFixtures.singleCenterUnit g :=
   val_constantSection pt _ V a
 
-/-- Evaluating `centralSection g` gives `g`. -/
+/-- Evaluating {lean}`centralSection g` gives {lean}`g`. -/
 theorem toElem_evaluation_centralSection {G : Type} [CommGroup G] (g : G)
     {V : Discrete PUnit.{1}} (a : V ⟶ pt) (x : (pointBG G).obj (.mk (op V))) :
     toElem (IntrinsicBandSections.evaluation a x (centralSection g)).asIso.hom = g := by
   simp
 
-/-- For a commutative group `G`, every central section of `B(G)` over the point is
-`centralSection g` for the evaluation `g` of the section at the object over the point. -/
+/-- For a commutative group {lean}`G`, every central section of $`B(G)` over the point is
+{name}`centralSection` of $`g` for the evaluation $`g` of the section at the object over the point.
+-/
 theorem centralSection_toElem_evaluation {G : Type} [CommGroup G]
     (s : IntrinsicBandSections (pointBG G) pt) :
     centralSection (toElem (IntrinsicBandSections.evaluation (𝟙 pt)
@@ -129,8 +139,8 @@ theorem centralSection_toElem_evaluation {G : Type} [CommGroup G]
   obtain rfl : x = ptObj G := Subsingleton.elim (α := SingleObj G) _ _
   simp
 
-/-- For a commutative group `G`, the central sections of `B(G)` over the point are the elements
-of `G`. -/
+/-- For a commutative group {lean}`G`, the central sections of $`B(G)` over the point are the
+elements of {lean}`G`. -/
 def centralSectionEquiv (G : Type) [CommGroup G] : G ≃ IntrinsicBandSections (pointBG G) pt where
   toFun := centralSection
   invFun s := toElem (IntrinsicBandSections.evaluation (𝟙 pt)
@@ -138,12 +148,12 @@ def centralSectionEquiv (G : Type) [CommGroup G] : G ≃ IntrinsicBandSections (
   left_inv g := toElem_evaluation_centralSection g (𝟙 pt) _
   right_inv s := centralSection_toElem_evaluation s
 
-/-- **The `B(C₃)` Check, count.** `B(C₃)` has exactly three central sections over the point. -/
+/-- *The $`B(C_3)` Check, count.* $`B(C_3)` has exactly three central sections over the point. -/
 theorem natCard_intrinsicBandSections_C₃ :
     Nat.card (IntrinsicBandSections (pointBG (Multiplicative (ZMod 3))) pt) = 3 := by
   rw [← Nat.card_congr (centralSectionEquiv _), Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
 
-/-- **The `B(C₃)` Check, generator.** The evaluation of the central section of the generator of
+/-- *The `B(C₃)` Check, generator.* The evaluation of the central section of the generator of
 `C₃` is the nonidentity automorphism `Multiplicative.ofAdd 1` of the object. -/
 example :
     toElem (IntrinsicBandSections.evaluation (𝟙 pt)

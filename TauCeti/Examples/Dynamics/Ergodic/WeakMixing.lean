@@ -8,18 +8,20 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.WeakMixing.Basic
 public import Mathlib.Probability.UniformOn
 
+set_option doc.verso true
+
 /-!
-# Checks for weak mixing of actions of `ℝ`
+# Checks for weak mixing of actions of $`\mathbb{R}`
 
-Checks for `MeasureTheory.Measure.IsWeaklyMixing` and its zero-one law.
+Checks for {name}`MeasureTheory.Measure.IsWeaklyMixing` and its zero-one law.
 
-* For a set `A` almost invariant under the translate by `t`, the integrand of the definition at
-  time `t` for a pair `(A, B)` is `|μ(A ∩ B) - μ(A) μ(B)|`; for the pair `(A, A)` it is
-  `|μ(A) - μ(A)²|`, which is `1/4` when `μ(A) = 1/2`; for the pair `(A, Aᶜ)` it is
-  `μ(A) μ(Aᶜ)`.
-* The trivial action of `ℝ` on a two-point space with the uniform probability measure is not
-  weakly mixing: a point is an invariant set of measure `1/2`, and for `A = B` a point the
-  integrand is `|1/2 - 1/4| = 1/4`.
+* For a set $`A` almost invariant under the translate by $`t`, the integrand of the definition at
+  time $`t` for a pair $`(A, B)` is $`|\mu(A \cap B) - \mu(A) \mu(B)|`; for the pair $`(A, A)` it is
+  $`|\mu(A) - \mu(A)^2|`, which is $`1/4` when $`\mu(A) = 1/2`; for the pair $`(A, A^c)` it is
+  $`\mu(A) \mu(A^c)`.
+* The trivial action of $`\mathbb{R}` on a two-point space with the uniform probability measure is
+  not weakly mixing: a point is an invariant set of measure $`1/2`, and for $`A = B` a point the
+  integrand is $`|1/2 - 1/4| = 1/4`.
 -/
 
 public section
@@ -35,15 +37,15 @@ section Invariant
 
 variable {X : Type*} [MeasurableSpace X] [AddAction ℝ X] {μ : Measure X} {A : Set X}
 
-/-- For a set almost invariant under the translate by `t`, the integrand of weak mixing for a
-pair `(A, B)` at time `t` is `|μ(A ∩ B) - μ(A) μ(B)|`. -/
+/-- For a set almost invariant under the translate by {lean}`t`, the integrand of weak mixing for a
+pair $`(A, B)` at time {lean}`t` is $`|\mu(A \cap B) - \mu(A) \mu(B)|`. -/
 theorem integrand_of_invariant {t : ℝ} (hA : (fun x => t +ᵥ x) ⁻¹' A =ᵐ[μ] A) (B : Set X) :
     |μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ B) - μ.real A * μ.real B| =
       |μ.real (A ∩ B) - μ.real A * μ.real B| := by
   rw [measureReal_congr (hA.inter (by rfl : B =ᵐ[μ] B))]
 
-/-- For a set almost invariant under the translate by `t`, the integrand of weak mixing for the
-pair `(A, A)` at time `t` is `|μ(A) - μ(A)²|`. -/
+/-- For a set almost invariant under the translate by {lean}`t`, the integrand of weak mixing for
+the pair $`(A, A)` at time {lean}`t` is $`|\mu(A) - \mu(A)^2|`. -/
 theorem integrand_self_of_invariant {t : ℝ} (hA : (fun x => t +ᵥ x) ⁻¹' A =ᵐ[μ] A) :
     |μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ A) - μ.real A * μ.real A| =
       |μ.real A - μ.real A * μ.real A| := by
@@ -55,8 +57,8 @@ example {t : ℝ} (hA : (fun x => t +ᵥ x) ⁻¹' A =ᵐ[μ] A) (hμA : μ.real
   rw [integrand_self_of_invariant hA, hμA]
   norm_num
 
-/-- For a set almost invariant under the translate by `t`, the integrand of weak mixing for the
-pair `(A, Aᶜ)` at time `t` is `μ(A) μ(Aᶜ)`. -/
+/-- For a set almost invariant under the translate by {lean}`t`, the integrand of weak mixing for
+the pair $`(A, A^c)` at time {lean}`t` is $`\mu(A) \mu(A^c)`. -/
 theorem integrand_compl_of_invariant {t : ℝ} (hA : (fun x => t +ᵥ x) ⁻¹' A =ᵐ[μ] A) :
     |μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ Aᶜ) - μ.real A * μ.real Aᶜ| = μ.real A * μ.real Aᶜ := by
   rw [integrand_of_invariant hA, inter_compl_self]
@@ -64,10 +66,10 @@ theorem integrand_compl_of_invariant {t : ℝ} (hA : (fun x => t +ᵥ x) ⁻¹' 
 
 end Invariant
 
-/-- A two-point space, carrying the trivial action of `ℝ`. -/
+/-- A two-point space, carrying the trivial action of $`\mathbb{R}`. -/
 def TwoPoint : Type := Bool
 
-/-- The two-point space carries the discrete σ-algebra of `Bool`. -/
+/-- The two-point space carries the discrete σ-algebra of {name}`Bool`. -/
 instance instMeasurableSpaceTwoPoint : MeasurableSpace TwoPoint :=
   inferInstanceAs (MeasurableSpace Bool)
 
@@ -81,28 +83,28 @@ instance instNonemptyTwoPoint : Nonempty TwoPoint := inferInstanceAs (Nonempty B
 /-- The two-point space has two points. -/
 theorem TwoPoint.card_eq : Fintype.card TwoPoint = 2 := Fintype.card_bool
 
-/-- The trivial action of `ℝ` on the two-point space. -/
+/-- The trivial action of $`\mathbb{R}` on the two-point space. -/
 instance instAddActionTwoPoint : AddAction ℝ TwoPoint where
   vadd _ x := x
   zero_vadd _ := rfl
   add_vadd _ _ _ := rfl
 
-/-- The action of `ℝ` on the two-point space is trivial. -/
+/-- The action of $`\mathbb{R}` on the two-point space is trivial. -/
 theorem TwoPoint.vadd_eq (t : ℝ) (x : TwoPoint) : t +ᵥ x = x := rfl
 
 /-- Every subset of the two-point space is invariant under every translate. -/
 theorem TwoPoint.preimage_vadd (t : ℝ) (s : Set TwoPoint) : (fun x => t +ᵥ x) ⁻¹' s = s := by
   simp only [TwoPoint.vadd_eq, preimage_id']
 
-/-- The two points of `TwoPoint`. -/
+/-- The two points of {name}`TwoPoint`. -/
 def TwoPoint.pt (b : Bool) : TwoPoint := b
 
-/-- Each point has measure `1/2` for the uniform probability measure on the two-point space. -/
+/-- Each point has measure $`1/2` for the uniform probability measure on the two-point space. -/
 theorem TwoPoint.uniformOn_univ_real_singleton (x : TwoPoint) :
     (uniformOn (univ : Set TwoPoint)).real {x} = 1 / 2 := by
   simp [measureReal_def, uniformOn_univ, TwoPoint.card_eq, ENNReal.toReal_inv]
 
-/-- **The trivial action on two points is not weakly mixing.** For the uniform probability
+/-- *The trivial action on two points is not weakly mixing.* For the uniform probability
 measure, a point is an invariant set of measure `1/2`, so the zero-one law of weak mixing fails. -/
 example : ¬(uniformOn (univ : Set TwoPoint)).IsWeaklyMixing := by
   intro h

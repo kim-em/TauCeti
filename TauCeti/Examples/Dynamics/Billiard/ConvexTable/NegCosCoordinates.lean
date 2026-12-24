@@ -9,17 +9,20 @@ public import TauCeti.Dynamics.Billiard.ConvexTable.NegCosCoordinates
 public import TauCeti.Dynamics.Billiard.ConvexTable.Exit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
+set_option doc.verso true
+
 /-!
-# The billiard map in the coordinates `(s, y)`: checks
+# The billiard map in the coordinates $`(s, y)`: checks
 
-Checks for `TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftNegCos` on the circle
-`TauCeti.ConvexTable.circle R` of radius `R`, whose lift is `F(s, δ) = (s + 2Rδ, δ)` on the open
-strip:
+Checks for {name}`TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftNegCos` on the circle
+{name}`TauCeti.ConvexTable.circle` $`R` of radius $`R`, whose lift is
+$`F(s, \delta) = (s + 2R\delta, \delta)` on the open strip:
 
-* the lift of the circle in the coordinates `(s, y)`, `y = −cos δ`, is a monotone twist map of
-  the open strip `ℝ × (−1, 1)` with period `2πR`;
-* in these coordinates it is `(s, y) ↦ (s + 2R arccos(−y), y)`;
-* its twist is `∂s₁/∂y = 2R/√(1 − y²) = 2R/sin δ`, while `∂s₁/∂δ = 2R`.
+* the lift of the circle in the coordinates $`(s, y)`, $`y = -\cos \delta`, is a monotone twist map
+  of the open strip $`\mathbb{R} \times (-1, 1)` with period $`2\pi R`;
+* in these coordinates it is $`(s, y) \mapsto (s + 2R \arccos(-y), y)`;
+* its twist is $`\partial s_1/\partial y = 2R/\sqrt{1 - y^2} = 2R/\sin \delta`, while
+  $`\partial s_1/\partial\delta = 2R`.
 -/
 
 public section
@@ -40,8 +43,8 @@ example :
       ((circle R).billiardLiftNegCos (n := ∞) (by simp)) :=
   (circle R).isMonotoneTwistMap_billiardLiftNegCos le_top _
 
-/-- In the coordinates `(s, y)` the billiard lift of the circle is
-`(s, y) ↦ (s + 2R arccos(−y), y)`. -/
+/-- In the coordinates $`(s, y)` the billiard lift of the circle is
+$`(s, y) \mapsto (s + 2R \arccos(-y), y)`. -/
 theorem billiardLiftNegCos_circle (s : ℝ) {y : ℝ} (hy : y ∈ Ioo (-1) 1) :
     (circle R).billiardLiftNegCos (n := ∞) (by simp) (s, y) =
       (s + 2 * R * Real.arccos (-y), y) := by

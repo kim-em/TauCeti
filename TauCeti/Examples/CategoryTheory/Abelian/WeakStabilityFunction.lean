@@ -12,27 +12,46 @@ public import TauCeti.Algebra.Category.FGModuleCat.Finrank
 public import TauCeti.CategoryTheory.Abelian.WeakStabilityFunction.Basic
 import TauCeti.Algebra.Category.FGModuleCat.Exact
 import TauCeti.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: weak stability functions
 
 * The zero charge is a weak stability function on any essentially small abelian category. Its
-  zero-charge subcategory is everything (`zeroCharge_zero`), and every nonzero object is semistable
-  of slope `+∞` (`isSemistable_zero`).
-* On finitely generated `k[x]`-modules, `Z = i·rank` is a weak stability function (`rank`) whose
-  zero-charge subcategory is the torsion modules (`zeroCharge_rank_iff`). On finite-dimensional
-  vector spaces no weak stability function has charge `dim` (`not_exists_centralCharge_eq_finrank`):
-  the charge `1` of `k` has argument `0`.
-* With `Z = i·rank`, the short exact sequence `0 → x·k[x] → k[x] → k → 0` (`xSequence`) has slopes
-  `0, 0, +∞` (`slope_xSequence`). So `μ(A) < μ(B)` holds while `μ(A) < μ(E)` fails
-  (`slope_X₁_lt_slope_X₃_xSequence`): the strict see-saw holds only in the form of
-  `CategoryTheory.WeakStabilityFunction.slope_X₁_lt_slope_X₃_iff`.
-* `k[x]` is stable (`isStable_polynomial`), but its subobject `x·k[x]` has the slope of `k[x]`
-  (`slope_X₁_xSequence_eq`): stability does not make proper subobjects have smaller slope.
-* `k[x] ⊕ k` is not semistable (`not_isSemistable_sumModule`): the subobject `k` has slope `+∞`,
-  above the slope `0` of the quotient (`slope_inr_sumModule`). Yet every quotient of `k[x] ⊕ k` has
-  slope at least `0 = μ(k[x] ⊕ k)` (`slope_sumModule_le_slope_cokernel`), so semistability cannot be
-  tested on quotients alone.
+  zero-charge subcategory is everything
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.zeroCharge_zero)}`zeroCharge_zero`), and
+  every nonzero object is semistable of slope $`+\infty`
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.isSemistable_zero)}`isSemistable_zero`).
+* On finitely generated $`k[x]`-modules, $`Z = i\cdot\operatorname{rank}` is a weak stability
+  function ({forward (full := TauCeti.Examples.WeakStabilityFunction.rank)}`rank`) whose zero-charge
+  subcategory is the torsion modules
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.zeroCharge_rank_iff)}`zeroCharge_rank_iff`).
+  On finite-dimensional vector spaces no weak stability function has charge $`\dim`
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.not_exists_centralCharge_eq_finrank)}`not_exists_centralCharge_eq_finrank`):
+  the charge $`1` of $`k` has argument $`0`.
+* With $`Z = i\cdot\operatorname{rank}`, the short exact sequence
+  $`0 \to x\cdot k[x] \to k[x] \to k \to 0`
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.xSequence)}`xSequence`) has slopes
+  $`0, 0, +\infty`
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.slope_xSequence)}`slope_xSequence`). So
+  $`\mu(A) < \mu(B)` holds while $`\mu(A) < \mu(E)` fails
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.slope_X₁_lt_slope_X₃_xSequence)}`slope_X₁_lt_slope_X₃_xSequence`):
+  the strict see-saw holds only in the form of
+  {name}`CategoryTheory.WeakStabilityFunction.slope_X₁_lt_slope_X₃_iff`.
+* $`k[x]` is stable
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.isStable_polynomial)}`isStable_polynomial`),
+  but its subobject $`x\cdot k[x]` has the slope of $`k[x]`
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.slope_X₁_xSequence_eq)}`slope_X₁_xSequence_eq`):
+  stability does not make proper subobjects have smaller slope.
+* $`k[x] \oplus k` is not semistable
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.not_isSemistable_sumModule)}`not_isSemistable_sumModule`):
+  the subobject $`k` has slope $`+\infty`, above the slope $`0` of the quotient
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.slope_inr_sumModule)}`slope_inr_sumModule`).
+  Yet every quotient of $`k[x] \oplus k` has slope at least $`0 = \mu(k[x] \oplus k)`
+  ({forward (full := TauCeti.Examples.WeakStabilityFunction.slope_sumModule_le_slope_cokernel)}`slope_sumModule_le_slope_cokernel`),
+  so semistability cannot be tested on quotients alone.
 -/
 
 public section
@@ -45,7 +64,7 @@ namespace TauCeti.Examples.WeakStabilityFunction
 
 universe w v u
 
-/-! ### The zero charge -/
+/-! ## The zero charge -/
 
 section Zero
 
@@ -57,11 +76,11 @@ def zero : WeakStabilityFunction.{w} C where
   centralCharge := 0
   arg_pos _ h := absurd (AddMonoidHom.zero_apply _) h
 
-/-- **`Z = 0`: the zero-charge subcategory is everything.** -/
+/-- *$`Z = 0`: the zero-charge subcategory is everything.* -/
 theorem zeroCharge_zero : (zero C).zeroCharge = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ (zero C).zeroCharge_def.2 (AddMonoidHom.zero_apply _)
 
-/-- **`Z = 0`: every nonzero object is semistable, of slope `+∞`.** -/
+/-- *$`Z = 0`: every nonzero object is semistable, of slope $`+\infty`.* -/
 theorem isSemistable_zero {X : C} (hX : ¬ IsZero X) :
     (zero C).IsSemistable X ∧ (zero C).slope X = ⊤ := by
   have h : (zero C).zeroCharge X := by rw [zeroCharge_zero]; trivial
@@ -70,15 +89,16 @@ theorem isSemistable_zero {X : C} (hX : ¬ IsZero X) :
 
 end Zero
 
-/-! ### `Z = i·rank` on finitely generated `k[x]`-modules -/
+/-! ### $`Z = i\cdot\operatorname{rank}` on finitely generated $`k[x]`-modules -/
 
 section Rank
 
 variable (k : Type u) [Field k]
 
-/-- **`Z = i·rank` is a weak stability function** on finitely generated `k[x]`-modules, the lift of
-finrank (`TauCeti.AbelianK0.AdditiveInvariant.finrank`) followed by `n ↦ n·i`: the charge of a
-module of positive rank lies on the positive imaginary axis. -/
+/-- *$`Z = i\cdot\operatorname{rank}` is a weak stability function* on finitely generated
+$`k[x]`-modules, the lift of finrank ({name}`TauCeti.AbelianK0.AdditiveInvariant.finrank`) followed
+by $`n \mapsto n\cdot i`: the charge of a module of positive rank lies on the positive imaginary
+axis. -/
 def rank : WeakStabilityFunction.{u} (FGModuleCat.{u} k[X]) where
   centralCharge :=
     (zmultiplesHom ℂ Complex.I).comp (AbelianK0.lift (AbelianK0.AdditiveInvariant.finrank k[X]))
@@ -91,24 +111,24 @@ def rank : WeakStabilityFunction.{u} (FGModuleCat.{u} k[X]) where
     rw [← Complex.ofReal_natCast, Complex.arg_ofReal_mul hr, Complex.arg_I]
     exact Real.pi_div_two_pos
 
-/-- The charge of `M` is `i` times the rank of `M`. -/
+/-- The charge of {lean}`M` is $`i` times the rank of {lean}`M`. -/
 theorem rank_centralCharge_of (M : FGModuleCat.{u} k[X]) :
     (rank k).centralCharge (AbelianK0.of M) = Module.finrank k[X] M * Complex.I := by
   simp [rank]
 
-/-- A module of positive rank has slope `0`. -/
+/-- A module of positive rank has slope $`0`. -/
 theorem slope_rank_of_finrank_ne_zero {M : FGModuleCat.{u} k[X]}
     (h : Module.finrank k[X] M ≠ 0) : (rank k).slope M = 0 := by
   rw [WeakStabilityFunction.slope_def, rank_centralCharge_of,
     Complex.chargeSlope_of_im_pos (by simpa using Nat.pos_of_ne_zero h)]
   simp
 
-/-- A module of rank zero has slope `+∞`. -/
+/-- A module of rank zero has slope $`+\infty`. -/
 theorem slope_rank_of_finrank_eq_zero {M : FGModuleCat.{u} k[X]}
     (h : Module.finrank k[X] M = 0) : (rank k).slope M = ⊤ :=
   (rank k).slope_eq_top_iff.2 (by simp [rank_centralCharge_of, h])
 
-/-- Every slope is `0` or `+∞`, so at least `0`. -/
+/-- Every slope is $`0` or $`+\infty`, so at least $`0`. -/
 theorem zero_le_slope_rank (M : FGModuleCat.{u} k[X]) : 0 ≤ (rank k).slope M := by
   by_cases h : Module.finrank k[X] M = 0
   · rw [slope_rank_of_finrank_eq_zero k h]
@@ -121,7 +141,8 @@ theorem not_isZero_of_finrank_ne_zero {M : FGModuleCat.{u} k[X]}
   have := FGModuleCat.isZero_iff_subsingleton.1 hM
   h Module.finrank_zero_of_subsingleton
 
-/-- Rank factors through `K₀`: a relation `[M] = [N] + [P]` gives `rank M = rank N + rank P`. -/
+/-- Rank factors through $`K_0`: a relation $`[M] = [N] + [P]` gives
+$`\operatorname{rank} M = \operatorname{rank} N + \operatorname{rank} P`. -/
 theorem finrank_eq_add_of_eq {M N P : FGModuleCat.{u} k[X]}
     (h : AbelianK0.of M = AbelianK0.of N + AbelianK0.of P) :
     Module.finrank k[X] M = Module.finrank k[X] N + Module.finrank k[X] P := by
@@ -129,13 +150,13 @@ theorem finrank_eq_add_of_eq {M N P : FGModuleCat.{u} k[X]}
   simp only [map_add, AbelianK0.lift_of, AbelianK0.AdditiveInvariant.finrank_obj] at this
   exact_mod_cast this
 
-/-- **`A⁰` is the torsion modules** for `Z = i·rank`. -/
+/-- *$`A^0` is the torsion modules* for $`Z = i\cdot\operatorname{rank}`. -/
 theorem zeroCharge_rank_iff {M : FGModuleCat.{u} k[X]} :
     (rank k).zeroCharge M ↔ Module.IsTorsion k[X] M := by
   simp [rank_centralCharge_of, Complex.I_ne_zero, ← Module.finrank_eq_zero_iff_isTorsion]
 
-/-- **`Z = dim` is not a weak stability function** on finite-dimensional vector spaces: the charge
-of `k` would be `1`, of argument `0`. -/
+/-- *$`Z = \dim` is not a weak stability function* on finite-dimensional vector spaces: the charge
+of {lean}`k` would be $`1`, of argument $`0`. -/
 theorem not_exists_centralCharge_eq_finrank :
     ¬ ∃ W : WeakStabilityFunction.{u} (FGModuleCat.{u} k),
       ∀ V : FGModuleCat.{u} k, W.centralCharge (AbelianK0.of V) = Module.finrank k V := by
@@ -144,32 +165,33 @@ theorem not_exists_centralCharge_eq_finrank :
   rw [hW, Module.finrank_self, Nat.cast_one, Complex.arg_one] at h
   exact lt_irrefl 0 (h one_ne_zero)
 
-/-! ### The sequence `0 → x·k[x] → k[x] → k → 0` -/
+/-! ### The sequence $`0 \to x\cdot k[x] \to k[x] \to k \to 0` -/
 
-/-- The finitely generated `k[x]`-module `k[x]`. -/
+/-- The finitely generated $`k[x]`-module $`k[x]`. -/
 abbrev polynomialModule : FGModuleCat.{u} k[X] :=
   FGModuleCat.of k[X] k[X]
 
-/-- The module `k[x]` has rank `1`. -/
+/-- The module $`k[x]` has rank $`1`. -/
 theorem finrank_polynomialModule : Module.finrank k[X] (polynomialModule k) = 1 :=
   Module.finrank_self k[X]
 
-/-- The finitely generated `k[x]`-module `k = k[x]/(x)`. -/
+/-- The finitely generated $`k[x]`-module $`k = k[x]/(x)`. -/
 abbrev residueModule : FGModuleCat.{u} k[X] :=
   FGModuleCat.of k[X] (k[X] ⧸ Ideal.span {(X : k[X])})
 
-/-- The module `k = k[x]/(x)` is torsion, of rank zero: `x` kills it. -/
+/-- The module $`k = k[x]/(x)` is torsion, of rank zero: $`x` kills it. -/
 theorem finrank_residueModule : Module.finrank k[X] (residueModule k) = 0 :=
   Module.finrank_eq_zero_iff_isTorsion.2
     (Ideal.isTorsion_quotient_of_mem (Ideal.mem_span_singleton_self X)
       (mem_nonZeroDivisors_of_ne_zero X_ne_zero))
 
-/-- The module `k = k[x]/(x)` is nonzero. -/
+/-- The module $`k = k[x]/(x)` is nonzero. -/
 theorem not_isZero_residueModule : ¬ IsZero (residueModule k) := by
   rw [FGModuleCat.isZero_iff_subsingleton, not_subsingleton_iff_nontrivial]
   exact Ideal.Quotient.nontrivial_iff.2 (mt Ideal.span_singleton_eq_top.1 not_isUnit_X)
 
-/-- The short complex `0 → x·k[x] → k[x] → k → 0` of finitely generated `k[x]`-modules. -/
+/-- The short complex $`0 \to x\cdot k[x] \to k[x] \to k \to 0` of finitely generated
+$`k[x]`-modules. -/
 def xSequence : ShortComplex (FGModuleCat.{u} k[X]) where
   X₁ := FGModuleCat.of k[X] (Ideal.span {(X : k[X])})
   X₂ := polynomialModule k
@@ -180,12 +202,13 @@ def xSequence : ShortComplex (FGModuleCat.{u} k[X]) where
     ext x
     exact (Submodule.Quotient.mk_eq_zero _).2 x.property
 
-/-- The sequence `0 → x·k[x] → k[x] → k → 0` is short exact. -/
+/-- The sequence $`0 \to x\cdot k[x] \to k[x] \to k \to 0` is short exact. -/
 theorem xSequence_shortExact : (xSequence k).ShortExact :=
   (shortExact_map_isFG_ι_iff _).1 <| ModuleCat.shortComplex_shortExact _
     (LinearMap.exact_subtype_mkQ _) (Submodule.injective_subtype _) (Submodule.mkQ_surjective _)
 
-/-- **Slopes `0, 0, +∞`** along `0 → x·k[x] → k[x] → k → 0`, for `Z = i·rank`. -/
+/-- *Slopes $`0, 0, +\infty`* along $`0 \to x\cdot k[x] \to k[x] \to k \to 0`, for
+$`Z = i\cdot\operatorname{rank}`. -/
 theorem slope_xSequence :
     (rank k).slope (xSequence k).X₁ = 0 ∧ (rank k).slope (xSequence k).X₂ = 0 ∧
       (rank k).slope (xSequence k).X₃ = ⊤ := by
@@ -198,8 +221,8 @@ theorem slope_xSequence :
     slope_rank_of_finrank_eq_zero k h₃⟩
   omega
 
-/-- **The strict see-saw holds only in its stated form**: along `0 → x·k[x] → k[x] → k → 0`,
-`μ(A) < μ(B)` while `μ(A) < μ(E)` fails. -/
+/-- *The strict see-saw holds only in its stated form*: along
+$`0 \to x\cdot k[x] \to k[x] \to k \to 0`, $`\mu(A) < \mu(B)` while $`\mu(A) < \mu(E)` fails. -/
 theorem slope_X₁_lt_slope_X₃_xSequence :
     (rank k).slope (xSequence k).X₁ < (rank k).slope (xSequence k).X₃ ∧
       ¬ (rank k).slope (xSequence k).X₁ < (rank k).slope (xSequence k).X₂ := by
@@ -207,10 +230,11 @@ theorem slope_X₁_lt_slope_X₃_xSequence :
   rw [h₁, h₂, h₃]
   exact ⟨WithTop.coe_lt_top 0, lt_irrefl 0⟩
 
-/-! ### `k[x]` is stable -/
+/-! ### $`k[x]` is stable -/
 
-/-- **`k[x]` is stable** for `Z = i·rank`: a nonzero submodule of `k[x]` is torsion-free, so of
-rank `1` and slope `0`, and its quotient has rank `0` and slope `+∞`. -/
+/-- *$`k[x]` is stable* for $`Z = i\cdot\operatorname{rank}`: a nonzero submodule of $`k[x]` is
+torsion-free, so of rank $`1` and slope $`0`, and its quotient has rank $`0` and slope $`+\infty`.
+-/
 theorem isStable_polynomial : (rank k).IsStable (polynomialModule k) where
   not_isZero := not_isZero_of_finrank_ne_zero k (by simp)
   slope_lt_slope_cokernel Y i _ hY _ := by
@@ -225,8 +249,8 @@ theorem isStable_polynomial : (rank k).IsStable (polynomialModule k) where
     rw [slope_rank_of_finrank_ne_zero k hY', slope_rank_of_finrank_eq_zero k (by omega)]
     exact lt_top_iff_ne_top.2 WithTop.zero_ne_top
 
-/-- **…but a proper subobject of a stable object may have the same slope**: the subobject
-`x·k[x]` of `k[x]` is proper and has the slope `0` of `k[x]`. -/
+/-- *…but a proper subobject of a stable object may have the same slope*: the subobject
+$`x\cdot k[x]` of $`k[x]` is proper and has the slope $`0` of $`k[x]`. -/
 theorem slope_X₁_xSequence_eq :
     Mono (xSequence k).f ∧ ¬ IsIso (xSequence k).f ∧
       (rank k).slope (xSequence k).X₁ = (rank k).slope (xSequence k).X₂ :=
@@ -235,20 +259,21 @@ theorem slope_X₁_xSequence_eq :
     fun h ↦ not_isZero_residueModule k ((xSequence_shortExact k).isIso_f_iff.1 h),
     (slope_xSequence k).1.trans (slope_xSequence k).2.1.symm⟩
 
-/-! ### `k[x] ⊕ k` -/
+/-! ### $`k[x] \oplus k` -/
 
-/-- The finitely generated `k[x]`-module `k[x] ⊕ k`. -/
+/-- The finitely generated $`k[x]`-module $`k[x] \oplus k`. -/
 abbrev sumModule : FGModuleCat.{u} k[X] :=
   polynomialModule k ⊞ residueModule k
 
-/-- `k[x] ⊕ k` has rank `1`, so slope `0`. -/
+/-- $`k[x] \oplus k` has rank $`1`, so slope $`0`. -/
 theorem slope_sumModule : (rank k).slope (sumModule k) = 0 := by
   have h : Module.finrank k[X] (sumModule k) = _ :=
     finrank_eq_add_of_eq k (AbelianK0.of_biprod (polynomialModule k) (residueModule k))
   rw [finrank_polynomialModule, finrank_residueModule] at h
   exact slope_rank_of_finrank_ne_zero k (by omega)
 
-/-- **The subobject `k` of `k[x] ⊕ k` has slope `+∞`, the quotient by it slope `0`.** -/
+/-- *The subobject {lean}`k` of $`k[x] \oplus k` has slope $`+\infty`, the quotient by it slope
+$`0`.* -/
 theorem slope_inr_sumModule :
     (rank k).slope (residueModule k) = ⊤ ∧
       (rank k).slope (cokernel (biprod.inr : residueModule k ⟶ sumModule k)) = 0 := by
@@ -261,8 +286,8 @@ theorem slope_inr_sumModule :
   rw [slope_rank_of_finrank_eq_zero k h] at hE
   simp at hE
 
-/-- **`k[x] ⊕ k` is not semistable**: its subobject `k` has slope `+∞`, above the slope `0` of
-`(k[x] ⊕ k)/k`. -/
+/-- *$`k[x] \oplus k` is not semistable*: its subobject {lean}`k` has slope $`+\infty`, above the
+slope $`0` of $`(k[x] \oplus k)/k`. -/
 theorem not_isSemistable_sumModule : ¬ (rank k).IsSemistable (sumModule k) := fun h ↦ by
   have hQ : ¬ IsZero (cokernel (biprod.inr : residueModule k ⟶ sumModule k)) := fun hQ ↦ by
     have := (slope_inr_sumModule k).2
@@ -272,8 +297,9 @@ theorem not_isSemistable_sumModule : ¬ (rank k).IsSemistable (sumModule k) := f
   rw [(slope_inr_sumModule k).1, (slope_inr_sumModule k).2] at this
   simp at this
 
-/-- **…yet every quotient `(k[x] ⊕ k)/Y` has slope at least `μ(k[x] ⊕ k) = 0`**: for `Z = i·rank`,
-every slope is `0` or `+∞`. So semistability cannot be tested on quotients alone. -/
+/-- *…yet every quotient $`(k[x] \oplus k)/Y` has slope at least $`\mu(k[x] \oplus k) = 0`*: for
+$`Z = i\cdot\operatorname{rank}`, every slope is $`0` or $`+\infty`. So semistability cannot be
+tested on quotients alone. -/
 theorem slope_sumModule_le_slope_cokernel {Y : FGModuleCat.{u} k[X]} (i : Y ⟶ sumModule k) :
     (rank k).slope (sumModule k) ≤ (rank k).slope (cokernel i) := by
   rw [slope_sumModule]

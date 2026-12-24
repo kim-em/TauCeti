@@ -9,29 +9,34 @@ import TauCeti.AlgebraicTopology.Cellular.RealProjective.Cohomology.Basic
 import TauCeti.Geometry.Manifold.Morse.Projectivization
 import TauCeti.Geometry.Manifold.Morse.TopHomology
 
+set_option doc.verso true
+
 /-!
 # Examples: integral cohomology in the degree of the largest Morse index
 
-If every critical point of a Morse function on a compact boundaryless manifold `M` has index at
-most `d`, then `H_d(M; ℤ)` is free abelian
-(`TauCeti.IsMorse.free_singularHomology_of_compactSpace_of_manifoldMorseIndex_le`) and the integral
-cohomology of `M` vanishes above degree `d`
-(`TauCeti.IsMorse.isZero_singularCohomology_of_compactSpace_of_manifoldMorseIndex_le`). This file
-checks on real projective space that `Hᵈ(M; ℤ)` itself need not be torsion-free.
+If every critical point of a Morse function on a compact boundaryless manifold $`M` has index at
+most $`d`, then $`H_d(M; \mathbb{Z})` is free abelian
+({name}`TauCeti.IsMorse.free_singularHomology_of_compactSpace_of_manifoldMorseIndex_le`) and the
+integral cohomology of $`M` vanishes above degree $`d`
+({name}`TauCeti.IsMorse.isZero_singularCohomology_of_compactSpace_of_manifoldMorseIndex_le`). This
+file checks on real projective space that $`H^d(M; \mathbb{Z})` itself need not be torsion-free.
 
-Let `N = n + 1` with `n` odd, so that `N ≥ 2` is even, and let `f` be the moment function
-`[x] ↦ (∑ i, i * x i ^ 2) / ∑ i, x i ^ 2` on the `N`-manifold `ℝℙᴺ = ℙ ℝ (Fin (N + 1) → ℝ)`
-(`TauCeti.projectiveMomentFunction` with the standard weights). It is a Morse function, and every
-critical point has index at most `N`, the dimension. So `H_N(ℝℙᴺ; ℤ)` is free (it is `0`) and the
-integral cohomology vanishes above degree `N`. Yet `H^N(ℝℙᴺ; ℤ) ≅ ℤ/2`, which is not torsion-free:
-by the universal coefficient theorem it is `Ext¹(H_{N-1}(ℝℙᴺ; ℤ), ℤ) = Ext¹(ℤ/2, ℤ)`
-(`TauCeti.RealProjectiveSpace.singularCohomologySuccIntLinearEquivOfOdd`).
+Let $`N = n + 1` with $`n` odd, so that $`N \ge 2` is even, and let $`f` be the moment function
+$`[x] \mapsto \left(\sum_i i \cdot x_i^2\right) / \sum_i x_i^2` on the $`N`-manifold
+$`\mathbb{RP}^N = \mathbb{P}(\mathbb{R}, \operatorname{Fin}(N + 1) \to \mathbb{R})`
+({name}`TauCeti.projectiveMomentFunction` with the standard weights). It is a Morse function, and
+every critical point has index at most $`N`, the dimension. So $`H_N(\mathbb{RP}^N; \mathbb{Z})` is
+free (it is $`0`) and the integral cohomology vanishes above degree $`N`. Yet
+$`H^N(\mathbb{RP}^N; \mathbb{Z}) \cong \mathbb{Z}/2`, which is not torsion-free: by the universal
+coefficient theorem it is
+$`\operatorname{Ext}^1(H_{N-1}(\mathbb{RP}^N; \mathbb{Z}), \mathbb{Z}) = \operatorname{Ext}^1(\mathbb{Z}/2, \mathbb{Z})`
+({name}`TauCeti.RealProjectiveSpace.singularCohomologySuccIntLinearEquivOfOdd`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.5.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1, Theorem 3.2.
 -/
 

@@ -11,22 +11,25 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Subadditive
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.Analysis.SpecialFunctions.Log.SumLogDiv.Sq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples: Fekete's lemma with an error term
 
-Three sequences test the hypotheses of `TauCeti.tendsto_div_of_superadditive_error`.
+Three sequences test the hypotheses of {name}`TauCeti.tendsto_div_of_superadditive_error`.
 
-* `a n = ⌊n / 3⌋` for `n ≠ 4` and `a 4 = 0` is superadditive on the pairs with `n ≤ 2 m` and
-  `m ≤ 2 n`, so the theorem applies with the error `f = 0`. It is not superadditive, as
-  `a 4 < a 1 + a 3`, so Fekete's lemma (`Subadditive.tendsto_lim`, for `-a`) does not apply. Its
-  limit `1 / 3` is the largest value of `a n / n`.
-* `a n = n μ + C log (n + 1)` with `C > 0` is not superadditive either. The theorem applies with
-  the error `f k = C log (k + 1)`, and `a n / n` tends to `μ`.
-* `a n = -n log n` satisfies the inequality for all pairs with the error `f k = k log 2`, and
-  every admissible error is at least `k log 2` at the splits of an even `k` into equal parts.
-  Here `a n / n` is bounded above and tends to `-∞`, so no nondecreasing admissible error has
-  `∑ₖ f k / k ^ 2 < ∞`: the summability hypothesis cannot be dropped.
+* $`a n = \lfloor n / 3\rfloor` for $`n \ne 4` and $`a(4) = 0` is superadditive on the pairs with
+  $`n \le 2 m` and $`m \le 2 n`, so the theorem applies with the error $`f = 0`. It is not
+  superadditive, as $`a(4) < a(1) + a(3)`, so Fekete's lemma ({name}`Subadditive.tendsto_lim`, for
+  $`-a`) does not apply. Its limit $`1 / 3` is the largest value of $`a(n) / n`.
+* $`a n = n \mu + C \log (n + 1)` with $`C > 0` is not superadditive either. The theorem applies
+  with the error $`f(k) = C \log(k + 1)`, and $`a(n) / n` tends to $`\mu`.
+* $`a(n) = -n \log n` satisfies the inequality for all pairs with the error $`f(k) = k \log 2`, and
+  every admissible error is at least $`k \log 2` at the splits of an even $`k` into equal parts.
+  Here $`a(n) / n` is bounded above and tends to $`-\infty`, so no nondecreasing admissible error
+  has $`\sum_k f(k) / k^2 < \infty`: the summability hypothesis cannot be dropped.
 -/
 
 public section
@@ -37,16 +40,16 @@ namespace TauCeti.SuperadditiveErrorExamples
 
 /-! ## Superadditivity on comparable pairs only -/
 
-/-- The sequence `⌊n / 3⌋`, lowered to `0` at `n = 4`. -/
+/-- The sequence $`\lfloor n / 3\rfloor`, lowered to $`0` at $`n = 4`. -/
 def floorThird (n : ℕ) : ℝ := if n = 4 then 0 else ((n / 3 : ℕ) : ℝ)
 
-/-- `floorThird` is superadditive on the pairs with `n ≤ 2 m` and `m ≤ 2 n`. -/
+/-- {name}`floorThird` is superadditive on the pairs with $`n \le 2 m` and $`m \le 2 n`. -/
 theorem le_floorThird_add {n m : ℕ} (hnm : n ≤ 2 * m) (hmn : m ≤ 2 * n) :
     floorThird n + floorThird m ≤ floorThird (n + m) := by
   simp only [floorThird]
   split_ifs <;> norm_cast <;> omega
 
-/-- `floorThird n / n` is at most `1 / 3`. -/
+/-- {lean}`floorThird n / n` is at most $`1 / 3`. -/
 theorem floorThird_div_le (n : ℕ) : floorThird n / n ≤ 1 / 3 := by
   have h : floorThird n ≤ n / 3 := by
     simp only [floorThird]
@@ -89,11 +92,11 @@ example : IsGreatest (Set.range fun n : ℕ ↦ floorThird n / n) (1 / 3) :=
 
 /-! ## A logarithmic error -/
 
-/-- The sequence `n μ + C log (n + 1)`. -/
+/-- The sequence $`n \mu + C \log (n + 1)`. -/
 noncomputable def linearAddLog (μ C : ℝ) (n : ℕ) : ℝ := n * μ + C * log (n + 1)
 
-/-- For `C ≥ 0`, the sequence `linearAddLog μ C` satisfies the inequality of the theorem for all
-pairs, with the error `C log (k + 1)`. -/
+/-- For $`C \ge 0`, the sequence {lean}`linearAddLog μ C` satisfies the inequality of the theorem
+for all pairs, with the error $`C \log(k + 1)`. -/
 theorem le_linearAddLog_add (μ : ℝ) {C : ℝ} (hC : 0 ≤ C) (n m : ℕ) :
     linearAddLog μ C n + linearAddLog μ C m - C * log ((n + m : ℕ) + 1) ≤
       linearAddLog μ C (n + m) := by
@@ -107,7 +110,7 @@ theorem le_linearAddLog_add (μ : ℝ) {C : ℝ} (hC : 0 ≤ C) (n m : ℕ) :
   push_cast
   linarith [mul_le_mul_of_nonneg_left h hC]
 
-/-- `linearAddLog μ C n / n` tends to `μ`. -/
+/-- {forward_lean}`linearAddLog μ C n / n` tends to {lean}`μ`. -/
 theorem tendsto_linearAddLog_div (μ C : ℝ) :
     Tendsto (fun n : ℕ ↦ linearAddLog μ C n / n) atTop (𝓝 μ) := by
   have hlog : Tendsto (fun n : ℕ ↦ log (n + 1) / n) atTop (𝓝 0) := by

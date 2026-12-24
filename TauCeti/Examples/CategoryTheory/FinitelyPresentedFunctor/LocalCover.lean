@@ -10,14 +10,19 @@ import TauCeti.Algebra.Category.FGModuleCat.Residue.Basic
 import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
 import TauCeti.CategoryTheory.FinitelyPresentedFunctor.AlmostSplit
 
+set_option doc.verso true
+
 /-!
 # Tests: the projective cover of the simple functor at a local ring
 
-Let `R` be a commutative local ring, such as `k[ε]/(ε²)`, and `B = R` in `mod R`. The
-projection `(-, B) ⟶ S_B = (-, B) / rad(-, B)` is a projective cover. Evaluated at `B` it is
-`R ⟶ R / 𝔪`: it kills an endomorphism `h` of `B` exactly when `h 1` lies in the maximal ideal `𝔪`,
-which is `εR` for `k[ε]/(ε²)`. Evaluated at the residue field `k = R / 𝔪` it is `Hom(k, B) ⟶ 0`
-when `R` is not a field: no map `k ⟶ B` is an isomorphism.
+Let $`R` be a commutative local ring, such as $`k[\varepsilon]/(\varepsilon^2)`, and $`B = R` in
+$`\operatorname{mod}(R)`. The projection
+$`(-, B) \longrightarrow S_B = (-, B) / \operatorname{rad}(-, B)` is a projective cover. Evaluated
+at $`B` it is $`R \longrightarrow R / \mathfrak{m}`: it kills an endomorphism $`h` of $`B` exactly
+when $`h(1)` lies in the maximal ideal $`\mathfrak{m}`, which is $`\varepsilon R` for
+$`k[\varepsilon]/(\varepsilon^2)`. Evaluated at the residue field $`k = R / \mathfrak{m}` it is
+$`\operatorname{Hom}(k, B) \longrightarrow 0` when $`R` is not a field: no map
+$`k \longrightarrow B` is an isomorphism.
 -/
 
 namespace TauCeti
@@ -28,11 +33,11 @@ universe u
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 
-/-- **`(-, B) ⟶ S_B` is a projective cover.** -/
+/-- *`(-, B) ⟶ S_B` is a projective cover.* -/
 example : IsRepresentableProjectiveCover (simpleFunctorπ (FGModuleCat.of R R)) :=
   isRepresentableProjectiveCover_preadditiveYonedaMap_jacobsonRadicalIdeal _
 
-/-- **At `B`, the cover is `R ⟶ R / 𝔪`**: it kills `h : B ⟶ B` exactly when `h 1 ∈ 𝔪`. -/
+/-- *At `B`, the cover is `R ⟶ R / 𝔪`*: it kills `h : B ⟶ B` exactly when `h 1 ∈ 𝔪`. -/
 example (h : FGModuleCat.of R R ⟶ FGModuleCat.of R R) :
     (simpleFunctorπ (FGModuleCat.of R R)).app (op (FGModuleCat.of R R)) h = 0 ↔
       h.hom.hom 1 ∈ maximalIdeal R := by
@@ -46,7 +51,7 @@ example (h : FGModuleCat.of R R ⟶ FGModuleCat.of R R) :
   exact (isUnit_iff_isIso (End.of h)).symm.trans
     ((MulEquiv.isUnit_map φ).symm.trans (by rw [hφ, isUnit_op]))
 
-/-- **At the residue field, the cover is zero** when `R` is not a field: every `h : k ⟶ B` is
+/-- *At the residue field, the cover is zero* when `R` is not a field: every `h : k ⟶ B` is
 killed, since `𝔪` kills `k` but not `B`. -/
 example (hR : maximalIdeal R ≠ ⊥) (h : residueFG R ⟶ FGModuleCat.of R R) :
     (simpleFunctorπ (FGModuleCat.of R R)).app (op (residueFG R)) h = 0 := by

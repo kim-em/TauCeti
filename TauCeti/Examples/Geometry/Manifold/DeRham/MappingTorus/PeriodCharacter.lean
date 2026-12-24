@@ -8,24 +8,29 @@ module
 public import TauCeti.Examples.Geometry.Manifold.DeRham.MappingTorus.FiberPeriod
 public import TauCeti.Examples.Geometry.Manifold.DeRham.MappingTorus.FluxTransgression
 public import TauCeti.Geometry.Manifold.DeRham.MappingTorus.PeriodCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the period character on the torus
 
-The period character of loops of seamed paths (`TauCeti.SmoothMappingTorus.periodCharacter`) is
-evaluated here for the identity of the torus `T² = ℝ² / ℤ²` with its area form `dx ∧ dy`
-(`TauCeti.Examples.SeamedArea.areaForm`), on the torus class `A` swept out by the loop of loops
-`γ_s(t) = ([t], [s])` (`TauCeti.Examples.SeamedArea.horizontalLoop`), which projects onto `T²` by
-the identity in the orientation `dt ∧ ds`.
+The period character of loops of seamed paths ({name}`TauCeti.SmoothMappingTorus.periodCharacter`)
+is evaluated here for the identity of the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` with its area
+form $`dx \land dy` ({name}`TauCeti.Examples.SeamedArea.areaForm`), on the torus class $`A` swept
+out by the loop of loops $`\gamma_s(t) = ([t], [s])`
+({name}`TauCeti.Examples.SeamedArea.horizontalLoop`), which projects onto $`T^2` by the identity in
+the orientation $`dt \land ds`.
 
-* Without a vector field, `X = 0`, the period character is `P_0(A) = -⟨[dx ∧ dy], A⟩ = -1`, so the
-  Novikov character `N_0 = -P_0` is positive on `A`
-  (`TauCeti.Examples.SeamedPeriod.periodCharacter_zero_horizontalLoop`).
-* For the constant symplectic vector field `X = ∂_x`, with flux form `θ_X = ι_X (dx ∧ dy) = dy`,
-  the flux of the loop of start points `s ↦ ([0], [s])` cancels the area, and `P_X(A) = 0`
-  (`TauCeti.Examples.SeamedPeriod.periodCharacter_dy_horizontalLoop`). Here every path `γ_s` is a
-  periodic orbit of `X`, so the action one-form vanishes along the loop, and its period must
-  vanish too.
+* Without a vector field, $`X = 0`, the period character is
+  $`P_0(A) = -\langle[dx \land dy], A\rangle = -1`, so the Novikov character $`N_0 = -P_0` is
+  positive on $`A` ({forward}`TauCeti.Examples.SeamedPeriod.periodCharacter_zero_horizontalLoop`).
+* For the constant symplectic vector field $`X = \partial_x`, with flux form
+  $`\theta_X = \iota_X (dx \land dy) = dy`, the flux of the loop of start points
+  $`s \mapsto ([0], [s])` cancels the area, and $`P_X(A) = 0`
+  ({forward}`TauCeti.Examples.SeamedPeriod.periodCharacter_dy_horizontalLoop`). Here every path
+  $`\gamma_s` is a periodic orbit of $`X`, so the action one-form vanishes along the loop, and its
+  period must vanish too.
 -/
 
 public section
@@ -37,10 +42,11 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.Examples.SeamedPeriod
 
-/-- **The period character of the horizontal loop of the torus without a vector field is `-1`.**
-For the identity of `T²` with its area form `dx ∧ dy`, the loop of seamed paths
-`γ_s(t) = ([t], [s])` sweeps out a torus `A` with `P_0(A) = -⟨[dx ∧ dy], A⟩ = -1`, so the
-Novikov character `N_0 = -P_0` takes the value `1 > 0` on `A`. -/
+/-- *The period character of the horizontal loop of the torus without a vector field is $`-1`.* For
+the identity of $`T^2` with its area form $`dx \land dy`, the loop of seamed paths
+$`\gamma_s(t) = ([t], [s])` sweeps out a torus $`A` with
+$`P_0(A) = -\langle[dx \land dy], A\rangle = -1`, so the Novikov character $`N_0 = -P_0` takes the
+value $`1 > 0` on $`A`. -/
 theorem periodCharacter_zero_horizontalLoop :
     SmoothMappingTorus.periodCharacter (SmoothForm.mpullback_refl areaForm) isClosed_areaForm 0
       (ContinuousMap.singularHomologyMap ℤ 2
@@ -52,11 +58,12 @@ theorem periodCharacter_zero_horizontalLoop :
   refine (DFunLike.congr_fun (SmoothMappingTorus.periodCharacter_zero _ _) _).trans ?_
   exact congrArg Neg.neg areaTransgression_horizontalLoop
 
-/-- **The period character of the horizontal loop of the torus for `X = ∂_x` vanishes.** For the
-identity of `T²` with its area form `dx ∧ dy` and the flux form `dy = ι_{∂_x} (dx ∧ dy)` of the
-symplectic vector field `∂_x`, the loop of seamed paths `γ_s(t) = ([t], [s])`, each a periodic orbit
-of `∂_x`, has period character `-1 + 1 = 0`: the flux of its loop of start points cancels the area
-of the torus it sweeps out. -/
+/-- *The period character of the horizontal loop of the torus for $`X = \partial_x` vanishes.* For
+the identity of $`T^2` with its area form $`dx \land dy` and the flux form
+$`dy = \iota_{\partial_x} (dx \land dy)` of the symplectic vector field $`\partial_x`, the loop of
+seamed paths $`\gamma_s(t) = ([t], [s])`, each a periodic orbit of $`\partial_x`, has period
+character $`-1 + 1 = 0`: the flux of its loop of start points cancels the area of the torus it
+sweeps out. -/
 theorem periodCharacter_dy_horizontalLoop :
     SmoothMappingTorus.periodCharacter (SmoothForm.mpullback_refl areaForm) isClosed_areaForm
       SeamedFlux.dy.val

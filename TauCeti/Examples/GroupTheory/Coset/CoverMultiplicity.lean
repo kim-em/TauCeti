@@ -7,14 +7,16 @@ module
 
 public import TauCeti.GroupTheory.Coset.CoverMultiplicity
 
+set_option doc.verso true
+
 /-!
 # A cover multiplicity equal to the order of the level
 
-Let `J` be a subgroup of a group `G`, and take `S = G`, `A = ⊥` and for `T` the single coset `J`.
-The translates `r • T` through the coset `J` are those by `r ∈ J`, and modulo `S ∩ A = ⊥` these are
-`|J|` distinct classes, so the cover multiplicity of `J` is the order of `J`
-(`Subgroup.coverMultiplicity_eq_relIndex`). In particular cover multiplicities take every value,
-and the multiplicity is `0` exactly when `J` is infinite.
+Let $`J` be a subgroup of a group $`G`, and take $`S = G`, $`A = \bot` and for $`T` the single coset
+$`J`. The translates $`r \cdot T` through the coset $`J` are those by $`r \in J`, and modulo
+$`S \cap A = \bot` these are $`|J|` distinct classes, so the cover multiplicity of $`J` is the order
+of $`J` ({name}`Subgroup.coverMultiplicity_eq_relIndex`). In particular cover multiplicities take
+every value, and the multiplicity is $`0` exactly when $`J` is infinite.
 -/
 
 public section
@@ -23,8 +25,8 @@ open MulAction
 
 namespace TauCeti.Examples.CoverMultiplicity
 
-/-- For `S = G`, `A = ⊥` and `T = {J}`, the cover multiplicity of the coset `J` is the order of
-`J`. -/
+/-- For $`S = G`, $`A = \bot` and $`T = \{J\}`, the cover multiplicity of the coset {lean}`J` is the
+order of {lean}`J`. -/
 theorem coverMultiplicity_top_bot_singleton_one {G : Type*} [Group G] (J : Subgroup G) :
     (⊤ : Subgroup G).coverMultiplicity ⊥ {((1 : G) : G ⧸ J)} ((1 : G) : G ⧸ J) = Nat.card J := by
   rw [Subgroup.coverMultiplicity_eq_relIndex ⟨_, rfl, mem_orbit_self _⟩

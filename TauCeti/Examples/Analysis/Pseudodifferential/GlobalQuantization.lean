@@ -11,54 +11,78 @@ public import TauCeti.Analysis.Pseudodifferential.Recovery
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Differential
 public import TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for symbol recovery, output support and changes of coordinates
 
 Concrete computations testing the conventions of the full Euclidean quantization
-`Op(a) u (x) = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (𝓕 u ζ) dζ` (`TauCeti.quantizeSchwartzValue`): how it
-recovers the full symbol, how the position support of the symbol controls the support of the
-output, which displacement kernel it has, and why a change of coordinates must transform the full
-symbol and not only the principal one.
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle \zeta, x \rangle) a(x, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`
+({name}`TauCeti.quantizeSchwartzValue`): how it recovers the full symbol, how the position support
+of the symbol controls the support of the output, which displacement kernel it has, and why a change
+of coordinates must transform the full symbol and not only the principal one.
 
-* **Spatial symbols.** For a smooth real function `χ`, the symbol `a(x, ξ) = χ(x)` quantizes to
-  multiplication by `χ` (`quantizeSchwartzValue_ofSpatial_smul_id`), and testing on cut-off
-  exponentials recovers `χ(x)`
-  (`tendsto_quantizeSchwartzValue_ofSpatial_smul_id_cutoffExponential`). For a closed set `K`,
-  the operator has output support in `K` exactly when `χ` vanishes outside `K`
-  (`tsupport_quantizeSchwartzValue_ofSpatial_smul_id_subset_iff`). The constant symbol `1` is the
-  case `χ = 1`, so the identity has output support in no closed proper subset
-  (`not_tsupport_quantizeSchwartzValue_ofSpatial_one_subset`).
-* **The displacement kernel of `1 + D_v`.** The symbol `1 + ⟪ξ, v⟫` (`onePlusInner v`) quantizes
-  to `u - i ∂_v u` (`quantizeSchwartzValue_onePlusInner`). Its kernel, in the displacement
-  variable `z = x - y`, is the tempered distribution `δ₀ - i ∂_v δ₀` (`displacementKernel v`):
-  `Op(1 + ⟪ξ, v⟫) u (x)` is this distribution tested on `z ↦ u (x - z)`
-  (`quantizeSchwartzValue_onePlusInner_eq_displacementKernel`). Its Fourier transform is the
-  function `ζ ↦ 1 + ⟪2πζ, v⟫`, that is `1 + ⟪ξ, v⟫` in the angular frequency `ξ = 2πζ`
-  (`fourier_displacementKernel`). It is the general displacement kernel
-  `TauCeti.Symbol.displacementKernel` of `1 + ⟪ξ, v⟫` at every position, read on the scalar `1`
-  (`displacementKernel_onePlusInner_apply`). Reversing the displacement sign gives the kernel of
-  `-v` (`displacementKernel_neg_apply`), whose Fourier transform is `1 - ⟪ξ, v⟫`. On `ℝ` with
-  `v = 1`, recovery at `ξ = 2` gives `3` (`tendsto_quantizeSchwartzValue_onePlusInner_two`),
-  whereas the reversed sign would give `1 - 2 = -1` (`coefficient_onePlusInner_neg_two`).
-* **The coordinate change `y = eˣ`.** On functions of `y > 0`, the operator with symbol `y² η²`
-  is `y² D_y² = -y² ∂_y²`. Its principal symbol pulled back by the cotangent map of `y = eˣ` is
-  `e^{2x} (e^{-x} ξ)² = ξ²`, but transporting the operator to `x` gives `-∂ₓ² + ∂ₓ`
-  (`neg_exp_sq_mul_deriv_deriv_eq`), which sends `f(x) = x` to `1`, whereas `-∂ₓ²` sends it to `0`
-  (`neg_deriv_deriv_add_deriv_ofReal`). On `ℝⁿ`, `-Δ + ∂_v` is the quantization of
-  `‖ξ‖² + i ⟪ξ, v⟫` (`quantizeSchwartzValue_negLaplacian_add_ofInner`), and the difference
-  `i ⟪ξ, v⟫` of the two full symbols is not smoothing for `v ≠ 0`
-  (`not_isSmoothing_I_smul_ofInner`): equal principal symbols do not give a smoothing difference.
-* **Square partitions.** Two equal cutoffs `χ₁ = χ₂ = 1 / √2` at a point form a square partition,
-  `χ₁² + χ₂² = 1`, whereas their unsquared sum is `√2` (`inv_sqrt_two_sq_add_sq`).
+* *Spatial symbols.* For a smooth real function $`\chi`, the symbol $`a(x, \xi) = \chi(x)` quantizes
+  to multiplication by $`\chi`
+  ({forward (full := TauCeti.GlobalQuantizationExample.quantizeSchwartzValue_ofSpatial_smul_id)}`quantizeSchwartzValue_ofSpatial_smul_id`),
+  and testing on cut-off exponentials recovers $`\chi(x)`
+  ({forward (full := TauCeti.GlobalQuantizationExample.tendsto_quantizeSchwartzValue_ofSpatial_smul_id_cutoffExponential)}`tendsto_quantizeSchwartzValue_ofSpatial_smul_id_cutoffExponential`).
+  For a closed set $`K`, the operator has output support in $`K` exactly when $`\chi` vanishes
+  outside $`K`
+  ({forward (full := TauCeti.GlobalQuantizationExample.tsupport_quantizeSchwartzValue_ofSpatial_smul_id_subset_iff)}`tsupport_quantizeSchwartzValue_ofSpatial_smul_id_subset_iff`).
+  The constant symbol $`1` is the case $`\chi = 1`, so the identity has output support in no closed
+  proper subset
+  ({forward (full := TauCeti.GlobalQuantizationExample.not_tsupport_quantizeSchwartzValue_ofSpatial_one_subset)}`not_tsupport_quantizeSchwartzValue_ofSpatial_one_subset`).
+* *The displacement kernel of $`1 + D_v`.* The symbol $`1 + \langle \xi, v \rangle`
+  ({forward_lean (ns := TauCeti.GlobalQuantizationExample)}`onePlusInner v`) quantizes to
+  $`u - i \partial_v u`
+  ({forward (full := TauCeti.GlobalQuantizationExample.quantizeSchwartzValue_onePlusInner)}`quantizeSchwartzValue_onePlusInner`).
+  Its kernel, in the displacement variable $`z = x - y`, is the tempered distribution
+  $`\delta_0 - i \partial_v \delta_0`
+  ({forward_lean (ns := TauCeti.GlobalQuantizationExample)}`displacementKernel v`):
+  $`\operatorname{Op}(1 + \langle \xi, v \rangle) u (x)` is this distribution tested on
+  $`z \mapsto u (x - z)`
+  ({forward (full := TauCeti.GlobalQuantizationExample.quantizeSchwartzValue_onePlusInner_eq_displacementKernel)}`quantizeSchwartzValue_onePlusInner_eq_displacementKernel`).
+  Its Fourier transform is the function $`\zeta \mapsto 1 + \langle 2\pi\zeta, v \rangle`, that is
+  $`1 + \langle \xi, v \rangle` in the angular frequency $`\xi = 2\pi\zeta`
+  ({forward (full := TauCeti.GlobalQuantizationExample.fourier_displacementKernel)}`fourier_displacementKernel`).
+  It is the general displacement kernel {name}`TauCeti.Symbol.displacementKernel` of
+  $`1 + \langle \xi, v \rangle` at every position, read on the scalar $`1`
+  ({forward (full := TauCeti.GlobalQuantizationExample.displacementKernel_onePlusInner_apply)}`displacementKernel_onePlusInner_apply`).
+  Reversing the displacement sign gives the kernel of $`-v`
+  ({forward (full := TauCeti.GlobalQuantizationExample.displacementKernel_neg_apply)}`displacementKernel_neg_apply`),
+  whose Fourier transform is $`1 - \langle \xi, v \rangle`. On $`\mathbb{R}` with $`v = 1`, recovery
+  at $`\xi = 2` gives $`3`
+  ({forward (full := TauCeti.GlobalQuantizationExample.tendsto_quantizeSchwartzValue_onePlusInner_two)}`tendsto_quantizeSchwartzValue_onePlusInner_two`),
+  whereas the reversed sign would give $`1 - 2 = -1`
+  ({forward (full := TauCeti.GlobalQuantizationExample.coefficient_onePlusInner_neg_two)}`coefficient_onePlusInner_neg_two`).
+* *The coordinate change $`y = e^x`.* On functions of $`y > 0`, the operator with symbol
+  $`y^2 \eta^2` is $`y^2 D_y^2 = -y^2 \partial_y^2`. Its principal symbol pulled back by the
+  cotangent map of $`y = e^x` is $`e^{2x} (e^{-x} \xi)^2 = \xi^2`, but transporting the operator to
+  $`x` gives $`-\partial_x^2 + \partial_x`
+  ({forward (full := TauCeti.GlobalQuantizationExample.neg_exp_sq_mul_deriv_deriv_eq)}`neg_exp_sq_mul_deriv_deriv_eq`),
+  which sends $`f(x) = x` to $`1`, whereas $`-\partial_x^2` sends it to $`0`
+  ({forward (full := TauCeti.GlobalQuantizationExample.neg_deriv_deriv_add_deriv_ofReal)}`neg_deriv_deriv_add_deriv_ofReal`).
+  On $`\mathbb{R}^n`, $`-\Delta + \partial_v` is the quantization of
+  $`\|\xi\|^2 + i \langle \xi, v \rangle`
+  ({forward (full := TauCeti.GlobalQuantizationExample.quantizeSchwartzValue_negLaplacian_add_ofInner)}`quantizeSchwartzValue_negLaplacian_add_ofInner`),
+  and the difference $`i \langle \xi, v \rangle` of the two full symbols is not smoothing for
+  $`v \ne 0`
+  ({forward (full := TauCeti.GlobalQuantizationExample.not_isSmoothing_I_smul_ofInner)}`not_isSmoothing_I_smul_ofInner`):
+  equal principal symbols do not give a smoothing difference.
+* *Square partitions.* Two equal cutoffs $`\chi_1 = \chi_2 = 1 / \sqrt{2}` at a point form a square
+  partition, $`\chi_1^2 + \chi_2^2 = 1`, whereas their unsquared sum is $`\sqrt{2}`
+  ({forward (full := TauCeti.GlobalQuantizationExample.inv_sqrt_two_sq_add_sq)}`inv_sqrt_two_sq_add_sq`).
 
 ## References
 
-* R. Melrose, *Pseudodifferential operators on Euclidean space*, Chapter 2, MIT 18.199 (2008),
+* R. Melrose, _Pseudodifferential operators on Euclidean space_, Chapter 2, MIT 18.199 (2008),
   §2.8, (2.75)–(2.77): recovery of the full symbol.
-* R. Melrose, *Introduction to Microlocal Analysis*, §1.7 (Fourier injectivity) and §5.3
+* R. Melrose, _Introduction to Microlocal Analysis_, §1.7 (Fourier injectivity) and §5.3
   (patching of local quantizations).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8
   (changes of coordinates).
 -/
 
@@ -80,7 +104,7 @@ section Spatial
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   {χ : CoordinateSpace n → ℝ} (hχ : ContDiff ℝ ∞ χ)
 
-/-- The full quantization of the symbol `χ(x)` is multiplication by `χ`. -/
+/-- The full quantization of the symbol $`\chi(x)` is multiplication by {lean}`χ`. -/
 theorem quantizeSchwartzValue_ofSpatial_smul_id (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
     quantizeSchwartzValue
@@ -90,7 +114,7 @@ theorem quantizeSchwartzValue_ofSpatial_smul_id (u : 𝓢(CoordinateSpace n, V))
     quantizeSchwartzValue_comp_fst (fun x ↦ χ x • ContinuousLinearMap.id ℂ V) u x,
     _root_.smul_apply, ContinuousLinearMap.id_apply]
 
-/-- Testing the quantization of `χ(x)` on cut-off exponentials recovers `χ(x)`. -/
+/-- Testing the quantization of $`\chi(x)` on cut-off exponentials recovers $`\chi(x)`. -/
 theorem tendsto_quantizeSchwartzValue_ofSpatial_smul_id_cutoffExponential
     (x ξ : CoordinateSpace n) {φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : φ 0 = 1) (v : V) :
     Tendsto (fun ε ↦ Complex.exp (-(⟪x, ξ⟫ * Complex.I)) •
@@ -102,9 +126,9 @@ theorem tendsto_quantizeSchwartzValue_ofSpatial_smul_id_cutoffExponential
     (Symbol.ofSpatial (fun x ↦ χ x • ContinuousLinearMap.id ℂ V) (hχ.smul contDiff_const))
     x ξ hφ v
 
-/-- **Output support of a spatial symbol.** For a closed set `K`, the quantization of `χ(x)` sends
-every compactly supported Schwartz function to a function supported in `K` exactly when `χ`
-vanishes outside `K`. -/
+/-- *Output support of a spatial symbol.* For a closed set {lean}`K`, the quantization of $`\chi(x)`
+sends every compactly supported Schwartz function to a function supported in {lean}`K` exactly when
+{lean}`χ` vanishes outside {lean}`K`. -/
 theorem tsupport_quantizeSchwartzValue_ofSpatial_smul_id_subset_iff [Nontrivial V]
     {K : Set (CoordinateSpace n)} (hK : IsClosed K) :
     (∀ u : 𝓢(CoordinateSpace n, V), HasCompactSupport u →
@@ -123,8 +147,8 @@ theorem tsupport_quantizeSchwartzValue_ofSpatial_smul_id_subset_iff [Nontrivial 
   simp only [Symbol.coefficient_ofSpatial, smul_eq_zero, hid, or_false, forall_const]
 
 omit hχ in
-/-- The constant symbol `1` is the spatial symbol of `χ = 1`: it has output support in no closed
-proper subset. -/
+/-- The constant symbol $`1` is the spatial symbol of $`\chi = 1`: it has output support in no
+closed proper subset. -/
 theorem not_tsupport_quantizeSchwartzValue_ofSpatial_one_subset [Nontrivial V]
     {K : Set (CoordinateSpace n)} (hK : IsClosed K) (hKne : K ≠ Set.univ) :
     ¬∀ u : 𝓢(CoordinateSpace n, V), HasCompactSupport u →
@@ -138,11 +162,12 @@ theorem not_tsupport_quantizeSchwartzValue_ofSpatial_one_subset [Nontrivial V]
 
 end Spatial
 
-/-! ### The displacement kernel of `1 + D_v` -/
+/-! ### The displacement kernel of $`1 + D_v` -/
 
 section Displacement
 
-/-- The symbol `1 + ⟪ξ, v⟫` of order `1`, the symbol of `1 + D_v = 1 - i ∂_v`. -/
+/-- The symbol $`1 + \langle \xi, v \rangle` of order $`1`, the symbol of
+$`1 + D_v = 1 - i \partial_v`. -/
 def onePlusInner (v : CoordinateSpace n) : Symbol n ℂ ℂ 1 :=
   Symbol.inclusion zero_le_one (Symbol.const (ContinuousLinearMap.id ℂ ℂ)) + Symbol.ofInner v
 
@@ -155,7 +180,7 @@ theorem coefficient_onePlusInner (v : CoordinateSpace n)
   ext
   simp
 
-/-- `1 + ⟪ξ, v⟫` quantizes to `u - i ∂_v u`. -/
+/-- $`1 + \langle \xi, v \rangle` quantizes to $`u - i \partial_v u`. -/
 theorem quantizeSchwartzValue_onePlusInner (v : CoordinateSpace n) (u : 𝓢(CoordinateSpace n, ℂ))
     (x : CoordinateSpace n) :
     quantizeSchwartzValue (onePlusInner v).coefficient u x = u x - Complex.I * ∂_{v} u x := by
@@ -166,7 +191,7 @@ theorem quantizeSchwartzValue_onePlusInner (v : CoordinateSpace n) (u : 𝓢(Coo
   rw [h, quantizeSchwartzValue_id, smul_eq_mul]
   ring
 
-/-- The displacement kernel `δ₀ - i ∂_v δ₀` of `1 + D_v`. -/
+/-- The displacement kernel $`\delta_0 - i \partial_v \delta_0` of $`1 + D_v`. -/
 def displacementKernel (v : CoordinateSpace n) : 𝓢'(CoordinateSpace n, ℂ) :=
   delta (0 : CoordinateSpace n) - Complex.I • ∂_{v} (delta (0 : CoordinateSpace n))
 
@@ -175,8 +200,9 @@ theorem displacementKernel_apply (v : CoordinateSpace n) (φ : 𝓢(CoordinateSp
     displacementKernel v φ = φ 0 + Complex.I * ∂_{v} φ 0 := by
   simp [displacementKernel, sub_eq_add_neg]
 
-/-- **The kernel of `1 + D_v`.** `Op(1 + ⟪ξ, v⟫) u (x)` is the displacement kernel `δ₀ - i ∂_v δ₀`
-tested on `z ↦ u (x - z)`, the reflection `z ↦ u (-z)` of `u` translated by `x`. -/
+/-- *The kernel of $`1 + D_v`.* $`\operatorname{Op}(1 + \langle \xi, v \rangle) u (x)` is the
+displacement kernel $`\delta_0 - i \partial_v \delta_0` tested on $`z \mapsto u (x - z)`, the
+reflection $`z \mapsto u (-z)` of {lean}`u` translated by {lean}`x`. -/
 theorem quantizeSchwartzValue_onePlusInner_eq_displacementKernel (v : CoordinateSpace n)
     (u : 𝓢(CoordinateSpace n, ℂ)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (onePlusInner v).coefficient u x = displacementKernel v
@@ -184,13 +210,15 @@ theorem quantizeSchwartzValue_onePlusInner_eq_displacementKernel (v : Coordinate
   rw [quantizeSchwartzValue_onePlusInner, displacementKernel_apply, lineDerivOp_compSubConstCLM]
   simp [lineDerivOp_compCLMOfContinuousLinearEquiv, LineDeriv.lineDerivOp_left_neg, sub_eq_add_neg]
 
-/-- The angular-frequency slice `ζ ↦ 1 + ⟪2πζ, v⟫` of `1 + ⟪ξ, v⟫` has temperate growth. -/
+/-- The angular-frequency slice $`\zeta \mapsto 1 + \langle 2\pi\zeta, v \rangle` of
+$`1 + \langle \xi, v \rangle` has temperate growth. -/
 theorem hasTemperateGrowth_one_add_inner (v : CoordinateSpace n) :
     (fun ζ : CoordinateSpace n ↦ 1 + ((⟪(2 * π) • ζ, v⟫ : ℝ) : ℂ)).HasTemperateGrowth := by
   fun_prop
 
-/-- **The Fourier transform of the displacement kernel** is the function `ζ ↦ 1 + ⟪2πζ, v⟫`,
-which is the symbol `1 + ⟪ξ, v⟫` in the angular frequency `ξ = 2πζ`. -/
+/-- *The Fourier transform of the displacement kernel* is the function
+$`\zeta \mapsto 1 + \langle 2\pi\zeta, v \rangle`, which is the symbol $`1 + \langle \xi, v \rangle`
+in the angular frequency $`\xi = 2\pi\zeta`. -/
 theorem fourier_displacementKernel (v : CoordinateSpace n) :
     𝓕 (displacementKernel v) = (hasTemperateGrowth_one_add_inner v).toTemperedDistribution := by
   have hg : (fun ζ : CoordinateSpace n ↦ ((⟪ζ, v⟫ : ℝ) : ℂ)).HasTemperateGrowth := by fun_prop
@@ -211,9 +239,10 @@ theorem fourier_displacementKernel (v : CoordinateSpace n) :
   push_cast
   linear_combination (-2 * π * (⟪ζ, v⟫ : ℂ) * g ζ) * Complex.I_sq
 
-/-- **The general displacement kernel of `1 + ⟪ξ, v⟫`.** At every position `x`, the displacement
-kernel `TauCeti.Symbol.displacementKernel` of the symbol `1 + ⟪ξ, v⟫`, an operator-valued tempered
-distribution, is `δ₀ - i ∂_v δ₀` once read on the scalar `1`. -/
+/-- *The general displacement kernel of $`1 + \langle \xi, v \rangle`.* At every position {lean}`x`,
+the displacement kernel {name}`TauCeti.Symbol.displacementKernel` of the symbol
+$`1 + \langle \xi, v \rangle`, an operator-valued tempered distribution, is
+$`\delta_0 - i \partial_v \delta_0` once read on the scalar $`1`. -/
 theorem displacementKernel_onePlusInner_apply (v x : CoordinateSpace n)
     (φ : 𝓢(CoordinateSpace n, ℂ)) :
     (onePlusInner v).displacementKernel x φ 1 = displacementKernel v φ := by
@@ -222,15 +251,16 @@ theorem displacementKernel_onePlusInner_apply (v x : CoordinateSpace n)
   rw [Symbol.displacementKernel_apply_apply, ← hD, fourierInv_apply, fourier_displacementKernel]
   simp [coefficient_onePlusInner]
 
-/-- **Reversing the displacement sign.** Testing the kernel of `-v` on `φ` is testing the kernel of
-`v` on the reflection `z ↦ φ (-z)`, so reversing the displacement sign replaces `1 + ⟪ξ, v⟫` by
-`1 - ⟪ξ, v⟫` (`fourier_displacementKernel` applied to `-v`). -/
+/-- *Reversing the displacement sign.* Testing the kernel of $`-v` on {lean}`φ` is testing the
+kernel of {lean}`v` on the reflection $`z \mapsto \varphi (-z)`, so reversing the displacement sign
+replaces $`1 + \langle \xi, v \rangle` by $`1 - \langle \xi, v \rangle`
+({name}`fourier_displacementKernel` applied to $`-v`). -/
 theorem displacementKernel_neg_apply (v : CoordinateSpace n) (φ : 𝓢(CoordinateSpace n, ℂ)) :
     displacementKernel (-v) φ =
       displacementKernel v (compCLMOfContinuousLinearEquiv ℂ (ContinuousLinearEquiv.neg ℝ) φ) := by
   simp [lineDerivOp_compCLMOfContinuousLinearEquiv, LineDeriv.lineDerivOp_left_neg]
 
-/-- On `ℝ`, recovering the symbol `1 + ξ` at `ξ = 2` gives `3`. -/
+/-- On $`\mathbb{R}`, recovering the symbol $`1 + \xi` at $`\xi = 2` gives $`3`. -/
 theorem tendsto_quantizeSchwartzValue_onePlusInner_two (x : CoordinateSpace 1)
     {φ : 𝓢(CoordinateSpace 1, ℂ)} (hφ : φ 0 = 1) (w : ℂ) :
     Tendsto (fun ε ↦
@@ -243,8 +273,8 @@ theorem tendsto_quantizeSchwartzValue_onePlusInner_two (x : CoordinateSpace 1)
   simp [EuclideanSpace.inner_single_left]
   norm_num
 
-/-- On `ℝ`, the reversed symbol `1 - ξ` of the kernel with reversed displacement sign takes the
-value `-1` at `ξ = 2`. -/
+/-- On $`\mathbb{R}`, the reversed symbol $`1 - \xi` of the kernel with reversed displacement sign
+takes the value $`-1` at $`\xi = 2`. -/
 theorem coefficient_onePlusInner_neg_two (x : CoordinateSpace 1) :
     (onePlusInner (-EuclideanSpace.single 0 1)).coefficient (x, EuclideanSpace.single 0 2) =
       (-1 : ℂ) • ContinuousLinearMap.id ℂ ℂ := by
@@ -253,14 +283,15 @@ theorem coefficient_onePlusInner_neg_two (x : CoordinateSpace 1) :
 
 end Displacement
 
-/-! ### The coordinate change `y = eˣ` -/
+/-! ### The coordinate change $`y = e^x` -/
 
 section Exp
 
-/-- **Transporting `-y² ∂_y²` along `y = eˣ`.** For `g` twice continuously differentiable on
-`y > 0` and `f = g ∘ exp`, the operator `-y² ∂_y² = y² D_y²`, whose symbol is `y² η²`, reads
-`-∂ₓ² + ∂ₓ` in the coordinate `x`. Its principal part `-∂ₓ²` is the quantization of the pulled-back
-principal symbol `e^{2x} (e^{-x} ξ)² = ξ²`; the first-order term `∂ₓ` is not. -/
+/-- *Transporting $`-y^2 \partial_y^2` along $`y = e^x`.* For {lean}`g` twice continuously
+differentiable on $`y > 0` and $`f = g \circ \exp`, the operator $`-y^2 \partial_y^2 = y^2 D_y^2`,
+whose symbol is $`y^2 \eta^2`, reads $`-\partial_x^2 + \partial_x` in the coordinate {lean}`x`. Its
+principal part $`-\partial_x^2` is the quantization of the pulled-back principal symbol
+$`e^{2x} (e^{-x} \xi)^2 = \xi^2`; the first-order term $`\partial_x` is not. -/
 theorem neg_exp_sq_mul_deriv_deriv_eq {g : ℝ → ℂ} (hg : ContDiffOn ℝ 2 g (Set.Ioi 0)) (x : ℝ) :
     -((Real.exp x ^ 2 : ℝ) : ℂ) * deriv (deriv g) (Real.exp x) =
       -deriv (deriv (g ∘ Real.exp)) x + deriv (g ∘ Real.exp) x := by
@@ -283,8 +314,8 @@ theorem neg_exp_sq_mul_deriv_deriv_eq {g : ℝ → ℂ} (hg : ContDiffOn ℝ 2 g
   push_cast
   ring
 
-/-- On `f(x) = x`, the transported operator `-∂ₓ² + ∂ₓ` gives `1`, whereas `-∂ₓ²`, the quantization
-of the pulled-back principal symbol `ξ²`, gives `0`. -/
+/-- On $`f(x) = x`, the transported operator $`-\partial_x^2 + \partial_x` gives $`1`, whereas
+$`-\partial_x^2`, the quantization of the pulled-back principal symbol $`\xi^2`, gives $`0`. -/
 theorem neg_deriv_deriv_add_deriv_ofReal (x : ℝ) :
     -deriv (deriv fun y : ℝ ↦ (y : ℂ)) x + deriv (fun y : ℝ ↦ (y : ℂ)) x = 1 ∧
       -deriv (deriv fun y : ℝ ↦ (y : ℂ)) x = 0 := by
@@ -292,7 +323,8 @@ theorem neg_deriv_deriv_add_deriv_ofReal (x : ℝ) :
     funext fun y ↦ (hasDerivAt_id y).ofReal_comp.deriv.trans (by simp)
   simp [h]
 
-/-- `-Δ + ∂_v` is the quantization of the full symbol `‖ξ‖² + i ⟪ξ, v⟫`. -/
+/-- $`-\Delta + \partial_v` is the quantization of the full symbol
+$`\|\xi\|^2 + i \langle \xi, v \rangle`. -/
 theorem quantizeSchwartzValue_negLaplacian_add_ofInner (v : CoordinateSpace n)
     (u : 𝓢(CoordinateSpace n, ℂ)) (x : CoordinateSpace n) :
     quantizeSchwartzValue ((ClassicalSymbol.negLaplacian n ℂ).toSymbol +
@@ -304,9 +336,9 @@ theorem quantizeSchwartzValue_negLaplacian_add_ofInner (v : CoordinateSpace n)
     smul_smul]
   simp
 
-/-- The difference `i ⟪ξ, v⟫` between the full symbol `‖ξ‖² + i ⟪ξ, v⟫` of the transported operator
-and the pulled-back principal symbol `‖ξ‖²` is not smoothing for `v ≠ 0`: it has no order below
-`1`. -/
+/-- The difference $`i \langle \xi, v \rangle` between the full symbol
+$`\|\xi\|^2 + i \langle \xi, v \rangle` of the transported operator and the pulled-back principal
+symbol $`\|\xi\|^2` is not smoothing for $`v \ne 0`: it has no order below $`1`. -/
 theorem not_isSmoothing_I_smul_ofInner {v : CoordinateSpace n} (hv : v ≠ 0) :
     ¬(Complex.I • Symbol.ofInner v : Symbol n ℂ ℂ 1).IsSmoothing := by
   intro h
@@ -320,8 +352,8 @@ end Exp
 
 /-! ### Square partitions -/
 
-/-- Two equal cutoffs `1 / √2` form a square partition, `(1 / √2)² + (1 / √2)² = 1`, whereas
-their unsquared sum is `√2`. -/
+/-- Two equal cutoffs $`1 / \sqrt{2}` form a square partition,
+$`(1 / \sqrt{2})^2 + (1 / \sqrt{2})^2 = 1`, whereas their unsquared sum is $`\sqrt{2}`. -/
 theorem inv_sqrt_two_sq_add_sq :
     (√2)⁻¹ ^ 2 + (√2)⁻¹ ^ 2 = (1 : ℝ) ∧ (√2)⁻¹ + (√2)⁻¹ = √2 := by
   have h : (√2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)

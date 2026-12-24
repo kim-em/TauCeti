@@ -7,16 +7,23 @@ module
 
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.Algebra.Category.ModuleCat.Filtration.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: the `ℓ`-adic filtration of `ℤ_ℓ` is complete
+# Check: the $`\mathcal{l}`-adic filtration of $`\mathbb{Z}_{\mathcal{l}}` is complete
 
-The `ℓ`-adic filtration `adicFiltration (Ideal.span {ℓ}) ℤ_[ℓ]`, with `F^p = ℓ^p ℤ_ℓ` (`p ≥ 0`,
-and `ℤ_ℓ` for `p ≤ 0`), of the `ℓ`-adic integers is complete
-(`isComplete_adicFiltration_padicInt`): the ideal `(ℓ)` is the maximal ideal of `ℤ_[ℓ]`
-(`PadicInt.maximalIdeal_eq_span_p`), for which Mathlib's `ℤ_[ℓ]` is adically complete. The same
-filtration `adicFiltration (Ideal.span {ℓ}) ℤ` of `ℤ` is exhaustive and separated but not complete
-(`TauCeti.Examples.DecreasingFiltration.not_isComplete_adicFiltration`).
+The $`\mathcal{l}`-adic filtration
+$`\operatorname{adicFiltration}((\mathcal{l}), \mathbb{Z}_{\mathcal{l}})`, with
+$`F^p = \mathcal{l}^p \mathbb{Z}_{\mathcal{l}}` ($`p \ge 0`, and $`\mathbb{Z}_{\mathcal{l}}` for
+$`p \le 0`), of the $`\mathcal{l}`-adic integers is complete
+({forward (full := TauCeti.Examples.PadicIntFiltration.isComplete_adicFiltration_padicInt)}`isComplete_adicFiltration_padicInt`):
+the ideal $`(\mathcal{l})` is the maximal ideal of $`\mathbb{Z}_{\mathcal{l}}`
+({name}`PadicInt.maximalIdeal_eq_span_p`), for which Mathlib's $`\mathbb{Z}_{\mathcal{l}}` is
+adically complete. The same filtration $`\operatorname{adicFiltration}((\mathcal{l}), \mathbb{Z})`
+of $`\mathbb{Z}` is exhaustive and separated but not complete
+({name (scope := "TauCeti.Examples.CategoryTheory.Filtration.Decreasing")}`TauCeti.Examples.DecreasingFiltration.not_isComplete_adicFiltration`).
 -/
 
 public section
@@ -27,7 +34,7 @@ namespace TauCeti.Examples.PadicIntFiltration
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 
-/-- **The `ℓ`-adic filtration of `ℤ_ℓ` is complete.** -/
+/-- *The {lean}`ℓ`-adic filtration of $`\mathbb{Z}_{\mathcal{l}}` is complete.* -/
 theorem isComplete_adicFiltration_padicInt :
     (FilteredObject.adicFiltration (Ideal.span {(ℓ : ℤ_[ℓ])}) ℤ_[ℓ]).IsComplete := by
   rw [← PadicInt.maximalIdeal_eq_span_p]

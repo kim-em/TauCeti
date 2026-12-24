@@ -11,16 +11,20 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Worked example: dyadic truncations of the identity of `[0, 1]`
+# Worked example: dyadic truncations of the identity of $`[0, 1]`
 
-On `I = [0, 1]` with Lebesgue measure, the label `x ↦ x` is not admissible: its alphabet `I` is
-uncountable. Every one of its atoms is a point, of mass zero, so the countable-partition formula
-applied to it would give `0`. Its dyadic truncations `TauCeti.unitInterval.cellIdx (2 ^ k)`, the
-index of the dyadic interval `[j / 2 ^ k, (j + 1) / 2 ^ k)` containing `x` (the top one closed at
-`1`), are admissible labels into `ℕ`: their `2 ^ k` atoms have mass `2⁻¹ ^ k`, so the truncation
-at level `k` has entropy `k log 2`, which tends to `⊤`.
+On $`I = [0, 1]` with Lebesgue measure, the label $`x \mapsto x` is not admissible: its alphabet
+$`I` is uncountable. Every one of its atoms is a point, of mass zero, so the countable-partition
+formula applied to it would give $`0`. Its dyadic truncations
+{forward_lean}`TauCeti.unitInterval.cellIdx (2 ^ k)`, the index of the dyadic interval
+$`[j / 2^k, (j + 1) / 2^k)` containing $`x` (the top one closed at $`1`), are admissible labels into
+$`\mathbb{N}`: their $`2^k` atoms have mass $`{2^{-1}}^k`, so the truncation at level $`k` has
+entropy $`k \log 2`, which tends to $`\top`.
 -/
 
 public section
@@ -30,7 +34,7 @@ open scoped ENNReal unitInterval
 
 namespace TauCeti.DyadicEntropyExamples
 
-/-- **Dyadic truncations.** The truncation at level `k` has entropy `k log 2`. -/
+/-- *Dyadic truncations.* The truncation at level {lean}`k` has entropy $`k \log 2`. -/
 theorem countablePartitionEntropy_cellIdx_two_pow (k : ℕ) :
     countablePartitionEntropy volume (unitInterval.cellIdx (2 ^ k)) =
       ENNReal.ofReal (k * log 2) := by
@@ -49,7 +53,7 @@ theorem countablePartitionEntropy_cellIdx_two_pow (k : ℕ) :
   push_cast
   field_simp
 
-/-- The entropies of the dyadic truncations tend to `⊤`. -/
+/-- The entropies of the dyadic truncations tend to $`\top`. -/
 theorem tendsto_countablePartitionEntropy_cellIdx_two_pow :
     Tendsto (fun k ↦ countablePartitionEntropy volume (unitInterval.cellIdx (2 ^ k))) atTop
       (𝓝 ∞) := by
