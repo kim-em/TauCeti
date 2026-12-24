@@ -10,43 +10,46 @@ public import TauCeti.Analysis.Semigroups.GrowthBound
 public import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Slope
 public import TauCeti.LinearAlgebra.LinearPMap.Shift
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Phase shifts of a complex-linear strongly continuous semigroup
 
-For a C₀-semigroup `S` acting by complex-linear operators on a complex Banach space and a real
-number `b`, the *phase shift* is the semigroup
+For a C₀-semigroup $`S` acting by complex-linear operators on a complex Banach space and a real
+number $`b`, the _phase shift_ is the semigroup
 
-`(S.phaseShift hS b) t = exp (-i b t) • S t`.
+$`(\operatorname{phaseShift}(S, hS, b))(t) = \exp(-i b t) \cdot S(t)`.
 
-Unlike the exponential shift `t ↦ exp (-omega t) • S t` of
-`TauCeti/Analysis/Semigroups/ExponentialShift.lean`, which damps the semigroup and moves its
+Unlike the exponential shift $`t \mapsto \exp(-\omega t) \cdot S(t)` of
+{module}`TauCeti.Analysis.Semigroups.ExponentialShift`, which damps the semigroup and moves its
 growth exponent, a phase shift multiplies by a unimodular scalar: it preserves every growth
-bound `(omega, M)` exactly, and it subtracts `i b` from the generator. Composing the two shifts
-realizes `t ↦ exp (-lambda t) • S t` for an arbitrary complex `lambda`.
+bound $`(\omega, M)` exactly, and it subtracts $`i b` from the generator. Composing the two shifts
+realizes $`t \mapsto \exp(-\lambda t) \cdot S(t)` for an arbitrary complex $`\lambda`.
 
 This is the device that moves a spectral parameter parallel to the imaginary axis. Since the
-Laplace-transform resolvent of a C₀-semigroup is a *real*-variable construction, it only ever
+Laplace-transform resolvent of a C₀-semigroup is a _real_-variable construction, it only ever
 produces real points of the resolvent set; the phase shift converts a real point for the shifted
-semigroup into the point `lambda = mu + i b` for `S`, which is how the complex resolvent set of
+semigroup into the point $`\lambda = \mu + i b` for $`S`, which is how the complex resolvent set of
 the complex generator is reached in
-`TauCeti/Analysis/Semigroups/Resolvent/Complex.lean`.
+{module -checked}`TauCeti.Analysis.Semigroups.Resolvent.Complex`.
 
 ## Main definitions and results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.phaseShift`: the semigroup
-  `t ↦ exp (-i b t) • S t`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.IsComplexLinear.phaseShift` and
-  `TauCeti.Semigroups.StronglyContinuousSemigroup.HasGrowthBound.phaseShift`: a phase shift is
-  again complex linear, and has the same growth bounds.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.phaseShift_domain`: a phase shift does not
-  change the generator domain.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator_phaseShift`: the complex
-  generator of `t ↦ exp (-i b t) • S t` is `A - i b`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.phaseShift`: the semigroup
+  $`t \mapsto \exp(-i b t) \cdot S(t)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.IsComplexLinear.phaseShift` and
+  {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.HasGrowthBound.phaseShift`: a phase shift
+  is again complex linear, and has the same growth bounds.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.phaseShift_domain`: a phase shift does
+  not change the generator domain.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator_phaseShift`: the complex
+  generator of $`t \mapsto \exp(-i b t) \cdot S(t)` is $`A - i b`.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section II.2.2 (rescaled semigroups).
 -/
 
@@ -61,8 +64,8 @@ namespace TauCeti.Semigroups.StronglyContinuousSemigroup
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- The phase shift of a complex-linear C₀-semigroup by `b : ℝ`: the semigroup
-`t ↦ exp (-i b t) • S t`. -/
+/-- The phase shift of a complex-linear C₀-semigroup by $`b : \mathbb{R}`: the semigroup
+$`t \mapsto \exp(-i b t) \cdot S(t)`. -/
 def phaseShift (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLinear) (b : ℝ) :
     StronglyContinuousSemigroup X where
   toFun t := Complex.exp (-(b * (t : ℝ)) * Complex.I) • S t
@@ -90,7 +93,7 @@ theorem phaseShift_apply (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLi
     (t : ℝ≥0) : S.phaseShift hS b t = Complex.exp (-(b * (t : ℝ)) * Complex.I) • S t := by
   rw [phaseShift]; rfl
 
-/-- Pointwise form of `StronglyContinuousSemigroup.phaseShift_apply`. -/
+/-- Pointwise form of {name}`StronglyContinuousSemigroup.phaseShift_apply`. -/
 theorem phaseShift_apply_apply (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLinear)
     (b : ℝ) (t : ℝ≥0) (x : X) :
     S.phaseShift hS b t x = Complex.exp (-(b * (t : ℝ)) * Complex.I) • S t x := by
@@ -157,7 +160,7 @@ end HasGrowthBound
 
 /-! ## The generator of a phase shift -/
 
-/-- Phase shifting a semigroup shifts the limit of a generator difference quotient by `-i b`. -/
+/-- Phase shifting a semigroup shifts the limit of a generator difference quotient by $`-i b`. -/
 private theorem tendsto_phaseShift_genQuot (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) (b : ℝ) {x Ax : X}
     (hgen : Tendsto (fun t : ℝ => (1 / t) • (S.realOperator t x - x))
@@ -205,7 +208,7 @@ theorem phaseShift_domain (S : StronglyContinuousSemigroup X) (hS : S.IsComplexL
   have h := mem_domain_phaseShift (S.phaseShift hS b) (hS.phaseShift b) (-b) hx
   rwa [phaseShift_phaseShift, add_neg_cancel, phaseShift_zero] at h
 
-/-- The generator of a phase-shifted semigroup acts as `A - i b`. -/
+/-- The generator of a phase-shifted semigroup acts as $`A - i b`. -/
 theorem generator_phaseShift_apply (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLinear)
     (b : ℝ) {x : X} (hx : x ∈ S.domain) :
     (S.phaseShift hS b).generator ⟨x, by rw [generator_domain, phaseShift_domain]; exact hx⟩
@@ -213,8 +216,8 @@ theorem generator_phaseShift_apply (S : StronglyContinuousSemigroup X) (hS : S.I
   (S.phaseShift hS b).generator_eq_of_tendsto (by rw [phaseShift_domain]; exact hx)
     (tendsto_phaseShift_genQuot S hS b (S.generator_tendsto ⟨x, hx⟩))
 
-/-- **The generator of a phase shift.** The complex generator of `t ↦ exp (-i b t) • S t` is
-`A - i b`, where `A` is the complex generator of `S`. -/
+/-- *The generator of a phase shift.* The complex generator of $`t \mapsto \exp(-i b t) \cdot S(t)`
+is $`A - i b`, where $`A` is the complex generator of {lean}`S`. -/
 theorem complexGenerator_phaseShift (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLinear)
     (b : ℝ) :
     (S.phaseShift hS b).complexGenerator (hS.phaseShift b)

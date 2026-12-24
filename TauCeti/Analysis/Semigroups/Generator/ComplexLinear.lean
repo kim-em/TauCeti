@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
 import TauCeti.Analysis.Semigroups.Generator.Invariance
 import TauCeti.Analysis.Semigroups.Generator.Similarity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex-linear operators from real strongly continuous semigroups
@@ -22,40 +25,53 @@ complex continuous linear map. It does not introduce a parallel complex semigrou
 
 ## Main definitions and results
 
-* `StronglyContinuousSemigroup.IsComplexLinear`: every semigroup operator is complex linear.
-* `StronglyContinuousSemigroup.isComplexLinear_iff`, `IsComplexLinear.map_smul` and
-  `IsComplexLinear.realOperator_map_smul`: its characterisation and accessors.
-* `StronglyContinuousSemigroup.complexLinearOperator`: the operator at a fixed time, bundled
-  over `ℂ`.
-* `StronglyContinuousSemigroup.complexLinearOperator_apply`: the complex bundle has the same action.
-* `StronglyContinuousSemigroup.complexLinearOperator_restrictScalars`: restriction to `ℝ` recovers
-  the original semigroup operator.
-* `StronglyContinuousSemigroup.complexLinearOperator_zero` and `complexLinearOperator_add`: the
-  semigroup law for the bundle.
-* `StronglyContinuousSemigroup.complexDomain`: the generator domain as a complex submodule.
-* `StronglyContinuousSemigroup.mem_complexDomain_iff`: membership agrees with the real domain.
-* `StronglyContinuousSemigroup.complexGenerator`: the real generator bundled as a complex
-  `LinearPMap` on the same domain.
-* `StronglyContinuousSemigroup.complexGenerator_commute`: a bounded complex-linear operator
-  commuting with the semigroup preserves the complex generator domain and intertwines its action.
-* `StronglyContinuousSemigroup.dense_complexDomain`: the complex generator domain is dense.
-* `StronglyContinuousSemigroup.isClosed_complexGenerator`: the complex generator is closed.
-* `StronglyContinuousSemigroup.complexGenerator_restrictScalars`: restricting the complex
-  generator to real scalars recovers the real generator.
-* `StronglyContinuousSemigroup.isComplexLinear_of_I_smul`: commuting with multiplication by `i`
-  suffices for complex linearity.
-* `StronglyContinuousSemigroup.mem_domain_iff_of_generator_eq_restrictScalars`: the generator
-  domain is the domain of the complex-linear partial map the generator restricts.
-* `StronglyContinuousSemigroup.isComplexLinear_of_generator_eq_restrictScalars`: a semigroup
-  whose generator is the real restriction of a complex-linear partial map is complex linear.
-* `StronglyContinuousSemigroup.complexGenerator_eq_of_generator_eq_restrictScalars`: the
-  complex generator of such a semigroup is that complex-linear partial map.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.IsComplexLinear)}`StronglyContinuousSemigroup.IsComplexLinear`:
+  every semigroup operator is complex linear.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isComplexLinear_iff)}`StronglyContinuousSemigroup.isComplexLinear_iff`,
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.IsComplexLinear.map_smul)}`IsComplexLinear.map_smul`
+  and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.IsComplexLinear.realOperator_map_smul)}`IsComplexLinear.realOperator_map_smul`:
+  its characterisation and accessors.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexLinearOperator)}`StronglyContinuousSemigroup.complexLinearOperator`:
+  the operator at a fixed time, bundled over $`\mathbb{C}`.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexLinearOperator_apply)}`StronglyContinuousSemigroup.complexLinearOperator_apply`:
+  the complex bundle has the same action.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexLinearOperator_restrictScalars)}`StronglyContinuousSemigroup.complexLinearOperator_restrictScalars`:
+  restriction to $`\mathbb{R}` recovers the original semigroup operator.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexLinearOperator_zero)}`StronglyContinuousSemigroup.complexLinearOperator_zero`
+  and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexLinearOperator_add)}`complexLinearOperator_add`:
+  the semigroup law for the bundle.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexDomain)}`StronglyContinuousSemigroup.complexDomain`:
+  the generator domain as a complex submodule.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.mem_complexDomain_iff)}`StronglyContinuousSemigroup.mem_complexDomain_iff`:
+  membership agrees with the real domain.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator)}`StronglyContinuousSemigroup.complexGenerator`:
+  the real generator bundled as a complex {name}`LinearPMap` on the same domain.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator_commute)}`StronglyContinuousSemigroup.complexGenerator_commute`:
+  a bounded complex-linear operator commuting with the semigroup preserves the complex generator
+  domain and intertwines its action.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.dense_complexDomain)}`StronglyContinuousSemigroup.dense_complexDomain`:
+  the complex generator domain is dense.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isClosed_complexGenerator)}`StronglyContinuousSemigroup.isClosed_complexGenerator`:
+  the complex generator is closed.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator_restrictScalars)}`StronglyContinuousSemigroup.complexGenerator_restrictScalars`:
+  restricting the complex generator to real scalars recovers the real generator.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isComplexLinear_of_I_smul)}`StronglyContinuousSemigroup.isComplexLinear_of_I_smul`:
+  commuting with multiplication by $`i` suffices for complex linearity.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.mem_domain_iff_of_generator_eq_restrictScalars)}`StronglyContinuousSemigroup.mem_domain_iff_of_generator_eq_restrictScalars`:
+  the generator domain is the domain of the complex-linear partial map the generator restricts.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isComplexLinear_of_generator_eq_restrictScalars)}`StronglyContinuousSemigroup.isComplexLinear_of_generator_eq_restrictScalars`:
+  a semigroup whose generator is the real restriction of a complex-linear partial map is complex
+  linear.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator_eq_of_generator_eq_restrictScalars)}`StronglyContinuousSemigroup.complexGenerator_eq_of_generator_eq_restrictScalars`:
+  the complex generator of such a semigroup is that complex-linear partial map.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section II.2.1 (similar semigroups) and Theorem II.1.4 (the generator determines the semigroup).
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Theorem 1.2.6.
 -/
 
@@ -114,7 +130,7 @@ theorem complexLinearOperator_restrictScalars (S : StronglyContinuousSemigroup X
     (S.complexLinearOperator hS t).restrictScalars ℝ = S t :=
   ContinuousLinearMap.ext fun x => S.complexLinearOperator_apply hS t x
 
-/-- The complex-linear bundle at time `0` is the identity. -/
+/-- The complex-linear bundle at time $`0` is the identity. -/
 @[simp]
 theorem complexLinearOperator_zero (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLinear) :
     S.complexLinearOperator hS 0 = ContinuousLinearMap.id ℂ X :=
@@ -133,8 +149,8 @@ theorem complexLinearOperator_add (S : StronglyContinuousSemigroup X) (hS : S.Is
       S.complexLinearOperator_apply hS, S.complexLinearOperator_apply hS, S.map_add,
       ContinuousLinearMap.comp_apply]
 
-/-- The difference quotient of `z • x` is `z` times the difference quotient of `x`, so it converges
-to `z • A x` for `x` in the generator domain. -/
+/-- The difference quotient of $`z \cdot x` is {lean}`z` times the difference quotient of {lean}`x`,
+so it converges to $`z \cdot A x` for {lean}`x` in the generator domain. -/
 private theorem tendsto_genQuot_smul (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLinear)
     (x : S.domain) (z : ℂ) :
     Tendsto (fun t : ℝ => (1 / t) • (S.realOperator t (z • (x : X)) - z • (x : X)))
@@ -254,7 +270,7 @@ theorem isClosed_complexGenerator [CompleteSpace X] (S : StronglyContinuousSemig
 
 /-! ## Complex linearity from the generator -/
 
-/-- A real-linear semigroup commuting with multiplication by `i` is complex linear. -/
+/-- A real-linear semigroup commuting with multiplication by $`i` is complex linear. -/
 theorem isComplexLinear_of_I_smul (S : StronglyContinuousSemigroup X)
     (h : ∀ (t : ℝ≥0) (x : X), S t (Complex.I • x) = Complex.I • S t x) : S.IsComplexLinear := by
   refine S.isComplexLinear_iff.mpr fun t z x => ?_
@@ -265,13 +281,14 @@ theorem isComplexLinear_of_I_smul (S : StronglyContinuousSemigroup X)
     simp only [Complex.coe_algebraMap, Complex.re_add_im]
   rw [hz x, (S t).map_add, (S t).map_smul, (S t).map_smul, h, hz (S t x)]
 
-/-- The generator domain of `S` is the domain of `A` when `S.generator = A.restrictScalars ℝ`. -/
+/-- The generator domain of {lean}`S` is the domain of {lean}`A` when
+{lean}`S.generator = A.restrictScalars ℝ`. -/
 theorem mem_domain_iff_of_generator_eq_restrictScalars
     (S : StronglyContinuousSemigroup X) {A : X →ₗ.[ℂ] X}
     (hA : S.generator = A.restrictScalars ℝ) {y : X} : y ∈ S.domain ↔ y ∈ A.domain := by
   rw [← S.generator_domain, hA, LinearPMap.mem_restrictScalars_domain ℝ]
 
-/-- **Complex linearity is read off the generator.** A real C₀-semigroup on a complex Banach
+/-- *Complex linearity is read off the generator.* A real C₀-semigroup on a complex Banach
 space whose generator is the real restriction of a complex-linear partial map is complex linear. -/
 theorem isComplexLinear_of_generator_eq_restrictScalars [CompleteSpace X]
     (S : StronglyContinuousSemigroup X)
@@ -298,7 +315,7 @@ theorem isComplexLinear_of_generator_eq_restrictScalars [CompleteSpace X]
   rwa [Complex.smulIEquiv_apply, Complex.smulIEquiv_apply] at h
 
 /-- The complex generator of a complex-linear semigroup whose real generator is the real
-restriction of `A` is `A` itself. -/
+restriction of {lean}`A` is {lean}`A` itself. -/
 theorem complexGenerator_eq_of_generator_eq_restrictScalars (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) {A : X →ₗ.[ℂ] X} (hA : S.generator = A.restrictScalars ℝ) :
     S.complexGenerator hS = A :=

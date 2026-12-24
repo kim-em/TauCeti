@@ -8,34 +8,38 @@ module
 public import TauCeti.Analysis.Quaternion.AffineFace
 public import TauCeti.Analysis.Quaternion.Fueter
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternionic Cauchy theorems on affine parallelepipeds
 
-For `A u = p + L u`, the signed cofactor pullback transports a flux field on the
-parallelepiped to the parameter cube. This file proves that its boundary flux vanishes
-for the ordered field `g * eᵢ * f` when `g` is right Fueter regular and `f` is left
-Fueter regular in the interior (`cauchy_affine_cofactor`), and then transfers this via
-`ContinuousLinearEquiv.rawAffineBoundary_eq_affineFluxBoundary` to the geometrically parametrized
-surface integral `ContinuousLinearMap.rawAffineBoundary` of `g * Dq * f` (`cauchy_affine`).
-Taking either function to be `1` gives the left and right Cauchy theorems in both cofactor
-and `rawAffineBoundary` forms.
+For $`A(u) = p + L(u)`, the signed cofactor pullback transports a flux field on the parallelepiped
+to the parameter cube. This file proves that its boundary flux vanishes for the ordered field
+$`g \cdot e_i \cdot f` when $`g` is right Fueter regular and $`f` is left Fueter regular in the
+interior ({forward (full := TauCeti.cauchy_affine_cofactor)}`cauchy_affine_cofactor`), and then
+transfers this via {name}`ContinuousLinearEquiv.rawAffineBoundary_eq_affineFluxBoundary` to the
+geometrically parametrized surface integral {name}`ContinuousLinearMap.rawAffineBoundary` of
+$`g \cdot Dq \cdot f` ({forward (full := TauCeti.cauchy_affine)}`cauchy_affine`). Taking either
+function to be $`1` gives the left and right Cauchy theorems in both cofactor and
+{name}`ContinuousLinearMap.rawAffineBoundary` forms.
 
-The assumptions are continuity on the closed parallelepiped and pointwise regularity
-in its interior, not continuity of the derivative. All integrals are Bochner integrals
-on the real coordinate space; no measure on quaternions is introduced. Both the cofactor
-pullback and `rawAffineBoundary` carry the parameter orientation of `A`, so these vanishing
-statements hold for either orientation of the invertible affine chart.
+The assumptions are continuity on the closed parallelepiped and pointwise regularity in its
+interior, not continuity of the derivative. All integrals are Bochner integrals on the real
+coordinate space; no measure on quaternions is introduced. Both the cofactor pullback and
+{name}`ContinuousLinearMap.rawAffineBoundary` carry the parameter orientation of $`A`, so these
+vanishing statements hold for either orientation of the invertible affine chart.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Proposition 4 and Corollary 8.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979),
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979),
   199–225, for the quaternionic Cauchy theorem.
 
 The pointwise version uses Mathlib's divergence theorem through
-`ContinuousLinearEquiv.affineFluxBoundary_eq_zero_of_hasFDerivAt`.
+{name}`ContinuousLinearEquiv.affineFluxBoundary_eq_zero_of_hasFDerivAt`.
 -/
 
 public section
@@ -48,8 +52,8 @@ variable (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)) (p : Fin 4 → ℝ)
   {f g : ℍ → ℍ}
 
 /-- The two-sided Cauchy flux theorem in affine cofactor coordinates. A right regular
-coefficient `g` and a left regular coefficient `f` give vanishing signed boundary flux
-for `g * eᵢ * f`. Regularity is required only at interior points of the parallelepiped. -/
+coefficient {lean}`g` and a left regular coefficient {lean}`f` give vanishing signed boundary flux
+for $`g \cdot e_i \cdot f`. Regularity is required only at interior points of the parallelepiped. -/
 theorem cauchy_affine_cofactor
     (hg : ContinuousOn g (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
     (hf : ContinuousOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
@@ -83,7 +87,7 @@ theorem cauchy_affine_cofactor
     rw [ContinuousLinearMap.comp_apply, Quaternion.dq_single, one_smul]
 
 /-- The left Cauchy theorem on an affine parallelepiped, stated as vanishing cofactor
-boundary flux with the ordered coefficients `eᵢ * f`. -/
+boundary flux with the ordered coefficients $`e_i \cdot f`. -/
 theorem left_cauchy_affine_cofactor
     (hf : ContinuousOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
     (hfl : LeftFueterOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' pi univ (fun _ ↦ Ioo 0 1)))) :
@@ -94,7 +98,7 @@ theorem left_cauchy_affine_cofactor
     (rightFueterOn_iff.mpr fun _ _ ↦ rightFueterAt_const _ _) hfl
 
 /-- The right Cauchy theorem on an affine parallelepiped, stated as vanishing cofactor
-boundary flux with the ordered coefficients `f * eᵢ`. -/
+boundary flux with the ordered coefficients $`f \cdot e_i`. -/
 theorem right_cauchy_affine_cofactor
     (hf : ContinuousOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
     (hfr : RightFueterOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' pi univ (fun _ ↦ Ioo 0 1)))) :
@@ -105,8 +109,10 @@ theorem right_cauchy_affine_cofactor
     (leftFueterOn_iff.mpr fun _ _ ↦ leftFueterAt_const _ _)
 
 /-- The two-sided Cauchy theorem on an affine parallelepiped, stated as vanishing of the
-geometrically parametrized surface integral `rawAffineBoundary` of `g * Dq * f` for a right
-Fueter regular `g` and a left Fueter regular `f`. Both orientations of `L` are allowed. -/
+geometrically parametrized surface integral {name}`ContinuousLinearMap.rawAffineBoundary` of
+$`g \cdot Dq \cdot f` for a right Fueter regular {lean}`g` and a left Fueter regular {lean}`f`. Both
+orientations of {lean}`L` are allowed.
+-/
 theorem cauchy_affine
     (hg : ContinuousOn g (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
     (hf : ContinuousOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
@@ -119,9 +125,9 @@ theorem cauchy_affine
   simpa only [ContinuousLinearMap.mulLeftRight_apply] using
     cauchy_affine_cofactor L p hg hf hgr hfl
 
-/-- The left Cauchy theorem on an affine parallelepiped, stated as vanishing of the
-geometrically parametrized surface integral `rawAffineBoundary` of `Dq * f` for a left
-Fueter regular `f`. Both orientations of `L` are allowed. -/
+/-- The left Cauchy theorem on an affine parallelepiped, stated as vanishing of the geometrically
+parametrized surface integral {name}`ContinuousLinearMap.rawAffineBoundary` of $`Dq \cdot f` for a
+left Fueter regular {lean}`f`. Both orientations of {lean}`L` are allowed. -/
 theorem left_cauchy_affine
     (hf : ContinuousOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
     (hfl : LeftFueterOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' pi univ (fun _ ↦ Ioo 0 1)))) :
@@ -131,9 +137,9 @@ theorem left_cauchy_affine
   exact cauchy_affine L p (g := fun _ ↦ 1) continuousOn_const hf
     (rightFueterOn_iff.mpr fun _ _ ↦ rightFueterAt_const _ _) hfl
 
-/-- The right Cauchy theorem on an affine parallelepiped, stated as vanishing of the
-geometrically parametrized surface integral `rawAffineBoundary` of `f * Dq` for a right
-Fueter regular `f`. Both orientations of `L` are allowed. -/
+/-- The right Cauchy theorem on an affine parallelepiped, stated as vanishing of the geometrically
+parametrized surface integral {name}`ContinuousLinearMap.rawAffineBoundary` of $`f \cdot Dq` for a
+right Fueter regular {lean}`f`. Both orientations of {lean}`L` are allowed. -/
 theorem right_cauchy_affine
     (hf : ContinuousOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
     (hfr : RightFueterOn f (Quaternion.dq '' ((fun u ↦ p + L u) '' pi univ (fun _ ↦ Ioo 0 1)))) :

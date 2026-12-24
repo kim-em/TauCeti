@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Perturbation
 public import TauCeti.Analysis.Semigroups.Resolvent.PowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent of a bounded perturbation of a generator
 
-For a semigroup `S` of growth `(omega, M)` and a bounded operator `B`, the sharp Hille--Yosida
-bound `‖R(lambda, S.generator)‖ ≤ M / (lambda - omega)` makes the perturbation
-`B +ᵥ S.generator` small against the resolvent as soon as `lambda > omega + M ‖B‖`. The Neumann
-perturbation of a resolvent point (`ContinuousLinearMap.mem_continuousResolventSet_vadd`) then puts
-every such `lambda` in the resolvent set of the perturbed generator, with
-`‖R(lambda, B + S.generator)‖ ≤ M / (lambda - omega - M ‖B‖)`.
+For a semigroup $`S` of growth $`(\omega, M)` and a bounded operator $`B`, the sharp Hille--Yosida
+bound $`\|R(\lambda, \operatorname{generator}(S))\| \le M / (\lambda - \omega)` makes the
+perturbation $`B` added to the {name}`TauCeti.Semigroups.StronglyContinuousSemigroup.generator` of
+$`S` small against the resolvent as soon as $`\lambda > \omega + M \|B\|`. The Neumann perturbation
+of a resolvent point ({name}`ContinuousLinearMap.mem_continuousResolventSet_vadd`) then puts every
+such $`\lambda` in the resolvent set of the perturbed generator, with
+$`\|R(\lambda, B + \operatorname{generator}(S))\| \le M / (\lambda - \omega - M \|B\|)`.
 
 Only the first power of the perturbed resolvent is controlled this way: iterating the Neumann
-bound costs `M ^ n` rather than `M`, so it does not feed Hille--Yosida at `M > 1`. The general
+bound costs $`M^n` rather than $`M`, so it does not feed Hille--Yosida at $`M > 1`. The general
 generation theorem instead passes to an equivalent norm, reducing the operator argument to the
-`M = 1` case; see `TauCeti/Analysis/Semigroups/Generation/BoundedPerturbation.lean`.
+$`M = 1` case; see {module -checked}`TauCeti.Analysis.Semigroups.Generation.BoundedPerturbation`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.mem_continuousResolventSet_generator_vadd`: the
-  resolvent set of the perturbed generator contains `(omega + M ‖B‖, ∞)`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.norm_resolvent_generator_vadd_le`: the norm
-  bound for the perturbed generator resolvent.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.mem_continuousResolventSet_generator_vadd`:
+  the resolvent set of the perturbed generator contains $`(\omega + M \|B\|, \infty)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.norm_resolvent_generator_vadd_le`: the
+  norm bound for the perturbed generator resolvent.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section III.1;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section III.1;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Chapter 3, Theorem 1.1.
 -/
 
@@ -44,9 +48,9 @@ namespace TauCeti.Semigroups.StronglyContinuousSemigroup
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
   {omega M lambda : ℝ}
 
-/-- **The resolvent set of a bounded perturbation of a generator.** For a semigroup of growth
-`(omega, M)` and a bounded `B`, every `lambda > omega + M ‖B‖` lies in the resolvent set of
-`B +ᵥ S.generator`. -/
+/-- *The resolvent set of a bounded perturbation of a generator.* For a semigroup of growth
+{lean}`(omega, M)` and a bounded {lean}`B`, every $`\lambda > \omega + M \|B\|` lies in the
+resolvent set of $`B + \operatorname{generator}(S)`. -/
 theorem mem_continuousResolventSet_generator_vadd (S : StronglyContinuousSemigroup X)
     (hb : S.HasGrowthBound omega M) (B : X →L[ℝ] X) (hlambda : omega + M * ‖B‖ < lambda) :
     lambda ∈ LinearPMap.continuousResolventSet ((B : X →ₗ[ℝ] X) +ᵥ S.generator) := by
@@ -58,9 +62,10 @@ theorem mem_continuousResolventSet_generator_vadd (S : StronglyContinuousSemigro
   rw [mul_div_assoc', div_lt_one (by linarith)]
   nlinarith
 
-/-- **The resolvent bound for a bounded perturbation of a generator.** For a semigroup of growth
-`(omega, M)` and a bounded `B`, the resolvent of `B +ᵥ S.generator` obeys
-`‖R(lambda, B + S.generator)‖ ≤ M / (lambda - omega - M ‖B‖)` for `lambda > omega + M ‖B‖`. -/
+/-- *The resolvent bound for a bounded perturbation of a generator.* For a semigroup of growth
+{lean}`(omega, M)` and a bounded {lean}`B`, the resolvent of $`B + \operatorname{generator}(S)`
+obeys $`\|R(\lambda, B + \operatorname{generator}(S))\| \le M / (\lambda - \omega - M \|B\|)` for
+$`\lambda > \omega + M \|B\|`. -/
 theorem norm_resolvent_generator_vadd_le (S : StronglyContinuousSemigroup X)
     (hb : S.HasGrowthBound omega M) (B : X →L[ℝ] X) (hlambda : omega + M * ‖B‖ < lambda) :
     ‖LinearPMap.resolvent ((B : X →ₗ[ℝ] X) +ᵥ S.generator) lambda‖

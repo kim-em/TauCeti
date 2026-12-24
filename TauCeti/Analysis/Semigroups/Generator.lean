@@ -18,6 +18,8 @@ public import TauCeti.Analysis.Semigroups.Generator.IteratedDomain
 public import TauCeti.Analysis.Semigroups.Generator.SmoothVectors
 public import TauCeti.Analysis.Semigroups.Generator.SmoothDensity
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal generators of strongly continuous semigroups
 

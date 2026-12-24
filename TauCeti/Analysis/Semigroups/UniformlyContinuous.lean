@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Semigroups.Generator.Closed
 import TauCeti.Analysis.Semigroups.BoundedGenerator.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly continuous semigroups
@@ -18,25 +21,25 @@ in operator norm (it does not mean uniform continuity on the unbounded time inte
 
 For the nontrivial direction, operator-norm continuity makes the normalized local orbit average
 
-`B_t = t⁻¹ ∫₀ᵗ S(s) ds`
+$`B_t = t^{-1} \int_0^t S(s)\, ds`
 
-arbitrarily close to the identity for small positive `t`. Hence `B_t` is invertible. Its range is
+arbitrarily close to the identity for small positive $`t`. Hence $`B_t` is invertible. Its range is
 contained in the generator domain by the local-orbit integral identity, so that domain is all of
 the Banach space. Conversely, a full-domain generator is bounded by the closed graph theorem, and
 generator uniqueness identifies the semigroup with its operator exponential.
 
 ## Main results
 
-* `StronglyContinuousSemigroup.domain_eq_top_of_continuousAt_zero`: operator-norm continuity at
-  zero implies that the generator has full domain.
-* `StronglyContinuousSemigroup.continuousAt_zero_iff_domain_eq_top`: operator-norm continuity at
-  zero is equivalent to boundedness of the generator.
-* `StronglyContinuousSemigroup.continuous_iff_domain_eq_top`: operator-norm continuity is
-  equivalent to boundedness of the generator.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.domain_eq_top_of_continuousAt_zero)}`StronglyContinuousSemigroup.domain_eq_top_of_continuousAt_zero`:
+  operator-norm continuity at zero implies that the generator has full domain.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.continuousAt_zero_iff_domain_eq_top)}`StronglyContinuousSemigroup.continuousAt_zero_iff_domain_eq_top`:
+  operator-norm continuity at zero is equivalent to boundedness of the generator.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.continuous_iff_domain_eq_top)}`StronglyContinuousSemigroup.continuous_iff_domain_eq_top`:
+  operator-norm continuity is equivalent to boundedness of the generator.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem I.3.7.
 -/
 
@@ -61,9 +64,9 @@ private theorem normalizedIntegral_sub_one_eq (S : StronglyContinuousSemigroup X
     inv_mul_cancel₀ ht.ne', one_smul]
 
 omit [CompleteSpace X] in
-/-- **A step of a semigroup is short when the semigroup is near the identity at the step's
-length.** For `a ≤ b`, if the operator norm at `a` is at most `C` and `S (b - a)` is within `ε / C`
-of the identity, then `S b` and `S a` are within `ε`. -/
+/-- *A step of a semigroup is short when the semigroup is near the identity at the step's length.*
+For $`a \le b`, if the operator norm at {lean}`a` is at most {lean}`C` and {lean}`S (b - a)` is
+within $`\varepsilon / C` of the identity, then {lean}`S b` and {lean}`S a` are within {lean}`ε`. -/
 private theorem dist_lt_of_le_of_norm_sub_one_lt (S : StronglyContinuousSemigroup X) {a b : NNReal}
     (hab : a ≤ b) {C ε : ℝ} (hSa : ‖S a‖ ≤ C)
     (hgap : ‖S (b - a) - 1‖ < ε / C) : dist (S b) (S a) < ε := by
@@ -109,8 +112,8 @@ private theorem continuous_of_continuousAt_zero (S : StronglyContinuousSemigroup
       (hgap t t₀ htt₀ (by rwa [dist_comm]))
 
 omit [CompleteSpace X] in
-/-- **A norm-continuous semigroup stays within any prescribed distance of the identity on a short
-enough initial interval.** -/
+/-- *A norm-continuous semigroup stays within any prescribed distance of the identity on a short
+enough initial interval.* -/
 private theorem exists_pos_forall_norm_realOperator_sub_one_le
     (S : StronglyContinuousSemigroup X)
     (hreal : ContinuousAt (fun t : ℝ ↦ S.realOperator t) 0) {c : ℝ} (hc : 0 < c) :
@@ -124,8 +127,8 @@ private theorem exists_pos_forall_norm_realOperator_sub_one_le
   simpa only [S.realOperator_zero, ContinuousLinearMap.one_def, dist_eq_norm] using
     (hsmall hsδ).le
 
-/-- **The normalized local orbit average inherits any uniform bound on the orbit's distance to
-the identity.** -/
+/-- *The normalized local orbit average inherits any uniform bound on the orbit's distance to
+the identity.* -/
 private theorem norm_normalizedIntegral_sub_one_le (S : StronglyContinuousSemigroup X)
     {t c : ℝ} (ht : 0 < t) (hint : IntervalIntegrable S.realOperator volume 0 t)
     (hnorm : ∀ s ∈ Set.uIoc (0 : ℝ) t, ‖S.realOperator s - 1‖ ≤ c) :

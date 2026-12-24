@@ -8,37 +8,40 @@ module
 public import TauCeti.Analysis.Semigroups.Group.ComplexLinear
 public import TauCeti.Analysis.Semigroups.Group.InverseSemigroups
 public import TauCeti.Analysis.Semigroups.PhaseShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Phase shifts of a complex-linear strongly continuous group
 
-For a C₀-group `U` on a complex normed space whose forward semigroup is complex linear and a real
-frequency `b`, the *phase shift* is the two-sided C₀-group
+For a C₀-group $`U` on a complex normed space whose forward semigroup is complex linear and a real
+frequency $`b`, the _phase shift_ is the two-sided C₀-group
 
-`(U.phaseShift hU b) t = exp (-(b * t) * I) • U t`.
+$`\operatorname{phaseShift}(U, hU, b)(t) = \exp(-(b t) I) \cdot U(t)`.
 
-Its restriction to `[0, ∞)` agrees with the semigroup phase shift
-`TauCeti.Semigroups.StronglyContinuousSemigroup.phaseShift`, and time reversal negates the shift
-parameter. Because multiplication by `exp (-(b * t) * I)` is unimodular and commutes with every
-complex-linear operator, a phase shift preserves complex linearity and every two-sided growth
-bound.
+Its restriction to $`[0, \infty)` agrees with the semigroup phase shift
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.phaseShift`, and time reversal negates the
+shift parameter. Because multiplication by $`\exp (-(b \cdot t) \cdot I)` is unimodular and commutes
+with every complex-linear operator, a phase shift preserves complex linearity and every two-sided
+growth bound.
 
 ## Main definitions and results
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.phaseShift`: the phase-shifted C₀-group
-  `t ↦ exp (-(b * t) * I) • U t`.
-* `TauCeti.Semigroups.StronglyContinuousGroup.phaseShift_toSemigroup`: compatibility with the
-  forward semigroup phase shift.
-* `TauCeti.Semigroups.StronglyContinuousGroup.phaseShift_reflect`: time reversal negates the phase
-  parameter.
-* `TauCeti.Semigroups.StronglyContinuousGroup.isComplexLinear_phaseShift`: a phase shift remains
-  complex linear.
-* `TauCeti.Semigroups.StronglyContinuousGroup.HasGrowthBound.phaseShift`: a phase shift preserves
-  two-sided growth bounds.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.phaseShift`: the phase-shifted C₀-group
+  $`t \mapsto \exp(-(b t) I) \cdot U(t)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.phaseShift_toSemigroup`: compatibility with
+  the forward semigroup phase shift.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.phaseShift_reflect`: time reversal negates
+  the phase parameter.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.isComplexLinear_phaseShift`: a phase shift
+  remains complex linear.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.HasGrowthBound.phaseShift`: a phase shift
+  preserves two-sided growth bounds.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section II.2.2 (rescaled semigroups) and Section II.3.11 (strongly continuous groups).
 -/
 
@@ -50,8 +53,8 @@ namespace TauCeti.Semigroups.StronglyContinuousGroup
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- The phase shift of a complex-linear C₀-group by `b : ℝ`: the C₀-group
-`t ↦ exp (-(b * t) * I) • U t`. -/
+/-- The phase shift of a complex-linear C₀-group by $`b : \mathbb{R}`: the C₀-group
+$`t \mapsto \exp(-(b t) I) \cdot U(t)`. -/
 def phaseShift (U : StronglyContinuousGroup X) (hU : U.toSemigroup.IsComplexLinear) (b : ℝ) :
     StronglyContinuousGroup X :=
   (U.toSemigroup.phaseShift hU b).toGroupOfInverse
@@ -63,7 +66,7 @@ def phaseShift (U : StronglyContinuousGroup X) (hU : U.toSemigroup.IsComplexLine
       ext x
       simp [U.map_smul_of_isComplexLinear hU, smul_smul, ← Complex.exp_add])
 
-/-- The operator at real time `t` of a phase-shifted C₀-group. -/
+/-- The operator at real time {lean}`t` of a phase-shifted C₀-group. -/
 @[simp]
 theorem phaseShift_apply (U : StronglyContinuousGroup X) (hU : U.toSemigroup.IsComplexLinear)
     (b t : ℝ) : U.phaseShift hU b t = Complex.exp (-(b * t) * Complex.I) • U t := by
@@ -80,7 +83,7 @@ theorem phaseShift_apply (U : StronglyContinuousGroup X) (hU : U.toSemigroup.IsC
     push_cast
     ring
 
-/-- Pointwise form of `StronglyContinuousGroup.phaseShift_apply`. -/
+/-- Pointwise form of {name}`StronglyContinuousGroup.phaseShift_apply`. -/
 theorem phaseShift_apply_apply (U : StronglyContinuousGroup X) (hU : U.toSemigroup.IsComplexLinear)
     (b t : ℝ) (x : X) :
     U.phaseShift hU b t x = Complex.exp (-(b * t) * Complex.I) • U t x := by

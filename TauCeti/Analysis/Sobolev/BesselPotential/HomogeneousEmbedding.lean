@@ -10,28 +10,34 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.FourierWeight
 public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 public import TauCeti.Analysis.Sobolev.BesselPotential.SobolevEmbedding
 public import TauCeti.Analysis.Sobolev.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev embedding with the homogeneous seminorm
 
-Let `E` be a real inner product space of finite dimension `n`, let `F` be a complex Hilbert space,
-let `s > 0` and let `1 / q = 1 / 2 - s / n`. There is a constant `C` such that every
-`f ∈ L²(E, F)` satisfies
+Let $`E` be a real inner product space of finite dimension $`n`, let $`F` be a complex Hilbert
+space, let $`s > 0` and let $`1 / q = 1 / 2 - s / n`. There is a constant $`C` such that every
+$`f \in L^2(E, F)` satisfies
 
-`‖f‖_q ≤ C (‖f‖₂ + |f|_{\dot H^s})`
+$`\|f\|_q \le C (\|f\|_2 + |f|_{\dot H^s})`
 
-(`MeasureTheory.Lp.exists_eLpNorm_le_mul_enorm_add_eHomogeneousSobolevNorm`), where
-`|f|_{\dot H^s} = ‖ ‖2πξ‖ˢ 𝓕 f ‖_{L²}` is `MeasureTheory.Lp.eHomogeneousSobolevNorm`. For `n = 3`
-and `s = 1 / 2` this is `H^{1/2} ⊆ L³`.
+({forward}`MeasureTheory.Lp.exists_eLpNorm_le_mul_enorm_add_eHomogeneousSobolevNorm`), where
+$`|f|_{\dot H^s} = \| \|2\pi\xi\|^s \mathcal{F} f \|_{L^2}` is
+{name}`MeasureTheory.Lp.eHomogeneousSobolevNorm`. For $`n = 3` and $`s = 1 / 2` this is
+$`H^{1/2} \subseteq L^3`.
 
 ## The argument
 
-When `|f|_{\dot H^s}` is finite, `f` lies in the Bessel-potential space `H^s`
-(`MeasureTheory.Lp.eHomogeneousSobolevNorm_ne_top_iff_memSobolev`), and its `H^s` norm satisfies
-`‖f‖²_{H^s} ≤ 2ˢ (‖f‖₂² + |f|²_{\dot H^s})` (`MeasureTheory.Lp.enorm_toBesselPotentialSpace_sq_le`):
-on the Fourier side `(1 + ‖ξ‖²)ˢ ≤ 2ˢ (1 + ‖ξ‖^{2s}) ≤ 2ˢ (1 + (2π‖ξ‖)^{2s})`. The Sobolev embedding
-of Bessel-potential spaces (`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le`)
-bounds `‖f‖_q` by `C ‖f‖_{H^s}`.
+When $`|f|_{\dot H^s}` is finite, $`f` lies in the Bessel-potential space $`H^s`
+({name}`MeasureTheory.Lp.eHomogeneousSobolevNorm_ne_top_iff_memSobolev`), and its $`H^s` norm
+satisfies $`\|f\|^2_{H^s} \le 2^s (\|f\|_2^2 + |f|^2_{\dot H^s})`
+({forward}`MeasureTheory.Lp.enorm_toBesselPotentialSpace_sq_le`): on the Fourier side
+$`(1 + \|\xi\|^2)^s \le 2^s (1 + \|\xi\|^{2s}) \le 2^s (1 + (2\pi\|\xi\|)^{2s})`. The Sobolev
+embedding of Bessel-potential spaces
+({name}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le`) bounds $`\|f\|_q` by
+$`C \|f\|_{H^s}`.
 -/
 
 public section
@@ -48,7 +54,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 namespace MeasureTheory.Lp
 
 /-- The Bessel weight is at most a multiple of the homogeneous one plus one:
-`(1 + x²)ˢ ≤ 2ˢ (1 + (2πx)^{2s})` for `s ≥ 0` and `x ≥ 0`. -/
+$`(1 + x^2)^s \le 2^s (1 + (2\pi x)^{2s})` for $`s \ge 0` and $`x \ge 0`. -/
 private theorem ofReal_one_add_sq_rpow_le {s : ℝ} (hs : 0 ≤ s) {x : ℝ} (hx : 0 ≤ x) :
     ENNReal.ofReal (1 + x ^ 2) ^ s ≤ 2 ^ s * (1 + ENNReal.ofReal (2 * π * x) ^ (2 * s)) := by
   have hξ : x ≤ 2 * π * x :=
@@ -68,8 +74,8 @@ private theorem ofReal_one_add_sq_rpow_le {s : ℝ} (hs : 0 ≤ s) {x : ℝ} (hx
   rw [ENNReal.one_rpow]
   gcongr
 
-/-- **The `H^s` norm by the `L²` norm and the homogeneous seminorm.** For `s ≥ 0` and
-`f ∈ L²(E, F)` in `H^s`, `‖f‖²_{H^s} ≤ 2ˢ (‖f‖₂² + |f|²_{\dot H^s})`. -/
+/-- *The $`H^s` norm by the $`L^2` norm and the homogeneous seminorm.* For $`s \ge 0` and
+$`f \in L^2(E, F)` in $`H^s`, $`\|f\|^2_{H^s} \le 2^s (\|f\|_2^2 + |f|^2_{\dot H^s})`. -/
 theorem enorm_toBesselPotentialSpace_sq_le {s : ℝ} (hs : 0 ≤ s)
     {f : Lp F 2 (volume : Measure E)} (hf : MemSobolev s 2 (f : 𝓢'(E, F))) :
     ‖hf.toBesselPotentialSpace‖ₑ ^ 2 ≤ 2 ^ s * (‖f‖ₑ ^ 2 + eHomogeneousSobolevNorm f s ^ 2) := by
@@ -102,9 +108,10 @@ theorem enorm_toBesselPotentialSpace_sq_le {s : ℝ} (hs : 0 ≤ s)
         exact ofReal_one_add_sq_rpow_le hs (norm_nonneg ξ)
     _ = _ := by rw [mul_assoc, add_mul, one_mul]
 
-/-- **The Sobolev embedding with the homogeneous seminorm.** Let `E` have dimension `n`, let
-`s > 0` and let `1 / q = 1 / 2 - s / n`. There is `C` such that every `f ∈ L²(E, F)` satisfies
-`‖f‖_q ≤ C (‖f‖₂ + |f|_{\dot H^s})`. For `n = 3` and `s = 1 / 2` this is `H^{1/2} ⊆ L³`. -/
+/-- *The Sobolev embedding with the homogeneous seminorm.* Let {lean}`E` have dimension $`n`, let
+$`s > 0` and let $`1 / q = 1 / 2 - s / n`. There is $`C` such that every $`f \in L^2(E, F)`
+satisfies $`\|f\|_q \le C (\|f\|_2 + |f|_{\dot H^s})`. For $`n = 3` and $`s = 1 / 2` this is
+$`H^{1/2} \subseteq L^3`. -/
 theorem exists_eLpNorm_le_mul_enorm_add_eHomogeneousSobolevNorm {s : ℝ} (hs : 0 < s)
     {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
     (hq : (q : ℝ)⁻¹ = 2⁻¹ - s / Module.finrank ℝ E) :

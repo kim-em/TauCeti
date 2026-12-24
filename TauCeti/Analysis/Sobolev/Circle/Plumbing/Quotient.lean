@@ -11,13 +11,15 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 
+set_option doc.verso true
+
 /-!
 # Pullback on the local rings of plumbed nodes
 
-The ambient Hardy neck map with logarithmic data `p(a,t)` evaluates those data at `(xy,t)`.
+The ambient Hardy neck map with logarithmic data $`p(a,t)` evaluates those data at $`(xy,t)`.
 It induces an isomorphism of ambient holomorphic stalks at the node. For a holomorphic
-smoothing function `σ` vanishing at the central parameter, this isomorphism carries the ideal
-of `XY - b(σ(t),t)` onto the ideal of `xy - σ(t)`, where `b(a,t) = a exp(F₀ + G₀)`.
+smoothing function $`\sigma` vanishing at the central parameter, this isomorphism carries the ideal
+of $`XY - b(\sigma(t),t)` onto the ideal of $`xy - \sigma(t)`, where $`b(a,t) = a \exp(F_0 + G_0)`.
 Consequently it descends to an isomorphism of the quotient local rings, with the actual
 pullback on representatives. This retains the defining ideals, rather than only their
 zero sets, and applies to permanent nodes and to smoothing functions of any vanishing order.
@@ -27,8 +29,8 @@ analytic families.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, §§12–15 (Hardy neck maps).
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, §§12–15 (Hardy neck maps).
 -/
 
 public noncomputable section
@@ -46,7 +48,7 @@ variable {s : ℝ} {A : Type} [NormedAddCommGroup A] [NormedSpace ℂ A]
 variable [CompleteSpace A]
 
 /-- Pullback by ambient neck evaluation, as an automorphism of the holomorphic stalk at the
-node. The smoothing argument of the moving logarithmic data is the ambient product `xy`. -/
+node. The smoothing argument of the moving logarithmic data is the ambient product $`xy`. -/
 def neckEvaluationStalkEquiv (hp : AnalyticAt ℂ p (0, t)) :
     (holomorphicStructureSheaf 𝓘(ℂ, (ℂ × ℂ) × A) ((ℂ × ℂ) × A)).presheaf.stalk (0, t) ≃+*
       (holomorphicStructureSheaf 𝓘(ℂ, (ℂ × ℂ) × A) ((ℂ × ℂ) × A)).presheaf.stalk (0, t) := by
@@ -154,8 +156,8 @@ theorem map_span_neckEvaluationStalkEquiv :
   rw [Ideal.map_span, Set.image_singleton, RingEquiv.coe_toRingHom, heq,
     Ideal.span_singleton_mul_right_unit hunit]
 
-/-- The isomorphism of node quotient local rings induced by the ambient Hardy neck map.
-It is pullback from `XY = b(σ(t),t)` to `xy = σ(t)` and fixes germs from the parameter. -/
+/-- The isomorphism of node quotient local rings induced by the ambient Hardy neck map. It is
+pullback from $`XY = b(\sigma(t),t)` to $`xy = \sigma(t)` and fixes germs from the parameter. -/
 def neckEvaluationQuotientEquiv :
     (holomorphicStructureSheaf 𝓘(ℂ, (ℂ × ℂ) × A) ((ℂ × ℂ) × A)).presheaf.stalk (0, t) ⧸
       Ideal.span {h} ≃+*

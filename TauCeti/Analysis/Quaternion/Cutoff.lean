@@ -9,50 +9,62 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import TauCeti.Analysis.Quaternion.Integral
 public import TauCeti.Analysis.Quaternion.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radial cutoff of the Cauchy–Fueter kernel and its mass
 
-To prove the Cauchy–Fueter formula with the divergence theorem, the pole of the kernel
-`G(q - q₀)` is removed by multiplying the kernel-weighted field `G(q - q₀) * eᵢ * f q` with
-`ψ(‖q - q₀‖ / ε)`, where `ψ = TauCeti.cauchyFueterCutoff` is the smooth monotone cutoff
-`s ↦ Real.smoothTransition (2 * s - 1)`, equal to `0` for `s ≤ 1 / 2` and to `1` for `1 ≤ s`.
-The divergence of the cut-off field is then `G(q - q₀) * (∑ᵢ eᵢ ∂ᵢψ) * f q` plus `ψ` times the
+To prove the Cauchy–Fueter formula with the divergence theorem, the pole of the kernel $`G(q - q_0)`
+is removed by multiplying the kernel-weighted field $`G(q - q_0) \cdot e_i \cdot f(q)` with
+$`\psi(\|q - q_0\| / \varepsilon)`, where {forward_lean}`ψ = TauCeti.cauchyFueterCutoff` is the
+smooth monotone cutoff {lean}`fun s : ℝ ↦ Real.smoothTransition (2 * s - 1)`, equal to $`0` for
+$`s \le 1 / 2` and to $`1` for $`1 \le s`. The divergence of the cut-off field is then
+$`G(q - q_0) \cdot \left(\sum_i e_i \partial_i \psi\right) \cdot f(q)` plus $`\psi` times the
 divergence of the original field. This file defines the first factor as
-`cauchyFueterCutoffDensity`, proves its nonnegativity and annular support, and computes its
-total mass and integrability. It also defines the cut-off field
-`cauchyFueterCutoffField ε q₀ F = ψ(‖q - q₀‖ / ε) • F`, which vanishes near the pole, is
-continuous and differentiable wherever `F` is away from the pole, and satisfies the product
-rule `fderiv_cauchyFueterCutoffField`. For the left kernel-weighted field
-`G(q - q₀) * eᵢ * f q` and the right field `f q * eᵢ * G(q - q₀)`, with `f` left,
-respectively right, Fueter regular away from the pole, the divergence of the cut-off field is
-exactly `cauchyFueterCutoffDensity ε q q₀ • f q`. Both identities are instances of the
-two-sided `sum_fderiv_cauchyFueterCutoffField_mul_mul` for `g * eᵢ * f` with `g` right
-regular and `f` left regular. Neither differentiability of `f` at the pole nor continuity of
-its derivative is needed.
+{forward (full := TauCeti.cauchyFueterCutoffDensity)}`cauchyFueterCutoffDensity`, proves its
+nonnegativity and annular support, and computes its total mass and integrability. It also defines
+the cut-off field
+$`\operatorname{cauchyFueterCutoffField}(\varepsilon, q_0, F) = \psi(\|q - q_0\| / \varepsilon) \cdot F`,
+which vanishes near the pole, is continuous and differentiable wherever $`F` is away from the pole,
+and satisfies the product rule
+{forward (full := TauCeti.fderiv_cauchyFueterCutoffField)}`fderiv_cauchyFueterCutoffField`. For the
+left kernel-weighted field $`G(q - q_0) \cdot e_i \cdot f(q)` and the right field
+$`f(q) \cdot e_i \cdot G(q - q_0)`, with $`f` left, respectively right, Fueter regular away from the
+pole, the divergence of the cut-off field is exactly
+$`\operatorname{cauchyFueterCutoffDensity}(\varepsilon, q, q_0) \cdot f(q)`. Both identities are
+instances of the two-sided
+{forward (full := TauCeti.sum_fderiv_cauchyFueterCutoffField_mul_mul)}`sum_fderiv_cauchyFueterCutoffField_mul_mul`
+for $`g \cdot e_i \cdot f` with $`g` right regular and $`f` left regular. Neither differentiability
+of $`f` at the pole nor continuity of its derivative is needed.
 
-* `Quaternion.hasFDerivAt_cauchyFueterCutoff_norm_sub_div`: `q ↦ ψ(‖q - q₀‖ / ε)` is differentiable
-  everywhere, with gradient `ε⁻¹ ψ'(‖q - q₀‖ / ε) (q - q₀) / ‖q - q₀‖`.
-* `Quaternion.cauchyFueterKernel_mul_sum_fderiv_cauchyFueterCutoff`: hence
-  `G(q - q₀) * ∑ᵢ (∂ᵢψ) eᵢ = ε⁻¹ ψ'(‖q - q₀‖ / ε) ‖q - q₀‖⁻³`, a real density supported on the
-  annulus `ε / 2 ≤ ‖q - q₀‖ ≤ ε`. The mirror
-  `Quaternion.sum_fderiv_cauchyFueterCutoff_mul_cauchyFueterKernel` gives the same density for
-  `(∑ᵢ (∂ᵢψ) eᵢ) * G(q - q₀)`, the factor occurring for the right field `f q * eᵢ * G(q - q₀)`.
-* `Quaternion.integral_cauchyFueterCutoff_density`: the density above has total mass `2π²` for
-  every `ε > 0` and `q₀`, the reciprocal of the normalization `1 / (2π²)` of the
-  Cauchy–Fueter formula. It is computed with the polar formula
-  `TauCeti.Quaternion.integral_fun_norm_dq_sub`, `∫ x, f ‖dq x - q₀‖ = 2π² ∫₀^∞ y³ f y`.
+* {forward}`Quaternion.hasFDerivAt_cauchyFueterCutoff_norm_sub_div`:
+  $`q \mapsto \psi(\|q - q_0\| / \varepsilon)` is differentiable everywhere, with gradient
+  $`\varepsilon^{-1} \psi'(\|q - q_0\| / \varepsilon) (q - q_0) / \|q - q_0\|`.
+* {forward}`Quaternion.cauchyFueterKernel_mul_sum_fderiv_cauchyFueterCutoff`: hence
+  $`G(q - q_0) \cdot \sum_i (\partial_i \psi) e_i = \varepsilon^{-1} \psi'(\|q - q_0\| / \varepsilon) \|q - q_0\|^{-3}`,
+  a real density supported on the annulus $`\varepsilon / 2 \le \|q - q_0\| \le \varepsilon`. The
+  mirror {forward}`Quaternion.sum_fderiv_cauchyFueterCutoff_mul_cauchyFueterKernel` gives the same
+  density for $`\left(\sum_i (\partial_i \psi) e_i\right) \cdot G(q - q_0)`, the factor occurring
+  for the right field $`f(q) \cdot e_i \cdot G(q - q_0)`.
+* {forward}`Quaternion.integral_cauchyFueterCutoff_density`: the density above has total mass
+  $`2\pi^2` for every $`\varepsilon > 0` and $`q_0`, the reciprocal of the normalization
+  $`1 / (2\pi^2)` of the Cauchy–Fueter formula. It is computed with the polar formula
+  {name}`TauCeti.Quaternion.integral_fun_norm_dq_sub`,
+  $`\int f(\|\operatorname{dq}(x) - q_0\|)\, dx = 2\pi^2 \int_0^\infty y^3 f(y)\, dy`.
 
-Integrals over the quaternions are taken on the coordinate space `Fin 4 → ℝ`, read as `ℍ`
-through `dq`, with its product Lebesgue measure; no measure is placed on `ℍ` itself. Radial
-variables are the Euclidean norm of `ℍ`, never the sup norm of the coordinate space.
+Integrals over the quaternions are taken on the coordinate space {lean}`Fin 4 → ℝ`, read as
+$`\mathbb{H}` through {name}`TauCeti.Quaternion.dq`, with its product Lebesgue measure; no measure
+is placed on $`\mathbb{H}` itself. Radial variables are the Euclidean norm of $`\mathbb{H}`, never
+the sup norm of the coordinate space.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Theorem 9, for the Cauchy–Fueter formula
-  with normalization `1 / (2π²)`.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
+  with normalization $`1 / (2\pi^2)`.
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
 -/
 
 public section
@@ -66,8 +78,9 @@ open _root_.TauCeti.Quaternion
 
 /-! ### The cutoff -/
 
-/-- The radial cutoff `s ↦ Real.smoothTransition (2 * s - 1)` used to excise the pole of the
-Cauchy–Fueter kernel: it is `0` for `s ≤ 1 / 2`, `1` for `1 ≤ s`, smooth and monotone. -/
+/-- The radial cutoff {lean}`fun s : ℝ ↦ Real.smoothTransition (2 * s - 1)` used to excise the pole
+of the Cauchy–Fueter kernel: it is $`0` for $`s \le 1 / 2`, $`1` for $`1 \le s`, smooth and
+monotone. -/
 noncomputable def cauchyFueterCutoff (s : ℝ) : ℝ :=
   Real.smoothTransition (2 * s - 1)
 
@@ -108,19 +121,19 @@ theorem contDiff_cauchyFueterCutoff {n : ℕ∞} : ContDiff ℝ n cauchyFueterCu
 theorem differentiable_cauchyFueterCutoff : Differentiable ℝ cauchyFueterCutoff :=
   (contDiff_cauchyFueterCutoff (n := 1)).differentiable one_ne_zero
 
-/-- The derivative of the cutoff vanishes below `1 / 2`, where the cutoff is constantly `0`. -/
+/-- The derivative of the cutoff vanishes below $`1 / 2`, where the cutoff is constantly $`0`. -/
 theorem deriv_cauchyFueterCutoff_of_lt {s : ℝ} (hs : s < 1 / 2) :
     deriv cauchyFueterCutoff s = 0 := by
   rw [Filter.EventuallyEq.deriv_eq (f := fun _ ↦ (0 : ℝ)), deriv_const]
   filter_upwards [Iio_mem_nhds hs] with t ht using cauchyFueterCutoff_of_le (le_of_lt ht)
 
-/-- The derivative of the cutoff vanishes above `1`, where the cutoff is constantly `1`. -/
+/-- The derivative of the cutoff vanishes above $`1`, where the cutoff is constantly $`1`. -/
 theorem deriv_cauchyFueterCutoff_of_one_lt {s : ℝ} (hs : 1 < s) :
     deriv cauchyFueterCutoff s = 0 := by
   rw [Filter.EventuallyEq.deriv_eq (f := fun _ ↦ (1 : ℝ)), deriv_const]
   filter_upwards [Ioi_mem_nhds hs] with t ht using cauchyFueterCutoff_of_one_le (le_of_lt ht)
 
-/-- The cutoff rises from `0` to `1`, so its derivative has total integral `1`. -/
+/-- The cutoff rises from $`0` to $`1`, so its derivative has total integral $`1`. -/
 theorem integral_Ioi_deriv_cauchyFueterCutoff :
     ∫ s in Ioi (0 : ℝ), deriv cauchyFueterCutoff s = 1 := by
   have hlim : Tendsto cauchyFueterCutoff atTop (𝓝 1) :=
@@ -155,7 +168,8 @@ theorem cauchyFueterCutoffDensity_nonneg {ε : ℝ} (hε : 0 < ε) (q q₀ : ℍ
   exact mul_nonneg (mul_nonneg (inv_nonneg.2 hε.le)
     monotone_cauchyFueterCutoff.deriv_nonneg) (inv_nonneg.2 (by positivity))
 
-/-- Outside the closed annulus of radii `ε / 2` and `ε`, the cutoff density vanishes. -/
+/-- Outside the closed annulus of radii $`\varepsilon / 2` and {lean}`ε`, the cutoff density
+vanishes. -/
 theorem cauchyFueterCutoffDensity_eq_zero {ε : ℝ} (hε : 0 < ε) {q q₀ : ℍ}
     (hq : ‖q - q₀‖ < ε / 2 ∨ ε < ‖q - q₀‖) :
     cauchyFueterCutoffDensity ε q q₀ = 0 := by
@@ -169,9 +183,10 @@ theorem cauchyFueterCutoffDensity_eq_zero {ε : ℝ} (hε : 0 < ε) {q q₀ : �
 
 /-! ### The gradient of the cutoff against the kernel -/
 
-/-- The cutoff `q ↦ ψ(‖q - q₀‖ / ε)` is differentiable at every `q`, with gradient
-`ε⁻¹ ψ'(‖q - q₀‖ / ε) (q - q₀) / ‖q - q₀‖`. At the pole both sides vanish, since the cutoff is
-identically `0` near `q₀` (on the ball of radius `ε / 2` when `ε > 0`, everywhere otherwise). -/
+/-- The cutoff $`q \mapsto \psi(\|q - q_0\| / \varepsilon)` is differentiable at every {lean}`q`,
+with gradient $`\varepsilon^{-1} \psi'(\|q - q_0\| / \varepsilon) (q - q_0) / \|q - q_0\|`. At the
+pole both sides vanish, since the cutoff is identically $`0` near {lean}`q₀` (on the ball of radius
+$`\varepsilon / 2` when $`\varepsilon > 0`, everywhere otherwise). -/
 theorem _root_.Quaternion.hasFDerivAt_cauchyFueterCutoff_norm_sub_div (q q₀ : ℍ) (ε : ℝ) :
     HasFDerivAt (fun p ↦ cauchyFueterCutoff (‖p - q₀‖ / ε))
       ((ε⁻¹ * deriv cauchyFueterCutoff (‖q - q₀‖ / ε) / ‖q - q₀‖) • innerSL ℝ (q - q₀)) q := by
@@ -200,10 +215,12 @@ theorem _root_.Quaternion.hasFDerivAt_cauchyFueterCutoff_norm_sub_div (q q₀ : 
     field_simp
 
 /-- The gradient of the cutoff, multiplied on the left by the kernel, is the real density
-`ε⁻¹ ψ'(‖q - q₀‖ / ε) ‖q - q₀‖⁻³`: here `∑ᵢ (∂ᵢψ) eᵢ` runs over the units `eᵢ = 1, i, j, k`,
-and the identity uses `∑ᵢ (∂ᵢψ) eᵢ = ε⁻¹ ψ'(‖r‖ / ε) r / ‖r‖` and `G(r) * r = ‖r‖⁻²` for
-`r = q - q₀`. This is the factor in the divergence of the cut-off kernel-weighted field
-`G(q - q₀) * eᵢ * f q * ψ(‖q - q₀‖ / ε)` that does not involve the derivative of `f`. -/
+$`\varepsilon^{-1} \psi'(\|q - q_0\| / \varepsilon) \|q - q_0\|^{-3}`: here
+$`\sum_i (\partial_i \psi) e_i` runs over the units $`e_i = 1, i, j, k`, and the identity uses
+$`\sum_i (\partial_i \psi) e_i = \varepsilon^{-1} \psi'(\|r\| / \varepsilon) r / \|r\|` and
+$`G(r) \cdot r = \|r\|^{-2}` for $`r = q - q_0`. This is the factor in the divergence of the cut-off
+kernel-weighted field $`G(q - q_0) \cdot e_i \cdot f(q) \cdot \psi(\|q - q_0\| / \varepsilon)` that
+does not involve the derivative of $`f`. -/
 theorem _root_.Quaternion.cauchyFueterKernel_mul_sum_fderiv_cauchyFueterCutoff (q q₀ : ℍ) (ε : ℝ) :
     cauchyFueterKernel q q₀ * ∑ i : Fin 4,
         fderiv ℝ (fun p ↦ cauchyFueterCutoff (‖p - q₀‖ / ε)) q (dq (Pi.single i 1)) •
@@ -218,9 +235,10 @@ theorem _root_.Quaternion.cauchyFueterKernel_mul_sum_fderiv_cauchyFueterCutoff (
   ring
 
 /-- The gradient of the cutoff, multiplied on the right by the kernel, is the same real density
-`ε⁻¹ ψ'(‖q - q₀‖ / ε) ‖q - q₀‖⁻³`, since also `r * G(r) = ‖r‖⁻²`. This is the factor in the
-divergence of the cut-off right kernel-weighted field `f q * eᵢ * G(q - q₀) * ψ(‖q - q₀‖ / ε)`
-that does not involve the derivative of `f`. -/
+$`\varepsilon^{-1} \psi'(\|q - q_0\| / \varepsilon) \|q - q_0\|^{-3}`, since also
+$`r \cdot G(r) = \|r\|^{-2}`. This is the factor in the divergence of the cut-off right
+kernel-weighted field $`f(q) \cdot e_i \cdot G(q - q_0) \cdot \psi(\|q - q_0\| / \varepsilon)` that
+does not involve the derivative of $`f`. -/
 theorem _root_.Quaternion.sum_fderiv_cauchyFueterCutoff_mul_cauchyFueterKernel
     (q q₀ : ℍ) (ε : ℝ) :
     (∑ i : Fin 4,
@@ -237,9 +255,9 @@ theorem _root_.Quaternion.sum_fderiv_cauchyFueterCutoff_mul_cauchyFueterKernel
 
 /-! ### The cut-off field -/
 
-/-- A quaternion field `F` with its pole `q₀` removed by the radial cutoff of radius `ε`.
-It is applied to the left and right kernel-weighted fields `G(q - q₀) * eᵢ * f q` and
-`f q * eᵢ * G(q - q₀)`. -/
+/-- A quaternion field {lean}`F` with its pole {lean}`q₀` removed by the radial cutoff of radius
+{lean}`ε`. It is applied to the left and right kernel-weighted fields
+$`G(q - q_0) \cdot e_i \cdot f(q)` and $`f(q) \cdot e_i \cdot G(q - q_0)`. -/
 noncomputable def cauchyFueterCutoffField (ε : ℝ) (q₀ : ℍ) (F : ℍ → ℍ) (q : ℍ) : ℍ :=
   cauchyFueterCutoff (‖q - q₀‖ / ε) • F q
 
@@ -247,7 +265,7 @@ noncomputable def cauchyFueterCutoffField (ε : ℝ) (q₀ : ℍ) (F : ℍ → �
 theorem cauchyFueterCutoffField_apply (ε : ℝ) (q₀ : ℍ) (F : ℍ → ℍ) (q : ℍ) :
     cauchyFueterCutoffField ε q₀ F q = cauchyFueterCutoff (‖q - q₀‖ / ε) • F q := (rfl)
 
-/-- Inside the excised ball the field vanishes, regardless of `F`. -/
+/-- Inside the excised ball the field vanishes, regardless of {lean}`F`. -/
 theorem cauchyFueterCutoffField_eq_zero {ε : ℝ} {q q₀ : ℍ}
     (hq : ‖q - q₀‖ ≤ ε / 2) (F : ℍ → ℍ) :
     cauchyFueterCutoffField ε q₀ F q = 0 := by
@@ -269,7 +287,7 @@ theorem cauchyFueterCutoffField_of_le {ε : ℝ} (hε : 0 < ε) {q q₀ : ℍ}
   rw [cauchyFueterCutoffField_apply, cauchyFueterCutoff_of_one_le, one_smul]
   exact (le_div_iff₀ hε).2 (by simpa using hq)
 
-/-- Near its pole the cut-off field is identically zero, for an arbitrary `F`. -/
+/-- Near its pole the cut-off field is identically zero, for an arbitrary {lean}`F`. -/
 theorem cauchyFueterCutoffField_eventuallyEq_zero (ε : ℝ) (q₀ : ℍ) (F : ℍ → ℍ) :
     cauchyFueterCutoffField ε q₀ F =ᶠ[𝓝 q₀] 0 := by
   rcases le_or_gt ε 0 with hε | hε
@@ -280,7 +298,7 @@ theorem cauchyFueterCutoffField_eventuallyEq_zero (ε : ℝ) (q₀ : ℍ) (F : �
     exact cauchyFueterCutoffField_eq_zero
       (by simpa only [dist_eq_norm] using (Metric.mem_ball.mp hq).le) F
 
-/-- The cutoff removes any singularity of `F` at the pole: only continuity of `F`
+/-- The cutoff removes any singularity of {lean}`F` at the pole: only continuity of {lean}`F`
 within the given set away from the pole is used. -/
 theorem continuousOn_cauchyFueterCutoffField (ε : ℝ)
     {q₀ : ℍ} {F : ℍ → ℍ} {s : Set ℍ} (hF : ContinuousOn F (s \ {q₀})) :
@@ -293,7 +311,7 @@ theorem continuousOn_cauchyFueterCutoffField (ε : ℝ)
   · exact (_root_.Quaternion.hasFDerivAt_cauchyFueterCutoff_norm_sub_div q q₀ ε).continuousAt
       |>.continuousWithinAt.smul (continuousWithinAt_sdiff_singleton.mp (hF q ⟨hq, hp⟩))
 
-/-- Pointwise differentiability of the cut-off field. No differentiability of `F` is
+/-- Pointwise differentiability of the cut-off field. No differentiability of {lean}`F` is
 needed at the pole. -/
 theorem differentiableAt_cauchyFueterCutoffField (ε : ℝ)
     {q q₀ : ℍ} {F : ℍ → ℍ} (hF : q ≠ q₀ → DifferentiableAt ℝ F q) :
@@ -305,7 +323,7 @@ theorem differentiableAt_cauchyFueterCutoffField (ε : ℝ)
   · exact (_root_.Quaternion.hasFDerivAt_cauchyFueterCutoff_norm_sub_div q q₀ ε)
       |>.differentiableAt.smul (hF hp)
 
-/-- The product rule for the cut-off field. No differentiability of `F` is needed at the
+/-- The product rule for the cut-off field. No differentiability of {lean}`F` is needed at the
 pole, where both sides vanish. -/
 theorem fderiv_cauchyFueterCutoffField (ε : ℝ) {q q₀ : ℍ} {F : ℍ → ℍ}
     (hF : q ≠ q₀ → DifferentiableAt ℝ F q) :
@@ -327,9 +345,10 @@ theorem fderiv_cauchyFueterCutoffField (ε : ℝ) {q q₀ : ℍ} {F : ℍ → �
 
 /-! ### Divergence of the cut-off fields -/
 
-/-- The divergence of the cut-off two-sided field `g * eᵢ * f` is `g * (∑ᵢ (∂ᵢψ) eᵢ) * f`
-when `g` is right and `f` is left Fueter regular away from the pole: the cutoff times
-the divergence of the uncut field vanishes. -/
+/-- The divergence of the cut-off two-sided field $`g \cdot e_i \cdot f` is
+$`g \cdot \left(\sum_i (\partial_i \psi) e_i\right) \cdot f` when {lean}`g` is right and {lean}`f`
+is left Fueter regular away from the pole: the cutoff times the divergence of the uncut field
+vanishes. -/
 theorem sum_fderiv_cauchyFueterCutoffField_mul_mul {ε : ℝ}
     {q q₀ : ℍ} {g f : ℍ → ℍ} (hg : q ≠ q₀ → RightFueterAt g q)
     (hf : q ≠ q₀ → LeftFueterAt f q) :
@@ -378,10 +397,11 @@ theorem sum_fderiv_cauchyFueterCutoffField_right {ε : ℝ}
 
 /-! ### The mass of the cutoff density -/
 
-/-- The mass of the cutoff density: for every `ε > 0` and every pole `q₀`, the integral of
-`ε⁻¹ ψ'(‖dq x - q₀‖ / ε) ‖dq x - q₀‖⁻³` over the coordinate space is `2π²`, where
-`ψ = cauchyFueterCutoff`. This is the reciprocal of the normalization of the Cauchy–Fueter
-formula. -/
+/-- The mass of the cutoff density: for every $`\varepsilon > 0` and every pole {lean}`q₀`, the
+integral of
+$`\varepsilon^{-1} \psi'(\|\operatorname{dq}(x) - q_0\| / \varepsilon) \|\operatorname{dq}(x) - q_0\|^{-3}`
+over the coordinate space is $`2\pi^2`, where {forward_lean}`ψ = cauchyFueterCutoff`. This is the
+reciprocal of the normalization of the Cauchy–Fueter formula. -/
 theorem _root_.Quaternion.integral_cauchyFueterCutoff_density (q₀ : ℍ) {ε : ℝ} (hε : 0 < ε) :
     ∫ x : Fin 4 → ℝ, cauchyFueterCutoffDensity ε (dq x) q₀ = 2 * π ^ 2 := by
   simp only [cauchyFueterCutoffDensity_apply]

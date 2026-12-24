@@ -8,24 +8,29 @@ module
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import TauCeti.Analysis.Semigroups.Group.MeanErgodic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Wiener
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral atomic-mass identity for unitary C₀-groups
 
-When `U` is a unitary C₀-group on a complete complex Hilbert space `H` and `σ` is a finite Borel
-measure on `ℝ` representing `t ↦ ⟪v, U t v⟫_ℂ` as `charFun σ`, combining the twisted mean ergodic
-theorem (`IsUnitary.tendsto_twistedAverage_starProjection`) with atomic-mass inversion for
-characteristic functions (`TauCeti.tendsto_average_cexp_mul_charFun`) identifies the squared
-norm of the eigenprojection onto `U.eigenspace hU.isComplexLinear ω` as the spectral atomic mass
-`σ.real {ω}`.
+When $`U` is a unitary C₀-group on a complete complex Hilbert space $`H` and $`\sigma` is a finite
+Borel measure on $`\mathbb{R}` representing $`t \mapsto \langle v, U(t, v) \rangle_{\mathbb{C}}` as
+$`\operatorname{charFun}(\sigma)`, combining the twisted mean ergodic theorem
+({name (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_twistedAverage_starProjection)}`IsUnitary.tendsto_twistedAverage_starProjection`)
+with atomic-mass inversion for characteristic functions
+({name}`TauCeti.tendsto_average_cexp_mul_charFun`) identifies the squared norm of the
+eigenprojection onto the eigenspace of $`U` at the frequency $`\omega` as the spectral atomic mass
+$`\sigma(\{\omega\})` (as a real number).
 
 ## Main results
 
-* `IsUnitary.norm_starProjection_eigenspace_sq_eq_measureReal_singleton`:
-  `‖(U.eigenspace hU.isComplexLinear ω).starProjection v‖ ^ 2 = σ.real {ω}`.
-* `IsUnitary.exists_tendsto_twistedAverage`: existence of the twisted mean ergodic limit `w`
-  at frequency `a` (`ω = 2πa`) together with its eigenfunction, orthogonality, and spectral
-  atomic-mass properties.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.norm_starProjection_eigenspace_sq_eq_measureReal_singleton)}`IsUnitary.norm_starProjection_eigenspace_sq_eq_measureReal_singleton`:
+  $`\lVert \operatorname{starProjection}(\operatorname{eigenspace}(U, \omega))(v) \rVert^2 = \sigma(\{\omega\})`.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.exists_tendsto_twistedAverage)}`IsUnitary.exists_tendsto_twistedAverage`:
+  existence of the twisted mean ergodic limit $`w` at frequency $`a` ($`\omega = 2\pi a`) together
+  with its eigenfunction, orthogonality, and spectral atomic-mass properties.
 -/
 
 public section
@@ -42,10 +47,12 @@ namespace IsUnitary
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 variable {U : StronglyContinuousGroup H}
 
-/-- **Spectral atomic-mass identity.** For a unitary C₀-group `U` on a complete complex Hilbert
-space `H`, an angular frequency `ω : ℝ`, a vector `v : H`, and any finite Borel measure `σ` on `ℝ`
-representing `t ↦ ⟪v, U t v⟫_ℂ` as `charFun σ`, the squared norm of the orthogonal projection of
-`v` onto `U.eigenspace hU.isComplexLinear ω` equals `σ.real {ω}`. -/
+/-- *Spectral atomic-mass identity.* For a unitary C₀-group {lean}`U` on a complete complex Hilbert
+space {lean}`H`, an angular frequency $`\omega : \mathbb{R}`, a vector $`v : H`, and any finite
+Borel measure {lean}`σ` on $`\mathbb{R}` representing
+$`t \mapsto \langle v, U(t, v) \rangle_{\mathbb{C}}` as {lean}`charFun σ`, the squared norm of the
+orthogonal projection of {lean}`v` onto {lean}`U.eigenspace hU.isComplexLinear ω` equals
+{lean}`σ.real {ω}`. -/
 theorem norm_starProjection_eigenspace_sq_eq_measureReal_singleton [CompleteSpace H]
     (hU : U.IsUnitary) (ω : ℝ) (v : H) {σ : Measure ℝ} [IsFiniteMeasure σ]
     (hσ : ∀ t : ℝ, ⟪v, U t v⟫_ℂ = charFun σ t) :
@@ -79,13 +86,15 @@ theorem norm_starProjection_eigenspace_sq_eq_measureReal_singleton [CompleteSpac
   simpa [P, ← Submodule.inner_starProjection_left_eq_right,
     Submodule.re_inner_starProjection_eq_normSq] using hre
 
-/-- **Continuous-time twisted mean ergodic theorem with spectral atomic mass.** For a unitary
-C₀-group `U` on a complete complex Hilbert space `H`, a frequency `a : ℝ`, and `v : H`, the
-twisted time averages `(T⁻¹ : ℂ) • ∫ t in (0 : ℝ)..T, exp (-(2 * π * a * t * I)) • U t v`
-converge in norm as `T → ∞` to a vector `w` satisfying `U t w = exp (2 * π * a * t * I) • w` for
-all `t`, orthogonal to `v - w` against every vector with the same eigenvalue behavior, and
-satisfying `‖w‖ ^ 2 = σ.real {2 * π * a}` for every finite Borel measure `σ` with
-`⟪v, U t v⟫_ℂ = charFun σ t`. -/
+/-- *Continuous-time twisted mean ergodic theorem with spectral atomic mass.* For a unitary C₀-group
+{lean}`U` on a complete complex Hilbert space {lean}`H`, a frequency $`a : \mathbb{R}`, and
+$`v : H`, the twisted time averages
+$`T^{-1} \int_0^T \exp(-(2 \pi a t I)) \cdot U(t, v) \, dt` converge in norm as
+$`T \to \infty` to a vector $`w` satisfying
+$`U(t, w) = \exp(2 \cdot \pi \cdot a \cdot t \cdot I) \cdot w` for all $`t`, orthogonal to $`v - w`
+against every vector with the same eigenvalue behavior, and satisfying
+$`\lVert w \rVert^2 = \sigma(\{2 \pi a\})` for every finite Borel measure $`\sigma` with
+$`\langle v, U(t, v) \rangle_{\mathbb{C}} = \operatorname{charFun}(\sigma)(t)`. -/
 theorem exists_tendsto_twistedAverage [CompleteSpace H] (hU : U.IsUnitary) (a : ℝ) (v : H) :
     ∃ w : H, (∀ t : ℝ, U t w = Complex.exp (2 * Real.pi * a * t * Complex.I) • w) ∧
       (∀ u : H, (∀ t : ℝ, U t u = Complex.exp (2 * Real.pi * a * t * Complex.I) • u) →

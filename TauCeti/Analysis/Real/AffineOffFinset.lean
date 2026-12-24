@@ -16,36 +16,45 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import TauCeti.Order.Interval.Finset.Basic
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on the line that are affine off a finite set
 
-A function `g : ℝ → ℝ` is *affine off* a finite set `s` when it agrees with an affine function
-`x ↦ c * x + e` on every open interval containing no point of `s`. The values of `g` at the
-points of `s` are unconstrained, and continuity is not assumed. The `s.card + 1` open intervals
-cut out by `s` carry the affine pieces of `g`, so `s.card + 1` bounds their number.
+A function $`g : \mathbb{R} \to \mathbb{R}` is _affine off_ a finite set $`s` when it agrees with an
+affine function $`x \mapsto c \cdot x + e` on every open interval containing no point of $`s`. The
+values of $`g` at the points of $`s` are unconstrained, and continuity is not assumed. The
+{forward_lean (ns := TauCeti)}`(s : Finset ℝ).card + 1` open intervals cut out by $`s` carry the
+affine pieces of $`g`, so {forward_lean (ns := TauCeti)}`(s : Finset ℝ).card + 1` bounds their
+number.
 
-This is the univariate notion of affine pieces used to count the pieces of ReLU networks on `ℝ`
-(Arora, Basu, Mianjy and Mukherjee, *Understanding Deep Neural Networks with Rectified Linear
-Units*, Lemma D.5; Telgarsky, *Deep learning theory lecture notes*, Lemma 5.1). Linear
-combinations do not create breakpoints, and the rectifier `t ↦ max 0 t` creates at most one in
-each of the `s.card + 1` intervals cut out by `s`.
+This is the univariate notion of affine pieces used to count the pieces of ReLU networks on
+$`\mathbb{R}` (Arora, Basu, Mianjy and Mukherjee, *Understanding Deep Neural Networks with Rectified
+Linear Units*, Lemma D.5; Telgarsky, _Deep learning theory lecture notes_, Lemma 5.1). Linear
+combinations do not create breakpoints, and the rectifier $`t \mapsto \max 0 t` creates at most one
+in each of the {forward_lean (ns := TauCeti)}`(s : Finset ℝ).card + 1` intervals cut out by $`s`.
 
-The predicate `TauCeti.AffineOffFinset g s`, its monotonicity in `s` and its characterization
-for `s = ∅` are in `TauCeti.Analysis.NeuralNetwork.ReLU.Breakpoints`; this file restates it
-pointwise and adds the closure and rectifier lemmas.
+The predicate {forward_lean}`TauCeti.AffineOffFinset g s`, its monotonicity in $`s` and its
+characterization for $`s = \emptyset` are in
+{module}`TauCeti.Analysis.NeuralNetwork.ReLU.Breakpoints`; this file restates it pointwise and adds
+the closure and rectifier lemmas.
 
 ## Main statements
 
-* `TauCeti.affineOffFinset_iff_forall_notMem`: the predicate read pointwise.
-* `TauCeti.AffineOffFinset.add`, `TauCeti.AffineOffFinset.const_mul`,
-  `TauCeti.AffineOffFinset.sum`: linear combinations keep the union of the breakpoints.
-* `TauCeti.AffineOffFinset.exists_card_le_nonneg_or_nonpos`: adding at most `s.card + 1` zeros
-  of `g` to `s` cuts the line into intervals on each of which `g` has a constant sign.
-* `TauCeti.AffineOffFinset.exists_card_le_max_zero`: `x ↦ max 0 (g x)` is affine off `s`
-  together with at most `s.card + 1` zeros of `g`.
-* `TauCeti.AffineOffFinset.exists_eq_mul_add_add_sum_mul_max_zero`: a continuous function affine
-  off `s` is an affine function plus a combination of the units `x ↦ max 0 (a - x)`, `a ∈ s`.
+* {forward}`TauCeti.affineOffFinset_iff_forall_notMem`: the predicate read pointwise.
+* {forward}`TauCeti.AffineOffFinset.add`, {forward}`TauCeti.AffineOffFinset.const_mul`,
+  {forward}`TauCeti.AffineOffFinset.sum`: linear combinations keep the union of the breakpoints.
+* {forward}`TauCeti.AffineOffFinset.exists_card_le_nonneg_or_nonpos`: adding at most
+  {forward_lean (ns := TauCeti)}`(s : Finset ℝ).card + 1` zeros of $`g` to $`s` cuts the line into
+  intervals on each of which $`g` has a constant sign.
+* {forward}`TauCeti.AffineOffFinset.exists_card_le_max_zero`: $`x \mapsto \max 0 (g x)` is affine
+  off $`s` together with at most {forward_lean (ns := TauCeti)}`(s : Finset ℝ).card + 1` zeros of
+  $`g`.
+* {forward}`TauCeti.AffineOffFinset.exists_eq_mul_add_add_sum_mul_max_zero`: a continuous function
+  affine off $`s` is an affine function plus a combination of the units $`x \mapsto \max 0 (a - x)`,
+  $`a \in s`.
 -/
 
 public section
@@ -56,8 +65,8 @@ namespace TauCeti
 
 variable {g h : ℝ → ℝ} {s t : Finset ℝ}
 
-/-- `AffineOffFinset` read pointwise: on every open interval containing no point of `s`, `g`
-agrees with some affine function `x ↦ c * x + e`. -/
+/-- {name}`AffineOffFinset` read pointwise: on every open interval containing no point of {lean}`s`,
+{lean}`g` agrees with some affine function $`x \mapsto c \cdot x + e`. -/
 theorem affineOffFinset_iff_forall_notMem :
     AffineOffFinset g s ↔
       ∀ a b : ℝ, (∀ z ∈ s, z ∉ Ioo a b) → ∃ c e : ℝ, ∀ x ∈ Ioo a b, g x = c * x + e := by
@@ -77,33 +86,35 @@ theorem AffineOffFinset.exists_eq_mul_add (hg : AffineOffFinset g s) {a b : ℝ}
 @[simp] theorem affineOffFinset_const (e : ℝ) (s : Finset ℝ) : AffineOffFinset (fun _ => e) s :=
   affineOffFinset_iff_forall_notMem.2 fun _ _ _ => ⟨0, e, fun x _ => by simp⟩
 
-/-- The sum of a function affine off `s` and one affine off `t` is affine off `s ∪ t`. -/
+/-- The sum of a function affine off {lean}`s` and one affine off {lean}`t` is affine off
+$`s \cup t`. -/
 theorem AffineOffFinset.add (hg : AffineOffFinset g s) (hh : AffineOffFinset h t) :
     AffineOffFinset (fun x => g x + h x) (s ∪ t) := by
   simpa using hg.mul_add_mul hh 1 1
 
-/-- A constant multiple of a function affine off `s` is affine off `s`. -/
+/-- A constant multiple of a function affine off {lean}`s` is affine off {lean}`s`. -/
 theorem AffineOffFinset.const_mul (hg : AffineOffFinset g s) (r : ℝ) :
     AffineOffFinset (fun x => r * g x) s := by
   refine affineOffFinset_iff_forall_notMem.2 fun a b hab => ?_
   obtain ⟨c, e, hce⟩ := hg.exists_eq_mul_add hab
   exact ⟨r * c, r * e, fun x hx => by simp only [hce x hx]; ring⟩
 
-/-- Adding a constant to a function affine off `s` keeps it affine off `s`. -/
+/-- Adding a constant to a function affine off {lean}`s` keeps it affine off {lean}`s`. -/
 theorem AffineOffFinset.add_const (hg : AffineOffFinset g s) (r : ℝ) :
     AffineOffFinset (fun x => g x + r) s := by
   simpa using hg.add (affineOffFinset_const r s)
 
-/-- The negative of a function affine off `s` is affine off `s`. -/
+/-- The negative of a function affine off {lean}`s` is affine off {lean}`s`. -/
 theorem AffineOffFinset.neg (hg : AffineOffFinset g s) : AffineOffFinset (fun x => -g x) s := by
   simpa using hg.const_mul (-1)
 
-/-- The difference of a function affine off `s` and one affine off `t` is affine off `s ∪ t`. -/
+/-- The difference of a function affine off {lean}`s` and one affine off {lean}`t` is affine off
+$`s \cup t`. -/
 theorem AffineOffFinset.sub (hg : AffineOffFinset g s) (hh : AffineOffFinset h t) :
     AffineOffFinset (fun x => g x - h x) (s ∪ t) := by
   simpa [sub_eq_add_neg] using hg.add hh.neg
 
-/-- A finite sum of functions affine off a common set `s` is affine off `s`. -/
+/-- A finite sum of functions affine off a common set {lean}`s` is affine off {lean}`s`. -/
 theorem AffineOffFinset.sum {ι : Type*} (u : Finset ι) {g : ι → ℝ → ℝ}
     (hg : ∀ i ∈ u, AffineOffFinset (g i) s) : AffineOffFinset (fun x => ∑ i ∈ u, g i x) s := by
   classical
@@ -114,13 +125,14 @@ theorem AffineOffFinset.sum {ι : Type*} (u : Finset ι) {g : ι → ℝ → ℝ
     simpa using (hg i (Finset.mem_insert_self i u)).add
       (ih fun j hj => hg j (Finset.mem_insert_of_mem hj))
 
-/-- The zeros of `g` off `s` at which `g` does not vanish identically nearby. On an interval
-avoiding `s` where `g` is affine, such a zero is a zero of a nonconstant affine function. -/
+/-- The zeros of {lean}`g` off {lean}`s` at which {lean}`g` does not vanish identically nearby. On
+an interval avoiding {lean}`s` where {lean}`g` is affine, such a zero is a zero of a nonconstant
+affine function. -/
 private def signChanges (g : ℝ → ℝ) (s : Finset ℝ) : Set ℝ :=
   {z | z ∉ s ∧ g z = 0 ∧ ∀ a b, z ∈ Ioo a b → ∃ x ∈ Ioo a b, g x ≠ 0}
 
-/-- Two sign changes of a function affine off `s` are separated by a point of `s`: the number of
-points of `s` below a sign change determines it. -/
+/-- Two sign changes of a function affine off {lean}`s` are separated by a point of {lean}`s`: the
+number of points of {lean}`s` below a sign change determines it. -/
 private theorem injOn_card_filter_lt_signChanges (hg : AffineOffFinset g s) :
     InjOn (fun z => (s.filter (· < z)).card) (signChanges g s) := by
   -- Two distinct sign changes `z₁ < z₂` with no point of `s` between them lie in an interval
@@ -152,13 +164,13 @@ private theorem injOn_card_filter_lt_signChanges (hg : AffineOffFinset g s) :
   simp only [hc, zero_mul, zero_add] at h₁ ⊢
   exact h₁
 
-/-- A function affine off `s` has at most `s.card + 1` sign changes. -/
+/-- A function affine off {lean}`s` has at most {lean}`s.card + 1` sign changes. -/
 private theorem finite_signChanges (hg : AffineOffFinset g s) : (signChanges g s).Finite :=
   Finite.of_injOn (fun _ _ => Finset.mem_coe.2 (Finset.mem_range.2 (Nat.lt_succ_of_le
     (Finset.card_filter_le s _)))) (injOn_card_filter_lt_signChanges hg)
     (Finset.range (s.card + 1)).finite_toSet
 
-/-- On an open interval avoiding `s` and the sign changes, `g` has a constant sign. -/
+/-- On an open interval avoiding {lean}`s` and the sign changes, {lean}`g` has a constant sign. -/
 private theorem nonneg_or_nonpos_of_forall_notMem (hg : AffineOffFinset g s) {a b : ℝ}
     (hs : ∀ z ∈ s, z ∉ Ioo a b) (hZ : ∀ z ∈ signChanges g s, z ∉ Ioo a b) :
     (∀ x ∈ Ioo a b, 0 ≤ g x) ∨ ∀ x ∈ Ioo a b, g x ≤ 0 := by
@@ -195,8 +207,9 @@ private theorem nonneg_or_nonpos_of_forall_notMem (hg : AffineOffFinset g s) {a 
   · exact hc h
   · linarith [max_lt hmem.1 h'.1]
 
-/-- If `g` is affine off `s`, then adding at most `s.card + 1` zeros of `g` to `s` cuts the line
-into open intervals on each of which `g` is nonnegative or nonpositive. -/
+/-- If {lean}`g` is affine off {lean}`s`, then adding at most {lean}`s.card + 1` zeros of {lean}`g`
+to {lean}`s` cuts the line into open intervals on each of which {lean}`g` is nonnegative or
+nonpositive. -/
 theorem AffineOffFinset.exists_card_le_nonneg_or_nonpos (hg : AffineOffFinset g s) :
     ∃ u : Finset ℝ, u.card ≤ s.card + 1 ∧ (∀ z ∈ u, g z = 0) ∧
       ∀ a b : ℝ, (∀ z ∈ s ∪ u, z ∉ Ioo a b) →
@@ -210,8 +223,8 @@ theorem AffineOffFinset.exists_card_le_nonneg_or_nonpos (hg : AffineOffFinset g 
       (fun z hz => hab z (Finset.mem_union_left _ hz))
       (fun z hz => hab z (Finset.mem_union_right _ ((hfin.mem_toFinset).2 hz)))
 
-/-- If `g` is affine off `s`, then `x ↦ max 0 (g x)` is affine off `s` together with at most
-`s.card + 1` zeros of `g`. -/
+/-- If {lean}`g` is affine off {lean}`s`, then $`x \mapsto \max 0 (g x)` is affine off {lean}`s`
+together with at most {lean}`s.card + 1` zeros of {lean}`g`. -/
 theorem AffineOffFinset.exists_card_le_max_zero (hg : AffineOffFinset g s) :
     ∃ u : Finset ℝ, u.card ≤ s.card + 1 ∧ (∀ z ∈ u, g z = 0) ∧
       AffineOffFinset (fun x => max 0 (g x)) (s ∪ u) := by
@@ -222,7 +235,7 @@ theorem AffineOffFinset.exists_card_le_max_zero (hg : AffineOffFinset g s) :
   · exact ⟨c, e, fun x hx => by rw [max_eq_right (h x hx), hce x hx]⟩
   · exact ⟨0, 0, fun x hx => by rw [max_eq_left (h x hx)]; ring⟩
 
-/-- The absolute value is affine off `{0}`. -/
+/-- The absolute value is affine off {lean}`({0} : Finset ℝ)`. -/
 theorem affineOffFinset_abs : AffineOffFinset (fun x => |x|) {0} := by
   refine affineOffFinset_iff_forall_notMem.2 fun a b hab => ?_
   simp only [Finset.mem_singleton, forall_eq, mem_Ioo, not_and, not_lt] at hab
@@ -231,7 +244,7 @@ theorem affineOffFinset_abs : AffineOffFinset (fun x => |x|) {0} := by
   · exact ⟨-1, 0, fun x hx => by
       rw [abs_of_neg (hx.2.trans_le (hab (not_le.1 ha)))]; ring⟩
 
-/-- The absolute value is not affine off `∅`. -/
+/-- The absolute value is not affine off {lean}`(∅ : Finset ℝ)`. -/
 theorem not_affineOffFinset_abs_empty : ¬ AffineOffFinset (fun x => |x|) ∅ := by
   rw [affineOffFinset_empty_iff]
   rintro ⟨c, e, h⟩
@@ -241,7 +254,7 @@ theorem not_affineOffFinset_abs_empty : ¬ AffineOffFinset (fun x => |x|) ∅ :=
   norm_num at h₀ h₁ h₂
   linarith
 
-/-- The rectified unit `x ↦ max 0 (a - x)` is affine off `{a}`. -/
+/-- The rectified unit $`x \mapsto \max 0 (a - x)` is affine off {lean}`({a} : Finset ℝ)`. -/
 theorem affineOffFinset_max_zero_sub (a : ℝ) : AffineOffFinset (fun x => max 0 (a - x)) {a} := by
   refine affineOffFinset_iff.2 fun u v huv => ?_
   have ha : a ∉ Ioo u v := fun ha => disjoint_left.1 huv ha (by simp)
@@ -252,8 +265,8 @@ theorem affineOffFinset_max_zero_sub (a : ℝ) : AffineOffFinset (fun x => max 0
     simp only [max_eq_right (sub_nonneg.2 (hx.2.le.trans hva))]
     ring
 
-/-- At the least point `a` of its breakpoint set, the bend of a continuous function affine off
-`insert a s` is straightened by adding a multiple of `x ↦ max 0 (a - x)`. -/
+/-- At the least point {lean}`a` of its breakpoint set, the bend of a continuous function affine off
+{lean}`insert a s` is straightened by adding a multiple of $`x \mapsto \max 0 (a - x)`. -/
 private theorem AffineOffFinset.exists_add_mul_max_zero_sub {a : ℝ}
     (hg : AffineOffFinset g (insert a s)) (hc : Continuous g) (has : ∀ b ∈ s, a < b) :
     ∃ k : ℝ, AffineOffFinset (fun x => g x + k * max 0 (a - x)) s := by
@@ -298,14 +311,15 @@ private theorem AffineOffFinset.exists_add_mul_max_zero_sub {a : ℝ}
     · exact disjoint_left.1 huv hx hxs
     · exact hav hx
 
-/-- A continuous function on `ℝ` that is affine off `s` is an affine function plus a combination
-of the rectified units `x ↦ max 0 (a - x)` placed at the points `a` of `s`. The unit at `a` turns
-off to the right of `a`, and its coefficient is the change of slope of `g` at `a`.
+/-- A continuous function on $`\mathbb{R}` that is affine off {lean}`s` is an affine function plus a
+combination of the rectified units $`x \mapsto \max 0 (a - x)` placed at the points $`a` of
+{lean}`s`. The unit at $`a` turns off to the right of $`a`, and its coefficient is the change of
+slope of {lean}`g` at $`a`.
 
 This is the representation behind the one-hidden-layer networks of Arora, Basu, Mianjy and
-Mukherjee, *Understanding Deep Neural Networks with Rectified Linear Units*, Theorem 2.2. Both
-hypotheses are needed: the Heaviside function `x ↦ if 0 ≤ x then 1 else 0` is affine off `{0}`,
-but it is discontinuous, so it is no such combination. -/
+Mukherjee, _Understanding Deep Neural Networks with Rectified Linear Units_, Theorem 2.2. Both
+hypotheses are needed: the Heaviside function {lean}`fun x : ℝ ↦ if 0 ≤ x then (1 : ℝ) else 0` is
+affine off {lean}`({0} : Finset ℝ)`, but it is discontinuous, so it is no such combination. -/
 theorem AffineOffFinset.exists_eq_mul_add_add_sum_mul_max_zero (hg : AffineOffFinset g s)
     (hc : Continuous g) :
     ∃ c e : ℝ, ∃ t : ℝ → ℝ, ∀ x, g x = c * x + e + ∑ a ∈ s, t a * max 0 (a - x) := by

@@ -19,56 +19,65 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 import TauCeti.Analysis.Sobolev.BesselPotential.OrderInterpolation
 import TauCeti.Analysis.Sobolev.BesselPotential.SobolevEmbedding
 import TauCeti.MeasureTheory.Function.Lp.Operator.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Rellich theorem for Bessel-potential spaces `H^{s,p}`
+# The Rellich theorem for Bessel-potential spaces $`H^{s,p}`
 
-Let `E` be a finite-dimensional real inner product space, `F` a finite-dimensional complex inner
-product space and `1 < p < ∞`. For a Schwartz function `φ` and real orders
-`r < s`, multiplication by `φ` followed by the inclusion `H^{s,p} ⊆ H^{r,p}` is a **compact
-operator** `H^{s,p}(E, F) → H^{r,p}(E, F)` between Mathlib's Bessel-potential spaces
-(`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLMOfOneLt`). So a bounded subset
-of `H^{s,p}` whose elements satisfy `φ u = u`, for instance because they are supported in a fixed
-compact set on a neighbourhood of which `φ = 1`, has compact closure in `H^{r,p}`
-(`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLMOfOneLt_eq`). This is the
-Rellich theorem for a common compact support on the `Lᵖ` Sobolev scale; for `p = 2` it is
-`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`, proved there on the Fourier
-side, which is not available for `p ≠ 2`. Multiplication by `φ` is the bounded operator
-`BesselPotentialSpace.smulLeftCLMOfOneLt` on `H^{s,p}`, for every real `s`.
+Let $`E` be a finite-dimensional real inner product space, $`F` a finite-dimensional complex inner
+product space and $`1 < p < \infty`. For a Schwartz function $`\varphi` and real orders $`r < s`,
+multiplication by $`\varphi` followed by the inclusion $`H^{s,p} \subseteq H^{r,p}` is a *compact
+operator* $`H^{s,p}(E, F) \to H^{r,p}(E, F)` between Mathlib's Bessel-potential spaces
+({forward}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLMOfOneLt`). So a bounded
+subset of $`H^{s,p}` whose elements satisfy $`\varphi u = u`, for instance because they are
+supported in a fixed compact set on a neighbourhood of which $`\varphi = 1`, has compact closure in
+$`H^{r,p}`
+({forward}`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLMOfOneLt_eq`). This
+is the Rellich theorem for a common compact support on the $`L^p` Sobolev scale; for $`p = 2` it is
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic")}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`,
+proved there on the Fourier side, which is not available for $`p \ne 2`. Multiplication by
+$`\varphi` is the bounded operator {name}`BesselPotentialSpace.smulLeftCLMOfOneLt` on $`H^{s,p}`,
+for every real $`s`.
 
 ## The argument
 
-* **Order `0`.** For `r < 0`, the Bessel potential `J^r` is convolution with the integrable Bessel
-  kernel `G_{-r}` (`TemperedDistribution.besselPotential_neg_toTemperedDistribution_apply`), so in
-  the `Lᵖ` coordinates `u ↦ J^s u` of the two spaces the operator `u ↦ φ u` from `H^{0,p}` to
-  `H^{r,p}` is the integral operator `w ↦ G_{-r} ⋆ (φ w)` with kernel `G_{-r} (x - y) φ y`. If
-  `gₙ` are continuous compactly supported functions tending to `G_{-r}` in `L¹` and `χₙ` are
-  continuous compactly supported cutoffs with `χₙ φ → φ` uniformly, the kernels
-  `gₙ (x - y) χₙ(y) φ y` are continuous and compactly supported, so they give compact operators
-  (`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`), and by Schur's test they
-  converge to the given one in operator norm
-  (`TauCeti.isCompactOperator_integralOperatorLp_convMulKernel_of_tendsto`).
-* **Orders `2k`.** The Bessel potential `J² = 1 - (2π)⁻² Δ` commutes with `φ` up to lower order
-  terms whose coefficients are again Schwartz functions:
-  `J² (φ u) = φ J² u - (2π)⁻² ∑ᵢ (∂ᵢ² φ u + 2 ∂ᵢ φ ∂ᵢ u)` and
-  `φ J² w = J² (φ w) + (2π)⁻² ∑ᵢ (2 ∂ᵢ (∂ᵢ φ w) - ∂ᵢ² φ w)`, for an orthonormal basis of `E`
-  (`TemperedDistribution.besselPotential_two_smulLeftCLM`,
-  `TemperedDistribution.smulLeftCLM_besselPotential_two`).
-  The first identity moves compactness from the order `t` to `t + 2`, the second to `t - 2`, for
-  all multipliers at once, since `J²` is an isomorphism `H^{t + 2,p} ≃ H^{t,p}`.
-* **All real orders.** If `2k ≤ s`, the operator into `H^{r,p}` factors through the even order
-  `2k` when `r < 2k`. For `2k ≤ r < s` it is compact into `H^{2k - 1,p}`, and the complex
-  interpolation `[H^{2k - 1,p}, H^{s,p}]_θ = H^{r,p}` gives the bound
-  `‖v‖_{H^{r,p}} ≤ C ‖v‖_{H^{2k - 1,p}} ^ (1 - θ) ‖v‖_{H^{s,p}} ^ θ` with `θ < 1`
-  (`BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_inclusion_rpow_mul_norm_rpow`), which
-  turns compactness into `H^{2k - 1,p}` into compactness into `H^{r,p}`
-  (`IsCompactOperator.of_norm_le_mul_rpow_mul_rpow`).
+* *Order $`0`.* For $`r < 0`, the Bessel potential $`J^r` is convolution with the integrable Bessel
+  kernel $`G_{-r}` ({name}`TemperedDistribution.besselPotential_neg_toTemperedDistribution_apply`),
+  so in the $`L^p` coordinates $`u \mapsto J^s u` of the two spaces the operator
+  $`u \mapsto \varphi u` from $`H^{0,p}` to $`H^{r,p}` is the integral operator
+  $`w \mapsto G_{-r} \star (\varphi w)` with kernel $`G_{-r} (x - y) \varphi y`. If $`g_n` are
+  continuous compactly supported functions tending to $`G_{-r}` in $`L^1` and $`\chi_n` are
+  continuous compactly supported cutoffs with $`\chi_n \varphi \to \varphi` uniformly, the kernels
+  $`g_n (x - y) \chi_n(y) \varphi y` are continuous and compactly supported, so they give compact
+  operators
+  ({name (scope := "TauCeti.MeasureTheory.Function.Lp.Operator.Compact")}`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`),
+  and by Schur's test they converge to the given one in operator norm
+  ({name}`TauCeti.isCompactOperator_integralOperatorLp_convMulKernel_of_tendsto`).
+* *Orders $`2k`.* The Bessel potential $`J^2 = 1 - (2\pi)^{-2} \Delta` commutes with $`\varphi` up
+  to lower order terms whose coefficients are again Schwartz functions:
+  $`J^2 (\varphi u) = \varphi J^2 u - (2\pi)^{-2} \sum_i (\partial_i^2 \varphi \, u + 2 \partial_i \varphi \, \partial_i u)`
+  and
+  $`\varphi J^2 w = J^2 (\varphi w) + (2\pi)^{-2} \sum_i (2 \partial_i (\partial_i \varphi \, w) - \partial_i^2 \varphi \, w)`,
+  for an orthonormal basis of $`E` ({name}`TemperedDistribution.besselPotential_two_smulLeftCLM`,
+  {name}`TemperedDistribution.smulLeftCLM_besselPotential_two`). The first identity moves
+  compactness from the order $`t` to $`t + 2`, the second to $`t - 2`, for all multipliers at once,
+  since $`J^2` is an isomorphism $`H^{t + 2,p} \simeq H^{t,p}`.
+* *All real orders.* If $`2k \le s`, the operator into $`H^{r,p}` factors through the even order
+  $`2k` when $`r < 2k`. For $`2k \le r < s` it is compact into $`H^{2k - 1,p}`, and the complex
+  interpolation $`[H^{2k - 1,p}, H^{s,p}]_{\theta} = H^{r,p}` gives the bound
+  $`\|v\|_{H^{r,p}} \le C \|v\|_{H^{2k - 1,p}}^{1 - \theta} \|v\|_{H^{s,p}}^{\theta}` with
+  $`\theta < 1`
+  ({name}`BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_inclusion_rpow_mul_norm_rpow`),
+  which turns compactness into $`H^{2k - 1,p}` into compactness into $`H^{r,p}`
+  ({name}`IsCompactOperator.of_norm_le_mul_rpow_mul_rpow`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
-  1976, Theorem 6.4.5 (7) (complex interpolation of the spaces `H^{s,p}`).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Princeton
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
+  1976, Theorem 6.4.5 (7) (complex interpolation of the spaces $`H^{s,p}`).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Princeton
   University Press, 1970, Chapter V, §3 (the Bessel kernel and the potential spaces).
 -/
 
@@ -85,15 +94,16 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-! ### The case of order `0` -/
+/-! ### The case of order $`0` -/
 
 section OrderZero
 
 variable [CompleteSpace F] [FiniteDimensional ℂ F]
 
 omit [FiniteDimensional ℂ F] in
-/-- For `u ∈ H^{0,p}` and `r < 0`, the `Lᵖ` function of `φ u ∈ H^{r,p}` is `G_{-r} ⋆ (φ u)`, the
-integral operator with kernel `G_{-r} (x - y) φ y` applied to the `Lᵖ` function of `u`. -/
+/-- For $`u \in H^{0,p}` and $`r < 0`, the $`L^p` function of $`\varphi u \in H^{r,p}` is
+$`G_{-r} \star (\varphi u)`, the integral operator with kernel $`G_{-r} (x - y) \varphi y` applied
+to the $`L^p` function of {lean}`u`. -/
 private theorem toLp_inclusion_smulLeftCLMOfOneLt_eq (hp : 1 < p)
     (hp_top : p ≠ ∞) {φ : 𝓢(E, ℂ)} {C : ℝ≥0} (hC : ∀ y, ‖φ y‖ ≤ C) {r : ℝ} (hr : r < 0)
     {hK : AEStronglyMeasurable
@@ -132,9 +142,9 @@ private theorem toLp_inclusion_smulLeftCLMOfOneLt_eq (hp : 1 < p)
   filter_upwards [hvφ] with y hy
   simp [hy, mul_smul, smul_comm (φ y)]
 
-/-- **The Rellich theorem at order `0`.** For a Schwartz function `φ` and `r < 0`, `u ↦ φ u` is
-compact from `H^{0,p} = Lᵖ` to `H^{r,p}`: in the `Lᵖ` coordinates of the two spaces it is
-`w ↦ G_{-r} ⋆ (φ w)`. -/
+/-- *The Rellich theorem at order $`0`.* For a Schwartz function {lean}`φ` and $`r < 0`,
+$`u \mapsto \varphi u` is compact from $`H^{0,p} = L^p` to $`H^{r,p}`: in the $`L^p` coordinates of
+the two spaces it is $`w \mapsto G_{-r} \star (\varphi w)`. -/
 private theorem isCompactOperator_inclusion_comp_smulLeftCLMOfOneLt_zero (hp : 1 < p)
     (hp_top : p ≠ ∞) (φ : 𝓢(E, ℂ)) {r : ℝ} (hr : r < 0) :
     IsCompactOperator (inclusion hr.le ∘L smulLeftCLMOfOneLt hp hp_top φ :
@@ -177,16 +187,17 @@ open scoped LineDeriv Real
 variable [CompleteSpace F] (hp : 1 < p) (hp_top : p ≠ ∞)
 
 variable (E F) in
-/-- The Rellich property at order `t`: for every Schwartz function `φ` and every `r < t`,
-`u ↦ φ u` is compact from `H^{t,p}` to `H^{r,p}`. -/
+/-- The Rellich property at order {lean}`t`: for every Schwartz function $`\varphi` and every
+$`r < t`, $`u \mapsto \varphi u` is compact from $`H^{t,p}` to $`H^{r,p}`. -/
 private def RellichAt (t : ℝ) : Prop :=
   ∀ φ : 𝓢(E, ℂ), ∀ r (hr : r < t),
     IsCompactOperator (inclusion hr.le ∘L smulLeftCLMOfOneLt (s := t) hp hp_top φ :
       H^{t, p}(E, F) →L[ℂ] H^{r, p}(E, F))
 
-/-- **Raising the order.** If `φ u ∈ H^{r,p}` depends compactly on `u ∈ H^{t,p}` for all `φ` and
-`r < t`, the same holds at order `t + 2`, because
-`J² (φ u) = φ J² u - (2π)⁻² ∑ᵢ (∂ᵢ² φ u + 2 ∂ᵢ φ ∂ᵢ u)` only multiplies elements of `H^{t,p}`. -/
+/-- *Raising the order.* If $`\varphi u \in H^{r,p}` depends compactly on $`u \in H^{t,p}` for all
+{lean}`φ` and $`r < t`, the same holds at order $`t + 2`, because
+$`J^2 (\varphi u) = \varphi J^2 u - (2\pi)^{-2} \sum_i (\partial_i^2 \varphi \, u + 2 \partial_i \varphi \, \partial_i u)`
+only multiplies elements of $`H^{t,p}`. -/
 private theorem rellichAt_add_two {t : ℝ} (h : RellichAt E F hp hp_top t) :
     RellichAt E F hp hp_top (t + 2) := by
   intro φ r hr
@@ -222,10 +233,10 @@ private theorem rellichAt_add_two {t : ℝ} (h : RellichAt E F hp hp_top t) :
   rw [heq]
   exact hS.clm_comp (inclusion _ ∘L besselPotentialCLM hp hp_top ((-2 : ℝ) : ℂ))
 
-/-- **Lowering the order.** If `φ w ∈ H^{r,p}` depends compactly on `w ∈ H^{t,p}` for all `φ` and
-`r < t`, the same holds at order `t - 2`, because
-`φ J² w = J² (φ w) + (2π)⁻² ∑ᵢ (2 ∂ᵢ (∂ᵢ φ w) - ∂ᵢ² φ w)` and `J²` maps `H^{t,p}` onto
-`H^{t - 2,p}`. -/
+/-- *Lowering the order.* If $`\varphi w \in H^{r,p}` depends compactly on $`w \in H^{t,p}` for all
+{lean}`φ` and $`r < t`, the same holds at order $`t - 2`, because
+$`\varphi J^2 w = J^2 (\varphi w) + (2\pi)^{-2} \sum_i (2 \partial_i (\partial_i \varphi \, w) - \partial_i^2 \varphi \, w)`
+and $`J^2` maps $`H^{t,p}` onto $`H^{t - 2,p}`. -/
 private theorem rellichAt_sub_two {t : ℝ} (h : RellichAt E F hp hp_top t) :
     RellichAt E F hp hp_top (t - 2) := by
   intro φ r hr
@@ -289,12 +300,14 @@ private theorem rellichAt_two_mul (hp : 1 < p) (hp_top : p ≠ ∞) (k : ℤ) :
     push_cast
     ring
 
-/-- **The Rellich theorem for `H^{s,p}`.** Let `F` be a finite-dimensional complex inner product
-space, `1 < p < ∞` and `φ` a Schwartz function. For real orders `r < s`,
-multiplication by `φ` followed by the inclusion `H^{s,p} ⊆ H^{r,p}` is a compact operator
-`H^{s,p}(E, F) → H^{r,p}(E, F)`. For `p = 2`, where `smulLeftCLMOfOneLt` is
-`BesselPotentialSpace.smulLeftCLM` (`BesselPotentialSpace.smulLeftCLMOfOneLt_two_eq_smulLeftCLM`),
-this is `BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`. -/
+/-- *The Rellich theorem for $`H^{s,p}`.* Let {lean}`F` be a finite-dimensional complex inner
+product space, $`1 < p < \infty` and {lean}`φ` a Schwartz function. For real orders $`r < s`,
+multiplication by {lean}`φ` followed by the inclusion $`H^{s,p} \subseteq H^{r,p}` is a compact
+operator $`H^{s,p}(E, F) \to H^{r,p}(E, F)`. For $`p = 2`, where {name}`smulLeftCLMOfOneLt` is
+{name}`BesselPotentialSpace.smulLeftCLM`
+({name}`BesselPotentialSpace.smulLeftCLMOfOneLt_two_eq_smulLeftCLM`), this is
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic")}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`.
+-/
 theorem isCompactOperator_inclusion_comp_smulLeftCLMOfOneLt (hp : 1 < p) (hp_top : p ≠ ∞)
     (φ : 𝓢(E, ℂ)) {r s : ℝ} (h : r < s) :
     IsCompactOperator (inclusion h.le ∘L smulLeftCLMOfOneLt hp hp_top φ :
@@ -332,13 +345,13 @@ theorem isCompactOperator_inclusion_comp_smulLeftCLMOfOneLt (hp : 1 < p) (hp_top
       H^{s, p}(E, F) →L[ℂ] H^{r, p}(E, F)).toLinearMap) (C := C) hθ.1.le hθ.2 fun w ↦ ?_
   simpa [inclusion_inclusion] using hle (smulLeftCLMOfOneLt hp hp_top φ w)
 
-/-- **The Rellich theorem for a common compact support.** Let `F` be finite-dimensional,
-`1 < p < ∞`, `φ` a Schwartz function and `r < s`. A bounded subset of
-`H^{s,p}(E, F)` on which multiplication by `φ` is the identity, for instance a bounded set of
-elements supported in a compact set on a neighbourhood of which `φ = 1`, has compact closure in
-`H^{r,p}(E, F)`. For `p = 2` this is
-`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`, through
-`BesselPotentialSpace.smulLeftCLMOfOneLt_two_eq_smulLeftCLM`. -/
+/-- *The Rellich theorem for a common compact support.* Let {lean}`F` be finite-dimensional,
+$`1 < p < \infty`, {lean}`φ` a Schwartz function and $`r < s`. A bounded subset of $`H^{s,p}(E, F)`
+on which multiplication by {lean}`φ` is the identity, for instance a bounded set of elements
+supported in a compact set on a neighbourhood of which $`\varphi = 1`, has compact closure in
+$`H^{r,p}(E, F)`. For $`p = 2` this is
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic")}`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`,
+through {name}`BesselPotentialSpace.smulLeftCLMOfOneLt_two_eq_smulLeftCLM`. -/
 theorem isCompact_closure_image_inclusion_of_smulLeftCLMOfOneLt_eq (hp : 1 < p)
     (hp_top : p ≠ ∞) {φ : 𝓢(E, ℂ)} {r s : ℝ} (h : r < s)
     {S : Set H^{s, p}(E, F)} (hS : Bornology.IsBounded S)

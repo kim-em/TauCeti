@@ -11,56 +11,66 @@ public import TauCeti.Analysis.Sobolev.Circle.Basic
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent subspaces of the circle Sobolev spaces and holomorphic extension to the disc
 
-For a set `S ⊆ ℤ` of frequencies, the elements of `H^s` whose Fourier coefficients vanish outside
-`S` form a closed subspace, the image of the frequency projection that discards the coefficients
-outside `S`. Taking `S` to be the nonnegative or the negative frequencies gives the Laurent
-splitting `H^s = H^s_{≥0} ⊕ H^s_{<0}` of a boundary circle, which is orthogonal in the Hilbert case.
-These are the subspaces in which the Hardy decomposition of a cut Riemann surface is carried out:
-the nonnegative part consists of boundary values of holomorphic functions on the disc bounded by
-the circle (Robbin–Salamon, §§9–12).
+For a set $`S \subseteq \mathbb{Z}` of frequencies, the elements of $`H^s` whose Fourier
+coefficients vanish outside $`S` form a closed subspace, the image of the frequency projection that
+discards the coefficients outside $`S`. Taking $`S` to be the nonnegative or the negative
+frequencies gives the Laurent splitting $`H^s = H^s_{\ge0} \oplus H^s_{<0}` of a boundary circle,
+which is orthogonal in the Hilbert case. These are the subspaces in which the Hardy decomposition of
+a cut Riemann surface is carried out: the nonnegative part consists of boundary values of
+holomorphic functions on the disc bounded by the circle (Robbin–Salamon, §§9–12).
 
-The second half of the file makes this precise. The power series `∑_{n ≥ 0} a.coeff n w ^ n`
-converges on the open unit disc for every order `s` and defines a holomorphic function there,
-the disc function of `a`. For `s > 1/2` it converges on the closed disc and is continuous there,
-and when the negative coefficients of `a` vanish its values on the unit circle are the continuous
-function `CircleSobolev.toContinuousMap` attached to `a`. For every order `s`, an element of
-`H^s_{≥0}` is determined by its holomorphic extension to the open disc, whose Taylor coefficients
-at `0` are its nonnegative Fourier coefficients. Evaluation is jointly holomorphic in the
-boundary data and the disc coordinate (`CircleSobolev.analyticAt_diskFunction`), for arbitrary
-Sobolev order.
+The second half of the file makes this precise. The power series
+$`\sum_{n \ge 0} \operatorname{coeff}(a, n) w^n` converges on the open unit disc for every order
+$`s` and defines a holomorphic function there, the disc function of $`a`. For $`s > 1/2` it
+converges on the closed disc and is continuous there, and when the negative coefficients of $`a`
+vanish its values on the unit circle are the continuous function
+{name (full := TauCeti.CircleSobolev.toContinuousMap)}`CircleSobolev.toContinuousMap` attached to
+$`a`. For every order $`s`, an element of $`H^s_{\ge0}` is determined by its holomorphic extension
+to the open disc, whose Taylor coefficients at $`0` are its nonnegative Fourier coefficients.
+Evaluation is jointly holomorphic in the boundary data and the disc coordinate
+({forward (full := TauCeti.CircleSobolev.analyticAt_diskFunction)}`CircleSobolev.analyticAt_diskFunction`),
+for arbitrary Sobolev order.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.supported s E S`: the closed subspace of `H^s` of elements with Fourier
-  coefficients supported in `S`.
-* `TauCeti.CircleSobolev.indicator S`: the frequency projection onto `supported s E S`.
-* `TauCeti.CircleSobolev.indicatorProj S`: the same projection, as a map to `supported s E S`.
-* `TauCeti.CircleSobolev.diskFunction a`: the function `w ↦ ∑_{n ≥ 0} a.coeff n w ^ n`.
+* {forward}`TauCeti.CircleSobolev.supported` applied to $`s`, $`E` and $`S`: the closed subspace of
+  $`H^s` of elements with Fourier coefficients supported in $`S`.
+* {forward}`TauCeti.CircleSobolev.indicator` applied to $`S`: the frequency projection onto
+  {forward (full := TauCeti.CircleSobolev.supported)}`supported` applied to $`s`, $`E` and $`S`.
+* {forward}`TauCeti.CircleSobolev.indicatorProj` applied to $`S`: the same projection, as a map to
+  {forward (full := TauCeti.CircleSobolev.supported)}`supported` applied to $`s`, $`E` and $`S`.
+* {forward}`TauCeti.CircleSobolev.diskFunction` applied to $`a`: the function
+  $`w \mapsto \sum_{n \ge 0} \operatorname{coeff}(a, n) w^n`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.isCompl_supported`: `supported s E S` and `supported s E Sᶜ` are
-  complementary; `TauCeti.CircleSobolev.orthogonal_supported` identifies the second as the
+* {forward}`TauCeti.CircleSobolev.isCompl_supported`:
+  {forward (full := TauCeti.CircleSobolev.supported)}`supported` applied to $`s`, $`E` and $`S`
+  and applied to $`s`, $`E` and $`S^c` are complementary;
+  {forward}`TauCeti.CircleSobolev.orthogonal_supported` identifies the second as the
   orthogonal complement of the first in the Hilbert case.
-* `TauCeti.CircleSobolev.analyticOnNhd_diskFunction`: the disc function is holomorphic on the
-  open unit disc.
-* `TauCeti.CircleSobolev.continuousOn_diskFunction`: for `s > 1/2` it is continuous on the closed
-  unit disc.
-* `TauCeti.CircleSobolev.toContinuousMap_apply_eq_diskFunction`: for `s > 1/2` and `a` with
-  vanishing negative coefficients, the boundary values of the disc function are the continuous
-  function attached to `a`.
-* `TauCeti.CircleSobolev.eq_of_eqOn_diskFunction`: elements with vanishing negative coefficients
-  are determined by their disc functions on the open disc.
+* {forward}`TauCeti.CircleSobolev.analyticOnNhd_diskFunction`: the disc function is holomorphic on
+  the open unit disc.
+* {forward}`TauCeti.CircleSobolev.continuousOn_diskFunction`: for $`s > 1/2` it is continuous on the
+  closed unit disc.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_apply_eq_diskFunction`: for $`s > 1/2` and $`a`
+  with vanishing negative coefficients, the boundary values of the disc function are the continuous
+  function attached to $`a`.
+* {forward}`TauCeti.CircleSobolev.eq_of_eqOn_diskFunction`: elements with vanishing negative
+  coefficients are determined by their disc functions on the open disc.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699 (Hardy decompositions on boundary Sobolev spaces).
-* P. L. Duren, *Theory of Hᵖ Spaces*, chapter 1.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699 (Hardy decompositions on boundary Sobolev spaces).
+* P. L. Duren, _Theory of Hᵖ Spaces_, chapter 1.
 -/
 
 public section
@@ -78,7 +88,7 @@ variable {s t : ℝ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 /-! ### Subspaces of prescribed frequency support -/
 
 variable (s E) in
-/-- The subspace of `H^s` of elements whose Fourier coefficients vanish outside `S`. -/
+/-- The subspace of $`H^s` of elements whose Fourier coefficients vanish outside {lean}`S`. -/
 def supported (S : Set ℤ) : Submodule ℂ (CircleSobolev s E) where
   carrier := {a | Function.support a.coeff ⊆ S}
   add_mem' ha hb := (Function.support_add _ _).trans (Set.union_subset ha hb)
@@ -125,9 +135,9 @@ private theorem weight_mul_norm_indicator_le (S : Set ℤ) (a : CircleSobolev s 
   rw [one_mul]
   exact mul_le_mul_of_nonneg_left (norm_indicator_le_norm_self _ _) (weight_nonneg s n)
 
-/-- The frequency projection onto `S`: it keeps the Fourier coefficients indexed by `S` and
-replaces the others by zero. Its range is `supported s E S` and its kernel is
-`supported s E Sᶜ`. -/
+/-- The frequency projection onto {lean}`S`: it keeps the Fourier coefficients indexed by {lean}`S`
+and replaces the others by zero. Its range is {lean}`supported s E S` and its kernel is
+{lean}`supported s E Sᶜ`. -/
 def indicator (S : Set ℤ) : CircleSobolev s E →L[ℂ] CircleSobolev s E :=
   LinearMap.mkContinuous
     { toFun a := ⟨S.indicator a.coeff, memℓp_of_forall_le (weight_mul_norm_indicator_le S a)⟩
@@ -161,7 +171,8 @@ theorem indicator_eq_zero_iff : indicator S a = 0 ↔ a ∈ supported s E Sᶜ :
   refine forall_congr' fun n ↦ ?_
   by_cases hn : n ∈ S <;> simp [hn]
 
-/-- The frequency projection `indicator S`, as a map onto its range `supported s E S`. -/
+/-- The frequency projection {lean}`(indicator S : CircleSobolev s E →L[ℂ] CircleSobolev s E)`, as a
+map onto its range {lean}`supported s E S`. -/
 def indicatorProj (S : Set ℤ) : CircleSobolev s E →L[ℂ] supported s E S :=
   (indicator S).codRestrict _ (indicator_mem_supported S)
 
@@ -170,7 +181,8 @@ theorem coe_indicatorProj (S : Set ℤ) (a : CircleSobolev s E) :
     (indicatorProj S a : CircleSobolev s E) = indicator S a :=
   (rfl)
 
-/-- The projection `indicatorProj S` restricts to the identity on `supported s E S`. -/
+/-- The projection {lean}`(indicatorProj S : CircleSobolev s E →L[ℂ] supported s E S)` restricts to
+the identity on {lean}`supported s E S`. -/
 @[simp]
 theorem indicatorProj_coe (S : Set ℤ) (a : supported s E S) :
     indicatorProj S (a : CircleSobolev s E) = a :=
@@ -224,8 +236,8 @@ theorem isClosed_supported (S : Set ℤ) : IsClosed (supported s E S : Set (Circ
 instance [CompleteSpace E] (S : Set ℤ) : CompleteSpace (supported s E S) :=
   (isClosed_supported S).completeSpace_coe
 
-/-- The subspaces of `H^s` supported on `S` and on its complement are complementary: this is the
-Laurent splitting of `H^s` when `S` is the set of nonnegative frequencies. -/
+/-- The subspaces of $`H^s` supported on {lean}`S` and on its complement are complementary: this is
+the Laurent splitting of $`H^s` when {lean}`S` is the set of nonnegative frequencies. -/
 theorem isCompl_supported (S : Set ℤ) : IsCompl (supported s E S) (supported s E Sᶜ) := by
   refine ⟨Submodule.disjoint_def.2 fun a ha hac ↦ ?_, Submodule.codisjoint_iff_exists_add_eq.2
     fun a ↦ ⟨_, _, indicator_mem_supported S a, indicator_mem_supported Sᶜ a,
@@ -237,7 +249,7 @@ section Inner
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
 /-- In the Hilbert case, the Laurent splitting is orthogonal: the orthogonal complement of the
-subspace supported on `S` is the subspace supported on `Sᶜ`. -/
+subspace supported on {lean}`S` is the subspace supported on $`S^c`. -/
 theorem orthogonal_supported (S : Set ℤ) : (supported s F S)ᗮ = supported s F Sᶜ := by
   refine le_antisymm (fun b hb ↦ mem_supported'.2 fun n hn ↦ ?_) fun b hb ↦
     (Submodule.mem_orthogonal _ _).2 fun a ha ↦ ?_
@@ -255,7 +267,7 @@ end Inner
 
 /-! ### The holomorphic disc function -/
 
-/-- For `0 ≤ r < 1` and every order `s`, the sequence `r ^ n (1 + n) ^ (-s)` is summable. -/
+/-- For $`0 \le r < 1` and every order {lean}`s`, the sequence $`r^n (1 + n)^{-s}` is summable. -/
 private theorem summable_pow_mul_weight {r : ℝ} (hr₀ : 0 ≤ r) (hr : r < 1) (s : ℝ) :
     Summable fun n : ℕ ↦ r ^ n * weight (-s) n := by
   set k := ⌈-s⌉₊
@@ -283,12 +295,13 @@ private theorem summable_norm_pow_smul_coeff (a : CircleSobolev s E) {w : ℂ} (
   ((summable_pow_mul_weight (norm_nonneg w) hw s).mul_right ‖a‖).of_nonneg_of_le
     (fun _ ↦ norm_nonneg _) (norm_pow_smul_coeff_le a w)
 
-/-- The function `w ↦ ∑_{n ≥ 0} a.coeff n w ^ n` determined by the nonnegative Fourier
-coefficients of `a`. It is holomorphic on the open unit disc for every order `s`
-(`CircleSobolev.analyticOnNhd_diskFunction`), and for `s > 1/2` it is continuous on the closed disc
-with boundary values `CircleSobolev.toContinuousMap` when the negative coefficients of `a` vanish
-(`CircleSobolev.toContinuousMap_apply_eq_diskFunction`). Where the series does not converge its
-value is a junk value. -/
+/-- The function $`w \mapsto \sum_{n \ge 0} \operatorname{coeff}(a, n) w^n` determined by the
+nonnegative Fourier coefficients of {lean}`a`. It is holomorphic on the open unit disc for every
+order {lean}`s` ({forward}`CircleSobolev.analyticOnNhd_diskFunction`), and for $`s > 1/2` it is
+continuous on the closed disc with boundary values {name}`CircleSobolev.toContinuousMap` when the
+negative coefficients of {lean}`a` vanish
+({forward}`CircleSobolev.toContinuousMap_apply_eq_diskFunction`). Where the series does not converge
+its value is a junk value. -/
 def diskFunction (a : CircleSobolev s E) (w : ℂ) : E :=
   ∑' n : ℕ, w ^ n • a.coeff n
 
@@ -311,7 +324,8 @@ theorem diskFunction_inclusion (h : t ≤ s) (a : CircleSobolev s E) :
     diskFunction (inclusion h a) = diskFunction a :=
   funext fun w ↦ tsum_congr fun n ↦ by simp
 
-/-- The disc function of the Fourier monomial `x e^{inθ}`, `n ≥ 0`, is the monomial `w ^ n • x`. -/
+/-- The disc function of the Fourier monomial $`x e^{in\theta}`, $`n \ge 0`, is the monomial
+$`w^n \cdot x`. -/
 @[simp]
 theorem diskFunction_single_natCast (n : ℕ) (x : E) (w : ℂ) :
     diskFunction (single (s := s) n x) w = w ^ n • x := by
@@ -332,7 +346,7 @@ theorem diskFunction_apply_zero (a : CircleSobolev s E) : diskFunction a 0 = a.c
   rw [diskFunction, tsum_eq_single 0 fun n hn ↦ by simp [hn]]
   simp
 
-/-- On the open unit disc the disc function is bounded by `∑ₙ ‖w‖ ^ n (1 + n) ^ (-s)` times the
+/-- On the open unit disc the disc function is bounded by $`\sum_n \|w\|^n (1 + n)^{-s}` times the
 norm. -/
 theorem norm_diskFunction_le (a : CircleSobolev s E) {w : ℂ} (hw : ‖w‖ < 1) :
     ‖diskFunction a w‖ ≤ (∑' n : ℕ, ‖w‖ ^ n * weight (-s) n) * ‖a‖ := by
@@ -350,8 +364,8 @@ private theorem norm_pow_smul_coeff_le_of_norm_le_one (a : CircleSobolev s E) {w
   rw [norm_smul, norm_pow]
   exact mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg w) hw)
 
-/-- For `s > 1/2`, the disc function is bounded on the closed unit disc by the bound
-`√(∑ₙ (1 + |n|) ^ (-2 s)) ‖a‖` of `CircleSobolev.norm_toContinuousMap_le`. -/
+/-- For $`s > 1/2`, the disc function is bounded on the closed unit disc by the bound
+$`\sqrt{\sum_n (1 + |n|)^{-2 s}} \|a\|` of {name}`CircleSobolev.norm_toContinuousMap_le`. -/
 theorem norm_diskFunction_le_of_norm_le_one (hs : 1 / 2 < s) (a : CircleSobolev s E) {w : ℂ}
     (hw : ‖w‖ ≤ 1) : ‖diskFunction a w‖ ≤ √(∑' n, weight (-(2 * s)) n) * ‖a‖ := by
   have hsum := (summable_norm_coeff_natCast hs a).of_nonneg_of_le (fun _ ↦ norm_nonneg _)
@@ -440,9 +454,9 @@ theorem analyticOnNhd_diskFunction (a : CircleSobolev s E) :
     AnalyticOnNhd ℂ (diskFunction a) (ball 0 1) :=
   (differentiableOn_diskFunction a).analyticOnNhd isOpen_ball
 
-/-- An element of `H^s` with vanishing negative Fourier coefficients is determined by its disc
+/-- An element of $`H^s` with vanishing negative Fourier coefficients is determined by its disc
 function on the open unit disc: its nonnegative coefficients are the Taylor coefficients of the
-disc function at `0`. -/
+disc function at $`0`. -/
 theorem eq_of_eqOn_diskFunction {a b : CircleSobolev s E}
     (ha : a ∈ supported s E (Set.Ici 0)) (hb : b ∈ supported s E (Set.Ici 0))
     (h : Set.EqOn (diskFunction a) (diskFunction b) (ball 0 1)) : a = b := by
@@ -459,24 +473,24 @@ theorem eq_of_eqOn_diskFunction {a b : CircleSobolev s E}
   · lift n to ℕ using hn
     simpa [FormalMultilinearSeries.coeff] using congr_arg (·.coeff n) hpq
 
-/-! ### The closed disc and the boundary circle for `s > 1/2` -/
+/-! ### The closed disc and the boundary circle for $`s > 1/2` -/
 
-/-- For `s > 1/2`, the power series of the disc function converges absolutely on the closed unit
+/-- For $`s > 1/2`, the power series of the disc function converges absolutely on the closed unit
 disc. -/
 theorem hasSum_diskFunction_of_norm_le_one (hs : 1 / 2 < s) (a : CircleSobolev s E) {w : ℂ}
     (hw : ‖w‖ ≤ 1) : HasSum (fun n : ℕ ↦ w ^ n • a.coeff n) (diskFunction a w) :=
   ((summable_norm_coeff_natCast hs a).of_nonneg_of_le (fun _ ↦ norm_nonneg _)
     (norm_pow_smul_coeff_le_of_norm_le_one a hw)).of_norm.hasSum
 
-/-- For `s > 1/2`, the disc function is continuous on the closed unit disc. -/
+/-- For $`s > 1/2`, the disc function is continuous on the closed unit disc. -/
 theorem continuousOn_diskFunction (hs : 1 / 2 < s) (a : CircleSobolev s E) :
     ContinuousOn (diskFunction a) (closedBall 0 1) :=
   continuousOn_tsum (fun n ↦ ((continuous_pow n).smul continuous_const).continuousOn)
     (summable_norm_coeff_natCast hs a) fun n _ hw ↦
       norm_pow_smul_coeff_le_of_norm_le_one a (mem_closedBall_zero_iff.1 hw) n
 
-/-- **Boundary values of the disc function.** For `s > 1/2` and `a ∈ H^s` with vanishing
-negative Fourier coefficients, the continuous function on `AddCircle T` attached to `a` is the
+/-- *Boundary values of the disc function.* For $`s > 1/2` and $`a \in H^s` with vanishing negative
+Fourier coefficients, the continuous function on {lean}`AddCircle T` attached to {lean}`a` is the
 restriction of the disc function to the unit circle. -/
 theorem toContinuousMap_apply_eq_diskFunction (T : ℝ) [Fact (0 < T)] (hs : 1 / 2 < s)
     {a : CircleSobolev s E} (ha : a ∈ supported s E (Set.Ici 0)) (x : AddCircle T) :

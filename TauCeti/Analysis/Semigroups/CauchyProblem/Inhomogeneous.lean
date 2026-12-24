@@ -10,67 +10,74 @@ public import TauCeti.Analysis.Semigroups.GrowthBound
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inhomogeneous abstract Cauchy problem
 
-Let `S` be a strongly continuous semigroup on a real Banach space `X` with generator `A`, and let
-the forcing `F : ℝ → X` be locally integrable on `[0, ∞)`. The **Duhamel integral**
+Let $`S` be a strongly continuous semigroup on a real Banach space $`X` with generator $`A`, and let
+the forcing $`F : \mathbb{R} \to X` be locally integrable on $`[0, \infty)`. The *Duhamel integral*
 
-`∫_{(0,t]} S(t - s) F(s) ds`
+$`\int_{(0,t]} S(t - s) F(s) ds`
 
-(`TauCeti.Semigroups.StronglyContinuousSemigroup.duhamel`) solves `u' = A u + F`, `u(0) = 0`, in
-the mild sense. A mild solution of `u' = A u + F`, `u(0) = x`
-(`TauCeti.Semigroups.IsForcedMildSolution`), for `F` locally integrable on `[0, ∞)`, is a
-continuous `u` whose time integrals lie in the domain of `A`, with
+({forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.duhamel`) solves $`u' = A u + F`,
+$`u(0) = 0`, in the mild sense. A mild solution of $`u' = A u + F`, $`u(0) = x`
+({forward}`TauCeti.Semigroups.IsForcedMildSolution`), for $`F` locally integrable on $`[0, \infty)`,
+is a continuous $`u` whose time integrals lie in the domain of $`A`, with
 
-`A (∫_{(0,t]} u) = u t - x - ∫_{(0,t]} F`
+$`A (\int_{(0,t]} u) = u t - x - \int_{(0,t]} F`
 
-for every `t ≥ 0`; without forcing this is `TauCeti.Semigroups.IsMildSolution`. **Duhamel's
-formula** says that `t ↦ S(t) x + ∫_{(0,t]} S(t - s) F(s) ds` is a mild solution, and the only
-one on `[0, ∞)`. No continuity or differentiability of `F` is assumed: for integrable forcing the
-mild formulation is the natural one, and it is the one used for dispersive equations with
-forcing in `L¹_t L²_x`.
+for every $`t \ge 0`; without forcing this is {name}`TauCeti.Semigroups.IsMildSolution`. *Duhamel's
+formula* says that $`t \mapsto S(t) x + \int_{(0,t]} S(t - s) F(s) ds` is a mild solution, and the
+only one on $`[0, \infty)`. No continuity or differentiability of $`F` is assumed: for integrable
+forcing the mild formulation is the natural one, and it is the one used for dispersive equations
+with forcing in $`L^1_t L^2_x`.
 
 ## The argument
 
-The Duhamel integral is continuous by dominated convergence, since `S` is uniformly bounded on
+The Duhamel integral is continuous by dominated convergence, since $`S` is uniformly bounded on
 bounded time intervals and jointly strongly continuous. For the integrated equation, Fubini's
-theorem and the substitution `σ = r - s` give
+theorem and the substitution $`\sigma = r - s` give
 
-`∫_{(0,t]} ∫_{(0,r]} S(r - s) F(s) ds dr = ∫_{(0,t]} K(t - s) F(s) ds`, where
-`K(τ) y = ∫_0^τ S(σ) y dσ`.
+$`\int_{(0,t]} \int_{(0,r]} S(r - s) F(s) ds dr = \int_{(0,t]} K(t - s) F(s) ds`, where
+$`K(\tau) y = \int_0^\tau S(\sigma) y \, d\sigma`.
 
-The operators `K` satisfy `(S(h) - 1) K(τ) = (S(τ) - 1) K(h)`, both sides being
-`∫_τ^{τ+h} S - ∫_0^h S`. The averages `h⁻¹ K(h) y` tend to `y` as `h → 0⁺`, with norms bounded by
-a constant times `‖y‖`, so dominated convergence gives
+The operators $`K` satisfy $`(S(h) - 1) K(\tau) = (S(\tau) - 1) K(h)`, both sides being
+$`\int_{\tau}^{\tau+h} S - \int_0^h S`. The averages $`h^{-1} K(h) y` tend to $`y` as $`h \to 0^+`,
+with norms bounded by a constant times $`\|y\|`, so dominated convergence gives
 
-`h⁻¹ (S(h) - 1) ∫_{(0,t]} K(t - s) F(s) ds → ∫_{(0,t]} (S(t - s) F(s) - F(s)) ds`.
+$`h^{-1} (S(h) - 1) \int_{(0,t]} K(t - s) F(s) ds \to \int_{(0,t]} (S(t - s) F(s) - F(s)) ds`.
 
-This identifies `A` on the time integral of the Duhamel integral without commuting the closed
-operator `A` with a Bochner integral. Uniqueness reduces to the homogeneous case
-(`TauCeti.Semigroups.IsMildSolution.eq_realOperator`): the difference of two mild solutions with
-the same forcing and initial value is a mild solution of `u' = A u`, `u(0) = 0`.
+This identifies $`A` on the time integral of the Duhamel integral without commuting the closed
+operator $`A` with a Bochner integral. Uniqueness reduces to the homogeneous case
+({name}`TauCeti.Semigroups.IsMildSolution.eq_realOperator`): the difference of two mild solutions
+with the same forcing and initial value is a mild solution of $`u' = A u`, $`u(0) = 0`.
 
 ## Main declarations
 
-* `TauCeti.Semigroups.IsForcedMildSolution`: mild solutions of `u' = A u + F`, `u(0) = x`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.duhamel`: the Duhamel integral, with
-  `continuousOn_duhamel_Iic`, `continuous_duhamel` and the bound `norm_duhamel_le`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.generator_integral_duhamel`: the generator
-  applied to the time integral of the Duhamel integral.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.isForcedMildSolution_duhamel`: the Duhamel
-  integral is the mild solution with initial value `0`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.isForcedMildSolution_realOperator_add_duhamel`
-  and `TauCeti.Semigroups.IsForcedMildSolution.eq_realOperator_add_duhamel`: existence and
+* {forward}`TauCeti.Semigroups.IsForcedMildSolution`: mild solutions of $`u' = A u + F`,
+  $`u(0) = x`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.duhamel`: the Duhamel integral, with
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.continuousOn_duhamel_Iic)}`continuousOn_duhamel_Iic`,
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.continuous_duhamel)}`continuous_duhamel`
+  and the bound
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.norm_duhamel_le)}`norm_duhamel_le`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.generator_integral_duhamel`: the
+  generator applied to the time integral of the Duhamel integral.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.isForcedMildSolution_duhamel`: the
+  Duhamel integral is the mild solution with initial value $`0`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.isForcedMildSolution_realOperator_add_duhamel`
+  and {forward}`TauCeti.Semigroups.IsForcedMildSolution.eq_realOperator_add_duhamel`: existence and
   uniqueness of the mild solution, given by Duhamel's formula.
-* `StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq`:
-  a function satisfying the integrated equation on a bounded interval `[a, b]` is given there by
-  Duhamel's formula started at `a`.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq)}`StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq`:
+  a function satisfying the integrated equation on a bounded interval $`[a, b]` is given there by
+  Duhamel's formula started at $`a`.
 
 ## References
 
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Section 4.2.
 * W. Arendt, C. J. K. Batty, M. Hieber and F. Neubrander, *Vector-valued Laplace Transforms and
   Cauchy Problems*, Section 3.1.
@@ -87,17 +94,17 @@ namespace TauCeti.Semigroups
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A mild solution of the inhomogeneous Cauchy problem `u' = A u + F`, `u(0) = x`, on `[0, ∞)`:
-a continuous `u` whose time integrals lie in the domain of `A`, with
-`A (∫_{(0,t]} u) = u t - x - ∫_{(0,t]} F` for every `t ≥ 0`. As for `IsMildSolution`, the
-predicate requires `X` to be complete, and it requires `F` to be locally integrable on `[0, ∞)`,
-so that the integrals are not default values. -/
+/-- A mild solution of the inhomogeneous Cauchy problem $`u' = A u + F`, $`u(0) = x`, on
+$`[0, \infty)`: a continuous {lean}`u` whose time integrals lie in the domain of {lean}`A`, with
+$`A (\int_{(0,t]} u) = u t - x - \int_{(0,t]} F` for every $`t \ge 0`. As for
+{name}`IsMildSolution`, the predicate requires {lean}`X` to be complete, and it requires {lean}`F`
+to be locally integrable on $`[0, \infty)`, so that the integrals are not default values. -/
 def IsForcedMildSolution (A : X →ₗ.[ℝ] X) (F : ℝ → X) (x : X) (u : ℝ → X) : Prop :=
   CompleteSpace X ∧ LocallyIntegrableOn F (Ici 0) ∧ ContinuousOn u (Ici 0) ∧ u 0 = x ∧
     ∀ t : ℝ, 0 ≤ t → ∃ hut : (∫ s in Ioc 0 t, u s) ∈ A.domain,
       A ⟨∫ s in Ioc 0 t, u s, hut⟩ = u t - x - ∫ s in Ioc 0 t, F s
 
-/-- Characterization of a mild solution of `u' = A u + F` by completeness, local integrability of
+/-- Characterization of a mild solution of $`u' = A u + F` by completeness, local integrability of
 the forcing, continuity, its initial value and its integrated equation. -/
 theorem isForcedMildSolution_iff {A : X →ₗ.[ℝ] X} {F : ℝ → X} {x : X} {u : ℝ → X} :
     IsForcedMildSolution A F x u ↔ CompleteSpace X ∧ LocallyIntegrableOn F (Ici 0) ∧
@@ -106,7 +113,7 @@ theorem isForcedMildSolution_iff {A : X →ₗ.[ℝ] X} {F : ℝ → X} {x : X} 
         A ⟨∫ s in Ioc 0 t, u s, hut⟩ = u t - x - ∫ s in Ioc 0 t, F s :=
   Iff.rfl
 
-/-- Without forcing, a mild solution of `u' = A u + F` is a mild solution of `u' = A u`. -/
+/-- Without forcing, a mild solution of $`u' = A u + F` is a mild solution of $`u' = A u`. -/
 @[simp]
 theorem isForcedMildSolution_zero_iff {A : X →ₗ.[ℝ] X} {x : X} {u : ℝ → X} :
     IsForcedMildSolution A 0 x u ↔ IsMildSolution A x u := by
@@ -135,12 +142,12 @@ theorem integral_mem_domain (hu : IsForcedMildSolution A F x u) {t : ℝ} (ht : 
     (∫ s in Ioc 0 t, u s) ∈ A.domain :=
   (hu.2.2.2.2 t ht).choose
 
-/-- The integrated equation satisfied by a mild solution of `u' = A u + F`. -/
+/-- The integrated equation satisfied by a mild solution of $`u' = A u + F`. -/
 theorem map_integral_eq_sub (hu : IsForcedMildSolution A F x u) {t : ℝ} (ht : 0 ≤ t) :
     A ⟨∫ s in Ioc 0 t, u s, hu.integral_mem_domain ht⟩ = u t - x - ∫ s in Ioc 0 t, F s :=
   (hu.2.2.2.2 t ht).choose_spec
 
-/-- Being a mild solution only depends on the values on `[0, ∞)`. -/
+/-- Being a mild solution only depends on the values on $`[0, \infty)`. -/
 theorem congr (hu : IsForcedMildSolution A F x u) {v : ℝ → X} (huv : EqOn u v (Ici 0)) :
     IsForcedMildSolution A F x v := by
   have hint (t : ℝ) : ∫ s in Ioc 0 t, u s = ∫ s in Ioc 0 t, v s :=
@@ -160,8 +167,8 @@ variable (S : StronglyContinuousSemigroup X) {F G : ℝ → X} {t : ℝ}
 
 /-! ### The Duhamel integral -/
 
-/-- The **Duhamel integral** `∫_{(0,t]} S(t - s) F(s) ds` of a forcing term `F`, the mild
-solution of `u' = A u + F` with `u(0) = 0`. It vanishes for `t ≤ 0`. -/
+/-- The *Duhamel integral* $`\int_{(0,t]} S(t - s) F(s) ds` of a forcing term {lean}`F`, the mild
+solution of $`u' = A u + F` with $`u(0) = 0`. It vanishes for $`t \le 0`. -/
 def duhamel (F : ℝ → X) (t : ℝ) : X :=
   ∫ s in Ioc 0 t, S.realOperator (t - s) (F s)
 
@@ -188,29 +195,29 @@ theorem duhamel_smul (c : ℝ) (F : ℝ → X) (t : ℝ) : S.duhamel (c • F) t
 theorem duhamel_neg (F : ℝ → X) (t : ℝ) : S.duhamel (-F) t = -S.duhamel F t := by
   simp only [duhamel_def, Pi.neg_apply, map_neg, integral_neg]
 
-/-- The Duhamel integral at time `t` only depends on the forcing term almost everywhere on
-`(0, t]`. -/
+/-- The Duhamel integral at time {lean}`t` only depends on the forcing term almost everywhere on
+$`(0, t]`. -/
 theorem duhamel_congr_ae (h : F =ᵐ[volume.restrict (Ioc 0 t)] G) :
     S.duhamel F t = S.duhamel G t := by
   rw [duhamel_def, duhamel_def]
   exact integral_congr_ae (h.mono fun s hs => by simp only [hs])
 
-/-- The Duhamel integrand `s ↦ S(t - s) F(s)` is bounded a.e. on `(0, t]` by the bound of `S` on
-`[0, t]` times `‖F s‖`. -/
+/-- The Duhamel integrand $`s \mapsto S(t - s) F(s)` is bounded a.e. on $`(0, t]` by the bound of
+{lean}`S` on $`[0, t]` times $`\|F s\|`. -/
 private theorem ae_norm_realOperator_sub_apply_le {M : ℝ}
     (hM : ∀ τ ∈ Icc 0 t, ‖S.realOperator τ‖ ≤ M) :
     ∀ᵐ s ∂volume.restrict (Ioc 0 t), ‖S.realOperator (t - s) (F s)‖ ≤ M * ‖F s‖ :=
   (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun s hs =>
     (S.realOperator (t - s)).le_of_opNorm_le (hM _ ⟨by linarith [hs.2], by linarith [hs.1]⟩) _)
 
-/-- The Duhamel integral is bounded by the bound of `S` on `[0, t]` times the `L¹` norm of the
-forcing on `(0, t]`. -/
+/-- The Duhamel integral is bounded by the bound of {lean}`S` on $`[0, t]` times the $`L^1` norm of
+the forcing on $`(0, t]`. -/
 theorem norm_duhamel_le {M : ℝ} (hM : ∀ τ ∈ Icc 0 t, ‖S.realOperator τ‖ ≤ M)
     (hF : IntegrableOn F (Ioc 0 t)) : ‖S.duhamel F t‖ ≤ M * ∫ s in Ioc 0 t, ‖F s‖ := by
   rw [← integral_const_mul]
   exact norm_integral_le_of_norm_le (hF.norm.const_mul M) (S.ae_norm_realOperator_sub_apply_le hM)
 
-/-- The Duhamel integral as an integral over a fixed interval `(0, R]` containing `(0, t]`. -/
+/-- The Duhamel integral as an integral over a fixed interval $`(0, R]` containing $`(0, t]`. -/
 private theorem duhamel_eq_setIntegral_indicator {R : ℝ} (htR : t ≤ R) :
     S.duhamel F t =
       ∫ s in Ioc 0 R, (Iic t).indicator (fun s => S.realOperator (t - s) (F s)) s := by
@@ -224,7 +231,8 @@ private theorem aestronglyMeasurable_realOperator_sub_apply {μ : Measure ℝ}
   S.continuous_realOperator_uncurry.comp_aestronglyMeasurable
     ((continuous_const.sub continuous_id).aestronglyMeasurable.prodMk hF)
 
-/-- The Duhamel integrand `s ↦ S(t - s) F(s)` is integrable on `(a, t]` when `F` is. -/
+/-- The Duhamel integrand $`s \mapsto S(t - s) F(s)` is integrable on $`(a, t]` when {lean}`F` is.
+-/
 theorem integrableOn_realOperator_sub_apply {a : ℝ} (hF : IntegrableOn F (Ioc a t)) :
     IntegrableOn (fun s => S.realOperator (t - s) (F s)) (Ioc a t) := by
   obtain ⟨C, -, hC⟩ := S.exists_norm_realOperator_le (t - a)
@@ -245,7 +253,8 @@ theorem duhamel_sub (hF : IntegrableOn F (Ioc 0 t)) (hG : IntegrableOn G (Ioc 0 
     S.duhamel (F - G) t = S.duhamel F t - S.duhamel G t := by
   rw [sub_eq_add_neg, S.duhamel_add hF hG.neg, duhamel_neg, ← sub_eq_add_neg]
 
-/-- The Duhamel integral of a forcing term integrable on `(0, T]` is continuous on `(-∞, T]`. -/
+/-- The Duhamel integral of a forcing term integrable on $`(0, T]` is continuous on $`(-\infty, T]`.
+-/
 theorem continuousOn_duhamel_Iic {T : ℝ} (hF : IntegrableOn F (Ioc 0 T)) :
     ContinuousOn (S.duhamel F) (Iic T) := by
   obtain ⟨C, hC0, hC⟩ := S.exists_norm_realOperator_le T
@@ -287,7 +296,8 @@ theorem continuous_duhamel (hF : LocallyIntegrableOn F (Ici 0)) : Continuous (S.
 /-! ### The generator on the time integral of the Duhamel integral -/
 
 /-- Fubini's theorem for the time integral of the Duhamel integral:
-`∫_{(0,t]} ∫_{(0,r]} S(r - s) F(s) ds dr = ∫_{(0,t]} ∫_0^{t-s} S(σ) F(s) dσ ds`. -/
+$`\int_{(0,t]} \int_{(0,r]} S(r - s) F(s) ds dr = \int_{(0,t]} \int_0^{t-s} S(\sigma) F(s) d\sigma ds`.
+-/
 private theorem integral_duhamel_eq (hF : IntegrableOn F (Ioc 0 t)) :
     ∫ r in Ioc 0 t, S.duhamel F r =
       ∫ s in Ioc 0 t, ∫ σ in (0 : ℝ)..(t - s), S.realOperator σ (F s) := by
@@ -340,9 +350,10 @@ private theorem integral_duhamel_eq (hF : IntegrableOn F (Ioc 0 t)) :
     _ = ∫ s in Ioc 0 t, ∫ σ in (0 : ℝ)..(t - s), S.realOperator σ (F s) :=
         setIntegral_congr_fun measurableSet_Ioc hR
 
-/-- Dominated convergence for the averages `h⁻¹ ∫_0^h S(σ) y dσ → y` inside the Duhamel
-integrand: `∫_{(0,t]} (S(t - s) - 1) (h⁻¹ ∫_0^h S(σ) F(s) dσ) ds → ∫_{(0,t]} (S(t - s) - 1) F(s) ds`
-as `h → 0⁺`. -/
+/-- Dominated convergence for the averages $`h^{-1} \int_0^h S(\sigma) y d\sigma \to y` inside the
+Duhamel integrand:
+$`\int_{(0,t]} (S(t - s) - 1) (h^{-1} \int_0^h S(\sigma) F(s) d\sigma) ds \to \int_{(0,t]} (S(t - s) - 1) F(s) ds`
+as $`h \to 0^+`. -/
 private theorem tendsto_setIntegral_realOperator_sub_average (hF : IntegrableOn F (Ioc 0 t)) :
     Tendsto (fun h => ∫ s in Ioc 0 t,
         (S.realOperator (t - s) ((1 / h) • ∫ σ in (0 : ℝ)..h, S.realOperator σ (F s)) -
@@ -383,7 +394,7 @@ private theorem tendsto_setIntegral_realOperator_sub_average (hF : IntegrableOn 
       (((S.realOperator (t - s)).continuous.tendsto _).comp (havg_lim (F s))).sub (havg_lim (F s))
 
 /-- The difference quotients of the semigroup at the time integral of the Duhamel integral
-converge to `∫_{(0,t]} S(t - s) F(s) ds - ∫_{(0,t]} F`. -/
+converge to $`\int_{(0,t]} S(t - s) F(s) ds - \int_{(0,t]} F`. -/
 private theorem tendsto_quot_integral_duhamel (hF : IntegrableOn F (Ioc 0 t)) :
     Tendsto (fun h => (1 / h) • (S.realOperator h (∫ r in Ioc 0 t, S.duhamel F r) -
         ∫ r in Ioc 0 t, S.duhamel F r))
@@ -428,7 +439,8 @@ theorem integral_duhamel_mem_domain (hF : IntegrableOn F (Ioc 0 t)) :
   (S.mem_domain_iff_tendsto _).2 ⟨_, S.tendsto_quot_integral_duhamel hF⟩
 
 /-- The generator on the time integral of the Duhamel integral:
-`A (∫_{(0,t]} ∫_{(0,r]} S(r - s) F(s) ds dr) = ∫_{(0,t]} S(t - s) F(s) ds - ∫_{(0,t]} F`. -/
+$`A (\int_{(0,t]} \int_{(0,r]} S(r - s) F(s) ds dr) = \int_{(0,t]} S(t - s) F(s) ds - \int_{(0,t]} F`.
+-/
 theorem generator_integral_duhamel (hF : IntegrableOn F (Ioc 0 t)) :
     S.generator ⟨∫ s in Ioc 0 t, S.duhamel F s, by
       rw [S.generator_domain]
@@ -437,8 +449,9 @@ theorem generator_integral_duhamel (hF : IntegrableOn F (Ioc 0 t)) :
 
 /-! ### Duhamel's formula -/
 
-/-- **Duhamel's formula.** For a forcing term `F` locally integrable on `[0, ∞)`, the function
-`t ↦ S(t) x + ∫_{(0,t]} S(t - s) F(s) ds` is a mild solution of `u' = A u + F`, `u(0) = x`. -/
+/-- *Duhamel's formula.* For a forcing term {lean}`F` locally integrable on $`[0, \infty)`, the
+function $`t \mapsto S(t) x + \int_{(0,t]} S(t - s) F(s) ds` is a mild solution of $`u' = A u + F`,
+$`u(0) = x`. -/
 theorem isForcedMildSolution_realOperator_add_duhamel (hF : LocallyIntegrableOn F (Ici 0))
     (x : X) :
     IsForcedMildSolution S.generator F x (fun t => S.realOperator t x + S.duhamel F t) := by
@@ -462,8 +475,8 @@ theorem isForcedMildSolution_realOperator_add_duhamel (hF : LocallyIntegrableOn 
   beta_reduce
   abel
 
-/-- The Duhamel integral of a locally integrable forcing term `F` is the mild solution of
-`u' = A u + F`, `u(0) = 0`. -/
+/-- The Duhamel integral of a locally integrable forcing term {lean}`F` is the mild solution of
+$`u' = A u + F`, $`u(0) = 0`. -/
 theorem isForcedMildSolution_duhamel (hF : LocallyIntegrableOn F (Ici 0)) :
     IsForcedMildSolution S.generator F 0 (S.duhamel F) :=
   (S.isForcedMildSolution_realOperator_add_duhamel hF 0).congr fun t _ => by simp
@@ -474,8 +487,8 @@ namespace IsForcedMildSolution
 
 variable [CompleteSpace X] {S : StronglyContinuousSemigroup X} {F : ℝ → X} {x : X} {u : ℝ → X}
 
-/-- **Uniqueness of mild solutions.** A mild solution of `u' = A u + F`, `u(0) = x`, for the
-generator `A` of `S`, is given by Duhamel's formula at every nonnegative time. -/
+/-- *Uniqueness of mild solutions.* A mild solution of $`u' = A u + F`, $`u(0) = x`, for the
+generator $`A` of {lean}`S`, is given by Duhamel's formula at every nonnegative time. -/
 theorem eq_realOperator_add_duhamel (hu : IsForcedMildSolution S.generator F x u) {t : ℝ}
     (ht : 0 ≤ t) : u t = S.realOperator t x + S.duhamel F t := by
   have hv := S.isForcedMildSolution_realOperator_add_duhamel hu.locallyIntegrableOn x
@@ -502,7 +515,7 @@ theorem eq_realOperator_add_duhamel (hu : IsForcedMildSolution S.generator F x u
   rw [map_zero, Pi.sub_apply, sub_eq_zero] at h
   exact h
 
-/-- Two mild solutions of `u' = A u + F` with the same initial value agree on `[0, ∞)`. -/
+/-- Two mild solutions of $`u' = A u + F` with the same initial value agree on $`[0, \infty)`. -/
 theorem unique {v : ℝ → X} (hu : IsForcedMildSolution S.generator F x u)
     (hv : IsForcedMildSolution S.generator F x v) {t : ℝ} (ht : 0 ≤ t) : u t = v t :=
   (hu.eq_realOperator_add_duhamel ht).trans (hv.eq_realOperator_add_duhamel ht).symm
@@ -513,9 +526,10 @@ namespace StronglyContinuousSemigroup
 
 variable [CompleteSpace X] (S : StronglyContinuousSemigroup X)
 
-/-- A function `u` continuous on `[0, T]` that satisfies the integrated equation of
-`u' = A u + G` on `[0, T]`, continued after `T` by the orbit `S(τ - T) (u T)`, is a mild solution
-on `[0, ∞)` of `u' = A u + G'`, where the forcing `G'` is `G` on `(0, T]` and `0` after `T`. -/
+/-- A function {lean}`u` continuous on $`[0, T]` that satisfies the integrated equation of
+$`u' = A u + G` on $`[0, T]`, continued after {lean}`T` by the orbit $`S(\tau - T) (u T)`, is a mild
+solution on $`[0, \infty)` of $`u' = A u + G'`, where the forcing $`G'` is {lean}`G` on $`(0, T]`
+and $`0` after {lean}`T`. -/
 private theorem isForcedMildSolution_realOperator_sub_min {T : ℝ} (hT : 0 ≤ T) {G u : ℝ → X}
     (hG : IntegrableOn G (Ioc 0 T)) (hu : ContinuousOn u (Icc 0 T))
     (hmild : ∀ τ ∈ Icc 0 T, ∃ hut : (∫ s in Ioc 0 τ, u s) ∈ S.generator.domain,
@@ -566,16 +580,16 @@ private theorem isForcedMildSolution_realOperator_sub_min {T : ℝ} (hT : 0 ≤ 
   rw [hgenT, S.generator_integral_orbit, hw_ge τ hτT.le, hGint, min_eq_right hτT.le]
   abel
 
-/-- **Duhamel's formula on a bounded interval.** Let `u` be continuous on `[a, b]` and `F`
-integrable on `(a, b]`, and suppose that `u` satisfies the integrated equation of
-`u' = A u + F` on `[a, b]`: for every `t ∈ [a, b]` the time integral `∫_{(a,t]} u` lies in the
-domain of the generator `A` of `S`, with
+/-- *Duhamel's formula on a bounded interval.* Let {lean}`u` be continuous on $`[a, b]` and
+{lean}`F` integrable on $`(a, b]`, and suppose that {lean}`u` satisfies the integrated equation of
+$`u' = A u + F` on $`[a, b]`: for every $`t \in [a, b]` the time integral $`\int_{(a,t]} u` lies in
+the domain of the generator $`A` of {lean}`S`, with
 
-`A (∫_{(a,t]} u) = u t - u a - ∫_{(a,t]} F`.
+$`A (\int_{(a,t]} u) = u t - u a - \int_{(a,t]} F`.
 
-Then `u t = S(t - a) (u a) + ∫_{(a,t]} S(t - s) F(s) ds` for every `t ∈ [a, b]`. This extends
-the uniqueness of mild solutions on `[0, ∞)`,
-`TauCeti.Semigroups.IsForcedMildSolution.eq_realOperator_add_duhamel`, to solutions given only
+Then $`u t = S(t - a) (u a) + \int_{(a,t]} S(t - s) F(s) ds` for every $`t \in [a, b]`. This extends
+the uniqueness of mild solutions on $`[0, \infty)`,
+{name}`TauCeti.Semigroups.IsForcedMildSolution.eq_realOperator_add_duhamel`, to solutions given only
 on a bounded interval and starting at any time. -/
 theorem eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq {a b : ℝ}
     {F u : ℝ → X} (hF : IntegrableOn F (Ioc a b)) (hu : ContinuousOn u (Icc a b))

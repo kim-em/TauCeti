@@ -9,65 +9,81 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.FourierWeight
 public import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Directional derivatives on `H^s` and the Plancherel identity for the norms
+# Directional derivatives on $`H^s` and the Plancherel identity for the norms
 
-For a complex Hilbert space `F`, the directional derivative
-`BesselPotentialSpace.lineDerivCLM : H^{r+1,p}(E, F) →L[ℂ] H^{r,p}(E, F)` at `p = 2`, between
-Mathlib's Bessel-potential spaces `H^s(E, F) = H^{s,2}(E, F)`, has norm at most `2π ‖m‖`. This
+For a complex Hilbert space $`F`, the directional derivative
+{name}`BesselPotentialSpace.lineDerivCLM`, a continuous ℂ-linear map
+$`H^{r+1,p}(E, F) \to H^{r,p}(E, F)`, at $`p = 2`, between
+Mathlib's Bessel-potential spaces $`H^s(E, F) = H^{s,2}(E, F)`, has norm at most $`2\pi \|m\|`. This
 file proves this bound and the exact Plancherel identity relating the norms of consecutive orders:
-for `u ∈ H^{r+1}(E, F)` and every orthonormal basis `(eᵢ)` of `E`,
+for $`u \in H^{r+1}(E, F)` and every orthonormal basis $`(e_i)` of $`E`,
 
-`‖u‖²_{H^{r+1}} = ‖u‖²_{H^r} + (2π)⁻² ∑ᵢ ‖∂_{eᵢ} u‖²_{H^r}`
+$`\|u\|^2_{H^{r+1}} = \|u\|^2_{H^r} + (2\pi)^{-2} \sum_i \|\partial_{e_i} u\|^2_{H^r}`
 
-(`BesselPotentialSpace.norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq`).
+({forward}`BesselPotentialSpace.norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq`).
 
-At `r = 0`, where `H^0 = L²`, this reads `‖u‖²_{H^1} = ‖u‖²_{L²} + (2π)⁻² ∑ᵢ ‖∂ᵢ u‖²_{L²}`, the
-form `BesselPotentialSpace.norm_sq_eq_norm_sq_add_mul_sum_norm_sq` of `Schwartz.lean` for elements
-of `H^1` given by `L²` functions. Applied at every order `r`, the identity relates consecutive
-orders of the whole Bessel-potential scale; on Schwartz functions it is
-`SchwartzMap.norm_toBesselPotentialSpaceCLM_add_one_sq`. The factor `(2π)⁻²` comes from Mathlib's
-normalization of the Fourier transform: the Bessel potential is the multiplier
-`(1 + ‖ξ‖²)^{s/2}`, not `(1 + 4π² ‖ξ‖²)^{s/2}`, while `∂_m` has the symbol `2πi ⟪ξ, m⟫`.
+At $`r = 0`, where $`H^0 = L^2`, this reads
+$`\|u\|^2_{H^1} = \|u\|^2_{L^2} + (2\pi)^{-2} \sum_i \|\partial_i u\|^2_{L^2}`, the form
+{name}`BesselPotentialSpace.norm_sq_eq_norm_sq_add_mul_sum_norm_sq` of
+{module}`TauCeti.Analysis.Sobolev.BesselPotential.Schwartz` for elements of $`H^1` given by $`L^2`
+functions. Applied at every order $`r`, the identity relates consecutive orders of the whole
+Bessel-potential scale; on Schwartz functions it is
+{name}`SchwartzMap.norm_toBesselPotentialSpaceCLM_add_one_sq`. The factor $`(2\pi)^{-2}` comes from
+Mathlib's normalization of the Fourier transform: the Bessel potential is the multiplier
+$`(1 + \|\xi\|^2)^{s/2}`, not $`(1 + 4\pi^2 \|\xi\|^2)^{s/2}`, while $`\partial_m` has the symbol
+$`2\pi i \langle \xi, m \rangle`.
 
 ## The argument
 
-On the Fourier side, with `𝓕 u` the function `BesselPotentialSpace.fourierFun u` and
-`⟨ξ⟩ = (1 + ‖ξ‖²)^{1/2}`, Plancherel's formula
-`BesselPotentialSpace.norm_sq_eq_integral_one_add_norm_sq_rpow_mul_norm_fourierFun_sq` gives
-`‖u‖²_{H^{r+1}} = ∫ ⟨ξ⟩^{2r+2} ‖𝓕 u‖²`. The Fourier transforms of `u` and `∂_m u` regarded in `H^r`
-are, volume-almost everywhere, `𝓕 u` and `2πi ⟪ξ, m⟫ 𝓕 u`
-(`BesselPotentialSpace.fourierFun_inclusion`, `BesselPotentialSpace.fourierFun_lineDerivCLM`),
-so their squared `H^r` norms are `∫ ⟨ξ⟩^{2r} ‖𝓕 u‖²` and `∫ 4π² ⟪ξ, m⟫² ⟨ξ⟩^{2r} ‖𝓕 u‖²`.
-Parseval's identity `∑ᵢ ⟪ξ, eᵢ⟫² = ‖ξ‖²` in `E` makes the weights add up to
-`⟨ξ⟩^{2r} (1 + ‖ξ‖²) = ⟨ξ⟩^{2r+2}`.
+On the Fourier side, with $`\mathcal{F} u` the function {name}`BesselPotentialSpace.fourierFun` of
+$`u` and $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1/2}`, Plancherel's formula
+{name}`BesselPotentialSpace.norm_sq_eq_integral_one_add_norm_sq_rpow_mul_norm_fourierFun_sq` gives
+$`\|u\|^2_{H^{r+1}} = \int \langle\xi\rangle^{2r+2} \|\mathcal{F} u\|^2`. The Fourier transforms of
+$`u` and $`\partial_m u` regarded in $`H^r` are, volume-almost everywhere, $`\mathcal{F} u` and
+$`2\pi i \langle \xi, m \rangle \mathcal{F} u` ({name}`BesselPotentialSpace.fourierFun_inclusion`,
+{forward}`BesselPotentialSpace.fourierFun_lineDerivCLM`), so their squared $`H^r` norms are
+$`\int \langle\xi\rangle^{2r} \|\mathcal{F} u\|^2` and
+$`\int 4\pi^2 \langle \xi, m \rangle^2 \langle\xi\rangle^{2r} \|\mathcal{F} u\|^2`. Parseval's
+identity $`\sum_i \langle \xi, e_i \rangle^2 = \|\xi\|^2` in $`E` makes the weights add up to
+$`\langle\xi\rangle^{2r} (1 + \|\xi\|^2) = \langle\xi\rangle^{2r+2}`.
 
 ## Main declarations
 
-* `TauCeti.besselLineDerivSymbol`: the normalized symbol `2πi ⟪ξ, m⟫ ⟨ξ⟩⁻¹` of
-  `∂_m : H^{r+1} → H^r`, bounded by `2π ‖m‖` (`TauCeti.norm_besselLineDerivSymbol_le`). It acts
-  between weighted Fourier transforms: it takes the order-`r + 1` weighted Fourier transform
-  `⟨ξ⟩^{r+1} 𝓕 u` to the order-`r` weighted Fourier transform `⟨ξ⟩^r 𝓕 (∂_m u)`.
-* `BesselPotentialSpace.coeFn_fourier_toLp_lineDerivCLM`: at `p = 2`, volume-almost everywhere,
-  the Fourier transform of `(∂_m u).toLp` (the order-`r` weighted Fourier transform of `∂_m u`) is
-  `besselLineDerivSymbol m` times the Fourier transform of `u.toLp` (the order-`r + 1` weighted
-  Fourier transform of `u`); on tempered distributions this is
-  `TemperedDistribution.smulLeftCLM_fourier_lineDerivOp_eq`. On the unweighted Fourier transforms
-  `BesselPotentialSpace.fourierFun`, `∂_m` is volume-almost everywhere multiplication by
-  `2πi ⟪ξ, m⟫` (`BesselPotentialSpace.fourierFun_lineDerivCLM`), so the Laplacian is
-  multiplication by `-4π² ‖ξ‖²` (`BesselPotentialSpace.fourierFun_laplacianCLM`).
-* `BesselPotentialSpace.norm_lineDerivCLM_le`, `BesselPotentialSpace.norm_lineDerivCLM_apply_le`:
-  `‖∂_m u‖_{H^r} ≤ 2π ‖m‖ ‖u‖_{H^{r+1}}`.
-* `BesselPotentialSpace.norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq`: the
+* {forward}`TauCeti.besselLineDerivSymbol`: the normalized symbol
+  $`2\pi i \langle \xi, m \rangle \langle\xi\rangle^{-1}` of $`\partial_m : H^{r+1} \to H^r`,
+  bounded by $`2\pi \|m\|` ({forward}`TauCeti.norm_besselLineDerivSymbol_le`). It acts between
+  weighted Fourier transforms: it takes the order-$`r + 1` weighted Fourier transform
+  $`\langle\xi\rangle^{r+1} \mathcal{F} u` to the order-$`r` weighted Fourier transform
+  $`\langle\xi\rangle^r \mathcal{F}(\partial_m u)`.
+* {forward}`BesselPotentialSpace.coeFn_fourier_toLp_lineDerivCLM`: at $`p = 2`, volume-almost
+  everywhere, the Fourier transform of {name}`BesselPotentialSpace.toLp` of $`\partial_m u` (the
+  order-$`r` weighted Fourier transform of $`\partial_m u`) is
+  {forward}`TauCeti.besselLineDerivSymbol` applied to $`m` times the Fourier transform of
+  {name}`BesselPotentialSpace.toLp` of $`u` (the order-$`r + 1` weighted Fourier transform of
+  $`u`); on tempered distributions this is
+  {forward}`TemperedDistribution.smulLeftCLM_fourier_lineDerivOp_eq`. On the unweighted
+  Fourier transforms {name}`BesselPotentialSpace.fourierFun`, $`\partial_m` is volume-almost
+  everywhere multiplication by $`2\pi i \langle \xi, m \rangle`
+  ({forward}`BesselPotentialSpace.fourierFun_lineDerivCLM`), so the Laplacian is multiplication by
+  $`-4\pi^2 \|\xi\|^2` ({forward}`BesselPotentialSpace.fourierFun_laplacianCLM`).
+* {forward}`BesselPotentialSpace.norm_lineDerivCLM_le`,
+  {forward}`BesselPotentialSpace.norm_lineDerivCLM_apply_le`:
+  $`\|\partial_m u\|_{H^r} \le 2\pi \|m\| \|u\|_{H^{r+1}}`.
+* {forward}`BesselPotentialSpace.norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq`: the
   Plancherel identity for the norms of consecutive orders.
-* `BesselPotentialSpace.inner_inclusionLp_lineDerivCLM_right_eq_neg_left`: integration by parts,
-  `⟪f, ∂_m g⟫_{L²} = -⟪∂_m f, g⟫_{L²}` for `f, g ∈ H^{r+1}` with `r ≥ 0`.
+* {forward}`BesselPotentialSpace.inner_inclusionLp_lineDerivCLM_right_eq_neg_left`: integration by
+  parts, $`\langle f, \partial_m g \rangle_{L^2} = -\langle \partial_m f, g \rangle_{L^2}` for
+  $`f, g \in H^{r+1}` with $`r \ge 0`.
 
 ## References
 
-* M. Taylor, *Partial Differential Equations I*, Chapter 4, Section 1.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3.
+* M. Taylor, _Partial Differential Equations I_, Chapter 4, Section 1.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3.
 -/
 
 public section
@@ -84,16 +100,18 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 namespace TauCeti
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The normalized Fourier symbol `2πi ⟪ξ, m⟫ ⟨ξ⟩⁻¹` of `∂_m : H^{r+1} → H^r`, where
-`⟨ξ⟩ = (1 + ‖ξ‖²)^{1/2}`: the symbol `2πi ⟪ξ, m⟫` of `∂_m` times the Bessel weight of order
-`-1`. It acts between weighted Fourier transforms, taking the order-`r + 1` weighted Fourier
-transform `⟨ξ⟩^{r+1} 𝓕 u` to the order-`r` weighted Fourier transform `⟨ξ⟩^r 𝓕 (∂_m u)`; on the
-unweighted Fourier transform `𝓕 u` the symbol of `∂_m` is `2πi ⟪ξ, m⟫`. -/
+/-- The normalized Fourier symbol $`2\pi i \langle \xi, m \rangle \langle\xi\rangle^{-1}` of
+$`\partial_m : H^{r+1} \to H^r`, where $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1/2}`: the symbol
+$`2\pi i \langle \xi, m \rangle` of $`\partial_m` times the Bessel weight of order $`-1`. It acts
+between weighted Fourier transforms, taking the order-$`r + 1` weighted Fourier transform
+$`\langle\xi\rangle^{r+1} \mathcal{F} u` to the order-$`r` weighted Fourier transform
+$`\langle\xi\rangle^r \mathcal{F}(\partial_m u)`; on the unweighted Fourier transform
+$`\mathcal{F} u` the symbol of $`\partial_m` is $`2\pi i \langle \xi, m \rangle`. -/
 def besselLineDerivSymbol (m : E) : E → ℂ := fun x ↦
   (2 * π * Complex.I) * ((inner ℝ x m : ℝ) : ℂ) * (((1 + ‖x‖ ^ 2) ^ ((-1 : ℝ) / 2) : ℝ) : ℂ)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The defining equation of `besselLineDerivSymbol`. -/
+/-- The defining equation of {name}`besselLineDerivSymbol`. -/
 theorem besselLineDerivSymbol_apply (m x : E) :
     besselLineDerivSymbol m x =
       (2 * π * Complex.I) * ((inner ℝ x m : ℝ) : ℂ) *
@@ -101,15 +119,15 @@ theorem besselLineDerivSymbol_apply (m x : E) :
   (rfl)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol of `∂_m : H^{r+1} → H^r` has temperate growth. -/
+/-- The symbol of $`\partial_m : H^{r+1} \to H^r` has temperate growth. -/
 theorem hasTemperateGrowth_besselLineDerivSymbol (m : E) :
     (besselLineDerivSymbol m).HasTemperateGrowth := by
   unfold besselLineDerivSymbol
   fun_prop
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The squared modulus of the symbol of `∂_m : H^{r+1} → H^r` is
-`4π² ⟪ξ, m⟫² (1 + ‖ξ‖²)⁻¹`. -/
+/-- The squared modulus of the symbol of $`\partial_m : H^{r+1} \to H^r` is
+$`4\pi^2 \langle \xi, m \rangle^2 (1 + \|\xi\|^2)^{-1}`. -/
 theorem norm_besselLineDerivSymbol_sq (m x : E) :
     ‖besselLineDerivSymbol m x‖ ^ 2 = (2 * π) ^ 2 * inner ℝ x m ^ 2 * (1 + ‖x‖ ^ 2)⁻¹ := by
   -- The squared Bessel weight of order `-1` is `(1 + ‖ξ‖²)⁻¹`.
@@ -119,7 +137,7 @@ theorem norm_besselLineDerivSymbol_sq (m x : E) :
   simp [besselLineDerivSymbol_apply, mul_pow, hw, abs_of_pos Real.pi_pos]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol of `∂_m : H^{r+1} → H^r` is bounded by `2π ‖m‖`. -/
+/-- The symbol of $`\partial_m : H^{r+1} \to H^r` is bounded by $`2\pi \|m\|`. -/
 theorem norm_besselLineDerivSymbol_le (m x : E) : ‖besselLineDerivSymbol m x‖ ≤ 2 * π * ‖m‖ := by
   refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp ?_
   rw [norm_besselLineDerivSymbol_sq]
@@ -137,8 +155,9 @@ end TauCeti
 
 namespace TemperedDistribution
 
-/-- The weighted Fourier transform of `∂_m f` at order `r` is the symbol `2πi ⟪ξ, m⟫ ⟨ξ⟩⁻¹` times
-the weighted Fourier transform of `f` at order `r + 1`. -/
+/-- The weighted Fourier transform of $`\partial_m f` at order {lean}`r` is the symbol
+$`2\pi i \langle \xi, m \rangle \langle\xi\rangle^{-1}` times the weighted Fourier transform of
+{lean}`f` at order $`r + 1`. -/
 theorem smulLeftCLM_fourier_lineDerivOp_eq {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
     {r : ℝ} (f : 𝓢'(E, G)) (m : E) :
     smulLeftCLM G (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (r / 2) : ℝ) : ℂ)) (𝓕 (∂_{m} f)) =
@@ -168,10 +187,12 @@ namespace BesselPotentialSpace
 
 variable {r : ℝ}
 
-/-- On the weighted Fourier side, `∂_m : H^{r+1} → H^r` is multiplication by the normalized
-symbol `2πi ⟪ξ, m⟫ ⟨ξ⟩⁻¹`: volume-almost everywhere, the Fourier transform of `(∂_m u).toLp`, the
-order-`r` weighted Fourier transform of `∂_m u`, is `besselLineDerivSymbol m` times the Fourier
-transform of `u.toLp`, the order-`r + 1` weighted Fourier transform of `u`. -/
+/-- On the weighted Fourier side, $`\partial_m : H^{r+1} \to H^r` is multiplication by the
+normalized symbol $`2\pi i \langle \xi, m \rangle \langle\xi\rangle^{-1}`: volume-almost everywhere,
+the Fourier transform of {lean}`(lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top m u).toLp`,
+the order-{lean}`r` weighted Fourier transform of $`\partial_m u`, is
+{forward}`TauCeti.besselLineDerivSymbol` applied to $`m` times the Fourier transform of
+{lean}`u.toLp`, the order-$`r + 1` weighted Fourier transform of {lean}`u`. -/
 theorem coeFn_fourier_toLp_lineDerivCLM (m : E) (u : H^{r + 1}(E, F)) :
     ⇑(𝓕 (lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top m u).toLp :
         Lp F 2 (volume : Measure E)) =ᵐ[volume] fun x ↦
@@ -181,7 +202,7 @@ theorem coeFn_fourier_toLp_lineDerivCLM (m : E) (u : H^{r + 1}(E, F)) :
     toTemperedDistribution_fourier_toLp, toTemperedDistribution_fourier_toLp,
     toDistr_lineDerivCLM, smulLeftCLM_fourier_lineDerivOp_eq]
 
-/-- At `p = 2`, `‖∂_m u‖_{H^r} ≤ 2π ‖m‖ ‖u‖_{H^{r+1}}`. -/
+/-- At $`p = 2`, $`\|\partial_m u\|_{H^r} \le 2\pi \|m\| \|u\|_{H^{r+1}}`. -/
 theorem norm_lineDerivCLM_apply_le (m : E) (u : H^{r + 1}(E, F)) :
     ‖lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top m u‖ ≤ 2 * π * ‖m‖ * ‖u‖ := by
   rw [← norm_fourier_toLp_eq, ← norm_fourier_toLp_eq u]
@@ -189,15 +210,16 @@ theorem norm_lineDerivCLM_apply_le (m : E) (u : H^{r + 1}(E, F)) :
     rw [hx, norm_smul]
     exact mul_le_mul_of_nonneg_right (TauCeti.norm_besselLineDerivSymbol_le m x) (norm_nonneg _))
 
-/-- At `p = 2`, `∂_m : H^{r+1} → H^r` has operator norm at most `2π ‖m‖`. -/
+/-- At $`p = 2`, $`\partial_m : H^{r+1} \to H^r` has operator norm at most $`2\pi \|m\|`. -/
 theorem norm_lineDerivCLM_le (m : E) :
     ‖(lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top m :
       H^{r + 1}(E, F) →L[ℂ] H^{r}(E, F))‖ ≤ 2 * π * ‖m‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_lineDerivCLM_apply_le m)
 
-/-- On the Fourier side, `∂_m` is multiplication by its symbol `2πi ⟪ξ, m⟫`: for
-`u ∈ H^{r+1}(E, F)`, the Fourier transform of `∂_m u ∈ H^r` is, volume-almost everywhere,
-`2πi ⟪ξ, m⟫` times that of `u`. -/
+/-- On the Fourier side, $`\partial_m` is multiplication by its symbol
+$`2\pi i \langle \xi, m \rangle`: for $`u \in H^{r+1}(E, F)`, the Fourier transform of
+$`\partial_m u \in H^r` is, volume-almost everywhere, $`2\pi i \langle \xi, m \rangle` times that of
+{lean}`u`. -/
 theorem fourierFun_lineDerivCLM (m : E) (u : H^{r + 1}(E, F)) :
     (lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top m u).fourierFun =ᵐ[volume] fun x ↦
       ((2 * π * Complex.I) * ((inner ℝ x m : ℝ) : ℂ)) • u.fourierFun x := by
@@ -207,7 +229,8 @@ theorem fourierFun_lineDerivCLM (m : E) (u : H^{r + 1}(E, F)) :
   push_cast
   ring_nf
 
-/-- **The Fourier transform of the Laplacian**: `𝓕 (Δu) = -4π² ‖ξ‖² 𝓕 u`. -/
+/-- *The Fourier transform of the Laplacian*:
+$`\mathcal{F}(\Delta u) = -4\pi^2 \|\xi\|^2 \mathcal{F} u`. -/
 theorem fourierFun_laplacianCLM (u : H^{r + 2}(E, F)) :
     ∀ᵐ ξ ∂volume, (laplacianCLM r u).fourierFun ξ =
       ((-(4 * π ^ 2 * ‖ξ‖ ^ 2) : ℝ) : ℂ) • u.fourierFun ξ := by
@@ -233,14 +256,14 @@ theorem fourierFun_laplacianCLM (u : H^{r + 2}(E, F)) :
   push_cast
   linear_combination (4 * π ^ 2 * ‖ξ‖ ^ 2 : ℂ) * Complex.I_sq
 
-/-- **The Plancherel identity for Bessel-potential norms.** For `u ∈ H^{r+1}(E, F)` and every
-orthonormal basis `(eᵢ)` of `E`,
+/-- *The Plancherel identity for Bessel-potential norms.* For $`u \in H^{r+1}(E, F)` and every
+orthonormal basis $`(e_i)` of {lean}`E`,
 
-`‖u‖²_{H^{r+1}} = ‖u‖²_{H^r} + (2π)⁻² ∑ᵢ ‖∂_{eᵢ} u‖²_{H^r}`.
+$`\|u\|^2_{H^{r+1}} = \|u\|^2_{H^r} + (2\pi)^{-2} \sum_i \|\partial_{e_i} u\|^2_{H^r}`.
 
-The factor `(2π)⁻²` comes from Mathlib's normalization of the Fourier transform, under which
-`∂_m` has the symbol `2πi ⟪ξ, m⟫` while the Bessel potential has the symbol
-`(1 + ‖ξ‖²)^{s/2}`. -/
+The factor $`(2\pi)^{-2}` comes from Mathlib's normalization of the Fourier transform, under which
+$`\partial_m` has the symbol $`2\pi i \langle \xi, m \rangle` while the Bessel potential has the
+symbol $`(1 + \|\xi\|^2)^{s/2}`. -/
 theorem norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (u : H^{r + 1}(E, F)) :
     ‖u‖ ^ 2 = ‖inclusion (r := r) (by linarith) u‖ ^ 2 +
@@ -262,10 +285,10 @@ theorem norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq {ι : Type
     Real.rpow_add_one (by positivity : 1 + ‖x‖ ^ 2 ≠ 0)]
   field_simp
 
-/-- **Integration by parts on `H^{r+1}`.** For `r ≥ 0` and `f, g ∈ H^{r+1}(E, F)`, the directional
-derivative is skew-adjoint for the `L²` inner product:
-`⟪f, ∂_m g⟫_{L²} = -⟪∂_m f, g⟫_{L²}`. On the Fourier side `∂_m` is multiplication by the imaginary
-symbol `2πi ⟪ξ, m⟫`. -/
+/-- *Integration by parts on $`H^{r+1}`.* For $`r \ge 0` and $`f, g \in H^{r+1}(E, F)`, the
+directional derivative is skew-adjoint for the $`L^2` inner product:
+$`\langle f, \partial_m g \rangle_{L^2} = -\langle \partial_m f, g \rangle_{L^2}`. On the Fourier
+side $`\partial_m` is multiplication by the imaginary symbol $`2\pi i \langle \xi, m \rangle`. -/
 theorem inner_inclusionLp_lineDerivCLM_right_eq_neg_left (hr : 0 ≤ r) (m : E)
     (f g : H^{r + 1}(E, F)) :
     ⟪inclusionLp (by linarith) f,

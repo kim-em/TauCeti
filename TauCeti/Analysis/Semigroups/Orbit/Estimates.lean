@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Semigroups.Basic
 
+set_option doc.verso true
+
 /-!
 # Propagation of semigroup orbit increments
 

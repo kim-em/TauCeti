@@ -13,19 +13,22 @@ import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Integral.ExpDecay
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace-transform resolvents of strongly continuous semigroups
 
-This file develops the pointwise Bochner-integral resolvent for a C₀-semigroup with a
-growth bound, proves that it maps into the generator domain and commutes with the semigroup,
-and establishes the right-inverse identity and norm estimate. It also packages the resolvent as a
-function of the spectral parameter alone (`resolventFun`, extended by the junk value `0` below the
-growth exponent), the form in which it is differentiated in
-`TauCeti/Analysis/Semigroups/Resolvent/Deriv.lean`.
+This file develops the pointwise Bochner-integral resolvent for a C₀-semigroup with a growth bound,
+proves that it maps into the generator domain and commutes with the semigroup, and establishes the
+right-inverse identity and norm estimate. It also packages the resolvent as a function of the
+spectral parameter alone ({forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.resolventFun`,
+extended by the junk value $`0` below the growth exponent), the form in which it is differentiated
+in {module -checked}`TauCeti.Analysis.Semigroups.Resolvent.Deriv`.
 
-## References
-Ported and adapted (Apache 2.0) from `mrdouglasny/hille-yosida`; references include
+## References Ported and adapted (Apache 2.0) from
+[mrdouglasny/hille-yosida](https://github.com/mrdouglasny/hille-yosida); references include
 Engel--Nagel, Linares, Pazy, Hille, and Yosida.
 -/
 
@@ -43,7 +46,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 /-! ## The Resolvent (general growth bound) -/
 
 /-- The growth-bound estimate for a polynomially weighted Laplace-transform integrand:
-`‖t^n e^{-λt} S(t) x‖ ≤ M ‖x‖ t^n e^{-(λ-ω)t}` for `t ≥ 0`. -/
+$`\|t^n e^{-\lambda t} S(t) x\| \le M \|x\| t^n e^{-(\lambda-\omega)t}` for $`t \ge 0`. -/
 lemma StronglyContinuousSemigroup.norm_pow_mul_resolvent_integrand_le
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (n : ℕ) (lambda : ℝ) (x : X) {t : ℝ} (ht : 0 ≤ t) :
@@ -83,8 +86,8 @@ private lemma StronglyContinuousSemigroup.aestronglyMeasurable_pow_mul_resolvent
   exact (by fun_prop : Continuous (fun t : ℝ ↦ t ^ n * Real.exp (-(lambda * t)))).continuousOn.smul
     (hb.continuous_realOperator_apply x).continuousOn
 
-/-- The polynomially weighted Laplace-transform integrand `t^n e^{-λt} S(t) x` is integrable
-on `(0, ∞)` for `ω < λ`. -/
+/-- The polynomially weighted Laplace-transform integrand $`t^n e^{-\lambda t} S(t) x` is integrable
+on $`(0, \infty)` for $`\omega < \lambda`. -/
 lemma StronglyContinuousSemigroup.integrableOn_pow_mul_resolvent_integrand
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (n : ℕ) (lambda : ℝ) (hlam : ω < lambda) (x : X) :
@@ -99,7 +102,8 @@ lemma StronglyContinuousSemigroup.integrableOn_pow_mul_resolvent_integrand
     intro t (ht : 0 < t)
     exact S.norm_pow_mul_resolvent_integrand_le hb n lambda x ht.le
 
-/-- The integrand in the defining resolvent integral is integrable on `(0, ∞)` for `ω < λ`. -/
+/-- The integrand in the defining resolvent integral is integrable on $`(0, \infty)` for
+$`\omega < \lambda`. -/
 lemma StronglyContinuousSemigroup.integrableOn_resolvent_integrand
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (lambda : ℝ) (hlam : ω < lambda) (x : X) :
@@ -107,11 +111,11 @@ lemma StronglyContinuousSemigroup.integrableOn_resolvent_integrand
   simpa only [pow_zero, one_mul] using
     S.integrableOn_pow_mul_resolvent_integrand hb 0 lambda hlam x
 
-/-- The resolvent `R(λ) x = ∫₀^∞ e^{-λt} S(t)x dt` of a C₀-semigroup with growth bound
-`(ω, M)`, for `λ > ω`. A pointwise `X`-valued Bochner integral (so it is well-defined for
-the merely strongly continuous `t ↦ S t`), with built-in norm bound `‖R λ‖ ≤ M/(λ-ω)`.
-No completeness is assumed: on an incomplete space the Bochner integral, and hence the
-resolvent, takes the junk value `0`. -/
+/-- The resolvent $`R(\lambda) x = \int_0^\infty e^{-\lambda t} S(t)x \, dt` of a C₀-semigroup with
+growth bound $`(\omega, M)`, for $`\lambda > \omega`. A pointwise {lean}`X`-valued Bochner integral
+(so it is well-defined for the merely strongly continuous $`t \mapsto S t`), with built-in norm
+bound $`\|R(\lambda)\| \le M/(\lambda-\omega)`. No completeness is assumed: on an incomplete space
+the Bochner integral, and hence the resolvent, takes the junk value $`0`. -/
 noncomputable def StronglyContinuousSemigroup.resolvent
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (lambda : ℝ) (hlam : ω < lambda) : X →L[ℝ] X :=
@@ -163,7 +167,7 @@ theorem StronglyContinuousSemigroup.resolvent_apply
 /-! ## Resolvent-Generator Interface
 
 The resolvent maps into the generator domain and satisfies the right-inverse identity
-from [EN] Thm. II.1.10(i) / [Linares] eq. 0.15. These results need `X` to be complete. -/
+from \[EN\] Thm. II.1.10(i) / \[Linares\] eq. 0.15. These results need $`X` to be complete. -/
 
 section CompleteSpace
 
@@ -209,8 +213,8 @@ private theorem StronglyContinuousSemigroup.resolvent_shift_identity
   simp only [smul_sub, sub_smul, one_smul]
   abel
 
-/-- The integral average `(1/t) • ∫_{(0,t]} e^{-λu} S(u)x du` of the resolvent integrand
-tends to `x` as `t → 0⁺`. -/
+/-- The integral average $`(1/t) \bullet \int_{(0,t]} e^{-\lambda u} S(u)x \, du` of the resolvent
+integrand tends to {lean}`x` as $`t \to 0^+`. -/
 private theorem StronglyContinuousSemigroup.tendsto_average_resolvent_integrand
     (S : StronglyContinuousSemigroup X) (lambda : ℝ) (x : X) :
     Filter.Tendsto
@@ -227,7 +231,7 @@ private theorem StronglyContinuousSemigroup.tendsto_average_resolvent_integrand
   exact S.expShift_realOperator_apply_of_nonneg lambda u hu_nonneg x
 
 
-/-- The generator difference quotient for `R(λ)x` converges to `λ R(λ)x - x`. -/
+/-- The generator difference quotient for $`R(\lambda)x` converges to $`\lambda R(\lambda)x - x`. -/
 private theorem StronglyContinuousSemigroup.resolvent_generator_tendsto
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (lambda : ℝ) (hlam : ω < lambda) (x : X) :
@@ -265,7 +269,7 @@ private theorem StronglyContinuousSemigroup.resolvent_generator_tendsto
         exact hexp_cont.mono_left nhdsWithin_le_nhds
       · exact S.tendsto_average_resolvent_integrand lambda x
 
-/-- **The resolvent commutes with the semigroup**: `R(λ) S(t) x = S(t) R(λ) x`. -/
+/-- *The resolvent commutes with the semigroup*: $`R(\lambda) S(t) x = S(t) R(\lambda) x`. -/
 theorem StronglyContinuousSemigroup.resolvent_realOperator_comm
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (lambda : ℝ) (hlam : ω < lambda) (t : ℝ) (x : X) :
@@ -277,14 +281,14 @@ theorem StronglyContinuousSemigroup.resolvent_realOperator_comm
   rw [map_smul, S.realOperator_def, S.realOperator_def, ← S.map_add_apply, ← S.map_add_apply,
     add_comm]
 
-/-- The resolvent maps all of `X` into the domain of the generator
-([EN] Thm. II.1.10(i), [Linares] eq. 0.15). -/
+/-- The resolvent maps all of {lean}`X` into the domain of the generator
+(\[EN\] Thm. II.1.10(i), \[Linares\] eq. 0.15). -/
 theorem StronglyContinuousSemigroup.resolvent_mem_domain
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (lambda : ℝ) (hlam : ω < lambda) (x : X) : (S.resolvent hb lambda hlam x) ∈ S.domain :=
   (S.mem_domain_iff_tendsto _).mpr ⟨_, S.resolvent_generator_tendsto hb lambda hlam x⟩
 
-/-- The fundamental resolvent identity: `(λI - A) R(λ) x = x`. -/
+/-- The fundamental resolvent identity: $`(\lambda I - A) R(\lambda) x = x`. -/
 theorem StronglyContinuousSemigroup.resolventRightInv
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (lambda : ℝ) (hlam : ω < lambda) (x : X) :
@@ -300,8 +304,9 @@ theorem StronglyContinuousSemigroup.resolventRightInv
 
 end CompleteSpace
 
-/-- **Hille–Yosida resolvent bound**: `‖R λ‖ ≤ M/(λ-ω)` for a C₀ semigroup with
-growth bound `(ω, M)` and `λ > ω` (Hille 1948, Yosida 1948; Engel–Nagel Ch. II). -/
+/-- *Hille–Yosida resolvent bound*: $`\|R(\lambda)\| \le M/(\lambda-\omega)` for a C₀ semigroup with
+growth bound $`(\omega, M)` and $`\lambda > \omega` (Hille 1948, Yosida 1948; Engel–Nagel Ch. II).
+-/
 theorem StronglyContinuousSemigroup.resolvent_norm_le
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M)
     (lambda : ℝ) (hlam : ω < lambda) :
@@ -311,32 +316,35 @@ theorem StronglyContinuousSemigroup.resolvent_norm_le
 
 /-! ## The resolvent as a function of the spectral parameter
 
-`StronglyContinuousSemigroup.resolvent` carries the proof `ω < λ` as an argument, so it is not
-a function of `λ` alone. The variant below drops that argument, extending the resolvent by the
-junk value `0` on `λ ≤ ω`, which is what lets one speak of its limits, derivatives and
-integrals in `λ`. -/
+{forward}`StronglyContinuousSemigroup.resolvent` carries the proof $`\omega < \lambda` as an
+argument, so it is not a function of $`\lambda` alone. The variant below drops that argument,
+extending the resolvent by the junk value $`0` on $`\lambda \le \omega`, which is what lets one
+speak of its limits, derivatives and integrals in $`\lambda`. -/
 
-/-- The Laplace-transform resolvent of `S` as a function of the spectral parameter alone,
-extended by the junk value `0` on `λ ≤ ω`. Unlike `StronglyContinuousSemigroup.resolvent` it
-does not carry the proof `ω < λ`, so it can be differentiated in `λ`. -/
+/-- The Laplace-transform resolvent of {lean}`S` as a function of the spectral parameter alone,
+extended by the junk value $`0` on $`\lambda \le \omega`. Unlike
+{name}`StronglyContinuousSemigroup.resolvent` it does not carry the proof $`\omega < \lambda`, so it
+can be differentiated in $`\lambda`. -/
 noncomputable def StronglyContinuousSemigroup.resolventFun
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M) (lambda : ℝ) :
     X →L[ℝ] X :=
   if h : ω < lambda then S.resolvent hb lambda h else 0
 
-/-- Above the growth exponent, `resolventFun` is the Laplace-transform resolvent. -/
+/-- Above the growth exponent, {name}`StronglyContinuousSemigroup.resolventFun` is the
+Laplace-transform resolvent. -/
 @[simp] theorem StronglyContinuousSemigroup.resolventFun_of_lt
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M) {lambda : ℝ}
     (h : ω < lambda) : S.resolventFun hb lambda = S.resolvent hb lambda h :=
   dite_eq_left h
 
-/-- Below the growth exponent, `resolventFun` takes its junk value `0`. -/
+/-- Below the growth exponent, {name}`StronglyContinuousSemigroup.resolventFun` takes its junk value
+$`0`. -/
 @[simp] theorem StronglyContinuousSemigroup.resolventFun_of_le
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M) {lambda : ℝ}
     (h : lambda ≤ ω) : S.resolventFun hb lambda = 0 :=
   dite_eq_right (not_lt.mpr h)
 
-/-- `resolventFun` in integral form. -/
+/-- {name}`StronglyContinuousSemigroup.resolventFun` in integral form. -/
 theorem StronglyContinuousSemigroup.resolventFun_apply
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M) {lambda : ℝ}
     (h : ω < lambda) (x : X) :
@@ -344,29 +352,30 @@ theorem StronglyContinuousSemigroup.resolventFun_apply
       = ∫ t in Set.Ioi 0, Real.exp (-(lambda * t)) • S.realOperator t x := by
   rw [S.resolventFun_of_lt hb h, S.resolvent_apply]
 
-/-- The Hille--Yosida bound `‖R λ‖ ≤ M/(λ-ω)` for `resolventFun`. -/
+/-- The Hille--Yosida bound $`\|R(\lambda)\| \le M/(\lambda-\omega)` for
+{name}`StronglyContinuousSemigroup.resolventFun`. -/
 theorem StronglyContinuousSemigroup.resolventFun_norm_le
     (S : StronglyContinuousSemigroup X) {ω M : ℝ} (hb : S.HasGrowthBound ω M) {lambda : ℝ}
     (h : ω < lambda) : ‖S.resolventFun hb lambda‖ ≤ M / (lambda - ω) := by
   rw [S.resolventFun_of_lt hb h]
   exact S.resolvent_norm_le hb lambda h
 
-/-! ## Contraction-semigroup specializations (`M = 1`, `ω = 0`) -/
+/-! ## Contraction-semigroup specializations ($`M = 1`, $`\omega = 0`) -/
 
-/-- The resolvent of a contraction semigroup, the `(0, 1)` case. -/
+/-- The resolvent of a contraction semigroup, the $`(0, 1)` case. -/
 noncomputable def ContractionSemigroup.resolvent (S : ContractionSemigroup X)
     (lambda : ℝ) (hlam : 0 < lambda) : X →L[ℝ] X :=
   S.toStronglyContinuousSemigroup.resolvent S.hasGrowthBound lambda (by simpa using hlam)
 
 /-- The contraction resolvent unfolds to the Laplace-transform integral
-`R(λ) x = ∫₀^∞ e^{-λt} S(t)x dt`, the `(0, 1)` case. -/
+$`R(\lambda) x = \int_0^\infty e^{-\lambda t} S(t)x \, dt`, the $`(0, 1)` case. -/
 theorem ContractionSemigroup.resolvent_apply (S : ContractionSemigroup X)
     (lambda : ℝ) (hlam : 0 < lambda) (x : X) :
     S.resolvent lambda hlam x
       = ∫ t in Set.Ioi 0, Real.exp (-(lambda * t)) • S.realOperator t x := by
   rfl
 
-/-- The contraction resolvent is the `(0, 1)` case of the general semigroup resolvent. -/
+/-- The contraction resolvent is the $`(0, 1)` case of the general semigroup resolvent. -/
 theorem ContractionSemigroup.resolvent_eq_stronglyContinuousSemigroup_resolvent
     (S : ContractionSemigroup X) (lambda : ℝ) (hlambda : 0 < lambda) :
     S.resolvent lambda hlambda =
@@ -387,8 +396,8 @@ theorem ContractionSemigroup.resolvent_mem_domain (S : ContractionSemigroup X)
   S.toStronglyContinuousSemigroup.resolvent_mem_domain S.hasGrowthBound lambda
     (by simpa using hlam) x
 
-/-- The contraction resolvent right-inverse identity `(λI - A) R(λ) x = x`, the `(0, 1)` case
-(cf. `StronglyContinuousSemigroup.resolventRightInv`). -/
+/-- The contraction resolvent right-inverse identity $`(\lambda I - A) R(\lambda) x = x`, the
+$`(0, 1)` case (cf. {name}`StronglyContinuousSemigroup.resolventRightInv`). -/
 theorem ContractionSemigroup.resolventRightInv (S : ContractionSemigroup X)
     (lambda : ℝ) (hlam : 0 < lambda) (x : X) :
     lambda • S.resolvent lambda hlam x
@@ -401,7 +410,7 @@ theorem ContractionSemigroup.resolventRightInv (S : ContractionSemigroup X)
 
 end CompleteSpace
 
-/-- The contraction resolvent bound `‖R λ‖ ≤ 1/λ`, the `(0, 1)` case. -/
+/-- The contraction resolvent bound $`\|R(\lambda)\| \le 1/\lambda`, the $`(0, 1)` case. -/
 theorem ContractionSemigroup.resolvent_norm_le (S : ContractionSemigroup X)
     (lambda : ℝ) (hlam : 0 < lambda) :
     ‖S.resolvent lambda hlam‖ ≤ 1 / lambda := by
@@ -411,27 +420,29 @@ theorem ContractionSemigroup.resolvent_norm_le (S : ContractionSemigroup X)
   exact h
 
 /-- The resolvent of a contraction semigroup as a function of the spectral parameter alone,
-the `(ω, M) = (0, 1)` case of `StronglyContinuousSemigroup.resolventFun`. -/
+the $`(\omega, M) = (0, 1)` case of {name}`StronglyContinuousSemigroup.resolventFun`. -/
 noncomputable def ContractionSemigroup.resolventFun (S : ContractionSemigroup X)
     (lambda : ℝ) : X →L[ℝ] X :=
   S.toStronglyContinuousSemigroup.resolventFun S.hasGrowthBound lambda
 
-/-- The contraction resolvent function is the `(ω, M) = (0, 1)` case of
-`StronglyContinuousSemigroup.resolventFun`. -/
+/-- The contraction resolvent function is the $`(\omega, M) = (0, 1)` case of
+{name}`StronglyContinuousSemigroup.resolventFun`. -/
 theorem ContractionSemigroup.resolventFun_eq (S : ContractionSemigroup X) :
     S.resolventFun = S.toStronglyContinuousSemigroup.resolventFun S.hasGrowthBound :=
   -- the parentheses suppress the automatic `@[defeq]` tag, which an exported theorem may not
   -- carry when its proof unfolds an unexposed definition
   (rfl)
 
-/-- For a positive parameter, `resolventFun` is the contraction resolvent. -/
+/-- For a positive parameter, {name}`StronglyContinuousSemigroup.resolventFun` is the contraction
+resolvent. -/
 @[simp] theorem ContractionSemigroup.resolventFun_of_pos (S : ContractionSemigroup X)
     {lambda : ℝ} (h : 0 < lambda) : S.resolventFun lambda = S.resolvent lambda h := by
   ext x
   rw [S.resolventFun_eq, S.toStronglyContinuousSemigroup.resolventFun_of_lt S.hasGrowthBound h,
     S.toStronglyContinuousSemigroup.resolvent_apply, S.resolvent_apply]
 
-/-- For a nonpositive parameter, `resolventFun` takes its junk value `0`. -/
+/-- For a nonpositive parameter, {name}`StronglyContinuousSemigroup.resolventFun` takes its junk
+value $`0`. -/
 @[simp] theorem ContractionSemigroup.resolventFun_of_nonpos (S : ContractionSemigroup X)
     {lambda : ℝ} (h : lambda ≤ 0) : S.resolventFun lambda = 0 :=
   S.toStronglyContinuousSemigroup.resolventFun_of_le S.hasGrowthBound h

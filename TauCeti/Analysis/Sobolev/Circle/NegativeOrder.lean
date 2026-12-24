@@ -12,52 +12,59 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.Deriv.AddCircle
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle diffeomorphisms act on the Sobolev spaces of negative order
 
-A fixed diffeomorphism `φ` of the circle should induce a bounded isomorphism `u ↦ u ∘ φ` of every
-Sobolev space `H^s`, `s` real, so that these spaces do not depend on the parametrization of the
-circle. `TauCeti/Analysis/Sobolev/Circle/Diffeomorphism.lean` treats the orders `s ≥ 0`, where
-`u ∘ φ` is precomposition of square-integrable functions. This file treats the orders `t ≤ 0`,
-where an element of `H^t` is in general not a function, and `u ∘ φ` is defined by duality.
+A fixed diffeomorphism $`\varphi` of the circle should induce a bounded isomorphism
+$`u \mapsto u \circ \varphi` of every Sobolev space $`H^s`, $`s` real, so that these spaces do not
+depend on the parametrization of the circle.
+{module}`TauCeti.Analysis.Sobolev.Circle.Diffeomorphism` treats the orders $`s \ge 0`, where
+$`u \circ \varphi` is precomposition of square-integrable functions. This file treats the orders
+$`t \le 0`, where an element of $`H^t` is in general not a function, and $`u \circ \varphi` is
+defined by duality.
 
-Let `φ` have the lift `F`, `F (x + T) = F x + T`, with smooth derivative `0 < c ≤ F' ≤ M`. The
-change of variables `y = φ x` shows that the `L²` adjoint of precomposition with `φ` is
-`v ↦ (v / F') ∘ φ⁻¹` (`TauCeti.CircleSobolev.adjoint_precompEquivOfLift`). Division by the smooth
-function `F'` and precomposition with `φ⁻¹` both preserve `H^(-t)`, `-t ≥ 0`, so this adjoint
-restricts to an automorphism `Q` of the Hilbert space `H^(-t)`. The space `H^t` is identified with
-`H^(-t)` by the isometry `TauCeti.CircleSobolev.weightEquiv`, under which the inner product of
-`H^(-t)` becomes the `L²` pairing of `H^t` with `H^(-t)`. Transporting the Hilbert adjoint of `Q`
-along this isometry gives an automorphism of `H^t`
-(`TauCeti.CircleSobolev.precompNonposEquivOfLift`). On the dense subspace `H⁰` of `H^t` it is
-precomposition with `φ` (`TauCeti.CircleSobolev.precompNonposEquivOfLift_inclusion`), which
-determines it.
+Let $`\varphi` have the lift $`F`, $`F(x + T) = F(x) + T`, with smooth derivative
+$`0 < c \le F' \le M`. The change of variables $`y = \varphi x` shows that the $`L^2` adjoint of
+precomposition with $`\varphi` is $`v \mapsto (v / F') \circ \varphi^{-1}`
+({forward}`TauCeti.CircleSobolev.adjoint_precompEquivOfLift`). Division by the smooth function $`F'`
+and precomposition with $`\varphi^{-1}` both preserve $`H^{-t}`, $`-t \ge 0`, so this adjoint
+restricts to an automorphism $`Q` of the Hilbert space $`H^{-t}`. The space $`H^t` is identified
+with $`H^{-t}` by the isometry {name}`TauCeti.CircleSobolev.weightEquiv`, under which the inner
+product of $`H^{-t}` becomes the $`L^2` pairing of $`H^t` with $`H^{-t}`. Transporting the Hilbert
+adjoint of $`Q` along this isometry gives an automorphism of $`H^t`
+({forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift`). On the dense subspace $`H^0` of $`H^t`
+it is precomposition with $`\varphi`
+({forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift_inclusion`), which determines it.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.precompNonposEquivOfLift`: for `t ≤ 0` and `φ` with lift `F` and smooth
-  derivative `0 < c ≤ F' ≤ M`, the continuous linear automorphism `u ↦ u ∘ φ` of `H^t`.
+* {forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift`: for $`t \le 0` and $`\varphi` with lift
+  $`F` and smooth derivative $`0 < c \le F' \le M`, the continuous linear automorphism
+  $`u \mapsto u \circ \varphi` of $`H^t`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.adjoint_precompEquivOfLift`: the `L²` adjoint of `u ↦ u ∘ φ` is
-  `v ↦ (v / F') ∘ φ⁻¹`.
-* `TauCeti.CircleSobolev.precompNonposEquivOfLift_inclusion`: on elements of `H⁰` it is the
-  precomposition `TauCeti.CircleSobolev.precompEquivOfLift`; similarly for its inverse
-  (`TauCeti.CircleSobolev.precompNonposEquivOfLift_symm_inclusion`).
-* `TauCeti.CircleSobolev.inclusion_precompNonposEquivOfLift_of_le` and
-  `TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift_of_nonpos`: the operators on all the
-  real orders are compatible with the inclusions `H^s → H^t`, `t ≤ s`.
-* `TauCeti.CircleSobolev.precompNonposEquivOfLift_symm_eq`: the inverse is precomposition with the
-  inverse map of the circle, presented by any of its smooth lifts.
+* {forward}`TauCeti.CircleSobolev.adjoint_precompEquivOfLift`: the $`L^2` adjoint of
+  $`u \mapsto u \circ \varphi` is $`v \mapsto (v / F') \circ \varphi^{-1}`.
+* {forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift_inclusion`: on elements of $`H^0` it is
+  the precomposition {name}`TauCeti.CircleSobolev.precompEquivOfLift`; similarly for its inverse
+  ({forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift_symm_inclusion`).
+* {forward}`TauCeti.CircleSobolev.inclusion_precompNonposEquivOfLift_of_le` and
+  {forward}`TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift_of_nonpos`: the operators on
+  all the real orders are compatible with the inclusions $`H^s \to H^t`, $`t \le s`.
+* {forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift_symm_eq`: the inverse is precomposition
+  with the inverse map of the circle, presented by any of its smooth lifts.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, Chapter 4, §1 (Sobolev spaces of negative
+* M. E. Taylor, _Partial Differential Equations I_, Chapter 4, §1 (Sobolev spaces of negative
   order on the torus as duals, and their invariance under diffeomorphisms).
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, for the Sobolev spaces of boundary maps on which
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, for the Sobolev spaces of boundary maps on which
   the Hardy decompositions of cut Riemann surfaces are carried out.
 -/
 
@@ -81,10 +88,12 @@ variable {F F' : ℝ → ℝ} {c M : ℝ} (hF : ∀ x, HasDerivAt F (F' x) x)
   (hcF : ∀ x, c ≤ F' x) (hMF : ∀ x, F' x ≤ M) (hF' : ContDiff ℝ ∞ F')
 
 include hF' in
-/-- **The `L²` adjoint of precomposition with a circle diffeomorphism.** Let `φ` have the lift `F`
-with smooth derivative `0 < c ≤ F' ≤ M`, and let `f'` be `F'` regarded as a function on the
-circle. The adjoint of `u ↦ u ∘ φ` on `H⁰ = L²` is `v ↦ (v / f') ∘ φ⁻¹`: by the change of variables
-`y = φ x`, `∫ conj (v y) (u (φ y)) dy = ∫ conj ((v / f') (φ⁻¹ y)) u y dy`. -/
+/-- *The $`L^2` adjoint of precomposition with a circle diffeomorphism.* Let {lean}`φ` have the lift
+{lean}`F` with smooth derivative $`0 < c \le F' \le M`, and let {lean}`f'` be {lean}`F'` regarded as
+a function on the circle. The adjoint of $`u \mapsto u \circ \varphi` on $`H^0 = L^2` is
+$`v \mapsto (v / f') \circ \varphi^{-1}`: by the change of variables $`y = \varphi x`,
+$`\int \overline{v(y)}\, u(\varphi(y))\, dy = \int \overline{(v / f')(\varphi^{-1}(y))}\, u(y)\, dy`.
+-/
 theorem adjoint_precompEquivOfLift {f' : AddCircle T → ℂ} (hf' : ∀ x : ℝ, f' x = F' x) :
     ContinuousLinearMap.adjoint
         (precompEquivOfLift hF hper hφ hc hcF hMF : CircleSobolev 0 ℂ →L[ℂ] CircleSobolev 0 ℂ) =
@@ -130,14 +139,14 @@ theorem adjoint_precompEquivOfLift {f' : AddCircle T → ℂ} (hf' : ∀ x : ℝ
   simp [g, P, Function.Periodic.lift_coe]
   field_simp
 
-/-- The `L²` adjoint `v ↦ (v / F') ∘ φ⁻¹` of precomposition with `φ`, as an automorphism of `H^s`,
-`s ≥ 0`. -/
+/-- The $`L^2` adjoint $`v \mapsto (v / F') \circ \varphi^{-1}` of precomposition with {lean}`φ`, as
+an automorphism of $`H^s`, $`s \ge 0`. -/
 private def adjointEquiv {s : ℝ} (hs : 0 ≤ s) : CircleSobolev s ℂ ≃L[ℂ] CircleSobolev s ℂ :=
   (mulFourierSeriesEquiv (derivOfLift hF hper hF'.continuous)
     (contDiff_derivOfLift hF hper hF' _) (derivOfLift_ne_zero hF hper hc hcF _)).symm.trans
     (precompSmoothEquivOfLift hF hper hφ hc hcF hMF hF' hs).symm
 
-/-- In `H⁰`, `adjointEquiv` is the `L²` adjoint of precomposition with `φ`. -/
+/-- In $`H^0`, {name}`adjointEquiv` is the $`L^2` adjoint of precomposition with {lean}`φ`. -/
 private theorem inclusion_adjointEquiv {s : ℝ} (hs : 0 ≤ s) (a : CircleSobolev s ℂ) :
     inclusion hs (adjointEquiv hF hper hφ hc hcF hMF hF' hs a) =
       ContinuousLinearMap.adjoint
@@ -151,20 +160,21 @@ private theorem inclusion_adjointEquiv {s : ℝ} (hs : 0 ≤ s) (a : CircleSobol
     coe_mulFourierSeriesEquiv_symm, inclusion_mulFourierSeries hs (hsum _) (hsum _),
     ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
 
-/-- **Smooth circle diffeomorphisms act on `H^t`, `t ≤ 0`.** Let `φ` be the map of the circle with
-lift `F`, so that `F (x + T) = F x + T` and `φ x = F x`, and suppose that `F` has a smooth
-derivative with `0 < c ≤ F' ≤ M`. Then for every real `t ≤ 0`, `u ↦ u ∘ φ` is a continuous linear
-automorphism of `H^t`. It is defined by duality with `H^(-t)`: under the isometry
-`weightEquiv t (-t)` it is the Hilbert adjoint on `H^(-t)` of `v ↦ (v / F') ∘ φ⁻¹`. On elements of
-`H⁰` it is precomposition with `φ` (`TauCeti.CircleSobolev.precompNonposEquivOfLift_inclusion`),
-and its inverse is precomposition with the inverse map of the circle
-(`TauCeti.CircleSobolev.precompNonposEquivOfLift_symm_eq`). -/
+/-- *Smooth circle diffeomorphisms act on $`H^t`, $`t \le 0`.* Let {lean}`φ` be the map of the
+circle with lift {lean}`F`, so that $`F(x + T) = F(x) + T` and $`\varphi x = F x`, and suppose that
+{lean}`F` has a smooth derivative with $`0 < c \le F' \le M`. Then for every real $`t \le 0`,
+$`u \mapsto u \circ \varphi` is a continuous linear automorphism of $`H^t`. It is defined by duality
+with $`H^{-t}`: under the isometry {lean}`weightEquiv t (-t)` it is the Hilbert adjoint on $`H^{-t}`
+of $`v \mapsto (v / F') \circ \varphi^{-1}`. On elements of $`H^0` it is precomposition with
+{lean}`φ` ({forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift_inclusion`), and its inverse is
+precomposition with the inverse map of the circle
+({forward}`TauCeti.CircleSobolev.precompNonposEquivOfLift_symm_eq`). -/
 def precompNonposEquivOfLift {t : ℝ} (ht : t ≤ 0) : CircleSobolev t ℂ ≃L[ℂ] CircleSobolev t ℂ :=
   let Q := adjointEquiv hF hper hφ hc hcF hMF hF' (neg_nonneg.2 ht)
   (weightEquiv t (-t) ℂ).toContinuousLinearEquiv.trans
     (Q.adjointEquiv.trans (weightEquiv t (-t) ℂ).toContinuousLinearEquiv.symm)
 
-/-- The defining formula of `precompNonposEquivOfLift`. -/
+/-- The defining formula of {name}`precompNonposEquivOfLift`. -/
 private theorem weightEquiv_precompNonposEquivOfLift {t : ℝ} (ht : t ≤ 0) (a : CircleSobolev t ℂ) :
     weightEquiv t (-t) ℂ (precompNonposEquivOfLift hF hper hφ hc hcF hMF hF' ht a) =
       ContinuousLinearMap.adjoint
@@ -172,8 +182,8 @@ private theorem weightEquiv_precompNonposEquivOfLift {t : ℝ} (ht : t ≤ 0) (a
           CircleSobolev (-t) ℂ →L[ℂ] CircleSobolev (-t) ℂ) (weightEquiv t (-t) ℂ a) := by
   simp [precompNonposEquivOfLift]
 
-/-- **Precomposition on `H^t`, `t ≤ 0`, extends precomposition on `H⁰`.** For `u ∈ H⁰`, the
-element `u ∘ φ` of `H^t` is the image of the element `u ∘ φ` of `H⁰`. -/
+/-- *Precomposition on $`H^t`, $`t \le 0`, extends precomposition on $`H^0`.* For $`u \in H^0`, the
+element $`u \circ \varphi` of $`H^t` is the image of the element $`u \circ \varphi` of $`H^0`. -/
 @[simp]
 theorem precompNonposEquivOfLift_inclusion {t : ℝ} (ht : t ≤ 0) (a : CircleSobolev 0 ℂ) :
     precompNonposEquivOfLift hF hper hφ hc hcF hMF hF' ht (inclusion ht a) =
@@ -184,8 +194,8 @@ theorem precompNonposEquivOfLift_inclusion {t : ℝ} (ht : t ≤ 0) (a : CircleS
     ContinuousLinearMap.adjoint_inner_right, ContinuousLinearEquiv.coe_coe,
     inner_weightEquiv_inclusion]
 
-/-- For `u ∈ H⁰`, the inverse of precomposition on `H^t`, `t ≤ 0`, sends `u` to the image of the
-inverse precomposition of `u` in `H⁰`. -/
+/-- For $`u \in H^0`, the inverse of precomposition on $`H^t`, $`t \le 0`, sends $`u` to the image
+of the inverse precomposition of $`u` in $`H^0`. -/
 @[simp]
 theorem precompNonposEquivOfLift_symm_inclusion {t : ℝ} (ht : t ≤ 0) (a : CircleSobolev 0 ℂ) :
     (precompNonposEquivOfLift hF hper hφ hc hcF hMF hF' ht).symm (inclusion ht a) =
@@ -193,8 +203,8 @@ theorem precompNonposEquivOfLift_symm_inclusion {t : ℝ} (ht : t ≤ 0) (a : Ci
   rw [ContinuousLinearEquiv.symm_apply_eq, precompNonposEquivOfLift_inclusion,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- At the order `0`, `precompNonposEquivOfLift` is the precomposition `precompEquivOfLift` on
-`H⁰`. -/
+/-- At the order $`0`, {name}`precompNonposEquivOfLift` is the precomposition
+{name}`precompEquivOfLift` on $`H^0`. -/
 @[simp]
 theorem precompNonposEquivOfLift_zero :
     precompNonposEquivOfLift hF hper hφ hc hcF hMF hF' le_rfl =
@@ -203,8 +213,8 @@ theorem precompNonposEquivOfLift_zero :
     simpa only [inclusion_refl] using precompNonposEquivOfLift_inclusion hF hper hφ hc hcF hMF hF'
       le_rfl a
 
-/-- Precomposition on the different orders `t' ≤ t ≤ 0` is compatible with the inclusion
-`H^t → H^t'`. -/
+/-- Precomposition on the different orders $`t' \le t \le 0` is compatible with the inclusion
+$`H^t \to H^{t'}`. -/
 theorem inclusion_precompNonposEquivOfLift_of_le {t t' : ℝ} (ht : t ≤ 0) (htt' : t' ≤ t)
     (a : CircleSobolev t ℂ) :
     inclusion htt' (precompNonposEquivOfLift hF hper hφ hc hcF hMF hF' ht a) =
@@ -221,8 +231,8 @@ theorem inclusion_precompNonposEquivOfLift_of_le {t t' : ℝ} (ht : t ≤ 0) (ht
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
     ← inclusion_single ht n x, precompNonposEquivOfLift_inclusion, inclusion_inclusion]
 
-/-- For `t ≤ 0 ≤ s`, precomposition on `H^s` and on `H^t` are compatible with the inclusion
-`H^s → H^t`. -/
+/-- For $`t \le 0 \le s`, precomposition on $`H^s` and on $`H^t` are compatible with the inclusion
+$`H^s \to H^t`. -/
 theorem inclusion_precompSmoothEquivOfLift_of_nonpos {s t : ℝ} (hs : 0 ≤ s) (ht : t ≤ 0)
     (a : CircleSobolev s ℂ) :
     inclusion (ht.trans hs) (precompSmoothEquivOfLift hF hper hφ hc hcF hMF hF' hs a) =
@@ -230,9 +240,9 @@ theorem inclusion_precompSmoothEquivOfLift_of_nonpos {s t : ℝ} (hs : 0 ≤ s) 
   rw [← inclusion_inclusion ht hs, inclusion_precompSmoothEquivOfLift,
     ← inclusion_inclusion ht hs, precompNonposEquivOfLift_inclusion]
 
-/-- The inverse of `precompNonposEquivOfLift` is `precompNonposEquivOfLift` for the inverse map
-`ψ` of the circle, presented by any lift `G` of `ψ` with smooth derivative between two positive
-constants. -/
+/-- The inverse of {name}`precompNonposEquivOfLift` is {name}`precompNonposEquivOfLift` for the
+inverse map {lean}`ψ` of the circle, presented by any lift {lean}`G` of {lean}`ψ` with smooth
+derivative between two positive constants. -/
 theorem precompNonposEquivOfLift_symm_eq {ψ : AddCircle T → AddCircle T} {G G' : ℝ → ℝ}
     {c' M' : ℝ} (hG : ∀ x, HasDerivAt G (G' x) x) (hperG : ∀ x, G (x + T) = G x + T)
     (hψ : ∀ x : ℝ, ψ x = G x) (hc' : 0 < c') (hcG : ∀ x, c' ≤ G' x) (hMG : ∀ x, G' x ≤ M')

@@ -9,23 +9,29 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # A maximum principle for finite weighted sums
 
-Let `r i : G → G` be arbitrary maps and let `c i` be nonnegative real weights whose sum is
-strictly smaller than `l`. A real function `v` bounded above and satisfying
-`l * v x ≤ ∑ i ∈ s, c i * v (r i x)` is nonpositive. The supremum need not be attained, and
-no topology, group structure, or finiteness assumption on `G` is required.
+Let $`r i : G \to G` be arbitrary maps and let $`c(i)` be nonnegative real weights whose sum is
+strictly smaller than $`l`. A real function $`v` bounded above and satisfying
+$`l \cdot v(x) \le \sum_{i \in s} c(i) \cdot v(r(i, x))` is nonpositive. The supremum need not be
+attained, and no topology, group structure, or finiteness assumption on $`G` is required.
 
 The comparison form only requires the difference of a subsolution and a supersolution to be
 bounded above. In particular, the supersolution itself can be unbounded. This permits comparing
 a matrix coefficient with a sum of absolute values of zero terms. The inhomogeneous form gives
-the uniform bound `b / (l - ∑ i ∈ s, c i)` for a subsolution with constant error `b`.
+the uniform bound $`\frac{b}{l - \sum_{i \in s} c(i)}` for a subsolution with constant error $`b`.
 
-The maximum principle is the real-weight form of the statement named
-`New.SiegelWeil.maximum_principle` in `src/Lib/Weil/Unramified/HeckeTransfer.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
-The proofs here use the least-upper-bound property of the real numbers.
+The maximum principle is the real-weight form of the statement named maximum principle (namespace
+New.SiegelWeil) in
+[src/Lib/Weil/Unramified/HeckeTransfer.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Weil/Unramified/HeckeTransfer.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]). The proofs here use the
+least-upper-bound property of the real numbers.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -36,8 +42,9 @@ namespace TauCeti
 
 variable {G ι : Type*} {s : Finset ι} {c : ι → ℝ} {l : ℝ} {r : ι → G → G}
 
-/-- **Finite weighted maximum principle.** If the total nonnegative weight is less than `l`,
-a bounded-above subsolution of `l * v ≤ ∑ i ∈ s, c i * v ∘ r i` is nonpositive. -/
+/-- *Finite weighted maximum principle.* If the total nonnegative weight is less than {lean}`l`, a
+bounded-above subsolution of $`l \cdot v \le \sum_{i \in s} c(i) \cdot (v \circ r(i))` is
+nonpositive. -/
 theorem nonpos_of_mul_le_sum (hc : ∀ i ∈ s, 0 ≤ c i) (hl : ∑ i ∈ s, c i < l)
     {v : G → ℝ} (hv : BddAbove (range v))
     (hsub : ∀ x, l * v x ≤ ∑ i ∈ s, c i * v (r i x)) (x : G) : v x ≤ 0 := by
@@ -58,8 +65,8 @@ theorem nonpos_of_mul_le_sum (hc : ∀ i ∈ s, 0 ≤ c i) (hl : ∑ i ∈ s, c 
   have hMnonpos : M ≤ 0 := by nlinarith
   exact (hM x).trans hMnonpos
 
-/-- **Comparison for finite weighted sums.** A subsolution lies below a supersolution if their
-difference is bounded above and the total nonnegative weight is strictly less than `l`.
+/-- *Comparison for finite weighted sums.* A subsolution lies below a supersolution if their
+difference is bounded above and the total nonnegative weight is strictly less than {lean}`l`.
 Neither function needs to be bounded individually. -/
 theorem le_of_mul_sub_sum_le (hc : ∀ i ∈ s, 0 ≤ c i) (hl : ∑ i ∈ s, c i < l)
     {v w : G → ℝ} (hvw : BddAbove (range (fun x ↦ v x - w x)))
@@ -70,9 +77,9 @@ theorem le_of_mul_sub_sum_le (hc : ∀ i ∈ s, 0 ≤ c i) (hl : ∑ i ∈ s, c 
   · simp only [mul_sub, sum_sub_distrib]
     linarith [hsub y]
 
-/-- **Uniform error bound.** A bounded-above function with
-`l * v x ≤ ∑ i ∈ s, c i * v (r i x) + b` is at most `b / (l - ∑ i ∈ s, c i)`.
-The error `b` may have either sign. -/
+/-- *Uniform error bound.* A bounded-above function with
+{lean}`l * v x ≤ ∑ i ∈ s, c i * v (r i x) + b` is at most {lean}`b / (l - ∑ i ∈ s, c i)`.
+The error {lean}`b` may have either sign. -/
 theorem le_div_sub_sum_of_mul_le_sum_add (hc : ∀ i ∈ s, 0 ≤ c i)
     (hl : ∑ i ∈ s, c i < l) {v : G → ℝ} (hv : BddAbove (range v)) {b : ℝ}
     (hsub : ∀ x, l * v x ≤ ∑ i ∈ s, c i * v (r i x) + b) (x : G) :

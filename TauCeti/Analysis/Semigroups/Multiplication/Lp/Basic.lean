@@ -11,22 +11,25 @@ import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication semigroups on ℓᵖ
 
-For an arbitrary nonnegative multiplier `m : ι → ℝ≥0`, the operators
-`S(t)x i = exp (-t * m i) * x i` form a contraction semigroup on real `ℓᵖ`, for
-`1 ≤ p < ∞`. No boundedness of `m` is assumed. Its generator has exactly the natural domain
-`{x | Memℓp (fun i => m i * x i) p}` and acts as multiplication by `-m`.
-For `λ > 0`, its resolvent is multiplication by `(λ + m)⁻¹`.
+For an arbitrary nonnegative multiplier $`m : \iota \to \mathbb{R}\ge0`, the operators
+$`S(t)x_i = \exp(-t \cdot m_i) \cdot x_i` form a contraction semigroup on real $`\mathcal{l}^p`, for
+$`1 \le p < \infty`. No boundedness of $`m` is assumed. Its generator has exactly the natural domain
+$`\{x \mid (i \mapsto m(i) \cdot x(i)) \in \ell^p\}` and acts as multiplication by $`-m`.
+For $`\lambda > 0`, its resolvent is multiplication by $`(\lambda + m)^{-1}`.
 
 The finite-exponent hypothesis is essential: unbounded multipliers need not yield strong
-continuity on `ℓ∞`.
+continuity on $`\ell^\infty`.
 
 ## References
 
-K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
 Section I.4.c (multiplication semigroups).
 -/
 
@@ -98,8 +101,8 @@ private theorem lpMultiplicationOperator_continuousAt_zero (hp : p ≠ ∞)
   simpa only [hzero, ContinuousLinearMap.id_apply] using
     (tendsto_finsetSum s fun i _ => (hsingle i (a i)).tendsto)
 
-/-- The contraction semigroup of multiplication by `exp (-t * m)` on real ℓᵖ, for
-`1 ≤ p < ∞`. The nonnegative multiplier `m` may be unbounded. -/
+/-- The contraction semigroup of multiplication by $`\exp (-t \cdot m)` on real ℓᵖ, for
+$`1 \le p < \infty`. The nonnegative multiplier {lean}`m` may be unbounded. -/
 def ContractionSemigroup.ofLpMultiplication (hp : p ≠ ∞) (m : ι → ℝ≥0) :
     ContractionSemigroup (lp (fun _ : ι => ℝ) p) where
   toFun := lpMultiplicationOperator m
@@ -123,7 +126,7 @@ theorem ContractionSemigroup.ofLpMultiplication_apply_apply_apply (hp : p ≠ �
     ofLpMultiplication hp m t x i = Real.exp (-((t : ℝ) * m i)) * x i :=
   lpMultiplicationOperator_apply m t x i
 
-/-- The Laplace resolvent acts coordinatewise by multiplication with `(λ + m i)⁻¹`. -/
+/-- The Laplace resolvent acts coordinatewise by multiplication with $`(\lambda + m(i))^{-1}`. -/
 @[simp]
 theorem ContractionSemigroup.ofLpMultiplication_resolvent_apply_apply (hp : p ≠ ∞)
     (m : ι → ℝ≥0) {c : ℝ} (hc : 0 < c) (x : lp (fun _ : ι => ℝ) p) (i : ι) :
@@ -157,8 +160,10 @@ theorem ContractionSemigroup.ofLpMultiplication_resolvent_apply_apply (hp : p �
     simpa using integral_pow_mul_exp_neg_mul_Ioi 0 (by positivity : 0 < c + (m i : ℝ))
   rw [hint]
 
-/-- The infinitesimal generator of the multiplication semigroup acts coordinatewise as `-m`.
-Its domain is characterized by `ofLpMultiplication_mem_domain_iff`. -/
+/-- The infinitesimal generator of the multiplication semigroup acts coordinatewise as $`-m`. Its
+domain is characterized by
+{forward (full := TauCeti.Semigroups.ContractionSemigroup.ofLpMultiplication_mem_domain_iff)}`ofLpMultiplication_mem_domain_iff`.
+-/
 @[simp]
 theorem ContractionSemigroup.ofLpMultiplication_generator_apply_apply (hp : p ≠ ∞)
     (m : ι → ℝ≥0)
@@ -263,7 +268,7 @@ theorem ContractionSemigroup.ofLpMultiplication_not_continuousAt_zero (hp : p �
   rw [dist_eq_norm] at hs
   exact (not_lt_of_ge hbound) hs
 
-/-- On ℓᵖ indexed by the natural numbers, the unbounded multiplier `m n = n + 1` gives a
+/-- On ℓᵖ indexed by the natural numbers, the unbounded multiplier $`m(n) = n + 1` gives a
 multiplication contraction semigroup that is not continuous in operator norm at zero. -/
 theorem ContractionSemigroup.ofLpMultiplication_nat_not_continuousAt_zero (hp : p ≠ ∞) :
     ¬ ContinuousAt

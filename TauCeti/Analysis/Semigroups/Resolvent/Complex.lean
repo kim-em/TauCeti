@@ -11,50 +11,54 @@ import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Shift
 public import TauCeti.Analysis.Semigroups.PhaseShift
 public import TauCeti.Analysis.Semigroups.Resolvent.Identity
 import TauCeti.Analysis.Semigroups.Resolvent.PowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex resolvent of a strongly continuous semigroup
 
-A C₀-semigroup acting by complex-linear operators on a complex Banach space `X` has a complex
-generator `A` (`TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator`), an unbounded
-operator over `ℂ`. This file locates the **open half-plane** `{lambda | omega < re lambda}` of a
-growth bound `(omega, M)` inside the complex resolvent set of `A`, identifies the resolvent there
-with the Laplace transform
+A C₀-semigroup acting by complex-linear operators on a complex Banach space $`X` has a complex
+generator $`A` ({name}`TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator`), an
+unbounded operator over $`\mathbb{C}`. This file locates the *open half-plane*
+$`\{\lambda \mid \omega < \operatorname{re} \lambda\}` of a growth bound $`(\omega, M)` inside the
+complex resolvent set of $`A`, identifies the resolvent there with the Laplace transform
 
-`R(lambda, A) x = ∫₀^∞ exp (-lambda t) S(t) x dt`,
+$`R(\lambda, A) x = \int_0^\infty \exp(-\lambda t) S(t) x \, dt`,
 
-bounds it by `M / (re lambda - omega)`, and concludes that `lambda ↦ R(lambda, A)` is
-**holomorphic** on that half-plane.
+bounds it by $`M / (\operatorname{re} \lambda - \omega)`, and concludes that
+$`\lambda \mapsto R(\lambda, A)` is *holomorphic* on that half-plane.
 
-The Laplace-transform resolvent of `TauCeti/Analysis/Semigroups/Resolvent/Basic.lean` is a
-real-variable construction: the semigroup is indexed by nonnegative reals and acts by real
-bounded operators, so it only produces *real* points of the resolvent set. Two bridges cross to
-the complex picture. Moving parallel to the imaginary axis is the phase shift
-`t ↦ exp (-i b t) S(t)`, whose generator is `A - i b`
-(`TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator_phaseShift`) and whose growth
-bound is that of `S`; moving from a real to a complex scalar field is
-`LinearPMap.mem_continuousResolventSet_restrictScalars_iff`, which upgrades a bounded real-linear
-inverse of `mu • I - A` to the complex resolvent. Holomorphy is then the abstract
-`LinearPMap.analyticOnNhd_resolvent` restricted to the half-plane.
+The Laplace-transform resolvent of {module}`TauCeti.Analysis.Semigroups.Resolvent.Basic` is a
+real-variable construction: the semigroup is indexed by nonnegative reals and acts by real bounded
+operators, so it only produces _real_ points of the resolvent set. Two bridges cross to the complex
+picture. Moving parallel to the imaginary axis is the phase shift $`t \mapsto \exp(-i b t) S(t)`,
+whose generator is $`A - i b`
+({name}`TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator_phaseShift`) and whose
+growth bound is that of $`S`; moving from a real to a complex scalar field is
+{name}`LinearPMap.mem_continuousResolventSet_restrictScalars_iff`, which upgrades a bounded
+real-linear inverse of $`mu \cdot I - A` to the complex resolvent. Holomorphy is then the abstract
+{name}`LinearPMap.analyticOnNhd_resolvent` restricted to the half-plane.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.mem_continuousResolventSet_complexGenerator` and
-  `StronglyContinuousSemigroup.setOf_lt_re_subset_continuousResolventSet_complexGenerator`:
-  the half-plane `omega < re lambda` lies in the complex resolvent set.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.resolvent_complexGenerator_apply`: the complex
-  resolvent is the Laplace transform of the semigroup.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.norm_resolvent_complexGenerator_le` and
-  `TauCeti.Semigroups.StronglyContinuousSemigroup.norm_resolvent_complexGenerator_pow_le`: the
-  Hille--Yosida bounds `‖R(lambda, A)ⁿ‖ ≤ M / (re lambda - omega)ⁿ`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.analyticOnNhd_resolvent_complexGenerator`: the
-  complex resolvent is holomorphic on the half-plane.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.mem_continuousResolventSet_complexGenerator`
+  and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.setOf_lt_re_subset_continuousResolventSet_complexGenerator)}`StronglyContinuousSemigroup.setOf_lt_re_subset_continuousResolventSet_complexGenerator`:
+  the half-plane $`\omega < \operatorname{re} \lambda` lies in the complex resolvent set.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.resolvent_complexGenerator_apply`: the
+  complex resolvent is the Laplace transform of the semigroup.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.norm_resolvent_complexGenerator_le` and
+  {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.norm_resolvent_complexGenerator_pow_le`:
+  the Hille--Yosida bounds $`\|R(\lambda, A)^n\| \le M / (\operatorname{re} \lambda - \omega)^n`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.analyticOnNhd_resolvent_complexGenerator`:
+  the complex resolvent is holomorphic on the half-plane.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem II.1.10 and Section IV.1.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Theorem 1.5.3.
 -/
 
@@ -69,8 +73,9 @@ namespace TauCeti.Semigroups.StronglyContinuousSemigroup
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {omega M : ℝ} {lambda : ℂ}
 
-/-- **The complex resolvent set of the generator contains the half-plane of the growth bound.**
-Every `lambda` with `omega < re lambda` is a resolvent point of the complex generator. -/
+/-- *The complex resolvent set of the generator contains the half-plane of the growth bound.* Every
+{lean}`lambda` with $`\omega < \operatorname{re} \lambda` is a resolvent point of the complex
+generator. -/
 theorem mem_continuousResolventSet_complexGenerator (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) (hb : S.HasGrowthBound omega M)
     (hlambda : omega < lambda.re) :
@@ -90,8 +95,9 @@ theorem mem_continuousResolventSet_complexGenerator (S : StronglyContinuousSemig
   rwa [Complex.re_add_im] at hshift
 
 /-- The resolvent of the complex generator at a point of the open half-plane
-`omega < re lambda`, read over the reals, is the Laplace-transform resolvent of the phase-shifted
-semigroup `t ↦ exp (-i (im lambda) t) S(t)` at the real point `re lambda`. -/
+$`\omega < \operatorname{re} \lambda`, read over the reals, is the Laplace-transform resolvent of
+the phase-shifted semigroup $`t \mapsto \exp(-i (\operatorname{im} \lambda) t) S(t)` at the real
+point {lean}`lambda.re`. -/
 theorem restrictScalars_resolvent_complexGenerator (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) (hb : S.HasGrowthBound omega M)
     (hlambda : omega < lambda.re) :
@@ -123,16 +129,16 @@ theorem restrictScalars_resolvent_complexGenerator (S : StronglyContinuousSemigr
   rw [hbridge, (S.phaseShift hS lambda.im).generator_resolvent_eq
     (hb.phaseShift hS lambda.im) hlambda]
 
-/-- The open half-plane `omega < re lambda` of a growth bound `(omega, M)` lies in the complex
-resolvent set of the generator. -/
+/-- The open half-plane $`\omega < \operatorname{re} \lambda` of a growth bound {lean}`(omega, M)`
+lies in the complex resolvent set of the generator. -/
 theorem setOf_lt_re_subset_continuousResolventSet_complexGenerator
     (S : StronglyContinuousSemigroup X) (hS : S.IsComplexLinear) (hb : S.HasGrowthBound omega M) :
     {z : ℂ | omega < z.re} ⊆ LinearPMap.continuousResolventSet (S.complexGenerator hS) :=
   fun _ hz => S.mem_continuousResolventSet_complexGenerator hS hb hz
 
-/-- **The complex Laplace-transform bridge.** On the half-plane `omega < re lambda` the resolvent
-of the complex generator is the pointwise Bochner integral
-`R(lambda, A) x = ∫₀^∞ exp (-lambda t) S(t) x dt`. -/
+/-- *The complex Laplace-transform bridge.* On the half-plane $`\omega < \operatorname{re} \lambda`
+the resolvent of the complex generator is the pointwise Bochner integral
+$`R(\lambda, A) x = \int_0^\infty \exp(-\lambda t) S(t) x \, dt`. -/
 theorem resolvent_complexGenerator_apply (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) (hb : S.HasGrowthBound omega M)
     (hlambda : omega < lambda.re) (x : X) :
@@ -151,8 +157,8 @@ theorem resolvent_complexGenerator_apply (S : StronglyContinuousSemigroup X)
   push_cast
   ring
 
-/-- **The Hille--Yosida bound at a complex spectral parameter**: on the half-plane of a growth
-bound `(omega, M)`, `‖R(lambda, A)‖ ≤ M / (re lambda - omega)`. -/
+/-- *The Hille--Yosida bound at a complex spectral parameter*: on the half-plane of a growth
+bound {lean}`(omega, M)`, $`\|R(\lambda, A)\| \le M / (\operatorname{re} \lambda - \omega)`. -/
 theorem norm_resolvent_complexGenerator_le (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) (hb : S.HasGrowthBound omega M)
     (hlambda : omega < lambda.re) :
@@ -162,8 +168,9 @@ theorem norm_resolvent_complexGenerator_le (S : StronglyContinuousSemigroup X)
   exact (S.phaseShift hS lambda.im).resolvent_norm_le (hb.phaseShift hS lambda.im) lambda.re
     hlambda
 
-/-- **The Hille--Yosida power bounds at a complex spectral parameter**: on the half-plane of a
-growth bound `(omega, M)`, `‖R(lambda, A)ⁿ‖ ≤ M / (re lambda - omega)ⁿ` for every `n`. -/
+/-- *The Hille--Yosida power bounds at a complex spectral parameter*: on the half-plane of a growth
+bound {lean}`(omega, M)`, $`\|R(\lambda, A)^n\| \le M / (\operatorname{re} \lambda - \omega)^n` for
+every {lean}`n`. -/
 theorem norm_resolvent_complexGenerator_pow_le (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) (hb : S.HasGrowthBound omega M)
     (hlambda : omega < lambda.re) (n : ℕ) :
@@ -177,8 +184,9 @@ theorem norm_resolvent_complexGenerator_pow_le (S : StronglyContinuousSemigroup 
     S.restrictScalars_resolvent_complexGenerator hS hb hlambda]
   exact (S.phaseShift hS lambda.im).resolvent_pow_norm_le (hb.phaseShift hS lambda.im) n hlambda
 
-/-- **The resolvent of a C₀-semigroup is holomorphic.** On the half-plane `omega < re lambda` of a
-growth bound `(omega, M)`, the resolvent of the complex generator is analytic in operator norm. -/
+/-- *The resolvent of a C₀-semigroup is holomorphic.* On the half-plane
+$`\omega < \operatorname{re} \lambda` of a growth bound {lean}`(omega, M)`, the resolvent of the
+complex generator is analytic in operator norm. -/
 theorem analyticOnNhd_resolvent_complexGenerator (S : StronglyContinuousSemigroup X)
     (hS : S.IsComplexLinear) (hb : S.HasGrowthBound omega M) :
     AnalyticOnNhd ℂ (LinearPMap.resolvent (S.complexGenerator hS))

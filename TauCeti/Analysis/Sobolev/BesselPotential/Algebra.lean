@@ -13,84 +13,96 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Fourier.Convolution
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev spaces `H^s(ℝⁿ)`, `s > n / 2`, are algebras
+# The Sobolev spaces $`H^s(\mathbb{R}^n)`, $`s > n / 2`, are algebras
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` and let `s > n / 2`.
-The pointwise product of two functions in the Bessel-potential space `H^s(E)` (Mathlib's
-`TemperedDistribution.MemSobolev s 2`) is again in `H^s(E)`
-(`TemperedDistribution.MemSobolev.mul`), and there is a constant `C`, depending only on `s` and
-`E`, with
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` and let $`s > n / 2`.
+The pointwise product of two functions in the Bessel-potential space $`H^s(E)` (Mathlib's
+{name}`TemperedDistribution.MemSobolev` with exponents $`s` and $`2`) is again in $`H^s(E)`
+({forward}`TemperedDistribution.MemSobolev.mul`), and there is a constant $`C`, depending only on
+$`s` and $`E`, with
 
-`‖u v‖_{H^s} ≤ C ‖u‖_{H^s} ‖v‖_{H^s}`
+$`\|u v\|_{H^s} \le C \|u\|_{H^s} \|v\|_{H^s}`
 
-(`TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`). Already the product of an
-`H^s` function with any `Lᵖ`
-function is an `Lᵖ` function, since the first factor is bounded by the Sobolev embedding
-(`TemperedDistribution.MemSobolev.memLp_mul`). The same holds for real-valued functions
-(`TemperedDistribution.exists_mem_realSobolevSubmodule_ae_eq_mul`).
+({forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`). Already the product of
+an $`H^s` function with any $`L^p` function is an $`L^p` function, since the first factor is bounded
+by the Sobolev embedding ({forward}`TemperedDistribution.MemSobolev.memLp_mul`). The same holds for
+real-valued functions ({forward}`TemperedDistribution.exists_mem_realSobolevSubmodule_ae_eq_mul`).
 
-This is the basic input for nonlinear analysis on the scale `H^s`, `s > n / 2`: polynomial
-expressions without constant term in `H^s` fields stay in `H^s`, and the functions `1 + h`,
-`h ∈ H^s`, are closed under multiplication, which is the closure step towards a gauge group. The
-estimate makes the product a bounded bilinear operation for the `H^s` norm, so that polynomial
-expressions depend continuously on `H^s` fields and multiplication `(1 + h)(1 + g)` is continuous
-for the distance `‖h - g‖_{H^s}`.
+This is the basic input for nonlinear analysis on the scale $`H^s`, $`s > n / 2`: polynomial
+expressions without constant term in $`H^s` fields stay in $`H^s`, and the functions $`1 + h`,
+$`h \in H^s`, are closed under multiplication, which is the closure step towards a gauge group. The
+estimate makes the product a bounded bilinear operation for the $`H^s` norm, so that polynomial
+expressions depend continuously on $`H^s` fields and multiplication $`(1 + h)(1 + g)` is continuous
+for the distance $`\|h - g\|_{H^s}`.
 
 ## The Fourier argument
 
-Write `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`. A function `u ∈ L²` lies in `H^s` exactly when
-`⟨ξ⟩ ^ s 𝓕u ∈ L²`, and for `s > n / 2` Cauchy–Schwarz against `⟨ξ⟩ ^ (-s) ∈ L²` makes `𝓕u` an
-`L¹` function `v` (`TemperedDistribution.MemSobolev.fourier_memL1`), with
-`‖v‖₁ ≤ ‖⟨·⟩ ^ (-s)‖₂ ‖u‖_{H^s}` and `‖⟨·⟩ ^ s v‖₂ = ‖u‖_{H^s}`
-(`TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace` and
-`MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace`, in the same
-namespace). So `u = 𝓕⁻ v` almost everywhere and the product of two such functions is
+Write $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`. A function $`u \in L^2` lies in $`H^s` exactly
+when $`\langle\xi\rangle^s \mathcal{F}u \in L^2`, and for $`s > n / 2` Cauchy–Schwarz against
+$`\langle\xi\rangle^{-s} \in L^2` makes $`\mathcal{F}u` an $`L^1` function $`v`
+({name}`TemperedDistribution.MemSobolev.fourier_memL1`), with
+$`\|v\|_1 \le \|\langle\cdot\rangle^{-s}\|_2 \|u\|_{H^s}` and
+$`\|\langle\cdot\rangle^s v\|_2 = \|u\|_{H^s}`
+({name}`TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace` and
+{name (full := TemperedDistribution.MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace)}`MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace`,
+in the same namespace). So $`u = \mathcal{F}^- v` almost everywhere and the product of two such
+functions is
 
-`u₁ u₂ = 𝓕⁻ v₁ · 𝓕⁻ v₂ = 𝓕⁻ (v₁ ⋆ v₂)`
+$`u_1 u_2 = \mathcal{F}^- v_1 \cdot \mathcal{F}^- v_2 = \mathcal{F}^-(v_1 \star v_2)`
 
-(`Real.fourierInv_mul_convolution_eq`), with `v₁ ⋆ v₂ ∈ L¹`. Hence `𝓕(u₁ u₂) = v₁ ⋆ v₂` as
-tempered distributions, and it remains to show `⟨ξ⟩ ^ s (v₁ ⋆ v₂) ∈ L²`. Peetre's inequality
-`⟨ξ⟩ ^ s ≤ 2 ^ s (⟨η⟩ ^ s + ⟨ξ - η⟩ ^ s)` (`TauCeti.one_add_norm_add_sq_rpow_le`) gives
+({name}`Real.fourierInv_mul_convolution_eq`), with $`v_1 \star v_2 \in L^1`. Hence
+$`\mathcal{F}(u_1 u_2) = v_1 \star v_2` as tempered distributions, and it remains to show
+$`\langle\xi\rangle^s (v_1 \star v_2) \in L^2`. Peetre's inequality
+$`\langle\xi\rangle^s \le 2^s (\langle\eta\rangle^s + \langle\xi - \eta\rangle^s)`
+({name (scope := "TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre")}`TauCeti.one_add_norm_add_sq_rpow_le`)
+gives
 
-`⟨ξ⟩ ^ s |v₁ ⋆ v₂| ≤ 2 ^ s ((⟨·⟩ ^ s |v₁|) ⋆ |v₂| + |v₁| ⋆ (⟨·⟩ ^ s |v₂|))`,
+$`\langle\xi\rangle^s |v_1 \star v_2| \le 2^s ((\langle\cdot\rangle^s |v_1|) \star |v_2| + |v_1| \star (\langle\cdot\rangle^s |v_2|))`,
 
-and each convolution on the right is that of an `L²` function with an `L¹` function, which lies
-in `L²` by Young's inequality (`MeasureTheory.eLpNorm_lconvolution_le`). This weighted
-convolution estimate is `TauCeti.eLpNorm_one_add_norm_sq_rpow_mul_convolution_le`, in
-`TauCeti.Analysis.Convolution.Weighted`; it bounds `‖u₁ u₂‖_{H^s}` by
-`2 ^ s (‖v₂‖₁ ‖u₁‖_{H^s} + ‖v₁‖₁ ‖u₂‖_{H^s})`, and the `L¹` bounds above give the algebra
-estimate with `C = 2 ^ (s + 1) ‖⟨·⟩ ^ (-s)‖₂`.
+and each convolution on the right is that of an $`L^2` function with an $`L^1` function, which lies
+in $`L^2` by Young's inequality
+({name (scope := "TauCeti.Analysis.Convolution.Young")}`MeasureTheory.eLpNorm_lconvolution_le`).
+This weighted convolution estimate is
+{name}`TauCeti.eLpNorm_one_add_norm_sq_rpow_mul_convolution_le`, in
+{module}`TauCeti.Analysis.Convolution.Weighted`; it bounds $`\|u_1 u_2\|_{H^s}` by
+$`2^s (\|v_2\|_1 \|u_1\|_{H^s} + \|v_1\|_1 \|u_2\|_{H^s})`, and the $`L^1` bounds above give the
+algebra estimate with $`C = 2^{s + 1} \|\langle\cdot\rangle^{-s}\|_2`.
 
 ## Main declarations
 
-* `TemperedDistribution.MemSobolev.memLp_mul`: the product of an `H^s` function, `s > n / 2`,
-  with an `Lᵖ` function is an `Lᵖ` function.
-* `TemperedDistribution.MemSobolev.mul`: the product of two `H^s` functions, `s > n / 2`, lies in
-  `H^s`.
-* `TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`: the algebra estimate
-  `‖u v‖_{H^s} ≤ C ‖u‖_{H^s} ‖v‖_{H^s}`.
-* `TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_le`: the powers of `u ∈ H^s` lie in
-  `H^s`, with `‖u ^ (n + 1)‖_{H^s} ≤ C ^ n ‖u‖_{H^s} ^ (n + 1)`.
-* `TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_sub_pow_le`: the powers depend
-  Lipschitz continuously on `u`, with
-  `‖u ^ (n + 1) - w ^ (n + 1)‖_{H^s} ≤ (n + 1) (C R) ^ n ‖u - w‖_{H^s}` when both norms are at most
-  `R`.
-* `TemperedDistribution.exists_mem_realSobolevSubmodule_ae_eq_mul`: the real form of
-  `TemperedDistribution.MemSobolev.mul`.
-* `TemperedDistribution.mul_mem_realSobolevFunctions`: the same for pointwise representatives.
-* `BesselPotentialSpace.mulCLM`: the product on `H^s(E)` as a continuous bilinear map, whose
-  `L²` functions are the pointwise products (`BesselPotentialSpace.coeFn_toLp_inclusion_mulCLM`,
-  `BesselPotentialSpace.coeFn_inclusionLp_mulCLM`); it is commutative and associative, and on
-  Schwartz functions it is the pointwise product
-  (`BesselPotentialSpace.mulCLM_toBesselPotentialSpaceCLM`).
+* {forward}`TemperedDistribution.MemSobolev.memLp_mul`: the product of an $`H^s` function,
+  $`s > n / 2`, with an $`L^p` function is an $`L^p` function.
+* {forward}`TemperedDistribution.MemSobolev.mul`: the product of two $`H^s` functions, $`s > n / 2`,
+  lies in $`H^s`.
+* {forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`: the algebra estimate
+  $`\|u v\|_{H^s} \le C \|u\|_{H^s} \|v\|_{H^s}`.
+* {forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_le`: the powers of
+  $`u \in H^s` lie in $`H^s`, with $`\|u^{n + 1}\|_{H^s} \le C^n \|u\|_{H^s}^{n + 1}`.
+* {forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_sub_pow_le`: the powers
+  depend Lipschitz continuously on $`u`, with
+  $`\|u^{n + 1} - w^{n + 1}\|_{H^s} \le (n + 1) (C R)^n \|u - w\|_{H^s}` when both norms are at most
+  $`R`.
+* {forward}`TemperedDistribution.exists_mem_realSobolevSubmodule_ae_eq_mul`: the real form of
+  {forward}`TemperedDistribution.MemSobolev.mul`.
+* {forward}`TemperedDistribution.mul_mem_realSobolevFunctions`: the same for pointwise
+  representatives.
+* {forward}`BesselPotentialSpace.mulCLM`: the product on $`H^s(E)` as a continuous bilinear map,
+  whose $`L^2` functions are the pointwise products
+  ({forward}`BesselPotentialSpace.coeFn_toLp_inclusion_mulCLM`,
+  {forward}`BesselPotentialSpace.coeFn_inclusionLp_mulCLM`); it is commutative and associative, and
+  on Schwartz functions it is the pointwise product
+  ({forward}`BesselPotentialSpace.mulCLM_toBesselPotentialSpaceCLM`).
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
   Mathematical Sciences 117, Springer, 2011, Chapter 13, Proposition 3.7 and its proof.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.39.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.39.
 -/
 
 public section
@@ -105,7 +117,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace TemperedDistribution
 
-/-- **The product of an `H^s` function, `s > n / 2`, with an `Lᵖ` function is in `Lᵖ`**, since
+/-- *The product of an $`H^s` function, $`s > n / 2`, with an $`L^p` function is in $`L^p`*, since
 the first factor is bounded by the Sobolev embedding. -/
 theorem MemSobolev.memLp_mul {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {u : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ))) {p : ℝ≥0∞}
@@ -117,8 +129,8 @@ theorem MemSobolev.memLp_mul {s : ℝ} (hs : finrank ℝ E < 2 * s)
   filter_upwards [hg] with x hx
   simp [hx]
 
-/-- The Fourier transform of the product of two `L²` functions in `H^s`, `s > dim E / 2`, is the
-convolution of their Fourier transforms, which are `L¹` functions. -/
+/-- The Fourier transform of the product of two $`L^2` functions in $`H^s`, $`s > \dim E / 2`, is
+the convolution of their Fourier transforms, which are $`L^1` functions. -/
 private theorem fourier_toLp_mul_eq {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {u v : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
     {v₁ v₂ : Lp ℂ 1 (volume : Measure E)} (h₁ : 𝓕 (u : 𝓢'(E, ℂ)) = v₁)
@@ -142,8 +154,8 @@ private theorem fourier_toLp_mul_eq {s : ℝ} (hs : finrank ℝ E < 2 * s)
     rw [hx, hx₁, hx₂, Real.fourierInv_mul_convolution_eq hi₁ hi₂]
   rw [hP, FourierTransform.fourier_fourierInv_eq]
 
-/-- **The Sobolev spaces `H^s(E)`, `s > dim E / 2`, are algebras.** The pointwise product of two
-`L²` functions in `H^s`, `s > dim E / 2`, lies in `H^s`. -/
+/-- *The Sobolev spaces $`H^s(E)`, $`s > \dim E / 2`, are algebras.* The pointwise product of two
+$`L^2` functions in $`H^s`, $`s > \dim E / 2`, lies in $`H^s`. -/
 theorem MemSobolev.mul {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {u v : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
     (hv : MemSobolev s 2 (v : 𝓢'(E, ℂ))) :
@@ -171,9 +183,9 @@ theorem MemSobolev.mul {s : ℝ} (hs : finrank ℝ E < 2 * s)
   filter_upwards [hmem.coeFn_toLp] with ξ hξ
   simp only [hξ, smul_eq_mul, R]
 
-/-- **The algebra estimate on `H^s(E)`, `s > dim E / 2`.** There is a constant `C`, depending
-only on `s` and `E`, such that the pointwise product of two `L²` functions `u, v ∈ H^s` satisfies
-`‖u v‖_{H^s} ≤ C ‖u‖_{H^s} ‖v‖_{H^s}`. -/
+/-- *The algebra estimate on $`H^s(E)`, $`s > \dim E / 2`.* There is a constant $`C`, depending only
+on {lean}`s` and {lean}`E`, such that the pointwise product of two $`L^2` functions $`u, v \in H^s`
+satisfies $`\|u v\|_{H^s} \le C \|u\|_{H^s} \|v\|_{H^s}`. -/
 theorem exists_norm_toBesselPotentialSpace_mul_le {s : ℝ} (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {u v : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
       (hv : MemSobolev s 2 (v : 𝓢'(E, ℂ))),
@@ -211,10 +223,11 @@ theorem exists_norm_toBesselPotentialSpace_mul_le {s : ℝ} (hs : finrank ℝ E 
           ENNReal.ofReal_toReal hK, ofReal_norm, ofReal_norm, ENNReal.ofReal_ofNat]
         ring
 
-/-- **Powers in `H^s(E)`, `s > dim E / 2`.** There is a constant `C`, depending only on `s` and
-`E`, such that for every `L²` function `u ∈ H^s` and every `n`, the power `u ^ (n + 1)` is an
-`L²` function in `H^s` with `‖u ^ (n + 1)‖_{H^s} ≤ C ^ n ‖u‖_{H^s} ^ (n + 1)`. The constant is that
-of the algebra estimate `exists_norm_toBesselPotentialSpace_mul_le`. -/
+/-- *Powers in $`H^s(E)`, $`s > \dim E / 2`.* There is a constant $`C`, depending only on {lean}`s`
+and {lean}`E`, such that for every $`L^2` function $`u \in H^s` and every $`n`, the power
+$`u^{n + 1}` is an $`L^2` function in $`H^s` with
+$`\|u^{n + 1}\|_{H^s} \le C^n \|u\|_{H^s}^{n + 1}`. The constant is that of the algebra estimate
+{name}`exists_norm_toBesselPotentialSpace_mul_le`. -/
 theorem exists_norm_toBesselPotentialSpace_pow_le {s : ℝ} (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {u : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
       (n : ℕ), ∃ v : Lp ℂ 2 (volume : Measure E), v =ᵐ[volume] (fun x => u x ^ (n + 1)) ∧
@@ -234,11 +247,12 @@ theorem exists_norm_toBesselPotentialSpace_pow_le {s : ℝ} (hs : finrank ℝ E 
               ‖hu.toBesselPotentialSpace‖ := by gcongr
         _ = C ^ (n + 1) * ‖hu.toBesselPotentialSpace‖ ^ (n + 1 + 1) := by ring
 
-/-- **Differences of powers in `H^s(E)`, `s > dim E / 2`.** There is a constant `C`, depending
-only on `s` and `E`, such that for `L²` functions `u, w ∈ H^s` with `‖u‖_{H^s}, ‖w‖_{H^s} ≤ R` and
-every `n`, the difference `u ^ (n + 1) - w ^ (n + 1)` is an `L²` function in `H^s` with
-`‖u ^ (n + 1) - w ^ (n + 1)‖_{H^s} ≤ (n + 1) (C R) ^ n ‖u - w‖_{H^s}`. This is the Lipschitz form of
-`exists_norm_toBesselPotentialSpace_pow_le`. -/
+/-- *Differences of powers in $`H^s(E)`, $`s > \dim E / 2`.* There is a constant $`C`, depending
+only on {lean}`s` and {lean}`E`, such that for $`L^2` functions $`u, w \in H^s` with
+$`\|u\|_{H^s}, \|w\|_{H^s} \le R` and every $`n`, the difference $`u^{n + 1} - w^{n + 1}` is an
+$`L^2` function in $`H^s` with
+$`\|u^{n + 1} - w^{n + 1}\|_{H^s} \le (n + 1) (C R)^n \|u - w\|_{H^s}`. This is the Lipschitz form
+of {name}`exists_norm_toBesselPotentialSpace_pow_le`. -/
 theorem exists_norm_toBesselPotentialSpace_pow_sub_pow_le {s : ℝ} (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {u w : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
       (hw : MemSobolev s 2 (w : 𝓢'(E, ℂ))) {R : ℝ}, ‖hu.toBesselPotentialSpace‖ ≤ R →
@@ -291,8 +305,8 @@ theorem exists_norm_toBesselPotentialSpace_pow_sub_pow_le {s : ℝ} (hs : finran
           push_cast
           ring
 
-/-- **Products of real `H^s` functions, `s > n / 2`.** The real `L²` functions whose
-complexification lies in `H^s`, `s > dim E / 2`, are closed under pointwise multiplication. -/
+/-- *Products of real $`H^s` functions, $`s > n / 2`.* The real $`L^2` functions whose
+complexification lies in $`H^s`, $`s > \dim E / 2`, are closed under pointwise multiplication. -/
 theorem exists_mem_realSobolevSubmodule_ae_eq_mul {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {u v : Lp ℝ 2 (volume : Measure E)} (hu : u ∈ realSobolevSubmodule E s 2)
     (hv : v ∈ realSobolevSubmodule E s 2) :
@@ -319,8 +333,8 @@ theorem exists_mem_realSobolevSubmodule_ae_eq_mul {s : ℝ} (hs : finrank ℝ E 
   rw [mem_realSobolevSubmodule, heq]
   exact hu.mul hs hv
 
-/-- **Products of real `H^s` functions, `s > n / 2`, pointwise.** The real functions in `H^s`,
-`s > dim E / 2`, are closed under pointwise multiplication. -/
+/-- *Products of real $`H^s` functions, $`s > n / 2`, pointwise.* The real functions in $`H^s`,
+$`s > \dim E / 2`, are closed under pointwise multiplication. -/
 theorem mul_mem_realSobolevFunctions {s : ℝ} (hs : finrank ℝ E < 2 * s) {f g : E → ℝ}
     (hf : f ∈ realSobolevFunctions E s 2) (hg : g ∈ realSobolevFunctions E s 2) :
     f * g ∈ realSobolevFunctions E s 2 := by
@@ -341,7 +355,7 @@ open TauCeti (nonneg_of_finrank_lt_two_mul)
 
 variable {s : ℝ}
 
-/-- The product of `u, v ∈ H^s(E)` as an element of `H^s(E)`. -/
+/-- The product of $`u, v \in H^s(E)` as an element of $`H^s(E)`. -/
 private def mulAux (hs : finrank ℝ E < 2 * s) (u v : H^{s}(E)) : H^{s}(E) :=
   ((memSobolev_inclusionLp (nonneg_of_finrank_lt_two_mul hs) u).mul hs
     (memSobolev_inclusionLp (nonneg_of_finrank_lt_two_mul hs) v)).toBesselPotentialSpace
@@ -355,8 +369,8 @@ private theorem coeFn_toLp_inclusion_mulAux (hs : finrank ℝ E < 2 * s) (h : 0 
     toLp_inclusion h u]
   exact hm.coeFn_toLp
 
-/-- An element of `H^s(E)` whose `L²` function is almost everywhere the pointwise product of those
-of `u` and `v` is `mulAux hs u v`. -/
+/-- An element of $`H^s(E)` whose $`L^2` function is almost everywhere the pointwise product of
+those of {lean}`u` and {lean}`v` is {lean}`mulAux hs u v`. -/
 private theorem eq_mulAux_of_ae (hs : finrank ℝ E < 2 * s) {u v w : H^{s}(E)}
     (hw : ⇑(inclusion (nonneg_of_finrank_lt_two_mul hs) w).toLp =ᵐ[volume]
       fun x ↦ (inclusion (nonneg_of_finrank_lt_two_mul hs) u).toLp x *
@@ -388,11 +402,11 @@ private theorem mulAux_smul_left (hs : finrank ℝ E < 2 * s) (c : ℂ) (u v : H
     coeFn_toLp_inclusion_mulAux hs h u v, coeFn_toLp_inclusion_smul h c u] with x h₁ h₂ h₃
   rw [h₁, Pi.smul_apply, h₂, h₃, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_assoc]
 
-/-- **Multiplication on `H^s(E)`, `s > dim E / 2`.** The pointwise product of functions in
-`H^s(E)` (`TemperedDistribution.MemSobolev.mul`), as a continuous bilinear map: by the algebra
-estimate `TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`, its norm is at most a
-constant depending only on `s` and `E`. Its `L²` functions are the pointwise products
-(`BesselPotentialSpace.coeFn_toLp_inclusion_mulCLM`). -/
+/-- *Multiplication on $`H^s(E)`, $`s > \dim E / 2`.* The pointwise product of functions in
+$`H^s(E)` ({name}`TemperedDistribution.MemSobolev.mul`), as a continuous bilinear map: by the
+algebra estimate {name}`TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`, its norm is
+at most a constant depending only on {lean}`s` and {lean}`E`. Its $`L^2` functions are the pointwise
+products ({forward}`BesselPotentialSpace.coeFn_toLp_inclusion_mulCLM`). -/
 def mulCLM (hs : finrank ℝ E < 2 * s) : H^{s}(E) →L[ℂ] H^{s}(E) →L[ℂ] H^{s}(E) :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂ ℂ (mulAux hs) (mulAux_add_left hs) (mulAux_smul_left hs)
@@ -404,26 +418,26 @@ def mulCLM (hs : finrank ℝ E < 2 * s) : H^{s}(E) →L[ℂ] H^{s}(E) →L[ℂ] 
           (memSobolev_inclusionLp (nonneg_of_finrank_lt_two_mul hs) u)
           (memSobolev_inclusionLp (nonneg_of_finrank_lt_two_mul hs) v)
 
-/-- The `L²` function of the product `mulCLM hs u v` of `u, v ∈ H^s(E)` is the pointwise product
-of the `L²` functions of `u` and `v`. -/
+/-- The $`L^2` function of the product {lean}`mulCLM hs u v` of $`u, v \in H^s(E)` is the pointwise
+product of the $`L^2` functions of {lean}`u` and {lean}`v`. -/
 theorem coeFn_toLp_inclusion_mulCLM (hs : finrank ℝ E < 2 * s) (h : 0 ≤ s) (u v : H^{s}(E)) :
     ⇑(inclusion h (mulCLM hs u v)).toLp =ᵐ[volume]
       fun x ↦ (inclusion h u).toLp x * (inclusion h v).toLp x :=
   coeFn_toLp_inclusion_mulAux hs h u v
 
-/-- The `L²` function of `inclusionLp h (mulCLM hs u v)` is the pointwise product of those of `u`
-and `v`. -/
+/-- The $`L^2` function of {lean}`inclusionLp h (mulCLM hs u v)` is the pointwise product of those
+of {lean}`u` and {lean}`v`. -/
 theorem coeFn_inclusionLp_mulCLM (hs : finrank ℝ E < 2 * s) (h : 0 ≤ s) (u v : H^{s}(E)) :
     ⇑(inclusionLp h (mulCLM hs u v)) =ᵐ[volume]
       fun x ↦ inclusionLp h u x * inclusionLp h v x := by
   simpa only [toLp_inclusion] using coeFn_toLp_inclusion_mulCLM hs h u v
 
-/-- Multiplication on `H^s(E)`, `s > dim E / 2`, is commutative. -/
+/-- Multiplication on $`H^s(E)`, $`s > \dim E / 2`, is commutative. -/
 theorem mulCLM_comm (hs : finrank ℝ E < 2 * s) (u v : H^{s}(E)) :
     mulCLM hs u v = mulCLM hs v u :=
   mulAux_comm hs u v
 
-/-- Multiplication on `H^s(E)`, `s > dim E / 2`, is associative. -/
+/-- Multiplication on $`H^s(E)`, $`s > \dim E / 2`, is associative. -/
 theorem mulCLM_assoc (hs : finrank ℝ E < 2 * s) (u v w : H^{s}(E)) :
     mulCLM hs (mulCLM hs u v) w = mulCLM hs u (mulCLM hs v w) := by
   have h := nonneg_of_finrank_lt_two_mul hs
@@ -433,8 +447,9 @@ theorem mulCLM_assoc (hs : finrank ℝ E < 2 * s) (u v w : H^{s}(E)) :
     coeFn_toLp_inclusion_mulCLM hs h v w] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, h₄, mul_assoc]
 
-/-- On Schwartz functions the product of `H^s(E)` is the pointwise product: if `h = f g`, then
-`mulCLM hs` sends the Schwartz functions `f` and `g` of `H^s(E)` to `h`. -/
+/-- On Schwartz functions the product of $`H^s(E)` is the pointwise product: if
+{lean}`∀ x, h x = f x * g x`, then {lean}`mulCLM hs` sends the Schwartz functions {lean}`f` and
+{lean}`g` of $`H^s(E)` to {lean}`h`. -/
 theorem mulCLM_toBesselPotentialSpaceCLM (hs : finrank ℝ E < 2 * s) {f g h : 𝓢(E, ℂ)}
     (hfg : ∀ x, h x = f x * g x) :
     mulCLM hs (SchwartzMap.toBesselPotentialSpaceCLM s 2 f)

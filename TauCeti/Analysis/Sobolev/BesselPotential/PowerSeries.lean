@@ -9,69 +9,73 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Series
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power series of `H^s` functions, `s > n / 2`
+# Power series of $`H^s` functions, $`s > n / 2`
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` and `s > n / 2`. Since
-`H^s(E)` is an algebra (`TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`), with
-`‖u v‖_{H^s} ≤ C ‖u‖_{H^s} ‖v‖_{H^s}`, the powers of `u ∈ H^s` satisfy
-`‖u ^ (n + 1)‖_{H^s} ≤ C ^ n ‖u‖_{H^s} ^ (n + 1)`
-(`TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_le`), and a power series without
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` and $`s > n / 2`. Since
+$`H^s(E)` is an algebra ({name}`TemperedDistribution.exists_norm_toBesselPotentialSpace_mul_le`),
+with $`\|u v\|_{H^s} \le C \|u\|_{H^s} \|v\|_{H^s}`, the powers of $`u \in H^s` satisfy
+$`\|u^{n+1}\|_{H^s} \le C^n \|u\|_{H^s}^{n+1}`
+({name}`TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_le`), and a power series without
 constant term,
 
-`f(u) = ∑ₙ aₙ u ^ (n + 1)`,
+$`f(u) = \sum_n a_n u^{n+1}`,
 
-converges in `H^s` as soon as `∑ₙ |aₙ| (C ‖u‖_{H^s}) ^ n` converges. The sum is the pointwise
-sum of the series: by the Sobolev embedding, convergence in `H^s` implies convergence almost
-everywhere (`TemperedDistribution.ae_tendsto_of_tendsto_toBesselPotentialSpace`). Hence
+converges in $`H^s` as soon as $`\sum_n |a_n| (C \|u\|_{H^s})^n` converges. The sum is the pointwise
+sum of the series: by the Sobolev embedding, convergence in $`H^s` implies convergence almost
+everywhere ({name}`TemperedDistribution.ae_tendsto_of_tendsto_toBesselPotentialSpace`). Hence
 
-`‖f(u)‖_{H^s} ≤ ‖u‖_{H^s} ∑ₙ |aₙ| (C ‖u‖_{H^s}) ^ n`
+$`\|f(u)\|_{H^s} \le \|u\|_{H^s} \sum_n |a_n| (C \|u\|_{H^s})^n`
 
-(`TemperedDistribution.exists_hasSum_mul_pow`). For an entire function, such as `exp z - 1`,
-there is no condition on `u`; for a function analytic on a disc, such as `log (1 + z)`, the
-condition is a bound on `‖u‖_{H^s}`. This is how analytic functions act on the Sobolev algebra
-without any composition (Moser) estimate. In particular, for `U ∈ H^s` the function `exp U - 1`
-lies in `H^s`, and for a real `f ∈ H^s` so do `exp (c f) - 1`, `cos f - 1` and `sin f`. For
-`U ∈ H^s` with small `H^s` norm, `log (1 + U)` lies in `H^s`.
+({forward}`TemperedDistribution.exists_hasSum_mul_pow`). For an entire function, such as
+$`\exp z - 1`, there is no condition on $`u`; for a function analytic on a disc, such as
+$`\log (1 + z)`, the condition is a bound on $`\|u\|_{H^s}`. This is how analytic functions act on
+the Sobolev algebra without any composition (Moser) estimate. In particular, for $`U \in H^s` the
+function $`\exp U - 1` lies in $`H^s`, and for a real $`f \in H^s` so do $`\exp(c(f)) - 1`,
+$`\cos f - 1` and $`\sin f`. For $`U \in H^s` with small $`H^s` norm, $`\log (1 + U)` lies in
+$`H^s`.
 
 The action is moreover locally Lipschitz. Differences of powers satisfy
-`‖u ^ (n + 1) - w ^ (n + 1)‖_{H^s} ≤ (n + 1) (C R) ^ n ‖u - w‖_{H^s}` for
-`‖u‖_{H^s}, ‖w‖_{H^s} ≤ R`
-(`TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_sub_pow_le`), so the power series
-above satisfies
+$`\|u^{n + 1} - w^{n + 1}\|_{H^s} \le (n + 1) (C R)^n \|u - w\|_{H^s}` for
+$`\|u\|_{H^s}, \|w\|_{H^s} \le R`
+({name}`TemperedDistribution.exists_norm_toBesselPotentialSpace_pow_sub_pow_le`), so the power
+series above satisfies
 
-`‖f(u) - f(w)‖_{H^s} ≤ (∑ₙ |aₙ| (n + 1) (C R) ^ n) ‖u - w‖_{H^s}`
+$`\|f(u) - f(w)\|_{H^s} \le \left(\sum_n |a_n| (n + 1) (C R)^n\right) \|u - w\|_{H^s}`
 
-(`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_hasSum_mul_pow`). For the
-exponential the factor is `exp (C R)`, and for `log (1 + z)` it is `(1 - C R)⁻¹` when `C R < 1`.
-These estimates make `U ↦ exp U - 1` and `U ↦ log (1 + U)` continuous for the `H^s` norm, which is
-what the charts of a gauge group modelled on `H^s` require.
+({forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_hasSum_mul_pow`). For
+the exponential the factor is $`\exp(C(R))`, and for $`\log (1 + z)` it is $`(1 - C R)^{-1}` when
+$`C R < 1`. These estimates make $`U \mapsto \exp U - 1` and $`U \mapsto \log (1 + U)` continuous
+for the $`H^s` norm, which is what the charts of a gauge group modelled on $`H^s` require.
 
 ## Main declarations
 
-* `TemperedDistribution.exists_hasSum_mul_pow`: a power series without constant term whose
-  majorant series converges at `C ‖u‖_{H^s}` maps `u ∈ H^s` to an `H^s` function, which is the
-  pointwise sum almost everywhere, with the norm bound above.
-* `TemperedDistribution.exists_memSobolev_ae_eq_exp_sub_one`: for an `L²` function `U ∈ H^s`,
-  `exp U - 1` is an `L²` function in `H^s`.
-* `TemperedDistribution.exists_memSobolev_ae_eq_exp_mul_sub_one`: for a real `f ∈ H^s` and a
-  complex constant `c`, `exp (c f) - 1` is an `L²` function in `H^s`.
-* `TemperedDistribution.exists_memSobolev_ae_eq_log_one_add`: for an `L²` function `U ∈ H^s`
-  with `C ‖U‖_{H^s} < 1`, `log (1 + U)` is an `L²` function in `H^s`.
-* `TemperedDistribution.cos_sub_one_mem_realSobolevFunctions`,
-  `TemperedDistribution.sin_mem_realSobolevFunctions`: for a real `f ∈ H^s`, the real functions
-  `cos f - 1` and `sin f` lie in `H^s`.
-* `TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_hasSum_mul_pow`: the
+* {forward}`TemperedDistribution.exists_hasSum_mul_pow`: a power series without constant term whose
+  majorant series converges at $`C \|u\|_{H^s}` maps $`u \in H^s` to an $`H^s` function, which is
+  the pointwise sum almost everywhere, with the norm bound above.
+* {forward}`TemperedDistribution.exists_memSobolev_ae_eq_exp_sub_one`: for an $`L^2` function
+  $`U \in H^s`, $`\exp U - 1` is an $`L^2` function in $`H^s`.
+* {forward}`TemperedDistribution.exists_memSobolev_ae_eq_exp_mul_sub_one`: for a real $`f \in H^s`
+  and a complex constant $`c`, $`\exp(c(f)) - 1` is an $`L^2` function in $`H^s`.
+* {forward}`TemperedDistribution.exists_memSobolev_ae_eq_log_one_add`: for an $`L^2` function
+  $`U \in H^s` with $`C \|U\|_{H^s} < 1`, $`\log (1 + U)` is an $`L^2` function in $`H^s`.
+* {forward}`TemperedDistribution.cos_sub_one_mem_realSobolevFunctions`,
+  {forward}`TemperedDistribution.sin_mem_realSobolevFunctions`: for a real $`f \in H^s`, the real
+  functions $`\cos f - 1` and $`\sin f` lie in $`H^s`.
+* {forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_hasSum_mul_pow`: the
   Lipschitz estimate for power series without constant term.
-* `TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp_sub_one`:
-  `‖(exp U - 1) - (exp W - 1)‖_{H^s} ≤ exp (C R) ‖U - W‖_{H^s}`.
-* `TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_log_one_add`:
-  `‖log (1 + U) - log (1 + W)‖_{H^s} ≤ (1 - C R)⁻¹ ‖U - W‖_{H^s}` when `C R < 1`.
+* {forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp_sub_one`:
+  $`\|(\exp U - 1) - (\exp W - 1)\|_{H^s} \le \exp (C R) \|U - W\|_{H^s}`.
+* {forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_log_one_add`:
+  $`\|\log (1 + U) - \log (1 + W)\|_{H^s} \le (1 - C R)^{-1} \|U - W\|_{H^s}` when $`C R < 1`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
   Mathematical Sciences 117, Springer, 2011, Chapter 13, Section 3.
 -/
 
@@ -87,11 +91,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace TemperedDistribution
 
-/-- **Power series act on `H^s`, `s > n / 2`.** There is a constant `C`, depending only on `s` and
-`E`, with the following property. Let `u` be an `L²` function in `H^s` and `aₙ` complex
-coefficients with `∑ₙ |aₙ| (C ‖u‖_{H^s}) ^ n < ∞`. Then the series `∑ₙ aₙ u(x) ^ (n + 1)`
-converges for almost every `x`, and its sum is an `L²` function `v` in `H^s` with
-`‖v‖_{H^s} ≤ ‖u‖_{H^s} ∑ₙ |aₙ| (C ‖u‖_{H^s}) ^ n`. -/
+/-- *Power series act on $`H^s`, $`s > n / 2`.* There is a constant $`C`, depending only on
+{lean}`s` and {lean}`E`, with the following property. Let $`u` be an $`L^2` function in $`H^s` and
+$`a_n` complex coefficients with $`\sum_n |a_n| (C \|u\|_{H^s})^n < \infty`. Then the series
+$`\sum_n a_n u(x)^{n+1}` converges for almost every $`x`, and its sum is an $`L^2` function $`v` in
+$`H^s` with $`\|v\|_{H^s} \le \|u\|_{H^s} \sum_n |a_n| (C \|u\|_{H^s})^n`. -/
 theorem exists_hasSum_mul_pow {s : ℝ} (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {u : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
       {a : ℕ → ℂ}, Summable (fun n ↦ ‖a n‖ * (C * ‖hu.toBesselPotentialSpace‖) ^ n) →
@@ -131,9 +135,9 @@ theorem exists_hasSum_mul_pow {s : ℝ} (hs : finrank ℝ E < 2 * s) :
   · rw [hvF, ← tsum_mul_left]
     exact tsum_of_norm_bounded (ha.mul_left R).hasSum hw
 
-/-- **The exponential of an `H^s` function, `s > n / 2`.** For an `L²` function `U ∈ H^s`, the
-function `exp U - 1` is an `L²` function in `H^s`: it is the exponential series of `U` without its
-constant term. -/
+/-- *The exponential of an $`H^s` function, $`s > n / 2`.* For an $`L^2` function $`U \in H^s`, the
+function $`\exp U - 1` is an $`L^2` function in $`H^s`: it is the exponential series of {lean}`U`
+without its constant term. -/
 theorem exists_memSobolev_ae_eq_exp_sub_one {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {U : Lp ℂ 2 (volume : Measure E)} (hU : MemSobolev s 2 (U : 𝓢'(E, ℂ))) :
     ∃ v : Lp ℂ 2 (volume : Measure E), v =ᵐ[volume] (fun x ↦ Complex.exp (U x) - 1) ∧
@@ -152,9 +156,9 @@ theorem exists_memSobolev_ae_eq_exp_sub_one {s : ℝ} (hs : finrank ℝ E < 2 * 
   filter_upwards [hv] with x hx
   exact hx.unique (Complex.hasSum_exp_sub_one _)
 
-/-- **The exponential of a real `H^s` function, `s > n / 2`.** For a real `f ∈ H^s` and a complex
-constant `c`, the function `exp (c f) - 1` is an `L²` function in `H^s`. This is
-`exists_memSobolev_ae_eq_exp_sub_one` for the complex function `c f`. -/
+/-- *The exponential of a real $`H^s` function, $`s > n / 2`.* For a real $`f \in H^s` and a complex
+constant {lean}`c`, the function $`\exp(c(f)) - 1` is an $`L^2` function in $`H^s`. This is
+{name}`exists_memSobolev_ae_eq_exp_sub_one` for the complex function $`c f`. -/
 theorem exists_memSobolev_ae_eq_exp_mul_sub_one {s : ℝ} (hs : finrank ℝ E < 2 * s) {f : E → ℝ}
     (hf : f ∈ realSobolevFunctions E s 2) (c : ℂ) :
     ∃ v : Lp ℂ 2 (volume : Measure E), v =ᵐ[volume] (fun x ↦ Complex.exp (c * f x) - 1) ∧
@@ -168,10 +172,11 @@ theorem exists_memSobolev_ae_eq_exp_mul_sub_one {s : ℝ} (hs : finrank ℝ E < 
     Complex.ofRealCLM.coeFn_compLp (p := 2) (μ := volume) u, huf] with x hx hUx hcx hfx
   rw [hx, hUx, Pi.smul_apply, hcx, Complex.ofRealCLM_apply, hfx, smul_eq_mul]
 
-/-- **The logarithm of `1 + U` for small `U ∈ H^s`, `s > n / 2`.** There is a constant `C`,
-depending only on `s` and `E`, such that for an `L²` function `U ∈ H^s` with `C ‖U‖_{H^s} < 1`, the
-function `log (1 + U)` is an `L²` function in `H^s`: it is the logarithm series of `U`, which
-converges since `|U| < 1` almost everywhere by the Sobolev embedding. -/
+/-- *The logarithm of $`1 + U` for small $`U \in H^s`, $`s > n / 2`.* There is a constant $`C`,
+depending only on {lean}`s` and {lean}`E`, such that for an $`L^2` function $`U \in H^s` with
+$`C \|U\|_{H^s} < 1`, the function $`\log (1 + U)` is an $`L^2` function in $`H^s`: it is the
+logarithm series of $`U`, which converges since $`|U| < 1` almost everywhere by the Sobolev
+embedding. -/
 theorem exists_memSobolev_ae_eq_log_one_add {s : ℝ} (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {U : Lp ℂ 2 (volume : Measure E)} (hU : MemSobolev s 2 (U : 𝓢'(E, ℂ))),
       C * ‖hU.toBesselPotentialSpace‖ < 1 →
@@ -197,8 +202,8 @@ theorem exists_memSobolev_ae_eq_log_one_add {s : ℝ} (hs : finrank ℝ E < 2 * 
   filter_upwards [hv, hsup hU] with x hx hUx
   exact hx.unique (Complex.hasSum_taylorSeries_log' (hUx.trans_lt hC₂R))
 
-/-- **The cosine of a real `H^s` function, `s > n / 2`.** For a real `f ∈ H^s`, the function
-`cos f - 1` lies in `H^s`: it is the half sum of `exp (i f) - 1` and `exp (-i f) - 1`. -/
+/-- *The cosine of a real $`H^s` function, $`s > n / 2`.* For a real $`f \in H^s`, the function
+$`\cos f - 1` lies in $`H^s`: it is the half sum of $`\exp(i(f)) - 1` and $`\exp(-i(f)) - 1`. -/
 theorem cos_sub_one_mem_realSobolevFunctions {s : ℝ} (hs : finrank ℝ E < 2 * s) {f : E → ℝ}
     (hf : f ∈ realSobolevFunctions E s 2) :
     (fun x ↦ Real.cos (f x) - 1) ∈ realSobolevFunctions E s 2 := by
@@ -214,9 +219,9 @@ theorem cos_sub_one_mem_realSobolevFunctions {s : ℝ} (hs : finrank ℝ E < 2 *
     simp only [neg_mul, mul_comm Complex.I] at h2 ⊢
     linear_combination (-2⁻¹ : ℂ) * h2
 
-/-- **The sine of a real `H^s` function, `s > n / 2`.** For a real `f ∈ H^s`, the function
-`sin f` lies in `H^s`: it is the half difference of `exp (i f) - 1` and `exp (-i f) - 1`, divided
-by `i`. -/
+/-- *The sine of a real $`H^s` function, $`s > n / 2`.* For a real $`f \in H^s`, the function
+$`\sin f` lies in $`H^s`: it is the half difference of $`\exp(i(f)) - 1` and $`\exp(-i(f)) - 1`,
+divided by $`i`. -/
 theorem sin_mem_realSobolevFunctions {s : ℝ} (hs : finrank ℝ E < 2 * s) {f : E → ℝ}
     (hf : f ∈ realSobolevFunctions E s 2) :
     (fun x ↦ Real.sin (f x)) ∈ realSobolevFunctions E s 2 := by
@@ -232,16 +237,16 @@ theorem sin_mem_realSobolevFunctions {s : ℝ} (hs : finrank ℝ E < 2 * s) {f :
     simp only [neg_mul, mul_comm Complex.I] at h2 ⊢
     linear_combination (-2⁻¹ : ℂ) * h2
 
-/-- **Power series act Lipschitz continuously on `H^s`, `s > n / 2`.** There is a constant `C`,
-depending only on `s` and `E`, with the following property. Let `u, w` be `L²` functions in `H^s`
-with `‖u‖_{H^s}, ‖w‖_{H^s} ≤ R`, and let `aₙ` be complex coefficients with
-`∑ₙ |aₙ| (n + 1) (C R) ^ n < ∞`. If `v` and `v'` are `L²` functions in `H^s` which are almost
-everywhere the sums of `∑ₙ aₙ u ^ (n + 1)` and `∑ₙ aₙ w ^ (n + 1)`, then
+/-- *Power series act Lipschitz continuously on $`H^s`, $`s > n / 2`.* There is a constant $`C`,
+depending only on {lean}`s` and {lean}`E`, with the following property. Let $`u, w` be $`L^2`
+functions in $`H^s` with $`\|u\|_{H^s}, \|w\|_{H^s} \le R`, and let $`a_n` be complex coefficients
+with $`\sum_n |a_n| (n + 1) (C R)^n < \infty`. If $`v` and $`v'` are $`L^2` functions in $`H^s`
+which are almost everywhere the sums of $`\sum_n a_n u^{n+1}` and $`\sum_n a_n w^{n+1}`, then
 
-`‖v - v'‖_{H^s} ≤ (∑ₙ |aₙ| (n + 1) (C R) ^ n) ‖u - w‖_{H^s}`.
+$`\|v - v'\|_{H^s} \le \left(\sum_n |a_n| (n + 1) (C R)^n\right) \|u - w\|_{H^s}`.
 
-The majorant is the derivative of the majorant series `∑ₙ |aₙ| (C R) ^ (n + 1)` of
-`exists_hasSum_mul_pow`. -/
+The majorant is the derivative of the majorant series $`\sum_n |a_n| (C R)^{n+1}` of
+{name}`exists_hasSum_mul_pow`. -/
 theorem exists_norm_toBesselPotentialSpace_sub_le_of_hasSum_mul_pow {s : ℝ}
     (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {u w : Lp ℂ 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
@@ -279,11 +284,11 @@ theorem exists_norm_toBesselPotentialSpace_sub_le_of_hasSum_mul_pow {s : ℝ}
   rw [← hv.toBesselPotentialSpace_toTemperedDistribution_sub hv' hg, hgF, ← tsum_mul_right]
   refine tsum_of_norm_bounded ((ha.mul_right δ).hasSum) fun n ↦ (hD n).trans_eq (mul_comm _ _)
 
-/-- **The exponential is locally Lipschitz on `H^s`, `s > n / 2`.** There is a constant `C`,
-depending only on `s` and `E`, such that for `L²` functions `U, W ∈ H^s` with
-`‖U‖_{H^s}, ‖W‖_{H^s} ≤ R`, the `H^s` functions `exp U - 1` and `exp W - 1`
-(`exists_memSobolev_ae_eq_exp_sub_one`) satisfy
-`‖(exp U - 1) - (exp W - 1)‖_{H^s} ≤ exp (C R) ‖U - W‖_{H^s}`. -/
+/-- *The exponential is locally Lipschitz on $`H^s`, $`s > n / 2`.* There is a constant $`C`,
+depending only on {lean}`s` and {lean}`E`, such that for $`L^2` functions $`U, W \in H^s` with
+$`\|U\|_{H^s}, \|W\|_{H^s} \le R`, the $`H^s` functions $`\exp U - 1` and $`\exp W - 1`
+({name}`exists_memSobolev_ae_eq_exp_sub_one`) satisfy
+$`\|(\exp U - 1) - (\exp W - 1)\|_{H^s} \le \exp (C R) \|U - W\|_{H^s}`. -/
 theorem exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp_sub_one {s : ℝ}
     (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {U W : Lp ℂ 2 (volume : Measure E)} (hU : MemSobolev s 2 (U : 𝓢'(E, ℂ)))
@@ -310,13 +315,13 @@ theorem exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp_sub_one {s : ℝ}
     rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
   rwa [tsum_congr ha, ← hexp] at h
 
-/-- **The logarithm is Lipschitz near `1` on `H^s`, `s > n / 2`.** There is a constant `C`,
-depending only on `s` and `E`, such that for `L²` functions `U, W ∈ H^s` with
-`‖U‖_{H^s}, ‖W‖_{H^s} ≤ R` and `C R < 1`, any `L²` functions in `H^s` agreeing almost everywhere
-with `log (1 + U)` and `log (1 + W)` satisfy
-`‖log (1 + U) - log (1 + W)‖_{H^s} ≤ (1 - C R)⁻¹ ‖U - W‖_{H^s}`. The condition `C R < 1` makes
-`|U|, |W| < 1` almost everywhere, by the Sobolev embedding, so that the logarithm series
-converges. -/
+/-- *The logarithm is Lipschitz near $`1` on $`H^s`, $`s > n / 2`.* There is a constant $`C`,
+depending only on {lean}`s` and {lean}`E`, such that for $`L^2` functions $`U, W \in H^s` with
+$`\|U\|_{H^s}, \|W\|_{H^s} \le R` and $`C R < 1`, any $`L^2` functions in $`H^s` agreeing almost
+everywhere with $`\log (1 + U)` and $`\log (1 + W)` satisfy
+$`\|\log (1 + U) - \log (1 + W)\|_{H^s} \le (1 - C R)^{-1} \|U - W\|_{H^s}`. The condition
+$`C R < 1` makes $`|U|, |W| < 1` almost everywhere, by the Sobolev embedding, so that the logarithm
+series converges. -/
 theorem exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_log_one_add {s : ℝ}
     (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {U W : Lp ℂ 2 (volume : Measure E)} (hU : MemSobolev s 2 (U : 𝓢'(E, ℂ)))

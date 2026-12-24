@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Semilinear maps over continuous homomorphisms of `RCLike` fields
+# Semilinear maps over continuous homomorphisms of {name}`RCLike` fields
 
-A continuous ring homomorphism `σ` between `RCLike` fields fixes the real scalars, so a semilinear
-map `E : X →ₛₗ[σ] Y` is real-linear, for any real structures on `X` and `Y` compatible with the
-scalar ones (`LinearMap.toRealLinearMap`). Unlike `AddMonoidHom.toRealLinearMap`, this needs the
-continuity of `σ` only, not that of `E`. Over `ℂ`, it applies to linear and conjugate-linear
-maps alike.
+A continuous ring homomorphism $`\sigma` between {name}`RCLike` fields fixes the real scalars, so a
+semilinear map $`E` from $`X` to $`Y`, semilinear with respect to $`\sigma`, is real-linear, for any
+real structures on $`X` and $`Y` compatible with the scalar ones
+({forward}`LinearMap.toRealLinearMap`). Unlike {name}`AddMonoidHom.toRealLinearMap`, this needs the
+continuity of $`\sigma` only, not that of $`E`. Over $`\mathbb{C}`, it applies to linear and
+conjugate-linear maps alike.
 -/
 
 public section
@@ -26,8 +30,8 @@ variable {𝕜 𝕜₂ X Y : Type*} [RCLike 𝕜] [RCLike 𝕜₂] {σ : 𝕜 �
   [AddCommMonoid X] [Module 𝕜 X] [Module ℝ X] [IsScalarTower ℝ 𝕜 X]
   [AddCommMonoid Y] [Module 𝕜₂ Y] [Module ℝ Y] [IsScalarTower ℝ 𝕜₂ Y]
 
-/-- A semilinear map over a continuous ring homomorphism `σ` of `RCLike` fields, viewed as a
-real-linear map: `σ` fixes the real scalars. -/
+/-- A semilinear map over a continuous ring homomorphism {lean}`σ` of {name}`RCLike` fields, viewed
+as a real-linear map: {lean}`σ` fixes the real scalars. -/
 def toRealLinearMap (E : X →ₛₗ[σ] Y) (hσ : Continuous σ) : X →ₗ[ℝ] Y where
   toFun := E
   map_add' := E.map_add

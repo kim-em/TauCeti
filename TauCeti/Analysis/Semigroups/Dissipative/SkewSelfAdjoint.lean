@@ -9,35 +9,39 @@ public import TauCeti.LinearAlgebra.LinearPMap.RestrictScalars
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 public import TauCeti.Analysis.Semigroups.Dissipative.Basic
 import TauCeti.Analysis.Semigroups.Dissipative.Hilbert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew multiples of self-adjoint operators are m-dissipative
 
-Multiplication by a nonzero purely imaginary scalar `c` turns a self-adjoint partial linear map
-`A` on a complex Hilbert space into an m-dissipative real partial linear map: the quadratic form
-of `c • A` is purely imaginary, so its real restriction is dissipative, and the range condition,
-surjectivity of `1 - c • A`, is the surjectivity of the nonreal shift `c⁻¹ - A` of `A`, since
-`1 - c • A = c • (c⁻¹ - A)`.  Together with the density of the domain of a self-adjoint operator
-(`IsSelfAdjoint.dense_domain`), this is the hypothesis set of the Lumer--Phillips theorem; at
-`c = ± i` it produces the two contraction semigroups whose gluing is the unitary group `e^{itA}`.
+Multiplication by a nonzero purely imaginary scalar $`c` turns a self-adjoint partial linear map
+$`A` on a complex Hilbert space into an m-dissipative real partial linear map: the quadratic form of
+$`c \cdot A` is purely imaginary, so its real restriction is dissipative, and the range condition,
+surjectivity of $`1 - c \cdot A`, is the surjectivity of the nonreal shift $`c^{-1} - A` of $`A`,
+since $`1 - c \cdot A = c \cdot (c^{-1} - A)`. Together with the density of the domain of a
+self-adjoint operator ({name}`IsSelfAdjoint.dense_domain`), this is the hypothesis set of the
+Lumer--Phillips theorem; at $`c = \pm i` it produces the two contraction semigroups whose gluing is
+the unitary group $`e^{itA}`.
 
 ## Main results
 
-* `LinearPMap.IsFormalAdjoint.isDissipative_smul_restrictScalars`: for a symmetric `A` and a
-  purely imaginary `c`, the real restriction of `c • A` is dissipative.
-* `IsSelfAdjoint.one_smul_sub_smul_restrictScalars_surjective`: for self-adjoint `A` and
-  nonreal `c`, `1 - c • A` is surjective.
-* `IsSelfAdjoint.isMDissipative_smul_restrictScalars`: for self-adjoint `A` and a nonzero purely
-  imaginary `c`, the real restriction of `c • A` is m-dissipative.
+* {forward}`LinearPMap.IsFormalAdjoint.isDissipative_smul_restrictScalars`: for a symmetric $`A` and
+  a purely imaginary $`c`, the real restriction of $`c \cdot A` is dissipative.
+* {forward}`IsSelfAdjoint.one_smul_sub_smul_restrictScalars_surjective`: for self-adjoint $`A` and
+  nonreal $`c`, $`1 - c \cdot A` is surjective.
+* {forward}`IsSelfAdjoint.isMDissipative_smul_restrictScalars`: for self-adjoint $`A` and a nonzero
+  purely imaginary $`c`, the real restriction of $`c \cdot A` is m-dissipative.
 
-The statements are in the simp-normal form `c • A.restrictScalars ℝ` of
-`LinearPMap.restrictScalars_smul`.
+The statements are in the simp-normal form $`c \cdot \operatorname{restrictScalars}_{\mathbb{R}}(A)`
+of {name}`LinearPMap.restrictScalars_smul`.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem II.3.24 (Stone's theorem) and the surrounding discussion.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Theorem 1.10.8.
 -/
 
@@ -67,8 +71,8 @@ theorem IsFormalAdjoint.isDissipative_smul_restrictScalars {A : E →ₗ.[ℂ] E
   rw [real_inner_eq_re_inner, (c • A).restrictScalars_apply ℝ x, LinearPMap.smul_apply,
     hA.re_inner_smul_apply_self c, RCLike.re_to_complex, hc, zero_mul]
 
-/-- The range condition for a nonreal multiple `c • A` of a self-adjoint partial linear map:
-`1 - c • A = c • (c⁻¹ - A)` is surjective because the nonreal shift `c⁻¹ - A` is. -/
+/-- The range condition for a nonreal multiple $`c \cdot A` of a self-adjoint partial linear map:
+$`1 - c \cdot A = c \cdot (c^{-1} - A)` is surjective because the nonreal shift $`c^{-1} - A` is. -/
 theorem _root_.IsSelfAdjoint.one_smul_sub_smul_restrictScalars_surjective {A : E →ₗ.[ℂ] E}
     (hA : IsSelfAdjoint A) {c : ℂ} (hc : c.im ≠ 0) :
     Function.Surjective fun x : (c • A.restrictScalars ℝ).domain =>
@@ -88,9 +92,9 @@ theorem _root_.IsSelfAdjoint.one_smul_sub_smul_restrictScalars_surjective {A : E
   rw [smul_sub, smul_smul, mul_inv_cancel₀ hc0, one_smul, smul_inv_smul₀ hc0] at hcx
   exact hcx
 
-/-- **`c • A` is m-dissipative for self-adjoint `A` and nonzero purely imaginary `c`.** The real
-restriction of `c • A` is dissipative, because its quadratic form is purely imaginary, and
-`1 - c • A` is surjective, because the nonreal shift `c⁻¹ - A` is. -/
+/-- *$`c \cdot A` is m-dissipative for self-adjoint {lean}`A` and nonzero purely imaginary
+{lean}`c`.* The real restriction of $`c \cdot A` is dissipative, because its quadratic form is
+purely imaginary, and $`1 - c \cdot A` is surjective, because the nonreal shift $`c^{-1} - A` is. -/
 theorem _root_.IsSelfAdjoint.isMDissipative_smul_restrictScalars {A : E →ₗ.[ℂ] E}
     (hA : IsSelfAdjoint A) {c : ℂ} (hc : c.re = 0) (hc0 : c ≠ 0) :
     TauCeti.Semigroups.IsMDissipative (c • A.restrictScalars ℝ) :=

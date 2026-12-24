@@ -12,28 +12,33 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Fueter kernel
 
-The kernel `cauchyFueterKernel q q₀` is `(q - q₀)⁻¹ / ‖q - q₀‖²`, with value zero at
-its pole. We use the equivalent expression `‖q - q₀‖⁻⁴ • star (q - q₀)` to factor a displaced
-pole `cauchyFueterKernel q (q₀ + h)` around `q₀`, compute its real derivative, and prove both
-Fueter equations away from the pole. Together with `RightFueterAt.sum_fderiv_mul_leftFueterAt`,
+The kernel {forward_lean (ns := TauCeti)}`cauchyFueterKernel q q₀` is
+$`(q - q_0)^{-1} / \|q - q_0\|^2`, with value zero at its pole. We use the equivalent expression
+$`\|q - q_0\|^{-4} \cdot \operatorname{star}(q - q_0)` to factor a displaced pole
+{forward_lean (ns := TauCeti)}`cauchyFueterKernel q (q₀ + h)` around $`q_0`, compute its real
+derivative, and prove both Fueter equations away from the pole. Together with
+{name (full := TauCeti.RightFueterAt.sum_fderiv_mul_leftFueterAt)}`RightFueterAt.sum_fderiv_mul_leftFueterAt`,
 these give zero divergence for both ordered kernel-weighted boundary forms in the Cauchy–Fueter
 formula.
 
-Homogeneity of degree `-3` bounds the `m`-th real derivative by
-`C / ‖q - q₀‖^(3 + m)`, with a positive constant depending only on the prescribed
+Homogeneity of degree $`-3` bounds the $`m`-th real derivative by
+$`C / \|q - q_0\|^{3 + m}`, with a positive constant depending only on the prescribed
 maximum order. Derivatives in the second argument have the same bound and differ
-from spatial derivatives by `(-1)^m`. Positive separation gives uniform bounds,
+from spatial derivatives by $`(-1)^m`. Positive separation gives uniform bounds,
 including on closed balls about the pole, for differentiating boundary integrals.
 The compact-sphere argument is supplied by
-`TauCeti.exists_norm_iteratedFDeriv_le_mul_zpow_of_smul_eq`.
+{name}`TauCeti.exists_norm_iteratedFDeriv_le_mul_zpow_of_smul_eq`.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Proposition 3 and Theorem 9
   (the integral formula).
 -/
@@ -45,7 +50,7 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The Cauchy–Fueter kernel with pole `q₀`, totalized to zero at the pole. -/
+/-- The Cauchy–Fueter kernel with pole {lean}`q₀`, totalized to zero at the pole. -/
 noncomputable def cauchyFueterKernel (q q₀ : ℍ) : ℍ :=
   (‖q - q₀‖ ^ 4)⁻¹ • star (q - q₀)
 
@@ -71,8 +76,9 @@ theorem cauchyFueterKernel_add_right (q q₀ a : ℍ) :
     cauchyFueterKernel (q + a) (q₀ + a) = cauchyFueterKernel q q₀ := by
   simp [cauchyFueterKernel_eq]
 
-/-- Exact algebraic factorization of `cauchyFueterKernel q (q₀ + h)` around `q₀` for `q ≠ q₀`.
-This holds for every `h : ℍ`, including the displaced pole `h = q - q₀` where both sides vanish. -/
+/-- Exact algebraic factorization of {lean}`cauchyFueterKernel q (q₀ + h)` around {lean}`q₀` for
+$`q \ne q_0`. This holds for every $`h : \mathbb{H}`, including the displaced pole $`h = q - q_0`
+where both sides vanish. -/
 theorem cauchyFueterKernel_add_eq {q q₀ : ℍ} (hq : q ≠ q₀) (h : ℍ) :
     cauchyFueterKernel q (q₀ + h) =
       ((1 - (2 * ⟪q - q₀, h⟫ - ‖h‖ ^ 2) / ‖q - q₀‖ ^ 2) ^ 2)⁻¹ •
@@ -100,8 +106,8 @@ theorem norm_cauchyFueterKernel (q q₀ : ℍ) :
   simp
   ring
 
-/-- The kernel times the displacement is the inverse squared distance, `G(r) * r = ‖r‖⁻²`,
-including at the pole, where both sides are `0`. -/
+/-- The kernel times the displacement is the inverse squared distance, $`G(r) \cdot r = \|r\|^{-2}`,
+including at the pole, where both sides are $`0`. -/
 theorem _root_.Quaternion.cauchyFueterKernel_mul_sub (q q₀ : ℍ) :
     cauchyFueterKernel q q₀ * (q - q₀) = ((‖q - q₀‖ ^ 2)⁻¹ : ℝ) := by
   rw [cauchyFueterKernel_eq, smul_mul_assoc, Quaternion.star_mul_self, normSq_eq_norm_mul_self,
@@ -111,8 +117,8 @@ theorem _root_.Quaternion.cauchyFueterKernel_mul_sub (q q₀ : ℍ) :
   · simp [hr]
   · field_simp
 
-/-- The displacement times the kernel is the inverse squared distance, `r * G(r) = ‖r‖⁻²`,
-including at the pole, where both sides are `0`. -/
+/-- The displacement times the kernel is the inverse squared distance, $`r \cdot G(r) = \|r\|^{-2}`,
+including at the pole, where both sides are $`0`. -/
 theorem _root_.Quaternion.sub_mul_cauchyFueterKernel (q q₀ : ℍ) :
     (q - q₀) * cauchyFueterKernel q q₀ = ((‖q - q₀‖ ^ 2)⁻¹ : ℝ) := by
   rw [cauchyFueterKernel_eq, mul_smul_comm, Quaternion.self_mul_star,
@@ -318,9 +324,9 @@ theorem exists_norm_iteratedFDeriv_cauchyFueterKernel_right_le_of_le_norm_sub (N
   exact (h m hm _ _ hne).trans
     (div_le_div_of_nonneg_left hC.le (by positivity) (pow_le_pow_left₀ hδ.le hsep _))
 
-/-- If a point is at distance at least `δ` from a pole, its kernel derivatives in
-the second argument have a common bound on every closed ball of radius `r < δ`
-about that pole. The positive constant depends only on the maximum order `N`,
+/-- If a point is at distance at least $`\delta` from a pole, its kernel derivatives in
+the second argument have a common bound on every closed ball of radius $`r < \delta`
+about that pole. The positive constant depends only on the maximum order {lean}`N`,
 providing a common-neighbourhood dominator for boundary integrals. -/
 theorem exists_norm_iteratedFDeriv_cauchyFueterKernel_right_le_of_mem_closedBall (N : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ m ≤ N, ∀ {q q₀ p : ℍ} {δ r : ℝ}, r < δ →

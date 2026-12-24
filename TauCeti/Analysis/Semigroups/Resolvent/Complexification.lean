@@ -7,43 +7,54 @@ module
 
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.RestrictScalars
 public import TauCeti.Analysis.Semigroups.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent of a complexified strongly continuous semigroup
 
-Let `S` be a C₀-semigroup on a real Banach space `X` with generator `A`, and let `S_ℂ` be its
-componentwise complexification on `X_ℂ` (`StronglyContinuousSemigroup.complexify`), a complex-linear
-semigroup whose complex generator `A_ℂ` acts by `A_ℂ (x + i y) = A x + i A y`.
+Let $`S` be a C₀-semigroup on a real Banach space $`X` with generator $`A`, and let
+$`S_{\mathbb{C}}` be its componentwise complexification on $`X_{\mathbb{C}}`
+({name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexify)}`StronglyContinuousSemigroup.complexify`),
+a complex-linear semigroup whose complex generator $`A_{\mathbb{C}}` acts by
+$`A_{\mathbb{C}}(x + i y) = A(x) + i A(y)`.
 
 This file shows that the resolvent commutes with complexification at real spectral parameters:
-every real point `lambda` of the resolvent set of `A` is a point of the complex resolvent set of
-`A_ℂ`, and there
+every real point $`\lambda` of the resolvent set of $`A` is a point of the complex resolvent set of
+$`A_{\mathbb{C}}`, and there
 
-`R(lambda, A_ℂ) = R(lambda, A)_ℂ`.
+$`R(\lambda, A_{\mathbb{C}}) = R(\lambda, A)_{\mathbb{C}}`.
 
 No growth bound is needed; the proof goes through the componentwise description of the generator
-graph and the graph form of `LinearPMap.IsResolventAt`.
+graph and the graph form of {name}`LinearPMap.IsResolventAt`.
 
 Together with the complex half-plane theory of
-`TauCeti/Analysis/Semigroups/Resolvent/Complex.lean`, applied to `S_ℂ` with the growth bound
-`HasGrowthBound.complexify`, this realizes the complex resolvent of a real semigroup: the half-plane
-`omega < re lambda` lies in the resolvent set of `A_ℂ`, the resolvent is holomorphic there and
-satisfies `‖R(lambda, A_ℂ)ⁿ‖ ≤ M / (re lambda - omega)ⁿ`, and on the real axis it is the
-complexification of the real resolvent of `A`, with the same norm.
+{module -checked}`TauCeti.Analysis.Semigroups.Resolvent.Complex`, applied to $`S_{\mathbb{C}}` with
+the growth bound
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.HasGrowthBound.complexify)}`HasGrowthBound.complexify`,
+this realizes the complex resolvent of a real semigroup: the half-plane
+$`\omega < \operatorname{re} \lambda` lies in the resolvent set of $`A_{\mathbb{C}}`, the resolvent
+is holomorphic there and satisfies
+$`\|R(\lambda, A_{\mathbb{C}})^n\| \le M / (\operatorname{re} \lambda - \omega)^n`, and on the real
+axis it is the complexification of the real resolvent of $`A`, with the same norm.
 
 ## Main results
 
-* `StronglyContinuousSemigroup.isResolventAt_complexify_generator`: a real inverse of
-  `lambda • I - A` complexifies to an inverse of `lambda • I - A_ℂ` over the reals.
-* `StronglyContinuousSemigroup.resolvent_complexify_generator`: the real resolvent of the
-  generator of `S_ℂ` is the complexified resolvent.
-* `StronglyContinuousSemigroup.ofReal_mem_continuousResolventSet_complexify_complexGenerator` and
-  `StronglyContinuousSemigroup.resolvent_complexify_complexGenerator_ofReal`: the same statements
-  for the complex generator `A_ℂ` at the real point `(lambda : ℂ)`.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isResolventAt_complexify_generator)}`StronglyContinuousSemigroup.isResolventAt_complexify_generator`:
+  a real inverse of $`\lambda \cdot I - A` complexifies to an inverse of
+  $`\lambda \cdot I - A_{\mathbb{C}}` over the reals.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.resolvent_complexify_generator)}`StronglyContinuousSemigroup.resolvent_complexify_generator`:
+  the real resolvent of the generator of $`S_{\mathbb{C}}` is the complexified resolvent.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.ofReal_mem_continuousResolventSet_complexify_complexGenerator)}`StronglyContinuousSemigroup.ofReal_mem_continuousResolventSet_complexify_complexGenerator`
+  and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.resolvent_complexify_complexGenerator_ofReal)}`StronglyContinuousSemigroup.resolvent_complexify_complexGenerator_ofReal`:
+  the same statements for the complex generator $`A_{\mathbb{C}}` at the real point $`\lambda`,
+  viewed as a complex number.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Sections II.2.1 and IV.1.
 -/
 
@@ -57,8 +68,9 @@ open TauCeti.Complexification
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A real inverse `R` of `lambda • I - A`, with `A` the generator of `S`, complexifies to an
-inverse of `lambda • I - A_ℂ` for the generator `A_ℂ` of the complexified semigroup. -/
+/-- A real inverse {lean}`R` of $`\lambda \cdot I - A`, with $`A` the generator of {lean}`S`,
+complexifies to an inverse of $`\lambda \cdot I - A_{\mathbb{C}}` for the generator
+$`A_{\mathbb{C}}` of the complexified semigroup. -/
 theorem isResolventAt_complexify_generator (S : StronglyContinuousSemigroup X) {lambda : ℝ}
     {R : X →L[ℝ] X} (h : LinearPMap.IsResolventAt S.generator lambda R) :
     LinearPMap.IsResolventAt S.complexify.generator lambda (R.complexify.restrictScalars ℝ) := by
@@ -75,17 +87,17 @@ theorem isResolventAt_complexify_generator (S : StronglyContinuousSemigroup X) {
     · simpa only [ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.complexify_apply_im,
         sub_im, real_smul_im] using h.2 _ hp.2
 
-/-- Every real point of the resolvent set of the generator of `S` lies in the resolvent set of the
-generator of the complexified semigroup. -/
+/-- Every real point of the resolvent set of the generator of {lean}`S` lies in the resolvent set of
+the generator of the complexified semigroup. -/
 theorem mem_continuousResolventSet_complexify_generator (S : StronglyContinuousSemigroup X)
     {lambda : ℝ} (h : lambda ∈ LinearPMap.continuousResolventSet S.generator) :
     lambda ∈ LinearPMap.continuousResolventSet S.complexify.generator :=
   (S.isResolventAt_complexify_generator
     (LinearPMap.isResolventAt_resolvent h)).mem_continuousResolventSet
 
-/-- **The resolvent commutes with complexification**, read over the reals: at a point `lambda` of
-the resolvent set of `A`, the resolvent of the generator of `S_ℂ` is the complexification of
-`R(lambda, A)`. -/
+/-- *The resolvent commutes with complexification*, read over the reals: at a point {lean}`lambda`
+of the resolvent set of $`A`, the resolvent of the generator of $`S_{\mathbb{C}}` is the
+complexification of $`R(\lambda, A)`. -/
 theorem resolvent_complexify_generator (S : StronglyContinuousSemigroup X) {lambda : ℝ}
     (h : lambda ∈ LinearPMap.continuousResolventSet S.generator) :
     LinearPMap.resolvent S.complexify.generator lambda =
@@ -93,8 +105,9 @@ theorem resolvent_complexify_generator (S : StronglyContinuousSemigroup X) {lamb
   LinearPMap.resolvent_eq_of_isResolventAt
     (S.isResolventAt_complexify_generator (LinearPMap.isResolventAt_resolvent h))
 
-/-- Every real point `lambda` of the resolvent set of `A` gives the point `(lambda : ℂ)` of the
-complex resolvent set of the complex generator `A_ℂ` of the complexified semigroup. -/
+/-- Every real point {lean}`lambda` of the resolvent set of $`A` gives the point
+{lean}`(lambda : ℂ)` of the complex resolvent set of the complex generator $`A_{\mathbb{C}}` of the
+complexified semigroup. -/
 theorem ofReal_mem_continuousResolventSet_complexify_complexGenerator
     (S : StronglyContinuousSemigroup X) {lambda : ℝ}
     (h : lambda ∈ LinearPMap.continuousResolventSet S.generator) :
@@ -108,9 +121,9 @@ theorem ofReal_mem_continuousResolventSet_complexify_complexGenerator
   simpa only [Complex.coe_algebraMap] using
     LinearPMap.mem_continuousResolventSet_restrictScalars_iff.mp hreal
 
-/-- **The complex resolvent on the real axis.** At a real point `lambda` of the resolvent set of
-`A`, the resolvent of the complex generator `A_ℂ` of the complexified semigroup is the
-complexification of `R(lambda, A)`. -/
+/-- *The complex resolvent on the real axis.* At a real point {lean}`lambda` of the resolvent set of
+$`A`, the resolvent of the complex generator $`A_{\mathbb{C}}` of the complexified semigroup is the
+complexification of $`R(\lambda, A)`. -/
 theorem resolvent_complexify_complexGenerator_ofReal (S : StronglyContinuousSemigroup X)
     {lambda : ℝ} (h : lambda ∈ LinearPMap.continuousResolventSet S.generator) :
     LinearPMap.resolvent (S.complexify.complexGenerator S.isComplexLinear_complexify) lambda =

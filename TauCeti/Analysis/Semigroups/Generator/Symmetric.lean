@@ -10,32 +10,38 @@ public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import TauCeti.Analysis.Semigroups.Generator.OrbitDerivative
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric semigroups
 
-Let `S` be a strongly continuous semigroup on a real Hilbert space `H`, with generator `A`. The
-operators `S t` are self-adjoint exactly when `A` is symmetric, `⟪A x, y⟫ = ⟪x, A y⟫` on its domain
-(`TauCeti.Semigroups.StronglyContinuousSemigroup.isSelfAdjoint_iff_isFormalAdjoint_generator`).
+Let $`S` be a strongly continuous semigroup on a real Hilbert space $`H`, with generator $`A`. The
+operators $`S(t)` are self-adjoint exactly when $`A` is symmetric,
+$`\langle A(x), y\rangle = \langle x, A(y)\rangle` on its domain
+({forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.isSelfAdjoint_iff_isFormalAdjoint_generator`).
 This is how self-adjoint semigroups such as heat and Markov semigroups are recognized from their
 generators.
 
-If `A` is symmetric, then for `x` and `y` in its domain and a fixed time `t` the function
-`u ↦ ⟪S u x, S (t - u) y⟫` has derivative `⟪A (S u x), S (t - u) y⟫ - ⟪S u x, A (S (t - u) y)⟫ = 0`
-on `[0, t)`, so it is constant on `[0, t]`, and comparing its values at `0` and `t` gives
-`⟪x, S t y⟫ = ⟪S t x, y⟫`. The domain is dense, so this extends to all `x` and `y`. Conversely the
-symmetry of the difference quotients `(S t x - x) / t` passes to their limit `A x`.
+If $`A` is symmetric, then for $`x` and $`y` in its domain and a fixed time $`t` the function
+$`u \mapsto \langle S(u)(x), S(t - u)(y)\rangle` has derivative
+$`\langle A(S(u)(x)), S(t - u)(y)\rangle - \langle S(u)(x), A(S(t - u)(y))\rangle = 0` on $`[0, t)`,
+so it is constant on $`[0, t]`, and comparing its values at $`0` and $`t` gives
+$`\langle x, S(t)(y)\rangle = \langle S(t)(x), y\rangle`. The domain is dense, so this extends to
+all $`x` and $`y`. Conversely the symmetry of the difference quotients $`(S(t)(x) - x) / t` passes
+to their limit $`A(x)`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.inner_apply_eq_inner_apply`: a semigroup with
-  symmetric generator is symmetric, `⟪S t x, y⟫ = ⟪x, S t y⟫`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.isSelfAdjoint_iff_isFormalAdjoint_generator`:
-  the operators `S t` are self-adjoint if and only if the generator is symmetric.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.inner_apply_eq_inner_apply`: a semigroup
+  with symmetric generator is symmetric, $`\langle S(t)(x), y\rangle = \langle x, S(t)(y)\rangle`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.isSelfAdjoint_iff_isFormalAdjoint_generator`:
+  the operators $`S(t)` are self-adjoint if and only if the generator is symmetric.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Springer,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Springer,
   2000, Corollary II.4.7 and Exercise II.4.11.
 -/
 
@@ -73,8 +79,10 @@ private theorem inner_realOperator_eq_of_mem_domain
   have h := constant_of_has_deriv_right_zero hcont hderiv t (right_mem_Icc.2 ht)
   simpa [φ, S.realOperator_zero_apply] using h
 
-/-- **A semigroup with symmetric generator is symmetric**: if `⟪A x, y⟫ = ⟪x, A y⟫` on the domain
-of the generator `A`, then `⟪S t x, y⟫ = ⟪x, S t y⟫` for every `t` and all `x` and `y`. -/
+/-- *A semigroup with symmetric generator is symmetric*: if
+$`\langle A(x), y\rangle = \langle x, A(y)\rangle` on the domain of the generator $`A`, then
+$`\langle S(t)(x), y\rangle = \langle x, S(t)(y)\rangle` for every {lean}`t` and all {lean}`x` and
+{lean}`y`. -/
 theorem inner_apply_eq_inner_apply (hS : S.generator.IsFormalAdjoint S.generator) (t : ℝ≥0)
     (x y : H) : ⟪S t x, y⟫_ℝ = ⟪x, S t y⟫_ℝ := by
   have hD := S.dense_domain
@@ -85,7 +93,7 @@ theorem inner_apply_eq_inner_apply (hS : S.generator.IsFormalAdjoint S.generator
   exact congrFun (((continuous_const : Continuous fun _ : H ↦ S t x).inner continuous_id).ext_on
     hD (continuous_const.inner (S t).continuous) fun y hy ↦ hdom y hy x) y
 
-/-- **Self-adjoint semigroups.** The operators `S t` of a strongly continuous semigroup on a real
+/-- *Self-adjoint semigroups.* The operators $`S(t)` of a strongly continuous semigroup on a real
 Hilbert space are self-adjoint if and only if its generator is symmetric. -/
 theorem isSelfAdjoint_iff_isFormalAdjoint_generator :
     (∀ t, IsSelfAdjoint (S t)) ↔ S.generator.IsFormalAdjoint S.generator := by

@@ -14,73 +14,80 @@ import TauCeti.Analysis.Fourier.Uniqueness
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous loops in the circle Sobolev space `H⁰`
+# Continuous loops in the circle Sobolev space $`H^0`
 
-For a finite-dimensional complex normed space `E`, every continuous loop `f : AddCircle T → E` is
-square integrable, so its Fourier coefficients define an element of the Sobolev space `H⁰(E)`
-of `TauCeti/Analysis/Sobolev/Circle/Basic.lean`. This file constructs that element as a
-continuous linear map `C(AddCircle T, E) → H⁰(E)` and compares it with the continuous
-representatives of the spaces `H^s(E)`, `s > 1/2`, and with their derivatives.
+For a finite-dimensional complex normed space $`E`, every continuous loop
+$`f : \operatorname{AddCircle}(T) \to E` is square integrable, so its Fourier coefficients define an
+element of the Sobolev space $`H^0(E)` of {module}`TauCeti.Analysis.Sobolev.Circle.Basic`. This file
+constructs that element as a continuous linear map $`C(\operatorname{AddCircle}(T), E) \to H^0(E)`
+and compares it with the continuous representatives of the spaces $`H^s(E)`, $`s > 1/2`, and with
+their derivatives.
 
-The map is assembled from the scalar case `H⁰(ℂ) = L²` (`TauCeti.CircleSobolev.toLpₗᵢ`) in the
-coordinates of a basis of `E`. Its coefficients are the Fourier coefficients of the loop
-(`TauCeti.CircleSobolev.coeff_ofContinuousMap`), independently of the basis.
+The map is assembled from the scalar case $`H^0(\mathbb{C}) = L^2`
+({name}`TauCeti.CircleSobolev.toLpₗᵢ`) in the coordinates of a basis of $`E`. Its coefficients are
+the Fourier coefficients of the loop ({forward}`TauCeti.CircleSobolev.coeff_ofContinuousMap`),
+independently of the basis.
 
-The comparison with derivatives is the statement that weak and classical derivatives agree when
-both are continuous. Let `a ∈ H¹(E)` have the continuous representative `u`. If the derivative of
-`a`, an element of `H⁰(E)`, is the class of a continuous loop `g`, then `u` is differentiable
-with derivative `g` (`TauCeti.CircleSobolev.hasDerivAt_toContinuousMap_of_derivative_eq`).
-Conversely a loop with a continuous classical derivative comes from `H¹(E)`, with the derivative
-in `H⁰(E)` given by the class of the classical derivative
-(`TauCeti.CircleSobolev.exists_toContinuousMap_eq_and_derivative_eq`). The first statement is
-proved by comparing `u` with a primitive of `g`: both have the same Fourier coefficients away
-from frequency zero, because differentiation multiplies Fourier coefficients by `2πin / T`
-(`TauCeti.fourierCoeff_of_hasDerivAt`).
+The comparison with derivatives is the statement that weak and classical derivatives agree when both
+are continuous. Let $`a \in H^1(E)` have the continuous representative $`u`. If the derivative of
+$`a`, an element of $`H^0(E)`, is the class of a continuous loop $`g`, then $`u` is differentiable
+with derivative $`g` ({forward}`TauCeti.CircleSobolev.hasDerivAt_toContinuousMap_of_derivative_eq`).
+Conversely a loop with a continuous classical derivative comes from $`H^1(E)`, with the derivative
+in $`H^0(E)` given by the class of the classical derivative
+({forward}`TauCeti.CircleSobolev.exists_toContinuousMap_eq_and_derivative_eq`). The first statement
+is proved by comparing $`u` with a primitive of $`g`: both have the same Fourier coefficients away
+from frequency zero, because differentiation multiplies Fourier coefficients by $`2\pi i n / T`
+({name}`TauCeti.fourierCoeff_of_hasDerivAt`).
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.smulRight x`: the continuous linear map `H^s(ℂ) → H^s(E)` multiplying
-  the coefficients of a scalar function by the vector `x`.
-* `TauCeti.CircleSobolev.ofContinuousMap T`: the continuous linear map
-  `C(AddCircle T, E) → H⁰(E)` sending a loop to its Fourier coefficients.
+* {forward}`TauCeti.CircleSobolev.smulRight` $`x`: the continuous linear map
+  $`H^s(\mathbb{C}) \to H^s(E)` multiplying the coefficients of a scalar function by the vector
+  $`x`.
+* {forward}`TauCeti.CircleSobolev.ofContinuousMap` $`T`: the continuous linear map
+  $`C(\operatorname{AddCircle}(T), E) \to H^0(E)` sending a loop to its Fourier coefficients.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.coeff_ofContinuousMap`: the coefficients of `ofContinuousMap T f` are
-  the Fourier coefficients of `f`.
-* `TauCeti.CircleSobolev.rotate_ofContinuousMap`: the rotation by `θ` of the class of a loop
-  `f` is the class of the translated loop `x ↦ f (x + θ)`.
-* `TauCeti.CircleSobolev.ofContinuousMap_toContinuousMap`: for `s > 1/2`, the continuous
-  representative of `a ∈ H^s(E)` is sent back to `a`, regarded as an element of `H⁰(E)`.
-* `TauCeti.CircleSobolev.ofContinuousMap_injective`: a continuous loop is determined by its
-  class in `H⁰(E)`.
-* `TauCeti.CircleSobolev.denseRange_ofContinuousMap`: the classes of continuous loops are dense in
-  `H⁰(E)`, so continuous real-linear maps out of `H⁰(E)` are determined by their values on them
-  (`TauCeti.CircleSobolev.continuousLinearMap_ext_ofContinuousMap`).
-* `TauCeti.CircleSobolev.toContinuousMap_eq_iff`: for `s > 1/2`, the continuous representative of
-  `a ∈ H^s(E)` is the continuous loop with the Fourier coefficients of `a`.
-* `TauCeti.CircleSobolev.hasDerivAt_toContinuousMap_of_derivative_eq` and
-  `TauCeti.CircleSobolev.exists_toContinuousMap_eq_and_derivative_eq`: continuous weak
-  derivatives in `H¹(E)` are classical derivatives, and conversely.
-* `TauCeti.CircleSobolev.inner_ofContinuousMap`, `TauCeti.CircleSobolev.real_inner_ofContinuousMap`:
-  Parseval's identity, the inner product in `H⁰` of two continuous loops is the mean of their
-  pointwise inner product.
-* `TauCeti.CircleSobolev.norm_ofContinuousMap_sq`,
-  `TauCeti.CircleSobolev.norm_ofContinuousMap_le_of_forall_norm_le`: the squared `H⁰` norm of a
-  continuous loop is the mean of its squared pointwise norm, so pointwise domination of loops
-  gives domination in `H⁰`.
-* `TauCeti.CircleSobolev.integral_norm_sq_eq_mul_norm_ofContinuousMap_sq`: Parseval on a period,
-  `∫_{[0, T]} ‖f‖² = T ‖ofContinuousMap T f‖²`.
-* `TauCeti.CircleSobolev.eq_zero_of_abs_le_of_hilbertBasis`: a real-linear functional on
-  continuous loops, bounded by a multiple of the `H⁰` norm and vanishing on loops forming a Hilbert
-  basis of `H⁰`, vanishes.
+* {forward}`TauCeti.CircleSobolev.coeff_ofContinuousMap`: the coefficients of
+  {forward}`TauCeti.CircleSobolev.ofContinuousMap` applied to $`T` and $`f` are the Fourier
+  coefficients of $`f`.
+* {forward}`TauCeti.CircleSobolev.rotate_ofContinuousMap`: the rotation by $`\theta` of the class of
+  a loop $`f` is the class of the translated loop $`x \mapsto f (x + \theta)`.
+* {forward}`TauCeti.CircleSobolev.ofContinuousMap_toContinuousMap`: for $`s > 1/2`, the continuous
+  representative of $`a \in H^s(E)` is sent back to $`a`, regarded as an element of $`H^0(E)`.
+* {forward}`TauCeti.CircleSobolev.ofContinuousMap_injective`: a continuous loop is determined by its
+  class in $`H^0(E)`.
+* {forward}`TauCeti.CircleSobolev.denseRange_ofContinuousMap`: the classes of continuous loops are
+  dense in $`H^0(E)`, so continuous real-linear maps out of $`H^0(E)` are determined by their values
+  on them ({forward}`TauCeti.CircleSobolev.continuousLinearMap_ext_ofContinuousMap`).
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_eq_iff`: for $`s > 1/2`, the continuous
+  representative of $`a \in H^s(E)` is the continuous loop with the Fourier coefficients of $`a`.
+* {forward}`TauCeti.CircleSobolev.hasDerivAt_toContinuousMap_of_derivative_eq` and
+  {forward}`TauCeti.CircleSobolev.exists_toContinuousMap_eq_and_derivative_eq`: continuous weak
+  derivatives in $`H^1(E)` are classical derivatives, and conversely.
+* {forward}`TauCeti.CircleSobolev.inner_ofContinuousMap`,
+  {forward}`TauCeti.CircleSobolev.real_inner_ofContinuousMap`: Parseval's identity, the inner
+  product in $`H^0` of two continuous loops is the mean of their pointwise inner product.
+* {forward}`TauCeti.CircleSobolev.norm_ofContinuousMap_sq`,
+  {forward}`TauCeti.CircleSobolev.norm_ofContinuousMap_le_of_forall_norm_le`: the squared $`H^0`
+  norm of a continuous loop is the mean of its squared pointwise norm, so pointwise domination of
+  loops gives domination in $`H^0`.
+* {forward}`TauCeti.CircleSobolev.integral_norm_sq_eq_mul_norm_ofContinuousMap_sq`: Parseval on a
+  period, $`\int_{[0, T]} \|f\|^2 = T \|\operatorname{ofContinuousMap}(T, f)\|^2`.
+* {forward}`TauCeti.CircleSobolev.eq_zero_of_abs_le_of_hilbertBasis`: a real-linear functional on
+  continuous loops, bounded by a multiple of the $`H^0` norm and vanishing on loops forming a
+  Hilbert basis of $`H^0`, vanishes.
 
 ## References
 
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Cambridge University Press,
-  2004, Chapter I (Fourier coefficients of derivatives and of `L²` functions, and Parseval's
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Cambridge University Press,
+  2004, Chapter I (Fourier coefficients of derivatives and of $`L^2` functions, and Parseval's
   identity).
 -/
 
@@ -97,7 +104,7 @@ namespace CircleSobolev
 
 variable {s : ℝ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The element of `H^s(E)` with coefficients `a.coeff n • x`. -/
+/-- The element of $`H^s(E)` with coefficients {lean}`fun n ↦ a.coeff n • x`. -/
 private def smulRightFun (x : E) (a : CircleSobolev s ℂ) : CircleSobolev s E :=
   ⟨fun n ↦ a.coeff n • x, (a.memℓp_weight_smul_coeff.const_smul (‖x‖ : ℂ)).mono' fun n ↦ by
     simp only [Pi.smul_apply, norm_smul, norm_weight, Complex.norm_real, norm_norm]
@@ -116,8 +123,9 @@ private theorem norm_smulRightFun (x : E) (a : CircleSobolev s ℂ) :
   have := (hasSum_sq_weight_mul_norm_coeff (smulRightFun x a)).unique h'
   exact (pow_left_inj₀ (norm_nonneg _) (by positivity) two_ne_zero).1 this
 
-/-- The continuous linear map `H^s(ℂ) → H^s(E)` multiplying the Fourier coefficients of a scalar
-function by the vector `x`: on continuous representatives it is `u ↦ (θ ↦ u(θ) • x)`. -/
+/-- The continuous linear map $`H^s(\mathbb{C}) \to H^s(E)` multiplying the Fourier coefficients of
+a scalar function by the vector {lean}`x`: on continuous representatives it is
+$`u \mapsto (\theta \mapsto u(\theta) \cdot x)`. -/
 def smulRight (x : E) : CircleSobolev s ℂ →L[ℂ] CircleSobolev s E :=
   LinearMap.mkContinuous
     { toFun := smulRightFun x
@@ -140,10 +148,10 @@ section OfContinuousMap
 
 variable [FiniteDimensional ℂ E]
 
-/-- The element of `H⁰(E)` given by the Fourier coefficients of a continuous loop in a
-finite-dimensional space `E`, as a continuous linear map. It is assembled in the coordinates of a
-basis of `E` from the scalar identification of `H⁰(ℂ)` with `L²`; its coefficients do not depend
-on that basis (`CircleSobolev.coeff_ofContinuousMap`). -/
+/-- The element of $`H^0(E)` given by the Fourier coefficients of a continuous loop in a
+finite-dimensional space {lean}`E`, as a continuous linear map. It is assembled in the coordinates
+of a basis of {lean}`E` from the scalar identification of $`H^0(\mathbb{C})` with $`L^2`; its
+coefficients do not depend on that basis ({forward}`CircleSobolev.coeff_ofContinuousMap`). -/
 def ofContinuousMap : C(AddCircle T, E) →L[ℂ] CircleSobolev 0 E :=
   ∑ i, (smulRight (Module.finBasis ℂ E i)).comp
     (((toLpₗᵢ T).symm : Lp ℂ 2 (AddCircle.haarAddCircle (T := T)) →L[ℂ] CircleSobolev 0 ℂ).comp
@@ -151,7 +159,7 @@ def ofContinuousMap : C(AddCircle T, E) →L[ℂ] CircleSobolev 0 E :=
         (ContinuousLinearMap.compLeftContinuous ℂ (AddCircle T)
           (LinearMap.toContinuousLinearMap ((Module.finBasis ℂ E).coord i)))))
 
-/-- The coefficients of `ofContinuousMap T f` are the Fourier coefficients of `f`. -/
+/-- The coefficients of {lean}`ofContinuousMap T f` are the Fourier coefficients of {lean}`f`. -/
 @[simp]
 theorem coeff_ofContinuousMap (f : C(AddCircle T, E)) (n : ℤ) :
     (ofContinuousMap T f).coeff n = AddCircle.fourierCoeff f n := by
@@ -169,8 +177,8 @@ theorem coeff_ofContinuousMap (f : C(AddCircle T, E)) (n : ℤ) :
   congr 1
   exact (coeff_toLpₗᵢ_symm T _ n).trans (AddCircle.fourierCoeff_toLp _ n)
 
-/-- The rotation by `θ` of the class in `H⁰(E)` of a continuous loop `f` is the class of the
-translated loop `x ↦ f (x + θ)`. -/
+/-- The rotation by {lean}`θ` of the class in $`H^0(E)` of a continuous loop {lean}`f` is the class
+of the translated loop $`x \mapsto f (x + \theta)`. -/
 @[simp]
 theorem rotate_ofContinuousMap (θ : AddCircle T) (f : C(AddCircle T, E)) :
     rotate θ (ofContinuousMap T f) = ofContinuousMap T (f.comp (ContinuousMap.addRight θ)) :=
@@ -185,9 +193,9 @@ section ContinuousRepresentative
 
 variable [CompleteSpace E]
 
-/-- **The continuous representative is determined by Fourier coefficients.** For `s > 1/2`, the
-continuous representative of `a ∈ H^s(E)` is the continuous loop `F` exactly when the Fourier
-coefficients of `F` are the coefficients of `a`. -/
+/-- *The continuous representative is determined by Fourier coefficients.* For $`s > 1/2`, the
+continuous representative of $`a \in H^s(E)` is the continuous loop {lean}`F` exactly when the
+Fourier coefficients of {lean}`F` are the coefficients of {lean}`a`. -/
 theorem toContinuousMap_eq_iff (hs : 1 / 2 < s) (a : CircleSobolev s E) (F : C(AddCircle T, E)) :
     toContinuousMap T hs a = F ↔ ∀ n, AddCircle.fourierCoeff F n = a.coeff n := by
   refine ⟨fun h n ↦ h ▸ fourierCoeff_toContinuousMap T hs a n, fun h ↦ ?_⟩
@@ -206,15 +214,15 @@ variable [FiniteDimensional ℂ E]
 local instance instCompleteSpaceOfContinuousMap : CompleteSpace E :=
   FiniteDimensional.completeSpace ℂ E
 
-/-- For `s > 1/2`, the loop given by the continuous representative of `a ∈ H^s(E)` is `a` itself,
-regarded as an element of `H⁰(E)`. -/
+/-- For $`s > 1/2`, the loop given by the continuous representative of $`a \in H^s(E)` is {lean}`a`
+itself, regarded as an element of $`H^0(E)`. -/
 @[simp]
 theorem ofContinuousMap_toContinuousMap (hs : 1 / 2 < s) (a : CircleSobolev s E) :
     ofContinuousMap T (toContinuousMap T hs a) = inclusion (by linarith) a :=
   CircleSobolev.ext (funext fun n ↦ by
     rw [coeff_ofContinuousMap, fourierCoeff_toContinuousMap, coeff_inclusion])
 
-/-- A continuous loop is determined by its class in `H⁰(E)`. -/
+/-- A continuous loop is determined by its class in $`H^0(E)`. -/
 theorem ofContinuousMap_injective : Function.Injective (ofContinuousMap (E := E) T) := by
   intro F G h
   have hae := (F.integrable AddCircle.haarAddCircle).ae_eq_of_forall_fourierCoeff_eq
@@ -222,8 +230,8 @@ theorem ofContinuousMap_injective : Function.Injective (ofContinuousMap (E := E)
       rw [← coeff_ofContinuousMap, h, coeff_ofContinuousMap]
   exact ContinuousMap.ext (congrFun ((map_continuous _).ae_eq_iff_eq _ G.continuous |>.1 hae))
 
-/-- The classes of continuous loops are dense in `H⁰(E)`: they contain the Fourier monomials, whose
-finite sums approximate every element. -/
+/-- The classes of continuous loops are dense in $`H^0(E)`: they contain the Fourier monomials,
+whose finite sums approximate every element. -/
 theorem denseRange_ofContinuousMap : DenseRange (ofContinuousMap (E := E) T) := by
   set R := LinearMap.range (ofContinuousMap (E := E) T).toLinearMap
   have hsingle (n : ℤ) (x : E) : single n x ∈ R :=
@@ -232,7 +240,7 @@ theorem denseRange_ofContinuousMap : DenseRange (ofContinuousMap (E := E) T) := 
   refine fun a ↦ mem_closure_of_tendsto (hasSum_single a) (Filter.Eventually.of_forall fun S ↦ ?_)
   exact R.sum_mem fun n _ ↦ hsingle n (a.coeff n)
 
-/-- Continuous real-linear maps out of `H⁰(E)` are determined by their values on the classes of
+/-- Continuous real-linear maps out of $`H^0(E)` are determined by their values on the classes of
 continuous loops. -/
 theorem continuousLinearMap_ext_ofContinuousMap {G : Type*} [TopologicalSpace G] [T2Space G]
     [AddCommMonoid G] [Module ℝ G] {A B : CircleSobolev 0 E →L[ℝ] G}
@@ -240,9 +248,9 @@ theorem continuousLinearMap_ext_ofContinuousMap {G : Type*} [TopologicalSpace G]
   DFunLike.coe_injective <|
     (denseRange_ofContinuousMap T).equalizer A.continuous B.continuous (funext h)
 
-/-- **Continuous weak derivatives are classical derivatives.** If the derivative in `H⁰(E)` of
-`a ∈ H¹(E)` is the class of a continuous loop `g`, then the continuous representative of `a` is
-differentiable, with derivative `g`. -/
+/-- *Continuous weak derivatives are classical derivatives.* If the derivative in $`H^0(E)` of
+$`a \in H^1(E)` is the class of a continuous loop {lean}`g`, then the continuous representative of
+{lean}`a` is differentiable, with derivative {lean}`g`. -/
 theorem hasDerivAt_toContinuousMap_of_derivative_eq (a : CircleSobolev 1 E)
     (g : C(AddCircle T, E))
     (h : derivative T (show (0 : ℝ) + 1 ≤ 1 by norm_num) a = ofContinuousMap T g) (x : ℝ) :
@@ -285,9 +293,9 @@ theorem hasDerivAt_toContinuousMap_of_derivative_eq (a : CircleSobolev 1 E)
   simp only [heq, add_apply, hGc, ContinuousMap.const_apply]
   exact (hG x).add_const c
 
-/-- **Classical derivatives are weak derivatives.** A continuous loop `F` whose lift to `ℝ` has the
-continuous derivative `g` is the continuous representative of an element of `H¹(E)`, whose
-derivative in `H⁰(E)` is the class of `g`. -/
+/-- *Classical derivatives are weak derivatives.* A continuous loop {lean}`F` whose lift to
+$`\mathbb{R}` has the continuous derivative {lean}`g` is the continuous representative of an element
+of $`H^1(E)`, whose derivative in $`H^0(E)` is the class of {lean}`g`. -/
 theorem exists_toContinuousMap_eq_and_derivative_eq (F g : C(AddCircle T, E))
     (hF : ∀ x : ℝ, HasDerivAt (fun y : ℝ ↦ F y) (g x) x) :
     ∃ a : CircleSobolev 1 E, toContinuousMap T (by norm_num) a = F ∧
@@ -308,10 +316,10 @@ section Inner
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Parseval's identity for continuous loops.** For continuous loops `f`, `g` in a
-finite-dimensional complex inner product space, the inner product in `H⁰` of their Fourier
-coefficient sequences is the mean `∫ ⟪f x, g x⟫` over the circle, for the normalized Haar
-measure. -/
+/-- *Parseval's identity for continuous loops.* For continuous loops {lean}`f`, {lean}`g` in a
+finite-dimensional complex inner product space, the inner product in $`H^0` of their Fourier
+coefficient sequences is the mean {lean}`∫ x, inner ℂ (f x) (g x) ∂AddCircle.haarAddCircle` over the
+circle, for the normalized Haar measure. -/
 theorem inner_ofContinuousMap (f g : C(AddCircle T, F)) :
     inner ℂ (ofContinuousMap T f) (ofContinuousMap T g) =
       ∫ x, inner ℂ (f x) (g x) ∂AddCircle.haarAddCircle := by
@@ -346,8 +354,9 @@ theorem inner_ofContinuousMap (f g : C(AddCircle T, F)) :
       (continuous_const.inner g.continuous)).integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _)
 
-/-- **Parseval's identity for the real inner product.** The real inner product in `H⁰` of the
-Fourier coefficient sequences of continuous loops `f`, `g` is the mean of `Re ⟪f x, g x⟫`. -/
+/-- *Parseval's identity for the real inner product.* The real inner product in $`H^0` of the
+Fourier coefficient sequences of continuous loops {lean}`f`, {lean}`g` is the mean of
+$`\operatorname{Re} \langle f(x), g(x) \rangle`. -/
 theorem real_inner_ofContinuousMap (f g : C(AddCircle T, F)) :
     inner ℝ (ofContinuousMap T f) (ofContinuousMap T g) =
       ∫ x, (inner ℂ (f x) (g x)).re ∂AddCircle.haarAddCircle := by
@@ -356,15 +365,15 @@ theorem real_inner_ofContinuousMap (f g : C(AddCircle T, F)) :
       (HasCompactSupport.of_compactSpace _)
   rw [real_inner_eq_re_inner, inner_ofContinuousMap, ← RCLike.re_eq_complex_re, ← integral_re hi]
 
-/-- **Parseval's identity for the norm.** The squared norm in `H⁰` of the Fourier coefficient
-sequence of a continuous loop `f` is the mean of `‖f x‖²`. -/
+/-- *Parseval's identity for the norm.* The squared norm in $`H^0` of the Fourier coefficient
+sequence of a continuous loop {lean}`f` is the mean of $`\|f(x)\|^2`. -/
 theorem norm_ofContinuousMap_sq (f : C(AddCircle T, F)) :
     ‖ofContinuousMap T f‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 ∂AddCircle.haarAddCircle := by
   rw [← real_inner_self_eq_norm_sq, real_inner_ofContinuousMap]
   simp only [← RCLike.re_eq_complex_re, inner_self_eq_norm_sq]
 
-/-- Pointwise domination `‖f x‖ ≤ C ‖g x‖` of continuous loops gives the same domination of their
-Fourier coefficient sequences in `H⁰`. -/
+/-- Pointwise domination $`\|f x\| \le C \|g x\|` of continuous loops gives the same domination of
+their Fourier coefficient sequences in $`H^0`. -/
 theorem norm_ofContinuousMap_le_of_forall_norm_le {f g : C(AddCircle T, F)} {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ x, ‖f x‖ ≤ C * ‖g x‖) :
     ‖ofContinuousMap T f‖ ≤ C * ‖ofContinuousMap T g‖ := by
@@ -376,8 +385,8 @@ theorem norm_ofContinuousMap_le_of_forall_norm_le {f g : C(AddCircle T, F)} {C :
   refine integral_mono (hint f) ((hint g).const_mul _) fun x ↦ ?_
   simpa only [mul_pow] using pow_le_pow_left₀ (norm_nonneg _) (h x) 2
 
-/-- **Parseval's identity on a period.** For a continuous loop `f` of period `T`,
-`∫_{[0, T]} ‖f‖² = T ‖ofContinuousMap T f‖²`. -/
+/-- *Parseval's identity on a period.* For a continuous loop {lean}`f` of period {lean}`T`,
+$`\int_{[0, T]} \|f\|^2 = T \|\operatorname{ofContinuousMap}(T, f)\|^2`. -/
 theorem integral_norm_sq_eq_mul_norm_ofContinuousMap_sq (f : C(AddCircle T, F)) :
     ∫ t in Set.Icc 0 T, ‖f t‖ ^ 2 = T * ‖ofContinuousMap T f‖ ^ 2 := by
   have h := AddCircle.integral_preimage (T := T) 0 fun x ↦ ‖f x‖ ^ 2
@@ -386,8 +395,8 @@ theorem integral_norm_sq_eq_mul_norm_ofContinuousMap_sq (f : C(AddCircle T, F)) 
     AddCircle.volume_eq_smul_haarAddCircle, integral_smul_measure,
     ENNReal.toReal_ofReal hT.out.le, smul_eq_mul]
 
-/-- **Density in `H⁰`.** A real-linear functional on continuous loops bounded by a multiple of the
-`H⁰` norm and vanishing on loops forming a Hilbert basis of `H⁰` vanishes. -/
+/-- *Density in $`H^0`.* A real-linear functional on continuous loops bounded by a multiple of the
+$`H^0` norm and vanishing on loops forming a Hilbert basis of $`H^0` vanishes. -/
 theorem eq_zero_of_abs_le_of_hilbertBasis (Λ : C(AddCircle T, F) →ₗ[ℝ] ℝ) {K : ℝ}
     (hΛ : ∀ χ, |Λ χ| ≤ K * ‖ofContinuousMap T χ‖) {ι : Type*}
     (b : HilbertBasis ι ℝ (CircleSobolev 0 F)) (e : ι → C(AddCircle T, F))

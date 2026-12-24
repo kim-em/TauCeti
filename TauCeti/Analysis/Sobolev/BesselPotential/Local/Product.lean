@@ -14,43 +14,50 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
 import TauCeti.Analysis.Sobolev.BesselPotential.FractionalMultiplication
 import TauCeti.Analysis.Sobolev.BesselPotential.MatrixMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of locally `H^{s,p}` functions
+# Products of locally $`H^{s,p}` functions
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E` of dimension `n`.
-This file proves the product rules for the local Bessel-potential regularity
-`Distribution.IsLocallyMemSobolevAt` that a bootstrap argument for a nonlinear elliptic equation
-uses, besides elliptic regularity itself and the local embeddings of
-`TauCeti/Analysis/Sobolev/BesselPotential/Local/Embedding.lean`.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E` of dimension
+$`n`. This file proves the product rules for the local Bessel-potential regularity
+{name}`Distribution.IsLocallyMemSobolevAt` that a bootstrap argument for a nonlinear elliptic
+equation uses, besides elliptic regularity itself and the local embeddings of
+{module -checked}`TauCeti.Analysis.Sobolev.BesselPotential.Local.Embedding`.
 
-Let `a : E → A` and `b : E → B` be locally integrable functions with values in finite-dimensional
-real spaces, read through their real components `ℓ ∘ a`, and let `g : E → A →L[ℝ] B →L[ℝ] ℝ` be a
-family of bilinear forms smooth on `Ω`. If the components of `a` are `L^p` near `x` and those of
-`b` are `L^q` near `x`, then `y ↦ g y (a y) (b y)` is `L^r` near `x` for `1 / r = 1 / p + 1 / q`
-(`Distribution.isLocallyMemSobolevAt_ofFun_bilin_zero`, Hölder's inequality). If `1 < p < ∞`,
-`s` is a real order with `s p > n` and the components of `a` and `b` are `H^{s,p}` near `x`, then
-so is `y ↦ g y (a y) (b y)` (`Distribution.isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_mul`):
-these spaces are algebras (`TemperedDistribution.MemSobolev.exists_memSobolev_complexBilin`). The
-same holds on the `L²` scale: if `n < 2 s` and the components of `a` and `b` are `H^s` near `x`,
-then so is `y ↦ g y (a y) (b y)`
-(`Distribution.isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_two_mul`), since `H^s(E)` is an
-algebra for `s > n / 2` (`TemperedDistribution.MemSobolev.mul`).
+Let $`a : E \to A` and $`b : E \to B` be locally integrable functions with values in
+finite-dimensional real spaces, read through their real components $`\mathcal{l} \circ a`, and let
+$`g`, a function on $`E` whose values are continuous real-linear maps from $`A` to the continuous
+real-linear maps from $`B` to $`\mathbb{R}`, be a family of bilinear forms smooth on $`\Omega`. If
+the components of $`a` are $`L^p` near $`x` and those of $`b` are $`L^q` near $`x`, then
+$`y \mapsto g(y)(a(y))(b(y))` is $`L^r` near $`x` for $`1 / r = 1 / p + 1 / q`
+({forward}`Distribution.isLocallyMemSobolevAt_ofFun_bilin_zero`, Hölder's inequality). If
+$`1 < p < \infty`, $`s` is a real order with $`s p > n` and the components of $`a` and $`b` are
+$`H^{s,p}` near $`x`, then so is $`y \mapsto g(y)(a(y))(b(y))`
+({forward}`Distribution.isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_mul`): these spaces are
+algebras ({name}`TemperedDistribution.MemSobolev.exists_memSobolev_complexBilin`). The same holds on
+the $`L^2` scale: if $`n < 2 s` and the components of $`a` and $`b` are $`H^s` near $`x`, then so is
+$`y \mapsto g(y)(a(y))(b(y))`
+({forward}`Distribution.isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_two_mul`), since $`H^s(E)`
+is an algebra for $`s > n / 2` ({name}`TemperedDistribution.MemSobolev.mul`).
 
-The products are stated for the regular distributions `Distribution.ofFun` of `volume`. Local
-regularity of `Distribution.ofFun` does not depend on the add Haar measure
-(`Distribution.isLocallyMemSobolevAt_ofFun_iff_volume`), which carries them over to any add Haar
-measure. This is how they apply to the components of a section of a vector bundle read in a chart
-and a frame, where the measure is the Haar measure of a fixed basis of the model.
+The products are stated for the regular distributions {name}`Distribution.ofFun` of
+{name}`MeasureTheory.MeasureSpace.volume`. Local regularity of {name}`Distribution.ofFun` does not
+depend on the add Haar measure ({name}`Distribution.isLocallyMemSobolevAt_ofFun_iff_volume`), which
+carries them over to any add Haar measure. This is how they apply to the components of a section of
+a vector bundle read in a chart and a frame, where the measure is the Haar measure of a fixed basis
+of the model.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.39 (products).
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
-  Mathematical Sciences 117, Springer, 2011, Chapter 13, Proposition 3.7 (the algebra `H^s(ℝⁿ)`,
-  `s > n / 2`).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
+  Mathematical Sciences 117, Springer, 2011, Chapter 13, Proposition 3.7 (the algebra
+  $`H^s(\mathbb{R}^n)`, $`s > n / 2`).
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture II, (5.1)–(5.8) (the bootstrap for nonlinear elliptic equations).
 -/
 
@@ -69,9 +76,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
 
-/-- The pointwise identity behind the local products: `ψ L(u, v)` is the sum over two bases of the
-coefficients of `L` times `ψ`, times the coordinates of `u` and `v` cut off by `χ`, provided that
-`χ = 1` where `ψ ≠ 0`. -/
+/-- The pointwise identity behind the local products: $`\psi L(u, v)` is the sum over two bases of
+the coefficients of {lean}`L` times {lean}`ψ`, times the coordinates of {lean}`u` and {lean}`v` cut
+off by {lean}`χ`, provided that $`\chi = 1` where $`\psi \ne 0`. -/
 private theorem mul_apply_eq_sum_finBasis {ψ χ : ℂ} (h : ψ ≠ 0 → χ = 1)
     (L : A →L[ℝ] B →L[ℝ] ℝ) (u : A) (v : B) :
     ∑ ij : Fin (finrank ℝ A) × Fin (finrank ℝ B),
@@ -88,11 +95,11 @@ private theorem mul_apply_eq_sum_finBasis {ψ χ : ℂ} (h : ψ ≠ 0 → χ = 1
   simp only [Complex.ofReal_sum, Complex.ofReal_mul, one_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **The product rule behind both local product theorems.** Assume a product rule
-`H^{s,p} × H^{s,q} → H^{s,r}` for `Lᵖ` and `L^q` functions and that Schwartz multipliers preserve
-`H^{s,r}`. If the components of `a` are `H^{s,p}` near `x` and those of `b` are `H^{s,q}` near
-`x`, then `y ↦ g y (a y) (b y)` is `H^{s,r}` near `x`, for a family `g` of bilinear forms smooth
-on `Ω`. -/
+/-- *The product rule behind both local product theorems.* Assume a product rule
+$`H^{s,p} \times H^{s,q} \to H^{s,r}` for $`L^p` and $`L^q` functions and that Schwartz multipliers
+preserve $`H^{s,r}`. If the components of {lean}`a` are $`H^{s,p}` near {lean}`x` and those of
+{lean}`b` are $`H^{s,q}` near {lean}`x`, then $`y \mapsto g(y)(a(y))(b(y))` is $`H^{s,r}` near
+{lean}`x`, for a family {lean}`g` of bilinear forms smooth on {lean}`Ω`. -/
 private theorem isLocallyMemSobolevAt_ofFun_bilin_of {p q r : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] [Fact (1 ≤ r)] (hs : 0 ≤ s)
     (hmul : ∀ (α : Lp ℂ p (volume : Measure E)) (β : Lp ℂ q (volume : Measure E)),
@@ -160,10 +167,10 @@ private theorem isLocallyMemSobolevAt_ofFun_bilin_of {p q r : ℝ≥0∞} [Fact 
     LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
   exact mul_apply_eq_sum_finBasis (fun h ↦ hχ1 (hψ (subset_tsupport _ h)).1) (g y) (a y) (b y)
 
-/-- **Products of locally `Lᵖ` functions** (Hölder's inequality). Let `1 / r = 1 / p + 1 / q`. If
-the real components of `a` are `L^p` near `x` and those of `b` are `L^q` near `x`, then for a
-family `g` of bilinear forms smooth on `Ω` the function `y ↦ g y (a y) (b y)` is `L^r` near
-`x`. -/
+/-- *Products of locally $`L^p` functions* (Hölder's inequality). Let $`1 / r = 1 / p + 1 / q`. If
+the real components of {lean}`a` are $`L^p` near {lean}`x` and those of {lean}`b` are $`L^q` near
+{lean}`x`, then for a family {lean}`g` of bilinear forms smooth on {lean}`Ω` the function
+$`y \mapsto g(y)(a(y))(b(y))` is $`L^r` near {lean}`x`. -/
 theorem isLocallyMemSobolevAt_ofFun_bilin_zero {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [Fact (1 ≤ r)] [p.HolderTriple q r] {a : E → A} {b : E → B} {g : E → A →L[ℝ] B →L[ℝ] ℝ}
     (ha : LocallyIntegrableOn a Ω) (hb : LocallyIntegrableOn b Ω) (hg : ContDiffOn ℝ ∞ g Ω)
@@ -177,10 +184,11 @@ theorem isLocallyMemSobolevAt_ofFun_bilin_zero {p q r : ℝ≥0∞} [Fact (1 ≤
   have h := (ContinuousLinearMap.mul ℝ ℂ).memLp_of_bilin r (Lp.memLp α) (Lp.memLp β)
   exact ⟨h.toLp _, h.coeFn_toLp, TemperedDistribution.memSobolev_zero_iff.2 ⟨_, rfl⟩⟩
 
-/-- **Products of locally `H^{s,p}` functions of real order above the critical exponent.** Let
-`1 < p < ∞` and let `s` be a real order with `s p > n`, where `n` is the dimension of `E`. If
-the real components of `a` and of `b` are `H^{s,p}` near `x`, then for a family `g` of bilinear
-forms smooth on `Ω` the function `y ↦ g y (a y) (b y)` is `H^{s,p}` near `x`. -/
+/-- *Products of locally $`H^{s,p}` functions of real order above the critical exponent.* Let
+$`1 < p < \infty` and let {lean}`s` be a real order with $`s p > n`, where $`n` is the dimension of
+{lean}`E`. If the real components of {lean}`a` and of {lean}`b` are $`H^{s,p}` near {lean}`x`, then
+for a family {lean}`g` of bilinear forms smooth on {lean}`Ω` the function
+$`y \mapsto g(y)(a(y))(b(y))` is $`H^{s,p}` near {lean}`x`. -/
 theorem isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_mul {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p) {a : E → A} {b : E → B}
     {g : E → A →L[ℝ] B →L[ℝ] ℝ}
@@ -196,11 +204,11 @@ theorem isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_mul {p : ℝ≥0} [Fact 
     (fun φ w v hw hv ↦ hv ▸ hw.smulLeftCLM_schwartzMap (by exact_mod_cast hp) ENNReal.coe_ne_top φ)
     ha hb hg ha' hb'
 
-/-- **Products of locally `H^s` functions above half the dimension.** Let `n < 2 s`, where `n` is
-the dimension of `E`, for a real order `s`. If the real components of `a` and of `b` are `H^s`
-near `x`, then for a family `g` of bilinear forms smooth on `Ω` the function
-`y ↦ g y (a y) (b y)` is `H^s` near `x`: `H^s(E)` is an algebra for `s > n / 2`
-(`TemperedDistribution.MemSobolev.mul`). -/
+/-- *Products of locally $`H^s` functions above half the dimension.* Let $`n < 2 s`, where $`n` is
+the dimension of {lean}`E`, for a real order {lean}`s`. If the real components of {lean}`a` and of
+{lean}`b` are $`H^s` near {lean}`x`, then for a family {lean}`g` of bilinear forms smooth on
+{lean}`Ω` the function $`y \mapsto g(y)(a(y))(b(y))` is $`H^s` near {lean}`x`: $`H^s(E)` is an
+algebra for $`s > n / 2` ({name}`TemperedDistribution.MemSobolev.mul`). -/
 theorem isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_two_mul (hs : finrank ℝ E < 2 * s)
     {a : E → A} {b : E → B} {g : E → A →L[ℝ] B →L[ℝ] ℝ}
     (ha : LocallyIntegrableOn a Ω) (hb : LocallyIntegrableOn b Ω) (hg : ContDiffOn ℝ ∞ g Ω)

@@ -10,26 +10,33 @@ public import TauCeti.Analysis.PositiveDefinite.AddGroup
 public import TauCeti.Analysis.Semigroups.Group.Unitary
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import TauCeti.Analysis.Bochner.CharFun.Bochner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral measure of a unitary C₀-group
 
-For a unitary C₀-group `U` on a complex inner product space `H` and any vector `v : H`, the
-correlation function `t ↦ ⟪v, U t v⟫_ℂ` is continuous and positive definite
-(`IsUnitary.isPositiveDefiniteSub_inner`), so Bochner's theorem supplies a unique finite Borel
-spectral measure `σ` on `ℝ` with `⟪v, U t v⟫_ℂ = charFun σ t`
-(`IsUnitary.existsUnique_spectralMeasure`).
+For a unitary C₀-group $`U` on a complex inner product space $`H` and any vector $`v : H`, the
+correlation function $`t \mapsto \langle v, U(t) v \rangle_{\mathbb{C}}` is continuous and positive
+definite
+({forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isPositiveDefiniteSub_inner)}`IsUnitary.isPositiveDefiniteSub_inner`),
+so Bochner's theorem supplies a unique finite Borel spectral measure $`\sigma` on $`\mathbb{R}` with
+$`\langle v, U(t) v \rangle_{\mathbb{C}} = \operatorname{charFun}(\sigma, t)`
+({forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.existsUnique_spectralMeasure)}`IsUnitary.existsUnique_spectralMeasure`).
 
-For the identification of `σ.real {ω}` with the squared norm of the eigenprojection onto
-`U.eigenspace hU.isComplexLinear ω`, see
-`TauCeti.Analysis.Semigroups.Group.SpectralMeasure.Atoms`.
+For the identification of $`\sigma(\{\omega\})` (as a real number) with the squared norm of the
+eigenprojection onto the eigenspace of $`U` for the frequency $`\omega` (using the complex linearity
+of $`U` given by unitarity), see
+{module -checked}`TauCeti.Analysis.Semigroups.Group.SpectralMeasure.Atoms`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isPositiveDefiniteSub_inner`: positive
-  definiteness of `t ↦ ⟪v, U t v⟫_ℂ`.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.existsUnique_spectralMeasure`: existence and
-  uniqueness of the Bochner spectral measure `σ` representing `t ↦ ⟪v, U t v⟫_ℂ`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isPositiveDefiniteSub_inner`:
+  positive definiteness of $`t \mapsto \langle v, U(t) v \rangle_{\mathbb{C}}`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.existsUnique_spectralMeasure`:
+  existence and uniqueness of the Bochner spectral measure $`\sigma` representing
+  $`t \mapsto \langle v, U(t) v \rangle_{\mathbb{C}}`.
 -/
 
 public section
@@ -46,7 +53,8 @@ namespace IsUnitary
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 variable {U : StronglyContinuousGroup H}
 
-/-- The correlation function `t ↦ ⟪v, U t v⟫_ℂ` of a unitary C₀-group is positive definite. -/
+/-- The correlation function $`t \mapsto \langle v, U(t) v \rangle_{\mathbb{C}}` of a unitary
+C₀-group is positive definite. -/
 theorem isPositiveDefiniteSub_inner (hU : U.IsUnitary) (v : H) :
     TauCeti.IsPositiveDefiniteSub fun t : ℝ ↦ ⟪v, U t v⟫_ℂ := by
   refine TauCeti.IsPositiveDefiniteSub.of_posSemidef ?_
@@ -61,9 +69,9 @@ theorem isPositiveDefiniteSub_inner (hU : U.IsUnitary) (v : H) :
   rw [hgram]
   exact Matrix.posSemidef_gram ℂ (fun t : ℝ ↦ U (-t) v)
 
-/-- **Spectral measure of a unitary C₀-group.** For every vector `v` in a complex inner product
-space and every unitary C₀-group `U`, there is a unique finite Borel measure `σ` on `ℝ` whose
-characteristic function is `t ↦ ⟪v, U t v⟫_ℂ`. -/
+/-- *Spectral measure of a unitary C₀-group.* For every vector {lean}`v` in a complex inner product
+space and every unitary C₀-group {lean}`U`, there is a unique finite Borel measure $`\sigma` on
+$`\mathbb{R}` whose characteristic function is {lean}`fun t : ℝ ↦ ⟪v, U t v⟫_ℂ`. -/
 theorem existsUnique_spectralMeasure (hU : U.IsUnitary) (v : H) :
     ∃! σ : Measure ℝ, IsFiniteMeasure σ ∧ ∀ t : ℝ, ⟪v, U t v⟫_ℂ = charFun σ t := by
   have hboch := (TauCeti.bochner_charFun fun t : ℝ ↦ ⟪v, U t v⟫_ℂ).mp

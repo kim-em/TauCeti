@@ -9,49 +9,56 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.PowerSeries
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exponential on `H^s`, `s > n / 2`, as a smooth map
+# The exponential on $`H^s`, $`s > n / 2`, as a smooth map
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` and `s > n / 2`, so that
-the Bessel-potential space `H^s(E)` is an algebra under pointwise multiplication
-(`BesselPotentialSpace.mulCLM`). For `u ∈ H^s(E)` the function `exp u - 1` lies in `H^s(E)`
-(`TemperedDistribution.exists_memSobolev_ae_eq_exp_sub_one`); this file bundles it as a map
-`BesselPotentialSpace.expSubOne : H^s(E) → H^s(E)` and shows that it is smooth. Its derivative at
-`u` is multiplication by `exp u`:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` and $`s > n / 2`, so
+that the Bessel-potential space $`H^s(E)` is an algebra under pointwise multiplication
+({name}`BesselPotentialSpace.mulCLM`). For $`u \in H^s(E)` the function $`\exp u - 1` lies in
+$`H^s(E)` ({name}`TemperedDistribution.exists_memSobolev_ae_eq_exp_sub_one`); this file bundles it
+as a map {forward}`BesselPotentialSpace.expSubOne` : $`H^s(E) \to H^s(E)` and shows that it is
+smooth. Its derivative at $`u` is multiplication by $`\exp u`:
 
-`D (exp · - 1)(u) v = v + (exp u - 1) v`
+$`D (\exp \cdot - 1)(u) v = v + (\exp u - 1) v`
 
-(`BesselPotentialSpace.hasFDerivAt_expSubOne`). The derivative is a continuous affine function of
-the value `exp u - 1`, so the map is `C^∞`, indeed `C^∞` over `ℂ`
-(`BesselPotentialSpace.contDiff_expSubOne`).
+({forward}`BesselPotentialSpace.hasFDerivAt_expSubOne`). The derivative is a continuous affine
+function of the value $`\exp u - 1`, so the map is $`C^{\infty}`, indeed $`C^{\infty}` over
+$`\mathbb{C}` ({forward}`BesselPotentialSpace.contDiff_expSubOne`).
 
 The two inputs are the addition law
-`exp (u + v) - 1 = (exp u - 1) + (exp v - 1) + (exp u - 1)(exp v - 1)`
-(`BesselPotentialSpace.expSubOne_add`), and the quadratic remainder estimate
-`‖(exp v - 1) - v‖_{H^s} ≤ C ‖v‖_{H^s} ^ 2` for `‖v‖_{H^s} ≤ 1`
-(`BesselPotentialSpace.exists_norm_expSubOne_sub_le`), which is the power-series action
-`TemperedDistribution.exists_hasSum_mul_pow` applied to the series of `exp z - 1 - z`
-(`Complex.hasSum_expRemainderCoeff`).
+$`\exp (u + v) - 1 = (\exp u - 1) + (\exp v - 1) + (\exp u - 1)(\exp v - 1)`
+({forward}`BesselPotentialSpace.expSubOne_add`), and the quadratic remainder estimate
+$`\|(\exp v - 1) - v\|_{H^s} \le C \|v\|_{H^s}^2` for $`\|v\|_{H^s} \le 1`
+({forward}`BesselPotentialSpace.exists_norm_expSubOne_sub_le`), which is the power-series action
+{name}`TemperedDistribution.exists_hasSum_mul_pow` applied to the series of $`\exp z - 1 - z`
+({name}`Complex.hasSum_expRemainderCoeff`).
 
 Nonlinear equations on the Sobolev scale, such as the reduced vortex equation
-`Δw = (h exp (2w) - 1) / 8 + g`, contain such exponentials, and this is what makes them smooth
-maps between Bessel-potential spaces, the setting of implicit-function-theorem arguments (which
-also need the invertibility of the derivative, not proved here).
+$`\Delta w = (h \exp(2w) - 1) / 8 + g`, contain such exponentials, and this is what makes them
+smooth maps between Bessel-potential spaces, the setting of implicit-function-theorem arguments
+(which also need the invertibility of the derivative, not proved here).
 
 ## Main declarations
 
-* `BesselPotentialSpace.expSubOne`: the map `u ↦ exp u - 1` on `H^s(E)`.
-* `BesselPotentialSpace.coeFn_toLp_inclusion_expSubOne`: its `L²` function is `exp u - 1`.
-* `BesselPotentialSpace.expSubOne_add`: the addition law.
-* `BesselPotentialSpace.hasFDerivAt_expSubOne`: the derivative `v ↦ v + (exp u - 1) v`.
-* `BesselPotentialSpace.contDiff_expSubOne`: `expSubOne` is `C^∞` over `ℂ`.
-* `BesselPotentialSpace.exists_contDiffAt_expSubOne_eq`: a smooth local inverse of `expSubOne`
-  near `0`, a logarithm `u ↦ log (1 + u)` on `H^s(E)`.
+* {forward}`BesselPotentialSpace.expSubOne`: the map $`u \mapsto \exp u - 1` on $`H^s(E)`.
+* {forward}`BesselPotentialSpace.coeFn_toLp_inclusion_expSubOne`: its $`L^2` function is
+  $`\exp u - 1`.
+* {forward}`BesselPotentialSpace.expSubOne_add`: the addition law.
+* {forward}`BesselPotentialSpace.hasFDerivAt_expSubOne`: the derivative
+  $`v \mapsto v + (\exp u - 1) v`.
+* {forward}`BesselPotentialSpace.contDiff_expSubOne`:
+  {forward (full := BesselPotentialSpace.expSubOne)}`expSubOne` is $`C^{\infty}` over $`\mathbb{C}`.
+* {forward}`BesselPotentialSpace.exists_contDiffAt_expSubOne_eq`: a smooth local inverse of
+  {forward (full := BesselPotentialSpace.expSubOne)}`expSubOne` near $`0`, a logarithm
+  $`u \mapsto \log (1 + u)` on $`H^s(E)`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
   Mathematical Sciences 117, Springer, 2011, Chapter 13, Section 3.
 -/
 
@@ -71,16 +78,16 @@ open TauCeti (nonneg_of_finrank_lt_two_mul)
 
 variable {s : ℝ}
 
-/-- **The exponential on `H^s(E)`, `s > dim E / 2`.** The element `exp u - 1` of `H^s(E)` for
-`u ∈ H^s(E)`: its `L²` function is `x ↦ exp (u x) - 1`
-(`BesselPotentialSpace.coeFn_toLp_inclusion_expSubOne`). -/
+/-- *The exponential on $`H^s(E)`, $`s > \dim E / 2`.* The element $`\exp u - 1` of $`H^s(E)` for
+$`u \in H^s(E)`: its $`L^2` function is $`x \mapsto \exp(u(x)) - 1`
+({forward}`BesselPotentialSpace.coeFn_toLp_inclusion_expSubOne`). -/
 def expSubOne (hs : finrank ℝ E < 2 * s) (u : H^{s}(E)) : H^{s}(E) :=
   (exists_memSobolev_ae_eq_exp_sub_one hs
     (memSobolev_inclusionLp (nonneg_of_finrank_lt_two_mul hs)
       u)).choose_spec.2.toBesselPotentialSpace
 
-/-- The `L²` function of `expSubOne hs u` is `x ↦ exp (u x) - 1`, for the `L²` function `u x` of
-`u`. -/
+/-- The $`L^2` function of {lean}`expSubOne hs u` is $`x \mapsto \exp(u(x)) - 1`, for the $`L^2`
+function $`u(x)` of {lean}`u`. -/
 theorem coeFn_toLp_inclusion_expSubOne (hs : finrank ℝ E < 2 * s) (h : 0 ≤ s) (u : H^{s}(E)) :
     ⇑(inclusion h (expSubOne hs u)).toLp =ᵐ[volume]
       fun x ↦ Complex.exp ((inclusion h u).toLp x) - 1 := by
@@ -89,8 +96,8 @@ theorem coeFn_toLp_inclusion_expSubOne (hs : finrank ℝ E < 2 * s) (h : 0 ≤ s
   rw [expSubOne, toLp_inclusion_toBesselPotentialSpace h _ rfl, toLp_inclusion]
   exact hspec.1
 
-/-- An element of `H^s(E)` whose `L²` function is almost everywhere `exp u - 1` is
-`expSubOne hs u`. -/
+/-- An element of $`H^s(E)` whose $`L^2` function is almost everywhere $`\exp u - 1` is
+{lean}`expSubOne hs u`. -/
 theorem eq_expSubOne_of_ae (hs : finrank ℝ E < 2 * s) (h : 0 ≤ s) {u w : H^{s}(E)}
     (hw : ⇑(inclusion h w).toLp =ᵐ[volume] fun x ↦ Complex.exp ((inclusion h u).toLp x) - 1) :
     w = expSubOne hs u :=
@@ -105,8 +112,8 @@ theorem expSubOne_zero (hs : finrank ℝ E < 2 * s) : expSubOne hs (0 : H^{s}(E)
   filter_upwards [Lp.coeFn_zero ℂ 2 (volume : Measure E)] with x hx
   rw [hx, Pi.zero_apply, Complex.exp_zero, sub_self]
 
-/-- **The addition law of `exp - 1` on `H^s(E)`**:
-`exp (u + v) - 1 = (exp u - 1) + (exp v - 1) + (exp u - 1)(exp v - 1)`. -/
+/-- *The addition law of $`\exp - 1` on $`H^s(E)`*:
+$`\exp (u + v) - 1 = (\exp u - 1) + (\exp v - 1) + (\exp u - 1)(\exp v - 1)`. -/
 theorem expSubOne_add (hs : finrank ℝ E < 2 * s) (u v : H^{s}(E)) :
     expSubOne hs (u + v) =
       expSubOne hs u + expSubOne hs v + mulCLM hs (expSubOne hs u) (expSubOne hs v) := by
@@ -121,8 +128,8 @@ theorem expSubOne_add (hs : finrank ℝ E < 2 * s) (u v : H^{s}(E)) :
   rw [h₁, Pi.add_apply, h₂, Pi.add_apply, h₃, h₄, h₅, h₆, Pi.add_apply, Complex.exp_add]
   ring
 
-/-- **The quadratic remainder of `exp - 1` on `H^s(E)`.** There is a constant `C` such that
-`‖(exp v - 1) - v‖_{H^s} ≤ C ‖v‖_{H^s} ^ 2` for `‖v‖_{H^s} ≤ 1`. -/
+/-- *The quadratic remainder of $`\exp - 1` on $`H^s(E)`.* There is a constant $`C` such that
+$`\|(\exp v - 1) - v\|_{H^s} \le C \|v\|_{H^s}^2` for $`\|v\|_{H^s} \le 1`. -/
 theorem exists_norm_expSubOne_sub_le (hs : finrank ℝ E < 2 * s) :
     ∃ C, ∀ v : H^{s}(E), ‖v‖ ≤ 1 → ‖expSubOne hs v - v‖ ≤ C * ‖v‖ ^ 2 := by
   have h := nonneg_of_finrank_lt_two_mul hs
@@ -152,8 +159,8 @@ theorem exists_norm_expSubOne_sub_le (hs : finrank ℝ E < 2 * s) :
     _ ≤ r * ((C * r) * Real.exp C) := by gcongr; exact mul_le_of_le_one_right hC hv
     _ = C * Real.exp C * r ^ 2 := by ring
 
-/-- **The derivative of `exp - 1` on `H^s(E)`**: at `u`, the derivative of `expSubOne hs` is
-multiplication by `exp u`, `v ↦ v + (exp u - 1) v`. -/
+/-- *The derivative of $`\exp - 1` on $`H^s(E)`*: at {lean}`u`, the derivative of
+{lean}`expSubOne hs` is multiplication by $`\exp u`, $`v \mapsto v + (\exp u - 1) v`. -/
 theorem hasFDerivAt_expSubOne (hs : finrank ℝ E < 2 * s) (u : H^{s}(E)) :
     HasFDerivAt (expSubOne hs)
       (ContinuousLinearMap.id ℂ H^{s}(E) + mulCLM hs (expSubOne hs u)) u := by
@@ -175,8 +182,8 @@ theorem hasFDerivAt_expSubOne (hs : finrank ℝ E < 2 * s) (u : H^{s}(E)) :
   rw [Real.norm_of_nonneg (by positivity)]
   exact hC v hv
 
-/-- **`exp - 1` is smooth on `H^s(E)`**, `s > dim E / 2`: the map `u ↦ exp u - 1` is `C^∞` over
-`ℂ`. -/
+/-- *$`\exp - 1` is smooth on $`H^s(E)`*, $`s > \dim E / 2`: the map $`u \mapsto \exp u - 1` is
+$`C^{\infty}` over $`\mathbb{C}`. -/
 theorem contDiff_expSubOne (hs : finrank ℝ E < 2 * s) : ContDiff ℂ ∞ (expSubOne hs) := by
   -- The derivative `id + (exp u - 1) ·` is an affine function of the value, so each order of
   -- differentiability gives the next.
@@ -189,9 +196,9 @@ theorem contDiff_expSubOne (hs : finrank ℝ E < 2 * s) : ContDiff ℂ ∞ (expS
     exact contDiff_succ_iff_hasFDerivAt.2 ⟨_, contDiff_const.add ((mulCLM hs).contDiff.comp ih),
       hasFDerivAt_expSubOne hs⟩
 
-/-- **A smooth logarithm near `0` in `H^s(E)`.** The map `expSubOne hs` has a local inverse `L`
-near `0`, a logarithm `u ↦ log (1 + u)`: `L` is `C^∞` over `ℂ` at `0`, `L 0 = 0`, and
-`exp (L u) - 1 = u` for `u` near `0`. -/
+/-- *A smooth logarithm near $`0` in $`H^s(E)`.* The map {lean}`expSubOne hs` has a local inverse
+$`L` near $`0`, a logarithm $`u \mapsto \log (1 + u)`: $`L` is $`C^{\infty}` over $`\mathbb{C}` at
+$`0`, $`L(0) = 0`, and $`\exp(L(u)) - 1 = u` for $`u` near $`0`. -/
 theorem exists_contDiffAt_expSubOne_eq (hs : finrank ℝ E < 2 * s) :
     ∃ L : H^{s}(E) → H^{s}(E), ContDiffAt ℂ ∞ L 0 ∧ L 0 = 0 ∧
       ∀ᶠ u in 𝓝 0, expSubOne hs (L u) = u := by

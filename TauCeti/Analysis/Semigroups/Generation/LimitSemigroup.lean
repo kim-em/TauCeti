@@ -9,72 +9,84 @@ public import TauCeti.Analysis.Semigroups.Generation.Yosida.Basic
 import TauCeti.Analysis.Normed.Operator.Exponential
 import TauCeti.Topology.Order.Interval.Basic
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Yosida semigroups
 
-For an unbounded operator `A` on a real Banach space whose Yosida approximations
-`A_lambda = lambda ^ 2 R(lambda, A) - lambda I` generate approximating exponentials
-`exp (t A_lambda) x` that form a Cauchy family as `lambda -> +∞`, this file defines the chosen
-candidate limit vector `yosidaLimit A t x` and provides the shared scaffolding for assembling such
-limits into strongly continuous semigroups.
+For an unbounded operator $`A` on a real Banach space whose Yosida approximations
+$`A_\lambda = \lambda^2 R(\lambda, A) - \lambda I` generate approximating exponentials
+$`\exp(t A_\lambda) x` that form a Cauchy family as $`\lambda \to +\infty`, this file defines the
+chosen candidate limit vector $`\operatorname{yosidaLimit}(A, t, x)` and provides the shared
+scaffolding for assembling such limits into strongly continuous semigroups.
 
 Completeness of the Banach space turns the Cauchy estimate into a limit vector
-`yosidaLimit A t x`. The definition is the chosen value `limUnder atTop` of
-`exp (t A_lambda) x`, so it makes sense for every real `t`, but it is only *proved* to be the
-limit when `A` is m-dissipative with dense domain (or satisfies the Hille--Yosida bounds) and
-`t ≥ 0`. For the densely defined m-dissipative case, convergence is established below in
-`TauCeti.Semigroups.IsMDissipative.tendsto_yosidaLimit`; for the general-`M` Hille--Yosida case,
-convergence is proved in `TauCeti.Semigroups.tendsto_yosidaLimit_of_norm_resolvent_pow_le`
-in `TauCeti/Analysis/Semigroups/Generation/HilleYosida/Limit.lean`.
+$`\operatorname{yosidaLimit}(A, t, x)`. The definition is the chosen value
+{name (full := Filter.limUnder)}`limUnder` along {name}`Filter.atTop` of $`\exp(t A_\lambda) x`, so
+it makes sense for every real $`t`, but it is only _proved_ to be the
+limit when $`A` is m-dissipative with dense domain (or satisfies the Hille--Yosida bounds) and
+$`t \ge 0`. For the densely defined m-dissipative case, convergence is established below in
+{forward}`TauCeti.Semigroups.IsMDissipative.tendsto_yosidaLimit`; for the general-$`M` Hille--Yosida
+case, convergence is proved in
+{name (scope := "TauCeti.Analysis.Semigroups.Generation.HilleYosida.Limit")}`TauCeti.Semigroups.tendsto_yosidaLimit_of_norm_resolvent_pow_le`
+in {module -checked}`TauCeti.Analysis.Semigroups.Generation.HilleYosida.Limit`.
 
-On the range `t ≥ 0`, the limit is linear in `x`, satisfies `S(0) = I` and `S(s + t) = S(s) S(t)`,
-and — because the convergence is uniform on compact time intervals — depends continuously on `t`.
-Under m-dissipativity it is contractive and yields a genuine contraction semigroup
-`yosidaLimitSemigroup`, while under general Hille--Yosida bounds with parameter `M ≥ 1` it satisfies
-`‖yosidaLimit A t x‖ ≤ M * ‖x‖`.
+On the range $`t \ge 0`, the limit is linear in $`x`, satisfies $`S(0) = I` and
+$`S(s + t) = S(s) S(t)`, and — because the convergence is uniform on compact time intervals —
+depends continuously on $`t`. Under m-dissipativity it is contractive and yields a genuine
+contraction semigroup
+{forward (full := TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup)}`yosidaLimitSemigroup`,
+while under general Hille--Yosida bounds with parameter $`M \ge 1` it satisfies
+$`\|\operatorname{yosidaLimit}(A, t, x)\| \le M \|x\|`.
 
-This file also provides the general limit-semigroup constructor `yosidaLimitSemigroupOfTendsto`
+This file also provides the general limit-semigroup constructor
+{forward (full := TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto)}`yosidaLimitSemigroupOfTendsto`
 parameterized by pointwise and uniform convergence and an eventual norm bound, shared between the
 Lumer--Phillips and Hille--Yosida constructions.
 
 ## Main definitions
 
-* `TauCeti.Semigroups.yosidaLimit`: the value chosen from the family `exp (t A_lambda) x` as
-  `lambda -> ∞`, which is its limit at nonnegative times.
-* `TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto`: the strongly continuous semigroup obtained
-  from pointwise and uniform convergence and an eventual norm bound `M`.
-* `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`: the resulting contraction semigroup.
+* {forward}`TauCeti.Semigroups.yosidaLimit`: the value chosen from the family $`\exp(t A_\lambda) x`
+  as $`\lambda \to \infty`, which is its limit at nonnegative times.
+* {forward}`TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto`: the strongly continuous semigroup
+  obtained from pointwise and uniform convergence and an eventual norm bound $`M`.
+* {forward}`TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`: the resulting contraction
+  semigroup.
 
 ## Main results
 
-* `TauCeti.Semigroups.norm_yosidaLimit_le_of_tendsto_of_norm_le`: passing an operator bound to the
-  limit.
-* `TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto_apply`: evaluating the limit semigroup.
-* `TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto_realOperator_apply_of_nonneg`: evaluating the
-  real-time operator at nonnegative times.
-* `TauCeti.Semigroups.hasGrowthBound_yosidaLimitSemigroupOfTendsto`: growth bound `(0, M)` of the
-  limit semigroup.
-* `TauCeti.Semigroups.tendsto_yosidaLimitSemigroupOfTendsto`: convergence of approximating orbits.
-* `TauCeti.Semigroups.IsMDissipative.tendsto_yosidaLimit`: the defining convergence
-  `exp (t A_lambda) x -> yosidaLimit A t x`.
-* `TauCeti.Semigroups.IsMDissipative.tendstoUniformlyOn_exp_yosidaApproximation`: that
+* {forward}`TauCeti.Semigroups.norm_yosidaLimit_le_of_tendsto_of_norm_le`: passing an operator bound
+  to the limit.
+* {forward}`TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto_apply`: evaluating the limit semigroup.
+* {forward}`TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto_realOperator_apply_of_nonneg`:
+  evaluating the real-time operator at nonnegative times.
+* {forward}`TauCeti.Semigroups.hasGrowthBound_yosidaLimitSemigroupOfTendsto`: growth bound $`(0, M)`
+  of the limit semigroup.
+* {forward}`TauCeti.Semigroups.tendsto_yosidaLimitSemigroupOfTendsto`: convergence of approximating
+  orbits.
+* {forward}`TauCeti.Semigroups.IsMDissipative.tendsto_yosidaLimit`: the defining convergence
+  $`\exp(t A_\lambda) x \to \operatorname{yosidaLimit}(A, t, x)`.
+* {forward}`TauCeti.Semigroups.IsMDissipative.tendstoUniformlyOn_exp_yosidaApproximation`: that
   convergence is uniform on compact time intervals.
-* `TauCeti.Semigroups.IsMDissipative.yosidaLimit_time_add`: the semigroup law
-  `yosidaLimit A (s + t) = yosidaLimit A s ∘ yosidaLimit A t` at nonnegative times.
-* `TauCeti.Semigroups.IsMDissipative.exists_contractionSemigroup`: a densely defined
+* {forward}`TauCeti.Semigroups.IsMDissipative.yosidaLimit_time_add`: the semigroup law
+  $`\operatorname{yosidaLimit}(A, s + t) = \operatorname{yosidaLimit}(A, s) \circ \operatorname{yosidaLimit}(A, t)`
+  at nonnegative times.
+* {forward}`TauCeti.Semigroups.IsMDissipative.exists_contractionSemigroup`: a densely defined
   m-dissipative operator gives rise to a contraction semigroup whose orbits are the limits of
   the Yosida exponentials.
 
-This is the limit stage of the Yosida construction; the generator of `yosidaLimitSemigroup` is
-identified with `A` — the Lumer--Phillips generation theorem — in
-`TauCeti/Analysis/Semigroups/Generation/LumerPhillips.lean`.
+This is the limit stage of the Yosida construction; the generator of
+{forward (full := TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup)}`yosidaLimitSemigroup` is
+identified with $`A` — the Lumer--Phillips generation theorem — in
+{module -checked}`TauCeti.Analysis.Semigroups.Generation.LumerPhillips`.
 
 ## References
 
-* Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Sections II.3.5 and II.3.8;
-* Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Chapter 1, Theorems 4.3 and 5.3.
 -/
 
@@ -92,25 +104,26 @@ namespace TauCeti.Semigroups
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
-/-- The **Yosida limit** of an unbounded operator `A` at time `t`, applied to `x`: the value
-`limUnder atTop` chooses from the family `exp (t A_lambda) x`.
+/-- The *Yosida limit* of an unbounded operator {lean}`A` at time {lean}`t`, applied to {lean}`x`:
+the value {name}`limUnder` {name (full := Filter.atTop)}`atTop` chooses from the family
+$`\exp(t A_\lambda) x`.
 
-Being a `limUnder`, this is a total definition: it names a candidate value for every operator
-`A` and every real `t`, but it is a junk value unless that family actually converges. It is
-proved to be the limit at nonnegative times in the two supported cases: when `A` is
+Being a {name}`limUnder`, this is a total definition: it names a candidate value for every operator
+{lean}`A` and every real {lean}`t`, but it is a junk value unless that family actually converges. It
+is proved to be the limit at nonnegative times in the two supported cases: when {lean}`A` is
 m-dissipative with dense domain (established below in
-`TauCeti.Semigroups.IsMDissipative.tendsto_yosidaLimit`), or when `A` has dense domain and satisfies
-the Hille--Yosida resolvent-power bounds (proved in
-`TauCeti.Semigroups.tendsto_yosidaLimit_of_norm_resolvent_pow_le` in
-`TauCeti/Analysis/Semigroups/Generation/HilleYosida/Limit.lean`). In both cases the compact-time
-Cauchy estimate gives convergence. Every lemma below that appeals to the limit property carries
-the relevant hypotheses explicitly. -/
+{forward}`TauCeti.Semigroups.IsMDissipative.tendsto_yosidaLimit`), or when {lean}`A` has dense
+domain and satisfies the Hille--Yosida resolvent-power bounds (proved in
+{name (scope := "TauCeti.Analysis.Semigroups.Generation.HilleYosida.Limit")}`TauCeti.Semigroups.tendsto_yosidaLimit_of_norm_resolvent_pow_le`
+in {module -checked}`TauCeti.Analysis.Semigroups.Generation.HilleYosida.Limit`). In both cases the
+compact-time Cauchy estimate gives convergence. Every lemma below that appeals to the limit property
+carries the relevant hypotheses explicitly. -/
 def yosidaLimit (A : X →ₗ.[ℝ] X) (t : ℝ) (x : X) : X :=
   limUnder atTop fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x
 
-/-- A Cauchy family of Yosida exponentials converges to `yosidaLimit`, its chosen
-`limUnder` value. This exposes the convergence property to downstream modules while keeping the
-implementation of `yosidaLimit` hidden. -/
+/-- A Cauchy family of Yosida exponentials converges to {name}`yosidaLimit`, its chosen
+{name}`limUnder` value. This exposes the convergence property to downstream modules while keeping
+the implementation of {name}`yosidaLimit` hidden. -/
 theorem tendsto_yosidaLimit_of_cauchySeq (A : X →ₗ.[ℝ] X) (t : ℝ) (x : X)
     (h : CauchySeq fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) :
     Tendsto (fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) atTop
@@ -119,7 +132,7 @@ theorem tendsto_yosidaLimit_of_cauchySeq (A : X →ₗ.[ℝ] X) (t : ℝ) (x : X
   exact h.tendsto_limUnder
 
 omit [CompleteSpace X] in
-/-- At time `0` every Yosida exponential is the identity, so the limit is too. -/
+/-- At time $`0` every Yosida exponential is the identity, so the limit is too. -/
 @[simp]
 theorem yosidaLimit_zero (A : X →ₗ.[ℝ] X) (x : X) : yosidaLimit A 0 x = x := by
   have hconst : (fun lambda : ℝ => exp ((0 : ℝ) • yosidaApproximation A lambda) x) =
@@ -162,7 +175,8 @@ theorem norm_yosidaLimit_le_of_tendsto_of_norm_le {A : X →ₗ.[ℝ] X} {t : �
   exact (ContinuousLinearMap.le_opNorm _ _).trans
     (mul_le_mul_of_nonneg_right hl (norm_nonneg _))
 
-/-- The semigroup law for `yosidaLimit` under pointwise convergence and an eventual norm bound. -/
+/-- The semigroup law for {name}`yosidaLimit` under pointwise convergence and an eventual norm
+bound. -/
 private theorem yosidaLimit_time_add_of_tendsto_of_norm_le {A : X →ₗ.[ℝ] X} {s t : ℝ} {M : ℝ}
     (x : X)
     (htend_t : Tendsto (fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) atTop
@@ -192,7 +206,8 @@ private theorem continuousOn_yosidaLimit_Icc_of_tendstoUniformlyOn (A : X →ₗ
         continuous_const).continuousOn))
 
 omit [CompleteSpace X] in
-/-- Strong continuity at time zero on `ℝ≥0` from continuity on the nonnegative half-line. -/
+/-- Strong continuity at time zero on $`\mathbb{R}\ge0` from continuity on the nonnegative
+half-line. -/
 private theorem continuousAt_nnreal_zero_of_continuousOn_Ici {Y : Type*} [TopologicalSpace Y]
     {f : ℝ → Y} (hcont : ContinuousOn f (Set.Ici 0)) :
     ContinuousAt (fun t : ℝ≥0 => f t) 0 := by
@@ -207,7 +222,7 @@ private theorem continuousAt_nnreal_zero_of_continuousOn_Ici {Y : Type*} [Topolo
 
 section SharedConstruction
 
-/-- The limit operator at a nonnegative time, packaged as a bounded operator on `X`. -/
+/-- The limit operator at a nonnegative time, packaged as a bounded operator on {lean}`X`. -/
 private def yosidaLimitCLMOfTendsto {A : X →ₗ.[ℝ] X} (M : ℝ)
     (htend : ∀ t : ℝ, 0 ≤ t → ∀ x : X,
       Tendsto (fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) atTop
@@ -246,7 +261,7 @@ private theorem yosidaLimitCLMOfTendsto_apply {A : X →ₗ.[ℝ] X} (M : ℝ)
   (rfl)
 
 omit [CompleteSpace X] in
-/-- Each limit operator satisfies `‖T(t)‖ ≤ M`. -/
+/-- Each limit operator satisfies $`\|T(t)\| \le M`. -/
 private theorem norm_yosidaLimitCLMOfTendsto_le {A : X →ₗ.[ℝ] X} {M : ℝ} (hM : 1 ≤ M)
     (htend : ∀ t : ℝ, 0 ≤ t → ∀ x : X,
       Tendsto (fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) atTop
@@ -258,7 +273,7 @@ private theorem norm_yosidaLimitCLMOfTendsto_le {A : X →ₗ.[ℝ] X} {M : ℝ}
   LinearMap.mkContinuous_norm_le _ (zero_le_one.trans hM) _
 
 /-- The strongly continuous semigroup obtained from pointwise and uniform convergence of the
-approximating Yosida semigroups together with an eventual norm bound `M`. -/
+approximating Yosida semigroups together with an eventual norm bound {lean}`M`. -/
 def yosidaLimitSemigroupOfTendsto {A : X →ₗ.[ℝ] X} {M : ℝ}
     (htend : ∀ t : ℝ, 0 ≤ t → ∀ x : X,
       Tendsto (fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) atTop
@@ -301,7 +316,7 @@ private theorem yosidaLimitSemigroupOfTendsto_coe {A : X →ₗ.[ℝ] X} {M : �
       yosidaLimitCLMOfTendsto M htend hbound t :=
   (rfl)
 
-/-- Evaluating the limit semigroup at `t` on `x` yields `yosidaLimit A t x`. -/
+/-- Evaluating the limit semigroup at {lean}`t` on {lean}`x` yields {lean}`yosidaLimit A t x`. -/
 @[simp]
 theorem yosidaLimitSemigroupOfTendsto_apply {A : X →ₗ.[ℝ] X} {M : ℝ}
     (htend : ∀ t : ℝ, 0 ≤ t → ∀ x : X,
@@ -316,8 +331,8 @@ theorem yosidaLimitSemigroupOfTendsto_apply {A : X →ₗ.[ℝ] X} {M : ℝ}
     yosidaLimitSemigroupOfTendsto htend hunif hbound t x = yosidaLimit A t x := by
   rw [yosidaLimitSemigroupOfTendsto_coe, yosidaLimitCLMOfTendsto_apply]
 
-/-- Evaluating the real-time operator of the limit semigroup at a nonnegative time `t` yields
-`yosidaLimit A t x`. -/
+/-- Evaluating the real-time operator of the limit semigroup at a nonnegative time {lean}`t` yields
+{lean}`yosidaLimit A t x`. -/
 @[simp]
 theorem yosidaLimitSemigroupOfTendsto_realOperator_apply_of_nonneg {A : X →ₗ.[ℝ] X} {M : ℝ}
     (htend : ∀ t : ℝ, 0 ≤ t → ∀ x : X,
@@ -333,7 +348,7 @@ theorem yosidaLimitSemigroupOfTendsto_realOperator_apply_of_nonneg {A : X →ₗ
   rw [StronglyContinuousSemigroup.realOperator_def, yosidaLimitSemigroupOfTendsto_apply,
     Real.coe_toNNReal t ht]
 
-/-- The limit semigroup has growth bound `(0, M)`. -/
+/-- The limit semigroup has growth bound $`(0, M)`. -/
 theorem hasGrowthBound_yosidaLimitSemigroupOfTendsto {A : X →ₗ.[ℝ] X} {M : ℝ} (hM : 1 ≤ M)
     (htend : ∀ t : ℝ, 0 ≤ t → ∀ x : X,
       Tendsto (fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) atTop
@@ -373,11 +388,13 @@ variable {A : X →ₗ.[ℝ] X}
 
 /-! ## Existence of the limit -/
 
-/-- The defining convergence of the Yosida limit: `exp (t A_lambda) x -> yosidaLimit A t x` as
-`lambda -> +∞`, for every nonnegative time `t`.
+/-- The defining convergence of the Yosida limit:
+$`\exp(t A_\lambda) x \to \operatorname{yosidaLimit}(A, t, x)` as $`\lambda \to +\infty`, for every
+nonnegative time {lean}`t`.
 
 Completeness turns the compact-time Cauchy estimate into convergence to the chosen value
-`limUnder atTop`, which is `yosidaLimit A t x` by definition. -/
+{name}`limUnder` {name (full := Filter.atTop)}`atTop`, which is {lean}`yosidaLimit A t x` by
+definition. -/
 theorem tendsto_yosidaLimit (hA : IsMDissipative A) (hdense : Dense (A.domain : Set X))
     {t : ℝ} (ht : 0 ≤ t) (x : X) :
     Tendsto (fun lambda : ℝ => exp (t • yosidaApproximation A lambda) x) atTop
@@ -415,7 +432,7 @@ private theorem eventually_norm_exp_smul_yosidaApproximation_le (hA : IsMDissipa
   exact norm_exp_smul_yosidaApproximation_le_one
     (hA.mul_norm_resolvent_le_one hlambda) hlambda ht
 
-/-- The Yosida limit is contractive: `‖yosidaLimit A t x‖ ≤ ‖x‖` at every nonnegative time.
+/-- The Yosida limit is contractive: {lean}`‖yosidaLimit A t x‖ ≤ ‖x‖` at every nonnegative time.
 
 Each Yosida exponential is a contraction, and the bound passes to the limit. -/
 theorem norm_yosidaLimit_le (hA : IsMDissipative A) (hdense : Dense (A.domain : Set X))
@@ -426,11 +443,11 @@ theorem norm_yosidaLimit_le (hA : IsMDissipative A) (hdense : Dense (A.domain : 
 
 /-! ## The semigroup law and continuity in time -/
 
-/-- **The semigroup law for the Yosida limit.** At nonnegative times,
-`yosidaLimit A (s + t) x = yosidaLimit A s (yosidaLimit A t x)`.
+/-- *The semigroup law for the Yosida limit.* At nonnegative times,
+{lean}`yosidaLimit A (s + t) x = yosidaLimit A s (yosidaLimit A t x)`.
 
 The corresponding identity for the approximations is exact; the two error terms it produces are
-controlled by the contractivity of `exp (s A_lambda)` and by the two defining convergences. -/
+controlled by the contractivity of $`\exp(s A_\lambda)` and by the two defining convergences. -/
 theorem yosidaLimit_time_add (hA : IsMDissipative A) (hdense : Dense (A.domain : Set X))
     {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (x : X) :
     yosidaLimit A (s + t) x = yosidaLimit A s (yosidaLimit A t x) :=
@@ -440,7 +457,7 @@ theorem yosidaLimit_time_add (hA : IsMDissipative A) (hdense : Dense (A.domain :
     (hA.tendsto_yosidaLimit hdense (add_nonneg hs ht) x)
     (hA.eventually_norm_exp_smul_yosidaApproximation_le hs)
 
-/-- The Yosida limit is continuous in time on every compact interval `[0, T]`: it is a uniform
+/-- The Yosida limit is continuous in time on every compact interval $`[0, T]`: it is a uniform
 limit there of the continuous orbits of the bounded approximations. -/
 theorem continuousOn_yosidaLimit_Icc (hA : IsMDissipative A) (hdense : Dense (A.domain : Set X))
     (x : X) {T : ℝ} :
@@ -456,9 +473,9 @@ theorem continuousOn_yosidaLimit (hA : IsMDissipative A) (hdense : Dense (A.doma
 
 /-! ## The contraction semigroup -/
 
-/-- **The contraction semigroup produced by the Yosida construction.** For a densely defined
-m-dissipative operator `A` on a real Banach space, the limits of the Yosida exponentials form a
-strongly continuous contraction semigroup. -/
+/-- *The contraction semigroup produced by the Yosida construction.* For a densely defined
+m-dissipative operator {lean}`A` on a real Banach space, the limits of the Yosida exponentials form
+a strongly continuous contraction semigroup. -/
 def yosidaLimitSemigroup (hA : IsMDissipative A) (hdense : Dense (A.domain : Set X)) :
     ContractionSemigroup X where
   toStronglyContinuousSemigroup := yosidaLimitSemigroupOfTendsto
@@ -474,7 +491,7 @@ theorem yosidaLimitSemigroup_apply (hA : IsMDissipative A) (hdense : Dense (A.do
     (t : ℝ≥0) (x : X) : hA.yosidaLimitSemigroup hdense t x = yosidaLimit A t x :=
   (rfl)
 
-/-- The real-time orbit of `yosidaLimitSemigroup` is the Yosida limit at nonnegative times. -/
+/-- The real-time orbit of {name}`yosidaLimitSemigroup` is the Yosida limit at nonnegative times. -/
 @[simp]
 theorem yosidaLimitSemigroup_realOperator_apply (hA : IsMDissipative A)
     (hdense : Dense (A.domain : Set X)) {t : ℝ} (ht : 0 ≤ t) (x : X) :
@@ -483,7 +500,7 @@ theorem yosidaLimitSemigroup_realOperator_apply (hA : IsMDissipative A)
     ContractionSemigroup.toStronglyContinuousSemigroup_apply, yosidaLimitSemigroup_apply,
     Real.coe_toNNReal t ht]
 
-/-- The orbits of `yosidaLimitSemigroup` are exactly the limits of the Yosida exponentials. -/
+/-- The orbits of {name}`yosidaLimitSemigroup` are exactly the limits of the Yosida exponentials. -/
 theorem tendsto_yosidaLimitSemigroup (hA : IsMDissipative A) (hdense : Dense (A.domain : Set X))
     (t : ℝ≥0) (x : X) :
     Tendsto (fun lambda : ℝ => exp ((t : ℝ) • yosidaApproximation A lambda) x) atTop
@@ -491,12 +508,12 @@ theorem tendsto_yosidaLimitSemigroup (hA : IsMDissipative A) (hdense : Dense (A.
   rw [yosidaLimitSemigroup_apply]
   exact hA.tendsto_yosidaLimit hdense t.coe_nonneg x
 
-/-- **A densely defined m-dissipative operator gives rise to a contraction semigroup**, obtained
+/-- *A densely defined m-dissipative operator gives rise to a contraction semigroup*, obtained
 as the strong limit of the semigroups generated by its Yosida approximations.
 
 This is the existence half of the Lumer--Phillips generation theorem; the generator of the
-resulting semigroup is identified with `A` in
-`TauCeti/Analysis/Semigroups/Generation/LumerPhillips.lean`. -/
+resulting semigroup is identified with {lean}`A` in
+{module -checked}`TauCeti.Analysis.Semigroups.Generation.LumerPhillips`. -/
 theorem exists_contractionSemigroup (hA : IsMDissipative A)
     (hdense : Dense (A.domain : Set X)) :
     ∃ S : ContractionSemigroup X, ∀ (t : ℝ≥0) (x : X),

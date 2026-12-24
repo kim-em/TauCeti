@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Analysis.Quaternion.Cutoff
 public import Mathlib.MeasureTheory.Integral.PeakFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration of the Cauchy–Fueter cutoff density
 
 The divergence of the cut-off Cauchy–Fueter field contains the nonnegative real density
-`ε⁻¹ ψ'(‖q - q₀‖ / ε) ‖q - q₀‖⁻³`, where `ψ = cauchyFueterCutoff`. Its mass is `2π²`,
-and its support shrinks to the pole. Consequently its integral against a coefficient
-continuous at the pole tends to `2π²` times that coefficient. This is the limit needed to
-remove the cutoff in the Cauchy–Fueter representation formula.
+$`\varepsilon^{-1} \psi'(\|q - q_0\| / \varepsilon) \|q - q_0\|^{-3}`, where
+{forward_lean (ns := TauCeti)}`ψ = cauchyFueterCutoff`. Its mass is $`2\pi^2`, and its support
+shrinks to the pole. Consequently its integral against a coefficient continuous at the pole tends to
+$`2\pi^2` times that coefficient. This is the limit needed to remove the cutoff in the Cauchy–Fueter
+representation formula.
 
-The localized theorem requires only integrability on a measurable neighbourhood and
-continuity within that neighbourhood at the pole. In particular, it applies to coefficients
-continuous on a closed box with the pole in its interior. The codomain can be any complete
-real normed space. Integration takes place on `Fin 4 → ℝ`, using the Euclidean quaternion
-norm through `Quaternion.dq`, not the sup norm of the integration domain.
+The localized theorem requires only integrability on a measurable neighbourhood and continuity
+within that neighbourhood at the pole. In particular, it applies to coefficients continuous on a
+closed box with the pole in its interior. The codomain can be any complete real normed space.
+Integration takes place on {lean}`Fin 4 → ℝ`, using the Euclidean quaternion norm through
+{name (full := TauCeti.Quaternion.dq)}`Quaternion.dq`, not the sup norm of the integration domain.
 
 The convergence argument uses Mathlib's
-`tendsto_setIntegral_peak_smul_of_integrableOn_of_tendsto`.
+{name}`tendsto_setIntegral_peak_smul_of_integrableOn_of_tendsto`.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Theorem 9.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
 -/
 
 public section
@@ -65,7 +69,7 @@ theorem tendsto_support_cauchyFueterCutoffDensity (x₀ : Fin 4 → ℝ) :
   have := hδu (by simpa [Metric.mem_ball, dist_eq_norm] using hxδ)
   simpa only [mem_preimage, hdq, e.symm_apply_apply] using this
 
-/-- Removing the cutoff recovers `2π²` times the coefficient at the pole. Only
+/-- Removing the cutoff recovers $`2\pi^2` times the coefficient at the pole. Only
 integrability on a measurable neighbourhood and continuity within it at the pole are
 needed; values outside the neighbourhood play no role. -/
 theorem tendsto_setIntegral_cauchyFueterCutoff_density

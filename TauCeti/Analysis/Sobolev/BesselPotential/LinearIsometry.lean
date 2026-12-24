@@ -7,48 +7,62 @@ module
 
 public import TauCeti.Analysis.Distribution.TemperedDistribution.LinearEquiv
 public import TauCeti.Analysis.Sobolev.BesselPotential.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear isometries act isometrically on the Bessel-potential spaces
 
-Let `A` be a linear isometry of a finite-dimensional real inner product space `E`. Composition with
-`A` is an isometric linear automorphism of Mathlib's Bessel-potential space `H^{s,p}(E, F)`, for
-every real order `s`, including negative orders, and every `1 ≤ p ≤ ∞`
-(`BesselPotentialSpace.compLinearIsometryEquiv`). On a tempered distribution it is the pullback
-`A^* u = u ∘ A` (`TemperedDistribution.compCLMOfContinuousLinearEquiv`), and on Schwartz functions
-the composition `φ ↦ φ ∘ A`.
+Let $`A` be a linear isometry of a finite-dimensional real inner product space $`E`. Composition
+with $`A` is an isometric linear automorphism of Mathlib's Bessel-potential space $`H^{s,p}(E, F)`,
+for every real order $`s`, including negative orders, and every $`1 \le p \le \infty`
+({forward}`BesselPotentialSpace.compLinearIsometryEquiv`). On a tempered distribution it is the
+pullback $`A^* u = u \circ A` ({name}`TemperedDistribution.compCLMOfContinuousLinearEquiv`), and on
+Schwartz functions the composition $`\varphi \mapsto \varphi \circ A`.
 
-The reason is that the norm of `u ∈ H^{s,p}` is the `Lᵖ` norm of `J^s u`, where the Bessel
-potential `J^s` is the Fourier multiplier with symbol `(1 + ‖ξ‖ ^ 2) ^ (s / 2)`. This symbol only
-depends on `‖ξ‖`, so `J^s` commutes with `A^*`, and `A` preserves Lebesgue measure, so
-`‖(J^s u) ∘ A‖_p = ‖J^s u‖_p`.
+The reason is that the norm of $`u \in H^{s,p}` is the $`L^p` norm of $`J^s u`, where the Bessel
+potential $`J^s` is the Fourier multiplier with symbol $`(1 + \|\xi\|^2)^{s / 2}`. This symbol only
+depends on $`\|\xi\|`, so $`J^s` commutes with $`A^*`, and $`A` preserves Lebesgue measure, so
+$`\|(J^s u) \circ A\|_p = \|J^s u\|_p`.
 
-The main example is the reflection `R u (x) = u (-x)`, the case `A = -1`, which is an involutive
-isometry of every `H^{s,p}` (`BesselPotentialSpace.compLinearIsometryEquiv_neg_involutive`). It
-relates the bilinear pairing `∫ 𝓕 f · 𝓕 g` on the Fourier side to the spatial density pairing
-`∫ f · R g` (`SchwartzMap.integral_bilin_fourier_fourier`), and transposes for the two pairings
-by `S ↦ R ∘ S ∘ R`. Since `A` preserves Lebesgue measure, the density pairing of `H^{s,p}` with
-`H^{-s,q}` is invariant under `A^*` acting on both factors
-(`ContinuousLinearMap.besselPotentialPairing_compLinearIsometryEquiv`), so `R` is its own
+The main example is the reflection $`R u (x) = u(-x)`, the case $`A = -1`, which is an involutive
+isometry of every $`H^{s,p}`
+({forward}`BesselPotentialSpace.compLinearIsometryEquiv_neg_involutive`). It relates the bilinear
+pairing $`\int \mathcal{F} f \cdot \mathcal{F} g` on the Fourier side to the spatial density pairing
+$`\int f \cdot R g` ({name}`SchwartzMap.integral_bilin_fourier_fourier`), and transposes for the two
+pairings by $`S \mapsto R \circ S \circ R`. Since $`A` preserves Lebesgue measure, the density
+pairing of $`H^{s,p}` with $`H^{-s,q}` is invariant under $`A^*` acting on both factors
+({forward}`ContinuousLinearMap.besselPotentialPairing_compLinearIsometryEquiv`), so $`R` is its own
 transpose for it.
 
 ## Main declarations
 
-* `BesselPotentialSpace.compLinearIsometryEquiv A`: composition with `A` as a linear isometric
-  equivalence `H^{s,p}(E, F) ≃ₗᵢ[ℂ] H^{s,p}(E, F)`, with its distribution
-  (`toDistr_compLinearIsometryEquiv`) and `Lᵖ` part (`toLp_compLinearIsometryEquiv`), its
-  inverse `compLinearIsometryEquiv_symm`, functoriality `compLinearIsometryEquiv_trans` and
-  `compLinearIsometryEquiv_refl`, and its value on Schwartz functions
-  `compLinearIsometryEquiv_toBesselPotentialSpaceCLM`.
-* `BesselPotentialSpace.compLinearIsometryEquiv_neg_involutive`: the reflection is an involution.
-* `ContinuousLinearMap.besselPotentialPairing_compLinearIsometryEquiv`: invariance of the density
-  pairing, and `ContinuousLinearMap.besselPotentialPairing_compLinearIsometryEquiv_neg_left`:
-  the reflection is symmetric for it.
+* {forward}`BesselPotentialSpace.compLinearIsometryEquiv` applied to $`A`: composition with $`A` as
+  a linear isometric equivalence $`H^{s,p}(E, F) \simeq_{\ell i}^{\mathbb{C}} H^{s,p}(E, F)`, with
+  its distribution
+  ({forward (full := BesselPotentialSpace.toDistr_compLinearIsometryEquiv)}`toDistr_compLinearIsometryEquiv`)
+  and $`L^p` part
+  ({forward (full := BesselPotentialSpace.toLp_compLinearIsometryEquiv)}`toLp_compLinearIsometryEquiv`),
+  its inverse
+  {forward (full := BesselPotentialSpace.compLinearIsometryEquiv_symm)}`compLinearIsometryEquiv_symm`,
+  functoriality
+  {forward (full := BesselPotentialSpace.compLinearIsometryEquiv_trans)}`compLinearIsometryEquiv_trans`
+  and
+  {forward (full := BesselPotentialSpace.compLinearIsometryEquiv_refl)}`compLinearIsometryEquiv_refl`,
+  and its value on Schwartz functions
+  {forward (full := BesselPotentialSpace.compLinearIsometryEquiv_toBesselPotentialSpaceCLM)}`compLinearIsometryEquiv_toBesselPotentialSpaceCLM`.
+* {forward}`BesselPotentialSpace.compLinearIsometryEquiv_neg_involutive`: the reflection is an
+  involution.
+* {forward}`ContinuousLinearMap.besselPotentialPairing_compLinearIsometryEquiv`: invariance of the
+  density pairing, and
+  {forward}`ContinuousLinearMap.besselPotentialPairing_compLinearIsometryEquiv_neg_left`: the
+  reflection is symmetric for it.
 
 ## References
 
-* W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*, Cambridge University
-  Press, 2000, Chapter 3 (the Sobolev spaces `H^s(ℝⁿ)` and their duality).
+* W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_, Cambridge University
+  Press, 2000, Chapter 3 (the Sobolev spaces $`H^s(\mathbb{R}^n)` and their duality).
 -/
 
 public noncomputable section
@@ -63,8 +77,8 @@ namespace BesselPotentialSpace
 
 variable {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The pullback along a linear isometry `A` of an element of `H^{s,p}`, as an element of
-`H^{s,p}`: its distribution is `A^* u` and its `Lᵖ` part is `(J^s u) ∘ A`. -/
+/-- The pullback along a linear isometry {lean}`A` of an element of $`H^{s,p}`, as an element of
+$`H^{s,p}`: its distribution is $`A^* u` and its $`L^p` part is $`(J^s u) \circ A`. -/
 private def compLinearIsometry (A : E ≃ₗᵢ[ℝ] E) (u : H^{s, p}(E, F)) : H^{s, p}(E, F) where
   toDistr := compCLMOfContinuousLinearEquiv F A.toContinuousLinearEquiv u.toDistr
   toLp := Lp.compMeasurePreserving A A.measurePreserving u.toLp
@@ -73,10 +87,11 @@ private def compLinearIsometry (A : E ≃ₗᵢ[ℝ] E) (u : H^{s, p}(E, F)) : H
       compCLMOfContinuousLinearEquiv_toTemperedDistribution_eq_compMeasurePreserving]
 
 variable (s p) in
-/-- **Composition with a linear isometry is an isometry of `H^{s,p}`.** For a linear isometry `A`
-of `E`, the pullback `u ↦ u ∘ A` of tempered distributions restricts to a linear isometric
-equivalence of the Bessel-potential space `H^{s,p}(E, F)`, for every real `s` and every
-`1 ≤ p ≤ ∞`. Its inverse is the pullback along `A⁻¹` (`compLinearIsometryEquiv_symm`). -/
+/-- *Composition with a linear isometry is an isometry of $`H^{s,p}`.* For a linear isometry
+{lean}`A` of {lean}`E`, the pullback $`u \mapsto u \circ A` of tempered distributions restricts to a
+linear isometric equivalence of the Bessel-potential space $`H^{s,p}(E, F)`, for every real
+{lean}`s` and every $`1 \le p \le \infty`. Its inverse is the pullback along $`A^{-1}`
+({forward}`compLinearIsometryEquiv_symm`). -/
 def compLinearIsometryEquiv (A : E ≃ₗᵢ[ℝ] E) : H^{s, p}(E, F) ≃ₗᵢ[ℂ] H^{s, p}(E, F) where
   toFun := compLinearIsometry A
   invFun := compLinearIsometry A.symm
@@ -94,33 +109,35 @@ def compLinearIsometryEquiv (A : E ≃ₗᵢ[ℝ] E) : H^{s, p}(E, F) ≃ₗᵢ[
     rw [← norm_toLp_eq, ← norm_toLp_eq u]
     exact Lp.norm_compMeasurePreserving u.toLp A.measurePreserving
 
-/-- The distribution of `u ∘ A` is the pullback `A^* u`. -/
+/-- The distribution of $`u \circ A` is the pullback $`A^* u`. -/
 @[simp]
 theorem toDistr_compLinearIsometryEquiv (A : E ≃ₗᵢ[ℝ] E) (u : H^{s, p}(E, F)) :
     (compLinearIsometryEquiv s p A u).toDistr =
       compCLMOfContinuousLinearEquiv F A.toContinuousLinearEquiv u.toDistr :=
   (rfl)
 
-/-- The `Lᵖ` part of `u ∘ A` is the `Lᵖ` part of `u` composed with `A`, as an element of `Lᵖ`. -/
+/-- The $`L^p` part of $`u \circ A` is the $`L^p` part of {lean}`u` composed with {lean}`A`, as an
+element of $`L^p`. -/
 @[simp]
 theorem toLp_compLinearIsometryEquiv (A : E ≃ₗᵢ[ℝ] E) (u : H^{s, p}(E, F)) :
     (compLinearIsometryEquiv s p A u).toLp =
       Lp.compMeasurePreserving A A.measurePreserving u.toLp :=
   (rfl)
 
-/-- Almost everywhere, the `Lᵖ` part of `u ∘ A` is the `Lᵖ` part of `u` composed with `A`. -/
+/-- Almost everywhere, the $`L^p` part of $`u \circ A` is the $`L^p` part of {lean}`u` composed with
+{lean}`A`. -/
 theorem coeFn_toLp_compLinearIsometryEquiv (A : E ≃ₗᵢ[ℝ] E) (u : H^{s, p}(E, F)) :
     (compLinearIsometryEquiv s p A u).toLp =ᵐ[volume] u.toLp ∘ A :=
   Lp.coeFn_compMeasurePreserving u.toLp A.measurePreserving
 
-/-- The inverse of composition with `A` is composition with `A⁻¹`. -/
+/-- The inverse of composition with {lean}`A` is composition with $`A^{-1}`. -/
 @[simp]
 theorem compLinearIsometryEquiv_symm (A : E ≃ₗᵢ[ℝ] E) :
     (compLinearIsometryEquiv s p (F := F) A).symm = compLinearIsometryEquiv s p A.symm :=
   (rfl)
 
-/-- Composition with `A.trans B = B ∘ A` is composition with `B` followed by composition with
-`A`. -/
+/-- Composition with {lean}`A.trans B = B ∘ A` is composition with {lean}`B` followed by composition
+with {lean}`A`. -/
 theorem compLinearIsometryEquiv_trans (A B : E ≃ₗᵢ[ℝ] E) :
     compLinearIsometryEquiv s p (F := F) (A.trans B) =
       (compLinearIsometryEquiv s p B).trans (compLinearIsometryEquiv s p A) :=
@@ -129,7 +146,7 @@ theorem compLinearIsometryEquiv_trans (A B : E ≃ₗᵢ[ℝ] E) :
       LinearIsometryEquiv.toContinuousLinearEquiv_trans]
     exact compCLMOfContinuousLinearEquiv_trans _ _ _)
 
-/-- Composition with the identity is the identity of `H^{s,p}`. -/
+/-- Composition with the identity is the identity of $`H^{s,p}`. -/
 @[simp]
 theorem compLinearIsometryEquiv_refl :
     compLinearIsometryEquiv s p (F := F) (LinearIsometryEquiv.refl ℝ E) =
@@ -138,7 +155,8 @@ theorem compLinearIsometryEquiv_refl :
     simp only [toDistr_compLinearIsometryEquiv, LinearIsometryEquiv.toContinuousLinearEquiv_refl,
       compCLMOfContinuousLinearEquiv_refl, LinearIsometryEquiv.coe_refl, id_eq])
 
-/-- On a Schwartz function `φ`, composition with `A` is the Schwartz function `φ ∘ A`. -/
+/-- On a Schwartz function {lean}`φ`, composition with {lean}`A` is the Schwartz function
+$`\varphi \circ A`. -/
 @[simp]
 theorem compLinearIsometryEquiv_toBesselPotentialSpaceCLM (A : E ≃ₗᵢ[ℝ] E) (φ : 𝓢(E, F)) :
     compLinearIsometryEquiv s p A (SchwartzMap.toBesselPotentialSpaceCLM s p φ) =
@@ -149,7 +167,7 @@ theorem compLinearIsometryEquiv_toBesselPotentialSpaceCLM (A : E ≃ₗᵢ[ℝ] 
     SchwartzMap.toDistr_toBesselPotentialSpaceCLM]
   exact compCLMOfContinuousLinearEquiv_toTemperedDistributionCLM volume _ φ
 
-/-- **The reflection `u ↦ u (-·)` is an involution of `H^{s,p}`.** -/
+/-- *The reflection $`u \mapsto u (-\cdot)` is an involution of $`H^{s,p}`.* -/
 theorem compLinearIsometryEquiv_neg_involutive :
     Function.Involutive
       (compLinearIsometryEquiv s p (F := F) (LinearIsometryEquiv.neg ℝ (E := E))) := by
@@ -167,8 +185,9 @@ variable [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G] [NormedAdd
 
 open BesselPotentialSpace
 
-/-- **The density pairing is invariant under linear isometries**: composing both factors with a
-linear isometry `A` does not change `⟨u, w⟩ = ∫ B ((J^s u) x) ((J^{-s} w) x) dx`. -/
+/-- *The density pairing is invariant under linear isometries*: composing both factors with a linear
+isometry {lean}`A` does not change
+$`\langle u, w \rangle = \int B((J^s u)(x), (J^{-s} w)(x)) \, dx`. -/
 @[simp]
 theorem besselPotentialPairing_compLinearIsometryEquiv (B : F →L[ℂ] G →L[ℂ] K) (s : ℝ)
     (A : E ≃ₗᵢ[ℝ] E) (u : H^{s, p}(E, F)) (w : H^{-s, q}(E, G)) :
@@ -182,8 +201,8 @@ theorem besselPotentialPairing_compLinearIsometryEquiv (B : F →L[ℂ] G →L[�
     coeFn_toLp_compLinearIsometryEquiv A w] with x hu hw
   rw [hu, hw, Function.comp_apply, Function.comp_apply]
 
-/-- The reflection `R u = u (-·)` is symmetric for the density pairing:
-`⟨R u, w⟩ = ⟨u, R w⟩`. -/
+/-- The reflection $`R u = u (-\cdot)` is symmetric for the density pairing:
+$`\langle R u, w\rangle = \langle u, R w\rangle`. -/
 theorem besselPotentialPairing_compLinearIsometryEquiv_neg_left (B : F →L[ℂ] G →L[ℂ] K) (s : ℝ)
     (u : H^{s, p}(E, F)) (w : H^{-s, q}(E, G)) :
     B.besselPotentialPairing s p q (compLinearIsometryEquiv s p (LinearIsometryEquiv.neg ℝ) u) w =

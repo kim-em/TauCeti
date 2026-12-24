@@ -10,26 +10,29 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Analysis.Semigroups.Dissipative.Duality
 import TauCeti.MeasureTheory.Function.Lp.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dissipativity on `Lᵖ` in integral form
+# Dissipativity on $`L^p` in integral form
 
-Let `1 ≤ p < ∞` and let `H` be a real inner product space. The generator `A` of a contraction
-semigroup on `Lᵖ(μ; H)` satisfies the classical integral form of dissipativity: every `u` in
-the domain of `A` satisfies
+Let $`1 \le p < \infty` and let $`H` be a real inner product space. The generator $`A` of a
+contraction semigroup on $`L^p(\mu; H)` satisfies the classical integral form of dissipativity:
+every $`u` in the domain of $`A` satisfies
 
-`∫ ‖u‖ ^ (p - 2) ⟪u, A u⟫ dμ ≤ 0`
+$`\int \|u\|^{p - 2} \langle u, A u \rangle \, d\mu \le 0`
 
-(`ContractionSemigroup.integral_norm_rpow_sub_two_mul_inner_generator_nonpos`), where
-`‖u‖ ^ (p - 2) u` vanishes where `u` does. Integration against `‖u‖ ^ (p - 2) u`, scaled by
-`‖u‖_p ^ (2 - p)`, is an element of the duality set of `u` in `Lᵖ`
-(`MeasureTheory.Lp.exists_mem_dualitySet_apply_eq_integral`), and the generator of a contraction
-semigroup is nonpositive against every element of the duality set
-(`ContractionSemigroup.apply_generator_nonpos_of_mem_dualitySet`).
+({forward (full := TauCeti.Semigroups.ContractionSemigroup.integral_norm_rpow_sub_two_mul_inner_generator_nonpos)}`ContractionSemigroup.integral_norm_rpow_sub_two_mul_inner_generator_nonpos`),
+where $`\|u\|^{p - 2} u` vanishes where $`u` does. Integration against $`\|u\|^{p - 2} u`, scaled by
+$`\|u\|_p^{2 - p}`, is an element of the duality set of $`u` in $`L^p`
+({name}`MeasureTheory.Lp.exists_mem_dualitySet_apply_eq_integral`), and the generator of a
+contraction semigroup is nonpositive against every element of the duality set
+({name (full := TauCeti.Semigroups.ContractionSemigroup.apply_generator_nonpos_of_mem_dualitySet)}`ContractionSemigroup.apply_generator_nonpos_of_mem_dualitySet`).
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Example II.3.26 and Proposition II.3.23.
 -/
 
@@ -44,10 +47,11 @@ open scoped ENNReal InnerProductSpace
 variable {α H : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup H]
   [InnerProductSpace ℝ H] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Dissipativity of a generator on `Lᵖ` in integral form.** For `1 ≤ p < ∞`, every `u` in the
-domain of the generator `A` of a contraction semigroup on `Lᵖ(μ; H)`, `H` a real inner product
-space, satisfies `∫ ‖u‖ ^ (p - 2) ⟪u, A u⟫ dμ ≤ 0`. Here `‖u‖ ^ (p - 2) u` vanishes where `u`
-does. -/
+/-- *Dissipativity of a generator on $`L^p` in integral form.* For $`1 \le p < \infty`, every
+{lean}`u` in the domain of the generator $`A` of a contraction semigroup on $`L^p(\mu; H)`,
+{lean}`H` a real inner product space, satisfies
+$`\int \|u\|^{p - 2} \langle u, A u \rangle \, d\mu \le 0`. Here $`\|u\|^{p - 2} u` vanishes where
+{lean}`u` does. -/
 theorem integral_norm_rpow_sub_two_mul_inner_generator_nonpos (hp : p ≠ ∞)
     (S : ContractionSemigroup (Lp H p μ)) (u : S.toStronglyContinuousSemigroup.generator.domain) :
     ∫ x, ‖(u : Lp H p μ) x‖ ^ (p.toReal - 2) *

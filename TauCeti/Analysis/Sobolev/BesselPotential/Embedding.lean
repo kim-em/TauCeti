@@ -18,122 +18,136 @@ import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sobolev embeddings of `H^s(ℝⁿ)` into `C₀(ℝⁿ)` and `C^k(ℝⁿ)`
+# Sobolev embeddings of $`H^s(\mathbb{R}^n)` into $`C_0(\mathbb{R}^n)` and $`C^k(\mathbb{R}^n)`
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`. A function in the
-`L²` Sobolev space of order `s > n / 2` on `E` agrees almost everywhere with a continuous function
-vanishing at infinity, and
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`. A function in the
+$`L^2` Sobolev space of order $`s > n / 2` on $`E` agrees almost everywhere with a continuous
+function vanishing at infinity, and
 
-`|u(x)| ≤ C ‖u‖_{H^s}` for almost every `x`,
+$`|u(x)| \le C \|u\|_{H^s}` for almost every $`x`,
 
-with `C` the `L²` norm of `(1 + ‖ξ‖ ^ 2) ^ (-s / 2)`. If `s > k + n / 2`, this continuous
-representative is `C^k`, its derivatives of order `j ≤ k` vanish at infinity, and
+with $`C` the $`L^2` norm of $`(1 + \|\xi\|^2)^{-s / 2}`. If $`s > k + n / 2`, this continuous
+representative is $`C^k`, its derivatives of order $`j \le k` vanish at infinity, and
 
-`‖D^j u(x)‖ ≤ C ‖u‖_{H^s}` for all `x` and `j ≤ k`.
+$`\|D^j u(x)\| \le C \|u\|_{H^s}` for all $`x` and $`j \le k`.
 
-In particular, for `2s > n`, convergence in `H^s` implies uniform convergence of the continuous
+In particular, for $`2s > n`, convergence in $`H^s` implies uniform convergence of the continuous
 representatives.
 
-A tempered distribution lying in `H^s` for every real `s` is therefore a smooth function. These
+A tempered distribution lying in $`H^s` for every real $`s` is therefore a smooth function. These
 whole-space statements hold for every real order and with values in a complex Hilbert space; for
-integer orders on an open set, without bounds, see `TauCeti.Wkp.exists_contDiffOn_ae_eq`. For the
-weak-derivative space `W^{k,2}(ℝⁿ)` with `2k > n` the continuous representative depends linearly
-and boundedly on the function, so that
+integer orders on an open set, without bounds, see
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative")}`TauCeti.Wkp.exists_contDiffOn_ae_eq`.
+For the weak-derivative space $`W^{k,2}(\mathbb{R}^n)` with $`2k > n` the continuous representative
+depends linearly and boundedly on the function, so that
 
-`sup_x |u(x)| ≤ C ‖u‖_{W^{k,2}}`.
+$`\sup_x |u(x)| \le C \|u\|_{W^{k,2}}`.
 
-For a `Cᵏ` function `f` with square-integrable derivatives through order `k` this reads
-`sup_x |f(x)| ≤ C ∑_{i ≤ k} ‖Dⁱ f‖₂`.
+For a $`C^k` function $`f` with square-integrable derivatives through order $`k` this reads
+$`\sup_x |f(x)| \le C \sum_{i \le k} \|D^i f\|_2`.
 
 ## The Fourier argument
 
-For a tempered distribution `u` in the Bessel-potential space `H^s`, `2s > n`, Mathlib's
-`TemperedDistribution.MemSobolev.fourier_memL1` shows that its Fourier transform is an `L¹`
-function `v`: Cauchy–Schwarz pairs `(1 + |ξ|²)^{s/2} 𝓕u ∈ L²` with `(1 + |ξ|²)^{-s/2} ∈ L²`. Fourier
-inversion on `𝓢'` gives `u = 𝓕⁻ v`, and for `v ∈ L¹` the distribution `𝓕⁻ v` is the function
-`x ↦ ∫ e^{2πi⟪ξ, x⟫} v(ξ) dξ` (`MeasureTheory.Lp.fourierInv_toTemperedDistribution_apply`). This
-function is continuous by dominated convergence and vanishes at infinity by the Riemann–Lebesgue
-lemma, and it represents `u` almost everywhere because both have the same pairings with Schwartz
-functions (`MeasureTheory.Lp.ae_eq_of_toTemperedDistribution_apply_eq`). Quantitatively,
-`|𝓕⁻ v (x)| ≤ ‖v‖₁`, and by Plancherel the `H^s` norm of `u` is the `L²` norm of
-`(1 + |ξ|²)^{s/2} v`, so Cauchy–Schwarz gives `‖v‖₁ ≤ ‖(1 + |ξ|²)^{-s/2}‖₂ ‖u‖_{H^s}`
-(`TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace`,
-`TauCeti.memLp_rpow_neg_one_add_norm_sq`).
+For a tempered distribution $`u` in the Bessel-potential space $`H^s`, $`2s > n`, Mathlib's
+{name}`TemperedDistribution.MemSobolev.fourier_memL1` shows that its Fourier transform is an $`L^1`
+function $`v`: Cauchy–Schwarz pairs $`(1 + |\xi|^2)^{s/2} \mathcal{F}u \in L^2` with
+$`(1 + |\xi|^2)^{-s/2} \in L^2`. Fourier inversion on $`\mathcal{S}'` gives $`u = \mathcal{F}^- v`,
+and for $`v \in L^1` the distribution $`\mathcal{F}^- v` is the function
+$`x \mapsto \int e^{2\pi i\langle \xi, x\rangle} v(\xi)\, d\xi`
+({name}`MeasureTheory.Lp.fourierInv_toTemperedDistribution_apply`). This function is continuous by
+dominated convergence and vanishes at infinity by the Riemann–Lebesgue lemma, and it represents $`u`
+almost everywhere because both have the same pairings with Schwartz functions
+({name}`MeasureTheory.Lp.ae_eq_of_toTemperedDistribution_apply_eq`). Quantitatively,
+$`|\mathcal{F}^- v(x)| \le \|v\|_1`, and by Plancherel the $`H^s` norm of $`u` is the $`L^2` norm of
+$`(1 + |\xi|^2)^{s/2} v`, so Cauchy–Schwarz gives
+$`\|v\|_1 \le \|(1 + |\xi|^2)^{-s/2}\|_2 \|u\|_{H^s}`
+({forward}`TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace`,
+{name}`TauCeti.memLp_rpow_neg_one_add_norm_sq`).
 
-For derivatives the same argument applies to the moments of `v`: Cauchy–Schwarz pairs
-`(1 + |ξ|²)^{s/2} v ∈ L²` with `(1 + |ξ|²)^{-(s-j)/2} ∈ L²`, so `‖ξ‖ ^ j ‖v ξ‖` is integrable when
-`2 (s - j) > n`. Mathlib's `Real.contDiff_fourier` and `Real.iteratedFDeriv_fourier` then make
-`𝓕⁻ v` a `C^k` function whose `j`-th derivative is the Fourier transform of an integrable function,
-bounded by `(2π) ^ j ∫ ‖ξ‖ ^ j ‖v ξ‖` and vanishing at infinity by the Riemann–Lebesgue lemma.
+For derivatives the same argument applies to the moments of $`v`: Cauchy–Schwarz pairs
+$`(1 + |\xi|^2)^{s/2} v \in L^2` with $`(1 + |\xi|^2)^{-(s-j)/2} \in L^2`, so $`\|\xi\|^j \|v \xi\|`
+is integrable when $`2 (s - j) > n`. Mathlib's {name}`Real.contDiff_fourier` and
+{name}`Real.iteratedFDeriv_fourier` then make $`\mathcal{F}^- v` a $`C^k` function whose $`j`-th
+derivative is the Fourier transform of an integrable function, bounded by
+$`(2\pi)^j \int \|\xi\|^j \|v(\xi)\|` and vanishing at infinity by the Riemann–Lebesgue lemma.
 
-On the whole space the weak-derivative space `W^{k,2}` is the Bessel-potential space `H^{k,2}`
-(`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`), so every `u ∈ W^{k,2}(ℝⁿ)` has a
-representative in `C₀(ℝⁿ)`. Two continuous functions that agree almost everywhere are equal, so
-the representative is unique and depends linearly on `u`. Its graph is closed, since convergence
-in `W^{k,2}` gives almost-everywhere convergence along a subsequence and convergence in `C₀` is
-uniform, so the closed graph theorem makes the map `u ↦ u` bounded from `W^{k,2}(ℝⁿ)` to `C₀(ℝⁿ)`.
-This last step does not depend on `k` or `p`, and is `TauCeti.Wkp.toZeroAtInftyOfExists`.
+On the whole space the weak-derivative space $`W^{k,2}` is the Bessel-potential space $`H^{k,2}`
+({name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`), so every
+$`u \in W^{k,2}(\mathbb{R}^n)` has a representative in $`C_0(\mathbb{R}^n)`. Two continuous
+functions that agree almost everywhere are equal, so the representative is unique and depends
+linearly on $`u`. Its graph is closed, since convergence in $`W^{k,2}` gives almost-everywhere
+convergence along a subsequence and convergence in $`C_0` is uniform, so the closed graph theorem
+makes the map $`u \mapsto u` bounded from $`W^{k,2}(\mathbb{R}^n)` to $`C_0(\mathbb{R}^n)`. This
+last step does not depend on $`k` or $`p`, and is {name}`TauCeti.Wkp.toZeroAtInftyOfExists`.
 
-The statements are for Lebesgue measure `volume`, the measure of Mathlib's Bessel-potential
-spaces.
+The statements are for Lebesgue measure {name}`MeasureTheory.MeasureSpace.volume`, the measure of
+Mathlib's Bessel-potential spaces.
 
 ## Main declarations
 
-* `TemperedDistribution.MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`: an `L²` function in
-  `H^s`, `2s > n`, agrees almost everywhere with a continuous function vanishing at infinity.
-* `MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace` (in
-  `TemperedDistribution`): the `H^s` norm of a distribution whose Fourier transform is an `L¹`
-  function `v` is the `L²` norm of `(1 + ‖ξ‖ ^ 2) ^ (s / 2) v`.
-* `TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace`: the bound
-  `‖v‖₁ ≤ ‖(1 + ‖ξ‖ ^ 2) ^ (-s / 2)‖₂ ‖f‖_{H^s}` for that `v`.
-* `TemperedDistribution.exists_forall_ae_norm_le_mul_norm_toBesselPotentialSpace`: the bound
-  `|u(x)| ≤ C ‖u‖_{H^s}`, `2s > n`, almost everywhere.
-* `TemperedDistribution.ae_tendsto_of_tendsto_toBesselPotentialSpace`: convergence in `H^s`,
-  `2s > n`, implies convergence almost everywhere.
-* `TemperedDistribution.exists_toBesselPotentialSpace_eq_tsum_and_ae_tendsto`: a series of `L²`
-  functions in `H^s`, `2s > n`, converging in `H^s` converges almost everywhere to an `L²`
-  function whose `H^s` element is its sum.
-* `TemperedDistribution.tendsto_cocompact_of_mem_realSobolevFunctions`: a continuous real
-  function in `H^s`, `2s > n`, tends to zero at infinity.
-* `TemperedDistribution.MemSobolev.exists_contDiff_ae_eq`: an `L²` function in `H^s`,
-  `2s > n + 2k`, agrees almost everywhere with a `C^k` function.
-* `TemperedDistribution.exists_contDiff_ae_eq_of_mem_realSobolevFunctions`: the version for real
-  functions; `TemperedDistribution.exists_contDiff_ae_eq_of_forall_mem_realSobolevFunctions` gives
-  a smooth representative of a real function lying in every `H^k`.
-* `TemperedDistribution.contDiff_of_mem_realSobolevFunctions`,
-  `TemperedDistribution.exists_norm_iteratedFDeriv_le_of_mem_realSobolevFunctions`: a continuous
-  real function in `H^s`, `2s > n + 2k`, is `C^k` with bounded derivatives of order at most `k`.
-* `TemperedDistribution.MemSobolev.integrable_norm_pow_mul_norm`,
-  `TemperedDistribution.MemSobolev.integral_norm_pow_mul_norm_le`: the moments
-  `∫ ‖ξ‖ ^ j ‖v ξ‖ ≤ ‖(1 + ‖ξ‖ ^ 2) ^ (-(s - j) / 2)‖₂ ‖f‖_{H^s}` of `v = 𝓕 f`, `2 (s - j) > n`.
-* `TemperedDistribution.MemSobolev.contDiff_of_ae_eq`: a continuous representative of an `L²`
-  function in `H^s`, `s > k + n / 2`, is `C^k`.
-* `TemperedDistribution.MemSobolev.tendsto_iteratedFDeriv_cocompact_of_ae_eq`: its derivatives
-  of order `j`, `s > j + n / 2`, vanish at infinity.
-* `TemperedDistribution.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace`: the bound
-  `‖D^j u(x)‖ ≤ C ‖u‖_{H^s}` for `j ≤ k`, `s > k + n / 2`.
-* `TemperedDistribution.tendstoUniformly_of_tendsto_toBesselPotentialSpace`: convergence in
-  `H^s`, `2s > n`, implies uniform convergence of the continuous representatives.
-* `TemperedDistribution.contDiff_of_forall_memSobolev_of_ae_eq`,
-  `TemperedDistribution.exists_contDiff_eq_integral_of_forall_memSobolev`: functions and tempered
-  distributions lying in every `H^s` are smooth.
-* `TauCeti.Wkp.toZeroAtInfty`: the Sobolev embedding `W^{k,2}(ℝⁿ) →L[ℝ] C₀(ℝⁿ)` for `2k > n`.
-* `TauCeti.Wkp.value_ae_eq_toZeroAtInfty`, `TauCeti.Wkp.toZeroAtInfty_eq_iff`: the embedding sends
-  a Sobolev function to its unique continuous representative.
-* `TauCeti.Wkp.toZeroAtInfty_injective`: the continuous representative determines the Sobolev
-  function.
-* `TauCeti.exists_norm_le_mul_sum_lpNorm_iteratedFDeriv`: the bound
-  `sup_x |f(x)| ≤ C ∑_{i ≤ k} ‖Dⁱ f‖₂` for `Cᵏ` functions `f` with square-integrable derivatives
-  through order `k`, `2k > n`.
+* {forward}`TemperedDistribution.MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`: an $`L^2`
+  function in $`H^s`, $`2s > n`, agrees almost everywhere with a continuous function vanishing at
+  infinity.
+* {forward (full := TemperedDistribution.MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace)}`MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace`
+  (in {name}`TemperedDistribution`): the $`H^s` norm of a distribution whose Fourier transform is an
+  $`L^1` function $`v` is the $`L^2` norm of $`(1 + \|\xi\|^2)^{s / 2} v`.
+* {forward}`TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace`: the
+  bound $`\|v\|_1 \le \|(1 + \|\xi\|^2)^{-s/2}\|_2 \|f\|_{H^s}` for that $`v`.
+* {forward}`TemperedDistribution.exists_forall_ae_norm_le_mul_norm_toBesselPotentialSpace`: the
+  bound $`|u(x)| \le C \|u\|_{H^s}`, $`2s > n`, almost everywhere.
+* {forward}`TemperedDistribution.ae_tendsto_of_tendsto_toBesselPotentialSpace`: convergence in
+  $`H^s`, $`2s > n`, implies convergence almost everywhere.
+* {forward}`TemperedDistribution.exists_toBesselPotentialSpace_eq_tsum_and_ae_tendsto`: a series of
+  $`L^2` functions in $`H^s`, $`2s > n`, converging in $`H^s` converges almost everywhere to an
+  $`L^2` function whose $`H^s` element is its sum.
+* {forward}`TemperedDistribution.tendsto_cocompact_of_mem_realSobolevFunctions`: a continuous real
+  function in $`H^s`, $`2s > n`, tends to zero at infinity.
+* {forward}`TemperedDistribution.MemSobolev.exists_contDiff_ae_eq`: an $`L^2` function in $`H^s`,
+  $`2s > n + 2k`, agrees almost everywhere with a $`C^k` function.
+* {forward}`TemperedDistribution.exists_contDiff_ae_eq_of_mem_realSobolevFunctions`: the version for
+  real functions;
+  {forward}`TemperedDistribution.exists_contDiff_ae_eq_of_forall_mem_realSobolevFunctions` gives a
+  smooth representative of a real function lying in every $`H^k`.
+* {forward}`TemperedDistribution.contDiff_of_mem_realSobolevFunctions`,
+  {forward}`TemperedDistribution.exists_norm_iteratedFDeriv_le_of_mem_realSobolevFunctions`: a
+  continuous real function in $`H^s`, $`2s > n + 2k`, is $`C^k` with bounded derivatives of order at
+  most $`k`.
+* {forward}`TemperedDistribution.MemSobolev.integrable_norm_pow_mul_norm`,
+  {forward}`TemperedDistribution.MemSobolev.integral_norm_pow_mul_norm_le`: the moments
+  $`\int \|\xi\|^j \|v(\xi)\| \le \|(1 + \|\xi\|^2)^{-(s-j)/2}\|_2 \|f\|_{H^s}` of
+  $`v = \mathcal{F} f`, $`2 (s - j) > n`.
+* {forward}`TemperedDistribution.MemSobolev.contDiff_of_ae_eq`: a continuous representative of an
+  $`L^2` function in $`H^s`, $`s > k + n / 2`, is $`C^k`.
+* {forward}`TemperedDistribution.MemSobolev.tendsto_iteratedFDeriv_cocompact_of_ae_eq`: its
+  derivatives of order $`j`, $`s > j + n / 2`, vanish at infinity.
+* {forward}`TemperedDistribution.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace`: the
+  bound $`\|D^j u(x)\| \le C \|u\|_{H^s}` for $`j \le k`, $`s > k + n / 2`.
+* {forward}`TemperedDistribution.tendstoUniformly_of_tendsto_toBesselPotentialSpace`: convergence in
+  $`H^s`, $`2s > n`, implies uniform convergence of the continuous representatives.
+* {forward}`TemperedDistribution.contDiff_of_forall_memSobolev_of_ae_eq`,
+  {forward}`TemperedDistribution.exists_contDiff_eq_integral_of_forall_memSobolev`: functions and
+  tempered distributions lying in every $`H^s` are smooth.
+* {forward}`TauCeti.Wkp.toZeroAtInfty`: the Sobolev embedding (a continuous $`\mathbb{R}`-linear map
+  from $`W^{k,2}(\mathbb{R}^n)` to $`C_0(\mathbb{R}^n)`) for $`2k > n`.
+* {forward}`TauCeti.Wkp.value_ae_eq_toZeroAtInfty`, {forward}`TauCeti.Wkp.toZeroAtInfty_eq_iff`: the
+  embedding sends a Sobolev function to its unique continuous representative.
+* {forward}`TauCeti.Wkp.toZeroAtInfty_injective`: the continuous representative determines the
+  Sobolev function.
+* {forward}`TauCeti.exists_norm_le_mul_sum_lpNorm_iteratedFDeriv`: the bound
+  $`\sup_x |f(x)| \le C \sum_{i \le k} \|D^i f\|_2` for $`C^k` functions $`f` with square-integrable
+  derivatives through order $`k`, $`2k > n`.
 
 ## References
 
-* G. B. Folland, *Real Analysis*, 2nd ed., §9.3 (the Sobolev embeddings `H_s ⊆ C₀` for
-  `s > n / 2` and `H_s ⊆ C^k` for `s > k + n / 2`, proved by showing that the Fourier transform,
-  weighted by `|ξ|^j` for `j ≤ k`, is integrable).
-* M. Taylor, *Partial Differential Equations I*, Chapter 4, §1.
+* G. B. Folland, _Real Analysis_, 2nd ed., §9.3 (the Sobolev embeddings $`H_s \subseteq C_0` for
+  $`s > n / 2` and $`H_s \subseteq C^k` for $`s > k + n / 2`, proved by showing that the Fourier
+  transform, weighted by $`|\xi|^j` for $`j \le k`, is integrable).
+* M. Taylor, _Partial Differential Equations I_, Chapter 4, §1.
 -/
 
 public section
@@ -150,8 +164,8 @@ namespace TemperedDistribution
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Sobolev embedding into `C₀`.** An `L²` function on `E` lying in the Bessel-potential space
-`H^s` with `s > dim E / 2` agrees almost everywhere with a continuous function vanishing at
+/-- *Sobolev embedding into $`C_0`.* An $`L^2` function on {lean}`E` lying in the Bessel-potential
+space $`H^s` with $`s > \dim E / 2` agrees almost everywhere with a continuous function vanishing at
 infinity. -/
 theorem MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {u : Lp F 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, F))) :
@@ -173,8 +187,8 @@ theorem MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq {s : ℝ} (hs : finrank
   rw [ZeroAtInftyContinuousMap.coe_mk]
   exact Lp.ae_eq_fourierInv_of_fourier_eq hv
 
-/-- **The `H^s` norm on the Fourier side.** If the Fourier transform of `f ∈ H^s` is an `L¹`
-function `v`, then `‖f‖_{H^s}` is the `L²` norm of `(1 + ‖ξ‖ ^ 2) ^ (s / 2) v`. -/
+/-- *The $`H^s` norm on the Fourier side.* If the Fourier transform of $`f \in H^s` is an $`L^1`
+function {lean}`v`, then $`\|f\|_{H^s}` is the $`L^2` norm of $`(1 + \|\xi\|^2)^{s / 2} v`. -/
 theorem MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace {s : ℝ}
     {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
     eLpNorm (fun ξ => (1 + ‖ξ‖ ^ 2) ^ (s / 2) • v ξ) 2 volume =
@@ -188,17 +202,17 @@ theorem MemSobolev.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialS
   rw [eLpNorm_congr_ae hae.symm, ← Lp.eNorm_def, ← ofReal_norm, ← ofReal_norm,
     BesselPotentialSpace.norm_fourier_toLp_eq]
 
-/-- If the Fourier transform of `f ∈ H^s` is an `L¹` function `v`, then
-`(1 + ‖ξ‖ ^ 2) ^ (s / 2) v` is square integrable. -/
+/-- If the Fourier transform of $`f \in H^s` is an $`L^1` function {lean}`v`, then
+$`(1 + \|\xi\|^2)^{s / 2} v` is square integrable. -/
 theorem MemSobolev.memLp_one_add_norm_sq_rpow_smul {s : ℝ} {f : 𝓢'(E, F)}
     (hf : MemSobolev s 2 f) {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
     MemLp (fun ξ => (1 + ‖ξ‖ ^ 2) ^ (s / 2) • v ξ) 2 :=
   (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
     (hf.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace hv ▸ eNorm_lt_top)
 
-/-- **The `L¹` norm on the Fourier side.** If the Fourier transform of `f ∈ H^s` is an `L¹`
-function `v`, then `‖v‖₁ ≤ ‖(1 + ‖ξ‖ ^ 2) ^ (-s / 2)‖₂ ‖f‖_{H^s}`, by Cauchy–Schwarz. The first
-factor is finite when `2s > dim E` (`TauCeti.memLp_rpow_neg_one_add_norm_sq`). -/
+/-- *The $`L^1` norm on the Fourier side.* If the Fourier transform of $`f \in H^s` is an $`L^1`
+function {lean}`v`, then $`\|v\|_1 \le \|(1 + \|\xi\|^2)^{-s/2}\|_2 \|f\|_{H^s}`, by Cauchy–Schwarz.
+The first factor is finite when $`2s > \dim E` ({name}`TauCeti.memLp_rpow_neg_one_add_norm_sq`). -/
 theorem MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace {s : ℝ} {f : 𝓢'(E, F)}
     (hf : MemSobolev s 2 f) {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
     eLpNorm v 1 volume ≤ eLpNorm (fun ξ : E => (1 + ‖ξ‖ ^ 2) ^ (-s / 2)) 2 volume *
@@ -208,9 +222,9 @@ theorem MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace {s : ℝ} {f 
       (volume : Measure E) s (v : E → F)
   rwa [hf.eLpNorm_one_add_norm_sq_rpow_smul_eq_enorm_toBesselPotentialSpace hv] at h
 
-/-- **The quantitative Sobolev embedding `H^s ⊆ L^∞`, `s > n / 2`.** There is a constant `C`,
-depending only on `s` and `E`, such that every `L²` function `u ∈ H^s` satisfies
-`|u(x)| ≤ C ‖u‖_{H^s}` for almost every `x`. -/
+/-- *The quantitative Sobolev embedding $`H^s \subseteq L^{\infty}`, $`s > n / 2`.* There is a
+constant $`C`, depending only on {lean}`s` and {lean}`E`, such that every $`L^2` function
+$`u \in H^s` satisfies $`|u(x)| \le C \|u\|_{H^s}` for almost every $`x`. -/
 theorem exists_forall_ae_norm_le_mul_norm_toBesselPotentialSpace {s : ℝ}
     (hs : finrank ℝ E < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {u : Lp F 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, F))),
@@ -235,7 +249,7 @@ theorem exists_forall_ae_norm_le_mul_norm_toBesselPotentialSpace {s : ℝ}
   rw [integral_neg_eq_self (fun ξ => ‖(v : E → F) ξ‖)]
   exact hL1
 
-/-- If `u i → v` in `H^s`, then the `H^s` norms of the differences `u i - v` tend to zero. -/
+/-- If $`u i \to v` in $`H^s`, then the $`H^s` norms of the differences $`u(i) - v` tend to zero. -/
 private theorem tendsto_norm_toBesselPotentialSpace_sub {s : ℝ} {ι : Type*} {l : Filter ι}
     {u : ι → Lp F 2 (volume : Measure E)} {v : Lp F 2 (volume : Measure E)}
     (hu : ∀ i, MemSobolev s 2 (u i : 𝓢'(E, F))) (hv : MemSobolev s 2 (v : 𝓢'(E, F)))
@@ -244,9 +258,9 @@ private theorem tendsto_norm_toBesselPotentialSpace_sub {s : ℝ} {ι : Type*} {
   refine (tendsto_iff_norm_sub_tendsto_zero.1 h).congr fun i => ?_
   simp only [Lp.toTemperedDistribution_sub, (hu i).toBesselPotentialSpace_sub hv]
 
-/-- **Convergence in `H^s` implies convergence almost everywhere, `s > n / 2`.** If `L²`
-functions `u n ∈ H^s` converge in `H^s` to an `L²` function `v ∈ H^s`, then `u n x → v x` for
-almost every `x`. -/
+/-- *Convergence in $`H^s` implies convergence almost everywhere, $`s > n / 2`.* If $`L^2` functions
+$`u n \in H^s` converge in $`H^s` to an $`L^2` function $`v \in H^s`, then $`u n x \to v x` for
+almost every $`x`. -/
 theorem ae_tendsto_of_tendsto_toBesselPotentialSpace {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {u : ℕ → Lp F 2 (volume : Measure E)} {v : Lp F 2 (volume : Measure E)}
     (hu : ∀ n, MemSobolev s 2 (u n : 𝓢'(E, F))) (hv : MemSobolev s 2 (v : 𝓢'(E, F)))
@@ -262,10 +276,10 @@ theorem ae_tendsto_of_tendsto_toBesselPotentialSpace {s : ℝ} (hs : finrank ℝ
     squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) hlim
   simpa only [hsub n, Pi.sub_apply] using hx n
 
-/-- **Series in `H^s` converge almost everywhere, `s > n / 2`.** Let `dₙ` be `L²` functions in
-`H^s` and `aₙ` complex coefficients such that `∑ₙ aₙ dₙ` converges in `H^s`. Then its sum is the
-`H^s` element of an `L²` function `g`, and the partial sums `∑_{n < N} aₙ dₙ(x)` converge to `g(x)`
-for almost every `x`. -/
+/-- *Series in $`H^s` converge almost everywhere, $`s > n / 2`.* Let $`d_n` be $`L^2` functions in
+$`H^s` and $`a_n` complex coefficients such that $`\sum_n a_n d_n` converges in $`H^s`. Then its sum
+is the $`H^s` element of an $`L^2` function $`g`, and the partial sums $`\sum_{n < N} a_n d_n(x)`
+converge to $`g(x)` for almost every $`x`. -/
 theorem exists_toBesselPotentialSpace_eq_tsum_and_ae_tendsto {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {d : ℕ → Lp F 2 (volume : Measure E)} (hd : ∀ n, MemSobolev s 2 (d n : 𝓢'(E, F)))
     {a : ℕ → ℂ} (ha : Summable fun n ↦ a n • (hd n).toBesselPotentialSpace) :
@@ -296,9 +310,9 @@ theorem exists_toBesselPotentialSpace_eq_tsum_and_ae_tendsto {s : ℝ} (hs : fin
   filter_upwards [hlim, hpart] with x hx hSx
   simpa only [hSx] using hx
 
-/-- **Continuous Sobolev functions vanish at infinity.** A continuous real function in `H^s`,
-`s > dim E / 2`, tends to zero at infinity: it agrees almost everywhere, hence everywhere, with
-the continuous representative given by `MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`. -/
+/-- *Continuous Sobolev functions vanish at infinity.* A continuous real function in $`H^s`,
+$`s > \dim E / 2`, tends to zero at infinity: it agrees almost everywhere, hence everywhere, with
+the continuous representative given by {name}`MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`. -/
 theorem tendsto_cocompact_of_mem_realSobolevFunctions {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {f : E → ℝ} (hf : f ∈ realSobolevFunctions E s 2) (hcont : Continuous f) :
     Tendsto f (cocompact E) (𝓝 0) := by
@@ -312,10 +326,10 @@ theorem tendsto_cocompact_of_mem_realSobolevFunctions {s : ℝ} (hs : finrank �
   have hg0 : Tendsto (fun x ↦ (f x : ℂ)) (cocompact E) (𝓝 0) := heq ▸ g.zero_at_infty'
   simpa [Function.comp_def] using (Complex.continuous_re.tendsto 0).comp hg0
 
-/-! ### Derivatives: the embedding `H^s ⊆ C^k` for `s > k + n / 2` -/
+/-! ### Derivatives: the embedding $`H^s \subseteq C^k` for $`s > k + n / 2` -/
 
-/-- Both moment statements at once: `‖ξ‖ ^ j ‖v ξ‖` is dominated by the integrable function
-`(1 + ‖ξ‖ ^ 2) ^ (j / 2) ‖v ξ‖`, whose integral Cauchy–Schwarz bounds. -/
+/-- Both moment statements at once: $`\|\xi\|^j \|v \xi\|` is dominated by the integrable function
+$`(1 + \|\xi\|^2)^{j / 2} \|v \xi\|`, whose integral Cauchy–Schwarz bounds. -/
 private theorem MemSobolev.integrable_norm_pow_mul_norm_and_integral_le {s : ℝ} {j : ℕ}
     (hs : finrank ℝ E < 2 * (s - j)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
@@ -368,18 +382,20 @@ private theorem MemSobolev.integrable_norm_pow_mul_norm_and_integral_le {s : ℝ
         ← ENNReal.ofReal_mul ENNReal.toReal_nonneg] at hw
       exact ENNReal.toReal_le_of_le_ofReal (by positivity) hw
 
-/-- **Moments of the Fourier transform of a Sobolev function.** If the Fourier transform of
-`f ∈ H^s` is an `L¹` function `v` and `2 (s - j) > dim E`, then `‖ξ‖ ^ j ‖v ξ‖` is integrable. -/
+/-- *Moments of the Fourier transform of a Sobolev function.* If the Fourier transform of
+$`f \in H^s` is an $`L^1` function {lean}`v` and $`2 (s - j) > \dim E`, then $`\|\xi\|^j \|v \xi\|`
+is integrable. -/
 theorem MemSobolev.integrable_norm_pow_mul_norm {s : ℝ} {j : ℕ}
     (hs : finrank ℝ E < 2 * (s - j)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
     Integrable (fun ξ : E => ‖ξ‖ ^ j * ‖v ξ‖) :=
   (hf.integrable_norm_pow_mul_norm_and_integral_le hs hv).1
 
-/-- **The moment bound.** If the Fourier transform of `f ∈ H^s` is an `L¹` function `v` and
-`2 (s - j) > dim E`, then `∫ ‖ξ‖ ^ j ‖v ξ‖ ≤ ‖(1 + ‖ξ‖ ^ 2) ^ (-(s - j) / 2)‖₂ ‖f‖_{H^s}`, by
-Cauchy–Schwarz. For `j = 0` this is
-`TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace`. -/
+/-- *The moment bound.* If the Fourier transform of $`f \in H^s` is an $`L^1` function {lean}`v` and
+$`2 (s - j) > \dim E`, then
+$`\int \|\xi\|^j \|v(\xi)\| \le \|(1 + \|\xi\|^2)^{-(s-j)/2}\|_2 \|f\|_{H^s}`, by Cauchy–Schwarz.
+For $`j = 0` this is
+{name}`TemperedDistribution.MemSobolev.eLpNorm_one_le_mul_enorm_toBesselPotentialSpace`. -/
 theorem MemSobolev.integral_norm_pow_mul_norm_le {s : ℝ} {j : ℕ}
     (hs : finrank ℝ E < 2 * (s - j)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
@@ -388,16 +404,16 @@ theorem MemSobolev.integral_norm_pow_mul_norm_le {s : ℝ} {j : ℕ}
         ‖hf.toBesselPotentialSpace‖ :=
   (hf.integrable_norm_pow_mul_norm_and_integral_le hs hv).2
 
-/-- The moments of `ξ ↦ v (-ξ)`, the function whose Fourier transform is `𝓕⁻ v`, are those of
-`v`. -/
+/-- The moments of $`\xi \mapsto v (-\xi)`, the function whose Fourier transform is
+$`\mathcal{F}^- v`, are those of {lean}`v`. -/
 private theorem MemSobolev.integrable_norm_pow_mul_norm_neg {s : ℝ} {j : ℕ}
     (hs : finrank ℝ E < 2 * (s - j)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
     Integrable (fun ξ : E => ‖ξ‖ ^ j * ‖(v : E → F) (-ξ)‖) := by
   simpa only [norm_neg] using (hf.integrable_norm_pow_mul_norm hs hv).comp_neg
 
-/-- If the Fourier transform of `f ∈ H^s` is an `L¹` function `v`, then `𝓕⁻ v` is `C^k` when
-`2 (s - k) > dim E`. -/
+/-- If the Fourier transform of $`f \in H^s` is an $`L^1` function {lean}`v`, then
+$`\mathcal{F}^- v` is $`C^k` when $`2 (s - k) > \dim E`. -/
 private theorem MemSobolev.contDiff_fourierInv {s : ℝ} {k : ℕ}
     (hs : finrank ℝ E < 2 * (s - k)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
@@ -408,8 +424,8 @@ private theorem MemSobolev.contDiff_fourierInv {s : ℝ} {k : ℕ}
   linarith
 
 open VectorFourier in
-/-- The `j`-th derivative of `𝓕⁻ v` is the Fourier transform of
-`ξ ↦ (-2πi ⟪ξ, ·⟫) ^ j v (-ξ)`. -/
+/-- The {lean}`j`-th derivative of $`\mathcal{F}^- v` is the Fourier transform of
+$`\xi \mapsto (-2\pi i \langle \xi, \cdot \rangle)^j v(-\xi)`. -/
 private theorem MemSobolev.iteratedFDeriv_fourierInv {s : ℝ} {j : ℕ}
     (hs : finrank ℝ E < 2 * (s - j)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) :
@@ -425,7 +441,8 @@ private theorem MemSobolev.iteratedFDeriv_fourierInv {s : ℝ} {j : ℕ}
   rw [Real.fourierInv_eq_fourier_comp_neg]
   exact Real.iteratedFDeriv_fourier (N := j) hint hvm le_rfl
 
-/-- The bound `‖D^j (𝓕⁻ v) x‖ ≤ (2π) ^ j ‖(1 + ‖ξ‖ ^ 2) ^ (-(s - j) / 2)‖₂ ‖f‖_{H^s}`. -/
+/-- The bound
+$`\|D^j (\mathcal{F}^- v)(x)\| \le (2\pi)^j \|(1 + \|\xi\|^2)^{-(s-j)/2}\|_2 \|f\|_{H^s}`. -/
 private theorem MemSobolev.norm_iteratedFDeriv_fourierInv_le {s : ℝ} {j : ℕ}
     (hs : finrank ℝ E < 2 * (s - j)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     {v : Lp F 1 (volume : Measure E)} (hv : 𝓕 f = v) (x : E) :
@@ -454,9 +471,10 @@ private theorem MemSobolev.norm_iteratedFDeriv_fourierInv_le {s : ℝ} {j : ℕ}
         gcongr
         exact hf.integral_norm_pow_mul_norm_le hs hv
 
-/-- **Sobolev embedding into `C^k`.** A continuous representative `g` of an `L²` function in the
-Bessel-potential space `H^s` with `s > k + dim E / 2` is `k` times continuously differentiable.
-Such a representative exists by `MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`. -/
+/-- *Sobolev embedding into $`C^k`.* A continuous representative {lean}`g` of an $`L^2` function in
+the Bessel-potential space $`H^s` with $`s > k + \dim E / 2` is {lean}`k` times continuously
+differentiable. Such a representative exists by
+{name}`MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`. -/
 theorem MemSobolev.contDiff_of_ae_eq {s : ℝ} {k : ℕ} (hs : finrank ℝ E < 2 * (s - k))
     {u : Lp F 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, F))) {g : E → F}
     (hg : Continuous g) (hug : u =ᵐ[volume] g) : ContDiff ℝ k g := by
@@ -464,8 +482,8 @@ theorem MemSobolev.contDiff_of_ae_eq {s : ℝ} {k : ℕ} (hs : finrank ℝ E < 2
   rw [Lp.eq_fourierInv_of_ae_eq hv hg hug]
   exact hu.contDiff_fourierInv hs hv
 
-/-- **Sobolev embedding into `C^k`.** An `L²` function on `E` lying in the Bessel-potential space
-`H^s` with `s > dim E / 2 + k` agrees almost everywhere with a `C^k` function. -/
+/-- *Sobolev embedding into $`C^k`.* An $`L^2` function on {lean}`E` lying in the Bessel-potential
+space $`H^s` with $`s > \dim E / 2 + k` agrees almost everywhere with a $`C^k` function. -/
 theorem MemSobolev.exists_contDiff_ae_eq {s : ℝ} {k : ℕ} (hs : finrank ℝ E + 2 * k < 2 * s)
     {u : Lp F 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, F))) :
     ∃ g : E → F, ContDiff ℝ k g ∧ u =ᵐ[volume] g := by
@@ -473,8 +491,8 @@ theorem MemSobolev.exists_contDiff_ae_eq {s : ℝ} {k : ℕ} (hs : finrank ℝ E
   exact ⟨𝓕⁻ (v : E → F), hu.contDiff_fourierInv (by linarith) hv,
     Lp.ae_eq_fourierInv_of_fourier_eq hv⟩
 
-/-- **Real Sobolev functions are `C^k` almost everywhere.** A real function in `H^s`,
-`s > dim E / 2 + k`, agrees almost everywhere with a `C^k` function. -/
+/-- *Real Sobolev functions are $`C^k` almost everywhere.* A real function in $`H^s`,
+$`s > \dim E / 2 + k`, agrees almost everywhere with a $`C^k` function. -/
 theorem exists_contDiff_ae_eq_of_mem_realSobolevFunctions {s : ℝ} {k : ℕ}
     (hs : finrank ℝ E + 2 * k < 2 * s) {f : E → ℝ} (hf : f ∈ realSobolevFunctions E s 2) :
     ∃ g : E → ℝ, ContDiff ℝ k g ∧ f =ᵐ[volume] g := by
@@ -485,9 +503,9 @@ theorem exists_contDiff_ae_eq_of_mem_realSobolevFunctions {s : ℝ} {k : ℕ}
   rw [← h₃, h₁, h₂, Complex.ofRealCLM_apply, Complex.ofReal_re]
 
 open scoped ContDiff in
-/-- **Functions in every Sobolev space are smooth almost everywhere.** A real function lying in
-`H^k` for every `k` agrees almost everywhere with a smooth function. The `C^n` representatives
-given by `exists_contDiff_ae_eq_of_mem_realSobolevFunctions` for the various `n` agree almost
+/-- *Functions in every Sobolev space are smooth almost everywhere.* A real function lying in
+$`H^k` for every $`k` agrees almost everywhere with a smooth function. The $`C^n` representatives
+given by {name}`exists_contDiff_ae_eq_of_mem_realSobolevFunctions` for the various $`n` agree almost
 everywhere, hence everywhere, since they are continuous. -/
 theorem exists_contDiff_ae_eq_of_forall_mem_realSobolevFunctions {f : E → ℝ}
     (hf : ∀ k : ℕ, f ∈ realSobolevFunctions E k 2) :
@@ -501,18 +519,18 @@ theorem exists_contDiff_ae_eq_of_forall_mem_realSobolevFunctions {f : E → ℝ}
   rw [← ((hg n).continuous.ae_eq_iff_eq volume (hg 0).continuous).1 ((hfg n).symm.trans (hfg 0))]
   exact hg n
 
-/-- **Continuous Sobolev functions are `C^k`.** A continuous real function in `H^s`,
-`s > dim E / 2 + k`, is of class `C^k`: it agrees almost everywhere, hence everywhere, with the
-`C^k` representative given by `exists_contDiff_ae_eq_of_mem_realSobolevFunctions`. -/
+/-- *Continuous Sobolev functions are $`C^k`.* A continuous real function in $`H^s`,
+$`s > \dim E / 2 + k`, is of class $`C^k`: it agrees almost everywhere, hence everywhere, with the
+$`C^k` representative given by {name}`exists_contDiff_ae_eq_of_mem_realSobolevFunctions`. -/
 theorem contDiff_of_mem_realSobolevFunctions {s : ℝ} {k : ℕ} (hs : finrank ℝ E + 2 * k < 2 * s)
     {f : E → ℝ} (hf : f ∈ realSobolevFunctions E s 2) (hcont : Continuous f) :
     ContDiff ℝ k f := by
   obtain ⟨g, hg, hfg⟩ := exists_contDiff_ae_eq_of_mem_realSobolevFunctions hs hf
   rwa [(hcont.ae_eq_iff_eq volume hg.continuous).1 hfg]
 
-/-- **Derivatives of Sobolev functions vanish at infinity.** For a continuous representative `g`
-of an `L²` function in `H^s` and `s > j + dim E / 2`, the `j`-th derivative of `g` tends to zero
-at infinity. -/
+/-- *Derivatives of Sobolev functions vanish at infinity.* For a continuous representative {lean}`g`
+of an $`L^2` function in $`H^s` and $`s > j + \dim E / 2`, the {lean}`j`-th derivative of {lean}`g`
+tends to zero at infinity. -/
 theorem MemSobolev.tendsto_iteratedFDeriv_cocompact_of_ae_eq {s : ℝ} {j : ℕ}
     (hs : finrank ℝ E < 2 * (s - j)) {u : Lp F 2 (volume : Measure E)}
     (hu : MemSobolev s 2 (u : 𝓢'(E, F))) {g : E → F} (hg : Continuous g)
@@ -522,9 +540,10 @@ theorem MemSobolev.tendsto_iteratedFDeriv_cocompact_of_ae_eq {s : ℝ} {j : ℕ}
   rw [Lp.eq_fourierInv_of_ae_eq hv hg hug, hu.iteratedFDeriv_fourierInv hs hv]
   exact (tendsto_integral_exp_inner_smul_cocompact _).congr fun w => (Real.fourier_eq _ w).symm
 
-/-- **The quantitative Sobolev embedding `H^s ⊆ C^k`, `s > k + n / 2`.** There is a constant `C`,
-depending only on `s`, `k` and `E`, such that every continuous representative `g` of an `L²`
-function `u ∈ H^s` satisfies `‖D^j g(x)‖ ≤ C ‖u‖_{H^s}` for all `j ≤ k` and all `x`. -/
+/-- *The quantitative Sobolev embedding $`H^s \subseteq C^k`, $`s > k + n / 2`.* There is a constant
+$`C`, depending only on {lean}`s`, {lean}`k` and {lean}`E`, such that every continuous
+representative $`g` of an $`L^2` function $`u \in H^s` satisfies $`\|D^j g(x)\| \le C \|u\|_{H^s}`
+for all $`j \le k` and all $`x`. -/
 theorem exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace {s : ℝ} {k : ℕ}
     (hs : finrank ℝ E < 2 * (s - k)) :
     ∃ C, 0 ≤ C ∧ ∀ {u : Lp F 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, F)))
@@ -544,10 +563,10 @@ theorem exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace {s : ℝ} 
   gcongr
   exact Finset.single_le_sum (fun i _ => hc i) (Finset.mem_range.2 (Nat.lt_succ_of_le hj))
 
-/-- **Convergence in `H^s` implies uniform convergence of continuous representatives**,
-`s > n / 2`.
-If `L²` functions `u i ∈ H^s` converge in `H^s` to an `L²` function `v ∈ H^s`, then continuous
-functions `g i` and `g₀` agreeing almost everywhere with `u i` and `v` converge uniformly. -/
+/-- *Convergence in $`H^s` implies uniform convergence of continuous representatives*, $`s > n / 2`.
+If $`L^2` functions $`u i \in H^s` converge in $`H^s` to an $`L^2` function $`v \in H^s`, then
+continuous functions $`g(i)` and {lean}`g₀` agreeing almost everywhere with $`u(i)` and {lean}`v`
+converge uniformly. -/
 theorem tendstoUniformly_of_tendsto_toBesselPotentialSpace {s : ℝ} (hs : finrank ℝ E < 2 * s)
     {ι : Type*} {l : Filter ι} {u : ι → Lp F 2 (volume : Measure E)}
     {v : Lp F 2 (volume : Measure E)} (hu : ∀ i, MemSobolev s 2 (u i : 𝓢'(E, F)))
@@ -572,9 +591,10 @@ theorem tendstoUniformly_of_tendsto_toBesselPotentialSpace {s : ℝ} (hs : finra
   rw [dist_eq_norm']
   exact hx.trans_lt hi
 
-/-- **Continuous Sobolev functions have bounded derivatives.** The derivatives of order at most
-`k` of a continuous real function `f` in `H^s`, `s > dim E / 2 + k`, are bounded: those of its
-complexification are, by `exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace`. -/
+/-- *Continuous Sobolev functions have bounded derivatives.* The derivatives of order at most
+{lean}`k` of a continuous real function {lean}`f` in $`H^s`, $`s > \dim E / 2 + k`, are bounded:
+those of its complexification are, by
+{name}`exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace`. -/
 theorem exists_norm_iteratedFDeriv_le_of_mem_realSobolevFunctions {s : ℝ} {k : ℕ}
     (hs : finrank ℝ E + 2 * k < 2 * s) {f : E → ℝ} (hf : f ∈ realSobolevFunctions E s 2)
     (hcont : Continuous f) {n : ℕ} (hn : n ≤ k) :
@@ -596,17 +616,17 @@ theorem exists_norm_iteratedFDeriv_le_of_mem_realSobolevFunctions {s : ℝ} {k :
     (by exact_mod_cast hn)).trans (by gcongr; exact hC hS hgc hug n hn x)
 
 open scoped ContDiff in
-/-- **Sobolev functions of every order are smooth.** A continuous representative of an `L²`
-function lying in `H^s` for every real `s` is smooth. -/
+/-- *Sobolev functions of every order are smooth.* A continuous representative of an $`L^2`
+function lying in $`H^s` for every real $`s` is smooth. -/
 theorem contDiff_of_forall_memSobolev_of_ae_eq {u : Lp F 2 (volume : Measure E)}
     (hu : ∀ s, MemSobolev s 2 (u : 𝓢'(E, F))) {g : E → F} (hg : Continuous g)
     (hug : u =ᵐ[volume] g) : ContDiff ℝ ∞ g :=
   contDiff_infty.2 fun k => (hu (k + finrank ℝ E / 2 + 1)).contDiff_of_ae_eq (by linarith) hg hug
 
 open scoped ContDiff in
-/-- **Tempered distributions in every `H^s` are smooth functions.** A tempered distribution lying
-in the Bessel-potential space `H^s` for every real `s` is given by a smooth function `g`: it pairs
-with every Schwartz function `φ` as `∫ φ • g`. -/
+/-- *Tempered distributions in every $`H^s` are smooth functions.* A tempered distribution lying in
+the Bessel-potential space $`H^s` for every real $`s` is given by a smooth function $`g`: it pairs
+with every Schwartz function $`\varphi` as $`\int \varphi \bullet g`. -/
 theorem exists_contDiff_eq_integral_of_forall_memSobolev {f : 𝓢'(E, F)}
     (hf : ∀ s, MemSobolev s 2 f) :
     ∃ g : E → F, ContDiff ℝ ∞ g ∧ ∀ φ : 𝓢(E, ℂ), f φ = ∫ x, φ x • g x := by
@@ -620,15 +640,15 @@ end TemperedDistribution
 
 namespace TauCeti
 
-/-- For `s > 1`, the order `s` is above half the real dimension of the plane, so `H^s(ℂ)` embeds
-into the continuous functions vanishing at infinity and is an algebra. -/
+/-- For $`s > 1`, the order {lean}`s` is above half the real dimension of the plane, so
+$`H^s(\mathbb{C})` embeds into the continuous functions vanishing at infinity and is an algebra. -/
 theorem finrank_real_complex_lt_two_mul {s : ℝ} (hs : 1 < s) : (finrank ℝ ℂ : ℝ) < 2 * s := by
   rw [Complex.finrank_real_complex]
   push_cast
   linarith
 
-/-- For `s > n + 1`, the order `s` exceeds `n` plus half the real dimension of the plane, so
-`H^s(ℂ)` embeds into `C^n`. -/
+/-- For $`s > n + 1`, the order {lean}`s` exceeds {lean}`n` plus half the real dimension of the
+plane, so $`H^s(\mathbb{C})` embeds into $`C^n`. -/
 theorem finrank_real_complex_add_two_mul_lt_two_mul {s : ℝ} {n : ℕ} (hs : n + 1 < s) :
     (finrank ℝ ℂ : ℝ) + 2 * n < 2 * s := by
   rw [Complex.finrank_real_complex]
@@ -639,9 +659,9 @@ namespace Wkp
 
 variable {k : ℕ}
 
-/-- If `2k > dim E`, every function in the weak-derivative Sobolev space `W^{k,2}` on the whole
+/-- If $`2k > \dim E`, every function in the weak-derivative Sobolev space $`W^{k,2}` on the whole
 space agrees almost everywhere with a continuous function vanishing at infinity. The bundled form
-is `TauCeti.Wkp.toZeroAtInfty`. -/
+is {forward}`TauCeti.Wkp.toZeroAtInfty`. -/
 private theorem exists_zeroAtInftyContinuousMap_ae_eq (hk : finrank ℝ E < 2 * k)
     (u : Wkp (volume : Measure E) ⊤ 2 k) : ∃ g : C₀(E, ℝ), value k u =ᵐ[volume] g := by
   have hvolume : (volume : Measure E).restrict ((⊤ : Opens E) : Set E) = volume := by simp
@@ -658,10 +678,10 @@ private theorem exists_zeroAtInftyContinuousMap_ae_eq (hk : finrank ℝ E < 2 * 
   rw [← hw]
   simp [← hgx, hx]
 
-/-- **The Sobolev embedding `W^{k,2}(ℝⁿ) →L[ℝ] C₀(ℝⁿ)`** for `2k > dim E`: the bounded linear map
-sending a function in the whole-space weak-derivative Sobolev space `W^{k,2}` to its unique
-representative that is continuous and vanishes at infinity. Its boundedness is the estimate
-`sup_x |u(x)| ≤ C ‖u‖_{W^{k,2}}`. -/
+/-- *The Sobolev embedding (a continuous $`\mathbb{R}`-linear map from $`W^{k,2}(\mathbb{R}^n)` to
+$`C_0(\mathbb{R}^n)`)* for $`2k > \dim E`: the bounded linear map sending a function in the
+whole-space weak-derivative Sobolev space $`W^{k,2}` to its unique representative that is continuous
+and vanishes at infinity. Its boundedness is the estimate $`\sup_x |u(x)| \le C \|u\|_{W^{k,2}}`. -/
 def toZeroAtInfty (hk : finrank ℝ E < 2 * k) : Wkp (volume : Measure E) ⊤ 2 k →L[ℝ] C₀(E, ℝ) :=
   toZeroAtInftyOfExists (exists_zeroAtInftyContinuousMap_ae_eq hk)
 
@@ -671,7 +691,8 @@ theorem value_ae_eq_toZeroAtInfty (hk : finrank ℝ E < 2 * k)
     value k u =ᵐ[volume] toZeroAtInfty hk u :=
   value_ae_eq_toZeroAtInftyOfExists _ u
 
-/-- The Sobolev embedding of `u` is the only function in `C₀` representing the value of `u`. -/
+/-- The Sobolev embedding of {lean}`u` is the only function in $`C_0` representing the value of
+{lean}`u`. -/
 theorem toZeroAtInfty_eq_iff (hk : finrank ℝ E < 2 * k) (u : Wkp (volume : Measure E) ⊤ 2 k)
     (g : C₀(E, ℝ)) :
     toZeroAtInfty hk u = g ↔ value k u =ᵐ[volume] g :=
@@ -685,9 +706,9 @@ theorem toZeroAtInfty_injective (hk : finrank ℝ E < 2 * k) :
 
 end Wkp
 
-/-- **The Sobolev embedding for classical functions.** If `2k > dim E`, there is a constant `C`
-such that every function `f` that is `Cᵏ` on `E` with square-integrable derivatives through
-order `k` satisfies `|f(x)| ≤ C ∑_{i ≤ k} ‖Dⁱ f‖₂` at every point. -/
+/-- *The Sobolev embedding for classical functions.* If $`2k > \dim E`, there is a constant $`C`
+such that every function $`f` that is $`C^k` on {lean}`E` with square-integrable derivatives through
+order {lean}`k` satisfies $`|f(x)| \le C \sum_{i \le k} \|D^i f\|_2` at every point. -/
 theorem exists_norm_le_mul_sum_lpNorm_iteratedFDeriv {k : ℕ} (hk : finrank ℝ E < 2 * k) :
     ∃ C, ∀ f : E → ℝ, ContDiff ℝ k f → (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) →
       ∀ x, ‖f x‖ ≤ C * ∑ i ∈ Finset.range (k + 1), lpNorm (iteratedFDeriv ℝ i f) 2 volume := by

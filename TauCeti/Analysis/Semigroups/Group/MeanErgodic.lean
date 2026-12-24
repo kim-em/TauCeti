@@ -10,45 +10,55 @@ public import TauCeti.Analysis.Semigroups.Group.Unitary
 import Mathlib.Analysis.InnerProductSpace.MeanErgodic
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.Semigroups.Group.PhaseShift.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous-time mean ergodic projection for unitary C₀-groups
 
-When `U` is a unitary C₀-group on a complete complex Hilbert space `H`, the continuous-time
-von Neumann mean ergodic theorem holds without separability: the time averages
-`T⁻¹ • ∫ t in (0 : ℝ)..T, U t v` converge in norm as `T → ∞` to the orthogonal projection of `v`
-onto the common fixed subspace (`IsUnitary.tendsto_average_starProjection`), and the twisted
-averages `T⁻¹ • ∫ t in (0 : ℝ)..T, exp (-(ω * t * I)) • U t v` converge in norm to the orthogonal
-projection onto the common eigenspace at `ω` (`IsUnitary.tendsto_twistedAverage_starProjection`).
+When $`U` is a unitary C₀-group on a complete complex Hilbert space $`H`, the continuous-time von
+Neumann mean ergodic theorem holds without separability: the time averages
+$`T^{-1} \int_0^T U(t)\, v \, dt` converge in norm as $`T \to \infty` to the orthogonal projection
+of $`v` onto the common fixed subspace
+({forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_starProjection)}`IsUnitary.tendsto_average_starProjection`),
+and the twisted averages $`T^{-1} \int_0^T \exp(-(\omega t I))\, U(t)\, v \, dt` converge in norm to
+the orthogonal projection onto the common eigenspace at $`\omega`
+({forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_twistedAverage_starProjection)}`IsUnitary.tendsto_twistedAverage_starProjection`).
 
-The proof reduces the continuous-time averages to discrete Birkhoff averages of `U 1` acting on
-`∫ t in (0 : ℝ)..1, U t v` via Mathlib's
-`ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`, extends to real endpoints, and
-identifies the limit with the orthogonal projection onto `U.fixedSubmodule hU.isComplexLinear` using
-the shift invariance of the time averages.
+The proof reduces the continuous-time averages to discrete Birkhoff averages of $`U(1)` acting on
+$`\int_0^1 U(t)\, v \, dt` via Mathlib's
+{name}`ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`, extends to real endpoints,
+and identifies the limit with the orthogonal projection onto
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.fixedSubmodule` of $`U` (with
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isComplexLinear` of $`hU`) using the
+shift invariance of the time averages.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.map_intervalIntegral_orbit`: commuting a C₀-group
-  operator past an orbit interval integral shifts the integration bounds.
-* `TauCeti.Semigroups.StronglyContinuousGroup.inner_intervalIntegral_orbit`: commuting an inner
-  product past an orbit interval integral.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.norm_intervalIntegral_orbit_le`: norm
-  bound `‖∫ t in a..b, U t v‖ ≤ ‖v‖ * |b - a|` for unitary C₀-groups.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_starProjection`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.map_intervalIntegral_orbit`: commuting a
+  C₀-group operator past an orbit interval integral shifts the integration bounds.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.inner_intervalIntegral_orbit`: commuting an
+  inner product past an orbit interval integral.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.norm_intervalIntegral_orbit_le`:
+  norm bound $`\left\| \int_a^b U(t)\, v \, dt \right\| \le \|v\| \cdot |b - a|` for unitary
+  C₀-groups.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_starProjection`:
   continuous-time von Neumann mean ergodic theorem for unitary C₀-groups.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_inner`: the averaged
-  correlations `T⁻¹ ∫₀ᵀ ⟪g, U t f⟫ dt` converge to the inner product of `g` with the projection of
-  `f`; `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.average_inner_of_forall_eq`: they are
-  constant when `g` is a fixed vector.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_twistedAverage_starProjection`:
-  twisted continuous-time mean ergodic projection onto `eigenspace`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_inner`: the
+  averaged correlations $`T^{-1} \int_0^T \langle g, U(t) f \rangle \, dt` converge to the inner
+  product of $`g` with the projection of $`f`;
+  {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.average_inner_of_forall_eq`: they
+  are constant when $`g` is a fixed vector.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_twistedAverage_starProjection`:
+  twisted continuous-time mean ergodic projection onto
+  {name}`TauCeti.Semigroups.StronglyContinuousGroup.eigenspace`.
 
 ## References
 
-* J. von Neumann, *Proof of the quasi-ergodic hypothesis*, Proc. Natl. Acad. Sci. USA 18 (1932),
+* J. von Neumann, _Proof of the quasi-ergodic hypothesis_, Proc. Natl. Acad. Sci. USA 18 (1932),
   70–82.
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section V.4 (mean ergodic semigroups).
 -/
 
@@ -61,8 +71,8 @@ open scoped InnerProductSpace Topology
 
 namespace TauCeti.Semigroups.StronglyContinuousGroup
 
-/-- Commuting a C₀-group operator `U s` past an interval integral along an orbit shifts the
-integration bounds by `s`. -/
+/-- Commuting a C₀-group operator {lean}`U s` past an interval integral along an orbit shifts the
+integration bounds by {lean}`s`. -/
 theorem map_intervalIntegral_orbit {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [CompleteSpace X] (U : StronglyContinuousGroup X) (s a b : ℝ) (v : X) :
     U s (∫ t in a..b, U t v) = ∫ t in a + s..b + s, U t v := by
@@ -87,14 +97,14 @@ namespace IsUnitary
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 variable {U : StronglyContinuousGroup H}
 
-/-- For a unitary C₀-group `U`, the interval integral of an orbit has norm at most
-`‖v‖ * |b - a|`. -/
+/-- For a unitary C₀-group {lean}`U`, the interval integral of an orbit has norm at most
+$`\|v\| \cdot |b - a|`. -/
 theorem norm_intervalIntegral_orbit_le (hU : U.IsUnitary) (a b : ℝ) (v : H) :
     ‖∫ t in a..b, U t v‖ ≤ ‖v‖ * |b - a| :=
   intervalIntegral.norm_integral_le_of_norm_le_const fun t _ ↦ (hU.norm_map t v).le
 
-/-- Identify the discrete Birkhoff average of `U 1` acting on `∫ t in (0 : ℝ)..1, U t v` with the
-continuous orbit average up to integer time `N`. -/
+/-- Identify the discrete Birkhoff average of {lean}`U 1` acting on {lean}`∫ t in (0 : ℝ)..1, U t v`
+with the continuous orbit average up to integer time {lean}`N`. -/
 private theorem birkhoffAverage_eq_inv_smul_intervalIntegral [CompleteSpace H]
     (hU : U.IsUnitary) (N : ℕ) (v : H) :
     birkhoffAverage ℂ (U.toSemigroup.complexLinearOperator hU.isComplexLinear 1) _root_.id N
@@ -118,8 +128,8 @@ private theorem birkhoffAverage_eq_inv_smul_intervalIntegral [CompleteSpace H]
     (a := fun k : ℕ ↦ (k : ℝ)) (n := N) fun k _ ↦
       (U.continuous_orbit v).intervalIntegrable k (k + 1 : ℕ)
 
-/-- The difference between the continuous orbit average at `T` and the rescaled orbit average over
-`[0, ⌊T⌋₊]` tends to `0` as `T → ∞`. -/
+/-- The difference between the continuous orbit average at $`T` and the rescaled orbit average over
+$`[0, \lfloor T\rfloor_+]` tends to $`0` as $`T \to \infty`. -/
 private theorem tendsto_average_sub_floor_zero (hU : U.IsUnitary) (v : H) :
     Tendsto (fun T : ℝ ↦
         (T⁻¹ • ∫ t in (0 : ℝ)..T, U t v) - T⁻¹ • ∫ t in (0 : ℝ)..(⌊T⌋₊ : ℝ), U t v)
@@ -166,8 +176,8 @@ private theorem norm_map_average_sub_average_le [CompleteSpace H] (hU : U.IsUnit
       ≤ ‖∫ t in T..(T + s), U t v‖ + ‖∫ t in (0 : ℝ)..s, U t v‖ := norm_sub_le _ _
     _ ≤ 2 * (‖v‖ * |s|) := by linarith
 
-/-- The averaged correlations `T⁻¹ ∫₀ᵀ ⟪F, U t G⟫ dt` with a vector `F` fixed by a unitary group
-`U` are equal to `⟪F, G⟫`, for every `T ≠ 0`. -/
+/-- The averaged correlations $`T^{-1} \int_0^T \langle F, U(t) G \rangle \, dt` with a vector
+{lean}`F` fixed by a unitary group {lean}`U` are equal to {lean}`⟪F, G⟫_ℂ`, for every $`T \ne 0`. -/
 theorem average_inner_of_forall_eq (hU : U.IsUnitary) {F : H} (hF : ∀ t, U t F = F)
     (G : H) {T : ℝ} (hT : T ≠ 0) :
     (T⁻¹ : ℂ) * ∫ t in (0 : ℝ)..T, ⟪F, U t G⟫_ℂ = ⟪F, G⟫_ℂ := by
@@ -178,8 +188,8 @@ theorem average_inner_of_forall_eq (hU : U.IsUnitary) {F : H} (hF : ∀ t, U t F
   simp only [h, intervalIntegral.integral_const, sub_zero, Complex.real_smul]
   field_simp
 
-/-- Every vector fixed by `U` is orthogonal to `v - T⁻¹ • ∫ t in (0 : ℝ)..T, U t v` for
-`T > 0`. -/
+/-- Every vector fixed by {lean}`U` is orthogonal to {lean}`v - T⁻¹ • ∫ t in (0 : ℝ)..T, U t v` for
+$`T > 0`. -/
 private theorem inner_sub_average_eq_zero_of_mem_fixedSubmodule [CompleteSpace H]
     (hU : U.IsUnitary) {y v : H} (hy : y ∈ U.fixedSubmodule hU.isComplexLinear)
     {T : ℝ} (hT : 0 < T) :
@@ -188,10 +198,12 @@ private theorem inner_sub_average_eq_zero_of_mem_fixedSubmodule [CompleteSpace H
     Complex.ofReal_inv, hU.average_inner_of_forall_eq
       ((mem_fixedSubmodule_iff U hU.isComplexLinear y).mp hy) v hT.ne', sub_self]
 
-/-- **Continuous-time von Neumann mean ergodic theorem.** For a unitary C₀-group `U` on a complete
-complex Hilbert space `H` and any `v : H`, the time averages `T⁻¹ • ∫ t in (0 : ℝ)..T, U t v`
-converge in norm as `T → ∞` to the orthogonal projection of `v` onto the common fixed subspace
-`U.fixedSubmodule hU.isComplexLinear`. -/
+/-- *Continuous-time von Neumann mean ergodic theorem.* For a unitary C₀-group {lean}`U` on a
+complete complex Hilbert space {lean}`H` and any $`v : H`, the time averages
+$`T^{-1} \int_0^T U(t)\, v \, dt` converge in norm as $`T \to \infty` to the orthogonal projection
+of {lean}`v` onto the common fixed subspace
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.fixedSubmodule` of $`U` (with
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isComplexLinear` of $`hU`). -/
 theorem tendsto_average_starProjection [CompleteSpace H] (hU : U.IsUnitary) (v : H) :
     Tendsto (fun T : ℝ ↦ T⁻¹ • ∫ t in (0 : ℝ)..T, U t v) atTop
       (𝓝 ((U.fixedSubmodule hU.isComplexLinear).starProjection v)) := by
@@ -247,9 +259,10 @@ theorem tendsto_average_starProjection [CompleteSpace H] (hU : U.IsUnitary) (v :
     (Submodule.eq_starProjection_of_mem_orthogonal hL_mem hL_orth).symm
   rwa [hL_proj] at hA
 
-/-- **Averaged correlations of a unitary group.** For a unitary C₀-group `U` on a complete complex
-Hilbert space `H`, the averaged correlations `T⁻¹ ∫₀ᵀ ⟪g, U t f⟫ dt` converge to `⟪g, P f⟫`, where
-`P` is the orthogonal projection onto the common fixed subspace. -/
+/-- *Averaged correlations of a unitary group.* For a unitary C₀-group {lean}`U` on a complete
+complex Hilbert space {lean}`H`, the averaged correlations
+$`T^{-1} \int_0^T \langle g, U(t) f \rangle \, dt` converge to $`\langle g, P f \rangle`, where $`P`
+is the orthogonal projection onto the common fixed subspace. -/
 theorem tendsto_average_inner [CompleteSpace H] (hU : U.IsUnitary) (f g : H) :
     Tendsto (fun T : ℝ ↦ (T⁻¹ : ℂ) * ∫ t in (0 : ℝ)..T, ⟪g, U t f⟫_ℂ) atTop
       (𝓝 ⟪g, (U.fixedSubmodule hU.isComplexLinear).starProjection f⟫_ℂ) := by
@@ -258,10 +271,12 @@ theorem tendsto_average_inner [CompleteSpace H] (hU : U.IsUnitary) (f g : H) :
   rw [Function.comp_apply, innerSL_apply_apply, inner_smul_right_eq_smul,
     U.inner_intervalIntegral_orbit, Complex.real_smul, Complex.ofReal_inv]
 
-/-- **Twisted continuous-time mean ergodic projection.** For a unitary C₀-group `U` on a complete
-complex Hilbert space `H`, an angular frequency `ω : ℝ`, and `v : H`, the twisted averages
-`T⁻¹ • ∫ t in (0 : ℝ)..T, exp (-(ω * t * I)) • U t v` converge in norm as `T → ∞` to the orthogonal
-projection of `v` onto the common eigenspace `U.eigenspace hU.isComplexLinear ω`. -/
+/-- *Twisted continuous-time mean ergodic projection.* For a unitary C₀-group {lean}`U` on a
+complete complex Hilbert space {lean}`H`, an angular frequency $`\omega : \mathbb{R}`, and $`v : H`,
+the twisted averages $`T^{-1} \int_0^T \exp(-(\omega t I))\, U(t)\, v \, dt` converge in norm as
+$`T \to \infty` to the orthogonal projection of {lean}`v` onto the common eigenspace
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.eigenspace` of $`U` at $`\omega` (with
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isComplexLinear` of $`hU`). -/
 theorem tendsto_twistedAverage_starProjection [CompleteSpace H] (hU : U.IsUnitary) (ω : ℝ) (v : H) :
     Tendsto (fun T : ℝ ↦
         T⁻¹ • ∫ t in (0 : ℝ)..T, Complex.exp (-(ω * t * Complex.I)) • U t v)

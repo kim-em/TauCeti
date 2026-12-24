@@ -14,24 +14,29 @@ import TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.Basic
 import TauCeti.Analysis.Sobolev.Wkp.Extension
 import TauCeti.Analysis.Sobolev.Wkp.Gluing
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `W^{k,p}` regularity is local `H^{k,p}` regularity
+# Local $`W^{k,p}` regularity is local $`H^{k,p}` regularity
 
-Let `f` be a real function, locally integrable on an open subset `Ω` of a finite-dimensional real
-inner product space `E`, and let `1 < p < ∞` and `k` be a natural number. The distribution of `f`
-is `H^{k,p}` near a point `x` (`Distribution.IsLocallyMemSobolevAt`) exactly when `f` agrees, on
-some open neighbourhood `U ⊆ Ω` of `x`, with the value of an element of the weak-derivative Sobolev
-space `W^{k,p}(U)` (`Distribution.isLocallyMemSobolevAt_ofFun_iff_exists_wkp`). This is the local
-form of Calderón's theorem `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`, which
+Let $`f` be a real function, locally integrable on an open subset $`\Omega` of a finite-dimensional
+real inner product space $`E`, and let $`1 < p < \infty` and $`k` be a natural number. The
+distribution of $`f` is $`H^{k,p}` near a point $`x` ({name}`Distribution.IsLocallyMemSobolevAt`)
+exactly when $`f` agrees, on some open neighbourhood $`U \subseteq \Omega` of $`x`, with the value
+of an element of the weak-derivative Sobolev space $`W^{k,p}(U)`
+({forward}`Distribution.isLocallyMemSobolevAt_ofFun_iff_exists_wkp`). This is the local form of
+Calderón's theorem {name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`, which
 compares the two scales on the whole space.
 
-Over a compact set `K ⊆ Ω` the local pieces glue: the distribution of `f` is `H^{k,p}` near every
-point of `K` exactly when `f` agrees with an element of `W^{k,p}(U)` on a single open
-neighbourhood `U ⊆ Ω` of `K` (`Distribution.forall_isLocallyMemSobolevAt_ofFun_iff_exists_wkp`).
-For `p = 2` the same holds for the Fourier description `Distribution.IsLocallySobolevAt` of being
-`H^k` near a point (`Distribution.isLocallySobolevAt_ofFun_iff_exists_wkp`,
-`Distribution.forall_isLocallySobolevAt_ofFun_iff_exists_wkp`).
+Over a compact set $`K \subseteq \Omega` the local pieces glue: the distribution of $`f` is
+$`H^{k,p}` near every point of $`K` exactly when $`f` agrees with an element of $`W^{k,p}(U)` on a
+single open neighbourhood $`U \subseteq \Omega` of $`K`
+({forward}`Distribution.forall_isLocallyMemSobolevAt_ofFun_iff_exists_wkp`). For $`p = 2` the same
+holds for the Fourier description {name}`Distribution.IsLocallySobolevAt` of being $`H^k` near a
+point ({forward}`Distribution.isLocallySobolevAt_ofFun_iff_exists_wkp`,
+{forward}`Distribution.forall_isLocallySobolevAt_ofFun_iff_exists_wkp`).
 
 These are the chart-level statements through which Sobolev sections of a vector bundle, defined by
 weak derivatives of their chart readings, are compared with the Bessel-potential Sobolev spaces
@@ -40,19 +45,20 @@ images.
 
 ## The argument
 
-For a test function `φ`, the cut-off distribution `φ T` of the distribution `T` of `f` is the
-tempered distribution of the function `φ f` (`Distribution.cutoffTempered_ofFun_eq` in
-`TauCeti.Analysis.Distribution.TemperedDistribution.Cutoff`), and conversely an `Lᵖ` function with
-that tempered distribution is `φ f` almost everywhere
-(`Distribution.ae_eq_of_cutoffTempered_ofFun_eq`).
+For a test function $`\varphi`, the cut-off distribution $`\varphi T` of the distribution $`T` of
+$`f` is the tempered distribution of the function $`\varphi f`
+({name}`Distribution.cutoffTempered_ofFun_eq` in
+{module}`TauCeti.Analysis.Distribution.TemperedDistribution.Cutoff`), and conversely an $`L^p`
+function with that tempered distribution is $`\varphi f` almost everywhere
+({name}`Distribution.ae_eq_of_cutoffTempered_ofFun_eq`).
 
-* If `T` is `H^{k,p}` near `x`, take a real cutoff `χ` equal to one on an open neighbourhood `V`
-  of `x`. Then `χ T` lies in `H^{k,p} ⊆ Lᵖ`, so it is the tempered distribution of the `Lᵖ`
-  function `χ f`, and Calderón's theorem gives an element of `W^{k,p}(E)` with value `χ f`. Its
-  restriction to `V` has value `f`.
-* If `f` is the value of `w ∈ W^{k,p}(U)`, then for a real test function `χ` supported in `U` the
-  product `χ w` extended by zero lies in `W^{k,p}(E)`, so `χ f` lies in `H^{k,p}`. A complex test
-  function is split into its real and imaginary parts.
+* If $`T` is $`H^{k,p}` near $`x`, take a real cutoff $`\chi` equal to one on an open neighbourhood
+  $`V` of $`x`. Then $`\chi T` lies in $`H^{k,p} \subseteq L^p`, so it is the tempered distribution
+  of the $`L^p` function $`\chi f`, and Calderón's theorem gives an element of $`W^{k,p}(E)` with
+  value $`\chi f`. Its restriction to $`V` has value $`f`.
+* If $`f` is the value of $`w \in W^{k,p}(U)`, then for a real test function $`\chi` supported in
+  $`U` the product $`\chi w` extended by zero lies in $`W^{k,p}(E)`, so $`\chi f` lies in
+  $`H^{k,p}`. A complex test function is split into its real and imaginary parts.
 -/
 
 public section
@@ -69,8 +75,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {f : E → ℝ}
 
-/-- If `f` agrees on `U` with an element of `W^{k,p}(U)` and `χ` is a real test function supported
-in `U`, then `χ f` is an `Lᵖ` function in `H^{k,p}(E)`. -/
+/-- If {lean}`f` agrees on {lean}`U` with an element of $`W^{k,p}(U)` and {lean}`χ` is a real test
+function supported in {lean}`U`, then $`\chi f` is an $`L^p` function in $`H^{k,p}(E)`. -/
 theorem exists_memSobolev_mul_of_wkp (hp : 1 < p) (hp_top : p ≠ ⊤) {k : ℕ} {U : Opens E}
     {w : TauCeti.Wkp (volume : Measure E) U p k}
     (hw : (TauCeti.Wkp.value k w : E → ℝ) =ᵐ[volume.restrict U] f) {χ : E → ℝ}
@@ -94,10 +100,10 @@ theorem exists_memSobolev_mul_of_wkp (hp : 1 < p) (hp_top : p ≠ ⊤) {k : ℕ}
   · simp [indicator_of_mem hx, h₃ hx, h₄ hx]
   · simp [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport fun h ↦ hx (hχU h)]
 
-/-- **Local `W^{k,p}` regularity is local `H^{k,p}` regularity.** Let `1 < p < ∞` and let `f` be a
-real function locally integrable on `Ω`. The distribution of `f` is `H^{k,p}` near `x` exactly
-when `f` agrees, on some open neighbourhood `U ⊆ Ω` of `x`, with the value of an element of
-`W^{k,p}(U)`. -/
+/-- *Local $`W^{k,p}` regularity is local $`H^{k,p}` regularity.* Let $`1 < p < \infty` and let
+{lean}`f` be a real function locally integrable on {lean}`Ω`. The distribution of {lean}`f` is
+$`H^{k,p}` near {lean}`x` exactly when {lean}`f` agrees, on some open neighbourhood
+$`U \subseteq \Omega` of {lean}`x`, with the value of an element of $`W^{k,p}(U)`. -/
 theorem isLocallyMemSobolevAt_ofFun_iff_exists_wkp (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ)
     (hf : LocallyIntegrableOn f Ω) {x : E} :
     (ofFun Ω (fun y ↦ (f y : ℂ)) volume ⊤).IsLocallyMemSobolevAt k p x ↔
@@ -143,10 +149,10 @@ theorem isLocallyMemSobolevAt_ofFun_iff_exists_wkp (hp : 1 < p) (hp_top : p ≠ 
     rw [← postcompCLM_re_add_I_smul_im φ, cutoffTempered_add_cutoff, cutoffTempered_smul_cutoff]
     exact (hpart φr (hsupp reCLM)).add ((hpart φi (hsupp imCLM)).smul I)
 
-/-- **Local `W^{k,p}` regularity over a compact set.** Let `1 < p < ∞`, let `f` be a real function
-locally integrable on `Ω`, and let `K ⊆ Ω` be compact. The distribution of `f` is `H^{k,p}` near
-every point of `K` exactly when `f` agrees, on some open neighbourhood `U ⊆ Ω` of `K`, with the
-value of an element of `W^{k,p}(U)`. -/
+/-- *Local $`W^{k,p}` regularity over a compact set.* Let $`1 < p < \infty`, let {lean}`f` be a real
+function locally integrable on {lean}`Ω`, and let $`K \subseteq \Omega` be compact. The distribution
+of {lean}`f` is $`H^{k,p}` near every point of {lean}`K` exactly when {lean}`f` agrees, on some open
+neighbourhood $`U \subseteq \Omega` of {lean}`K`, with the value of an element of $`W^{k,p}(U)`. -/
 theorem forall_isLocallyMemSobolevAt_ofFun_iff_exists_wkp (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ)
     (hf : LocallyIntegrableOn f Ω) {K : Set E} (hK : IsCompact K) :
     (∀ x ∈ K, (ofFun Ω (fun y ↦ (f y : ℂ)) volume ⊤).IsLocallyMemSobolevAt k p x) ↔
@@ -184,10 +190,10 @@ theorem forall_isLocallyMemSobolevAt_ofFun_iff_exists_wkp (hp : 1 < p) (hp_top :
     exact (isLocallyMemSobolevAt_ofFun_iff_exists_wkp hp hp_top k hf).2
       ⟨U, hKU hx, hUΩ, w, hw⟩
 
-/-- **Local `W^{k,2}` regularity is local `H^k` regularity.** A real function `f` locally
-integrable on `Ω` has a distribution that is `H^k` near `x`, in the Fourier sense of
-`Distribution.IsLocallySobolevAt`, exactly when `f` agrees, on some open neighbourhood `U ⊆ Ω` of
-`x`, with the value of an element of `W^{k,2}(U)`. -/
+/-- *Local $`W^{k,2}` regularity is local $`H^k` regularity.* A real function {lean}`f` locally
+integrable on {lean}`Ω` has a distribution that is $`H^k` near {lean}`x`, in the Fourier sense of
+{name}`Distribution.IsLocallySobolevAt`, exactly when {lean}`f` agrees, on some open neighbourhood
+$`U \subseteq \Omega` of {lean}`x`, with the value of an element of $`W^{k,2}(U)`. -/
 theorem isLocallySobolevAt_ofFun_iff_exists_wkp (k : ℕ) (hf : LocallyIntegrableOn f Ω) {x : E} :
     (ofFun Ω (fun y ↦ (f y : ℂ)) volume ⊤).IsLocallySobolevAt k x ↔
       ∃ U : Opens E, x ∈ U ∧ (U : Set E) ⊆ Ω ∧ ∃ w : TauCeti.Wkp (volume : Measure E) U 2 k,
@@ -195,10 +201,10 @@ theorem isLocallySobolevAt_ofFun_iff_exists_wkp (k : ℕ) (hf : LocallyIntegrabl
   rw [← isLocallyMemSobolevAt_two_iff]
   exact isLocallyMemSobolevAt_ofFun_iff_exists_wkp ENNReal.one_lt_two ENNReal.ofNat_ne_top k hf
 
-/-- **Local `W^{k,2}` regularity over a compact set.** A real function `f` locally integrable on
-`Ω` has a distribution that is `H^k` near every point of a compact `K ⊆ Ω` exactly when `f`
-agrees, on some open neighbourhood `U ⊆ Ω` of `K`, with the value of an element of
-`W^{k,2}(U)`. -/
+/-- *Local $`W^{k,2}` regularity over a compact set.* A real function {lean}`f` locally integrable
+on {lean}`Ω` has a distribution that is $`H^k` near every point of a compact $`K \subseteq \Omega`
+exactly when {lean}`f` agrees, on some open neighbourhood $`U \subseteq \Omega` of {lean}`K`, with
+the value of an element of $`W^{k,2}(U)`. -/
 theorem forall_isLocallySobolevAt_ofFun_iff_exists_wkp (k : ℕ) (hf : LocallyIntegrableOn f Ω)
     {K : Set E} (hK : IsCompact K) :
     (∀ x ∈ K, (ofFun Ω (fun y ↦ (f y : ℂ)) volume ⊤).IsLocallySobolevAt k x) ↔

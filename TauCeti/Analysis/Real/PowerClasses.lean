@@ -10,24 +10,30 @@ public import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Algebra.Order.Ring.Units
 import TauCeti.GroupTheory.Index.NSmul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `n`-th power classes of `ℝ`
+# The $`n`-th power classes of $`\mathbb{R}`
 
-For `n ≠ 0`, the quotient `ℝˣ ⧸ (ℝˣ)ⁿ` has as many elements as there are `n`-th roots of unity in
-`ℝ`: one for odd `n`, two for even `n`. This is the local count at a real place of a number field.
+For $`n \ne 0`, the quotient $`\mathbb{R}^x / (\mathbb{R}^x)^n` has as many elements as there are
+$`n`-th roots of unity in $`\mathbb{R}`: one for odd $`n`, two for even $`n`. This is the local
+count at a real place of a number field.
 
 ## Main results
 
-* `TauCeti.card_powerClasses_real`: `#(ℝˣ ⧸ (ℝˣ)ⁿ) = #μ_n(ℝ)` for `n ≠ 0`.
+* {forward}`TauCeti.card_powerClasses_real`:
+  $`\#(\mathbb{R}^\times / (\mathbb{R}^\times)^n) = \#\mu_n(\mathbb{R})` for $`n \ne 0`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **The `n`-th power classes of `ℝ`.** For `n ≠ 0`, the quotient `ℝˣ ⧸ (ℝˣ)ⁿ` has as many
-elements as there are `n`-th roots of unity in `ℝ`: one for odd `n`, two for even `n`. -/
+/-- *The {lean}`n`-th power classes of $`\mathbb{R}`.* For $`n \ne 0`, the quotient
+$`\mathbb{R}^x / (\mathbb{R}^x)^n` has as many elements as there are {lean}`n`-th roots of unity in
+$`\mathbb{R}`: one for odd {lean}`n`, two for even {lean}`n`. -/
 theorem card_powerClasses_real {n : ℕ} (hn : n ≠ 0) :
     Nat.card (ℝˣ ⧸ (powMonoidHom n : ℝˣ →* ℝˣ).range) = Nat.card (rootsOfUnity n ℝ) := by
   -- Compare with the positive units, a subgroup of index two on which `x ↦ xⁿ` is bijective.

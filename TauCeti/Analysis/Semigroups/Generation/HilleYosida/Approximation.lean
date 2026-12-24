@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Analysis.Semigroups.Generation.Yosida.Basic
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded approximations for the Hille--Yosida theorem
 
-This file establishes the bounded stage of the exponent-zero, general-`M` Hille--Yosida
-construction. Suppose that the powers of an unbounded operator's resolvent at `lambda > 0` satisfy
+This file establishes the bounded stage of the exponent-zero, general-$`M` Hille--Yosida
+construction. Suppose that the powers of an unbounded operator's resolvent at $`\lambda > 0` satisfy
 
-`‖R(lambda, A) ^ n‖ ≤ M / lambda ^ n` for every `n ≥ 1`, with `1 ≤ M`.
+$`\|R(\lambda, A)^n\| \le M / \lambda^n` for every $`n \ge 1`, with $`1 \le M`.
 
-Then every power of the scaled resolvent `lambda R(lambda, A)` has norm at most `M`. Expanding the
-resolvent factor in
+Then every power of the scaled resolvent $`\lambda R(\lambda, A)` has norm at most $`M`. Expanding
+the resolvent factor in
 
-`exp (t A_lambda) = exp (-t lambda I) exp (t lambda² R(lambda, A))`
+$`\exp(t A_\lambda) = \exp(-t \lambda I) \exp(t \lambda^2 R(\lambda, A))`
 
-as a power series gives the uniform estimate `‖exp (t A_lambda)‖ ≤ M` for `t ≥ 0`. Consequently,
-the bounded-generator semigroup associated to every Yosida approximation has growth bound `(0,M)`.
-Unlike the contraction estimate in
-`TauCeti.Analysis.Semigroups.Generation.Yosida.Basic`, this argument uses the bounds on *all*
-resolvent powers; that distinction is exactly why the exponent-zero
-Hille--Yosida hypothesis for general `M` is stronger than a bound on the resolvent alone.
+as a power series gives the uniform estimate $`\|\exp(t A_\lambda)\| \le M` for $`t \ge 0`.
+Consequently, the bounded-generator semigroup associated to every Yosida approximation has growth
+bound $`(0,M)`. Unlike the contraction estimate in
+{module}`TauCeti.Analysis.Semigroups.Generation.Yosida.Basic`, this argument uses the bounds on
+_all_ resolvent powers; that distinction is exactly why the exponent-zero Hille--Yosida hypothesis
+for general $`M` is stronger than a bound on the resolvent alone.
 
 For the general Hille--Yosida generation theorem, these estimates must be combined with reduction
-from `(M, omega)` to exponent zero by shifting the operator, compact-time Cauchy convergence of the
-approximating semigroups, construction of their strong limit, and identification of its generator.
+from $`(M, \omega)` to exponent zero by shifting the operator, compact-time Cauchy convergence of
+the approximating semigroups, construction of their strong limit, and identification of its
+generator.
 
 ## Main results
 
-* `TauCeti.Semigroups.norm_smul_resolvent_pow_le`: the scaled resolvent powers are bounded by `M`.
-* `TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le`: every positive-time Yosida
-  exponential has norm at most `M`.
-* `TauCeti.Semigroups.ofBounded_yosidaApproximation_hasGrowthBound`: the corresponding bounded
-  semigroup has growth bound `(0,M)`.
+* {forward}`TauCeti.Semigroups.norm_smul_resolvent_pow_le`: the scaled resolvent powers are bounded
+  by $`M`.
+* {forward}`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le`: every positive-time Yosida
+  exponential has norm at most $`M`.
+* {forward}`TauCeti.Semigroups.ofBounded_yosidaApproximation_hasGrowthBound`: the corresponding
+  bounded semigroup has growth bound $`(0,M)`.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Theorem II.3.5;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Theorem II.3.5;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Chapter 1.
 -/
 
@@ -60,8 +65,8 @@ open NormedSpace
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
 omit [CompleteSpace X] in
-/-- The exponent-zero Hille--Yosida bounds on the powers of `R(lambda, A)` imply the uniform bound
-`‖(lambda R(lambda, A)) ^ n‖ ≤ M`, including at `n = 0` when `1 ≤ M`. -/
+/-- The exponent-zero Hille--Yosida bounds on the powers of $`R(\lambda, A)` imply the uniform bound
+$`\|(\lambda R(\lambda, A))^n\| \le M`, including at $`n = 0` when $`1 \le M`. -/
 theorem norm_smul_resolvent_pow_le {A : X →ₗ.[ℝ] X} {lambda M : ℝ} (hM : 1 ≤ M)
     (hlambda : 0 < lambda)
     (hpow : ∀ n : ℕ, 1 ≤ n →
@@ -104,8 +109,8 @@ private theorem norm_exp_smul_smul_resolvent_le {A : X →ₗ.[ℝ] X} {lambda M
   simpa only [Real.norm_of_nonneg hs] using
     TauCeti.norm_exp_smul_le_mul_exp_of_norm_pow_le (t * lambda) hB
 
-/-- Under the exponent-zero Hille--Yosida power bounds for general `M`, every positive-time
-Yosida approximation has norm at most `M`. -/
+/-- Under the exponent-zero Hille--Yosida power bounds for general {lean}`M`, every positive-time
+Yosida approximation has norm at most {lean}`M`. -/
 theorem norm_exp_smul_yosidaApproximation_le {A : X →ₗ.[ℝ] X} {lambda M t : ℝ}
     (hM : 1 ≤ M) (hlambda : 0 < lambda) (ht : 0 ≤ t)
     (hpow : ∀ n : ℕ, 1 ≤ n →
@@ -126,7 +131,7 @@ theorem norm_exp_smul_yosidaApproximation_le {A : X →ₗ.[ℝ] X} {lambda M t 
     _ = M := by rw [← Real.exp_add]; simp
 
 /-- The bounded-generator semigroup associated to an exponent-zero Hille--Yosida approximation
-has the uniform growth bound `(0, M)`. -/
+has the uniform growth bound $`(0, M)`. -/
 theorem ofBounded_yosidaApproximation_hasGrowthBound {A : X →ₗ.[ℝ] X} {lambda M : ℝ}
     (hM : 1 ≤ M) (hlambda : 0 < lambda)
     (hpow : ∀ n : ℕ, 1 ≤ n →

@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Analysis.Semigroups.Resolvent.Identity
 public import Mathlib.Topology.Algebra.Module.LinearPMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closedness of semigroup generators
 
 This file proves that the infinitesimal generator of a strongly continuous semigroup on a real
-Banach space is a closed `LinearPMap`. The proof uses the Laplace-transform resolvent: for any
+Banach space is a closed {name}`LinearPMap`. The proof uses the Laplace-transform resolvent: for any
 parameter above a growth exponent, the generator graph is the equalizer
 
-`R(lambda) (lambda x - y) = x`.
+$`R(\lambda)(\lambda x - y) = x`.
 
 The forward implication is the resolvent left-inverse identity on the generator domain. The
 reverse implication uses that the resolvent maps into the domain and is a right inverse to
-`lambda I - A`. Since the resolvent is bounded, the equalizer is closed.
+$`\operatorname{lambda}(I) - A`. Since the resolvent is bounded, the equalizer is closed.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.mem_generator_graph_iff_resolvent_eq`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.mem_generator_graph_iff_resolvent_eq`:
   membership in the generator graph is characterized by one resolvent equation.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.isClosed_generator`: the generator of every
-  strongly continuous semigroup is closed.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.isClosed_generator`: the generator of
+  every strongly continuous semigroup is closed.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Proposition II.1.4.
 -/
 
@@ -44,8 +47,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 
 namespace StronglyContinuousSemigroup
 
-/-- A pair `(x, y)` belongs to the graph of the generator precisely when applying an admissible
-resolvent to `lambda x - y` recovers `x`.
+/-- A pair $`(x, y)` belongs to the graph of the generator precisely when applying an admissible
+resolvent to $`\operatorname{lambda}(x) - y` recovers $`x`.
 
 This characterization presents the graph as the equalizer of two continuous maps and is also a
 convenient elimination rule when a resolvent equation is easier to establish than domain

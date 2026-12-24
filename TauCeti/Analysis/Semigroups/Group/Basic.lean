@@ -6,54 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Semigroups.GrowthBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly continuous one-parameter groups
 
-A **C₀-group** on a real normed space `X` is a family `U : ℝ → X →L[ℝ] X` indexed by *all* of `ℝ`
-with `U 0 = 1`, `U (s + t) = U s ∘ U t`, and `t ↦ U t x` continuous at `0`. It is not reached by
-the C₀-semigroup API: the two-sided law makes every `U t` invertible, with inverse `U (-t)`, and
-forces the orbits to be continuous on the whole line rather than only on `[0, ∞)`. The unitary
-group `e^{itH}` of a Schrödinger evolution is the motivating example.
+A *C₀-group* on a real normed space $`X` is a family $`U` of continuous $`\mathbb{R}`-linear
+operators on $`X` indexed by _all_ of $`\mathbb{R}` with $`U(0) = 1`, $`U (s + t) = U s \circ U t`,
+and $`t \mapsto U t x` continuous at $`0`. It is not reached by the C₀-semigroup API: the two-sided
+law makes every $`U(t)` invertible, with inverse $`U(-t)`, and forces the orbits to be continuous on
+the whole line rather than only on $`[0, \infty)`. The unitary group $`e^{itH}` of a Schrödinger
+evolution is the motivating example.
 
 This file sets up the object and the two ways of viewing it through the existing
-`StronglyContinuousSemigroup` theory:
+{forward_lean (ns := TauCeti.Semigroups.StronglyContinuousGroup.HasGrowthBound)}`StronglyContinuousSemigroup`
+theory:
 
-* the **forward semigroup** `U.toSemigroup`, the restriction of `U` to `[0, ∞)`;
-* the **time reversal** `U.reflect`, the C₀-group `t ↦ U (-t)`, whose forward semigroup is the
-  backward half of `U`.
+* the *forward semigroup* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.toSemigroup` of $`U`,
+  the restriction of $`U` to $`[0, \infty)`;
+* the *time reversal* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.reflect` of $`U`, the
+  C₀-group $`t \mapsto U (-t)`, whose forward semigroup is the backward half of $`U`.
 
 The growth bound is obtained by applying semigroup results to both halves. The generator API in
-`TauCeti.Analysis.Semigroups.Group.Generator`, including generator uniqueness, similarly uses
-`U.reflect` for the backward half.
+{module -checked}`TauCeti.Analysis.Semigroups.Group.Generator`, including generator uniqueness,
+similarly uses {forward}`TauCeti.Semigroups.StronglyContinuousGroup.reflect` of $`U` for the
+backward half.
 
 ## Main definitions
 
-* `TauCeti.Semigroups.StronglyContinuousGroup`: the C₀-group structure.
-* `TauCeti.Semigroups.StronglyContinuousGroup.toContinuousLinearEquiv`: `U t` as a continuous
-  linear equivalence, with inverse `U (-t)`.
-* `TauCeti.Semigroups.StronglyContinuousGroup.reflect`: the time-reversed group `t ↦ U (-t)`.
-* `TauCeti.Semigroups.StronglyContinuousGroup.toSemigroup`: the forward C₀-semigroup.
-* `TauCeti.Semigroups.StronglyContinuousGroup.HasGrowthBound`: the two-sided growth bound
-  `‖U t‖ ≤ M * exp (ω * |t|)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup`: the C₀-group structure.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.toContinuousLinearEquiv`: $`U(t)` as a
+  continuous linear equivalence, with inverse $`U(-t)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.reflect`: the time-reversed group
+  $`t \mapsto U (-t)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.toSemigroup`: the forward C₀-semigroup.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.HasGrowthBound`: the two-sided growth bound
+  $`\|U(t)\| \le M \exp(\omega |t|)`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.continuous_orbit`: the orbits of a C₀-group are
-  continuous on all of `ℝ`, not merely at `0`.
-* `TauCeti.Semigroups.StronglyContinuousGroup.existsGrowthBound`: every C₀-group has a finite
-  two-sided exponential growth bound.
-* `TauCeti.Semigroups.StronglyContinuousGroup.isometry_of_forall_norm_le_one`: a C₀-group that
-  contracts in both time directions is a group of isometries.
-* `TauCeti.Semigroups.StronglyContinuousGroup.tendsto_apply`: joint strong continuity
-  `U (f i) (g i) → U r z`, at every real time and without a sign restriction.
-* `TauCeti.Semigroups.StronglyContinuousGroup.continuous_uncurry`: joint strong continuity as
-  continuity of `(t, x) ↦ U t x` on `ℝ × X`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.continuous_orbit`: the orbits of a C₀-group
+  are continuous on all of $`\mathbb{R}`, not merely at $`0`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.existsGrowthBound`: every C₀-group has a
+  finite two-sided exponential growth bound.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.isometry_of_forall_norm_le_one`: a C₀-group
+  that contracts in both time directions is a group of isometries.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.tendsto_apply`: joint strong continuity
+  $`U(f(i))(g(i)) \to U(r)(z)`, at every real time and without a sign restriction.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.continuous_uncurry`: joint strong continuity
+  as continuity of $`(t, x) \mapsto U t x` on $`\mathbb{R} \times X`.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section II.3.11;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section II.3.11;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Section 1.6.
 -/
 
@@ -70,17 +78,19 @@ variable (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-- A strongly continuous one-parameter group (C₀-group) on a real normed space.
 
-The family is indexed by all of `ℝ`; the axioms are `U 0 = Id`, `U (s + t) = U s ∘ U t` at every
-pair of real times, and strong continuity at `0`. Completeness is imposed separately on results
-that require it, such as `existsGrowthBound`. -/
+The family is indexed by all of $`\mathbb{R}`; the axioms are $`U(0) = \operatorname{Id}`,
+$`U (s + t) = U s \circ U t` at every pair of real times, and strong continuity at $`0`.
+Completeness is imposed separately on results that require it, such as
+{forward (full := TauCeti.Semigroups.StronglyContinuousGroup.existsGrowthBound)}`existsGrowthBound`.
+-/
 structure StronglyContinuousGroup where
-  /-- The group operator at time `t : ℝ`. -/
+  /-- The group operator at time $`t : \mathbb{R}`. -/
   toFun : ℝ → X →L[ℝ] X
-  /-- `U 0 = Id`. -/
+  /-- $`U(0) = \operatorname{Id}`. -/
   map_zero' : toFun 0 = ContinuousLinearMap.id ℝ X
-  /-- `U (s + t) = U s ∘ U t`, at every pair of real times. -/
+  /-- $`U (s + t) = U s \circ U t`, at every pair of real times. -/
   map_add' : ∀ s t : ℝ, toFun (s + t) = (toFun s).comp (toFun t)
-  /-- Strong continuity at `0`. -/
+  /-- Strong continuity at $`0`. -/
   continuousAt_zero' : ∀ x : X, ContinuousAt (fun t : ℝ => toFun t x) 0
 
 variable {X}
@@ -99,12 +109,12 @@ instance instFunLike : FunLike (StronglyContinuousGroup X) ℝ (X →L[ℝ] X) w
 theorem ext {U V : StronglyContinuousGroup X} (h : ∀ t, U t = V t) : U = V :=
   DFunLike.ext _ _ h
 
-/-- The group operator at time `0` is the identity. -/
+/-- The group operator at time $`0` is the identity. -/
 @[simp]
 theorem map_zero (U : StronglyContinuousGroup X) : U 0 = ContinuousLinearMap.id ℝ X :=
   U.map_zero'
 
-/-- Pointwise form of `StronglyContinuousGroup.map_zero`. -/
+/-- Pointwise form of {name}`StronglyContinuousGroup.map_zero`. -/
 theorem map_zero_apply (U : StronglyContinuousGroup X) (x : X) : U 0 x = x := by
   rw [U.map_zero]
   rfl
@@ -114,7 +124,7 @@ theorem map_zero_apply (U : StronglyContinuousGroup X) (x : X) : U 0 x = x := by
 theorem map_add (U : StronglyContinuousGroup X) (s t : ℝ) : U (s + t) = (U s).comp (U t) :=
   U.map_add' s t
 
-/-- Pointwise form of `StronglyContinuousGroup.map_add`. -/
+/-- Pointwise form of {name}`StronglyContinuousGroup.map_add`. -/
 theorem map_add_apply (U : StronglyContinuousGroup X) (s t : ℝ) (x : X) :
     U (s + t) x = U s (U t x) := by
   rw [U.map_add]
@@ -127,20 +137,20 @@ theorem map_comm (U : StronglyContinuousGroup X) (s t : ℝ) (x : X) :
 
 /-! ## Invertibility -/
 
-/-- `U (-t)` is a left inverse of `U t`. -/
+/-- {lean}`U (-t)` is a left inverse of {lean}`U t`. -/
 @[simp]
 theorem map_neg_apply_map_apply (U : StronglyContinuousGroup X) (t : ℝ) (x : X) :
     U (-t) (U t x) = x := by
   rw [← U.map_add_apply, neg_add_cancel, U.map_zero_apply]
 
-/-- `U (-t)` is a right inverse of `U t`. -/
+/-- {lean}`U (-t)` is a right inverse of {lean}`U t`. -/
 @[simp]
 theorem map_apply_map_neg_apply (U : StronglyContinuousGroup X) (t : ℝ) (x : X) :
     U t (U (-t) x) = x := by
   rw [← U.map_add_apply, add_neg_cancel, U.map_zero_apply]
 
-/-- The group operator at time `t`, packaged as a continuous linear equivalence whose inverse is
-the operator at time `-t`. -/
+/-- The group operator at time {lean}`t`, packaged as a continuous linear equivalence whose inverse
+is the operator at time $`-t`. -/
 def toContinuousLinearEquiv (U : StronglyContinuousGroup X) (t : ℝ) : X ≃L[ℝ] X :=
   ContinuousLinearEquiv.ofContinuousLinearMap (U t) (U (-t))
     (ContinuousLinearMap.ext (U.map_apply_map_neg_apply t))
@@ -164,8 +174,8 @@ theorem bijective (U : StronglyContinuousGroup X) (t : ℝ) : Function.Bijective
 
 /-! ## Strong continuity on the whole line -/
 
-/-- **The orbits of a C₀-group are continuous on all of `ℝ`.** The two-sided group law turns the
-increment at `t₀` into an increment at `0`, where continuity is assumed. -/
+/-- *The orbits of a C₀-group are continuous on all of $`\mathbb{R}`.* The two-sided group law turns
+the increment at $`t_0` into an increment at $`0`, where continuity is assumed. -/
 theorem continuous_orbit (U : StronglyContinuousGroup X) (x : X) :
     Continuous fun t : ℝ => U t x := by
   rw [continuous_iff_continuousAt]
@@ -183,7 +193,7 @@ theorem continuous_orbit (U : StronglyContinuousGroup X) (x : X) :
 
 /-! ## Time reversal and the forward semigroup -/
 
-/-- The time-reversed C₀-group `t ↦ U (-t)`. -/
+/-- The time-reversed C₀-group $`t \mapsto U (-t)`. -/
 def reflect (U : StronglyContinuousGroup X) : StronglyContinuousGroup X where
   toFun t := U (-t)
   map_zero' := by rw [neg_zero, U.map_zero]
@@ -201,7 +211,7 @@ theorem reflect_reflect (U : StronglyContinuousGroup X) : U.reflect.reflect = U 
   ext t
   rw [reflect_apply, reflect_apply, neg_neg]
 
-/-- The forward C₀-semigroup of a C₀-group: the restriction of `U` to nonnegative times. -/
+/-- The forward C₀-semigroup of a C₀-group: the restriction of {lean}`U` to nonnegative times. -/
 def toSemigroup (U : StronglyContinuousGroup X) : StronglyContinuousSemigroup X where
   toFun t := U t
   map_zero' := by rw [NNReal.coe_zero, U.map_zero]
@@ -222,11 +232,11 @@ theorem toSemigroup_realOperator_of_nonneg (U : StronglyContinuousGroup X) {t : 
     U.toSemigroup.realOperator t = U t := by
   rw [StronglyContinuousSemigroup.realOperator_def, toSemigroup_apply, Real.coe_toNNReal t ht]
 
-/-- At a nonnegative real time the reversed group's forward semigroup runs `U` backwards.
+/-- At a nonnegative real time the reversed group's forward semigroup runs {lean}`U` backwards.
 
-Not a `simp` lemma: `simp` already reaches this form through
-`toSemigroup_realOperator_of_nonneg` and `reflect_apply`, so tagging it duplicates a rule
-`simp` derives anyway. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` already reaches this form through
+{name}`toSemigroup_realOperator_of_nonneg` and {name}`reflect_apply`, so tagging it duplicates a
+rule {tactic}`simp` derives anyway. -/
 theorem reflect_toSemigroup_realOperator_of_nonneg
     (U : StronglyContinuousGroup X) {t : ℝ} (ht : 0 ≤ t) :
     U.reflect.toSemigroup.realOperator t = U (-t) := by
@@ -248,9 +258,9 @@ theorem toSemigroup_injective : Function.Injective (toSemigroup (X := X)) := by
 
 /-! ## Two-sided growth bounds -/
 
-/-- A C₀-group has exponential growth bound `(ω, M)`, with `M ≥ 1`, if `‖U t‖ ≤ M e^{ω |t|}` at
-every real time. The absolute value is what distinguishes this from the semigroup bound: a
-C₀-group grows at most exponentially in *both* time directions. -/
+/-- A C₀-group has exponential growth bound $`(\omega, M)`, with $`M \ge 1`, if
+$`\|U t\| \le M e^{\omega |t|}` at every real time. The absolute value is what distinguishes this
+from the semigroup bound: a C₀-group grows at most exponentially in _both_ time directions. -/
 def HasGrowthBound (U : StronglyContinuousGroup X) (ω M : ℝ) : Prop :=
   1 ≤ M ∧ ∀ t : ℝ, ‖U t‖ ≤ M * Real.exp (ω * |t|)
 
@@ -318,7 +328,7 @@ theorem hasGrowthBound_of_toSemigroup {U : StronglyContinuousGroup X} {ω M : �
       abs_of_nonneg hnt]
     exact hrev.bound (-t) hnt
 
-/-- Growth bound `(0, 1)` is exactly contractivity at every real time. -/
+/-- Growth bound $`(0, 1)` is exactly contractivity at every real time. -/
 theorem hasGrowthBound_zero_one_iff (U : StronglyContinuousGroup X) :
     U.HasGrowthBound 0 1 ↔ ∀ t : ℝ, ‖U t‖ ≤ 1 := by
   refine ⟨fun hb t => by simpa using hb.bound t, fun h => hasGrowthBound_of_bound le_rfl ?_⟩
@@ -327,9 +337,9 @@ theorem hasGrowthBound_zero_one_iff (U : StronglyContinuousGroup X) :
 
 /-! ## Contraction groups are groups of isometries -/
 
-/-- **A C₀-group that contracts in both time directions preserves norms.** A strict contraction
-at time `t` would have to be undone by an expansion at time `-t`, which contractivity forbids.
-This is the norm preservation behind unitary groups such as `e^{itH}`. -/
+/-- *A C₀-group that contracts in both time directions preserves norms.* A strict contraction at
+time {lean}`t` would have to be undone by an expansion at time $`-t`, which contractivity forbids.
+This is the norm preservation behind unitary groups such as $`e^{itH}`. -/
 theorem norm_map_apply_eq_of_norm_le_one (U : StronglyContinuousGroup X) (t : ℝ)
     (ht : ‖U t‖ ≤ 1) (ht' : ‖U (-t)‖ ≤ 1) (x : X) : ‖U t x‖ = ‖x‖ := by
   have key (s : ℝ) (hs : ‖U s‖ ≤ 1) (y : X) : ‖U s y‖ ≤ ‖y‖ :=
@@ -345,7 +355,7 @@ theorem isometry_of_forall_norm_le_one (U : StronglyContinuousGroup X)
 
 variable [CompleteSpace X]
 
-/-- **Every C₀-group has a finite two-sided exponential growth bound.** The forward and backward
+/-- *Every C₀-group has a finite two-sided exponential growth bound.* The forward and backward
 halves are C₀-semigroups, so each has a growth bound; taking the larger exponent and the larger
 constant covers both time directions at once. -/
 theorem existsGrowthBound (U : StronglyContinuousGroup X) :
@@ -356,11 +366,11 @@ theorem existsGrowthBound (U : StronglyContinuousGroup X) :
     (hb₁.mono (le_max_left ω₁ ω₂) (le_max_left M₁ M₂))
     (hb₂.mono (le_max_right ω₁ ω₂) (le_max_right M₁ M₂))⟩
 
-/-- **Joint strong continuity of a C₀-group**: if `f i → r` and `g i → z`, then
-`U (f i) (g i) → U r z`.
+/-- *Joint strong continuity of a C₀-group*: if $`f i \to r` and $`g i \to z`, then
+$`U(f(i))(g(i)) \to U(r)(z)`.
 
 This is the two-sided counterpart of
-`TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_realOperator_apply`, and needs no sign
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_realOperator_apply`, and needs no sign
 hypothesis on the times: the group has a growth bound valid on the whole line, which supplies
 the uniform operator bound that strong continuity alone does not. -/
 theorem tendsto_apply {ι : Type*} {l : Filter ι} (U : StronglyContinuousGroup X) {f : ι → ℝ}
@@ -382,10 +392,11 @@ theorem tendsto_apply {ι : Type*} {l : Filter ι} (U : StronglyContinuousGroup 
     ((U.continuous_orbit z).tendsto r).comp hf
   exact ContinuousLinearMap.tendsto_apply_of_eventually_norm_le hbound h2 hg
 
-/-- Joint strong continuity of a C₀-group as continuity of the map `(t, x) ↦ U t x` on `ℝ × X`.
+/-- Joint strong continuity of a C₀-group as continuity of the map $`(t, x) \mapsto U t x` on
+$`\mathbb{R} \times X`.
 
 This is the two-sided counterpart of
-`TauCeti.Semigroups.StronglyContinuousSemigroup.continuous_realOperator_uncurry`. -/
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.continuous_realOperator_uncurry`. -/
 theorem continuous_uncurry (U : StronglyContinuousGroup X) :
     Continuous fun p : ℝ × X => U p.1 p.2 :=
   continuous_iff_continuousAt.2 fun _ =>

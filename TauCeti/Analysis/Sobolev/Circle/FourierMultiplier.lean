@@ -10,90 +10,102 @@ public import TauCeti.Analysis.Fredholm.FiniteRank
 public import TauCeti.Analysis.Sobolev.Circle.Laurent
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier multipliers on the circle Sobolev spaces and their elliptic theory
 
-A translation-invariant operator on the circle multiplies the `n`-th Fourier coefficient by a
-number `p n`. A constant-coefficient differential operator `∑ⱼ cⱼ ∂ʲ` of order `m` on the circle
-`AddCircle T` is of this form, with the polynomial symbol `p n = ∑ⱼ cⱼ (2πin/T) ʲ`. This file
-develops the elliptic theory of such operators on the Fourier-coefficient Sobolev spaces `H^s` of
-`TauCeti/Analysis/Sobolev/Circle/Basic.lean`. It is the model case, on the simplest compact
-manifold, of the regularity and Fredholm theory of elliptic operators on compact bases.
+A translation-invariant operator on the circle multiplies the $`n`-th Fourier coefficient by a
+number $`p(n)`. A constant-coefficient differential operator $`\sum_j c_j \partial^j` of order $`m`
+on the circle {name}`AddCircle` of period $`T` is of this form, with the polynomial symbol
+$`p(n) = \sum_j c_j (2\pi i n/T)^j`. This file develops the elliptic theory of such operators on the
+Fourier-coefficient Sobolev spaces $`H^s` of {module}`TauCeti.Analysis.Sobolev.Circle.Basic`. It is
+the model case, on the simplest compact manifold, of the regularity and Fredholm theory of elliptic
+operators on compact bases.
 
-A sequence `p : ℤ → ℂ` is a *symbol of order `m`* when `p =O[cofinite] weight m`, that is
-`‖p n‖ ≤ C (1 + |n|) ^ m`; it is *elliptic of order `m`* when moreover `weight m =O[cofinite] p`,
-that is `p =Θ[cofinite] weight m`. A symbol of order `m` gives a bounded operator
-`P : H^t → H^s` for `s + m ≤ t` (`TauCeti.CircleSobolev.fourierMultiplier`). For an elliptic
-symbol of order `m` and `s + m = t`:
+A sequence $`p : \mathbb{Z} \to \mathbb{C}` is a _symbol of order $`m`_ when
+$`p = O(\operatorname{weight}(m))` along the cofinite filter, that is $`\|p n\| \le C (1 + |n|)^m`;
+it is _elliptic of order $`m`_ when moreover $`\operatorname{weight}(m) = O(p)` along the cofinite
+filter, that is $`p = \Theta(\operatorname{weight}(m))` along the cofinite filter. A symbol of order
+$`m` gives a bounded operator $`P : H^t \to H^s` for $`s + m \le t`
+({forward}`TauCeti.CircleSobolev.fourierMultiplier`). For an elliptic symbol of order $`m` and
+$`s + m = t`:
 
-* `P` has a **two-sided parametrix** `G`, the multiplier with the symbol `n ↦ (p n)⁻¹` of order
-  `-m`, with `P G = 1 - Π` and `G P = 1 - Π`, where `Π` is the projection onto the finitely many
-  Fourier modes at which `p` vanishes (the frequency projection `TauCeti.CircleSobolev.indicator`);
-* **elliptic regularity**: if the formal series with coefficients `p n • c n` lies in `H^s`, then
-  `c` is the coefficient sequence of an element of `H^(s + m)`, for any sequence `c`; in particular
-  every solution of `P a = 0` lies in every `H^u`;
-* the **kernel** is the subspace `supported` on the zero modes of `p`, and the **range** and the
-  orthogonal complement of the kernel are the subspace supported off those modes: `P a = b` is
-  solvable exactly when the finitely many coefficients of `b` at those modes vanish;
-* `P` is **Fredholm of index zero** when `E` is finite-dimensional;
-* the **elliptic estimate** `‖a‖_{H^t} ≤ C (‖P a‖_{H^s} + ‖a‖_{H^r})` holds for every `r ≤ t`;
-  on the elements supported off the zero modes of `p`, which form the orthogonal complement of the
-  kernel, the lower-order term can be dropped, and when `P` has a nonzero kernel it cannot be
-  dropped on all of `H^t`.
+* $`P` has a *two-sided parametrix* $`G`, the multiplier with the symbol $`n \mapsto (p n)^{-1}` of
+  order $`-m`, with $`P G = 1 - \Pi` and $`G P = 1 - \Pi`, where $`\Pi` is the projection onto the
+  finitely many Fourier modes at which $`p` vanishes (the frequency projection
+  {name}`TauCeti.CircleSobolev.indicator`);
+* *elliptic regularity*: if the formal series with coefficients $`p n \cdot c n` lies in $`H^s`,
+  then $`c` is the coefficient sequence of an element of $`H^{s + m}`, for any sequence $`c`; in
+  particular every solution of $`P a = 0` lies in every $`H^u`;
+* the *kernel* is the subspace {forward_lean (ns := TauCeti.CircleSobolev)}`supported` on the zero
+  modes of $`p`, and the *range* and the orthogonal complement of the kernel are the subspace
+  supported off those modes: $`P a = b` is solvable exactly when the finitely many coefficients of
+  $`b` at those modes vanish;
+* $`P` is *Fredholm of index zero* when $`E` is finite-dimensional;
+* the *elliptic estimate* $`\|a\|_{H^t} \le C (\|P a\|_{H^s} + \|a\|_{H^r})` holds for every
+  $`r \le t`; on the elements supported off the zero modes of $`p`, which form the orthogonal
+  complement of the kernel, the lower-order term can be dropped, and when $`P` has a nonzero kernel
+  it cannot be dropped on all of $`H^t`.
 
-Compactness is decided by the symbol alone. For finite-dimensional nonzero `E` and any symbol `p`
-of order `m` with `s + m ≤ t`, the multiplier `P : H^t → H^s` is **compact exactly when
-`p = o((1 + |n|) ^ (t - s))`**. This is the model case of the characterization of compact
-pseudodifferential operators on a compact manifold: at the critical order `s + m = t` the compact
-multipliers of order `m` are those whose symbol is negligible against `(1 + |n|) ^ m`, every
-multiplier of order `m < t - s` is compact, and an elliptic multiplier, such as the identity, is
-never compact at the critical order. For instance, the multiplier `(1 + n²) ^ (-1/2)`, which is
-`(1 - ∂²) ^ (-1/2)` on the circle of length `2π`, is compact `H^s → H^s`.
+Compactness is decided by the symbol alone. For finite-dimensional nonzero $`E` and any symbol $`p`
+of order $`m` with $`s + m \le t`, the multiplier $`P : H^t \to H^s` is *compact exactly when
+$`p = o((1 + |n|)^{t - s})`*. This is the model case of the characterization of compact
+pseudodifferential operators on a compact manifold: at the critical order $`s + m = t` the compact
+multipliers of order $`m` are those whose symbol is negligible against $`(1 + |n|)^m`, every
+multiplier of order $`m < t - s` is compact, and an elliptic multiplier, such as the identity, is
+never compact at the critical order. For instance, the multiplier $`(1 + n^2)^{-1/2}`, which is
+$`(1 - \partial^2)^{-1/2}` on the circle of length $`2\pi`, is compact $`H^s \to H^s`.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.fourierMultiplier p hp h`: the multiplier `H^t → H^s` with symbol `p`
-  of order `m`, for `s + m ≤ t`.
-* `TauCeti.CircleSobolev.fourierMultiplierEquiv`: for an elliptic symbol without zeros, the
-  multiplier as an isomorphism `H^t ≃ H^s`, `s + m = t`.
+* {forward}`TauCeti.CircleSobolev.fourierMultiplier`: the multiplier $`H^t \to H^s` with symbol $`p`
+  of order $`m`, for $`s + m \le t`.
+* {forward}`TauCeti.CircleSobolev.fourierMultiplierEquiv`: for an elliptic symbol without zeros, the
+  multiplier as an isomorphism $`H^t \simeq H^s`, $`s + m = t`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.fourierMultiplier_fourierMultiplier_inv`,
-  `TauCeti.CircleSobolev.fourierMultiplier_inv_fourierMultiplier`: the parametrix identities.
-* `TauCeti.CircleSobolev.exists_coeff_eq_of_coeff_eq_smul`: elliptic regularity.
-* `TauCeti.CircleSobolev.ker_fourierMultiplier`, `TauCeti.CircleSobolev.range_fourierMultiplier`,
-  `TauCeti.CircleSobolev.orthogonal_ker_fourierMultiplier`: kernel, range and the orthogonal
-  complement of the kernel.
-* `TauCeti.CircleSobolev.isFredholm_fourierMultiplier`,
-  `TauCeti.CircleSobolev.index_fourierMultiplier_eq_zero`: the Fredholm property and the index.
-* `TauCeti.CircleSobolev.exists_norm_le_add`: the elliptic estimate with a lower-order term.
-* `TauCeti.CircleSobolev.exists_norm_le_of_mem_supported_compl`,
-  `TauCeti.CircleSobolev.exists_norm_le_of_mem_orthogonal_ker`: the estimate without it on the
-  elements supported off the zero modes, that is on the orthogonal complement of the kernel, and
-  `TauCeti.CircleSobolev.not_exists_norm_le_of_eq_zero`: its failure on a nonzero kernel.
-* `TauCeti.CircleSobolev.isCompactOperator_fourierMultiplier_iff`: a multiplier `H^t → H^s` is
-  compact if and only if its symbol is `o((1 + |n|) ^ (t - s))`.
-* `TauCeti.CircleSobolev.isCompactOperator_fourierMultiplier_of_lt`: multipliers of order
-  `m < t - s` are compact `H^t → H^s`, and
-  `TauCeti.CircleSobolev.isCompactOperator_fourierMultiplier_one_add_sq_rpow`: in particular the
-  multipliers `(1 + n²) ^ r`, of order `2 * r` by
-  `TauCeti.CircleSobolev.isTheta_one_add_sq_rpow` (the case `c = 1` of the bound
-  `TauCeti.CircleSobolev.isTheta_one_add_mul_sq_rpow` for `(1 + (c n)²) ^ r`, `c ≠ 0`), are
-  compact `H^t → H^s` for `s + 2 * r < t`, and so on `H^s` for `r < 0`.
-* `TauCeti.CircleSobolev.not_isCompactOperator_fourierMultiplier`: elliptic multipliers are not
-  compact at the critical order.
+* {forward}`TauCeti.CircleSobolev.fourierMultiplier_fourierMultiplier_inv`,
+  {forward}`TauCeti.CircleSobolev.fourierMultiplier_inv_fourierMultiplier`: the parametrix
+  identities.
+* {forward}`TauCeti.CircleSobolev.exists_coeff_eq_of_coeff_eq_smul`: elliptic regularity.
+* {forward}`TauCeti.CircleSobolev.ker_fourierMultiplier`,
+  {forward}`TauCeti.CircleSobolev.range_fourierMultiplier`,
+  {forward}`TauCeti.CircleSobolev.orthogonal_ker_fourierMultiplier`: kernel, range and the
+  orthogonal complement of the kernel.
+* {forward}`TauCeti.CircleSobolev.isFredholm_fourierMultiplier`,
+  {forward}`TauCeti.CircleSobolev.index_fourierMultiplier_eq_zero`: the Fredholm property and the
+  index.
+* {forward}`TauCeti.CircleSobolev.exists_norm_le_add`: the elliptic estimate with a lower-order
+  term.
+* {forward}`TauCeti.CircleSobolev.exists_norm_le_of_mem_supported_compl`,
+  {forward}`TauCeti.CircleSobolev.exists_norm_le_of_mem_orthogonal_ker`: the estimate without it on
+  the elements supported off the zero modes, that is on the orthogonal complement of the kernel, and
+  {forward}`TauCeti.CircleSobolev.not_exists_norm_le_of_eq_zero`: its failure on a nonzero kernel.
+* {forward}`TauCeti.CircleSobolev.isCompactOperator_fourierMultiplier_iff`: a multiplier
+  $`H^t \to H^s` is compact if and only if its symbol is $`o((1 + |n|)^{t - s})`.
+* {forward}`TauCeti.CircleSobolev.isCompactOperator_fourierMultiplier_of_lt`: multipliers of order
+  $`m < t - s` are compact $`H^t \to H^s`, and
+  {forward}`TauCeti.CircleSobolev.isCompactOperator_fourierMultiplier_one_add_sq_rpow`: in
+  particular the multipliers $`(1 + n^2)^r`, of order $`2 \cdot r` by
+  {forward}`TauCeti.CircleSobolev.isTheta_one_add_sq_rpow` (the case $`c = 1` of the bound
+  {forward}`TauCeti.CircleSobolev.isTheta_one_add_mul_sq_rpow` for $`(1 + (c n)^2)^r`, $`c \ne 0`),
+  are compact $`H^t \to H^s` for $`s + 2 \cdot r < t`, and so on $`H^s` for $`r < 0`.
+* {forward}`TauCeti.CircleSobolev.not_isCompactOperator_fourierMultiplier`: elliptic multipliers are
+  not compact at the critical order.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, Chapter 3 (Sobolev spaces on the torus via
+* M. E. Taylor, _Partial Differential Equations I_, Chapter 3 (Sobolev spaces on the torus via
   Fourier series) and Chapter 5, §1 (elliptic regularity and Fredholm properties).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.1)–(4.11) (parametrices and elliptic regularity).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators I*, Ann. of Math. 87 (1968),
-  (5.2) (on a compact manifold, the operators of order `m` with vanishing principal symbol are the
-  compact ones `H^s → H^{s - m}`).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators I_, Ann. of Math. 87 (1968),
+  (5.2) (on a compact manifold, the operators of order $`m` with vanishing principal symbol are the
+  compact ones $`H^s \to H^{s - m}`).
 -/
 
 public section
@@ -111,7 +123,8 @@ variable {s t r m m' : ℝ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ 
 
 /-! ### Symbols -/
 
-/-- A symbol of order `m` is bounded by a fixed multiple of `(1 + |n|) ^ m` at every frequency. -/
+/-- A symbol of order {lean}`m` is bounded by a fixed multiple of $`(1 + |n|)^m` at every frequency.
+-/
 private theorem exists_forall_norm_le_of_isBigO (hp : p =O[cofinite] weight m) :
     ∃ C, 0 ≤ C ∧ ∀ n, ‖p n‖ ≤ C * weight m n := by
   obtain ⟨C, hC⟩ := (isBigO_cofinite_iff fun n hn ↦ absurd hn (weight_pos m n).ne').1 hp
@@ -119,7 +132,7 @@ private theorem exists_forall_norm_le_of_isBigO (hp : p =O[cofinite] weight m) :
   rw [norm_weight]
   exact mul_le_mul_of_nonneg_right (le_max_left _ _) (weight_nonneg m n)
 
-/-- An elliptic symbol of order `m` is bounded below by a fixed multiple of `(1 + |n|) ^ m` at
+/-- An elliptic symbol of order {lean}`m` is bounded below by a fixed multiple of $`(1 + |n|)^m` at
 every frequency where it does not vanish. -/
 private theorem exists_pos_forall_le_norm_of_isBigO (he : weight m =O[cofinite] p) :
     ∃ c, 0 < c ∧ ∀ n, p n ≠ 0 → c * weight m n ≤ ‖p n‖ := by
@@ -137,8 +150,8 @@ theorem finite_setOf_eq_zero (he : weight m =O[cofinite] p) : {n | p n = 0}.Fini
     exact (weight_pos m n).not_ge hn
   simpa using Filter.eventually_cofinite.1 h
 
-/-- The inverse `n ↦ (p n)⁻¹` of an elliptic symbol of order `m`, which is `0` where `p`
-vanishes, is a symbol of order `-m`. -/
+/-- The inverse $`n \mapsto (p n)^{-1}` of an elliptic symbol of order {lean}`m`, which is $`0`
+where {lean}`p` vanishes, is a symbol of order $`-m`. -/
 theorem isBigO_inv (he : weight m =O[cofinite] p) :
     (fun n ↦ (p n)⁻¹) =O[cofinite] weight (-m) := by
   have h := he.inv_rev (Eventually.of_forall fun n hn ↦ absurd hn (weight_pos m n).ne')
@@ -151,8 +164,8 @@ theorem isBigO_of_forall_notMem_eq_zero {F : Finset ℤ} (hF : ∀ n ∉ F, q n 
   IsBigO.of_bound 0 (F.finite_toSet.eventually_cofinite_notMem.mono fun n hn ↦ by
     simp [hF n hn])
 
-/-- The weights are ordered asymptotically: `(1 + |n|) ^ r` is negligible against
-`(1 + |n|) ^ r'` for `r < r'`. -/
+/-- The weights are ordered asymptotically: $`(1 + |n|)^r` is negligible against
+$`(1 + |n|)^{r'}` for $`r < r'`. -/
 theorem isLittleO_weight_of_lt {r r' : ℝ} (h : r < r') : weight r =o[cofinite] weight r' := by
   have hlim : Tendsto (weight (r - r')) cofinite (𝓝 0) := by
     have habs : Tendsto (fun n : ℤ ↦ 1 + |(n : ℝ)|) cofinite atTop :=
@@ -166,9 +179,9 @@ theorem isLittleO_weight_of_lt {r r' : ℝ} (h : r < r') : weight r =o[cofinite]
   rw [heq]
   simpa using ((isLittleO_one_iff ℝ).2 hlim).mul_isBigO (isBigO_refl (weight r') cofinite)
 
-/-- For `c ≠ 0`, the symbol `(1 + (c n)²) ^ r` is elliptic of order `2 * r`: on the integers
-`1 + (c n)²` is comparable to `1 + n²`, and `(1 + |n|) ^ 2 ≤ 2 * (1 + n²)` and
-`1 + n² ≤ (1 + |n|) ^ 2`. -/
+/-- For $`c \ne 0`, the symbol $`(1 + (c n)^2)^r` is elliptic of order $`2 \cdot r`: on the integers
+$`1 + (c n)^2` is comparable to $`1 + n^2`, and $`(1 + |n|)^2 \le 2 \cdot (1 + n^2)` and
+$`1 + n^2 \le (1 + |n|)^2`. -/
 theorem isTheta_one_add_mul_sq_rpow {c : ℝ} (hc : c ≠ 0) (r : ℝ) :
     (fun n : ℤ ↦ (((1 + (c * n) ^ 2) ^ r : ℝ) : ℂ)) =Θ[cofinite] weight (2 * r) := by
   have h1 : (fun n : ℤ ↦ 1 + (c * n) ^ 2) =Θ[cofinite] fun n : ℤ ↦ 1 + (n : ℝ) ^ 2 := by
@@ -191,15 +204,15 @@ theorem isTheta_one_add_mul_sq_rpow {c : ℝ} (hc : c ≠ 0) (r : ℝ) :
   · exact (Complex.norm_real _).trans (Real.norm_eq_abs _)
   · rw [weight_def, Real.rpow_mul (by positivity)]
 
-/-- The symbol `(1 + n²) ^ r` is elliptic of order `2 * r`. -/
+/-- The symbol $`(1 + n^2)^r` is elliptic of order $`2 \cdot r`. -/
 theorem isTheta_one_add_sq_rpow (r : ℝ) :
     (fun n : ℤ ↦ (((1 + (n : ℝ) ^ 2) ^ r : ℝ) : ℂ)) =Θ[cofinite] weight (2 * r) := by
   simpa using isTheta_one_add_mul_sq_rpow one_ne_zero r
 
 /-! ### The multiplier -/
 
-/-- A symbol of order `m` costs `m` orders of regularity: for `s + m ≤ t` there is `C` with
-`(1 + |n|) ^ s ‖p n‖ ≤ C (1 + |n|) ^ t` at every frequency. -/
+/-- A symbol of order {lean}`m` costs {lean}`m` orders of regularity: for $`s + m \le t` there is
+$`C` with $`(1 + |n|)^s \|p n\| \le C (1 + |n|)^t` at every frequency. -/
 private theorem exists_weight_mul_norm_le (hp : p =O[cofinite] weight m) (h : s + m ≤ t) :
     ∃ C, ∀ n, weight s n * ‖p n‖ ≤ C * weight t n := by
   obtain ⟨C, hC0, hC⟩ := exists_forall_norm_le_of_isBigO hp
@@ -209,9 +222,10 @@ private theorem exists_weight_mul_norm_le (hp : p =O[cofinite] weight m) (h : s 
     _ = C * weight (s + m) n := by rw [weight_add]; ring
     _ ≤ C * weight t n := mul_le_mul_of_nonneg_left (weight_le_weight h n) hC0
 
-/-- The Fourier multiplier with symbol `p` of order `m`, as a bounded operator `H^t → H^s` for
-`s + m ≤ t`: it multiplies the `n`-th Fourier coefficient by `p n`. It is
-`CircleSobolev.fourierMultiplierOfBound` with a bound chosen from `p =O[cofinite] weight m`. -/
+/-- The Fourier multiplier with symbol {lean}`p` of order {lean}`m`, as a bounded operator
+$`H^t \to H^s` for $`s + m \le t`: it multiplies the $`n`-th Fourier coefficient by $`p(n)`. It is
+{name}`CircleSobolev.fourierMultiplierOfBound` with a bound chosen from
+{lean}`p =O[cofinite] weight m`. -/
 def fourierMultiplier (p : ℤ → ℂ) (hp : p =O[cofinite] weight m) (h : s + m ≤ t) :
     CircleSobolev t E →L[ℂ] CircleSobolev s E :=
   fourierMultiplierOfBound p (exists_weight_mul_norm_le hp h).choose_spec
@@ -247,8 +261,9 @@ theorem fourierMultiplier_comp_fourierMultiplier {u m'' : ℝ} (hq : q =O[cofini
       (fourierMultiplier (fun n ↦ q n * p n) hqp h : CircleSobolev u E →L[ℂ] _) :=
   ContinuousLinearMap.ext fun a ↦ CircleSobolev.ext (funext fun n ↦ by simp [mul_smul])
 
-/-- A multiplier whose symbol vanishes outside a finite set `F` is the finite sum of the rank
-`dim E` operators `q n • single n ∘ coeff n`, `n ∈ F`. -/
+/-- A multiplier whose symbol vanishes outside a finite set {lean}`F` is the finite sum of the rank
+$`\dim E` operators $`q(n) \cdot \operatorname{single}(n) \circ \operatorname{coeff}(n)`,
+$`n \in F`. -/
 theorem fourierMultiplier_eq_sum (hq : q =O[cofinite] weight m) (h : s + m ≤ t) {F : Finset ℤ}
     (hF : ∀ n ∉ F, q n = 0) :
     fourierMultiplier q hq h =
@@ -262,7 +277,7 @@ theorem fourierMultiplier_eq_sum (hq : q =O[cofinite] weight m) (h : s + m ≤ t
   · intro hk
     simp [hF k hk]
 
-/-- A multiplier whose symbol vanishes outside a finite set has finite rank when `E` is
+/-- A multiplier whose symbol vanishes outside a finite set has finite rank when {lean}`E` is
 finite-dimensional. -/
 theorem hasFiniteRange_fourierMultiplier [FiniteDimensional ℂ E] (hq : q =O[cofinite] weight m)
     (h : s + m ≤ t) {F : Finset ℤ} (hF : ∀ n ∉ F, q n = 0) :
@@ -274,8 +289,8 @@ theorem hasFiniteRange_fourierMultiplier [FiniteDimensional ℂ E] (hq : q =O[co
   rw [ContinuousLinearMap.toLinearMap_smul, ContinuousLinearMap.toLinearMap_comp]
   exact (LinearMap.HasFiniteRange.of_finite_dom.comp_right _).smul _
 
-/-- An elliptic symbol of order `m` without zeros gives an isomorphism `H^t ≃ H^s` for
-`s + m = t`, whose inverse is the multiplier with the inverse symbol. -/
+/-- An elliptic symbol of order {lean}`m` without zeros gives an isomorphism $`H^t \simeq H^s` for
+$`s + m = t`, whose inverse is the multiplier with the inverse symbol. -/
 def fourierMultiplierEquiv (hp : p =Θ[cofinite] weight m) (hz : ∀ n, p n ≠ 0) (h : s + m = t) :
     CircleSobolev t E ≃L[ℂ] CircleSobolev s E :=
   ContinuousLinearEquiv.ofContinuousLinearMap (fourierMultiplier p hp.1 h.le)
@@ -316,7 +331,7 @@ theorem fourierMultiplierEquiv_symm_apply (hp : p =Θ[cofinite] weight m) (hz : 
 
 /-! ### Projections onto Fourier modes -/
 
-/-- The frequency projection onto finitely many Fourier modes has finite rank when `E` is
+/-- The frequency projection onto finitely many Fourier modes has finite rank when {lean}`E` is
 finite-dimensional. -/
 theorem hasFiniteRange_indicator [FiniteDimensional ℂ E] {S : Set ℤ} (hS : S.Finite) :
     (indicator S : CircleSobolev s E →L[ℂ] CircleSobolev s E).toLinearMap.HasFiniteRange := by
@@ -330,10 +345,10 @@ theorem hasFiniteRange_indicator [FiniteDimensional ℂ E] {S : Set ℤ} (hS : S
 
 /-! ### The parametrix -/
 
-/-- **The parametrix identity** `P G = 1 - Π`. For an elliptic symbol `p` of order `m`, the
-multiplier `G` with the inverse symbol `n ↦ (p n)⁻¹` of order `-m` is a right inverse of the
-multiplier `P` with symbol `p` up to the projection `Π` onto the finitely many Fourier modes where
-`p` vanishes. -/
+/-- *The parametrix identity* $`P G = 1 - \Pi`. For an elliptic symbol {lean}`p` of order {lean}`m`,
+the multiplier $`G` with the inverse symbol $`n \mapsto (p n)^{-1}` of order $`-m` is a right
+inverse of the multiplier $`P` with symbol {lean}`p` up to the projection $`\Pi` onto the finitely
+many Fourier modes where {lean}`p` vanishes. -/
 theorem fourierMultiplier_fourierMultiplier_inv (hp : p =Θ[cofinite] weight m) (h : s + m = t)
     (b : CircleSobolev s E) :
     fourierMultiplier p hp.1 h.le
@@ -344,8 +359,8 @@ theorem fourierMultiplier_fourierMultiplier_inv (hp : p =Θ[cofinite] weight m) 
     · simp [hn]
     · simp [hn, smul_smul])
 
-/-- **The parametrix identity** `G P = 1 - Π`: the multiplier with the inverse symbol is a left
-inverse of `P` up to the projection onto the modes where `p` vanishes. -/
+/-- *The parametrix identity* $`G P = 1 - \Pi`: the multiplier with the inverse symbol is a left
+inverse of $`P` up to the projection onto the modes where {lean}`p` vanishes. -/
 theorem fourierMultiplier_inv_fourierMultiplier (hp : p =Θ[cofinite] weight m) (h : s + m = t)
     (a : CircleSobolev t E) :
     fourierMultiplier (fun n ↦ (p n)⁻¹) (isBigO_inv hp.2) (show t + -m ≤ s by linarith)
@@ -373,9 +388,9 @@ theorem ker_fourierMultiplier (hp : p =O[cofinite] weight m) (h : s + m ≤ t) :
     · simp [hn]
     · simp [mem_supported'.1 ha n hn]
 
-/-- **Solvability.** For an elliptic symbol `p` of order `m` and `s + m = t`, the equation
-`P a = b` has a solution `a ∈ H^t` exactly when the Fourier coefficients of `b ∈ H^s` vanish at
-the finitely many frequencies where `p` vanishes. -/
+/-- *Solvability.* For an elliptic symbol {lean}`p` of order {lean}`m` and $`s + m = t`, the
+equation $`P a = b` has a solution $`a \in H^t` exactly when the Fourier coefficients of
+$`b \in H^s` vanish at the finitely many frequencies where {lean}`p` vanishes. -/
 theorem range_fourierMultiplier (hp : p =Θ[cofinite] weight m) (h : s + m = t) :
     (fourierMultiplier p hp.1 h.le : CircleSobolev t E →L[ℂ] CircleSobolev s E).range =
       supported s E {n | p n = 0}ᶜ := by
@@ -387,10 +402,10 @@ theorem range_fourierMultiplier (hp : p =Θ[cofinite] weight m) (h : s + m = t) 
     simp [hn]
   · rw [indicator_eq_zero_iff.2 hb, sub_zero]
 
-/-- **Elliptic regularity.** Let `p` be elliptic of order `m`. If the formal Fourier series with
-coefficients `p n • c n` is an element of `H^s`, then `c` is the coefficient sequence of an
-element of `H^t`, `t = s + m`. No regularity of `c` is assumed, so this applies to every
-distribution on the circle. -/
+/-- *Elliptic regularity.* Let {lean}`p` be elliptic of order {lean}`m`. If the formal Fourier
+series with coefficients $`p n \cdot c n` is an element of $`H^s`, then {lean}`c` is the coefficient
+sequence of an element of $`H^t`, $`t = s + m`. No regularity of {lean}`c` is assumed, so this
+applies to every distribution on the circle. -/
 theorem exists_coeff_eq_of_coeff_eq_smul (he : weight m =O[cofinite] p) (h : s + m = t)
     {c : ℤ → E} (b : CircleSobolev s E) (hb : ∀ n, b.coeff n = p n • c n) :
     ∃ a : CircleSobolev t E, a.coeff = c := by
@@ -409,7 +424,7 @@ theorem exists_coeff_eq_of_coeff_eq_smul (he : weight m =O[cofinite] p) (h : s +
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), ← mul_pow]
   exact pow_le_pow_left₀ (mul_nonneg (weight_nonneg _ n) (norm_nonneg _)) hle 2
 
-/-- Solutions of an elliptic equation `P a = 0` are smooth: they lie in every `H^u`. -/
+/-- Solutions of an elliptic equation $`P a = 0` are smooth: they lie in every $`H^u`. -/
 theorem exists_coeff_eq_of_fourierMultiplier_eq_zero (hp : p =Θ[cofinite] weight m)
     (h : s + m ≤ t) {a : CircleSobolev t E} (ha : fourierMultiplier p hp.1 h a = 0) (u : ℝ) :
     ∃ b : CircleSobolev u E, b.coeff = a.coeff :=
@@ -419,9 +434,9 @@ theorem exists_coeff_eq_of_fourierMultiplier_eq_zero (hp : p =Θ[cofinite] weigh
 
 /-! ### Estimates -/
 
-/-- **The lower bound off the zero modes.** For an elliptic symbol `p` of order `m` and
-`s + m = t`, there is `C` with `‖a - Π a‖_{H^t} ≤ C ‖P a‖_{H^s}` for every `a ∈ H^t`, where `Π` is
-the projection onto the Fourier modes at which `p` vanishes. -/
+/-- *The lower bound off the zero modes.* For an elliptic symbol {lean}`p` of order {lean}`m` and
+$`s + m = t`, there is $`C` with $`\|a - \Pi a\|_{H^t} \le C \|P a\|_{H^s}` for every $`a \in H^t`,
+where $`\Pi` is the projection onto the Fourier modes at which {lean}`p` vanishes. -/
 theorem exists_norm_sub_indicator_le (hp : p =Θ[cofinite] weight m) (h : s + m = t) :
     ∃ C, ∀ a : CircleSobolev t E,
       ‖a - indicator {n | p n = 0} a‖ ≤ C * ‖fourierMultiplier p hp.1 h.le a‖ := by
@@ -438,7 +453,7 @@ theorem exists_norm_sub_indicator_le (hp : p =Θ[cofinite] weight m) (h : s + m 
             (inv_nonneg.2 hc.le)
       _ = c⁻¹ * (weight s n * (‖p n‖ * ‖a.coeff n‖)) := by ring
 
-/-- The projection onto finitely many Fourier modes is bounded from `H^r` to `H^t`. -/
+/-- The projection onto finitely many Fourier modes is bounded from $`H^r` to $`H^t`. -/
 private theorem exists_norm_indicator_le {S : Set ℤ} (hS : S.Finite) (hr : r ≤ t) :
     ∃ K, 0 ≤ K ∧ ∀ a : CircleSobolev t E, ‖indicator S a‖ ≤ K * ‖inclusion hr a‖ := by
   obtain ⟨K, hK⟩ := (hS.image (weight (t - r))).bddAbove
@@ -451,8 +466,9 @@ private theorem exists_norm_indicator_le {S : Set ℤ} (hS : S.Finite) (hr : r �
     exact mul_le_mul_of_nonneg_right ((hK ⟨n, hn, rfl⟩).trans (le_max_left _ _)) h0
   · simpa [hn] using mul_nonneg (le_max_right K 0) h0
 
-/-- **The elliptic estimate.** For an elliptic symbol `p` of order `m`, `s + m = t` and any
-`r ≤ t`, there is `C` with `‖a‖_{H^t} ≤ C (‖P a‖_{H^s} + ‖a‖_{H^r})` for every `a ∈ H^t`. -/
+/-- *The elliptic estimate.* For an elliptic symbol {lean}`p` of order {lean}`m`, $`s + m = t` and
+any $`r \le t`, there is $`C` with $`\|a\|_{H^t} \le C (\|P a\|_{H^s} + \|a\|_{H^r})` for every
+$`a \in H^t`. -/
 theorem exists_norm_le_add (hp : p =Θ[cofinite] weight m) (h : s + m = t) (hr : r ≤ t) :
     ∃ C, ∀ a : CircleSobolev t E,
       ‖a‖ ≤ C * (‖fourierMultiplier p hp.1 h.le a‖ + ‖inclusion hr a‖) := by
@@ -468,9 +484,9 @@ theorem exists_norm_le_add (hp : p =Θ[cofinite] weight m) (h : s + m = t) (hr :
         exacts [le_max_left _ _, le_max_right _ _]
     _ = _ := by ring
 
-/-- Without kernel orthogonality the lower-order term cannot be dropped: if `p` vanishes at some
-frequency `n₀`, then no estimate `‖a‖_{H^t} ≤ C ‖P a‖_{H^s}` holds on all of `H^t`, since the
-nonzero Fourier monomials at `n₀` lie in the kernel. -/
+/-- Without kernel orthogonality the lower-order term cannot be dropped: if {lean}`p` vanishes at
+some frequency {lean}`n₀`, then no estimate $`\|a\|_{H^t} \le C \|P a\|_{H^s}` holds on all of
+$`H^t`, since the nonzero Fourier monomials at {lean}`n₀` lie in the kernel. -/
 theorem not_exists_norm_le_of_eq_zero [Nontrivial E] (hp : p =O[cofinite] weight m)
     (h : s + m ≤ t) {n₀ : ℤ} (hn₀ : p n₀ = 0) :
     ¬ ∃ C, ∀ a : CircleSobolev t E, ‖a‖ ≤ C * ‖fourierMultiplier p hp h a‖ := by
@@ -480,9 +496,9 @@ theorem not_exists_norm_le_of_eq_zero [Nontrivial E] (hp : p =O[cofinite] weight
   rw [fourierMultiplier_single, hn₀, zero_smul, map_zero, norm_zero, mul_zero, norm_single] at h₀
   exact (mul_pos (weight_pos t n₀) (norm_pos_iff.2 hx)).not_ge h₀
 
-/-- **The estimate off the zero modes.** For an elliptic symbol `p` of order `m` and
-`s + m = t`, the lower-order term of `exists_norm_le_add` can be dropped on the elements whose
-Fourier coefficients vanish at every frequency where `p` vanishes. -/
+/-- *The estimate off the zero modes.* For an elliptic symbol {lean}`p` of order {lean}`m` and
+$`s + m = t`, the lower-order term of {name}`exists_norm_le_add` can be dropped on the elements
+whose Fourier coefficients vanish at every frequency where {lean}`p` vanishes. -/
 theorem exists_norm_le_of_mem_supported_compl (hp : p =Θ[cofinite] weight m) (h : s + m = t) :
     ∃ C, ∀ a ∈ supported t E {n | p n = 0}ᶜ, ‖a‖ ≤ C * ‖fourierMultiplier p hp.1 h.le a‖ := by
   obtain ⟨C, hC⟩ := exists_norm_sub_indicator_le (E := E) hp h
@@ -501,9 +517,9 @@ theorem orthogonal_ker_fourierMultiplier (hp : p =O[cofinite] weight m) (h : s +
       supported t F {n | p n = 0}ᶜ := by
   rw [ker_fourierMultiplier, orthogonal_supported]
 
-/-- **The estimate on the orthogonal complement of the kernel.** For an elliptic symbol `p` of
-order `m` and `s + m = t`, the lower-order term of `exists_norm_le_add` can be dropped on the
-orthogonal complement of the kernel of `P`. -/
+/-- *The estimate on the orthogonal complement of the kernel.* For an elliptic symbol {lean}`p` of
+order {lean}`m` and $`s + m = t`, the lower-order term of {name}`exists_norm_le_add` can be dropped
+on the orthogonal complement of the kernel of $`P`. -/
 theorem exists_norm_le_of_mem_orthogonal_ker (hp : p =Θ[cofinite] weight m) (h : s + m = t) :
     ∃ C, ∀ a ∈ (fourierMultiplier p hp.1 h.le : CircleSobolev t F →L[ℂ] CircleSobolev s F).kerᗮ,
       ‖a‖ ≤ C * ‖fourierMultiplier p hp.1 h.le a‖ := by
@@ -514,7 +530,7 @@ end Inner
 
 /-! ### Fredholm property -/
 
-/-- An elliptic symbol with its finitely many zeros replaced by `1` is still elliptic. -/
+/-- An elliptic symbol with its finitely many zeros replaced by $`1` is still elliptic. -/
 private theorem isTheta_add_indicator (hp : p =Θ[cofinite] weight m) :
     (fun n ↦ p n + {n | p n = 0}.indicator 1 n) =Θ[cofinite] weight m := by
   have heq : p =ᶠ[cofinite] fun n ↦ p n + {n | p n = 0}.indicator 1 n :=
@@ -538,15 +554,15 @@ private theorem fourierMultiplier_eq_sub (hp : p =Θ[cofinite] weight m) (h : s 
     by_cases hn : p n = 0 <;> simp [hn])
 
 /-- Composing with the frequency projection onto the zeros of an elliptic symbol gives a
-finite-rank operator when `E` is finite-dimensional. -/
+finite-rank operator when {lean}`E` is finite-dimensional. -/
 private theorem hasFiniteRange_neg_comp_indicator [FiniteDimensional ℂ E]
     (hp : p =Θ[cofinite] weight m) (f : CircleSobolev t E →L[ℂ] CircleSobolev s E) :
     (-f.comp (indicator {n | p n = 0})).toLinearMap.HasFiniteRange := by
   rw [ContinuousLinearMap.toLinearMap_neg, ContinuousLinearMap.toLinearMap_comp]
   exact ((hasFiniteRange_indicator (finite_setOf_eq_zero hp.2)).comp_left _).neg
 
-/-- A Fourier multiplier with an elliptic symbol of order `m` is a Fredholm operator
-`H^t → H^s`, `s + m = t`, when `E` is finite-dimensional. -/
+/-- A Fourier multiplier with an elliptic symbol of order {lean}`m` is a Fredholm operator
+$`H^t \to H^s`, $`s + m = t`, when {lean}`E` is finite-dimensional. -/
 theorem isFredholm_fourierMultiplier [FiniteDimensional ℂ E] (hp : p =Θ[cofinite] weight m)
     (h : s + m = t) :
     (fourierMultiplier p hp.1 h.le : CircleSobolev t E →L[ℂ] CircleSobolev s E).IsFredholm := by
@@ -565,8 +581,8 @@ theorem index_fourierMultiplier_eq_zero [FiniteDimensional ℂ E] (hp : p =Θ[co
 
 /-! ### Compactness -/
 
-/-- A Fourier multiplier `H^t → H^s` whose symbol is negligible against `(1 + |n|) ^ (t - s)` is
-compact when `E` is finite-dimensional. -/
+/-- A Fourier multiplier $`H^t \to H^s` whose symbol is negligible against $`(1 + |n|)^{t - s}` is
+compact when {lean}`E` is finite-dimensional. -/
 theorem isCompactOperator_fourierMultiplier [FiniteDimensional ℂ E]
     (hp : p =O[cofinite] weight m) (h : s + m ≤ t) (ho : p =o[cofinite] weight (t - s)) :
     IsCompactOperator (fourierMultiplier p hp h : CircleSobolev t E →L[ℂ] CircleSobolev s E) := by
@@ -602,8 +618,8 @@ theorem isCompactOperator_fourierMultiplier [FiniteDimensional ℂ E]
       _ = ε / 2 * ((weight s n * weight (t - s) n) * ‖a.coeff n‖) := by ring
       _ = ε / 2 * (weight t n * ‖a.coeff n‖) := by rw [← weight_add, add_sub_cancel]
 
-/-- A compact Fourier multiplier `H^t → H^s` has a symbol negligible against
-`(1 + |n|) ^ (t - s)`, for any nonzero `E`. -/
+/-- A compact Fourier multiplier $`H^t \to H^s` has a symbol negligible against
+$`(1 + |n|)^{t - s}`, for any nonzero {lean}`E`. -/
 theorem isLittleO_of_isCompactOperator_fourierMultiplier [Nontrivial E]
     (hp : p =O[cofinite] weight m) (h : s + m ≤ t)
     (hc : IsCompactOperator
@@ -647,17 +663,17 @@ theorem isLittleO_of_isCompactOperator_fourierMultiplier [Nontrivial E]
         ring
     _ ≤ ‖a‖ := hle
 
-/-- **Compact Fourier multipliers.** For finite-dimensional nonzero `E`, a Fourier multiplier
-`H^t → H^s` with symbol `p` is compact if and only if `p` is negligible against
-`(1 + |n|) ^ (t - s)`. At the critical order `s + m = t`, a multiplier of order `m` is thus
-compact exactly when its symbol is `o((1 + |n|) ^ m)`. -/
+/-- *Compact Fourier multipliers.* For finite-dimensional nonzero {lean}`E`, a Fourier multiplier
+$`H^t \to H^s` with symbol {lean}`p` is compact if and only if {lean}`p` is negligible against
+$`(1 + |n|)^{t - s}`. At the critical order $`s + m = t`, a multiplier of order {lean}`m` is thus
+compact exactly when its symbol is $`o((1 + |n|)^m)`. -/
 theorem isCompactOperator_fourierMultiplier_iff [FiniteDimensional ℂ E] [Nontrivial E]
     (hp : p =O[cofinite] weight m) (h : s + m ≤ t) :
     IsCompactOperator (fourierMultiplier p hp h : CircleSobolev t E →L[ℂ] CircleSobolev s E) ↔
       p =o[cofinite] weight (t - s) :=
   ⟨isLittleO_of_isCompactOperator_fourierMultiplier hp h, isCompactOperator_fourierMultiplier hp h⟩
 
-/-- A Fourier multiplier `H^t → H^s` of order `m < t - s` is compact when `E` is
+/-- A Fourier multiplier $`H^t \to H^s` of order $`m < t - s` is compact when {lean}`E` is
 finite-dimensional. -/
 theorem isCompactOperator_fourierMultiplier_of_lt [FiniteDimensional ℂ E]
     (hp : p =O[cofinite] weight m) (h : s + m < t) :
@@ -666,9 +682,9 @@ theorem isCompactOperator_fourierMultiplier_of_lt [FiniteDimensional ℂ E]
   isCompactOperator_fourierMultiplier hp h.le <|
     hp.trans_isLittleO (isLittleO_weight_of_lt (by linarith))
 
-/-- A Fourier multiplier with an elliptic symbol of order `m` is never compact `H^t → H^s` at the
-critical order `s + m = t`, for nonzero `E`. For instance, the identity of `H^s` is the multiplier
-with the constant symbol `1`, elliptic of order `0`. -/
+/-- A Fourier multiplier with an elliptic symbol of order {lean}`m` is never compact $`H^t \to H^s`
+at the critical order $`s + m = t`, for nonzero {lean}`E`. For instance, the identity of $`H^s` is
+the multiplier with the constant symbol $`1`, elliptic of order $`0`. -/
 theorem not_isCompactOperator_fourierMultiplier [Nontrivial E] (hp : p =Θ[cofinite] weight m)
     (h : s + m = t) :
     ¬IsCompactOperator
@@ -679,11 +695,11 @@ theorem not_isCompactOperator_fourierMultiplier [Nontrivial E] (hp : p =Θ[cofin
   refine isLittleO_irrefl' ?_ (hp.2.trans_isLittleO ho)
   exact Frequently.of_forall fun n ↦ by simp [(weight_pos m n).ne']
 
-/-- The Fourier multiplier `(1 + n²) ^ r` of order `2 * r` is compact `H^t → H^s` whenever
-`s + 2 * r < t` and `E` is finite-dimensional. In particular, for `r < 0` it is compact
-`H^s → H^s`; for `r = -1/2` this is the operator `(1 - ∂²) ^ (-1/2)` on the circle of length `2π`.
-By contrast the identity, the multiplier with symbol `1`, is not compact
-(`TauCeti.CircleSobolev.not_isCompactOperator_fourierMultiplier`). -/
+/-- The Fourier multiplier $`(1 + n^2)^r` of order $`2 \cdot r` is compact $`H^t \to H^s` whenever
+$`s + 2 \cdot r < t` and {lean}`E` is finite-dimensional. In particular, for $`r < 0` it is compact
+$`H^s \to H^s`; for $`r = -1/2` this is the operator $`(1 - \partial^2)^{-1/2}` on the circle of
+length $`2\pi`. By contrast the identity, the multiplier with symbol $`1`, is not compact
+({name}`TauCeti.CircleSobolev.not_isCompactOperator_fourierMultiplier`). -/
 theorem isCompactOperator_fourierMultiplier_one_add_sq_rpow [FiniteDimensional ℂ E] {r : ℝ}
     (h : s + 2 * r < t) :
     IsCompactOperator (fourierMultiplier _ (isTheta_one_add_sq_rpow r).1 h.le :

@@ -10,24 +10,27 @@ public import TauCeti.Analysis.Semigroups.Resolvent.Basic
 import Mathlib.Analysis.Normed.Algebra.Spectrum
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Resolvent of a bounded generator
 
 This file identifies the Laplace-transform resolvent of the uniformly continuous semigroup
-`t ↦ exp (tA)` with the Neumann series for `λI - A`.  For `‖A‖ < λ`, the series
+$`t \mapsto \exp(tA)` with the Neumann series for $`\lambda I - A`. For $`\|A\| < \lambda`, the
+series
 
-`λ⁻¹ ∑' n, (λ⁻¹ A)ⁿ`
+$`\lambda^{-1} \sum_{n} (\lambda^{-1} A)^n`
 
-converges in the Banach algebra of bounded operators and is a two-sided inverse of `λI - A`.
+converges in the Banach algebra of bounded operators and is a two-sided inverse of $`\lambda I - A`.
 The general semigroup resolvent is already a right inverse, so the two operators agree.  This
 connects the integral construction to Mathlib's Banach-algebra resolvent.
 
-The Neumann formula uses Mathlib's `spectrum.units_smul_resolvent_self` and
-`geom_series_eq_inverse`.
+The Neumann formula uses Mathlib's {name}`spectrum.units_smul_resolvent_self` and
+{name}`geom_series_eq_inverse`.
 
 ## References
 
-See Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section I.3.
+See Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section I.3.
 -/
 
 public section
@@ -42,8 +45,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 
 namespace StronglyContinuousSemigroup
 
-/-- For `λ > ‖A‖`, the Laplace-transform resolvent of `t ↦ exp (tA)` agrees with
-Mathlib's Banach-algebra resolvent of `A`. -/
+/-- For $`\lambda > \|A\|`, the Laplace-transform resolvent of $`t \mapsto \exp(tA)` agrees with
+Mathlib's Banach-algebra resolvent of {lean}`A`. -/
 theorem ofBounded_resolvent_eq_resolvent (A : X →L[ℝ] X) {lambda : ℝ} (hlambda : ‖A‖ < lambda) :
     (ofBounded A).resolvent (ofBounded_hasGrowthBound A) lambda hlambda =
       _root_.resolvent A lambda := by
@@ -63,8 +66,8 @@ theorem ofBounded_resolvent_eq_resolvent (A : X →L[ℝ] X) {lambda : ℝ} (hla
       using hmem.unit.inv_val)
     hright).symm
 
-/-- For `λ > ‖A‖`, the Laplace-transform resolvent of `t ↦ exp (tA)` is the Neumann series
-`λ⁻¹ ∑' n, (λ⁻¹ A)ⁿ`. -/
+/-- For $`\lambda > \|A\|`, the Laplace-transform resolvent of $`t \mapsto \exp(tA)` is the Neumann
+series $`\lambda^{-1} \sum_{n} (\lambda^{-1} A)^n`. -/
 @[simp] theorem ofBounded_resolvent_eq_inv_smul_tsum_pow (A : X →L[ℝ] X) {lambda : ℝ}
     (hlambda : ‖A‖ < lambda) : (ofBounded A).resolvent (ofBounded_hasGrowthBound A) lambda hlambda =
       lambda⁻¹ • ∑' n : ℕ, (lambda⁻¹ • A) ^ n := by

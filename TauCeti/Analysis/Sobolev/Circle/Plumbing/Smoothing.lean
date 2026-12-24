@@ -10,26 +10,28 @@ import TauCeti.Analysis.Analytic.Inverse
 import TauCeti.Analysis.Analytic.ConstantOrder.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
+set_option doc.verso true
+
 /-!
 # The smoothing coordinate of a nonlinear neck map
 
-For logarithmic neck data `p(a,t) = (F,G)`, the target smoothing coordinate is
-`b = a exp(F₀ + G₀)`. Even when the data vary with `a`, this is a holomorphic local change
-of the smoothing coordinate at `a = 0`, retaining the additional parameter `t`. Its normal
-derivative is nonzero, rather than tending to zero with `a`.
+For logarithmic neck data $`p(a,t) = (F,G)`, the target smoothing coordinate is
+$`b = a \exp(F_0 + G_0)`. Even when the data vary with $`a`, this is a holomorphic local change
+of the smoothing coordinate at $`a = 0`, retaining the additional parameter $`t`. Its normal
+derivative is nonzero, rather than tending to zero with $`a`.
 
-The smoothing-coordinate change commutes with ambient neck evaluation, where the argument of
-`p` is `(xy,t)`. Local injectivity of this base change then identifies the source equation
-`xy = s(t)` with the target equation `XY = b(s(t),t)` near the node, for every holomorphic `s`
-vanishing at the central parameter. In particular no nonzero derivative of `s` is required.
-For holomorphic `s`, Hadamard division also factors the difference `b(a,t) - b(s(t),t)` as
-`(a - s(t)) u(a,t)`, with `u` holomorphic and nonzero at the node. The quotient-sheaf comparison
-and global Hardy matching are separate statements.
+The smoothing-coordinate change commutes with ambient neck evaluation, where the argument of $`p` is
+$`(xy, t)`. Local injectivity of this base change then identifies the source equation $`xy = s(t)`
+with the target equation $`XY = b(s(t), t)` near the node, for every holomorphic $`s` vanishing at
+the central parameter. In particular no nonzero derivative of $`s` is required. For holomorphic
+$`s`, Hadamard division also factors the difference $`b(a,t) - b(s(t),t)` as
+$`(a - s(t))\, u(a, t)`, with $`u` holomorphic and nonzero at the node. The quotient-sheaf
+comparison and global Hardy matching are separate statements.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, §§10–12.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, §§10–12.
 -/
 
 public noncomputable section
@@ -53,7 +55,7 @@ theorem neckSmoothingMap_apply (p : ℂ × A → CircleSobolev s ℂ × CircleSo
     neckSmoothingMap p w = (w.1 * exp ((p w).1.coeff 0 + (p w).2.coeff 0), w.2) := (rfl)
 
 /-- Ambient neck evaluation lies over the smoothing-coordinate change. In this square the
-smoothing argument of the logarithmic data is the ambient product `xy`. -/
+smoothing argument of the logarithmic data is the ambient product $`xy`. -/
 theorem neckSmoothingMap_mul
     (p : ℂ × A → CircleSobolev s ℂ × CircleSobolev s ℂ) (w : (ℂ × ℂ) × A) :
     neckSmoothingMap p (w.1.1 * w.1.2, w.2) =
@@ -118,7 +120,7 @@ theorem hasStrictFDerivAt_neckSmoothingMap (hp : AnalyticAt ℂ p (0, t)) :
   (hasFDerivAt_neckSmoothingMap hp.differentiableAt).fderiv ▸
     (analyticAt_neckSmoothingMap hp).hasStrictFDerivAt
 
-/-- The difference of the target smoothing coordinates at `a` and `σ(t)` is the source
+/-- The difference of the target smoothing coordinates at $`a` and $`\sigma(t)` is the source
 difference times a holomorphic unit. Its value at the node is the product of the two branch
 derivatives. This retains the defining ideals, not just their zero sets. -/
 theorem exists_analyticAt_neckSmoothingMap_sub_mul (hp : AnalyticAt ℂ p (0, t))
@@ -234,8 +236,8 @@ theorem neckSmoothingChart_symm_fst_eq_zero_iff (hp : AnalyticAt ℂ p (0, t))
   rw [← h, coe_neckSmoothingChart]
   simp
 
-/-- On the chosen smoothing-chart source, the ambient neck map identifies every pulled-back
-node equation with its transformed equation. The parameter `σ` need not have nonzero derivative. -/
+/-- On the chosen smoothing-chart source, the ambient neck map identifies every pulled-back node
+equation with its transformed equation. The parameter {lean}`σ` need not have nonzero derivative. -/
 theorem neckEvaluation_mul_eq_iff (hp : AnalyticAt ℂ p (0, t))
     (σ : A → ℂ) {w : (ℂ × ℂ) × A}
     (hw : (w.1.1 * w.1.2, w.2) ∈ (neckSmoothingChart hp).source)

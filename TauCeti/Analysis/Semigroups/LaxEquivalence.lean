@@ -10,40 +10,49 @@ public import TauCeti.Analysis.Semigroups.GrowthBound
 import TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Analysis.Semigroups.SchemeBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme predicates and the Lax equivalence theorem
 
-The family `C` gives one continuous linear step operator for each positive step size.
-The exact evolution in `IsConsistentScheme` and `IsConvergentScheme` is given by a
-`Semigroups.StronglyContinuousSemigroup`; `IsStableScheme` only uses `C`.
-The exact step scheme satisfies all three predicates on a Banach space, using the
-semigroup's finite-horizon operator norm bound and continuity of its orbits.
-The estimate `norm_pow_apply_sub_le` combines the semigroup law with a scheme power bound
-and a local error bound along the exact orbit.
+The family $`C` gives one continuous linear step operator for each positive step size. The exact
+evolution in {forward (full := TauCeti.IsConsistentScheme)}`IsConsistentScheme` and
+{forward (full := TauCeti.IsConvergentScheme)}`IsConvergentScheme` is given by a
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup)}`Semigroups.StronglyContinuousSemigroup`;
+{forward (full := TauCeti.IsStableScheme)}`IsStableScheme` only uses $`C`. The exact step scheme
+satisfies all three predicates on a Banach space, using the semigroup's finite-horizon operator norm
+bound and continuity of its orbits. The estimate
+{forward (full := TauCeti.norm_pow_apply_sub_le)}`norm_pow_apply_sub_le` combines the semigroup law
+with a scheme power bound and a local error bound along the exact orbit.
 
 ## Main results
 
-* `IsConvergentScheme.isStableScheme`: on a Banach space, a convergent scheme is stable. Otherwise
-  powers of unbounded norm at steps tending to zero, with discrete times converging along a
-  subsequence, would contradict the Banach–Steinhaus theorem.
-* `IsStableScheme.isConvergentScheme`: on a Banach space, a stable scheme that is consistent with
-  `S` converges to `S`. On the dense set of consistency the global error bound
-  `Semigroups.norm_pow_apply_sub_le` makes the error tend to zero, and the eventual power bound
-  extends the convergence to every initial value.
-* `isConvergentScheme_iff_isStableScheme`, the **Lax equivalence theorem**: on a Banach space, a
-  scheme consistent with `S` converges to `S` if and only if it is stable.
+* {forward (full := TauCeti.IsConvergentScheme.isStableScheme)}`IsConvergentScheme.isStableScheme`:
+  on a Banach space, a convergent scheme is stable. Otherwise powers of unbounded norm at steps
+  tending to zero, with discrete times converging along a subsequence, would contradict the
+  Banach–Steinhaus theorem.
+* {forward (full := TauCeti.IsStableScheme.isConvergentScheme)}`IsStableScheme.isConvergentScheme`:
+  on a Banach space, a stable scheme that is consistent with $`S` converges to $`S`. On the dense
+  set of consistency the global error bound
+  {name (full := TauCeti.Semigroups.norm_pow_apply_sub_le)}`Semigroups.norm_pow_apply_sub_le` makes
+  the error tend to zero, and the eventual power bound extends the convergence to every initial
+  value.
+* {forward (full := TauCeti.isConvergentScheme_iff_isStableScheme)}`isConvergentScheme_iff_isStableScheme`,
+  the *Lax equivalence theorem*: on a Banach space, a scheme consistent with $`S` converges to $`S`
+  if and only if it is stable.
 
 ## References
 
-* I-L. Chern, *Finite Difference Methods for Solving Differential Equations*, lecture notes,
+* I-L. Chern, _Finite Difference Methods for Solving Differential Equations_, lecture notes,
   National Taiwan University, 2018, Theorem 4.1, p. 63, whose proof of the Lax equivalence
   theorem the proofs here follow.
 * L. N. Trefethen, *Finite Difference and Spectral Methods for Ordinary and Partial Differential
   Equations*, §4.2, equations (4.2.7) and (4.2.8) for convergence and stability,
   Theorem 4.1, p. 157, for the Lax equivalence theorem (stated there without proof), and
   Theorem 4.2, p. 157, for the global error bound.
-* P. D. Lax and R. D. Richtmyer, *Survey of the stability of linear finite difference equations*,
+* P. D. Lax and R. D. Richtmyer, _Survey of the stability of linear finite difference equations_,
   Comm. Pure Appl. Math. 9 (1956), 267–293.
 -/
 
@@ -59,14 +68,15 @@ section Stability
 
 variable {X : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A scheme `C` is stable up to time `T` if, for all sufficiently small positive steps `τ`,
-one operator-norm bound controls all powers `C τ ^ n` with `n * τ ≤ T`. -/
+/-- A scheme {lean}`C` is stable up to time {lean}`T` if, for all sufficiently small positive steps
+$`\tau`, one operator-norm bound controls all powers $`C \tau^n` with $`n \cdot \tau \le T`. -/
 def IsStableScheme (C : ℝ≥0 → X →L[ℝ] X) (T : ℝ≥0) : Prop :=
   ∃ τ₀ : ℝ≥0, 0 < τ₀ ∧ ∃ K : ℝ, ∀ τ : ℝ≥0, 0 < τ → τ ≤ τ₀ → ∀ n : ℕ,
     (n : ℝ≥0) * τ ≤ T → ‖C τ ^ n‖ ≤ K
 
-/-- Stability of `C` up to `T` is a uniform bound on powers at sufficiently small positive steps.
-This is not a simp lemma: the bound witnesses should be exposed only when requested. -/
+/-- Stability of {lean}`C` up to {lean}`T` is a uniform bound on powers at sufficiently small
+positive steps. This is not a simp lemma: the bound witnesses should be exposed only when requested.
+-/
 theorem isStableScheme_iff {C : ℝ≥0 → X →L[ℝ] X} {T : ℝ≥0} :
     IsStableScheme C T ↔
       ∃ τ₀ : ℝ≥0, 0 < τ₀ ∧ ∃ K : ℝ, ∀ τ : ℝ≥0, 0 < τ → τ ≤ τ₀ → ∀ n : ℕ,
@@ -80,7 +90,7 @@ theorem IsStableScheme.mono {C : ℝ≥0 → X →L[ℝ] X} {T T' : ℝ≥0}
   exact isStableScheme_iff.mpr ⟨τ₀, hτ₀, K, fun τ hτ hle n hn =>
     hK τ hτ hle n (hn.trans hT)⟩
 
-/-- Every scheme `C` is stable at horizon zero: only the zeroth power is tested. -/
+/-- Every scheme {lean}`C` is stable at horizon zero: only the zeroth power is tested. -/
 @[simp]
 theorem isStableScheme_zero (C : ℝ≥0 → X →L[ℝ] X) : IsStableScheme C 0 := by
   refine isStableScheme_iff.mpr ⟨1, zero_lt_one, ‖(1 : X →L[ℝ] X)‖, ?_⟩
@@ -93,11 +103,10 @@ end Stability
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- At a fixed positive step size `τ`, a power bound `K` and an order-`p + 1` local error
-bound along the exact orbit give a global error at most `K * c * T * τ ^ p` for iterates
-with `n * τ ≤ T`.
-This is a quantitative form of Trefethen, Theorem 4.2, which states the global error
-`O(τ ^ p)`; the constant is derived here. -/
+/-- At a fixed positive step size {lean}`τ`, a power bound {lean}`K` and an order-$`p + 1` local
+error bound along the exact orbit give a global error at most $`K \cdot c \cdot T \cdot \tau^p` for
+iterates with $`n \cdot \tau \le T`. This is a quantitative form of Trefethen, Theorem 4.2, which
+states the global error $`O(\tau^p)`; the constant is derived here. -/
 theorem norm_pow_apply_sub_le (S : StronglyContinuousSemigroup X) {C : X →L[ℝ] X}
     {τ T : ℝ≥0} {K c p : ℝ} {n : ℕ} {x : X} (hτ : 0 < τ)
     (hn : (n : ℝ≥0) * τ ≤ T)
@@ -138,16 +147,17 @@ theorem norm_pow_apply_sub_le (S : StronglyContinuousSemigroup X) {C : X →L[�
       ring
     _ ≤ _ := by gcongr
 
-/-- A scheme `C` is consistent with `S` up to time `T` if on a dense set of initial values `x`,
-the one-step error along the exact orbit `S t x` is little-o of the positive step size `τ`,
-uniformly for `t ≤ T`. -/
+/-- A scheme {lean}`C` is consistent with {lean}`S` up to time {lean}`T` if on a dense set of
+initial values $`x`, the one-step error along the exact orbit $`S(t)(x)` is little-o of the positive
+step size $`\tau`, uniformly for $`t \le T`. -/
 def IsConsistentScheme (S : StronglyContinuousSemigroup X) (C : ℝ≥0 → X →L[ℝ] X) (T : ℝ≥0) : Prop :=
   ∃ D : Set X, Dense D ∧ ∀ x ∈ D, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0, 0 < δ ∧
     ∀ τ : ℝ≥0, 0 < τ → τ < δ → ∀ t : ℝ≥0, t ≤ T →
       ‖C τ (S t x) - S τ (S t x)‖ ≤ ε * (τ : ℝ)
 
-/-- Consistency of `C` with `S` up to `T` is a uniform one-step error estimate on a dense set.
-This is not a simp lemma: default simplification should not expose the dense-set witness. -/
+/-- Consistency of {lean}`C` with {lean}`S` up to {lean}`T` is a uniform one-step error estimate on
+a dense set. This is not a simp lemma: default simplification should not expose the dense-set
+witness. -/
 theorem isConsistentScheme_iff {S : StronglyContinuousSemigroup X} {C : ℝ≥0 → X →L[ℝ] X}
     {T : ℝ≥0} : IsConsistentScheme S C T ↔
       ∃ D : Set X, Dense D ∧ ∀ x ∈ D, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0, 0 < δ ∧
@@ -164,18 +174,18 @@ theorem IsConsistentScheme.mono {S : StronglyContinuousSemigroup X}
   obtain ⟨δ, hδ₀, hbound⟩ := hδ x hx ε hε
   exact ⟨δ, hδ₀, fun τ hτ hτδ t ht => hbound τ hτ hτδ t (ht.trans hT)⟩
 
-/-- A scheme `C` converges to `S` up to time `T` if, for each initial value `x`, its iterates
-`(C (τ j) ^ n j) x` tend to `S t x` along positive steps `τ j` tending to zero whenever the
-discrete times `n j * τ j` are bounded by `T` and tend to `t`. -/
+/-- A scheme {lean}`C` converges to {lean}`S` up to time {lean}`T` if, for each initial value $`x`,
+its iterates $`(C (\tau j)^n j) x` tend to $`S(t)(x)` along positive steps $`\tau j` tending to zero
+whenever the discrete times $`n(j) \cdot \tau(j)` are bounded by {lean}`T` and tend to $`t`. -/
 def IsConvergentScheme (S : StronglyContinuousSemigroup X) (C : ℝ≥0 → X →L[ℝ] X) (T : ℝ≥0) : Prop :=
   ∀ (x : X) (τ : ℕ → ℝ≥0) (n : ℕ → ℕ) {t : ℝ≥0}, (∀ j, 0 < τ j) →
     Tendsto τ atTop (𝓝 0) → (∀ j, (n j : ℝ≥0) * τ j ≤ T) →
     Tendsto (fun j => (n j : ℝ≥0) * τ j) atTop (𝓝 t) →
     Tendsto (fun j => (C (τ j) ^ n j) x) atTop (𝓝 (S t x))
 
-/-- Convergence of `C` to `S` up to `T` is pointwise convergence along all vanishing positive step
-sequences whose bounded discrete times converge.
-This is not a simp lemma: default simplification should not introduce quantifiers over sequences. -/
+/-- Convergence of {lean}`C` to {lean}`S` up to {lean}`T` is pointwise convergence along all
+vanishing positive step sequences whose bounded discrete times converge. This is not a simp lemma:
+default simplification should not introduce quantifiers over sequences. -/
 theorem isConvergentScheme_iff {S : StronglyContinuousSemigroup X} {C : ℝ≥0 → X →L[ℝ] X}
     {T : ℝ≥0} : IsConvergentScheme S C T ↔
       ∀ (x : X) (τ : ℕ → ℝ≥0) (n : ℕ → ℕ) {t : ℝ≥0}, (∀ j, 0 < τ j) →
@@ -202,7 +212,7 @@ theorem Semigroups.StronglyContinuousSemigroup.isStableScheme [CompleteSpace X]
   simpa only [S.realOperator_coe, S.map_natCast_mul] using
     hK (↑((n : ℝ≥0) * τ)) (NNReal.coe_le_coe.mpr hn)
 
-/-- The scheme taking the exact step `S τ` is consistent at every horizon `T`. -/
+/-- The scheme taking the exact step $`S \tau` is consistent at every horizon {lean}`T`. -/
 @[simp]
 theorem Semigroups.StronglyContinuousSemigroup.isConsistentScheme
     (S : StronglyContinuousSemigroup X) (T : ℝ≥0) : IsConsistentScheme S S T := by
@@ -225,7 +235,8 @@ theorem Semigroups.StronglyContinuousSemigroup.isConvergentScheme [CompleteSpace
       (S.continuous_realOperator_apply x).comp NNReal.continuous_coe
   simpa only [Function.comp_def, S.map_natCast_mul] using (horbit.tendsto t).comp ht
 
-/-- Every scheme `C` converges to `S` at horizon zero: neither evolution advances time. -/
+/-- Every scheme {lean}`C` converges to {lean}`S` at horizon zero: neither evolution advances time.
+-/
 @[simp]
 theorem Semigroups.StronglyContinuousSemigroup.isConvergentScheme_zero
     (S : StronglyContinuousSemigroup X) (C : ℝ≥0 → X →L[ℝ] X) :
@@ -244,8 +255,8 @@ theorem Semigroups.StronglyContinuousSemigroup.isConvergentScheme_zero
 
 /-! ### The Lax equivalence theorem -/
 
-/-- **Convergence implies stability.** On a Banach space, a scheme `C` that converges to `S` up to
-time `T` is stable up to `T`. -/
+/-- *Convergence implies stability.* On a Banach space, a scheme {lean}`C` that converges to
+{lean}`S` up to time {lean}`T` is stable up to {lean}`T`. -/
 theorem IsConvergentScheme.isStableScheme [CompleteSpace X] {S : StronglyContinuousSemigroup X}
     {C : ℝ≥0 → X →L[ℝ] X} {T : ℝ≥0} (h : IsConvergentScheme S C T) : IsStableScheme C T := by
   by_contra hns
@@ -272,8 +283,8 @@ theorem IsConvergentScheme.isStableScheme [CompleteSpace X] {S : StronglyContinu
   have hφj : (j : ℝ) ≤ φ j := by exact_mod_cast hφ.id_le j
   exact (hK j).not_gt (hj.trans_le hφj |>.trans (hnorm (φ j)))
 
-/-- **Stability and consistency imply convergence.** On a Banach space, a stable scheme `C` that is
-consistent with `S` up to time `T` converges to `S` up to `T`. -/
+/-- *Stability and consistency imply convergence.* On a Banach space, a stable scheme {lean}`C` that
+is consistent with {lean}`S` up to time {lean}`T` converges to {lean}`S` up to {lean}`T`. -/
 theorem IsStableScheme.isConvergentScheme [CompleteSpace X] {S : StronglyContinuousSemigroup X}
     {C : ℝ≥0 → X →L[ℝ] X} {T : ℝ≥0} (hs : IsStableScheme C T) (hc : IsConsistentScheme S C T) :
     IsConvergentScheme S C T := by
@@ -310,8 +321,9 @@ theorem IsStableScheme.isConvergentScheme [CompleteSpace X] {S : StronglyContinu
     exact hK _ (hτ j) hj.le _ (hnT j)
   exact ContinuousLinearMap.tendsto_apply_of_dense hD hbound hDconv x
 
-/-- **The Lax equivalence theorem.** On a Banach space, a scheme `C` that is consistent with `S` up
-to time `T` converges to `S` up to `T` if and only if it is stable up to `T`. -/
+/-- *The Lax equivalence theorem.* On a Banach space, a scheme {lean}`C` that is consistent with
+{lean}`S` up to time {lean}`T` converges to {lean}`S` up to {lean}`T` if and only if it is stable up
+to {lean}`T`. -/
 theorem isConvergentScheme_iff_isStableScheme [CompleteSpace X]
     {S : StronglyContinuousSemigroup X} {C : ℝ≥0 → X →L[ℝ] X} {T : ℝ≥0}
     (hc : IsConsistentScheme S C T) : IsConvergentScheme S C T ↔ IsStableScheme C T :=

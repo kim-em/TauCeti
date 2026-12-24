@@ -7,71 +7,91 @@ module
 
 public import TauCeti.Analysis.Sobolev.Circle.Derivative
 public import TauCeti.Analysis.Sobolev.Circle.FourierMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian on the circle Sobolev spaces
 
-On the circle `AddCircle T`, the Laplacian `Δ = -∂²` multiplies the Fourier monomial
-`e^{2πinx/T}` by `λₙ = (2πn/T)²`. On the Fourier-coefficient Sobolev spaces `H^s` of
-`TauCeti/Analysis/Sobolev/Circle/Basic.lean` it is therefore the operator `H^(s + 2) → H^s`
-multiplying the `n`-th Fourier coefficient by `λₙ`, for every real order `s`. This file develops
-its elliptic theory on the whole Sobolev scale. It is the simplest closed manifold on which the
-statements of the elliptic theory on compact manifolds can be tested, including the features
-that a correct general statement must reproduce: the kernel, the solvability condition, and the
-lower-order term in the elliptic estimate.
+On the circle {name}`AddCircle` $`T`, the Laplacian $`\Delta = -\partial^2` multiplies the Fourier
+monomial $`e^{2\pi i n x/T}` by $`\lambda_n = (2\pi n/T)^2`. On the Fourier-coefficient Sobolev
+spaces $`H^s` of {module}`TauCeti.Analysis.Sobolev.Circle.Basic` it is therefore the operator
+$`H^{s + 2} \to H^s` multiplying the $`n`-th Fourier coefficient by $`\lambda_n`, for every real
+order $`s`. This file develops its elliptic theory on the whole Sobolev scale. It is the simplest
+closed manifold on which the statements of the elliptic theory on compact manifolds can be tested,
+including the features that a correct general statement must reproduce: the kernel, the solvability
+condition, and the lower-order term in the elliptic estimate.
 
-* *Symbol and elliptic multiplier structure.* The symbol `λₙ = (2πn/T)²`
-  (`CircleSobolev.laplacianSymbol`), which is `n²` on the circle of length `2π`, is elliptic of
-  order `2` for every `T ≠ 0` (`CircleSobolev.isTheta_laplacianSymbol`), so `Δ` and its Green
-  operator `G` are the elliptic Fourier multipliers of
-  `TauCeti/Analysis/Sobolev/Circle/FourierMultiplier.lean` with symbols `λₙ` and `λₙ⁻¹`
-  (`CircleSobolev.laplacian_eq_fourierMultiplier`,
-  `CircleSobolev.greenOperator_eq_fourierMultiplier`), whose zero-mode projection is the
-  projection onto the constants (`CircleSobolev.indicator_setOf_laplacianSymbol_eq_zero`).
-  Note that `Δ = -∂²` here, so `λₙ ≥ 0` has the opposite sign to `TauCeti.laplacianSymbol`.
-* *Kernel.* For `T ≠ 0`, `Δ a = 0` exactly when `a` is constant
-  (`CircleSobolev.laplacian_eq_zero_iff`).
-* *Green operator.* The Fourier multiplier `G` with symbol `λₙ⁻¹` for `n ≠ 0` and `0` for
-  `n = 0` (`CircleSobolev.greenOperator`) gains two orders and, for `T ≠ 0`, inverts `Δ` up to
-  the projection `Π a = single 0 (a.coeff 0)` onto the constants: `Δ G b = b - Π b` and
-  `G Δ a = a - Π a`.
-* *Solvability.* For `T ≠ 0`, `Δ a = b` has a solution `a ∈ H^(s + 2)` exactly when `b ∈ H^s`
-  has mean zero, that is `b.coeff 0 = 0` (`CircleSobolev.exists_laplacian_eq_iff`). The constant
-  mode is the obstruction: `Δ a = 1` has no solution (`CircleSobolev.laplacian_ne_single_zero`).
-* *The invertible operator `1 + Δ = 1 - ∂²`.* For `T ≠ 0`, it multiplies the `n`-th coefficient
-  by `1 + λₙ ≥ 1`, so it is an isomorphism `H^(s + 2) ≃ H^s` for every `s`, whose inverse has
-  symbol `(1 + λₙ)⁻¹` on every mode, including `n = 0`
-  (`CircleSobolev.laplacianAddInclusionEquiv`). Its real powers `(1 + λₙ) ^ r` are elliptic
-  symbols of order `2 r` (`CircleSobolev.isTheta_one_add_laplacianSymbol_rpow`).
-* *Fredholm property.* For finite-dimensional `E` and `T ≠ 0`, `Δ : H^(s + 2) → H^s` is a
-  Fredholm operator as an elliptic Fourier multiplier (`CircleSobolev.isFredholm_laplacian`). For
-  `T ≠ 0`, its kernel (the constants) and cokernel (detected by the mean) are both copies of `E`,
-  so `finrank (ker Δ) = finrank (coker Δ)` and `Δ` has index zero
-  (`CircleSobolev.index_laplacian`, which also holds at the degenerate value `T = 0` since
-  `H^(s + 2) ≃ₗ H^s`). For finite-dimensional `E` and `T ≠ 0` this is the Fredholm index
-  `dim E - dim E = 0`; for infinite-dimensional `E` both finranks are `0` by convention.
-* *Elliptic estimate.* For `T ≠ 0`, `‖a‖_{H^(s+2)} ≤ (T/π)² ‖Δ a‖_{H^s} + ‖a‖_{H^r}` for every
-  `r ≤ s + 2` (`CircleSobolev.norm_le_mul_norm_laplacian_add_norm_inclusion`). The lower-order
-  term cannot be dropped, since constants are killed by `Δ`
-  (`CircleSobolev.not_exists_forall_norm_le_mul_norm_laplacian`), but it can on the complement
-  of the kernel, the elements of mean zero
-  (`CircleSobolev.norm_le_mul_norm_laplacian_of_coeff_zero_eq_zero`).
-* *Elliptic regularity.* For `T ≠ 0`, if `a ∈ H^t` and `Δ a ∈ H^s`, then `a ∈ H^(s + 2)`
-  (`CircleSobolev.exists_inclusion_eq_of_laplacian_eq_inclusion`).
+* _Symbol and elliptic multiplier structure._ The symbol $`\lambda_n = (2\pi n/T)^2`
+  ({forward (full := TauCeti.CircleSobolev.laplacianSymbol)}`CircleSobolev.laplacianSymbol`), which
+  is $`n^2` on the circle of length $`2\pi`, is elliptic of order $`2` for every $`T \ne 0`
+  ({forward (full := TauCeti.CircleSobolev.isTheta_laplacianSymbol)}`CircleSobolev.isTheta_laplacianSymbol`),
+  so $`\Delta` and its Green operator $`G` are the elliptic Fourier multipliers of
+  {module}`TauCeti.Analysis.Sobolev.Circle.FourierMultiplier` with symbols $`\lambda_n` and
+  $`\lambda_n^{-1}`
+  ({forward (full := TauCeti.CircleSobolev.laplacian_eq_fourierMultiplier)}`CircleSobolev.laplacian_eq_fourierMultiplier`,
+  {forward (full := TauCeti.CircleSobolev.greenOperator_eq_fourierMultiplier)}`CircleSobolev.greenOperator_eq_fourierMultiplier`),
+  whose zero-mode projection is the projection onto the constants
+  ({forward (full := TauCeti.CircleSobolev.indicator_setOf_laplacianSymbol_eq_zero)}`CircleSobolev.indicator_setOf_laplacianSymbol_eq_zero`).
+  Note that $`\Delta = -\partial^2` here, so $`\lambda_n \ge 0` has the opposite sign to
+  {name (scope := "TauCeti.Analysis.Fourier.Laplacian.Symbol")}`TauCeti.laplacianSymbol`.
+* _Kernel._ For $`T \ne 0`, $`\Delta a = 0` exactly when $`a` is constant
+  ({forward (full := TauCeti.CircleSobolev.laplacian_eq_zero_iff)}`CircleSobolev.laplacian_eq_zero_iff`).
+* _Green operator._ The Fourier multiplier $`G` with symbol $`\lambda_n^{-1}` for $`n \ne 0` and
+  $`0` for $`n = 0`
+  ({forward (full := TauCeti.CircleSobolev.greenOperator)}`CircleSobolev.greenOperator`) gains two
+  orders and, for $`T \ne 0`, inverts $`\Delta` up to the projection
+  $`\Pi a = \operatorname{single}(0, \operatorname{coeff}(a, 0))` onto the constants:
+  $`\Delta G b = b - \Pi b` and $`G \Delta a = a - \Pi a`.
+* _Solvability._ For $`T \ne 0`, $`\Delta a = b` has a solution $`a \in H^{s + 2}` exactly when
+  $`b \in H^s` has mean zero, that is $`\operatorname{coeff}(b, 0) = 0`
+  ({forward (full := TauCeti.CircleSobolev.exists_laplacian_eq_iff)}`CircleSobolev.exists_laplacian_eq_iff`).
+  The constant mode is the obstruction: $`\Delta a = 1` has no solution
+  ({forward (full := TauCeti.CircleSobolev.laplacian_ne_single_zero)}`CircleSobolev.laplacian_ne_single_zero`).
+* _The invertible operator $`1 + \Delta = 1 - \partial^2`._ For $`T \ne 0`, it multiplies the
+  $`n`-th coefficient by $`1 + \lambda_n \ge 1`, so it is an isomorphism $`H^{s + 2} \simeq H^s` for
+  every $`s`, whose inverse has symbol $`(1 + \lambda_n)^{-1}` on every mode, including $`n = 0`
+  ({forward (full := TauCeti.CircleSobolev.laplacianAddInclusionEquiv)}`CircleSobolev.laplacianAddInclusionEquiv`).
+  Its real powers $`(1 + \lambda_n)^r` are elliptic symbols of order $`2r`
+  ({forward (full := TauCeti.CircleSobolev.isTheta_one_add_laplacianSymbol_rpow)}`CircleSobolev.isTheta_one_add_laplacianSymbol_rpow`).
+* _Fredholm property._ For finite-dimensional $`E` and $`T \ne 0`, $`\Delta : H^{s + 2} \to H^s` is
+  a Fredholm operator as an elliptic Fourier multiplier
+  ({forward (full := TauCeti.CircleSobolev.isFredholm_laplacian)}`CircleSobolev.isFredholm_laplacian`).
+  For $`T \ne 0`, its kernel (the constants) and cokernel (detected by the mean) are both copies of
+  $`E`, so
+  $`\operatorname{finrank}(\ker \Delta) = \operatorname{finrank}(\operatorname{coker}(\Delta))` and
+  $`\Delta` has index zero
+  ({forward (full := TauCeti.CircleSobolev.index_laplacian)}`CircleSobolev.index_laplacian`, which
+  also holds at the degenerate value $`T = 0` since $`H^{s + 2} \simeq_{\ell} H^s`). For
+  finite-dimensional $`E` and $`T \ne 0` this is the Fredholm index $`\dim E - \dim E = 0`; for
+  infinite-dimensional $`E` both finranks are $`0` by convention.
+* _Elliptic estimate._ For $`T \ne 0`,
+  $`\|a\|_{H^{s+2}} \le (T/\pi)^2 \|\Delta a\|_{H^s} + \|a\|_{H^r}` for every $`r \le s + 2`
+  ({forward (full := TauCeti.CircleSobolev.norm_le_mul_norm_laplacian_add_norm_inclusion)}`CircleSobolev.norm_le_mul_norm_laplacian_add_norm_inclusion`).
+  The lower-order term cannot be dropped, since constants are killed by $`\Delta`
+  ({forward (full := TauCeti.CircleSobolev.not_exists_forall_norm_le_mul_norm_laplacian)}`CircleSobolev.not_exists_forall_norm_le_mul_norm_laplacian`),
+  but it can on the complement of the kernel, the elements of mean zero
+  ({forward (full := TauCeti.CircleSobolev.norm_le_mul_norm_laplacian_of_coeff_zero_eq_zero)}`CircleSobolev.norm_le_mul_norm_laplacian_of_coeff_zero_eq_zero`).
+* _Elliptic regularity._ For $`T \ne 0`, if $`a \in H^t` and $`\Delta a \in H^s`, then
+  $`a \in H^{s + 2}`
+  ({forward (full := TauCeti.CircleSobolev.exists_inclusion_eq_of_laplacian_eq_inclusion)}`CircleSobolev.exists_inclusion_eq_of_laplacian_eq_inclusion`).
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.laplacianSymbol T n = (2πn/T)²`: the symbol of `Δ`.
-* `TauCeti.CircleSobolev.laplacian T h`: for `h : s + 2 ≤ t`, the Laplacian `-∂²` as a bounded
-  operator `H^t → H^s`.
-* `TauCeti.CircleSobolev.greenOperator T`: the Green operator `H^s → H^(s + 2)`.
-* `TauCeti.CircleSobolev.laplacianAddInclusionEquiv T hT h`: for `hT : T ≠ 0` and
-  `h : s + 2 = t`, the isomorphism `1 + Δ : H^t ≃ H^s`, written `Δ + inclusion` between the two
-  spaces.
+* {forward}`TauCeti.CircleSobolev.laplacianSymbol` applied to $`T` and $`n`, equal to
+  $`(2\pi n/T)^2`: the symbol of $`\Delta`.
+* {forward}`TauCeti.CircleSobolev.laplacian` applied to $`T` and $`h`: for $`h : s + 2 \le t`, the
+  Laplacian $`-\partial^2` as a bounded operator $`H^t \to H^s`.
+* {forward}`TauCeti.CircleSobolev.greenOperator` applied to $`T`: the Green operator
+  $`H^s \to H^{s + 2}`.
+* {forward}`TauCeti.CircleSobolev.laplacianAddInclusionEquiv` applied to $`T`, hT and $`h`: for
+  $`\mathit{hT} : T \ne 0` and $`h : s + 2 = t`, the isomorphism $`1 + \Delta : H^t \simeq H^s`,
+  written $`\Delta` + {name}`TauCeti.CircleSobolev.inclusion` between the two spaces.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 3, §1
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 3, §1
   (Fourier series), Chapter 4, §1 (Sobolev spaces on the torus) and Chapter 5 (linear elliptic
   equations).
 -/
@@ -90,16 +110,17 @@ variable {T : ℝ}
 
 /-! ### The Laplacian symbol -/
 
-/-- The symbol `(2πn/T)²` of the Laplacian `Δ = -∂²` on `AddCircle T`: the factor by which `Δ`
-multiplies the Fourier monomial `e^{2πinx/T}`. With the sign convention `Δ = -∂²` of this file
-it is nonnegative, the opposite sign to `TauCeti.laplacianSymbol`. -/
+/-- The symbol $`(2\pi n/T)^2` of the Laplacian $`\Delta = -\partial^2` on {lean}`AddCircle T`: the
+factor by which $`\Delta` multiplies the Fourier monomial $`e^{2\pi i n x/T}`. With the sign
+convention $`\Delta = -\partial^2` of this file it is nonnegative, the opposite sign to
+{name (scope := "TauCeti.Analysis.Fourier.Laplacian.Symbol")}`TauCeti.laplacianSymbol`. -/
 def laplacianSymbol (T : ℝ) (n : ℤ) : ℂ := (((2 * π * n / T) ^ 2 : ℝ) : ℂ)
 
 theorem laplacianSymbol_def (T : ℝ) (n : ℤ) :
     laplacianSymbol T n = (((2 * π * n / T) ^ 2 : ℝ) : ℂ) :=
   (rfl)
 
-/-- On the circle of length `2π` the Laplacian symbol is `n²`. -/
+/-- On the circle of length $`2\pi` the Laplacian symbol is $`n^2`. -/
 @[simp]
 theorem laplacianSymbol_two_pi (n : ℤ) : laplacianSymbol (2 * π) n = (n : ℂ) ^ 2 := by
   rw [laplacianSymbol_def, mul_div_cancel_left₀ _ (by positivity : (2 * π : ℝ) ≠ 0)]
@@ -124,8 +145,8 @@ private theorem norm_laplacianSymbol_le (T : ℝ) (n : ℤ) :
   gcongr
   linarith [abs_nonneg (n : ℝ)]
 
-/-- The Laplacian symbol is elliptic of order `2`: for `T ≠ 0`, `(2πn/T)²` is comparable to
-`(1 + |n|)²` at every frequency `n ≠ 0`. -/
+/-- The Laplacian symbol is elliptic of order $`2`: for $`T \ne 0`, $`(2\pi n/T)^2` is comparable to
+$`(1 + |n|)^2` at every frequency $`n \ne 0`. -/
 theorem isTheta_laplacianSymbol (hT : T ≠ 0) : laplacianSymbol T =Θ[cofinite] weight 2 := by
   refine ⟨IsBigO.of_bound ((2 * π / T) ^ 2) (Eventually.of_forall fun n ↦ by
       rw [norm_weight]
@@ -163,8 +184,8 @@ theorem mem_supported_compl_setOf_laplacianSymbol_eq_zero_iff (hT : T ≠ 0)
 
 /-! ### The Laplacian -/
 
-/-- The Laplacian symbol costs two orders of regularity: for `s + 2 ≤ t`,
-`(1 + |n|) ^ s (2πn/T)² ≤ (2π/T)² (1 + |n|) ^ t`. -/
+/-- The Laplacian symbol costs two orders of regularity: for $`s + 2 \le t`,
+$`(1 + |n|)^s (2\pi n/T)^2 \le (2\pi/T)^2 (1 + |n|)^t`. -/
 private theorem weight_mul_norm_laplacianSymbol_le (T : ℝ) (h : s + 2 ≤ t) (n : ℤ) :
     weight s n * ‖laplacianSymbol T n‖ ≤ (2 * π / T) ^ 2 * weight t n := by
   calc weight s n * ‖laplacianSymbol T n‖
@@ -174,14 +195,14 @@ private theorem weight_mul_norm_laplacianSymbol_le (T : ℝ) (h : s + 2 ≤ t) (
     _ ≤ (2 * π / T) ^ 2 * weight t n :=
         mul_le_mul_of_nonneg_left (weight_le_weight h n) (sq_nonneg _)
 
-/-- The **Laplacian** `Δ = -∂²` on the circle `AddCircle T`, as a bounded operator `H^t → H^s`
-for `s + 2 ≤ t`: the Fourier multiplier with symbol `(2πn/T)²`
-(`CircleSobolev.coeff_laplacian`). It is minus the second derivative
-(`CircleSobolev.laplacian_apply`). -/
+/-- The *Laplacian* $`\Delta = -\partial^2` on the circle {lean}`AddCircle T`, as a bounded operator
+$`H^t \to H^s` for $`s + 2 \le t`: the Fourier multiplier with symbol $`(2\pi n/T)^2`
+({forward}`CircleSobolev.coeff_laplacian`). It is minus the second derivative
+({forward}`CircleSobolev.laplacian_apply`). -/
 def laplacian (T : ℝ) (h : s + 2 ≤ t) : CircleSobolev t E →L[ℂ] CircleSobolev s E :=
   fourierMultiplierOfBound (laplacianSymbol T) (weight_mul_norm_laplacianSymbol_le T h)
 
-/-- The Laplacian multiplies the `n`-th Fourier coefficient by `(2πn/T)²`. -/
+/-- The Laplacian multiplies the {lean}`n`-th Fourier coefficient by $`(2\pi n/T)^2`. -/
 @[simp]
 theorem coeff_laplacian (T : ℝ) (h : s + 2 ≤ t) (a : CircleSobolev t E) (n : ℤ) :
     (laplacian T h a).coeff n = (((2 * π * n / T) ^ 2 : ℝ) : ℂ) • a.coeff n :=
@@ -203,13 +224,13 @@ theorem inclusion_laplacian (T : ℝ) (hrs : r ≤ s) (h : s + 2 ≤ t) (a : Cir
     inclusion hrs (laplacian T h a) = laplacian T (by linarith) a :=
   CircleSobolev.ext (funext fun n ↦ by simp)
 
-/-- The constant Fourier coefficient of `Δ a` vanishes: `Δ a` has mean zero. -/
+/-- The constant Fourier coefficient of $`\Delta a` vanishes: $`\Delta a` has mean zero. -/
 theorem coeff_zero_laplacian (T : ℝ) (h : s + 2 ≤ t) (a : CircleSobolev t E) :
     (laplacian T h a).coeff 0 = 0 := by
   simp
 
-/-- The Laplacian is the Fourier multiplier with the elliptic symbol `laplacianSymbol T` of order
-`2`, so the general results on elliptic Fourier multipliers apply to it. -/
+/-- The Laplacian is the Fourier multiplier with the elliptic symbol {lean}`laplacianSymbol T` of
+order $`2`, so the general results on elliptic Fourier multipliers apply to it. -/
 theorem laplacian_eq_fourierMultiplier (hT : T ≠ 0) (h : s + 2 ≤ t) :
     (laplacian T h : CircleSobolev t E →L[ℂ] CircleSobolev s E) =
       fourierMultiplier (laplacianSymbol T) (isTheta_laplacianSymbol hT).isBigO h :=
@@ -254,14 +275,14 @@ theorem laplacian_eq_neg_derivative_comp_derivative (T : ℝ) [Fact (0 < T)] {u 
   push_cast
   linear_combination ((2 * π * n / T : ℂ) ^ 2) * I_sq
 
-/-- The Laplacian is minus the second derivative: `Δ a = -(a'')`. -/
+/-- The Laplacian is minus the second derivative: $`\Delta a = -(a'')`. -/
 theorem laplacian_apply (T : ℝ) [Fact (0 < T)] (h : s + 2 ≤ t) (a : CircleSobolev t E) :
     laplacian T h a = -derivative T (le_refl (s + 1)) (derivative T (by linarith) a) :=
   congrArg (fun f ↦ f a)
     (laplacian_eq_neg_derivative_comp_derivative T (le_refl (s + 1)) (by linarith))
 
-/-- **The kernel of the Laplacian consists of the constants**: for `T ≠ 0`, `Δ a = 0` exactly
-when every Fourier coefficient of `a` other than the zeroth one vanishes. -/
+/-- *The kernel of the Laplacian consists of the constants*: for $`T \ne 0`, $`\Delta a = 0` exactly
+when every Fourier coefficient of {lean}`a` other than the zeroth one vanishes. -/
 theorem laplacian_eq_zero_iff (hT : T ≠ 0) (h : s + 2 ≤ t) (a : CircleSobolev t E) :
     laplacian T h a = 0 ↔ a = single 0 (a.coeff 0) := by
   rw [CircleSobolev.ext_iff, CircleSobolev.ext_iff, funext_iff, funext_iff]
@@ -270,8 +291,9 @@ theorem laplacian_eq_zero_iff (hT : T ≠ 0) (h : s + 2 ≤ t) (a : CircleSobole
   · simp
   · simp [hn, hT, Real.pi_ne_zero]
 
-/-- **The Laplacian is symmetric**: for `a, b ∈ H^t` and `s + 2 ≤ t`, `⟪Δ a, ι b⟫ = ⟪ι a, Δ b⟫`
-for the inner product of `H^s`, where `ι : H^t → H^s` is the inclusion. -/
+/-- *The Laplacian is symmetric*: for $`a, b \in H^t` and $`s + 2 \le t`,
+$`\langle \Delta a, \iota b \rangle = \langle \iota a, \Delta b \rangle` for the inner product of
+$`H^s`, where $`\iota : H^t \to H^s` is the inclusion. -/
 theorem inner_laplacian_inclusion_comm {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     (T : ℝ) (h : s + 2 ≤ t) (hst : s ≤ t) (a b : CircleSobolev t F) :
     inner ℂ (laplacian T h a) (inclusion hst b) = inner ℂ (inclusion hst a) (laplacian T h b) := by
@@ -282,8 +304,8 @@ theorem inner_laplacian_inclusion_comm {F : Type*} [NormedAddCommGroup F] [Inner
 
 /-! ### The Green operator -/
 
-/-- The symbol `(T/(2πn))²` of the Green operator gains two orders of regularity:
-`(1 + |n|) ^ (s + 2) (T/(2πn))² ≤ (T/π)² (1 + |n|) ^ s`. At `n = 0` the symbol is `0`. -/
+/-- The symbol $`(T/(2\pi n))^2` of the Green operator gains two orders of regularity:
+$`(1 + |n|)^{s + 2} (T/(2\pi n))^2 \le (T/\pi)^2 (1 + |n|)^s`. At $`n = 0` the symbol is $`0`. -/
 private theorem weight_mul_norm_greenSymbol_le (T : ℝ) (n : ℤ) :
     weight (s + 2) n * ‖(((T / (2 * π * n)) ^ 2 : ℝ) : ℂ)‖ ≤
       (T / π) ^ 2 * weight s n := by
@@ -301,16 +323,17 @@ private theorem weight_mul_norm_greenSymbol_le (T : ℝ) (n : ℤ) :
           (div_le_one_of_le₀ hsq (by positivity)) (sq_nonneg _)) (weight_nonneg s n)
     _ = (T / π) ^ 2 * weight s n := by ring
 
-/-- The **Green operator** of the circle Laplacian, `H^s → H^(s + 2)`: the Fourier multiplier
-with symbol `(T/(2πn))² = (2πn/T)⁻²` for `n ≠ 0` and `0` for `n = 0`. For `T ≠ 0`, it inverts
-the Laplacian on the functions of mean zero and vanishes on the constants
-(`CircleSobolev.laplacian_greenOperator`, `CircleSobolev.greenOperator_laplacian`). -/
+/-- The *Green operator* of the circle Laplacian, $`H^s \to H^{s + 2}`: the Fourier multiplier with
+symbol $`(T/(2\pi n))^2 = (2\pi n/T)^{-2}` for $`n \ne 0` and $`0` for $`n = 0`. For $`T \ne 0`, it
+inverts the Laplacian on the functions of mean zero and vanishes on the constants
+({forward}`CircleSobolev.laplacian_greenOperator`,
+{forward}`CircleSobolev.greenOperator_laplacian`). -/
 def greenOperator (T : ℝ) : CircleSobolev s E →L[ℂ] CircleSobolev (s + 2) E :=
   fourierMultiplierOfBound (fun n ↦ (((T / (2 * π * n)) ^ 2 : ℝ) : ℂ))
     (weight_mul_norm_greenSymbol_le T)
 
-/-- The Green operator multiplies the `n`-th Fourier coefficient by `(T/(2πn))²`, which is `0`
-for `n = 0`. -/
+/-- The Green operator multiplies the {lean}`n`-th Fourier coefficient by $`(T/(2\pi n))^2`, which
+is $`0` for $`n = 0`. -/
 @[simp]
 theorem coeff_greenOperator (T : ℝ) (b : CircleSobolev s E) (n : ℤ) :
     (greenOperator T b).coeff n = (((T / (2 * π * n)) ^ 2 : ℝ) : ℂ) • b.coeff n :=
@@ -322,7 +345,7 @@ theorem greenOperator_single (T : ℝ) (n : ℤ) (x : E) :
       single n ((((T / (2 * π * n)) ^ 2 : ℝ) : ℂ) • x) :=
   fourierMultiplierOfBound_single _ n x
 
-/-- The Green operator gains two orders, with norm at most `(T/π)²`. -/
+/-- The Green operator gains two orders, with norm at most $`(T/\pi)^2`. -/
 theorem norm_greenOperator_le (T : ℝ) (b : CircleSobolev s E) :
     ‖greenOperator T b‖ ≤ (T / π) ^ 2 * ‖b‖ :=
   norm_fourierMultiplierOfBound_le _ b
@@ -332,8 +355,8 @@ theorem greenOperator_inclusion (T : ℝ) (hrs : r ≤ s) (b : CircleSobolev s E
     greenOperator T (inclusion hrs b) = inclusion (by linarith) (greenOperator T b) :=
   CircleSobolev.ext (funext fun n ↦ by simp)
 
-/-- The Green operator is the Fourier multiplier with the inverse symbol `(laplacianSymbol T)⁻¹`
-of order `-2`, the parametrix of the general theory. -/
+/-- The Green operator is the Fourier multiplier with the inverse symbol
+{lean}`(laplacianSymbol T)⁻¹` of order $`-2`, the parametrix of the general theory. -/
 theorem greenOperator_eq_fourierMultiplier (hT : T ≠ 0) :
     (greenOperator T : CircleSobolev s E →L[ℂ] CircleSobolev (s + 2) E) =
       fourierMultiplier (fun n ↦ (laplacianSymbol T n)⁻¹)
@@ -342,16 +365,16 @@ theorem greenOperator_eq_fourierMultiplier (hT : T ≠ 0) :
     rw [coeff_greenOperator, coeff_fourierMultiplier, laplacianSymbol_def, ← ofReal_inv,
       ← inv_pow, inv_div])
 
-/-- **The Green operator is a right inverse of the Laplacian up to the constants**: for `T ≠ 0`,
-`Δ G b = b - Π b`, where `Π b` is the constant term of `b`. -/
+/-- *The Green operator is a right inverse of the Laplacian up to the constants*: for $`T \ne 0`,
+$`\Delta G b = b - \Pi b`, where $`\Pi b` is the constant term of {lean}`b`. -/
 theorem laplacian_greenOperator (hT : T ≠ 0) (b : CircleSobolev s E) :
     laplacian T le_rfl (greenOperator T b) = b - single 0 (b.coeff 0) := by
   rw [laplacian_eq_fourierMultiplier hT, greenOperator_eq_fourierMultiplier hT,
     fourierMultiplier_fourierMultiplier_inv (isTheta_laplacianSymbol hT) rfl,
     indicator_setOf_laplacianSymbol_eq_zero hT]
 
-/-- **The Green operator is a left inverse of the Laplacian up to the constants**: for `T ≠ 0`,
-`G Δ a = a - Π a`, where `Π a` is the constant term of `a`. -/
+/-- *The Green operator is a left inverse of the Laplacian up to the constants*: for $`T \ne 0`,
+$`G \Delta a = a - \Pi a`, where $`\Pi a` is the constant term of {lean}`a`. -/
 theorem greenOperator_laplacian (hT : T ≠ 0) (h : s + 2 ≤ t) (a : CircleSobolev t E) :
     greenOperator T (laplacian T h a) = inclusion h (a - single 0 (a.coeff 0)) := by
   rw [← laplacian_inclusion T le_rfl h, laplacian_eq_fourierMultiplier hT,
@@ -361,17 +384,17 @@ theorem greenOperator_laplacian (hT : T ≠ 0) (h : s + 2 ≤ t) (a : CircleSobo
 
 /-! ### Solvability -/
 
-/-- **Solvability of `Δ a = b`.** For `T ≠ 0`, an element `b ∈ H^s` is the Laplacian of some
-`a ∈ H^(s + 2)` exactly when its mean, the constant Fourier coefficient, vanishes. A solution is
-`G b`. -/
+/-- *Solvability of $`\Delta a = b`.* For $`T \ne 0`, an element $`b \in H^s` is the Laplacian of
+some $`a \in H^{s + 2}` exactly when its mean, the constant Fourier coefficient, vanishes. A
+solution is $`G b`. -/
 theorem exists_laplacian_eq_iff (hT : T ≠ 0) (b : CircleSobolev s E) :
     (∃ a : CircleSobolev (s + 2) E, laplacian T le_rfl a = b) ↔ b.coeff 0 = 0 := by
   refine ⟨fun ⟨a, ha⟩ ↦ ha ▸ coeff_zero_laplacian T le_rfl a,
     fun hb ↦ ⟨greenOperator T b, ?_⟩⟩
   rw [laplacian_greenOperator hT, hb, map_zero, sub_zero]
 
-/-- A nonzero constant is not a Laplacian: the equation `Δ a = x`, `x ≠ 0` constant, has no
-solution in any `H^t`, since its right-hand side does not have mean zero. -/
+/-- A nonzero constant is not a Laplacian: the equation $`\Delta a = x`, $`x \ne 0` constant, has no
+solution in any $`H^t`, since its right-hand side does not have mean zero. -/
 theorem laplacian_ne_single_zero (T : ℝ) (h : s + 2 ≤ t) (a : CircleSobolev t E) {x : E}
     (hx : x ≠ 0) :
     laplacian T h a ≠ single 0 x := by
@@ -380,36 +403,38 @@ theorem laplacian_ne_single_zero (T : ℝ) (h : s + 2 ≤ t) (a : CircleSobolev 
   rw [ha] at this
   exact hx (by simpa using this)
 
-/-! ### The isomorphism `1 + Δ` -/
+/-! ### The isomorphism $`1 + \Delta` -/
 
 private theorem one_add_laplacianSymbol (T : ℝ) (n : ℤ) :
     1 + laplacianSymbol T n = ((1 + (2 * π * n / T) ^ 2 : ℝ) : ℂ) := by
   rw [laplacianSymbol_def, ofReal_add, ofReal_one]
 
-/-- For `T ≠ 0`, the symbol `(1 + (2πn/T)²) ^ r` of `(1 - ∂²) ^ r` is elliptic of order `2 r`. -/
+/-- For $`T \ne 0`, the symbol $`(1 + (2\pi n/T)^2)^r` of $`(1 - \partial^2)^r` is elliptic of order
+$`2r`. -/
 theorem isTheta_one_add_laplacianSymbol_rpow (hT : T ≠ 0) (r : ℝ) :
     (fun n : ℤ ↦ (((1 + (2 * π * n / T) ^ 2) ^ r : ℝ) : ℂ)) =Θ[cofinite] weight (2 * r) := by
   simpa only [mul_div_right_comm] using
     isTheta_one_add_mul_sq_rpow (div_ne_zero two_pi_pos.ne' hT) r
 
-/-- For `T ≠ 0`, the symbol `1 + (2πn/T)²` of `1 + Δ` is elliptic of order `2`: the case
-`r = 1` of `CircleSobolev.isTheta_one_add_laplacianSymbol_rpow`. -/
+/-- For $`T \ne 0`, the symbol $`1 + (2\pi n/T)^2` of $`1 + \Delta` is elliptic of order $`2`: the
+case $`r = 1` of {name}`CircleSobolev.isTheta_one_add_laplacianSymbol_rpow`. -/
 private theorem isTheta_one_add_laplacianSymbol (hT : T ≠ 0) :
     (fun n ↦ 1 + laplacianSymbol T n) =Θ[cofinite] weight 2 := by
   simpa only [one_add_laplacianSymbol, Real.rpow_one, mul_one] using
     isTheta_one_add_laplacianSymbol_rpow hT 1
 
-/-- The symbol `1 + (2πn/T)²` of `1 + Δ` never vanishes. -/
+/-- The symbol $`1 + (2\pi n/T)^2` of $`1 + \Delta` never vanishes. -/
 private theorem one_add_laplacianSymbol_ne_zero (T : ℝ) (n : ℤ) :
     1 + laplacianSymbol T n ≠ 0 := by
   rw [one_add_laplacianSymbol]
   exact_mod_cast (by positivity : (0 : ℝ) < 1 + (2 * π * n / T) ^ 2).ne'
 
-/-- **`1 + Δ = 1 - ∂²` is an isomorphism `H^t ≃ H^s`** for `s + 2 = t` and `T ≠ 0`,
-written `Δ + inclusion` since its two summands act between different spaces. It multiplies the
-`n`-th Fourier coefficient by `1 + (2πn/T)² ≥ 1`, and its inverse multiplies it by
-`(1 + (2πn/T)²)⁻¹` (`CircleSobolev.coeff_laplacianAddInclusionEquiv_symm`), on every mode
-including the constant one. -/
+/-- *$`1 + \Delta = 1 - \partial^2` is an isomorphism $`H^t \simeq H^s`* for $`s + 2 = t` and
+$`T \ne 0`, written $`\Delta` + {name}`TauCeti.CircleSobolev.inclusion` since its two summands act
+between different spaces. It multiplies the $`n`-th Fourier coefficient by
+$`1 + (2\pi n/T)^2 \ge 1`, and its inverse multiplies it by $`(1 + (2\pi n/T)^2)^{-1}`
+({forward}`CircleSobolev.coeff_laplacianAddInclusionEquiv_symm`), on every mode including the
+constant one. -/
 def laplacianAddInclusionEquiv (T : ℝ) (hT : T ≠ 0) (h : s + 2 = t) :
     CircleSobolev t E ≃L[ℂ] CircleSobolev s E :=
   fourierMultiplierEquiv (isTheta_one_add_laplacianSymbol hT)
@@ -421,7 +446,8 @@ theorem laplacianAddInclusionEquiv_apply (hT : T ≠ 0) (h : s + 2 = t) (a : Cir
   CircleSobolev.ext (funext fun n ↦ by
     simp [laplacianAddInclusionEquiv, laplacianSymbol_def, add_smul, add_comm])
 
-/-- The inverse of `1 + Δ` multiplies the `n`-th Fourier coefficient by `(1 + (2πn/T)²)⁻¹`. -/
+/-- The inverse of $`1 + \Delta` multiplies the {lean}`n`-th Fourier coefficient by
+$`(1 + (2\pi n/T)^2)^{-1}`. -/
 @[simp]
 theorem coeff_laplacianAddInclusionEquiv_symm (hT : T ≠ 0) (h : s + 2 = t) (b : CircleSobolev s E)
     (n : ℤ) :
@@ -431,28 +457,29 @@ theorem coeff_laplacianAddInclusionEquiv_symm (hT : T ≠ 0) (h : s + 2 = t) (b 
 
 /-! ### The Fredholm property -/
 
-/-- **The circle Laplacian is Fredholm**: for finite-dimensional `E` and `T ≠ 0`,
-`Δ : H^(s + 2) → H^s` is a Fredholm operator for every real `s`, as an elliptic Fourier
-multiplier of order `2`. -/
+/-- *The circle Laplacian is Fredholm*: for finite-dimensional {lean}`E` and $`T \ne 0`,
+$`\Delta : H^{s + 2} \to H^s` is a Fredholm operator for every real {lean}`s`, as an elliptic
+Fourier multiplier of order $`2`. -/
 theorem isFredholm_laplacian [FiniteDimensional ℂ E] (hT : T ≠ 0) :
     (laplacian T le_rfl : CircleSobolev (s + 2) E →L[ℂ] CircleSobolev s E).IsFredholm := by
   rw [laplacian_eq_fourierMultiplier hT]
   exact isFredholm_fourierMultiplier (isTheta_laplacianSymbol hT) rfl
 
-/-- For `T ≠ 0`, the range of `Δ : H^(s + 2) → H^s` consists of the elements of mean zero: it
-is the kernel of the constant Fourier coefficient. -/
+/-- For $`T \ne 0`, the range of $`\Delta : H^{s + 2} \to H^s` consists of the elements of mean
+zero: it is the kernel of the constant Fourier coefficient. -/
 theorem range_laplacian (hT : T ≠ 0) :
     (laplacian T le_rfl : CircleSobolev (s + 2) E →L[ℂ] CircleSobolev s E).range =
       (coeffCLM 0 : CircleSobolev s E →L[ℂ] E).ker := by
   ext b
   simpa using exists_laplacian_eq_iff hT b
 
-/-- **The circle Laplacian has index zero**: for `T ≠ 0`, the kernel of `Δ : H^(s + 2) → H^s`
-(the constants) and its cokernel (detected by the mean) are both identified with `E`; at `T = 0`,
-`Δ = 0` and `H^(s + 2) ≃ₗ H^s` gives equality of finranks directly. For finite-dimensional `E`
-and `T ≠ 0` this is the Fredholm index `dim E - dim E` of the Fredholm operator `Δ`
-(`CircleSobolev.isFredholm_laplacian`); for infinite-dimensional `E` both finranks are `0` by
-convention, and the statement carries no information. -/
+/-- *The circle Laplacian has index zero*: for $`T \ne 0`, the kernel of
+$`\Delta : H^{s + 2} \to H^s` (the constants) and its cokernel (detected by the mean) are both
+identified with {lean}`E`; at $`T = 0`, $`\Delta = 0` and $`H^{s + 2} \simeq_{\ell} H^s` gives
+equality of finranks directly. For finite-dimensional {lean}`E` and $`T \ne 0` this is the Fredholm
+index $`\dim E - \dim E` of the Fredholm operator $`\Delta`
+({name}`CircleSobolev.isFredholm_laplacian`); for infinite-dimensional {lean}`E` both finranks are
+$`0` by convention, and the statement carries no information. -/
 theorem index_laplacian (T : ℝ) :
     (laplacian T le_rfl : CircleSobolev (s + 2) E →L[ℂ] CircleSobolev s E).index = 0 := by
   rw [ContinuousLinearMap.index_def, LinearMap.index_eq_finrank_sub, sub_eq_zero]
@@ -480,9 +507,9 @@ theorem index_laplacian (T : ℝ) :
 
 /-! ### The elliptic estimate and elliptic regularity -/
 
-/-- **The elliptic estimate for the circle Laplacian**: for `T ≠ 0`,
-`‖a‖_{H^(s+2)} ≤ (T/π)² ‖Δ a‖_{H^s} + ‖a‖_{H^r}` for every `r ≤ s + 2`. The lower-order term
-controls the constant term of `a`, on which `Δ` vanishes. -/
+/-- *The elliptic estimate for the circle Laplacian*: for $`T \ne 0`,
+$`\|a\|_{H^{s+2}} \le (T/\pi)^2 \|\Delta a\|_{H^s} + \|a\|_{H^r}` for every $`r \le s + 2`. The
+lower-order term controls the constant term of {lean}`a`, on which $`\Delta` vanishes. -/
 theorem norm_le_mul_norm_laplacian_add_norm_inclusion (hT : T ≠ 0) (hr : r ≤ s + 2)
     (a : CircleSobolev (s + 2) E) :
     ‖a‖ ≤ (T / π) ^ 2 * ‖laplacian T le_rfl a‖ + ‖inclusion hr a‖ := by
@@ -498,17 +525,17 @@ theorem norm_le_mul_norm_laplacian_add_norm_inclusion (hT : T ≠ 0) (hr : r ≤
         rw [norm_single, weight_zero_right, one_mul]
         exact add_le_add (norm_greenOperator_le T _) h0
 
-/-- **Without the lower-order term the elliptic estimate fails**: if `E` is nontrivial, no
-constant `C` satisfies `‖a‖_{H^t} ≤ C ‖Δ a‖_{H^s}` for all `a`, since `Δ` kills the nonzero
-constants. -/
+/-- *Without the lower-order term the elliptic estimate fails*: if {lean}`E` is nontrivial, no
+constant $`C` satisfies $`\|a\|_{H^t} \le C \|\Delta a\|_{H^s}` for all $`a`, since $`\Delta` kills
+the nonzero constants. -/
 theorem not_exists_forall_norm_le_mul_norm_laplacian (T : ℝ) [Nontrivial E] (h : s + 2 ≤ t) :
     ¬∃ C : ℝ, ∀ a : CircleSobolev t E, ‖a‖ ≤ C * ‖laplacian T h a‖ := by
   rintro ⟨C, hC⟩
   obtain ⟨x, hx⟩ := exists_ne (0 : E)
   exact hx (by simpa [norm_single] using hC (single 0 x))
 
-/-- **On the complement of the kernel the lower-order term can be dropped**: for `T ≠ 0`, an
-element `a` of mean zero satisfies `‖a‖_{H^(s+2)} ≤ (T/π)² ‖Δ a‖_{H^s}`. -/
+/-- *On the complement of the kernel the lower-order term can be dropped*: for $`T \ne 0`, an
+element {lean}`a` of mean zero satisfies $`\|a\|_{H^{s+2}} \le (T/\pi)^2 \|\Delta a\|_{H^s}`. -/
 theorem norm_le_mul_norm_laplacian_of_coeff_zero_eq_zero (hT : T ≠ 0)
     {a : CircleSobolev (s + 2) E} (ha : a.coeff 0 = 0) :
     ‖a‖ ≤ (T / π) ^ 2 * ‖laplacian T le_rfl a‖ := by
@@ -517,8 +544,9 @@ theorem norm_le_mul_norm_laplacian_of_coeff_zero_eq_zero (hT : T ≠ 0)
   calc ‖a‖ = ‖greenOperator T (laplacian T le_rfl a)‖ := by rw [hG]
     _ ≤ (T / π) ^ 2 * ‖laplacian T le_rfl a‖ := norm_greenOperator_le T _
 
-/-- **Elliptic regularity for the circle Laplacian**: for `T ≠ 0`, if `a ∈ H^t` and `Δ a ∈ H^r`
-lies in the smaller space `H^s`, then `a ∈ H^(s + 2)`. Explicitly `a = G (Δ a) + Π a`. -/
+/-- *Elliptic regularity for the circle Laplacian*: for $`T \ne 0`, if $`a \in H^t` and
+$`\Delta a \in H^r` lies in the smaller space $`H^s`, then $`a \in H^{s + 2}`. Explicitly
+$`a = G(\Delta a) + \Pi a`. -/
 theorem exists_inclusion_eq_of_laplacian_eq_inclusion (hT : T ≠ 0) (h : r + 2 ≤ t)
     (hts : t ≤ s + 2) (a : CircleSobolev t E) (b : CircleSobolev s E)
     (hab : laplacian T h a = inclusion (by linarith) b) :

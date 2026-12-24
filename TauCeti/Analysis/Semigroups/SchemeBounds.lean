@@ -10,32 +10,39 @@ public import TauCeti.Analysis.Semigroups.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.Normed.Operator.PowerError
 import TauCeti.Analysis.Normed.Ring.PowerPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Error and perturbation bounds for time-stepping schemes
 
-A time-stepping scheme for a linear evolution on a real normed space `X` is a family
-`C : ℝ≥0 → X →L[ℝ] X` of bounded operators, one step operator `C τ` for each step size `τ > 0`;
-after `n` steps of size `τ` it approximates the solution at time `n τ` by `C τ ^ n`. When the
-exact evolution is a strongly continuous semigroup `S`, it is the stability of the scheme on a
-horizon `T`, a bound `‖C τ ^ n‖ ≤ K` for `0 < τ ≤ τ₀` and `n τ ≤ T`, that controls how the
-one-step errors accumulate. This file proves two quantitative consequences of such a bound.
+A time-stepping scheme for a linear evolution on a real normed space $`X` is a family
+$`C \colon \mathbb{R}_{\ge 0} \to L(X)`, with $`L(X)` the continuous $`\mathbb{R}`-linear maps from
+$`X` to $`X`, of bounded operators, one step operator $`C \tau` for each step size $`\tau > 0`;
+after $`n` steps of size $`\tau` it approximates the solution at time $`n \tau` by $`C \tau^n`. When
+the exact evolution is a strongly continuous semigroup $`S`, it is the stability of the scheme on a
+horizon $`T`, a bound $`\|C \tau^n\| \le K` for $`0 < \tau \le \tau_0` and $`n \tau \le T`, that
+controls how the one-step errors accumulate. This file proves two quantitative consequences of such
+a bound.
 
-* `TauCeti.Semigroups.norm_pow_apply_sub_le`, the global error bound: if the one-step error along
-  the orbit of `x` is at most `c τ ^ (p + 1)`, that is `‖C τ (S t x) - S τ (S t x)‖ ≤ c τ ^ (p + 1)`
-  for `0 < τ ≤ τ₀` and `t ≤ T`, then `‖C τ ^ n x - S (n τ) x‖ ≤ K c T τ ^ p` for `0 < τ ≤ τ₀` and
-  `n τ ≤ T`. A scheme whose local error has order `p + 1` has global error of order `p`.
-* `TauCeti.Semigroups.norm_add_pow_le`, perturbation: if `‖B τ‖ ≤ L τ` for `0 < τ ≤ τ₀`, then
-  `‖(C τ + B τ) ^ n‖ ≤ K e^(K L T)` for `0 < τ ≤ τ₀` and `n τ ≤ T`, so a perturbation of size
-  `O(τ)` keeps the powers bounded on the same range.
+* {forward}`TauCeti.Semigroups.norm_pow_apply_sub_le`, the global error bound: if the one-step error
+  along the orbit of $`x` is at most $`c \tau^{p + 1}`, that is
+  $`\|C \tau (S t x) - S \tau (S t x)\| \le c \tau^{p + 1}` for $`0 < \tau \le \tau_0` and
+  $`t \le T`, then $`\|C \tau^n x - S (n \tau) x\| \le K c T \tau^p` for $`0 < \tau \le \tau_0` and
+  $`n \tau \le T`. A scheme whose local error has order $`p + 1` has global error of order $`p`.
+* {forward}`TauCeti.Semigroups.norm_add_pow_le`, perturbation: if $`\|B \tau\| \le L \tau` for
+  $`0 < \tau \le \tau_0`, then $`\|(C \tau + B \tau)^n\| \le K e^{K L T}` for $`0 < \tau \le \tau_0`
+  and $`n \tau \le T`, so a perturbation of size $`O(\tau)` keeps the powers bounded on the same
+  range.
 
-The exponent `p` is real; the powers `τ ^ p` are real powers of `τ > 0`.
+The exponent $`p` is real; the powers $`\tau^p` are real powers of $`\tau > 0`.
 
 ## References
 
 * L. N. Trefethen, *Finite Difference and Spectral Methods for Ordinary and Partial Differential
   Equations*, 1996, §4.2, Theorems 4.2 and 4.3 (stated there without proof).
-* P. D. Lax and R. D. Richtmyer, *Survey of the stability of linear finite difference equations*,
+* P. D. Lax and R. D. Richtmyer, _Survey of the stability of linear finite difference equations_,
   Comm. Pure Appl. Math. 9 (1956), 267–293.
 -/
 
@@ -45,11 +52,12 @@ open scoped NNReal
 
 namespace TauCeti.Semigroups
 
-/-- **The global error bound for a stable scheme.** Suppose the powers of the scheme `C` are bounded
-by `K` for step sizes `0 < τ ≤ τ₀` and step counts with `n τ ≤ T`, and that along the orbit of `x`
-under the semigroup `S` the one-step error is at most `c τ ^ (p + 1)`:
-`‖C τ (S t x) - S τ (S t x)‖ ≤ c τ ^ (p + 1)` for `0 < τ ≤ τ₀` and `t ≤ T`. Then after `n` steps
-with `n τ ≤ T` the error is at most `K c T τ ^ p`. -/
+/-- *The global error bound for a stable scheme.* Suppose the powers of the scheme {lean}`C` are
+bounded by {lean}`K` for step sizes $`0 < \tau \le \tau_0` and step counts with $`n \tau \le T`, and
+that along the orbit of {lean}`x` under the semigroup {lean}`S` the one-step error is at most
+$`c \tau^{p + 1}`: $`\|C \tau (S t x) - S \tau (S t x)\| \le c \tau^{p + 1}` for
+$`0 < \tau \le \tau_0` and $`t \le T`. Then after {lean}`n` steps with $`n \tau \le T` the error is
+at most $`K c T \tau^p`. -/
 theorem norm_pow_apply_sub_le {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (S : StronglyContinuousSemigroup X) (C : ℝ≥0 → X →L[ℝ] X) {T τ₀ : ℝ≥0} {K c p : ℝ} {x : X}
     (hC : ∀ τ : ℝ≥0, 0 < τ → τ ≤ τ₀ → ∀ n : ℕ, (n : ℝ≥0) * τ ≤ T → ‖C τ ^ n‖ ≤ K)
@@ -75,9 +83,10 @@ theorem norm_pow_apply_sub_le {X : Type*} [NormedAddCommGroup X] [NormedSpace �
     _ = K * c * ((n : ℝ) * τ) * (τ : ℝ) ^ p := by rw [hpow]; ring
     _ ≤ K * c * T * (τ : ℝ) ^ p := by gcongr
 
-/-- **Stability under perturbations of size `O(τ)`.** Suppose the powers of the scheme `C` are
-bounded by `K` for step sizes `0 < τ ≤ τ₀` and step counts with `n τ ≤ T`, and that
-`‖B τ‖ ≤ L τ` for `0 < τ ≤ τ₀`. Then `‖(C τ + B τ) ^ n‖ ≤ K e^(K L T)` on the same range. -/
+/-- *Stability under perturbations of size $`O(\tau)`.* Suppose the powers of the scheme {lean}`C`
+are bounded by {lean}`K` for step sizes $`0 < \tau \le \tau_0` and step counts with $`n \tau \le T`,
+and that $`\|B \tau\| \le L \tau` for $`0 < \tau \le \tau_0`. Then
+$`\|(C \tau + B \tau)^n\| \le K e^{K L T}` on the same range. -/
 theorem norm_add_pow_le {X : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
     (C B : ℝ≥0 → X →L[ℝ] X) {T τ₀ : ℝ≥0} {K L : ℝ}
     (hC : ∀ τ : ℝ≥0, 0 < τ → τ ≤ τ₀ → ∀ n : ℕ, (n : ℝ≥0) * τ ≤ T → ‖C τ ^ n‖ ≤ K)

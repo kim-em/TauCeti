@@ -9,37 +9,40 @@ public import Mathlib.Analysis.FunctionalSpaces.BesselPotentialSpace
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Product
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tame product estimate on `H^s(ℝⁿ)`
+# The tame product estimate on $`H^s(\mathbb{R}^n)`
 
-Let `E` be a finite-dimensional real inner product space, `H` a complex Hilbert space and
-`s > 0`. If `u ∈ H^s(E)` and `v ∈ H^s(E, H)` are bounded functions, their pointwise product lies
-in `H^s(E, H)` (`TemperedDistribution.MemSobolev.smul_of_ae_eq`), and there is a constant `C`,
-depending only on `E`, `H` and `s`, with
+Let $`E` be a finite-dimensional real inner product space, $`H` a complex Hilbert space and
+$`s > 0`. If $`u \in H^s(E)` and $`v \in H^s(E, H)` are bounded functions, their pointwise product
+lies in $`H^s(E, H)` ({forward}`TemperedDistribution.MemSobolev.smul_of_ae_eq`), and there is a
+constant $`C`, depending only on $`E`, $`H` and $`s`, with
 
-`‖u v‖_{H^s} ≤ C (‖u‖_∞ ‖v‖_{H^s} + ‖u‖_{H^s} ‖v‖_∞)`
+$`\|u v\|_{H^s} \le C (\|u\|_{\infty} \|v\|_{H^s} + \|u\|_{H^s} \|v\|_{\infty})`
 
-(`TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`). Here `H^s(E, H)` is
-Mathlib's Bessel-potential space `H^{s,2}`, with norm `‖J^s u‖₂`.
+({forward}`TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`). Here $`H^s(E, H)` is
+Mathlib's Bessel-potential space $`H^{s,2}`, with norm $`\|J^s u\|_2`.
 
-Unlike the algebra estimate `‖u v‖_{H^s} ≤ C ‖u‖_{H^s} ‖v‖_{H^s}` of
-`TauCeti.Analysis.Sobolev.BesselPotential.Algebra`, which needs `s > n / 2`, the tame estimate
-holds for every `s > 0`, and it is linear in the highest norm `‖·‖_{H^s}`. This is the form in
-which nonlinear terms are bounded in energy estimates on the scale `H^s`: a quadratic expression
-in a field costs one factor `‖·‖_{H^s}` against one factor `‖·‖_∞`, the latter controlled by a
-lower norm.
+Unlike the algebra estimate $`\|u v\|_{H^s} \le C \|u\|_{H^s} \|v\|_{H^s}` of
+{module -checked}`TauCeti.Analysis.Sobolev.BesselPotential.Algebra`, which needs $`s > n / 2`, the
+tame estimate holds for every $`s > 0`, and it is linear in the highest norm $`\|\cdot\|_{H^s}`.
+This is the form in which nonlinear terms are bounded in energy estimates on the scale $`H^s`: a
+quadratic expression in a field costs one factor $`\|\cdot\|_{H^s}` against one factor
+$`\|\cdot\|_{\infty}`, the latter controlled by a lower norm.
 
-The estimate is the case `p₁ = p₂ = r = q = 2`, `p₃ = p₄ = ∞` of the tame product estimate on
-Besov spaces, `TauCeti.BesovSpace.exists_toDistr_eq_smul_and_norm_le`, since
-`H^{s,2} = B^s_{2,2}` with equivalent norms (`TauCeti.BesovSpace.besselPotentialSpaceEquiv`).
+The estimate is the case $`p_1 = p_2 = r = q = 2`, $`p_3 = p_4 = \infty` of the tame product
+estimate on Besov spaces, {name}`TauCeti.BesovSpace.exists_toDistr_eq_smul_and_norm_le`, since
+$`H^{s,2} = B^s_{2,2}` with equivalent norms ({name}`TauCeti.BesovSpace.besselPotentialSpaceEquiv`).
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Corollary 2.86.
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
 -/
 
 public section
@@ -55,7 +58,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TemperedDistribution
 
-/-- The tame product estimate, with the product realized as an element of `H^s(E, H)`. -/
+/-- The tame product estimate, with the product realized as an element of $`H^s(E, H)`. -/
 private theorem exists_besselPotentialSpace_toDistr_eq_smul_and_norm_le (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : Lp ℂ 2 (volume : Measure E)} {v : Lp H 2 (volume : Measure E)}
       (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ))) (hv : MemSobolev s 2 (v : 𝓢'(E, H)))
@@ -99,9 +102,10 @@ private theorem exists_besselPotentialSpace_toDistr_eq_smul_and_norm_le (hs : 0 
         exact hwn.trans (by gcongr)
     _ = _ := by ring
 
-/-- **Products of bounded `H^s` functions, `s > 0`, are in `H^s`.** If `u ∈ H^s(E)` and
-`v ∈ H^s(E, H)` are `L²` functions that are almost everywhere equal to `L^∞` functions `f` and
-`g`, then their pointwise product, the `L²` function `u • g`, lies in `H^s(E, H)`. -/
+/-- *Products of bounded $`H^s` functions, $`s > 0`, are in $`H^s`.* If $`u \in H^s(E)` and
+$`v \in H^s(E, H)` are $`L^2` functions that are almost everywhere equal to $`L^{\infty}` functions
+{lean}`f` and {lean}`g`, then their pointwise product, the $`L^2` function $`u \cdot g`, lies in
+$`H^s(E, H)`. -/
 theorem MemSobolev.smul_of_ae_eq (hs : 0 < s) {u : Lp ℂ 2 (volume : Measure E)}
     {v : Lp H 2 (volume : Measure E)} (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ)))
     (hv : MemSobolev s 2 (v : 𝓢'(E, H))) {f : Lp ℂ ∞ (volume : Measure E)}
@@ -112,12 +116,12 @@ theorem MemSobolev.smul_of_ae_eq (hs : 0 < s) {u : Lp ℂ 2 (volume : Measure E)
       hu hv hf hg
   exact hw ▸ w.memSobolev_toDistr
 
-/-- **The tame product estimate on `H^s`, `s > 0`** (Bahouri–Chemin–Danchin, Corollary 2.86;
-Kato–Ponce). There is a constant `C`, depending only on `E`, `H` and `s`, such that for `L²`
-functions `u ∈ H^s(E)` and `v ∈ H^s(E, H)` that are almost everywhere equal to `L^∞` functions
-`f` and `g`,
+/-- *The tame product estimate on $`H^s`, $`s > 0`* (Bahouri–Chemin–Danchin, Corollary 2.86;
+Kato–Ponce). There is a constant $`C`, depending only on {lean}`E`, {lean}`H` and {lean}`s`, such
+that for $`L^2` functions $`u \in H^s(E)` and $`v \in H^s(E, H)` that are almost everywhere equal to
+$`L^{\infty}` functions $`f` and $`g`,
 
-`‖u v‖_{H^s} ≤ C (‖f‖_∞ ‖v‖_{H^s} + ‖u‖_{H^s} ‖g‖_∞)`. -/
+$`\|u v\|_{H^s} \le C (\|f\|_{\infty} \|v\|_{H^s} + \|u\|_{H^s} \|g\|_{\infty})`. -/
 theorem exists_norm_toBesselPotentialSpace_smul_le (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : Lp ℂ 2 (volume : Measure E)} {v : Lp H 2 (volume : Measure E)}
       (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ))) (hv : MemSobolev s 2 (v : 𝓢'(E, H)))

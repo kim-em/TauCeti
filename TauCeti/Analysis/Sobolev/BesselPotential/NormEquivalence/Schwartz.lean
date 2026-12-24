@@ -13,33 +13,37 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Postcomposition
 import TauCeti.Analysis.Sobolev.BesselPotential.Conjugation
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{k,p}` and `H^{k,p}` norms of Schwartz functions
+# The $`W^{k,p}` and $`H^{k,p}` norms of Schwartz functions
 
-Let `E` be a finite-dimensional real inner product space, `1 < p < ∞` and `k` a natural number.
-For a complex Schwartz function `u` on `E`, this file compares the norm of `u` in Mathlib's
-Bessel-potential space `H^{k,p}(E, ℂ)` with the `Lᵖ` norms of the classical derivatives of orders
-`0` through `k` of `u` and of its real and imaginary parts: there are constants `C` and `C'` with
+Let $`E` be a finite-dimensional real inner product space, $`1 < p < \infty` and $`k` a natural
+number. For a complex Schwartz function $`u` on $`E`, this file compares the norm of $`u` in
+Mathlib's Bessel-potential space $`H^{k,p}(E, \mathbb{C})` with the $`L^p` norms of the classical
+derivatives of orders $`0` through $`k` of $`u` and of its real and imaginary parts: there are
+constants $`C` and $`C'` with
 
-`‖u‖_{H^{k,p}} ≤ C ∑_{i ≤ k} (‖Dⁱ (Re u)‖_{Lᵖ} + ‖Dⁱ (Im u)‖_{Lᵖ})` and
-`‖Dⁱ u‖_{Lᵖ} ≤ C' ‖u‖_{H^{k,p}}` for `i ≤ k`
+$`\|u\|_{H^{k,p}} \le C \sum_{i \le k} \left(\|D^i (\operatorname{Re} u)\|_{L^p} + \|D^i (\operatorname{Im} u)\|_{L^p}\right)`
+and $`\|D^i u\|_{L^p} \le C' \|u\|_{H^{k,p}}` for $`i \le k`
 
-(`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_sum_lpNorm_iteratedFDeriv_re_add_im` and
-`SchwartzMap.exists_lpNorm_iteratedFDeriv_le_norm_toBesselPotentialSpaceCLM`). These are the
-complex-valued, quantitative forms of Calderón's identification `W^{k,p}(E) = H^{k,p}(E)` of
-`TauCeti.Wkp.toBesselPotentialSpace`, which concerns real functions.
+({forward}`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_sum_lpNorm_iteratedFDeriv_re_add_im`
+and {forward}`SchwartzMap.exists_lpNorm_iteratedFDeriv_le_norm_toBesselPotentialSpaceCLM`). These
+are the complex-valued, quantitative forms of Calderón's identification $`W^{k,p}(E) = H^{k,p}(E)`
+of {name}`TauCeti.Wkp.toBesselPotentialSpace`, which concerns real functions.
 
-The reduction to real functions uses that complex conjugation is isometric on `H^{s,p}`
-(`BesselPotentialSpace.norm_conjPostcomp_apply`), so that the real part `(u + conj u) / 2` of a
-Schwartz function has `H^{s,p}` norm at most that of `u`
-(`SchwartzMap.norm_toBesselPotentialSpaceCLM_postcompCLM_re_le`), for every real order `s` and
-every `1 ≤ p ≤ ∞`.
+The reduction to real functions uses that complex conjugation is isometric on $`H^{s,p}`
+({name}`BesselPotentialSpace.norm_conjPostcomp_apply`), so that the real part
+$`(u + \operatorname{conj}(u)) / 2` of a Schwartz function has $`H^{s,p}` norm at most that of $`u`
+({name}`SchwartzMap.norm_toBesselPotentialSpaceCLM_postcompCLM_re_le`), for every real order $`s`
+and every $`1 \le p \le \infty`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.5.6 (the spaces `H^{k,p}` and
-  `W^{k,p}` coincide for `1 < p < ∞`).
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.5.6 (the spaces $`H^{k,p}` and
+  $`W^{k,p}` coincide for $`1 < p < \infty`).
 -/
 
 public section
@@ -54,7 +58,7 @@ namespace SchwartzMap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-! ### Comparison with the `Lᵖ` norms of the derivatives -/
+/-! ### Comparison with the $`L^p` norms of the derivatives -/
 
 section Comparison
 
@@ -62,9 +66,9 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞)
 
 include hp hp_top
 
-/-- The real part of a complex Schwartz function `v`, as an element of `W^{k,p}(E)`: its image in
-`H^{k,p}` is the real part of `v`, as a complex Schwartz function, and its norm is at most the sum
-of the `Lᵖ` norms of the derivatives of the real part of `v`. -/
+/-- The real part of a complex Schwartz function {lean}`v`, as an element of $`W^{k,p}(E)`: its
+image in $`H^{k,p}` is the real part of {lean}`v`, as a complex Schwartz function, and its norm is
+at most the sum of the $`L^p` norms of the derivatives of the real part of {lean}`v`. -/
 private theorem exists_wkp_re (k : ℕ) (v : 𝓢(E, ℂ)) :
     ∃ w : TauCeti.Wkp (volume : Measure E) ⊤ p k,
       (TauCeti.Wkp.value k w : E → ℝ) =ᵐ[volume] (reCLM ∘ v) ∧
@@ -88,10 +92,11 @@ private theorem exists_wkp_re (k : ℕ) (v : 𝓢(E, ℂ)) :
   refine integral_congr_ae (hw.mono fun x hx ↦ ?_)
   simp [hx, postcompCLM_apply, smul_eq_mul]
 
-/-- **The `H^{k,p}` norm of a Schwartz function is bounded by the `Lᵖ` norms of the derivatives of
-its real and imaginary parts.** For `1 < p < ∞` and a natural number `k` there is a constant `C`
-such that every complex Schwartz function `u` on `E` satisfies
-`‖u‖_{H^{k,p}} ≤ C ∑_{i ≤ k} (‖Dⁱ (Re u)‖_{Lᵖ} + ‖Dⁱ (Im u)‖_{Lᵖ})`. -/
+/-- *The $`H^{k,p}` norm of a Schwartz function is bounded by the $`L^p` norms of the derivatives of
+its real and imaginary parts.* For $`1 < p < \infty` and a natural number {lean}`k` there is a
+constant $`C` such that every complex Schwartz function $`u` on {lean}`E` satisfies
+$`\|u\|_{H^{k,p}} \le C \sum_{i \le k} \left(\|D^i (\operatorname{Re} u)\|_{L^p} + \|D^i (\operatorname{Im} u)\|_{L^p}\right)`.
+-/
 theorem exists_norm_toBesselPotentialSpaceCLM_le_sum_lpNorm_iteratedFDeriv_re_add_im (k : ℕ) :
     ∃ C, ∀ u : 𝓢(E, ℂ), ‖toBesselPotentialSpaceCLM k p u‖ ≤
       C * ∑ i ∈ Finset.range (k + 1), (lpNorm (iteratedFDeriv ℝ i (reCLM ∘ u)) p volume +
@@ -125,8 +130,8 @@ theorem exists_norm_toBesselPotentialSpaceCLM_le_sum_lpNorm_iteratedFDeriv_re_ad
         rw [Finset.sum_add_distrib, mul_add]
         linarith
 
-/-- The derivatives through order `k` of the real part of a Schwartz function `v` are bounded in
-`Lᵖ` by the `H^{k,p}` norm of `v`, through `W^{k,p}`. -/
+/-- The derivatives through order {lean}`k` of the real part of a Schwartz function $`v` are bounded
+in $`L^p` by the $`H^{k,p}` norm of $`v`, through $`W^{k,p}`. -/
 private theorem exists_lpNorm_iteratedFDeriv_postcompCLM_re_le (k : ℕ) :
     ∃ C, ∀ v : 𝓢(E, ℂ), ∀ i ≤ k,
       lpNorm (iteratedFDeriv ℝ i (postcompCLM (ofRealCLM ∘L reCLM) v)) p volume ≤
@@ -155,9 +160,10 @@ private theorem exists_lpNorm_iteratedFDeriv_postcompCLM_re_le (k : ℕ) :
         · exact le_max_left _ _
         · exact norm_toBesselPotentialSpaceCLM_postcompCLM_re_le v
 
-/-- **The `Lᵖ` norms of the derivatives of a Schwartz function are bounded by its `H^{k,p}`
-norm.** For `1 < p < ∞` and a natural number `k` there is a constant `C` such that every complex
-Schwartz function `u` on `E` satisfies `‖Dⁱ u‖_{Lᵖ} ≤ C ‖u‖_{H^{k,p}}` for every `i ≤ k`. -/
+/-- *The $`L^p` norms of the derivatives of a Schwartz function are bounded by its $`H^{k,p}` norm.*
+For $`1 < p < \infty` and a natural number {lean}`k` there is a constant $`C` such that every
+complex Schwartz function $`u` on {lean}`E` satisfies $`\|D^i u\|_{L^p} \le C \|u\|_{H^{k,p}}` for
+every $`i \le k`. -/
 theorem exists_lpNorm_iteratedFDeriv_le_norm_toBesselPotentialSpaceCLM (k : ℕ) :
     ∃ C, ∀ u : 𝓢(E, ℂ), ∀ i ≤ k,
       lpNorm (iteratedFDeriv ℝ i u) p volume ≤ C * ‖toBesselPotentialSpaceCLM k p u‖ := by

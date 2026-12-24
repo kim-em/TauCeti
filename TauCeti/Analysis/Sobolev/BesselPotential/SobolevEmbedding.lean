@@ -13,46 +13,53 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Convolution
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev embedding of Bessel-potential spaces
 
-Let `E` be a real inner product space of finite dimension `n`, `δ > 0` and `1 < p < q < ∞` with
-`1 / q = 1 / p - δ / n`. Then
+Let $`E` be a real inner product space of finite dimension $`n`, $`\delta > 0` and
+$`1 < p < q < \infty` with $`1 / q = 1 / p - \delta / n`. Then
 
-`H^{s + δ, p}(E, F) ⊆ H^{s, q}(E, F)`
+$`H^{s + \delta, p}(E, F) \subseteq H^{s, q}(E, F)`
 
-continuously, for every real order `s` and every complex Banach space `F`
-(`TemperedDistribution.MemSobolev.of_add_of_inv_eq`, `BesselPotentialSpace.sobolevEmbedding`).
-Trading `δ` orders of smoothness for integrability, the exponent `q` is the one forced by scaling.
+continuously, for every real order $`s` and every complex Banach space $`F`
+({forward}`TemperedDistribution.MemSobolev.of_add_of_inv_eq`,
+{forward}`BesselPotentialSpace.sobolevEmbedding`). Trading $`\delta` orders of smoothness for
+integrability, the exponent $`q` is the one forced by scaling.
 
-The proof writes the Bessel potential `J^{-δ}` on `Lᵖ` as convolution with the Bessel kernel `G_δ`
-(`TemperedDistribution.besselPotential_neg_toTemperedDistribution_apply`): the symbol
-`(1 + ‖ξ‖²) ^ (-δ / 2)` is the Fourier transform of the integrable kernel `G_δ`
-(`TauCeti.fourier_besselKernel`), so the general convolution theorem for Fourier multipliers
-applies. The kernel is dominated by the Riesz kernel `‖x‖ ^ (δ - n)`
-(`TauCeti.besselKernel_le_mul_norm_rpow`), so `G_δ ⋆ f` is dominated by the Riesz potential of
-`f`, which the Hardy–Littlewood–Sobolev inequality (`TauCeti.exists_eLpNorm_rieszPotential_le`)
-bounds in `L^q`. Since `J^s u = J^{-δ} (J^{s + δ} u)`, an element of `H^{s + δ, p}` lies in
-`H^{s, q}` (`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le`).
+The proof writes the Bessel potential $`J^{-\delta}` on $`L^p` as convolution with the Bessel kernel
+$`G_{\delta}` ({forward}`TemperedDistribution.besselPotential_neg_toTemperedDistribution_apply`):
+the symbol $`(1 + \|\xi\|^2)^{-\delta / 2}` is the Fourier transform of the integrable kernel
+$`G_{\delta}` ({name}`TauCeti.fourier_besselKernel`), so the general convolution theorem for Fourier
+multipliers applies. The kernel is dominated by the Riesz kernel $`\|x\|^{\delta - n}`
+({name}`TauCeti.besselKernel_le_mul_norm_rpow`), so $`G_{\delta} \star f` is dominated by the Riesz
+potential of $`f`, which the Hardy–Littlewood–Sobolev inequality
+({name}`TauCeti.exists_eLpNorm_rieszPotential_le`) bounds in $`L^q`. Since
+$`J^s u = J^{-\delta} (J^{s + \delta} u)`, an element of $`H^{s + \delta, p}` lies in $`H^{s, q}`
+({forward}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le`).
 
 ## Main declarations
 
-* `TemperedDistribution.besselPotential_neg_toTemperedDistribution_apply`: `J^{-δ} f = G_δ ⋆ f`
-  for `f ∈ Lᵖ`, `1 ≤ p ≤ ∞`.
-* `TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le`: `J^{-δ}` maps `Lᵖ` boundedly
-  into `L^q` for `1 < p` and `1 / q = 1 / p - δ / n`.
-* `TemperedDistribution.MemSobolev.of_add_of_inv_eq`: the Sobolev embedding for the predicate.
-* `BesselPotentialSpace.sobolevEmbedding`: the Sobolev embedding as a continuous linear map.
-* `SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_of_lt`: for Schwartz functions and
-  `1 < p < q < ∞`, `‖u‖_{H^{t,q}} ≤ C ‖u‖_{H^{s,p}}` whenever `t + n (1 / p - 1 / q) ≤ s`, in every
-  dimension `n`.
+* {forward}`TemperedDistribution.besselPotential_neg_toTemperedDistribution_apply`:
+  $`J^{-\delta} f = G_{\delta} \star f` for $`f \in L^p`, $`1 \le p \le \infty`.
+* {forward}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le`: $`J^{-\delta}` maps
+  $`L^p` boundedly into $`L^q` for $`1 < p` and $`1 / q = 1 / p - \delta / n`.
+* {forward}`TemperedDistribution.MemSobolev.of_add_of_inv_eq`: the Sobolev embedding for the
+  predicate.
+* {forward}`BesselPotentialSpace.sobolevEmbedding`: the Sobolev embedding as a continuous linear
+  map.
+* {forward}`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_of_lt`: for Schwartz functions and
+  $`1 < p < q < \infty`, $`\|u\|_{H^{t,q}} \le C \|u\|_{H^{s,p}}` whenever
+  $`t + n (1 / p - 1 / q) \le s`, in every dimension $`n`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V,
   §2.2 and §3.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., §1.2 (Theorem 1.2.4 and Corollary 1.2.5).
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., §1.2 (Theorem 1.2.4 and Corollary 1.2.5).
 -/
 
 public section
@@ -68,16 +75,16 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 namespace TemperedDistribution
 
 omit [CompleteSpace F] in
-/-- `J^{-δ}` is the Fourier multiplier with symbol `(1 + ‖ξ‖²) ^ (-δ / 2)`, the Fourier transform
-of the Bessel kernel `G_δ` (`TauCeti.fourier_besselKernel`). -/
+/-- $`J^{-\delta}` is the Fourier multiplier with symbol $`(1 + \|\xi\|^2)^{-\delta / 2}`, the
+Fourier transform of the Bessel kernel $`G_{\delta}` ({name}`TauCeti.fourier_besselKernel`). -/
 private theorem besselPotential_neg_eq_fourierMultiplierCLM (δ : ℝ) :
     besselPotential E F (-δ) =
       fourierMultiplierCLM F (fun ξ : E ↦ (((1 + ‖ξ‖ ^ 2) ^ (-δ / 2) : ℝ) : ℂ)) := by
   rw [besselPotential]
 
-/-- **The Bessel potential of negative order is convolution with the Bessel kernel.** For `δ > 0`
-and `f ∈ Lᵖ`, `1 ≤ p ≤ ∞`, the tempered distribution `J^{-δ} f` pairs with every test function
-`φ` as the convolution `G_δ ⋆ f` does. -/
+/-- *The Bessel potential of negative order is convolution with the Bessel kernel.* For
+$`\delta > 0` and $`f \in L^p`, $`1 \le p \le \infty`, the tempered distribution $`J^{-\delta} f`
+pairs with every test function {lean}`φ` as the convolution $`G_{\delta} \star f` does. -/
 theorem besselPotential_neg_toTemperedDistribution_apply {δ : ℝ} (hδ : 0 < δ) {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (f : Lp F p (volume : Measure E)) (φ : 𝓢(E, ℂ)) :
     besselPotential E F (-δ) (f : 𝓢'(E, F)) φ =
@@ -88,8 +95,8 @@ theorem besselPotential_neg_toTemperedDistribution_apply {δ : ℝ} (hδ : 0 < �
     (integrable_besselKernel hδ).ofReal (by fun_prop) (funext (fourier_besselKernel hδ)) f φ
 
 omit [CompleteSpace F] in
-/-- The convolution `G_δ ⋆ f` is dominated pointwise by a multiple of the Riesz potential of
-order `δ` of `f`, for `0 < δ < n`. -/
+/-- The convolution $`G_{\delta} \star f` is dominated pointwise by a multiple of the Riesz
+potential of order {lean}`δ` of $`f`, for $`0 < \delta < n`. -/
 private theorem exists_eNorm_besselKernel_convolution_le {δ : ℝ} (hδ : 0 < δ)
     (hδn : δ < Module.finrank ℝ E) :
     ∃ c : ℝ, ∀ (f : E → F) (x : E),
@@ -122,8 +129,8 @@ private theorem exists_eNorm_besselKernel_convolution_le {δ : ℝ} (hδ : 0 < �
   exact (mul_le_mul_left (hK (x - y)) _).trans_eq (mul_assoc _ _ _)
 
 omit [CompleteSpace F] in
-/-- **Hardy–Littlewood–Sobolev for the Bessel kernel.** For `0 < δ < n`, `1 < p` and
-`1 / q = 1 / p - δ / n`, convolution with `G_δ` is bounded from `Lᵖ` to `L^q`. -/
+/-- *Hardy–Littlewood–Sobolev for the Bessel kernel.* For $`0 < \delta < n`, $`1 < p` and
+$`1 / q = 1 / p - \delta / n`, convolution with $`G_{\delta}` is bounded from $`L^p` to $`L^q`. -/
 private theorem exists_eLpNorm_besselKernel_convolution_le {δ : ℝ} (hδ : 0 < δ)
     (hδn : δ < Module.finrank ℝ E) {p q : ℝ≥0} (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) :
@@ -142,10 +149,10 @@ private theorem exists_eLpNorm_besselKernel_convolution_le {δ : ℝ} (hδ : 0 <
     _ = (C * ‖c‖₊ : ℝ≥0) * eLpNorm f p volume := by
       rw [eLpNorm_const_smul, ← mul_assoc, ENNReal.coe_mul, eNorm_eq_nnNorm]
 
-/-- **The Bessel potential `J^{-δ}` maps `Lᵖ` to `L^q`.** For `δ > 0`, `1 < p` and
-`1 / q = 1 / p - δ / n`, where `n` is the dimension of `E`, there is `C` such that for every
-`f ∈ Lᵖ` the tempered distribution `J^{-δ} f` is an `L^q` function `g` with
-`‖g‖_q ≤ C ‖f‖_p`. -/
+/-- *The Bessel potential $`J^{-\delta}` maps $`L^p` to $`L^q`.* For $`\delta > 0`, $`1 < p` and
+$`1 / q = 1 / p - \delta / n`, where $`n` is the dimension of {lean}`E`, there is $`C` such that for
+every $`f \in L^p` the tempered distribution $`J^{-\delta} f` is an $`L^q` function $`g` with
+$`\|g\|_q \le C \|f\|_p`. -/
 theorem exists_besselPotential_neg_eq_and_norm_le {δ : ℝ} (hδ : 0 < δ) {p q : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] [Fact (1 ≤ (q : ℝ≥0∞))] (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) :
@@ -175,9 +182,9 @@ theorem exists_besselPotential_neg_eq_and_norm_le {δ : ℝ} (hδ : 0 < δ) {p q
   rw [ENNReal.toReal_mul, ENNReal.coe_toReal, ← Lp.norm_def] at hgf
   exact hgf
 
-/-- **The Sobolev embedding of Bessel-potential spaces.** For `δ > 0`, `1 < p` and
-`1 / q = 1 / p - δ / n`, where `n` is the dimension of `E`, every tempered distribution in
-`H^{s + δ, p}` lies in `H^{s, q}`. -/
+/-- *The Sobolev embedding of Bessel-potential spaces.* For $`\delta > 0`, $`1 < p` and
+$`1 / q = 1 / p - \delta / n`, where $`n` is the dimension of {lean}`E`, every tempered distribution
+in $`H^{s + \delta, p}` lies in $`H^{s, q}`. -/
 theorem MemSobolev.of_add_of_inv_eq {δ s : ℝ} (hδ : 0 < δ) {p q : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] [Fact (1 ≤ (q : ℝ≥0∞))] (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) {u : 𝓢'(E, F)}
@@ -197,10 +204,11 @@ open TemperedDistribution
 variable {δ s : ℝ} {p q : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] [Fact (1 ≤ (q : ℝ≥0∞))]
 
 variable (E F s) in
-/-- **The Sobolev embedding** `H^{s + δ, p}(E, F) ⊆ H^{s, q}(E, F)` as a continuous linear map,
-for `δ > 0`, `1 < p` and `1 / q = 1 / p - δ / n`, where `n` is the dimension of `E`. It keeps the
-underlying tempered distribution (`BesselPotentialSpace.toDistr_sobolevEmbedding`); at the level
-of the predicate it is `TemperedDistribution.MemSobolev.of_add_of_inv_eq`. -/
+/-- *The Sobolev embedding* $`H^{s + \delta, p}(E, F) \subseteq H^{s, q}(E, F)` as a continuous
+linear map, for $`\delta > 0`, $`1 < p` and $`1 / q = 1 / p - \delta / n`, where $`n` is the
+dimension of {lean}`E`. It keeps the underlying tempered distribution
+({forward}`BesselPotentialSpace.toDistr_sobolevEmbedding`); at the level of the predicate it is
+{name}`TemperedDistribution.MemSobolev.of_add_of_inv_eq`. -/
 def sobolevEmbedding (hδ : 0 < δ) (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) :
     H^{s + δ, p}(E, F) →L[ℂ] H^{s, q}(E, F) :=
@@ -233,8 +241,8 @@ namespace SchwartzMap
 
 variable {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- In dimension `0` all the norms `‖u‖_{H^{s,p}}` are multiples of `‖u 0‖`, so each controls every
-other one. -/
+/-- In dimension $`0` all the norms $`\|u\|_{H^{s,p}}` are multiples of $`\|u 0\|`, so each controls
+every other one. -/
 private theorem exists_norm_toBesselPotentialSpaceCLM_le_of_finrank_eq_zero
     (hn : Module.finrank ℝ E = 0) (s t : ℝ) :
     ∃ C, ∀ u : 𝓢(E, F),
@@ -252,11 +260,12 @@ private theorem exists_norm_toBesselPotentialSpaceCLM_le_of_finrank_eq_zero
     norm_toBesselPotentialSpaceCLM_of_subsingleton s]
   field_simp
 
-/-- **The Sobolev embedding for Schwartz functions.** For `1 < p < q < ∞` and real orders `s, t`
-with `t + n (1 / p - 1 / q) ≤ s`, where `n` is the dimension of `E`, there is a constant `C` such
-that every Schwartz function `u` satisfies `‖u‖_{H^{t,q}} ≤ C ‖u‖_{H^{s,p}}`. In positive dimension
-this is `BesselPotentialSpace.sobolevEmbedding`; in dimension `0` every `H^{s,p}` norm of `u` is a
-multiple of `‖u 0‖`. -/
+/-- *The Sobolev embedding for Schwartz functions.* For $`1 < p < q < \infty` and real orders
+$`s, t` with $`t + n (1 / p - 1 / q) \le s`, where $`n` is the dimension of {lean}`E`, there is a
+constant $`C` such that every Schwartz function $`u` satisfies
+$`\|u\|_{H^{t,q}} \le C \|u\|_{H^{s,p}}`. In positive dimension this is
+{name}`BesselPotentialSpace.sobolevEmbedding`; in dimension $`0` every $`H^{s,p}` norm of $`u` is a
+multiple of $`\|u 0\|`. -/
 theorem exists_norm_toBesselPotentialSpaceCLM_le_of_lt (hp : 1 < p) (hp_top : p ≠ ∞)
     (hq_top : q ≠ ∞) (hpq : p < q) {s t : ℝ}
     (hδ : t + Module.finrank ℝ E * (p.toReal⁻¹ - q.toReal⁻¹) ≤ s) :

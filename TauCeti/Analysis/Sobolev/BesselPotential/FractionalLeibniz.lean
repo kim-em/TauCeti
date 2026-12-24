@@ -15,61 +15,70 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Analysis.Fourier.LittlewoodPaley.Synthesis
 import TauCeti.Analysis.Sobolev.BesselPotential.Multiplication
 import TauCeti.MeasureTheory.Function.LpSeminorm.SquareSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fractional Leibniz rule in `Lᵖ`
+# The fractional Leibniz rule in $`L^p`
 
-Let `V` be a finite-dimensional real inner product space, `F` a complex Hilbert space, `s > 0` and
-`1 < p < ∞`. Write `J^s` for the Bessel potential, the Fourier multiplier with symbol
-`(1 + ‖ξ‖ ^ 2) ^ (s / 2)`, so that `H^{s,p}` is normed by `‖J^s u‖_p`. This file proves the
-**fractional Leibniz rule**, or **Kato–Ponce inequality**: there is a constant `C` with
+Let $`V` be a finite-dimensional real inner product space, $`F` a complex Hilbert space, $`s > 0`
+and $`1 < p < \infty`. Write $`J^s` for the Bessel potential, the Fourier multiplier with symbol
+$`(1 + \|\xi\|^2)^{s / 2}`, so that $`H^{s,p}` is normed by $`\|J^s u\|_p`. This file proves the
+*fractional Leibniz rule*, or *Kato–Ponce inequality*: there is a constant $`C` with
 
-`‖J^s (f g)‖_p ≤ C (‖f‖_∞ ‖J^s g‖_p + ‖J^s f‖_p ‖g‖_∞)`
+$`\|J^s (f g)\|_p \le C (\|f\|_{\infty} \|J^s g\|_p + \|J^s f\|_p \|g\|_{\infty})`
 
-for all Schwartz functions `f : V → ℂ` and `g : V → F`
-(`TauCeti.exists_eLpNorm_fourierMultiplierCLM_smulLeftCLM_le`). Each factor carries the `s`
-derivatives in turn while the other one enters only through its supremum. For `p = 2` this is the
-tame product estimate `TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`. For `p ≠ 2`
-the Besov norms do not see `H^{s,p}`, and the estimate goes through the Littlewood–Paley square
-function instead. Together with the bound `‖u‖_∞ ≤ C ‖J^s u‖_p` for `s > n / p`, it bounds
-products in `H^{s,p}` for every order `s > n / p`, including the orders `0 < s < 1`, which
-interpolation between integer orders does not reach
-(`TemperedDistribution.MemSobolev.exists_memSobolev_complexBilin`).
+for all Schwartz functions $`f : V \to \mathbb{C}` and $`g : V \to F`
+({forward}`TauCeti.exists_eLpNorm_fourierMultiplierCLM_smulLeftCLM_le`). Each factor carries the
+$`s` derivatives in turn while the other one enters only through its supremum. For $`p = 2` this is
+the tame product estimate
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.TameProduct")}`TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`.
+For $`p \ne 2` the Besov norms do not see $`H^{s,p}`, and the estimate goes through the
+Littlewood–Paley square function instead. Together with the bound
+$`\|u\|_{\infty} \le C \|J^s u\|_p` for $`s > n / p`, it bounds products in $`H^{s,p}` for every
+order $`s > n / p`, including the orders $`0 < s < 1`, which interpolation between integer orders
+does not reach
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.FractionalMultiplication")}`TemperedDistribution.MemSobolev.exists_memSobolev_complexBilin`).
 
 ## The argument
 
-Let `Δₖ` be the Littlewood–Paley blocks of a bump function and `Sₖ = ∑_{i < k} Δᵢ` the
-low-frequency truncations, on Schwartz functions (`SchwartzMap.littlewoodPaleyBlock`,
-`SchwartzMap.littlewoodPaleyLowPass`). Since `S_{k+1} = Sₖ + Δₖ`, the products telescope:
+Let $`\Delta_k` be the Littlewood–Paley blocks of a bump function and $`S_k = \sum_{i < k} \Delta_i`
+the low-frequency truncations, on Schwartz functions ({name}`SchwartzMap.littlewoodPaleyBlock`,
+{name}`SchwartzMap.littlewoodPaleyLowPass`). Since $`S_{k+1} = S_k + \Delta_k`, the products
+telescope:
 
-`S_K f · S_K g = ∑_{k < K} hₖ`, `hₖ = Sₖ f · Δₖ g + Δₖ f · S_{k+1} g`.
+$`S_K f \cdot S_K g = \sum_{k < K} h_k`,
+$`h_k = S_k f \cdot \Delta_k g + \Delta_k f \cdot S_{k+1} g`.
 
-* **Spectra.** Each term `hₖ` has spectrum in the ball of radius `2^k (2 φ.rOut)`, as a product of
-  two functions with spectra in balls of radius `2^k φ.rOut`
-  (`SchwartzMap.isVanishingOn_fourier_littlewoodPaleyLowPass`,
-  `MeasureTheory.Lp.isVanishingOn_fourier_smul_closedBall`).
-* **Sizes.** The truncations are bounded on `L^∞` uniformly in `k`
-  (`SchwartzMap.eLpNorm_littlewoodPaleyLowPass_le`), so
-  `‖hₖ‖ ≤ A (‖f‖_∞ ‖Δₖ g‖ + ‖g‖_∞ ‖Δₖ f‖)` pointwise.
-* **Synthesis.** Since `s > 0`, a finite sum of functions with spectra in dyadic balls is bounded in
-  `H^{s,p}` by the `Lᵖ` norm of its weighted square function
-  (`TauCeti.exists_besselPotential_sum_eq_and_eLpNorm_le_of_ball`). By the triangle inequality in
-  `ℓ²`, the square function of the `hₖ` is at most `A ‖f‖_∞` times that of the `Δₖ g` plus
-  `A ‖g‖_∞` times that of the `Δₖ f`, and the Littlewood–Paley characterization of `H^{s,p}` in
-  `TauCeti.Analysis.Fourier.LittlewoodPaley.BesselPotential` bounds these by `‖J^s g‖_p` and
-  `‖J^s f‖_p`. Positivity of `s` lets all terms be treated alike,
-  without separating paraproducts with spectra in annuli from resonant terms.
-* **The limit.** On the indices `K ≤ k < K'` the weight `2^{ks}` is at most `2^{-K} 2^{k(s+1)}`,
-  so the same bound at the order `s + 1` makes `J^s (S_K f · S_K g)` a Cauchy sequence in `Lᵖ`. By
-  Bony's decomposition `S_K f · S_K g → f g` as tempered distributions
-  (`TemperedDistribution.tendsto_toTemperedDistribution_smul_of_littlewoodPaleyLowPass_eq`), so the
-  limit is `J^s (f g)`.
+* *Spectra.* Each term $`h_k` has spectrum in the ball of radius $`2^k (2 r)`, with $`r` the
+  {name}`ContDiffBump.rOut` of $`\varphi`, as a product of two functions with spectra in balls of
+  radius $`2^k r`, with $`r` the {name}`ContDiffBump.rOut` of $`\varphi`
+  ({name}`SchwartzMap.isVanishingOn_fourier_littlewoodPaleyLowPass`,
+  {name}`MeasureTheory.Lp.isVanishingOn_fourier_smul_closedBall`).
+* *Sizes.* The truncations are bounded on $`L^{\infty}` uniformly in $`k`
+  ({name}`SchwartzMap.eLpNorm_littlewoodPaleyLowPass_le`), so
+  $`\|h_k\| \le A (\|f\|_{\infty} \|\Delta_k g\| + \|g\|_{\infty} \|\Delta_k f\|)` pointwise.
+* *Synthesis.* Since $`s > 0`, a finite sum of functions with spectra in dyadic balls is bounded in
+  $`H^{s,p}` by the $`L^p` norm of its weighted square function
+  ({name}`TauCeti.exists_besselPotential_sum_eq_and_eLpNorm_le_of_ball`). By the triangle inequality
+  in $`\mathcal{l}^2`, the square function of the $`h_k` is at most $`A \|f\|_{\infty}` times that
+  of the $`\Delta_k g` plus $`A \|g\|_{\infty}` times that of the $`\Delta_k f`, and the
+  Littlewood–Paley characterization of $`H^{s,p}` in
+  {module}`TauCeti.Analysis.Fourier.LittlewoodPaley.BesselPotential` bounds these by $`\|J^s g\|_p`
+  and $`\|J^s f\|_p`. Positivity of $`s` lets all terms be treated alike, without separating
+  paraproducts with spectra in annuli from resonant terms.
+* *The limit.* On the indices $`K \le k < K'` the weight $`2^{ks}` is at most $`2^{-K} 2^{k(s+1)}`,
+  so the same bound at the order $`s + 1` makes $`J^s(S_K f \cdot S_K g)` a Cauchy sequence in
+  $`L^p`. By Bony's decomposition $`S_K f \cdot S_K g \to f g` as tempered distributions
+  ({name}`TemperedDistribution.tendsto_toTemperedDistribution_smul_of_littlewoodPaleyLowPass_eq`),
+  so the limit is $`J^s(f g)`.
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
-* L. Grafakos and S. Oh, *The Kato–Ponce inequality*, Comm. Partial Differential Equations **39**
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
+* L. Grafakos and S. Oh, _The Kato–Ponce inequality_, Comm. Partial Differential Equations *39*
   (2014), 1128–1157.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Sections 2.6
@@ -87,7 +96,8 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- The `k`-th term `Sₖ f · Δₖ g + Δₖ f · S_{k+1} g` of the product `f g`, as an `L²` function. -/
+/-- The {lean}`k`-th term $`S_k f \cdot \Delta_k g + \Delta_k f \cdot S_{k+1} g` of the product
+$`f g`, as an $`L^2` function. -/
 private noncomputable def piece (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ)) (g : 𝓢(V, F)) (k : ℕ) :
     Lp F 2 (volume : Measure V) :=
   (SchwartzMap.littlewoodPaleyLowPass ℂ φ k f).toLp ∞ volume •
@@ -118,8 +128,8 @@ private theorem piece_ae_eq (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ)) (g : 
     with x h₀ h₁ h₂ h₃ h₄ h₅ h₆
   rw [piece, h₀, Pi.add_apply, h₁, h₂, Pi.smul_apply', Pi.smul_apply', h₃, h₄, h₅, h₆]
 
-/-- **The spectrum of a term.** The Fourier transform of the `k`-th term vanishes outside the
-closed ball of radius `2^k (2 φ.rOut)`. -/
+/-- *The spectrum of a term.* The Fourier transform of the {lean}`k`-th term vanishes outside the
+closed ball of radius $`2^k (2 r)`, with $`r` the {name}`ContDiffBump.rOut` of $`\varphi`. -/
 private theorem isVanishingOn_fourier_piece (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ))
     (g : 𝓢(V, F)) (k : ℕ) :
     IsVanishingOn (𝓕 (piece φ f g k : 𝓢'(V, F)) : 𝓢'(V, F))
@@ -145,7 +155,7 @@ private theorem isVanishingOn_fourier_piece (φ : ContDiffBump (0 : V)) (f : �
   exact h₁.add h₂
 
 omit [CompleteSpace F] in
-/-- **The terms are dominated by the blocks**, with the `L^∞` norms of the truncations. -/
+/-- *The terms are dominated by the blocks*, with the $`L^{\infty}` norms of the truncations. -/
 private theorem ae_enorm_piece_le (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ)) (g : 𝓢(V, F))
     (k : ℕ) :
     ∀ᵐ x ∂(volume : Measure V), ‖piece φ f g k x‖ₑ ≤
@@ -172,7 +182,7 @@ private theorem ae_enorm_piece_le (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ))
         exacts [h₁.trans eLpNormEssSup_le_eLpNorm_top, h₂.trans eLpNormEssSup_le_eLpNorm_top]
 
 omit [CompleteSpace F] in
-/-- **Telescoping.** The first `K` terms add up to `S_K f · S_K g`. -/
+/-- *Telescoping.* The first {lean}`K` terms add up to $`S_K f \cdot S_K g`. -/
 private theorem sum_piece_ae_eq (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ)) (g : 𝓢(V, F))
     (K : ℕ) :
     (∑ k ∈ Finset.range K, piece φ f g k : Lp F 2 volume) =ᵐ[volume]
@@ -190,7 +200,7 @@ private theorem sum_piece_ae_eq (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ)) (
     simp only [SchwartzMap.littlewoodPaleyLowPass_succ, add_apply, smul_add, add_smul]
     abel
 
-/-- The first `K` terms add up to `S_K f · S_K g`, as tempered distributions. -/
+/-- The first {lean}`K` terms add up to $`S_K f \cdot S_K g`, as tempered distributions. -/
 private theorem coe_sum_piece (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ)) (g : 𝓢(V, F)) (K : ℕ) :
     ((∑ k ∈ Finset.range K, piece φ f g k : Lp F 2 volume) : 𝓢'(V, F)) =
       (((SchwartzMap.littlewoodPaleyLowPass ℂ φ K f).toLp ∞ volume •
@@ -205,7 +215,8 @@ private theorem coe_sum_piece (φ : ContDiffBump (0 : V)) (f : 𝓢(V, ℂ)) (g 
     with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, Pi.smul_apply', h₃, h₄]
 
-/-- The weighted square function `(∑_{k ∈ t} (2^{kr} ‖Δₖ u(x)‖)²)^{1/2}` of a Schwartz function. -/
+/-- The weighted square function $`(\sum_{k \in t} (2^{kr} \|\Delta_k u(x)\|)^2)^{1/2}` of a
+Schwartz function. -/
 private noncomputable def sqFun (φ : ContDiffBump (0 : V)) (r : ℝ) (t : Finset ℕ) (u : 𝓢(V, F))
     (x : V) : ℝ≥0∞ :=
   (∑ k ∈ t, (ENNReal.ofReal (((2 : ℝ) ^ k) ^ r) *
@@ -219,8 +230,8 @@ private theorem measurable_sqFun (φ : ContDiffBump (0 : V)) (r : ℝ) (t : Fins
       (SchwartzMap.littlewoodPaleyBlock F φ k u).continuous.eNorm.measurable).pow_const
         2).pow_const _
 
-/-- **The square function of the blocks is bounded by the Bessel-potential norm**, at every
-weight `r`. -/
+/-- *The square function of the blocks is bounded by the Bessel-potential norm*, at every
+weight {lean}`r`. -/
 private theorem exists_eLpNorm_sqFun_le (φ : ContDiffBump (0 : V)) (r : ℝ) {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (u : 𝓢(V, F)) (t : Finset ℕ), eLpNorm (sqFun φ r t u) p volume ≤
@@ -248,8 +259,8 @@ private theorem exists_eLpNorm_sqFun_le (φ : ContDiffBump (0 : V)) (r : ℝ) {p
   exact sum_le_tsum _
 
 omit [CompleteSpace F] in
-/-- **Tails of square functions.** On indices `k ≥ K` the weight `2^{ks}` is at most
-`2^{-K} 2^{k(s+1)}`. -/
+/-- *Tails of square functions.* On indices $`k \ge K` the weight $`2^{ks}` is at most
+$`2^{-K} 2^{k(s+1)}`. -/
 private theorem sqFun_le_of_le (φ : ContDiffBump (0 : V)) (s : ℝ) {t : Finset ℕ} {K : ℕ}
     (ht : ∀ k ∈ t, K ≤ k) (u : 𝓢(V, F)) (x : V) :
     sqFun φ s t u x ≤ ENNReal.ofReal ((2 : ℝ) ^ K)⁻¹ * sqFun φ (s + 1) t u x := by
@@ -265,9 +276,9 @@ private theorem sqFun_le_of_le (φ : ContDiffBump (0 : V)) (s : ℝ) {t : Finset
         rw [Real.rpow_add_one (by positivity)]
         ring
 
-/-- **The square function of the terms**, pointwise: with `A` the `L¹` norm of the kernel of the
-truncations, it is at most `A ‖f‖_∞ S_t g + A ‖g‖_∞ S_t f` almost everywhere, where `S_t` is the
-weighted square function over `t`. -/
+/-- *The square function of the terms*, pointwise: with $`A` the $`L^1` norm of the kernel of the
+truncations, it is at most $`A \|f\|_{\infty} S_t g + A \|g\|_{\infty} S_t f` almost everywhere,
+where $`S_t` is the weighted square function over {lean}`t`. -/
 private theorem ae_rpow_sum_piece_le (φ : ContDiffBump (0 : V)) (s : ℝ) (f : 𝓢(V, ℂ))
     (g : 𝓢(V, F)) (t : Finset ℕ) :
     ∀ᵐ x ∂(volume : Measure V),
@@ -305,9 +316,10 @@ private theorem ae_rpow_sum_piece_le (φ : ContDiffBump (0 : V)) (s : ℝ) (f : 
     _ = α * sqFun φ s t g x + β * sqFun φ s t f x := by
         simp_rw [ENNReal.rpow_two, one_div, ENNReal.sum_mul_sq_rpow_inv_two, sqFun]
 
-/-- **Finite sums of the terms.** For `s > 0`, the Bessel potential
-`J^s ∑_{k ∈ t} (Sₖ f · Δₖ g + Δₖ f · S_{k+1} g)` is an `L²` function whose `Lᵖ` norm is at most
-`C (‖f‖_∞ ‖S_t g‖_p + ‖g‖_∞ ‖S_t f‖_p)`, with `S_t` the weighted square functions over `t`. -/
+/-- *Finite sums of the terms.* For $`s > 0`, the Bessel potential
+$`J^s \sum_{k \in t} (S_k f \cdot \Delta_k g + \Delta_k f \cdot S_{k+1} g)` is an $`L^2` function
+whose $`L^p` norm is at most $`C (\|f\|_{\infty} \|S_t g\|_p + \|g\|_{\infty} \|S_t f\|_p)`, with
+$`S_t` the weighted square functions over $`t`. -/
 private theorem exists_besselPotential_sum_piece_eq_and_eLpNorm_le (φ : ContDiffBump (0 : V))
     {s : ℝ} (hs : 0 < s) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (f : 𝓢(V, ℂ)) (g : 𝓢(V, F)) (t : Finset ℕ),
@@ -346,9 +358,10 @@ private theorem exists_besselPotential_sum_piece_eq_and_eLpNorm_le (φ : ContDif
         simp only [ENNReal.coe_mul, ENNReal.ofReal]
         ring
 
-/-- **The limit.** Let `Gₖ ∈ L²` be bounded in `Lᵖ` by `M`, with `‖G_{K'} - G_K‖_p ≤ 2^{-K} B` for
-`K ≤ K'`. If the `Gₖ` converge to a Schwartz function `w` as tempered distributions, then
-`‖w‖_p ≤ M`: the `Gₖ` are a Cauchy sequence in `Lᵖ`, whose limit is `w`. -/
+/-- *The limit.* Let $`G_k \in L^2` be bounded in $`L^p` by {lean}`M`, with
+$`\|G_{K'} - G_K\|_p \le 2^{-K} B` for $`K \le K'`. If the $`G_k` converge to a Schwartz function
+{lean}`w` as tempered distributions, then $`\|w\|_p \le M`: the $`G_k` are a Cauchy sequence in
+$`L^p`, whose limit is {lean}`w`. -/
 private theorem eLpNorm_le_of_tendsto_toTemperedDistribution {p : ℝ≥0∞} (hp : 1 ≤ p)
     {G : ℕ → Lp F 2 (volume : Measure V)} {w : 𝓢(V, F)} {M B : ℝ≥0∞} (hM : M ≠ ∞)
     (hB : B ≠ ∞) (hGM : ∀ K, eLpNorm (G K) p volume ≤ M)
@@ -395,8 +408,8 @@ private theorem eLpNorm_le_of_tendsto_toTemperedDistribution {p : ℝ≥0∞} (h
   exact hGM K
 
 omit [CompleteSpace F] in
-/-- The square function over `K ≤ k < K'` at weight `s` is at most `2^{-K}` times that at weight
-`s + 1`. -/
+/-- The square function over $`K \le k < K'` at weight {lean}`s` is at most $`2^{-K}` times that at
+weight $`s + 1`. -/
 private theorem eLpNorm_sqFun_Ico_le (φ : ContDiffBump (0 : V)) (s : ℝ) (p : ℝ≥0∞) (u : 𝓢(V, F))
     (K K' : ℕ) : eLpNorm (sqFun φ s (Finset.Ico K K') u) p volume ≤
       ENNReal.ofReal ((2 : ℝ) ^ K)⁻¹ * eLpNorm (sqFun φ (s + 1) (Finset.Ico K K') u) p volume := by
@@ -405,9 +418,9 @@ private theorem eLpNorm_sqFun_Ico_le (φ : ContDiffBump (0 : V)) (s : ℝ) (p : 
   simp only [eNorm_eq_self]
   exact sqFun_le_of_le φ s (fun k hk ↦ (Finset.mem_Ico.1 hk).1) u x
 
-/-- **Convergence of the partial sums.** By Bony's decomposition, the partial sums
-`S_K f · S_K g` of the terms converge to `f g` as tempered distributions, and so their Bessel
-potentials converge to `J^s (f g)`. -/
+/-- *Convergence of the partial sums.* By Bony's decomposition, the partial sums
+$`S_K f \cdot S_K g` of the terms converge to $`f g` as tempered distributions, and so their Bessel
+potentials converge to $`J^s(f g)`. -/
 private theorem tendsto_besselPotential_sum_piece (φ : ContDiffBump (0 : V)) (s : ℝ)
     (f : 𝓢(V, ℂ)) (g : 𝓢(V, F)) :
     Tendsto (fun K ↦ besselPotential V F s
@@ -432,9 +445,10 @@ private theorem tendsto_besselPotential_sum_piece (φ : ContDiffBump (0 : V)) (s
   refine h.congr fun K ↦ ?_
   rw [Function.comp_apply, ← coe_sum_piece, Lp.toTemperedDistribution_sum]
 
-/-- **The tails.** If `Gₜ = J^s ∑_{k ∈ t}` of the terms, bounded as in
-`exists_besselPotential_sum_piece_eq_and_eLpNorm_le`, then `G_{K'} - G_K`, the Bessel potential of
-the terms with `K ≤ k < K'`, is bounded by `2^{-K}` times the square functions of weight `s + 1`. -/
+/-- *The tails.* If $`G_t = J^s \sum_{k \in t}` of the terms, bounded as in
+{name}`exists_besselPotential_sum_piece_eq_and_eLpNorm_le`, then $`G_{K'} - G_K`, the Bessel
+potential of the terms with $`K \le k < K'`, is bounded by $`2^{-K}` times the square functions of
+weight $`s + 1`. -/
 private theorem eLpNorm_sub_le_of_besselPotential_sum_piece_eq (φ : ContDiffBump (0 : V)) {s : ℝ}
     {p : ℝ≥0∞} {C : ℝ≥0} {f : 𝓢(V, ℂ)} {g : 𝓢(V, F)} {G : Finset ℕ → Lp F 2 (volume : Measure V)}
     (hG : ∀ t, besselPotential V F s (∑ k ∈ t, (piece φ f g k : 𝓢'(V, F))) = G t)
@@ -462,14 +476,14 @@ private theorem eLpNorm_sub_le_of_besselPotential_sum_piece_eq (φ : ContDiffBum
         · exact eLpNorm_sqFun_Ico_le φ s p f K K'
     _ = _ := by ring
 
-/-- **The fractional Leibniz rule in `Lᵖ`** (the Kato–Ponce inequality). Let `s > 0` and
-`1 < p < ∞`, and write `J^s` for the Fourier multiplier with symbol `(1 + ‖ξ‖ ^ 2) ^ (s / 2)`, the
-Bessel potential. There is a constant `C` such that for all Schwartz functions `f : V → ℂ` and
-`g : V → F`,
+/-- *The fractional Leibniz rule in $`L^p`* (the Kato–Ponce inequality). Let $`s > 0` and
+$`1 < p < \infty`, and write $`J^s` for the Fourier multiplier with symbol
+$`(1 + \|\xi\|^2)^{s / 2}`, the Bessel potential. There is a constant $`C` such that for all
+Schwartz functions $`f : V \to \mathbb{C}` and $`g : V \to F`,
 
-`‖J^s (f g)‖_p ≤ C (‖f‖_∞ ‖J^s g‖_p + ‖J^s f‖_p ‖g‖_∞)`.
+$`\|J^s (f g)\|_p \le C (\|f\|_{\infty} \|J^s g\|_p + \|J^s f\|_p \|g\|_{\infty})`.
 
-The `s` derivatives fall on one factor at a time, and the other factor enters only through its
+The {lean}`s` derivatives fall on one factor at a time, and the other factor enters only through its
 supremum. -/
 theorem exists_eLpNorm_fourierMultiplierCLM_smulLeftCLM_le {s : ℝ} (hs : 0 < s) {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ∞) :

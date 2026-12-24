@@ -10,23 +10,25 @@ import TauCeti.Analysis.Semigroups.Generator.ExponentialShift
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Shift
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Multiplication semigroups with multipliers bounded below
 
-A real multiplier `m : ι → ℝ` with lower bound `a` defines the C₀-semigroup
-`S(t)x i = exp (-t * m i) * x i` on real ℓᵖ, for `1 ≤ p < ∞`.
-Its growth bound is `‖S(t)‖ ≤ exp (-a * t)`, so negative values of `m` are allowed.
-The generator has domain exactly `{x | Memℓp (fun i => m i * x i) p}` and acts as `-m`.
-For `λ > -a`, the resolvent is multiplication by `(λ + m)⁻¹`.
+A real multiplier $`m : \iota \to \mathbb{R}` with lower bound $`a` defines the C₀-semigroup
+$`S(t)x(i) = \exp(-t \cdot m(i)) \cdot x(i)` on real ℓᵖ, for $`1 \le p < \infty`. Its growth bound
+is $`\|S(t)\| \le \exp (-a \cdot t)`, so negative values of $`m` are allowed. The generator has
+domain exactly $`\{x \mid \operatorname{Mem\ell p}(i \mapsto m(i) \cdot x(i), p)\}` and acts as
+$`-m`. For $`\lambda > -a`, the resolvent is multiplication by $`(\lambda + m)^{-1}`.
 
-The construction exponentially shifts the contraction semigroup for `m - a`.
+The construction exponentially shifts the contraction semigroup for $`m - a`.
 The resulting semigroup is independent of the chosen lower bound. Neither the multiplier
 nor its positive part needs to be bounded; only the lower bound and the finite exponent
 are required.
 
 ## References
 
-K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
 Section I.4.c (multiplication semigroups).
 -/
 
@@ -46,8 +48,8 @@ private def shiftedMultiplier (m : ι → ℝ) (a : ℝ) (hm : ∀ i, a ≤ m i)
 private theorem shiftedMultiplier_coe (m : ι → ℝ) (a : ℝ) (hm : ∀ i, a ≤ m i) (i : ι) :
     (shiftedMultiplier m a hm i : ℝ) = m i - a := (rfl)
 
-/-- Multiplication by `exp (-t * m)` on real ℓᵖ, for a real multiplier with lower bound `a`.
-The multiplier may be unbounded above and may take negative values. -/
+/-- Multiplication by $`\exp (-t \cdot m)` on real ℓᵖ, for a real multiplier with lower bound
+{lean}`a`. The multiplier may be unbounded above and may take negative values. -/
 def ofLpMultiplication (hp : p ≠ ∞) (m : ι → ℝ) (a : ℝ) (hm : ∀ i, a ≤ m i) :
     StronglyContinuousSemigroup (lp (fun _ : ι => ℝ) p) :=
   (ContractionSemigroup.ofLpMultiplication hp
@@ -75,7 +77,8 @@ theorem ofLpMultiplication_eq (hp : p ≠ ∞) (m : ι → ℝ) (a b : ℝ)
   ext t x i
   simp
 
-/-- A lower bound `a` on the multiplier gives growth exponent `-a` and growth constant one. -/
+/-- A lower bound {lean}`a` on the multiplier gives growth exponent $`-a` and growth constant one.
+-/
 theorem ofLpMultiplication_hasGrowthBound (hp : p ≠ ∞) (m : ι → ℝ) (a : ℝ)
     (hm : ∀ i, a ≤ m i) : (ofLpMultiplication hp m a hm).HasGrowthBound (-a) 1 := by
   rw [ofLpMultiplication]
@@ -83,7 +86,7 @@ theorem ofLpMultiplication_hasGrowthBound (hp : p ≠ ∞) (m : ι → ℝ) (a :
     (ContractionSemigroup.ofLpMultiplication hp
       (shiftedMultiplier m a hm)).hasGrowthBound.expShift (lambda := a)
 
-/-- The generator acts coordinatewise as multiplication by `-m`. -/
+/-- The generator acts coordinatewise as multiplication by $`-m`. -/
 @[simp]
 theorem ofLpMultiplication_generator_apply_apply (hp : p ≠ ∞) (m : ι → ℝ) (a : ℝ)
     (hm : ∀ i, a ≤ m i) (x : (ofLpMultiplication hp m a hm).generator.domain) (i : ι) :
@@ -98,7 +101,7 @@ theorem ofLpMultiplication_generator_apply_apply (hp : p ≠ ∞) (m : ι → �
     ContractionSemigroup.ofLpMultiplication_generator_apply_apply, shiftedMultiplier_coe]
   ring
 
-/-- The generator domain is exactly the vectors whose product with `m` belongs to ℓᵖ.
+/-- The generator domain is exactly the vectors whose product with {lean}`m` belongs to ℓᵖ.
 In particular it is independent of the lower bound used in the construction. -/
 @[simp]
 theorem ofLpMultiplication_mem_domain_iff (hp : p ≠ ∞) (m : ι → ℝ) (a : ℝ)
@@ -120,7 +123,8 @@ theorem ofLpMultiplication_mem_domain_iff (hp : p ≠ ∞) (m : ι → ℝ) (a :
     simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, shiftedMultiplier_coe]
     ring
 
-/-- For `λ > -a`, the resolvent of the generator multiplies each coordinate by `(λ + m i)⁻¹`. -/
+/-- For $`\lambda > -a`, the resolvent of the generator multiplies each coordinate by
+$`(\lambda + m(i))^{-1}`. -/
 @[simp]
 theorem ofLpMultiplication_generator_resolvent_apply_apply (hp : p ≠ ∞) (m : ι → ℝ)
     (a : ℝ) (hm : ∀ i, a ≤ m i) {c : ℝ} (hc : -a < c)

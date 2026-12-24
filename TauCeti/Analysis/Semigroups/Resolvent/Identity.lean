@@ -8,32 +8,37 @@ module
 public import TauCeti.Analysis.Semigroups.Resolvent.Basic
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Unbounded
 public import TauCeti.Analysis.Semigroups.Generator.OrbitDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace-transform resolvent is the resolvent of the generator
 
 This file proves that the Laplace-transform resolvent is also a left inverse of
-`lambda • I - A` on the generator domain. Together with the right-inverse identity from
-`TauCeti/Analysis/Semigroups/Resolvent/Basic.lean` that identifies it as *the* resolvent of the
-generator in the unbounded sense of
-`TauCeti/Analysis/Normed/Operator/Resolvent/Unbounded.lean`:
-`StronglyContinuousSemigroup.generator_resolvent_eq` says
-`LinearPMap.resolvent S.generator lambda = S.resolvent hb lambda hlambda` for `lambda` beyond
-the growth exponent.
+$`\lambda \cdot I - A` on the generator domain. Together with the right-inverse identity from
+{module}`TauCeti.Analysis.Semigroups.Resolvent.Basic` that identifies it as _the_ resolvent of the
+generator in the unbounded sense of {module}`TauCeti.Analysis.Normed.Operator.Resolvent.Unbounded`:
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.generator_resolvent_eq)}`StronglyContinuousSemigroup.generator_resolvent_eq`
+says $`R(\lambda, A)` (that is, {name}`LinearPMap.resolvent` of
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.generator` at $`\lambda`) equals the
+Laplace-transform resolvent {name}`TauCeti.Semigroups.StronglyContinuousSemigroup.resolvent` at
+$`\lambda` for $`\lambda` beyond the growth exponent.
 
 Everything else here is read off that bridge. The resolvent identity
-`R(lambda) - R(mu) = (mu - lambda) R(lambda) R(mu)` and commutativity of resolvents are the
-abstract `LinearPMap.resolvent_sub_resolvent` and `LinearPMap.resolvent_comm` transported along
-it, rather than separate arguments; the identity is recorded both for `resolvent` and for
-`resolventFun`, the resolvent seen as a function of the spectral parameter alone. The bridge
-also transports the Laplace-transform norm estimate to the abstract resolvent:
-`‖R(lambda, A)‖ ≤ M / (lambda - omega)`. The sharp power estimate is proved from the integral
-power formula in `TauCeti/Analysis/Semigroups/Resolvent/PowerBounds.lean`.
+$`R(\lambda) - R(\mu) = (\mu - \lambda) R(\lambda) R(\mu)` and commutativity of resolvents are the
+abstract {name}`LinearPMap.resolvent_sub_resolvent` and {name}`LinearPMap.resolvent_comm`
+transported along it, rather than separate arguments; the identity is recorded both for
+{name}`resolvent` and for {name}`TauCeti.Semigroups.StronglyContinuousSemigroup.resolventFun`, the
+resolvent seen as a function of the spectral parameter alone. The bridge also transports the
+Laplace-transform norm estimate to the abstract resolvent:
+$`\|R(\lambda, A)\| \le M / (\lambda - \omega)`. The sharp power estimate is proved from the
+integral power formula in {module -checked}`TauCeti.Analysis.Semigroups.Resolvent.PowerBounds`.
 
 ## References
 
-The argument follows Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
-Theorem II.1.10: integration of the derivative of `exp (-lambda * t) • S(t)x` gives the
+The argument follows Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
+Theorem II.1.10: integration of the derivative of $`\exp(-\lambda t) \cdot S(t)x` gives the
 left-inverse formula, from which the algebraic resolvent identity follows. The generation
 estimates are Theorem II.3.5 there.
 -/
@@ -78,8 +83,8 @@ private theorem tendsto_exp_neg_smul_realOperator_atTop (S : StronglyContinuousS
     simpa only [Function.comp_apply, smul_eq_mul, mul_zero] using
       (Real.tendsto_exp_neg_atTop_nhds_zero.comp hrate).const_mul (M * ‖(x : X)‖)
 
-/-- At a **positive** time the weighted orbit is two-sidedly differentiable: the orbit derivative
-is already known within `Set.Ici 0`, which is a neighbourhood of any `t > 0`. -/
+/-- At a *positive* time the weighted orbit is two-sidedly differentiable: the orbit derivative
+is already known within {lean}`Set.Ici 0`, which is a neighbourhood of any $`t > 0`. -/
 private theorem hasDerivAt_exp_neg_smul_realOperator
     (S : StronglyContinuousSemigroup X) [CompleteSpace X] (lambda : ℝ) (x : S.domain) {t : ℝ}
     (ht : 0 < t) :
@@ -107,8 +112,8 @@ private theorem hasDerivAt_exp_neg_smul_realOperator
   refine (hexp.smul horbit).congr_deriv ?_
   module
 
-/-- The Laplace-transform resolvent is a left inverse to `lambda • I - A` on the generator
-domain: `R(lambda) (lambda x - A x) = x`. -/
+/-- The Laplace-transform resolvent is a left inverse to $`\lambda \cdot I - A` on the generator
+domain: $`R(\lambda)(\lambda x - A x) = x`. -/
 @[simp] theorem resolventLeftInv (S : StronglyContinuousSemigroup X) {omega M : ℝ} [CompleteSpace X]
     (hb : S.HasGrowthBound omega M) (lambda : ℝ) (hlambda : omega < lambda) (x : S.domain) :
     S.resolvent hb lambda hlambda
@@ -146,11 +151,12 @@ domain: `R(lambda) (lambda x - A x) = x`. -/
 
 /-! ## The bridge to the resolvent of the generator -/
 
-/-- For a C₀-semigroup with growth bound `(omega, M)` and `lambda > omega`, the
-Laplace-transform resolvent `R(lambda) x = ∫₀^∞ e^{-λt} S(t) x dt` inverts `lambda • I - A` for
-the generator `A`: it lands in `D(A)` (`StronglyContinuousSemigroup.resolvent_mem_domain`) and
-is a two-sided inverse there (`StronglyContinuousSemigroup.resolventRightInv`,
-`StronglyContinuousSemigroup.resolventLeftInv`). -/
+/-- For a C₀-semigroup with growth bound {lean}`(omega, M)` and {lean}`lambda > omega`, the
+Laplace-transform resolvent $`R(\lambda) x = \int_0^\infty e^{-\lambda t} S(t) x \, dt` inverts
+$`\lambda \cdot I - A` for the generator $`A`: it lands in $`D(A)`
+({name}`StronglyContinuousSemigroup.resolvent_mem_domain`) and is a two-sided inverse there
+({name}`StronglyContinuousSemigroup.resolventRightInv`,
+{name}`StronglyContinuousSemigroup.resolventLeftInv`). -/
 theorem isResolventAt_generator (S : StronglyContinuousSemigroup X) [CompleteSpace X]
     {omega M : ℝ} (hb : S.HasGrowthBound omega M) {lambda : ℝ} (hlambda : omega < lambda) :
     LinearPMap.IsResolventAt S.generator lambda (S.resolvent hb lambda hlambda) where
@@ -161,28 +167,29 @@ theorem isResolventAt_generator (S : StronglyContinuousSemigroup X) [CompleteSpa
   apply_smul_sub x :=
     S.resolventLeftInv hb lambda hlambda ⟨(x : X), by rw [← S.generator_domain]; exact x.property⟩
 
-/-- Every `lambda` beyond the growth exponent lies in the resolvent set of the generator. -/
+/-- Every {lean}`lambda` beyond the growth exponent lies in the resolvent set of the generator. -/
 theorem mem_continuousResolventSet_generator (S : StronglyContinuousSemigroup X) [CompleteSpace X]
     {omega M : ℝ} (hb : S.HasGrowthBound omega M) {lambda : ℝ} (hlambda : omega < lambda) :
     lambda ∈ LinearPMap.continuousResolventSet S.generator :=
   (S.isResolventAt_generator hb hlambda).mem_continuousResolventSet
 
-/-- The half-line `(omega, ∞)` lies in the resolvent set of the generator — the hypothesis `hres`
-of the Hille--Yosida generation theorem, here in its (already available) converse direction. -/
+/-- The half-line $`(\omega, \infty)` lies in the resolvent set of the generator — the hypothesis on
+the resolvent set of the Hille--Yosida generation theorem, here in its (already available) converse
+direction. -/
 theorem Ioi_subset_continuousResolventSet_generator (S : StronglyContinuousSemigroup X)
     [CompleteSpace X] {omega M : ℝ} (hb : S.HasGrowthBound omega M) :
     Set.Ioi omega ⊆ LinearPMap.continuousResolventSet S.generator :=
   fun _ hlambda => S.mem_continuousResolventSet_generator hb hlambda
 
-/-- **The Laplace-transform bridge.** The resolvent of the generator, in the unbounded sense, is
-the Laplace transform `R(lambda) x = ∫₀^∞ e^{-λt} S(t) x dt`. -/
+/-- *The Laplace-transform bridge.* The resolvent of the generator, in the unbounded sense, is
+the Laplace transform $`R(\lambda) x = \int_0^\infty e^{-\lambda t} S(t) x \, dt`. -/
 theorem generator_resolvent_eq (S : StronglyContinuousSemigroup X) [CompleteSpace X]
     {omega M : ℝ} (hb : S.HasGrowthBound omega M) {lambda : ℝ} (hlambda : omega < lambda) :
     LinearPMap.resolvent S.generator lambda = S.resolvent hb lambda hlambda :=
   LinearPMap.resolvent_eq_of_isResolventAt (S.isResolventAt_generator hb hlambda)
 
-/-- **Hille--Yosida resolvent bound** for the resolvent of the generator:
-`‖R(lambda, A)‖ ≤ M / (lambda - omega)`. -/
+/-- *Hille--Yosida resolvent bound* for the resolvent of the generator:
+$`\|R(\lambda, A)\| \le M / (\lambda - \omega)`. -/
 theorem norm_generator_resolvent_le (S : StronglyContinuousSemigroup X) [CompleteSpace X]
     {omega M : ℝ} (hb : S.HasGrowthBound omega M) {lambda : ℝ} (hlambda : omega < lambda) :
     ‖LinearPMap.resolvent S.generator lambda‖ ≤ M / (lambda - omega) := by
@@ -192,8 +199,8 @@ theorem norm_generator_resolvent_le (S : StronglyContinuousSemigroup X) [Complet
 /-! ## The resolvent identity -/
 
 /-- Pointwise form of the resolvent identity
-`R(lambda) - R(mu) = (mu - lambda) R(lambda) R(mu)`; the abstract
-`LinearPMap.resolvent_sub_resolvent_apply` read through the bridge. -/
+$`R(\lambda) - R(\mu) = (\mu - \lambda) R(\lambda) R(\mu)`; the abstract
+{name}`LinearPMap.resolvent_sub_resolvent_apply` read through the bridge. -/
 theorem resolvent_sub_resolvent_apply (S : StronglyContinuousSemigroup X)
     {omegaLambda MLambda omegaMu MMu : ℝ} [CompleteSpace X]
     (hbLambda : S.HasGrowthBound omegaLambda MLambda)
@@ -207,8 +214,8 @@ theorem resolvent_sub_resolvent_apply (S : StronglyContinuousSemigroup X)
     (S.mem_continuousResolventSet_generator hbLambda hlambda)
     (S.mem_continuousResolventSet_generator hbMu hmu) x
 
-/-- The resolvent identity
-`R(lambda) - R(mu) = (mu - lambda) R(lambda) R(mu)` as an equality of continuous linear maps. -/
+/-- The resolvent identity $`R(\lambda) - R(\mu) = (\mu - \lambda) R(\lambda) R(\mu)` as an equality
+of continuous linear maps. -/
 theorem resolvent_sub_resolvent (S : StronglyContinuousSemigroup X)
     {omegaLambda MLambda omegaMu MMu : ℝ} [CompleteSpace X]
     (hbLambda : S.HasGrowthBound omegaLambda MLambda)
@@ -222,7 +229,7 @@ theorem resolvent_sub_resolvent (S : StronglyContinuousSemigroup X)
     (S.mem_continuousResolventSet_generator hbLambda hlambda)
     (S.mem_continuousResolventSet_generator hbMu hmu)
 
-/-- The resolvent identity for `resolventFun`, written in the ring `X →L[ℝ] X`. -/
+/-- The resolvent identity for {name}`resolventFun`, written in the ring {lean}`X →L[ℝ] X`. -/
 theorem resolventFun_sub_resolventFun (S : StronglyContinuousSemigroup X) {omega M : ℝ}
     [CompleteSpace X] (hb : S.HasGrowthBound omega M) {lambda mu : ℝ}
     (hl : omega < lambda) (hm : omega < mu) :
@@ -246,7 +253,8 @@ end StronglyContinuousSemigroup
 
 namespace ContractionSemigroup
 
-/-- The contraction resolvent is a left inverse to `lambda • I - A` on the generator domain. -/
+/-- The contraction resolvent is a left inverse to $`\lambda \cdot I - A` on the generator domain.
+-/
 @[simp] theorem resolventLeftInv (S : ContractionSemigroup X) [CompleteSpace X]
     (lambda : ℝ) (hlambda : 0 < lambda) (x : S.toStronglyContinuousSemigroup.domain) :
     S.resolvent lambda hlambda
@@ -293,7 +301,8 @@ theorem resolvent_comm (S : ContractionSemigroup X) [CompleteSpace X]
       S.hasGrowthBound S.hasGrowthBound lambda mu
       (by simpa using hlambda) (by simpa using hmu)
 
-/-- Every `lambda > 0` lies in the resolvent set of the generator of a contraction semigroup. -/
+/-- Every {lean}`lambda > 0` lies in the resolvent set of the generator of a contraction semigroup.
+-/
 theorem mem_continuousResolventSet_generator (S : ContractionSemigroup X) [CompleteSpace X]
     {lambda : ℝ} (hlambda : 0 < lambda) :
     lambda ∈ LinearPMap.continuousResolventSet S.toStronglyContinuousSemigroup.generator :=

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Semigroups.Basic
 public import TauCeti.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth bounds for strongly continuous semigroups
@@ -16,13 +19,15 @@ This file contains exponential growth bounds for C₀-semigroups, including the
 contraction case, the existence of a finite exponential type, and the passage of a common growth
 bound to a strong limit of semigroups.
 
-The uniform operator bound this provides also yields strong continuity of `(u, x) ↦ S u x` in
-both arguments at once (`StronglyContinuousSemigroup.tendsto_realOperator_apply` and its
-`ContinuousOn` form `StronglyContinuousSemigroup.continuousOn_realOperator_apply`), which does
-not follow from continuity of `u ↦ S u` alone.
+The uniform operator bound this provides also yields strong continuity of $`(u, x) \mapsto S u x` in
+both arguments at once
+({forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_realOperator_apply)}`StronglyContinuousSemigroup.tendsto_realOperator_apply`
+and its {name}`ContinuousOn` form
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.continuousOn_realOperator_apply)}`StronglyContinuousSemigroup.continuousOn_realOperator_apply`),
+which does not follow from continuity of $`u \mapsto S u` alone.
 
-## References
-Ported and adapted (Apache 2.0) from `mrdouglasny/hille-yosida`; references include
+## References Ported and adapted (Apache 2.0) from
+[mrdouglasny/hille-yosida](https://github.com/mrdouglasny/hille-yosida); references include
 Engel--Nagel, Linares, Pazy, Hille, and Yosida.
 -/
 
@@ -38,7 +43,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-! ## Exponential growth bounds -/
 
-/-- A C₀-semigroup has exponential growth bound `(ω, M)`, with `M ≥ 1`. -/
+/-- A C₀-semigroup has exponential growth bound $`(\omega, M)`, with $`M \ge 1`. -/
 def StronglyContinuousSemigroup.HasGrowthBound
     (S : StronglyContinuousSemigroup X) (ω : ℝ) (M : ℝ) : Prop :=
   1 ≤ M ∧ ∀ (t : ℝ), 0 ≤ t → ‖S.realOperator t‖ ≤ M * Real.exp (ω * t)
@@ -85,9 +90,10 @@ theorem StronglyContinuousSemigroup.HasGrowthBound.mono_omega
     S.HasGrowthBound ω' M :=
   hb.mono hω le_rfl
 
-/-- **A growth bound controls the semigroup on `[0, t₀]` by the envelope
-`M * exp (max ω 0 * t₀)`.** Replacing the signed rate `ω` by `max ω 0` makes the envelope
-nondecreasing in the time, so the bound at `t₀` covers every earlier nonnegative `t`. -/
+/-- *A growth bound controls the semigroup on $`[0, t_0]` by the envelope
+$`M \cdot \exp(\max(\omega, 0) \cdot t_0)`.* Replacing the signed rate {lean}`ω` by {lean}`max ω 0`
+makes the envelope nondecreasing in the time, so the bound at {lean}`t₀` covers every earlier
+nonnegative {lean}`t`. -/
 theorem StronglyContinuousSemigroup.HasGrowthBound.norm_le_mul_exp_max_zero_mul_of_le
     {S : StronglyContinuousSemigroup X} {ω M : ℝ} (hb : S.HasGrowthBound ω M) {t t₀ : ℝ}
     (ht : 0 ≤ t) (htt₀ : t ≤ t₀) :
@@ -104,31 +110,32 @@ theorem StronglyContinuousSemigroup.HasGrowthBound.mono_const
     S.HasGrowthBound ω M' :=
   hb.mono le_rfl hM
 
-/-- A contraction semigroup has growth bound `(0, 1)`. -/
+/-- A contraction semigroup has growth bound $`(0, 1)`. -/
 theorem ContractionSemigroup.hasGrowthBound (S : ContractionSemigroup X) :
     S.toStronglyContinuousSemigroup.HasGrowthBound 0 1 :=
   ⟨le_rfl, fun t _ => by simpa using S.contracting_real t⟩
 
-/-- A contraction semigroup has every nonnegative exponential growth rate with constant `1`. -/
+/-- A contraction semigroup has every nonnegative exponential growth rate with constant $`1`. -/
 theorem ContractionSemigroup.hasGrowthBound_of_nonneg_omega
     (S : ContractionSemigroup X) {ω : ℝ} (hω : 0 ≤ ω) :
     S.toStronglyContinuousSemigroup.HasGrowthBound ω 1 :=
   S.hasGrowthBound.mono_omega hω
 
-/-- A contraction semigroup has growth bound `(0, M)` for every `M ≥ 1`. -/
+/-- A contraction semigroup has growth bound $`(0, M)` for every $`M \ge 1`. -/
 theorem ContractionSemigroup.hasGrowthBound_of_one_le_const
     (S : ContractionSemigroup X) {M : ℝ} (hM : 1 ≤ M) :
     S.toStronglyContinuousSemigroup.HasGrowthBound 0 M :=
   S.hasGrowthBound.mono_const hM
 
-/-- A contraction semigroup has growth bound `(ω, M)` whenever `0 ≤ ω` and `1 ≤ M`. -/
+/-- A contraction semigroup has growth bound $`(\omega, M)` whenever $`0 \le \omega` and $`1 \le M`.
+-/
 theorem ContractionSemigroup.hasGrowthBound_of_nonneg_omega_of_one_le_const
     (S : ContractionSemigroup X) {ω M : ℝ} (hω : 0 ≤ ω) (hM : 1 ≤ M) :
     S.toStronglyContinuousSemigroup.HasGrowthBound ω M :=
   S.hasGrowthBound.mono hω hM
 
-/-- **A strong limit of semigroups with a common growth bound `(ω, M)` has the same growth
-bound.** -/
+/-- *A strong limit of semigroups with a common growth bound $`(\omega, M)` has the same growth
+bound.* -/
 theorem StronglyContinuousSemigroup.hasGrowthBound_of_tendsto_apply {ι : Type*} {l : Filter ι}
     [l.NeBot] {S : ι → StronglyContinuousSemigroup X} {T : StronglyContinuousSemigroup X}
     {ω M : ℝ} (hS : ∀ i, (S i).HasGrowthBound ω M)
@@ -145,9 +152,9 @@ theorem StronglyContinuousSemigroup.hasGrowthBound_of_tendsto_apply {ι : Type*}
 
 /-! ## Strong continuity from a growth bound -/
 
-/-- The real-time orbit of a semigroup with a growth bound is continuous on all of `ℝ`. Unlike
-`StronglyContinuousSemigroup.continuous_realOperator_apply` this needs no completeness: the
-growth bound replaces the Banach--Steinhaus bound on `[0, t₀]`. -/
+/-- The real-time orbit of a semigroup with a growth bound is continuous on all of $`\mathbb{R}`.
+Unlike {name}`StronglyContinuousSemigroup.continuous_realOperator_apply` this needs no completeness:
+the growth bound replaces the Banach--Steinhaus bound on $`[0, t_0]`. -/
 theorem StronglyContinuousSemigroup.HasGrowthBound.continuous_realOperator_apply
     {S : StronglyContinuousSemigroup X} {ω M : ℝ} (hb : S.HasGrowthBound ω M) (x : X) :
     Continuous (fun t : ℝ => S.realOperator t x) :=
@@ -160,7 +167,7 @@ variable [CompleteSpace X]
 /-! ## Growth Bounds and Exponential Type -/
 
 /-- Every C₀-semigroup has a finite exponential growth bound
-([EN] Prop. I.5.5, [Linares] Thm. 1). -/
+(\[EN\] Prop. I.5.5, \[Linares\] Thm. 1). -/
 theorem StronglyContinuousSemigroup.existsGrowthBound (S : StronglyContinuousSemigroup X) :
     ∃ (ω : ℝ) (M : ℝ), S.HasGrowthBound ω M := by
   obtain ⟨M, hM1, hMbound⟩ := S.exists_norm_realOperator_le_on_unitInterval
@@ -221,8 +228,8 @@ theorem StronglyContinuousSemigroup.existsGrowthBound_ge
 
 /-! ## Joint strong continuity -/
 
-/-- **Joint strong continuity**: if `f i → r` and `g i → z`, then `S (f i) (g i) → S r z`. Times
-before `0` act as the identity, so no sign hypothesis is needed. -/
+/-- *Joint strong continuity*: if $`f i \to r` and $`g i \to z`, then $`S(f(i), g(i)) \to S(r, z)`.
+Times before $`0` act as the identity, so no sign hypothesis is needed. -/
 theorem StronglyContinuousSemigroup.tendsto_realOperator_apply {ι : Type*} {l : Filter ι}
     (S : StronglyContinuousSemigroup X) {f : ι → ℝ} {g : ι → X} {r : ℝ} {z : X}
     (hf : Filter.Tendsto f l (𝓝 r)) (hg : Filter.Tendsto g l (𝓝 z)) :
@@ -243,7 +250,7 @@ theorem StronglyContinuousSemigroup.tendsto_realOperator_apply {ι : Type*} {l :
     ((S.continuous_realOperator_apply z).tendsto r).comp hf
   exact ContinuousLinearMap.tendsto_apply_of_eventually_norm_le hbound h2 hg
 
-/-- The `ContinuousOn` form of joint strong continuity: a continuous time reparametrization
+/-- The {name}`ContinuousOn` form of joint strong continuity: a continuous time reparametrization
 applied to a continuous vector-valued map gives a continuous orbit. -/
 theorem StronglyContinuousSemigroup.continuousOn_realOperator_apply
     (S : StronglyContinuousSemigroup X) {Y : Type*} [TopologicalSpace Y] {s : Set Y}
@@ -251,15 +258,16 @@ theorem StronglyContinuousSemigroup.continuousOn_realOperator_apply
     ContinuousOn (fun u => S.realOperator (f u) (g u)) s := fun u hu =>
   S.tendsto_realOperator_apply (hf u hu) (hg u hu)
 
-/-- Joint strong continuity as continuity of the map `(t, x) ↦ S t x` on `ℝ × X`. -/
+/-- Joint strong continuity as continuity of the map $`(t, x) \mapsto S t x` on
+$`\mathbb{R} \times X`. -/
 theorem StronglyContinuousSemigroup.continuous_realOperator_uncurry
     (S : StronglyContinuousSemigroup X) :
     Continuous fun p : ℝ × X => S.realOperator p.1 p.2 :=
   continuous_iff_continuousAt.2 fun _ =>
     S.tendsto_realOperator_apply continuous_fst.continuousAt continuous_snd.continuousAt
 
-/-- A C₀-semigroup is uniformly bounded on every half-line `(-∞, t₀]`: times before `0` act as
-the identity, and a growth bound controls `[0, t₀]`. -/
+/-- A C₀-semigroup is uniformly bounded on every half-line $`(-\infty, t_0]`: times before $`0` act
+as the identity, and a growth bound controls $`[0, t_0]`. -/
 theorem StronglyContinuousSemigroup.exists_norm_realOperator_le
     (S : StronglyContinuousSemigroup X) (t₀ : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ t ≤ t₀, ‖S.realOperator t‖ ≤ C := by

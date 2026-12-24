@@ -7,21 +7,28 @@ module
 
 public import Mathlib.Analysis.Convex.Topology
 public import TauCeti.Analysis.SierpinskiGasket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of cells of the Sierpiński gasket
 
-Write `T` for the solid triangle `convexHull ℝ (range corner)`. Two distinct level-`m` copies
-of `T` meet in at most one point, a corner of both (`exists_common_corner_of_mem_inter`).
-If points of the two copies are closer than the altitude
-`(√3 / 2) (1 / 2)^m`, the copies share a corner (`exists_common_corner_of_dist_lt`). This
-allows one to compare values of a function at nearby points by its oscillation within cells,
+Write $`T` for the solid triangle
+{forward_lean (ns := TauCeti.SierpinskiGasket)}`convexHull ℝ (Set.range corner)`. Two distinct
+level-$`m` copies of $`T` meet in at most one point, a corner of both
+({forward (full := TauCeti.SierpinskiGasket.exists_common_corner_of_mem_inter)}`exists_common_corner_of_mem_inter`).
+If points of the two copies are closer than the altitude $`(\sqrt{3} / 2) (1 / 2)^m`, the copies
+share a corner
+({forward (full := TauCeti.SierpinskiGasket.exists_common_corner_of_dist_lt)}`exists_common_corner_of_dist_lt`).
+This allows one to compare values of a function at nearby points by its oscillation within cells,
 passing through the shared corner.
 
-The proof strips off the common prefix of the words. At the first different letters `i, j`,
-the two copies must approach the junction `cellMap i (corner j)`. Projecting onto the altitude
-through `corner j` shows that the remaining letters on the first side must all be `j`, and
-similarly on the other side.
+The proof strips off the common prefix of the words. At the first different letters $`i, j`, the two
+copies must approach the junction
+{forward_lean (ns := TauCeti.SierpinskiGasket)}`cellMap i (corner j)`. Projecting onto the altitude
+through {forward_lean (ns := TauCeti.SierpinskiGasket)}`corner j` shows that the remaining letters
+on the first side must all be $`j`, and similarly on the other side.
 -/
 
 public section
@@ -52,7 +59,7 @@ theorem subset_convexHull_of_isAttractor {K : Set Plane} (hK : sierpinskiIFS.IsA
   hK.subset_of_isClosed ((finite_range corner).isClosed_convexHull ℝ)
     ((range_nonempty corner).mono (subset_convexHull ℝ _)) mapsTo_sierpinskiIFS_convexHull
 
-/-! ### Projection onto the altitudes -/
+/-! ## Projection onto the altitudes -/
 
 /-- Unit vector from a corner towards the opposite side. -/
 private def normal : Fin 3 → Plane :=
@@ -108,8 +115,8 @@ private theorem depth_bounds (i : Fin 3) {x : Plane} (hx : x ∈ convexHull ℝ 
 
 /-! ### Cells near a corner -/
 
-/-- A cell entering the strip of width one small altitude at `corner i` is the cell
-with constant address `i`. -/
+/-- A cell entering the strip of width one small altitude at {lean}`corner i` is the cell
+with constant address {lean}`i`. -/
 private theorem eq_replicate_of_depth_lt {i : Fin 3} {w : List (Fin 3)} {x : Plane}
     (hx : x ∈ convexHull ℝ (range corner))
     (h : depth i (sierpinskiIFS.wordMap w x) < Real.sqrt 3 / 2 * (1 / 2) ^ w.length) :
@@ -200,7 +207,7 @@ private theorem eq_replicate_of_dist_cellMap_lt {i j : Fin 3} (hij : i ≠ j)
   apply eq_replicate_of_depth_lt hx
   linarith [depth_le_two_mul_dist_cellMap hij (sierpinskiIFS.wordMap w x) hy]
 
-/-- **Separation at the scale of a cell.** If two solid cells of the same level contain
+/-- *Separation at the scale of a cell.* If two solid cells of the same level contain
 points at distance less than the altitude of a cell, they have a common corner. -/
 theorem exists_common_corner_of_dist_lt {w v : List (Fin 3)} (hlen : w.length = v.length)
     {x y : Plane} (hx : x ∈ sierpinskiIFS.wordMap w '' convexHull ℝ (range corner))
@@ -246,8 +253,8 @@ theorem exists_common_corner_of_mem_inter {w v : List (Fin 3)} (hlen : w.length 
   exact ⟨i, j, hi, hi.trans he⟩
 
 /-- Disjoint cells of the same level are at least one cell altitude apart. This applies both
-to the solid triangle and to an attractor, by `corner_mem_of_isAttractor` and
-`subset_convexHull_of_isAttractor`. -/
+to the solid triangle and to an attractor, by {name}`corner_mem_of_isAttractor` and
+{name}`subset_convexHull_of_isAttractor`. -/
 theorem le_dist_of_disjoint_wordMap_image {K : Set Plane} (hc : ∀ i, corner i ∈ K)
     (hsub : K ⊆ convexHull ℝ (range corner))
     {w v : List (Fin 3)} (hlen : w.length = v.length)

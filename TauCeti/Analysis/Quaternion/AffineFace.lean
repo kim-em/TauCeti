@@ -18,17 +18,19 @@ set_option doc.verso true
 /-!
 # Affine face integrals of the quaternionic surface element
 
-`rawAffineBoundary L p B` integrates the ordered coefficient `B x (Dq v)` over the eight
-parametrized faces of $`u \mapsto p + L u`, with the orientation induced by the parameter cube. The
-linear map $`L` need not be invertible. Each tangent triple already contains all three face scale
-factors; there is no additional Jacobian multiplier. Orientation signs are encoded in
+{forward}`ContinuousLinearMap.rawAffineBoundary` of $`L`, $`p` and $`B` integrates the ordered
+coefficient $`B(x)(\operatorname{Dq}(v))` over the eight parametrized faces of $`u \mapsto p + L u`,
+with the orientation induced by the parameter cube. The linear map $`L` need not be invertible. Each
+tangent triple already contains all three face scale factors; there is no additional Jacobian
+multiplier. Orientation signs are encoded in
 {forward (full := ContinuousLinearMap.affineFaceNormal)}`affineFaceNormal` and the front-minus-back
 sum, rather than by changing the face parameters.
 
-The coefficient `B x` is real-linear in the quaternionic surface element. In particular,
-`ContinuousLinearMap.mulLeftRight ℝ ℍ (g x) (f x)` gives the ordered integrand
-`g x * Dq v * f x`, encompassing both Cauchy integrands and both kernel-weighted ones.
-The codomain may be any real normed space.
+The coefficient $`B(x)` is real-linear in the quaternionic surface element. In particular,
+{name}`ContinuousLinearMap.mulLeftRight` over $`\mathbb{R}` applied to $`g(x)` and $`f(x)`
+gives the ordered integrand
+$`g(x) \cdot \operatorname{Dq}(v) \cdot f(x)`, encompassing both Cauchy integrands and both
+kernel-weighted ones. The codomain may be any real normed space.
 
 This file develops the geometric and reparametrization calculus of
 {forward (full := ContinuousLinearMap.rawAffineBoundary)}`rawAffineBoundary`:
@@ -42,7 +44,7 @@ This file develops the geometric and reparametrization calculus of
   plus face and boundary norm bounds;
 * coordinate reflection $`\operatorname{negCoord}(\mathbb{R}, k)`
   ({forward (full := ContinuousLinearMap.rawAffineBoundary_comp_negCoord)}`rawAffineBoundary_comp_negCoord`),
-  quaternionic conjugation `tupleConj`
+  quaternionic conjugation {name (full := TauCeti.Quaternion.tupleConj)}`tupleConj`
   ({forward (full := ContinuousLinearMap.rawAffineBoundary_tupleConj_comp)}`rawAffineBoundary_tupleConj_comp`),
   and their composition preserving the orientation of $`u \mapsto p + L u`
   ({forward (full := ContinuousLinearMap.rawAffineBoundary_tupleConj_comp_negCoord)}`rawAffineBoundary_tupleConj_comp_negCoord`,
@@ -55,9 +57,9 @@ This file develops the geometric and reparametrization calculus of
 * rectangular subdivision additivity
   ({forward (full := ContinuousLinearMap.rawAffineBoundary_comp_piMap_update_add_rawAffineBoundary_comp_piMap_update)}`rawAffineBoundary_comp_piMap_update_add_rawAffineBoundary_comp_piMap_update`,
   {forward (full := ContinuousLinearMap.rawAffineBoundary_comp_piMap_update_add_rawAffineBoundary_comp_piMap_update_of_continuousOn)}`rawAffineBoundary_comp_piMap_update_add_rawAffineBoundary_comp_piMap_update_of_continuousOn`)
-  along `u k = t`;
+  along $`u(k) = t`;
 * compatibility with {name}`ContinuousLinearEquiv.affineFluxBoundary` for invertible $`L`, with
-  `TauCeti.boxBoundarySum a b` on axis-aligned boxes $`a \le b`
+  {name}`TauCeti.boxBoundarySum` of $`a` and $`b` on axis-aligned boxes $`a \le b`
   ({forward (full := ContinuousLinearMap.rawAffineBoundary_piMap_smul_id)}`rawAffineBoundary_piMap_smul_id`,
   {forward (full := ContinuousLinearMap.rawAffineBoundary_piMap_smul_id_mulLeftRight)}`rawAffineBoundary_piMap_smul_id_mulLeftRight`,
   {forward (full := ContinuousLinearMap.rawAffineBoundary_piMap_smul_id_mul_flip)}`rawAffineBoundary_piMap_smul_id_mul_flip`,
@@ -71,7 +73,7 @@ This file develops the geometric and reparametrization calculus of
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, equation (18), for the ordered surface
   element and outward-first convention.
 * A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225,
-  for the surface element `Dq` and its reflection symmetry.
+  for the surface element {name (full := TauCeti.Quaternion.Dq)}`Dq` and its reflection symmetry.
 -/
 
 public section
@@ -83,7 +85,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace ContinuousLinearMap
 
-/-- The oriented quaternionic surface coefficient on the front parameter face `u j = 1` of
+/-- The oriented quaternionic surface coefficient on the front parameter face $`u(j) = 1` of
 $`u \mapsto p + L u`. The back face has its negative. This includes the face scale exactly once. -/
 noncomputable def affineFaceNormal (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (j : Fin 4) : ℍ :=
   (-1 : ℝ) ^ (j : ℕ) • Dq (fun r ↦ L (Pi.single (j.succAbove r) 1))
@@ -221,8 +223,8 @@ theorem norm_integral_affineFace_le (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → �
     fun u hu ↦ (le_opNorm _ _).trans (mul_le_mul_of_nonneg_right (hB u hu) (norm_nonneg _))
   simpa [hvol] using norm_setIntegral_le_of_norm_le_const hfin hbound
 
-/-- The raw, parameter-oriented boundary integral of `B x (Dq v)` on the affine image
-of the unit four-cube. It is defined even for singular {lean}`L` and discontinuous {lean}`B`;
+/-- The raw, parameter-oriented boundary integral of $`B(x)(\operatorname{Dq}(v))` on the affine
+image of the unit four-cube. It is defined even for singular {lean}`L` and discontinuous {lean}`B`;
 continuity on the closed image ensures the individual face integrals exist. -/
 noncomputable def rawAffineBoundary (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ))
     (p : Fin 4 → ℝ) (B : (Fin 4 → ℝ) → ℍ →L[ℝ] E) : E :=
@@ -237,8 +239,9 @@ theorem rawAffineBoundary_eq (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ))
         ∫ u in Icc (0 : Fin 3 → ℝ) 1, B (p + L (j.insertNth 0 u)) (affineFaceNormal L j)) :=
   (rfl)
 
-/-- {lean}`rawAffineBoundary L p B` is the unit-cube `TauCeti.boxBoundarySum 0 1` of the face-normal
-integrands `x ↦ B (p + L x) (affineFaceNormal L j)`. -/
+/-- {lean}`rawAffineBoundary L p B` is the unit-cube
+{name}`TauCeti.boxBoundarySum` of $`0` and $`1` of the face-normal integrands
+{lean}`fun (j : Fin 4) (x : Fin 4 → ℝ) ↦ B (p + L x) (affineFaceNormal L j)`. -/
 theorem rawAffineBoundary_eq_boxBoundarySum (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ))
     (p : Fin 4 → ℝ) (B : (Fin 4 → ℝ) → ℍ →L[ℝ] E) :
     rawAffineBoundary L p B =
@@ -246,9 +249,10 @@ theorem rawAffineBoundary_eq_boxBoundarySum (L : (Fin 4 → ℝ) →L[ℝ] (Fin 
   rw [rawAffineBoundary_eq, TauCeti.boxBoundarySum_zero_one]
 
 /-- Precomposing an affine chart $`u \mapsto p + L u` with the closed-box scaling
-`u ↦ a + diag(b - a) u` ($`a \le b`, including degenerate boxes) identifies
+$`u \mapsto a + \operatorname{diag}(b - a) u` ($`a \le b`, including degenerate boxes) identifies
 {name}`rawAffineBoundary` with {name}`TauCeti.boxBoundarySum` on {lean}`Set.Icc a b` of
-`x ↦ B (p + L x) (affineFaceNormal L j)`, without continuity or completeness hypotheses. -/
+{lean}`fun (j : Fin 4) (x : Fin 4 → ℝ) ↦ B (p + L x) (affineFaceNormal L j)`, without continuity or
+completeness hypotheses. -/
 theorem rawAffineBoundary_comp_piMap_smul_id (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ))
     (p : Fin 4 → ℝ) {a b : Fin 4 → ℝ} (hab : a ≤ b) (B : (Fin 4 → ℝ) → ℍ →L[ℝ] E) :
     rawAffineBoundary
@@ -363,8 +367,9 @@ theorem rawAffineBoundary_neg (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (p
   simpa using rawAffineBoundary_smul L p B (-1 : ℝ)
 
 /-- Norm bound on {lean}`rawAffineBoundary L p B` from a uniform operator-norm bound {lean}`M` on
-{lean}`B` along the front and back faces `(fun u : Fin 3 → ℝ ↦ p + L (j.insertNth c u)) '' Icc 0 1`
-($`c = 1` and $`c = 0`). -/
+{lean}`B` along the front and back faces
+{lean}`fun (j : Fin 4) (c : ℝ) ↦ (fun u : Fin 3 → ℝ ↦ p + L (j.insertNth c u)) '' Icc 0 1` ($`c = 1`
+and $`c = 0`). -/
 theorem norm_rawAffineBoundary_le (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (p : Fin 4 → ℝ)
     {B : (Fin 4 → ℝ) → ℍ →L[ℝ] E} {M : ℝ}
     (hB₁ : ∀ j : Fin 4, ∀ u ∈ Icc (0 : Fin 3 → ℝ) 1, ‖B (p + L (j.insertNth 1 u))‖ ≤ M)
@@ -445,8 +450,8 @@ theorem rawAffineBoundary_comp_negCoord (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 �
     abel
 
 /-- Postcomposing an affine chart with quaternionic conjugation {name}`tupleConj` pulls {name}`Dq`
-back to `-star Dq`, negating {name}`rawAffineBoundary` and precomposing each coefficient with
-`starL' ℝ`. -/
+back to $`-\operatorname{star}(\operatorname{Dq})`, negating {name}`rawAffineBoundary` and
+precomposing each coefficient with {lean}`(starL' ℝ : ℍ ≃L[ℝ] ℍ)`. -/
 theorem rawAffineBoundary_tupleConj_comp (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ))
     (p : Fin 4 → ℝ) (B : (Fin 4 → ℝ) → ℍ →L[ℝ] E) :
     rawAffineBoundary (tupleConj.toContinuousLinearMap.comp L) (tupleConj p) B =
@@ -484,8 +489,9 @@ theorem rawAffineBoundary_tupleConj_comp_negCoord (L : (Fin 4 → ℝ) →L[ℝ]
 quaternionic conjugation {name}`tupleConj` in the target and coordinate reflection
 $`u k \mapsto 1 - u k` in the parameters (a combined transformation that preserves the orientation
 of $`u \mapsto p + L u`) exchanges the ordered integrand
-`star (f (star q)) * Dq * star (g (star q))` with `g q * Dq * f q`, turning left-sided Cauchy
-integrands into right-sided ones and vice versa without regularity hypotheses. -/
+$`\operatorname{star}(f(\operatorname{star}(q))) \cdot \operatorname{Dq} \cdot \operatorname{star}(g(\operatorname{star}(q)))`
+with $`g(q) \cdot \operatorname{Dq} \cdot f(q)`, turning left-sided Cauchy integrands into
+right-sided ones and vice versa without regularity hypotheses. -/
 theorem star_rawAffineBoundary_tupleConj_comp_negCoord_mulLeftRight
     (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (p : Fin 4 → ℝ) (k : Fin 4) (f g : ℍ → ℍ) :
     star (rawAffineBoundary
@@ -511,7 +517,8 @@ theorem star_rawAffineBoundary_tupleConj_comp_negCoord_mulLeftRight
 /-- One-sided specialization of
 {name}`ContinuousLinearMap.star_rawAffineBoundary_tupleConj_comp_negCoord_mulLeftRight`: under
 orientation-preserving quaternionic reflection, the left-ordered boundary integral of
-`Dq * star (f (star q))` conjugates to the right-ordered boundary integral of `f q * Dq`. -/
+$`\operatorname{Dq} \cdot \operatorname{star}(f(\operatorname{star}(q)))` conjugates to the
+right-ordered boundary integral of $`f(q) \cdot \operatorname{Dq}`. -/
 theorem star_rawAffineBoundary_tupleConj_comp_negCoord_mul_flip
     (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (p : Fin 4 → ℝ) (k : Fin 4) (f : ℍ → ℍ) :
     star (rawAffineBoundary
@@ -525,7 +532,8 @@ theorem star_rawAffineBoundary_tupleConj_comp_negCoord_mul_flip
 /-- One-sided specialization of
 {name}`ContinuousLinearMap.star_rawAffineBoundary_tupleConj_comp_negCoord_mulLeftRight`: under
 orientation-preserving quaternionic reflection, the right-ordered boundary integral of
-`star (f (star q)) * Dq` conjugates to the left-ordered boundary integral of `Dq * f q`. -/
+$`\operatorname{star}(f(\operatorname{star}(q))) \cdot \operatorname{Dq}` conjugates to the
+left-ordered boundary integral of $`\operatorname{Dq} \cdot f(q)`. -/
 theorem star_rawAffineBoundary_tupleConj_comp_negCoord_mul
     (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (p : Fin 4 → ℝ) (k : Fin 4) (f : ℍ → ℍ) :
     star (rawAffineBoundary
@@ -538,7 +546,7 @@ theorem star_rawAffineBoundary_tupleConj_comp_negCoord_mul
 
 /-- Rectangular subdivision additivity of {name}`rawAffineBoundary`: splitting $`[0, 1]^4` along
 coordinate {lean}`k` at {lean}`t ∈ Set.Icc 0 1` cancels the two opposite internal facets at
-`u k = t` and splits every transverse face $`j \ne k` into two sub-faces. -/
+$`u(k) = t` and splits every transverse face $`j \ne k` into two sub-faces. -/
 theorem rawAffineBoundary_comp_piMap_update_add_rawAffineBoundary_comp_piMap_update
     (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (p : Fin 4 → ℝ)
     (k : Fin 4) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {B : (Fin 4 → ℝ) → ℍ →L[ℝ] E}
@@ -656,8 +664,9 @@ theorem affineFaceNormal_cofactor (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)
   rw [pi_eq_sum_univ' (fun i ↦ L.symm (Pi.single i 1) j)]
   simp only [_root_.map_sum, _root_.map_smul]
 
-/-- {name}`rawAffineBoundary` on an invertible affine chart equals `L.affineFluxBoundary` of its
-four coordinate fluxes, for either sign of $`\det L`. -/
+/-- {name}`rawAffineBoundary` on an invertible affine chart equals
+{name}`ContinuousLinearEquiv.affineFluxBoundary` of $`L` and its four coordinate fluxes,
+for either sign of $`\det L`. -/
 theorem rawAffineBoundary_eq_affineFluxBoundary (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ))
     (p : Fin 4 → ℝ) (B : (Fin 4 → ℝ) → ℍ →L[ℝ] E) :
     rawAffineBoundary L.toContinuousLinearMap p B =
@@ -670,8 +679,9 @@ end ContinuousLinearEquiv
 namespace ContinuousLinearMap
 
 /-- On an axis-aligned closed box {lean}`Set.Icc a b` ($`a \le b`, including degenerate boxes), the
-raw affine boundary integral along `u ↦ a + diag(b - a) u` equals `TauCeti.boxBoundarySum a b` with
-the coordinate quaternion units $`1, i, j, k`, without continuity or completeness hypotheses. -/
+raw affine boundary integral along $`u \mapsto a + \operatorname{diag}(b - a) u` equals
+{name}`TauCeti.boxBoundarySum` of $`a` and $`b` with the coordinate quaternion units $`1, i, j, k`,
+without continuity or completeness hypotheses. -/
 theorem rawAffineBoundary_piMap_smul_id {a b : Fin 4 → ℝ} (hab : a ≤ b)
     (B : (Fin 4 → ℝ) → ℍ →L[ℝ] E) :
     rawAffineBoundary
@@ -680,8 +690,8 @@ theorem rawAffineBoundary_piMap_smul_id {a b : Fin 4 → ℝ} (hab : a ≤ b)
   simpa using rawAffineBoundary_comp_piMap_smul_id (ContinuousLinearMap.id ℝ (Fin 4 → ℝ)) 0 hab B
 
 /-- Specialization of {name}`rawAffineBoundary_piMap_smul_id` to the two-sided ordered quaternionic
-product `g (dq x) * Dq * f (dq x)`, matching the {name}`TauCeti.boxBoundarySum` integrand of the box
-Cauchy and Cauchy–Fueter theorems. -/
+product $`g(\operatorname{dq}(x)) \cdot \operatorname{Dq} \cdot f(\operatorname{dq}(x))`, matching
+the {name}`TauCeti.boxBoundarySum` integrand of the box Cauchy and Cauchy–Fueter theorems. -/
 theorem rawAffineBoundary_piMap_smul_id_mulLeftRight {a b : Fin 4 → ℝ} (hab : a ≤ b)
     (g f : ℍ → ℍ) :
     rawAffineBoundary
@@ -693,7 +703,8 @@ theorem rawAffineBoundary_piMap_smul_id_mulLeftRight {a b : Fin 4 → ℝ} (hab 
 
 /-- Left-ordered specialization of {name}`rawAffineBoundary_piMap_smul_id_mulLeftRight`: on an
 axis-aligned closed box {lean}`Set.Icc a b` ($`a \le b`), the raw affine boundary integral of
-`Dq * f` matches `TauCeti.boxBoundarySum a b` of $`e_i \cdot f`. -/
+$`\operatorname{Dq} \cdot f` matches
+{name}`TauCeti.boxBoundarySum` of $`a` and $`b` of $`e_i \cdot f`. -/
 theorem rawAffineBoundary_piMap_smul_id_mul_flip {a b : Fin 4 → ℝ} (hab : a ≤ b) (f : ℍ → ℍ) :
     rawAffineBoundary
         (ContinuousLinearMap.piMap fun i ↦ (b i - a i) • ContinuousLinearMap.id ℝ ℝ) a
@@ -703,7 +714,8 @@ theorem rawAffineBoundary_piMap_smul_id_mul_flip {a b : Fin 4 → ℝ} (hab : a 
 
 /-- Right-ordered specialization of {name}`rawAffineBoundary_piMap_smul_id_mulLeftRight`: on an
 axis-aligned closed box {lean}`Set.Icc a b` ($`a \le b`), the raw affine boundary integral of
-`f * Dq` matches `TauCeti.boxBoundarySum a b` of $`f \cdot e_i`. -/
+$`f \cdot \operatorname{Dq}` matches
+{name}`TauCeti.boxBoundarySum` of $`a` and $`b` of $`f \cdot e_i`. -/
 theorem rawAffineBoundary_piMap_smul_id_mul {a b : Fin 4 → ℝ} (hab : a ≤ b) (f : ℍ → ℍ) :
     rawAffineBoundary
         (ContinuousLinearMap.piMap fun i ↦ (b i - a i) • ContinuousLinearMap.id ℝ ℝ) a

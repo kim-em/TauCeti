@@ -8,18 +8,21 @@ module
 public import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 public import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev embedding for Schwartz functions
 
-For a Schwartz function `φ` on a finite-dimensional real inner product space `E` and
-`s > k + n / 2`, `n = dim E`, the derivatives of `φ` of order at most `k` are bounded by a
-constant times the `H^s` norm of `φ`
-(`SchwartzMap.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpaceCLM`).
-This is `TemperedDistribution.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace`
-for the `L²` class of `φ`, whose Bessel-potential element is
-`SchwartzMap.toBesselPotentialSpaceCLM s 2 φ`. It turns Sobolev estimates for operators on
-Schwartz functions into estimates of derivatives in the sup norm.
+For a Schwartz function $`\varphi` on a finite-dimensional real inner product space $`E` and
+$`s > k + n / 2`, $`n = \dim E`, the derivatives of $`\varphi` of order at most $`k` are bounded by
+a constant times the $`H^s` norm of $`\varphi`
+({forward}`SchwartzMap.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpaceCLM`). This is
+{name}`TemperedDistribution.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace` for the
+$`L^2` class of $`\varphi`, whose Bessel-potential element is the image of $`\varphi` under
+{name}`SchwartzMap.toBesselPotentialSpaceCLM` with $`p = 2`. It turns Sobolev estimates for
+operators on Schwartz functions into estimates of derivatives in the sup norm.
 -/
 
 public section
@@ -33,8 +36,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Sobolev embedding for Schwartz functions**, `s > k + n / 2`. The derivatives of order at most
-`k` of a Schwartz function on `E` are bounded by a constant times its `H^s` norm. -/
+/-- *Sobolev embedding for Schwartz functions*, $`s > k + n / 2`. The derivatives of order at most
+{lean}`k` of a Schwartz function on {lean}`E` are bounded by a constant times its $`H^s` norm. -/
 theorem exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpaceCLM {s : ℝ} {k : ℕ}
     (hs : finrank ℝ E < 2 * (s - k)) :
     ∃ C, 0 ≤ C ∧ ∀ (φ : 𝓢(E, F)), ∀ j ≤ k, ∀ x,

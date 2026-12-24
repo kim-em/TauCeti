@@ -10,22 +10,24 @@ import TauCeti.Analysis.Semigroups.Generator.Uniqueness
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
+set_option doc.verso true
+
 /-!
 # Uniqueness for the abstract Cauchy problem
 
 For the generator of a strongly continuous semigroup, every classical or mild solution agrees
-with its semigroup orbit on the nonnegative half-line. The interpolation `s ↦ S(t - s)u(s)`
+with its semigroup orbit on the nonnegative half-line. The interpolation $`s \mapsto S(t - s)u(s)`
 has zero derivative because the two generator contributions cancel. Only strong continuity
 of the semigroup is used; no operator-norm differentiability is assumed.
 
 For mild solutions, the time integral of the difference of two solutions is a classical
 solution with zero initial value. Classical uniqueness makes this primitive zero, and the
 fundamental theorem of calculus then makes the solutions equal. Equality is asserted only
-on `[0, ∞)`, since neither solution predicate constrains negative times.
+on $`[0, \infty)`, since neither solution predicate constrains negative times.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section II.6.
 -/
 
@@ -76,13 +78,14 @@ theorem IsClassicalSolution.eq_realOperator {S : StronglyContinuousSemigroup X}
     (fun s hs => hu.hasDerivWithinAt_interpolate hs.1 hs.2) t (right_mem_Icc.mpr ht)
   simpa only [sub_self, sub_zero, S.realOperator_zero_apply, hu.apply_zero] using h
 
-/-- Classical solutions for a semigroup generator with the same initial value agree on `[0, ∞)`. -/
+/-- Classical solutions for a semigroup generator with the same initial value agree on
+$`[0, \infty)`. -/
 theorem IsClassicalSolution.unique {S : StronglyContinuousSemigroup X} {x : X} {u v : ℝ → X}
     (hu : IsClassicalSolution S.generator x u) (hv : IsClassicalSolution S.generator x v) :
     EqOn u v (Ici 0) :=
   fun _ ht => (hu.eq_realOperator ht).trans (hv.eq_realOperator ht).symm
 
-/-- Mild solutions for a semigroup generator with the same initial value agree on `[0, ∞)`. -/
+/-- Mild solutions for a semigroup generator with the same initial value agree on $`[0, \infty)`. -/
 theorem IsMildSolution.unique {S : StronglyContinuousSemigroup X} {x : X} {u v : ℝ → X}
     (hu : IsMildSolution S.generator x u) (hv : IsMildSolution S.generator x v) :
     EqOn u v (Ici 0) := by
@@ -138,8 +141,9 @@ theorem IsMildSolution.eq_realOperator {S : StronglyContinuousSemigroup X}
     u t = S.realOperator t x :=
   hu.unique (S.isMildSolution_realOperator x) ht
 
-/-- **A semigroup acts on an eigenvector of its generator by an exponential.** If the generator
-sends `x` to `μ • x`, then `S.realOperator t x = Real.exp (μ * t) • x` for every time `t ≥ 0`. -/
+/-- *A semigroup acts on an eigenvector of its generator by an exponential.* If the generator sends
+{lean}`x` to $`\mu \cdot x`, then {lean}`S.realOperator t x = Real.exp (μ * t) • x` for every time
+$`t \ge 0`. -/
 theorem StronglyContinuousSemigroup.realOperator_apply_eq_exp_smul_of_generator_eq_smul
     (S : StronglyContinuousSemigroup X) (x : S.generator.domain) {μ : ℝ}
     (hx : S.generator x = μ • (x : X)) {t : ℝ} (ht : 0 ≤ t) :
@@ -156,8 +160,9 @@ theorem StronglyContinuousSemigroup.realOperator_apply_eq_exp_smul_of_generator_
       rw [hsmul, S.generator.map_smul, hx, smul_smul, mul_comm]
   exact (hsol.eq_realOperator ht).symm
 
-/-- **A semigroup acts on an eigenvector of its generator by an exponential.** If the generator
-sends `x` to `μ • x`, then `S t x = Real.exp (μ * t) • x` for every time `t : ℝ≥0`. -/
+/-- *A semigroup acts on an eigenvector of its generator by an exponential.* If the generator sends
+{lean}`x` to $`\mu \cdot x`, then {lean}`S t x = Real.exp (μ * t) • x` for every time
+$`t : \mathbb{R}\ge0`. -/
 theorem StronglyContinuousSemigroup.apply_eq_exp_smul_of_generator_eq_smul
     (S : StronglyContinuousSemigroup X) (x : S.generator.domain) {μ : ℝ}
     (hx : S.generator x = μ • (x : X)) (t : NNReal) :

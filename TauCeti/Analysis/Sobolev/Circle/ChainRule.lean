@@ -12,46 +12,54 @@ public import TauCeti.Analysis.Sobolev.Circle.Precomp
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.Deriv.AddCircle
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Circle diffeomorphisms act on `H¹`: the chain rule
+# Circle diffeomorphisms act on $`H^1`: the chain rule
 
-A fixed diffeomorphism `φ` of the circle should induce a bounded isomorphism `u ↦ u ∘ φ` of every
-Sobolev space `H^s` of boundary maps. `TauCeti/Analysis/Sobolev/Circle/Precomp.lean` treats the
-order `s = 0`. This file treats the order `s = 1`, where the new ingredient is the chain rule
-`(u ∘ φ)' = φ' · (u' ∘ φ)`.
+A fixed diffeomorphism $`\varphi` of the circle should induce a bounded isomorphism
+$`u \mapsto u \circ \varphi` of every Sobolev space $`H^s` of boundary maps.
+{module}`TauCeti.Analysis.Sobolev.Circle.Precomp` treats the order $`s = 0`. This file treats the
+order $`s = 1`, where the new ingredient is the chain rule
+$`(u \circ \varphi)' = \varphi' \cdot (u' \circ \varphi)`.
 
-Let `φ` have the lift `F : ℝ → ℝ`, `F (x + T) = F x + T`, with continuous derivative
-`0 < c ≤ F' ≤ M`. For `u ∈ H¹`, the function `u ∘ φ ∈ H⁰` has the weak derivative
-`F' · (u' ∘ φ) ∈ H⁰`: its Fourier coefficients are `2πin/T` times those of `u ∘ φ`. For a Fourier
-monomial `u` this is integration by parts over a period, and it extends to all of `H¹` because
-both sides are continuous in `u`. Hence `u ∘ φ ∈ H¹`, with
-`‖u ∘ φ‖_{H¹} ≤ √(2 (1 + M²) / c) ‖u‖_{H¹}`. The inverse of `φ` has the lift `F⁻¹`, whose
-derivative lies between `M⁻¹` and `c⁻¹` (`AddCircle.exists_inverse_of_lift`), so precomposition is a
-continuous linear automorphism of `H¹`.
+Let $`\varphi` have the lift $`F : \mathbb{R} \to \mathbb{R}`, $`F(x + T) = F(x) + T`, with
+continuous derivative $`0 < c \le F' \le M`. For $`u \in H^1`, the function
+$`u \circ \varphi \in H^0` has the weak derivative $`F' \cdot (u' \circ \varphi) \in H^0`: its
+Fourier coefficients are $`2\pi i n/T` times those of $`u \circ \varphi`. For a Fourier monomial
+$`u` this is integration by parts over a period, and it extends to all of $`H^1` because both sides
+are continuous in $`u`. Hence $`u \circ \varphi \in H^1`, with
+$`\|u \circ \varphi\|_{H^1} \le \sqrt{2(1 + M^2)/c}\, \|u\|_{H^1}`. The inverse of $`\varphi` has
+the lift $`F^{-1}`, whose derivative lies between $`M^{-1}` and $`c^{-1}`
+({name}`AddCircle.exists_inverse_of_lift`), so precomposition is a continuous linear automorphism of
+$`H^1`.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.precompOneEquivOfLift`: for `φ` with lift `F` and continuous derivative
-  `0 < c ≤ F' ≤ M`, the continuous linear automorphism `u ↦ u ∘ φ` of `H¹`.
+* {forward}`TauCeti.CircleSobolev.precompOneEquivOfLift`: for $`\varphi` with lift $`F` and
+  continuous derivative $`0 < c \le F' \le M`, the continuous linear automorphism
+  $`u \mapsto u \circ \varphi` of $`H^1`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.inclusion_precompOneEquivOfLift`: in `H⁰` it is the precomposition
-  `TauCeti.CircleSobolev.precompEquivOfLift`; similarly for its inverse
-  (`TauCeti.CircleSobolev.inclusion_precompOneEquivOfLift_symm`).
-* `TauCeti.CircleSobolev.toLpₗᵢ_derivative_precompOneEquivOfLift`: the chain rule
-  `(u ∘ φ)' = F' · (u' ∘ φ)` almost everywhere.
-* `TauCeti.CircleSobolev.norm_precompOneEquivOfLift_le`: `‖u ∘ φ‖ ≤ √(2 (1 + M²) / c) ‖u‖`.
-* `TauCeti.CircleSobolev.precompOneEquivOfLift_symm_eq`: the inverse is precomposition with the
-  inverse map of the circle, presented by any of its lifts.
+* {forward}`TauCeti.CircleSobolev.inclusion_precompOneEquivOfLift`: in $`H^0` it is the
+  precomposition {name}`TauCeti.CircleSobolev.precompEquivOfLift`; similarly for its inverse
+  ({forward}`TauCeti.CircleSobolev.inclusion_precompOneEquivOfLift_symm`).
+* {forward}`TauCeti.CircleSobolev.toLpₗᵢ_derivative_precompOneEquivOfLift`: the chain rule
+  $`(u \circ \varphi)' = F' \cdot (u' \circ \varphi)` almost everywhere.
+* {forward}`TauCeti.CircleSobolev.norm_precompOneEquivOfLift_le`:
+  $`\|u \circ \varphi\| \le \sqrt{2(1 + M^2)/c}\, \|u\|`.
+* {forward}`TauCeti.CircleSobolev.precompOneEquivOfLift_symm_eq`: the inverse is precomposition with
+  the inverse map of the circle, presented by any of its lifts.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, for the Sobolev spaces of boundary maps on which
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, for the Sobolev spaces of boundary maps on which
   the Hardy decompositions of cut Riemann surfaces are carried out.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.6 (change of variables in Sobolev spaces under diffeomorphisms).
 -/
 
@@ -74,7 +82,7 @@ variable {F F' : ℝ → ℝ} {c M : ℝ} (hF : ∀ x, HasDerivAt F (F' x) x)
   (hper : ∀ x, F (x + T) = F x + T) (hφ : ∀ x : ℝ, φ x = F x) (hc : 0 < c)
   (hcF : ∀ x, c ≤ F' x) (hMF : ∀ x, F' x ≤ M) (hF'c : Continuous F')
 
-/-- Multiplication by the derivative `F'` of the lift, on `H⁰ = L²`. -/
+/-- Multiplication by the derivative {lean}`F'` of the lift, on $`H^0 = L^2`. -/
 private def mulDerivOfLift : CircleSobolev 0 ℂ →L[ℂ] CircleSobolev 0 ℂ :=
   multiplicationOperator (ContinuousMap.toLp ∞ haarAddCircle ℂ (derivOfLift hF hper hF'c))
 
@@ -99,8 +107,8 @@ private theorem norm_mulDerivOfLift_le (a : CircleSobolev 0 ℂ) :
   rw [derivOfLift_coe, norm_real, Real.norm_of_nonneg (hc.le.trans (hcF y))]
   exact hMF y
 
-/-- For `u ∈ H¹`, the coefficients of `u ∘ φ` are the Fourier coefficients of the continuous
-function `x ↦ u (φ x)`. -/
+/-- For $`u \in H^1`, the coefficients of $`u \circ \varphi` are the Fourier coefficients of the
+continuous function $`x \mapsto u(\varphi(x))`. -/
 private theorem coeff_precompEquivOfLift_inclusion (a : CircleSobolev 1 ℂ) (n : ℤ) :
     (precompEquivOfLift hF hper hφ hc hcF hMF (inclusion zero_le_one a)).coeff n =
       AddCircle.fourierCoeff (fun x ↦ toContinuousMap T (by norm_num) a (φ x)) n := by
@@ -109,8 +117,8 @@ private theorem coeff_precompEquivOfLift_inclusion (a : CircleSobolev 1 ℂ) (n 
     toLpₗᵢ_precomp_inclusion (by norm_num) hφc, AddCircle.fourierCoeff_toLp]
   rfl
 
-/-- For `u ∈ H¹`, the coefficients of `F' · (u ∘ φ)` are the Fourier coefficients of the
-continuous function `x ↦ F' x u (φ x)`. -/
+/-- For $`u \in H^1`, the coefficients of $`F' \cdot (u \circ \varphi)` are the Fourier coefficients
+of the continuous function $`x \mapsto F'(x)\, u(\varphi(x))`. -/
 private theorem coeff_mulDerivOfLift_precompEquivOfLift_inclusion (a : CircleSobolev 1 ℂ)
     (n : ℤ) :
     (mulDerivOfLift hF hper hF'c
@@ -131,9 +139,10 @@ private theorem coeff_mulDerivOfLift_precompEquivOfLift_inclusion (a : CircleSob
   rw [h₁, precompEquivOfLift_apply, h, h₂]
   rfl
 
-/-- **The weak chain rule.** For `u ∈ H¹`, the Fourier coefficients of `F' · (u' ∘ φ)` are
-`2πin/T` times those of `u ∘ φ`. Both sides are continuous in `u ∈ H¹`, so it suffices to check
-this on Fourier monomials, where it is integration by parts over one period. -/
+/-- *The weak chain rule.* For $`u \in H^1`, the Fourier coefficients of
+$`F' \cdot (u' \circ \varphi)` are $`2\pi i n/T` times those of $`u \circ \varphi`. Both sides are
+continuous in $`u \in H^1`, so it suffices to check this on Fourier monomials, where it is
+integration by parts over one period. -/
 private theorem coeff_mulDerivOfLift_precompEquivOfLift_derivative (a : CircleSobolev 1 ℂ)
     (n : ℤ) :
     (mulDerivOfLift hF hper hF'c (precompEquivOfLift hF hper hφ hc hcF hMF
@@ -180,7 +189,8 @@ private theorem coeff_mulDerivOfLift_precompEquivOfLift_derivative (a : CircleSo
   ring
 
 include hF'c in
-/-- For `u ∈ H¹`, the coefficients of `u ∘ φ ∈ H⁰` are those of an element of `H¹`. -/
+/-- For $`u \in H^1`, the coefficients of $`u \circ \varphi \in H^0` are those of an element of
+$`H^1`. -/
 private theorem memℓp_precompEquivOfLift_inclusion (a : CircleSobolev 1 ℂ) :
     Memℓp (fun n ↦ weight 1 n •
       (precompEquivOfLift hF hper hφ hc hcF hMF (inclusion zero_le_one a)).coeff n) 2 := by
@@ -190,7 +200,7 @@ private theorem memℓp_precompEquivOfLift_inclusion (a : CircleSobolev 1 ℂ) :
   simp only [zero_add] at h
   simpa only [← hb, coeff_inclusion] using h
 
-/-- Precomposition with `φ` on `H¹`. -/
+/-- Precomposition with {lean}`φ` on $`H^1`. -/
 private def precompOne : CircleSobolev 1 ℂ →ₗ[ℂ] CircleSobolev 1 ℂ where
   toFun a := ⟨_, memℓp_precompEquivOfLift_inclusion hF hper hφ hc hcF hMF hF'c a⟩
   map_add' a b := CircleSobolev.ext (by simp)
@@ -209,7 +219,7 @@ private theorem derivative_precompOne (a : CircleSobolev 1 ℂ) :
     rw [coeff_mulDerivOfLift_precompEquivOfLift_derivative, coeff_derivative]
     simp [precompOne])
 
-/-- The norm bound `‖u ∘ φ‖ ≤ √(2 (1 + M²) / c) ‖u‖` on `H¹`. -/
+/-- The norm bound $`\|u \circ \varphi\| \le \sqrt{2(1 + M^2)/c}\, \|u\|` on $`H^1`. -/
 private theorem norm_precompOne_le (a : CircleSobolev 1 ℂ) :
     ‖precompOne hF hper hφ hc hcF hMF hF'c a‖ ≤ √(2 * (1 + M ^ 2) / c) * ‖a‖ := by
   have hT₀ : T / (2 * π) * (2 * π / T) = 1 := by field_simp [hT.out.ne']
@@ -241,7 +251,7 @@ private theorem norm_precompOne_le (a : CircleSobolev 1 ℂ) :
     _ = 2 * (1 + M ^ 2 * (T / (2 * π) * (2 * π / T)) ^ 2) * ((√c)⁻¹) ^ 2 * ‖a‖ ^ 2 := by ring
     _ = 2 * (1 + M ^ 2) / c * ‖a‖ ^ 2 := by rw [hT₀, hc']; ring
 
-/-- Precomposition with `φ` on `H¹`, as a continuous linear map. -/
+/-- Precomposition with {lean}`φ` on $`H^1`, as a continuous linear map. -/
 private def precompOneCLM : CircleSobolev 1 ℂ →L[ℂ] CircleSobolev 1 ℂ :=
   (precompOne hF hper hφ hc hcF hMF hF'c).mkContinuous √(2 * (1 + M ^ 2) / c)
     (norm_precompOne_le hF hper hφ hc hcF hMF hF'c)
@@ -260,12 +270,12 @@ section Inverse
 
 omit hT
 
-/-- The inverse map of the circle (`AddCircle.exists_inverse_of_lift`). -/
+/-- The inverse map of the circle ({name}`AddCircle.exists_inverse_of_lift`). -/
 private def invMap : AddCircle T → AddCircle T :=
   (exists_inverse_of_lift hF hper hφ hc hcF hMF).choose
 
-/-- The inverse `G` of the lift `F`: a lift of the inverse map of the circle, with derivative
-`(F' ∘ G)⁻¹` (`AddCircle.exists_inverse_of_lift`). -/
+/-- The inverse $`G` of the lift {lean}`F`: a lift of the inverse map of the circle, with derivative
+$`(F' \circ G)^{-1}` ({name}`AddCircle.exists_inverse_of_lift`). -/
 private def invLift : ℝ → ℝ :=
   (exists_inverse_of_lift hF hper hφ hc hcF hMF).choose_spec.choose
 
@@ -304,7 +314,7 @@ private theorem continuous_inv_deriv_invLift :
 
 end Inverse
 
-/-- Precomposition with the inverse map of the circle on `H¹`. -/
+/-- Precomposition with the inverse map of the circle on $`H^1`. -/
 private def precompOneInvCLM : CircleSobolev 1 ℂ →L[ℂ] CircleSobolev 1 ℂ :=
   precompOneCLM (hasDerivAt_invLift hF hper hφ hc hcF hMF)
     (invLift_add_period hF hper hφ hc hcF hMF) (invMap_coe hF hper hφ hc hcF hMF)
@@ -330,10 +340,11 @@ private theorem inclusion_precompOneInvCLM (a : CircleSobolev 1 ℂ) :
       (inv_deriv_invLift_le hF hper hφ hc hcF hMF)
       (invMap_leftInverse hF hper hφ hc hcF hMF), precompOneInvCLM_apply, inclusion_precompOne]
 
-/-- **Circle diffeomorphisms act on `H¹`.** Let `φ` be the map of the circle with lift `F`, so
-that `F (x + T) = F x + T` and `φ x = F x`, and suppose that `F` has a continuous derivative with
-`0 < c ≤ F' ≤ M`. Then `u ↦ u ∘ φ` is a continuous linear automorphism of `H¹`, whose inverse is
-precomposition with the inverse map of the circle. -/
+/-- *Circle diffeomorphisms act on $`H^1`.* Let {lean}`φ` be the map of the circle with lift
+{lean}`F`, so that $`F(x + T) = F(x) + T` and $`\varphi x = F x`, and suppose that {lean}`F` has a
+continuous derivative with $`0 < c \le F' \le M`. Then $`u \mapsto u \circ \varphi` is a continuous
+linear automorphism of $`H^1`, whose inverse is precomposition with the inverse map of the circle.
+-/
 def precompOneEquivOfLift : CircleSobolev 1 ℂ ≃L[ℂ] CircleSobolev 1 ℂ :=
   ContinuousLinearEquiv.ofContinuousLinearMap (precompOneCLM hF hper hφ hc hcF hMF hF'c)
     (precompOneInvCLM hF hper hφ hc hcF hMF hF'c)
@@ -344,24 +355,25 @@ def precompOneEquivOfLift : CircleSobolev 1 ℂ ≃L[ℂ] CircleSobolev 1 ℂ :=
       rw [ContinuousLinearMap.comp_apply, inclusion_precompOneInvCLM, inclusion_precompOneCLM]
       exact (precompEquivOfLift hF hper hφ hc hcF hMF).symm_apply_apply _))
 
-/-- In `H⁰`, precomposition on `H¹` is the precomposition `precompEquivOfLift`: the inclusion of
-`u ∘ φ` into `H⁰` is the precomposition of the inclusion of `u`. -/
+/-- In $`H^0`, precomposition on $`H^1` is the precomposition {name}`precompEquivOfLift`: the
+inclusion of $`u \circ \varphi` into $`H^0` is the precomposition of the inclusion of $`u`. -/
 @[simp]
 theorem inclusion_precompOneEquivOfLift (a : CircleSobolev 1 ℂ) :
     inclusion zero_le_one (precompOneEquivOfLift hF hper hφ hc hcF hMF hF'c a) =
       precompEquivOfLift hF hper hφ hc hcF hMF (inclusion zero_le_one a) :=
   inclusion_precompOneCLM hF hper hφ hc hcF hMF hF'c a
 
-/-- In `H⁰`, the inverse of precomposition on `H¹` is the inverse of `precompEquivOfLift`. -/
+/-- In $`H^0`, the inverse of precomposition on $`H^1` is the inverse of {name}`precompEquivOfLift`.
+-/
 @[simp]
 theorem inclusion_precompOneEquivOfLift_symm (a : CircleSobolev 1 ℂ) :
     inclusion zero_le_one ((precompOneEquivOfLift hF hper hφ hc hcF hMF hF'c).symm a) =
       (precompEquivOfLift hF hper hφ hc hcF hMF).symm (inclusion zero_le_one a) :=
   inclusion_precompOneInvCLM hF hper hφ hc hcF hMF hF'c a
 
-/-- The inverse of `precompOneEquivOfLift` is `precompOneEquivOfLift` for the inverse map `ψ` of
-the circle, presented by any lift `G` of `ψ` with continuous derivative between two positive
-constants. -/
+/-- The inverse of {name}`precompOneEquivOfLift` is {name}`precompOneEquivOfLift` for the inverse
+map {lean}`ψ` of the circle, presented by any lift {lean}`G` of {lean}`ψ` with continuous derivative
+between two positive constants. -/
 theorem precompOneEquivOfLift_symm_eq {ψ : AddCircle T → AddCircle T} {G G' : ℝ → ℝ}
     {c' M' : ℝ} (hG : ∀ x, HasDerivAt G (G' x) x) (hperG : ∀ x, G (x + T) = G x + T)
     (hψ : ∀ x : ℝ, ψ x = G x) (hc' : 0 < c') (hcG : ∀ x, c' ≤ G' x) (hMG : ∀ x, G' x ≤ M')
@@ -381,8 +393,9 @@ private theorem precompOneEquivOfLift_symm_apply (a : CircleSobolev 1 ℂ) :
       precompOneInvCLM hF hper hφ hc hcF hMF hF'c a :=
   (rfl)
 
-/-- **The chain rule.** For `u ∈ H¹`, the derivative of `u ∘ φ` is `F' · (u' ∘ φ)` almost
-everywhere, where `f'` is the function `F'` regarded on the circle. -/
+/-- *The chain rule.* For $`u \in H^1`, the derivative of $`u \circ \varphi` is
+$`F' \cdot (u' \circ \varphi)` almost everywhere, where {lean}`f'` is the function {lean}`F'`
+regarded on the circle. -/
 theorem toLpₗᵢ_derivative_precompOneEquivOfLift {f' : AddCircle T → ℝ}
     (hf' : ∀ x : ℝ, f' x = F' x) (a : CircleSobolev 1 ℂ) :
     toLpₗᵢ T (derivative T (show (0 : ℝ) + 1 ≤ 1 by norm_num)
@@ -397,15 +410,15 @@ theorem toLpₗᵢ_derivative_precompOneEquivOfLift {f' : AddCircle T → ℝ}
   obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
   rw [Function.comp_apply, derivOfLift_coe, ← hf']
 
-/-- The norm of precomposition with a circle diffeomorphism on `H¹`:
-`‖u ∘ φ‖ ≤ √(2 (1 + M²) / c) ‖u‖`. -/
+/-- The norm of precomposition with a circle diffeomorphism on $`H^1`:
+$`\|u \circ \varphi\| \le \sqrt{2(1 + M^2)/c}\, \|u\|`. -/
 theorem norm_precompOneEquivOfLift_le (a : CircleSobolev 1 ℂ) :
     ‖precompOneEquivOfLift hF hper hφ hc hcF hMF hF'c a‖ ≤ √(2 * (1 + M ^ 2) / c) * ‖a‖ := by
   rw [precompOneEquivOfLift_apply]
   exact norm_precompOne_le hF hper hφ hc hcF hMF hF'c a
 
-/-- The norm of the inverse of precomposition with a circle diffeomorphism on `H¹`:
-`‖u ∘ φ⁻¹‖ ≤ √(2 (1 + c⁻²) M) ‖u‖`. -/
+/-- The norm of the inverse of precomposition with a circle diffeomorphism on $`H^1`:
+$`\|u \circ \varphi^{-1}\| \le \sqrt{2(1 + c^{-2}) M}\, \|u\|`. -/
 theorem norm_precompOneEquivOfLift_symm_le (a : CircleSobolev 1 ℂ) :
     ‖(precompOneEquivOfLift hF hper hφ hc hcF hMF hF'c).symm a‖ ≤
       √(2 * (1 + c⁻¹ ^ 2) * M) * ‖a‖ := by

@@ -9,34 +9,37 @@ public import TauCeti.Analysis.Semigroups.Resolvent.Deriv
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
+set_option doc.verso true
+
 /-!
 # Integral formulas and power bounds for semigroup resolvents
 
 This file proves the integral formula for powers of a Laplace-transform resolvent,
 
-`R(lambda)^(n+1) x = 1 / n! * integral t in (0, infinity), t^n exp (-lambda t) S(t)x dt`,
+$`R(\lambda)^{n+1} x = \frac{1}{n!} \int_{(0, \infty)} t^n \exp(-\lambda t) S(t)x \, dt`,
 
 and derives the sharp iterated Hille--Yosida estimate for a semigroup with growth bound
-`(omega, M)` (`norm (S(t)) <= M exp (omega t)` with `M >= 1`):
+$`(\omega, M)` ($`\|S(t)\| \le M \exp(\omega t)` with $`M \ge 1`):
 
-`norm (R(lambda)^n) <= M / (lambda - omega)^n` for `n >= 1`.
+$`\|R(\lambda)^n\| \le M / (\lambda - \omega)^n` for $`n \ge 1`.
 
-Only one factor of `M` occurs because `R(lambda)^(n+1)` is itself a single weighted orbit
+Only one factor of $`M` occurs because $`R(\lambda)^{n+1}` is itself a single weighted orbit
 integral, so the growth bound is applied once. This is sharper than applying submultiplicativity
-to the first-resolvent bound, which would give `M^n / (lambda - omega)^n`.
+to the first-resolvent bound, which would give $`M^n / (\lambda - \omega)^n`.
 
 For a contraction semigroup, this specializes to
 
-`‖R(lambda)^n‖ ≤ lambda⁻ⁿ`.
+$`\|R(\lambda)^n\| \le \lambda^{-n}`.
 
-Using `generator_resolvent_eq`, the sharp bound is also transported to the generator resolvent,
+Using {name}`TauCeti.Semigroups.StronglyContinuousSemigroup.generator_resolvent_eq`, the sharp bound
+is also transported to the generator resolvent,
 
-`‖R(lambda, generator S)^n‖ ≤ M / (lambda - omega)^n`,
+$`\|R(\lambda, \operatorname{generator}(S))^n\| \le M / (\lambda - \omega)^n`,
 
 with the corresponding contraction-semigroup specialization.
 
 The corresponding pointwise estimates and the bound for the scaled contraction resolvent
-`lambda R(lambda)` are also recorded. This is the necessity half of the Hille--Yosida generation
+$`\lambda R(\lambda)` are also recorded. This is the necessity half of the Hille--Yosida generation
 theorem: every C₀-semigroup's Laplace-transform resolvent, and hence its generator resolvent,
 satisfies the sharp power bound used by the generation theorem.
 
@@ -45,7 +48,7 @@ growth-bound and contraction cases.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Theorem II.1.10 and
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Theorem II.1.10 and
 Corollary II.1.11 for the power formula and bound; Theorems II.3.5--II.3.8 for the generation
 theorems they support.
 -/
@@ -102,7 +105,7 @@ private theorem hasDerivAt_pow_mul_resolvent_integrand (n : ℕ) (t l : ℝ) (x 
     (hexp.const_mul (t ^ n)).congr_deriv (by ring)
   simpa only [neg_mul] using hscalar.smul_const (S.realOperator t x)
 
-/-- The `n`-th weighted Laplace moment of a semigroup orbit. -/
+/-- The {lean}`n`-th weighted Laplace moment of a semigroup orbit. -/
 private noncomputable def resolventMoment (S : StronglyContinuousSemigroup X) (n : ℕ)
     (lambda : ℝ) (x : X) : X :=
   ∫ t in Set.Ioi 0, (t ^ n * Real.exp (-(lambda * t))) • S.realOperator t x
@@ -207,7 +210,7 @@ private theorem iteratedDeriv_resolventFun_apply_eq_pow
     S.iteratedDeriv_resolventFun hb n, smul_apply]
 
 /-- The pointwise power formula for a semigroup resolvent:
-`R(lambda)^(n+1)x = 1/n! integral t^n exp(-lambda t) S(t)x dt`. -/
+$`R(\lambda)^{n+1}x = \frac{1}{n!} \int t^n \exp(-\lambda t) S(t)x \, dt`. -/
 theorem resolvent_pow_succ_apply (hb : S.HasGrowthBound omega M) (n : ℕ) {lambda : ℝ}
     (hlambda : omega < lambda) (x : X) :
     (S.resolvent hb lambda hlambda ^ (n + 1)) x =
@@ -263,8 +266,8 @@ theorem norm_resolvent_pow_succ_apply_le (hb : S.HasGrowthBound omega M) (n : �
       have hfac : (n.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
       field_simp
 
-/-- The sharp iterated Hille--Yosida estimate for a semigroup with growth bound `(omega, M)`:
-`norm (R(lambda)^n) <= M / (lambda - omega)^n`. -/
+/-- The sharp iterated Hille--Yosida estimate for a semigroup with growth bound {lean}`(omega, M)`:
+$`\|R(\lambda)^n\| \le M / (\lambda - \omega)^n`. -/
 theorem resolvent_pow_norm_le (hb : S.HasGrowthBound omega M) (n : ℕ)
     {lambda : ℝ} (hlambda : omega < lambda) :
     ‖S.resolvent hb lambda hlambda ^ n‖ ≤ M / (lambda - omega) ^ n := by
@@ -276,9 +279,9 @@ theorem resolvent_pow_norm_le (hb : S.HasGrowthBound omega M) (n : ℕ)
       · intro x
         exact S.norm_resolvent_pow_succ_apply_le hb n hlambda x
 
-/-- **Sharp Hille--Yosida power bound for the generator resolvent.** For a C₀-semigroup with
-growth bound `(omega, M)` and `lambda > omega`,
-`‖R(lambda, generator S) ^ n‖ ≤ M / (lambda - omega) ^ n`.
+/-- *Sharp Hille--Yosida power bound for the generator resolvent.* For a C₀-semigroup with
+growth bound {lean}`(omega, M)` and {lean}`lambda > omega`,
+$`\|R(\lambda, \operatorname{generator}(S))^n\| \le M / (\lambda - \omega)^n`.
 
 This is the necessity estimate in exactly the form consumed by the Hille--Yosida generation
 theorem. -/
@@ -308,7 +311,7 @@ end StronglyContinuousSemigroup
 namespace ContractionSemigroup
 
 /-- The pointwise power formula for a contraction-semigroup resolvent:
-`R(lambda)^(n+1)x = 1/n! integral t^n exp(-lambda t) S(t)x dt`. -/
+$`R(\lambda)^{n+1}x = \frac{1}{n!} \int t^n \exp(-\lambda t) S(t)x \, dt`. -/
 theorem resolvent_pow_succ_apply (S : ContractionSemigroup X) (n : ℕ) {lambda : ℝ}
     (hlambda : 0 < lambda) (x : X) :
     (S.resolvent lambda hlambda ^ (n + 1)) x =
@@ -319,7 +322,7 @@ theorem resolvent_pow_succ_apply (S : ContractionSemigroup X) (n : ℕ) {lambda 
     S.hasGrowthBound n hlambda x
 
 /-- The iterated Hille--Yosida bound for a contraction semigroup:
-`‖R(lambda)^n‖ ≤ lambda⁻ⁿ`. -/
+$`\|R(\lambda)^n\| \le \lambda^{-n}`. -/
 theorem resolvent_pow_norm_le (S : ContractionSemigroup X) (lambda : ℝ) (hlambda : 0 < lambda)
     (n : ℕ) :
     ‖S.resolvent lambda hlambda ^ n‖ ≤ (1 / lambda) ^ n := by
@@ -328,7 +331,7 @@ theorem resolvent_pow_norm_le (S : ContractionSemigroup X) (lambda : ℝ) (hlamb
   simpa only [sub_zero, one_div_pow] using h
 
 /-- The sharp Hille--Yosida power bound for the generator of a contraction semigroup:
-`‖R(lambda, generator S) ^ n‖ ≤ lambda⁻ⁿ` for `lambda > 0`. -/
+$`\|R(\lambda, \operatorname{generator}(S))^n\| \le \lambda^{-n}` for {lean}`lambda > 0`. -/
 theorem norm_generator_resolvent_pow_le (S : ContractionSemigroup X) {lambda : ℝ}
     (hlambda : 0 < lambda) (n : ℕ) :
     ‖LinearPMap.resolvent S.toStronglyContinuousSemigroup.generator lambda ^ n‖
@@ -354,7 +357,7 @@ theorem norm_resolvent_pow_apply_le (S : ContractionSemigroup X) (lambda : ℝ)
   exact (S.resolvent lambda hlambda ^ n).le_of_opNorm_le
     (S.resolvent_pow_norm_le lambda hlambda n) x
 
-/-- Every power of the scaled contraction resolvent `lambda R(lambda)` has norm at most one. -/
+/-- Every power of the scaled contraction resolvent $`\lambda R(\lambda)` has norm at most one. -/
 theorem norm_smul_resolvent_pow_le_one (S : ContractionSemigroup X) (lambda : ℝ)
     (hlambda : 0 < lambda) (n : ℕ) :
     ‖(lambda • S.resolvent lambda hlambda) ^ n‖ ≤ 1 := by

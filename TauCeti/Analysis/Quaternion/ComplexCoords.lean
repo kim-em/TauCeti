@@ -10,14 +10,16 @@ public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
+set_option doc.verso true
+
 /-!
 # Complex coordinates for quaternionic derivatives
 
-Writing `q = v + j w`, where `v = t + i x` and `w = y - i z`, gives two useful real
-continuous linear equivalences with `ℂ × ℂ`. The left coordinates `(v, conj w)` intertwine
-left complex multiplication with ordinary complex scalar multiplication; the right coordinates
-`(v, w)` intertwine right complex multiplication with that same scalar multiplication.
-No extra scalar-action instance is placed on the quaternions.
+Writing $`q = v + j w`, where $`v = t + i x` and $`w = y - i z`, gives two useful real continuous
+linear equivalences with $`\mathbb{C} \times \mathbb{C}`. The left coordinates
+$`(v, \operatorname{conj}(w))` intertwine left complex multiplication with ordinary complex scalar
+multiplication; the right coordinates $`(v, w)` intertwine right complex multiplication with that
+same scalar multiplication. No extra scalar-action instance is placed on the quaternions.
 
 Consequently, right quaternion multiplication becomes complex-linear in the left coordinates,
 and left quaternion multiplication becomes complex-linear in the right coordinates. We bundle
@@ -27,9 +29,9 @@ of one-sided quaternionic differentiation.
 
 ## References
 
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979),
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979),
   199–225, Theorem 1, for the rigidity of one-sided quaternionic differentiation.
-* Igor Frenkel and Matvei Libine, *Quaternionic analysis, representation theory and physics*,
+* Igor Frenkel and Matvei Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.1, for quaternion multiplication conventions.
 -/
 
@@ -39,7 +41,7 @@ open Quaternion
 
 namespace Quaternion
 
-/-- The coordinates `(t + i x, y + i z)` adapted to left complex multiplication. -/
+/-- The coordinates $`(t + i x, y + i z)` adapted to left complex multiplication. -/
 noncomputable def leftComplexCoords : ℍ ≃L[ℝ] ℂ × ℂ :=
   LinearEquiv.toContinuousLinearEquiv
     { toFun := fun q => (⟨q.re, q.imI⟩, ⟨q.imJ, q.imK⟩)
@@ -58,7 +60,7 @@ theorem leftComplexCoords_apply (q : ℍ) :
 theorem leftComplexCoords_symm_apply (z : ℂ × ℂ) :
     leftComplexCoords.symm z = ⟨z.1.re, z.1.im, z.2.re, z.2.im⟩ := (rfl)
 
-/-- The coordinates `(t + i x, y - i z)` adapted to right complex multiplication. -/
+/-- The coordinates $`(t + i x, y - i z)` adapted to right complex multiplication. -/
 noncomputable def rightComplexCoords : ℍ ≃L[ℝ] ℂ × ℂ :=
   leftComplexCoords.trans
     ((ContinuousLinearEquiv.refl ℝ ℂ).prodCongr Complex.conjCLE)
@@ -86,26 +88,26 @@ theorem rightComplexCoords_leftComplexCoords_symm (z : ℂ × ℂ) :
   simpa [Prod.map] using (congrArg (Prod.map id star)
     (leftComplexCoords_eq_prodMap_star_rightComplexCoords (leftComplexCoords.symm z))).symm
 
-/-- Reconstruction in the convention `q = v + j w`. -/
+/-- Reconstruction in the convention $`q = v + j w`. -/
 theorem eq_coeComplex_add_j_mul (q : ℍ) :
     q = ((rightComplexCoords q).1 : ℍ) +
       (⟨0, 0, 1, 0⟩ : ℍ) * ((rightComplexCoords q).2 : ℍ) := by
   ext <;> simp [rightComplexCoords_apply]
 
-/-- In right coordinates, `v + j w` has components `(v, w)`. -/
+/-- In right coordinates, $`v + j w` has components $`(v, w)`. -/
 @[simp]
 theorem rightComplexCoords_coeComplex_add_j_mul (v w : ℂ) :
     rightComplexCoords ((v : ℍ) + (⟨0, 0, 1, 0⟩ : ℍ) * (w : ℍ)) = (v, w) := by
   apply Prod.ext <;> apply Complex.ext <;> simp [rightComplexCoords_apply]
 
-/-- In left coordinates, `v + j w` has components `(v, conj w)`. -/
+/-- In left coordinates, $`v + j w` has components $`(v, \operatorname{conj}(w))`. -/
 @[simp]
 theorem leftComplexCoords_coeComplex_add_j_mul (v w : ℂ) :
     leftComplexCoords ((v : ℍ) + (⟨0, 0, 1, 0⟩ : ℍ) * (w : ℍ)) = (v, star w) := by
   simp only [leftComplexCoords_eq_prodMap_star_rightComplexCoords,
     rightComplexCoords_coeComplex_add_j_mul, Prod.map, id_eq]
 
-/-- Conjugating a function expressed as `g(v,w) + j h(v,w)` by the right coordinates
+/-- Conjugating a function expressed as $`g(v,w) + j h(v,w)` by the right coordinates
 leaves both component functions unchanged. -/
 theorem rightComplexCoords_comp_comp_symm_apply {f : ℍ → ℍ} {g h : ℂ × ℂ → ℂ}
     (hf : ∀ q, f q = (g (rightComplexCoords q) : ℍ) +

@@ -10,54 +10,61 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Postcomp
 import Mathlib.Analysis.RCLike.Extend
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation on the Bessel-potential spaces
 
-A continuous conjugate-linear map `L : F →L⋆[ℂ] G`, for instance complex conjugation on `ℂ` or
-componentwise conjugation on `ℂʳ`, acts on `F`-valued tempered distributions by
-`(L u) φ = L (u (conj φ))` (`TemperedDistribution.conjPostcompCLM`). Its symbol `⟨ξ⟩ ^ s` being real
-and even, the Bessel potential `J^s` commutes with this action, and on `Lᵖ` functions the action is
-`f ↦ L ∘ f`. Hence `L` induces a bounded conjugate-linear operator
+A continuous conjugate-linear map $`L`, conjugate-linear from $`F` to $`G`,, for instance complex
+conjugation on $`\mathbb{C}` or componentwise conjugation on $`\mathbb{C}^r`, acts on $`F`-valued
+tempered distributions by $`(L(u))(\varphi) = L(u(\operatorname{conj}(\varphi)))`
+({name}`TemperedDistribution.conjPostcompCLM`). Its symbol $`\langle\xi\rangle^s` being real and
+even, the Bessel potential $`J^s` commutes with this action, and on $`L^p` functions the action is
+$`f \mapsto L \circ f`. Hence $`L` induces a bounded conjugate-linear operator
 
-`H^{s,p}(E, F) → H^{s,p}(E, G)`, `u ↦ L u`, with `J^s (L u) = L ∘ J^s u`,
+$`H^{s,p}(E, F) \to H^{s,p}(E, G)`, $`u \mapsto L u`, with $`J^s(L u) = L \circ J^s u`,
 
-on Mathlib's Bessel-potential spaces, for every real order `s`, including negative orders, and
-every `1 ≤ p ≤ ∞` (`BesselPotentialSpace.conjPostcomp`). On Schwartz functions it is `u ↦ L ∘ u`.
-If `L` preserves norms, so does the induced operator, since the `H^{s,p}` norm of `u` is the `Lᵖ`
-norm of `J^s u`. A conjugate-linear isometric equivalence `L : F ≃ₗᵢ⋆[ℂ] G` therefore induces a
-conjugate-linear isometric equivalence of the Bessel-potential spaces
-(`BesselPotentialSpace.conjPostcompₗᵢ`). In particular complex conjugation is a
-conjugate-linear isometric involution of `H^{s,p}(E)` for every real `s`.
+on Mathlib's Bessel-potential spaces, for every real order $`s`, including negative orders, and
+every $`1 \le p \le \infty` ({forward}`BesselPotentialSpace.conjPostcomp`). On Schwartz functions it
+is $`u \mapsto L \circ u`. If $`L` preserves norms, so does the induced operator, since the
+$`H^{s,p}` norm of $`u` is the $`L^p` norm of $`J^s u`. A conjugate-linear isometric equivalence
+$`L` from $`F` to $`G` therefore induces a conjugate-linear isometric equivalence of the
+Bessel-potential spaces ({forward}`BesselPotentialSpace.conjPostcompₗᵢ`). In particular complex
+conjugation is a conjugate-linear isometric involution of $`H^{s,p}(E)` for every real $`s`.
 
 It is the input for describing the Sobolev spaces of real-valued functions, and of sections of real
 vector bundles, as the fixed points of conjugation on the complex ones.
 
 ## Main declarations
 
-* `BesselPotentialSpace.conjPostcomp`: the bounded conjugate-linear operator
-  `H^{s,p}(E, F) → H^{s,p}(E, G)` induced by `L : F →L⋆[ℂ] G`.
-* `BesselPotentialSpace.norm_conjPostcomp_apply`: it preserves norms when `L` does.
-* `BesselPotentialSpace.conjPostcomp_conjPostcomp`: two conjugations compose to the complex-linear
-  operator `BesselPotentialSpace.postcomp` of the composite.
-* `BesselPotentialSpace.conjPostcompₗᵢ`: the conjugate-linear isometric equivalence induced by
-  `L : F ≃ₗᵢ⋆[ℂ] G`.
-* `SchwartzMap.toBesselPotentialSpaceCLM_conjPostcompCLM`: on Schwartz functions the operator is
-  `u ↦ L ∘ u`.
-* `SchwartzMap.norm_toBesselPotentialSpaceCLM_postcompCLM_re_le`: the real part
-  `(u + conj u) / 2` of a complex Schwartz function has `H^{s,p}` norm at most that of `u`.
-* `BesselPotentialSpace.ofRealReCLM`: the real part `u ↦ (u + conj u) / 2` on `H^{s,p}(E)`, as a
-  real-linear operator, with `BesselPotentialSpace.ofRealReCLM_toBesselPotentialSpaceCLM`.
-* `TemperedDistribution.MemSobolev.conjPostcompCLM`: `L` preserves `H^{s,p}` tempered
+* {forward}`BesselPotentialSpace.conjPostcomp`: the bounded conjugate-linear operator
+  $`H^{s,p}(E, F) \to H^{s,p}(E, G)` induced by $`L`, conjugate-linear from $`F` to $`G`,.
+* {forward}`BesselPotentialSpace.norm_conjPostcomp_apply`: it preserves norms when $`L` does.
+* {forward}`BesselPotentialSpace.conjPostcomp_conjPostcomp`: two conjugations compose to the
+  complex-linear operator {name}`BesselPotentialSpace.postcomp` of the composite.
+* {forward}`BesselPotentialSpace.conjPostcompₗᵢ`: the conjugate-linear isometric equivalence induced
+  by $`L` from $`F` to $`G`.
+* {forward}`SchwartzMap.toBesselPotentialSpaceCLM_conjPostcompCLM`: on Schwartz functions the
+  operator is $`u \mapsto L \circ u`.
+* {forward}`SchwartzMap.norm_toBesselPotentialSpaceCLM_postcompCLM_re_le`: the real part
+  $`(u + \operatorname{conj}(u)) / 2` of a complex Schwartz function has $`H^{s,p}` norm at most
+  that of $`u`.
+* {forward}`BesselPotentialSpace.ofRealReCLM`: the real part
+  $`u \mapsto (u + \operatorname{conj}(u)) / 2` on $`H^{s,p}(E)`, as a real-linear operator, with
+  {forward}`BesselPotentialSpace.ofRealReCLM_toBesselPotentialSpaceCLM`.
+* {forward}`TemperedDistribution.MemSobolev.conjPostcompCLM`: $`L` preserves $`H^{s,p}` tempered
   distributions.
-* `TemperedDistribution.MemSobolev.compLp_conj`: applying `L` to the values of an `Lᵖ` function
-  in `H^{s,p}` gives an `Lᵖ` function in `H^{s,p}`.
-* `TemperedDistribution.MemSobolev.of_ae_eq_conj` and
-  `TemperedDistribution.MemSobolev.norm_toBesselPotentialSpace_of_ae_eq_conj`: complex
-  conjugation preserves `H^s` membership and the `H^s` norm of an `L²` function.
-* `TemperedDistribution.MemSobolev.ofReal_compLp`: so does a real-linear functional `ℓ`, read as a
-  complex-valued function: `ℓ` is the real part of the complex-linear functional
-  `StrongDual.extendRCLike ℓ`, and the real part of `z` is `(z + conj z) / 2`.
+* {forward}`TemperedDistribution.MemSobolev.compLp_conj`: applying $`L` to the values of an $`L^p`
+  function in $`H^{s,p}` gives an $`L^p` function in $`H^{s,p}`.
+* {forward}`TemperedDistribution.MemSobolev.of_ae_eq_conj` and
+  {forward}`TemperedDistribution.MemSobolev.norm_toBesselPotentialSpace_of_ae_eq_conj`: complex
+  conjugation preserves $`H^s` membership and the $`H^s` norm of an $`L^2` function.
+* {forward}`TemperedDistribution.MemSobolev.ofReal_compLp`: so does a real-linear functional
+  $`\mathcal{l}`, read as a complex-valued function: $`\mathcal{l}` is the real part of the
+  complex-linear functional {name}`StrongDual.extendRCLike` of $`\mathcal{l}`, and the real part
+  of $`z` is $`(z + \operatorname{conj}(z)) / 2`.
 -/
 
 public section
@@ -76,9 +83,10 @@ namespace BesselPotentialSpace
 variable {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (E s p) in
-/-- The bounded conjugate-linear operator `H^{s,p}(E, F) → H^{s,p}(E, G)` induced by a continuous
-conjugate-linear map `L : F →L⋆[ℂ] G`. It sends the tempered distribution `u` to
-`φ ↦ L (u (conj φ))` and its `Lᵖ` part `J^s u` to `L ∘ J^s u`. -/
+/-- The bounded conjugate-linear operator $`H^{s,p}(E, F) \to H^{s,p}(E, G)` induced by a continuous
+conjugate-linear map {lean}`L : F →L⋆[ℂ] G`. It sends the tempered distribution $`u` to
+$`\varphi \mapsto L(u(\operatorname{conj}(\varphi)))` and its $`L^p` part $`J^s u` to
+$`L \circ J^s u`. -/
 def conjPostcomp (L : F →L⋆[ℂ] G) : H^{s, p}(E, F) →L⋆[ℂ] H^{s, p}(E, G) :=
   LinearMap.mkContinuous
     { toFun f :=
@@ -107,14 +115,14 @@ theorem toLp_conjPostcomp (L : F →L⋆[ℂ] G) (f : H^{s, p}(E, F)) :
     (conjPostcomp E s p L f).toLp = L.compLp f.toLp :=
   (rfl)
 
-/-- The operator induced by `L` has norm at most `‖L‖`. -/
+/-- The operator induced by {lean}`L` has norm at most $`\|L\|`. -/
 theorem norm_conjPostcomp_apply_le (L : F →L⋆[ℂ] G) (f : H^{s, p}(E, F)) :
     ‖conjPostcomp E s p L f‖ ≤ ‖L‖ * ‖f‖ := by
   rw [← norm_toLp_eq, ← norm_toLp_eq, toLp_conjPostcomp]
   exact L.norm_compLp_le f.toLp
 
-/-- **Conjugation is isometric on `H^{s,p}`.** If `L` preserves norms, so does the operator it
-induces on `H^{s,p}`, for every real `s`. -/
+/-- *Conjugation is isometric on $`H^{s,p}`.* If {lean}`L` preserves norms, so does the operator it
+induces on $`H^{s,p}`, for every real {lean}`s`. -/
 theorem norm_conjPostcomp_apply (L : F →L⋆[ℂ] G) (hL : ∀ x, ‖L x‖ = ‖x‖)
     (f : H^{s, p}(E, F)) : ‖conjPostcomp E s p L f‖ = ‖f‖ := by
   rw [← norm_toLp_eq, ← norm_toLp_eq, toLp_conjPostcomp, Lp.norm_def, Lp.norm_def]
@@ -132,9 +140,9 @@ theorem conjPostcomp_conjPostcomp {H : Type*} [NormedAddCommGroup H] [NormedSpac
   simp
 
 variable (E s p) in
-/-- The conjugate-linear isometric equivalence `H^{s,p}(E, F) ≃ H^{s,p}(E, G)` induced by a
-conjugate-linear isometric equivalence `L : F ≃ₗᵢ⋆[ℂ] G`. For complex conjugation on `ℂ` this is
-complex conjugation of `H^{s,p}(E)`, an isometric involution. -/
+/-- The conjugate-linear isometric equivalence $`H^{s,p}(E, F) \simeq H^{s,p}(E, G)` induced by a
+conjugate-linear isometric equivalence {lean}`L : F ≃ₗᵢ⋆[ℂ] G`. For complex conjugation on
+$`\mathbb{C}` this is complex conjugation of $`H^{s,p}(E)`, an isometric involution. -/
 def conjPostcompₗᵢ (L : F ≃ₗᵢ⋆[ℂ] G) : H^{s, p}(E, F) ≃ₗᵢ⋆[ℂ] H^{s, p}(E, G) where
   toFun := conjPostcomp E s p (L : F →L⋆[ℂ] G)
   invFun := conjPostcomp E s p (L.symm : G →L⋆[ℂ] F)
@@ -162,8 +170,8 @@ theorem conjPostcompₗᵢ_symm (L : F ≃ₗᵢ⋆[ℂ] G) :
 
 end BesselPotentialSpace
 
-/-- On Schwartz functions, the operator induced by a conjugate-linear map `L` on `H^{s,p}` is
-`u ↦ L ∘ u`. -/
+/-- On Schwartz functions, the operator induced by a conjugate-linear map {lean}`L` on $`H^{s,p}` is
+$`u \mapsto L \circ u`. -/
 theorem SchwartzMap.toBesselPotentialSpaceCLM_conjPostcompCLM {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (L : F →L⋆[ℂ] G) (u : 𝓢(E, F)) :
     toBesselPotentialSpaceCLM s p (conjPostcompCLM L u) =
@@ -174,8 +182,8 @@ theorem SchwartzMap.toBesselPotentialSpaceCLM_conjPostcompCLM {s : ℝ} {p : ℝ
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 open Complex in
-/-- The real part `x ↦ (u x).re` of a complex Schwartz function `u`, as a complex Schwartz function,
-is `(u + conj u) / 2`. -/
+/-- The real part {lean}`fun x => (u x).re` of a complex Schwartz function {lean}`u`, as a complex
+Schwartz function, is {forward_lean}`(u + conj u) / 2`. -/
 theorem SchwartzMap.postcompCLM_ofRealCLM_comp_reCLM_eq_add_conjCLM (u : 𝓢(E, ℂ)) :
     postcompCLM (ofRealCLM ∘L reCLM) u = (2⁻¹ : ℂ) • (u + conjCLM u) := by
   ext1 x
@@ -185,9 +193,9 @@ theorem SchwartzMap.postcompCLM_ofRealCLM_comp_reCLM_eq_add_conjCLM (u : 𝓢(E,
   ring
 
 open Complex in
-/-- **The real part does not increase the `H^{s,p}` norm.** For every real order `s` and
-`1 ≤ p ≤ ∞`, the real part `x ↦ (u x).re` of a complex Schwartz function `u`, as a complex Schwartz
-function, has `H^{s,p}` norm at most that of `u`. -/
+/-- *The real part does not increase the $`H^{s,p}` norm.* For every real order {lean}`s` and
+$`1 \le p \le \infty`, the real part {lean}`fun x => (u x).re` of a complex Schwartz function
+{lean}`u`, as a complex Schwartz function, has $`H^{s,p}` norm at most that of {lean}`u`. -/
 theorem SchwartzMap.norm_toBesselPotentialSpaceCLM_postcompCLM_re_le {s : ℝ} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (u : 𝓢(E, ℂ)) :
     ‖toBesselPotentialSpaceCLM s p (postcompCLM (ofRealCLM ∘L reCLM) u)‖ ≤
@@ -211,10 +219,10 @@ namespace BesselPotentialSpace
 
 variable (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **real part** `u ↦ (u + conj u) / 2` on the Bessel-potential space `H^{s,p}(E)`, for every
-real order `s`, as a real-linear endomorphism: the analogue of `Complex.ofRealCLM ∘L Complex.reCLM`
-on `ℂ`. On Schwartz functions it takes the real part of the values
-(`BesselPotentialSpace.ofRealReCLM_toBesselPotentialSpaceCLM`). -/
+/-- The *real part* $`u \mapsto (u + \operatorname{conj}(u)) / 2` on the Bessel-potential space
+$`H^{s,p}(E)`, for every real order {lean}`s`, as a real-linear endomorphism: the analogue of
+{lean}`Complex.ofRealCLM ∘L Complex.reCLM` on $`\mathbb{C}`. On Schwartz functions it takes the real
+part of the values ({forward}`BesselPotentialSpace.ofRealReCLM_toBesselPotentialSpaceCLM`). -/
 def ofRealReCLM : H^{s, p}(E) →L[ℝ] H^{s, p}(E) where
   toFun u := (2⁻¹ : ℂ) • (u + conjPostcomp E s p (starL ℂ : ℂ ≃L⋆[ℂ] ℂ).toContinuousLinearMap u)
   map_add' u v := by
@@ -226,14 +234,14 @@ def ofRealReCLM : H^{s, p}(E) →L[ℝ] H^{s, p}(E) where
       ← Complex.coe_smul, smul_comm]
   cont := continuous_const_smul _ |>.comp (continuous_id.add (map_continuous _))
 
-/-- The real part on `H^{s,p}(E)` is `(u + conj u) / 2`. -/
+/-- The real part on $`H^{s,p}(E)` is {forward_lean}`(u + conj u) / 2`. -/
 theorem ofRealReCLM_apply (u : H^{s, p}(E)) :
     ofRealReCLM s p u =
       (2⁻¹ : ℂ) • (u + conjPostcomp E s p (starL ℂ : ℂ ≃L⋆[ℂ] ℂ).toContinuousLinearMap u) :=
   (rfl)
 
-/-- On a Schwartz function `u`, the real part on `H^{s,p}(E)` is the Schwartz function
-`x ↦ (u x).re`. -/
+/-- On a Schwartz function {lean}`u`, the real part on $`H^{s,p}(E)` is the Schwartz function
+{lean}`fun x => (u x).re`. -/
 @[simp]
 theorem ofRealReCLM_toBesselPotentialSpaceCLM (u : 𝓢(E, ℂ)) :
     ofRealReCLM s p (SchwartzMap.toBesselPotentialSpaceCLM s p u) =
@@ -249,14 +257,15 @@ namespace TemperedDistribution
 
 variable {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {u : Lp F p (volume : Measure E)}
 
-/-- **Conjugate-linear maps preserve `H^{s,p}`.** If `u ∈ H^{s,p}(E, F)`, then the tempered
-distribution `φ ↦ L (u (conj φ))` lies in `H^{s,p}(E, G)`, for every real `s`. -/
+/-- *Conjugate-linear maps preserve $`H^{s,p}`.* If $`u \in H^{s,p}(E, F)`, then the tempered
+distribution $`\varphi \mapsto L(u(\operatorname{conj}(\varphi)))` lies in $`H^{s,p}(E, G)`, for
+every real {lean}`s`. -/
 theorem MemSobolev.conjPostcompCLM {v : 𝓢'(E, F)} (hv : MemSobolev s p v) (L : F →L⋆[ℂ] G) :
     MemSobolev s p (TemperedDistribution.conjPostcompCLM L v) := by
   simpa using
     (BesselPotentialSpace.conjPostcomp E s p L hv.toBesselPotentialSpace).memSobolev_toDistr
 
-/-- Applying a conjugate-linear map to the values of an `Lᵖ` function preserves `H^{s,p}`. -/
+/-- Applying a conjugate-linear map to the values of an $`L^p` function preserves $`H^{s,p}`. -/
 theorem MemSobolev.compLp_conj (hu : MemSobolev s p (u : 𝓢'(E, F))) (L : F →L⋆[ℂ] G) :
     MemSobolev s p ((L.compLp u : Lp G p volume) : 𝓢'(E, G)) := by
   have h :=
@@ -264,8 +273,8 @@ theorem MemSobolev.compLp_conj (hu : MemSobolev s p (u : 𝓢'(E, F))) (L : F �
   rwa [BesselPotentialSpace.toDistr_conjPostcomp, MemSobolev.toBesselPotentialSpace_toDistr,
     conjPostcompCLM_toTemperedDistribution_eq] at h
 
-/-- Applying a real-linear functional to the values of an `Lᵖ` function preserves `H^{s,p}`: the
-complexification of `x ↦ ℓ (u x)` lies in `H^{s,p}(E, ℂ)`. -/
+/-- Applying a real-linear functional to the values of an $`L^p` function preserves $`H^{s,p}`: the
+complexification of {lean}`fun x => ℓ (u x)` lies in $`H^{s,p}(E, \mathbb{C})`. -/
 theorem MemSobolev.ofReal_compLp (hu : MemSobolev s p (u : 𝓢'(E, F))) (ℓ : F →L[ℝ] ℝ) :
     MemSobolev s p
       ((Complex.ofRealCLM.compLp (ℓ.compLp u) : Lp ℂ p volume) : 𝓢'(E, ℂ)) := by
@@ -289,13 +298,14 @@ theorem MemSobolev.ofReal_compLp (hu : MemSobolev s p (u : 𝓢'(E, F))) (ℓ : 
   rw [heq, Lp.toTemperedDistribution_smul, Lp.toTemperedDistribution_add]
   exact (hL.add hc).smul _
 
-/-- An `L²` function that agrees almost everywhere with `conj u` is `star u` in `Lp`. -/
+/-- An $`L^2` function that agrees almost everywhere with $`\operatorname{conj}(u)` is
+{lean}`star u` in {name}`Lp`. -/
 private theorem eq_star_of_ae_eq_conj {u u' : Lp ℂ 2 (volume : Measure E)}
     (hu' : u' =ᵐ[volume] fun x ↦ conj (u x)) : u' = star u :=
   Lp.ext (hu'.trans (Lp.coeFn_star u).symm)
 
-/-- **`H^s` is closed under complex conjugation.** If an `L²` function `u` lies in `H^s`, so does
-every `L²` function agreeing almost everywhere with `conj u`. -/
+/-- *$`H^s` is closed under complex conjugation.* If an $`L^2` function {lean}`u` lies in $`H^s`, so
+does every $`L^2` function agreeing almost everywhere with $`\operatorname{conj}(u)`. -/
 theorem MemSobolev.of_ae_eq_conj {u u' : Lp ℂ 2 (volume : Measure E)}
     (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ))) (hu' : u' =ᵐ[volume] fun x ↦ conj (u x)) :
     MemSobolev s 2 (u' : 𝓢'(E, ℂ)) := by
@@ -303,9 +313,9 @@ theorem MemSobolev.of_ae_eq_conj {u u' : Lp ℂ 2 (volume : Measure E)}
   rw [Lp.starL_compLp] at hc
   rwa [eq_star_of_ae_eq_conj hu']
 
-/-- **Complex conjugation is an isometry of `H^s`.** Let `u` be an `L²` function in `H^s`, and `u'`
-an `L²` function agreeing almost everywhere with `conj u`. Then `u'` has the same `H^s` norm as
-`u`. -/
+/-- *Complex conjugation is an isometry of $`H^s`.* Let {lean}`u` be an $`L^2` function in $`H^s`,
+and {lean}`u'` an $`L^2` function agreeing almost everywhere with $`\operatorname{conj}(u)`. Then
+{lean}`u'` has the same $`H^s` norm as {lean}`u`. -/
 theorem MemSobolev.norm_toBesselPotentialSpace_of_ae_eq_conj {u u' : Lp ℂ 2 (volume : Measure E)}
     (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ))) (hu' : u' =ᵐ[volume] fun x ↦ conj (u x)) :
     ‖(hu.of_ae_eq_conj hu').toBesselPotentialSpace‖ = ‖hu.toBesselPotentialSpace‖ := by

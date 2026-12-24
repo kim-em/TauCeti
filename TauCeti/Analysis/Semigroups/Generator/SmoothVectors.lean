@@ -8,22 +8,26 @@ module
 public import TauCeti.Analysis.Semigroups.Generator.IteratedDomain
 public import TauCeti.Analysis.Semigroups.Generator.OrbitDerivative
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vectors of a strongly continuous semigroup
 
 A vector is smooth when it belongs to every iterated domain of the infinitesimal generator.
 Its semigroup orbit is then smooth on the closed nonnegative half-line, including right
-derivatives at the origin. More generally, membership in `D(Aⁿ)` gives `Cⁿ` regularity.
+derivatives at the origin. More generally, membership in $`D(A^n)` gives $`C^n` regularity.
 The semigroup preserves smooth vectors, and the generator maps them to smooth vectors.
 
-These facts connect the iterated-domain construction to regularity of the abstract Cauchy
-problem. The orbit characterization can identify time-smoothed approximants as members of
-`smoothVectors` once their orbits are shown to be smooth.
+These facts connect the iterated-domain construction to regularity of the abstract Cauchy problem.
+The orbit characterization can identify time-smoothed approximants as members of
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.smoothVectors)}`smoothVectors` once
+their orbits are shown to be smooth.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Lemma II.1.3.
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Lemma II.1.3.
 -/
 
 public section
@@ -75,7 +79,7 @@ theorem IsSmoothVector.realOperator {x : X} (hx : S.IsSmoothVector x) {t : ℝ}
   simpa only [S.realOperator_def, Real.toNNReal_coe] using
     S.realOperator_mem_domainPow (hx n)
 
-/-- Membership in `D(Aⁿ)` gives `Cⁿ` regularity of the orbit on the nonnegative half-line. -/
+/-- Membership in $`D(A^n)` gives $`C^n` regularity of the orbit on the nonnegative half-line. -/
 theorem contDiffOn_realOperator_of_mem_domainPow (n : ℕ) {x : X}
     (hx : x ∈ S.generator.domainPow n) :
     ContDiffOn ℝ n (fun t : ℝ => S.realOperator t x) (Ici 0) := by
@@ -93,8 +97,8 @@ theorem contDiffOn_realOperator_of_mem_domainPow (n : ℕ) {x : X}
       intro t ht
       simpa using S.realOperator_derivWithin_Ici ⟨x, hxd⟩ ht
 
-/-- The orbit is `Cⁿ` on the nonnegative half-line exactly when its initial vector belongs
-to the domain `D(Aⁿ)`. At the boundary, differentiability is understood from the right. -/
+/-- The orbit is $`C^n` on the nonnegative half-line exactly when its initial vector belongs
+to the domain $`D(A^n)`. At the boundary, differentiability is understood from the right. -/
 theorem mem_domainPow_iff_contDiffOn_realOperator (n : ℕ) (x : X) :
     x ∈ S.generator.domainPow n ↔
       ContDiffOn ℝ n (fun t : ℝ => S.realOperator t x) (Ici 0) := by

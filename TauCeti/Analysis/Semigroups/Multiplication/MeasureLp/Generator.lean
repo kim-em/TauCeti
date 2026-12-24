@@ -11,21 +11,23 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 
+set_option doc.verso true
+
 /-!
 # Generators of measure-space Lᵖ multiplication semigroups
 
-For an almost everywhere measurable nonnegative multiplier `m`, the generator of
-`S(t)f = exp (-t * m) • f` on `Lᵖ(μ; E)`, `1 ≤ p < ∞`, is multiplication by `-m`.
-Its domain consists exactly of the vectors for which `m • f` belongs to Lᵖ. The measure
+For an almost everywhere measurable nonnegative multiplier $`m`, the generator of
+$`S(t)f = \exp(-t m) \cdot f` on $`L^p(\mu; E)`, $`1 \le p < \infty`, is multiplication by $`-m`.
+Its domain consists exactly of the vectors for which $`m \cdot f` belongs to Lᵖ. The measure
 is arbitrary and the multiplier need not be bounded. Generator values and resolvent values
 are specified almost everywhere, so they do not depend on choices of representatives.
 
-The exact domain allows the abstract Cauchy problem to be applied to these unbounded
-multiplication operators. The resolvent is multiplication by `(λ + m)⁻¹` for `λ > 0`.
+The exact domain allows the abstract Cauchy problem to be applied to these unbounded multiplication
+operators. The resolvent is multiplication by $`(\lambda + m)^{-1}` for $`\lambda > 0`.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section I.4.c (multiplication semigroups).
 
 The convergence arguments use Mathlib's almost everywhere subsequence theorem for
@@ -67,7 +69,7 @@ private theorem multiplication_quotient_ae (hm : AEMeasurable m μ) (hp : p ≠ 
   ring
 
 /-- The generator of a measure-space Lᵖ multiplication semigroup acts as multiplication by
-`-m` almost everywhere. No boundedness of the multiplier or finiteness of the measure is needed. -/
+$`-m` almost everywhere. No boundedness of the multiplier or finiteness of the measure is needed. -/
 @[simp]
 theorem ContractionSemigroup.ofMeasureLpMultiplication_generator_apply_ae
     (hm : AEMeasurable m μ) (hp : p ≠ ∞)
@@ -147,7 +149,7 @@ private theorem tendsto_multiplication_quotient (hm : AEMeasurable m μ) (hp : p
   exact (eLpNorm_congr_ae ((multiplication_quotient_ae hm hp f ht.le).sub hg)).symm
 
 /-- The domain of the multiplication generator is exactly the weighted Lᵖ domain:
-`f ∈ D(A)` if and only if `m • f` belongs to Lᵖ. This applies to arbitrary measures and
+$`f \in D(A)` if and only if $`m \cdot f` belongs to Lᵖ. This applies to arbitrary measures and
 unbounded almost everywhere measurable multipliers. -/
 theorem ContractionSemigroup.ofMeasureLpMultiplication_mem_domain_iff
     (hm : AEMeasurable m μ) (hp : p ≠ ∞) (f : Lp E p μ) :
@@ -166,7 +168,7 @@ theorem ContractionSemigroup.ofMeasureLpMultiplication_mem_domain_iff
 variable [CompleteSpace E]
 
 /-- The Laplace resolvent of a measure-space Lᵖ multiplication semigroup is multiplication by
-`(λ + m)⁻¹` almost everywhere, for every positive real parameter `λ`. -/
+$`(\lambda + m)^{-1}` almost everywhere, for every positive real parameter $`\lambda`. -/
 @[simp]
 theorem ContractionSemigroup.ofMeasureLpMultiplication_resolvent_apply_ae
     (hm : AEMeasurable m μ) (hp : p ≠ ∞) {c : ℝ} (hc : 0 < c) (f : Lp E p μ) :

@@ -9,21 +9,27 @@ public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import TauCeti.Analysis.Quaternion.Forms
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar coordinates on the quaternions
 
-Integrals over the quaternions are taken on the coordinate space `Fin 4 → ℝ`, read as `ℍ`
-through `dq`, with its product Lebesgue measure; no measure is placed on `ℍ` itself. This file
-proves the polar formula `TauCeti.Quaternion.integral_fun_norm_dq_sub`:
-`∫ x, f ‖dq x - q₀‖ = 2π² ∫₀^∞ y³ f y`, where `2π²` is the area of the unit `3`-sphere.
+Integrals over the quaternions are taken on the coordinate space {lean}`Fin 4 → ℝ`, read as
+$`\mathbb{H}` through {forward_lean (ns := TauCeti.Quaternion)}`dq`, with its product Lebesgue
+measure; no measure is placed on $`\mathbb{H}` itself. This file proves the polar formula
+{forward}`TauCeti.Quaternion.integral_fun_norm_dq_sub`:
+$`\int f(\lVert \operatorname{dq}(x) - q_0 \rVert)\, dx = 2\pi^2 \int_0^\infty y^3 f(y)\, dy`, where
+$`2\pi^2` is the area of the unit $`3`-sphere.
 
-Radial variables are the Euclidean norm of `ℍ`, never the sup norm of the coordinate space.
-The proof transports the coordinate space onto `EuclideanSpace ℝ (Fin 4)` by the
-measure-preserving map `WithLp.toLp 2`, which is not an isometry for the sup norm;
-`TauCeti.Quaternion.norm_dq` identifies the norm of `dq x` with the Euclidean norm of the
-transported point. It then uses Mathlib's polar decomposition of Haar measure and the volume
-`π² / 2` of the unit ball in dimension four.
+Radial variables are the Euclidean norm of $`\mathbb{H}`, never the sup norm of the coordinate
+space. The proof transports the coordinate space onto {lean}`EuclideanSpace ℝ (Fin 4)` by the
+measure-preserving map {lean}`WithLp.toLp 2`, which is not an isometry for the sup norm;
+{name}`TauCeti.Quaternion.norm_dq` identifies the norm of
+{forward_lean (ns := TauCeti.Quaternion)}`dq x` with the Euclidean norm of the transported point. It
+then uses Mathlib's polar decomposition of Haar measure and the volume $`\pi^2 / 2` of the unit ball
+in dimension four.
 -/
 
 public section
@@ -33,10 +39,10 @@ open scoped Quaternion
 
 namespace TauCeti.Quaternion
 
-/-- Polar coordinates on the quaternions, centred at `q₀` and read on the coordinate space:
-the integral of a function of `‖dq x - q₀‖` is `2π²`, the area of the unit `3`-sphere, times
-its radial integral against `y³`. No integrability is assumed: when one side is not
-integrable, neither is the other and both are `0`. -/
+/-- Polar coordinates on the quaternions, centred at {lean}`q₀` and read on the coordinate space:
+the integral of a function of $`\|dq x - q_0\|` is $`2\pi^2`, the area of the unit $`3`-sphere,
+times its radial integral against $`y^3`. No integrability is assumed: when one side is not
+integrable, neither is the other and both are $`0`. -/
 theorem integral_fun_norm_dq_sub {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : ℝ → F) (q₀ : ℍ) :
     ∫ x : Fin 4 → ℝ, f ‖dq x - q₀‖ = (2 * π ^ 2) • ∫ y in Ioi (0 : ℝ), y ^ 3 • f y := by

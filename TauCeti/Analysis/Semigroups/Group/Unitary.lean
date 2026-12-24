@@ -14,74 +14,83 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Semigroups.Dissipative.Basic
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary strongly continuous groups
 
 A strongly continuous group on a complex Hilbert space is represented by real continuous linear
 maps, in accordance with the real-Banach-first convention of the semigroup development. Such a
-group is **unitary** when every operator preserves the complex inner product. Inner-product
+group is *unitary* when every operator preserves the complex inner product. Inner-product
 preservation forces the real-linear operators to be complex-linear, and the same is true of the
 infinitesimal generator on its natural domain.
 
 This file packages that complex generator without replacing the real generator: it is the complex
-generator of the forward semigroup from `TauCeti.Analysis.Semigroups.Generator.ComplexLinear`, which
-applies because a unitary group is complex linear (`IsUnitary.isComplexLinear`). Its domain has the
-same carrier as `TauCeti.Semigroups.StronglyContinuousGroup.domain`, now regarded as a complex
-submodule, and its values are exactly those of the existing generator. Differentiating preservation
-of the inner product gives the infinitesimal unitary identity
+generator of the forward semigroup from
+{module}`TauCeti.Analysis.Semigroups.Generator.ComplexLinear`, which applies because a unitary group
+is complex linear
+({forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isComplexLinear)}`IsUnitary.isComplexLinear`).
+Its domain has the same carrier as {name}`TauCeti.Semigroups.StronglyContinuousGroup.domain`, now
+regarded as a complex submodule, and its values are exactly those of the existing generator.
+Differentiating preservation of the inner product gives the infinitesimal unitary identity
 
-`⟪A x, y⟫ = -⟪x, A y⟫`.
+$`\langle A x, y \rangle = -\langle x, A y \rangle`.
 
-The resolvent-range theorems for the forward and reversed contraction semigroups then identify
-the adjoint domain and upgrade this identity to `A† = -A`: the generator is skew-adjoint. This
+The resolvent-range theorems for the forward and reversed contraction semigroups then identify the
+adjoint domain and upgrade this identity to $`A^\dagger = -A`: the generator is skew-adjoint. This
 completes the generator direction of Stone's theorem; the converse construction is in
-`TauCeti.Analysis.Semigroups.Group.Stone.Unbounded`.
+{module -checked}`TauCeti.Analysis.Semigroups.Group.Stone.Unbounded`.
 
 ## Main declarations
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary`: every group operator preserves the
-  complex inner product.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.map_smul` and
-  `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isComplexLinear`: a unitary group
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary`: every group operator preserves
+  the complex inner product.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.map_smul` and
+  {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isComplexLinear`: a unitary group
   represented real-linearly is automatically complex-linear, and so is its forward semigroup.
-* `TauCeti.Semigroups.StronglyContinuousGroup.complexDomain`: the generator domain as a complex
-  submodule.
-* `TauCeti.Semigroups.StronglyContinuousGroup.complexGenerator`: the generator as a complex
-  `LinearPMap`.
-* `TauCeti.Semigroups.StronglyContinuousGroup.stoneGenerator`: the self-adjoint Stone generator,
-  `-i` times the complex generator, with matching domain and an explicit application lemma.
-* `TauCeti.Semigroups.StronglyContinuousGroup.isUnitary_of_isComplexLinear_of_opNorm_le_one`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.complexDomain`: the generator domain as a
+  complex submodule.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.complexGenerator`: the generator as a complex
+  {name}`LinearPMap`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.stoneGenerator`: the self-adjoint Stone
+  generator, $`-i` times the complex generator, with matching domain and an explicit application
+  lemma.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.isUnitary_of_isComplexLinear_of_opNorm_le_one`:
   a contractive C₀-group whose forward semigroup is complex linear is unitary;
-  `isUnitary_toGroupOfInverse`: a complex-linear contraction semigroup and an inverse
-  contraction semigroup glue into a unitary group.
-* `TauCeti.Semigroups.StronglyContinuousGroup.complexGenerator_restrictScalars`,
-  `complexGenerator_eq_of_generator_eq_restrictScalars` and `eq_of_complexGenerator_eq`: the
-  real generator is the real restriction of the complex one, which is therefore determined by
+  {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.isUnitary_toGroupOfInverse)}`isUnitary_toGroupOfInverse`:
+  a complex-linear contraction semigroup and an inverse contraction semigroup glue into a unitary
+  group.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.complexGenerator_restrictScalars`,
+  {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.complexGenerator_eq_of_generator_eq_restrictScalars)}`complexGenerator_eq_of_generator_eq_restrictScalars`
+  and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.eq_of_complexGenerator_eq)}`eq_of_complexGenerator_eq`:
+  the real generator is the real restriction of the complex one, which is therefore determined by
   the real generator and determines the unitary group.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_isFormalAdjoint_neg`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_isFormalAdjoint_neg`:
   the generator is skew-symmetric.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_adjoint_eq_neg`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_adjoint_eq_neg`:
   the generator is skew-adjoint.
 
 ## Provenance
 
 The bounded-commutant theorem added here is adapted from
-[`ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Commutant.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Commutant.lean).
+[ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Commutant.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Commutant.lean).
 The Stone-generator normalization and self-adjointness result follow
-[`ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean)
+[ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean)
 and its generator convention from
-[`ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean).
-Those sources are part of the AIQ-Kitware DKPS formalization (copyright (c) 2026
-Kitware, Inc.; authors Jon Crall and Claude Opus 5; Apache-2.0).
-The present results use TauCeti's canonical strongly continuous group and complex
-generator rather than the donor's separate one-parameter group representation.
+[ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean).
+Those sources are part of the AIQ-Kitware DKPS formalization (copyright (c) 2026 Kitware, Inc.;
+authors Jon Crall and Claude Opus 5; Apache-2.0). The present results use TauCeti's canonical
+strongly continuous group and complex generator rather than the donor's separate one-parameter group
+representation.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Theorem VIII.8.
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section II.3.11.
 -/
 
@@ -100,7 +109,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
 /-- A strongly continuous group on a complex Hilbert space is unitary when every operator
 preserves the complex inner product. Although the underlying group is represented by real-linear
-operators, this condition forces complex linearity; see `IsUnitary.map_smul`. -/
+operators, this condition forces complex linearity; see {forward}`IsUnitary.map_smul`. -/
 def IsUnitary (U : StronglyContinuousGroup H) : Prop :=
   ∀ t x y, ⟪U t x, U t y⟫_ℂ = ⟪x, y⟫_ℂ
 
@@ -136,7 +145,7 @@ theorem opNorm_le_one (hU : U.IsUnitary) (t : ℝ) : ‖U t‖ ≤ 1 :=
     rw [hU.norm_map]
     exact (le_refl ‖x‖).trans_eq (one_mul ‖x‖).symm
 
-/-- A unitary strongly continuous group has the sharp two-sided growth bound `(0, 1)`. -/
+/-- A unitary strongly continuous group has the sharp two-sided growth bound $`(0, 1)`. -/
 theorem hasGrowthBound_zero_one (hU : U.IsUnitary) : U.HasGrowthBound 0 1 :=
   U.hasGrowthBound_zero_one_iff.mpr fun t => hU.opNorm_le_one t
 
@@ -146,7 +155,7 @@ theorem reflect (hU : U.IsUnitary) : U.reflect.IsUnitary := by
   simpa only [StronglyContinuousGroup.reflect_apply] using hU.inner_map_map (-t) x y
 
 /-- Inner-product preservation forces every operator of a unitary strongly continuous group to be
-complex-linear, even though `StronglyContinuousGroup` represents it as a real-linear map. -/
+complex-linear, even though {name}`StronglyContinuousGroup` represents it as a real-linear map. -/
 @[simp]
 theorem map_smul (hU : U.IsUnitary) (t : ℝ) (z : ℂ) (x : H) :
     U t (z • x) = z • U t x := by
@@ -268,12 +277,12 @@ theorem complexGenerator_apply (U : StronglyContinuousGroup H) (hU : U.IsUnitary
     U.toSemigroup.complexGenerator_apply hU.isComplexLinear ⟨x, hx'⟩,
     LinearPMap.congr_fun U.generator_def _ hxr]
 
-/-- The self-adjoint Stone generator, normalized as `-i` times the complex generator of a
+/-- The self-adjoint Stone generator, normalized as $`-i` times the complex generator of a
 unitary strongly continuous group. -/
 def stoneGenerator (U : StronglyContinuousGroup H) (hU : U.IsUnitary) : H →ₗ.[ℂ] H :=
   (-Complex.I) • U.complexGenerator hU
 
-/-- The Stone generator is the complex generator multiplied by `-i`. -/
+/-- The Stone generator is the complex generator multiplied by $`-i`. -/
 theorem stoneGenerator_def (U : StronglyContinuousGroup H) (hU : U.IsUnitary) :
     U.stoneGenerator hU = (-Complex.I) • U.complexGenerator hU :=
   (rfl)
@@ -284,7 +293,7 @@ theorem stoneGenerator_domain (U : StronglyContinuousGroup H) (hU : U.IsUnitary)
     (U.stoneGenerator hU).domain = U.complexDomain hU := by
   rw [stoneGenerator_def, LinearPMap.smul_domain, U.complexGenerator_domain]
 
-/-- The Stone generator acts by `-i` times the complex generator on its domain. -/
+/-- The Stone generator acts by $`-i` times the complex generator on its domain. -/
 @[simp]
 theorem stoneGenerator_apply (U : StronglyContinuousGroup H) (hU : U.IsUnitary)
     (x : (U.stoneGenerator hU).domain) :
@@ -304,7 +313,7 @@ theorem stoneGenerator_apply (U : StronglyContinuousGroup H) (hU : U.IsUnitary)
     _ = (-Complex.I) • U.complexGenerator hU ⟨(x : H), hx⟩ := by
       exact LinearPMap.smul_apply (-Complex.I) (U.complexGenerator hU) ⟨(x : H), hx'⟩
 
-/-- The complex generator is `i` times its Stone normalization. -/
+/-- The complex generator is $`i` times its Stone normalization. -/
 theorem complexGenerator_eq_I_smul_stoneGenerator (U : StronglyContinuousGroup H)
     (hU : U.IsUnitary) :
     U.complexGenerator hU = Complex.I • U.stoneGenerator hU := by
@@ -318,7 +327,7 @@ theorem complexGenerator_restrictScalars (U : StronglyContinuousGroup H) (hU : U
   rw [U.complexGenerator_def hU, U.toSemigroup.complexGenerator_restrictScalars, U.generator_def]
 
 /-- The complex generator of a unitary C₀-group whose real generator is the real restriction of
-the complex-linear partial map `A` is `A` itself. -/
+the complex-linear partial map {lean}`A` is {lean}`A` itself. -/
 theorem complexGenerator_eq_of_generator_eq_restrictScalars (U : StronglyContinuousGroup H)
     (hU : U.IsUnitary) {A : H →ₗ.[ℂ] H} (hA : U.generator = A.restrictScalars ℝ) :
     U.complexGenerator hU = A := by
@@ -364,9 +373,9 @@ theorem complexGenerator_commute (hU : U.IsUnitary) (T : H →L[ℂ] H)
   exact U.toSemigroup.complexGenerator_commute hU.isComplexLinear T
     (fun s y => by simpa only [U.toSemigroup_apply] using hT (s : ℝ) y) x
 
-/-- **The infinitesimal generator of a unitary strongly continuous group is skew-symmetric.**
-For vectors `x` and `y` in its natural complex domain,
-`inner (A x) y = -inner x (A y)`. -/
+/-- *The infinitesimal generator of a unitary strongly continuous group is skew-symmetric.*
+For vectors {lean}`x` and {lean}`y` in its natural complex domain,
+$`\operatorname{inner}(A(x), y) = -\operatorname{inner}(x, A(y))`. -/
 theorem inner_complexGenerator_eq_neg (hU : U.IsUnitary)
     (x y : (U.complexGenerator hU).domain) :
     ⟪U.complexGenerator hU x, (y : H)⟫_ℂ =
@@ -413,7 +422,7 @@ theorem complexGenerator_isFormalAdjoint_neg (hU : U.IsUnitary) :
 
 variable [CompleteSpace H]
 
-/-- The range of `1 - A` is the whole Hilbert space. This is the forward semigroup's resolvent
+/-- The range of $`1 - A` is the whole Hilbert space. This is the forward semigroup's resolvent
 range, transported from the real generator to the complex generator. -/
 private theorem one_sub_complexGenerator_surjective (hU : U.IsUnitary) :
     Function.Surjective fun x : (U.complexGenerator hU).domain =>
@@ -431,7 +440,7 @@ private theorem one_sub_complexGenerator_surjective (hU : U.IsUnitary) :
   refine ⟨xc, ?_⟩
   simpa only [xc, one_smul, U.complexGenerator_apply hU] using hx
 
-/-- The range of `1 + A` is the whole Hilbert space. This is the reversed semigroup's resolvent
+/-- The range of $`1 + A` is the whole Hilbert space. This is the reversed semigroup's resolvent
 range, transported from the real generator to the complex generator. -/
 private theorem one_add_complexGenerator_surjective (hU : U.IsUnitary) :
     Function.Surjective fun x : (U.complexGenerator hU).domain =>
@@ -454,7 +463,7 @@ private theorem one_add_complexGenerator_surjective (hU : U.IsUnitary) :
   rw [hgen]
   simpa only [one_smul, LinearPMap.neg_apply, sub_neg_eq_add] using hx
 
-/-- **The infinitesimal generator of a unitary strongly continuous group is skew-adjoint.**
+/-- *The infinitesimal generator of a unitary strongly continuous group is skew-adjoint.*
 Its Hilbert-space adjoint is its negative. -/
 @[simp]
 theorem complexGenerator_adjoint_eq_neg (hU : U.IsUnitary) :

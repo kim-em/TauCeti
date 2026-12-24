@@ -9,29 +9,35 @@ public import TauCeti.Analysis.Semigroups.Dissipative.Basic
 public import TauCeti.Analysis.Normed.Module.DualitySet
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The duality-map characterization of dissipativity
 
-On a real normed space `X`, an unbounded operator `A : X →ₗ.[ℝ] X` is dissipative in the
-resolvent-range sense of `TauCeti.Semigroups.IsDissipative`,
+On a real normed space $`X`, an unbounded operator $`A`, a partially defined $`\mathbb{R}`-linear
+map from $`X` to $`X`, is dissipative in the resolvent-range sense of
+{name}`TauCeti.Semigroups.IsDissipative`,
 
-`lambda * ‖x‖ ≤ ‖lambda • x - A x‖` for all `lambda > 0` and `x ∈ D(A)`,
+$`\lambda \|x\| \le \|\lambda x - A(x)\|` for all $`\lambda > 0` and $`x \in D(A)`,
 
-exactly when for every `x ∈ D(A)` **some** element `x'` of the duality set
-`J(x) = {x' | x' x = ‖x‖², ‖x'‖ = ‖x‖}` satisfies `x' (A x) ≤ 0`
-(`isDissipative_iff_exists_mem_dualitySet_apply_nonpos`). This is the Banach-space counterpart
-of the Hilbert condition `⟪A x, x⟫ ≤ 0` and the form in which dissipativity is usually verified
-for concrete operators on `Lᵖ`, `C₀` or `ℓᵖ`, where the duality set is explicit.
+exactly when for every $`x \in D(A)` *some* element $`x'` of the duality set
+$`J(x) = \{x' \mid x'(x) = \|x\|^2,\ \|x'\| = \|x\|\}` satisfies $`x'(A(x)) \le 0`
+({forward (full := TauCeti.Semigroups.isDissipative_iff_exists_mem_dualitySet_apply_nonpos)}`isDissipative_iff_exists_mem_dualitySet_apply_nonpos`).
+This is the Banach-space counterpart of the Hilbert condition $`\langle A(x), x \rangle \le 0` and
+the form in which dissipativity is usually verified for concrete operators on $`L^p`, $`C_0` or
+$`\mathcal{l}^p`, where the duality set is explicit.
 
-For the generator of a contraction semigroup the inequality holds for **every** element of the
-duality set (`ContractionSemigroup.apply_generator_nonpos_of_mem_dualitySet`).
+For the generator of a contraction semigroup the inequality holds for *every* element of the duality
+set
+({forward (full := TauCeti.Semigroups.ContractionSemigroup.apply_generator_nonpos_of_mem_dualitySet)}`ContractionSemigroup.apply_generator_nonpos_of_mem_dualitySet`).
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Proposition II.3.23.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Chapter 1, Theorem 4.2 and Theorem 4.3.
 -/
 
@@ -43,8 +49,8 @@ namespace TauCeti.Semigroups
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Dissipativity at `lambda = n + 1` supplies a functional of norm at most one that is
-nonpositive on `A x` and nearly norming for `x`, with defect `‖A x‖ / (n + 1)`. -/
+/-- Dissipativity at $`\lambda = n + 1` supplies a functional of norm at most one that is
+nonpositive on {lean}`A x` and nearly norming for {lean}`x`, with defect {lean}`‖A x‖ / (n + 1)`. -/
 private theorem IsDissipative.exists_norm_le_one_apply_nonpos {A : X →ₗ.[ℝ] X}
     (hA : IsDissipative A) (x : A.domain) (n : ℕ) :
     ∃ g : StrongDual ℝ X, ‖g‖ ≤ 1 ∧ g (A x) ≤ 0 ∧
@@ -61,8 +67,8 @@ private theorem IsDissipative.exists_norm_le_one_apply_nonpos {A : X →ₗ.[ℝ
   rw [mul_one_div, sub_le_iff_le_add, ← sub_le_iff_le_add', le_div_iff₀ hlam]
   linarith
 
-/-- **Dissipative operators are dissipative in the duality-map sense.** If `A` is dissipative,
-then every `x ∈ D(A)` has an element `x'` of its duality set with `x' (A x) ≤ 0`. -/
+/-- *Dissipative operators are dissipative in the duality-map sense.* If {lean}`A` is dissipative,
+then every $`x \in D(A)` has an element $`x'` of its duality set with $`x'(A(x)) \le 0`. -/
 theorem IsDissipative.exists_mem_dualitySet_apply_nonpos {A : X →ₗ.[ℝ] X}
     (hA : IsDissipative A) (x : A.domain) :
     ∃ f ∈ dualitySet ℝ (x : X), f (A x) ≤ 0 := by
@@ -107,9 +113,9 @@ theorem IsDissipative.exists_mem_dualitySet_apply_nonpos {A : X →ₗ.[ℝ] X}
   refine ⟨_, smul_mem_dualitySet hg (by simpa using hgx), ?_⟩
   simpa using mul_nonpos_of_nonneg_of_nonpos (norm_nonneg (x : X)) hgA
 
-/-- **The duality-map characterization of dissipativity.** An unbounded operator on a real normed
-space is dissipative exactly when every `x ∈ D(A)` has an element `x'` of its duality set
-`J(x)` with `x' (A x) ≤ 0`. -/
+/-- *The duality-map characterization of dissipativity.* An unbounded operator on a real normed
+space is dissipative exactly when every $`x \in D(A)` has an element $`x'` of its duality set
+$`J(x)` with $`x'(A(x)) \le 0`. -/
 theorem isDissipative_iff_exists_mem_dualitySet_apply_nonpos (A : X →ₗ.[ℝ] X) :
     IsDissipative A ↔ ∀ x : A.domain, ∃ f ∈ dualitySet ℝ (x : X), f (A x) ≤ 0 := by
   refine ⟨fun hA => hA.exists_mem_dualitySet_apply_nonpos, fun h lambda _ x => ?_⟩
@@ -127,10 +133,10 @@ theorem isDissipative_iff_exists_mem_dualitySet_apply_nonpos (A : X →ₗ.[ℝ]
 
 namespace ContractionSemigroup
 
-/-- **The generator of a contraction semigroup is dissipative for every element of the duality
-set**: `x' (A x) ≤ 0` whenever `x ∈ D(A)` and `x' ∈ J(x)`. This strengthens the existential
+/-- *The generator of a contraction semigroup is dissipative for every element of the duality
+set*: $`x'(A(x)) \le 0` whenever $`x \in D(A)` and $`x' \in J(x)`. This strengthens the existential
 condition that characterizes general dissipative operators
-(`isDissipative_iff_exists_mem_dualitySet_apply_nonpos`). -/
+({name}`isDissipative_iff_exists_mem_dualitySet_apply_nonpos`). -/
 theorem apply_generator_nonpos_of_mem_dualitySet (S : ContractionSemigroup X)
     (x : S.toStronglyContinuousSemigroup.generator.domain) {f : StrongDual ℝ X}
     (hf : f ∈ dualitySet ℝ (x : X)) :

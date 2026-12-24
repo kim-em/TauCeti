@@ -11,55 +11,62 @@ public import TauCeti.Analysis.Sobolev.Circle.FractionalPrecomp
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.Deriv.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth circle diffeomorphisms act on `H^s`
+# Smooth circle diffeomorphisms act on $`H^s`
 
-A boundary circle of a cut Riemann surface carries no preferred coordinate, so the Sobolev spaces
-of boundary maps must not depend on the parametrization: a fixed diffeomorphism `φ` of the circle
-should induce a bounded isomorphism `u ↦ u ∘ φ` of `H^s`.
-`TauCeti/Analysis/Sobolev/Circle/Precomp.lean`, `TauCeti/Analysis/Sobolev/Circle/ChainRule.lean`
-and `TauCeti/Analysis/Sobolev/Circle/FractionalPrecomp.lean` treat the orders `s = 0`, `s = 1` and
-`0 < s < 1`. This file treats every real order `s ≥ 0`, for smooth diffeomorphisms. This includes
-the half-integer orders `s = k - 1/2` of the boundary traces of `H^k` functions.
+A boundary circle of a cut Riemann surface carries no preferred coordinate, so the Sobolev spaces of
+boundary maps must not depend on the parametrization: a fixed diffeomorphism $`\varphi` of the
+circle should induce a bounded isomorphism $`u \mapsto u \circ \varphi` of $`H^s`.
+{module}`TauCeti.Analysis.Sobolev.Circle.Precomp`,
+{module}`TauCeti.Analysis.Sobolev.Circle.ChainRule` and
+{module}`TauCeti.Analysis.Sobolev.Circle.FractionalPrecomp` treat the orders $`s = 0`, $`s = 1` and
+$`0 < s < 1`. This file treats every real order $`s \ge 0`, for smooth diffeomorphisms. This
+includes the half-integer orders $`s = k - 1/2` of the boundary traces of $`H^k` functions.
 
-Let `φ` have the lift `F : ℝ → ℝ`, `F (x + T) = F x + T`, with smooth derivative
-`0 < c ≤ F' ≤ M`. The proof passes from the order `s` to the order `s + 1`, starting from the
-orders `0 ≤ s < 1`. For `u ∈ H^(s+1)`, the chain rule on `H¹` says that `u ∘ φ` has the weak
-derivative `F' · (u' ∘ φ)`. By induction `u ∘ φ` and `u' ∘ φ` lie in `H^s`, and multiplication by
-the smooth function `F'` preserves `H^s` (`TauCeti.CircleSobolev.mulFourierSeries`), so
-`u ∘ φ ∈ H^(s+1)`. Precomposition is therefore a linear map of `H^s`. Its graph is closed: it is
-the inverse image, under the continuous inclusions `H^s × H^s → H⁰ × H⁰`, of the closed graph of
-the bounded precomposition operator on `H⁰`. So it is continuous by the closed graph theorem. The
-inverse map of the circle has the smooth lift `F⁻¹` (`Homeomorph.contDiff_symm_deriv`), so the
-inverse precomposition preserves `H^s` as well, and the two restrict to inverse automorphisms of
-`H^s` (`TauCeti.CircleSobolev.restrictEquiv`).
+Let $`\varphi` have the lift $`F : \mathbb{R} \to \mathbb{R}`, $`F(x + T) = F(x) + T`, with smooth
+derivative $`0 < c \le F' \le M`. The proof passes from the order $`s` to the order $`s + 1`,
+starting from the orders $`0 \le s < 1`. For $`u \in H^{s+1}`, the chain rule on $`H^1` says that
+$`u \circ \varphi` has the weak derivative $`F' \cdot (u' \circ \varphi)`. By induction
+$`u \circ \varphi` and $`u' \circ \varphi` lie in $`H^s`, and multiplication by the smooth function
+$`F'` preserves $`H^s` ({name}`TauCeti.CircleSobolev.mulFourierSeries`), so
+$`u \circ \varphi \in H^{s+1}`. Precomposition is therefore a linear map of $`H^s`. Its graph is
+closed: it is the inverse image, under the continuous inclusions
+$`H^s \times H^s \to H^0 \times H^0`, of the closed graph of the bounded precomposition operator on
+$`H^0`. So it is continuous by the closed graph theorem. The inverse map of the circle has the
+smooth lift $`F^{-1}` ({name}`Homeomorph.contDiff_symm_deriv`), so the inverse precomposition
+preserves $`H^s` as well, and the two restrict to inverse automorphisms of $`H^s`
+({name}`TauCeti.CircleSobolev.restrictEquiv`).
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.precompSmoothEquivOfLift`: for `s ≥ 0` and `φ` with lift `F` and smooth
-  derivative `0 < c ≤ F' ≤ M`, the continuous linear automorphism `u ↦ u ∘ φ` of `H^s`.
+* {forward}`TauCeti.CircleSobolev.precompSmoothEquivOfLift`: for $`s \ge 0` and $`\varphi` with lift
+  $`F` and smooth derivative $`0 < c \le F' \le M`, the continuous linear automorphism
+  $`u \mapsto u \circ \varphi` of $`H^s`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift`: in `H⁰` it is the precomposition
-  `TauCeti.CircleSobolev.precompEquivOfLift`; similarly for its inverse
-  (`TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift_symm`).
-* `TauCeti.CircleSobolev.toContinuousMap_precompSmoothEquivOfLift`: for `s > 1/2` it is the
-  composition `u ↦ u ∘ φ` of continuous representatives.
-* `TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift_of_le`: the operators on the different
-  orders are compatible with the inclusions `H^s → H^t`, `0 ≤ t ≤ s`.
-* `TauCeti.CircleSobolev.derivative_precompSmoothEquivOfLift`: the chain rule
-  `(u ∘ φ)' = F' · (u' ∘ φ)` in `H^s`, for `u ∈ H^(s+1)`.
-* `TauCeti.CircleSobolev.precompSmoothEquivOfLift_symm_eq`: the inverse is precomposition with the
-  inverse map of the circle, presented by any of its smooth lifts.
+* {forward}`TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift`: in $`H^0` it is the
+  precomposition {name}`TauCeti.CircleSobolev.precompEquivOfLift`; similarly for its inverse
+  ({forward}`TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift_symm`).
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_precompSmoothEquivOfLift`: for $`s > 1/2` it is
+  the composition $`u \mapsto u \circ \varphi` of continuous representatives.
+* {forward}`TauCeti.CircleSobolev.inclusion_precompSmoothEquivOfLift_of_le`: the operators on the
+  different orders are compatible with the inclusions $`H^s \to H^t`, $`0 \le t \le s`.
+* {forward}`TauCeti.CircleSobolev.derivative_precompSmoothEquivOfLift`: the chain rule
+  $`(u \circ \varphi)' = F' \cdot (u' \circ \varphi)` in $`H^s`, for $`u \in H^{s+1}`.
+* {forward}`TauCeti.CircleSobolev.precompSmoothEquivOfLift_symm_eq`: the inverse is precomposition
+  with the inverse map of the circle, presented by any of its smooth lifts.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, for the Sobolev spaces of boundary maps on which
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, for the Sobolev spaces of boundary maps on which
   the Hardy decompositions of cut Riemann surfaces are carried out.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.6 (change of variables in Sobolev spaces under diffeomorphisms).
 -/
 
@@ -82,8 +89,9 @@ variable {F F' : ℝ → ℝ} {c M : ℝ} (hF : ∀ x, HasDerivAt F (F' x) x)
   (hper : ∀ x, F (x + T) = F x + T) (hφ : ∀ x : ℝ, φ x = F x) (hc : 0 < c)
   (hcF : ∀ x, c ≤ F' x) (hMF : ∀ x, F' x ≤ M) (hF' : ContDiff ℝ ∞ F')
 
-/-- The weak chain rule on `H¹`: the derivative of `u ∘ φ` is `F' · (u' ∘ φ)`, with the
-multiplication by the smooth function `F'` acting through its Fourier coefficients. -/
+/-- The weak chain rule on $`H^1`: the derivative of $`u \circ \varphi` is
+$`F' \cdot (u' \circ \varphi)`, with the multiplication by the smooth function {lean}`F'` acting
+through its Fourier coefficients. -/
 private theorem derivative_precompOneEquivOfLift_eq {f' : AddCircle T → ℂ}
     (hf' : ∀ x : ℝ, f' x = F' x) (a : CircleSobolev 1 ℂ) :
     derivative T (show (0 : ℝ) + 1 ≤ 1 by norm_num)
@@ -109,10 +117,10 @@ private theorem derivative_precompOneEquivOfLift_eq {f' : AddCircle T → ℂ}
   simp [g, Function.Periodic.lift_coe]
 
 include hF' in
-/-- **Precomposition passes from `H^s` to `H^(s + 1)`.** If precomposition with `φ` preserves
-`H^s`, `s ≥ 0`, then it preserves `H^t` for `t = s + 1`: the weak derivative `F' · (u' ∘ φ)` of
-`u ∘ φ` lies in `H^s`. The order `t` is a separate variable so that the induction below can
-apply this at `t = (s - 1) + 1`. -/
+/-- *Precomposition passes from $`H^s` to $`H^{s + 1}`.* If precomposition with {lean}`φ` preserves
+$`H^s`, $`s \ge 0`, then it preserves $`H^t` for $`t = s + 1`: the weak derivative
+$`F' \cdot (u' \circ \varphi)` of $`u \circ \varphi` lies in $`H^s`. The order {lean}`t` is a
+separate variable so that the induction below can apply this at $`t = (s - 1) + 1`. -/
 private theorem exists_inclusion_eq_precompEquivOfLift_of_eq_add_one {s t : ℝ} (hs : 0 ≤ s)
     (ht : t = s + 1)
     (ih : ∀ a : CircleSobolev s ℂ, ∃ b : CircleSobolev s ℂ,
@@ -147,8 +155,8 @@ private theorem exists_inclusion_eq_precompEquivOfLift_of_eq_add_one {s t : ℝ}
   exact ⟨b, by simpa only [inclusion_inclusion] using hv⟩
 
 include hF' in
-/-- **Precomposition preserves `H^s`, `s ≥ 0`.** For `u ∈ H^s` the function `u ∘ φ ∈ H⁰` comes from
-an element of `H^s`. -/
+/-- *Precomposition preserves $`H^s`, $`s \ge 0`.* For $`u \in H^s` the function
+$`u \circ \varphi \in H^0` comes from an element of $`H^s`. -/
 private theorem exists_inclusion_eq_precompEquivOfLift {s : ℝ} (hs : 0 ≤ s)
     (a : CircleSobolev s ℂ) :
     ∃ b : CircleSobolev s ℂ, inclusion hs b =
@@ -170,8 +178,9 @@ private theorem exists_inclusion_eq_precompEquivOfLift {s : ℝ} (hs : 0 ≤ s)
         (fun b ↦ ih (by linarith) b (by push_cast at hn; linarith)) a
 
 include hF' in
-/-- **The inverse precomposition preserves `H^s`, `s ≥ 0`.** The inverse map of the circle has a
-smooth lift, so for `u ∈ H^s` the function `u ∘ φ⁻¹ ∈ H⁰` comes from an element of `H^s`. -/
+/-- *The inverse precomposition preserves $`H^s`, $`s \ge 0`.* The inverse map of the circle has a
+smooth lift, so for $`u \in H^s` the function $`u \circ \varphi^{-1} \in H^0` comes from an element
+of $`H^s`. -/
 private theorem exists_inclusion_eq_precompEquivOfLift_symm {s : ℝ} (hs : 0 ≤ s)
     (b : CircleSobolev s ℂ) :
     ∃ a : CircleSobolev s ℂ, inclusion hs a =
@@ -198,33 +207,35 @@ private theorem exists_inclusion_eq_precompEquivOfLift_symm {s : ℝ} (hs : 0 �
   exact exists_inclusion_eq_precompEquivOfLift hG hperG hψ hM hMG hcG
     ((hF'.comp hGs).inv fun _ ↦ (hpos _).ne') hs b
 
-/-- **Smooth circle diffeomorphisms act on `H^s`.** Let `φ` be the map of the circle with lift
-`F`, so that `F (x + T) = F x + T` and `φ x = F x`, and suppose that `F` has a smooth derivative
-with `0 < c ≤ F' ≤ M`. Then for every real `s ≥ 0`, `u ↦ u ∘ φ` is a continuous linear
-automorphism of `H^s`. Its inverse is precomposition with the inverse map of the circle
-(`TauCeti.CircleSobolev.precompSmoothEquivOfLift_symm_eq`). -/
+/-- *Smooth circle diffeomorphisms act on $`H^s`.* Let {lean}`φ` be the map of the circle with lift
+{lean}`F`, so that $`F(x + T) = F(x) + T` and $`\varphi x = F x`, and suppose that {lean}`F` has a
+smooth derivative with $`0 < c \le F' \le M`. Then for every real $`s \ge 0`,
+$`u \mapsto u \circ \varphi` is a continuous linear automorphism of $`H^s`. Its inverse is
+precomposition with the inverse map of the circle
+({forward}`TauCeti.CircleSobolev.precompSmoothEquivOfLift_symm_eq`). -/
 def precompSmoothEquivOfLift {s : ℝ} (hs : 0 ≤ s) : CircleSobolev s ℂ ≃L[ℂ] CircleSobolev s ℂ :=
   restrictEquiv hs hs (precompEquivOfLift hF hper hφ hc hcF hMF)
     (exists_inclusion_eq_precompEquivOfLift hF hper hφ hc hcF hMF hF' hs)
     (exists_inclusion_eq_precompEquivOfLift_symm hF hper hφ hc hcF hMF hF' hs)
 
-/-- In `H⁰`, precomposition on `H^s` is the precomposition `precompEquivOfLift`: the inclusion of
-`u ∘ φ` into `H⁰` is the precomposition of the inclusion of `u`. -/
+/-- In $`H^0`, precomposition on $`H^s` is the precomposition {name}`precompEquivOfLift`: the
+inclusion of $`u \circ \varphi` into $`H^0` is the precomposition of the inclusion of $`u`. -/
 @[simp]
 theorem inclusion_precompSmoothEquivOfLift {s : ℝ} (hs : 0 ≤ s) (a : CircleSobolev s ℂ) :
     inclusion hs (precompSmoothEquivOfLift hF hper hφ hc hcF hMF hF' hs a) =
       precompEquivOfLift hF hper hφ hc hcF hMF (inclusion hs a) :=
   inclusion_restrictEquiv _ _ _ _ _ a
 
-/-- In `H⁰`, the inverse of precomposition on `H^s` is the inverse of `precompEquivOfLift`. -/
+/-- In $`H^0`, the inverse of precomposition on $`H^s` is the inverse of {name}`precompEquivOfLift`.
+-/
 @[simp]
 theorem inclusion_precompSmoothEquivOfLift_symm {s : ℝ} (hs : 0 ≤ s) (a : CircleSobolev s ℂ) :
     inclusion hs ((precompSmoothEquivOfLift hF hper hφ hc hcF hMF hF' hs).symm a) =
       (precompEquivOfLift hF hper hφ hc hcF hMF).symm (inclusion hs a) :=
   inclusion_restrictEquiv_symm _ _ _ _ _ a
 
-/-- **Precomposition of continuous representatives.** For `s > 1/2`, the continuous
-representative of `u ∘ φ` is the continuous representative of `u` composed with `φ`. -/
+/-- *Precomposition of continuous representatives.* For $`s > 1/2`, the continuous representative of
+$`u \circ \varphi` is the continuous representative of $`u` composed with {lean}`φ`. -/
 theorem toContinuousMap_precompSmoothEquivOfLift {s : ℝ} (hs : 1 / 2 < s) (a : CircleSobolev s ℂ)
     (x : AddCircle T) :
     toContinuousMap T hs (precompSmoothEquivOfLift hF hper hφ hc hcF hMF hF' (by linarith) a) x =
@@ -236,7 +247,7 @@ theorem toContinuousMap_precompSmoothEquivOfLift {s : ℝ} (hs : 1 / 2 < s) (a :
   rw [← toLpₗᵢ_inclusion_eq_toLp_toContinuousMap T hs, ← toLpₗᵢ_precomp_inclusion hs hφc,
     inclusion_precompSmoothEquivOfLift, precompEquivOfLift_apply]
 
-/-- Precomposition on the different orders is compatible with the inclusions `H^s → H^t`. -/
+/-- Precomposition on the different orders is compatible with the inclusions $`H^s \to H^t`. -/
 theorem inclusion_precompSmoothEquivOfLift_of_le {s t : ℝ} (ht : 0 ≤ t) (hts : t ≤ s)
     (a : CircleSobolev s ℂ) :
     inclusion hts (precompSmoothEquivOfLift hF hper hφ hc hcF hMF hF' (ht.trans hts) a) =
@@ -244,9 +255,9 @@ theorem inclusion_precompSmoothEquivOfLift_of_le {s t : ℝ} (ht : 0 ≤ t) (hts
   inclusion_injective ht (by
     simp only [inclusion_inclusion, inclusion_precompSmoothEquivOfLift])
 
-/-- **The chain rule on `H^s`.** For `u ∈ H^(s+1)`, `s ≥ 0`, the derivative of `u ∘ φ` is
-`F' · (u' ∘ φ)` in `H^s`, where `f'` is the function `F'` regarded on the circle, acting on `H^s`
-by multiplication. -/
+/-- *The chain rule on $`H^s`.* For $`u \in H^{s+1}`, $`s \ge 0`, the derivative of
+$`u \circ \varphi` is $`F' \cdot (u' \circ \varphi)` in $`H^s`, where {lean}`f'` is the function
+{lean}`F'` regarded on the circle, acting on $`H^s` by multiplication. -/
 theorem derivative_precompSmoothEquivOfLift {f' : AddCircle T → ℂ} (hf' : ∀ x : ℝ, f' x = F' x)
     {s : ℝ} (hs : 0 ≤ s) (a : CircleSobolev (s + 1) ℂ) :
     derivative T le_rfl (precompSmoothEquivOfLift hF hper hφ hc hcF hMF hF' (by linarith) a) =
@@ -267,9 +278,9 @@ theorem derivative_precompSmoothEquivOfLift {f' : AddCircle T → ℂ} (hf' : �
     derivative_precompOneEquivOfLift_eq hF hper hφ hc hcF hMF hF' hf', inclusion_derivative,
     derivative_inclusion]
 
-/-- The inverse of `precompSmoothEquivOfLift` is `precompSmoothEquivOfLift` for the inverse map `ψ`
-of the circle, presented by any lift `G` of `ψ` with smooth derivative between two positive
-constants. -/
+/-- The inverse of {name}`precompSmoothEquivOfLift` is {name}`precompSmoothEquivOfLift` for the
+inverse map {lean}`ψ` of the circle, presented by any lift {lean}`G` of {lean}`ψ` with smooth
+derivative between two positive constants. -/
 theorem precompSmoothEquivOfLift_symm_eq {ψ : AddCircle T → AddCircle T} {G G' : ℝ → ℝ}
     {c' M' : ℝ} (hG : ∀ x, HasDerivAt G (G' x) x) (hperG : ∀ x, G (x + T) = G x + T)
     (hψ : ∀ x : ℝ, ψ x = G x) (hc' : 0 < c') (hcG : ∀ x, c' ≤ G' x) (hMG : ∀ x, G' x ≤ M')

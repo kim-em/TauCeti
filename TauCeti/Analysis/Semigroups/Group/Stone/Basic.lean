@@ -9,14 +9,16 @@ public import TauCeti.Analysis.Semigroups.Group.Unitary
 import Mathlib.LinearAlgebra.Complex.Module
 import TauCeti.Analysis.Normed.Operator.Exponential
 
+set_option doc.verso true
+
 /-!
 # The bounded part of Stone's theorem
 
-This file begins the converse direction of Stone's theorem.  A bounded self-adjoint operator
-`A` on a complex Hilbert space gives the unitary group `exp (t i A)`; its real-linear generator is
-the expected operator `i A`, and so is its complex generator, as an everywhere defined partial
-linear map.  The general self-adjoint case is
-`TauCeti.Analysis.Semigroups.Group.Stone.Unbounded`.
+This file begins the converse direction of Stone's theorem. A bounded self-adjoint operator $`A` on
+a complex Hilbert space gives the unitary group $`\exp(t(i, A))`; its real-linear generator is the
+expected operator $`i A`, and so is its complex generator, as an everywhere defined partial linear
+map. The general self-adjoint case is
+{module -checked}`TauCeti.Analysis.Semigroups.Group.Stone.Unbounded`.
 -/
 
 public section
@@ -36,7 +38,8 @@ self-adjoint. -/
 def ofBoundedExp (A : H →L[ℂ] H) : StronglyContinuousGroup H :=
   ofBounded ((Complex.I • A).restrictScalars ℝ)
 
-/-- At time `t`, the bounded Stone group is the complex exponential regarded as real-linear. -/
+/-- At time {lean}`t`, the bounded Stone group is the complex exponential regarded as real-linear.
+-/
 @[simp]
 theorem ofBoundedExp_apply (A : H →L[ℂ] H) (t : ℝ) :
     ofBoundedExp A t =
@@ -44,7 +47,7 @@ theorem ofBoundedExp_apply (A : H →L[ℂ] H) (t : ℝ) :
   rw [ofBoundedExp, ofBounded_apply, ← ContinuousLinearMap.restrictScalars_smul,
     ← ContinuousLinearMap.restrictScalars_exp, Complex.coe_smul]
 
-/-- The generator of the bounded exponential group is `i A`, regarded as a real partial linear
+/-- The generator of the bounded exponential group is $`i A`, regarded as a real partial linear
 map. -/
 @[simp]
 theorem ofBoundedExp_generator (A : H →L[ℂ] H) :
@@ -78,8 +81,8 @@ theorem isUnitary_ofBoundedExp (A : H →L[ℂ] H) (hA : IsSelfAdjoint A) :
     simpa only [Complex.coe_smul] using hu0
   exact (NormedSpace.exp ((t : ℂ) • (Complex.I • A))).inner_map_map_of_mem_unitary hu x y
 
-/-- The complex generator of the bounded exponential group of a self-adjoint operator `A` is
-`i A`, regarded as an everywhere defined partial linear map. -/
+/-- The complex generator of the bounded exponential group of a self-adjoint operator {lean}`A` is
+$`i A`, regarded as an everywhere defined partial linear map. -/
 theorem complexGenerator_ofBoundedExp (A : H →L[ℂ] H) (hA : IsSelfAdjoint A) :
     (ofBoundedExp A).complexGenerator (isUnitary_ofBoundedExp A hA) =
       Complex.I • (A : H →ₗ[ℂ] H).toPMap ⊤ := by

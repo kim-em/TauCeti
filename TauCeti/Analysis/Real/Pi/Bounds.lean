@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparison of powers of `π` with factorials
+# Comparison of powers of $`\pi` with factorials
 
-`Real.pi_pow_le_factorial_iff` characterizes `π ^ n ≤ n!`: it holds exactly at `n = 0`
-and for `n ≥ 7`. This module extends `Mathlib.Analysis.Real.Pi.Bounds`.
+{forward}`Real.pi_pow_le_factorial_iff` characterizes $`\pi^n \le n!`: it holds exactly at $`n = 0`
+and for $`n \ge 7`. This module extends {module}`Mathlib.Analysis.Real.Pi.Bounds`.
 -/
 
 public section
 
 namespace Real
 
-/-- The power `π ^ n` is bounded by `n!` when `n` is zero or at least seven. -/
+/-- The power $`\pi^n` is bounded by $`n!` when {lean}`n` is zero or at least seven. -/
 theorem pi_pow_le_factorial_of_eq_zero_or_seven_le {n : ℕ} (hn : n = 0 ∨ 7 ≤ n) :
     π ^ n ≤ (n.factorial : ℝ) := by
   rcases hn with rfl | hn
@@ -36,14 +39,15 @@ theorem pi_pow_le_factorial_of_eq_zero_or_seven_le {n : ℕ} (hn : n = 0 ∨ 7 �
       _ = ((n + 1).factorial : ℝ) := by
         rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, mul_comm]
 
-/-- When `n` is zero or at least seven, every natural power of `π ^ n / n!` is at most one. -/
+/-- When {lean}`n` is zero or at least seven, every natural power of $`\pi^n / n!` is at most one.
+-/
 theorem pi_pow_div_factorial_pow_le_one_of_eq_zero_or_seven_le {n : ℕ}
     (hn : n = 0 ∨ 7 ≤ n) (m : ℕ) : (π ^ n / (n.factorial : ℝ)) ^ m ≤ 1 := by
   have h := (div_le_one (by positivity : 0 < (n.factorial : ℝ))).2
     (pi_pow_le_factorial_of_eq_zero_or_seven_le hn)
   exact pow_le_one₀ (by positivity) h
 
-/-- The factorial dominates the corresponding power of `π` exactly at zero and from seven on. -/
+/-- The factorial dominates the corresponding power of $`\pi` exactly at zero and from seven on. -/
 theorem pi_pow_le_factorial_iff {n : ℕ} : π ^ n ≤ (n.factorial : ℝ) ↔ n = 0 ∨ 7 ≤ n := by
   refine ⟨fun h ↦ ?_, pi_pow_le_factorial_of_eq_zero_or_seven_le⟩
   by_contra! hn

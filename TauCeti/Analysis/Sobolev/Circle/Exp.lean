@@ -8,29 +8,33 @@ module
 public import TauCeti.Analysis.Sobolev.Circle.Nemytskii
 import TauCeti.Analysis.Complex.ContinuousLog.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential Nemytskii map on the circle Sobolev spaces
 
-For `s > 1/2`, the holomorphic Nemytskii map of the complex exponential sends `F ∈ H^s` to the
-element `e^F = nemytskii exp F` of `H^s`. This file records its algebraic properties and the
-regularity of logarithms in `H^s`.
+For $`s > 1/2`, the holomorphic Nemytskii map of the complex exponential sends $`F \in H^s` to the
+element $`e^F` = {forward_lean (ns := TauCeti.CircleSobolev)}`nemytskii Complex.exp F` of $`H^s`.
+This file records its algebraic properties and the regularity of logarithms in $`H^s`.
 
-The hard result is that a continuous logarithm `L` of an element `u` of `H^s` lies itself in `H^s`
-(`TauCeti.CircleSobolev.exists_toContinuousMap_eq_of_forall_exp_eq`). To see it, approximate `L`
-uniformly within `π` by a trigonometric polynomial `r`. Then `u e^{-r} = e^{L - r}` lies in `H^s`
-and takes values in the slit plane, so `L - r = log (u e^{-r})` lies in `H^s` by the holomorphic
-Nemytskii map of the principal logarithm.
+The hard result is that a continuous logarithm $`L` of an element $`u` of $`H^s` lies itself in
+$`H^s` ({forward}`TauCeti.CircleSobolev.exists_toContinuousMap_eq_of_forall_exp_eq`). To see it,
+approximate $`L` uniformly within $`\pi` by a trigonometric polynomial $`r`. Then
+$`u e^{-r} = e^{L - r}` lies in $`H^s` and takes values in the slit plane, so
+$`L - r = \log(u(e)^{-r})` lies in $`H^s` by the holomorphic Nemytskii map of the principal
+logarithm.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.exists_toContinuousMap_eq_of_forall_exp_eq`: a continuous logarithm of an
-  element of `H^s` is the continuous representative of an element of `H^s`.
-* `TauCeti.CircleSobolev.nemytskii_exp_add`,
-  `TauCeti.CircleSobolev.nemytskii_exp_mul_nemytskii_exp_neg`: `F ↦ e^F` turns sums into
-  products, and `e^F` is a unit with inverse `e^{-F}`.
-* `TauCeti.CircleSobolev.nemytskii_exp_eq_nemytskii_exp_iff`: `e^F = e^G` exactly when `G - F` is
-  a constant in `2πiℤ`.
+* {forward}`TauCeti.CircleSobolev.exists_toContinuousMap_eq_of_forall_exp_eq`: a continuous
+  logarithm of an element of $`H^s` is the continuous representative of an element of $`H^s`.
+* {forward}`TauCeti.CircleSobolev.nemytskii_exp_add`,
+  {forward}`TauCeti.CircleSobolev.nemytskii_exp_mul_nemytskii_exp_neg`: $`F \mapsto e^F` turns sums
+  into products, and $`e^F` is a unit with inverse $`e^{-F}`.
+* {forward}`TauCeti.CircleSobolev.nemytskii_exp_eq_nemytskii_exp_iff`: $`e^F = e^G` exactly when
+  $`G - F` is a constant in $`2\pi i\mathbb{Z}`.
 -/
 
 public section
@@ -49,7 +53,7 @@ variable {s : ℝ} [hs : Fact (1 / 2 < s)]
 
 variable (T : ℝ) [Fact (0 < T)]
 
-/-- The continuous representative of `e^F` is the exponential of that of `F`. -/
+/-- The continuous representative of $`e^F` is the exponential of that of {lean}`F`. -/
 @[simp]
 theorem toContinuousMap_nemytskii_exp (F : CircleSobolev s ℂ) (x : AddCircle T) :
     toContinuousMap T hs.out (nemytskii exp F) x = exp (toContinuousMap T hs.out F x) :=
@@ -58,9 +62,9 @@ theorem toContinuousMap_nemytskii_exp (F : CircleSobolev s ℂ) (x : AddCircle T
 
 variable {T}
 
-/-- **Continuous logarithms of `H^s` functions lie in `H^s`.** For `s > 1/2`, if the continuous
-function `L` on the circle is a logarithm of the continuous representative of `u ∈ H^s`, then `L`
-is itself the continuous representative of an element of `H^s`. -/
+/-- *Continuous logarithms of $`H^s` functions lie in $`H^s`.* For $`s > 1/2`, if the continuous
+function {lean}`L` on the circle is a logarithm of the continuous representative of $`u \in H^s`,
+then {lean}`L` is itself the continuous representative of an element of $`H^s`. -/
 theorem exists_toContinuousMap_eq_of_forall_exp_eq {u : CircleSobolev s ℂ}
     {L : C(AddCircle T, ℂ)} (h : ∀ x, exp (L x) = toContinuousMap T hs.out u x) :
     ∃ F : CircleSobolev s ℂ, toContinuousMap T hs.out F = L := by
@@ -90,20 +94,20 @@ theorem exists_toContinuousMap_eq_of_forall_exp_eq {u : CircleSobolev s ℂ}
     (fun z hz ↦ (differentiableAt_log hz).differentiableWithinAt) hslit, hv, hlog]
   simp [w]
 
-/-- `F ↦ e^F` turns sums into products. -/
+/-- $`F \mapsto e^F` turns sums into products. -/
 theorem nemytskii_exp_add (F G : CircleSobolev s ℂ) :
     nemytskii exp (F + G) = nemytskii exp F * nemytskii exp G := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   exact toContinuousMap_injective 1 hs.out (ContinuousMap.ext fun x ↦ by simp [exp_add])
 
-/-- The exponential `e^F` of an element of `H^s` is a unit, with inverse `e^{-F}`. -/
+/-- The exponential $`e^F` of an element of $`H^s` is a unit, with inverse $`e^{-F}`. -/
 @[simp]
 theorem nemytskii_exp_mul_nemytskii_exp_neg (F : CircleSobolev s ℂ) :
     nemytskii exp F * nemytskii exp (-F) = 1 := by
   rw [← nemytskii_exp_add, add_neg_cancel, nemytskii_zero, exp_zero, one_def]
 
-/-- **Logarithms in `H^s` are unique up to `2πiℤ`.** Two elements of `H^s` have the same
-exponential exactly when they differ by a constant in `2πiℤ`. -/
+/-- *Logarithms in $`H^s` are unique up to $`2\pi i\mathbb{Z}`.* Two elements of $`H^s` have the
+same exponential exactly when they differ by a constant in $`2\pi i\mathbb{Z}`. -/
 theorem nemytskii_exp_eq_nemytskii_exp_iff {F G : CircleSobolev s ℂ} :
     nemytskii exp F = nemytskii exp G ↔ ∃ k : ℤ, G = F + single 0 (k * (2 * π * I)) := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩

@@ -17,11 +17,11 @@ set_option doc.verso true
 # Inner and outer inequalities of a Euclidean quasiregular map
 
 Let $`E` be a real inner product space of dimension $`n`, $`\Omega \subseteq E` open and
-$`f : E \to E` with a weak derivative $`Du` on $`\Omega`. The _outer inequality_ $`\|Du\|^n \le K \det Du`
-defines Euclidean $`K`-quasiregularity ({name}`TauCeti.IsQuasiregularOn`); the _inner inequality_ is
-$`\det Du \le K \mathcal{l}(Du)^n`, with $`\mathcal{l}` the minimal stretch ({name}`LinearMap.minimalStretch`).
-This file proves the comparison of Martio–Rickman–Väisälä (2.25) in the Euclidean setting, without
-the distortion functions:
+$`f : E \to E` with a weak derivative $`Du` on $`\Omega`. The _outer inequality_
+$`\|Du\|^n \le K \det Du` defines Euclidean $`K`-quasiregularity ({name}`TauCeti.IsQuasiregularOn`);
+the _inner inequality_ is $`\det Du \le K \mathcal{l}(Du)^n`, with $`\mathcal{l}` the minimal
+stretch ({name}`LinearMap.minimalStretch`). This file proves the comparison of
+Martio–Rickman–Väisälä (2.25) in the Euclidean setting, without the distortion functions:
 
 * {forward}`TauCeti.IsQuasiregularOn.det_le_pow_mul_minimalStretch_pow`: a Euclidean
   $`K`-quasiregular map satisfies the inner inequality with constant $`K^{n - 1}` (this is
@@ -33,7 +33,8 @@ the distortion functions:
 Both follow from the pointwise statements
 {forward}`TauCeti.det_le_pow_mul_minimalStretch_pow_of_norm_pow_le` and
 {forward}`TauCeti.norm_pow_le_pow_mul_det_of_det_le_mul_minimalStretch_pow`, which use the
-singular-value bounds $`|\det A| \le \|A\|^{n-1} \mathcal{l}(A)` and $`\|A\| \mathcal{l}(A)^{n-1} \le |\det A|`
+singular-value bounds $`|\det A| \le \|A\|^{n-1} \mathcal{l}(A)` and
+$`\|A\| \mathcal{l}(A)^{n-1} \le |\det A|`
 ({name}`LinearMap.normDet_le_norm_pow_mul_minimalStretch`,
 {name}`LinearMap.norm_mul_minimalStretch_pow_le_normDet`). Where $`\det A \le 0`, the outer
 inequality forces $`A = 0`.
@@ -141,7 +142,8 @@ variable [MeasurableSpace E] [BorelSpace E] {K K' : ℝ} {Ω : Opens E} {f : E �
 
 /-- *$`K_I \le K_O^{n - 1}`, Euclidean form.* If {lean}`f` is Euclidean {lean}`K`-quasiregular on
 {lean}`Ω`, then every weak derivative {lean}`Du` of {lean}`f` on {lean}`Ω` satisfies the inner
-inequality $`\det Du(x) \le K^{n - 1} \mathcal{l}(Du(x))^n` for almost every $`x \in \Omega`, $`n = \dim E`. -/
+inequality $`\det Du(x) \le K^{n - 1} \mathcal{l}(Du(x))^n` for almost every $`x \in \Omega`,
+$`n = \dim E`. -/
 theorem IsQuasiregularOn.det_le_pow_mul_minimalStretch_pow (hf : IsQuasiregularOn K Ω f)
     {Du : E → E →L[ℝ] E} (hDu : HasWeakFDerivOn volume Ω f Du) :
     ∀ᵐ x ∂volume.restrict (Ω : Set E), LinearMap.det (Du x : E →ₗ[ℝ] E) ≤
@@ -151,8 +153,9 @@ theorem IsQuasiregularOn.det_le_pow_mul_minimalStretch_pow (hf : IsQuasiregularO
 
 /-- *$`K_O \le K_I^{n - 1}`, Euclidean form.* If {lean}`f` is Euclidean quasiregular on {lean}`Ω`
 (for some constant {lean}`K'`), $`1 \le K`, and a weak derivative {lean}`Du` of {lean}`f` on
-{lean}`Ω` satisfies the inner inequality $`\det Du(x) \le K \mathcal{l}(Du(x))^n` for almost every $`x \in \Omega`,
-then {lean}`f` is Euclidean $`K^{n - 1}`-quasiregular on {lean}`Ω`, $`n = \dim E`. -/
+{lean}`Ω` satisfies the inner inequality $`\det Du(x) \le K \mathcal{l}(Du(x))^n` for almost every
+$`x \in \Omega`, then {lean}`f` is Euclidean $`K^{n - 1}`-quasiregular on {lean}`Ω`, $`n = \dim E`.
+-/
 theorem IsQuasiregularOn.of_det_le_mul_minimalStretch_pow (hf : IsQuasiregularOn K' Ω f)
     (hK : 1 ≤ K) {Du : E → E →L[ℝ] E} (hDu : HasWeakFDerivOn volume Ω f Du)
     (hin : ∀ᵐ x ∂volume.restrict (Ω : Set E),
@@ -184,8 +187,8 @@ theorem det_starProjection_le_one_mul_minimalStretch_pow (hV : V ≠ ⊤) :
 
 /-- *Check: a projection is not quasiregular.* The orthogonal projection $`P` onto a subspace
 {lean}`V` with $`V \ne 0` and $`V \ne E` is not {lean}`K`-quasiregular, for any {lean}`K`, on any
-nonempty open set: $`\|P\|^n > 0 = K \det P`. So the inner inequality, which $`P` satisfies with constant
-$`1` ({name}`TauCeti.det_starProjection_le_one_mul_minimalStretch_pow`), does not imply
+nonempty open set: $`\|P\|^n > 0 = K \det P`. So the inner inequality, which $`P` satisfies with
+constant $`1` ({name}`TauCeti.det_starProjection_le_one_mul_minimalStretch_pow`), does not imply
 quasiregularity, and {name}`TauCeti.IsQuasiregularOn.of_det_le_mul_minimalStretch_pow` needs its
 quasiregularity hypothesis. -/
 theorem not_isQuasiregularOn_starProjection (hV₀ : V ≠ ⊥) (hV : V ≠ ⊤)

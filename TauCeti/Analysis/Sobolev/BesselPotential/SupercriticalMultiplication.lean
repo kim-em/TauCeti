@@ -11,52 +11,56 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Sobolev.Wkp.Algebra
 import TauCeti.MeasureTheory.Function.Lp.BilinOfAeEq
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear products in supercritical Bessel-potential spaces
 
-Let `E` be a real inner product space of dimension `n`, let `1 < p < ∞` and let `k` be an integer
-with `k p > n`. Then the Bessel-potential space `H^{k,p}(E)` is closed under pointwise products of
-vector-valued functions: if `F` and `G` are finite-dimensional complex normed spaces, `K` is a
-complex Banach space, `B : F →L[ℝ] G →L[ℝ] K` is real bilinear, and `u ∈ H^{k,p}(E, F)` and
-`v ∈ H^{k,p}(E, G)` are `Lᵖ` functions, then `x ↦ B (u x) (v x)` is again an `Lᵖ` function in
-`H^{k,p}(E, K)`
-(`TemperedDistribution.MemSobolev.exists_memSobolev_bilin`). Only real bilinearity is asked of
-`B`, so that quadratic expressions such as `B (u, conj u)` are included. The product is a bounded
-bilinear map `H^{k,p}(E, F) × H^{k,p}(E, G) → H^{k,p}(E, K)`
-(`BesselPotentialSpace.bilinOfFinrankLtL`), so that
+Let $`E` be a real inner product space of dimension $`n`, let $`1 < p < \infty` and let $`k` be an
+integer with $`k p > n`. Then the Bessel-potential space $`H^{k,p}(E)` is closed under pointwise
+products of vector-valued functions: if $`F` and $`G` are finite-dimensional complex normed spaces,
+$`K` is a complex Banach space, $`B`, a continuous real-linear map from $`F` to the continuous
+real-linear maps from $`G` to $`K`, is real bilinear, and $`u \in H^{k,p}(E, F)` and
+$`v \in H^{k,p}(E, G)` are $`L^p` functions, then $`x \mapsto B(u(x), v(x))` is again an $`L^p`
+function in $`H^{k,p}(E, K)` ({forward}`TemperedDistribution.MemSobolev.exists_memSobolev_bilin`).
+Only real bilinearity is asked of $`B`, so that quadratic expressions such as
+$`B(u, \operatorname{conj}(u))` are included. The product is a bounded bilinear map
+$`H^{k,p}(E, F) \times H^{k,p}(E, G) \to H^{k,p}(E, K)`
+({forward}`BesselPotentialSpace.bilinOfFinrankLtL`), so that
 
-`‖B (u, v)‖_{H^{k,p}} ≤ C ‖u‖_{H^{k,p}} ‖v‖_{H^{k,p}}`
+$`\|B(u, v)\|_{H^{k,p}} \le C \|u\|_{H^{k,p}} \|v\|_{H^{k,p}}`
 
-with `C` depending on `B`, `k`, `p` and `E`. For `B` the multiplication of `ℂ` this is the algebra
-property of `H^{k,p}(E)`, `k p > n`.
+with $`C` depending on $`B`, $`k`, $`p` and $`E`. For $`B` the multiplication of $`\mathbb{C}` this
+is the algebra property of $`H^{k,p}(E)`, $`k p > n`.
 
-This is the form in which nonlinear terms enter elliptic regularity on the `Lᵖ` Sobolev scale:
-once a solution lies in `H^{k,p}` with `k p > n`, a quadratic nonlinearity `Q (u, u)` lies in the
-same space, and an elliptic operator of order `m` returns the solution in `H^{k + m,p}`.
+This is the form in which nonlinear terms enter elliptic regularity on the $`L^p` Sobolev scale:
+once a solution lies in $`H^{k,p}` with $`k p > n`, a quadratic nonlinearity $`Q(u, u)` lies in the
+same space, and an elliptic operator of order $`m` returns the solution in $`H^{k + m,p}`.
 
 ## The argument
 
-The real-valued case is the algebra property of the weak-derivative spaces `W^{k,p}(E)`, `k p > n`
-(`TauCeti.Wkp.value_mulOfFinrankLtL_ae`), transported through Calderón's identification of
-`W^{k,p}(E)` with the real-valued elements of `H^{k,p}(E, ℂ)`
-(`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`). Vector values are reduced to real
-values by real bases of `F` and `G`, since a real-linear functional of the values of an element
-of `H^{k,p}` is the value of an element of `W^{k,p}`
-(`TemperedDistribution.MemSobolev.exists_wkp_value_ae_eq_comp`), and conversely the value of an
-element of `W^{k,p}` times a fixed vector is in `H^{k,p}`
-(`TauCeti.Wkp.exists_memSobolev_value_smul`).
+The real-valued case is the algebra property of the weak-derivative spaces $`W^{k,p}(E)`, $`k p > n`
+({name}`TauCeti.Wkp.value_mulOfFinrankLtL_ae`), transported through Calderón's identification of
+$`W^{k,p}(E)` with the real-valued elements of $`H^{k,p}(E, \mathbb{C})`
+({name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`). Vector values are reduced to
+real values by real bases of $`F` and $`G`, since a real-linear functional of the values of an
+element of $`H^{k,p}` is the value of an element of $`W^{k,p}`
+({name}`TemperedDistribution.MemSobolev.exists_wkp_value_ae_eq_comp`), and conversely the value of
+an element of $`W^{k,p}` times a fixed vector is in $`H^{k,p}`
+({name}`TauCeti.Wkp.exists_memSobolev_value_smul`).
 
-Boundedness needs no further estimate: an element of `H^{k,p}` is determined by its `Lᵖ`
-function (`BesselPotentialSpace.inclusionLp`), and the closed graph theorem applies
-(`ContinuousLinearMap.bilinOfAeEq`).
+Boundedness needs no further estimate: an element of $`H^{k,p}` is determined by its $`L^p`
+function ({name}`BesselPotentialSpace.inclusionLp`), and the closed graph theorem applies
+({name}`ContinuousLinearMap.bilinOfAeEq`).
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.39.
-* A.-P. Calderón, *Lebesgue spaces of differentiable functions and distributions*, Proc. Sympos.
-  Pure Math. **4** (1961), 33–49.
+* A.-P. Calderón, _Lebesgue spaces of differentiable functions and distributions_, Proc. Sympos.
+  Pure Math. *4* (1961), 33–49.
 -/
 
 public section
@@ -78,11 +82,11 @@ section Product
 
 variable {k : ℕ} {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] [FiniteDimensional ℂ F] [FiniteDimensional ℂ G]
 
-/-- **Bilinear products in supercritical Bessel-potential spaces.** Let `1 < p` and let `k` be an
-integer with `k p > n`, where `n` is the dimension of `E`. Let `B` be a real bilinear map from
-finite-dimensional complex normed spaces `F` and `G` to a complex Banach space `K`. For `Lᵖ`
-functions `u ∈ H^{k,p}(E, F)` and `v ∈ H^{k,p}(E, G)`, the function `x ↦ B (u x) (v x)` is an
-`Lᵖ` function in `H^{k,p}(E, K)`. -/
+/-- *Bilinear products in supercritical Bessel-potential spaces.* Let $`1 < p` and let {lean}`k` be
+an integer with $`k p > n`, where $`n` is the dimension of {lean}`E`. Let {lean}`B` be a real
+bilinear map from finite-dimensional complex normed spaces {lean}`F` and {lean}`G` to a complex
+Banach space {lean}`K`. For $`L^p` functions $`u \in H^{k,p}(E, F)` and $`v \in H^{k,p}(E, G)`, the
+function $`x \mapsto B(u(x), v(x))` is an $`L^p` function in $`H^{k,p}(E, K)`. -/
 theorem MemSobolev.exists_memSobolev_bilin (hp : 1 < p) (hkp : (finrank ℝ E : ℝ) < k * p)
     (B : F →L[ℝ] G →L[ℝ] K) {u : Lp F p (volume : Measure E)}
     {v : Lp G p (volume : Measure E)} (hu : MemSobolev k p (u : 𝓢'(E, F)))
@@ -137,8 +141,8 @@ variable {E F G K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   [NormedAddCommGroup K] [NormedSpace ℂ K] [CompleteSpace K]
   {k : ℕ} {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
-/-- The products of elements of `H^{k,p}(E, F)` and `H^{k,p}(E, G)` lie in `H^{k,p}(E, K)`, read
-through their `Lᵖ` functions. -/
+/-- The products of elements of $`H^{k,p}(E, F)` and $`H^{k,p}(E, G)` lie in $`H^{k,p}(E, K)`, read
+through their $`L^p` functions. -/
 private theorem exists_inclusionLp_ae_eq_bilin (hp : 1 < p)
     (hkp : (finrank ℝ E : ℝ) < k * p) (B : F →L[ℝ] G →L[ℝ] K) (u : H^{k, p}(E, F))
     (v : H^{k, p}(E, G)) :
@@ -152,7 +156,7 @@ private theorem exists_inclusionLp_ae_eq_bilin (hp : 1 < p)
     (inclusionLp_eq_iff (Nat.cast_nonneg k)).2 (hwS.toBesselPotentialSpace_toDistr).symm]
   exact hw
 
-/-- The `Lᵖ` function of an element of `H^{k,p}(E, K)` determines it, as a real-linear map. -/
+/-- The $`L^p` function of an element of $`H^{k,p}(E, K)` determines it, as a real-linear map. -/
 private theorem inclusionLp_restrictScalars_injective :
     Function.Injective ((inclusionLp (Nat.cast_nonneg k)).restrictScalars ℝ :
       H^{k, p}(E, K) →L[ℝ] Lp K p (volume : Measure E)) := by
@@ -160,20 +164,21 @@ private theorem inclusionLp_restrictScalars_injective :
     inclusionLp_injective (Nat.cast_nonneg k)
 
 variable (k) in
-/-- **Multiplication in supercritical Bessel-potential spaces.** Let `1 < p` and let `k` be an
-integer with `k p > n`, where `n` is the dimension of `E`. A real bilinear map `B : F × G → K`,
-with `F` and `G` finite-dimensional, acts on `H^{k,p}(E, F) × H^{k,p}(E, G)` by pointwise
-application, `(u, v) ↦ (x ↦ B (u x) (v x))`, as a bounded real bilinear map into `H^{k,p}(E, K)`.
-It is characterized by `BesselPotentialSpace.coeFn_inclusionLp_bilinOfFinrankLtL` and
-`BesselPotentialSpace.eq_bilinOfFinrankLtL_iff`. -/
+/-- *Multiplication in supercritical Bessel-potential spaces.* Let $`1 < p` and let {lean}`k` be an
+integer with $`k p > n`, where $`n` is the dimension of {lean}`E`. A real bilinear map
+$`B : F \times G \to K`, with {lean}`F` and {lean}`G` finite-dimensional, acts on
+$`H^{k,p}(E, F) \times H^{k,p}(E, G)` by pointwise application,
+$`(u, v) \mapsto (x \mapsto B(u(x), v(x)))`, as a bounded real bilinear map into $`H^{k,p}(E, K)`.
+It is characterized by {forward}`BesselPotentialSpace.coeFn_inclusionLp_bilinOfFinrankLtL` and
+{forward}`BesselPotentialSpace.eq_bilinOfFinrankLtL_iff`. -/
 def bilinOfFinrankLtL (hp : 1 < p) (hkp : (finrank ℝ E : ℝ) < k * p) (B : F →L[ℝ] G →L[ℝ] K) :
     H^{k, p}(E, F) →L[ℝ] H^{k, p}(E, G) →L[ℝ] H^{k, p}(E, K) :=
   ContinuousLinearMap.bilinOfAeEq B ((inclusionLp (Nat.cast_nonneg k)).restrictScalars ℝ)
     ((inclusionLp (Nat.cast_nonneg k)).restrictScalars ℝ)
     inclusionLp_restrictScalars_injective (exists_inclusionLp_ae_eq_bilin hp hkp B)
 
-/-- The `Lᵖ` function of the product `bilinOfFinrankLtL k hp hkp B u v` is the pointwise
-application of `B` to the `Lᵖ` functions of `u` and `v`. -/
+/-- The $`L^p` function of the product {lean}`bilinOfFinrankLtL k hp hkp B u v` is the pointwise
+application of {lean}`B` to the $`L^p` functions of {lean}`u` and {lean}`v`. -/
 theorem coeFn_inclusionLp_bilinOfFinrankLtL (hp : 1 < p) (hkp : (finrank ℝ E : ℝ) < k * p)
     (B : F →L[ℝ] G →L[ℝ] K) (u : H^{k, p}(E, F)) (v : H^{k, p}(E, G)) :
     inclusionLp (Nat.cast_nonneg k) (bilinOfFinrankLtL k hp hkp B u v) =ᵐ[volume]
@@ -182,8 +187,9 @@ theorem coeFn_inclusionLp_bilinOfFinrankLtL (hp : 1 < p) (hkp : (finrank ℝ E :
     ContinuousLinearMap.coeFn_bilinOfAeEq (hiZ := inclusionLp_restrictScalars_injective)
       (h := exists_inclusionLp_ae_eq_bilin hp hkp B) u v
 
-/-- The product `bilinOfFinrankLtL k hp hkp B u v` is the unique element of `H^{k,p}(E, K)` whose
-`Lᵖ` function is the pointwise application of `B` to those of `u` and `v`. -/
+/-- The product {lean}`bilinOfFinrankLtL k hp hkp B u v` is the unique element of $`H^{k,p}(E, K)`
+whose $`L^p` function is the pointwise application of {lean}`B` to those of {lean}`u` and {lean}`v`.
+-/
 theorem eq_bilinOfFinrankLtL_iff (hp : 1 < p) (hkp : (finrank ℝ E : ℝ) < k * p)
     (B : F →L[ℝ] G →L[ℝ] K) {u : H^{k, p}(E, F)} {v : H^{k, p}(E, G)} {w : H^{k, p}(E, K)} :
     w = bilinOfFinrankLtL k hp hkp B u v ↔ inclusionLp (Nat.cast_nonneg k) w =ᵐ[volume]
@@ -192,16 +198,17 @@ theorem eq_bilinOfFinrankLtL_iff (hp : 1 < p) (hkp : (finrank ℝ E : ℝ) < k *
     ContinuousLinearMap.eq_bilinOfAeEq_iff (hiZ := inclusionLp_restrictScalars_injective)
       (h := exists_inclusionLp_ae_eq_bilin hp hkp B) (x := u) (y := v) (z := w)
 
-/-- Exchanging the factors: the product of `v` and `u` for the flipped map `B.flip` is the product
-of `u` and `v` for `B`. -/
+/-- Exchanging the factors: the product of {lean}`v` and {lean}`u` for the flipped map
+{lean}`B.flip` is the product of {lean}`u` and {lean}`v` for {lean}`B`. -/
 theorem bilinOfFinrankLtL_flip (hp : 1 < p) (hkp : (finrank ℝ E : ℝ) < k * p)
     (B : F →L[ℝ] G →L[ℝ] K) (u : H^{k, p}(E, F)) (v : H^{k, p}(E, G)) :
     bilinOfFinrankLtL k hp hkp B.flip v u = bilinOfFinrankLtL k hp hkp B u v :=
   (eq_bilinOfFinrankLtL_iff hp hkp B).2 <| by
     simpa using coeFn_inclusionLp_bilinOfFinrankLtL hp hkp B.flip v u
 
-/-- For a complex bilinear map `B`, the product `bilinOfFinrankLtL k hp hkp B` of the underlying
-real bilinear map is complex linear in its first factor. -/
+/-- For a complex bilinear map {lean}`B`, the product
+{lean}`bilinOfFinrankLtL k hp hkp (B.bilinearRestrictScalars ℝ ℝ)` of the underlying real bilinear
+map is complex linear in its first factor. -/
 theorem bilinOfFinrankLtL_bilinearRestrictScalars_smul_left (hp : 1 < p)
     (hkp : (finrank ℝ E : ℝ) < k * p) (B : F →L[ℂ] G →L[ℂ] K) (c : ℂ) (u : H^{k, p}(E, F))
     (v : H^{k, p}(E, G)) :
@@ -214,8 +221,9 @@ theorem bilinOfFinrankLtL_bilinearRestrictScalars_smul_left (hp : 1 < p)
     Lp.coeFn_smul c (inclusionLp (Nat.cast_nonneg k) u)] with x h₁ h₂ h₃
   simp [h₁, h₂, h₃]
 
-/-- For a complex bilinear map `B`, the product `bilinOfFinrankLtL k hp hkp B` of the underlying
-real bilinear map is complex linear in its second factor. -/
+/-- For a complex bilinear map {lean}`B`, the product
+{lean}`bilinOfFinrankLtL k hp hkp (B.bilinearRestrictScalars ℝ ℝ)` of the underlying real bilinear
+map is complex linear in its second factor. -/
 theorem bilinOfFinrankLtL_bilinearRestrictScalars_smul_right (hp : 1 < p)
     (hkp : (finrank ℝ E : ℝ) < k * p) (B : F →L[ℂ] G →L[ℂ] K) (c : ℂ) (u : H^{k, p}(E, F))
     (v : H^{k, p}(E, G)) :
@@ -228,9 +236,10 @@ theorem bilinOfFinrankLtL_bilinearRestrictScalars_smul_right (hp : 1 < p)
     Lp.coeFn_smul c (inclusionLp (Nat.cast_nonneg k) v)] with x h₁ h₂ h₃
   simp [h₁, h₂, h₃]
 
-/-- The products of two orders and exponents agree: if `u₀ ∈ H^{k₀,p₀}` and `u₁ ∈ H^{k₁,p₁}` are
-the same tempered distribution, and so are `v₀` and `v₁`, then so are the products
-`bilinOfFinrankLtL k₀ hp₀ hkp₀ B u₀ v₀` and `bilinOfFinrankLtL k₁ hp₁ hkp₁ B u₁ v₁`. -/
+/-- The products of two orders and exponents agree: if $`u_0 \in H^{k_0,p_0}` and
+$`u_1 \in H^{k_1,p_1}` are the same tempered distribution, and so are {lean}`v₀` and {lean}`v₁`,
+then so are the products {lean}`bilinOfFinrankLtL k₀ hp₀ hkp₀ B u₀ v₀` and
+{lean}`bilinOfFinrankLtL k₁ hp₁ hkp₁ B u₁ v₁`. -/
 theorem toDistr_bilinOfFinrankLtL_eq_toDistr_bilinOfFinrankLtL {k₀ k₁ : ℕ} {p₀ p₁ : ℝ≥0}
     [Fact (1 ≤ (p₀ : ℝ≥0∞))] [Fact (1 ≤ (p₁ : ℝ≥0∞))] (hp₀ : 1 < p₀)
     (hkp₀ : (finrank ℝ E : ℝ) < k₀ * p₀) (hp₁ : 1 < p₁) (hkp₁ : (finrank ℝ E : ℝ) < k₁ * p₁)

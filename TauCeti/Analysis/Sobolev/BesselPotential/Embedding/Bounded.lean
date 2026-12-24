@@ -12,52 +12,61 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Convolution
 import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The embedding of `H^{s,p}` into `L^∞` for `s p > n`
+# The embedding of $`H^{s,p}` into $`L^{\infty}` for $`s p > n`
 
-Let `E` be a real inner product space of finite dimension `n`, and let `1 < p < ∞` and `s` with
-`s p > n`. Then every element `u` of the Bessel-potential space `H^{s,p}(E, F)` is a bounded
+Let $`E` be a real inner product space of finite dimension $`n`, and let $`1 < p < \infty` and $`s`
+with $`s p > n`. Then every element $`u` of the Bessel-potential space $`H^{s,p}(E, F)` is a bounded
 function, with
 
-`‖u‖_∞ ≤ C ‖u‖_{H^{s,p}}`:
+$`\|u\|_{\infty} \le C \|u\|_{H^{s,p}}`:
 
-`u = J^{-s} (J^s u)` with `‖J^s u‖_p = ‖u‖_{H^{s,p}}`, and `J^{-s}` maps `Lᵖ` boundedly into `L^∞`
-(`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_of_finrank_lt_mul`).
+$`u = J^{-s} (J^s u)` with $`\|J^s u\|_p = \|u\|_{H^{s,p}}`, and $`J^{-s}` maps $`L^p` boundedly
+into $`L^{\infty}`
+({forward}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_of_finrank_lt_mul`).
 
-This is the endpoint of the Sobolev embedding `H^{s,p} ⊆ H^{s - n (1/p - 1/q), q}`
-(`TemperedDistribution.MemSobolev.of_add_of_inv_eq`) as `q → ∞`, which the Hardy–Littlewood–Sobolev
-inequality behind that embedding does not reach. It is what makes `H^{s,p}` an algebra for
-`s p > n`: together with the fractional Leibniz rule
-(`TauCeti.exists_eLpNorm_fourierMultiplierCLM_smulLeftCLM_le`) it bounds products.
+This is the endpoint of the Sobolev embedding $`H^{s,p} \subseteq H^{s - n (1/p - 1/q), q}`
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.SobolevEmbedding")}`TemperedDistribution.MemSobolev.of_add_of_inv_eq`)
+as $`q \to \infty`, which the Hardy–Littlewood–Sobolev inequality behind that embedding does not
+reach. It is what makes $`H^{s,p}` an algebra for $`s p > n`: together with the fractional Leibniz
+rule
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.FractionalLeibniz")}`TauCeti.exists_eLpNorm_fourierMultiplierCLM_smulLeftCLM_le`)
+it bounds products.
 
 ## Main declarations
 
-* `TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_of_finrank_lt_mul`: for `δ p > n`
-  the Bessel potential `J^{-δ}` maps `Lᵖ` boundedly into `L^∞`.
-* `TemperedDistribution.MemSobolev.of_add_of_finrank_lt_mul`: `H^{s + δ, p} ⊆ H^{s, ∞}` for
-  `δ p > n`; for `s = 0` the elements of `H^{δ,p}` are `L^∞` functions.
-* `SchwartzMap.exists_eLpNorm_top_le`: the quantitative form `‖u‖_∞ ≤ C ‖J^s u‖_p` on Schwartz
-  functions.
+* {forward}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_of_finrank_lt_mul`: for
+  $`\delta p > n` the Bessel potential $`J^{-\delta}` maps $`L^p` boundedly into $`L^{\infty}`.
+* {forward}`TemperedDistribution.MemSobolev.of_add_of_finrank_lt_mul`:
+  $`H^{s + \delta, p} \subseteq H^{s, \infty}` for $`\delta p > n`; for $`s = 0` the elements of
+  $`H^{\delta,p}` are $`L^{\infty}` functions.
+* {forward}`SchwartzMap.exists_eLpNorm_top_le`: the quantitative form
+  $`\|u\|_{\infty} \le C \|J^s u\|_p` on Schwartz functions.
 
 ## The argument
 
-For `0 < δ < n` the kernel is dominated by the Riesz kernel, `G_δ(x) ≤ c ‖x‖ ^ (δ - n)`
-(`TauCeti.besselKernel_le_mul_norm_rpow`). Near the origin this power lies in `L^q` exactly when
-`(n - δ) q < n`, and away from the origin `G_δ` is bounded, so `G_δ ^ q ≤ c ^ (q - 1) G_δ` is
-integrable (`TauCeti.memLp_besselKernel`). With `q` the exponent conjugate to `p`, the condition
-`(n - δ) q < n` is `δ p > n`, and Hölder's inequality bounds the convolution `G_δ ⋆ f` everywhere
-by `‖G_δ‖_q ‖f‖_p` (`MeasureTheory.eNorm_convolution_le`). An order `δ ≥ n` is first lowered to
-some `δ'` with `n / p < δ' < n`, the remaining `J^{-(δ - δ')}` being a contraction of `Lᵖ`
-(`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_norm`). In dimension zero every
-Bessel potential is the identity and every function is constant
-(`MeasureTheory.Lp.exists_toTemperedDistribution_eq_and_norm_le_of_subsingleton`).
+For $`0 < \delta < n` the kernel is dominated by the Riesz kernel,
+$`G_{\delta}(x) \le c \|x\|^{\delta - n}` ({name}`TauCeti.besselKernel_le_mul_norm_rpow`). Near the
+origin this power lies in $`L^q` exactly when $`(n - \delta) q < n`, and away from the origin
+$`G_{\delta}` is bounded, so $`G_{\delta}^q \le c^{q - 1} G_{\delta}` is integrable
+({name}`TauCeti.memLp_besselKernel`). With $`q` the exponent conjugate to $`p`, the condition
+$`(n - \delta) q < n` is $`\delta p > n`, and Hölder's inequality bounds the convolution
+$`G_{\delta} \star f` everywhere by $`\|G_{\delta}\|_q \|f\|_p`
+({name}`MeasureTheory.eNorm_convolution_le`). An order $`\delta \ge n` is first lowered to some
+$`\delta'` with $`n / p < \delta' < n`, the remaining $`J^{-(\delta - \delta')}` being a contraction
+of $`L^p` ({name}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_norm`). In
+dimension zero every Bessel potential is the identity and every function is constant
+({name}`MeasureTheory.Lp.exists_toTemperedDistribution_eq_and_norm_le_of_subsingleton`).
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V,
   §3.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., §1.3 (the Sobolev embedding theorem).
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., §1.3 (the Sobolev embedding theorem).
 -/
 
 public section
@@ -74,8 +83,9 @@ namespace TemperedDistribution
 
 open TauCeti
 
-/-- For `0 < δ < n` and `δ p > n`, the Bessel potential `J^{-δ} f = G_δ ⋆ f` of `f ∈ Lᵖ` is bounded
-by `‖G_δ‖_q ‖f‖_p`, with `q = p / (p - 1)` the conjugate exponent, by Hölder's inequality. -/
+/-- For $`0 < \delta < n` and $`\delta p > n`, the Bessel potential
+$`J^{-\delta} f = G_{\delta} \star f` of $`f \in L^p` is bounded by $`\|G_{\delta}\|_q \|f\|_p`,
+with $`q = p / (p - 1)` the conjugate exponent, by Hölder's inequality. -/
 private theorem exists_besselPotential_neg_eq_and_norm_le_of_lt_finrank {δ : ℝ} {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p) (hδ : 0 < δ) (hδn : δ < finrank ℝ E)
     (hδp : (finrank ℝ E : ℝ) < δ * p) :
@@ -109,9 +119,10 @@ private theorem exists_besselPotential_neg_eq_and_norm_le_of_lt_finrank {δ : �
   refine ⟨g, by rw [besselPotential]; exact hg, ?_⟩
   rwa [ENNReal.toReal_mul, ← Lp.norm_def] at hgn
 
-/-- **The Bessel potential `J^{-δ}` maps `Lᵖ` into `L^∞` for `δ p > n`.** For `1 < p < ∞` and
-`δ p > n`, where `n` is the dimension of `E`, there is `C ≥ 0` such that for every `f ∈ Lᵖ` the
-tempered distribution `J^{-δ} f` is an `L^∞` function `g` with `‖g‖_∞ ≤ C ‖f‖_p`. -/
+/-- *The Bessel potential $`J^{-\delta}` maps $`L^p` into $`L^{\infty}` for $`\delta p > n`.* For
+$`1 < p < \infty` and $`\delta p > n`, where $`n` is the dimension of {lean}`E`, there is $`C \ge 0`
+such that for every $`f \in L^p` the tempered distribution $`J^{-\delta} f` is an $`L^{\infty}`
+function $`g` with $`\|g\|_{\infty} \le C \|f\|_p`. -/
 theorem exists_besselPotential_neg_eq_and_norm_le_of_finrank_lt_mul {δ : ℝ} {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p) (hδp : (finrank ℝ E : ℝ) < δ * p) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : Lp F p (volume : Measure E), ∃ g : Lp F ∞ (volume : Measure E),
@@ -144,9 +155,10 @@ theorem exists_besselPotential_neg_eq_and_norm_le_of_finrank_lt_mul {δ : ℝ} {
   refine ⟨g, ?_, hgh.trans (mul_le_mul_of_nonneg_left hhf hC0)⟩
   rw [show -δ = -(δ - δ') + -δ' by ring, ← besselPotential_besselPotential_apply, hh, hg]
 
-/-- **The embedding `H^{s + δ, p} ⊆ H^{s, ∞}` for `δ p > n`.** For `1 < p < ∞` and `δ p > n`, where
-`n` is the dimension of `E`, every tempered distribution in `H^{s + δ, p}` lies in `H^{s, ∞}`. For
-`s = 0` this says that the elements of `H^{δ,p}` are `L^∞` functions. -/
+/-- *The embedding $`H^{s + \delta, p} \subseteq H^{s, \infty}` for $`\delta p > n`.* For
+$`1 < p < \infty` and $`\delta p > n`, where $`n` is the dimension of {lean}`E`, every tempered
+distribution in $`H^{s + \delta, p}` lies in $`H^{s, \infty}`. For $`s = 0` this says that the
+elements of $`H^{\delta,p}` are $`L^{\infty}` functions. -/
 theorem MemSobolev.of_add_of_finrank_lt_mul {δ s : ℝ} {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     (hp : 1 < p) (hδp : (finrank ℝ E : ℝ) < δ * p) {u : 𝓢'(E, F)}
     (hu : u.MemSobolev (s + δ) p) : u.MemSobolev s ∞ := by
@@ -162,10 +174,10 @@ namespace SchwartzMap
 
 open TemperedDistribution
 
-/-- **The sup bound `‖u‖_∞ ≤ C ‖J^s u‖_p` on Schwartz functions.** For `1 < p < ∞` and `s p > n`,
-where `n` is the dimension of `E`, there is a constant `C` such that every Schwartz function `u`
-satisfies `‖u‖_∞ ≤ C ‖J^s u‖_p`, with `J^s` the Fourier multiplier with symbol
-`(1 + ‖ξ‖ ^ 2) ^ (s / 2)`. -/
+/-- *The sup bound $`\|u\|_{\infty} \le C \|J^s u\|_p` on Schwartz functions.* For $`1 < p < \infty`
+and $`s p > n`, where $`n` is the dimension of {lean}`E`, there is a constant $`C` such that every
+Schwartz function $`u` satisfies $`\|u\|_{\infty} \le C \|J^s u\|_p`, with $`J^s` the Fourier
+multiplier with symbol $`(1 + \|\xi\|^2)^{s / 2}`. -/
 theorem exists_eLpNorm_top_le {s : ℝ} {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p)
     (hsp : (finrank ℝ E : ℝ) < s * p) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(E, F), eLpNorm u ∞ volume ≤

@@ -9,53 +9,61 @@ public import TauCeti.Analysis.Semigroups.Resolvent.Identity
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating a semigroup resolvent in the spectral parameter
 
-The Laplace-transform resolvent `R(lambda) x = ∫₀^∞ e^{-lambda t} S(t)x dt` of a C₀-semigroup
-`S` with growth bound `(omega, M)` is defined for `lambda > omega`, and it carries the proof
-`omega < lambda` as an argument; `StronglyContinuousSemigroup.resolventFun` packages it as an
-honest function of `lambda`, extended by the junk value `0` below the growth exponent.
+The Laplace-transform resolvent $`R(\lambda) x = \int_0^\infty e^{-\lambda t} S(t)x \, dt` of a
+C₀-semigroup $`S` with growth bound $`(\omega, M)` is defined for $`\lambda > \omega`, and it
+carries the proof $`\omega < \lambda` as an argument;
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.resolventFun)}`StronglyContinuousSemigroup.resolventFun`
+packages it as an honest function of $`\lambda`, extended by the junk value $`0` below the growth
+exponent.
 
 The resolvent identity then upgrades to a second-order expansion
 
-`R(mu) - R(lambda) + (mu - lambda) R(lambda)² = (mu - lambda)² R(lambda)² R(mu)`,
+$`R(\mu) - R(\lambda) + (\mu - \lambda) R(\lambda)^2 = (\mu - \lambda)^2 R(\lambda)^2 R(\mu)`,
 
-whose right-hand side is `O((mu - lambda)²)` because `‖R(mu)‖ ≤ M / (mu - omega)` stays bounded
-near `lambda`. Hence `lambda ↦ R(lambda)` is differentiable *in operator norm* with
+whose right-hand side is $`O((\mu - \lambda)^2)` because $`\|R(\mu)\| \le M / (\mu - \omega)` stays
+bounded near $`\lambda`. Hence $`\lambda \mapsto R(\lambda)` is differentiable _in operator norm_
+with
 
-`R'(lambda) = -R(lambda)²`,
+$`R'(\lambda) = -R(\lambda)^2`,
 
-and inductively `dᵏR(lambda)/dlambdaᵏ = (-1)ᵏ k! R(lambda)^{k+1}`; in particular the resolvent
-is smooth on `(omega, ∞)`.
+and inductively $`\frac{d^k R(\lambda)}{d\lambda^k} = (-1)^k k! \, R(\lambda)^{k+1}`; in particular
+the resolvent is smooth on $`(\omega, \infty)`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.hasDerivAt_resolventFun`:
-  `R'(lambda) = -R(lambda)²`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.hasDerivAt_resolventFun_pow`:
-  the derivative of `lambda ↦ R(lambda)ⁿ` is `-n R(lambda)ⁿ⁺¹`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.iteratedDeriv_resolventFun`:
-  `dᵏR(lambda)/dlambdaᵏ = (-1)ᵏ k! R(lambda)^{k+1}`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.contDiffOn_resolventFun`: the resolvent is
-  smooth on `(omega, ∞)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.hasDerivAt_resolventFun`:
+  $`R'(\lambda) = -R(\lambda)^2`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.hasDerivAt_resolventFun_pow`:
+  the derivative of $`\lambda \mapsto R(\lambda)^n` is $`-n R(\lambda)^{n+1}`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.iteratedDeriv_resolventFun`:
+  $`\frac{d^k R(\lambda)}{d\lambda^k} = (-1)^k k! \, R(\lambda)^{k+1}`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.contDiffOn_resolventFun`: the resolvent
+  is smooth on $`(\omega, \infty)`.
 
-The contraction case `(omega, M) = (0, 1)` is recorded as a corollary.
+The contraction case $`(\omega, M) = (0, 1)` is recorded as a corollary.
 
 ## Implementation notes
 
-Mathlib's `spectrum.hasDerivAt_resolvent_const_left` proves the same derivative formula for the
-resolvent of an element of a Banach algebra. It does not apply here: the generator of a
-C₀-semigroup need not be bounded (it is a densely defined operator on a subspace, and is
-bounded exactly for the uniformly continuous semigroups), so in general there is no algebra
-element `a` with `R(lambda) = resolvent a lambda`. The present proof therefore runs off the
-semigroup resolvent identity instead of off differentiability of `Ring.inverse`.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Algebra.GelfandFormula")}`spectrum.hasDerivAt_resolvent_const_left`
+proves the same derivative formula for the resolvent of an element of a Banach algebra. It does not
+apply here: the generator of a C₀-semigroup need not be bounded (it is a densely defined operator on
+a subspace, and is bounded exactly for the uniformly continuous semigroups), so in general there is
+no algebra element $`a` with $`R(\lambda) = \operatorname{resolvent}(a, \lambda)`. The present proof
+therefore runs off the semigroup resolvent identity instead of off differentiability of
+{name}`Ring.inverse`.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Theorem II.1.10 and
-Corollary IV.1.3; Pazy, *Semigroups of Linear Operators and Applications to PDE*, Chapter 1.
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Theorem II.1.10 and
+Corollary IV.1.3; Pazy, _Semigroups of Linear Operators and Applications to PDE_, Chapter 1.
 -/
 
 public section
@@ -75,7 +83,7 @@ variable (S : StronglyContinuousSemigroup X) {omega M : ℝ}
 /-! ## The first derivative -/
 
 /-- The second-order form of the resolvent identity: the remainder left by the candidate
-derivative `-R(lambda)²` is exactly `(mu - lambda)² R(lambda)² R(mu)`. -/
+derivative $`-R(\lambda)^2` is exactly $`(\mu - \lambda)^2 R(\lambda)^2 R(\mu)`. -/
 private theorem resolventFun_second_order_eq (hb : S.HasGrowthBound omega M) {lambda mu : ℝ}
     (hl : omega < lambda) (hm : omega < mu) :
     S.resolventFun hb mu - S.resolventFun hb lambda
@@ -113,10 +121,10 @@ private theorem norm_resolventFun_second_order_le (hb : S.HasGrowthBound omega M
     abs_of_nonneg (sq_nonneg _)]
   exact mul_le_mul_of_nonneg_left hnorm (sq_nonneg _)
 
-/-- **The resolvent is differentiable in the spectral parameter**, with derivative `-R(lambda)²`
+/-- *The resolvent is differentiable in the spectral parameter*, with derivative $`-R(\lambda)^2`
 taken in the operator norm. This is the semigroup analogue of Mathlib's
-`spectrum.hasDerivAt_resolvent_const_left`, proved from the resolvent identity because the
-generator need not be a bounded operator. -/
+{name (scope := "Mathlib.Analysis.Normed.Algebra.GelfandFormula")}`spectrum.hasDerivAt_resolvent_const_left`,
+proved from the resolvent identity because the generator need not be a bounded operator. -/
 theorem hasDerivAt_resolventFun (hb : S.HasGrowthBound omega M) {lambda : ℝ}
     (hl : omega < lambda) :
     HasDerivAt (S.resolventFun hb) (-(S.resolventFun hb lambda ^ 2)) lambda := by
@@ -153,7 +161,7 @@ theorem hasDerivAt_resolventFun (hb : S.HasGrowthBound omega M) {lambda : ℝ}
     _ = c * |mu - lambda| := by rw [div_mul_cancel₀ _ hCpos.ne']; ring
 
 /-- The derivative of the resolvent in the spectral parameter. At and below the growth exponent
-both sides vanish: `resolventFun` is identically `0` on `(-∞, omega]`. -/
+both sides vanish: {name}`resolventFun` is identically $`0` on $`(-\infty, \omega]`. -/
 theorem deriv_resolventFun (hb : S.HasGrowthBound omega M) {lambda : ℝ} :
     deriv (S.resolventFun hb) lambda = -(S.resolventFun hb lambda ^ 2) := by
   rcases lt_or_ge omega lambda with hl | hl
@@ -171,7 +179,7 @@ theorem differentiableOn_resolventFun (hb : S.HasGrowthBound omega M) :
 
 /-! ## Higher derivatives -/
 
-/-- The derivative of `lambda ↦ R(lambda)ⁿ` is `-n R(lambda)ⁿ⁺¹`. -/
+/-- The derivative of $`\lambda \mapsto R(\lambda)^n` is $`-n R(\lambda)^{n+1}`. -/
 theorem hasDerivAt_resolventFun_pow (hb : S.HasGrowthBound omega M) {lambda : ℝ}
     (hl : omega < lambda) (n : ℕ) :
     HasDerivAt (fun l => S.resolventFun hb l ^ n)
@@ -192,9 +200,9 @@ theorem hasDerivAt_resolventFun_pow (hb : S.HasGrowthBound omega M) {lambda : �
         rw [mul_neg, neg_mul, ← pow_add, ← pow_add, hexp]
       rw [Finset.sum_congr rfl hterm, Finset.sum_const, Finset.card_range, smul_neg]
 
-/-- **The iterated derivative of the resolvent**:
-`dⁿR(lambda)/dlambdaⁿ = (-1)ⁿ n! R(lambda)ⁿ⁺¹`. At and below the growth exponent both sides vanish:
-`resolventFun` is identically `0` on `(-∞, omega]`. -/
+/-- *The iterated derivative of the resolvent*:
+$`\frac{d^n R(\lambda)}{d\lambda^n} = (-1)^n n! \, R(\lambda)^{n+1}`. At and below the growth
+exponent both sides vanish: {name}`resolventFun` is identically $`0` on $`(-\infty, \omega]`. -/
 theorem iteratedDeriv_resolventFun (hb : S.HasGrowthBound omega M) (n : ℕ) {lambda : ℝ} :
     iteratedDeriv n (S.resolventFun hb) lambda
       = ((-1 : ℝ) ^ n * n !) • S.resolventFun hb lambda ^ (n + 1) := by
@@ -242,21 +250,21 @@ namespace ContractionSemigroup
 
 variable (S : ContractionSemigroup X)
 
-/-- The derivative of the contraction resolvent is `-R(lambda)²`. -/
+/-- The derivative of the contraction resolvent is $`-R(\lambda)^2`. -/
 theorem hasDerivAt_resolventFun {lambda : ℝ} (h : 0 < lambda) :
     HasDerivAt S.resolventFun (-(S.resolventFun lambda ^ 2)) lambda := by
   rw [S.resolventFun_eq]
   exact S.toStronglyContinuousSemigroup.hasDerivAt_resolventFun S.hasGrowthBound h
 
-/-- The iterated derivative of the contraction resolvent. For `lambda ≤ 0` both sides vanish:
-`resolventFun` is identically `0` on `(-∞, 0]`. -/
+/-- The iterated derivative of the contraction resolvent. For {lean}`lambda ≤ 0` both sides vanish:
+{name}`resolventFun` is identically $`0` on $`(-\infty, 0]`. -/
 theorem iteratedDeriv_resolventFun (n : ℕ) {lambda : ℝ} :
     iteratedDeriv n S.resolventFun lambda
       = ((-1 : ℝ) ^ n * n !) • S.resolventFun lambda ^ (n + 1) := by
   rw [S.resolventFun_eq]
   exact S.toStronglyContinuousSemigroup.iteratedDeriv_resolventFun S.hasGrowthBound n
 
-/-- The contraction resolvent is smooth on `(0, ∞)`. -/
+/-- The contraction resolvent is smooth on $`(0, \infty)`. -/
 theorem contDiffOn_resolventFun : ContDiffOn ℝ ∞ S.resolventFun (Set.Ioi 0) := by
   rw [S.resolventFun_eq]
   exact S.toStronglyContinuousSemigroup.contDiffOn_resolventFun S.hasGrowthBound

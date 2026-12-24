@@ -13,54 +13,62 @@ import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.Fourier.LpSpace.Modulation
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators gaining every Sobolev order have smooth kernels
 
-Let `E` be a finite-dimensional real inner product space and `T` a linear operator on the complex
-Schwartz functions on `E` that gains every Sobolev order: for every real `s` there is a constant
-`C` with
+Let $`E` be a finite-dimensional real inner product space and $`T` a linear operator on the complex
+Schwartz functions on $`E` that gains every Sobolev order: for every real $`s` there is a constant
+$`C` with
 
-`‖T u‖_{H^s} ≤ C ‖u‖_{H^{-s}}`.
+$`\|T u\|_{H^s} \le C \|u\|_{H^{-s}}`.
 
-Then `T` is the integral operator of a smooth kernel: there is a `C^∞` function `K` on `E × E` with
-`T u (x) = ∫ K(x, y) u(y) dy` for every Schwartz function `u` and every `x`
-(`LinearMap.exists_contDiff_apply_eq_integral_of_forall_norm_le`). This is the regularity half of
-the description of the operators of order `-∞`: an operator that maps `H^{-s}` to `H^s` for every
-`s` has a smooth Schwartz kernel. It is how one shows that an operator known only through Sobolev
-estimates, such as the difference between a spectral power of an elliptic operator and the
-quantization of an asymptotic expansion of its symbol, is smoothing.
+Then $`T` is the integral operator of a smooth kernel: there is a $`C^{\infty}` function $`K` on
+$`E \times E` with $`T u(x) = \int K(x, y) u(y) \, dy` for every Schwartz function $`u` and every
+$`x` ({forward}`LinearMap.exists_contDiff_apply_eq_integral_of_forall_norm_le`). This is the
+regularity half of the description of the operators of order $`-\infty`: an operator that maps
+$`H^{-s}` to $`H^s` for every $`s` has a smooth Schwartz kernel. It is how one shows that an
+operator known only through Sobolev estimates, such as the difference between a spectral power of an
+elliptic operator and the quantization of an asymptotic expansion of its symbol, is smoothing.
 
 ## The argument
 
-Fix `s > dim E / 2` and write `⟨ζ⟩ = (1 + ‖ζ‖²) ^ (1/2)`. The `L²` function
-`m_y(ζ) = 𝐞 (-⟪ζ, y⟫) ⟨ζ⟩ ^ (-s)` is the weighted Fourier transform `⟨ζ⟩ ^ (-s) 𝓕 δ_y` of the point
-mass at `y`, an element of `H^{-s}`. Through the Fourier transform, which carries `H^r`
-isometrically onto `L²` with the weight `⟨ζ⟩ ^ r`, the estimate makes `T` a bounded operator `A`
-on `L²` with
-`A (⟨ζ⟩ ^ (-s) 𝓕 u) = ⟨ζ⟩ ^ s 𝓕 (T u)`. Two identities follow from Fourier inversion: for a
-Schwartz function `φ`, `φ x = ⟪m_x, ⟨ζ⟩ ^ s 𝓕 φ⟫`, and `⟨ζ⟩ ^ (-s) 𝓕 u` is the Bochner integral
-`∫ u(y) m_y dy` in `L²`. Hence
+Fix $`s > \dim E / 2` and write $`\langle\zeta\rangle = (1 + \|\zeta\|^2)^{1/2}`. The $`L^2`
+function
+$`m_y(\zeta) = \mathbf{e}(-\langle\!\langle \zeta, y \rangle\!\rangle) \langle\zeta\rangle^{-s}` is
+the weighted Fourier transform $`\langle\zeta\rangle^{-s} \mathcal{F} \delta_y` of the point mass at
+$`y`, an element of $`H^{-s}`. Through the Fourier transform, which carries $`H^r` isometrically
+onto $`L^2` with the weight $`\langle\zeta\rangle^r`, the estimate makes $`T` a bounded operator
+$`A` on $`L^2` with
+$`A (\langle\zeta\rangle^{-s} \mathcal{F} u) = \langle\zeta\rangle^s \mathcal{F} (T u)`. Two
+identities follow from Fourier inversion: for a Schwartz function $`\varphi`,
+$`\varphi(x) = \langle\!\langle m_x, \langle\zeta\rangle^s \mathcal{F} \varphi \rangle\!\rangle`,
+and $`\langle\zeta\rangle^{-s} \mathcal{F} u` is the Bochner integral $`\int u(y) m_y \, dy` in
+$`L^2`. Hence
 
-`T u (x) = ⟪m_x, A (∫ u(y) m_y dy)⟫ = ∫ ⟪m_x, A m_y⟫ u(y) dy`,
+$`T u(x) = \langle\!\langle m_x, A (\int u(y) m_y \, dy) \rangle\!\rangle = \int \langle\!\langle m_x, A m_y \rangle\!\rangle u(y) \, dy`,
 
-and `K(x, y) = ⟪m_x, A m_y⟫` is the kernel. The family `y ↦ m_y` is `C^j` in `L²` as soon as
-`2 (s - j) > dim E`, because `ζ ↦ ‖ζ‖ ^ k ⟨ζ⟩ ^ (-s)` is square integrable for `k ≤ j`
-(`MeasureTheory.Lp.contDiff_of_ae_eq_fourierChar_inner_smul`), so `K` is `C^j`. The kernels
-obtained from the different orders `s` induce the same operator, hence agree
-(`IsOpen.eqOn_of_integral_clm_apply_eq`), and the kernel is `C^∞`.
+and $`K(x, y) = \langle\!\langle m_x, A m_y \rangle\!\rangle` is the kernel. The family
+$`y \mapsto m_y` is $`C^j` in $`L^2` as soon as $`2 (s - j) > \dim E`, because
+$`\zeta \mapsto \|\zeta\|^k \langle\zeta\rangle^{-s}` is square integrable for $`k \le j`
+({name}`MeasureTheory.Lp.contDiff_of_ae_eq_fourierChar_inner_smul`), so $`K` is $`C^j`. The kernels
+obtained from the different orders $`s` induce the same operator, hence agree
+({name}`IsOpen.eqOn_of_integral_clm_apply_eq`), and the kernel is $`C^{\infty}`.
 
 ## Main results
 
-* `LinearMap.exists_contDiff_apply_eq_integral_of_forall_norm_le`: an operator on Schwartz functions
-  that gains every Sobolev order is the integral operator of a smooth kernel.
+* {forward}`LinearMap.exists_contDiff_apply_eq_integral_of_forall_norm_le`: an operator on Schwartz
+  functions that gains every Sobolev order is the integral operator of a smooth kernel.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Springer, §5.2
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Springer, §5.2
   (operators with smooth kernels).
-* M. E. Taylor, *Pseudodifferential Operators*, Princeton University Press, 1981, Chapter II, §2
-  (operators of order `-∞`).
+* M. E. Taylor, _Pseudodifferential Operators_, Princeton University Press, 1981, Chapter II, §2
+  (operators of order $`-\infty`).
 -/
 
 public section
@@ -73,9 +81,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace LinearMap
 
-/-! ### The point masses in `H^{-s}`, on the Fourier side -/
+/-! ### The point masses in $`H^{-s}`, on the Fourier side -/
 
-/-- The weight `⟨ζ⟩ ^ (-s) = (1 + ‖ζ‖²) ^ (-s / 2)`, with complex values. -/
+/-- The weight $`\langle\zeta\rangle^{-s} = (1 + \|\zeta\|^2)^{-s / 2}`, with complex values. -/
 private noncomputable def weight (s : ℝ) (ζ : E) : ℂ := (((1 + ‖ζ‖ ^ 2) ^ (-s / 2) : ℝ) : ℂ)
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
@@ -83,7 +91,8 @@ private theorem continuous_weight (s : ℝ) : Continuous (weight s : E → ℂ) 
   Complex.continuous_ofReal.comp ((by fun_prop : Continuous fun ζ : E ↦ 1 + ‖ζ‖ ^ 2).rpow_const
     fun ζ ↦ Or.inl (by positivity))
 
-/-- The moments `‖ζ‖ ^ k ⟨ζ⟩ ^ (-s)` of the weight are square integrable for `2 (s - k) > dim E`. -/
+/-- The moments $`\|\zeta\|^k \langle\zeta\rangle^{-s}` of the weight are square integrable for
+$`2 (s - k) > \dim E`. -/
 private theorem memLp_weight_moment {s : ℝ} {k : ℕ}
     (hk : (Module.finrank ℝ E : ℝ) < 2 * (s - k)) :
     MemLp (fun ζ : E ↦ ‖ζ‖ ^ k • weight s ζ) 2 volume := by
@@ -97,13 +106,14 @@ private theorem memLp_weight_moment {s : ℝ} {k : ℕ}
     (.of_forall fun ζ ↦ ?_)
   simp [weight, mul_comm]
 
-/-- The weight `⟨ζ⟩ ^ (-s)` is square integrable for `2 s > dim E`. -/
+/-- The weight $`\langle\zeta\rangle^{-s}` is square integrable for $`2 s > \dim E`. -/
 private theorem memLp_weight {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) < 2 * s) :
     MemLp (weight s : E → ℂ) 2 volume := by
   simpa using memLp_weight_moment (k := 0) (by simpa using hs)
 
-/-- The element `ζ ↦ 𝐞 ⟪ζ, y⟫ ⟨ζ⟩ ^ (-s)` of `L²`; for `y = -x` it is the weighted Fourier
-transform of the point mass at `x`. -/
+/-- The element
+$`\zeta \mapsto \mathbf{e}(\langle\!\langle \zeta, y \rangle\!\rangle) \langle\zeta\rangle^{-s}` of
+$`L^2`; for $`y = -x` it is the weighted Fourier transform of the point mass at $`x`. -/
 private noncomputable def planeWave {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) < 2 * s) (y : E) :
     Lp ℂ 2 (volume : Measure E) :=
   MemLp.toLp (fun ζ ↦ (𝐞 ⟪ζ, y⟫ : ℂ) • weight s ζ)
@@ -113,7 +123,7 @@ private theorem planeWave_ae {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) < 2 * 
     planeWave hs y =ᵐ[volume] fun ζ ↦ (𝐞 ⟪ζ, y⟫ : ℂ) • weight s ζ :=
   MemLp.coeFn_toLp _
 
-/-- The family `planeWave` is `C^j` for `2 (s - j) > dim E`. -/
+/-- The family {name}`planeWave` is $`C^j` for $`2 (s - j) > \dim E`. -/
 private theorem contDiff_planeWave {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) < 2 * s) {j : ℕ}
     (hj : (Module.finrank ℝ E : ℝ) < 2 * (s - j)) : ContDiff ℝ j (planeWave hs) :=
   Lp.contDiff_of_ae_eq_fourierChar_inner_smul
@@ -128,8 +138,9 @@ private theorem norm_planeWave {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) < 2 
   filter_upwards [planeWave_ae hs y, (memLp_weight hs).coeFn_toLp] with ζ h1 h2
   rw [h1, h2, norm_smul, Circle.norm_coe, one_mul]
 
-/-- **Point evaluation on the Fourier side.** A Schwartz function `φ` takes at `x` the value
-`⟪m_x, ⟨ζ⟩ ^ s 𝓕 φ⟫`, by Fourier inversion. -/
+/-- *Point evaluation on the Fourier side.* A Schwartz function {lean}`φ` takes at {lean}`x` the
+value $`\langle\!\langle m_x, \langle\zeta\rangle^s \mathcal{F} \varphi \rangle\!\rangle`, by
+Fourier inversion. -/
 private theorem apply_eq_inner {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) < 2 * s) (φ : 𝓢(E, ℂ))
     (x : E) :
     φ x = ⟪planeWave hs (-x), 𝓕 (SchwartzMap.toBesselPotentialSpaceCLM s 2 φ).toLp⟫_ℂ := by
@@ -162,8 +173,9 @@ private theorem integrable_smul_planeWave {s : ℝ} (hs : (Module.finrank ℝ E 
     ((continuous_planeWave hs).comp continuous_neg).aestronglyMeasurable
     ‖(memLp_weight hs).toLp _‖ (.of_forall fun y ↦ (norm_planeWave hs (-y)).le))
 
-/-- **A Schwartz function as a superposition of point masses.** The weighted Fourier transform
-`⟨ζ⟩ ^ (-s) 𝓕 u` of a Schwartz function `u` is the Bochner integral `∫ u(y) m_y dy` in `L²`. -/
+/-- *A Schwartz function as a superposition of point masses.* The weighted Fourier transform
+$`\langle\zeta\rangle^{-s} \mathcal{F} u` of a Schwartz function {lean}`u` is the Bochner integral
+$`\int u(y) m_y \, dy` in $`L^2`. -/
 private theorem fourier_toLp_eq_integral {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) < 2 * s)
     (u : 𝓢(E, ℂ)) :
     𝓕 (SchwartzMap.toBesselPotentialSpaceCLM (-s) 2 u).toLp = ∫ y, u y • planeWave hs (-y) := by
@@ -205,7 +217,8 @@ private theorem fourier_toLp_eq_integral {s : ℝ} (hs : (Module.finrank ℝ E :
   simp only [hG, weight, Circle.smul_def, smul_eq_mul, inner_neg_right, real_inner_comm y ζ]
   ring
 
-/-- The map `u ↦ ⟨ζ⟩ ^ s 𝓕 u`, an isometry from the `H^s` norm to `L²`. -/
+/-- The map $`u \mapsto \langle\zeta\rangle^s \mathcal{F} u`, an isometry from the $`H^s` norm to
+$`L^2`. -/
 private noncomputable def fourierBessel (s : ℝ) : 𝓢(E, ℂ) →ₗ[ℂ] Lp ℂ 2 (volume : Measure E) :=
   (Lp.fourierTransformₗᵢ E ℂ).toLinearIsometry.toLinearMap ∘ₗ
     (BesselPotentialSpace.toLpₗᵢ E ℂ s 2).toLinearIsometry.toLinearMap ∘ₗ
@@ -230,9 +243,10 @@ private theorem denseRange_fourierBessel (s : ℝ) :
 
 /-! ### The kernel -/
 
-/-- **A kernel of finite regularity.** If `T` maps `H^{-s}` to `H^s` for one `s > dim E / 2`, then
-`T` is the integral operator of the `C^j` kernel `K(x, y) = ⟪m_x, A m_y⟫` for every `j` with
-`2 (s - j) > dim E`. -/
+/-- *A kernel of finite regularity.* If {lean}`T` maps $`H^{-s}` to $`H^s` for one
+$`s > \dim E / 2`, then {lean}`T` is the integral operator of the $`C^j` kernel
+$`K(x, y) = \langle\!\langle m_x, A m_y \rangle\!\rangle` for every {lean}`j` with
+$`2 (s - j) > \dim E`. -/
 private theorem exists_kernel (T : 𝓢(E, ℂ) →ₗ[ℂ] 𝓢(E, ℂ)) {s C : ℝ}
     (hs : (Module.finrank ℝ E : ℝ) < 2 * s)
     (hC : ∀ u, ‖SchwartzMap.toBesselPotentialSpaceCLM s 2 (T u)‖ ≤
@@ -256,11 +270,11 @@ private theorem exists_kernel (T : 𝓢(E, ℂ) →ₗ[ℂ] 𝓢(E, ℂ)) {s C :
   rw [← h]
   exact integral_congr_ae (.of_forall fun y ↦ mul_comm _ _)
 
-/-- **Operators gaining every Sobolev order have smooth kernels.** Let `T` be a linear operator on
-the complex Schwartz functions on a finite-dimensional real inner product space `E` such that for
-every real `s` there is a constant `C` with `‖T u‖_{H^s} ≤ C ‖u‖_{H^{-s}}`. Then there is a `C^∞`
-function `K` on `E × E` with `T u (x) = ∫ K(x, y) u(y) dy` for every Schwartz function `u` and every
-`x`. -/
+/-- *Operators gaining every Sobolev order have smooth kernels.* Let {lean}`T` be a linear operator
+on the complex Schwartz functions on a finite-dimensional real inner product space {lean}`E` such
+that for every real $`s` there is a constant $`C` with $`\|T u\|_{H^s} \le C \|u\|_{H^{-s}}`. Then
+there is a $`C^{\infty}` function $`K` on $`E \times E` with $`T u(x) = \int K(x, y) u(y) \, dy` for
+every Schwartz function $`u` and every $`x`. -/
 theorem exists_contDiff_apply_eq_integral_of_forall_norm_le (T : 𝓢(E, ℂ) →ₗ[ℂ] 𝓢(E, ℂ))
     (hT : ∀ s : ℝ, ∃ C, ∀ u, ‖SchwartzMap.toBesselPotentialSpaceCLM s 2 (T u)‖ ≤
       C * ‖SchwartzMap.toBesselPotentialSpaceCLM (-s) 2 u‖) :

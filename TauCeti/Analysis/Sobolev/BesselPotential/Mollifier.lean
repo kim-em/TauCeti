@@ -15,79 +15,93 @@ import TauCeti.Analysis.Normed.Operator.Compact.StrongConvergence
 import TauCeti.Analysis.Sobolev.BesselPotential.Friedrichs
 import TauCeti.Analysis.RCLike.NormSMul
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollifiers between Bessel-potential spaces and the Bona–Smith bounds
 
-Let `θ` be a scalar Schwartz function on a finite-dimensional real inner product space `E` and
-`J_ε` the Fourier multiplier with symbol `θ(ε ξ)`, Mathlib's
-`TemperedDistribution.fourierMultiplierCLM F (fun ξ ↦ θ (ε • ξ))`. For `ε ≠ 0` the symbol decays
-faster than every power of `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`, so `J_ε` maps every `Hˢ` into every
-`Hʳ`; this file bundles it as a bounded operator `Hˢ(E, F) → Hʳ(E, F)`
-(`BesselPotentialSpace.mollifierCLM θ ε r s`), which acts on the underlying tempered distributions
-by `J_ε` (`BesselPotentialSpace.toDistr_mollifierCLM`), so the operators of different orders agree
-as distributions. On the weighted Fourier transforms `⟨ξ⟩ ^ s û` of `u ∈ Hˢ` it multiplies by
-`θ(ε ξ) ⟨ξ⟩ ^ (r - s)` (`BesselPotentialSpace.mollifierSymbol`).
+Let $`\theta` be a scalar Schwartz function on a finite-dimensional real inner product space $`E`
+and $`J_{\varepsilon}` the Fourier multiplier with symbol $`\theta(\varepsilon \xi)`, Mathlib's
+$`\operatorname{fourierMultiplierCLM}(F, \xi \mapsto \theta(\varepsilon \xi))`. For
+$`\varepsilon \ne 0` the symbol decays faster than every power of
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`, so $`J_{\varepsilon}` maps every $`H^s` into every
+$`H^r`; this file bundles it as a bounded operator $`H^s(E, F) \to H^r(E, F)`
+($`\operatorname{mollifierCLM}(\theta, \varepsilon, r, s)`), which acts on the underlying tempered
+distributions by $`J_{\varepsilon}` ({forward}`BesselPotentialSpace.toDistr_mollifierCLM`), so the
+operators of different orders agree as distributions. On the weighted Fourier transforms
+$`\langle\xi\rangle^{s} \hat{u}` of $`u \in H^s` it multiplies by
+$`\theta(\varepsilon \xi) \langle\xi\rangle^{r - s}`
+({forward}`BesselPotentialSpace.mollifierSymbol`).
 
-For `ε > 0` and `j ≥ 0` it proves the bounds of Bona and Smith on these mollifiers:
+For $`\varepsilon > 0` and $`j \ge 0` it proves the bounds of Bona and Smith on these mollifiers:
 
-* **Smoothing.** For `ε ≤ 1`, `‖J_ε u‖_{s+j} ≤ C ε ^ (-j) ‖u‖_s` whenever `⟨η⟩ ^ j ‖θ η‖ ≤ C`
-  for all `η` (`BesselPotentialSpace.norm_mollifierCLM_apply_le`), because
-  `ε ^ j ⟨ξ⟩ ^ j ≤ ⟨ε ξ⟩ ^ j`.
-* **Approximation.** If `θ = 1` on the ball of radius `c` and `‖θ - 1‖ ≤ D`, then
-  `‖J_ε u - u‖_{s-j} ≤ D (ε / c) ^ j ‖u‖_s`
-  (`BesselPotentialSpace.norm_mollifierCLM_sub_inclusion_le`). On the Fourier side `J_ε - 1`
-  multiplies by `(θ(ε ξ) - 1) ⟨ξ⟩ ^ (-j)`
-  (`BesselPotentialSpace.coeFn_fourier_toLp_mollifierCLM_sub_inclusion`), and `θ(ε ξ) - 1`
-  vanishes unless `‖ξ‖ ≥ c / ε`, where `⟨ξ⟩ ^ (-j) ≤ (ε / c) ^ j`.
-* **The little-o bounds.** For each `u ∈ Hˢ`, `ε ^ j ‖J_ε u‖_{s+j} → 0` for `j > 0`
-  (`BesselPotentialSpace.tendsto_rpow_mul_norm_mollifierCLM`), and if `θ = 1` near `0`,
-  `ε ^ (-j) ‖J_ε u - u‖_{s-j} → 0`
-  (`BesselPotentialSpace.tendsto_rpow_neg_mul_norm_mollifierCLM_sub`) as `ε → 0⁺`. For `j = 0`
-  the latter is the convergence `J_ε u → u` in `Hˢ`. Both limits are uniform for `u` in a compact
-  subset of `Hˢ`
-  (`BesselPotentialSpace.tendstoUniformlyOn_rpow_mul_norm_mollifierCLM`,
-  `BesselPotentialSpace.tendstoUniformlyOn_rpow_neg_mul_norm_mollifierCLM_sub`). They are not
-  uniform on bounded sets: the factor `ε ^ j ⟨ξ⟩ ^ j θ(ε ξ)` is not small at `‖ξ‖ ≈ 1 / ε`.
+* *Smoothing.* For $`\varepsilon \le 1`,
+  $`\|J_{\varepsilon} u\|_{s+j} \le C \varepsilon^{-j} \|u\|_s` whenever
+  $`\langle\eta\rangle^j \|\theta \eta\| \le C` for all $`\eta`
+  ({forward}`BesselPotentialSpace.norm_mollifierCLM_apply_le`), because
+  $`\varepsilon^j \langle\xi\rangle^j \le \langle\varepsilon \xi\rangle^j`.
+* *Approximation.* If $`\theta = 1` on the ball of radius $`c` and $`\|\theta - 1\| \le D`, then
+  $`\|J_{\varepsilon} u - u\|_{s-j} \le D (\varepsilon / c)^j \|u\|_s`
+  ({forward}`BesselPotentialSpace.norm_mollifierCLM_sub_inclusion_le`). On the Fourier side
+  $`J_{\varepsilon} - 1` multiplies by $`(\theta(\varepsilon \xi) - 1) \langle\xi\rangle^{-j}`
+  ({forward}`BesselPotentialSpace.coeFn_fourier_toLp_mollifierCLM_sub_inclusion`), and
+  $`\theta(\varepsilon \xi) - 1` vanishes unless $`\|\xi\| \ge c / \varepsilon`, where
+  $`\langle\xi\rangle^{-j} \le (\varepsilon / c)^j`.
+* *The little-o bounds.* For each $`u \in H^s`, $`\varepsilon^j \|J_{\varepsilon} u\|_{s+j} \to 0`
+  for $`j > 0` ({forward}`BesselPotentialSpace.tendsto_rpow_mul_norm_mollifierCLM`), and if
+  $`\theta = 1` near $`0`, $`\varepsilon^{-j} \|J_{\varepsilon} u - u\|_{s-j} \to 0`
+  ({forward}`BesselPotentialSpace.tendsto_rpow_neg_mul_norm_mollifierCLM_sub`) as
+  $`\varepsilon \to 0^+`. For $`j = 0` the latter is the convergence $`J_{\varepsilon} u \to u` in
+  $`H^s`. Both limits are uniform for $`u` in a compact subset of $`H^s`
+  ({forward}`BesselPotentialSpace.tendstoUniformlyOn_rpow_mul_norm_mollifierCLM`,
+  {forward}`BesselPotentialSpace.tendstoUniformlyOn_rpow_neg_mul_norm_mollifierCLM_sub`). They are
+  not uniform on bounded sets: the factor
+  $`\varepsilon^j \langle\xi\rangle^j \theta(\varepsilon \xi)` is not small at
+  $`\|\xi\| \approx 1 / \varepsilon`.
 
 The little-o limits are dominated convergence on the Fourier side
-(`BesselPotentialSpace.tendsto_norm_of_coeFn_fourier_toLp`): the rescaled symbols are bounded
-uniformly in `ε ∈ (0, 1]` by the constants of the first two bounds and tend to `0` pointwise.
-Uniformity on compact sets follows since a uniformly bounded family of operators converging
-strongly to `0` converges uniformly on compact sets
-(`ContinuousLinearMap.tendstoUniformlyOn_norm_apply_of_isCompact`).
+({name}`BesselPotentialSpace.tendsto_norm_of_coeFn_fourier_toLp`): the rescaled symbols are bounded
+uniformly in $`\varepsilon \in (0, 1]` by the constants of the first two bounds and tend to $`0`
+pointwise. Uniformity on compact sets follows since a uniformly bounded family of operators
+converging strongly to $`0` converges uniformly on compact sets
+({name}`ContinuousLinearMap.tendstoUniformlyOn_norm_apply_of_isCompact`).
 
 These are the estimates of the Bona–Smith method for continuous dependence of solutions of
-quasilinear evolution equations on their data: one solves with the mollified data `J_ε u₀`,
-which lie in `H^{s+1}` with norm `O(ε⁻¹)`, and compares the solutions for two values of `ε` in
-`L²`, where the data differ by `o(ε ^ s)`.
+quasilinear evolution equations on their data: one solves with the mollified data
+$`J_{\varepsilon} u_0`, which lie in $`H^{s+1}` with norm $`O(\varepsilon^{-1})`, and compares the
+solutions for two values of $`\varepsilon` in $`L^2`, where the data differ by $`o(\varepsilon^s)`.
 
 The mollifiers also have the structure the Bona–Smith method uses:
 
-* `J_ε` commutes with directional derivatives
-  (`BesselPotentialSpace.lineDerivCLM_mollifierCLM`) and with the Bessel potentials
-  (`BesselPotentialSpace.besselPotentialCLM_mollifierCLM`).
-* For real-valued `θ` it is self-adjoint on every `Hˢ`, in particular on `L² = H⁰`
-  (`BesselPotentialSpace.inner_mollifierCLM_left`); if `θ (-η) = conj (θ η)`, for instance for
-  real even `θ`, it commutes with conjugation of the values, so it preserves real fields
-  (`BesselPotentialSpace.mollifierCLM_conjPostcomp`).
-* `‖J_ε u‖_r ≤ ‖θ‖_∞ ‖u‖_s` for `r ≤ s`, uniformly in `ε`
-  (`BesselPotentialSpace.norm_mollifierCLM_apply_le_of_le`), and if only `θ 0 = 1`,
-  `J_ε u → u` in `Hˢ` as `ε → 0`, `ε ≠ 0` (`BesselPotentialSpace.tendsto_mollifierCLM_self`).
-* If `θ = 1` on the closed ball of radius `c` and `û` vanishes outside the ball of radius `N`,
-  then `J_ε u = u` once `|ε| N ≤ c`
-  (`BesselPotentialSpace.mollifierCLM_eq_self_of_truncationCLM_eq`).
+* $`J_{\varepsilon}` commutes with directional derivatives
+  ({forward}`BesselPotentialSpace.lineDerivCLM_mollifierCLM`) and with the Bessel potentials
+  ({forward}`BesselPotentialSpace.besselPotentialCLM_mollifierCLM`).
+* For real-valued $`\theta` it is self-adjoint on every $`H^s`, in particular on $`L^2 = H^0`
+  ({forward}`BesselPotentialSpace.inner_mollifierCLM_left`); if
+  $`\theta(-\eta) = \operatorname{conj}(\theta(\eta))`, for instance for real even $`\theta`, it
+  commutes with conjugation of the values, so it preserves real fields
+  ({forward}`BesselPotentialSpace.mollifierCLM_conjPostcomp`).
+* $`\|J_{\varepsilon} u\|_r \le \|\theta\|_{\infty} \|u\|_s` for $`r \le s`, uniformly in
+  $`\varepsilon` ({forward}`BesselPotentialSpace.norm_mollifierCLM_apply_le_of_le`), and if only
+  $`\theta 0 = 1`, $`J_{\varepsilon} u \to u` in $`H^s` as $`\varepsilon \to 0`,
+  $`\varepsilon \ne 0` ({forward}`BesselPotentialSpace.tendsto_mollifierCLM_self`).
+* If $`\theta = 1` on the closed ball of radius $`c` and {forward_lean}`û` vanishes outside the ball
+  of radius $`N`, then $`J_{\varepsilon} u = u` once $`|\varepsilon| N \le c`
+  ({forward}`BesselPotentialSpace.mollifierCLM_eq_self_of_truncationCLM_eq`).
 
 The smoothing and approximation bounds and their little-o forms need neither radial symmetry nor
-real values of `θ`, and among them only the approximation statements need `θ = 1` near `0`. The
-structure results state the conditions on `θ` they need: real values for self-adjointness,
-`θ (-η) = conj (θ η)` for the commutation with conjugation, `θ 0 = 1` for `J_ε u → u`, and `θ = 1`
-on a closed ball for `J_ε u = u`. For `ε = 0` the symbol `θ 0` need not map `Hˢ` into
-`Hʳ`, and `mollifierCLM θ 0 r s` is the junk value `0`.
+real values of $`\theta`, and among them only the approximation statements need $`\theta = 1` near
+$`0`. The structure results state the conditions on $`\theta` they need: real values for
+self-adjointness, $`\theta(-\eta) = \operatorname{conj}(\theta(\eta))` for the commutation with
+conjugation, $`\theta 0 = 1` for $`J_{\varepsilon} u \to u`, and $`\theta = 1` on a closed ball for
+$`J_{\varepsilon} u = u`. For $`\varepsilon = 0` the symbol $`\theta 0` need not map $`H^s` into
+$`H^r`, and $`\operatorname{mollifierCLM}(\theta, 0, r, s)` is the junk value $`0`.
 
 ## References
 
-* J. L. Bona and R. Smith, *The initial-value problem for the Korteweg–de Vries equation*,
+* J. L. Bona and R. Smith, _The initial-value problem for the Korteweg–de Vries equation_,
   Philos. Trans. Roy. Soc. London Ser. A 278 (1975), 555–601, Lemma 5.
 -/
 
@@ -107,13 +121,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 /-! ### The mollifier symbols -/
 
-/-- The symbol `θ(ε ξ) ⟨ξ⟩ ^ a` of the mollifier `J_ε : Hˢ → H^{s+a}` on the weighted Fourier
-transforms, where `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`. -/
+/-- The symbol $`\theta(\varepsilon \xi) \langle\xi\rangle^a` of the mollifier
+$`J_{\varepsilon} : H^s \to H^{s+a}` on the weighted Fourier transforms, where
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`. -/
 def mollifierSymbol (θ : 𝓢(E, ℂ)) (ε a : ℝ) (ξ : E) : ℂ :=
   θ (ε • ξ) * (((1 + ‖ξ‖ ^ 2) ^ (a / 2) : ℝ) : ℂ)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The value of the mollifier symbol: `θ(ε ξ) ⟨ξ⟩ ^ a`. -/
+/-- The value of the mollifier symbol: $`\theta(\varepsilon \xi) \langle\xi\rangle^a`. -/
 theorem mollifierSymbol_apply (θ : 𝓢(E, ℂ)) (ε a : ℝ) (ξ : E) :
     mollifierSymbol θ ε a ξ = θ (ε • ξ) * (((1 + ‖ξ‖ ^ 2) ^ (a / 2) : ℝ) : ℂ) :=
   (rfl)
@@ -126,7 +141,8 @@ theorem hasTemperateGrowth_mollifierSymbol (θ : 𝓢(E, ℂ)) (ε a : ℝ) :
   rw [funext (mollifierSymbol_apply θ ε a)]
   fun_prop
 
-/-- For `ε ≠ 0` the mollifier symbol `θ(ε ξ) ⟨ξ⟩ ^ a` is bounded, for every real `a`. -/
+/-- For $`\varepsilon \ne 0` the mollifier symbol $`\theta(\varepsilon \xi) \langle\xi\rangle^a` is
+bounded, for every real {lean}`a`. -/
 theorem memLp_mollifierSymbol (θ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (a : ℝ) :
     MemLp (mollifierSymbol θ ε a) ∞ volume := by
   -- The Schwartz function `θ` absorbs the weight `⟨ε⁻¹ η⟩ ^ a` at `η = ε ξ`.
@@ -141,30 +157,33 @@ theorem memLp_mollifierSymbol (θ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (a
     mul_comm]
   exact hC ξ
 
-/-- The mollifier symbol `θ(ε ξ) ⟨ξ⟩ ^ a` as an element of `L^∞`, for `ε ≠ 0`; the junk value `0`
-for `ε = 0`. -/
+/-- The mollifier symbol $`\theta(\varepsilon \xi) \langle\xi\rangle^a` as an element of
+$`L^{\infty}`, for $`\varepsilon \ne 0`; the junk value $`0` for $`\varepsilon = 0`. -/
 def mollifierSymbolLinfty (θ : 𝓢(E, ℂ)) (ε a : ℝ) : Lp ℂ ∞ (volume : Measure E) :=
   if hε : ε = 0 then 0 else (memLp_mollifierSymbol θ hε a).toLp _
 
-/-- For `ε ≠ 0`, the class `mollifierSymbolLinfty θ ε a` is represented by the symbol. -/
+/-- For $`\varepsilon \ne 0`, the class {lean}`mollifierSymbolLinfty θ ε a` is represented by the
+symbol. -/
 theorem coeFn_mollifierSymbolLinfty (θ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (a : ℝ) :
     mollifierSymbolLinfty θ ε a =ᵐ[volume] mollifierSymbol θ ε a := by
   simp only [mollifierSymbolLinfty, hε, ↓reduceDIte]
   exact (memLp_mollifierSymbol θ hε a).coeFn_toLp
 
-/-- For `ε = 0`, `mollifierSymbolLinfty θ 0 a` is the junk value `0`. -/
+/-- For $`\varepsilon = 0`, {lean}`mollifierSymbolLinfty θ 0 a` is the junk value $`0`. -/
 @[simp]
 theorem mollifierSymbolLinfty_zero (θ : 𝓢(E, ℂ)) (a : ℝ) :
     mollifierSymbolLinfty θ 0 a = (0 : Lp ℂ ∞ (volume : Measure E)) := by
   simp only [mollifierSymbolLinfty, ↓reduceDIte]
 
-/-! ### The mollifier between the spaces `Hˢ` -/
+/-! ### The mollifier between the spaces $`H^s` -/
 
-/-- The **mollifier** `J_ε : Hˢ → Hʳ` with symbol `θ(ε ·)`, for a scalar Schwartz function `θ` and
-`ε ≠ 0`: on the weighted Fourier transforms it multiplies by `θ(ε ξ) ⟨ξ⟩ ^ (r - s)`
-(`BesselPotentialSpace.coeFn_fourier_toLp_mollifierCLM`), and on the underlying tempered
-distributions it is the Fourier multiplier with symbol `θ(ε ·)`
-(`BesselPotentialSpace.toDistr_mollifierCLM`). For `ε = 0` it is the junk value `0`. -/
+/-- The *mollifier* $`J_{\varepsilon} : H^s \to H^r` with symbol $`\theta(\varepsilon \cdot)`, for a
+scalar Schwartz function {lean}`θ` and $`\varepsilon \ne 0`: on the weighted Fourier transforms it
+multiplies by $`\theta(\varepsilon \xi) \langle\xi\rangle^{r - s}`
+({forward}`BesselPotentialSpace.coeFn_fourier_toLp_mollifierCLM`), and on the underlying tempered
+distributions it is the Fourier multiplier with symbol $`\theta(\varepsilon \cdot)`
+({forward}`BesselPotentialSpace.toDistr_mollifierCLM`). For $`\varepsilon = 0` it is the junk value
+$`0`. -/
 def mollifierCLM (θ : 𝓢(E, ℂ)) (ε r s : ℝ) : H^{s}(E, F) →L[ℂ] H^{r}(E, F) :=
   fourierMultiplierLinftyCLM r s (mollifierSymbolLinfty θ ε (r - s))
 
@@ -173,7 +192,8 @@ theorem mollifierCLM_def (θ : 𝓢(E, ℂ)) (ε r s : ℝ) :
       fourierMultiplierLinftyCLM r s (mollifierSymbolLinfty θ ε (r - s)) :=
   (rfl)
 
-/-- For `ε = 0`, `mollifierCLM θ 0 r s` is the junk value `0`. -/
+/-- For $`\varepsilon = 0`, $`\operatorname{mollifierCLM}(\theta, 0, r, s)` is the junk value $`0`.
+-/
 @[simp]
 theorem mollifierCLM_zero (θ : 𝓢(E, ℂ)) (r s : ℝ) : mollifierCLM (F := F) θ 0 r s = 0 := by
   ext1 u
@@ -181,8 +201,9 @@ theorem mollifierCLM_zero (θ : 𝓢(E, ℂ)) (r s : ℝ) : mollifierCLM (F := F
   simpa [mollifierCLM_def] using norm_fourierMultiplierLinftyCLM_apply_le (r := r)
     (0 : Lp ℂ ∞ (volume : Measure E)) u
 
-/-- **The symbol of the mollifier.** For `ε ≠ 0`, the weighted Fourier transform of
-`J_ε u ∈ Hʳ` is `θ(ε ξ) ⟨ξ⟩ ^ (r - s)` times that of `u ∈ Hˢ`. -/
+/-- *The symbol of the mollifier.* For $`\varepsilon \ne 0`, the weighted Fourier transform of
+$`J_{\varepsilon} u \in H^r` is $`\theta(\varepsilon \xi) \langle\xi\rangle^{r - s}` times that of
+$`u \in H^s`. -/
 theorem coeFn_fourier_toLp_mollifierCLM (θ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (u : H^{s}(E, F)) :
     ⇑(𝓕 (mollifierCLM θ ε r s u).toLp : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ mollifierSymbol θ ε (r - s) ξ • (𝓕 u.toLp : Lp F 2 (volume : Measure E)) ξ := by
@@ -192,9 +213,10 @@ theorem coeFn_fourier_toLp_mollifierCLM (θ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε
   rw [← h₂]
   exact h₁
 
-/-- **The mollifier is the Fourier multiplier with symbol `θ(ε ·)`**: for `ε ≠ 0`, the tempered
-distribution of `J_ε u ∈ Hʳ` is `TemperedDistribution.fourierMultiplierCLM F (θ(ε ·))` applied to
-that of `u ∈ Hˢ`. In particular the mollifiers of all orders agree as distributions. -/
+/-- *The mollifier is the Fourier multiplier with symbol $`\theta(\varepsilon \cdot)`*: for
+$`\varepsilon \ne 0`, the tempered distribution of $`J_{\varepsilon} u \in H^r` is
+{lean}`TemperedDistribution.fourierMultiplierCLM F (fun ξ ↦ θ (ε • ξ))` applied to that of
+$`u \in H^s`. In particular the mollifiers of all orders agree as distributions. -/
 @[simp]
 theorem toDistr_mollifierCLM (θ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (u : H^{s}(E, F)) :
     (mollifierCLM θ ε r s u).toDistr = fourierMultiplierCLM F (fun ξ ↦ θ (ε • ξ)) u.toDistr := by
@@ -218,8 +240,8 @@ theorem toDistr_mollifierCLM (θ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (u 
   simp only [Pi.mul_apply, mollifierSymbol_apply]
   rw [mul_left_comm, ← Complex.ofReal_mul, ← TauCeti.one_add_norm_sq_rpow_add, add_sub_cancel]
 
-/-- **The mollifiers of all orders agree.** If `u ∈ Hˢ` and `v ∈ Hᵗ` are the same tempered
-distribution, so are `J_ε u ∈ Hʳ` and `J_ε v ∈ H^{r'}`. -/
+/-- *The mollifiers of all orders agree.* If $`u \in H^s` and $`v \in H^t` are the same tempered
+distribution, so are $`J_{\varepsilon} u \in H^r` and $`J_{\varepsilon} v \in H^{r'}`. -/
 theorem toDistr_mollifierCLM_eq_of_toDistr_eq {t r' : ℝ} (θ : 𝓢(E, ℂ)) (ε : ℝ) {u : H^{s}(E, F)}
     {v : H^{t}(E, F)} (h : u.toDistr = v.toDistr) :
     (mollifierCLM θ ε r s u).toDistr = (mollifierCLM θ ε r' t v).toDistr := by
@@ -227,13 +249,14 @@ theorem toDistr_mollifierCLM_eq_of_toDistr_eq {t r' : ℝ} (θ : 𝓢(E, ℂ)) (
   · simp only [mollifierCLM_zero, zero_apply, toDistr_zero]
   · rw [toDistr_mollifierCLM θ hε, toDistr_mollifierCLM θ hε, h]
 
-/-- The mollifier `J_ε u ∈ Hʳ`, read in a weaker `H^{r'}`, is the mollifier into `H^{r'}`. -/
+/-- The mollifier $`J_{\varepsilon} u \in H^r`, read in a weaker $`H^{r'}`, is the mollifier into
+$`H^{r'}`. -/
 @[simp]
 theorem inclusion_mollifierCLM {r' : ℝ} (θ : 𝓢(E, ℂ)) (ε : ℝ) (h : r' ≤ r) (u : H^{s}(E, F)) :
     inclusion h (mollifierCLM θ ε r s u) = mollifierCLM θ ε r' s u :=
   ext (by rw [toDistr_inclusion, toDistr_mollifierCLM_eq_of_toDistr_eq θ ε rfl])
 
-/-- The mollifier of `u ∈ Hˢ`, read in a weaker `H^{s'}`, is the mollifier of `u`. -/
+/-- The mollifier of $`u \in H^s`, read in a weaker $`H^{s'}`, is the mollifier of {lean}`u`. -/
 @[simp]
 theorem mollifierCLM_inclusion {s' : ℝ} (θ : 𝓢(E, ℂ)) (ε : ℝ) (h : s' ≤ s) (u : H^{s}(E, F)) :
     mollifierCLM θ ε r s' (inclusion h u) = mollifierCLM θ ε r s u :=
@@ -241,7 +264,8 @@ theorem mollifierCLM_inclusion {s' : ℝ} (θ : 𝓢(E, ℂ)) (ε : ℝ) (h : s'
 
 /-! ### Structure -/
 
-/-- **Mollifiers commute with directional derivatives**: `∂_v J_ε u = J_ε ∂_v u`. -/
+/-- *Mollifiers commute with directional derivatives*:
+$`\partial_v J_{\varepsilon} u = J_{\varepsilon} \partial_v u`. -/
 theorem lineDerivCLM_mollifierCLM (θ : 𝓢(E, ℂ)) (ε : ℝ) (v : E) (u : H^{s + 1}(E, F)) :
     lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top v (mollifierCLM θ ε (r + 1) (s + 1) u) =
       mollifierCLM θ ε r s (lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top v u) := by
@@ -255,8 +279,9 @@ theorem lineDerivCLM_mollifierCLM (θ : 𝓢(E, ℂ)) (ε : ℝ) (v : E) (u : H^
     coeFn_fourier_toLp_lineDerivCLM v u] with ξ h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, h₄, add_sub_add_right_eq_sub, smul_comm]
 
-/-- **Mollifiers commute with the Bessel potentials**: `Λᶻ J_ε u = J_ε Λᶻ u` in `H^{r - re z}` for
-`u ∈ Hˢ`, every complex order `z`, in particular every real one, and every `ε`. -/
+/-- *Mollifiers commute with the Bessel potentials*:
+$`\Lambda^z J_{\varepsilon} u = J_{\varepsilon} \Lambda^z u` in $`H^{r - re z}` for $`u \in H^s`,
+every complex order {lean}`z`, in particular every real one, and every {lean}`ε`. -/
 theorem besselPotentialCLM_mollifierCLM (θ : 𝓢(E, ℂ)) (ε : ℝ) (z : ℂ) (u : H^{s}(E, F)) :
     besselPotentialCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top z (mollifierCLM θ ε r s u) =
       mollifierCLM θ ε (r - z.re) (s - z.re)
@@ -270,8 +295,8 @@ theorem besselPotentialCLM_mollifierCLM (θ : 𝓢(E, ℂ)) (ε : ℝ) (z : ℂ)
     toDistr_besselPotentialCLM, fourierMultiplierCLM_fourierMultiplierCLM_apply hθ hz,
     fourierMultiplierCLM_fourierMultiplierCLM_apply hz hθ, mul_comm]
 
-/-- **Self-adjointness.** For real-valued `θ` the mollifier is self-adjoint on every `Hˢ`, in
-particular on `L² = H⁰`. -/
+/-- *Self-adjointness.* For real-valued {lean}`θ` the mollifier is self-adjoint on every $`H^s`, in
+particular on $`L^2 = H^0`. -/
 theorem inner_mollifierCLM_left {θ : 𝓢(E, ℂ)} (hθ : ∀ η, conj (θ η) = θ η) (ε : ℝ)
     (u v : H^{s}(E, F)) :
     ⟪mollifierCLM θ ε s s u, v⟫_ℂ = ⟪u, mollifierCLM θ ε s s v⟫_ℂ := by
@@ -284,9 +309,9 @@ theorem inner_mollifierCLM_left {θ : 𝓢(E, ℂ)} (hθ : ∀ η, conj (θ η) 
     Complex.conj_ofReal, hθ]
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] in
-/-- If `θ (-η) = conj (θ η)`, for instance if `θ` is real and even, the mollifier commutes with a
-conjugate-linear map applied to the values. So it commutes with complex conjugation, and maps
-real-valued functions to real-valued functions. -/
+/-- If $`\theta(-\eta) = \operatorname{conj}(\theta(\eta))`, for instance if {lean}`θ` is real and
+even, the mollifier commutes with a conjugate-linear map applied to the values. So it commutes with
+complex conjugation, and maps real-valued functions to real-valued functions. -/
 theorem mollifierCLM_conjPostcomp {θ : 𝓢(E, ℂ)} (hθ : ∀ η, conj (θ (-η)) = θ η) (ε : ℝ)
     (L : F →L⋆[ℂ] G) (u : H^{s}(E, F)) :
     mollifierCLM θ ε r s (conjPostcomp E s 2 L u) =
@@ -298,8 +323,8 @@ theorem mollifierCLM_conjPostcomp {θ : 𝓢(E, ℂ)} (hθ : ∀ η, conj (θ (-
       rw [mollifierSymbol_apply, mollifierSymbol_apply, map_mul, Complex.conj_ofReal, norm_neg,
         smul_neg, hθ]) L u
 
-/-- **The mollifiers are uniformly bounded.** From `Hˢ` to `Hʳ`, `r ≤ s`, the mollifier has norm
-at most `sup ‖θ‖`, for every `ε`. -/
+/-- *The mollifiers are uniformly bounded.* From $`H^s` to $`H^r`, $`r \le s`, the mollifier has
+norm at most $`\sup \|\theta\|`, for every {lean}`ε`. -/
 theorem norm_mollifierCLM_apply_le_of_le (θ : 𝓢(E, ℂ)) (h : r ≤ s) (ε : ℝ) (u : H^{s}(E, F)) :
     ‖mollifierCLM θ ε r s u‖ ≤ SchwartzMap.seminorm ℝ 0 0 θ * ‖u‖ := by
   rcases eq_or_ne ε 0 with rfl | hε
@@ -314,8 +339,8 @@ theorem norm_mollifierCLM_apply_le_of_le (θ : 𝓢(E, ℂ)) (h : r ≤ s) (ε :
     (TauCeti.one_add_norm_sq_rpow_le_one ξ (sub_nonpos.2 h))).trans
     (SchwartzMap.norm_le_seminorm ℝ θ _)
 
-/-- **Convergence to the identity.** If `θ 0 = 1`, then `J_ε u → u` in `Hˢ` as `ε → 0`, `ε ≠ 0`,
-for every `u ∈ Hˢ`. -/
+/-- *Convergence to the identity.* If {lean}`θ 0 = 1`, then $`J_{\varepsilon} u \to u` in $`H^s` as
+$`\varepsilon \to 0`, $`\varepsilon \ne 0`, for every $`u \in H^s`. -/
 theorem tendsto_mollifierCLM_self {θ : 𝓢(E, ℂ)} (hθ : θ 0 = 1) (u : H^{s}(E, F)) :
     Tendsto (fun ε ↦ mollifierCLM θ ε s s u) (𝓝[≠] 0) (𝓝 u) := by
   obtain ⟨w, hw, hlim⟩ := exists_besselPotential_fourierMultiplierCLM_eq_and_norm_le_and_tendsto s θ
@@ -328,8 +353,9 @@ theorem tendsto_mollifierCLM_self {θ : 𝓢(E, ℂ)} (hθ : θ 0 = 1) (u : H^{s
     toDistr_mollifierCLM θ hε]
   simp
 
-/-- **Band-limited functions.** If `θ = 1` on the closed ball of radius `c` and `u ∈ Hˢ` has only
-frequencies `‖ξ‖ ≤ N`, then `J_ε u = u` for `ε ≠ 0` with `|ε| N ≤ c`. -/
+/-- *Band-limited functions.* If $`\theta = 1` on the closed ball of radius {lean}`c` and
+$`u \in H^s` has only frequencies $`\|\xi\| \le N`, then $`J_{\varepsilon} u = u` for
+$`\varepsilon \ne 0` with $`|\varepsilon| N \le c`. -/
 theorem mollifierCLM_eq_self_of_truncationCLM_eq {θ : 𝓢(E, ℂ)} {c N ε : ℝ}
     (hθ : ∀ η ∈ Metric.closedBall (0 : E) c, θ η = 1) (hε₀ : ε ≠ 0) (hε : |ε| * N ≤ c)
     {u : H^{s}(E, F)} (hu : truncationCLM N s s u = u) : mollifierCLM θ ε s s u = u := by
@@ -350,9 +376,11 @@ theorem mollifierCLM_eq_self_of_truncationCLM_eq {θ : 𝓢(E, ℂ)} {c N ε : �
 /-! ### The smoothing and approximation bounds -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The smoothing symbol bound.** If `⟨η⟩ ^ j ‖θ η‖ ≤ C` for every `η`, where
-`⟨η⟩ = (1 + ‖η‖ ^ 2) ^ (1 / 2)` and `j ≥ 0`, then `‖θ(ε ξ) ⟨ξ⟩ ^ j‖ ≤ C ε ^ (-j)` for
-`0 < ε ≤ 1`, because `ε ^ j ⟨ξ⟩ ^ j ≤ ⟨ε ξ⟩ ^ j`. -/
+/-- *The smoothing symbol bound.* If $`\langle\eta\rangle^j \|\theta \eta\| \le C` for every
+$`\eta`, where $`\langle\eta\rangle = (1 + \|\eta\|^2)^{1 / 2}` and $`j \ge 0`, then
+$`\|\theta(\varepsilon \xi) \langle\xi\rangle^j\| \le C \varepsilon^{-j}` for
+$`0 < \varepsilon \le 1`, because
+$`\varepsilon^j \langle\xi\rangle^j \le \langle\varepsilon \xi\rangle^j`. -/
 theorem norm_mollifierSymbol_le (θ : 𝓢(E, ℂ)) {ε j C : ℝ} (hε₀ : 0 < ε) (hε₁ : ε ≤ 1)
     (hj : 0 ≤ j) (hC : ∀ η : E, (1 + ‖η‖ ^ 2) ^ (j / 2) * ‖θ η‖ ≤ C) (ξ : E) :
     ‖mollifierSymbol θ ε j ξ‖ ≤ C * ε ^ (-j) := by
@@ -367,9 +395,10 @@ theorem norm_mollifierSymbol_le (θ : 𝓢(E, ℂ)) {ε j C : ℝ} (hε₀ : 0 <
     _ ≤ (1 + ‖ε • ξ‖ ^ 2) ^ (j / 2) * ‖θ (ε • ξ)‖ := by gcongr
     _ ≤ C := hC _
 
-/-- **The smoothing bound of Bona and Smith.** If `⟨η⟩ ^ j ‖θ η‖ ≤ C` for every `η`, where
-`⟨η⟩ = (1 + ‖η‖ ^ 2) ^ (1 / 2)` and `j ≥ 0`, then for `0 < ε ≤ 1` the mollifier gains `j`
-derivatives at the cost `ε ^ (-j)`: `‖J_ε u‖_{s+j} ≤ C ε ^ (-j) ‖u‖_s`. -/
+/-- *The smoothing bound of Bona and Smith.* If $`\langle\eta\rangle^j \|\theta \eta\| \le C` for
+every $`\eta`, where $`\langle\eta\rangle = (1 + \|\eta\|^2)^{1 / 2}` and $`j \ge 0`, then for
+$`0 < \varepsilon \le 1` the mollifier gains {lean}`j` derivatives at the cost $`\varepsilon^{-j}`:
+$`\|J_{\varepsilon} u\|_{s+j} \le C \varepsilon^{-j} \|u\|_s`. -/
 theorem norm_mollifierCLM_apply_le (θ : 𝓢(E, ℂ)) {ε j C : ℝ} (hε₀ : 0 < ε) (hε₁ : ε ≤ 1)
     (hj : 0 ≤ j) (hC : ∀ η : E, (1 + ‖η‖ ^ 2) ^ (j / 2) * ‖θ η‖ ≤ C) (u : H^{s}(E, F)) :
     ‖mollifierCLM θ ε (s + j) s u‖ ≤ C * ε ^ (-j) * ‖u‖ := by
@@ -379,8 +408,9 @@ theorem norm_mollifierCLM_apply_le (θ : 𝓢(E, ℂ)) {ε j C : ℝ} (hε₀ : 
   exact mul_le_mul_of_nonneg_right (norm_mollifierSymbol_le θ hε₀ hε₁ hj hC ξ) (norm_nonneg _)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol `(θ(ε ξ) - 1) ⟨ξ⟩ ^ (-j)` of `J_ε - 1 : Hˢ → H^{s-j}` is at most `D (ε / c) ^ j`
-when `θ = 1` on the ball of radius `c` and `‖θ - 1‖ ≤ D`. -/
+/-- The symbol $`(\theta(\varepsilon \xi) - 1) \langle\xi\rangle^{-j}` of
+$`J_{\varepsilon} - 1 : H^s \to H^{s-j}` is at most $`D (\varepsilon / c)^j` when $`\theta = 1` on
+the ball of radius {lean}`c` and $`\|\theta - 1\| \le D`. -/
 private theorem norm_sub_one_mul_one_add_norm_sq_rpow_le (θ : 𝓢(E, ℂ)) {ε j c D : ℝ}
     (hε : 0 < ε) (hj : 0 ≤ j) (hc : 0 < c) (hθ : ∀ η : E, ‖η‖ < c → θ η = 1)
     (hD : ∀ η : E, ‖θ η - 1‖ ≤ D) (ξ : E) :
@@ -401,9 +431,10 @@ private theorem norm_sub_one_mul_one_add_norm_sq_rpow_le (θ : 𝓢(E, ℂ)) {ε
         show ((2 : ℕ) : ℝ) * (-j / 2) = -j by push_cast; ring, Real.rpow_neg (by positivity),
         ← Real.inv_rpow (by positivity), inv_div]
 
-/-- **The symbol of `J_ε - 1`.** For `ε ≠ 0` and `j ≥ 0`, the weighted Fourier transform of
-`J_ε u - u ∈ H^{s-j}`, where `u` is read in `H^{s-j}` through the inclusion, is
-`(θ(ε ξ) - 1) ⟨ξ⟩ ^ (-j)` times that of `u ∈ Hˢ`. -/
+/-- *The symbol of $`J_{\varepsilon} - 1`.* For $`\varepsilon \ne 0` and $`j \ge 0`, the weighted
+Fourier transform of $`J_{\varepsilon} u - u \in H^{s-j}`, where {lean}`u` is read in $`H^{s-j}`
+through the inclusion, is $`(\theta(\varepsilon \xi) - 1) \langle\xi\rangle^{-j}` times that of
+$`u \in H^s`. -/
 theorem coeFn_fourier_toLp_mollifierCLM_sub_inclusion (θ : 𝓢(E, ℂ)) {ε j : ℝ} (hε : ε ≠ 0)
     (hj : 0 ≤ j) (u : H^{s}(E, F)) :
     ⇑(𝓕 (mollifierCLM θ ε (s - j) s u - inclusion (sub_le_self s hj) u).toLp :
@@ -418,10 +449,11 @@ theorem coeFn_fourier_toLp_mollifierCLM_sub_inclusion (θ : 𝓢(E, ℂ)) {ε j 
   rw [h₁, Pi.sub_apply, h₂, h₃, sub_sub_cancel_left, mollifierSymbol_apply, ← sub_smul,
     ← sub_one_mul]
 
-/-- **The approximation bound of Bona and Smith.** If `θ = 1` on the ball of radius `c > 0` and
-`‖θ η - 1‖ ≤ D` for every `η`, then for `ε > 0` and `j ≥ 0` the mollifier approximates the
-identity to order `j` in the norm `j` derivatives weaker:
-`‖J_ε u - u‖_{s-j} ≤ D (ε / c) ^ j ‖u‖_s`, where `u` is read in `H^{s-j}` through the inclusion. -/
+/-- *The approximation bound of Bona and Smith.* If $`\theta = 1` on the ball of radius $`c > 0` and
+$`\|\theta \eta - 1\| \le D` for every $`\eta`, then for $`\varepsilon > 0` and $`j \ge 0` the
+mollifier approximates the identity to order {lean}`j` in the norm {lean}`j` derivatives weaker:
+$`\|J_{\varepsilon} u - u\|_{s-j} \le D (\varepsilon / c)^j \|u\|_s`, where {lean}`u` is read in
+$`H^{s-j}` through the inclusion. -/
 theorem norm_mollifierCLM_sub_inclusion_le (θ : 𝓢(E, ℂ)) {ε j c D : ℝ} (hε : 0 < ε) (hj : 0 ≤ j)
     (hc : 0 < c) (hθ : ∀ η : E, ‖η‖ < c → θ η = 1) (hD : ∀ η : E, ‖θ η - 1‖ ≤ D)
     (u : H^{s}(E, F)) :
@@ -435,7 +467,8 @@ theorem norm_mollifierCLM_sub_inclusion_le (θ : 𝓢(E, ℂ)) {ε j c D : ℝ} 
 /-! ### The little-o bounds -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The rescaled smoothing symbol `ε ^ j θ(ε ξ) ⟨ξ⟩ ^ j` is bounded by `C` for `0 < ε ≤ 1`. -/
+/-- The rescaled smoothing symbol $`\varepsilon^j \theta(\varepsilon \xi) \langle\xi\rangle^j` is
+bounded by {lean}`C` for $`0 < \varepsilon \le 1`. -/
 private theorem norm_rpow_mul_mollifierSymbol_le (θ : 𝓢(E, ℂ)) {ε j C : ℝ} (hε₀ : 0 < ε)
     (hε₁ : ε ≤ 1) (hj : 0 ≤ j) (hC : ∀ η : E, (1 + ‖η‖ ^ 2) ^ (j / 2) * ‖θ η‖ ≤ C) (ξ : E) :
     ‖((ε ^ j : ℝ) : ℂ) * mollifierSymbol θ ε j ξ‖ ≤ C := by
@@ -448,8 +481,9 @@ private theorem norm_rpow_mul_mollifierSymbol_le (θ : 𝓢(E, ℂ)) {ε j C : �
         field_simp [(Real.rpow_pos_of_pos hε₀ j).ne']
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The rescaled approximation symbol `ε ^ (-j) (θ(ε ξ) - 1) ⟨ξ⟩ ^ (-j)` is bounded by
-`D / c ^ j` when `θ = 1` on the ball of radius `c` and `‖θ - 1‖ ≤ D`. -/
+/-- The rescaled approximation symbol
+$`\varepsilon^{-j} (\theta(\varepsilon \xi) - 1) \langle\xi\rangle^{-j}` is bounded by $`D / c^j`
+when $`\theta = 1` on the ball of radius {lean}`c` and $`\|\theta - 1\| \le D`. -/
 private theorem norm_rpow_neg_mul_sub_one_mul_le (θ : 𝓢(E, ℂ)) {ε j c D : ℝ} (hε : 0 < ε)
     (hj : 0 ≤ j) (hc : 0 < c) (hθ : ∀ η : E, ‖η‖ < c → θ η = 1)
     (hD : ∀ η : E, ‖θ η - 1‖ ≤ D) (ξ : E) :
@@ -464,7 +498,8 @@ private theorem norm_rpow_neg_mul_sub_one_mul_le (θ : 𝓢(E, ℂ)) {ε j c D :
         rw [Real.div_rpow hε.le hc.le, Real.rpow_neg hε.le]
         field_simp
 
-/-- The rescaled mollifiers `ε ^ j J_ε : Hˢ → H^{s+j}` are bounded by `C` for `0 < ε ≤ 1`. -/
+/-- The rescaled mollifiers $`\varepsilon^j J_{\varepsilon} : H^s \to H^{s+j}` are bounded by
+{lean}`C` for $`0 < \varepsilon \le 1`. -/
 private theorem norm_rpow_smul_mollifierCLM_apply_le (θ : 𝓢(E, ℂ)) {ε j C : ℝ} (hε₀ : 0 < ε)
     (hε₁ : ε ≤ 1) (hj : 0 ≤ j) (hC : ∀ η : E, (1 + ‖η‖ ^ 2) ^ (j / 2) * ‖θ η‖ ≤ C)
     (u : H^{s}(E, F)) :
@@ -476,8 +511,8 @@ private theorem norm_rpow_smul_mollifierCLM_apply_le (θ : 𝓢(E, ℂ)) {ε j C
   gcongr
   exact norm_rpow_mul_mollifierSymbol_le θ hε₀ hε₁ hj hC ξ
 
-/-- The rescaled differences `ε ^ (-j) (J_ε - 1) : Hˢ → H^{s-j}` are bounded by `D / c ^ j`
-when `θ = 1` on the ball of radius `c` and `‖θ - 1‖ ≤ D`. -/
+/-- The rescaled differences $`\varepsilon^{-j} (J_{\varepsilon} - 1) : H^s \to H^{s-j}` are bounded
+by $`D / c^j` when $`\theta = 1` on the ball of radius {lean}`c` and $`\|\theta - 1\| \le D`. -/
 private theorem norm_rpow_neg_smul_mollifierCLM_sub_inclusion_le (θ : 𝓢(E, ℂ)) {ε j c D : ℝ}
     (hε : 0 < ε) (hj : 0 ≤ j) (hc : 0 < c) (hθ : ∀ η : E, ‖η‖ < c → θ η = 1)
     (hD : ∀ η : E, ‖θ η - 1‖ ≤ D) (u : H^{s}(E, F)) :
@@ -490,8 +525,8 @@ private theorem norm_rpow_neg_smul_mollifierCLM_sub_inclusion_le (θ : 𝓢(E, �
   gcongr
   exact norm_rpow_neg_mul_sub_one_mul_le θ hε hj hc hθ hD ξ
 
-/-- **The little-o smoothing bound.** For `j > 0` and every `u ∈ Hˢ`,
-`ε ^ j ‖J_ε u‖_{s+j} → 0` as `ε → 0⁺`. -/
+/-- *The little-o smoothing bound.* For $`j > 0` and every $`u \in H^s`,
+$`\varepsilon^j \|J_{\varepsilon} u\|_{s+j} \to 0` as $`\varepsilon \to 0^+`. -/
 theorem tendsto_rpow_mul_norm_mollifierCLM (θ : 𝓢(E, ℂ)) {j : ℝ} (hj : 0 < j) (u : H^{s}(E, F)) :
     Tendsto (fun ε ↦ ε ^ j * ‖mollifierCLM θ ε (s + j) s u‖) (𝓝[>] 0) (𝓝 0) := by
   obtain ⟨C, hC⟩ := θ.exists_one_add_norm_sq_rpow_mul_norm_le j
@@ -520,9 +555,9 @@ theorem tendsto_rpow_mul_norm_mollifierCLM (θ : 𝓢(E, ℂ)) {j : ℝ} (hj : 0
   · filter_upwards [hpos] with ε hε
     exact RCLike.norm_ofReal_smul_of_nonneg (Real.rpow_nonneg hε.le _) _
 
-/-- **The little-o approximation bound.** If `θ = 1` near `0`, then for `j ≥ 0` and every
-`u ∈ Hˢ`, `ε ^ (-j) ‖J_ε u - u‖_{s-j} → 0` as `ε → 0⁺`. For `j = 0` this is the convergence
-`J_ε u → u` in `Hˢ`. -/
+/-- *The little-o approximation bound.* If $`\theta = 1` near $`0`, then for $`j \ge 0` and every
+$`u \in H^s`, $`\varepsilon^{-j} \|J_{\varepsilon} u - u\|_{s-j} \to 0` as $`\varepsilon \to 0^+`.
+For $`j = 0` this is the convergence $`J_{\varepsilon} u \to u` in $`H^s`. -/
 theorem tendsto_rpow_neg_mul_norm_mollifierCLM_sub (θ : 𝓢(E, ℂ)) (hθ : ∀ᶠ η in 𝓝 0, θ η = 1)
     {j : ℝ} (hj : 0 ≤ j) (u : H^{s}(E, F)) :
     Tendsto (fun ε ↦ ε ^ (-j) * ‖mollifierCLM θ ε (s - j) s u - inclusion (sub_le_self s hj) u‖)
@@ -552,8 +587,9 @@ theorem tendsto_rpow_neg_mul_norm_mollifierCLM_sub (θ : 𝓢(E, ℂ)) (hθ : �
   · filter_upwards [hpos] with ε hε
     exact RCLike.norm_ofReal_smul_of_nonneg (Real.rpow_nonneg hε.le _) _
 
-/-- **The little-o smoothing bound is uniform on compact sets.** For `j > 0` and a compact set
-`K ⊆ Hˢ`, `ε ^ j ‖J_ε u‖_{s+j} → 0` as `ε → 0⁺`, uniformly for `u ∈ K`. -/
+/-- *The little-o smoothing bound is uniform on compact sets.* For $`j > 0` and a compact set
+$`K \subseteq H^s`, $`\varepsilon^j \|J_{\varepsilon} u\|_{s+j} \to 0` as $`\varepsilon \to 0^+`,
+uniformly for $`u \in K`. -/
 theorem tendstoUniformlyOn_rpow_mul_norm_mollifierCLM (θ : 𝓢(E, ℂ)) {j : ℝ} (hj : 0 < j)
     {K : Set H^{s}(E, F)} (hK : IsCompact K) :
     TendstoUniformlyOn (fun ε u ↦ ε ^ j * ‖mollifierCLM θ ε (s + j) s u‖) 0 (𝓝[>] 0) K := by
@@ -576,9 +612,10 @@ theorem tendstoUniformlyOn_rpow_mul_norm_mollifierCLM (θ : 𝓢(E, ℂ)) {j : �
     rw [smul_apply]
     exact RCLike.norm_ofReal_smul_of_nonneg (Real.rpow_nonneg hε.le _) _
 
-/-- **The little-o approximation bound is uniform on compact sets.** If `θ = 1` near `0`, then for
-`j ≥ 0` and a compact set `K ⊆ Hˢ`, `ε ^ (-j) ‖J_ε u - u‖_{s-j} → 0` as `ε → 0⁺`, uniformly for
-`u ∈ K`. -/
+/-- *The little-o approximation bound is uniform on compact sets.* If $`\theta = 1` near $`0`, then
+for $`j \ge 0` and a compact set $`K \subseteq H^s`,
+$`\varepsilon^{-j} \|J_{\varepsilon} u - u\|_{s-j} \to 0` as $`\varepsilon \to 0^+`, uniformly for
+$`u \in K`. -/
 theorem tendstoUniformlyOn_rpow_neg_mul_norm_mollifierCLM_sub (θ : 𝓢(E, ℂ))
     (hθ : ∀ᶠ η in 𝓝 0, θ η = 1) {j : ℝ} (hj : 0 ≤ j) {K : Set H^{s}(E, F)} (hK : IsCompact K) :
     TendstoUniformlyOn

@@ -12,19 +12,24 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.Semigroups.GrowthBound
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Algebra.Group.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of strongly continuous semigroups
 
-This file defines the infinitesimal generator as a `LinearPMap`, exposes domain
-membership through the explicit right-difference-quotient limit, and proves the local
-orbit-integral lemmas giving density of the generator domain. These include the shift identity
-`S(h) ∫_0^t S(σ) y dσ - ∫_0^t S(σ) y dσ = ∫_t^{t+h} S(σ) y dσ - ∫_0^h S(σ) y dσ` for `t, h ≥ 0`
-(`StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit_sub`), together with
-continuity and norm bounds for the orbit integral `∫_0^τ S(σ) y dσ`.
+This file defines the infinitesimal generator as a {name}`LinearPMap`, exposes domain membership
+through the explicit right-difference-quotient limit, and proves the local orbit-integral lemmas
+giving density of the generator domain. These include the shift identity
+$`S(h) \int_0^t S(\sigma) y \, d\sigma - \int_0^t S(\sigma) y \, d\sigma = \int_t^{t+h} S(\sigma) y \, d\sigma - \int_0^h S(\sigma) y \, d\sigma`
+for $`t, h \ge 0`
+({forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit_sub)}`StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit_sub`),
+together with continuity and norm bounds for the orbit integral
+$`\int_0^\tau S(\sigma) y \, d\sigma`.
 
-## References
-Ported and adapted (Apache 2.0) from `mrdouglasny/hille-yosida`; references include
+## References Ported and adapted (Apache 2.0) from
+[mrdouglasny/hille-yosida](https://github.com/mrdouglasny/hille-yosida); references include
 Engel--Nagel, Linares, Pazy, Hille, and Yosida.
 -/
 
@@ -41,8 +46,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-! ## The Infinitesimal Generator -/
 
-/-- The generator difference quotient `(S t x - x)/t`; its `t → 0⁺` limit (when it
-exists) is the generator value at `x`. -/
+/-- The generator difference quotient $`(S(t)x - x)/t`; its $`t \to 0^+` limit (when it
+exists) is the generator value at {lean}`x`. -/
 private def StronglyContinuousSemigroup.genQuot (S : StronglyContinuousSemigroup X)
     (x : X) (t : ℝ) : X := (1 / t) • (S.realOperator t x - x)
 
@@ -59,7 +64,7 @@ private theorem StronglyContinuousSemigroup.genQuot_tendsto_add
     rw [ContinuousLinearMap.map_add, add_sub_add_comm, smul_add]
   exact (hx.add hy).congr' (heq.mono (fun _ h => h.symm))
 
-/-- The generator difference quotient is `ℝ`-homogeneous in the limit. -/
+/-- The generator difference quotient is $`\mathbb{R}`-homogeneous in the limit. -/
 private theorem StronglyContinuousSemigroup.genQuot_tendsto_smul
     (S : StronglyContinuousSemigroup X) (c : ℝ) {x Ax : X}
     (hx : Filter.Tendsto (S.genQuot x) (nhdsWithin 0 (Set.Ioi 0)) (nhds Ax)) :
@@ -70,7 +75,7 @@ private theorem StronglyContinuousSemigroup.genQuot_tendsto_smul
     simp only [StronglyContinuousSemigroup.genQuot, map_smul, smul_sub, smul_comm c (1 / t)]
   exact (hx.const_smul c).congr' (heq.mono (fun _ h => h.symm))
 
-/-- The domain `D(A)` of the generator, as a `ℝ`-submodule of `X`. -/
+/-- The domain $`D(A)` of the generator, as a $`\mathbb{R}`-submodule of {lean}`X`. -/
 def StronglyContinuousSemigroup.domain (S : StronglyContinuousSemigroup X) :
     Submodule ℝ X where
   carrier := { x | ∃ Ax : X,
@@ -90,9 +95,9 @@ def StronglyContinuousSemigroup.domain (S : StronglyContinuousSemigroup X) :
     rintro c x ⟨Ax, hAx⟩
     exact ⟨c • Ax, S.genQuot_tendsto_smul c hAx⟩
 
-/-- The infinitesimal generator `A` as an unbounded operator (`LinearPMap`),
-`A x = lim_{t→0⁺} (S t x - x)/t` on the domain `D(A)` where the limit exists
-([EN] Def. II.1.2). Modelled as `X →ₗ.[ℝ] X` so it composes with Mathlib's
+/-- The infinitesimal generator $`A` as an unbounded operator ({name}`LinearPMap`),
+$`A x = \lim_{t\to0^+} (S t x - x)/t` on the domain $`D(A)` where the limit exists
+(\[EN\] Def. II.1.2). Modelled as {lean}`X →ₗ.[ℝ] X` so it composes with Mathlib's
 unbounded-operator API. -/
 noncomputable def StronglyContinuousSemigroup.generator
     (S : StronglyContinuousSemigroup X) : X →ₗ.[ℝ] X where
@@ -113,21 +118,21 @@ noncomputable def StronglyContinuousSemigroup.generator
         rw [← Submodule.coe_smul] at h
         exact tendsto_nhds_unique (Classical.choose_spec (c • x).property) h }
 
-/-- `S.generator.domain` is the generator domain submodule. -/
+/-- {lean}`S.generator.domain` is the generator domain submodule. -/
 @[simp] theorem StronglyContinuousSemigroup.generator_domain
     (S : StronglyContinuousSemigroup X) : S.generator.domain = S.domain := by
   rfl
 
-/-- A vector lies in the generator domain iff its difference quotient `(S t x - x)/t`
-converges as `t → 0⁺` ([EN] Def. II.1.2). -/
+/-- A vector lies in the generator domain iff its difference quotient $`(S(t)x - x)/t`
+converges as $`t \to 0^+` (\[EN\] Def. II.1.2). -/
 theorem StronglyContinuousSemigroup.mem_domain_iff_tendsto
     (S : StronglyContinuousSemigroup X) (x : X) :
     x ∈ S.domain ↔ ∃ y, Filter.Tendsto (fun t => (1 / t) • (S.realOperator t x - x))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds y) :=
   by rfl
 
-/-- Characteristic property of the generator: for `x` in the domain, the difference
-quotient `(S t x - x)/t` converges to `S.generator x` as `t → 0⁺` ([EN] Def. II.1.2). -/
+/-- Characteristic property of the generator: for {lean}`x` in the domain, the difference quotient
+$`(S(t)x - x)/t` converges to {lean}`S.generator x` as $`t \to 0^+` (\[EN\] Def. II.1.2). -/
 theorem StronglyContinuousSemigroup.generator_tendsto
     (S : StronglyContinuousSemigroup X) (x : S.domain) :
     Filter.Tendsto (fun t => (1 / t) • (S.realOperator t (x : X) - (x : X)))
@@ -138,9 +143,11 @@ theorem StronglyContinuousSemigroup.generator_tendsto
   simp only [StronglyContinuousSemigroup.generator]
   exact Classical.choose_spec x.property
 
-/-- The generator difference quotient, rebased at `s`: the defining quotient of `S.generator` at
-`x` (`generator_tendsto`), precomposed with `u ↦ u - s` so that it approaches `s` from the right
-rather than `0`. -/
+/-- The generator difference quotient, rebased at {lean}`s`: the defining quotient of
+{lean}`S.generator` at {lean}`x`
+({name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.generator_tendsto)}`generator_tendsto`),
+precomposed with $`u \mapsto u - s` so that it approaches {lean}`s` from the right rather than $`0`.
+-/
 theorem StronglyContinuousSemigroup.generator_tendsto_comp_sub_const
     (S : StronglyContinuousSemigroup X) (x : S.domain) (s : ℝ) :
     Filter.Tendsto (fun u : ℝ => (u - s)⁻¹ • (S.realOperator (u - s) (x : X) - (x : X)))
@@ -153,8 +160,8 @@ theorem StronglyContinuousSemigroup.generator_tendsto_comp_sub_const
     le_of_eq (by rw [Filter.map_subRight_nhdsGT, sub_self])
   simpa [Function.comp_def, one_div] using (S.generator_tendsto x).comp hshift
 
-/-- Eliminator for the generator: if the difference quotient `(S t x - x)/t` of an
-`x ∈ D(A)` converges to `y`, then `A x = y`. -/
+/-- Eliminator for the generator: if the difference quotient $`(S(t)x - x)/t` of an
+$`x \in D(A)` converges to {lean}`y`, then $`A x = y`. -/
 theorem StronglyContinuousSemigroup.generator_eq_of_tendsto
     (S : StronglyContinuousSemigroup X) {x : X} (hx : x ∈ S.domain) {y : X}
     (h : Filter.Tendsto (fun t => (1 / t) • (S.realOperator t x - x))
@@ -164,8 +171,8 @@ theorem StronglyContinuousSemigroup.generator_eq_of_tendsto
       exact hx⟩ = y :=
   tendsto_nhds_unique (S.generator_tendsto ⟨x, hx⟩) h
 
-/-- **The graph of the generator**: `(x, y)` lies in it iff the difference quotient
-`(S t x - x)/t` converges to `y` as `t → 0⁺` ([EN] Def. II.1.2). -/
+/-- *The graph of the generator*: $`(x, y)` lies in it iff the difference quotient
+$`(S(t)x - x)/t` converges to {lean}`y` as $`t \to 0^+` (\[EN\] Def. II.1.2). -/
 theorem StronglyContinuousSemigroup.mem_graph_generator_iff_tendsto
     (S : StronglyContinuousSemigroup X) {x y : X} :
     (x, y) ∈ S.generator.graph ↔ Filter.Tendsto
@@ -178,8 +185,8 @@ theorem StronglyContinuousSemigroup.mem_graph_generator_iff_tendsto
     have hx : x ∈ S.domain := (S.mem_domain_iff_tendsto x).2 ⟨y, h⟩
     exact ⟨⟨x, by rw [S.generator_domain]; exact hx⟩, rfl, S.generator_eq_of_tendsto hx h⟩
 
-/-- If the generator difference quotient of every vector of `A.domain` converges to `A x`, then
-`A` is a restriction of the generator. -/
+/-- If the generator difference quotient of every vector of {lean}`A.domain` converges to $`A x`,
+then {lean}`A` is a restriction of the generator. -/
 theorem StronglyContinuousSemigroup.le_generator_of_forall_tendsto
     (S : StronglyContinuousSemigroup X) {A : X →ₗ.[ℝ] X}
     (h : ∀ x : A.domain, Filter.Tendsto
@@ -194,8 +201,9 @@ theorem StronglyContinuousSemigroup.le_generator_of_forall_tendsto
   · rw [← S.generator_eq_of_tendsto (hmem x) (h x)]
     exact congrArg _ (Subtype.ext hxy)
 
-/-- If every generator difference quotient converges to `L x` for a linear operator `L`, then
-the generator domain is the whole space and the generator is `L` as a total `LinearPMap`. -/
+/-- If every generator difference quotient converges to $`L x` for a linear operator {lean}`L`, then
+the generator domain is the whole space and the generator is {lean}`L` as a total
+{name}`LinearPMap`. -/
 theorem StronglyContinuousSemigroup.generator_eq_toPMap_top_of_forall_tendsto
     (S : StronglyContinuousSemigroup X) (L : X →ₗ[ℝ] X)
     (h : ∀ x, Filter.Tendsto (fun t => (1 / t) • (S.realOperator t x - x))
@@ -214,7 +222,8 @@ theorem StronglyContinuousSemigroup.generator_eq_toPMap_top_of_forall_tendsto
     change S.generator ⟨x, hx⟩ = L x
     exact S.generator_eq_of_tendsto (hmem x) (h x)
 
-/-- `‖∫_0^τ S(σ) y dσ‖ ≤ C ‖y‖ τ` when `S` is bounded by `C` on `(0, τ]`. -/
+/-- $`\left\|\int_0^\tau S(\sigma) y \, d\sigma\right\| \le C \|y\| \tau` when {lean}`S` is bounded
+by {lean}`C` on $`(0, \tau]`. -/
 theorem StronglyContinuousSemigroup.norm_intervalIntegral_orbit_le
     (S : StronglyContinuousSemigroup X) {C τ : ℝ} (hτ : 0 ≤ τ)
     (hC : ∀ σ ∈ Set.Ioc 0 τ, ‖S.realOperator σ‖ ≤ C) (y : X) :
@@ -227,7 +236,8 @@ theorem StronglyContinuousSemigroup.norm_intervalIntegral_orbit_le
 
 variable [CompleteSpace X]
 
-/-- The integral average `(1/t) • ∫_{(0,t]} S(u)x du` of the orbit tends to `x` as `t → 0⁺`. -/
+/-- The integral average $`(1/t) \cdot \int_{(0,t]} S(u)x du` of the orbit tends to {lean}`x` as
+$`t \to 0^+`. -/
 theorem StronglyContinuousSemigroup.tendsto_average_orbit_zero
     (S : StronglyContinuousSemigroup X) (x : X) :
     Filter.Tendsto
@@ -244,7 +254,8 @@ theorem StronglyContinuousSemigroup.tendsto_average_orbit_zero
   filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
   rw [sub_zero, one_div, intervalIntegral.integral_of_le ht.le]
 
-/-- Joint continuity of the orbit integral `(τ, y) ↦ ∫_0^τ S(σ) y dσ`. -/
+/-- Joint continuity of the orbit integral $`(\tau, y) \mapsto \int_0^\tau S(\sigma) y \, d\sigma`.
+-/
 theorem StronglyContinuousSemigroup.continuous_intervalIntegral_orbit
     (S : StronglyContinuousSemigroup X) :
     Continuous fun p : ℝ × X => ∫ σ in (0 : ℝ)..p.1, S.realOperator σ p.2 :=
@@ -253,7 +264,8 @@ theorem StronglyContinuousSemigroup.continuous_intervalIntegral_orbit
     (S.continuous_realOperator_uncurry.comp
       (continuous_snd.prodMk (continuous_snd.comp continuous_fst))) continuous_fst
 
-/-- `S(a) ∫_0^b S(σ) y dσ = ∫_a^{a+b} S(σ) y dσ` for `a, b ≥ 0`. -/
+/-- $`S(a) \int_0^b S(\sigma) y \, d\sigma = \int_a^{a+b} S(\sigma) y \, d\sigma` for $`a, b \ge 0`.
+-/
 theorem StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit
     (S : StronglyContinuousSemigroup X) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (y : X) :
     S.realOperator a (∫ σ in (0 : ℝ)..b, S.realOperator σ y) =
@@ -269,8 +281,8 @@ theorem StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit
     rw [← S.realOperator_add_apply a σ ha hσ.1, add_comm]
 
 /-- The shift identity for orbit integrals:
-`S(h) ∫_0^t S(σ) y dσ - ∫_0^t S(σ) y dσ = ∫_t^{t+h} S(σ) y dσ - ∫_0^h S(σ) y dσ`
-for `t, h ≥ 0`. -/
+$`S(h) \int_0^t S(\sigma) y \, d\sigma - \int_0^t S(\sigma) y \, d\sigma = \int_t^{t+h} S(\sigma) y \, d\sigma - \int_0^h S(\sigma) y \, d\sigma`
+for $`t, h \ge 0`. -/
 theorem StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit_sub
     (S : StronglyContinuousSemigroup X) {t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h) (y : X) :
     S.realOperator h (∫ σ in (0 : ℝ)..t, S.realOperator σ y) -
@@ -281,8 +293,8 @@ theorem StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit_sub
   rw [S.realOperator_intervalIntegral_orbit hh ht, add_comm t h]
   exact intervalIntegral.integral_interval_sub_interval_comm' (hi _ _) (hi _ _) (hi _ _)
 
-/-- `(S(h) - 1) ∫_0^τ S = (S(τ) - 1) ∫_0^h S` for `τ, h ≥ 0`: both sides are
-`∫_τ^{τ+h} S - ∫_0^h S`. -/
+/-- $`(S(h) - 1) \int_0^{\tau} S = (S(\tau) - 1) \int_0^h S` for $`\tau, h \ge 0`: both sides are
+$`\int_{\tau}^{\tau+h} S - \int_0^h S`. -/
 theorem StronglyContinuousSemigroup.realOperator_intervalIntegral_orbit_sub_comm
     (S : StronglyContinuousSemigroup X) {τ h : ℝ} (hτ : 0 ≤ τ) (hh : 0 ≤ h) (y : X) :
     S.realOperator h (∫ σ in (0 : ℝ)..τ, S.realOperator σ y) -
@@ -307,8 +319,8 @@ private theorem StronglyContinuousSemigroup.tendsto_average_orbit_at
   have h_slope := h_ftc.tendsto_slope_zero_right
   simpa [f, one_div, intervalIntegral.integral_same] using h_slope
 
-/-- The difference quotient of the local orbit integral `∫₀ᵗ S(u)x du` converges to
-`S t x - x` as the time-step `→ 0⁺` (the limit underlying [EN] Lemma II.1.3). -/
+/-- The difference quotient of the local orbit integral $`\int_0^t S(u)x \, du` converges to
+$`S(t)x - x` as the time-step $`\to 0^+` (the limit underlying \[EN\] Lemma II.1.3). -/
 private theorem StronglyContinuousSemigroup.tendsto_quot_integral_orbit
     (S : StronglyContinuousSemigroup X) (x : X) {t : ℝ} (ht : 0 < t) :
     Filter.Tendsto (fun h => (1 / h) •
@@ -337,8 +349,8 @@ private theorem StronglyContinuousSemigroup.tendsto_quot_integral_orbit
     rw [smul_sub]
   simpa [y, intervalIntegral.integral_of_le ht.le] using h_interval
 
-/-- The local orbit integral `∫₀ᵗ S(u)x du` lies in the generator domain `D(A)`
-([EN] Lemma II.1.3). For `t ≤ 0` the integral is over an empty interval, hence `0`. -/
+/-- The local orbit integral $`\int_0^t S(u)x \, du` lies in the generator domain $`D(A)`
+(\[EN\] Lemma II.1.3). For $`t \le 0` the integral is over an empty interval, hence $`0`. -/
 theorem StronglyContinuousSemigroup.integral_orbit_mem_domain
     (S : StronglyContinuousSemigroup X) (x : X) (t : ℝ) :
     (∫ u in Set.Ioc 0 t, S.realOperator u x) ∈ S.domain := by
@@ -346,8 +358,9 @@ theorem StronglyContinuousSemigroup.integral_orbit_mem_domain
   · simp [Set.Ioc_eq_empty (not_lt.2 ht)]
   · exact (S.mem_domain_iff_tendsto _).mpr ⟨_, S.tendsto_quot_integral_orbit x ht⟩
 
-/-- The generator value on the local orbit integral: `A (∫₀ᵗ S(u)x du) = S t x - x`
-([EN] Lemma II.1.3). For `t ≤ 0` both sides are `0`. -/
+/-- The generator value on the local orbit integral:
+$`A\left(\int_0^t S(u)x \, du\right) = S(t)x - x` (\[EN\] Lemma II.1.3). For $`t \le 0` both sides
+are $`0`. -/
 theorem StronglyContinuousSemigroup.generator_integral_orbit
     (S : StronglyContinuousSemigroup X) (x : X) (t : ℝ) :
     S.generator ⟨∫ u in Set.Ioc 0 t, S.realOperator u x, by
@@ -365,7 +378,7 @@ theorem StronglyContinuousSemigroup.generator_integral_orbit
       (S.tendsto_quot_integral_orbit x ht)
 
 /-- The generator domain of a strongly continuous semigroup is dense
-([EN] Lemma II.1.3 and its density corollary). -/
+(\[EN\] Lemma II.1.3 and its density corollary). -/
 theorem StronglyContinuousSemigroup.dense_domain
     (S : StronglyContinuousSemigroup X) : Dense (S.domain : Set X) := by
   intro x

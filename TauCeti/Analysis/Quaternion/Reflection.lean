@@ -13,25 +13,28 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import TauCeti.Algebra.Quaternion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection and real affine changes of Fueter regular functions
 
-Quaternionic conjugation in both the argument and the value exchanges the left and right
-Fueter equations. The reflected function is written `fun q ↦ star (f (star q))`, without
-introducing a separate function carrier. The pointwise equivalences also give the exact
-change of domain `star '' s`, needed to transfer ordered integral formulas between sides.
+Quaternionic conjugation in both the argument and the value exchanges the left and right Fueter
+equations. The reflected function is written $`q \mapsto \overline{f(\overline{q})}`, without
+introducing a separate function carrier. The pointwise equivalences also give the exact change of
+domain $`\operatorname{star}(s)`, needed to transfer ordered integral formulas between sides.
 Because quaternion conjugation is a real linear isometry, reflection also preserves the operator
-norm of `iteratedFDeriv ℝ m` at the conjugate point without any differentiability hypothesis
-(`TauCeti.norm_iteratedFDeriv_star_star`).
+norm of $`\operatorname{iteratedFDeriv}(\mathbb{R}, m)` at the conjugate point without any
+differentiability hypothesis ({forward}`TauCeti.norm_iteratedFDeriv_star_star`).
 
-Translations and real dilations of the argument preserve each side of regularity. We state
-these together as precomposition by `q ↦ p + r • q`, allowing also the constant map `r = 0`.
+Translations and real dilations of the argument preserve each side of regularity. We state these
+together as precomposition by $`q \mapsto p + r \cdot q`, allowing also the constant map $`r = 0`.
 Only pointwise real differentiability is used throughout.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Definition 1 and Proposition 2.
 -/
 
@@ -99,14 +102,16 @@ theorem rightFueterAt_star_star_iff :
     simpa using hf.star_star
   · exact LeftFueterAt.star_star
 
-/-- A right regular function on `s` reflects to a left regular function on `star '' s`. -/
+/-- A right regular function on {lean}`s` reflects to a left regular function on {lean}`star '' s`.
+-/
 theorem RightFueterOn.star_star (hf : RightFueterOn f s) :
     LeftFueterOn (fun x ↦ star (f (star x))) (star '' s) := by
   rw [leftFueterOn_iff]
   rintro _ ⟨x, hx, rfl⟩
   exact (rightFueterOn_iff.mp hf x hx).star_star
 
-/-- A left regular function on `s` reflects to a right regular function on `star '' s`. -/
+/-- A left regular function on {lean}`s` reflects to a right regular function on {lean}`star '' s`.
+-/
 theorem LeftFueterOn.star_star (hf : LeftFueterOn f s) :
     RightFueterOn (fun x ↦ star (f (star x))) (star '' s) := by
   rw [rightFueterOn_iff]
@@ -185,7 +190,7 @@ theorem RightFueterOn.comp_const_add_smul (hf : RightFueterOn f s) (p : ℍ) (r 
   intro q hq
   exact (rightFueterOn_iff.mp hf _ hq).comp_const_add_smul
 
-/-- Quaternion conjugation as a real linear isometry equivalence `ℍ ≃ₗᵢ[ℝ] ℍ`. -/
+/-- Quaternion conjugation as a real linear isometry equivalence {lean}`ℍ ≃ₗᵢ[ℝ] ℍ`. -/
 private def starLIE : ℍ ≃ₗᵢ[ℝ] ℍ where
   toFun := star
   invFun := star
@@ -199,8 +204,9 @@ private theorem starLIE_apply (q : ℍ) : starLIE q = star q :=
   -- `starLIE` is defined directly with `toFun := star`.
   rfl
 
-/-- Reflecting `f : ℍ → ℍ` in both argument and value preserves the operator norm of its `m`-th
-iterated real derivative at the conjugate point, with no differentiability assumption. -/
+/-- Reflecting $`f : \mathbb{H} \to \mathbb{H}` in both argument and value preserves the operator
+norm of its {lean}`m`-th iterated real derivative at the conjugate point, with no differentiability
+assumption. -/
 @[simp]
 theorem norm_iteratedFDeriv_star_star (m : ℕ) (f : ℍ → ℍ) (q : ℍ) :
     ‖iteratedFDeriv ℝ m (fun x ↦ star (f (star x))) q‖ =

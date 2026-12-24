@@ -12,60 +12,65 @@ import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Fourier.Multiplier.TemperedDistribution
 import TauCeti.Analysis.Fourier.RieszTransform.Lp
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{k,p} = H^{k,p}` for Banach targets with a bounded Hilbert transform
+# $`W^{k,p} = H^{k,p}` for Banach targets with a bounded Hilbert transform
 
-Let `X` be a complex Banach space and `1 ≤ p < ∞`, and suppose that the line Hilbert transform,
-the Fourier multiplier with symbol `-i sgn ξ`, is bounded on `Lᵖ(ℝ; X)`
-(`TauCeti.FourierMultiplierBound` for `rieszSymbol (1 : ℝ)`). By the Burkholder–Bourgain theorem,
-for nonzero `X` this holds exactly when `1 < p < ∞` and `X` is a UMD space. Then, for every
-finite-dimensional real inner product space `E` and every natural order `k`, an `Lᵖ` function
-`f : E → X` lies in the weak-derivative Sobolev space `W^{k,p}(E; X)` exactly when its tempered
-distribution lies in Mathlib's Bessel-potential space `H^{k,p}(E, X)`
-(`TauCeti.memWkp_iff_memSobolev_of_hilbert`).
+Let $`X` be a complex Banach space and $`1 \le p < \infty`, and suppose that the line Hilbert
+transform, the Fourier multiplier with symbol $`-i \operatorname{sgn} \xi`, is bounded on
+$`L^p(\mathbb{R}; X)` ({name}`TauCeti.FourierMultiplierBound` for
+{forward_lean (ns := TauCeti)}`rieszSymbol (1 : ℝ)`). By the Burkholder–Bourgain theorem, for
+nonzero $`X` this holds exactly when $`1 < p < \infty` and $`X` is a UMD space. Then, for every
+finite-dimensional real inner product space $`E` and every natural order $`k`, an $`L^p` function
+$`f : E \to X` lies in the weak-derivative Sobolev space $`W^{k,p}(E; X)` exactly when its tempered
+distribution lies in Mathlib's Bessel-potential space $`H^{k,p}(E, X)`
+({forward}`TauCeti.memWkp_iff_memSobolev_of_hilbert`).
 
-The argument follows the scalar one (`TemperedDistribution.memSobolev_add_one_iff`, which uses the
-Mihlin–Hörmander theorem), with the Hilbert transform in place of Mihlin's theorem. The operator
-`J^{-1} ∂_m`, with `J^s` the Bessel potential of order `s`, is `-2π` times the regularized Riesz
-transform with symbol `-i ⟪ξ, m⟫ / (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`, whose multiplier norm is controlled by
-the Hilbert transform by the method of rotations
-(`TauCeti.FourierMultiplierBound.regularizedRiesz_of_hilbert`). Fourier multiplier bounds act on
-every `H^{s,p}(E, X)`
-(`TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_fourierMultiplierBound`), so `∂_m` maps
-`H^{s,p}` to `H^{s-1,p}`
-(`TemperedDistribution.MemSobolev.lineDerivOp_of_hilbert`). Conversely, if
-`f` and its first derivatives lie in `H^{s,p}`, then all derivatives of `f` of order at most two lie
-in `H^{s-1,p}`, and `J² = 1 - (2π)⁻² Δ` raises the order by two
-(`TemperedDistribution.memSobolev_add_two_mul_of_forall_iteratedLineDerivOp`), so `f ∈ H^{s+1,p}`
-(`TemperedDistribution.memSobolev_add_one_iff_of_hilbert`). The inclusions
-`H^{s,p} ⊆ H^{r,p}` for `r ≤ s` hold for every Banach target
-(`TemperedDistribution.MemSobolev.of_le`). Iterating, `f ∈ H^{k,p}` exactly when all iterated
-derivatives of `f` of order at most `k` lie in `H^{0,p} = Lᵖ`
-(`TemperedDistribution.memSobolev_natCast_iff_forall_iteratedLineDerivOp_of_hilbert`),
-which is the description of `W^{k,p}` by tempered derivatives
-(`TauCeti.memWkp_iff_forall_memSobolev_zero_iteratedLineDerivOp`).
+The argument follows the scalar one ({name}`TemperedDistribution.memSobolev_add_one_iff`, which uses
+the Mihlin–Hörmander theorem), with the Hilbert transform in place of Mihlin's theorem. The operator
+$`J^{-1} \partial_m`, with $`J^s` the Bessel potential of order $`s`, is $`-2\pi` times the
+regularized Riesz transform with symbol $`-i \langle \xi, m \rangle / (1 + \|\xi\|^2)^{1/2}`, whose
+multiplier norm is controlled by the Hilbert transform by the method of rotations
+({name}`TauCeti.FourierMultiplierBound.regularizedRiesz_of_hilbert`). Fourier multiplier bounds act
+on every $`H^{s,p}(E, X)`
+({name}`TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_fourierMultiplierBound`), so
+$`\partial_m` maps $`H^{s,p}` to $`H^{s-1,p}`
+({forward}`TemperedDistribution.MemSobolev.lineDerivOp_of_hilbert`). Conversely, if $`f` and its
+first derivatives lie in $`H^{s,p}`, then all derivatives of $`f` of order at most two lie in
+$`H^{s-1,p}`, and $`J^2 = 1 - (2\pi)^{-2} \Delta` raises the order by two
+({name}`TemperedDistribution.memSobolev_add_two_mul_of_forall_iteratedLineDerivOp`), so
+$`f \in H^{s+1,p}` ({forward}`TemperedDistribution.memSobolev_add_one_iff_of_hilbert`). The
+inclusions $`H^{s,p} \subseteq H^{r,p}` for $`r \le s` hold for every Banach target
+({name}`TemperedDistribution.MemSobolev.of_le`). Iterating, $`f \in H^{k,p}` exactly when all
+iterated derivatives of $`f` of order at most $`k` lie in $`H^{0,p} = L^p`
+({forward}`TemperedDistribution.memSobolev_natCast_iff_forall_iteratedLineDerivOp_of_hilbert`),
+which is the description of $`W^{k,p}` by tempered derivatives
+({name}`TauCeti.memWkp_iff_forall_memSobolev_zero_iteratedLineDerivOp`).
 
-At even orders the inclusion `W^{2ℓ,p} ⊆ H^{2ℓ,p}` needs no assumption on `X`
-(`TauCeti.MemWkp.memSobolev_two_mul`). Conversely, for nonzero `E`, an estimate of the
-`W^{k,p}` norm by the `H^{k,p}` norm on Schwartz functions at an odd order `k` forces the Hilbert
-transform to be bounded
-(`TauCeti.fourierMultiplierNorm_hilbert_le_of_eLpNorm_iteratedLineDerivOp_le`).
+At even orders the inclusion $`W^{2\mathcal{l},p} \subseteq H^{2\mathcal{l},p}` needs no assumption
+on $`X`
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.EvenOrder")}`TauCeti.MemWkp.memSobolev_two_mul`).
+Conversely, for nonzero $`E`, an estimate of the $`W^{k,p}` norm by the $`H^{k,p}` norm on Schwartz
+functions at an odd order $`k` forces the Hilbert transform to be bounded
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.HilbertLowerBound")}`TauCeti.fourierMultiplierNorm_hilbert_le_of_eLpNorm_iteratedLineDerivOp_le`).
 
 ## Main declarations
 
-* `TemperedDistribution.MemSobolev.lineDerivOp_of_hilbert`: `∂_m` maps
-  `H^{s,p}(E, X)` to `H^{s-1,p}(E, X)`.
-* `TemperedDistribution.memSobolev_add_one_iff_of_hilbert`: `f ∈ H^{s+1,p}`
-  exactly when `f` and its first derivatives lie in `H^{s,p}`.
-* `TemperedDistribution.memSobolev_natCast_iff_forall_iteratedLineDerivOp_of_hilbert`:
-  `f ∈ H^{k,p}` exactly when its iterated derivatives of order at most `k` lie in `Lᵖ`.
-* `TauCeti.memWkp_iff_memSobolev_of_hilbert`: `W^{k,p}(E; X)` and
-  `H^{k,p}(E, X)` contain the same `Lᵖ` functions.
+* {forward}`TemperedDistribution.MemSobolev.lineDerivOp_of_hilbert`: $`\partial_m` maps
+  $`H^{s,p}(E, X)` to $`H^{s-1,p}(E, X)`.
+* {forward}`TemperedDistribution.memSobolev_add_one_iff_of_hilbert`: $`f \in H^{s+1,p}`
+  exactly when $`f` and its first derivatives lie in $`H^{s,p}`.
+* {forward}`TemperedDistribution.memSobolev_natCast_iff_forall_iteratedLineDerivOp_of_hilbert`:
+  $`f \in H^{k,p}` exactly when its iterated derivatives of order at most $`k` lie in $`L^p`.
+* {forward}`TauCeti.memWkp_iff_memSobolev_of_hilbert`: $`W^{k,p}(E; X)` and
+  $`H^{k,p}(E, X)` contain the same $`L^p` functions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, §5.6, pp. 452–457.
 -/
 
@@ -84,9 +89,10 @@ variable {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {C : ℝ≥0}
 
-/-- **Derivatives lower the order by one.** If the line Hilbert transform is bounded on
-`Lᵖ(ℝ; X)`, `p < ∞`, then every directional derivative maps `H^{s,p}(E, X)` to `H^{s-1,p}(E, X)`.
-For Hilbert targets this is `TemperedDistribution.MemSobolev.lineDerivOp_of_one_lt`. -/
+/-- *Derivatives lower the order by one.* If the line Hilbert transform is bounded on
+$`L^p(\mathbb{R}; X)`, $`p < \infty`, then every directional derivative maps $`H^{s,p}(E, X)` to
+$`H^{s-1,p}(E, X)`. For Hilbert targets this is
+{name}`TemperedDistribution.MemSobolev.lineDerivOp_of_one_lt`. -/
 theorem MemSobolev.lineDerivOp_of_hilbert (hp : p ≠ ∞)
     (hH : FourierMultiplierBound p
       (fun ξ : ℝ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)
@@ -98,10 +104,10 @@ theorem MemSobolev.lineDerivOp_of_hilbert (hp : p ≠ ∞)
     (((hH.regularizedRiesz_of_hilbert Fact.out 1 m).smul Complex.I).congr (.of_forall fun ξ ↦ ?_)))
   simp only [Pi.smul_apply, smul_smul, NNReal.I_mul_regularizedRieszSymbol, NNReal.coe_one]
 
-/-- **One order of regularity through first derivatives.** If the line Hilbert transform is
-bounded on `Lᵖ(ℝ; X)`, `p < ∞`, a tempered distribution lies in `H^{s+1,p}(E, X)` exactly when it
-and all its first directional derivatives lie in `H^{s,p}(E, X)`. For Hilbert targets this is
-`TemperedDistribution.memSobolev_add_one_iff`. -/
+/-- *One order of regularity through first derivatives.* If the line Hilbert transform is bounded on
+$`L^p(\mathbb{R}; X)`, $`p < \infty`, a tempered distribution lies in $`H^{s+1,p}(E, X)` exactly
+when it and all its first directional derivatives lie in $`H^{s,p}(E, X)`. For Hilbert targets this
+is {name}`TemperedDistribution.memSobolev_add_one_iff`. -/
 theorem memSobolev_add_one_iff_of_hilbert (hp : p ≠ ∞)
     (hH : FourierMultiplierBound p
       (fun ξ : ℝ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)
@@ -122,10 +128,10 @@ theorem memSobolev_add_one_iff_of_hilbert (hp : p ≠ ∞)
   · simpa [iteratedLineDerivOp_succ_left, Fin.tail] using
       (hdf (v 1)).lineDerivOp_of_hilbert hp hH (v 0)
 
-/-- **`H^{k,p}` through iterated derivatives.** If the line Hilbert transform is bounded on
-`Lᵖ(ℝ; X)`, `p < ∞`, a tempered distribution lies in `H^{k,p}(E, X)`, `k` a natural number,
-exactly when its iterated directional derivatives of order at most `k` all lie in
-`H^{0,p}(E, X) = Lᵖ(E; X)`. -/
+/-- *$`H^{k,p}` through iterated derivatives.* If the line Hilbert transform is bounded on
+$`L^p(\mathbb{R}; X)`, $`p < \infty`, a tempered distribution lies in $`H^{k,p}(E, X)`, {lean}`k` a
+natural number, exactly when its iterated directional derivatives of order at most {lean}`k` all lie
+in $`H^{0,p}(E, X) = L^p(E; X)`. -/
 theorem memSobolev_natCast_iff_forall_iteratedLineDerivOp_of_hilbert
     (hp : p ≠ ∞)
     (hH : FourierMultiplierBound p
@@ -158,11 +164,11 @@ variable {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {C : ℝ≥0}
 
-/-- **`W^{k,p} = H^{k,p}` for Banach targets with a bounded Hilbert transform.** If the line
-Hilbert transform is bounded on `Lᵖ(ℝ; X)`, `p < ∞`, as it is for UMD spaces `X` and
-`1 < p < ∞`, then for every natural order `k` an `Lᵖ` function `f : E → X` lies in the
-weak-derivative Sobolev space `W^{k,p}(E; X)` exactly when its tempered distribution lies in the
-Bessel-potential space `H^{k,p}(E, X)`. -/
+/-- *$`W^{k,p} = H^{k,p}` for Banach targets with a bounded Hilbert transform.* If the line Hilbert
+transform is bounded on $`L^p(\mathbb{R}; X)`, $`p < \infty`, as it is for UMD spaces {lean}`X` and
+$`1 < p < \infty`, then for every natural order {lean}`k` an $`L^p` function $`f : E \to X` lies in
+the weak-derivative Sobolev space $`W^{k,p}(E; X)` exactly when its tempered distribution lies in
+the Bessel-potential space $`H^{k,p}(E, X)`. -/
 theorem memWkp_iff_memSobolev_of_hilbert (hp : p ≠ ∞)
     (hH : FourierMultiplierBound p
       (fun ξ : ℝ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)

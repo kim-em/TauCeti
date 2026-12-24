@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Semigroups.Generator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the generator domain
 
-This file proves that every operator of a strongly continuous semigroup preserves the domain
-of its infinitesimal generator and commutes with the generator there.  The mechanism is
-`StronglyContinuousSemigroup.tendsto_genQuot_map_of_commute`: a bounded operator commuting with
-the semigroup pushes the generator difference quotient through, so it maps the generator domain to
-itself and commutes with the generator.
+This file proves that every operator of a strongly continuous semigroup preserves the domain of its
+infinitesimal generator and commutes with the generator there. The mechanism is
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_genQuot_map_of_commute)}`StronglyContinuousSemigroup.tendsto_genQuot_map_of_commute`:
+a bounded operator commuting with the semigroup pushes the generator difference quotient through, so
+it maps the generator domain to itself and commutes with the generator.
 
 ## References
 
-The argument follows Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+The argument follows Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
 Lemma II.1.3(ii): apply the bounded semigroup operator to the defining difference-quotient
 limit.
 -/
@@ -34,7 +37,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 namespace StronglyContinuousSemigroup
 
 /-- A bounded operator commuting with the semigroup pushes the generator difference quotient
-through: the quotient based at `T x` is `T` applied to the quotient based at `x`. -/
+through: the quotient based at {lean}`T x` is {lean}`T` applied to the quotient based at {lean}`x`.
+-/
 theorem tendsto_genQuot_map_of_commute (S : StronglyContinuousSemigroup X) (T : X →L[ℝ] X)
     (hT : ∀ (s : ℝ≥0) (x : X), S s (T x) = T (S s x)) {x y : X}
     (h : Filter.Tendsto (fun t => (1 / t) • (S.realOperator t x - x))
@@ -47,8 +51,8 @@ theorem tendsto_genQuot_map_of_commute (S : StronglyContinuousSemigroup X) (T : 
   dsimp only
   rw [Function.comp_apply, S.realOperator_def, hT, map_smul, map_sub]
 
-/-- The difference quotient based at `S s x` is `S s` applied to the difference quotient
-based at `x`. -/
+/-- The difference quotient based at {lean}`S s x` is {lean}`S s` applied to the difference quotient
+based at {lean}`x`. -/
 private theorem tendsto_genQuot_apply (S : StronglyContinuousSemigroup X) (s : ℝ≥0) {x y : X}
     (h : Filter.Tendsto (fun t => (1 / t) • (S.realOperator t x - x))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds y)) :

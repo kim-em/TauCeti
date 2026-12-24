@@ -12,55 +12,59 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 import TauCeti.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Aubin–Lions compactness theorem
 
-Let `X₀` be a normed space and `X`, `X₁` Banach spaces, with a compact operator `i : X₀ → X` and
-an injective continuous linear map `j : X → X₁`. The **Aubin–Lions theorem** says that a sequence
-`uₙ` of functions of time, bounded in `Lᵖ(a, b; X₀)`, whose images `j ∘ i ∘ uₙ` have weak time
-derivatives bounded in `Lʳ(a, b; X₁)` for some `r > 1`, has a subsequence along which `i ∘ uₙ`
-converges in `Lᵖ(a, b; X)`.
+Let $`X_0` be a normed space and $`X`, $`X_1` Banach spaces, with a compact operator
+$`i : X_0 \to X` and an injective continuous linear map $`j : X \to X_1`. The *Aubin–Lions theorem*
+says that a sequence $`u_n` of functions of time, bounded in $`L^p(a, b; X_0)`, whose images
+$`j \circ i \circ u_n` have weak time derivatives bounded in $`L^r(a, b; X_1)` for some $`r > 1`,
+has a subsequence along which $`i \circ u_n` converges in $`L^p(a, b; X)`.
 
 This is the compactness step of the existence theory for nonlinear evolution equations, such as
-the construction of Leray–Hopf weak solutions of the Navier–Stokes equations. There `X₀` is a
-Sobolev space on a bounded set, `X` the corresponding `L²` space and `X₁` a negative Sobolev
-space: energy estimates bound the approximate solutions in `L²(0, T; H¹)` and their time
+the construction of Leray–Hopf weak solutions of the Navier–Stokes equations. There $`X_0` is a
+Sobolev space on a bounded set, $`X` the corresponding $`L^2` space and $`X_1` a negative Sobolev
+space: energy estimates bound the approximate solutions in $`L^2(0, T; H^1)` and their time
 derivatives in a weak norm, and the theorem upgrades the resulting weak convergence to strong
-`L²` convergence, which is what lets nonlinear terms pass to the limit.
+$`L^2` convergence, which is what lets nonlinear terms pass to the limit.
 
-No reflexivity is assumed, as in Simon's version of the theorem. The exponent `p` is arbitrary in
-`[1, ∞]`, `r` is any exponent in `(1, ∞]`, and `X₀` need only be a normed space, not a Banach
-space.
+No reflexivity is assumed, as in Simon's version of the theorem. The exponent $`p` is arbitrary in
+$`[1, \infty]`, $`r` is any exponent in $`(1, \infty]`, and $`X_0` need only be a normed space, not
+a Banach space.
 
 ## Proof
 
-Let `vₙ` be the continuous representative of `j ∘ i ∘ uₙ` on `[a, b]`. By
-`TauCeti.HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm` the `vₙ` are uniformly Hölder continuous
-with exponent `1 - 1 / r > 0`. Their values are also uniformly close to a compact set: on a
-subinterval of length `h` containing `t`, the first moment method gives a time `s` with
-`vₙ s = j (i (uₙ s))` and `‖uₙ s‖ ≤ h⁻¹ ‖uₙ‖_{L¹(a, b)}`, so `vₙ t` lies within `O(h ^ (1 - 1 / r))`
-of the image under `j ∘ i` of a ball of `X₀`, which is relatively compact. By the Arzelà–Ascoli
-theorem (`IsCompact.exists_subseq_uniformCauchySeqOn_of_continuity_modulus`) a subsequence of `vₙ`
-converges uniformly on `[a, b]`. Ehrling's inequality
-`‖i x‖ ≤ ε ‖x‖ + C_ε ‖j (i x)‖`, integrated in time
-(`IsCompactOperator.exists_eLpNorm_le_mul_eLpNorm_add_mul_eLpNorm`), then shows that this
-subsequence of `i ∘ uₙ` is Cauchy in `Lᵖ(a, b; X)`.
+Let $`v_n` be the continuous representative of $`j \circ i \circ u_n` on $`[a, b]`. By
+{name}`TauCeti.HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm` the $`v_n` are uniformly Hölder
+continuous with exponent $`1 - 1 / r > 0`. Their values are also uniformly close to a compact set:
+on a subinterval of length $`h` containing $`t`, the first moment method gives a time $`s` with
+$`v_n(s) = j(i(u_n(s)))` and $`\|u_n s\| \le h^{-1} \|u_n\|_{L^1(a, b)}`, so $`v_n t` lies within
+$`O(h^{1 - 1 / r})` of the image under $`j \circ i` of a ball of $`X_0`, which is relatively
+compact. By the Arzelà–Ascoli theorem
+({name}`IsCompact.exists_subseq_uniformCauchySeqOn_of_continuity_modulus`) a subsequence of $`v_n`
+converges uniformly on $`[a, b]`. Ehrling's inequality
+$`\|i x\| \le \varepsilon \|x\| + C_{\varepsilon} \|j (i x)\|`, integrated in time
+({name}`IsCompactOperator.exists_eLpNorm_le_mul_eLpNorm_add_mul_eLpNorm`), then shows that this
+subsequence of $`i \circ u_n` is Cauchy in $`L^p(a, b; X)`.
 
 ## Main declarations
 
-* `IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn`: the Aubin–Lions
+* {forward}`IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn`: the Aubin–Lions
   theorem.
-* `IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual`: its form
-  for a map `ι : V → H` into a Hilbert space, with the time derivative taken in `V*` through
-  `ι.gelfandDual`, localized by an operator `m` symmetric for the pairing. When `ι` is injective
-  with dense range, `V → H → V*` is a Gelfand triple.
+* {forward}`IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual`: its
+  form for a map $`\iota : V \to H` into a Hilbert space, with the time derivative taken in $`V^*`
+  through the Gelfand dual map of $`\iota`, localized by an operator $`m` symmetric for the pairing.
+  When $`\iota` is injective with dense range, $`V \to H \to V^*` is a Gelfand triple.
 
 ## References
 
-* J.-L. Lions, *Quelques méthodes de résolution des problèmes aux limites non linéaires*,
+* J.-L. Lions, _Quelques méthodes de résolution des problèmes aux limites non linéaires_,
   Dunod, 1969, Chapitre 1, Théorème 5.1.
-* J. Simon, *Compact sets in the space `Lᵖ(0, T; B)`*, Ann. Mat. Pura Appl. **146** (1987),
+* J. Simon, _Compact sets in the space $`L^p(0, T; B)`_, Ann. Mat. Pura Appl. *146* (1987),
   65–96, Corollary 4.
 -/
 
@@ -74,9 +78,10 @@ variable {X₀ X X₁ : Type*} [NormedAddCommGroup X₀] [NormedSpace ℝ X₀]
 
 namespace TauCeti
 
-/-- The value at `t` of the continuous representative `v` of `j ∘ i ∘ u` is within
-`h ^ α * K` of `j (i x)` for some `x` with `‖x‖ ≤ h⁻¹ ‖u‖_{L¹(a, b)}`, provided `v` has the
-modulus of continuity `d ↦ d ^ α * K` on `Icc a b` and `0 < h ≤ b - a`. -/
+/-- The value at {lean}`t` of the continuous representative {lean}`v` of $`j \circ i \circ u` is
+within $`h^{\alpha} \cdot K` of $`j(i(x))` for some $`x` with $`\|x\| \le h^{-1} \|u\|_{L^1(a, b)}`,
+provided {lean}`v` has the modulus of continuity $`d \mapsto d^{\alpha} \cdot K` on {lean}`Icc a b`
+and $`0 < h \le b - a`. -/
 private theorem exists_norm_le_and_norm_sub_le {i : X₀ →L[ℝ] X} {j : X →L[ℝ] X₁} {a b α K h : ℝ}
     (hα : 0 < α) (hK : 0 ≤ K) (hh : 0 < h) (hhb : h ≤ b - a) {u : ℝ → X₀} {v : ℝ → X₁}
     (hu : IntegrableOn (fun t ↦ ‖u t‖) (Ioo a b))
@@ -116,7 +121,8 @@ end TauCeti
 namespace IsCompactOperator
 
 /-- The uniform part of the Aubin–Lions theorem: under its hypotheses, the continuous
-representatives `v n` of `j ∘ i ∘ u n` have a subsequence converging uniformly on `Icc a b`. -/
+representatives $`v(n)` of $`j \circ i \circ u n` have a subsequence converging uniformly on
+{lean}`Icc a b`. -/
 private theorem exists_subseq_uniformCauchySeqOn_of_hasWeakLineDerivOn
     {i : X₀ →L[ℝ] X} (hi : IsCompactOperator i) {j : X →L[ℝ] X₁} {r : ℝ≥0∞} (hr : 1 < r)
     {a b : ℝ} (hab : a < b) {C₁ : ℝ} {M' : ℝ≥0} {u : ℕ → ℝ → X₀} {u' v : ℕ → ℝ → X₁}
@@ -162,9 +168,9 @@ private theorem exists_subseq_uniformCauchySeqOn_of_hasWeakLineDerivOn
     (hx.trans (div_le_div_of_nonneg_right (huC n) hh0.le))))), by
       rw [dist_eq_norm]; exact hxv.trans hhδ⟩
 
-/-- In the setting of the Aubin–Lions theorem, a sequence `i ∘ u n` is Cauchy in `Lᵖ(a, b; X)` if
-`u n` is bounded in `Lᵖ(a, b; X₀)` and the continuous representatives `v n` of `j ∘ i ∘ u n` are
-uniformly Cauchy on `Icc a b`. -/
+/-- In the setting of the Aubin–Lions theorem, a sequence $`i \circ u n` is Cauchy in
+$`L^p(a, b; X)` if $`u(n)` is bounded in $`L^p(a, b; X_0)` and the continuous representatives
+$`v(n)` of $`j \circ i \circ u n` are uniformly Cauchy on {lean}`Icc a b`. -/
 private theorem cauchySeq_toLp_of_uniformCauchySeqOn {i : X₀ →L[ℝ] X} (hi : IsCompactOperator i)
     {j : X →L[ℝ] X₁} (hj : Function.Injective j) {p : ℝ≥0∞} [Fact (1 ≤ p)] {a b : ℝ} {M : ℝ≥0}
     {u : ℕ → ℝ → X₀} {v : ℕ → ℝ → X₁} (hu : ∀ n, MemLp (u n) p (volume.restrict (Ioo a b)))
@@ -216,13 +222,13 @@ private theorem cauchySeq_toLp_of_uniformCauchySeqOn {i : X₀ →L[ℝ] X} (hi 
           (by positivity), ENNReal.ofReal_lt_iff_lt_toReal (by positivity) ENNReal.coe_ne_top]
       simpa using hreal
 
-/-- **The Aubin–Lions theorem.** Let `i : X₀ → X` be a compact operator and `j : X → X₁` an
-injective continuous linear map, where `X₀` is a normed space and `X`, `X₁` are Banach spaces
-(completeness of `X₁` follows from the weak derivative hypothesis), and let `1 ≤ p ≤ ∞` and
-`1 < r ≤ ∞`. Let `u n` be bounded in `Lᵖ(a, b; X₀)`, and let
-`j ∘ i ∘ u n` have weak derivatives `u' n` on `(a, b)` bounded in `Lʳ(a, b; X₁)`. Then a
-subsequence of `i ∘ u n` converges in `Lᵖ(a, b; X)`.
-No reflexivity is assumed, as in Simon's version of the theorem. -/
+/-- *The Aubin–Lions theorem.* Let $`i : X_0 \to X` be a compact operator and $`j : X \to X_1` an
+injective continuous linear map, where {lean}`X₀` is a normed space and {lean}`X`, {lean}`X₁` are
+Banach spaces (completeness of {lean}`X₁` follows from the weak derivative hypothesis), and let
+$`1 \le p \le \infty` and $`1 < r \le \infty`. Let $`u(n)` be bounded in $`L^p(a, b; X_0)`, and let
+$`j \circ i \circ u n` have weak derivatives $`u'(n)` on $`(a, b)` bounded in $`L^r(a, b; X_1)`.
+Then a subsequence of $`i \circ u n` converges in $`L^p(a, b; X)`. No reflexivity is assumed, as in
+Simon's version of the theorem. -/
 theorem exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn [CompleteSpace X]
     {i : X₀ →L[ℝ] X} (hi : IsCompactOperator i) {j : X →L[ℝ] X₁} (hj : Function.Injective j)
     {p r : ℝ≥0∞} (hp : 1 ≤ p) (hr : 1 < r) {a b : ℝ} {M M' : ℝ≥0} {u : ℕ → ℝ → X₀}
@@ -260,8 +266,9 @@ theorem exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn [CompleteSpace X]
     fun n ↦ eLpNorm_congr_ae ?_⟩
   exact (i.comp_memLp' (hu (φ n))).coeFn_toLp.sub EventuallyEq.rfl
 
-/-- The case of `IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual`
-where `ι` has dense range, so that `ι.gelfandDual` is injective. -/
+/-- The case of
+{forward}`IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual` where
+{lean}`ι` has dense range, so that {lean}`ι.gelfandDual` is injective. -/
 private theorem exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual_of_denseRange
     {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] {ι : V →L[ℝ] H} {m : V →L[ℝ] V}
@@ -291,17 +298,19 @@ private theorem exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual_
     hi.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn (ι.gelfandDual_injective hι) hp hr huM
       hderiv' hu'M'
 
-/-- **The Aubin–Lions theorem with the time derivative in `V*`.** Let `ι : V → H` be a continuous
-linear map into a real Hilbert space and `ι.gelfandDual : H → V*` the induced map
-`h ↦ (v ↦ ⟪h, ι v⟫)`. When `ι` has dense range, `ι.gelfandDual` embeds `H` in `V*`, and when `ι`
-is also injective, `V → H → V*` is a Gelfand triple; neither is assumed. Let `m : V → V` be
-a continuous linear map, symmetric for the pairing `⟪ι v, ι w⟫`, such that `ι ∘ m` is compact.
-Let `1 ≤ p ≤ ∞` and `1 < r ≤ ∞`, let `u n` be bounded in `Lᵖ(a, b; V)`, and let
-`ι.gelfandDual ∘ ι ∘ u n` have weak derivatives `u' n` on `(a, b)` bounded in `Lʳ(a, b; V*)`.
-Then a subsequence of `ι ∘ m ∘ u n` converges in `Lᵖ(a, b; H)`.
-For `m = id` and a compact `ι` this is the theorem for a compact map `V → H`, in particular for
-the compact embedding of a Gelfand triple. A cutoff `m` localizes it when `ι` is not compact, as
-for Sobolev spaces on the whole space. -/
+/-- *The Aubin–Lions theorem with the time derivative in $`V^*`.* Let $`\iota : V \to H` be a
+continuous linear map into a real Hilbert space and {lean}`ι.gelfandDual` $`: H \to V^*` the induced
+map {lean}`fun h : H ↦ fun v : V ↦ ⟪h, ι v⟫_ℝ`. When {lean}`ι` has dense range,
+{lean}`ι.gelfandDual` embeds {lean}`H` in $`V^*`, and when {lean}`ι` is also injective,
+$`V \to H \to V^*` is a Gelfand triple; neither is assumed. Let $`m : V \to V` be a continuous
+linear map, symmetric for the pairing $`\langle \iota(v), \iota(w) \rangle`, such that
+$`\iota \circ m` is compact. Let $`1 \le p \le \infty` and $`1 < r \le \infty`, let $`u(n)` be
+bounded in $`L^p(a, b; V)`, and let {lean}`fun n ↦ ι.gelfandDual ∘ ι ∘ u n` have weak derivatives
+$`u'(n)` on $`(a, b)` bounded in $`L^r(a, b; V^*)`. Then a subsequence of $`\iota \circ m \circ u n`
+converges in $`L^p(a, b; H)`. For $`m = \operatorname{id}` and a compact {lean}`ι` this is the
+theorem for a compact map $`V \to H`, in particular for the compact embedding of a Gelfand triple. A
+cutoff {lean}`m` localizes it when {lean}`ι` is not compact, as for Sobolev spaces on the whole
+space. -/
 theorem exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual {V H : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] {ι : V →L[ℝ] H} {m : V →L[ℝ] V} (hi : IsCompactOperator (ι.comp m))

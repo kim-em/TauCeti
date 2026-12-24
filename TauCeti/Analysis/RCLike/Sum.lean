@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality in the triangle inequality for a real-valued sum
@@ -18,9 +21,9 @@ the maximal absolute value all equal the common phase.
 
 ## Main declarations
 
-* `RCLike.eq_norm_of_sum_eq_sum_norm`: a sum equal to the sum of the norms has every summand equal
-  to its norm.
-* `Complex.eq_of_sum_mul_eq_of_norm_eq_one`: positively weighted unit complex numbers whose
+* {forward}`RCLike.eq_norm_of_sum_eq_sum_norm`: a sum equal to the sum of the norms has every
+  summand equal to its norm.
+* {forward}`Complex.eq_of_sum_mul_eq_of_norm_eq_one`: positively weighted unit complex numbers whose
   weighted sum has the maximal absolute value all equal the common phase.
 -/
 
@@ -41,9 +44,9 @@ end RCLike
 
 namespace Complex
 
-/-- **Weighted unit complex numbers of the maximal sum point the same way.** If the unit complex
-numbers `z i`, `i ∈ s`, with positive real weights `d i` have weighted sum `μ₀ * ∑ d i` for a
-unit `μ₀`, then every `z i` equals `μ₀`. -/
+/-- *Weighted unit complex numbers of the maximal sum point the same way.* If the unit complex
+numbers {lean}`z i`, $`i \in s`, with positive real weights {lean}`d i` have weighted sum
+$`\mu_0 \cdot \sum d(i)` for a unit {lean}`μ₀`, then every {lean}`z i` equals {lean}`μ₀`. -/
 theorem eq_of_sum_mul_eq_of_norm_eq_one {ι : Type*} {s : Finset ι} {z : ι → ℂ} {d : ι → ℝ}
     {μ₀ : ℂ} (hμ₀ : ‖μ₀‖ = 1) (hd : ∀ i ∈ s, 0 < d i) (hz : ∀ i ∈ s, ‖z i‖ = 1)
     (hsum : ∑ i ∈ s, (d i : ℂ) * z i = μ₀ * ∑ i ∈ s, (d i : ℂ)) :

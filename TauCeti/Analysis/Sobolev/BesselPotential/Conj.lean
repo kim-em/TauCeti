@@ -10,33 +10,38 @@ public import Mathlib.Analysis.FunctionalSpaces.BesselPotentialSpace
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Sobolev.BesselPotential.Conjugation
 import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complex conjugation on `H^s(ℝⁿ)`
+# Complex conjugation on $`H^s(\mathbb{R}^n)`
 
-Let `E` be a finite-dimensional real inner product space. An `L²` function `u : E → ℂ` lying in
-the Bessel-potential space `H^s` has complex conjugate `conj u` in `H^s` again, with the same norm,
-for every real order `s`. Consequently the real and imaginary parts of `u` lie in the real Sobolev
-functions `TemperedDistribution.realSobolevFunctions E s 2`. This is what is needed to pass
-between complex `H^s` functions, such as the coordinate `u - 1` of a circle-valued gauge, and the
-pairs of real `H^s` functions that define them.
+Let $`E` be a finite-dimensional real inner product space. An $`L^2` function
+$`u : E \to \mathbb{C}` lying in the Bessel-potential space $`H^s` has complex conjugate
+$`\operatorname{conj}(u)` in $`H^s` again, with the same norm, for every real order $`s`.
+Consequently the real and imaginary parts of $`u` lie in the real Sobolev functions
+{name}`TemperedDistribution.realSobolevFunctions` for $`E`, order $`s` and exponent $`2`. This is
+what is needed to pass between complex $`H^s` functions, such as the coordinate $`u - 1` of a
+circle-valued gauge, and the pairs of real $`H^s` functions that define them.
 
-Preservation of `H^s` membership and of the `H^s` norm under complex conjugation are the case
-`L = conj` of the conjugate-linear postcomposition results of
-`TauCeti/Analysis/Sobolev/BesselPotential/Conjugation.lean`
-(`TemperedDistribution.MemSobolev.of_ae_eq_conj`,
-`TemperedDistribution.MemSobolev.norm_toBesselPotentialSpace_of_ae_eq_conj`), since an `L²`
-function agreeing almost everywhere with `conj u` is `star u` in `Lp`; this file derives the real
-and imaginary parts from the membership statement.
+Preservation of $`H^s` membership and of the $`H^s` norm under complex conjugation are the case
+$`L = \operatorname{conj}` of the conjugate-linear postcomposition results of
+{module}`TauCeti.Analysis.Sobolev.BesselPotential.Conjugation`
+({name}`TemperedDistribution.MemSobolev.of_ae_eq_conj`,
+{name}`TemperedDistribution.MemSobolev.norm_toBesselPotentialSpace_of_ae_eq_conj`), since an $`L^2`
+function agreeing almost everywhere with $`\operatorname{conj}(u)` is $`\operatorname{star}(u)` in
+{name (full := MeasureTheory.Lp)}`Lp`; this file derives the real and imaginary parts from the
+membership statement.
 
-The statements are for Lebesgue measure `volume`, the measure of Mathlib's Bessel-potential
-spaces.
+The statements are for Lebesgue measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume`,
+the measure of Mathlib's Bessel-potential spaces.
 
 ## Main declarations
 
-* `TemperedDistribution.re_mem_realSobolevFunctions`,
-  `TemperedDistribution.im_mem_realSobolevFunctions`: the real and imaginary parts of an `L²`
-  function in `H^s` are real `H^s` functions.
+* {forward}`TemperedDistribution.re_mem_realSobolevFunctions`,
+  {forward}`TemperedDistribution.im_mem_realSobolevFunctions`: the real and imaginary parts of an
+  $`L^2` function in $`H^s` are real $`H^s` functions.
 -/
 
 public section
@@ -51,8 +56,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace TemperedDistribution
 
-/-- **The real part of an `H^s` function.** The real part of an `L²` function in `H^s` is a real
-`H^s` function. -/
+/-- *The real part of an $`H^s` function.* The real part of an $`L^2` function in $`H^s` is a real
+$`H^s` function. -/
 theorem re_mem_realSobolevFunctions {s : ℝ} {u : Lp ℂ 2 (volume : Measure E)}
     (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ))) :
     (fun x ↦ (u x).re) ∈ realSobolevFunctions E s 2 := by
@@ -66,8 +71,8 @@ theorem re_mem_realSobolevFunctions {s : ℝ} {u : Lp ℂ 2 (volume : Measure E)
   push_cast
   ring
 
-/-- **The imaginary part of an `H^s` function.** The imaginary part of an `L²` function in `H^s`
-is a real `H^s` function. -/
+/-- *The imaginary part of an $`H^s` function.* The imaginary part of an $`L^2` function in $`H^s`
+is a real $`H^s` function. -/
 theorem im_mem_realSobolevFunctions {s : ℝ} {u : Lp ℂ 2 (volume : Measure E)}
     (hu : MemSobolev s 2 (u : 𝓢'(E, ℂ))) :
     (fun x ↦ (u x).im) ∈ realSobolevFunctions E s 2 := by

@@ -21,83 +21,92 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Function.Lp.Operator.Compact
 import TauCeti.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rellich theorem for Bessel-potential spaces
 
-Let `E` be a finite-dimensional real inner product space and `F` a finite-dimensional complex
-inner product space. For a scalar Schwartz function `φ` and real orders `r < s`, multiplication by
-`φ` followed by the inclusion `H^s ⊆ H^r` is a **compact operator**
-`H^s(E, F) → H^r(E, F)` between Mathlib's Bessel-potential spaces
-(`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`). This is the Rellich
-theorem for a common compact support: if the elements of a bounded subset of `H^s` all satisfy
-`φ u = u`, for instance because they are supported in a compact set on a neighbourhood of which
-`φ = 1`, the subset has compact closure in `H^r`
-(`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`).
+Let $`E` be a finite-dimensional real inner product space and $`F` a finite-dimensional complex
+inner product space. For a scalar Schwartz function $`\varphi` and real orders $`r < s`,
+multiplication by $`\varphi` followed by the inclusion $`H^s \subseteq H^r` is a *compact operator*
+$`H^s(E, F) \to H^r(E, F)` between Mathlib's Bessel-potential spaces
+({forward}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`). This is the Rellich
+theorem for a common compact support: if the elements of a bounded subset of $`H^s` all satisfy
+$`\varphi u = u`, for instance because they are supported in a compact set on a neighbourhood of
+which $`\varphi = 1`, the subset has compact closure in $`H^r`
+({forward}`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`).
 
-Without such a localization the inclusion `H^{s,p} ⊆ H^{r,p}` is not compact, for any `r ≤ s` and
-`1 ≤ p ≤ ∞` (`BesselPotentialSpace.not_isCompactOperator_inclusion`). The translates
-`u (· - k v)`, `k ∈ ℕ`, of a fixed nonzero Schwartz function all have the same `H^{s,p}` and
-`H^{r,p}` norms, but they tend to `0` as tempered distributions, so no subsequence converges in
-`H^{r,p}`. The same argument shows that no nonzero operator commuting with translations is compact
-from `H^{s,p}` to `H^{r,q}`, whatever the orders and exponents
-(`BesselPotentialSpace.not_isCompactOperator_of_comp_eq`): nonzero Fourier multipliers, for
+Without such a localization the inclusion $`H^{s,p} \subseteq H^{r,p}` is not compact, for any
+$`r \le s` and $`1 \le p \le \infty`
+({forward}`BesselPotentialSpace.not_isCompactOperator_inclusion`). The translates $`u(\cdot - k v)`,
+$`k \in \mathbb{N}`, of a fixed nonzero Schwartz function all have the same $`H^{s,p}` and
+$`H^{r,p}` norms, but they tend to $`0` as tempered distributions, so no subsequence converges in
+$`H^{r,p}`. The same argument shows that no nonzero operator commuting with translations is compact
+from $`H^{s,p}` to $`H^{r,q}`, whatever the orders and exponents
+({forward}`BesselPotentialSpace.not_isCompactOperator_of_comp_eq`): nonzero Fourier multipliers, for
 instance convolutions with nonzero Schwartz kernels, are never compact on the whole space.
 
-Combined with Ehrling's lemma, Rellich's theorem gives **Ehrling's inequality for a common compact
-support**: for `t ≤ r < s` and every `ε > 0` there is `C` with
+Combined with Ehrling's lemma, Rellich's theorem gives *Ehrling's inequality for a common compact
+support*: for $`t \le r < s` and every $`\varepsilon > 0` there is $`C` with
 
-`‖φ u‖_{H^r} ≤ ε ‖u‖_{H^s} + C ‖φ u‖_{H^t}`
+$`\|\varphi u\|_{H^r} \le \varepsilon \|u\|_{H^s} + C \|\varphi u\|_{H^t}`
 
-for all `u ∈ H^s` (`BesselPotentialSpace.exists_norm_inclusion_smulLeftCLM_le`), so that
-`‖u‖_{H^r} ≤ ε ‖u‖_{H^s} + C ‖u‖_{H^t}` whenever `φ u = u`
-(`BesselPotentialSpace.exists_norm_inclusion_le_of_smulLeftCLM_eq`). An intermediate Sobolev norm
-of functions supported in a fixed compact set is controlled by an arbitrarily small multiple of a
-stronger norm and a multiple of an arbitrarily weak one.
+for all $`u \in H^s` ({forward}`BesselPotentialSpace.exists_norm_inclusion_smulLeftCLM_le`), so that
+$`\|u\|_{H^r} \le \varepsilon \|u\|_{H^s} + C \|u\|_{H^t}` whenever $`\varphi u = u`
+({forward}`BesselPotentialSpace.exists_norm_inclusion_le_of_smulLeftCLM_eq`). An intermediate
+Sobolev norm of functions supported in a fixed compact set is controlled by an arbitrarily small
+multiple of a stronger norm and a multiple of an arbitrarily weak one.
 
 ## The Fourier argument
 
-Write `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`. The isometries `u ↦ 𝓕 (J^t u)` identify `H^t` with `L²`,
-and in these coordinates the operator `u ↦ φ u` from `H^s` to `H^r` becomes the integral operator
-with the scalar kernel
+Write $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`. The isometries $`u \mapsto \mathcal{F}(J^t u)`
+identify $`H^t` with $`L^2`, and in these coordinates the operator $`u \mapsto \varphi u` from
+$`H^s` to $`H^r` becomes the integral operator with the scalar kernel
 
-`k(ξ, η) = ⟨ξ⟩ ^ r 𝓕 φ (ξ - η) ⟨η⟩ ^ (-s)`,
+$`k(\xi, \eta) = \langle\xi\rangle^r \mathcal{F} \varphi (\xi - \eta) \langle\eta\rangle^{-s}`,
 
-since `𝓕 (φ u) = 𝓕 φ ⋆ 𝓕 u`. This identity is checked on Schwartz functions, which are dense in
-`H^s`. Peetre's inequality bounds `⟨ξ⟩ ^ r ⟨η⟩ ^ (-s)` both by
-`2 ^ (|s| / 2) ⟨ξ - η⟩ ^ |s| ⟨ξ⟩ ^ (r - s)` and by `2 ^ (|r| / 2) ⟨ξ - η⟩ ^ |r| ⟨η⟩ ^ (r - s)`. As
-`r < s`, outside the square `‖ξ‖, ‖η‖ ≤ R` the kernel is therefore at most
-`(1 + R ^ 2) ^ ((r - s) / 2)` times an integrable function of `ξ - η`, so by Schur's test the
-corresponding part of the operator has norm tending to `0` as `R → ∞`. On the square the kernel
-is continuous, so its integral operator is compact
-(`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`). A norm limit of compact operators
-is compact.
+since $`\mathcal{F}(\varphi u) = \mathcal{F} \varphi \star \mathcal{F} u`. This identity is checked
+on Schwartz functions, which are dense in $`H^s`. Peetre's inequality bounds
+$`\langle\xi\rangle^r \langle\eta\rangle^{-s}` both by
+$`2^{|s| / 2} \langle\xi - \eta\rangle^{|s|} \langle\xi\rangle^{r - s}` and by
+$`2^{|r| / 2} \langle\xi - \eta\rangle^{|r|} \langle\eta\rangle^{r - s}`. As $`r < s`, outside the
+square $`\|\xi\|, \|\eta\| \le R` the kernel is therefore at most $`(1 + R^2)^{(r - s) / 2}` times
+an integrable function of $`\xi - \eta`, so by Schur's test the corresponding part of the operator
+has norm tending to $`0` as $`R \to \infty`. On the square the kernel is continuous, so its integral
+operator is compact ({name}`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`). A norm
+limit of compact operators is compact.
 
 ## Main results
 
-* `BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`: `u ↦ φ u` is compact from
-  `H^s` to `H^r` for `r < s`.
-* `BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`: a bounded subset of
-  `H^s` on which multiplication by `φ` is the identity has compact closure in `H^r`.
-* `BesselPotentialSpace.isCompactOperator_piLp_of_smulLeftCLM_eq`: the same in finite Hilbert sums
-  `⨁ₖ H^s ⊆ ⨁ₖ H^r`, for maps between subspaces whose components are fixed by `φ`.
-* `BesselPotentialSpace.isCompactOperator_rangeClosureMap_piMap_inclusion`: the componentwise
-  inclusion between the closures of the ranges of linear maps into `⨁ₖ H^s` and `⨁ₖ H^r` is
-  compact when multiplication by `φ` fixes the components of the values.
-* `BesselPotentialSpace.not_isCompactOperator_of_comp_eq`: an operator `H^{s,p} → H^{r,q}` on the
-  whole space extending a nonzero translation-invariant operator of Schwartz spaces is not compact.
-* `BesselPotentialSpace.not_isCompactOperator_inclusion`: the inclusion `H^{s,p} ⊆ H^{r,p}` on the
-  whole space is not compact.
-* `BesselPotentialSpace.exists_norm_inclusion_smulLeftCLM_le`,
-  `BesselPotentialSpace.exists_norm_inclusion_le_of_smulLeftCLM_eq`: Ehrling's inequality for a
-  common compact support.
+* {forward}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`:
+  $`u \mapsto \varphi u` is compact from $`H^s` to $`H^r` for $`r < s`.
+* {forward}`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`: a bounded
+  subset of $`H^s` on which multiplication by $`\varphi` is the identity has compact closure in
+  $`H^r`.
+* {forward}`BesselPotentialSpace.isCompactOperator_piLp_of_smulLeftCLM_eq`: the same in finite
+  Hilbert sums $`\bigoplus_k H^s \subseteq \bigoplus_k H^r`, for maps between subspaces whose
+  components are fixed by $`\varphi`.
+* {forward}`BesselPotentialSpace.isCompactOperator_rangeClosureMap_piMap_inclusion`: the
+  componentwise inclusion between the closures of the ranges of linear maps into $`\bigoplus_k H^s`
+  and $`\bigoplus_k H^r` is compact when multiplication by $`\varphi` fixes the components of the
+  values.
+* {forward}`BesselPotentialSpace.not_isCompactOperator_of_comp_eq`: an operator
+  $`H^{s,p} \to H^{r,q}` on the whole space extending a nonzero translation-invariant operator of
+  Schwartz spaces is not compact.
+* {forward}`BesselPotentialSpace.not_isCompactOperator_inclusion`: the inclusion
+  $`H^{s,p} \subseteq H^{r,p}` on the whole space is not compact.
+* {forward}`BesselPotentialSpace.exists_norm_inclusion_smulLeftCLM_le`,
+  {forward}`BesselPotentialSpace.exists_norm_inclusion_le_of_smulLeftCLM_eq`: Ehrling's inequality
+  for a common compact support.
 
 ## References
 
-* G. B. Folland, *Introduction to Partial Differential Equations*, 2nd ed., Princeton University
+* G. B. Folland, _Introduction to Partial Differential Equations_, 2nd ed., Princeton University
   Press, 1995, Chapter 6 (Rellich's theorem for Sobolev spaces with a common compact support).
-* G. Ehrling, *On a type of eigenvalue problem for certain elliptic differential operators*,
-  Math. Scand. **2** (1954), 267–285.
+* G. Ehrling, _On a type of eigenvalue problem for certain elliptic differential operators_,
+  Math. Scand. *2* (1954), 267–285.
 -/
 
 public section
@@ -113,13 +122,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace BesselPotentialSpace
 
-/-- The scalar Fourier-side kernel `⟨ξ⟩ ^ r 𝓕 φ (ξ - η) ⟨η⟩ ^ (-s)` of `u ↦ φ u` from `H^s` to
-`H^r`, as a multiple of the identity of `F`. -/
+/-- The scalar Fourier-side kernel
+$`\langle\xi\rangle^r \mathcal{F} \varphi (\xi - \eta) \langle\eta\rangle^{-s}` of
+$`u \mapsto \varphi u` from $`H^s` to $`H^r`, as a multiple of the identity of {lean}`F`. -/
 private def rellichKernel (φ : 𝓢(E, ℂ)) (r s : ℝ) (ξ η : E) : F →L[ℂ] F :=
   ((((1 + ‖ξ‖ ^ 2) ^ (r / 2) * (1 + ‖η‖ ^ 2) ^ (-s / 2) : ℝ) : ℂ) * 𝓕 φ (ξ - η)) •
     ContinuousLinearMap.id ℂ F
 
-/-- The integrable function of `ξ - η` dominating the kernel. -/
+/-- The integrable function of $`\xi - \eta` dominating the kernel. -/
 private def rellichBound (φ : 𝓢(E, ℂ)) (r s : ℝ) (ζ : E) : ℝ :=
   2 ^ (|s| / 2) * ((1 + ‖ζ‖ ^ 2) ^ (|s| / 2) * ‖𝓕 φ ζ‖) +
     2 ^ (|r| / 2) * ((1 + ‖ζ‖ ^ 2) ^ (|r| / 2) * ‖𝓕 φ ζ‖)
@@ -148,8 +158,8 @@ private theorem continuous_rellichKernel :
   exact hc.smul (continuous_const (y := ContinuousLinearMap.id ℂ F))
 
 omit [CompleteSpace F] in
-/-- The kernel is dominated by `(1 + R ^ 2) ^ ((r - s) / 2)` times the integrable function
-`rellichBound` of `ξ - η` as soon as `‖ξ‖ ≥ R` or `‖η‖ ≥ R`. -/
+/-- The kernel is dominated by $`(1 + R^2)^{(r - s) / 2}` times the integrable function
+{name}`rellichBound` of $`\xi - \eta` as soon as $`\|\xi\| \ge R` or $`\|\eta\| \ge R`. -/
 private theorem norm_rellichKernel_le_of_le (h : r ≤ s) {R : ℝ} (hR : 0 ≤ R) {ξ η : E}
     (hξη : R ≤ ‖ξ‖ ∨ R ≤ ‖η‖) :
     ‖rellichKernel (F := F) φ r s ξ η‖ ≤
@@ -184,13 +194,13 @@ private theorem norm_rellichKernel_le_of_le (h : r ≤ s) {R : ℝ} (hR : 0 ≤ 
           positivity
 
 omit [CompleteSpace F] in
-/-- The kernel is dominated by the integrable function `rellichBound` of `ξ - η`. -/
+/-- The kernel is dominated by the integrable function {name}`rellichBound` of $`\xi - \eta`. -/
 private theorem norm_rellichKernel_le (h : r ≤ s) (ξ η : E) :
     ‖rellichKernel (F := F) φ r s ξ η‖ ≤ rellichBound φ r s (ξ - η) := by
   simpa using norm_rellichKernel_le_of_le (F := F) (φ := φ) h le_rfl (Or.inl (norm_nonneg ξ))
 
 omit [CompleteSpace F] in
-/-- Row and column bounds for a kernel dominated by `c` times a function of `ξ - η`. -/
+/-- Row and column bounds for a kernel dominated by {lean}`c` times a function of $`\xi - \eta`. -/
 private theorem lintegral_enorm_le_of_norm_le_sub {L : E → E → F →L[ℂ] F} {c : ℝ} (hc : 0 ≤ c)
     (hL : ∀ ξ η, ‖L ξ η‖ ≤ c * rellichBound φ r s (ξ - η)) :
     (∀ ξ, ∫⁻ η, ‖L ξ η‖ₑ ≤ (((c * ∫ ζ, rellichBound φ r s ζ).toNNReal : ℝ≥0) : ℝ≥0∞)) ∧
@@ -207,7 +217,7 @@ private theorem lintegral_enorm_le_of_norm_le_sub {L : E → E → F →L[ℂ] F
     fun η ↦ (lintegral_mono (hle · η)).trans
       (TauCeti.lintegral_ofReal_sub_right_eq_ofReal_integral hk hk0 η).le⟩
 
-/-- The integral operator on `L²` with the kernel `rellichKernel`. -/
+/-- The integral operator on $`L^2` with the kernel {name}`rellichKernel`. -/
 private def rellichOperator (φ : 𝓢(E, ℂ)) (h : r ≤ s) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   TauCeti.integralOperatorLp (rellichKernel φ r s) 2
@@ -217,9 +227,10 @@ private def rellichOperator (φ : 𝓢(E, ℂ)) (h : r ≤ s) :
     (.of_forall (lintegral_enorm_le_of_norm_le_sub zero_le_one
       fun ξ η ↦ by simpa using norm_rellichKernel_le h ξ η).2)
 
-/-- For `r < s` and finite-dimensional `F`, the integral operator with the kernel
-`⟨ξ⟩ ^ r 𝓕 φ (ξ - η) ⟨η⟩ ^ (-s)` is compact on `L²`: it is the norm limit of its truncations to
-the squares `‖ξ‖, ‖η‖ ≤ R`, whose kernels are continuous on compact sets. -/
+/-- For $`r < s` and finite-dimensional {lean}`F`, the integral operator with the kernel
+$`\langle\xi\rangle^r \mathcal{F} \varphi (\xi - \eta) \langle\eta\rangle^{-s}` is compact on
+$`L^2`: it is the norm limit of its truncations to the squares $`\|\xi\|, \|\eta\| \le R`, whose
+kernels are continuous on compact sets. -/
 private theorem isCompactOperator_rellichOperator [FiniteDimensional ℂ F] (h : r < s) :
     IsCompactOperator (rellichOperator (F := F) φ h.le) := by
   refine isClosed_setOfPred_isCompactOperator.closure_subset (Metric.mem_closure_iff.2
@@ -279,7 +290,8 @@ private theorem isCompactOperator_rellichOperator [FiniteDimensional ℂ F] (h :
       (integral_nonneg rellichBound_nonneg))]
     exact hRε
 
-/-- The isometry `u ↦ 𝓕 (J^t u)` from `H^t` onto `L²`, the weighted Fourier transform. -/
+/-- The isometry $`u \mapsto \mathcal{F}(J^t u)` from $`H^t` onto $`L^2`, the weighted Fourier
+transform. -/
 private def fourierWeighted (t : ℝ) : H^{t}(E, F) ≃L[ℂ] Lp F 2 (volume : Measure E) :=
   (toLpₗᵢ E F t 2).toContinuousLinearEquiv.trans (Lp.fourierTransformₗᵢ E F).toContinuousLinearEquiv
 
@@ -291,7 +303,8 @@ private theorem fourierWeighted_apply (t : ℝ) (u : H^{t}(E, F)) :
   -- The Fourier transform on `L²` is by definition `Lp.fourierTransformₗᵢ`.
   rfl
 
-/-- On a Schwartz function `u`, the weighted Fourier transform is the function `⟨ξ⟩ ^ t 𝓕 u`. -/
+/-- On a Schwartz function {lean}`u`, the weighted Fourier transform is the function
+$`\langle\xi\rangle^t \mathcal{F} u`. -/
 private theorem fourierWeighted_toBesselPotentialSpaceCLM (t : ℝ) (u : 𝓢(E, F)) :
     fourierWeighted t (SchwartzMap.toBesselPotentialSpaceCLM t 2 u) =ᵐ[volume]
       fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (t / 2) : ℝ) : ℂ) • 𝓕 u ξ := by
@@ -305,8 +318,10 @@ private theorem fourierWeighted_toBesselPotentialSpaceCLM (t : ℝ) (u : 𝓢(E,
     (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (t / 2) : ℝ) : ℂ)) (𝓕 u)) two_ne_zero volume] with ξ hξ
   rw [hξ, SchwartzMap.smulLeftCLM_apply_apply hw]
 
-/-- In weighted Fourier coordinates, `u ↦ φ u` from `H^s` to `H^r` is the integral operator with
-the kernel `⟨ξ⟩ ^ r 𝓕 φ (ξ - η) ⟨η⟩ ^ (-s)`: `𝓕 (φ u) = 𝓕 φ ⋆ 𝓕 u`. -/
+/-- In weighted Fourier coordinates, $`u \mapsto \varphi u` from $`H^s` to $`H^r` is the integral
+operator with the kernel
+$`\langle\xi\rangle^r \mathcal{F} \varphi (\xi - \eta) \langle\eta\rangle^{-s}`:
+$`\mathcal{F}(\varphi u) = \mathcal{F} \varphi \star \mathcal{F} u`. -/
 private theorem fourierWeighted_comp_eq (φ : 𝓢(E, ℂ)) (h : r ≤ s) :
     (fourierWeighted (E := E) (F := F) r : H^{r}(E, F) →L[ℂ] Lp F 2 (volume : Measure E)) ∘L
         (inclusion h ∘L smulLeftCLM s φ) =
@@ -335,9 +350,9 @@ private theorem fourierWeighted_comp_eq (φ : 𝓢(E, ℂ)) (h : r ≤ s) :
   push_cast
   linear_combination (((1 + ‖ξ‖ ^ 2) ^ (r / 2) : ℝ) : ℂ) * 𝓕 φ (ξ - η) * hcancel
 
-/-- **Rellich's theorem for Bessel-potential spaces.** For a finite-dimensional complex inner
-product space `F`, a scalar Schwartz function `φ` and real orders `r < s`, the operator
-`u ↦ φ u` from `H^s(E, F)` to `H^r(E, F)` is compact. -/
+/-- *Rellich's theorem for Bessel-potential spaces.* For a finite-dimensional complex inner
+product space {lean}`F`, a scalar Schwartz function {lean}`φ` and real orders $`r < s`, the operator
+$`u \mapsto \varphi u` from $`H^s(E, F)` to $`H^r(E, F)` is compact. -/
 theorem isCompactOperator_inclusion_comp_smulLeftCLM [FiniteDimensional ℂ F] (φ : 𝓢(E, ℂ))
     (h : r < s) :
     IsCompactOperator (inclusion h.le ∘L smulLeftCLM s φ : H^{s}(E, F) →L[ℂ] H^{r}(E, F)) := by
@@ -353,11 +368,11 @@ theorem isCompactOperator_inclusion_comp_smulLeftCLM [FiniteDimensional ℂ F] (
     (fourierWeighted (E := E) (F := F) s : H^{s}(E, F) →L[ℂ] Lp F 2 (volume : Measure E))).clm_comp
     ((fourierWeighted (E := E) (F := F) r).symm : Lp F 2 (volume : Measure E) →L[ℂ] H^{r}(E, F))
 
-/-- **Rellich's theorem for a common compact support.** For a finite-dimensional complex inner
-product space `F`, a scalar Schwartz function `φ` and real orders `r < s`, a bounded subset `S` of
-`H^s(E, F)` on which multiplication by `φ` is the identity has compact closure in `H^r(E, F)`.
-For instance, `φ u = u` when `u` is supported in a compact set on a neighbourhood of which
-`φ = 1`. -/
+/-- *Rellich's theorem for a common compact support.* For a finite-dimensional complex inner product
+space {lean}`F`, a scalar Schwartz function {lean}`φ` and real orders $`r < s`, a bounded subset
+{lean}`S` of $`H^s(E, F)` on which multiplication by {lean}`φ` is the identity has compact closure
+in $`H^r(E, F)`. For instance, $`\varphi u = u` when $`u` is supported in a compact set on a
+neighbourhood of which $`\varphi = 1`. -/
 theorem isCompact_closure_image_inclusion_of_smulLeftCLM_eq [FiniteDimensional ℂ F]
     {φ : 𝓢(E, ℂ)} (h : r < s) {S : Set H^{s}(E, F)} (hS : Bornology.IsBounded S)
     (hφ : ∀ u ∈ S, smulLeftCLM s φ u = u) :
@@ -368,9 +383,11 @@ theorem isCompact_closure_image_inclusion_of_smulLeftCLM_eq [FiniteDimensional �
   exact (isCompactOperator_inclusion_comp_smulLeftCLM (F := F) φ h)
     |>.isCompact_closure_image_of_bounded hS
 
-/-- **Ehrling's inequality for a common compact support.** For a finite-dimensional complex inner
-product space `F`, a scalar Schwartz function `φ`, real orders `t ≤ r < s` and `ε > 0`, there is
-`C ≥ 0` with `‖φ u‖_{H^r} ≤ ε ‖u‖_{H^s} + C ‖φ u‖_{H^t}` for every `u ∈ H^s(E, F)`. -/
+/-- *Ehrling's inequality for a common compact support.* For a finite-dimensional complex inner
+product space {lean}`F`, a scalar Schwartz function {lean}`φ`, real orders $`t \le r < s` and
+$`\varepsilon > 0`, there is $`C \ge 0` with
+$`\|\varphi u\|_{H^r} \le \varepsilon \|u\|_{H^s} + C \|\varphi u\|_{H^t}` for every
+$`u \in H^s(E, F)`. -/
 theorem exists_norm_inclusion_smulLeftCLM_le [FiniteDimensional ℂ F] (φ : 𝓢(E, ℂ)) {t : ℝ}
     (htr : t ≤ r) (hrs : r < s) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ u : H^{s}(E, F),
@@ -380,10 +397,10 @@ theorem exists_norm_inclusion_smulLeftCLM_le [FiniteDimensional ℂ F] (φ : �
     |>.exists_norm_le_mul_norm_add_mul_norm (inclusion_injective htr) hε
   exact ⟨C, hC, fun u ↦ by simpa [inclusion_inclusion] using h u⟩
 
-/-- **Ehrling's inequality for a common compact support**, for elements fixed by multiplication by
-a scalar Schwartz function `φ`, for instance those supported in a compact set on a neighbourhood of
-which `φ = 1`: for real orders `t ≤ r < s` and `ε > 0` there is `C ≥ 0` with
-`‖u‖_{H^r} ≤ ε ‖u‖_{H^s} + C ‖u‖_{H^t}` whenever `φ u = u`. -/
+/-- *Ehrling's inequality for a common compact support*, for elements fixed by multiplication by a
+scalar Schwartz function {lean}`φ`, for instance those supported in a compact set on a neighbourhood
+of which $`\varphi = 1`: for real orders $`t \le r < s` and $`\varepsilon > 0` there is $`C \ge 0`
+with $`\|u\|_{H^r} \le \varepsilon \|u\|_{H^s} + C \|u\|_{H^t}` whenever $`\varphi u = u`. -/
 theorem exists_norm_inclusion_le_of_smulLeftCLM_eq [FiniteDimensional ℂ F] (φ : 𝓢(E, ℂ))
     {t : ℝ} (htr : t ≤ r) (hrs : r < s) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ u : H^{s}(E, F), smulLeftCLM s φ u = u →
@@ -391,13 +408,14 @@ theorem exists_norm_inclusion_le_of_smulLeftCLM_eq [FiniteDimensional ℂ F] (φ
   obtain ⟨C, hC, h⟩ := exists_norm_inclusion_smulLeftCLM_le (F := F) φ htr hrs hε
   exact ⟨C, hC, fun u hu ↦ by simpa [hu] using h u⟩
 
-/-- **Rellich's theorem in a finite Hilbert sum, for a common compact support.** Let `L : X → Y`
-be read in the finite Hilbert sums `⨁ₖ H^s(E, F)` and `⨁ₖ H^r(E, F)`, for real orders `r < s`,
-through a continuous map `i` with `i 0 = 0` and a closed embedding `j`, so that every component of
-`j (L x)` is the inclusion of the corresponding component of `i x`. If multiplication by a scalar
-Schwartz function `φ` fixes every component of every `i x`, then `L` is compact. Typically `i` and
-`j` are the inclusions of a subspace of `⨁ₖ H^s(E, F)` and of a closed subspace of
-`⨁ₖ H^r(E, F)`, such as the Sobolev spaces of a compact manifold read in finitely many charts. -/
+/-- *Rellich's theorem in a finite Hilbert sum, for a common compact support.* Let $`L : X \to Y` be
+read in the finite Hilbert sums $`\bigoplus_k H^s(E, F)` and $`\bigoplus_k H^r(E, F)`, for real
+orders $`r < s`, through a continuous map {lean}`i` with {lean}`i 0 = 0` and a closed embedding
+{lean}`j`, so that every component of $`j(L(x))` is the inclusion of the corresponding component of
+$`i(x)`. If multiplication by a scalar Schwartz function {lean}`φ` fixes every component of every
+$`i(x)`, then {lean}`L` is compact. Typically {lean}`i` and {lean}`j` are the inclusions of a
+subspace of $`\bigoplus_k H^s(E, F)` and of a closed subspace of $`\bigoplus_k H^r(E, F)`, such as
+the Sobolev spaces of a compact manifold read in finitely many charts. -/
 theorem isCompactOperator_piLp_of_smulLeftCLM_eq [FiniteDimensional ℂ F] {κ X Y : Type*}
     [Finite κ] [Zero X] [TopologicalSpace X] [TopologicalSpace Y] (φ : 𝓢(E, ℂ)) (h : r < s)
     {i : X → PiLp 2 fun _ : κ ↦ H^{s}(E, F)} (hi : Continuous i) (hi0 : i 0 = 0)
@@ -415,13 +433,13 @@ theorem isCompactOperator_piLp_of_smulLeftCLM_eq [FiniteDimensional ℂ F] {κ X
   rw [← preimage_comp, hjL, preimage_comp]
   exact hi.continuousAt.preimage_mem_nhds (by rwa [hi0])
 
-/-- **Rellich's theorem for closures of ranges in a finite Hilbert sum.** Let `R` and `R'` be
-linear maps from a vector space `D` to the finite Hilbert sums `⨁ₖ H^s(E, F)` and `⨁ₖ H^r(E, F)`,
-for real orders `r < s`, with `R' u` the componentwise inclusion of `R u`. If multiplication by a
-scalar Schwartz function `φ` fixes every component of every `R u`, then the componentwise
-inclusion from the closure of the range of `R` to that of `R'` is compact. The Sobolev spaces of
-functions and of sections on a compact manifold, the closures of the chart readings of smooth
-objects, are of this form. -/
+/-- *Rellich's theorem for closures of ranges in a finite Hilbert sum.* Let {lean}`R` and {lean}`R'`
+be linear maps from a vector space {lean}`D` to the finite Hilbert sums $`\bigoplus_k H^s(E, F)` and
+$`\bigoplus_k H^r(E, F)`, for real orders $`r < s`, with $`R'(u)` the componentwise inclusion of
+$`R(u)`. If multiplication by a scalar Schwartz function {lean}`φ` fixes every component of every
+$`R(u)`, then the componentwise inclusion from the closure of the range of {lean}`R` to that of
+{lean}`R'` is compact. The Sobolev spaces of functions and of sections on a compact manifold, the
+closures of the chart readings of smooth objects, are of this form. -/
 theorem isCompactOperator_rangeClosureMap_piMap_inclusion [FiniteDimensional ℂ F] {κ D : Type*}
     [Fintype κ] [AddCommGroup D] [Module ℂ D] (φ : 𝓢(E, ℂ)) (h : r < s)
     {R : D →ₗ[ℂ] PiLp 2 fun _ : κ ↦ H^{s}(E, F)} {R' : D →ₗ[ℂ] PiLp 2 fun _ : κ ↦ H^{r}(E, F)}
@@ -444,10 +462,11 @@ variable {G G' : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpac
   [NormedAddCommGroup G'] [NormedSpace ℂ G'] [CompleteSpace G'] {p q : ℝ≥0∞} [Fact (1 ≤ p)]
   [Fact (1 ≤ q)]
 
-/-- **Translation-invariant operators on the whole space are not compact.** Let `A` be a nonzero
-continuous linear map of Schwartz spaces commuting with the translations `u ↦ u (· - a)`, and let
-`T : H^{s,p}(E, G) → H^{r,q}(E, G')` extend it, for any real orders `s`, `r` and exponents
-`1 ≤ p, q ≤ ∞`. If `E` is nonzero, `T` is not a compact operator. -/
+/-- *Translation-invariant operators on the whole space are not compact.* Let {lean}`A` be a nonzero
+continuous linear map of Schwartz spaces commuting with the translations $`u \mapsto u (\cdot - a)`,
+and let $`T : H^{s,p}(E, G) \to H^{r,q}(E, G')` extend it, for any real orders {lean}`s`, {lean}`r`
+and exponents $`1 \le p, q \le \infty`. If {lean}`E` is nonzero, {lean}`T` is not a compact
+operator. -/
 theorem not_isCompactOperator_of_comp_eq [Nontrivial E] {A : 𝓢(E, G) →L[ℂ] 𝓢(E, G')}
     (hA : A ≠ 0)
     (hτ : ∀ (a : E) (u : 𝓢(E, G)), A (u.compSubConstCLM ℂ a) = (A u).compSubConstCLM ℂ a)
@@ -498,11 +517,12 @@ theorem not_isCompactOperator_of_comp_eq [Nontrivial E] {A : 𝓢(E, G) →L[ℂ
     rw [hTx, SchwartzMap.norm_toBesselPotentialSpaceCLM_compSubConstCLM]
   exact hAu (norm_eq_zero.1 (tendsto_const_nhds_iff.1 (hnorm.congr hconst)))
 
-/-- **Rellich's theorem fails on the whole space.** For a nonzero space `E`, a nonzero `G`, real
-orders `r ≤ s` and `1 ≤ p ≤ ∞`, the inclusion `H^{s,p}(E, G) ⊆ H^{r,p}(E, G)` is not a compact
-operator: the translates of a fixed nonzero Schwartz function form a bounded sequence in
-`H^{s,p}` with no convergent subsequence in `H^{r,p}`. A common compact support restores
-compactness (`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`). -/
+/-- *Rellich's theorem fails on the whole space.* For a nonzero space {lean}`E`, a nonzero
+{lean}`G`, real orders $`r \le s` and $`1 \le p \le \infty`, the inclusion
+$`H^{s,p}(E, G) \subseteq H^{r,p}(E, G)` is not a compact operator: the translates of a fixed
+nonzero Schwartz function form a bounded sequence in $`H^{s,p}` with no convergent subsequence in
+$`H^{r,p}`. A common compact support restores compactness
+({name}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`). -/
 theorem not_isCompactOperator_inclusion [Nontrivial E] [Nontrivial G] (h : r ≤ s) :
     ¬IsCompactOperator (inclusion h : H^{s, p}(E, G) →L[ℂ] H^{r, p}(E, G)) := by
   refine not_isCompactOperator_of_comp_eq (A := ContinuousLinearMap.id ℂ 𝓢(E, G)) ?_

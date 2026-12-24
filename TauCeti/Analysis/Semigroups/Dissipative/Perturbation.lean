@@ -8,32 +8,35 @@ module
 public import TauCeti.LinearAlgebra.LinearPMap.Shift
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Perturbation
 public import TauCeti.Analysis.Semigroups.Dissipative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dissipativity under a bounded perturbation
 
-Adding a bounded operator `B` to an unbounded operator `A` costs at most `‖B‖` of dissipativity:
-if `A` is dissipative then `B + A - ‖B‖ I` is again dissipative, because the triangle inequality
-absorbs `B x` into the extra `‖B‖ ‖x‖` gained by shifting the spectral parameter. Maximality is
-inherited too: the range condition for the perturbed operator comes from the Neumann
-perturbation of a resolvent point
-(`ContinuousLinearMap.mem_continuousResolventSet_vadd`), applied at a spectral parameter large
-enough that `‖B‖ ‖R(lambda, A)‖ < 1`.
+Adding a bounded operator $`B` to an unbounded operator $`A` costs at most $`\|B\|` of
+dissipativity: if $`A` is dissipative then $`B + A - \|B\| I` is again dissipative, because the
+triangle inequality absorbs $`B x` into the extra $`\|B\| \|x\|` gained by shifting the spectral
+parameter. Maximality is inherited too: the range condition for the perturbed operator comes from
+the Neumann perturbation of a resolvent point
+({name}`ContinuousLinearMap.mem_continuousResolventSet_vadd`), applied at a spectral parameter large
+enough that $`\|B\| \|R(\lambda, A)\| < 1`.
 
-Together these say that the Lumer--Phillips hypothesis set is stable under bounded
-perturbations, which is what makes the bounded perturbation theorem for generators
-(`TauCeti.Semigroups.IsMDissipative.exists_stronglyContinuousSemigroup_generator_eq_vadd`) a
-consequence of Lumer--Phillips.
+Together these say that the Lumer--Phillips hypothesis set is stable under bounded perturbations,
+which is what makes the bounded perturbation theorem for generators
+({name (scope := "TauCeti.Analysis.Semigroups.Generation.BoundedPerturbation")}`TauCeti.Semigroups.IsMDissipative.exists_stronglyContinuousSemigroup_generator_eq_vadd`)
+a consequence of Lumer--Phillips.
 
 ## Main results
 
-* `TauCeti.Semigroups.IsDissipative.subScalar_vadd`: `B + A - ‖B‖ I` is dissipative.
-* `TauCeti.Semigroups.IsMDissipative.subScalar_vadd`: `B + A - ‖B‖ I` is m-dissipative.
+* {forward}`TauCeti.Semigroups.IsDissipative.subScalar_vadd`: $`B + A - \|B\| I` is dissipative.
+* {forward}`TauCeti.Semigroups.IsMDissipative.subScalar_vadd`: $`B + A - \|B\| I` is m-dissipative.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section III.1;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section III.1;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Chapter 3, Theorem 1.1.
 -/
 
@@ -43,8 +46,8 @@ namespace TauCeti.Semigroups
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {A : X →ₗ.[ℝ] X}
 
-/-- **Dissipativity survives a bounded perturbation**, at the cost of shifting by `‖B‖`: if `A`
-is dissipative and `B` is bounded, then `B + A - ‖B‖ I` is dissipative. -/
+/-- *Dissipativity survives a bounded perturbation*, at the cost of shifting by $`\|B\|`: if
+{lean}`A` is dissipative and {lean}`B` is bounded, then $`B + A - \|B\| I` is dissipative. -/
 theorem IsDissipative.subScalar_vadd (hA : IsDissipative A) (B : X →L[ℝ] X) :
     IsDissipative (LinearPMap.subScalar ((B : X →ₗ[ℝ] X) +ᵥ A) ‖B‖) := by
   rw [LinearPMap.subScalar_vadd]
@@ -65,8 +68,8 @@ theorem IsDissipative.subScalar_vadd (hA : IsDissipative A) (B : X →L[ℝ] X) 
 
 variable [CompleteSpace X]
 
-/-- **Maximal dissipativity survives a bounded perturbation.** If `A` is m-dissipative and `B` is
-bounded, then `B + A - ‖B‖ I` is m-dissipative. -/
+/-- *Maximal dissipativity survives a bounded perturbation.* If {lean}`A` is m-dissipative and
+{lean}`B` is bounded, then $`B + A - \|B\| I` is m-dissipative. -/
 theorem IsMDissipative.subScalar_vadd (hA : IsMDissipative A) (B : X →L[ℝ] X) :
     IsMDissipative (LinearPMap.subScalar ((B : X →ₗ[ℝ] X) +ᵥ A) ‖B‖) := by
   have hdis := hA.isDissipative.subScalar_vadd B

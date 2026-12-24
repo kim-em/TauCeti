@@ -9,25 +9,28 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.Local
 import TauCeti.Analysis.Distribution.OfFun
 import TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.Basic
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing local Sobolev representatives of distributions
 
-If a scalar distribution is locally `H^{k,p}` around the closure of a relatively compact open
+If a scalar distribution is locally $`H^{k,p}` around the closure of a relatively compact open
 set, each of its real components on that open set is the distribution of a unique
-`W^{k,p}` function. The input can be any distribution with the stated local regularity.
-A cutoff equal to one around the closed patch gives a whole-space `H^{k,p}` distribution.
-Its `Lᵖ` representative has
-`W^{k,p}` real components, which can be restricted to the prescribed open set.
+$`W^{k,p}` function. The input can be any distribution with the stated local regularity.
+A cutoff equal to one around the closed patch gives a whole-space $`H^{k,p}` distribution.
+Its $`L^p` representative has
+$`W^{k,p}` real components, which can be restricted to the prescribed open set.
 
 ## Main declarations
 
-* `Distribution.existsUnique_wkp_mapCLM_restrictCLM_of_isLocallyMemSobolevAt` gives
-  the real component of a local `H^{k,p}` distribution on a relatively compact open set.
-* `Distribution.existsUnique_wkp_restrictCLM_of_isLocallySobolevAt_ofReal` gives
-  the `W^{k,2}` representative of a real distribution from the local Fourier criterion
+* {forward}`Distribution.existsUnique_wkp_mapCLM_restrictCLM_of_isLocallyMemSobolevAt` gives
+  the real component of a local $`H^{k,p}` distribution on a relatively compact open set.
+* {forward}`Distribution.existsUnique_wkp_restrictCLM_of_isLocallySobolevAt_ofReal` gives
+  the $`W^{k,2}` representative of a real distribution from the local Fourier criterion
   on its complexification.
-* `Distribution.exists_open_wkp_restrictCLM_of_forall_isLocallySobolevAt_ofReal` chooses
+* {forward}`Distribution.exists_open_wkp_restrictCLM_of_forall_isLocallySobolevAt_ofReal` chooses
   a relatively compact open neighbourhood when regularity is known on a compact set.
 -/
 
@@ -41,9 +44,9 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω U : Opens E}
 
-/-- If a distribution is locally `H^{k,p}` throughout the compact closure of `U`, its component
-under any real linear functional, restricted to `U`, is represented by a unique element
-of `W^{k,p}(U)`. The order `k` is any nonnegative integer. -/
+/-- If a distribution is locally $`H^{k,p}` throughout the compact closure of {lean}`U`, its
+component under any real linear functional, restricted to {lean}`U`, is represented by a unique
+element of $`W^{k,p}(U)`. The order {lean}`k` is any nonnegative integer. -/
 theorem existsUnique_wkp_mapCLM_restrictCLM_of_isLocallyMemSobolevAt
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) (k : ℕ)
     (T : 𝓓'(Ω, ℂ)) (L : ℂ →L[ℝ] ℝ) (hU : IsCompact (closure (U : Set E))) :
@@ -79,8 +82,8 @@ theorem existsUnique_wkp_mapCLM_restrictCLM_of_isLocallyMemSobolevAt
   exact ofFun_injective (TauCeti.Wkp.locallyIntegrableOn_value k v)
     (TauCeti.Wkp.locallyIntegrableOn_value k wU) (hv.symm.trans hval)
 
-/-- Local Fourier `H^k` regularity of the complexification of a real distribution recognizes its
-native `W^{k,2}` representative on a relatively compact open set. -/
+/-- Local Fourier $`H^k` regularity of the complexification of a real distribution recognizes its
+native $`W^{k,2}` representative on a relatively compact open set. -/
 theorem existsUnique_wkp_restrictCLM_of_isLocallySobolevAt_ofReal (k : ℕ) (T : 𝓓'(Ω, ℝ))
     (hU : IsCompact (closure (U : Set E)))
     (hreg : ∀ x ∈ closure (U : Set E), (mapCLM ofRealCLM T).IsLocallySobolevAt k x) :
@@ -93,8 +96,8 @@ theorem existsUnique_wkp_restrictCLM_of_isLocallySobolevAt_ofReal (k : ℕ) (T :
     ENNReal.one_lt_two ENNReal.ofNat_ne_top k (mapCLM ofRealCLM T) reCLM hU
       (fun x hx ↦ isLocallyMemSobolevAt_two_iff.2 (hreg x hx))
 
-/-- A real distribution whose complexification is `H^k` near every point of a compact set has a
-unique `W^{k,2}` representative on a relatively compact open neighbourhood of that set. -/
+/-- A real distribution whose complexification is $`H^k` near every point of a compact set has a
+unique $`W^{k,2}` representative on a relatively compact open neighbourhood of that set. -/
 theorem exists_open_wkp_restrictCLM_of_forall_isLocallySobolevAt_ofReal (k : ℕ)
     (T : 𝓓'(Ω, ℝ)) {K : Set E} (hK : IsCompact K)
     (hreg : ∀ x ∈ K, (mapCLM ofRealCLM T).IsLocallySobolevAt k x) :

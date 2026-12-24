@@ -10,42 +10,48 @@ public import TauCeti.Analysis.Semigroups.Group.SpectralMeasure.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Wiener
 import TauCeti.Analysis.SpecificLimits.Cesaro.Integral
 import TauCeti.Analysis.InnerProductSpace.OperatorIdentities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time averages of correlations of a unitary group
 
-Let `U` be a unitary C₀-group on a complete complex Hilbert space `H` and `v ∈ H`. The Cesàro
-averages of the squared correlations `|⟪v, U_t v⟫|²` converge to the sum of the fourth powers of
-the norms of the eigenprojections of `v`:
+Let $`U` be a unitary C₀-group on a complete complex Hilbert space $`H` and $`v \in H`. The Cesàro
+averages of the squared correlations $`|\langle v, U_t v\rangle|^2` converge to the sum of the
+fourth powers of the norms of the eigenprojections of $`v`:
 
-`T⁻¹ ∫₀ᵀ |⟪v, U_t v⟫|² dt → Σ_ω ‖P_ω v‖⁴`
+$`T^{-1} \int_0^T |\langle v, U_t v\rangle|^2 \, dt \to \sum_{\omega} \|P_{\omega} v\|^4`
 
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_norm_inner_sq`), where
-`P_ω` is the orthogonal projection onto the common eigenspace `{u : U_t u = e^{iωt} u}`. Hence the
-averages tend to `0` exactly when `v` is orthogonal to every eigenspace
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_norm_inner_sq_zero_iff`).
+({forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_norm_inner_sq`),
+where $`P_{\omega}` is the orthogonal projection onto the common eigenspace
+$`\{u : U_t u = e^{i\omega t} u\}`. Hence the averages tend to $`0` exactly when $`v` is orthogonal
+to every eigenspace
+({forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_norm_inner_sq_zero_iff`).
 This is the Hilbert-space half of the eigenfunction criterion for weak mixing.
 
-The squared limit is proved as follows: Bochner's theorem gives the spectral measure `σ_v` with
-`charFun σ_v t = ⟪v, U_t v⟫` (`IsUnitary.existsUnique_spectralMeasure`), Wiener's lemma
-(`TauCeti.tendsto_average_norm_charFun_sq`) gives the limit `Σ_ξ σ_v({ξ})²`, and the
-atomic-mass identity
-(`IsUnitary.norm_starProjection_eigenspace_sq_eq_measureReal_singleton`) gives
-`σ_v({ω}) = ‖P_ω v‖²`.
+The squared limit is proved as follows: Bochner's theorem gives the spectral measure $`\sigma_v`
+with $`\operatorname{charFun}(\sigma_v, t) = \langle v, U_t v\rangle`
+({name (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.existsUnique_spectralMeasure)}`IsUnitary.existsUnique_spectralMeasure`),
+Wiener's lemma ({name}`TauCeti.tendsto_average_norm_charFun_sq`) gives the limit
+$`\sum_{\xi} \sigma_v(\{\xi\})^2`, and the atomic-mass identity
+({name (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.norm_starProjection_eigenspace_sq_eq_measureReal_singleton)}`IsUnitary.norm_starProjection_eigenspace_sq_eq_measureReal_singleton`)
+gives $`\sigma_v(\{\omega\}) = \|P_{\omega} v\|^2`.
 
-For vectors `f`, `g` orthogonal to every common eigenspace the Cesàro averages of the mixed
-correlations vanish too: `T⁻¹ ∫₀ᵀ |⟪g, U_t f⟫| dt → 0`
-(`IsUnitary.tendsto_average_norm_inner_of_forall_mem_orthogonal`).
-The diagonal case follows from the squared one since `x ≤ x² / ε + ε` for `x ≥ 0` and `ε > 0`,
-and polarization (`LinearMap.norm_inner_le_add`) bounds `|⟪g, U_t f⟫|` by a quarter of the sum
-of the four diagonal correlations of `f ± g` and `f ± i g`. If `U` fixes a unit vector `e` and every
-eigenvector is a multiple of `e`, the centered correlations `⟪g, U_t f⟫ - ⟪e, f⟫ ⟪g, e⟫` therefore
-vanish in Cesàro mean for all `f`, `g`
-(`IsUnitary.tendsto_average_norm_inner_sub_of_forall_mem_eigenspace`).
+For vectors $`f`, $`g` orthogonal to every common eigenspace the Cesàro averages of the mixed
+correlations vanish too: $`T^{-1} \int_0^T |\langle g, U_t f\rangle| \, dt \to 0`
+({forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_norm_inner_of_forall_mem_orthogonal)}`IsUnitary.tendsto_average_norm_inner_of_forall_mem_orthogonal`).
+The diagonal case follows from the squared one since $`x \le x^2 / \varepsilon + \varepsilon` for
+$`x \ge 0` and $`\varepsilon > 0`, and polarization ({name}`LinearMap.norm_inner_le_add`) bounds
+$`|\langle g, U_t f\rangle|` by a quarter of the sum of the four diagonal correlations of $`f \pm g`
+and $`f \pm i g`. If $`U` fixes a unit vector $`e` and every eigenvector is a multiple of $`e`, the
+centered correlations $`\langle g, U_t f\rangle - \langle e, f\rangle \langle g, e\rangle` therefore
+vanish in Cesàro mean for all $`f`, $`g`
+({forward (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_norm_inner_sub_of_forall_mem_eigenspace)}`IsUnitary.tendsto_average_norm_inner_sub_of_forall_mem_eigenspace`).
 
 ## References
 
-* M. Hochman, *Notes on ergodic theory* (2012), Section 6.6.
+* M. Hochman, _Notes on ergodic theory_ (2012), Section 6.6.
 -/
 
 public section
@@ -62,9 +68,11 @@ namespace IsUnitary
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 variable {U : StronglyContinuousGroup H}
 
-/-- **Averaged squared correlations.** For a unitary C₀-group `U` on a complete complex Hilbert
-space and `v ∈ H`, `T⁻¹ ∫₀ᵀ ‖⟪v, U_t v⟫‖² dt → Σ_ω ‖P_ω v‖⁴`, where `P_ω` is the orthogonal
-projection onto the common eigenspace at angular frequency `ω`. -/
+/-- *Averaged squared correlations.* For a unitary C₀-group {lean}`U` on a complete complex Hilbert
+space and $`v \in H`,
+$`T^{-1} \int_0^T \|\langle v, U_t v\rangle\|^2 \, dt \to \sum_{\omega} \|P_{\omega} v\|^4`, where
+$`P_{\omega}` is the orthogonal projection onto the common eigenspace at angular frequency
+$`\omega`. -/
 theorem tendsto_average_norm_inner_sq (hU : U.IsUnitary) (v : H) :
     Tendsto (fun T : ℝ ↦ T⁻¹ * ∫ t in (0 : ℝ)..T, ‖⟪v, U t v⟫_ℂ‖ ^ 2) atTop
       (𝓝 (∑' ω : ℝ, ‖(U.eigenspace hU.isComplexLinear ω).starProjection v‖ ^ 4)) := by
@@ -76,9 +84,9 @@ theorem tendsto_average_norm_inner_sq (hU : U.IsUnitary) (v : H) :
   simp_rw [hmass, hσ]
   exact tendsto_average_norm_charFun_sq σ
 
-/-- **Vanishing averaged correlations.** For a unitary C₀-group `U` on a complete complex Hilbert
-space and `v ∈ H`, `T⁻¹ ∫₀ᵀ ‖⟪v, U_t v⟫‖² dt → 0` iff `v` is orthogonal to every common
-eigenspace of `U`. -/
+/-- *Vanishing averaged correlations.* For a unitary C₀-group {lean}`U` on a complete complex
+Hilbert space and $`v \in H`, $`T^{-1} \int_0^T \|\langle v, U_t v\rangle\|^2 \, dt \to 0` iff
+{lean}`v` is orthogonal to every common eigenspace of {lean}`U`. -/
 theorem tendsto_average_norm_inner_sq_zero_iff (hU : U.IsUnitary) (v : H) :
     Tendsto (fun T : ℝ ↦ T⁻¹ * ∫ t in (0 : ℝ)..T, ‖⟪v, U t v⟫_ℂ‖ ^ 2) atTop (𝓝 0) ↔
       ∀ ω : ℝ, v ∈ (U.eigenspace hU.isComplexLinear ω)ᗮ := by
@@ -90,8 +98,9 @@ theorem tendsto_average_norm_inner_sq_zero_iff (hU : U.IsUnitary) (v : H) :
     ← hU.norm_starProjection_eigenspace_sq_eq_measureReal_singleton ω v hσ]
   exact pow_eq_zero_iff two_ne_zero
 
-/-- **Vanishing averaged correlations.** For a unitary C₀-group `U` on a complete complex Hilbert
-space and `v ∈ H` orthogonal to every common eigenspace of `U`, `T⁻¹ ∫₀ᵀ ‖⟪v, U_t v⟫‖ dt → 0`. -/
+/-- *Vanishing averaged correlations.* For a unitary C₀-group {lean}`U` on a complete complex
+Hilbert space and $`v \in H` orthogonal to every common eigenspace of {lean}`U`,
+$`T^{-1} \int_0^T \|\langle v, U_t v\rangle\| \, dt \to 0`. -/
 theorem tendsto_average_norm_inner_self_of_forall_mem_orthogonal (hU : U.IsUnitary) {v : H}
     (hv : ∀ ω : ℝ, v ∈ (U.eigenspace hU.isComplexLinear ω)ᗮ) :
     Tendsto (fun T : ℝ ↦ T⁻¹ * ∫ t in (0 : ℝ)..T, ‖⟪v, U t v⟫_ℂ‖) atTop (𝓝 0) := by
@@ -107,9 +116,9 @@ theorem tendsto_average_norm_inner_self_of_forall_mem_orthogonal (hU : U.IsUnita
     rw [← div_eq_inv_mul, div_add' _ _ _ hε.ne', le_div_iff₀ hε]
     nlinarith [sq_nonneg (‖⟪v, U t v⟫_ℂ‖ - ε), mul_nonneg hx hε.le]
 
-/-- **Vanishing averaged mixed correlations.** For a unitary C₀-group `U` on a complete complex
-Hilbert space and `f g ∈ H` orthogonal to every common eigenspace of `U`,
-`T⁻¹ ∫₀ᵀ ‖⟪g, U_t f⟫‖ dt → 0`. -/
+/-- *Vanishing averaged mixed correlations.* For a unitary C₀-group {lean}`U` on a complete complex
+Hilbert space and $`f g \in H` orthogonal to every common eigenspace of {lean}`U`,
+$`T^{-1} \int_0^T \|\langle g, U_t f\rangle\| \, dt \to 0`. -/
 theorem tendsto_average_norm_inner_of_forall_mem_orthogonal (hU : U.IsUnitary) {f g : H}
     (hf : ∀ ω : ℝ, f ∈ (U.eigenspace hU.isComplexLinear ω)ᗮ)
     (hg : ∀ ω : ℝ, g ∈ (U.eigenspace hU.isComplexLinear ω)ᗮ) :
@@ -144,9 +153,11 @@ theorem tendsto_average_norm_inner_of_forall_mem_orthogonal (hU : U.IsUnitary) {
     norm_nonneg ⟪f + Complex.I • g, U t (f + Complex.I • g)⟫_ℂ,
     norm_nonneg ⟪f - Complex.I • g, U t (f - Complex.I • g)⟫_ℂ]
 
-/-- **Vanishing averaged centered correlations.** Let `U` be a unitary C₀-group on a complete
-complex Hilbert space, fixing a unit vector `e`, whose eigenvectors at every frequency are
-multiples of `e`. Then for all `f g ∈ H`, `T⁻¹ ∫₀ᵀ ‖⟪g, U_t f⟫ - ⟪e, f⟫ ⟪g, e⟫‖ dt → 0`. -/
+/-- *Vanishing averaged centered correlations.* Let {lean}`U` be a unitary C₀-group on a complete
+complex Hilbert space, fixing a unit vector {lean}`e`, whose eigenvectors at every frequency are
+multiples of {lean}`e`. Then for all $`f g \in H`,
+$`T^{-1} \int_0^T \|\langle g, U_t f\rangle - \langle e, f\rangle \langle g, e\rangle\| \, dt \to 0`.
+-/
 theorem tendsto_average_norm_inner_sub_of_forall_mem_eigenspace (hU : U.IsUnitary) {e : H}
     (he : ⟪e, e⟫_ℂ = 1) (hUe : ∀ t, U t e = e)
     (heig : ∀ (ω : ℝ) (u : H), u ∈ U.eigenspace hU.isComplexLinear ω → ∃ c : ℂ, u = c • e)

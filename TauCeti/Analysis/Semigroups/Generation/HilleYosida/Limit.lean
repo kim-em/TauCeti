@@ -7,48 +7,54 @@ module
 
 public import TauCeti.Analysis.Semigroups.Generation.HilleYosida.Convergence
 public import TauCeti.Analysis.Semigroups.Generation.LimitSemigroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponent-zero Hille--Yosida limit semigroup
 
-Let `A` be a densely defined operator on a real Banach space. Suppose every positive real number
-belongs to its resolvent set and, for some `M ≥ 1`,
+Let $`A` be a densely defined operator on a real Banach space. Suppose every positive real number
+belongs to its resolvent set and, for some $`M \ge 1`,
 
-`‖R(lambda, A) ^ n‖ ≤ M / lambda ^ n`
+$`\|R(\lambda, A)^n\| \le M / \lambda^n`
 
-for every `n ≥ 1` and `lambda > 0`. The Yosida exponentials `exp (t A_lambda) x` are uniformly
-Cauchy on compact nonnegative time intervals. This file turns their pointwise limits into a
-strongly continuous semigroup and proves its exponent-zero growth bound `‖S(t)‖ ≤ M`.
+for every $`n \ge 1` and $`\lambda > 0`. The Yosida exponentials $`\exp(t A_\lambda) x` are
+uniformly Cauchy on compact nonnegative time intervals. This file turns their pointwise limits into
+a strongly continuous semigroup and proves its exponent-zero growth bound $`\|S(t)\| \le M`.
 
-The underlying limit is `TauCeti.Semigroups.yosidaLimit`, shared with the Lumer--Phillips
+The underlying limit is {name}`TauCeti.Semigroups.yosidaLimit`, shared with the Lumer--Phillips
 construction. The semigroup packaging is obtained from the shared constructor
-`TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto` in `LimitSemigroup.lean`.
+{name}`TauCeti.Semigroups.yosidaLimitSemigroupOfTendsto` in
+{module}`TauCeti.Analysis.Semigroups.Generation.LimitSemigroup`.
 
 This is the limit stage of the Hille--Yosida generation theorem. The generator identification and
 the scalar unshift are carried out in
-`TauCeti/Analysis/Semigroups/Generation/HilleYosida/Generation.lean`.
+{module -checked}`TauCeti.Analysis.Semigroups.Generation.HilleYosida.Generation`.
 
 ## Main results
 
-* `TauCeti.Semigroups.tendsto_yosidaLimit_of_norm_resolvent_pow_le`: the Yosida exponentials
-  converge pointwise to `yosidaLimit`.
-* `TauCeti.Semigroups.tendstoUniformlyOn_exp_yosidaApproximation_of_norm_resolvent_pow_le`: uniform
-  convergence on compact nonnegative intervals.
-* `TauCeti.Semigroups.norm_yosidaLimit_le_of_norm_resolvent_pow_le`: each limit vector satisfies
-  `‖yosidaLimit A t x‖ ≤ M * ‖x‖`.
-* `TauCeti.Semigroups.hilleYosidaLimitSemigroup`: the resulting strongly continuous semigroup.
-* `TauCeti.Semigroups.hilleYosidaLimitSemigroup_apply`: evaluating the limit semigroup.
-* `TauCeti.Semigroups.hilleYosidaLimitSemigroup_realOperator_apply_of_nonneg`: evaluating the
-  real-time operator at nonnegative times.
-* `TauCeti.Semigroups.hasGrowthBound_hilleYosidaLimitSemigroup`: its growth bound `(0, M)`.
-* `TauCeti.Semigroups.tendsto_hilleYosidaLimitSemigroup`: convergence of approximating orbits to the
-  semigroup orbits.
+* {forward}`TauCeti.Semigroups.tendsto_yosidaLimit_of_norm_resolvent_pow_le`: the Yosida
+  exponentials converge pointwise to {forward}`TauCeti.Semigroups.yosidaLimit`.
+* {forward}`TauCeti.Semigroups.tendstoUniformlyOn_exp_yosidaApproximation_of_norm_resolvent_pow_le`:
+  uniform convergence on compact nonnegative intervals.
+* {forward}`TauCeti.Semigroups.norm_yosidaLimit_le_of_norm_resolvent_pow_le`: each limit vector
+  satisfies $`\|\operatorname{yosidaLimit}(A, t, x)\| \le M \|x\|`.
+* {forward}`TauCeti.Semigroups.hilleYosidaLimitSemigroup`: the resulting strongly continuous
+  semigroup.
+* {forward}`TauCeti.Semigroups.hilleYosidaLimitSemigroup_apply`: evaluating the limit semigroup.
+* {forward}`TauCeti.Semigroups.hilleYosidaLimitSemigroup_realOperator_apply_of_nonneg`: evaluating
+  the real-time operator at nonnegative times.
+* {forward}`TauCeti.Semigroups.hasGrowthBound_hilleYosidaLimitSemigroup`: its growth bound
+  $`(0, M)`.
+* {forward}`TauCeti.Semigroups.tendsto_hilleYosidaLimitSemigroup`: convergence of approximating
+  orbits to the semigroup orbits.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem II.3.8.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Chapter 1, Theorem 5.3.
 -/
 
@@ -107,7 +113,7 @@ private theorem eventually_norm_exp_smul_yosidaApproximation_le_of_norm_resolven
     fun n hn => hpow n hn lambda hlambda
 
 /-- Under the exponent-zero Hille--Yosida bounds, each limit vector satisfies
-`‖yosidaLimit A t x‖ ≤ M * ‖x‖` at nonnegative times. -/
+{lean}`‖yosidaLimit A t x‖ ≤ M * ‖x‖` at nonnegative times. -/
 theorem norm_yosidaLimit_le_of_norm_resolvent_pow_le {t : ℝ} (ht : 0 ≤ t) (x : X) :
     ‖yosidaLimit A t x‖ ≤ M * ‖x‖ :=
   norm_yosidaLimit_le_of_tendsto_of_norm_le
@@ -126,21 +132,21 @@ def hilleYosidaLimitSemigroup : StronglyContinuousSemigroup X :=
     (fun _t ht =>
       eventually_norm_exp_smul_yosidaApproximation_le_of_norm_resolvent_pow_le hM hpow ht)
 
-/-- Evaluating the exponent-zero Hille--Yosida limit semigroup at `t` on `x` yields
-`yosidaLimit A t x`. -/
+/-- Evaluating the exponent-zero Hille--Yosida limit semigroup at {lean}`t` on {lean}`x` yields
+{lean}`yosidaLimit A t x`. -/
 @[simp]
 theorem hilleYosidaLimitSemigroup_apply (t : ℝ≥0) (x : X) :
     hilleYosidaLimitSemigroup hM hres hpow hdense t x = yosidaLimit A t x :=
   yosidaLimitSemigroupOfTendsto_apply _ _ _ t x
 
 /-- Evaluating the real-time operator of the exponent-zero Hille--Yosida limit semigroup at a
-nonnegative time `t` yields `yosidaLimit A t x`. -/
+nonnegative time {lean}`t` yields {lean}`yosidaLimit A t x`. -/
 @[simp]
 theorem hilleYosidaLimitSemigroup_realOperator_apply_of_nonneg {t : ℝ} (ht : 0 ≤ t) (x : X) :
     (hilleYosidaLimitSemigroup hM hres hpow hdense).realOperator t x = yosidaLimit A t x :=
   yosidaLimitSemigroupOfTendsto_realOperator_apply_of_nonneg _ _ _ ht x
 
-/-- The exponent-zero Hille--Yosida limit semigroup has growth bound `(0, M)`. -/
+/-- The exponent-zero Hille--Yosida limit semigroup has growth bound $`(0, M)`. -/
 theorem hasGrowthBound_hilleYosidaLimitSemigroup :
     (hilleYosidaLimitSemigroup hM hres hpow hdense).HasGrowthBound 0 M :=
   hasGrowthBound_yosidaLimitSemigroupOfTendsto hM _ _ _

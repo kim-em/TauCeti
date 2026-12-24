@@ -14,78 +14,82 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{k,p}` and `H^{k,p}` norms are equivalent on the whole space
+# The $`W^{k,p}` and $`H^{k,p}` norms are equivalent on the whole space
 
-For `1 < p < ∞` and a natural number `k`, Calderón's theorem
-(`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) says that a real `Lᵖ` function on
-a finite-dimensional real inner product space `E` is the value of an element of the
-weak-derivative Sobolev space `W^{k,p}(E)` exactly when its complexification lies in Mathlib's
-Bessel-potential space `H^{k,p}(E)`. This file upgrades that identification of sets to an
-identification of Banach spaces: the map
+For $`1 < p < \infty` and a natural number $`k`, Calderón's theorem
+({name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) says that a real $`L^p`
+function on a finite-dimensional real inner product space $`E` is the value of an element of the
+weak-derivative Sobolev space $`W^{k,p}(E)` exactly when its complexification lies in Mathlib's
+Bessel-potential space $`H^{k,p}(E)`. This file upgrades that identification of sets to an
+identification of Banach spaces: the continuous real-linear map
 
-`TauCeti.Wkp.toBesselPotentialSpace : W^{k,p}(E) →L[ℝ] H^{k,p}(E, ℂ)`,
+{forward}`TauCeti.Wkp.toBesselPotentialSpace` $`\colon W^{k,p}(E) \to H^{k,p}(E, \mathbb{C})`,
 
-sending `u` to its complexified value, is a real-linear isomorphism onto the closed subspace of
-the elements of `H^{k,p}(E, ℂ)` represented by real functions, so that the two norms are
-equivalent: `‖u‖_{W^{k,p}} ≤ C ‖u‖_{H^{k,p}} ≤ C' ‖u‖_{W^{k,p}}` with `C, C'` depending only on `E`,
-`k` and `p`.
+sending $`u` to its complexified value, is a real-linear isomorphism onto the closed subspace of the
+elements of $`H^{k,p}(E, \mathbb{C})` represented by real functions, so that the two norms are
+equivalent: $`\|u\|_{W^{k,p}} \le C \|u\|_{H^{k,p}} \le C' \|u\|_{W^{k,p}}` with $`C, C'` depending
+only on $`E`, $`k` and $`p`.
 
-The identification commutes with derivatives: the value of `d ∈ W^{j,q}(E)` is a weak directional
-derivative of the value of `u ∈ W^{k,p}(E)` exactly when the tempered distribution of `d` is the
-corresponding derivative of the tempered distribution of `u`.
+The identification commutes with derivatives: the value of $`d \in W^{j,q}(E)` is a weak directional
+derivative of the value of $`u \in W^{k,p}(E)` exactly when the tempered distribution of $`d` is the
+corresponding derivative of the tempered distribution of $`u`.
 
 ## The argument
 
-Both spaces are complete, and both embed continuously into the tempered distributions, the
-Sobolev space through its value in `Lᵖ` and the Bessel-potential space through its tempered
-distribution (`BesselPotentialSpace.continuous_toDistr`). The map agrees with these embeddings, so
-its graph is closed and the closed graph theorem makes it continuous
-(`BesselPotentialSpace.continuous_of_continuous_toDistr`).
-It is injective, since an `Lᵖ` function is determined by its tempered distribution. Its range is
-closed: by Calderón's theorem it is the preimage, under the continuous inclusion
-`H^{k,p} ⊆ H^{0,p} = Lᵖ` (`BesselPotentialSpace.inclusionLp`), of the complexified real functions,
-which are closed in `Lᵖ(E, ℂ)` since taking real parts is a continuous retraction onto them. The
-open mapping theorem then bounds the inverse on the range
-(`ContinuousLinearMap.antilipschitz_of_injective_of_isClosed_range`).
+Both spaces are complete, and both embed continuously into the tempered distributions, the Sobolev
+space through its value in $`L^p` and the Bessel-potential space through its tempered distribution
+({name}`BesselPotentialSpace.continuous_toDistr`). The map agrees with these embeddings, so its
+graph is closed and the closed graph theorem makes it continuous
+({name}`BesselPotentialSpace.continuous_of_continuous_toDistr`). It is injective, since an $`L^p`
+function is determined by its tempered distribution. Its range is closed: by Calderón's theorem it
+is the preimage, under the continuous inclusion $`H^{k,p} \subseteq H^{0,p} = L^p`
+({name}`BesselPotentialSpace.inclusionLp`), of the complexified real functions, which are closed in
+$`L^p(E, \mathbb{C})` since taking real parts is a continuous retraction onto them. The open mapping
+theorem then bounds the inverse on the range
+({name}`ContinuousLinearMap.antilipschitz_of_injective_of_isClosed_range`).
 
-No explicit value of the constants is claimed. The statements are for Lebesgue measure `volume`,
-the measure of Mathlib's Bessel-potential spaces.
+No explicit value of the constants is claimed. The statements are for Lebesgue measure
+{name}`MeasureTheory.MeasureSpace.volume`, the measure of Mathlib's Bessel-potential spaces.
 
 ## Main declarations
 
-* `TauCeti.Wkp.toBesselPotentialSpace`: the identification `W^{k,p}(E) →L[ℝ] H^{k,p}(E, ℂ)`.
-* `TauCeti.Wkp.toDistr_toBesselPotentialSpace_apply`,
-  `TauCeti.Wkp.toDistr_toBesselPotentialSpace_of_ae_eq`: its tempered distribution is the
+* {forward}`TauCeti.Wkp.toBesselPotentialSpace`: the identification
+  a continuous $`\mathbb{R}`-linear map from $`W^{k,p}(E)` to $`H^{k,p}(E, \mathbb{C})`.
+* {forward}`TauCeti.Wkp.toDistr_toBesselPotentialSpace_apply`,
+  {forward}`TauCeti.Wkp.toDistr_toBesselPotentialSpace_of_ae_eq`: its tempered distribution is the
   complexified value.
-* `TauCeti.Wkp.toBesselPotentialSpace_injective`: it is injective.
-* `TauCeti.Wkp.toBesselPotentialSpace_eq_iff`: it is characterised by its image in `Lᵖ`.
-* `TauCeti.Wkp.inclusion_toBesselPotentialSpace`,
-  `TauCeti.Wkp.inclusion_toBesselPotentialSpace_toOrderL`: it is compatible with lowering the
-  order.
-* `TauCeti.Wkp.exists_toBesselPotentialSpace_eq_iff`: its range consists of the elements of
-  `H^{k,p}(E, ℂ)` given by real `Lᵖ` functions.
-* `TauCeti.Wkp.inclusionLp_toBesselPotentialSpace_of_ae_eq`,
-  `TauCeti.Wkp.coeFn_inclusionLp_toBesselPotentialSpace`: through the inclusion `H^{k,p} ⊆ Lᵖ` it
-  is the complexified value.
-* `TauCeti.Wkp.exists_memSobolev_value_smul`: the value of `u` times a fixed vector `c` is an `Lᵖ`
-  function in `H^{k,p}(E, K)`.
-* `TemperedDistribution.MemSobolev.exists_wkp_value_ae_eq_comp`: conversely, a real-valued
-  component `x ↦ ℓ (u x)` of an `Lᵖ` function `u` in `H^{k,p}(E, F)` is the value of an element
-  of `W^{k,p}(E)`.
-* `TauCeti.Wkp.isClosed_range_toBesselPotentialSpace`: the range is closed.
-* `TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace`: the reverse bound
-  `‖u‖_{W^{k,p}} ≤ C ‖u‖_{H^{k,p}}`, so that the two norms are equivalent.
-* `TauCeti.Wkp.hasWeakLineDerivOn_iff_lineDerivOp_toDistr_toBesselPotentialSpace`,
-  `TauCeti.Wkp.lineDerivOp_toDistr_toBesselPotentialSpace_of_hasWeakLineDerivOn`: the
+* {forward}`TauCeti.Wkp.toBesselPotentialSpace_injective`: it is injective.
+* {forward}`TauCeti.Wkp.toBesselPotentialSpace_eq_iff`: it is characterised by its image in $`L^p`.
+* {forward}`TauCeti.Wkp.inclusion_toBesselPotentialSpace`,
+  {forward}`TauCeti.Wkp.inclusion_toBesselPotentialSpace_toOrderL`: it is compatible with lowering
+  the order.
+* {forward}`TauCeti.Wkp.exists_toBesselPotentialSpace_eq_iff`: its range consists of the elements of
+  $`H^{k,p}(E, \mathbb{C})` given by real $`L^p` functions.
+* {forward}`TauCeti.Wkp.inclusionLp_toBesselPotentialSpace_of_ae_eq`,
+  {forward}`TauCeti.Wkp.coeFn_inclusionLp_toBesselPotentialSpace`: through the inclusion
+  $`H^{k,p} \subseteq L^p` it is the complexified value.
+* {forward}`TauCeti.Wkp.exists_memSobolev_value_smul`: the value of $`u` times a fixed vector $`c`
+  is an $`L^p` function in $`H^{k,p}(E, K)`.
+* {forward}`TemperedDistribution.MemSobolev.exists_wkp_value_ae_eq_comp`: conversely, a real-valued
+  component $`x \mapsto \ell(u(x))` of an $`L^p` function $`u` in $`H^{k,p}(E, F)` is the value of
+  an element of $`W^{k,p}(E)`.
+* {forward}`TauCeti.Wkp.isClosed_range_toBesselPotentialSpace`: the range is closed.
+* {forward}`TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace`: the reverse bound
+  $`\|u\|_{W^{k,p}} \le C \|u\|_{H^{k,p}}`, so that the two norms are equivalent.
+* {forward}`TauCeti.Wkp.hasWeakLineDerivOn_iff_lineDerivOp_toDistr_toBesselPotentialSpace`,
+  {forward}`TauCeti.Wkp.lineDerivOp_toDistr_toBesselPotentialSpace_of_hasWeakLineDerivOn`: the
   identification commutes with directional derivatives.
 
 ## References
 
-* A.-P. Calderón, *Lebesgue spaces of differentiable functions and distributions*, Proc. Sympos.
-  Pure Math. **4** (1961), 33–49.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3,
+* A.-P. Calderón, _Lebesgue spaces of differentiable functions and distributions_, Proc. Sympos.
+  Pure Math. *4* (1961), 33–49.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3,
   Theorem 3.
 -/
 
@@ -101,7 +105,8 @@ namespace TauCeti.Wkp
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The value of a Sobolev function on the whole space, as a real `Lᵖ` function for `volume`. -/
+/-- The value of a Sobolev function on the whole space, as a real $`L^p` function for
+{name}`volume`. -/
 private def realValue (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p k) :
     Lp ℝ p (volume : Measure E) :=
   castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top volume) (value k u)
@@ -110,7 +115,8 @@ private theorem value_ae_eq_realValue (k : ℕ) (u : Wkp (volume : Measure E) �
     (value k u : E → ℝ) =ᵐ[volume] realValue k u :=
   .of_forall fun x ↦ (coeFn_castLpₗᵢ _ (value k u) x).symm
 
-/-- The value of a Sobolev function on the whole space, as a complex `Lᵖ` function for `volume`. -/
+/-- The value of a Sobolev function on the whole space, as a complex $`L^p` function for
+{name}`volume`. -/
 private def complexValue (k : ℕ) :
     Wkp (volume : Measure E) ⊤ p k →L[ℝ] Lp ℂ p (volume : Measure E) :=
   (Complex.ofRealCLM.compLpL p volume).comp
@@ -131,7 +137,7 @@ private theorem toDistrValue_apply (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p
     toDistrValue k u = complexValue k u :=
   rfl
 
-/-- The complexified value of `u` agrees almost everywhere with the value of `u`. -/
+/-- The complexified value of {lean}`u` agrees almost everywhere with the value of {lean}`u`. -/
 private theorem complexValue_ae_eq (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p k) :
     complexValue k u =ᵐ[volume] fun x ↦ (value k u x : ℂ) := by
   rw [complexValue_apply]
@@ -142,18 +148,18 @@ private theorem complexValue_ae_eq (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p
 variable (hp : 1 < p) (hp_top : p ≠ ∞)
 include hp hp_top
 
-/-- By Calderón's theorem, the complexified value of a `W^{k,p}` function lies in `H^{k,p}`. -/
+/-- By Calderón's theorem, the complexified value of a $`W^{k,p}` function lies in $`H^{k,p}`. -/
 private theorem memSobolev_complexValue (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p k) :
     MemSobolev k p (complexValue k u : 𝓢'(E, ℂ)) := by
   rw [complexValue_apply]
   exact (Lp.memSobolev_natCast_iff_exists_wkp_value_eq hp hp_top k _).2
     ⟨u, value_ae_eq_realValue k u⟩
 
-/-- **The identification `W^{k,p}(E) = H^{k,p}(E)`.** For `1 < p < ∞`, the map sending a real
-`W^{k,p}` function on the whole space to its complexification, as an element of Mathlib's
-Bessel-potential space `H^{k,p}(E, ℂ)`. It is continuous, injective with closed range, and
-bounded below (`TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace`), so the `W^{k,p}`
-and `H^{k,p}` norms are equivalent. -/
+/-- *The identification $`W^{k,p}(E) = H^{k,p}(E)`.* For $`1 < p < \infty`, the map sending a real
+$`W^{k,p}` function on the whole space to its complexification, as an element of Mathlib's
+Bessel-potential space $`H^{k,p}(E, \mathbb{C})`. It is continuous, injective with closed range, and
+bounded below ({forward}`TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace`), so the
+$`W^{k,p}` and $`H^{k,p}` norms are equivalent. -/
 def toBesselPotentialSpace (k : ℕ) : Wkp (volume : Measure E) ⊤ p k →L[ℝ] H^{k, p}(E, ℂ) :=
   let L : Wkp (volume : Measure E) ⊤ p k →ₗ[ℝ] H^{k, p}(E, ℂ) :=
     { toFun u := (memSobolev_complexValue hp hp_top k u).toBesselPotentialSpace
@@ -175,8 +181,8 @@ private theorem toDistr_toBesselPotentialSpace (k : ℕ) (u : Wkp (volume : Meas
     (toBesselPotentialSpace hp hp_top k u).toDistr = complexValue k u :=
   MemSobolev.toBesselPotentialSpace_toDistr _
 
-/-- The tempered distribution of `toBesselPotentialSpace u` pairs a Schwartz function `φ` with
-`u` by integration: it is `φ ↦ ∫ φ u`. -/
+/-- The tempered distribution of {lean}`toBesselPotentialSpace hp hp_top k u` pairs a Schwartz
+function {lean}`φ` with {lean}`u` by integration: it is $`\varphi \mapsto \int \varphi u`. -/
 @[simp]
 theorem toDistr_toBesselPotentialSpace_apply (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p k)
     (φ : 𝓢(E, ℂ)) :
@@ -184,8 +190,9 @@ theorem toDistr_toBesselPotentialSpace_apply (k : ℕ) (u : Wkp (volume : Measur
   rw [toDistr_toBesselPotentialSpace, Lp.toTemperedDistribution_apply]
   exact integral_congr_ae ((complexValue_ae_eq k u).mono fun x hx ↦ by simp [hx])
 
-/-- The tempered distribution of `toBesselPotentialSpace u` is the complexification of any real
-`L^q` function agreeing almost everywhere with the value of `u`, for any exponent `1 ≤ q ≤ ∞`. -/
+/-- The tempered distribution of {lean}`toBesselPotentialSpace hp hp_top k u` is the
+complexification of any real $`L^q` function agreeing almost everywhere with the value of
+{lean}`u`, for any exponent $`1 \le q \le \infty`. -/
 theorem toDistr_toBesselPotentialSpace_of_ae_eq {k : ℕ} {u : Wkp (volume : Measure E) ⊤ p k}
     {q : ℝ≥0∞} [Fact (1 ≤ q)] {g : Lp ℝ q (volume : Measure E)}
     (hg : (value k u : E → ℝ) =ᵐ[volume] g) :
@@ -195,7 +202,7 @@ theorem toDistr_toBesselPotentialSpace_of_ae_eq {k : ℕ} {u : Wkp (volume : Mea
   rw [toDistr_toBesselPotentialSpace_apply, Lp.toTemperedDistribution_ofRealCLM_compLp_apply]
   exact integral_congr_ae (hg.mono fun x hx ↦ by simp [hx])
 
-/-- The identification `W^{k,p}(E) → H^{k,p}(E, ℂ)` is injective. -/
+/-- The identification $`W^{k,p}(E) \to H^{k,p}(E, \mathbb{C})` is injective. -/
 theorem toBesselPotentialSpace_injective (k : ℕ) :
     Function.Injective (toBesselPotentialSpace (E := E) hp hp_top k) := by
   intro u v huv
@@ -209,8 +216,9 @@ theorem toBesselPotentialSpace_injective (k : ℕ) :
     with x hu hv hx
   exact_mod_cast hu.symm.trans (hx.trans hv)
 
-/-- **The range of the identification.** An element of `H^{k,p}(E, ℂ)` comes from `W^{k,p}(E)`
-exactly when its tempered distribution is the complexification of a real `Lᵖ` function. -/
+/-- *The range of the identification.* An element of $`H^{k,p}(E, \mathbb{C})` comes from
+$`W^{k,p}(E)` exactly when its tempered distribution is the complexification of a real $`L^p`
+function. -/
 theorem exists_toBesselPotentialSpace_eq_iff (k : ℕ) (h : H^{k, p}(E, ℂ)) :
     (∃ u, toBesselPotentialSpace hp hp_top k u = h) ↔
       ∃ g : Lp ℝ p (volume : Measure E),
@@ -225,8 +233,10 @@ theorem exists_toBesselPotentialSpace_eq_iff (k : ℕ) (h : H^{k, p}(E, ℂ)) :
     exact ⟨u, BesselPotentialSpace.ext (by rw [toDistr_toBesselPotentialSpace_of_ae_eq hp hp_top hu,
       hg])⟩
 
-/-- Through the inclusion `H^{k,p} ⊆ Lᵖ`, `toBesselPotentialSpace u` is the complexification of any
-real `Lᵖ` function agreeing almost everywhere with the value of `u`. -/
+/-- Through the inclusion $`H^{k,p} \subseteq L^p`, {name}`toBesselPotentialSpace` of {lean}`u` is
+the complexification of any real $`L^p` function agreeing almost everywhere with the value of
+{lean}`u`.
+-/
 theorem inclusionLp_toBesselPotentialSpace_of_ae_eq {k : ℕ} {u : Wkp (volume : Measure E) ⊤ p k}
     {g : Lp ℝ p (volume : Measure E)} (hg : (value k u : E → ℝ) =ᵐ[volume] g) :
     BesselPotentialSpace.inclusionLp (Nat.cast_nonneg k) (toBesselPotentialSpace hp hp_top k u) =
@@ -234,8 +244,8 @@ theorem inclusionLp_toBesselPotentialSpace_of_ae_eq {k : ℕ} {u : Wkp (volume :
   (BesselPotentialSpace.inclusionLp_eq_iff _).2
     (toDistr_toBesselPotentialSpace_of_ae_eq hp hp_top hg).symm
 
-/-- Through the inclusion `H^{k,p} ⊆ Lᵖ`, `toBesselPotentialSpace u` is almost everywhere the
-complexified value of `u`. -/
+/-- Through the inclusion $`H^{k,p} \subseteq L^p`, {name}`toBesselPotentialSpace` of {lean}`u` is
+almost everywhere the complexified value of {lean}`u`. -/
 theorem coeFn_inclusionLp_toBesselPotentialSpace (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p k) :
     BesselPotentialSpace.inclusionLp (Nat.cast_nonneg k) (toBesselPotentialSpace hp hp_top k u)
       =ᵐ[volume] fun x ↦ (value k u x : ℂ) := by
@@ -243,8 +253,8 @@ theorem coeFn_inclusionLp_toBesselPotentialSpace (k : ℕ) (u : Wkp (volume : Me
     ← complexValue_apply]
   exact complexValue_ae_eq k u
 
-/-- The value of `w ∈ W^{k,p}(E)` times a fixed vector `c` is an `Lᵖ` function in
-`H^{k,p}(E, K)`. -/
+/-- The value of $`w \in W^{k,p}(E)` times a fixed vector {lean}`c` is an $`L^p` function in
+$`H^{k,p}(E, K)`. -/
 theorem exists_memSobolev_value_smul {K : Type*} [NormedAddCommGroup K] [NormedSpace ℂ K]
     [CompleteSpace K] (k : ℕ) (w : Wkp (volume : Measure E) ⊤ p k) (c : K) :
     ∃ z : Lp K p (volume : Measure E), (z =ᵐ[volume] fun x ↦ value k w x • c) ∧
@@ -258,8 +268,9 @@ theorem exists_memSobolev_value_smul {K : Type*} [NormedAddCommGroup K] [NormedS
   rw [h₁, ContinuousLinearMap.toSpanSingleton_apply, h₂]
   exact Complex.coe_smul _ _
 
-/-- `toBesselPotentialSpace u` is the element of `H^{k,p}(E, ℂ)` that is almost everywhere the
-complexified value of `u` through the inclusion `H^{k,p} ⊆ Lᵖ`. -/
+/-- {name}`toBesselPotentialSpace` of {lean}`u` is the element of $`H^{k,p}(E, \mathbb{C})` that is
+almost everywhere the complexified value of {lean}`u` through the inclusion
+$`H^{k,p} \subseteq L^p`. -/
 theorem toBesselPotentialSpace_eq_iff {k : ℕ} {u : Wkp (volume : Measure E) ⊤ p k}
     {h : H^{k, p}(E, ℂ)} :
     toBesselPotentialSpace hp hp_top k u = h ↔
@@ -269,9 +280,9 @@ theorem toBesselPotentialSpace_eq_iff {k : ℕ} {u : Wkp (volume : Measure E) �
   refine BesselPotentialSpace.ext_of_ae_eq_inclusionLp (Nat.cast_nonneg k) ?_
   exact (coeFn_inclusionLp_toBesselPotentialSpace hp hp_top k u).trans hh.symm
 
-/-- The identification is compatible with truncating the order: for `j ≤ k`, the inclusion
-`H^{k,p} ⊆ H^{j,p}` of `toBesselPotentialSpace u` is `toBesselPotentialSpace` of the truncation of
-`u` to `W^{j,p}(E)`. -/
+/-- The identification is compatible with truncating the order: for $`j \le k`, the inclusion
+$`H^{k,p} \subseteq H^{j,p}` of {lean}`toBesselPotentialSpace hp hp_top k u` is
+{name}`toBesselPotentialSpace` of the truncation of {lean}`u` to $`W^{j,p}(E)`. -/
 theorem inclusion_toBesselPotentialSpace_toOrderL {j k : ℕ} (h : j ≤ k)
     (u : Wkp (volume : Measure E) ⊤ p k) :
     BesselPotentialSpace.inclusion (Nat.cast_le.2 h) (toBesselPotentialSpace hp hp_top k u) =
@@ -282,8 +293,8 @@ theorem inclusion_toBesselPotentialSpace_toOrderL {j k : ℕ} (h : j ≤ k)
       toDistr_toBesselPotentialSpace_apply, value_toOrderL]
 
 /-- The identification is compatible with lowering the order: the inclusion
-`H^{k+1,p} ⊆ H^{k,p}` of `toBesselPotentialSpace u` is `toBesselPotentialSpace` of the lower-order
-part of `u`. -/
+$`H^{k+1,p} \subseteq H^{k,p}` of {lean}`toBesselPotentialSpace hp hp_top (k + 1) u` is
+{name}`toBesselPotentialSpace` of the lower-order part of {lean}`u`. -/
 theorem inclusion_toBesselPotentialSpace (k : ℕ) (u : Wkp (volume : Measure E) ⊤ p (k + 1)) :
     BesselPotentialSpace.inclusion (Nat.cast_le.2 k.le_succ)
         (toBesselPotentialSpace hp hp_top (k + 1) u) =
@@ -291,7 +302,7 @@ theorem inclusion_toBesselPotentialSpace (k : ℕ) (u : Wkp (volume : Measure E)
   rw [inclusion_toBesselPotentialSpace_toOrderL hp hp_top k.le_succ, toOrderL_le_succ,
     lowerOrderL_apply]
 
-/-- The range of the identification `W^{k,p}(E) → H^{k,p}(E, ℂ)` is closed. -/
+/-- The range of the identification $`W^{k,p}(E) \to H^{k,p}(E, \mathbb{C})` is closed. -/
 theorem isClosed_range_toBesselPotentialSpace (k : ℕ) :
     IsClosed (Set.range (toBesselPotentialSpace (E := E) hp hp_top k)) := by
   -- The complexified real functions are closed in `Lᵖ(E, ℂ)`: taking real parts is a retraction.
@@ -313,10 +324,10 @@ theorem isClosed_range_toBesselPotentialSpace (k : ℕ) :
   · exact ((BesselPotentialSpace.inclusionLp_eq_iff _).2 hg.symm).symm
   · rw [hg, BesselPotentialSpace.toTemperedDistribution_inclusionLp]
 
-/-- **The `W^{k,p}` and `H^{k,p}` norms are equivalent.** For `1 < p < ∞` there is `C` such that
-`‖u‖_{W^{k,p}} ≤ C ‖u‖_{H^{k,p}}` for every `u ∈ W^{k,p}(E)`; the reverse bound
-`‖u‖_{H^{k,p}} ≤ ‖toBesselPotentialSpace‖ ‖u‖_{W^{k,p}}` is the continuity of
-`TauCeti.Wkp.toBesselPotentialSpace`. -/
+/-- *The $`W^{k,p}` and $`H^{k,p}` norms are equivalent.* For $`1 < p < \infty` there is $`C` such
+that $`\|u\|_{W^{k,p}} \le C \|u\|_{H^{k,p}}` for every $`u \in W^{k,p}(E)`; the reverse bound
+$`\|u\|_{H^{k,p}} \le \|\operatorname{toBesselPotentialSpace}\| \|u\|_{W^{k,p}}` is the continuity
+of {name}`TauCeti.Wkp.toBesselPotentialSpace`. -/
 theorem exists_norm_le_mul_norm_toBesselPotentialSpace (k : ℕ) :
     ∃ C : ℝ, ∀ u : Wkp (volume : Measure E) ⊤ p k,
       ‖u‖ ≤ C * ‖toBesselPotentialSpace hp hp_top k u‖ := by
@@ -326,9 +337,10 @@ theorem exists_norm_le_mul_norm_toBesselPotentialSpace (k : ℕ) :
       (isClosed_range_toBesselPotentialSpace hp hp_top k)
   exact ⟨K, fun u ↦ by simpa using hK.le_mul_dist u 0⟩
 
-/-- **The identification commutes with derivatives.** The value of `d ∈ W^{j,q}(E)` is a weak
-derivative in direction `v` of the value of `u ∈ W^{k,p}(E)` exactly when the tempered distribution
-of `d` is the derivative in direction `v` of the tempered distribution of `u`. -/
+/-- *The identification commutes with derivatives.* The value of $`d \in W^{j,q}(E)` is a weak
+derivative in direction {lean}`v` of the value of $`u \in W^{k,p}(E)` exactly when the tempered
+distribution of {lean}`d` is the derivative in direction {lean}`v` of the tempered distribution of
+{lean}`u`. -/
 theorem hasWeakLineDerivOn_iff_lineDerivOp_toDistr_toBesselPotentialSpace {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hq : 1 < q) (hq_top : q ≠ ∞) {j k : ℕ} {u : Wkp (volume : Measure E) ⊤ p k}
     {d : Wkp (volume : Measure E) ⊤ q j} {v : E} :
@@ -343,9 +355,10 @@ theorem hasWeakLineDerivOn_iff_lineDerivOp_toDistr_toBesselPotentialSpace {q : �
   exact ⟨fun hd ↦ (hd.congr_ae (by simpa using hg)).congr_ae_deriv (by simpa using hg'),
     fun hd ↦ (hd.congr_ae (by simpa using hg.symm)).congr_ae_deriv (by simpa using hg'.symm)⟩
 
-/-- **The identification commutes with derivatives.** If the value of `d ∈ W^{j,q}(E)` is a weak
-derivative in direction `v` of the value of `u ∈ W^{k,p}(E)`, then the tempered distribution of
-`d` is the derivative in direction `v` of the tempered distribution of `u`. -/
+/-- *The identification commutes with derivatives.* If the value of $`d \in W^{j,q}(E)` is a weak
+derivative in direction {lean}`v` of the value of $`u \in W^{k,p}(E)`, then the tempered
+distribution of {lean}`d` is the derivative in direction {lean}`v` of the tempered distribution of
+{lean}`u`. -/
 theorem lineDerivOp_toDistr_toBesselPotentialSpace_of_hasWeakLineDerivOn {q : ℝ≥0∞}
     [Fact (1 ≤ q)] (hq : 1 < q) (hq_top : q ≠ ∞) {j k : ℕ} {u : Wkp (volume : Measure E) ⊤ p k}
     {d : Wkp (volume : Measure E) ⊤ q j} {v : E}
@@ -362,8 +375,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A real-valued component `x ↦ ℓ (u x)` of an `Lᵖ` function `u` in `H^{k,p}(E, F)` is the value
-of an element of `W^{k,p}(E)`. -/
+/-- A real-valued component $`x \mapsto \ell(u(x))` of an $`L^p` function {lean}`u` in
+$`H^{k,p}(E, F)` is the value of an element of $`W^{k,p}(E)`. -/
 theorem MemSobolev.exists_wkp_value_ae_eq_comp (hp : 1 < p) (hp_top : p ≠ ∞) {k : ℕ}
     {u : Lp F p (volume : Measure E)} (hu : MemSobolev k p (u : 𝓢'(E, F))) (ℓ : F →L[ℝ] ℝ) :
     ∃ w : TauCeti.Wkp (volume : Measure E) ⊤ p k,

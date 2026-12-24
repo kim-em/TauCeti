@@ -10,57 +10,65 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 public import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import Mathlib.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.Sobolev.BesselPotential.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real elements of the Bessel-potential space `H^s`
+# The real elements of the Bessel-potential space $`H^s`
 
-For an order `s ≥ 0`, the elements of the complex Bessel-potential space `H^s(E) = H^{s,2}(E, ℂ)`
-are `L²` functions. This file studies those whose `L²` function is real almost everywhere. They
-form a closed real subspace `BesselPotentialSpace.realSubmodule E h` of `H^s(E)`
-(`BesselPotentialSpace.mem_realSubmodule_iff`, `BesselPotentialSpace.isClosed_realSubmodule`),
-which with the norm of `H^s(E)` is a real Hilbert space. Unlike
-`TemperedDistribution.realSobolevSubmodule E s 2`, a subspace of `Lp ℝ 2` with the `L²` norm, it
-carries the `H^s` norm, so it is a model space for spaces of real `H^s` functions, for instance
-the phases of Sobolev gauges.
+For an order $`s \ge 0`, the elements of the complex Bessel-potential space
+$`H^s(E) = H^{s,2}(E, \mathbb{C})` are $`L^2` functions. This file studies those whose $`L^2`
+function is real almost everywhere. They form a closed real subspace
+{forward}`BesselPotentialSpace.realSubmodule` (for $`E` and $`h : 0 \le s`) of $`H^s(E)`
+({forward}`BesselPotentialSpace.mem_realSubmodule_iff`,
+{forward}`BesselPotentialSpace.isClosed_realSubmodule`), which with the norm of $`H^s(E)` is a real
+Hilbert space. Unlike {name}`TemperedDistribution.realSobolevSubmodule` for $`E`, $`s` and $`2`, a
+subspace of $`L^2(E, \mathbb{R})` with the $`L^2` norm, it carries the $`H^s` norm, so it is a model
+space for spaces of real $`H^s` functions, for instance the phases of Sobolev gauges.
 
-Above the Sobolev threshold `s > dim E / 2`, every element `F` of this subspace has a unique
-continuous real representative `BesselPotentialSpace.continuousRep F`
-(`BesselPotentialSpace.coeFn_inclusionLp_ae_eq_continuousRep`,
-`BesselPotentialSpace.continuousRep_eq_of_ae_eq`), the real part of its image under the Sobolev
-embedding `BesselPotentialSpace.toZeroAtInfty` into continuous functions. It lies in the real
-`H^s` functions `TemperedDistribution.realSobolevFunctions E s 2` and is `ℝ`-linear in `F`
-(`BesselPotentialSpace.continuousRep` is a linear map), and it determines `F`
-(`BesselPotentialSpace.continuousRep_injective`). Convergence in `H^s` makes the continuous
-representatives converge uniformly (`BesselPotentialSpace.tendstoUniformly_continuousRep`). Above
-`s > n + dim E / 2` the continuous representative is a `Cⁿ` function
-(`BesselPotentialSpace.contDiff_continuousRep`), whose derivatives of order at most `n` are
-bounded by a constant times `‖F‖_{H^s}`
-(`BesselPotentialSpace.exists_norm_iteratedFDeriv_continuousRep_le`).
+Above the Sobolev threshold $`s > \dim E / 2`, every element $`F` of this subspace has a unique
+continuous real representative {forward}`BesselPotentialSpace.continuousRep` applied to $`F`
+({forward}`BesselPotentialSpace.coeFn_inclusionLp_ae_eq_continuousRep`,
+{forward}`BesselPotentialSpace.continuousRep_eq_of_ae_eq`), the real part of its image under the
+Sobolev embedding {name}`BesselPotentialSpace.toZeroAtInfty` into continuous functions. It lies in
+the real $`H^s` functions {name}`TemperedDistribution.realSobolevFunctions` for $`E`, $`s` and
+$`2` and is $`\mathbb{R}`-linear in $`F` ({forward}`BesselPotentialSpace.continuousRep` is a
+linear map), and it determines $`F` ({forward}`BesselPotentialSpace.continuousRep_injective`).
+Convergence in $`H^s` makes the continuous representatives converge uniformly
+({forward}`BesselPotentialSpace.tendstoUniformly_continuousRep`). Above $`s > n + \dim E / 2` the
+continuous representative is a $`C^n` function
+({forward}`BesselPotentialSpace.contDiff_continuousRep`), whose derivatives of order at most $`n`
+are bounded by a constant times $`\|F\|_{H^s}`
+({forward}`BesselPotentialSpace.exists_norm_iteratedFDeriv_continuousRep_le`).
 
-Complex conjugation of the `L²` function is a real-linear isometric involution
-`BesselPotentialSpace.conjCLM` of `H^s(E)` (`BesselPotentialSpace.norm_conjCLM`,
-`BesselPotentialSpace.conjCLM_conjCLM`), conjugate-linear over `ℂ`
-(`BesselPotentialSpace.conjCLM_smul`), by `TemperedDistribution.MemSobolev.of_ae_eq_conj`; the
-real elements are its fixed points (`BesselPotentialSpace.mem_realSubmodule_iff_conjCLM_eq`). The
-real part `(F + conj F) / 2` is therefore a bounded real-linear projection
-`BesselPotentialSpace.realPartCLM` of `H^s(E)` onto the real subspace
-(`BesselPotentialSpace.realPartCLM_coe`), whose `L²` function is the real part of that of `F`
-(`BesselPotentialSpace.coeFn_inclusionLp_realPartCLM`). Composing with it turns a smooth map into
-`H^s(E)` that takes real values into a smooth map into the real subspace, with the same order of
-smoothness, analytic included.
+Complex conjugation of the $`L^2` function is a real-linear isometric involution
+{forward}`BesselPotentialSpace.conjCLM` of $`H^s(E)` ({forward}`BesselPotentialSpace.norm_conjCLM`,
+{forward}`BesselPotentialSpace.conjCLM_conjCLM`), conjugate-linear over $`\mathbb{C}`
+({forward}`BesselPotentialSpace.conjCLM_smul`), by
+{name}`TemperedDistribution.MemSobolev.of_ae_eq_conj`; the real elements are its fixed points
+({forward}`BesselPotentialSpace.mem_realSubmodule_iff_conjCLM_eq`). The real part
+$`(F + \operatorname{conj}(F)) / 2` is therefore a bounded real-linear projection
+{forward}`BesselPotentialSpace.realPartCLM` of $`H^s(E)` onto the real subspace
+({forward}`BesselPotentialSpace.realPartCLM_coe`), whose $`L^2` function is the real part of that of
+$`F` ({forward}`BesselPotentialSpace.coeFn_inclusionLp_realPartCLM`). Composing with it turns a
+smooth map into $`H^s(E)` that takes real values into a smooth map into the real subspace, with the
+same order of smoothness, analytic included.
 
-The real action on `H^s(E)` is restricted from the complex one
-(`BesselPotentialSpace.isScalarTower_real_complex`), so `ℂ`-bilinear maps of `H^s(E)` restrict
-to real ones.
+The real action on $`H^s(E)` is restricted from the complex one
+({forward}`BesselPotentialSpace.isScalarTower_real_complex`), so $`\mathbb{C}`-bilinear maps of
+$`H^s(E)` restrict to real ones.
 
 Applied in each coordinate, the inclusion of the real subspace and the real part give bounded
-real-linear maps `BesselPotentialSpace.coordInclusion` and `BesselPotentialSpace.realPartPi`
-between `(realSubmodule E h)^ι` and `H^s(E)^ι`, the second a left inverse of the first
-(`BesselPotentialSpace.realPartPi_coordInclusion`).
+real-linear maps {forward}`BesselPotentialSpace.coordInclusion` and
+{forward}`BesselPotentialSpace.realPartPi` between $`(\operatorname{realSubmodule}(E, h))^{\iota}`
+and $`H^s(E)^{\iota}`, the second a left inverse of the first
+({forward}`BesselPotentialSpace.realPartPi_coordInclusion`).
 
-The inclusions `H^s(E) ⊆ H^r(E)`, `r ≤ s`, preserve real elements
-(`BesselPotentialSpace.inclusion_mem_realSubmodule`). For equal orders `s = t` written differently
-they identify the two real subspaces (`BesselPotentialSpace.realSubmoduleCongr`).
+The inclusions $`H^s(E) \subseteq H^r(E)`, $`r \le s`, preserve real elements
+({forward}`BesselPotentialSpace.inclusion_mem_realSubmodule`). For equal orders $`s = t` written
+differently they identify the two real subspaces
+({forward}`BesselPotentialSpace.realSubmoduleCongr`).
 -/
 
 public section
@@ -78,15 +86,15 @@ namespace BesselPotentialSpace
 variable {s : ℝ}
 
 variable (E) in
-/-- **The real elements of `H^s(E)`**, `0 ≤ s`: the closed real subspace of the elements whose
-`L²` function is real almost everywhere (`mem_realSubmodule_iff`). It is the kernel of the
-imaginary part of the inclusion into `L²`. -/
+/-- *The real elements of $`H^s(E)`*, $`0 \le s`: the closed real subspace of the elements whose
+$`L^2` function is real almost everywhere ({forward}`mem_realSubmodule_iff`). It is the kernel of
+the imaginary part of the inclusion into $`L^2`. -/
 def realSubmodule (h : 0 ≤ s) : Submodule ℝ H^{s}(E) :=
   LinearMap.ker (((Complex.imCLM.compLpL 2 (volume : Measure E)).comp
     ((inclusionLp h).restrictScalars ℝ) : H^{s}(E) →L[ℝ] Lp ℝ 2 (volume : Measure E)) :
       H^{s}(E) →ₗ[ℝ] Lp ℝ 2 (volume : Measure E))
 
-/-- An element of `H^s(E)` is real exactly when its `L²` function is real almost everywhere. -/
+/-- An element of $`H^s(E)` is real exactly when its $`L^2` function is real almost everywhere. -/
 theorem mem_realSubmodule_iff (h : 0 ≤ s) {F : H^{s}(E)} :
     F ∈ realSubmodule E h ↔ ∀ᵐ z ∂volume, (inclusionLp h F z).im = 0 := by
   rw [realSubmodule, LinearMap.mem_ker]
@@ -101,7 +109,7 @@ theorem mem_realSubmodule_iff (h : 0 ≤ s) {F : H^{s}(E)} :
     filter_upwards [h0, hc] with z h₁ h₂
     rw [h₂, Pi.zero_apply, Complex.imCLM_apply, h₁]
 
-/-- The real elements form a closed subspace of `H^s(E)`. -/
+/-- The real elements form a closed subspace of $`H^s(E)`. -/
 theorem isClosed_realSubmodule (h : 0 ≤ s) : IsClosed (realSubmodule E h : Set H^{s}(E)) :=
   ContinuousLinearMap.isClosed_ker _
 
@@ -111,12 +119,12 @@ instance (h : 0 ≤ s) : CompleteSpace (realSubmodule E h) :=
 variable {h : 0 ≤ s}
 
 open Classical in
-/-- **The continuous representative of a real element** `F ∈ H^s(E)`, as an `ℝ`-linear map:
-above the Sobolev threshold `s > dim E / 2`, the continuous real function whose values agree
-almost everywhere with the `L²` function of `F` (`coeFn_inclusionLp_ae_eq_continuousRep`), namely
-the real part of its Sobolev embedding `toZeroAtInfty`. It is unique (`continuousRep_eq_of_ae_eq`).
-Below the threshold, where `F` need not have a continuous representative, it is the junk
-value `0`. -/
+/-- *The continuous representative of a real element* $`F \in H^s(E)`, as an $`\mathbb{R}`-linear
+map: above the Sobolev threshold $`s > \dim E / 2`, the continuous real function whose values agree
+almost everywhere with the $`L^2` function of $`F`
+({forward}`coeFn_inclusionLp_ae_eq_continuousRep`), namely the real part of its Sobolev embedding
+{name}`toZeroAtInfty`. It is unique ({forward}`continuousRep_eq_of_ae_eq`). Below the threshold,
+where $`F` need not have a continuous representative, it is the junk value $`0`. -/
 def continuousRep : realSubmodule E h →ₗ[ℝ] (E → ℝ) :=
   if hs : finrank ℝ E < 2 * s then
     { toFun F z := (toZeroAtInfty hs (F : H^{s}(E)) z).re
@@ -124,8 +132,8 @@ def continuousRep : realSubmodule E h →ₗ[ℝ] (E → ℝ) :=
       map_smul' c F := by ext z; simp }
   else 0
 
-/-- Above the Sobolev threshold, the continuous representative of a real element `F` of `H^s(E)`
-is the real part of its Sobolev embedding. -/
+/-- Above the Sobolev threshold, the continuous representative of a real element {lean}`F` of
+$`H^s(E)` is the real part of its Sobolev embedding. -/
 theorem continuousRep_apply (hs : finrank ℝ E < 2 * s) (F : realSubmodule E h) (z : E) :
     continuousRep F z = (toZeroAtInfty hs (F : H^{s}(E)) z).re := by
   simp only [continuousRep, hs, ↓reduceDIte, LinearMap.coe_mk, AddHom.coe_mk]
@@ -148,8 +156,8 @@ theorem coeFn_inclusionLp_ae_eq_continuousRep (hs : finrank ℝ E < 2 * s) (F : 
     inclusionLp h (F : H^{s}(E)) =ᵐ[volume] fun z ↦ (continuousRep F z : ℂ) :=
   (continuousRep_spec hs F).2
 
-/-- Above the Sobolev threshold, the Sobolev embedding of a real element `F` of `H^s(E)` is its
-continuous representative. -/
+/-- Above the Sobolev threshold, the Sobolev embedding of a real element {lean}`F` of $`H^s(E)` is
+its continuous representative. -/
 @[simp]
 theorem toZeroAtInfty_coe_apply_eq_continuousRep (hs : finrank ℝ E < 2 * s)
     (F : realSubmodule E h) (z : E) : toZeroAtInfty hs (F : H^{s}(E)) z = (continuousRep F z : ℂ) :=
@@ -158,7 +166,7 @@ theorem toZeroAtInfty_coe_apply_eq_continuousRep (hs : finrank ℝ E < 2 * s)
       ((coeFn_inclusionLp_ae_eq_toZeroAtInfty h (F : H^{s}(E))).symm.trans
         (coeFn_inclusionLp_ae_eq_continuousRep hs F))) z
 
-/-- The continuous representative is the only continuous function representing `F`. -/
+/-- The continuous representative is the only continuous function representing {lean}`F`. -/
 theorem continuousRep_eq_of_ae_eq (hs : finrank ℝ E < 2 * s) {F : realSubmodule E h}
     {f : E → ℝ} (hf : Continuous f)
     (hF : inclusionLp h (F : H^{s}(E)) =ᵐ[volume] fun z ↦ (f z : ℂ)) :
@@ -167,15 +175,15 @@ theorem continuousRep_eq_of_ae_eq (hs : finrank ℝ E < 2 * s) {F : realSubmodul
   filter_upwards [(coeFn_inclusionLp_ae_eq_continuousRep hs F).symm.trans hF] with z hz
   exact_mod_cast hz
 
-/-- **The continuous representative of a real element.** Above the Sobolev threshold
-`s > dim E / 2`, the `L²` function of a real element `F ∈ H^s(E)` agrees almost everywhere with a
-continuous real function. -/
+/-- *The continuous representative of a real element.* Above the Sobolev threshold
+$`s > \dim E / 2`, the $`L^2` function of a real element $`F \in H^s(E)` agrees almost everywhere
+with a continuous real function. -/
 theorem exists_continuous_ae_eq_of_mem_realSubmodule (hs : finrank ℝ E < 2 * s)
     (F : realSubmodule E h) :
     ∃ f : E → ℝ, Continuous f ∧ inclusionLp h (F : H^{s}(E)) =ᵐ[volume] fun z ↦ (f z : ℂ) :=
   ⟨continuousRep F, continuous_continuousRep hs F, coeFn_inclusionLp_ae_eq_continuousRep hs F⟩
 
-/-- Above the Sobolev threshold, a real element of `H^s(E)` is determined by its continuous
+/-- Above the Sobolev threshold, a real element of $`H^s(E)` is determined by its continuous
 representative. -/
 theorem continuousRep_injective (hs : finrank ℝ E < 2 * s) :
     Function.Injective (continuousRep : realSubmodule E h → E → ℝ) := by
@@ -185,21 +193,21 @@ theorem continuousRep_injective (hs : finrank ℝ E < 2 * s) :
     coeFn_inclusionLp_ae_eq_continuousRep hs G] with z hF hG
   rw [hF, hG, hFG]
 
-/-- The continuous representative lies in the real `H^s` functions. -/
+/-- The continuous representative lies in the real $`H^s` functions. -/
 theorem continuousRep_mem_realSobolevFunctions (hs : finrank ℝ E < 2 * s)
     (F : realSubmodule E h) : continuousRep F ∈ realSobolevFunctions E s 2 :=
   mem_realSobolevFunctions_of_ae_eq_ofReal (memSobolev_inclusionLp h (F : H^{s}(E)))
     (by simpa using coeFn_inclusionLp_ae_eq_continuousRep hs F)
 
-/-- The element of `H^s(E)` of a real Sobolev function (`ofRealSobolevFunction`) is real. -/
+/-- The element of $`H^s(E)` of a real Sobolev function ({name}`ofRealSobolevFunction`) is real. -/
 theorem ofRealSobolevFunction_mem_realSubmodule {f : E → ℝ}
     (hf : f ∈ realSobolevFunctions E s 2) : ofRealSobolevFunction h hf ∈ realSubmodule E h :=
   (mem_realSubmodule_iff h).2 ((coeFn_inclusionLp_ofRealSobolevFunction h hf).mono fun z hz ↦ by
     rw [hz, Complex.ofReal_im])
 
-/-- **Continuous representatives converge uniformly.** Above the Sobolev threshold
-`s > dim E / 2`, if real elements `F` of `H^s(E)` tend to `F₀` in `H^s`, their continuous
-representatives tend uniformly to that of `F₀`. -/
+/-- *Continuous representatives converge uniformly.* Above the Sobolev threshold
+$`s > \dim E / 2`, if real elements $`F` of $`H^s(E)` tend to {lean}`F₀` in $`H^s`, their continuous
+representatives tend uniformly to that of {lean}`F₀`. -/
 theorem tendstoUniformly_continuousRep (hs : finrank ℝ E < 2 * s) (F₀ : realSubmodule E h) :
     TendstoUniformly (fun F : realSubmodule E h ↦ continuousRep F) (continuousRep F₀) (𝓝 F₀) := by
   have hT := ZeroAtInftyContinuousMap.tendsto_iff_tendstoUniformly.1
@@ -210,8 +218,8 @@ theorem tendstoUniformly_continuousRep (hs : finrank ℝ E < 2 * s) (F₀ : real
   rw [continuousRep_apply hs, continuousRep_apply hs, Real.dist_eq, ← Complex.sub_re]
   exact (Complex.abs_re_le_norm _).trans_lt (by simpa [dist_eq_norm] using hF z)
 
-/-- Above the threshold `s > n + dim E / 2`, the continuous representative of a real element of
-`H^s(E)` is a `Cⁿ` function. -/
+/-- Above the threshold $`s > n + \dim E / 2`, the continuous representative of a real element of
+$`H^s(E)` is a $`C^n` function. -/
 theorem contDiff_continuousRep {n : ℕ} (hs : finrank ℝ E + 2 * n < 2 * s)
     (F : realSubmodule E h) : ContDiff ℝ n (continuousRep F) := by
   have hs' : (finrank ℝ E : ℝ) < 2 * s := by
@@ -219,9 +227,10 @@ theorem contDiff_continuousRep {n : ℕ} (hs : finrank ℝ E + 2 * n < 2 * s)
   exact contDiff_of_mem_realSobolevFunctions hs (continuousRep_mem_realSobolevFunctions hs' F)
     (continuous_continuousRep hs' F)
 
-/-- **The quantitative Sobolev embedding of real elements into `Cᵏ`.** Above the threshold
-`s > k + dim E / 2` there is a constant `C` such that the derivatives of order at most `k` of the
-continuous representative of every real element `F ∈ H^s(E)` are bounded by `C ‖F‖_{H^s}`. -/
+/-- *The quantitative Sobolev embedding of real elements into $`C^k`.* Above the threshold
+$`s > k + \dim E / 2` there is a constant $`C` such that the derivatives of order at most {lean}`k`
+of the continuous representative of every real element $`F \in H^s(E)` are bounded by
+$`C \|F\|_{H^s}`. -/
 theorem exists_norm_iteratedFDeriv_continuousRep_le {k : ℕ}
     (hs : finrank ℝ E + 2 * k < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ (F : realSubmodule E h) (j : ℕ), j ≤ k → ∀ x,
@@ -246,9 +255,9 @@ theorem exists_norm_iteratedFDeriv_continuousRep_le {k : ℕ}
         · exact hbound _ j hj x
     _ = C * ‖F‖ := by rw [one_mul, Submodule.norm_coe]
 
-/-! ### Complex conjugation and the real part -/
+/-! ## Complex conjugation and the real part -/
 
-/-- The element of `H^s(E)` whose `L²` function is the conjugate of that of `F`. -/
+/-- The element of $`H^s(E)` whose $`L^2` function is the conjugate of that of {lean}`F`. -/
 private def conjAux (h : 0 ≤ s) (F : H^{s}(E)) : H^{s}(E) :=
   (MemSobolev.of_ae_eq_conj (memSobolev_inclusionLp h F) (u' := star (inclusionLp h F))
     (Lp.coeFn_star _)).toBesselPotentialSpace
@@ -272,9 +281,9 @@ private theorem norm_conjAux (F : H^{s}(E)) : ‖conjAux h F‖ = ‖F‖ :=
     (congrArg norm (toBesselPotentialSpace_memSobolev_inclusionLp h F))
 
 variable (E h) in
-/-- **Complex conjugation on `H^s(E)`**, `0 ≤ s`: the element whose `L²` function is the complex
-conjugate of the `L²` function of `F` (`coeFn_inclusionLp_conjCLM`). It is a real-linear isometry
-(`norm_conjCLM`). -/
+/-- *Complex conjugation on $`H^s(E)`*, $`0 \le s`: the element whose $`L^2` function is the complex
+conjugate of the $`L^2` function of $`F` ({forward}`coeFn_inclusionLp_conjCLM`). It is a real-linear
+isometry ({forward}`norm_conjCLM`). -/
 def conjCLM : H^{s}(E) →L[ℝ] H^{s}(E) :=
   LinearMap.mkContinuous
     { toFun := conjAux h
@@ -289,26 +298,27 @@ def conjCLM : H^{s}(E) →L[ℝ] H^{s}(E) :=
           Complex.conj_ofReal] }
     1 fun F ↦ (norm_conjAux F).le.trans (one_mul _).symm.le
 
-/-- The `L²` function of `conjCLM E h F` is the complex conjugate of the `L²` function of `F`. -/
+/-- The $`L^2` function of {lean}`conjCLM E h F` is the complex conjugate of the $`L^2` function of
+{lean}`F`. -/
 theorem coeFn_inclusionLp_conjCLM (F : H^{s}(E)) :
     inclusionLp h (conjCLM E h F) =ᵐ[volume] fun z ↦ conj (inclusionLp h F z) :=
   coeFn_inclusionLp_conjAux F
 
-/-- Complex conjugation is an isometry of `H^s(E)`. -/
+/-- Complex conjugation is an isometry of $`H^s(E)`. -/
 @[simp]
 theorem norm_conjCLM (F : H^{s}(E)) : ‖conjCLM E h F‖ = ‖F‖ :=
   norm_conjAux F
 
-/-- Complex conjugation is an isometry of `H^s(E)`. -/
+/-- Complex conjugation is an isometry of $`H^s(E)`. -/
 theorem isometry_conjCLM : Isometry (conjCLM E h) :=
   AddMonoidHomClass.isometry_of_norm _ norm_conjCLM
 
-/-- Complex conjugation on `H^s(E)` is conjugate-linear over `ℂ`. -/
+/-- Complex conjugation on $`H^s(E)` is conjugate-linear over $`\mathbb{C}`. -/
 @[simp]
 theorem conjCLM_smul (c : ℂ) (F : H^{s}(E)) : conjCLM E h (c • F) = conj c • conjCLM E h F :=
   conjAux_smul (h := h) c F
 
-/-- Complex conjugation on `H^s(E)` is an involution. -/
+/-- Complex conjugation on $`H^s(E)` is an involution. -/
 @[simp]
 theorem conjCLM_conjCLM (F : H^{s}(E)) : conjCLM E h (conjCLM E h F) = F :=
   ext_of_ae_eq_inclusionLp h <| by
@@ -316,7 +326,7 @@ theorem conjCLM_conjCLM (F : H^{s}(E)) : conjCLM E h (conjCLM E h F) = F :=
       coeFn_inclusionLp_conjCLM (h := h) F] with z h₁ h₂
     rw [h₁, h₂, Complex.conj_conj]
 
-/-- Complex conjugation fixes the real elements of `H^s(E)`. -/
+/-- Complex conjugation fixes the real elements of $`H^s(E)`. -/
 @[simp]
 theorem conjCLM_coe (F : realSubmodule E h) : conjCLM E h (F : H^{s}(E)) = F :=
   ext_of_ae_eq_inclusionLp h <| by
@@ -324,7 +334,7 @@ theorem conjCLM_coe (F : realSubmodule E h) : conjCLM E h (F : H^{s}(E)) = F :=
       (mem_realSubmodule_iff h).1 F.property] with z h₁ h₂
     rw [h₁, Complex.conj_eq_iff_im.2 h₂]
 
-/-- An element of `H^s(E)` is real exactly when complex conjugation fixes it. -/
+/-- An element of $`H^s(E)` is real exactly when complex conjugation fixes it. -/
 theorem mem_realSubmodule_iff_conjCLM_eq {F : H^{s}(E)} :
     F ∈ realSubmodule E h ↔ conjCLM E h F = F := by
   refine ⟨fun hF ↦ conjCLM_coe ⟨F, hF⟩, fun hF ↦ (mem_realSubmodule_iff h).2 ?_⟩
@@ -346,8 +356,8 @@ private theorem two_inv_smul_add_conjCLM_mem (F : H^{s}(E)) :
     conjCLM_conjCLM, add_comm]
 
 variable (E h) in
-/-- **The real part** `(F + conj F) / 2` of `F ∈ H^s(E)`, `0 ≤ s`: a bounded real-linear
-projection of `H^s(E)` onto its real elements (`realPartCLM_coe`). -/
+/-- *The real part* {forward_lean}`(F + conj F) / 2` of $`F \in H^s(E)`, $`0 \le s`: a bounded
+real-linear projection of $`H^s(E)` onto its real elements ({forward}`realPartCLM_coe`). -/
 def realPartCLM : H^{s}(E) →L[ℝ] realSubmodule E h :=
   ContinuousLinearMap.codRestrict
     (LinearMap.mkContinuous
@@ -360,20 +370,20 @@ def realPartCLM : H^{s}(E) →L[ℝ] realSubmodule E h :=
       1 fun F ↦ (norm_two_inv_smul_add_conjCLM_le F).trans (one_mul _).symm.le)
     (realSubmodule E h) two_inv_smul_add_conjCLM_mem
 
-/-- The real part of `F` is `(F + conj F) / 2`. -/
+/-- The real part of {lean}`F` is {forward_lean}`(F + conj F) / 2`. -/
 theorem coe_realPartCLM (F : H^{s}(E)) :
     (realPartCLM E h F : H^{s}(E)) = (2⁻¹ : ℂ) • (F + conjCLM E h F) :=
   (rfl)
 
-/-- The real part fixes the real elements of `H^s(E)`. -/
+/-- The real part fixes the real elements of $`H^s(E)`. -/
 @[simp]
 theorem realPartCLM_coe (F : realSubmodule E h) : realPartCLM E h (F : H^{s}(E)) = F := by
   ext1
   rw [coe_realPartCLM, conjCLM_coe]
   module
 
-/-- The `L²` function of the real part of `F ∈ H^s(E)` is the real part of the `L²` function of
-`F`. -/
+/-- The $`L^2` function of the real part of $`F \in H^s(E)` is the real part of the $`L^2` function
+of {lean}`F`. -/
 theorem coeFn_inclusionLp_realPartCLM (F : H^{s}(E)) :
     ⇑(inclusionLp h (realPartCLM E h F : H^{s}(E))) =ᵐ[volume]
       fun z ↦ ((inclusionLp h F z).re : ℂ) := by
@@ -387,18 +397,20 @@ theorem coeFn_inclusionLp_realPartCLM (F : H^{s}(E)) :
 
 /-! ### The real and complex scalar actions -/
 
-/-- The scalar tower `ℝ → ℂ → H^s(E)`. Instance search does not find it: the real action on
-`H^s(E)` comes from its complex normed space structure, and agrees with the action restricted
-from `ℂ` only up to definitional unfolding. With it, `ℂ`-linear and `ℂ`-bilinear maps of `H^s(E)`
-restrict to real ones (`ContinuousLinearMap.bilinearRestrictScalars`). -/
+/-- The scalar tower $`\mathbb{R} \to \mathbb{C} \to H^s(E)`. Instance search does not find it: the
+real action on $`H^s(E)` comes from its complex normed space structure, and agrees with the action
+restricted from $`\mathbb{C}` only up to definitional unfolding. With it, $`\mathbb{C}`-linear and
+$`\mathbb{C}`-bilinear maps of $`H^s(E)` restrict to real ones
+({name}`ContinuousLinearMap.bilinearRestrictScalars`). -/
 instance isScalarTower_real_complex : IsScalarTower ℝ ℂ H^{s}(E) :=
   ⟨fun r c v ↦ by rw [Complex.real_smul, mul_smul, Complex.coe_smul]; rfl⟩
 
 /-! ### Coordinatewise inclusion and real part -/
 
 variable (E h) in
-/-- **The inclusion of real coordinates**: the bounded real-linear map
-`(ι → realSubmodule E h) → (ι → H^s(E))` including each coordinate into `H^s(E)`. -/
+/-- *The inclusion of real coordinates*: the bounded real-linear map
+$`(\iota \to \operatorname{realSubmodule}(E, h)) \to (\iota \to H^s(E))` including each coordinate
+into $`H^s(E)`. -/
 def coordInclusion {ι : Type*} : (ι → realSubmodule E h) →L[ℝ] (ι → H^{s}(E)) :=
   ContinuousLinearMap.piMap fun _ ↦ (realSubmodule E h).subtypeL
 
@@ -407,14 +419,15 @@ theorem coordInclusion_apply {ι : Type*} (u : ι → realSubmodule E h) (i : ι
     coordInclusion E h u i = u i :=
   (rfl)
 
-/-- The inclusion of real coordinates as a function: it coerces each coordinate into `H^s(E)`. -/
+/-- The inclusion of real coordinates as a function: it coerces each coordinate into $`H^s(E)`. -/
 theorem coe_coordInclusion {ι : Type*} :
     ⇑(coordInclusion E h (ι := ι)) = fun u i ↦ (u i : H^{s}(E)) :=
   (rfl)
 
 variable (E h) in
-/-- **The real part, coordinatewise**: the bounded real-linear projection
-`(ι → H^s(E)) → (ι → realSubmodule E h)` applying `realPartCLM` in each coordinate. -/
+/-- *The real part, coordinatewise*: the bounded real-linear projection
+$`(\iota \to H^s(E)) \to (\iota \to \operatorname{realSubmodule}(E, h))` applying
+{name}`realPartCLM` in each coordinate. -/
 def realPartPi {ι : Type*} : (ι → H^{s}(E)) →L[ℝ] (ι → realSubmodule E h) :=
   ContinuousLinearMap.piMap fun _ ↦ realPartCLM E h
 
@@ -431,15 +444,16 @@ theorem realPartPi_coordInclusion {ι : Type*} (u : ι → realSubmodule E h) :
 
 /-! ### Inclusions between orders -/
 
-/-- The inclusion `H^s(E) ⊆ H^r(E)`, `0 ≤ r ≤ s`, maps real elements to real elements. -/
+/-- The inclusion $`H^s(E) \subseteq H^r(E)`, $`0 \le r \le s`, maps real elements to real elements.
+-/
 theorem inclusion_mem_realSubmodule {r : ℝ} (hrs : r ≤ s) (hr : 0 ≤ r) (F : realSubmodule E h) :
     inclusion hrs (F : H^{s}(E)) ∈ realSubmodule E hr := by
   rw [mem_realSubmodule_iff, inclusionLp_inclusion]
   exact (mem_realSubmodule_iff h).1 F.property
 
 variable (E) in
-/-- **The real elements of `H^s(E)` for equal orders.** For `s = t`, the inclusions identify the
-real elements of `H^s(E)` and of `H^t(E)`, as real Hilbert spaces. This transports real
+/-- *The real elements of $`H^s(E)` for equal orders.* For $`s = t`, the inclusions identify the
+real elements of $`H^s(E)` and of $`H^t(E)`, as real Hilbert spaces. This transports real
 elements between two expressions of the same order. -/
 def realSubmoduleCongr {t : ℝ} (hst : s = t) (h : 0 ≤ s) (ht : 0 ≤ t) :
     realSubmodule E h ≃L[ℝ] realSubmodule E ht :=
@@ -458,19 +472,20 @@ theorem coe_realSubmoduleCongr {t : ℝ} (hst : s = t) (ht : 0 ≤ t) (F : realS
     (realSubmoduleCongr E hst h ht F : H^{t}(E)) = inclusion hst.ge (F : H^{s}(E)) :=
   (rfl)
 
-/-- The inverse of `realSubmoduleCongr` is `realSubmoduleCongr` for the reversed equality. -/
+/-- The inverse of {name}`realSubmoduleCongr` is {name}`realSubmoduleCongr` for the reversed
+equality. -/
 @[simp]
 theorem realSubmoduleCongr_symm {t : ℝ} (hst : s = t) (ht : 0 ≤ t) :
     (realSubmoduleCongr E hst h ht).symm = realSubmoduleCongr E hst.symm ht h :=
   (rfl)
 
-/-- `realSubmoduleCongr` does not change the `L²` function. -/
+/-- {name}`realSubmoduleCongr` does not change the $`L^2` function. -/
 theorem inclusionLp_realSubmoduleCongr {t : ℝ} (hst : s = t) (ht : 0 ≤ t)
     (F : realSubmodule E h) :
     inclusionLp ht (realSubmoduleCongr E hst h ht F : H^{t}(E)) = inclusionLp h (F : H^{s}(E)) :=
   inclusionLp_inclusion hst.ge ht _
 
-/-- `realSubmoduleCongr` does not change the continuous representative. -/
+/-- {name}`realSubmoduleCongr` does not change the continuous representative. -/
 theorem continuousRep_realSubmoduleCongr (hs : finrank ℝ E < 2 * s) {t : ℝ} (hst : s = t)
     (ht : 0 ≤ t) (F : realSubmodule E h) :
     continuousRep (realSubmoduleCongr E hst h ht F) = continuousRep F :=

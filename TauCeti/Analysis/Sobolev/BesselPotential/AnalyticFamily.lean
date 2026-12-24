@@ -12,56 +12,61 @@ import TauCeti.Analysis.Complex.WeaklyHolomorphic
 import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bessel potentials of order with nonpositive real part as an analytic family on `Lᵖ`
+# The Bessel potentials of order with nonpositive real part as an analytic family on $`L^p`
 
-Let `E` be a finite-dimensional real inner product space and `1 < p < ∞`. For a complex number
-`w` with `re w ≤ 0`, the Bessel potential `J^w`, the Fourier multiplier with symbol
-`⟨ξ⟩ ^ w = (1 + ‖ξ‖ ^ 2) ^ (w / 2)` (`TauCeti.japaneseBracketCpow`), is bounded on
-`Lᵖ = H^{0,p}` with norm at most `C (1 + ‖w‖) ^ N` by the Mihlin–Hörmander theorem
-(`TauCeti.exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le`). This file shows that
-these operators form an analytic family: for every `u ∈ H^{0,p}`, the map `w ↦ J^w u` is continuous
-on the closed half-plane `re w ≤ 0` and holomorphic on the open half-plane `re w < 0`. With the
-polynomial bound this is what Stein's interpolation theorem needs to interpolate between
-Bessel-potential spaces of different orders.
+Let $`E` be a finite-dimensional real inner product space and $`1 < p < \infty`. For a complex
+number $`w` with $`re w \le 0`, the Bessel potential $`J^w`, the Fourier multiplier with symbol
+$`\langle\xi\rangle^w = (1 + \|\xi\|^2)^{w / 2}` ({name}`TauCeti.japaneseBracketCpow`), is bounded
+on $`L^p = H^{0,p}` with norm at most $`C (1 + \|w\|)^N` by the Mihlin–Hörmander theorem
+({name}`TauCeti.exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le`). This file shows
+that these operators form an analytic family: for every $`u \in H^{0,p}`, the map $`w \mapsto J^w u`
+is continuous on the closed half-plane $`re w \le 0` and holomorphic on the open half-plane
+$`\operatorname{re} w < 0`. With the polynomial bound this is what Stein's interpolation theorem
+needs to interpolate between Bessel-potential spaces of different orders.
 
 ## The argument
 
-For a Schwartz function `ψ` the functions `J^w ψ` are Schwartz functions.
+For a Schwartz function $`\psi` the functions $`J^w \psi` are Schwartz functions.
 
-* *Continuity.* By the logarithmic convexity of the `Lᵖ` norms,
-  `‖J^w ψ - J^{w₀} ψ‖_p ≤ ‖J^w ψ - J^{w₀} ψ‖_r ^ (1 - θ) ‖J^w ψ - J^{w₀} ψ‖_∞ ^ θ` for some
-  `1 < r < p` and `0 < θ ≤ 1`. The `Lʳ` norm is bounded near `w₀` by the Mihlin bound on `Lʳ`,
-  and the sup norm is at most `∫ ‖(⟨ξ⟩ ^ w - ⟨ξ⟩ ^ {w₀}) 𝓕 ψ ξ‖ dξ`, which tends to `0` by
-  dominated convergence.
-* *Holomorphy.* The pairing of `J^w ψ` with a test function is the pairing of the element
-  `J^w ψ` of `H^0 = L²`, which depends holomorphically on `w`
-  (`SchwartzMap.hasDerivAt_toBesselPotentialSpaceCLM_besselPotentialCLM`). These pairings
-  separate the points of `H^{0,p}`, so a continuous function whose pairings are holomorphic is
-  holomorphic (`TauCeti.differentiableOn_of_continuousOn_of_forall_comp`).
+* _Continuity._ By the logarithmic convexity of the $`L^p` norms,
+  $`\|J^w \psi - J^{w_0} \psi\|_p \le \|J^w \psi - J^{w_0} \psi\|_r^{1 - \theta} \|J^w \psi - J^{w_0} \psi\|_\infty^{\theta}`
+  for some $`1 < r < p` and $`0 < \theta \le 1`. The $`L^r` norm is bounded near $`w_0` by the
+  Mihlin bound on $`L^r`, and the sup norm is at most
+  $`\int \|(\langle\xi\rangle^w - \langle\xi\rangle^{w_0}) \mathcal{F}\psi(\xi)\| \, d\xi`, which
+  tends to $`0` by dominated convergence.
+* _Holomorphy._ The pairing of $`J^w \psi` with a test function is the pairing of the element
+  $`J^w \psi` of $`H^0 = L^2`, which depends holomorphically on $`w`
+  ({name}`SchwartzMap.hasDerivAt_toBesselPotentialSpaceCLM_besselPotentialCLM`). These pairings
+  separate the points of $`H^{0,p}`, so a continuous function whose pairings are holomorphic is
+  holomorphic ({name}`TauCeti.differentiableOn_of_continuousOn_of_forall_comp`).
 
-A general `u ∈ H^{0,p}` is a limit of Schwartz functions `ψₙ`, and the bound
-`‖J^w (u - ψₙ)‖ ≤ C (1 + ‖w‖) ^ N ‖u - ψₙ‖` makes `J^w ψₙ → J^w u` locally uniformly in `w`, so
-continuity and holomorphy pass to the limit.
+A general $`u \in H^{0,p}` is a limit of Schwartz functions $`\psi_n`, and the bound
+$`\|J^w (u - \psi_n)\| \le C (1 + \|w\|)^N \|u - \psi_n\|` makes $`J^w \psi_n \to J^w u` locally
+uniformly in $`w`, so continuity and holomorphy pass to the limit.
 
 ## Main declarations
 
-* `BesselPotentialSpace.besselPotentialNonposCLM`: `J^w` as a bounded operator on `H^{0,p}` for
-  `re w ≤ 0`, with `BesselPotentialSpace.toDistr_besselPotentialNonposCLM` and the bound
-  `BesselPotentialSpace.exists_norm_besselPotentialNonposCLM_le`.
-* `SchwartzMap.continuousOn_toBesselPotentialSpaceCLM_besselPotentialCLM`,
-  `SchwartzMap.differentiableOn_toBesselPotentialSpaceCLM_besselPotentialCLM`: the same two
+* {forward}`BesselPotentialSpace.besselPotentialNonposCLM`: $`J^w` as a bounded operator on
+  $`H^{0,p}` for $`re w \le 0`, with
+  {forward}`BesselPotentialSpace.toDistr_besselPotentialNonposCLM` and the bound
+  {forward}`BesselPotentialSpace.exists_norm_besselPotentialNonposCLM_le`.
+* {forward}`SchwartzMap.continuousOn_toBesselPotentialSpaceCLM_besselPotentialCLM`,
+  {forward}`SchwartzMap.differentiableOn_toBesselPotentialSpaceCLM_besselPotentialCLM`: the same two
   statements for Schwartz functions, proved first.
-* `BesselPotentialSpace.continuousOn_besselPotentialNonposCLM_apply`: `w ↦ J^w u` is continuous on
-  `re w ≤ 0`.
-* `BesselPotentialSpace.differentiableOn_besselPotentialNonposCLM_apply`: `w ↦ J^w u` is
-  holomorphic on `re w < 0`.
+* {forward}`BesselPotentialSpace.continuousOn_besselPotentialNonposCLM_apply`: $`w \mapsto J^w u` is
+  continuous on $`re w \le 0`.
+* {forward}`BesselPotentialSpace.differentiableOn_besselPotentialNonposCLM_apply`:
+  $`w \mapsto J^w u` is holomorphic on $`\operatorname{re} w < 0`.
 
 ## References
 
-* E. M. Stein, *Interpolation of linear operators*, Trans. Amer. Math. Soc. 83 (1956), 482–492.
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, §6.4.
+* E. M. Stein, _Interpolation of linear operators_, Trans. Amer. Math. Soc. 83 (1956), 482–492.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, §6.4.
 -/
 
 public section
@@ -79,11 +84,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace BesselPotentialSpace
 
 open scoped Classical in
-/-- **The Bessel potential of order with nonpositive real part on `Lᵖ`.** For `1 < p < ∞` and
-`re w ≤ 0`, the Fourier multiplier `J^w` with symbol `⟨ξ⟩ ^ w` as a bounded operator on
-`H^{0,p}(E, F) = Lᵖ(E, F)`: the Bessel potential `besselPotentialCLM hp hp_top w` into
-`H^{-re w,p}`, followed by the inclusion into `H^{0,p}`. For `re w > 0` it does not preserve
-`H^{0,p}`, and the operator is defined to be `0`. -/
+/-- *The Bessel potential of order with nonpositive real part on $`L^p`.* For $`1 < p < \infty` and
+$`re w \le 0`, the Fourier multiplier $`J^w` with symbol $`\langle\xi\rangle^w` as a bounded
+operator on $`H^{0,p}(E, F) = L^p(E, F)`: the Bessel potential {name}`besselPotentialCLM` applied to
+{lean}`hp`, {lean}`hp_top` and {lean}`w` into $`H^{-re w,p}`, followed by the inclusion into
+$`H^{0,p}`. For $`\operatorname{re} w > 0` it does not preserve $`H^{0,p}`, and the operator is
+defined to be $`0`. -/
 def besselPotentialNonposCLM (hp : 1 < p) (hp_top : p ≠ ∞) (w : ℂ) :
     H^{0, p}(E, F) →L[ℂ] H^{0, p}(E, F) :=
   if hw : w.re ≤ 0 then
@@ -93,16 +99,18 @@ def besselPotentialNonposCLM (hp : 1 < p) (hp_top : p ≠ ∞) (w : ℂ) :
 
 variable {hp : 1 < p} {hp_top : p ≠ ∞}
 
-/-- For `re w ≤ 0`, `besselPotentialNonposCLM hp hp_top w` acts on the underlying tempered
-distributions as the Fourier multiplier with symbol `⟨ξ⟩ ^ w`. -/
+/-- For $`re w \le 0`, {name}`besselPotentialNonposCLM` applied to {lean}`hp`, {lean}`hp_top` and
+{lean}`w` acts on the underlying tempered distributions as the Fourier multiplier with symbol
+$`\langle\xi\rangle^w`. -/
 @[simp]
 theorem toDistr_besselPotentialNonposCLM {w : ℂ} (hw : w.re ≤ 0) (u : H^{0, p}(E, F)) :
     (besselPotentialNonposCLM hp hp_top w u).toDistr =
       fourierMultiplierCLM F (TauCeti.japaneseBracketCpow w) u.toDistr := by
   simp [besselPotentialNonposCLM, hw, toDistr_besselPotentialCLM]
 
-/-- On Schwartz functions, `besselPotentialNonposCLM hp hp_top w` is the Bessel potential
-`SchwartzMap.besselPotentialCLM w` of complex order. -/
+/-- On Schwartz functions, {name}`besselPotentialNonposCLM` applied to {lean}`hp`, {lean}`hp_top`
+and {lean}`w` is the Bessel potential
+{lean}`(SchwartzMap.besselPotentialCLM w : 𝓢(E, F) →L[ℂ] 𝓢(E, F))` of complex order. -/
 theorem besselPotentialNonposCLM_toBesselPotentialSpaceCLM {w : ℂ} (hw : w.re ≤ 0)
     (ψ : 𝓢(E, F)) :
     besselPotentialNonposCLM hp hp_top w (SchwartzMap.toBesselPotentialSpaceCLM 0 p ψ) =
@@ -111,9 +119,9 @@ theorem besselPotentialNonposCLM_toBesselPotentialSpaceCLM {w : ℂ} (hw : w.re 
     besselPotentialCLM_toBesselPotentialSpaceCLM, inclusion_toBesselPotentialSpaceCLM]
 
 variable (hp hp_top) in
-/-- **The norm of `J^w` on `Lᵖ` grows polynomially in the order.** For `1 < p < ∞` there is a
-constant `C` such that `‖J^w‖_{Lᵖ → Lᵖ} ≤ C (1 + ‖w‖) ^ N` for `re w ≤ 0`,
-`N = ⌊dim E / 2⌋ + 1`. -/
+/-- *The norm of $`J^w` on $`L^p` grows polynomially in the order.* For $`1 < p < \infty` there is a
+constant $`C` such that $`\|J^w\|_{L^p \to L^p} \le C (1 + \|w\|)^N` for $`re w \le 0`,
+$`N = \lfloor\dim E / 2\rfloor + 1`. -/
 theorem exists_norm_besselPotentialNonposCLM_le :
     ∃ C : ℝ≥0, ∀ w : ℂ, w.re ≤ 0 →
       ‖(besselPotentialNonposCLM hp hp_top w : H^{0, p}(E, F) →L[ℂ] H^{0, p}(E, F))‖ ≤
@@ -141,7 +149,8 @@ section Schwartz
 variable (ψ : 𝓢(E, F))
 
 omit [CompleteSpace F] in
-/-- The sup norm of `J^w ψ - J^{w₀} ψ` is at most `∫ ‖(⟨ξ⟩ ^ w - ⟨ξ⟩ ^ {w₀}) 𝓕 ψ ξ‖ dξ`. -/
+/-- The sup norm of $`J^w \psi - J^{w_0} \psi` is at most
+$`\int \|(\langle\xi\rangle^w - \langle\xi\rangle^{w_0}) \mathcal{F}\psi(\xi)\| \, d\xi`. -/
 private theorem norm_besselPotentialCLM_sub_apply_le (w w₀ : ℂ) (x : E) :
     ‖(SchwartzMap.besselPotentialCLM w ψ - SchwartzMap.besselPotentialCLM w₀ ψ) x‖ ≤
       ∫ ξ, ‖(TauCeti.japaneseBracketCpow w ξ - TauCeti.japaneseBracketCpow w₀ ξ) • 𝓕 ψ ξ‖ := by
@@ -159,7 +168,8 @@ private theorem norm_besselPotentialCLM_sub_apply_le (w w₀ : ℂ) (x : E) :
     sub_smul]
 
 omit [CompleteSpace F] in
-/-- `∫ ‖(⟨ξ⟩ ^ w - ⟨ξ⟩ ^ {w₀}) 𝓕 ψ ξ‖ dξ` tends to `0` as `w → w₀` with `re w ≤ 0`. -/
+/-- $`\int \|(\langle\xi\rangle^w - \langle\xi\rangle^{w_0}) \mathcal{F}\psi(\xi)\| \, d\xi` tends
+to $`0` as $`w \to w_0` with $`re w \le 0`. -/
 private theorem tendsto_integral_norm_japaneseBracketCpow_sub_smul {w₀ : ℂ} (hw₀ : w₀.re ≤ 0) :
     Tendsto (fun w ↦ ∫ ξ, ‖(TauCeti.japaneseBracketCpow w ξ -
       TauCeti.japaneseBracketCpow w₀ ξ) • 𝓕 ψ ξ‖) (𝓝[{w | w.re ≤ 0}] w₀) (𝓝 0) := by
@@ -185,8 +195,8 @@ private theorem tendsto_integral_norm_japaneseBracketCpow_sub_smul {w₀ : ℂ} 
   · exact ((((hcont ξ).sub continuous_const).smul continuous_const).norm.tendsto' w₀ _
       (by simp)).mono_left nhdsWithin_le_nhds
 
-/-- The Mihlin bound for Schwartz functions: for `re w ≤ 0`,
-`‖J^w ψ‖_p ≤ C (1 + ‖w‖) ^ N ‖ψ‖_p`. -/
+/-- The Mihlin bound for Schwartz functions: for $`re w \le 0`,
+$`\|J^w \psi\|_p \le C (1 + \|w\|)^N \|\psi\|_p`. -/
 private theorem exists_eLpNorm_besselPotentialCLM_le (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ w : ℂ, w.re ≤ 0 → ∀ ψ : 𝓢(E, F),
       (eLpNorm (SchwartzMap.besselPotentialCLM w ψ) p volume).toReal ≤
@@ -199,8 +209,9 @@ private theorem exists_eLpNorm_besselPotentialCLM_le (hp : 1 < p) (hp_top : p �
   exact (ContinuousLinearMap.le_opNorm _ _).trans (by gcongr; exact hC w hw)
 
 omit [CompleteSpace F] [Fact (1 ≤ p)] in
-/-- The interpolation step: a Schwartz function `g` with `‖g‖_r ≤ M` and `‖g‖_∞ ≤ I` has
-`‖g‖_p ≤ M ^ (1 - θ) I ^ θ` when `1 / p = (1 - θ) / r + θ / ∞`. -/
+/-- The interpolation step: a Schwartz function {lean}`g` with $`\|g\|_r \le M` and
+$`\|g\|_{\infty} \le I` has $`\|g\|_p \le M^{1 - \theta} I^{\theta}` when
+$`1 / p = (1 - \theta) / r + \theta / \infty`. -/
 private theorem toReal_eLpNorm_le_rpow_mul_rpow (g : 𝓢(E, F)) {r : ℝ≥0∞} {θ : ℝ} (hθ₀ : 0 < θ)
     (hθ₁ : θ ≤ 1) (hpθ : p⁻¹ = ENNReal.ofReal (1 - θ) * r⁻¹ + ENNReal.ofReal θ * ∞⁻¹) {M I : ℝ}
     (hM : 0 ≤ M) (hI : 0 ≤ I) (hgr : (eLpNorm g r volume).toReal ≤ M) (hg : ∀ x, ‖g x‖ ≤ I) :
@@ -216,7 +227,8 @@ private theorem toReal_eLpNorm_le_rpow_mul_rpow (g : 𝓢(E, F)) {r : ℝ≥0∞
   exact (ENNReal.le_ofReal_iff_toReal_le (SchwartzMap.eLpNorm_lt_top g r volume).ne hM).2 hgr
 
 omit [CompleteSpace F] [Fact (1 ≤ p)] in
-/-- Near `w₀`, the `Lʳ` norms of `J^w ψ - J^{w₀} ψ` are bounded, by the Mihlin bound on `Lʳ`. -/
+/-- Near {lean}`w₀`, the $`L^r` norms of $`J^w \psi - J^{w_0} \psi` are bounded, by the Mihlin bound
+on $`L^r`. -/
 private theorem toReal_eLpNorm_besselPotentialCLM_sub_le {r : ℝ≥0∞} (hr : 1 ≤ r) {C : ℝ≥0}
     (hC : ∀ w : ℂ, w.re ≤ 0 → ∀ ψ : 𝓢(E, F),
       (eLpNorm (SchwartzMap.besselPotentialCLM w ψ) r volume).toReal ≤
@@ -241,8 +253,8 @@ private theorem toReal_eLpNorm_besselPotentialCLM_sub_le {r : ℝ≥0∞} (hr : 
   gcongr ?_ * _
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) h₂ _) C.coe_nonneg
 
-/-- For a Schwartz function `ψ`, the map `w ↦ J^w ψ` into `H^{0,p}` is continuous on the closed
-half-plane `re w ≤ 0`, `1 < p < ∞`. -/
+/-- For a Schwartz function {lean}`ψ`, the map $`w \mapsto J^w \psi` into $`H^{0,p}` is continuous
+on the closed half-plane $`re w \le 0`, $`1 < p < \infty`. -/
 theorem _root_.SchwartzMap.continuousOn_toBesselPotentialSpaceCLM_besselPotentialCLM (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ContinuousOn (fun w ↦ SchwartzMap.toBesselPotentialSpaceCLM 0 p
@@ -280,8 +292,8 @@ theorem _root_.SchwartzMap.continuousOn_toBesselPotentialSpaceCLM_besselPotentia
     (Or.inr hθ₀.le)).const_mul (M ^ (1 - θ))
   simpa [Real.zero_rpow hθ₀.ne'] using hlim
 
-/-- For a Schwartz function `ψ`, the map `w ↦ J^w ψ` into `H^{0,p}` is holomorphic on the open
-half-plane `re w < 0`, `1 < p < ∞`. -/
+/-- For a Schwartz function {lean}`ψ`, the map $`w \mapsto J^w \psi` into $`H^{0,p}` is holomorphic
+on the open half-plane $`\operatorname{re} w < 0`, $`1 < p < \infty`. -/
 theorem _root_.SchwartzMap.differentiableOn_toBesselPotentialSpaceCLM_besselPotentialCLM
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     DifferentiableOn ℂ (fun w ↦ SchwartzMap.toBesselPotentialSpaceCLM 0 p
@@ -314,10 +326,10 @@ theorem _root_.SchwartzMap.differentiableOn_toBesselPotentialSpaceCLM_besselPote
 
 end Schwartz
 
-/-! ### General elements of `Lᵖ` -/
+/-! ### General elements of $`L^p` -/
 
-/-- `J^w` applied to Schwartz approximations of `u` converges to `J^w u` locally uniformly on the
-closed half-plane `re w ≤ 0`. -/
+/-- $`J^w` applied to Schwartz approximations of {lean}`u` converges to $`J^w u` locally uniformly
+on the closed half-plane $`re w \le 0`. -/
 private theorem exists_tendstoLocallyUniformlyOn (u : H^{0, p}(E, F)) :
     ∃ ψ : ℕ → 𝓢(E, F), TendstoLocallyUniformlyOn
       (fun n w ↦ besselPotentialNonposCLM hp hp_top w (SchwartzMap.toBesselPotentialSpaceCLM 0 p
@@ -349,8 +361,8 @@ private theorem exists_tendstoLocallyUniformlyOn (u : H^{0, p}(E, F)) :
     _ < B * (ε / B) := by gcongr
     _ = ε := mul_div_cancel₀ ε hB.ne'
 
-/-- **Continuity of the analytic family.** For `1 < p < ∞` and `u ∈ H^{0,p}`, the map
-`w ↦ J^w u` is continuous on the closed half-plane `re w ≤ 0`. -/
+/-- *Continuity of the analytic family.* For $`1 < p < \infty` and $`u \in H^{0,p}`, the map
+$`w \mapsto J^w u` is continuous on the closed half-plane $`re w \le 0`. -/
 theorem continuousOn_besselPotentialNonposCLM_apply (u : H^{0, p}(E, F)) :
     ContinuousOn (fun w ↦ besselPotentialNonposCLM hp hp_top w u) {w | w.re ≤ 0} := by
   obtain ⟨ψ, hψ⟩ := exists_tendstoLocallyUniformlyOn (hp := hp) (hp_top := hp_top) u
@@ -359,8 +371,8 @@ theorem continuousOn_besselPotentialNonposCLM_apply (u : H^{0, p}(E, F)) :
     hp_top).congr
     fun w hw ↦ besselPotentialNonposCLM_toBesselPotentialSpaceCLM hw (ψ n)
 
-/-- **Holomorphy of the analytic family.** For `1 < p < ∞` and `u ∈ H^{0,p}`, the map
-`w ↦ J^w u` is holomorphic on the open half-plane `re w < 0`. -/
+/-- *Holomorphy of the analytic family.* For $`1 < p < \infty` and $`u \in H^{0,p}`, the map
+$`w \mapsto J^w u` is holomorphic on the open half-plane $`\operatorname{re} w < 0`. -/
 theorem differentiableOn_besselPotentialNonposCLM_apply (u : H^{0, p}(E, F)) :
     DifferentiableOn ℂ (fun w ↦ besselPotentialNonposCLM hp hp_top w u) {w | w.re < 0} := by
   obtain ⟨ψ, hψ⟩ := exists_tendstoLocallyUniformlyOn (hp := hp) (hp_top := hp_top) u

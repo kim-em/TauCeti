@@ -8,27 +8,30 @@ module
 public import TauCeti.Analysis.Semigroups.Dissipative.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # The inner-product characterization of dissipativity
 
 On a real inner-product space the Banach-space definition of dissipativity,
-`lambda * ‖x‖ ≤ ‖lambda • x - A x‖` for all `lambda > 0`, collapses to the familiar
+$`\lambda \|x\| \le \|\lambda x - A x\|` for all $`\lambda > 0`, collapses to the familiar
 inner-product condition
 
-`⟪A x, x⟫ ≤ 0` for all `x ∈ D(A)`.
+$`\langle A x, x \rangle \le 0` for all $`x \in D(A)`.
 
 Both implications come from the polarization identity
-`‖lambda • x - A x‖² = (lambda ‖x‖)² - 2 lambda ⟪x, A x⟫ + ‖A x‖²`: the sign condition makes
-the correction term nonnegative, and conversely dividing the resulting inequality
-`2 lambda ⟪A x, x⟫ ≤ ‖A x‖²` by `lambda` and letting `lambda → ∞` forces `⟪A x, x⟫ ≤ 0`.
+$`\|\lambda x - A x\|^2 = (\lambda \|x\|)^2 - 2 \lambda \langle x, A x \rangle + \|A x\|^2`: the
+sign condition makes the correction term nonnegative, and conversely dividing the resulting
+inequality $`2 \lambda \langle A x, x \rangle \le \|A x\|^2` by $`\lambda` and letting
+$`\lambda \to \infty` forces $`\langle A x, x \rangle \le 0`.
 
-Combined with `TauCeti.Semigroups.ContractionSemigroup.isDissipative_generator`, this gives the
-inner-product form of the converse of the Lumer--Phillips theorem: the generator of a
-contraction semigroup on a real inner-product space satisfies `⟪A x, x⟫ ≤ 0`.
+Combined with {name}`TauCeti.Semigroups.ContractionSemigroup.isDissipative_generator`, this gives
+the inner-product form of the converse of the Lumer--Phillips theorem: the generator of a
+contraction semigroup on a real inner-product space satisfies $`\langle A x, x \rangle \le 0`.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Example II.3.24 and
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Example II.3.24 and
 Proposition II.3.23; Pazy, *Semigroups of Linear Operators and Applications to Partial
 Differential Equations*, Chapter 1, Section 4.
 -/
@@ -41,15 +44,15 @@ namespace TauCeti.Semigroups
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 
-/-- Expansion of `‖lambda • x - y‖²` on a real inner-product space, with the scalar `lambda`
-pulled out of both the norm and the inner product. -/
+/-- Expansion of $`\|\lambda x - y\|^2` on a real inner-product space, with the scalar
+{lean}`lambda` pulled out of both the norm and the inner product. -/
 private theorem norm_smul_sub_sq_real {lambda : ℝ} (hlambda : 0 ≤ lambda) (x y : X) :
     ‖lambda • x - y‖ ^ 2 = (lambda * ‖x‖) ^ 2 - 2 * (lambda * ⟪x, y⟫_ℝ) + ‖y‖ ^ 2 := by
   rw [norm_sub_sq_real, real_inner_smul_left, norm_smul, Real.norm_eq_abs,
     abs_of_nonneg hlambda]
 
-/-- **Dissipativity on a real inner-product space.** An unbounded operator is dissipative
-exactly when `⟪A x, x⟫ ≤ 0` on its domain. -/
+/-- *Dissipativity on a real inner-product space.* An unbounded operator is dissipative
+exactly when $`\langle A x, x \rangle \le 0` on its domain. -/
 theorem isDissipative_iff_real_inner_nonpos (A : X →ₗ.[ℝ] X) :
     IsDissipative A ↔ ∀ x : A.domain, ⟪A x, (x : X)⟫_ℝ ≤ 0 := by
   constructor
@@ -84,8 +87,9 @@ theorem isDissipative_iff_real_inner_nonpos (A : X →ₗ.[ℝ] X) :
 
 namespace ContractionSemigroup
 
-/-- **The converse of the Lumer--Phillips theorem on an inner-product space.** The generator of a
-contraction semigroup on a real inner-product space satisfies `⟪A x, x⟫ ≤ 0` on its domain. -/
+/-- *The converse of the Lumer--Phillips theorem on an inner-product space.* The generator of a
+contraction semigroup on a real inner-product space satisfies $`\langle A x, x \rangle \le 0` on its
+domain. -/
 theorem real_inner_generator_nonpos (S : ContractionSemigroup X)
     (x : S.toStronglyContinuousSemigroup.generator.domain) :
     ⟪S.toStronglyContinuousSemigroup.generator x, (x : X)⟫_ℝ ≤ 0 :=

@@ -10,32 +10,40 @@ public import TauCeti.Analysis.Sobolev.Circle.LinearODE.Eigenbasis
 import TauCeti.Analysis.Normed.Operator.CompactFamily
 import TauCeti.Analysis.Normed.Operator.ComplexSmulI
 
+set_option doc.verso true
+
 /-!
 # The stationary cylinder operator over periodic circle Sobolev spaces
 
-In a unitary frame on a finite-dimensional complex space `E`, the linearized Cauchy–Riemann /
-stationary Hamiltonian Floer operator on `ℝ × AddCircle T` (`T > 0`) takes the autonomous form
-`∂s + I (∂t - S_t)` for `S : C(AddCircle T, E →L[ℝ] E)`. Feeding
-`ι = (CircleSobolev.inclusion zero_le_one).restrictScalars ℝ` and `I • loopOperator T S` into
-`TauCeti.WeakDerivStep.domainTrajectoryOperator` gives its `W^{1,2}` realization
-`TauCeti.CircleSobolev.cylinderOperator T S` on
-`L²(ℝ, H¹(AddCircle T, E)) ∩ W^{1,2}(ℝ, H⁰(AddCircle T, E))`; perturbations `S - δ • J` encode
-exponential weight shifts `e^{±δ s}` on cylindrical ends, feeding
-`TauCeti/Geometry/Symplectic/Floer/AsymptoticOperator/Cylinder.lean`.
+In a unitary frame on a finite-dimensional complex space $`E`, the linearized Cauchy–Riemann /
+stationary Hamiltonian Floer operator on $`\mathbb{R} \times \operatorname{AddCircle}(T)` ($`T > 0`)
+takes the autonomous form $`\partial s + I (\partial t - S_t)` for $`S` a continuous map from
+$`\operatorname{AddCircle}(T)` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`E`.
+Feeding $`\iota =`
+{forward_lean (ns := TauCeti.CircleSobolev)}`(CircleSobolev.inclusion zero_le_one).restrictScalars ℝ`
+and $`I \cdot \operatorname{loopOperator}(T, S)` into
+{name}`TauCeti.WeakDerivStep.domainTrajectoryOperator` gives its $`W^{1,2}` realization
+{forward}`TauCeti.CircleSobolev.cylinderOperator` applied to $`T` and $`S` on
+$`L^2(\mathbb{R}, H^1(\operatorname{AddCircle}(T), E)) \cap W^{1,2}(\mathbb{R}, H^0(\operatorname{AddCircle}(T), E))`;
+perturbations $`S - \delta \cdot J` encode exponential weight shifts $`e^{\pm\delta s}` on
+cylindrical ends, feeding
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Cylinder`.
 
-When `F` is a finite-dimensional complex inner product space and `S` is infinitesimally symplectic
-(`Im ⟪S t v, w⟫ + Im ⟪v, S t w⟫ = 0`), `I • loopOperator T S` is `ι`-symmetric and index-`0`
-Fredholm, yielding unconditional injectivity, equivalence of closed range / Fredholmness /
-invertibility with `loopOperator T S` invertibility, the Pythagorean identity and inverse bound
-`max ‖(loopOperator T S)⁻¹‖ 1`, uniform weighted inverses over compact families (adapting
-`TauCeti/Analysis/Sobolev/Circle/LinearODE/Family.lean`), and eigenmode intertwining (`w' + λ w`).
+When $`F` is a finite-dimensional complex inner product space and $`S` is infinitesimally symplectic
+($`\operatorname{Im}\langle S(t)(v), w\rangle + \operatorname{Im}\langle v, S(t)(w)\rangle = 0`),
+$`I \cdot \operatorname{loopOperator}(T, S)` is $`\iota`-symmetric and index-$`0` Fredholm, yielding
+unconditional injectivity, equivalence of closed range / Fredholmness / invertibility with
+$`\operatorname{loopOperator}(T, S)` invertibility, the Pythagorean identity and inverse bound
+$`\max(\|\operatorname{loopOperator}(T, S)^{-1}\|, 1)`, uniform weighted inverses over compact
+families (adapting {module -checked}`TauCeti.Analysis.Sobolev.Circle.LinearODE.Family`), and
+eigenmode intertwining ($`w' + \lambda w`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2,
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2,
   Proposition 2.2.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Theorem 4.17.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, Theorem 4.17.
 -/
 
 public section
@@ -56,8 +64,9 @@ variable (T : ℝ) [Fact (0 < T)] {E : Type*} [NormedAddCommGroup E] [NormedSpac
 
 local instance : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
 
-/-- The stationary cylinder operator `∂s ∘ ι + I • L_S` from
-`L²(ℝ, H¹(AddCircle T, E)) ∩ W^{1,2}(ℝ, H⁰(AddCircle T, E))` to `L²(ℝ, H⁰(AddCircle T, E))`. -/
+/-- The stationary cylinder operator $`\partial s \circ \iota + I \cdot L_S` from
+$`L^2(\mathbb{R}, H^1(\operatorname{AddCircle}(T), E)) \cap W^{1,2}(\mathbb{R}, H^0(\operatorname{AddCircle}(T), E))`
+to $`L^2(\mathbb{R}, H^0(\operatorname{AddCircle}(T), E))`. -/
 def cylinderOperator (S : C(AddCircle T, E →L[ℝ] E)) :
     WeakDerivStep volume ⊤ 2
       (((inclusion (E := E) zero_le_one).restrictScalars ℝ).compLpL 2 μ₀) →L[ℝ]
@@ -65,12 +74,14 @@ def cylinderOperator (S : C(AddCircle T, E →L[ℝ] E)) :
   WeakDerivStep.domainTrajectoryOperator
     ((inclusion (E := E) zero_le_one).restrictScalars ℝ) (I • loopOperator T S)
 
-/-- Unfolding formula for `cylinderOperator` via `WeakDerivStep.domainTrajectoryOperator`. -/
+/-- Unfolding formula for {name}`cylinderOperator` via
+{name}`WeakDerivStep.domainTrajectoryOperator`. -/
 theorem cylinderOperator_def (S : C(AddCircle T, E →L[ℝ] E)) :
     cylinderOperator T S = WeakDerivStep.domainTrajectoryOperator
       ((inclusion (E := E) zero_le_one).restrictScalars ℝ) (I • loopOperator T S) := (rfl)
 
-/-- Explicit `L²` decomposition of `cylinderOperator T S u` into `s`-derivative and slice parts. -/
+/-- Explicit $`L^2` decomposition of {lean}`cylinderOperator T S u` into $`s`-derivative and slice
+parts. -/
 theorem cylinderOperator_apply (S : C(AddCircle T, E →L[ℝ] E))
     (u : WeakDerivStep volume ⊤ 2
       (((inclusion (E := E) zero_le_one).restrictScalars ℝ).compLpL 2 μ₀)) :
@@ -82,13 +93,15 @@ theorem cylinderOperator_apply (S : C(AddCircle T, E →L[ℝ] E))
         (((inclusion (E := E) zero_le_one).restrictScalars ℝ).compLpL 2 μ₀) u) :=
   WeakDerivStep.domainTrajectoryOperator_apply _ _ u
 
-/-- `cylinderOperator T` depends continuously in operator norm on `S`. -/
+/-- {lean}`cylinderOperator (E := E) T` depends continuously in operator norm on $`S`. -/
 @[fun_prop] theorem continuous_cylinderOperator : Continuous (cylinderOperator (E := E) T) :=
   (WeakDerivStep.continuous_domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2)
     ((inclusion (E := E) zero_le_one).restrictScalars ℝ)).comp
     ((continuous_loopOperator T).const_smul I)
 
-/-- Subtracting `S₂` from the loop adds `(I • mulLoop T _ S₂) ∘ prev` to `cylinderOperator T S₁`. -/
+/-- Subtracting {lean}`S₂` from the loop adds
+$`(I \cdot \operatorname{mulLoop}(T, \_, S_2)) \circ \operatorname{prev}` to
+{lean}`cylinderOperator T S₁`. -/
 theorem cylinderOperator_sub (S₁ S₂ : C(AddCircle T, E →L[ℝ] E)) :
     cylinderOperator T (S₁ - S₂) = cylinderOperator T S₁ +
       ((I • mulLoop T (by norm_num) S₂).compLpL 2 μ₀).comp (WeakDerivStep.prevL
@@ -101,8 +114,8 @@ theorem cylinderOperator_sub (S₁ S₂ : C(AddCircle T, E →L[ℝ] E)) :
   rw [← cylinderOperator_def, ← cylinderOperator_def, hdiff] at hsub
   exact sub_eq_iff_eq_add'.mp hsub
 
-/-- Replacing `S` by `S - δ • const (I • id)` subtracts `δ • (ι ∘ prev)` from
-`cylinderOperator T S`. -/
+/-- Replacing {lean}`S` by {lean}`S - δ • ContinuousMap.const _ (I • ContinuousLinearMap.id ℝ E)`
+subtracts $`\delta \cdot (\iota \circ \operatorname{prev})` from {lean}`cylinderOperator T S`. -/
 theorem cylinderOperator_sub_smul_const_I (S : C(AddCircle T, E →L[ℝ] E)) (δ : ℝ) :
     cylinderOperator T (S - δ • ContinuousMap.const _ (I • ContinuousLinearMap.id ℝ E)) =
       cylinderOperator T S -
@@ -122,8 +135,10 @@ theorem cylinderOperator_sub_smul_const_I (S : C(AddCircle T, E →L[ℝ] E)) (�
     (ContinuousLinearMap.smul_compLpL (p := 2) (μ := μ₀) (-δ)
       ((inclusion (E := E) zero_le_one).restrictScalars ℝ))).trans (by rw [smul_apply, neg_smul])
 
-/-- If `S` and `J` are continuous on compact `K` and each `cylinderOperator T (S p)` is invertible,
-`cylinderOperator T (S p - δ • J p)` has inverse norm at most `C` for `p ∈ K` and `|δ| ≤ ε`. -/
+/-- If {lean}`S` and {lean}`J` are continuous on compact {lean}`K` and each
+$`\operatorname{cylinderOperator}(T, S(p))` is invertible,
+$`\operatorname{cylinderOperator}(T, S(p) - \delta \cdot J(p))` has inverse norm at most $`C` for
+$`p \in K` and $`|\delta| \le \varepsilon`. -/
 theorem exists_pos_isInvertible_cylinderOperator_sub_smul_norm_inverse_le
     {P : Type*} [TopologicalSpace P] {K : Set P} (hK : IsCompact K)
     (S J : P → C(AddCircle T, E →L[ℝ] E)) (hS : ContinuousOn S K) (hJ : ContinuousOn J K)
@@ -134,7 +149,8 @@ theorem exists_pos_isInvertible_cylinderOperator_sub_smul_norm_inverse_le
   hK.exists_pos_isInvertible_map_sub_smul_norm_inverse_le
     (continuous_cylinderOperator T) S J hS hJ hinv
 
-/-- Eigenmode injection on the cylinder along `I • loopOperator T S a = λ • ι a`. -/
+/-- Eigenmode injection on the cylinder along
+$`I \cdot \operatorname{loopOperator}(T, S)(a) = \lambda \cdot \iota(a)`. -/
 theorem cylinderOperator_smulRightBaseW1pL_ae_of_I_smul_loopOperator_eq_smul
     {S : C(AddCircle T, E →L[ℝ] E)} {a : CircleSobolev 1 E} {lam : ℝ}
     (ha : I • loopOperator T S a = lam • inclusion zero_le_one a) (w : W1p volume ⊤ 2) :
@@ -156,8 +172,9 @@ variable (T : ℝ) [Fact (0 < T)] {F : Type*} [NormedAddCommGroup F] [InnerProdu
 
 local instance : CompleteSpace F := FiniteDimensional.completeSpace ℂ F
 
-/-- Pythagorean identity `‖cylinderOperator T S u‖² = ‖(ι ∘ u)'‖² + ‖(I • L_S) ∘ u‖²` for an
-infinitesimally symplectic loop `S`. -/
+/-- Pythagorean identity
+$`\|\operatorname{cylinderOperator}(T, S)(u)\|^2 = \|(\iota \circ u)'\|^2 + \|(I \cdot L_S) \circ u\|^2`
+for an infinitesimally symplectic loop {lean}`S`. -/
 theorem norm_cylinderOperator_sq {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)
     (u : WeakDerivStep volume ⊤ 2
@@ -169,7 +186,8 @@ theorem norm_cylinderOperator_sq {S : C(AddCircle T, F →L[ℝ] F)}
           (((inclusion (E := F) zero_le_one).restrictScalars ℝ).compLpL 2 μ₀) u)‖ ^ 2 :=
   WeakDerivStep.norm_domainTrajectoryOperator_sq (real_inner_I_smul_loopOperator_comm T S hS) u
 
-/-- Injectivity of `cylinderOperator T S` for any infinitesimally symplectic loop `S`. -/
+/-- Injectivity of {lean}`cylinderOperator T S` for any infinitesimally symplectic loop {lean}`S`.
+-/
 theorem injective_cylinderOperator {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
     Function.Injective (cylinderOperator T S) :=
@@ -177,8 +195,8 @@ theorem injective_cylinderOperator {S : C(AddCircle T, F →L[ℝ] F)}
     (real_inner_I_smul_loopOperator_comm T S hS) fun _ hx _ ↦
       inclusion_injective zero_le_one (hx.trans (map_zero _).symm)
 
-/-- For infinitesimally symplectic `S`, `(cylinderOperator T S).range` is closed iff
-`loopOperator T S` is invertible. -/
+/-- For infinitesimally symplectic {lean}`S`, {lean}`(cylinderOperator T S).range` is closed iff
+{lean}`loopOperator T S` is invertible. -/
 theorem isClosed_range_cylinderOperator_iff_isInvertible_loopOperator
     {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
@@ -189,8 +207,8 @@ theorem isClosed_range_cylinderOperator_iff_isInvertible_loopOperator
     (isFredholm_I_smul_loopOperator T S) (index_I_smul_loopOperator T S),
     ContinuousLinearMap.isInvertible_I_smul_iff]
 
-/-- For infinitesimally symplectic `S`, `cylinderOperator T S` is invertible iff `loopOperator T S`
-is invertible. -/
+/-- For infinitesimally symplectic {lean}`S`, {lean}`cylinderOperator T S` is invertible iff
+{lean}`loopOperator T S` is invertible. -/
 theorem isInvertible_cylinderOperator_iff_isInvertible_loopOperator {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
     (cylinderOperator T S).IsInvertible ↔ (loopOperator T S).IsInvertible := by
@@ -199,8 +217,8 @@ theorem isInvertible_cylinderOperator_iff_isInvertible_loopOperator {S : C(AddCi
     (isFredholm_I_smul_loopOperator T S) (index_I_smul_loopOperator T S),
     ContinuousLinearMap.isInvertible_I_smul_iff]
 
-/-- For infinitesimally symplectic `S`, `cylinderOperator T S` is Fredholm iff `loopOperator T S`
-is invertible. -/
+/-- For infinitesimally symplectic {lean}`S`, {lean}`cylinderOperator T S` is Fredholm iff
+{lean}`loopOperator T S` is invertible. -/
 theorem isFredholm_cylinderOperator_iff_isInvertible_loopOperator {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
     (cylinderOperator T S).IsFredholm ↔ (loopOperator T S).IsInvertible := by
@@ -209,8 +227,8 @@ theorem isFredholm_cylinderOperator_iff_isInvertible_loopOperator {S : C(AddCirc
     (isFredholm_I_smul_loopOperator T S) (index_I_smul_loopOperator T S),
     ContinuousLinearMap.isInvertible_I_smul_iff]
 
-/-- For infinitesimally symplectic `S`, `cylinderOperator T S` is invertible iff `ζ' = S ζ` has no
-nonzero continuous `T`-periodic solution. -/
+/-- For infinitesimally symplectic {lean}`S`, {lean}`cylinderOperator T S` is invertible iff
+$`\zeta' = S \zeta` has no nonzero continuous {lean}`T`-periodic solution. -/
 theorem isInvertible_cylinderOperator_iff {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
     (cylinderOperator T S).IsInvertible ↔
@@ -218,16 +236,16 @@ theorem isInvertible_cylinderOperator_iff {S : C(AddCircle T, F →L[ℝ] F)}
   (isInvertible_cylinderOperator_iff_isInvertible_loopOperator T hS).trans
     (isInvertible_loopOperator_iff T S)
 
-/-- When `S` is infinitesimally symplectic and `loopOperator T S` is invertible, the Fredholm index
-of `cylinderOperator T S` is zero. -/
+/-- When {lean}`S` is infinitesimally symplectic and {lean}`loopOperator T S` is invertible, the
+Fredholm index of {lean}`cylinderOperator T S` is zero. -/
 theorem index_cylinderOperator {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)
     (hL : (loopOperator T S).IsInvertible) : (cylinderOperator T S).index = 0 :=
   WeakDerivStep.index_domainTrajectoryOperator (real_inner_I_smul_loopOperator_comm T S hS)
     ((ContinuousLinearMap.isInvertible_I_smul_iff _).2 hL)
 
-/-- Inverse norm bound `‖(cylinderOperator T S).inverse‖ ≤ max ‖(loopOperator T S).inverse‖ 1` for
-infinitesimally symplectic nondegenerate `S`. -/
+/-- Inverse norm bound {lean}`‖(cylinderOperator T S).inverse‖ ≤ max ‖(loopOperator T S).inverse‖ 1`
+for infinitesimally symplectic nondegenerate {lean}`S`. -/
 theorem norm_inverse_cylinderOperator_le {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)
     (hL : (loopOperator T S).IsInvertible) :
@@ -238,8 +256,9 @@ theorem norm_inverse_cylinderOperator_le {S : C(AddCircle T, F →L[ℝ] F)}
       (real_inner_I_smul_loopOperator_comm T S hS)
       ((ContinuousLinearMap.isInvertible_I_smul_iff _).2 hL)
 
-/-- If `S` is infinitesimally symplectic and `c ‖ι a‖ ≤ ‖loopOperator T S a‖` (`c > 0`), then
-`‖ι ∘ u‖_{L²} ≤ c⁻¹ ‖cylinderOperator T S u‖_{L²}`. -/
+/-- If {lean}`S` is infinitesimally symplectic and
+$`c \|\iota(a)\| \le \|\operatorname{loopOperator}(T, S)(a)\|` ($`c > 0`), then
+$`\|\iota \circ u\|_{L^2} \le c^{-1} \|\operatorname{cylinderOperator}(T, S)(u)\|_{L^2}`. -/
 theorem norm_compLpL_inclusion_le_inv_mul_norm_cylinderOperator {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) {c : ℝ} (hc : 0 < c)
     (hgap : ∀ a : CircleSobolev 1 F, c * ‖inclusion zero_le_one a‖ ≤ ‖loopOperator T S a‖)
@@ -253,9 +272,10 @@ theorem norm_compLpL_inclusion_le_inv_mul_norm_cylinderOperator {S : C(AddCircle
   rw [smul_apply, norm_smul, norm_I, one_mul, ContinuousLinearMap.coe_restrictScalars']
   exact hgap a
 
-/-- Over compact `K` where `S, J` are continuous and each `S p` is infinitesimally symplectic with
-invertible `loopOperator`, `cylinderOperator T (S p - δ • J p)` has uniformly bounded inverse for
-`p ∈ K` and `|δ| ≤ ε`. -/
+/-- Over compact {lean}`K` where $`S, J` are continuous and each $`S(p)` is infinitesimally
+symplectic with invertible {name}`loopOperator`,
+$`\operatorname{cylinderOperator}(T, S(p) - \delta \cdot J(p))` has uniformly bounded inverse for
+$`p \in K` and $`|\delta| \le \varepsilon`. -/
 theorem
     exists_pos_isInvertible_cylinderOperator_sub_smul_norm_inverse_le_of_isInvertible_loopOperator
     {P : Type*} [TopologicalSpace P] {K : Set P} (hK : IsCompact K)
@@ -268,9 +288,10 @@ theorem
   exists_pos_isInvertible_cylinderOperator_sub_smul_norm_inverse_le T hK S J hS hJ fun p hp ↦
     (isInvertible_cylinderOperator_iff_isInvertible_loopOperator T (hSymm p hp)).2 (hinv p hp)
 
-/-- For infinitesimally symplectic `S` and an eigenmode `I • loopOperator T S a = λ • ι a`,
-projecting `cylinderOperator T S u` onto `ι a` yields `s ↦ w'(s) + λ w(s)` a.e. for
-`w(s) = ⟪ι a, (ι ∘ u)(s)⟫_ℝ`. -/
+/-- For infinitesimally symplectic {lean}`S` and an eigenmode
+$`I \cdot \operatorname{loopOperator}(T, S)(a) = \lambda \cdot \iota(a)`, projecting
+{lean}`cylinderOperator T S u` onto $`\iota a` yields $`s \mapsto w'(s) + \lambda w(s)` a.e. for
+$`w(s) = \langle \iota(a), (\iota \circ u)(s)\rangle_{\mathbb{R}}`. -/
 theorem compLpL_innerSL_cylinderOperator_ae_of_I_smul_loopOperator_eq_smul
     {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)

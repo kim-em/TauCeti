@@ -19,94 +19,105 @@ import TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.BesselPotential.Conjugation
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.Sobolev.BesselPotential.MatrixMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `H^{s,p}` regularity of distributions
+# Local $`H^{s,p}` regularity of distributions
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real inner product
-space `E`. This file measures the regularity of `T` near a point on the `Lᵖ` scale of Mathlib's
-Bessel-potential spaces `H^{s,p}(E)`: `T` is `H^{s,p}` near `x`
-(`Distribution.IsLocallyMemSobolevAt s p T x`) when, for some neighbourhood `U ⊆ Ω` of `x`, every
-cut-off distribution `φ T` with `φ` a test function supported in `U` lies in `H^{s,p}`. Here
-`φ T` is the tempered distribution `Distribution.cutoffTempered T φ`. This is the local space
-`H^{s,p}_loc` in which elliptic regularity on the `Lᵖ` scale is stated.
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real inner
+product space $`E`. This file measures the regularity of $`T` near a point on the $`L^p` scale of
+Mathlib's Bessel-potential spaces $`H^{s,p}(E)`: $`T` is $`H^{s,p}` near $`x`
+({forward}`Distribution.IsLocallyMemSobolevAt` applied to $`s`, $`p`, $`T` and $`x`) when, for some
+neighbourhood $`U \subseteq \Omega` of $`x`, every cut-off distribution $`\varphi T` with $`\varphi`
+a test function supported in $`U` lies in $`H^{s,p}`. Here $`\varphi T` is the tempered distribution
+{name}`Distribution.cutoffTempered` applied to $`T` and φ. This is the local space
+$`H^{s,p}_{\mathrm{loc}}` in which elliptic regularity on the $`L^p` scale is stated.
 
-For `p = 2` the notion agrees with the Fourier description `Distribution.IsLocallySobolevAt` used
-for the `H^s` wave front set (`Distribution.isLocallyMemSobolevAt_two_iff`).
+For $`p = 2` the notion agrees with the Fourier description {name}`Distribution.IsLocallySobolevAt`
+used for the $`H^s` wave front set ({forward}`Distribution.isLocallyMemSobolevAt_two_iff`).
 
-It can be tested with a single cutoff: for `1 < p < ∞`, `T` is `H^{s,p}` near `x` exactly when
-`φ T ∈ H^{s,p}` for some test function `φ` with `φ x ≠ 0`
-(`Distribution.isLocallyMemSobolevAt_iff_exists_memSobolev_cutoffTempered`), since test functions
-multiply `H^{s,p}` into itself (`TemperedDistribution.MemSobolev.smulLeftCLM_testFunction`).
-Conversely, if `T` is `H^{s,p}` near every point of the support of `χ`, then `χ T ∈ H^{s,p}`
-(`Distribution.memSobolev_cutoffTempered_of_forall_isLocallyMemSobolevAt`). A tempered
-distribution in `H^{s,p}`, and its real part, are `H^{s,p}` near every point of `Ω`
-(`TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_toDistribution`,
-`TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_re_toDistribution`).
+It can be tested with a single cutoff: for $`1 < p < \infty`, $`T` is $`H^{s,p}` near $`x` exactly
+when $`\varphi T \in H^{s,p}` for some test function $`\varphi` with $`\varphi x \ne 0`
+({forward}`Distribution.isLocallyMemSobolevAt_iff_exists_memSobolev_cutoffTempered`), since test
+functions multiply $`H^{s,p}` into itself
+({forward}`TemperedDistribution.MemSobolev.smulLeftCLM_testFunction`). Conversely, if $`T` is
+$`H^{s,p}` near every point of the support of $`\chi`, then $`\chi T \in H^{s,p}`
+({forward}`Distribution.memSobolev_cutoffTempered_of_forall_isLocallyMemSobolevAt`). A tempered
+distribution in $`H^{s,p}`, and its real part, are $`H^{s,p}` near every point of $`\Omega`
+({forward}`TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_toDistribution`,
+{forward}`TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_re_toDistribution`).
 
-Smooth multiples preserve the notion (`Distribution.IsLocallyMemSobolevAt.smulLeftCLM`), and for
-`1 < p < ∞` each derivative costs one order (`Distribution.IsLocallyMemSobolevAt.lineDerivOp`,
-`Distribution.IsLocallyMemSobolevAt.iteratedLineDerivOp`). Hence a differential operator of order
-at most `k` maps `H^{s,p}_loc` to `H^{s - k,p}_loc`
-(`Distribution.IsLocallyMemSobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp`).
-Nonzero scalar multiples preserve it too, so the local regularity of a regular distribution
-`Distribution.ofFun Ω f μ` does not depend on the add Haar measure `μ`
-(`Distribution.isLocallyMemSobolevAt_ofFun_iff_volume`).
+Smooth multiples preserve the notion ({forward}`Distribution.IsLocallyMemSobolevAt.smulLeftCLM`),
+and for $`1 < p < \infty` each derivative costs one order
+({forward}`Distribution.IsLocallyMemSobolevAt.lineDerivOp`,
+{forward}`Distribution.IsLocallyMemSobolevAt.iteratedLineDerivOp`). Hence a differential operator of
+order at most $`k` maps $`H^{s,p}_{\mathrm{loc}}` to $`H^{s - k,p}_{\mathrm{loc}}`
+({forward}`Distribution.IsLocallyMemSobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp`). Nonzero
+scalar multiples preserve it too, so the local regularity of the regular distribution
+{name}`Distribution.ofFun` of a function $`f` on $`\Omega` does not depend on the add Haar measure
+$`\mu` against which it integrates
+({forward}`Distribution.isLocallyMemSobolevAt_ofFun_iff_volume`).
 
-For `1 < p < ∞` the notion is invariant under smooth changes of variables: if `e` is a smooth open
-partial homeomorphism of `E` with smooth inverse, the pullback `e^* T`
-(`Distribution.compCLMOfOpenPartialHomeomorph`) is `H^{s,p}` near `x` exactly when `T` is
-`H^{s,p}` near `e x` (`Distribution.isLocallyMemSobolevAt_compCLMOfOpenPartialHomeomorph_iff`).
-Near `x`, `e^* T` is the tempered pullback `Φ^* (χ T)` along a bijection `Φ` of `E` whose
-derivatives are bounded, for a cutoff `χ` supported near `e x`
-(`Distribution.exists_restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`), and `Φ^*`
-preserves `H^{s,p}` (`TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_natCeil`).
-Since chart transitions are such maps `e`, this is the invariance needed to define `H^{s,p}_loc` on
-a manifold chart by chart. The restriction to an open subset `Ω' ≤ Ω` is `H^{s,p}` near a point of
-`Ω'` exactly when `T` is (`Distribution.isLocallyMemSobolevAt_restrictCLM_iff`). Being `H^{s,p}`
-near a point is thus an invariant notion of local regularity
-(`Distribution.isInvariantLocalRegularity_isLocallyMemSobolevAt`), and the converse direction of
-the change of variables comes from the general argument
-(`Distribution.IsInvariantLocalRegularity.compCLMOfOpenPartialHomeomorph_iff`).
+For $`1 < p < \infty` the notion is invariant under smooth changes of variables: if $`e` is a smooth
+open partial homeomorphism of $`E` with smooth inverse, the pullback $`e^* T`
+({name}`Distribution.compCLMOfOpenPartialHomeomorph`) is $`H^{s,p}` near $`x` exactly when $`T` is
+$`H^{s,p}` near $`e(x)`
+({forward}`Distribution.isLocallyMemSobolevAt_compCLMOfOpenPartialHomeomorph_iff`). Near $`x`,
+$`e^* T` is the tempered pullback $`\Phi^* (\chi T)` along a bijection $`\Phi` of $`E` whose
+derivatives are bounded, for a cutoff $`\chi` supported near $`e(x)`
+({name}`Distribution.exists_restrictCLM_compCLMOfOpenPartialHomeomorph_eq_toDistribution`), and
+$`\Phi^*` preserves $`H^{s,p}`
+({name}`TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_natCeil`). Since chart
+transitions are such maps $`e`, this is the invariance needed to define $`H^{s,p}_{\mathrm{loc}}` on
+a manifold chart by chart. The restriction to an open subset $`\Omega' \le \Omega` is $`H^{s,p}`
+near a point of $`\Omega'` exactly when $`T` is
+({forward}`Distribution.isLocallyMemSobolevAt_restrictCLM_iff`). Being $`H^{s,p}` near a point is
+thus an invariant notion of local regularity
+({forward}`Distribution.isInvariantLocalRegularity_isLocallyMemSobolevAt`), and the converse
+direction of the change of variables comes from the general argument
+({name}`Distribution.IsInvariantLocalRegularity.compCLMOfOpenPartialHomeomorph_iff`).
 
-Every distribution has finite order on this scale: for `1 < p < ∞`, every
-cut-off distribution `φ T` lies in some `H^{s,p}`
-(`Distribution.exists_memSobolev_cutoffTempered_of_one_lt`), and for a compact `K ⊆ Ω` there is an
-`s` with `T` being `H^{s,p}` near every point of `K`
-(`Distribution.exists_forall_isLocallyMemSobolevAt`). This is the starting point of elliptic
-regularity on the `Lᵖ` scale, whose parametrix argument improves a distribution already known to
-lie in some `H^{r,p}`. It rests on a whole-space statement about Schwartz multiples of
-distributions of finite `L²` order:
+Every distribution has finite order on this scale: for $`1 < p < \infty`, every cut-off distribution
+$`\varphi T` lies in some $`H^{s,p}`
+({forward}`Distribution.exists_memSobolev_cutoffTempered_of_one_lt`), and for a compact
+$`K \subseteq \Omega` there is an $`s` with $`T` being $`H^{s,p}` near every point of $`K`
+({forward}`Distribution.exists_forall_isLocallyMemSobolevAt`). This is the starting point of
+elliptic regularity on the $`L^p` scale, whose parametrix argument improves a distribution already
+known to lie in some $`H^{r,p}`. It rests on a whole-space statement about Schwartz multiples of
+distributions of finite $`L^2` order:
 
-* `TemperedDistribution.MemSobolev.memSobolev_neg_two_mul_smulLeftCLM`: if `f ∈ H^s = H^{s,2}`
-  and `n < 2 (s + 2k)`, where `n = dim E`, then `ψ f ∈ H^{-2k,p}` for every Schwartz function
-  `ψ` and every `1 < p < ∞`.
+* {forward}`TemperedDistribution.MemSobolev.memSobolev_neg_two_mul_smulLeftCLM`: if
+  $`f \in H^s = H^{s,2}` and $`n < 2 (s + 2k)`, where $`n = \dim E`, then $`\psi f \in H^{-2k,p}`
+  for every Schwartz function $`\psi` and every $`1 < p < \infty`.
 
 ## Finite order
 
-Write `J^r` for the Bessel potential `TemperedDistribution.besselPotential` of order `r`. The
-distribution `v = J^{-2k} f` lies in `H^{s + 2k}` with `2 (s + 2k) > n`, so by the Sobolev
-embedding it is an `L²` function agreeing almost everywhere with a bounded continuous function
-(`TemperedDistribution.MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`). Hence `ψ v` lies in
-every `Lᵖ` for every Schwartz function `ψ`: Hölder's inequality pairs `ψ ∈ Lᵖ` with `v ∈ L^∞`.
+Write $`J^r` for the Bessel potential {name}`TemperedDistribution.besselPotential` of order $`r`.
+The distribution $`v = J^{-2k} f` lies in $`H^{s + 2k}` with $`2 (s + 2k) > n`, so by the Sobolev
+embedding it is an $`L^2` function agreeing almost everywhere with a bounded continuous function
+({name}`TemperedDistribution.MemSobolev.exists_zeroAtInftyContinuousMap_ae_eq`). Hence $`\psi v`
+lies in every $`L^p` for every Schwartz function $`\psi`: Hölder's inequality pairs $`\psi \in L^p`
+with $`v \in L^{\infty}`.
 
-Then `f = J^{2k} v = (J²)^k v`, with `J² = 1 - (2π)⁻² Δ`
-(`TemperedDistribution.besselPotential_two_eq_sub_laplacian`). The Leibniz rule
-`ψ ∂_w g = ∂_w (ψ g) - (∂_w ψ) g` shows that if every Schwartz multiple of `g` lies in `H^{r,p}`,
-then every Schwartz multiple of `∂_w g` lies in `H^{r - 1,p}`, since `∂_w` maps `H^{r,p}` to
-`H^{r - 1,p}` for `1 < p < ∞` (`TemperedDistribution.memSobolev_smulLeftCLM_lineDerivOp`). Each
-factor `J²` therefore costs two orders
-(`TemperedDistribution.memSobolev_smulLeftCLM_besselPotential_two`), and `k` of them give the order
-`-2k`.
+Then $`f = J^{2k} v = (J^2)^k v`, with $`J^2 = 1 - (2\pi)^{-2} \Delta`
+({name}`TemperedDistribution.besselPotential_two_eq_sub_laplacian`). The Leibniz rule
+$`\psi \partial_w g = \partial_w (\psi g) - (\partial_w \psi) g` shows that if every Schwartz
+multiple of $`g` lies in $`H^{r,p}`, then every Schwartz multiple of $`\partial_w g` lies in
+$`H^{r - 1,p}`, since $`\partial_w` maps $`H^{r,p}` to $`H^{r - 1,p}` for $`1 < p < \infty`
+({name}`TemperedDistribution.memSobolev_smulLeftCLM_lineDerivOp`). Each factor $`J^2` therefore
+costs two orders ({name}`TemperedDistribution.memSobolev_smulLeftCLM_besselPotential_two`), and $`k`
+of them give the order $`-2k`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
-  Lecture II (the spaces `H^{s,p}` and elliptic regularity on them).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §1
-  (invariance of `H^s` under diffeomorphisms, and the local Sobolev spaces on manifolds).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
-  Appendix B.1 (`H^s_loc` is invariant under diffeomorphisms).
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
+  Lecture II (the spaces $`H^{s,p}` and elliptic regularity on them).
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §1
+  (invariance of $`H^s` under diffeomorphisms, and the local Sobolev spaces on manifolds).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
+  Appendix B.1 ($`H^s_{\mathrm{loc}}` is invariant under diffeomorphisms).
 -/
 
 public section
@@ -122,9 +133,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Schwartz multiples of distributions of finite `L²` order lie in `H^{-2k,p}`.** Let
-`1 < p < ∞`. If `f ∈ H^s = H^{s,2}` and `n < 2 (s + 2k)`, where `n = dim E`, then `ψ f ∈ H^{-2k,p}`
-for every Schwartz function `ψ`. -/
+/-- *Schwartz multiples of distributions of finite $`L^2` order lie in $`H^{-2k,p}`.* Let
+$`1 < p < \infty`. If $`f \in H^s = H^{s,2}` and $`n < 2 (s + 2k)`, where $`n = \dim E`, then
+$`\psi f \in H^{-2k,p}` for every Schwartz function {lean}`ψ`. -/
 theorem MemSobolev.memSobolev_neg_two_mul_smulLeftCLM (hp : 1 < p) (hp_top : p ≠ ∞) {s : ℝ}
     {k : ℕ} (hk : finrank ℝ E < 2 * (s + 2 * k)) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f)
     (ψ : 𝓢(E, ℂ)) :
@@ -165,23 +176,24 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A complex distribution `T` on `Ω` is **`H^{s,p}` near `x`** if `x` has a neighbourhood
-`U ⊆ Ω` such that the cut-off distribution `φ T` lies in the Bessel-potential space `H^{s,p}` for
-every test function `φ` supported in `U`. This is membership of `T` in `H^{s,p}_loc` near `x`. -/
+/-- A complex distribution {lean}`T` on {lean}`Ω` is *$`H^{s,p}` near {lean}`x`* if {lean}`x` has a
+neighbourhood $`U \subseteq \Omega` such that the cut-off distribution $`\varphi T` lies in the
+Bessel-potential space $`H^{s,p}` for every test function $`\varphi` supported in $`U`. This is
+membership of {lean}`T` in $`H^{s,p}_{\mathrm{loc}}` near {lean}`x`. -/
 def IsLocallyMemSobolevAt (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (T : 𝓓'(Ω, ℂ)) (x : E) : Prop :=
   ∃ U ∈ 𝓝 x, U ⊆ Ω ∧
     ∀ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ U → TemperedDistribution.MemSobolev s p (T.cutoffTempered φ)
 
 variable {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
 
-/-- Unfolds `IsLocallyMemSobolevAt` into its neighbourhood and the regularity of the cut-off
+/-- Unfolds {name}`IsLocallyMemSobolevAt` into its neighbourhood and the regularity of the cut-off
 distributions. -/
 theorem isLocallyMemSobolevAt_iff : T.IsLocallyMemSobolevAt s p x ↔ ∃ U ∈ 𝓝 x, U ⊆ Ω ∧
     ∀ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ U → TemperedDistribution.MemSobolev s p (T.cutoffTempered φ) :=
   Iff.rfl
 
-/-- Finitely many distributions `H^{s,p}` near `x` have a common neighbourhood of `x` on which all
-their cut-off distributions are `H^{s,p}`. -/
+/-- Finitely many distributions $`H^{s,p}` near {lean}`x` have a common neighbourhood of {lean}`x`
+on which all their cut-off distributions are $`H^{s,p}`. -/
 theorem exists_nhds_forall_memSobolev_cutoffTempered {ι : Type*} [Finite ι] {T : ι → 𝓓'(Ω, ℂ)}
     (h : ∀ i, (T i).IsLocallyMemSobolevAt s p x) :
     ∃ U ∈ 𝓝 x, ∀ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ U → ∀ i,
@@ -189,8 +201,9 @@ theorem exists_nhds_forall_memSobolev_cutoffTempered {ι : Type*} [Finite ι] {T
   choose U hU _ hT using fun i ↦ isLocallyMemSobolevAt_iff.1 (h i)
   exact ⟨⋂ i, U i, iInter_mem.2 hU, fun φ hφ i ↦ hT i φ (hφ.trans (iInter_subset _ i))⟩
 
-/-- A cut-off `φ f` of a locally integrable function with `φ f ∈ H^{s,p}`, `s ≥ 0`, is an `Lᵖ`
-function: some `F ∈ Lᵖ` is a.e. equal to `φ f` and lies in `H^{s,p}`. -/
+/-- A cut-off $`\varphi f` of a locally integrable function with $`\varphi f \in H^{s,p}`,
+$`s \ge 0`, is an $`L^p` function: some $`F \in L^p` is a.e. equal to $`\varphi f` and lies in
+$`H^{s,p}`. -/
 theorem exists_lp_ae_eq_mul_of_memSobolev_cutoffTempered (hs : 0 ≤ s) {f : E → ℂ}
     (hf : LocallyIntegrableOn f Ω) {φ : 𝓓(Ω, ℂ)}
     (h : TemperedDistribution.MemSobolev s p ((ofFun Ω f volume ⊤).cutoffTempered φ)) :
@@ -199,24 +212,24 @@ theorem exists_lp_ae_eq_mul_of_memSobolev_cutoffTempered (hs : 0 ≤ s) {f : E �
   obtain ⟨F, hF⟩ := TemperedDistribution.memSobolev_zero_iff.1 (h.of_le hs)
   exact ⟨F, ae_eq_of_cutoffTempered_ofFun_eq hf φ hF, hF ▸ h⟩
 
-/-- A distribution can only be `H^{s,p}` near points of its domain. -/
+/-- A distribution can only be $`H^{s,p}` near points of its domain. -/
 theorem IsLocallyMemSobolevAt.mem (h : T.IsLocallyMemSobolevAt s p x) : x ∈ Ω :=
   let ⟨_, hU, hUΩ, _⟩ := h
   hUΩ (mem_of_mem_nhds hU)
 
-/-- Being `H^{s,p}` near a point is inherited by lower orders. -/
+/-- Being $`H^{s,p}` near a point is inherited by lower orders. -/
 theorem IsLocallyMemSobolevAt.of_le (h : T.IsLocallyMemSobolevAt s p x) {s' : ℝ}
     (hs : s' ≤ s) : T.IsLocallyMemSobolevAt s' p x :=
   let ⟨U, hU, hUΩ, hT⟩ := h
   ⟨U, hU, hUΩ, fun φ hφ ↦ (hT φ hφ).of_le hs⟩
 
-/-- The set of points near which a distribution is `H^{s,p}` is open. -/
+/-- The set of points near which a distribution is $`H^{s,p}` is open. -/
 theorem isOpen_setOf_isLocallyMemSobolevAt (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (T : 𝓓'(Ω, ℂ)) :
     IsOpen {x : E | T.IsLocallyMemSobolevAt s p x} := by
   refine isOpen_iff_mem_nhds.2 fun x ⟨U, hU, hUΩ, hT⟩ ↦ ?_
   filter_upwards [eventually_mem_nhds_iff.2 hU] with y hy using ⟨U, hy, hUΩ, hT⟩
 
-/-- The zero distribution is `H^{s,p}` near every point of its domain. -/
+/-- The zero distribution is $`H^{s,p}` near every point of its domain. -/
 @[simp]
 theorem isLocallyMemSobolevAt_zero_iff :
     (0 : 𝓓'(Ω, ℂ)).IsLocallyMemSobolevAt s p x ↔ x ∈ Ω := by
@@ -224,24 +237,25 @@ theorem isLocallyMemSobolevAt_zero_iff :
   rw [cutoffTempered_zero]
   exact TemperedDistribution.memSobolev_fun_zero E ℂ s p
 
-/-- A scalar multiple of a distribution `H^{s,p}` near `x` is `H^{s,p}` near `x`. -/
+/-- A scalar multiple of a distribution $`H^{s,p}` near {lean}`x` is $`H^{s,p}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.smul (h : T.IsLocallyMemSobolevAt s p x) (c : ℂ) :
     (c • T).IsLocallyMemSobolevAt s p x :=
   let ⟨U, hU, hUΩ, hT⟩ := h
   ⟨U, hU, hUΩ, fun φ hφ ↦ by simpa using (hT φ hφ).smul c⟩
 
-/-- A nonzero scalar multiple of `T` is `H^{s,p}` near `x` exactly when `T` is. -/
+/-- A nonzero scalar multiple of {lean}`T` is $`H^{s,p}` near {lean}`x` exactly when {lean}`T` is.
+-/
 theorem isLocallyMemSobolevAt_smul_iff {c : ℂ} (hc : c ≠ 0) :
     (c • T).IsLocallyMemSobolevAt s p x ↔ T.IsLocallyMemSobolevAt s p x :=
   ⟨fun h ↦ by simpa [smul_smul, inv_mul_cancel₀ hc] using h.smul c⁻¹, fun h ↦ h.smul c⟩
 
-/-- The negative of `T` is `H^{s,p}` near `x` exactly when `T` is. -/
+/-- The negative of {lean}`T` is $`H^{s,p}` near {lean}`x` exactly when {lean}`T` is. -/
 @[simp]
 theorem isLocallyMemSobolevAt_neg_iff :
     (-T).IsLocallyMemSobolevAt s p x ↔ T.IsLocallyMemSobolevAt s p x := by
   rw [← neg_one_smul ℂ T, isLocallyMemSobolevAt_smul_iff (neg_ne_zero.2 one_ne_zero)]
 
-/-- Local `H^{s,p}` regularity of a regular distribution does not depend on the add Haar measure
+/-- Local $`H^{s,p}` regularity of a regular distribution does not depend on the add Haar measure
 defining it. -/
 theorem isLocallyMemSobolevAt_ofFun_iff_volume (μ : Measure E) [μ.IsAddHaarMeasure] {f : E → ℂ} :
     (ofFun Ω f μ ⊤).IsLocallyMemSobolevAt s p x ↔
@@ -250,7 +264,7 @@ theorem isLocallyMemSobolevAt_ofFun_iff_volume (μ : Measure E) [μ.IsAddHaarMea
   exact isLocallyMemSobolevAt_smul_iff <| Complex.ofReal_ne_zero.2 <| NNReal.coe_ne_zero.2
     (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure μ volume).ne'
 
-/-- The sum of two distributions `H^{s,p}` near `x` is `H^{s,p}` near `x`. -/
+/-- The sum of two distributions $`H^{s,p}` near {lean}`x` is $`H^{s,p}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.add {S : 𝓓'(Ω, ℂ)} (hS : S.IsLocallyMemSobolevAt s p x)
     (hT : T.IsLocallyMemSobolevAt s p x) : (S + T).IsLocallyMemSobolevAt s p x :=
   let ⟨U, hU, hUΩ, hSU⟩ := hS
@@ -258,20 +272,21 @@ theorem IsLocallyMemSobolevAt.add {S : 𝓓'(Ω, ℂ)} (hS : S.IsLocallyMemSobol
   ⟨U ∩ V, inter_mem hU hV, inter_subset_left.trans hUΩ, fun φ hφ ↦ by
     simpa using (hSU φ (hφ.trans inter_subset_left)).add (hTV φ (hφ.trans inter_subset_right))⟩
 
-/-- A finite sum of distributions `H^{s,p}` near a point `x ∈ Ω` is `H^{s,p}` near `x`. -/
+/-- A finite sum of distributions $`H^{s,p}` near a point $`x \in \Omega` is $`H^{s,p}` near
+{lean}`x`. -/
 theorem IsLocallyMemSobolevAt.sum {ι : Type*} {t : Finset ι} {T : ι → 𝓓'(Ω, ℂ)} (hx : x ∈ Ω)
     (h : ∀ i ∈ t, (T i).IsLocallyMemSobolevAt s p x) :
     (∑ i ∈ t, T i).IsLocallyMemSobolevAt s p x :=
   Finset.sum_induction _ (fun S : 𝓓'(Ω, ℂ) ↦ S.IsLocallyMemSobolevAt s p x) (fun _ _ ↦ .add)
     (isLocallyMemSobolevAt_zero_iff.2 hx) h
 
-/-- The difference of two distributions `H^{s,p}` near `x` is `H^{s,p}` near `x`. -/
+/-- The difference of two distributions $`H^{s,p}` near {lean}`x` is $`H^{s,p}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.sub {S : 𝓓'(Ω, ℂ)} (hS : S.IsLocallyMemSobolevAt s p x)
     (hT : T.IsLocallyMemSobolevAt s p x) : (S - T).IsLocallyMemSobolevAt s p x := by
   rw [sub_eq_add_neg]
   exact hS.add (isLocallyMemSobolevAt_neg_iff.2 hT)
 
-/-- The complex conjugate of `T` is `H^{s,p}` near `x` exactly when `T` is. -/
+/-- The complex conjugate of {lean}`T` is $`H^{s,p}` near {lean}`x` exactly when {lean}`T` is. -/
 @[simp]
 theorem isLocallyMemSobolevAt_conj_iff :
     (mapCLM Complex.conjCLE.toContinuousLinearMap T).IsLocallyMemSobolevAt s p x ↔
@@ -286,13 +301,15 @@ section Operations
 
 open scoped ContDiff
 
-/-- A smooth multiple `g T` of a distribution `H^{s,p}` near `x` is `H^{s,p}` near `x`. -/
+/-- A smooth multiple $`g T` of a distribution $`H^{s,p}` near {lean}`x` is $`H^{s,p}` near
+{lean}`x`. -/
 theorem IsLocallyMemSobolevAt.smulLeftCLM (h : T.IsLocallyMemSobolevAt s p x) {g : E → ℝ}
     (hg : ContDiff ℝ ∞ g) : (Distribution.smulLeftCLM Ω ℂ ⊤ g T).IsLocallyMemSobolevAt s p x :=
   exists_mem_nhds_forall_cutoffTempered_smulLeftCLM (P := TemperedDistribution.MemSobolev s p) h hg
 
-/-- For `1 < p < ∞`, a derivative `∂_v T` of a distribution `H^{s,p}` near `x` is `H^{s - 1,p}`
-near `x`, by the Leibniz rule `φ ∂_v T = ∂_v (φ T) - (∂_v φ) T`. -/
+/-- For $`1 < p < \infty`, a derivative $`\partial_v T` of a distribution $`H^{s,p}` near {lean}`x`
+is $`H^{s - 1,p}` near {lean}`x`, by the Leibniz rule
+$`\varphi \partial_v T = \partial_v (\varphi T) - (\partial_v \varphi) T`. -/
 theorem IsLocallyMemSobolevAt.lineDerivOp (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (h : T.IsLocallyMemSobolevAt s p x) (v : E) : (∂_{v} T).IsLocallyMemSobolevAt (s - 1) p x :=
   let ⟨U, hU, hUΩ, hT⟩ := h
@@ -302,8 +319,8 @@ theorem IsLocallyMemSobolevAt.lineDerivOp (hp : 1 < p) (hp_top : p ≠ (∞ : �
       ((hT _ ((TestFunction.tsupport_lineDerivOp_subset φ v).trans hφ)).mono_of_one_lt hp
         hp_top (by linarith))⟩
 
-/-- For `1 < p < ∞`, an iterated derivative `∂^m T` of order `n` of a distribution `H^{s,p}` near
-`x` is `H^{s - n,p}` near `x`. -/
+/-- For $`1 < p < \infty`, an iterated derivative {lean}`∂^{m} T` of order {lean}`n` of a
+distribution $`H^{s,p}` near {lean}`x` is $`H^{s - n,p}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.iteratedLineDerivOp (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (h : T.IsLocallyMemSobolevAt s p x) {n : ℕ} (m : Fin n → E) :
     (∂^{m} T).IsLocallyMemSobolevAt (s - n) p x := by
@@ -313,9 +330,10 @@ theorem IsLocallyMemSobolevAt.iteratedLineDerivOp (hp : 1 < p) (hp_top : p ≠ (
     rw [iteratedLineDerivOp_succ_left, Nat.cast_succ, ← sub_sub]
     exact (ih _).lineDerivOp hp hp_top _
 
-/-- **Differential operators map `H^{s,p}_loc` to `H^{s - k,p}_loc`.** Let `1 < p < ∞`. If `T` is
-`H^{s,p}` near `x`, then `P T = ∑ i ∈ t, c i • g i ∂^(m i) T`, with smooth real coefficients and
-orders `n i ≤ k`, is `H^{s - k,p}` near `x`. -/
+/-- *Differential operators map $`H^{s,p}_{\mathrm{loc}}` to $`H^{s - k,p}_{\mathrm{loc}}`.* Let
+$`1 < p < \infty`. If {lean}`T` is $`H^{s,p}` near {lean}`x`, then
+$`P T = \sum_{i \in t} c(i) \, g(i) \, \partial^{m(i)} T`, with smooth real coefficients and orders
+$`n i \le k`, is $`H^{s - k,p}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (h : T.IsLocallyMemSobolevAt s p x) {ι : Type*} (t : Finset ι)
     (c : ι → ℂ) {g : ι → E → ℝ} (hg : ∀ i, ContDiff ℝ ∞ (g i)) {n : ι → ℕ}
@@ -331,33 +349,34 @@ end Operations
 
 /-! ### Testing with cutoffs -/
 
-/-- Let `1 < p < ∞`. Multiplying a tempered distribution in `H^{s,p}` by a test function keeps it
-in `H^{s,p}`. -/
+/-- Let $`1 < p < \infty`. Multiplying a tempered distribution in $`H^{s,p}` by a test function
+keeps it in $`H^{s,p}`. -/
 theorem _root_.TemperedDistribution.MemSobolev.smulLeftCLM_testFunction {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] (hp : 1 < p)
     (hp_top : p ≠ ∞) {u : 𝓢'(E, F)} (hu : TemperedDistribution.MemSobolev s p u) (ψ : 𝓓(Ω, ℂ)) :
     TemperedDistribution.MemSobolev s p (TemperedDistribution.smulLeftCLM F (ψ : E → ℂ) u) := by
   simpa using hu.smulLeftCLM_schwartzMap hp hp_top (TestFunction.toSchwartzMapCLM ℂ ψ)
 
-/-- **Testing with one cutoff.** Let `1 < p < ∞`. A distribution is `H^{s,p}` near `x` exactly
-when `φ T ∈ H^{s,p}` for some test function `φ` with `φ x ≠ 0`. Indeed `φ` does not vanish near
-`x`, so for a cutoff `χ` equal to one near `x` and supported there, `χ T = (χ / φ) (φ T)`. -/
+/-- *Testing with one cutoff.* Let $`1 < p < \infty`. A distribution is $`H^{s,p}` near {lean}`x`
+exactly when $`\varphi T \in H^{s,p}` for some test function $`\varphi` with $`\varphi x \ne 0`.
+Indeed $`\varphi` does not vanish near {lean}`x`, so for a cutoff $`\chi` equal to one near
+{lean}`x` and supported there, $`\chi T = (\chi / \varphi) (\varphi T)`. -/
 theorem isLocallyMemSobolevAt_iff_exists_memSobolev_cutoffTempered (hp : 1 < p) (hp_top : p ≠ ∞) :
     T.IsLocallyMemSobolevAt s p x ↔
       ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ TemperedDistribution.MemSobolev s p (T.cutoffTempered φ) :=
   exists_mem_nhds_forall_cutoffTempered_iff_exists_ne_zero
     (P := TemperedDistribution.MemSobolev s p) fun _ ψ hu ↦ hu.smulLeftCLM_testFunction hp hp_top ψ
 
-/-- For `p = 2`, being `H^{s,2}` near `x` is the Fourier description
-`Distribution.IsLocallySobolevAt` of being `H^s` near `x`. -/
+/-- For $`p = 2`, being $`H^{s,2}` near {lean}`x` is the Fourier description
+{name}`Distribution.IsLocallySobolevAt` of being $`H^s` near {lean}`x`. -/
 theorem isLocallyMemSobolevAt_two_iff :
     T.IsLocallyMemSobolevAt s 2 x ↔ T.IsLocallySobolevAt s x :=
   (isLocallyMemSobolevAt_iff_exists_memSobolev_cutoffTempered ENNReal.one_lt_two
     ENNReal.ofNat_ne_top).trans isLocallySobolevAt_iff_exists_memSobolev_cutoffTempered.symm
 
 open scoped ContDiff in
-/-- Let `1 < p < ∞`. Where a smooth function `g` does not vanish, the smooth multiple `g T` is
-`H^{s,p}` near `x` exactly when `T` is. -/
+/-- Let $`1 < p < \infty`. Where a smooth function {lean}`g` does not vanish, the smooth multiple
+$`g T` is $`H^{s,p}` near {lean}`x` exactly when {lean}`T` is. -/
 theorem isLocallyMemSobolevAt_smulLeftCLM_iff (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (hx : g x ≠ 0) :
     (Distribution.smulLeftCLM Ω ℂ ⊤ g T).IsLocallyMemSobolevAt s p x ↔
@@ -366,8 +385,8 @@ theorem isLocallyMemSobolevAt_smulLeftCLM_iff (hp : 1 < p) (hp_top : p ≠ (∞ 
     (P := TemperedDistribution.MemSobolev s p)
     (fun _ ψ hu ↦ hu.smulLeftCLM_testFunction hp hp_top ψ) hg hx
 
-/-- **From local to global regularity.** If `T` is `H^{s,p}` near every point of the support of a
-test function `χ`, then `χ T ∈ H^{s,p}`. -/
+/-- *From local to global regularity.* If {lean}`T` is $`H^{s,p}` near every point of the support of
+a test function {lean}`χ`, then $`\chi T \in H^{s,p}`. -/
 theorem memSobolev_cutoffTempered_of_forall_isLocallyMemSobolevAt {χ : 𝓓(Ω, ℂ)}
     (h : ∀ x ∈ tsupport χ, T.IsLocallyMemSobolevAt s p x) :
     TemperedDistribution.MemSobolev s p (T.cutoffTempered χ) :=
@@ -375,8 +394,8 @@ theorem memSobolev_cutoffTempered_of_forall_isLocallyMemSobolevAt {χ : 𝓓(Ω,
     (fun _ _ ↦ TemperedDistribution.MemSobolev.add)
     fun x hx ↦ (h x hx).imp fun _ hU ↦ ⟨hU.1, hU.2.2⟩
 
-/-- If `χ = 1` on the support of `φ` and `χ T ∈ H^r` with `n < 2 (r + 2k)`, then
-`φ T = φ (χ T) ∈ H^{-2k,p}`. -/
+/-- If $`\chi = 1` on the support of {lean}`φ` and $`\chi T \in H^r` with $`n < 2 (r + 2k)`, then
+$`\varphi T = \varphi (\chi T) \in H^{-2k,p}`. -/
 private theorem memSobolev_cutoffTempered_of_memSobolev_two (hp : 1 < p) (hp_top : p ≠ ∞)
     (T : 𝓓'(Ω, ℂ)) {χ φ : 𝓓(Ω, ℂ)} (h : ∀ y ∈ tsupport φ, χ y = 1) {r : ℝ} {k : ℕ}
     (hk : (finrank ℝ E : ℝ) < 2 * (r + 2 * k))
@@ -386,8 +405,8 @@ private theorem memSobolev_cutoffTempered_of_memSobolev_two (hp : 1 < p) (hp_top
   simpa [TestFunction.coe_toSchwartzMapCLM] using
     hr.memSobolev_neg_two_mul_smulLeftCLM hp hp_top hk (TestFunction.toSchwartzMapCLM ℂ φ)
 
-/-- A cutoff `χ` equal to `1` on an open `V ⊇ K`, for a compact `K ⊆ Ω`, with `χ T ∈ H^r` and an
-index `k` with `n < 2 (r + 2k)`. -/
+/-- A cutoff $`\chi` equal to $`1` on an open $`V \supseteq K`, for a compact $`K \subseteq \Omega`,
+with $`\chi T \in H^r` and an index $`k` with $`n < 2 (r + 2k)`. -/
 private theorem exists_cutoff_memSobolev_two (T : 𝓓'(Ω, ℂ)) {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) : ∃ (V : Set E) (χ : 𝓓(Ω, ℂ)) (r : ℝ) (k : ℕ), IsOpen V ∧ K ⊆ V ∧
       (∀ y ∈ V, χ y = 1) ∧ (finrank ℝ E : ℝ) < 2 * (r + 2 * k) ∧
@@ -400,8 +419,8 @@ private theorem exists_cutoff_memSobolev_two (T : 𝓓'(Ω, ℂ)) {K : Set E} (h
     (exists_nat_gt ((finrank ℝ E - 2 * r) / 4)).imp fun k hk ↦ by linarith
   exact ⟨V, χ, r, k, hVo, hKV, fun _ hy ↦ hV1 hy, hk, hr⟩
 
-/-- **Finite order on the `Lᵖ` scale.** Let `1 < p < ∞`. Every cut-off distribution `φ T` lies in
-the Bessel-potential space `H^{s,p}` for some real order `s`. -/
+/-- *Finite order on the $`L^p` scale.* Let $`1 < p < \infty`. Every cut-off distribution
+$`\varphi T` lies in the Bessel-potential space $`H^{s,p}` for some real order $`s`. -/
 theorem exists_memSobolev_cutoffTempered_of_one_lt (hp : 1 < p) (hp_top : p ≠ ∞) (T : 𝓓'(Ω, ℂ))
     (φ : 𝓓(Ω, ℂ)) : ∃ s : ℝ, TemperedDistribution.MemSobolev s p (T.cutoffTempered φ) := by
   obtain ⟨V, χ, r, k, -, hV, hχ, hk, hr⟩ :=
@@ -409,9 +428,9 @@ theorem exists_memSobolev_cutoffTempered_of_one_lt (hp : 1 < p) (hp_top : p ≠ 
   exact ⟨_, memSobolev_cutoffTempered_of_memSobolev_two hp hp_top T (fun y hy ↦ hχ y (hV hy))
     hk hr⟩
 
-/-- **Finite local order on the `Lᵖ` scale.** Let `1 < p < ∞`. For every distribution `T` on `Ω`
-and every compact `K ⊆ Ω` there is an order `s` such that `T` is `H^{s,p}` near every point
-of `K`. -/
+/-- *Finite local order on the $`L^p` scale.* Let $`1 < p < \infty`. For every distribution
+{lean}`T` on {lean}`Ω` and every compact $`K \subseteq \Omega` there is an order $`s` such that
+{lean}`T` is $`H^{s,p}` near every point of {lean}`K`. -/
 theorem exists_forall_isLocallyMemSobolevAt (hp : 1 < p) (hp_top : p ≠ ∞) (T : 𝓓'(Ω, ℂ))
     {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ s : ℝ, ∀ x ∈ K, T.IsLocallyMemSobolevAt s p x := by
@@ -424,8 +443,8 @@ theorem exists_forall_isLocallyMemSobolevAt (hp : 1 < p) (hp_top : p ≠ ∞) (T
 
 section ChangeOfVariables
 
-/-- At a point of an open subset `Ω' ≤ Ω`, the restriction `T|_{Ω'}` is `H^{s,p}` exactly where
-`T` is. -/
+/-- At a point of an open subset $`\Omega' \le \Omega`, the restriction $`T|_{\Omega'}` is
+$`H^{s,p}` exactly where {lean}`T` is. -/
 theorem isLocallyMemSobolevAt_restrictCLM_iff {Ω' : Opens E} (h : Ω' ≤ Ω) (hx : x ∈ Ω') :
     (restrictCLM T : 𝓓'(Ω', ℂ)).IsLocallyMemSobolevAt s p x ↔ T.IsLocallyMemSobolevAt s p x := by
   constructor
@@ -442,8 +461,8 @@ theorem isLocallyMemSobolevAt_restrictCLM_iff {Ω' : Opens E} (h : Ω' ≤ Ω) (
     rw [cutoffTempered_restrictCLM]
     exact hT _ (by simpa [h] using hφ.trans inter_subset_left)
 
-/-- For `1 < p < ∞`, a tempered distribution in `H^{s,p}`, restricted to `Ω`, is `H^{s,p}` near
-every point of `Ω`: its cut-offs are its products with test functions. -/
+/-- For $`1 < p < \infty`, a tempered distribution in $`H^{s,p}`, restricted to {lean}`Ω`, is
+$`H^{s,p}` near every point of {lean}`Ω`: its cut-offs are its products with test functions. -/
 theorem _root_.TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_toDistribution (hp : 1 < p)
     (hp_top : p ≠ ∞) {u : 𝓢'(E, ℂ)} (hu : TemperedDistribution.MemSobolev s p u) (hx : x ∈ Ω) :
     (TemperedDistribution.toDistribution Ω u).IsLocallyMemSobolevAt s p x :=
@@ -451,8 +470,8 @@ theorem _root_.TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_toDistribut
     rw [cutoffTempered_toDistribution]
     exact hu.smulLeftCLM_testFunction hp hp_top φ⟩
 
-/-- Let `1 < p < ∞`. The real part of a tempered distribution in `H^{s,p}`, restricted to `Ω`, is
-`H^{s,p}` near every point of `Ω`. -/
+/-- Let $`1 < p < \infty`. The real part of a tempered distribution in $`H^{s,p}`, restricted to
+{lean}`Ω`, is $`H^{s,p}` near every point of {lean}`Ω`. -/
 theorem _root_.TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_re_toDistribution
     (hp : 1 < p) (hp_top : p ≠ ∞) {u : 𝓢'(E, ℂ)} (hu : TemperedDistribution.MemSobolev s p u)
     (hx : x ∈ Ω) :
@@ -465,8 +484,10 @@ variable {e : OpenPartialHomeomorph E E} {U : Opens E}
   {he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source} {he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target}
   {hU : (U : Set E) ⊆ e.source} {hUΩ : MapsTo e U Ω}
 
-/-- **Pulling back preserves local `H^{s,p}` regularity.** Let `1 < p < ∞`. If `T` is `H^{s,p}`
-near `e x`, then its pullback `e^* T` along `e` is `H^{s,p}` near `x`. -/
+/-- *Pulling back preserves local $`H^{s,p}` regularity.* Let $`1 < p < \infty`. If {lean}`T` is
+$`H^{s,p}` near {lean}`e x`, then its pullback $`e^* T` along {lean}`e` is $`H^{s,p}` near
+{lean}`x`.
+-/
 theorem IsLocallyMemSobolevAt.compCLMOfOpenPartialHomeomorph (hp : 1 < p) (hp_top : p ≠ ∞)
     (hx : x ∈ U) (hT : T.IsLocallyMemSobolevAt s p (e x)) :
     (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T).IsLocallyMemSobolevAt s p x := by
@@ -480,7 +501,7 @@ theorem IsLocallyMemSobolevAt.compCLMOfOpenPartialHomeomorph (hp : 1 < p) (hp_to
     (fun n hn _ ↦ hΦb n hn) (fun n hn _ ↦ hΨb n hn)).isLocallyMemSobolevAt_toDistribution hp
     hp_top hxN
 
-/-- Being `H^{s,p}` near a point is a notion of local regularity: it is open and linear. -/
+/-- Being $`H^{s,p}` near a point is a notion of local regularity: it is open and linear. -/
 theorem isLocalRegularity_isLocallyMemSobolevAt (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     IsLocalRegularity fun (Ω : Opens E) (T : 𝓓'(Ω, ℂ)) x ↦ T.IsLocallyMemSobolevAt s p x where
   isOpen_setOf _ T := isOpen_setOf_isLocallyMemSobolevAt s p T
@@ -489,9 +510,9 @@ theorem isLocalRegularity_isLocallyMemSobolevAt (s : ℝ) (p : ℝ≥0∞) [Fact
   smul c hT := hT.smul c
 
 variable (s) in
-/-- For `1 < p < ∞`, being `H^{s,p}` near a point is an invariant notion of local regularity: it is
-open, linear, preserved by smooth multiples and pullback along smooth changes of variables, and
-unchanged by restriction to smaller open sets. -/
+/-- For $`1 < p < \infty`, being $`H^{s,p}` near a point is an invariant notion of local regularity:
+it is open, linear, preserved by smooth multiples and pullback along smooth changes of variables,
+and unchanged by restriction to smaller open sets. -/
 theorem isInvariantLocalRegularity_isLocallyMemSobolevAt (hp : 1 < p) (hp_top : p ≠ ∞) :
     IsInvariantLocalRegularity
       fun (Ω : Opens E) (T : 𝓓'(Ω, ℂ)) x ↦ T.IsLocallyMemSobolevAt s p x where
@@ -501,9 +522,9 @@ theorem isInvariantLocalRegularity_isLocallyMemSobolevAt (hp : 1 < p) (hp_top : 
   compCLMOfOpenPartialHomeomorph _ _ _ _ _ _ hx hT :=
     hT.compCLMOfOpenPartialHomeomorph hp hp_top hx
 
-/-- **Local `H^{s,p}` regularity is invariant under changes of variables.** Let `1 < p < ∞`. The
-pullback `e^* T` of a distribution `T` along `e` is `H^{s,p}` near a point `x ∈ U` exactly when
-`T` is `H^{s,p}` near `e x`. -/
+/-- *Local $`H^{s,p}` regularity is invariant under changes of variables.* Let $`1 < p < \infty`.
+The pullback $`e^* T` of a distribution {lean}`T` along {lean}`e` is $`H^{s,p}` near a point
+$`x \in U` exactly when {lean}`T` is $`H^{s,p}` near {lean}`e x`. -/
 theorem isLocallyMemSobolevAt_compCLMOfOpenPartialHomeomorph_iff (hp : 1 < p) (hp_top : p ≠ ∞)
     (hx : x ∈ U) :
     (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ T).IsLocallyMemSobolevAt s p x ↔
@@ -512,10 +533,10 @@ theorem isLocallyMemSobolevAt_compCLMOfOpenPartialHomeomorph_iff (hp : 1 < p) (h
     hx
 
 variable (s) in
-/-- For `1 < p < ∞`, being `H^{s,p}` near a point, read as a notion of microlocal regularity which
-does not depend on the covector, is invariant. So the constructions for invariant notions of
+/-- For $`1 < p < \infty`, being $`H^{s,p}` near a point, read as a notion of microlocal regularity
+which does not depend on the covector, is invariant. So the constructions for invariant notions of
 microlocal regularity, such as their transfer to vector bundles over manifolds, apply to local
-`H^{s,p}` regularity. -/
+$`H^{s,p}` regularity. -/
 theorem isInvariantMicrolocalRegularity_isLocallyMemSobolevAt (hp : 1 < p) (hp_top : p ≠ ∞) :
     IsInvariantMicrolocalRegularity
       fun (Ω : Opens E) (T : 𝓓'(Ω, ℂ)) x (_ : E) ↦ T.IsLocallyMemSobolevAt s p x where

@@ -11,15 +11,18 @@ import TauCeti.Analysis.Quaternion.Cauchy.Concentration
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import TauCeti.MeasureTheory.Constructions.Pi.Restriction
 
+set_option doc.verso true
+
 /-!
 # The Cauchy–Fueter formulas on affine parallelepipeds
 
-The cofactor divergence theorem applied to the cut-off left field `G * eᵢ * f`, or to the
-cut-off right field `f * eᵢ * G`, gives the integral of `cauchyFueterCutoffDensity ε q q₀ • f q`
-over an affine parallelepiped. As the cutoff shrinks to an interior pole, this integral tends
-to `2π² • f q₀`. The cutoff eventually leaves every face unchanged, yielding the left and
-right representation formulas, both as cofactor boundary sums and as the raw affine
-integrals of `G * Dq * f` and `f * Dq * G`.
+The cofactor divergence theorem applied to the cut-off left field $`G \cdot e_i \cdot f`, or to the
+cut-off right field $`f \cdot e_i \cdot G`, gives the integral of
+$`\operatorname{cauchyFueterCutoffDensity}(\varepsilon, q, q_0) \cdot f(q)` over an affine
+parallelepiped. As the cutoff shrinks to an interior pole, this integral tends to
+$`2\pi^2 \cdot f q_0`. The cutoff eventually leaves every face unchanged, yielding the left and
+right representation formulas, both as cofactor boundary sums and as the raw affine integrals of
+$`G \cdot D_q \cdot f` and $`f \cdot D_q \cdot G`.
 
 The affine chart has positive determinant, so the parameter orientation is the outward
 orientation. Only continuity on the closed parallelepiped and pointwise left, respectively
@@ -28,9 +31,9 @@ derivative is needed, and no measure on the quaternion carrier is introduced.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Theorem 9.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
 -/
 
 public section
@@ -44,8 +47,8 @@ open TauCeti.Quaternion _root_.Quaternion
 
 variable {L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)} {p x₀ : Fin 4 → ℝ} {f : ℍ → ℍ}
 
-/-- The signed cofactor flux of the cut-off of a field family `F`, whose cut-off divergence
-is the radial density times `f` in the open parallelepiped, is the density integral over the
+/-- The signed cofactor flux of the cut-off of a field family {lean}`F`, whose cut-off divergence
+is the radial density times {lean}`f` in the open parallelepiped, is the density integral over the
 physical parallelepiped when the affine chart has positive determinant. -/
 private theorem affineFluxBoundary_cauchyFueterCutoffField {ε : ℝ} (hε : 0 < ε) {q₀ : ℍ}
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ)) {F : Fin 4 → ℍ → ℍ}
@@ -126,7 +129,7 @@ theorem affineFluxBoundary_cauchyFueterCutoffField_right {ε : ℝ} (hε : 0 < �
     (fun u hu ↦ sum_fderiv_cauchyFueterCutoffField_right (hf' u hu)) hc
 
 /-- If the cut-off fluxes of a family of fields are the density integrals for every positive
-radius, they tend to `2π²` times the coefficient at an interior pole. -/
+radius, they tend to $`2\pi^2` times the coefficient at an interior pole. -/
 private theorem tendsto_affineFluxBoundary_cauchyFueterCutoffField {F : Fin 4 → ℍ → ℍ}
     (hflux : ∀ ε > 0, L.affineFluxBoundary p
         (fun i x ↦ cauchyFueterCutoffField ε (dq x₀) (F i) (dq x)) =
@@ -153,7 +156,7 @@ private theorem tendsto_affineFluxBoundary_cauchyFueterCutoffField {F : Fin 4 �
   filter_upwards [self_mem_nhdsWithin] with ε hε
   exact (hflux ε hε).symm
 
-/-- The cut-off left affine boundary flux tends to `2π²` times the coefficient at an
+/-- The cut-off left affine boundary flux tends to $`2\pi^2` times the coefficient at an
 interior pole. Regularity at the pole itself is unnecessary. -/
 theorem tendsto_affineFluxBoundary_cauchyFueterCutoffField_left
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
@@ -167,7 +170,7 @@ theorem tendsto_affineFluxBoundary_cauchyFueterCutoffField_left
   tendsto_affineFluxBoundary_cauchyFueterCutoffField
     (fun _ hε ↦ affineFluxBoundary_cauchyFueterCutoffField_left hε hL hc hf) hc hx₀
 
-/-- The cut-off right affine boundary flux tends to `2π²` times the coefficient at an
+/-- The cut-off right affine boundary flux tends to $`2\pi^2` times the coefficient at an
 interior pole. Regularity at the pole itself is unnecessary. -/
 theorem tendsto_affineFluxBoundary_cauchyFueterCutoffField_right
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
@@ -221,8 +224,8 @@ theorem eventually_affineFluxBoundary_cauchyFueterCutoffField (F : Fin 4 → ℍ
       cauchyFueterCutoffField_of_le hε (hεδ.le.trans (hdist j c hc x))]
   simp only [L.affineFluxBoundary_eq_sum, heq _ 1 (Or.inr rfl), heq _ 0 (Or.inl rfl)]
 
-/-- The left Cauchy–Fueter representation in positive affine cofactor coordinates.
-The pole lies in the open parameter cube; the three factors retain the order `G * eᵢ * f`. -/
+/-- The left Cauchy–Fueter representation in positive affine cofactor coordinates. The pole lies in
+the open parameter cube; the three factors retain the order $`G \cdot e_i \cdot f`. -/
 theorem left_cauchyFueter_affine_cofactor
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
     (hc : ContinuousOn f (dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
@@ -237,8 +240,8 @@ theorem left_cauchyFueter_affine_cofactor
   have hm : (2 * Real.pi ^ 2 : ℝ) ≠ 0 := by positivity
   rw [← heq, smul_smul, one_div, inv_mul_cancel₀ hm, one_smul]
 
-/-- The right Cauchy–Fueter representation in positive affine cofactor coordinates.
-The pole lies in the open parameter cube; the three factors retain the order `f * eᵢ * G`. -/
+/-- The right Cauchy–Fueter representation in positive affine cofactor coordinates. The pole lies in
+the open parameter cube; the three factors retain the order $`f \cdot e_i \cdot G`. -/
 theorem right_cauchyFueter_affine_cofactor
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
     (hc : ContinuousOn f (dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
@@ -253,8 +256,8 @@ theorem right_cauchyFueter_affine_cofactor
   have hm : (2 * Real.pi ^ 2 : ℝ) ≠ 0 := by positivity
   rw [← heq, smul_smul, one_div, inv_mul_cancel₀ hm, one_smul]
 
-/-- The left Cauchy–Fueter formula as the actual affine face integral of `G * Dq * f`,
-with outward orientation and normalization `1 / (2π²)`. -/
+/-- The left Cauchy–Fueter formula as the actual affine face integral of $`G \cdot D_q \cdot f`,
+with outward orientation and normalization $`1 / (2\pi^2)`. -/
 theorem left_cauchyFueter_affine
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
     (hc : ContinuousOn f (dq '' ((fun u ↦ p + L u) '' Icc 0 1)))
@@ -268,9 +271,9 @@ theorem left_cauchyFueter_affine
   simpa only [ContinuousLinearMap.mulLeftRight_apply] using
     left_cauchyFueter_affine_cofactor hL hc hf hx₀
 
-/-- The right Cauchy–Fueter formula as the actual affine face integral of `f * Dq * G`,
-with `f` to the left of the surface element, outward orientation and normalization
-`1 / (2π²)`. -/
+/-- The right Cauchy–Fueter formula as the actual affine face integral of $`f \cdot D_q \cdot G`,
+with {lean}`f` to the left of the surface element, outward orientation and normalization
+$`1 / (2\pi^2)`. -/
 theorem right_cauchyFueter_affine
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
     (hc : ContinuousOn f (dq '' ((fun u ↦ p + L u) '' Icc 0 1)))

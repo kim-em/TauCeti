@@ -13,58 +13,66 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.List.ChainOfFn
 import Mathlib.Data.List.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sewing lemma
 
-A two-parameter map `Ξ : ℝ → ℝ → E` into a Banach space is a *germ* of an additive map when its
-defect `Ξ s t - Ξ s u - Ξ u t` is small. The sewing lemma says that if the defect is bounded by
-`C (t - s) ^ γ` on the simplex of `[a, b]` for some `γ > 1`, then there is exactly one additive
-map within `O((t - s) ^ γ)` of `Ξ`, and it is the limit of the Riemann sums of `Ξ`. This is the
-construction on which the Young integral and the rough integral rest.
+A two-parameter map $`\Xi : \mathbb{R} \to \mathbb{R} \to E` into a Banach space is a _germ_ of an
+additive map when its defect $`\Xi s t - \Xi s u - \Xi u t` is small. The sewing lemma says that if
+the defect is bounded by $`C (t - s)^{\gamma}` on the simplex of $`[a, b]` for some $`\gamma > 1`,
+then there is exactly one additive map within $`O((t - s)^{\gamma})` of $`\Xi`, and it is the limit
+of the Riemann sums of $`\Xi`. This is the construction on which the Young integral and the rough
+integral rest.
 
-The map is built as the limit of the dyadic Riemann sums `dyadicSum Ξ s t n`, which split
-`[s, t]` into `2 ^ n` equal pieces. Refining a dyadic sum changes it by at most
-`C (t - s) ^ γ 2 ^ (n (1 - γ))`, so the dyadic sums converge and their limit `sewing Ξ s t` is
-within `C / (1 - 2 ^ (1 - γ)) * (t - s) ^ γ` of `Ξ s t`. Riemann sums along arbitrary partitions are
-controlled by Young's point-removal argument: in a partition with `n` pieces some interior point has
-neighbours at distance at most `2 (t - s) / (n - 1)`, and removing it costs a defect. This bounds
-every Riemann sum of `Ξ` over `[s, t]` by `K (t - s) ^ γ` from `Ξ s t`, which shows that the
-Riemann sums converge to `sewing Ξ s t` as the mesh tends to zero, and hence that `sewing Ξ` is
-additive.
+The map is built as the limit of the dyadic Riemann sums $`\operatorname{dyadicSum}(\Xi, s, t, n)`,
+which split $`[s, t]` into $`2^n` equal pieces. Refining a dyadic sum changes it by at most
+$`C (t - s)^{\gamma} 2^{n (1 - \gamma)}`, so the dyadic sums converge and their limit
+$`\operatorname{sewing}(\Xi, s, t)` is within $`C / (1 - 2^{1 - \gamma}) \cdot (t - s)^{\gamma}` of
+$`\Xi s t`. Riemann sums along arbitrary partitions are controlled by Young's point-removal
+argument: in a partition with $`n` pieces some interior point has neighbours at distance at most
+$`2 (t - s) / (n - 1)`, and removing it costs a defect. This bounds every Riemann sum of $`\Xi` over
+$`[s, t]` by $`K (t - s)^{\gamma}` from $`\Xi s t`, which shows that the Riemann sums converge to
+$`\operatorname{sewing}(\Xi, s, t)` as the mesh tends to zero, and hence that
+$`\operatorname{sewing}(\Xi)` is additive.
 
 ## Main declarations
 
-* `TauCeti.dyadicSum`: the Riemann sum of `Ξ` over the dyadic partition of `[s, t]` into `2 ^ n`
-  pieces; `TauCeti.dyadicSum_succ` splits it at the midpoint.
-* `TauCeti.dyadicNode`: the nodes `s + k (t - s) / 2 ^ n` of that partition, with
-  `TauCeti.dyadicNode_succ` (consecutive nodes are `(t - s) / 2 ^ n` apart) and
-  `TauCeti.dyadicNode_mem_Icc` (for `k ≤ 2 ^ n` they lie in `[s, t]`).
-* `TauCeti.sewing`: the limit of the dyadic sums; `TauCeti.sewing_add` and
-  `TauCeti.sewing_smul` give linearity in the germ when the dyadic sums converge.
-* `TauCeti.HasPartitionLimit`: Riemann sums along partitions converge as the mesh tends to zero;
-  for `s ≤ t`, `TauCeti.HasPartitionLimit.tendsto_dyadicSum` and
-  `TauCeti.HasPartitionLimit.sewing_eq`: a partition limit is the limit of the dyadic sums, so it is
-  `sewing Ξ s t`, and `TauCeti.HasPartitionLimit.unique`: it is unique.
-* `TauCeti.tendsto_dyadicSum_sewing`: the dyadic sums converge to `sewing Ξ s t`.
-* `TauCeti.norm_sewing_sub_le`: `‖sewing Ξ s t - Ξ s t‖ ≤ C / (1 - 2 ^ (1 - γ)) * (t - s) ^ γ`.
-* `TauCeti.hasPartitionLimit_sewing`: Riemann sums along partitions of vanishing mesh converge to
-  `sewing Ξ s t`.
-* `TauCeti.sewing_add_adjacent`: `sewing Ξ` is additive.
-* `TauCeti.eq_sewing`: every additive map within `O((t - s) ^ γ)`, `γ > 1`, of `Ξ` is
-  `sewing Ξ`.
-* `TauCeti.HasPartitionLimit.of_comp`: partition limits pass through a monotone, uniformly
+* {forward}`TauCeti.dyadicSum`: the Riemann sum of $`\Xi` over the dyadic partition of $`[s, t]`
+  into $`2^n` pieces; {forward}`TauCeti.dyadicSum_succ` splits it at the midpoint.
+* {name}`TauCeti.dyadicNode`: the nodes $`s + k (t - s) / 2^n` of that partition, with
+  {name}`TauCeti.dyadicNode_succ` (consecutive nodes are $`(t - s) / 2^n` apart) and
+  {name}`TauCeti.dyadicNode_mem_Icc` (for $`k \le 2^n` they lie in $`[s, t]`).
+* {forward}`TauCeti.sewing`: the limit of the dyadic sums; {forward}`TauCeti.sewing_add` and
+  {forward}`TauCeti.sewing_smul` give linearity in the germ when the dyadic sums converge.
+* {forward}`TauCeti.HasPartitionLimit`: Riemann sums along partitions converge as the mesh tends to
+  zero; for $`s \le t`, {forward}`TauCeti.HasPartitionLimit.tendsto_dyadicSum` and
+  {forward}`TauCeti.HasPartitionLimit.sewing_eq`: a partition limit is the limit of the dyadic sums,
+  so it is $`\operatorname{sewing}(\Xi, s, t)`, and {forward}`TauCeti.HasPartitionLimit.unique`: it
+  is unique.
+* {forward}`TauCeti.tendsto_dyadicSum_sewing`: the dyadic sums converge to
+  $`\operatorname{sewing}(\Xi, s, t)`.
+* {forward}`TauCeti.norm_sewing_sub_le`:
+  $`\|\operatorname{sewing}(\Xi, s, t) - \Xi(s, t)\| \le C / (1 - 2^{1 - \gamma}) \cdot (t - s)^{\gamma}`.
+* {forward}`TauCeti.hasPartitionLimit_sewing`: Riemann sums along partitions of vanishing mesh
+  converge to $`\operatorname{sewing}(\Xi, s, t)`.
+* {forward}`TauCeti.sewing_add_adjacent`: $`\operatorname{sewing}(\Xi)` is additive.
+* {forward}`TauCeti.eq_sewing`: every additive map within $`O((t - s)^{\gamma})`, $`\gamma > 1`, of
+  $`\Xi` is $`\operatorname{sewing}(\Xi)`.
+* {forward}`TauCeti.HasPartitionLimit.of_comp`: partition limits pass through a monotone, uniformly
   continuous change of variables.
 
 ## References
 
-* P. K. Friz and M. Hairer, *A Course on Rough Paths*, 2nd ed., Springer, 2020, Lemma 4.2.
-* P. K. Friz and N. B. Victoir, *Multidimensional Stochastic Processes as Rough Paths*, Cambridge
-  University Press, 2010, Theorem 6.8 and its proof (the constant `1 / (1 - 2 ^ (1 - γ))`).
-* L. C. Young, *An inequality of the Hölder type, connected with Stieltjes integration*,
+* P. K. Friz and M. Hairer, _A Course on Rough Paths_, 2nd ed., Springer, 2020, Lemma 4.2.
+* P. K. Friz and N. B. Victoir, _Multidimensional Stochastic Processes as Rough Paths_, Cambridge
+  University Press, 2010, Theorem 6.8 and its proof (the constant $`1 / (1 - 2^{1 - \gamma})`).
+* L. C. Young, _An inequality of the Hölder type, connected with Stieltjes integration_,
   Acta Math. 67 (1936), for the point-removal argument.
 * The Lean project CKMA (https://github.com/bjbraams/lean-CKMA, Apache 2.0) contains an earlier
-  formalization of the Hölder form of the sewing lemma, `CKMA/Analysis/RoughPath/Sewing.lean`;
+  formalization of the Hölder form of the sewing lemma, CKMA/Analysis/RoughPath/Sewing.lean;
   this file was written independently of it.
 -/
 
@@ -80,22 +88,23 @@ section Dyadic
 
 variable {E : Type*} [AddCommMonoid E]
 
-/-- The dyadic Riemann sum of a two-parameter map `Ξ` over `[s, t]` with `2 ^ n` pieces. -/
+/-- The dyadic Riemann sum of a two-parameter map {lean}`Ξ` over $`[s, t]` with $`2^n` pieces. -/
 def dyadicSum (Ξ : ℝ → ℝ → E) (s t : ℝ) (n : ℕ) : E :=
   ∑ k ∈ range (2 ^ n), Ξ (s + k * (t - s) / 2 ^ n) (s + (k + 1) * (t - s) / 2 ^ n)
 
-/-- `dyadicSum Ξ s t n` is the sum of `Ξ` over the `2 ^ n` consecutive dyadic pieces of `[s, t]`. -/
+/-- {lean}`dyadicSum Ξ s t n` is the sum of {lean}`Ξ` over the $`2^n` consecutive dyadic pieces of
+$`[s, t]`. -/
 theorem dyadicSum_def (Ξ : ℝ → ℝ → E) (s t : ℝ) (n : ℕ) :
     dyadicSum Ξ s t n =
       ∑ k ∈ range (2 ^ n), Ξ (s + k * (t - s) / 2 ^ n) (s + (k + 1) * (t - s) / 2 ^ n) := by
   rw [dyadicSum]
 
-/-- The dyadic sum at level `0` is the germ itself. -/
+/-- The dyadic sum at level $`0` is the germ itself. -/
 @[simp]
 theorem dyadicSum_zero (Ξ : ℝ → ℝ → E) (s t : ℝ) : dyadicSum Ξ s t 0 = Ξ s t := by
   simp [dyadicSum]
 
-/-- The dyadic sum at level `n + 1` is the sum of the dyadic sums at level `n` over the two
+/-- The dyadic sum at level $`n + 1` is the sum of the dyadic sums at level {lean}`n` over the two
 halves of the interval. -/
 theorem dyadicSum_succ (Ξ : ℝ → ℝ → E) (s t : ℝ) (n : ℕ) :
     dyadicSum Ξ s t (n + 1) =
@@ -103,23 +112,24 @@ theorem dyadicSum_succ (Ξ : ℝ → ℝ → E) (s t : ℝ) (n : ℕ) :
   rw [dyadicSum, pow_succ, mul_two, sum_range_add]
   congr 1 <;> refine sum_congr rfl fun k _ ↦ ?_ <;> congr 1 <;> push_cast <;> field_simp <;> ring
 
-/-- `dyadicSum Ξ s t n` is the sum of `Ξ` over consecutive dyadic nodes of `[s, t]`. -/
+/-- {lean}`dyadicSum Ξ s t n` is the sum of {lean}`Ξ` over consecutive dyadic nodes of $`[s, t]`. -/
 theorem dyadicSum_eq_sum_dyadicNode (Ξ : ℝ → ℝ → E) (s t : ℝ) (n : ℕ) :
     dyadicSum Ξ s t n =
       ∑ k ∈ range (2 ^ n), Ξ (dyadicNode s t n k) (dyadicNode s t n (k + 1)) := by
   simp only [dyadicSum_def, dyadicNode_def, Nat.cast_add, Nat.cast_one]
 
-/-- The sewing map: the limit of the dyadic Riemann sums of `Ξ` over `[s, t]`. It is a junk value
-when the dyadic sums do not converge. -/
+/-- The sewing map: the limit of the dyadic Riemann sums of {lean}`Ξ` over $`[s, t]`. It is a junk
+value when the dyadic sums do not converge. -/
 def sewing [TopologicalSpace E] (Ξ : ℝ → ℝ → E) (s t : ℝ) : E :=
   limUnder atTop (dyadicSum Ξ s t)
 
-/-- `sewing Ξ s t` is the limit of the dyadic sums of `Ξ`, as a junk value if they diverge. -/
+/-- {lean}`sewing Ξ s t` is the limit of the dyadic sums of {lean}`Ξ`, as a junk value if they
+diverge. -/
 theorem sewing_def [TopologicalSpace E] (Ξ : ℝ → ℝ → E) (s t : ℝ) :
     sewing Ξ s t = limUnder atTop (dyadicSum Ξ s t) := by
   rw [sewing]
 
-/-- Sewing preserves addition of germs when both sequences of dyadic sums converge at `s, t`. -/
+/-- Sewing preserves addition of germs when both sequences of dyadic sums converge at $`s, t`. -/
 theorem sewing_add [TopologicalSpace E] [T2Space E] [ContinuousAdd E]
     {Ξ Ψ : ℝ → ℝ → E} {s t : ℝ}
     (hΞ : Tendsto (dyadicSum Ξ s t) atTop (𝓝 (sewing Ξ s t)))
@@ -131,7 +141,8 @@ theorem sewing_add [TopologicalSpace E] [T2Space E] [ContinuousAdd E]
   rw [sewing_def (Ξ + Ψ)]
   exact hsum.limUnder_eq
 
-/-- Sewing commutes with scalar multiplication of a germ when its dyadic sums converge at `s, t`. -/
+/-- Sewing commutes with scalar multiplication of a germ when its dyadic sums converge at $`s, t`.
+-/
 theorem sewing_smul {R : Type*} [DistribSMul R E] [TopologicalSpace E] [T2Space E]
     [ContinuousConstSMul R E] {Ξ : ℝ → ℝ → E} {s t : ℝ} (c : R)
     (hΞ : Tendsto (dyadicSum Ξ s t) atTop (𝓝 (sewing Ξ s t))) :
@@ -146,15 +157,17 @@ end Dyadic
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- Riemann sums of `Ξ` along partitions `s = u 0 ≤ ⋯ ≤ u n = t` of `[s, t]` tend to `I` as the
-mesh tends to zero. When `t < s` there are no partitions and every `I` is a limit. -/
+/-- Riemann sums of {lean}`Ξ` along partitions $`s = u 0 \le \cdots \le u n = t` of $`[s, t]` tend
+to {lean}`I` as the mesh tends to zero. When $`t < s` there are no partitions and every {lean}`I` is
+a limit. -/
 def HasPartitionLimit (Ξ : ℝ → ℝ → E) (s t : ℝ) (I : E) : Prop :=
   ∀ ε > 0, ∃ δ > 0, ∀ (n : ℕ) (u : Fin (n + 1) → ℝ), Monotone u → u 0 = s →
     u (Fin.last n) = t → (∀ i : Fin n, u i.succ - u i.castSucc < δ) →
       ‖(∑ i : Fin n, Ξ (u i.castSucc) (u i.succ)) - I‖ < ε
 
-/-- `HasPartitionLimit Ξ s t I` unfolded: for every `ε > 0` there is a mesh `δ > 0` below which
-every Riemann sum of `Ξ` along a partition of `[s, t]` is within `ε` of `I`. -/
+/-- {lean}`HasPartitionLimit Ξ s t I` unfolded: for every $`\varepsilon > 0` there is a mesh
+$`\delta > 0` below which every Riemann sum of {lean}`Ξ` along a partition of $`[s, t]` is within
+$`\varepsilon` of {lean}`I`. -/
 theorem hasPartitionLimit_iff {Ξ : ℝ → ℝ → E} {s t : ℝ} {I : E} :
     HasPartitionLimit Ξ s t I ↔
       ∀ ε > 0, ∃ δ > 0, ∀ (n : ℕ) (u : Fin (n + 1) → ℝ), Monotone u → u 0 = s →
@@ -164,15 +177,15 @@ theorem hasPartitionLimit_iff {Ξ : ℝ → ℝ → E} {s t : ℝ} {I : E} :
 
 /-! ### Riemann sums along list partitions
 
-A partition of `[s, t]` is represented in the proofs by a sorted list of reals beginning with `s`
-and ending with `t`; repeated points are allowed, which makes common refinements easy to form by
+A partition of $`[s, t]` is represented in the proofs by a sorted list of reals beginning with $`s`
+and ending with $`t`; repeated points are allowed, which makes common refinements easy to form by
 merging. -/
 
 section Partition
 
 variable {F : Type*} [AddCommMonoid F]
 
-/-- The Riemann sum of `Ξ` along the consecutive points of a list. -/
+/-- The Riemann sum of {lean}`Ξ` along the consecutive points of a list. -/
 private def rsum (Ξ : ℝ → ℝ → F) : List ℝ → F
   | [] => 0
   | [_] => 0
@@ -206,7 +219,8 @@ private theorem rsum_ofFn (Ξ : ℝ → ℝ → F) {n : ℕ} (u : Fin (n + 1) �
 
 end Partition
 
-/-- `l` is a partition of `[s, t]`: a sorted list beginning with `s` and ending with `t`. -/
+/-- {lean}`l` is a partition of $`[s, t]`: a sorted list beginning with {lean}`s` and ending with
+{lean}`t`. -/
 private def IsPart (l : List ℝ) (s t : ℝ) : Prop :=
   l.Pairwise (· ≤ ·) ∧ l.head? = some s ∧ l.getLast? = some t
 
@@ -231,7 +245,7 @@ private theorem IsPart.le {l : List ℝ} {s t : ℝ} (hl : IsPart l s t) : s ≤
 private theorem IsPart.singleton_iff {x s t : ℝ} : IsPart [x] s t ↔ x = s ∧ x = t := by
   simp [IsPart]
 
-/-- Dropping the first point of a partition of `[s, t]`, which is `s`. -/
+/-- Dropping the first point of a partition of $`[s, t]`, which is {lean}`s`. -/
 private theorem IsPart.cons_cons {x y s t : ℝ} {l : List ℝ} (h : IsPart (x :: y :: l) s t) :
     x = s ∧ IsPart (y :: l) y t :=
   ⟨by simpa using h.2.1, h.1.of_cons, by simp, by simpa using h.2.2⟩
@@ -261,7 +275,7 @@ private theorem isPart_ofFn {n : ℕ} {u : Fin (n + 1) → ℝ} (hu : Monotone u
   rw [List.getLast?_eq_some_getLast (by simp), List.getLast_ofFn]
   exact congrArg _ (congrArg u (Fin.ext (by simp)))
 
-/-- Gluing a partition of `[s, u]` to a partition of `[u, t]`. -/
+/-- Gluing a partition of $`[s, u]` to a partition of $`[u, t]`. -/
 private theorem IsPart.append {l₁ l₂ : List ℝ} {s u t : ℝ} (h₁ : IsPart (l₁ ++ [u]) s u)
     (h₂ : IsPart (u :: l₂) u t) : IsPart (l₁ ++ u :: l₂) s t := by
   refine isPart_of_mem ?_ ?_ ?_ ?_
@@ -280,7 +294,7 @@ private theorem IsPart.append {l₁ l₂ : List ℝ} {s u t : ℝ} (h₁ : IsPar
     · have := h₂.mem_Icc hz
       exact ⟨h₁.le.trans this.1, this.2⟩
 
-/-- The dyadic partition of `[s, t]` into `2 ^ n` pieces. -/
+/-- The dyadic partition of $`[s, t]` into $`2^n` pieces. -/
 private def dyadicPart (s t : ℝ) (n : ℕ) : List ℝ :=
   List.ofFn fun k : Fin (2 ^ n + 1) ↦ dyadicNode s t n k
 
@@ -355,8 +369,8 @@ private theorem eq_zero_of_defect (hγ : 0 < γ)
     {x : ℝ} (ha : a ≤ x) (hb : x ≤ b) : Ξ x x = 0 := by
   simpa [Real.zero_rpow hγ.ne'] using hδ x x x ha le_rfl le_rfl hb
 
-/-- Removing an interior point `y` from a partition, with neighbours `p` and `q`, changes its
-Riemann sum by a defect of `Ξ`, at most `C (q - p) ^ γ`. -/
+/-- Removing an interior point {lean}`y` from a partition, with neighbours {lean}`p` and {lean}`q`,
+changes its Riemann sum by a defect of {lean}`Ξ`, at most $`C (q - p)^{\gamma}`. -/
 private theorem norm_rsum_erase_le
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {A B : List ℝ} {p y q s t : ℝ} (hl : IsPart (A ++ p :: y :: q :: B) s t) (ha : a ≤ s)
@@ -381,7 +395,7 @@ private theorem norm_rsum_erase_le
   rw [hdiff, norm_neg]
   exact hδ p y q (ha.trans hp.1) hpy hyq (hq.2.trans hb)
 
-/-- The cost of removing a point whose neighbours are at distance at most `2 (t - s) / (n + 1)`. -/
+/-- The cost of removing a point whose neighbours are at distance at most $`2 (t - s) / (n + 1)`. -/
 private theorem rpow_le_of_mul_le {n : ℕ} {p q s t : ℝ} (hγ : 0 < γ) (hC : 0 ≤ C) (hpq : p ≤ q)
     (hst : s ≤ t) (h : (q - p) * ((n : ℝ) + 1) ≤ 2 * (t - s)) :
     C * (q - p) ^ γ ≤ C * 2 ^ γ * (t - s) ^ γ * (((n : ℝ) + 1) ^ γ)⁻¹ := by
@@ -435,7 +449,7 @@ private theorem norm_rsum_sub_le_aux (hγ : 0 < γ) (hC : 0 ≤ C)
           rw [sum_range_succ]
           ring
 
-/-- The constant of Young's maximal inequality: `C 2 ^ γ ζ(γ)`. -/
+/-- The constant of Young's maximal inequality: $`C 2^{\gamma} \zeta(\gamma)`. -/
 private def youngConst (C γ : ℝ) : ℝ :=
   C * 2 ^ γ * ∑' k : ℕ, (((k : ℝ) + 1) ^ γ)⁻¹
 
@@ -448,8 +462,8 @@ private theorem youngConst_nonneg (hC : 0 ≤ C) : 0 ≤ youngConst C γ := by
   have : 0 ≤ ∑' k : ℕ, (((k : ℝ) + 1) ^ γ)⁻¹ := tsum_nonneg fun k ↦ by positivity
   positivity
 
-/-- **Young's maximal inequality**: every Riemann sum of `Ξ` over `[s, t]` is within
-`K (t - s) ^ γ` of `Ξ s t`. -/
+/-- *Young's maximal inequality*: every Riemann sum of {lean}`Ξ` over $`[s, t]` is within
+$`K (t - s)^{\gamma}` of {lean}`Ξ s t`. -/
 private theorem norm_rsum_sub_le (hγ : 1 < γ) (hC : 0 ≤ C)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {l : List ℝ} {s t : ℝ} (hl : IsPart l s t) (ha : a ≤ s) (hb : t ≤ b) :
@@ -466,7 +480,9 @@ private theorem norm_rsum_sub_le (hγ : 1 < γ) (hC : 0 ≤ C)
     gcongr
     exact (summable_youngConst hγ).sum_le_tsum _ fun k _ ↦ by positivity
 
-/-- Refining a partition `P` to `Q` changes its Riemann sum by at most `K ∑ (Δ P) ^ γ`. -/
+/-- Refining a partition {lean}`P` to {lean}`Q` changes its Riemann sum by at most
+$`K \sum (\Delta P)^{\gamma}`.
+-/
 private theorem norm_rsum_sub_rsum_le (hγ : 1 < γ) (hC : 0 ≤ C)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {P : List ℝ} : ∀ {Q : List ℝ} {s t : ℝ}, IsPart P s t → IsPart Q s t → List.Sublist P Q →
@@ -509,7 +525,8 @@ private theorem norm_rsum_sub_rsum_le (hγ : 1 < γ) (hC : 0 ≤ C)
             (norm_add_le _ _).trans (add_le_add h₁ h₂)
         _ = _ := by ring
 
-/-- The sum of `(Δ l) ^ γ` over a partition of mesh at most `δ` is at most `δ ^ (γ - 1) (t - s)`. -/
+/-- The sum of $`(\Delta l)^{\gamma}` over a partition of mesh at most {lean}`δ` is at most
+$`\delta^{\gamma - 1} (t - s)`. -/
 private theorem rsum_rpow_le {δ : ℝ} (hγ : 1 ≤ γ) {l : List ℝ} :
     ∀ {s t : ℝ}, IsPart l s t → (l.IsChain fun x y ↦ y - x ≤ δ) →
       rsum (fun x y ↦ (y - x) ^ γ) l ≤ δ ^ (γ - 1) * (t - s) := by
@@ -593,8 +610,8 @@ private theorem tendsto_rpow_div_pow (hγ : 1 < γ) (c : ℝ) :
     (Real.continuousAt_rpow_const 0 (γ - 1) (Or.inr (by linarith))).tendsto.comp
       (tendsto_div_two_pow c)
 
-/-- If the defect of `Ξ` is bounded by `C (t - s) ^ γ` with `γ > 1`, the dyadic sums of `Ξ`
-converge to `sewing Ξ s t`. -/
+/-- If the defect of {lean}`Ξ` is bounded by $`C (t - s)^{\gamma}` with $`\gamma > 1`, the dyadic
+sums of {lean}`Ξ` converge to {lean}`sewing Ξ s t`. -/
 theorem tendsto_dyadicSum_sewing [CompleteSpace E] (hγ : 1 < γ)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {s t : ℝ} (hs : a ≤ s) (hst : s ≤ t) (ht : t ≤ b) :
@@ -607,8 +624,9 @@ theorem tendsto_dyadicSum_sewing [CompleteSpace E] (hγ : 1 < γ)
   rw [sewing_def]
   exact tendsto_nhds_limUnder (cauchySeq_tendsto_of_complete this)
 
-/-- **The sewing lemma**, error bound: if the defect of `Ξ` is bounded by `C (t - s) ^ γ` with
-`γ > 1`, then `sewing Ξ s t` is within `C / (1 - 2 ^ (1 - γ)) * (t - s) ^ γ` of `Ξ s t`. -/
+/-- *The sewing lemma*, error bound: if the defect of {lean}`Ξ` is bounded by $`C (t - s)^{\gamma}`
+with $`\gamma > 1`, then {lean}`sewing Ξ s t` is within
+$`C / (1 - 2^{1 - \gamma}) \cdot (t - s)^{\gamma}` of {lean}`Ξ s t`. -/
 theorem norm_sewing_sub_le [CompleteSpace E] (hγ : 1 < γ)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {s t : ℝ} (hs : a ≤ s) (hst : s ≤ t) (ht : t ≤ b) :
@@ -621,8 +639,8 @@ theorem norm_sewing_sub_le [CompleteSpace E] (hγ : 1 < γ)
   rw [dyadicSum_zero, dist_comm, dist_eq_norm] at h
   exact h.trans_eq (by ring)
 
-/-- A Riemann sum of `Ξ` along a partition of `[s, t]` of mesh at most `δ` is close to the dyadic
-sums of `Ξ`: compare both with their common refinement. -/
+/-- A Riemann sum of {lean}`Ξ` along a partition of $`[s, t]` of mesh at most {lean}`δ` is close to
+the dyadic sums of {lean}`Ξ`: compare both with their common refinement. -/
 private theorem norm_rsum_sub_dyadicSum_le (hγ : 1 < γ) (hC : 0 ≤ C)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {δ : ℝ} {l : List ℝ} {s t : ℝ} (hl : IsPart l s t) (hmesh : l.IsChain fun x y ↦ y - x ≤ δ)
@@ -659,8 +677,8 @@ private theorem norm_rsum_sub_dyadicSum_le (hγ : 1 < γ) (hC : 0 ≤ C)
         · exact h₂.trans (mul_le_mul_of_nonneg_left
             (rsum_rpow_le hγ.le hD (isChain_dyadicPart s t n)) hK)
 
-/-- A Riemann sum of `Ξ` along a partition of `[s, t]` of mesh at most `δ` is within
-`K δ ^ (γ - 1) (t - s)` of `sewing Ξ s t`. -/
+/-- A Riemann sum of {lean}`Ξ` along a partition of $`[s, t]` of mesh at most {lean}`δ` is within
+$`K \delta^{\gamma - 1} (t - s)` of {lean}`sewing Ξ s t`. -/
 private theorem norm_rsum_sub_sewing_le [CompleteSpace E] (hγ : 1 < γ) (hC : 0 ≤ C)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {δ : ℝ} {l : List ℝ} {s t : ℝ} (hl : IsPart l s t) (hmesh : l.IsChain fun x y ↦ y - x ≤ δ)
@@ -679,9 +697,9 @@ private theorem norm_rsum_sub_sewing_le [CompleteSpace E] (hγ : 1 < γ) (hC : 0
       (tendsto_iff_norm_sub_tendsto_zero.1 (tendsto_dyadicSum_sewing hγ hδ ha hl.le hb))
   simpa using ge_of_tendsto' hlim hle
 
-/-- **The sewing lemma**, partition sums: if the defect of `Ξ` is bounded by `C (t - s) ^ γ` with
-`γ > 1`, the Riemann sums of `Ξ` along partitions of `[s, t]` converge to `sewing Ξ s t` as the
-mesh tends to zero. -/
+/-- *The sewing lemma*, partition sums: if the defect of {lean}`Ξ` is bounded by
+$`C (t - s)^{\gamma}` with $`\gamma > 1`, the Riemann sums of {lean}`Ξ` along partitions of
+$`[s, t]` converge to {lean}`sewing Ξ s t` as the mesh tends to zero. -/
 theorem hasPartitionLimit_sewing [CompleteSpace E] (hγ : 1 < γ)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {s t : ℝ} (hs : a ≤ s) (ht : t ≤ b) : HasPartitionLimit Ξ s t (sewing Ξ s t) := by
@@ -705,8 +723,9 @@ theorem hasPartitionLimit_sewing [CompleteSpace E] (hγ : 1 < γ)
   exact (norm_rsum_sub_sewing_le hγ (le_max_right _ _) (defect_le_max hδ) hl hc hs ht).trans_lt
     hδε
 
-/-- **The sewing lemma**, additivity: if the defect of `Ξ` is bounded by `C (t - s) ^ γ` with
-`γ > 1`, then `sewing Ξ s u + sewing Ξ u t = sewing Ξ s t` for `a ≤ s ≤ u ≤ t ≤ b`. -/
+/-- *The sewing lemma*, additivity: if the defect of {lean}`Ξ` is bounded by $`C (t - s)^{\gamma}`
+with $`\gamma > 1`, then {lean}`sewing Ξ s u + sewing Ξ u t = sewing Ξ s t` for
+$`a \le s \le u \le t \le b`. -/
 theorem sewing_add_adjacent [CompleteSpace E] (hγ : 1 < γ)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ C * (t - s) ^ γ)
     {s u t : ℝ} (hs : a ≤ s) (hsu : s ≤ u) (hut : u ≤ t) (ht : t ≤ b) :
@@ -740,9 +759,10 @@ theorem sewing_add_adjacent [CompleteSpace E] (hγ : 1 < γ)
   exact tendsto_nhds_unique ((tendsto_dyadicSum_sewing hγ hδ hs hsu (hut.trans ht)).add
     (tendsto_dyadicSum_sewing hγ hδ (hs.trans hsu) hut ht)) hlim
 
-/-- **The sewing lemma**, uniqueness: an additive map `I` on the simplex of `[a, b]` within
-`K (t - s) ^ γ` of `Ξ`, for some `γ > 1`, agrees with `sewing Ξ` there. No bound on the defect of
-`Ξ` is needed: the dyadic sums of `Ξ` converge to `I s t`. -/
+/-- *The sewing lemma*, uniqueness: an additive map {lean}`I` on the simplex of $`[a, b]` within
+$`K (t - s)^{\gamma}` of {lean}`Ξ`, for some $`\gamma > 1`, agrees with {lean}`sewing Ξ` there. No
+bound on the defect of {lean}`Ξ` is needed: the dyadic sums of {lean}`Ξ` converge to {lean}`I s t`.
+-/
 theorem eq_sewing {I : ℝ → ℝ → E} {K : ℝ} (hγ : 1 < γ)
     (hI : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b → I s t = I s u + I u t)
     (hIΞ : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖I s t - Ξ s t‖ ≤ K * (t - s) ^ γ)
@@ -761,8 +781,8 @@ theorem eq_sewing {I : ℝ → ℝ → E} {K : ℝ} (hγ : 1 < γ)
   rw [sewing_def]
   exact tendsto_nhds_unique hlim (tendsto_nhds_limUnder ⟨_, hlim⟩)
 
-/-- For `s ≤ t`, a partition limit `I` of `Ξ` over `[s, t]` is the limit of the dyadic sums of
-`Ξ`, since dyadic partitions have vanishing mesh. -/
+/-- For $`s \le t`, a partition limit {lean}`I` of {lean}`Ξ` over $`[s, t]` is the limit of the
+dyadic sums of {lean}`Ξ`, since dyadic partitions have vanishing mesh. -/
 theorem HasPartitionLimit.tendsto_dyadicSum {s t : ℝ} {I : E} (hst : s ≤ t)
     (h : HasPartitionLimit Ξ s t I) : Tendsto (dyadicSum Ξ s t) atTop (𝓝 I) := by
   rw [Metric.tendsto_nhds]
@@ -774,22 +794,22 @@ theorem HasPartitionLimit.tendsto_dyadicSum {s t : ℝ} {I : E} (hst : s ≤ t)
   rw [Fin.val_succ, Fin.val_castSucc, dyadicNode_succ, add_sub_cancel_left]
   exact hn
 
-/-- For `s ≤ t`, a partition limit of `Ξ` over `[s, t]` is `sewing Ξ s t`. -/
+/-- For $`s \le t`, a partition limit of {lean}`Ξ` over $`[s, t]` is {lean}`sewing Ξ s t`. -/
 theorem HasPartitionLimit.sewing_eq {s t : ℝ} {I : E} (hst : s ≤ t)
     (h : HasPartitionLimit Ξ s t I) : sewing Ξ s t = I := by
   rw [sewing_def]
   exact (h.tendsto_dyadicSum hst).limUnder_eq
 
-/-- For `s ≤ t`, partition limits are unique. -/
+/-- For $`s \le t`, partition limits are unique. -/
 theorem HasPartitionLimit.unique {s t : ℝ} {I J : E} (hst : s ≤ t)
     (hI : HasPartitionLimit Ξ s t I) (hJ : HasPartitionLimit Ξ s t J) : I = J :=
   tendsto_nhds_unique (hI.tendsto_dyadicSum hst) (hJ.tendsto_dyadicSum hst)
 
-/-- **Reparametrization of partition limits.** Let `τ` be monotone and uniformly continuous on
-`[s, t]`, and let `Ξ'` agree with `Ξ` after the change of variables: `Ξ' (τ x) (τ y) = Ξ x y` for
-`s ≤ x ≤ y ≤ t`. Then a partition limit of `Ξ'` over `[τ s, τ t]` is a partition limit of `Ξ`
-over `[s, t]`, since `τ` maps partitions of `[s, t]` of small mesh to partitions of
-`[τ s, τ t]` of small mesh. -/
+/-- *Reparametrization of partition limits.* Let {lean}`τ` be monotone and uniformly continuous on
+$`[s, t]`, and let {lean}`Ξ'` agree with {lean}`Ξ` after the change of variables:
+{lean}`∀ x y, Ξ' (τ x) (τ y) = Ξ x y` for $`s \le x \le y \le t`. Then a partition limit of
+{lean}`Ξ'` over {lean}`[τ s, τ t]` is a partition limit of {lean}`Ξ` over $`[s, t]`, since {lean}`τ`
+maps partitions of $`[s, t]` of small mesh to partitions of {lean}`[τ s, τ t]` of small mesh. -/
 theorem HasPartitionLimit.of_comp {Ξ' : ℝ → ℝ → E} {τ : ℝ → ℝ} {s t : ℝ} {I : E}
     (hτ : MonotoneOn τ (Set.Icc s t)) (hτc : UniformContinuousOn τ (Set.Icc s t))
     (hΞ : ∀ x y, s ≤ x → x ≤ y → y ≤ t → Ξ' (τ x) (τ y) = Ξ x y)

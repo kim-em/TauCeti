@@ -13,6 +13,8 @@ import TauCeti.Analysis.InnerProductSpace.Parseval
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.Semigroups.Generator.Similarity
 
+set_option doc.verso true
+
 /-!
 # Semigroup evolution in a basis of generator eigenvectors
 
@@ -58,7 +60,7 @@ section Nonpositive
 
 variable {m : ι → ℝ≥0}
 
-/-- A Hilbert basis of generator eigenvectors with eigenvalues `-m` identifies the
+/-- A Hilbert basis of generator eigenvectors with eigenvalues $`-m` identifies the
 semigroup with multiplication on its square-summable coefficients. -/
 theorem eq_similar_ofLpMultiplication_of_generator_eq_smul
     (hb : ∀ i, ∃ hi : b i ∈ S.generator.domain, S.generator ⟨b i, hi⟩ = (-(m i : ℝ)) • b i) :

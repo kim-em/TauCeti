@@ -11,54 +11,59 @@ import TauCeti.Analysis.Sobolev.BesselPotential.FractionalLeibniz
 import TauCeti.Analysis.Sobolev.BesselPotential.Holder
 import TauCeti.MeasureTheory.Function.Lp.BilinOfAeEq
 import TauCeti.MeasureTheory.Function.Lp.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products in Bessel-potential spaces of real order above `n / p`
+# Products in Bessel-potential spaces of real order above $`n / p`
 
-Let `E` be a real inner product space of dimension `n`, let `1 < p < ∞` and let `s` be a real
-number with `s p > n`. This file proves that the Bessel-potential space `H^{s,p}(E)` is closed
-under pointwise products of vector-valued functions: if `F` is a finite-dimensional complex normed
-space, `G` is a complex Banach space, `K` is a complex Hilbert space,
-`B : F →L[ℂ] G →L[ℂ] K` is complex bilinear, and `u ∈ H^{s,p}(E, F)` and `v ∈ H^{s,p}(E, G)` are
-`Lᵖ` functions, then `x ↦ B (u x) (v x)` is again an `Lᵖ` function in `H^{s,p}(E, K)`
-(`TemperedDistribution.MemSobolev.exists_memSobolev_complexBilin`). The product is a bounded
-bilinear map `H^{s,p}(E, F) × H^{s,p}(E, G) → H^{s,p}(E, K)`
-(`BesselPotentialSpace.complexBilinOfFinrankLtL`), so that
+Let $`E` be a real inner product space of dimension $`n`, let $`1 < p < \infty` and let $`s` be a
+real number with $`s p > n`. This file proves that the Bessel-potential space $`H^{s,p}(E)` is
+closed under pointwise products of vector-valued functions: if $`F` is a finite-dimensional complex
+normed space, $`G` is a complex Banach space, $`K` is a complex Hilbert space, $`B`, a continuous
+complex-linear map from $`F` to the continuous complex-linear maps from $`G` to $`K`, is complex
+bilinear, and $`u \in H^{s,p}(E, F)` and $`v \in H^{s,p}(E, G)` are $`L^p` functions, then
+$`x \mapsto B(u(x), v(x))` is again an $`L^p` function in $`H^{s,p}(E, K)`
+({forward}`TemperedDistribution.MemSobolev.exists_memSobolev_complexBilin`). The product is a
+bounded bilinear map $`H^{s,p}(E, F) \times H^{s,p}(E, G) \to H^{s,p}(E, K)`
+({forward}`BesselPotentialSpace.complexBilinOfFinrankLtL`), so that
 
-`‖B (u, v)‖_{H^{s,p}} ≤ C ‖u‖_{H^{s,p}} ‖v‖_{H^{s,p}}`.
+$`\|B(u, v)\|_{H^{s,p}} \le C \|u\|_{H^{s,p}} \|v\|_{H^{s,p}}`.
 
-For `B` the multiplication of `ℂ` this is the algebra property of `H^{s,p}(E)` for every order
-`s > n / p`, including the orders `0 < s < 1`, which occur when `p > n`.
+For $`B` the multiplication of $`\mathbb{C}` this is the algebra property of $`H^{s,p}(E)` for every
+order $`s > n / p`, including the orders $`0 < s < 1`, which occur when $`p > n`.
 
 ## The argument
 
-* **The sup bound.** For `s > n / p` an element `u` of `H^{s,p}` is bounded, with
-  `‖u‖_∞ ≤ C ‖u‖_{H^{s,p}}` (`BesselPotentialSpace.exists_forall_ae_norm_inclusionLp_le`): it is
-  represented by a bounded Hölder continuous function (`BesselPotentialSpace.toCkHolderSpace`).
-* **Schwartz functions.** For Schwartz functions `f : E → ℂ` and `g : E → K` the fractional
-  Leibniz rule (`TauCeti.exists_eLpNorm_fourierMultiplierCLM_smulLeftCLM_le`)
-  `‖J^s (f g)‖_p ≤ C (‖f‖_∞ ‖J^s g‖_p + ‖J^s f‖_p ‖g‖_∞)` and the sup bound give
-  `‖f g‖_{H^{s,p}} ≤ C ‖f‖_{H^{s,p}} ‖g‖_{H^{s,p}}`.
-* **Density.** Schwartz functions are dense in `H^{s,p}`
-  (`SchwartzMap.denseRange_toBesselPotentialSpaceCLM`). If `fₖ → u` and `gₖ → v`, the bilinear
-  bound makes `fₖ gₖ` a Cauchy sequence in `H^{s,p}`. Its limit `w` is the product of `u` and
-  `v`, since the pointwise product relation between `Lᵖ` classes is closed
-  (`TauCeti.isClosed_setOf_ae_eq_apply_apply`).
-* **Bilinear maps.** In a basis `(e_j)` of `F` with coordinates `c_j`,
-  `B (u, v) = ∑ⱼ c_j (u) · B (e_j, v)`, a sum of products of scalar functions with `K`-valued
-  ones, and each factor stays in `H^{s,p}` (`BesselPotentialSpace.postcomp`).
+* *The sup bound.* For $`s > n / p` an element $`u` of $`H^{s,p}` is bounded, with
+  $`\|u\|_\infty \le C \|u\|_{H^{s,p}}`
+  ({name}`BesselPotentialSpace.exists_forall_ae_norm_inclusionLp_le`): it is represented by a
+  bounded Hölder continuous function ({name}`BesselPotentialSpace.toCkHolderSpace`).
+* *Schwartz functions.* For Schwartz functions $`f : E \to \mathbb{C}` and $`g : E \to K` the
+  fractional Leibniz rule ({name}`TauCeti.exists_eLpNorm_fourierMultiplierCLM_smulLeftCLM_le`)
+  $`\|J^s (f g)\|_p \le C (\|f\|_{\infty} \|J^s g\|_p + \|J^s f\|_p \|g\|_{\infty})` and the sup
+  bound give $`\|f g\|_{H^{s,p}} \le C \|f\|_{H^{s,p}} \|g\|_{H^{s,p}}`.
+* *Density.* Schwartz functions are dense in $`H^{s,p}`
+  ({name}`SchwartzMap.denseRange_toBesselPotentialSpaceCLM`). If $`f_k \to u` and $`g_k \to v`, the
+  bilinear bound makes $`f_k g_k` a Cauchy sequence in $`H^{s,p}`. Its limit $`w` is the product of
+  $`u` and $`v`, since the pointwise product relation between $`L^p` classes is closed
+  ({name}`TauCeti.isClosed_setOf_ae_eq_apply_apply`).
+* *Bilinear maps.* In a basis $`(e_j)` of $`F` with coordinates $`c_j`,
+  $`B(u, v) = \sum_j c_j(u) \cdot B(e_j, v)`, a sum of products of scalar functions with $`K`-valued
+  ones, and each factor stays in $`H^{s,p}` ({name}`BesselPotentialSpace.postcomp`).
 
-Boundedness of the product needs no further estimate: an element of `H^{s,p}` is determined by its
-`Lᵖ` function (`BesselPotentialSpace.inclusionLp`), and the closed graph theorem applies
-(`ContinuousLinearMap.bilinOfAeEq`).
+Boundedness of the product needs no further estimate: an element of $`H^{s,p}` is determined by its
+$`L^p` function ({name}`BesselPotentialSpace.inclusionLp`), and the closed graph theorem applies
+({name}`ContinuousLinearMap.bilinOfAeEq`).
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
-* L. Grafakos and S. Oh, *The Kato–Ponce inequality*, Comm. Partial Differential Equations **39**
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
+* L. Grafakos and S. Oh, _The Kato–Ponce inequality_, Comm. Partial Differential Equations *39*
   (2014), 1128–1157.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.39.
 -/
 
@@ -79,13 +84,13 @@ open TemperedDistribution
 /-! ### The sup bound and products of Schwartz functions -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The condition `s p > n` as `n / p < s`. -/
+/-- The condition $`s p > n` as $`n / p < s`. -/
 private theorem finrank_div_lt {s : ℝ} {p : ℝ≥0} (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p) :
     finrank ℝ E / (p : ℝ≥0∞).toReal < s := by
   rwa [ENNReal.coe_toReal, div_lt_iff₀ (zero_lt_one.trans (by exact_mod_cast hp))]
 
-/-- The sup norm of a Schwartz function is at most a constant times its `H^{s,p}` norm, for
-`s > n / p`. -/
+/-- The sup norm of a Schwartz function is at most a constant times its $`H^{s,p}` norm, for
+$`s > n / p`. -/
 private theorem exists_eLpNorm_top_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [CompleteSpace F] {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (hs : 0 ≤ s)
     (hsp : finrank ℝ E / p.toReal < s) :
@@ -100,7 +105,7 @@ private theorem exists_eLpNorm_top_le {F : Type*} [NormedAddCommGroup F] [Normed
     with x hx hfx
   rwa [inclusionLp_toBesselPotentialSpaceCLM, hfx] at hx
 
-/-- The `H^{s,p}` norm of a Schwartz function is the `Lᵖ` norm of its Bessel potential, as an
+/-- The $`H^{s,p}` norm of a Schwartz function is the $`L^p` norm of its Bessel potential, as an
 extended real number. -/
 private theorem eLpNorm_fourierMultiplierCLM_eq_ofReal_norm {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (f : 𝓢(E, F)) :
@@ -112,9 +117,9 @@ private theorem eLpNorm_fourierMultiplierCLM_eq_ofReal_norm {F : Type*} [NormedA
 
 variable {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-/-- **Products of Schwartz functions.** For `1 < p < ∞` and `s > n / p`, the `H^{s,p}` norm of the
-product of Schwartz functions `f : E → ℂ` and `g : E → K` is at most a constant times the product
-of their `H^{s,p}` norms. -/
+/-- *Products of Schwartz functions.* For $`1 < p < \infty` and $`s > n / p`, the $`H^{s,p}` norm of
+the product of Schwartz functions $`f : E \to \mathbb{C}` and $`g : E \to K` is at most a constant
+times the product of their $`H^{s,p}` norms. -/
 private theorem exists_norm_toBesselPotentialSpaceCLM_smulLeftCLM_le {s : ℝ} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) (hs : 0 < s)
     (hsp : finrank ℝ E / p.toReal < s) :
@@ -147,8 +152,8 @@ private theorem exists_norm_toBesselPotentialSpaceCLM_smulLeftCLM_le {s : ℝ} {
 
 /-! ### Products of a scalar and a vector-valued function -/
 
-/-- Under a bilinear bound for products of Schwartz functions in `H^{s,p}`, the products
-`f n · g n` of Schwartz functions converging in `H^{s,p}` form a Cauchy sequence there. -/
+/-- Under a bilinear bound for products of Schwartz functions in $`H^{s,p}`, the products
+$`f n \cdot g n` of Schwartz functions converging in $`H^{s,p}` form a Cauchy sequence there. -/
 private theorem cauchySeq_toBesselPotentialSpaceCLM_smulLeftCLM {s : ℝ} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {C : ℝ} (hC : ∀ (f : 𝓢(E, ℂ)) (g : 𝓢(E, K)),
       ‖SchwartzMap.toBesselPotentialSpaceCLM s p (SchwartzMap.smulLeftCLM K (f : E → ℂ) g)‖ ≤
@@ -187,9 +192,9 @@ private theorem cauchySeq_toBesselPotentialSpaceCLM_smulLeftCLM {s : ℝ} {p : �
 
 variable {s : ℝ} {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
-/-- **Products of a scalar and a vector-valued function.** For `1 < p` and `s p > n`, the
-pointwise product of `u ∈ H^{s,p}(E, ℂ)` and `v ∈ H^{s,p}(E, K)` is the `Lᵖ` function of an
-element of `H^{s,p}(E, K)`. -/
+/-- *Products of a scalar and a vector-valued function.* For $`1 < p` and $`s p > n`, the pointwise
+product of $`u \in H^{s,p}(E, \mathbb{C})` and $`v \in H^{s,p}(E, K)` is the $`L^p` function of an
+element of $`H^{s,p}(E, K)`. -/
 private theorem exists_inclusionLp_ae_eq_smul (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p)
     (u : H^{s, p}(E, ℂ)) (v : H^{s, p}(E, K)) :
     ∃ w : H^{s, p}(E, K), inclusionLp (pos_of_finrank_lt_mul p.coe_nonneg hsp).le w =ᵐ[volume]
@@ -229,10 +234,10 @@ private theorem exists_inclusionLp_ae_eq_smul (hp : 1 < p) (hsp : (finrank ℝ E
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   [FiniteDimensional ℂ F] [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G]
 
-/-- **Products for a complex bilinear map.** For `1 < p` and `s p > n`, the pointwise application
-of `B : F →L[ℂ] G →L[ℂ] K` to `u ∈ H^{s,p}(E, F)` and `v ∈ H^{s,p}(E, G)` is the `Lᵖ` function of
-an element of `H^{s,p}(E, K)`. In a basis `(e_j)` of `F` with coordinates `c_j` it is the sum of
-the products of the scalar functions `c_j u` with the functions `B e_j v`. -/
+/-- *Products for a complex bilinear map.* For $`1 < p` and $`s p > n`, the pointwise application of
+{lean}`B : F →L[ℂ] G →L[ℂ] K` to $`u \in H^{s,p}(E, F)` and $`v \in H^{s,p}(E, G)` is the $`L^p`
+function of an element of $`H^{s,p}(E, K)`. In a basis $`(e_j)` of {lean}`F` with coordinates $`c_j`
+it is the sum of the products of the scalar functions $`c_j u` with the functions $`B e_j v`. -/
 private theorem exists_inclusionLp_ae_eq_bilin (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p)
     (B : F →L[ℂ] G →L[ℂ] K) (u : H^{s, p}(E, F)) (v : H^{s, p}(E, G)) :
     ∃ w : H^{s, p}(E, K), inclusionLp (pos_of_finrank_lt_mul p.coe_nonneg hsp).le w =ᵐ[volume]
@@ -266,11 +271,11 @@ variable {E F G K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   {s : ℝ} {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
-/-- **Products in Bessel-potential spaces of real order `s > n / p`.** Let `1 < p` and `s p > n`,
-where `n` is the dimension of `E`. Let `B` be a complex bilinear map from a finite-dimensional
-complex normed space `F` and a complex Banach space `G` to a complex Hilbert space `K`. For `Lᵖ`
-functions `u ∈ H^{s,p}(E, F)` and `v ∈ H^{s,p}(E, G)`, the function `x ↦ B (u x) (v x)` is an `Lᵖ`
-function in `H^{s,p}(E, K)`. -/
+/-- *Products in Bessel-potential spaces of real order $`s > n / p`.* Let $`1 < p` and $`s p > n`,
+where $`n` is the dimension of {lean}`E`. Let {lean}`B` be a complex bilinear map from a
+finite-dimensional complex normed space {lean}`F` and a complex Banach space {lean}`G` to a complex
+Hilbert space {lean}`K`. For $`L^p` functions $`u \in H^{s,p}(E, F)` and $`v \in H^{s,p}(E, G)`, the
+function $`x \mapsto B(u(x), v(x))` is an $`L^p` function in $`H^{s,p}(E, K)`. -/
 theorem MemSobolev.exists_memSobolev_complexBilin (hp : 1 < p)
     (hsp : (finrank ℝ E : ℝ) < s * p) (B : F →L[ℂ] G →L[ℂ] K) {u : Lp F p (volume : Measure E)}
     {v : Lp G p (volume : Measure E)} (hu : MemSobolev s p (u : 𝓢'(E, F)))
@@ -298,13 +303,14 @@ variable {E F G K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   {s : ℝ} {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
 variable (s) in
-/-- **Multiplication in Bessel-potential spaces of real order `s > n / p`.** Let `1 < p` and
-`s p > n`, where `n` is the dimension of `E`. A complex bilinear map `B : F × G → K`, with `F`
-finite-dimensional and `K` a Hilbert space, acts on `H^{s,p}(E, F) × H^{s,p}(E, G)` by pointwise
-application, `(u, v) ↦ (x ↦ B (u x) (v x))`, as a bounded complex bilinear map into
-`H^{s,p}(E, K)`. It is characterized by
-`BesselPotentialSpace.coeFn_inclusionLp_complexBilinOfFinrankLtL` and
-`BesselPotentialSpace.eq_complexBilinOfFinrankLtL_iff`. -/
+/-- *Multiplication in Bessel-potential spaces of real order $`s > n / p`.* Let $`1 < p` and
+$`s p > n`, where $`n` is the dimension of {lean}`E`. A complex bilinear map
+$`B : F \times G \to K`, with {lean}`F` finite-dimensional and {lean}`K` a Hilbert space, acts on
+$`H^{s,p}(E, F) \times H^{s,p}(E, G)` by pointwise application,
+$`(u, v) \mapsto (x \mapsto B(u(x), v(x)))`, as a bounded complex bilinear map into
+$`H^{s,p}(E, K)`. It is characterized by
+{forward}`BesselPotentialSpace.coeFn_inclusionLp_complexBilinOfFinrankLtL` and
+{forward}`BesselPotentialSpace.eq_complexBilinOfFinrankLtL_iff`. -/
 def complexBilinOfFinrankLtL (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p)
     (B : F →L[ℂ] G →L[ℂ] K) : H^{s, p}(E, F) →L[ℂ] H^{s, p}(E, G) →L[ℂ] H^{s, p}(E, K) :=
   ContinuousLinearMap.bilinOfAeEq B (inclusionLp (pos_of_finrank_lt_mul p.coe_nonneg hsp).le)
@@ -312,8 +318,8 @@ def complexBilinOfFinrankLtL (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p)
     (inclusionLp_injective (pos_of_finrank_lt_mul p.coe_nonneg hsp).le)
     (exists_inclusionLp_ae_eq_bilin hp hsp B)
 
-/-- The `Lᵖ` function of the product `complexBilinOfFinrankLtL s hp hsp B u v` is the pointwise
-application of `B` to the `Lᵖ` functions of `u` and `v`. -/
+/-- The $`L^p` function of the product {lean}`complexBilinOfFinrankLtL s hp hsp B u v` is the
+pointwise application of {lean}`B` to the $`L^p` functions of {lean}`u` and {lean}`v`. -/
 theorem coeFn_inclusionLp_complexBilinOfFinrankLtL (hp : 1 < p)
     (hsp : (finrank ℝ E : ℝ) < s * p) (B : F →L[ℂ] G →L[ℂ] K) (u : H^{s, p}(E, F))
     (v : H^{s, p}(E, G)) :
@@ -324,9 +330,9 @@ theorem coeFn_inclusionLp_complexBilinOfFinrankLtL (hp : 1 < p)
   ContinuousLinearMap.coeFn_bilinOfAeEq (hiZ := inclusionLp_injective _)
     (h := exists_inclusionLp_ae_eq_bilin hp hsp B) u v
 
-/-- The product `complexBilinOfFinrankLtL s hp hsp B u v` is the unique element of
-`H^{s,p}(E, K)` whose `Lᵖ` function is the pointwise application of `B` to those of `u` and
-`v`. -/
+/-- The product {lean}`complexBilinOfFinrankLtL s hp hsp B u v` is the unique element of
+$`H^{s,p}(E, K)` whose $`L^p` function is the pointwise application of {lean}`B` to those of
+{lean}`u` and {lean}`v`. -/
 theorem eq_complexBilinOfFinrankLtL_iff (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p)
     (B : F →L[ℂ] G →L[ℂ] K) {u : H^{s, p}(E, F)} {v : H^{s, p}(E, G)} {w : H^{s, p}(E, K)} :
     w = complexBilinOfFinrankLtL s hp hsp B u v ↔
@@ -336,8 +342,8 @@ theorem eq_complexBilinOfFinrankLtL_iff (hp : 1 < p) (hsp : (finrank ℝ E : ℝ
   ContinuousLinearMap.eq_bilinOfAeEq_iff (hiZ := inclusionLp_injective _)
     (h := exists_inclusionLp_ae_eq_bilin hp hsp B)
 
-/-- Exchanging the factors: the product of `v` and `u` for the flipped map `B.flip` is the product
-of `u` and `v` for `B`. -/
+/-- Exchanging the factors: the product of {lean}`v` and {lean}`u` for the flipped map
+{lean}`B.flip` is the product of {lean}`u` and {lean}`v` for {lean}`B`. -/
 theorem complexBilinOfFinrankLtL_flip [FiniteDimensional ℂ G] (hp : 1 < p)
     (hsp : (finrank ℝ E : ℝ) < s * p) (B : F →L[ℂ] G →L[ℂ] K) (u : H^{s, p}(E, F))
     (v : H^{s, p}(E, G)) :
@@ -345,8 +351,9 @@ theorem complexBilinOfFinrankLtL_flip [FiniteDimensional ℂ G] (hp : 1 < p)
   (eq_complexBilinOfFinrankLtL_iff hp hsp B).2 <| by
     simpa using coeFn_inclusionLp_complexBilinOfFinrankLtL hp hsp B.flip v u
 
-/-- At an integer order `k`, the product `complexBilinOfFinrankLtL k hp hkp B` is the product
-`bilinOfFinrankLtL k hp hkp` of the underlying real bilinear map. -/
+/-- At an integer order {lean}`k`, the product {lean}`complexBilinOfFinrankLtL k hp hkp B` is the
+product {name}`BesselPotentialSpace.bilinOfFinrankLtL` applied to {lean}`k`, {lean}`hp` and
+{lean}`hkp` of the underlying real bilinear map. -/
 theorem complexBilinOfFinrankLtL_natCast [FiniteDimensional ℂ G] {k : ℕ} (hp : 1 < p)
     (hkp : (finrank ℝ E : ℝ) < k * p) (B : F →L[ℂ] G →L[ℂ] K) (u : H^{k, p}(E, F))
     (v : H^{k, p}(E, G)) :
@@ -355,10 +362,10 @@ theorem complexBilinOfFinrankLtL_natCast [FiniteDimensional ℂ G] {k : ℕ} (hp
   ((eq_complexBilinOfFinrankLtL_iff hp hkp B).2 <| by
     simpa using coeFn_inclusionLp_bilinOfFinrankLtL hp hkp (B.bilinearRestrictScalars ℝ ℝ) u v).symm
 
-/-- The products of two orders and exponents agree: if `u₀ ∈ H^{s₀,p₀}` and `u₁ ∈ H^{s₁,p₁}` are
-the same tempered distribution, and so are `v₀` and `v₁`, then so are the products
-`complexBilinOfFinrankLtL s₀ hp₀ hsp₀ B u₀ v₀` and
-`complexBilinOfFinrankLtL s₁ hp₁ hsp₁ B u₁ v₁`. -/
+/-- The products of two orders and exponents agree: if $`u_0 \in H^{s_0,p_0}` and
+$`u_1 \in H^{s_1,p_1}` are the same tempered distribution, and so are {lean}`v₀` and {lean}`v₁`,
+then so are the products {lean}`complexBilinOfFinrankLtL s₀ hp₀ hsp₀ B u₀ v₀` and
+{lean}`complexBilinOfFinrankLtL s₁ hp₁ hsp₁ B u₁ v₁`. -/
 theorem toDistr_complexBilinOfFinrankLtL_eq_toDistr_complexBilinOfFinrankLtL {s₀ s₁ : ℝ}
     {p₀ p₁ : ℝ≥0} [Fact (1 ≤ (p₀ : ℝ≥0∞))] [Fact (1 ≤ (p₁ : ℝ≥0∞))] (hp₀ : 1 < p₀)
     (hsp₀ : (finrank ℝ E : ℝ) < s₀ * p₀) (hp₁ : 1 < p₁) (hsp₁ : (finrank ℝ E : ℝ) < s₁ * p₁)

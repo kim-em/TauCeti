@@ -7,22 +7,28 @@ module
 
 public import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 public import TauCeti.Analysis.Sobolev.BesselPotential.Postcomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication of `Hˢ` fields by `Hˢ` functions
+# Multiplication of $`H^s` fields by $`H^s` functions
 
-Let `s > d / 2`, where `d` is the dimension of `E`, and let `H` be a finite-dimensional complex
-inner product space. The product `f • w` of a function `f ∈ Hˢ(E)` and a field `w ∈ Hˢ(E; H)` lies
-in `Hˢ(E; H)`, and `(f, w) ↦ f • w` is a continuous bilinear map
-(`BesselPotentialSpace.smulCLM`). It is computed in an orthonormal basis `(e_j)` of `H` from the
-scalar products `f ⟪e_j, w⟫ ∈ Hˢ(E)` of the algebra `Hˢ(E)` (`BesselPotentialSpace.mulCLM`), and its
-`L²` function is the pointwise product (`BesselPotentialSpace.coeFn_inclusionLp_smulCLM`).
+Let $`s > d / 2`, where $`d` is the dimension of $`E`, and let $`H` be a finite-dimensional complex
+inner product space. The product $`f \cdot w` of a function $`f \in H^s(E)` and a field
+$`w \in H^s(E; H)` lies in $`H^s(E; H)`, and $`(f, w) \mapsto f \cdot w` is a continuous bilinear
+map ({forward}`BesselPotentialSpace.smulCLM`). It is computed in an orthonormal basis $`(e_j)` of
+$`H` from the scalar products $`f \langle e_j, w \rangle \in H^s(E)` of the algebra $`H^s(E)`
+({name}`BesselPotentialSpace.mulCLM`), and its $`L^2` function is the pointwise product
+({forward}`BesselPotentialSpace.coeFn_inclusionLp_smulCLM`).
 
 ## Main declarations
 
-* `BesselPotentialSpace.smulCLM H hs : Hˢ(E) →L[ℂ] Hˢ(E; H) →L[ℂ] Hˢ(E; H)`.
-* `BesselPotentialSpace.coeFn_inclusionLp_smulCLM`: the `L²` function of `f • w` is
-  `x ↦ f x • w x`.
+* {forward}`BesselPotentialSpace.smulCLM`, applied to $`H` and a proof of $`d < 2s`: the
+  continuous $`\mathbb{C}`-linear map
+  $`H^s(E) \to_{L[\mathbb{C}]} (H^s(E; H) \to_{L[\mathbb{C}]} H^s(E; H))`.
+* {forward}`BesselPotentialSpace.coeFn_inclusionLp_smulCLM`: the $`L^2` function of $`f \cdot w` is
+  $`x \mapsto f x \cdot w x`.
 -/
 
 public section
@@ -38,7 +44,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [CompleteSpace H] [FiniteDimensional ℂ H] {s : ℝ}
 
-/-- The component of the product along one vector `e` of the values. -/
+/-- The component of the product along one vector {lean}`e` of the values. -/
 private def smulCoordCLM (hs : finrank ℝ E < 2 * s) (e : H) :
     H^{s}(E) →L[ℂ] H^{s}(E, H) →L[ℂ] H^{s}(E, H) :=
   ContinuousLinearMap.compL ℂ H^{s}(E, H) H^{s}(E) H^{s}(E, H)
@@ -46,9 +52,10 @@ private def smulCoordCLM (hs : finrank ℝ E < 2 * s) (e : H) :
     (mulCLM hs).bilinearComp (ContinuousLinearMap.id ℂ H^{s}(E)) (postcomp E s 2 (innerSL ℂ e))
 
 variable (H) in
-/-- **Multiplication of `Hˢ` fields by `Hˢ` functions**, `s > d / 2`: the continuous bilinear map
-`(f, w) ↦ f • w`, computed in the orthonormal basis `stdOrthonormalBasis ℂ H` of the values. Its
-`L²` function is the pointwise product (`BesselPotentialSpace.coeFn_inclusionLp_smulCLM`). -/
+/-- *Multiplication of $`H^s` fields by $`H^s` functions*, $`s > d / 2`: the continuous bilinear map
+$`(f, w) \mapsto f \cdot w`, computed in the orthonormal basis {lean}`stdOrthonormalBasis ℂ H` of
+the values. Its $`L^2` function is the pointwise product
+({forward}`BesselPotentialSpace.coeFn_inclusionLp_smulCLM`). -/
 def smulCLM (hs : finrank ℝ E < 2 * s) : H^{s}(E) →L[ℂ] H^{s}(E, H) →L[ℂ] H^{s}(E, H) :=
   ∑ j, smulCoordCLM hs (stdOrthonormalBasis ℂ H j)
 
@@ -58,7 +65,8 @@ theorem smulCLM_apply (hs : finrank ℝ E < 2 * s) (f : H^{s}(E)) (w : H^{s}(E, 
         (mulCLM hs f (postcomp E s 2 (innerSL ℂ (stdOrthonormalBasis ℂ H j)) w)) := by
   simp [smulCLM, smulCoordCLM]
 
-/-- The `L²` function of the product `f • w` is the pointwise product of those of `f` and `w`. -/
+/-- The $`L^2` function of the product $`f \cdot w` is the pointwise product of those of {lean}`f`
+and {lean}`w`. -/
 theorem coeFn_inclusionLp_smulCLM (hs : finrank ℝ E < 2 * s) (h : 0 ≤ s) (f : H^{s}(E))
     (w : H^{s}(E, H)) :
     ⇑(inclusionLp h (smulCLM H hs f w)) =ᵐ[volume]
@@ -79,7 +87,7 @@ theorem coeFn_inclusionLp_smulCLM (hs : finrank ℝ E < 2 * s) (h : 0 ≤ s) (f 
   rw [hx]
   simp_rw [mul_smul, ← Finset.smul_sum, b.sum_repr']
 
-/-- The product `f • w` is bounded: `‖f • w‖ ≤ ‖smulCLM‖ ‖f‖ ‖w‖`. -/
+/-- The product $`f \cdot w` is bounded: {lean}`‖smulCLM H hs f w‖ ≤ ‖smulCLM H hs‖ * ‖f‖ * ‖w‖`. -/
 theorem norm_smulCLM_apply_le (hs : finrank ℝ E < 2 * s) (f : H^{s}(E)) (w : H^{s}(E, H)) :
     ‖smulCLM H hs f w‖ ≤ ‖smulCLM H hs‖ * ‖f‖ * ‖w‖ :=
   (smulCLM H hs).le_opNorm₂ f w

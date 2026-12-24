@@ -14,69 +14,78 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Algebra.Quaternion.Basic
 import TauCeti.Analysis.Quaternion.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiated Cauchy–Fueter formulas and universal derivative estimates
 
 Differentiating the Cauchy–Fueter boundary representation under the integral sign expresses every
-iterated real derivative `iteratedFDeriv ℝ m f q₀` of a left or right Fueter regular function as the
-normalized boundary integral of the `m`-th pole derivative of `TauCeti.cauchyFueterKernel`.
-Combining that differentiated formula on an inscribed four-dimensional coordinate cube with the
-homogeneous decay bound `‖D^m G(w)‖ ≤ C_m / ‖w‖^(3 + m)` yields universal interior Cauchy–Fueter
-estimates on cubes and Euclidean balls.
+iterated real derivative $`\operatorname{iteratedFDeriv}(\mathbb{R}, m, f, q_0)` of a left or right
+Fueter regular function as the normalized boundary integral of the $`m`-th pole derivative of
+{name}`TauCeti.cauchyFueterKernel`. Combining that differentiated formula on an inscribed
+four-dimensional coordinate cube with the homogeneous decay bound
+$`\|D^m G(w)\| \le C_m / \|w\|^{3 + m}` yields universal interior Cauchy–Fueter estimates on cubes
+and Euclidean balls.
 
 ## Differentiation under the boundary integral
 
-Because `cauchyFueterKernel w y = cauchyFueterKernel (w - y) 0`, a separated Cauchy–Fueter boundary
-integral `y ↦ ∫ z, B (cauchyFueterKernel (φ z) y) (w z) ∂μ` on any measure space `(α, μ)` and into
-any real normed space `E` is an instance of the general translation-kernel parametric integral in
-`TauCeti.Analysis.Calculus.ContDiff.KernelIntegral`. Combining
-`TauCeti.contDiffAt_cauchyFueterKernel` with the homogeneous pole-decay bound
-`TauCeti.exists_norm_iteratedFDeriv_cauchyFueterKernel_le` gives
-`TauCeti.hasFTaylorSeriesUpToOn_integral_bilin_cauchyFueterKernel` and
-`TauCeti.iteratedFDeriv_integral_bilin_cauchyFueterKernel` with no completeness assumption on `E`
-and no topological or compactness assumption on `α`. Specializing `B` to left or right quaternion
-multiplication and summing over the eight faces of a coordinate box or positively oriented affine
-parallelepiped yields the differentiated Cauchy–Fueter formulas.
+Because {forward_lean (ns := TauCeti)}`cauchyFueterKernel w y = cauchyFueterKernel (w - y) 0`, a
+separated Cauchy–Fueter boundary integral
+$`y \mapsto \int B(\operatorname{cauchyFueterKernel}(\varphi(z), y), w(z)) \, d\mu(z)` on any
+measure space $`(\alpha, \mu)` and into any real normed space $`E` is an instance of the general
+translation-kernel parametric integral in
+{module}`TauCeti.Analysis.Calculus.ContDiff.KernelIntegral`. Combining
+{name}`TauCeti.contDiffAt_cauchyFueterKernel` with the homogeneous pole-decay bound
+{name}`TauCeti.exists_norm_iteratedFDeriv_cauchyFueterKernel_le` gives
+{forward}`TauCeti.hasFTaylorSeriesUpToOn_integral_bilin_cauchyFueterKernel` and
+{forward}`TauCeti.iteratedFDeriv_integral_bilin_cauchyFueterKernel` with no completeness assumption
+on $`E` and no topological or compactness assumption on $`\alpha`. Specializing $`B` to left or
+right quaternion multiplication and summing over the eight faces of a coordinate box or positively
+oriented affine parallelepiped yields the differentiated Cauchy–Fueter formulas.
 
 ## Universal Cauchy–Fueter estimates and reflection
 
-On the coordinate cube of half-side `r > 0` centred at `x₀`, each of the eight three-dimensional
-faces has Euclidean distance at least `r` from `dq x₀` and three-dimensional Lebesgue measure
-`(2 r)³ = 8 r³`. Whereas harmonicity (`InnerProductSpace.HarmonicOnNhd`) already bounds interior
-derivatives on open balls from a solid-ball bound, estimating each differentiated Cauchy–Fueter face
-integral gives a boundary-only supremum bound
-`‖iteratedFDeriv ℝ m f (dq x₀)‖ ≤ C_m * r⁻¹ ^ m * M` requiring only continuity on the closed cube,
-Fueter regularity on the open cube, and `‖f‖ ≤ M` on the eight three-dimensional boundary faces.
-Taking `r = R / 2` inscribes the cube in `Metric.closedBall q₀ R` (since `√4 · (R / 2) = R`),
-yielding universal ball bounds `TauCeti.exists_leftFueter_iteratedFDeriv_ball_bound`,
-`TauCeti.leftFueter_iteratedFDeriv_bound`, and—by isometric reflection invariance
-`TauCeti.norm_iteratedFDeriv_star_star`—their right-regular counterparts with the identical
+On the coordinate cube of half-side $`r > 0` centred at $`x_0`, each of the eight three-dimensional
+faces has Euclidean distance at least $`r` from $`dq x_0` and three-dimensional Lebesgue measure
+$`(2 r)^3 = 8 r^3`. Whereas harmonicity
+({name (scope := "Mathlib.Analysis.InnerProductSpace.Harmonic.Basic")}`InnerProductSpace.HarmonicOnNhd`)
+already bounds interior derivatives on open balls from a solid-ball bound, estimating each
+differentiated Cauchy–Fueter face integral gives a boundary-only supremum bound
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, m, f, \operatorname{dq}(x_0))\| \le C_m \cdot (r^{-1})^m \cdot M`
+requiring only continuity on the closed cube, Fueter regularity on the open cube, and $`\|f\| \le M`
+on the eight three-dimensional boundary faces. Taking $`r = R / 2` inscribes the cube in
+{forward_lean (ns := TauCeti)}`Metric.closedBall (q₀ : Quaternion ℝ) R` (since
+$`\sqrt{4} \cdot (R / 2) = R`), yielding universal ball bounds
+{forward}`TauCeti.exists_leftFueter_iteratedFDeriv_ball_bound`,
+{forward}`TauCeti.leftFueter_iteratedFDeriv_bound`, and—by isometric reflection invariance
+{name}`TauCeti.norm_iteratedFDeriv_star_star`—their right-regular counterparts with the identical
 dimension-only constants.
 
 ## Main declarations
 
-* `TauCeti.hasFTaylorSeriesUpToOn_integral_bilin_cauchyFueterKernel`,
-  `TauCeti.iteratedFDeriv_integral_bilin_cauchyFueterKernel`: differentiation under separated
-  bilinear Cauchy–Fueter integrals on arbitrary measure spaces.
-* `TauCeti.iteratedFDeriv_left_cauchyFueter_box`,
-  `TauCeti.iteratedFDeriv_right_cauchyFueter_box`,
-  `TauCeti.iteratedFDeriv_left_cauchyFueter_affine`,
-  `TauCeti.iteratedFDeriv_right_cauchyFueter_affine`: differentiated Cauchy–Fueter integral
+* {forward}`TauCeti.hasFTaylorSeriesUpToOn_integral_bilin_cauchyFueterKernel`,
+  {forward}`TauCeti.iteratedFDeriv_integral_bilin_cauchyFueterKernel`: differentiation under
+  separated bilinear Cauchy–Fueter integrals on arbitrary measure spaces.
+* {forward}`TauCeti.iteratedFDeriv_left_cauchyFueter_box`,
+  {forward}`TauCeti.iteratedFDeriv_right_cauchyFueter_box`,
+  {forward}`TauCeti.iteratedFDeriv_left_cauchyFueter_affine`,
+  {forward}`TauCeti.iteratedFDeriv_right_cauchyFueter_affine`: differentiated Cauchy–Fueter integral
   representations on boxes and positively oriented affine parallelepipeds.
-* `TauCeti.exists_leftFueter_iteratedFDeriv_cube_boundary_bound`,
-  `TauCeti.exists_rightFueter_iteratedFDeriv_cube_boundary_bound`,
-  `TauCeti.exists_leftFueter_iteratedFDeriv_ball_bound`,
-  `TauCeti.exists_rightFueter_iteratedFDeriv_ball_bound`,
-  `TauCeti.leftFueter_iteratedFDeriv_bound`,
-  `TauCeti.rightFueter_iteratedFDeriv_bound`: universal Cauchy–Fueter derivative estimates on cubes
-  and balls.
+* {forward}`TauCeti.exists_leftFueter_iteratedFDeriv_cube_boundary_bound`,
+  {forward}`TauCeti.exists_rightFueter_iteratedFDeriv_cube_boundary_bound`,
+  {forward}`TauCeti.exists_leftFueter_iteratedFDeriv_ball_bound`,
+  {forward}`TauCeti.exists_rightFueter_iteratedFDeriv_ball_bound`,
+  {forward}`TauCeti.leftFueter_iteratedFDeriv_bound`,
+  {forward}`TauCeti.rightFueter_iteratedFDeriv_bound`: universal Cauchy–Fueter derivative estimates
+  on cubes and balls.
 
 ## References
 
-* Igor Frenkel and Matvei Libine, *Quaternionic analysis, representation theory and physics*,
+* Igor Frenkel and Matvei Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Theorem 9.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
 -/
 
 public section
@@ -88,7 +97,8 @@ namespace TauCeti
 
 /-! ### Pointwise pole derivatives of weighted Cauchy–Fueter kernels -/
 
-/-- Operator-norm bound for the `m`-th pole derivative of `y ↦ cauchyFueterKernel w y * c`. -/
+/-- Operator-norm bound for the {lean}`m`-th pole derivative of
+{lean}`fun y ↦ cauchyFueterKernel w y * c`. -/
 theorem norm_iteratedFDeriv_cauchyFueterKernel_mul_right_le {w q : ℍ} (h : w ≠ q) (c : ℍ)
     (m : ℕ) :
     ‖iteratedFDeriv ℝ m (fun y ↦ cauchyFueterKernel w y * c) q‖ ≤
@@ -102,7 +112,8 @@ theorem norm_iteratedFDeriv_cauchyFueterKernel_mul_right_le {w q : ℍ} (h : w �
       (analyticAt_cauchyFueterKernel_right h).contDiffAt le_top).trans
     (mul_le_mul_of_nonneg_right hop (norm_nonneg _))).trans_eq (mul_comm _ _)
 
-/-- Operator-norm bound for the `m`-th pole derivative of `y ↦ c * cauchyFueterKernel w y`. -/
+/-- Operator-norm bound for the {lean}`m`-th pole derivative of
+{lean}`fun y ↦ c * cauchyFueterKernel w y`. -/
 theorem norm_iteratedFDeriv_mul_cauchyFueterKernel_right_le {w q : ℍ} (h : w ≠ q) (c : ℍ)
     (m : ℕ) :
     ‖iteratedFDeriv ℝ m (fun y ↦ c * cauchyFueterKernel w y) q‖ ≤
@@ -138,8 +149,9 @@ private theorem exists_norm_iteratedFDeriv_cauchyFueterKernel_zero_le (k : ℕ) 
   rw [sub_zero]
   exact div_le_div_of_nonneg_left hC.le (by positivity) (pow_le_pow_left₀ hρ.le hx _)
 
-/-- On `Metric.ball q₀ δ`, the integrated spatial jets form a `C^∞` Taylor series for a separated
-bilinear Cauchy–Fueter integral `y ↦ ∫ z, B (cauchyFueterKernel (φ z) y) (w z) ∂μ`. -/
+/-- On {lean}`Metric.ball q₀ δ`, the integrated spatial jets form a $`C^{\infty}` Taylor series for
+a separated bilinear Cauchy–Fueter integral
+$`y \mapsto \int B(\operatorname{cauchyFueterKernel}(\varphi(z), y), w(z)) \, d\mu(z)`. -/
 theorem hasFTaylorSeriesUpToOn_integral_bilin_cauchyFueterKernel
     (B : ℍ →L[ℝ] G →L[ℝ] E) {φ : α → ℍ} (hφ : AEStronglyMeasurable φ μ)
     {w : α → G} (hw : Integrable w μ)
@@ -152,7 +164,8 @@ theorem hasFTaylorSeriesUpToOn_integral_bilin_cauchyFueterKernel
     hasFTaylorSeriesUpToOn_integral_bilin_kernel_sub B contDiffAt_cauchyFueterKernel_zero
       (fun k {_} hρ ↦ exists_norm_iteratedFDeriv_cauchyFueterKernel_zero_le k hρ) hφ hw hδ
 
-/-- Smoothness on `Metric.ball q₀ δ` of `y ↦ ∫ z, B (cauchyFueterKernel (φ z) y) (w z) ∂μ`. -/
+/-- Smoothness on {lean}`Metric.ball q₀ δ` of
+$`y \mapsto \int B(\operatorname{cauchyFueterKernel}(\varphi(z), y), w(z)) \, d\mu(z)`. -/
 theorem contDiffOn_integral_bilin_cauchyFueterKernel
     (B : ℍ →L[ℝ] G →L[ℝ] E) {φ : α → ℍ} (hφ : AEStronglyMeasurable φ μ)
     {w : α → G} (hw : Integrable w μ)
@@ -161,8 +174,8 @@ theorem contDiffOn_integral_bilin_cauchyFueterKernel
   (hasFTaylorSeriesUpToOn_integral_bilin_cauchyFueterKernel B hφ hw hδ).contDiffOn.of_le
     (WithTop.coe_le_coe.2 le_top)
 
-/-- Pointwise smoothness at `q ∈ Metric.ball q₀ δ` of
-`y ↦ ∫ z, B (cauchyFueterKernel (φ z) y) (w z) ∂μ`. -/
+/-- Pointwise smoothness at {lean}`q ∈ Metric.ball q₀ δ` of
+$`y \mapsto \int B(\operatorname{cauchyFueterKernel}(\varphi(z), y), w(z)) \, d\mu(z)`. -/
 theorem contDiffAt_integral_bilin_cauchyFueterKernel
     (B : ℍ →L[ℝ] G →L[ℝ] E) {φ : α → ℍ} (hφ : AEStronglyMeasurable φ μ)
     {w : α → G} (hw : Integrable w μ)
@@ -172,8 +185,9 @@ theorem contDiffAt_integral_bilin_cauchyFueterKernel
   (contDiffOn_integral_bilin_cauchyFueterKernel B hφ hw hδ q hq).contDiffAt
     (isOpen_ball.mem_nhds hq)
 
-/-- Every iterated real derivative on `Metric.ball q₀ δ` of
-`y ↦ ∫ z, B (cauchyFueterKernel (φ z) y) (w z) ∂μ` commutes with the Bochner integral. -/
+/-- Every iterated real derivative on {lean}`Metric.ball q₀ δ` of
+$`y \mapsto \int B(\operatorname{cauchyFueterKernel}(\varphi(z), y), w(z)) \, d\mu(z)` commutes with
+the Bochner integral. -/
 theorem iteratedFDeriv_integral_bilin_cauchyFueterKernel
     (B : ℍ →L[ℝ] G →L[ℝ] E) {φ : α → ℍ} (hφ : AEStronglyMeasurable φ μ)
     {w : α → G} (hw : Integrable w μ)
@@ -189,8 +203,8 @@ end ParametricKernelIntegral
 
 /-! ### Differentiated Cauchy–Fueter representations on boxes and affine parallelepipeds -/
 
-/-- Open-ball inclusion and uniform face-separation around an interior point `dq x₀` of a coordinate
-box in `ℍ`. -/
+/-- Open-ball inclusion and uniform face-separation around an interior point {lean}`dq x₀` of a
+coordinate box in $`\mathbb{H}`. -/
 private theorem exists_ball_subset_dq_open_box {a b x₀ : Fin 4 → ℝ}
     (ha : ∀ i, a i < x₀ i) (hb : ∀ i, x₀ i < b i) :
     ∃ δ > 0, (∀ y ∈ ball (dq x₀) δ, ∃ x ∈ pi univ (fun i ↦ Ioo (a i) (b i)), dq x = y) ∧
@@ -215,8 +229,8 @@ private theorem exists_ball_subset_dq_open_box {a b x₀ : Fin 4 → ℝ}
     · exact lt_irrefl _ hi.1
     · exact lt_irrefl _ hi.2
 
-/-- Open-ball inclusion and uniform face-separation around an interior point `dq x₀` of an affine
-parallelepiped in `ℍ`. -/
+/-- Open-ball inclusion and uniform face-separation around an interior point {lean}`dq x₀` of an
+affine parallelepiped in $`\mathbb{H}`. -/
 private theorem exists_ball_subset_dq_open_affine
     (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)) {p x₀ : Fin 4 → ℝ}
     (hx₀ : L.symm (x₀ - p) ∈ pi univ fun _ : Fin 4 ↦ Ioo (0 : ℝ) 1) :
@@ -366,8 +380,9 @@ private theorem iteratedFDeriv_cauchyFueter_affine_bilin
     (fun j ↦ Eventually.of_forall (hdist j (Or.inl rfl))) m (mem_ball_self hδ)
 
 /-- Differentiated left Cauchy–Fueter representation on a coordinate box: for every interior point
-`x₀ ∈ ∏ i, Ioo (a i) (b i)` and order `m`, `iteratedFDeriv ℝ m f (dq x₀)` is `1 / (2π²)` times the
-`boxBoundarySum` of the `m`-th pole derivative of the left Cauchy–Fueter integrand. -/
+{lean}`x₀ ∈ Set.pi Set.univ fun i ↦ Ioo (a i) (b i)` and order {lean}`m`,
+{lean}`iteratedFDeriv ℝ m f (dq x₀)` is $`1 / (2\pi^2)` times the {name}`boxBoundarySum` of the
+{lean}`m`-th pole derivative of the left Cauchy–Fueter integrand. -/
 theorem iteratedFDeriv_left_cauchyFueter_box {a b x₀ : Fin 4 → ℝ} {f : ℍ → ℍ}
     (hc : ContinuousOn f (dq '' Icc a b))
     (hf : LeftFueterOn f (dq '' pi univ fun i ↦ Ioo (a i) (b i)))
@@ -385,7 +400,7 @@ theorem iteratedFDeriv_left_cauchyFueter_box {a b x₀ : Fin 4 → ℝ} {f : ℍ
             (fun i ↦ (hx i (mem_univ i)).1) (fun i ↦ (hx i (mem_univ i)).2)
 
 /-- Differentiated right Cauchy–Fueter representation on a coordinate box, preserving the factor
-order `f (dq x) * eᵢ * cauchyFueterKernel (dq x) y`. -/
+order $`f(dq(x)) \cdot e_i \cdot \operatorname{cauchyFueterKernel}(dq(x), y)`. -/
 theorem iteratedFDeriv_right_cauchyFueter_box {a b x₀ : Fin 4 → ℝ} {f : ℍ → ℍ}
     (hc : ContinuousOn f (dq '' Icc a b))
     (hf : RightFueterOn f (dq '' pi univ fun i ↦ Ioo (a i) (b i)))
@@ -403,7 +418,7 @@ theorem iteratedFDeriv_right_cauchyFueter_box {a b x₀ : Fin 4 → ℝ} {f : �
             (fun i ↦ (hx i (mem_univ i)).1) (fun i ↦ (hx i (mem_univ i)).2)
 
 /-- Differentiated left Cauchy–Fueter representation on a positively oriented affine parallelepiped,
-expressed via the outward face normals `ContinuousLinearMap.affineFaceNormal`. -/
+expressed via the outward face normals {name}`ContinuousLinearMap.affineFaceNormal`. -/
 theorem iteratedFDeriv_left_cauchyFueter_affine
     {L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)} {p x₀ : Fin 4 → ℝ}
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
@@ -432,7 +447,8 @@ theorem iteratedFDeriv_left_cauchyFueter_affine
           ContinuousLinearMap.mul_apply', mul_assoc, ContinuousLinearEquiv.coe_coe]
 
 /-- Differentiated right Cauchy–Fueter representation on a positively oriented affine
-parallelepiped, preserving the factor order `f * affineFaceNormal * cauchyFueterKernel`. -/
+parallelepiped, preserving the factor order
+$`f \cdot \operatorname{affineFaceNormal} \cdot \operatorname{cauchyFueterKernel}`. -/
 theorem iteratedFDeriv_right_cauchyFueter_affine
     {L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)} {p x₀ : Fin 4 → ℝ}
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
@@ -463,9 +479,9 @@ theorem iteratedFDeriv_right_cauchyFueter_affine
 
 /-! ### Universal Cauchy–Fueter derivative bounds on cubes and balls -/
 
-/-- Norm estimate for `(1 / (2π²)) • boxBoundarySum` on the four-dimensional cube of half-side
-`r > 0` centred at `x₀`: each of the eight three-dimensional faces has volume `8 r³`, cancelling
-`r⁻³` against a pointwise bound `C_K / r ^ (3 + m) * M`. -/
+/-- Norm estimate for $`(1 / (2\pi^2))` times {name}`boxBoundarySum` on the four-dimensional cube of
+half-side $`r > 0` centred at {lean}`x₀`: each of the eight three-dimensional faces has volume
+$`8 r^3`, cancelling $`r^{-3}` against a pointwise bound $`C_K / r^{3 + m} \cdot M`. -/
 private theorem norm_smul_boxBoundarySum_cube_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {x₀ : Fin 4 → ℝ} {r C_K M : ℝ} (hr : 0 < r) (m : ℕ)
     (H : Fin 4 → (Fin 4 → ℝ) → E)
@@ -516,8 +532,10 @@ private theorem norm_smul_boxBoundarySum_cube_le {E : Type*} [NormedAddCommGroup
         mul_le_mul_of_nonneg_left hsum (by positivity)
     _ = (64 * C_K / (2 * Real.pi ^ 2)) * r⁻¹ ^ m * M := by ring
 
-/-- Shared cube-boundary estimate from a differentiated `boxBoundarySum` representation whose
-integrand satisfies `‖H i x‖ ≤ ‖D^m G(dq x, dq x₀)‖ * ‖f (dq x)‖` away from `dq x₀`. -/
+/-- Shared cube-boundary estimate from a differentiated {name}`boxBoundarySum` representation whose
+integrand satisfies
+$`\|H(i, x)\| \le \|D^m G(\operatorname{dq}(x), \operatorname{dq}(x_0))\| \cdot \|f(\operatorname{dq}(x))\|`
+away from {lean}`dq x₀`. -/
 private theorem norm_iteratedFDeriv_cube_boundary_le {x₀ : Fin 4 → ℝ} {r C_K M : ℝ}
     (hr : 0 < r) (hC_K : 0 ≤ C_K) (m : ℕ) {f : ℍ → ℍ}
     (hK : ∀ {w q : ℍ}, r ≤ ‖w - q‖ →
@@ -539,10 +557,12 @@ private theorem norm_iteratedFDeriv_cube_boundary_le {x₀ : Fin 4 → ℝ} {r C
   exact (hH i _ hne).trans
     (mul_le_mul (hK hsep) (hM i hc' u hu) (norm_nonneg _) (by positivity))
 
-/-- Universal cube-boundary Cauchy–Fueter estimate for left regular functions: for every order `m`,
-there is `C > 0` depending on `m` alone such that if `f` is continuous on the closed coordinate
-cube of half-side `r > 0` centred at `x₀`, left Fueter regular on the open cube, and bounded by `M`
-on the eight boundary faces, then `‖iteratedFDeriv ℝ m f (dq x₀)‖ ≤ C * r⁻¹ ^ m * M`. -/
+/-- Universal cube-boundary Cauchy–Fueter estimate for left regular functions: for every order
+{lean}`m`, there is $`C > 0` depending on {lean}`m` alone such that if $`f` is continuous on the
+closed coordinate cube of half-side $`r > 0` centred at $`x_0`, left Fueter regular on the open
+cube, and bounded by $`M` on the eight boundary faces, then
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, m, f, \operatorname{dq}(x_0))\| \le C \cdot (r^{-1})^m \cdot M`.
+-/
 theorem exists_leftFueter_iteratedFDeriv_cube_boundary_bound (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {x₀ : Fin 4 → ℝ} {r : ℝ}, 0 < r →
       ∀ {f : ℍ → ℍ},
@@ -565,10 +585,11 @@ theorem exists_leftFueter_iteratedFDeriv_cube_boundary_bound (m : ℕ) :
       hM⟩
 
 /-- Universal cube-boundary Cauchy–Fueter estimate for right regular functions: for every order
-`m`, there is `C > 0` depending on `m` alone such that if `f` is continuous on the closed
-coordinate cube of half-side `r > 0` centred at `x₀`, right Fueter regular on the open cube, and
-bounded by `M` on the eight boundary faces, then
-`‖iteratedFDeriv ℝ m f (dq x₀)‖ ≤ C * r⁻¹ ^ m * M`. -/
+{lean}`m`, there is $`C > 0` depending on {lean}`m` alone such that if $`f` is continuous on the
+closed coordinate cube of half-side $`r > 0` centred at $`x_0`, right Fueter regular on the open
+cube, and bounded by $`M` on the eight boundary faces, then
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, m, f, \operatorname{dq}(x_0))\| \le C \cdot (r^{-1})^m \cdot M`.
+-/
 theorem exists_rightFueter_iteratedFDeriv_cube_boundary_bound (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {x₀ : Fin 4 → ℝ} {r : ℝ}, 0 < r →
       ∀ {f : ℍ → ℍ},
@@ -589,10 +610,11 @@ theorem exists_rightFueter_iteratedFDeriv_cube_boundary_bound (m : ℕ) :
             (f (dq x) * dq (Pi.single i 1)) m).trans_eq (mul_comm _ _))
       hM⟩
 
-/-- Universal ball Cauchy–Fueter estimate for functions continuous on `closedBall q₀ R` and left
-Fueter regular on `ball q₀ R`: for every order `m`, there is `C > 0` depending on `m` alone such
-that `‖f‖ ≤ M` on `closedBall q₀ R` (`R > 0`) implies
-`‖iteratedFDeriv ℝ m f q₀‖ ≤ C * R⁻¹ ^ m * M`. -/
+/-- Universal ball Cauchy–Fueter estimate for functions continuous on
+$`\operatorname{closedBall}(q_0, R)` and left Fueter regular on $`\operatorname{ball}(q_0, R)`: for
+every order {lean}`m`, there is $`C > 0` depending on {lean}`m` alone such that $`\|f\| \le M` on
+$`\operatorname{closedBall}(q_0, R)` ($`R > 0`) implies
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, m, f, q_0)\| \le C \cdot (R^{-1})^m \cdot M`. -/
 theorem exists_leftFueter_iteratedFDeriv_ball_bound (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {f : ℍ → ℍ} {q₀ : ℍ} {R : ℝ}, 0 < R →
       ContinuousOn f (closedBall q₀ R) →
@@ -627,10 +649,11 @@ theorem exists_leftFueter_iteratedFDeriv_ball_bound (m : ℕ) :
         rw [hr_inv, mul_pow]
         ring
 
-/-- Universal ball Cauchy–Fueter estimate for functions continuous on `closedBall q₀ R` and right
-Fueter regular on `ball q₀ R`: for every order `m`, there is `C > 0` depending on `m` alone such
-that `‖f‖ ≤ M` on `closedBall q₀ R` (`R > 0`) implies
-`‖iteratedFDeriv ℝ m f q₀‖ ≤ C * R⁻¹ ^ m * M`. -/
+/-- Universal ball Cauchy–Fueter estimate for functions continuous on
+$`\operatorname{closedBall}(q_0, R)` and right Fueter regular on $`\operatorname{ball}(q_0, R)`: for
+every order {lean}`m`, there is $`C > 0` depending on {lean}`m` alone such that $`\|f\| \le M` on
+$`\operatorname{closedBall}(q_0, R)` ($`R > 0`) implies
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, m, f, q_0)\| \le C \cdot (R^{-1})^m \cdot M`. -/
 theorem exists_rightFueter_iteratedFDeriv_ball_bound (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {f : ℍ → ℍ} {q₀ : ℍ} {R : ℝ}, 0 < R →
       ContinuousOn f (closedBall q₀ R) →
@@ -657,8 +680,10 @@ theorem exists_rightFueter_iteratedFDeriv_ball_bound (m : ℕ) :
   rwa [norm_iteratedFDeriv_star_star, star_star] at hbound
 
 /-- Universal interior derivative estimate for left Fueter regular functions on a domain containing
-`closedBall q₀ R` (`R > 0`): for each order `m`, a constant `C > 0` depending only on `m` bounds
-`‖iteratedFDeriv ℝ m f q₀‖ ≤ C * R⁻¹ ^ m * M` whenever `‖f‖ ≤ M` on `closedBall q₀ R`. -/
+$`\operatorname{closedBall}(q_0, R)` ($`R > 0`): for each order {lean}`m`, a constant $`C > 0`
+depending only on {lean}`m` bounds
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, m, f, q_0)\| \le C \cdot (R^{-1})^m \cdot M` whenever
+$`\|f\| \le M` on $`\operatorname{closedBall}(q_0, R)`. -/
 theorem leftFueter_iteratedFDeriv_bound (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (f : ℍ → ℍ) (Ω : Set ℍ), LeftFueterOn f Ω →
       ∀ (q₀ : ℍ) (R : ℝ), 0 < R → closedBall q₀ R ⊆ Ω →
@@ -670,7 +695,7 @@ theorem leftFueter_iteratedFDeriv_bound (m : ℕ) :
       (hf.mono (ball_subset_closedBall.trans hsub)) hM⟩
 
 /-- Universal interior derivative estimate for right Fueter regular functions on a domain containing
-`closedBall q₀ R` (`R > 0`), with a constant depending on `m` alone. -/
+$`\operatorname{closedBall}(q_0, R)` ($`R > 0`), with a constant depending on {lean}`m` alone. -/
 theorem rightFueter_iteratedFDeriv_bound (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (f : ℍ → ℍ) (Ω : Set ℍ), RightFueterOn f Ω →
       ∀ (q₀ : ℍ) (R : ℝ), 0 < R → closedBall q₀ R ⊆ Ω →

@@ -13,59 +13,69 @@ import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilations of the Bessel-potential spaces
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, and let `c ≠ 0`. The
-dilation `u ↦ u (c • ·)` of the variable is an isomorphism of the Bessel-potential space
-`H^{s,p}(E, F)` for every real order `s` and `1 < p < ∞` (`BesselPotentialSpace.dilate`), the case
-`x ↦ c • x` of the linear pullback `BesselPotentialSpace.compContinuousLinearEquiv`. On Schwartz
-functions it is `SchwartzMap.dilate`, and its inverse is the dilation by `c⁻¹`.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, and let $`c \ne 0`. The
+dilation $`u \mapsto u (c \cdot \cdot)` of the variable is an isomorphism of the Bessel-potential
+space $`H^{s,p}(E, F)` for every real order $`s` and $`1 < p < \infty`
+({forward}`BesselPotentialSpace.dilate`), the case $`x \mapsto c \cdot x` of the linear pullback
+{name}`BesselPotentialSpace.compContinuousLinearEquiv`. On Schwartz functions it is
+{name}`SchwartzMap.dilate`, and its inverse is the dilation by $`c^{-1}`.
 
-For `p = 2` this file computes its effect on the norm. The Fourier transform of `φ (c • ·)` is
-`|c|⁻ⁿ 𝓕 φ (c⁻¹ • ·)` (`SchwartzMap.fourier_dilate_apply`), so the change of variables
-`ξ = c • η` gives, for a Schwartz function `φ`,
+For $`p = 2` this file computes its effect on the norm. The Fourier transform of
+$`\varphi (c \cdot \cdot)` is $`|c|^{-n} \mathcal{F}\varphi(c^{-1} \cdot \cdot)`
+({name}`SchwartzMap.fourier_dilate_apply`), so the change of variables $`\xi = c \cdot \eta` gives,
+for a Schwartz function $`\varphi`,
 
-`‖φ (c • ·)‖²_{H^s} = |c|⁻ⁿ ∫ (1 + ‖c • η‖ ^ 2) ^ s ‖𝓕 φ η‖² dη`
+$`\|\varphi(c \cdot \cdot)\|_{H^s}^2 = |c|^{-n} \int (1 + \|c \cdot \eta\|^2)^s \|\mathcal{F}\varphi(\eta)\|^2 \, d\eta`
 
-(`BesselPotentialSpace.norm_dilate_toBesselPotentialSpaceCLM_sq`). The weight
-`(1 + ‖c • η‖ ^ 2) ^ s` is at most `max 1 (|c| ^ (2 s))` times `(1 + ‖η‖ ^ 2) ^ s`
-(`TauCeti.one_add_norm_smul_sq_rpow_le_max_mul`) and Schwartz functions are dense in `H^s`, which
-gives the upper bound below; applied to the inverse dilation by `c⁻¹`, it gives the lower bound.
-So for every `u ∈ H^s`
+({forward}`BesselPotentialSpace.norm_dilate_toBesselPotentialSpaceCLM_sq`). The weight
+$`(1 + \|c \cdot \eta\|^2)^s` is at most $`\max 1 (|c|^{2 s})` times $`(1 + \|\eta\|^2)^s`
+({name}`TauCeti.one_add_norm_smul_sq_rpow_le_max_mul`) and Schwartz functions are dense in $`H^s`,
+which gives the upper bound below; applied to the inverse dilation by $`c^{-1}`, it gives the lower
+bound. So for every $`u \in H^s`
 
-`|c|⁻ⁿ min 1 (|c| ^ (2 s)) ‖u‖² ≤ ‖u (c • ·)‖²_{H^s} ≤ |c|⁻ⁿ max 1 (|c| ^ (2 s)) ‖u‖²`
+$`|c|^{-n} \min(1, |c|^{2 s}) \|u\|^2 \le \|u(c \cdot \cdot)\|_{H^s}^2 \le |c|^{-n} \max(1, |c|^{2 s}) \|u\|^2`
 
-(`BesselPotentialSpace.norm_dilate_sq_le`,
-`BesselPotentialSpace.min_mul_norm_sq_le_norm_dilate_sq`). The constants are the extreme values of
-the ratio `(1 + ‖c • η‖ ^ 2) ^ s / (1 + ‖η‖ ^ 2) ^ s`, at `η = 0` and as `‖η‖ → ∞`. The factor
-`|c|⁻ⁿ` is the change of volume, and the factor `|c| ^ (2 s)` the scaling of `s` derivatives; it is
-the Sobolev counterpart of the scaling laws for the `Lᵖ` norms of the derivatives of a dilated
-function (`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_smul`). These are the factors by
-which a field concentrated at the length scale `|c|⁻¹`, such as a plane vortex grafted into a
-normal disc of a curve at the scale of the large parameter, is measured in a fixed Sobolev norm.
+({forward}`BesselPotentialSpace.norm_dilate_sq_le`,
+{forward}`BesselPotentialSpace.min_mul_norm_sq_le_norm_dilate_sq`). The constants are the extreme
+values of the ratio $`(1 + \|c \cdot \eta\|^2)^s / (1 + \|\eta\|^2)^s`, at $`\eta = 0` and as
+$`\|\eta\| \to \infty`. The factor $`|c|^{-n}` is the change of volume, and the factor $`|c|^{2 s}`
+the scaling of $`s` derivatives; it is the Sobolev counterpart of the scaling laws for the $`L^p`
+norms of the derivatives of a dilated function
+({name (scope := "TauCeti.Analysis.Sobolev.Dilation")}`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_smul`).
+These are the factors by which a field concentrated at the length scale $`|c|^{-1}`, such as a plane
+vortex grafted into a normal disc of a curve at the scale of the large parameter, is measured in a
+fixed Sobolev norm.
 
 ## Main declarations
 
-* `BesselPotentialSpace.dilate`: the dilation `u ↦ u (c • ·)` as an isomorphism of `H^{s,p}`, with
-  its distribution (`BesselPotentialSpace.toDistr_dilate`), its value on Schwartz functions
-  (`BesselPotentialSpace.dilate_toBesselPotentialSpaceCLM`), its inverse
-  (`BesselPotentialSpace.dilate_symm`) and its composition law (`BesselPotentialSpace.dilate_one`,
-  `BesselPotentialSpace.dilate_dilate`); for `s ≥ 0` its `Lᵖ` function is `x ↦ u (c • x)`
-  (`BesselPotentialSpace.coeFn_inclusionLp_dilate`), it commutes with the inclusions between
-  orders (`BesselPotentialSpace.inclusion_dilate`), and it multiplies derivatives by `c`,
-  `∂_v (u (c • ·)) = c (∂_v u) (c • ·)` (`BesselPotentialSpace.lineDerivCLM_dilate`); on the
-  algebra `H^s(E)`, `s > n / 2`, it is multiplicative (`BesselPotentialSpace.mulCLM_dilate`).
-* `BesselPotentialSpace.norm_dilate_toBesselPotentialSpaceCLM_sq`: the norm of the dilate of a
-  Schwartz function on the Fourier side.
-* `BesselPotentialSpace.norm_dilate_sq_le`,
-  `BesselPotentialSpace.min_mul_norm_sq_le_norm_dilate_sq`: the two-sided bound of the norm of a
-  dilate in `H^s`.
+* {forward}`BesselPotentialSpace.dilate`: the dilation $`u \mapsto u (c \cdot \cdot)` as an
+  isomorphism of $`H^{s,p}`, with its distribution ({forward}`BesselPotentialSpace.toDistr_dilate`),
+  its value on Schwartz functions
+  ({forward}`BesselPotentialSpace.dilate_toBesselPotentialSpaceCLM`), its inverse
+  ({forward}`BesselPotentialSpace.dilate_symm`) and its composition law
+  ({forward}`BesselPotentialSpace.dilate_one`, {forward}`BesselPotentialSpace.dilate_dilate`); for
+  $`s \ge 0` its $`L^p` function is $`x \mapsto u (c \cdot x)`
+  ({forward}`BesselPotentialSpace.coeFn_inclusionLp_dilate`), it commutes with the inclusions
+  between orders ({forward}`BesselPotentialSpace.inclusion_dilate`), and it multiplies derivatives
+  by $`c`, $`\partial_v (u(c \cdot \cdot)) = c \, (\partial_v u)(c \cdot \cdot)`
+  ({forward}`BesselPotentialSpace.lineDerivCLM_dilate`); on the algebra $`H^s(E)`, $`s > n / 2`, it
+  is multiplicative ({forward}`BesselPotentialSpace.mulCLM_dilate`).
+* {forward}`BesselPotentialSpace.norm_dilate_toBesselPotentialSpaceCLM_sq`: the norm of the dilate
+  of a Schwartz function on the Fourier side.
+* {forward}`BesselPotentialSpace.norm_dilate_sq_le`,
+  {forward}`BesselPotentialSpace.min_mul_norm_sq_le_norm_dilate_sq`: the two-sided bound of the norm
+  of a dilate in $`H^s`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334 (the rescaled norms of fields concentrating at the
   vortex scale).
 -/
@@ -82,18 +92,20 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [CompleteSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (F) in
-/-- **Dilation of the variable on `H^{s,p}`.** For `c ≠ 0`, `1 < p < ∞` and every real order `s`,
-the pullback `u ↦ u (c • ·)` of tempered distributions (`BesselPotentialSpace.toDistr_dilate`)
-restricts to an isomorphism of `H^{s,p}(E, F)`. On a Schwartz function `φ` it is `φ (c • ·)`
-(`BesselPotentialSpace.dilate_toBesselPotentialSpaceCLM`), and its inverse is the dilation by
-`c⁻¹` (`BesselPotentialSpace.dilate_symm`). -/
+/-- *Dilation of the variable on $`H^{s,p}`.* For $`c \ne 0`, $`1 < p < \infty` and every real order
+{lean}`s`, the pullback $`u \mapsto u (c \cdot \cdot)` of tempered distributions
+({forward}`BesselPotentialSpace.toDistr_dilate`) restricts to an isomorphism of $`H^{s,p}(E, F)`. On
+a Schwartz function $`\varphi` it is $`\varphi (c \cdot \cdot)`
+({forward}`BesselPotentialSpace.dilate_toBesselPotentialSpaceCLM`), and its inverse is the dilation
+by $`c^{-1}` ({forward}`BesselPotentialSpace.dilate_symm`). -/
 def dilate (hp : 1 < p) (hp_top : p ≠ ∞) (s : ℝ) {c : ℝ} (hc : c ≠ 0) :
     H^{s, p}(E, F) ≃L[ℂ] H^{s, p}(E, F) :=
   compContinuousLinearEquiv F hp hp_top s (ContinuousLinearEquiv.smulLeft (Units.mk0 c hc))
 
 variable {hp : 1 < p} {hp_top : p ≠ ∞} {s c : ℝ} {hc : c ≠ 0}
 
-/-- On a Schwartz function `φ`, the dilation is the Schwartz function `φ (c • ·)`. -/
+/-- On a Schwartz function {lean}`φ`, the dilation is the Schwartz function
+$`\varphi (c \cdot \cdot)`. -/
 @[simp]
 theorem dilate_toBesselPotentialSpaceCLM (φ : 𝓢(E, F)) :
     dilate F hp hp_top s hc (SchwartzMap.toBesselPotentialSpaceCLM s p φ) =
@@ -103,8 +115,8 @@ theorem dilate_toBesselPotentialSpaceCLM (φ : 𝓢(E, F)) :
   ext x
   simp [Units.smul_def]
 
-/-- The distribution of the dilate `u (c • ·)` is the pullback of the distribution of `u` along
-`x ↦ c • x`. -/
+/-- The distribution of the dilate $`u (c \cdot \cdot)` is the pullback of the distribution of
+{lean}`u` along $`x \mapsto c \cdot x`. -/
 @[simp]
 theorem toDistr_dilate (u : H^{s, p}(E, F)) :
     (dilate F hp hp_top s hc u).toDistr =
@@ -112,7 +124,7 @@ theorem toDistr_dilate (u : H^{s, p}(E, F)) :
         u.toDistr :=
   toDistr_compContinuousLinearEquiv _ u
 
-/-- The inverse of the dilation by `c` is the dilation by `c⁻¹`. -/
+/-- The inverse of the dilation by {lean}`c` is the dilation by $`c^{-1}`. -/
 @[simp]
 theorem dilate_symm :
     (dilate (E := E) F hp hp_top s hc).symm = dilate F hp hp_top s (inv_ne_zero hc) := by
@@ -121,7 +133,7 @@ theorem dilate_symm :
   ext x
   simp [ContinuousLinearEquiv.symm_apply_eq, inv_smul_smul₀ hc]
 
-/-- The dilation by `1` is the identity. -/
+/-- The dilation by $`1` is the identity. -/
 @[simp]
 theorem dilate_one : dilate (E := E) F hp hp_top s one_ne_zero = .refl ℂ _ := by
   rw [dilate, ← compContinuousLinearEquiv_refl (F := F) (hp := hp) (hp_top := hp_top) (s := s)]
@@ -130,8 +142,8 @@ theorem dilate_one : dilate (E := E) F hp hp_top s one_ne_zero = .refl ℂ _ := 
   simp only [ContinuousLinearEquiv.smulLeft_apply_apply, Units.smul_def, Units.val_mk0, one_smul,
     ContinuousLinearEquiv.coe_refl', id_eq]
 
-/-- Successive dilations multiply their scales: dilating `u (c • ·)` by `d` gives
-`u ((c * d) • ·)`. -/
+/-- Successive dilations multiply their scales: dilating $`u (c \cdot \cdot)` by {lean}`d` gives
+$`u((c \cdot d) \cdot \cdot)`. -/
 @[simp]
 theorem dilate_dilate {d : ℝ} (hd : d ≠ 0) (u : H^{s, p}(E, F)) :
     dilate F hp hp_top s hd (dilate F hp hp_top s hc u) =
@@ -143,20 +155,21 @@ theorem dilate_dilate {d : ℝ} (hd : d ≠ 0) (u : H^{s, p}(E, F)) :
   simp only [ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.smulLeft_apply_apply,
     Units.smul_def, Units.val_mk0, smul_smul]
 
-/-- **The `Lᵖ` function of a dilate.** For `s ≥ 0`, the `Lᵖ` function of `u (c • ·)` is almost
-everywhere the `Lᵖ` function of `u` composed with `x ↦ c • x`. -/
+/-- *The $`L^p` function of a dilate.* For $`s \ge 0`, the $`L^p` function of $`u (c \cdot \cdot)`
+is almost everywhere the $`L^p` function of {lean}`u` composed with $`x \mapsto c \cdot x`. -/
 theorem coeFn_inclusionLp_dilate (hs : 0 ≤ s) (u : H^{s, p}(E, F)) :
     ⇑(inclusionLp hs (dilate F hp hp_top s hc u)) =ᵐ[volume] fun x ↦ inclusionLp hs u (c • x) :=
   (coeFn_inclusionLp_compContinuousLinearEquiv hs _ u).trans
     (.of_forall fun x ↦ by simp [Units.smul_def])
 
-/-- The dilation commutes with the inclusion `H^{s,p} ⊆ H^{r,p}`, `r ≤ s`. -/
+/-- The dilation commutes with the inclusion $`H^{s,p} \subseteq H^{r,p}`, $`r \le s`. -/
 theorem inclusion_dilate {r : ℝ} (h : r ≤ s) (u : H^{s, p}(E, F)) :
     inclusion h (dilate F hp hp_top s hc u) = dilate F hp hp_top r hc (inclusion h u) :=
   ext (by simp [toDistr_inclusion])
 
-/-- **Derivatives of a dilate.** The derivative in the direction `v` of the dilate `u (c • ·)` is
-`c` times the dilate of the derivative of `u`: `∂_v (u (c • ·)) = c (∂_v u) (c • ·)`. -/
+/-- *Derivatives of a dilate.* The derivative in the direction {lean}`v` of the dilate
+$`u (c \cdot \cdot)` is {lean}`c` times the dilate of the derivative of {lean}`u`:
+$`\partial_v (u(c \cdot \cdot)) = c \, (\partial_v u)(c \cdot \cdot)`. -/
 theorem lineDerivCLM_dilate (v : E) (u : H^{s + 1, p}(E, F)) :
     lineDerivCLM hp hp_top v (dilate F hp hp_top (s + 1) hc u) =
       (c : ℂ) • dilate F hp hp_top s hc (lineDerivCLM hp hp_top v u) := by
@@ -164,11 +177,12 @@ theorem lineDerivCLM_dilate (v : E) (u : H^{s + 1, p}(E, F)) :
   refine ext ?_
   simp [Units.smul_def, LineDeriv.lineDerivOp_left_smul]
 
-/-! ### The norm of a dilate in `H^s` -/
+/-! ### The norm of a dilate in $`H^s` -/
 
-/-- **The norm of a dilated Schwartz function on the Fourier side.** For `c ≠ 0` and a Schwartz
-function `φ`, `‖φ (c • ·)‖²_{H^s} = |c|⁻ⁿ ∫ (1 + ‖c • ξ‖ ^ 2) ^ s ‖𝓕 φ ξ‖² dξ`, where `n` is the
-dimension of `E`. -/
+/-- *The norm of a dilated Schwartz function on the Fourier side.* For $`c \ne 0` and a Schwartz
+function {lean}`φ`,
+$`\|\varphi(c \cdot \cdot)\|_{H^s}^2 = |c|^{-n} \int (1 + \|c \cdot \xi\|^2)^s \|\mathcal{F}\varphi(\xi)\|^2 \, d\xi`,
+where $`n` is the dimension of {lean}`E`. -/
 theorem norm_dilate_toBesselPotentialSpaceCLM_sq {hp : 1 < (2 : ℝ≥0∞)}
     {hp_top : (2 : ℝ≥0∞) ≠ ∞} (φ : 𝓢(E, F)) :
     ‖dilate F hp hp_top s hc (SchwartzMap.toBesselPotentialSpaceCLM s 2 φ)‖ ^ 2 =
@@ -188,8 +202,9 @@ theorem norm_dilate_toBesselPotentialSpaceCLM_sq {hp : 1 < (2 : ℝ≥0∞)}
     smul_eq_mul]
   field_simp
 
-/-- **Upper bound for the norm of a dilate.** For `c ≠ 0` and `u ∈ H^s(E, F)`,
-`‖u (c • ·)‖²_{H^s} ≤ |c|⁻ⁿ max 1 (|c| ^ (2 s)) ‖u‖²`, where `n` is the dimension of `E`. -/
+/-- *Upper bound for the norm of a dilate.* For $`c \ne 0` and $`u \in H^s(E, F)`,
+$`\|u(c \cdot \cdot)\|_{H^s}^2 \le |c|^{-n} \max(1, |c|^{2 s}) \|u\|^2`, where $`n` is the dimension
+of {lean}`E`. -/
 theorem norm_dilate_sq_le {hp : 1 < (2 : ℝ≥0∞)} {hp_top : (2 : ℝ≥0∞) ≠ ∞} (u : H^{s}(E, F)) :
     ‖dilate F hp hp_top s hc u‖ ^ 2 ≤
       |c ^ finrank ℝ E|⁻¹ * max 1 (|c| ^ (2 * s)) * ‖u‖ ^ 2 := by
@@ -208,8 +223,9 @@ theorem norm_dilate_sq_le {hp : 1 < (2 : ℝ≥0∞)} {hp_top : (2 : ℝ≥0∞)
   simp only [← mul_assoc]
   gcongr
 
-/-- **Lower bound for the norm of a dilate.** For `c ≠ 0` and `u ∈ H^s(E, F)`,
-`|c|⁻ⁿ min 1 (|c| ^ (2 s)) ‖u‖² ≤ ‖u (c • ·)‖²_{H^s}`, where `n` is the dimension of `E`. -/
+/-- *Lower bound for the norm of a dilate.* For $`c \ne 0` and $`u \in H^s(E, F)`,
+$`|c|^{-n} \min(1, |c|^{2 s}) \|u\|^2 \le \|u(c \cdot \cdot)\|_{H^s}^2`, where $`n` is the dimension
+of {lean}`E`. -/
 theorem min_mul_norm_sq_le_norm_dilate_sq {hp : 1 < (2 : ℝ≥0∞)} {hp_top : (2 : ℝ≥0∞) ≠ ∞}
     (u : H^{s}(E, F)) :
     |c ^ finrank ℝ E|⁻¹ * min 1 (|c| ^ (2 * s)) * ‖u‖ ^ 2 ≤
@@ -231,9 +247,9 @@ theorem min_mul_norm_sq_le_norm_dilate_sq {hp : 1 < (2 : ℝ≥0∞)} {hp_top : 
 
 /-! ### Products -/
 
-/-- **Dilation is multiplicative.** For `s > n / 2`, where `n` is the dimension of `E`, and
-`c ≠ 0`, the dilation `u ↦ u (c • ·)` of the algebra `H^s(E)` preserves the pointwise product:
-`(u v) (c • ·) = u (c • ·) v (c • ·)`. -/
+/-- *Dilation is multiplicative.* For $`s > n / 2`, where $`n` is the dimension of {lean}`E`, and
+$`c \ne 0`, the dilation $`u \mapsto u (c \cdot \cdot)` of the algebra $`H^s(E)` preserves the
+pointwise product: $`(u v) (c \cdot \cdot) = u (c \cdot \cdot) v (c \cdot \cdot)`. -/
 theorem mulCLM_dilate {hp : 1 < (2 : ℝ≥0∞)} {hp_top : (2 : ℝ≥0∞) ≠ ∞}
     (hs : finrank ℝ E < 2 * s) (u v : H^{s}(E)) :
     mulCLM hs (dilate ℂ hp hp_top s hc u) (dilate ℂ hp hp_top s hc v) =

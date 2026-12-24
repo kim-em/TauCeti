@@ -7,37 +7,46 @@ module
 
 public import TauCeti.Analysis.Real.DiniDeriv
 import Mathlib.Analysis.Real.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity from Dini derivatives off a countable set
 
 A continuous function whose upper right Dini derivative is nonnegative at every point outside a
-countable set is monotone (`monotoneOn_of_upperRightDini_nonneg`). No differentiability,
-measurability or bounded variation is assumed. The countable exceptional set cannot be replaced by
-an arbitrary null set: minus the Cantor function is continuous with derivative `0` off the null
-Cantor set, yet it is not monotone.
+countable set is monotone
+({forward (full := TauCeti.Real.monotoneOn_of_upperRightDini_nonneg)}`monotoneOn_of_upperRightDini_nonneg`).
+No differentiability, measurability or bounded variation is assumed. The countable exceptional set
+cannot be replaced by an arbitrary null set: minus the Cantor function is continuous with derivative
+$`0` off the null Cantor set, yet it is not monotone.
 
-The theorem is the case `m = 0` of the mean value inequality
-`mul_sub_le_image_sub_of_le_upperRightDini`: if `m ≤ D⁺f` on `(a, b)` off a countable set and
-`f` is continuous on `[a, b]`, then `m * (b - a) ≤ f b - f a`. Applying these to `-f` gives the
-dual statements for the lower right Dini derivative, `image_sub_le_mul_sub_of_lowerRightDini_le` and
-`antitoneOn_of_lowerRightDini_nonpos`. Mathlib's
-`image_le_of_liminf_slope_right_lt_deriv_boundary` is a comparison principle of the same kind,
-with a bound on the lower right difference quotients at every point.
+The theorem is the case $`m = 0` of the mean value inequality
+{forward (full := TauCeti.Real.mul_sub_le_image_sub_of_le_upperRightDini)}`mul_sub_le_image_sub_of_le_upperRightDini`:
+if $`m \le D^+f` on $`(a, b)` off a countable set and $`f` is continuous on $`[a, b]`, then
+$`m \cdot (b - a) \le f(b) - f(a)`. Applying these to $`-f` gives the dual statements for the lower
+right Dini derivative,
+{forward (full := TauCeti.Real.image_sub_le_mul_sub_of_lowerRightDini_le)}`image_sub_le_mul_sub_of_lowerRightDini_le`
+and
+{forward (full := TauCeti.Real.antitoneOn_of_lowerRightDini_nonpos)}`antitoneOn_of_lowerRightDini_nonpos`.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.MeanValue")}`image_le_of_liminf_slope_right_lt_deriv_boundary`
+is a comparison principle of the same kind, with a bound on the lower right difference quotients at
+every point.
 
 ## Implementation notes
 
-The mean value inequality follows Bruckner's proof. If it fails, tilting `f` by a slope slightly
-below `m` gives a function `g` with `g b < g a`. Some level strictly between them is not taken by
-`g` on the exceptional set, since the image of a countable set is countable and an open interval
-of reals is not. The last point of `[a, b]` at which `g` reaches that level lies in `(a, b)`
-outside the exceptional set, and the upper right Dini derivative of `f` there is below `m`.
+The mean value inequality follows Bruckner's proof. If it fails, tilting $`f` by a slope slightly
+below $`m` gives a function $`g` with $`g(b) < g(a)`. Some level strictly between them is not taken
+by $`g` on the exceptional set, since the image of a countable set is countable and an open interval
+of reals is not. The last point of $`[a, b]` at which $`g` reaches that level lies in $`(a, b)`
+outside the exceptional set, and the upper right Dini derivative of $`f` there is below $`m`.
 
 ## References
 
-- A. M. Bruckner, *Differentiation of Real Functions*, Lecture Notes in Mathematics 659,
+- A. M. Bruckner, _Differentiation of Real Functions_, Lecture Notes in Mathematics 659,
   Springer, 1978, Chapter XI, Theorem 4.1 and Corollary 4.2, p. 189.
-- N. Bourbaki, *Functions of a Real Variable: Elementary Theory*, Springer, 2004, Chapter I, §2,
+- N. Bourbaki, _Functions of a Real Variable: Elementary Theory_, Springer, 2004, Chapter I, §2,
   Proposition 2, p. 13.
 -/
 
@@ -48,9 +57,10 @@ open scoped Topology
 
 namespace TauCeti.Real
 
-/-- **Mean value inequality for the upper right Dini derivative.** If `f` is continuous on
-`[a, b]` and its upper right Dini derivative is at least `m` at every point of `(a, b)` outside a
-countable set, then `m * (b - a) ≤ f b - f a` (cf. Bruckner, Chapter XI, Theorem 4.1). -/
+/-- *Mean value inequality for the upper right Dini derivative.* If {lean}`f` is continuous on
+$`[a, b]` and its upper right Dini derivative is at least {lean}`m` at every point of $`(a, b)`
+outside a countable set, then {lean}`m * (b - a) ≤ f b - f a` (cf. Bruckner, Chapter XI, Theorem
+4.1). -/
 theorem mul_sub_le_image_sub_of_le_upperRightDini {f : ℝ → ℝ} {a b m : ℝ} {s : Set ℝ}
     (hab : a ≤ b) (hs : s.Countable) (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ x ∈ Ioo a b, x ∉ s → (m : EReal) ≤ upperRightDini f x) :
@@ -102,9 +112,9 @@ theorem mul_sub_le_image_sub_of_le_upperRightDini {f : ℝ → ℝ} {a b m : ℝ
     exact EReal.coe_le_coe_iff.mpr (hslope u hu).le
   exact (EReal.coe_le_coe_iff.mp ((hf' t ⟨hta, htb⟩ hts).trans hdini)).not_gt (by linarith)
 
-/-- **Mean value inequality for the lower right Dini derivative.** If `f` is continuous on
-`[a, b]` and its lower right Dini derivative is at most `M` at every point of `(a, b)` outside a
-countable set, then `f b - f a ≤ M * (b - a)`. -/
+/-- *Mean value inequality for the lower right Dini derivative.* If {lean}`f` is continuous on
+$`[a, b]` and its lower right Dini derivative is at most {lean}`M` at every point of $`(a, b)`
+outside a countable set, then {lean}`f b - f a ≤ M * (b - a)`. -/
 theorem image_sub_le_mul_sub_of_lowerRightDini_le {f : ℝ → ℝ} {a b M : ℝ} {s : Set ℝ}
     (hab : a ≤ b) (hs : s.Countable) (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ x ∈ Ioo a b, x ∉ s → lowerRightDini f x ≤ (M : EReal)) :
@@ -116,9 +126,9 @@ theorem image_sub_le_mul_sub_of_lowerRightDini_le {f : ℝ → ℝ} {a b M : ℝ
   simp only [Pi.neg_apply] at this
   linarith
 
-/-- **Monotonicity off a countable set.** A function continuous on an order-connected set `D`
-whose upper right Dini derivative is nonnegative at every interior point of `D` outside a
-countable set is monotone on `D` (Bruckner, Chapter XI, Corollary 4.2). -/
+/-- *Monotonicity off a countable set.* A function continuous on an order-connected set {lean}`D`
+whose upper right Dini derivative is nonnegative at every interior point of {lean}`D` outside a
+countable set is monotone on {lean}`D` (Bruckner, Chapter XI, Corollary 4.2). -/
 theorem monotoneOn_of_upperRightDini_nonneg {f : ℝ → ℝ} {D s : Set ℝ} (hD : D.OrdConnected)
     (hs : s.Countable) (hf : ContinuousOn f D)
     (hf' : ∀ x ∈ interior D, x ∉ s → 0 ≤ upperRightDini f x) : MonotoneOn f D := by
@@ -130,9 +140,9 @@ theorem monotoneOn_of_upperRightDini_nonneg {f : ℝ → ℝ} {D s : Set ℝ} (h
       simpa using hf' z (hint hz) hzs
   linarith
 
-/-- **Antitonicity off a countable set.** A function continuous on an order-connected set `D`
-whose lower right Dini derivative is nonpositive at every interior point of `D` outside a
-countable set is antitone on `D`. -/
+/-- *Antitonicity off a countable set.* A function continuous on an order-connected set {lean}`D`
+whose lower right Dini derivative is nonpositive at every interior point of {lean}`D` outside a
+countable set is antitone on {lean}`D`. -/
 theorem antitoneOn_of_lowerRightDini_nonpos {f : ℝ → ℝ} {D s : Set ℝ} (hD : D.OrdConnected)
     (hs : s.Countable) (hf : ContinuousOn f D)
     (hf' : ∀ x ∈ interior D, x ∉ s → lowerRightDini f x ≤ 0) : AntitoneOn f D := by

@@ -17,44 +17,49 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Sobolev.Homogeneous.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smoothed Bessel kernels and the `Hˢ` energy of real fields
+# Smoothed Bessel kernels and the $`H^s` energy of real fields
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure and `s` real. The
-**`Hˢ` energy** of a real square-integrable field `f : E → X`, with values in a real Hilbert space
-`X`, is
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure and $`s` real. The
+*$`H^s` energy* of a real square-integrable field $`f : E \to X`, with values in a real Hilbert
+space $`X`, is
 
-`‖f‖²_{Hˢ} = ∫ (1 + ‖ξ‖²)^s ‖f̂(ξ)‖² dξ`
+$`\|f\|_{H^s}^2 = \int (1 + \|\xi\|^2)^s \|\hat{f}(\xi)\|^2 \, d\xi`
 
-(`TauCeti.besselEnergy`), computed through the complexification of `f` as in
-`TauCeti.Analysis.Sobolev.Homogeneous.Basic`. It is an extended real, infinite when `f ∉ Hˢ`.
-For `s ≥ 0` it is the square of the norm of Mathlib's Bessel-potential space `Hˢ` with symbol
-`(1 + ‖ξ‖²)^{s/2}` (`TauCeti.besselEnergy_eq_ofReal_norm_sq`).
+({forward}`TauCeti.besselEnergy`), computed through the complexification of $`f` as in
+{module}`TauCeti.Analysis.Sobolev.Homogeneous.Basic`. It is an extended real, infinite when
+$`f \notin H^s`. For $`s \ge 0` it is the square of the norm of Mathlib's Bessel-potential space
+$`H^s` with symbol $`(1 + \|\xi\|^2)^{s/2}` ({forward}`TauCeti.besselEnergy_eq_ofReal_norm_sq`).
 
-The weights `(1 + ‖ξ‖²)^s` are approximated from below by the bounded weights `φₙ(ξ)²` with
+The weights $`(1 + \|\xi\|^2)^s` are approximated from below by the bounded weights
+$`\varphi_n(\xi)^2` with
 
-`φₙ(ξ) = (1 + ‖ξ‖²)^{s/2} exp(-‖ξ‖² / (n + 1))`.
+$`\varphi_n(\xi) = (1 + \|\xi\|^2)^{s/2} \exp(-\|\xi\|^2 / (n + 1))`.
 
-Since `φₙ` is a real, even Schwartz function, its inverse Fourier transform is a real, even,
-integrable kernel `kₙ` (`TauCeti.gaussBesselKernel`), and by Plancherel's theorem
-convolution with `kₙ` on `L²` has
+Since $`\varphi_n` is a real, even Schwartz function, its inverse Fourier transform is a real, even,
+integrable kernel $`k_n` ({forward}`TauCeti.gaussBesselKernel`), and by Plancherel's theorem
+convolution with $`k_n` on $`L^2` has
 
-`‖kₙ ⋆ f‖₂² = ∫ φₙ(ξ)² ‖f̂(ξ)‖² dξ`
+$`\|k_n \star f\|_2^2 = \int \varphi_n(\xi)^2 \|\hat{f}(\xi)\|^2 \, d\xi`
 
-(`TauCeti.ofReal_norm_convolutionLp_gaussBesselKernel_sq`). These norms increase with `n`
-and their supremum is `‖f‖²_{Hˢ}`
-(`TauCeti.iSup_ofReal_norm_convolutionLp_gaussBesselKernel_sq`). In particular the energy is lower
-semicontinuous and measurable on `L²` (`TauCeti.lowerSemicontinuous_besselEnergy`,
-`TauCeti.measurable_besselEnergy`). So an estimate for `‖kₙ ⋆ f‖₂`,
-a finite quantity, uniform in `n`, is an estimate in `Hˢ`. This is how `Hˢ` energy estimates
-for evolution equations are derived from `L²` energy equalities, since convolution with an
-integrable kernel preserves weak solutions.
+({forward}`TauCeti.ofReal_norm_convolutionLp_gaussBesselKernel_sq`). These norms increase with $`n`
+and their supremum is $`\|f\|_{H^s}^2`
+({forward}`TauCeti.iSup_ofReal_norm_convolutionLp_gaussBesselKernel_sq`). In particular the energy
+is lower semicontinuous and measurable on $`L^2`
+({forward}`TauCeti.lowerSemicontinuous_besselEnergy`, {forward}`TauCeti.measurable_besselEnergy`).
+So an estimate for $`\|k_n \star f\|_2`, a finite quantity, uniform in $`n`, is an estimate in
+$`H^s`. This is how $`H^s` energy estimates for evolution equations are derived from $`L^2` energy
+equalities, since convolution with an integrable kernel preserves weak solutions.
 
-The file also records the elementary facts about the energies: `‖f‖²_{H⁰} = ‖f‖₂²`, monotonicity
-in `s`, the interpolation inequality `‖f‖⁴_{H^{(s+t)/2}} ≤ ‖f‖²_{Hˢ} ‖f‖²_{Hᵗ}`, and
-`‖f‖²_{H^{s+1}} = ‖f‖²_{Hˢ} + (2π)⁻² ∑ᵢ ‖∂ᵢ f‖²_{Hˢ}` for a field with an `L²` gradient, which
-therefore lies in `H¹` (`TauCeti.besselEnergy_one_ne_top`).
+The file also records the elementary facts about the energies: $`\|f\|_{H^0}^2 = \|f\|_2^2`,
+monotonicity in $`s`, the interpolation inequality
+$`\|f\|_{H^{(s+t)/2}}^4 \le \|f\|_{H^s}^2 \|f\|_{H^t}^2`, and
+$`\|f\|_{H^{s+1}}^2 = \|f\|_{H^s}^2 + (2\pi)^{-2} \sum_i \|\partial_i f\|_{H^s}^2` for a field with
+an $`L^2` gradient, which therefore lies in $`H^1` ({forward}`TauCeti.besselEnergy_one_ne_top`).
 -/
 
 public section
@@ -71,9 +76,10 @@ section Symbol
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-! ### The symbols and the kernels -/
+/-! ## The symbols and the kernels -/
 
-/-- The symbol `φₙ(ξ) = (1 + ‖ξ‖²)^{s/2} exp(-‖ξ‖² / (n + 1))` of the smoothed Bessel kernel. -/
+/-- The symbol $`\varphi_n(\xi) = (1 + \|\xi\|^2)^{s/2} \exp(-\|\xi\|^2 / (n + 1))` of the smoothed
+Bessel kernel. -/
 def gaussBesselSymbol (s : ℝ) (n : ℕ) (ξ : E) : ℝ :=
   (1 + ‖ξ‖ ^ 2) ^ (s / 2) * exp (-(‖ξ‖ ^ 2 / (n + 1)))
 
@@ -91,7 +97,7 @@ theorem gaussBesselSymbol_neg (s : ℝ) (n : ℕ) (ξ : E) :
     gaussBesselSymbol s n (-ξ) = gaussBesselSymbol s n ξ := by
   simp only [gaussBesselSymbol_def, norm_neg]
 
-/-- The squared symbols are at most the weight `(1 + ‖ξ‖²)^s`. -/
+/-- The squared symbols are at most the weight $`(1 + \|\xi\|^2)^s`. -/
 theorem gaussBesselSymbol_sq_le (s : ℝ) (n : ℕ) (ξ : E) :
     gaussBesselSymbol s n ξ ^ 2 ≤ (1 + ‖ξ‖ ^ 2) ^ s := by
   have h₀ : 0 ≤ (1 + ‖ξ‖ ^ 2) ^ (s / 2) := by positivity
@@ -113,14 +119,14 @@ theorem continuous_gaussBesselSymbol (s : ℝ) (n : ℕ) :
   exact (Continuous.rpow_const (f := fun ξ : E ↦ 1 + ‖ξ‖ ^ 2) (by fun_prop)
     fun ξ ↦ Or.inl (by positivity)).mul (by fun_prop)
 
-/-- The symbols increase with `n`. -/
+/-- The symbols increase with $`n`. -/
 theorem monotone_gaussBesselSymbol (s : ℝ) (ξ : E) :
     Monotone fun n : ℕ ↦ gaussBesselSymbol s n ξ := by
   intro m n hmn
   simp only [gaussBesselSymbol_def]
   gcongr
 
-/-- The squared symbols, as extended reals, increase with `n`. -/
+/-- The squared symbols, as extended reals, increase with $`n`. -/
 theorem monotone_ofReal_gaussBesselSymbol_sq (s : ℝ) (ξ : E) :
     Monotone fun n : ℕ ↦ ENNReal.ofReal (gaussBesselSymbol s n ξ ^ 2) := fun m n hmn ↦ by
   dsimp only
@@ -128,7 +134,7 @@ theorem monotone_ofReal_gaussBesselSymbol_sq (s : ℝ) (ξ : E) :
   · exact gaussBesselSymbol_nonneg s m ξ
   · exact monotone_gaussBesselSymbol s ξ hmn
 
-/-- The squared symbols tend to the weight `(1 + ‖ξ‖²)^s`. -/
+/-- The squared symbols tend to the weight $`(1 + \|\xi\|^2)^s`. -/
 theorem tendsto_gaussBesselSymbol_sq (s : ℝ) (ξ : E) :
     Tendsto (fun n : ℕ ↦ gaussBesselSymbol s n ξ ^ 2) atTop (𝓝 ((1 + ‖ξ‖ ^ 2) ^ s)) := by
   have h : Tendsto (fun n : ℕ ↦ ‖ξ‖ ^ 2 / ((n : ℝ) + 1)) atTop (𝓝 0) := by
@@ -150,7 +156,7 @@ private theorem re_inv_add_one_pos (n : ℕ) : 0 < ((((n : ℝ) + 1)⁻¹ : ℝ)
   rw [Complex.ofReal_re]
   positivity
 
-/-- The symbol `φₙ` as a Schwartz function. -/
+/-- The symbol $`\varphi_n` as a Schwartz function. -/
 def gaussBesselSchwartz (s : ℝ) (n : ℕ) : 𝓢(E, ℂ) :=
   SchwartzMap.smulLeftCLM ℂ (fun ξ : E ↦ (((1 + ‖ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ))
     (SchwartzMap.gaussian (re_inv_add_one_pos n))
@@ -168,13 +174,14 @@ theorem gaussBesselSchwartz_apply (s : ℝ) (n : ℕ) (ξ : E) :
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The **smoothed Bessel kernel** `kₙ = 𝓕⁻¹ φₙ`, with
-`φₙ(ξ) = (1 + ‖ξ‖²)^{s/2} exp(-‖ξ‖² / (n + 1))`.
-It is real valued (`TauCeti.ofReal_gaussBesselKernel`). -/
+/-- The *smoothed Bessel kernel* $`k_n = \mathcal{F}^{-1} \varphi_n`, with
+$`\varphi_n(\xi) = (1 + \|\xi\|^2)^{s/2} \exp(-\|\xi\|^2 / (n + 1))`.
+It is real valued ({forward}`TauCeti.ofReal_gaussBesselKernel`). -/
 def gaussBesselKernel (s : ℝ) (n : ℕ) (x : E) : ℝ :=
   ((𝓕⁻ (gaussBesselSchwartz (E := E) s n) : 𝓢(E, ℂ)) x).re
 
-/-- The inverse Fourier transform of `φₙ` equals its Fourier transform, since `φₙ` is even. -/
+/-- The inverse Fourier transform of $`\varphi_n` equals its Fourier transform, since $`\varphi_n`
+is even. -/
 private theorem fourierInv_gaussBesselSchwartz (s : ℝ) (n : ℕ) :
     𝓕⁻ (gaussBesselSchwartz (E := E) s n : E → ℂ) =
       𝓕 (gaussBesselSchwartz (E := E) s n : E → ℂ) := by
@@ -183,7 +190,7 @@ private theorem fourierInv_gaussBesselSchwartz (s : ℝ) (n : ℕ) :
   funext ξ
   rw [gaussBesselSchwartz_apply, gaussBesselSchwartz_apply, gaussBesselSymbol_neg]
 
-/-- The smoothed Bessel kernel is the inverse Fourier transform of `φₙ`, which is real. -/
+/-- The smoothed Bessel kernel is the inverse Fourier transform of $`\varphi_n`, which is real. -/
 theorem ofReal_gaussBesselKernel (s : ℝ) (n : ℕ) (x : E) :
     (gaussBesselKernel s n x : ℂ) = (𝓕⁻ (gaussBesselSchwartz (E := E) s n) : 𝓢(E, ℂ)) x := by
   set φ := gaussBesselSchwartz (E := E) s n
@@ -212,7 +219,7 @@ theorem gaussBesselKernel_neg (s : ℝ) (n : ℕ) (x : E) :
       ← fourierInv_gaussBesselSchwartz]
   simp only [gaussBesselKernel, h]
 
-/-- The Fourier transform of the smoothed Bessel kernel is `φₙ`. -/
+/-- The Fourier transform of the smoothed Bessel kernel is $`\varphi_n`. -/
 theorem fourier_gaussBesselKernel (s : ℝ) (n : ℕ) :
     𝓕 (fun x : E ↦ (gaussBesselKernel s n x : ℂ)) =
       fun ξ : E ↦ (gaussBesselSymbol s n ξ : ℂ) := by
@@ -222,12 +229,13 @@ theorem fourier_gaussBesselKernel (s : ℝ) (n : ℕ) :
   rw [h, ← SchwartzMap.fourier_coe, FourierInvPair.fourier_fourierInv_eq]
   exact funext (gaussBesselSchwartz_apply s n)
 
-/-! ### The `Hˢ` energy of real fields -/
+/-! ### The $`H^s` energy of real fields -/
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
 
-/-- The **`Hˢ` energy** `‖f‖²_{Hˢ} = ∫ (1 + ‖ξ‖²)^s ‖f̂(ξ)‖² dξ` of a real field `f ∈ L²`, computed
-through its complexification. It is infinite when `f ∉ Hˢ`. -/
+/-- The *$`H^s` energy* $`\|f\|_{H^s}^2 = \int (1 + \|\xi\|^2)^s \|\hat{f}(\xi)\|^2 \, d\xi` of a
+real field $`f \in L^2`, computed through its complexification. It is infinite when $`f \notin H^s`.
+-/
 def besselEnergy (s : ℝ) (f : Lp X 2 (volume : Measure E)) : ℝ≥0∞ :=
   ∫⁻ ξ, ENNReal.ofReal ((1 + ‖ξ‖ ^ 2) ^ s) *
     ‖(𝓕 ((WithLp.complexificationOfRealₗᵢ X).compLpₗᵢ 2 volume f) :
@@ -239,7 +247,7 @@ theorem besselEnergy_def (s : ℝ) (f : Lp X 2 (volume : Measure E)) :
         Lp (WithLp 2 (Complexification X)) 2 (volume : Measure E)) ξ‖ₑ ^ 2 :=
   (rfl)
 
-/-- The `H⁰` energy is the squared `L²` norm. -/
+/-- The $`H^0` energy is the squared $`L^2` norm. -/
 @[simp]
 theorem _root_.MeasureTheory.Lp.besselEnergy_zero_left (f : Lp X 2 (volume : Measure E)) :
     besselEnergy 0 f = ‖f‖ₑ ^ 2 := by
@@ -255,7 +263,8 @@ theorem besselEnergy_mono {s t : ℝ} (hst : s ≤ t) (f : Lp X 2 (volume : Meas
   gcongr
   exact le_add_of_nonneg_right (by positivity)
 
-/-- **Plancherel for the smoothed Bessel kernels**: `‖kₙ ⋆ f‖₂² = ∫ φₙ(ξ)² ‖f̂(ξ)‖² dξ`. -/
+/-- *Plancherel for the smoothed Bessel kernels*:
+$`\|k_n \star f\|_2^2 = \int \varphi_n(\xi)^2 \|\hat{f}(\xi)\|^2 \, d\xi`. -/
 theorem ofReal_norm_convolutionLp_gaussBesselKernel_sq (s : ℝ) (n : ℕ)
     (f : Lp X 2 (volume : Measure E)) :
     ENNReal.ofReal
@@ -273,7 +282,7 @@ theorem ofReal_norm_convolutionLp_gaussBesselKernel_sq (s : ℝ) (n : ℕ)
     Real.norm_of_nonneg (gaussBesselSymbol_nonneg s n ξ), ENNReal.ofReal_pow
       (gaussBesselSymbol_nonneg s n ξ)]
 
-/-- The squared norms `‖kₙ ⋆ f‖₂²` are at most the `Hˢ` energy. -/
+/-- The squared norms $`\|k_n \star f\|_2^2` are at most the $`H^s` energy. -/
 theorem ofReal_norm_convolutionLp_gaussBesselKernel_sq_le (s : ℝ) (n : ℕ)
     (f : Lp X 2 (volume : Measure E)) :
     ENNReal.ofReal
@@ -282,7 +291,7 @@ theorem ofReal_norm_convolutionLp_gaussBesselKernel_sq_le (s : ℝ) (n : ℕ)
   rw [ofReal_norm_convolutionLp_gaussBesselKernel_sq]
   exact lintegral_mono fun ξ ↦ by gcongr; exact gaussBesselSymbol_sq_le s n ξ
 
-/-- The squared norms `‖kₙ ⋆ f‖₂²` increase with `n`. -/
+/-- The squared norms $`\|k_n \star f\|_2^2` increase with $`n`. -/
 theorem monotone_ofReal_norm_convolutionLp_gaussBesselKernel_sq (s : ℝ)
     (f : Lp X 2 (volume : Measure E)) :
     Monotone fun n : ℕ ↦ ENNReal.ofReal
@@ -291,7 +300,7 @@ theorem monotone_ofReal_norm_convolutionLp_gaussBesselKernel_sq (s : ℝ)
   simp only [ofReal_norm_convolutionLp_gaussBesselKernel_sq]
   exact lintegral_mono fun ξ ↦ mul_le_mul_left (monotone_ofReal_gaussBesselSymbol_sq s ξ hmn) _
 
-/-- **The `Hˢ` energy is the supremum of the squared norms `‖kₙ ⋆ f‖₂²`.** -/
+/-- *The $`H^s` energy is the supremum of the squared norms $`\|k_n \star f\|_2^2`.* -/
 theorem iSup_ofReal_norm_convolutionLp_gaussBesselKernel_sq (s : ℝ)
     (f : Lp X 2 (volume : Measure E)) :
     ⨆ n : ℕ, ENNReal.ofReal
@@ -307,8 +316,8 @@ theorem iSup_ofReal_norm_convolutionLp_gaussBesselKernel_sq (s : ℝ)
   exact tendsto_nhds_unique (tendsto_atTop_iSup (monotone_ofReal_gaussBesselSymbol_sq s ξ))
     ((ENNReal.continuous_ofReal.tendsto _).comp (tendsto_gaussBesselSymbol_sq s ξ))
 
-/-- The `Hˢ` energy is lower semicontinuous on `L²`, as the supremum of the continuous functions
-`f ↦ ‖kₙ ⋆ f‖₂²`. -/
+/-- The $`H^s` energy is lower semicontinuous on $`L^2`, as the supremum of the continuous functions
+$`f \mapsto \|k_n \star f\|_2^2`. -/
 theorem lowerSemicontinuous_besselEnergy (s : ℝ) :
     LowerSemicontinuous (besselEnergy (E := E) (X := X) s) := by
   have h : besselEnergy (E := E) (X := X) s = fun f ↦ ⨆ n : ℕ, ENNReal.ofReal
@@ -318,14 +327,14 @@ theorem lowerSemicontinuous_besselEnergy (s : ℝ) :
   exact lowerSemicontinuous_iSup fun n ↦ (ENNReal.continuous_ofReal.comp
     ((continuous_norm.comp (convolutionLp _ _ _).continuous).pow 2)).lowerSemicontinuous
 
-/-- The `Hˢ` energy is measurable for every Borel measurable structure on `L²`, so it composes
+/-- The $`H^s` energy is measurable for every Borel measurable structure on $`L^2`, so it composes
 with measurable families of fields, such as solutions of evolution equations. -/
 theorem measurable_besselEnergy [MeasurableSpace (Lp X 2 (volume : Measure E))]
     [OpensMeasurableSpace (Lp X 2 (volume : Measure E))] (s : ℝ) :
     Measurable (besselEnergy (E := E) (X := X) s) :=
   (lowerSemicontinuous_besselEnergy s).measurable
 
-/-- The `Hˢ` energy of the zero field vanishes, for every `s`. -/
+/-- The $`H^s` energy of the zero field vanishes, for every {lean}`s`. -/
 @[simp]
 theorem besselEnergy_zero_right (s : ℝ) : besselEnergy s (0 : Lp X 2 (volume : Measure E)) = 0 := by
   rw [← iSup_ofReal_norm_convolutionLp_gaussBesselKernel_sq]
@@ -333,8 +342,9 @@ theorem besselEnergy_zero_right (s : ℝ) : besselEnergy s (0 : Lp X 2 (volume :
 
 /-! ### The energies along the Sobolev scale -/
 
-/-- The partial derivatives of a real field with an `L²` gradient on the Fourier side:
-`∑ᵢ ‖(∂ᵢ f)^(ξ)‖² = (2π‖ξ‖)² ‖f̂(ξ)‖²` for an orthonormal basis `(bᵢ)`, with `∂ᵢ f = D bᵢ`. -/
+/-- The partial derivatives of a real field with an $`L^2` gradient on the Fourier side:
+$`\sum_i \|\widehat{\partial_i f}(\xi)\|^2 = (2\pi\|\xi\|)^2 \|\hat{f}(\xi)\|^2` for an orthonormal
+basis $`(b_i)`, with $`\partial_i f = D(b_i)`. -/
 private theorem sum_enorm_fourier_compLpₗᵢ_complexificationOfRealₗᵢ_apply_sq_ae_eq {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) {f : Lp X 2 (volume : Measure E)}
     {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)} (hD : HasWeakFDerivOn volume ⊤ f D) :
@@ -348,8 +358,9 @@ private theorem sum_enorm_fourier_compLpₗᵢ_complexificationOfRealₗᵢ_appl
   exact Lp.sum_enorm_fourier_apply_sq_ae_eq b _ fun i ↦
     hD.lineDerivOp_toTemperedDistribution_complexificationOfRealLpₗᵢ (b i)
 
-/-- **One derivative more.** For a real field with an `L²` gradient `D` and an orthonormal basis
-`(bᵢ)`, `‖f‖²_{H^{s+1}} = ‖f‖²_{Hˢ} + (2π)⁻² ∑ᵢ ‖∂ᵢ f‖²_{Hˢ}`, with `∂ᵢ f = D bᵢ`. -/
+/-- *One derivative more.* For a real field with an $`L^2` gradient {lean}`D` and an orthonormal
+basis $`(b_i)`, $`\|f\|_{H^{s+1}}^2 = \|f\|_{H^s}^2 + (2\pi)^{-2} \sum_i \|\partial_i f\|_{H^s}^2`,
+with $`\partial_i f = D(b_i)`. -/
 theorem besselEnergy_add_one {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (s : ℝ)
     {f : Lp X 2 (volume : Measure E)} {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)}
     (hD : HasWeakFDerivOn volume ⊤ f D) :
@@ -373,8 +384,8 @@ theorem besselEnergy_add_one {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 
   congr 2
   field_simp
 
-/-- A real field with an `L²` gradient lies in `H¹`: its `H¹` energy
-`‖f‖₂² + (2π)⁻² ∑ᵢ ‖∂ᵢ f‖₂²` is finite. -/
+/-- A real field with an $`L^2` gradient lies in $`H^1`: its $`H^1` energy
+$`\|f\|_2^2 + (2\pi)^{-2} \sum_i \|\partial_i f\|_2^2` is finite. -/
 theorem besselEnergy_one_ne_top {f : Lp X 2 (volume : Measure E)}
     {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)} (hD : HasWeakFDerivOn volume ⊤ f D) :
     besselEnergy 1 f ≠ ∞ := by
@@ -384,7 +395,7 @@ theorem besselEnergy_one_ne_top {f : Lp X 2 (volume : Measure E)}
   exact ENNReal.add_ne_top.2 ⟨ENNReal.pow_ne_top eNorm_ne_top, ENNReal.mul_ne_top
     ENNReal.ofReal_ne_top (ENNReal.sum_ne_top.2 fun _ _ ↦ ENNReal.pow_ne_top eNorm_ne_top)⟩
 
-/-- **Interpolation.** `‖f‖⁴_{H^{(s+t)/2}} ≤ ‖f‖²_{Hˢ} ‖f‖²_{Hᵗ}`, by the Cauchy–Schwarz
+/-- *Interpolation.* $`\|f\|_{H^{(s+t)/2}}^4 \le \|f\|_{H^s}^2 \|f\|_{H^t}^2`, by the Cauchy–Schwarz
 inequality on the Fourier side. -/
 theorem besselEnergy_midpoint_sq_le (s t : ℝ) (f : Lp X 2 (volume : Measure E)) :
     besselEnergy ((s + t) / 2) f ^ 2 ≤ besselEnergy s f * besselEnergy t f := by
@@ -419,10 +430,10 @@ theorem besselEnergy_midpoint_sq_le (s t : ℝ) (f : Lp X 2 (volume : Measure E)
         pow_le_pow_left₀ (by positivity) h 2
     _ = besselEnergy s f * besselEnergy t f := by rw [mul_pow, hsq, hsq]
 
-/-! ### Mathlib's `Hˢ` -/
+/-! ### Mathlib's $`H^s` -/
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- `(2π‖ξ‖)^{2s} ≤ (2π)^{2s} (1 + ‖ξ‖²)^s` for `s ≥ 0`. -/
+/-- $`(2\pi\|\xi\|)^{2s} \le (2\pi)^{2s} (1 + \|\xi\|^2)^s` for $`s \ge 0`. -/
 private theorem two_pi_mul_norm_rpow_sq_le {s : ℝ} (hs : 0 ≤ s) (ξ : E) :
     ((2 * π * ‖ξ‖) ^ s) ^ 2 ≤ ((2 * π) ^ s) ^ 2 * (1 + ‖ξ‖ ^ 2) ^ s := by
   rw [mul_rpow (by positivity) (norm_nonneg _), mul_pow]
@@ -432,7 +443,7 @@ private theorem two_pi_mul_norm_rpow_sq_le {s : ℝ} (hs : 0 ≤ s) (ξ : E) :
         norm_cast
     _ ≤ (1 + ‖ξ‖ ^ 2) ^ s := rpow_le_rpow (by positivity) (by linarith) hs
 
-/-- For `s ≥ 0`, the `Hˢ` energy of a real field is the squared norm of its complexification in
+/-- For $`s \ge 0`, the $`H^s` energy of a real field is the squared norm of its complexification in
 Mathlib's Bessel-potential space. -/
 theorem besselEnergy_eq_ofReal_norm_sq {s : ℝ} (hs : 0 ≤ s) {f : Lp X 2 (volume : Measure E)}
     (hf : TemperedDistribution.MemSobolev s 2
@@ -442,8 +453,8 @@ theorem besselEnergy_eq_ofReal_norm_sq {s : ℝ} (hs : 0 ≤ s) {f : Lp X 2 (vol
     besselEnergy s f = ENNReal.ofReal (‖hf.toBesselPotentialSpace‖ ^ 2) :=
   (hf.ofReal_norm_toBesselPotentialSpace_sq hs).symm
 
-/-- **`Hˢ` and the energy.** For `s ≥ 0`, a real field `f ∈ L²` lies in `Hˢ`, that is, its
-complexification does, if and only if its `Hˢ` energy is finite. -/
+/-- *$`H^s` and the energy.* For $`s \ge 0`, a real field $`f \in L^2` lies in $`H^s`, that is, its
+complexification does, if and only if its $`H^s` energy is finite. -/
 theorem besselEnergy_ne_top_iff_memSobolev {s : ℝ} (hs : 0 ≤ s)
     (f : Lp X 2 (volume : Measure E)) :
     besselEnergy s f ≠ ∞ ↔ TemperedDistribution.MemSobolev s 2

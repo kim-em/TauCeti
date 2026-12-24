@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 
+set_option doc.verso true
+
 /-!
 # Separation in fibers of powers
 
-For `n > 0`, distinct points of `ℝ` or `ℂ` (more generally of an `RCLike` field) with the same
-`n`-th power are separated by at least their norm divided by `n`. In particular the power
-equation has at most one solution near a given nonzero solution on this scale.
+For $`n > 0`, distinct points of $`\mathbb{R}` or $`\mathbb{C}` (more generally of an {name}`RCLike`
+field) with the same $`n`-th power are separated by at least their norm divided by $`n`. In
+particular the power equation has at most one solution near a given nonzero solution on this scale.
 
-The argument uses that a nontrivial `n`-th root of unity `u` has powers summing to zero while
-each `u ^ j` is within `j * ‖u - 1‖` of one, so that `n = ‖(n : 𝕜)‖ ≤ n ^ 2 * ‖u - 1‖`. The
-identity `‖(n : 𝕜)‖ = n` is where the archimedean `RCLike` structure is used; it fails for
-non-archimedean normed fields such as `ℚ_[p]`.
+The argument uses that a nontrivial $`n`-th root of unity $`u` has powers summing to zero while each
+$`u^j` is within $`j \cdot \|u - 1\|` of one, so that
+$`n = \|(n : \mathbb{k})\| \le n^2 \cdot \|u - 1\|`. The identity $`\|(n : \mathbb{k})\| = n` is
+where the archimedean {name}`RCLike` structure is used; it fails for non-archimedean normed fields
+such as $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- Two elements of an `RCLike` field with the same `n`-th power coincide if their distance is
-less than `‖w‖ / n`. -/
+/-- Two elements of an {name}`RCLike` field with the same {lean}`n`-th power coincide if their
+distance is less than $`\|w\| / n`. -/
 theorem eq_of_pow_eq_pow_of_norm_sub_lt {z w : 𝕜} {n : ℕ} (hpow : z ^ n = w ^ n)
     (hclose : ‖z - w‖ < ‖w‖ / n) : z = w := by
   have hpos := (norm_nonneg _).trans_lt hclose

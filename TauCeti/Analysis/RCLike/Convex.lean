@@ -7,18 +7,24 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convexity of half-planes in an `RCLike` field
+# Convexity of half-planes in an {name}`RCLike` field
 
-The open half-planes `{z | r < im z}` and `{z | im z < r}` of an `RCLike` field are convex over
-`ℝ`. These are the `RCLike` counterparts of Mathlib's `Complex.convex_halfSpace_im_gt` and
-`Complex.convex_halfSpace_im_lt`; over `ℝ`, where `im = 0`, each is either empty or everything.
+The open half-planes $`\{z \mid r < \operatorname{im}(z)\}` and
+$`\{z \mid \operatorname{im}(z) < r\}` of an {name}`RCLike` field are convex over $`\mathbb{R}`.
+These are the {name}`RCLike` counterparts of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.Convex")}`Complex.convex_halfSpace_im_gt` and
+{name (scope := "Mathlib.Analysis.Complex.Convex")}`Complex.convex_halfSpace_im_lt`; over
+$`\mathbb{R}`, where $`\operatorname{im} = 0`, each is either empty or everything.
 
 ## Main results
 
-* `RCLike.convex_halfSpace_im_gt`, `RCLike.convex_halfSpace_im_lt`: the open half-planes above
-  and below a horizontal line are convex.
+* {forward}`RCLike.convex_halfSpace_im_gt`, {forward}`RCLike.convex_halfSpace_im_lt`: the open
+  half-planes above and below a horizontal line are convex.
 -/
 
 public section

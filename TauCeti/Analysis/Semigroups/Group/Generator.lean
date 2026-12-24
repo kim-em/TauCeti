@@ -11,50 +11,53 @@ public import TauCeti.Analysis.Semigroups.BoundedGenerator.Basic
 import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Operator.Exponential
 import TauCeti.Analysis.Semigroups.Generator.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator of a strongly continuous group
 
-The generator of a C₀-group `U` is the generator of its forward semigroup. What is new on a
-group is that the difference quotient converges from *both* sides: the time-reversed group
-`U.reflect` has the same generator domain and the negated generator
-(`TauCeti.Semigroups.StronglyContinuousGroup.reflect_generator`), and combining the two
-one-sided limits upgrades the right derivative of an orbit to a genuine two-sided derivative on
-all of `ℝ`. So for `x ∈ D(A)` the orbit `u (t) = U t x` is a classical solution of `u' = A u`
-on the whole line, not just on `[0, ∞)`.
+The generator of a C₀-group $`U` is the generator of its forward semigroup. What is new on a group
+is that the difference quotient converges from _both_ sides: the time-reversed group
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.reflect` of $`U` has the same generator domain and
+the negated generator ({forward}`TauCeti.Semigroups.StronglyContinuousGroup.reflect_generator`), and
+combining the two one-sided limits upgrades the right derivative of an orbit to a genuine two-sided
+derivative on all of $`\mathbb{R}`. So for $`x \in D(A)` the orbit $`u(t) = U(t)x` is a classical
+solution of $`u' = A u` on the whole line, not just on $`[0, \infty)`.
 
-Because a semigroup is determined by its generator, so is a group: the generator fixes the
-forward half directly and the backward half through `U.reflect`.
+Because a semigroup is determined by its generator, so is a group: the generator fixes the forward
+half directly and the backward half through
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.reflect` of $`U`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.reflect_generator`: the generator of the
-  time-reversed group is `-A`, on the same domain.
-* `TauCeti.Semigroups.StronglyContinuousGroup.hasDerivAt`: for `x ∈ D(A)` the orbit
-  `t ↦ U t x` is differentiable at every real time, with derivative `U t (A x)`.
-* `TauCeti.Semigroups.StronglyContinuousGroup.map_mem_domain` and
-  `TauCeti.Semigroups.StronglyContinuousGroup.generator_map`: `D(A)` is invariant under the
-  whole group and `A` commutes with it.
-* `TauCeti.Semigroups.StronglyContinuousGroup.eq_of_generator_eq`: a C₀-group is determined by
-  its generator.
-* `TauCeti.Semigroups.StronglyContinuousGroup.ofBounded`: the C₀-group `t ↦ exp (t • A)` of a
-  bounded operator, with generator `A`; every C₀-group whose generator is `A` on all of `X` is of
-  this form.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.reflect_generator`: the generator of the
+  time-reversed group is $`-A`, on the same domain.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.hasDerivAt`: for $`x \in D(A)` the orbit
+  $`t \mapsto U t x` is differentiable at every real time, with derivative $`U(t)(A x)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.map_mem_domain` and
+  {forward}`TauCeti.Semigroups.StronglyContinuousGroup.generator_map`: $`D(A)` is invariant under
+  the whole group and $`A` commutes with it.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.eq_of_generator_eq`: a C₀-group is determined
+  by its generator.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.ofBounded`: the C₀-group
+  $`t \mapsto \exp (t \cdot A)` of a bounded operator, with generator $`A`; every C₀-group whose
+  generator is $`A` on all of $`X` is of this form.
 
 ## Provenance
 
-The bounded-commutant theorem added here is adapted from
-[`ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Commutant.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Commutant.lean)
-in the AIQ-Kitware DKPS formalization (copyright (c) 2026 Kitware, Inc.;
-authors Jon Crall and Claude Opus 5; Apache-2.0). Its delegation to the forward
-semigroup follows the approach of
-[`ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/SemigroupBridge.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/SemigroupBridge.lean).
+The bounded-commutant theorem added here is adapted from the
+[one-parameter unitary group commutant file](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Commutant.lean)
+in the AIQ-Kitware DKPS formalization (copyright (c) 2026 Kitware, Inc.; authors Jon Crall and
+Claude Opus 5; Apache-2.0). Its delegation to the forward semigroup follows the approach of its
+[one-parameter unitary group semigroup bridge file](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/SemigroupBridge.lean).
 The present proof uses TauCeti's canonical group and semigroup generator APIs.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section II.3.11;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section II.3.11;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Section 1.6.
 -/
 
@@ -71,13 +74,13 @@ namespace StronglyContinuousGroup
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The domain `D(A)` of the generator of a C₀-group: the generator domain of its forward
+/-- The domain $`D(A)` of the generator of a C₀-group: the generator domain of its forward
 semigroup. -/
 def domain (U : StronglyContinuousGroup X) : Submodule ℝ X := U.toSemigroup.domain
 
 /-- The infinitesimal generator of a C₀-group, as an unbounded operator: the generator of its
 forward semigroup. The two-sided law makes the defining limit two-sided as well
-(`TauCeti.Semigroups.StronglyContinuousGroup.hasDerivAt`). -/
+({forward}`TauCeti.Semigroups.StronglyContinuousGroup.hasDerivAt`). -/
 def generator (U : StronglyContinuousGroup X) : X →ₗ.[ℝ] X := U.toSemigroup.generator
 
 theorem domain_def (U : StronglyContinuousGroup X) : U.domain = U.toSemigroup.domain := (rfl)
@@ -98,23 +101,23 @@ private theorem genQuot_eventuallyEq (U : StronglyContinuousGroup X) (x : X) :
   filter_upwards [self_mem_nhdsWithin] with t ht
   rw [U.toSemigroup_realOperator_of_nonneg (le_of_lt ht)]
 
-/-- A vector lies in the generator domain iff its difference quotient `(U t x - x)/t` converges
-as `t → 0⁺`. -/
+/-- A vector lies in the generator domain iff its difference quotient $`(U(t)x - x)/t` converges
+as $`t \to 0^+`. -/
 theorem mem_domain_iff_tendsto (U : StronglyContinuousGroup X) (x : X) :
     x ∈ U.domain ↔ ∃ y, Tendsto (fun t : ℝ => (1 / t) • (U t x - x))
       (𝓝[>] (0 : ℝ)) (𝓝 y) := by
   rw [domain_def, U.toSemigroup.mem_domain_iff_tendsto]
   exact exists_congr fun y => tendsto_congr' (U.genQuot_eventuallyEq x)
 
-/-- Characteristic property of the generator: for `x ∈ D(A)` the difference quotient converges
-to `A x` as `t → 0⁺`. -/
+/-- Characteristic property of the generator: for $`x \in D(A)` the difference quotient converges
+to $`A x` as $`t \to 0^+`. -/
 theorem generator_tendsto (U : StronglyContinuousGroup X) (x : U.domain) :
     Tendsto (fun t : ℝ => (1 / t) • (U t (x : X) - (x : X))) (𝓝[>] (0 : ℝ))
       (𝓝 (U.generator ⟨(x : X), by rw [U.generator_domain]; exact x.property⟩)) :=
   (tendsto_congr' (U.genQuot_eventuallyEq (x : X))).mp (U.toSemigroup.generator_tendsto x)
 
-/-- Eliminator for the generator: if the difference quotient of an `x ∈ D(A)` converges to `y`,
-then `A x = y`. -/
+/-- Eliminator for the generator: if the difference quotient of an $`x \in D(A)` converges to
+{lean}`y`, then $`A x = y`. -/
 theorem generator_eq_of_tendsto (U : StronglyContinuousGroup X) {x : X} (hx : x ∈ U.domain)
     {y : X} (h : Tendsto (fun t : ℝ => (1 / t) • (U t x - x)) (𝓝[>] (0 : ℝ)) (𝓝 y)) :
     U.generator ⟨x, by rw [U.generator_domain]; exact hx⟩ = y :=
@@ -130,8 +133,8 @@ theorem generator_commute_of_commute (U : StronglyContinuousGroup X) (T : X →L
   exact U.toSemigroup.generator_commute_of_commute T
     (fun s y => by simpa only [U.toSemigroup_apply] using hT (s : ℝ) y) x
 
-/-- The difference quotient based at `U r x` is `U r` applied to the difference quotient based
-at `x`. -/
+/-- The difference quotient based at $`U(r)x` is $`U(r)` applied to the difference quotient based
+at {lean}`x`. -/
 private theorem tendsto_genQuot_map (U : StronglyContinuousGroup X) (r : ℝ) {x y : X}
     (h : Tendsto (fun t : ℝ => (1 / t) • (U t x - x)) (𝓝[>] (0 : ℝ)) (𝓝 y)) :
     Tendsto (fun t : ℝ => (1 / t) • (U t (U r x) - U r x))
@@ -141,14 +144,14 @@ private theorem tendsto_genQuot_map (U : StronglyContinuousGroup X) (r : ℝ) {x
       (fun s w => by rw [U.toSemigroup_apply, U.map_comm])
       ((tendsto_congr' (U.genQuot_eventuallyEq x)).mpr h))
 
-/-- **The generator domain is invariant under the whole group**, at negative times as well as
+/-- *The generator domain is invariant under the whole group*, at negative times as well as
 positive ones. -/
 theorem map_mem_domain (U : StronglyContinuousGroup X) (x : U.domain) (t : ℝ) :
     U t (x : X) ∈ U.domain := by
   obtain ⟨y, hy⟩ := (U.mem_domain_iff_tendsto (x : X)).mp x.property
   exact (U.mem_domain_iff_tendsto _).mpr ⟨U t y, U.tendsto_genQuot_map t hy⟩
 
-/-- **The generator commutes with the group.** -/
+/-- *The generator commutes with the group.* -/
 theorem generator_map (U : StronglyContinuousGroup X) (x : U.domain) (t : ℝ) :
     U.generator ⟨U t (x : X), by
       rw [U.generator_domain]; exact U.map_mem_domain x t⟩
@@ -156,7 +159,7 @@ theorem generator_map (U : StronglyContinuousGroup X) (x : U.domain) (t : ℝ) :
   U.generator_eq_of_tendsto (U.map_mem_domain x t)
     (U.tendsto_genQuot_map t (U.generator_tendsto x))
 
-/-- The positive-time difference quotient at `0` extracted from a two-sided derivative of an
+/-- The positive-time difference quotient at $`0` extracted from a two-sided derivative of an
 orbit. -/
 theorem tendsto_of_hasDerivAt_zero (U : StronglyContinuousGroup X) {y c : X}
     (h : HasDerivAt (fun s : ℝ => U s y) c 0) :
@@ -166,12 +169,12 @@ theorem tendsto_of_hasDerivAt_zero (U : StronglyContinuousGroup X) {y c : X}
   refine (h.mono_left hmono).congr fun t => ?_
   rw [slope_def_module, sub_zero, U.map_zero_apply, one_div]
 
-/-- A vector whose orbit is differentiable at `0` belongs to the generator domain. -/
+/-- A vector whose orbit is differentiable at $`0` belongs to the generator domain. -/
 theorem mem_domain_of_hasDerivAt_zero (U : StronglyContinuousGroup X) {x y : X}
     (h : HasDerivAt (fun t : ℝ => U t x) y 0) : x ∈ U.domain :=
   (U.mem_domain_iff_tendsto x).mpr ⟨y, U.tendsto_of_hasDerivAt_zero h⟩
 
-/-- The generator value is the derivative at `0` of the orbit. -/
+/-- The generator value is the derivative at $`0` of the orbit. -/
 theorem generator_eq_of_hasDerivAt_zero (U : StronglyContinuousGroup X) {x y : X}
     (h : HasDerivAt (fun t : ℝ => U t x) y 0) :
     U.generator ⟨x, by rw [U.generator_domain]; exact U.mem_domain_of_hasDerivAt_zero h⟩ = y :=
@@ -182,8 +185,8 @@ variable [CompleteSpace X]
 
 /-! ## Time reversal -/
 
-/-- The difference quotient of the time-reversed group converges to the negative of the limit
-for `U`: on positive times the two quotients differ by the operator `U (-t)` and a sign, while the
+/-- The difference quotient of the time-reversed group converges to the negative of the limit for
+{lean}`U`: on positive times the two quotients differ by the operator $`U(-t)` and a sign, while the
 operator converges strongly to the identity. -/
 private theorem tendsto_reflect_genQuot (U : StronglyContinuousGroup X) {x y : X}
     (h : Tendsto (fun t : ℝ => (1 / t) • (U t x - x)) (𝓝[>] (0 : ℝ)) (𝓝 y)) :
@@ -197,7 +200,7 @@ private theorem tendsto_reflect_genQuot (U : StronglyContinuousGroup X) {x y : X
   rw [reflect_apply, map_neg, ContinuousLinearMap.map_smul, map_sub,
     U.map_neg_apply_map_apply, ← smul_neg, neg_sub]
 
-/-- **The generator domain is invariant under time reversal.** -/
+/-- *The generator domain is invariant under time reversal.* -/
 @[simp]
 theorem reflect_domain (U : StronglyContinuousGroup X) : U.reflect.domain = U.domain := by
   have key : ∀ V : StronglyContinuousGroup X, ∀ x ∈ V.domain, x ∈ V.reflect.domain := by
@@ -211,7 +214,7 @@ theorem reflect_domain (U : StronglyContinuousGroup X) : U.reflect.domain = U.do
   · intro x hx
     exact key U x hx
 
-/-- **The generator of the time-reversed group is the negative of the generator**, on the same
+/-- *The generator of the time-reversed group is the negative of the generator*, on the same
 domain. This is the two-sided statement that makes the backward half of a C₀-group accessible
 to the semigroup API. -/
 @[simp]
@@ -229,7 +232,7 @@ theorem reflect_generator (U : StronglyContinuousGroup X) :
 
 /-- For a domain vector the difference quotient converges from the left as well, to the same
 limit: the left quotient is minus the reversed group's right quotient, which converges to
-`-A x`. -/
+$`-A x`. -/
 theorem generator_tendsto_nhdsLT (U : StronglyContinuousGroup X) (x : U.domain) :
     Tendsto (fun t : ℝ => (1 / t) • (U t (x : X) - (x : X))) (𝓝[<] (0 : ℝ))
       (𝓝 (U.generator ⟨(x : X), by rw [U.generator_domain]; exact x.property⟩)) := by
@@ -244,7 +247,7 @@ theorem generator_tendsto_nhdsLT (U : StronglyContinuousGroup X) (x : U.domain) 
   simp only [Function.comp_apply, reflect_apply, neg_neg]
   rw [one_div, one_div, inv_neg, neg_smul, neg_neg]
 
-/-- **The orbit of a domain vector is two-sidedly differentiable at `0`.** -/
+/-- *The orbit of a domain vector is two-sidedly differentiable at $`0`.* -/
 theorem hasDerivAt_zero (U : StronglyContinuousGroup X) (x : U.domain) :
     HasDerivAt (fun t : ℝ => U t (x : X))
       (U.generator ⟨(x : X), by rw [U.generator_domain]; exact x.property⟩) 0 := by
@@ -256,8 +259,8 @@ theorem hasDerivAt_zero (U : StronglyContinuousGroup X) (x : U.domain) :
   rw [hslope, ← nhdsLT_sup_nhdsGT, tendsto_sup]
   exact ⟨U.generator_tendsto_nhdsLT x, U.generator_tendsto x⟩
 
-/-- **The abstract Cauchy problem on the whole line.** For `x ∈ D(A)` the orbit `t ↦ U t x` is
-differentiable at every real time, with derivative `U t (A x)`. -/
+/-- *The abstract Cauchy problem on the whole line.* For $`x \in D(A)` the orbit $`t \mapsto U t x`
+is differentiable at every real time, with derivative $`U(t)(A x)`. -/
 theorem hasDerivAt (U : StronglyContinuousGroup X) (x : U.domain) (t : ℝ) :
     HasDerivAt (fun s : ℝ => U s (x : X))
       (U t (U.generator ⟨(x : X), by rw [U.generator_domain]; exact x.property⟩)) t := by
@@ -276,9 +279,9 @@ theorem hasDerivAt (U : StronglyContinuousGroup X) (x : U.domain) (t : ℝ) :
 
 /-! ## Uniqueness -/
 
-/-- **A C₀-group is determined by its generator.** The generator fixes the forward semigroup by
+/-- *A C₀-group is determined by its generator.* The generator fixes the forward semigroup by
 uniqueness for semigroups, and it fixes the backward half through the reversed group, whose
-generator is `-A`. -/
+generator is $`-A`. -/
 theorem eq_of_generator_eq {U V : StronglyContinuousGroup X} (h : U.generator = V.generator) :
     U = V := by
   have hfwd : U.toSemigroup = V.toSemigroup :=
@@ -296,16 +299,16 @@ theorem eq_of_generator_eq {U V : StronglyContinuousGroup X} (h : U.generator = 
     simpa only [U.reflect_toSemigroup_realOperator_of_nonneg hnt,
       V.reflect_toSemigroup_realOperator_of_nonneg hnt, neg_neg] using hst
 
-/-- Injectivity form of `TauCeti.Semigroups.StronglyContinuousGroup.eq_of_generator_eq`. -/
+/-- Injectivity form of {name}`TauCeti.Semigroups.StronglyContinuousGroup.eq_of_generator_eq`. -/
 theorem generator_injective :
     Function.Injective (generator : StronglyContinuousGroup X → X →ₗ.[ℝ] X) :=
   fun _ _ h => eq_of_generator_eq h
 
 /-! ## The group generated by a bounded operator -/
 
-/-- The uniformly continuous C₀-group `U(t) = exp (t • A)` of a bounded operator `A`. Unlike the
-semigroup `TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded`, this runs in both time
-directions: `exp (-t • A)` inverts `exp (t • A)`. -/
+/-- The uniformly continuous C₀-group $`U(t) = \exp (t \cdot A)` of a bounded operator {lean}`A`.
+Unlike the semigroup {name}`TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded`, this runs in
+both time directions: $`\exp (-t \cdot A)` inverts $`\exp (t \cdot A)`. -/
 def ofBounded (A : X →L[ℝ] X) : StronglyContinuousGroup X where
   toFun t := exp (t • A)
   map_zero' := by rw [zero_smul, exp_zero, ContinuousLinearMap.one_def]
@@ -314,50 +317,52 @@ def ofBounded (A : X →L[ℝ] X) : StronglyContinuousGroup X where
   continuousAt_zero' x :=
     (((differentiable_exp_smul_const ℝ A).continuous).clm_apply continuous_const).continuousAt
 
-/-- The operator of `ofBounded A` at time `t` is `exp (t • A)`. -/
+/-- The operator of {lean}`ofBounded A` at time {lean}`t` is {lean}`exp (t • A)`. -/
 @[simp]
 theorem ofBounded_apply (A : X →L[ℝ] X) (t : ℝ) : ofBounded A t = exp (t • A) := by
   rw [ofBounded]
   rfl
 
-/-- The group of the zero operator is the identity group: `ofBounded 0 t = 1`. Not `@[simp]`,
-since `simp` already proves it from `ofBounded_apply`. -/
+/-- The group of the zero operator is the identity group: {lean}`ofBounded (0 : X →L[ℝ] X) t = 1`.
+Not {attr}`@[simp]`, since {tactic}`simp` already proves it from {name}`ofBounded_apply`. -/
 theorem ofBounded_zero_apply (t : ℝ) : ofBounded (0 : X →L[ℝ] X) t = 1 := by
   rw [ofBounded_apply, smul_zero, exp_zero]
 
-/-- The forward semigroup of `ofBounded A` is the bounded-generator semigroup of `A`. -/
+/-- The forward semigroup of {lean}`ofBounded A` is the bounded-generator semigroup of {lean}`A`. -/
 @[simp]
 theorem ofBounded_toSemigroup (A : X →L[ℝ] X) :
     (ofBounded A).toSemigroup = StronglyContinuousSemigroup.ofBounded A := by
   ext t
   rw [toSemigroup_apply, ofBounded_apply, StronglyContinuousSemigroup.ofBounded_apply]
 
-/-- Time reversal of `ofBounded A` is the group of `-A`. -/
+/-- Time reversal of {lean}`ofBounded A` is the group of $`-A`. -/
 @[simp]
 theorem ofBounded_reflect (A : X →L[ℝ] X) : (ofBounded A).reflect = ofBounded (-A) := by
   ext t
   rw [reflect_apply, ofBounded_apply, ofBounded_apply, neg_smul, smul_neg]
 
-/-- The generator domain of `ofBounded A` is the whole space. -/
+/-- The generator domain of {lean}`ofBounded A` is the whole space. -/
 @[simp]
 theorem ofBounded_domain_eq_top (A : X →L[ℝ] X) : (ofBounded A).domain = ⊤ := by
   rw [domain_def, ofBounded_toSemigroup, StronglyContinuousSemigroup.ofBounded_domain_eq_top]
 
-/-- The generator of `ofBounded A` is `A` itself, viewed as a total unbounded operator. -/
+/-- The generator of {lean}`ofBounded A` is {lean}`A` itself, viewed as a total unbounded operator.
+-/
 @[simp]
 theorem ofBounded_generator (A : X →L[ℝ] X) :
     (ofBounded A).generator = (A : X →ₗ[ℝ] X).toPMap ⊤ := by
   rw [generator_def, ofBounded_toSemigroup, StronglyContinuousSemigroup.ofBounded_generator]
 
-/-- `ofBounded A` has the two-sided growth bound `(‖A‖, 1)`: `‖exp (t • A)‖ ≤ e^{‖A‖ |t|}`. -/
+/-- {lean}`ofBounded A` has the two-sided growth bound $`(\|A\|, 1)`:
+$`\|\exp (t \cdot A)\| \le e^{\|A\| |t|}`. -/
 theorem ofBounded_hasGrowthBound (A : X →L[ℝ] X) : (ofBounded A).HasGrowthBound ‖A‖ 1 := by
   refine hasGrowthBound_of_bound le_rfl fun t => ?_
   rw [one_mul, ofBounded_apply]
   simpa only [Real.norm_eq_abs] using
     TauCeti.norm_exp_smul_le ContinuousLinearMap.norm_id_le A t
 
-/-- A C₀-group whose generator is the bounded operator `A`, defined on all of `X`, is the
-operator exponential `t ↦ exp (t • A)`. -/
+/-- A C₀-group whose generator is the bounded operator {lean}`A`, defined on all of {lean}`X`, is
+the operator exponential $`t \mapsto \exp (t \cdot A)`. -/
 theorem eq_ofBounded_of_generator_eq {U : StronglyContinuousGroup X} (A : X →L[ℝ] X)
     (h : U.generator = (A : X →ₗ[ℝ] X).toPMap ⊤) : U = ofBounded A :=
   eq_of_generator_eq (h.trans (ofBounded_generator A).symm)

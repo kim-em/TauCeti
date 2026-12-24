@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Analysis.Sobolev.BesselPotential.Complexification
 public import TauCeti.Analysis.Sobolev.BesselPotential.FourierTruncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier truncations of fields with complexified values
 
-For fields `u ∈ Hˢ(E; X_ℂ)` with values in `X_ℂ = WithLp 2 (Complexification X)`, the Fourier
-truncations `P_N` and the truncated Laplacian `Δ_N` commute with the conjugation
-`BesselPotentialSpace.complexConjCLM` (`BesselPotentialSpace.truncationCLM_complexConjCLM`,
-`BesselPotentialSpace.laplacianTruncationCLM_complexConjCLM`), since their symbols are real and
-even. Hence they commute with the real part `BesselPotentialSpace.complexRealPartCLM`
-(`BesselPotentialSpace.truncationCLM_complexRealPartCLM`,
-`BesselPotentialSpace.laplacianTruncationCLM_complexRealPartCLM`), and they send real fields to
-real fields.
+For fields $`u \in H^s(E; X_{\mathbb{C}})` with values in
+$`X_{\mathbb{C}} = \operatorname{WithLp}(2, \operatorname{Complexification}(X))`, the Fourier
+truncations $`P_N` and the truncated Laplacian $`\Delta_N` commute with the conjugation
+{name}`BesselPotentialSpace.complexConjCLM`
+({forward}`BesselPotentialSpace.truncationCLM_complexConjCLM`,
+{forward}`BesselPotentialSpace.laplacianTruncationCLM_complexConjCLM`), since their symbols are real
+and even. Hence they commute with the real part {name}`BesselPotentialSpace.complexRealPartCLM`
+({forward}`BesselPotentialSpace.truncationCLM_complexRealPartCLM`,
+{forward}`BesselPotentialSpace.laplacianTruncationCLM_complexRealPartCLM`), and they send real
+fields to real fields.
 -/
 
 public section

@@ -11,54 +11,62 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex interpolation of the Hilbert scale of Bessel-potential spaces
 
-Let `E` be a finite-dimensional real inner product space, `H` a complex Hilbert space and
-`H^s = H^{s,2}(E, H)` Mathlib's Bessel-potential spaces. For real orders `s₀`, `s₁` the spaces
-`H^{s₀}` and `H^{s₁}` form a compatible couple inside the tempered distributions
-(`TauCeti.CompatibleCouple.besselPotentialSpace`). This file proves that for `0 ≤ θ ≤ 1` its
-complex interpolation space is again a Bessel-potential space, isometrically:
+Let $`E` be a finite-dimensional real inner product space, $`H` a complex Hilbert space and
+$`H^s = H^{s,2}(E, H)` Mathlib's Bessel-potential spaces. For real orders $`s_0`, $`s_1` the spaces
+$`H^{s_0}` and $`H^{s_1}` form a compatible couple inside the tempered distributions
+({name}`TauCeti.CompatibleCouple.besselPotentialSpace`). This file proves that for
+$`0 \le \theta \le 1` its complex interpolation space is again a Bessel-potential space,
+isometrically:
 
-`[H^{s₀}, H^{s₁}]_θ = H^{s_θ}`, `s_θ = (1 - θ) s₀ + θ s₁`
+$`[H^{s_0}, H^{s_1}]_{\theta} = H^{s_{\theta}}`, $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`
 
-(`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`). No condition `s₀ ≠ s₁` is
-needed, and the norms agree exactly, not only up to equivalence. The tool on both sides is the
-Bessel potential `J^w` of complex order (`SchwartzMap.besselPotentialCLM`): the `H^r` norm of
-`J^w f` is the `H^{r + re w}` norm of `f`, and `w ↦ J^w f` is holomorphic with values in every
-`H^r`.
+({forward}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`). No condition
+$`s_0 \ne s_1` is needed, and the norms agree exactly, not only up to equivalence. The tool on both
+sides is the Bessel potential $`J^w` of complex order ({name}`SchwartzMap.besselPotentialCLM`): the
+$`H^r` norm of $`J^w f` is the $`H^{r + re w}` norm of $`f`, and $`w \mapsto J^w f` is holomorphic
+with values in every $`H^r`.
 
-* `H^{s_θ} ⊆ [H^{s₀}, H^{s₁}]_θ`. For a Schwartz function `f` the admissible function
-  `F z = exp (δ (z - θ)²) J^{(θ - z) (s₁ - s₀)} f`, `δ > 0`
-  (`TauCeti.CompatibleCouple.isStripFunction_stripGaussian_smul`), equals `f` at `θ`, and on the
-  line `re z = j` its value lies in `H^{s_j}` with norm `|exp (δ (j + i t - θ)²)| ‖f‖_{H^{s_θ}}`.
-  Letting `δ → 0` (`Real.le_of_forall_pos_le_exp_mul`) bounds the interpolation norm of `f` by
-  `‖f‖_{H^{s_θ}}`, and Schwartz functions are dense in `H^{s_θ}`.
-* `[H^{s₀}, H^{s₁}]_θ ⊆ H^{s_θ}`. Let `m = min s₀ s₁`, so that `H^{s₀} + H^{s₁} ⊆ H^m`
-  (`TauCeti.CompatibleCouple.besselPotentialSpaceSumToMin`). For an admissible function `F` with
-  boundary traces `g` and a Schwartz function `v`, the pairing
-  `z ↦ ⟪J^{(conj z - θ) (s₁ - s₀)} v, F z⟫_{H^m}` is holomorphic on the strip and bounded on its
-  boundary lines by `‖g‖ ‖v‖_{H^{2m - s_θ}}`, so by Hadamard's three-lines theorem the same bound
-  holds for `⟪v, F θ⟫_{H^m}`. An element of `H^m` whose `H^m` inner products with Schwartz
-  functions are bounded in this way lies in `H^{s_θ}`, by the Riesz representation theorem in
-  `H^{s_θ}` (`BesselPotentialSpace.exists_inclusion_eq_and_norm_le`).
+* $`H^{s_{\theta}} \subseteq [H^{s_0}, H^{s_1}]_{\theta}`. For a Schwartz function $`f` the
+  admissible function $`F z = \exp (\delta (z - \theta)^2) J^{(\theta - z) (s_1 - s_0)} f`,
+  $`\delta > 0` ({name}`TauCeti.CompatibleCouple.isStripFunction_stripGaussian_smul`), equals $`f`
+  at $`\theta`, and on the line $`\operatorname{re} z = j` its value lies in $`H^{s_j}` with norm
+  $`|\exp(\delta (j + i t - \theta)^2)| \|f\|_{H^{s_{\theta}}}`. Letting $`\delta \to 0`
+  ({name}`Real.le_of_forall_pos_le_exp_mul`) bounds the interpolation norm of $`f` by
+  $`\|f\|_{H^{s_{\theta}}}`, and Schwartz functions are dense in $`H^{s_{\theta}}`.
+* $`[H^{s_0}, H^{s_1}]_{\theta} \subseteq H^{s_{\theta}}`. Let $`m = \min s_0 s_1`, so that
+  $`H^{s_0} + H^{s_1} \subseteq H^m`
+  ({name}`TauCeti.CompatibleCouple.besselPotentialSpaceSumToMin`). For an admissible function $`F`
+  with boundary traces $`g` and a Schwartz function $`v`, the pairing
+  $`z \mapsto \langle J^{(\overline{z} - \theta)(s_1 - s_0)} v, F(z) \rangle_{H^m}` is holomorphic
+  on the strip and bounded on its boundary lines by $`\|g\| \|v\|_{H^{2m - s_{\theta}}}`, so by
+  Hadamard's three-lines theorem the same bound holds for $`\langle v, F(\theta) \rangle_{H^m}`. An
+  element of $`H^m` whose $`H^m` inner products with Schwartz functions are bounded in this way lies
+  in $`H^{s_{\theta}}`, by the Riesz representation theorem in $`H^{s_{\theta}}`
+  ({name}`BesselPotentialSpace.exists_inclusion_eq_and_norm_le`).
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`: the isometric isomorphism
-  `[H^{s₀}, H^{s₁}]_θ ≃ H^{s_θ}`, which keeps the underlying tempered distribution
-  (`TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodEquiv_apply`,
-  `TauCeti.CompatibleCouple.sumSpaceEmbed_toSum_besselPotentialSpaceComplexMethodEquiv_symm_apply`).
-* `TauCeti.CompatibleCouple.exists_complexMethodSpace_toSum_eq_iff_memSobolev`: an element of
-  `H^{s₀} + H^{s₁}` lies in `[H^{s₀}, H^{s₁}]_θ` exactly when its tempered distribution lies in
-  `H^{s_θ}`.
+* {forward}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`: the isometric
+  isomorphism $`[H^{s_0}, H^{s_1}]_{\theta} \simeq H^{s_{\theta}}`, which keeps the underlying
+  tempered distribution
+  ({forward}`TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodEquiv_apply`,
+  {forward}`TauCeti.CompatibleCouple.sumSpaceEmbed_toSum_besselPotentialSpaceComplexMethodEquiv_symm_apply`).
+* {forward}`TauCeti.CompatibleCouple.exists_complexMethodSpace_toSum_eq_iff_memSobolev`: an element
+  of $`H^{s_0} + H^{s_1}` lies in $`[H^{s_0}, H^{s_1}]_{\theta}` exactly when its tempered
+  distribution lies in $`H^{s_{\theta}}`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.1,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.1,
   Theorem 5.4.1 and Theorem 6.4.5 (7).
-* H. Triebel, *Interpolation Theory, Function Spaces, Differential Operators*, North-Holland,
+* H. Triebel, _Interpolation Theory, Function Spaces, Differential Operators_, North-Holland,
   1978, §1.18.5 and §2.4.2.
 -/
 
@@ -84,7 +92,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-! ### The admissible function of a Schwartz function -/
 
-/-- The Bessel potential `J^{(θ - z) (s₁ - s₀)} f` of a Schwartz function, read in `H^r`. -/
+/-- The Bessel potential $`J^{(\theta - z) (s_1 - s_0)} f` of a Schwartz function, read in $`H^r`.
+-/
 private def besselShift (s₀ s₁ θ r : ℝ) (f : 𝓢(E, H)) (z : ℂ) : H^{r}(E, H) :=
   toBesselPotentialSpaceCLM r 2 (besselPotentialCLM (((θ : ℂ) - z) * ((s₁ - s₀ : ℝ) : ℂ)) f)
 
@@ -111,8 +120,9 @@ private theorem norm_besselShift_le (s₀ s₁ θ r : ℝ) (f : 𝓢(E, H)) {z :
   rw [norm_besselShift, ← inclusion_toBesselPotentialSpaceCLM hle]
   exact norm_inclusion_apply_le _ _
 
-/-- The values `t ↦ J^{(θ - a - i t) (s₁ - s₀)} f` on the line `re z = a`, read in `H^r`, as a
-bounded continuous function: they all have the norm of `f` in `H^{r + (θ - a) (s₁ - s₀)}`. -/
+/-- The values $`t \mapsto J^{(\theta - a - i t) (s_1 - s_0)} f` on the line
+{forward_lean}`re z = a`, read in $`H^r`, as a bounded continuous function: they all have the norm
+of {lean}`f` in $`H^{r + (\theta - a) (s_1 - s_0)}`. -/
 private def besselLine (s₀ s₁ θ r a : ℝ) (f : 𝓢(E, H)) : ℝ →ᵇ H^{r}(E, H) :=
   .ofNormedAddCommGroup (fun t ↦ besselShift s₀ s₁ θ r f (a + t * I))
     ((differentiable_besselShift s₀ s₁ θ r f).continuous.comp (by fun_prop))
@@ -123,7 +133,8 @@ private theorem norm_besselLine_le (s₀ s₁ θ r a : ℝ) (f : 𝓢(E, H)) :
     ‖besselLine s₀ s₁ θ r a f‖ ≤ ‖toBesselPotentialSpaceCLM (r + (θ - a) * (s₁ - s₀)) 2 f‖ :=
   BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ (norm_nonneg _) _
 
-/-- The boundary traces of the admissible function `exp (δ (z - θ)²) J^{(θ - z) (s₁ - s₀)} f`. -/
+/-- The boundary traces of the admissible function
+$`\exp (\delta (z - \theta)^2) J^{(\theta - z) (s_1 - s_0)} f`. -/
 private def besselTrace (s₀ s₁ θ : ℝ) (hδ : 0 < δ) (f : 𝓢(E, H)) :
     C₀(ℝ, H^{s₀}(E, H)) × C₀(ℝ, H^{s₁}(E, H)) :=
   (stripGaussianSMul hδ θ 0 (besselLine s₀ s₁ θ s₀ 0 f),
@@ -176,11 +187,11 @@ private theorem norm_besselTrace_le (hδ : 0 < δ) (f : 𝓢(E, H)) :
     (norm_stripGaussianSMul_le hδ θ (by simp) _).trans
       (mul_le_mul_of_nonneg_left h₁ (Real.exp_pos _).le)⟩
 
-/-! ### The inclusion `H^{s_θ} ⊆ [H^{s₀}, H^{s₁}]_θ` -/
+/-! ### The inclusion $`H^{s_{\theta}} \subseteq [H^{s_0}, H^{s_1}]_{\theta}` -/
 
 variable (E H s₀ s₁) in
-/-- The inclusion of Schwartz functions into `[H^{s₀}, H^{s₁}]_θ`, through the admissible function
-`exp ((z - θ)²) J^{(θ - z) (s₁ - s₀)} f`. -/
+/-- The inclusion of Schwartz functions into $`[H^{s_0}, H^{s_1}]_{\theta}`, through the admissible
+function $`\exp ((z - \theta)^2) J^{(\theta - z) (s_1 - s_0)} f`. -/
 private def schwartzToComplexMethod (hθ : θ ∈ Icc 0 1) :
     𝓢(E, H) →ₗ[ℂ] (besselPotentialSpace E H s₀ 2 s₁ 2).ComplexMethodSpace θ where
   toFun f := ComplexMethodSpace.mk θ ⟨besselTrace s₀ s₁ θ one_pos f, besselTrace_mem one_pos f⟩
@@ -207,8 +218,8 @@ private theorem norm_schwartzToComplexMethod_le (hθ : θ ∈ Icc 0 1) (f : 𝓢
   exact (ComplexMethodSpace.norm_mk_le _).trans (norm_besselTrace_le hδ f)
 
 variable (E H s₀ s₁) in
-/-- The inclusion of `H^{s_θ}` into `[H^{s₀}, H^{s₁}]_θ`, the continuous extension of
-`schwartzToComplexMethod`. -/
+/-- The inclusion of $`H^{s_{\theta}}` into $`[H^{s_0}, H^{s_1}]_{\theta}`, the continuous extension
+of {name}`schwartzToComplexMethod`. -/
 private def besselPotentialSpaceToComplexMethod (hθ : θ ∈ Icc 0 1) :
     H^{(1 - θ) * s₀ + θ * s₁}(E, H) →L[ℂ]
       (besselPotentialSpace E H s₀ 2 s₁ 2).ComplexMethodSpace θ :=
@@ -224,7 +235,8 @@ private theorem besselPotentialSpaceToComplexMethod_toBesselPotentialSpaceCLM
     (denseRange_toBesselPotentialSpaceCLM (p := 2) _ ENNReal.ofNat_ne_top)
     ⟨1, fun f ↦ by simpa using norm_schwartzToComplexMethod_le hθ f⟩ f
 
-/-- The inclusion `H^{s_θ} ⊆ [H^{s₀}, H^{s₁}]_θ` keeps the underlying tempered distribution. -/
+/-- The inclusion $`H^{s_{\theta}} \subseteq [H^{s_0}, H^{s_1}]_{\theta}` keeps the underlying
+tempered distribution. -/
 private theorem sumSpaceEmbed_toSum_besselPotentialSpaceToComplexMethod (hθ : θ ∈ Icc 0 1)
     (u : H^{(1 - θ) * s₀ + θ * s₁}(E, H)) :
     (besselPotentialSpace E H s₀ 2 s₁ 2).sumSpaceEmbed
@@ -240,8 +252,8 @@ private theorem sumSpaceEmbed_toSum_besselPotentialSpaceToComplexMethod (hθ : �
   simp [sumSpaceEmbed_fstToSum, besselPotentialSpace_embed₀_apply,
     toDistr_toBesselPotentialSpaceCLM]
 
-/-- The inclusion `H^{s_θ} ⊆ [H^{s₀}, H^{s₁}]_θ` does not increase norms:
-`‖u‖_{[H^{s₀}, H^{s₁}]_θ} ≤ ‖u‖_{H^{s_θ}}`. -/
+/-- The inclusion $`H^{s_{\theta}} \subseteq [H^{s_0}, H^{s_1}]_{\theta}` does not increase norms:
+$`\|u\|_{[H^{s_0}, H^{s_1}]_{\theta}} \le \|u\|_{H^{s_{\theta}}}`. -/
 private theorem norm_besselPotentialSpaceToComplexMethod_le (hθ : θ ∈ Icc 0 1)
     (u : H^{(1 - θ) * s₀ + θ * s₁}(E, H)) :
     ‖besselPotentialSpaceToComplexMethod E H s₀ s₁ hθ u‖ ≤ ‖u‖ := by
@@ -251,14 +263,15 @@ private theorem norm_besselPotentialSpaceToComplexMethod_le (hθ : θ ∈ Icc 0 
   rw [one_mul] at h
   exact h
 
-/-! ### The inclusion `[H^{s₀}, H^{s₁}]_θ ⊆ H^{s_θ}` -/
+/-! ### The inclusion $`[H^{s_0}, H^{s_1}]_{\theta} \subseteq H^{s_{\theta}}` -/
 
 section Reverse
 
 open scoped InnerProductSpace ComplexConjugate
 
-/-- The pairing `z ↦ ⟪J^{(conj z - θ) (s₁ - s₀)} v, F z⟫_{H^m}`, `m = min s₀ s₁`, of a Schwartz
-function `v` with a function `F` on the strip with values in the sum space. -/
+/-- The pairing $`z \mapsto \langle J^{(\overline{z} - \theta)(s_1 - s_0)} v, F(z) \rangle_{H^m}`,
+$`m = \min s_0 s_1`, of a Schwartz function {lean}`v` with a function {name}`F` on the strip with
+values in the sum space. -/
 private def stripPairing (θ : ℝ) (v : 𝓢(E, H))
     (F : ℂ → (besselPotentialSpace E H s₀ 2 s₁ 2).SumSpace) (z : ℂ) : ℂ :=
   ⟪besselShift s₁ s₀ θ (min s₀ s₁) v (conj z), besselPotentialSpaceSumToMin E H 2 s₀ s₁ (F z)⟫_ℂ
@@ -292,8 +305,9 @@ private theorem bddAbove_stripPairing {F : ℂ → (besselPotentialSpace E H s�
     (((besselPotentialSpaceSumToMin E H 2 s₀ s₁).le_opNorm _).trans
       (mul_le_mul_of_nonneg_left (hK z hz) (norm_nonneg _))) (norm_nonneg _) (norm_nonneg _))
 
-/-- On a boundary line, the test function `J^{(conj z - θ) (s₁ - s₀)} v` has `H^{2m - s_j}` norm
-`‖v‖_{H^{2m - s_θ}}`, which bounds its pairing with an element of `H^{s_j}`. -/
+/-- On a boundary line, the test function $`J^{(\overline{z} - \theta)(s_1 - s_0)} v` has
+$`H^{2m - s_j}` norm $`\|v\|_{H^{2m - s_{\theta}}}`, which bounds its pairing with an element of
+$`H^{s_j}`. -/
 private theorem norm_inner_besselShift_inclusion_le {s : ℝ} (hs : min s₀ s₁ ≤ s) (v : 𝓢(E, H))
     (z : ℂ) (x : H^{s}(E, H))
     (hzs : s - (θ - z.re) * (s₀ - s₁) = (1 - θ) * s₀ + θ * s₁) :
@@ -307,10 +321,11 @@ private theorem norm_inner_besselShift_inclusion_le {s : ℝ} (hs : min s₀ s�
     ring
   rw [norm_toBesselPotentialSpaceCLM_besselPotentialCLM, hre]
 
-/-- **The three-lines step.** For an admissible function `F` with boundary traces `g`, the
-`H^m` inner product, `m = min s₀ s₁`, of a Schwartz function `v` with `F θ` is bounded by
-`‖g‖ ‖v‖_{H^{2m - s_θ}}`: the pairing `⟪J^{(conj z - θ) (s₁ - s₀)} v, F z⟫_{H^m}` is holomorphic
-on the strip, and on the line `re z = j` it has this bound. -/
+/-- *The three-lines step.* For an admissible function {name}`F` with boundary traces {lean}`g`, the
+$`H^m` inner product, $`m = \min s_0 s_1`, of a Schwartz function {lean}`v` with {lean}`F θ` is
+bounded by $`\|g\| \|v\|_{H^{2m - s_{\theta}}}`: the pairing
+$`\langle J^{(\overline{z} - \theta)(s_1 - s_0)} v, F(z) \rangle_{H^m}` is holomorphic on the strip,
+and on the line {forward_lean}`re z = j` it has this bound. -/
 private theorem norm_inner_besselPotentialSpaceSumToMin_le (hθ : θ ∈ Icc 0 1)
     {F : ℂ → (besselPotentialSpace E H s₀ 2 s₁ 2).SumSpace}
     {g : C₀(ℝ, H^{s₀}(E, H)) × C₀(ℝ, H^{s₁}(E, H))}
@@ -350,8 +365,8 @@ private theorem norm_inner_besselPotentialSpaceSumToMin_le (hθ : θ ∈ Icc 0 1
   refine h3.trans_eq ?_
   rw [ofReal_re, ← Real.rpow_add' (by positivity) (by norm_num), sub_add_cancel, Real.rpow_one]
 
-/-- An element of `[H^{s₀}, H^{s₁}]_θ` lies in `H^{s_θ}`, with `H^{s_θ}` norm at most its
-interpolation norm. -/
+/-- An element of $`[H^{s_0}, H^{s_1}]_{\theta}` lies in $`H^{s_{\theta}}`, with $`H^{s_{\theta}}`
+norm at most its interpolation norm. -/
 private theorem exists_toDistr_eq_and_norm_le_of_complexMethod (hθ : θ ∈ Icc 0 1)
     (u : (besselPotentialSpace E H s₀ 2 s₁ 2).ComplexMethodSpace θ) :
     ∃ Y : H^{(1 - θ) * s₀ + θ * s₁}(E, H),
@@ -396,14 +411,15 @@ private theorem surjective_besselPotentialSpaceToComplexMethod (hθ : θ ∈ Icc
 
 end Reverse
 
-/-! ### The identification `[H^{s₀}, H^{s₁}]_θ = H^{s_θ}` -/
+/-! ### The identification $`[H^{s_0}, H^{s_1}]_{\theta} = H^{s_{\theta}}` -/
 
 variable (E H s₀ s₁) in
-/-- **Complex interpolation of the Hilbert scale of Bessel-potential spaces.** For `0 ≤ θ ≤ 1`,
-Calderón's complex interpolation space `[H^{s₀}, H^{s₁}]_θ` of the couple
-`(H^{s₀}(E, H), H^{s₁}(E, H))` is the Bessel-potential space `H^{s_θ}(E, H)`,
-`s_θ = (1 - θ) s₀ + θ s₁`, with equal norms. The isometry keeps the underlying tempered
-distribution (`TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodEquiv_apply`). -/
+/-- *Complex interpolation of the Hilbert scale of Bessel-potential spaces.* For
+$`0 \le \theta \le 1`, Calderón's complex interpolation space $`[H^{s_0}, H^{s_1}]_{\theta}` of the
+couple $`(H^{s_0}(E, H), H^{s_1}(E, H))` is the Bessel-potential space $`H^{s_{\theta}}(E, H)`,
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`, with equal norms. The isometry keeps the underlying
+tempered distribution
+({forward}`TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodEquiv_apply`). -/
 def besselPotentialSpaceComplexMethodEquiv (hθ : θ ∈ Icc 0 1) :
     (besselPotentialSpace E H s₀ 2 s₁ 2).ComplexMethodSpace θ ≃ₗᵢ[ℂ]
       H^{(1 - θ) * s₀ + θ * s₁}(E, H) :=
@@ -428,9 +444,10 @@ theorem toDistr_besselPotentialSpaceComplexMethodEquiv_apply (hθ : θ ∈ Icc 0
   conv_rhs => rw [← (besselPotentialSpaceComplexMethodEquiv E H s₀ s₁ hθ).symm_apply_apply u]
   rw [sumSpaceEmbed_toSum_besselPotentialSpaceComplexMethodEquiv_symm_apply]
 
-/-- **Complex interpolation of the Hilbert scale of Bessel-potential spaces**, membership form: for
-`0 ≤ θ ≤ 1`, an element `w` of `H^{s₀} + H^{s₁}` lies in `[H^{s₀}, H^{s₁}]_θ` exactly when its
-tempered distribution lies in `H^{s_θ}`, where `s_θ = (1 - θ) s₀ + θ s₁`. -/
+/-- *Complex interpolation of the Hilbert scale of Bessel-potential spaces*, membership form: for
+$`0 \le \theta \le 1`, an element {lean}`w` of $`H^{s_0} + H^{s_1}` lies in
+$`[H^{s_0}, H^{s_1}]_{\theta}` exactly when its tempered distribution lies in $`H^{s_{\theta}}`,
+where $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`. -/
 theorem exists_complexMethodSpace_toSum_eq_iff_memSobolev (hθ : θ ∈ Icc 0 1)
     {w : (besselPotentialSpace E H s₀ 2 s₁ 2).SumSpace} :
     (∃ v : (besselPotentialSpace E H s₀ 2 s₁ 2).ComplexMethodSpace θ,

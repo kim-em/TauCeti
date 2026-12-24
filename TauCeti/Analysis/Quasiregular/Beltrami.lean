@@ -18,17 +18,17 @@ set_option doc.verso true
 # Planar quasiregularity and the Beltrami coefficient
 
 A real-linear map $`A(z) = z(a) + \operatorname{conj}(z, b)` of the plane, with Wirtinger parts $`a`
-and $`b`, has norm $`|a| + |b|` and Jacobian `|a|² - |b|²` ({name}`TauCeti.norm_wirtingerPartsCLM`,
-{name}`TauCeti.det_wirtingerPartsCLM`). So for $`k < 1` the Beltrami bound $`|b| \le k |a|` is
-equivalent to the distortion inequality
+and $`b`, has norm $`|a| + |b|` and Jacobian $`|a|^2 - |b|^2`
+({name}`TauCeti.norm_wirtingerPartsCLM`, {name}`TauCeti.det_wirtingerPartsCLM`). So for $`k < 1` the
+Beltrami bound $`|b| \le k |a|` is equivalent to the distortion inequality
 
-`‖A‖² ≤ K det A`,  $`K = (1 + k) / (1 - k)`
+$`\|A\|^2 \le K \det A`,  $`K = (1 + k) / (1 - k)`
 
-({name}`TauCeti.norm_wirtingerPartsCLM_sq_le_mul_det_iff`, in `Wirtinger/LinearDistortion.lean`),
+({name}`TauCeti.norm_wirtingerPartsCLM_sq_le_mul_det_iff`, in the Wirtinger linear distortion file),
 equivalently the bound $`K` on the outer distortion of $`A`
 ({name}`Orientation.outerDistortion_wirtingerPartsCLM_le_iff`). For a map
-$`f : \mathbb{C} \to \mathbb{C}` this is the pointwise inequality `‖Df(x)‖² ≤ K det Df(x)` under
-`|\bar∂f(x)| ≤ k |∂f(x)|`
+$`f : \mathbb{C} \to \mathbb{C}` this is the pointwise inequality $`\|Df(x)\|^2 \le K \det Df(x)`
+under $`|\bar\partial f(x)| \le k |\partial f(x)|`
 ({forward}`TauCeti.norm_fderiv_sq_le_mul_det_of_norm_conjWirtingerDeriv_le`), and a $`C^1` map
 satisfying the Beltrami bound at every point of an open set $`\Omega` is $`K`-quasiregular on
 $`\Omega` ({forward}`TauCeti.isQuasiregularOn_of_forall_norm_conjWirtingerDeriv_le`). This is the
@@ -37,14 +37,15 @@ pseudoholomorphic curve to the base of normal coordinates, gives the quasiregula
 $`K = (1 + k) / (1 - k)`.
 
 The same equivalence holds for weakly differentiable maps. Let $`f` be continuous on $`\Omega` with
-a weak derivative `Du` such that `‖Du‖²` is locally integrable, and let `f_z = (Du 1 - i Du i) / 2`
-and `f_{\bar z} = (Du 1 + i Du i) / 2` be the coefficients of `Du` ({name}`LinearMap.complexCoeff`,
-{name}`LinearMap.conjCoeff`). For $`K \ge 1` and $`k = (K - 1) / (K + 1)`:
+a weak derivative $`Du` such that $`\|Du\|^2` is locally integrable, and let
+$`f_z = (Du(1) - i\,Du(i)) / 2` and $`f_{\bar z} = (Du(1) + i\,Du(i)) / 2` be the coefficients of
+$`Du` ({name}`LinearMap.complexCoeff`, {name}`LinearMap.conjCoeff`). For $`K \ge 1` and
+$`k = (K - 1) / (K + 1)`:
 
-* $`f` is $`K`-quasiregular on $`\Omega` exactly when `|f_{\bar z}| ≤ k |f_z|` almost everywhere on
-  $`\Omega` ({forward}`TauCeti.isQuasiregularOn_iff_ae_norm_conjCoeff_le`);
-* for quasiregular $`f`, the Beltrami coefficient `μ = f_{\bar z} / f_z` ($`0` where $`f_z = 0`) has
-  essential supremum $`k_0 \le k` on $`\Omega`
+* $`f` is $`K`-quasiregular on $`\Omega` exactly when $`|f_{\bar z}| \le k |f_z|` almost everywhere
+  on $`\Omega` ({forward}`TauCeti.isQuasiregularOn_iff_ae_norm_conjCoeff_le`);
+* for quasiregular $`f`, the Beltrami coefficient $`\mu = f_{\bar z} / f_z` ($`0` where $`f_z = 0`)
+  has essential supremum $`k_0 \le k` on $`\Omega`
   ({forward}`TauCeti.IsQuasiregularOn.eLpNormEssSup_conjCoeff_div_complexCoeff_le`), so $`k_0 < 1`,
   and the least $`K` for which $`f` is $`K`-quasiregular, its outer distortion, is
   $`(1 + k_0) / (1 - k_0)` ({forward}`TauCeti.IsQuasiregularOn.isLeast_setOf_isQuasiregularOn`).
@@ -66,7 +67,8 @@ namespace TauCeti
 attribute [local instance] Complex.finrank_real_complex_fact
 
 /-- *Pointwise quasiregularity from the Beltrami bound.* For $`k < 1`, if
-`|\bar∂f(x)| ≤ k |∂f(x)|`, then `‖Df(x)‖² ≤ (1 + k) / (1 - k) · det Df(x)`. -/
+$`|\bar\partial f(x)| \le k |\partial f(x)|`, then
+$`\|Df(x)\|^2 \le (1 + k) / (1 - k) \cdot \det Df(x)`. -/
 theorem norm_fderiv_sq_le_mul_det_of_norm_conjWirtingerDeriv_le {f : ℂ → ℂ} {x : ℂ} {k : ℝ}
     (hk : k < 1) (h : ‖conjWirtingerDeriv f x 1‖ ≤ k * ‖wirtingerDeriv f x 1‖) :
     ‖fderiv ℝ f x‖ ^ 2 ≤ (1 + k) / (1 - k) * (fderiv ℝ f x).det := by
@@ -74,9 +76,9 @@ theorem norm_fderiv_sq_le_mul_det_of_norm_conjWirtingerDeriv_le {f : ℂ → ℂ
   exact (norm_wirtingerPartsCLM_sq_le_mul_det_iff hk _ _).2 h
 
 /-- *Quasiregularity from the Beltrami bound.* For $`0 \le k < 1`, a map
-$`f : \mathbb{C} \to \mathbb{C}` of class $`C^1` on an open set {lean}`Ω` with `|\bar∂f| ≤ k |∂f|`
-at every point of {lean}`Ω` is $`K`-quasiregular on {lean}`Ω`, with $`K = (1 + k) / (1 - k)`. The
-bound $`0 \le k` is needed for $`1 \le K`. -/
+$`f : \mathbb{C} \to \mathbb{C}` of class $`C^1` on an open set {lean}`Ω` with
+$`|\bar\partial f| \le k |\partial f|` at every point of {lean}`Ω` is $`K`-quasiregular on
+{lean}`Ω`, with $`K = (1 + k) / (1 - k)`. The bound $`0 \le k` is needed for $`1 \le K`. -/
 theorem isQuasiregularOn_of_forall_norm_conjWirtingerDeriv_le {f : ℂ → ℂ} {Ω : Opens ℂ} {k : ℝ}
     (hk₀ : 0 ≤ k) (hk : k < 1) (hf : ContDiffOn ℝ 1 f Ω)
     (h : ∀ x ∈ (Ω : Set ℂ), ‖conjWirtingerDeriv f x 1‖ ≤ k * ‖wirtingerDeriv f x 1‖) :
@@ -97,11 +99,11 @@ theorem isQuasiregularOn_of_forall_norm_conjWirtingerDeriv_le {f : ℂ → ℂ} 
 variable {f : ℂ → ℂ} {Ω : Opens ℂ} {Du : ℂ → ℂ →L[ℝ] ℂ} {K : ℝ}
 
 /-- *The Beltrami criterion for weakly differentiable maps.* Let {lean}`f` be continuous on
-{lean}`Ω` with weak derivative {lean}`Du` on {lean}`Ω` and `‖Du‖²` locally integrable on {lean}`Ω`,
-and write `f_z = (Du 1 - i Du i) / 2` and `f_{\bar z} = (Du 1 + i Du i) / 2` for the coefficients of
-{lean}`Du` ({name}`LinearMap.complexCoeff`, {name}`LinearMap.conjCoeff`). For $`K \ge 1` and
-$`k = (K - 1) / (K + 1)`, {lean}`f` is {lean}`K`-quasiregular on {lean}`Ω` exactly when
-`|f_{\bar z}| ≤ k |f_z|` almost everywhere on {lean}`Ω`. -/
+{lean}`Ω` with weak derivative {lean}`Du` on {lean}`Ω` and $`\|Du\|^2` locally integrable on
+{lean}`Ω`, and write $`f_z = (Du(1) - i\,Du(i)) / 2` and $`f_{\bar z} = (Du(1) + i\,Du(i)) / 2` for
+the coefficients of {lean}`Du` ({name}`LinearMap.complexCoeff`, {name}`LinearMap.conjCoeff`). For
+$`K \ge 1` and $`k = (K - 1) / (K + 1)`, {lean}`f` is {lean}`K`-quasiregular on {lean}`Ω` exactly
+when $`|f_{\bar z}| \le k |f_z|` almost everywhere on {lean}`Ω`. -/
 theorem isQuasiregularOn_iff_ae_norm_conjCoeff_le (hK : 1 ≤ K) (hf : ContinuousOn f Ω)
     (hDu : HasWeakFDerivOn volume Ω f Du)
     (hint : LocallyIntegrableOn (fun x ↦ ‖Du x‖ ^ 2) Ω volume) :
@@ -116,7 +118,7 @@ theorem isQuasiregularOn_iff_ae_norm_conjCoeff_le (hK : 1 ≤ K) (hf : Continuou
   rwa [hKk] at h
 
 /-- The coefficients of the weak derivative of a {lean}`K`-quasiregular map satisfy the Beltrami
-bound `|f_{\bar z}| ≤ k |f_z|` almost everywhere, with $`k = (K - 1) / (K + 1)`. -/
+bound $`|f_{\bar z}| \le k |f_z|` almost everywhere, with $`k = (K - 1) / (K + 1)`. -/
 theorem IsQuasiregularOn.ae_norm_conjCoeff_le (hf : IsQuasiregularOn K Ω f)
     (hDu : HasWeakFDerivOn volume Ω f Du) :
     ∀ᵐ x ∂volume.restrict (Ω : Set ℂ),
@@ -127,8 +129,8 @@ theorem IsQuasiregularOn.ae_norm_conjCoeff_le (hf : IsQuasiregularOn K Ω f)
 
 /-- *The Beltrami coefficient of a quasiregular map is essentially bounded below one.* For a
 {lean}`K`-quasiregular map {lean}`f` with weak derivative {lean}`Du`, the essential supremum on
-{lean}`Ω` of the modulus of the Beltrami coefficient `μ = f_{\bar z} / f_z` ($`0` where $`f_z = 0`)
-is at most $`k = (K - 1) / (K + 1)`. -/
+{lean}`Ω` of the modulus of the Beltrami coefficient $`\mu = f_{\bar z} / f_z` ($`0` where
+$`f_z = 0`) is at most $`k = (K - 1) / (K + 1)`. -/
 theorem IsQuasiregularOn.eLpNormEssSup_conjCoeff_div_complexCoeff_le
     (hf : IsQuasiregularOn K Ω f) (hDu : HasWeakFDerivOn volume Ω f Du) :
     eLpNormEssSup (fun x ↦ (Du x : ℂ →ₗ[ℝ] ℂ).conjCoeff / (Du x : ℂ →ₗ[ℝ] ℂ).complexCoeff)
@@ -140,11 +142,12 @@ theorem IsQuasiregularOn.eLpNormEssSup_conjCoeff_div_complexCoeff_le
 
 /-- *The outer distortion of a planar quasiregular map.* Let {lean}`f` be quasiregular on {lean}`Ω`
 with weak derivative {lean}`Du`, and let $`k_0` be the essential supremum on {lean}`Ω` of the
-modulus of the Beltrami coefficient `μ = f_{\bar z} / f_z`, with $`\mu = 0` where $`f_z = 0`; it is
-finite and below one ({name}`TauCeti.IsQuasiregularOn.eLpNormEssSup_conjCoeff_div_complexCoeff_le`).
-The least {lean}`K` for which {lean}`f` is {lean}`K`-quasiregular on {lean}`Ω` is
-$`(1 + k_0) / (1 - k_0)`. As $`\mu` vanishes off `{f_z ≠ 0}`, $`k_0` is the essential supremum of
-`|f_{\bar z}| / |f_z|` over `{f_z ≠ 0}`, and $`0` if that set is null. -/
+modulus of the Beltrami coefficient $`\mu = f_{\bar z} / f_z`, with $`\mu = 0` where $`f_z = 0`; it
+is finite and below one
+({name}`TauCeti.IsQuasiregularOn.eLpNormEssSup_conjCoeff_div_complexCoeff_le`). The least {lean}`K`
+for which {lean}`f` is {lean}`K`-quasiregular on {lean}`Ω` is $`(1 + k_0) / (1 - k_0)`. As $`\mu`
+vanishes off $`\{f_z \ne 0\}`, $`k_0` is the essential supremum of $`|f_{\bar z}| / |f_z|` over
+$`\{f_z \ne 0\}`, and $`0` if that set is null. -/
 theorem IsQuasiregularOn.isLeast_setOf_isQuasiregularOn (hf : IsQuasiregularOn K Ω f)
     (hDu : HasWeakFDerivOn volume Ω f Du) :
     IsLeast {K' | IsQuasiregularOn K' Ω f}

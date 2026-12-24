@@ -16,63 +16,68 @@ import TauCeti.Algebra.Quaternion.Basic
 import TauCeti.Analysis.Quaternion.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Householder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The compact symplectic group `Sp(n)` of quaternionic unitary matrices
+# The compact symplectic group $`\operatorname{Sp}(n)` of quaternionic unitary matrices
 
-The compact symplectic group `Sp(n)` is the group `unitary (Matrix ι ι ℍ)` of quaternionic
-matrices `A` with `Aᴴ A = A Aᴴ = 1`. This file shows that it is a compact group, and that it acts
-by real linear isometries on the quaternionic coordinate space `ℍⁿ = PiLp 2 (fun _ : ι ↦ ℍ)`,
-continuously and transitively by isometries on its unit sphere `S⁴ⁿ⁻¹`, commuting with right
-multiplication by unit quaternions.
+The compact symplectic group $`\operatorname{Sp}(n)` is the group
+$`\operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{H}))` of quaternionic matrices
+$`A` with $`A^H A = A A^H = 1`. This file shows that it is a compact group, and that it acts by real
+linear isometries on the quaternionic coordinate space
+$`\mathbb{H}^n = \operatorname{PiLp}(2, (\_ : \iota) \mapsto \mathbb{H})`, continuously and
+transitively by isometries on its unit sphere $`S^{4n-1}`, commuting with right multiplication by
+unit quaternions.
 
-Quaternionic matrices act on column vectors on the left, `x ↦ A x`, and so commute with
-quaternionic scalars acting on the right, `A (x q) = (A x) q`
-(`TauCeti.quaternionUnitaryIsometry_op_smul`). The norm of `ℍⁿ` is recovered from the
-quaternionic Hermitian product `xᴴ x = Σₖ star xₖ * xₖ`, a real number
-(`TauCeti.star_dotProduct_self_ofLp`), so a unitary matrix, which preserves this product,
-preserves the norm.
+Quaternionic matrices act on column vectors on the left, $`x \mapsto A x`, and so commute with
+quaternionic scalars acting on the right, $`A (x q) = (A x) q`
+({forward}`TauCeti.quaternionUnitaryIsometry_op_smul`). The norm of $`\mathbb{H}^n` is recovered
+from the quaternionic Hermitian product $`x^H x = \sum_k \operatorname{star}(x_k) \cdot x_k`, a real
+number ({forward}`TauCeti.star_dotProduct_self_ofLp`), so a unitary matrix, which preserves this
+product, preserves the norm.
 
 A unitary matrix has unit columns, so all its entries have norm at most one
-(`TauCeti.norm_apply_le_one_of_mem_unitary_quaternion`); being closed, the unitary group is
+({forward}`TauCeti.norm_apply_le_one_of_mem_unitary_quaternion`); being closed, the unitary group is
 compact.
 
 Transitivity on the sphere uses quaternionic Householder reflections
-(`TauCeti.quaternionHouseholder`). If a unit vector `y` has real `i`-th coordinate `r`, then
-`v = eᵢ - y` has Hermitian square `|v|² = 2 (1 - r)` and
-`H = 1 - (1 - r)⁻¹ v vᴴ` is a Hermitian involution (degenerating to `1` when `y = eᵢ`), hence
-unitary (`TauCeti.quaternionHouseholder_mem_unitary`), and satisfies `H eᵢ = y`
-(`TauCeti.quaternionHouseholder_mulVec_single_one`). A general unit vector `x` is brought to this
-form by a unit quaternion `u` on the right, and the diagonal unitary matrix with `ū` in position
-`i` then corrects the phase.
+({forward}`TauCeti.quaternionHouseholder`). If a unit vector $`y` has real $`i`-th coordinate $`r`,
+then $`v = e_i - y` has Hermitian square $`|v|^2 = 2 (1 - r)` and $`H = 1 - (1 - r)^{-1} v v^H` is a
+Hermitian involution (degenerating to $`1` when $`y = e_i`), hence unitary
+({forward}`TauCeti.quaternionHouseholder_mem_unitary`), and satisfies $`H e_i = y`
+({forward}`TauCeti.quaternionHouseholder_mulVec_single_one`). A general unit vector $`x` is brought
+to this form by a unit quaternion $`u` on the right, and the diagonal unitary matrix with
+{forward_lean}`ū` in position $`i` then corrects the phase.
 
 ## Main declarations
 
-* `TauCeti.isCompact_unitary_quaternion`: `Sp(n)` is compact.
-* `TauCeti.quaternionUnitaryIsometry`: the action of `Sp(n)` on `ℍⁿ` by real linear isometries,
-  `A ↦ (x ↦ A x)`.
-* `TauCeti.quaternionUnitaryIsometry_op_smul`: the action commutes with right multiplication by
-  quaternions.
-* `TauCeti.quaternionHouseholder`: the quaternionic Householder reflection matrix sending `eᵢ` to a
-  unit vector `y` with real `i`-th coordinate, together with unitarity
-  (`TauCeti.quaternionHouseholder_mem_unitary`), action on `eᵢ`
-  (`TauCeti.quaternionHouseholder_mulVec_single_one`), and continuity
-  (`TauCeti.continuousOn_quaternionHouseholder`).
-* `TauCeti.exists_quaternionUnitaryIsometry_apply_single_eq`: `Sp(n)` acts transitively on the
-  unit sphere: every unit vector is the image of the basis vector `eᵢ`.
-* `TauCeti.instMulActionUnitaryMatrixQuaternionSphere`,
-  `TauCeti.instSMulCommClassUnitaryMatrixQuaternionSphere`,
-  `TauCeti.instIsIsometricSMulUnitaryMatrixQuaternionSphere`,
-  `TauCeti.instContinuousSMulUnitaryMatrixQuaternionSphere`,
-  `TauCeti.instIsPretransitiveUnitaryMatrixQuaternionSphere`: the continuous, isometric, transitive
-  left action of `Sp(ι)` on the unit sphere of `ℍⁿ`, commuting with right multiplication by unit
-  quaternions.
+* {forward}`TauCeti.isCompact_unitary_quaternion`: $`\operatorname{Sp}(n)` is compact.
+* {forward}`TauCeti.quaternionUnitaryIsometry`: the action of $`\operatorname{Sp}(n)` on
+  $`\mathbb{H}^n` by real linear isometries, $`A \mapsto (x \mapsto A x)`.
+* {forward}`TauCeti.quaternionUnitaryIsometry_op_smul`: the action commutes with right
+  multiplication by quaternions.
+* {forward}`TauCeti.quaternionHouseholder`: the quaternionic Householder reflection matrix sending
+  $`e_i` to a unit vector $`y` with real $`i`-th coordinate, together with unitarity
+  ({forward}`TauCeti.quaternionHouseholder_mem_unitary`), action on $`e_i`
+  ({forward}`TauCeti.quaternionHouseholder_mulVec_single_one`), and continuity
+  ({forward}`TauCeti.continuousOn_quaternionHouseholder`).
+* {forward}`TauCeti.exists_quaternionUnitaryIsometry_apply_single_eq`: $`\operatorname{Sp}(n)` acts
+  transitively on the unit sphere: every unit vector is the image of the basis vector $`e_i`.
+* {forward}`TauCeti.instMulActionUnitaryMatrixQuaternionSphere`,
+  {forward}`TauCeti.instSMulCommClassUnitaryMatrixQuaternionSphere`,
+  {forward}`TauCeti.instIsIsometricSMulUnitaryMatrixQuaternionSphere`,
+  {forward}`TauCeti.instContinuousSMulUnitaryMatrixQuaternionSphere`,
+  {forward}`TauCeti.instIsPretransitiveUnitaryMatrixQuaternionSphere`: the continuous, isometric,
+  transitive left action of $`\operatorname{Sp}(\iota)` on the unit sphere of $`\mathbb{H}^n`,
+  commuting with right multiplication by unit quaternions.
 
 ## References
 
-* C. Chevalley, *Theory of Lie Groups I*, Princeton University Press, 1946, Chapter I, §§VII–IX
-  (the symplectic group `Sp(n)` and its compactness).
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7.
+* C. Chevalley, _Theory of Lie Groups I_, Princeton University Press, 1946, Chapter I, §§VII–IX
+  (the symplectic group $`\operatorname{Sp}(n)` and its compactness).
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7.
 -/
 
 public section
@@ -88,14 +93,14 @@ variable {ι : Type*} [Fintype ι]
 
 section Norm
 
-/-- The quaternionic Hermitian square `vᴴ v = Σₖ star vₖ * vₖ` of a quaternionic vector is the real
-number `Σₖ |vₖ|²`. -/
+/-- The quaternionic Hermitian square $`v^H v = \sum_k \operatorname{star}(v_k) \cdot v_k` of a
+quaternionic vector is the real number $`\sum_k |v_k|^2`. -/
 theorem star_dotProduct_self_quaternion (v : ι → ℍ) :
     star v ⬝ᵥ v = ((∑ k, normSq (v k) : ℝ) : ℍ) := by
   simp only [dotProduct, Pi.star_apply, star_mul_self, ← algebraMap_def, map_sum]
 
-/-- The quaternionic Hermitian square of a vector of `ℍⁿ = PiLp 2 (fun _ : ι ↦ ℍ)` is its squared
-norm. -/
+/-- The quaternionic Hermitian square of a vector of
+$`\mathbb{H}^n = \operatorname{PiLp}(2, (\_ : \iota) \mapsto \mathbb{H})` is its squared norm. -/
 theorem star_dotProduct_self_ofLp (x : PiLp 2 fun _ : ι ↦ ℍ) :
     star (WithLp.ofLp x) ⬝ᵥ WithLp.ofLp x = ((‖x‖ ^ 2 : ℝ) : ℍ) := by
   rw [star_dotProduct_self_quaternion, PiLp.norm_sq_eq_of_L2]
@@ -123,8 +128,8 @@ theorem norm_apply_le_one_of_mem_unitary_quaternion [DecidableEq ι] {U : Matrix
   rw [normSq_eq_norm_mul_self] at hle
   nlinarith [norm_nonneg (U i j)]
 
-/-- **The compact symplectic group is compact**: the quaternionic unitary matrices form a compact
-subset of `Matrix ι ι ℍ`. -/
+/-- *The compact symplectic group is compact*: the quaternionic unitary matrices form a compact
+subset of {lean}`Matrix ι ι ℍ`. -/
 theorem isCompact_unitary_quaternion [DecidableEq ι] :
     IsCompact (unitary (Matrix ι ι ℍ) : Set (Matrix ι ι ℍ)) :=
   ((isCompact_closedBall (0 : ℍ) 1).matrix).of_isClosed_subset isClosed_unitary
@@ -140,7 +145,7 @@ section Isometry
 
 variable [DecidableEq ι]
 
-/-- The real linear map `x ↦ A x` of `ℍⁿ` given by a quaternionic matrix. -/
+/-- The real linear map $`x \mapsto A x` of $`\mathbb{H}^n` given by a quaternionic matrix. -/
 private def mulVecLinearMap (A : Matrix ι ι ℍ) :
     (PiLp 2 fun _ : ι ↦ ℍ) →ₗ[ℝ] PiLp 2 fun _ : ι ↦ ℍ where
   toFun x := WithLp.toLp 2 (A *ᵥ WithLp.ofLp x)
@@ -148,8 +153,9 @@ private def mulVecLinearMap (A : Matrix ι ι ℍ) :
   map_smul' c x := by simp [Matrix.mulVec_smul]
 
 variable (ι) in
-/-- **The compact symplectic group acts on `ℍⁿ` by real linear isometries**: a quaternionic
-unitary matrix `A` acts on `ℍⁿ = PiLp 2 (fun _ : ι ↦ ℍ)` by `x ↦ A x`. -/
+/-- *The compact symplectic group acts on $`\mathbb{H}^n` by real linear isometries*: a quaternionic
+unitary matrix $`A` acts on
+$`\mathbb{H}^n = \operatorname{PiLp}(2, (\_ : \iota) \mapsto \mathbb{H})` by $`x \mapsto A x`. -/
 def quaternionUnitaryIsometry :
     unitary (Matrix ι ι ℍ) →* (PiLp 2 fun _ : ι ↦ ℍ) ≃ₗᵢ[ℝ] PiLp 2 fun _ : ι ↦ ℍ where
   toFun A :=
@@ -175,29 +181,30 @@ def quaternionUnitaryIsometry :
     ext x : 1
     simp [mulVecLinearMap, Matrix.mulVec_mulVec]
 
-/-- A quaternionic unitary matrix acts on `ℍⁿ` by multiplying column vectors. -/
+/-- A quaternionic unitary matrix acts on $`\mathbb{H}^n` by multiplying column vectors. -/
 @[simp]
 theorem quaternionUnitaryIsometry_apply (A : unitary (Matrix ι ι ℍ))
     (x : PiLp 2 fun _ : ι ↦ ℍ) :
     quaternionUnitaryIsometry ι A x = WithLp.toLp 2 (A.val *ᵥ WithLp.ofLp x) :=
   (rfl)
 
-/-- The inverse of the action of a quaternionic unitary matrix `A` on `ℍⁿ` multiplies column
-vectors by the conjugate transpose `star A`. -/
+/-- The inverse of the action of a quaternionic unitary matrix {lean}`A` on $`\mathbb{H}^n`
+multiplies column vectors by the conjugate transpose {lean}`star A`. -/
 @[simp]
 theorem quaternionUnitaryIsometry_symm_apply (A : unitary (Matrix ι ι ℍ))
     (x : PiLp 2 fun _ : ι ↦ ℍ) :
     (quaternionUnitaryIsometry ι A).symm x = WithLp.toLp 2 ((star A).val *ᵥ WithLp.ofLp x) :=
   (rfl)
 
-/-- The action of a quaternionic unitary matrix on `ℍⁿ` commutes with quaternionic scalars acting
-on the right: `A (x q) = (A x) q`. -/
+/-- The action of a quaternionic unitary matrix on $`\mathbb{H}^n` commutes with quaternionic
+scalars acting on the right: $`A (x q) = (A x) q`. -/
 theorem quaternionUnitaryIsometry_op_smul (A : unitary (Matrix ι ι ℍ))
     (x : PiLp 2 fun _ : ι ↦ ℍ) (q : ℍ) :
     quaternionUnitaryIsometry ι A (x <• q) = quaternionUnitaryIsometry ι A x <• q := by
   simp [Matrix.mulVec_smul]
 
-/-- The action `(A, x) ↦ A x` of the compact symplectic group on `ℍⁿ` is jointly continuous. -/
+/-- The action $`(A, x) \mapsto A x` of the compact symplectic group on $`\mathbb{H}^n` is jointly
+continuous. -/
 theorem continuous_quaternionUnitaryIsometry_apply :
     Continuous fun p : unitary (Matrix ι ι ℍ) × PiLp 2 (fun _ : ι ↦ ℍ) ↦
       quaternionUnitaryIsometry ι p.1 p.2 := by
@@ -213,29 +220,31 @@ section Householder
 variable [DecidableEq ι]
 
 omit [Fintype ι] in
-/-- The **quaternionic Householder matrix** `1 - (1 - (y i).re)⁻¹ • (eᵢ - y) (eᵢ - y)ᴴ` associated
-with a vector `y : ι → ℍ` and index `i`. When `y` is a unit vector whose `i`-th coordinate is real,
-this is a unitary matrix sending `eᵢ` to `y` (degenerating to `1` when `y = eᵢ`). -/
+/-- The *quaternionic Householder matrix*
+$`1 - (1 - \operatorname{re}(y(i)))^{-1} \cdot (e_i - y) (e_i - y)^H` associated with a vector
+$`y : \iota \to \mathbb{H}` and index {lean}`i`. When {lean}`y` is a unit vector whose {lean}`i`-th
+coordinate is real, this is a unitary matrix sending $`e_i` to {lean}`y` (degenerating to $`1` when
+$`y = e_i`). -/
 def quaternionHouseholder (i : ι) (y : ι → ℍ) : Matrix ι ι ℍ :=
   1 - (1 - (y i).re)⁻¹ • Matrix.vecMulVec (Pi.single i 1 - y) (star (Pi.single i 1 - y))
 
 omit [Fintype ι] in
-/-- Explicit formula for `TauCeti.quaternionHouseholder`. -/
+/-- Explicit formula for {name}`TauCeti.quaternionHouseholder`. -/
 theorem quaternionHouseholder_def (i : ι) (y : ι → ℍ) :
     quaternionHouseholder i y =
       1 - (1 - (y i).re)⁻¹ • Matrix.vecMulVec (Pi.single i 1 - y) (star (Pi.single i 1 - y)) :=
   (rfl)
 
 omit [Fintype ι] in
-/-- The quaternionic Householder matrix for `eᵢ` itself is the identity matrix. -/
+/-- The quaternionic Householder matrix for $`e_i` itself is the identity matrix. -/
 @[simp]
 theorem quaternionHouseholder_single_one (i : ι) :
     quaternionHouseholder i (Pi.single i 1) = 1 := by
   simp [quaternionHouseholder_def]
 
 omit [Fintype ι] in
-/-- The quaternionic Householder matrix for `-eᵢ` is the diagonal reflection negating coordinate
-`i`. -/
+/-- The quaternionic Householder matrix for $`-e_i` is the diagonal reflection negating coordinate
+{lean}`i`. -/
 theorem quaternionHouseholder_neg_single_one (i : ι) :
     quaternionHouseholder i (-Pi.single i 1) = Matrix.diagonal (Function.update 1 i (-1)) := by
   have hsub : (Pi.single i 1 - (-Pi.single i 1) : ι → ℍ) = Pi.single i ((2 : ℝ) : ℍ) := by
@@ -258,8 +267,8 @@ theorem quaternionHouseholder_neg_single_one (i : ι) :
   · simp [Matrix.vecMulVec_apply, Matrix.one_apply, Matrix.diagonal_apply, hj]
 
 omit [Fintype ι] in
-/-- The quaternionic Householder matrix `quaternionHouseholder i (y x)` depends continuously on `x`
-on any set `s` where `y` is continuous and `(y x i).re ≠ 1`. -/
+/-- The quaternionic Householder matrix {lean}`quaternionHouseholder i (y x)` depends continuously
+on {lean}`x` on any set {lean}`s` where {lean}`y` is continuous and {lean}`(y x i).re ≠ 1`. -/
 theorem continuousOn_quaternionHouseholder {X : Type*} [TopologicalSpace X] {s : Set X}
     {i : ι} {y : X → ι → ℍ} (hy : ContinuousOn y s) (hre : ∀ x ∈ s, (y x i).re ≠ 1) :
     ContinuousOn (fun x ↦ quaternionHouseholder i (y x)) s := by
@@ -275,8 +284,8 @@ theorem continuousOn_quaternionHouseholder {X : Type*} [TopologicalSpace X] {s :
     Pi.star_apply]
   exact continuousOn_const.sub (hc.smul ((hv j).mul (hv k).star))
 
-/-- For a unit vector `y` with real `i`-th coordinate `r`, the vector `eᵢ - y` has Hermitian
-square `2 (1 - r)`. -/
+/-- For a unit vector {lean}`y` with real {lean}`i`-th coordinate {lean}`r`, the vector $`e_i - y`
+has Hermitian square {lean}`2 * (1 - r)`. -/
 private theorem star_dotProduct_single_sub {i : ι} {y : ι → ℍ}
     (hy : star y ⬝ᵥ y = 1) {r : ℝ} (hyi : y i = r) :
     star (Pi.single i 1 - y) ⬝ᵥ (Pi.single i 1 - y) = ((2 * (1 - r) : ℝ) : ℍ) := by
@@ -287,8 +296,9 @@ private theorem star_dotProduct_single_sub {i : ι} {y : ι → ℍ}
   ext <;> simp
   ring
 
-/-- **The quaternionic Householder matrix is unitary.** If `y` is a unit vector whose `i`-th
-coordinate is real, then `quaternionHouseholder i y` belongs to `unitary (Matrix ι ι ℍ)`. -/
+/-- *The quaternionic Householder matrix is unitary.* If {lean}`y` is a unit vector whose
+{lean}`i`-th coordinate is real, then {lean}`quaternionHouseholder i y` belongs to
+{lean}`unitary (Matrix ι ι ℍ)`. -/
 theorem quaternionHouseholder_mem_unitary {i : ι} {y : ι → ℍ}
     (hy : star y ⬝ᵥ y = 1) {r : ℝ} (hyi : y i = r) :
     quaternionHouseholder i y ∈ unitary (Matrix ι ι ℍ) := by
@@ -301,8 +311,8 @@ theorem quaternionHouseholder_mem_unitary {i : ι} {y : ι → ℍ}
   exact Matrix.one_sub_smul_vecMulVec_mem_unitary
     (by rw [star_dotProduct_single_sub hy hyi, Quaternion.algebraMap_def]) hcs
 
-/-- **Action of the quaternionic Householder matrix on `eᵢ`.** If `y` is a unit vector whose `i`-th
-coordinate is real, then `quaternionHouseholder i y *ᵥ Pi.single i 1 = y`. -/
+/-- *Action of the quaternionic Householder matrix on $`e_i`.* If {lean}`y` is a unit vector whose
+{lean}`i`-th coordinate is real, then {lean}`quaternionHouseholder i y *ᵥ Pi.single i 1 = y`. -/
 theorem quaternionHouseholder_mulVec_single_one {i : ι} {y : ι → ℍ}
     (hy : star y ⬝ᵥ y = 1) {r : ℝ} (hyi : y i = r) :
     quaternionHouseholder i y *ᵥ Pi.single i 1 = y := by
@@ -331,9 +341,9 @@ section Transitive
 
 variable [DecidableEq ι]
 
-/-- **The compact symplectic group acts transitively on the unit sphere of `ℍⁿ`**: every unit
-vector `x` is the image `A eᵢ` of the basis vector `eᵢ` under a quaternionic unitary matrix
-`A`. -/
+/-- *The compact symplectic group acts transitively on the unit sphere of $`\mathbb{H}^n`*: every
+unit vector {lean}`x` is the image $`A e_i` of the basis vector $`e_i` under a quaternionic unitary
+matrix $`A`. -/
 theorem exists_quaternionUnitaryIsometry_apply_single_eq (i : ι)
     {x : PiLp 2 fun _ : ι ↦ ℍ} (hx : ‖x‖ = 1) :
     ∃ A, quaternionUnitaryIsometry ι A (WithLp.toLp 2 (Pi.single i 1)) = x := by
@@ -374,20 +384,22 @@ section SphereAction
 
 variable [DecidableEq ι]
 
-/-- The compact symplectic group acts on the unit sphere of `ℍⁿ = PiLp 2 (fun _ : ι ↦ ℍ)` by
-left multiplication `A • x = A x`. -/
+/-- The compact symplectic group acts on the unit sphere of
+$`\mathbb{H}^n = \operatorname{PiLp}(2, (\_ : \iota) \mapsto \mathbb{H})` by left multiplication
+$`A \cdot x = A x`. -/
 instance instMulActionUnitaryMatrixQuaternionSphere :
     MulAction (unitary (Matrix ι ι ℍ)) (sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) :=
   .compHom _ (quaternionUnitaryIsometry ι)
 
-/-- The action of a quaternionic unitary matrix on the unit sphere of `ℍⁿ` is the restriction of
-`TauCeti.quaternionUnitaryIsometry`. -/
+/-- The action of a quaternionic unitary matrix on the unit sphere of $`\mathbb{H}^n` is the
+restriction of {name}`TauCeti.quaternionUnitaryIsometry`. -/
 theorem quaternionUnitary_smul_sphere_def (A : unitary (Matrix ι ι ℍ))
     (x : sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) :
     A • x = quaternionUnitaryIsometry ι A • x :=
   MulAction.compHom_smul_def (quaternionUnitaryIsometry ι) A x
 
-/-- Coercing `A • x` from the unit sphere to `ℍⁿ` gives `quaternionUnitaryIsometry ι A x`. -/
+/-- Coercing $`A \cdot x` from the unit sphere to $`\mathbb{H}^n` gives
+{lean}`quaternionUnitaryIsometry ι A x`. -/
 @[simp]
 theorem coe_quaternionUnitary_smul_sphere (A : unitary (Matrix ι ι ℍ))
     (x : sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) :
@@ -395,8 +407,8 @@ theorem coe_quaternionUnitary_smul_sphere (A : unitary (Matrix ι ι ℍ))
       quaternionUnitaryIsometry ι A x := by
   rw [quaternionUnitary_smul_sphere_def, LinearIsometryEquiv.coe_smul_unitSphere]
 
-/-- The action of the compact symplectic group on the unit sphere of `ℍⁿ` commutes with right
-multiplication by unit quaternions. -/
+/-- The action of the compact symplectic group on the unit sphere of $`\mathbb{H}^n` commutes with
+right multiplication by unit quaternions. -/
 instance instSMulCommClassUnitaryMatrixQuaternionSphere :
     SMulCommClass (unitary (Matrix ι ι ℍ)) (sphere (0 : ℍ) 1)ᵐᵒᵖ
       (sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) where
@@ -404,14 +416,14 @@ instance instSMulCommClassUnitaryMatrixQuaternionSphere :
     simp only [coe_quaternionUnitary_smul_sphere, Sphere.coe_op_sphere_smul,
       quaternionUnitaryIsometry_op_smul]
 
-/-- The compact symplectic group acts on the unit sphere of `ℍⁿ` by isometries. -/
+/-- The compact symplectic group acts on the unit sphere of $`\mathbb{H}^n` by isometries. -/
 instance instIsIsometricSMulUnitaryMatrixQuaternionSphere :
     IsIsometricSMul (unitary (Matrix ι ι ℍ)) (sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) :=
   ⟨fun A x y ↦ by
     simp only [quaternionUnitary_smul_sphere_def]
     exact isometry_smul _ (quaternionUnitaryIsometry ι A) x y⟩
 
-/-- The action of the compact symplectic group on the unit sphere of `ℍⁿ` is jointly
+/-- The action of the compact symplectic group on the unit sphere of $`\mathbb{H}^n` is jointly
 continuous. -/
 instance instContinuousSMulUnitaryMatrixQuaternionSphere :
     ContinuousSMul (unitary (Matrix ι ι ℍ)) (sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) where
@@ -420,8 +432,8 @@ instance instContinuousSMulUnitaryMatrixQuaternionSphere :
       (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).congr fun p ↦
         (coe_quaternionUnitary_smul_sphere p.1 p.2).symm
 
-/-- The compact symplectic group `Sp(ι)` acts transitively on the unit sphere of `ℍⁿ` (vacuously
-when `ι` is empty, since the unit sphere is then empty). -/
+/-- The compact symplectic group $`\operatorname{Sp}(\iota)` acts transitively on the unit sphere of
+$`\mathbb{H}^n` (vacuously when {lean}`ι` is empty, since the unit sphere is then empty). -/
 instance instIsPretransitiveUnitaryMatrixQuaternionSphere :
     MulAction.IsPretransitive (unitary (Matrix ι ι ℍ))
       (sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) := by

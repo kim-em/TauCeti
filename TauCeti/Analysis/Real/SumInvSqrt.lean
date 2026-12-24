@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial sums of inverse square roots
 
-The partial sums of `1 / √(t + 1)` grow at most like `2 * √n`, because each term
-`1 / √(t + 1)` is at most `2 * (√(t + 1) - √t)` and these differences telescope. Such sums
-appear as the total of the step sizes `1 / √(t + 1)` in online gradient descent.
+The partial sums of $`1 / \sqrt{t + 1}` grow at most like $`2 \cdot \sqrt{n}`, because each term
+$`1 / \sqrt{t + 1}` is at most $`2 \cdot (\sqrt{t + 1} - \sqrt{t})` and these differences telescope.
+Such sums appear as the total of the step sizes $`1 / \sqrt{t + 1}` in online gradient descent.
 
 ## Main results
 
-* `Real.sum_range_inv_sqrt_succ_le`: `∑_{t < n} 1 / √(t + 1) ≤ 2 * √n`.
-* `Real.sum_Icc_inv_sqrt_le`: the same bound, `∑_{1 ≤ k ≤ n} 1 / √k ≤ 2 * √n`, indexed by `k`.
+* {forward}`Real.sum_range_inv_sqrt_succ_le`: $`\sum_{t < n} 1 / \sqrt{t + 1} \le 2 \cdot \sqrt{n}`.
+* {forward}`Real.sum_Icc_inv_sqrt_le`: the same bound,
+  $`\sum_{1 \le k \le n} 1 / \sqrt{k} \le 2 \cdot \sqrt{n}`, indexed by $`k`.
 -/
 
 public section
@@ -26,8 +30,8 @@ open Finset
 
 namespace Real
 
-/-- The partial sums of `1 / √(t + 1)` grow at most like `2 * √n`:
-`∑_{t < n} 1 / √(t + 1) ≤ 2 * √n`. -/
+/-- The partial sums of $`1 / \sqrt{t + 1}` grow at most like $`2 \cdot \sqrt{n}`:
+$`\sum_{t < n} 1 / \sqrt{t + 1} \le 2 \cdot \sqrt{n}`. -/
 theorem sum_range_inv_sqrt_succ_le (n : ℕ) :
     ∑ t ∈ range n, (√((t : ℝ) + 1))⁻¹ ≤ 2 * √(n : ℝ) := by
   induction n with
@@ -42,7 +46,7 @@ theorem sum_range_inv_sqrt_succ_le (n : ℕ) :
       (inv_le_iff_one_le_mul₀ hb).2 (by nlinarith [sq_nonneg (√((n : ℝ) + 1) - √(n : ℝ))])
     linarith
 
-/-- The sum of `1 / √k` over `1 ≤ k ≤ n` is at most `2 * √n`. -/
+/-- The sum of $`1 / \sqrt{k}` over $`1 \le k \le n` is at most $`2 \cdot \sqrt{n}`. -/
 theorem sum_Icc_inv_sqrt_le (n : ℕ) : ∑ k ∈ Icc 1 n, (√(k : ℝ))⁻¹ ≤ 2 * √(n : ℝ) := by
   have h : Icc 1 n = (range n).map (addRightEmbedding 1) := by
     rw [range_eq_Ico, map_add_right_Ico, zero_add, Ico_add_one_right_eq_Icc]

@@ -8,26 +8,31 @@ module
 public import TauCeti.Analysis.Semigroups.Generator.Invariance
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of semigroup orbits
 
 This file characterizes membership in the infinitesimal generator domain by right
 differentiability of the orbit at zero. For a vector in the generator domain, it computes the
-right derivative at every nonnegative time in the equivalent forms `A (S t x)` and `S t (A x)`.
+right derivative at every nonnegative time in the equivalent forms $`A(S(t)(x))` and $`S(t)(A(x))`.
 It also proves that a generator-domain orbit has a derivative within the whole nonnegative
 half-line, hence a two-sided derivative at positive times. An orbit that enters the generator
 domain at a nonnegative time is differentiable at every later time.
 
-For an initial vector `y ∈ D(A)`, the backward orbit `u ↦ S (t - u) y` has derivative
-`-S (t - s) (A y)` at `s < t` by `StronglyContinuousSemigroup.hasDerivAt_realOperator_sub`.
+For an initial vector $`y \in D(A)`, the backward orbit $`u \mapsto S (t - u) y` has derivative
+$`-S(t - s)(A(y))` at $`s < t` by
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.hasDerivAt_realOperator_sub)}`StronglyContinuousSemigroup.hasDerivAt_realOperator_sub`.
 
-Finally, `StronglyContinuousSemigroup.slope_apply_realOperator_eq` rebases an orbit inside a
-slope by the semigroup law, and
-`StronglyContinuousSemigroup.hasDerivWithinAt_apply_realOperator_of_tendsto` differentiates an
-orbit inside an operator family: the right derivative of `u ↦ F u (S u x)` at `s` is the sum of
-the limit of the rebased orbit difference quotient pushed through `F u` and the right derivative
-of `u ↦ F u (S s x)`.
+Finally,
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.slope_apply_realOperator_eq)}`StronglyContinuousSemigroup.slope_apply_realOperator_eq`
+rebases an orbit inside a slope by the semigroup law, and
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.hasDerivWithinAt_apply_realOperator_of_tendsto)}`StronglyContinuousSemigroup.hasDerivWithinAt_apply_realOperator_of_tendsto`
+differentiates an orbit inside an operator family: the right derivative of
+$`u \mapsto F(u)(S(u)(x))` at $`s` is the sum of the limit of the rebased orbit difference quotient
+pushed through $`F(u)` and the right derivative of $`u \mapsto F(u)(S(s)(x))`.
 
 ## References
 
@@ -70,8 +75,8 @@ theorem realOperator_derivWithin_zero (S : StronglyContinuousSemigroup X) (x : S
       S.generator ⟨x, by rw [S.generator_domain]; exact x.property⟩ :=
   (S.realOperator_hasDerivWithinAt_zero x).derivWithin (uniqueDiffWithinAt_Ici 0)
 
-/-- The orbit has right derivative `y` at zero exactly when its initial vector belongs to the
-generator domain and the generator value is `y`. -/
+/-- The orbit has right derivative {lean}`y` at zero exactly when its initial vector belongs to the
+generator domain and the generator value is {lean}`y`. -/
 theorem realOperator_hasDerivWithinAt_zero_iff (S : StronglyContinuousSemigroup X) (x y : X) :
     HasDerivWithinAt (fun s : ℝ => S.realOperator s x) y (Set.Ici 0) 0 ↔
       ∃ hx : x ∈ S.domain,
@@ -108,10 +113,11 @@ theorem mem_domain_iff_differentiableWithinAt_realOperator_zero
 
 /-! ## Right derivatives at nonnegative times -/
 
-/-- **Rebasing a semigroup orbit inside a slope.** For any family `F` of operators and nonnegative
-times `0 ≤ s ≤ u`, the slope at `s` of `u ↦ F u (S u x)` splits, by the semigroup law
-`S u x = S (u - s) (S s x)`, into the difference quotient of the orbit of `S s x` rebased at `s`
-and pushed through `F u`, plus the slope of `u ↦ F u (S s x)`. -/
+/-- *Rebasing a semigroup orbit inside a slope.* For any family {lean}`F` of operators and
+nonnegative times $`0 \le s \le u`, the slope at {lean}`s` of $`u \mapsto F(u)(S(u)(x))` splits, by
+the semigroup law $`S(u)(x) = S(u - s)(S(s)(x))`, into the difference quotient of the orbit of
+$`S(s)(x)` rebased at {lean}`s` and pushed through {lean}`F u`, plus the slope of
+$`u \mapsto F(u)(S(s)(x))`. -/
 theorem slope_apply_realOperator_eq (S : StronglyContinuousSemigroup X) (F : ℝ → X →L[ℝ] X)
     (x : X) {s u : ℝ} (hs : 0 ≤ s) (hu : s ≤ u) :
     slope (fun v : ℝ => F v (S.realOperator v x)) s u =
@@ -121,12 +127,12 @@ theorem slope_apply_realOperator_eq (S : StronglyContinuousSemigroup X) (F : ℝ
   simp only [slope_def_module, hSu, map_smul, map_sub, smul_sub]
   abel
 
-/-- **Differentiating an orbit inside an operator family.** At a nonnegative time `s`, if the
-difference quotient of the orbit of `S s x`, rebased at `s` and pushed through `F u`, converges to
-`b`, and `u ↦ F u (S s x)` has right derivative `c` at `s`, then `u ↦ F u (S u x)` has right
-derivative `b + c` at `s`.  With `F ≡ id` and `S s x` in the generator domain this specialises to
-`realOperator_hasDerivWithinAt`; generator uniqueness takes `F u = S' (t - u)` for a second
-semigroup `S'`. -/
+/-- *Differentiating an orbit inside an operator family.* At a nonnegative time {lean}`s`, if the
+difference quotient of the orbit of $`S(s)(x)`, rebased at {lean}`s` and pushed through $`F(u)`,
+converges to {lean}`b`, and $`u \mapsto F(u)(S(s)(x))` has right derivative {lean}`c` at {lean}`s`,
+then $`u \mapsto F(u)(S(u)(x))` has right derivative $`b + c` at {lean}`s`. With $`F \equiv id` and
+$`S(s)(x)` in the generator domain this specialises to {forward}`realOperator_hasDerivWithinAt`;
+generator uniqueness takes $`F(u) = S'(t - u)` for a second semigroup $`S'`. -/
 theorem hasDerivWithinAt_apply_realOperator_of_tendsto (S : StronglyContinuousSemigroup X)
     (F : ℝ → X →L[ℝ] X) (x : X) {s : ℝ} (hs : 0 ≤ s) {b c : X}
     (hquot : Filter.Tendsto (fun u : ℝ =>
@@ -278,9 +284,9 @@ orbit of its generator. In particular, the derivative at zero is a right derivat
   rw [(S.realOperator_hasDerivWithinAt_Ici x ht).derivWithin
     (uniqueDiffOn_Ici 0 t ht), S.realOperator_generator_map x]
 
-/-- **The backwards orbit of a domain point.** Reading the orbit of `y ∈ D(A)` backwards from a
-fixed time `t`, the derivative at `s < t` is the negative of the generator transported along the
-remaining time `t - s`. -/
+/-- *The backwards orbit of a domain point.* Reading the orbit of $`y \in D(A)` backwards from a
+fixed time {lean}`t`, the derivative at $`s < t` is the negative of the generator transported along
+the remaining time $`t - s`. -/
 theorem hasDerivAt_realOperator_sub [CompleteSpace X] {S : StronglyContinuousSemigroup X}
     {t s : ℝ} (hrpos : 0 < t - s) {y a : X} (hy : y ∈ S.generator.domain)
     (hSa : S.generator ⟨y, hy⟩ = a) :

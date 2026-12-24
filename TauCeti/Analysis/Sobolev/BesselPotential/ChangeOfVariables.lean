@@ -19,88 +19,94 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.Analysis.Sobolev.BesselPotential.OrderInterpolation
 import TauCeti.Analysis.Sobolev.BesselPotential.SmoothMultiplier
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of variables in Bessel-potential spaces
 
-## Integer orders, `1 < p < ∞`
+## Integer orders, $`1 < p < \infty`
 
-For `1 < p < ∞` and a natural order `k`, the real Bessel-potential functions
-`TemperedDistribution.realSobolevFunctions E k p` are preserved by precomposition with a change of
-variables of order `k` of the whole space (`TauCeti.Wkp.IsChangeOfVariables`): a `Cᵏ`
-injective map with bounded derivatives of orders `1` through `k` and Jacobian determinant bounded
-away from zero. In particular they are invariant under translations and under linear
-automorphisms of `E`. The proof passes through the weak-derivative Sobolev space `W^{k,p}(E)`,
-which has the same real elements by Calderón's theorem
-(`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`), and on which precomposition is
-the bounded operator `TauCeti.Wkp.compL`.
+For $`1 < p < \infty` and a natural order $`k`, the real Bessel-potential functions
+{name}`TemperedDistribution.realSobolevFunctions` of $`E`, $`k` and $`p` are preserved by
+precomposition with a change of variables of order $`k` of the whole space
+({name}`TauCeti.Wkp.IsChangeOfVariables`): a $`C^k` injective map with bounded derivatives of orders
+$`1` through $`k` and Jacobian determinant bounded away from zero. In particular they are invariant
+under translations and under linear automorphisms of $`E`. The proof passes through the
+weak-derivative Sobolev space $`W^{k,p}(E)`, which has the same real elements by Calderón's theorem
+({name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`), and on which precomposition
+is the bounded operator {name}`TauCeti.Wkp.compL`.
 
-## Pullback of distributions at every real order, `1 < p < ∞`
+## Pullback of distributions at every real order, $`1 < p < \infty`
 
-For tempered distributions with values in a complex Hilbert space and every real order `s`,
-positive or negative, the pullback `Φ^*` (`TemperedDistribution.compCLM`) along a bijection `Φ`
-such that `Φ` and `Φ⁻¹` have temperate growth and bounded derivatives of orders `1` to
-`⌈|s|⌉ + 1` preserves `H^{s,p}`, and restricts to an isomorphism of `H^{s,p}` with inverse the
-pullback along `Φ⁻¹`.
-These are the coordinate changes that make the Sobolev norms of sections of a vector bundle
-independent of the chart. The integer orders `k` come first. Each step of the proof is an
-induction on `k`, starting from `H^{0,p} = Lᵖ`, which `Φ^*` preserves because the Jacobian of `Φ`
-is bounded below in terms of `DΦ⁻¹`
-(`TemperedDistribution.exists_compCLM_toTemperedDistribution_eq_and_norm_le`).
+For tempered distributions with values in a complex Hilbert space and every real order $`s`,
+positive or negative, the pullback $`\Phi^*` ({name}`TemperedDistribution.compCLM`) along a
+bijection $`\Phi` such that $`\Phi` and $`\Phi^{-1}` have temperate growth and bounded derivatives
+of orders $`1` to $`\lceil|s|\rceil + 1` preserves $`H^{s,p}`, and restricts to an isomorphism of
+$`H^{s,p}` with inverse the pullback along $`\Phi^{-1}`. These are the coordinate changes that make
+the Sobolev norms of sections of a vector bundle independent of the chart. The integer orders $`k`
+come first. Each step of the proof is an induction on $`k`, starting from $`H^{0,p} = L^p`, which
+$`\Phi^*` preserves because the Jacobian of $`\Phi` is bounded below in terms of $`D\Phi^{-1}`
+({name}`TemperedDistribution.exists_compCLM_toTemperedDistribution_eq_and_norm_le`).
 
-* Going up, a distribution lies in `H^{k+1,p}` exactly when it lies in `Lᵖ` and its directional
-  derivatives lie in `H^{k,p}` (`TemperedDistribution.memSobolev_natCast_add_one_iff`). By the
-  chain rule `∂_v (Φ^* T) = ∑ᵢ cᵢ Φ^* (∂_{bᵢ} T)` (`TemperedDistribution.lineDerivOp_compCLM`),
-  where `DΦ(x) v = ∑ᵢ cᵢ(x) bᵢ`, and the coefficients `cᵢ` multiply `H^{k,p}` into itself
-  (`TemperedDistribution.MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le`).
-* Going down, a distribution lies in `H^{-k-1,p}` exactly when it is `u + ∑ᵢ ∂ᵢ wᵢ` with `u` and
-  `wᵢ` in `H^{-k,p}` (`TemperedDistribution.memSobolev_sub_one_iff`). The chain rule for `Φ⁻¹`
-  gives `Φ^* (∂ᵢ wᵢ) = ∑ⱼ cᵢⱼ ∂ⱼ (Φ^* wᵢ)` (`TemperedDistribution.compCLM_lineDerivOp`), where
-  `DΦ⁻¹(Φ x) bᵢ = ∑ⱼ cᵢⱼ(x) bⱼ`, and the Leibniz rule
-  `cᵢⱼ ∂ⱼ (Φ^* wᵢ) = ∂ⱼ (cᵢⱼ Φ^* wᵢ) - (∂ⱼ cᵢⱼ) Φ^* wᵢ` puts `Φ^* T` in the same form
-  (`TemperedDistribution.compCLM_lineDerivOp_eq_sum_sub`).
+* Going up, a distribution lies in $`H^{k+1,p}` exactly when it lies in $`L^p` and its directional
+  derivatives lie in $`H^{k,p}` ({name}`TemperedDistribution.memSobolev_natCast_add_one_iff`). By
+  the chain rule $`\partial_v (\Phi^* T) = \sum_i c_i \Phi^* (\partial_{b_i} T)`
+  ({name}`TemperedDistribution.lineDerivOp_compCLM`), where $`D\Phi(x) v = \sum_i c_i(x) b_i`, and
+  the coefficients $`c_i` multiply $`H^{k,p}` into itself
+  ({name}`TemperedDistribution.MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le`).
+* Going down, a distribution lies in $`H^{-k-1,p}` exactly when it is $`u + \sum_i \partial_i w_i`
+  with $`u` and $`w_i` in $`H^{-k,p}` ({name}`TemperedDistribution.memSobolev_sub_one_iff`). The
+  chain rule for $`\Phi^{-1}` gives
+  $`\Phi^* (\partial_i w_i) = \sum_j c_{ij} \partial_j (\Phi^* w_i)`
+  ({name}`TemperedDistribution.compCLM_lineDerivOp`), where
+  $`D\Phi^{-1}(\Phi(x)) b_i = \sum_j c_{ij}(x) b_j`, and the Leibniz rule
+  $`c_{ij} \partial_j (\Phi^* w_i) = \partial_j (c_{ij} \Phi^* w_i) - (\partial_j c_{ij}) \Phi^* w_i`
+  puts $`\Phi^* T` in the same form ({name}`TemperedDistribution.compCLM_lineDerivOp_eq_sum_sub`).
 
-A real order `s` that is not an integer lies between `⌊s⌋` and `⌊s⌋ + 1`, and `H^{s,p}` is the
-complex interpolation space `[H^{⌊s⌋,p}, H^{⌊s⌋+1,p}]_θ` with `θ = s - ⌊s⌋`
-(`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`). A continuous
-linear map of tempered distributions preserving both endpoint spaces therefore preserves
-`H^{s,p}` (`TemperedDistribution.MemSobolev.map_of_memSobolev_of_memSobolev`, applied through
-`TemperedDistribution.MemSobolev.map_of_forall_intCast`).
-In particular the real `H^{s,p}` functions of every real order are invariant under linear
-automorphisms of `E`.
+A real order $`s` that is not an integer lies between $`\lfloor s\rfloor` and
+$`\lfloor s\rfloor + 1`, and $`H^{s,p}` is the complex interpolation space
+$`[H^{\lfloor s\rfloor,p}, H^{\lfloor s\rfloor+1,p}]_{\theta}` with $`\theta = s - \lfloor s\rfloor`
+({name}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`). A
+continuous linear map of tempered distributions preserving both endpoint spaces therefore preserves
+$`H^{s,p}` ({name}`TemperedDistribution.MemSobolev.map_of_memSobolev_of_memSobolev`, applied through
+{name}`TemperedDistribution.MemSobolev.map_of_forall_intCast`). In particular the real $`H^{s,p}`
+functions of every real order are invariant under linear automorphisms of $`E`.
 
 ## Main results
 
-* `TemperedDistribution.comp_mem_realSobolevFunctions_natCast`: precomposition with a change of
-  variables of order `k` preserves the real elements of `H^{k,p}`.
-* `TemperedDistribution.comp_add_mem_realSobolevFunctions_natCast`: translations.
-* `TemperedDistribution.comp_continuousLinearEquiv_mem_realSobolevFunctions`: linear
+* {forward}`TemperedDistribution.comp_mem_realSobolevFunctions_natCast`: precomposition with a
+  change of variables of order $`k` preserves the real elements of $`H^{k,p}`.
+* {forward}`TemperedDistribution.comp_add_mem_realSobolevFunctions_natCast`: translations.
+* {forward}`TemperedDistribution.comp_continuousLinearEquiv_mem_realSobolevFunctions`: linear
   automorphisms, at every real order.
-* `TemperedDistribution.MemSobolev.compCLM_of_norm_fderiv_symm_le`: the pullback preserves
-  `H^{0,p} = Lᵖ`, for `1 ≤ p ≤ ∞`.
-* `TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le`,
-  `TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_neg` and
-  `TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_intCast`: the pullback
-  preserves `H^{k,p}`, `H^{-k,p}` and `H^{k,p}` for `k ∈ ℤ`, for `1 < p < ∞`.
-* `TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_natCeil`: the pullback
-  preserves `H^{s,p}` for every real `s`, for `1 < p < ∞`.
-* `BesselPotentialSpace.compCLE`: the pullback as an isomorphism of `H^{s,p}`, `s ∈ ℝ`, with
-  inverse the pullback along `Φ⁻¹` (`BesselPotentialSpace.compCLE_symm`); on Schwartz functions it
-  is composition with `Φ` (`BesselPotentialSpace.compCLE_toBesselPotentialSpaceCLM`).
-* `BesselPotentialSpace.compContinuousLinearEquiv`: the pullback along a continuous linear
-  automorphism of `E`, as an isomorphism of `H^{s,p}`, `s ∈ ℝ`, with its identity and composition
-  laws `BesselPotentialSpace.compContinuousLinearEquiv_refl` and
-  `BesselPotentialSpace.compContinuousLinearEquiv_trans`; for `s ≥ 0` its `Lᵖ` function is
-  composition with the automorphism
-  (`BesselPotentialSpace.coeFn_inclusionLp_compContinuousLinearEquiv`), and it satisfies the
-  chain rule `∂_v (u ∘ e) = (∂_{e v} u) ∘ e`
-  (`BesselPotentialSpace.lineDerivCLM_compContinuousLinearEquiv`).
+* {forward}`TemperedDistribution.MemSobolev.compCLM_of_norm_fderiv_symm_le`: the pullback preserves
+  $`H^{0,p} = L^p`, for $`1 \le p \le \infty`.
+* {forward}`TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le`,
+  {forward}`TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_neg` and
+  {forward}`TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_intCast`: the pullback
+  preserves $`H^{k,p}`, $`H^{-k,p}` and $`H^{k,p}` for $`k \in \mathbb{Z}`, for $`1 < p < \infty`.
+* {forward}`TemperedDistribution.MemSobolev.compCLM_of_norm_iteratedFDeriv_le_natCeil`: the pullback
+  preserves $`H^{s,p}` for every real $`s`, for $`1 < p < \infty`.
+* {forward}`BesselPotentialSpace.compCLE`: the pullback as an isomorphism of $`H^{s,p}`,
+  $`s \in \mathbb{R}`, with inverse the pullback along $`\Phi^{-1}`
+  ({forward}`BesselPotentialSpace.compCLE_symm`); on Schwartz functions it is composition with
+  $`\Phi` ({forward}`BesselPotentialSpace.compCLE_toBesselPotentialSpaceCLM`).
+* {forward}`BesselPotentialSpace.compContinuousLinearEquiv`: the pullback along a continuous linear
+  automorphism of $`E`, as an isomorphism of $`H^{s,p}`, $`s \in \mathbb{R}`, with its identity and
+  composition laws {forward}`BesselPotentialSpace.compContinuousLinearEquiv_refl` and
+  {forward}`BesselPotentialSpace.compContinuousLinearEquiv_trans`; for $`s \ge 0` its $`L^p`
+  function is composition with the automorphism
+  ({forward}`BesselPotentialSpace.coeFn_inclusionLp_compContinuousLinearEquiv`), and it satisfies
+  the chain rule $`\partial_v (u \circ e) = (\partial_{e(v)} u) \circ e`
+  ({forward}`BesselPotentialSpace.lineDerivCLM_compContinuousLinearEquiv`).
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §1
-  (invariance of `H^s` under diffeomorphisms, via integer orders, duality and interpolation).
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976, §§4.1, 6.4.
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §1
+  (invariance of $`H^s` under diffeomorphisms, via integer orders, duality and interpolation).
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, §§4.1, 6.4.
 -/
 
 public section
@@ -115,9 +121,9 @@ open scoped ENNReal
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Changes of variables in `H^{k,p}`.** For `1 < p < ∞` and a natural order `k`, precomposition
-with a change of variables of order `k` of the whole space preserves the real Bessel-potential
-functions of order `k`. -/
+/-- *Changes of variables in $`H^{k,p}`.* For $`1 < p < \infty` and a natural order {lean}`k`,
+precomposition with a change of variables of order {lean}`k` of the whole space preserves the real
+Bessel-potential functions of order {lean}`k`. -/
 theorem comp_mem_realSobolevFunctions_natCast (hp : 1 < p) (hp_top : p ≠ ∞) {k : ℕ}
     {Φ : E → E} {L c : ℝ} (hΦ : Wkp.IsChangeOfVariables k ⊤ ⊤ Φ L c) {f : E → ℝ}
     (hf : f ∈ realSobolevFunctions E k p) :
@@ -143,15 +149,15 @@ theorem comp_mem_realSobolevFunctions_natCast (hp : 1 < p) (hp_top : p ≠ ∞) 
   filter_upwards [hcomp, hpull] with x h₁ h₂
   rw [hu', h₁, h₂]
 
-/-- For `1 < p < ∞` and a natural order `k`, the real Bessel-potential functions of order `k` are
-invariant under translation. -/
+/-- For $`1 < p < \infty` and a natural order {lean}`k`, the real Bessel-potential functions of
+order {lean}`k` are invariant under translation. -/
 theorem comp_add_mem_realSobolevFunctions_natCast (hp : 1 < p) (hp_top : p ≠ ∞) {k : ℕ}
     (a : E) {f : E → ℝ} (hf : f ∈ realSobolevFunctions E k p) :
     (fun x ↦ f (x + a)) ∈ realSobolevFunctions E k p :=
   comp_mem_realSobolevFunctions_natCast hp hp_top
     (Wkp.IsChangeOfVariables.add_const a (Set.mapsTo_univ _ _)) hf
 
-/-! ### Pullback of tempered distributions in `H^{s,p}` -/
+/-! ### Pullback of tempered distributions in $`H^{s,p}` -/
 
 section Pullback
 
@@ -163,9 +169,9 @@ section NormedSpace
 
 variable [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- **Pullback on `H^{0,p} = Lᵖ`.** If `Φ` is a bijection such that `Φ` and `Φ⁻¹` have temperate
-growth and `DΦ⁻¹` is bounded, then `Φ^* T ∈ H^{0,p}` for every `T ∈ H^{0,p}`, for every
-`1 ≤ p ≤ ∞`. -/
+/-- *Pullback on $`H^{0,p} = L^p`.* If {lean}`Φ` is a bijection such that {lean}`Φ` and $`\Phi^{-1}`
+have temperate growth and $`D\Phi^{-1}` is bounded, then $`\Phi^* T \in H^{0,p}` for every
+$`T \in H^{0,p}`, for every $`1 \le p \le \infty`. -/
 theorem MemSobolev.compCLM_of_norm_fderiv_symm_le {Φ : E ≃ E}
     (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΨb : ∃ C, ∀ x, ‖fderiv ℝ Φ.symm x‖ ≤ C) {T : 𝓢'(E, F)} (hT : MemSobolev 0 p T) :
@@ -184,9 +190,10 @@ end NormedSpace
 
 variable [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Pullback on `H^{k,p}`.** Let `1 < p < ∞` and let `Φ` be a bijection such that `Φ` and
-`Φ⁻¹` have temperate growth, the derivatives of `Φ` of orders `1` to `k` are bounded and `DΦ⁻¹`
-is bounded. Then `Φ^* T ∈ H^{k,p}` for every `T ∈ H^{k,p}`. -/
+/-- *Pullback on $`H^{k,p}`.* Let $`1 < p < \infty` and let {lean}`Φ` be a bijection such that
+{lean}`Φ` and $`\Phi^{-1}` have temperate growth, the derivatives of {lean}`Φ` of orders $`1` to
+{lean}`k` are bounded and $`D\Phi^{-1}` is bounded. Then $`\Phi^* T \in H^{k,p}` for every
+$`T \in H^{k,p}`. -/
 theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le (hp : 1 < p) (hp_top : p ≠ ∞) {k : ℕ}
     {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ k → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -215,9 +222,10 @@ theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le (hp : 1 < p) (hp_top : p �
     exact MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le hp hp_top hc
       (ih (fun n h₁ h₂ ↦ hΦb n h₁ (by omega)) (by simpa using hT'.2 (b i)))
 
-/-- **Pullback on `H^{-k,p}`.** Let `1 < p < ∞` and let `Φ` be a bijection such that `Φ` and
-`Φ⁻¹` have temperate growth, the derivatives of `Φ` of orders `1` to `k` are bounded and those of
-`Φ⁻¹` of orders `1` to `k + 1` are bounded. Then `Φ^* T ∈ H^{-k,p}` for every `T ∈ H^{-k,p}`. -/
+/-- *Pullback on $`H^{-k,p}`.* Let $`1 < p < \infty` and let {lean}`Φ` be a bijection such that
+{lean}`Φ` and $`\Phi^{-1}` have temperate growth, the derivatives of {lean}`Φ` of orders $`1` to
+{lean}`k` are bounded and those of $`\Phi^{-1}` of orders $`1` to $`k + 1` are bounded. Then
+$`\Phi^* T \in H^{-k,p}` for every $`T \in H^{-k,p}`. -/
 theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le_neg (hp : 1 < p) (hp_top : p ≠ ∞) {k : ℕ}
     {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ k → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -270,10 +278,10 @@ theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le_neg (hp : 1 < p) (hp_top : 
       simp only [Finset.sum_sub_distrib]
       abel
 
-/-- **Pullback on `H^{k,p}` for every integer `k`.** Let `1 < p < ∞` and let `Φ` be a bijection
-such that `Φ` and `Φ⁻¹` have temperate growth, the derivatives of `Φ` of orders `1` to `|k|` are
-bounded and those of `Φ⁻¹` of orders `1` to `|k| + 1` are bounded. Then `Φ^* T ∈ H^{k,p}` for
-every `T ∈ H^{k,p}`. -/
+/-- *Pullback on $`H^{k,p}` for every integer {lean}`k`.* Let $`1 < p < \infty` and let {lean}`Φ` be
+a bijection such that {lean}`Φ` and $`\Phi^{-1}` have temperate growth, the derivatives of {lean}`Φ`
+of orders $`1` to $`|k|` are bounded and those of $`\Phi^{-1}` of orders $`1` to $`|k| + 1` are
+bounded. Then $`\Phi^* T \in H^{k,p}` for every $`T \in H^{k,p}`. -/
 theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le_intCast (hp : 1 < p) (hp_top : p ≠ ∞)
     {k : ℤ} {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
@@ -288,10 +296,10 @@ theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le_intCast (hp : 1 < p) (hp_to
     exact hT.compCLM_of_norm_iteratedFDeriv_le_neg hp hp_top hΦ hΨ (by simpa using hΦb)
       (by simpa using hΨb)
 
-/-- **Pullback on `H^{s,p}` for every real `s`.** Let `1 < p < ∞` and let `Φ` be a bijection such
-that `Φ` and `Φ⁻¹` have temperate growth, the derivatives of `Φ` of orders `1` to `⌈|s|⌉` are
-bounded and those of `Φ⁻¹` of orders `1` to `⌈|s|⌉ + 1` are bounded. Then `Φ^* T ∈ H^{s,p}` for
-every `T ∈ H^{s,p}`. -/
+/-- *Pullback on $`H^{s,p}` for every real {lean}`s`.* Let $`1 < p < \infty` and let {lean}`Φ` be a
+bijection such that {lean}`Φ` and $`\Phi^{-1}` have temperate growth, the derivatives of {lean}`Φ`
+of orders $`1` to $`\lceil|s|\rceil` are bounded and those of $`\Phi^{-1}` of orders $`1` to
+$`\lceil|s|\rceil + 1` are bounded. Then $`\Phi^* T \in H^{s,p}` for every $`T \in H^{s,p}`. -/
 theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le_natCeil (hp : 1 < p) (hp_top : p ≠ ∞)
     {s : ℝ} {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
@@ -304,8 +312,8 @@ theorem MemSobolev.compCLM_of_norm_iteratedFDeriv_le_natCeil (hp : 1 < p) (hp_to
 
 end Pullback
 
-/-- For `1 < p < ∞` and every real order `s`, the real Bessel-potential functions of order `s` are
-invariant under linear automorphisms of `E`. -/
+/-- For $`1 < p < \infty` and every real order {lean}`s`, the real Bessel-potential functions of
+order {lean}`s` are invariant under linear automorphisms of {lean}`E`. -/
 theorem comp_continuousLinearEquiv_mem_realSobolevFunctions (hp : 1 < p) (hp_top : p ≠ ∞)
     {s : ℝ} (e : E ≃L[ℝ] E) {f : E → ℝ} (hf : f ∈ realSobolevFunctions E s p) :
     (fun x ↦ f (e x)) ∈ realSobolevFunctions E s p := by
@@ -343,12 +351,12 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductS
   [CompleteSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (F) in
-/-- **Pullback by a diffeomorphism with bounded derivatives**, as an isomorphism of `H^{s,p}` for
-a real order `s` and `1 < p < ∞`. Here `Φ` is a bijection such that `Φ` and `Φ⁻¹` have temperate
-growth and bounded derivatives of orders `1` to `⌈|s|⌉ + 1`. It acts on the underlying
-tempered distributions by the pullback `TemperedDistribution.compCLM`
-(`BesselPotentialSpace.toDistr_compCLE`), and its inverse is the pullback along `Φ⁻¹`
-(`BesselPotentialSpace.compCLE_symm`). -/
+/-- *Pullback by a diffeomorphism with bounded derivatives*, as an isomorphism of $`H^{s,p}` for a
+real order {lean}`s` and $`1 < p < \infty`. Here {lean}`Φ` is a bijection such that {lean}`Φ` and
+$`\Phi^{-1}` have temperate growth and bounded derivatives of orders $`1` to $`\lceil|s|\rceil + 1`.
+It acts on the underlying tempered distributions by the pullback
+{name}`TemperedDistribution.compCLM` ({forward}`BesselPotentialSpace.toDistr_compCLE`), and its
+inverse is the pullback along $`\Phi^{-1}` ({forward}`BesselPotentialSpace.compCLE_symm`). -/
 def compCLE (hp : 1 < p) (hp_top : p ≠ ∞) (s : ℝ) (Φ : E ≃ E)
     (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ ⌈|s|⌉₊ + 1 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -374,14 +382,14 @@ theorem toDistr_compCLE (u : H^{s, p}(E, F)) :
       TemperedDistribution.compCLM F Φ hΦ hΨ u.toDistr :=
   toDistr_mapCLM _ _ u
 
-/-- The inverse of the pullback along `Φ` is the pullback along `Φ⁻¹`. -/
+/-- The inverse of the pullback along {lean}`Φ` is the pullback along $`\Phi^{-1}`. -/
 @[simp]
 theorem compCLE_symm :
     (compCLE F hp hp_top s Φ hΦ hΨ hΦb hΨb).symm = compCLE F hp hp_top s Φ.symm hΨ hΦ hΨb hΦb :=
   ContinuousLinearEquiv.ext <| funext fun u ↦
     (ContinuousLinearEquiv.symm_apply_eq _).2 (ext (by simp))
 
-/-- On Schwartz functions the pullback is composition with `Φ`. -/
+/-- On Schwartz functions the pullback is composition with {lean}`Φ`. -/
 @[simp]
 theorem compCLE_toBesselPotentialSpaceCLM (u : 𝓢(E, F)) :
     compCLE F hp hp_top s Φ hΦ hΨ hΦb hΨb (SchwartzMap.toBesselPotentialSpaceCLM s p u) =
@@ -390,31 +398,32 @@ theorem compCLE_toBesselPotentialSpaceCLM (u : 𝓢(E, F)) :
   ext (by simp)
 
 variable (F) in
-/-- **Pullback along a continuous linear automorphism** `e` of `E`, as an isomorphism of `H^{s,p}`
-for a real order `s` and `1 < p < ∞`: the case of `BesselPotentialSpace.compCLE` where all the
-derivatives of `e` and `e⁻¹` are bounded by their operator norms. -/
+/-- *Pullback along a continuous linear automorphism* {lean}`e` of {lean}`E`, as an isomorphism of
+$`H^{s,p}` for a real order {lean}`s` and $`1 < p < \infty`: the case of
+{name}`BesselPotentialSpace.compCLE` where all the derivatives of {lean}`e` and $`e^{-1}` are
+bounded by their operator norms. -/
 def compContinuousLinearEquiv (hp : 1 < p) (hp_top : p ≠ ∞) (s : ℝ) (e : E ≃L[ℝ] E) :
     H^{s, p}(E, F) ≃L[ℂ] H^{s, p}(E, F) :=
   compCLE F hp hp_top s e.toEquiv e.hasTemperateGrowth e.symm.hasTemperateGrowth
     (fun _ hn _ ↦ ⟨_, (e : E →L[ℝ] E).norm_iteratedFDeriv_le_norm hn⟩)
     (fun _ hn _ ↦ ⟨_, (e.symm : E →L[ℝ] E).norm_iteratedFDeriv_le_norm hn⟩)
 
-/-- The distribution of the pullback of `u` along `e` is the pullback of the distribution of `u`
-along `e`. -/
+/-- The distribution of the pullback of {lean}`u` along {lean}`e` is the pullback of the
+distribution of {lean}`u` along {lean}`e`. -/
 @[simp]
 theorem toDistr_compContinuousLinearEquiv (e : E ≃L[ℝ] E) (u : H^{s, p}(E, F)) :
     (compContinuousLinearEquiv F hp hp_top s e u).toDistr =
       TemperedDistribution.compCLMOfContinuousLinearEquiv F e u.toDistr :=
   (toDistr_compCLE u).trans (DFunLike.congr_fun (TemperedDistribution.compCLM_toEquiv _ _ _) _)
 
-/-- The inverse of the pullback along `e` is the pullback along `e⁻¹`. -/
+/-- The inverse of the pullback along {lean}`e` is the pullback along $`e^{-1}`. -/
 @[simp]
 theorem compContinuousLinearEquiv_symm (e : E ≃L[ℝ] E) :
     (compContinuousLinearEquiv F hp hp_top s e).symm =
       compContinuousLinearEquiv F hp hp_top s e.symm :=
   compCLE_symm
 
-/-- On Schwartz functions the pullback along `e` is composition with `e`. -/
+/-- On Schwartz functions the pullback along {lean}`e` is composition with {lean}`e`. -/
 @[simp]
 theorem compContinuousLinearEquiv_toBesselPotentialSpaceCLM (e : E ≃L[ℝ] E) (u : 𝓢(E, F)) :
     compContinuousLinearEquiv F hp hp_top s e (SchwartzMap.toBesselPotentialSpaceCLM s p u) =
@@ -429,8 +438,8 @@ theorem compContinuousLinearEquiv_refl :
       ContinuousLinearEquiv.refl ℂ _ :=
   ContinuousLinearEquiv.ext <| funext fun _ ↦ ext (by simp)
 
-/-- Pulling back along a composite `e₁.trans e₂` is pulling back along `e₂` and then along
-`e₁`. -/
+/-- Pulling back along a composite {lean}`e₁.trans e₂` is pulling back along {lean}`e₂` and then
+along {lean}`e₁`. -/
 theorem compContinuousLinearEquiv_trans (e₁ e₂ : E ≃L[ℝ] E) :
     compContinuousLinearEquiv F hp hp_top s (e₁.trans e₂) =
       (compContinuousLinearEquiv F hp hp_top s e₂).trans
@@ -438,8 +447,9 @@ theorem compContinuousLinearEquiv_trans (e₁ e₂ : E ≃L[ℝ] E) :
   ContinuousLinearEquiv.ext <| funext fun _ ↦ ext <| by
     simp [TemperedDistribution.compCLMOfContinuousLinearEquiv_trans]
 
-/-- **The `Lᵖ` function of a pullback.** For `s ≥ 0`, the `Lᵖ` function of the pullback of
-`u ∈ H^{s,p}` along `e` is almost everywhere the `Lᵖ` function of `u` composed with `e`. -/
+/-- *The $`L^p` function of a pullback.* For $`s \ge 0`, the $`L^p` function of the pullback of
+$`u \in H^{s,p}` along {lean}`e` is almost everywhere the $`L^p` function of {lean}`u` composed with
+{lean}`e`. -/
 theorem coeFn_inclusionLp_compContinuousLinearEquiv (hs : 0 ≤ s) (e : E ≃L[ℝ] E)
     (u : H^{s, p}(E, F)) :
     ⇑(inclusionLp hs (compContinuousLinearEquiv F hp hp_top s e u)) =ᵐ[volume]
@@ -450,9 +460,9 @@ theorem coeFn_inclusionLp_compContinuousLinearEquiv (hs : 0 ≤ s) (e : E ≃L[�
   rwa [(inclusionLp_eq_iff hs).2 (by rw [← hv, toDistr_compContinuousLinearEquiv,
     toTemperedDistribution_inclusionLp])]
 
-/-- **Derivatives of a pullback.** The derivative in the direction `v` of the pullback of
-`u ∈ H^{s+1,p}` along `e` is the pullback of the derivative of `u` in the direction `e v`:
-`∂_v (u ∘ e) = (∂_{e v} u) ∘ e`. -/
+/-- *Derivatives of a pullback.* The derivative in the direction {lean}`v` of the pullback of
+$`u \in H^{s+1,p}` along {lean}`e` is the pullback of the derivative of {lean}`u` in the direction
+{lean}`e v`: $`\partial_v (u \circ e) = (\partial_{e(v)} u) \circ e`. -/
 theorem lineDerivCLM_compContinuousLinearEquiv (e : E ≃L[ℝ] E) (v : E)
     (u : H^{s + 1, p}(E, F)) :
     lineDerivCLM hp hp_top v (compContinuousLinearEquiv F hp hp_top (s + 1) e u) =

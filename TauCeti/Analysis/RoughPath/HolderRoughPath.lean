@@ -14,50 +14,62 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level-2 Hölder rough paths
 
-A level-2 rough path over `ℝ^d` is a path `X : ℝ → ℝ^d` together with a second-level process
-`XX : ℝ → ℝ → ℝ^d ⊗ ℝ^d` that plays the role of the iterated integral `∫_s^t (X_r - X_s) ⊗ dX_r`.
-The second level lives in `RoughPath.Ten2 d`, the Euclidean space over `Fin d × Fin d`, whose norm
-is the Hilbert–Schmidt norm; `RoughPath.outer x y` is the tensor with coordinates `x i * y j`
-(the matrix `Matrix.vecMulVec x y`, as a Euclidean vector).
+A level-2 rough path over $`\mathbb{R}^d` is a path $`X : \mathbb{R} \to \mathbb{R}^d` together with
+a second-level process $`XX : \mathbb{R} \to \mathbb{R} \to \mathbb{R}^d \otimes \mathbb{R}^d` that
+plays the role of the iterated integral $`\int_s^t (X_r - X_s) \otimes dX_r`. The second level lives
+in {forward_lean (ns := TauCeti.RoughPath)}`RoughPath.Ten2 d`, the Euclidean space over
+{forward_lean}`Fin d × Fin d`, whose norm is the Hilbert–Schmidt norm;
+{forward_lean (ns := TauCeti.RoughPath)}`RoughPath.outer x y` is the tensor with coordinates
+$`x(i) \cdot y(j)` (the matrix {name}`Matrix.vecMulVec` of $`x` and $`y`, as a Euclidean vector).
 
 ## Main definitions
 
-* `TauCeti.RoughPath.Vec`, `TauCeti.RoughPath.Ten2`: `ℝ^d` and `ℝ^d ⊗ ℝ^d` as Euclidean spaces.
-* `TauCeti.RoughPath.outer`, `TauCeti.RoughPath.transpose2`: the tensor product of two vectors
-  and the transpose of a second-level tensor.
-* `TauCeti.RoughPath.contract2 B A`: the contraction `∑ᵢⱼ A (i, j) • B eᵢ eⱼ` of a bilinear map
-  with a second-level tensor, with `contract2 B (x ⊗ y) = B x y` and
-  `‖contract2 B A‖ ≤ d ^ 2 ‖B‖ ‖A‖`.
-* `TauCeti.IsHolderRoughPath α T X XX`: `(X, XX)` is an `α`-Hölder rough path on `[0, T]`:
-  Chen's relation `XX s t = XX s u + XX u t + (X u - X s) ⊗ (X t - X u)` and the Hölder bounds
-  `‖X t - X s‖ ≤ C |t - s| ^ α`, `‖XX s t‖ ≤ C |t - s| ^ (2α)`.
-* `TauCeti.IsWeaklyGeometric T X XX`: `XX s t + (XX s t)ᵀ = (X t - X s) ⊗ (X t - X s)`.
-* `TauCeti.roughPathDist α T`: the inhomogeneous `α`-Hölder rough path distance, in `ℝ≥0∞`.
-* `TauCeti.canonicalLift X`: the iterated integral `∫_s^t (X r - X s) ⊗ X' r dr`.
-* `TauCeti.IsGeometric α T X XX`: an `α`-Hölder rough path that is a limit of canonical lifts of
-  `C¹` paths in `roughPathDist α T`.
+* {forward}`TauCeti.RoughPath.Vec`, {forward}`TauCeti.RoughPath.Ten2`: $`\mathbb{R}^d` and
+  $`\mathbb{R}^d \otimes \mathbb{R}^d` as Euclidean spaces.
+* {forward}`TauCeti.RoughPath.outer`, {forward}`TauCeti.RoughPath.transpose2`: the tensor product of
+  two vectors and the transpose of a second-level tensor.
+* {forward}`TauCeti.RoughPath.contract2` applied to $`B` and $`A`: the contraction
+  $`\sum_{i,j} A(i, j) \cdot B(e_i, e_j)` of a bilinear map with a second-level tensor, with
+  $`\operatorname{contract2}(B, x \otimes y) = B(x, y)` and
+  $`\|\operatorname{contract2}(B, A)\| \le d^2 \|B\| \|A\|`.
+* {forward}`TauCeti.IsHolderRoughPath` α T X XX: $`(X, XX)` is an $`\alpha`-Hölder rough path on
+  $`[0, T]`: Chen's relation $`XX(s, t) = XX(s, u) + XX(u, t) + (X(u) - X(s)) \otimes (X(t) - X(u))`
+  and the Hölder bounds $`\|X t - X s\| \le C |t - s|^{\alpha}`,
+  $`\|XX(s, t)\| \le C |t - s|^{2\alpha}`.
+* {forward}`TauCeti.IsWeaklyGeometric` T X XX:
+  $`XX(s, t) + XX(s, t)^{\top} = (X(t) - X(s)) \otimes (X(t) - X(s))`.
+* {forward_lean}`TauCeti.roughPathDist α T`: the inhomogeneous $`\alpha`-Hölder rough path distance,
+  in $`\mathbb{R}\ge0\infty`.
+* {forward_lean}`TauCeti.canonicalLift X`: the iterated integral
+  $`\int_s^t (X(r) - X(s)) \otimes X'(r)\, dr`.
+* {forward}`TauCeti.IsGeometric` α T X XX: an $`\alpha`-Hölder rough path that is a limit of
+  canonical lifts of $`C^1` paths in {forward_lean (ns := TauCeti.RoughPath)}`roughPathDist α T`.
 
 ## Main results
 
-* `TauCeti.norm_le_norm_zero_add_mul_rpow_of_holder`: a path that is `α`-Hölder on `[0, T]`,
-  `α ≥ 0`, is bounded there by `‖f 0‖ + |C| T ^ α`.
-* `TauCeti.canonicalLift_add_adjacent`, `TauCeti.canonicalLift_add_transpose2`: Chen's relation
-  and the weak geometricity identity hold for the canonical lift of a `C¹` path at all times.
-* `TauCeti.isHolderRoughPath_canonicalLift`: the canonical lift of a `C¹` path is a weakly
-  geometric `α`-Hölder rough path on `[0, T]` for every `α ≤ 1`.
-* `TauCeti.IsGeometric.isWeaklyGeometric`: geometric rough paths are weakly geometric.
+* {forward}`TauCeti.norm_le_norm_zero_add_mul_rpow_of_holder`: a path that is $`\alpha`-Hölder on
+  $`[0, T]`, $`\alpha \ge 0`, is bounded there by $`\|f 0\| + |C| T^{\alpha}`.
+* {forward}`TauCeti.canonicalLift_add_adjacent`, {forward}`TauCeti.canonicalLift_add_transpose2`:
+  Chen's relation and the weak geometricity identity hold for the canonical lift of a $`C^1` path at
+  all times.
+* {forward}`TauCeti.isHolderRoughPath_canonicalLift`: the canonical lift of a $`C^1` path is a
+  weakly geometric $`\alpha`-Hölder rough path on $`[0, T]` for every $`\alpha \le 1`.
+* {forward}`TauCeti.IsGeometric.isWeaklyGeometric`: geometric rough paths are weakly geometric.
 
-The converse for `1/3 < α < β ≤ 1/2`, that a weakly geometric `β`-Hölder rough path is a
-geometric `α`-Hölder rough path (Friz–Hairer, Proposition 2.8), needs the geodesic approximation
-in the step-2 nilpotent group and is not proved here.
+The converse for $`1/3 < \alpha < \beta \le 1/2`, that a weakly geometric $`\beta`-Hölder rough path
+is a geometric $`\alpha`-Hölder rough path (Friz–Hairer, Proposition 2.8), needs the geodesic
+approximation in the step-2 nilpotent group and is not proved here.
 
 ## References
 
-* P. K. Friz and M. Hairer, *A Course on Rough Paths*, 2nd ed., Springer, 2020, Definition 2.1
+* P. K. Friz and M. Hairer, _A Course on Rough Paths_, 2nd ed., Springer, 2020, Definition 2.1
   and (2.1)–(2.2), p. 16 (Hölder rough paths), Definition 2.4, p. 18 (the distance), (2.6) and
   §2.2, p. 20 (weakly geometric and geometric rough paths).
 -/
@@ -73,15 +85,15 @@ namespace TauCeti
 
 namespace RoughPath
 
-/-- The coordinate space `ℝ^d`, with the Euclidean norm. -/
+/-- The coordinate space $`\mathbb{R}^d`, with the Euclidean norm. -/
 abbrev Vec (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
-/-- Second-level tensors over `ℝ^d`, with the Hilbert–Schmidt norm. -/
+/-- Second-level tensors over $`\mathbb{R}^d`, with the Hilbert–Schmidt norm. -/
 abbrev Ten2 (d : ℕ) := EuclideanSpace ℝ (Fin d × Fin d)
 
 variable {d : ℕ}
 
-/-- The tensor product `x ⊗ y` of two vectors, with coordinates `x i * y j`. -/
+/-- The tensor product $`x \otimes y` of two vectors, with coordinates $`x(i) \cdot y(j)`. -/
 def outer (x y : Vec d) : Ten2 d := WithLp.toLp 2 fun ij ↦ x ij.1 * y ij.2
 
 /-- The transpose of a second-level tensor. -/
@@ -146,8 +158,8 @@ theorem transpose2_outer (x y : Vec d) : transpose2 (outer x y) = outer y x := b
   ext ij
   simp [mul_comm]
 
-/-- `transpose2` is the linear isometry equivalence of `Ten2 d` that reindexes coordinates along
-`Equiv.prodComm`. -/
+/-- {name}`transpose2` is the linear isometry equivalence of {lean}`Ten2 d` that reindexes
+coordinates along {name}`Equiv.prodComm`. -/
 theorem transpose2_eq (A : Ten2 d) :
     transpose2 A = LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.prodComm (Fin d) (Fin d)) A :=
   (rfl)
@@ -177,14 +189,14 @@ theorem transpose2_transpose2 (A : Ten2 d) : transpose2 (transpose2 A) = A := by
   ext ij
   simp
 
-/-- The Hilbert–Schmidt norm of `x ⊗ y` is `‖x‖ ‖y‖`. -/
+/-- The Hilbert–Schmidt norm of $`x \otimes y` is $`\|x\| \|y\|`. -/
 theorem norm_outer (x y : Vec d) : ‖outer x y‖ = ‖x‖ * ‖y‖ := by
   rw [← sq_eq_sq₀ (norm_nonneg _) (by positivity), mul_pow, EuclideanSpace.real_norm_sq_eq,
     EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq, Finset.sum_mul_sum,
     ← Finset.univ_product_univ, Finset.sum_product]
   simp [mul_pow]
 
-/-- `outer` as a continuous bilinear map. -/
+/-- {name}`outer` as a continuous bilinear map. -/
 def outerCLM : Vec d →L[ℝ] Vec d →L[ℝ] Ten2 d :=
   LinearMap.mkContinuous₂ (LinearMap.mk₂ ℝ outer outer_add_left outer_smul_left outer_add_right
     outer_smul_right) 1 fun x y ↦ by simp [norm_outer]
@@ -205,8 +217,9 @@ open Finset
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- The contraction `∑ᵢⱼ A (i, j) • B eᵢ eⱼ` of a bilinear map `B` on `ℝ^d` with a second-level
-tensor `A`. It is linear in `B` and in `A`, and `contract2 B (outer x y) = B x y`. -/
+/-- The contraction $`\sum_{i,j} A(i, j) \cdot B(e_i, e_j)` of a bilinear map {lean}`B` on
+$`\mathbb{R}^d` with a second-level tensor {lean}`A`. It is linear in {lean}`B` and in {lean}`A`,
+and {lean}`∀ x y, contract2 B (outer x y) = B x y`. -/
 def contract2 (B : Vec d →L[ℝ] Vec d →L[ℝ] W) (A : Ten2 d) : W :=
   ∑ i, ∑ j, A (i, j) • B (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
 
@@ -269,7 +282,7 @@ theorem contract2_zero_left (A : Ten2 d) : contract2 (0 : Vec d →L[ℝ] Vec d 
 theorem contract2_zero_right (B : Vec d →L[ℝ] Vec d →L[ℝ] W) : contract2 B 0 = 0 := by
   simp [contract2_def]
 
-/-- The contraction is bounded: `‖contract2 B A‖ ≤ d ^ 2 ‖B‖ ‖A‖`. -/
+/-- The contraction is bounded: $`\|\operatorname{contract2}(B, A)\| \le d^2 \|B\| \|A\|`. -/
 theorem norm_contract2_le (B : Vec d →L[ℝ] Vec d →L[ℝ] W) (A : Ten2 d) :
     ‖contract2 B A‖ ≤ d ^ 2 * ‖B‖ * ‖A‖ := by
   have hB : ∀ i j, ‖B (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)‖ ≤ ‖B‖ := by
@@ -291,8 +304,8 @@ end RoughPath
 
 open RoughPath
 
-/-- A path `f : ℝ → E` that is `α`-Hölder on `[0, T]` with constant `C`, `α ≥ 0`, is bounded there
-by `‖f 0‖ + |C| T ^ α`. -/
+/-- A path $`f : \mathbb{R} \to E` that is {lean}`α`-Hölder on $`[0, T]` with constant {lean}`C`,
+$`\alpha \ge 0`, is bounded there by $`\|f 0\| + |C| T^{\alpha}`. -/
 theorem norm_le_norm_zero_add_mul_rpow_of_holder {E : Type*} [SeminormedAddCommGroup E]
     {f : ℝ → E} {α T C : ℝ} (hα : 0 ≤ α)
     (hf : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖f t - f s‖ ≤ C * |t - s| ^ α)
@@ -308,18 +321,19 @@ theorem norm_le_norm_zero_add_mul_rpow_of_holder {E : Type*} [SeminormedAddCommG
 
 variable {d : ℕ}
 
-/-- `(X, XX)` is an `α`-Hölder rough path on `[0, T]`: Chen's relation for all triples of times,
-`‖X t - X s‖ ≤ C |t - s| ^ α` and `‖XX s t‖ ≤ C |t - s| ^ (2α)`. -/
+/-- {lean}`(X, XX)` is an {lean}`α`-Hölder rough path on $`[0, T]`: Chen's relation for all triples
+of times, $`\|X t - X s\| \le C |t - s|^{\alpha}` and $`\|XX(s, t)\| \le C |t - s|^{2\alpha}`. -/
 structure IsHolderRoughPath (α T : ℝ) (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d) : Prop where
   /-- Chen's relation. -/
   chen : ∀ s ∈ Icc 0 T, ∀ u ∈ Icc 0 T, ∀ t ∈ Icc 0 T,
     XX s t = XX s u + XX u t + outer (X u - X s) (X t - X u)
-  /-- The `α`-Hölder bound of the path. -/
+  /-- The {lean}`α`-Hölder bound of the path. -/
   holder : ∃ C, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖X t - X s‖ ≤ C * |t - s| ^ α
-  /-- The `2α`-Hölder bound of the second level. -/
+  /-- The $`2\alpha`-Hölder bound of the second level. -/
   holder₂ : ∃ C, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖XX s t‖ ≤ C * |t - s| ^ (2 * α)
 
-/-- Weak geometricity: the symmetric part of `XX s t` is `½ (X t - X s) ⊗ (X t - X s)`. -/
+/-- Weak geometricity: the symmetric part of $`XX(s, t)` is
+$`\tfrac{1}{2} (X(t) - X(s)) \otimes (X(t) - X(s))`. -/
 def IsWeaklyGeometric (T : ℝ) (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d) : Prop :=
   ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T,
     XX s t + transpose2 (XX s t) = outer (X t - X s) (X t - X s)
@@ -329,8 +343,9 @@ theorem isWeaklyGeometric_iff {T : ℝ} {X : ℝ → Vec d} {XX : ℝ → ℝ �
       XX s t + transpose2 (XX s t) = outer (X t - X s) (X t - X s) :=
   Iff.rfl
 
-/-- The inhomogeneous `α`-Hölder rough path distance on `[0, T]`, in `ℝ≥0∞`:
-`sup ‖ΔX - ΔY‖ / (t - s) ^ α + sup ‖XX - YY‖ / (t - s) ^ (2α)` over `0 ≤ s < t ≤ T`. -/
+/-- The inhomogeneous {lean}`α`-Hölder rough path distance on $`[0, T]`, in $`\mathbb{R}\ge0\infty`:
+$`\sup \frac{\|\Delta X - \Delta Y\|}{(t - s)^{\alpha}} + \sup \frac{\|XX - YY\|}{(t - s)^{2\alpha}}`
+over $`0 \le s < t \le T`. -/
 def roughPathDist (α T : ℝ) (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d)
     (Y : ℝ → Vec d) (YY : ℝ → ℝ → Ten2 d) : ℝ≥0∞ :=
   (⨆ (s : ℝ) (t : ℝ) (_ : 0 ≤ s ∧ s < t ∧ t ≤ T),
@@ -359,7 +374,7 @@ theorem roughPathDist_comm (α T : ℝ) (X : ℝ → Vec d) (XX : ℝ → ℝ �
   congr 1 <;> refine iSup_congr fun s ↦ iSup_congr fun t ↦ iSup_congr fun _ ↦ ?_ <;>
     rw [eNorm_sub_rev]
 
-/-- The path term of `roughPathDist` at a pair of times `0 ≤ s < t ≤ T` is at most the
+/-- The path term of {name}`roughPathDist` at a pair of times $`0 \le s < t \le T` is at most the
 distance. -/
 theorem enorm_sub_div_le_roughPathDist {α T : ℝ} (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d)
     (Y : ℝ → Vec d) (YY : ℝ → ℝ → Ten2 d) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) :
@@ -367,15 +382,15 @@ theorem enorm_sub_div_le_roughPathDist {α T : ℝ} (X : ℝ → Vec d) (XX : �
       roughPathDist α T X XX Y YY :=
   le_add_right (le_iSup₂_of_le s t (le_iSup_of_le ⟨hs, hst, ht⟩ le_rfl))
 
-/-- The second-level term of `roughPathDist` at a pair of times `0 ≤ s < t ≤ T` is at most the
-distance. -/
+/-- The second-level term of {name}`roughPathDist` at a pair of times $`0 \le s < t \le T` is at
+most the distance. -/
 theorem enorm_sub_div_le_roughPathDist₂ {α T : ℝ} (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d)
     (Y : ℝ → Vec d) (YY : ℝ → ℝ → Ten2 d) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) :
     ‖XX s t - YY s t‖ₑ / ENNReal.ofReal ((t - s) ^ (2 * α)) ≤ roughPathDist α T X XX Y YY :=
   le_add_left (le_iSup₂_of_le s t (le_iSup_of_le ⟨hs, hst, ht⟩ le_rfl))
 
-/-- `roughPathDist α T X XX Y YY ≤ a + b` when every path term is at most `a` and every
-second-level term is at most `b`. -/
+/-- {lean}`roughPathDist α T X XX Y YY ≤ a + b` when every path term is at most {lean}`a` and every
+second-level term is at most {lean}`b`. -/
 theorem roughPathDist_le {α T : ℝ} {X : ℝ → Vec d} {XX : ℝ → ℝ → Ten2 d} {Y : ℝ → Vec d}
     {YY : ℝ → ℝ → Ten2 d} {a b : ℝ≥0∞}
     (ha : ∀ s t, 0 ≤ s → s < t → t ≤ T →
@@ -386,7 +401,7 @@ theorem roughPathDist_le {α T : ℝ} {X : ℝ → Vec d} {XX : ℝ → ℝ → 
   add_le_add (iSup₂_le fun s t ↦ iSup_le fun h ↦ ha s t h.1 h.2.1 h.2.2)
     (iSup₂_le fun s t ↦ iSup_le fun h ↦ hb s t h.1 h.2.1 h.2.2)
 
-/-- The triangle inequality for `roughPathDist`. -/
+/-- The triangle inequality for {name}`roughPathDist`. -/
 theorem roughPathDist_triangle (α T : ℝ) (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d)
     (Y : ℝ → Vec d) (YY : ℝ → ℝ → Ten2 d) (Z : ℝ → Vec d) (ZZ : ℝ → ℝ → Ten2 d) :
     roughPathDist α T X XX Z ZZ ≤ roughPathDist α T X XX Y YY + roughPathDist α T Y YY Z ZZ := by
@@ -403,7 +418,7 @@ theorem roughPathDist_triangle (α T : ℝ) (X : ℝ → Vec d) (XX : ℝ → �
   exact add_le_add (le_iSup₂_of_le s t (le_iSup_of_le h le_rfl))
     (le_iSup₂_of_le s t (le_iSup_of_le h le_rfl))
 
-/-- The canonical lift `∫_s^t (X r - X s) ⊗ X' r dr` of a `C¹` path. -/
+/-- The canonical lift $`\int_s^t (X(r) - X(s)) \otimes X'(r)\, dr` of a $`C^1` path. -/
 def canonicalLift (X : ℝ → Vec d) (s t : ℝ) : Ten2 d :=
   ∫ r in s..t, outer (X r - X s) (deriv X r)
 
@@ -415,8 +430,8 @@ theorem canonicalLift_def (X : ℝ → Vec d) (s t : ℝ) :
 theorem canonicalLift_self (X : ℝ → Vec d) (s : ℝ) : canonicalLift X s s = 0 :=
   integral_same
 
-/-- A geometric `α`-Hölder rough path: an `α`-Hölder rough path that is a limit of canonical lifts
-of `C¹` paths in the `α`-Hölder rough path distance. -/
+/-- A geometric {lean}`α`-Hölder rough path: an {lean}`α`-Hölder rough path that is a limit of
+canonical lifts of $`C^1` paths in the {lean}`α`-Hölder rough path distance. -/
 def IsGeometric (α T : ℝ) (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d) : Prop :=
   IsHolderRoughPath α T X XX ∧ ∃ Xn : ℕ → ℝ → Vec d, (∀ n, ContDiff ℝ 1 (Xn n)) ∧
     Tendsto (fun n ↦ roughPathDist α T (Xn n) (canonicalLift (Xn n)) X XX) atTop (𝓝 0)
@@ -432,7 +447,7 @@ theorem IsGeometric.isHolderRoughPath {α T : ℝ} {X : ℝ → Vec d} {XX : ℝ
     (h : IsGeometric α T X XX) : IsHolderRoughPath α T X XX :=
   (isGeometric_iff.1 h).1
 
-/-- A geometric rough path is a limit of canonical lifts of `C¹` paths. -/
+/-- A geometric rough path is a limit of canonical lifts of $`C^1` paths. -/
 theorem IsGeometric.exists_tendsto {α T : ℝ} {X : ℝ → Vec d} {XX : ℝ → ℝ → Ten2 d}
     (h : IsGeometric α T X XX) : ∃ Xn : ℕ → ℝ → Vec d, (∀ n, ContDiff ℝ 1 (Xn n)) ∧
       Tendsto (fun n ↦ roughPathDist α T (Xn n) (canonicalLift (Xn n)) X XX) atTop (𝓝 0) :=
@@ -447,7 +462,7 @@ private theorem continuous_outer_sub_deriv (hX : ContDiff ℝ 1 X) (s : ℝ) :
   continuous_outer.comp ((hX.continuous.sub continuous_const).prodMk
     (hX.continuous_deriv le_rfl))
 
-/-- **Chen's relation** for the canonical lift of a `C¹` path, at all times. -/
+/-- *Chen's relation* for the canonical lift of a $`C^1` path, at all times. -/
 theorem canonicalLift_add_adjacent (hX : ContDiff ℝ 1 X) (s u t : ℝ) :
     canonicalLift X s t =
       canonicalLift X s u + canonicalLift X u t + outer (X u - X s) (X t - X u) := by
@@ -470,8 +485,8 @@ theorem canonicalLift_add_adjacent (hX : ContDiff ℝ 1 X) (s u t : ℝ) :
   rw [add_assoc, hdiff, canonicalLift, canonicalLift, integral_add_adjacent_intervals (hi s s u)
     (hi s u t)]
 
-/-- **Weak geometricity** of the canonical lift of a `C¹` path, at all times: by the product rule,
-`XX s t + (XX s t)ᵀ = ∫_s^t d((X r - X s) ⊗ (X r - X s))`. -/
+/-- *Weak geometricity* of the canonical lift of a $`C^1` path, at all times: by the product rule,
+$`XX(s, t) + XX(s, t)^{\top} = \int_s^t d\big((X(r) - X(s)) \otimes (X(r) - X(s))\big)`. -/
 theorem canonicalLift_add_transpose2 (hX : ContDiff ℝ 1 X) (s t : ℝ) :
     canonicalLift X s t + transpose2 (canonicalLift X s t) = outer (X t - X s) (X t - X s) := by
   have hc := continuous_outer_sub_deriv hX s
@@ -494,8 +509,8 @@ theorem canonicalLift_add_transpose2 (hX : ContDiff ℝ 1 X) (s t : ℝ) :
   · exact (continuous_transpose2.comp hc |>.congr fun r ↦ transpose2_outer _ _).intervalIntegrable
       _ _
 
-/-- **Canonical lifts.** The canonical lift of a `C¹` path is a weakly geometric `α`-Hölder rough
-path on `[0, T]`, for every `α ≤ 1`. -/
+/-- *Canonical lifts.* The canonical lift of a $`C^1` path is a weakly geometric {lean}`α`-Hölder
+rough path on $`[0, T]`, for every $`\alpha \le 1`. -/
 theorem isHolderRoughPath_canonicalLift {α T : ℝ} (hα1 : α ≤ 1) (hX : ContDiff ℝ 1 X) :
     IsHolderRoughPath α T X (canonicalLift X) ∧ IsWeaklyGeometric T X (canonicalLift X) := by
   obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn
@@ -535,8 +550,8 @@ theorem isHolderRoughPath_canonicalLift {α T : ℝ} (hα1 : α ≤ 1) (hX : Con
 
 end CanonicalLift
 
-/-- If `roughPathDist α T (Xn n) (XXn n) X XX → 0`, the increments of `Xn n` and the values of
-`XXn n` converge at every pair of times `0 ≤ s < t ≤ T`. -/
+/-- If {lean}`Tendsto (fun n ↦ roughPathDist α T (Xn n) (XXn n) X XX) atTop (𝓝 0)`, the increments
+of $`Xn(n)` and the values of $`XXn(n)` converge at every pair of times $`0 \le s < t \le T`. -/
 theorem tendsto_of_tendsto_roughPathDist {α T : ℝ} {Xn : ℕ → ℝ → Vec d}
     {XXn : ℕ → ℝ → ℝ → Ten2 d} {X : ℝ → Vec d} {XX : ℝ → ℝ → Ten2 d}
     (h : Tendsto (fun n ↦ roughPathDist α T (Xn n) (XXn n) X XX) atTop (𝓝 0)) {s t : ℝ}
@@ -561,8 +576,8 @@ theorem tendsto_of_tendsto_roughPathDist {α T : ℝ} {Xn : ℕ → ℝ → Vec 
     exact key _ _ (Real.rpow_pos_of_pos (sub_pos.2 hst) (2 * α)) fun n ↦
       enorm_sub_div_le_roughPathDist₂ _ _ _ _ hs hst ht
 
-/-- **Geometric rough paths are weakly geometric.** The weak geometricity identity of the
-canonical lifts passes to the limit at `s < t`; at `s = t` and `s > t` it follows from Chen's
+/-- *Geometric rough paths are weakly geometric.* The weak geometricity identity of the
+canonical lifts passes to the limit at $`s < t`; at $`s = t` and $`s > t` it follows from Chen's
 relation. -/
 theorem IsGeometric.isWeaklyGeometric {α T : ℝ} {X : ℝ → Vec d} {XX : ℝ → ℝ → Ten2 d}
     (h : IsGeometric α T X XX) : IsWeaklyGeometric T X XX := by

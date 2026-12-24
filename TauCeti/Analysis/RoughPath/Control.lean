@@ -9,51 +9,60 @@ public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import TauCeti.Topology.EMetricSpace.RVariation.Basic
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Controls
 
-A *control* on a set `s` of a partially ordered topological space is a function
-`ω : α → α → ℝ≥0`, superadditive (`ω a b + ω b c ≤ ω a c` for `a ≤ b ≤ c` in `s`), vanishing on
-the diagonal and continuous on the ordered pairs of `s` (P. Friz and N. Victoir, *Multidimensional
-Stochastic Processes as Rough Paths*, CUP 2010, Definition 1.6, p. 22; T. Lyons, M. Caruana and
-T. Lévy, *Differential Equations Driven by Rough Paths*, LNM 1908, Definition 1.9, p. 7).
+A _control_ on a set $`s` of a partially ordered topological space is a function
+$`\omega : \alpha \to \alpha \to \mathbb{R}\ge0`, superadditive
+($`\omega a b + \omega b c \le \omega a c` for $`a \le b \le c` in $`s`), vanishing on the diagonal
+and continuous on the ordered pairs of $`s` (P. Friz and N. Victoir, *Multidimensional Stochastic
+Processes as Rough Paths*, CUP 2010, Definition 1.6, p. 22; T. Lyons, M. Caruana and T. Lévy,
+_Differential Equations Driven by Rough Paths_, LNM 1908, Definition 1.9, p. 7).
 
-Controls measure the regularity of paths: a control `ω` controls the `p`-variation of a path `X`
-in a metric space when `d(X s, X t) ^ p ≤ ω s t` for all `s ≤ t`. By superadditivity, this bound
-on increments bounds the `p`-th power of the `p`-variation of `X` on every interval `[s, t]` by
-`ω s t`, which is how `p`-variation regularity enters the estimates for Young integrals and rough
-paths. The basic example is `(s, t) ↦ ‖X‖_{p, [s, t]} ^ p`, the `p`-th power of the `p`-variation
-of a continuous path `X` of finite `p`-variation.
+Controls measure the regularity of paths: a control $`\omega` controls the $`p`-variation of a path
+$`X` in a metric space when $`d(X s, X t)^p \le \omega s t` for all $`s \le t`. By superadditivity,
+this bound on increments bounds the $`p`-th power of the $`p`-variation of $`X` on every interval
+$`[s, t]` by $`\omega s t`, which is how $`p`-variation regularity enters the estimates for Young
+integrals and rough paths. The basic example is $`(s, t) \mapsto \|X\|_{p, [s, t]}^p`, the $`p`-th
+power of the $`p`-variation of a continuous path $`X` of finite $`p`-variation.
 
-The structure `ControlOn` and the power `ControlOn.rpow` follow the shape of Mathlib PR
+The structure {forward (full := TauCeti.ControlOn)}`ControlOn` and the power
+{forward (full := TauCeti.ControlOn.rpow)}`ControlOn.rpow` follow the shape of Mathlib PR
 [#38053](https://github.com/leanprover-community/mathlib4/pull/38053) by Nikolas Tapia.
 
 ## Main definitions
 
-* `TauCeti.ControlOn α s`: the controls on `s`.
-* `TauCeti.ControlOn.length s`: the control `(a, b) ↦ b - a` on a set of reals.
-* `TauCeti.ControlOn.rpow ω θ`: the power `ω ^ θ`, `θ ≥ 1`, of a control.
-* `TauCeti.ControlOn.rpowMulRpow ω₁ ω₂ a b`: the product `ω₁ ^ a * ω₂ ^ b`, `a, b ≥ 0`,
-  `a + b ≥ 1`, of two controls.
-* the sum `ω₁ + ω₂` of two controls.
+* {forward}`TauCeti.ControlOn` α s: the controls on $`s`.
+* {forward_lean}`TauCeti.ControlOn.length s`: the control $`(a, b) \mapsto b - a` on a set of reals.
+* {forward}`TauCeti.ControlOn.rpow` ω θ: the power $`\omega^{\theta}`, $`\theta \ge 1`, of a
+  control.
+* {forward}`TauCeti.ControlOn.rpowMulRpow` ω₁ ω₂ a b: the product $`\omega_1^a \cdot \omega_2^b`,
+  $`a, b \ge 0`, $`a + b \ge 1`, of two controls.
+* the sum $`\omega_1 + \omega_2` of two controls.
 
 ## Main results
 
-* `TauCeti.ControlOn.toFun_le_toFun_right`, `TauCeti.ControlOn.toFun_le_toFun_left`,
-  `TauCeti.ControlOn.toFun_le_toFun_of_le`: a control is monotone under enlarging the interval.
-* `TauCeti.ControlOn.sum_toFun_le`: along a monotone sequence in `s`, the control of the pieces
-  sums to at most the control of the whole.
-* `TauCeti.rEVariationOn_inv_le_of_controlOn`: if `d(f x, f y) ≤ C ω(x, y) ^ α` on `[a, b]`, then
-  the `1/α`-variation of `f` on `[a, b]` is at most `C ω(a, b) ^ α`.
-  `TauCeti.rEVariationOn_inv_le_of_norm_sub_le_controlOn` is the version for a real-valued norm
-  bound in a seminormed group.
-* `TauCeti.rEVariationOn_inv_le_of_holderOnWith`: an `α`-Hölder path with constant `C` on
-  `[a, b]`, `α > 0`, has `1/α`-variation at most `C (b - a) ^ α`.
+* {forward}`TauCeti.ControlOn.toFun_le_toFun_right`,
+  {forward}`TauCeti.ControlOn.toFun_le_toFun_left`,
+  {forward}`TauCeti.ControlOn.toFun_le_toFun_of_le`: a control is monotone under enlarging the
+  interval.
+* {forward}`TauCeti.ControlOn.sum_toFun_le`: along a monotone sequence in $`s`, the control of the
+  pieces sums to at most the control of the whole.
+* {forward}`TauCeti.rEVariationOn_inv_le_of_controlOn`: if
+  $`d(f x, f y) \le C \omega(x, y)^{\alpha}` on $`[a, b]`, then the $`1/\alpha`-variation of $`f` on
+  $`[a, b]` is at most $`C \omega(a, b)^{\alpha}`.
+  {forward}`TauCeti.rEVariationOn_inv_le_of_norm_sub_le_controlOn` is the version for a real-valued
+  norm bound in a seminormed group.
+* {forward}`TauCeti.rEVariationOn_inv_le_of_holderOnWith`: an $`\alpha`-Hölder path with constant
+  $`C` on $`[a, b]`, $`\alpha > 0`, has $`1/\alpha`-variation at most $`C (b - a)^{\alpha}`.
 
-The controls of this file follow Friz–Victoir, Exercise 1.9, p. 22: powers with exponent `≥ 1`,
-sums, products `ω₁ ^ a * ω₂ ^ b` with `a + b ≥ 1`, and the length `(s, t) ↦ t - s`. The product
-is superadditive by Hölder's inequality for two terms.
+The controls of this file follow Friz–Victoir, Exercise 1.9, p. 22: powers with exponent $`\ge 1`,
+sums, products $`\omega_1^a \cdot \omega_2^b` with $`a + b \ge 1`, and the length
+$`(s, t) \mapsto t - s`. The product is superadditive by Hölder's inequality for two terms.
 -/
 
 public section
@@ -65,18 +74,18 @@ namespace TauCeti
 open Set Topology
 open scoped NNReal ENNReal
 
-/-- A control on `s`: a function of two variables, continuous on the ordered pairs of `s`,
-vanishing on the diagonal and superadditive on `s`. -/
+/-- A control on {lean}`s`: a function of two variables, continuous on the ordered pairs of
+{lean}`s`, vanishing on the diagonal and superadditive on {lean}`s`. -/
 @[ext]
 structure ControlOn (α : Type*) [PartialOrder α] [TopologicalSpace α] (s : Set α) where
   /-- The underlying two-variable function. -/
   toFun : α → α → ℝ≥0
-  /-- Superadditivity on `s`. -/
+  /-- Superadditivity on {lean}`s`. -/
   superadd ⦃a⦄ (_ : a ∈ s) ⦃b⦄ (_ : b ∈ s) ⦃c⦄ (_ : c ∈ s) :
     a ≤ b → b ≤ c → toFun a b + toFun b c ≤ toFun a c
   /-- The diagonal vanishes. -/
   zero_diag ⦃a⦄ : toFun a a = 0
-  /-- Continuity on the ordered pairs of `s`. -/
+  /-- Continuity on the ordered pairs of {lean}`s`. -/
   continuous : ContinuousOn (fun p : α × α ↦ toFun p.1 p.2) {p | p ∈ s ×ˢ s ∧ p.1 ≤ p.2}
 
 namespace ControlOn
@@ -93,16 +102,16 @@ theorem toFun_le_toFun_left (ω : ControlOn α s) {a b c : α} (ha : a ∈ s) (h
     (hc : c ∈ s) (hab : a ≤ b) (hbc : b ≤ c) : ω.toFun b c ≤ ω.toFun a c :=
   le_add_self.trans (ω.superadd ha hb hc hab hbc)
 
-/-- A control on a subinterval is at most the control on the whole interval: for `a ≤ x ≤ y ≤ b`
-in `s`, `ω(x, y) ≤ ω(a, b)`. -/
+/-- A control on a subinterval is at most the control on the whole interval: for
+$`a \le x \le y \le b` in {lean}`s`, $`\omega(x, y) \le \omega(a, b)`. -/
 theorem toFun_le_toFun_of_le (ω : ControlOn α s) {a x y b : α} (ha : a ∈ s) (hx : x ∈ s)
     (hy : y ∈ s) (hb : b ∈ s) (hax : a ≤ x) (hxy : x ≤ y) (hyb : y ≤ b) :
     ω.toFun x y ≤ ω.toFun a b :=
   (ω.toFun_le_toFun_left ha hx hy hax hxy).trans
     (ω.toFun_le_toFun_right ha hy hb (hax.trans hxy) hyb)
 
-/-- Along a monotone sequence `u` in `s`, the sum of the control over the pieces
-`[u i, u (i + 1)]`, `i < n`, is at most the control over `[u 0, u n]`. -/
+/-- Along a monotone sequence {lean}`u` in {lean}`s`, the sum of the control over the pieces
+$`[u(i), u(i + 1)]`, $`i < n`, is at most the control over {lean}`[u 0, u n]`. -/
 theorem sum_toFun_le (ω : ControlOn α s) {u : ℕ → α} (hu : Monotone u) (us : ∀ i, u i ∈ s)
     (n : ℕ) : ∑ i ∈ Finset.range n, ω.toFun (u i) (u (i + 1)) ≤ ω.toFun (u 0) (u n) := by
   induction n with
@@ -127,7 +136,8 @@ theorem add_toFun (ω₁ ω₂ : ControlOn α s) (a b : α) :
     (ω₁ + ω₂).toFun a b = ω₁.toFun a b + ω₂.toFun a b :=
   rfl
 
-/-- The power `ω ^ θ` of a control `ω` with exponent `θ ≥ 1` is a control. -/
+/-- The power $`\omega^{\theta}` of a control {lean}`ω` with exponent $`\theta \ge 1` is a control.
+-/
 def rpow (ω : ControlOn α s) (θ : ℝ) (hθ : 1 ≤ θ) : ControlOn α s where
   toFun a b := ω.toFun a b ^ θ
   superadd _ ha _ hb _ hc hab hbc := (NNReal.add_rpow_le_rpow_add _ _ hθ).trans
@@ -140,8 +150,8 @@ theorem rpow_toFun (ω : ControlOn α s) (θ : ℝ) (hθ : 1 ≤ θ) (a b : α) 
     (ω.rpow θ hθ).toFun a b = ω.toFun a b ^ θ :=
   (rfl)
 
-/-- The product `ω₁ ^ a * ω₂ ^ b` of two controls with exponents `a, b ≥ 0`, `a + b ≥ 1`, is a
-control. -/
+/-- The product $`\omega_1^a \cdot \omega_2^b` of two controls with exponents $`a, b \ge 0`,
+$`a + b \ge 1`, is a control. -/
 def rpowMulRpow (ω₁ ω₂ : ControlOn α s) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hab : 1 ≤ a + b) : ControlOn α s where
   toFun x y := ω₁.toFun x y ^ a * ω₂.toFun x y ^ b
@@ -186,7 +196,7 @@ theorem rpowMulRpow_toFun (ω₁ ω₂ : ControlOn α s) {a b : ℝ} (ha : 0 ≤
     (ω₁.rpowMulRpow ω₂ ha hb hab).toFun x y = ω₁.toFun x y ^ a * ω₂.toFun x y ^ b :=
   (rfl)
 
-/-- The length control `(a, b) ↦ b - a` on a set of reals. -/
+/-- The length control $`(a, b) \mapsto b - a` on a set of reals. -/
 def length (s : Set ℝ) : ControlOn ℝ s where
   toFun a b := Real.toNNReal (b - a)
   superadd _ _ _ _ _ _ hab hbc := by
@@ -201,11 +211,14 @@ theorem length_toFun (s : Set ℝ) (a b : ℝ) : (length s).toFun a b = Real.toN
 
 end ControlOn
 
-/-- **A path controlled by a control has finite variation.** Let `ω` be a control on `[a, b]`,
-`α > 0` and `C ∈ [0, ∞]`. If `edist (f y) (f x) ≤ C ω(x, y) ^ α` for `a ≤ x ≤ y ≤ b`, then the
-`1/α`-variation of `f` on `[a, b]` is at most `C ω(a, b) ^ α`. With `ω` the length control this
-is the bound for Hölder paths; with `C = 1` and `α = 1/p` it says that a path whose increments
-satisfy `d(f x, f y) ^ p ≤ ω(x, y)` has `p`-th power of its `p`-variation at most `ω(a, b)`. -/
+/-- *A path controlled by a control has finite variation.* Let {lean}`ω` be a control on $`[a, b]`,
+$`\alpha > 0` and $`C \in [0, \infty]`. If
+$`\operatorname{edist}(f(y), f(x)) \le C \omega(x, y)^{\alpha}` for $`a \le x \le y \le b`, then the
+$`1/\alpha`-variation of {lean}`f` on $`[a, b]` is at most $`C \omega(a, b)^{\alpha}`. With
+{lean}`ω` the length control this is the bound for Hölder paths; with $`C = 1` and $`\alpha = 1/p`
+it says that a path whose increments satisfy $`d(f x, f y)^p \le \omega(x, y)` has $`p`-th power of
+its $`p`-variation at most $`\omega(a, b)`.
+-/
 theorem rEVariationOn_inv_le_of_controlOn {ι E : Type*} [LinearOrder ι] [TopologicalSpace ι]
     [EDist E] {a b : ι} (ω : ControlOn ι (Icc a b)) {α : ℝ≥0} (hα : 0 < α) {C : ℝ≥0∞}
     {f : ι → E}
@@ -244,10 +257,11 @@ theorem rEVariationOn_inv_le_of_controlOn {ι E : Type*} [LinearOrder ι] [Topol
           ENNReal.rpow_one]
 
 
-/-- **A path controlled in norm has finite variation.** Let `ω` be a control on `[a, b]`, `α > 0`
-and `C ∈ ℝ`. If `‖f y - f x‖ ≤ C ω(x, y) ^ α` for `a ≤ x ≤ y ≤ b`, then the `1/α`-variation of
-`f` on `[a, b]` is at most `C ω(a, b) ^ α`. This is `TauCeti.rEVariationOn_inv_le_of_controlOn`
-for a real-valued bound in a seminormed group. -/
+/-- *A path controlled in norm has finite variation.* Let {lean}`ω` be a control on $`[a, b]`,
+$`\alpha > 0` and $`C \in \mathbb{R}`. If $`\|f y - f x\| \le C \omega(x, y)^{\alpha}` for
+$`a \le x \le y \le b`, then the $`1/\alpha`-variation of {lean}`f` on $`[a, b]` is at most
+$`C \omega(a, b)^{\alpha}`. This is {name}`TauCeti.rEVariationOn_inv_le_of_controlOn` for a
+real-valued bound in a seminormed group. -/
 theorem rEVariationOn_inv_le_of_norm_sub_le_controlOn {ι E : Type*} [LinearOrder ι]
     [TopologicalSpace ι] [SeminormedAddCommGroup E] {a b : ι} (ω : ControlOn ι (Icc a b))
     {α : ℝ≥0} (hα : 0 < α) {C : ℝ} {f : ι → E}
@@ -260,9 +274,9 @@ theorem rEVariationOn_inv_le_of_norm_sub_le_controlOn {ι E : Type*} [LinearOrde
     ← ENNReal.ofReal_mul' (by positivity)]
   exact ENNReal.ofReal_le_ofReal (hf x y hx hxy hy)
 
-/-- **Hölder paths have finite variation.** An `α`-Hölder path `X` with constant `C` on `[a, b]`,
-`α > 0`, has `1/α`-variation on `[a, b]` at most `C (b - a) ^ α`. This is
-`TauCeti.rEVariationOn_inv_le_of_controlOn` for the length control. -/
+/-- *Hölder paths have finite variation.* An {lean}`α`-Hölder path {lean}`X` with constant {lean}`C`
+on $`[a, b]`, $`\alpha > 0`, has $`1/\alpha`-variation on $`[a, b]` at most $`C (b - a)^{\alpha}`.
+This is {name}`TauCeti.rEVariationOn_inv_le_of_controlOn` for the length control. -/
 theorem rEVariationOn_inv_le_of_holderOnWith {E : Type*} [PseudoEMetricSpace E] {a b : ℝ}
     {C α : ℝ≥0} (hα : 0 < α) {X : ℝ → E} (hX : HolderOnWith C α X (Icc a b)) :
     rEVariationOn ((α⁻¹ : ℝ≥0) : ℝ≥0∞) X (Icc a b) ≤ C * ENNReal.ofReal ((b - a) ^ (α : ℝ)) := by

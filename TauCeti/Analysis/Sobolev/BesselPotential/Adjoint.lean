@@ -12,43 +12,48 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Conjugation
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints on the Bessel-potential scale
 
-Let `E` be a finite-dimensional real inner product space and `F`, `G` complex Hilbert spaces. An
-operator `A` between Schwartz functions has a *formal adjoint* `A'` when
-`∫ ⟪A u, v⟫ = ∫ ⟪u, A' v⟫` for all Schwartz functions `u` and `v`, as differential and
-pseudodifferential operators do. This file proves that if `A` is bounded `H^s → H^r` on Schwartz
-functions, then `A'` is bounded `H^{-r} → H^{-s}` **with the same constant**, and that the bounded
-extension of `A'` is the adjoint of the bounded extension of `A` under the `L²` pairing of `H^{-s}`
-with `H^s`.
+Let $`E` be a finite-dimensional real inner product space and $`F`, $`G` complex Hilbert spaces. An
+operator $`A` between Schwartz functions has a _formal adjoint_ $`A'` when
+$`\int \langle A u, v\rangle = \int \langle u, A' v\rangle` for all Schwartz functions $`u` and
+$`v`, as differential and pseudodifferential operators do. This file proves that if $`A` is bounded
+$`H^s \to H^r` on Schwartz functions, then $`A'` is bounded $`H^{-r} \to H^{-s}` *with the same
+constant*, and that the bounded extension of $`A'` is the adjoint of the bounded extension of $`A`
+under the $`L^2` pairing of $`H^{-s}` with $`H^s`.
 
-The `H^s` norm of a Schwartz function is the `L²` norm of `⟨ζ⟩ ^ s 𝓕 u`, and the weights
-`⟨ζ⟩ ^ s` and `⟨ζ⟩ ^ (-s)` are reciprocal, so these statements are the Bessel case of the duality
-of Fourier-weighted norms in `TauCeti.Analysis.Distribution.SchwartzSpace.ReciprocalWeight`.
+The $`H^s` norm of a Schwartz function is the $`L^2` norm of $`\langle\zeta\rangle^s \mathcal{F} u`,
+and the weights $`\langle\zeta\rangle^s` and $`\langle\zeta\rangle^{-s}` are reciprocal, so these
+statements are the Bessel case of the duality of Fourier-weighted norms in
+{module}`TauCeti.Analysis.Distribution.SchwartzSpace.ReciprocalWeight`.
 
 ## Main declarations
 
-* `SchwartzMap.norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq`: if
-  `‖A u‖_{H^r} ≤ C ‖u‖_{H^s}` for every `u`, then `‖A' v‖_{H^{-s}} ≤ C ‖v‖_{H^{-r}}` for every `v`.
-* `SchwartzMap.norm_toBesselPotentialSpaceCLM_le_of_integral_mul_eq`: the same bound for a transpose
-  `Aᵗ` for the bilinear pairing `∫ u v` of scalar Schwartz functions,
-  `∫ (A u) v = ∫ u (Aᵗ v)`, since conjugation is isometric on every `H^σ`.
-* `SchwartzMap.HasSobolevExtension.of_integral_inner_eq`: if `A` extends to `H^s → H^r`, then `A'`
-  extends to `H^{-r} → H^{-s}`.
-* `BesselPotentialSpace.inner_toLp_eq_of_integral_inner_eq`: the extensions `T` of `A` and `T'` of
-  `A'` satisfy `⟪T' g, f⟫ = ⟪g, T f⟫` for the `L²` pairing of `H^{-σ}` with `H^σ`, for all
-  `f ∈ H^s` and `g ∈ H^{-r}`.
-* `BesselPotentialSpace.toLpₗᵢ_comp_comp_symm_eq_adjoint`: equivalently, read through the
-  isometries `H^σ ≃ L²` given by the Bessel potentials, `T'` is the Hilbert adjoint of `T`; hence
-  `‖T'‖ = ‖T‖` (`BesselPotentialSpace.opNorm_eq_of_integral_inner_eq`).
+* {forward}`SchwartzMap.norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq`: if
+  $`\|A u\|_{H^r} \le C \|u\|_{H^s}` for every $`u`, then $`\|A' v\|_{H^{-s}} \le C \|v\|_{H^{-r}}`
+  for every $`v`.
+* {forward}`SchwartzMap.norm_toBesselPotentialSpaceCLM_le_of_integral_mul_eq`: the same bound for a
+  transpose $`A^t` for the bilinear pairing $`\int u v` of scalar Schwartz functions,
+  $`\int (A u) v = \int u (A^t v)`, since conjugation is isometric on every $`H^{\sigma}`.
+* {forward}`SchwartzMap.HasSobolevExtension.of_integral_inner_eq`: if $`A` extends to
+  $`H^s \to H^r`, then $`A'` extends to $`H^{-r} \to H^{-s}`.
+* {forward}`BesselPotentialSpace.inner_toLp_eq_of_integral_inner_eq`: the extensions $`T` of $`A`
+  and $`T'` of $`A'` satisfy $`\langle T' g, f\rangle = \langle g, T f\rangle` for the $`L^2`
+  pairing of $`H^{-\sigma}` with $`H^{\sigma}`, for all $`f \in H^s` and $`g \in H^{-r}`.
+* {forward}`BesselPotentialSpace.toLpₗᵢ_comp_comp_symm_eq_adjoint`: equivalently, read through the
+  isometries $`H^{\sigma} \simeq L^2` given by the Bessel potentials, $`T'` is the Hilbert adjoint
+  of $`T`; hence $`\|T'\| = \|T\|` ({forward}`BesselPotentialSpace.opNorm_eq_of_integral_inner_eq`).
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., Wiley, 1999,
-  §9.3 (the dual of `H_s` is `H_{-s}`).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §1
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed., Wiley, 1999,
+  §9.3 (the dual of $`H_s` is $`H_{-s}`).
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §1
   (duality and transposes on the Sobolev scale).
 -/
 
@@ -66,9 +71,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 
 namespace SchwartzMap
 
-/-- **Transpose bound with the same constant.** Let `A'` be a formal adjoint of `A`,
-`∫ ⟪A u, v⟫ = ∫ ⟪u, A' v⟫`. If `‖A u‖_{H^r} ≤ C ‖u‖_{H^s}` for every Schwartz function `u`, then
-`‖A' v‖_{H^{-s}} ≤ C ‖v‖_{H^{-r}}` for every Schwartz function `v`. -/
+/-- *Transpose bound with the same constant.* Let {lean}`A'` be a formal adjoint of {lean}`A`,
+$`\int \langle A u, v\rangle = \int \langle u, A' v\rangle`. If $`\|A u\|_{H^r} \le C \|u\|_{H^s}`
+for every Schwartz function $`u`, then $`\|A' v\|_{H^{-s}} \le C \|v\|_{H^{-r}}` for every Schwartz
+function {lean}`v`. -/
 theorem norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq {s r C : ℝ} (hC : 0 ≤ C)
     {A : 𝓢(E, F) → 𝓢(E, G)} {A' : 𝓢(E, G) → 𝓢(E, F)}
     (hA : ∀ u v, ∫ x, ⟪A u x, v x⟫_ℂ = ∫ x, ⟪u x, A' v x⟫_ℂ)
@@ -80,9 +86,10 @@ theorem norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq {s r C : ℝ} (hC
     (TauCeti.one_add_norm_sq_rpow_neg_mul_rpow · s) (by fun_prop) (by fun_prop)
     (TauCeti.one_add_norm_sq_rpow_neg_mul_rpow · r) hA hC hAC v
 
-/-- **Transpose bound for the bilinear pairing.** Let `Aᵗ` be a transpose of `A` for the bilinear
-pairing `∫ u v` of scalar Schwartz functions, `∫ (A u) v = ∫ u (Aᵗ v)`. If
-`‖A u‖_{H^r} ≤ C ‖u‖_{H^s}` for every `u`, then `‖Aᵗ v‖_{H^{-s}} ≤ C ‖v‖_{H^{-r}}` for every `v`. -/
+/-- *Transpose bound for the bilinear pairing.* Let $`A^t` be a transpose of {lean}`A` for the
+bilinear pairing $`\int u v` of scalar Schwartz functions, $`\int (A u) v = \int u (A^t v)`. If
+$`\|A u\|_{H^r} \le C \|u\|_{H^s}` for every $`u`, then $`\|A^t v\|_{H^{-s}} \le C \|v\|_{H^{-r}}`
+for every {lean}`v`. -/
 theorem norm_toBesselPotentialSpaceCLM_le_of_integral_mul_eq {s r C : ℝ} (hC : 0 ≤ C)
     {A At : 𝓢(E, ℂ) → 𝓢(E, ℂ)} (hA : ∀ u v, ∫ x, A u x * v x = ∫ x, u x * At v x)
     (hAC : ∀ u, ‖toBesselPotentialSpaceCLM r 2 (A u)‖ ≤ C * ‖toBesselPotentialSpaceCLM s 2 u‖)
@@ -103,9 +110,9 @@ theorem norm_toBesselPotentialSpaceCLM_le_of_integral_mul_eq {s r C : ℝ} (hC :
   simpa only [hconj, conjCLM_conjCLM] using
     norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq hC hadj hAC (conjCLM v)
 
-/-- **Formal adjoints extend to the dual orders.** If `A` extends to a bounded operator
-`H^s → H^r` and `A'` is a formal adjoint of `A`, then `A'` extends to a bounded operator
-`H^{-r} → H^{-s}`. -/
+/-- *Formal adjoints extend to the dual orders.* If {lean}`A` extends to a bounded operator
+$`H^s \to H^r` and {lean}`A'` is a formal adjoint of {lean}`A`, then {lean}`A'` extends to a bounded
+operator $`H^{-r} \to H^{-s}`. -/
 theorem HasSobolevExtension.of_integral_inner_eq {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)}
     {A' : 𝓢(E, G) →L[ℂ] 𝓢(E, F)} {s r : ℝ} (hA : HasSobolevExtension A s r)
     (hAA' : ∀ u v, ∫ x, ⟪A u x, v x⟫_ℂ = ∫ x, ⟪u x, A' v x⟫_ℂ) :
@@ -120,11 +127,13 @@ namespace BesselPotentialSpace
 
 open SchwartzMap
 
-/-- **The extension of a formal adjoint is the adjoint of the extension.** Let `A'` be a formal
-adjoint of `A`, and let `T : H^s → H^r` and `T' : H^{-r} → H^{-s}` be bounded operators extending
-`A` and `A'`. Then `⟪T' g, f⟫ = ⟪g, T f⟫` for all `f ∈ H^s` and `g ∈ H^{-r}`, for the `L²` pairing
-`⟪a, b⟫ = ⟪J^{-σ} a, J^σ b⟫_{L²}` of `a ∈ H^{-σ}` with `b ∈ H^σ`, which extends `∫ ⟪a, b⟫` from
-Schwartz functions (`SchwartzMap.inner_toLp_toBesselPotentialSpaceCLM_neg`). -/
+/-- *The extension of a formal adjoint is the adjoint of the extension.* Let {lean}`A'` be a formal
+adjoint of {lean}`A`, and let $`T : H^s \to H^r` and $`T' : H^{-r} \to H^{-s}` be bounded operators
+extending {lean}`A` and {lean}`A'`. Then $`\langle T' g, f\rangle = \langle g, T f\rangle` for all
+$`f \in H^s` and $`g \in H^{-r}`, for the $`L^2` pairing
+$`\langle a, b\rangle = \langle J^{-\sigma} a, J^{\sigma} b\rangle_{L^2}` of $`a \in H^{-\sigma}`
+with $`b \in H^{\sigma}`, which extends $`\int \langle a, b\rangle` from Schwartz functions
+({name}`SchwartzMap.inner_toLp_toBesselPotentialSpaceCLM_neg`). -/
 theorem inner_toLp_eq_of_integral_inner_eq {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)}
     {A' : 𝓢(E, G) →L[ℂ] 𝓢(E, F)} {s r : ℝ} {T : H^{s}(E, F) →L[ℂ] H^{r}(E, G)}
     {T' : H^{-r}(E, G) →L[ℂ] H^{-s}(E, F)}
@@ -146,10 +155,10 @@ theorem inner_toLp_eq_of_integral_inner_eq {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)}
   -- `∫ ⟪A' v, u⟫` is the conjugate of `∫ ⟪u, A' v⟫ = ∫ ⟪A u, v⟫`.
   rw [← integral_inner_conj_symm, ← hAA', integral_inner_conj_symm]
 
-/-- **The extension of a formal adjoint is the Hilbert adjoint.** Let `A'` be a formal adjoint of
-`A`, and let `T : H^s → H^r` and `T' : H^{-r} → H^{-s}` be bounded operators extending `A` and
-`A'`. Read through the isometries `H^σ ≃ L²` given by the Bessel potentials, `T'` is the Hilbert
-adjoint of `T`. -/
+/-- *The extension of a formal adjoint is the Hilbert adjoint.* Let {lean}`A'` be a formal adjoint
+of {lean}`A`, and let $`T : H^s \to H^r` and $`T' : H^{-r} \to H^{-s}` be bounded operators
+extending {lean}`A` and {lean}`A'`. Read through the isometries $`H^{\sigma} \simeq L^2` given by
+the Bessel potentials, {lean}`T'` is the Hilbert adjoint of {lean}`T`. -/
 theorem toLpₗᵢ_comp_comp_symm_eq_adjoint {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)}
     {A' : 𝓢(E, G) →L[ℂ] 𝓢(E, F)} {s r : ℝ} {T : H^{s}(E, F) →L[ℂ] H^{r}(E, G)}
     {T' : H^{-r}(E, G) →L[ℂ] H^{-s}(E, F)}
@@ -170,9 +179,9 @@ theorem toLpₗᵢ_comp_comp_symm_eq_adjoint {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
     LinearIsometryEquiv.coe_toContinuousLinearEquiv] using h
 
-/-- **The extension of a formal adjoint has the same norm.** Let `A'` be a formal adjoint of `A`,
-and let `T : H^s → H^r` and `T' : H^{-r} → H^{-s}` be bounded operators extending `A` and `A'`.
-Then `‖T'‖ = ‖T‖`. -/
+/-- *The extension of a formal adjoint has the same norm.* Let {lean}`A'` be a formal adjoint of
+{lean}`A`, and let $`T : H^s \to H^r` and $`T' : H^{-r} \to H^{-s}` be bounded operators extending
+{lean}`A` and {lean}`A'`. Then $`\|T'\| = \|T\|`. -/
 theorem opNorm_eq_of_integral_inner_eq {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)}
     {A' : 𝓢(E, G) →L[ℂ] 𝓢(E, F)} {s r : ℝ} {T : H^{s}(E, F) →L[ℂ] H^{r}(E, G)}
     {T' : H^{-r}(E, G) →L[ℂ] H^{-s}(E, F)}

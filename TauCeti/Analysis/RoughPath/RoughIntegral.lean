@@ -7,45 +7,56 @@ module
 
 public import TauCeti.Analysis.RoughPath.HolderRoughPath
 public import TauCeti.Analysis.RoughPath.Sewing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Controlled paths and the rough integral
 
-A path `Y : ℝ → W` is *controlled* by a path `X : ℝ → ℝ^d` on `[0, T]`, with *Gubinelli
-derivative* `Y' : ℝ → ℝ^d →L[ℝ] W`, when `Y'` is `α`-Hölder and `Y` looks like `Y'` applied to the
-increments of `X` up to a remainder of order `2α`:
-`‖Y t - Y s - Y' s (X t - X s)‖ ≤ C |t - s| ^ (2α)`. Controlled paths are the integrands of rough
-integration.
+A path $`Y : \mathbb{R} \to W` is _controlled_ by a path $`X : \mathbb{R} \to \mathbb{R}^d` on
+$`[0, T]`, with *Gubinelli derivative* $`Y'`, a map from $`\mathbb{R}` to continuous
+$`\mathbb{R}`-linear maps from $`\mathbb{R}^d` to $`W`, when $`Y'` is $`\alpha`-Hölder and $`Y`
+looks like $`Y'` applied to the increments of $`X` up to a remainder of order $`2\alpha`:
+$`\|Y t - Y s - Y' s (X t - X s)\| \le C |t - s|^{2\alpha}`. Controlled paths are the integrands of
+rough integration.
 
-For an `α`-Hölder rough path `(X, XX)` with `α > 1/3`, an operator-valued integrand
-`Y : ℝ → ℝ^d →L[ℝ] W` controlled by `X` with derivative `Y'`, the *rough integral* `∫_s^t Y dX` is
-the sewing of the compensated increments `Y u (X v - X u) + Y' u (XX u v)`, where the bilinear map
-`Y' u` acts on the second-level tensor `XX u v` by the contraction `RoughPath.contract2`. By Chen's
-relation the defect of these increments is a remainder of `Y` times an increment of `X` plus an
-increment of `Y'` times the second level, of order `3α > 1`, so the sewing lemma applies. The
-integral is additive, lies within `O((t - s) ^ (3α))` of the compensated increment, and is again
-controlled by `X`, with Gubinelli derivative `Y`.
+For an $`\alpha`-Hölder rough path $`(X, XX)` with $`\alpha > 1/3`, an operator-valued integrand
+$`Y`, a map from $`\mathbb{R}` to continuous $`\mathbb{R}`-linear maps from $`\mathbb{R}^d` to $`W`,
+controlled by $`X` with derivative $`Y'`, the _rough integral_ $`\int_s^t Y \, dX` is the sewing of
+the compensated increments $`Y(u)(X(v) - X(u)) + Y'(u)(XX(u, v))`, where the bilinear map $`Y'(u)`
+acts on the second-level tensor $`XX(u, v)` by the contraction
+{name (full := TauCeti.RoughPath.contract2)}`RoughPath.contract2`. By Chen's relation the defect of
+these increments is a remainder of $`Y` times an increment of $`X` plus an increment of $`Y'` times
+the second level, of order $`3\alpha > 1`, so the sewing lemma applies. The integral is additive,
+lies within $`O((t - s)^{3\alpha})` of the compensated increment, and is again controlled by $`X`,
+with Gubinelli derivative $`Y`.
 
 ## Main declarations
 
-* `TauCeti.IsControlled α T X Y Y'`: `(Y, Y')` is controlled by `X` on `[0, T]`.
-* `TauCeti.IsControlled.of_remainder_le`: the remainder bound needs checking only for `s ≤ t`.
-* `TauCeti.IsControlled.exists_norm_sub_le`: a path controlled by an `α`-Hölder path is
-  `α`-Hölder.
-* `TauCeti.roughIncrement X XX Y Y'`: the compensated increments
-  `Y u (X v - X u) + contract2 (Y' u) (XX u v)`.
-* `TauCeti.roughIntegral X XX Y Y'`: the rough integral, the sewing of `roughIncrement X XX Y Y'`.
-* `TauCeti.roughIncrement_defect_eq` and `TauCeti.norm_roughIncrement_defect_le`: the defect of the
-  compensated increments, and its bound by `(Kx Kr + d ^ 2 Kxx Kd) (t - s) ^ (3α)`.
-* `TauCeti.roughIntegral_spec`: **Gubinelli's theorem**: additivity, the local bound
-  `‖∫_s^t Y dX - Y s (X t - X s) - Y' s (XX s t)‖ ≤ C (Kx Kr + Kxx Kd) (t - s) ^ (3α)` with `C`
-  depending only on `α` and `d`, and controlledness of `t ↦ ∫_0^t Y dX`.
-* `TauCeti.IsControlled.roughIntegral`: the rough integral of a controlled integrand is controlled.
+* {forward}`TauCeti.IsControlled` α T X Y Y': $`(Y, Y')` is controlled by $`X` on $`[0, T]`.
+* {forward}`TauCeti.IsControlled.of_remainder_le`: the remainder bound needs checking only for
+  $`s \le t`.
+* {forward}`TauCeti.IsControlled.exists_norm_sub_le`: a path controlled by an $`\alpha`-Hölder path
+  is $`\alpha`-Hölder.
+* {forward}`TauCeti.roughIncrement` of $`X`, $`XX`, $`Y`, $`Y'`: the compensated increments
+  $`Y(u)(X(v) - X(u)) + \operatorname{contract2}(Y'(u))(XX(u, v))`.
+* {forward}`TauCeti.roughIntegral` of $`X`, $`XX`, $`Y`, $`Y'`: the rough integral, the sewing of
+  $`\operatorname{roughIncrement}(X, XX, Y, Y')`.
+* {forward}`TauCeti.roughIncrement_defect_eq` and {forward}`TauCeti.norm_roughIncrement_defect_le`:
+  the defect of the compensated increments, and its bound by
+  $`(K_x K_r + d^2 K_{xx} K_d)(t - s)^{3\alpha}`.
+* {forward}`TauCeti.roughIntegral_spec`: *Gubinelli's theorem*: additivity, the local bound
+  $`\left\|\int_s^t Y \, dX - Y(s)(X(t) - X(s)) - Y'(s)(XX(s, t))\right\| \le C (K_x K_r + K_{xx} K_d)(t - s)^{3\alpha}`
+  with $`C` depending only on $`\alpha` and $`d`, and controlledness of
+  $`t \mapsto \int_0^t Y \, dX`.
+* {forward}`TauCeti.IsControlled.roughIntegral`: the rough integral of a controlled integrand is
+  controlled.
 
 ## References
 
-* M. Gubinelli, *Controlling rough paths*, J. Funct. Anal. 216 (2004), 86–140.
-* P. K. Friz and M. Hairer, *A Course on Rough Paths*, 2nd ed., Springer, 2020, Definition 4.6,
+* M. Gubinelli, _Controlling rough paths_, J. Funct. Anal. 216 (2004), 86–140.
+* P. K. Friz and M. Hairer, _A Course on Rough Paths_, 2nd ed., Springer, 2020, Definition 4.6,
   p. 70 (controlled paths), Theorem 4.10 and (4.22), p. 71 (the rough integral).
 -/
 
@@ -63,24 +74,25 @@ variable {d : ℕ} {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
 section Controlled
 
-/-- `(Y, Y')` is controlled by `X` on `[0, T]`: the Gubinelli derivative `Y'` is `α`-Hölder and
-the remainder `Y t - Y s - Y' s (X t - X s)` is bounded by `C |t - s| ^ (2α)`. -/
+/-- $`(Y, Y')` is controlled by {lean}`X` on $`[0, T]`: the Gubinelli derivative {lean}`Y'` is
+{lean}`α`-Hölder and the remainder $`Y(t) - Y(s) - Y'(s)(X(t) - X(s))` is bounded by
+$`C |t - s|^{2\alpha}`. -/
 structure IsControlled (α T : ℝ) (X : ℝ → Vec d) (Y : ℝ → W) (Y' : ℝ → Vec d →L[ℝ] W) :
     Prop where
-  /-- The `α`-Hölder bound of the Gubinelli derivative. -/
+  /-- The {lean}`α`-Hölder bound of the Gubinelli derivative. -/
   deriv_holder : ∃ C, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖Y' t - Y' s‖ ≤ C * |t - s| ^ α
-  /-- The `2α`-Hölder bound of the remainder. -/
+  /-- The $`2\alpha`-Hölder bound of the remainder. -/
   remainder : ∃ C, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T,
     ‖Y t - Y s - Y' s (X t - X s)‖ ≤ C * |t - s| ^ (2 * α)
 
-/-- A path is controlled by itself, with Gubinelli derivative the identity and remainder `0`. -/
+/-- A path is controlled by itself, with Gubinelli derivative the identity and remainder $`0`. -/
 theorem isControlled_self (α T : ℝ) (X : ℝ → Vec d) :
     IsControlled α T X X fun _ ↦ ContinuousLinearMap.id ℝ (Vec d) :=
   ⟨⟨0, fun _ _ _ _ ↦ by simp⟩, ⟨0, fun _ _ _ _ ↦ by simp⟩⟩
 
-/-- If `X` and `Y'` are `α`-Hölder on `[0, T]`, then `(Y, Y')` is controlled by `X` as soon as
-the remainder bound `‖Y t - Y s - Y' s (X t - X s)‖ ≤ C (t - s) ^ (2α)` holds for ordered times
-`0 ≤ s ≤ t ≤ T`. -/
+/-- If {lean}`X` and {lean}`Y'` are {lean}`α`-Hölder on $`[0, T]`, then $`(Y, Y')` is controlled by
+{lean}`X` as soon as the remainder bound $`\|Y t - Y s - Y' s (X t - X s)\| \le C (t - s)^{2\alpha}`
+holds for ordered times $`0 \le s \le t \le T`. -/
 theorem IsControlled.of_remainder_le {α T : ℝ} {X : ℝ → Vec d} {Y : ℝ → W}
     {Y' : ℝ → Vec d →L[ℝ] W}
     (hX : ∃ C, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖X t - X s‖ ≤ C * |t - s| ^ α)
@@ -118,7 +130,8 @@ theorem IsControlled.of_remainder_le {α T : ℝ} {X : ℝ → Vec d} {Y : ℝ �
           · exact hx.trans (by gcongr; exact le_abs_self Cx)
       _ = |Cd| * |Cx| * (s - t) ^ (2 * α) := by rw [two_mul, Real.rpow_add hr]; ring
 
-/-- A path controlled by an `α`-Hölder path on `[0, T]`, `α ≥ 0`, is itself `α`-Hölder there. -/
+/-- A path controlled by an {lean}`α`-Hölder path on $`[0, T]`, $`\alpha \ge 0`, is itself
+{lean}`α`-Hölder there. -/
 theorem IsControlled.exists_norm_sub_le {α T : ℝ} {X : ℝ → Vec d} {Y : ℝ → W}
     {Y' : ℝ → Vec d →L[ℝ] W} (hα : 0 ≤ α) (hY : IsControlled α T X Y Y')
     (hX : ∃ C, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖X t - X s‖ ≤ C * |t - s| ^ α) :
@@ -153,9 +166,10 @@ section RoughIntegral
 variable {X : ℝ → Vec d} {XX : ℝ → ℝ → Ten2 d} {Y : ℝ → Vec d →L[ℝ] W}
   {Y' : ℝ → Vec d →L[ℝ] Vec d →L[ℝ] W}
 
-/-- The compensated increment `Y u (X v - X u) + contract2 (Y' u) (XX u v)` of the integrand
-`Y : ℝ → ℝ^d →L[ℝ] W` with Gubinelli derivative `Y'` against the rough path `(X, XX)`: the germ
-whose sewing is the rough integral. -/
+/-- The compensated increment {lean}`Y u (X v - X u) + contract2 (Y' u) (XX u v)` of the integrand
+$`Y`, a map from $`\mathbb{R}` to continuous $`\mathbb{R}`-linear maps from $`\mathbb{R}^d` to $`W`,
+with Gubinelli derivative {lean}`Y'` against the rough path {lean}`(X, XX)`: the germ whose sewing
+is the rough integral. -/
 def roughIncrement (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d) (Y : ℝ → Vec d →L[ℝ] W)
     (Y' : ℝ → Vec d →L[ℝ] Vec d →L[ℝ] W) (u v : ℝ) : W :=
   Y u (X v - X u) + contract2 (Y' u) (XX u v)
@@ -165,9 +179,11 @@ theorem roughIncrement_def (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d) (Y 
     roughIncrement X XX Y Y' u v = Y u (X v - X u) + contract2 (Y' u) (XX u v) :=
   (rfl)
 
-/-- The rough integral `∫_s^t Y dX` of `Y : ℝ → ℝ^d →L[ℝ] W` with Gubinelli derivative `Y'`
-against the rough path `(X, XX)`: the sewing of the compensated increments
-`roughIncrement X XX Y Y'`. It is a junk value when the dyadic sums of the increments diverge. -/
+/-- The rough integral $`\int_s^t Y \, dX` of $`Y`, a map from $`\mathbb{R}` to continuous
+$`\mathbb{R}`-linear maps from $`\mathbb{R}^d` to $`W`, with Gubinelli derivative {lean}`Y'` against
+the rough path {lean}`(X, XX)`: the sewing of the compensated increments
+{lean}`roughIncrement X XX Y Y'`. It is a junk value when the dyadic sums of the increments diverge.
+-/
 def roughIntegral (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d) (Y : ℝ → Vec d →L[ℝ] W)
     (Y' : ℝ → Vec d →L[ℝ] Vec d →L[ℝ] W) (s t : ℝ) : W :=
   sewing (roughIncrement X XX Y Y') s t
@@ -177,7 +193,7 @@ theorem roughIntegral_def (X : ℝ → Vec d) (XX : ℝ → ℝ → Ten2 d) (Y :
     roughIntegral X XX Y Y' s t = sewing (roughIncrement X XX Y Y') s t :=
   (rfl)
 
-/-- The Hölder constants of the rough integral's hypotheses are nonnegative as soon as `[0, T]`
+/-- The Hölder constants of the rough integral's hypotheses are nonnegative as soon as $`[0, T]`
 contains two distinct times. -/
 private theorem holder_constants_nonneg {α T Kx Kxx Kd Kr : ℝ}
     (hX : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖X t - X s‖ ≤ Kx * |t - s| ^ α)
@@ -197,10 +213,11 @@ private theorem holder_constants_nonneg {α T Kx Kxx Kd Kr : ℝ}
     nonneg_of_mul_nonneg_left ((norm_nonneg (Y t - Y s - Y' s (X t - X s))).trans (hR s hs t ht))
       (Real.rpow_pos_of_pos hr _)⟩
 
-/-- The defect of the compensated increments over `s, u, t`: when Chen's relation holds at
-`(s, u, t)`, it is `-(Y u - Y s - Y' s (X u - X s)) (X t - X u) - contract2 (Y' u - Y' s) (XX u t)`,
-a product of the remainder of `Y` with an increment of `X` plus a product of an increment of `Y'`
-with the second level. -/
+/-- The defect of the compensated increments over $`s, u, t`: when Chen's relation holds at
+$`(s, u, t)`, it is
+{lean}`-(Y u - Y s - Y' s (X u - X s)) (X t - X u) - contract2 (Y' u - Y' s) (XX u t)`, a product of
+the remainder of {lean}`Y` with an increment of {lean}`X` plus a product of an increment of
+{lean}`Y'` with the second level. -/
 theorem roughIncrement_defect_eq {s u t : ℝ}
     (hchen : XX s t = XX s u + XX u t + outer (X u - X s) (X t - X u)) :
     roughIncrement X XX Y Y' s t - roughIncrement X XX Y Y' s u -
@@ -211,9 +228,10 @@ theorem roughIncrement_defect_eq {s u t : ℝ}
   simp only [sub_apply, map_sub]
   abel
 
-/-- The defect of the compensated increments over `0 ≤ s ≤ u ≤ t ≤ T` is at most
-`(Kx Kr + d ^ 2 Kxx Kd) (t - s) ^ (3α)` when `X`, `XX`, `Y'` and the remainder of `Y` satisfy
-Hölder bounds with constants `Kx`, `Kxx`, `Kd`, `Kr` and Chen's relation holds at `(s, u, t)`. -/
+/-- The defect of the compensated increments over $`0 \le s \le u \le t \le T` is at most
+$`(K_x K_r + d^2 K_{xx} K_d)(t - s)^{3\alpha}` when {lean}`X`, {lean}`XX`, {lean}`Y'` and the
+remainder of {lean}`Y` satisfy Hölder bounds with constants {lean}`Kx`, {lean}`Kxx`, {lean}`Kd`,
+{lean}`Kr` and Chen's relation holds at $`(s, u, t)`. -/
 theorem norm_roughIncrement_defect_le {α T Kx Kxx Kd Kr : ℝ} (hα : 0 < α)
     (hX : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖X t - X s‖ ≤ Kx * |t - s| ^ α)
     (hXX : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖XX s t‖ ≤ Kxx * |t - s| ^ (2 * α))
@@ -259,8 +277,9 @@ theorem norm_roughIncrement_defect_le {α T Kx Kxx Kd Kr : ℝ} (hα : 0 < α)
         rw [show 3 * α = 2 * α + α by ring, Real.rpow_add (sub_pos.2 hst)]
         ring
 
-/-- If the rough integral is additive on `[0, T]` and within `K (t - s) ^ (3α)` of the
-compensated increment, then `t ↦ ∫_0^t Y dX` is controlled by `X` with Gubinelli derivative `Y`. -/
+/-- If the rough integral is additive on $`[0, T]` and within $`K (t - s)^{3\alpha}` of the
+compensated increment, then $`t \mapsto \int_0^t Y \, dX` is controlled by {lean}`X` with Gubinelli
+derivative {lean}`Y`. -/
 private theorem isControlled_roughIntegral_of_norm_sub_le {α T Kx Kxx Kd Kr K : ℝ} (hα : 0 < α)
     (hX : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖X t - X s‖ ≤ Kx * |t - s| ^ α)
     (hXX : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖XX s t‖ ≤ Kxx * |t - s| ^ (2 * α))
@@ -302,12 +321,13 @@ private theorem isControlled_roughIntegral_of_norm_sub_le {α T Kx Kxx Kd Kr K :
             (mul_nonneg (by positivity) ((norm_nonneg (Y' s)).trans hM))
       _ = d ^ 2 * M * |Kxx| * (t - s) ^ (2 * α) := by ring
 
-/-- **Gubinelli's theorem**: for `α > 1/3` there is a constant `C`, depending only on `α` and `d`,
-such that for every `α`-Hölder rough path `(X, XX)` on `[0, T]` and every integrand `Y` with
-Gubinelli derivative `Y'`, where `X`, `XX`, `Y'` and the remainder of `Y` satisfy Hölder bounds
-with constants `Kx`, `Kxx`, `Kd`, `Kr`, the rough integral is additive on `[0, T]`,
-`‖∫_s^t Y dX - Y s (X t - X s) - contract2 (Y' s) (XX s t)‖ ≤ C (Kx Kr + Kxx Kd) (t - s) ^ (3α)`,
-and `t ↦ ∫_0^t Y dX` is controlled by `X` with Gubinelli derivative `Y`. -/
+/-- *Gubinelli's theorem*: for $`\alpha > 1/3` there is a constant $`C`, depending only on {lean}`α`
+and {lean}`d`, such that for every {lean}`α`-Hölder rough path $`(X, XX)` on $`[0, T]` and every
+integrand $`Y` with Gubinelli derivative $`Y'`, where $`X`, $`XX`, $`Y'` and the remainder of $`Y`
+satisfy Hölder bounds with constants $`K_x`, $`K_{xx}`, $`K_d`, $`K_r`, the rough integral is
+additive on $`[0, T]`,
+$`\left\|\int_s^t Y \, dX - Y(s)(X(t) - X(s)) - \operatorname{contract2}(Y'(s))(XX(s, t))\right\| \le C (K_x K_r + K_{xx} K_d)(t - s)^{3\alpha}`,
+and $`t \mapsto \int_0^t Y \, dX` is controlled by $`X` with Gubinelli derivative $`Y`. -/
 theorem roughIntegral_spec [CompleteSpace W] {α : ℝ} (hα : 1 / 3 < α) :
     ∃ C : ℝ, 0 < C ∧ ∀ {T Kx Kxx Kd Kr : ℝ} {X : ℝ → Vec d} {XX : ℝ → ℝ → Ten2 d}
       {Y : ℝ → Vec d →L[ℝ] W} {Y' : ℝ → Vec d →L[ℝ] Vec d →L[ℝ] W},
@@ -357,8 +377,9 @@ theorem roughIntegral_spec [CompleteSpace W] {α : ℝ} (hα : 1 / 3 < α) :
       _ = _ := by ring
   exact ⟨hadd, hbound, isControlled_roughIntegral_of_norm_sub_le hα0 hX hXX₂ hY' hR hadd hbound⟩
 
-/-- The rough integral of a controlled integrand against an `α`-Hölder rough path, `α > 1/3`, is
-controlled: `t ↦ ∫_0^t Y dX` is controlled by `X` with Gubinelli derivative `Y`. -/
+/-- The rough integral of a controlled integrand against an {lean}`α`-Hölder rough path,
+$`\alpha > 1/3`, is controlled: $`t \mapsto \int_0^t Y \, dX` is controlled by {lean}`X` with
+Gubinelli derivative {lean}`Y`. -/
 theorem IsControlled.roughIntegral [CompleteSpace W] {α T : ℝ} (hα : 1 / 3 < α)
     (hXX : IsHolderRoughPath α T X XX) (hY : IsControlled α T X Y Y') :
     IsControlled α T X (fun t ↦ TauCeti.roughIntegral X XX Y Y' 0 t) Y := by

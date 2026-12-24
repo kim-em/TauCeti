@@ -12,65 +12,75 @@ public import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Cpow
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Fourier.MihlinHormander
 import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bessel potentials of imaginary order on `Lᵖ` and `H^{s,p}`
+# Bessel potentials of imaginary order on $`L^p` and $`H^{s,p}`
 
-Let `E` be a finite-dimensional real inner product space and `1 < p < ∞`. The Bessel potential
-`J^z` of complex order `z` is the Fourier multiplier whose symbol is the complex power
-`⟨ξ⟩ ^ z = (1 + ‖ξ‖ ^ 2) ^ (z / 2)` of the Japanese bracket (`TauCeti.japaneseBracketCpow`). For
-`p = 2` the imaginary orders act isometrically, by Plancherel's theorem. For `p ≠ 2` this file
-proves that they are still bounded on `Lᵖ`, with norm growing at most polynomially in the order:
+Let $`E` be a finite-dimensional real inner product space and $`1 < p < \infty`. The Bessel
+potential $`J^z` of complex order $`z` is the Fourier multiplier whose symbol is the complex power
+$`\langle\xi\rangle^z = (1 + \|\xi\|^2)^{z / 2}` of the Japanese bracket
+({name}`TauCeti.japaneseBracketCpow`). For $`p = 2` the imaginary orders act isometrically, by
+Plancherel's theorem. For $`p \ne 2` this file proves that they are still bounded on $`L^p`, with
+norm growing at most polynomially in the order:
 
-`‖J^{it} f‖_p ≤ C (1 + |t|) ^ N ‖f‖_p`, `N = ⌊n / 2⌋ + 1`, `n = dim E`.
+$`\|J^{it} f\|_p \le C (1 + |t|)^N \|f\|_p`, $`N = \lfloor n / 2\rfloor + 1`, $`n = \dim E`.
 
-The symbol `⟨ξ⟩ ^ z` with `re z ≤ 0` satisfies Mihlin's condition of order `N` with constant
-`C (1 + ‖z‖) ^ N` (`TauCeti.exists_norm_iteratedFDeriv_japaneseBracketCpow_le_div_pow`), so the
-Mihlin–Hörmander multiplier theorem gives `‖J^z f‖_p ≤ C (1 + ‖z‖) ^ N ‖f‖_p`
-(`TauCeti.exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le`).
+The symbol $`\langle\xi\rangle^z` with $`re z \le 0` satisfies Mihlin's condition of order $`N` with
+constant $`C (1 + \|z\|)^N`
+({name}`TauCeti.exists_norm_iteratedFDeriv_japaneseBracketCpow_le_div_pow`), so the Mihlin–Hörmander
+multiplier theorem gives $`\|J^z f\|_p \le C (1 + \|z\|)^N \|f\|_p`
+({forward}`TauCeti.exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le`).
 
-On the Bessel-potential spaces `H^{s,p}`, whose norm is the `Lᵖ` norm of `J^s u`, the operator
-`J^z` maps `H^{s,p}` to `H^{s - re z,p}` for every complex `z`: the symbols multiply,
-`⟨ξ⟩ ^ (s - re z) ⟨ξ⟩ ^ z = ⟨ξ⟩ ^ (i im z) ⟨ξ⟩ ^ s`
-(`TemperedDistribution.besselPotential_fourierMultiplierCLM_japaneseBracketCpow`), so only the
-imaginary part of the order enters the norm. This gives the bounded operator
-`BesselPotentialSpace.besselPotentialCLM hp hp_top z : H^{s,p}(E, F) →L[ℂ] H^{s - re z,p}(E, F)`
-with
+On the Bessel-potential spaces $`H^{s,p}`, whose norm is the $`L^p` norm of $`J^s u`, the operator
+$`J^z` maps $`H^{s,p}` to $`H^{s - re z,p}` for every complex $`z`: the symbols multiply,
+$`\langle\xi\rangle^{s - re z} \langle\xi\rangle^z = \langle\xi\rangle^{i im z} \langle\xi\rangle^s`
+({forward}`TemperedDistribution.besselPotential_fourierMultiplierCLM_japaneseBracketCpow`), so only
+the imaginary part of the order enters the norm. This gives the bounded operator
+{forward}`BesselPotentialSpace.besselPotentialCLM` (from the hypotheses $`1 < p`, $`p \ne \infty`
+and the order $`z`), a continuous $`\mathbb{C}`-linear map
+$`J^z : H^{s,p}(E, F) \to H^{s - re z,p}(E, F)`, with
 
-`‖J^z‖_{H^{s,p} → H^{s - re z,p}} ≤ C (1 + |im z|) ^ N`
+$`\|J^z\|_{H^{s,p} \to H^{s - re z,p}} \le C (1 + |im z|)^N`
 
-for a constant `C` independent of `s` and `z`
-(`BesselPotentialSpace.exists_norm_besselPotentialCLM_le`). This polynomial bound is the
+for a constant $`C` independent of $`s` and $`z`
+({forward}`BesselPotentialSpace.exists_norm_besselPotentialCLM_le`). This polynomial bound is the
 admissible-growth estimate that Stein's interpolation theorem for analytic families of operators
-needs on the scale of spaces `H^{s,p}` of different orders `s`; this file does not prove
-holomorphy in `z`.
+needs on the scale of spaces $`H^{s,p}` of different orders $`s`; this file does not prove
+holomorphy in $`z`.
 
 ## Main declarations
 
-* `TauCeti.exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le`: for `re z ≤ 0`, the
-  Bessel potential `J^z` is bounded on `Lᵖ` with norm at most `C (1 + ‖z‖) ^ N`.
-* `TemperedDistribution.besselPotential_fourierMultiplierCLM_japaneseBracketCpow`:
-  `J^{s - re z} J^z u = J^{i im z} J^s u` on tempered distributions, the composition law
-  `J^w J^v u = J^{v + w} u`
-  (`fourierMultiplierCLM_japaneseBracketCpow_fourierMultiplierCLM_japaneseBracketCpow`), and
-  `J^0 u = u` (`fourierMultiplierCLM_japaneseBracketCpow_zero`).
-* `TemperedDistribution.MemSobolev.fourierMultiplierCLM_japaneseBracketCpow`: `J^z` maps
-  `H^{s,p}` into `H^{s - re z,p}`.
-* `BesselPotentialSpace.besselPotentialCLM`: `J^z` as a bounded operator
-  `H^{s,p}(E, F) →L[ℂ] H^{s - re z,p}(E, F)`, agreeing with `SchwartzMap.besselPotentialCLM z`
-  on Schwartz functions (`BesselPotentialSpace.besselPotentialCLM_toBesselPotentialSpaceCLM`)
-  and with Mathlib's `TemperedDistribution.besselPotential` at real orders
-  (`BesselPotentialSpace.toDistr_besselPotentialCLM_ofReal`), with orders adding under composition
-  (`BesselPotentialSpace.besselPotentialCLM_besselPotentialCLM`) and order `0` acting as the
-  identity (`BesselPotentialSpace.besselPotentialCLM_zero`), and
-  `BesselPotentialSpace.exists_norm_besselPotentialCLM_le` its norm bound `C (1 + |im z|) ^ N`.
+* {forward}`TauCeti.exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le`: for
+  $`re z \le 0`, the Bessel potential $`J^z` is bounded on $`L^p` with norm at most
+  $`C (1 + \|z\|)^N`.
+* {forward}`TemperedDistribution.besselPotential_fourierMultiplierCLM_japaneseBracketCpow`:
+  $`J^{s - re z} J^z u = J^{i im z} J^s u` on tempered distributions, the composition law
+  $`J^w J^v u = J^{v + w} u`
+  ({forward (full := TemperedDistribution.fourierMultiplierCLM_japaneseBracketCpow_fourierMultiplierCLM_japaneseBracketCpow)}`fourierMultiplierCLM_japaneseBracketCpow_fourierMultiplierCLM_japaneseBracketCpow`),
+  and $`J^0 u = u`
+  ({forward (full := TemperedDistribution.fourierMultiplierCLM_japaneseBracketCpow_zero)}`fourierMultiplierCLM_japaneseBracketCpow_zero`).
+* {forward}`TemperedDistribution.MemSobolev.fourierMultiplierCLM_japaneseBracketCpow`: $`J^z` maps
+  $`H^{s,p}` into $`H^{s - re z,p}`.
+* {forward}`BesselPotentialSpace.besselPotentialCLM`: $`J^z` as a bounded operator (a continuous
+  $`\mathbb{C}`-linear map from $`H^{s,p}(E, F)` to $`H^{s - re z,p}(E, F)`), agreeing with
+  {name}`SchwartzMap.besselPotentialCLM` at order $`z` on Schwartz functions
+  ({forward}`BesselPotentialSpace.besselPotentialCLM_toBesselPotentialSpaceCLM`) and with Mathlib's
+  {name}`TemperedDistribution.besselPotential` at real orders
+  ({forward}`BesselPotentialSpace.toDistr_besselPotentialCLM_ofReal`), with orders adding under
+  composition ({forward}`BesselPotentialSpace.besselPotentialCLM_besselPotentialCLM`) and order $`0`
+  acting as the identity ({forward}`BesselPotentialSpace.besselPotentialCLM_zero`), and
+  {forward}`BesselPotentialSpace.exists_norm_besselPotentialCLM_le` its norm bound
+  $`C (1 + |im z|)^N`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV,
   §3 (the Mihlin multiplier theorem) and Chapter V, §3 (Bessel potentials).
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, §6.4, where the bounds on
-  imaginary powers enter the complex interpolation of the spaces `H^{s,p}`.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, §6.4, where the bounds on
+  imaginary powers enter the complex interpolation of the spaces $`H^{s,p}`.
 -/
 
 public section
@@ -87,10 +97,11 @@ namespace TemperedDistribution
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The Bessel potentials of complex order shift the Sobolev order by their real part.** For
-a tempered distribution `u`, a real `s` and a complex `z`,
-`J^{s - re z} (J^z u) = J^{i im z} (J^s u)`, where `J^r` is Mathlib's Bessel potential
-`TemperedDistribution.besselPotential` and `J^z` the Fourier multiplier with symbol `⟨ξ⟩ ^ z`. -/
+/-- *The Bessel potentials of complex order shift the Sobolev order by their real part.* For a
+tempered distribution {lean}`u`, a real {lean}`s` and a complex {lean}`z`,
+$`J^{s - re z} (J^z u) = J^{i im z} (J^s u)`, where $`J^r` is Mathlib's Bessel potential
+{name}`TemperedDistribution.besselPotential` and $`J^z` the Fourier multiplier with symbol
+$`\langle\xi\rangle^z`. -/
 theorem besselPotential_fourierMultiplierCLM_japaneseBracketCpow (s : ℝ) (z : ℂ)
     (u : 𝓢'(E, F)) :
     besselPotential E F (s - z.re) (fourierMultiplierCLM F (TauCeti.japaneseBracketCpow z) u) =
@@ -117,8 +128,8 @@ theorem besselPotential_fourierMultiplierCLM_japaneseBracketCpow (s : ℝ) (z : 
     apply Complex.ext <;> simp
   rw [hsym]
 
-/-- The Fourier multiplier with symbol `⟨ξ⟩ ^ 0 = 1` is the identity: `J^0 u = u` on tempered
-distributions. -/
+/-- The Fourier multiplier with symbol $`\langle\xi\rangle^0 = 1` is the identity: $`J^0 u = u` on
+tempered distributions. -/
 @[simp]
 theorem fourierMultiplierCLM_japaneseBracketCpow_zero (u : 𝓢'(E, F)) :
     fourierMultiplierCLM F (TauCeti.japaneseBracketCpow (0 : ℂ)) u = u := by
@@ -127,7 +138,7 @@ theorem fourierMultiplierCLM_japaneseBracketCpow_zero (u : 𝓢'(E, F)) :
   rw [h, fourierMultiplierCLM_const, one_smul, ContinuousLinearMap.id_apply]
 
 /-- Fourier multipliers with complex powers of the Japanese bracket compose by adding the orders:
-`J^w (J^v u) = J^{v + w} u` on tempered distributions. -/
+$`J^w (J^v u) = J^{v + w} u` on tempered distributions. -/
 @[simp]
 theorem fourierMultiplierCLM_japaneseBracketCpow_fourierMultiplierCLM_japaneseBracketCpow
     (v w : ℂ) (u : 𝓢'(E, F)) :
@@ -141,8 +152,8 @@ theorem fourierMultiplierCLM_japaneseBracketCpow_fourierMultiplierCLM_japaneseBr
   funext ξ
   simp only [Pi.mul_apply, TauCeti.japaneseBracketCpow_add]
 
-/-- Mathlib's Bessel potential of real order `s` is the Fourier multiplier with the complex power
-`⟨ξ⟩ ^ s` of the Japanese bracket. -/
+/-- Mathlib's Bessel potential of real order {lean}`s` is the Fourier multiplier with the complex
+power $`\langle\xi\rangle^s` of the Japanese bracket. -/
 theorem besselPotential_eq_fourierMultiplierCLM_japaneseBracketCpow (s : ℝ) (u : 𝓢'(E, F)) :
     besselPotential E F s u = fourierMultiplierCLM F (TauCeti.japaneseBracketCpow (s : ℂ)) u := by
   rw [besselPotential]
@@ -157,11 +168,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteS
 
 namespace TauCeti
 
-/-- **Bessel potentials of order with nonpositive real part are bounded on `Lᵖ`.** For
-`1 < p < ∞` there is a constant `C` such that for every complex `z` with `re z ≤ 0`, in
-particular every imaginary `z`, and every `f ∈ Lᵖ(E, F)`, the Bessel potential
-`J^z f = 𝓕⁻ (⟨ξ⟩ ^ z 𝓕 f)` is an `Lᵖ` function `g` with
-`‖g‖_p ≤ C (1 + ‖z‖) ^ N ‖f‖_p`, `N = ⌊dim E / 2⌋ + 1`. -/
+/-- *Bessel potentials of order with nonpositive real part are bounded on $`L^p`.* For
+$`1 < p < \infty` there is a constant $`C` such that for every complex $`z` with $`re z \le 0`, in
+particular every imaginary $`z`, and every $`f \in L^p(E, F)`, the Bessel potential
+$`J^z f = \mathcal{F}^- (\langle\xi\rangle^z \mathcal{F} f)` is an $`L^p` function $`g` with
+$`\|g\|_p \le C (1 + \|z\|)^N \|f\|_p`, $`N = \lfloor\dim E / 2\rfloor + 1`. -/
 theorem exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ z : ℂ, z.re ≤ 0 → ∀ f : Lp F p (volume : Measure E),
@@ -190,8 +201,8 @@ theorem exists_fourierMultiplierCLM_japaneseBracketCpow_eq_and_norm_le (hp : 1 <
 
 end TauCeti
 
-/-- **The Bessel potential `J^z` maps `H^{s,p}` into `H^{s - re z,p}`**, for `1 < p < ∞` and every
-complex `z`. -/
+/-- *The Bessel potential $`J^z` maps $`H^{s,p}` into $`H^{s - re z,p}`*, for $`1 < p < \infty` and
+every complex {lean}`z`. -/
 theorem TemperedDistribution.MemSobolev.fourierMultiplierCLM_japaneseBracketCpow (hp : 1 < p)
     (hp_top : p ≠ ∞) {s : ℝ} {u : 𝓢'(E, F)} (hu : u.MemSobolev s p) (z : ℂ) :
     (fourierMultiplierCLM F (TauCeti.japaneseBracketCpow z) u).MemSobolev (s - z.re) p := by
@@ -206,40 +217,42 @@ namespace BesselPotentialSpace
 
 variable {s : ℝ}
 
-/-- **The Bessel potential of complex order on the Sobolev scale.** For `1 < p < ∞` and a complex
-`z`, the Fourier multiplier `J^z` with symbol `⟨ξ⟩ ^ z` as a bounded operator
-`H^{s,p}(E, F) →L[ℂ] H^{s - re z,p}(E, F)`. Its norm is at most `C (1 + |im z|) ^ N`
-(`BesselPotentialSpace.exists_norm_besselPotentialCLM_le`). -/
+/-- *The Bessel potential of complex order on the Sobolev scale.* For $`1 < p < \infty` and a
+complex {lean}`z`, the Fourier multiplier $`J^z` with symbol $`\langle\xi\rangle^z` as a bounded
+operator (a continuous $`\mathbb{C}`-linear map from $`H^{s,p}(E, F)` to $`H^{s - re z,p}(E, F)`).
+Its norm is at most $`C (1 + |im z|)^N`
+({forward}`BesselPotentialSpace.exists_norm_besselPotentialCLM_le`). -/
 def besselPotentialCLM (hp : 1 < p) (hp_top : p ≠ ∞) (z : ℂ) :
     H^{s, p}(E, F) →L[ℂ] H^{s - z.re, p}(E, F) :=
   mapCLM (fourierMultiplierCLM F (TauCeti.japaneseBracketCpow z)) fun u ↦
     u.memSobolev_toDistr.fourierMultiplierCLM_japaneseBracketCpow hp hp_top z
 
-/-- `besselPotentialCLM hp hp_top z` acts on the underlying tempered distributions as the Fourier
-multiplier with symbol `⟨ξ⟩ ^ z`. -/
+/-- {lean}`besselPotentialCLM (E := E) (F := F) hp hp_top z` acts on the underlying tempered
+distributions as the Fourier multiplier with symbol $`\langle\xi\rangle^z`. -/
 @[simp]
 theorem toDistr_besselPotentialCLM (hp : 1 < p) (hp_top : p ≠ ∞) (z : ℂ) (u : H^{s, p}(E, F)) :
     (besselPotentialCLM hp hp_top z u).toDistr =
       fourierMultiplierCLM F (TauCeti.japaneseBracketCpow z) u.toDistr :=
   toDistr_mapCLM _ _ u
 
-/-- At a real order `t`, `besselPotentialCLM hp hp_top t` acts on the underlying tempered
-distributions as Mathlib's Bessel potential `TemperedDistribution.besselPotential E F t`. -/
+/-- At a real order {lean}`t`, {lean}`besselPotentialCLM (E := E) (F := F) hp hp_top t` acts on
+the underlying tempered distributions as Mathlib's Bessel potential
+{lean}`TemperedDistribution.besselPotential E F t`. -/
 theorem toDistr_besselPotentialCLM_ofReal (hp : 1 < p) (hp_top : p ≠ ∞) (t : ℝ)
     (u : H^{s, p}(E, F)) :
     (besselPotentialCLM hp hp_top (t : ℂ) u).toDistr = besselPotential E F t u.toDistr := by
   rw [toDistr_besselPotentialCLM, besselPotential_eq_fourierMultiplierCLM_japaneseBracketCpow]
 
-/-- The Bessel potential of order `0` on the Sobolev scale is the identity, after identifying
-`H^{s - re 0,p}` with `H^{s,p}`. -/
+/-- The Bessel potential of order $`0` on the Sobolev scale is the identity, after identifying
+$`H^{s - re 0,p}` with $`H^{s,p}`. -/
 theorem besselPotentialCLM_zero (hp : 1 < p) (hp_top : p ≠ ∞) (u : H^{s, p}(E, F)) :
     besselPotentialCLM hp hp_top 0 u = u.copy (s - (0 : ℂ).re) (by simp) := by
   ext1
   rw [toDistr_copy _ (by simp), toDistr_besselPotentialCLM,
     fourierMultiplierCLM_japaneseBracketCpow_zero]
 
-/-- The orders of Bessel potentials on the Sobolev scale add: `J^w (J^z u) = J^(z + w) u`, after
-identifying `H^{s - re (z + w),p}` with `H^{s - re z - re w,p}`. -/
+/-- The orders of Bessel potentials on the Sobolev scale add: $`J^w (J^z u) = J^{z + w} u`, after
+identifying $`H^{s - re (z + w),p}` with $`H^{s - re z - re w,p}`. -/
 @[simp]
 theorem besselPotentialCLM_besselPotentialCLM (hp : 1 < p) (hp_top : p ≠ ∞) (z w : ℂ)
     (u : H^{s, p}(E, F)) :
@@ -251,8 +264,8 @@ theorem besselPotentialCLM_besselPotentialCLM (hp : 1 < p) (hp_top : p ≠ ∞) 
     toDistr_besselPotentialCLM, toDistr_besselPotentialCLM,
     fourierMultiplierCLM_japaneseBracketCpow_fourierMultiplierCLM_japaneseBracketCpow]
 
-/-- On Schwartz functions, `besselPotentialCLM hp hp_top z` is the Bessel potential
-`SchwartzMap.besselPotentialCLM z` of complex order. -/
+/-- On Schwartz functions, {lean}`besselPotentialCLM (E := E) (F := F) hp hp_top z` is the Bessel
+potential {name}`SchwartzMap.besselPotentialCLM` at order $`z` of complex order. -/
 @[simp]
 theorem besselPotentialCLM_toBesselPotentialSpaceCLM (hp : 1 < p) (hp_top : p ≠ ∞) (z : ℂ)
     (u : 𝓢(E, F)) :
@@ -264,9 +277,10 @@ theorem besselPotentialCLM_toBesselPotentialSpaceCLM (hp : 1 < p) (hp_top : p �
     fourierMultiplierCLM_toTemperedDistributionCLM_eq
       (TauCeti.hasTemperateGrowth_japaneseBracketCpow z)]
 
-/-- **The norm of `J^z` on the Sobolev scale grows polynomially in the imaginary part of the
-order.** For `1 < p < ∞` there is a constant `C`, independent of `s` and `z`, such that
-`‖J^z‖_{H^{s,p} → H^{s - re z,p}} ≤ C (1 + |im z|) ^ N`, `N = ⌊dim E / 2⌋ + 1`. -/
+/-- *The norm of $`J^z` on the Sobolev scale grows polynomially in the imaginary part of the order.*
+For $`1 < p < \infty` there is a constant $`C`, independent of $`s` and $`z`, such that
+$`\|J^z\|_{H^{s,p} \to H^{s - re z,p}} \le C (1 + |im z|)^N`, $`N = \lfloor\dim E / 2\rfloor + 1`.
+-/
 theorem exists_norm_besselPotentialCLM_le (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (s : ℝ) (z : ℂ),
       ‖(besselPotentialCLM hp hp_top z : H^{s, p}(E, F) →L[ℂ] H^{s - z.re, p}(E, F))‖ ≤

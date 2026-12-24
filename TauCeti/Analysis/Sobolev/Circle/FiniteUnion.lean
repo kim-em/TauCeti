@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Analysis.Sobolev.Circle.Basic
 public import Mathlib.Analysis.Normed.Lp.PiLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev spaces on finite unions of circles
 
-A function on a finite disjoint union of boundary circles is a finite family of functions on
-its components. The ℓ² norm is the square root of the sum of their squared Sobolev norms.
-`CircleSobolev.piLpEquiv` identifies this family with a single Fourier sequence taking values
-in the finite ℓ² product. The coefficient equations retain the component labels and the
-continuous-representative equations identify the actual boundary values for any common
-positive period.
+A function on a finite disjoint union of boundary circles is a finite family of functions on its
+components. The ℓ² norm is the square root of the sum of their squared Sobolev norms.
+{forward (full := TauCeti.CircleSobolev.piLpEquiv)}`CircleSobolev.piLpEquiv` identifies this family
+with a single Fourier sequence taking values in the finite ℓ² product. The coefficient equations
+retain the component labels and the continuous-representative equations identify the actual boundary
+values for any common positive period.
 
-The caller's `Fintype` instance is retained explicitly: it determines the finite ℓ²
+The caller's {name}`Fintype` instance is retained explicitly: it determines the finite ℓ²
 products and sums. The empty family is allowed.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, Chapter 3.
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, §§9–12.
+* M. E. Taylor, _Partial Differential Equations I_, Chapter 3.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, §§9–12.
 -/
 
 public section
@@ -130,7 +133,7 @@ theorem piLpEquiv_inclusion (h : t ≤ s) (a : CircleSobolev s (PiLp 2 E)) (i : 
 variable [∀ i, CompleteSpace (E i)] (T : ℝ) [Fact (0 < T)]
 
 /-- The family decomposition agrees with evaluation of the continuous boundary functions.
-Both sides use the same arbitrary positive period `T`. -/
+Both sides use the same arbitrary positive period {lean}`T`. -/
 @[simp]
 theorem toContinuousMap_piLpEquiv (hs : 1 / 2 < s)
     (a : CircleSobolev s (PiLp 2 E)) (i : ι) (x : AddCircle T) :

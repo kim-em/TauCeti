@@ -7,20 +7,26 @@ module
 
 public import TauCeti.Analysis.Semigroups.Generator.SmoothVectors
 public import TauCeti.Analysis.Semigroups.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vectors of a strongly continuous group
 
-For a C₀-group `U` on a real Banach space, a vector `x` is a smooth vector of the forward
-semigroup `U.toSemigroup` (it lies in every iterated domain of the generator) exactly when its
-two-sided orbit `t ↦ U t x` is a smooth map `ℝ → X`. Smoothness of the forward orbit on `[0, ∞)`
-propagates to all of `ℝ`: on `(s, ∞)` the orbit is `t ↦ U s (U (t - s) x)`, the forward orbit
-translated by `s` followed by the continuous linear map `U s`.
+For a C₀-group $`U` on a real Banach space, a vector $`x` is a smooth vector of the forward
+semigroup
+{name (scope := "TauCeti.Analysis.Semigroups.Group.Basic")}`StronglyContinuousGroup.toSemigroup` of
+$`U` (it lies in every iterated domain of the generator) exactly when its two-sided orbit
+$`t \mapsto U t x` is a smooth map $`\mathbb{R} \to X`. Smoothness of the forward orbit on
+$`[0, \infty)` propagates to all of $`\mathbb{R}`: on $`(s, \infty)` the orbit is
+$`t \mapsto U s (U (t - s) x)`, the forward orbit translated by $`s` followed by the continuous
+linear map $`U s`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.isSmoothVector_toSemigroup_iff_contDiff`: smooth
-  vectors of the forward semigroup are the vectors with a smooth two-sided orbit.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.isSmoothVector_toSemigroup_iff_contDiff`:
+  smooth vectors of the forward semigroup are the vectors with a smooth two-sided orbit.
 -/
 
 public section
@@ -34,8 +40,8 @@ namespace TauCeti.Semigroups.StronglyContinuousGroup
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
-/-- **Smooth vectors of a C₀-group.** A vector is a smooth vector of the forward semigroup of a
-C₀-group exactly when its two-sided orbit `t ↦ U t x` is smooth on `ℝ`. -/
+/-- *Smooth vectors of a C₀-group.* A vector is a smooth vector of the forward semigroup of a
+C₀-group exactly when its two-sided orbit $`t \mapsto U t x` is smooth on $`\mathbb{R}`. -/
 theorem isSmoothVector_toSemigroup_iff_contDiff (U : StronglyContinuousGroup X) (x : X) :
     U.toSemigroup.IsSmoothVector x ↔ ContDiff ℝ ∞ fun t : ℝ => U t x := by
   rw [StronglyContinuousSemigroup.isSmoothVector_iff_contDiffOn_realOperator]

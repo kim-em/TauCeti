@@ -7,15 +7,17 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 
-/-!
-# Limits at infinity in `RCLike` fields
+set_option doc.verso true
 
-For any `c : K`, the reciprocal `((t : K) * c)⁻¹` tends to zero as the real number `t → ∞`. The
-unit direction `z / |z|` is asymptotically invariant under a fixed translation: the ratio of
-`(z + a) / |z + a|` to `z / |z|` tends to one at infinity.
+/-!
+# Limits at infinity in {name}`RCLike` fields
+
+For any $`c : K`, the reciprocal $`((t : K) \cdot c)^{-1}` tends to zero as the real number
+$`t \to \infty`. The unit direction $`z / |z|` is asymptotically invariant under a fixed
+translation: the ratio of $`(z + a) / |z + a|` to $`z / |z|` tends to one at infinity.
 
 Limits at infinity that hold in any normed ring or field are in
-`TauCeti.Analysis.Normed.Field.AtInfinity`.
+{module -checked}`TauCeti.Analysis.Normed.Field.AtInfinity`.
 -/
 
 public section
@@ -26,15 +28,15 @@ namespace RCLike
 
 variable {K : Type*} [RCLike K]
 
-/-- For any `c : K`, the reciprocal `((t : K) * c)⁻¹` tends to `0` as `t → +∞`. -/
+/-- For any $`c : K`, the reciprocal $`((t : K) \cdot c)^{-1}` tends to $`0` as $`t \to +\infty`. -/
 theorem tendsto_inv_ofReal_mul_atTop_zero (c : K) :
     Tendsto (fun t : ℝ => ((t : K) * c)⁻¹) atTop (𝓝 0) := by
   simpa using
     ((continuous_ofReal (K := K)).tendsto' 0 0 ofReal_zero |>.comp tendsto_inv_atTop_zero).const_mul
       c⁻¹
 
-/-- The unit direction `z / |z|` changes by a factor tending to one under a fixed translation:
-`((z + a) / |z + a|) / (z / |z|) → 1` as `z` tends to infinity. -/
+/-- The unit direction $`z / |z|` changes by a factor tending to one under a fixed translation:
+$`((z + a) / |z + a|) / (z / |z|) \to 1` as $`z` tends to infinity. -/
 theorem tendsto_add_div_norm_add_div_div_norm (a : K) :
     Tendsto (fun z : K ↦ (z + a) / (‖z + a‖ : K) / (z / (‖z‖ : K))) (cobounded K) (𝓝 1) := by
   -- The ratio is `g / |g|` for `g z = (z + a) / z = 1 + a z⁻¹`, which tends to one.

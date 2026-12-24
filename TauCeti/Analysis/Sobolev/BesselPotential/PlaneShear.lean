@@ -9,37 +9,42 @@ public import TauCeti.Analysis.Distribution.SchwartzSpace.PlaneShear
 public import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shears of the plane and the Sobolev space `H¹`
+# Shears of the plane and the Sobolev space $`H^1`
 
-For `g : ℝ → ℝ` of temperate growth, precomposition with the shear `φ(x, y) = (x, y + g x)` of the
-plane maps Schwartz functions to Schwartz functions (`TauCeti.compPlaneShearCLM`). Since the shear
-preserves Lebesgue measure, precomposition with it preserves the `H^{0,p} = Lᵖ` norm of Schwartz
-functions (`TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`).
+For $`g : \mathbb{R} \to \mathbb{R}` of temperate growth, precomposition with the shear
+$`\varphi(x, y) = (x, y + g x)` of the plane maps Schwartz functions to Schwartz functions
+({name}`TauCeti.compPlaneShearCLM`). Since the shear preserves Lebesgue measure, precomposition with
+it preserves the $`H^{0,p} = L^p` norm of Schwartz functions
+({forward}`TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`).
 
-It nevertheless admits no bound for the `H¹` norm on Schwartz functions as soon as
-`|g'(x)| → ∞` as `x → ∞`
-(`TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_le`), for instance for
-the cubic shear `(x, y) ↦ (x, y + x³)`
-(`TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_cube_le`). Indeed
-`∂ₓ (f ∘ φ) = (∂ₓ f) ∘ φ + g'(x) (∂_y f) ∘ φ`, and translating a fixed bump function `f` far out
-in the `x` direction does not change its `H¹` norm, while the second term grows like `g'(x)` on
-its support. So a bound on the Jacobian determinant alone does not control Sobolev norms of order
-one: changes of variables of `H^s` require bounds on the derivatives of the map, as in
-`TemperedDistribution.comp_mem_realSobolevFunctions_natCast`.
+It nevertheless admits no bound for the $`H^1` norm on Schwartz functions as soon as
+$`|g'(x)| \to \infty` as $`x \to \infty`
+({forward}`TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_le`), for
+instance for the cubic shear $`(x, y) \mapsto (x, y + x^3)`
+({forward}`TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_cube_le`). Indeed
+$`\partial_x (f \circ \varphi) = (\partial_x f) \circ \varphi + g'(x) (\partial_y f) \circ \varphi`,
+and translating a fixed bump function $`f` far out in the $`x` direction does not change its $`H^1`
+norm, while the second term grows like $`g'(x)` on its support. So a bound on the Jacobian
+determinant alone does not control Sobolev norms of order one: changes of variables of $`H^s`
+require bounds on the derivatives of the map, as in
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables")}`TemperedDistribution.comp_mem_realSobolevFunctions_natCast`.
 
 ## Main declarations
 
-* `TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`: precomposition with the shear
-  preserves the `H^{0,p}` norm of Schwartz functions.
-* `TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_le`: on Schwartz
-  functions, precomposition with the shear admits no `H¹` norm bound when `|g'| → ∞` at `+∞`, in
-  particular for the cubic shear
-  (`TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_cube_le`).
+* {forward}`TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`: precomposition with the
+  shear preserves the $`H^{0,p}` norm of Schwartz functions.
+* {forward}`TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_le`: on Schwartz
+  functions, precomposition with the shear admits no $`H^1` norm bound when $`|g'| \to \infty` at
+  $`+\infty`, in particular for the cubic shear
+  ({forward}`TauCeti.not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_cube_le`).
 
-The `H¹` norm is computed from first derivatives by
-`SchwartzMap.norm_toBesselPotentialSpaceCLM_one_sq`.
+The $`H^1` norm is computed from first derivatives by
+{name}`SchwartzMap.norm_toBesselPotentialSpaceCLM_one_sq`.
 -/
 
 public section
@@ -57,8 +62,9 @@ section NormedSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The shear term of the derivative.** For a Schwartz function `u`, the squared `L²` norm
-`∫ ‖∂ₓ (u ∘ φ)‖²` is at least `(1 / 2) ∫ g'(x)² ‖∂_y u‖² - ∫ ‖∂ₓ u‖²`. -/
+/-- *The shear term of the derivative.* For a Schwartz function {lean}`u`, the squared $`L^2` norm
+$`\int \|\partial_x (u \circ \varphi)\|^2` is at least
+$`(1 / 2) \int g'(x)^2 \|\partial_y u\|^2 - \int \|\partial_x u\|^2`. -/
 private theorem half_integral_sub_le_integral_norm_lineDerivOp_compPlaneShearCLM_sq
     (hg : g.HasTemperateGrowth) (u : 𝓢(EuclideanSpace ℝ (Fin 2), F)) :
     (1 / 2) * (∫ q, deriv g (q 0) ^ 2 * ‖∂_{EuclideanSpace.single (1 : Fin 2) (1 : ℝ)} u q‖ ^ 2) -
@@ -99,9 +105,11 @@ private theorem half_integral_sub_le_integral_norm_lineDerivOp_compPlaneShearCLM
     integral_const_mul, hb, ha] at hle
   linarith
 
-/-- **The shear term for a translate.** Let `u` be a Schwartz function such that `∂_y u` is
-compactly supported in the strip `|x| ≤ 1`, and let `M ≤ |g'|` on `[t - 1, ∞)`. Then for the
-translate `u_t = u (· - t e₀)`, `∫ ‖∂ₓ (u_t ∘ φ)‖² ≥ (1 / 2) M² ∫ ‖∂_y u‖² - ∫ ‖∂ₓ u‖²`. -/
+/-- *The shear term for a translate.* Let {lean}`u` be a Schwartz function such that $`\partial_y u`
+is compactly supported in the strip $`|x| \le 1`, and let $`M \le |g'|` on $`[t - 1, \infty)`. Then
+for the translate $`u_t = u(\cdot - t e_0)`,
+$`\int \|\partial_x (u_t \circ \varphi)\|^2 \ge (1 / 2) M^2 \int \|\partial_y u\|^2 - \int \|\partial_x u\|^2`.
+-/
 private theorem half_mul_sub_le_integral_norm_lineDerivOp_compPlaneShearCLM_compSubConstCLM_sq
     (hg : g.HasTemperateGrowth) {u : 𝓢(EuclideanSpace ℝ (Fin 2), F)}
     (hcs : HasCompactSupport (fun q ↦ ∂_{EuclideanSpace.single (1 : Fin 2) (1 : ℝ)} u q))
@@ -146,7 +154,7 @@ private theorem half_mul_sub_le_integral_norm_lineDerivOp_compPlaneShearCLM_comp
 
 end NormedSpace
 
-/-- **The shear preserves the `H^{0,p} = Lᵖ` norm** of Schwartz functions. -/
+/-- *The shear preserves the $`H^{0,p} = L^p` norm* of Schwartz functions. -/
 @[simp]
 theorem norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] (hg : g.HasTemperateGrowth) {p : ENNReal} [Fact (1 ≤ p)]
@@ -163,8 +171,8 @@ section InnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- A Schwartz function whose derivative in the `y` direction is compactly supported in the strip
-`|x| ≤ 1` and does not vanish identically. -/
+/-- A Schwartz function whose derivative in the $`y` direction is compactly supported in the strip
+$`|x| \le 1` and does not vanish identically. -/
 private theorem exists_lineDerivOp_single_one_ne_zero [Nontrivial F] :
     ∃ u : 𝓢(EuclideanSpace ℝ (Fin 2), F),
       HasCompactSupport (fun q ↦ ∂_{EuclideanSpace.single (1 : Fin 2) (1 : ℝ)} u q) ∧
@@ -203,10 +211,10 @@ private theorem exists_lineDerivOp_single_one_ne_zero [Nontrivial F] :
 
 variable [CompleteSpace F] [Nontrivial F]
 
-/-- **The shear admits no `H¹` norm bound** when `|g'(x)| → ∞` as `x → ∞`: no constant `C`
-satisfies `‖u ∘ φ‖_{H¹} ≤ C ‖u‖_{H¹}` for all Schwartz functions `u`, although precomposition with
-the shear preserves the `L²` norm of Schwartz functions
-(`TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`). -/
+/-- *The shear admits no $`H^1` norm bound* when $`|g'(x)| \to \infty` as $`x \to \infty`: no
+constant $`C` satisfies $`\|u \circ \varphi\|_{H^1} \le C \|u\|_{H^1}` for all Schwartz functions
+$`u`, although precomposition with the shear preserves the $`L^2` norm of Schwartz functions
+({name}`TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`). -/
 theorem not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_le
     (hg : g.HasTemperateGrowth) (hg' : Tendsto (fun x ↦ |deriv g x|) atTop atTop) :
     ¬ ∃ C, ∀ u : 𝓢(EuclideanSpace ℝ (Fin 2), F),
@@ -255,9 +263,9 @@ theorem not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_le
   have hcCN : c * ((C * N) ^ 2 / c) = (C * N) ^ 2 := by field_simp
   nlinarith
 
-/-- **The cubic shear `(x, y) ↦ (x, y + x³)` admits no `H¹` norm bound** on Schwartz functions,
-although precomposition with it preserves their `L²` norm
-(`TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`): its derivative `3x²` is
+/-- *The cubic shear $`(x, y) \mapsto (x, y + x^3)` admits no $`H^1` norm bound* on Schwartz
+functions, although precomposition with it preserves their $`L^2` norm
+({name}`TauCeti.norm_toBesselPotentialSpaceCLM_zero_compPlaneShearCLM`): its derivative $`3x^2` is
 unbounded. -/
 theorem not_exists_norm_toBesselPotentialSpaceCLM_one_compPlaneShearCLM_cube_le :
     ¬ ∃ C, ∀ u : 𝓢(EuclideanSpace ℝ (Fin 2), F),

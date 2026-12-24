@@ -9,62 +9,66 @@ public import TauCeti.Analysis.Normed.Operator.LinearPMap.Yosida
 public import TauCeti.Analysis.Semigroups.BoundedGenerator.Perturbation
 public import TauCeti.Analysis.Semigroups.Dissipative.Basic
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yosida approximations
 
 The generic Yosida definition, algebraic laws and convergence criteria come from
-`TauCeti.Analysis.Normed.Operator.LinearPMap.Yosida`. This file develops their real-parameter
-semigroup consequences.
-For an operator `A` whose resolvent at `lambda > 0` satisfies the
-contraction bound, its Yosida approximation is
+{module}`TauCeti.Analysis.Normed.Operator.LinearPMap.Yosida`. This file develops their
+real-parameter semigroup consequences. For an operator $`A` whose resolvent at $`\lambda > 0`
+satisfies the contraction bound, its Yosida approximation is
 
-`A_lambda = lambda ^ 2 R(lambda, A) - lambda I = lambda A R(lambda, A)`.
+$`A_\lambda = \lambda^2 R(\lambda, A) - \lambda I = \lambda A R(\lambda, A)`.
 
-The resolvent estimate `lambda ‖R(lambda, A)‖ ≤ 1` makes `lambda R(lambda, A)` a contraction.
-Splitting the exponential of `t A_lambda` into the commuting scalar and resolvent parts then proves
-that `exp (t A_lambda)` is a contraction for every `t ≥ 0`. Thus each approximation generates a
-uniformly continuous contraction semigroup. This is the bounded stage of the Yosida construction.
+The resolvent estimate $`\lambda \|R(\lambda, A)\| \le 1` makes $`\lambda R(\lambda, A)` a
+contraction. Splitting the exponential of $`t A_\lambda` into the commuting scalar and resolvent
+parts then proves that $`\exp(t A_\lambda)` is a contraction for every $`t \ge 0`. Thus each
+approximation generates a uniformly continuous contraction semigroup. This is the bounded stage of
+the Yosida construction.
 
-The real `_atTop` convergence statements specialize the criteria from
-`TauCeti.Analysis.Normed.Operator.LinearPMap.Yosida` to `lambda → +∞`, using the bound
-`‖R(lambda, A)‖ ≤ M / lambda` rather than assuming dissipativity, because the Hille--Yosida
-generation theorem needs the same estimates at a growth constant larger than one: for a densely
-defined operator with that bound, `lambda R(lambda, A)` converges strongly to the identity, hence
-`A_lambda x` converges to `A x` on `D(A)`.
+The real convergence statements
+{forward}`TauCeti.Semigroups.tendsto_smul_resolvent_apply_atTop` and
+{forward}`TauCeti.Semigroups.tendsto_yosidaApproximation_apply_atTop` specialize the criteria from
+{module}`TauCeti.Analysis.Normed.Operator.LinearPMap.Yosida` to $`\lambda \to +\infty`, using the
+bound $`\|R(\lambda, A)\| \le M / \lambda` rather than assuming dissipativity, because the
+Hille--Yosida generation theorem needs the same estimates at a growth constant larger than one: for
+a densely defined operator with that bound, $`\lambda R(\lambda, A)` converges strongly to the
+identity, hence $`A_\lambda x` converges to $`A x` on $`D(A)`.
 
 The compact-time Cauchy property of the associated semigroups needs a second, independent
-hypothesis: a uniform bound `‖exp (s A_lambda)‖ ≤ M` on the Yosida exponentials, which the
-Duhamel comparison contributes squared, as the factor `M ^ 2`. Those two statements therefore
-carry two constants, the resolvent constant, written `K` there, and the exponential constant `M`.
-An m-dissipative operator supplies both hypotheses with `K = M = 1`, its exponential bound being
-the contraction estimate
-`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le_one`; under the Hille--Yosida bounds on
-all resolvent powers the exponential bound is instead
-`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le`. The later generation argument defines
-the limit of the approximating semigroups.
+hypothesis: a uniform bound $`\|\exp(s A_\lambda)\| \le M` on the Yosida exponentials, which the
+Duhamel comparison contributes squared, as the factor $`M^2`. Those two statements therefore carry
+two constants, the resolvent constant, written $`K` there, and the exponential constant $`M`. An
+m-dissipative operator supplies both hypotheses with $`K = M = 1`, its exponential bound being the
+contraction estimate {forward}`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le_one`; under
+the Hille--Yosida bounds on all resolvent powers the exponential bound is instead
+{name (scope := "TauCeti.Analysis.Semigroups.Generation.HilleYosida.Approximation")}`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le`.
+The later generation argument defines the limit of the approximating semigroups.
 
 ## Main results
 
-* `TauCeti.Semigroups.yosidaSemigroup`: the uniformly continuous contraction semigroup generated
-  by `A_lambda`.
-* `TauCeti.Semigroups.tendsto_smul_resolvent_apply_atTop`: the strong convergence
-  `lambda R(lambda, A) x -> x` for a densely defined operator obeying the resolvent bound.
-* `TauCeti.Semigroups.tendsto_yosidaApproximation_apply_atTop`: the convergence
-  `A_lambda x -> A x` on the domain of `A`.
-* `TauCeti.Semigroups.exp_yosidaApproximation_uniformCauchySeqOn_compact` and
-  `TauCeti.Semigroups.exp_yosidaApproximation_uniformCauchySeqOn_compact_of_mem`: the Yosida
-  semigroups are uniformly Cauchy on compact time intervals, on every vector and on domain
+* {forward}`TauCeti.Semigroups.yosidaSemigroup`: the uniformly continuous contraction semigroup
+  generated by $`A_\lambda`.
+* {forward}`TauCeti.Semigroups.tendsto_smul_resolvent_apply_atTop`: the strong convergence
+  $`\lambda R(\lambda, A) x \to x` for a densely defined operator obeying the resolvent bound.
+* {forward}`TauCeti.Semigroups.tendsto_yosidaApproximation_apply_atTop`: the convergence
+  $`A_\lambda x \to A x` on the domain of $`A`.
+* {forward}`TauCeti.Semigroups.exp_yosidaApproximation_uniformCauchySeqOn_compact` and
+  {forward}`TauCeti.Semigroups.exp_yosidaApproximation_uniformCauchySeqOn_compact_of_mem`: the
+  Yosida semigroups are uniformly Cauchy on compact time intervals, on every vector and on domain
   vectors.
-* `TauCeti.Semigroups.IsMDissipative.tendsto_smul_resolvent_apply_atTop`,
-  `TauCeti.Semigroups.IsMDissipative.tendsto_yosidaApproximation_apply_atTop` and
-  `TauCeti.Semigroups.IsMDissipative.exp_yosidaApproximation_uniformCauchySeqOn_compact`: the
-  three convergence statements for an m-dissipative operator, the case `K = M = 1`.
+* {forward}`TauCeti.Semigroups.IsMDissipative.tendsto_smul_resolvent_apply_atTop`,
+  {forward}`TauCeti.Semigroups.IsMDissipative.tendsto_yosidaApproximation_apply_atTop` and
+  {forward}`TauCeti.Semigroups.IsMDissipative.exp_yosidaApproximation_uniformCauchySeqOn_compact`:
+  the three convergence statements for an m-dissipative operator, the case $`K = M = 1`.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section II.3.5;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section II.3.5;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Chapter 1.
 -/
 
@@ -86,7 +90,7 @@ variable [CompleteSpace X]
 
 /-- Split the exponential of a Yosida approximation into its commuting scalar and resolvent
 factors:
-`exp (t A_lambda) = exp (-t lambda I) exp (t lambda² R(lambda, A))`. -/
+$`\exp(t A_\lambda) = \exp(-t \lambda I) \exp(t \lambda^2 R(\lambda, A))`. -/
 theorem exp_yosidaApproximation {A : X →ₗ.[ℝ] X} (lambda t : ℝ) :
     exp (t • yosidaApproximation A lambda) =
       exp ((-(t * lambda)) • (1 : X →L[ℝ] X)) *
@@ -180,18 +184,18 @@ end
 
 /-! ## Strong convergence of the approximations
 
-The estimates of this section carry the resolvent bound `‖R(lambda, A)‖ ≤ M / lambda` as an
+The estimates of this section carry the resolvent bound $`\|R(\lambda, A)\| \le M / \lambda` as an
 explicit hypothesis rather than assuming dissipativity, since the Hille--Yosida generation theorem
-needs them at a growth constant `M` larger than one. An m-dissipative operator is the case
-`M = 1`, recorded by the `IsMDissipative` specializations at the end of the file. -/
+needs them at a growth constant $`M` larger than one. An m-dissipative operator is the case
+$`M = 1`, recorded by the {name}`IsMDissipative` specializations at the end of the file. -/
 
-/-- On the domain of `A`, the scaled resolvent differs from the identity by at most
-`M ‖A x‖ / lambda`:
+/-- On the domain of {lean}`A`, the scaled resolvent differs from the identity by at most
+$`M \|A x\| / \lambda`:
 
-`‖lambda R(lambda, A) x - x‖ ≤ M ‖A x‖ / lambda`,
+$`\|\lambda R(\lambda, A) x - x\| \le M \|A x\| / \lambda`,
 
-whenever `lambda` is a resolvent point with `‖R(lambda, A)‖ ≤ M / lambda`. This is the
-quantitative core of the strong convergence `lambda R(lambda, A) -> I`. -/
+whenever {lean}`lambda` is a resolvent point with $`\|R(\lambda, A)\| \le M / \lambda`. This is the
+quantitative core of the strong convergence $`\lambda R(\lambda, A) \to I`. -/
 theorem norm_smul_resolvent_apply_sub_self_le {A : X →ₗ.[ℝ] X} {lambda M : ℝ}
     (hlambda : lambda ∈ LinearPMap.continuousResolventSet A)
     (hbound : ‖LinearPMap.resolvent A lambda‖ ≤ M / lambda) (x : A.domain) :
@@ -209,8 +213,8 @@ theorem norm_smul_resolvent_apply_sub_self_le {A : X →ₗ.[ℝ] X} {lambda M :
     _ ≤ M / lambda * ‖A x‖ := by gcongr
     _ = M * ‖A x‖ / lambda := by ring
 
-/-- Under the resolvent bound `‖R(lambda, A)‖ ≤ M / lambda` at a positive `lambda`, the scaled
-resolvent `lambda R(lambda, A)` has norm at most `M`. -/
+/-- Under the resolvent bound $`\|R(\lambda, A)\| \le M / \lambda` at a positive {lean}`lambda`, the
+scaled resolvent $`\lambda R(\lambda, A)` has norm at most {lean}`M`. -/
 theorem norm_smul_resolvent_le {A : X →ₗ.[ℝ] X} {lambda M : ℝ} (hlambda : 0 < lambda)
     (hbound : ‖LinearPMap.resolvent A lambda‖ ≤ M / lambda) :
     ‖lambda • LinearPMap.resolvent A lambda‖ ≤ M := by
@@ -219,12 +223,12 @@ theorem norm_smul_resolvent_le {A : X →ₗ.[ℝ] X} {lambda M : ℝ} (hlambda 
     lambda * ‖LinearPMap.resolvent A lambda‖ ≤ lambda * (M / lambda) := by gcongr
     _ = M := by field_simp
 
-/-- For a densely defined operator obeying the resolvent bound `‖R(lambda, A)‖ ≤ M / lambda`, the
-scaled resolvents converge strongly to the identity on the whole Banach space:
+/-- For a densely defined operator obeying the resolvent bound $`\|R(\lambda, A)\| \le M / \lambda`,
+the scaled resolvents converge strongly to the identity on the whole Banach space:
 
-`lambda R(lambda, A) x -> x` as `lambda -> +∞`.
+$`\lambda R(\lambda, A) x \to x` as $`\lambda \to +\infty`.
 
-The uniform bound `‖lambda R(lambda, A)‖ ≤ M` extends the domain estimate to all vectors by
+The uniform bound $`\|\lambda R(\lambda, A)\| \le M` extends the domain estimate to all vectors by
 density. -/
 theorem tendsto_smul_resolvent_apply_atTop {A : X →ₗ.[ℝ] X} {M : ℝ}
     (hres : ∀ lambda : ℝ, 0 < lambda → lambda ∈ LinearPMap.continuousResolventSet A)
@@ -242,9 +246,9 @@ theorem tendsto_smul_resolvent_apply_atTop {A : X →ₗ.[ℝ] X} {M : ℝ}
   filter_upwards [Filter.eventually_gt_atTop 0] with lambda hlambda
   exact hbound lambda hlambda
 
-/-- Under the resolvent bound `‖R(lambda, A)‖ ≤ M / lambda` and density of the domain, the Yosida
-approximations converge strongly to the original operator on its domain: `A_lambda x -> A x` for
-every `x ∈ D(A)`. -/
+/-- Under the resolvent bound $`\|R(\lambda, A)\| \le M / \lambda` and density of the domain, the
+Yosida approximations converge strongly to the original operator on its domain:
+$`A_\lambda x \to A x` for every $`x \in D(A)`. -/
 theorem tendsto_yosidaApproximation_apply_atTop {A : X →ₗ.[ℝ] X} {M : ℝ}
     (hres : ∀ lambda : ℝ, 0 < lambda → lambda ∈ LinearPMap.continuousResolventSet A)
     (hbound : ∀ lambda : ℝ, 0 < lambda → ‖LinearPMap.resolvent A lambda‖ ≤ M / lambda)
@@ -257,21 +261,23 @@ theorem tendsto_yosidaApproximation_apply_atTop {A : X →ₗ.[ℝ] X} {M : ℝ}
 
 /-! ## Compact-time Cauchy convergence of the approximating semigroups
 
-The two statements below take independent resolvent and exponential bounds, with constants `K`
-and `M` respectively. For a dissipative operator the exponential bound is the contraction estimate
-`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le_one`; under the Hille--Yosida resolvent
-power bounds for a general growth constant it is
-`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le`. -/
+The two statements below take independent resolvent and exponential bounds, with constants $`K` and
+$`M` respectively. For a dissipative operator the exponential bound is the contraction estimate
+{forward}`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le_one`; under the Hille--Yosida
+resolvent power bounds for a general growth constant it is
+{name (scope := "TauCeti.Analysis.Semigroups.Generation.HilleYosida.Approximation")}`TauCeti.Semigroups.norm_exp_smul_yosidaApproximation_le`.
+-/
 
 variable [CompleteSpace X]
 
 /-- The bounded Yosida semigroups are Cauchy on domain vectors, uniformly on every compact time
-interval. Explicitly, for `T ≥ 0`, the vectors `exp (t A_lambda) x` are uniformly Cauchy for
-`0 ≤ t ≤ T` as `lambda -> +∞`, whenever `x ∈ D(A)`.
+interval. Explicitly, for $`T \ge 0`, the vectors $`\exp(t A_\lambda) x` are uniformly Cauchy for
+$`0 \le t \le T` as $`\lambda \to +\infty`, whenever $`x \in D(A)`.
 
-The resolvent bound has constant `K`, while the independent exponential bound has constant `M`.
-The comparison estimate reduces the result to the convergence `A_lambda x -> A x` proved above,
-at the cost of the factor `M ^ 2` from the two exponential factors of the Duhamel formula. -/
+The resolvent bound has constant {lean}`K`, while the independent exponential bound has constant
+{lean}`M`. The comparison estimate reduces the result to the convergence $`A_\lambda x \to A x`
+proved above, at the cost of the factor $`M^2` from the two exponential factors of the Duhamel
+formula. -/
 theorem exp_yosidaApproximation_uniformCauchySeqOn_compact_of_mem {A : X →ₗ.[ℝ] X} {K M : ℝ}
     (hres : ∀ lambda : ℝ, 0 < lambda → lambda ∈ LinearPMap.continuousResolventSet A)
     (hbound : ∀ lambda : ℝ, 0 < lambda → ‖LinearPMap.resolvent A lambda‖ ≤ K / lambda)
@@ -302,10 +308,10 @@ theorem exp_yosidaApproximation_uniformCauchySeqOn_compact_of_mem {A : X →ₗ.
 vector of the Banach space.
 
 This is the compact-time Cauchy estimate from which a candidate pointwise limit family is defined;
-later arguments establish its semigroup structure and identify its generator as `A`. The domain
-case is `TauCeti.Semigroups.exp_yosidaApproximation_uniformCauchySeqOn_compact_of_mem`; the uniform
-bound `‖exp (s A_lambda)‖ ≤ M` extends it to the whole space by density of `D(A)`, independently
-of the resolvent-bound constant `K`. -/
+later arguments establish its semigroup structure and identify its generator as {lean}`A`. The
+domain case is {name}`TauCeti.Semigroups.exp_yosidaApproximation_uniformCauchySeqOn_compact_of_mem`;
+the uniform bound $`\|\exp(s A_\lambda)\| \le M` extends it to the whole space by density of
+$`D(A)`, independently of the resolvent-bound constant {lean}`K`. -/
 theorem exp_yosidaApproximation_uniformCauchySeqOn_compact {A : X →ₗ.[ℝ] X} {K M : ℝ}
     (hres : ∀ lambda : ℝ, 0 < lambda → lambda ∈ LinearPMap.continuousResolventSet A)
     (hbound : ∀ lambda : ℝ, 0 < lambda → ‖LinearPMap.resolvent A lambda‖ ≤ K / lambda)
@@ -325,16 +331,16 @@ theorem exp_yosidaApproximation_uniformCauchySeqOn_compact {A : X →ₗ.[ℝ] X
 
 /-! ## The m-dissipative case
 
-An m-dissipative operator has every positive `lambda` in its resolvent set with
-`‖R(lambda, A)‖ ≤ 1 / lambda`, and its Yosida exponentials are contractions, so it supplies the
-hypotheses of the results above with both constants equal to one. -/
+An m-dissipative operator has every positive $`\lambda` in its resolvent set with
+$`\|R(\lambda, A)\| \le 1 / \lambda`, and its Yosida exponentials are contractions, so it supplies
+the hypotheses of the results above with both constants equal to one. -/
 
 namespace IsMDissipative
 
 variable {A : X →ₗ.[ℝ] X}
 
 /-- For a densely defined m-dissipative operator, the scaled resolvents converge strongly to the
-identity on the whole Banach space: `lambda R(lambda, A) x -> x` as `lambda -> +∞`. -/
+identity on the whole Banach space: $`\lambda R(\lambda, A) x \to x` as $`\lambda \to +\infty`. -/
 theorem tendsto_smul_resolvent_apply_atTop (hA : IsMDissipative A)
     (hdense : Dense (A.domain : Set X)) (x : X) :
     Filter.Tendsto (fun lambda : ℝ => lambda • LinearPMap.resolvent A lambda x)
@@ -344,7 +350,7 @@ theorem tendsto_smul_resolvent_apply_atTop (hA : IsMDissipative A)
     (fun _ h => by simpa [one_div] using hA.norm_resolvent_le h) hdense x
 
 /-- For a densely defined m-dissipative operator, the Yosida approximations converge strongly to
-the original operator on its domain: `A_lambda x -> A x` for every `x ∈ D(A)`. -/
+the original operator on its domain: $`A_\lambda x \to A x` for every $`x \in D(A)`. -/
 theorem tendsto_yosidaApproximation_apply_atTop (hA : IsMDissipative A)
     (hdense : Dense (A.domain : Set X)) (x : A.domain) :
     Filter.Tendsto (fun lambda : ℝ => yosidaApproximation A lambda (x : X))
@@ -353,9 +359,9 @@ theorem tendsto_yosidaApproximation_apply_atTop (hA : IsMDissipative A)
     (fun _ h => hA.mem_continuousResolventSet h)
     (fun _ h => by simpa [one_div] using hA.norm_resolvent_le h) hdense x
 
-/-- For a densely defined m-dissipative operator, the bounded Yosida semigroups are Cauchy
-uniformly on every compact time interval, on every vector of the Banach space. This is the
-compact-time Cauchy estimate from which the contraction semigroup generated by `A` is built. -/
+/-- For a densely defined m-dissipative operator, the bounded Yosida semigroups are Cauchy uniformly
+on every compact time interval, on every vector of the Banach space. This is the compact-time Cauchy
+estimate from which the contraction semigroup generated by {lean}`A` is built. -/
 theorem exp_yosidaApproximation_uniformCauchySeqOn_compact (hA : IsMDissipative A)
     (hdense : Dense (A.domain : Set X)) (x : X) {T : ℝ} :
     UniformCauchySeqOn

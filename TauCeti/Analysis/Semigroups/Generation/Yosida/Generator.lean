@@ -8,49 +8,53 @@ module
 public import TauCeti.Analysis.Semigroups.Generation.Yosida.Basic
 -- The bounded-operator Duhamel identity is used only inside the proofs below.
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying the generator of a Yosida limit semigroup
 
 This file isolates the final, common step in generation theorems proved by Yosida approximation.
-Let `A` be an unbounded operator and suppose that the bounded semigroups
+Let $`A` be an unbounded operator and suppose that the bounded semigroups
 
-`exp (t A_lambda)`, where `A_lambda = lambda ^ 2 R(lambda, A) - lambda I`,
+$`\exp(t A_\lambda)`, where $`A_\lambda = \lambda^2 R(\lambda, A) - \lambda I`,
 
-converge to a strongly continuous semigroup `S`: at each nonnegative time on a vector `x` of
-`D(A)`, and uniformly on compact time intervals on the orbit of its image `A x`. If the operators
-`A_lambda` converge to `A` on `D(A)` and the approximating semigroups are norm bounded on each
-compact time interval, then `A` is a restriction of the generator of `S`.
+converge to a strongly continuous semigroup $`S`: at each nonnegative time on a vector $`x` of
+$`D(A)`, and uniformly on compact time intervals on the orbit of its image $`A x`. If the operators
+$`A_\lambda` converge to $`A` on $`D(A)` and the approximating semigroups are norm bounded on each
+compact time interval, then $`A` is a restriction of the generator of $`S`.
 
 The proof passes the bounded Duhamel identity
 
-`exp (t A_lambda) x - x = integral_0^t exp (u A_lambda) (A_lambda x) du`
+$`\exp(t A_\lambda) x - x = \int_0^t \exp(u A_\lambda)(A_\lambda x)\,du`
 
-to the limit. For `x in D(A)`, the integrands converge uniformly to `S(u) (A x)`: one error is
-the compact-time convergence of the orbit of `A x`, and the other is controlled by the time-local
-operator bound and `A_lambda x -> A x`. Only the integrand needs uniform convergence; the left
-side of the identity passes to the limit at the single time `t`. The resulting integrated
-identity makes the generator difference quotients converge to `A x`. A shared resolvent point of
-`A` and the generator then upgrades the restriction to equality.
+to the limit. For $`x \in D(A)`, the integrands converge uniformly to $`S(u)(A x)`: one error is
+the compact-time convergence of the orbit of $`A x`, and the other is controlled by the time-local
+operator bound and $`A_\lambda x \to A x`. Only the integrand needs uniform convergence; the left
+side of the identity passes to the limit at the single time $`t`. The resulting integrated
+identity makes the generator difference quotients converge to $`A x`. A shared resolvent point of
+$`A` and the generator then upgrades the restriction to equality.
 
-This is the generator-identification rung that follows the construction of the limit semigroup in
-a generation theorem. The Lumer--Phillips theorem in
-`TauCeti/Analysis/Semigroups/Generation/LumerPhillips.lean` supplies the hypotheses with the
-contraction bound `1`; `TauCeti/Analysis/Semigroups/Generation/HilleYosida/Generation.lean`
-supplies them with the general Hille--Yosida growth constant `M`.
+This is the generator-identification rung that follows the construction of the limit semigroup in a
+generation theorem. The Lumer--Phillips theorem in
+{module -checked}`TauCeti.Analysis.Semigroups.Generation.LumerPhillips` supplies the hypotheses with
+the contraction bound $`1`;
+{module -checked}`TauCeti.Analysis.Semigroups.Generation.HilleYosida.Generation` supplies them with
+the general Hille--Yosida growth constant $`M`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.le_generator_of_yosidaApproximation`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.le_generator_of_yosidaApproximation`:
   the original operator is a restriction of the generator of the compact-time limit semigroup.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.generator_eq_of_yosidaApproximation`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.generator_eq_of_yosidaApproximation`:
   a shared resolvent point identifies the generator with the original operator.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem II.3.5.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Chapter 1, Theorem 3.1.
 -/
 
@@ -70,10 +74,10 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 /-! ## Convergence of the Duhamel integrands -/
 
 omit [CompleteSpace X] in
-/-- If the orbits of `A x` under the Yosida semigroups converge uniformly on `[0, T]`, the
-approximating operators converge at `x`, and the Yosida semigroups are eventually bounded in
-operator norm by `K` on `[0, T]`, then the corresponding Duhamel integrands converge uniformly
-on `[0, T]`. -/
+/-- If the orbits of {lean}`A x` under the Yosida semigroups converge uniformly on $`[0, T]`, the
+approximating operators converge at {lean}`x`, and the Yosida semigroups are eventually bounded in
+operator norm by {lean}`K` on $`[0, T]`, then the corresponding Duhamel integrands converge
+uniformly on $`[0, T]`. -/
 private theorem tendstoUniformlyOn_yosidaDuhamel_integrand {A : X →ₗ.[ℝ] X}
     (S : StronglyContinuousSemigroup X) {K T : ℝ} (x : A.domain)
     (happrox : Tendsto (fun lambda : ℝ => yosidaApproximation A lambda (x : X)) atTop
@@ -125,14 +129,14 @@ namespace StronglyContinuousSemigroup
 
 /-! ## The integrated Cauchy problem -/
 
-/-- The bounded Duhamel identities pass to a compact-time Yosida limit. For every `x ∈ D(A)`
-and `t ≥ 0`,
+/-- The bounded Duhamel identities pass to a compact-time Yosida limit. For every $`x \in D(A)`
+and $`t \ge 0`,
 
-`S(t) x - x = integral_0^t S(u) (A x) du`.
+$`S(t) x - x = \int_0^t S(u)(A x)\,du`.
 
-This is the analytic core of generator identification. Only the orbit of `A x` is integrated, so
-only it has to converge uniformly on `[0, t]`; for `x` itself convergence at the single time `t`
-suffices. -/
+This is the analytic core of generator identification. Only the orbit of {lean}`A x` is integrated,
+so only it has to converge uniformly on $`[0, t]`; for {lean}`x` itself convergence at the single
+time {lean}`t` suffices. -/
 private theorem realOperator_sub_eq_intervalIntegral_of_yosidaApproximation
     (S : StronglyContinuousSemigroup X) {A : X →ₗ.[ℝ] X} {K t : ℝ}
     (x : A.domain) (ht : 0 ≤ t)
@@ -169,10 +173,10 @@ private theorem realOperator_sub_eq_intervalIntegral_of_yosidaApproximation
 
 /-! ## Identification of the generator -/
 
-/-- If Yosida exponentials converge to `S` — at each nonnegative time on the orbit of a domain
+/-- If Yosida exponentials converge to {lean}`S` — at each nonnegative time on the orbit of a domain
 vector, and uniformly on compact time intervals on the orbit of its image — the approximating
-generators converge to `A` on its domain, and the exponentials are bounded in operator norm on
-each compact time interval, then `A` is a restriction of the generator of `S`.
+generators converge to {lean}`A` on its domain, and the exponentials are bounded in operator norm on
+each compact time interval, then {lean}`A` is a restriction of the generator of {lean}`S`.
 
 The hypotheses are stated independently so the theorem applies both to the contraction estimates
 in Lumer--Phillips and to the general power estimates in Hille--Yosida. -/
@@ -198,12 +202,13 @@ theorem le_generator_of_yosidaApproximation
   rw [S.realOperator_sub_eq_intervalIntegral_of_yosidaApproximation x ht.le (happrox x)
     (hpoint x ht.le) (huniform x ht.le) hK, intervalIntegral.integral_of_le ht.le]
 
-/-- **A compact-time Yosida limit semigroup has generator `A`.** In addition to the convergence
-and boundedness hypotheses giving `A ≤ generator S`, it suffices that `A` and the generator have
-one shared resolvent point.
+/-- *A compact-time Yosida limit semigroup has generator {lean}`A`.* In addition to the convergence
+and boundedness hypotheses giving {lean}`A ≤ generator S`, it suffices that {lean}`A` and the
+generator have one shared resolvent point.
 
 This is the reusable generator-identification step of a Yosida-approximation generation theorem;
-`IsMDissipative.yosidaLimitSemigroup_generator` is the Lumer--Phillips instance. -/
+{name (scope := "TauCeti.Analysis.Semigroups.Generation.LumerPhillips")}`LinearPMap.IsMDissipative.yosidaLimitSemigroup_generator`
+is the Lumer--Phillips instance. -/
 theorem generator_eq_of_yosidaApproximation
     (S : StronglyContinuousSemigroup X) {A : X →ₗ.[ℝ] X} {lambda : ℝ}
     (hres : lambda ∈ LinearPMap.continuousResolventSet A)

@@ -8,61 +8,76 @@ module
 public import TauCeti.Analysis.Sobolev.Circle.LinearODE.Basic
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenbasis of the asymptotic operator of a nondegenerate loop
 
-Let `F` be a finite-dimensional complex inner product space, such as `ℂⁿ`, with its standard
-complex structure `J₀ = I`, its Euclidean inner product `Re ⟪·, ·⟫` and its symplectic form
-`ω₀ = Im ⟪·, ·⟫`. For a continuous loop `S` of real-linear maps of `F` that are infinitesimally
-symplectic, `ω₀(S_t v, w) + ω₀(v, S_t w) = 0`, the *asymptotic operator*
+Let $`F` be a finite-dimensional complex inner product space, such as $`\mathbb{C}^n`, with its
+standard complex structure $`J_0 = I`, its Euclidean inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` and its symplectic form
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`. For a continuous loop $`S` of
+real-linear maps of $`F` that are infinitesimally symplectic,
+$`\omega_0(S_t v, w) + \omega_0(v, S_t w) = 0`, the _asymptotic operator_
 
-`A ζ = J₀ (ζ' - S_t ζ)`
+$`A \zeta = J_0 (\zeta' - S_t \zeta)`
 
-acts from `H¹(F)` to `H⁰(F)`, as `I • CircleSobolev.loopOperator T S`. In Floer theory it is the
-operator acting on the loops of a cylindrical end asymptotic to a periodic orbit, written in a
-unitary trivialization along the orbit, in which the almost complex structure is `J₀`; the
-linearized Floer operator on the end is `∂s + A`. This file shows that `A` is diagonalizable with
-real eigenvalues bounded away from `0` when the loop is nondegenerate.
+acts from $`H^1(F)` to $`H^0(F)`, as $`I` times
+{name (full := TauCeti.CircleSobolev.loopOperator)}`CircleSobolev.loopOperator` applied to $`T` and
+$`S`. In Floer theory it is the operator acting on the loops of a cylindrical end asymptotic to a
+periodic orbit, written in a unitary trivialization along the orbit, in which the almost complex
+structure is $`J_0`; the linearized Floer operator on the end is $`\partial s + A`. This file shows
+that $`A` is diagonalizable with real eigenvalues bounded away from $`0` when the loop is
+nondegenerate.
 
-* **Symmetry.** For the real inner product of `H⁰`, `⟪A a, b⟫ = ⟪a, A b⟫` for `a, b ∈ H¹(F)`
-  (`CircleSobolev.real_inner_I_smul_loopOperator_comm`), and shifting `S` by a real multiple of the
-  constant loop `J₀` preserves infinitesimal symplecticity
-  (`CircleSobolev.im_inner_sub_smul_const_I_add_eq_zero`), as does passing along the segment
-  between two such loops (`CircleSobolev.im_inner_add_smul_sub_apply_add_eq_zero`). The
-  derivative term is symmetric by integration by parts on the circle
-  (`CircleSobolev.inner_derivative_inclusion`), since `J₀ d/dt` multiplies the `n`-th Fourier
-  coefficient by the real number `-2πn/T`. The zero-order term
-  `-J₀ S_t` is a pointwise symmetric multiplication operator, and Parseval's identity
-  (`CircleSobolev.real_inner_ofContinuousMap`) turns its inner products into integrals over the
-  circle.
-* **Eigenbasis.** Suppose the loop is nondegenerate, that is, `L_S ζ = ζ' - S ζ` is invertible
-  (by `CircleSobolev.isInvertible_loopOperator_iff`, exactly when `ζ' = S ζ` has no nonzero
-  periodic solution). Then `A` is invertible, and its inverse followed by the inclusion
-  `H¹ → H⁰` is a compact (Rellich), symmetric and injective operator `K` on `H⁰`. The spectral
-  theorem for compact self-adjoint operators
-  (`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector_ne_zero`) gives a Hilbert basis
-  of `H⁰` of eigenvectors of `K` with nonzero eigenvalues `μ`. They lie in `H¹` and are
-  eigenvectors of `A` with eigenvalues `λ = μ⁻¹`, and `|λ| ≥ (‖K‖ + 1)⁻¹`
-  (`CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`). Since `A` is an isomorphism
-  `H¹ → H⁰`, these eigenvectors span a dense subspace of `H¹`
-  (`CircleSobolev.dense_span_of_I_smul_loopOperator_eq_smul`).
-* **Classical eigenfunctions.** An element `a ∈ H¹(F)` with continuous representative `ζ` is an
-  eigenvector of `A` for the eigenvalue `λ` exactly when `ζ' = S_t ζ - λ J₀ ζ` holds classically
-  (`CircleSobolev.I_smul_loopOperator_eq_smul_iff`), that is, `J₀ (ζ' - S_t ζ) = λ ζ`.
+* *Symmetry.* For the real inner product of $`H^0`,
+  $`\langle A a, b \rangle = \langle a, A b \rangle` for $`a, b \in H^1(F)`
+  ({forward (full := TauCeti.CircleSobolev.real_inner_I_smul_loopOperator_comm)}`CircleSobolev.real_inner_I_smul_loopOperator_comm`),
+  and shifting $`S` by a real multiple of the constant loop $`J_0` preserves infinitesimal
+  symplecticity
+  ({forward (full := TauCeti.CircleSobolev.im_inner_sub_smul_const_I_add_eq_zero)}`CircleSobolev.im_inner_sub_smul_const_I_add_eq_zero`),
+  as does passing along the segment between two such loops
+  ({forward (full := TauCeti.CircleSobolev.im_inner_add_smul_sub_apply_add_eq_zero)}`CircleSobolev.im_inner_add_smul_sub_apply_add_eq_zero`).
+  The derivative term is symmetric by integration by parts on the circle
+  ({name (full := TauCeti.CircleSobolev.inner_derivative_inclusion)}`CircleSobolev.inner_derivative_inclusion`),
+  since $`J_0 d/dt` multiplies the $`n`-th Fourier coefficient by the real number $`-2\pi n/T`. The
+  zero-order term $`-J_0 S_t` is a pointwise symmetric multiplication operator, and Parseval's
+  identity
+  ({name (full := TauCeti.CircleSobolev.real_inner_ofContinuousMap)}`CircleSobolev.real_inner_ofContinuousMap`)
+  turns its inner products into integrals over the circle.
+* *Eigenbasis.* Suppose the loop is nondegenerate, that is, $`L_S \zeta = \zeta' - S \zeta` is
+  invertible (by
+  {name (full := TauCeti.CircleSobolev.isInvertible_loopOperator_iff)}`CircleSobolev.isInvertible_loopOperator_iff`,
+  exactly when $`\zeta' = S \zeta` has no nonzero periodic solution). Then $`A` is invertible, and
+  its inverse followed by the inclusion $`H^1 \to H^0` is a compact (Rellich), symmetric and
+  injective operator $`K` on $`H^0`. The spectral theorem for compact self-adjoint operators
+  ({name}`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector_ne_zero`) gives a Hilbert
+  basis of $`H^0` of eigenvectors of $`K` with nonzero eigenvalues $`\mu`. They lie in $`H^1` and
+  are eigenvectors of $`A` with eigenvalues $`\lambda = \mu^{-1}`, and
+  $`|\lambda| \ge (\|K\| + 1)^{-1}`
+  ({forward (full := TauCeti.CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul)}`CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`).
+  Since $`A` is an isomorphism $`H^1 \to H^0`, these eigenvectors span a dense subspace of $`H^1`
+  ({forward (full := TauCeti.CircleSobolev.dense_span_of_I_smul_loopOperator_eq_smul)}`CircleSobolev.dense_span_of_I_smul_loopOperator_eq_smul`).
+* *Classical eigenfunctions.* An element $`a \in H^1(F)` with continuous representative $`\zeta` is
+  an eigenvector of $`A` for the eigenvalue $`\lambda` exactly when
+  $`\zeta' = S_t \zeta - \lambda J_0 \zeta` holds classically
+  ({forward (full := TauCeti.CircleSobolev.I_smul_loopOperator_eq_smul_iff)}`CircleSobolev.I_smul_loopOperator_eq_smul_iff`),
+  that is, $`J_0 (\zeta' - S_t \zeta) = \lambda \zeta`.
 
-In the eigenbasis the stationary cylinder operator `∂s + A` splits into the scalar operators
-`d/ds + λ`, one for each eigenvalue, each invertible on the line because `λ ≠ 0`, with inverses
-bounded uniformly by the spectral gap. This decomposition is the standard route to the
-invertibility of `∂s + A` at a nondegenerate orbit; the operators on the cylinder are not
-treated here.
+In the eigenbasis the stationary cylinder operator $`\partial s + A` splits into the scalar
+operators $`d/ds + \lambda`, one for each eigenvalue, each invertible on the line because
+$`\lambda \ne 0`, with inverses bounded uniformly by the spectral gap. This decomposition is the
+standard route to the invertibility of $`\partial s + A` at a nondegenerate orbit; the operators on
+the cylinder are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2 (the self-adjoint operator `J₀ ∂_t + S` on `W^{1,2}(S¹)` and the
-  invertibility of `∂_s + A` at a nondegenerate orbit).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2 (the self-adjoint operator $`J_0 \partial_t + S` on $`W^{1,2}(S^1)`
+  and the invertibility of $`\partial_s + A` at a nondegenerate orbit).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33.
 -/
 
@@ -78,8 +93,9 @@ namespace TauCeti
 
 namespace CircleSobolev
 
-/-- Shifting an infinitesimally symplectic loop `S` by a real multiple of `I • id` preserves
-infinitesimal symplecticity for `ω₀(v, w) = Im ⟪v, w⟫`. -/
+/-- Shifting an infinitesimally symplectic loop {lean}`S` by a real multiple of $`I \cdot id`
+preserves infinitesimal symplecticity for
+$`\omega_0(v, w) = \operatorname{Im} \langle v, w \rangle`. -/
 theorem im_inner_sub_smul_const_I_add_eq_zero (T : ℝ) {F : Type u} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) (δ : ℝ)
@@ -104,9 +120,10 @@ theorem im_inner_sub_smul_const_I_add_eq_zero (T : ℝ) {F : Type u} [NormedAddC
 variable (T : ℝ) [hT : Fact (0 < T)] {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [FiniteDimensional ℂ F] (S : C(AddCircle T, F →L[ℝ] F))
 
-/-- **The asymptotic operator is symmetric.** If every `S_t` is infinitesimally symplectic for the
-standard symplectic form `ω₀ = Im ⟪·, ·⟫`, then `A = J₀ (d/dt - S_t)` is symmetric for the real
-inner product of `H⁰`: `⟪A a, b⟫ = ⟪a, A b⟫` for `a, b ∈ H¹`, both regarded in `H⁰`. -/
+/-- *The asymptotic operator is symmetric.* If every $`S_t` is infinitesimally symplectic for the
+standard symplectic form $`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`, then
+$`A = J_0 (d/dt - S_t)` is symmetric for the real inner product of $`H^0`:
+$`\langle A a, b \rangle = \langle a, A b \rangle` for $`a, b \in H^1`, both regarded in $`H^0`. -/
 theorem real_inner_I_smul_loopOperator_comm
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)
     (a b : CircleSobolev 1 F) :
@@ -145,7 +162,7 @@ theorem inner_smul_apply_im_add_inner_smul_apply_im_eq_zero
 
 omit hT [FiniteDimensional ℂ F] in
 /-- The segment between two infinitesimally symplectic loops consists of infinitesimally
-symplectic loops: `S + μ (S' - S)` is infinitesimally symplectic for every real `μ`. -/
+symplectic loops: $`S + \mu (S' - S)` is infinitesimally symplectic for every real {lean}`μ`. -/
 theorem im_inner_add_smul_sub_apply_add_eq_zero {S' : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)
     (hS' : ∀ t v w, (inner ℂ (S' t v) w).im + (inner ℂ v (S' t w)).im = 0) (μ : ℝ) :
@@ -159,11 +176,13 @@ theorem im_inner_add_smul_sub_apply_add_eq_zero {S' : C(AddCircle T, F →L[ℝ]
     Complex.add_im, Complex.sub_im, Complex.im_ofReal_mul] at h h' ⊢
   linear_combination (1 - μ) * h + μ * h'
 
-/-- **The orthonormal eigenbasis of the asymptotic operator at a nondegenerate loop.** Let every
-`S_t` be infinitesimally symplectic for `ω₀ = Im ⟪·, ·⟫`, and let `ζ ↦ ζ' - S ζ` be invertible
-from `H¹` to `H⁰`. Then `H⁰`, with its real inner product, has a Hilbert basis `b` of
-eigenvectors of `A = J₀ (d/dt - S_t)`: each `b i` is the image of some `a i ∈ H¹` with
-`A (a i) = λ i • b i`, and the real eigenvalues satisfy `c ≤ |λ i|` for a constant `c > 0`. -/
+/-- *The orthonormal eigenbasis of the asymptotic operator at a nondegenerate loop.* Let every
+$`S_t` be infinitesimally symplectic for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+$`\zeta \mapsto \zeta' - S \zeta` be invertible from $`H^1` to $`H^0`. Then $`H^0`, with its real
+inner product, has a Hilbert basis $`b` of eigenvectors of $`A = J_0 (d/dt - S_t)`: each $`b(i)` is
+the image of some $`a i \in H^1` with $`A(a(i)) = \lambda(i) \cdot b(i)`, and the real eigenvalues
+satisfy $`c \le |\lambda(i)|` for a constant $`c > 0`. -/
 theorem exists_hilbertBasis_I_smul_loopOperator_eq_smul
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)
     (hL : (loopOperator T S).IsInvertible) :
@@ -190,11 +209,12 @@ theorem exists_hilbertBasis_I_smul_loopOperator_eq_smul
         simpa using h.symm
   exact ⟨s, b, a, lam, c, hc, ha⟩
 
-/-- **The eigenfunctions of the asymptotic operator span a dense subspace of `H¹`.** Let
-`ζ ↦ ζ' - S ζ` be invertible from `H¹` to `H⁰`, let `b` be a Hilbert basis of `H⁰`, with its real
-inner product, and let `a i ∈ H¹` satisfy `A (a i) = λ i • b i` for `A = J₀ (d/dt - S_t)` and
-`λ i ≠ 0`. Then the `a i` span a dense subspace of `H¹`: the inverse `x ↦ L_S⁻¹ (-J₀ x)` of `A` is
-a homeomorphism `H⁰ → H¹` sending `b i` to `(λ i)⁻¹ a i`. -/
+/-- *The eigenfunctions of the asymptotic operator span a dense subspace of $`H^1`.* Let
+$`\zeta \mapsto \zeta' - S \zeta` be invertible from $`H^1` to $`H^0`, let {lean}`b` be a Hilbert
+basis of $`H^0`, with its real inner product, and let $`a i \in H^1` satisfy
+$`A(a(i)) = \lambda(i) \cdot b(i)` for $`A = J_0 (d/dt - S_t)` and $`\lambda(i) \ne 0`. Then the
+$`a(i)` span a dense subspace of $`H^1`: the inverse $`x \mapsto L_S^{-1}(-J_0 x)` of $`A` is a
+homeomorphism $`H^0 \to H^1` sending $`b(i)` to $`\lambda(i)^{-1} a(i)`. -/
 theorem dense_span_of_I_smul_loopOperator_eq_smul (hL : (loopOperator T S).IsInvertible)
     {ι : Type*} (b : HilbertBasis ι ℝ (CircleSobolev 0 F)) (a : ι → CircleSobolev 1 F)
     (lam : ι → ℝ) (hlam : ∀ i, lam i ≠ 0) (hab : ∀ i, I • loopOperator T S (a i) = lam i • b i) :
@@ -220,10 +240,11 @@ theorem dense_span_of_I_smul_loopOperator_eq_smul (hL : (loopOperator T S).IsInv
   simpa [hG] using Submodule.smul_mem _ (lam i)⁻¹
     (Submodule.subset_span (R := ℝ) (Set.mem_range_self (f := a) i))
 
-/-- **Eigenvectors of the asymptotic operator are classical eigenfunctions.** An element `a` of
-`H¹` with continuous representative `ζ` satisfies `A a = λ a` for `A = J₀ (d/dt - S_t)` exactly
-when `ζ' = S_t ζ - λ J₀ ζ` holds classically, that is, `J₀ (ζ' - S_t ζ) = λ ζ`. For `λ = 0` this is
-`CircleSobolev.loopOperator_eq_zero_iff`. -/
+/-- *Eigenvectors of the asymptotic operator are classical eigenfunctions.* An element {lean}`a` of
+$`H^1` with continuous representative $`\zeta` satisfies $`A a = \lambda a` for
+$`A = J_0 (d/dt - S_t)` exactly when $`\zeta' = S_t \zeta - \lambda J_0 \zeta` holds classically,
+that is, $`J_0 (\zeta' - S_t \zeta) = \lambda \zeta`. For $`\lambda = 0` this is
+{name}`CircleSobolev.loopOperator_eq_zero_iff`. -/
 theorem I_smul_loopOperator_eq_smul_iff (a : CircleSobolev 1 F) (lam : ℝ) :
     I • loopOperator T S a = lam • inclusion zero_le_one a ↔ ∀ x : ℝ,
       HasDerivAt (fun y : ℝ ↦ toContinuousMap T (by norm_num) a y)

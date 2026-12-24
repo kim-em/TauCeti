@@ -8,40 +8,43 @@ module
 public import TauCeti.Analysis.Semigroups.BoundedGenerator.Basic
 import TauCeti.Analysis.SpecialFunctions.Exponential
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing commuting bounded-generator semigroups
 
 This file gives the perturbation estimate needed to compare the bounded semigroups in the
-Yosida approximation. For `t ≥ 0`, if bounded operators `A` and `B` commute and their
-exponentials are bounded by `M` and `N` on `[0, t]`, then
+Yosida approximation. For $`t \ge 0`, if bounded operators $`A` and $`B` commute and their
+exponentials are bounded by $`M` and $`N` on $`[0, t]`, then
 
-`‖exp (t A) x - exp (t B) x‖ ≤ M * N * t * ‖(A - B) x‖`.
+$`\|\exp(t A)(x) - \exp(t B)(x)\| \le M \cdot N \cdot t \cdot \|(A - B)(x)\|`.
 
-The proof applies Duhamel's formula to the difference of the two exponentials. Commutativity
-moves `A - B` through the second exponential, after which the two exponential factors contribute
-their bounds. This pointwise estimate is sharper than the generic Banach-algebra bound involving
-`exp (t ‖A‖)` and `exp (t ‖B‖)`; that generic bound is useless for Yosida approximations because
-their operator norms grow with the approximation parameter.
+The proof applies Duhamel's formula to the difference of the two exponentials. Commutativity moves
+$`A - B` through the second exponential, after which the two exponential factors contribute their
+bounds. This pointwise estimate is sharper than the generic Banach-algebra bound involving
+$`\exp (t \|A\|)` and $`\exp (t \|B\|)`; that generic bound is useless for Yosida approximations
+because their operator norms grow with the approximation parameter.
 
 The two constants are kept separate rather than fixed to one: the Yosida approximations of a
 dissipative operator have contractive exponentials, but under the Hille--Yosida hypotheses for a
-general growth constant `M` they only satisfy `‖exp (t A_lambda)‖ ≤ M`, and the resulting
-comparison carries the factor `M ^ 2`.
+general growth constant $`M` they only satisfy $`\|\exp(t A_\lambda)\| \le M`, and the resulting
+comparison carries the factor $`M^2`.
 
 ## Main results
 
-* `TauCeti.Semigroups.norm_exp_smul_sub_exp_smul_apply_le_of_commute`: the pointwise comparison
-  estimate for commuting exponentials with bounds on the required time segment.
-* `TauCeti.Semigroups.uniformCauchySeqOn_exp_smul_apply_of_tendsto`: eventual pairwise
+* {forward}`TauCeti.Semigroups.norm_exp_smul_sub_exp_smul_apply_le_of_commute`: the pointwise
+  comparison estimate for commuting exponentials with bounds on the required time segment.
+* {forward}`TauCeti.Semigroups.uniformCauchySeqOn_exp_smul_apply_of_tendsto`: eventual pairwise
   commutation and convergence of the generators on a vector give uniformly Cauchy orbits on
   that vector for bounded time sets, provided the exponentials are eventually uniformly
   bounded along every segment from zero to a time in the set.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section II.3.5;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section II.3.5;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Chapter 1.
 -/
 
@@ -61,12 +64,12 @@ private theorem norm_ofReal_smul_sub_apply (t : ℝ) (A B : X →L[𝕜] X) (x :
 
 variable [CompleteSpace X]
 
-/-- If `A` and `B` commute and their bounded-generator semigroups obey the uniform bounds `M` and
-`N` between zero and `t`, then their orbits differ by at most
+/-- If {lean}`A` and {lean}`B` commute and their bounded-generator semigroups obey the uniform
+bounds {lean}`M` and {lean}`N` between zero and {lean}`t`, then their orbits differ by at most
 
-`‖exp (t A) x - exp (t B) x‖ ≤ M * N * t * ‖(A - B) x‖` for `t ≥ 0`.
+$`\|\exp(t A)(x) - \exp(t B)(x)\| \le M \cdot N \cdot t \cdot \|(A - B)(x)\|` for $`t \ge 0`.
 
-This is the bounded Duhamel estimate in the commuting case; the contraction case is `M = N = 1`. -/
+This is the bounded Duhamel estimate in the commuting case; the contraction case is $`M = N = 1`. -/
 theorem norm_exp_smul_sub_exp_smul_apply_le_of_commute {M N t : ℝ} (A B : X →L[𝕜] X)
     (hcomm : Commute A B)
     (hA : ∀ s ∈ Icc 0 t, ‖exp ((s : 𝕜) • A)‖ ≤ M)

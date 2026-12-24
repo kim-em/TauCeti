@@ -16,34 +16,41 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import TauCeti.Analysis.Sobolev.BesselPotential.Postcomp
 import TauCeti.Analysis.Sobolev.BesselPotential.TameProduct
 import TauCeti.MeasureTheory.Function.Lp.Linfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounds on the `Hˢ` energy of real fields
+# Bounds on the $`H^s` energy of real fields
 
-Two bounds on the `Hˢ` energies `TauCeti.besselEnergy` of real square-integrable fields
-`f : E → X`, with `E` a finite-dimensional real inner product space and `X` a real Hilbert space.
+Two bounds on the $`H^s` energies {name}`TauCeti.besselEnergy` of real square-integrable fields
+$`f : E \to X`, with $`E` a finite-dimensional real inner product space and $`X` a real Hilbert
+space.
 
-* **The `H²` energy from the Laplacian** (`TauCeti.besselEnergy_two_le`): if `X` is
-  finite-dimensional, `f` has an `L²` gradient and its distributional Laplacian `Δf` lies in `L²`,
-  then
-  `‖f‖²_{H²} ≤ 2 ‖f‖₂² + 2 (2π)⁻⁴ ‖Δf‖₂²`. On the Fourier side `Δf` is `-(2π‖ξ‖)²` times `f̂`,
-  by `TauCeti.HasWeakFDerivOn.laplacian_compLpₗᵢ_complexificationOfRealₗᵢ_eq`, which is proved
-  from the weak Hessian of `f`.
-* **The tame product estimate** (`TauCeti.exists_besselEnergy_le_mul`): for `0 < s` and
-  `dim E / 2 < σ` there is a constant `C` with `‖⟪e, f⟫ f‖²_{Hˢ} ≤ C ‖f‖²_{H^σ} ‖f‖²_{Hˢ}` for every
-  `e ∈ X` with `‖e‖ ≤ 1`. It combines the Kato–Ponce estimate
-  `‖u v‖_{Hˢ} ≤ C (‖u‖_∞ ‖v‖_{Hˢ} + ‖u‖_{Hˢ} ‖v‖_∞)`
-  (`TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`) with the embedding
-  `H^σ ⊆ L^∞` (`BesselPotentialSpace.exists_forall_ae_norm_inclusionLp_le`), applied to the
-  complexifications of `⟪e, f⟫` and `f`; the component `⟪e, f⟫` is controlled by
-  `TemperedDistribution.MemSobolev.exists_component_norm_le`.
+* *The $`H^2` energy from the Laplacian* ({forward}`TauCeti.besselEnergy_two_le`): if $`X` is
+  finite-dimensional, $`f` has an $`L^2` gradient and its distributional Laplacian $`\Delta f` lies
+  in $`L^2`, then $`\|f\|^2_{H^2} \le 2 \|f\|_2^2 + 2 (2\pi)^{-4} \|\Delta f\|_2^2`. On the Fourier
+  side $`\Delta f` is $`-(2\pi\|\xi\|)^2` times $`\hat{f}`, by
+  {name}`TauCeti.HasWeakFDerivOn.laplacian_compLpₗᵢ_complexificationOfRealₗᵢ_eq`, which is proved
+  from the weak Hessian of $`f`.
+* *The tame product estimate* ({forward}`TauCeti.exists_besselEnergy_le_mul`): for $`0 < s` and
+  $`\dim E / 2 < \sigma` there is a constant $`C` with
+  $`\|\langle e, f \rangle f\|^2_{H^s} \le C \|f\|^2_{H^{\sigma}} \|f\|^2_{H^s}` for every
+  $`e \in X` with $`\|e\| \le 1`. It combines the Kato–Ponce estimate
+  $`\|u v\|_{H^s} \le C (\|u\|_{\infty} \|v\|_{H^s} + \|u\|_{H^s} \|v\|_{\infty})`
+  ({name}`TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`) with the embedding
+  $`H^{\sigma} \subseteq L^{\infty}`
+  ({name}`BesselPotentialSpace.exists_forall_ae_norm_inclusionLp_le`), applied to the
+  complexifications of $`\langle e, f \rangle` and $`f`; the component $`\langle e, f \rangle` is
+  controlled by {name}`TemperedDistribution.MemSobolev.exists_component_norm_le`.
 
-These are the estimates of the nonlinear term `u ⊗ u` of the Navier–Stokes equations in `Hˢ`.
+These are the estimates of the nonlinear term $`u \otimes u` of the Navier–Stokes equations in
+$`H^s`.
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
 -/
 
 public section
@@ -60,8 +67,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
 
-/-- A field of vanishing energy of any real order `s` is zero: the weight `(1 + ‖ξ‖²)ˢ` is positive,
-so the Fourier transform of the complexification vanishes almost everywhere. -/
+/-- A field of vanishing energy of any real order {lean}`s` is zero: the weight $`(1 + \|\xi\|^2)^s`
+is positive, so the Fourier transform of the complexification vanishes almost everywhere. -/
 theorem eq_zero_of_besselEnergy_eq_zero {s : ℝ} {f : Lp X 2 (volume : Measure E)}
     (h : besselEnergy s f = 0) : f = 0 := by
   have h₀ : besselEnergy 0 f = 0 := by
@@ -72,11 +79,11 @@ theorem eq_zero_of_besselEnergy_eq_zero {s : ℝ} {f : Lp X 2 (volume : Measure 
   rw [Lp.besselEnergy_zero_left, pow_eq_zero_iff two_ne_zero] at h₀
   exact eNorm_eq_zero.1 h₀
 
-/-! ### The `H²` energy and the Laplacian -/
+/-! ### The $`H^2` energy and the Laplacian -/
 
-/-- **The `H²` energy from the Laplacian.** If a real field `f ∈ L²` with values in a
-finite-dimensional real Hilbert space has an `L²` gradient and its distributional Laplacian `g`
-lies in `L²`, then `‖f‖²_{H²} ≤ 2 ‖f‖₂² + 2 (2π)⁻⁴ ‖g‖₂²`. -/
+/-- *The $`H^2` energy from the Laplacian.* If a real field $`f \in L^2` with values in a
+finite-dimensional real Hilbert space has an $`L^2` gradient and its distributional Laplacian
+{lean}`g` lies in $`L^2`, then $`\|f\|^2_{H^2} \le 2 \|f\|_2^2 + 2 (2\pi)^{-4} \|g\|_2^2`. -/
 theorem besselEnergy_two_le [FiniteDimensional ℝ X] {f g : Lp X 2 (volume : Measure E)}
     {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)} (hD : HasWeakFDerivOn volume ⊤ f D)
     (hfg : (f, g) ∈ (weakLaplacianLp E X 2).graph) :
@@ -114,8 +121,9 @@ theorem besselEnergy_two_le [FiniteDimensional ℝ X] {f g : Lp X 2 (volume : Me
 /-! ### The tame product estimate -/
 
 omit [CompleteSpace X] in
-/-- The complexification of `P = ⟪e, f⟫ f` is the product of the complexified component `⟪e, f⟫`
-with any function equal almost everywhere to the complexification of `f`. -/
+/-- The complexification of $`P = \langle e, f \rangle f` is the product of the complexified
+component $`\langle e, f \rangle` with any function equal almost everywhere to the complexification
+of {lean}`f`. -/
 private theorem compLpₗᵢ_complexificationOfRealₗᵢ_eq_smul {e : X}
     {f P : Lp X 2 (volume : Measure E)} (hP : P =ᵐ[volume] (fun x ↦ ⟪e, f x⟫ • f x))
     {g : Lp (WithLp 2 (Complexification X)) ∞ (volume : Measure E)}
@@ -186,10 +194,10 @@ private theorem exists_besselEnergy_le_mul_aux {s σ : ℝ} (hs : 0 < s)
         rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
           besselEnergy_eq_ofReal_norm_sq hσ0 hvσ, besselEnergy_eq_ofReal_norm_sq hs.le hvs]
 
-/-- **The tame product estimate for the energies.** Let `0 < s` and `dim E / 2 < σ`. There is a
-constant `C` such that for every `e ∈ X` with `‖e‖ ≤ 1` and every real field `f ∈ L²` with
-`‖f‖_{H^σ} < ∞`, every `P ∈ L²` equal almost everywhere to `⟪e, f⟫ f` has
-`‖P‖²_{Hˢ} ≤ C ‖f‖²_{H^σ} ‖f‖²_{Hˢ}`. -/
+/-- *The tame product estimate for the energies.* Let $`0 < s` and $`\dim E / 2 < \sigma`. There is
+a constant $`C` such that for every $`e \in X` with $`\|e\| \le 1` and every real field $`f \in L^2`
+with $`\|f\|_{H^{\sigma}} < \infty`, every $`P \in L^2` equal almost everywhere to
+$`\langle e, f \rangle f` has $`\|P\|^2_{H^s} \le C \|f\|^2_{H^{\sigma}} \|f\|^2_{H^s}`. -/
 theorem exists_besselEnergy_le_mul {s σ : ℝ} (hs : 0 < s) (hσ : finrank ℝ E / 2 < σ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (e : X), ‖e‖ ≤ 1 → ∀ {f P : Lp X 2 (volume : Measure E)},
       P =ᵐ[volume] (fun x ↦ ⟪e, f x⟫ • f x) → besselEnergy σ f ≠ ∞ →

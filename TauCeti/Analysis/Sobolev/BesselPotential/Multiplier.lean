@@ -11,24 +11,26 @@ import TauCeti.Analysis.Sobolev.Wkp.Density
 import TauCeti.Analysis.Sobolev.Wkp.Multiplication
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 
+set_option doc.verso true
+
 /-!
 # Nondecaying smooth multipliers on integer-order Bessel-potential spaces
 
-A smooth real coefficient with bounded derivatives through order `k` preserves `H^{k,p}`
-for `1 < p < ∞`. In contrast to multiplication by a test function, the coefficient need not
+A smooth real coefficient with bounded derivatives through order $`k` preserves $`H^{k,p}`
+for $`1 < p < \infty`. In contrast to multiplication by a test function, the coefficient need not
 vanish at infinity. This is needed when a differential equation is expanded about a smooth
 background which is not itself integrable.
 
-The result uses the whole-space equality `W^{k,p}_0 = W^{k,p}`, the bounded multiplier
-`TauCeti.Wkp0.contDiffSMulL`, and the weak-derivative/Bessel-potential comparison. It provides
-an actual `Lᵖ` representative of the product, not merely a distributional existence statement.
+The result uses the whole-space equality $`W^{k,p}_0 = W^{k,p}`, the bounded multiplier
+{name}`TauCeti.Wkp0.contDiffSMulL`, and the weak-derivative/Bessel-potential comparison. It provides
+an actual $`L^p` representative of the product, not merely a distributional existence statement.
 Only derivatives through the specified integer order are required to be bounded. No bound in
 the Bessel-potential norm, or statement for noninteger orders, is asserted here.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.3 and §5.3.2.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3.
+* L. C. Evans, _Partial Differential Equations_, §5.2.3 and §5.3.2.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3.
 -/
 
 public section
@@ -41,8 +43,8 @@ open scoped ContDiff
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- A smooth real coefficient whose derivatives through order `k` are bounded preserves
-integer-order `H^{k,p}`. The product has a real `Lᵖ` representative with the asserted Sobolev
+/-- A smooth real coefficient whose derivatives through order {lean}`k` are bounded preserves
+integer-order $`H^{k,p}`. The product has a real $`L^p` representative with the asserted Sobolev
 regularity. The coefficient need not decay or be integrable. -/
 theorem exists_mem_realSobolevSubmodule_ae_eq_mul_of_bounded_derivatives
     {p : ENNReal} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ)
@@ -75,8 +77,8 @@ theorem exists_mem_realSobolevSubmodule_ae_eq_mul_of_bounded_derivatives
   · filter_upwards [hv, hw] with x hvx hwx
     rw [hvx, hwx]
 
-/-- A smooth real coefficient whose derivatives through order `k` are bounded preserves the
-pointwise representatives of real integer-order `H^{k,p}` functions. The bound on each
+/-- A smooth real coefficient whose derivatives through order {lean}`k` are bounded preserves the
+pointwise representatives of real integer-order $`H^{k,p}` functions. The bound on each
 derivative may depend on its order. -/
 theorem mul_mem_realSobolevFunctions_of_bounded_derivatives
     {p : ENNReal} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ)

@@ -22,84 +22,106 @@ import TauCeti.Analysis.Quaternion.Cauchy.CutoffField
 import TauCeti.Analysis.Quaternion.Cauchy.Representation
 import TauCeti.Analysis.Quaternion.Reflection
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real analyticity, smoothness, and uniqueness of Fueter regular functions
 
-Every function that is pointwise left or right Fueter regular on an open subset of `ℍ` is real
-analytic on neighbourhoods there (`LeftFueterOn.analyticOnNhd`, `RightFueterOn.analyticOnNhd`),
-hence smooth of class `C^ω` and `C^∞` (`LeftFueterOn.contDiffOn`, `RightFueterOn.contDiffOn`), even
-though `LeftFueterOn` and `RightFueterOn` assume only pointwise real Fréchet differentiability and
-the first-order Fueter equation.
+Every function that is pointwise left or right Fueter regular on an open subset of $`\mathbb{H}` is
+real analytic on neighbourhoods there
+({forward (full := TauCeti.LeftFueterOn.analyticOnNhd)}`LeftFueterOn.analyticOnNhd`,
+{forward (full := TauCeti.RightFueterOn.analyticOnNhd)}`RightFueterOn.analyticOnNhd`), hence smooth
+of class $`C^{\omega}` and $`C^{\infty}`
+({forward (full := TauCeti.LeftFueterOn.contDiffOn)}`LeftFueterOn.contDiffOn`,
+{forward (full := TauCeti.RightFueterOn.contDiffOn)}`RightFueterOn.contDiffOn`), even though
+{forward_lean (ns := TauCeti.RightFueterOn)}`LeftFueterOn` and
+{forward_lean (ns := TauCeti.RightFueterOn)}`RightFueterOn` assume only pointwise real Fréchet
+differentiability and the first-order Fueter equation.
 
-When `f` is pointwise left Fueter regular on an open coordinate box
-`dq '' pi univ (fun i ↦ Ioo (a i) (b i))` and `dq x₀` lies at coordinate distance at least `δ > 0`
-from every face, every shrunk closed cube `dq '' Icc (x₀ - r) (x₀ + r)` with `0 < r < δ` lies
-strictly inside the open box, so `f` is continuous there. On `eball (dq x₀) ((√2 - 1) * r)`,
-`left_cauchyFueter_box` identifies `f` with `(2π²)⁻¹` times the left box boundary potential,
-which admits a convergent power series
-(`exists_hasFPowerSeriesOnBall_boxBoundarySum_cauchyFueterKernel_mul`). Passing to the canonical
-symmetric Taylor series `n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f (dq x₀)` via
-`HasFPowerSeriesOnBall.inv_factorial_smul_iteratedFDeriv` and exhausting `r → δ` via
-`hasFPowerSeriesOnBall_of_forall_lt` yields a `HasFPowerSeriesOnBall` for `f` at `dq x₀` on the
-full ball `eball (dq x₀) ((√2 - 1) * δ)` without any boundary continuity hypothesis
-(`LeftFueterOn.hasFPowerSeriesOnBall_of_box`). Inscribing the open cube of half-side `R / 2` in an
-open Euclidean ball `ball q₀ R` gives radius `(√2 - 1) * (R / 2)` for any function left Fueter
-regular on `ball q₀ R` (`LeftFueterOn.hasFPowerSeriesOnBall_of_ball`). All right-sided counterparts
-follow with the exact same radii and canonical Taylor series through the reflection
-`q ↦ star (f (star q))` (`RightFueterOn.star_star`), the reflected coordinate boxes
-(`image_star_image_dq_pi_Ioo`), and the real linear isometry `starₗᵢ ℝ`.
+When $`f` is pointwise left Fueter regular on an open coordinate box
+$`\operatorname{dq}\left(\prod_{i} (a_i, b_i)\right)` and $`dq x_0` lies at coordinate distance at
+least $`\delta > 0` from every face, every shrunk closed cube
+$`\operatorname{dq}([x_0 - r, x_0 + r])` with $`0 < r < \delta` lies strictly inside the open box,
+so $`f` is continuous there. On $`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1) \cdot r)`,
+{name (full := TauCeti.left_cauchyFueter_box)}`left_cauchyFueter_box` identifies $`f` with
+$`(2\pi^2)^{-1}` times the left box boundary potential, which admits a convergent power series
+({name (full := TauCeti.exists_hasFPowerSeriesOnBall_boxBoundarySum_cauchyFueterKernel_mul)}`exists_hasFPowerSeriesOnBall_boxBoundarySum_cauchyFueterKernel_mul`).
+Passing to the canonical symmetric Taylor series
+$`n \mapsto (n!)^{-1} \cdot \operatorname{iteratedFDeriv}(\mathbb{R}, n, f, \operatorname{dq}(x_0))`
+via {name}`HasFPowerSeriesOnBall.inv_factorial_smul_iteratedFDeriv` and exhausting $`r \to \delta`
+via {name (full := TauCeti.hasFPowerSeriesOnBall_of_forall_lt)}`hasFPowerSeriesOnBall_of_forall_lt`
+yields a {name}`HasFPowerSeriesOnBall` for $`f` at $`dq x_0` on the full ball
+$`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1) \cdot \delta)` without any boundary continuity
+hypothesis
+({forward (full := TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_of_box)}`LeftFueterOn.hasFPowerSeriesOnBall_of_box`).
+Inscribing the open cube of half-side $`R / 2` in an open Euclidean ball
+$`\operatorname{ball}(q_0, R)` gives radius $`(\sqrt{2} - 1) \cdot (R / 2)` for any function left
+Fueter regular on $`\operatorname{ball}(q_0, R)`
+({forward (full := TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_of_ball)}`LeftFueterOn.hasFPowerSeriesOnBall_of_ball`).
+All right-sided counterparts follow with the exact same radii and canonical Taylor series through
+the reflection $`q \mapsto \operatorname{star}(f(\operatorname{star}(q)))`
+({name (full := TauCeti.RightFueterOn.star_star)}`RightFueterOn.star_star`), the reflected
+coordinate boxes
+({name (full := TauCeti.Quaternion.image_star_image_dq_pi_Ioo)}`image_star_image_dq_pi_Ioo`), and
+the real linear isometry {lean}`starₗᵢ ℝ (E := Quaternion ℝ)`.
 
-The same radius holds on a positively oriented affine parallelepiped `C = p + L([0, 1]⁴)` when `f`
-is continuous on `C`, Fueter regular on its open interior, and the eight boundary faces lie at
-Euclidean distance at least `δ > 0` from `dq x₀`: the ball `eball (dq x₀) ((√2 - 1) * δ)` lies
-inside the open parallelepiped, where `left_cauchyFueter_affine` and `right_cauchyFueter_affine`
-identify `f` with its boundary integral, whose eight face potentials expand into power series
-(`LeftFueterOn.hasFPowerSeriesOnBall_affine`, `RightFueterOn.hasFPowerSeriesOnBall_affine`).
+The same radius holds on a positively oriented affine parallelepiped $`C = p + L([0, 1]^4)` when
+$`f` is continuous on $`C`, Fueter regular on its open interior, and the eight boundary faces lie at
+Euclidean distance at least $`\delta > 0` from $`dq x_0`: the ball
+$`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1) \cdot \delta)` lies inside the open parallelepiped,
+where {name (full := TauCeti.left_cauchyFueter_affine)}`left_cauchyFueter_affine` and
+{name (full := TauCeti.right_cauchyFueter_affine)}`right_cauchyFueter_affine` identify $`f` with its
+boundary integral, whose eight face potentials expand into power series
+({forward (full := TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_affine)}`LeftFueterOn.hasFPowerSeriesOnBall_affine`,
+{forward (full := TauCeti.RightFueterOn.hasFPowerSeriesOnBall_affine)}`RightFueterOn.hasFPowerSeriesOnBall_affine`).
 
 Combining real analyticity with the analytic identity principle yields the uniqueness principle on
-preconnected open sets: two left (or right) Fueter regular functions that agree on `s ∩ t` for an
-open set `t` meeting `s`, or share all iterated real Fréchet derivatives at one point, coincide
-throughout the preconnected open domain `s`. Unlike in one complex variable, agreement on a set
+preconnected open sets: two left (or right) Fueter regular functions that agree on $`s \cap t` for
+an open set $`t` meeting $`s`, or share all iterated real Fréchet derivatives at one point, coincide
+throughout the preconnected open domain $`s`. Unlike in one complex variable, agreement on a set
 with accumulation points does not suffice in four real dimensions:
-`q ↦ ((⟨q.re, q.imI⟩ : ℂ) : ℍ)` is both left and right Fueter regular on `ℍ` and vanishes on the
-two-dimensional subspace `{q | q.re = 0 ∧ q.imI = 0}`, every point of which is an accumulation
-point, without vanishing identically
-(`exists_leftFueterOn_and_rightFueterOn_univ_eqOn_zero_accPt`).
+$`q \mapsto \operatorname{re}(q) + \operatorname{imI}(q)\, i \in \mathbb{C} \subseteq \mathbb{H}` is
+both left and right Fueter regular on $`\mathbb{H}` and vanishes on the two-dimensional subspace
+{lean}`{q : Quaternion ℝ | q.re = 0 ∧ q.imI = 0}`, every point of which is an accumulation point,
+without vanishing identically
+({forward (full := TauCeti.exists_leftFueterOn_and_rightFueterOn_univ_eqOn_zero_accPt)}`exists_leftFueterOn_and_rightFueterOn_univ_eqOn_zero_accPt`).
 
 ## Main declarations
 
-* `TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_of_box`,
-  `TauCeti.RightFueterOn.hasFPowerSeriesOnBall_of_box`,
-  `TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_of_ball`,
-  `TauCeti.RightFueterOn.hasFPowerSeriesOnBall_of_ball`: quantitative canonical Taylor power-series
-  expansions of Fueter regular functions on open boxes and open balls.
-* `TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_affine`,
-  `TauCeti.RightFueterOn.hasFPowerSeriesOnBall_affine`: the same expansions on positively oriented
-  affine parallelepipeds whose boundary faces stay at Euclidean distance `δ` from the centre.
-* `TauCeti.LeftFueterOn.analyticAt`, `TauCeti.RightFueterOn.analyticAt`,
-  `TauCeti.LeftFueterOn.analyticOnNhd`, `TauCeti.RightFueterOn.analyticOnNhd`: real analyticity of
-  left and right Fueter regular functions.
-* `TauCeti.LeftFueterOn.contDiffAt`, `TauCeti.RightFueterOn.contDiffAt`,
-  `TauCeti.LeftFueterOn.contDiffOn`, `TauCeti.RightFueterOn.contDiffOn`: `C^n` (including `C^∞` and
-  `C^ω`) smoothness of left and right Fueter regular functions.
-* `TauCeti.LeftFueterOn.eqOn_of_isPreconnected_of_eqOn_open`,
-  `TauCeti.RightFueterOn.eqOn_of_isPreconnected_of_eqOn_open`,
-  `TauCeti.LeftFueterOn.eqOn_of_preconnected_of_eventuallyEq`,
-  `TauCeti.RightFueterOn.eqOn_of_preconnected_of_eventuallyEq`,
-  `TauCeti.LeftFueterOn.eqOn_zero_of_isPreconnected_of_forall_iteratedFDeriv_eq_zero`,
-  `TauCeti.RightFueterOn.eqOn_zero_of_isPreconnected_of_forall_iteratedFDeriv_eq_zero`,
-  `TauCeti.LeftFueterOn.eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq`,
-  `TauCeti.RightFueterOn.eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq`: uniqueness principles
-  for left and right Fueter regular functions on preconnected open sets.
-* `TauCeti.exists_leftFueterOn_and_rightFueterOn_univ_eqOn_zero_accPt`: a nonzero globally left
-  and right Fueter regular function vanishing on a nonempty set of accumulation points.
+* {forward}`TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_of_box`,
+  {forward}`TauCeti.RightFueterOn.hasFPowerSeriesOnBall_of_box`,
+  {forward}`TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_of_ball`,
+  {forward}`TauCeti.RightFueterOn.hasFPowerSeriesOnBall_of_ball`: quantitative canonical Taylor
+  power-series expansions of Fueter regular functions on open boxes and open balls.
+* {forward}`TauCeti.LeftFueterOn.hasFPowerSeriesOnBall_affine`,
+  {forward}`TauCeti.RightFueterOn.hasFPowerSeriesOnBall_affine`: the same expansions on positively
+  oriented affine parallelepipeds whose boundary faces stay at Euclidean distance $`\delta` from the
+  centre.
+* {forward}`TauCeti.LeftFueterOn.analyticAt`, {forward}`TauCeti.RightFueterOn.analyticAt`,
+  {forward}`TauCeti.LeftFueterOn.analyticOnNhd`, {forward}`TauCeti.RightFueterOn.analyticOnNhd`:
+  real analyticity of left and right Fueter regular functions.
+* {forward}`TauCeti.LeftFueterOn.contDiffAt`, {forward}`TauCeti.RightFueterOn.contDiffAt`,
+  {forward}`TauCeti.LeftFueterOn.contDiffOn`, {forward}`TauCeti.RightFueterOn.contDiffOn`: $`C^n`
+  (including $`C^{\infty}` and $`C^{\omega}`) smoothness of left and right Fueter regular functions.
+* {forward}`TauCeti.LeftFueterOn.eqOn_of_isPreconnected_of_eqOn_open`,
+  {forward}`TauCeti.RightFueterOn.eqOn_of_isPreconnected_of_eqOn_open`,
+  {forward}`TauCeti.LeftFueterOn.eqOn_of_preconnected_of_eventuallyEq`,
+  {forward}`TauCeti.RightFueterOn.eqOn_of_preconnected_of_eventuallyEq`,
+  {forward}`TauCeti.LeftFueterOn.eqOn_zero_of_isPreconnected_of_forall_iteratedFDeriv_eq_zero`,
+  {forward}`TauCeti.RightFueterOn.eqOn_zero_of_isPreconnected_of_forall_iteratedFDeriv_eq_zero`,
+  {forward}`TauCeti.LeftFueterOn.eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq`,
+  {forward}`TauCeti.RightFueterOn.eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq`: uniqueness
+  principles for left and right Fueter regular functions on preconnected open sets.
+* {forward}`TauCeti.exists_leftFueterOn_and_rightFueterOn_univ_eqOn_zero_accPt`: a nonzero globally
+  left and right Fueter regular function vanishing on a nonempty set of accumulation points.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Theorem 9 and the following remark.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
 -/
 
 public section
@@ -138,10 +160,10 @@ private theorem integrableOn_boxFaces_of_continuousOn {a b : Fin 4 → ℝ} (hab
       fun z hz ↦ mem_image_of_mem dq (Fin.insertNth_mem_Icc.mpr ⟨⟨hca, hcb⟩, hz⟩)).integrableOn_Icc
   exact ⟨hface le_rfl (hab i), hface (hab i) le_rfl⟩
 
-/-- On a strictly smaller closed cube `dq '' Icc (x₀ - r) (x₀ + r)` (`0 < r < δ`) inside an open
-box of left Fueter regularity, `left_cauchyFueter_box` identifies `f` with a constant multiple of
-the box boundary potential, yielding the canonical Taylor series on
-`eball (dq x₀) ((√2 - 1) * r)`. -/
+/-- On a strictly smaller closed cube {forward_lean}`dq '' Icc (x₀ - r) (x₀ + r)`
+($`0 < r < \delta`) inside an open box of left Fueter regularity, {name}`left_cauchyFueter_box`
+identifies {lean}`f` with a constant multiple of the box boundary potential, yielding the canonical
+Taylor series on $`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1) \cdot r)`. -/
 private theorem LeftFueterOn.hasFPowerSeriesOnBall_of_box_of_lt
     {a b x₀ : Fin 4 → ℝ} {f : ℍ → ℍ} {δ r : ℝ}
     (hf : LeftFueterOn f (dq '' pi univ (fun i ↦ Ioo (a i) (b i))))
@@ -190,11 +212,11 @@ private theorem LeftFueterOn.hasFPowerSeriesOnBall_of_box_of_lt
 
 /-! ### Quantitative power-series expansions of Fueter regular functions -/
 
-/-- If `f` is pointwise left Fueter regular on the open coordinate box
-`dq '' pi univ (fun i ↦ Ioo (a i) (b i))` and `x₀` lies at coordinate distance at least `δ > 0`
-from every face, then its canonical Taylor series
-`n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f (dq x₀)` represents `f` on
-`eball (dq x₀) ((√2 - 1) * δ)`. -/
+/-- If {lean}`f` is pointwise left Fueter regular on the open coordinate box
+{lean}`dq '' pi univ (fun i ↦ Ioo (a i) (b i))` and {lean}`x₀` lies at coordinate distance at least
+$`\delta > 0` from every face, then its canonical Taylor series
+$`n \mapsto (n!)^{-1} \cdot \operatorname{iteratedFDeriv}(\mathbb{R}, n, f, \operatorname{dq}(x_0))`
+represents {lean}`f` on $`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1) \cdot \delta)`. -/
 theorem LeftFueterOn.hasFPowerSeriesOnBall_of_box
     {a b x₀ : Fin 4 → ℝ} {f : ℍ → ℍ} {δ : ℝ}
     (hf : LeftFueterOn f (dq '' pi univ (fun i ↦ Ioo (a i) (b i))))
@@ -211,11 +233,11 @@ theorem LeftFueterOn.hasFPowerSeriesOnBall_of_box
   simpa [mul_div_cancel₀ _ hc₀.ne'] using
     hf.hasFPowerSeriesOnBall_of_box_of_lt hδ (div_pos hr' hc₀) ht
 
-/-- If `f` is pointwise right Fueter regular on the open coordinate box
-`dq '' pi univ (fun i ↦ Ioo (a i) (b i))` and `x₀` lies at coordinate distance at least `δ > 0`
-from every face, then its canonical Taylor series
-`n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f (dq x₀)` represents `f` on
-`eball (dq x₀) ((√2 - 1) * δ)`. -/
+/-- If {lean}`f` is pointwise right Fueter regular on the open coordinate box
+{lean}`dq '' pi univ (fun i ↦ Ioo (a i) (b i))` and {lean}`x₀` lies at coordinate distance at least
+$`\delta > 0` from every face, then its canonical Taylor series
+$`n \mapsto (n!)^{-1} \cdot \operatorname{iteratedFDeriv}(\mathbb{R}, n, f, \operatorname{dq}(x_0))`
+represents {lean}`f` on $`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1) \cdot \delta)`. -/
 theorem RightFueterOn.hasFPowerSeriesOnBall_of_box
     {a b x₀ : Fin 4 → ℝ} {f : ℍ → ℍ} {δ : ℝ}
     (hf : RightFueterOn f (dq '' pi univ (fun i ↦ Ioo (a i) (b i))))
@@ -238,9 +260,9 @@ theorem RightFueterOn.hasFPowerSeriesOnBall_of_box
   rw [← star_dq x₀] at h
   exact hasFPowerSeriesOnBall_iteratedFDeriv_of_star_star h
 
-/-- If `f` is pointwise left Fueter regular on `ball q₀ R` (`R > 0`), then its canonical Taylor
-series `n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f q₀` represents `f` on
-`eball q₀ ((√2 - 1) * (R / 2))`. -/
+/-- If {lean}`f` is pointwise left Fueter regular on {lean}`ball q₀ R` ($`R > 0`), then its
+canonical Taylor series {lean}`fun n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f q₀` represents {lean}`f`
+on $`\operatorname{eball}(q_0, (\sqrt{2} - 1) \cdot (R / 2))`. -/
 theorem LeftFueterOn.hasFPowerSeriesOnBall_of_ball
     {f : ℍ → ℍ} {q₀ : ℍ} {R : ℝ} (hf : LeftFueterOn f (ball q₀ R)) (hR : 0 < R) :
     HasFPowerSeriesOnBall f (fun n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f q₀)
@@ -263,9 +285,9 @@ theorem LeftFueterOn.hasFPowerSeriesOnBall_of_ball
   exact (hf.mono hsub_open).hasFPowerSeriesOnBall_of_box (half_pos hR)
     (fun i ↦ ⟨by simp [a], by simp [b]⟩)
 
-/-- If `f` is pointwise right Fueter regular on `ball q₀ R` (`R > 0`), then its canonical Taylor
-series `n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f q₀` represents `f` on
-`eball q₀ ((√2 - 1) * (R / 2))`. -/
+/-- If {lean}`f` is pointwise right Fueter regular on {lean}`ball q₀ R` ($`R > 0`), then its
+canonical Taylor series {lean}`fun n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f q₀` represents {lean}`f`
+on $`\operatorname{eball}(q_0, (\sqrt{2} - 1) \cdot (R / 2))`. -/
 theorem RightFueterOn.hasFPowerSeriesOnBall_of_ball
     {f : ℍ → ℍ} {q₀ : ℍ} {R : ℝ} (hf : RightFueterOn f (ball q₀ R)) (hR : 0 < R) :
     HasFPowerSeriesOnBall f (fun n ↦ (n ! : ℝ)⁻¹ • iteratedFDeriv ℝ n f q₀)
@@ -278,10 +300,11 @@ theorem RightFueterOn.hasFPowerSeriesOnBall_of_ball
 
 /-! ### Private helpers for affine parallelepipeds -/
 
-/-- If `u₀` lies in the open box `∏ i, Ioo (a i) (b i)` and every facet image under
-`v ↦ dq (p + M v)` sits at distance at least `δ` from `dq (p + M u₀)`, then any `u` with
-`‖dq (p + M u) - dq (p + M u₀)‖ < δ` also lies in `∏ i, Ioo (a i) (b i)` (otherwise the segment
-`[u₀, u]` meets a facet at distance `t * ‖dq (p + M u) - dq (p + M u₀)‖ < δ`). -/
+/-- If {lean}`u₀` lies in the open box {lean}`∏ i, Ioo (a i) (b i)` and every facet image under
+{lean}`fun v ↦ dq (p + M v)` sits at distance at least {lean}`δ` from {lean}`dq (p + M u₀)`, then
+any {lean}`u` with {lean}`‖dq (p + M u) - dq (p + M u₀)‖ < δ` also lies in
+{lean}`∏ i, Ioo (a i) (b i)` (otherwise the segment $`[u_0, u]` meets a facet at distance
+$`t \cdot \|\operatorname{dq}(p + M(u)) - \operatorname{dq}(p + M(u_0))\| < \delta`). -/
 private theorem mem_pi_Ioo_of_norm_dq_sub_lt {a b p u₀ u : Fin 4 → ℝ}
     (M : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ)
     (ha : ∀ i, a i < u₀ i) (hb : ∀ i, u₀ i < b i)
@@ -330,8 +353,9 @@ private theorem mem_pi_Ioo_of_norm_dq_sub_lt {a b p u₀ u : Fin 4 → ℝ}
     (mul_le_mul_of_nonneg_right ht.2 (norm_nonneg _)).trans_lt (by simpa using hu_lt)
   exact not_lt_of_ge hle hlt
 
-/-- Power-series expansion on `eball q₀ ((√2 - 1) δ)` of a single compact `Icc` face Cauchy–Fueter
-potential paired through `F` (left or right multiplication). -/
+/-- Power-series expansion on $`\operatorname{eball}(q_0, (\sqrt{2} - 1)(\delta))` of a single
+compact {name}`Icc` face Cauchy–Fueter potential paired through {lean}`F` (left or right
+multiplication). -/
 private theorem exists_hasFPowerSeriesOnBall_setIntegral_Icc
     {a b : Fin 3 → ℝ} {γ g : (Fin 3 → ℝ) → ℍ} {F : ℍ → ℍ → ℍ} {q₀ : ℍ} {δ : ℝ}
     (hF : ∀ (γ' : C(Icc a b, ℍ)) (_ : ∀ z, γ' z ≠ q₀) (_ : ∀ z, δ ≤ ‖γ' z - q₀‖)
@@ -354,9 +378,9 @@ private theorem exists_hasFPowerSeriesOnBall_setIntegral_Icc
   exact ⟨P, hP.congr fun q _ ↦
     integral_subtype_comap measurableSet_Icc fun u ↦ F (cauchyFueterKernel (γ u) q) (g u)⟩
 
-/-- If `f` agrees on `eball q₀ ((√2 - 1) δ)` (`δ > 0`) with `(1 / (2π²))` times a finite sum of
-upper-minus-lower compact `Icc` Cauchy–Fueter face potentials, then `f` admits its canonical
-symmetric Taylor series on that ball. -/
+/-- If {lean}`f` agrees on $`\operatorname{eball}(q_0, (\sqrt{2} - 1)(\delta))` ($`\delta > 0`) with
+$`(1 / (2\pi^2))` times a finite sum of upper-minus-lower compact {name}`Icc` Cauchy–Fueter face
+potentials, then {lean}`f` admits its canonical symmetric Taylor series on that ball. -/
 private theorem hasFPowerSeriesOnBall_of_eq_smul_sum_sub_Icc
     {ι : Type*} [Fintype ι] {lo hi : ι → Fin 3 → ℝ}
     {γ₁ γ₀ g₁ g₀ : ι → (Fin 3 → ℝ) → ℍ} {F : ℍ → ℍ → ℍ} {f : ℍ → ℍ} {q₀ : ℍ} {δ : ℝ}
@@ -390,8 +414,8 @@ private theorem hasFPowerSeriesOnBall_of_eq_smul_sum_sub_Icc
   exact ((hsum.const_smul (c := (1 / (2 * Real.pi ^ 2) : ℝ))).congr fun q hq ↦ by
     simpa [Pi.smul_apply, Pi.sub_apply] using (heq q hq).symm).inv_factorial_smul_iteratedFDeriv
 
-/-- Any quaternion `q ∈ eball (dq x₀) ((√2 - 1) δ)` (`δ > 0`) is of the form `dq x` with
-`‖dq x - dq x₀‖ < δ`. -/
+/-- Any quaternion $`q \in \operatorname{eball}(dq(x_0), (\sqrt{2} - 1)(\delta))` ($`\delta > 0`) is
+of the form {forward_lean}`dq x` with $`\|dq x - dq x_0\| < \delta`. -/
 private theorem exists_dq_eq_and_norm_sub_lt_of_mem_eball {x₀ : Fin 4 → ℝ} {q : ℍ} {δ : ℝ}
     (hδ₀ : 0 < δ)
     (hq : q ∈ Metric.eball (dq x₀) (ENNReal.ofReal ((Real.sqrt 2 - 1) * δ))) :
@@ -407,9 +431,10 @@ private theorem exists_dq_eq_and_norm_sub_lt_of_mem_eball {x₀ : Fin 4 → ℝ}
 
 /-! ### Quantitative power-series expansions on affine parallelepipeds -/
 
-/-- Quantitative Taylor power-series expansion on `eball (dq x₀) ((√2 - 1) δ)` of a function
-continuous on a positively oriented affine parallelepiped and left Fueter regular on its interior,
-whose eight boundary faces all lie at Euclidean distance at least `δ > 0` from `dq x₀`. -/
+/-- Quantitative Taylor power-series expansion on
+$`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1)(\delta))` of a function continuous on a positively
+oriented affine parallelepiped and left Fueter regular on its interior, whose eight boundary faces
+all lie at Euclidean distance at least $`\delta > 0` from {lean}`dq x₀`. -/
 theorem LeftFueterOn.hasFPowerSeriesOnBall_affine
     {L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)} {p x₀ : Fin 4 → ℝ}
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
@@ -444,9 +469,9 @@ theorem LeftFueterOn.hasFPowerSeriesOnBall_affine
   simp only [ContinuousLinearMap.rawAffineBoundary_eq, ContinuousLinearMap.mulLeftRight_apply,
     mul_assoc, ContinuousLinearEquiv.coe_coe]
 
-/-- Quantitative Taylor power-series expansion on `eball (dq x₀) ((√2 - 1) δ)` of a function
-continuous on a positively oriented affine parallelepiped and right Fueter regular on its
-interior. -/
+/-- Quantitative Taylor power-series expansion on
+$`\operatorname{eball}(dq(x_0), (\sqrt{2} - 1)(\delta))` of a function continuous on a positively
+oriented affine parallelepiped and right Fueter regular on its interior. -/
 theorem RightFueterOn.hasFPowerSeriesOnBall_affine
     {L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)} {p x₀ : Fin 4 → ℝ}
     (hL : 0 < LinearMap.det (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ))
@@ -488,7 +513,7 @@ namespace LeftFueterOn
 
 variable {f g : ℍ → ℍ} {s : Set ℍ} {q : ℍ}
 
-/-- A function left Fueter regular on a neighbourhood of `q` is real analytic at `q`. -/
+/-- A function left Fueter regular on a neighbourhood of {lean}`q` is real analytic at {lean}`q`. -/
 theorem analyticAt (hf : LeftFueterOn f s) (hs : s ∈ 𝓝 q) : AnalyticAt ℝ f q := by
   obtain ⟨R, hR, hball⟩ := Metric.nhds_basis_ball.mem_iff.mp hs
   exact ((hf.mono hball).hasFPowerSeriesOnBall_of_ball hR).analyticAt
@@ -497,20 +522,21 @@ theorem analyticAt (hf : LeftFueterOn f s) (hs : s ∈ 𝓝 q) : AnalyticAt ℝ 
 theorem analyticOnNhd (hf : LeftFueterOn f s) (hs : IsOpen s) : AnalyticOnNhd ℝ f s :=
   fun _ hq ↦ hf.analyticAt (hs.mem_nhds hq)
 
-/-- A function left Fueter regular on a neighbourhood of `q` is `C^n` at `q` for every `n`,
-including `n = ∞` and `n = ω`. -/
+/-- A function left Fueter regular on a neighbourhood of {lean}`q` is $`C^n` at {lean}`q` for every
+{lean}`n`, including $`n = \infty` and $`n = \omega`. -/
 theorem contDiffAt (hf : LeftFueterOn f s) (hs : s ∈ 𝓝 q) {n : ℕ∞ω} : ContDiffAt ℝ n f q :=
   (hf.analyticAt hs).contDiffAt
 
-/-- A function left Fueter regular on an open set is `C^n` there for every `n`, including `n = ∞`
-and `n = ω`. -/
+/-- A function left Fueter regular on an open set is $`C^n` there for every {lean}`n`, including
+$`n = \infty` and $`n = \omega`. -/
 theorem contDiffOn (hf : LeftFueterOn f s) (hs : IsOpen s) {n : ℕ∞ω} : ContDiffOn ℝ n f s :=
   (hf.analyticOnNhd hs).contDiffOn_of_completeSpace
 
 /-! ### Uniqueness principle for left Fueter regular functions -/
 
-/-- **Uniqueness principle (open-subset form).** Two left Fueter regular functions on a preconnected
-open set `s` that agree on `s ∩ t` for an open set `t` meeting `s` agree throughout `s`. -/
+/-- *Uniqueness principle (open-subset form).* Two left Fueter regular functions on a preconnected
+open set {lean}`s` that agree on $`s \cap t` for an open set {lean}`t` meeting {lean}`s` agree
+throughout {lean}`s`. -/
 theorem eqOn_of_isPreconnected_of_eqOn_open
     (hf : LeftFueterOn f s) (hg : LeftFueterOn g s) (hs : IsOpen s) (hc : IsPreconnected s)
     {t : Set ℍ} (ht : IsOpen t) (hne : (s ∩ t).Nonempty) (hfg : EqOn f g (s ∩ t)) :
@@ -519,15 +545,16 @@ theorem eqOn_of_isPreconnected_of_eqOn_open
   exact (hf.analyticOnNhd hs).eqOn_of_preconnected_of_eventuallyEq (hg.analyticOnNhd hs) hc
     hqs (hfg.eventuallyEq_of_mem ((hs.inter ht).mem_nhds ⟨hqs, hqt⟩))
 
-/-- If a left Fueter regular function on a preconnected open set `s` has all iterated real Fréchet
-derivatives equal to `0` at one point of `s`, then it vanishes throughout `s`. -/
+/-- If a left Fueter regular function on a preconnected open set {lean}`s` has all iterated real
+Fréchet derivatives equal to $`0` at one point of {lean}`s`, then it vanishes throughout {lean}`s`.
+-/
 theorem eqOn_zero_of_isPreconnected_of_forall_iteratedFDeriv_eq_zero
     (hf : LeftFueterOn f s) (hs : IsOpen s) (hc : IsPreconnected s)
     {q₀ : ℍ} (hq₀ : q₀ ∈ s) (hfq₀ : ∀ n : ℕ, iteratedFDeriv ℝ n f q₀ = 0) : EqOn f 0 s :=
   (hf.analyticOnNhd hs).eqOn_zero_of_preconnected_of_forall_iteratedFDeriv_eq_zero hc hq₀ hfq₀
 
-/-- Two left Fueter regular functions on a preconnected open set `s` whose iterated real Fréchet
-derivatives all agree at one point of `s` agree throughout `s`. -/
+/-- Two left Fueter regular functions on a preconnected open set {lean}`s` whose iterated real
+Fréchet derivatives all agree at one point of {lean}`s` agree throughout {lean}`s`. -/
 theorem eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq
     (hf : LeftFueterOn f s) (hg : LeftFueterOn g s) (hs : IsOpen s) (hc : IsPreconnected s)
     {q₀ : ℍ} (hq₀ : q₀ ∈ s) (hfg : ∀ n : ℕ, iteratedFDeriv ℝ n f q₀ = iteratedFDeriv ℝ n g q₀) :
@@ -535,7 +562,7 @@ theorem eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq
   (hf.analyticOnNhd hs).eqOn_of_preconnected_of_forall_iteratedFDeriv_eq
     (hg.analyticOnNhd hs) hc hq₀ hfg
 
-/-- **Identity principle for left Fueter regular functions.** Two functions left Fueter
+/-- *Identity principle for left Fueter regular functions.* Two functions left Fueter
 regular on a connected open set that agree near one of its points agree on the whole set. -/
 theorem eqOn_of_preconnected_of_eventuallyEq (hf : LeftFueterOn f s) (hg : LeftFueterOn g s)
     (hs : IsOpen s) (hc : IsPreconnected s) {q₀ : ℍ} (h₀ : q₀ ∈ s) (hfg : f =ᶠ[𝓝 q₀] g) :
@@ -548,7 +575,8 @@ namespace RightFueterOn
 
 variable {f g : ℍ → ℍ} {s : Set ℍ} {q : ℍ}
 
-/-- A function right Fueter regular on a neighbourhood of `q` is real analytic at `q`. -/
+/-- A function right Fueter regular on a neighbourhood of {lean}`q` is real analytic at {lean}`q`.
+-/
 theorem analyticAt (hf : RightFueterOn f s) (hs : s ∈ 𝓝 q) : AnalyticAt ℝ f q := by
   obtain ⟨R, hR, hball⟩ := Metric.nhds_basis_ball.mem_iff.mp hs
   exact ((hf.mono hball).hasFPowerSeriesOnBall_of_ball hR).analyticAt
@@ -557,21 +585,21 @@ theorem analyticAt (hf : RightFueterOn f s) (hs : s ∈ 𝓝 q) : AnalyticAt ℝ
 theorem analyticOnNhd (hf : RightFueterOn f s) (hs : IsOpen s) : AnalyticOnNhd ℝ f s :=
   fun _ hq ↦ hf.analyticAt (hs.mem_nhds hq)
 
-/-- A function right Fueter regular on a neighbourhood of `q` is `C^n` at `q` for every `n`,
-including `n = ∞` and `n = ω`. -/
+/-- A function right Fueter regular on a neighbourhood of {lean}`q` is $`C^n` at {lean}`q` for every
+{lean}`n`, including $`n = \infty` and $`n = \omega`. -/
 theorem contDiffAt (hf : RightFueterOn f s) (hs : s ∈ 𝓝 q) {n : ℕ∞ω} : ContDiffAt ℝ n f q :=
   (hf.analyticAt hs).contDiffAt
 
-/-- A function right Fueter regular on an open set is `C^n` there for every `n`, including `n = ∞`
-and `n = ω`. -/
+/-- A function right Fueter regular on an open set is $`C^n` there for every {lean}`n`, including
+$`n = \infty` and $`n = \omega`. -/
 theorem contDiffOn (hf : RightFueterOn f s) (hs : IsOpen s) {n : ℕ∞ω} : ContDiffOn ℝ n f s :=
   (hf.analyticOnNhd hs).contDiffOn_of_completeSpace
 
 /-! ### Uniqueness principle for right Fueter regular functions -/
 
-/-- **Uniqueness principle (open-subset form).** Two right Fueter regular functions on a
-preconnected open set `s` that agree on `s ∩ t` for an open set `t` meeting `s` agree throughout
-`s`. -/
+/-- *Uniqueness principle (open-subset form).* Two right Fueter regular functions on a preconnected
+open set {lean}`s` that agree on $`s \cap t` for an open set {lean}`t` meeting {lean}`s` agree
+throughout {lean}`s`. -/
 theorem eqOn_of_isPreconnected_of_eqOn_open
     (hf : RightFueterOn f s) (hg : RightFueterOn g s) (hs : IsOpen s) (hc : IsPreconnected s)
     {t : Set ℍ} (ht : IsOpen t) (hne : (s ∩ t).Nonempty) (hfg : EqOn f g (s ∩ t)) :
@@ -580,15 +608,16 @@ theorem eqOn_of_isPreconnected_of_eqOn_open
   exact (hf.analyticOnNhd hs).eqOn_of_preconnected_of_eventuallyEq (hg.analyticOnNhd hs) hc
     hqs (hfg.eventuallyEq_of_mem ((hs.inter ht).mem_nhds ⟨hqs, hqt⟩))
 
-/-- If a right Fueter regular function on a preconnected open set `s` has all iterated real Fréchet
-derivatives equal to `0` at one point of `s`, then it vanishes throughout `s`. -/
+/-- If a right Fueter regular function on a preconnected open set {lean}`s` has all iterated real
+Fréchet derivatives equal to $`0` at one point of {lean}`s`, then it vanishes throughout {lean}`s`.
+-/
 theorem eqOn_zero_of_isPreconnected_of_forall_iteratedFDeriv_eq_zero
     (hf : RightFueterOn f s) (hs : IsOpen s) (hc : IsPreconnected s)
     {q₀ : ℍ} (hq₀ : q₀ ∈ s) (hfq₀ : ∀ n : ℕ, iteratedFDeriv ℝ n f q₀ = 0) : EqOn f 0 s :=
   (hf.analyticOnNhd hs).eqOn_zero_of_preconnected_of_forall_iteratedFDeriv_eq_zero hc hq₀ hfq₀
 
-/-- Two right Fueter regular functions on a preconnected open set `s` whose iterated real Fréchet
-derivatives all agree at one point of `s` agree throughout `s`. -/
+/-- Two right Fueter regular functions on a preconnected open set {lean}`s` whose iterated real
+Fréchet derivatives all agree at one point of {lean}`s` agree throughout {lean}`s`. -/
 theorem eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq
     (hf : RightFueterOn f s) (hg : RightFueterOn g s) (hs : IsOpen s) (hc : IsPreconnected s)
     {q₀ : ℍ} (hq₀ : q₀ ∈ s) (hfg : ∀ n : ℕ, iteratedFDeriv ℝ n f q₀ = iteratedFDeriv ℝ n g q₀) :
@@ -596,7 +625,7 @@ theorem eqOn_of_isPreconnected_of_forall_iteratedFDeriv_eq
   (hf.analyticOnNhd hs).eqOn_of_preconnected_of_forall_iteratedFDeriv_eq
     (hg.analyticOnNhd hs) hc hq₀ hfg
 
-/-- **Identity principle for right Fueter regular functions.** Two functions right Fueter
+/-- *Identity principle for right Fueter regular functions.* Two functions right Fueter
 regular on a connected open set that agree near one of its points agree on the whole set. -/
 theorem eqOn_of_preconnected_of_eventuallyEq (hf : RightFueterOn f s) (hg : RightFueterOn g s)
     (hs : IsOpen s) (hc : IsPreconnected s) {q₀ : ℍ} (h₀ : q₀ ∈ s) (hfg : f =ᶠ[𝓝 q₀] g) :
@@ -605,10 +634,11 @@ theorem eqOn_of_preconnected_of_eventuallyEq (hf : RightFueterOn f s) (hg : Righ
 
 end RightFueterOn
 
-/-- Unlike one-variable holomorphic functions, a Fueter regular function on all of `ℍ` is not
-determined by vanishing on a nonempty set whose every point is an accumulation point of that set:
-there exist a nonzero globally left- and right-regular function `f` and such a zero set `Z`.
-(The proof witnesses this with `q ↦ t + i x` on `{q | q.re = 0 ∧ q.imI = 0}`.) -/
+/-- Unlike one-variable holomorphic functions, a Fueter regular function on all of $`\mathbb{H}` is
+not determined by vanishing on a nonempty set whose every point is an accumulation point of that
+set: there exist a nonzero globally left- and right-regular function $`f` and such a zero set $`Z`.
+(The proof witnesses this with $`q \mapsto t + i x` on
+{lean}`{q : Quaternion ℝ | q.re = 0 ∧ q.imI = 0}`.) -/
 theorem exists_leftFueterOn_and_rightFueterOn_univ_eqOn_zero_accPt :
     ∃ (f : ℍ → ℍ) (Z : Set ℍ),
       LeftFueterOn f univ ∧ RightFueterOn f univ ∧ Z.Nonempty ∧

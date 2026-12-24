@@ -13,84 +13,98 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Besov
 public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 public import TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.Basic
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder embeddings of Bessel-potential spaces
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` and `1 ≤ p ≤ ∞`. If
-`k : ℕ` and `0 < α < 1` satisfy `k + α ≤ s - n / p`, then every element of Mathlib's
-Bessel-potential space `H^{s,p}(E, F)` is a bounded `C^k` function whose derivatives through
-order `k` are bounded and whose `k`-th derivative is globally `α`-Hölder:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` and
+$`1 \le p \le \infty`. If $`k : \mathbb{N}` and $`0 < \alpha < 1` satisfy
+$`k + \alpha \le s - n / p`, then every element of Mathlib's Bessel-potential space $`H^{s,p}(E, F)`
+is a bounded $`C^k` function whose derivatives through order $`k` are bounded and whose $`k`-th
+derivative is globally $`\alpha`-Hölder:
 
-`H^{s,p}(E, F) ⊆ C_b^{k,α}(E, F)`, with `‖u‖_{C^{k,α}} ≤ C ‖u‖_{H^{s,p}}`
+$`H^{s,p}(E, F) \subseteq C_b^{k,\alpha}(E, F)`, with $`\|u\|_{C^{k,\alpha}} \le C \|u\|_{H^{s,p}}`
 
-(`BesselPotentialSpace.toCkHolderSpace`). This is the Sobolev–Morrey embedding into Hölder
+({forward}`BesselPotentialSpace.toCkHolderSpace`). This is the Sobolev–Morrey embedding into Hölder
 spaces. The hypothesis is an inequality, so it contains both classical cases:
 
-* if `s - n / p = k + α` with `0 < α < 1`, the embedding into `C^{k,α}`;
-* if `s - n / p = k + 1` is an integer, the embedding into `C^{k,β}` for every `0 < β < 1`.
-  At an integer margin the Lipschitz endpoint `β = 1` is not claimed, and it fails in general.
+* if $`s - n / p = k + \alpha` with $`0 < \alpha < 1`, the embedding into $`C^{k,\alpha}`;
+* if $`s - n / p = k + 1` is an integer, the embedding into $`C^{k,\beta}` for every
+  $`0 < \beta < 1`. At an integer margin the Lipschitz endpoint $`\beta = 1` is not claimed, and it
+  fails in general.
 
-For `1 < p < ∞` and a natural order `m`, the weak-derivative Sobolev space `W^{m,p}(E)` has the
-same elements as `H^{m,p}(E)` (Calderón's theorem, `TauCeti.Wkp.toBesselPotentialSpace`), so the
-continuous representative of a real `W^{m,p}` function lies in `C_b^{k,α}(E, ℝ)` whenever
-`k + α ≤ m - n / p` (`TauCeti.Wkp.toCkHolderSpace`). For instance `W^{2,2}(ℝ³) ⊆ C^{0,1/2}` and
-`W^{2,2}(ℝ²) ⊆ C^{0,β}` for every `β < 1`. For `m = 1` and `k = 0` this is the exponent
-`α = 1 - n / p` of Morrey's embedding `TauCeti.W1p.morreyEmbedding`, which is proved from Morrey's
-inequality; on bounded Lipschitz domains the higher-order statements are
-`TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain` and
-`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`.
+For $`1 < p < \infty` and a natural order $`m`, the weak-derivative Sobolev space $`W^{m,p}(E)` has
+the same elements as $`H^{m,p}(E)` (Calderón's theorem, {name}`TauCeti.Wkp.toBesselPotentialSpace`),
+so the continuous representative of a real $`W^{m,p}` function lies in
+$`C_b^{k,\alpha}(E, \mathbb{R})` whenever $`k + \alpha \le m - n / p`
+({forward}`TauCeti.Wkp.toCkHolderSpace`). For instance $`W^{2,2}(\mathbb{R}^3) \subseteq C^{0,1/2}`
+and $`W^{2,2}(\mathbb{R}^2) \subseteq C^{0,\beta}` for every $`\beta < 1`. For $`m = 1` and $`k = 0`
+this is the exponent $`\alpha = 1 - n / p` of Morrey's embedding
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.HolderEmbedding")}`TauCeti.W1p.morreyEmbedding`, which
+is proved from Morrey's inequality; on bounded Lipschitz domains the higher-order statements are
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Morrey")}`TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain`
+and
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.ContDiff")}`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`.
 
 At order zero the embedding is compact on compact sets, at a strict Hölder margin: for a compact
-`K ⊆ E`, a finite-dimensional `F` and `0 < α < 1` with `α < s - n / p`, restricting the continuous
-representative to `K` is a compact operator `H^{s,p}(E, F) → C^{0,α}(K, F)`
-(`BesselPotentialSpace.isCompactOperator_restrictHolderSpace`).
+$`K \subseteq E`, a finite-dimensional $`F` and $`0 < \alpha < 1` with $`\alpha < s - n / p`,
+restricting the continuous representative to $`K` is a compact operator
+$`H^{s,p}(E, F) \to C^{0,\alpha}(K, F)`
+({forward}`BesselPotentialSpace.isCompactOperator_restrictHolderSpace`).
 
 ## The argument
 
 The embedding is a composition of three continuous inclusions, each of which keeps the
 underlying tempered distribution:
 
-* `H^{s,p} ⊆ B^s_{p,∞}`, comparing Bessel-potential and Besov spaces
-  (`BesselPotentialSpace.toBesovSpace`);
-* the Bernstein embedding `B^s_{p,∞} ⊆ B^{s - n/p}_{∞,∞}`
-  (`TauCeti.BesovSpace.inclusionOfExponentLE`), followed by the monotonicity
-  `B^{s - n/p}_{∞,∞} ⊆ B^{k+α}_{∞,∞}` of the Besov scale in the smoothness;
-* the identification `B^{k+α}_{∞,∞} ⊆ C_b^{k,α}` of the Hölder–Zygmund space of non-integer order
-  with the classical Hölder space (`TauCeti.BesovSpace.toCkHolderSpace`).
+* $`H^{s,p} \subseteq B^s_{p,\infty}`, comparing Bessel-potential and Besov spaces
+  ({name}`BesselPotentialSpace.toBesovSpace`);
+* the Bernstein embedding $`B^s_{p,\infty} \subseteq B^{s - n/p}_{\infty,\infty}`
+  ({name}`TauCeti.BesovSpace.inclusionOfExponentLE`), followed by the monotonicity
+  $`B^{s - n/p}_{\infty,\infty} \subseteq B^{k+\alpha}_{\infty,\infty}` of the Besov scale in the
+  smoothness;
+* the identification $`B^{k+\alpha}_{\infty,\infty} \subseteq C_b^{k,\alpha}` of the Hölder–Zygmund
+  space of non-integer order with the classical Hölder space
+  ({name}`TauCeti.BesovSpace.toCkHolderSpace`).
 
-All three use one fixed Littlewood–Paley partition; the resulting map does not depend on it,
-since it sends `u` to the unique bounded continuous function representing `u`
-(`BesselPotentialSpace.toCkHolderSpace_eq_iff`). Compactness then follows from the compactness of
-the inclusion `C^{0,α'}(K) → C^{0,α}(K)` for `α < α'` on a compact set
-(`TauCeti.HolderSpace.isCompactOperator_inclusionL`), with `α'` chosen in the strict margin.
+All three use one fixed Littlewood–Paley partition; the resulting map does not depend on it, since
+it sends $`u` to the unique bounded continuous function representing $`u`
+({forward}`BesselPotentialSpace.toCkHolderSpace_eq_iff`). Compactness then follows from the
+compactness of the inclusion $`C^{0,\alpha'}(K) \to C^{0,\alpha}(K)` for $`\alpha < \alpha'` on a
+compact set ({name}`TauCeti.HolderSpace.isCompactOperator_inclusionL`), with $`\alpha'` chosen in
+the strict margin.
 
 ## Main declarations
 
-* `BesselPotentialSpace.toCkHolderSpace`: the embedding `H^{s,p}(E, F) → C_b^{k,α}(E, F)` for
-  `k + α ≤ s - n / p`, characterised by `BesselPotentialSpace.toLpTop_toCkHolderSpace` and
-  `BesselPotentialSpace.toCkHolderSpace_eq_iff`.
-* `BesselPotentialSpace.toCkHolderSpace_apply_congr`: the representative does not depend on
-  `k` and `α`.
-* `BesselPotentialSpace.coeFn_inclusionLp_ae_eq_toCkHolderSpace`: the representative is almost
-  everywhere equal to the `Lᵖ` function of `u`.
-* `BesselPotentialSpace.exists_forall_ae_norm_inclusionLp_le`: the bound `‖u‖_∞ ≤ C ‖u‖_{H^{s,p}}`
-  for `s > n / p`.
-* `TemperedDistribution.MemSobolev.exists_toLpTop_eq`: a tempered distribution in `H^{s,p}` is
-  given by a bounded `C^{k,α}` function.
-* `BesselPotentialSpace.restrictHolderSpace`,
-  `BesselPotentialSpace.isCompactOperator_restrictHolderSpace`: the restriction of the
-  representative to a compact set, compact into `C^{0,α}` at a strict margin.
-* `TauCeti.Wkp.toCkHolderSpace`: the embedding `W^{m,p}(E) → C_b^{k,α}(E, ℝ)` for `1 < p < ∞` and
-  `k + α ≤ m - n / p`, characterised by `TauCeti.Wkp.value_ae_eq_toCkHolderSpace` and
-  `TauCeti.Wkp.toCkHolderSpace_eq_iff`.
+* {forward}`BesselPotentialSpace.toCkHolderSpace`: the embedding
+  $`H^{s,p}(E, F) \to C_b^{k,\alpha}(E, F)` for $`k + \alpha \le s - n / p`, characterised by
+  {forward}`BesselPotentialSpace.toLpTop_toCkHolderSpace` and
+  {forward}`BesselPotentialSpace.toCkHolderSpace_eq_iff`.
+* {forward}`BesselPotentialSpace.toCkHolderSpace_apply_congr`: the representative does not depend on
+  $`k` and $`\alpha`.
+* {forward}`BesselPotentialSpace.coeFn_inclusionLp_ae_eq_toCkHolderSpace`: the representative is
+  almost everywhere equal to the $`L^p` function of $`u`.
+* {forward}`BesselPotentialSpace.exists_forall_ae_norm_inclusionLp_le`: the bound
+  $`\|u\|_\infty \le C \|u\|_{H^{s,p}}` for $`s > n / p`.
+* {forward}`TemperedDistribution.MemSobolev.exists_toLpTop_eq`: a tempered distribution in
+  $`H^{s,p}` is given by a bounded $`C^{k,\alpha}` function.
+* {forward}`BesselPotentialSpace.restrictHolderSpace`,
+  {forward}`BesselPotentialSpace.isCompactOperator_restrictHolderSpace`: the restriction of the
+  representative to a compact set, compact into $`C^{0,\alpha}` at a strict margin.
+* {forward}`TauCeti.Wkp.toCkHolderSpace`: the embedding
+  $`W^{m,p}(E) \to C_b^{k,\alpha}(E, \mathbb{R})` for $`1 < p < \infty` and
+  $`k + \alpha \le m - n / p`, characterised by {forward}`TauCeti.Wkp.value_ae_eq_toCkHolderSpace`
+  and {forward}`TauCeti.Wkp.toCkHolderSpace_eq_iff`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Theorem 6.5.1 (Sobolev and
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Theorem 6.5.1 (Sobolev and
   Besov embeddings by the Bernstein inequality).
-* H. Triebel, *Theory of Function Spaces*, Sections 2.7.1 and 2.5.7.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.12, Part II.
+* H. Triebel, _Theory of Function Spaces_, Sections 2.7.1 and 2.5.7.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.12, Part II.
 -/
 
 public section
@@ -108,8 +122,8 @@ namespace BesselPotentialSpace
 
 open TauCeti
 
-/-- The embedding `H^{s,p} ⊆ B^t_{∞,∞}` for `t ≤ s - n / p`, for the default Littlewood–Paley
-partition. -/
+/-- The embedding $`H^{s,p} \subseteq B^t_{\infty,\infty}` for $`t \le s - n / p`, for the default
+Littlewood–Paley partition. -/
 private def toZygmund {t : ℝ} (h : t ≤ s - finrank ℝ E / p.toReal) :
     H^{s, p}(E, F) →L[ℂ] BesovSpace F (default : ContDiffBump (0 : E)) t ∞ ∞ :=
   (BesovSpace.inclusion F default ∞ (h.trans_eq (by simp [div_eq_mul_inv])) le_rfl).comp
@@ -121,40 +135,41 @@ private theorem toDistr_toZygmund {t : ℝ} (h : t ≤ s - finrank ℝ E / p.toR
     BesovSpace.toDistr_inclusionOfExponentLE, toDistr_toBesovSpace]
 
 variable (F) in
-/-- **The Hölder embedding `H^{s,p} ⊆ C_b^{k,α}`.** For `0 < α < 1` and `k + α ≤ s - n / p`,
-where `n` is the dimension of `E`, an element of the Bessel-potential space `H^{s,p}(E, F)`, as
-the bounded `C^k` map with bounded derivatives through order `k` and `α`-Hölder `k`-th
-derivative representing it. -/
+/-- *The Hölder embedding $`H^{s,p} \subseteq C_b^{k,\alpha}`.* For $`0 < \alpha < 1` and
+$`k + \alpha \le s - n / p`, where $`n` is the dimension of {lean}`E`, an element of the
+Bessel-potential space $`H^{s,p}(E, F)`, as the bounded $`C^k` map with bounded derivatives through
+order {lean}`k` and {lean}`α`-Hölder {lean}`k`-th derivative representing it. -/
 def toCkHolderSpace (k : ℕ) (hα0 : 0 < α) (hα1 : α < 1)
     (h : k + α ≤ s - finrank ℝ E / p.toReal) : H^{s, p}(E, F) →L[ℝ] CkHolderSpace k α E F :=
   (BesovSpace.toCkHolderSpace F default k hα0 hα1).comp ((toZygmund h).restrictScalars ℝ)
 
 variable {hα0 : 0 < α} {hα1 : α < 1} {h : k + α ≤ s - finrank ℝ E / p.toReal}
 
-/-- The `C^{k,α}` map `toCkHolderSpace F k hα0 hα1 h u` represents `u`: its tempered
-distribution is that of `u`. -/
+/-- The $`C^{k,\alpha}` map {lean}`toCkHolderSpace F k hα0 hα1 h u` represents {lean}`u`: its
+tempered distribution is that of {lean}`u`. -/
 @[simp]
 theorem toLpTop_toCkHolderSpace (u : H^{s, p}(E, F)) :
     (toLpTop volume ℂ (toCkHolderSpace F k hα0 hα1 h u).toBoundedContinuousFunction :
       𝓢'(E, F)) = u.toDistr := by
   simp [toCkHolderSpace, toDistr_toZygmund]
 
-/-- `toCkHolderSpace F k hα0 hα1 h u` is the only `C^{k,α}` map representing `u`. -/
+/-- {lean}`toCkHolderSpace F k hα0 hα1 h u` is the only $`C^{k,\alpha}` map representing {lean}`u`.
+-/
 theorem toCkHolderSpace_eq_iff {u : H^{s, p}(E, F)} {f : CkHolderSpace k α E F} :
     toCkHolderSpace F k hα0 hα1 h u = f ↔
       (toLpTop volume ℂ f.toBoundedContinuousFunction : 𝓢'(E, F)) = u.toDistr := by
   rw [← toDistr_toZygmund h u]
   exact BesovSpace.toCkHolderSpace_eq_iff default k hα0 hα1
 
-/-- The Hölder embedding is injective: an element of `H^{s,p}` is determined by its continuous
+/-- The Hölder embedding is injective: an element of $`H^{s,p}` is determined by its continuous
 representative. -/
 theorem toCkHolderSpace_injective : Function.Injective (toCkHolderSpace F k hα0 hα1 h) :=
   fun u v huv ↦ ext <| by
     rw [← toLpTop_toCkHolderSpace (hα0 := hα0) (hα1 := hα1) (h := h) u, huv,
       toLpTop_toCkHolderSpace]
 
-/-- The continuous representative of `u ∈ H^{s,p}` does not depend on the order `k` and the
-exponent `α` of the Hölder space it is viewed in. -/
+/-- The continuous representative of $`u \in H^{s,p}` does not depend on the order {lean}`k` and the
+exponent {lean}`α` of the Hölder space it is viewed in. -/
 theorem toCkHolderSpace_apply_congr {k' : ℕ} {α' : ℝ≥0} {hα0' : 0 < α'} {hα1' : α' < 1}
     {h' : k' + α' ≤ s - finrank ℝ E / p.toReal} (u : H^{s, p}(E, F)) (x : E) :
     toCkHolderSpace F k hα0 hα1 h u x = toCkHolderSpace F k' hα0' hα1' h' u x := by
@@ -163,8 +178,9 @@ theorem toCkHolderSpace_apply_congr {k' : ℕ} {α' : ℝ≥0} {hα0' : 0 < α'}
     (a₂ := (toCkHolderSpace F k' hα0' hα1' h' u).toBoundedContinuousFunction) (by simp)
   simpa using DFunLike.congr_fun this x
 
-/-- For `0 ≤ s`, the `Lᵖ` function of `u ∈ H^{s,p}(E, F)` (`BesselPotentialSpace.inclusionLp`) is
-almost everywhere equal to its continuous representative `toCkHolderSpace F k hα0 hα1 h u`. -/
+/-- For $`0 \le s`, the $`L^p` function of $`u \in H^{s,p}(E, F)`
+({name}`BesselPotentialSpace.inclusionLp`) is almost everywhere equal to its continuous
+representative {lean}`toCkHolderSpace F k hα0 hα1 h u`. -/
 theorem coeFn_inclusionLp_ae_eq_toCkHolderSpace (hs : 0 ≤ s) (u : H^{s, p}(E, F)) :
     inclusionLp hs u =ᵐ[volume] toCkHolderSpace F k hα0 hα1 h u := by
   refine Lp.ae_eq_of_toTemperedDistribution_apply_eq _
@@ -173,9 +189,10 @@ theorem coeFn_inclusionLp_ae_eq_toCkHolderSpace (hs : 0 ≤ s) (u : H^{s, p}(E, 
     (h := h) u, BoundedContinuousFunction.toTemperedDistribution_toLpTop_apply,
     CkHolderSpace.coe_toBoundedContinuousFunction]
 
-/-- **`H^{s,p} ⊆ L^∞` for `s > n / p`.** For `0 ≤ s` and `s > n / p`, where `n` is the dimension
-of `E`, the `Lᵖ` function of `u ∈ H^{s,p}(E, F)` (`BesselPotentialSpace.inclusionLp`) is almost
-everywhere bounded by a constant times `‖u‖`. -/
+/-- *$`H^{s,p} \subseteq L^{\infty}` for $`s > n / p`.* For $`0 \le s` and $`s > n / p`, where $`n`
+is the dimension of {lean}`E`, the $`L^p` function of $`u \in H^{s,p}(E, F)`
+({name}`BesselPotentialSpace.inclusionLp`) is almost everywhere bounded by a constant times
+$`\|u\|`. -/
 theorem exists_forall_ae_norm_inclusionLp_le (hs : 0 ≤ s) (hsp : finrank ℝ E / p.toReal < s) :
     ∃ C, 0 ≤ C ∧ ∀ u : H^{s, p}(E, F), ∀ᵐ x ∂volume, ‖inclusionLp hs u x‖ ≤ C * ‖u‖ := by
   set α : ℝ≥0 := Real.toNNReal (min (s - finrank ℝ E / p.toReal) (1 / 2))
@@ -192,10 +209,10 @@ theorem exists_forall_ae_norm_inclusionLp_le (hs : 0 ≤ s) (hsp : finrank ℝ E
 
 end BesselPotentialSpace
 
-/-- **Elements of `H^{s,p}` are bounded `C^{k,α}` functions.** For `0 < α < 1` and
-`k + α ≤ s - n / p`, a tempered distribution in the Bessel-potential space `H^{s,p}` is the
-tempered distribution of a bounded `C^k` map with bounded derivatives through order `k` and
-`α`-Hölder `k`-th derivative. -/
+/-- *Elements of $`H^{s,p}` are bounded $`C^{k,\alpha}` functions.* For $`0 < \alpha < 1` and
+$`k + \alpha \le s - n / p`, a tempered distribution in the Bessel-potential space $`H^{s,p}` is the
+tempered distribution of a bounded $`C^k` map with bounded derivatives through order {lean}`k` and
+{lean}`α`-Hölder {lean}`k`-th derivative. -/
 theorem TemperedDistribution.MemSobolev.exists_toLpTop_eq {u : 𝓢'(E, F)} (hu : u.MemSobolev s p)
     (k : ℕ) (hα0 : 0 < α) (hα1 : α < 1) (h : k + α ≤ s - finrank ℝ E / p.toReal) :
     ∃ f : TauCeti.CkHolderSpace k α E F,
@@ -213,8 +230,9 @@ section Compact
 variable (K : Set E) {hα0 : 0 < α} {hα1 : α < 1}
 
 variable (F) in
-/-- For `0 < α < 1` and `α ≤ s - n / p`, the restriction to a set `K ⊆ E` of the continuous
-representative of an element of `H^{s,p}(E, F)`, as an `α`-Hölder function on `K`. -/
+/-- For $`0 < \alpha < 1` and $`\alpha \le s - n / p`, the restriction to a set $`K \subseteq E` of
+the continuous representative of an element of $`H^{s,p}(E, F)`, as an {lean}`α`-Hölder function on
+{lean}`K`. -/
 def restrictHolderSpace (hα0 : 0 < α) (hα1 : α < 1) (h : α ≤ s - finrank ℝ E / p.toReal) :
     H^{s, p}(E, F) →L[ℝ] HolderSpace α K F :=
   (HolderSpace.compLipschitzL ((↑) : K → E) (LipschitzWith.subtypeVal K)).comp
@@ -228,9 +246,10 @@ theorem restrictHolderSpace_apply {h : α ≤ s - finrank ℝ E / p.toReal} (u :
       toCkHolderSpace F 0 hα0 hα1 (by simpa using h) u x := by
   simp [restrictHolderSpace, CkHolderSpace.equivHolderSpace_apply]
 
-/-- **Compactness of the Hölder embedding on compact sets.** For a compact set `K`, a
-finite-dimensional `F` and `0 < α < 1` with `α < s - n / p`, restricting the continuous
-representative of an element of `H^{s,p}(E, F)` to `K` is a compact operator into `C^{0,α}(K, F)`.
+/-- *Compactness of the Hölder embedding on compact sets.* For a compact set {lean}`K`, a
+finite-dimensional {lean}`F` and $`0 < \alpha < 1` with $`\alpha < s - n / p`, restricting the
+continuous representative of an element of $`H^{s,p}(E, F)` to {lean}`K` is a compact operator into
+$`C^{0,\alpha}(K, F)`.
 -/
 theorem isCompactOperator_restrictHolderSpace [FiniteDimensional ℂ F] [CompactSpace K]
     (h : α < s - finrank ℝ E / p.toReal) :
@@ -268,10 +287,10 @@ namespace TauCeti.Wkp
 
 variable (hp : 1 < p) (hp_top : p ≠ ∞)
 
-/-- **The Hölder embedding `W^{m,p} ⊆ C_b^{k,α}`.** For `1 < p < ∞`, `0 < α < 1` and
-`k + α ≤ m - n / p`, where `n` is the dimension of `E`, a real `W^{m,p}` function on the whole
-space, as its bounded continuous representative, a `C^k` function with bounded derivatives
-through order `k` and `α`-Hölder `k`-th derivative. -/
+/-- *The Hölder embedding $`W^{m,p} \subseteq C_b^{k,\alpha}`.* For $`1 < p < \infty`,
+$`0 < \alpha < 1` and $`k + \alpha \le m - n / p`, where $`n` is the dimension of {lean}`E`, a real
+$`W^{m,p}` function on the whole space, as its bounded continuous representative, a $`C^k` function
+with bounded derivatives through order {lean}`k` and {lean}`α`-Hölder {lean}`k`-th derivative. -/
 def toCkHolderSpace (m k : ℕ) (hα0 : 0 < α) (hα1 : α < 1)
     (h : k + α ≤ m - finrank ℝ E / p.toReal) :
     Wkp (volume : Measure E) ⊤ p m →L[ℝ] CkHolderSpace k α E ℝ :=
@@ -280,7 +299,8 @@ def toCkHolderSpace (m k : ℕ) (hα0 : 0 < α) (hα1 : α < 1)
 
 variable {m : ℕ} {hα0 : 0 < α} {hα1 : α < 1} {h : k + α ≤ m - finrank ℝ E / p.toReal}
 
-/-- `toCkHolderSpace hp hp_top m k hα0 hα1 h u` is almost everywhere equal to the value of `u`. -/
+/-- {lean}`toCkHolderSpace hp hp_top m k hα0 hα1 h u` is almost everywhere equal to the value of
+{lean}`u`. -/
 theorem value_ae_eq_toCkHolderSpace (u : Wkp (volume : Measure E) ⊤ p m) :
     (value m u : E → ℝ) =ᵐ[volume] toCkHolderSpace hp hp_top m k hα0 hα1 h u := by
   filter_upwards [BesselPotentialSpace.coeFn_inclusionLp_ae_eq_toCkHolderSpace (hα0 := hα0)
@@ -289,8 +309,8 @@ theorem value_ae_eq_toCkHolderSpace (u : Wkp (volume : Measure E) ⊤ p m) :
   rw [toCkHolderSpace, ContinuousLinearMap.comp_apply, CkHolderSpace.compLeftL_apply,
     ContinuousLinearMap.comp_apply, ← hx, hu, Complex.reCLM_apply, Complex.ofReal_re]
 
-/-- `toCkHolderSpace hp hp_top m k hα0 hα1 h u` is the only bounded `C^{k,α}` function almost
-everywhere equal to the value of `u`. -/
+/-- {lean}`toCkHolderSpace hp hp_top m k hα0 hα1 h u` is the only bounded $`C^{k,\alpha}` function
+almost everywhere equal to the value of {lean}`u`. -/
 theorem toCkHolderSpace_eq_iff {u : Wkp (volume : Measure E) ⊤ p m}
     {f : CkHolderSpace k α E ℝ} :
     toCkHolderSpace hp hp_top m k hα0 hα1 h u = f ↔ (value m u : E → ℝ) =ᵐ[volume] f := by

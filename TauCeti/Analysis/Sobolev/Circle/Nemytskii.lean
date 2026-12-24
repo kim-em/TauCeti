@@ -11,72 +11,79 @@ import TauCeti.Analysis.Complex.PowerSeries.Polydisc
 import TauCeti.GroupTheory.Perm.FiberSubgroup
 import TauCeti.Algebra.Order.Antidiag.Pi
 import TauCeti.Analysis.Fourier.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic Nemytskii maps on the circle Sobolev spaces
 
-For `s > 1/2` the Fourier-coefficient Sobolev space `H^s` of the circle consists of continuous
+For $`s > 1/2` the Fourier-coefficient Sobolev space $`H^s` of the circle consists of continuous
 functions and is an algebra. This file shows that it is also stable under holomorphic functions of
-several variables: if `F` is holomorphic on an open set `U ⊆ ℂⁿ` and `u : Fin n → H^s` takes its
-joint values `x ↦ (u i x)ᵢ` in `U`, then `x ↦ F (u x)` lies in `H^s`, and the *Nemytskii map*
-`u ↦ F ∘ u` is holomorphic on the open set of such `u`. A boundary map of a circle into `ℂⁿ` of
-class `H^s` is such a family of `n` coordinate functions, and the holomorphic transition maps
-between coordinate charts act on these boundary maps by Nemytskii maps; a target `ℂᵐ` is treated
-one coordinate at a time. The case of one variable gives the scalar Nemytskii map, for instance of
-`exp` or of a branch of the logarithm, which is used for products and quotients of nonvanishing
+several variables: if $`F` is holomorphic on an open set $`U \subseteq \mathbb{C}^n` and
+$`u : \operatorname{Fin}(n) \to H^s` takes its joint values $`x \mapsto (u i x)_i` in $`U`, then
+$`x \mapsto F(u(x))` lies in $`H^s`, and the _Nemytskii map_ $`u \mapsto F \circ u` is holomorphic
+on the open set of such $`u`. A boundary map of a circle into $`\mathbb{C}^n` of class $`H^s` is
+such a family of $`n` coordinate functions, and the holomorphic transition maps between coordinate
+charts act on these boundary maps by Nemytskii maps; a target $`\mathbb{C}^m` is treated one
+coordinate at a time. The case of one variable gives the scalar Nemytskii map, for instance of
+$`\exp` or of a branch of the logarithm, which is used for products and quotients of nonvanishing
 boundary maps in the Hardy decompositions of cut Riemann surfaces.
 
-The proof expands `F` in its multi-index Taylor series around a nearby family `p` of
-trigonometric polynomials. A trigonometric polynomial extends to an entire periodic function,
-which maps a thin strip around the real axis close to the values of `p`. Composed with the Taylor
-coefficients `z ↦ mvTaylorCoeff F z α`, which are holomorphic in `z`
-(`AnalyticOnNhd.mvTaylorCoeff`) and bounded by `M ε⁻¹ ^ |α|` by Cauchy's inequality on a
-polydisc (`DifferentiableOn.norm_mvTaylorCoeff_le`), it stays holomorphic and bounded on that
-strip. So the Fourier coefficients of the Taylor coefficients along `p` decay exponentially
-(`TauCeti.norm_fourierCoeff_le_of_differentiableOn_strip`), and they lie in `H^s` with norms at
-most `B ε⁻¹ ^ |α|`. The product estimate of `H^s` then makes `∑_α (mvTaylorCoeff F p α) (u - p) ^ α`
-converge in `H^s` for `u` near `p`, to `F ∘ u` by Taylor's formula on a polydisc
-(`DifferentiableOn.hasSum_mvTaylorCoeff`). Grouped by total degree, the same series is a power
-series expansion of the Nemytskii map around `p`.
+The proof expands $`F` in its multi-index Taylor series around a nearby family $`p` of trigonometric
+polynomials. A trigonometric polynomial extends to an entire periodic function, which maps a thin
+strip around the real axis close to the values of $`p`. Composed with the Taylor coefficients
+$`z \mapsto \operatorname{mvTaylorCoeff}(F, z, \alpha)`, which are holomorphic in $`z`
+({name}`AnalyticOnNhd.mvTaylorCoeff`) and bounded by $`M (\varepsilon^{-1})^{|\alpha|}` by Cauchy's
+inequality on a polydisc ({name}`DifferentiableOn.norm_mvTaylorCoeff_le`), it stays holomorphic and
+bounded on that strip. So the Fourier coefficients of the Taylor coefficients along $`p` decay
+exponentially ({name}`TauCeti.norm_fourierCoeff_le_of_differentiableOn_strip`), and they lie in
+$`H^s` with norms at most $`B (\varepsilon^{-1})^{|\alpha|}`. The product estimate of $`H^s` then
+makes $`\sum_\alpha \operatorname{mvTaylorCoeff}(F, p, \alpha) (u - p)^\alpha` converge in $`H^s`
+for $`u` near $`p`, to $`F \circ u` by Taylor's formula on a polydisc
+({name}`DifferentiableOn.hasSum_mvTaylorCoeff`). Grouped by total degree, the same series is a power
+series expansion of the Nemytskii map around $`p`.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.nemytskiiPi F u`: for `F : (Fin n → ℂ) → ℂ` and `u : Fin n → H^s`, the
-  element of `H^s` whose continuous representative is `x ↦ F (fun i ↦ u i x)`, when there is one
-  (and `0` otherwise).
-* `TauCeti.CircleSobolev.nemytskii F u`: for `F : ℂ → ℂ` and `u ∈ H^s`, the element of `H^s` whose
-  continuous representative is `F ∘ u`, when there is one (and `0` otherwise). It is the Nemytskii
-  map of one variable (`TauCeti.CircleSobolev.nemytskii_eq_nemytskiiPi`).
+* {forward}`TauCeti.CircleSobolev.nemytskiiPi` $`F` $`u`: for
+  $`F : (\operatorname{Fin}(n) \to \mathbb{C}) \to \mathbb{C}` and
+  $`u : \operatorname{Fin}(n) \to H^s`, the element of $`H^s` whose continuous representative is
+  $`x \mapsto F(i \mapsto u(i, x))`, when there is one (and $`0` otherwise).
+* {forward}`TauCeti.CircleSobolev.nemytskii` $`F` $`u`: for $`F : \mathbb{C} \to \mathbb{C}` and
+  $`u \in H^s`, the element of $`H^s` whose continuous representative is $`F \circ u`, when there is
+  one (and $`0` otherwise). It is the Nemytskii map of one variable
+  ({forward}`TauCeti.CircleSobolev.nemytskii_eq_nemytskiiPi`).
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.exists_toContinuousMap_eq_of_differentiableOn_strip`: a function on the
-  circle extending to a periodic function holomorphic and bounded on a strip lies in every `H^s`,
-  `s > 1/2`, with an explicit norm bound.
-* `TauCeti.CircleSobolev.toContinuousMap_nemytskiiPi`: for `F` holomorphic on an open set
-  `U ⊆ ℂⁿ` and `u` with joint values in `U`, the continuous representative of `nemytskiiPi F u` is
-  `x ↦ F (fun i ↦ u i x)`.
-* `TauCeti.CircleSobolev.analyticOnNhd_nemytskiiPi`: the map `nemytskiiPi F` is analytic on the
-  open set of families with joint values in `U`
-  (`TauCeti.CircleSobolev.isOpen_setOf_forall_toContinuousMap_pi_mem`).
-* `TauCeti.CircleSobolev.hasFDerivAt_nemytskiiPi`: its derivative at `u` sends `v` to
-  `∑ᵢ (∂ᵢF ∘ u) vᵢ`.
-* `TauCeti.CircleSobolev.toContinuousMap_nemytskii` and
-  `TauCeti.CircleSobolev.analyticOnNhd_nemytskii`: the same for one variable.
-* `TauCeti.CircleSobolev.hasFDerivAt_nemytskii`: in one variable the derivative at `u` is
-  multiplication by `F' ∘ u`; at `u = 0` it is multiplication by the scalar `F'(0)`
-  (`TauCeti.CircleSobolev.hasFDerivAt_nemytskii_zero`).
+* {forward}`TauCeti.CircleSobolev.exists_toContinuousMap_eq_of_differentiableOn_strip`: a function
+  on the circle extending to a periodic function holomorphic and bounded on a strip lies in every
+  $`H^s`, $`s > 1/2`, with an explicit norm bound.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_nemytskiiPi`: for $`F` holomorphic on an open set
+  $`U \subseteq \mathbb{C}^n` and $`u` with joint values in $`U`, the continuous representative of
+  $`\operatorname{nemytskiiPi}(F, u)` is $`x \mapsto F(i \mapsto u(i, x))`.
+* {forward}`TauCeti.CircleSobolev.analyticOnNhd_nemytskiiPi`: the map
+  $`\operatorname{nemytskiiPi}(F)` is analytic on the open set of families with joint values in $`U`
+  ({name}`TauCeti.CircleSobolev.isOpen_setOf_forall_toContinuousMap_pi_mem`).
+* {forward}`TauCeti.CircleSobolev.hasFDerivAt_nemytskiiPi`: its derivative at $`u` sends $`v` to
+  $`\sum_i (\partial_i F \circ u) v_i`.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_nemytskii` and
+  {forward}`TauCeti.CircleSobolev.analyticOnNhd_nemytskii`: the same for one variable.
+* {forward}`TauCeti.CircleSobolev.hasFDerivAt_nemytskii`: in one variable the derivative at $`u` is
+  multiplication by $`F' \circ u`; at $`u = 0` it is multiplication by the scalar $`F'(0)`
+  ({forward}`TauCeti.CircleSobolev.hasFDerivAt_nemytskii_zero`).
 
 ## References
 
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Cambridge University Press,
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Cambridge University Press,
   2004, Chapter I (Fourier coefficients of functions holomorphic in a strip).
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13, Section 3 (Sobolev spaces as
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13, Section 3 (Sobolev spaces as
   algebras and their stability under smooth functions).
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2 (Cauchy's
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2 (Cauchy's
   inequalities and Taylor expansions on polydiscs).
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699 (nonlinear maps of boundary Sobolev spaces in Hardy
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699 (nonlinear maps of boundary Sobolev spaces in Hardy
   decompositions).
 -/
 
@@ -93,10 +100,11 @@ namespace CircleSobolev
 
 variable {s : ℝ} (T : ℝ) [hT : Fact (0 < T)]
 
-/-- **Functions holomorphic in a strip lie in every `H^s`.** A continuous function `f` on
-`AddCircle T` which is the restriction of a `T`-periodic function `g`, holomorphic and bounded by
-`M` on the closed strip `|Im z| ≤ δ`, is the continuous representative of an element of `H^s`,
-`s > 1/2`, of norm at most `M (∑ₙ (1 + |n|) ^ (2 s) e^{-4πδ|n|/T}) ^ (1/2)`. -/
+/-- *Functions holomorphic in a strip lie in every $`H^s`.* A continuous function {lean}`f` on
+{lean}`AddCircle T` which is the restriction of a {lean}`T`-periodic function {lean}`g`, holomorphic
+and bounded by {lean}`M` on the closed strip $`|\operatorname{Im} z| \le \delta`, is the continuous
+representative of an element of $`H^s`, $`s > 1/2`, of norm at most
+$`M \left(\sum_n (1 + |n|)^{2 s} e^{-4\pi\delta|n|/T}\right)^{1/2}`. -/
 theorem exists_toContinuousMap_eq_of_differentiableOn_strip (hs : 1 / 2 < s)
     (f : C(AddCircle T, ℂ)) {g : ℂ → ℂ} {δ M : ℝ} (hδ : 0 < δ) (hfg : ∀ x : ℝ, f x = g x)
     (hper : ∀ z : ℂ, |z.im| ≤ δ → g (z + T) = g z)
@@ -141,16 +149,17 @@ theorem exists_toContinuousMap_eq_of_differentiableOn_strip (hs : 1 / 2 < s)
 
 /-! ### Trigonometric polynomials in a strip -/
 
-/-- On the real axis, the entire function `z ↦ ∑_{n ∈ S} c n e^{2πinz/T}` is the continuous
-representative of the trigonometric polynomial `∑_{n ∈ S} single n (c n)`. -/
+/-- On the real axis, the entire function $`z \mapsto \sum_{n \in S} c(n) e^{2\pi i n z/T}` is the
+continuous representative of the trigonometric polynomial
+$`\sum_{n \in S} \operatorname{single}(n, c(n))`. -/
 private theorem toContinuousMap_sum_single_coe (hs : 1 / 2 < s) (S : Finset ℤ) (c : ℤ → ℂ)
     (x : ℝ) : toContinuousMap T hs (∑ n ∈ S, single n (c n)) x =
       ∑ n ∈ S, c n * cexp (2 * π * I * n * x / T) := by
   simp [map_sum, mul_comm]
 
 omit hT in
-/-- In a thin enough strip, the entire extension `z ↦ ∑_{n ∈ S} c n e^{2πinz/T}` of a
-trigonometric polynomial stays uniformly close to its values on the real axis. -/
+/-- In a thin enough strip, the entire extension $`z \mapsto \sum_{n \in S} c(n) e^{2\pi i n z/T}`
+of a trigonometric polynomial stays uniformly close to its values on the real axis. -/
 private theorem exists_strip_norm_sub_le (S : Finset ℤ) (c : ℤ → ℂ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ z : ℂ, |z.im| ≤ δ → ‖∑ n ∈ S, c n * cexp (2 * π * I * n * z / T) -
       ∑ n ∈ S, c n * cexp (2 * π * I * n * z.re / T)‖ ≤ ε := by
@@ -180,7 +189,7 @@ private theorem exists_strip_norm_sub_le (S : Finset ℤ) (c : ℤ → ℂ) {ε 
 variable {n : ℕ}
 
 /-- The entire extension of a finite family of trigonometric polynomials maps a thin enough strip
-into the closed `ε`-neighbourhood of the range of the family on the circle. -/
+into the closed {lean}`ε`-neighbourhood of the range of the family on the circle. -/
 private theorem exists_strip_mem_cthickening (hs : 1 / 2 < s) (S : Finset ℤ)
     (c : Fin n → ℤ → ℂ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ z : ℂ, |z.im| ≤ δ → (fun i ↦ ∑ m ∈ S, c i m * cexp (2 * π * I * m * z / T)) ∈
@@ -199,9 +208,10 @@ private theorem exists_strip_mem_cthickening (hs : 1 / 2 < s) (S : Finset ℤ)
   rw [toContinuousMap_sum_single_coe]
   exact hδ i z hz
 
-/-- If `G` is holomorphic and bounded by `M` on a set `K` containing the image of the strip
-`|Im z| ≤ δ` under the entire extension of a family `p` of trigonometric polynomials, then `G ∘ p`
-lies in `H^s`, with the norm bound of `exists_toContinuousMap_eq_of_differentiableOn_strip`. -/
+/-- If {lean}`G` is holomorphic and bounded by {lean}`M` on a set {lean}`K` containing the image of
+the strip $`|\operatorname{Im} z| \le \delta` under the entire extension of a family $`p` of
+trigonometric polynomials, then $`G \circ p` lies in $`H^s`, with the norm bound of
+{name}`exists_toContinuousMap_eq_of_differentiableOn_strip`. -/
 private theorem exists_toContinuousMap_eq_comp_sum_single (hs : 1 / 2 < s) (S : Finset ℤ)
     (c : Fin n → ℤ → ℂ) {G : (Fin n → ℂ) → ℂ} {K : Set (Fin n → ℂ)} {δ M : ℝ} (hδ : 0 < δ)
     (hmaps : ∀ z : ℂ, |z.im| ≤ δ →
@@ -235,23 +245,25 @@ private theorem exists_toContinuousMap_eq_comp_sum_single (hs : 1 / 2 < s) (S : 
 variable [hs : Fact (1 / 2 < s)]
 
 open Classical in
-/-- The **Nemytskii map** of `F : (Fin n → ℂ) → ℂ` on families of elements of `H^s`, `s > 1/2`: it
-sends `u` to the element of `H^s` whose continuous representative is
-`x ↦ F (fun i ↦ u i x)`, if there is one, and to `0` otherwise. The composition is tested on the
-circle `AddCircle 1`; it does not depend on the length of the circle
-(`nemytskiiPi_eq_of_forall_toContinuousMap_apply`). For `F` holomorphic on an open set containing
-the values of `u`, the composition always lies in `H^s` (`toContinuousMap_nemytskiiPi`). -/
+/-- The *Nemytskii map* of {lean}`F : (Fin n → ℂ) → ℂ` on families of elements of $`H^s`,
+$`s > 1/2`: it sends {lean}`u` to the element of $`H^s` whose continuous representative is
+$`x \mapsto F(i \mapsto u(i, x))`, if there is one, and to $`0` otherwise. The composition is tested
+on the circle {lean}`AddCircle (1 : ℝ)`; it does not depend on the length of the circle
+({forward}`nemytskiiPi_eq_of_forall_toContinuousMap_apply`). For {lean}`F` holomorphic on an open
+set containing the values of {lean}`u`, the composition always lies in $`H^s`
+({forward}`toContinuousMap_nemytskiiPi`). -/
 def nemytskiiPi (F : (Fin n → ℂ) → ℂ) (u : Fin n → CircleSobolev s ℂ) : CircleSobolev s ℂ :=
   haveI : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   if h : ∃ w : CircleSobolev s ℂ, ∀ x : AddCircle (1 : ℝ),
       toContinuousMap 1 hs.out w x = F (fun i ↦ toContinuousMap 1 hs.out (u i) x) then h.choose
   else 0
 
-/-- The **Nemytskii map** of `F : ℂ → ℂ` on `H^s`, `s > 1/2`: the Nemytskii map of one variable.
-It sends `u` to the element of `H^s` whose continuous representative is `F ∘ u`, if there is one,
-and to `0` otherwise (`nemytskii_eq_of_forall_toContinuousMap_apply`). For `F` holomorphic on an
-open set containing the values of `u`, the composition `F ∘ u` always lies in `H^s`
-(`toContinuousMap_nemytskii`). -/
+/-- The *Nemytskii map* of $`F : \mathbb{C} \to \mathbb{C}` on $`H^s`, $`s > 1/2`: the Nemytskii map
+of one variable. It sends {lean}`u` to the element of $`H^s` whose continuous representative is
+$`F \circ u`, if there is one, and to $`0` otherwise
+({forward}`nemytskii_eq_of_forall_toContinuousMap_apply`). For {lean}`F` holomorphic on an open set
+containing the values of {lean}`u`, the composition $`F \circ u` always lies in $`H^s`
+({forward}`toContinuousMap_nemytskii`). -/
 def nemytskii (F : ℂ → ℂ) (u : CircleSobolev s ℂ) : CircleSobolev s ℂ :=
   nemytskiiPi (fun z : Fin 1 → ℂ ↦ F (z 0)) fun _ ↦ u
 
@@ -271,8 +283,8 @@ private theorem forall_toContinuousMap_apply_of_forall (T' : ℝ) [hT' : Fact (0
   exact h y
 
 /-- The Nemytskii map is determined by continuous representatives: if the continuous
-representative of `w ∈ H^s` is `x ↦ F (fun i ↦ u i x)` on some circle, then
-`nemytskiiPi F u = w`. -/
+representative of $`w \in H^s` is $`x \mapsto F(i \mapsto u(i, x))` on some circle, then
+{lean}`nemytskiiPi F u = w`. -/
 theorem nemytskiiPi_eq_of_forall_toContinuousMap_apply {F : (Fin n → ℂ) → ℂ}
     {u : Fin n → CircleSobolev s ℂ} {w : CircleSobolev s ℂ}
     (h : ∀ x, toContinuousMap T hs.out w x = F (fun i ↦ toContinuousMap T hs.out (u i) x)) :
@@ -286,7 +298,7 @@ theorem nemytskiiPi_eq_of_forall_toContinuousMap_apply {F : (Fin n → ℂ) → 
     (ContinuousMap.ext fun x ↦ (hex.choose_spec x).trans (h1 x).symm)
 
 /-- The Nemytskii map is determined by continuous representatives: if the continuous
-representative of `w ∈ H^s` is `F ∘ u` on some circle, then `nemytskii F u = w`. -/
+representative of $`w \in H^s` is $`F \circ u` on some circle, then {lean}`nemytskii F u = w`. -/
 theorem nemytskii_eq_of_forall_toContinuousMap_apply {F : ℂ → ℂ} {u w : CircleSobolev s ℂ}
     (h : ∀ x, toContinuousMap T hs.out w x = F (toContinuousMap T hs.out u x)) :
     nemytskii F u = w :=
@@ -294,12 +306,14 @@ theorem nemytskii_eq_of_forall_toContinuousMap_apply {F : ℂ → ℂ} {u w : Ci
     (nemytskiiPi_eq_of_forall_toContinuousMap_apply T (F := fun z : Fin 1 → ℂ ↦ F (z 0))
       (u := fun _ ↦ u) h)
 
-/-- **Taylor coefficients around a family of trigonometric polynomials.** Let `F` be holomorphic on
-`U` and bounded by `M` on the closed `3ε`-neighbourhood of a set `R`, contained in `U`, and let `p`
-be a family of trigonometric polynomials with values in the closed `ε`-neighbourhood of `R`. Then
-the Taylor coefficient `z ↦ mvTaylorCoeff F z α` composed with `p` is the continuous representative
-of some `w α ∈ H^s` with `‖w α‖ ≤ B ε⁻¹ ^ |α|`, and Taylor's formula
-`F (p + y) = ∑_α (w α) y ^ α` holds at every point where `‖y‖ < 2ε`. -/
+/-- *Taylor coefficients around a family of trigonometric polynomials.* Let {lean}`F` be holomorphic
+on {lean}`U` and bounded by {lean}`M` on the closed $`3\varepsilon`-neighbourhood of a set
+{lean}`R`, contained in {lean}`U`, and let $`p` be a family of trigonometric polynomials with values
+in the closed {lean}`ε`-neighbourhood of {lean}`R`. Then the Taylor coefficient
+$`z \mapsto \operatorname{mvTaylorCoeff}(F, z, \alpha)` composed with $`p` is the continuous
+representative of some $`w \alpha \in H^s` with $`\|w \alpha\| \le B (\varepsilon^{-1})^{|\alpha|}`,
+and Taylor's formula $`F(p + y) = \sum_\alpha (w \alpha) y^\alpha` holds at every point where
+$`\|y\| < 2\varepsilon`. -/
 private theorem exists_taylor_coeff {F : (Fin n → ℂ) → ℂ} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) {R : Set (Fin n → ℂ)} {ε M : ℝ} (hε : 0 < ε)
     (h3 : Metric.cthickening (3 * ε) R ⊆ U) (hM : ∀ z ∈ Metric.cthickening (3 * ε) R, ‖F z‖ ≤ M)
@@ -353,7 +367,7 @@ private theorem exists_taylor_coeff {F : (Fin n → ℂ) → ℂ} {U : Set (Fin 
     · rw [hadd]
 
 omit hT in
-/-- A finite family in `H^s` is approximated by partial sums of the Fourier series of its
+/-- A finite family in $`H^s` is approximated by partial sums of the Fourier series of its
 entries, all over the same finite set of frequencies. -/
 private theorem exists_norm_sub_sum_single_lt (u : Fin n → CircleSobolev s ℂ) {ρ : ℝ}
     (hρ : 0 < ρ) : ∃ S : Finset ℤ, ‖u - fun i ↦ ∑ m ∈ S, single m ((u i).coeff m)‖ < ρ := by
@@ -363,8 +377,8 @@ private theorem exists_norm_sub_sum_single_lt (u : Fin n → CircleSobolev s ℂ
   obtain ⟨S, hS⟩ := (Filter.eventually_all.2 h).exists
   exact ⟨S, (pi_norm_lt_iff hρ).2 hS⟩
 
-/-- The joint values of a finite family in `H^s`, `s > 1/2`, are bounded by its norm, with the
-constant of `norm_toContinuousMap_le`. -/
+/-- The joint values of a finite family in $`H^s`, $`s > 1/2`, are bounded by its norm, with the
+constant of {name}`norm_toContinuousMap_le`. -/
 private theorem norm_toContinuousMap_pi_le (a : Fin n → CircleSobolev s ℂ) (x : AddCircle T) :
     ‖fun i ↦ toContinuousMap T hs.out (a i) x‖ ≤ √(∑' m, weight (-(2 * s)) m) * ‖a‖ :=
   (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i ↦
@@ -372,10 +386,12 @@ private theorem norm_toContinuousMap_pi_le (a : Fin n → CircleSobolev s ℂ) (
       (norm_toContinuousMap_le T hs.out (a i))).trans
       (mul_le_mul_of_nonneg_left (norm_le_pi_norm a i) (Real.sqrt_nonneg _))
 
-/-- **Local expansion of the Nemytskii map.** Near every `u₀` with values in `U` there are a
-family `p` of trigonometric polynomials, a radius `ρ` with `‖u₀ - p‖ < ρ`, and elements
-`w α ∈ H^s` with `‖w α‖ ≤ B ((n + 1) mulConst s ρ)⁻¹ ^ |α|` such that for `‖y‖ < ρ` the function
-`F (p + y)` is pointwise the sum of `(w α) y ^ α`. -/
+/-- *Local expansion of the Nemytskii map.* Near every {lean}`u₀` with values in {lean}`U` there are
+a family $`p` of trigonometric polynomials, a radius $`\rho` with $`\|u_0 - p\| < \rho`, and
+elements $`w \alpha \in H^s` with
+$`\|w \alpha\| \le B \left(((n + 1) \operatorname{mulConst}(s) \rho)^{-1}\right)^{|\alpha|}` such
+that for $`\|y\| < \rho` the function $`F(p + y)` is pointwise the sum of $`(w \alpha) y^{\alpha}`.
+-/
 private theorem exists_local_expansion {F : (Fin n → ℂ) → ℂ} {U : Set (Fin n → ℂ)}
     (hU : IsOpen U) (hF : DifferentiableOn ℂ F U) {u₀ : Fin n → CircleSobolev s ℂ}
     (hu₀ : ∀ x, (fun i ↦ toContinuousMap T hs.out (u₀ i) x) ∈ U) :
@@ -434,8 +450,8 @@ private theorem exists_local_expansion {F : (Fin n → ℂ) → ℂ} {U : Set (F
       (by linarith))
 
 omit hT in
-/-- The multilinear map `(y₁, …, yₖ) ↦ w (y₁ (g 1)) ⋯ (yₖ (g k))` on families of elements of
-`H^s`. -/
+/-- The multilinear map $`(y_1, \dots, y_k) \mapsto w \, y_1(g(1)) \cdots y_k(g(k))` on families of
+elements of $`H^s`. -/
 private def monomialMap (w : CircleSobolev s ℂ) {k : ℕ} (g : Fin k → Fin n) :
     ContinuousMultilinearMap ℂ (fun _ : Fin k ↦ Fin n → CircleSobolev s ℂ) (CircleSobolev s ℂ) :=
   (convolution hs.out (.mul ℂ ℂ) w).compContinuousMultilinearMap
@@ -487,8 +503,9 @@ private theorem norm_monomialMap_le (w : CircleSobolev s ℂ) {k : ℕ} (g : Fin
 
 omit hT in
 open Classical in
-/-- The power series on families in `H^s` whose degree-`k` term is `y ↦ ∑_{|α| = k} (w α) y ^ α`,
-with one chosen ordering of the factors for each multi-index. -/
+/-- The power series on families in $`H^s` whose degree-$`k` term is
+$`y \mapsto \sum_{|\alpha| = k} (w \alpha) y^{\alpha}`, with one chosen ordering of the factors for
+each multi-index. -/
 private def mvSeries (w : (Fin n → ℕ) → CircleSobolev s ℂ) :
     FormalMultilinearSeries ℂ (Fin n → CircleSobolev s ℂ) (CircleSobolev s ℂ) := fun k ↦
   ∑ α ∈ Finset.univ.piAntidiag k,
@@ -510,8 +527,8 @@ private theorem mvSeries_apply_const (w : (Fin n → ℕ) → CircleSobolev s �
     (hαk.trans (Fintype.card_fin k).symm)).choose_spec y
 
 omit hT in
-/-- The series `mvSeries w` has radius at least `ρ` when
-`‖w α‖ ≤ B ((n + 1) mulConst s ρ)⁻¹ ^ |α|`. -/
+/-- The series {lean}`mvSeries w` has radius at least {lean}`ρ` when
+$`\|w \alpha\| \le B \left(((n + 1) \operatorname{mulConst}(s) \rho)^{-1}\right)^{|\alpha|}`. -/
 private theorem le_radius_mvSeries {w : (Fin n → ℕ) → CircleSobolev s ℂ} {ρ B : ℝ}
     (hρ : 0 < ρ) (hw : ∀ α, ‖w α‖ ≤ B * ((n + 1) * mulConst s * ρ)⁻¹ ^ (∑ i, α i)) :
     (ρ.toNNReal : ENNReal) ≤ (mvSeries w).radius := by
@@ -543,9 +560,10 @@ private theorem le_radius_mvSeries {w : (Fin n → ℕ) → CircleSobolev s ℂ}
     _ ≤ C * B := mul_le_of_le_one_right (by positivity)
         (pow_le_one₀ (by positivity) ((div_le_one (by positivity)).2 (by linarith)))
 
-/-- The local expansion of `exists_local_expansion`, summed in `H^s`: near every `u₀` with values
-in `U`, the Nemytskii map has the power series `mvSeries w` around `p`, and the continuous
-representative of `nemytskiiPi F (p + y)` is `F ∘ (p + y)`. -/
+/-- The local expansion of {name}`exists_local_expansion`, summed in $`H^s`: near every {lean}`u₀`
+with values in {lean}`U`, the Nemytskii map has the power series {name}`mvSeries` $`w` around $`p`,
+and the continuous representative of $`\operatorname{nemytskiiPi}(F, p + y)` is $`F \circ (p + y)`.
+-/
 private theorem exists_hasFPowerSeriesOnBall_nemytskiiPi {F : (Fin n → ℂ) → ℂ}
     {U : Set (Fin n → ℂ)} (hU : IsOpen U) (hF : DifferentiableOn ℂ F U)
     {u₀ : Fin n → CircleSobolev s ℂ}
@@ -592,10 +610,11 @@ private theorem exists_hasFPowerSeriesOnBall_nemytskiiPi {F : (Fin n → ℂ) �
   rw [Metric.eball_coe, mem_ball_zero_iff, Real.coe_toNNReal _ hρ.le] at hy'
   exact (hy y hy').1
 
-/-- **Holomorphic functions of several variables act on `H^s`, `s > 1/2`.** If `F` is holomorphic
-on an open set `U ⊆ ℂⁿ` and the continuous representatives of `u : Fin n → H^s` take their joint
-values in `U`, then `x ↦ F (fun i ↦ u i x)` is the continuous representative of
-`nemytskiiPi F u ∈ H^s`. -/
+/-- *Holomorphic functions of several variables act on $`H^s`, $`s > 1/2`.* If {lean}`F` is
+holomorphic on an open set $`U \subseteq \mathbb{C}^n` and the continuous representatives of
+$`u : \operatorname{Fin}(n) \to H^s` take their joint values in {lean}`U`, then
+$`x \mapsto F(i \mapsto u(i, x))` is the continuous representative of {lean}`nemytskiiPi F u`
+$`\in H^s`. -/
 theorem toContinuousMap_nemytskiiPi {F : (Fin n → ℂ) → ℂ} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) {u : Fin n → CircleSobolev s ℂ}
     (hu : ∀ x, (fun i ↦ toContinuousMap T hs.out (u i) x) ∈ U) (x : AddCircle T) :
@@ -604,9 +623,10 @@ theorem toContinuousMap_nemytskiiPi {F : (Fin n → ℂ) → ℂ} {U : Set (Fin 
   obtain ⟨p, _, ρ, _, hp, _, h⟩ := exists_hasFPowerSeriesOnBall_nemytskiiPi T hU hF hu
   simpa only [add_sub_cancel, Pi.sub_apply] using h (u - p) hp x
 
-/-- **The holomorphic Nemytskii map is holomorphic.** If `F` is holomorphic on an open set
-`U ⊆ ℂⁿ`, then `u ↦ nemytskiiPi F u` is analytic on the open set of families `u : Fin n → H^s`,
-`s > 1/2`, with joint values in `U` (`isOpen_setOf_forall_toContinuousMap_pi_mem`). -/
+/-- *The holomorphic Nemytskii map is holomorphic.* If {lean}`F` is holomorphic on an open set
+$`U \subseteq \mathbb{C}^n`, then $`u \mapsto \operatorname{nemytskiiPi}(F, u)` is analytic on the
+open set of families $`u : \operatorname{Fin}(n) \to H^s`, $`s > 1/2`, with joint values in
+{lean}`U` ({name}`isOpen_setOf_forall_toContinuousMap_pi_mem`). -/
 theorem analyticOnNhd_nemytskiiPi {F : (Fin n → ℂ) → ℂ} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) :
     AnalyticOnNhd ℂ (nemytskiiPi F)
@@ -617,17 +637,19 @@ theorem analyticOnNhd_nemytskiiPi {F : (Fin n → ℂ) → ℂ} {U : Set (Fin n 
     rw [Metric.eball_coe, mem_ball_iff_norm, Real.coe_toNNReal _ hρ.le]
     exact hp)
 
-/-- The Nemytskii map of any `F` sends the zero family to the constant function `F 0`. -/
+/-- The Nemytskii map of any {lean}`F` sends the zero family to the constant function {lean}`F 0`.
+-/
 @[simp]
 theorem nemytskiiPi_zero (F : (Fin n → ℂ) → ℂ) :
     nemytskiiPi F (0 : Fin n → CircleSobolev s ℂ) = single 0 (F 0) := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   exact nemytskiiPi_eq_of_forall_toContinuousMap_apply 1 fun x ↦ by simp [Pi.zero_def]
 
-/-- **The derivative of the holomorphic Nemytskii map.** If `F` is holomorphic on an open set
-`U ⊆ ℂⁿ` and `u : Fin n → H^s` takes its joint values in `U`, then the derivative of
-`nemytskiiPi F` at `u` sends `v` to `∑ᵢ (∂ᵢF ∘ u) vᵢ`, where `∂ᵢF ∘ u` is the element
-`nemytskiiPi (fun z ↦ fderiv ℂ F z (Pi.single i 1)) u` of `H^s`. -/
+/-- *The derivative of the holomorphic Nemytskii map.* If {lean}`F` is holomorphic on an open set
+$`U \subseteq \mathbb{C}^n` and $`u : \operatorname{Fin}(n) \to H^s` takes its joint values in
+{lean}`U`, then the derivative of $`\operatorname{nemytskiiPi}(F)` at {lean}`u` sends $`v` to
+$`\sum_i (\partial_i F \circ u) v_i`, where $`\partial_i F \circ u` is the element
+{lean}`fun i ↦ nemytskiiPi (fun z ↦ fderiv ℂ F z (Pi.single i 1)) u` of $`H^s`. -/
 theorem hasFDerivAt_nemytskiiPi {F : (Fin n → ℂ) → ℂ} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) {u : Fin n → CircleSobolev s ℂ}
     (hu : ∀ x, (fun i ↦ toContinuousMap T hs.out (u i) x) ∈ U) :
@@ -676,9 +698,9 @@ theorem hasFDerivAt_nemytskiiPi {F : (Fin n → ℂ) → ℂ} {U : Set (Fin n �
     toContinuousMap_convolution_apply, toContinuousMap_nemytskiiPi T hU (hpart i) hu,
     ContinuousLinearMap.mul_apply', ux, vx]
 
-/-- A function `F` holomorphic on an open set `U ⊆ ℂ` gives the function `z ↦ F (z 0)` on
-`Fin 1 → ℂ`, holomorphic on the open preimage of `U`: the one-variable case of the
-several-variable hypotheses. -/
+/-- A function {lean}`F` holomorphic on an open set $`U \subseteq \mathbb{C}` gives the function
+$`z \mapsto F (z 0)` on {lean}`Fin 1 → ℂ`, holomorphic on the open preimage of {lean}`U`: the
+one-variable case of the several-variable hypotheses. -/
 private theorem isOpen_and_differentiableOn_comp_apply_zero {F : ℂ → ℂ} {U : Set ℂ}
     (hU : IsOpen U) (hF : DifferentiableOn ℂ F U) :
     IsOpen ((fun z : Fin 1 → ℂ ↦ z 0) ⁻¹' U) ∧
@@ -688,15 +710,15 @@ private theorem isOpen_and_differentiableOn_comp_apply_zero {F : ℂ → ℂ} {U
 
 omit hT in
 /-- The scalar Nemytskii map is the Nemytskii map of one variable composed with the diagonal
-embedding `H^s → (Fin 1 → H^s)`. -/
+embedding $`H^s \to (\operatorname{Fin}(1) \to H^s)`. -/
 private theorem nemytskii_eq_comp (F : ℂ → ℂ) :
     nemytskii F = nemytskiiPi (fun z : Fin 1 → ℂ ↦ F (z 0)) ∘
       ContinuousLinearMap.pi (fun _ ↦ ContinuousLinearMap.id ℂ (CircleSobolev s ℂ)) :=
   funext fun u ↦ nemytskii_eq_nemytskiiPi F u
 
-/-- **Holomorphic functions act on `H^s`, `s > 1/2`.** If `F` is holomorphic on an open set `U`
-and the continuous representative of `u ∈ H^s` takes values in `U`, then `F ∘ u` is the continuous
-representative of `nemytskii F u ∈ H^s`. -/
+/-- *Holomorphic functions act on $`H^s`, $`s > 1/2`.* If {lean}`F` is holomorphic on an open set
+{lean}`U` and the continuous representative of $`u \in H^s` takes values in {lean}`U`, then
+$`F \circ u` is the continuous representative of {lean}`nemytskii F u` $`\in H^s`. -/
 theorem toContinuousMap_nemytskii {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) {u : CircleSobolev s ℂ}
     (hu : ∀ x, toContinuousMap T hs.out u x ∈ U) (x : AddCircle T) :
@@ -705,9 +727,10 @@ theorem toContinuousMap_nemytskii {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U
   rw [nemytskii_eq_nemytskiiPi]
   exact toContinuousMap_nemytskiiPi T hU₁ hF₁ (u := fun _ ↦ u) (fun x ↦ hu x) x
 
-/-- **The holomorphic Nemytskii map is holomorphic.** If `F` is holomorphic on an open set `U`,
-then `u ↦ nemytskii F u` is analytic on the open subset of `H^s`, `s > 1/2`, of elements with
-values in `U` (`isOpen_setOf_forall_toContinuousMap_mem`). -/
+/-- *The holomorphic Nemytskii map is holomorphic.* If {lean}`F` is holomorphic on an open set
+{lean}`U`, then $`u \mapsto \operatorname{nemytskii}(F, u)` is analytic on the open subset of
+$`H^s`, $`s > 1/2`, of elements with values in {lean}`U`
+({name}`isOpen_setOf_forall_toContinuousMap_mem`). -/
 theorem analyticOnNhd_nemytskii {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) :
     AnalyticOnNhd ℂ (nemytskii F)
@@ -717,21 +740,23 @@ theorem analyticOnNhd_nemytskii {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
   exact (analyticOnNhd_nemytskiiPi T hU₁ hF₁).comp (ContinuousLinearMap.analyticOnNhd _ _)
     fun u hu x ↦ hu x
 
-/-- The Nemytskii map of an entire function is analytic on all of `H^s`, `s > 1/2`. -/
+/-- The Nemytskii map of an entire function is analytic on all of $`H^s`, $`s > 1/2`. -/
 theorem analyticAt_nemytskii {F : ℂ → ℂ} (hF : Differentiable ℂ F) (u : CircleSobolev s ℂ) :
     AnalyticAt ℂ (nemytskii F) u := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   exact analyticOnNhd_nemytskii 1 isOpen_univ hF.differentiableOn u fun _ ↦ Set.mem_univ _
 
-/-- The Nemytskii map of any `F` sends the zero function to the constant function `F 0`. -/
+/-- The Nemytskii map of any {lean}`F` sends the zero function to the constant function {lean}`F 0`.
+-/
 @[simp]
 theorem nemytskii_zero (F : ℂ → ℂ) : nemytskii F (0 : CircleSobolev s ℂ) = single 0 (F 0) := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   exact nemytskii_eq_of_forall_toContinuousMap_apply 1 fun x ↦ by simp
 
-/-- **The derivative of the holomorphic Nemytskii map.** If `F` is holomorphic on an open set `U`
-and `u ∈ H^s` takes values in `U`, then the derivative of `nemytskii F` at `u` is multiplication by
-`nemytskii (deriv F) u`, the element of `H^s` with continuous representative `F' ∘ u`. -/
+/-- *The derivative of the holomorphic Nemytskii map.* If {lean}`F` is holomorphic on an open set
+{lean}`U` and $`u \in H^s` takes values in {lean}`U`, then the derivative of
+$`\operatorname{nemytskii}(F)` at {lean}`u` is multiplication by {lean}`nemytskii (deriv F) u`, the
+element of $`H^s` with continuous representative $`F' \circ u`. -/
 theorem hasFDerivAt_nemytskii {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) {u : CircleSobolev s ℂ}
     (hu : ∀ x, toContinuousMap T hs.out u x ∈ U) :
@@ -749,8 +774,8 @@ theorem hasFDerivAt_nemytskii {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simp [hderiv, nemytskii_eq_nemytskiiPi]
 
-/-- At the zero function, the derivative of the Nemytskii map of `F` is multiplication by the
-scalar `F'(0)`. -/
+/-- At the zero function, the derivative of the Nemytskii map of {lean}`F` is multiplication by the
+scalar $`F'(0)`. -/
 theorem hasFDerivAt_nemytskii_zero {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hF : DifferentiableOn ℂ F U) (h₀ : 0 ∈ U) :
     HasFDerivAt (nemytskii F) (deriv F 0 • ContinuousLinearMap.id ℂ (CircleSobolev s ℂ)) 0 := by

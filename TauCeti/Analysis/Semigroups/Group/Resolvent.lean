@@ -8,30 +8,35 @@ module
 public import TauCeti.Analysis.Semigroups.Group.ComplexLinear
 public import TauCeti.Analysis.Semigroups.Resolvent.Complex
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of strongly continuous groups
 
-For a complex-linear strongly continuous group with two-sided growth bound `(ω, M)`, the
-complex generator has resolvent on both half-planes `ω < re z` and `re z < -ω`. The forward
-Laplace integral represents the resolvent on the first half-plane, and the negative backward
+For a complex-linear strongly continuous group with two-sided growth bound $`(\omega, M)`, the
+complex generator has resolvent on both half-planes $`\omega < re z` and $`re z < -\omega`. The
+forward Laplace integral represents the resolvent on the first half-plane, and the negative backward
 Laplace integral represents it on the second. Together these give the estimate
-`‖R(z, A)‖ ≤ M / (|re z| - ω)` whenever `ω < |re z|`.
+$`\|R(z, A)\| \le M / (|re z| - \omega)` whenever $`\omega < |re z|`.
 
 The backward formulas use time reversal and the generic negation law for unbounded resolvents.
 
 ## Main results
 
-* `StronglyContinuousGroup.mem_continuousResolventSet_complexGenerator`: resolvent membership
-  outside the growth strip.
-* `StronglyContinuousGroup.resolvent_complexGenerator_apply_of_re_gt` and
-  `StronglyContinuousGroup.resolvent_complexGenerator_apply_of_re_lt_neg`: the two Laplace
-  integral formulas.
-* `StronglyContinuousGroup.norm_resolvent_complexGenerator_le`: the bound from the growth strip.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.mem_continuousResolventSet_complexGenerator)}`StronglyContinuousGroup.mem_continuousResolventSet_complexGenerator`:
+  resolvent membership outside the growth strip.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.resolvent_complexGenerator_apply_of_re_gt)}`StronglyContinuousGroup.resolvent_complexGenerator_apply_of_re_gt`
+  and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.resolvent_complexGenerator_apply_of_re_lt_neg)}`StronglyContinuousGroup.resolvent_complexGenerator_apply_of_re_lt_neg`:
+  the two Laplace integral formulas.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.norm_resolvent_complexGenerator_le)}`StronglyContinuousGroup.norm_resolvent_complexGenerator_le`:
+  the bound from the growth strip.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*, second edition
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_, second edition
 (1987), Section 3.1, Proposition 3.1.6, pp. 166–168, and the following group remark on p. 169
 for the application to both half-planes:
 [official chapter](https://doi.org/10.1007/978-3-662-02520-8_3).

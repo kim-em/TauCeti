@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Analysis.Semigroups.Group.PhaseShift.Basic
 public import TauCeti.Analysis.Semigroups.Group.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Phase shifts of unitary strongly continuous groups
 
-A phase shift `U.phaseShift hU b` of a unitary C₀-group `U` remains unitary, because multiplying
-every operator by the unimodular scalar `exp (-(b * t) * I)` preserves complex linearity and the
-unitary growth bound `(0, 1)`.
+A phase shift $`\operatorname{phaseShift}(U, hU, b)` of a unitary C₀-group $`U` remains unitary,
+because multiplying every operator by the unimodular scalar $`\exp (-(b \cdot t) \cdot I)` preserves
+complex linearity and the unitary growth bound $`(0, 1)`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.phaseShift`: a phase shift of a unitary
-  C₀-group is unitary.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.phaseShift`: a phase shift of a
+  unitary C₀-group is unitary.
 -/
 
 public section

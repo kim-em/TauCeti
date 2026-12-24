@@ -9,54 +9,65 @@ public import TauCeti.Analysis.Sobolev.Circle.Neck
 public import TauCeti.Analysis.Sobolev.Circle.Nemytskii
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonlinear Hardy graph of a plumbing node
 
-Let `0 < |a| < 1`. The neck of the plumbing `xy = a` is the annulus `|a| ≤ |x| ≤ 1` in the first
-branch coordinate, with outer boundary circles `|x| = 1` and `|y| = 1`. A holomorphic embedding of
-the neck into the node `zw = b` is `x ↦ (f(x), b / f(x))` for a nonvanishing holomorphic `f` of
-winding number one on the annulus. Its boundary values are `ξ = f` on `|x| = 1` and
-`η(y) = b / f(a / y)` on `|y| = 1`, so they satisfy the **node equation** `ξ(x) η(a / x) = b`.
-The nonlinear Hardy graph theorem says that, near the identity pair `(ξ, η) = (x, y)`, the
-positive Fourier coefficients of `ξ` and `η` are free parameters, and the nonpositive coefficients
-and `b` are determined by them, holomorphically in `a` and the parameters, including at the node
-`a = 0`.
+Let $`0 < |a| < 1`. The neck of the plumbing $`xy = a` is the annulus $`|a| \le |x| \le 1` in the
+first branch coordinate, with outer boundary circles $`|x| = 1` and $`|y| = 1`. A holomorphic
+embedding of the neck into the node $`zw = b` is $`x \mapsto (f(x), b / f(x))` for a nonvanishing
+holomorphic $`f` of winding number one on the annulus. Its boundary values are $`\xi = f` on
+$`|x| = 1` and $`\eta(y) = b / f(a / y)` on $`|y| = 1`, so they satisfy the *node equation*
+$`\xi(x) \eta(a / x) = b`. The nonlinear Hardy graph theorem says that, near the identity pair
+$`(\xi, \eta) = (x, y)`, the positive Fourier coefficients of $`\xi` and $`\eta` are free
+parameters, and the nonpositive coefficients and $`b` are determined by them, holomorphically in
+$`a` and the parameters, including at the node $`a = 0`.
 
-This file proves this in exponential coordinates `ξ = x e^F`, `η = y e^G`, with `F` and `G` in the
-circle Sobolev space `H^s`, `s > 1/2`. In these coordinates the node equation becomes the linear
-equation `F(x) + G(a / x) = F₀ + G₀`, with `b = a e^{F₀ + G₀}`. In Fourier coefficients this says
-that `(F, G)` lies in the neck graph `CircleSobolev.neckGraph s ℂ a`
-(`CircleSobolev.hasSum_zpow_smul_coeff_of_mem_neckGraph`); the multiplicative form is
-`CircleSobolev.mul_exp_mul_mul_exp_eq_of_mem_neckGraph`. The positive coefficients of `ξ = x e^F`
-are the nonnegative coefficients of `e^F`, shifted by one. So the theorem asks to solve
+This file proves this in exponential coordinates $`\xi = x e^F`, $`\eta = y e^G`, with $`F` and $`G`
+in the circle Sobolev space $`H^s`, $`s > 1/2`. In these coordinates the node equation becomes the
+linear equation $`F(x) + G(a / x) = F_0 + G_0`, with $`b = a e^{F_0 + G_0}`. In Fourier coefficients
+this says that $`(F, G)` lies in the neck graph
+{forward_lean (ns := TauCeti.CircleSobolev)}`CircleSobolev.neckGraph s ℂ a`
+({name (full := TauCeti.CircleSobolev.hasSum_zpow_smul_coeff_of_mem_neckGraph)}`CircleSobolev.hasSum_zpow_smul_coeff_of_mem_neckGraph`);
+the multiplicative form is
+{forward (full := TauCeti.CircleSobolev.mul_exp_mul_mul_exp_eq_of_mem_neckGraph)}`CircleSobolev.mul_exp_mul_mul_exp_eq_of_mem_neckGraph`.
+The positive coefficients of $`\xi = x e^F` are the nonnegative coefficients of $`e^F`, shifted by
+one. So the theorem asks to solve
 
-`indicator (Set.Ici 0) (e^F) = 1 + p`, `indicator (Set.Ici 0) (e^G) = 1 + q`,
-`(F, G) ∈ neckGraph s ℂ a`
+$`\operatorname{indicator}(\operatorname{Ici}(0), e^F) = 1 + p`,
+$`\operatorname{indicator}(\operatorname{Ici}(0), e^G) = 1 + q`,
+{forward_lean (ns := TauCeti.CircleSobolev)}`(F, G) ∈ neckGraph s ℂ a`
 
-for `(F, G)` near `0`, given `a` near `0` and nonnegative-frequency `p`, `q` near `0`. Here `e^F`
-is the holomorphic Nemytskii map `CircleSobolev.nemytskii exp F`.
+for $`(F, G)` near $`0`, given $`a` near $`0` and nonnegative-frequency $`p`, $`q` near $`0`. Here
+$`e^F` is the holomorphic Nemytskii map
+{name (full := TauCeti.CircleSobolev.nemytskii)}`CircleSobolev.nemytskii` applied to
+{name (full := Complex.exp)}`exp` and $`F`.
 
-The neck graph is the graph of the bounded operator `CircleSobolev.neckTransfer a` over the
-nonnegative Laurent subspaces, which depends holomorphically on `a` and vanishes at `a = 0`. After
-substituting this parametrization, the equation is a holomorphic equation in `a`, `p`, `q` and the
-nonnegative parts of `F` and `G`, whose derivative in the last two variables at the origin is the
-identity, because the derivative of `e^F` at `F = 0` is the identity
-(`CircleSobolev.hasFDerivAt_nemytskii_zero`). The holomorphic implicit function theorem then gives
-the solution and its local uniqueness.
+The neck graph is the graph of the bounded operator
+{name (full := TauCeti.CircleSobolev.neckTransfer)}`CircleSobolev.neckTransfer` at $`a` over the
+nonnegative Laurent subspaces, which depends holomorphically on $`a` and vanishes at $`a = 0`. After
+substituting this parametrization, the equation is a holomorphic equation in $`a`, $`p`, $`q` and
+the nonnegative parts of $`F` and $`G`, whose derivative in the last two variables at the origin is
+the identity, because the derivative of $`e^F` at $`F = 0` is the identity
+({name (full := TauCeti.CircleSobolev.hasFDerivAt_nemytskii_zero)}`CircleSobolev.hasFDerivAt_nemytskii_zero`).
+The holomorphic implicit function theorem then gives the solution and its local uniqueness.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.mul_exp_mul_mul_exp_eq_of_mem_neckGraph`: for `(F, G)` in the neck graph
-  and `a ≠ 0`, the node equation `ξ(x) η(a / x) = a e^{F₀ + G₀}` for `ξ = x e^F`, `η = y e^G`, the
-  value `η(a / x)` being given by the Laurent series of `G`.
-* `TauCeti.CircleSobolev.exists_analyticAt_hardyGraph`: the nonlinear Hardy graph theorem, with a
-  solution map analytic in `(a, p, q)` and unique in a fixed neighbourhood of `0`.
+* {forward}`TauCeti.CircleSobolev.mul_exp_mul_mul_exp_eq_of_mem_neckGraph`: for $`(F, G)` in the
+  neck graph and $`a \ne 0`, the node equation $`\xi(x) \eta(a / x) = a e^{F_0 + G_0}` for
+  $`\xi = x e^F`, $`\eta = y e^G`, the value $`\eta(a / x)` being given by the Laurent series of
+  $`G`.
+* {forward}`TauCeti.CircleSobolev.exists_analyticAt_hardyGraph`: the nonlinear Hardy graph theorem,
+  with a solution map analytic in $`(a, p, q)` and unique in a fixed neighbourhood of $`0`.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, §§9–12 (Hardy decompositions at the nodes of a
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, §§9–12 (Hardy decompositions at the nodes of a
   plumbed Riemann surface).
 -/
 
@@ -77,10 +88,11 @@ section NodeEquation
 
 variable {T : ℝ} [Fact (0 < T)] {a : ℂ}
 
-/-- **The node equation.** For `s > 1/2`, `a ≠ 0` and `(F, G)` in the neck graph, the boundary maps
-`ξ = x e^F` on `|x| = 1` and `η = y e^G` on `|y| = 1` satisfy `ξ(x) η(a / x) = a e^{F₀ + G₀}` at
-every point `x = fourier 1 x` of the unit circle, where `η(a / x)` is evaluated through the
-convergent Laurent series `G(a / x) = ∑ₙ (a / x)ⁿ Gₙ`. -/
+/-- *The node equation.* For $`s > 1/2`, $`a \ne 0` and $`(F, G)` in the neck graph, the boundary
+maps $`\xi = x e^F` on $`|x| = 1` and $`\eta = y e^G` on $`|y| = 1` satisfy
+$`\xi(x) \eta(a / x) = a e^{F_0 + G_0}` at every point $`x = \operatorname{fourier}(1, x)` of the
+unit circle, where $`\eta(a / x)` is evaluated through the convergent Laurent series
+$`G(a / x) = \sum_n (a / x)^n G_n`. -/
 theorem mul_exp_mul_mul_exp_eq_of_mem_neckGraph (hs : 1 / 2 < s) (ha₀ : a ≠ 0)
     {p : CircleSobolev s ℂ × CircleSobolev s ℂ} (hp : p ∈ neckGraph s ℂ a) (x : AddCircle T) :
     AddCircle.fourier 1 x * exp (toContinuousMap T hs p.1 x) *
@@ -101,10 +113,11 @@ section HardyGraph
 variable [hs : Fact (1 / 2 < s)]
 
 variable (s) in
-/-- The nonlinear Hardy equation of the plumbing node, in the variables
-`z = ((a, p, q), (P, Q))`: the nonnegative parts of `e^F` and `e^G` minus `(p, q)`, for
-`(F, G) = neckPoint a (P, Q)`. Its value at the origin is `(1, 1)`, and the Hardy problem is the
-equation `hardyEquation s z = hardyEquation s 0` (`hardyEquation_eq_iff`). -/
+/-- The nonlinear Hardy equation of the plumbing node, in the variables $`z = ((a, p, q), (P, Q))`:
+the nonnegative parts of $`e^F` and $`e^G` minus $`(p, q)`, for
+$`(F, G) = \operatorname{neckPoint}(a, (P, Q))`. Its value at the origin is $`(1, 1)`, and the Hardy
+problem is the equation {lean}`hardyEquation s z = hardyEquation s 0`
+({forward}`TauCeti.CircleSobolev.hardyEquation_eq_iff`). -/
 private def hardyEquation
     (z : (ℂ × (supported s ℂ (Set.Ici 0) × supported s ℂ (Set.Ici 0))) ×
       (supported s ℂ (Set.Ici 0) × supported s ℂ (Set.Ici 0))) :
@@ -123,8 +136,8 @@ private theorem analyticAt_hardyEquation : AnalyticAt ℂ (hardyEquation s) 0 :=
       ((analyticAt_nemytskii differentiable_exp _).comp (analyticAt_snd.comp hN))).sub
         (analyticAt_snd.comp (analyticAt_snd.comp analyticAt_fst)))
 
-/-- The derivative of `F ↦ e^F` at `0`, followed by the nonnegative projection, is the identity on
-the nonnegative Laurent subspace. -/
+/-- The derivative of $`F \mapsto e^F` at $`0`, followed by the nonnegative projection, is the
+identity on the nonnegative Laurent subspace. -/
 private theorem hasFDerivAt_indicatorProj_nemytskii_exp :
     HasFDerivAt
       (fun P : supported s ℂ (Set.Ici 0) ↦
@@ -159,8 +172,9 @@ private theorem isInvertible_fderiv_hardyEquation :
   rw [h.unique hasFDerivAt_hardyEquation_zero, ← ContinuousLinearEquiv.coe_refl]
   exact ContinuousLinearMap.isInvertible_equiv
 
-/-- The Hardy equation takes its value `(1, 1)` at the origin exactly when `neckPoint a PQ` has
-nonnegative parts of `e^F`, `e^G` equal to `1 + p`, `1 + q`, for the data `y = (a, p, q)`. -/
+/-- The Hardy equation takes its value $`(1, 1)` at the origin exactly when
+$`\operatorname{neckPoint}(a, PQ)` has nonnegative parts of $`e^F`, $`e^G` equal to $`1 + p`,
+$`1 + q`, for the data $`y = (a, p, q)`. -/
 private theorem hardyEquation_eq_iff
     (y : ℂ × (supported s ℂ (Set.Ici 0) × supported s ℂ (Set.Ici 0)))
     (PQ : supported s ℂ (Set.Ici 0) × supported s ℂ (Set.Ici 0)) :
@@ -174,20 +188,20 @@ private theorem hardyEquation_eq_iff
     sub_zero, Prod.ext_iff, Subtype.ext_iff, sub_eq_iff_eq_add, Submodule.coe_add,
     coe_indicatorProj, h1]
 
-/-- **The nonlinear Hardy graph theorem at a plumbing node.** For `s > 1/2` there are a
-neighbourhood `W` of `0` in `H^s × H^s` and a map `ψ`, analytic at the origin with `ψ 0 = 0`, such
-that for all data `y = (a, p, q)` near `0`, with `p` and `q` of nonnegative frequencies, `ψ y` is
-the unique `(F, G) ∈ W` with
+/-- *The nonlinear Hardy graph theorem at a plumbing node.* For $`s > 1/2` there are a neighbourhood
+$`W` of $`0` in $`H^s \times H^s` and a map $`\psi`, analytic at the origin with $`\psi 0 = 0`, such
+that for all data $`y = (a, p, q)` near $`0`, with $`p` and $`q` of nonnegative frequencies,
+$`\psi y` is the unique $`(F, G) \in W` with
 
-* `(F, G)` in the neck graph of the plumbing `xy = a`, and
-* nonnegative parts of `e^F` and `e^G` equal to `1 + p` and `1 + q`.
+* $`(F, G)` in the neck graph of the plumbing $`xy = a`, and
+* nonnegative parts of $`e^F` and $`e^G` equal to $`1 + p` and $`1 + q`.
 
-In terms of the boundary maps `ξ = x e^F` and `η = y e^G`, the conditions say that `(ξ, η)` solves
-the node equation `ξ(x) η(a / x) = b` with `b = a e^{F₀ + G₀}`
-(`CircleSobolev.mul_exp_mul_mul_exp_eq_of_mem_neckGraph`), and that the positive Fourier
-coefficients of `ξ` and `η` are those of `x (1 + p)` and `y (1 + q)`. So the solution, its
-nonpositive coefficients and `b` depend holomorphically on `a` and on these positive coefficients,
-also at the node `a = 0`. -/
+In terms of the boundary maps $`\xi = x e^F` and $`\eta = y e^G`, the conditions say that
+$`(\xi, \eta)` solves the node equation $`\xi(x) \eta(a / x) = b` with $`b = a e^{F_0 + G_0}`
+({name}`CircleSobolev.mul_exp_mul_mul_exp_eq_of_mem_neckGraph`), and that the positive Fourier
+coefficients of $`\xi` and $`\eta` are those of $`x(1 + p)` and $`y(1 + q)`. So the solution, its
+nonpositive coefficients and $`b` depend holomorphically on $`a` and on these positive coefficients,
+also at the node $`a = 0`. -/
 theorem exists_analyticAt_hardyGraph :
     ∃ ψ : ℂ × (supported s ℂ (Set.Ici 0) × supported s ℂ (Set.Ici 0)) →
         CircleSobolev s ℂ × CircleSobolev s ℂ,

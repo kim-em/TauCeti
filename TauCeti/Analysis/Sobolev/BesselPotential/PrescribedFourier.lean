@@ -12,33 +12,40 @@ import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of `H^s` with a prescribed Fourier transform
+# Elements of $`H^s` with a prescribed Fourier transform
 
-Let `E` be a finite-dimensional real inner product space. A tempered distribution `u` lies in the
-Bessel-potential space `H^s` when `⟨η⟩ ^ s 𝓕 u`, for `⟨η⟩ = (1 + ‖η‖ ^ 2) ^ (1 / 2)`, is an `L²`
-function. Conversely, every function `F` with `⟨η⟩ ^ s F` square integrable is the Fourier
-transform of an element of `H^s`: the inverse Fourier transform of `⟨η⟩ ^ (-s)` times the `L²`
-function `⟨η⟩ ^ s F`.
+Let $`E` be a finite-dimensional real inner product space. A tempered distribution $`u` lies in the
+Bessel-potential space $`H^s` when $`\langle\eta\rangle^s \mathcal{F} u`, for
+$`\langle\eta\rangle = (1 + \|\eta\|^2)^{1 / 2}`, is an $`L^2` function. Conversely, every function
+$`F` with $`\langle\eta\rangle^s F` square integrable is the Fourier transform of an element of
+$`H^s`: the inverse Fourier transform of $`\langle\eta\rangle^{-s}` times the $`L^2` function
+$`\langle\eta\rangle^s F`.
 
-For an integrable function `f`, whose tempered distribution has the Fourier transform given by
-the Fourier integral `𝓕 f`, membership in `H^s` is therefore the square integrability of
-`⟨η⟩ ^ s 𝓕 f`. A Hölder bound `‖f (· + h) - f‖₁ ≤ C ‖h‖ ^ α` on the `L¹` modulus of continuity
-makes `𝓕 f` decay like `⟨η⟩ ^ (-α)`, which puts `f` in `H^s` for every `s < α - n / 2`, where
-`n` is the dimension of `E`. This is how functions with a power singularity, such as
-`|x| ^ (-a)` times a cutoff on the line, are placed in the Sobolev scale.
+For an integrable function $`f`, whose tempered distribution has the Fourier transform given by the
+Fourier integral $`\mathcal{F} f`, membership in $`H^s` is therefore the square integrability of
+$`\langle\eta\rangle^s \mathcal{F} f`. A Hölder bound $`\|f(\cdot + h) - f\|_1 \le C \|h\|^\alpha`
+on the $`L^1` modulus of continuity makes $`\mathcal{F} f` decay like
+$`\langle\eta\rangle^{-\alpha}`, which puts $`f` in $`H^s` for every $`s < \alpha - n / 2`, where
+$`n` is the dimension of $`E`. This is how functions with a power singularity, such as $`|x|^{-a}`
+times a cutoff on the line, are placed in the Sobolev scale.
 
 ## Main declarations
 
-* `TemperedDistribution.smulLeftCLM_one_add_norm_sq_rpow_neg_toLp_apply`: multiplying the `L²`
-  function `⟨η⟩ ^ s F` by `⟨η⟩ ^ (-s)` gives back the function `F`.
-* `TemperedDistribution.exists_memSobolev_fourier_apply_eq_integral`: a function `F` with
-  `⟨η⟩ ^ s F` square integrable is the Fourier transform of an element of `H^s`.
-* `TemperedDistribution.memSobolev_toL1_iff_memLp_fourier`: an integrable function lies in `H^s`
-  exactly when `⟨η⟩ ^ s 𝓕 f` is square integrable.
-* `TemperedDistribution.memSobolev_toL1_of_integral_norm_sub_le`: an integrable function with
-  `‖f (· + h) - f‖₁ ≤ C ‖h‖ ^ α` for `‖h‖ ≤ 1` lies in `H^s` for `s < α - n / 2`.
+* {forward}`TemperedDistribution.smulLeftCLM_one_add_norm_sq_rpow_neg_toLp_apply`: multiplying the
+  $`L^2` function $`\langle\eta\rangle^s F` by $`\langle\eta\rangle^{-s}` gives back the function
+  $`F`.
+* {forward}`TemperedDistribution.exists_memSobolev_fourier_apply_eq_integral`: a function $`F` with
+  $`\langle\eta\rangle^s F` square integrable is the Fourier transform of an element of $`H^s`.
+* {forward}`TemperedDistribution.memSobolev_toL1_iff_memLp_fourier`: an integrable function lies in
+  $`H^s` exactly when $`\langle\eta\rangle^s \mathcal{F} f` is square integrable.
+* {forward}`TemperedDistribution.memSobolev_toL1_of_integral_norm_sub_le`: an integrable function
+  with $`\|f(\cdot + h) - f\|_1 \le C \|h\|^\alpha` for $`\|h\| \le 1` lies in $`H^s` for
+  $`s < \alpha - n / 2`.
 -/
 
 public section
@@ -53,10 +60,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TemperedDistribution
 
-/-- **Pairing a weighted `L²` function with the weight `⟨η⟩ ^ (-s)`.** If
-`⟨η⟩ ^ s F = (1 + ‖η‖ ^ 2) ^ (s / 2) F` is square integrable, then multiplying this `L²` function,
-viewed as a tempered distribution, by `⟨η⟩ ^ (-s)` gives the function `F`:
-`g ↦ ∫ g η • F η`. -/
+/-- *Pairing a weighted $`L^2` function with the weight $`\langle\eta\rangle^{-s}`.* If
+$`\langle\eta\rangle^s F = (1 + \|\eta\|^2)^{s / 2} F` is square integrable, then multiplying this
+$`L^2` function, viewed as a tempered distribution, by $`\langle\eta\rangle^{-s}` gives the function
+{lean}`F`: {lean}`fun g : 𝓢(E, ℂ) ↦ ∫ η, g η • F η`. -/
 theorem smulLeftCLM_one_add_norm_sq_rpow_neg_toLp_apply {s : ℝ} {F : E → ℂ}
     (hF : MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • F η) 2 volume) (g : 𝓢(E, ℂ)) :
     smulLeftCLM ℂ (fun η : E ↦ (((1 + ‖η‖ ^ 2) ^ (-s / 2) : ℝ) : ℂ))
@@ -73,10 +80,10 @@ theorem smulLeftCLM_one_add_norm_sq_rpow_neg_toLp_apply {s : ℝ} {F : E → ℂ
   simp only [neg_div, Real.rpow_neg hpos.le, smul_eq_mul, Complex.real_smul, ofReal_inv]
   field_simp
 
-/-- **An element of `H^s` with a prescribed Fourier transform.** If `F` is a function with
-`⟨η⟩ ^ s F = (1 + ‖η‖ ^ 2) ^ (s / 2) F` square integrable, then some element `u` of the
-Bessel-potential space `H^s` has Fourier transform the function `F`: `𝓕 u g = ∫ g η • F η` for
-every Schwartz function `g`. -/
+/-- *An element of $`H^s` with a prescribed Fourier transform.* If {lean}`F` is a function with
+$`\langle\eta\rangle^s F = (1 + \|\eta\|^2)^{s / 2} F` square integrable, then some element $`u` of
+the Bessel-potential space $`H^s` has Fourier transform the function {lean}`F`:
+$`\mathcal{F} u(g) = \int g(\eta) F(\eta)\, d\eta` for every Schwartz function $`g`. -/
 theorem exists_memSobolev_fourier_apply_eq_integral {s : ℝ} {F : E → ℂ}
     (hF : MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • F η) 2 volume) :
     ∃ u : 𝓢'(E, ℂ), MemSobolev s 2 u ∧ ∀ g : 𝓢(E, ℂ), 𝓕 u g = ∫ η, g η • F η := by
@@ -95,9 +102,10 @@ theorem exists_memSobolev_fourier_apply_eq_integral {s : ℝ} {F : E → ℂ}
   · rw [hv]
     exact smulLeftCLM_one_add_norm_sq_rpow_neg_toLp_apply hF g
 
-/-- **Sobolev regularity of an integrable function, on the Fourier side.** The tempered
-distribution of an integrable function `f` lies in `H^s` exactly when `⟨η⟩ ^ s 𝓕 f`, with `𝓕 f`
-the Fourier integral, is square integrable. -/
+/-- *Sobolev regularity of an integrable function, on the Fourier side.* The tempered distribution
+of an integrable function {lean}`f` lies in $`H^s` exactly when
+$`\langle\eta\rangle^s \mathcal{F} f`, with {lean}`𝓕 f` the Fourier integral, is square integrable.
+-/
 theorem memSobolev_toL1_iff_memLp_fourier {s : ℝ} {f : E → ℂ} (hf : Integrable f) :
     MemSobolev s 2 ((hf.toL1 f : Lp ℂ 1 (volume : Measure E)) : 𝓢'(E, ℂ)) ↔
       MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • 𝓕 f η) 2 volume := by
@@ -131,9 +139,10 @@ theorem memSobolev_toL1_iff_memLp_fourier {s : ℝ} {f : E → ℂ} (hf : Integr
       simpa using congrArg 𝓕⁻ h𝓕
     exact hu' ▸ hu
 
-/-- **Sobolev regularity from an `L¹` modulus of continuity.** Let `n` be the dimension of `E`.
-If an integrable function `f` satisfies `∫ ‖f (x + h) - f x‖ dx ≤ C ‖h‖ ^ α` for `‖h‖ ≤ 1`, then
-its tempered distribution lies in `H^s` for every `s` with `n < 2 (α - s)`. -/
+/-- *Sobolev regularity from an $`L^1` modulus of continuity.* Let $`n` be the dimension of
+{lean}`E`. If an integrable function {lean}`f` satisfies
+$`\int \|f(x + h) - f(x)\|\, dx \le C \|h\|^\alpha` for $`\|h\| \le 1`, then its tempered
+distribution lies in $`H^s` for every {lean}`s` with $`n < 2 (\alpha - s)`. -/
 theorem memSobolev_toL1_of_integral_norm_sub_le {s C α : ℝ} {f : E → ℂ} (hf : Integrable f)
     (hC : ∀ h : E, ‖h‖ ≤ 1 → ∫ x, ‖f (x + h) - f x‖ ≤ C * ‖h‖ ^ α)
     (hs : (Module.finrank ℝ E : ℝ) < 2 * (α - s)) :

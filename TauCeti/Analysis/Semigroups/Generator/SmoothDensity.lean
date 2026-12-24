@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Semigroups.Generator.SmoothVectors
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
+set_option doc.verso true
+
 /-!
 # Density of smooth semigroup vectors
 
@@ -18,7 +20,7 @@ the smooth-vector form of the standard regularization argument for strongly cont
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Lemma II.1.3.
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Lemma II.1.3.
 -/
 
 public section
@@ -36,7 +38,7 @@ namespace StronglyContinuousSemigroup
 
 variable (S : StronglyContinuousSemigroup X)
 
-/-- A normalized kernel with support in the ball of radius `1/(n+1)` around zero. -/
+/-- A normalized kernel with support in the ball of radius $`1/(n+1)` around zero. -/
 private def smoothBump (n : ℕ) : ContDiffBump (0 : ℝ) :=
   let ε : ℝ := 1 / (n + 1)
   ⟨ε / 2, ε, half_pos (by positivity), half_lt_self (by positivity)⟩

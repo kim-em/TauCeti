@@ -9,22 +9,26 @@ public import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 public import TauCeti.LinearAlgebra.LinearPMap.Shift
 public import TauCeti.Analysis.Semigroups.ExponentialShift
 public import TauCeti.Analysis.Semigroups.Generator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of exponentially shifted semigroups
 
-The exponentially shifted semigroup `t ↦ exp (-omega t) S(t)` has the same generator domain as
-`S`, and its generator is `A - omega I`.  This identifies the shift used to move semigroup growth
-bounds with the scalar shift used in unbounded-resolvent hypotheses.
+The exponentially shifted semigroup $`t \mapsto \exp(-\operatorname{omega}\, t)\, S(t)` has the same
+generator domain as $`S`, and its generator is $`A - \operatorname{omega}(I)`. This identifies the
+shift used to move semigroup growth bounds with the scalar shift used in unbounded-resolvent
+hypotheses.
 
 ## Main result
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.generator_expShift`: the generator of
-  `exp (-omega t) S(t)` is `A - omega I`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.generator_expShift`: the generator of
+  $`\exp(-\operatorname{omega}\, t)\, S(t)` is $`A - \operatorname{omega}(I)`.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section II.1.
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section II.1.
 -/
 
 public section
@@ -38,7 +42,7 @@ open Filter
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-- Exponentially shifting a semigroup shifts the limit of a generator difference quotient by
-`-omega I`. -/
+$`-\operatorname{omega}(I)`. -/
 private theorem tendsto_expShift_genQuot (S : StronglyContinuousSemigroup X) (omega : ℝ)
     {x Ax : X}
     (hgen : Tendsto (fun t : ℝ => (1 / t) • (S.realOperator t x - x))
@@ -64,8 +68,8 @@ private theorem tendsto_expShift_genQuot (S : StronglyContinuousSemigroup X) (om
   rw [S.expShift_realOperator_apply_of_nonneg omega t ht.le]
   module
 
-/-- A vector in `D(A)` remains in the generator domain after exponentially shifting the
-semigroup, and the new generator acts as `A - omega I` there. -/
+/-- A vector in $`D(A)` remains in the generator domain after exponentially shifting the
+semigroup, and the new generator acts as $`A - \operatorname{omega}(I)` there. -/
 private theorem subScalar_generator_le_generator_expShift
     (S : StronglyContinuousSemigroup X) (omega : ℝ) :
     LinearPMap.subScalar S.generator omega ≤ (S.expShift omega).generator := by
@@ -86,8 +90,8 @@ private theorem subScalar_generator_le_generator_expShift
     (tendsto_expShift_genQuot S omega (S.generator_tendsto
       ⟨x, by simpa [S.generator_domain] using x.property⟩))).symm
 
-/-- The generator of the exponentially shifted semigroup `exp (-omega t) S(t)` is
-`A - omega I`, where `A` is the generator of `S`. -/
+/-- The generator of the exponentially shifted semigroup $`\exp(-\operatorname{omega}\, t)\, S(t)`
+is $`A - \operatorname{omega}(I)`, where $`A` is the generator of {lean}`S`. -/
 @[simp]
 theorem generator_expShift (S : StronglyContinuousSemigroup X) (omega : ℝ) :
     (S.expShift omega).generator = LinearPMap.subScalar S.generator omega := by

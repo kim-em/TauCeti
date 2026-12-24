@@ -8,23 +8,26 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import TauCeti.Analysis.Quaternion.QuotientDeriv
 
+set_option doc.verso true
+
 /-!
 # The quaternionic square map and one-sided quotient derivatives
 
 The square map is real differentiable everywhere, but has a left or right quotient derivative
-exactly at the real quaternions. At such a point `q` its slope is `q + q` on either side.
+exactly at the real quaternions. At such a point $`q` its slope is $`q + q` on either side.
 Consequently neither quotient differentiability predicate holds on a nonempty open set.
 These examples distinguish real differentiability from the much more restrictive one-sided
 quaternionic notions, even for a polynomial.
 
 The derivative is computed using Mathlib's real product rule. The obstruction is that the term
-`h ↦ q * h` in `h ↦ q * h + h * q` can be a right multiplication only when `q` is real, and dually.
+$`h \mapsto q \cdot h` in $`h \mapsto q \cdot h + h \cdot q` can be a right multiplication only when
+$`q` is real, and dually.
 
 ## References
 
-* O. Dzagnidze, *On the differentiability of quaternion functions*, arXiv:1203.5619v1,
+* O. Dzagnidze, _On the differentiability of quaternion functions_, arXiv:1203.5619v1,
   §1, p. 2, for the one-sided quotient derivatives.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979),
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979),
   199–225, Theorem 1, for the rigidity of these notions on open sets.
 -/
 
@@ -34,7 +37,8 @@ open scoped Quaternion
 
 namespace TauCeti
 
-/-- The square map has left slope `b` at `q` exactly when `q` is real and `b = q + q`. -/
+/-- The square map has left slope {lean}`b` at {lean}`q` exactly when {lean}`q` is real and
+$`b = q + q`. -/
 @[simp]
 theorem hasLeftQuotientFDerivAt_sq_iff (q b : ℍ) :
     HasLeftQuotientFDerivAt (fun x ↦ x ^ 2) q b ↔ q.im = 0 ∧ b = q + q := by
@@ -70,7 +74,8 @@ theorem hasLeftQuotientFDerivAt_sq_iff (q b : ℍ) :
     intro x
     simp [hc]
 
-/-- The square map has right slope `a` at `q` exactly when `q` is real and `a = q + q`. -/
+/-- The square map has right slope {lean}`a` at {lean}`q` exactly when {lean}`q` is real and
+$`a = q + q`. -/
 @[simp]
 theorem hasRightQuotientFDerivAt_sq_iff (q a : ℍ) :
     HasRightQuotientFDerivAt (fun x ↦ x ^ 2) q a ↔ q.im = 0 ∧ a = q + q := by

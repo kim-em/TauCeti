@@ -19,8 +19,8 @@ set_option doc.verso true
 Let $`E` be a finite-dimensional real inner product space of dimension $`n`. For $`a > 0` the
 *radial stretch* $`x \mapsto \|x\|^{a - 1} \cdot x` is continuous, smooth away from the origin, and
 its classical derivative, taken away from the origin, is a weak derivative on every open set
-({name}`TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`), with $`\|Du\|^n = O(\|x\|^{n(a - 1)})` locally
-integrable since $`n(a - 1) > -n`. With the pointwise distortion of the radial stretch
+({name}`TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`), with $`\|Du\|^n = O(\|x\|^{n(a - 1)})`
+locally integrable since $`n(a - 1) > -n`. With the pointwise distortion of the radial stretch
 ({module}`TauCeti.Analysis.InnerProductSpace.Radial.Stretch`), it is a Euclidean quasiregular map of
 every open set ({name}`TauCeti.IsQuasiregularOn`), with sharp constant:
 
@@ -34,8 +34,9 @@ every open set ({name}`TauCeti.IsQuasiregularOn`), with sharp constant:
   derivative $`a |t|^{a - 1}` is its own determinant, so the map is $`1`-quasiregular for every
   $`a > 0` ({forward}`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_finrank_eq_one`).
 
-For $`a = 0` the map $`x \mapsto \|x\|^{-1} \cdot x` is not continuous at the origin, so it is not quasiregular on
-any open set containing it ({forward}`TauCeti.not_isQuasiregularOn_norm_inv_smul_self`).
+For $`a = 0` the map $`x \mapsto \|x\|^{-1} \cdot x` is not continuous at the origin, so it is not
+quasiregular on any open set containing it
+({forward}`TauCeti.not_isQuasiregularOn_norm_inv_smul_self`).
 
 ## Checks
 

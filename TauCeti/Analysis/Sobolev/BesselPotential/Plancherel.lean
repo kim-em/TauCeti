@@ -13,63 +13,73 @@ import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Assembly
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Plancherel's identity for the `H^{k,2}` and `W^{k,2}` norms
+# Plancherel's identity for the $`H^{k,2}` and $`W^{k,2}` norms
 
-The map `TauCeti.Wkp.toBesselPotentialSpace` identifies Tau Ceti's weak-derivative Sobolev space
-`W^{k,2}(E)` on the whole space with the elements of Mathlib's Bessel-potential space
-`H^{k,2}(E, ℂ)` given by real functions, with equivalent norms. At the exponent `2` Plancherel's
-theorem computes the `H^{k,2}` norm on the Fourier side, which makes the equivalence explicit.
-With Mathlib's normalisation of the Fourier transform, `e^{-2πi⟪x, ξ⟫}` in the exponent, the
-directional derivative `∂_m` has symbol `2πi⟪ξ, m⟫`, while the Bessel potential `J^k` of
-`H^{k,2}` has symbol `(1 + ‖ξ‖²)^{k/2}`. Hence, for `u ∈ H^{k+1,2}(E)` with derivatives `∂ᵢu` along
-an orthonormal basis,
+The map {name}`TauCeti.Wkp.toBesselPotentialSpace` identifies Tau Ceti's weak-derivative Sobolev
+space $`W^{k,2}(E)` on the whole space with the elements of Mathlib's Bessel-potential space
+$`H^{k,2}(E, \mathbb{C})` given by real functions, with equivalent norms. At the exponent $`2`
+Plancherel's theorem computes the $`H^{k,2}` norm on the Fourier side, which makes the equivalence
+explicit. With Mathlib's normalisation of the Fourier transform,
+$`e^{-2\pi i \langle x, \xi \rangle}` in the exponent, the directional derivative $`\partial_m` has
+symbol $`2\pi i \langle \xi, m \rangle`, while the Bessel potential $`J^k` of $`H^{k,2}` has symbol
+$`(1 + \|\xi\|^2)^{k/2}`. Hence, for $`u \in H^{k+1,2}(E)` with derivatives $`\partial_i u` along an
+orthonormal basis,
 
-`‖u‖²_{H^{k+1,2}} = ‖u‖²_{H^{k,2}} + (2π)⁻² ∑ᵢ ‖∂ᵢu‖²_{H^{k,2}}`
+$`\|u\|^2_{H^{k+1,2}} = \|u\|^2_{H^{k,2}} + (2\pi)^{-2} \sum_i \|\partial_i u\|^2_{H^{k,2}}`
 
-(`BesselPotentialSpace.norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq`). Since the
-identification commutes with lowering the order and with weak derivatives, the same identity holds
-for `u ∈ W^{k+1,2}(E)`, with `∂ᵢu ∈ W^{k,2}(E)` (`TauCeti.Wkp.norm_toBesselPotentialSpace_succ_sq`),
-and at order zero the identification is an isometry of `L²`
-(`TauCeti.Wkp.norm_toBesselPotentialSpace_zero`). On the Sobolev side the squared `W^{k+1,2}` norm
-is the squared `W^{k,2}` norm of the order-`k` part plus the squared `L²` norm of the highest weak
-derivative, which is at most `∑ᵢ ‖∂ᵢu‖²_{W^{k,2}}`. Induction on `k` gives, for `u ∈ W^{k,2}(E)`
-and `n` the dimension of `E`,
+({name}`BesselPotentialSpace.norm_sq_eq_norm_inclusion_sq_add_mul_sum_norm_lineDerivCLM_sq`). Since
+the identification commutes with lowering the order and with weak derivatives, the same identity
+holds for $`u \in W^{k+1,2}(E)`, with $`\partial_i u \in W^{k,2}(E)`
+({forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_succ_sq`), and at order zero the identification
+is an isometry of $`L^2` ({forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_zero`). On the Sobolev
+side the squared $`W^{k+1,2}` norm is the squared $`W^{k,2}` norm of the order-$`k` part plus the
+squared $`L^2` norm of the highest weak derivative, which is at most
+$`\sum_i \|\partial_i u\|^2_{W^{k,2}}`. Induction on $`k` gives, for $`u \in W^{k,2}(E)` and $`n`
+the dimension of $`E`,
 
-`‖u‖_{H^{k,2}} ≤ (1 + n / (2π)²)^{k/2} ‖u‖_{W^{k,2}}`,  `‖u‖_{W^{k,2}} ≤ (2π)^k ‖u‖_{H^{k,2}}`
+$`\|u\|_{H^{k,2}} \le (1 + n / (2\pi)^2)^{k/2} \|u\|_{W^{k,2}}`,
+$`\|u\|_{W^{k,2}} \le (2\pi)^k \|u\|_{H^{k,2}}`
 
-(`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`,
-`TauCeti.Wkp.norm_le_two_mul_pi_pow_mul_norm_toBesselPotentialSpace`). The factor `n` in the
-first bound comes from the `W^{k,2}` norm measuring the derivatives of order at least two in
-operator norm, which is bounded below only by `n^{-1/2}` times the square sum of the values on an
+({forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`,
+{forward}`TauCeti.Wkp.norm_le_two_mul_pi_pow_mul_norm_toBesselPotentialSpace`). The factor $`n` in
+the first bound comes from the $`W^{k,2}` norm measuring the derivatives of order at least two in
+operator norm, which is bounded below only by $`n^{-1/2}` times the square sum of the values on an
 orthonormal basis.
 
-At `k = 1` the `W^{1,2}` norm is `‖u‖²_{W^{1,2}} = ‖u‖²_{L²} + ‖∇u‖²_{L²}`, the integral of
-`1 + 4π²‖ξ‖²` against `‖𝓕u‖²`, and the identity reads
-`‖u‖²_{H^{1,2}} = ‖u‖²_{L²} + (2π)⁻² ‖∇u‖²_{L²}`
-(`TauCeti.Wkp.norm_toBesselPotentialSpace_sq`), so that
-`‖u‖_{H^{1,2}} ≤ ‖u‖_{W^{1,2}} ≤ 2π ‖u‖_{H^{1,2}}` (`TauCeti.Wkp.norm_toBesselPotentialSpace_le` and
-the case `k = 1` above). The two norms are not equal: they weigh the gradient differently, by
-`(2π)⁻²` and by `1`. The constants `1` and `2π` are the extreme values of the ratio
-`((1 + 4π²‖ξ‖²) / (1 + ‖ξ‖²))^{1/2}` of the two symbols, approached at low and at high
+At $`k = 1` the $`W^{1,2}` norm is $`\|u\|^2_{W^{1,2}} = \|u\|^2_{L^2} + \|\nabla u\|^2_{L^2}`, the
+integral of $`1 + 4\pi^2\|\xi\|^2` against $`\|\mathcal{F}u\|^2`, and the identity reads
+$`\|u\|^2_{H^{1,2}} = \|u\|^2_{L^2} + (2\pi)^{-2} \|\nabla u\|^2_{L^2}`
+({forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_sq`), so that
+$`\|u\|_{H^{1,2}} \le \|u\|_{W^{1,2}} \le 2\pi \|u\|_{H^{1,2}}`
+({forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_le` and the case $`k = 1` above). The two norms
+are not equal: they weigh the gradient differently, by $`(2\pi)^{-2}` and by $`1`. The constants
+$`1` and $`2\pi` are the extreme values of the ratio
+$`((1 + 4\pi^2\|\xi\|^2) / (1 + \|\xi\|^2))^{1/2}` of the two symbols, approached at low and at high
 frequencies.
 
 ## Main declarations
 
-* `TauCeti.Wkp.norm_toBesselPotentialSpace_zero`: the identification is an isometry at order zero.
-* `TauCeti.Wkp.norm_toBesselPotentialSpace_succ_sq`: Plancherel's identity across one order.
-* `TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`,
-  `TauCeti.Wkp.norm_le_two_mul_pi_pow_mul_norm_toBesselPotentialSpace`: the explicit norm
+* {forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_zero`: the identification is an isometry at
+  order zero.
+* {forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_succ_sq`: Plancherel's identity across one
+  order.
+* {forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`,
+  {forward}`TauCeti.Wkp.norm_le_two_mul_pi_pow_mul_norm_toBesselPotentialSpace`: the explicit norm
   equivalence at every order.
-* `TauCeti.Wkp.norm_toBesselPotentialSpace_sq`, `TauCeti.Wkp.norm_toBesselPotentialSpace_le`:
-  Plancherel's identity and the bound `‖u‖_{H^{1,2}} ≤ ‖u‖_{W^{1,2}}` on `W^{1,2}(E)`.
+* {forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_sq`,
+  {forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_le`: Plancherel's identity and the bound
+  $`\|u\|_{H^{1,2}} \le \|u\|_{W^{1,2}}` on $`W^{1,2}(E)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.4 (characterization of `H^k` by the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.4 (characterization of $`H^k` by the
   Fourier transform).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3.
 -/
 
 public section
@@ -87,7 +97,8 @@ namespace TauCeti
 
 namespace Wkp
 
-/-- At order zero the identification `W^{0,2}(E) = L²(E) → H^{0,2}(E, ℂ)` is an isometry. -/
+/-- At order zero the identification $`W^{0,2}(E) = L^2(E) \to H^{0,2}(E, \mathbb{C})` is an
+isometry. -/
 theorem norm_toBesselPotentialSpace_zero (u : Wkp (volume : Measure E) ⊤ 2 0) :
     ‖toBesselPotentialSpace Nat.one_lt_ofNat ENNReal.ofNat_ne_top 0 u‖ = ‖u‖ := by
   have hvol : (volume : Measure E).restrict ((⊤ : Opens E) : Set E) = volume :=
@@ -107,10 +118,10 @@ theorem norm_toBesselPotentialSpace_zero (u : Wkp (volume : Measure E) ⊤ 2 0) 
   rw [← BesselPotentialSpace.norm_copy (s' := 0) T (by simp), ← BesselPotentialSpace.norm_toLp_eq,
     ← BesselPotentialSpace.inclusionLp_zero, hT, hn, LinearIsometryEquiv.norm_map, value_zero]
 
-/-- **Plancherel's identity across one order.** For `u ∈ W^{k+1,2}(E)` and an orthonormal basis
-`(bᵢ)` of `E`, the `H^{k+1,2}` norm of `u` is given by the `H^{k,2}` norms of its order-`k` part
-and of its derivatives `∂_{bᵢ} u ∈ W^{k,2}(E)`:
-`‖u‖²_{H^{k+1,2}} = ‖u‖²_{H^{k,2}} + (2π)⁻² ∑ᵢ ‖∂_{bᵢ} u‖²_{H^{k,2}}`. -/
+/-- *Plancherel's identity across one order.* For $`u \in W^{k+1,2}(E)` and an orthonormal basis
+$`(b_i)` of {lean}`E`, the $`H^{k+1,2}` norm of {lean}`u` is given by the $`H^{k,2}` norms of its
+order-{lean}`k` part and of its derivatives $`\partial_{b_i} u \in W^{k,2}(E)`:
+$`\|u\|^2_{H^{k+1,2}} = \|u\|^2_{H^{k,2}} + (2\pi)^{-2} \sum_i \|\partial_{b_i} u\|^2_{H^{k,2}}`. -/
 theorem norm_toBesselPotentialSpace_succ_sq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (k : ℕ) (u : Wkp (volume : Measure E) ⊤ 2 (k + 1)) :
     ‖toBesselPotentialSpace Nat.one_lt_ofNat ENNReal.ofNat_ne_top (k + 1) u‖ ^ 2 =
@@ -139,9 +150,11 @@ theorem norm_toBesselPotentialSpace_succ_sq {ι : Type*} [Fintype ι] (b : Ortho
   rwa [BesselPotentialSpace.norm_copy, hincl, Finset.sum_congr rfl fun i _ ↦ by rw [hderiv i]]
     at key
 
-/-- **Plancherel's identity for `W^{1,2}`.** For `u ∈ W^{1,2}(E)`, the norm of `u` in Mathlib's
-Bessel-potential space `H^{1,2}(E, ℂ)` is given by `‖u‖²_{H^{1,2}} = ‖u‖²_{L²} + (2π)⁻² ‖∇u‖²_{L²}`,
-while `‖u‖²_{W^{1,2}} = ‖u‖²_{L²} + ‖∇u‖²_{L²}`. -/
+/-- *Plancherel's identity for $`W^{1,2}`.* For $`u \in W^{1,2}(E)`, the norm of {lean}`u` in
+Mathlib's Bessel-potential space $`H^{1,2}(E, \mathbb{C})` is given by
+$`\|u\|^2_{H^{1,2}} = \|u\|^2_{L^2} + (2\pi)^{-2} \|\nabla u\|^2_{L^2}`, while
+$`\|u\|^2_{W^{1,2}} = \|u\|^2_{L^2} + \|\nabla u\|^2_{L^2}`.
+-/
 theorem norm_toBesselPotentialSpace_sq (u : Wkp (volume : Measure E) ⊤ 2 1) :
     ‖toBesselPotentialSpace Nat.one_lt_ofNat ENNReal.ofNat_ne_top 1 u‖ ^ 2 =
       ‖value 1 u‖ ^ 2 + (2 * π)⁻¹ ^ 2 * ‖iteratedGradient 0 u‖ ^ 2 := by
@@ -151,9 +164,9 @@ theorem norm_toBesselPotentialSpace_sq (u : Wkp (volume : Measure E) ⊤ 2 1) :
   refine congrArg (_ + (2 * π)⁻¹ ^ 2 * ·) (Finset.sum_congr rfl fun i _ ↦ ?_)
   rw [norm_toBesselPotentialSpace_zero]
 
-/-- The `H^{1,2}` norm of `u ∈ W^{1,2}(E)` is at most its `W^{1,2}` norm. At higher orders the
+/-- The $`H^{1,2}` norm of $`u \in W^{1,2}(E)` is at most its $`W^{1,2}` norm. At higher orders the
 constant depends on the dimension
-(`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`). -/
+({forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`). -/
 theorem norm_toBesselPotentialSpace_le (u : Wkp (volume : Measure E) ⊤ 2 1) :
     ‖toBesselPotentialSpace Nat.one_lt_ofNat ENNReal.ofNat_ne_top 1 u‖ ≤ ‖u‖ := by
   refine (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_
@@ -163,7 +176,7 @@ theorem norm_toBesselPotentialSpace_le (u : Wkp (volume : Measure E) ⊤ 2 1) :
     linarith [Real.two_le_pi]))
   nlinarith [sq_nonneg ‖iteratedGradient 0 u‖]
 
-/-- Squared form of `TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`. -/
+/-- Squared form of {forward}`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`. -/
 private theorem norm_toBesselPotentialSpace_sq_le_pow_mul_norm_sq :
     ∀ (k : ℕ) (u : Wkp (volume : Measure E) ⊤ 2 k),
       ‖toBesselPotentialSpace Nat.one_lt_ofNat ENNReal.ofNat_ne_top k u‖ ^ 2 ≤
@@ -195,8 +208,9 @@ private theorem norm_toBesselPotentialSpace_sq_le_pow_mul_norm_sq :
             rw [pow_succ (1 + (Module.finrank ℝ E : ℝ) / (2 * π) ^ 2) k, ← hc_def]
             ring
 
-/-- **The `H^{k,2}` norm is bounded by the `W^{k,2}` norm, explicitly.** For `u ∈ W^{k,2}(E)`,
-`‖u‖_{H^{k,2}} ≤ (1 + n / (2π)²)^{k/2} ‖u‖_{W^{k,2}}`, where `n` is the dimension of `E`. -/
+/-- *The $`H^{k,2}` norm is bounded by the $`W^{k,2}` norm, explicitly.* For $`u \in W^{k,2}(E)`,
+$`\|u\|_{H^{k,2}} \le (1 + n / (2\pi)^2)^{k/2} \|u\|_{W^{k,2}}`, where $`n` is the dimension of
+{lean}`E`. -/
 theorem norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm (k : ℕ)
     (u : Wkp (volume : Measure E) ⊤ 2 k) :
     ‖toBesselPotentialSpace Nat.one_lt_ofNat ENNReal.ofNat_ne_top k u‖ ≤
@@ -205,9 +219,9 @@ theorem norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm (k : ℕ)
   rw [mul_pow, ← pow_mul, mul_comm k 2, pow_mul, Real.sq_sqrt (by positivity)]
   exact norm_toBesselPotentialSpace_sq_le_pow_mul_norm_sq k u
 
-/-- **The `W^{k,2}` norm is bounded by the `H^{k,2}` norm, explicitly.** For `u ∈ W^{k,2}(E)`,
-`‖u‖_{W^{k,2}} ≤ (2π)^k ‖u‖_{H^{k,2}}`. At `k = 1` the constant `2π` is the supremum of the ratio
-`((1 + 4π²‖ξ‖²) / (1 + ‖ξ‖²))^{1/2}` of the two symbols. -/
+/-- *The $`W^{k,2}` norm is bounded by the $`H^{k,2}` norm, explicitly.* For $`u \in W^{k,2}(E)`,
+$`\|u\|_{W^{k,2}} \le (2\pi)^k \|u\|_{H^{k,2}}`. At $`k = 1` the constant $`2\pi` is the supremum of
+the ratio $`((1 + 4\pi^2\|\xi\|^2) / (1 + \|\xi\|^2))^{1/2}` of the two symbols. -/
 theorem norm_le_two_mul_pi_pow_mul_norm_toBesselPotentialSpace :
     ∀ (k : ℕ) (u : Wkp (volume : Measure E) ⊤ 2 k),
       ‖u‖ ≤ (2 * π) ^ k * ‖toBesselPotentialSpace Nat.one_lt_ofNat ENNReal.ofNat_ne_top k u‖

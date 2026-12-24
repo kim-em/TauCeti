@@ -8,31 +8,35 @@ module
 public import TauCeti.Analysis.Semigroups.Similarity
 public import TauCeti.Analysis.Semigroups.Generator.Basic
 import TauCeti.Analysis.Semigroups.Generator.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator of a similar semigroup
 
-The transported semigroup `S.similar e` of `TauCeti.Analysis.Semigroups.Similarity` has the
-transported generator: the domain is the image of `D(A)` under `e`, and the action is
-`e ∘ A ∘ e⁻¹`.
+The transported semigroup $`\operatorname{similar}(S, e)` of
+{module}`TauCeti.Analysis.Semigroups.Similarity` has the transported generator: the domain is the
+image of $`D(A)` under $`e`, and the action is $`e \circ A \circ e^{-1}`.
 
-The first application is a commutation criterion.  A semigroup whose generator commutes with an
-invertible operator `J` has `J ∘ S t ∘ J⁻¹` with the same generator, so by uniqueness it agrees
-with `S`; this is how complex linearity of a semigroup is read off its generator.
+The first application is a commutation criterion. A semigroup whose generator commutes with an
+invertible operator $`J` has $`J \circ S t \circ J^{-1}` with the same generator, so by uniqueness
+it agrees with $`S`; this is how complex linearity of a semigroup is read off its generator.
 
 ## Main definitions and results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.mem_similar_domain_iff`: `y` is in the
-  transported generator domain iff `e⁻¹ y` is in the original one.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.similar_generator_apply`: the transported
-  generator is `e ∘ A ∘ e⁻¹`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.similar_eq_self_of_generator_comm` and
-  `map_comm_of_generator_comm`: the commutation criterion, `S.similar e = S`
-  when `e` commutes with the generator, so `S t` commutes with `e`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.mem_similar_domain_iff`: $`y` is in the
+  transported generator domain iff $`e^{-1} y` is in the original one.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.similar_generator_apply`: the transported
+  generator is $`e \circ A \circ e^{-1}`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.similar_eq_self_of_generator_comm` and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.map_comm_of_generator_comm)}`map_comm_of_generator_comm`:
+  the commutation criterion, {name}`TauCeti.Semigroups.StronglyContinuousSemigroup.similar` of $`S`
+  and $`e` equals $`S` when $`e` commutes with the generator, so $`S(t)` commutes with $`e`.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section II.2.1.
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section II.2.1.
 -/
 
 public section
@@ -50,14 +54,14 @@ variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddComm
   [NormedSpace ℝ Y]
 
 /-- The generator difference quotient of the transported semigroup is the transported difference
-quotient of `S`. -/
+quotient of {lean}`S`. -/
 private theorem similar_genQuot_eq (S : StronglyContinuousSemigroup X) (e : X ≃L[ℝ] Y) (t : ℝ)
     (y : Y) : (1 / t) • ((S.similar e).realOperator t y - y) =
       e ((1 / t) • (S.realOperator t (e.symm y) - e.symm y)) := by
   rw [similar_realOperator_apply, e.map_smul, e.map_sub, e.apply_symm_apply]
 
-/-- `y` lies in the generator domain of the transported semigroup iff `e⁻¹ y` lies in the
-generator domain of `S`. -/
+/-- {lean}`y` lies in the generator domain of the transported semigroup iff $`e^{-1} y` lies in the
+generator domain of {lean}`S`. -/
 @[simp]
 theorem mem_similar_domain_iff (S : StronglyContinuousSemigroup X) (e : X ≃L[ℝ] Y) (y : Y) :
     y ∈ (S.similar e).domain ↔ e.symm y ∈ S.domain := by
@@ -72,7 +76,7 @@ theorem mem_similar_domain_iff (S : StronglyContinuousSemigroup X) (e : X ≃L[�
     refine ((e.continuous.tendsto z).comp hz).congr' (Eventually.of_forall fun t => ?_)
     simp only [Function.comp_apply, similar_genQuot_eq]
 
-/-- The generator of the transported semigroup is `e ∘ A ∘ e⁻¹`. -/
+/-- The generator of the transported semigroup is $`e \circ A \circ e^{-1}`. -/
 theorem similar_generator_apply (S : StronglyContinuousSemigroup X) (e : X ≃L[ℝ] Y) {y : Y}
     (hy : y ∈ (S.similar e).domain) :
     (S.similar e).generator ⟨y, by rw [(S.similar e).generator_domain]; exact hy⟩ =
@@ -85,9 +89,9 @@ theorem similar_generator_apply (S : StronglyContinuousSemigroup X) (e : X ≃L[
     (Eventually.of_forall fun t => ?_)
   simp only [Function.comp_apply, similar_genQuot_eq]
 
-/-- **Commutation criterion.** A C₀-semigroup whose generator commutes with an invertible
-operator `e` (in the sense that `e` maps the generator domain onto itself and intertwines the
-generator) is invariant under conjugation by `e`: `S.similar e = S`. -/
+/-- *Commutation criterion.* A C₀-semigroup whose generator commutes with an invertible operator
+{lean}`e` (in the sense that {lean}`e` maps the generator domain onto itself and intertwines the
+generator) is invariant under conjugation by {lean}`e`: {lean}`S.similar e = S`. -/
 theorem similar_eq_self_of_generator_comm [CompleteSpace X] (S : StronglyContinuousSemigroup X)
     (e : X ≃L[ℝ] X) (hdom : ∀ x, e x ∈ S.domain ↔ x ∈ S.domain)
     (hcomm : ∀ (x : X) (hx : x ∈ S.generator.domain),

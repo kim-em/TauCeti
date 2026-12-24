@@ -7,35 +7,42 @@ module
 
 public import TauCeti.Analysis.Quaternion.QuotientDeriv
 import TauCeti.Analysis.Quaternion.PartialDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient derivatives of real-valued quaternionic functions
 
-A real-valued function `g : ℍ → ℝ`, viewed as the quaternion-valued function
-`x ↦ (g x : ℍ)`, has a left or right quotient slope at `q` only in the degenerate way: the slope
-is `0` and the real derivative of `g` at `q` vanishes. The reason is that the real derivative of
-`x ↦ (g x : ℍ)` takes real values, whereas `h ↦ h * b` and `h ↦ b * h` reach the nonreal
-quaternion `i` for every `b ≠ 0`.
+A real-valued function $`g : \mathbb{H} \to \mathbb{R}`, viewed as the quaternion-valued function
+$`x \mapsto (g x : \mathbb{H})`, has a left or right quotient slope at $`q` only in the degenerate
+way: the slope is $`0` and the real derivative of $`g` at $`q` vanishes. The reason is that the real
+derivative of $`x \mapsto (g x : \mathbb{H})` takes real values, whereas $`h \mapsto h \cdot b` and
+$`h \mapsto b \cdot h` reach the nonreal quaternion $`i` for every $`b \ne 0`.
 
-In particular the four coordinate projections `x ↦ x.re`, `x ↦ x.imI`, `x ↦ x.imJ` and
-`x ↦ x.imK`, whose real derivatives are nonzero real-linear functionals of rank one, have no
-one-sided quotient slope at any point, although they are real-linear.
+In particular the four coordinate projections {lean}`fun x : Quaternion ℝ ↦ x.re`,
+{lean}`fun x : Quaternion ℝ ↦ x.imI`, {lean}`fun x : Quaternion ℝ ↦ x.imJ` and
+{lean}`fun x : Quaternion ℝ ↦ x.imK`, whose real derivatives are nonzero real-linear functionals of
+rank one, have no one-sided quotient slope at any point, although they are real-linear.
 
 ## Main results
 
-* `TauCeti.hasLeftQuotientFDerivAt_coe_comp_iff` and its right counterpart: `x ↦ (g x : ℍ)` has
-  slope `b` at `q` exactly when `b = 0` and `g` has real derivative `0` at `q`.
-* `TauCeti.leftQuotientDifferentiableAt_coe_comp_iff` and its right counterpart: some slope
-  exists exactly when the real derivative of `g` at `q` is `0`.
-* `HasFDerivAt.not_leftQuotientDifferentiableAt_coe_comp` and its right counterpart: a nonzero
-  real derivative excludes every one-sided slope.
-* `TauCeti.not_leftQuotientDifferentiableAt_re`, `TauCeti.not_hasLeftQuotientFDerivAt_re`, their
-  right counterparts and the analogues for `imI`, `imJ` and `imK`: the coordinate projections have
-  no one-sided slope at any point.
+* {forward}`TauCeti.hasLeftQuotientFDerivAt_coe_comp_iff` and its right counterpart:
+  $`x \mapsto (g x : \mathbb{H})` has slope $`b` at $`q` exactly when $`b = 0` and $`g` has real
+  derivative $`0` at $`q`.
+* {forward}`TauCeti.leftQuotientDifferentiableAt_coe_comp_iff` and its right counterpart: some slope
+  exists exactly when the real derivative of $`g` at $`q` is $`0`.
+* {forward}`HasFDerivAt.not_leftQuotientDifferentiableAt_coe_comp` and its right counterpart: a
+  nonzero real derivative excludes every one-sided slope.
+* {forward}`TauCeti.not_leftQuotientDifferentiableAt_re`,
+  {forward}`TauCeti.not_hasLeftQuotientFDerivAt_re`, their right counterparts and the analogues for
+  {name (full := QuaternionAlgebra.imI)}`imI`, {name (full := QuaternionAlgebra.imJ)}`imJ` and
+  {name (full := QuaternionAlgebra.imK)}`imK`: the coordinate projections have no one-sided slope at
+  any point.
 
 ## References
 
-* O. Dzagnidze, *On the differentiability of quaternion functions*, arXiv:1203.5619v1, §1, p. 2,
+* O. Dzagnidze, _On the differentiability of quaternion functions_, arXiv:1203.5619v1, §1, p. 2,
   for the one-sided quotient derivatives.
 -/
 
@@ -47,8 +54,8 @@ namespace TauCeti
 
 variable {g : ℍ → ℝ} {q b : ℍ}
 
-/-- A real-valued function `x ↦ (g x : ℍ)` has left slope `b` at `q` exactly when `b = 0` and the
-real derivative of `g` at `q` is `0`. -/
+/-- A real-valued function $`x \mapsto (g x : \mathbb{H})` has left slope {lean}`b` at {lean}`q`
+exactly when $`b = 0` and the real derivative of {lean}`g` at {lean}`q` is $`0`. -/
 theorem hasLeftQuotientFDerivAt_coe_comp_iff :
     HasLeftQuotientFDerivAt (fun x ↦ (g x : ℍ)) q b ↔ b = 0 ∧ HasFDerivAt g (0 : ℍ →L[ℝ] ℝ) q := by
   refine ⟨fun hb ↦ ?_, fun ⟨hb, hg⟩ ↦ ?_⟩
@@ -64,8 +71,8 @@ theorem hasLeftQuotientFDerivAt_coe_comp_iff :
   · simpa [hb, hasLeftQuotientFDerivAt_iff_hasFDerivAt] using
       Quaternion.hasFDerivAt_coe_comp_iff.mpr hg
 
-/-- A real-valued function `x ↦ (g x : ℍ)` has right slope `b` at `q` exactly when `b = 0` and the
-real derivative of `g` at `q` is `0`. -/
+/-- A real-valued function $`x \mapsto (g x : \mathbb{H})` has right slope {lean}`b` at {lean}`q`
+exactly when $`b = 0` and the real derivative of {lean}`g` at {lean}`q` is $`0`. -/
 theorem hasRightQuotientFDerivAt_coe_comp_iff :
     HasRightQuotientFDerivAt (fun x ↦ (g x : ℍ)) q b ↔ b = 0 ∧ HasFDerivAt g (0 : ℍ →L[ℝ] ℝ) q := by
   refine ⟨fun hb ↦ ?_, fun ⟨hb, hg⟩ ↦ ?_⟩
@@ -81,15 +88,15 @@ theorem hasRightQuotientFDerivAt_coe_comp_iff :
   · simpa [hb, hasRightQuotientFDerivAt_iff_hasFDerivAt] using
       Quaternion.hasFDerivAt_coe_comp_iff.mpr hg
 
-/-- A real-valued function `x ↦ (g x : ℍ)` is left quotient differentiable at `q` exactly when the
-real derivative of `g` at `q` is `0`. -/
+/-- A real-valued function $`x \mapsto (g x : \mathbb{H})` is left quotient differentiable at
+{lean}`q` exactly when the real derivative of {lean}`g` at {lean}`q` is $`0`. -/
 theorem leftQuotientDifferentiableAt_coe_comp_iff :
     LeftQuotientDifferentiableAt (fun x ↦ (g x : ℍ)) q ↔ HasFDerivAt g (0 : ℍ →L[ℝ] ℝ) q :=
   ⟨fun h ↦ (hasLeftQuotientFDerivAt_coe_comp_iff.mp h.hasLeftQuotientFDerivAt).2,
     fun hg ↦ (hasLeftQuotientFDerivAt_coe_comp_iff.mpr ⟨rfl, hg⟩).leftQuotientDifferentiableAt⟩
 
-/-- A real-valued function `x ↦ (g x : ℍ)` is right quotient differentiable at `q` exactly when the
-real derivative of `g` at `q` is `0`. -/
+/-- A real-valued function $`x \mapsto (g x : \mathbb{H})` is right quotient differentiable at
+{lean}`q` exactly when the real derivative of {lean}`g` at {lean}`q` is $`0`. -/
 theorem rightQuotientDifferentiableAt_coe_comp_iff :
     RightQuotientDifferentiableAt (fun x ↦ (g x : ℍ)) q ↔ HasFDerivAt g (0 : ℍ →L[ℝ] ℝ) q :=
   ⟨fun h ↦ (hasRightQuotientFDerivAt_coe_comp_iff.mp h.hasRightQuotientFDerivAt).2,
@@ -97,15 +104,15 @@ theorem rightQuotientDifferentiableAt_coe_comp_iff :
 
 end TauCeti
 
-/-- A real-valued function with a nonzero real derivative at `q` has no left quotient slope at
-`q`. -/
+/-- A real-valued function with a nonzero real derivative at {lean}`q` has no left quotient slope at
+{lean}`q`. -/
 theorem HasFDerivAt.not_leftQuotientDifferentiableAt_coe_comp {g : ℍ → ℝ} {g' : ℍ →L[ℝ] ℝ}
     {q : ℍ} (hg : HasFDerivAt g g' q) (hg' : g' ≠ 0) :
     ¬TauCeti.LeftQuotientDifferentiableAt (fun x ↦ (g x : ℍ)) q := fun h ↦
   hg' (hg.unique (TauCeti.leftQuotientDifferentiableAt_coe_comp_iff.mp h))
 
-/-- A real-valued function with a nonzero real derivative at `q` has no right quotient slope at
-`q`. -/
+/-- A real-valued function with a nonzero real derivative at {lean}`q` has no right quotient slope
+at {lean}`q`. -/
 theorem HasFDerivAt.not_rightQuotientDifferentiableAt_coe_comp {g : ℍ → ℝ} {g' : ℍ →L[ℝ] ℝ}
     {q : ℍ} (hg : HasFDerivAt g g' q) (hg' : g' ≠ 0) :
     ¬TauCeti.RightQuotientDifferentiableAt (fun x ↦ (g x : ℍ)) q := fun h ↦
@@ -126,105 +133,115 @@ private theorem not_quotientDifferentiableAt_linearMap (φ : ℍ →ₗ[ℝ] ℝ
   exact ⟨hφ.not_leftQuotientDifferentiableAt_coe_comp hne,
     hφ.not_rightQuotientDifferentiableAt_coe_comp hne⟩
 
-/-- The real part map `x ↦ x.re` has no left quotient slope at any point. -/
+/-- The real part map {lean}`fun x : Quaternion ℝ ↦ x.re` has no left quotient slope at any point.
+-/
 @[simp]
 theorem not_leftQuotientDifferentiableAt_re (q : ℍ) :
     ¬LeftQuotientDifferentiableAt (fun x : ℍ ↦ (x.re : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.reₗ (-1 : ℝ) 0 (-1))
     (x := 1) (by simp) q).1
 
-/-- The real part map `x ↦ x.re` has no left quotient slope `b` at any point. -/
+/-- The real part map {lean}`fun x : Quaternion ℝ ↦ x.re` has no left quotient slope {lean}`b` at
+any point. -/
 @[simp]
 theorem not_hasLeftQuotientFDerivAt_re (q b : ℍ) :
     ¬HasLeftQuotientFDerivAt (fun x : ℍ ↦ (x.re : ℍ)) q b := fun h ↦
   not_leftQuotientDifferentiableAt_re q h.leftQuotientDifferentiableAt
 
-/-- The real part map `x ↦ x.re` has no right quotient slope at any point. -/
+/-- The real part map {lean}`fun x : Quaternion ℝ ↦ x.re` has no right quotient slope at any point.
+-/
 @[simp]
 theorem not_rightQuotientDifferentiableAt_re (q : ℍ) :
     ¬RightQuotientDifferentiableAt (fun x : ℍ ↦ (x.re : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.reₗ (-1 : ℝ) 0 (-1))
     (x := 1) (by simp) q).2
 
-/-- The real part map `x ↦ x.re` has no right quotient slope `b` at any point. -/
+/-- The real part map {lean}`fun x : Quaternion ℝ ↦ x.re` has no right quotient slope {lean}`b` at
+any point. -/
 @[simp]
 theorem not_hasRightQuotientFDerivAt_re (q b : ℍ) :
     ¬HasRightQuotientFDerivAt (fun x : ℍ ↦ (x.re : ℍ)) q b := fun h ↦
   not_rightQuotientDifferentiableAt_re q h.rightQuotientDifferentiableAt
 
-/-- The coordinate `x ↦ x.imI` has no left quotient slope at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imI` has no left quotient slope at any point. -/
 @[simp]
 theorem not_leftQuotientDifferentiableAt_imI (q : ℍ) :
     ¬LeftQuotientDifferentiableAt (fun x : ℍ ↦ (x.imI : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.imIₗ (-1 : ℝ) 0 (-1))
     (x := ⟨0, 1, 0, 0⟩) (by simp) q).1
 
-/-- The coordinate `x ↦ x.imI` has no left quotient slope `b` at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imI` has no left quotient slope {lean}`b` at any
+point. -/
 @[simp]
 theorem not_hasLeftQuotientFDerivAt_imI (q b : ℍ) :
     ¬HasLeftQuotientFDerivAt (fun x : ℍ ↦ (x.imI : ℍ)) q b := fun h ↦
   not_leftQuotientDifferentiableAt_imI q h.leftQuotientDifferentiableAt
 
-/-- The coordinate `x ↦ x.imI` has no right quotient slope at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imI` has no right quotient slope at any point. -/
 @[simp]
 theorem not_rightQuotientDifferentiableAt_imI (q : ℍ) :
     ¬RightQuotientDifferentiableAt (fun x : ℍ ↦ (x.imI : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.imIₗ (-1 : ℝ) 0 (-1))
     (x := ⟨0, 1, 0, 0⟩) (by simp) q).2
 
-/-- The coordinate `x ↦ x.imI` has no right quotient slope `b` at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imI` has no right quotient slope {lean}`b` at any
+point. -/
 @[simp]
 theorem not_hasRightQuotientFDerivAt_imI (q b : ℍ) :
     ¬HasRightQuotientFDerivAt (fun x : ℍ ↦ (x.imI : ℍ)) q b := fun h ↦
   not_rightQuotientDifferentiableAt_imI q h.rightQuotientDifferentiableAt
 
-/-- The coordinate `x ↦ x.imJ` has no left quotient slope at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imJ` has no left quotient slope at any point. -/
 @[simp]
 theorem not_leftQuotientDifferentiableAt_imJ (q : ℍ) :
     ¬LeftQuotientDifferentiableAt (fun x : ℍ ↦ (x.imJ : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.imJₗ (-1 : ℝ) 0 (-1))
     (x := ⟨0, 0, 1, 0⟩) (by simp) q).1
 
-/-- The coordinate `x ↦ x.imJ` has no left quotient slope `b` at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imJ` has no left quotient slope {lean}`b` at any
+point. -/
 @[simp]
 theorem not_hasLeftQuotientFDerivAt_imJ (q b : ℍ) :
     ¬HasLeftQuotientFDerivAt (fun x : ℍ ↦ (x.imJ : ℍ)) q b := fun h ↦
   not_leftQuotientDifferentiableAt_imJ q h.leftQuotientDifferentiableAt
 
-/-- The coordinate `x ↦ x.imJ` has no right quotient slope at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imJ` has no right quotient slope at any point. -/
 @[simp]
 theorem not_rightQuotientDifferentiableAt_imJ (q : ℍ) :
     ¬RightQuotientDifferentiableAt (fun x : ℍ ↦ (x.imJ : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.imJₗ (-1 : ℝ) 0 (-1))
     (x := ⟨0, 0, 1, 0⟩) (by simp) q).2
 
-/-- The coordinate `x ↦ x.imJ` has no right quotient slope `b` at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imJ` has no right quotient slope {lean}`b` at any
+point. -/
 @[simp]
 theorem not_hasRightQuotientFDerivAt_imJ (q b : ℍ) :
     ¬HasRightQuotientFDerivAt (fun x : ℍ ↦ (x.imJ : ℍ)) q b := fun h ↦
   not_rightQuotientDifferentiableAt_imJ q h.rightQuotientDifferentiableAt
 
-/-- The coordinate `x ↦ x.imK` has no left quotient slope at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imK` has no left quotient slope at any point. -/
 @[simp]
 theorem not_leftQuotientDifferentiableAt_imK (q : ℍ) :
     ¬LeftQuotientDifferentiableAt (fun x : ℍ ↦ (x.imK : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.imKₗ (-1 : ℝ) 0 (-1))
     (x := ⟨0, 0, 0, 1⟩) (by simp) q).1
 
-/-- The coordinate `x ↦ x.imK` has no left quotient slope `b` at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imK` has no left quotient slope {lean}`b` at any
+point. -/
 @[simp]
 theorem not_hasLeftQuotientFDerivAt_imK (q b : ℍ) :
     ¬HasLeftQuotientFDerivAt (fun x : ℍ ↦ (x.imK : ℍ)) q b := fun h ↦
   not_leftQuotientDifferentiableAt_imK q h.leftQuotientDifferentiableAt
 
-/-- The coordinate `x ↦ x.imK` has no right quotient slope at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imK` has no right quotient slope at any point. -/
 @[simp]
 theorem not_rightQuotientDifferentiableAt_imK (q : ℍ) :
     ¬RightQuotientDifferentiableAt (fun x : ℍ ↦ (x.imK : ℍ)) q :=
   (not_quotientDifferentiableAt_linearMap (QuaternionAlgebra.imKₗ (-1 : ℝ) 0 (-1))
     (x := ⟨0, 0, 0, 1⟩) (by simp) q).2
 
-/-- The coordinate `x ↦ x.imK` has no right quotient slope `b` at any point. -/
+/-- The coordinate {lean}`fun x : Quaternion ℝ ↦ x.imK` has no right quotient slope {lean}`b` at any
+point. -/
 @[simp]
 theorem not_hasRightQuotientFDerivAt_imK (q b : ℍ) :
     ¬HasRightQuotientFDerivAt (fun x : ℍ ↦ (x.imK : ℍ)) q b := fun h ↦

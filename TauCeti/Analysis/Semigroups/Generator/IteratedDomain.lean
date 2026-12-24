@@ -8,32 +8,37 @@ module
 public import TauCeti.Analysis.Normed.Operator.Dense
 public import TauCeti.Analysis.Semigroups.Resolvent.Identity
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.DomainPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The iterated generator domains of a strongly continuous semigroup are dense
 
-`StronglyContinuousSemigroup.dense_domain` says that the domain `D(A)` of the infinitesimal
-generator is dense. This file proves the same for every iterate: the domain `D(Aⁿ)` of the
-`n`-th iterate of the generator is dense as well, and is preserved by every semigroup operator.
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.dense_domain)}`StronglyContinuousSemigroup.dense_domain`
+says that the domain $`D(A)` of the infinitesimal generator is dense. This file proves the same for
+every iterate: the domain $`D(A^n)` of the $`n`-th iterate of the generator is dense as well, and is
+preserved by every semigroup operator.
 
-The regularising maps are the powers of the resolvent. `R(lambda)ⁿ` lands in `D(Aⁿ)`
-(`TauCeti.resolvent_pow_mem_domainPow`), and `lambdaⁿ R(lambda)ⁿ` converges strongly to the
-identity as `lambda → ∞`, so every vector is a limit of vectors of `D(Aⁿ)`. The convergence is
-proved here at a general growth exponent: the exponent-zero statement
-`TauCeti.Semigroups.tendsto_smul_resolvent_apply_atTop` asks for `‖R(lambda)‖ ≤ M / lambda`,
-which a semigroup only satisfies once its growth exponent is at most `0`.
+The regularising maps are the powers of the resolvent. $`R(\lambda)^n` lands in $`D(A^n)`
+({name}`TauCeti.resolvent_pow_mem_domainPow`), and $`\lambda^n R(\lambda)^n` converges strongly to
+the identity as $`\lambda \to \infty`, so every vector is a limit of vectors of $`D(A^n)`. The
+convergence is proved here at a general growth exponent: the exponent-zero statement
+{name (scope := "TauCeti.Analysis.Semigroups.Generation.Yosida.Basic")}`TauCeti.Semigroups.tendsto_smul_resolvent_apply_atTop`
+asks for $`\|R(\lambda)\| \le M / \lambda`, which a semigroup only satisfies once its growth
+exponent is at most $`0`.
 
 ## Main results
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_mem_domainPow`: every `S t`
-  preserves `D(Aⁿ)`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_smul_resolventFun_apply`:
-  `lambda R(lambda) x → x` as `lambda → ∞`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.dense_domainPow`: `D(Aⁿ)` is dense.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_mem_domainPow`: every
+  $`S(t)` preserves $`D(A^n)`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_smul_resolventFun_apply`:
+  $`\lambda R(\lambda)(x) \to x` as $`\lambda \to \infty`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.dense_domainPow`: $`D(A^n)` is dense.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Lemma II.1.3 and
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Lemma II.1.3 and
 Theorem II.1.10; Pazy, *Semigroups of Linear Operators and Applications to Partial Differential
 Equations*, Theorem 1.2.7.
 -/
@@ -54,7 +59,7 @@ namespace StronglyContinuousSemigroup
 variable (S : StronglyContinuousSemigroup X) {omega M : ℝ}
 
 omit [CompleteSpace X] in
-/-- Every semigroup operator preserves each iterated generator domain `D(Aⁿ)`. -/
+/-- Every semigroup operator preserves each iterated generator domain $`D(A^n)`. -/
 theorem realOperator_mem_domainPow {t : ℝ} {n : ℕ} {x : X}
     (hx : x ∈ S.generator.domainPow n) :
     S.realOperator t x ∈ S.generator.domainPow n := by
@@ -72,7 +77,7 @@ theorem realOperator_mem_domainPow {t : ℝ} {n : ℕ} {x : X}
 /-! ## Strong convergence of the scaled resolvents -/
 
 /-- On the generator domain the scaled resolvent differs from the identity by the resolvent of
-`A x`: `lambda R(lambda) x - x = R(lambda) (A x)`. -/
+$`A(x)`: $`\lambda R(\lambda)(x) - x = R(\lambda)(A(x))`. -/
 private theorem smul_resolventFun_sub_self (hb : S.HasGrowthBound omega M) {lambda : ℝ}
     (hlt : omega < lambda) {x : X} (hxd : x ∈ S.generator.domain) :
     lambda • S.resolventFun hb lambda x - x = S.resolventFun hb lambda (S.generator ⟨x, hxd⟩) := by
@@ -83,8 +88,9 @@ private theorem smul_resolventFun_sub_self (hb : S.HasGrowthBound omega M) {lamb
   rw [← heq, LinearPMap.resolvent_apply_comm hres ⟨x, hxd⟩, LinearPMap.apply_resolvent hres x]
 
 omit [CompleteSpace X] in
-/-- Beyond `2 |omega| + 1` the scaled resolvent `lambda R(lambda)` is bounded by `2 M`. The
-factor `2` absorbs the difference between `lambda` and `lambda - omega`. -/
+/-- Beyond {lean}`2 * |omega| + 1` the scaled resolvent $`\lambda R(\lambda)` is bounded by
+{lean}`2 * M`. The factor $`2` absorbs the difference between {lean}`lambda` and
+{lean}`lambda - omega`. -/
 private theorem norm_smul_resolventFun_le (hb : S.HasGrowthBound omega M) {lambda : ℝ}
     (hlambda : 2 * |omega| + 1 ≤ lambda) :
     ‖lambda • S.resolventFun hb lambda‖ ≤ 2 * M := by
@@ -123,8 +129,8 @@ private theorem tendsto_smul_resolventFun_apply_of_mem (hb : S.HasGrowthBound om
     simpa using hdiv.mul_const ‖S.generator ⟨x, hxd⟩‖
   simpa using (squeeze_zero_norm' hbnd hzero).add_const x
 
-/-- **The scaled resolvents converge strongly to the identity.** For a C₀-semigroup with growth
-bound `(omega, M)`, `lambda R(lambda) x → x` as `lambda → ∞`, for every `x`. -/
+/-- *The scaled resolvents converge strongly to the identity.* For a C₀-semigroup with growth bound
+{lean}`(omega, M)`, $`\lambda R(\lambda)(x) \to x` as $`\lambda \to \infty`, for every {lean}`x`. -/
 theorem tendsto_smul_resolventFun_apply (hb : S.HasGrowthBound omega M) (x : X) :
     Tendsto (fun lambda : ℝ => lambda • S.resolventFun hb lambda x) atTop (nhds x) := by
   have hbound : ∀ᶠ lambda : ℝ in atTop, ‖lambda • S.resolventFun hb lambda‖ ≤ 2 * M := by
@@ -141,8 +147,8 @@ theorem tendsto_smul_resolventFun_apply (hb : S.HasGrowthBound omega M) (x : X) 
     (f := fun lambda : ℝ => lambda • S.resolventFun hb lambda) (g := 1) (C := 2 * M)
     hdense hbound htend x
 
-/-- If `f lambda → x`, then applying the scaled resolvent along the way does not change the
-limit. This is the induction step behind the convergence of `lambdaⁿ R(lambda)ⁿ`. -/
+/-- If $`f(\lambda) \to x`, then applying the scaled resolvent along the way does not change the
+limit. This is the induction step behind the convergence of $`\lambda^n R(\lambda)^n`. -/
 private theorem tendsto_smul_resolventFun_comp (hb : S.HasGrowthBound omega M) {f : ℝ → X} {x : X}
     (hf : Tendsto f atTop (nhds x)) :
     Tendsto (fun lambda : ℝ => lambda • S.resolventFun hb lambda (f lambda)) atTop (nhds x) := by
@@ -153,8 +159,8 @@ private theorem tendsto_smul_resolventFun_comp (hb : S.HasGrowthBound omega M) {
     (ContinuousLinearMap.tendsto_apply_of_eventually_norm_le hbound
       (S.tendsto_smul_resolventFun_apply hb x) hf)
 
-/-- **The iterated scaled resolvents converge strongly to the identity**:
-`lambdaⁿ R(lambda)ⁿ x → x` as `lambda → ∞`. -/
+/-- *The iterated scaled resolvents converge strongly to the identity*:
+$`\lambda^n R(\lambda)^n(x) \to x` as $`\lambda \to \infty`. -/
 theorem tendsto_pow_smul_resolventFun_pow_apply (hb : S.HasGrowthBound omega M) (n : ℕ) (x : X) :
     Tendsto (fun lambda : ℝ => (lambda ^ n) • ((S.resolventFun hb lambda ^ n) x)) atTop
       (nhds x) := by
@@ -164,8 +170,8 @@ theorem tendsto_pow_smul_resolventFun_pow_apply (hb : S.HasGrowthBound omega M) 
       refine (S.tendsto_smul_resolventFun_comp hb ih).congr fun lambda => ?_
       simp only [map_smul, smul_smul, pow_succ', mul_apply_eq_comp]
 
-/-- Density of `D(Aⁿ)` at a prescribed growth bound; the growth bound is only a device for
-naming the resolvent, and `StronglyContinuousSemigroup.dense_domainPow` drops it. -/
+/-- Density of $`D(A^n)` at a prescribed growth bound; the growth bound is only a device for
+naming the resolvent, and {forward}`StronglyContinuousSemigroup.dense_domainPow` drops it. -/
 private theorem dense_domainPow_of (hb : S.HasGrowthBound omega M) (n : ℕ) :
     Dense (S.generator.domainPow n : Set X) := by
   intro x
@@ -177,10 +183,10 @@ private theorem dense_domainPow_of (hb : S.HasGrowthBound omega M) (n : ℕ) :
   rw [heq]
   exact resolvent_pow_mem_domainPow (S.mem_continuousResolventSet_generator hb hlt) n x
 
-/-- **The iterated generator domains are dense.** For every `n`, the domain `D(Aⁿ)` of the
-`n`-th iterate of the infinitesimal generator of a C₀-semigroup is dense in the whole space.
+/-- *The iterated generator domains are dense.* For every {lean}`n`, the domain $`D(A^n)` of the
+{lean}`n`-th iterate of the infinitesimal generator of a C₀-semigroup is dense in the whole space.
 
-For `n = 1` this is `StronglyContinuousSemigroup.dense_domain`. -/
+For $`n = 1` this is {name}`StronglyContinuousSemigroup.dense_domain`. -/
 theorem dense_domainPow (n : ℕ) :
     Dense (S.generator.domainPow n : Set X) := by
   obtain ⟨omega, M, hb⟩ := S.existsGrowthBound

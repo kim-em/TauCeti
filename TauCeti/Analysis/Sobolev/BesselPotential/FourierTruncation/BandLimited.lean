@@ -10,36 +10,43 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.FourierWeight
 public import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Analysis.Sobolev.BesselPotential.LineDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Band-limited elements of `Hˢ`
+# Band-limited elements of $`H^s`
 
-An element `u` of the Bessel-potential space `Hˢ(E, F)` is **band-limited** at level `N` when its
-Fourier truncation `P_N u` (`BesselPotentialSpace.truncationCLM`) is `u`: its Fourier transform
-vanishes for `‖ξ‖ > N`. This file collects how the truncations of two levels, the inclusions
-`Hˢ ⊆ Hʳ` and the truncated Laplacian `Δ_N` (`BesselPotentialSpace.laplacianTruncationCLM`) act
-on each other and on band-limited elements.
+An element $`u` of the Bessel-potential space $`H^s(E, F)` is *band-limited* at level $`N` when its
+Fourier truncation $`P_N u` ({name}`BesselPotentialSpace.truncationCLM`) is $`u`: its Fourier
+transform vanishes for $`\|\xi\| > N`. This file collects how the truncations of two levels, the
+inclusions $`H^s \subseteq H^r` and the truncated Laplacian $`\Delta_N`
+({name}`BesselPotentialSpace.laplacianTruncationCLM`) act on each other and on band-limited
+elements.
 
-* For `M ≤ N`, `P_N P_M = P_M P_N = P_M`
-  (`BesselPotentialSpace.truncationCLM_truncationCLM_of_le`,
-  `BesselPotentialSpace.truncationCLM_truncationCLM_of_le'`), so `P_N P_M` gains derivatives at the
-  cost of the level `M` (`BesselPotentialSpace.norm_truncationCLM_truncationCLM_le_of_le`).
+* For $`M \le N`, $`P_N P_M = P_M P_N = P_M`
+  ({forward}`BesselPotentialSpace.truncationCLM_truncationCLM_of_le`,
+  {forward}`BesselPotentialSpace.truncationCLM_truncationCLM_of_le'`), so $`P_N P_M` gains
+  derivatives at the cost of the level $`M`
+  ({forward}`BesselPotentialSpace.norm_truncationCLM_truncationCLM_le_of_le`).
 * The truncations and the truncated Laplacian commute with the inclusions
-  (`BesselPotentialSpace.inclusion_truncationCLM`, `BesselPotentialSpace.truncationCLM_inclusion`,
-  `BesselPotentialSpace.inclusion_laplacianTruncationCLM`).
-* On a field band-limited at level `M`, the truncated Laplacians of all levels `N ≥ M` agree
-  (`BesselPotentialSpace.laplacianTruncationCLM_eq_of_truncationCLM_eq`), and they are the
-  Laplacian `Δ : Hˢ → H^{s-2}`
-  (`BesselPotentialSpace.inclusion_laplacianTruncationCLM_eq_laplacianCLM`).
-* For every `u ∈ Hˢ` and every level `N`, `‖Δ_N u‖_{Hʳ} ≤ ‖Δ‖ ‖u‖_{Hˢ}` for `r ≤ s - 2`
-  (`BesselPotentialSpace.norm_inclusion_laplacianTruncationCLM_le`).
+  ({forward}`BesselPotentialSpace.inclusion_truncationCLM`,
+  {forward}`BesselPotentialSpace.truncationCLM_inclusion`,
+  {forward}`BesselPotentialSpace.inclusion_laplacianTruncationCLM`).
+* On a field band-limited at level $`M`, the truncated Laplacians of all levels $`N \ge M` agree
+  ({forward}`BesselPotentialSpace.laplacianTruncationCLM_eq_of_truncationCLM_eq`), and they are the
+  Laplacian $`\Delta : H^s \to H^{s-2}`
+  ({forward}`BesselPotentialSpace.inclusion_laplacianTruncationCLM_eq_laplacianCLM`).
+* For every $`u \in H^s` and every level $`N`, $`\|\Delta_N u\|_{H^r} \le \|\Delta\| \|u\|_{H^s}`
+  for $`r \le s - 2` ({forward}`BesselPotentialSpace.norm_inclusion_laplacianTruncationCLM_le`).
 
-The comparisons go through the Fourier transform `BesselPotentialSpace.fourierFun`, which determines
-an element of `Hˢ` (`BesselPotentialSpace.ext_of_fourierFun_ae_eq`); the Fourier transform of the
-Laplacian is `-4π² ‖ξ‖²` times that of `u` (`BesselPotentialSpace.fourierFun_laplacianCLM`).
-The high frequencies of `u ∈ Hˢ` are small in every `Hʳ`, `r ≤ s`
-(`BesselPotentialSpace.norm_inclusion_truncationCLM_sub_truncationCLM_le`,
-`BesselPotentialSpace.norm_truncationCLM_sub_truncationCLM_le`).
+The comparisons go through the Fourier transform {name}`BesselPotentialSpace.fourierFun`, which
+determines an element of $`H^s` ({name}`BesselPotentialSpace.ext_of_fourierFun_ae_eq`); the Fourier
+transform of the Laplacian is $`-4\pi^2 \|\xi\|^2` times that of $`u`
+({name}`BesselPotentialSpace.fourierFun_laplacianCLM`). The high frequencies of $`u \in H^s` are
+small in every $`H^r`, $`r \le s`
+({forward}`BesselPotentialSpace.norm_inclusion_truncationCLM_sub_truncationCLM_le`,
+{forward}`BesselPotentialSpace.norm_truncationCLM_sub_truncationCLM_le`).
 -/
 
 public section
@@ -55,10 +62,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] {r s t : ℝ}
 
-/-! ### Two levels of truncation -/
+/-! ## Two levels of truncation -/
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `M ≤ N` the truncation symbol of level `N` times that of level `M` is that of level `M`. -/
+/-- For $`M \le N` the truncation symbol of level {lean}`N` times that of level {lean}`M` is that of
+level {lean}`M`. -/
 theorem truncationSymbol_mul_truncationSymbol_of_le {M N : ℝ} (h : M ≤ N) (a b : ℝ) (ξ : E) :
     truncationSymbol N a ξ * truncationSymbol M b ξ = truncationSymbol M (a + b) ξ := by
   by_cases hξ : ξ ∈ Metric.closedBall (0 : E) M
@@ -67,7 +75,7 @@ theorem truncationSymbol_mul_truncationSymbol_of_le {M N : ℝ} (h : M ≤ N) (a
       ← Real.rpow_add (by positivity), add_div]
   · rw [truncationSymbol_of_notMem hξ, truncationSymbol_of_notMem hξ, mul_zero]
 
-/-- **Truncation at two levels**: for `M ≤ N`, `P_N P_M = P_M`. -/
+/-- *Truncation at two levels*: for $`M \le N`, $`P_N P_M = P_M`. -/
 theorem truncationCLM_truncationCLM_of_le {M N : ℝ} (h : M ≤ N) (u : H^{t}(E, F)) :
     truncationCLM N r s (truncationCLM M s t u) = truncationCLM M r t u := by
   refine ext_of_fourier_toLp_ae_eq ?_
@@ -76,7 +84,7 @@ theorem truncationCLM_truncationCLM_of_le {M N : ℝ} (h : M ≤ N) (u : H^{t}(E
     with ξ h₁ h₂ h₃
   rw [h₁, h₂, h₃, smul_smul, truncationSymbol_mul_truncationSymbol_of_le h, sub_add_sub_cancel]
 
-/-- **Truncation at two levels**: for `M ≤ N`, `P_M P_N = P_M`. -/
+/-- *Truncation at two levels*: for $`M \le N`, $`P_M P_N = P_M`. -/
 theorem truncationCLM_truncationCLM_of_le' {M N : ℝ} (h : M ≤ N) (u : H^{t}(E, F)) :
     truncationCLM M r s (truncationCLM N s t u) = truncationCLM M r t u := by
   refine ext_of_fourier_toLp_ae_eq ?_
@@ -86,13 +94,13 @@ theorem truncationCLM_truncationCLM_of_le' {M N : ℝ} (h : M ≤ N) (u : H^{t}(
   rw [h₁, h₂, h₃, smul_smul, mul_comm, truncationSymbol_mul_truncationSymbol_of_le h,
     sub_add_sub_cancel']
 
-/-- A field band-limited at level `M` is band-limited at every level `N ≥ M`. -/
+/-- A field band-limited at level {lean}`M` is band-limited at every level $`N \ge M`. -/
 theorem truncationCLM_eq_of_le {M N : ℝ} (h : M ≤ N) {u : H^{s}(E, F)}
     (hu : truncationCLM M s s u = u) : truncationCLM N s s u = u := by
   rw [← hu, truncationCLM_truncationCLM_of_le h]
 
-/-- **Truncation at two levels gains derivatives at the cost of the lower level**: for `M ≤ N`
-and `t ≤ r`, `‖P_N P_M u‖_{Hʳ} ≤ (1 + M²) ^ ((r - t) / 2) ‖u‖_{Hᵗ}`. -/
+/-- *Truncation at two levels gains derivatives at the cost of the lower level*: for $`M \le N`
+and $`t \le r`, $`\|P_N P_M u\|_{H^r} \le (1 + M^2)^{(r - t) / 2} \|u\|_{H^t}`. -/
 theorem norm_truncationCLM_truncationCLM_le_of_le {M N : ℝ} (h : M ≤ N) (htr : t ≤ r)
     (u : H^{t}(E, F)) :
     ‖truncationCLM N r s (truncationCLM M s t u)‖ ≤ (1 + M ^ 2) ^ ((r - t) / 2) * ‖u‖ := by
@@ -101,13 +109,14 @@ theorem norm_truncationCLM_truncationCLM_le_of_le {M N : ℝ} (h : M ≤ N) (htr
 
 /-! ### Truncations and inclusions -/
 
-/-- The truncations commute with the inclusions: `P_N : Hᵗ → Hʳ` factors through `Hˢ`. -/
+/-- The truncations commute with the inclusions: $`P_N : H^t \to H^r` factors through $`H^s`. -/
 @[simp]
 theorem inclusion_truncationCLM (h : r ≤ s) (N : ℝ) (u : H^{t}(E, F)) :
     inclusion h (truncationCLM N s t u) = truncationCLM N r t u :=
   ext (by rw [toDistr_inclusion]; exact toDistr_truncationCLM_eq_of_toDistr_eq N rfl)
 
-/-- The truncations commute with the inclusions: `P_N : Hᵗ → Hʳ` restricts `P_N : Hˢ → Hʳ`. -/
+/-- The truncations commute with the inclusions: $`P_N : H^t \to H^r` restricts
+$`P_N : H^s \to H^r`. -/
 @[simp]
 theorem truncationCLM_inclusion (h : s ≤ t) (N : ℝ) (u : H^{t}(E, F)) :
     truncationCLM N r s (inclusion h u) = truncationCLM N r t u :=
@@ -125,7 +134,7 @@ theorem inclusion_laplacianTruncationCLM (h : r ≤ s) (N : ℝ) (u : H^{s}(E, F
 
 /-! ### The Fourier transform of band-limited fields -/
 
-/-- The Fourier transform of a field band-limited at level `N` vanishes for `‖ξ‖ > N`. -/
+/-- The Fourier transform of a field band-limited at level {lean}`N` vanishes for $`\|\xi\| > N`. -/
 theorem coeFn_fourier_toLp_ae_eq_of_truncationCLM_eq {N : ℝ} {u : H^{s}(E, F)}
     (hu : truncationCLM N s s u = u) :
     ⇑(𝓕 u.toLp : Lp F 2 (volume : Measure E)) =ᵐ[volume]
@@ -135,7 +144,8 @@ theorem coeFn_fourier_toLp_ae_eq_of_truncationCLM_eq {N : ℝ} {u : H^{s}(E, F)}
 
 /-! ### The truncated Laplacian of band-limited fields -/
 
-/-- On a field band-limited at level `M`, the truncated Laplacians of all levels `N ≥ M` agree. -/
+/-- On a field band-limited at level {lean}`M`, the truncated Laplacians of all levels $`N \ge M`
+agree. -/
 theorem laplacianTruncationCLM_eq_of_truncationCLM_eq {M N : ℝ} (h : M ≤ N) {u : H^{s}(E, F)}
     (hu : truncationCLM M s s u = u) :
     laplacianTruncationCLM N s u = laplacianTruncationCLM M s u := by
@@ -150,8 +160,9 @@ theorem laplacianTruncationCLM_eq_of_truncationCLM_eq {M N : ℝ} (h : M ≤ N) 
       sqrtNegLaplacianTruncationSymbol_of_mem (Metric.closedBall_subset_closedBall h hξ)]
   · rw [truncationSymbol_of_notMem hξ, mul_zero, mul_zero]
 
-/-- **The truncated Laplacian of a band-limited field is its Laplacian.** If `u ∈ Hˢ` is
-band-limited at level `N`, then `Δ_N u ∈ Hˢ`, regarded in `H^{s-2}`, is `Δu`. -/
+/-- *The truncated Laplacian of a band-limited field is its Laplacian.* If $`u \in H^s` is
+band-limited at level {lean}`N`, then $`\Delta_N u \in H^s`, regarded in $`H^{s-2}`, is $`\Delta u`.
+-/
 theorem inclusion_laplacianTruncationCLM_eq_laplacianCLM {N : ℝ} {u : H^{s}(E, F)}
     (hu : truncationCLM N s s u = u) :
     inclusion (by linarith) (laplacianTruncationCLM N s u) =
@@ -170,8 +181,9 @@ theorem inclusion_laplacianTruncationCLM_eq_laplacianCLM {N : ℝ} {u : H^{s}(E,
     ring
   · rw [truncationSymbol_of_notMem hξ, mul_zero, mul_zero, mul_zero]
 
-/-- For every `u ∈ Hˢ` and every level `N`, `‖Δ_N u‖_{Hʳ} ≤ ‖Δ‖ ‖u‖_{Hˢ}` for `r ≤ s - 2`,
-where `Δ : Hˢ → H^{s-2}` is the Laplacian. -/
+/-- For every $`u \in H^s` and every level {lean}`N`,
+$`\|\Delta_N u\|_{H^r} \le \|\Delta\| \|u\|_{H^s}` for $`r \le s - 2`, where
+$`\Delta : H^s \to H^{s-2}` is the Laplacian. -/
 theorem norm_inclusion_laplacianTruncationCLM_le (hr : r ≤ s - 2) (N : ℝ) (u : H^{s}(E, F)) :
     ‖inclusion (r := r) (by linarith) (laplacianTruncationCLM N s u)‖ ≤
       ‖laplacianCLM (E := E) (F := F) (s - 2)‖ * ‖u‖ := by
@@ -193,9 +205,9 @@ theorem norm_inclusion_laplacianTruncationCLM_le (hr : r ≤ s - 2) (N : ℝ) (u
     rw [norm_copy]
     exact mul_le_mul_of_nonneg_left (norm_truncationCLM_apply_le_of_le le_rfl N u) (norm_nonneg _)
 
-/-- **High frequencies are small in lower norms.** For `0 ≤ m ≤ n` and `r ≤ s`, the band
-`P_n u - P_m u` of `u ∈ Hˢ` satisfies
-`‖P_n u - P_m u‖_{Hʳ} ≤ (1 + m²)^{(r-s)/2} ‖u - P_m u‖_{Hˢ}`. -/
+/-- *High frequencies are small in lower norms.* For $`0 \le m \le n` and $`r \le s`, the band
+$`P_n u - P_m u` of $`u \in H^s` satisfies
+$`\|P_n u - P_m u\|_{H^r} \le (1 + m^2)^{(r-s)/2} \|u - P_m u\|_{H^s}`. -/
 theorem norm_inclusion_truncationCLM_sub_truncationCLM_le (hrs : r ≤ s) {m n : ℝ} (hm : 0 ≤ m)
     (h : m ≤ n) (u : H^{s}(E, F)) :
     ‖inclusion hrs (truncationCLM n s s u - truncationCLM m s s u)‖ ≤
@@ -212,7 +224,8 @@ theorem norm_inclusion_truncationCLM_sub_truncationCLM_le (hrs : r ≤ s) {m n :
   rw [h₂]
   exact norm_truncationCLM_apply_le_of_le (le_refl s) n (u - truncationCLM m s s u)
 
-/-- For `0 ≤ n ≤ n'` and `r ≤ s`, `‖P_{n'} W - P_n W‖_{Hʳ} ≤ (1 + n²)^{(r-s)/2} ‖W‖_{Hˢ}`. -/
+/-- For $`0 \le n \le n'` and $`r \le s`,
+$`\|P_{n'} W - P_n W\|_{H^r} \le (1 + n^2)^{(r-s)/2} \|W\|_{H^s}`. -/
 theorem norm_truncationCLM_sub_truncationCLM_le (hrs : r ≤ s) {n n' : ℝ} (hn : 0 ≤ n)
     (h : n ≤ n') (W : H^{s}(E, F)) :
     ‖truncationCLM n' r s W - truncationCLM n r s W‖ ≤ (1 + n ^ 2) ^ ((r - s) / 2) * ‖W‖ := by

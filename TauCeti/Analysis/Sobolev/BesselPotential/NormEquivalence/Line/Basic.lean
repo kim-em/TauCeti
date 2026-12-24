@@ -13,66 +13,77 @@ import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Distribution.TemperedDistribution.Convolution
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives on the Bessel-potential scale of the line
 
-On the real line, with values in any complex Banach space `G` and for every exponent
-`1 ≤ p ≤ ∞`, a directional derivative and a second derivative both map Mathlib's
-Bessel-potential space `H^{s,p}(ℝ, G)` to `H^{s-2,p}(ℝ, G)`. Consequently `n ≤ 2ℓ` derivatives
-map `H^{s+2ℓ,p}(ℝ, G)` to `H^{s,p}(ℝ, G)`, and at `s = 0` every derivative of order at most `2ℓ`
-of an element of `H^{2ℓ,p}(ℝ, G)` is an `Lᵖ` function, with norm bounded by a constant times the
-`H^{2ℓ,p}` norm. This is the analytic content of the inclusion of the Bessel-potential space
-`H^{2ℓ,p}` in the Sobolev space `W^{2ℓ,p}` on the line; the derivatives here are derivatives of
-tempered distributions, and this file does not restate the result for `TauCeti.MemWkp`. No
-geometric assumption on `G` (such as UMD) and no restriction `1 < p < ∞` is needed, in contrast
-with the first-order statement `TemperedDistribution.MemSobolev.lineDerivOp_of_one_lt`, which
-needs a complex Hilbert space target and `1 < p < ∞`. In higher dimensions the second-order step
-is not available for general `G`: there it is the boundedness of products of two Riesz
-transforms.
+On the real line, with values in any complex Banach space $`G` and for every exponent
+$`1 \le p \le \infty`, a directional derivative and a second derivative both map Mathlib's
+Bessel-potential space $`H^{s,p}(\mathbb{R}, G)` to $`H^{s-2,p}(\mathbb{R}, G)`. Consequently
+$`n \le 2\mathcal{l}` derivatives map $`H^{s+2\mathcal{l},p}(\mathbb{R}, G)` to
+$`H^{s,p}(\mathbb{R}, G)`, and at $`s = 0` every derivative of order at most $`2\mathcal{l}` of an
+element of $`H^{2\mathcal{l},p}(\mathbb{R}, G)` is an $`L^p` function, with norm bounded by a
+constant times the $`H^{2\mathcal{l},p}` norm. This is the analytic content of the inclusion of the
+Bessel-potential space $`H^{2\mathcal{l},p}` in the Sobolev space $`W^{2\mathcal{l},p}` on the line;
+the derivatives here are derivatives of tempered distributions, and this file does not restate the
+result for {name (scope := "TauCeti.Analysis.Sobolev.GraphStep.Iterated")}`TauCeti.MemWkp`. No
+geometric assumption on $`G` (such as UMD) and no restriction $`1 < p < \infty` is needed, in
+contrast with the first-order statement
+{name}`TemperedDistribution.MemSobolev.lineDerivOp_of_one_lt`, which needs a complex Hilbert space
+target and $`1 < p < \infty`. In higher dimensions the second-order step is not available for
+general $`G`: there it is the boundedness of products of two Riesz transforms.
 
 ## The argument
 
-Write `J^s` for the Bessel potential of order `s`, the Fourier multiplier with symbol
-`(1 + ξ²)^{s/2}` in Mathlib's normalization `𝓕 f(ξ) = ∫ e^{-2πixξ} f(x) dx`.
+Write $`J^s` for the Bessel potential of order $`s`, the Fourier multiplier with symbol
+$`(1 + \xi^2)^{s/2}` in Mathlib's normalization
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i x\xi} f(x)\, dx`.
 
-* **One derivative.** The resolvent `J^{-2}` is convolution with the Bessel kernel
-  `G₂(x) = π e^{-2π|x|}` (`TauCeti.besselKernel_two_eq_pi_mul_exp`). Its derivative
-  `∂_m J^{-2}`, the multiplier with symbol `2πi m ξ / (1 + ξ²)`, is convolution with the
-  integrable kernel `TauCeti.lineDerivBesselKernelTwo m`, `x ↦ -2π² m sign(x) e^{-2π|x|}`, whose
-  Fourier transform is computed by `TauCeti.fourier_sign_mul_exp_neg_mul_abs`. Its `L¹` norm, at
-  most `2π |m|`, bounds the operator on every Bochner `Lᵖ` by Young's inequality
-  (`TemperedDistribution.exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le`). The
-  construction follows the one for `J^{-δ}` itself,
-  `TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_norm`.
-* **Two derivatives.** On the line `∂_m ∂_w = 4π² m w (1 - J²)`, since the symbol of `J²` is
-  `1 + ξ²`. Both `1` and `J²` map `H^{s,p}` to `H^{s-2,p}` contractively, so no kernel is needed
-  (`TemperedDistribution.lineDerivOp_lineDerivOp_eq_smul_sub_besselPotential_two`).
-* **Iteration.** Write `n ≤ 2ℓ` derivatives as `ℓ` blocks of at most two derivatives and apply
-  the two previous steps block by block.
+* *One derivative.* The resolvent $`J^{-2}` is convolution with the Bessel kernel
+  $`G_2(x) = \pi e^{-2\pi|x|}` ({name}`TauCeti.besselKernel_two_eq_pi_mul_exp`). Its derivative
+  $`\partial_m J^{-2}`, the multiplier with symbol $`2\pi i m \xi / (1 + \xi^2)`, is convolution
+  with the integrable kernel {forward_lean}`TauCeti.lineDerivBesselKernelTwo m`,
+  $`x \mapsto -2\pi^2 m \operatorname{sign}(x) e^{-2\pi|x|}`, whose Fourier transform is computed by
+  {name (scope := "TauCeti.Analysis.Fourier.ExpNegAbs")}`TauCeti.fourier_sign_mul_exp_neg_mul_abs`.
+  Its $`L^1` norm, at most $`2\pi |m|`, bounds the operator on every Bochner $`L^p` by Young's
+  inequality
+  ({forward}`TemperedDistribution.exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le`). The
+  construction follows the one for $`J^{-\delta}` itself,
+  {name}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_norm`.
+* *Two derivatives.* On the line $`\partial_m \partial_w = 4\pi^2 m w (1 - J^2)`, since the symbol
+  of $`J^2` is $`1 + \xi^2`. Both $`1` and $`J^2` map $`H^{s,p}` to $`H^{s-2,p}` contractively, so
+  no kernel is needed
+  ({name}`TemperedDistribution.lineDerivOp_lineDerivOp_eq_smul_sub_besselPotential_two`).
+* *Iteration.* Write $`n \le 2\mathcal{l}` derivatives as $`\mathcal{l}` blocks of at most two
+  derivatives and apply the two previous steps block by block.
 
 ## Main declarations
 
-* `TemperedDistribution.exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le`: for
-  `f ∈ Lᵖ(ℝ, G)`, `∂_m J^{-2} f` is the `Lᵖ` function `K_m ⋆ f`, of norm at most
-  `2π |m| ‖f‖_p`.
-* `TemperedDistribution.MemSobolev.lineDerivOp_sub_two`,
-  `TemperedDistribution.MemSobolev.lineDerivOp_lineDerivOp_sub_two`: one or two derivatives map
-  `H^{s,p}(ℝ, G)` to `H^{s-2,p}(ℝ, G)`.
-* `TemperedDistribution.MemSobolev.iteratedLineDerivOp_sub_two_mul`: `n ≤ 2ℓ` derivatives map
-  `H^{s,p}(ℝ, G)` to `H^{s-2ℓ,p}(ℝ, G)`.
-* `BesselPotentialSpace.norm_le_of_toDistr_eq_lineDerivOp`,
-  `BesselPotentialSpace.norm_le_of_toDistr_eq_lineDerivOp_lineDerivOp`: the explicit bounds
-  `‖∂_m u‖_{H^{s-2,p}} ≤ 2π |m| ‖u‖_{H^{s,p}}` and
-  `‖∂_m ∂_w u‖_{H^{s-2,p}} ≤ 8π² |m w| ‖u‖_{H^{s,p}}`.
-* `BesselPotentialSpace.iteratedLineDerivCLM`: `∂^v` for `v : Fin n → ℝ` with `n ≤ 2ℓ`, as a
-  bounded operator `H^{s+2ℓ,p}(ℝ, G) →L[ℂ] H^{s,p}(ℝ, G)`.
+* {forward}`TemperedDistribution.exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le`: for
+  $`f \in L^p(\mathbb{R}, G)`, $`\partial_m J^{-2} f` is the $`L^p` function $`K_m \star f`, of norm
+  at most $`2\pi |m| \|f\|_p`.
+* {forward}`TemperedDistribution.MemSobolev.lineDerivOp_sub_two`,
+  {forward}`TemperedDistribution.MemSobolev.lineDerivOp_lineDerivOp_sub_two`: one or two derivatives
+  map $`H^{s,p}(\mathbb{R}, G)` to $`H^{s-2,p}(\mathbb{R}, G)`.
+* {forward}`TemperedDistribution.MemSobolev.iteratedLineDerivOp_sub_two_mul`: $`n \le 2\mathcal{l}`
+  derivatives map $`H^{s,p}(\mathbb{R}, G)` to $`H^{s-2\mathcal{l},p}(\mathbb{R}, G)`.
+* {forward}`BesselPotentialSpace.norm_le_of_toDistr_eq_lineDerivOp`,
+  {forward}`BesselPotentialSpace.norm_le_of_toDistr_eq_lineDerivOp_lineDerivOp`: the explicit bounds
+  $`\|\partial_m u\|_{H^{s-2,p}} \le 2\pi |m| \|u\|_{H^{s,p}}` and
+  $`\|\partial_m \partial_w u\|_{H^{s-2,p}} \le 8\pi^2 |m w| \|u\|_{H^{s,p}}`.
+* {forward}`BesselPotentialSpace.iteratedLineDerivCLM`: $`\partial^v` for
+  $`v : \operatorname{Fin}(n) \to \mathbb{R}` with $`n \le 2\mathcal{l}`, as a bounded operator a
+  continuous $`\mathbb{C}`-linear map from $`H^{s+2\mathcal{l},p}(\mathbb{R}, G)` to
+  $`H^{s,p}(\mathbb{R}, G)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Section 5.6, pp. 452–457.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V,
   §3.
 -/
 
@@ -91,8 +102,8 @@ namespace TemperedDistribution
 open TauCeti
 
 omit [CompleteSpace G] in
-/-- Young's inequality for the kernel of `∂_m J^{-2}`: convolution with it has norm at most
-`2π |m|` on every `Lᵖ`. -/
+/-- Young's inequality for the kernel of $`\partial_m J^{-2}`: convolution with it has norm at most
+$`2\pi |m|` on every $`L^p`. -/
 private theorem eLpNorm_lineDerivBesselKernelTwo_convolution_le (m : ℝ)
     (f : Lp G p (volume : Measure ℝ)) :
     eLpNorm (lineDerivBesselKernelTwo m ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (f : ℝ → G)) p volume ≤
@@ -105,13 +116,15 @@ private theorem eLpNorm_lineDerivBesselKernelTwo_convolution_le (m : ℝ)
           (eLpNorm_lineDerivBesselKernelTwo_one_le m)) _
     _ = ENNReal.ofReal (2 * π * |m|) * eLpNorm f p volume := by rw [one_mul]
 
-/-- **The derivative of the resolvent on the line is convolution with an integrable kernel.**
-For `f ∈ Lᵖ(ℝ, G)`, `1 ≤ p ≤ ∞`, and a direction `m : ℝ`, the tempered distribution
-`∂_m J^{-2} f` is the `Lᵖ` function `K_m ⋆ f` with `K_m(y) = -2π² m sign(y) e^{-2π|y|}`
-(`TauCeti.lineDerivBesselKernelTwo`), the derivative of the Bessel kernel `G₂(y) = π e^{-2π|y|}`
-of `J^{-2}` (`TauCeti.besselKernel_two_eq_pi_mul_exp`); its norm is at most `2π |m| ‖f‖_p`. The
-construction follows `TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_norm`, with
-the kernel of `∂_m J^{-2}` in place of the Bessel kernel. -/
+/-- *The derivative of the resolvent on the line is convolution with an integrable kernel.* For
+$`f \in L^p(\mathbb{R}, G)`, $`1 \le p \le \infty`, and a direction $`m : \mathbb{R}`, the tempered
+distribution $`\partial_m J^{-2} f` is the $`L^p` function $`K_m \star f` with
+$`K_m(y) = -2\pi^2 m \operatorname{sign}(y) e^{-2\pi|y|}`
+({name}`TauCeti.lineDerivBesselKernelTwo`), the derivative of the Bessel kernel
+$`G_2(y) = \pi e^{-2\pi|y|}` of $`J^{-2}` ({name}`TauCeti.besselKernel_two_eq_pi_mul_exp`); its norm
+is at most $`2\pi |m| \|f\|_p`. The construction follows
+{name}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_norm`, with the kernel of
+$`\partial_m J^{-2}` in place of the Bessel kernel. -/
 theorem exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le (m : ℝ)
     (f : Lp G p (volume : Measure ℝ)) :
     ∃ g : Lp G p (volume : Measure ℝ),
@@ -134,10 +147,10 @@ theorem exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le (m : ℝ)
       smul_apply]
   · rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), ← Lp.norm_def] at hgf
 
-/-- **One derivative costs two orders on the line.** For every complex Banach space `G` and
-`1 ≤ p ≤ ∞`, a directional derivative maps `H^{s,p}(ℝ, G)` to `H^{s-2,p}(ℝ, G)`: the operator
-`∂_m J^{-2}` is convolution with an integrable kernel
-(`TemperedDistribution.exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le`). -/
+/-- *One derivative costs two orders on the line.* For every complex Banach space {lean}`G` and
+$`1 \le p \le \infty`, a directional derivative maps $`H^{s,p}(\mathbb{R}, G)` to
+$`H^{s-2,p}(\mathbb{R}, G)`: the operator $`\partial_m J^{-2}` is convolution with an integrable
+kernel ({name}`TemperedDistribution.exists_lineDerivOp_besselPotential_neg_two_eq_and_norm_le`). -/
 theorem MemSobolev.lineDerivOp_sub_two {s : ℝ} {f : 𝓢'(ℝ, G)} (hf : MemSobolev s p f) {m : ℝ} :
     MemSobolev (s - 2) p (∂_{m} f) := by
   obtain ⟨F, hF⟩ := hf
@@ -146,19 +159,21 @@ theorem MemSobolev.lineDerivOp_sub_two {s : ℝ} {f : 𝓢'(ℝ, G)} (hf : MemSo
   rw [← lineDerivOp_besselPotential, ← hg, ← hF, besselPotential_besselPotential_apply,
     sub_eq_add_neg]
 
-/-- **Two derivatives cost two orders on the line.** For every complex Banach space `G` and
-`1 ≤ p ≤ ∞`, `∂_m ∂_w` maps `H^{s,p}(ℝ, G)` to `H^{s-2,p}(ℝ, G)`: it is `4π² m w (1 - J²)`
-(`TemperedDistribution.lineDerivOp_lineDerivOp_eq_smul_sub_besselPotential_two`). -/
+/-- *Two derivatives cost two orders on the line.* For every complex Banach space {lean}`G` and
+$`1 \le p \le \infty`, $`\partial_m \partial_w` maps $`H^{s,p}(\mathbb{R}, G)` to
+$`H^{s-2,p}(\mathbb{R}, G)`: it is $`4\pi^2 m w (1 - J^2)`
+({name}`TemperedDistribution.lineDerivOp_lineDerivOp_eq_smul_sub_besselPotential_two`). -/
 theorem MemSobolev.lineDerivOp_lineDerivOp_sub_two {s : ℝ} {f : 𝓢'(ℝ, G)}
     (hf : MemSobolev s p f) {m w : ℝ} : MemSobolev (s - 2) p (∂_{m} (∂_{w} f)) := by
   rw [lineDerivOp_lineDerivOp_eq_smul_sub_besselPotential_two]
   refine ((hf.of_le (by linarith)).sub ?_).smul _
   rwa [memSobolev_besselPotential_iff, add_sub_cancel]
 
-/-- **`2ℓ` derivatives cost `2ℓ` orders on the line.** For every complex Banach space `G`,
-`1 ≤ p ≤ ∞` and directions `v : Fin n → ℝ` with `n ≤ 2ℓ`, the iterated derivative `∂^v` maps
-`H^{s,p}(ℝ, G)` to `H^{s-2ℓ,p}(ℝ, G)`. At `s = 2ℓ` every derivative of order at most `2ℓ` of an
-element of `H^{2ℓ,p}(ℝ, G)` lies in `H^{0,p} = Lᵖ`. -/
+/-- *$`2\mathcal{l}` derivatives cost $`2\mathcal{l}` orders on the line.* For every complex Banach
+space {lean}`G`, $`1 \le p \le \infty` and directions {lean}`v : Fin n → ℝ` with
+$`n \le 2\mathcal{l}`, the iterated derivative $`\partial^v` maps $`H^{s,p}(\mathbb{R}, G)` to
+$`H^{s-2\mathcal{l},p}(\mathbb{R}, G)`. At $`s = 2\mathcal{l}` every derivative of order at most
+$`2\mathcal{l}` of an element of $`H^{2\mathcal{l},p}(\mathbb{R}, G)` lies in $`H^{0,p} = L^p`. -/
 theorem MemSobolev.iteratedLineDerivOp_sub_two_mul {s : ℝ} {f : 𝓢'(ℝ, G)}
     (hf : MemSobolev s p f) {n ℓ : ℕ} (hn : n ≤ 2 * ℓ) (v : Fin n → ℝ) :
     MemSobolev (s - 2 * ℓ) p (∂^{v} f) := by
@@ -186,8 +201,9 @@ namespace BesselPotentialSpace
 
 variable {s : ℝ}
 
-/-- **The bound for one derivative on the line.** If `v ∈ H^{s-2,p}(ℝ, G)` is the derivative
-`∂_m u` of `u ∈ H^{s,p}(ℝ, G)`, then `‖v‖ ≤ 2π |m| ‖u‖`, for every `1 ≤ p ≤ ∞`. -/
+/-- *The bound for one derivative on the line.* If $`v \in H^{s-2,p}(\mathbb{R}, G)` is the
+derivative $`\partial_m u` of $`u \in H^{s,p}(\mathbb{R}, G)`, then $`\|v\| \le 2\pi |m| \|u\|`, for
+every $`1 \le p \le \infty`. -/
 theorem norm_le_of_toDistr_eq_lineDerivOp {m : ℝ} {u : H^{s, p}(ℝ, G)}
     {v : H^{s - 2, p}(ℝ, G)} (huv : v.toDistr = ∂_{m} u.toDistr) :
     ‖v‖ ≤ 2 * π * |m| * ‖u‖ := by
@@ -201,8 +217,9 @@ theorem norm_le_of_toDistr_eq_lineDerivOp {m : ℝ} {u : H^{s, p}(ℝ, G)}
   rw [← norm_toLp_eq v, hv, ← norm_toLp_eq u]
   exact hgu
 
-/-- **The bound for two derivatives on the line.** If `v ∈ H^{s-2,p}(ℝ, G)` is the derivative
-`∂_m ∂_w u` of `u ∈ H^{s,p}(ℝ, G)`, then `‖v‖ ≤ 8π² |m w| ‖u‖`, for every `1 ≤ p ≤ ∞`. -/
+/-- *The bound for two derivatives on the line.* If $`v \in H^{s-2,p}(\mathbb{R}, G)` is the
+derivative $`\partial_m \partial_w u` of $`u \in H^{s,p}(\mathbb{R}, G)`, then
+$`\|v\| \le 8\pi^2 |m w| \|u\|`, for every $`1 \le p \le \infty`. -/
 theorem norm_le_of_toDistr_eq_lineDerivOp_lineDerivOp {m w : ℝ} {u : H^{s, p}(ℝ, G)}
     {v : H^{s - 2, p}(ℝ, G)} (huv : v.toDistr = ∂_{m} (∂_{w} u.toDistr)) :
     ‖v‖ ≤ 8 * π ^ 2 * |m * w| * ‖u‖ := by
@@ -225,19 +242,22 @@ theorem norm_le_of_toDistr_eq_lineDerivOp_lineDerivOp {m w : ℝ} {u : H^{s, p}(
         exact (norm_sub_le _ _).trans (add_le_add (norm_inclusion_apply_le _ u) hJu_norm.le)
     _ = 8 * π ^ 2 * |m * w| * ‖u‖ := by ring
 
-/-- **Derivatives on the Bessel-potential scale of the line.** For directions `v : Fin n → ℝ`
-with `n ≤ 2ℓ`, the iterated derivative `∂^v` as a bounded operator
-`H^{s+2ℓ,p}(ℝ, G) →L[ℂ] H^{s,p}(ℝ, G)`, for every complex Banach space `G` and `1 ≤ p ≤ ∞`
-(`TemperedDistribution.MemSobolev.iteratedLineDerivOp_sub_two_mul`). At `s = 0` its values are
-`Lᵖ` functions through `BesselPotentialSpace.inclusionLp`: every derivative of order at most `2ℓ`
-of an element of `H^{2ℓ,p}(ℝ, G)` lies in `Lᵖ(ℝ, G)`, with norm bounded by a constant times the
-`H^{2ℓ,p}` norm. -/
+/-- *Derivatives on the Bessel-potential scale of the line.* For directions {lean}`v : Fin n → ℝ`
+with $`n \le 2\mathcal{l}`, the iterated derivative $`\partial^v` as a bounded operator a continuous
+$`\mathbb{C}`-linear map from $`H^{s+2\mathcal{l},p}(\mathbb{R}, G)` to $`H^{s,p}(\mathbb{R}, G)`,
+for every complex Banach space {lean}`G` and $`1 \le p \le \infty`
+({name}`TemperedDistribution.MemSobolev.iteratedLineDerivOp_sub_two_mul`). At $`s = 0` its values
+are $`L^p` functions through {name}`BesselPotentialSpace.inclusionLp`: every derivative of order at
+most $`2\mathcal{l}` of an element of $`H^{2\mathcal{l},p}(\mathbb{R}, G)` lies in
+$`L^p(\mathbb{R}, G)`, with norm bounded by a constant times the $`H^{2\mathcal{l},p}` norm.
+-/
 def iteratedLineDerivCLM {n ℓ : ℕ} (hn : n ≤ 2 * ℓ) (v : Fin n → ℝ) :
     H^{s + 2 * ℓ, p}(ℝ, G) →L[ℂ] H^{s, p}(ℝ, G) :=
   mapCLM (LineDeriv.iteratedLineDerivOpCLM ℂ 𝓢'(ℝ, G) v) fun u ↦ by
     simpa using u.memSobolev_toDistr.iteratedLineDerivOp_sub_two_mul hn v
 
-/-- `iteratedLineDerivCLM hn v` acts on the underlying tempered distributions by `∂^v`. -/
+/-- {lean}`(iteratedLineDerivCLM hn v : H^{s + 2 * ℓ, p}(ℝ, G) →L[ℂ] H^{s, p}(ℝ, G))` acts on the
+underlying tempered distributions by $`\partial^v`. -/
 @[simp]
 theorem toDistr_iteratedLineDerivCLM {n ℓ : ℕ} (hn : n ≤ 2 * ℓ) (v : Fin n → ℝ)
     (u : H^{s + 2 * ℓ, p}(ℝ, G)) :

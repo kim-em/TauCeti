@@ -10,46 +10,53 @@ public import TauCeti.Analysis.Semigroups.Generation.HilleYosida.Shift
 public import TauCeti.Analysis.Semigroups.Generation.Yosida.Generator
 public import TauCeti.Analysis.Semigroups.Generator.ExponentialShift
 public import TauCeti.Analysis.Semigroups.Resolvent.PowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hille--Yosida generation theorem
 
-This file completes the Yosida construction for a densely defined operator `A` on a real Banach
+This file completes the Yosida construction for a densely defined operator $`A` on a real Banach
 space. At growth exponent zero, the resolvent-power estimates
 
-`‖R(lambda, A) ^ n‖ ≤ M / lambda ^ n`
+$`\|R(\lambda, A)^n\| \le M / \lambda^n`
 
-produce the semigroup `hilleYosidaLimitSemigroup`. The compact-time convergence of its bounded
-approximations and the shared positive resolvent half-line identify the generator of that
-semigroup with `A`.
+produce the semigroup
+{forward (full := TauCeti.Semigroups.hilleYosidaLimitSemigroup)}`hilleYosidaLimitSemigroup`. The
+compact-time convergence of its bounded approximations and the shared positive resolvent half-line
+identify the generator of that semigroup with $`A`.
 
-For a general growth exponent `omega`, `hilleYosidaSemigroup` applies the zero-exponent
-construction to `A - omega I`, then exponentially shifts the resulting semigroup back. The
-scalar-shift identities for partial linear maps and semigroup generators show that its generator
-is exactly `A`, while its growth bound becomes `(omega, M)`. The final characterization combines
-this construction with density and the sharp generator-resolvent estimates for every C₀-semigroup.
+For a general growth exponent {tactic}`omega`,
+{forward (full := TauCeti.Semigroups.hilleYosidaSemigroup)}`hilleYosidaSemigroup` applies the
+zero-exponent construction to $`A - \operatorname{omega}(I)`, then exponentially shifts the
+resulting semigroup back. The scalar-shift identities for partial linear maps and semigroup
+generators show that its generator is exactly $`A`, while its growth bound becomes $`(\omega, M)`.
+The final characterization combines this construction with density and the sharp generator-resolvent
+estimates for every C₀-semigroup.
 
 ## Main results
 
-* `TauCeti.Semigroups.hilleYosidaLimitSemigroup_generator`: the exponent-zero limit semigroup has
-  generator `A`.
-* `TauCeti.Semigroups.hilleYosidaSemigroup`: the general `(M, omega)` constructed semigroup.
-* `TauCeti.Semigroups.hilleYosidaSemigroup_apply`: evaluation of the constructed semigroup.
-* `TauCeti.Semigroups.hilleYosidaSemigroup_realOperator_apply_of_nonneg`: real-time evaluation at
-  nonnegative times.
-* `TauCeti.Semigroups.tendsto_hilleYosidaSemigroup`: convergence of the shifted Yosida
+* {forward}`TauCeti.Semigroups.hilleYosidaLimitSemigroup_generator`: the exponent-zero limit
+  semigroup has generator $`A`.
+* {forward}`TauCeti.Semigroups.hilleYosidaSemigroup`: the general $`(M, \omega)` constructed
+  semigroup.
+* {forward}`TauCeti.Semigroups.hilleYosidaSemigroup_apply`: evaluation of the constructed semigroup.
+* {forward}`TauCeti.Semigroups.hilleYosidaSemigroup_realOperator_apply_of_nonneg`: real-time
+  evaluation at nonnegative times.
+* {forward}`TauCeti.Semigroups.tendsto_hilleYosidaSemigroup`: convergence of the shifted Yosida
   approximating orbits.
-* `TauCeti.Semigroups.hilleYosidaSemigroup_generator`: identification of its generator.
-* `TauCeti.Semigroups.hasGrowthBound_hilleYosidaSemigroup`: its prescribed growth bound.
-* `TauCeti.Semigroups.hilleYosida_generation`: the general `(M, omega)` Hille--Yosida generation
-  theorem.
-* `TauCeti.Semigroups.hilleYosida_generation_iff`: the Hille--Yosida characterization.
+* {forward}`TauCeti.Semigroups.hilleYosidaSemigroup_generator`: identification of its generator.
+* {forward}`TauCeti.Semigroups.hasGrowthBound_hilleYosidaSemigroup`: its prescribed growth bound.
+* {forward}`TauCeti.Semigroups.hilleYosida_generation`: the general $`(M, \omega)` Hille--Yosida
+  generation theorem.
+* {forward}`TauCeti.Semigroups.hilleYosida_generation_iff`: the Hille--Yosida characterization.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem II.3.8.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Chapter 1, Theorem 5.3.
 -/
 
@@ -68,13 +75,13 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 
 /-! ## Generator identification at exponent zero -/
 
-/-- **The exponent-zero Hille--Yosida limit semigroup has generator `A`.**
+/-- *The exponent-zero Hille--Yosida limit semigroup has generator {lean}`A`.*
 
-The first resolvent-power estimate makes the Yosida approximations converge to `A` on its dense
-domain. All power estimates together bound their exponentials by `M`, and the compact-time limit
-theorems identify those exponentials with the orbits of `hilleYosidaLimitSemigroup`. Finally,
-`1` is a resolvent point of both `A` and the limit generator, so the inclusion obtained from the
-integrated Cauchy equation is an equality. -/
+The first resolvent-power estimate makes the Yosida approximations converge to {lean}`A` on its
+dense domain. All power estimates together bound their exponentials by {lean}`M`, and the
+compact-time limit theorems identify those exponentials with the orbits of
+{name}`hilleYosidaLimitSemigroup`. Finally, $`1` is a resolvent point of both {lean}`A` and the
+limit generator, so the inclusion obtained from the integrated Cauchy equation is an equality. -/
 @[simp]
 theorem hilleYosidaLimitSemigroup_generator {A : X →ₗ.[ℝ] X} {M : ℝ}
     (hM : 1 ≤ M)
@@ -126,9 +133,9 @@ private theorem dense_subScalar_domain :
     Dense ((LinearPMap.subScalar A omega).domain : Set X) := by
   simpa using hdense
 
-/-- The strongly continuous semigroup constructed by the general `(M, omega)` Hille--Yosida
+/-- The strongly continuous semigroup constructed by the general {lean}`(M, omega)` Hille--Yosida
 theorem. It is the exponential unshift of the exponent-zero limit semigroup for
-`A - omega I`. -/
+$`A - \operatorname{omega}(I)`. -/
 def hilleYosidaSemigroup : StronglyContinuousSemigroup X :=
   (hilleYosidaLimitSemigroup hM
     (LinearPMap.hilleYosida_zero_of hres hpow).1
@@ -172,7 +179,7 @@ theorem tendsto_hilleYosidaSemigroup (t : ℝ≥0) (x : X) :
     (dense_subScalar_domain hdense) t.val_nonneg x).const_smul
       (Real.exp (omega * (t : ℝ)) : ℝ)
 
-/-- The general Hille--Yosida semigroup has generator `A`. -/
+/-- The general Hille--Yosida semigroup has generator {lean}`A`. -/
 @[simp]
 theorem hilleYosidaSemigroup_generator :
     (hilleYosidaSemigroup hM hres hpow hdense).generator = A := by
@@ -183,7 +190,7 @@ theorem hilleYosidaSemigroup_generator :
       (dense_subScalar_domain hdense),
     LinearPMap.subScalar_subScalar, add_neg_cancel, LinearPMap.subScalar_zero]
 
-/-- The general Hille--Yosida semigroup has the prescribed growth bound `(omega, M)`. -/
+/-- The general Hille--Yosida semigroup has the prescribed growth bound {lean}`(omega, M)`. -/
 theorem hasGrowthBound_hilleYosidaSemigroup :
     (hilleYosidaSemigroup hM hres hpow hdense).HasGrowthBound omega M := by
   rw [hilleYosidaSemigroup_eq]
@@ -193,14 +200,15 @@ theorem hasGrowthBound_hilleYosidaSemigroup :
     (dense_subScalar_domain hdense)
   simpa only [zero_sub, neg_neg] using hzero.expShift (lambda := -omega)
 
-/-- **Hille--Yosida generation theorem.** Let `A` be a densely defined operator on a real Banach
-space, let `1 ≤ M`, and suppose that every real `lambda > omega` belongs to the resolvent set of
-`A`, with the power estimates
+/-- *Hille--Yosida generation theorem.* Let {lean}`A` be a densely defined operator on a real Banach
+space, let $`1 \le M`, and suppose that every real $`\lambda > \omega` belongs to the resolvent set
+of {lean}`A`, with the power estimates
 
-`‖R(lambda, A) ^ n‖ ≤ M / (lambda - omega) ^ n` for every `n ≥ 1`.
+$`\|R(\lambda, A)^n\| \le M / (\lambda - \omega)^n` for every $`n \ge 1`.
 
-Then `A` generates a strongly continuous semigroup with growth bound `(omega, M)`. The produced
-semigroup is the exponential unshift of the exponent-zero Yosida limit for `A - omega I`. -/
+Then {lean}`A` generates a strongly continuous semigroup with growth bound {lean}`(omega, M)`. The
+produced semigroup is the exponential unshift of the exponent-zero Yosida limit for
+$`A - \operatorname{omega}(I)`. -/
 theorem hilleYosida_generation :
     ∃ S : StronglyContinuousSemigroup X, S.generator = A ∧ S.HasGrowthBound omega M :=
   ⟨hilleYosidaSemigroup hM hres hpow hdense,
@@ -209,10 +217,10 @@ theorem hilleYosida_generation :
 
 end
 
-/-- **Hille--Yosida characterization.** An unbounded operator is the generator of a strongly
-continuous semigroup with growth bound `(omega, M)` if and only if `1 ≤ M`, its domain is dense,
-the half-line `(omega, ∞)` lies in its resolvent set, and its resolvent powers satisfy the sharp
-Hille--Yosida estimates. -/
+/-- *Hille--Yosida characterization.* An unbounded operator is the generator of a strongly
+continuous semigroup with growth bound {lean}`(omega, M)` if and only if $`1 \le M`, its domain is
+dense, the half-line $`(\omega, \infty)` lies in its resolvent set, and its resolvent powers satisfy
+the sharp Hille--Yosida estimates. -/
 theorem hilleYosida_generation_iff (A : X →ₗ.[ℝ] X) (M omega : ℝ) :
     (∃ S : StronglyContinuousSemigroup X, S.generator = A ∧ S.HasGrowthBound omega M) ↔
       1 ≤ M ∧ Dense (A.domain : Set X) ∧

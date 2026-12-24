@@ -10,53 +10,60 @@ public import TauCeti.Analysis.Semigroups.Group.Unitary
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of the Cauchy problem for a unitary group
 
-Let `U` be a unitary strongly continuous group on a complex Hilbert space `H`, with generator `A`
-(`TauCeti.Semigroups.StronglyContinuousGroup.complexGenerator`), and let `F : ℝ → H` be locally
-integrable on `[0, ∞)`. A continuous `u : [0, ∞) → H` is a **weak solution** of `u' = A u + F`,
-`u(0) = x`, when for every test vector `ψ` in the domain of `A` and every `t ≥ 0`
+Let $`U` be a unitary strongly continuous group on a complex Hilbert space $`H`, with generator $`A`
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.complexGenerator`), and let
+$`F : \mathbb{R} \to H` be locally integrable on $`[0, \infty)`. A continuous
+$`u : [0, \infty) \to H` is a *weak solution* of $`u' = A u + F`, $`u(0) = x`, when for every test
+vector $`\psi` in the domain of $`A` and every $`t \ge 0`
 
-`⟪ψ, u t⟫ = ⟪ψ, x⟫ - ∫_{(0,t]} ⟪A ψ, u s⟫ ds + ∫_{(0,t]} ⟪ψ, F s⟫ ds`.
+$`\langle \psi, u(t) \rangle = \langle \psi, x \rangle - \int_{(0,t]} \langle A \psi, u(s) \rangle \, ds + \int_{(0,t]} \langle \psi, F(s) \rangle \, ds`.
 
-This is the integrated form of `d/dt ⟪ψ, u t⟫ = ⟪A* ψ, u t⟫ + ⟪ψ, F t⟫`, since `A* = -A`. Weak
-solutions are exactly the mild solutions
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_iff_forall_inner_eq`),
-so by Duhamel's formula there is exactly one, `u t = U t x + ∫_{(0,t]} U (t - s) F s ds`. For a
+This is the integrated form of
+$`\frac{d}{dt} \langle \psi, u(t) \rangle = \langle A^* \psi, u(t) \rangle + \langle \psi, F(t) \rangle`,
+since $`A^* = -A`. Weak solutions are exactly the mild solutions
+({forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_iff_forall_inner_eq`),
+so by Duhamel's formula there is exactly one, $`u t = U t x + \int_{(0,t]} U (t - s) F s ds`. For a
 concrete group the test vectors are concrete functions: for the Schrödinger group they are the
-`ψ ∈ L²` with `Δψ ∈ L²`, and the weak formulation becomes the Schrödinger equation tested against
-them.
+$`\psi \in L^2` with $`\Delta \psi \in L^2`, and the weak formulation becomes the Schrödinger
+equation tested against them.
 
 ## The argument
 
-Let `v = ∫_{(0,t]} u` and `w = u t - x - ∫_{(0,t]} F`. Being a mild solution means `v ∈ D(A)`
-and `A v = w`. Pairing this with `ψ ∈ D(A)` and using the skew-symmetry `⟪ψ, A v⟫ = -⟪A ψ, v⟫`
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.inner_complexGenerator_eq_neg`) gives the
-weak formulation, the inner products commuting with the Bochner integrals. Conversely, the weak
-formulation says `⟪-w, ψ⟫ = ⟪v, A ψ⟫` for every `ψ ∈ D(A)`, which puts `v` in the domain of the
-adjoint `A†` with `A† v = -w`. The generator of a unitary group is skew-adjoint, `A† = -A`
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_adjoint_eq_neg`), so
-`v ∈ D(A)` and `A v = w`. At `t = 0` this reads `0 = u 0 - x`, so the initial value is part of
-the weak formulation.
+Let $`v = \int_{(0,t]} u` and $`w = u t - x - \int_{(0,t]} F`. Being a mild solution means
+$`v \in D(A)` and $`A v = w`. Pairing this with $`\psi \in D(A)` and using the skew-symmetry
+$`\langle \psi, A v \rangle = -\langle A \psi, v \rangle`
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.inner_complexGenerator_eq_neg`) gives
+the weak formulation, the inner products commuting with the Bochner integrals. Conversely, the weak
+formulation says $`\langle -w, \psi \rangle = \langle v, A \psi \rangle` for every $`\psi \in D(A)`,
+which puts $`v` in the domain of the adjoint $`A^\dagger` with $`A^\dagger v = -w`. The generator of
+a unitary group is skew-adjoint, $`A^\dagger = -A`
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_adjoint_eq_neg`), so
+$`v \in D(A)` and $`A v = w`. At $`t = 0` this reads $`0 = u(0) - x`, so the initial value is part
+of the weak formulation.
 
 ## Main declarations
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.inner_eq_of_isForcedMildSolution`: a
-  mild solution is a weak solution.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.exists_mem_domain_complexGenerator_eq`:
-  the weak formulation at a single time `t` puts `∫_{(0,t]} u` in the domain of the generator.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_of_forall_inner_eq`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.inner_eq_of_isForcedMildSolution`:
+  a mild solution is a weak solution.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.exists_mem_domain_complexGenerator_eq`:
+  the weak formulation at a single time $`t` puts $`\int_{(0,t]} u` in the domain of the generator.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_of_forall_inner_eq`:
   a continuous weak solution is a mild solution.
-* `TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_iff_forall_inner_eq`:
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_iff_forall_inner_eq`:
   the two notions agree.
 
 ## References
 
 * J. M. Ball, *Strongly continuous semigroups, weak solutions, and the variation of constants
   formula*, Proc. Amer. Math. Soc. 63 (1977), 370–373.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Section 4.2.
 -/
 
@@ -72,9 +79,10 @@ namespace TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {U : StronglyContinuousGroup H} {F : ℝ → H} {x : H} {u : ℝ → H}
 
-/-- The weak formulation against `ψ` at time `t`, with `φ` standing for `A ψ`, says that
-`⟪φ, ∫_{(0,t]} u⟫ = -⟪ψ, u t - x - ∫_{(0,t]} F⟫`: the inner products commute with the time
-integrals. -/
+/-- The weak formulation against {lean}`ψ` at time {lean}`t`, with {lean}`φ` standing for $`A \psi`,
+says that
+$`\langle \varphi, \int_{(0,t]} u \rangle = -\langle \psi, u(t) - x - \int_{(0,t]} F \rangle`: the
+inner products commute with the time integrals. -/
 private theorem inner_eq_iff_inner_integral_eq {t : ℝ} (hu : IntegrableOn u (Ioc 0 t))
     (hF : IntegrableOn F (Ioc 0 t)) (ψ φ : H) :
     ⟪ψ, u t⟫_ℂ = ⟪ψ, x⟫_ℂ - (∫ s in Ioc 0 t, ⟪φ, u s⟫_ℂ) + ∫ s in Ioc 0 t, ⟪ψ, F s⟫_ℂ ↔
@@ -82,9 +90,11 @@ private theorem inner_eq_iff_inner_integral_eq {t : ℝ} (hu : IntegrableOn u (I
   rw [integral_inner hu, integral_inner hF, inner_sub_right, inner_sub_right]
   constructor <;> intro h <;> linear_combination h
 
-/-- **A mild solution is a weak solution.** If `u` is a mild solution of `u' = A u + F`,
-`u(0) = x`, for the generator `A` of a unitary group, then for every `ψ` in the domain of `A`
-and every `t ≥ 0`, `⟪ψ, u t⟫ = ⟪ψ, x⟫ - ∫_{(0,t]} ⟪A ψ, u s⟫ ds + ∫_{(0,t]} ⟪ψ, F s⟫ ds`. -/
+/-- *A mild solution is a weak solution.* If {lean}`u` is a mild solution of $`u' = A u + F`,
+$`u(0) = x`, for the generator $`A` of a unitary group, then for every {lean}`ψ` in the domain of
+$`A` and every $`t \ge 0`,
+$`\langle \psi, u(t) \rangle = \langle \psi, x \rangle - \int_{(0,t]} \langle A \psi, u(s) \rangle \, ds + \int_{(0,t]} \langle \psi, F(s) \rangle \, ds`.
+-/
 theorem inner_eq_of_isForcedMildSolution (hU : U.IsUnitary)
     (hu : IsForcedMildSolution U.toSemigroup.generator F x u)
     (ψ : (U.complexGenerator hU).domain) {t : ℝ} (ht : 0 ≤ t) :
@@ -102,11 +112,12 @@ theorem inner_eq_of_isForcedMildSolution (hU : U.IsUnitary)
     (hu.locallyIntegrableOn.integrableOn_Ioc_of_Ici t) _ _).2 ?_
   linear_combination hskew
 
-/-- **The weak formulation at a single time identifies the generator on the time integral.** If
-`u` and `F` are integrable on `(0, t]` and the weak formulation
-`⟪ψ, u t⟫ = ⟪ψ, x⟫ - ∫_{(0,t]} ⟪A ψ, u s⟫ ds + ∫_{(0,t]} ⟪ψ, F s⟫ ds` holds at time `t` for every
-`ψ` in the domain of `A`, then the time integral `∫_{(0,t]} u` lies in the domain of `A`, where
-`A` takes the value `u t - x - ∫_{(0,t]} F`. -/
+/-- *The weak formulation at a single time identifies the generator on the time integral.* If
+{lean}`u` and {lean}`F` are integrable on $`(0, t]` and the weak formulation
+$`\langle \psi, u(t) \rangle = \langle \psi, x \rangle - \int_{(0,t]} \langle A \psi, u(s) \rangle \, ds + \int_{(0,t]} \langle \psi, F(s) \rangle \, ds`
+holds at time {lean}`t` for every $`\psi` in the domain of $`A`, then the time integral
+$`\int_{(0,t]} u` lies in the domain of $`A`, where $`A` takes the value
+$`u t - x - \int_{(0,t]} F`. -/
 theorem exists_mem_domain_complexGenerator_eq (hU : U.IsUnitary) {t : ℝ}
     (hF : IntegrableOn F (Ioc 0 t)) (hu : IntegrableOn u (Ioc 0 t))
     (h : ∀ ψ : (U.complexGenerator hU).domain,
@@ -140,11 +151,11 @@ theorem exists_mem_domain_complexGenerator_eq (hU : U.IsUnitary) {t : ℝ}
   rw [LinearPMap.neg_apply, neg_inj] at hneg
   exact hneg
 
-/-- **A weak solution is a mild solution.** Let `A` be the generator of a unitary group and let
-`F` be locally integrable on `[0, ∞)`. If `u` is continuous on `[0, ∞)` and for every `ψ` in the
-domain of `A` and every `t ≥ 0`,
-`⟪ψ, u t⟫ = ⟪ψ, x⟫ - ∫_{(0,t]} ⟪A ψ, u s⟫ ds + ∫_{(0,t]} ⟪ψ, F s⟫ ds`, then `u` is the mild
-solution of `u' = A u + F`, `u(0) = x`. -/
+/-- *A weak solution is a mild solution.* Let $`A` be the generator of a unitary group and let
+{lean}`F` be locally integrable on $`[0, \infty)`. If {lean}`u` is continuous on $`[0, \infty)` and
+for every $`\psi` in the domain of $`A` and every $`t \ge 0`,
+$`\langle \psi, u(t) \rangle = \langle \psi, x \rangle - \int_{(0,t]} \langle A \psi, u(s) \rangle \, ds + \int_{(0,t]} \langle \psi, F(s) \rangle \, ds`,
+then {lean}`u` is the mild solution of $`u' = A u + F`, $`u(0) = x`. -/
 theorem isForcedMildSolution_of_forall_inner_eq (hU : U.IsUnitary)
     (hF : LocallyIntegrableOn F (Ici 0)) (hu : ContinuousOn u (Ici 0))
     (h : ∀ ψ : (U.complexGenerator hU).domain, ∀ t : ℝ, 0 ≤ t →
@@ -166,10 +177,12 @@ theorem isForcedMildSolution_of_forall_inner_eq (hU : U.IsUnitary)
       rw [LinearPMap.restrictScalars_apply]
       exact hAv⟩
 
-/-- **Weak and mild solutions agree** for the Cauchy problem `u' = A u + F`, `u(0) = x`, of the
-generator `A` of a unitary group, with `F` locally integrable on `[0, ∞)`: a function continuous
-on `[0, ∞)` is the mild solution if and only if for every `ψ` in the domain of `A` and every
-`t ≥ 0`, `⟪ψ, u t⟫ = ⟪ψ, x⟫ - ∫_{(0,t]} ⟪A ψ, u s⟫ ds + ∫_{(0,t]} ⟪ψ, F s⟫ ds`. -/
+/-- *Weak and mild solutions agree* for the Cauchy problem $`u' = A u + F`, $`u(0) = x`, of the
+generator $`A` of a unitary group, with {lean}`F` locally integrable on $`[0, \infty)`: a function
+continuous on $`[0, \infty)` is the mild solution if and only if for every $`\psi` in the domain of
+$`A` and every $`t \ge 0`,
+$`\langle \psi, u(t) \rangle = \langle \psi, x \rangle - \int_{(0,t]} \langle A \psi, u(s) \rangle \, ds + \int_{(0,t]} \langle \psi, F(s) \rangle \, ds`.
+-/
 theorem isForcedMildSolution_iff_forall_inner_eq (hU : U.IsUnitary)
     (hF : LocallyIntegrableOn F (Ici 0)) (hu : ContinuousOn u (Ici 0)) :
     IsForcedMildSolution U.toSemigroup.generator F x u ↔

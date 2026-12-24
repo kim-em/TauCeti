@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.BesselPotential.Postcomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `H^s` norm on the Fourier side for finite-dimensional values
+# The $`H^s` norm on the Fourier side for finite-dimensional values
 
-For a Schwartz function `u` with values in a complex Hilbert space, the `H^s` norm is the `L²` norm
-of `⟨ξ⟩ ^ s 𝓕 u` (`SchwartzMap.norm_toBesselPotentialSpaceCLM`), by Plancherel's theorem. For
-values in a finite-dimensional complex normed space `F`, whose norm need not come from an inner
-product, the two are still comparable: there are constants `C` such that
+For a Schwartz function $`u` with values in a complex Hilbert space, the $`H^s` norm is the $`L^2`
+norm of $`\langle\xi\rangle^s \mathcal{F} u` ({name}`SchwartzMap.norm_toBesselPotentialSpaceCLM`),
+by Plancherel's theorem. For values in a finite-dimensional complex normed space $`F`, whose norm
+need not come from an inner product, the two are still comparable: there are constants $`C` such
+that
 
-`‖u‖_{H^s} ≤ C ‖⟨ξ⟩ ^ s 𝓕 u‖_{L²}` and `‖⟨ξ⟩ ^ s 𝓕 u‖_{L²} ≤ C ‖u‖_{H^s}`
+$`\|u\|_{H^s} \le C \|\langle\xi\rangle^s \mathcal{F} u\|_{L^2}` and
+$`\|\langle\xi\rangle^s \mathcal{F} u\|_{L^2} \le C \|u\|_{H^s}`
 
-(`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_toReal_eLpNorm_smul_fourier`,
-`SchwartzMap.exists_toReal_eLpNorm_smul_fourier_le_norm_toBesselPotentialSpaceCLM`). Both follow by
-transporting `u` to a Euclidean space along a continuous linear equivalence, which commutes with
-the Fourier transform and acts boundedly on `H^s` and on the Fourier side
-(`SchwartzMap.toReal_eLpNorm_smul_fourier_postcompCLM_le`). Estimates proved on the Fourier side,
-such as those for quantizations of symbols with values in operators between projective tensor
-products, can so be read in the `H^s` norms.
+({forward}`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_toReal_eLpNorm_smul_fourier`,
+{forward}`SchwartzMap.exists_toReal_eLpNorm_smul_fourier_le_norm_toBesselPotentialSpaceCLM`). Both
+follow by transporting $`u` to a Euclidean space along a continuous linear equivalence, which
+commutes with the Fourier transform and acts boundedly on $`H^s` and on the Fourier side
+({name}`SchwartzMap.toReal_eLpNorm_smul_fourier_postcompCLM_le`). Estimates proved on the Fourier
+side, such as those for quantizations of symbols with values in operators between projective tensor
+products, can so be read in the $`H^s` norms.
 -/
 
 public section
@@ -40,9 +45,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [FiniteDimensional ℂ F] [CompleteSpace F]
 
 variable (E F) in
-/-- **The `H^s` norm is bounded on the Fourier side.** For a finite-dimensional complex normed
-space `F` and a real `s`, there is `C ≥ 0` such that every Schwartz function `u : E → F`
-satisfies `‖u‖_{H^s} ≤ C ‖⟨ξ⟩ ^ s 𝓕 u‖_{L²}`. -/
+/-- *The $`H^s` norm is bounded on the Fourier side.* For a finite-dimensional complex normed space
+{lean}`F` and a real {lean}`s`, there is $`C \ge 0` such that every Schwartz function $`u : E \to F`
+satisfies $`\|u\|_{H^s} \le C \|\langle\xi\rangle^s \mathcal{F} u\|_{L^2}`. -/
 theorem exists_norm_toBesselPotentialSpaceCLM_le_toReal_eLpNorm_smul_fourier (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(E, F), ‖toBesselPotentialSpaceCLM s 2 u‖ ≤
       C * (eLpNorm (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) • 𝓕 u ξ) 2 volume).toReal := by
@@ -65,9 +70,9 @@ theorem exists_norm_toBesselPotentialSpaceCLM_le_toReal_eLpNorm_smul_fourier (s 
     _ = _ := by ring
 
 variable (E F) in
-/-- **The Fourier side is bounded by the `H^s` norm.** For a finite-dimensional complex normed
-space `F` and a real `s`, there is `C ≥ 0` such that every Schwartz function `u : E → F`
-satisfies `‖⟨ξ⟩ ^ s 𝓕 u‖_{L²} ≤ C ‖u‖_{H^s}`. -/
+/-- *The Fourier side is bounded by the $`H^s` norm.* For a finite-dimensional complex normed space
+{lean}`F` and a real {lean}`s`, there is $`C \ge 0` such that every Schwartz function $`u : E \to F`
+satisfies $`\|\langle\xi\rangle^s \mathcal{F} u\|_{L^2} \le C \|u\|_{H^s}`. -/
 theorem exists_toReal_eLpNorm_smul_fourier_le_norm_toBesselPotentialSpaceCLM (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(E, F),
       (eLpNorm (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) • 𝓕 u ξ) 2 volume).toReal ≤

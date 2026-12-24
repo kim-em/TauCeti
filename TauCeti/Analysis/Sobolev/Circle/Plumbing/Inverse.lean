@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Sobolev.Circle.Plumbing.Basic
 import TauCeti.Analysis.Analytic.Inverse
 
+set_option doc.verso true
+
 /-!
 # Local inverses of ambient neck evaluation
 
@@ -17,15 +19,15 @@ parameters. Its normal derivative is diagonal, with the two nonzero entries give
 exponentials of the constant logarithmic modes. Derivatives of the moving data do not contribute
 at the node. The local inverse retains the additional parameters and preserves each designated
 branch. Thus the construction applies before restriction to a possibly singular equation
-`xy = s(t)`; it does not require the total hypersurface to be smooth.
+$`xy = s(t)`; it does not require the total hypersurface to be smooth.
 
 The inverse constructed here is a germ at the node. This asserts neither global injectivity on
 the bidisc nor the universal mapping property of a nodal family.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, §§10–12.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, §§10–12.
 
 The construction uses Mathlib's analytic inverse theorem for open partial homeomorphisms.
 -/
@@ -63,7 +65,7 @@ theorem neckEvaluationLinearEquiv_symm_apply (p : CircleSobolev s ℂ × CircleS
   simp [exp_neg]
 
 /-- Ambient neck evaluation together with the unchanged additional parameter. The data may
-depend on all ambient variables; in particular the smoothing argument may be `xy`. -/
+depend on all ambient variables; in particular the smoothing argument may be $`xy`. -/
 def neckEvaluationWithParameters {A : Type*}
     (p : (ℂ × ℂ) × A → CircleSobolev s ℂ × CircleSobolev s ℂ)
     (w : (ℂ × ℂ) × A) : (ℂ × ℂ) × A :=

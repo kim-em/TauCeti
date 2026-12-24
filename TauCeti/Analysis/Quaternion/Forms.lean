@@ -11,66 +11,91 @@ public import TauCeti.Topology.Algebra.Module.Determinant
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Order.Interval.Set.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quaternionic forms `dq` and `Dq`
+# The quaternionic forms {forward (full := TauCeti.Quaternion.dq)}`dq` and
+{forward (full := TauCeti.Quaternion.Dq)}`Dq`
 
-In the coordinates `q = t + i x + j y + k z` of `ℍ`, read on the integration domain `Fin 4 → ℝ`
-in the order `(t, x, y, z)`, this file defines the constant quaternion-valued `1`-form
+In the coordinates $`q = t + i x + j y + k z` of $`\mathbb{H}`, read on the integration domain
+{lean}`Fin 4 → ℝ` in the order $`(t, x, y, z)`, this file defines the constant quaternion-valued
+$`1`-form
 
-`dq = dt + i dx + j dy + k dz`
+$`dq = dt + i\, dx + j\, dy + k\, dz`
 
-and the constant quaternion-valued `3`-form
+and the constant quaternion-valued $`3`-form
 
-`Dq = dx∧dy∧dz − i dt∧dy∧dz − j dt∧dz∧dx − k dt∧dx∧dy`.
+$`Dq = dx \wedge dy \wedge dz - i\, dt \wedge dy \wedge dz - j\, dt \wedge dz \wedge dx - k\, dt \wedge dx \wedge dy`.
 
-Both forms are constant, so each is given by its value at every base point: a continuous real
-linear map for `dq` and a continuous real alternating map for `Dq`. The form `Dq` is the surface
-element of quaternionic analysis: classically, for `f` of class `C¹`, `d (Dq * f)` and
-`d (f * Dq)` are the left and right Cauchy–Riemann–Fueter operators of `f` times the volume form,
-and `Dq` is the form integrated over boundaries in the Cauchy–Fueter theorems. Quaternion
-coefficients act on these forms on either
-side through the module structures of `ℍ` and `ℍᵐᵒᵖ` on the target, so that
-`(a • Dq) v = a * Dq v` and `(MulOpposite.op a • Dq) v = Dq v * a`; the order is part of every
-statement.
+Both forms are constant, so each is given by its value at every base point: a continuous real linear
+map for {forward (full := TauCeti.Quaternion.dq)}`dq` and a continuous real alternating map for
+{forward (full := TauCeti.Quaternion.Dq)}`Dq`. The form
+{forward (full := TauCeti.Quaternion.Dq)}`Dq` is the surface element of quaternionic analysis:
+classically, for $`f` of class $`C^1`, $`d(Dq \cdot f)` and $`d(f \cdot Dq)` are the left and right
+Cauchy–Riemann–Fueter operators of $`f` times the volume form, and
+{forward (full := TauCeti.Quaternion.Dq)}`Dq` is the form integrated over boundaries in the
+Cauchy–Fueter theorems. Quaternion coefficients act on these forms on either side through the module
+structures of $`\mathbb{H}` and $`\mathbb{H}^{mop}` on the target, so that
+{forward_lean (ns := TauCeti.Quaternion)}`(a • Dq) v = a * Dq v` and
+{forward_lean (ns := TauCeti.Quaternion)}`(MulOpposite.op a • Dq) v = Dq v * a`; the order is part
+of every statement.
 
-On the coordinate triple obtained by deleting the `i`-th direction, `Dq` takes the value
-`(-1) ^ i` times the `i`-th unit `1, i, j, k`. More intrinsically, `Dq` is the quaternionic
-interior product of the volume form: for every `w`, the real inner product of `dq w` with
-`Dq v` is the determinant of the `4 × 4` matrix with rows `w, v 0, v 1, v 2`, and `‖Dq v‖ ^ 2`
-is the `3 × 3` Gram determinant of `dq (v 0), dq (v 1), dq (v 2)`. Quaternion conjugation of the
-tangent vectors (`tupleConj` in real coordinates) pulls `Dq` back to `-star Dq`.
+On the coordinate triple obtained by deleting the $`i`-th direction,
+{forward (full := TauCeti.Quaternion.Dq)}`Dq` takes the value $`(-1)^i` times the $`i`-th unit
+$`1, i, j, k`. More intrinsically, {forward (full := TauCeti.Quaternion.Dq)}`Dq` is the quaternionic
+interior product of the volume form: for every $`w`, the real inner product of
+{forward_lean (ns := TauCeti.Quaternion)}`dq w` with {forward_lean (ns := TauCeti.Quaternion)}`Dq v`
+is the determinant of the $`4 \times 4` matrix with rows $`w, v(0), v(1), v(2)`, and
+{forward_lean (ns := TauCeti.Quaternion)}`‖Dq v‖ ^ 2` is the $`3 \times 3` Gram determinant of
+$`dq(v(0)), dq(v(1)), dq(v(2))`. Quaternion conjugation of the tangent vectors
+({forward (full := TauCeti.Quaternion.tupleConj)}`tupleConj` in real coordinates) pulls
+{forward (full := TauCeti.Quaternion.Dq)}`Dq` back to $`-\operatorname{star}(Dq)`.
 
 ## Main declarations
 
-* `TauCeti.Quaternion.dq`: the `1`-form `dq`, the inverse of the coordinate map `ℍ → (Fin 4 → ℝ)`.
-* `TauCeti.Quaternion.abs_apply_le_norm_dq`, `TauCeti.Quaternion.abs_sub_apply_le_norm_dq_sub`,
-  `TauCeti.Quaternion.norm_dq_le_two_mul_of_abs_le`,
-  `TauCeti.Quaternion.norm_dq_sub_le_two_mul_of_abs_sub_le`: comparisons between coordinates on
-  `Fin 4 → ℝ` and the Euclidean norm of `dq` in `ℍ`.
-* `TauCeti.Quaternion.star_dq`, `TauCeti.Quaternion.image_star_image_dq_Icc`,
-  `TauCeti.Quaternion.image_star_image_dq_pi_Ioo`: action of quaternionic conjugation on `dq` and
-  on closed and open coordinate boxes.
-* `TauCeti.Quaternion.Dq`: the `3`-form `Dq`, as a continuous alternating map.
-* `TauCeti.Quaternion.Dq_apply`: `Dq v` is the sum over the four coordinates `i` of
-  `(-1) ^ i` times the `3 × 3` minor of `v` omitting coordinate `i`, times the `i`-th unit.
-* `TauCeti.Quaternion.Dq_succAbove`: the value of `Dq` on the coordinate triple omitting the
-  `i`-th direction is `(-1) ^ i` times the `i`-th unit.
-* `TauCeti.Quaternion.inner_dq_Dq`: `⟪dq w, Dq v⟫_ℝ = det (w, v 0, v 1, v 2)`.
-* `TauCeti.Quaternion.norm_Dq_sq`: `‖Dq v‖ ^ 2 = (Matrix.gram ℝ fun r ↦ dq (v r)).det`.
-* `TauCeti.Quaternion.Dq_star`: the pullback of `Dq` under quaternion conjugation is `-star Dq`.
-* `TauCeti.Quaternion.tupleConj`: quaternionic conjugation `(t, x, y, z) ↦ (t, -x, -y, -z)` on
-  `Fin 4 → ℝ`, with `dq (tupleConj x) = star (dq x)` and `det tupleConj = -1`.
-* `ContinuousLinearEquiv.Dq_map_succAbove`: the oriented affine face coefficient is the
+* {forward}`TauCeti.Quaternion.dq`: the $`1`-form {forward (full := TauCeti.Quaternion.dq)}`dq`, the
+  inverse of the coordinate map {forward_lean}`ℍ → (Fin 4 → ℝ)`.
+* {forward}`TauCeti.Quaternion.abs_apply_le_norm_dq`,
+  {forward}`TauCeti.Quaternion.abs_sub_apply_le_norm_dq_sub`,
+  {forward}`TauCeti.Quaternion.norm_dq_le_two_mul_of_abs_le`,
+  {forward}`TauCeti.Quaternion.norm_dq_sub_le_two_mul_of_abs_sub_le`: comparisons between
+  coordinates on {lean}`Fin 4 → ℝ` and the Euclidean norm of
+  {forward (full := TauCeti.Quaternion.dq)}`dq` in $`\mathbb{H}`.
+* {forward}`TauCeti.Quaternion.star_dq`, {forward}`TauCeti.Quaternion.image_star_image_dq_Icc`,
+  {forward}`TauCeti.Quaternion.image_star_image_dq_pi_Ioo`: action of quaternionic conjugation on
+  {forward (full := TauCeti.Quaternion.dq)}`dq` and on closed and open coordinate boxes.
+* {forward}`TauCeti.Quaternion.Dq`: the $`3`-form {forward (full := TauCeti.Quaternion.Dq)}`Dq`, as
+  a continuous alternating map.
+* {forward}`TauCeti.Quaternion.Dq_apply`: {forward_lean (ns := TauCeti.Quaternion)}`Dq v` is the sum
+  over the four coordinates $`i` of $`(-1)^i` times the $`3 \times 3` minor of $`v` omitting
+  coordinate $`i`, times the $`i`-th unit.
+* {forward}`TauCeti.Quaternion.Dq_succAbove`: the value of
+  {forward (full := TauCeti.Quaternion.Dq)}`Dq` on the coordinate triple omitting the $`i`-th
+  direction is $`(-1)^i` times the $`i`-th unit.
+* {forward}`TauCeti.Quaternion.inner_dq_Dq`:
+  $`\langle dq(w), Dq(v) \rangle_{\mathbb{R}} = \det(w, v(0), v(1), v(2))`.
+* {forward}`TauCeti.Quaternion.norm_Dq_sq`:
+  {forward_lean (ns := TauCeti.Quaternion)}`‖Dq v‖ ^ 2 = (Matrix.gram ℝ fun r ↦ dq (v r)).det`.
+* {forward}`TauCeti.Quaternion.Dq_star`: the pullback of
+  {forward (full := TauCeti.Quaternion.Dq)}`Dq` under quaternion conjugation is
+  $`-\operatorname{star}(Dq)`.
+* {forward}`TauCeti.Quaternion.tupleConj`: quaternionic conjugation
+  $`(t, x, y, z) \mapsto (t, -x, -y, -z)` on {lean}`Fin 4 → ℝ`, with
+  {forward_lean (ns := TauCeti.Quaternion)}`dq (tupleConj x) = star (dq x)` and
+  $`\det(\operatorname{tupleConj}) = -1`.
+* {forward}`ContinuousLinearEquiv.Dq_map_succAbove`: the oriented affine face coefficient is the
   corresponding row of the cofactor transform, with the signed determinant.
 
 ## References
 
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225,
-  for the forms `dq` and `Dq`.
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
-  Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, the form `dX` and equation (18) for the
-  `3`-form, there called `Dx`.
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225, for
+  the forms {forward (full := TauCeti.Quaternion.dq)}`dq` and
+  {forward (full := TauCeti.Quaternion.Dq)}`Dq`.
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
+  Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, the form $`dX` and equation (18) for the
+  $`3`-form, there called $`Dx`.
 -/
 
 public section
@@ -79,11 +104,11 @@ open scoped Pointwise Quaternion RealInnerProductSpace
 
 namespace TauCeti.Quaternion
 
-/-! ### The `1`-form `dq` -/
+/-! ### The $`1`-form {forward}`dq` -/
 
-/-- The constant quaternion-valued `1`-form `dq = dt + i dx + j dy + k dz` on the coordinate space
-`Fin 4 → ℝ`: it sends `h` to `h 0 + i * h 1 + j * h 2 + k * h 3`, the quaternion with coordinates
-`h`. -/
+/-- The constant quaternion-valued $`1`-form $`dq = dt + i\, dx + j\, dy + k\, dz` on the coordinate
+space {lean}`Fin 4 → ℝ`: it sends $`h` to $`h(0) + i \cdot h(1) + j \cdot h(2) + k \cdot h(3)`, the
+quaternion with coordinates $`h`. -/
 noncomputable def dq : (Fin 4 → ℝ) →L[ℝ] ℍ :=
   (QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1)).symm.toContinuousLinearEquiv
 
@@ -106,7 +131,8 @@ theorem imJ_dq (h : Fin 4 → ℝ) : (dq h).imJ = h 2 :=
 theorem imK_dq (h : Fin 4 → ℝ) : (dq h).imK = h 3 :=
   (rfl)
 
-/-- `dq` sends the `i`-th coordinate vector to the `i`-th unit of `1, i, j, k`. -/
+/-- {name}`dq` sends the {lean}`i`-th coordinate vector to the {lean}`i`-th unit of $`1, i, j, k`.
+-/
 @[simp]
 theorem dq_single (i : Fin 4) (r : ℝ) :
     dq (Pi.single i r) = r • QuaternionAlgebra.basisOneIJK (-1 : ℝ) 0 (-1) i := by
@@ -114,54 +140,55 @@ theorem dq_single (i : Fin 4) (r : ℝ) :
     smul_eq_mul, mul_one]
   rfl
 
-/-- `dq` is the inverse of the coordinate map `QuaternionAlgebra.linearEquivTuple`. -/
+/-- {name}`dq` is the inverse of the coordinate map {name}`QuaternionAlgebra.linearEquivTuple`. -/
 theorem coe_dq : ⇑dq = (QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1)).symm :=
   (rfl)
 
-/-- Evaluating `dq` on the coordinate tuple of `q` recovers `q`. -/
+/-- Evaluating {name}`dq` on the coordinate tuple of {lean}`q` recovers {lean}`q`. -/
 theorem dq_linearEquivTuple (q : ℍ) :
     dq (QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1) q) = q := by
   rw [coe_dq]
   exact (QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1)).symm_apply_apply q
 
-/-- Taking the coordinate tuple of `dq x` recovers `x`. -/
+/-- Taking the coordinate tuple of {lean}`dq x` recovers {lean}`x`. -/
 theorem linearEquivTuple_dq (x : Fin 4 → ℝ) :
     QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1) (dq x) = x := by
   rw [coe_dq]
   exact (QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1)).apply_symm_apply x
 
-/-- The coordinate `1`-form `dq` is injective. -/
+/-- The coordinate $`1`-form {name}`dq` is injective. -/
 theorem dq_injective : Function.Injective dq := by
   rw [coe_dq]
   exact (QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1)).symm.injective
 
-/-- The coordinate `1`-form `dq` is surjective. -/
+/-- The coordinate $`1`-form {name}`dq` is surjective. -/
 theorem dq_surjective : Function.Surjective dq := by
   rw [coe_dq]
   exact (QuaternionAlgebra.linearEquivTuple (-1 : ℝ) 0 (-1)).symm.surjective
 
-/-- The Euclidean norm of the quaternion with coordinates `x` is the norm of `x` in
-`EuclideanSpace ℝ (Fin 4)`. -/
+/-- The Euclidean norm of the quaternion with coordinates {lean}`x` is the norm of {lean}`x` in
+{lean}`EuclideanSpace ℝ (Fin 4)`. -/
 theorem norm_dq (x : Fin 4 → ℝ) : ‖dq x‖ = ‖WithLp.toLp 2 x‖ := by
   rw [← _root_.Quaternion.norm_toLp_equivTuple]
   congr 2
   rw [_root_.Quaternion.equivTuple, ← QuaternionAlgebra.coe_linearEquivTuple]
   exact linearEquivTuple_dq x
 
-/-- Each coordinate of `x` is bounded in absolute value by the Euclidean norm of `dq x`. -/
+/-- Each coordinate of {lean}`x` is bounded in absolute value by the Euclidean norm of {lean}`dq x`.
+-/
 theorem abs_apply_le_norm_dq (x : Fin 4 → ℝ) (i : Fin 4) : |x i| ≤ ‖dq x‖ := by
   rw [norm_dq, ← Real.norm_eq_abs]
   have h := PiLp.norm_apply_le (WithLp.toLp 2 x) i
   rwa [WithLp.ofLp_toLp] at h
 
-/-- Each coordinate difference `|x i - y i|` is bounded by the Euclidean distance
-`‖dq x - dq y‖`. -/
+/-- Each coordinate difference {lean}`|x i - y i|` is bounded by the Euclidean distance
+{lean}`‖dq x - dq y‖`. -/
 theorem abs_sub_apply_le_norm_dq_sub (x y : Fin 4 → ℝ) (i : Fin 4) :
     |x i - y i| ≤ ‖dq x - dq y‖ := by
   simpa only [Pi.sub_apply, map_sub] using abs_apply_le_norm_dq (x - y) i
 
-/-- A uniform coordinate bound `|x i| ≤ r` on `Fin 4 → ℝ` implies the Euclidean bound
-`‖dq x‖ ≤ 2 * r` in `ℍ`. -/
+/-- A uniform coordinate bound $`|x i| \le r` on {lean}`Fin 4 → ℝ` implies the Euclidean bound
+{lean}`‖dq x‖ ≤ 2 * r` in $`\mathbb{H}`. -/
 theorem norm_dq_le_two_mul_of_abs_le {x : Fin 4 → ℝ} {r : ℝ} (h : ∀ i, |x i| ≤ r) :
     ‖dq x‖ ≤ 2 * r := by
   have hr : 0 ≤ r := (abs_nonneg (x 0)).trans (h 0)
@@ -174,20 +201,21 @@ theorem norm_dq_le_two_mul_of_abs_le {x : Fin 4 → ℝ} {r : ℝ} (h : ∀ i, |
       _ = (2 * r) ^ 2 := by simp; ring
   exact le_of_sq_le_sq hsq (by positivity)
 
-/-- A uniform coordinate-difference bound `|x i - y i| ≤ r` on `Fin 4 → ℝ` implies the Euclidean
-bound `‖dq x - dq y‖ ≤ 2 * r` in `ℍ`. -/
+/-- A uniform coordinate-difference bound $`|x i - y i| \le r` on {lean}`Fin 4 → ℝ` implies the
+Euclidean bound {lean}`‖dq x - dq y‖ ≤ 2 * r` in $`\mathbb{H}`. -/
 theorem norm_dq_sub_le_two_mul_of_abs_sub_le {x y : Fin 4 → ℝ} {r : ℝ}
     (h : ∀ i, |x i - y i| ≤ r) : ‖dq x - dq y‖ ≤ 2 * r := by
   simpa only [map_sub] using norm_dq_le_two_mul_of_abs_le (x := x - y) h
 
-/-- Quaternionic conjugation of `dq x` preserves coordinate `0` and negates coordinates
-`1, 2, 3`. -/
+/-- Quaternionic conjugation of {lean}`dq x` preserves coordinate $`0` and negates coordinates
+$`1, 2, 3`. -/
 theorem star_dq (x : Fin 4 → ℝ) :
     star (dq x) = dq (fun i ↦ if i = 0 then x 0 else -x i) := by
   ext <;> simp [dq_apply]
 
-/-- Quaternionic conjugation maps the coordinate product `dq '' Set.univ.pi t` onto the product
-whose real-part factor is `t 0` and whose imaginary-coordinate factors are `-t i`. -/
+/-- Quaternionic conjugation maps the coordinate product {lean}`dq '' Set.univ.pi t` onto the
+product whose real-part factor is {lean}`t 0` and whose imaginary-coordinate factors are $`-t(i)`.
+-/
 theorem image_star_image_dq_pi (t : Fin 4 → Set ℝ) :
     star '' (dq '' Set.univ.pi t) =
       dq '' Set.univ.pi (fun i ↦ if i = 0 then t 0 else -t i) := by
@@ -199,9 +227,9 @@ theorem image_star_image_dq_pi (t : Fin 4 → Set ℝ) :
   ext i
   by_cases hi : i = 0 <;> simp [hi]
 
-/-- Quaternionic conjugation maps the closed coordinate box `dq '' Set.Icc a b` onto the reflected
-closed coordinate box whose real-part interval is `[a 0, b 0]` and whose imaginary-coordinate
-intervals are `[-b i, -a i]`. -/
+/-- Quaternionic conjugation maps the closed coordinate box {lean}`dq '' Set.Icc a b` onto the
+reflected closed coordinate box whose real-part interval is {lean}`[a 0, b 0]` and whose
+imaginary-coordinate intervals are $`[-b(i), -a(i)]`. -/
 theorem image_star_image_dq_Icc (a b : Fin 4 → ℝ) :
     star '' (dq '' Set.Icc a b) =
       dq '' Set.Icc (fun i ↦ if i = 0 then a 0 else -b i)
@@ -212,7 +240,7 @@ theorem image_star_image_dq_Icc (a b : Fin 4 → ℝ) :
   by_cases hi : i = 0 <;> simp [hi]
 
 /-- Quaternionic conjugation maps the open coordinate box
-`dq '' Set.univ.pi (fun i ↦ Set.Ioo (a i) (b i))` onto the reflected open coordinate box. -/
+{lean}`dq '' Set.univ.pi (fun i ↦ Set.Ioo (a i) (b i))` onto the reflected open coordinate box. -/
 theorem image_star_image_dq_pi_Ioo (a b : Fin 4 → ℝ) :
     star '' (dq '' Set.univ.pi (fun i ↦ Set.Ioo (a i) (b i))) =
       dq '' Set.univ.pi (fun i ↦
@@ -222,8 +250,9 @@ theorem image_star_image_dq_pi_Ioo (a b : Fin 4 → ℝ) :
   ext i
   by_cases hi : i = 0 <;> simp [hi]
 
-/-- If every coordinate of `x` has absolute value less than `d`, then `‖dq x‖ < 2 * d`: the open
-coordinate cube of half-side `d` lies in the open ball of radius `2 * d` about its centre. -/
+/-- If every coordinate of {lean}`x` has absolute value less than {lean}`d`, then
+{lean}`‖dq x‖ < 2 * d`: the open coordinate cube of half-side {lean}`d` lies in the open ball of
+radius $`2 \cdot d` about its centre. -/
 theorem norm_dq_lt_two_mul {x : Fin 4 → ℝ} {d : ℝ} (hx : ∀ i, |x i| < d) :
     ‖dq x‖ < 2 * d := by
   have hd : 0 < d := (abs_nonneg _).trans_lt (hx 0)
@@ -233,13 +262,13 @@ theorem norm_dq_lt_two_mul {x : Fin 4 → ℝ} {d : ℝ} (hx : ∀ i, |x i| < d)
   simp only [Real.norm_eq_abs, sq_abs, Fin.sum_univ_four]
   linarith [hsq 0, hsq 1, hsq 2, hsq 3]
 
-/-- The squared Euclidean norm of `dq x` is the sum of squares of its four coordinates. -/
+/-- The squared Euclidean norm of {lean}`dq x` is the sum of squares of its four coordinates. -/
 theorem norm_dq_sq (x : Fin 4 → ℝ) : ‖dq x‖ ^ 2 = ∑ i : Fin 4, (x i) ^ 2 := by
   rw [norm_dq, PiLp.norm_sq_eq_of_L2]
   simp [Real.norm_eq_abs]
 
-/-- The coordinate cube of half-side `r ≥ 0` centred at `x₀` in `Fin 4 → ℝ` maps under `dq` into
-the closed Euclidean ball `Metric.closedBall (dq x₀) (2 * r)`. -/
+/-- The coordinate cube of half-side $`r \ge 0` centred at {lean}`x₀` in {lean}`Fin 4 → ℝ` maps
+under {name}`dq` into the closed Euclidean ball {lean}`Metric.closedBall (dq x₀) (2 * r)`. -/
 theorem dq_image_Icc_subset_closedBall (x₀ : Fin 4 → ℝ) {r : ℝ} (hr : 0 ≤ r) :
     dq '' Set.Icc (fun j ↦ x₀ j - r) (fun j ↦ x₀ j + r) ⊆ Metric.closedBall (dq x₀) (2 * r) := by
   rintro _ ⟨x, hx, rfl⟩
@@ -252,8 +281,8 @@ theorem dq_image_Icc_subset_closedBall (x₀ : Fin 4 → ℝ) {r : ℝ} (hr : 0 
         exact ⟨by linarith [hx.1 i], by linarith [hx.2 i]⟩
     _ = (2 * r) ^ 2 := by simp [Finset.sum_const]; ring
 
-/-- The open coordinate cube of half-side `r > 0` centred at `x₀` in `Fin 4 → ℝ` maps under `dq`
-into the open Euclidean ball `Metric.ball (dq x₀) (2 * r)`. -/
+/-- The open coordinate cube of half-side $`r > 0` centred at {lean}`x₀` in {lean}`Fin 4 → ℝ` maps
+under {name}`dq` into the open Euclidean ball {lean}`Metric.ball (dq x₀) (2 * r)`. -/
 theorem dq_image_pi_Ioo_subset_ball (x₀ : Fin 4 → ℝ) {r : ℝ} (hr : 0 < r) :
     dq '' Set.pi Set.univ (fun j ↦ Set.Ioo (x₀ j - r) (x₀ j + r)) ⊆
       Metric.ball (dq x₀) (2 * r) := by
@@ -268,8 +297,8 @@ theorem dq_image_pi_Ioo_subset_ball (x₀ : Fin 4 → ℝ) {r : ℝ} (hr : 0 < r
         exact ⟨by linarith [hi.1], by linarith [hi.2]⟩
     _ = (2 * r) ^ 2 := by simp [Finset.sum_const]; ring
 
-/-- Every point on a hyperplane `x i = x₀ i ± r` (`r ≥ 0`) sits at Euclidean quaternion distance at
-least `r` from `dq x₀`. -/
+/-- Every point on a hyperplane $`x i = x_0 i \pm r` ($`r \ge 0`) sits at Euclidean quaternion
+distance at least {lean}`r` from {lean}`dq x₀`. -/
 theorem le_norm_dq_insertNth_sub (x₀ : Fin 4 → ℝ) {r : ℝ} (hr : 0 ≤ r)
     (i : Fin 4) {c : ℝ} (hc : c = x₀ i - r ∨ c = x₀ i + r) (w : Fin 3 → ℝ) :
     r ≤ ‖dq (i.insertNth c w) - dq x₀‖ := by
@@ -278,17 +307,17 @@ theorem le_norm_dq_insertNth_sub (x₀ : Fin 4 → ℝ) {r : ℝ} (hr : 0 ≤ r)
   simp only [Pi.sub_apply, Fin.insertNth_apply_same, Real.norm_eq_abs] at hcoord
   rcases hc with rfl | rfl <;> simpa [abs_of_nonneg hr] using hcoord
 
-/-- Every quaternion is the sum of the units `1, i, j, k` weighted by its real inner products
+/-- Every quaternion is the sum of the units $`1, i, j, k` weighted by its real inner products
 with them. -/
 theorem _root_.Quaternion.sum_inner_dq_single_smul (q : ℍ) :
     ∑ i : Fin 4, ⟪q, dq (Pi.single i 1)⟫ • dq (Pi.single i 1) = q := by
   ext <;> simp [Fin.sum_univ_four, _root_.Quaternion.inner_def, dq_apply, Pi.single_apply]
 
-/-! ### The `3`-form `Dq` -/
+/-! ### The $`3`-form {forward}`Dq` -/
 
-/-- The real `3`-form on `Fin 4 → ℝ` omitting the coordinate `i`: the determinant of the
-`3 × 3` matrix of the remaining coordinates of three vectors. These are `dx∧dy∧dz`,
-`dt∧dy∧dz`, `dt∧dx∧dz` and `dt∧dx∧dy`. -/
+/-- The real $`3`-form on {lean}`Fin 4 → ℝ` omitting the coordinate {lean}`i`: the determinant of
+the $`3 \times 3` matrix of the remaining coordinates of three vectors. These are
+$`dx\land dy\land dz`, $`dt\land dy\land dz`, $`dt\land dx\land dz` and $`dt\land dx\land dy`. -/
 noncomputable def minorForm (i : Fin 4) : (Fin 4 → ℝ) [⋀^Fin 3]→L[ℝ] ℝ :=
   AlternatingMap.toContinuousAlternatingMap
     (Matrix.detRowAlternating.compLinearMap (LinearMap.funLeft ℝ ℝ i.succAbove))
@@ -300,46 +329,46 @@ theorem minorForm_apply (i : Fin 4) (v : Fin 3 → Fin 4 → ℝ) :
   -- `Matrix.det` is `Matrix.detRowAlternating` evaluated on the rows of the matrix.
   rfl
 
-/-- The constant quaternion-valued `3`-form
-`Dq = dx∧dy∧dz − i dt∧dy∧dz − j dt∧dz∧dx − k dt∧dx∧dy` on the coordinate space `Fin 4 → ℝ`.
-Its `i`-th coefficient is `(-1) ^ i` times the `i`-th unit `1, i, j, k`, against the real
-`3`-form omitting the coordinate `i`. -/
+/-- The constant quaternion-valued $`3`-form
+$`Dq = dx \wedge dy \wedge dz - i\, dt \wedge dy \wedge dz - j\, dt \wedge dz \wedge dx - k\, dt \wedge dx \wedge dy`
+on the coordinate space {lean}`Fin 4 → ℝ`. Its $`i`-th coefficient is $`(-1)^i` times the $`i`-th
+unit $`1, i, j, k`, against the real $`3`-form omitting the coordinate $`i`. -/
 noncomputable def Dq : (Fin 4 → ℝ) [⋀^Fin 3]→L[ℝ] ℍ :=
   ∑ i : Fin 4,
     (minorForm i).smulRight ((-1 : ℝ) ^ (i : ℕ) • QuaternionAlgebra.basisOneIJK (-1 : ℝ) 0 (-1) i)
 
 
-/-- `Dq v` is the sum over the coordinates `i` of `(-1) ^ i` times the minor of `v` omitting
-coordinate `i`, times the `i`-th unit of `1, i, j, k`. -/
+/-- {lean}`Dq v` is the sum over the coordinates $`i` of $`(-1)^i` times the minor of {lean}`v`
+omitting coordinate $`i`, times the $`i`-th unit of $`1, i, j, k`. -/
 theorem Dq_apply (v : Fin 3 → Fin 4 → ℝ) :
     Dq v = ∑ i : Fin 4,
       ((-1 : ℝ) ^ (i : ℕ) * minorForm i v) • QuaternionAlgebra.basisOneIJK (-1 : ℝ) 0 (-1) i := by
   simp only [Dq, sum_apply, ContinuousAlternatingMap.smulRight_apply,
     mul_comm _ (minorForm _ v), mul_smul]
 
-/-- The real part of `Dq` is `dx∧dy∧dz`. -/
+/-- The real part of {name}`Dq` is $`dx\land dy\land dz`. -/
 @[simp]
 theorem re_Dq (v : Fin 3 → Fin 4 → ℝ) : (Dq v).re = minorForm 0 v := by
   norm_num [Dq_apply, Fin.sum_univ_four, ← dq_single, Pi.single_apply]
 
-/-- The `i`-component of `Dq` is `-dt∧dy∧dz`. -/
+/-- The $`i`-component of {name}`Dq` is $`-dt\land dy\land dz`. -/
 @[simp]
 theorem imI_Dq (v : Fin 3 → Fin 4 → ℝ) : (Dq v).imI = -minorForm 1 v := by
   norm_num [Dq_apply, Fin.sum_univ_four, ← dq_single, Pi.single_apply]
 
-/-- The `j`-component of `Dq` is `-dt∧dz∧dx = dt∧dx∧dz`. -/
+/-- The $`j`-component of {name}`Dq` is $`-dt\land dz\land dx = dt\land dx\land dz`. -/
 @[simp]
 theorem imJ_Dq (v : Fin 3 → Fin 4 → ℝ) : (Dq v).imJ = minorForm 2 v := by
   norm_num [Dq_apply, Fin.sum_univ_four, ← dq_single, Pi.single_apply]
 
-/-- The `k`-component of `Dq` is `-dt∧dx∧dy`. -/
+/-- The $`k`-component of {name}`Dq` is $`-dt\land dx\land dy`. -/
 @[simp]
 theorem imK_Dq (v : Fin 3 → Fin 4 → ℝ) : (Dq v).imK = -minorForm 3 v := by
   norm_num [Dq_apply, Fin.sum_univ_four, ← dq_single, Pi.single_apply]
 
-/-- On the coordinate triple obtained by deleting the `i`-th direction, `Dq` takes the value
-`(-1) ^ i` times the `i`-th unit of `1, i, j, k`: so `Dq (e_x, e_y, e_z) = 1`,
-`Dq (e_t, e_y, e_z) = -i`, `Dq (e_t, e_x, e_z) = j` and `Dq (e_t, e_x, e_y) = -k`. -/
+/-- On the coordinate triple obtained by deleting the {lean}`i`-th direction, {name}`Dq` takes the
+value $`(-1)^i` times the {lean}`i`-th unit of $`1, i, j, k`: so $`Dq(e_x, e_y, e_z) = 1`,
+$`Dq(e_t, e_y, e_z) = -i`, $`Dq(e_t, e_x, e_z) = j` and $`Dq(e_t, e_x, e_y) = -k`. -/
 @[simp]
 theorem Dq_succAbove (i : Fin 4) :
     Dq (fun r ↦ Pi.single (i.succAbove r) 1) =
@@ -348,17 +377,17 @@ theorem Dq_succAbove (i : Fin 4) :
   fin_cases i <;> ext <;>
     norm_num [minorForm_apply, Matrix.det_fin_three, Pi.single_apply, Fin.succAbove, -dq_single]
 
-/-- `Dq` is the quaternionic interior product of the volume form: the real inner product of
-`dq w` with `Dq v` is the determinant of the matrix with rows `w, v 0, v 1, v 2`. -/
+/-- {name}`Dq` is the quaternionic interior product of the volume form: the real inner product of
+{lean}`dq w` with {lean}`Dq v` is the determinant of the matrix with rows $`w, v(0), v(1), v(2)`. -/
 theorem inner_dq_Dq (w : Fin 4 → ℝ) (v : Fin 3 → Fin 4 → ℝ) :
     ⟪dq w, Dq v⟫ = (Matrix.of (Fin.cons w v : Fin 4 → Fin 4 → ℝ)).det := by
   rw [Matrix.det_succ_row_zero, Fin.sum_univ_four, Quaternion.inner_def]
   simp [minorForm_apply, Matrix.submatrix, Fin.succAbove]
   ring
 
-/-- The squared Euclidean norm of `Dq v` equals the `3 × 3` Gram determinant of the three tangent
-vectors `dq (v 0), dq (v 1), dq (v 2)` in `ℍ`, i.e. the squared 3-dimensional volume of the
-parallelepiped they span. -/
+/-- The squared Euclidean norm of {lean}`Dq v` equals the $`3 \times 3` Gram determinant of the
+three tangent vectors $`dq(v(0)), dq(v(1)), dq(v(2))` in $`\mathbb{H}`, i.e. the squared
+3-dimensional volume of the parallelepiped they span. -/
 theorem norm_Dq_sq (v : Fin 3 → Fin 4 → ℝ) :
     ‖Dq v‖ ^ 2 = (Matrix.gram ℝ fun r ↦ dq (v r)).det := by
   rw [sq, ← _root_.Quaternion.normSq_eq_norm_mul_self, _root_.Quaternion.normSq_def']
@@ -367,8 +396,8 @@ theorem norm_Dq_sq (v : Fin 3 → Fin 4 → ℝ) :
   norm_num
   ring
 
-/-- Conjugating the tangent vectors pulls `Dq` back to `-star Dq`: if `dq (w r)` is the conjugate of
-`dq (v r)` for each `r`, then `Dq w = -star (Dq v)`. -/
+/-- Conjugating the tangent vectors pulls {name}`Dq` back to $`-\operatorname{star}(Dq)`: if
+$`dq(w(r))` is the conjugate of $`dq(v(r))` for each $`r`, then {lean}`Dq w = -star (Dq v)`. -/
 theorem Dq_star {v w : Fin 3 → Fin 4 → ℝ} (h : ∀ r, dq (w r) = star (dq (v r))) :
     Dq w = -star (Dq v) := by
   have h0 r : w r 0 = v r 0 := by simpa using congrArg QuaternionAlgebra.re (h r)
@@ -378,8 +407,8 @@ theorem Dq_star {v w : Fin 3 → Fin 4 → ℝ} (h : ∀ r, dq (w r) = star (dq 
   ext <;> simp [minorForm_apply, Matrix.det_fin_three, Fin.succAbove, h0, h1, h2, h3]
   ring
 
-/-- Quaternionic conjugation in real coordinates `(t, x, y, z) ↦ (t, -x, -y, -z)`, as a continuous
-linear equivalence of `Fin 4 → ℝ`. -/
+/-- Quaternionic conjugation in real coordinates $`(t, x, y, z) \mapsto (t, -x, -y, -z)`, as a
+continuous linear equivalence of {lean}`Fin 4 → ℝ`. -/
 def tupleConj : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ) :=
   ContinuousLinearEquiv.piCongrRight
     (Function.update (fun _ : Fin 4 ↦ ContinuousLinearEquiv.neg ℝ) 0
@@ -400,7 +429,7 @@ theorem tupleConj_apply_of_ne_zero {i : Fin 4} (hi : i ≠ 0) (x : Fin 4 → ℝ
     tupleConj x i = -x i := by
   simp [tupleConj_def, hi]
 
-/-- `dq` intertwines `tupleConj` with quaternion conjugation `star`. -/
+/-- {name}`dq` intertwines {name}`tupleConj` with quaternion conjugation {name}`star`. -/
 @[simp]
 theorem dq_tupleConj (x : Fin 4 → ℝ) : dq (tupleConj x) = star (dq x) := by
   ext <;> simp [tupleConj_def]
@@ -455,7 +484,7 @@ theorem tupleConj_single_of_ne_zero {i : Fin 4} (hi : i ≠ 0) (r : ℝ) :
     · simp [hj, hji]
 
 /-- Quaternionic conjugation negates the three imaginary axes and fixes the real axis, so it has
-determinant `-1`. -/
+determinant $`-1`. -/
 @[simp]
 theorem det_tupleConj : LinearMap.det (tupleConj : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ) = -1 := by
   simp [tupleConj_def, ContinuousLinearEquiv.det_piCongrRight, Fin.prod_univ_four]
@@ -466,8 +495,8 @@ open TauCeti.Quaternion
 
 namespace ContinuousLinearEquiv
 
-/-- Under an invertible real linear change of tangent coordinates, the interior-product
-identity for `Dq` transforms by the signed determinant and the inverse change on the test vector. -/
+/-- Under an invertible real linear change of tangent coordinates, the interior-product identity for
+{name}`Dq` transforms by the signed determinant and the inverse change on the test vector. -/
 theorem inner_dq_Dq_map (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ))
     (w : Fin 4 → ℝ) (v : Fin 3 → Fin 4 → ℝ) :
     ⟪dq w, Dq (fun r ↦ L (v r))⟫ =
@@ -481,7 +510,7 @@ theorem inner_dq_Dq_map (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ))
   refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
 
 /-- The oriented tangent coefficient of an affine front face is the corresponding row
-of the cofactor transform. The inverse is not transposed: its entry here is `(j,i)`. -/
+of the cofactor transform. The inverse is not transposed: its entry here is $`(j,i)`. -/
 theorem Dq_map_succAbove (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)) (j : Fin 4) :
     (-1 : ℝ) ^ (j : ℕ) • Dq (fun r ↦ L (Pi.single (j.succAbove r) 1)) =
       LinearMap.det L.toLinearMap • dq (fun i ↦ L.symm (Pi.single i 1) j) := by

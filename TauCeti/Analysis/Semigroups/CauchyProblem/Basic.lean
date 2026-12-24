@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Semigroups.Generator.OrbitDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abstract Cauchy problem for a semigroup generator
 
 This file introduces classical and mild solutions of the autonomous abstract Cauchy problem
-`u' = A u`, `u(0) = x` on the nonnegative half-line.  The classical formulation uses the
+$`u' = A u`, $`u(0) = x` on the nonnegative half-line.  The classical formulation uses the
 derivative within the whole nonnegative half-line, which is two-sided at positive times and
 right-sided at zero.  A mild solution instead asks for continuity and the integrated
 identity
 
-`A (integral u on (0, t]) = u t - x`.
+$`A\left(\int_{(0, t]} u\right) = u(t) - x`.
 
-The orbit `t ↦ S(t)x` of a strongly continuous semigroup is a mild solution for every initial
+The orbit $`t \mapsto S(t)x` of a strongly continuous semigroup is a mild solution for every initial
 vector.  When the initial vector lies in the generator domain, domain invariance and the orbit
 derivative formula upgrade it to a classical solution.
 
@@ -27,11 +30,14 @@ Evolution Equations*, Section II.6.
 
 ## Main declarations
 
-* `IsClassicalSolution`: classical solutions on `[0, ∞)`.
-* `IsMildSolution`: mild solutions in integrated form.
-* `StronglyContinuousSemigroup.isClassicalSolution_realOperator`: generator-domain orbits are
-  classical solutions.
-* `StronglyContinuousSemigroup.isMildSolution_realOperator`: all orbits are mild solutions.
+* {forward (full := TauCeti.Semigroups.IsClassicalSolution)}`IsClassicalSolution`: classical
+  solutions on $`[0, \infty)`.
+* {forward (full := TauCeti.Semigroups.IsMildSolution)}`IsMildSolution`: mild solutions in
+  integrated form.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isClassicalSolution_realOperator)}`StronglyContinuousSemigroup.isClassicalSolution_realOperator`:
+  generator-domain orbits are classical solutions.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isMildSolution_realOperator)}`StronglyContinuousSemigroup.isMildSolution_realOperator`:
+  all orbits are mild solutions.
 -/
 
 public section
@@ -44,8 +50,9 @@ namespace TauCeti.Semigroups
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A classical solution of `u' = A u`, `u(0) = x`, on `[0, ∞)`. Its values belong to the
-domain of `A`, and it has a continuous derivative within `[0, ∞)` equal to `A (u t)`. -/
+/-- A classical solution of $`u' = A u`, $`u(0) = x`, on $`[0, \infty)`. Its values belong to the
+domain of {lean}`A`, and it has a continuous derivative within $`[0, \infty)` equal to $`A(u(t))`.
+-/
 def IsClassicalSolution (A : X →ₗ.[ℝ] X) (x : X) (u : ℝ → X) : Prop :=
   u 0 = x ∧ ∃ u' : ℝ → X, ContinuousOn u' (Set.Ici 0) ∧
     ∀ t : ℝ, 0 ≤ t → ∃ hut : u t ∈ A.domain,
@@ -85,11 +92,11 @@ theorem IsClassicalSolution.continuousOn {A : X →ₗ.[ℝ] X} {x : X} {u : ℝ
   intro t ht
   exact (hu.hasDerivWithinAt ht).continuousWithinAt
 
-/-- A mild solution of `u' = A u`, `u(0) = x`, on `[0, ∞)`.  The integral is pointwise
-Bochner integration in `X`.  Requiring the integral to lie in the domain makes the expression
-`A (∫ s in (0, t], u s)` meaningful for an unbounded operator.
+/-- A mild solution of $`u' = A u`, $`u(0) = x`, on $`[0, \infty)`.  The integral is pointwise
+Bochner integration in {lean}`X`.  Requiring the integral to lie in the domain makes the expression
+$`A\left(\int_{(0, t]} u(s)\, ds\right)` meaningful for an unbounded operator.
 
-The predicate requires `X` to be complete, so the integral is not the default zero value
+The predicate requires {lean}`X` to be complete, so the integral is not the default zero value
 assigned by Bochner integration on incomplete spaces. -/
 def IsMildSolution (A : X →ₗ.[ℝ] X) (x : X) (u : ℝ → X) : Prop :=
   CompleteSpace X ∧ ContinuousOn u (Set.Ici 0) ∧ u 0 = x ∧

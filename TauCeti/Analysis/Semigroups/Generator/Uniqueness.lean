@@ -9,52 +9,58 @@ public import TauCeti.Analysis.Semigroups.Generator.OrbitDerivative
 public import TauCeti.Analysis.Semigroups.GrowthBound
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator determines the semigroup
 
 Two strongly continuous semigroups on a real Banach space with the same infinitesimal generator
-coincide. The proof is the classical interpolation argument: for `x` in the common generator
-domain and a fixed time `t`, the orbit
+coincide. The proof is the classical interpolation argument: for $`x` in the common generator
+domain and a fixed time $`t`, the orbit
 
-`u ↦ S (t - u) (T u x)`
+$`u \mapsto S (t - u) (T u x)`
 
-interpolates between `S t x` (at `u = 0`) and `T t x` (at `u = t`), and it is constant because
-its right derivative vanishes: the derivative of the inner factor contributes the vector
-`S (t - u) (A (T u x))`, and the derivative of the outer factor contributes its negative.
+interpolates between $`S(t, x)` (at $`u = 0`) and $`T(t, x)` (at $`u = t`), and it is constant
+because its right derivative vanishes: the derivative of the inner factor contributes the vector
+$`S(t - u, A(T(u, x)))`, and the derivative of the outer factor contributes its negative.
 
 Differentiating the outer factor requires a two-sided derivative of a generator-domain orbit,
 which is available at positive times through
-`TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_hasDerivWithinAt_Ici`; both
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_hasDerivWithinAt_Ici`; both
 contributions are recombined using the joint strong continuity
-`TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_realOperator_apply` from
-`TauCeti/Analysis/Semigroups/GrowthBound.lean`.
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_realOperator_apply` from
+{module}`TauCeti.Analysis.Semigroups.GrowthBound`.
 
-The concrete identifications this makes available are recorded with the semigroups they
-identify: a semigroup with vanishing generator is the identity semigroup
-(`TauCeti/Analysis/Semigroups/Identity.lean`), and a semigroup whose generator is a bounded
-operator `A` is `t ↦ exp (t • A)` (`TauCeti/Analysis/Semigroups/BoundedGenerator/Basic.lean`).
+The concrete identifications this makes available are recorded with the semigroups they identify: a
+semigroup with vanishing generator is the identity semigroup
+({module -checked}`TauCeti.Analysis.Semigroups.Identity`), and a semigroup whose generator is a
+bounded operator $`A` is $`t \mapsto \exp (t \cdot A)`
+({module -checked}`TauCeti.Analysis.Semigroups.BoundedGenerator.Basic`).
 
 ## Main results
 
-* `hasDerivWithinAt_realOperator_apply_realOperator` (in the
-  `TauCeti.Semigroups.StronglyContinuousSemigroup` namespace): the right derivative of a composite
-  orbit `u ↦ S (f u) (T u x)` is the generator contribution of `T`, pushed through `S (f s)`, plus
-  the derivative of `u ↦ S (f u) (T s x)`.
-* `realOperator_apply_eq_of_hasDerivWithinAt_zero` (same namespace): a path
-  `u ↦ S (f u) (g u)` with vanishing right derivative on `[0, t)` is constant on `[0, t]`.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_eq_of_generator_eq`: two
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.hasDerivWithinAt_realOperator_apply_realOperator)}`hasDerivWithinAt_realOperator_apply_realOperator`
+  (in the {name}`TauCeti.Semigroups.StronglyContinuousSemigroup` namespace): the right derivative of
+  a composite orbit $`u \mapsto S(f(u), T(u, x))` is the generator contribution of $`T`, pushed
+  through $`S(f(s))`, plus the derivative of $`u \mapsto S(f(u), T(s, x))`.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_apply_eq_of_hasDerivWithinAt_zero)}`realOperator_apply_eq_of_hasDerivWithinAt_zero`
+  (same namespace): a path $`u \mapsto S(f(u), g(u))` with vanishing right derivative on $`[0, t)`
+  is constant on $`[0, t]`.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_eq_of_generator_eq`: two
   semigroups with the same generator agree on the generator domain.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.eq_of_generator_eq` and
-  `TauCeti.Semigroups.StronglyContinuousSemigroup.generator_injective`: the generator determines
-  the semigroup.
-* `TauCeti.Semigroups.ContractionSemigroup.eq_of_generator_eq`: the contraction-semigroup form.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.eq_of_generator_eq` and
+  {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.generator_injective`: the generator
+  determines the semigroup.
+* {forward}`TauCeti.Semigroups.ContractionSemigroup.eq_of_generator_eq`: the contraction-semigroup
+  form.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem II.1.4.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Theorem 1.2.6.
 -/
 
@@ -74,11 +80,11 @@ namespace StronglyContinuousSemigroup
 
 /-! ## Uniqueness of the semigroup generated by an operator -/
 
-/-- **Differentiating a composite orbit.** Along a time reparametrisation `f`, right-continuous at
-`s`, if the rebased generator quotient of `T` at `T s x` converges to `a`
-and `u ↦ S (f u) (T s x)` has right derivative `c` at `s`, then the composite orbit
-`u ↦ S (f u) (T u x)` has right derivative `S (f s) a + c` at `s`: pushing the quotient through
-`S (f u)` produces `S (f s) a`. -/
+/-- *Differentiating a composite orbit.* Along a time reparametrisation {lean}`f`, right-continuous
+at {lean}`s`, if the rebased generator quotient of {lean}`T` at $`T(s, x)` converges to {lean}`a`
+and $`u \mapsto S(f(u), T(s, x))` has right derivative {lean}`c` at {lean}`s`, then the composite
+orbit $`u \mapsto S(f(u), T(u, x))` has right derivative $`S(f(s), a) + c` at {lean}`s`: pushing the
+quotient through $`S(f(u))` produces $`S(f(s), a)`. -/
 theorem hasDerivWithinAt_realOperator_apply_realOperator
     (S T : StronglyContinuousSemigroup X) {f : ℝ → ℝ} {x a c : X} {s : ℝ} (hs : 0 ≤ s)
     (hf : Tendsto f (𝓝[>] s) (𝓝 (f s)))
@@ -92,11 +98,11 @@ theorem hasDerivWithinAt_realOperator_apply_realOperator
   T.hasDerivWithinAt_apply_realOperator_of_tendsto (fun u => S.realOperator (f u)) x hs
     (S.tendsto_realOperator_apply hf hquot) hslope
 
-/-- The interpolation `u ↦ S (t - u) (T u x)` between the two semigroups has vanishing right
-derivative at every `u ∈ [0, t)`.
+/-- The interpolation $`u \mapsto S (t - u) (T u x)` between the two semigroups has vanishing right
+derivative at every $`u \in [0, t)`.
 
-The two contributions cancel: differentiating `T u x` produces `S (t - u) (A (T u x))`, and
-differentiating `S (t - u)` produces its negative, because the common generator `A` computes both
+The two contributions cancel: differentiating $`T(u, x)` produces $`S(t - u, A(T(u, x)))`, and
+differentiating $`S(t - u)` produces its negative, because the common generator $`A` computes both
 derivatives. -/
 private theorem hasDerivWithinAt_interpolate {S T : StronglyContinuousSemigroup X}
     (hgen : S.generator = T.generator) {t : ℝ} {x : X} (hx : x ∈ T.domain) {s : ℝ}
@@ -125,9 +131,9 @@ private theorem hasDerivWithinAt_interpolate {S T : StronglyContinuousSemigroup 
     S.hasDerivWithinAt_realOperator_apply_realOperator T (f := fun u => t - u) hs0 htime
       hquot hrho.hasDerivWithinAt
 
-/-- **A path with vanishing right derivative is constant.** If `u ↦ S (f u) (g u)` has right
-derivative `0` on `[0, t)`, with `f` and `g` continuous on `[0, t]`,
-then it is constant on `[0, t]`, with value `S (f 0) (g 0)`. -/
+/-- *A path with vanishing right derivative is constant.* If $`u \mapsto S(f(u), g(u))` has right
+derivative $`0` on $`[0, t)`, with {lean}`f` and {lean}`g` continuous on $`[0, t]`,
+then it is constant on $`[0, t]`, with value $`S(f(0), g(0))`. -/
 theorem realOperator_apply_eq_of_hasDerivWithinAt_zero
     (S : StronglyContinuousSemigroup X) {f : ℝ → ℝ} {g : ℝ → X} {t : ℝ}
     (hf : ContinuousOn f (Set.Icc 0 t))
@@ -149,8 +155,8 @@ theorem realOperator_eq_of_generator_eq {S T : StronglyContinuousSemigroup X}
   simpa only [sub_self, sub_zero, S.realOperator_zero_apply, T.realOperator_zero_apply] using
     h.symm
 
-/-- **The generator determines the semigroup**: two strongly continuous semigroups on a real
-Banach space with the same infinitesimal generator are equal ([EN] Thm. II.1.4). -/
+/-- *The generator determines the semigroup*: two strongly continuous semigroups on a real
+Banach space with the same infinitesimal generator are equal (\[EN\] Thm. II.1.4). -/
 theorem eq_of_generator_eq {S T : StronglyContinuousSemigroup X}
     (hgen : S.generator = T.generator) : S = T := by
   refine StronglyContinuousSemigroup.ext fun τ => ?_

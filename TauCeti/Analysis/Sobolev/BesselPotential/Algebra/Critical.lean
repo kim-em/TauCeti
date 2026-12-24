@@ -8,32 +8,38 @@ module
 public import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.Basic
 import TauCeti.Analysis.Sobolev.Local.CriticalProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H¹` of the plane is not an algebra
+# $`H^1` of the plane is not an algebra
 
-For `s > d / 2`, `d` the dimension of `E`, the real functions in the Sobolev space `H^s(E)` are
-closed under pointwise multiplication (`TemperedDistribution.mul_mem_realSobolevFunctions`), because
-they are bounded. This file shows that the endpoint `s = d / 2` is excluded: in the plane, `d = 2`,
-some real function `f ∈ H¹` has `f ^ 2 ∉ H¹`
-(`TemperedDistribution.exists_mul_self_notMem_realSobolevFunctions_one_of_finrank_eq_two`). More
-generally, in dimension `d ≥ 2` the space `H^{1,d}` is not an algebra
-(`TemperedDistribution.exists_mul_self_notMem_realSobolevFunctions_one_finrank`).
+For $`s > d / 2`, $`d` the dimension of $`E`, the real functions in the Sobolev space $`H^s(E)` are
+closed under pointwise multiplication
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Algebra")}`TemperedDistribution.mul_mem_realSobolevFunctions`),
+because they are bounded. This file shows that the endpoint $`s = d / 2` is excluded: in the plane,
+$`d = 2`, some real function $`f \in H^1` has $`f^2 \notin H^1`
+({forward}`TemperedDistribution.exists_mul_self_notMem_realSobolevFunctions_one_of_finrank_eq_two`).
+More generally, in dimension $`d \ge 2` the space $`H^{1,d}` is not an algebra
+({forward}`TemperedDistribution.exists_mul_self_notMem_realSobolevFunctions_one_finrank`).
 
-The example is the element of `W^{1,2}(E)` that `TauCeti.exists_w1p_not_exists_w1p_value_ae_eq_mul`
-provides, `f(x) = χ(x) (-log ‖x‖) ^ (1/4)` for a bump function `χ` equal to `1` near the origin,
-whose square is not the value of any element of `W^{1,2}(E)`. By Calderón's identification of
-`H^{k,p}` with `W^{k,p}` for `1 < p < ∞`, `f` lies in `H¹`
-(`TauCeti.Wkp.value_mem_realSobolevFunctions`), while every function in `H¹` is the value of an
-element of `W^{1,2}(E)`
-(`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`), which `f ^ 2` is not.
+The example is the element of $`W^{1,2}(E)` that
+{name}`TauCeti.exists_w1p_not_exists_w1p_value_ae_eq_mul` provides,
+$`f(x) = \chi(x) (-\log \|x\|)^{1/4}` for a bump function $`\chi` equal to $`1` near the origin,
+whose square is not the value of any element of $`W^{1,2}(E)`. By Calderón's identification of
+$`H^{k,p}` with $`W^{k,p}` for $`1 < p < \infty`, $`f` lies in $`H^1`
+({name}`TauCeti.Wkp.value_mem_realSobolevFunctions`), while every function in $`H^1` is the value of
+an element of $`W^{1,2}(E)`
+({name}`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`), which $`f^2` is
+not.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, second edition, Theorem 4.39 (the algebra
-  property for `kp > n`).
-* L. C. Evans, *Partial Differential Equations*, second edition, §5.6.3 (unbounded functions in the
-  borderline Sobolev class `W^{1,n}`).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, second edition, Theorem 4.39 (the algebra
+  property for $`kp > n`).
+* L. C. Evans, _Partial Differential Equations_, second edition, §5.6.3 (unbounded functions in the
+  borderline Sobolev class $`W^{1,n}`).
 -/
 
 public section
@@ -46,9 +52,10 @@ namespace TemperedDistribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **`H^{1,d}` is not an algebra in dimension `d ≥ 2`.** Some real `f ∈ H^{1,d}(E)`, `d` the
-dimension of `E`, has `f ^ 2 ∉ H^{1,d}(E)`. One example is `f(x) = χ(x) (-log ‖x‖) ^ α` with
-`α = (1 - 1 / d) / 2`, for a bump function `χ` equal to `1` near the origin. -/
+/-- *$`H^{1,d}` is not an algebra in dimension $`d \ge 2`.* Some real $`f \in H^{1,d}(E)`, $`d` the
+dimension of {lean}`E`, has $`f^2 \notin H^{1,d}(E)`. One example is
+$`f(x) = \chi(x) (-\log \|x\|)^{\alpha}` with $`\alpha = (1 - 1 / d) / 2`, for a bump function
+$`\chi` equal to $`1` near the origin. -/
 theorem exists_mul_self_notMem_realSobolevFunctions_one_finrank (hd : 2 ≤ finrank ℝ E)
     [Fact (1 ≤ (finrank ℝ E : ℝ≥0∞))] :
     ∃ f ∈ realSobolevFunctions E 1 (finrank ℝ E),
@@ -65,12 +72,13 @@ theorem exists_mul_self_notMem_realSobolevFunctions_one_finrank (hd : 2 ≤ finr
   obtain ⟨w, hw⟩ := exists_w1p_value_ae_eq_of_mem_realSobolevFunctions hp1 hp_top le_rfl hff
   exact ⟨w, hw⟩
 
-/-- **`H¹` of the plane is not an algebra.** In dimension two the real functions in the Sobolev
-space `H^s` are closed under multiplication for `s > 1`
-(`TemperedDistribution.mul_mem_realSobolevFunctions`), but not for `s = 1`: some real `f ∈ H¹`
-has `f ^ 2 ∉ H¹`. One example is `f(x) = χ(x) (-log ‖x‖) ^ (1/4)` for a bump function `χ` equal
-to `1` near the origin. This is the case `d = 2` of
-`TemperedDistribution.exists_mul_self_notMem_realSobolevFunctions_one_finrank`. -/
+/-- *$`H^1` of the plane is not an algebra.* In dimension two the real functions in the Sobolev
+space $`H^s` are closed under multiplication for $`s > 1`
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Algebra")}`TemperedDistribution.mul_mem_realSobolevFunctions`),
+but not for $`s = 1`: some real $`f \in H^1` has $`f^2 \notin H^1`. One example is
+$`f(x) = \chi(x) (-\log \|x\|)^{1/4}` for a bump function $`\chi` equal to $`1` near the origin.
+This is the case $`d = 2` of
+{name}`TemperedDistribution.exists_mul_self_notMem_realSobolevFunctions_one_finrank`. -/
 theorem exists_mul_self_notMem_realSobolevFunctions_one_of_finrank_eq_two
     (hE : finrank ℝ E = 2) :
     ∃ f ∈ realSobolevFunctions E 1 2, f * f ∉ realSobolevFunctions E 1 2 := by

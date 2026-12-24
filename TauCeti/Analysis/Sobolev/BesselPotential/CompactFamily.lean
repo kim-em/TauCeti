@@ -10,29 +10,31 @@ import TauCeti.Analysis.Calculus.FDeriv.BoundedContinuousFunction
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
 import TauCeti.Analysis.Sobolev.BesselPotential.SmoothFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth families of compactly supported functions in `H^s`
+# Smooth families of compactly supported functions in $`H^s`
 
-Let `X` be a finite-dimensional real normed space of parameters and `F : X → E → ℂ` a family of
-functions on a finite-dimensional real inner product space `E`, jointly smooth in the parameter and
-the point, and vanishing wherever `‖x‖ ≥ R`, for one `R` and every parameter. Then `c ↦ F c` is a
-smooth map into every Bessel-potential space `H^s(E)`, `s ≥ 0`
-(`BesselPotentialSpace.exists_contDiff_inclusionLp_ae_eq_of_forall_le_norm`).
+Let $`X` be a finite-dimensional real normed space of parameters and $`F : X \to E \to \mathbb{C}` a
+family of functions on a finite-dimensional real inner product space $`E`, jointly smooth in the
+parameter and the point, and vanishing wherever $`\|x\| \ge R`, for one $`R` and every parameter.
+Then $`c \mapsto F c` is a smooth map into every Bessel-potential space $`H^s(E)`, $`s \ge 0`
+({forward}`BesselPotentialSpace.exists_contDiff_inclusionLp_ae_eq_of_forall_le_norm`).
 
 This is how families built from a fixed cutoff and smooth coefficients, such as the core of a
 family of plane vortices over a window of divisors, enter Sobolev-space arguments.
 
-The proof is by induction on the integer order. In `L²` the family factors through the bounded
-continuous functions: `c ↦ F c` is a superposition `f ↦ G ∘ f` applied to the affine family
-`c ↦ (x ↦ (c, ρ x))`, where `ρ` is the radial retraction onto the ball
-(`TauCeti.radialRetraction`), and superposition operators are smooth for the sup norm
-(`BoundedContinuousFunction.exists_contDiff_apply_eq`).
-Multiplication by the indicator of the ball, an element of `L²`, is a bounded operator from the
-bounded continuous functions to `L²` (`BoundedContinuousFunction.mulLpL`). The
-derivatives `x ↦ ∂_v F c x` form a family of the same kind, so a family that is smooth in `H^k`
-together with its first derivatives is smooth in `H^(k+1)`
-(`BesselPotentialSpace.isSmoothFamilyAt_add_one`).
+The proof is by induction on the integer order. In $`L^2` the family factors through the bounded
+continuous functions: $`c \mapsto F c` is a superposition $`f \mapsto G \circ f` applied to the
+affine family $`c \mapsto (x \mapsto (c, \rho x))`, where $`\rho` is the radial retraction onto the
+ball ({name}`TauCeti.radialRetraction`), and superposition operators are smooth for the sup norm
+({name}`BoundedContinuousFunction.exists_contDiff_apply_eq`). Multiplication by the indicator of the
+ball, an element of $`L^2`, is a bounded operator from the bounded continuous functions to $`L^2`
+({name}`BoundedContinuousFunction.mulLpL`). The derivatives $`x \mapsto \partial_v F(c, x)` form a
+family of the same kind, so a family that is smooth in $`H^k` together with its first derivatives is
+smooth in $`H^{k+1}` ({name}`BesselPotentialSpace.isSmoothFamilyAt_add_one`).
 -/
 
 public section
@@ -48,8 +50,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E]
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
-/-- **The case `L²`.** A jointly smooth family of functions vanishing outside a fixed ball is
-smooth in `H⁰(E) = L²(E)`. -/
+/-- *The case $`L^2`.* A jointly smooth family of functions vanishing outside a fixed ball is
+smooth in $`H^0(E) = L^2(E)`. -/
 private theorem isSmoothFamilyAt_zero_of_forall_le_norm {F : X → E → ℂ}
     (hF : ContDiff ℝ ∞ (Function.uncurry F)) {R : ℝ} (hR : ∀ c x, R ≤ ‖x‖ → F c x = 0) (c₀ : X) :
     IsSmoothFamilyAt 0 2 le_rfl c₀ F := by
@@ -88,7 +90,7 @@ private theorem fderiv_eq_zero_of_forall_le_norm {f : E → ℂ} {R : ℝ} (hf :
     linarith [mem_ball.1 hy]
   rw [hev.fderiv_eq, fderiv_const_apply]
 
-/-- **The case of an integer order.** -/
+/-- *The case of an integer order.* -/
 private theorem isSmoothFamilyAt_natCast_of_forall_le_norm (k : ℕ) {F : X → E → ℂ}
     (hF : ContDiff ℝ ∞ (Function.uncurry F)) {R : ℝ} (hR : ∀ c x, R ≤ ‖x‖ → F c x = 0) (c₀ : X) :
     IsSmoothFamilyAt k 2 k.cast_nonneg c₀ F := by
@@ -107,10 +109,10 @@ private theorem isSmoothFamilyAt_natCast_of_forall_le_norm (k : ℕ) {F : X → 
       (fun i ↦ ih (hF' (b i)) (R := R + 1) fun c x hx ↦ by
         simp [fderiv_eq_zero_of_forall_le_norm (hR c) hx]) c₀).mono (Nat.cast_succ k).le
 
-/-- **Compactly supported smooth families are smooth in every `H^s`.** Let `F : X → E → ℂ` be
-jointly smooth in the parameter `c ∈ X` and the point `x ∈ E`, and let every `F c` vanish wherever
-`‖x‖ ≥ R`. Then for every `s ≥ 0` there is a smooth map `Φ : X → H^s(E)` whose `L²` function at
-`c` is `F c`. -/
+/-- *Compactly supported smooth families are smooth in every $`H^s`.* Let
+$`F : X \to E \to \mathbb{C}` be jointly smooth in the parameter $`c \in X` and the point
+$`x \in E`, and let every $`F(c)` vanish wherever $`\|x\| \ge R`. Then for every $`s \ge 0` there is
+a smooth map $`\Phi : X \to H^s(E)` whose $`L^2` function at $`c` is $`F(c)`. -/
 theorem exists_contDiff_inclusionLp_ae_eq_of_forall_le_norm {F : X → E → ℂ}
     (hF : ContDiff ℝ ∞ (Function.uncurry F)) {R : ℝ} (hR : ∀ c x, R ≤ ‖x‖ → F c x = 0) {s : ℝ}
     (hs : 0 ≤ s) :

@@ -11,42 +11,46 @@ import TauCeti.Analysis.Semigroups.Dissipative.SkewSelfAdjoint
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.Analysis.Semigroups.Generation.LumerPhillips
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stone's theorem for unbounded self-adjoint operators
 
-A self-adjoint operator `A` on a complex Hilbert space is `-i` times the complex generator of
-exactly one unitary C₀-group, the group `e^{itA}`.  This completes the converse direction of
-Stone's theorem, begun for bounded `A` in `TauCeti.Analysis.Semigroups.Group.Stone.Basic`.
+A self-adjoint operator $`A` on a complex Hilbert space is $`-i` times the complex generator of
+exactly one unitary C₀-group, the group $`e^{itA}`. This completes the converse direction of Stone's
+theorem, begun for bounded $`A` in {module -checked}`TauCeti.Analysis.Semigroups.Group.Stone.Basic`.
 Together with the skew-adjointness of the generator of a unitary group
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_adjoint_eq_neg`) this
-characterizes the self-adjoint operators as the operators `A` with `i • A` the complex
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.complexGenerator_adjoint_eq_neg`) this
+characterizes the self-adjoint operators as the operators $`A` with $`i \cdot A` the complex
 generator of a unitary group.
 
-The construction is the classical one.  The real restrictions of `i • A` and `-i • A` are
-m-dissipative (`IsSelfAdjoint.isMDissipative_smul_restrictScalars` at `c = ± i`), so by
-Lumer--Phillips each generates a contraction semigroup.  Their generators are negatives of one
+The construction is the classical one. The real restrictions of $`i \cdot A` and $`-i \cdot A` are
+m-dissipative ({name}`IsSelfAdjoint.isMDissipative_smul_restrictScalars` at $`c = \pm i`), so by
+Lumer--Phillips each generates a contraction semigroup. Their generators are negatives of one
 another, so their equal-time operators are mutually inverse and the two semigroups glue into a
-C₀-group (`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`, the inverse hypotheses
-being `StronglyContinuousSemigroup.comp_eq_id_of_generator_eq_neg` and its primed variant).  The
-glued group is complex linear because its forward half is (the generator of that half is the real
-restriction of a complex-linear partial map), and unitary because it contracts in both time
-directions.  Its complex generator is `i • A`, and a unitary group is determined by its complex
-generator.
+C₀-group ({name}`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`, the inverse
+hypotheses being
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.comp_eq_id_of_generator_eq_neg)}`StronglyContinuousSemigroup.comp_eq_id_of_generator_eq_neg`
+and its primed variant). The glued group is complex linear because its forward half is (the
+generator of that half is the real restriction of a complex-linear partial map), and unitary because
+it contracts in both time directions. Its complex generator is $`i \cdot A`, and a unitary group is
+determined by its complex generator.
 
 ## Main results
 
-* `IsSelfAdjoint.existsUnique_isUnitary_complexGenerator_eq_I_smul`: **Stone's theorem, converse
-  direction**: a self-adjoint operator `A` has exactly one unitary C₀-group with complex
-  generator `i • A`.
-* `LinearPMap.isSelfAdjoint_iff_exists_isUnitary_complexGenerator_eq_I_smul` is **Stone's
-  theorem** as a characterization of self-adjoint operators.
+* {forward}`IsSelfAdjoint.existsUnique_isUnitary_complexGenerator_eq_I_smul`: *Stone's theorem,
+  converse direction*: a self-adjoint operator $`A` has exactly one unitary C₀-group with complex
+  generator $`i \cdot A`.
+* {forward}`LinearPMap.isSelfAdjoint_iff_exists_isUnitary_complexGenerator_eq_I_smul` is *Stone's
+  theorem* as a characterization of self-adjoint operators.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem II.3.24.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Theorem VIII.7 and Theorem VIII.8.
 -/
 
@@ -64,8 +68,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
 variable [CompleteSpace H]
 
-/-- **Stone's theorem, converse direction (existence).** A self-adjoint operator `A` on a complex
-Hilbert space is `-i` times the complex generator of a unitary C₀-group. -/
+/-- *Stone's theorem, converse direction (existence).* A self-adjoint operator {lean}`A` on a
+complex Hilbert space is $`-i` times the complex generator of a unitary C₀-group. -/
 theorem _root_.IsSelfAdjoint.exists_isUnitary_complexGenerator_eq_I_smul {A : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) :
     ∃ (U : StronglyContinuousGroup H) (hU : U.IsUnitary),
@@ -101,8 +105,8 @@ theorem _root_.IsSelfAdjoint.exists_isUnitary_complexGenerator_eq_I_smul {A : H 
   rw [U.generator_def, hUdef, StronglyContinuousSemigroup.toGroupOfInverse_toSemigroup]
   exact hS'
 
-/-- **Stone's theorem, converse direction.** A self-adjoint operator `A` on a complex Hilbert
-space is `-i` times the complex generator of exactly one unitary C₀-group. -/
+/-- *Stone's theorem, converse direction.* A self-adjoint operator {lean}`A` on a complex Hilbert
+space is $`-i` times the complex generator of exactly one unitary C₀-group. -/
 theorem _root_.IsSelfAdjoint.existsUnique_isUnitary_complexGenerator_eq_I_smul {A : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) :
     ∃! U : StronglyContinuousGroup H,
@@ -110,8 +114,8 @@ theorem _root_.IsSelfAdjoint.existsUnique_isUnitary_complexGenerator_eq_I_smul {
   obtain ⟨U, hU, hUA⟩ := hA.exists_isUnitary_complexGenerator_eq_I_smul
   exact ⟨U, ⟨hU, hUA⟩, fun V ⟨hV, hVA⟩ => eq_of_complexGenerator_eq hV hU (hVA.trans hUA.symm)⟩
 
-/-- **Stone's theorem.** An operator `A` on a complex Hilbert space is self-adjoint if and only if
-`i • A` is the complex generator of a unitary C₀-group. -/
+/-- *Stone's theorem.* An operator {lean}`A` on a complex Hilbert space is self-adjoint if and only
+if $`i \cdot A` is the complex generator of a unitary C₀-group. -/
 theorem _root_.LinearPMap.isSelfAdjoint_iff_exists_isUnitary_complexGenerator_eq_I_smul
     (A : H →ₗ.[ℂ] H) :
     IsSelfAdjoint A ↔

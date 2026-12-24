@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Algebra.Algebra.Units.Real
 public import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive real scalar units over real and complex normed fields
 
-For an `RCLike` field, positive real scalar units are exactly the units that are positive in
+For an {name}`RCLike` field, positive real scalar units are exactly the units that are positive in
 the real partial order. The real and imaginary coordinate criteria are Mathlib's
-`RCLike.pos_iff` and `RCLike.nonneg_iff`.
+{name}`RCLike.pos_iff` and {name}`RCLike.nonneg_iff`.
 
 ## Main results
 
-* `Units.mem_posRealSubgroup`: membership is positivity in the real partial order.
+* {forward}`Units.mem_posRealSubgroup`: membership is positivity in the real partial order.
 
 ## References
 
-* Mathlib, `RCLike.pos_iff_exists_ofReal` and `Units.mem_posSubgroup`.
+* Mathlib, {name}`RCLike.pos_iff_exists_ofReal` and {name}`Units.mem_posSubgroup`.
 -/
 
 public section

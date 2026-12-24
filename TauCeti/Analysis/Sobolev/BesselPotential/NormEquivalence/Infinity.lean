@@ -20,55 +20,64 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bessel-potential and weak-derivative scales differ at `p = ∞`
+# The Bessel-potential and weak-derivative scales differ at $`p = \infty`
 
-For `1 < p < ∞` and every natural order `k`, Calderón's theorem
-(`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) identifies the real functions in
-Mathlib's Bessel-potential space `H^{k,p}(ℝⁿ)` with the values of the weak-derivative Sobolev space
-`W^{k,p}(ℝⁿ)`. This file shows that the identification fails at `p = ∞` in both directions, already
-on the line and at order one.
+For $`1 < p < \infty` and every natural order $`k`, Calderón's theorem
+({name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) identifies the real functions
+in Mathlib's Bessel-potential space $`H^{k,p}(\mathbb{R}^n)` with the values of the weak-derivative
+Sobolev space $`W^{k,p}(\mathbb{R}^n)`. This file shows that the identification fails at
+$`p = \infty` in both directions, already on the line and at order one.
 
-* There is a real bounded function on `ℝ` lying in `H^{1,∞}(ℝ)` that agrees almost everywhere with
-  no element of `W^{1,∞}(ℝ)` (`TauCeti.exists_memSobolev_one_top_and_not_exists_wkp_value_eq`). So
-  `H^{1,∞}(ℝ)` is not contained in `W^{1,∞}(ℝ)`.
-* There is a real bounded function on `ℝ` that agrees almost everywhere with an element of
-  `W^{1,∞}(ℝ)` but does not lie in `H^{1,∞}(ℝ)`
-  (`TauCeti.exists_wkp_value_ae_eq_and_not_memSobolev_one_top`). So `W^{1,∞}(ℝ)` is not contained
-  in `H^{1,∞}(ℝ)`. The witness is a Lipschitz function with compact support.
+* There is a real bounded function on $`\mathbb{R}` lying in $`H^{1,\infty}(\mathbb{R})` that agrees
+  almost everywhere with no element of $`W^{1,\infty}(\mathbb{R})`
+  ({forward}`TauCeti.exists_memSobolev_one_top_and_not_exists_wkp_value_eq`). So
+  $`H^{1,\infty}(\mathbb{R})` is not contained in $`W^{1,\infty}(\mathbb{R})`.
+* There is a real bounded function on $`\mathbb{R}` that agrees almost everywhere with an element of
+  $`W^{1,\infty}(\mathbb{R})` but does not lie in $`H^{1,\infty}(\mathbb{R})`
+  ({forward}`TauCeti.exists_wkp_value_ae_eq_and_not_memSobolev_one_top`). So
+  $`W^{1,\infty}(\mathbb{R})` is not contained in $`H^{1,\infty}(\mathbb{R})`. The witness is a
+  Lipschitz function with compact support.
 
 Bessel-potential spaces therefore cannot replace weak-derivative ones as the domain theory at this
 endpoint.
 
-For the first non-inclusion, the witness is `u = J^{-1} 1_{[0, 1]}`, the Bessel potential of order
-`-1` of the indicator of `[0, 1]`, that is the convolution of the indicator with the Bessel kernel
-`G₁`. By construction `J u = 1_{[0, 1]}` is bounded, so `u ∈ H^{1,∞}`. Its distributional
-derivative is the Fourier multiplier with symbol `2πi ξ (1 + ξ²)^{-1/2}` applied to the indicator.
-This symbol differs from `2πi sign ξ`, which is `-2π` times the symbol `-i sign ξ` of the Hilbert
-transform `H`, by the square-integrable function `2πi (ξ (1 + ξ²)^{-1/2} - sign ξ)`
-(`TauCeti.fourierMultiplierCLM_besselDerivSymbol_eq`), so `u' = -2π H 1_{[0, 1]} + v` with `v`
-bounded (`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_two`). But
-`H 1_{[0, 1]} (x) = π⁻¹ log |x / (x - 1)|` off `[0, 1]`
-(`TauCeti.ae_rieszTransform_indicatorConstLp_eq_log_smul`), which is unbounded as `x → 1⁺`. So `u'`
-is not essentially bounded and `u ∉ W^{1,∞}`.
+For the first non-inclusion, the witness is $`u = J^{-1} 1_{[0, 1]}`, the Bessel potential of order
+$`-1` of the indicator of $`[0, 1]`, that is the convolution of the indicator with the Bessel kernel
+$`G_1`. By construction $`J u = 1_{[0, 1]}` is bounded, so $`u \in H^{1,\infty}`. Its distributional
+derivative is the Fourier multiplier with symbol $`2\pi i \xi (1 + \xi^2)^{-1/2}` applied to the
+indicator. This symbol differs from $`2\pi i \operatorname{sign} \xi`, which is $`-2\pi` times the
+symbol $`-i \operatorname{sign} \xi` of the Hilbert transform $`H`, by the square-integrable
+function $`2\pi i (\xi (1 + \xi^2)^{-1/2} - \operatorname{sign} \xi)`
+({name}`TauCeti.fourierMultiplierCLM_besselDerivSymbol_eq`), so $`u' = -2\pi H 1_{[0, 1]} + v` with
+$`v` bounded ({name}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_two`). But
+$`H 1_{[0, 1]} (x) = \pi^{-1} \log |x / (x - 1)|` off $`[0, 1]`
+({name}`TauCeti.ae_rieszTransform_indicatorConstLp_eq_log_smul`), which is unbounded as
+$`x \to 1^+`. So $`u'` is not essentially bounded and $`u \notin W^{1,\infty}`.
 
-For the converse, let `u ∈ L^∞(ℝ)` have a weak derivative `g ∈ L²(ℝ)`. On the line `Δ = ∂²`, so
-`J u = J^{-1} (u - (2π)⁻² ∂ g)`, and `J^{-1} ∂` is `2πi` times the multiplier with symbol
-`ξ (1 + ξ²)^{-1/2}`, that is `-2π H` up to the bounded error above. Hence
-`J u = J^{-1} u + (2π)⁻¹ H g + v` with `J^{-1} u` and `v` bounded, and `u ∈ H^{1,∞}` exactly when
-`H g` is essentially bounded (`TauCeti.memSobolev_one_top_iff_memLp_rieszTransform`). The witness
-is the trapezoid that rises with slope `1` on `[0, 1]`, equals `1` on `[1, 2]` and falls with slope
-`-1` on `[2, 3]`. It is Lipschitz, hence in `W^{1,∞}`, with derivative
-`g = 1_{[0, 1]} - 1_{[2, 3]}`. For `1 < x < 2`,
-`H g (x) = π⁻¹ (log (x / (x - 1)) - log ((x - 2) / (x - 3)))`, which is unbounded as `x → 1⁺`.
+For the converse, let $`u \in L^{\infty}(\mathbb{R})` have a weak derivative
+$`g \in L^2(\mathbb{R})`. On the line $`\Delta = \partial^2`, so
+$`J u = J^{-1} (u - (2\pi)^{-2} \partial g)`, and $`J^{-1} \partial` is $`2\pi i` times the
+multiplier with symbol $`\xi (1 + \xi^2)^{-1/2}`, that is $`-2\pi H` up to the bounded error above.
+Hence $`J u = J^{-1} u + (2\pi)^{-1} H g + v` with $`J^{-1} u` and $`v` bounded, and
+$`u \in H^{1,\infty}` exactly when $`H g` is essentially bounded
+({forward}`TauCeti.memSobolev_one_top_iff_memLp_rieszTransform`). The witness is the trapezoid that
+rises with slope $`1` on $`[0, 1]`, equals $`1` on $`[1, 2]` and falls with slope $`-1` on
+$`[2, 3]`. It is Lipschitz, hence in $`W^{1,\infty}`, with derivative
+$`g = 1_{[0, 1]} - 1_{[2, 3]}`. For $`1 < x < 2`,
+$`H g (x) = \pi^{-1} (\log (x / (x - 1)) - \log ((x - 2) / (x - 3)))`, which is unbounded as
+$`x \to 1^+`.
 
 ## References
 
-* A.-P. Calderón, *Lebesgue spaces of differentiable functions and distributions*, Proc. Sympos.
-  Pure Math. **4** (1961), 33–49 (the identification for `1 < p < ∞`).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3
-  (the identification for `1 < p < ∞`), and Chapter II, §1 (the Hilbert transform).
+* A.-P. Calderón, _Lebesgue spaces of differentiable functions and distributions_, Proc. Sympos.
+  Pure Math. *4* (1961), 33–49 (the identification for $`1 < p < \infty`).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3
+  (the identification for $`1 < p < \infty`), and Chapter II, §1 (the Hilbert transform).
 -/
 
 public section
@@ -80,20 +89,20 @@ open scoped ENNReal Real LineDeriv Laplacian SchwartzMap
 
 namespace TauCeti
 
-/-! ### The Hilbert transform of `1_{[0, 1]}` is unbounded -/
+/-! ### The Hilbert transform of $`1_{[0, 1]}` is unbounded -/
 
-/-- The indicator of `[0, 1]` as an element of `L²(ℝ, ℂ)`. -/
+/-- The indicator of $`[0, 1]` as an element of $`L^2(\mathbb{R}, \mathbb{C})`. -/
 private abbrev indicatorIcc₂ : Lp ℂ 2 (volume : Measure ℝ) :=
   indicatorConstLp 2 (s := Icc (0 : ℝ) 1) measurableSet_Icc measure_Icc_lt_top.ne 1
 
-/-- The indicator of `[0, 1]` as an element of `L^∞(ℝ, ℂ)`. -/
+/-- The indicator of $`[0, 1]` as an element of $`L^{\infty}(\mathbb{R}, \mathbb{C})`. -/
 private abbrev indicatorIccTop : Lp ℂ ∞ (volume : Measure ℝ) :=
   indicatorConstLp ∞ (s := Icc (0 : ℝ) 1) measurableSet_Icc measure_Icc_lt_top.ne 1
 
 /-! ### The symbols -/
 
-/-- The multiplier with the square-integrable symbol `TauCeti.besselDerivSymbolSubSign` maps `L²`
-into `L^∞`. -/
+/-- The multiplier with the square-integrable symbol {name}`TauCeti.besselDerivSymbolSubSign` maps
+$`L^2` into $`L^{\infty}`. -/
 private theorem memLp_top_fourierMultiplierCLM_besselDerivSymbolSubSign
     (f : Lp ℂ 2 (volume : Measure ℝ)) :
     MemLp (Lp.fourierMultiplierCLM ℂ (memLp_top_besselDerivSymbolSubSign.toLp _) f) ∞ volume :=
@@ -103,8 +112,8 @@ private theorem memLp_top_fourierMultiplierCLM_besselDerivSymbolSubSign
         (ENNReal.mul_lt_top memLp_two_besselDerivSymbolSubSign.eLpNorm_lt_top
           (Lp.eLpNorm_lt_top _))
 
-/-- The multiplier with symbol `ξ (1 + ξ²)^{-1/2}` does not map `1_{[0, 1]}` to an essentially
-bounded function: it is `i H 1_{[0, 1]}` plus an essentially bounded function. -/
+/-- The multiplier with symbol $`\xi (1 + \xi^2)^{-1/2}` does not map $`1_{[0, 1]}` to an
+essentially bounded function: it is $`i H 1_{[0, 1]}` plus an essentially bounded function. -/
 private theorem not_ae_norm_fourierMultiplierCLM_besselDerivSymbol_le (C : ℝ) :
     ¬ ∀ᵐ x ∂volume,
       ‖Lp.fourierMultiplierCLM ℂ (memLp_top_besselDerivSymbol.toLp _) indicatorIcc₂ x‖ ≤ C := by
@@ -128,9 +137,9 @@ private theorem not_ae_norm_fourierMultiplierCLM_besselDerivSymbol_le (C : ℝ) 
   exact ((memLp_top_of_bound (Lp.aestronglyMeasurable _) _ hH).eLpNorm_lt_top).ne
     (eLpNorm_top_rieszTransform_indicatorConstLp_eq_top one_ne_zero zero_lt_one one_ne_zero)
 
-/-! ### The witness `J^{-1} 1_{[0, 1]}` -/
+/-! ### The witness $`J^{-1} 1_{[0, 1]}` -/
 
-/-- The Bessel potential `J^{-1} 1_{[0, 1]}` is a real bounded function: `J^{-1}` commutes with
+/-- The Bessel potential $`J^{-1} 1_{[0, 1]}` is a real bounded function: $`J^{-1}` commutes with
 complex conjugation, which fixes the indicator. -/
 private theorem exists_ofRealCLM_compLp_eq_besselPotential_indicatorIccTop :
     ∃ u : Lp ℝ ∞ (volume : Measure ℝ),
@@ -151,8 +160,8 @@ private theorem exists_ofRealCLM_compLp_eq_besselPotential_indicatorIccTop :
   rw [h₁, Complex.ofRealCLM_apply, h₂, Complex.reCLM_apply]
   exact Complex.conj_eq_iff_re.1 h₃
 
-/-- The derivative of `J^{-1} 1_{[0, 1]}` is the `L²` function `2πi T 1_{[0, 1]}`, where `T` is the
-multiplier with symbol `ξ (1 + ξ²)^{-1/2}`. -/
+/-- The derivative of $`J^{-1} 1_{[0, 1]}` is the $`L^2` function $`2\pi i T 1_{[0, 1]}`, where $`T`
+is the multiplier with symbol $`\xi (1 + \xi^2)^{-1/2}`. -/
 private theorem lineDerivOp_besselPotential_indicatorIccTop :
     ∂_{(1 : ℝ)} (besselPotential ℝ ℂ (-1) indicatorIccTop) =
       ((2 * π * Complex.I) • Lp.fourierMultiplierCLM ℂ (memLp_top_besselDerivSymbol.toLp _)
@@ -166,11 +175,12 @@ private theorem lineDerivOp_besselPotential_indicatorIccTop :
     (F := ℂ) (g := besselDerivSymbol) (hg := by fun_prop) (hg' := memLp_top_besselDerivSymbol)
     (f := indicatorIcc₂))
 
-/-- **`H^{1,∞}(ℝ)` is not contained in `W^{1,∞}(ℝ)`.** There is a real bounded function `u` on
-`ℝ` whose complexification lies in Mathlib's Bessel-potential space `H^{1,∞}(ℝ)` but which agrees
-almost everywhere with no element of the weak-derivative Sobolev space `W^{1,∞}(ℝ)`. So Calderón's
-identification `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales
-for `1 < p < ∞` fails at `p = ∞`. -/
+/-- *$`H^{1,\infty}(\mathbb{R})` is not contained in $`W^{1,\infty}(\mathbb{R})`.* There is a real
+bounded function $`u` on $`\mathbb{R}` whose complexification lies in Mathlib's Bessel-potential
+space $`H^{1,\infty}(\mathbb{R})` but which agrees almost everywhere with no element of the
+weak-derivative Sobolev space $`W^{1,\infty}(\mathbb{R})`. So Calderón's identification
+{name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales for
+$`1 < p < \infty` fails at $`p = \infty`. -/
 theorem exists_memSobolev_one_top_and_not_exists_wkp_value_eq :
     ∃ u : Lp ℝ ∞ (volume : Measure ℝ),
       MemSobolev 1 ∞ (Lp.toTemperedDistribution (Complex.ofRealCLM.compLp u)) ∧
@@ -201,8 +211,9 @@ theorem exists_memSobolev_one_top_and_not_exists_wkp_value_eq :
 
 /-! ### Functions with a square-integrable weak derivative -/
 
-/-- **`J u` up to a bounded error.** For `u ∈ L^∞(ℝ)` with weak derivative `g ∈ L²(ℝ)`, the
-Bessel potential `J u` of order one is `(2π)⁻¹ H g` plus an essentially bounded function. -/
+/-- *$`J u` up to a bounded error.* For $`u \in L^{\infty}(\mathbb{R})` with weak derivative
+$`g \in L^2(\mathbb{R})`, the Bessel potential $`J u` of order one is $`(2\pi)^{-1} H g` plus an
+essentially bounded function. -/
 private theorem exists_besselPotential_one_eq_add_rieszTransform
     {u : Lp ℝ ∞ (volume : Measure ℝ)} {g : Lp ℝ 2 (volume : Measure ℝ)}
     (h : HasWeakLineDerivOn volume ⊤ u g 1) :
@@ -235,11 +246,12 @@ private theorem exists_besselPotential_one_eq_add_rieszTransform
   push_cast
   module
 
-/-- **Bessel regularity of order one at `p = ∞` through the Hilbert transform.** Let `u` be a real
-bounded function on `ℝ` whose weak derivative `g` is square integrable. Then the complexification
-of `u` lies in Mathlib's Bessel-potential space `H^{1,∞}(ℝ)` if and only if the Hilbert transform
-`H g` of its derivative is essentially bounded. Here `H` is the Riesz transform on the line,
-`TauCeti.rieszTransform` in the direction `1`, with symbol `-i sign ξ`. -/
+/-- *Bessel regularity of order one at $`p = \infty` through the Hilbert transform.* Let {lean}`u`
+be a real bounded function on $`\mathbb{R}` whose weak derivative {lean}`g` is square integrable.
+Then the complexification of {lean}`u` lies in Mathlib's Bessel-potential space
+$`H^{1,\infty}(\mathbb{R})` if and only if the Hilbert transform $`H g` of its derivative is
+essentially bounded. Here $`H` is the Riesz transform on the line, {name}`TauCeti.rieszTransform` in
+the direction $`1`, with symbol $`-i \operatorname{sign} \xi`. -/
 theorem memSobolev_one_top_iff_memLp_rieszTransform {u : Lp ℝ ∞ (volume : Measure ℝ)}
     {g : Lp ℝ 2 (volume : Measure ℝ)} (h : HasWeakLineDerivOn volume ⊤ u g 1) :
     MemSobolev 1 ∞ (Lp.toTemperedDistribution (Complex.ofRealCLM.compLp u)) ↔
@@ -268,12 +280,12 @@ theorem memSobolev_one_top_iff_memLp_rieszTransform {u : Lp ℝ ∞ (volume : Me
 
 /-! ### The witness: a trapezoid -/
 
-/-- The trapezoid with corners `0, 1, 2, 3`, the difference of two ramps of width `1`: it rises
-with slope `1` on `[0, 1]`, equals `1` on `[1, 2]`, falls with slope `-1` on `[2, 3]` and vanishes
-outside `[0, 3]`. -/
+/-- The trapezoid with corners $`0, 1, 2, 3`, the difference of two ramps of width $`1`: it rises
+with slope $`1` on $`[0, 1]`, equals $`1` on $`[1, 2]`, falls with slope $`-1` on $`[2, 3]` and
+vanishes outside $`[0, 3]`. -/
 private def trapezoid (x : ℝ) : ℝ := ramp 0 1 x - ramp 2 1 x
 
-/-- The derivative `1_{(0, 1)} - 1_{(2, 3)}` of the trapezoid, away from its corners. -/
+/-- The derivative $`1_{(0, 1)} - 1_{(2, 3)}` of the trapezoid, away from its corners. -/
 private def trapezoidDeriv (x : ℝ) : ℝ :=
   (Ioo (0 : ℝ) 1).indicator (fun _ ↦ 1) x - (Ioo (2 : ℝ) 3).indicator (fun _ ↦ 1) x
 
@@ -292,7 +304,8 @@ private theorem ae_hasDerivAt_trapezoid :
   filter_upwards [ae_hasDerivAt_ramp_sub_ramp (s := 0) (t := 2) one_pos one_pos] with x h
   exact h.congr_deriv (by norm_num [trapezoidDeriv])
 
-/-- The derivative `1_{[0, 1]} - 1_{[2, 3]}` of the trapezoid as an element of `L²(ℝ)`. -/
+/-- The derivative $`1_{[0, 1]} - 1_{[2, 3]}` of the trapezoid as an element of $`L^2(\mathbb{R})`.
+-/
 private abbrev trapezoidDeriv₂ : Lp ℝ 2 (volume : Measure ℝ) :=
   indicatorConstLp 2 (s := Icc (0 : ℝ) 1) measurableSet_Icc measure_Icc_lt_top.ne 1 -
     indicatorConstLp 2 (s := Icc (2 : ℝ) 3) measurableSet_Icc measure_Icc_lt_top.ne 1
@@ -302,20 +315,20 @@ private theorem trapezoidDeriv₂_ae_eq : ⇑trapezoidDeriv₂ =ᵐ[volume] trap
     ((indicatorConstLp_coeFn.trans (indicator_ae_eq_of_ae_eq_set Ioo_ae_eq_Icc.symm)).sub
       (indicatorConstLp_coeFn.trans (indicator_ae_eq_of_ae_eq_set Ioo_ae_eq_Icc.symm)))
 
-/-- The indicator of `[2, 3]` as an element of `L²(ℝ, ℂ)`. -/
+/-- The indicator of $`[2, 3]` as an element of $`L^2(\mathbb{R}, \mathbb{C})`. -/
 private abbrev indicatorIcc₂₃ : Lp ℂ 2 (volume : Measure ℝ) :=
   indicatorConstLp 2 (s := Icc (2 : ℝ) 3) measurableSet_Icc measure_Icc_lt_top.ne 1
 
-/-- The complexification of `trapezoidDeriv₂` is the difference of the complex indicators. -/
+/-- The complexification of {name}`trapezoidDeriv₂` is the difference of the complex indicators. -/
 private theorem ofRealCLM_compLp_trapezoidDeriv₂ :
     Complex.ofRealCLM.compLp trapezoidDeriv₂ = indicatorIcc₂ - indicatorIcc₂₃ := by
   rw [← ContinuousLinearMap.compLpₗ_apply, map_sub]
   simp
 
 open Filter Topology in
-/-- The Hilbert transform of `1_{[0, 1]} - 1_{[2, 3]}` is not essentially bounded: for
-`1 < x < 2` it is `π⁻¹ (log (x / (x - 1)) - log ((x - 2) / (x - 3)))`, where the first logarithm
-tends to infinity and the second to `log (1 / 2)` as `x → 1⁺`. -/
+/-- The Hilbert transform of $`1_{[0, 1]} - 1_{[2, 3]}` is not essentially bounded: for $`1 < x < 2`
+it is $`\pi^{-1} (\log (x / (x - 1)) - \log ((x - 2) / (x - 3)))`, where the first logarithm tends
+to infinity and the second to {lean}`log (1 / 2)` as $`x \to 1^+`. -/
 private theorem not_memLp_top_rieszTransform_trapezoidDeriv₂ :
     ¬ MemLp (rieszTransform ℂ (1 : ℝ) (Complex.ofRealCLM.compLp trapezoidDeriv₂)) ∞ volume := by
   rw [ofRealCLM_compLp_trapezoidDeriv₂, map_sub]
@@ -344,12 +357,12 @@ private theorem not_memLp_top_rieszTransform_trapezoidDeriv₂ :
     ae_restrict_mem measurableSet_Ioo] with x ⟨hx₁, hx₂, hxsub⟩ hx
   rw [hxsub, Pi.sub_apply, hx₁ fun h ↦ hx.1.not_ge h.2, hx₂ fun h ↦ hx.2.not_ge h.1]
 
-/-- **`W^{1,∞}(ℝ)` is not contained in `H^{1,∞}(ℝ)`.** There is a real bounded function `u` on
-`ℝ` that agrees almost everywhere with an element of the weak-derivative Sobolev space
-`W^{1,∞}(ℝ)` but whose complexification does not lie in Mathlib's Bessel-potential space
-`H^{1,∞}(ℝ)`. So Calderón's identification
-`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales for `1 < p < ∞`
-fails at `p = ∞` in this direction as well. -/
+/-- *$`W^{1,\infty}(\mathbb{R})` is not contained in $`H^{1,\infty}(\mathbb{R})`.* There is a real
+bounded function $`u` on $`\mathbb{R}` that agrees almost everywhere with an element of the
+weak-derivative Sobolev space $`W^{1,\infty}(\mathbb{R})` but whose complexification does not lie in
+Mathlib's Bessel-potential space $`H^{1,\infty}(\mathbb{R})`. So Calderón's identification
+{name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales for
+$`1 < p < \infty` fails at $`p = \infty` in this direction as well. -/
 theorem exists_wkp_value_ae_eq_and_not_memSobolev_one_top :
     ∃ u : Lp ℝ ∞ (volume : Measure ℝ),
       (∃ w : Wkp volume ⊤ ∞ 1, (Wkp.value 1 w : ℝ → ℝ) =ᵐ[volume] u) ∧

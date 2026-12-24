@@ -8,38 +8,44 @@ module
 public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of Schwartz-space operators to Bessel-potential spaces
 
-A continuous linear map `A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)` *extends* to a bounded operator
-`H^s(E, F) → H^r(E, G)` between Mathlib's Bessel-potential spaces `H^s = H^{s,2}` if some
-`T : H^s(E, F) →L[ℂ] H^r(E, G)` agrees with `A` on Schwartz functions
-(`SchwartzMap.HasSobolevExtension`). Operators such as pseudodifferential operators are first
-defined and estimated on Schwartz functions, and their Sobolev mapping properties are statements of
-this form.
+A continuous linear map $`A` from $`\mathcal{S}(E, F)` to $`\mathcal{S}(E, G)` (continuous and
+$`\mathbb{C}`-linear) _extends_ to a bounded operator $`H^s(E, F) \to H^r(E, G)` between Mathlib's
+Bessel-potential spaces $`H^s = H^{s,2}` if some $`T` from $`H^s(E, F)` to $`H^r(E, G)` (continuous
+and $`\mathbb{C}`-linear) agrees with $`A` on Schwartz functions
+({forward}`SchwartzMap.HasSobolevExtension`). Operators such as pseudodifferential operators are
+first defined and estimated on Schwartz functions, and their Sobolev mapping properties are
+statements of this form.
 
-This file proves that such extensions are closed under composition and linear combinations, that
-the target order may be lowered, and that the Bessel multiplier `J^t`, the Fourier multiplier with
-symbol `⟨ξ⟩ ^ t = (1 + ‖ξ‖ ^ 2) ^ (t / 2)`, extends to an operator `H^s → H^{s - t}`.
+This file proves that such extensions are closed under composition and linear combinations, that the
+target order may be lowered, and that the Bessel multiplier $`J^t`, the Fourier multiplier with
+symbol $`\langle\xi\rangle^t = (1 + \|\xi\|^2)^{t / 2}`, extends to an operator
+$`H^s \to H^{s - t}`.
 
 ## Main declarations
 
-* `SchwartzMap.HasSobolevExtension`: `A` extends to a bounded operator `H^s → H^r`, characterised
-  by `SchwartzMap.hasSobolevExtension_iff`.
-* `SchwartzMap.hasSobolevExtension_iff_exists_norm_le`: `A` extends to `H^s → H^r` exactly when
-  `‖A u‖_{H^r} ≤ C ‖u‖_{H^s}` for every Schwartz function `u`, since Schwartz functions are dense
-  in `H^s`.
-* `SchwartzMap.hasSobolevExtension_zero`, `SchwartzMap.hasSobolevExtension_id`: the zero map and the
-  identity extend.
-* `SchwartzMap.HasSobolevExtension.comp`, `SchwartzMap.HasSobolevExtension.add`,
-  `SchwartzMap.HasSobolevExtension.neg`, `SchwartzMap.HasSobolevExtension.smul`,
-  `SchwartzMap.HasSobolevExtension.sub`: extensions compose and form a vector space.
-* `SchwartzMap.HasSobolevExtension.mono`: an extension into `H^r` is one into every `H^{r'}` with
-  `r' ≤ r`.
-* `SchwartzMap.toDistr_apply_congr_of_comp_eq`: extensions of the same operator to different
-  orders agree as maps of tempered distributions.
-* `SchwartzMap.hasSobolevExtension_besselMultiplier`: `J^t` extends to `H^s → H^{s - t}`.
+* {forward}`SchwartzMap.HasSobolevExtension`: $`A` extends to a bounded operator $`H^s \to H^r`,
+  characterised by {forward}`SchwartzMap.hasSobolevExtension_iff`.
+* {forward}`SchwartzMap.hasSobolevExtension_iff_exists_norm_le`: $`A` extends to $`H^s \to H^r`
+  exactly when $`\|A u\|_{H^r} \le C \|u\|_{H^s}` for every Schwartz function $`u`, since Schwartz
+  functions are dense in $`H^s`.
+* {forward}`SchwartzMap.hasSobolevExtension_zero`, {forward}`SchwartzMap.hasSobolevExtension_id`:
+  the zero map and the identity extend.
+* {forward}`SchwartzMap.HasSobolevExtension.comp`, {forward}`SchwartzMap.HasSobolevExtension.add`,
+  {forward}`SchwartzMap.HasSobolevExtension.neg`, {forward}`SchwartzMap.HasSobolevExtension.smul`,
+  {forward}`SchwartzMap.HasSobolevExtension.sub`: extensions compose and form a vector space.
+* {forward}`SchwartzMap.HasSobolevExtension.mono`: an extension into $`H^r` is one into every
+  $`H^{r'}` with $`r' \le r`.
+* {forward}`SchwartzMap.toDistr_apply_congr_of_comp_eq`: extensions of the same operator to
+  different orders agree as maps of tempered distributions.
+* {forward}`SchwartzMap.hasSobolevExtension_besselMultiplier`: $`J^t` extends to
+  $`H^s \to H^{s - t}`.
 -/
 
 public section
@@ -57,21 +63,23 @@ variable {E F G K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G]
   [NormedAddCommGroup K] [NormedSpace ℂ K] [CompleteSpace K]
 
-/-- A continuous linear map `A` of Schwartz spaces extends to a bounded operator `H^s → H^r`: some
-continuous linear map `T : H^s(E, F) →L[ℂ] H^r(E, G)` agrees with `A` on Schwartz functions. -/
+/-- A continuous linear map {lean}`A` of Schwartz spaces extends to a bounded operator
+$`H^s \to H^r`: some continuous linear map $`T` from $`H^s(E, F)` to $`H^r(E, G)` (continuous and
+$`\mathbb{C}`-linear) agrees with {lean}`A` on Schwartz functions. -/
 def HasSobolevExtension (A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)) (s r : ℝ) : Prop :=
   ∃ T : H^{s}(E, F) →L[ℂ] H^{r}(E, G),
     T ∘L toBesselPotentialSpaceCLM s 2 = toBesselPotentialSpaceCLM r 2 ∘L A
 
-/-- `A` extends to a bounded operator `H^s → H^r` if and only if some continuous linear map
-`T : H^s(E, F) →L[ℂ] H^r(E, G)` agrees with `A` on Schwartz functions. -/
+/-- {lean}`A` extends to a bounded operator $`H^s \to H^r` if and only if some continuous linear map
+$`T` from $`H^s(E, F)` to $`H^r(E, G)` (continuous and $`\mathbb{C}`-linear) agrees with {lean}`A`
+on Schwartz functions. -/
 theorem hasSobolevExtension_iff {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)} {s r : ℝ} :
     HasSobolevExtension A s r ↔ ∃ T : H^{s}(E, F) →L[ℂ] H^{r}(E, G),
       T ∘L toBesselPotentialSpaceCLM s 2 = toBesselPotentialSpaceCLM r 2 ∘L A :=
   Iff.rfl
 
-/-- `A` extends to a bounded operator `H^s → H^r` if and only if the a priori estimate
-`‖A u‖_{H^r} ≤ C ‖u‖_{H^s}` holds for some `C ≥ 0` and every Schwartz function `u`. -/
+/-- {lean}`A` extends to a bounded operator $`H^s \to H^r` if and only if the a priori estimate
+$`\|A u\|_{H^r} \le C \|u\|_{H^s}` holds for some $`C \ge 0` and every Schwartz function $`u`. -/
 theorem hasSobolevExtension_iff_exists_norm_le {A : 𝓢(E, F) →L[ℂ] 𝓢(E, G)} {s r : ℝ} :
     HasSobolevExtension A s r ↔ ∃ C ≥ 0, ∀ u,
       ‖toBesselPotentialSpaceCLM r 2 (A u)‖ ≤ C * ‖toBesselPotentialSpaceCLM s 2 u‖ := by
@@ -89,12 +97,12 @@ theorem hasSobolevExtension_iff_exists_norm_le {A : 𝓢(E, F) →L[ℂ] 𝓢(E,
       (toBesselPotentialSpaceCLM s 2).toLinearMap, ContinuousLinearMap.ext fun u ↦ ?_⟩
     exact LinearMap.extendOfNorm_eq hdense ⟨C, hC⟩ u
 
-/-- The zero map extends to a bounded operator `H^s → H^r`. -/
+/-- The zero map extends to a bounded operator $`H^s \to H^r`. -/
 theorem hasSobolevExtension_zero (s r : ℝ) :
     HasSobolevExtension (0 : 𝓢(E, F) →L[ℂ] 𝓢(E, G)) s r :=
   ⟨0, by rw [ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero]⟩
 
-/-- The identity extends to a bounded operator `H^s → H^s`. -/
+/-- The identity extends to a bounded operator $`H^s \to H^s`. -/
 theorem hasSobolevExtension_id (s : ℝ) :
     HasSobolevExtension (ContinuousLinearMap.id ℂ 𝓢(E, F)) s s :=
   ⟨ContinuousLinearMap.id ℂ _, by rw [ContinuousLinearMap.id_comp, ContinuousLinearMap.comp_id]⟩
@@ -103,7 +111,7 @@ namespace HasSobolevExtension
 
 variable {A B : 𝓢(E, F) →L[ℂ] 𝓢(E, G)} {s r q : ℝ}
 
-/-- Extensions `H^s → H^r` and `H^r → H^q` compose to an extension `H^s → H^q`. -/
+/-- Extensions $`H^s \to H^r` and $`H^r \to H^q` compose to an extension $`H^s \to H^q`. -/
 theorem comp {C : 𝓢(E, G) →L[ℂ] 𝓢(E, K)} (hC : HasSobolevExtension C r q)
     (hA : HasSobolevExtension A s r) : HasSobolevExtension (C ∘L A) s q := by
   obtain ⟨T, hT⟩ := hA
@@ -111,33 +119,33 @@ theorem comp {C : 𝓢(E, G) →L[ℂ] 𝓢(E, K)} (hC : HasSobolevExtension C r
   exact ⟨T' ∘L T, by rw [ContinuousLinearMap.comp_assoc, hT, ← ContinuousLinearMap.comp_assoc,
     hT', ContinuousLinearMap.comp_assoc]⟩
 
-/-- The sum of operators extending to `H^s → H^r` extends to `H^s → H^r`. -/
+/-- The sum of operators extending to $`H^s \to H^r` extends to $`H^s \to H^r`. -/
 theorem add (hA : HasSobolevExtension A s r) (hB : HasSobolevExtension B s r) :
     HasSobolevExtension (A + B) s r := by
   obtain ⟨T, hT⟩ := hA
   obtain ⟨T', hT'⟩ := hB
   exact ⟨T + T', by rw [ContinuousLinearMap.add_comp, hT, hT', ContinuousLinearMap.comp_add]⟩
 
-/-- The negative of an operator extending to `H^s → H^r` extends to `H^s → H^r`. -/
+/-- The negative of an operator extending to $`H^s \to H^r` extends to $`H^s \to H^r`. -/
 theorem neg (hA : HasSobolevExtension A s r) : HasSobolevExtension (-A) s r := by
   obtain ⟨T, hT⟩ := hA
   exact ⟨-T, by rw [ContinuousLinearMap.neg_comp, hT, ContinuousLinearMap.comp_neg]⟩
 
-/-- A complex multiple of an operator extending to `H^s → H^r` extends to `H^s → H^r`. -/
+/-- A complex multiple of an operator extending to $`H^s \to H^r` extends to $`H^s \to H^r`. -/
 theorem smul (hA : HasSobolevExtension A s r) (c : ℂ) : HasSobolevExtension (c • A) s r := by
   obtain ⟨T, hT⟩ := hA
   exact ⟨c • T, by rw [ContinuousLinearMap.smul_comp, hT, ContinuousLinearMap.comp_smul]⟩
 
-/-- A real multiple of an operator extending to `H^s → H^r` extends to `H^s → H^r`. -/
+/-- A real multiple of an operator extending to $`H^s \to H^r` extends to $`H^s \to H^r`. -/
 theorem smul_real (hA : HasSobolevExtension A s r) (c : ℝ) : HasSobolevExtension (c • A) s r := by
   simpa only [Complex.coe_smul] using hA.smul (c : ℂ)
 
-/-- The difference of operators extending to `H^s → H^r` extends to `H^s → H^r`. -/
+/-- The difference of operators extending to $`H^s \to H^r` extends to $`H^s \to H^r`. -/
 theorem sub (hA : HasSobolevExtension A s r) (hB : HasSobolevExtension B s r) :
     HasSobolevExtension (A - B) s r := by
   simpa only [sub_eq_add_neg] using hA.add hB.neg
 
-/-- Extensions into `H^r` are extensions into every `H^{r'}` with `r' ≤ r`. -/
+/-- Extensions into $`H^r` are extensions into every $`H^{r'}` with $`r' \le r`. -/
 theorem mono (hA : HasSobolevExtension A s r) {r' : ℝ} (h : r' ≤ r) :
     HasSobolevExtension A s r' := by
   obtain ⟨T, hT⟩ := hA
@@ -153,10 +161,10 @@ section Normed
 variable {F' G' : Type*} [NormedAddCommGroup F'] [NormedSpace ℂ F'] [CompleteSpace F']
   [NormedAddCommGroup G'] [NormedSpace ℂ G'] [CompleteSpace G'] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Extensions agree as tempered distributions.** Let `p < ∞`. Bounded operators
-`T : H^{s,p} → H^{r,p}` and `T' : H^{s',p} → H^{r',p}` that agree with the same operator `A` on
-Schwartz functions take the same tempered distribution on elements `u ∈ H^{s,p}` and
-`u' ∈ H^{s',p}` with the same tempered distribution, whatever the orders. -/
+/-- *Extensions agree as tempered distributions.* Let $`p < \infty`. Bounded operators
+$`T : H^{s,p} \to H^{r,p}` and $`T' : H^{s',p} \to H^{r',p}` that agree with the same operator
+{lean}`A` on Schwartz functions take the same tempered distribution on elements $`u \in H^{s,p}` and
+$`u' \in H^{s',p}` with the same tempered distribution, whatever the orders. -/
 theorem toDistr_apply_congr_of_comp_eq (hp_top : p ≠ ∞) {A : 𝓢(E, F') →L[ℂ] 𝓢(E, G')}
     {s r s' r' : ℝ} {T : H^{s, p}(E, F') →L[ℂ] H^{r, p}(E, G')}
     {T' : H^{s', p}(E, F') →L[ℂ] H^{r', p}(E, G')}
@@ -193,8 +201,8 @@ theorem toDistr_apply_congr_of_comp_eq (hp_top : p ≠ ∞) {A : 𝓢(E, F') →
 
 end Normed
 
-/-- The Bessel multiplier `J^t`, the Fourier multiplier with symbol `⟨ξ⟩ ^ t`, extends to a
-bounded operator `H^s → H^r` when `r + t = s`. -/
+/-- The Bessel multiplier $`J^t`, the Fourier multiplier with symbol $`\langle\xi\rangle^t`, extends
+to a bounded operator $`H^s \to H^r` when $`r + t = s`. -/
 theorem hasSobolevExtension_besselMultiplier {s r : ℝ} (t : ℝ) (h : r + t = s) :
     HasSobolevExtension (fourierMultiplierCLM F
       (fun ζ : E ↦ (((1 + ‖ζ‖ ^ 2) ^ (t / 2) : ℝ) : ℂ))) s r := by

@@ -7,52 +7,62 @@ module
 
 public import TauCeti.Analysis.RoughPath.Sewing.Control
 public import TauCeti.Analysis.RoughPath.YoungIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Young–Loève estimate with controls
 
-Let `ωX` and `ωY` be controls on `[a, b]` and `α, β ≥ 0` with `α + β > 1`. If the increments of
-an integrator `X : ℝ → E` and of an integrand `Y : ℝ → E →L[𝕜] F` satisfy
-`‖X t - X s‖ ≤ ωX(s, t) ^ α` and `‖Y t - Y s‖ ≤ ωY(s, t) ^ β` for `a ≤ s ≤ t ≤ b`, then the Young
-integral `∫_s^t Y dX` is additive on `[a, b]`, it is the limit of the Riemann–Stieltjes sums
-along partitions of vanishing mesh, and it satisfies the Young–Loève estimate
-`‖∫_s^t Y dX - Y s (X t - X s)‖ ≤ 1 / (1 - 2 ^ (1 - (α + β))) ωX(s, t) ^ α ωY(s, t) ^ β`.
-Moreover, for `α > 0` the indefinite integral `t ↦ ∫_a^t Y dX` has finite `1/α`-variation.
+Let $`\omega_X` and $`\omega_Y` be controls on $`[a, b]` and $`\alpha, \beta \ge 0` with
+$`\alpha + \beta > 1`. If the increments of an integrator $`X : \mathbb{R} \to E` and of an
+integrand $`Y` from $`\mathbb{R}` to the continuous $`\Bbbk`-linear maps from $`E` to $`F` satisfy
+$`\|X(t) - X(s)\| \le \omega_X(s, t)^\alpha` and $`\|Y(t) - Y(s)\| \le \omega_Y(s, t)^\beta` for
+$`a \le s \le t \le b`, then the Young integral $`\int_s^t Y \, dX` is additive on $`[a, b]`, it is
+the limit of the Riemann–Stieltjes sums along partitions of vanishing mesh, and it satisfies the
+Young–Loève estimate
+$`\left\|\int_s^t Y \, dX - Y(s)(X(t) - X(s))\right\| \le \frac{1}{1 - 2^{1 - (\alpha + \beta)}} \omega_X(s, t)^\alpha \omega_Y(s, t)^\beta`.
+Moreover, for $`\alpha > 0` the indefinite integral $`t \mapsto \int_a^t Y \, dX` has finite
+$`1/\alpha`-variation.
 
-With `ωX`, `ωY` the `p`-th and `q`-th powers of the `p`- and `q`-variations of `X` and `Y`, and
-`α = 1/p`, `β = 1/q`, this is the Young–Loève estimate for paths of finite `p`- and
-`q`-variation with `1/p + 1/q > 1`. With `ωX = ωY` the length control `t - s` it is Young's
-theorem for Hölder paths, with constants `1`.
+With $`\omega_X`, $`\omega_Y` the $`p`-th and $`q`-th powers of the $`p`- and $`q`-variations of
+$`X` and $`Y`, and $`\alpha = 1/p`, $`\beta = 1/q`, this is the Young–Loève estimate for paths of
+finite $`p`- and $`q`-variation with $`1/p + 1/q > 1`. With $`\omega_X = \omega_Y` the length
+control $`t - s` it is Young's theorem for Hölder paths, with constants $`1`.
 
-The defect of the Young increments `(u, v) ↦ Y u (X v - X u)` is `(Y s - Y u) (X t - X u)`, of
-size at most `ωX(s, t) ^ α ωY(s, t) ^ β = ω(s, t) ^ (α + β)` for the control
-`ω = ωX ^ (α / (α + β)) ωY ^ (β / (α + β))` (`TauCeti.ControlOn.rpowMulRpow`), so the sewing
-lemma with a control applies.
+The defect of the Young increments $`(u, v) \mapsto Y(u)(X(v) - X(u))` is
+$`(Y(s) - Y(u))(X(t) - X(u))`, of size at most
+$`\omega_X(s, t)^\alpha \omega_Y(s, t)^\beta = \omega(s, t)^{\alpha + \beta}` for the control
+$`\omega = \omega_X^{\alpha / (\alpha + \beta)} \omega_Y^{\beta / (\alpha + \beta)}`
+({name}`TauCeti.ControlOn.rpowMulRpow`), so the sewing lemma with a control applies.
 
 ## Main results
 
-* `TauCeti.norm_youngIncrement_defect_le_control`: the defect bound.
-* `TauCeti.youngIntegral_control`: additivity and the Young–Loève estimate.
-* `TauCeti.hasPartitionLimit_youngIntegral_control`: the Riemann–Stieltjes sums converge to the
-  Young integral.
-* `TauCeti.norm_youngIntegral_le_control`: the increment bound
-  `‖∫_s^t Y dX‖ ≤ (‖Y s‖ + K ωY(s, t) ^ β) ωX(s, t) ^ α`.
-* `TauCeti.rEVariationOn_youngIntegral_le_control`: the `1/α`-variation of `t ↦ ∫_a^t Y dX` on
-  `[a, b]` is at most `(‖Y a‖ + (1 + K) ωY(a, b) ^ β) ωX(a, b) ^ α`.
+* {forward}`TauCeti.norm_youngIncrement_defect_le_control`: the defect bound.
+* {forward}`TauCeti.youngIntegral_control`: additivity and the Young–Loève estimate.
+* {forward}`TauCeti.hasPartitionLimit_youngIntegral_control`: the Riemann–Stieltjes sums converge to
+  the Young integral.
+* {forward}`TauCeti.norm_youngIntegral_le_control`: the increment bound
+  $`\left\|\int_s^t Y \, dX\right\| \le (\|Y(s)\| + K \omega_Y(s, t)^\beta) \omega_X(s, t)^\alpha`.
+* {forward}`TauCeti.rEVariationOn_youngIntegral_le_control`: the $`1/\alpha`-variation of
+  $`t \mapsto \int_a^t Y \, dX` on $`[a, b]` is at most
+  $`(\|Y(a)\| + (1 + K) \omega_Y(a, b)^\beta) \omega_X(a, b)^\alpha`.
 
-Here `K = 1 / (1 - 2 ^ (1 - (α + β)))`.
+Here $`K = 1 / (1 - 2^{1 - (\alpha + \beta)})`.
 
 ## References
 
-* T. J. Lyons, M. Caruana and T. Lévy, *Differential Equations Driven by Rough Paths*, Springer,
+* T. J. Lyons, M. Caruana and T. Lévy, _Differential Equations Driven by Rough Paths_, Springer,
   2007, Theorem 1.16.
-* P. K. Friz and N. B. Victoir, *Multidimensional Stochastic Processes as Rough Paths*, Cambridge
+* P. K. Friz and N. B. Victoir, _Multidimensional Stochastic Processes as Rough Paths_, Cambridge
   University Press, 2010, Theorem 6.8.
 * The Lean project CKMA (https://github.com/bjbraams/lean-CKMA, Apache 2.0),
-  `CKMA/Analysis/RoughPath/Sewing.lean`: the defect bound `norm_youngIncrement_defect_le_control`
-  and `youngIntegral_control` follow `TauCeti.norm_youngIncrement_defect_le` and
-  `TauCeti.youngIntegral_holder` in `TauCeti.Analysis.RoughPath.YoungIntegral.Basic`, which were
-  adapted from it.
+  [CKMA/Analysis/RoughPath/Sewing.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Analysis/RoughPath/Sewing.lean):
+  the defect bound
+  {forward (full := TauCeti.norm_youngIncrement_defect_le_control)}`norm_youngIncrement_defect_le_control`
+  and {forward (full := TauCeti.youngIntegral_control)}`youngIntegral_control` follow
+  {name}`TauCeti.norm_youngIncrement_defect_le` and {name}`TauCeti.youngIntegral_holder` in
+  {module}`TauCeti.Analysis.RoughPath.YoungIntegral.Basic`, which were adapted from it.
 -/
 
 public section
@@ -68,9 +78,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {a b : ℝ} {α β : ℝ≥0} {ωX ωY : ControlOn ℝ (Icc a b)}
   {X : ℝ → E} {Y : ℝ → E →L[𝕜] F}
 
-/-- The defect of the Young increments of `X` and `Y` on `[a, b]` is at most
-`ωX(s, t) ^ α ωY(s, t) ^ β` when `‖X t - X s‖ ≤ ωX(s, t) ^ α` and `‖Y t - Y s‖ ≤ ωY(s, t) ^ β`
-for `a ≤ s ≤ t ≤ b`. -/
+/-- The defect of the Young increments of {lean}`X` and {lean}`Y` on $`[a, b]` is at most
+$`\omega_X(s, t)^\alpha \omega_Y(s, t)^\beta` when $`\|X(t) - X(s)\| \le \omega_X(s, t)^\alpha` and
+$`\|Y(t) - Y(s)\| \le \omega_Y(s, t)^\beta` for $`a \le s \le t \le b`. -/
 theorem norm_youngIncrement_defect_le_control
     (hX : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖X t - X s‖ ≤ (ωX.toFun s t : ℝ) ^ (α : ℝ))
     (hY : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖Y t - Y s‖ ≤ (ωY.toFun s t : ℝ) ^ (β : ℝ))
@@ -98,8 +108,9 @@ theorem norm_youngIncrement_defect_le_control
       mul_le_mul hYn ((hX u t (hs.trans hsu) hut ht).trans hωX) (norm_nonneg _)
         ((norm_nonneg _).trans hYn)
 
-/-- For `α + β > 0` there is a control `ω` with `ω ^ (α + β) = ωX ^ α ωY ^ β`, namely
-`ωX ^ (α / (α + β)) ωY ^ (β / (α + β))`. -/
+/-- For $`\alpha + \beta > 0` there is a control $`\omega` with
+$`\omega^{\alpha + \beta} = \omega_X^\alpha \omega_Y^\beta`, namely
+$`\omega_X^{\alpha / (\alpha + \beta)} \omega_Y^{\beta / (\alpha + \beta)}`. -/
 private theorem exists_controlOn_rpow_eq (hαβ : 0 < (α : ℝ) + β) :
     ∃ ω : ControlOn ℝ (Icc a b), ∀ s t, (ω.toFun s t : ℝ) ^ ((α : ℝ) + β) =
       (ωX.toFun s t : ℝ) ^ (α : ℝ) * (ωY.toFun s t : ℝ) ^ (β : ℝ) := by
@@ -109,12 +120,12 @@ private theorem exists_controlOn_rpow_eq (hαβ : 0 < (α : ℝ) + β) :
 
 variable [CompleteSpace F]
 
-/-- **The Young–Loève estimate with controls** (Lyons–Caruana–Lévy, Theorem 1.16;
-Friz–Victoir, Theorem 6.8): let `ωX`, `ωY` be controls on `[a, b]` and `α + β > 1`. If
-`‖X t - X s‖ ≤ ωX(s, t) ^ α` and `‖Y t - Y s‖ ≤ ωY(s, t) ^ β` for `a ≤ s ≤ t ≤ b`, then the
-Young integral is additive on `[a, b]` and
-`‖∫_s^t Y dX - Y s (X t - X s)‖ ≤ 1 / (1 - 2 ^ (1 - (α + β))) ωX(s, t) ^ α ωY(s, t) ^ β` for
-`a ≤ s ≤ t ≤ b`. -/
+/-- *The Young–Loève estimate with controls* (Lyons–Caruana–Lévy, Theorem 1.16; Friz–Victoir,
+Theorem 6.8): let {lean}`ωX`, {lean}`ωY` be controls on $`[a, b]` and $`\alpha + \beta > 1`. If
+$`\|X(t) - X(s)\| \le \omega_X(s, t)^\alpha` and $`\|Y(t) - Y(s)\| \le \omega_Y(s, t)^\beta` for
+$`a \le s \le t \le b`, then the Young integral is additive on $`[a, b]` and
+$`\left\|\int_s^t Y \, dX - Y(s)(X(t) - X(s))\right\| \le \frac{1}{1 - 2^{1 - (\alpha + \beta)}} \omega_X(s, t)^\alpha \omega_Y(s, t)^\beta`
+for $`a \le s \le t \le b`. -/
 theorem youngIntegral_control (hαβ : 1 < (α : ℝ) + β)
     (hX : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖X t - X s‖ ≤ (ωX.toFun s t : ℝ) ^ (α : ℝ))
     (hY : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖Y t - Y s‖ ≤ (ωY.toFun s t : ℝ) ^ (β : ℝ)) :
@@ -134,9 +145,9 @@ theorem youngIntegral_control (hαβ : 1 < (α : ℝ) + β)
   rw [mul_assoc, ← hω]
   exact norm_sewing_sub_le_control hαβ ω hδ hs hst ht
 
-/-- Under the hypotheses of the Young–Loève estimate `TauCeti.youngIntegral_control`, the
-Riemann–Stieltjes sums `∑ Y u_k (X u_{k+1} - X u_k)` along partitions of `[s, t]` converge to
-`∫_s^t Y dX` as the mesh tends to zero, for `a ≤ s` and `t ≤ b`. -/
+/-- Under the hypotheses of the Young–Loève estimate {name}`TauCeti.youngIntegral_control`, the
+Riemann–Stieltjes sums $`\sum_k Y(u_k)(X(u_{k+1}) - X(u_k))` along partitions of $`[s, t]` converge
+to $`\int_s^t Y \, dX` as the mesh tends to zero, for $`a \le s` and $`t \le b`. -/
 theorem hasPartitionLimit_youngIntegral_control (hαβ : 1 < (α : ℝ) + β)
     (hX : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖X t - X s‖ ≤ (ωX.toFun s t : ℝ) ^ (α : ℝ))
     (hY : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖Y t - Y s‖ ≤ (ωY.toFun s t : ℝ) ^ (β : ℝ))
@@ -148,10 +159,10 @@ theorem hasPartitionLimit_youngIntegral_control (hαβ : 1 < (α : ℝ) + β)
   exact hasPartitionLimit_sewing_control hαβ ω (fun s u t hs hsu hut ht ↦
     (norm_youngIncrement_defect_le_control hX hY hs hsu hut ht).trans_eq (hω s t).symm) hs ht
 
-/-- **The increment of a Young integral**: under the hypotheses of the Young–Loève estimate
-`TauCeti.youngIntegral_control`,
-`‖∫_s^t Y dX‖ ≤ (‖Y s‖ + 1 / (1 - 2 ^ (1 - (α + β))) ωY(s, t) ^ β) ωX(s, t) ^ α` for
-`a ≤ s ≤ t ≤ b`. -/
+/-- *The increment of a Young integral*: under the hypotheses of the Young–Loève estimate
+{name}`TauCeti.youngIntegral_control`,
+$`\left\|\int_s^t Y \, dX\right\| \le \left(\|Y(s)\| + \frac{1}{1 - 2^{1 - (\alpha + \beta)}} \omega_Y(s, t)^\beta\right) \omega_X(s, t)^\alpha`
+for $`a \le s \le t \le b`. -/
 theorem norm_youngIntegral_le_control (hαβ : 1 < (α : ℝ) + β)
     (hX : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖X t - X s‖ ≤ (ωX.toFun s t : ℝ) ^ (α : ℝ))
     (hY : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖Y t - Y s‖ ≤ (ωY.toFun s t : ℝ) ^ (β : ℝ))
@@ -166,10 +177,11 @@ theorem norm_youngIntegral_le_control (hαβ : 1 < (α : ℝ) + β)
       ≤ ‖youngIntegral X Y s t - Y s (X t - X s)‖ + ‖Y s (X t - X s)‖ := norm_le_norm_sub_add _ _
     _ ≤ _ := by linarith
 
-/-- **The indefinite Young integral has finite variation**: under the hypotheses of the
-Young–Loève estimate `TauCeti.youngIntegral_control` and for `α > 0`, the `1/α`-variation of
-`t ↦ ∫_a^t Y dX` on `[a, b]` is at most
-`(‖Y a‖ + (1 + 1 / (1 - 2 ^ (1 - (α + β)))) ωY(a, b) ^ β) ωX(a, b) ^ α`. -/
+/-- *The indefinite Young integral has finite variation*: under the hypotheses of the Young–Loève
+estimate {name}`TauCeti.youngIntegral_control` and for $`\alpha > 0`, the $`1/\alpha`-variation of
+$`t \mapsto \int_a^t Y \, dX` on $`[a, b]` is at most
+$`\left(\|Y(a)\| + \left(1 + \frac{1}{1 - 2^{1 - (\alpha + \beta)}}\right) \omega_Y(a, b)^\beta\right) \omega_X(a, b)^\alpha`.
+-/
 theorem rEVariationOn_youngIntegral_le_control (hα : 0 < α) (hαβ : 1 < (α : ℝ) + β)
     (hX : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖X t - X s‖ ≤ (ωX.toFun s t : ℝ) ^ (α : ℝ))
     (hY : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖Y t - Y s‖ ≤ (ωY.toFun s t : ℝ) ^ (β : ℝ)) :

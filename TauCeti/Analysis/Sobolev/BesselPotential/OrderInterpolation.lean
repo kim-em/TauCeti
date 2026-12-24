@@ -14,72 +14,82 @@ import TauCeti.Analysis.Complex.VerticalStrip.Basic
 import TauCeti.Analysis.Complex.VerticalStrip.Gaussian
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex interpolation of Bessel-potential spaces of different orders
 
-Let `E` be a finite-dimensional real inner product space, `F` a complex Hilbert space and
-`H^{s,p} = H^{s,p}(E, F)` Mathlib's Bessel-potential spaces. For real orders `s₀`, `s₁`, exponents
-`1 < p₀, p₁ < ∞` and `0 < θ < 1`, this file proves that Calderón's complex interpolation space of
-the couple `(H^{s₀,p₀}, H^{s₁,p₁})` is again a Bessel-potential space, with equivalent norms:
+Let $`E` be a finite-dimensional real inner product space, $`F` a complex Hilbert space and
+$`H^{s,p} = H^{s,p}(E, F)` Mathlib's Bessel-potential spaces. For real orders $`s_0`, $`s_1`,
+exponents $`1 < p_0, p_1 < \infty` and $`0 < \theta < 1`, this file proves that Calderón's complex
+interpolation space of the couple $`(H^{s_0,p_0}, H^{s_1,p_1})` is again a Bessel-potential space,
+with equivalent norms:
 
-`[H^{s₀,p₀}, H^{s₁,p₁}]_θ = H^{s_θ,p_θ}`, `s_θ = (1 - θ) s₀ + θ s₁`,
-`1 / p_θ = (1 - θ) / p₀ + θ / p₁`
+$`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta} = H^{s_{\theta},p_{\theta}}`,
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`, $`1 / p_{\theta} = (1 - \theta) / p_0 + \theta / p_1`
 
-(`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`). The
-isomorphism keeps the underlying tempered distribution. For `s₀ = s₁` this is
-`TauCeti.CompatibleCouple.besselPotentialSpaceOfOrderComplexMethodEquiv`, and for `p₀ = p₁ = 2` it
-is `TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`, both with equal norms.
+({forward}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`). The
+isomorphism keeps the underlying tempered distribution. For $`s_0 = s_1` this is
+{name}`TauCeti.CompatibleCouple.besselPotentialSpaceOfOrderComplexMethodEquiv`, and for
+$`p_0 = p_1 = 2` it is
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.ComplexMethod.Basic")}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`,
+both with equal norms.
 
 ## The argument
 
 Both inclusions are instances of Stein's interpolation theorem for the analytic family of Bessel
-potentials `J^{λ(z)}`, `λ(z) = (1 - z) λ₀ + z λ₁`, between the couples
-`(H^{a₀,p₀}, H^{a₁,p₁})` and `(H^{b₀,p₀}, H^{b₁,p₁})` with `λⱼ = aⱼ - bⱼ`
-(`TauCeti.CompatibleCouple.exists_besselPotentialSpace_complexMethod_map`): the inclusion
-`[H^{s₀,p₀}, H^{s₁,p₁}]_θ ⊆ J^{-s_θ} [L^{p₀}, L^{p₁}]_θ` is the case `a = s`, `b = 0`, and the
-reverse inclusion the case `a = 0`, `b = s`. Calderón's identity
-`[H^{0,p₀}, H^{0,p₁}]_θ = H^{0,p_θ}` and the isometry `J^{s_θ} : H^{s_θ,p_θ} ≃ H^{0,p_θ}` finish
-the proof.
+potentials $`J^{\lambda(z)}`, $`\lambda(z) = (1 - z) \lambda_0 + z \lambda_1`, between the couples
+$`(H^{a_0,p_0}, H^{a_1,p_1})` and $`(H^{b_0,p_0}, H^{b_1,p_1})` with $`\lambda_j = a_j - b_j`
+({forward}`TauCeti.CompatibleCouple.exists_besselPotentialSpace_complexMethod_map`): the inclusion
+$`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta} \subseteq J^{-s_{\theta}} [L^{p_0}, L^{p_1}]_{\theta}` is the
+case $`a = s`, $`b = 0`, and the reverse inclusion the case $`a = 0`, $`b = s`. Calderón's identity
+$`[H^{0,p_0}, H^{0,p_1}]_{\theta} = H^{0,p_{\theta}}` and the isometry
+$`J^{s_{\theta}} : H^{s_{\theta},p_{\theta}} \simeq H^{0,p_{\theta}}` finish the proof.
 
-To interpolate along `J^{λ(z)}`, the family is applied to elementary admissible functions
-`G z = exp (δ z² + ω z) x` with `x ∈ H^{a₀,p₀} ∩ H^{a₁,p₁}`, which are dense among all admissible
-functions (Calderón's density lemma, applied through
-`TauCeti.CompatibleCouple.ComplexMethodSpace.exists_map_of_forall_elementaryStripTraces`). If
-`λ₀ ≤ λ₁`, the function `z ↦ J^{λ(z)} x` is computed from the component of `x` in `H^{a₁,p₁}` as
-`J^{-b₁} J^{λ(z) - λ₁} J^{a₁} x`, where `re (λ(z) - λ₁) = (1 - re z) (λ₀ - λ₁) ≤ 0` on the strip,
-so that `J^{λ(z) - λ₁}` is the analytic family of
-`BesselPotentialSpace.besselPotentialNonposCLM` on `Lᵖ`; if `λ₀ ≥ λ₁`, from the component in
-`H^{a₀,p₀}`. On the boundary lines `re z = j` the family is `J^{λⱼ}` followed by the imaginary
-power `J^{i t (λ₁ - λ₀)}`, whose norm grows at most polynomially in `t`
-(`BesselPotentialSpace.exists_norm_besselPotentialNonposCLM_le`). The Gaussian factor
-`exp ((z - θ)²)` absorbs this growth, so the constants are uniform but the norms are only
+To interpolate along $`J^{\lambda(z)}`, the family is applied to elementary admissible functions
+$`G(z) = \exp(\delta z^2 + \omega z) x` with $`x \in H^{a_0,p_0} \cap H^{a_1,p_1}`, which are dense
+among all admissible functions (Calderón's density lemma, applied through
+{name}`TauCeti.CompatibleCouple.ComplexMethodSpace.exists_map_of_forall_elementaryStripTraces`). If
+$`\lambda_0 \le \lambda_1`, the function $`z \mapsto J^{\lambda(z)} x` is computed from the
+component of $`x` in $`H^{a_1,p_1}` as $`J^{-b_1} J^{\lambda(z) - \lambda_1} J^{a_1} x`, where
+$`\operatorname{re}(\lambda(z) - \lambda_1) = (1 - \operatorname{re} z) (\lambda_0 - \lambda_1) \le 0`
+on the strip, so that $`J^{\lambda(z) - \lambda_1}` is the analytic family of
+{name}`BesselPotentialSpace.besselPotentialNonposCLM` on $`L^p`; if $`\lambda_0 \ge \lambda_1`, from
+the component in $`H^{a_0,p_0}`. On the boundary lines $`\operatorname{re} z = j` the family is
+$`J^{\lambda_j}` followed by the imaginary power $`J^{i t (\lambda_1 - \lambda_0)}`, whose norm
+grows at most polynomially in $`t`
+({name}`BesselPotentialSpace.exists_norm_besselPotentialNonposCLM_le`). The Gaussian factor
+$`\exp ((z - \theta)^2)` absorbs this growth, so the constants are uniform but the norms are only
 equivalent, not equal.
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple.exists_besselPotentialSpace_complexMethod_map`: Stein interpolation
-  of the Bessel potentials between Bessel-potential couples.
-* `TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`: the
-  isomorphism `[H^{s₀,p₀}, H^{s₁,p₁}]_θ ≃L[ℂ] H^{s_θ,p_θ}`, with
-  `TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_apply`.
-* `TemperedDistribution.MemSobolev.map_of_memSobolev_of_memSobolev`: a continuous linear map of
-  tempered distributions that maps `H^{s₀,p₀}` into `H^{t₀,q₀}` and `H^{s₁,p₁}` into `H^{t₁,q₁}`
-  maps `H^{s_θ,p_θ}` into `H^{t_θ,q_θ}`.
-* `TemperedDistribution.MemSobolev.map_of_forall_intCast`: a continuous linear map of tempered
-  distributions that maps `H^{k,p}` into `H^{k,q}` for every integer `k` with `|k| ≤ ⌈|s|⌉` maps
-  `H^{s,p}` into `H^{s,q}`.
-* `BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_inclusion_rpow_mul_norm_rpow`: the
-  interpolation inequality `‖u‖_{H^{t,p}} ≤ C ‖u‖_{H^{r,p}} ^ (1 - θ) ‖u‖_{H^{s,p}} ^ θ` for
-  `t = (1 - θ) r + θ s`; for `p = 2` it holds with `C = 1`
-  (`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`).
+* {forward}`TauCeti.CompatibleCouple.exists_besselPotentialSpace_complexMethod_map`: Stein
+  interpolation of the Bessel potentials between Bessel-potential couples.
+* {forward}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`: the
+  isomorphism $`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta} \simeq H^{s_{\theta},p_{\theta}}`, a continuous
+  $`\mathbb{C}`-linear equivalence,, with
+  {forward}`TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_apply`.
+* {forward}`TemperedDistribution.MemSobolev.map_of_memSobolev_of_memSobolev`: a continuous linear
+  map of tempered distributions that maps $`H^{s_0,p_0}` into $`H^{t_0,q_0}` and $`H^{s_1,p_1}` into
+  $`H^{t_1,q_1}` maps $`H^{s_{\theta},p_{\theta}}` into $`H^{t_{\theta},q_{\theta}}`.
+* {forward}`TemperedDistribution.MemSobolev.map_of_forall_intCast`: a continuous linear map of
+  tempered distributions that maps $`H^{k,p}` into $`H^{k,q}` for every integer $`k` with
+  $`|k| \le \lceil|s|\rceil` maps $`H^{s,p}` into $`H^{s,q}`.
+* {forward}`BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_inclusion_rpow_mul_norm_rpow`:
+  the interpolation inequality
+  $`\|u\|_{H^{t,p}} \le C \|u\|_{H^{r,p}}^{1 - \theta} \|u\|_{H^{s,p}}^{\theta}` for
+  $`t = (1 - \theta) r + \theta s`; for $`p = 2` it holds with $`C = 1`
+  ({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Ehrling")}`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
   1976, Theorem 4.2.2, Lemma 4.2.3 and Theorem 6.4.5 (7).
-* E. M. Stein, *Interpolation of linear operators*, Trans. Amer. Math. Soc. 83 (1956), 482–492.
-* H. Triebel, *Interpolation Theory, Function Spaces, Differential Operators*, North-Holland,
+* E. M. Stein, _Interpolation of linear operators_, Trans. Amer. Math. Soc. 83 (1956), 482–492.
+* H. Triebel, _Interpolation Theory, Function Spaces, Differential Operators_, North-Holland,
   1978, §2.4.2, Theorem 1.
 -/
 
@@ -107,8 +117,8 @@ open BesselPotentialSpace
 
 section Preliminaries
 
-/-- The operator `J^{-b} J^w J^a : H^{a,q} → H^{b,q}` for `re w ≤ 0`, used both on the boundary
-lines and inside the strip. Its distribution is `J^{a - b + w} u`. -/
+/-- The operator $`J^{-b} J^w J^a : H^{a,q} \to H^{b,q}` for {lean}`re w ≤ 0`, used both on the
+boundary lines and inside the strip. Its distribution is $`J^{a - b + w} u`. -/
 private def shiftedFamily {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 1 < q) (hq_top : q ≠ ∞) (a b : ℝ)
     (w : ℂ) : H^{a, q}(E, F) →L[ℂ] H^{b, q}(E, F) :=
   ((toOrderZeroₗᵢ E F b q).symm.toContinuousLinearEquiv : H^{0, q}(E, F) →L[ℂ] H^{b, q}(E, F)) ∘L
@@ -130,7 +140,7 @@ private theorem toDistr_shiftedFamily {q : ℝ≥0∞} [Fact (1 ≤ q)] {hq : 1 
   push_cast
   ring
 
-/-- The norm of `J^{-b} J^w J^a` grows at most polynomially in `w`, `re w ≤ 0`. -/
+/-- The norm of $`J^{-b} J^w J^a` grows at most polynomially in $`w`, $`re w \le 0`. -/
 private theorem exists_norm_shiftedFamily_le {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 1 < q)
     (hq_top : q ≠ ∞) : ∃ C : ℝ≥0, ∀ (a b : ℝ) (w : ℂ), w.re ≤ 0 →
       ‖(shiftedFamily hq hq_top a b w : H^{a, q}(E, F) →L[ℂ] H^{b, q}(E, F))‖ ≤
@@ -154,7 +164,8 @@ private theorem differentiableOn_shiftedFamily_apply {q : ℝ≥0∞} [Fact (1 �
   ((toOrderZeroₗᵢ E F b q).symm.toContinuousLinearEquiv : H^{0, q}(E, F) →L[ℂ] H^{b, q}(E, F)
     ).differentiable.comp_differentiableOn (differentiableOn_besselPotentialNonposCLM_apply _)
 
-/-- On the closed unit strip, `‖exp ((z - θ)²)‖ ≤ e exp (-(im z)²)` for `0 ≤ θ ≤ 1`. -/
+/-- On the closed unit strip, $`\|\exp ((z - \theta)^2)\| \le e \exp (-(im z)^2)` for
+$`0 \le \theta \le 1`. -/
 private theorem norm_stripGaussian_one_le {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) :
     ‖stripGaussian 1 θ z‖ ≤ Real.exp 1 * Real.exp (-z.im ^ 2) := by
@@ -168,9 +179,10 @@ end Preliminaries
 
 section Stein
 
-/-- The strip functions `z ↦ exp ((z - θ)²) exp (δ z² + ω z) ι (J^{-b} J^{(z - c) κ} J^a u)` are
-bounded on the closed unit strip when `(re z - c) κ ≤ 0` there: the Gaussian factor beats the
-polynomial growth of the family. -/
+/-- The strip functions
+$`z \mapsto \exp((z - \theta)^2) \exp(\delta z^2 + \omega z) \iota(J^{-b} J^{(z - c) \kappa} J^a u)`
+are bounded on the closed unit strip when $`(re z - c) \kappa \le 0` there: the Gaussian factor
+beats the polynomial growth of the family. -/
 private theorem isBounded_aux {W₀ : Type*} [NormedAddCommGroup W₀] [NormedSpace ℂ W₀]
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 1 < q) (hq_top : q ≠ ∞) {a b : ℝ}
     (ι : H^{b, q}(E, F) →L[ℂ] W₀) {c κ : ℝ} (hc : c ∈ Icc (0 : ℝ) 1)
@@ -217,9 +229,10 @@ private theorem isBounded_aux {W₀ : Type*} [NormedAddCommGroup W₀] [NormedSp
           Real.exp (-z.im ^ 2))) * ‖u‖)) := by ring
     _ ≤ _ := by gcongr
 
-/-- The strip functions `z ↦ exp ((z - θ)²) exp (δ z² + ω z) ι (J^{-b} J^{(z - c) κ} J^a u)` are
-holomorphic inside the unit strip, continuous up to its boundary and bounded, as long as
-`(re z - c) κ ≤ 0` on the strip. -/
+/-- The strip functions
+$`z \mapsto \exp((z - \theta)^2) \exp(\delta z^2 + \omega z) \iota(J^{-b} J^{(z - c) \kappa} J^a u)`
+are holomorphic inside the unit strip, continuous up to its boundary and bounded, as long as
+$`(re z - c) \kappa \le 0` on the strip. -/
 private theorem diffContOnCl_and_isBounded_aux {W₀ : Type*} [NormedAddCommGroup W₀]
     [NormedSpace ℂ W₀] {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 1 < q) (hq_top : q ≠ ∞) {a b : ℝ}
     (ι : H^{b, q}(E, F) →L[ℂ] W₀) {c κ : ℝ} (hc : c ∈ Icc (0 : ℝ) 1)
@@ -252,7 +265,8 @@ private theorem diffContOnCl_and_isBounded_aux {W₀ : Type*} [NormedAddCommGrou
   exact ⟨(differentiable_stripGaussian 1 θ).diffContOnCl.smul (he₂.diffContOnCl.smul hdc),
     isBounded_aux hq hq_top ι hc hcl u hδ ω hθ⟩
 
-/-- `‖T t‖ ≤ K` for the boundary operators `T t = exp ((x + i t - θ)²) J^{-b} J^{i t κ} J^a`. -/
+/-- $`\|T t\| \le K` for the boundary operators
+$`T t = \exp ((x + i t - \theta)^2) J^{-b} J^{i t \kappa} J^a`. -/
 private theorem norm_exp_smul_shiftedFamily_le {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 1 < q)
     (hq_top : q ≠ ∞) {C : ℝ≥0} (hC : ∀ (a b : ℝ) (w : ℂ), w.re ≤ 0 →
       ‖(shiftedFamily hq hq_top a b w : H^{a, q}(E, F) →L[ℂ] H^{b, q}(E, F))‖ ≤
@@ -284,12 +298,13 @@ private theorem norm_exp_smul_shiftedFamily_le {q : ℝ≥0∞} [Fact (1 ≤ q)]
     _ = Real.exp 1 * (C * ((1 + |κ|) ^ N * ((1 + |t|) ^ N * Real.exp (-t ^ 2)))) := by ring
     _ ≤ _ := by gcongr
 
-/-- The boundary operator `exp ((x + i t - θ)²) J^{-b} J^{i t κ} J^a : H^{a,q} → H^{b,q}`. -/
+/-- The boundary operator
+$`\exp ((x + i t - \theta)^2) J^{-b} J^{i t \kappa} J^a : H^{a,q} \to H^{b,q}`. -/
 private def boundaryOp {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 1 < q) (hq_top : q ≠ ∞)
     (a b κ x θ t : ℝ) : H^{a, q}(E, F) →L[ℂ] H^{b, q}(E, F) :=
   stripGaussian 1 θ ((x : ℝ) + (t : ℂ) * I) • shiftedFamily hq hq_top a b ((t : ℂ) * I * κ)
 
-/-- The boundary operators are strongly continuous in `t`. -/
+/-- The boundary operators are strongly continuous in $`t`. -/
 private theorem continuous_boundaryOp_apply {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 1 < q)
     (hq_top : q ≠ ∞) (a b κ x θ : ℝ) (v : H^{a, q}(E, F)) :
     Continuous fun t ↦ boundaryOp hq hq_top a b κ x θ t v := by
@@ -299,9 +314,11 @@ private theorem continuous_boundaryOp_apply {q : ℝ≥0∞} [Fact (1 ≤ q)] (h
     ((continuousOn_shiftedFamily_apply hq hq_top a b v).comp_continuous
       (by fun_prop : Continuous fun t : ℝ ↦ (t : ℂ) * I * κ) fun t ↦ by simp)
 
-/-- The base case of `exists_besselPotentialSpace_complexMethod_map_aux`: the strip function
-`Ψ` of an elementary admissible function `exp (δ z² + ω z) x` is a bounded-boundary strip function
-whose traces `g` are the boundary operators applied to those of `exp (δ z² + ω z) x`. -/
+/-- The base case of
+{forward}`TauCeti.CompatibleCouple.exists_besselPotentialSpace_complexMethod_map_aux`: the strip
+function {lean}`Ψ` of an elementary admissible function $`\exp(\delta(z^2) + \omega(z), x)` is a
+bounded-boundary strip function whose traces {lean}`g` are the boundary operators applied to those
+of $`\exp(\delta(z^2) + \omega(z), x)`. -/
 private theorem exists_isBoundedStripFunction_expGaussianTrace {p₀ p₁ : ℝ≥0∞}
     [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁)
     (hp₁_top : p₁ ≠ ∞) {a₀ a₁ b₀ b₁ : ℝ} {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
@@ -371,10 +388,11 @@ private theorem exists_isBoundedStripFunction_expGaussianTrace {p₀ p₁ : ℝ�
     push_cast
     ring_nf
 
-/-- Every elementary admissible function `G` of `(H^{a₀,p₀}, H^{a₁,p₁})` is matched by a
-bounded-boundary strip function whose traces are the boundary operators applied to those of `G`
-and whose value at `θ` is `J^{λ_θ} (G θ)`, given such strip functions for the generators
-`exp (δ z² + ω z) x` and operators `B₀`, `B₁` applying the boundary operators pointwise. -/
+/-- Every elementary admissible function {lean}`G` of $`(H^{a_0,p_0}, H^{a_1,p_1})` is matched by a
+bounded-boundary strip function whose traces are the boundary operators applied to those of
+{lean}`G` and whose value at {lean}`θ` is $`J^{\lambda_{\theta}}(G(\theta))`, given such strip
+functions for the generators $`\exp(\delta(z^2) + \omega(z), x)` and operators {lean}`B₀`,
+{lean}`B₁` applying the boundary operators pointwise. -/
 private theorem exists_isBoundedStripFunction_of_mem_elementaryStripTraces {p₀ p₁ : ℝ≥0∞}
     [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁)
     (hp₁_top : p₁ ≠ ∞) {a₀ a₁ b₀ b₁ : ℝ} {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
@@ -417,10 +435,12 @@ private theorem exists_isBoundedStripFunction_of_mem_elementaryStripTraces {p₀
     exact ⟨c • Ψ, c • g, hΨ.const_smul c, by ext; simp [hg₀], by ext; simp [hg₁],
       by simp [hθG]⟩
 
-/-- Stein interpolation of the Bessel potentials `J^{λ(z)}`, `λ(z) = (1 - z) λ₀ + z λ₁` with
-`λⱼ = aⱼ - bⱼ`, given the strip functions `z ↦ exp ((z - θ)²) exp (δ z² + ω z) J^{λ(z)} x` for
-`x ∈ H^{a₀,p₀} ∩ H^{a₁,p₁}`. On the boundary lines they are `exp ((j + i t - θ)²) J^{λⱼ + i t κ}`,
-`κ = λ₁ - λ₀`, applied to the traces of `exp (δ z² + ω z) x`. -/
+/-- Stein interpolation of the Bessel potentials $`J^{\lambda(z)}`,
+$`\lambda(z) = (1 - z) \lambda_0 + z \lambda_1` with $`\lambda_j = a_j - b_j`, given the strip
+functions $`z \mapsto \exp((z - \theta)^2) \exp(\delta z^2 + \omega z) J^{\lambda(z)} x` for
+$`x \in H^{a_0,p_0} \cap H^{a_1,p_1}`. On the boundary lines they are
+$`\exp((j + i t - \theta)^2) J^{\lambda_j + i t \kappa}`, $`\kappa = \lambda_1 - \lambda_0`, applied
+to the traces of $`\exp(\delta(z^2) + \omega(z), x)`. -/
 private theorem exists_besselPotentialSpace_complexMethod_map_aux {p₀ p₁ : ℝ≥0∞}
     [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁)
     (hp₁_top : p₁ ≠ ∞) {a₀ a₁ b₀ b₁ : ℝ} {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
@@ -478,11 +498,12 @@ private theorem exists_besselPotentialSpace_complexMethod_map_aux {p₀ p₁ : �
           (mul_le_mul_of_nonneg_left (norm_snd_le _) hK)
   exact ⟨T, hT⟩
 
-/-- The strip function of `exists_besselPotentialSpace_complexMethod_map`, computed from the
-component `u ∈ H^{a,q}` of `x ∈ H^{a₀,p₀} ∩ H^{a₁,p₁}` on the boundary line `re z = c`, when
-`(re z - c) κ ≤ 0` on the strip. It is
-`z ↦ exp ((z - θ)²) exp (δ z² + ω z) ι (J^{-b} J^{(z - c) κ} J^a u)`, where
-`ι : H^{b,q} → H^{b₀,p₀} + H^{b₁,p₁}` is the inclusion of the matching component. -/
+/-- The strip function of {forward}`exists_besselPotentialSpace_complexMethod_map`, computed from
+the component $`u \in H^{a,q}` of $`x \in H^{a_0,p_0} \cap H^{a_1,p_1}` on the boundary line
+{forward_lean}`re z = c`, when $`(re z - c) \kappa \le 0` on the strip. It is
+$`z \mapsto \exp((z - \theta)^2) \exp(\delta z^2 + \omega z) \iota(J^{-b} J^{(z - c) \kappa} J^a u)`,
+where $`\iota : H^{b,q} \to H^{b_0,p_0} + H^{b_1,p_1}` is the inclusion of the matching component.
+-/
 private theorem exists_strip_of_component {p₀ p₁ q : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)]
     [Fact (1 ≤ q)] (hq : 1 < q) (hq_top : q ≠ ∞) {a₀ a₁ b₀ b₁ a b c κ θ : ℝ}
     (hθ : θ ∈ Icc (0 : ℝ) 1) (hc : c ∈ Icc (0 : ℝ) 1) (hcl : ∀ y ∈ Icc (0 : ℝ) 1, (y - c) * κ ≤ 0)
@@ -506,12 +527,14 @@ private theorem exists_strip_of_component {p₀ p₁ q : ℝ≥0∞} [Fact (1 �
   rw [toDistr_shiftedFamily hre, hu,
     show (a : ℂ) + (z - c) * κ - b = a₀ + z * κ - b₀ by linear_combination hab']
 
-/-- **Stein interpolation of the Bessel potentials between Bessel-potential couples.** Let
-`1 < p₀, p₁ < ∞`, `0 ≤ θ ≤ 1` and real orders `a₀, a₁, b₀, b₁`. The Bessel potential
-`J^{λ_θ}`, `λ_θ = (1 - θ) (a₀ - b₀) + θ (a₁ - b₁)`, restricts to a bounded operator
-`[H^{a₀,p₀}, H^{a₁,p₁}]_θ → [H^{b₀,p₀}, H^{b₁,p₁}]_θ`. This interpolates the analytic family
-`J^{λ(z)}`, `λ(z) = (1 - z) (a₀ - b₀) + z (a₁ - b₁)`, which maps `H^{aⱼ,pⱼ}` to `H^{bⱼ,pⱼ}` on
-the boundary lines `re z = j` with norm growing polynomially in `im z`. -/
+/-- *Stein interpolation of the Bessel potentials between Bessel-potential couples.* Let
+$`1 < p_0, p_1 < \infty`, $`0 \le \theta \le 1` and real orders $`a_0, a_1, b_0, b_1`. The Bessel
+potential $`J^{\lambda_{\theta}}`,
+$`\lambda_{\theta} = (1 - \theta) (a_0 - b_0) + \theta (a_1 - b_1)`, restricts to a bounded operator
+$`[H^{a_0,p_0}, H^{a_1,p_1}]_{\theta} \to [H^{b_0,p_0}, H^{b_1,p_1}]_{\theta}`. This interpolates
+the analytic family $`J^{\lambda(z)}`, $`\lambda(z) = (1 - z) (a_0 - b_0) + z (a_1 - b_1)`, which
+maps $`H^{a_j,p_j}` to $`H^{b_j,p_j}` on the boundary lines {forward_lean}`re z = j` with norm
+growing polynomially in $`\operatorname{im} z`. -/
 theorem exists_besselPotentialSpace_complexMethod_map {p₀ p₁ : ℝ≥0∞} [Fact (1 ≤ p₀)]
     [Fact (1 ≤ p₁)] (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞)
     (a₀ a₁ b₀ b₁ : ℝ) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) :
@@ -540,18 +563,18 @@ theorem exists_besselPotentialSpace_complexMethod_map {p₀ p₁ : ℝ≥0∞} [
 
 end Stein
 
-/-! ### The identification `[H^{s₀,p₀}, H^{s₁,p₁}]_θ = H^{s_θ,p_θ}` -/
+/-! ### The identification $`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta} = H^{s_{\theta},p_{\theta}}` -/
 
 section Identification
 
 variable {s₀ s₁ : ℝ} {p₀ p₁ p : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ p)] {θ : ℝ}
 
 variable (E F s₀ s₁ p₀ p₁) in
-/-- **Complex interpolation of Bessel-potential spaces** (Bergh–Löfström, Theorem 6.4.5 (7)). For
-`1 < p₀, p₁ < ∞`, `0 < θ < 1`, real orders `s₀, s₁` and the interpolated parameters
-`s_θ = (1 - θ) s₀ + θ s₁` and `1 / p = (1 - θ) / p₀ + θ / p₁`, Calderón's complex interpolation
-space `[H^{s₀,p₀}, H^{s₁,p₁}]_θ` is isomorphic to `H^{s_θ,p}`, by an isomorphism that keeps the
-underlying tempered distribution. -/
+/-- *Complex interpolation of Bessel-potential spaces* (Bergh–Löfström, Theorem 6.4.5 (7)). For
+$`1 < p_0, p_1 < \infty`, $`0 < \theta < 1`, real orders $`s_0, s_1` and the interpolated parameters
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`,
+Calderón's complex interpolation space $`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta}` is isomorphic to
+$`H^{s_{\theta},p}`, by an isomorphism that keeps the underlying tempered distribution. -/
 private theorem exists_besselPotentialSpace_complexMethod_continuousLinearEquiv (hp₀ : 1 < p₀)
     (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞) (hθ : θ ∈ Ioo (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) :
@@ -598,11 +621,12 @@ private theorem exists_besselPotentialSpace_complexMethod_continuousLinearEquiv 
   · exact ComplexMethodSpace.toSum_injective (C.sumSpaceEmbed_injective (by simp [hg, hf]))
 
 variable (E F s₀ s₁ p₀ p₁) in
-/-- **Complex interpolation of Bessel-potential spaces** (Bergh–Löfström, Theorem 6.4.5 (7)): the
-isomorphism `[H^{s₀,p₀}, H^{s₁,p₁}]_θ ≃L[ℂ] H^{s_θ,p}` for `1 < p₀, p₁ < ∞`, `0 < θ < 1`,
-`s_θ = (1 - θ) s₀ + θ s₁` and `1 / p = (1 - θ) / p₀ + θ / p₁`. It keeps the underlying
-tempered distribution
-(`TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_apply`),
+/-- *Complex interpolation of Bessel-potential spaces* (Bergh–Löfström, Theorem 6.4.5 (7)): the
+isomorphism $`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta} \simeq H^{s_{\theta},p}`, a continuous
+$`\mathbb{C}`-linear equivalence, for $`1 < p_0, p_1 < \infty`, $`0 < \theta < 1`,
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. It
+keeps the underlying tempered distribution
+({forward}`TauCeti.CompatibleCouple.toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_apply`),
 which determines it. -/
 def besselPotentialSpaceComplexMethodContinuousLinearEquiv (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞)
     (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞) (hθ : θ ∈ Ioo (0 : ℝ) 1)
@@ -612,9 +636,9 @@ def besselPotentialSpaceComplexMethodContinuousLinearEquiv (hp₀ : 1 < p₀) (h
   (exists_besselPotentialSpace_complexMethod_continuousLinearEquiv E F s₀ s₁ p₀ p₁ hp₀ hp₀_top
     hp₁ hp₁_top hθ hp).choose
 
-/-- `besselPotentialSpaceComplexMethodContinuousLinearEquiv` keeps the underlying tempered
-distribution: an element of `[H^{s₀,p₀}, H^{s₁,p₁}]_θ` is sent to the element of `H^{s_θ,p}` with
-the same distribution. -/
+/-- {name}`besselPotentialSpaceComplexMethodContinuousLinearEquiv` keeps the underlying tempered
+distribution: an element of $`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta}` is sent to the element of
+$`H^{s_{\theta},p}` with the same distribution. -/
 @[simp]
 theorem toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_apply (hp₀ : 1 < p₀)
     (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞) (hθ : θ ∈ Ioo (0 : ℝ) 1)
@@ -626,8 +650,9 @@ theorem toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_apply (hp
   (exists_besselPotentialSpace_complexMethod_continuousLinearEquiv E F s₀ s₁ p₀ p₁ hp₀ hp₀_top
     hp₁ hp₁_top hθ hp).choose_spec u
 
-/-- The inverse of `besselPotentialSpaceComplexMethodContinuousLinearEquiv` sends `v ∈ H^{s_θ,p}`
-to the element of `[H^{s₀,p₀}, H^{s₁,p₁}]_θ` with the same tempered distribution. -/
+/-- The inverse of {name}`besselPotentialSpaceComplexMethodContinuousLinearEquiv` sends
+$`v \in H^{s_{\theta},p}` to the element of $`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta}` with the same
+tempered distribution. -/
 @[simp]
 theorem sumSpaceEmbed_toSum_besselPotentialSpaceComplexMethodContinuousLinearEquiv_symm_apply
     (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞) (hθ : θ ∈ Ioo (0 : ℝ) 1)
@@ -639,9 +664,10 @@ theorem sumSpaceEmbed_toSum_besselPotentialSpaceComplexMethodContinuousLinearEqu
   rw [← toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_apply hp₀ hp₀_top hp₁
     hp₁_top hθ hp, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- `besselPotentialSpaceComplexMethodContinuousLinearEquiv` sends the class in
-`[H^{s₀,p₀}, H^{s₁,p₁}]_θ` of an element `x` of the intersection `H^{s₀,p₀} ∩ H^{s₁,p₁}` to the
-element of `H^{s_θ,p}` with the tempered distribution of `x`. -/
+/-- {name}`besselPotentialSpaceComplexMethodContinuousLinearEquiv` sends the class in
+$`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta}` of an element {lean}`x` of the intersection
+$`H^{s_0,p_0} \cap H^{s_1,p_1}` to the element of $`H^{s_{\theta},p}` with the tempered distribution
+of {lean}`x`. -/
 theorem toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_ofInter (hp₀ : 1 < p₀)
     (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞) (hθ : θ ∈ Ioo (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -653,10 +679,11 @@ theorem toDistr_besselPotentialSpaceComplexMethodContinuousLinearEquiv_ofInter (
     ComplexMethodSpace.toSum_ofInter (Ioo_subset_Icc_self hθ), sumSpaceEmbed_fstToSum,
     besselPotentialSpace_embed₀_apply]
 
-/-- The `Lᵖ` function of the image under `besselPotentialSpaceComplexMethodContinuousLinearEquiv`
-of the class in `[H^{s₀,p₀}, H^{s₁,p₁}]_θ` of an element `x` of the intersection
-`H^{s₀,p₀} ∩ H^{s₁,p₁}` agrees almost everywhere with the `Lᵖ` function of `x` in `H^{s₀,p₀}`, for
-nonnegative orders `s₀` and `s_θ`. -/
+/-- The $`L^p` function of the image under
+{name}`besselPotentialSpaceComplexMethodContinuousLinearEquiv` of the class in
+$`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta}` of an element {lean}`x` of the intersection
+$`H^{s_0,p_0} \cap H^{s_1,p_1}` agrees almost everywhere with the $`L^p` function of {lean}`x` in
+$`H^{s_0,p_0}`, for nonnegative orders {lean}`s₀` and $`s_{\theta}`. -/
 theorem coeFn_inclusionLp_besselPotentialSpaceComplexMethodContinuousLinearEquiv_ofInter
     (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞) (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞) (hθ : θ ∈ Ioo (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -683,13 +710,14 @@ variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteS
   {s₀ s₁ t₀ t₁ θ : ℝ} {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ p)]
   [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] [Fact (1 ≤ q)]
 
-/-- **Interpolation of Bessel-potential regularity.** Let `1 < p₀, p₁, q₀, q₁ < ∞`, `0 < θ < 1`,
-`s_θ = (1 - θ) s₀ + θ s₁`, `t_θ = (1 - θ) t₀ + θ t₁`, `1 / p = (1 - θ) / p₀ + θ / p₁` and
-`1 / q = (1 - θ) / q₀ + θ / q₁`. A continuous linear map `A` of tempered distributions that maps
-`H^{s₀,p₀}` into `H^{t₀,q₀}` and `H^{s₁,p₁}` into `H^{t₁,q₁}` also maps `H^{s_θ,p}` into
-`H^{t_θ,q}`. The orders may shift, as for a differential operator of order `m` with
-`tⱼ = sⱼ - m`, and so may the exponents, as for multiplication by a Schwartz function, which maps
-`H^{s,p}` into `H^{s,q}` for `q ≤ p`. -/
+/-- *Interpolation of Bessel-potential regularity.* Let $`1 < p_0, p_1, q_0, q_1 < \infty`,
+$`0 < \theta < 1`, $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`,
+$`t_{\theta} = (1 - \theta) t_0 + \theta t_1`, $`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`. A continuous linear map {lean}`A` of tempered
+distributions that maps $`H^{s_0,p_0}` into $`H^{t_0,q_0}` and $`H^{s_1,p_1}` into $`H^{t_1,q_1}`
+also maps $`H^{s_{\theta},p}` into $`H^{t_{\theta},q}`. The orders may shift, as for a differential
+operator of order $`m` with $`t_j = s_j - m`, and so may the exponents, as for multiplication by a
+Schwartz function, which maps $`H^{s,p}` into $`H^{s,q}` for $`q \le p`. -/
 theorem MemSobolev.map_of_memSobolev_of_memSobolev (hp₀ : 1 < p₀) (hp₀_top : p₀ ≠ ∞)
     (hp₁ : 1 < p₁) (hp₁_top : p₁ ≠ ∞) (hq₀ : 1 < q₀) (hq₀_top : q₀ ≠ ∞) (hq₁ : 1 < q₁)
     (hq₁_top : q₁ ≠ ∞) (hθ : θ ∈ Ioo (0 : ℝ) 1)
@@ -725,10 +753,10 @@ theorem MemSobolev.map_of_memSobolev_of_memSobolev (hp₀ : 1 < p₀) (hp₀_top
   rw [← hx] at hu'
   simpa [← hu', T₀, T₁, C, D] using h
 
-/-- **Real orders from integer orders.** Let `1 < p, q < ∞`. A continuous linear map `A` of
-tempered distributions that maps `H^{k,p}` into `H^{k,q}` for every integer `k` with
-`|k| ≤ ⌈|s|⌉` also maps `H^{s,p}` into `H^{s,q}`. For non-integer `s`, interpolate between the
-integer orders `⌊s⌋` and `⌊s⌋ + 1`. -/
+/-- *Real orders from integer orders.* Let $`1 < p, q < \infty`. A continuous linear map {lean}`A`
+of tempered distributions that maps $`H^{k,p}` into $`H^{k,q}` for every integer $`k` with
+$`|k| \le \lceil|s|\rceil` also maps $`H^{s,p}` into $`H^{s,q}`. For non-integer {lean}`s`,
+interpolate between the integer orders $`\lfloor s\rfloor` and $`\lfloor s\rfloor + 1`. -/
 theorem MemSobolev.map_of_forall_intCast (hp : 1 < p) (hp_top : p ≠ ∞) (hq : 1 < q)
     (hq_top : q ≠ ∞) {s : ℝ} (A : 𝓢'(E, F) →L[ℂ] 𝓢'(E, G))
     (hA : ∀ k : ℤ, k.natAbs ≤ ⌈|s|⌉₊ → ∀ u, MemSobolev k p u → MemSobolev k q (A u))
@@ -761,13 +789,15 @@ open TauCeti TauCeti.CompatibleCouple
 
 variable {r s t θ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The interpolation inequality of the `H^{·,p}` scale.** Let `1 < p < ∞`, `0 < θ < 1` and
-`t = (1 - θ) r + θ s` with `r ≤ t ≤ s`. There is `C` with
-`‖u‖_{H^{t,p}} ≤ C ‖u‖_{H^{r,p}} ^ (1 - θ) ‖u‖_{H^{s,p}} ^ θ` for every `u ∈ H^{s,p}(E, F)`. It
-comes from the complex interpolation `[H^{r,p}, H^{s,p}]_θ = H^{t,p}`
-(`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`); for `p = 2`
-the inequality holds with `C = 1`
-(`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`). -/
+/-- *The interpolation inequality of the $`H^{\cdot,p}` scale.* Let $`1 < p < \infty`,
+$`0 < \theta < 1` and $`t = (1 - \theta) r + \theta s` with $`r \le t \le s`. There is $`C` with
+$`\|u\|_{H^{t,p}} \le C \|u\|_{H^{r,p}}^{1 - \theta} \|u\|_{H^{s,p}}^{\theta}` for every
+$`u \in H^{s,p}(E, F)`. It comes from the complex interpolation
+$`[H^{r,p}, H^{s,p}]_{\theta} = H^{t,p}`
+({name}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`); for
+$`p = 2` the inequality holds with $`C = 1`
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Ehrling")}`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`).
+-/
 theorem exists_norm_inclusion_le_mul_norm_inclusion_rpow_mul_norm_rpow (hp : 1 < p)
     (hp_top : p ≠ ∞) (hrt : r ≤ t) (hts : t ≤ s) (hθ : θ ∈ Ioo (0 : ℝ) 1)
     (ht : t = (1 - θ) * r + θ * s) :

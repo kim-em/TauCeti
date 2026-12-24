@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Sobolev.Circle.Antiperiodic.Laplacian.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Real eigenspaces of the antiperiodic Fourier Laplacian
 
@@ -105,7 +107,7 @@ theorem exists_ne_zero_mem_realAntiperiodicLaplacianEigenspace_iff (μ : ℝ) :
     have he := congrArg e h0
     simp at he
 
-/-- The least eigenvalue of the real antiperiodic Fourier model is `1/4`. -/
+/-- The least eigenvalue of the real antiperiodic Fourier model is $`1/4`. -/
 theorem isLeast_setOf_exists_ne_zero_mem_realAntiperiodicLaplacianEigenspace :
     IsLeast {μ | ∃ a : H[2], a ≠ 0 ∧ a ∈ realAntiperiodicLaplacianEigenspace μ} (1 / 4) := by
   refine ⟨(exists_ne_zero_mem_realAntiperiodicLaplacianEigenspace_iff _).2

@@ -8,20 +8,23 @@ module
 public import TauCeti.Analysis.Analytic.Constructions
 public import TauCeti.Analysis.Sobolev.Circle.Neck
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient holomorphic evaluation of plumbing neck maps
 
-For logarithmic boundary data `(F, G)` in the neck graph of `xy = a`, write `P` and `Q` for
-its nonnegative parts. The Laurent series on the neck are
-`P(x) - Q(a/x) + Q(0)` and `Q(y) - P(a/y) + P(0)`.
-Substituting the independent ambient coordinates `x, y` gives holomorphic functions on the
-bidisc, even at the node. Exponentiating and multiplying by `x, y` gives `neckEvaluation`.
-We prove agreement with the original boundary maps on both outer circles, joint holomorphy
-with varying Sobolev data, and the equation for the target smoothing parameter.
+For logarithmic boundary data $`(F, G)` in the neck graph of $`xy = a`, write $`P` and $`Q` for its
+nonnegative parts. The Laurent series on the neck are $`P(x) - Q(a/x) + Q(0)` and
+$`Q(y) - P(a/y) + P(0)`. Substituting the independent ambient coordinates $`x, y` gives holomorphic
+functions on the bidisc, even at the node. Exponentiating and multiplying by $`x, y` gives
+{forward (full := TauCeti.CircleSobolev.neckEvaluation)}`neckEvaluation`. We prove agreement with
+the original boundary maps on both outer circles, joint holomorphy with varying Sobolev data, and
+the equation for the target smoothing parameter.
 
-If the data depend holomorphically on `(a, t)`, their ambient evaluation uses `a = xy`.
-Only after making this substitution may one restrict to a singular pullback `xy = s(t)`.
+If the data depend holomorphically on $`(a, t)`, their ambient evaluation uses $`a = xy`.
+Only after making this substitution may one restrict to a singular pullback $`xy = s(t)`.
 The product formula proves that this restriction maps into the target node equation, including
 permanent nodes and smoothing parameters with zero derivative. No smoothness of the total
 hypersurface is required. The construction does not by itself assert local invertibility or
@@ -29,8 +32,8 @@ the universal mapping property of a family.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, §§10–12.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, §§10–12.
 -/
 
 public noncomputable section
@@ -41,9 +44,10 @@ namespace TauCeti.CircleSobolev
 
 variable {s : ℝ}
 
-/-- The ambient neck map in exponential coordinates. Only the nonnegative Fourier coefficients
-of `p = (F, G)` are used. On `xy = a`, when `p ∈ neckGraph s ℂ a`, this extends the boundary
-maps `x exp(F)` and `y exp(G)` to the bidisc. Outside the closed bidisc its series may diverge. -/
+/-- The ambient neck map in exponential coordinates. Only the nonnegative Fourier coefficients of
+$`p = (F, G)` are used. On $`xy = a`, when {forward_lean}`p ∈ neckGraph s ℂ a`, this extends the
+boundary maps $`x \exp(F)` and $`y \exp(G)` to the bidisc. Outside the closed bidisc its series may
+diverge. -/
 def neckEvaluation (p : CircleSobolev s ℂ × CircleSobolev s ℂ) (z : ℂ × ℂ) : ℂ × ℂ :=
   (z.1 * exp (diskFunction p.1 z.1 - diskFunction p.2 z.2 + p.2.coeff 0),
     z.2 * exp (diskFunction p.2 z.2 - diskFunction p.1 z.1 + p.1.coeff 0))
@@ -126,8 +130,8 @@ theorem analyticAt_neckData_mul {A : Type*} [NormedAddCommGroup A] [NormedSpace 
   hp.comp (f := fun w : (ℂ × ℂ) × A ↦ (w.1.1 * w.1.2, w.2)) analyticAt_mul_prod
 
 /-- If the boundary data depend on a smoothing parameter and additional parameters, their
-ambient evaluation substitutes `xy` for the smoothing parameter before evaluating. This is
-holomorphic on the bidisc wherever the given data are holomorphic at `(xy, t)`. -/
+ambient evaluation substitutes $`xy` for the smoothing parameter before evaluating. This is
+holomorphic on the bidisc wherever the given data are holomorphic at $`(xy, t)`. -/
 theorem analyticAt_neckEvaluation_mul {A : Type*} [NormedAddCommGroup A] [NormedSpace ℂ A]
     {p : ℂ × A → CircleSobolev s ℂ × CircleSobolev s ℂ} {z : ℂ × ℂ} {t : A}
     (hp : AnalyticAt ℂ p (z.1 * z.2, t)) (hx : ‖z.1‖ < 1) (hy : ‖z.2‖ < 1) :
@@ -142,8 +146,8 @@ section Boundary
 
 variable {T : ℝ} [Fact (0 < T)] {a : ℂ}
 
-/-- On the first outer boundary circle, the ambient map agrees with `x exp(F)`. This remains
-valid when `a = 0`. -/
+/-- On the first outer boundary circle, the ambient map agrees with $`x \exp(F)`. This remains
+valid when $`a = 0`. -/
 theorem neckEvaluation_fst_boundary (hs : 1 / 2 < s) (ha : ‖a‖ ≤ 1)
     {p : CircleSobolev s ℂ × CircleSobolev s ℂ} (hp : p ∈ neckGraph s ℂ a)
     (x : AddCircle T) :
@@ -151,7 +155,7 @@ theorem neckEvaluation_fst_boundary (hs : 1 / 2 < s) (ha : ‖a‖ ≤ 1)
       AddCircle.fourier 1 x * exp (toContinuousMap T hs p.1 x) := by
   rw [neckEvaluation_fst, toContinuousMap_eq_diskFunction_sub_of_mem_neckGraph hs ha hp]
 
-/-- On the second outer boundary circle, the ambient map agrees with `y exp(G)`, also for
+/-- On the second outer boundary circle, the ambient map agrees with $`y \exp(G)`, also for
 permanent nodes. -/
 theorem neckEvaluation_snd_boundary (hs : 1 / 2 < s) (ha : ‖a‖ ≤ 1)
     {p : CircleSobolev s ℂ × CircleSobolev s ℂ} (hp : p ∈ neckGraph s ℂ a)

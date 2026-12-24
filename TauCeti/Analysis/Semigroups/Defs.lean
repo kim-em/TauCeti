@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Semigroups.Resolvent.PowerBounds
 public import TauCeti.Analysis.Semigroups.BoundedGenerator
 public import TauCeti.Analysis.Semigroups.Generator
 
+set_option doc.verso true
+
 /-!
 # Strongly continuous semigroups
 
@@ -17,7 +19,7 @@ This module re-exports the strongly continuous semigroup, generator, orbit-deriv
 growth-bound, and Laplace-transform resolvent API, the latter including the derivatives of the
 resolvent in the spectral parameter.
 
-## References
-Ported and adapted (Apache 2.0) from `mrdouglasny/hille-yosida`; references include
+## References Ported and adapted (Apache 2.0) from
+[mrdouglasny/hille-yosida](https://github.com/mrdouglasny/hille-yosida); references include
 Engel--Nagel, Linares, Pazy, Hille, and Yosida.
 -/

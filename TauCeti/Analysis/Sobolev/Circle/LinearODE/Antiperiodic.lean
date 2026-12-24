@@ -12,82 +12,93 @@ import TauCeti.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Sobolev.Circle.LinearODE.DeterminantLine
 import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antiperiodic loop operator in the periodic gauge
 
-Let `E` be a finite-dimensional complex normed space and `S : AddCircle T → (E →L[ℝ] E)` a
-continuous loop of real-linear maps, with propagator `Ψ` of `ζ' = S ζ` and return map
-`P = Ψ(T)`. Besides the periodic operator `ζ ↦ ζ' - S ζ` of
-`TauCeti.CircleSobolev.loopOperator`, the same differential expression acts on *antiperiodic*
-loops, `ζ (t + T) = -ζ t`. Its kernel and cokernel are those of `-1 - P`
-(`TauCeti.kerTwistedLinearOperatorEquiv`, `TauCeti.quotientRangeTwistedLinearOperatorEquiv`, for
-the realization on `C¹` maps). For the normal operator of an orbit torus these are the operators
-twisted by the sign character which is `-1` along the orbit. Since `E` is a complex space, its real
-dimension is even, so `det (-1 - P) = (-1) ^ dim_ℝ E * det (1 + P) = det (1 + P)`.
+Let $`E` be a finite-dimensional complex normed space and
+$`S \colon \mathrm{AddCircle}\,T \to (E \to_{L[\mathbb{R}]} E)` a continuous loop of
+real-linear maps, with propagator $`\Psi` of $`\zeta' = S \zeta` and return map $`P = \Psi(T)`.
+Besides the periodic operator $`\zeta \mapsto \zeta' - S \zeta` of
+{name}`TauCeti.CircleSobolev.loopOperator`, the same differential expression acts on _antiperiodic_
+loops, $`\zeta (t + T) = -\zeta t`. Its kernel and cokernel are those of $`-1 - P`
+({name}`TauCeti.kerTwistedLinearOperatorEquiv`,
+{name}`TauCeti.quotientRangeTwistedLinearOperatorEquiv`, for the realization on $`C^1` maps). For
+the normal operator of an orbit torus these are the operators twisted by the sign character which is
+$`-1` along the orbit. Since $`E` is a complex space, its real dimension is even, so
+$`\det (-1 - P) = (-1)^{\dim_{\mathbb{R}} E} \det (1 + P) = \det (1 + P)`.
 
-Since `E` is a complex space, multiplication by the phase `u(t) = exp (π i t / T)`, which
-satisfies `u (t + T) = -u t`, identifies `T`-periodic loops `η` with `T`-antiperiodic loops
-`ζ = u η`. Under this identification `ζ' - S ζ = u (η' - Sₐ η)`, where
+Since $`E` is a complex space, multiplication by the phase $`u(t) = \exp(\pi(i, t) / T)`, which
+satisfies $`u(t + T) = -u(t)`, identifies $`T`-periodic loops $`\eta` with $`T`-antiperiodic loops
+$`\zeta = u \eta`. Under this identification $`\zeta' - S \zeta = u (\eta' - S_a \eta)`, where
 
-`Sₐ(t) v = u(t)⁻¹ S(t) (u(t) v) - (π i / T) v`
+$`S_a(t) v = u(t)^{-1} S(t) (u(t) v) - (\pi i / T) v`
 
-(`TauCeti.CircleSobolev.antiperiodicGaugeLoop`,
-`TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_add_iff`).
-The loop `Sₐ` is `T`-periodic: replacing `u` by `-u` does not change the conjugation
-`v ↦ u⁻¹ S (u v)`, because `S` is real-linear. So the antiperiodic operator is realized on the
-circle Sobolev spaces as the periodic operator `L_Sₐ = loopOperator T Sₐ : H¹(E) → H⁰(E)`, a
-Fredholm operator of index zero (`TauCeti.CircleSobolev.isFredholm_loopOperator`,
-`TauCeti.CircleSobolev.index_loopOperator`).
+({forward}`TauCeti.CircleSobolev.antiperiodicGaugeLoop`,
+{forward}`TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_add_iff`). The loop $`S_a` is
+$`T`-periodic: replacing $`u` by $`-u` does not change the conjugation $`v \mapsto u^{-1} S(u v)`,
+because $`S` is real-linear. So the antiperiodic operator is realized on the circle Sobolev spaces
+as the periodic operator $`L_{S_a} = \operatorname{loopOperator}(T, S_a) : H^1(E) \to H^0(E)`, a
+Fredholm operator of index zero ({name}`TauCeti.CircleSobolev.isFredholm_loopOperator`,
+{name}`TauCeti.CircleSobolev.index_loopOperator`).
 
 This file computes the propagator and the invertibility of this realization:
 
-* the propagator of `Sₐ` is `Ψₐ(t) = u(t)⁻¹ Ψ(t)`, so the return map of `Sₐ` is `-P`
-  (`TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_apply`,
-  `TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_period`). Statements about the
-  periodic operator `L_Sₐ` phrased through `1 - Ψₐ(T)` are therefore statements about `1 + P`;
-* the kernel of `L_Sₐ` consists of the `η ∈ H¹` whose continuous representative, multiplied by
-  `u`, solves `ζ' = S ζ` (`TauCeti.CircleSobolev.loopOperator_antiperiodicGaugeLoop_eq_zero_iff`);
-* `L_Sₐ` is invertible exactly when `ζ' = S ζ` has no nonzero continuous antiperiodic solution
-  (`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff`), that is,
-  exactly when `det (1 + P) ≠ 0`
-  (`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_one_add_ne_zero`,
-  from `TauCeti.CircleSobolev.isInvertible_loopOperator_iff_det_ne_zero` applied to `Sₐ`), and
-  equivalently when `det (-1 - P) ≠ 0`
-  (`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_ne_zero`).
+* the propagator of $`S_a` is $`\Psi_a(t) = u(t)^{-1} \Psi(t)`, so the return map of $`S_a` is $`-P`
+  ({forward}`TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_apply`,
+  {forward}`TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_period`). Statements about
+  the periodic operator $`L_{S_a}` phrased through $`1 - \Psi_a(T)` are therefore statements about
+  $`1 + P`;
+* the kernel of $`L_{S_a}` consists of the $`\eta \in H^1` whose continuous representative,
+  multiplied by $`u`, solves $`\zeta' = S \zeta`
+  ({forward}`TauCeti.CircleSobolev.loopOperator_antiperiodicGaugeLoop_eq_zero_iff`);
+* $`L_{S_a}` is invertible exactly when $`\zeta' = S \zeta` has no nonzero continuous antiperiodic
+  solution ({forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff`),
+  that is, exactly when $`\det (1 + P) \ne 0`
+  ({forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_one_add_ne_zero`,
+  from {name}`TauCeti.CircleSobolev.isInvertible_loopOperator_iff_det_ne_zero` applied to $`S_a`),
+  and equivalently when $`\det (-1 - P) \ne 0`
+  ({forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_ne_zero`).
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.antiperiodicGaugeLoop T S`: the periodic loop `Sₐ`.
+* {forward}`TauCeti.CircleSobolev.antiperiodicGaugeLoop` applied to $`T` and $`S`: the periodic loop
+  $`S_a`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.antiperiodicGaugeLoop_apply_coe`: the formula for `Sₐ(t)`.
-* `TauCeti.CircleSobolev.antiperiodicGaugeLoop_zero`: for `S = 0`, `Sₐ` is the constant loop
-  `-(π i / T)`.
-* `TauCeti.CircleSobolev.lipschitzWith_antiperiodicGaugeLoop`,
-  `TauCeti.CircleSobolev.continuous_antiperiodicGaugeLoop`: `Sₐ` depends `1`-Lipschitz on `S`.
-* `TauCeti.CircleSobolev.im_inner_antiperiodicGaugeLoop_add_eq_zero`: `Sₐ` is infinitesimally
-  symplectic for `Im ⟪·, ·⟫` when `S` is.
-* `TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_add_iff`,
-  `TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_iff`: `η' = Sₐ η + f` exactly when
-  `(u η)' = S (u η) + u f`, and its homogeneous case `f = 0`.
-* `TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_apply`,
-  `TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_period`: `Ψₐ(t) = u(t)⁻¹ Ψ(t)` and
-  `Ψₐ(T) = -Ψ(T)`, and `TauCeti.CircleSobolev.one_sub_dysonSeriesLeft_antiperiodicGaugeLoop_period`:
-  `1 - Ψₐ(T) = 1 + Ψ(T)`.
-* `TauCeti.CircleSobolev.loopOperator_antiperiodicGaugeLoop_eq_zero_iff`: the kernel of `L_Sₐ`.
-* `TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff`,
-  `TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_ne_zero`,
-  `TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_one_add_ne_zero`:
+* {forward}`TauCeti.CircleSobolev.antiperiodicGaugeLoop_apply_coe`: the formula for $`S_a(t)`.
+* {forward}`TauCeti.CircleSobolev.antiperiodicGaugeLoop_zero`: for $`S = 0`, $`S_a` is the constant
+  loop $`-(\pi i / T)`.
+* {forward}`TauCeti.CircleSobolev.lipschitzWith_antiperiodicGaugeLoop`,
+  {forward}`TauCeti.CircleSobolev.continuous_antiperiodicGaugeLoop`: $`S_a` depends $`1`-Lipschitz
+  on $`S`.
+* {forward}`TauCeti.CircleSobolev.im_inner_antiperiodicGaugeLoop_add_eq_zero`: $`S_a` is
+  infinitesimally symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle` when $`S` is.
+* {forward}`TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_add_iff`,
+  {forward}`TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_iff`: $`\eta' = S_a \eta + f`
+  exactly when $`(u \eta)' = S (u \eta) + u f`, and its homogeneous case $`f = 0`.
+* {forward}`TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_apply`,
+  {forward}`TauCeti.CircleSobolev.dysonSeriesLeft_antiperiodicGaugeLoop_period`:
+  $`\Psi_a(t) = u(t)^{-1} \Psi(t)` and $`\Psi_a(T) = -\Psi(T)`, and
+  {forward}`TauCeti.CircleSobolev.one_sub_dysonSeriesLeft_antiperiodicGaugeLoop_period`:
+  $`1 - \Psi_a(T) = 1 + \Psi(T)`.
+* {forward}`TauCeti.CircleSobolev.loopOperator_antiperiodicGaugeLoop_eq_zero_iff`: the kernel of
+  $`L_{S_a}`.
+* {forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff`,
+  {forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_ne_zero`,
+  {forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_one_add_ne_zero`:
   the Fredholm alternative for the antiperiodic operator.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (the operators of an orbit torus twisted by its sign characters).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2 (the operator `J₀ ∂_t + S` on `W^{1,2}(S¹)`).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2 (the operator $`J_0 \partial_t + S` on $`W^{1,2}(S^1)`).
 -/
 
 public section
@@ -105,7 +116,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (T : ℝ)
 
-/-! ### The phase `u(t) = exp (π i t / T)` -/
+/-! ### The phase $`u(t) = \exp(\pi(i, t) / T)` -/
 
 private theorem phase_zero : cexp (↑(π / T * 0) * I) = 1 := by simp
 
@@ -117,9 +128,10 @@ private theorem hasDerivAt_phase (t : ℝ) :
 private theorem continuous_phase : Continuous fun t : ℝ ↦ cexp (↑(π / T * t) * I) := by
   fun_prop
 
-/-! ### The periodic loop `Sₐ` -/
+/-! ### The periodic loop $`S_a` -/
 
-/-- The loop `t ↦ u(t)⁻¹ S(t) (u(t) ·) - (π i / T)` on `ℝ`, with `u(t) = exp (π i t / T)`. -/
+/-- The loop $`t \mapsto u(t)^{-1} S(t) (u(t) \cdot) - (\pi i / T)` on $`\mathbb{R}`, with
+$`u(t) = \exp(\pi(i, t) / T)`. -/
 private def gaugeFun (S : C(AddCircle T, E →L[ℝ] E)) (t : ℝ) : E →L[ℝ] E :=
   (cexp (↑(π / T * t) * I))⁻¹ •
       (S t).comp (cexp (↑(π / T * t) * I) • ContinuousLinearMap.id ℝ E) -
@@ -149,28 +161,28 @@ private theorem phase_add_period (t : ℝ) :
 private theorem phase_period : cexp (↑(π / T * T) * I) = -1 := by
   simpa [phase_zero] using phase_add_period T 0
 
-/-- `Sₐ` is periodic: replacing `u` by `-u` does not change the conjugation by `u`, because `S` is
-real-linear. -/
+/-- $`S_a` is periodic: replacing $`u` by $`-u` does not change the conjugation by $`u`, because
+{lean}`S` is real-linear. -/
 private theorem periodic_gaugeFun (S : C(AddCircle T, E →L[ℝ] E)) :
     Function.Periodic (gaugeFun T S) T := fun t ↦ by
   ext v
   simp only [gaugeFun_apply, phase_add_period, AddCircle.coe_add_period]
   simp
 
-/-- **The antiperiodic operator in the periodic gauge.** For a continuous loop `S` of real-linear
-maps of a complex space `E`, the `T`-periodic loop
+/-- *The antiperiodic operator in the periodic gauge.* For a continuous loop {lean}`S` of
+real-linear maps of a complex space {lean}`E`, the {lean}`T`-periodic loop
 
-`Sₐ(t) v = u(t)⁻¹ S(t) (u(t) v) - (π i / T) v`,  `u(t) = exp (π i t / T)`.
+$`S_a(t) v = u(t)^{-1} S(t) (u(t) v) - (\pi i / T) v`,  $`u(t) = \exp(\pi(i, t) / T)`.
 
-Multiplication by `u` identifies `T`-periodic loops `η` with `T`-antiperiodic loops `u η`, and
-`(u η)' - S (u η) = u (η' - Sₐ η)`
-(`TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_add_iff`),
-so the periodic operator `loopOperator T (antiperiodicGaugeLoop T S)` realizes `ζ ↦ ζ' - S ζ` on
-antiperiodic loops. -/
+Multiplication by $`u` identifies {lean}`T`-periodic loops $`\eta` with {lean}`T`-antiperiodic loops
+$`u \eta`, and $`(u \eta)' - S (u \eta) = u (\eta' - S_a \eta)`
+({forward}`TauCeti.CircleSobolev.hasDerivAt_antiperiodicGaugeLoop_add_iff`), so the periodic
+operator $`\operatorname{loopOperator}(T, \operatorname{antiperiodicGaugeLoop}(T, S))` realizes
+$`\zeta \mapsto \zeta' - S \zeta` on antiperiodic loops. -/
 def antiperiodicGaugeLoop (S : C(AddCircle T, E →L[ℝ] E)) : C(AddCircle T, E →L[ℝ] E) :=
   ⟨(periodic_gaugeFun T S).lift, continuous_coinduced_dom.2 (continuous_gaugeFun T S)⟩
 
-/-- The value of `Sₐ` at a real time `t`. -/
+/-- The value of $`S_a` at a real time {lean}`t`. -/
 @[simp]
 theorem antiperiodicGaugeLoop_apply_coe (S : C(AddCircle T, E →L[ℝ] E)) (t : ℝ) (v : E) :
     antiperiodicGaugeLoop T S t v =
@@ -178,8 +190,9 @@ theorem antiperiodicGaugeLoop_apply_coe (S : C(AddCircle T, E →L[ℝ] E)) (t :
         (↑(π / T) * I) • v := by
   rw [← gaugeFun_apply, antiperiodicGaugeLoop, ContinuousMap.coe_mk, Function.Periodic.lift_coe]
 
-/-- **The reference loop.** For the zero loop, `Sₐ` is the constant loop `-(π i / T)`, so the
-antiperiodic realization of `ζ ↦ ζ'` is the complex-linear operator `η ↦ η' + (π i / T) η`. -/
+/-- *The reference loop.* For the zero loop, $`S_a` is the constant loop $`-(\pi i / T)`, so the
+antiperiodic realization of $`\zeta \mapsto \zeta'` is the complex-linear operator
+$`\eta \mapsto \eta' + (\pi i / T) \eta`. -/
 @[simp]
 theorem antiperiodicGaugeLoop_zero :
     antiperiodicGaugeLoop T (0 : C(AddCircle T, E →L[ℝ] E)) =
@@ -188,8 +201,8 @@ theorem antiperiodicGaugeLoop_zero :
   induction t using QuotientAddGroup.induction_on with
   | H t => simp [neg_smul, sub_eq_add_neg]
 
-/-- **Dependence on the loop.** The passage `S ↦ Sₐ` is `1`-Lipschitz for the uniform norm:
-`Sₐ(t) - S'ₐ(t)` is the conjugate of `S(t) - S'(t)` by the unit phase `u(t)`. -/
+/-- *Dependence on the loop.* The passage $`S \mapsto S_a` is $`1`-Lipschitz for the uniform norm:
+$`S_a(t) - S'_a(t)` is the conjugate of $`S(t) - S'(t)` by the unit phase $`u(t)`. -/
 theorem lipschitzWith_antiperiodicGaugeLoop :
     LipschitzWith 1 (antiperiodicGaugeLoop (E := E) T) := by
   refine LipschitzWith.of_dist_le_mul fun S S' ↦ ?_
@@ -211,12 +224,12 @@ theorem lipschitzWith_antiperiodicGaugeLoop :
         rw [norm_smul, hu, one_mul, ← dist_eq_norm]
         exact mul_le_mul_of_nonneg_right (ContinuousMap.dist_apply_le_dist _) (norm_nonneg v)
 
-/-- The loop `Sₐ` depends continuously on `S`, for the uniform norm. -/
+/-- The loop $`S_a` depends continuously on $`S`, for the uniform norm. -/
 @[fun_prop]
 theorem continuous_antiperiodicGaugeLoop : Continuous (antiperiodicGaugeLoop (E := E) T) :=
   (lipschitzWith_antiperiodicGaugeLoop T).continuous
 
-/-- The periodic gauge `Sₐ` of a loop of complex-linear maps is a loop of complex-linear maps. -/
+/-- The periodic gauge $`S_a` of a loop of complex-linear maps is a loop of complex-linear maps. -/
 theorem antiperiodicGaugeLoop_apply_I_smul {S : C(AddCircle T, E →L[ℝ] E)}
     (hS : ∀ t v, S t (I • v) = I • S t v) (t : AddCircle T) (v : E) :
     antiperiodicGaugeLoop T S t (I • v) = I • antiperiodicGaugeLoop T S t v := by
@@ -227,8 +240,9 @@ theorem antiperiodicGaugeLoop_apply_I_smul {S : C(AddCircle T, E →L[ℝ] E)}
 
 /-! ### Solutions -/
 
-/-- **The gauge identity.** With `u(t) = exp (π i t / T)`, a map `η : ℝ → E` satisfies
-`η' = Sₐ η + f` at `x` exactly when `u η` satisfies `(u η)' = S (u η) + u f` at `x`. -/
+/-- *The gauge identity.* With $`u(t) = \exp(\pi(i, t) / T)`, a map $`\eta : \mathbb{R} \to E`
+satisfies $`\eta' = S_a \eta + f` at {lean}`x` exactly when $`u \eta` satisfies
+$`(u \eta)' = S (u \eta) + u f` at {lean}`x`. -/
 theorem hasDerivAt_antiperiodicGaugeLoop_add_iff (S : C(AddCircle T, E →L[ℝ] E)) {η : ℝ → E}
     {f : E} {x : ℝ} :
     HasDerivAt η (antiperiodicGaugeLoop T S x (η x) + f) x ↔
@@ -238,8 +252,9 @@ theorem hasDerivAt_antiperiodicGaugeLoop_add_iff (S : C(AddCircle T, E →L[ℝ]
     ← (hasDerivAt_phase T x).hasDerivAt_iff_hasDerivAt_smul (exp_ne_zero _), smul_add,
     inv_smul_smul₀ (exp_ne_zero _), add_sub_right_comm]
 
-/-- **The homogeneous gauge identity.** With `u(t) = exp (π i t / T)`, a map `η : ℝ → E`
-satisfies `η' = Sₐ η` at `x` exactly when `u η` satisfies `(u η)' = S (u η)` at `x`. -/
+/-- *The homogeneous gauge identity.* With $`u(t) = \exp(\pi(i, t) / T)`, a map
+$`\eta : \mathbb{R} \to E` satisfies $`\eta' = S_a \eta` at {lean}`x` exactly when $`u \eta`
+satisfies $`(u \eta)' = S (u \eta)` at {lean}`x`. -/
 theorem hasDerivAt_antiperiodicGaugeLoop_iff (S : C(AddCircle T, E →L[ℝ] E)) {η : ℝ → E}
     {x : ℝ} :
     HasDerivAt η (antiperiodicGaugeLoop T S x (η x)) x ↔
@@ -250,8 +265,8 @@ theorem hasDerivAt_antiperiodicGaugeLoop_iff (S : C(AddCircle T, E →L[ℝ] E))
 
 variable [FiniteDimensional ℂ E]
 
-/-- **The propagator of `Sₐ`.** With `Ψ` and `Ψₐ` the propagators of `ζ' = S ζ` and
-`η' = Sₐ η`, `Ψₐ(t) = u(t)⁻¹ Ψ(t)` for `u(t) = exp (π i t / T)`. -/
+/-- *The propagator of $`S_a`.* With $`\Psi` and $`\Psi_a` the propagators of $`\zeta' = S \zeta`
+and $`\eta' = S_a \eta`, $`\Psi_a(t) = u(t)^{-1} \Psi(t)` for $`u(t) = \exp(\pi(i, t) / T)`. -/
 theorem dysonSeriesLeft_antiperiodicGaugeLoop_apply (S : C(AddCircle T, E →L[ℝ] E)) (t : ℝ)
     (v : E) :
     dysonSeriesLeft (fun t : ℝ ↦ antiperiodicGaugeLoop T S t) t v =
@@ -266,8 +281,8 @@ theorem dysonSeriesLeft_antiperiodicGaugeLoop_apply (S : C(AddCircle T, E →L[�
   rw [hw0] at h
   exact h.symm
 
-/-- **The return map of `Sₐ` is `-P`.** The propagator of `Sₐ` over one period is the negative of
-the return map `P = Ψ(T)` of `ζ' = S ζ`, so `1 - Ψₐ(T) = 1 + P`. -/
+/-- *The return map of $`S_a` is $`-P`.* The propagator of $`S_a` over one period is the negative of
+the return map $`P = \Psi(T)` of $`\zeta' = S \zeta`, so $`1 - \Psi_a(T) = 1 + P`. -/
 theorem dysonSeriesLeft_antiperiodicGaugeLoop_period (S : C(AddCircle T, E →L[ℝ] E)) :
     dysonSeriesLeft (fun t : ℝ ↦ antiperiodicGaugeLoop T S t) T =
       -dysonSeriesLeft (fun t : ℝ ↦ S t) T := by
@@ -275,8 +290,8 @@ theorem dysonSeriesLeft_antiperiodicGaugeLoop_period (S : C(AddCircle T, E →L[
   rw [dysonSeriesLeft_antiperiodicGaugeLoop_apply, phase_period]
   simp
 
-/-- **The endomorphism of the return map.** Since the return map of `Sₐ` is `-P`, the endomorphism
-`1 - Ψₐ(T)` of `E` is `1 + P`. -/
+/-- *The endomorphism of the return map.* Since the return map of $`S_a` is $`-P`, the endomorphism
+$`1 - \Psi_a(T)` of {lean}`E` is $`1 + P`. -/
 theorem one_sub_dysonSeriesLeft_antiperiodicGaugeLoop_period (S : C(AddCircle T, E →L[ℝ] E)) :
     (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ antiperiodicGaugeLoop T S t) T) : E →ₗ[ℝ] E)) =
       1 + (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E) := by
@@ -285,9 +300,9 @@ theorem one_sub_dysonSeriesLeft_antiperiodicGaugeLoop_period (S : C(AddCircle T,
 
 /-! ### The Sobolev realization -/
 
-/-- **The kernel of the antiperiodic operator.** An element `a ∈ H¹(E)` lies in the kernel of
-`η ↦ η' - Sₐ η` exactly when its continuous representative `η`, multiplied by
-`u(t) = exp (π i t / T)`, solves `ζ' = S ζ`. -/
+/-- *The kernel of the antiperiodic operator.* An element $`a \in H^1(E)` lies in the kernel of
+$`\eta \mapsto \eta' - S_a \eta` exactly when its continuous representative $`\eta`, multiplied by
+$`u(t) = \exp(\pi(i, t) / T)`, solves $`\zeta' = S \zeta`. -/
 theorem loopOperator_antiperiodicGaugeLoop_eq_zero_iff (S : C(AddCircle T, E →L[ℝ] E))
     (a : CircleSobolev 1 E) :
     loopOperator T (antiperiodicGaugeLoop T S) a = 0 ↔ ∀ x : ℝ,
@@ -296,9 +311,9 @@ theorem loopOperator_antiperiodicGaugeLoop_eq_zero_iff (S : C(AddCircle T, E →
   rw [loopOperator_eq_zero_iff]
   exact forall_congr' fun x ↦ hasDerivAt_antiperiodicGaugeLoop_iff T S
 
-/-- **Invertibility of the antiperiodic operator.** The realization `L_Sₐ : H¹(E) → H⁰(E)` of
-`ζ ↦ ζ' - S ζ` on antiperiodic loops is invertible exactly when `ζ' = S ζ` has no nonzero
-continuous `T`-antiperiodic solution. -/
+/-- *Invertibility of the antiperiodic operator.* The realization $`L_{S_a} : H^1(E) \to H^0(E)` of
+$`\zeta \mapsto \zeta' - S \zeta` on antiperiodic loops is invertible exactly when
+$`\zeta' = S \zeta` has no nonzero continuous {lean}`T`-antiperiodic solution. -/
 theorem isInvertible_loopOperator_antiperiodicGaugeLoop_iff (S : C(AddCircle T, E →L[ℝ] E)) :
     (loopOperator T (antiperiodicGaugeLoop T S)).IsInvertible ↔
       ∀ ζ : ℝ → E, Continuous ζ → Function.Antiperiodic ζ T →
@@ -336,10 +351,10 @@ theorem isInvertible_loopOperator_antiperiodicGaugeLoop_iff (S : C(AddCircle T, 
       simp only [Pi.zero_apply, smul_eq_zero, exp_ne_zero, false_or] at ht
       exact ht
 
-/-- **The Fredholm alternative for the antiperiodic operator.** The realization
-`L_Sₐ : H¹(E) → H⁰(E)` of `ζ ↦ ζ' - S ζ` on antiperiodic loops is invertible exactly when
-`det (1 + P) ≠ 0`, where `P = Ψ(T)` is the return map of `ζ' = S ζ`: the return map of `Sₐ` is
-`-P`. -/
+/-- *The Fredholm alternative for the antiperiodic operator.* The realization
+$`L_{S_a} : H^1(E) \to H^0(E)` of $`\zeta \mapsto \zeta' - S \zeta` on antiperiodic loops is
+invertible exactly when $`\det (1 + P) \ne 0`, where $`P = \Psi(T)` is the return map of
+$`\zeta' = S \zeta`: the return map of $`S_a` is $`-P`. -/
 theorem isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_one_add_ne_zero
     (S : C(AddCircle T, E →L[ℝ] E)) :
     (loopOperator T (antiperiodicGaugeLoop T S)).IsInvertible ↔
@@ -347,10 +362,11 @@ theorem isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_one_add_ne_zero
   rw [isInvertible_loopOperator_iff_det_ne_zero,
     one_sub_dysonSeriesLeft_antiperiodicGaugeLoop_period]
 
-/-- **The Fredholm alternative in the form `det (-1 - P)`.** The realization
-`L_Sₐ : H¹(E) → H⁰(E)` of `ζ ↦ ζ' - S ζ` on antiperiodic loops is invertible exactly when
-`det (-1 - P) ≠ 0`, where `P = Ψ(T)` is the return map of `ζ' = S ζ`. Since `E` is a complex
-space, its real dimension is even, so `det (-1 - P) = det (1 + P)`. -/
+/-- *The Fredholm alternative in the form $`\det (-1 - P)`.* The realization
+$`L_{S_a} : H^1(E) \to H^0(E)` of $`\zeta \mapsto \zeta' - S \zeta` on antiperiodic loops is
+invertible exactly when $`\det (-1 - P) \ne 0`, where $`P = \Psi(T)` is the return map of
+$`\zeta' = S \zeta`. Since {lean}`E` is a complex space, its real dimension is even, so
+$`\det (-1 - P) = \det (1 + P)`. -/
 theorem isInvertible_loopOperator_antiperiodicGaugeLoop_iff_det_ne_zero
     (S : C(AddCircle T, E →L[ℝ] E)) :
     (loopOperator T (antiperiodicGaugeLoop T S)).IsInvertible ↔
@@ -363,9 +379,11 @@ section Inner
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **`Sₐ` is infinitesimally symplectic with `S`.** If every `S(t)` is infinitesimally symplectic
-for `Im ⟪·, ·⟫`, so is every `Sₐ(t)`: conjugation by the unit phase `u(t)` preserves
-`Im ⟪·, ·⟫`, and multiplication by the imaginary scalar `π i / T` is infinitesimally symplectic. -/
+/-- *$`S_a` is infinitesimally symplectic with {lean}`S`.* If every $`S(t)` is infinitesimally
+symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle`, so is every $`S_a(t)`: conjugation
+by the unit phase $`u(t)` preserves $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and
+multiplication by the imaginary scalar $`\pi i / T` is infinitesimally symplectic.
+-/
 theorem im_inner_antiperiodicGaugeLoop_add_eq_zero {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) (t : AddCircle T)
     (v w : F) :

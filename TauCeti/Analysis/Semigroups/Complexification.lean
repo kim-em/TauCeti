@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Normed.Module.Complexification
 public import TauCeti.Analysis.Semigroups.Generator.ComplexLinear
 public import TauCeti.Analysis.Semigroups.GrowthBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of strongly continuous semigroups
@@ -23,22 +26,24 @@ transported back to real Banach spaces without weakening Hille--Yosida estimates
 
 ## Main declarations
 
-* `StronglyContinuousSemigroup.complexify`: the componentwise complexification of a real
-  strongly continuous semigroup.
-* `StronglyContinuousSemigroup.isComplexLinear_complexify`: the complexified semigroup is
-  complex linear.
-* `StronglyContinuousSemigroup.hasGrowthBound_complexify_iff`: complexification preserves a
-  growth bound with exactly the same constants.
-* `StronglyContinuousSemigroup.mem_complexify_domain_iff`: the generator domain is described
-  componentwise.
-* `StronglyContinuousSemigroup.complexify_generator_apply`: the generator acts componentwise.
-* `StronglyContinuousSemigroup.mem_complexify_generator_graph_iff`: the generator graph is the
-  componentwise complexification of the original graph.
-* `ContractionSemigroup.complexify`: complexification of a contraction semigroup.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexify)}`StronglyContinuousSemigroup.complexify`:
+  the componentwise complexification of a real strongly continuous semigroup.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.isComplexLinear_complexify)}`StronglyContinuousSemigroup.isComplexLinear_complexify`:
+  the complexified semigroup is complex linear.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.hasGrowthBound_complexify_iff)}`StronglyContinuousSemigroup.hasGrowthBound_complexify_iff`:
+  complexification preserves a growth bound with exactly the same constants.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.mem_complexify_domain_iff)}`StronglyContinuousSemigroup.mem_complexify_domain_iff`:
+  the generator domain is described componentwise.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexify_generator_apply)}`StronglyContinuousSemigroup.complexify_generator_apply`:
+  the generator acts componentwise.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.mem_complexify_generator_graph_iff)}`StronglyContinuousSemigroup.mem_complexify_generator_graph_iff`:
+  the generator graph is the componentwise complexification of the original graph.
+* {forward (full := TauCeti.Semigroups.ContractionSemigroup.complexify)}`ContractionSemigroup.complexify`:
+  complexification of a contraction semigroup.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section II.2.1.
 -/
 
@@ -58,7 +63,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 namespace StronglyContinuousSemigroup
 
 /-- The componentwise complexification of a strongly continuous semigroup on a real Banach
-space.  At time `t`, its complex-linear operator is the complexification of `S t`. -/
+space.  At time $`t`, its complex-linear operator is the complexification of $`S(t)`. -/
 def complexify (S : StronglyContinuousSemigroup X) :
     StronglyContinuousSemigroup (TauCeti.Complexification X) where
   toFun t := (S t).complexify.restrictScalars ℝ
@@ -243,8 +248,8 @@ theorem complexify_generator_apply_im (S : StronglyContinuousSemigroup X)
         exact ((S.mem_complexify_domain_iff z).mp hz).2⟩ := by
   rw [S.complexify_generator_apply hz]
 
-/-- The graph of the generator of the complexified semigroup is obtained by complexifying the
-graph of the original generator componentwise. Thus `Aℂ (x + i y) = A x + i A y`, with the
+/-- The graph of the generator of the complexified semigroup is obtained by complexifying the graph
+of the original generator componentwise. Thus $`A_{\mathbb{C}}(x + i y) = A(x) + i A(y)`, with the
 domain condition on both components included in the statement. -/
 theorem mem_complexify_generator_graph_iff (S : StronglyContinuousSemigroup X)
     (z w : TauCeti.Complexification X) :
@@ -290,7 +295,7 @@ theorem mem_complexify_generator_graph_iff (S : StronglyContinuousSemigroup X)
 
 /-- The graph of the complex-linear generator is the componentwise complexification of the
 original real generator graph. This is the complex-linear form of
-`mem_complexify_generator_graph_iff`. -/
+{name}`mem_complexify_generator_graph_iff`. -/
 theorem mem_complexify_complexGenerator_graph_iff (S : StronglyContinuousSemigroup X)
     (z w : TauCeti.Complexification X) :
     (z, w) ∈ (S.complexify.complexGenerator S.isComplexLinear_complexify).graph ↔

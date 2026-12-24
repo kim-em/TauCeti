@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Analysis.Sobolev.Circle.LinearODE.Basic
 import TauCeti.Analysis.Normed.Operator.CompactFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform inverses for compact families of periodic differential operators
 
-For continuous families of real-linear coefficient loops `S p` and `J p`, invertibility of
-`ζ ↦ ζ' - S p ζ` on a compact parameter set persists for `S p - δ • J p`, on a common closed
-interval of weights about zero. The inverses are uniformly bounded from `H⁰` to `H¹`.
-The period can be any positive real number. These are estimates for periodic loop operators;
-they do not assert invertibility of a differential operator on an entire cylinder.
+For continuous families of real-linear coefficient loops $`S p` and $`J p`, invertibility of
+$`\zeta \mapsto \zeta' - S p \zeta` on a compact parameter set persists for
+$`S p - \delta \cdot J p`, on a common closed interval of weights about zero. The inverses are
+uniformly bounded from $`H^0` to $`H^1`. The period can be any positive real number. These are
+estimates for periodic loop operators; they do not assert invertibility of a differential operator
+on an entire cylinder.
 
-The weighted coefficient `S - δ J` is the end-operator perturbation occurring in Floer theory.
-The Sobolev realization is the existing `CircleSobolev.loopOperator`; the uniformity follows
-from operator-norm continuity and compactness.
+The weighted coefficient $`S - \delta J` is the end-operator perturbation occurring in Floer theory.
+The Sobolev realization is the existing
+{name (full := TauCeti.CircleSobolev.loopOperator)}`CircleSobolev.loopOperator`; the uniformity
+follows from operator-norm continuity and compactness.
 
-The file also records the parameter derivative of `ζ ↦ ζ' - S ν ζ` along a family of loops that
-is differentiable in the uniform norm (`TauCeti.CircleSobolev.hasDerivAt_loopOperator`): it is
-minus multiplication by the derivative of the loops.
+The file also records the parameter derivative of $`\zeta \mapsto \zeta' - S \nu \zeta` along a
+family of loops that is differentiable in the uniform norm
+({forward}`TauCeti.CircleSobolev.hasDerivAt_loopOperator`): it is minus multiplication by the
+derivative of the loops.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, for the periodic asymptotic operator at a nondegenerate orbit.
 -/
 
@@ -41,9 +47,10 @@ variable {P E : Type*} [TopologicalSpace P]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   (T : ℝ) [Fact (0 < T)]
 
-/-- On a compact parameter set where the unweighted periodic operators are invertible,
-all sufficiently small positive or negative weights have uniformly bounded inverses
-`H⁰(E) →L[ℝ] H¹(E)`. No positivity or complex-linearity assumption on `J` is needed. -/
+/-- On a compact parameter set where the unweighted periodic operators are invertible, all
+sufficiently small positive or negative weights have uniformly bounded inverses (continuous
+$`\mathbb{R}`-linear maps from $`H^0(E)` to $`H^1(E)`). No positivity or complex-linearity
+assumption on {lean}`J` is needed. -/
 theorem exists_pos_isInvertible_loopOperator_sub_smul_norm_inverse_le
     {K : Set P} (hK : IsCompact K)
     (S J : P → C(AddCircle T, E →L[ℝ] E)) (hS : ContinuousOn S K) (hJ : ContinuousOn J K)
@@ -55,9 +62,10 @@ theorem exists_pos_isInvertible_loopOperator_sub_smul_norm_inverse_le
   exact hK.exists_pos_isInvertible_map_sub_smul_norm_inverse_le (continuous_loopOperator T)
     S J hS hJ hinv
 
-/-- **The parameter derivative of the loop operators.** If a family of loops `S` has the
-derivative `S'` at `μ` in the uniform norm on loops, then the operators `L_{S ν} ζ = ζ' - S ν ζ`
-from `H¹(E)` to `H⁰(E)` have the derivative at `μ` minus multiplication by the loop `S'`. -/
+/-- *The parameter derivative of the loop operators.* If a family of loops {lean}`S` has the
+derivative {lean}`S'` at {lean}`μ` in the uniform norm on loops, then the operators
+$`L_{S \nu} \zeta = \zeta' - S \nu \zeta` from $`H^1(E)` to $`H^0(E)` have the derivative at
+{lean}`μ` minus multiplication by the loop {lean}`S'`. -/
 theorem hasDerivAt_loopOperator {S : ℝ → C(AddCircle T, E →L[ℝ] E)} {S' : C(AddCircle T, E →L[ℝ] E)}
     {μ : ℝ} (h : HasDerivAt S S' μ) :
     HasDerivAt (fun ν ↦ loopOperator T (S ν)) (-mulLoop T (by norm_num) S') μ := by

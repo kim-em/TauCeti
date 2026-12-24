@@ -14,45 +14,49 @@ import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Commutator
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Endpoint
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Product
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kato–Ponce commutator estimate
 
-Let `E` be a finite-dimensional real inner product space, `H` a complex Hilbert space and `s > 0`.
-The commutator of the Bessel potential `J^s` with multiplication by a function `f` satisfies
+Let $`E` be a finite-dimensional real inner product space, $`H` a complex Hilbert space and
+$`s > 0`. The commutator of the Bessel potential $`J^s` with multiplication by a function $`f`
+satisfies
 
-`‖J^s (f g) - f J^s g‖₂ ≤ C (‖∇f‖_∞ ‖J^{s-1} g‖₂ + ‖J^s f‖₂ ‖g‖_∞)`
+$`\|J^s (f g) - f J^s g\|_2 \le C (\|\nabla f\|_{\infty} \|J^{s-1} g\|_2 + \|J^s f\|_2 \|g\|_{\infty})`
 
-for bounded `f : E → ℂ` and `g : E → H`, with `C` depending only on `E`, `H` and `s`
-(`TemperedDistribution.exists_besselPotential_smul_eq_and_norm_sub_smul_le`). The quantity
-`‖∇f‖_∞` enters as a Lipschitz constant of `f`. On the right-hand side no more than `s` derivatives
-fall on `f`, and no more than `s - 1` on `g`. This is the estimate that closes the energy estimates
-in `H^s` for transport-type equations such as the incompressible Euler equations. The transport term
-`(u · ∇) v = ∑ᵢ uᵢ ∂ᵢ v` is treated one summand at a time: `f` is a component `uᵢ` of the velocity,
-`g` is the partial derivative `∂ᵢ v` of the transported quantity, and the estimates are summed over
-`i`.
+for bounded $`f : E \to \mathbb{C}` and $`g : E \to H`, with $`C` depending only on $`E`, $`H` and
+$`s` ({forward}`TemperedDistribution.exists_besselPotential_smul_eq_and_norm_sub_smul_le`). The
+quantity $`\|\nabla f\|_{\infty}` enters as a Lipschitz constant of $`f`. On the right-hand side no
+more than $`s` derivatives fall on $`f`, and no more than $`s - 1` on $`g`. This is the estimate
+that closes the energy estimates in $`H^s` for transport-type equations such as the incompressible
+Euler equations. The transport term $`(u \cdot \nabla) v = \sum_i u_i \partial_i v` is treated one
+summand at a time: $`f` is a component $`u_i` of the velocity, $`g` is the partial derivative
+$`\partial_i v` of the transported quantity, and the estimates are summed over $`i`.
 
 ## The proof
 
-Both `f g` and `f J^s g` are decomposed into paraproducts and a resonant part. With `T_f g` the
-paraproduct with `f` at low frequency, the difference `J^s (f g) - f J^s g` is the sum of
+Both $`f g` and $`f J^s g` are decomposed into paraproducts and a resonant part. With $`T_f g` the
+paraproduct with $`f` at low frequency, the difference $`J^s (f g) - f J^s g` is the sum of
 
-* the commutator `J^s T_f g - T_f J^s g`, bounded in `L²` by the Lipschitz constant of `f` times
-  `‖J^{s-1} g‖₂`
-  (`TauCeti.BesovSpace.exists_toDistr_eq_besselPotential_paraproductLpCLM_sub_and_norm_le`);
-* `J^s` applied to `T_g f` and to the resonant part of `f g`. Since `s > 0`, both lie in
-  `B^s_{2,2} = H^s`, with norm `O(‖J^s f‖₂ ‖g‖_∞)`;
-* minus the paraproduct with `J^s g` at low frequency. It is `O(‖J^s f‖₂ ‖g‖_∞)`, since `J^s g` lies
-  in `B^{-s}_{∞,∞}` with norm `O(‖g‖_∞)` and `-s < 0`;
-* minus the resonant part of `f J^s g`, whose factors have regularities `s` and `-s`. This is the
-  endpoint estimate `TauCeti.BesovSpace.exists_norm_sum_block_smul_sum_block_le`, which uses that
-  `g` is bounded and not only that `J^s g ∈ B^{-s}_{∞,∞}`.
+* the commutator $`J^s T_f g - T_f J^s g`, bounded in $`L^2` by the Lipschitz constant of $`f` times
+  $`\|J^{s-1} g\|_2`
+  ({name}`TauCeti.BesovSpace.exists_toDistr_eq_besselPotential_paraproductLpCLM_sub_and_norm_le`);
+* $`J^s` applied to $`T_g f` and to the resonant part of $`f g`. Since $`s > 0`, both lie in
+  $`B^s_{2,2} = H^s`, with norm $`O(\|J^s f\|_2 \|g\|_{\infty})`;
+* minus the paraproduct with $`J^s g` at low frequency. It is $`O(\|J^s f\|_2 \|g\|_{\infty})`,
+  since $`J^s g` lies in $`B^{-s}_{\infty,\infty}` with norm $`O(\|g\|_{\infty})` and $`-s < 0`;
+* minus the resonant part of $`f J^s g`, whose factors have regularities $`s` and $`-s`. This is the
+  endpoint estimate {name}`TauCeti.BesovSpace.exists_norm_sum_block_smul_sum_block_le`, which uses
+  that $`g` is bounded and not only that $`J^s g \in B^{-s}_{\infty,\infty}`.
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
-* L. Grafakos and S. Oh, *The Kato–Ponce inequality*, Comm. Partial Differential Equations **39**
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
+* L. Grafakos and S. Oh, _The Kato–Ponce inequality_, Comm. Partial Differential Equations *39*
   (2014), 1128–1157.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Sections 2.8 and
@@ -70,10 +74,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TemperedDistribution
 
-/-- **Bony's decomposition of `f J^s g`.** For `s > 0`, let `u ∈ B^s_{2,2}` be the bounded function
-`f`, let `g` be bounded, and let `J^s g` be the `L²` function `w`, represented by `v₀` in a space
-`B^{β'}_{2,2}` and by `v` in a space `B^β_{∞,∞}` with `β < 0`. Then `f w` is the sum of the
-paraproducts `T_f w` and `T_w f` and of an `L²` function of norm at most `C ‖u‖ ‖g‖_∞`. -/
+/-- *Bony's decomposition of $`f J^s g`.* For $`s > 0`, let $`u \in B^s_{2,2}` be the bounded
+function $`f`, let $`g` be bounded, and let $`J^s g` be the $`L^2` function $`w`, represented by
+$`v_0` in a space $`B^{\beta'}_{2,2}` and by $`v` in a space $`B^{\beta}_{\infty,\infty}` with
+$`\beta < 0`. Then $`f w` is the sum of the paraproducts $`T_f w` and $`T_w f` and of an $`L^2`
+function of norm at most $`C \|u\| \|g\|_{\infty}`. -/
 private theorem exists_smul_eq_paraproduct_add_and_norm_le (φ : ContDiffBump (0 : E)) {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {β β' : ℝ} (hβ : β < 0) {u : BesovSpace ℂ φ s 2 2}
@@ -117,9 +122,10 @@ private theorem exists_smul_eq_paraproduct_add_and_norm_le (φ : ContDiffBump (0
     (hCR u v g (hv.trans hw.symm)) hlim
   exact ⟨r, by rw [← hr, add_sub_cancel], hrn⟩
 
-/-- For `s > 0`, let `u ∈ B^s_{2,2}` be the bounded function `f`, let `g` be bounded, and let
-`J^s g` be the `L²` function `w`, represented by `v₀` in a space `B^{β'}_{2,2}`. Then `f w` differs
-from the paraproduct `T_f w` by an `L²` function of norm at most `C ‖u‖ ‖g‖_∞`. -/
+/-- For $`s > 0`, let $`u \in B^s_{2,2}` be the bounded function $`f`, let $`g` be bounded, and let
+$`J^s g` be the $`L^2` function $`w`, represented by $`v_0` in a space $`B^{\beta'}_{2,2}`. Then
+$`f w` differs from the paraproduct $`T_f w` by an $`L^2` function of norm at most
+$`C \|u\| \|g\|_{\infty}`. -/
 private theorem exists_smul_eq_paraproductLpCLM_add_and_norm_le (φ : ContDiffBump (0 : E))
     {N : ℕ} (hN : φ.rOut < 2 ^ N * φ.rIn) {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {β' : ℝ} {u : BesovSpace ℂ φ s 2 2} {f : Lp ℂ ∞ (volume : Measure E)}
@@ -156,8 +162,9 @@ private theorem exists_smul_eq_paraproductLpCLM_add_and_norm_le (φ : ContDiffBu
           add_le_add (hrn'.trans (by gcongr)) hrn
       _ = (C₃ * (C₁ * (CJ * C₂)) + C₀) * ‖u‖ * ‖g‖ := by ring
 
-/-- For `s > 0`, let `u, v ∈ B^s_{2,2}` be the bounded functions `f` and `g`. Then `J^s (f g)`
-differs from `J^s T_f g` by an `L²` function of norm at most `C ‖u‖ ‖g‖_∞`. -/
+/-- For $`s > 0`, let $`u, v \in B^s_{2,2}` be the bounded functions $`f` and $`g`. Then
+$`J^s (f g)` differs from $`J^s T_f g` by an $`L^2` function of norm at most
+$`C \|u\| \|g\|_{\infty}`. -/
 private theorem exists_besselPotential_smul_eq_add_and_norm_le (φ : ContDiffBump (0 : E)) {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : BesovSpace ℂ φ s 2 2} {v : BesovSpace H φ s 2 2}
@@ -193,15 +200,15 @@ private theorem exists_besselPotential_smul_eq_add_and_norm_le (φ : ContDiffBum
   · calc C₃ * ‖y‖ ≤ C₃ * (C₁ * ‖u‖ * ‖g‖ + C₂ * ‖u‖ * (C₀ * ‖g‖)) := by gcongr
       _ = C₃ * (C₁ + C₂ * C₀) * ‖u‖ * ‖g‖ := by ring
 
-/-- **The Kato–Ponce commutator estimate.** Let `s > 0`. There is `C ≥ 0`, depending only on `E`,
-`H` and `s`, with the following property. Let `f` and `g` be bounded functions on `E`, `f` scalar
-and `g` with values in a complex Hilbert space `H`, whose Bessel potentials `J^s f = fs`,
-`J^s g = gs` and `J^{s-1} g = gs'` are `L²` functions, and let `f` be `K`-Lipschitz. Then
-`J^s (f g)` is an `L²` function, and
+/-- *The Kato–Ponce commutator estimate.* Let $`s > 0`. There is $`C \ge 0`, depending only on
+{lean}`E`, {lean}`H` and {lean}`s`, with the following property. Let $`f` and $`g` be bounded
+functions on {lean}`E`, $`f` scalar and $`g` with values in a complex Hilbert space {lean}`H`, whose
+Bessel potentials $`J^s f = fs`, $`J^s g = gs` and $`J^{s-1} g = gs'` are $`L^2` functions, and let
+$`f` be $`K`-Lipschitz. Then $`J^s (f g)` is an $`L^2` function, and
 
-`‖J^s (f g) - f J^s g‖₂ ≤ C (K ‖J^{s-1} g‖₂ + ‖J^s f‖₂ ‖g‖_∞)`.
+$`\|J^s (f g) - f J^s g\|_2 \le C (K \|J^{s-1} g\|_2 + \|J^s f\|_2 \|g\|_{\infty})`.
 
-The Lipschitz constant `K` plays the role of `‖∇f‖_∞`. -/
+The Lipschitz constant $`K` plays the role of $`\|\nabla f\|_{\infty}`. -/
 theorem exists_besselPotential_smul_eq_and_norm_sub_smul_le {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {f : Lp ℂ ∞ (volume : Measure E)} {g : Lp H ∞ (volume : Measure E)}
       {a : E → ℂ} {K : ℝ≥0} {fs : Lp ℂ 2 (volume : Measure E)}

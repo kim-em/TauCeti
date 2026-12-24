@@ -14,72 +14,81 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.SchurTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by Schwartz functions on the Bessel-potential spaces `H^s(ℝⁿ)`
+# Multiplication by Schwartz functions on the Bessel-potential spaces $`H^s(\mathbb{R}^n)`
 
-Let `E` be a finite-dimensional real inner product space and `F` a complex Hilbert space. For a
-scalar Schwartz function `φ` and every real `s`, multiplication by `φ` is a bounded operator on
-Mathlib's Bessel-potential space `H^s(E, F) = H^{s,2}(E, F)`, with
+Let $`E` be a finite-dimensional real inner product space and $`F` a complex Hilbert space. For a
+scalar Schwartz function $`\varphi` and every real $`s`, multiplication by $`\varphi` is a bounded
+operator on Mathlib's Bessel-potential space $`H^s(E, F) = H^{s,2}(E, F)`, with
 
-`‖φ u‖_{H^s} ≤ 2 ^ (|s| / 2) (∫ ⟨ζ⟩ ^ |s| ‖𝓕 φ ζ‖ dζ) ‖u‖_{H^s}`,
+$`\|\varphi u\|_{H^s} \le 2^{|s|/2} \left(\int \langle\zeta\rangle^{|s|} \|\mathcal{F} \varphi(\zeta)\| \, d\zeta\right) \|u\|_{H^s}`,
 
-where `⟨ζ⟩ = (1 + ‖ζ‖ ^ 2) ^ (1 / 2)` is the Japanese bracket and `𝓕` is Mathlib's Fourier
-transform. This includes the negative orders, where `u` is a genuine tempered distribution and
-`φ u` is Mathlib's `TemperedDistribution.smulLeftCLM`.
+where $`\langle\zeta\rangle = (1 + \|\zeta\|^2)^{1 / 2}` is the Japanese bracket and $`\mathcal{F}`
+is Mathlib's Fourier transform. This includes the negative orders, where $`u` is a genuine tempered
+distribution and $`\varphi u` is Mathlib's {name}`TemperedDistribution.smulLeftCLM`.
 
 ## The Fourier argument
 
-The `H^s` norm of `u` is the `L²` norm of `⟨ξ⟩ ^ s 𝓕 u`. For a Schwartz function `u`, the Fourier
-transform of `φ u` is the convolution `∫ 𝓕 φ ζ • 𝓕 u (ξ - ζ) dζ`
-(`SchwartzMap.fourier_smulLeftCLM_apply`), and **Peetre's inequality**
-`⟨ξ⟩ ^ s ≤ 2 ^ (|s| / 2) ⟨ξ - ζ⟩ ^ s ⟨ζ⟩ ^ |s|` (`TauCeti.one_add_norm_add_sq_rpow_le_mul`) gives
+The $`H^s` norm of $`u` is the $`L^2` norm of $`\langle\xi\rangle^s \mathcal{F} u`. For a Schwartz
+function $`u`, the Fourier transform of $`\varphi u` is the convolution
+$`\int \mathcal{F} \varphi(\zeta) \cdot \mathcal{F} u(\xi - \zeta) \, d\zeta`
+({name}`SchwartzMap.fourier_smulLeftCLM_apply`), and *Peetre's inequality*
+$`\langle\xi\rangle^s \le 2^{|s|/2} \langle\xi - \zeta\rangle^s \langle\zeta\rangle^{|s|}`
+({name}`TauCeti.one_add_norm_add_sq_rpow_le_mul`) gives
 
-`⟨ξ⟩ ^ s ‖𝓕 (φ u) ξ‖ ≤ ∫ k(ζ) g(ξ - ζ) dζ`, with `k = 2 ^ (|s| / 2) ⟨·⟩ ^ |s| ‖𝓕 φ‖ ∈ L¹` and
-`g = ⟨·⟩ ^ s ‖𝓕 u‖ ∈ L²`.
+$`\langle\xi\rangle^s \|\mathcal{F} (\varphi u)(\xi)\| \le \int k(\zeta) g(\xi - \zeta) \, d\zeta`,
+with $`k = 2^{|s|/2} \langle\cdot\rangle^{|s|} \|\mathcal{F} \varphi\| \in L^1` and
+$`g = \langle\cdot\rangle^s \|\mathcal{F} u\| \in L^2`.
 
-Young's inequality `‖k ⋆ g‖₂ ≤ ‖k‖₁ ‖g‖₂`, here Schur's test
-`TauCeti.lintegral_rpow_lintegral_mul_le` for the kernel `k (ξ - η)` whose row and column
-integrals are both `‖k‖₁` (`SchwartzMap.eLpNorm_rpow_smul_fourier_le_of_eq_integral`), bounds the
-`H^s` norm of `φ u` (`SchwartzMap.norm_toLp_fourierMultiplierCLM_smulLeftCLM_le`).
+Young's inequality $`\|k \star g\|_2 \le \|k\|_1 \|g\|_2`, here Schur's test
+{name}`TauCeti.lintegral_rpow_lintegral_mul_le` for the kernel $`k (\xi - \eta)` whose row and
+column integrals are both $`\|k\|_1`
+({forward}`SchwartzMap.eLpNorm_rpow_smul_fourier_le_of_eq_integral`), bounds the $`H^s` norm of
+$`\varphi u` ({forward}`SchwartzMap.norm_toLp_fourierMultiplierCLM_smulLeftCLM_le`).
 
-To pass to all of `H^s`, conjugate by the Bessel potentials `J^s` (Mathlib's
-`TemperedDistribution.besselPotential`, the Fourier multiplier with symbol `⟨ξ⟩ ^ s`): on `L²` the
-operator `w ↦ J^s (φ J^{-s} w)`, with values in tempered distributions, is continuous, and on
-Schwartz functions it takes values in `L²` with the bound above. Since Schwartz functions are
-dense in `L²`, it takes values in `L²` everywhere, with the same bound
-(`ContinuousLinearMap.exists_apply_eq_toTemperedDistribution_and_norm_le`). This extension works
-for every operator that preserves Schwartz functions
-(`TemperedDistribution.exists_besselPotential_apply_eq_and_norm_le_of_norm_toLp_le`).
+To pass to all of $`H^s`, conjugate by the Bessel potentials $`J^s` (Mathlib's
+{name}`TemperedDistribution.besselPotential`, the Fourier multiplier with symbol
+$`\langle\xi\rangle^s`): on $`L^2` the operator $`w \mapsto J^s (\varphi J^{-s} w)`, with values in
+tempered distributions, is continuous, and on Schwartz functions it takes values in $`L^2` with the
+bound above. Since Schwartz functions are dense in $`L^2`, it takes values in $`L^2` everywhere,
+with the same bound
+({name}`ContinuousLinearMap.exists_apply_eq_toTemperedDistribution_and_norm_le`). This extension
+works for every operator that preserves Schwartz functions
+({forward}`TemperedDistribution.exists_besselPotential_apply_eq_and_norm_le_of_norm_toLp_le`).
 
 ## Main declarations
 
-* `SchwartzMap.fourierMultiplierCLM_one_add_norm_sq_rpow_fourierMultiplierCLM_neg`: the Bessel
-  multipliers of orders `s` and `-s` are inverse on Schwartz functions.
-* `TemperedDistribution.besselPotential_toTemperedDistributionCLM_eq`: the Bessel potential of a
-  Schwartz function is its Schwartz-space Fourier multiplier.
-* `SchwartzMap.eLpNorm_rpow_smul_fourier_le_of_eq_integral`: Schur's test on the weighted Fourier
-  side, for a Fourier transform given by an integral dominated by a convolution kernel.
-* `SchwartzMap.norm_toLp_fourierMultiplierCLM_le_of_eLpNorm_le`: a weighted Fourier-side `L²`
-  bound is a bound between Bessel potentials.
-* `SchwartzMap.eLpNorm_rpow_smul_fourier_smulLeftCLM_le`,
-  `SchwartzMap.norm_toLp_fourierMultiplierCLM_smulLeftCLM_le`: the `H^s` estimate for Schwartz
-  functions.
-* `TemperedDistribution.exists_besselPotential_apply_eq_and_norm_le_of_norm_toLp_le`: an operator
-  on tempered distributions that preserves Schwartz functions and is bounded from `H^s` to `H^t`
-  on them is bounded from `H^s` to `H^t`.
-* `TemperedDistribution.exists_besselPotential_smulLeftCLM_eq_and_norm_le`: the estimate on
-  tempered distributions in `H^s`.
-* `TemperedDistribution.MemSobolev.smulLeftCLM`: `φ u ∈ H^s` for `u ∈ H^s` and every real `s`, and
-  `TemperedDistribution.MemSobolev.smulLeftCLM_mul`: the same for `g φ u` with `g` of temperate
-  growth.
-* `BesselPotentialSpace.smulLeftCLM`: multiplication by `φ` as a bounded operator on `H^s`, with
-  `BesselPotentialSpace.norm_smulLeftCLM_le`.
+* {forward}`SchwartzMap.fourierMultiplierCLM_one_add_norm_sq_rpow_fourierMultiplierCLM_neg`: the
+  Bessel multipliers of orders $`s` and $`-s` are inverse on Schwartz functions.
+* {forward}`TemperedDistribution.besselPotential_toTemperedDistributionCLM_eq`: the Bessel potential
+  of a Schwartz function is its Schwartz-space Fourier multiplier.
+* {forward}`SchwartzMap.eLpNorm_rpow_smul_fourier_le_of_eq_integral`: Schur's test on the weighted
+  Fourier side, for a Fourier transform given by an integral dominated by a convolution kernel.
+* {forward}`SchwartzMap.norm_toLp_fourierMultiplierCLM_le_of_eLpNorm_le`: a weighted Fourier-side
+  $`L^2` bound is a bound between Bessel potentials.
+* {forward}`SchwartzMap.eLpNorm_rpow_smul_fourier_smulLeftCLM_le`,
+  {forward}`SchwartzMap.norm_toLp_fourierMultiplierCLM_smulLeftCLM_le`: the $`H^s` estimate for
+  Schwartz functions.
+* {forward}`TemperedDistribution.exists_besselPotential_apply_eq_and_norm_le_of_norm_toLp_le`: an
+  operator on tempered distributions that preserves Schwartz functions and is bounded from $`H^s` to
+  $`H^t` on them is bounded from $`H^s` to $`H^t`.
+* {forward}`TemperedDistribution.exists_besselPotential_smulLeftCLM_eq_and_norm_le`: the estimate on
+  tempered distributions in $`H^s`.
+* {forward}`TemperedDistribution.MemSobolev.smulLeftCLM`: $`\varphi u \in H^s` for $`u \in H^s` and
+  every real $`s`, and {forward}`TemperedDistribution.MemSobolev.smulLeftCLM_mul`: the same for
+  $`g \varphi u` with $`g` of temperate growth.
+* {forward}`BesselPotentialSpace.smulLeftCLM`: multiplication by $`\varphi` as a bounded operator on
+  $`H^s`, with {forward}`BesselPotentialSpace.norm_smulLeftCLM_le`.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., Wiley, 1999,
-  §9.3 (Sobolev spaces on `ℝⁿ`: Peetre's inequality and multiplication by Schwartz functions).
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed., Wiley, 1999,
+  §9.3 (Sobolev spaces on $`\mathbb{R}^n`: Peetre's inequality and multiplication by Schwartz
+  functions).
 -/
 
 public section
@@ -98,9 +107,10 @@ variable [NormedSpace ℂ F] [CompleteSpace F]
 
 namespace SchwartzMap
 
-/-- Composing the Fourier multipliers with symbols `⟨ξ⟩ ^ s` and `⟨ξ⟩ ^ (-s)` on Schwartz
-functions gives the identity. This is the Schwartz-space form of Mathlib's
-`TemperedDistribution.besselPotential_besselPotential_apply` at orders `-s` and `s`. -/
+/-- Composing the Fourier multipliers with symbols $`\langle\xi\rangle^s` and
+$`\langle\xi\rangle^{-s}` on Schwartz functions gives the identity. This is the Schwartz-space form
+of Mathlib's {name}`TemperedDistribution.besselPotential_besselPotential_apply` at orders $`-s` and
+{lean}`s`. -/
 theorem fourierMultiplierCLM_one_add_norm_sq_rpow_fourierMultiplierCLM_neg (s : ℝ)
     (ψ : 𝓢(E, F)) :
     fourierMultiplierCLM F (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ))
@@ -115,8 +125,8 @@ theorem fourierMultiplierCLM_one_add_norm_sq_rpow_fourierMultiplierCLM_neg (s : 
   simp
 
 omit [CompleteSpace F] in
-/-- The `L²` norm of `⟨ξ⟩ ^ s 𝓕 f`, written as a lower Lebesgue integral of the real-valued
-function `⟨ξ⟩ ^ s ‖𝓕 f ξ‖`. -/
+/-- The $`L^2` norm of $`\langle\xi\rangle^s \mathcal{F} f`, written as a lower Lebesgue integral of
+the real-valued function $`\langle\xi\rangle^s \|\mathcal{F} f \xi\|`. -/
 private theorem eLpNorm_rpow_smul_fourier_eq (s : ℝ) (f : E → F) (hf : Continuous f) :
     eLpNorm (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) • f ξ) 2 volume =
       (∫⁻ ξ, ENNReal.ofReal ((1 + ‖ξ‖ ^ 2) ^ (s / 2) * ‖f ξ‖) ^ 2) ^ (1 / 2 : ℝ) := by
@@ -131,10 +141,13 @@ private theorem eLpNorm_rpow_smul_fourier_eq (s : ℝ) (f : E → F) (hf : Conti
   rw [Real.norm_of_nonneg (by positivity)]
 
 omit [CompleteSpace F] in
-/-- **Schur's test on the weighted Fourier side.** Let `f` and `g` be Schwartz functions with
-`𝓕 g ξ = ∫ I ξ y dy`, where the integrand is dominated by a convolution kernel:
-`⟨ξ⟩ ^ t ‖I ξ y‖ ≤ κ (ξ - y) ⟨y⟩ ^ s ‖𝓕 f y‖` for a nonnegative integrable `κ`. Then
-`‖⟨ξ⟩ ^ t 𝓕 g‖_{L²} ≤ (∫ κ) ‖⟨ξ⟩ ^ s 𝓕 f‖_{L²}`. -/
+/-- *Schur's test on the weighted Fourier side.* Let {lean}`f` and {lean}`g` be Schwartz functions
+with $`\mathcal{F} g(\xi) = \int I(\xi, y) \, dy`, where the integrand is dominated by a convolution
+kernel:
+$`\langle\xi\rangle^t \|I \xi y\| \le \kappa (\xi - y) \langle y\rangle^s \|\mathcal{F} f y\|` for a
+nonnegative integrable {lean}`κ`. Then
+$`\|\langle\xi\rangle^t \mathcal{F} g\|_{L^2} \le \left(\int \kappa\right) \|\langle\xi\rangle^s \mathcal{F} f\|_{L^2}`.
+-/
 theorem eLpNorm_rpow_smul_fourier_le_of_eq_integral {s t : ℝ} {κ : E → ℝ} (hκ : Integrable κ)
     (hκm : Measurable κ) (hκ0 : ∀ ζ, 0 ≤ κ ζ) {f g : 𝓢(E, F)} {I : E → E → F}
     (hI : ∀ ξ, 𝓕 g ξ = ∫ y, I ξ y)
@@ -191,9 +204,9 @@ theorem eLpNorm_rpow_smul_fourier_le_of_eq_integral {s t : ℝ} {κ : E → ℝ}
         norm_num
 
 omit [CompleteSpace F] in
-/-- The `H^s` estimate for multiplication by a Schwartz function, on the Fourier side:
-`‖⟨ξ⟩ ^ s 𝓕 (φ f)‖_{L²} ≤ 2 ^ (|s| / 2) (∫ ⟨ζ⟩ ^ |s| ‖𝓕 φ ζ‖ dζ) ‖⟨ξ⟩ ^ s 𝓕 f‖_{L²}`. It is
-the pointwise Peetre bound followed by Schur's test for the convolution kernel. -/
+/-- The $`H^s` estimate for multiplication by a Schwartz function, on the Fourier side:
+$`\|\langle\xi\rangle^s \mathcal{F} (\varphi f)\|_{L^2} \le 2^{|s|/2} \left(\int \langle\zeta\rangle^{|s|} \|\mathcal{F} \varphi(\zeta)\| \, d\zeta\right) \|\langle\xi\rangle^s \mathcal{F} f\|_{L^2}`.
+It is the pointwise Peetre bound followed by Schur's test for the convolution kernel. -/
 theorem eLpNorm_rpow_smul_fourier_smulLeftCLM_le (s : ℝ) (φ : 𝓢(E, ℂ)) (f : 𝓢(E, F)) :
     eLpNorm (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) • 𝓕 (smulLeftCLM F (φ : E → ℂ) f) ξ)
         2 volume ≤
@@ -218,7 +231,7 @@ namespace TemperedDistribution
 
 omit [CompleteSpace F] in
 /-- The Bessel potential of a Schwartz function is the Schwartz function given by the Fourier
-multiplier with the same symbol `⟨ξ⟩ ^ s`. -/
+multiplier with the same symbol $`\langle\xi\rangle^s`. -/
 theorem besselPotential_toTemperedDistributionCLM_eq (s : ℝ) (f : 𝓢(E, F)) :
     besselPotential E F s (f : 𝓢'(E, F)) =
       (SchwartzMap.fourierMultiplierCLM F
@@ -241,9 +254,10 @@ variable [InnerProductSpace ℂ F] [CompleteSpace F]
 
 namespace SchwartzMap
 
-/-- A weighted Fourier-side `L²` bound `‖⟨ξ⟩ ^ t 𝓕 g‖_{L²} ≤ C ‖⟨ξ⟩ ^ s 𝓕 f‖_{L²}` between
-Schwartz functions is the bound `‖J^t g‖_{L²} ≤ C ‖J^s f‖_{L²}` between their Bessel potentials,
-where `J^r` is the Fourier multiplier with symbol `⟨ξ⟩ ^ r`. -/
+/-- A weighted Fourier-side $`L^2` bound
+$`\|\langle\xi\rangle^t \mathcal{F} g\|_{L^2} \le C \|\langle\xi\rangle^s \mathcal{F} f\|_{L^2}`
+between Schwartz functions is the bound $`\|J^t g\|_{L^2} \le C \|J^s f\|_{L^2}` between their
+Bessel potentials, where $`J^r` is the Fourier multiplier with symbol $`\langle\xi\rangle^r`. -/
 theorem norm_toLp_fourierMultiplierCLM_le_of_eLpNorm_le {s t C : ℝ} (hC : 0 ≤ C)
     {f g : 𝓢(E, F)}
     (h : eLpNorm (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (t / 2) : ℝ) : ℂ) • 𝓕 g ξ) 2 volume ≤
@@ -265,12 +279,13 @@ theorem norm_toLp_fourierMultiplierCLM_le_of_eLpNorm_le {s t C : ℝ} (hC : 0 �
   rw [hwf]
   exact ((smulLeftCLM F _ (𝓕 f)).memLp 2 two_ne_zero volume).eLpNorm_ne_top
 
-/-- **Multiplication by a Schwartz function is bounded on `H^s`**, on Schwartz functions. With
-the Bessel-potential weight `⟨ξ⟩ ^ s` of order `s ∈ ℝ`, Mathlib's convention for `H^s`,
+/-- *Multiplication by a Schwartz function is bounded on $`H^s`*, on Schwartz functions. With the
+Bessel-potential weight $`\langle\xi\rangle^s` of order $`s \in \mathbb{R}`, Mathlib's convention
+for $`H^s`,
 
-`‖J^s (φ f)‖_{L²} ≤ 2 ^ (|s| / 2) (∫ ⟨ζ⟩ ^ |s| ‖𝓕 φ ζ‖ dζ) ‖J^s f‖_{L²}`,
+$`\|J^s (\varphi f)\|_{L^2} \le 2^{|s|/2} \left(\int \langle\zeta\rangle^{|s|} \|\mathcal{F} \varphi(\zeta)\| \, d\zeta\right) \|J^s f\|_{L^2}`,
 
-where `J^s` is the Fourier multiplier with symbol `⟨ξ⟩ ^ s`. -/
+where $`J^s` is the Fourier multiplier with symbol $`\langle\xi\rangle^s`. -/
 theorem norm_toLp_fourierMultiplierCLM_smulLeftCLM_le (s : ℝ) (φ : 𝓢(E, ℂ)) (f : 𝓢(E, F)) :
     ‖(fourierMultiplierCLM F (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ))
         (smulLeftCLM F (φ : E → ℂ) f)).toLp 2‖ ≤
@@ -283,11 +298,12 @@ end SchwartzMap
 
 namespace TemperedDistribution
 
-/-- **Extension from Schwartz functions to `H^s`.** Let `A` be a continuous linear operator on
-tempered distributions that maps each Schwartz function `f` to the Schwartz function `A₀ f`, and
-suppose that `‖J^t (A₀ f)‖_{L²} ≤ C ‖J^s f‖_{L²}` for all Schwartz `f`, where `J^r` is the
-Fourier multiplier with symbol `⟨ξ⟩ ^ r`. If the tempered distribution `u` lies in `H^s`, with
-`J^s u = v ∈ L²`, then `J^t (A u) = v'` for some `v' ∈ L²` with `‖v'‖ ≤ C ‖v‖`. -/
+/-- *Extension from Schwartz functions to $`H^s`.* Let {lean}`A` be a continuous linear operator on
+tempered distributions that maps each Schwartz function $`f` to the Schwartz function $`A_0 f`, and
+suppose that $`\|J^t (A_0 f)\|_{L^2} \le C \|J^s f\|_{L^2}` for all Schwartz $`f`, where $`J^r` is
+the Fourier multiplier with symbol $`\langle\xi\rangle^r`. If the tempered distribution {lean}`u`
+lies in $`H^s`, with $`J^s u = v \in L^2`, then $`J^t (A u) = v'` for some $`v' \in L^2` with
+$`\|v'\| \le C \|v\|`. -/
 theorem exists_besselPotential_apply_eq_and_norm_le_of_norm_toLp_le {s t C : ℝ}
     (A : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F)) (A₀ : 𝓢(E, F) →L[ℂ] 𝓢(E, F))
     (hA : ∀ f : 𝓢(E, F), A (f : 𝓢'(E, F)) = (A₀ f : 𝓢'(E, F)))
@@ -324,9 +340,11 @@ theorem exists_besselPotential_apply_eq_and_norm_le_of_norm_toLp_le {s t C : ℝ
   rw [← hv', hu]
   simp only [T, ContinuousLinearMap.comp_apply, Lp.toTemperedDistributionCLM_apply]
 
-/-- **Multiplication by a Schwartz function is bounded on `H^s`**, for every real `s`. If the
-tempered distribution `u` lies in `H^s`, with `J^s u = v ∈ L²`, then `J^s (φ u) = v'` for some
-`v' ∈ L²` with `‖v'‖ ≤ 2 ^ (|s| / 2) (∫ ⟨ζ⟩ ^ |s| ‖𝓕 φ ζ‖ dζ) ‖v‖`. -/
+/-- *Multiplication by a Schwartz function is bounded on $`H^s`*, for every real {lean}`s`. If the
+tempered distribution {lean}`u` lies in $`H^s`, with $`J^s u = v \in L^2`, then
+$`J^s (\varphi u) = v'` for some $`v' \in L^2` with
+$`\|v'\| \le 2^{|s|/2} \left(\int \langle\zeta\rangle^{|s|} \|\mathcal{F} \varphi(\zeta)\| \, d\zeta\right) \|v\|`.
+-/
 theorem exists_besselPotential_smulLeftCLM_eq_and_norm_le (s : ℝ) (φ : 𝓢(E, ℂ)) {u : 𝓢'(E, F)}
     {v : Lp F 2 (volume : Measure E)} (hv : besselPotential E F s u = v) :
     ∃ v' : Lp F 2 (volume : Measure E),
@@ -336,16 +354,16 @@ theorem exists_besselPotential_smulLeftCLM_eq_and_norm_le (s : ℝ) (φ : 𝓢(E
     (SchwartzMap.smulLeftCLM F (φ : E → ℂ)) (fun _ ↦ smulLeftCLM_toTemperedDistributionCLM_eq _)
     (SchwartzMap.norm_toLp_fourierMultiplierCLM_smulLeftCLM_le s φ) hv
 
-/-- **Multiplication by a Schwartz function preserves `H^s`**, for every real `s`: if the tempered
-distribution `u` lies in `H^s`, so does `φ u`. -/
+/-- *Multiplication by a Schwartz function preserves $`H^s`*, for every real {lean}`s`: if the
+tempered distribution {lean}`u` lies in $`H^s`, so does $`\varphi u`. -/
 theorem MemSobolev.smulLeftCLM {s : ℝ} {u : 𝓢'(E, F)} (hu : MemSobolev s 2 u) (φ : 𝓢(E, ℂ)) :
     MemSobolev s 2 (smulLeftCLM F (φ : E → ℂ) u) := by
   obtain ⟨v, hv⟩ := hu
   obtain ⟨v', hv', -⟩ := exists_besselPotential_smulLeftCLM_eq_and_norm_le s φ hv
   exact ⟨v', hv'⟩
 
-/-- Multiplication by `g φ`, for `g` of temperate growth and `φ` a Schwartz function, preserves
-`H^s`, since `g φ` is again a Schwartz function. -/
+/-- Multiplication by $`g \varphi`, for {lean}`g` of temperate growth and {lean}`φ` a Schwartz
+function, preserves $`H^s`, since $`g \varphi` is again a Schwartz function. -/
 theorem MemSobolev.smulLeftCLM_mul {s : ℝ} {u : 𝓢'(E, F)} (hu : MemSobolev s 2 u) {g : E → ℂ}
     (hg : g.HasTemperateGrowth) (φ : 𝓢(E, ℂ)) :
     MemSobolev s 2 (TemperedDistribution.smulLeftCLM F (g * ⇑φ) u) := by
@@ -363,9 +381,10 @@ open TemperedDistribution
 
 variable (s : ℝ) (φ : 𝓢(E, ℂ))
 
-/-- **Multiplication by a Schwartz function** `φ` as a bounded operator on the Bessel-potential
-space `H^s(E, F)`, for every real `s`. On the underlying tempered distributions it is Mathlib's
-`TemperedDistribution.smulLeftCLM` (`BesselPotentialSpace.toDistr_smulLeftCLM`). -/
+/-- *Multiplication by a Schwartz function* {lean}`φ` as a bounded operator on the Bessel-potential
+space $`H^s(E, F)`, for every real {lean}`s`. On the underlying tempered distributions it is
+Mathlib's {name}`TemperedDistribution.smulLeftCLM`
+({forward}`BesselPotentialSpace.toDistr_smulLeftCLM`). -/
 def smulLeftCLM : H^{s, 2}(E, F) →L[ℂ] H^{s, 2}(E, F) :=
   LinearMap.mkContinuous
     { toFun u :=
@@ -387,15 +406,17 @@ theorem toDistr_smulLeftCLM (u : H^{s, 2}(E, F)) :
     (smulLeftCLM s φ u).toDistr = TemperedDistribution.smulLeftCLM F (φ : E → ℂ) u.toDistr := by
   rfl
 
-/-- The operator norm of multiplication by `φ` on `H^s` is at most
-`2 ^ (|s| / 2) ∫ ⟨ζ⟩ ^ |s| ‖𝓕 φ ζ‖ dζ`. -/
+/-- The operator norm of multiplication by {lean}`φ` on $`H^s` is at most
+$`2^{|s|/2} \int \langle\zeta\rangle^{|s|} \|\mathcal{F} \varphi(\zeta)\| \, d\zeta`. -/
 theorem norm_smulLeftCLM_le :
     ‖(smulLeftCLM s φ : H^{s, 2}(E, F) →L[ℂ] H^{s, 2}(E, F))‖ ≤
       2 ^ (|s| / 2) * ∫ ζ, (1 + ‖ζ‖ ^ 2) ^ (|s| / 2) * ‖𝓕 φ ζ‖ :=
   LinearMap.mkContinuous_norm_le _
     (mul_nonneg (by positivity) (integral_nonneg fun _ ↦ by positivity)) _
 
-/-- The `H^s` norm of `φ u` is at most `2 ^ (|s| / 2) (∫ ⟨ζ⟩ ^ |s| ‖𝓕 φ ζ‖ dζ) ‖u‖`. -/
+/-- The $`H^s` norm of $`\varphi u` is at most
+$`2^{|s|/2} \left(\int \langle\zeta\rangle^{|s|} \|\mathcal{F} \varphi(\zeta)\| \, d\zeta\right) \|u\|`.
+-/
 theorem norm_smulLeftCLM_apply_le (u : H^{s, 2}(E, F)) :
     ‖smulLeftCLM s φ u‖ ≤ (2 ^ (|s| / 2) * ∫ ζ, (1 + ‖ζ‖ ^ 2) ^ (|s| / 2) * ‖𝓕 φ ζ‖) * ‖u‖ :=
   (smulLeftCLM s φ).le_of_opNorm_le (norm_smulLeftCLM_le s φ) u

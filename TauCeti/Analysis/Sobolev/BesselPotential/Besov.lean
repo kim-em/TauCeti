@@ -12,78 +12,88 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Embedding
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.FourierMultiplier
 import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel-potential spaces between Besov spaces
 
-Let `φ : E → ℝ` be a smooth bump function on a finite-dimensional real inner product space, with
-inhomogeneous Littlewood–Paley blocks `Δⱼ`, and let `1 ≤ p ≤ ∞`. For every real `s`, Mathlib's
-Bessel-potential space `H^{s,p}` lies between two Besov spaces built from `φ`:
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a finite-dimensional real inner
+product space, with inhomogeneous Littlewood–Paley blocks $`\Delta_j`, and let
+$`1 \le p \le \infty`. For every real $`s`, Mathlib's Bessel-potential space $`H^{s,p}` lies between
+two Besov spaces built from $`\varphi`:
 
-`B^s_{p,1} ⊆ H^{s,p} ⊆ B^s_{p,∞}`,
+$`B^s_{p,1} \subseteq H^{s,p} \subseteq B^s_{p,\infty}`,
 
-with continuous inclusions that keep the underlying tempered distribution. The fine index `q`
-of `B^s_{p,q}` is what separates the three spaces; the smoothness `s` and the integrability `p`
+with continuous inclusions that keep the underlying tempered distribution. The fine index $`q`
+of $`B^s_{p,q}` is what separates the three spaces; the smoothness $`s` and the integrability $`p`
 are the same.
 
-Both inclusions rest on the localized estimate `‖J^s Δⱼ u‖_p ≤ C 2^{js} ‖Δⱼ u‖_p` for the
-Bessel potential `J^s` on a single block, with `C` independent of `j` and `p`
-(`TemperedDistribution.exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le`).
+Both inclusions rest on the localized estimate $`\|J^s \Delta_j u\|_p \le C 2^{js} \|\Delta_j u\|_p`
+for the Bessel potential $`J^s` on a single block, with $`C` independent of $`j` and $`p`
+({name}`TemperedDistribution.exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le`).
 
-* If `J^s u = f ∈ Lᵖ`, then `Δⱼ u = J^{-s} Δⱼ f`, because the blocks commute with the Bessel
-  potentials. The blocks are bounded on `Lᵖ` uniformly in `j`, so the localized estimate of order
-  `-s` gives `2^{js} ‖Δⱼ u‖_p ≤ C ‖f‖_p` for every `j`: this is `u ∈ B^s_{p,∞}`.
-* If the weighted blocks `2^{js} ‖Δⱼ u‖_p` are summable, then by the localized estimate of order
-  `s` the series `∑ⱼ J^s Δⱼ u` converges absolutely in `Lᵖ`. Since `u = ∑ⱼ Δⱼ u` in the tempered
-  distributions and `J^s` is continuous there, its sum is `J^s u`, which is therefore an `Lᵖ`
-  function: this is `u ∈ H^{s,p}`.
+* If $`J^s u = f \in L^p`, then $`\Delta_j u = J^{-s} \Delta_j f`, because the blocks commute with
+  the Bessel potentials. The blocks are bounded on $`L^p` uniformly in $`j`, so the localized
+  estimate of order $`-s` gives $`2^{js} \|\Delta_j u\|_p \le C \|f\|_p` for every $`j`: this is
+  $`u \in B^s_{p,\infty}`.
+* If the weighted blocks $`2^{js} \|\Delta_j u\|_p` are summable, then by the localized estimate of
+  order $`s` the series $`\sum_j J^s \Delta_j u` converges absolutely in $`L^p`. Since
+  $`u = \sum_j \Delta_j u` in the tempered distributions and $`J^s` is continuous there, its sum is
+  $`J^s u`, which is therefore an $`L^p` function: this is $`u \in H^{s,p}`.
 
-At `p = q = 2` the inclusions close up: for a complex Hilbert space `H`, the Besov space
-`B^s_{2,2}` and the Bessel-potential space `H^{s,2}` contain the same tempered distributions, with
+At $`p = q = 2` the inclusions close up: for a complex Hilbert space $`H`, the Besov space
+$`B^s_{2,2}` and the Bessel-potential space $`H^{s,2}` contain the same tempered distributions, with
 equivalent norms,
 
-`‖u‖_{H^s}² = ‖J^s u‖₂² ≍ ∑ⱼ 2^{2js} ‖Δⱼ u‖₂² = ‖u‖_{B^s_{2,2}}²`,
+$`\|u\|_{H^s}^2 = \|J^s u\|_2^2 \asymp \sum_j 2^{2js} \|\Delta_j u\|_2^2 = \|u\|_{B^s_{2,2}}^2`,
 
-with constants depending on `φ` and `s`. The order `0` case is Plancherel's theorem for the blocks:
-the blocks of an `L²` function are square summable in `L²`
-(`TemperedDistribution.exists_littlewoodPaleyBlock_eq_and_sum_norm_sq_le`), and a tempered
-distribution whose blocks are square-summable `L²` functions is an `L²` function
-(`TemperedDistribution.exists_eq_and_norm_sq_le_of_littlewoodPaleyBlock_eq`). The localized
-estimate at `p = 2` for `J^s` and `J^{-s}` reduces every order to order `0`. Thus at `p = q = 2`
-the Besov scale is the Sobolev scale, which is how statements proved for Besov spaces (dyadic
-estimates, paraproducts) specialize to `H^s`.
+with constants depending on $`\varphi` and $`s`. The order $`0` case is Plancherel's theorem for the
+blocks: the blocks of an $`L^2` function are square summable in $`L^2`
+({name}`TemperedDistribution.exists_littlewoodPaleyBlock_eq_and_sum_norm_sq_le`), and a tempered
+distribution whose blocks are square-summable $`L^2` functions is an $`L^2` function
+({name}`TemperedDistribution.exists_eq_and_norm_sq_le_of_littlewoodPaleyBlock_eq`). The localized
+estimate at $`p = 2` for $`J^s` and $`J^{-s}` reduces every order to order $`0`. Thus at
+$`p = q = 2` the Besov scale is the Sobolev scale, which is how statements proved for Besov spaces
+(dyadic estimates, paraproducts) specialize to $`H^s`.
 
 ## Main declarations
 
-* `TemperedDistribution.MemSobolev.memBesov`: `H^{s,p} ⊆ B^s_{p,∞}` for tempered distributions.
-* `TemperedDistribution.MemBesov.memSobolev`: `B^s_{p,1} ⊆ H^{s,p}` for tempered distributions.
-* `TemperedDistribution.MemSobolev.of_le`: consequently `H^{s,p} ⊆ H^{s',p}` for `s' ≤ s`.
-* `BesselPotentialSpace.toBesovSpace`: the inclusion `H^{s,p} → B^s_{p,∞}` as a continuous
-  linear map.
-* `TauCeti.BesovSpace.toBesselPotentialSpace`: the inclusion `B^s_{p,1} → H^{s,p}` as a
+* {forward}`TemperedDistribution.MemSobolev.memBesov`: $`H^{s,p} \subseteq B^s_{p,\infty}` for
+  tempered distributions.
+* {forward}`TemperedDistribution.MemBesov.memSobolev`: $`B^s_{p,1} \subseteq H^{s,p}` for tempered
+  distributions.
+* {forward}`TemperedDistribution.MemSobolev.of_le`: consequently $`H^{s,p} \subseteq H^{s',p}` for
+  $`s' \le s`.
+* {forward}`BesselPotentialSpace.toBesovSpace`: the inclusion $`H^{s,p} \to B^s_{p,\infty}` as a
   continuous linear map.
-* `TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_of_lt`: for `p ≤ q` and
-  `δ > n (1/p - 1/q)` in dimension `n`, the Bessel potential `J^{-δ}` is bounded from `Lᵖ` to
-  `L^q`, including `q = ∞`.
-* `SchwartzMap.memBesov`: Schwartz functions lie in every Besov space `B^s_{p,q}`, `q ≠ 0`, since
-  they lie in `H^{s+1,p} ⊆ B^{s+1}_{p,∞}`.
-* `SchwartzMap.toBesovSpaceCLM`: the inclusion of the Schwartz functions in `B^s_{p,q}` as a
-  continuous linear map, with blocks computed by `TauCeti.BesovSpace.block_toBesovSpaceCLM`.
-* `TemperedDistribution.memBesov_two_two_iff_memSobolev`: `u ∈ B^s_{2,2}` if and only if
-  `u ∈ H^{s,2}`.
-* `MeasureTheory.Lp.memBesov_zero_two_two`: the inclusion `L² ⊆ B^0_{2,2}`, the case `s = 0`.
-* `TauCeti.BesovSpace.besselPotentialSpaceEquiv`: the identity on tempered distributions as an
-  isomorphism of normed spaces `B^s_{2,2} ≃L[ℂ] H^{s,2}`.
-* `TauCeti.BesovSpace.exists_besselPotential_toDistr_eq_and_norm_le` and
-  `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_besselPotential_eq`: the same equivalence
-  of norms, stated for tempered distributions `u` and the `L²` functions `J^s u`.
+* {forward}`TauCeti.BesovSpace.toBesselPotentialSpace`: the inclusion $`B^s_{p,1} \to H^{s,p}` as a
+  continuous linear map.
+* {forward}`TemperedDistribution.exists_besselPotential_neg_eq_and_norm_le_of_lt`: for $`p \le q`
+  and $`\delta > n (1/p - 1/q)` in dimension $`n`, the Bessel potential $`J^{-\delta}` is bounded
+  from $`L^p` to $`L^q`, including $`q = \infty`.
+* {forward}`SchwartzMap.memBesov`: Schwartz functions lie in every Besov space $`B^s_{p,q}`,
+  $`q \ne 0`, since they lie in $`H^{s+1,p} \subseteq B^{s+1}_{p,\infty}`.
+* {forward}`SchwartzMap.toBesovSpaceCLM`: the inclusion of the Schwartz functions in $`B^s_{p,q}` as
+  a continuous linear map, with blocks computed by
+  {forward}`TauCeti.BesovSpace.block_toBesovSpaceCLM`.
+* {forward}`TemperedDistribution.memBesov_two_two_iff_memSobolev`: $`u \in B^s_{2,2}` if and only if
+  $`u \in H^{s,2}`.
+* {forward}`MeasureTheory.Lp.memBesov_zero_two_two`: the inclusion $`L^2 \subseteq B^0_{2,2}`, the
+  case $`s = 0`.
+* {forward}`TauCeti.BesovSpace.besselPotentialSpaceEquiv`: the identity on tempered distributions as
+  a continuous linear isomorphism $`B^s_{2,2} \simeq_{L[\mathbb{C}]} H^{s,2}`.
+* {forward}`TauCeti.BesovSpace.exists_besselPotential_toDistr_eq_and_norm_le` and
+  {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_besselPotential_eq`: the same
+  equivalence of norms, stated for tempered distributions $`u` and the $`L^2` functions $`J^s u`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Theorem 6.2.4.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Theorem 6.2.4.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Chapter 2 (the Littlewood–Paley decomposition and Besov spaces).
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.3, Proposition 2.
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.3, Proposition 2.
 -/
 
 public section
@@ -101,9 +111,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 namespace TemperedDistribution
 
 variable (φ s) in
-/-- The quantitative form of `H^{s,p} ⊆ B^s_{p,∞}`: if `J^s u = f ∈ Lᵖ`, then every block
-`Δⱼ u` is an `Lᵖ` function `g` with `2^{js} ‖g‖_p ≤ C ‖f‖_p`, for a constant `C` independent of
-`p` and `j`. -/
+/-- The quantitative form of $`H^{s,p} \subseteq B^s_{p,\infty}`: if $`J^s u = f \in L^p`, then
+every block $`\Delta_j u` is an $`L^p` function $`g` with $`2^{js} \|g\|_p \le C \|f\|_p`, for a
+constant $`C` independent of $`p` and $`j`. -/
 private theorem exists_littlewoodPaleyBlock_eq_and_rpow_mul_norm_le_of_besselPotential_eq :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : 𝓢'(E, F))
       (f : Lp F p (volume : Measure E)), besselPotential E F s u = f → ∀ j : ℕ,
@@ -127,8 +137,8 @@ private theorem exists_littlewoodPaleyBlock_eq_and_rpow_mul_norm_le_of_besselPot
         exact hf₁f.trans (by gcongr; exact le_max_left _ _)
     _ = C₂ * max C₁ 0 * ‖f‖ := by ring
 
-/-- **`H^{s,p} ⊆ B^s_{p,∞}`.** A tempered distribution in the Bessel-potential space `H^{s,p}`
-lies in the Besov space `B^s_{p,∞}` built from any Littlewood–Paley partition. -/
+/-- *$`H^{s,p} \subseteq B^s_{p,\infty}`.* A tempered distribution in the Bessel-potential space
+$`H^{s,p}` lies in the Besov space $`B^s_{p,\infty}` built from any Littlewood–Paley partition. -/
 theorem MemSobolev.memBesov {u : 𝓢'(E, F)} (hu : u.MemSobolev s p) (φ : ContDiffBump (0 : E)) :
     u.MemBesov φ s p ∞ := by
   obtain ⟨C, -, hC⟩ :=
@@ -142,9 +152,9 @@ theorem MemSobolev.memBesov {u : 𝓢'(E, F)} (hu : u.MemSobolev s p) (φ : Cont
   exact hgf j
 
 variable (φ s) in
-/-- The quantitative form of `B^s_{p,1} ⊆ H^{s,p}`: if the blocks `Δⱼ u` are `Lᵖ` functions `fⱼ`
-with `∑ⱼ 2^{js} ‖fⱼ‖_p < ∞`, then `J^s u` is an `Lᵖ` function `g` with
-`‖g‖_p ≤ C ∑ⱼ 2^{js} ‖fⱼ‖_p`, for a constant `C` independent of `p`. -/
+/-- The quantitative form of $`B^s_{p,1} \subseteq H^{s,p}`: if the blocks $`\Delta_j u` are $`L^p`
+functions $`f_j` with $`\sum_j 2^{js} \|f_j\|_p < \infty`, then $`J^s u` is an $`L^p` function $`g`
+with $`\|g\|_p \le C \sum_j 2^{js} \|f_j\|_p`, for a constant $`C` independent of $`p`. -/
 private theorem exists_besselPotential_eq_and_norm_le_of_summable :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : 𝓢'(E, F))
       (f : ℕ → Lp F p (volume : Measure E)), (∀ j, littlewoodPaleyBlock F φ j u = f j) →
@@ -177,8 +187,8 @@ private theorem exists_besselPotential_eq_and_norm_le_of_summable :
         hsum'.tsum_le_tsum hbound (hsum.mul_left C)
       _ = C * ∑' j : ℕ, 2 ^ (s * j) * ‖f j‖ := tsum_mul_left
 
-/-- **`B^s_{p,1} ⊆ H^{s,p}`.** A tempered distribution in the Besov space `B^s_{p,1}` lies in the
-Bessel-potential space `H^{s,p}`. -/
+/-- *$`B^s_{p,1} \subseteq H^{s,p}`.* A tempered distribution in the Besov space $`B^s_{p,1}` lies
+in the Bessel-potential space $`H^{s,p}`. -/
 theorem MemBesov.memSobolev {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p 1) : u.MemSobolev s p := by
   obtain ⟨C, -, hC⟩ := exists_besselPotential_eq_and_norm_le_of_summable (F := F) φ s
   obtain ⟨f, hf, hmem⟩ := memBesov_iff.1 hu
@@ -188,9 +198,9 @@ theorem MemBesov.memSobolev {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p 1) : u.Mem
   obtain ⟨g, hg, -⟩ := hC u f hf hsum
   exact ⟨g, hg⟩
 
-/-- **Monotonicity of the Bessel-potential scale.** `H^{s,p} ⊆ H^{s',p}` for `s' ≤ s`, for every
-`1 ≤ p ≤ ∞` and every complex Banach space `F`. For `s' < s` this is the chain
-`H^{s,p} ⊆ B^s_{p,∞} ⊆ B^{s'}_{p,1} ⊆ H^{s',p}`. -/
+/-- *Monotonicity of the Bessel-potential scale.* $`H^{s,p} \subseteq H^{s',p}` for $`s' \le s`, for
+every $`1 \le p \le \infty` and every complex Banach space {lean}`F`. For $`s' < s` this is the
+chain $`H^{s,p} \subseteq B^s_{p,\infty} \subseteq B^{s'}_{p,1} \subseteq H^{s',p}`. -/
 theorem MemSobolev.of_le {u : 𝓢'(E, F)} (hu : u.MemSobolev s p) {s' : ℝ} (h : s' ≤ s) :
     u.MemSobolev s' p := by
   rcases h.lt_or_eq with h | rfl
@@ -204,9 +214,9 @@ namespace BesselPotentialSpace
 open TemperedDistribution TauCeti
 
 variable (φ) in
-/-- **The inclusion `H^{s,p} ⊆ B^s_{p,∞}`**, as a continuous linear map from Mathlib's
-Bessel-potential space to the Besov space built from `φ`. It keeps the underlying tempered
-distribution (`BesselPotentialSpace.toDistr_toBesovSpace`). -/
+/-- *The inclusion $`H^{s,p} \subseteq B^s_{p,\infty}`*, as a continuous linear map from Mathlib's
+Bessel-potential space to the Besov space built from {lean}`φ`. It keeps the underlying tempered
+distribution ({forward}`BesselPotentialSpace.toDistr_toBesovSpace`). -/
 def toBesovSpace : H^{s, p}(E, F) →L[ℂ] BesovSpace F φ s p ∞ :=
   LinearMap.mkContinuousOfExistsBound
     { toFun u := (u.memSobolev_toDistr.memBesov φ).toBesovSpace
@@ -236,15 +246,15 @@ namespace SchwartzMap
 
 open TemperedDistribution
 
-/-- **Schwartz functions lie in every Besov space.** A Schwartz function lies in `H^{s+1,p}`,
-hence in `B^{s+1}_{p,∞}`, hence in `B^s_{p,q}` for every fine index `q ≠ 0`. -/
+/-- *Schwartz functions lie in every Besov space.* A Schwartz function lies in $`H^{s+1,p}`,
+hence in $`B^{s+1}_{p,\infty}`, hence in $`B^s_{p,q}` for every fine index $`q \ne 0`. -/
 theorem memBesov (f : 𝓢(E, F)) (φ : ContDiffBump (0 : E)) (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
     {q : ℝ≥0∞} (hq : q ≠ 0) : (f : 𝓢'(E, F)).MemBesov φ s p q :=
   ((f.memSobolev (s := s + 1) (p := p)).memBesov φ).of_lt (lt_add_one s) hq
 
 variable (F) in
-/-- The inclusion of the Schwartz functions in the Besov space `B^s_{p,q}`, as a continuous linear
-map: the composite `𝓢 → H^{s+1,p} → B^{s+1}_{p,∞} → B^s_{p,q}`. -/
+/-- The inclusion of the Schwartz functions in the Besov space $`B^s_{p,q}`, as a continuous linear
+map: the composite $`\mathcal{S} \to H^{s+1,p} \to B^{s+1}_{p,\infty} \to B^s_{p,q}`. -/
 def toBesovSpaceCLM (φ : ContDiffBump (0 : E)) (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] : 𝓢(E, F) →L[ℂ] TauCeti.BesovSpace F φ s p q :=
   TauCeti.BesovSpace.inclusionOfLT F φ p ∞ q (lt_add_one s) ∘L
@@ -261,9 +271,9 @@ namespace TauCeti.BesovSpace
 
 open TemperedDistribution
 
-/-- **The inclusion `B^s_{p,1} ⊆ H^{s,p}`**, as a continuous linear map from the Besov space built
-from `φ` to Mathlib's Bessel-potential space. It keeps the underlying tempered distribution
-(`TauCeti.BesovSpace.toDistr_toBesselPotentialSpace`). -/
+/-- *The inclusion $`B^s_{p,1} \subseteq H^{s,p}`*, as a continuous linear map from the Besov space
+built from {lean}`φ` to Mathlib's Bessel-potential space. It keeps the underlying tempered
+distribution ({forward}`TauCeti.BesovSpace.toDistr_toBesselPotentialSpace`). -/
 def toBesselPotentialSpace : BesovSpace F φ s p 1 →L[ℂ] H^{s, p}(E, F) :=
   LinearMap.mkContinuousOfExistsBound
     { toFun u := u.memBesov_toDistr.memSobolev.toBesselPotentialSpace
@@ -288,8 +298,9 @@ theorem toDistr_toBesselPotentialSpace (u : BesovSpace F φ s p 1) :
     (toBesselPotentialSpace u).toDistr = u.toDistr := by
   simp [toBesselPotentialSpace]
 
-/-- The `j`-th block of a Schwartz function `f` is the Schwartz function `𝓕⁻ (ψⱼ • 𝓕 f)`, where
-`ψⱼ` is the `j`-th piece of the Littlewood–Paley partition. -/
+/-- The {lean}`j`-th block of a Schwartz function {lean}`f` is the Schwartz function
+$`\mathcal{F}^- (\psi_j \cdot \mathcal{F} f)`, where $`\psi_j` is the {lean}`j`-th piece of the
+Littlewood–Paley partition. -/
 @[simp]
 theorem block_toBesovSpaceCLM {q : ℝ≥0∞} [Fact (1 ≤ q)] (f : 𝓢(E, F)) (j : ℕ) :
     (SchwartzMap.toBesovSpaceCLM F φ s p q f).block j =
@@ -306,10 +317,11 @@ namespace TemperedDistribution
 open TauCeti
 
 variable (F) in
-/-- **The Bessel potential `J^{-δ}` maps `Lᵖ` to `L^q` above the critical order.** For
-`1 ≤ p ≤ q ≤ ∞` and `δ > n (1/p - 1/q)`, where `n` is the dimension of `E` and `1/∞ = 0`, there is
-`C` such that for every `f ∈ Lᵖ` the tempered distribution `J^{-δ} f` is an `L^q` function `g` with
-`‖g‖_q ≤ C ‖f‖_p`. In particular, `J^{-δ}` maps `Lᵖ` to `L^∞` for `δ > n / p`. -/
+/-- *The Bessel potential $`J^{-\delta}` maps $`L^p` to $`L^q` above the critical order.* For
+$`1 \le p \le q \le \infty` and $`\delta > n (1/p - 1/q)`, where $`n` is the dimension of {lean}`E`
+and $`1/\infty = 0`, there is $`C` such that for every $`f \in L^p` the tempered distribution
+$`J^{-\delta} f` is an $`L^q` function $`g` with $`\|g\|_q \le C \|f\|_p`. In particular,
+$`J^{-\delta}` maps $`L^p` to $`L^{\infty}` for $`\delta > n / p`. -/
 theorem exists_besselPotential_neg_eq_and_norm_le_of_lt {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q)
     {δ : ℝ} (hδ : Module.finrank ℝ E * (p.toReal⁻¹ - q.toReal⁻¹) < δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : Lp F p (volume : Measure E), ∃ g : Lp F q (volume : Measure E),
@@ -329,12 +341,12 @@ theorem exists_besselPotential_neg_eq_and_norm_le_of_lt {q : ℝ≥0∞} [Fact (
 
 end TemperedDistribution
 
-/-! ### `B^s_{2,2} = H^{s,2}` -/
+/-! ### $`B^s_{2,2} = H^{s,2}` -/
 
 namespace TemperedDistribution
 
 variable (φ s) in
-/-- `∑ⱼ (2^{sj} ‖fⱼ‖)²` controls `‖J^s u‖²` when the `fⱼ` are the blocks of `u`. -/
+/-- $`\sum_j (2^{sj} \|f_j\|)^2` controls $`\|J^s u\|^2` when the $`f_j` are the blocks of $`u`. -/
 private theorem exists_besselPotential_eq_and_norm_sq_le :
     ∃ C : ℝ, ∀ (u : 𝓢'(E, H)) (f : ℕ → Lp H 2 (volume : Measure E)),
       (∀ j, littlewoodPaleyBlock H φ j u = f j) →
@@ -358,7 +370,7 @@ private theorem exists_besselPotential_eq_and_norm_sq_le :
     _ = C₂ * C₁ ^ 2 * ∑' j : ℕ, (2 ^ (s * j) * ‖f j‖) ^ 2 := by rw [tsum_mul_left, mul_assoc]
 
 variable (φ s) in
-/-- `‖J^s u‖²` controls `∑ⱼ (2^{sj} ‖Δⱼ u‖)²`. -/
+/-- $`\|J^s u\|^2` controls $`\sum_j (2^{sj} \|\Delta_j u\|)^2`. -/
 private theorem exists_littlewoodPaleyBlock_eq_and_sum_sq_le :
     ∃ C : ℝ, ∀ (u : 𝓢'(E, H)) (w : Lp H 2 (volume : Measure E)), besselPotential E H s u = w →
       ∃ f : ℕ → Lp H 2 (volume : Measure E), (∀ j, littlewoodPaleyBlock H φ j u = f j) ∧
@@ -390,9 +402,9 @@ private theorem exists_littlewoodPaleyBlock_eq_and_sum_sq_le :
         exact mul_le_mul_of_nonneg_left (hgw t) (sq_nonneg C₁)
 
 variable (φ) in
-/-- **`B^s_{2,2} = H^{s,2}`.** A tempered distribution lies in the Besov space `B^s_{2,2}` built
-from any bump function `φ` exactly when it lies in the Bessel-potential space `H^{s,2}`, that is,
-when `J^s u = 𝓕⁻ ((1 + ‖ξ‖²)^{s/2} 𝓕 u)` is an `L²` function. -/
+/-- *$`B^s_{2,2} = H^{s,2}`.* A tempered distribution lies in the Besov space $`B^s_{2,2}` built
+from any bump function {lean}`φ` exactly when it lies in the Bessel-potential space $`H^{s,2}`, that
+is, when $`J^s u = \mathcal{F}^{-1}((1 + \|\xi\|^2)^{s/2} \mathcal{F} u)` is an $`L^2` function. -/
 theorem memBesov_two_two_iff_memSobolev {u : 𝓢'(E, H)} :
     u.MemBesov φ s 2 2 ↔ u.MemSobolev s 2 := by
   have memℓp_two_iff_summable_sq : ∀ {a : ℕ → ℝ}, Memℓp a 2 ↔ Summable fun j ↦ a j ^ 2 := by
@@ -411,8 +423,8 @@ theorem memBesov_two_two_iff_memSobolev {u : 𝓢'(E, H)} :
     exact memBesov_iff.2 ⟨f, hf, memℓp_two_iff_summable_sq.2
       (summable_of_sum_le (fun j ↦ by positivity) hfw)⟩
 
-/-- **Inclusion of `L²` in `B^0_{2,2}`.** Every `f ∈ L²` lies in `B^0_{2,2}`, since
-`L² = H^{0,2} = B^0_{2,2}`. -/
+/-- *Inclusion of $`L^2` in $`B^0_{2,2}`.* Every $`f \in L^2` lies in $`B^0_{2,2}`, since
+$`L^2 = H^{0,2} = B^0_{2,2}`. -/
 theorem _root_.MeasureTheory.Lp.memBesov_zero_two_two (f : Lp H 2 (volume : Measure E))
     (φ : ContDiffBump (0 : E)) : (f : 𝓢'(E, H)).MemBesov φ 0 2 2 :=
   (memBesov_two_two_iff_memSobolev φ).2 (memSobolev_zero_iff.2 ⟨f, rfl⟩)
@@ -424,7 +436,7 @@ namespace TauCeti.BesovSpace
 open TemperedDistribution
 
 variable (φ s) in
-/-- The `H^{s,2}` norm is bounded by a multiple of the `B^s_{2,2}` norm. -/
+/-- The $`H^{s,2}` norm is bounded by a multiple of the $`B^s_{2,2}` norm. -/
 private theorem exists_norm_le_of_toDistr_eq :
     ∃ C : ℝ, ∀ (u : BesovSpace H φ s 2 2) (v : BesselPotentialSpace E H s 2),
       v.toDistr = u.toDistr → ‖v‖ ≤ C * ‖u‖ := by
@@ -439,7 +451,7 @@ private theorem exists_norm_le_of_toDistr_eq :
   exact Real.le_sqrt_of_sq_le hwu
 
 variable (φ s) in
-/-- The `B^s_{2,2}` norm is bounded by a multiple of the `H^{s,2}` norm. -/
+/-- The $`B^s_{2,2}` norm is bounded by a multiple of the $`H^{s,2}` norm. -/
 private theorem exists_norm_le_of_toDistr_eq' :
     ∃ C : ℝ, ∀ (v : BesselPotentialSpace E H s 2) (u : BesovSpace H φ s 2 2),
       u.toDistr = v.toDistr → ‖u‖ ≤ C * ‖v‖ := by
@@ -456,9 +468,9 @@ private theorem exists_norm_le_of_toDistr_eq' :
   exact Summable.tsum_le_of_sum_le ((hasSum_norm_sq u).summable.congr fun j ↦ by rw [hu]) hfv
 
 variable (H φ s) in
-/-- **`B^s_{2,2} = H^{s,2}` with equivalent norms.** The identity on tempered distributions is an
-isomorphism of normed spaces between the Besov space `B^s_{2,2}` built from `φ` and the
-Bessel-potential space `H^{s,2}`. -/
+/-- *$`B^s_{2,2} = H^{s,2}` with equivalent norms.* The identity on tempered distributions is an
+isomorphism of normed spaces between the Besov space $`B^s_{2,2}` built from {lean}`φ` and the
+Bessel-potential space $`H^{s,2}`. -/
 def besselPotentialSpaceEquiv : BesovSpace H φ s 2 2 ≃L[ℂ] BesselPotentialSpace E H s 2 :=
   LinearEquiv.toContinuousLinearEquivOfBounds
     { toFun u := ((memBesov_two_two_iff_memSobolev φ).1 u.memBesov_toDistr).toBesselPotentialSpace
@@ -481,8 +493,8 @@ theorem toDistr_besselPotentialSpaceEquiv_symm (v : BesselPotentialSpace E H s 2
   MemBesov.toDistr_toBesovSpace _
 
 variable (H φ s) in
-/-- The Bessel potential `J^s z` of an element `z` of `B^s_{2,2}` is an `L²` function, with norm at
-most a constant multiple of the Besov norm of `z`. -/
+/-- The Bessel potential $`J^s z` of an element $`z` of $`B^s_{2,2}` is an $`L^2` function, with
+norm at most a constant multiple of the Besov norm of $`z`. -/
 theorem exists_besselPotential_toDistr_eq_and_norm_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z : BesovSpace H φ s 2 2, ∃ w : Lp H 2 (volume : Measure E),
       besselPotential E H s z.toDistr = w ∧ ‖w‖ ≤ C * ‖z‖ := by
@@ -494,8 +506,8 @@ theorem exists_besselPotential_toDistr_eq_and_norm_le :
     exact (e : BesovSpace H φ s 2 2 →L[ℂ] BesselPotentialSpace E H s 2).le_opNorm z
 
 variable (H φ s) in
-/-- A tempered distribution `u` whose Bessel potential `J^s u` is an `L²` function lies in
-`B^s_{2,2}`, with Besov norm at most a constant multiple of the `L²` norm of `J^s u`. -/
+/-- A tempered distribution $`u` whose Bessel potential $`J^s u` is an $`L^2` function lies in
+$`B^s_{2,2}`, with Besov norm at most a constant multiple of the $`L^2` norm of $`J^s u`. -/
 theorem exists_toDistr_eq_and_norm_le_of_besselPotential_eq :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : 𝓢'(E, H)) (w : Lp H 2 (volume : Measure E)),
       besselPotential E H s u = w → ∃ z : BesovSpace H φ s 2 2, z.toDistr = u ∧

@@ -9,32 +9,35 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
 public import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Cpow
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.Distribution.TemperateGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel potentials of complex order on Schwartz space
 
-Let `E` be a finite-dimensional real inner product space. The Bessel potential of complex order
-`z` (`SchwartzMap.besselPotentialCLM z`) is the Fourier multiplier `J^z` on Schwartz functions
-whose symbol is the complex power `⟨ξ⟩ ^ z` of the Japanese bracket
-(`TauCeti.japaneseBracketCpow`). For real `z = s` it is the Bessel potential of order `s`, and the
-orders add under composition.
+Let $`E` be a finite-dimensional real inner product space. The Bessel potential of complex order
+$`z` ({forward}`SchwartzMap.besselPotentialCLM` of $`z`) is the Fourier multiplier $`J^z` on
+Schwartz functions whose symbol is the complex power $`\langle\xi\rangle^z` of the Japanese bracket
+({name}`TauCeti.japaneseBracketCpow`). For real $`z = s` it is the Bessel potential of order $`s`,
+and the orders add under composition.
 
-For Schwartz functions with values in a complex Hilbert space, the `H^r` norm of `J^z u` is the
-`H^{r + re z}` norm of `u`, so imaginary orders act isometrically on every `H^r`, and `z ↦ J^z u` is
-holomorphic with values in every `H^r = H^{r,2}`. These are the analytic families of weights used in
-Stein's interpolation argument.
+For Schwartz functions with values in a complex Hilbert space, the $`H^r` norm of $`J^z u` is the
+$`H^{r + re z}` norm of $`u`, so imaginary orders act isometrically on every $`H^r`, and
+$`z \mapsto J^z u` is holomorphic with values in every $`H^r = H^{r,2}`. These are the analytic
+families of weights used in Stein's interpolation argument.
 
 ## Main declarations
 
-* `SchwartzMap.besselPotentialCLM z`: the Bessel potential `J^z` of complex order on Schwartz
-  space, with `SchwartzMap.fourier_besselPotentialCLM_apply`,
-  `SchwartzMap.besselPotentialCLM_besselPotentialCLM_apply` and the comparison
-  `SchwartzMap.toTemperedDistributionCLM_besselPotentialCLM_ofReal` with Mathlib's
-  `TemperedDistribution.besselPotential` at real orders.
-* `SchwartzMap.norm_toBesselPotentialSpaceCLM_besselPotentialCLM`:
-  `‖J^z u‖_{H^r} = ‖u‖_{H^{r + re z}}`.
-* `SchwartzMap.hasDerivAt_toBesselPotentialSpaceCLM_besselPotentialCLM`: `z ↦ J^z u` is holomorphic
-  with values in `H^r`.
+* {forward}`SchwartzMap.besselPotentialCLM` of $`z`: the Bessel potential $`J^z` of complex order on
+  Schwartz space, with {forward}`SchwartzMap.fourier_besselPotentialCLM_apply`,
+  {forward}`SchwartzMap.besselPotentialCLM_besselPotentialCLM_apply` and the comparison
+  {forward}`SchwartzMap.toTemperedDistributionCLM_besselPotentialCLM_ofReal` with Mathlib's
+  {name}`TemperedDistribution.besselPotential` at real orders.
+* {forward}`SchwartzMap.norm_toBesselPotentialSpaceCLM_besselPotentialCLM`:
+  $`\|J^z u\|_{H^r} = \|u\|_{H^{r + \operatorname{re} z}}`.
+* {forward}`SchwartzMap.hasDerivAt_toBesselPotentialSpaceCLM_besselPotentialCLM`: $`z \mapsto J^z u`
+  is holomorphic with values in $`H^r`.
 -/
 
 public section
@@ -53,11 +56,12 @@ section Normed
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The **Bessel potential of complex order** `z` on Schwartz functions: the Fourier multiplier
-`J^z u = 𝓕⁻ (⟨ξ⟩ ^ z 𝓕 u)` whose symbol is the complex power `⟨ξ⟩ ^ z` of the Japanese bracket
-`⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`. For real `z = s` it is the Bessel potential of order `s`
-(`SchwartzMap.besselPotentialCLM_ofReal`), and the orders add under composition
-(`SchwartzMap.besselPotentialCLM_besselPotentialCLM_apply`). -/
+/-- The *Bessel potential of complex order* {lean}`z` on Schwartz functions: the Fourier multiplier
+$`J^z u = \mathcal{F}^- (\langle\xi\rangle^z \mathcal{F} u)` whose symbol is the complex power
+$`\langle\xi\rangle^z` of the Japanese bracket $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`. For
+real $`z = s` it is the Bessel potential of order $`s`
+({forward}`SchwartzMap.besselPotentialCLM_ofReal`), and the orders add under composition
+({forward}`SchwartzMap.besselPotentialCLM_besselPotentialCLM_apply`). -/
 def besselPotentialCLM (z : ℂ) : 𝓢(E, F) →L[ℂ] 𝓢(E, F) :=
   fourierMultiplierCLM F (TauCeti.japaneseBracketCpow z)
 
@@ -66,8 +70,8 @@ theorem besselPotentialCLM_def (z : ℂ) :
       fourierMultiplierCLM F (TauCeti.japaneseBracketCpow z) :=
   (rfl)
 
-/-- At a real order `s` the Bessel potential is the Fourier multiplier with symbol
-`(1 + ‖ξ‖ ^ 2) ^ (s / 2)`, the one defining the inclusion of Schwartz functions into `H^{s,p}`. -/
+/-- At a real order {lean}`s` the Bessel potential is the Fourier multiplier with symbol
+$`(1 + \|\xi\|^2)^{s / 2}`, the one defining the inclusion of Schwartz functions into $`H^{s,p}`. -/
 theorem besselPotentialCLM_ofReal (s : ℝ) :
     besselPotentialCLM (E := E) (F := F) (s : ℂ) =
       fourierMultiplierCLM F (fun ξ : E ↦ (((1 + ‖ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ)) := by
@@ -78,7 +82,7 @@ theorem besselPotentialCLM_ofReal (s : ℝ) :
 
 variable [CompleteSpace F]
 
-/-- The Fourier transform of `J^z u` is `⟨ξ⟩ ^ z 𝓕 u`. -/
+/-- The Fourier transform of $`J^z u` is $`\langle\xi\rangle^z \mathcal{F} u`. -/
 @[simp]
 theorem fourier_besselPotentialCLM_apply (z : ℂ) (u : 𝓢(E, F)) (ξ : E) :
     𝓕 (besselPotentialCLM z u) ξ = TauCeti.japaneseBracketCpow z ξ • 𝓕 u ξ := by
@@ -92,7 +96,7 @@ theorem besselPotentialCLM_zero :
     funext TauCeti.japaneseBracketCpow_zero
   rw [besselPotentialCLM, h, fourierMultiplierCLM_const, one_smul]
 
-/-- The orders of Bessel potentials add: `J^w (J^z u) = J^(z + w) u`. -/
+/-- The orders of Bessel potentials add: $`J^w (J^z u) = J^{z + w} u`. -/
 @[simp]
 theorem besselPotentialCLM_besselPotentialCLM_apply (z w : ℂ) (u : 𝓢(E, F)) :
     besselPotentialCLM w (besselPotentialCLM z u) = besselPotentialCLM (z + w) u := by
@@ -104,22 +108,24 @@ theorem besselPotentialCLM_besselPotentialCLM_apply (z w : ℂ) (u : 𝓢(E, F))
   funext ξ
   rw [Pi.mul_apply, TauCeti.japaneseBracketCpow_add, mul_comm]
 
-/-- The orders of Bessel potentials add: `J^w ∘ J^z = J^(z + w)`. -/
+/-- The orders of Bessel potentials add: $`J^w \circ J^z = J^{z + w}`. -/
 theorem besselPotentialCLM_compL_besselPotentialCLM (z w : ℂ) :
     besselPotentialCLM (E := E) (F := F) w ∘L besselPotentialCLM z =
       besselPotentialCLM (z + w) := by
   ext1 u
   exact besselPotentialCLM_besselPotentialCLM_apply z w u
 
-/-- At a real order `s`, the Bessel potential of a Schwartz function is Mathlib's Bessel potential
-`TemperedDistribution.besselPotential E F s` of the corresponding tempered distribution. -/
+/-- At a real order {lean}`s`, the Bessel potential of a Schwartz function is Mathlib's Bessel
+potential {lean}`TemperedDistribution.besselPotential E F s` of the corresponding tempered
+distribution. -/
 theorem toTemperedDistributionCLM_besselPotentialCLM_ofReal (s : ℝ) (u : 𝓢(E, F)) :
     (besselPotentialCLM (s : ℂ) u : 𝓢'(E, F)) =
       TemperedDistribution.besselPotential E F s (u : 𝓢'(E, F)) := by
   rw [besselPotentialCLM_ofReal, TemperedDistribution.besselPotential,
     TemperedDistribution.fourierMultiplierCLM_toTemperedDistributionCLM_eq (by fun_prop)]
 
-/-- The `Lᵖ` part of a Schwartz function in `H^{r,p}` is its Bessel potential of order `r`. -/
+/-- The $`L^p` part of a Schwartz function in $`H^{r,p}` is its Bessel potential of order {lean}`r`.
+-/
 theorem toLp_toBesselPotentialSpaceCLM_eq_besselPotentialCLM (r : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (u : 𝓢(E, F)) :
     (toBesselPotentialSpaceCLM r p u).toLp = (besselPotentialCLM (r : ℂ) u).toLp p := by
@@ -131,8 +137,9 @@ section Hilbert
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **The Bessel potentials shift the order of the `H^r` norms.** The `H^r` norm of `J^z u` is the
-`H^{r + re z}` norm of `u`; in particular imaginary orders act isometrically on every `H^r`. -/
+/-- *The Bessel potentials shift the order of the $`H^r` norms.* The $`H^r` norm of $`J^z u` is the
+$`H^{r + re z}` norm of {lean}`u`; in particular imaginary orders act isometrically on every $`H^r`.
+-/
 @[simp]
 theorem norm_toBesselPotentialSpaceCLM_besselPotentialCLM (r : ℝ) (z : ℂ) (u : 𝓢(E, H)) :
     ‖toBesselPotentialSpaceCLM r 2 (besselPotentialCLM z u)‖ =
@@ -149,10 +156,10 @@ theorem norm_toBesselPotentialSpaceCLM_besselPotentialCLM (r : ℝ) (z : ℂ) (u
   rw [← mul_assoc, ← Real.rpow_add h1]
   ring_nf
 
-/-- **The Bessel potentials depend holomorphically on the order.** For a Schwartz function `u`
-and every real `r`, the map `z ↦ J^z u` into `H^r` is complex differentiable, with derivative
-`J^z (log ⟨D⟩ u)`, where `log ⟨D⟩` is the Fourier multiplier with symbol
-`log ⟨ξ⟩ = log (1 + ‖ξ‖ ^ 2) / 2`. -/
+/-- *The Bessel potentials depend holomorphically on the order.* For a Schwartz function {lean}`u`
+and every real {lean}`r`, the map $`z \mapsto J^z u` into $`H^r` is complex differentiable, with
+derivative $`J^z (\log \langle D\rangle u)`, where $`\log \langle D\rangle` is the Fourier
+multiplier with symbol $`\log \langle\xi\rangle = \log (1 + \|\xi\|^2) / 2`. -/
 theorem hasDerivAt_toBesselPotentialSpaceCLM_besselPotentialCLM (r : ℝ) (u : 𝓢(E, H)) (z : ℂ) :
     HasDerivAt (fun w ↦ toBesselPotentialSpaceCLM r 2 (besselPotentialCLM w u))
       (toBesselPotentialSpaceCLM r 2 (besselPotentialCLM z

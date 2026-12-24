@@ -13,51 +13,58 @@ import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
 import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation of operators on the Hilbert scale of Bessel-potential spaces
 
-Let `E₁` and `E₂` be finite-dimensional real inner product spaces and `H^s = H^{s,2}` Mathlib's
-Bessel-potential spaces of functions on `E₁` or `E₂` with values in a complex Hilbert space. This
-file proves that the scale `(H^s)_{s ∈ ℝ}` interpolates operators: if a linear map `T` from
-Schwartz functions on `E₁` to Schwartz functions on `E₂` is bounded `H^{s₀} → H^{t₀}` with norm
-at most `M₀` and `H^{s₁} → H^{t₁}` with norm at most `M₁`, then for `0 ≤ θ ≤ 1` it is bounded
-`H^{s_θ} → H^{t_θ}` with norm at most `M₀ ^ (1 - θ) M₁ ^ θ`, where `s_θ = (1 - θ) s₀ + θ s₁`
-and `t_θ = (1 - θ) t₀ + θ t₁`.
+Let $`E_1` and $`E_2` be finite-dimensional real inner product spaces and $`H^s = H^{s,2}` Mathlib's
+Bessel-potential spaces of functions on $`E_1` or $`E_2` with values in a complex Hilbert space.
+This file proves that the scale $`(H^s)_{s \in \mathbb{R}}` interpolates operators: if a linear map
+$`T` from Schwartz functions on $`E_1` to Schwartz functions on $`E_2` is bounded
+$`H^{s_0} \to H^{t_0}` with norm at most $`M_0` and $`H^{s_1} \to H^{t_1}` with norm at most $`M_1`,
+then for $`0 \le \theta \le 1` it is bounded $`H^{s_{\theta}} \to H^{t_{\theta}}` with norm at most
+$`M_0^{1 - \theta} M_1^{\theta}`, where $`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and
+$`t_{\theta} = (1 - \theta) t_0 + \theta t_1`.
 
 The proof is Stein's argument with an analytic family of weights. The tool is the Bessel potential
-of complex order (`SchwartzMap.besselPotentialCLM`), the Fourier multiplier `J^z` with symbol the
-complex power `⟨ξ⟩ ^ z` of the Japanese bracket. The `H^r` norm of `J^z u` is the `H^{r + re z}`
-norm of `u` (`SchwartzMap.norm_toBesselPotentialSpaceCLM_besselPotentialCLM`), so imaginary orders
-act isometrically on every `H^r`, and its dependence on `z` is holomorphic in every `H^r`
-(`SchwartzMap.hasDerivAt_toBesselPotentialSpaceCLM_besselPotentialCLM`).
+of complex order ({name}`SchwartzMap.besselPotentialCLM`), the Fourier multiplier $`J^z` with symbol
+the complex power $`\langle\xi\rangle^z` of the Japanese bracket. The $`H^r` norm of $`J^z u` is the
+$`H^{r + re z}` norm of $`u`
+({name}`SchwartzMap.norm_toBesselPotentialSpaceCLM_besselPotentialCLM`), so imaginary orders act
+isometrically on every $`H^r`, and its dependence on $`z` is holomorphic in every $`H^r`
+({name}`SchwartzMap.hasDerivAt_toBesselPotentialSpaceCLM_besselPotentialCLM`).
 
-Given Schwartz functions `u` and `v`, the function
+Given Schwartz functions $`u` and $`v`, the function
 
-`G z = ∫ ⟪J^{d(conj z)} v, T (J^{c(z)} u)⟫`, `c(z) = s_θ - s_z`, `d(z) = t_z - t_θ`,
+$`G(z) = \int \langle J^{d(\overline{z})} v, T(J^{c(z)} u) \rangle`, $`c(z) = s_{\theta} - s_z`,
+$`d(z) = t_z - t_{\theta}`,
 
-is entire, bounded on the strip `0 ≤ re z ≤ 1`, and on the two boundary lines the duality of
-`H^{-t_j}` and `H^{t_j}` under the `L²` pairing
-(`SchwartzMap.norm_integral_inner_le_norm_toBesselPotentialSpaceCLM_mul_norm`) bounds it by
-`M_j ‖u‖_{H^{s_θ}} ‖v‖_{H^{-t_θ}}`. Hadamard's three-lines theorem then bounds `G θ = ∫ ⟪v, T u⟫`,
-and the choice `v = J^{2 t_θ} (T u)` turns this into the norm bound
-(`SchwartzMap.norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm`). Since Schwartz functions
-are dense, `T` then extends to a bounded operator `H^{s_θ} → H^{t_θ}`
-(`SchwartzMap.exists_apply_toBesselPotentialSpaceCLM_eq_and_norm_le_rpow_mul_rpow`).
+is entire, bounded on the strip $`0 \le re z \le 1`, and on the two boundary lines the duality of
+$`H^{-t_j}` and $`H^{t_j}` under the $`L^2` pairing
+({name}`SchwartzMap.norm_integral_inner_le_norm_toBesselPotentialSpaceCLM_mul_norm`) bounds it by
+$`M_j \|u\|_{H^{s_{\theta}}} \|v\|_{H^{-t_{\theta}}}`. Hadamard's three-lines theorem then bounds
+$`G(\theta) = \int \langle v, T(u) \rangle`, and the choice $`v = J^{2 t_{\theta}} (T u)` turns this
+into the norm bound
+({forward}`SchwartzMap.norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm`). Since Schwartz
+functions are dense, $`T` then extends to a bounded operator $`H^{s_{\theta}} \to H^{t_{\theta}}`
+({forward}`SchwartzMap.exists_apply_toBesselPotentialSpaceCLM_eq_and_norm_le_rpow_mul_rpow`).
 
 ## Main declarations
 
-* `SchwartzMap.norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm`: the interpolation
+* {forward}`SchwartzMap.norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm`: the interpolation
   inequality.
-* `SchwartzMap.exists_apply_toBesselPotentialSpaceCLM_eq_and_norm_le_rpow_mul_rpow`: the
-  interpolated operator `H^{s_θ} → H^{t_θ}`.
-* `SchwartzMap.HasSobolevExtension.interpolate`: the same statement for continuous linear maps of
-  Schwartz spaces in the composable form `SchwartzMap.HasSobolevExtension`.
+* {forward}`SchwartzMap.exists_apply_toBesselPotentialSpaceCLM_eq_and_norm_le_rpow_mul_rpow`: the
+  interpolated operator $`H^{s_{\theta}} \to H^{t_{\theta}}`.
+* {forward}`SchwartzMap.HasSobolevExtension.interpolate`: the same statement for continuous linear
+  maps of Schwartz spaces in the composable form {name}`SchwartzMap.HasSobolevExtension`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976, §§4.1, 6.4.
-* E. M. Stein, *Interpolation of linear operators*, Trans. Amer. Math. Soc. 83 (1956), 482–492.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, §§4.1, 6.4.
+* E. M. Stein, _Interpolation of linear operators_, Trans. Amer. Math. Soc. 83 (1956), 482–492.
 -/
 
 public section
@@ -78,8 +85,9 @@ section Interpolation
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- A linear map `T` of Schwartz spaces that is bounded `H^s → H^t` sends a family whose image in
-`H^s` is complex differentiable to a family whose image in `H^t` is complex differentiable. -/
+/-- A linear map {lean}`T` of Schwartz spaces that is bounded $`H^s \to H^t` sends a family whose
+image in $`H^s` is complex differentiable to a family whose image in $`H^t` is complex
+differentiable. -/
 private theorem hasDerivAt_toBesselPotentialSpaceCLM_apply {T : 𝓢(E₁, V) →ₗ[ℂ] 𝓢(E₂, W)}
     {s t M : ℝ}
     (hT : ∀ u, ‖toBesselPotentialSpaceCLM t 2 (T u)‖ ≤ M * ‖toBesselPotentialSpaceCLM s 2 u‖)
@@ -92,8 +100,9 @@ private theorem hasDerivAt_toBesselPotentialSpaceCLM_apply {T : 𝓢(E₁, V) �
   refine (Asymptotics.IsBigO.of_bound M (.of_forall fun h ↦ ?_)).trans_isLittleO hf
   simpa only [map_sub, map_smul] using hT (f (z + h) - f z - h • f')
 
-/-- For a linear map `T` of Schwartz spaces that is bounded `H^s → H^t`, the pairing
-`z ↦ ∫ ⟪J^{a' + b' conj z} v, T (J^{a + b z} u)⟫` along affine families of orders is entire. -/
+/-- For a linear map {lean}`T` of Schwartz spaces that is bounded $`H^s \to H^t`, the pairing
+$`z \mapsto \int \langle J^{a' + b' \overline{z}} v, T(J^{a + b z} u) \rangle` along affine families
+of orders is entire. -/
 private theorem differentiable_integral_inner_besselPotentialCLM {T : 𝓢(E₁, V) →ₗ[ℂ] 𝓢(E₂, W)}
     {s t M : ℝ}
     (hT : ∀ u, ‖toBesselPotentialSpaceCLM t 2 (T u)‖ ≤ M * ‖toBesselPotentialSpaceCLM s 2 u‖)
@@ -120,9 +129,10 @@ private theorem differentiable_integral_inner_besselPotentialCLM {T : 𝓢(E₁,
   refine (hΨ.inner_comp_conj hΦ).differentiableAt.congr_of_eventuallyEq (.of_forall fun w ↦ ?_)
   exact (inner_toLp_toBesselPotentialSpaceCLM_neg t _ _).symm
 
-/-- For a linear map `T` of Schwartz spaces with `‖T u‖_{H^r} ≤ M ‖u‖_{H^s}`, the duality of
-`H^{-r}` and `H^r` bounds the pairing `∫ ⟪J^{a' + b' conj z} v, T (J^{a + b z} u)⟫` by
-`‖v‖_{H^{-r + a' + b' re z}} M ‖u‖_{H^{s + a + b re z}}`. -/
+/-- For a linear map {lean}`T` of Schwartz spaces with $`\|T u\|_{H^r} \le M \|u\|_{H^s}`, the
+duality of $`H^{-r}` and $`H^r` bounds the pairing
+$`\int \langle J^{a' + b' \overline{z}} v, T(J^{a + b z} u) \rangle` by
+$`\|v\|_{H^{-r + a' + b' \operatorname{re} z}} M \|u\|_{H^{s + a + b \operatorname{re} z}}`. -/
 private theorem norm_integral_inner_besselPotentialCLM_le {T : 𝓢(E₁, V) →ₗ[ℂ] 𝓢(E₂, W)}
     {r s M : ℝ}
     (hT : ∀ u, ‖toBesselPotentialSpaceCLM r 2 (T u)‖ ≤ M * ‖toBesselPotentialSpaceCLM s 2 u‖)
@@ -139,8 +149,10 @@ private theorem norm_integral_inner_besselPotentialCLM_le {T : 𝓢(E₁, V) →
   gcongr
   exact hT _
 
-/-- Under the hypotheses of `norm_integral_inner_besselPotentialCLM_le` with `0 ≤ M`, the pairing
-`∫ ⟪J^{a' + b' conj z} v, T (J^{a + b z} u)⟫` is bounded on the strip `0 ≤ re z ≤ 1`. -/
+/-- Under the hypotheses of {name}`norm_integral_inner_besselPotentialCLM_le` with $`0 \le M`, the
+pairing $`\int \langle J^{a' + b' \overline{z}} v, T(J^{a + b z} u) \rangle` is bounded on the strip
+$`0 \le re z \le 1`.
+-/
 private theorem bddAbove_norm_integral_inner_besselPotentialCLM {T : 𝓢(E₁, V) →ₗ[ℂ] 𝓢(E₂, W)}
     {r s M : ℝ} (hM : 0 ≤ M)
     (hT : ∀ u, ‖toBesselPotentialSpaceCLM r 2 (T u)‖ ≤ M * ‖toBesselPotentialSpaceCLM s 2 u‖)
@@ -162,11 +174,11 @@ private theorem bddAbove_norm_integral_inner_besselPotentialCLM {T : 𝓢(E₁, 
   · exact BesselPotentialSpace.norm_inclusion_apply_le _ _
   · exact BesselPotentialSpace.norm_inclusion_apply_le _ _
 
-/-- **Interpolation on the Hilbert scale of Bessel-potential spaces.** Let `T` be a linear map of
-Schwartz spaces with `‖T u‖_{H^{t₀}} ≤ M₀ ‖u‖_{H^{s₀}}` and `‖T u‖_{H^{t₁}} ≤ M₁ ‖u‖_{H^{s₁}}`.
-Then for `0 ≤ θ ≤ 1`,
-`‖T u‖_{H^{t_θ}} ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖u‖_{H^{s_θ}}`, where `s_θ = (1 - θ) s₀ + θ s₁` and
-`t_θ = (1 - θ) t₀ + θ t₁`. -/
+/-- *Interpolation on the Hilbert scale of Bessel-potential spaces.* Let {lean}`T` be a linear map
+of Schwartz spaces with $`\|T u\|_{H^{t_0}} \le M_0 \|u\|_{H^{s_0}}` and
+$`\|T u\|_{H^{t_1}} \le M_1 \|u\|_{H^{s_1}}`. Then for $`0 \le \theta \le 1`,
+$`\|T u\|_{H^{t_{\theta}}} \le M_0^{1 - \theta} M_1^{\theta} \|u\|_{H^{s_{\theta}}}`, where
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and $`t_{\theta} = (1 - \theta) t_0 + \theta t_1`. -/
 theorem norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm {T : 𝓢(E₁, V) →ₗ[ℂ] 𝓢(E₂, W)}
     {s₀ s₁ t₀ t₁ M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ u, ‖toBesselPotentialSpaceCLM t₀ 2 (T u)‖ ≤ M₀ * ‖toBesselPotentialSpaceCLM s₀ 2 u‖)
@@ -247,10 +259,10 @@ theorem norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm {T : 𝓢(E₁,
     exact mul_nonneg (mul_nonneg (Real.rpow_nonneg hM₀ _) (Real.rpow_nonneg hM₁ _)) hX0
   · exact le_of_mul_le_mul_left h3 hN0
 
-/-- **Interpolated operators on the Hilbert scale.** Under the hypotheses of
-`SchwartzMap.norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm`, the linear map `T` of
-Schwartz spaces extends to a bounded operator `H^{s_θ} → H^{t_θ}` of norm at most
-`M₀ ^ (1 - θ) M₁ ^ θ`. -/
+/-- *Interpolated operators on the Hilbert scale.* Under the hypotheses of
+{name}`SchwartzMap.norm_toBesselPotentialSpaceCLM_le_rpow_mul_rpow_mul_norm`, the linear map
+{lean}`T` of Schwartz spaces extends to a bounded operator $`H^{s_{\theta}} \to H^{t_{\theta}}` of
+norm at most $`M_0^{1 - \theta} M_1^{\theta}`. -/
 theorem exists_apply_toBesselPotentialSpaceCLM_eq_and_norm_le_rpow_mul_rpow
     {T : 𝓢(E₁, V) →ₗ[ℂ] 𝓢(E₂, W)}
     {s₀ s₁ t₀ t₁ M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
@@ -269,10 +281,10 @@ theorem exists_apply_toBesselPotentialSpaceCLM_eq_and_norm_le_rpow_mul_rpow
   · exact LinearMap.opNorm_extendOfNorm_le hdense
       (mul_nonneg (Real.rpow_nonneg hM₀ _) (Real.rpow_nonneg hM₁ _)) hbd
 
-/-- **Interpolation of Sobolev extensions.** If a continuous linear map `A` of Schwartz spaces
-extends to bounded operators `H^{s₀} → H^{t₀}` and `H^{s₁} → H^{t₁}`, then for `0 ≤ θ ≤ 1` it
-extends to a bounded operator `H^{s_θ} → H^{t_θ}`, where `s_θ = (1 - θ) s₀ + θ s₁` and
-`t_θ = (1 - θ) t₀ + θ t₁`. -/
+/-- *Interpolation of Sobolev extensions.* If a continuous linear map {lean}`A` of Schwartz spaces
+extends to bounded operators $`H^{s_0} \to H^{t_0}` and $`H^{s_1} \to H^{t_1}`, then for
+$`0 \le \theta \le 1` it extends to a bounded operator $`H^{s_{\theta}} \to H^{t_{\theta}}`, where
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and $`t_{\theta} = (1 - \theta) t_0 + \theta t_1`. -/
 theorem HasSobolevExtension.interpolate {A : 𝓢(E₁, V) →L[ℂ] 𝓢(E₁, W)} {s₀ s₁ t₀ t₁ : ℝ}
     (h₀ : HasSobolevExtension A s₀ t₀) (h₁ : HasSobolevExtension A s₁ t₁) {θ : ℝ}
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :

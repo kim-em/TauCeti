@@ -9,53 +9,58 @@ public import TauCeti.Analysis.Sobolev.Circle.Basic
 
 import Mathlib.Analysis.Calculus.SmoothSeries
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative on the circle Sobolev spaces
 
-Differentiating the Fourier monomial `e^{2πinx/T}` on the circle `AddCircle T` multiplies it by
-`2πin/T`. On the Fourier-coefficient Sobolev spaces `H^s` of
-`TauCeti/Analysis/Sobolev/Circle/Basic.lean`, differentiation is therefore the operator that
-multiplies the `n`-th coefficient by `2πin/T`. Since `|n| (1 + |n|) ^ s ≤ (1 + |n|) ^ (s + 1)`, it
-is a bounded operator `H^t → H^s` as soon as `s + 1 ≤ t`: differentiation costs exactly one order
-of regularity, for every real order, including fractional and negative orders.
+Differentiating the Fourier monomial $`e^{2\pi i n x/T}` on the circle {name}`AddCircle` of $`T`
+multiplies it by $`2\pi i n/T`. On the Fourier-coefficient Sobolev spaces $`H^s` of
+{module}`TauCeti.Analysis.Sobolev.Circle.Basic`, differentiation is therefore the operator that
+multiplies the $`n`-th coefficient by $`2\pi i n/T`. Since $`|n| (1 + |n|)^s \le (1 + |n|)^{s + 1}`,
+it is a bounded operator $`H^t \to H^s` as soon as $`s + 1 \le t`: differentiation costs exactly one
+order of regularity, for every real order, including fractional and negative orders.
 
-For `s > 1/2` the elements of `H^s` are continuous functions. If moreover `s + 1 ≤ t`, then the
-continuous representative of `a ∈ H^t` is differentiable in the classical sense, and its derivative
-is the continuous representative of the element of `H^s` given by this operator. The loss of one
-order is what governs the differentiability of reparametrizations of boundary maps (see
-`TauCeti/Analysis/Sobolev/Circle/Rotation.lean`).
+For $`s > 1/2` the elements of $`H^s` are continuous functions. If moreover $`s + 1 \le t`, then the
+continuous representative of $`a \in H^t` is differentiable in the classical sense, and its
+derivative is the continuous representative of the element of $`H^s` given by this operator. The
+loss of one order is what governs the differentiability of reparametrizations of boundary maps (see
+{module -checked}`TauCeti.Analysis.Sobolev.Circle.Rotation`).
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.derivative T h`: for `h : s + 1 ≤ t`, the bounded operator
-  `H^t → H^s` multiplying the `n`-th Fourier coefficient by `2πin/T`.
+* {forward}`TauCeti.CircleSobolev.derivative` applied to $`T` and $`h`: for $`h : s + 1 \le t`, the
+  bounded operator $`H^t \to H^s` multiplying the $`n`-th Fourier coefficient by $`2\pi i n/T`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.norm_derivative_le`: `‖derivative T h a‖ ≤ 2π/T ‖a‖`.
-* `TauCeti.CircleSobolev.norm_sq_le_of_derivative`: conversely, the `H^(s + 1)` norm is
-  controlled by the `H^s` norms of a function and of its derivative.
-* `TauCeti.CircleSobolev.derivative_eq_zero_iff`: the kernel of the derivative consists of the
-  constant functions.
-* `TauCeti.CircleSobolev.exists_inclusion_eq_and_derivative_eq_of_le`: for `s ≤ t + 1`, an
-  element of `H^s` whose formal derivative lies in `H^t` lies in `H^(t + 1)`.
-* `TauCeti.CircleSobolev.bijective_derivative_add_inclusion`: `ζ ↦ ζ' + ζ` is a bijection
-  `H^(s + 1) → H^s`, since it multiplies the `n`-th Fourier coefficient by the nonvanishing factor
-  `1 + 2πin/T`; `TauCeti.CircleSobolev.derivativeAddInclusionEquiv` is the resulting continuous
-  linear equivalence, whose inverse divides the coefficients by that factor
-  (`TauCeti.CircleSobolev.coeff_derivativeAddInclusionEquiv_symm`). More generally
-  `ζ ↦ ζ' + c ζ` is a bijection for every `c` with `Re c ≠ 0`
-  (`TauCeti.CircleSobolev.bijective_derivative_add_smul_inclusion`).
-* `TauCeti.CircleSobolev.hasDerivAt_toContinuousMap`: for `s > 1/2`, the continuous representative
-  of `a ∈ H^t` is differentiable, with derivative the continuous representative of
-  `derivative T h a`.
-* `TauCeti.CircleSobolev.inner_derivative_inclusion`: integration by parts, `⟪a', b⟫ = -⟪a, b'⟫`
-  in `H^s`.
+* {forward}`TauCeti.CircleSobolev.norm_derivative_le`:
+  $`\|\operatorname{derivative}(T, h, a)\| \le \frac{2\pi}{T} \|a\|`.
+* {forward}`TauCeti.CircleSobolev.norm_sq_le_of_derivative`: conversely, the $`H^{s + 1}` norm is
+  controlled by the $`H^s` norms of a function and of its derivative.
+* {forward}`TauCeti.CircleSobolev.derivative_eq_zero_iff`: the kernel of the derivative consists of
+  the constant functions.
+* {forward}`TauCeti.CircleSobolev.exists_inclusion_eq_and_derivative_eq_of_le`: for $`s \le t + 1`,
+  an element of $`H^s` whose formal derivative lies in $`H^t` lies in $`H^{t + 1}`.
+* {forward}`TauCeti.CircleSobolev.bijective_derivative_add_inclusion`:
+  $`\zeta \mapsto \zeta' + \zeta` is a bijection $`H^{s + 1} \to H^s`, since it multiplies the
+  $`n`-th Fourier coefficient by the nonvanishing factor $`1 + 2\pi i n/T`;
+  {forward}`TauCeti.CircleSobolev.derivativeAddInclusionEquiv` is the resulting continuous linear
+  equivalence, whose inverse divides the coefficients by that factor
+  ({forward}`TauCeti.CircleSobolev.coeff_derivativeAddInclusionEquiv_symm`). More generally
+  $`\zeta \mapsto \zeta' + c \zeta` is a bijection for every $`c` with $`\operatorname{Re} c \ne 0`
+  ({forward}`TauCeti.CircleSobolev.bijective_derivative_add_smul_inclusion`).
+* {forward}`TauCeti.CircleSobolev.hasDerivAt_toContinuousMap`: for $`s > 1/2`, the continuous
+  representative of $`a \in H^t` is differentiable, with derivative the continuous representative of
+  $`\operatorname{derivative}(T, h, a)`.
+* {forward}`TauCeti.CircleSobolev.inner_derivative_inclusion`: integration by parts,
+  $`\langle a', b\rangle = -\langle a, b'\rangle` in $`H^s`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, Chapter 3 (Sobolev spaces on the torus via
+* M. E. Taylor, _Partial Differential Equations I_, Chapter 3 (Sobolev spaces on the torus via
   Fourier series).
 -/
 
@@ -72,8 +77,8 @@ namespace CircleSobolev
 variable {s t : ℝ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable (T : ℝ) [hT : Fact (0 < T)]
 
-/-- The derivative factor costs one order of regularity: for `s + 1 ≤ t`,
-`(1 + |n|) ^ s |2πin/T| ≤ 2π/T (1 + |n|) ^ t`. -/
+/-- The derivative factor costs one order of regularity: for $`s + 1 \le t`,
+$`(1 + |n|)^s |2\pi i n/T| \le \frac{2\pi}{T} (1 + |n|)^t`. -/
 private theorem weight_mul_norm_derivFactor_le (h : s + 1 ≤ t) (n : ℤ) :
     weight s n * ‖(2 * π * I * n / T : ℂ)‖ ≤ 2 * π / T * weight t n := by
   have hw : weight s n * |(n : ℝ)| ≤ weight t n := by
@@ -86,9 +91,9 @@ private theorem weight_mul_norm_derivFactor_le (h : s + 1 ≤ t) (n : ℤ) :
   calc weight s n * (2 * π / T * |(n : ℝ)|) = 2 * π / T * (weight s n * |(n : ℝ)|) := by ring
     _ ≤ 2 * π / T * weight t n := mul_le_mul_of_nonneg_left hw hc
 
-/-- For `s + 1 ≤ t`, the derivative `H^t → H^s` on the circle `AddCircle T`: it multiplies the
-`n`-th Fourier coefficient by `2πin/T`, the factor by which differentiation multiplies the
-monomial `e^{2πinx/T}`. -/
+/-- For $`s + 1 \le t`, the derivative $`H^t \to H^s` on the circle {lean}`AddCircle T`: it
+multiplies the $`n`-th Fourier coefficient by $`2\pi i n/T`, the factor by which differentiation
+multiplies the monomial $`e^{2\pi i n x/T}`. -/
 def derivative (h : s + 1 ≤ t) : CircleSobolev t E →L[ℂ] CircleSobolev s E :=
   fourierMultiplierOfBound (fun n ↦ (2 * π * I * n / T : ℂ)) (weight_mul_norm_derivFactor_le T h)
 
@@ -97,7 +102,8 @@ theorem coeff_derivative (h : s + 1 ≤ t) (a : CircleSobolev t E) (n : ℤ) :
     (derivative T h a).coeff n = (2 * π * I * n / T : ℂ) • a.coeff n :=
   coeff_fourierMultiplierOfBound _ a n
 
-/-- Differentiation costs one order of regularity: `‖derivative T h a‖ ≤ 2π/T ‖a‖`. -/
+/-- Differentiation costs one order of regularity:
+$`\|\operatorname{derivative}(T, h, a)\| \le \frac{2\pi}{T} \|a\|`. -/
 theorem norm_derivative_le (h : s + 1 ≤ t) (a : CircleSobolev t E) :
     ‖derivative T h a‖ ≤ 2 * π / T * ‖a‖ :=
   norm_fourierMultiplierOfBound_le _ a
@@ -107,8 +113,8 @@ theorem opNorm_derivative_le (h : s + 1 ≤ t) :
   ContinuousLinearMap.opNorm_le_bound _ (div_nonneg (by positivity) hT.out.le)
     (norm_derivative_le T h)
 
-/-- Conversely, for `t = s + 1` the norm of `H^t` is controlled by the `H^s` norms of a function
-and of its derivative: `‖a‖² ≤ 2 ‖a‖²_{H^s} + 2 (T/2π)² ‖a'‖²_{H^s}`. -/
+/-- Conversely, for $`t = s + 1` the norm of $`H^t` is controlled by the $`H^s` norms of a function
+and of its derivative: $`\|a\|^2 \le 2 \|a\|_{H^s}^2 + 2 (T/2\pi)^2 \|a'\|_{H^s}^2`. -/
 theorem norm_sq_le_of_derivative (h : s + 1 = t) (a : CircleSobolev t E) :
     ‖a‖ ^ 2 ≤ 2 * ‖inclusion (show s ≤ t by linarith) a‖ ^ 2 +
       2 * (T / (2 * π)) ^ 2 * ‖derivative T h.le a‖ ^ 2 := by
@@ -146,8 +152,8 @@ theorem inclusion_derivative {r : ℝ} (hrs : r ≤ s) (h : s + 1 ≤ t) (a : Ci
     inclusion hrs (derivative T h a) = derivative T (by linarith) a :=
   CircleSobolev.ext (funext fun n ↦ by simp)
 
-/-- The kernel of the derivative consists of the constant functions: `derivative T h a = 0`
-exactly when every Fourier coefficient of `a` other than the zeroth one vanishes. -/
+/-- The kernel of the derivative consists of the constant functions: {lean}`derivative T h a = 0`
+exactly when every Fourier coefficient of {lean}`a` other than the zeroth one vanishes. -/
 theorem derivative_eq_zero_iff (h : s + 1 ≤ t) (a : CircleSobolev t E) :
     derivative T h a = 0 ↔ a = single 0 (a.coeff 0) := by
   refine ⟨fun ha ↦ CircleSobolev.ext (funext fun n ↦ ?_), fun ha ↦ ?_⟩
@@ -161,9 +167,10 @@ theorem derivative_eq_zero_iff (h : s + 1 ≤ t) (a : CircleSobolev t E) :
   · rw [ha, derivative_single]
     simp
 
-/-- **Regularity from the derivative.** For `s ≤ t + 1`, an element of `H^s` whose formal
-derivative lies in `H^t` lies in `H^(t + 1)`: if `2πin/T • a.coeff n` is the coefficient sequence
-of some `b ∈ H^t`, then `a` comes from an element of `H^(t + 1)` whose derivative is `b`. -/
+/-- *Regularity from the derivative.* For $`s \le t + 1`, an element of $`H^s` whose formal
+derivative lies in $`H^t` lies in $`H^{t + 1}`: if
+$`\frac{2\pi i n}{T} \cdot \operatorname{coeff}(a, n)` is the coefficient sequence of some
+$`b \in H^t`, then {lean}`a` comes from an element of $`H^{t + 1}` whose derivative is {lean}`b`. -/
 theorem exists_inclusion_eq_and_derivative_eq_of_le (hst : s ≤ t + 1) (a : CircleSobolev s E)
     (b : CircleSobolev t E) (hb : ∀ n, b.coeff n = (2 * π * I * n / T : ℂ) • a.coeff n) :
     ∃ c : CircleSobolev (t + 1) E, inclusion hst c = a ∧ derivative T le_rfl c = b := by
@@ -200,31 +207,34 @@ theorem exists_inclusion_eq_and_derivative_eq_of_le (hst : s ≤ t + 1) (a : Cir
     CircleSobolev.ext (funext fun n ↦ ?_)⟩
   rw [coeff_derivative, hb]
 
-/-- The case `t = s` of `exists_inclusion_eq_and_derivative_eq_of_le`: an element of `H^s` whose
-formal derivative lies in `H^s` lies in `H^(s + 1)`. If the sequence `2πin/T • a.coeff n` is the
-coefficient sequence of some `b ∈ H^s`, then `a` comes from an element of `H^(s + 1)` whose
-derivative is `b`. -/
+/-- The case $`t = s` of {name}`exists_inclusion_eq_and_derivative_eq_of_le`: an element of $`H^s`
+whose formal derivative lies in $`H^s` lies in $`H^{s + 1}`. If the sequence
+$`\frac{2\pi i n}{T} \cdot \operatorname{coeff}(a, n)` is the coefficient sequence of some
+$`b \in H^s`, then {lean}`a` comes from an element of $`H^{s + 1}` whose derivative is {lean}`b`. -/
 theorem exists_inclusion_eq_and_derivative_eq (a b : CircleSobolev s E)
     (hb : ∀ n, b.coeff n = (2 * π * I * n / T : ℂ) • a.coeff n) :
     ∃ c : CircleSobolev (s + 1) E, inclusion (by linarith) c = a ∧ derivative T le_rfl c = b :=
   exists_inclusion_eq_and_derivative_eq_of_le T (by linarith) a b hb
 
 omit hT in
-/-- The Fourier multiplier `1 + 2πin/T` of `ζ ↦ ζ' + ζ` does not vanish: its real part is `1`. -/
+/-- The Fourier multiplier $`1 + 2\pi i n/T` of $`\zeta \mapsto \zeta' + \zeta` does not vanish: its
+real part is $`1`. -/
 private theorem one_add_derivFactor_ne_zero (n : ℤ) : (1 + 2 * π * I * n / T : ℂ) ≠ 0 := by
   intro h
   have := congrArg Complex.re h
   simp [Complex.div_re] at this
 
 omit hT in
-/-- The Fourier multiplier `c + 2πin/T` of `ζ ↦ ζ' + c ζ` has modulus at least `|Re c|`. -/
+/-- The Fourier multiplier $`c + 2\pi i n/T` of $`\zeta \mapsto \zeta' + c \zeta` has modulus at
+least $`|\operatorname{Re} c|`. -/
 private theorem abs_re_le_norm_add_derivFactor (c : ℂ) (n : ℤ) :
     |c.re| ≤ ‖(c + 2 * π * I * n / T : ℂ)‖ := by
   refine le_trans (le_of_eq ?_) (Complex.abs_re_le_norm _)
   simp [Complex.div_re]
 
-/-- **`ζ ↦ ζ' + c ζ` is a bijection `H^(s + 1) → H^s` when `Re c ≠ 0`.** It multiplies the `n`-th
-Fourier coefficient by `c + 2πin/T`, whose real part `Re c` does not vanish. -/
+/-- *$`\zeta \mapsto \zeta' + c \zeta` is a bijection $`H^{s + 1} \to H^s` when
+$`\operatorname{Re} c \ne 0`.* It multiplies the $`n`-th Fourier coefficient by $`c + 2\pi i n/T`,
+whose real part $`\operatorname{Re} c` does not vanish. -/
 theorem bijective_derivative_add_smul_inclusion (h : s + 1 = t) {c : ℂ} (hc : c.re ≠ 0) :
     Function.Bijective
       (derivative T h.le + c • inclusion (by linarith) :
@@ -258,8 +268,8 @@ theorem bijective_derivative_add_smul_inclusion (h : s + 1 = t) {c : ℂ} (hc : 
     refine ⟨d, ?_⟩
     rw [add_apply, smul_apply, hdb, hda, sub_add_cancel]
 
-/-- **`ζ ↦ ζ' + ζ` is a bijection `H^(s + 1) → H^s`.** It multiplies the `n`-th Fourier
-coefficient by `1 + 2πin/T`, which never vanishes. -/
+/-- *$`\zeta \mapsto \zeta' + \zeta` is a bijection $`H^{s + 1} \to H^s`.* It multiplies the $`n`-th
+Fourier coefficient by $`1 + 2\pi i n/T`, which never vanishes. -/
 theorem bijective_derivative_add_inclusion (h : s + 1 = t) :
     Function.Bijective
       (derivative T h.le + inclusion (by linarith) :
@@ -267,7 +277,7 @@ theorem bijective_derivative_add_inclusion (h : s + 1 = t) :
   simpa only [one_smul] using
     bijective_derivative_add_smul_inclusion (E := E) T h (c := 1) (by simp)
 
-/-- `ζ ↦ ζ' + ζ`, as a continuous linear equivalence `H^(s + 1) ≃ H^s`. -/
+/-- $`\zeta \mapsto \zeta' + \zeta`, as a continuous linear equivalence $`H^{s + 1} \simeq H^s`. -/
 def derivativeAddInclusionEquiv [CompleteSpace E] (h : s + 1 = t) :
     CircleSobolev t E ≃L[ℂ] CircleSobolev s E :=
   ContinuousLinearEquiv.ofBijective (derivative T h.le + inclusion (by linarith))
@@ -286,7 +296,8 @@ theorem derivativeAddInclusionEquiv_apply [CompleteSpace E] (h : s + 1 = t)
     derivativeAddInclusionEquiv T h a = derivative T h.le a + inclusion (by linarith) a :=
   (rfl)
 
-/-- The inverse of `ζ ↦ ζ' + ζ` divides the `n`-th Fourier coefficient by `1 + 2πin/T`. -/
+/-- The inverse of $`\zeta \mapsto \zeta' + \zeta` divides the {lean}`n`-th Fourier coefficient by
+$`1 + 2\pi i n/T`. -/
 @[simp]
 theorem coeff_derivativeAddInclusionEquiv_symm [CompleteSpace E] (h : s + 1 = t)
     (b : CircleSobolev s E) (n : ℤ) :
@@ -298,9 +309,9 @@ theorem coeff_derivativeAddInclusionEquiv_symm [CompleteSpace E] (h : s + 1 = t)
     coeff_inclusion] at hb
   rw [eq_inv_smul_iff₀ (one_add_derivFactor_ne_zero T n), ← hb, add_smul, one_smul, add_comm]
 
-/-- For `s > 1/2` and `s + 1 ≤ t`, the continuous representative `x ↦ a(x)` of `a ∈ H^t` is
-differentiable as a function of `x : ℝ`, and its derivative is the continuous representative of
-`derivative T h a`. -/
+/-- For $`s > 1/2` and $`s + 1 \le t`, the continuous representative $`x \mapsto a(x)` of
+$`a \in H^t` is differentiable as a function of $`x : \mathbb{R}`, and its derivative is the
+continuous representative of {lean}`derivative T h a`. -/
 theorem hasDerivAt_toContinuousMap [CompleteSpace E] (hs : 1 / 2 < s) (h : s + 1 ≤ t)
     (a : CircleSobolev t E) (x : ℝ) :
     HasDerivAt (fun y : ℝ ↦ toContinuousMap T (by linarith) a y)
@@ -322,9 +333,10 @@ theorem hasDerivAt_toContinuousMap [CompleteSpace E] (hs : 1 / 2 < s) (h : s + 1
       rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]) x using 1
   exact tsum_congr fun n ↦ by rw [coeff_derivative, smul_smul, mul_comm]
 
-/-- **Integration by parts on the circle.** The derivative is skew-adjoint for the inner product
-of `H^s`: `⟪a', b⟫ = -⟪a, b'⟫` for `a, b ∈ H^t` with `s + 1 ≤ t`, both regarded in `H^s`. On the
-Fourier side, the factor `2πin/T` of the derivative is purely imaginary. -/
+/-- *Integration by parts on the circle.* The derivative is skew-adjoint for the inner product of
+$`H^s`: $`\langle a', b\rangle = -\langle a, b'\rangle` for $`a, b \in H^t` with $`s + 1 \le t`,
+both regarded in $`H^s`. On the Fourier side, the factor $`2\pi i n/T` of the derivative is purely
+imaginary. -/
 theorem inner_derivative_inclusion {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     (h : s + 1 ≤ t) (a b : CircleSobolev t F) :
     inner ℂ (derivative T h a) (inclusion (by linarith) b) =

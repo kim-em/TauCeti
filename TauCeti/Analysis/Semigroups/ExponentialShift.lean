@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Semigroups.GrowthBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential shifts of strongly continuous semigroups
 
 This file defines the exponentially shifted C₀-semigroup
-`t ↦ exp (-lambda t) • S(t)`.  Shifting is the standard way to move a growth bound
-`(ω, M)` to `(ω - lambda, M)`, and in particular to turn a semigroup with bound
-`(lambda, 1)` into a contraction semigroup.
+$`t \mapsto \exp(-\lambda t) \cdot S(t)`.  Shifting is the standard way to move a growth bound
+$`(\omega, M)` to $`(\omega - \lambda, M)`, and in particular to turn a semigroup with bound
+$`(\lambda, 1)` into a contraction semigroup.
 
 ## References
 The construction is standard in the Hille--Yosida theory of C₀-semigroups; see
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Ch. II.
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Ch. II.
 -/
 
 public section
@@ -32,10 +35,10 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 namespace StronglyContinuousSemigroup
 
-/-- The exponential shift of a C₀-semigroup by `lambda`.
+/-- The exponential shift of a C₀-semigroup by {lean}`lambda`.
 
-At nonnegative time `t`, this is the semigroup `exp (-lambda t) • S(t)`.  It shifts
-growth exponents by subtracting `lambda`; see `HasGrowthBound.expShift`. -/
+At nonnegative time $`t`, this is the semigroup $`\exp(-\operatorname{lambda}(t)) \cdot S(t)`. It
+shifts growth exponents by subtracting {lean}`lambda`; see {forward}`HasGrowthBound.expShift`. -/
 def expShift (S : StronglyContinuousSemigroup X) (lambda : ℝ) :
     StronglyContinuousSemigroup X where
   toFun t := Real.exp (-(lambda * (t : ℝ))) • S t
@@ -64,7 +67,7 @@ theorem expShift_apply (S : StronglyContinuousSemigroup X) (lambda : ℝ) (t : �
     S.expShift lambda t = Real.exp (-(lambda * (t : ℝ))) • S t := by
   rw [expShift]; rfl
 
-/-- Pointwise form of `StronglyContinuousSemigroup.expShift_apply`. -/
+/-- Pointwise form of {name}`StronglyContinuousSemigroup.expShift_apply`. -/
 theorem expShift_apply_apply (S : StronglyContinuousSemigroup X) (lambda : ℝ) (t : ℝ≥0) (x : X) :
     S.expShift lambda t x = Real.exp (-(lambda * (t : ℝ))) • S t x :=
   by rw [expShift_apply, smul_apply]
@@ -122,8 +125,8 @@ theorem expShift {S : StronglyContinuousSemigroup X} {ω M lambda : ℝ}
 
 end HasGrowthBound
 
-/-- A semigroup with growth bound `(lambda, 1)` becomes a contraction semigroup after
-exponential shifting by `lambda`. -/
+/-- A semigroup with growth bound {lean}`(lambda, 1)` becomes a contraction semigroup after
+exponential shifting by {lean}`lambda`. -/
 def expShiftContraction (S : StronglyContinuousSemigroup X) (lambda : ℝ)
     (hb : S.HasGrowthBound lambda 1) : ContractionSemigroup X where
   toStronglyContinuousSemigroup := S.expShift lambda
@@ -134,14 +137,14 @@ def expShiftContraction (S : StronglyContinuousSemigroup X) (lambda : ℝ)
     rw [sub_self, zero_mul, Real.exp_zero, mul_one] at hbound
     exact hbound
 
-/-- The C₀-semigroup underlying `expShiftContraction` is the exponential shift. -/
+/-- The C₀-semigroup underlying {name}`expShiftContraction` is the exponential shift. -/
 @[simp]
 theorem expShiftContraction_toStronglyContinuousSemigroup
     (S : StronglyContinuousSemigroup X) (lambda : ℝ) (hb : S.HasGrowthBound lambda 1) :
     (S.expShiftContraction lambda hb).toStronglyContinuousSemigroup = S.expShift lambda := by
   rw [expShiftContraction]
 
-/-- Native operator formula for `expShiftContraction`. -/
+/-- Native operator formula for {name}`expShiftContraction`. -/
 @[simp]
 theorem expShiftContraction_apply (S : StronglyContinuousSemigroup X) (lambda : ℝ)
     (hb : S.HasGrowthBound lambda 1) (t : ℝ≥0) :

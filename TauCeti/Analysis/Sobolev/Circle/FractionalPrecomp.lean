@@ -9,61 +9,67 @@ public import TauCeti.Analysis.Sobolev.Circle.Slobodeckij
 
 import TauCeti.Analysis.Calculus.Deriv.AddCircle
 import TauCeti.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Circle diffeomorphisms act on the fractional Sobolev spaces `H^s`, `0 < s < 1`
+# Circle diffeomorphisms act on the fractional Sobolev spaces $`H^s`, $`0 < s < 1`
 
-A boundary circle of a cut Riemann surface carries no preferred coordinate, so the Sobolev spaces
-of boundary maps must not depend on the parametrization: a fixed diffeomorphism `φ` of the circle
-should induce a bounded isomorphism `u ↦ u ∘ φ` of `H^s`.
-`TauCeti/Analysis/Sobolev/Circle/Diffeomorphism.lean` treats the integer orders. This file treats
-the fractional orders `0 < s < 1`, which include the orders `1/2 < s < 1` at which `H^s` consists
-of continuous functions.
+A boundary circle of a cut Riemann surface carries no preferred coordinate, so the Sobolev spaces of
+boundary maps must not depend on the parametrization: a fixed diffeomorphism $`\varphi` of the
+circle should induce a bounded isomorphism $`u \mapsto u \circ \varphi` of $`H^s`.
+{module -checked}`TauCeti.Analysis.Sobolev.Circle.Diffeomorphism` treats the integer orders. This
+file treats the fractional orders $`0 < s < 1`, which include the orders $`1/2 < s < 1` at which
+$`H^s` consists of continuous functions.
 
-The Fourier description of `H^s` does not see precomposition, but the Gagliardo–Slobodeckij
-description does (`TauCeti.CircleSobolev.exists_inclusion_eq_iff_slobodeckijEnergy_ne_top`). The
-energy of order `s` is the double integral
+The Fourier description of $`H^s` does not see precomposition, but the Gagliardo–Slobodeckij
+description does ({name}`TauCeti.CircleSobolev.exists_inclusion_eq_iff_slobodeckijEnergy_ne_top`).
+The energy of order $`s` is the double integral
 
-`∫∫ ‖u y - u x‖² / ‖y - x‖ ^ (1 + 2 s) dy dx`,
+$`\iint \frac{\|u(y) - u(x)\|^2}{\|y - x\|^{1 + 2 s}} \, dy \, dx`,
 
-so if `φ` is `K`-Lipschitz and pushes Haar measure forward to at most `C` times Haar measure, then
-the energy of `u ∘ φ` is at most `C² K ^ (1 + 2 s)` times the energy of `u`
-(`TauCeti.CircleSobolev.slobodeckijEnergy_precomp_le`): the Lipschitz bound compares the two
-kernels, and the measure bound is used once in each variable. Hence precomposition with `φ`
-preserves `H^s`, and it is a continuous linear map of `H^s` by the closed graph theorem.
+so if $`\varphi` is $`K`-Lipschitz and pushes Haar measure forward to at most $`C` times Haar
+measure, then the energy of $`u \circ \varphi` is at most $`C^2 K^{1 + 2 s}` times the energy of
+$`u` ({forward}`TauCeti.CircleSobolev.slobodeckijEnergy_precomp_le`): the Lipschitz bound compares
+the two kernels, and the measure bound is used once in each variable. Hence precomposition with
+$`\varphi` preserves $`H^s`, and it is a continuous linear map of $`H^s` by the closed graph
+theorem.
 
-A map of the circle with a differentiable lift `F`, `0 < c ≤ F' ≤ M`, satisfies both bounds with
-`K = M` and `C = c⁻¹`, and its inverse satisfies them with `K = c⁻¹` and `C = M`. So precomposition
-with it is a continuous linear automorphism of `H^s` for every `0 < s < 1`. Only these two bounds
-on `F'` are used: neither continuity nor higher regularity of `F'` is assumed, whereas the integer
-orders of `TauCeti/Analysis/Sobolev/Circle/Diffeomorphism.lean` use a smooth derivative.
+A map of the circle with a differentiable lift $`F`, $`0 < c \le F' \le M`, satisfies both bounds
+with $`K = M` and $`C = c^{-1}`, and its inverse satisfies them with $`K = c^{-1}` and $`C = M`. So
+precomposition with it is a continuous linear automorphism of $`H^s` for every $`0 < s < 1`. Only
+these two bounds on $`F'` are used: neither continuity nor higher regularity of $`F'` is assumed,
+whereas the integer orders of {module -checked}`TauCeti.Analysis.Sobolev.Circle.Diffeomorphism` use
+a smooth derivative.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.precompFractional`: for `0 < s < 1` and a Lipschitz map `φ` of the
-  circle pushing Haar measure forward to a bounded multiple of itself, the continuous linear map
-  `u ↦ u ∘ φ` of `H^s`.
-* `TauCeti.CircleSobolev.precompFractionalEquivOfLift`: for `0 < s < 1` and `φ` with lift `F`,
-  `0 < c ≤ F' ≤ M`, the continuous linear automorphism `u ↦ u ∘ φ` of `H^s`.
+* {forward}`TauCeti.CircleSobolev.precompFractional`: for $`0 < s < 1` and a Lipschitz map
+  $`\varphi` of the circle pushing Haar measure forward to a bounded multiple of itself, the
+  continuous linear map $`u \mapsto u \circ \varphi` of $`H^s`.
+* {forward}`TauCeti.CircleSobolev.precompFractionalEquivOfLift`: for $`0 < s < 1` and $`\varphi`
+  with lift $`F`, $`0 < c \le F' \le M`, the continuous linear automorphism
+  $`u \mapsto u \circ \varphi` of $`H^s`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.slobodeckijEnergy_precomp_le`: the energy of `u ∘ φ` is at most
-  `C² K ^ (1 + 2 s)` times the energy of `u`.
-* `TauCeti.CircleSobolev.inclusion_precompFractional` and
-  `TauCeti.CircleSobolev.inclusion_precompFractionalEquivOfLift`: in `H⁰` these operators are
-  precomposition with `φ`.
-* `TauCeti.CircleSobolev.precompFractionalEquivOfLift_symm_eq`: the inverse is precomposition
-  with the inverse map of the circle, presented by any of its lifts.
-* `TauCeti.CircleSobolev.inclusion_precompFractionalEquivOfLift_of_le`: the operators on the
-  different fractional orders are compatible with the inclusions `H^s → H^t`, `t ≤ s`.
+* {forward}`TauCeti.CircleSobolev.slobodeckijEnergy_precomp_le`: the energy of $`u \circ \varphi` is
+  at most $`C^2 K^{1 + 2 s}` times the energy of $`u`.
+* {forward}`TauCeti.CircleSobolev.inclusion_precompFractional` and
+  {forward}`TauCeti.CircleSobolev.inclusion_precompFractionalEquivOfLift`: in $`H^0` these operators
+  are precomposition with $`\varphi`.
+* {forward}`TauCeti.CircleSobolev.precompFractionalEquivOfLift_symm_eq`: the inverse is
+  precomposition with the inverse map of the circle, presented by any of its lifts.
+* {forward}`TauCeti.CircleSobolev.inclusion_precompFractionalEquivOfLift_of_le`: the operators on
+  the different fractional orders are compatible with the inclusions $`H^s \to H^t`, $`t \le s`.
 
 ## References
 
 * E. Di Nezza, G. Palatucci and E. Valdinoci, *Hitchhiker's guide to the fractional Sobolev
-  spaces*, Bull. Sci. Math. **136** (2012), 521–573, for the Gagliardo seminorm.
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, for the Sobolev spaces of boundary maps on which
+  spaces*, Bull. Sci. Math. *136* (2012), 521–573, for the Gagliardo seminorm.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, for the Sobolev spaces of boundary maps on which
   the Hardy decompositions of cut Riemann surfaces are carried out.
 -/
 
@@ -84,9 +90,9 @@ variable {T : ℝ} [hT : Fact (0 < T)] {s : ℝ} {φ : AddCircle T → AddCircle
 /-! ### Precomposition and the energy -/
 
 omit hT in
-/-- The kernels before and after a `K`-Lipschitz map: `‖y - x‖ ^ -(1 + 2 s)` is at most
-`K ^ (1 + 2 s) ‖φ y - φ x‖ ^ -(1 + 2 s)` wherever the integrand `‖g (φ y) - g (φ x)‖²` is
-nonzero. -/
+/-- The kernels before and after a {lean}`K`-Lipschitz map: $`\|y - x\|^{-(1 + 2 s)}` is at most
+$`K^{1 + 2 s} \|\varphi(y) - \varphi(x)\|^{-(1 + 2 s)}` wherever the integrand
+$`\|g(\varphi(y)) - g(\varphi(x))\|^2` is nonzero. -/
 private theorem enorm_sub_sq_mul_le (hs : 0 ≤ 1 + 2 * s) (hK : LipschitzWith K φ)
     (g : AddCircle T → ℂ) (x y : AddCircle T) :
     ‖g (φ y) - g (φ x)‖ₑ ^ 2 * ENNReal.ofReal (‖y - x‖ ^ (1 + 2 * s))⁻¹ ≤
@@ -113,9 +119,10 @@ private theorem enorm_sub_sq_mul_le (hs : 0 ≤ 1 + 2 * s) (hK : LipschitzWith K
   rw [mul_left_comm, ← ENNReal.ofReal_mul (by positivity)]
   gcongr
 
-/-- **Precomposition and the Gagliardo–Slobodeckij energy.** If `φ` is `K`-Lipschitz and pushes
-Haar measure forward to at most `C` times Haar measure, then the energy of order `s` of `a ∘ φ`
-is at most `C² K ^ (1 + 2 s)` times that of `a`, for every `s` with `1 + 2 s ≥ 0`. -/
+/-- *Precomposition and the Gagliardo–Slobodeckij energy.* If {lean}`φ` is {lean}`K`-Lipschitz and
+pushes Haar measure forward to at most {lean}`C` times Haar measure, then the energy of order
+{lean}`s` of $`a \circ \varphi` is at most $`C^2 K^{1 + 2 s}` times that of {lean}`a`, for every
+{lean}`s` with $`1 + 2 s \ge 0`. -/
 theorem slobodeckijEnergy_precomp_le (hs : 0 ≤ 1 + 2 * s) (hK : LipschitzWith K φ)
     (hC : C ≠ ∞) (hmap : (haarAddCircle : Measure (AddCircle T)).map φ ≤ C • haarAddCircle)
     (a : CircleSobolev 0 ℂ) :
@@ -162,11 +169,11 @@ theorem slobodeckijEnergy_precomp_le (hs : 0 ≤ 1 + 2 * s) (hK : LipschitzWith 
         rw [lintegral_smul_measure, smul_eq_mul]
         ring
 
-/-! ### Precomposition on `H^s` -/
+/-! ### Precomposition on $`H^s` -/
 
-/-- **Precomposition preserves `H^s`, `0 < s < 1`.** If `φ` is Lipschitz and pushes Haar measure
-forward to at most `C` times Haar measure, then for `u ∈ H^s` the function `u ∘ φ ∈ H⁰` comes from
-an element of `H^s`. -/
+/-- *Precomposition preserves $`H^s`, $`0 < s < 1`.* If {lean}`φ` is Lipschitz and pushes Haar
+measure forward to at most {lean}`C` times Haar measure, then for $`u \in H^s` the function
+$`u \circ \varphi \in H^0` comes from an element of $`H^s`. -/
 theorem exists_inclusion_eq_precomp (hs0 : 0 < s) (hs1 : s < 1) (hK : LipschitzWith K φ)
     (hC : C ≠ ∞) (hmap : (haarAddCircle : Measure (AddCircle T)).map φ ≤ C • haarAddCircle)
     (a : CircleSobolev s ℂ) :
@@ -178,17 +185,17 @@ theorem exists_inclusion_eq_precomp (hs0 : 0 < s) (hs1 : s < 1) (hK : LipschitzW
   exact ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.pow_ne_top hC) ENNReal.ofReal_ne_top)
     (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hD a))
 
-/-- **Precomposition on `H^s`, `0 < s < 1`.** For a `K`-Lipschitz map `φ` of the circle pushing
-Haar measure forward to at most `C` times Haar measure, `C < ∞`, the continuous linear map
-`u ↦ u ∘ φ` of `H^s`. It is continuous by the closed graph theorem. -/
+/-- *Precomposition on $`H^s`, $`0 < s < 1`.* For a {lean}`K`-Lipschitz map {lean}`φ` of the circle
+pushing Haar measure forward to at most {lean}`C` times Haar measure, $`C < \infty`, the continuous
+linear map $`u \mapsto u \circ \varphi` of $`H^s`. It is continuous by the closed graph theorem. -/
 def precompFractional (hs0 : 0 < s) (hs1 : s < 1) (hK : LipschitzWith K φ) (hC : C ≠ ∞)
     (hmap : (haarAddCircle : Measure (AddCircle T)).map φ ≤ C • haarAddCircle) :
     CircleSobolev s ℂ →L[ℂ] CircleSobolev s ℂ :=
   restrict hs0.le hs0.le (precomp T hK.continuous.measurable hC hmap)
     (exists_inclusion_eq_precomp hs0 hs1 hK hC hmap)
 
-/-- In `H⁰`, `precompFractional` is the precomposition `precomp`: the inclusion of `u ∘ φ` into
-`H⁰` is the precomposition of the inclusion of `u`. -/
+/-- In $`H^0`, {name}`precompFractional` is the precomposition {name}`precomp`: the inclusion of
+$`u \circ \varphi` into $`H^0` is the precomposition of the inclusion of $`u`. -/
 @[simp]
 theorem inclusion_precompFractional (hs0 : 0 < s) (hs1 : s < 1) (hK : LipschitzWith K φ)
     (hC : C ≠ ∞) (hmap : (haarAddCircle : Measure (AddCircle T)).map φ ≤ C • haarAddCircle)
@@ -206,8 +213,8 @@ variable {F F' : ℝ → ℝ} {c M : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
   (hc : 0 < c) (hcF : ∀ x, c ≤ F' x) (hMF : ∀ x, F' x ≤ M)
 
 include hs1 in
-/-- Precomposition with `φ` preserves `H^s`: `φ` is `M`-Lipschitz and pushes Haar measure forward
-to at most `c⁻¹` times Haar measure. -/
+/-- Precomposition with {lean}`φ` preserves $`H^s`: {lean}`φ` is {lean}`M`-Lipschitz and pushes Haar
+measure forward to at most $`c^{-1}` times Haar measure. -/
 private theorem exists_inclusion_eq_precompEquivOfLift (a : CircleSobolev s ℂ) :
     ∃ b : CircleSobolev s ℂ,
       inclusion hs0.le b = precompEquivOfLift hF hper hφ hc hcF hMF (inclusion hs0.le a) := by
@@ -218,8 +225,8 @@ private theorem exists_inclusion_eq_precompEquivOfLift (a : CircleSobolev s ℂ)
     (map_haarAddCircle_le_of_lift hF hper hφ hc hcF) a
 
 include hs1 in
-/-- The inverse precomposition preserves `H^s`: the inverse map of the circle has a lift with
-derivative between `M⁻¹` and `c⁻¹`, so precomposition with it preserves `H^s` as well. -/
+/-- The inverse precomposition preserves $`H^s`: the inverse map of the circle has a lift with
+derivative between $`M^{-1}` and $`c^{-1}`, so precomposition with it preserves $`H^s` as well. -/
 private theorem exists_inclusion_eq_precompEquivOfLift_symm (b : CircleSobolev s ℂ) :
     ∃ a : CircleSobolev s ℂ, inclusion hs0.le a =
       (precompEquivOfLift hF hper hφ hc hcF hMF).symm (inclusion hs0.le b) := by
@@ -229,25 +236,27 @@ private theorem exists_inclusion_eq_precompEquivOfLift_symm (b : CircleSobolev s
   rw [precompEquivOfLift_symm_eq hF hper hφ hc hcF hMF hG hperG hψ hM hMG hcG hψφ]
   exact exists_inclusion_eq_precompEquivOfLift hs0 hs1 hG hperG hψ hM hMG hcG b
 
-/-- **Circle diffeomorphisms act on `H^s`, `0 < s < 1`.** Let `φ` be the map of the circle with
-lift `F`, so that `F (x + T) = F x + T` and `φ x = F x`, and suppose that `F` is differentiable
-with `0 < c ≤ F' ≤ M`. Then for every `0 < s < 1`, `u ↦ u ∘ φ` is a continuous linear
-automorphism of `H^s`. Its inverse is precomposition with the inverse map of the circle
-(`TauCeti.CircleSobolev.precompFractionalEquivOfLift_symm_eq`). -/
+/-- *Circle diffeomorphisms act on $`H^s`, $`0 < s < 1`.* Let {lean}`φ` be the map of the circle
+with lift {lean}`F`, so that {lean}`∀ x, F (x + T) = F x + T` and $`\varphi x = F x`, and suppose
+that {lean}`F` is differentiable with $`0 < c \le F' \le M`. Then for every $`0 < s < 1`,
+$`u \mapsto u \circ \varphi` is a continuous linear automorphism of $`H^s`. Its inverse is
+precomposition with the inverse map of the circle
+({forward}`TauCeti.CircleSobolev.precompFractionalEquivOfLift_symm_eq`). -/
 def precompFractionalEquivOfLift : CircleSobolev s ℂ ≃L[ℂ] CircleSobolev s ℂ :=
   restrictEquiv hs0.le hs0.le (precompEquivOfLift hF hper hφ hc hcF hMF)
     (exists_inclusion_eq_precompEquivOfLift hs0 hs1 hF hper hφ hc hcF hMF)
     (exists_inclusion_eq_precompEquivOfLift_symm hs0 hs1 hF hper hφ hc hcF hMF)
 
-/-- In `H⁰`, precomposition on `H^s` is the precomposition `precompEquivOfLift`: the inclusion of
-`u ∘ φ` into `H⁰` is the precomposition of the inclusion of `u`. -/
+/-- In $`H^0`, precomposition on $`H^s` is the precomposition {name}`precompEquivOfLift`: the
+inclusion of $`u \circ \varphi` into $`H^0` is the precomposition of the inclusion of $`u`. -/
 @[simp]
 theorem inclusion_precompFractionalEquivOfLift (a : CircleSobolev s ℂ) :
     inclusion hs0.le (precompFractionalEquivOfLift hs0 hs1 hF hper hφ hc hcF hMF a) =
       precompEquivOfLift hF hper hφ hc hcF hMF (inclusion hs0.le a) :=
   inclusion_restrictEquiv _ _ _ _ _ a
 
-/-- In `H⁰`, the inverse of precomposition on `H^s` is the inverse of `precompEquivOfLift`. -/
+/-- In $`H^0`, the inverse of precomposition on $`H^s` is the inverse of {name}`precompEquivOfLift`.
+-/
 @[simp]
 theorem inclusion_precompFractionalEquivOfLift_symm (a : CircleSobolev s ℂ) :
     inclusion hs0.le ((precompFractionalEquivOfLift hs0 hs1 hF hper hφ hc hcF hMF).symm a) =
@@ -255,7 +264,7 @@ theorem inclusion_precompFractionalEquivOfLift_symm (a : CircleSobolev s ℂ) :
   inclusion_restrictEquiv_symm _ _ _ _ _ a
 
 /-- Precomposition on the different fractional orders is compatible with the inclusions
-`H^s → H^t`. -/
+$`H^s \to H^t`. -/
 theorem inclusion_precompFractionalEquivOfLift_of_le {t : ℝ} (ht0 : 0 < t) (hts : t ≤ s)
     (a : CircleSobolev s ℂ) :
     inclusion hts (precompFractionalEquivOfLift hs0 hs1 hF hper hφ hc hcF hMF a) =
@@ -264,9 +273,9 @@ theorem inclusion_precompFractionalEquivOfLift_of_le {t : ℝ} (ht0 : 0 < t) (ht
   inclusion_injective ht0.le (by
     simp only [inclusion_inclusion, inclusion_precompFractionalEquivOfLift])
 
-/-- The inverse of `precompFractionalEquivOfLift` is `precompFractionalEquivOfLift` for the
-inverse map `ψ` of the circle, presented by any lift `G` of `ψ` with derivative between two
-positive constants. -/
+/-- The inverse of {name}`precompFractionalEquivOfLift` is {name}`precompFractionalEquivOfLift` for
+the inverse map {lean}`ψ` of the circle, presented by any lift {lean}`G` of {lean}`ψ` with
+derivative between two positive constants. -/
 theorem precompFractionalEquivOfLift_symm_eq {ψ : AddCircle T → AddCircle T} {G G' : ℝ → ℝ}
     {c' M' : ℝ} (hG : ∀ x, HasDerivAt G (G' x) x) (hperG : ∀ x, G (x + T) = G x + T)
     (hψ : ∀ x : ℝ, ψ x = G x) (hc' : 0 < c') (hcG : ∀ x, c' ≤ G' x) (hMG : ∀ x, G' x ≤ M')

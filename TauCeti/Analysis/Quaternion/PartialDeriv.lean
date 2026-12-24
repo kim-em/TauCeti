@@ -14,55 +14,64 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Algebra.Quaternion.MulMatrix
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Calculus.FDeriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of quaternion-valued functions
 
-Write a function `f : E → ℍ` on a real normed space as `f = K + iL + jM + kN`, with real
-component functions `K = re ∘ f`, `L = imI ∘ f`, `M = imJ ∘ f` and `N = imK ∘ f`. If `f` has real
-Fréchet derivative `f'` at `x`, then the derivative of each component in the direction `v` is the
-corresponding coordinate of `f' v`. For `E = ℍ` and `v = 1, i, j, k`
-these are the partial derivatives `∂ₜ, ∂ₓ, ∂ᵧ, ∂_z` of `K, L, M, N` in the coordinates
-`q = t + i x + j y + k z`.
+Write a function $`f : E \to \mathbb{H}` on a real normed space as $`f = K + iL + jM + kN`, with
+real component functions $`K = re \circ f`, $`L = \operatorname{imI} \circ f`,
+$`M = \operatorname{imJ} \circ f` and $`N = \operatorname{imK} \circ f`. If $`f` has real Fréchet
+derivative $`f'` at $`x`, then the derivative of each component in the direction $`v` is the
+corresponding coordinate of $`f'(v)`. For $`E = \mathbb{H}` and $`v = 1, i, j, k` these are the
+partial derivatives $`\partial_t, \partial_x, \partial_y, \partial_z` of $`K, L, M, N` in the
+coordinates $`q = t + i x + j y + k z`.
 
-Combined with the component equations of `TauCeti.Algebra.Quaternion.MulMatrix`, this decides
-from the sixteen partial derivatives `K_t, …, N_z` whether a real Fréchet derivative
-`D : ℍ →L[ℝ] ℍ` is a left multiplication `L_a = ContinuousLinearMap.mul ℝ ℍ a`, the shape of the
-derivative of a function with a right quotient derivative, or a right multiplication
-`R_b = (ContinuousLinearMap.mul ℝ ℍ).flip b`, the shape of the derivative of a function with a
-left quotient derivative:
+Combined with the component equations of {module}`TauCeti.Algebra.Quaternion.MulMatrix`, this
+decides from the sixteen partial derivatives $`K_t, \ldots, N_z` whether a real Fréchet derivative
+$`D`, a continuous $`\mathbb{R}`-linear map from $`\mathbb{H}` to $`\mathbb{H}`, is a left
+multiplication $`L_a`, that is {name}`ContinuousLinearMap.mul` over $`\mathbb{R}` and $`\mathbb{H}`
+applied to $`a`, the shape of the derivative of a function with a right quotient derivative, or a
+right multiplication $`R_b`, that is {name}`ContinuousLinearMap.flip` of
+{name}`ContinuousLinearMap.mul` over $`\mathbb{R}` and $`\mathbb{H}`, applied to $`b`, the shape of
+the derivative of a function with a left quotient derivative:
 
-```text
+```
 L_a:  K_t = L_x = M_y = N_z,  K_x = -L_t = M_z = -N_y,
       K_y = -L_z = -M_t = N_x,  K_z = L_y = -M_x = -N_t;
 R_b:  K_t = L_x = M_y = N_z,  K_x = -L_t = -M_z = N_y,
       K_y = L_z = -M_t = -N_x,  K_z = -L_y = M_x = -N_t.
 ```
 
-For example `q ↦ i * q` has `K = -x`, `L = t`, `M = -z`, `N = y`, satisfying the first system
-and not the second (`M_z = -1` while `-K_x = 1`), and conjugation `q ↦ star q` satisfies neither,
-since `K_t = 1` and `L_x = -1`.
+For example $`q \mapsto i \cdot q` has $`K = -x`, $`L = t`, $`M = -z`, $`N = y`, satisfying the
+first system and not the second ($`M_z = -1` while $`-K_x = 1`), and conjugation
+{lean}`fun q : Quaternion ℝ ↦ star q` satisfies neither, since $`K_t = 1` and $`L_x = -1`.
 
 ## Main results
 
-* `Quaternion.fderiv_re_apply`, `Quaternion.fderiv_imI_apply`, `Quaternion.fderiv_imJ_apply`,
-  `Quaternion.fderiv_imK_apply`: the derivative of a component of `f` is the component of the
-  derivative of `f`.
-* `Quaternion.hasFDerivAt_coe_comp_iff`, `Quaternion.coe_re_of_hasFDerivAt_coe_comp`: for a
-  real-valued `g`, the real derivatives of `y ↦ (g y : ℍ)` are those of `g` viewed in `ℍ`, so they
-  take real values.
-* `Quaternion.exists_eq_mul_iff_components`: a continuous real-linear map `ℍ →L[ℝ] ℍ` is a left
-  multiplication exactly when its partials satisfy the first system above.
-* `Quaternion.exists_eq_mul_flip_iff_components`: it is a right multiplication exactly when its
-  partials satisfy the second system.
-* `Quaternion.exists_hasFDerivAt_coeComplex_comp`: a function `g (t + i x)` with `g : ℂ → ℂ`
-  complex differentiable has partials `g'`, `i * g'`, `0`, `0`.
+* {forward}`Quaternion.fderiv_re_apply`, {forward}`Quaternion.fderiv_imI_apply`,
+  {forward}`Quaternion.fderiv_imJ_apply`, {forward}`Quaternion.fderiv_imK_apply`: the derivative of
+  a component of $`f` is the component of the derivative of $`f`.
+* {forward}`Quaternion.hasFDerivAt_coe_comp_iff`,
+  {forward}`Quaternion.coe_re_of_hasFDerivAt_coe_comp`: for a real-valued $`g`, the real derivatives
+  of $`y \mapsto (g y : \mathbb{H})` are those of $`g` viewed in $`\mathbb{H}`, so they take real
+  values.
+* {forward}`Quaternion.exists_eq_mul_iff_components`: a continuous real-linear map
+  $`\mathbb{H} \to \mathbb{H}` is a left multiplication exactly when its partials satisfy the
+  first system above.
+* {forward}`Quaternion.exists_eq_mul_flip_iff_components`: it is a right multiplication exactly when
+  its partials satisfy the second system.
+* {forward}`Quaternion.exists_hasFDerivAt_coeComplex_comp`: a function $`g(t + i x)` with
+  $`g : \mathbb{C} \to \mathbb{C}` complex differentiable has partials $`g'`, $`i \cdot g'`, $`0`,
+  $`0`.
 
 ## References
 
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225,
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225,
   for the one-sided quotient derivatives whose real derivatives are these multiplication maps.
-* Igor Frenkel and Matvei Libine, *Quaternionic analysis, representation theory and physics*,
+* Igor Frenkel and Matvei Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.1, for the multiplication rules.
 -/
 
@@ -82,7 +91,7 @@ theorem fderiv_re_apply (hf : HasFDerivAt f f' x) (v : E) :
     (QuaternionAlgebra.reₗ (-1 : ℝ) 0 (-1)).toContinuousLinearMap.hasFDerivAt.comp x hf
   simp [h.fderiv]
 
-/-- The derivative of the `i`-component of a quaternion-valued function is the `i`-component of
+/-- The derivative of the $`i`-component of a quaternion-valued function is the $`i`-component of
 its derivative. -/
 theorem fderiv_imI_apply (hf : HasFDerivAt f f' x) (v : E) :
     fderiv ℝ (fun y ↦ (f y).imI) x v = (f' v).imI := by
@@ -91,7 +100,7 @@ theorem fderiv_imI_apply (hf : HasFDerivAt f f' x) (v : E) :
     (QuaternionAlgebra.imIₗ (-1 : ℝ) 0 (-1)).toContinuousLinearMap.hasFDerivAt.comp x hf
   simp [h.fderiv]
 
-/-- The derivative of the `j`-component of a quaternion-valued function is the `j`-component of
+/-- The derivative of the $`j`-component of a quaternion-valued function is the $`j`-component of
 its derivative. -/
 theorem fderiv_imJ_apply (hf : HasFDerivAt f f' x) (v : E) :
     fderiv ℝ (fun y ↦ (f y).imJ) x v = (f' v).imJ := by
@@ -100,7 +109,7 @@ theorem fderiv_imJ_apply (hf : HasFDerivAt f f' x) (v : E) :
     (QuaternionAlgebra.imJₗ (-1 : ℝ) 0 (-1)).toContinuousLinearMap.hasFDerivAt.comp x hf
   simp [h.fderiv]
 
-/-- The derivative of the `k`-component of a quaternion-valued function is the `k`-component of
+/-- The derivative of the $`k`-component of a quaternion-valued function is the $`k`-component of
 its derivative. -/
 theorem fderiv_imK_apply (hf : HasFDerivAt f f' x) (v : E) :
     fderiv ℝ (fun y ↦ (f y).imK) x v = (f' v).imK := by
@@ -109,15 +118,17 @@ theorem fderiv_imK_apply (hf : HasFDerivAt f f' x) (v : E) :
     (QuaternionAlgebra.imKₗ (-1 : ℝ) 0 (-1)).toContinuousLinearMap.hasFDerivAt.comp x hf
   simp [h.fderiv]
 
-/-- For a real-valued `g`, the function `y ↦ (g y : ℍ)` has the real derivative `g'` followed
-by the coercion `ℝ → ℍ` exactly when `g` has derivative `g'`. -/
+/-- For a real-valued {lean}`g`, the function $`y \mapsto (g y : \mathbb{H})` has the real
+derivative {lean}`g'` followed by the coercion $`\mathbb{R} \to \mathbb{H}` exactly when {lean}`g`
+has derivative {lean}`g'`. -/
 theorem hasFDerivAt_coe_comp_iff {g : E → ℝ} {g' : E →L[ℝ] ℝ} :
     HasFDerivAt (fun y ↦ (g y : ℍ)) ((algebraMapCLM ℝ ℍ).comp g') x ↔ HasFDerivAt g g' x := by
   simpa [Function.comp_def] using
     (algebraMapCLM ℝ ℍ).hasFDerivAt_comp_left_iff_of_isEmbedding
       (algebraMap_isometry ℝ ℍ).isEmbedding (k := g) (k' := g') (y := x)
 
-/-- For a real-valued `g`, every real derivative of `y ↦ (g y : ℍ)` takes real values. -/
+/-- For a real-valued {lean}`g`, every real derivative of $`y \mapsto (g y : \mathbb{H})` takes real
+values. -/
 theorem coe_re_of_hasFDerivAt_coe_comp {g : E → ℝ} {D : E →L[ℝ] ℍ}
     (hD : HasFDerivAt (fun y ↦ (g y : ℍ)) D x) (v : E) : ((D v).re : ℍ) = D v := by
   simpa using DFunLike.congr_fun (ContinuousLinearMap.comp_comp_eq_of_hasFDerivAt_comp_left
@@ -125,11 +136,11 @@ theorem coe_re_of_hasFDerivAt_coe_comp {g : E → ℝ} {D : E →L[ℝ] ℍ}
     (fun r ↦ by simp) (k := g)
     (by simpa [Function.comp_def] using hD)) v
 
-/-- A continuous real-linear map `D : ℍ →L[ℝ] ℍ` is a left multiplication
-`L_a = ContinuousLinearMap.mul ℝ ℍ a` exactly when its partials satisfy
-`K_t = L_x = M_y = N_z`, `K_x = -L_t = M_z = -N_y`, `K_y = -L_z = -M_t = N_x` and
-`K_z = L_y = -M_x = -N_t`, where `D q = K + iL + jM + kN` and the subscripts `t, x, y, z` denote
-evaluation at `1, i, j, k`. -/
+/-- A continuous real-linear map {lean}`D : ℍ →L[ℝ] ℍ` is a left multiplication $`L_a`, that is
+{name}`ContinuousLinearMap.mul` over $`\mathbb{R}` and $`\mathbb{H}` applied to $`a` exactly when
+its partials satisfy $`K_t = L_x = M_y = N_z`, $`K_x = -L_t = M_z = -N_y`,
+$`K_y = -L_z = -M_t = N_x` and $`K_z = L_y = -M_x = -N_t`, where $`D(q) = K + iL + jM + kN` and the
+subscripts $`t, x, y, z` denote evaluation at $`1, i, j, k`. -/
 theorem exists_eq_mul_iff_components {D : ℍ →L[ℝ] ℍ} :
     (∃ a, D = ContinuousLinearMap.mul ℝ ℍ a) ↔
       ((D 1).re = (D ⟨0, 1, 0, 0⟩).imI ∧ (D ⟨0, 1, 0, 0⟩).imI = (D ⟨0, 0, 1, 0⟩).imJ ∧
@@ -146,11 +157,11 @@ theorem exists_eq_mul_iff_components {D : ℍ →L[ℝ] ℍ} :
     simp [ContinuousLinearMap.ext_iff, LinearMap.ext_iff]
   exact h.trans exists_eq_mulLeft_iff_components
 
-/-- A continuous real-linear map `D : ℍ →L[ℝ] ℍ` is a right multiplication
-`R_b = (ContinuousLinearMap.mul ℝ ℍ).flip b` exactly when its partials satisfy
-`K_t = L_x = M_y = N_z`, `K_x = -L_t = -M_z = N_y`, `K_y = L_z = -M_t = -N_x` and
-`K_z = -L_y = M_x = -N_t`, where `D q = K + iL + jM + kN` and the subscripts `t, x, y, z` denote
-evaluation at `1, i, j, k`. -/
+/-- A continuous real-linear map {lean}`D : ℍ →L[ℝ] ℍ` is a right multiplication $`R_b`, that is
+{name}`ContinuousLinearMap.flip` of {name}`ContinuousLinearMap.mul` over $`\mathbb{R}` and
+$`\mathbb{H}`, applied to $`b` exactly when its partials satisfy $`K_t = L_x = M_y = N_z`,
+$`K_x = -L_t = -M_z = N_y`, $`K_y = L_z = -M_t = -N_x` and $`K_z = -L_y = M_x = -N_t`, where
+$`D(q) = K + iL + jM + kN` and the subscripts $`t, x, y, z` denote evaluation at $`1, i, j, k`. -/
 theorem exists_eq_mul_flip_iff_components {D : ℍ →L[ℝ] ℍ} :
     (∃ b, D = (ContinuousLinearMap.mul ℝ ℍ).flip b) ↔
       ((D 1).re = (D ⟨0, 1, 0, 0⟩).imI ∧ (D ⟨0, 1, 0, 0⟩).imI = (D ⟨0, 0, 1, 0⟩).imJ ∧
@@ -167,8 +178,9 @@ theorem exists_eq_mul_flip_iff_components {D : ℍ →L[ℝ] ℍ} :
     simp [ContinuousLinearMap.ext_iff, LinearMap.ext_iff]
   exact h.trans exists_eq_mulRight_iff_components
 
-/-- If `g : ℂ → ℂ` has complex derivative `c` at `t + i x`, then `x ↦ g (t + i x)`, viewed in
-`ℍ`, has a real derivative at `q` taking the values `c, i * c, 0, 0` on `1, i, j, k`. -/
+/-- If $`g : \mathbb{C} \to \mathbb{C}` has complex derivative {lean}`c` at $`t + i x`, then
+$`x \mapsto g(t + i x)`, viewed in $`\mathbb{H}`, has a real derivative at {lean}`q` taking the
+values $`c, i \cdot c, 0, 0` on $`1, i, j, k`. -/
 theorem exists_hasFDerivAt_coeComplex_comp {g : ℂ → ℂ} {c : ℂ} {q : ℍ}
     (hg : HasDerivAt g c ⟨q.re, q.imI⟩) :
     ∃ D : ℍ →L[ℝ] ℍ, HasFDerivAt (fun x : ℍ ↦ (g ⟨x.re, x.imI⟩ : ℍ)) D q ∧ D 1 = c ∧

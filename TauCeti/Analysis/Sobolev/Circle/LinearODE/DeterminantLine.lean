@@ -18,130 +18,147 @@ import TauCeti.LinearAlgebra.FixedSubmodule
 import TauCeti.LinearAlgebra.LinearMap.RegularRestriction
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a periodic loop operator and the return map
 
-Let `E` be a finite-dimensional complex normed space, `S : AddCircle T → (E →L[ℝ] E)` a continuous
-loop of real-linear maps, and `L_S ζ = ζ' - S ζ` the Fredholm operator `H¹(E) → H⁰(E)` of index
-zero on the circle Sobolev spaces (`TauCeti.CircleSobolev.loopOperator`). Write
-`Ψ = TauCeti.dysonSeriesLeft S` for the propagator of `w' = S w`, so that `P = Ψ(T)` is the
-return map. This file identifies the kernel, the cokernel and the determinant line of `L_S` with
-those of the finite-dimensional endomorphism `1 - P` of `E`:
+Let $`E` be a finite-dimensional complex normed space,
+$`S : \mathrm{AddCircle}(T) \to (E \to_{L[\mathbb{R}]} E)` a continuous loop
+of real-linear maps, and $`L_S \zeta = \zeta' - S \zeta` the Fredholm operator
+$`H^1(E) \to H^0(E)` of index zero on the circle Sobolev spaces
+({name}`TauCeti.CircleSobolev.loopOperator`). Write $`\Psi` = {name}`TauCeti.dysonSeriesLeft` of
+$`S` for the propagator of $`w' = S w`, so that $`P = \Psi(T)` is the return map. This file
+identifies the kernel, the cokernel and the determinant line of $`L_S` with those of the
+finite-dimensional endomorphism $`1 - P` of $`E`:
 
-* evaluation at `0` of the continuous representative is a linear equivalence from the kernel of
-  `L_S` onto the kernel of `1 - P` (`TauCeti.CircleSobolev.kerLoopOperatorEquiv`);
-* the endpoint map `f ↦ Ψ(T) (∫₀ᵀ Ψ(s)⁻¹ f(s) ds)` on continuous loops induces a linear
-  equivalence from the cokernel of `L_S` onto the cokernel of `1 - P`
-  (`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv`);
-* together they identify the determinant line `det (ker L_S) ⊗ (det (coker L_S))^*` with the
-  determinant line of `1 - P` (`TauCeti.CircleSobolev.detLineLoopOperatorEquiv`). When `L_S` is
-  invertible, equivalently when `det (1 - P) ≠ 0`
-  (`TauCeti.CircleSobolev.isInvertible_loopOperator_iff_det_ne_zero`), the canonical
-  trivialization of the determinant line of `1 - P` and the trivialization of the determinant line
-  of the bijective operator `L_S` differ by `det (1 - P)`, so the two orientations of `det L_S`
-  differ by the sign of `det (1 - P)`
-  (`TauCeti.CircleSobolev.sign_detLineEndEquiv_detLineLoopOperatorEquiv`).
+* evaluation at $`0` of the continuous representative is a linear equivalence from the kernel of
+  $`L_S` onto the kernel of $`1 - P` ({forward}`TauCeti.CircleSobolev.kerLoopOperatorEquiv`);
+* the endpoint map $`f \mapsto \Psi(T) \left(\int_0^T \Psi(s)^{-1} f(s)\, ds\right)` on continuous
+  loops induces a linear equivalence from the cokernel of $`L_S` onto the cokernel of $`1 - P`
+  ({forward}`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv`);
+* together they identify the determinant line
+  $`\det(\ker L_S) \otimes (\det(\operatorname{coker} L_S))^*` with the determinant line of $`1 - P`
+  ({forward}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv`). When $`L_S` is invertible,
+  equivalently when $`\det (1 - P) \ne 0`
+  ({forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_iff_det_ne_zero`), the canonical
+  trivialization of the determinant line of $`1 - P` and the trivialization of the determinant line
+  of the bijective operator $`L_S` differ by $`\det (1 - P)`, so the two orientations of $`\det L_S`
+  differ by the sign of $`\det (1 - P)`
+  ({forward}`TauCeti.CircleSobolev.sign_detLineEndEquiv_detLineLoopOperatorEquiv`).
 
-The same statements for the operator `w ↦ w' - S w` from `C¹` periodic maps to continuous periodic
-maps are `TauCeti.kerTwistedLinearOperatorEquiv`, `TauCeti.quotientRangeTwistedLinearOperatorEquiv`
-and `TauCeti.detLineTwistedLinearOperatorEquiv`. This file transfers them to the Sobolev
+The same statements for the operator $`w \mapsto w' - S w` from $`C^1` periodic maps to continuous
+periodic maps are {name}`TauCeti.kerTwistedLinearOperatorEquiv`,
+{name}`TauCeti.quotientRangeTwistedLinearOperatorEquiv` and
+{name}`TauCeti.detLineTwistedLinearOperatorEquiv`. This file transfers them to the Sobolev
 realization, a Fredholm operator between Banach spaces, whose determinant line is the fibre at
-`L_S` of the determinant line bundle over Fredholm operators. The two realizations are compared by
-regularity: an element of `H¹` whose image under `L_S` is a continuous loop has a `C¹` continuous
-representative, since a continuous weak derivative is a classical derivative
-(`TauCeti.CircleSobolev.hasDerivAt_toContinuousMap_of_derivative_eq`). So the kernels agree and the
-map of cokernels is injective (`LinearMap.kerEquivOfRegular`,
-`LinearMap.injective_mapQ_of_regular`). It is onto because `L_S` has index zero, as has the
-operator on `C¹` maps, so both cokernels have the dimension of the common kernel
-(`LinearMap.sup_range_eq_top_of_finrank_le`).
+$`L_S` of the determinant line bundle over Fredholm operators. The two realizations are compared by
+regularity: an element of $`H^1` whose image under $`L_S` is a continuous loop has a $`C^1`
+continuous representative, since a continuous weak derivative is a classical derivative
+({name}`TauCeti.CircleSobolev.hasDerivAt_toContinuousMap_of_derivative_eq`). So the kernels agree
+and the map of cokernels is injective ({name}`LinearMap.kerEquivOfRegular`,
+{name}`LinearMap.injective_mapQ_of_regular`). It is onto because $`L_S` has index zero, as has the
+operator on $`C^1` maps, so both cokernels have the dimension of the common kernel
+({name}`LinearMap.sup_range_eq_top_of_finrank_le`).
 
-These identifications are coherent in families. For a continuous family `M x` of coefficient loops,
-transporting the normalized generator of the determinant line of `1 - Ψ_x(T)`
-(`LinearMap.detLineEndGenerator`) to the determinant line of `L_{M x}` gives a continuous
+These identifications are coherent in families. For a continuous family $`M(x)` of coefficient
+loops, transporting the normalized generator of the determinant line of $`1 - \Psi_x(T)`
+({name}`LinearMap.detLineEndGenerator`) to the determinant line of $`L_{M x}` gives a continuous
 orientation of the determinant line bundle of the family
-(`TauCeti.CircleSobolev.isDetLineCoherentOn_detLineLoopOperatorEquiv_symm`), although kernels and
-cokernels jump. So orientation transport along a path of loop operators follows the return maps
-(`TauCeti.CircleSobolev.detLineOrientationTransport_rayOfNeZero_detLineLoopOperatorEquiv_symm`),
-and the finite-dimensional sign laws for paths of endomorphisms `1 - Ψ_t(T)`
-(`TauCeti.detLineOrientationTransport_detLineEquivOfBijective_of_pos`,
-`TauCeti.detLineOrientationTransport_detLineEquivOfBijective_of_neg`) apply to the loop operators.
-The proof compares kernel charts: continuous loops `r l` lifting a right inverse of the endpoint map
-stabilize `L_S`, with kernel coordinate the value at `0`, and correspond to the stabilizer
-`l ↦ E (r l)` of `1 - Ψ(T)`; evaluation at `0` identifies the two stabilized kernels
-(`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`).
+({forward}`TauCeti.CircleSobolev.isDetLineCoherentOn_detLineLoopOperatorEquiv_symm`), although
+kernels and cokernels jump. So orientation transport along a path of loop operators follows the
+return maps
+({forward}`TauCeti.CircleSobolev.detLineOrientationTransport_rayOfNeZero_detLineLoopOperatorEquiv_symm`),
+and the finite-dimensional sign laws for paths of endomorphisms $`1 - \Psi_t(T)`
+({name}`TauCeti.detLineOrientationTransport_detLineEquivOfBijective_of_pos`,
+{name}`TauCeti.detLineOrientationTransport_detLineEquivOfBijective_of_neg`) apply to the loop
+operators. The proof compares kernel charts: continuous loops $`r(l)` lifting a right inverse of the
+endpoint map stabilize $`L_S`, with kernel coordinate the value at $`0`, and correspond to the
+stabilizer $`l \mapsto E(r(l))` of $`1 - \Psi(T)`; evaluation at $`0` identifies the two stabilized
+kernels ({name}`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`).
 
 Between bijective endpoints, transport along a path of loop operators therefore preserves the
-orientations given by bijectivity when `det (1 - P_a) * det (1 - P_b) > 0`
-(`TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_pos`)
-and reverses them when `det (1 - P_a) * det (1 - P_b) < 0`
-(`TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_neg`),
-since at a bijective `L_S` the transported normalized generator is `det (1 - P)` times the
+orientations given by bijectivity when $`\det (1 - P_a) \cdot \det (1 - P_b) > 0`
+({forward}`TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_pos`)
+and reverses them when $`\det (1 - P_a) \cdot \det (1 - P_b) < 0`
+({forward}`TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_neg`),
+since at a bijective $`L_S` the transported normalized generator is $`\det (1 - P)` times the
 generator given by bijectivity
-(`TauCeti.CircleSobolev.detLineLoopOperatorEquiv_symm_detLineEndGenerator_eq_det_smul`).
+({forward}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv_symm_detLineEndGenerator_eq_det_smul`).
 
-For a loop `S` of complex-linear maps, `L_S` and `1 - Ψ(T)` are complex linear, and the
+For a loop $`S` of complex-linear maps, $`L_S` and $`1 - \Psi(T)` are complex linear, and the
 identification respects their complex orientations: the transported normalized generator is complex
 positive
-(`TauCeti.CircleSobolev.isComplexPositiveDetLine_detLineCongrOfEq_detLineLoopOperatorEquiv_symm`),
-because evaluation at `0` and the endpoint map commute with `I` when the propagator does
-(`TauCeti.commute_dysonSeriesLeft`). This fixes the absolute sign of the comparison. Along a path
-of loops from a complex-linear loop, such as the zero loop, to a loop `S` with `L_S` bijective,
-transport carries the complex orientation of the complex-linear end to the orientation of `L_S`
-given by bijectivity multiplied by the sign of `det (1 - Ψ(T))` (the `_of_pos` and `_of_neg`
-forms of
-`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine`).
+({forward}`TauCeti.CircleSobolev.isComplexPositiveDetLine_detLineCongrOfEq_detLineLoopOperatorEquiv_symm`),
+because evaluation at $`0` and the endpoint map commute with $`I` when the propagator does
+({name}`TauCeti.commute_dysonSeriesLeft`). This fixes the absolute sign of the comparison. Along a
+path of loops from a complex-linear loop, such as the zero loop, to a loop $`S` with $`L_S`
+bijective, transport carries the complex orientation of the complex-linear end to the orientation of
+$`L_S` given by bijectivity multiplied by the sign of $`\det (1 - \Psi(T))`
+({forward}`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine_of_pos`
+and
+{forward}`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine_of_neg`).
 
-The operators `∂t - J₀ S(t)` on loops along a closed orbit, which govern the periodic twists of the
-normal operator `∂s + J₀ ∂t + S(t)` of an orbit torus, are of this form, with `P` the linearized
-return map. For them the orientation comparison above is expressed by the sign of `det (1 - P)`,
-and, along a path of such operators with bijective endpoints, transport carries the orientation
-given by bijectivity at one end to the orientation given by bijectivity at the other when the
-product of the determinants at the two ends is positive, and to its opposite when it is negative.
-The complex-linear reference operator `∂t` has `P = 1`.
+The operators $`\partial t - J_0 S(t)` on loops along a closed orbit, which govern the periodic
+twists of the normal operator $`\partial s + J_0 \partial t + S(t)` of an orbit torus, are of this
+form, with $`P` the linearized return map. For them the orientation comparison above is expressed by
+the sign of $`\det (1 - P)`, and, along a path of such operators with bijective endpoints, transport
+carries the orientation given by bijectivity at one end to the orientation given by bijectivity at
+the other when the product of the determinants at the two ends is positive, and to its opposite when
+it is negative. The complex-linear reference operator $`\partial t` has $`P = 1`.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.kerLoopOperatorEquiv T S`: `ker L_S ≃ ker (1 - Ψ(T))`.
-* `TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv T S`: `coker L_S ≃ coker (1 - Ψ(T))`.
-* `TauCeti.CircleSobolev.detLineLoopOperatorEquiv T S`: `det L_S ≃ det (1 - Ψ(T))`.
+* {forward}`TauCeti.CircleSobolev.kerLoopOperatorEquiv` $`T` $`S`:
+  $`\ker L_S \simeq \ker (1 - \Psi(T))`.
+* {forward}`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv` $`T` $`S`:
+  $`\operatorname{coker}(L_S) \simeq \operatorname{coker}(1 - \Psi(T))`.
+* {forward}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` $`T` $`S`:
+  $`\det L_S \simeq \det (1 - \Psi(T))`.
 
 ## Main results
 
-* `TauCeti.CircleSobolev.injective_loopOperator_iff`: `L_S` is injective exactly when `1 - Ψ(T)`
-  is.
-* `TauCeti.CircleSobolev.ker_I_smul_loopOperator_eq_bot_iff`: `i L_S` is injective exactly when
-  `Ψ(T)` has no nonzero fixed vector.
-* `TauCeti.CircleSobolev.isInvertible_loopOperator_iff_det_ne_zero`: `L_S` is invertible exactly
-  when `det (1 - Ψ(T)) ≠ 0`.
-* `TauCeti.CircleSobolev.detLineEndEquiv_detLineLoopOperatorEquiv`,
-  `TauCeti.CircleSobolev.sign_detLineEndEquiv_detLineLoopOperatorEquiv`: for bijective `L_S`, the
-  trivialization of `det L_S` through `1 - Ψ(T)` is `(det (1 - Ψ(T)))⁻¹` times the trivialization
-  given by bijectivity, so the two orientations differ by the sign of `det (1 - Ψ(T))`.
-* `TauCeti.CircleSobolev.sign_detLineEquivOfBijective_eq_sign_det_of_sameRay`: for bijective
-  `L_S`, the transported normalized generator of `1 - Ψ(T)` reads with the sign of
-  `det (1 - Ψ(T))` in the trivialization given by bijectivity.
-* `TauCeti.CircleSobolev.isDetLineCoherentOn_detLineLoopOperatorEquiv_symm`: for a continuous family
-  of coefficient loops, the transported normalized generators form a coherent family.
-* `TauCeti.CircleSobolev.detLineOrientationTransport_rayOfNeZero_detLineLoopOperatorEquiv_symm`:
+* {forward}`TauCeti.CircleSobolev.injective_loopOperator_iff`: $`L_S` is injective exactly when
+  $`1 - \Psi(T)` is.
+* {forward}`TauCeti.CircleSobolev.ker_I_smul_loopOperator_eq_bot_iff`: $`i L_S` is injective exactly
+  when $`\Psi(T)` has no nonzero fixed vector.
+* {forward}`TauCeti.CircleSobolev.isInvertible_loopOperator_iff_det_ne_zero`: $`L_S` is invertible
+  exactly when $`\det (1 - \Psi(T)) \ne 0`.
+* {forward}`TauCeti.CircleSobolev.detLineEndEquiv_detLineLoopOperatorEquiv`,
+  {forward}`TauCeti.CircleSobolev.sign_detLineEndEquiv_detLineLoopOperatorEquiv`: for bijective
+  $`L_S`, the trivialization of $`\det L_S` through $`1 - \Psi(T)` is $`(\det (1 - \Psi(T)))^{-1}`
+  times the trivialization given by bijectivity, so the two orientations differ by the sign of
+  $`\det (1 - \Psi(T))`.
+* {forward}`TauCeti.CircleSobolev.sign_detLineEquivOfBijective_eq_sign_det_of_sameRay`: for
+  bijective $`L_S`, the transported normalized generator of $`1 - \Psi(T)` reads with the sign of
+  $`\det (1 - \Psi(T))` in the trivialization given by bijectivity.
+* {forward}`TauCeti.CircleSobolev.isDetLineCoherentOn_detLineLoopOperatorEquiv_symm`: for a
+  continuous family of coefficient loops, the transported normalized generators form a coherent
+  family.
+* {forward}`TauCeti.CircleSobolev.detLineOrientationTransport_rayOfNeZero_detLineLoopOperatorEquiv_symm`:
   orientation transport along a path of loop operators carries transported normalized generators to
   transported normalized generators.
-* `TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_pos`,
-  `TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_neg`:
+* {forward}`TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_pos`,
+  {forward}`TauCeti.CircleSobolev.detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_neg`:
   along a path between bijective loop operators, transport preserves or reverses the orientations
-  given by bijectivity according to the sign of `det (1 - Ψ_a(T)) * det (1 - Ψ_b(T))`.
-* `TauCeti.CircleSobolev.isComplexPositiveDetLine_detLineCongrOfEq_detLineLoopOperatorEquiv_symm`:
+  given by bijectivity according to the sign of $`\det (1 - \Psi_a(T)) \cdot \det (1 - \Psi_b(T))`.
+* {forward}`TauCeti.CircleSobolev.isComplexPositiveDetLine_detLineCongrOfEq_detLineLoopOperatorEquiv_symm`:
   for a loop of complex-linear maps, the transported normalized generator is complex positive.
-* `TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine`:
+* {forward}`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine`:
   transport from a complex-linear loop operator carries its complex orientation to the transported
-  normalized generator, and so, at a bijective end, to `sgn det (1 - Ψ(T))` times the orientation
-  given by bijectivity (`..._of_pos`, `..._of_neg`).
+  normalized generator, and so, at a bijective end, to $`\operatorname{sgn} \det (1 - \Psi(T))`
+  times the orientation given by bijectivity (
+  {forward}`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine_of_pos`,
+  {forward}`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine_of_neg`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2 (the operator `J₀ ∂_t + S` on `W^{1,2}(S¹)` and the return map).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2 (the operator $`J_0 \partial_t + S` on $`W^{1,2}(S^1)` and the
+  return map).
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (the determinant signs of the twisted normal operators of tori).
 -/
 
@@ -159,12 +176,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (T : ℝ) (S : C(AddCircle T, E →L[ℝ] E))
 
-/-! ### Comparison with the operator on `C¹` periodic maps -/
+/-! ### Comparison with the operator on $`C^1` periodic maps -/
 
 variable [hT : Fact (0 < T)] [FiniteDimensional ℂ E]
 
 variable (E) in
-/-- A continuous `T`-periodic map, as an element of `H⁰(E)`. -/
+/-- A continuous {lean}`T`-periodic map, as an element of $`H^0(E)`. -/
 private def toH0 : twistedContinuous E T 1 →ₗ[ℝ] CircleSobolev 0 E :=
   ((ofContinuousMap (E := E) T).restrictScalars ℝ).toLinearMap ∘ₗ
     (twistedContinuousOneEquiv E T).toLinearMap
@@ -176,8 +193,8 @@ private theorem toH0_apply (f : twistedContinuous E T 1) :
 private theorem toH0_injective : Function.Injective (toH0 E T) :=
   (ofContinuousMap_injective T).comp (twistedContinuousOneEquiv E T).injective
 
-/-- A `C¹` periodic map is the continuous representative of an element of `H¹(E)` whose derivative
-is the class of its classical derivative. -/
+/-- A $`C^1` periodic map is the continuous representative of an element of $`H^1(E)` whose
+derivative is the class of its classical derivative. -/
 private theorem exists_toContinuousMap_eq (w : twistedContDiff E T 1) :
     ∃ a : CircleSobolev 1 E,
       toContinuousMap T (by norm_num) a =
@@ -190,7 +207,7 @@ private theorem exists_toContinuousMap_eq (w : twistedContDiff E T 1) :
     exact ((mem_twistedContDiff.1 w.property).1.differentiable one_ne_zero x).hasDerivAt
 
 variable (E) in
-/-- A `C¹` periodic map, as an element of `H¹(E)`. -/
+/-- A $`C^1` periodic map, as an element of $`H^1(E)`. -/
 private def toH1 : twistedContDiff E T 1 →ₗ[ℝ] CircleSobolev 1 E where
   toFun w := (exists_toContinuousMap_eq T w).choose
   map_add' w v := toContinuousMap_injective T (by norm_num) <| by
@@ -217,7 +234,7 @@ private theorem toH1_injective : Function.Injective (toH1 E T) := fun w v h ↦ 
   rw [toContinuousMap_toH1, toContinuousMap_toH1] at h'
   exact Submodule.inclusion_injective _ ((twistedContinuousOneEquiv E T).injective h')
 
-/-- The square comparing `w ↦ w' - S w` on `C¹` periodic maps with `L_S` commutes. -/
+/-- The square comparing $`w \mapsto w' - S w` on $`C^1` periodic maps with $`L_S` commutes. -/
 private theorem toH0_comp_twistedLinearOperator :
     toH0 E T ∘ₗ
         twistedLinearOperator (AddCircle.continuous_comp_coe S) (AddCircle.periodic_comp_coe S) 1 =
@@ -231,8 +248,8 @@ private theorem toH0_comp_twistedLinearOperator :
     ContinuousMap.applyContinuousLinearMap_apply, twistedLinearOperator_apply,
     Submodule.coe_inclusion]
 
-/-- **Regularity.** An element of `H¹(E)` whose image under `L_S` is a continuous loop comes from
-a `C¹` periodic map. -/
+/-- *Regularity.* An element of $`H^1(E)` whose image under $`L_S` is a continuous loop comes from
+a $`C^1` periodic map. -/
 private theorem mem_range_toH1 (a : CircleSobolev 1 E)
     (ha : loopOperator T S a ∈ range (toH0 E T)) : a ∈ range (toH1 E T) := by
   obtain ⟨f, hf⟩ := ha
@@ -279,10 +296,11 @@ private theorem sup_range_eq_top :
 
 /-! ### Kernel, cokernel and determinant line -/
 
-/-- **The kernel of `L_S` is the kernel of `1 - Ψ(T)`.** Evaluation at `0` of the continuous
-representative is a linear equivalence from the kernel of `ζ ↦ ζ' - S ζ`, `H¹(E) → H⁰(E)`, onto the
-kernel of `1 - Ψ(T)`, where `Ψ = TauCeti.dysonSeriesLeft S` is the propagator of `w' = S w`
-(`TauCeti.CircleSobolev.coe_kerLoopOperatorEquiv_apply`). -/
+/-- *The kernel of $`L_S` is the kernel of $`1 - \Psi(T)`.* Evaluation at $`0` of the continuous
+representative is a linear equivalence from the kernel of $`\zeta \mapsto \zeta' - S \zeta`,
+$`H^1(E) \to H^0(E)`, onto the kernel of $`1 - \Psi(T)`, where $`\Psi` =
+{name}`TauCeti.dysonSeriesLeft` of $`S` is the propagator of $`w' = S w`
+({forward}`TauCeti.CircleSobolev.coe_kerLoopOperatorEquiv_apply`). -/
 def kerLoopOperatorEquiv :
     ker (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E) ≃ₗ[ℝ]
       ker (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)) :=
@@ -302,8 +320,9 @@ theorem coe_kerLoopOperatorEquiv_apply
     rw [← AddCircle.coe_zero, twistedContinuousOneEquiv_apply]
   simp [kerLoopOperatorEquiv, toContinuousMap_toH1, h0]
 
-/-- The inverse of `TauCeti.CircleSobolev.kerLoopOperatorEquiv` sends `x` to the element of `H¹(E)`
-whose continuous representative is the solution `t ↦ Ψ(t) x` of `w' = S w`. -/
+/-- The inverse of {name}`TauCeti.CircleSobolev.kerLoopOperatorEquiv` sends {lean}`x` to the element
+of $`H^1(E)` whose continuous representative is the solution $`t \mapsto \Psi(t) x` of $`w' = S w`.
+-/
 @[simp]
 theorem toContinuousMap_kerLoopOperatorEquiv_symm_apply
     (x : ker (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E))) (t : ℝ) :
@@ -316,10 +335,11 @@ theorem toContinuousMap_kerLoopOperatorEquiv_symm_apply
     ((loopOperator_eq_zero_iff T S a.val).1 a.property) t]
   exact congrArg _ h0
 
-/-- **The cokernel of `L_S` is the cokernel of `1 - Ψ(T)`.** The endpoint map
-`f ↦ Ψ(T) (∫₀ᵀ Ψ(s)⁻¹ f(s) ds)` on continuous loops induces a linear equivalence from the cokernel
-of `ζ ↦ ζ' - S ζ`, `H¹(E) → H⁰(E)`, onto the cokernel of `1 - Ψ(T)`, where
-`Ψ = TauCeti.dysonSeriesLeft S` (`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv_mk`). -/
+/-- *The cokernel of $`L_S` is the cokernel of $`1 - \Psi(T)`.* The endpoint map
+$`f \mapsto \Psi(T) \left(\int_0^T \Psi(s)^{-1} f(s)\, ds\right)` on continuous loops induces a
+linear equivalence from the cokernel of $`\zeta \mapsto \zeta' - S \zeta`, $`H^1(E) \to H^0(E)`,
+onto the cokernel of $`1 - \Psi(T)`, where $`\Psi` = {name}`TauCeti.dysonSeriesLeft` of $`S`
+({forward}`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv_mk`). -/
 def quotientRangeLoopOperatorEquiv :
     (CircleSobolev 0 E ⧸ range (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E)) ≃ₗ[ℝ]
       E ⧸ range (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)) :=
@@ -330,8 +350,10 @@ def quotientRangeLoopOperatorEquiv :
       hT.out one_ne_zero)).trans
     (Submodule.quotEquivOfEq _ _ (by rw [one_smul]))
 
-/-- On the class of a continuous loop `f`, `TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv`
-is the class of the endpoint value `Ψ(T) (∫₀ᵀ Ψ(s)⁻¹ f(s) ds)`, with `Ψ(s)⁻¹ = dysonSeries (-S) s`.
+/-- On the class of a continuous loop {lean}`f`,
+{name}`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv` is the class of the endpoint value
+$`\Psi(T) \left(\int_0^T \Psi(s)^{-1} f(s)\, ds\right)`, with $`\Psi(s)^{-1}` =
+{name}`TauCeti.dysonSeries` of $`-S` at $`s`.
 -/
 @[simp]
 theorem quotientRangeLoopOperatorEquiv_mk (f : C(AddCircle T, E)) :
@@ -343,7 +365,7 @@ theorem quotientRangeLoopOperatorEquiv_mk (f : C(AddCircle T, E)) :
   rw [hj]
   simp [quotientRangeLoopOperatorEquiv]
 
-/-- Every class in the cokernel of `L_S` is the class of a continuous loop. -/
+/-- Every class in the cokernel of $`L_S` is the class of a continuous loop. -/
 theorem exists_mk_ofContinuousMap_eq_coker_loopOperator
     (y : CircleSobolev 0 E ⧸ range (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E)) :
     ∃ f : C(AddCircle T, E), Submodule.Quotient.mk (ofContinuousMap T f) = y := by
@@ -354,19 +376,20 @@ theorem exists_mk_ofContinuousMap_eq_coker_loopOperator
   rw [← toH0_apply, Submodule.Quotient.eq, sub_add_cancel_left]
   exact Submodule.neg_mem _ (LinearMap.mem_range_self _ b)
 
-/-- **The determinant line of `L_S` is that of `1 - Ψ(T)`.** Evaluation at `0` on the kernel
-(`TauCeti.CircleSobolev.kerLoopOperatorEquiv`) and the endpoint map on the cokernel
-(`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv`) identify the determinant line
-`det (ker L_S) ⊗ (det (coker L_S))^*` of `L_S ζ = ζ' - S ζ`, `H¹(E) → H⁰(E)`, with the determinant
-line of `1 - Ψ(T)`, where `Ψ = TauCeti.dysonSeriesLeft S`. -/
+/-- *The determinant line of $`L_S` is that of $`1 - \Psi(T)`.* Evaluation at $`0` on the kernel
+({name}`TauCeti.CircleSobolev.kerLoopOperatorEquiv`) and the endpoint map on the cokernel
+({name}`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv`) identify the determinant line
+$`\det(\ker L_S) \otimes (\det(\operatorname{coker} L_S))^*` of $`L_S \zeta = \zeta' - S \zeta`,
+$`H^1(E) \to H^0(E)`, with the determinant line of $`1 - \Psi(T)`, where $`\Psi` =
+{name}`TauCeti.dysonSeriesLeft` of $`S`. -/
 def detLineLoopOperatorEquiv :
     (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E).detLine ≃ₗ[ℝ]
       (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)).detLine :=
   LinearMap.detLineCongrKerCoker (kerLoopOperatorEquiv T S) (quotientRangeLoopOperatorEquiv T S)
 
-/-- `TauCeti.CircleSobolev.detLineLoopOperatorEquiv` is the isomorphism of determinant lines
-induced by `TauCeti.CircleSobolev.kerLoopOperatorEquiv` on kernels and
-`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv` on cokernels. -/
+/-- {name}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` is the isomorphism of determinant lines
+induced by {name}`TauCeti.CircleSobolev.kerLoopOperatorEquiv` on kernels and
+{name}`TauCeti.CircleSobolev.quotientRangeLoopOperatorEquiv` on cokernels. -/
 theorem detLineLoopOperatorEquiv_def :
     detLineLoopOperatorEquiv T S =
       LinearMap.detLineCongrKerCoker (kerLoopOperatorEquiv T S)
@@ -374,8 +397,9 @@ theorem detLineLoopOperatorEquiv_def :
   (rfl)
 
 open TensorProduct in
-/-- On pure tensors, `TauCeti.CircleSobolev.detLineLoopOperatorEquiv` transports the kernel factor
-along evaluation at `0` and the cokernel functional along the inverse of the endpoint map. -/
+/-- On pure tensors, {name}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` transports the kernel
+factor along evaluation at $`0` and the cokernel functional along the inverse of the endpoint map.
+-/
 @[simp]
 theorem detLineLoopOperatorEquiv_tmul
     (x : detLine ℝ (ker (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E)))
@@ -386,8 +410,8 @@ theorem detLineLoopOperatorEquiv_tmul
         (φ ∘ₗ (LinearEquiv.detLineCongr (quotientRangeLoopOperatorEquiv T S)).symm.toLinearMap) :=
   LinearMap.detLineCongrKerCoker_tmul _ _ x φ
 
-/-- The operator `ζ ↦ ζ' - S ζ`, `H¹(E) → H⁰(E)`, is injective exactly when `1 - Ψ(T)` is, where
-`Ψ = TauCeti.dysonSeriesLeft S`. -/
+/-- The operator $`\zeta \mapsto \zeta' - S \zeta`, $`H^1(E) \to H^0(E)`, is injective exactly when
+$`1 - \Psi(T)` is, where $`\Psi` = {name}`TauCeti.dysonSeriesLeft` of $`S`. -/
 theorem injective_loopOperator_iff :
     Function.Injective (loopOperator T S) ↔
       Function.Injective ⇑(1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)) := by
@@ -395,9 +419,10 @@ theorem injective_loopOperator_iff :
     ← Submodule.subsingleton_iff_eq_bot, ← Submodule.subsingleton_iff_eq_bot,
     (kerLoopOperatorEquiv T S).subsingleton_congr]
 
-/-- **Degeneracy is a fixed vector of the return map.** The operator `i L_S`, `H¹(E) → H⁰(E)`,
-the asymptotic operator `J₀ (d/dt - S)` for the complex structure `J₀ = i`, is injective exactly
-when the return map `Ψ(T)` of `Ψ = TauCeti.dysonSeriesLeft S` has no nonzero fixed vector. -/
+/-- *Degeneracy is a fixed vector of the return map.* The operator $`i L_S`, $`H^1(E) \to H^0(E)`,
+the asymptotic operator $`J_0 (d/dt - S)` for the complex structure $`J_0 = i`, is injective exactly
+when the return map $`\Psi(T)` of $`\Psi = \operatorname{dysonSeriesLeft}(S)` has no nonzero fixed
+vector. -/
 theorem ker_I_smul_loopOperator_eq_bot_iff :
     (Complex.I • loopOperator T S).ker = ⊥ ↔
       ¬ Module.End.HasEigenvalue
@@ -407,8 +432,9 @@ theorem ker_I_smul_loopOperator_eq_bot_iff :
     ← Submodule.subsingleton_iff_eq_bot]
   exact (kerLoopOperatorEquiv T S).subsingleton_congr
 
-/-- **The Fredholm alternative for `L_S`.** The operator `ζ ↦ ζ' - S ζ`, `H¹(E) → H⁰(E)`, is
-invertible exactly when `det (1 - Ψ(T)) ≠ 0`, where `Ψ = TauCeti.dysonSeriesLeft S`. -/
+/-- *The Fredholm alternative for $`L_S`.* The operator $`\zeta \mapsto \zeta' - S \zeta`,
+$`H^1(E) \to H^0(E)`, is invertible exactly when $`\det (1 - \Psi(T)) \ne 0`, where
+$`\Psi` = {name}`TauCeti.dysonSeriesLeft` of $`S`. -/
 theorem isInvertible_loopOperator_iff_det_ne_zero :
     (loopOperator T S).IsInvertible ↔
       LinearMap.det (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)) ≠ 0 := by
@@ -418,11 +444,12 @@ theorem isInvertible_loopOperator_iff_det_ne_zero :
     (isFredholm_loopOperator T S).isInvertible_of_injective_of_index_eq_zero h
       (index_loopOperator T S)⟩
 
-/-- **The determinant line of a nondegenerate loop operator.** Let `L_S ζ = ζ' - S ζ`,
-`H¹(E) → H⁰(E)`, be bijective, equivalently `det (1 - Ψ(T)) ≠ 0`. Transporting the determinant line
-of `L_S` to that of `1 - Ψ(T)` and applying the canonical trivialization of the determinant line of
-an endomorphism (`LinearMap.detLineEndEquiv`) gives `(det (1 - Ψ(T)))⁻¹` times the trivialization
-of the determinant line of the bijective operator `L_S` (`LinearMap.detLineEquivOfBijective`). -/
+/-- *The determinant line of a nondegenerate loop operator.* Let $`L_S \zeta = \zeta' - S \zeta`,
+$`H^1(E) \to H^0(E)`, be bijective, equivalently $`\det (1 - \Psi(T)) \ne 0`. Transporting the
+determinant line of $`L_S` to that of $`1 - \Psi(T)` and applying the canonical trivialization of
+the determinant line of an endomorphism ({name}`LinearMap.detLineEndEquiv`) gives
+$`(\det (1 - \Psi(T)))^{-1}` times the trivialization of the determinant line of the bijective
+operator $`L_S` ({name}`LinearMap.detLineEquivOfBijective`). -/
 theorem detLineEndEquiv_detLineLoopOperatorEquiv (hL : Function.Bijective (loopOperator T S))
     (x : (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E).detLine) :
     LinearMap.detLineEndEquiv (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E))
@@ -435,10 +462,10 @@ theorem detLineEndEquiv_detLineLoopOperatorEquiv (hL : Function.Bijective (loopO
   rw [LinearMap.detLineEndEquiv_eq_inv_det_mul _ hP, detLineLoopOperatorEquiv,
     LinearMap.detLineEquivOfBijective_detLineCongrKerCoker hL hP]
 
-/-- **The orientation sign of a nondegenerate loop operator.** In the situation of
-`TauCeti.CircleSobolev.detLineEndEquiv_detLineLoopOperatorEquiv`, the orientation of the
-determinant line of `L_S` induced by the canonical trivialization for `1 - Ψ(T)` and the orientation
-given by bijectivity of `L_S` differ by the sign of `det (1 - Ψ(T))`. -/
+/-- *The orientation sign of a nondegenerate loop operator.* In the situation of
+{name}`TauCeti.CircleSobolev.detLineEndEquiv_detLineLoopOperatorEquiv`, the orientation of the
+determinant line of $`L_S` induced by the canonical trivialization for $`1 - \Psi(T)` and the
+orientation given by bijectivity of $`L_S` differ by the sign of $`\det (1 - \Psi(T))`. -/
 theorem sign_detLineEndEquiv_detLineLoopOperatorEquiv
     (hL : Function.Bijective (loopOperator T S))
     (x : (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E).detLine) :
@@ -451,9 +478,9 @@ theorem sign_detLineEndEquiv_detLineLoopOperatorEquiv
             hL x) := by
   rw [detLineEndEquiv_detLineLoopOperatorEquiv T S hL, sign_mul, TauCeti.sign_inv]
 
-/-- At a bijective `L_S`, the element of its determinant line corresponding to the normalized
-generator of the determinant line of `1 - Ψ(T)` is `det (1 - Ψ(T))` times the generator of the
-trivialization given by bijectivity. -/
+/-- At a bijective $`L_S`, the element of its determinant line corresponding to the normalized
+generator of the determinant line of $`1 - \Psi(T)` is $`\det (1 - \Psi(T))` times the generator of
+the trivialization given by bijectivity. -/
 theorem detLineLoopOperatorEquiv_symm_detLineEndGenerator_eq_det_smul
     (hL : Function.Bijective (loopOperator T S)) :
     (detLineLoopOperatorEquiv T S).symm
@@ -463,11 +490,11 @@ theorem detLineLoopOperatorEquiv_symm_detLineEndGenerator_eq_det_smul
           hL).symm 1 :=
   LinearMap.detLineCongrKerCoker_symm_detLineEndGenerator_eq_det_smul _ hL _ _
 
-/-- **The sign of the transported generator at a nondegenerate loop.** Let `L_S` be bijective,
-equivalently `det (1 - Ψ(T)) ≠ 0`. Every nonzero element `x` of the determinant line of `L_S` on
-the ray of the normalized generator of `1 - Ψ(T)` transported along
-`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` reads, in the trivialization given by
-bijectivity (`LinearMap.detLineEquivOfBijective`), with the sign of `det (1 - Ψ(T))`. -/
+/-- *The sign of the transported generator at a nondegenerate loop.* Let $`L_S` be bijective,
+equivalently $`\det (1 - \Psi(T)) \ne 0`. Every nonzero element {lean}`x` of the determinant line of
+$`L_S` on the ray of the normalized generator of $`1 - \Psi(T)` transported along
+{name}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` reads, in the trivialization given by
+bijectivity ({name}`LinearMap.detLineEquivOfBijective`), with the sign of $`\det (1 - \Psi(T))`. -/
 theorem sign_detLineEquivOfBijective_eq_sign_det_of_sameRay
     (hL : Function.Bijective (loopOperator T S))
     {x : (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E).detLine} (hx : x ≠ 0)
@@ -482,8 +509,9 @@ theorem sign_detLineEquivOfBijective_eq_sign_det_of_sameRay
 
 /-! ### Coherence along families -/
 
-/-- A solution `a` of `L_S a + f = 0`, for a continuous loop `f`, satisfies
-`(1 - Ψ(T)) (a 0) + E f = 0`, where `E f = Ψ(T) (∫₀ᵀ Ψ(s)⁻¹ f(s) ds)` is the endpoint map. -/
+/-- A solution {lean}`a` of $`L_S a + f = 0`, for a continuous loop {lean}`f`, satisfies
+$`(1 - \Psi(T)) (a 0) + E f = 0`, where
+$`E f = \Psi(T) \left(\int_0^T \Psi(s)^{-1} f(s)\, ds\right)` is the endpoint map. -/
 private theorem one_sub_apply_add_twistedEndpoint_eq_zero {a : CircleSobolev 1 E}
     {f : twistedContinuous E T 1} (ha : loopOperator T S a + toH0 E T f = 0) :
     (1 - dysonSeriesLeft (fun t : ℝ ↦ S t) T) (toContinuousMap T (by norm_num) a 0) +
@@ -509,11 +537,11 @@ private theorem one_sub_apply_add_twistedEndpoint_eq_zero {a : CircleSobolev 1 E
 
 variable (r : E →ₗ[ℝ] twistedContinuous E T 1)
 
-/-- The stabilizer of `L_S` by the continuous loops `r l`, `l ∈ E`. -/
+/-- The stabilizer of $`L_S` by the continuous loops $`r(l)`, $`l \in E`. -/
 private def loopStab : E →L[ℝ] CircleSobolev 0 E :=
   LinearMap.toContinuousLinearMap (toH0 E T ∘ₗ r)
 
-/-- The kernel coordinate `(a, l) ↦ a 0` of the stabilized loop operator. -/
+/-- The kernel coordinate $`(a, l) \mapsto a 0` of the stabilized loop operator. -/
 private def evalZero : CircleSobolev 1 E × E →L[ℝ] E :=
   (ContinuousMap.evalCLM ℝ (0 : AddCircle T) ∘L
     (toContinuousMap T (show (1 : ℝ) / 2 < 1 by norm_num)).restrictScalars ℝ) ∘L
@@ -523,7 +551,9 @@ private theorem evalZero_apply (y : CircleSobolev 1 E × E) :
     evalZero T y = toContinuousMap T (by norm_num) y.1 0 :=
   (rfl)
 
-/-- The stabilizer `l ↦ E (r l)` of `1 - Ψ(T)` matching `TauCeti.CircleSobolev.loopStab`. -/
+/-- The stabilizer $`l \mapsto E(r(l))` of $`1 - \Psi(T)` matching
+{name}`TauCeti.CircleSobolev.loopStab`.
+-/
 private def endpointStab : E →L[ℝ] E :=
   LinearMap.toContinuousLinearMap (twistedEndpoint (AddCircle.continuous_comp_coe S) T 1 ∘ₗ r)
 
@@ -539,8 +569,9 @@ private theorem fst_evalZeroProd (y : CircleSobolev 1 E × E) :
     ContinuousLinearMap.fst ℝ E E (evalZeroProd T y) = evalZero T y :=
   (rfl)
 
-/-- The endomorphism `1 - Ψ(T)` of `E`, as a continuous linear map whose underlying linear map is
-literally the map `1 - Ψ(T)` of `TauCeti.CircleSobolev.detLineLoopOperatorEquiv`. -/
+/-- The endomorphism $`1 - \Psi(T)` of {lean}`E`, as a continuous linear map whose underlying linear
+map is literally the map $`1 - \Psi(T)` of {name}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv`.
+-/
 private def returnEnd : E →L[ℝ] E :=
   ⟨1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E),
     LinearMap.continuous_of_finiteDimensional _⟩
@@ -574,9 +605,10 @@ private theorem quotientRangeLoopOperatorEquiv_mkQ_loopStab (l : E) :
         (endpointStab T S r l) := by
   simp [loopStab, endpointStab, toH0_apply]
 
-/-- Where the kernel chart `(E (r ·), fst)` of `1 - Ψ(T)` is valid, so is the kernel chart
-`(r ·, a ↦ a 0)` of `L_S`, and the two charts read the normalized generator of the determinant line
-of `1 - Ψ(T)` and its transport to the determinant line of `L_S` in the same way. -/
+/-- Where the kernel chart $`(E(r(\cdot)), \operatorname{fst})` of $`1 - \Psi(T)` is valid, so is
+the kernel chart $`(r \cdot, a \mapsto a 0)` of $`L_S`, and the two charts read the normalized
+generator of the determinant line of $`1 - \Psi(T)` and its transport to the determinant line of
+$`L_S` in the same way. -/
 private theorem exists_detLineChartEquiv_detLineLoopOperatorEquiv_symm
     (h' : (((returnEnd T S).coprod (endpointStab T S r)).prod
       (ContinuousLinearMap.fst ℝ E E)).IsInvertible) :
@@ -636,14 +668,15 @@ private theorem continuous_endpointStab (hM : Continuous M) :
     (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hint 0 T)
 
 variable (M) in
-/-- **The determinant lines of a family of loop operators and of its return maps are coherently
-identified.** Let `M` be a family of continuous loops of real-linear maps of `E`, continuous on a
-parameter set `s`, with loop operators `L_x ζ = ζ' - M x ζ`, `H¹(E) → H⁰(E)`, and return maps
-`P_x = Ψ_x(T)` of `w' = M x w`. Transporting the normalized generator of the determinant line of
-the endomorphism `1 - P_x` (`LinearMap.detLineEndGenerator`) to the determinant line of `L_x` along
-`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` gives a coherent family on `s`
-(`TauCeti.IsDetLineCoherentOn`): a continuous orientation of the determinant line bundle of the
-family `L_x` over `s`, although the kernels and cokernels of `L_x` jump. -/
+/-- *The determinant lines of a family of loop operators and of its return maps are coherently
+identified.* Let {lean}`M` be a family of continuous loops of real-linear maps of {lean}`E`,
+continuous on a parameter set {lean}`s`, with loop operators $`L_x \zeta = \zeta' - M x \zeta`,
+$`H^1(E) \to H^0(E)`, and return maps $`P_x = \Psi_x(T)` of $`w' = M(x) w`. Transporting the
+normalized generator of the determinant line of the endomorphism $`1 - P_x`
+({name}`LinearMap.detLineEndGenerator`) to the determinant line of $`L_x` along
+{name}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` gives a coherent family on {lean}`s`
+({name}`TauCeti.IsDetLineCoherentOn`): a continuous orientation of the determinant line bundle of
+the family $`L_x` over {lean}`s`, although the kernels and cokernels of $`L_x` jump. -/
 theorem isDetLineCoherentOn_detLineLoopOperatorEquiv_symm (s : Set X) (hM : ContinuousOn M s) :
     IsDetLineCoherentOn (fun x ↦ loopOperator T (M x))
       (fun x ↦ (detLineLoopOperatorEquiv T (M x)).symm
@@ -689,10 +722,10 @@ theorem isDetLineCoherentOn_detLineLoopOperatorEquiv_symm (s : Set X) (hM : Cont
   exact (congrArg₂ (SameRay ℝ) hx hc₀).mpr
     ((congrArg₂ (SameRay ℝ) (hcu _) rfl).mpr (hsr.pos_smul_left hc))
 
-/-- **Orientation transport along loop operators follows the return maps.** Along a path `M` of
-coefficient loops, continuous on `[a, b]`, transport of orientations of the determinant lines of
-the loop operators `L_t ζ = ζ' - M t ζ` carries the orientation of the transported normalized
-generator of `1 - Ψ_a(T)` to that of `1 - Ψ_b(T)`. -/
+/-- *Orientation transport along loop operators follows the return maps.* Along a path {lean}`M` of
+coefficient loops, continuous on $`[a, b]`, transport of orientations of the determinant lines of
+the loop operators $`L_t \zeta = \zeta' - M t \zeta` carries the orientation of the transported
+normalized generator of $`1 - \Psi_a(T)` to that of $`1 - \Psi_b(T)`. -/
 theorem detLineOrientationTransport_rayOfNeZero_detLineLoopOperatorEquiv_symm
     {M : ℝ → C(AddCircle T, E →L[ℝ] E)} {a b : ℝ} (hM : ContinuousOn M (Set.uIcc a b)) :
     detLineOrientationTransport a b ((continuous_loopOperator T).comp_continuousOn hM)
@@ -706,11 +739,11 @@ theorem detLineOrientationTransport_rayOfNeZero_detLineLoopOperatorEquiv_symm
   detLineOrientationTransport_rayOfNeZero _ _
     (isDetLineCoherentOn_detLineLoopOperatorEquiv_symm T M _ hM)
 
-/-- **Transport preserves the orientations of invertibility when the determinants have the same
-sign.** Along a continuous path `M` of coefficient loops from a bijective `L_{M a}` to a bijective
-`L_{M b}` with `det (1 - Ψ_a(T)) * det (1 - Ψ_b(T)) > 0`, transport of orientations carries the
-orientation of the determinant line of `L_{M a}` given by bijectivity
-(`LinearMap.detLineEquivOfBijective`) to the one of `L_{M b}` given by bijectivity. -/
+/-- *Transport preserves the orientations of invertibility when the determinants have the same
+sign.* Along a continuous path {lean}`M` of coefficient loops from a bijective $`L_{M a}` to a
+bijective $`L_{M b}` with $`\det (1 - \Psi_a(T)) \cdot \det (1 - \Psi_b(T)) > 0`, transport of
+orientations carries the orientation of the determinant line of $`L_{M a}` given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`) to the one of $`L_{M b}` given by bijectivity. -/
 theorem detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_pos
     {M : ℝ → C(AddCircle T, E →L[ℝ] E)} {a b : ℝ}
     (hM : ContinuousOn M (Set.uIcc a b)) (ha : Function.Bijective (loopOperator T (M a)))
@@ -728,11 +761,11 @@ theorem detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_pos
     (detLineLoopOperatorEquiv_symm_detLineEndGenerator_eq_det_smul T (M a) ha)
     (detLineLoopOperatorEquiv_symm_detLineEndGenerator_eq_det_smul T (M b) hb) _ _ h
 
-/-- **Transport reverses the orientations of invertibility when the determinants have opposite
-signs.** Along a continuous path `M` of coefficient loops from a bijective `L_{M a}` to a bijective
-`L_{M b}` with `det (1 - Ψ_a(T)) * det (1 - Ψ_b(T)) < 0`, transport of orientations carries the
-orientation of the determinant line of `L_{M a}` given by bijectivity
-(`LinearMap.detLineEquivOfBijective`) to the opposite of the one of `L_{M b}` given by
+/-- *Transport reverses the orientations of invertibility when the determinants have opposite
+signs.* Along a continuous path {lean}`M` of coefficient loops from a bijective $`L_{M a}` to a
+bijective $`L_{M b}` with $`\det (1 - \Psi_a(T)) \cdot \det (1 - \Psi_b(T)) < 0`, transport of
+orientations carries the orientation of the determinant line of $`L_{M a}` given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`) to the opposite of the one of $`L_{M b}` given by
 bijectivity. -/
 theorem detLineOrientationTransport_detLineEquivOfBijective_loopOperator_of_neg
     {M : ℝ → C(AddCircle T, E →L[ℝ] E)} {a b : ℝ}
@@ -760,14 +793,14 @@ open Complex (I)
 variable {T S}
 
 omit hT in
-/-- For a loop of complex-linear maps, `1 - Ψ(T)` commutes with multiplication by `I`. -/
+/-- For a loop of complex-linear maps, $`1 - \Psi(T)` commutes with multiplication by {name}`I`. -/
 private theorem one_sub_dysonSeriesLeft_I_smul (hS : ∀ t v, S t (I • v) = I • S t v) (v : E) :
     (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)) (I • v) =
       I • (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)) v := by
   simp [dysonSeriesLeft_apply_I_smul (AddCircle.continuous_comp_coe S) fun s ↦ hS s, smul_sub]
 
-/-- For a loop of complex-linear maps, the inverse of evaluation at `0` on the kernel of `L_S`
-commutes with multiplication by `I`. -/
+/-- For a loop of complex-linear maps, the inverse of evaluation at $`0` on the kernel of $`L_S`
+commutes with multiplication by {name}`I`. -/
 private theorem kerLoopOperatorEquiv_symm_I_smul (hS : ∀ t v, S t (I • v) = I • S t v)
     (x y : ker (1 - (↑(dysonSeriesLeft (fun t : ℝ ↦ S t) T) : E →ₗ[ℝ] E)))
     (h : (y : E) = I • (x : E)) :
@@ -779,8 +812,8 @@ private theorem kerLoopOperatorEquiv_symm_I_smul (hS : ∀ t v, S t (I • v) = 
     toContinuousMap_kerLoopOperatorEquiv_symm_apply, h,
     dysonSeriesLeft_apply_I_smul (AddCircle.continuous_comp_coe S) fun s ↦ hS s]
 
-/-- For a loop of complex-linear maps, the endpoint map on the cokernel of `L_S` commutes with
-multiplication by `I`. -/
+/-- For a loop of complex-linear maps, the endpoint map on the cokernel of $`L_S` commutes with
+multiplication by {name}`I`. -/
 private theorem quotientRangeLoopOperatorEquiv_mk_I_smul (hS : ∀ t v, S t (I • v) = I • S t v)
     (y : CircleSobolev 0 E) (w : E)
     (h : quotientRangeLoopOperatorEquiv T S (Submodule.Quotient.mk y) =
@@ -812,14 +845,14 @@ private theorem quotientRangeLoopOperatorEquiv_mk_I_smul (hS : ∀ t v, S t (I �
   obtain ⟨u, hu⟩ := h
   exact ⟨I • u, by rw [one_sub_dysonSeriesLeft_I_smul hS, hu]⟩
 
-/-- **The complex orientation of a complex-linear loop operator.** Let `S` be a loop of
-complex-linear maps, so that `L_S ζ = ζ' - S ζ` is the real-linear map underlying a complex-linear
-map `A`, and so is `1 - Ψ(T)`. Then `TauCeti.CircleSobolev.detLineLoopOperatorEquiv` respects
-complex orientations: the normalized generator of the determinant line of `1 - Ψ(T)`
-(`LinearMap.detLineEndGenerator`), which is complex positive
-(`LinearMap.isComplexPositiveDetLine_detLineEndGenerator`), is carried to a complex positive
-element of the determinant line of `A`. Evaluation at `0` on kernels and the endpoint map on
-cokernels commute with `I`, because the propagator does. -/
+/-- *The complex orientation of a complex-linear loop operator.* Let {lean}`S` be a loop of
+complex-linear maps, so that $`L_S \zeta = \zeta' - S \zeta` is the real-linear map underlying a
+complex-linear map {lean}`A`, and so is $`1 - \Psi(T)`. Then
+{name}`TauCeti.CircleSobolev.detLineLoopOperatorEquiv` respects complex orientations: the normalized
+generator of the determinant line of $`1 - \Psi(T)` ({name}`LinearMap.detLineEndGenerator`), which
+is complex positive ({name}`LinearMap.isComplexPositiveDetLine_detLineEndGenerator`), is carried to
+a complex positive element of the determinant line of {lean}`A`. Evaluation at $`0` on kernels and
+the endpoint map on cokernels commute with {name}`I`, because the propagator does. -/
 theorem isComplexPositiveDetLine_detLineCongrOfEq_detLineLoopOperatorEquiv_symm
     (hS : ∀ t v, S t (I • v) = I • S t v) {A : CircleSobolev 1 E →ₗ[ℂ] CircleSobolev 0 E}
     (hA : (loopOperator T S : CircleSobolev 1 E →ₗ[ℝ] CircleSobolev 0 E) = A.restrictScalars ℝ) :
@@ -843,12 +876,12 @@ theorem isComplexPositiveDetLine_detLineCongrOfEq_detLineLoopOperatorEquiv_symm
 
 variable {M : ℝ → C(AddCircle T, E →L[ℝ] E)} {a b : ℝ}
 
-/-- **Transport of the complex orientation along loop operators.** Let `M` be a path of coefficient
-loops, continuous on `[a, b]`, whose loop `M a` consists of complex-linear maps, so that `L_a` is
-the real-linear map underlying a complex-linear map `A`. Transport of orientations of the
-determinant lines of the loop operators `L_t ζ = ζ' - M t ζ` carries the complex orientation of `A`
-to the orientation of the transported normalized generator of `1 - Ψ_b(T)`, where `Ψ_b` is the
-propagator of `w' = M b w`. -/
+/-- *Transport of the complex orientation along loop operators.* Let {lean}`M` be a path of
+coefficient loops, continuous on $`[a, b]`, whose loop {lean}`M a` consists of complex-linear maps,
+so that $`L_a` is the real-linear map underlying a complex-linear map {lean}`A`. Transport of
+orientations of the determinant lines of the loop operators $`L_t \zeta = \zeta' - M t \zeta`
+carries the complex orientation of {lean}`A` to the orientation of the transported normalized
+generator of $`1 - \Psi_b(T)`, where $`\Psi_b` is the propagator of $`w' = M(b) w`. -/
 theorem detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine
     (hM : ContinuousOn M (Set.uIcc a b)) (hMa : ∀ t v, M a t (I • v) = I • M a t v)
     {A : CircleSobolev 1 E →ₗ[ℂ] CircleSobolev 0 E}
@@ -874,11 +907,11 @@ theorem detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine
   rw [LinearEquiv.map_smul, ← LinearMap.detLineCongrOfEq_symm hA, LinearEquiv.symm_apply_apply]
   exact SameRay.sameRay_pos_smul_left _ hc
 
-/-- **The determinant sign of a nondegenerate loop operator, positive case.** In the situation of
-`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine`, if
-`L_b` is bijective and `det (1 - Ψ_b(T)) > 0`, transport carries the complex orientation of `A` to
-the orientation of the determinant line of `L_b` given by bijectivity
-(`LinearMap.detLineEquivOfBijective`). -/
+/-- *The determinant sign of a nondegenerate loop operator, positive case.* In the situation of
+{name}`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine`,
+if $`L_b` is bijective and $`\det (1 - \Psi_b(T)) > 0`, transport carries the complex orientation of
+{lean}`A` to the orientation of the determinant line of $`L_b` given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`). -/
 theorem detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine_of_pos
     (hM : ContinuousOn M (Set.uIcc a b)) (hMa : ∀ t v, M a t (I • v) = I • M a t v)
     {A : CircleSobolev 1 E →ₗ[ℂ] CircleSobolev 0 E}
@@ -897,11 +930,11 @@ theorem detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine_
   rw [detLineLoopOperatorEquiv_symm_detLineEndGenerator_eq_det_smul T _ hb]
   exact SameRay.sameRay_pos_smul_left _ hdet
 
-/-- **The determinant sign of a nondegenerate loop operator, negative case.** In the situation of
-`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine`, if
-`L_b` is bijective and `det (1 - Ψ_b(T)) < 0`, transport carries the complex orientation of `A` to
-the opposite of the orientation of the determinant line of `L_b` given by bijectivity
-(`LinearMap.detLineEquivOfBijective`). -/
+/-- *The determinant sign of a nondegenerate loop operator, negative case.* In the situation of
+{name}`TauCeti.CircleSobolev.detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine`,
+if $`L_b` is bijective and $`\det (1 - \Psi_b(T)) < 0`, transport carries the complex orientation of
+{lean}`A` to the opposite of the orientation of the determinant line of $`L_b` given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`). -/
 theorem detLineOrientationTransport_map_rayOfNeZero_of_isComplexPositiveDetLine_of_neg
     (hM : ContinuousOn M (Set.uIcc a b)) (hMa : ∀ t v, M a t (I • v) = I • M a t v)
     {A : CircleSobolev 1 E →ₗ[ℂ] CircleSobolev 0 E}

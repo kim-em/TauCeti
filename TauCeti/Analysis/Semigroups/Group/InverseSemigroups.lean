@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Semigroups.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing inverse semigroups into a strongly continuous group
@@ -17,24 +20,24 @@ using the first semigroup at nonnegative times and the second one at nonpositive
 The construction isolates the gluing step used in generation results for two-sided groups. In
 particular, a Stone-type construction can generate contraction semigroups for an operator and its
 negative separately, prove that their operators are inverse, and then apply
-`StronglyContinuousSemigroup.toGroupOfInverse`.
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse)}`StronglyContinuousSemigroup.toGroupOfInverse`.
 
 ## Main declarations
 
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.comp_comm_of_inverse`: operators from the two
-  semigroups commute, even at different times.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`: glue two mutually inverse
-  C₀-semigroups into a C₀-group.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse_toSemigroup`: the positive half
-  of the glued group is the first semigroup.
-* `TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse_reflect_toSemigroup`: the
-  positive half of the reflected group is the second semigroup.
-* `TauCeti.Semigroups.StronglyContinuousGroup.eq_toGroupOfInverse`: conversely, a C₀-group is the
-  group glued from its own two halves, so gluing is inverse to splitting.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.comp_comm_of_inverse`: operators from the
+  two semigroups commute, even at different times.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`: glue two mutually
+  inverse C₀-semigroups into a C₀-group.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse_toSemigroup`: the
+  positive half of the glued group is the first semigroup.
+* {forward}`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse_reflect_toSemigroup`:
+  the positive half of the reflected group is the second semigroup.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.eq_toGroupOfInverse`: conversely, a C₀-group
+  is the group glued from its own two halves, so gluing is inverse to splitting.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section II.3.11.
 -/
 
@@ -94,7 +97,7 @@ private theorem realOperator_apply_realOperator_of_inverse
   have h := congrArg (fun A : X →L[ℝ] X => A x) (hST a.toNNReal)
   simpa [S.realOperator_def, T.realOperator_def] using h
 
-/-- The real-time form of `comp_comm_of_inverse`. -/
+/-- The real-time form of {name}`comp_comm_of_inverse`. -/
 private theorem realOperator_comp_comm_of_inverse
     (hST : ∀ t, (S t).comp (T t) = ContinuousLinearMap.id ℝ X)
     (hTS : ∀ t, (T t).comp (S t) = ContinuousLinearMap.id ℝ X) (a b : ℝ) :
@@ -256,7 +259,7 @@ variable (U : StronglyContinuousGroup X)
 
 /-- The forward semigroup of a C₀-group and the forward semigroup of its reflection satisfy the
 first inverse hypothesis of
-`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`. -/
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`. -/
 theorem toSemigroup_comp_reflect_toSemigroup (t : ℝ≥0) :
     (U.toSemigroup t).comp (U.reflect.toSemigroup t) = ContinuousLinearMap.id ℝ X := by
   ext x
@@ -264,17 +267,20 @@ theorem toSemigroup_comp_reflect_toSemigroup (t : ℝ≥0) :
 
 /-- The forward semigroup of a C₀-group and the forward semigroup of its reflection satisfy the
 second inverse hypothesis of
-`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`. -/
+{name}`TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse`. -/
 theorem reflect_toSemigroup_comp_toSemigroup (t : ℝ≥0) :
     (U.reflect.toSemigroup t).comp (U.toSemigroup t) = ContinuousLinearMap.id ℝ X := by
   ext x
   simp
 
-/-- **Gluing is inverse to splitting.** A C₀-group whose forward semigroup is `S` and whose
-reflected forward semigroup is `T` is the group glued from `S` and `T`. Together with
-`toGroupOfInverse_toSemigroup` and `toGroupOfInverse_reflect_toSemigroup`, this identifies the
-gluing construction as the two-sided inverse of splitting a C₀-group into its two halves, so a
-group can be recognized as a glued group without repeating a sign split. -/
+/-- *Gluing is inverse to splitting.* A C₀-group whose forward semigroup is {lean}`S` and whose
+reflected forward semigroup is {lean}`T` is the group glued from {lean}`S` and {lean}`T`. Together
+with
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse_toSemigroup)}`toGroupOfInverse_toSemigroup`
+and
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.toGroupOfInverse_reflect_toSemigroup)}`toGroupOfInverse_reflect_toSemigroup`,
+this identifies the gluing construction as the two-sided inverse of splitting a C₀-group into its
+two halves, so a group can be recognized as a glued group without repeating a sign split. -/
 theorem eq_toGroupOfInverse {S T : StronglyContinuousSemigroup X}
     (hS : U.toSemigroup = S) (hT : U.reflect.toSemigroup = T) :
     U = S.toGroupOfInverse T (hS ▸ hT ▸ U.toSemigroup_comp_reflect_toSemigroup)

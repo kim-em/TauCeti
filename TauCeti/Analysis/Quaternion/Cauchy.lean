@@ -8,30 +8,33 @@ module
 public import TauCeti.Analysis.Quaternion.Fueter
 public import TauCeti.MeasureTheory.Integral.DivergenceTheorem.Box
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quaternionic box Cauchy theorems
 
 The left and right Cauchy theorems assert that the boundary fluxes with ordered coefficients
-`eᵢ * f` and `f * eᵢ` vanish for left and right Fueter regular functions, respectively.
-Here `eᵢ = dq (Pi.single i 1)` runs through `1, i, j, k`, and `dq` converts real coordinates
-in `Fin 4 → ℝ` to quaternions.
+$`e_i \cdot f` and $`f \cdot e_i` vanish for left and right Fueter regular functions, respectively.
+Here {forward_lean (ns := TauCeti.Quaternion)}`eᵢ = dq (Pi.single i 1)` runs through $`1, i, j, k`,
+and {name}`TauCeti.Quaternion.dq` converts real coordinates in {lean}`Fin 4 → ℝ` to quaternions.
 
-More generally, `cauchy_box` gives zero flux for the ordered coefficients `g * eᵢ * f`
-when `g` is right regular and `f` is left regular.
+More generally, {forward (full := TauCeti.cauchy_box)}`cauchy_box` gives zero flux for the ordered
+coefficients $`g \cdot e_i \cdot f` when $`g` is right regular and $`f` is left regular.
 
 The hypotheses are continuity on the closed box and pointwise Fueter regularity in its
 open interior. In particular no continuity of the real derivative is assumed. The result
 is obtained from Mathlib's Bochner divergence theorem, using the identities expressing the
 Fueter operators as the divergences of these ordered fields. The boundary functional is
-`boxBoundarySum`, whose front-minus-back signs are the outward flux convention.
+{name}`TauCeti.boxBoundarySum`, whose front-minus-back signs are the outward flux convention.
 
 ## References
 
-* I. Frenkel and M. Libine, *Quaternionic analysis, representation theory and physics*,
-  arXiv:0711.2699v5, §2.2, Proposition 4 and Corollary 8. Their statement assumes `C¹`
+* I. Frenkel and M. Libine, _Quaternionic analysis, representation theory and physics_,
+  arXiv:0711.2699v5, §2.2, Proposition 4 and Corollary 8. Their statement assumes $`C^1`
   regularity; the pointwise version here uses Mathlib's divergence theorem.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
 -/
 
 public section
@@ -42,8 +45,8 @@ namespace TauCeti
 
 open Quaternion
 
-/-- The two-sided box Cauchy theorem: the ordered field `g * eᵢ * f` has zero boundary
-flux when `g` is right Fueter regular and `f` is left Fueter regular in the open box.
+/-- The two-sided box Cauchy theorem: the ordered field $`g \cdot e_i \cdot f` has zero boundary
+flux when {lean}`g` is right Fueter regular and {lean}`f` is left Fueter regular in the open box.
 Only continuity on the closed box and pointwise regularity in its interior are required. -/
 theorem cauchy_box {a b : Fin 4 → ℝ} (hab : a ≤ b) {f g : ℍ → ℍ}
     (hg : ContinuousOn g (dq '' Icc a b)) (hf : ContinuousOn f (dq '' Icc a b))
@@ -76,8 +79,8 @@ theorem cauchy_box {a b : Fin 4 → ℝ} (hab : a ≤ b) {f g : ℍ → ℍ}
     rw [ContinuousLinearMap.comp_apply, dq_single, one_smul]
 
 /-- The box Cauchy theorem for a left Fueter regular function. The coefficients are ordered
-`eᵢ * f`, where `eᵢ` runs through `1, i, j, k`. Only pointwise regularity in the open box and
-continuity on the closed box are required, including when the box is degenerate. -/
+$`e_i \cdot f`, where $`e_i` runs through $`1, i, j, k`. Only pointwise regularity in the open box
+and continuity on the closed box are required, including when the box is degenerate. -/
 theorem left_cauchy_box {a b : Fin 4 → ℝ} (hab : a ≤ b) {f : ℍ → ℍ}
     (hc : ContinuousOn f (dq '' Icc a b))
     (hf : LeftFueterOn f (dq '' pi univ (fun i ↦ Ioo (a i) (b i)))) :
@@ -86,7 +89,7 @@ theorem left_cauchy_box {a b : Fin 4 → ℝ} (hab : a ≤ b) {f : ℍ → ℍ}
     (rightFueterOn_iff.mpr fun _ _ ↦ rightFueterAt_const _ _) hf
 
 /-- The box Cauchy theorem for a right Fueter regular function. The coefficients are ordered
-`f * eᵢ`, not `eᵢ * f`. No continuity of the real derivative is required. -/
+$`f \cdot e_i`, not $`e_i \cdot f`. No continuity of the real derivative is required. -/
 theorem right_cauchy_box {a b : Fin 4 → ℝ} (hab : a ≤ b) {f : ℍ → ℍ}
     (hc : ContinuousOn f (dq '' Icc a b))
     (hf : RightFueterOn f (dq '' pi univ (fun i ↦ Ioo (a i) (b i)))) :

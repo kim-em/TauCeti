@@ -10,50 +10,58 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ehrling's inequality on the Bessel-potential scale
 
-Let `E` be a finite-dimensional real inner product space and `F` a complex Hilbert space, and
-write `H^s = H^s(E, F)` for Mathlib's `L²` Bessel-potential spaces. For orders `r ≤ t ≤ s` the
-`H^t` norm is a geometric mean of the `H^r` and `H^s` norms: if `t = (1 - θ) r + θ s` with
-`0 ≤ θ ≤ 1`, then
+Let $`E` be a finite-dimensional real inner product space and $`F` a complex Hilbert space, and
+write $`H^s = H^s(E, F)` for Mathlib's $`L^2` Bessel-potential spaces. For orders $`r \le t \le s`
+the $`H^t` norm is a geometric mean of the $`H^r` and $`H^s` norms: if
+$`t = (1 - \theta) r + \theta s` with $`0 \le \theta \le 1`, then
 
-`‖u‖_{H^t} ≤ ‖u‖_{H^r} ^ (1 - θ) ‖u‖_{H^s} ^ θ`
+$`\|u\|_{H^t} \le \|u\|_{H^r}^{1 - \theta} \|u\|_{H^s}^{\theta}`
 
-(`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`). On the Fourier side
-`‖u‖_{H^t}` is the `L²` norm of `⟨ξ⟩ ^ t 𝓕 u`, where `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`, and
-`⟨ξ⟩ ^ t |𝓕 u| = (⟨ξ⟩ ^ r |𝓕 u|) ^ (1 - θ) (⟨ξ⟩ ^ s |𝓕 u|) ^ θ` pointwise, so this is Hölder's
-inequality.
+({forward}`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`). On the
+Fourier side $`\|u\|_{H^t}` is the $`L^2` norm of $`\langle\xi\rangle^t \mathcal{F} u`, where
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`, and
+$`\langle\xi\rangle^t |\mathcal{F} u| = (\langle\xi\rangle^r |\mathcal{F} u|)^{1 - \theta} (\langle\xi\rangle^s |\mathcal{F} u|)^{\theta}`
+pointwise, so this is Hölder's inequality.
 
-Splitting the geometric mean gives **Ehrling's inequality** on all of `E`: for `r ≤ t < s` and every
-`ε > 0` there is `C` with
+Splitting the geometric mean gives *Ehrling's inequality* on all of $`E`: for $`r \le t < s` and
+every $`\varepsilon > 0` there is $`C` with
 
-`‖u‖_{H^t} ≤ ε ‖u‖_{H^s} + C ‖u‖_{H^r}` for all `u ∈ H^s`
+$`\|u\|_{H^t} \le \varepsilon \|u\|_{H^s} + C \|u\|_{H^r}` for all $`u \in H^s`
 
-(`BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_add_mul_norm`). On a compact manifold, or
-for elements with a common compact support, Ehrling's inequality is usually deduced from the
-compactness of the inclusion `H^s ⊆ H^t` (`IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`
-and the Rellich theorem `BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`). On the
-`L²` Bessel-potential scale no support condition is needed, although the inclusion itself is never
-compact for `E ≠ 0` and `F ≠ 0`: translates of a fixed Schwartz function `u` form a bounded
-subset of `H^s` whose image in `H^r` has no convergent subsequence
-(`BesselPotentialSpace.not_isCompactOperator_inclusion`, for every `1 ≤ p ≤ ∞`, in
-`TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic`).
+({forward}`BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_add_mul_norm`). On a compact
+manifold, or for elements with a common compact support, Ehrling's inequality is usually deduced
+from the compactness of the inclusion $`H^s \subseteq H^t`
+({name (scope := "TauCeti.Analysis.Normed.Operator.Compact.Ehrling")}`IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`
+and the Rellich theorem
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic")}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`).
+On the $`L^2` Bessel-potential scale no support condition is needed, although the inclusion itself
+is never compact for $`E \ne 0` and $`F \ne 0`: translates of a fixed Schwartz function $`u` form a
+bounded subset of $`H^s` whose image in $`H^r` has no convergent subsequence
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic")}`BesselPotentialSpace.not_isCompactOperator_inclusion`,
+for every $`1 \le p \le \infty`, in
+{module -checked}`TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic`).
 
 ## Main results
 
-* `BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`: the logarithmic
-  convexity of the Bessel-potential norms in the order, and its case
-  `BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow_of_one_le` for
-  `H^{s-1}` between `L²` and `Hˢ`.
-* `BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_add_mul_norm`: Ehrling's inequality.
+* {forward}`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow`: the
+  logarithmic convexity of the Bessel-potential norms in the order, and its case
+  {forward}`BesselPotentialSpace.norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow_of_one_le` for
+  $`H^{s-1}` between $`L^2` and $`H^s`.
+* {forward}`BesselPotentialSpace.exists_norm_inclusion_le_mul_norm_add_mul_norm`: Ehrling's
+  inequality.
 
 ## References
 
-* G. Ehrling, *On a type of eigenvalue problem for certain elliptic differential operators*,
-  Math. Scand. **2** (1954), 267–285.
-* G. B. Folland, *Introduction to Partial Differential Equations*, 2nd ed., Princeton University
+* G. Ehrling, _On a type of eigenvalue problem for certain elliptic differential operators_,
+  Math. Scand. *2* (1954), 267–285.
+* G. B. Folland, _Introduction to Partial Differential Equations_, 2nd ed., Princeton University
   Press, 1995, Chapter 6.
 -/
 
@@ -72,9 +80,9 @@ namespace BesselPotentialSpace
 
 variable {r s t θ : ℝ}
 
-/-- **Logarithmic convexity of the Bessel-potential norms.** For `r ≤ t ≤ s` with
-`t = (1 - θ) r + θ s`, `0 ≤ θ ≤ 1`, the `H^t` norm of `u ∈ H^s` is at most
-`‖u‖_{H^r} ^ (1 - θ) ‖u‖_{H^s} ^ θ`. -/
+/-- *Logarithmic convexity of the Bessel-potential norms.* For $`r \le t \le s` with
+$`t = (1 - \theta) r + \theta s`, $`0 \le \theta \le 1`, the $`H^t` norm of $`u \in H^s` is at most
+$`\|u\|_{H^r}^{1 - \theta} \|u\|_{H^s}^{\theta}`. -/
 theorem norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow (hrt : r ≤ t) (hts : t ≤ s)
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1) (ht : t = (1 - θ) * r + θ * s) (u : H^{s}(E, F)) :
     ‖inclusion hts u‖ ≤ ‖inclusion (hrt.trans hts) u‖ ^ (1 - θ) * ‖u‖ ^ θ := by
@@ -94,8 +102,8 @@ theorem norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow (hrt : r ≤ t) (hts
   rw [ht]
   ring
 
-/-- **Interpolation of `H^{s-1}` between `L²` and `Hˢ`.** For `s ≥ 1` the `H^{s-1}` norm of
-`u ∈ Hˢ` is at most `‖u‖_{L²} ^ (1 / s) ‖u‖_{Hˢ} ^ ((s - 1) / s)`. -/
+/-- *Interpolation of $`H^{s-1}` between $`L^2` and $`H^s`.* For $`s \ge 1` the $`H^{s-1}` norm of
+$`u \in H^s` is at most $`\|u\|_{L^2}^{1 / s} \|u\|_{H^s}^{(s - 1) / s}`. -/
 theorem norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow_of_one_le (hs : 1 ≤ s)
     (u : H^{s}(E, F)) :
     ‖inclusion (by linarith : s - 1 ≤ s) u‖ ≤
@@ -107,10 +115,12 @@ theorem norm_inclusion_le_norm_inclusion_rpow_mul_norm_rpow_of_one_le (hs : 1 �
     ⟨div_nonneg (by linarith) hs0.le, (div_le_one hs0).2 (by linarith)⟩ (by field_simp; ring) u
   rwa [hθ] at h
 
-/-- **Ehrling's inequality on the Bessel-potential scale.** For `r ≤ t < s` and `ε > 0` there is
-`C` such that `‖u‖_{H^t} ≤ ε ‖u‖_{H^s} + C ‖u‖_{H^r}` for every `u ∈ H^s(E, F)`. No support
-condition is needed, although, for nontrivial `E` and `F`, the inclusion `H^s ⊆ H^t` is not compact
-(`BesselPotentialSpace.not_isCompactOperator_inclusion`). -/
+/-- *Ehrling's inequality on the Bessel-potential scale.* For $`r \le t < s` and $`\varepsilon > 0`
+there is $`C` such that $`\|u\|_{H^t} \le \varepsilon \|u\|_{H^s} + C \|u\|_{H^r}` for every
+$`u \in H^s(E, F)`. No support condition is needed, although, for nontrivial {lean}`E` and
+{lean}`F`, the inclusion $`H^s \subseteq H^t` is not compact
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic")}`BesselPotentialSpace.not_isCompactOperator_inclusion`).
+-/
 theorem exists_norm_inclusion_le_mul_norm_add_mul_norm (hrt : r ≤ t) (hts : t < s) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ C, ∀ u : H^{s}(E, F),

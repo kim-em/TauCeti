@@ -9,15 +9,21 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.LinearAlgebra.AffineSpace.MidpointZero
 public import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corner contractions of the Sierpiński gasket
 
-`corner` gives the three vertices of a unit equilateral triangle in `Plane`.
-The half-scale similitudes `cellMap` form the iterated function system `sierpinskiIFS` whose
-attractor is the Sierpiński gasket. This file records their exact distance scaling, Lipschitz
-bound, injectivity, fixed corners, and agreement at shared edge midpoints; the fixed corners lie
-in every attractor of the system (`corner_mem_of_isAttractor`).
+{forward (full := TauCeti.SierpinskiGasket.corner)}`corner` gives the three vertices of a unit
+equilateral triangle in {forward (full := TauCeti.SierpinskiGasket.Plane)}`Plane`. The half-scale
+similitudes {forward (full := TauCeti.SierpinskiGasket.cellMap)}`cellMap` form the iterated function
+system {forward (full := TauCeti.SierpinskiGasket.sierpinskiIFS)}`sierpinskiIFS` whose attractor is
+the Sierpiński gasket. This file records their exact distance scaling, Lipschitz bound, injectivity,
+fixed corners, and agreement at shared edge midpoints; the fixed corners lie in every attractor of
+the system
+({forward (full := TauCeti.SierpinskiGasket.corner_mem_of_isAttractor)}`corner_mem_of_isAttractor`).
 -/
 
 public section
@@ -29,7 +35,7 @@ namespace TauCeti.SierpinskiGasket
 /-- The Euclidean plane used for the Sierpiński gasket. -/
 abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
-/-- The three corners `(0, 0)`, `(1, 0)`, and `(1 / 2, √3 / 2)` of the unit equilateral
+/-- The three corners $`(0, 0)`, $`(1, 0)`, and $`(1 / 2, \sqrt{3} / 2)` of the unit equilateral
 triangle, in that order. -/
 def corner : Fin 3 → Plane :=
   ![WithLp.toLp 2 ![0, 0], WithLp.toLp 2 ![1, 0], WithLp.toLp 2 ![1 / 2, Real.sqrt 3 / 2]]
@@ -39,12 +45,12 @@ def corner : Fin 3 → Plane :=
 theorem corner_zero : corner 0 = WithLp.toLp 2 ![0, 0] := by
   rfl
 
-/-- The second corner has coordinates `(1, 0)`. -/
+/-- The second corner has coordinates $`(1, 0)`. -/
 @[simp]
 theorem corner_one : corner 1 = WithLp.toLp 2 ![1, 0] := by
   rfl
 
-/-- The third corner has coordinates `(1 / 2, √3 / 2)`. -/
+/-- The third corner has coordinates $`(1 / 2, \sqrt{3} / 2)`. -/
 @[simp]
 theorem corner_two : corner 2 = WithLp.toLp 2 ![1 / 2, Real.sqrt 3 / 2] := by
   rfl
@@ -59,23 +65,23 @@ theorem corner_apply_zero (i : Fin 3) : corner i 0 = ![0, 1, 1 / 2] i := by
 theorem corner_apply_one (i : Fin 3) : corner i 1 = ![0, 0, Real.sqrt 3 / 2] i := by
   fin_cases i <;> simp [corner, PiLp.toLp_apply]
 
-/-- The similarity centered at `corner i` with scale `1 / 2`. -/
+/-- The similarity centered at {lean}`corner i` with scale $`1 / 2`. -/
 def cellMap (i : Fin 3) : Plane → Plane :=
   AffineMap.homothety (corner i) (1 / 2 : ℝ)
 
-/-- Applying `cellMap i` takes the midpoint with `corner i`. -/
+/-- Applying {lean}`cellMap i` takes the midpoint with {lean}`corner i`. -/
 @[simp]
 theorem cellMap_apply (i : Fin 3) (x : Plane) : cellMap i x = midpoint ℝ (corner i) x :=
   homothety_one_half (corner i) x
 
-/-- Each `cellMap i` halves the distance between two points. -/
+/-- Each {lean}`cellMap i` halves the distance between two points. -/
 theorem dist_cellMap (i : Fin 3) (x y : Plane) :
     dist (cellMap i x) (cellMap i y) = dist x y / 2 := by
   have h : (0 : ℝ) ≤ 1 / 2 := by positivity
   rw [cellMap, dist_homothety, Real.norm_of_nonneg h]
   ring
 
-/-- Each `cellMap i` is Lipschitz with constant `1 / 2`. -/
+/-- Each {lean}`cellMap i` is Lipschitz with constant $`1 / 2`. -/
 theorem lipschitzWith_cellMap (i : Fin 3) : LipschitzWith (1 / 2) (cellMap i) := by
   have h : ‖(1 / 2 : ℝ)‖₊ = (1 / 2 : NNReal) := by
     apply NNReal.eq
@@ -83,11 +89,11 @@ theorem lipschitzWith_cellMap (i : Fin 3) : LipschitzWith (1 / 2) (cellMap i) :=
   rw [cellMap, ← h]
   exact lipschitzWith_homothety (corner i) (1 / 2 : ℝ)
 
-/-- Each `cellMap i` is injective because its scale is nonzero. -/
+/-- Each {lean}`cellMap i` is injective because its scale is nonzero. -/
 theorem cellMap_injective (i : Fin 3) : Function.Injective (cellMap i) :=
   AffineMap.homothety_injective (corner i) (by norm_num)
 
-/-- The corner `corner i` is fixed by `cellMap i`. -/
+/-- The corner {lean}`corner i` is fixed by {lean}`cellMap i`. -/
 theorem isFixedPt_cellMap (i : Fin 3) : Function.IsFixedPt (cellMap i) (corner i) :=
   (cellMap_apply i (corner i)).trans (midpoint_self ℝ (corner i))
 
@@ -95,7 +101,7 @@ theorem isFixedPt_cellMap (i : Fin 3) : Function.IsFixedPt (cellMap i) (corner i
 theorem cellMap_corner_comm (i j : Fin 3) : cellMap i (corner j) = cellMap j (corner i) := by
   simpa only [cellMap_apply] using midpoint_comm (R := ℝ) (corner i) (corner j)
 
-/-- The Sierpiński system: the three maps `cellMap i`, each with ratio `1 / 2`. -/
+/-- The Sierpiński system: the three maps {forward_lean}`cellMap i`, each with ratio $`1 / 2`. -/
 def sierpinskiIFS : IFS (Fin 3) Plane where
   toFun := cellMap
   ratio _ := 1 / 2
@@ -108,7 +114,7 @@ def sierpinskiIFS : IFS (Fin 3) Plane where
 theorem sierpinskiIFS_apply (i : Fin 3) : sierpinskiIFS i = cellMap i :=
   (rfl)
 
-/-- Every map of the Sierpiński system has ratio `1 / 2`. -/
+/-- Every map of the Sierpiński system has ratio $`1 / 2`. -/
 @[simp]
 theorem sierpinskiIFS_ratio (i : Fin 3) : sierpinskiIFS.ratio i = 1 / 2 :=
   (rfl)

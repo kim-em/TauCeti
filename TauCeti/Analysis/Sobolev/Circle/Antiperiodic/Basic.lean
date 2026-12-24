@@ -9,44 +9,52 @@ public import TauCeti.Analysis.Sobolev.Circle.Laurent
 public import TauCeti.Analysis.Sobolev.Circle.LinearODE.Basic
 
 import TauCeti.Analysis.Fourier.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antiperiodic loops in the circle Sobolev spaces
 
-A loop `u` of period `T` is antiperiodic of antiperiod `T / 2` when `u (x + T / 2) = -u x`. Since
-`fourier n (T / 2) = (-1) ^ n` (`TauCeti.fourier_coe_half_period`), the rotation by `T / 2`
-multiplies the `n`-th Fourier coefficient by `(-1) ^ n`, so the antiperiodic loops are exactly the
-loops whose even Fourier coefficients vanish. This file introduces the corresponding subspace
-`TauCeti.CircleSobolev.antiperiodic s E` of the Fourier-coefficient Sobolev space `H^s(E)`, the
-frequency-support subspace `TauCeti.CircleSobolev.supported s E {n | Odd n}`. It is defined by
-the vanishing of the even coefficients, so it does not depend on the period `T`; its
-description through the rotation by `T / 2` (`TauCeti.CircleSobolev.rotate_half_period_eq_neg_iff`)
-and, for `s > 1/2`, through the continuous representative
-(`TauCeti.CircleSobolev.mem_antiperiodic_iff_toContinuousMap`) holds for every period.
+A loop $`u` of period $`T` is antiperiodic of antiperiod $`T / 2` when $`u(x + T / 2) = -u(x)`.
+Since $`\operatorname{fourier}(n)(T / 2) = (-1)^n` ({name}`TauCeti.fourier_coe_half_period`), the
+rotation by $`T / 2` multiplies the $`n`-th Fourier coefficient by $`(-1)^n`, so the antiperiodic
+loops are exactly the loops whose even Fourier coefficients vanish. This file introduces the
+corresponding subspace {forward_lean}`TauCeti.CircleSobolev.antiperiodic s E` of the
+Fourier-coefficient Sobolev space $`H^s(E)`, the frequency-support subspace
+{forward_lean}`TauCeti.CircleSobolev.supported s E {n | Odd n}`.
+It is defined by the vanishing of the even coefficients, so it does not depend on the period $`T`;
+its description through the rotation by $`T / 2`
+({forward}`TauCeti.CircleSobolev.rotate_half_period_eq_neg_iff`) and, for $`s > 1/2`, through the
+continuous representative ({forward}`TauCeti.CircleSobolev.mem_antiperiodic_iff_toContinuousMap`)
+holds for every period.
 
-A loop of period `T / 2`, read as a loop of period `T`, is invariant under the rotation by `T / 2`.
-For such a loop `S` of real-linear maps the first-order operator `L_S ζ = ζ' - S ζ` commutes with
-that rotation (`TauCeti.CircleSobolev.loopOperator_rotate_of_invariant`), so it maps
-antiperiodic loops to antiperiodic loops (`TauCeti.CircleSobolev.loopOperator_mem_antiperiodic`).
-These are the loops twisted by the nontrivial real sign character of the circle of period `T / 2`,
-realized on its double cover as the `-1`-eigenspace of the deck rotation.
+A loop of period $`T / 2`, read as a loop of period $`T`, is invariant under the rotation by
+$`T / 2`. For such a loop $`S` of real-linear maps the first-order operator
+$`L_S \zeta = \zeta' - S \zeta` commutes with that rotation
+({name}`TauCeti.CircleSobolev.loopOperator_rotate_of_invariant`), so it maps antiperiodic loops to
+antiperiodic loops ({forward}`TauCeti.CircleSobolev.loopOperator_mem_antiperiodic`). These are the
+loops twisted by the nontrivial real sign character of the circle of period $`T / 2`, realized on
+its double cover as the $`-1`-eigenspace of the deck rotation.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.antiperiodic s E`: the subspace of `H^s(E)` of the loops whose even
-  Fourier coefficients vanish, that is, `TauCeti.CircleSobolev.supported s E {n | Odd n}`.
+* {forward}`TauCeti.CircleSobolev.antiperiodic` of $`s` and $`E`: the subspace of $`H^s(E)` of the
+  loops whose even Fourier coefficients vanish, that is,
+  {forward_lean}`TauCeti.CircleSobolev.supported s E {n | Odd n}`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.isClosed_antiperiodic`: the subspace is closed
-  (`TauCeti.CircleSobolev.isClosed_supported`).
-* `TauCeti.CircleSobolev.rotate_half_period_eq_neg_iff`: an element of `H^s(E)` lies in
-  `antiperiodic s E` exactly when the rotation by half the period negates it.
-* `TauCeti.CircleSobolev.mem_antiperiodic_iff_toContinuousMap`: for `s > 1/2`, exactly when its
-  continuous representative satisfies `u (x + T / 2) = -u x`.
-* `TauCeti.CircleSobolev.loopOperator_mem_antiperiodic`: for a loop `S` invariant under the
-  rotation by `T / 2`, the operator `L_S` preserves antiperiodicity. The inclusions `H^s ⊆ H^t`
-  preserve it too (`TauCeti.CircleSobolev.inclusion_mem_supported_iff`).
+* {forward}`TauCeti.CircleSobolev.isClosed_antiperiodic`: the subspace is closed
+  ({name}`TauCeti.CircleSobolev.isClosed_supported`).
+* {forward}`TauCeti.CircleSobolev.rotate_half_period_eq_neg_iff`: an element of $`H^s(E)` lies in
+  {forward}`TauCeti.CircleSobolev.antiperiodic` of $`s` and $`E` exactly when the rotation by half
+  the period negates it.
+* {forward}`TauCeti.CircleSobolev.mem_antiperiodic_iff_toContinuousMap`: for $`s > 1/2`, exactly
+  when its continuous representative satisfies $`u(x + T / 2) = -u(x)`.
+* {forward}`TauCeti.CircleSobolev.loopOperator_mem_antiperiodic`: for a loop $`S` invariant under
+  the rotation by $`T / 2`, the operator $`L_S` preserves antiperiodicity. The inclusions
+  $`H^s \subseteq H^t` preserve it too ({name}`TauCeti.CircleSobolev.inclusion_mem_supported_iff`).
 -/
 
 public section
@@ -60,10 +68,10 @@ namespace CircleSobolev
 variable {s t : ℝ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (s E) in
-/-- The loops in `H^s(E)` whose even Fourier coefficients vanish, the frequency-support subspace
-`CircleSobolev.supported s E {n | Odd n}`. For every period `T` these are the loops antiperiodic
-of antiperiod `T / 2` (`CircleSobolev.rotate_half_period_eq_neg_iff`,
-`CircleSobolev.mem_antiperiodic_iff_toContinuousMap`). -/
+/-- The loops in $`H^s(E)` whose even Fourier coefficients vanish, the frequency-support subspace
+{lean}`CircleSobolev.supported s E {n | Odd n}`. For every period $`T` these are the loops
+antiperiodic of antiperiod $`T / 2` ({forward}`CircleSobolev.rotate_half_period_eq_neg_iff`,
+{forward}`CircleSobolev.mem_antiperiodic_iff_toContinuousMap`). -/
 abbrev antiperiodic : Submodule ℂ (CircleSobolev s E) :=
   supported s E {n | Odd n}
 
@@ -71,11 +79,11 @@ theorem mem_antiperiodic_iff {a : CircleSobolev s E} :
     a ∈ antiperiodic s E ↔ ∀ n : ℤ, Even n → a.coeff n = 0 := by
   simp [mem_supported']
 
-/-- The antiperiodic loops form a closed subspace of `H^s(E)`. -/
+/-- The antiperiodic loops form a closed subspace of $`H^s(E)`. -/
 theorem isClosed_antiperiodic : IsClosed (antiperiodic s E : Set (CircleSobolev s E)) :=
   isClosed_supported _
 
-/-- An element of `H^s(E)` is antiperiodic exactly when the rotation by half the period `T`
+/-- An element of $`H^s(E)` is antiperiodic exactly when the rotation by half the period {lean}`T`
 negates it. -/
 theorem rotate_half_period_eq_neg_iff {T : ℝ} (hT : T ≠ 0) {a : CircleSobolev s E} :
     rotate ((T / 2 : ℝ) : AddCircle T) a = -a ↔ a ∈ antiperiodic s E := by
@@ -87,8 +95,8 @@ theorem rotate_half_period_eq_neg_iff {T : ℝ} (hT : T ≠ 0) {a : CircleSobole
     simp [hn]
   · simp [hn.neg_one_zpow, Int.not_even_iff_odd.2 hn]
 
-/-- For `s > 1/2`, an element of `H^s(E)` is antiperiodic exactly when its continuous
-representative `u` satisfies `u (x + T / 2) = -u x`. -/
+/-- For $`s > 1/2`, an element of $`H^s(E)` is antiperiodic exactly when its continuous
+representative $`u` satisfies $`u(x + T / 2) = -u(x)`. -/
 theorem mem_antiperiodic_iff_toContinuousMap {T : ℝ} [Fact (0 < T)] [CompleteSpace E]
     (hs : 1 / 2 < s) {a : CircleSobolev s E} :
     a ∈ antiperiodic s E ↔
@@ -97,8 +105,8 @@ theorem mem_antiperiodic_iff_toContinuousMap {T : ℝ} [Fact (0 < T)] [CompleteS
     ← (toContinuousMap_injective T hs).eq_iff]
   simp [ContinuousMap.ext_iff]
 
-/-- For a loop `S` invariant under the rotation by half the period, the operator
-`L_S ζ = ζ' - S ζ` maps antiperiodic loops to antiperiodic loops. -/
+/-- For a loop {lean}`S` invariant under the rotation by half the period, the operator
+$`L_S \zeta = \zeta' - S \zeta` maps antiperiodic loops to antiperiodic loops. -/
 theorem loopOperator_mem_antiperiodic {T : ℝ} [Fact (0 < T)] [FiniteDimensional ℂ E]
     {S : C(AddCircle T, E →L[ℝ] E)} (hS : ∀ x, S (x + (T / 2 : ℝ)) = S x)
     {a : CircleSobolev 1 E} (ha : a ∈ antiperiodic 1 E) :

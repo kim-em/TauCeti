@@ -9,35 +9,39 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.Basic
 public import TauCeti.Analysis.Sobolev.BesselPotential.Real
 import TauCeti.Analysis.Sobolev.Wkp.Density
 import TauCeti.Analysis.Sobolev.Wkp.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{k,2}` is the real Hilbert space of real elements of `H^k`
+# $`W^{k,2}` is the real Hilbert space of real elements of $`H^k`
 
-The identification `TauCeti.Wkp.toBesselPotentialSpace` of the weak-derivative Sobolev space
-`W^{k,2}(E)` of real functions on the whole space with Mathlib's Bessel-potential space `H^k(E)` of
-complex distributions is injective, and its range consists of the elements of `H^k(E)` given by real
-`L²` functions. Those are the closed real subspace `BesselPotentialSpace.realSubmodule E h` of
-`H^k(E)`. This file packages the identification as a continuous real-linear equivalence
+The identification {name}`TauCeti.Wkp.toBesselPotentialSpace` of the weak-derivative Sobolev space
+$`W^{k,2}(E)` of real functions on the whole space with Mathlib's Bessel-potential space $`H^k(E)`
+of complex distributions is injective, and its range consists of the elements of $`H^k(E)` given by
+real $`L^2` functions. Those are the closed real subspace $`\operatorname{realSubmodule}(E, h)`
+of $`H^k(E)`. This file packages the identification as a continuous real-linear equivalence
 
-`TauCeti.Wkp.toRealSubmodule k : W^{k,2}(E) ≃L[ℝ] realSubmodule E h`,
+$`\operatorname{toRealSubmodule}(k)`, a continuous $`\mathbb{R}`-linear equivalence from
+$`W^{k,2}(E)` to $`\operatorname{realSubmodule}(E, h)`,
 
-characterized by the `L²` function of the image (`TauCeti.Wkp.coeFn_inclusionLp_toRealSubmodule`,
-`TauCeti.Wkp.toRealSubmodule_eq_iff`); above the Sobolev threshold the value of `u` is almost
-everywhere the continuous representative of the image
-(`TauCeti.Wkp.value_ae_eq_continuousRep_toRealSubmodule`). Its inverse is bounded by the open
-mapping theorem, and takes `F` to the real part of its `L²` function
-(`TauCeti.Wkp.value_toRealSubmodule_symm`,
-`TauCeti.Wkp.value_toRealSubmodule_symm_ae_eq_continuousRep`). So
-operators constructed on `W^{k,2}` with weak derivatives, such as Schrödinger operators inverted by
-the Lax–Milgram method, transfer to the real Bessel-potential scale, where products and power
-series act.
+characterized by the $`L^2` function of the image
+({forward}`TauCeti.Wkp.coeFn_inclusionLp_toRealSubmodule`,
+{forward}`TauCeti.Wkp.toRealSubmodule_eq_iff`); above the Sobolev threshold the value of $`u` is
+almost everywhere the continuous representative of the image
+({forward}`TauCeti.Wkp.value_ae_eq_continuousRep_toRealSubmodule`). Its inverse is bounded by the
+open mapping theorem, and takes $`F` to the real part of its $`L^2` function
+({forward}`TauCeti.Wkp.value_toRealSubmodule_symm`,
+{forward}`TauCeti.Wkp.value_toRealSubmodule_symm_ae_eq_continuousRep`). So operators constructed on
+$`W^{k,2}` with weak derivatives, such as Schrödinger operators inverted by the Lax–Milgram method,
+transfer to the real Bessel-potential scale, where products and power series act.
 
-Explicit bounds also transfer. Multiplication by a smooth real `ψ` whose derivatives through order
-`k` are bounded by `M` has norm at most `2^(k+1) M` on `W^{k,2}(E)`, so on the real elements of
-`H^k(E)` it has norm at most `C M`, with `C` depending only on `E` and `k`
-(`BesselPotentialSpace.exists_forall_exists_inclusionLp_ae_eq_mul_and_norm_le`). The closed graph
-theorem gives no such dependence on `ψ`, and it is what makes elliptic estimates uniform over
-families of coefficients.
+Explicit bounds also transfer. Multiplication by a smooth real $`\psi` whose derivatives through
+order $`k` are bounded by $`M` has norm at most $`2^{k+1} M` on $`W^{k,2}(E)`, so on the real
+elements of $`H^k(E)` it has norm at most $`C M`, with $`C` depending only on $`E` and $`k`
+({forward}`BesselPotentialSpace.exists_forall_exists_inclusionLp_ae_eq_mul_and_norm_le`). The closed
+graph theorem gives no such dependence on $`\psi`, and it is what makes elliptic estimates uniform
+over families of coefficients.
 -/
 
 public section
@@ -77,10 +81,10 @@ private theorem exists_toBesselPotentialSpace_eq (k : ℕ)
   rw [h₁, Complex.ofRealCLM_apply, h₂, Complex.reCLM_apply]
   exact Complex.ext (by simp) (by simp [h₃])
 
-/-- **`W^{k,2}(E)` is the space of real elements of `H^k(E)`**: the identification
-`TauCeti.Wkp.toBesselPotentialSpace` as a continuous real-linear equivalence onto
-`realSubmodule E h`. The image of `u` is the element of `H^k(E)` whose `L²` function is the value
-of `u` (`TauCeti.Wkp.coeFn_inclusionLp_toRealSubmodule`). -/
+/-- *$`W^{k,2}(E)` is the space of real elements of $`H^k(E)`*: the identification
+{name}`TauCeti.Wkp.toBesselPotentialSpace` as a continuous real-linear equivalence onto
+$`\operatorname{realSubmodule}(E, h)`. The image of $`u` is the element of $`H^k(E)` whose $`L^2`
+function is the value of $`u` ({forward}`TauCeti.Wkp.coeFn_inclusionLp_toRealSubmodule`). -/
 def toRealSubmodule (k : ℕ) :
     Wkp (volume : Measure E) ⊤ 2 k ≃L[ℝ] realSubmodule E (Nat.cast_nonneg k) :=
   ContinuousLinearEquiv.ofBijective
@@ -99,14 +103,14 @@ theorem coe_toRealSubmodule (k : ℕ) (u : Wkp (volume : Measure E) ⊤ 2 k) :
       toBesselPotentialSpace ENNReal.one_lt_two ENNReal.ofNat_ne_top k u :=
   (rfl)
 
-/-- The `L²` function of `toRealSubmodule k u` is the value of `u`. -/
+/-- The $`L^2` function of {lean}`toRealSubmodule k u` is the value of {lean}`u`. -/
 theorem coeFn_inclusionLp_toRealSubmodule (k : ℕ) (u : Wkp (volume : Measure E) ⊤ 2 k) :
     ⇑(inclusionLp (Nat.cast_nonneg k) (toRealSubmodule k u : H^{(k : ℝ)}(E))) =ᵐ[volume]
       fun x ↦ (value k u x : ℂ) :=
   coeFn_inclusionLp_toBesselPotentialSpace ENNReal.one_lt_two ENNReal.ofNat_ne_top k u
 
-/-- `toRealSubmodule k u` is the real element of `H^k(E)` whose `L²` function is the value of
-`u`. -/
+/-- {lean}`toRealSubmodule k u` is the real element of $`H^k(E)` whose $`L^2` function is the value
+of {lean}`u`. -/
 theorem toRealSubmodule_eq_iff {k : ℕ} {u : Wkp (volume : Measure E) ⊤ 2 k}
     {F : realSubmodule E (Nat.cast_nonneg k)} :
     toRealSubmodule k u = F ↔
@@ -115,8 +119,8 @@ theorem toRealSubmodule_eq_iff {k : ℕ} {u : Wkp (volume : Measure E) ⊤ 2 k}
   rw [← Subtype.coe_inj, coe_toRealSubmodule]
   exact toBesselPotentialSpace_eq_iff ENNReal.one_lt_two ENNReal.ofNat_ne_top
 
-/-- Above the Sobolev threshold `k > dim E / 2`, the value of `u ∈ W^{k,2}(E)` is almost everywhere
-the continuous representative of `toRealSubmodule k u`. -/
+/-- Above the Sobolev threshold $`k > \dim E / 2`, the value of $`u \in W^{k,2}(E)` is almost
+everywhere the continuous representative of {lean}`toRealSubmodule k u`. -/
 theorem value_ae_eq_continuousRep_toRealSubmodule {k : ℕ}
     (hk : (Module.finrank ℝ E : ℝ) < 2 * k) (u : Wkp (volume : Measure E) ⊤ 2 k) :
     (value k u : E → ℝ) =ᵐ[volume] continuousRep (toRealSubmodule k u) := by
@@ -124,7 +128,8 @@ theorem value_ae_eq_continuousRep_toRealSubmodule {k : ℕ}
     coeFn_inclusionLp_ae_eq_continuousRep hk (toRealSubmodule k u)] with z h₁ h₂
   exact_mod_cast h₁.symm.trans h₂
 
-/-- The value of `(toRealSubmodule k).symm F` is the real part of the `L²` function of `F`. -/
+/-- The value of {lean}`(toRealSubmodule k).symm F` is the real part of the $`L^2` function of
+{lean}`F`. -/
 theorem value_toRealSubmodule_symm (k : ℕ) (F : realSubmodule E (Nat.cast_nonneg k)) :
     (value k ((toRealSubmodule k).symm F) : E → ℝ) =ᵐ[volume]
       fun x ↦ (inclusionLp (Nat.cast_nonneg k) (F : H^{(k : ℝ)}(E)) x).re := by
@@ -133,8 +138,8 @@ theorem value_toRealSubmodule_symm (k : ℕ) (F : realSubmodule E (Nat.cast_nonn
   filter_upwards [h] with x hx
   rw [hx, Complex.ofReal_re]
 
-/-- Above the Sobolev threshold `k > dim E / 2`, the value of `(toRealSubmodule k).symm F` is
-almost everywhere the continuous representative of `F`. -/
+/-- Above the Sobolev threshold $`k > \dim E / 2`, the value of {lean}`(toRealSubmodule k).symm F`
+is almost everywhere the continuous representative of {lean}`F`. -/
 theorem value_toRealSubmodule_symm_ae_eq_continuousRep {k : ℕ}
     (hk : (Module.finrank ℝ E : ℝ) < 2 * k) (F : realSubmodule E (Nat.cast_nonneg k)) :
     (value k ((toRealSubmodule k).symm F) : E → ℝ) =ᵐ[volume] continuousRep F := by
@@ -143,7 +148,7 @@ theorem value_toRealSubmodule_symm_ae_eq_continuousRep {k : ℕ}
 
 end TauCeti.Wkp
 
-/-! ### An explicit multiplier bound at integer orders -/
+/-! ## An explicit multiplier bound at integer orders -/
 
 namespace BesselPotentialSpace
 
@@ -153,16 +158,16 @@ open scoped ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Multipliers with bounded derivatives on real elements of `H^k`, with an explicit bound.**
-For every integer order `k ≥ 0` there is a constant `C`, depending only on `E` and `k`, with the
-following property. Let `ψ` be a smooth real function whose derivatives through order `k` are
-bounded by `M`, and let `u ∈ H^k(E)` be represented by a real function `g`. Then `ψ g` is
-represented by an element `w ∈ H^k(E)` with `‖w‖ ≤ C M ‖u‖`.
+/-- *Multipliers with bounded derivatives on real elements of $`H^k`, with an explicit bound.* For
+every integer order $`k \ge 0` there is a constant $`C`, depending only on {lean}`E` and {lean}`k`,
+with the following property. Let $`\psi` be a smooth real function whose derivatives through order
+{lean}`k` are bounded by $`M`, and let $`u \in H^k(E)` be represented by a real function $`g`. Then
+$`\psi g` is represented by an element $`w \in H^k(E)` with $`\|w\| \le C M \|u\|`.
 
-The constant does not depend on `ψ`, only on the bound `M`. The proof passes through the
-weak-derivative space `W^{k,2}(E)`, identified with the real elements of `H^k(E)` by
-`TauCeti.Wkp.toRealSubmodule`, on which multiplication by `ψ` has norm at most `2^(k+1) M`
-(`TauCeti.Wkp0.norm_contDiffSMulL_le`). -/
+The constant does not depend on $`\psi`, only on the bound $`M`. The proof passes through the
+weak-derivative space $`W^{k,2}(E)`, identified with the real elements of $`H^k(E)` by
+{name}`TauCeti.Wkp.toRealSubmodule`, on which multiplication by $`\psi` has norm at most
+$`2^{k+1} M` ({name}`TauCeti.Wkp0.norm_contDiffSMulL_le`). -/
 theorem exists_forall_exists_inclusionLp_ae_eq_mul_and_norm_le (k : ℕ) :
     ∃ C ≥ 0, ∀ (ψ : E → ℝ), ContDiff ℝ ∞ ψ → ∀ M : ℝ,
       (∀ j ≤ k, ∀ x, ‖iteratedFDeriv ℝ j ψ x‖ ≤ M) →

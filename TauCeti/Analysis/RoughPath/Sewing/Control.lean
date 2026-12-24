@@ -9,38 +9,44 @@ public import TauCeti.Analysis.RoughPath.Control
 public import TauCeti.Analysis.RoughPath.Sewing.Basic
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sewing lemma with a control
 
-Let `ω` be a control on `[a, b]` and `θ > 1`. If the defect of a germ `Ξ` is bounded by
-`ω(s, t) ^ θ` on the simplex of `[a, b]`, then `sewing Ξ` is additive there, it is within
-`1 / (1 - 2 ^ (1 - θ)) * ω(s, t) ^ θ` of `Ξ s t`, and it is the limit of the Riemann sums of `Ξ`
-as the mesh tends to zero.
+Let $`\omega` be a control on $`[a, b]` and $`\theta > 1`. If the defect of a germ $`\Xi` is bounded
+by $`\omega(s, t)^{\theta}` on the simplex of $`[a, b]`, then $`\operatorname{sewing}(\Xi)` is
+additive there, it is within $`1 / (1 - 2^{1 - \theta}) \cdot \omega(s, t)^{\theta}` of $`\Xi s t`,
+and it is the limit of the Riemann sums of $`\Xi` as the mesh tends to zero.
 
-The proof reduces to the Hölder form of the sewing lemma by a change of time. On `[c, d]` the
-clock `τ r = ω(c, r) + ε r`, `ε > 0`, is continuous and strictly increasing, and superadditivity
-gives `ω(x, y) + ε (y - x) ≤ τ y - τ x`. Read on the clock (through the inverse of `τ`), `Ξ`
-becomes a germ `Ξ'` with defect at most `(ρ - σ) ^ θ`, so the Hölder form applies to `Ξ'`; partition
-limits pass back through the change of time (`TauCeti.HasPartitionLimit.of_comp`), which identifies
-`sewing Ξ` with the sewing map of `Ξ'` read on the clock. On `[s, t]` with `c = s` the Hölder bound
-reads `‖sewing Ξ s t - Ξ s t‖ ≤ K (ω(s, t) + ε (t - s)) ^ θ`, and `ε → 0` gives the sharp
-constant `K = 1 / (1 - 2 ^ (1 - θ))`.
+The proof reduces to the Hölder form of the sewing lemma by a change of time. On $`[c, d]` the clock
+$`\tau r = \omega(c, r) + \varepsilon r`, $`\varepsilon > 0`, is continuous and strictly increasing,
+and superadditivity gives $`\omega(x, y) + \varepsilon (y - x) \le \tau y - \tau x`. Read on the
+clock (through the inverse of $`\tau`), $`\Xi` becomes a germ $`\Xi'` with defect at most
+$`(\rho - \sigma)^{\theta}`, so the Hölder form applies to $`\Xi'`; partition limits pass back
+through the change of time ({name}`TauCeti.HasPartitionLimit.of_comp`), which identifies
+$`\operatorname{sewing}(\Xi)` with the sewing map of $`\Xi'` read on the clock. On $`[s, t]` with
+$`c = s` the Hölder bound reads
+$`\|\operatorname{sewing}(\Xi, s, t) - \Xi(s, t)\| \le K (\omega(s, t) + \varepsilon (t - s))^{\theta}`,
+and $`\varepsilon \to 0` gives the sharp constant $`K = 1 / (1 - 2^{1 - \theta})`.
 
 ## Main results
 
-* `TauCeti.sewing_add_adjacent_control`: `sewing Ξ` is additive.
-* `TauCeti.norm_sewing_sub_le_control`: the error bound
-  `‖sewing Ξ s t - Ξ s t‖ ≤ 1 / (1 - 2 ^ (1 - θ)) * ω(s, t) ^ θ`.
-* `TauCeti.hasPartitionLimit_sewing_control`: the Riemann sums of `Ξ` converge to `sewing Ξ`.
-* `TauCeti.sewing_spec_control`: the three statements together.
+* {forward}`TauCeti.sewing_add_adjacent_control`: $`\operatorname{sewing}(\Xi)` is additive.
+* {forward}`TauCeti.norm_sewing_sub_le_control`: the error bound
+  $`\|\operatorname{sewing}(\Xi, s, t) - \Xi(s, t)\| \le \frac{1}{1 - 2^{1 - \theta}} \omega(s, t)^{\theta}`.
+* {forward}`TauCeti.hasPartitionLimit_sewing_control`: the Riemann sums of $`\Xi` converge to
+  $`\operatorname{sewing}(\Xi)`.
+* {forward}`TauCeti.sewing_spec_control`: the three statements together.
 
 ## References
 
-* T. J. Lyons, M. Caruana and T. Lévy, *Differential Equations Driven by Rough Paths*, Springer,
+* T. J. Lyons, M. Caruana and T. Lévy, _Differential Equations Driven by Rough Paths_, Springer,
   2007, Theorem 4.3.
-* P. K. Friz and N. B. Victoir, *Multidimensional Stochastic Processes as Rough Paths*, Cambridge
-  University Press, 2010, Lemma 6.2 (the constant `1 / (1 - 2 ^ (1 - θ))`).
+* P. K. Friz and N. B. Victoir, _Multidimensional Stochastic Processes as Rough Paths_, Cambridge
+  University Press, 2010, Lemma 6.2 (the constant $`1 / (1 - 2^{1 - \theta})`).
 -/
 
 public section
@@ -54,11 +60,12 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] {θ c d : ℝ} {τ : ℝ → ℝ} {Ξ : ℝ → ℝ → E}
 
-/-- **The sewing lemma for a germ read on a clock.** Let `τ` be continuous and monotone on
-`[c, d]`, `θ > 1`, let `Ξ'` have defect at most `C (ρ - σ) ^ θ` for `τ c ≤ σ ≤ μ ≤ ρ ≤ τ d`, and
-let `Ξ x y = Ξ' (τ x) (τ y)` for `c ≤ x ≤ y ≤ d`. Then `sewing Ξ` is additive on the simplex of
-`[c, d]`, it is within `C / (1 - 2 ^ (1 - θ)) * (τ t - τ s) ^ θ` of `Ξ s t`, and it is the limit of
-the Riemann sums of `Ξ` along partitions of `[s, t]` of vanishing mesh. -/
+/-- *The sewing lemma for a germ read on a clock.* Let {lean}`τ` be continuous and monotone on
+$`[c, d]`, $`\theta > 1`, let {lean}`Ξ'` have defect at most $`C (\rho - \sigma)^{\theta}` for
+$`\tau c \le \sigma \le \mu \le \rho \le \tau d`, and let {lean}`∀ x y, Ξ x y = Ξ' (τ x) (τ y)` for
+$`c \le x \le y \le d`. Then {lean}`sewing Ξ` is additive on the simplex of $`[c, d]`, it is within
+$`\frac{C}{1 - 2^{1 - \theta}} (\tau(t) - \tau(s))^{\theta}` of $`\Xi s t`, and it is the limit of
+the Riemann sums of {lean}`Ξ` along partitions of $`[s, t]` of vanishing mesh. -/
 private theorem sewing_spec_comp [CompleteSpace E] {C : ℝ} {Ξ' : ℝ → ℝ → E} (hθ : 1 < θ)
     (hτ : MonotoneOn τ (Icc c d)) (hτc : ContinuousOn τ (Icc c d))
     (hδ : ∀ σ μ ρ, τ c ≤ σ → σ ≤ μ → μ ≤ ρ → ρ ≤ τ d →
@@ -94,11 +101,13 @@ private theorem sewing_spec_comp [CompleteSpace E] {C : ℝ} {Ξ' : ℝ → ℝ 
       (hτ ⟨hs, hst.trans ht⟩ ⟨hs.trans hst, ht⟩ hst) (hτmem t (hs.trans hst) ht).2
     rwa [hΞ s t hs hst ht, ← heq s t hs hst ht] at h
 
-/-- **Reading a germ on the clock of a control.** Let `ω` be a control on `[a, b]`, `θ ≥ 0`,
-`[c, d] ⊆ [a, b]` and `ε > 0`, and let the defect of `Ξ` be at most `ω(s, t) ^ θ` for
-`a ≤ s ≤ u ≤ t ≤ b`. The clock `τ r = ω(c, r) + ε r` is strictly increasing and continuous on
-`[c, d]`, and some germ `Ξ'` with defect at most `(ρ - σ) ^ θ` for `τ c ≤ σ ≤ μ ≤ ρ ≤ τ d`
-satisfies `Ξ' (τ s) (τ t) = Ξ s t` for `c ≤ s ≤ t ≤ d`. -/
+/-- *Reading a germ on the clock of a control.* Let {lean}`ω` be a control on $`[a, b]`,
+$`\theta \ge 0`, $`[c, d] \subseteq [a, b]` and $`\varepsilon > 0`, and let the defect of {lean}`Ξ`
+be at most $`\omega(s, t)^{\theta}` for $`a \le s \le u \le t \le b`. The clock
+$`\tau r = \omega(c, r) + \varepsilon r` is strictly increasing and continuous on $`[c, d]`, and
+some germ $`\Xi'` with defect at most $`(\rho - \sigma)^{\theta}` for
+$`\tau c \le \sigma \le \mu \le \rho \le \tau d` satisfies $`\Xi'(\tau(s), \tau(t)) = \Xi(s, t)` for
+$`c \le s \le t \le d`. -/
 private theorem ControlOn.exists_germ_comp_clock {a b : ℝ} (ω : ControlOn ℝ (Icc a b))
     (hθ : 0 ≤ θ)
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b →
@@ -157,9 +166,10 @@ section Control
 
 variable [CompleteSpace E] {a b : ℝ}
 
-/-- The sewing lemma with a control, on `[c, d] ⊆ [a, b]` with the clock `ω(c, ·) + ε id`:
-additivity and partition limits on the simplex of `[c, d]`, and the error bound at `(c, d)` with
-`ω(c, d) + ε (d - c)` in place of `ω(c, d)`. -/
+/-- The sewing lemma with a control, on $`[c, d] \subseteq [a, b]` with the clock
+$`\omega(c, \cdot) + \varepsilon id`: additivity and partition limits on the simplex of $`[c, d]`,
+and the error bound at $`(c, d)` with $`\omega(c, d) + \varepsilon (d - c)` in place of
+$`\omega(c, d)`. -/
 private theorem sewing_spec_clock (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b))
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b →
       ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ (ω.toFun s t : ℝ) ^ θ)
@@ -176,9 +186,10 @@ private theorem sewing_spec_clock (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b))
   rw [add_sub_assoc, ← mul_sub] at hb
   exact ⟨h.1, hb, h.2.2⟩
 
-/-- **The sewing lemma with a control**, additivity: if `ω` is a control on `[a, b]`, `θ > 1`,
-and `‖Ξ s t - Ξ s u - Ξ u t‖ ≤ ω(s, t) ^ θ` for `a ≤ s ≤ u ≤ t ≤ b`, then
-`sewing Ξ s u + sewing Ξ u t = sewing Ξ s t` for `a ≤ s ≤ u ≤ t ≤ b`. -/
+/-- *The sewing lemma with a control*, additivity: if {lean}`ω` is a control on $`[a, b]`,
+$`\theta > 1`, and $`\|\Xi s t - \Xi s u - \Xi u t\| \le \omega(s, t)^{\theta}` for
+$`a \le s \le u \le t \le b`, then {lean}`sewing Ξ s u + sewing Ξ u t = sewing Ξ s t` for
+$`a \le s \le u \le t \le b`. -/
 theorem sewing_add_adjacent_control (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b))
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b →
       ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ (ω.toFun s t : ℝ) ^ θ)
@@ -186,10 +197,11 @@ theorem sewing_add_adjacent_control (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b)
     sewing Ξ s u + sewing Ξ u t = sewing Ξ s t :=
   ((sewing_spec_clock hθ ω hδ hs ht (hsu.trans hut) one_pos).1 s u t le_rfl hsu hut le_rfl).symm
 
-/-- **The sewing lemma with a control**, error bound (Friz–Victoir, Lemma 6.2, for the constant):
-if `ω` is a control on `[a, b]`, `θ > 1`, and `‖Ξ s t - Ξ s u - Ξ u t‖ ≤ ω(s, t) ^ θ` for
-`a ≤ s ≤ u ≤ t ≤ b`, then `‖sewing Ξ s t - Ξ s t‖ ≤ 1 / (1 - 2 ^ (1 - θ)) * ω(s, t) ^ θ` for
-`a ≤ s ≤ t ≤ b`. -/
+/-- *The sewing lemma with a control*, error bound (Friz–Victoir, Lemma 6.2, for the constant): if
+{lean}`ω` is a control on $`[a, b]`, $`\theta > 1`, and
+$`\|\Xi s t - \Xi s u - \Xi u t\| \le \omega(s, t)^{\theta}` for $`a \le s \le u \le t \le b`, then
+$`\|\operatorname{sewing}(\Xi, s, t) - \Xi(s, t)\| \le \frac{1}{1 - 2^{1 - \theta}} \omega(s, t)^{\theta}`
+for $`a \le s \le t \le b`. -/
 theorem norm_sewing_sub_le_control (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b))
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b →
       ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ (ω.toFun s t : ℝ) ^ θ)
@@ -205,10 +217,10 @@ theorem norm_sewing_sub_le_control (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b))
   exact ge_of_tendsto h (eventually_nhdsWithin_of_forall fun ε hε ↦
     (sewing_spec_clock hθ ω hδ hs ht hst hε).2.1)
 
-/-- **The sewing lemma with a control**, partition sums: if `ω` is a control on `[a, b]`, `θ > 1`,
-and `‖Ξ s t - Ξ s u - Ξ u t‖ ≤ ω(s, t) ^ θ` for `a ≤ s ≤ u ≤ t ≤ b`, then the Riemann sums of `Ξ`
-along partitions of `[s, t]` converge to `sewing Ξ s t` as the mesh tends to zero, for
-`a ≤ s` and `t ≤ b`. -/
+/-- *The sewing lemma with a control*, partition sums: if {lean}`ω` is a control on $`[a, b]`,
+$`\theta > 1`, and $`\|\Xi s t - \Xi s u - \Xi u t\| \le \omega(s, t)^{\theta}` for
+$`a \le s \le u \le t \le b`, then the Riemann sums of {lean}`Ξ` along partitions of $`[s, t]`
+converge to {lean}`sewing Ξ s t` as the mesh tends to zero, for $`a \le s` and $`t \le b`. -/
 theorem hasPartitionLimit_sewing_control (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b))
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b →
       ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ (ω.toFun s t : ℝ) ^ θ)
@@ -221,12 +233,13 @@ theorem hasPartitionLimit_sewing_control (hθ : 1 < θ) (ω : ControlOn ℝ (Icc
     exact hu (Fin.zero_le _)
   · exact (sewing_spec_clock hθ ω hδ hs ht hst one_pos).2.2 s t le_rfl hst le_rfl
 
-/-- **The sewing lemma with a control** (Lyons–Caruana–Lévy, Theorem 4.3; Friz–Victoir,
-Lemma 6.2, for the constant). Let `ω` be a control on `[a, b]`, `θ > 1`, and let the defect of
-`Ξ` satisfy `‖Ξ s t - Ξ s u - Ξ u t‖ ≤ ω(s, t) ^ θ` for `a ≤ s ≤ u ≤ t ≤ b`. Then `sewing Ξ` is
-additive on the simplex of `[a, b]`, `‖sewing Ξ s t - Ξ s t‖ ≤ 1 / (1 - 2 ^ (1 - θ)) * ω(s, t) ^ θ`,
-and the Riemann sums of `Ξ` along partitions of `[s, t]` converge to `sewing Ξ s t` as the mesh
-tends to zero. -/
+/-- *The sewing lemma with a control* (Lyons–Caruana–Lévy, Theorem 4.3; Friz–Victoir, Lemma 6.2, for
+the constant). Let {lean}`ω` be a control on $`[a, b]`, $`\theta > 1`, and let the defect of
+{lean}`Ξ` satisfy $`\|\Xi s t - \Xi s u - \Xi u t\| \le \omega(s, t)^{\theta}` for
+$`a \le s \le u \le t \le b`. Then {lean}`sewing Ξ` is additive on the simplex of $`[a, b]`,
+$`\|\operatorname{sewing}(\Xi, s, t) - \Xi(s, t)\| \le \frac{1}{1 - 2^{1 - \theta}} \omega(s, t)^{\theta}`,
+and the Riemann sums of {lean}`Ξ` along partitions of $`[s, t]` converge to
+$`\operatorname{sewing}(\Xi, s, t)` as the mesh tends to zero. -/
 theorem sewing_spec_control (hθ : 1 < θ) (ω : ControlOn ℝ (Icc a b))
     (hδ : ∀ s u t, a ≤ s → s ≤ u → u ≤ t → t ≤ b →
       ‖Ξ s t - Ξ s u - Ξ u t‖ ≤ (ω.toFun s t : ℝ) ^ θ) :

@@ -17,69 +17,80 @@ import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Analysis.Sobolev.BesselPotential.OrderInterpolation
 import TauCeti.Analysis.Sobolev.BesselPotential.Postcomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by functions with bounded derivatives on `H^{s,p}` for every real `s`
+# Multiplication by functions with bounded derivatives on $`H^{s,p}` for every real $`s`
 
-Let `g : E → ℂ` be a function whose iterated derivatives of order at most `⌈|s|⌉` are bounded.
-This file proves that multiplication by `g` is a bounded operator on the
-Hilbert Bessel-potential space `H^s = H^{s,2}(E, F)`, for every real order `s`, including negative
-orders, where the elements of `H^s` are genuine tempered distributions, and that it preserves the
-Bessel-potential spaces `H^{s,p}` of tempered distributions for every real `s` and `1 < p < ∞`.
-Unlike multiplication by a Schwartz function (`BesselPotentialSpace.smulLeftCLM`), the multiplier
-need not decay: smooth functions whose derivatives up to order `⌈|s|⌉` are bounded, such as
-constants and cut-off entries of transition matrices of vector bundles, are allowed. If `g` does
-not have temperate growth, multiplication by `g` is the junk value `0`.
+Let $`g : E \to \mathbb{C}` be a function whose iterated derivatives of order at most
+$`\lceil|s|\rceil` are bounded. This file proves that multiplication by $`g` is a bounded operator
+on the Hilbert Bessel-potential space $`H^s = H^{s,2}(E, F)`, for every real order $`s`, including
+negative orders, where the elements of $`H^s` are genuine tempered distributions, and that it
+preserves the Bessel-potential spaces $`H^{s,p}` of tempered distributions for every real $`s` and
+$`1 < p < \infty`. Unlike multiplication by a Schwartz function
+({name}`BesselPotentialSpace.smulLeftCLM`), the multiplier need not decay: smooth functions whose
+derivatives up to order $`\lceil|s|\rceil` are bounded, such as constants and cut-off entries of
+transition matrices of vector bundles, are allowed. If $`g` does not have temperate growth,
+multiplication by $`g` is the junk value $`0`.
 
-The matrix-valued versions follow for finite-dimensional complex Hilbert spaces `F` and `G`. For
-`A : E → (F →L[ℂ] G)` of temperate growth with bounded derivatives of order at most `⌈|s|⌉`, the
-pointwise multiplication `u ↦ (x ↦ A x (u x))` of Schwartz functions extends to a bounded operator
-`H^s(E, F) → H^s(E, G)` (`SchwartzMap.hasSobolevExtension_bilinLeftCLM_apply`). On tempered
-distributions, for `A : E → (F →L[ℂ] G)` of class `C^{⌈|s|⌉}` with bounded derivatives of order at
-most `⌈|s|⌉`, `TemperedDistribution.mulLeftCLM A` preserves `H^{s,p}` for `1 < p < ∞`
-(`TemperedDistribution.MemSobolev.mulLeftCLM_of_norm_iteratedFDeriv_le_natCeil`); this is
-multiplication by `A` when `A` has temperate growth, and a junk value otherwise (see
-`TemperedDistribution.mulLeftCLM`). These are the estimates that make localization by cutoff
+The matrix-valued versions follow for finite-dimensional complex Hilbert spaces $`F` and $`G`. For
+$`A`, a function from $`E` to the continuous $`\mathbb{C}`-linear maps from $`F` to $`G`, of
+temperate growth with bounded derivatives of order at most $`\lceil|s|\rceil`, the pointwise
+multiplication $`u \mapsto (x \mapsto A(x)(u(x)))` of Schwartz functions extends to a bounded
+operator $`H^s(E, F) \to H^s(E, G)` ({forward}`SchwartzMap.hasSobolevExtension_bilinLeftCLM_apply`).
+On tempered distributions, for $`A`, a function from $`E` to the continuous $`\mathbb{C}`-linear
+maps from $`F` to $`G`, of class $`C^{\lceil|s|\rceil}` with bounded derivatives of order at most
+$`\lceil|s|\rceil`, {name}`TemperedDistribution.mulLeftCLM` applied to $`A` preserves $`H^{s,p}` for
+$`1 < p < \infty`
+({forward}`TemperedDistribution.MemSobolev.mulLeftCLM_of_norm_iteratedFDeriv_le_natCeil`); this is
+multiplication by $`A` when $`A` has temperate growth, and a junk value otherwise (see
+{name}`TemperedDistribution.mulLeftCLM`). These are the estimates that make localization by cutoff
 functions and changes of frame bounded on the Sobolev scale of a vector bundle.
 
 ## The argument
 
-* **Integer orders.** Multiplication by `g` maps `H^{k,p}` into itself for every integer `k` and
-  `1 < p < ∞` (`TemperedDistribution.MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le_intCast`),
-  so for `p = 2`, by the closed graph theorem
-  (`BesselPotentialSpace.continuous_of_continuous_toDistr`), it is bounded on `H^k`.
-* **Real orders.** Between two consecutive integers by the interpolation theorem for the Hilbert
-  scale (`SchwartzMap.HasSobolevExtension.interpolate`) for the bounded extension on Schwartz
-  functions, and by the complex interpolation of the spaces `H^{s,p}`
-  (`TemperedDistribution.MemSobolev.map_of_memSobolev_of_memSobolev`, applied through
-  `TemperedDistribution.MemSobolev.map_of_forall_intCast`) for tempered distributions.
-* **Matrices.** Expanding `A` in a basis `(Lᵢ)` of `F →L[ℂ] G`, multiplication by `A` is the sum
-  of the scalar multiplications by the coordinates of `A` followed by the constant maps `Lᵢ`.
+* *Integer orders.* Multiplication by $`g` maps $`H^{k,p}` into itself for every integer $`k` and
+  $`1 < p < \infty`
+  ({name}`TemperedDistribution.MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le_intCast`), so for
+  $`p = 2`, by the closed graph theorem
+  ({name}`BesselPotentialSpace.continuous_of_continuous_toDistr`), it is bounded on $`H^k`.
+* *Real orders.* Between two consecutive integers by the interpolation theorem for the Hilbert
+  scale ({name}`SchwartzMap.HasSobolevExtension.interpolate`) for the bounded extension on Schwartz
+  functions, and by the complex interpolation of the spaces $`H^{s,p}`
+  ({name}`TemperedDistribution.MemSobolev.map_of_memSobolev_of_memSobolev`, applied through
+  {name}`TemperedDistribution.MemSobolev.map_of_forall_intCast`) for tempered distributions.
+* *Matrices.* Expanding $`A` in a basis $`(L_i)` of the space of continuous $`\mathbb{C}`-linear
+  maps $`F \to G`, multiplication by $`A` is the sum of the scalar multiplications by the
+  coordinates of $`A` followed by the constant maps $`L_i`.
 
 ## Main results
 
-* `SchwartzMap.hasSobolevExtension_smulLeftCLM`: multiplication by `g` extends to a bounded operator
-  `H^s(E, F) → H^s(E, F)`, for every real `s`.
-* `TemperedDistribution.MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le_natCeil`: for
-  `1 < p < ∞`, if `f ∈ H^{s,p}` then `g f ∈ H^{s,p}`, for every real `s`.
-* `TemperedDistribution.MemSobolev.smulLeftCLM_schwartzMap`: in particular a Schwartz function
-  multiplies `H^{s,p}` into itself, for every real `s`, and
-  `BesselPotentialSpace.smulLeftCLMOfOneLt` is this multiplication as a bounded operator on
-  `H^{s,p}(E, F)`.
-* `BesselPotentialSpace.smulLeftCLM_toBesselPotentialSpaceCLM`: on Schwartz functions,
-  multiplication by a Schwartz function on `H^s` is their multiplication as Schwartz functions.
-* `SchwartzMap.hasSobolevExtension_bilinLeftCLM_apply`: multiplication by a matrix-valued `A` of
-  temperate growth with bounded derivatives extends to a bounded operator `H^s(E, F) → H^s(E, G)`.
-* `TemperedDistribution.MemSobolev.mulLeftCLM_of_norm_iteratedFDeriv_le_natCeil`: for `A` of class
-  `C^{⌈|s|⌉}` with bounded derivatives up to order `⌈|s|⌉` and `1 < p < ∞`, if `f ∈ H^{s,p}` then
-  `TemperedDistribution.mulLeftCLM A f ∈ H^{s,p}`, for every real `s` (multiplication by `A` when
-  `A` has temperate growth, and a junk value otherwise).
+* {forward}`SchwartzMap.hasSobolevExtension_smulLeftCLM`: multiplication by $`g` extends to a
+  bounded operator $`H^s(E, F) \to H^s(E, F)`, for every real $`s`.
+* {forward}`TemperedDistribution.MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le_natCeil`: for
+  $`1 < p < \infty`, if $`f \in H^{s,p}` then $`g f \in H^{s,p}`, for every real $`s`.
+* {forward}`TemperedDistribution.MemSobolev.smulLeftCLM_schwartzMap`: in particular a Schwartz
+  function multiplies $`H^{s,p}` into itself, for every real $`s`, and
+  {forward}`BesselPotentialSpace.smulLeftCLMOfOneLt` is this multiplication as a bounded operator on
+  $`H^{s,p}(E, F)`.
+* {forward}`BesselPotentialSpace.smulLeftCLM_toBesselPotentialSpaceCLM`: on Schwartz functions,
+  multiplication by a Schwartz function on $`H^s` is their multiplication as Schwartz functions.
+* {forward}`SchwartzMap.hasSobolevExtension_bilinLeftCLM_apply`: multiplication by a matrix-valued
+  $`A` of temperate growth with bounded derivatives extends to a bounded operator
+  $`H^s(E, F) \to H^s(E, G)`.
+* {forward}`TemperedDistribution.MemSobolev.mulLeftCLM_of_norm_iteratedFDeriv_le_natCeil`: for $`A`
+  of class $`C^{\lceil|s|\rceil}` with bounded derivatives up to order $`\lceil|s|\rceil` and
+  $`1 < p < \infty`, if $`f \in H^{s,p}` then {name}`TemperedDistribution.mulLeftCLM` applied to
+  $`A` and $`f` lies in $`H^{s,p}`, for every real $`s` (multiplication by $`A` when $`A` has
+  temperate growth, and a junk value otherwise).
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Applied Mathematical Sciences 115,
-  Springer, 2011, Chapter 4, §1 and §2 (multiplication operators on `H^s`).
-* J. Bergh and J. Löfström, *Interpolation Spaces*, Grundlehren 223, Springer, 1976, §6.4
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Applied Mathematical Sciences 115,
+  Springer, 2011, Chapter 4, §1 and §2 (multiplication operators on $`H^s`).
+* J. Bergh and J. Löfström, _Interpolation Spaces_, Grundlehren 223, Springer, 1976, §6.4
   (multipliers on Bessel-potential spaces by interpolation).
 -/
 
@@ -97,8 +108,8 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
 
-/-- Multiplication by a function with bounded derivatives up to order `|j|` is bounded on `H^j`,
-for every integer `j`, on Schwartz functions: it preserves `H^j`, so the closed graph theorem
+/-- Multiplication by a function with bounded derivatives up to order $`|j|` is bounded on $`H^j`,
+for every integer {lean}`j`, on Schwartz functions: it preserves $`H^j`, so the closed graph theorem
 applies. -/
 private theorem hasSobolevExtension_smulLeftCLM_intCast (j : ℤ) {g : E → ℂ}
     (hbd : ∀ n ≤ j.natAbs, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n g x‖ ≤ C) :
@@ -118,10 +129,10 @@ private theorem hasSobolevExtension_smulLeftCLM_intCast (j : ℤ) {g : E → ℂ
   exact BesselPotentialSpace.ext (by
     simp [L, toDistr_toBesselPotentialSpaceCLM, smulLeftCLM_toTemperedDistributionCLM_eq])
 
-/-- **Multipliers with bounded derivatives on `H^s`, for every real `s`.** If the iterated
-derivatives of `g` of order at most `⌈|s|⌉` are bounded, then multiplication by `g` on Schwartz
-functions extends to a bounded operator `H^s(E, F) → H^s(E, F)`. If `g` does not have temperate
-growth, this multiplication is the junk value `0`. -/
+/-- *Multipliers with bounded derivatives on $`H^s`, for every real {lean}`s`.* If the iterated
+derivatives of {lean}`g` of order at most $`\lceil|s|\rceil` are bounded, then multiplication by
+{lean}`g` on Schwartz functions extends to a bounded operator $`H^s(E, F) \to H^s(E, F)`. If
+{lean}`g` does not have temperate growth, this multiplication is the junk value $`0`. -/
 theorem hasSobolevExtension_smulLeftCLM (s : ℝ) {g : E → ℂ}
     (hbd : ∀ n ≤ ⌈|s|⌉₊, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n g x‖ ≤ C) :
     HasSobolevExtension (smulLeftCLM F g) s s := by
@@ -152,11 +163,11 @@ section Matrix
 
 variable [FiniteDimensional ℂ F] [FiniteDimensional ℂ G]
 
-/-- **Matrix multipliers with bounded derivatives on `H^s`, for every real `s`.** Let `F` and `G`
-be finite-dimensional complex Hilbert spaces and `A : E → (F →L[ℂ] G)` a function of temperate
-growth whose iterated derivatives of order at most `⌈|s|⌉` are bounded. Then the multiplication
-`u ↦ (x ↦ A x (u x))` of Schwartz functions extends to a bounded operator
-`H^s(E, F) → H^s(E, G)`. -/
+/-- *Matrix multipliers with bounded derivatives on $`H^s`, for every real {lean}`s`.* Let {lean}`F`
+and {lean}`G` be finite-dimensional complex Hilbert spaces and {lean}`A : E → (F →L[ℂ] G)` a
+function of temperate growth whose iterated derivatives of order at most $`\lceil|s|\rceil` are
+bounded. Then the multiplication $`u \mapsto (x \mapsto A(x)(u(x)))` of Schwartz functions extends
+to a bounded operator $`H^s(E, F) \to H^s(E, G)`. -/
 theorem hasSobolevExtension_bilinLeftCLM_apply (s : ℝ) {A : E → F →L[ℂ] G}
     (hA : A.HasTemperateGrowth) (hbd : ∀ n ≤ ⌈|s|⌉₊, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C) :
     HasSobolevExtension (bilinLeftCLM (ContinuousLinearMap.apply ℂ G) hA) s s := by
@@ -186,10 +197,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Multipliers with bounded derivatives preserve `H^{s,p}`, for every real `s`.** Let
-`1 < p < ∞`. If the iterated derivatives of `g` of order at most `⌈|s|⌉` are bounded, then
-`g f ∈ H^{s,p}` for every tempered distribution `f ∈ H^{s,p}`. If `g` does not have temperate
-growth, `g f` is the junk value `0`. -/
+/-- *Multipliers with bounded derivatives preserve $`H^{s,p}`, for every real {lean}`s`.* Let
+$`1 < p < \infty`. If the iterated derivatives of {lean}`g` of order at most $`\lceil|s|\rceil` are
+bounded, then $`g f \in H^{s,p}` for every tempered distribution $`f \in H^{s,p}`. If {lean}`g` does
+not have temperate growth, {lean}`TemperedDistribution.smulLeftCLM F g f` is the junk value $`0`. -/
 theorem MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le_natCeil (hp : 1 < p) (hp_top : p ≠ ∞)
     {s : ℝ} {g : E → ℂ}
     (hbd : ∀ n ≤ ⌈|s|⌉₊, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n g x‖ ≤ C)
@@ -198,20 +209,21 @@ theorem MemSobolev.smulLeftCLM_of_norm_iteratedFDeriv_le_natCeil (hp : 1 < p) (h
   hf.map_of_forall_intCast hp hp_top hp hp_top _ fun _ hk _ hu ↦
     hu.smulLeftCLM_of_norm_iteratedFDeriv_le_intCast hp hp_top fun n hn ↦ hbd n (hn.trans hk)
 
-/-- **Schwartz multipliers preserve `H^{s,p}`, for every real `s`.** For `1 < p < ∞`,
-multiplication by a Schwartz function maps `H^{s,p}` into itself. -/
+/-- *Schwartz multipliers preserve $`H^{s,p}`, for every real {lean}`s`.* For $`1 < p < \infty`,
+multiplication by a Schwartz function maps $`H^{s,p}` into itself. -/
 theorem MemSobolev.smulLeftCLM_schwartzMap (hp : 1 < p) (hp_top : p ≠ ∞) {s : ℝ} (ψ : 𝓢(E, ℂ))
     {f : 𝓢'(E, F)} (hf : MemSobolev s p f) :
     MemSobolev s p (TemperedDistribution.smulLeftCLM F ψ f) :=
   hf.smulLeftCLM_of_norm_iteratedFDeriv_le_natCeil hp hp_top
     fun n _ ↦ ⟨_, ψ.norm_iteratedFDeriv_le_seminorm ℝ n⟩
 
-/-- **Matrix multipliers with bounded derivatives preserve `H^{s,p}`, for every real `s`.** Let
-`1 < p < ∞`, let `F` and `G` be finite-dimensional and let `A : E → (F →L[ℂ] G)` be `⌈|s|⌉` times
-continuously differentiable, with bounded iterated derivatives of order at most `⌈|s|⌉`. Then
-`mulLeftCLM A f ∈ H^{s,p}(E, G)` for every tempered distribution `f ∈ H^{s,p}(E, F)`. This is
-multiplication by `A` when `A` has temperate growth; otherwise `mulLeftCLM A` is a junk value (see
-`TemperedDistribution.mulLeftCLM`). -/
+/-- *Matrix multipliers with bounded derivatives preserve $`H^{s,p}`, for every real {lean}`s`.* Let
+$`1 < p < \infty`, let {lean}`F` and {lean}`G` be finite-dimensional and let
+{lean}`A : E → (F →L[ℂ] G)` be $`\lceil|s|\rceil` times continuously differentiable, with bounded
+iterated derivatives of order at most $`\lceil|s|\rceil`. Then
+$`\operatorname{mulLeftCLM}(A, f) \in H^{s,p}(E, G)` for every tempered distribution
+$`f \in H^{s,p}(E, F)`. This is multiplication by {lean}`A` when {lean}`A` has temperate growth;
+otherwise {lean}`mulLeftCLM A` is a junk value (see {name}`TemperedDistribution.mulLeftCLM`). -/
 theorem MemSobolev.mulLeftCLM_of_norm_iteratedFDeriv_le_natCeil [FiniteDimensional ℂ F]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G] [FiniteDimensional ℂ G]
     (hp : 1 < p) (hp_top : p ≠ ∞) {s : ℝ} {A : E → F →L[ℂ] G} (hA : ContDiff ℝ ⌈|s|⌉₊ A)
@@ -230,11 +242,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Multiplication by a Schwartz function** as a bounded operator on `H^{s,p}(E, F)`, for every
-real `s` and `1 < p < ∞` (`TemperedDistribution.MemSobolev.smulLeftCLM_schwartzMap`, with the
-closed graph theorem). For `p = 2` the same operator, with an explicit norm bound, is
-`BesselPotentialSpace.smulLeftCLM`
-(`BesselPotentialSpace.smulLeftCLMOfOneLt_two_eq_smulLeftCLM`). -/
+/-- *Multiplication by a Schwartz function* as a bounded operator on $`H^{s,p}(E, F)`, for every
+real {lean}`s` and $`1 < p < \infty`
+({name}`TemperedDistribution.MemSobolev.smulLeftCLM_schwartzMap`, with the closed graph theorem).
+For $`p = 2` the same operator, with an explicit norm bound, is
+{name}`BesselPotentialSpace.smulLeftCLM`
+({forward}`BesselPotentialSpace.smulLeftCLMOfOneLt_two_eq_smulLeftCLM`). -/
 def smulLeftCLMOfOneLt (hp : 1 < p) (hp_top : p ≠ ∞) (φ : 𝓢(E, ℂ)) :
     H^{s, p}(E, F) →L[ℂ] H^{s, p}(E, F) :=
   mapCLM (TemperedDistribution.smulLeftCLM F (φ : E → ℂ)) fun u ↦
@@ -247,16 +260,17 @@ theorem toDistr_smulLeftCLMOfOneLt (hp : 1 < p) (hp_top : p ≠ ∞) (φ : 𝓢(
       TemperedDistribution.smulLeftCLM F (φ : E → ℂ) u.toDistr :=
   toDistr_mapCLM _ _ u
 
-/-- For `p = 2`, `BesselPotentialSpace.smulLeftCLMOfOneLt` is `BesselPotentialSpace.smulLeftCLM`:
-both multiply the underlying tempered distribution by `φ`. -/
+/-- For $`p = 2`, {name}`BesselPotentialSpace.smulLeftCLMOfOneLt` is
+{name}`BesselPotentialSpace.smulLeftCLM`: both multiply the underlying tempered distribution by
+{lean}`φ`. -/
 theorem smulLeftCLMOfOneLt_two_eq_smulLeftCLM (φ : 𝓢(E, ℂ)) :
     (smulLeftCLMOfOneLt ENNReal.one_lt_two ENNReal.ofNat_ne_top φ :
       H^{s, 2}(E, F) →L[ℂ] H^{s, 2}(E, F)) = smulLeftCLM s φ :=
   ContinuousLinearMap.ext fun _ ↦ ext (by simp)
 
-/-- On Schwartz functions, multiplication `BesselPotentialSpace.smulLeftCLM` by a Schwartz
-function `φ` on `H^s` is the multiplication `SchwartzMap.smulLeftCLM` by `φ` of Schwartz
-functions. -/
+/-- On Schwartz functions, multiplication {name}`BesselPotentialSpace.smulLeftCLM` by a Schwartz
+function {lean}`φ` on $`H^s` is the multiplication {name}`SchwartzMap.smulLeftCLM` by {lean}`φ` of
+Schwartz functions. -/
 @[simp]
 theorem smulLeftCLM_toBesselPotentialSpaceCLM (φ : 𝓢(E, ℂ)) (u : 𝓢(E, F)) :
     smulLeftCLM s φ (SchwartzMap.toBesselPotentialSpaceCLM s 2 u) =

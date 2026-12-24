@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.FunProp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A common small radius
 
 Two positive radii and a positive gap admit a common smaller positive radius whose double
-square fits in the gap (`TauCeti.exists_pos_lt_lt_two_mul_sq_lt`).
+square fits in the gap ({forward}`TauCeti.exists_pos_lt_lt_two_mul_sq_lt`).
 -/
 
 public section

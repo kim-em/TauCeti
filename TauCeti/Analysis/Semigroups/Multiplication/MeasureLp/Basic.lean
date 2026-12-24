@@ -10,13 +10,16 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Multiplication semigroups on measure-space Lᵖ
 
-For an almost everywhere measurable nonnegative multiplier `m`, multiplication by `exp (-t * m)`
-defines a strongly continuous contraction semigroup on `Lᵖ(μ; E)` for `1 ≤ p < ∞`, where `E`
-is a real normed space. The measure is arbitrary and the multiplier may be unbounded. The action is
-specified almost everywhere, as required for equivalence classes of measurable functions.
+For an almost everywhere measurable nonnegative multiplier $`m`, multiplication by
+$`\exp (-t \cdot m)` defines a strongly continuous contraction semigroup on $`L^p(\mu; E)` for
+$`1 \le p < \infty`, where $`E` is a real normed space. The measure is arbitrary and the multiplier
+may be unbounded. The action is specified almost everywhere, as required for equivalence classes of
+measurable functions.
 
 Strong continuity comes from dominated convergence in Lᵖ; the multiplier itself need not
 belong to any Lᵖ space. This provides multiplication examples with continuous spatial variables,
@@ -24,10 +27,10 @@ including Lebesgue measure, in addition to the discrete ℓᵖ examples.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section I.4.c (multiplication semigroups).
 
-The bounded operators use Mathlib's `ContinuousLinearMap.holderL` construction.
+The bounded operators use Mathlib's {name}`ContinuousLinearMap.holderL` construction.
 -/
 
 public section
@@ -138,7 +141,7 @@ private theorem measureLpMultiplicationOperator_continuous {m : α → ℝ≥0}
   exact ((measureLpMultiplicationOperator_ae hm t f).sub
     (measureLpMultiplicationOperator_ae hm s f)).symm
 
-/-- The multiplication contraction semigroup on measure-space Lᵖ, for `1 ≤ p < ∞`.
+/-- The multiplication contraction semigroup on measure-space Lᵖ, for $`1 \le p < \infty`.
 The nonnegative almost everywhere measurable multiplier need not be bounded, and the measure
 is arbitrary. -/
 def ContractionSemigroup.ofMeasureLpMultiplication {m : α → ℝ≥0}
@@ -149,7 +152,7 @@ def ContractionSemigroup.ofMeasureLpMultiplication {m : α → ℝ≥0}
   continuousAt_zero' := fun f => (measureLpMultiplicationOperator_continuous hm hp f).continuousAt
   contracting := measureLpMultiplicationOperator_norm_le hm
 
-/-- The multiplication semigroup acts by `exp (-t * m)` almost everywhere. -/
+/-- The multiplication semigroup acts by $`\exp (-t \cdot m)` almost everywhere. -/
 @[simp]
 theorem ContractionSemigroup.ofMeasureLpMultiplication_apply_apply_ae {m : α → ℝ≥0}
     (hm : AEMeasurable m μ) (hp : p ≠ ∞) (t : ℝ≥0) (f : Lp E p μ) :

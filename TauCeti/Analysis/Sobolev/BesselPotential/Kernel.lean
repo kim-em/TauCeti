@@ -15,57 +15,69 @@ import TauCeti.Analysis.Fourier.ExpNegAbs
 import TauCeti.Analysis.Fourier.IntegrableUniqueness
 import TauCeti.Basic.Real.Sign
 import TauCeti.MeasureTheory.Integral.RpowLaplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bessel kernel
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the Bessel potential
-`J^{-δ}` of order `δ > 0`, the Fourier multiplier with symbol `(1 + ‖ξ‖²) ^ (-δ / 2)` in Mathlib's
-normalization `𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`, is convolution with the **Bessel kernel**
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the Bessel potential
+$`J^{-\delta}` of order $`\delta > 0`, the Fourier multiplier with symbol
+$`(1 + \|\xi\|^2)^{-\delta / 2}` in Mathlib's normalization
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x)\, dx`, is convolution with the
+*Bessel kernel*
 
-`G_δ(x) = Γ(δ/2)⁻¹ ∫₀^∞ t ^ (δ/2 - 1) e^{-t} K_{t / (4π²)}(x) dt`,
+$`G_\delta(x) = \Gamma(\delta/2)^{-1} \int_0^\infty t^{\delta/2 - 1} e^{-t} K_{t / (4\pi^2)}(x)\, dt`,
 
-where `K_t` is the heat kernel (`TauCeti.heatKernel`). This is the subordination of the Bessel
-potential to the heat semigroup: the Gamma integral
-`(1 + ‖ξ‖²) ^ (-δ / 2) = Γ(δ/2)⁻¹ ∫₀^∞ t ^ (δ/2 - 1) e^{-t (1 + ‖ξ‖²)} dt` writes the symbol as an
-average of the Gaussians `e^{-t ‖ξ‖²} = 𝓕 K_{t / (4π²)}(ξ)`.
+where $`K_t` is the heat kernel ({name}`TauCeti.heatKernel`). This is the subordination of the
+Bessel potential to the heat semigroup: the Gamma integral
+$`(1 + \|\xi\|^2)^{-\delta / 2} = \Gamma(\delta/2)^{-1} \int_0^\infty t^{\delta/2 - 1} e^{-t (1 + \|\xi\|^2)}\, dt`
+writes the symbol as an average of the Gaussians
+$`e^{-t \|\xi\|^2} = \mathcal{F} K_{t / (4\pi^2)}(\xi)`.
 
-The kernel is nonnegative, has mass one, and is the inverse Fourier transform of the Bessel
-symbol. For `0 < δ < n` it is dominated by the Riesz kernel of order `δ`:
-`G_δ(x) ≤ Γ((n - δ)/2) / Γ(δ/2) · π ^ (δ - n/2) · ‖x‖ ^ (δ - n)` for `x ≠ 0`, obtained by
-dropping the factor `e^{-t}` and evaluating the remaining Gamma integral. Together with the
-Hardy–Littlewood–Sobolev inequality this gives the Sobolev embedding of Bessel-potential spaces.
-For `δ > n` the kernel is continuous, the heat kernels `K_t(x) ≤ K_t(0)` giving an integrable
-bound uniform in `x`.
+The kernel is nonnegative, has mass one, and is the inverse Fourier transform of the Bessel symbol.
+For $`0 < \delta < n` it is dominated by the Riesz kernel of order $`\delta`:
+$`G_{\delta}(x) \le \Gamma((n - \delta)/2) / \Gamma(\delta/2) \cdot \pi^{\delta - n/2} \cdot \|x\|^{\delta - n}`
+for $`x \ne 0`, obtained by dropping the factor $`e^{-t}` and evaluating the remaining Gamma
+integral. Together with the Hardy–Littlewood–Sobolev inequality this gives the Sobolev embedding of
+Bessel-potential spaces. For $`\delta > n` the kernel is continuous, the heat kernels
+$`K_t(x) \le K_t(0)` giving an integrable bound uniform in $`x`.
 
-On the line the kernel of order two has the closed form `G₂(x) = π e^{-2π|x|}`, so that `J^{-2}`,
-the Fourier multiplier with symbol `(1 + ξ²)⁻¹`, is convolution with a two-sided exponential. Both
-sides are continuous integrable functions with Fourier transform `(1 + ξ²)⁻¹`
-(`TauCeti.fourier_exp_neg_mul_abs`), so they agree everywhere. Its derivative in a direction `m`
-off the origin, `K_m(x) = -2π² m sign(x) e^{-2π|x|}`, is integrable with Fourier transform
-`2πi m ξ (1 + ξ²)⁻¹`, the symbol of `∂_m J^{-2}`, and has `L¹` norm at most `2π |m|`.
+On the line the kernel of order two has the closed form $`G_2(x) = \pi e^{-2\pi|x|}`, so that
+$`J^{-2}`, the Fourier multiplier with symbol $`(1 + \xi^2)^{-1}`, is convolution with a two-sided
+exponential. Both sides are continuous integrable functions with Fourier transform
+$`(1 + \xi^2)^{-1}` ({name}`TauCeti.fourier_exp_neg_mul_abs`), so they agree everywhere. Its
+derivative in a direction $`m` off the origin,
+$`K_m(x) = -2\pi^2 m \operatorname{sign}(x) e^{-2\pi|x|}`, is integrable with Fourier transform
+$`2\pi i m \xi (1 + \xi^2)^{-1}`, the symbol of $`\partial_m J^{-2}`, and has $`L^1` norm at most
+$`2\pi |m|`.
 
 ## Main declarations
 
-* `TauCeti.besselKernel`: the Bessel kernel `G_δ`.
-* `TauCeti.besselKernel_nonneg`, `TauCeti.besselKernel_neg`: it is nonnegative and even.
-* `TauCeti.integrable_besselKernel`, `TauCeti.integral_besselKernel`: it is integrable with mass
-  one.
-* `TauCeti.fourier_besselKernel`: its Fourier transform is `(1 + ‖ξ‖²) ^ (-δ / 2)`.
-* `TauCeti.besselKernel_le_mul_norm_rpow`: the bound by the Riesz kernel of order `δ`.
-* `TauCeti.memLp_besselKernel`: for `0 < δ < n` it lies in `L^q` for `1 ≤ q < ∞` with
-  `(n - δ) q < n`.
-* `TauCeti.continuous_besselKernel`: it is continuous for `δ > n`.
-* `TauCeti.besselKernel_two_eq_pi_mul_exp`: on `ℝ`, `G₂(x) = π e^{-2π|x|}`.
-* `TauCeti.lineDerivBesselKernelTwo`: the kernel `-2π² m sign(x) e^{-2π|x|}` of `∂_m J^{-2}` on
-  `ℝ`, with its Fourier transform `TauCeti.fourier_lineDerivBesselKernelTwo` and `L¹` bound
-  `TauCeti.eLpNorm_lineDerivBesselKernelTwo_one_le`.
+* {forward}`TauCeti.besselKernel`: the Bessel kernel $`G_{\delta}`.
+* {forward}`TauCeti.besselKernel_nonneg`, {forward}`TauCeti.besselKernel_neg`: it is nonnegative and
+  even.
+* {forward}`TauCeti.integrable_besselKernel`, {forward}`TauCeti.integral_besselKernel`: it is
+  integrable with mass one.
+* {forward}`TauCeti.fourier_besselKernel`: its Fourier transform is
+  $`(1 + \|\xi\|^2)^{-\delta / 2}`.
+* {forward}`TauCeti.besselKernel_le_mul_norm_rpow`: the bound by the Riesz kernel of order
+  $`\delta`.
+* {forward}`TauCeti.memLp_besselKernel`: for $`0 < \delta < n` it lies in $`L^q` for
+  $`1 \le q < \infty` with $`(n - \delta) q < n`.
+* {forward}`TauCeti.continuous_besselKernel`: it is continuous for $`\delta > n`.
+* {forward}`TauCeti.besselKernel_two_eq_pi_mul_exp`: on $`\mathbb{R}`, $`G_2(x) = \pi e^{-2\pi|x|}`.
+* {forward}`TauCeti.lineDerivBesselKernelTwo`: the kernel
+  $`-2\pi^2 m \operatorname{sign}(x) e^{-2\pi|x|}` of $`\partial_m J^{-2}` on $`\mathbb{R}`, with
+  its Fourier transform {forward}`TauCeti.fourier_lineDerivBesselKernelTwo` and $`L^1` bound
+  {forward}`TauCeti.eLpNorm_lineDerivBesselKernelTwo_one_le`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V,
   §3.1.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., §1.2.2.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., §1.2.2.
 -/
 
 public section
@@ -79,11 +91,11 @@ open scoped FourierTransform RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **Bessel kernel** of order `δ` on `E`:
-`G_δ(x) = Γ(δ/2)⁻¹ ∫₀^∞ t ^ (δ/2 - 1) e^{-t} K_{t / (4π²)}(x) dt`, where `K_t` is the heat kernel.
-For `δ > 0` it is the kernel of the Bessel potential `J^{-δ}` with symbol
-`(1 + ‖ξ‖²) ^ (-δ / 2)` (`TauCeti.fourier_besselKernel`); for `δ ≤ 0` its value carries no
-meaning. -/
+/-- The *Bessel kernel* of order {lean}`δ` on {lean}`E`:
+$`G_\delta(x) = \Gamma(\delta/2)^{-1} \int_0^\infty t^{\delta/2 - 1} e^{-t} K_{t / (4\pi^2)}(x)\, dt`,
+where $`K_t` is the heat kernel. For $`\delta > 0` it is the kernel of the Bessel potential
+$`J^{-\delta}` with symbol $`(1 + \|\xi\|^2)^{-\delta / 2}`
+({forward}`TauCeti.fourier_besselKernel`); for $`\delta \le 0` its value carries no meaning. -/
 def besselKernel (δ : ℝ) (x : E) : ℝ :=
   (Gamma (δ / 2))⁻¹ *
     ∫ t in Ioi (0 : ℝ), t ^ (δ / 2 - 1) * exp (-t) * heatKernel (t / (4 * π ^ 2)) x
@@ -99,11 +111,12 @@ theorem besselKernel_apply (δ : ℝ) (x : E) :
 theorem besselKernel_neg (δ : ℝ) (x : E) : besselKernel δ (-x) = besselKernel δ x := by
   simp [besselKernel_apply]
 
-/-- The integrand `(t, x) ↦ t ^ (δ/2 - 1) e^{-t} K_{t / (4π²)}(x)` of the Bessel kernel. -/
+/-- The integrand $`(t, x) \mapsto t^{\delta/2 - 1} e^{-t} K_{t / (4\pi^2)}(x)` of the Bessel
+kernel. -/
 private def integrand (δ : ℝ) (q : ℝ × E) : ℝ :=
   q.1 ^ (δ / 2 - 1) * exp (-q.1) * heatKernel (q.1 / (4 * π ^ 2)) q.2
 
-/-- The Bessel kernel is the integral in `t` of its integrand. -/
+/-- The Bessel kernel is the integral in $`t` of its integrand. -/
 private theorem besselKernel_eq_integral_integrand (δ : ℝ) (x : E) :
     besselKernel δ x = (Gamma (δ / 2))⁻¹ * ∫ t in Ioi (0 : ℝ), integrand δ (t, x) :=
   (rfl)
@@ -125,8 +138,8 @@ private theorem measurable_integrand [MeasurableSpace E] [BorelSpace E] (δ : �
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The integrand of the Bessel kernel is integrable on `(0, ∞) × E`: its integral in `x` is
-`t ^ (δ/2 - 1) e^{-t}`, the integrand of `Γ(δ/2)`. -/
+/-- The integrand of the Bessel kernel is integrable on $`(0, \infty) \times E`: its integral in
+$`x` is $`t^{\delta/2 - 1} e^{-t}`, the integrand of $`\Gamma(\delta/2)`. -/
 private theorem integrable_integrand {δ : ℝ} (hδ : 0 < δ) :
     Integrable (integrand (E := E) δ) ((volume.restrict (Ioi 0)).prod volume) := by
   rw [integrable_prod_iff (measurable_integrand (E := E) δ).aestronglyMeasurable]
@@ -148,7 +161,7 @@ theorem integrable_besselKernel {δ : ℝ} (hδ : 0 < δ) : Integrable (besselKe
   exact (h.const_mul (Gamma (δ / 2))⁻¹).congr
     (.of_forall fun x ↦ (besselKernel_eq_integral_integrand δ x).symm)
 
-/-- **The Bessel kernel has mass one.** -/
+/-- *The Bessel kernel has mass one.* -/
 @[simp]
 theorem integral_besselKernel {δ : ℝ} (hδ : 0 < δ) : ∫ x : E, besselKernel δ x = 1 := by
   simp_rw [besselKernel_eq_integral_integrand, integral_const_mul]
@@ -161,9 +174,10 @@ theorem integral_besselKernel {δ : ℝ} (hδ : 0 < δ) : ∫ x : E, besselKerne
   rw [setIntegral_congr_fun measurableSet_Ioi h, ← Gamma_eq_integral (half_pos hδ),
     inv_mul_cancel₀ (Gamma_pos_of_pos (half_pos hδ)).ne']
 
-/-- **The Fourier transform of the Bessel kernel.** In Mathlib's normalization
-`𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`, `𝓕 G_δ(ξ) = (1 + ‖ξ‖²) ^ (-δ / 2)` for `δ > 0`: the Bessel
-kernel is the kernel of the Bessel potential `J^{-δ}`. -/
+/-- *The Fourier transform of the Bessel kernel.* In Mathlib's normalization
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x)\, dx`,
+$`\mathcal{F} G_\delta(\xi) = (1 + \|\xi\|^2)^{-\delta / 2}` for $`\delta > 0`: the Bessel kernel is
+the kernel of the Bessel potential $`J^{-\delta}`. -/
 theorem fourier_besselKernel {δ : ℝ} (hδ : 0 < δ) (ξ : E) :
     𝓕 (fun x : E ↦ (besselKernel δ x : ℂ)) ξ = ((1 + ‖ξ‖ ^ 2) ^ (-δ / 2) : ℝ) := by
   -- The integrand of the Fourier integral of `G_δ`, before integration in `t`.
@@ -210,7 +224,9 @@ theorem fourier_besselKernel {δ : ℝ} (hδ : 0 < δ) (ξ : E) :
           inv_mul_cancel₀ (Gamma_pos_of_pos (half_pos hδ)).ne', mul_one, neg_div]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The heat kernel at time `t / (4π²)`: `K_{t / (4π²)}(x) = (t / π) ^ (-n/2) e^{-π² ‖x‖² / t}`. -/
+/-- The heat kernel at time $`t / (4\pi^2)`:
+$`K_{t / (4\pi^2)}(x) = (t / \pi)^{-n/2} e^{-\pi^2 \|x\|^2 / t}`.
+-/
 private theorem heatKernel_div_four_mul_pi_sq {t : ℝ} (ht : 0 < t) (x : E) :
     heatKernel (t / (4 * π ^ 2)) x =
       (t / π) ^ (-(Module.finrank ℝ E : ℝ) / 2) * exp (-((π * ‖x‖) ^ 2 / t)) := by
@@ -220,8 +236,8 @@ private theorem heatKernel_div_four_mul_pi_sq {t : ℝ} (ht : 0 < t) (x : E) :
   · field_simp
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `t > 0` the integrand of the Bessel kernel is
-`π ^ (n/2) e^{-t} t ^ ((δ - n)/2 - 1) e^{-π² ‖x‖² / t}`. -/
+/-- For $`t > 0` the integrand of the Bessel kernel is
+$`\pi^{n/2} e^{-t} t^{(\delta - n)/2 - 1} e^{-\pi^2 \|x\|^2 / t}`. -/
 private theorem integrand_eq {δ t : ℝ} (ht : 0 < t) (x : E) :
     integrand δ (t, x) = π ^ ((Module.finrank ℝ E : ℝ) / 2) *
       (exp (-t) * t ^ ((δ - Module.finrank ℝ E) / 2 - 1)) * exp (-((π * ‖x‖) ^ 2 / t)) := by
@@ -232,8 +248,8 @@ private theorem integrand_eq {δ t : ℝ} (ht : 0 < t) (x : E) :
   ring
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Dropping the factor `e^{-t} ≤ 1`, the integrand of the Bessel kernel is at most
-`π ^ (n/2) t ^ (-((n - δ)/2 + 1)) e^{-π² ‖x‖² / t}`. -/
+/-- Dropping the factor $`e^{-t} \le 1`, the integrand of the Bessel kernel is at most
+$`\pi^{n/2} t^{-((n - \delta)/2 + 1)} e^{-\pi^2 \|x\|^2 / t}`. -/
 private theorem integrand_le {δ : ℝ} {t : ℝ} (ht : 0 < t) (x : E) :
     integrand δ (t, x) ≤ π ^ ((Module.finrank ℝ E : ℝ) / 2) *
       (t ^ (-((Module.finrank ℝ E - δ) / 2 + 1)) * exp (-((π * ‖x‖) ^ 2 / t))) := by
@@ -246,7 +262,7 @@ private theorem integrand_le {δ : ℝ} {t : ℝ} (ht : 0 < t) (x : E) :
     _ ≤ _ := mul_le_of_le_one_left (by positivity) (exp_le_one_iff.2 (by linarith))
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For each `t`, the integrand of the Bessel kernel is continuous in `x`. -/
+/-- For each {lean}`t`, the integrand of the Bessel kernel is continuous in $`x`. -/
 private theorem continuous_integrand_right (δ t : ℝ) :
     Continuous fun x : E ↦ integrand δ (t, x) := by
   unfold integrand
@@ -254,9 +270,10 @@ private theorem continuous_integrand_right (δ t : ℝ) :
   fun_prop
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The Bessel kernel is dominated by the Riesz kernel.** For `0 < δ < n`, where `n` is the
-dimension of `E`, and `x ≠ 0`,
-`G_δ(x) ≤ Γ((n - δ)/2) / Γ(δ/2) · π ^ (δ - n/2) · ‖x‖ ^ (δ - n)`. -/
+/-- *The Bessel kernel is dominated by the Riesz kernel.* For $`0 < \delta < n`, where $`n` is the
+dimension of {lean}`E`, and $`x \ne 0`,
+$`G_{\delta}(x) \le \Gamma((n - \delta)/2) / \Gamma(\delta/2) \cdot \pi^{\delta - n/2} \cdot \|x\|^{\delta - n}`.
+-/
 theorem besselKernel_le_mul_norm_rpow {δ : ℝ} (hδ : 0 < δ)
     (hδn : δ < Module.finrank ℝ E) {x : E} (hx : x ≠ 0) :
     besselKernel δ x ≤ Gamma ((Module.finrank ℝ E - δ) / 2) / Gamma (δ / 2) *
@@ -295,9 +312,9 @@ theorem besselKernel_le_mul_norm_rpow {δ : ℝ} (hδ : 0 < δ)
 
 open Module in
 open scoped ENNReal in
-/-- **The Bessel kernel lies in `L^q`** for `0 < δ < n`, `1 ≤ q < ∞` and `(n - δ) q < n`, where `n`
-is the dimension of `E`: near the origin it is dominated by the Riesz kernel `‖x‖ ^ (δ - n)`,
-and away from it it is bounded and integrable. -/
+/-- *The Bessel kernel lies in $`L^q`* for $`0 < \delta < n`, $`1 \le q < \infty` and
+$`(n - \delta) q < n`, where $`n` is the dimension of {lean}`E`: near the origin it is dominated by
+the Riesz kernel $`\|x\|^{\delta - n}`, and away from it it is bounded and integrable. -/
 theorem memLp_besselKernel {δ : ℝ} (hδ : 0 < δ) (hδn : δ < finrank ℝ E) {q : ℝ≥0∞} (hq : 1 ≤ q)
     (hq_top : q ≠ ∞) (hδq : (finrank ℝ E - δ) * q.toReal < finrank ℝ E) :
     MemLp (besselKernel δ : E → ℝ) q volume := by
@@ -344,8 +361,8 @@ theorem memLp_besselKernel {δ : ℝ} (hδ : 0 < δ) (hδn : δ < finrank ℝ E)
           mul_le_mul_of_nonneg_right (rpow_le_rpow hG0 hGc (by linarith)) hG0
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The Bessel kernel is continuous above the dimension.** For `δ > n`, where `n` is the
-dimension of `E`, the Bessel kernel `G_δ` is a continuous function on `E`. -/
+/-- *The Bessel kernel is continuous above the dimension.* For $`\delta > n`, where $`n` is the
+dimension of {lean}`E`, the Bessel kernel $`G_{\delta}` is a continuous function on {lean}`E`. -/
 theorem continuous_besselKernel {δ : ℝ} (hδ : (Module.finrank ℝ E : ℝ) < δ) :
     Continuous (besselKernel δ : E → ℝ) := by
   borelize E
@@ -370,9 +387,10 @@ theorem continuous_besselKernel {δ : ℝ} (hδ : (Module.finrank ℝ E : ℝ) <
 
 /-! ### The Bessel kernel of order two on the line -/
 
-/-- **The Bessel kernel of order two on the line** is the two-sided exponential
-`G₂(x) = π e^{-2π|x|}`: in Mathlib's normalization of the Fourier transform, convolution with it
-is the inverse Bessel potential `J^{-2}`, the Fourier multiplier with symbol `(1 + ξ²)⁻¹`. -/
+/-- *The Bessel kernel of order two on the line* is the two-sided exponential
+$`G_2(x) = \pi e^{-2\pi|x|}`: in Mathlib's normalization of the Fourier transform, convolution with
+it is the inverse Bessel potential $`J^{-2}`, the Fourier multiplier with symbol
+$`(1 + \xi^2)^{-1}`. -/
 theorem besselKernel_two_eq_pi_mul_exp (x : ℝ) :
     besselKernel 2 x = π * exp (-(2 * π * |x|)) := by
   have h2π : 0 < 2 * π := by positivity
@@ -394,23 +412,23 @@ theorem besselKernel_two_eq_pi_mul_exp (x : ℝ) :
     Complex.continuous_ofReal.comp (continuous_besselKernel (by norm_num))
   exact Complex.ofReal_injective (congrFun ((hcont.ae_eq_iff_eq volume (by fun_prop)).1 hae) x)
 
-/-! ### The kernel of the derivative of `J^{-2}` on the line -/
+/-! ### The kernel of the derivative of $`J^{-2}` on the line -/
 
-/-- The kernel `K_m(y) = -2π² m sign(y) e^{-2π|y|}` of `∂_m J^{-2}` on the line: off the origin,
-the derivative in direction `m` of the Bessel kernel `G₂(y) = π e^{-2π|y|}`
-(`TauCeti.besselKernel_two_eq_pi_mul_exp`). -/
+/-- The kernel $`K_m(y) = -2\pi^2 m \operatorname{sign}(y) e^{-2\pi|y|}` of $`\partial_m J^{-2}` on
+the line: off the origin, the derivative in direction {lean}`m` of the Bessel kernel
+$`G_2(y) = \pi e^{-2\pi|y|}` ({name}`TauCeti.besselKernel_two_eq_pi_mul_exp`). -/
 def lineDerivBesselKernelTwo (m : ℝ) : ℝ → ℂ :=
   fun y ↦ ((-(2 * π ^ 2 * m) * (Real.sign y * Real.exp (-(2 * π * |y|))) : ℝ) : ℂ)
 
-/-- The values of `TauCeti.lineDerivBesselKernelTwo m`. -/
+/-- The values of {lean}`TauCeti.lineDerivBesselKernelTwo m`. -/
 @[simp]
 theorem lineDerivBesselKernelTwo_apply (m y : ℝ) :
     lineDerivBesselKernelTwo m y =
       ((-(2 * π ^ 2 * m) * (Real.sign y * Real.exp (-(2 * π * |y|))) : ℝ) : ℂ) := by
   rw [lineDerivBesselKernelTwo]
 
-/-- The Fourier transform of `TauCeti.lineDerivBesselKernelTwo m` is the symbol
-`2πi m ξ (1 + ξ²)⁻¹` of `∂_m J^{-2}` on the line. -/
+/-- The Fourier transform of {lean}`TauCeti.lineDerivBesselKernelTwo m` is the symbol
+$`2\pi i m \xi (1 + \xi^2)^{-1}` of $`\partial_m J^{-2}` on the line. -/
 theorem fourier_lineDerivBesselKernelTwo (m : ℝ) :
     𝓕 (lineDerivBesselKernelTwo m) =
       (2 * π * Complex.I) • ((fun x : ℝ ↦ (((1 + ‖x‖ ^ 2) ^ ((-2 : ℝ) / 2) : ℝ) : ℂ)) *
@@ -436,13 +454,13 @@ theorem fourier_lineDerivBesselKernelTwo (m : ℝ) :
   field_simp
   ring
 
-/-- `TauCeti.lineDerivBesselKernelTwo m` is integrable. -/
+/-- {lean}`TauCeti.lineDerivBesselKernelTwo m` is integrable. -/
 theorem integrable_lineDerivBesselKernelTwo (m : ℝ) : Integrable (lineDerivBesselKernelTwo m) :=
   ((integrable_sign_mul_exp_neg_mul_abs (by positivity : (0 : ℝ) < 2 * π)).const_mul
     (-(2 * π ^ 2 * m))).ofReal (𝕜 := ℂ)
 
-/-- The `L¹` norm of `TauCeti.lineDerivBesselKernelTwo m` is at most `2π |m|`: `|sign| ≤ 1` and
-`∫ e^{-2π|y|} dy = 1/π`. -/
+/-- The $`L^1` norm of {lean}`TauCeti.lineDerivBesselKernelTwo m` is at most $`2\pi |m|`:
+$`|\operatorname{sign}| \le 1` and $`\int e^{-2\pi|y|}\, dy = 1/\pi`. -/
 theorem eLpNorm_lineDerivBesselKernelTwo_one_le (m : ℝ) :
     eLpNorm (lineDerivBesselKernelTwo m) 1 volume ≤ ENNReal.ofReal (2 * π * |m|) := by
   have h2π : 0 < 2 * π := by positivity

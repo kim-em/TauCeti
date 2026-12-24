@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Semigroups.BoundedGenerator.Resolvent
 public import TauCeti.Analysis.Semigroups.BoundedGenerator.Perturbation
 
+set_option doc.verso true
+
 /-!
 # Uniformly continuous semigroups
 

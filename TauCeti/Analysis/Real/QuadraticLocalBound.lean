@@ -11,22 +11,25 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # A real-variable contradiction from a local quadratic bound
 
-If `δ ^ 2 * V * c ≤ I + 2 * A * c ^ 2 * δ ^ 2 * (δ ^ 2 * V)` holds for all `0 < δ ≤ ε`, with
-`c, ε > 0` and `A ≥ 0`, then `4 * A * c * ε ^ 2 > 1` is incompatible with `8 * A * I < V`: take
-`δ ^ 2 = 1 / (4 * A * c)`. This is the final step of the mean-value inequality for
-`Δ w ≥ -A w ^ 2`.
+If $`\delta^2 \cdot V \cdot c \le I + 2 \cdot A \cdot c^2 \cdot \delta^2 \cdot (\delta^2 \cdot V)`
+holds for all $`0 < \delta \le \varepsilon`, with $`c, \varepsilon > 0` and $`A \ge 0`, then
+$`4 \cdot A \cdot c \cdot \varepsilon^2 > 1` is incompatible with $`8 \cdot A \cdot I < V`: take
+$`\delta^2 = 1 / (4 \cdot A \cdot c)`. This is the final step of the mean-value inequality for
+$`\Delta w \ge -A w^2`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **The kernel of the contradiction.** If `δ ^ 2 V c ≤ I + 2 A c ^ 2 δ ^ 2 (δ ^ 2 V)` for all
-`0 < δ ≤ ε`, with `c, ε > 0` and `A ≥ 0`, then `4 A c ε ^ 2 > 1` is incompatible with
-`8 A I < V`. -/
+/-- *The kernel of the contradiction.* If $`\delta^2 V c \le I + 2 A c^2 \delta^2 (\delta^2 V)` for
+all $`0 < \delta \le \varepsilon`, with $`c, \varepsilon > 0` and $`A \ge 0`, then
+$`4 A c \varepsilon^2 > 1` is incompatible with {lean}`8 * A * I < V`. -/
 lemma false_of_quadratic_local_bound {V I A c ε : ℝ} (hA : 0 ≤ A) (hc : 0 < c)
     (hε : 0 < ε)
     (hloc : ∀ δ, 0 < δ → δ ≤ ε → δ ^ 2 * V * c ≤ I + 2 * A * c ^ 2 * δ ^ 2 * (δ ^ 2 * V))

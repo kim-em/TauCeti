@@ -14,75 +14,89 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.Convex.PartitionOfUnity
 import TauCeti.Analysis.PSeries.Shifted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier-coefficient Sobolev spaces on the circle
 
-For a real number `s` and a complex normed space `E`, the Sobolev space `H^s` of `E`-valued
+For a real number $`s` and a complex normed space $`E`, the Sobolev space $`H^s` of $`E`-valued
 functions on a circle is described through Fourier coefficients: it consists of the sequences
-`a : ℤ → E` with
+$`a : \mathbb{Z} \to E` with
 
-`‖a‖² = ∑ₙ (1 + |n|) ^ (2 s) ‖a n‖² < ∞`.
+$`\|a\|^2 = \sum_n (1 + |n|)^{2s} \|a(n)\|^2 < \infty`.
 
-The order `s` is an arbitrary real number, so this covers the fractional and negative orders
+The order $`s` is an arbitrary real number, so this covers the fractional and negative orders
 needed for boundary traces. These spaces are the boundary function spaces on which the Hardy
 decompositions of a cut Riemann surface are carried out (Robbin–Salamon).
 
-The space is `TauCeti.CircleSobolev s E`, an extensional structure recording the coefficient
-sequence `coeff`. Multiplication by the weights `(1 + |n|) ^ s` identifies it isometrically with
-`ℓ²(ℤ, E)` (`CircleSobolev.toℓ2ₗᵢ`), which supplies its norm, and its completeness and inner
-product when `E` has them.
+The space is {forward}`TauCeti.CircleSobolev` applied to $`s` and $`E`, an extensional structure
+recording the coefficient sequence {forward (full := TauCeti.CircleSobolev.coeff)}`coeff`.
+Multiplication by the weights $`(1 + |n|)^s` identifies it isometrically with
+$`\mathcal{l}^2(\mathbb{Z}, E)`
+({forward (full := TauCeti.CircleSobolev.toℓ2ₗᵢ)}`CircleSobolev.toℓ2ₗᵢ`), which supplies its norm,
+and its completeness and inner product when $`E` has them.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.weight s n = (1 + |n|) ^ s`, the Sobolev weight of the frequency `n`.
-* `TauCeti.CircleSobolev s E`: the Sobolev space of order `s`, with norm
-  `‖a‖² = ∑ₙ weight (2 s) n * ‖a.coeff n‖²` (`CircleSobolev.hasSum_norm_sq`).
-* `TauCeti.CircleSobolev.single n x`: the Fourier monomial `x e^{inθ}`.
-* `TauCeti.CircleSobolev.reflect`: the linear isometric reflection `n ↦ -n` of the Fourier
-  coefficients.
-* `TauCeti.CircleSobolev.inclusion`: the continuous inclusion `H^s → H^t` for `t ≤ s`.
-* `TauCeti.CircleSobolev.fourierMultiplierOfBound g hg`: the Fourier multiplier `H^s → H^t`
-  multiplying the `n`-th coefficient by `g n`, for a symbol with
-  `(1 + |n|) ^ t ‖g n‖ ≤ C (1 + |n|) ^ s` with an explicit constant `C`. The multipliers with a
-  symbol of a given order are `TauCeti.CircleSobolev.fourierMultiplier`, in
-  `TauCeti/Analysis/Sobolev/Circle/FourierMultiplier.lean`.
-* `TauCeti.CircleSobolev.restrict`: a continuous linear map `H^t → H^t'` carrying `H^s` into
-  `H^s'`, as a continuous linear map `H^s → H^s'` (by the closed graph theorem), and
-  `TauCeti.CircleSobolev.restrictEquiv`, its analogue for continuous linear isomorphisms.
-* `TauCeti.CircleSobolev.toContinuousMap`: for `s > 1/2`, the continuous function on
-  `AddCircle T` given by the uniformly convergent Fourier series.
+* {forward_lean}`TauCeti.CircleSobolev.weight s n = (1 + |n|) ^ s`, the Sobolev weight of the
+  frequency $`n`.
+* {forward}`TauCeti.CircleSobolev` applied to $`s` and $`E`: the Sobolev space of order $`s`, with
+  norm $`\|a\|^2 = \sum_n \operatorname{weight}(2s, n) \cdot \|\operatorname{coeff}(a, n)\|^2`
+  ({forward (full := TauCeti.CircleSobolev.hasSum_norm_sq)}`CircleSobolev.hasSum_norm_sq`).
+* {forward}`TauCeti.CircleSobolev.single` applied to $`n` and $`x`: the Fourier monomial
+  $`x e^{in\theta}`.
+* {forward}`TauCeti.CircleSobolev.reflect`: the linear isometric reflection $`n \mapsto -n` of the
+  Fourier coefficients.
+* {forward}`TauCeti.CircleSobolev.inclusion`: the continuous inclusion $`H^s \to H^t` for
+  $`t \le s`.
+* {forward}`TauCeti.CircleSobolev.fourierMultiplierOfBound` applied to a symbol $`g` and a bound hg:
+  the Fourier multiplier $`H^s \to H^t` multiplying the $`n`-th coefficient by $`g(n)`, for a symbol
+  with $`(1 + |n|)^t \|g n\| \le C (1 + |n|)^s` with an explicit constant $`C`. The multipliers with
+  a symbol of a given order are
+  {name (scope := "TauCeti.Analysis.Sobolev.Circle.FourierMultiplier")}`TauCeti.CircleSobolev.fourierMultiplier`,
+  in {module -checked}`TauCeti.Analysis.Sobolev.Circle.FourierMultiplier`.
+* {forward}`TauCeti.CircleSobolev.restrict`: a continuous linear map $`H^t \to H^{t'}` carrying
+  $`H^s` into $`H^{s'}`, as a continuous linear map $`H^s \to H^{s'}` (by the closed graph theorem),
+  and {forward}`TauCeti.CircleSobolev.restrictEquiv`, its analogue for continuous linear
+  isomorphisms.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap`: for $`s > 1/2`, the continuous function on
+  {name}`AddCircle` of length $`T` given by the uniformly convergent Fourier series.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.weight_add_le`: Peetre's inequality
-  `(1 + |m + n|) ^ s ≤ (1 + |m|) ^ |s| (1 + |n|) ^ s`, for every real `s`.
-* `TauCeti.CircleSobolev.hasSum_single`: the Fourier series of an element converges to it in
-  `H^s`, so trigonometric polynomials are dense (`CircleSobolev.dense_finite_support_coeff`).
-  Continuous linear maps out of `H^s` are therefore determined by their values on Fourier
-  monomials (`CircleSobolev.continuousLinearMap_ext_single`).
-* `TauCeti.CircleSobolev.tendsto_of_tendsto_coeff`: dominated convergence in `H^s`, convergence
-  in `H^s` from convergence of the Fourier coefficients under a summable domination.
-* `TauCeti.CircleSobolev.isCompactOperator_inclusion`: for `t < s` and finite-dimensional `E`,
-  the inclusion `H^s → H^t` is compact (Rellich's theorem).
-* `TauCeti.CircleSobolev.exists_norm_inclusion_le`: for `t < s` and `r ≤ s`,
-  `‖a‖_{H^t} ≤ ε ‖a‖_{H^s} + C_ε ‖a‖_{H^r}` for every `ε > 0` (Ehrling's inequality).
-* `TauCeti.CircleSobolev.tsum_norm_coeff_le`: for `s > 1/2`, the Fourier coefficients are
-  absolutely summable, with `∑ₙ ‖a.coeff n‖ ≤ (∑ₙ (1 + |n|) ^ (-2 s)) ^ (1/2) ‖a‖`.
-* `TauCeti.CircleSobolev.fourierCoeff_toContinuousMap`: for `s > 1/2`, the continuous function
-  attached to `a` has Fourier coefficients `a.coeff`; in particular `H^s` embeds continuously
-  into the continuous functions on the circle.
-* `TauCeti.CircleSobolev.denseRange_toContinuousMap`: for `s > 1/2`, the continuous functions
-  attached to the elements of `H^s` are uniformly dense.
-* `TauCeti.CircleSobolev.toContinuousMap_equivAddCircle`: the continuous functions attached to `a`
-  on circles of different lengths correspond under rescaling.
+* {forward}`TauCeti.CircleSobolev.weight_add_le`: Peetre's inequality
+  $`(1 + |m + n|)^s \le (1 + |m|)^{|s|} (1 + |n|)^s`, for every real $`s`.
+* {forward}`TauCeti.CircleSobolev.hasSum_single`: the Fourier series of an element converges to it
+  in $`H^s`, so trigonometric polynomials are dense
+  ({forward (full := TauCeti.CircleSobolev.dense_finite_support_coeff)}`CircleSobolev.dense_finite_support_coeff`).
+  Continuous linear maps out of $`H^s` are therefore determined by their values on Fourier monomials
+  ({forward (full := TauCeti.CircleSobolev.continuousLinearMap_ext_single)}`CircleSobolev.continuousLinearMap_ext_single`).
+* {forward}`TauCeti.CircleSobolev.tendsto_of_tendsto_coeff`: dominated convergence in $`H^s`,
+  convergence in $`H^s` from convergence of the Fourier coefficients under a summable domination.
+* {forward}`TauCeti.CircleSobolev.isCompactOperator_inclusion`: for $`t < s` and finite-dimensional
+  $`E`, the inclusion $`H^s \to H^t` is compact (Rellich's theorem).
+* {forward}`TauCeti.CircleSobolev.exists_norm_inclusion_le`: for $`t < s` and $`r \le s`,
+  $`\|a\|_{H^t} \le \varepsilon \|a\|_{H^s} + C_{\varepsilon} \|a\|_{H^r}` for every
+  $`\varepsilon > 0` (Ehrling's inequality).
+* {forward}`TauCeti.CircleSobolev.tsum_norm_coeff_le`: for $`s > 1/2`, the Fourier coefficients are
+  absolutely summable, with
+  $`\sum_n \|\operatorname{coeff}(a, n)\| \le \left(\sum_n (1 + |n|)^{-2s}\right)^{1/2} \|a\|`.
+* {forward}`TauCeti.CircleSobolev.fourierCoeff_toContinuousMap`: for $`s > 1/2`, the continuous
+  function attached to $`a` has Fourier coefficients {forward}`TauCeti.CircleSobolev.coeff` of $`a`;
+  in particular $`H^s` embeds continuously into the continuous functions on the circle.
+* {forward}`TauCeti.CircleSobolev.denseRange_toContinuousMap`: for $`s > 1/2`, the continuous
+  functions attached to the elements of $`H^s` are uniformly dense.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_equivAddCircle`: the continuous functions attached
+  to $`a` on circles of different lengths correspond under rescaling.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, Chapter 3 (Sobolev spaces on the torus via
+* M. E. Taylor, _Partial Differential Equations I_, Chapter 3 (Sobolev spaces on the torus via
   Fourier series).
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699 (boundary Sobolev spaces of Hardy decompositions).
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699 (boundary Sobolev spaces of Hardy decompositions).
 -/
 
 public section
@@ -95,14 +109,14 @@ namespace TauCeti
 
 namespace CircleSobolev
 
-/-- The Sobolev weight `(1 + |n|) ^ s` of the frequency `n`. -/
+/-- The Sobolev weight $`(1 + |n|)^s` of the frequency {lean}`n`. -/
 def weight (s : ℝ) (n : ℤ) : ℝ :=
   (1 + |(n : ℝ)|) ^ s
 
 theorem weight_def (s : ℝ) (n : ℤ) : weight s n = (1 + |(n : ℝ)|) ^ s :=
   (rfl)
 
-/-- At a natural-number order `k` the weight is the ordinary power `(1 + |n|) ^ k`. -/
+/-- At a natural-number order {lean}`k` the weight is the ordinary power $`(1 + |n|)^k`. -/
 theorem weight_natCast (k : ℕ) (n : ℤ) : weight k n = (1 + |(n : ℝ)|) ^ k :=
   Real.rpow_natCast _ k
 
@@ -126,7 +140,7 @@ theorem norm_weight (s : ℝ) (n : ℤ) : ‖weight s n‖ = weight s n :=
 theorem weight_zero_left (n : ℤ) : weight 0 n = 1 :=
   Real.rpow_zero _
 
-/-- The constant mode has weight `1` in every `H^s`. -/
+/-- The constant mode has weight $`1` in every $`H^s`. -/
 @[simp]
 theorem weight_zero_right (s : ℝ) : weight s 0 = 1 := by
   simp [weight_def]
@@ -165,9 +179,9 @@ private theorem weight_add_le_of_nonneg {s : ℝ} (hs : 0 ≤ s) (m n : ℤ) :
   push_cast
   nlinarith [abs_add_le (m : ℝ) n, abs_nonneg (m : ℝ), abs_nonneg (n : ℝ)]
 
-/-- **Peetre's inequality**: `(1 + |m + n|) ^ s ≤ (1 + |m|) ^ |s| (1 + |n|) ^ s` for every real
-`s`. Shifting frequencies by `m` therefore changes the weights of every order `s` by at most the
-factor `(1 + |m|) ^ |s|`. -/
+/-- *Peetre's inequality*: $`(1 + |m + n|)^s \le (1 + |m|)^{|s|} (1 + |n|)^s` for every real
+{lean}`s`. Shifting frequencies by {lean}`m` therefore changes the weights of every order {lean}`s`
+by at most the factor $`(1 + |m|)^{|s|}`. -/
 theorem weight_add_le (s : ℝ) (m n : ℤ) : weight s (m + n) ≤ weight |s| m * weight s n := by
   rcases le_or_gt 0 s with hs | hs
   · rw [abs_of_nonneg hs]
@@ -182,12 +196,12 @@ theorem weight_add_le (s : ℝ) (m n : ℤ) : weight s (m + n) ≤ weight |s| m 
         weight s (m + n) := le_mul_of_one_le_left hmn.le h
       _ = weight (-s) m * weight s n := by field_simp
 
-/-- For `s ≤ 0`, the weight at a frequency `|n| ≥ N` is at most `(1 + N) ^ s`. -/
+/-- For $`s \le 0`, the weight at a frequency $`|n| \ge N` is at most $`(1 + N)^s`. -/
 theorem weight_le_of_le_abs {s : ℝ} (hs : s ≤ 0) {N : ℕ} {n : ℤ} (hn : (N : ℝ) ≤ |(n : ℝ)|) :
     weight s n ≤ (1 + N) ^ s :=
   Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) hs
 
-/-- The weights `(1 + |n|) ^ r` are summable over `ℤ` exactly when `r < -1`. -/
+/-- The weights $`(1 + |n|)^r` are summable over $`\mathbb{Z}` exactly when $`r < -1`. -/
 @[simp]
 theorem summable_weight_iff {r : ℝ} : Summable (weight r) ↔ r < -1 := by
   refine ⟨fun h ↦ ?_, fun hr ↦
@@ -199,8 +213,8 @@ theorem summable_weight_iff {r : ℝ} : Summable (weight r) ↔ r < -1 := by
       simp [weight_def, Real.rpow_neg, add_comm, abs_of_nonneg, add_nonneg]
   linarith [(Real.summable_one_div_nat_add_rpow 1 (-r)).1 hnat]
 
-/-- Exponential decay beats every polynomial weight: `∑ₙ (1 + |n|) ^ r e^{-a |n|} < ∞` for
-`a > 0` and every real `r`. -/
+/-- Exponential decay beats every polynomial weight: $`\sum_n (1 + |n|)^r e^{-a |n|} < \infty` for
+$`a > 0` and every real {lean}`r`. -/
 theorem summable_weight_mul_exp_neg (r : ℝ) {a : ℝ} (ha : 0 < a) :
     Summable fun n : ℤ ↦ weight r n * Real.exp (-(a * |(n : ℝ)|)) := by
   obtain ⟨N, hN⟩ : ∃ N : ℕ, r ≤ N := ⟨⌈r⌉₊, Nat.le_ceil r⟩
@@ -226,13 +240,14 @@ theorem summable_weight_mul_exp_neg (r : ℝ) {a : ℝ} (ha : 0 < a) :
 end CircleSobolev
 
 open CircleSobolev in
-/-- The Sobolev space `H^s` of `E`-valued functions on the circle, described by Fourier
-coefficients: a sequence `coeff : ℤ → E` with `∑ₙ (1 + |n|) ^ (2 s) ‖coeff n‖² < ∞`. -/
+/-- The Sobolev space $`H^s` of {lean}`E`-valued functions on the circle, described by Fourier
+coefficients: a sequence $`\operatorname{coeff} : \mathbb{Z} \to E` with
+$`\sum_n (1 + |n|)^{2s} \|\operatorname{coeff}(n)\|^2 < \infty`. -/
 @[ext]
 structure CircleSobolev (s : ℝ) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] where
-  /-- The `n`-th Fourier coefficient. -/
+  /-- The $`n`-th Fourier coefficient. -/
   coeff : ℤ → E
-  /-- The weighted coefficients `(1 + |n|) ^ s • coeff n` are square-summable. -/
+  /-- The weighted coefficients $`(1 + |n|)^s \cdot \operatorname{coeff}(n)` are square-summable. -/
   memℓp_weight_smul_coeff : Memℓp (fun n ↦ weight s n • coeff n) 2
 
 namespace CircleSobolev
@@ -322,10 +337,10 @@ theorem coeff_sum {ι : Type*} (S : Finset ι) (a : ι → CircleSobolev s E) :
     (∑ i ∈ S, a i).coeff = ∑ i ∈ S, (a i).coeff :=
   map_sum coeffₗ a S
 
-/-! ### The identification with `ℓ²` -/
+/-! ### The identification with $`\mathcal{l}^2` -/
 
-/-- An element of `ℓ²(ℤ, E)` divided by the weights `(1 + |n|) ^ s` is a Fourier-coefficient
-sequence of order `s`. -/
+/-- An element of $`\mathcal{l}^2(\mathbb{Z}, E)` divided by the weights $`(1 + |n|)^s` is a
+Fourier-coefficient sequence of order {lean}`s`. -/
 def ofℓ2 (f : lp (fun _ : ℤ ↦ E) 2) : CircleSobolev s E where
   coeff n := weight (-s) n • f n
   memℓp_weight_smul_coeff := by
@@ -338,8 +353,8 @@ theorem coeff_ofℓ2 (f : lp (fun _ : ℤ ↦ E) 2) (n : ℤ) :
     (ofℓ2 (s := s) f).coeff n = weight (-s) n • f n :=
   (rfl)
 
-/-- Multiplication by the weights `(1 + |n|) ^ s`, an isometric isomorphism onto `ℓ²(ℤ, E)`
-(see `CircleSobolev.toℓ2ₗᵢ`). -/
+/-- Multiplication by the weights $`(1 + |n|)^s`, an isometric isomorphism onto
+$`\mathcal{l}^2(\mathbb{Z}, E)` (see {forward}`CircleSobolev.toℓ2ₗᵢ`). -/
 def toℓ2 : CircleSobolev s E ≃ₗ[ℂ] lp (fun _ : ℤ ↦ E) 2 where
   toFun a := ⟨fun n ↦ weight s n • a.coeff n, a.memℓp_weight_smul_coeff⟩
   map_add' a b := by ext n; exact smul_add _ _ _
@@ -356,15 +371,15 @@ theorem toℓ2_apply (a : CircleSobolev s E) (n : ℤ) : toℓ2 a n = weight s n
 theorem toℓ2_symm_apply (f : lp (fun _ : ℤ ↦ E) 2) : toℓ2.symm f = ofℓ2 (s := s) f :=
   (rfl)
 
-/-- A sequence is the coefficient sequence of an element of `H^s` exactly when its weighted
+/-- A sequence is the coefficient sequence of an element of $`H^s` exactly when its weighted
 sequence is square-summable. -/
 theorem exists_coeff_eq_iff (c : ℤ → E) :
     (∃ a : CircleSobolev s E, a.coeff = c) ↔ Memℓp (fun n ↦ weight s n • c n) 2 :=
   ⟨fun ⟨a, ha⟩ ↦ ha ▸ a.memℓp_weight_smul_coeff, fun h ↦ ⟨⟨c, h⟩, rfl⟩⟩
 
-/-- The weighted sequence `(1 + |n|) ^ s • c n` is square-summable exactly when the weighted norms
-are. For a complex normed space `F`, these are the coefficient sequences of the elements of
-`H^s`. -/
+/-- The weighted sequence $`(1 + |n|)^s \cdot c n` is square-summable exactly when the weighted
+norms are. For a complex normed space {lean}`F`, these are the coefficient sequences of the elements
+of $`H^s`. -/
 theorem memℓp_weight_smul_iff {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (c : ℤ → F) :
     Memℓp (fun n ↦ weight s n • c n) 2 ↔ Summable fun n ↦ (weight s n * ‖c n‖) ^ 2 := by
   rw [memℓp_gen_iff (by norm_num)]
@@ -380,7 +395,8 @@ instance : NormedSpace ℂ (CircleSobolev s E) :=
 theorem norm_toℓ2 (a : CircleSobolev s E) : ‖toℓ2 a‖ = ‖a‖ :=
   (rfl)
 
-/-- The isometric identification of `H^s` with `ℓ²(ℤ, E)` by the weights `(1 + |n|) ^ s`. -/
+/-- The isometric identification of $`H^s` with $`\mathcal{l}^2(\mathbb{Z}, E)` by the weights
+$`(1 + |n|)^s`. -/
 def toℓ2ₗᵢ : CircleSobolev s E ≃ₗᵢ[ℂ] lp (fun _ : ℤ ↦ E) 2 :=
   { toℓ2 with norm_map' := norm_toℓ2 }
 
@@ -395,14 +411,14 @@ theorem coe_toℓ2ₗᵢ_symm : ⇑(toℓ2ₗᵢ : CircleSobolev s E ≃ₗᵢ[�
 instance [CompleteSpace E] : CompleteSpace (CircleSobolev s E) :=
   (toℓ2ₗᵢ (s := s) (E := E)).toIsometryEquiv.completeSpace_iff.2 inferInstance
 
-/-- The squared norm of `H^s` is the sum of the squared weighted coefficient norms. -/
+/-- The squared norm of $`H^s` is the sum of the squared weighted coefficient norms. -/
 theorem hasSum_sq_weight_mul_norm_coeff (a : CircleSobolev s E) :
     HasSum (fun n ↦ (weight s n * ‖a.coeff n‖) ^ 2) (‖a‖ ^ 2) := by
   have h := lp.hasSum_norm (p := 2) (by norm_num) (toℓ2 a)
   simpa only [ENNReal.toReal_ofNat, Real.rpow_two, toℓ2_apply, norm_smul,
     norm_weight, norm_toℓ2] using h
 
-/-- The squared norm of `H^s` is `∑ₙ (1 + |n|) ^ (2 s) ‖a.coeff n‖²`. -/
+/-- The squared norm of $`H^s` is $`\sum_n (1 + |n|)^{2s} \|\operatorname{coeff}(a, n)\|^2`. -/
 theorem hasSum_norm_sq (a : CircleSobolev s E) :
     HasSum (fun n ↦ weight (2 * s) n * ‖a.coeff n‖ ^ 2) (‖a‖ ^ 2) := by
   convert hasSum_sq_weight_mul_norm_coeff a using 2 with n
@@ -413,8 +429,8 @@ theorem norm_sq_eq_tsum (a : CircleSobolev s E) :
     ‖a‖ ^ 2 = ∑' n, weight (2 * s) n * ‖a.coeff n‖ ^ 2 :=
   (hasSum_norm_sq a).tsum_eq.symm
 
-/-- Parseval's identity for `H^s` in `ℝ≥0∞`: the squared norm is the weighted sum of the squared
-coefficient norms. -/
+/-- Parseval's identity for $`H^s` in $`\mathbb{R}\ge0\infty`: the squared norm is the weighted sum
+of the squared coefficient norms. -/
 theorem ofReal_norm_sq_eq_tsum (a : CircleSobolev s E) :
     ENNReal.ofReal (‖a‖ ^ 2) = ∑' n, ENNReal.ofReal (weight (2 * s) n * ‖a.coeff n‖ ^ 2) := by
   rw [← (hasSum_norm_sq a).tsum_eq, ENNReal.ofReal_tsum_of_nonneg
@@ -446,15 +462,15 @@ theorem norm_le_of_forall_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ
     exact pow_le_pow_left₀ (mul_nonneg (weight_nonneg t n) (norm_nonneg _)) (h n) 2
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hle
 
-/-- The `n`-th Fourier coefficient of an element of `H^s` is bounded by `(1 + |n|) ^ (-s)` times
-its norm. -/
+/-- The {lean}`n`-th Fourier coefficient of an element of $`H^s` is bounded by $`(1 + |n|)^{-s}`
+times its norm. -/
 theorem norm_coeff_le (a : CircleSobolev s E) (n : ℤ) : ‖a.coeff n‖ ≤ weight (-s) n * ‖a‖ := by
   have h := lp.norm_apply_le_norm (by norm_num) (toℓ2 a) n
   rw [toℓ2_apply, norm_smul, norm_weight, norm_toℓ2] at h
   rw [weight_neg, le_inv_mul_iff₀ (weight_pos s n)]
   exact h
 
-/-- The `n`-th Fourier coefficient is a continuous linear functional on `H^s`. -/
+/-- The {lean}`n`-th Fourier coefficient is a continuous linear functional on $`H^s`. -/
 def coeffCLM (n : ℤ) : CircleSobolev s E →L[ℂ] E :=
   (LinearMap.proj n ∘ₗ coeffₗ).mkContinuous (weight (-s) n) fun a ↦ norm_coeff_le a n
 
@@ -465,9 +481,10 @@ theorem coeffCLM_apply (n : ℤ) (a : CircleSobolev s E) : coeffCLM n a = a.coef
 theorem opNorm_coeffCLM_le (n : ℤ) : ‖(coeffCLM n : CircleSobolev s E →L[ℂ] E)‖ ≤ weight (-s) n :=
   ContinuousLinearMap.opNorm_le_bound _ (weight_nonneg (-s) n) fun a ↦ norm_coeff_le a n
 
-/-- A sequence whose weighted norms of order `t` are bounded by a multiple of the weighted norms of
-order `s` of an element of `H^s` has a square-summable weighted sequence of order `t`; for a
-complex normed space `F`, it is the coefficient sequence of an element of `H^t`. -/
+/-- A sequence whose weighted norms of order {lean}`t` are bounded by a multiple of the weighted
+norms of order {lean}`s` of an element of $`H^s` has a square-summable weighted sequence of order
+{lean}`t`; for a complex normed space {lean}`F`, it is the coefficient sequence of an element of
+$`H^t`. -/
 theorem memℓp_of_forall_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {a : CircleSobolev s E} {c : ℤ → F} {C : ℝ}
     (h : ∀ n, weight t n * ‖c n‖ ≤ C * (weight s n * ‖a.coeff n‖)) :
@@ -482,13 +499,14 @@ private theorem hasSum_sq_weight_mul_norm_coeff_neg (a : CircleSobolev s E) :
   have h := (Equiv.neg ℤ).hasSum_iff.2 (hasSum_sq_weight_mul_norm_coeff a)
   simpa only [Function.comp_def, Equiv.neg_apply, weight_neg_right] using h
 
-/-- The element of `H^s` with the Fourier coefficients of `a` reflected across frequency zero. -/
+/-- The element of $`H^s` with the Fourier coefficients of {lean}`a` reflected across frequency
+zero. -/
 private def reflectFun (a : CircleSobolev s E) : CircleSobolev s E :=
   ⟨fun n ↦ a.coeff (-n),
     (memℓp_weight_smul_iff _).2 (hasSum_sq_weight_mul_norm_coeff_neg a).summable⟩
 
-/-- The reflection `n ↦ -n` of the Fourier coefficients, as a linear isometric automorphism of
-`H^s`. It corresponds to the reflection `x ↦ -x` of the circle. -/
+/-- The reflection $`n \mapsto -n` of the Fourier coefficients, as a linear isometric automorphism
+of $`H^s`. It corresponds to the reflection $`x \mapsto -x` of the circle. -/
 def reflect : CircleSobolev s E ≃ₗᵢ[ℂ] CircleSobolev s E where
   toFun := reflectFun
   invFun := reflectFun
@@ -509,9 +527,10 @@ theorem coeff_reflect (a : CircleSobolev s E) (n : ℤ) : (reflect a).coeff n = 
 theorem reflect_symm : (reflect : CircleSobolev s E ≃ₗᵢ[ℂ] CircleSobolev s E).symm = reflect :=
   (rfl)
 
-/-- Dominated convergence in `H^s`: if the Fourier coefficients of `b x` converge to those of `a`
-and the squared weighted norms `((1 + |n|) ^ s ‖(b x).coeff n - a.coeff n‖) ^ 2` are eventually
-dominated by a summable sequence, then `b x` converges to `a` in `H^s`. -/
+/-- Dominated convergence in $`H^s`: if the Fourier coefficients of $`b(x)` converge to those of
+{lean}`a` and the squared weighted norms
+$`\left((1 + |n|)^s \|\operatorname{coeff}(b(x), n) - \operatorname{coeff}(a, n)\|\right)^2` are
+eventually dominated by a summable sequence, then $`b(x)` converges to {lean}`a` in $`H^s`. -/
 theorem tendsto_of_tendsto_coeff {α : Type*} {l : Filter α} {b : α → CircleSobolev s E}
     {a : CircleSobolev s E} {bound : ℤ → ℝ} (hbound : Summable bound)
     (hcoeff : ∀ n, Tendsto (fun x ↦ (b x).coeff n) l (𝓝 (a.coeff n)))
@@ -547,7 +566,8 @@ instance : InnerProductSpace ℂ (CircleSobolev s F) :=
 theorem inner_toℓ2 (a b : CircleSobolev s F) : inner ℂ (toℓ2 a) (toℓ2 b) = inner ℂ a b :=
   (rfl)
 
-/-- The inner product of `H^s` is `∑ₙ (1 + |n|) ^ (2 s) ⟪a.coeff n, b.coeff n⟫`. -/
+/-- The inner product of $`H^s` is
+$`\sum_n (1 + |n|)^{2s} \langle \operatorname{coeff}(a, n), \operatorname{coeff}(b, n) \rangle`. -/
 theorem hasSum_inner (a b : CircleSobolev s F) :
     HasSum (fun n ↦ (weight (2 * s) n : ℂ) * inner ℂ (a.coeff n) (b.coeff n)) (inner ℂ a b) := by
   convert lp.hasSum_inner (toℓ2 a) (toℓ2 b) using 1
@@ -560,7 +580,7 @@ theorem inner_eq_tsum (a b : CircleSobolev s F) :
     inner ℂ a b = ∑' n, (weight (2 * s) n : ℂ) * inner ℂ (a.coeff n) (b.coeff n) :=
   (hasSum_inner a b).tsum_eq.symm
 
-/-- The real Hilbert structure of `H^s`, the real part of its complex inner product. Operators
+/-- The real Hilbert structure of $`H^s`, the real part of its complex inner product. Operators
 with real-linear coefficients, such as the linearized Hamiltonian operators on loops, are
 symmetric only for this inner product. -/
 noncomputable instance instInnerProductSpaceReal : InnerProductSpace ℝ (CircleSobolev s F) :=
@@ -573,8 +593,8 @@ end Inner
 
 /-! ### Fourier monomials and density of trigonometric polynomials -/
 
-/-- The weighted coefficients of the Fourier monomial `x e^{inθ}` form the `ℓ²` monomial
-`(1 + |n|) ^ s • x` at `n`. -/
+/-- The weighted coefficients of the Fourier monomial $`x e^{in\theta}` form the $`\mathcal{l}^2`
+monomial $`(1 + |n|)^s \cdot x` at {lean}`n`. -/
 private theorem weight_smul_piSingle (n m : ℤ) (x : E) :
     weight s m • Pi.single (M := fun _ : ℤ ↦ E) n x m =
       lp.single (E := fun _ : ℤ ↦ E) 2 n (weight s n • x) m := by
@@ -582,7 +602,7 @@ private theorem weight_smul_piSingle (n m : ℤ) (x : E) :
   · simp
   · simp [hm]
 
-/-- The Fourier monomial `x e^{inθ}` in `H^s`, as a linear map in `x`. -/
+/-- The Fourier monomial $`x e^{in\theta}` in $`H^s`, as a linear map in $`x`. -/
 private def singleₗ (n : ℤ) : E →ₗ[ℂ] CircleSobolev s E where
   toFun x := ⟨Pi.single n x, by
     convert lp.memℓp (lp.single (E := fun _ : ℤ ↦ E) 2 n (weight s n • x)) using 1
@@ -597,7 +617,7 @@ private theorem toℓ2_singleₗ (n : ℤ) (x : E) :
 private theorem norm_singleₗ (n : ℤ) (x : E) : ‖singleₗ (s := s) n x‖ = weight s n * ‖x‖ := by
   rw [← norm_toℓ2, toℓ2_singleₗ, lp.norm_single (by norm_num), norm_smul, norm_weight]
 
-/-- The Fourier monomial `x e^{inθ}` in `H^s`, as a continuous linear map in `x`. -/
+/-- The Fourier monomial $`x e^{in\theta}` in $`H^s`, as a continuous linear map in $`x`. -/
 def single (n : ℤ) : E →L[ℂ] CircleSobolev s E :=
   (singleₗ n).mkContinuous (weight s n) fun x ↦ (norm_singleₗ n x).le
 
@@ -614,7 +634,7 @@ theorem toℓ2_single (n : ℤ) (x : E) :
 theorem norm_single (n : ℤ) (x : E) : ‖single (s := s) n x‖ = weight s n * ‖x‖ :=
   norm_singleₗ n x
 
-/-- The Fourier series of an element of `H^s` converges to it in `H^s`. -/
+/-- The Fourier series of an element of $`H^s` converges to it in $`H^s`. -/
 theorem hasSum_single (a : CircleSobolev s E) : HasSum (fun n ↦ single n (a.coeff n)) a := by
   have h := (lp.hasSum_single (p := 2) (by norm_num) (toℓ2 a)).mapL
     ((toℓ2ₗᵢ (s := s) (E := E)).symm.toContinuousLinearEquiv : _ →L[ℂ] CircleSobolev s E)
@@ -625,15 +645,15 @@ theorem hasSum_single (a : CircleSobolev s E) : HasSum (fun n ↦ single n (a.co
       coe_toℓ2ₗᵢ_symm, LinearEquiv.apply_symm_apply, toℓ2_apply, toℓ2_single]
   · simp
 
-/-- Continuous linear maps out of `H^s` are determined by their values on the Fourier monomials. -/
+/-- Continuous linear maps out of $`H^s` are determined by their values on the Fourier monomials. -/
 theorem continuousLinearMap_ext_single {R F : Type*} [Semiring R] [AddCommMonoid F] [Module R F]
     [TopologicalSpace F] [T2Space F] {σ : ℂ →+* R} {f g : CircleSobolev s E →SL[σ] F}
     (h : ∀ n x, f (single n x) = g (single n x)) : f = g :=
   ContinuousLinearMap.ext fun a ↦
     ((hasSum_single a).mapL f).unique (by simpa only [h] using (hasSum_single a).mapL g)
 
-/-- Trigonometric polynomials, the elements of `H^s` with finitely many nonzero Fourier
-coefficients, are dense in `H^s`. -/
+/-- Trigonometric polynomials, the elements of $`H^s` with finitely many nonzero Fourier
+coefficients, are dense in $`H^s`. -/
 theorem dense_finite_support_coeff :
     Dense {a : CircleSobolev s E | (Function.support a.coeff).Finite} := by
   refine fun a ↦ mem_closure_of_tendsto (hasSum_single a) (Eventually.of_forall fun S ↦ ?_)
@@ -649,7 +669,7 @@ private theorem weight_mul_norm_le_of_le (h : t ≤ s) (a : CircleSobolev s E) (
   rw [one_mul]
   exact mul_le_mul_of_nonneg_right (weight_le_weight h n) (norm_nonneg _)
 
-/-- The continuous inclusion `H^s → H^t` for `t ≤ s`, which keeps the Fourier coefficients. -/
+/-- The continuous inclusion $`H^s \to H^t` for $`t \le s`, which keeps the Fourier coefficients. -/
 def inclusion (h : t ≤ s) : CircleSobolev s E →L[ℂ] CircleSobolev t E :=
   LinearMap.mkContinuous
     { toFun a := ⟨a.coeff, memℓp_of_forall_le (weight_mul_norm_le_of_le h a)⟩
@@ -696,9 +716,9 @@ private theorem weight_mul_norm_smul_coeff_le (hg : ∀ n, weight t n * ‖g n�
   rw [norm_smul, ← mul_assoc, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (hg n) (norm_nonneg _)
 
-/-- The **Fourier multiplier** with symbol `g` and an explicit bound, as a bounded operator
-`H^s → H^t`: it multiplies the `n`-th Fourier coefficient by `g n`. It is bounded, with norm at
-most `C`, as soon as `(1 + |n|) ^ t ‖g n‖ ≤ C (1 + |n|) ^ s` for every `n`. -/
+/-- The *Fourier multiplier* with symbol {lean}`g` and an explicit bound, as a bounded operator
+$`H^s \to H^t`: it multiplies the $`n`-th Fourier coefficient by $`g(n)`. It is bounded, with norm
+at most {lean}`C`, as soon as $`(1 + |n|)^t \|g n\| \le C (1 + |n|)^s` for every $`n`. -/
 def fourierMultiplierOfBound (g : ℤ → ℂ) (hg : ∀ n, weight t n * ‖g n‖ ≤ C * weight s n) :
     CircleSobolev s E →L[ℂ] CircleSobolev t E :=
   LinearMap.mkContinuous
@@ -733,7 +753,7 @@ variable {s' t' : ℝ} (h : t ≤ s) (h' : t' ≤ s')
   (P : CircleSobolev t E →L[ℂ] CircleSobolev t' E)
   (hP : ∀ a : CircleSobolev s E, ∃ b : CircleSobolev s' E, inclusion h' b = P (inclusion h a))
 
-/-- A map `P` carrying `H^s` into `H^s'`, as a function `H^s → H^s'`. -/
+/-- A map {lean}`P` carrying $`H^s` into $`H^{s'}`, as a function $`H^s \to H^{s'}`. -/
 private def restrictFun (a : CircleSobolev s E) : CircleSobolev s' E :=
   (hP a).choose
 
@@ -741,7 +761,7 @@ private theorem inclusion_restrictFun (a : CircleSobolev s E) :
     inclusion h' (restrictFun h h' P hP a) = P (inclusion h a) :=
   (hP a).choose_spec
 
-/-- A map `P` carrying `H^s` into `H^s'`, as a linear map `H^s → H^s'`. -/
+/-- A map {lean}`P` carrying $`H^s` into $`H^{s'}`, as a linear map $`H^s \to H^{s'}`. -/
 private def restrictLinear : CircleSobolev s E →ₗ[ℂ] CircleSobolev s' E where
   toFun := restrictFun h h' P hP
   map_add' a b := inclusion_injective h' (by
@@ -749,8 +769,8 @@ private def restrictLinear : CircleSobolev s E →ₗ[ℂ] CircleSobolev s' E wh
   map_smul' z a := inclusion_injective h' (by
     simp only [map_smul, inclusion_restrictFun, RingHom.id_apply])
 
-/-- The graph of `restrictLinear` is closed: it is the set of pairs `(u, v)` with
-`v = P u` in `H^t'`. -/
+/-- The graph of {name}`restrictLinear` is closed: it is the set of pairs $`(u, v)` with
+$`v = P(u)` in $`H^{t'}`. -/
 private theorem isClosed_graph_restrictLinear :
     IsClosed ((restrictLinear h h' P hP).graph : Set (CircleSobolev s E × CircleSobolev s' E)) := by
   have hgr : ((restrictLinear h h' P hP).graph : Set (CircleSobolev s E × CircleSobolev s' E)) =
@@ -763,14 +783,14 @@ private theorem isClosed_graph_restrictLinear :
   exact isClosed_eq ((inclusion _).continuous.comp continuous_snd)
     ((P.continuous.comp (inclusion _).continuous).comp continuous_fst)
 
-/-- **Restriction of an operator to smaller Sobolev spaces.** A continuous linear map
-`P : H^t → H^t'` carrying `H^s` into `H^s'`, for `t ≤ s` and `t' ≤ s'`, as a continuous linear map
-`H^s → H^s'`. It is continuous by the closed graph theorem. -/
+/-- *Restriction of an operator to smaller Sobolev spaces.* A continuous linear map
+$`P : H^t \to H^{t'}` carrying $`H^s` into $`H^{s'}`, for $`t \le s` and $`t' \le s'`, as a
+continuous linear map $`H^s \to H^{s'}`. It is continuous by the closed graph theorem. -/
 def restrict [CompleteSpace E] : CircleSobolev s E →L[ℂ] CircleSobolev s' E :=
   ContinuousLinearMap.ofIsClosedGraph (isClosed_graph_restrictLinear h h' P hP)
 
-/-- In `H^t'`, `restrict` is `P`: the inclusion of the image of `u` is `P` applied to the inclusion
-of `u`. -/
+/-- In $`H^{t'}`, {name}`restrict` is {lean}`P`: the inclusion of the image of $`u` is {lean}`P`
+applied to the inclusion of $`u`. -/
 @[simp]
 theorem inclusion_restrict [CompleteSpace E] (a : CircleSobolev s E) :
     inclusion h' (restrict h h' P hP a) = P (inclusion h a) :=
@@ -785,22 +805,23 @@ variable {s' t' : ℝ} (h : t ≤ s) (h' : t' ≤ s') (P : CircleSobolev t E ≃
   (hP' : ∀ b : CircleSobolev s' E, ∃ a : CircleSobolev s E,
     inclusion h a = P.symm (inclusion h' b))
 
-/-- **Restriction of an isomorphism to smaller Sobolev spaces.** A continuous linear isomorphism
-`P : H^t → H^t'` such that `P` carries `H^s` into `H^s'` and `P⁻¹` carries `H^s'` into `H^s`, for
-`t ≤ s` and `t' ≤ s'`, as a continuous linear isomorphism `H^s → H^s'`. -/
+/-- *Restriction of an isomorphism to smaller Sobolev spaces.* A continuous linear isomorphism
+$`P : H^t \to H^{t'}` such that {lean}`P` carries $`H^s` into $`H^{s'}` and $`P^{-1}` carries
+$`H^{s'}` into $`H^s`, for $`t \le s` and $`t' \le s'`, as a continuous linear isomorphism
+$`H^s \to H^{s'}`. -/
 def restrictEquiv [CompleteSpace E] : CircleSobolev s E ≃L[ℂ] CircleSobolev s' E :=
   ContinuousLinearEquiv.ofContinuousLinearMap (restrict h h' P fun a ↦ by simpa using hP a)
     (restrict h' h P.symm fun b ↦ by simpa using hP' b)
     (ContinuousLinearMap.ext fun b ↦ inclusion_injective h' (by simp))
     (ContinuousLinearMap.ext fun a ↦ inclusion_injective h (by simp))
 
-/-- In `H^t'`, `restrictEquiv` is `P`. -/
+/-- In $`H^{t'}`, {name}`restrictEquiv` is {lean}`P`. -/
 @[simp]
 theorem inclusion_restrictEquiv [CompleteSpace E] (a : CircleSobolev s E) :
     inclusion h' (restrictEquiv h h' P hP hP' a) = P (inclusion h a) :=
   inclusion_restrict h h' (P : CircleSobolev t E →L[ℂ] CircleSobolev t' E) _ a
 
-/-- In `H^t`, the inverse of `restrictEquiv` is the inverse of `P`. -/
+/-- In $`H^t`, the inverse of {name}`restrictEquiv` is the inverse of {lean}`P`. -/
 @[simp]
 theorem inclusion_restrictEquiv_symm [CompleteSpace E] (b : CircleSobolev s' E) :
     inclusion h ((restrictEquiv h h' P hP hP').symm b) = P.symm (inclusion h' b) :=
@@ -808,8 +829,8 @@ theorem inclusion_restrictEquiv_symm [CompleteSpace E] (b : CircleSobolev s' E) 
 
 end RestrictEquiv
 
-/-- **Rellich's theorem** on the circle: the inclusion `H^s → H^t` is a compact operator for
-`t < s` when `E` is finite-dimensional. -/
+/-- *Rellich's theorem* on the circle: the inclusion $`H^s \to H^t` is a compact operator for
+$`t < s` when {lean}`E` is finite-dimensional. -/
 theorem isCompactOperator_inclusion [FiniteDimensional ℂ E] (h : t < s) :
     IsCompactOperator (inclusion (E := E) h.le) := by
   have := FiniteDimensional.completeSpace ℂ E
@@ -849,9 +870,9 @@ theorem isCompactOperator_inclusion [FiniteDimensional ℂ E] (h : t < s) :
     · rw [ContinuousLinearMap.coe_comp]
       exact (isCompactOperator_of_locallyCompactSpace_dom (coeffCLM n)).clm_comp (single n)
 
-/-- **Ehrling's inequality** on the circle: for `t < s` and `r ≤ s`, the `H^t` norm is bounded by
-an arbitrarily small multiple of the `H^s` norm plus a multiple of the `H^r` norm. The substantial
-case is `r ≤ t`, where the `H^r` norm is the weaker one. -/
+/-- *Ehrling's inequality* on the circle: for $`t < s` and $`r \le s`, the $`H^t` norm is bounded by
+an arbitrarily small multiple of the $`H^s` norm plus a multiple of the $`H^r` norm. The substantial
+case is $`r \le t`, where the $`H^r` norm is the weaker one. -/
 theorem exists_norm_inclusion_le {r : ℝ} (hrs : r ≤ s) (hts : t < s) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ a : CircleSobolev s E,
       ‖inclusion hts.le a‖ ≤ ε * ‖a‖ + C * ‖inclusion hrs a‖ := by
@@ -896,7 +917,7 @@ theorem exists_norm_inclusion_le {r : ℝ} (hrs : r ≤ s) (hts : t < s) {ε : �
   nlinarith [mul_nonneg (mul_nonneg hε.le (norm_nonneg a)) (mul_nonneg hC0 (norm_nonneg
     (inclusion hrs a)))]
 
-/-! ### Absolute convergence and continuity for `s > 1/2` -/
+/-! ### Absolute convergence and continuity for $`s > 1/2` -/
 
 private theorem summable_norm_coeff_and_tsum_le (hs : 1 / 2 < s) (a : CircleSobolev s E) :
     Summable (fun n ↦ ‖a.coeff n‖) ∧
@@ -918,13 +939,14 @@ private theorem summable_norm_coeff_and_tsum_le (hs : 1 / 2 < s) (a : CircleSobo
   rw [hg.tsum_eq, tsum_congr hsq, ← Real.rpow_mul (norm_nonneg _), Real.sqrt_eq_rpow]
   norm_num
 
-/-- For `s > 1/2` the Fourier coefficients of an element of `H^s` are absolutely summable. -/
+/-- For $`s > 1/2` the Fourier coefficients of an element of $`H^s` are absolutely summable. -/
 theorem summable_norm_coeff (hs : 1 / 2 < s) (a : CircleSobolev s E) :
     Summable fun n ↦ ‖a.coeff n‖ :=
   (summable_norm_coeff_and_tsum_le hs a).1
 
-/-- For `s > 1/2`, the `ℓ¹` norm of the Fourier coefficients is bounded by the `H^s` norm:
-`∑ₙ ‖a.coeff n‖ ≤ (∑ₙ (1 + |n|) ^ (-2 s)) ^ (1/2) ‖a‖`. -/
+/-- For $`s > 1/2`, the $`\mathcal{l}^1` norm of the Fourier coefficients is bounded by the $`H^s`
+norm: $`\sum_n \|\operatorname{coeff}(a, n)\| \le \left(\sum_n (1 + |n|)^{-2s}\right)^{1/2} \|a\|`.
+-/
 theorem tsum_norm_coeff_le (hs : 1 / 2 < s) (a : CircleSobolev s E) :
     ∑' n, ‖a.coeff n‖ ≤ √(∑' n, weight (-(2 * s)) n) * ‖a‖ :=
   (summable_norm_coeff_and_tsum_le hs a).2
@@ -954,8 +976,9 @@ private theorem summable_fourier_smul_const (hs : 1 / 2 < s) (a : CircleSobolev 
     Summable fun n ↦ AddCircle.fourier (T := T) n • ContinuousMap.const (AddCircle T) (a.coeff n) :=
   (summable_norm_fourier_smul_const_and_tsum_le T hs a).1.of_norm
 
-/-- For `s > 1/2`, the continuous function on `AddCircle T` attached to an element of `H^s`:
-the sum of its uniformly convergent Fourier series `∑ₙ a.coeff n e^{2πinx/T}`. -/
+/-- For $`s > 1/2`, the continuous function on {lean}`AddCircle T` attached to an element of $`H^s`:
+the sum of its uniformly convergent Fourier series
+$`\sum_n \operatorname{coeff}(a, n) e^{2\pi i n x / T}`. -/
 def toContinuousMap (hs : 1 / 2 < s) : CircleSobolev s E →L[ℂ] C(AddCircle T, E) :=
   LinearMap.mkContinuous
     { toFun a := ∑' n, AddCircle.fourier (T := T) n • ContinuousMap.const (AddCircle T) (a.coeff n)
@@ -969,7 +992,7 @@ def toContinuousMap (hs : 1 / 2 < s) : CircleSobolev s E →L[ℂ] C(AddCircle T
         simp [ContinuousMap.smul_apply', smul_comm c] }
     (√(∑' n, weight (-(2 * s)) n)) (norm_tsum_fourier_smul_const_le T hs)
 
-/-- The Fourier series of an element of `H^s`, `s > 1/2`, converges uniformly to its continuous
+/-- The Fourier series of an element of $`H^s`, $`s > 1/2`, converges uniformly to its continuous
 function. -/
 theorem hasSum_toContinuousMap (hs : 1 / 2 < s) (a : CircleSobolev s E) :
     HasSum (fun n ↦ AddCircle.fourier (T := T) n • ContinuousMap.const (AddCircle T) (a.coeff n))
@@ -993,16 +1016,16 @@ theorem toContinuousMap_single (hs : 1 / 2 < s) (n : ℤ) (x : E) :
     simp [hm]]
   simp
 
-/-- For `1/2 < t ≤ s`, the continuous function attached to `a ∈ H^s` does not depend on whether
-`a` is regarded as an element of `H^s` or of `H^t`. -/
+/-- For $`1/2 < t \le s`, the continuous function attached to $`a \in H^s` does not depend on
+whether {lean}`a` is regarded as an element of $`H^s` or of $`H^t`. -/
 @[simp]
 theorem toContinuousMap_inclusion (ht : 1 / 2 < t) (h : t ≤ s) (a : CircleSobolev s E) :
     toContinuousMap T ht (inclusion h a) = toContinuousMap T (ht.trans_le h) a :=
   (hasSum_toContinuousMap T ht (inclusion h a)).unique
     (by simpa using hasSum_toContinuousMap T (ht.trans_le h) a)
 
-/-- For `s > 1/2`, the continuous function attached to `a ∈ H^s` has Fourier coefficients
-`a.coeff`. -/
+/-- For $`s > 1/2`, the continuous function attached to $`a \in H^s` has Fourier coefficients
+{lean}`a.coeff`. -/
 @[simp]
 theorem fourierCoeff_toContinuousMap (hs : 1 / 2 < s) (a : CircleSobolev s E) (n : ℤ) :
     AddCircle.fourierCoeff (toContinuousMap T hs a) n = a.coeff n := by
@@ -1035,7 +1058,7 @@ theorem toContinuousMap_injective (hs : 1 / 2 < s) :
   CircleSobolev.ext <| funext fun n ↦ by
     rw [← fourierCoeff_toContinuousMap T hs a, hab, fourierCoeff_toContinuousMap]
 
-/-- For `s > 1/2`, the continuous representatives of the elements of `H^s` are uniformly dense in
+/-- For $`s > 1/2`, the continuous representatives of the elements of $`H^s` are uniformly dense in
 the continuous functions on the circle. -/
 theorem denseRange_toContinuousMap (hs : 1 / 2 < s) :
     DenseRange (toContinuousMap (E := E) T hs) := by
@@ -1081,8 +1104,8 @@ theorem denseRange_toContinuousMap (hs : 1 / 2 < s) :
   have := Submodule.dense_iff_topologicalClosure_eq_top.2 hP
   rwa [LinearMap.coe_range] at this
 
-/-- For `s > 1/2`, the continuous representatives of `a ∈ H^s` on circles of different lengths
-correspond under the rescaling `AddCircle.equivAddCircle`. -/
+/-- For $`s > 1/2`, the continuous representatives of $`a \in H^s` on circles of different lengths
+correspond under the rescaling {name}`AddCircle.equivAddCircle`. -/
 @[simp]
 theorem toContinuousMap_equivAddCircle (T' : ℝ) [hT' : Fact (0 < T')] (hs : 1 / 2 < s)
     (a : CircleSobolev s E) (x : AddCircle T) :
@@ -1100,15 +1123,16 @@ theorem toContinuousMap_equivAddCircle (T' : ℝ) [hT' : Fact (0 < T')] (hs : 1 
   push_cast
   field_simp
 
-/-- For `s > 1/2` and an open set `U`, the elements of `H^s` whose continuous representatives take
-values in `U` form an open subset of `H^s`. -/
+/-- For $`s > 1/2` and an open set {lean}`U`, the elements of $`H^s` whose continuous
+representatives take values in {lean}`U` form an open subset of $`H^s`. -/
 theorem isOpen_setOf_forall_toContinuousMap_mem (hs : 1 / 2 < s) {U : Set E} (hU : IsOpen U) :
     IsOpen {a : CircleSobolev s E | ∀ x, toContinuousMap T hs a x ∈ U} := by
   simpa [Set.MapsTo] using (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_univ hU).preimage
     (toContinuousMap T hs).continuous
 
-/-- For `s > 1/2` and an open set `U ⊆ ι → E`, the families `u : ι → H^s` whose continuous
-representatives take their joint values `x ↦ (u i x)ᵢ` in `U` form an open set. -/
+/-- For $`s > 1/2` and an open set $`U \subseteq \iota \to E`, the families $`u : \iota \to H^s`
+whose continuous representatives take their joint values $`x \mapsto (u i x)_i` in {lean}`U` form an
+open set. -/
 theorem isOpen_setOf_forall_toContinuousMap_pi_mem (hs : 1 / 2 < s) {ι : Type*}
     {U : Set (ι → E)} (hU : IsOpen U) :
     IsOpen {u : ι → CircleSobolev s E | ∀ x, (fun i ↦ toContinuousMap T hs (u i) x) ∈ U} := by

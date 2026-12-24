@@ -13,57 +13,67 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Quaternion.PartialDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left and right Fueter operators
 
-Write a quaternion as `q = t + i x + j y + k z`. For a function `f : ℍ → ℍ`, the left and right
-Cauchy–Riemann–Fueter operators are
-```text
+Write a quaternion as $`q = t + i x + j y + k z`. For a function $`f : \mathbb{H} \to \mathbb{H}`,
+the left and right Cauchy–Riemann–Fueter operators are
+```
 Fₗ f = ∂ₜf + i * ∂ₓf + j * ∂ᵧf + k * ∂_zf,      Fᵣ f = ∂ₜf + ∂ₓf * i + ∂ᵧf * j + ∂_zf * k,
 ```
-and `f` is *left* (respectively *right*) *Fueter regular* where the corresponding operator
-vanishes. Since `ℍ` is not commutative these are different conditions, and the order of every
-product is part of the statement.
+and $`f` is _left_ (respectively _right_) _Fueter regular_ where the corresponding operator
+vanishes. Since $`\mathbb{H}` is not commutative these are different conditions, and the order of
+every product is part of the statement.
 
-When `f` has real Fréchet derivative `D` at `q`, the four partial derivatives are
-`D 1, D i, D j, D k`. We therefore define the operators on real-linear maps, as the linear maps
-`TauCeti.fueterLeft, TauCeti.fueterRight : (ℍ →L[ℝ] ℍ) →ₗ[ℝ] ℍ`, and call `f` left Fueter regular
-at `q` when it has *some* real derivative `D` at `q` with `fueterLeft D = 0`. Only the existence
-of the derivative at the point is assumed; no continuity of the derivative is required.
+When $`f` has real Fréchet derivative $`D` at $`q`, the four partial derivatives are
+$`D(1), D(i), D(j), D(k)`. We therefore define the operators on real-linear maps, as the linear maps
+{forward}`TauCeti.fueterLeft` and {forward}`TauCeti.fueterRight` of type
+{lean}`(Quaternion ℝ →L[ℝ] Quaternion ℝ) →ₗ[ℝ] Quaternion ℝ`, and call $`f` left Fueter regular
+at $`q` when it has _some_ real derivative $`D` at $`q` with
+{forward_lean (ns := TauCeti.RightFueterAt)}`fueterLeft D = 0`. Only the existence of the derivative
+at the point is assumed; no continuity of the derivative is required.
 
-The class of Fueter regular functions is much larger than the class of functions with a
-one-sided quaternionic difference quotient. A function whose real derivative is right
-multiplication `h ↦ h * b` is left regular only when `b = 0`, since `fueterLeft` of that map is
-`-2 * b`; whereas every holomorphic function of `t + i x` is regular on both sides.
+The class of Fueter regular functions is much larger than the class of functions with a one-sided
+quaternionic difference quotient. A function whose real derivative is right multiplication
+$`h \mapsto h \cdot b` is left regular only when $`b = 0`, since
+{forward (full := TauCeti.fueterLeft)}`fueterLeft` of that map is $`-2 \cdot b`; whereas every
+holomorphic function of $`t + i x` is regular on both sides.
 
 ## Main declarations
 
-* `TauCeti.fueterLeft`, `TauCeti.fueterRight`: the Fueter operators on real-linear maps.
-* `TauCeti.LeftFueterAt`, `TauCeti.RightFueterAt`: pointwise Fueter regularity.
-* `TauCeti.LeftFueterOn`, `TauCeti.RightFueterOn`: Fueter regularity at every point of a set.
-* `TauCeti.fueterLeft_eq_zero_iff`, `TauCeti.fueterRight_eq_zero_iff`: the two real
-  component systems of four equations each.
-* `TauCeti.fueterLeft_mul_flip`, `TauCeti.fueterRight_mul`: the operators on the derivatives
-  `h ↦ h * b` and `h ↦ b * h` of the one-sided affine maps; with
-  `HasFDerivAt.leftFueterAt_iff_eq_zero` and `HasFDerivAt.rightFueterAt_iff_eq_zero`, such a map
-  is regular on the matching side exactly when `b = 0`.
-* `TauCeti.leftFueterAt_coeComplex_comp`, `TauCeti.rightFueterAt_coeComplex_comp`: a complex
-  differentiable function of `t + i x` is regular on both sides, while
-  `TauCeti.not_rightFueterAt_coeComplex_mul_j` and `TauCeti.not_leftFueterAt_j_mul_coeComplex`
-  show that `(t + i x) * j` and `j * (t + i x)` are regular on one side only.
-* `TauCeti.LeftFueterAt.mul_const`, `TauCeti.RightFueterAt.const_mul`: left regularity is
-  preserved by constant multiplication on the right, and right regularity by constant
+* {forward}`TauCeti.fueterLeft`, {forward}`TauCeti.fueterRight`: the Fueter operators on real-linear
+  maps.
+* {forward}`TauCeti.LeftFueterAt`, {forward}`TauCeti.RightFueterAt`: pointwise Fueter regularity.
+* {forward}`TauCeti.LeftFueterOn`, {forward}`TauCeti.RightFueterOn`: Fueter regularity at every
+  point of a set.
+* {forward}`TauCeti.fueterLeft_eq_zero_iff`, {forward}`TauCeti.fueterRight_eq_zero_iff`: the two
+  real component systems of four equations each.
+* {forward}`TauCeti.fueterLeft_mul_flip`, {forward}`TauCeti.fueterRight_mul`: the operators on the
+  derivatives $`h \mapsto h \cdot b` and $`h \mapsto b \cdot h` of the one-sided affine maps; with
+  {forward}`HasFDerivAt.leftFueterAt_iff_eq_zero` and
+  {forward}`HasFDerivAt.rightFueterAt_iff_eq_zero`, such a map is regular on the matching side
+  exactly when $`b = 0`.
+* {forward}`TauCeti.leftFueterAt_coeComplex_comp`, {forward}`TauCeti.rightFueterAt_coeComplex_comp`:
+  a complex differentiable function of $`t + i x` is regular on both sides, while
+  {forward}`TauCeti.not_rightFueterAt_coeComplex_mul_j` and
+  {forward}`TauCeti.not_leftFueterAt_j_mul_coeComplex` show that $`(t + i(x)) \cdot j` and
+  $`j \cdot (t + i(x))` are regular on one side only.
+* {forward}`TauCeti.LeftFueterAt.mul_const`, {forward}`TauCeti.RightFueterAt.const_mul`: left
+  regularity is preserved by constant multiplication on the right, and right regularity by constant
   multiplication on the left.
-* `TauCeti.RightFueterAt.sum_fderiv_mul_leftFueterAt`: the ordered field `g * eᵢ * f`
-  has zero divergence for right regular `g` and left regular `f`.
+* {forward}`TauCeti.RightFueterAt.sum_fderiv_mul_leftFueterAt`: the ordered field
+  $`g \cdot e_i \cdot f` has zero divergence for right regular $`g` and left regular $`f`.
 
 ## References
 
 * R. Fueter, *Die Funktionentheorie der Differentialgleichungen Δu = 0 und ΔΔu = 0 mit vier
   reellen Variablen*, Comment. Math. Helv. 7 (1934), 307–330.
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
-* Igor Frenkel and Matvei Libine, *Quaternionic analysis, representation theory and physics*,
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979), 199–225.
+* Igor Frenkel and Matvei Libine, _Quaternionic analysis, representation theory and physics_,
   Adv. Math. 218 (2008), arXiv:0711.2699v5, §2.2, Definition 1 and Proposition 4.
 -/
 
@@ -75,9 +85,10 @@ namespace TauCeti
 
 /-! ### The operators on real-linear maps -/
 
-/-- The left Fueter operator on a real-linear map `D : ℍ →L[ℝ] ℍ`:
-`D 1 + i * D i + j * D j + k * D k`. Applied to the real derivative of `f` at `q`, it is
-`Fₗ f (q) = ∂ₜf + i * ∂ₓf + j * ∂ᵧf + k * ∂_zf`. -/
+/-- The left Fueter operator on a real-linear map $`D` of type {lean}`ℍ →L[ℝ] ℍ`:
+$`D(1) + i \cdot D(i) + j \cdot D(j) + k \cdot D(k)`. Applied to the real derivative of $`f` at
+$`q`, it is
+$`F_l f(q) = \partial_t f + i \cdot \partial_x f + j \cdot \partial_y f + k \cdot \partial_z f`. -/
 noncomputable def fueterLeft : (ℍ →L[ℝ] ℍ) →ₗ[ℝ] ℍ where
   toFun D := D 1 + ⟨0, 1, 0, 0⟩ * D ⟨0, 1, 0, 0⟩ + ⟨0, 0, 1, 0⟩ * D ⟨0, 0, 1, 0⟩ +
     ⟨0, 0, 0, 1⟩ * D ⟨0, 0, 0, 1⟩
@@ -85,9 +96,10 @@ noncomputable def fueterLeft : (ℍ →L[ℝ] ℍ) →ₗ[ℝ] ℍ where
   map_smul' r D := by simp only [smul_apply, mul_smul_comm, smul_add,
     RingHom.id_apply]
 
-/-- The right Fueter operator on a real-linear map `D : ℍ →L[ℝ] ℍ`:
-`D 1 + D i * i + D j * j + D k * k`. Applied to the real derivative of `f` at `q`, it is
-`Fᵣ f (q) = ∂ₜf + ∂ₓf * i + ∂ᵧf * j + ∂_zf * k`. -/
+/-- The right Fueter operator on a real-linear map $`D` of type {lean}`ℍ →L[ℝ] ℍ`:
+$`D(1) + D(i) \cdot i + D(j) \cdot j + D(k) \cdot k`. Applied to the real derivative of $`f` at
+$`q`, it is
+$`F_r f(q) = \partial_t f + \partial_x f \cdot i + \partial_y f \cdot j + \partial_z f \cdot k`. -/
 noncomputable def fueterRight : (ℍ →L[ℝ] ℍ) →ₗ[ℝ] ℍ where
   toFun D := D 1 + D ⟨0, 1, 0, 0⟩ * ⟨0, 1, 0, 0⟩ + D ⟨0, 0, 1, 0⟩ * ⟨0, 0, 1, 0⟩ +
     D ⟨0, 0, 0, 1⟩ * ⟨0, 0, 0, 1⟩
@@ -119,11 +131,12 @@ theorem fueterRight_eq_sum (D : ℍ →L[ℝ] ℍ) :
   have h1 : (QuaternionAlgebra.mk 1 0 0 0 : ℍ) = 1 := rfl
   simp [fueterRight_apply, Fin.sum_univ_four, Quaternion.dq_apply, Pi.single_apply, h1]
 
-/-- The left Fueter equation in real components. Writing `K, L, M, N` for the `re, imI, imJ, imK`
-components of the output and `t, x, y, z` for the input directions `1, i, j, k`, so that
-`K_x = (D i).re`, it reads
-`Kₜ - Lₓ - M_y - N_z = 0`, `Lₜ + Kₓ + N_y - M_z = 0`, `Mₜ - Nₓ + K_y + L_z = 0` and
-`Nₜ + Mₓ - L_y + K_z = 0`. -/
+/-- The left Fueter equation in real components. Writing $`K, L, M, N` for the
+{name (full := QuaternionAlgebra.re)}`re`, {name (full := QuaternionAlgebra.imI)}`imI`,
+{name (full := QuaternionAlgebra.imJ)}`imJ`, {name (full := QuaternionAlgebra.imK)}`imK` components
+of the output and $`t, x, y, z` for the input directions $`1, i, j, k`, so that
+$`K_x = \operatorname{re}(D(i))`, it reads $`K_t - L_x - M_y - N_z = 0`,
+$`L_t + K_x + N_y - M_z = 0`, $`M_t - N_x + K_y + L_z = 0` and $`N_t + M_x - L_y + K_z = 0`. -/
 theorem fueterLeft_eq_zero_iff (D : ℍ →L[ℝ] ℍ) :
     fueterLeft D = 0 ↔
       (D 1).re - (D ⟨0, 1, 0, 0⟩).imI - (D ⟨0, 0, 1, 0⟩).imJ - (D ⟨0, 0, 0, 1⟩).imK = 0 ∧
@@ -135,10 +148,10 @@ theorem fueterLeft_eq_zero_iff (D : ℍ →L[ℝ] ℍ) :
     imI_zero, imJ_zero, imK_zero]
   constructor <;> rintro ⟨h₁, h₂, h₃, h₄⟩ <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- The right Fueter equation in real components. With the notation of `fueterLeft_eq_zero_iff`
-it reads `Kₜ - Lₓ - M_y - N_z = 0`, `Lₜ + Kₓ - N_y + M_z = 0`, `Mₜ + Nₓ + K_y - L_z = 0` and
-`Nₜ - Mₓ + L_y + K_z = 0`; it differs from the left system in the signs of the six terms that
-pair two imaginary directions. -/
+/-- The right Fueter equation in real components. With the notation of
+{name}`fueterLeft_eq_zero_iff` it reads $`K_t - L_x - M_y - N_z = 0`, $`L_t + K_x - N_y + M_z = 0`,
+$`M_t + N_x + K_y - L_z = 0` and $`N_t - M_x + L_y + K_z = 0`; it differs from the left system in
+the signs of the six terms that pair two imaginary directions. -/
 theorem fueterRight_eq_zero_iff (D : ℍ →L[ℝ] ℍ) :
     fueterRight D = 0 ↔
       (D 1).re - (D ⟨0, 1, 0, 0⟩).imI - (D ⟨0, 0, 1, 0⟩).imJ - (D ⟨0, 0, 0, 1⟩).imK = 0 ∧
@@ -150,8 +163,8 @@ theorem fueterRight_eq_zero_iff (D : ℍ →L[ℝ] ℍ) :
     imI_zero, imJ_zero, imK_zero]
   constructor <;> rintro ⟨h₁, h₂, h₃, h₄⟩ <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- On the real derivative `h ↦ h * b` of a map with left slope `b`, the left Fueter operator
-is `-2 * b`. -/
+/-- On the real derivative $`h \mapsto h \cdot b` of a map with left slope {lean}`b`, the left
+Fueter operator is $`-2 \cdot b`. -/
 @[simp]
 theorem fueterLeft_mul_flip (b : ℍ) :
     fueterLeft ((ContinuousLinearMap.mul ℝ ℍ).flip b) = -2 * b := by
@@ -159,24 +172,24 @@ theorem fueterLeft_mul_flip (b : ℍ) :
   ext <;> simp [QuaternionAlgebra.re_ofNat, QuaternionAlgebra.imI_ofNat,
     QuaternionAlgebra.imJ_ofNat, QuaternionAlgebra.imK_ofNat] <;> ring
 
-/-- On the real derivative `h ↦ a * h` of a map with right slope `a`, the left Fueter operator
-is `-2 * star a`. -/
+/-- On the real derivative $`h \mapsto a \cdot h` of a map with right slope {lean}`a`, the left
+Fueter operator is {lean}`-2 * star a`. -/
 @[simp]
 theorem fueterLeft_mul (a : ℍ) : fueterLeft (ContinuousLinearMap.mul ℝ ℍ a) = -2 * star a := by
   rw [fueterLeft_apply]
   ext <;> simp [QuaternionAlgebra.re_ofNat, QuaternionAlgebra.imI_ofNat,
     QuaternionAlgebra.imJ_ofNat, QuaternionAlgebra.imK_ofNat] <;> ring
 
-/-- On the real derivative `h ↦ a * h` of a map with right slope `a`, the right Fueter operator
-is `-2 * a`. -/
+/-- On the real derivative $`h \mapsto a \cdot h` of a map with right slope {lean}`a`, the right
+Fueter operator is $`-2 \cdot a`. -/
 @[simp]
 theorem fueterRight_mul (a : ℍ) : fueterRight (ContinuousLinearMap.mul ℝ ℍ a) = -2 * a := by
   rw [fueterRight_apply]
   ext <;> simp [QuaternionAlgebra.re_ofNat, QuaternionAlgebra.imI_ofNat,
     QuaternionAlgebra.imJ_ofNat, QuaternionAlgebra.imK_ofNat] <;> ring
 
-/-- On the real derivative `h ↦ h * b` of a map with left slope `b`, the right Fueter operator
-is `-2 * star b`. -/
+/-- On the real derivative $`h \mapsto h \cdot b` of a map with left slope {lean}`b`, the right
+Fueter operator is {lean}`-2 * star b`. -/
 @[simp]
 theorem fueterRight_mul_flip (b : ℍ) :
     fueterRight ((ContinuousLinearMap.mul ℝ ℍ).flip b) = -2 * star b := by
@@ -200,53 +213,57 @@ theorem fueterRight_mulLeft (D : ℍ →L[ℝ] ℍ) (a : ℍ) :
 
 /-! ### Pointwise Fueter regularity -/
 
-/-- `f` is *left Fueter regular* at `q`: it has a real Fréchet derivative `D` at `q` with
-`D 1 + i * D i + j * D j + k * D k = 0`. -/
+/-- {lean}`f` is _left Fueter regular_ at {lean}`q`: it has a real Fréchet derivative $`D` at
+{lean}`q` with $`D(1) + i \cdot D(i) + j \cdot D(j) + k \cdot D(k) = 0`. -/
 def LeftFueterAt (f : ℍ → ℍ) (q : ℍ) : Prop :=
   ∃ D : ℍ →L[ℝ] ℍ, HasFDerivAt f D q ∧ fueterLeft D = 0
 
-/-- `f` is *right Fueter regular* at `q`: it has a real Fréchet derivative `D` at `q` with
-`D 1 + D i * i + D j * j + D k * k = 0`. -/
+/-- {lean}`f` is _right Fueter regular_ at {lean}`q`: it has a real Fréchet derivative $`D` at
+{lean}`q` with $`D(1) + D(i) \cdot i + D(j) \cdot j + D(k) \cdot k = 0`. -/
 def RightFueterAt (f : ℍ → ℍ) (q : ℍ) : Prop :=
   ∃ D : ℍ →L[ℝ] ℍ, HasFDerivAt f D q ∧ fueterRight D = 0
 
-/-- `f` is left Fueter regular at every point of `s`. -/
+/-- {lean}`f` is left Fueter regular at every point of {lean}`s`. -/
 def LeftFueterOn (f : ℍ → ℍ) (s : Set ℍ) : Prop :=
   ∀ q ∈ s, LeftFueterAt f q
 
-/-- `f` is right Fueter regular at every point of `s`. -/
+/-- {lean}`f` is right Fueter regular at every point of {lean}`s`. -/
 def RightFueterOn (f : ℍ → ℍ) (s : Set ℍ) : Prop :=
   ∀ q ∈ s, RightFueterAt f q
 
 variable {f g : ℍ → ℍ} {D : ℍ →L[ℝ] ℍ} {q : ℍ} {s t : Set ℍ}
 
-/-- Given a derivative of `f` at `q`, left regularity is the left Fueter equation for it. -/
+/-- Given a derivative of {lean}`f` at {lean}`q`, left regularity is the left Fueter equation for
+it. -/
 theorem _root_.HasFDerivAt.leftFueterAt_iff (hf : HasFDerivAt f D q) :
     LeftFueterAt f q ↔ fueterLeft D = 0 :=
   ⟨fun ⟨_, hE, h⟩ ↦ hf.unique hE ▸ h, fun h ↦ ⟨D, hf, h⟩⟩
 
-/-- Given a derivative of `f` at `q`, right regularity is the right Fueter equation for it. -/
+/-- Given a derivative of {lean}`f` at {lean}`q`, right regularity is the right Fueter equation for
+it. -/
 theorem _root_.HasFDerivAt.rightFueterAt_iff (hf : HasFDerivAt f D q) :
     RightFueterAt f q ↔ fueterRight D = 0 :=
   ⟨fun ⟨_, hE, h⟩ ↦ hf.unique hE ▸ h, fun h ↦ ⟨D, hf, h⟩⟩
 
-/-- `f` is left regular on `s` exactly when it is left regular at every point of `s`. -/
+/-- {lean}`f` is left regular on {lean}`s` exactly when it is left regular at every point of
+{lean}`s`. -/
 theorem leftFueterOn_iff : LeftFueterOn f s ↔ ∀ q ∈ s, LeftFueterAt f q :=
   Iff.rfl
 
-/-- `f` is right regular on `s` exactly when it is right regular at every point of `s`. -/
+/-- {lean}`f` is right regular on {lean}`s` exactly when it is right regular at every point of
+{lean}`s`. -/
 theorem rightFueterOn_iff : RightFueterOn f s ↔ ∀ q ∈ s, RightFueterAt f q :=
   Iff.rfl
 
-/-- Left regularity at `q` is differentiability at `q` together with the left Fueter equation for
-`fderiv ℝ f q`. -/
+/-- Left regularity at {lean}`q` is differentiability at {lean}`q` together with the left Fueter
+equation for {lean}`fderiv ℝ f q`. -/
 theorem leftFueterAt_iff :
     LeftFueterAt f q ↔ DifferentiableAt ℝ f q ∧ fueterLeft (fderiv ℝ f q) = 0 :=
   ⟨fun ⟨_, hD, h⟩ ↦ ⟨hD.differentiableAt, hD.fderiv ▸ h⟩,
     fun ⟨hf, h⟩ ↦ ⟨_, hf.hasFDerivAt, h⟩⟩
 
-/-- Right regularity at `q` is differentiability at `q` together with the right Fueter equation
-for `fderiv ℝ f q`. -/
+/-- Right regularity at {lean}`q` is differentiability at {lean}`q` together with the right Fueter
+equation for {lean}`fderiv ℝ f q`. -/
 theorem rightFueterAt_iff :
     RightFueterAt f q ↔ DifferentiableAt ℝ f q ∧ fueterRight (fderiv ℝ f q) = 0 :=
   ⟨fun ⟨_, hD, h⟩ ↦ ⟨hD.differentiableAt, hD.fderiv ▸ h⟩,
@@ -258,7 +275,7 @@ namespace LeftFueterAt
 theorem differentiableAt (hf : LeftFueterAt f q) : DifferentiableAt ℝ f q :=
   (leftFueterAt_iff.1 hf).1
 
-/-- The left Fueter equation holds for the derivative `fderiv ℝ f q`. -/
+/-- The left Fueter equation holds for the derivative {lean}`fderiv ℝ f q`. -/
 theorem fueterLeft_fderiv (hf : LeftFueterAt f q) : fueterLeft (fderiv ℝ f q) = 0 :=
   (leftFueterAt_iff.1 hf).2
 
@@ -307,7 +324,7 @@ namespace RightFueterAt
 theorem differentiableAt (hf : RightFueterAt f q) : DifferentiableAt ℝ f q :=
   (rightFueterAt_iff.1 hf).1
 
-/-- The right Fueter equation holds for the derivative `fderiv ℝ f q`. -/
+/-- The right Fueter equation holds for the derivative {lean}`fderiv ℝ f q`. -/
 theorem fueterRight_fderiv (hf : RightFueterAt f q) : fueterRight (fderiv ℝ f q) = 0 :=
   (rightFueterAt_iff.1 hf).2
 
@@ -358,8 +375,8 @@ theorem leftFueterAt_const (c q : ℍ) : LeftFueterAt (fun _ ↦ c) q :=
 theorem rightFueterAt_const (c q : ℍ) : RightFueterAt (fun _ ↦ c) q :=
   ⟨0, hasFDerivAt_const c q, map_zero _⟩
 
-/-- A map with derivative `h ↦ h * b` at `q`, for instance `x ↦ a + x * b`, is left regular at
-`q` exactly when `b = 0`. -/
+/-- A map with derivative $`h \mapsto h \cdot b` at {lean}`q`, for instance
+$`x \mapsto a + x \cdot b`, is left regular at {lean}`q` exactly when $`b = 0`. -/
 theorem _root_.HasFDerivAt.leftFueterAt_iff_eq_zero {b : ℍ}
     (hf : HasFDerivAt f ((ContinuousLinearMap.mul ℝ ℍ).flip b) q) : LeftFueterAt f q ↔ b = 0 := by
   have h2 : (2 : ℍ) ≠ 0 := fun h ↦ by
@@ -367,8 +384,8 @@ theorem _root_.HasFDerivAt.leftFueterAt_iff_eq_zero {b : ℍ}
   rw [hf.leftFueterAt_iff, fueterLeft_mul_flip, neg_mul, neg_eq_zero, mul_eq_zero,
     or_iff_right h2]
 
-/-- A map with derivative `h ↦ a * h` at `q`, for instance `x ↦ c + a * x`, is right regular at
-`q` exactly when `a = 0`. -/
+/-- A map with derivative $`h \mapsto a \cdot h` at {lean}`q`, for instance
+$`x \mapsto c + a \cdot x`, is right regular at {lean}`q` exactly when $`a = 0`. -/
 theorem _root_.HasFDerivAt.rightFueterAt_iff_eq_zero {a : ℍ}
     (hf : HasFDerivAt f (ContinuousLinearMap.mul ℝ ℍ a) q) : RightFueterAt f q ↔ a = 0 := by
   have h2 : (2 : ℍ) ≠ 0 := fun h ↦ by
@@ -376,11 +393,12 @@ theorem _root_.HasFDerivAt.rightFueterAt_iff_eq_zero {a : ℍ}
   rw [hf.rightFueterAt_iff, fueterRight_mul, neg_mul, neg_eq_zero, mul_eq_zero,
     or_iff_right h2]
 
-/-! ### Holomorphic functions of `t + i x` -/
+/-! ### Holomorphic functions of $`t + i x` -/
 
-/-- A complex differentiable function of `t + i x` is left Fueter regular: if `g : ℂ → ℂ` is
-differentiable at `q.re + q.imI * I`, then `x ↦ g (x.re + x.imI * I)`, viewed in `ℍ`, is left
-regular at `q`. -/
+/-- A complex differentiable function of $`t + i x` is left Fueter regular: if
+$`g : \mathbb{C} \to \mathbb{C}` is differentiable at {lean}`(q.re + q.imI * Complex.I : ℂ)`, then
+{lean}`fun x : ℍ ↦ g (x.re + x.imI * Complex.I)`, viewed in $`\mathbb{H}`, is left regular at
+{lean}`q`. -/
 theorem leftFueterAt_coeComplex_comp {g : ℂ → ℂ} (hg : DifferentiableAt ℂ g ⟨q.re, q.imI⟩) :
     LeftFueterAt (fun x : ℍ ↦ (g ⟨x.re, x.imI⟩ : ℍ)) q := by
   obtain ⟨D, hD, h1, hi, hj, hk⟩ := exists_hasFDerivAt_coeComplex_comp hg.hasDerivAt
@@ -388,9 +406,10 @@ theorem leftFueterAt_coeComplex_comp {g : ℂ → ℂ} (hg : DifferentiableAt �
   rw [fueterLeft_apply, h1, hi, hj, hk]
   ext <;> simp
 
-/-- A complex differentiable function of `t + i x` is right Fueter regular: if `g : ℂ → ℂ` is
-differentiable at `q.re + q.imI * I`, then `x ↦ g (x.re + x.imI * I)`, viewed in `ℍ`, is right
-regular at `q`. -/
+/-- A complex differentiable function of $`t + i x` is right Fueter regular: if
+$`g : \mathbb{C} \to \mathbb{C}` is differentiable at {lean}`(q.re + q.imI * Complex.I : ℂ)`, then
+{lean}`fun x : ℍ ↦ g (x.re + x.imI * Complex.I)`, viewed in $`\mathbb{H}`, is right regular at
+{lean}`q`. -/
 theorem rightFueterAt_coeComplex_comp {g : ℂ → ℂ} (hg : DifferentiableAt ℂ g ⟨q.re, q.imI⟩) :
     RightFueterAt (fun x : ℍ ↦ (g ⟨x.re, x.imI⟩ : ℍ)) q := by
   obtain ⟨D, hD, h1, hi, hj, hk⟩ := exists_hasFDerivAt_coeComplex_comp hg.hasDerivAt
@@ -398,22 +417,22 @@ theorem rightFueterAt_coeComplex_comp {g : ℂ → ℂ} (hg : DifferentiableAt �
   rw [fueterRight_apply, h1, hi, hj, hk]
   ext <;> simp
 
-/-- A function holomorphic on an open set `U ⊆ ℂ`, as a function of `t + i x`, is left Fueter
-regular on the cylinder `{q | q.re + q.imI * I ∈ U}`. -/
+/-- A function holomorphic on an open set $`U \subseteq \mathbb{C}`, as a function of $`t + i x`, is
+left Fueter regular on the cylinder {lean}`{q : ℍ | (q.re + q.imI * Complex.I : ℂ) ∈ U}`. -/
 theorem leftFueterOn_coeComplex_comp {g : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hg : DifferentiableOn ℂ g U) :
     LeftFueterOn (fun x : ℍ ↦ (g ⟨x.re, x.imI⟩ : ℍ)) {q | (⟨q.re, q.imI⟩ : ℂ) ∈ U} :=
   fun _ hq ↦ leftFueterAt_coeComplex_comp (hg.differentiableAt (hU.mem_nhds hq))
 
-/-- A function holomorphic on an open set `U ⊆ ℂ`, as a function of `t + i x`, is right Fueter
-regular on the cylinder `{q | q.re + q.imI * I ∈ U}`. -/
+/-- A function holomorphic on an open set $`U \subseteq \mathbb{C}`, as a function of $`t + i x`, is
+right Fueter regular on the cylinder {lean}`{q : ℍ | (q.re + q.imI * Complex.I : ℂ) ∈ U}`. -/
 theorem rightFueterOn_coeComplex_comp {g : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hg : DifferentiableOn ℂ g U) :
     RightFueterOn (fun x : ℍ ↦ (g ⟨x.re, x.imI⟩ : ℍ)) {q | (⟨q.re, q.imI⟩ : ℂ) ∈ U} :=
   fun _ hq ↦ rightFueterAt_coeComplex_comp (hg.differentiableAt (hU.mem_nhds hq))
 
-/-- The two sides differ: `x ↦ (t + i x) * j` is left regular (by
-`leftFueterAt_coeComplex_comp` and `LeftFueterAt.mul_const`) but not right regular. -/
+/-- The two sides differ: $`x \mapsto (t + i x) \cdot j` is left regular (by
+{name}`leftFueterAt_coeComplex_comp` and {name}`LeftFueterAt.mul_const`) but not right regular. -/
 theorem not_rightFueterAt_coeComplex_mul_j :
     ¬ RightFueterAt (fun x : ℍ ↦ ((⟨x.re, x.imI⟩ : ℂ) : ℍ) * ⟨0, 0, 1, 0⟩) q := by
   obtain ⟨D, hD, h1, hi, hj, hk⟩ :=
@@ -427,8 +446,8 @@ theorem not_rightFueterAt_coeComplex_mul_j :
   intro h0
   simpa using congrArg QuaternionAlgebra.imJ h0
 
-/-- The two sides differ: `x ↦ j * (t + i x)` is right regular (by
-`rightFueterAt_coeComplex_comp` and `RightFueterAt.const_mul`) but not left regular. -/
+/-- The two sides differ: $`x \mapsto j \cdot (t + i x)` is right regular (by
+{name}`rightFueterAt_coeComplex_comp` and {name}`RightFueterAt.const_mul`) but not left regular. -/
 theorem not_leftFueterAt_j_mul_coeComplex :
     ¬ LeftFueterAt (fun x : ℍ ↦ ⟨0, 0, 1, 0⟩ * ((⟨x.re, x.imI⟩ : ℂ) : ℍ)) q := by
   obtain ⟨D, hD, h1, hi, hj, hk⟩ :=
@@ -441,9 +460,9 @@ theorem not_leftFueterAt_j_mul_coeComplex :
   intro h0
   simpa using congrArg QuaternionAlgebra.imJ h0
 
-/-- The ordered field `g * eᵢ * f` has zero divergence when `g` is right Fueter regular
-and `f` is left Fueter regular. Only pointwise differentiability is required. This is the
-closedness identity for the two-sided coefficient form `g * Dq * f`. -/
+/-- The ordered field $`g \cdot e_i \cdot f` has zero divergence when {lean}`g` is right Fueter
+regular and {lean}`f` is left Fueter regular. Only pointwise differentiability is required. This is
+the closedness identity for the two-sided coefficient form $`g \cdot Dq \cdot f`. -/
 theorem RightFueterAt.sum_fderiv_mul_leftFueterAt (hg : RightFueterAt g q)
     (hf : LeftFueterAt f q) :
     ∑ i : Fin 4, fderiv ℝ (fun x ↦ g x *

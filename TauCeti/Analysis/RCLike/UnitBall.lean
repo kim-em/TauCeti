@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The open unit ball of `ℝ` or `ℂ`
+# The open unit ball of $`\mathbb{R}` or $`\mathbb{C}`
 
-For a scalar `γ` of norm less than one in `ℝ` or `ℂ`, the factor `1 - conj γ * γ = 1 - ‖γ‖²`,
-which appears in Möbius maps of the unit disc and in the Schur algorithm, is nonzero. The
-complex counterpart for two points, `1 - conj w * z ≠ 0`, is
-`TauCeti.one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one`.
+For a scalar $`\gamma` of norm less than one in $`\mathbb{R}` or $`\mathbb{C}`, the factor
+$`1 - \operatorname{conj}(\gamma) \cdot \gamma = 1 - \|\gamma\|^2`, which appears in Möbius maps of
+the unit disc and in the Schur algorithm, is nonzero. The complex counterpart for two points,
+$`1 - \operatorname{conj}(w) \cdot z \ne 0`, is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic")}`TauCeti.one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one`.
 
 ## Main results
 
-* `RCLike.one_sub_conj_mul_self_ne_zero_of_norm_lt_one`: `1 - conj γ * γ ≠ 0` for `‖γ‖ < 1`.
+* {forward}`RCLike.one_sub_conj_mul_self_ne_zero_of_norm_lt_one`:
+  $`1 - \operatorname{conj}(\gamma) \cdot \gamma \ne 0` for $`\|\gamma\| < 1`.
 -/
 
 public section
@@ -26,7 +31,8 @@ namespace RCLike
 
 variable {K : Type*} [RCLike K]
 
-/-- For `‖γ‖ < 1`, the factor `1 - conj γ * γ = 1 - ‖γ‖²` is nonzero. -/
+/-- For $`\|\gamma\| < 1`, the factor
+$`1 - \operatorname{conj}(\gamma) \cdot \gamma = 1 - \|\gamma\|^2` is nonzero. -/
 theorem one_sub_conj_mul_self_ne_zero_of_norm_lt_one {γ : K} (hγ : ‖γ‖ < 1) :
     1 - starRingEnd K γ * γ ≠ 0 := by
   rw [RCLike.conj_mul]

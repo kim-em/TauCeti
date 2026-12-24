@@ -12,12 +12,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The antiperiodic Fourier spectrum for the Möbius line
 
-On the circle of length `4π`, the subspace antiperiodic under a translation by `2π`
-has frequencies `(2j + 1)/2` and their negatives. The Fourier Laplacian on this complex
-coefficient model has eigenvalues `(j + 1/2)²` of multiplicity two, beginning at `1/4`.
+On the circle of length $`4\pi`, the subspace antiperiodic under a translation by $`2\pi`
+has frequencies $`(2j + 1)/2` and their negatives. The Fourier Laplacian on this complex
+coefficient model has eigenvalues $`(j + 1/2)^2` of multiplicity two, beginning at $`1/4`.
 
 The Fourier eigenspaces in this file are defined on the scalar double-cover model.
 -/
@@ -31,8 +33,8 @@ namespace TauCeti.CircleSobolev
 
 local notation "H[" s "]" => CircleSobolev s ℂ
 
-/-- The antiperiodic eigenspace of the Fourier Laplacian at a real eigenvalue `μ`, on the
-circle of length `4π` with antiperiod `2π`. -/
+/-- The antiperiodic eigenspace of the Fourier Laplacian at a real eigenvalue {lean}`μ`, on the
+circle of length $`4\pi` with antiperiod $`2\pi`. -/
 def antiperiodicLaplacianEigenspace (μ : ℝ) : Submodule ℂ H[2] :=
   antiperiodic 2 ℂ ⊓ LinearMap.ker
     ((laplacian (4 * π) (by norm_num : (0 : ℝ) + 2 ≤ 2)).toLinearMap -
@@ -181,7 +183,7 @@ theorem finrank_antiperiodicLaplacianEigenspace (j : ℕ) :
   rw [(antiperiodicLaplacianEigenspaceEquiv j).finrank_eq, Module.finrank_prod]
   simp
 
-/-- The least eigenvalue of the antiperiodic Fourier model is `1/4`. -/
+/-- The least eigenvalue of the antiperiodic Fourier model is $`1/4`. -/
 theorem isLeast_setOf_exists_ne_zero_mem_antiperiodicLaplacianEigenspace :
     IsLeast {μ | ∃ a : H[2], a ≠ 0 ∧ a ∈ antiperiodicLaplacianEigenspace μ} (1 / 4) := by
   refine ⟨(exists_ne_zero_mem_antiperiodicLaplacianEigenspace_iff _).2

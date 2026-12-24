@@ -13,53 +13,58 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel-potential and weak-derivative Sobolev spaces agree
 
-This file proves that the Fourier-theoretic and weak-derivative definitions of integer-order
-`Lᵖ` Sobolev regularity on the whole space agree for `1 < p < ∞` (Calderón's theorem): for every
-natural number `k`, a real `Lᵖ` function lies in Mathlib's Bessel-potential space `H^{k,p}(ℝⁿ)`
-exactly when it is the value of an element of the weak-derivative Sobolev space `W^{k,p}(ℝⁿ)`.
-The two scales differ at `p = 1` and `p = ∞`.
+This file proves that the Fourier-theoretic and weak-derivative definitions of integer-order $`L^p`
+Sobolev regularity on the whole space agree for $`1 < p < \infty` (Calderón's theorem): for every
+natural number $`k`, a real $`L^p` function lies in Mathlib's Bessel-potential space
+$`H^{k,p}(\mathbb{R}^n)` exactly when it is the value of an element of the weak-derivative Sobolev
+space $`W^{k,p}(\mathbb{R}^n)`. The two scales differ at $`p = 1` and $`p = \infty`.
 
-Both scales are described by first derivatives. A tempered distribution lies in `H^{k+1,p}` when
-it lies in `Lᵖ` and its directional derivatives lie in `H^{k,p}`
-(`TemperedDistribution.memSobolev_natCast_add_one_iff`, which rests on the Mihlin–Hörmander
-multiplier theorem when `p ≠ 2`), and a function lies in `W^{k+1,p}` when its directional weak
-derivatives lie in `W^{k,p}` (`TauCeti.Wkp.exists_value_eq_iff_forall_exists_hasWeakLineDerivOn`).
-On the whole space, weak derivatives are tempered-distributional derivatives
-(`TauCeti.hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_ofReal_eq`), and an `Lᵖ`
-derivative of a real function has a real representative. Induction on `k` then matches the two
+Both scales are described by first derivatives. A tempered distribution lies in $`H^{k+1,p}` when it
+lies in $`L^p` and its directional derivatives lie in $`H^{k,p}`
+({name}`TemperedDistribution.memSobolev_natCast_add_one_iff`, which rests on the Mihlin–Hörmander
+multiplier theorem when $`p \ne 2`), and a function lies in $`W^{k+1,p}` when its directional weak
+derivatives lie in $`W^{k,p}`
+({name}`TauCeti.Wkp.exists_value_eq_iff_forall_exists_hasWeakLineDerivOn`). On the whole space, weak
+derivatives are tempered-distributional derivatives
+({name}`TauCeti.hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_ofReal_eq`), and an $`L^p`
+derivative of a real function has a real representative. Induction on $`k` then matches the two
 descriptions.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.exists_lineDerivOp_toTemperedDistribution_ofReal_eq_of_memSobolev_zero`:
-  an order-zero Bessel-potential representative of a derivative of a real `Lᵖ` function may be
+* {forward}`MeasureTheory.Lp.exists_lineDerivOp_toTemperedDistribution_ofReal_eq_of_memSobolev_zero`:
+  an order-zero Bessel-potential representative of a derivative of a real $`L^p` function may be
   chosen real.
-* `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`: `H^{k,p}(ℝⁿ) = W^{k,p}(ℝⁿ)` for
-  every natural `k` and `1 < p < ∞`.
-* `TemperedDistribution.exists_wkp_value_ae_eq_of_mem_realSobolevFunctions` and
-  `TauCeti.Wkp.value_mem_realSobolevFunctions`: the same identification for real functions given
-  up to null sets.
-* `TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`: a real function in
-  `H^{s,p}(ℝⁿ)`, `s ≥ 1`, is almost everywhere the value of an element of `W^{1,p}(ℝⁿ)`.
-* `TemperedDistribution.fderiv_apply_mem_realSobolevFunctions`: the classical directional
-  derivatives of a real `C¹` function in `H^{s+1,p}`, `s ≥ 0`, lie in `H^{s,p}`.
-* `TemperedDistribution.mem_realSobolevFunctions_add_one_of_fderiv_apply`: conversely, a real `C¹`
-  function in `H^{s,p}` whose classical directional derivatives lie in `H^{s,p}` lies in
-  `H^{s+1,p}`.
-* `TemperedDistribution.mem_realSobolevFunctions_natCast_of_memLp_iteratedFDeriv`: a real `Cᵏ`
-  function whose classical derivatives through order `k` lie in `Lᵖ` lies in `H^{k,p}`.
+* {forward}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`:
+  $`H^{k,p}(\mathbb{R}^n) = W^{k,p}(\mathbb{R}^n)` for every natural $`k` and $`1 < p < \infty`.
+* {forward}`TemperedDistribution.exists_wkp_value_ae_eq_of_mem_realSobolevFunctions` and
+  {forward}`TauCeti.Wkp.value_mem_realSobolevFunctions`: the same identification for real functions
+  given up to null sets.
+* {forward}`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`: a real
+  function in $`H^{s,p}(\mathbb{R}^n)`, $`s \ge 1`, is almost everywhere the value of an element of
+  $`W^{1,p}(\mathbb{R}^n)`.
+* {forward}`TemperedDistribution.fderiv_apply_mem_realSobolevFunctions`: the classical directional
+  derivatives of a real $`C^1` function in $`H^{s+1,p}`, $`s \ge 0`, lie in $`H^{s,p}`.
+* {forward}`TemperedDistribution.mem_realSobolevFunctions_add_one_of_fderiv_apply`: conversely, a
+  real $`C^1` function in $`H^{s,p}` whose classical directional derivatives lie in $`H^{s,p}` lies
+  in $`H^{s+1,p}`.
+* {forward}`TemperedDistribution.mem_realSobolevFunctions_natCast_of_memLp_iteratedFDeriv`: a real
+  $`C^k` function whose classical derivatives through order $`k` lie in $`L^p` lies in $`H^{k,p}`.
 
 ## References
 
-* A.-P. Calderón, *Lebesgue spaces of differentiable functions and distributions*, Proc. Sympos.
-  Pure Math. **4** (1961), 33–49.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3.
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.8.
-* M. Taylor, *Partial Differential Equations I*, Chapter 4.
+* A.-P. Calderón, _Lebesgue spaces of differentiable functions and distributions_, Proc. Sympos.
+  Pure Math. *4* (1961), 33–49.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3.
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.8.
+* M. Taylor, _Partial Differential Equations I_, Chapter 4.
 -/
 
 public section
@@ -74,8 +79,8 @@ open scoped ENNReal LineDeriv SchwartzMap
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- If the derivative in direction `v` of the tempered distribution associated to a real `Lᵖ`
-function has Bessel-potential order zero, then it is represented by a real `Lᵖ` function.
+/-- If the derivative in direction {lean}`v` of the tempered distribution associated to a real
+$`L^p` function has Bessel-potential order zero, then it is represented by a real $`L^p` function.
 
 This real representative makes the derivative available to the real weak-gradient interface. -/
 theorem exists_lineDerivOp_toTemperedDistribution_ofReal_eq_of_memSobolev_zero
@@ -97,10 +102,10 @@ theorem exists_lineDerivOp_toTemperedDistribution_ofReal_eq_of_memSobolev_zero
   · filter_upwards [Complex.reCLM.coeFn_compLp z] with x hx
     simp [hx]
 
-/-- **Weak-derivative and Bessel-potential Sobolev spaces agree** (Calderón). For `1 < p < ∞` and
-every natural order `k`, a real `Lᵖ` function lies in Mathlib's Bessel-potential space
-`H^{k,p}(ℝⁿ)` exactly when it is the value of an element of the weak-derivative Sobolev space
-`W^{k,p}(ℝⁿ)`. -/
+/-- *Weak-derivative and Bessel-potential Sobolev spaces agree* (Calderón). For $`1 < p < \infty`
+and every natural order {lean}`k`, a real $`L^p` function lies in Mathlib's Bessel-potential space
+$`H^{k,p}(\mathbb{R}^n)` exactly when it is the value of an element of the weak-derivative Sobolev
+space $`W^{k,p}(\mathbb{R}^n)`. -/
 theorem memSobolev_natCast_iff_exists_wkp_value_eq {p : ENNReal} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ ⊤) (k : ℕ) (u : Lp ℝ p (volume : Measure E)) :
     MemSobolev k p (Lp.toTemperedDistribution (Complex.ofRealCLM.compLp u)) ↔
@@ -159,9 +164,10 @@ open scoped ENNReal LineDeriv
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- **Bessel-potential functions of order at least `k` are `W^{k,p}` values.** For `1 < p < ∞`
-and a natural `k ≤ s`, a real function in `H^{s,p}(ℝⁿ)` agrees almost everywhere with the value of
-an element of the weak-derivative Sobolev space `W^{k,p}(ℝⁿ)`. -/
+/-- *Bessel-potential functions of order at least {lean}`k` are $`W^{k,p}` values.* For
+$`1 < p < \infty` and a natural $`k \le s`, a real function in $`H^{s,p}(\mathbb{R}^n)` agrees
+almost everywhere with the value of an element of the weak-derivative Sobolev space
+$`W^{k,p}(\mathbb{R}^n)`. -/
 theorem exists_wkp_value_ae_eq_of_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {k : ℕ} {s : ℝ} (hks : (k : ℝ) ≤ s) {f : E → ℝ}
     (hf : f ∈ realSobolevFunctions E s p) :
@@ -170,8 +176,9 @@ theorem exists_wkp_value_ae_eq_of_mem_realSobolevFunctions {p : ℝ≥0∞} [Fac
   obtain ⟨w, hw⟩ := (Lp.memSobolev_natCast_iff_exists_wkp_value_eq hp hp_top k u).1 hk
   exact ⟨w, hw.trans hu⟩
 
-/-- **`W^{k,p}` values are Bessel-potential functions of order `k`.** For `1 < p < ∞`, the value
-of an element of the weak-derivative Sobolev space `W^{k,p}(ℝⁿ)` lies in `H^{k,p}(ℝⁿ)`. -/
+/-- *$`W^{k,p}` values are Bessel-potential functions of order {lean}`k`.* For $`1 < p < \infty`,
+the value of an element of the weak-derivative Sobolev space $`W^{k,p}(\mathbb{R}^n)` lies in
+$`H^{k,p}(\mathbb{R}^n)`. -/
 theorem _root_.TauCeti.Wkp.value_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {k : ℕ} (w : Wkp (volume : Measure E) ⊤ p k) :
     (Wkp.value k w : E → ℝ) ∈ realSobolevFunctions E k p := by
@@ -179,9 +186,9 @@ theorem _root_.TauCeti.Wkp.value_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact
   exact mem_realSobolevFunctions.2 ⟨hm.toLp _, hm.coeFn_toLp,
     (Lp.memSobolev_natCast_iff_exists_wkp_value_eq hp hp_top k _).2 ⟨w, hm.coeFn_toLp.symm⟩⟩
 
-/-- **Bessel-potential functions of order at least one are `W^{1,p}` values.** For `1 < p < ∞`
-and `s ≥ 1`, a real function in `H^{s,p}(ℝⁿ)` agrees almost everywhere with the value of an
-element of the weak-derivative Sobolev space `W^{1,p}(ℝⁿ)`. -/
+/-- *Bessel-potential functions of order at least one are $`W^{1,p}` values.* For $`1 < p < \infty`
+and $`s \ge 1`, a real function in $`H^{s,p}(\mathbb{R}^n)` agrees almost everywhere with the value
+of an element of the weak-derivative Sobolev space $`W^{1,p}(\mathbb{R}^n)`. -/
 theorem exists_w1p_value_ae_eq_of_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {s : ℝ} (hs : 1 ≤ s) {f : E → ℝ}
     (hf : f ∈ realSobolevFunctions E s p) :
@@ -190,10 +197,10 @@ theorem exists_w1p_value_ae_eq_of_mem_realSobolevFunctions {p : ℝ≥0∞} [Fac
     (by exact_mod_cast hs) hf
   exact ⟨Wkp.firstOrder 0 w, by rw [Wkp.value_firstOrder]; exact hw⟩
 
-/-- **Classical derivatives of Sobolev functions.** For `1 < p < ∞` and `s ≥ 0`, each classical
-directional derivative of a real `C¹` function in `H^{s+1,p}` lies in `H^{s,p}`: the
-distributional derivative lies in `H^{s,p} ⊆ Lᵖ`, so it is a weak derivative, and a continuous
-classical derivative agrees with it almost everywhere. -/
+/-- *Classical derivatives of Sobolev functions.* For $`1 < p < \infty` and $`s \ge 0`, each
+classical directional derivative of a real $`C^1` function in $`H^{s+1,p}` lies in $`H^{s,p}`: the
+distributional derivative lies in $`H^{s,p} \subseteq L^p`, so it is a weak derivative, and a
+continuous classical derivative agrees with it almost everywhere. -/
 theorem fderiv_apply_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ ∞) {s : ℝ} (hs : 0 ≤ s) {f : E → ℝ} (hf : ContDiff ℝ 1 f)
     (hmem : f ∈ realSobolevFunctions E (s + 1) p) (v : E) :
@@ -217,8 +224,8 @@ theorem fderiv_apply_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact (1 ≤ p)] 
   refine mem_realSobolevFunctions.2 ⟨u', ?_, hu' ▸ hd⟩
   simpa only [Opens.coe_top, Measure.restrict_univ, (hdiff _).lineDeriv_eq_fderiv] using hae
 
-/-- **Classical derivatives of Sobolev functions are `Lᵖ`.** For `1 < p < ∞` and `s ≥ 1`, each
-classical directional derivative of a real `C¹` function in `H^{s,p}` lies in `Lᵖ`. -/
+/-- *Classical derivatives of Sobolev functions are $`L^p`.* For $`1 < p < \infty` and $`s \ge 1`,
+each classical directional derivative of a real $`C^1` function in $`H^{s,p}` lies in $`L^p`. -/
 theorem memLp_fderiv_apply_of_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ ∞) {s : ℝ} (hs : 1 ≤ s) {f : E → ℝ} (hf : ContDiff ℝ 1 f)
     (hmem : f ∈ realSobolevFunctions E s p) (v : E) :
@@ -227,10 +234,10 @@ theorem memLp_fderiv_apply_of_mem_realSobolevFunctions {p : ℝ≥0∞} [Fact (1
     (fderiv_apply_mem_realSobolevFunctions hp hp_top (sub_nonneg.2 hs) hf
       (by rwa [sub_add_cancel]) v)
 
-/-- **Sobolev regularity from classical derivatives.** For `1 < p < ∞`, a real `C¹` function in
-`H^{s,p}` whose classical directional derivatives all lie in `H^{s,p}` lies in `H^{s+1,p}`: the
-classical derivatives are weak derivatives, hence the distributional ones. This is the converse of
-`fderiv_apply_mem_realSobolevFunctions`. -/
+/-- *Sobolev regularity from classical derivatives.* For $`1 < p < \infty`, a real $`C^1` function
+in $`H^{s,p}` whose classical directional derivatives all lie in $`H^{s,p}` lies in $`H^{s+1,p}`:
+the classical derivatives are weak derivatives, hence the distributional ones. This is the converse
+of {name}`fderiv_apply_mem_realSobolevFunctions`. -/
 theorem mem_realSobolevFunctions_add_one_of_fderiv_apply {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ ∞) {s : ℝ} {f : E → ℝ} (hf : ContDiff ℝ 1 f)
     (hmem : f ∈ realSobolevFunctions E s p)
@@ -243,9 +250,9 @@ theorem mem_realSobolevFunctions_add_one_of_fderiv_apply {p : ℝ≥0∞} [Fact 
   rw [lineDerivOp_toTemperedDistribution_ofReal_eq_of_contDiff hf huf hu'f]
   exact hu'
 
-/-- **Sobolev regularity of `Cᵏ` functions with `Lᵖ` derivatives.** For `1 < p < ∞`, a real `Cᵏ`
-function whose classical derivatives of orders `0` through `k` all lie in `Lᵖ` lies in `H^{k,p}`.
-This iterates `mem_realSobolevFunctions_add_one_of_fderiv_apply`. -/
+/-- *Sobolev regularity of $`C^k` functions with $`L^p` derivatives.* For $`1 < p < \infty`, a real
+$`C^k` function whose classical derivatives of orders $`0` through {lean}`k` all lie in $`L^p` lies
+in $`H^{k,p}`. This iterates {name}`mem_realSobolevFunctions_add_one_of_fderiv_apply`. -/
 theorem mem_realSobolevFunctions_natCast_of_memLp_iteratedFDeriv {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∀ {k : ℕ} {f : E → ℝ}, ContDiff ℝ k f → (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) p volume) →

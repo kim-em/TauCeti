@@ -25,26 +25,28 @@ set_option doc.verso true
 # Power-series expansion and real analyticity of Cauchy–Fueter potentials
 
 For a pole $`q_0 + h` displaced from $`q_0` relative to an evaluation point $`q \ne q_0`, the
-Euclidean law of cosines writes `‖q - (q₀ + h)‖² = ‖q - q₀‖² * (1 - u)` with dimensionless quadratic
-perturbation `u = (2 ⟪q - q₀, h⟫ - ‖h‖²) / ‖q - q₀‖²`. Consequently
+Euclidean law of cosines writes $`\|q - (q_0 + h)\|^2 = \|q - q_0\|^2 (1 - u)` with dimensionless
+quadratic perturbation $`u = (2 \langle q - q_0, h \rangle - \|h\|^2) / \|q - q_0\|^2`. Consequently
 
-`cauchyFueterKernel q (q₀ + h) = ((1 - u)²)⁻¹ • ((‖q - q₀‖⁴)⁻¹ • (star (q - q₀) - star h))`.
+$`\operatorname{cauchyFueterKernel}(q, q_0 + h) = ((1 - u)^2)^{-1} \cdot ((\|q - q_0\|^4)^{-1} \cdot (\operatorname{star}(q - q_0) - \operatorname{star}(h)))`.
 
 Whenever $`\|q - q_0\| \ge \delta > 0`, Cauchy–Schwarz bounds
 $`|u| \le 2 (\|h\| / \delta) + (\|h\| / \delta)^2`, which lies strictly below $`1` for every
 $`\|h\| < (\sqrt{2} - 1) \delta` since $`(t + 1)^2 < 2` for $`0 \le t < \sqrt{2} - 1`.
 
-Expanding `(1 - u)⁻² = ∑ₙ (n + 1) uⁿ` in the Banach algebra $`C(K, \mathbb{R})` for a compact
-boundary parameterization $`\varphi : C(K, \mathbb{H})` avoiding $`q_0` and composing via the
-quantitative Cauchy-majorant bound {name}`HasFPowerSeriesOnBall.comp` yields a formal multilinear
-series `TauCeti.cauchyFueterKernelSeries φ hφ` in $`C(K, \mathbb{H})` — depending only on
-$`(\varphi, q_0)` and not on $`\delta` — that represents `q ↦ cauchyFueterKernel (φ ·) q` on the
-full ball of radius $`(\sqrt{2} - 1) \delta` around $`q_0`. Pairing with any integrable quaternionic
-boundary density on a single compact piece or a finite family of compact faces (such as the eight
-faces of a four-dimensional box) transfers the same convergence ball, real analyticity, and
-$`C^{\infty}` smoothness to both left and right Cauchy–Fueter boundary potentials away from the
-boundary image. Specializing to the eight oriented faces of a coordinate box `dq '' Icc a b` gives
-the `boxBoundarySum` power-series and analyticity theorems
+Expanding $`(1 - u)^{-2} = \sum_n (n + 1) u^n` in the Banach algebra $`C(K, \mathbb{R})` for a
+compact boundary parameterization $`\varphi : C(K, \mathbb{H})` avoiding $`q_0` and composing via
+the quantitative Cauchy-majorant bound {name}`HasFPowerSeriesOnBall.comp` yields a formal
+multilinear series {forward}`TauCeti.cauchyFueterKernelSeries` applied to φ and hφ in
+$`C(K, \mathbb{H})` — depending only on $`(\varphi, q_0)` and not on $`\delta` — that represents
+$`q \mapsto \operatorname{cauchyFueterKernel}(\varphi(\cdot), q)` on the full ball of radius
+$`(\sqrt{2} - 1) \delta` around $`q_0`. Pairing with any integrable quaternionic boundary density on
+a single compact piece or a finite family of compact faces (such as the eight faces of a
+four-dimensional box) transfers the same convergence ball, real analyticity, and $`C^{\infty}`
+smoothness to both left and right Cauchy–Fueter boundary potentials away from the boundary image.
+Specializing to the eight oriented faces of a coordinate box
+{forward_lean (ns := TauCeti.Quaternion)}`TauCeti.Quaternion.dq '' Set.Icc a b` gives the
+{name}`TauCeti.boxBoundarySum` power-series and analyticity theorems
 ({forward (full := TauCeti.exists_hasFPowerSeriesOnBall_boxBoundarySum_cauchyFueterKernel_mul)}`exists_hasFPowerSeriesOnBall_boxBoundarySum_cauchyFueterKernel_mul`,
 {forward (full := TauCeti.analyticAt_boxBoundarySum_cauchyFueterKernel_mul)}`analyticAt_boxBoundarySum_cauchyFueterKernel_mul`,
 {forward (full := TauCeti.analyticOnNhd_boxBoundarySum_cauchyFueterKernel_mul)}`analyticOnNhd_boxBoundarySum_cauchyFueterKernel_mul`,
@@ -66,8 +68,8 @@ namespace TauCeti
 
 /-! ### Pointwise power series of the Cauchy–Fueter kernel -/
 
-/-- Pointwise expansion of {lean}`cauchyFueterKernel q (q₀ + h)` via `(1 - u)⁻² = ∑ₙ (n + 1) uⁿ`
-on the ball $`\|h\| < (\sqrt{2} - 1) \|q - q_0\|`. -/
+/-- Pointwise expansion of {lean}`cauchyFueterKernel q (q₀ + h)` via
+$`(1 - u)^{-2} = \sum_n (n + 1) u^n` on the ball $`\|h\| < (\sqrt{2} - 1) \|q - q_0\|`. -/
 theorem hasSum_cauchyFueterKernel_add {q q₀ h : ℍ} (hq : q ≠ q₀)
     (hh : ‖h‖ < (Real.sqrt 2 - 1) * ‖q - q₀‖) :
     HasSum (fun n : ℕ ↦
@@ -121,28 +123,30 @@ theorem analyticAt_cauchyFueterKernel_uncurry {p : ℍ × ℍ} (hp : p.1 ≠ p.2
   exact hinv.fun_smul hstar
 
 /-- {name}`cauchyFueterKernel` is jointly real analytic on the off-diagonal open set
-`{p | p.1 ≠ p.2}`. -/
+{lean}`{p : ℍ × ℍ | p.1 ≠ p.2}`. -/
 theorem analyticOnNhd_cauchyFueterKernel_uncurry :
     AnalyticOnNhd ℝ (Function.uncurry cauchyFueterKernel) {p : ℍ × ℍ | p.1 ≠ p.2} :=
   fun _ hp ↦ analyticAt_cauchyFueterKernel_uncurry hp
 
-/-- Away from its pole {lean}`q₀`, `q ↦ cauchyFueterKernel q q₀` is real analytic at {lean}`q`. -/
+/-- Away from its pole {lean}`q₀`, {lean}`fun q ↦ cauchyFueterKernel q q₀` is real analytic at
+{lean}`q`. -/
 theorem analyticAt_cauchyFueterKernel_left {q q₀ : ℍ} (hq : q ≠ q₀) :
     AnalyticAt ℝ (fun x ↦ cauchyFueterKernel x q₀) q :=
   (analyticAt_cauchyFueterKernel_uncurry (p := (q, q₀)) hq).curry_left
 
-/-- Away from {lean}`q`, the pole map `q₀ ↦ cauchyFueterKernel q q₀` is real analytic at {lean}`q₀`.
+/-- Away from {lean}`q`, the pole map {lean}`fun q₀ ↦ cauchyFueterKernel q q₀` is real analytic at
+{lean}`q₀`.
 -/
 theorem analyticAt_cauchyFueterKernel_right {q q₀ : ℍ} (hq : q ≠ q₀) :
     AnalyticAt ℝ (fun y ↦ cauchyFueterKernel q y) q₀ :=
   (analyticAt_cauchyFueterKernel_uncurry (p := (q, q₀)) hq).curry_right
 
-/-- `q ↦ cauchyFueterKernel q q₀` is real analytic on `{q₀}ᶜ`. -/
+/-- {lean}`fun q ↦ cauchyFueterKernel q q₀` is real analytic on {lean}`({q₀}ᶜ : Set ℍ)`. -/
 theorem analyticOnNhd_cauchyFueterKernel_left (q₀ : ℍ) :
     AnalyticOnNhd ℝ (fun x ↦ cauchyFueterKernel x q₀) {q₀}ᶜ :=
   fun _ hq ↦ analyticAt_cauchyFueterKernel_left hq
 
-/-- `q₀ ↦ cauchyFueterKernel q q₀` is real analytic on `{q}ᶜ`. -/
+/-- {lean}`fun q₀ ↦ cauchyFueterKernel q q₀` is real analytic on {lean}`({q}ᶜ : Set ℍ)`. -/
 theorem analyticOnNhd_cauchyFueterKernel_right (q : ℍ) :
     AnalyticOnNhd ℝ (fun y ↦ cauchyFueterKernel q y) {q}ᶜ :=
   fun _ hq ↦ analyticAt_cauchyFueterKernel_right (Ne.symm hq)
@@ -153,7 +157,8 @@ section UniformKernelSeries
 
 variable {K : Type*} [TopologicalSpace K] [CompactSpace K]
 
-/-- Continuous inverse-square distance `z ↦ (‖φ z - q₀‖²)⁻¹` on a compact space avoiding {lean}`q₀`.
+/-- Continuous inverse-square distance $`z \mapsto (\|\varphi(z) - q_0\|^2)^{-1}` on a compact space
+avoiding {lean}`q₀`.
 -/
 private noncomputable def invNormSubSqMap (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     C(K, ℝ) :=
@@ -161,14 +166,17 @@ private noncomputable def invNormSubSqMap (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : �
     Continuous.inv₀ ((φ.continuous.sub continuous_const).norm.pow 2)
       fun z ↦ pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (hφ z)))⟩
 
-/-- Continuous inverse-fourth-power distance `z ↦ (‖φ z - q₀‖⁴)⁻¹` on a compact space. -/
+/-- Continuous inverse-fourth-power distance $`z \mapsto (\|\varphi(z) - q_0\|^4)^{-1}` on a compact
+space. -/
 private noncomputable def invNormSubPowFourMap (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     C(K, ℝ) :=
   ⟨fun z ↦ (‖φ z - q₀‖ ^ 4)⁻¹,
     Continuous.inv₀ ((φ.continuous.sub continuous_const).norm.pow 4)
       fun z ↦ pow_ne_zero 4 (norm_ne_zero_iff.2 (sub_ne_zero.2 (hφ z)))⟩
 
-/-- Linear part `h ↦ (z ↦ 2 ⟪φ z - q₀, h⟫ / ‖φ z - q₀‖²)` of the dimensionless perturbation. -/
+/-- Linear part
+$`h \mapsto (z \mapsto 2 \langle \varphi(z) - q_0, h \rangle / \|\varphi(z) - q_0\|^2)` of the
+dimensionless perturbation. -/
 private noncomputable def kernelPerturbLinear (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     ℍ →L[ℝ] C(K, ℝ) :=
   let d2 := invNormSubSqMap φ hφ
@@ -215,7 +223,9 @@ private theorem norm_kernelPerturbLinear_le (φ : C(K, ℍ)) {q₀ : ℍ} (hφ :
         gcongr
         exact hδ z
 
-/-- Quadratic part `(h₁, h₂) ↦ (z ↦ -⟪h₁, h₂⟫ / ‖φ z - q₀‖²)` of the perturbation. -/
+/-- Quadratic part
+$`(h_1, h_2) \mapsto (z \mapsto -\langle h_1, h_2 \rangle / \|\varphi(z) - q_0\|^2)` of the
+perturbation. -/
 private noncomputable def kernelPerturbBilin (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     ℍ [×2]→L[ℝ] C(K, ℝ) :=
   let d2 := invNormSubSqMap φ hφ
@@ -256,7 +266,7 @@ private theorem norm_kernelPerturbBilin_le (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : 
         exact hδ z
 
 /-- Degree-2 formal multilinear series in $`C(K, \mathbb{R})` for the dimensionless perturbation
-`h ↦ (2 ⟪φ · - q₀, h⟫ - ‖h‖²) / ‖φ · - q₀‖²`. -/
+$`h \mapsto (2 \langle \varphi(\cdot) - q_0, h \rangle - \|h\|^2) / \|\varphi(\cdot) - q_0\|^2`. -/
 private noncomputable def kernelPerturbSeries (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     FormalMultilinearSeries ℝ ℍ C(K, ℝ)
   | 0 => 0
@@ -273,7 +283,9 @@ private theorem nnNorm_kernelPerturbSeries_add_three (φ : C(K, ℍ)) {q₀ : �
   unfold kernelPerturbSeries
   exact @nnNorm_zero (ℍ [×n + 3]→L[ℝ] C(K, ℝ)) _
 
-/-- Continuous map `h ↦ (z ↦ (2 ⟪φ z - q₀, h⟫ - ‖h‖²) / ‖φ z - q₀‖²)` in $`C(K, \mathbb{R})`. -/
+/-- Continuous map
+$`h \mapsto (z \mapsto (2 \langle \varphi(z) - q_0, h \rangle - \|h\|^2) / \|\varphi(z) - q_0\|^2)`
+in $`C(K, \mathbb{R})`. -/
 private noncomputable def kernelPerturbMap (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) (h : ℍ) :
     C(K, ℝ) :=
   kernelPerturbLinear φ hφ h + kernelPerturbBilin φ hφ fun _ ↦ h
@@ -326,7 +338,8 @@ private theorem tsum_kernelPerturbSeries_lt_one (φ : C(K, ℍ)) {q₀ : ℍ} (h
     _ = 2 * ((r' : ℝ) / δ) + ((r' : ℝ) / δ) ^ 2 := by field_simp
     _ < 1 := Real.two_mul_add_sq_lt_one_of_nonneg (by positivity) ((div_lt_iff₀ hδ₀).2 hr'_real)
 
-/-- Scalar series in $`C(K, \mathbb{R})` for `h ↦ (1 - kernelPerturbMap φ hφ h)⁻¹ʳ ^ 2`. -/
+/-- Scalar series in $`C(K, \mathbb{R})` for {lean}`fun h ↦ (1 - kernelPerturbMap φ hφ h)⁻¹ʳ ^ 2`.
+-/
 private noncomputable def kernelScalarFactorSeries (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     FormalMultilinearSeries ℝ ℍ C(K, ℝ) :=
   (FormalMultilinearSeries.ofScalars C(K, ℝ) fun n : ℕ ↦ ((n + 1).choose 1 : ℝ)).comp
@@ -346,8 +359,8 @@ private theorem hasFPowerSeriesOnBall_kernelScalarFactor (φ : C(K, ℍ)) {q₀ 
   exact hg.comp (hasFiniteFPowerSeriesOnBall_kernelPerturbMap φ hφ).toHasFPowerSeriesOnBall
     hr_pos le_top fun _ hr' ↦ tsum_kernelPerturbSeries_lt_one φ hφ hδ₀ hδ hr'
 
-/-- Multiplication by the unperturbed kernel `z ↦ cauchyFueterKernel (φ z) q₀` as a continuous
-linear map {lean}`C(K, ℝ) →L[ℝ] C(K, ℍ)`. -/
+/-- Multiplication by the unperturbed kernel {lean}`fun z ↦ cauchyFueterKernel (φ z) q₀` as a
+continuous linear map {lean}`C(K, ℝ) →L[ℝ] C(K, ℍ)`. -/
 private noncomputable def kernelZeroNumerCLM (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     C(K, ℝ) →L[ℝ] C(K, ℍ) :=
   let w₀ : C(K, ℍ) := ⟨fun z ↦ (‖φ z - q₀‖ ^ 4)⁻¹ • star (φ z - q₀),
@@ -367,7 +380,9 @@ private theorem kernelZeroNumerCLM_apply (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : �
     (a : C(K, ℝ)) (z : K) :
     kernelZeroNumerCLM φ hφ a z = a z • ((‖φ z - q₀‖ ^ 4)⁻¹ • star (φ z - q₀)) := rfl
 
-/-- Linear-in-$`h` numerator operator `a ↦ (h ↦ (z ↦ -(a z * (‖φ z - q₀‖⁴)⁻¹) • star h))`. -/
+/-- Linear-in-$`h` numerator operator
+$`a \mapsto (h \mapsto (z \mapsto -(a(z) \cdot (\|\varphi(z) - q_0\|^4)^{-1}) \cdot \operatorname{star}(h)))`.
+-/
 private noncomputable def kernelDispNumerCLM (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     C(K, ℝ) →L[ℝ] ℍ →L[ℝ] C(K, ℍ) :=
   let d4 := invNormSubPowFourMap φ hφ
@@ -399,9 +414,10 @@ private theorem kernelDispNumerCLM_apply (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : �
     kernelDispNumerCLM φ hφ a h z = -((a z * (‖φ z - q₀‖ ^ 4)⁻¹) • star h) := by
   simp [kernelDispNumerCLM, invNormSubPowFourMap, neg_smul]
 
-/-- The formal multilinear series in $`C(K, \mathbb{H})` of `q ↦ cauchyFueterKernel (φ ·) q`
-centered at a point {lean}`q₀` avoided by {lean}`φ`. It depends only on $`(\varphi, q_0)` and not on
-any distance bound $`\delta`. -/
+/-- The formal multilinear series in $`C(K, \mathbb{H})` of
+$`q \mapsto \operatorname{cauchyFueterKernel}(\varphi(\cdot), q)` centered at a point {lean}`q₀`
+avoided by {lean}`φ`. It depends only on $`(\varphi, q_0)` and not on any distance bound $`\delta`.
+-/
 noncomputable def cauchyFueterKernelSeries (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) :
     FormalMultilinearSeries ℝ ℍ C(K, ℍ) :=
   (kernelZeroNumerCLM φ hφ).compFormalMultilinearSeries (kernelScalarFactorSeries φ hφ) +
@@ -411,8 +427,8 @@ noncomputable def cauchyFueterKernelSeries (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : 
 /-- Quantitative uniform power-series expansion of {name}`cauchyFueterKernel` along a compact
 boundary map $`\varphi : C(K, \mathbb{H})`: if $`\|\varphi z - q_0\| \ge \delta > 0` for all
 $`z : K`, then {lean}`cauchyFueterKernelSeries φ hφ` represents
-`q ↦ ContinuousMap.mkD (fun z ↦ cauchyFueterKernel (φ z) q) 0` on the entire open ball of radius
-$`(\sqrt{2} - 1) \delta` around {lean}`q₀`. -/
+{lean}`fun q ↦ ContinuousMap.mkD (fun z ↦ cauchyFueterKernel (φ z) q) 0` on the entire open ball of
+radius $`(\sqrt{2} - 1) \delta` around {lean}`q₀`. -/
 theorem hasFPowerSeriesOnBall_cauchyFueterKernel_mkD (φ : C(K, ℍ)) {q₀ : ℍ}
     (hφ : ∀ z, φ z ≠ q₀) {δ : ℝ} (hδ₀ : 0 < δ) (hδ : ∀ z, δ ≤ ‖φ z - q₀‖) :
     HasFPowerSeriesOnBall
@@ -453,7 +469,7 @@ theorem hasFPowerSeriesOnBall_cauchyFueterKernel_mkD (φ : C(K, ℍ)) {q₀ : �
 
 omit [CompactSpace K] in
 /-- On every ball $`\|q - q_0\| < (\sqrt{2} - 1) \delta` with $`\|\varphi z - q_0\| \ge \delta > 0`,
-`z ↦ cauchyFueterKernel (φ z) q` is continuous on {lean}`K`. -/
+{lean}`fun z ↦ cauchyFueterKernel (φ z) q` is continuous on {lean}`K`. -/
 private theorem continuous_cauchyFueterKernel_of_mem_eball (φ : C(K, ℍ)) {q₀ q : ℍ}
     {δ : ℝ} (hδ₀ : 0 < δ) (hδ : ∀ z, δ ≤ ‖φ z - q₀‖)
     (hq : q ∈ eball q₀ (ENNReal.ofReal ((Real.sqrt 2 - 1) * δ))) :
@@ -476,7 +492,8 @@ private theorem continuous_cauchyFueterKernel_of_mem_eball (φ : C(K, ℍ)) {q�
     (φ.continuous.prodMk continuous_const) fun z ↦ hne z
   exact analyticOnNhd_cauchyFueterKernel_uncurry.continuousOn
 
-/-- Uniform $`C(K, \mathbb{H})` analyticity of `q ↦ cauchyFueterKernel (φ ·) q` at every point
+/-- Uniform $`C(K, \mathbb{H})` analyticity of
+$`q \mapsto \operatorname{cauchyFueterKernel}(\varphi(\cdot), q)` at every point
 {lean}`q₀ ∉ range φ`. -/
 theorem analyticAt_cauchyFueterKernel_mkD (φ : C(K, ℍ)) {q₀ : ℍ} (hq₀ : q₀ ∉ range φ) :
     AnalyticAt ℝ (fun q ↦ ContinuousMap.mkD (fun z ↦ cauchyFueterKernel (φ z) q) 0) q₀ := by
@@ -494,7 +511,7 @@ variable {K : Type*} [TopologicalSpace K] [CompactSpace K]
   [MeasurableSpace K] [OpensMeasurableSpace K] {μ : Measure K}
 
 /-- Quantitative power-series expansion on $`\operatorname{eball}(q_0, (\sqrt{2} - 1)(\delta))` of a
-left Cauchy–Fueter boundary integral `q ↦ ∫ z, cauchyFueterKernel (φ z) q * g z ∂μ`. -/
+left Cauchy–Fueter boundary integral {lean}`fun q ↦ ∫ z, cauchyFueterKernel (φ z) q * g z ∂μ`. -/
 theorem hasFPowerSeriesOnBall_integral_cauchyFueterKernel_mul
     (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) {δ : ℝ} (hδ₀ : 0 < δ)
     (hδ : ∀ z, δ ≤ ‖φ z - q₀‖) {g : K → ℍ} (hg : Integrable g μ) :
@@ -508,7 +525,7 @@ theorem hasFPowerSeriesOnBall_integral_cauchyFueterKernel_mul
   simp_rw [ContinuousMap.mkD_apply_of_continuous hcont]
 
 /-- Quantitative power-series expansion on $`\operatorname{eball}(q_0, (\sqrt{2} - 1)(\delta))` of a
-right Cauchy–Fueter boundary integral `q ↦ ∫ z, g z * cauchyFueterKernel (φ z) q ∂μ`. -/
+right Cauchy–Fueter boundary integral {lean}`fun q ↦ ∫ z, g z * cauchyFueterKernel (φ z) q ∂μ`. -/
 theorem hasFPowerSeriesOnBall_integral_mul_cauchyFueterKernel
     (φ : C(K, ℍ)) {q₀ : ℍ} (hφ : ∀ z, φ z ≠ q₀) {δ : ℝ} (hδ₀ : 0 < δ)
     (hδ : ∀ z, δ ≤ ‖φ z - q₀‖) {g : K → ℍ} (hg : Integrable g μ) :
@@ -575,7 +592,7 @@ variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSp
   {μ : Measure X} {S : Set X} {ψ : X → ℍ} {q₀ : ℍ} {δ : ℝ} {g : X → ℍ}
 
 /-- Power-series expansion on $`\operatorname{eball}(q_0, (\sqrt{2} - 1)(\delta))` of a left
-Cauchy–Fueter potential `q ↦ ∫ x in S, cauchyFueterKernel (ψ x) q * g x ∂μ` over a compact
+Cauchy–Fueter potential {lean}`fun q ↦ ∫ x in S, cauchyFueterKernel (ψ x) q * g x ∂μ` over a compact
 measurable set {lean}`S` on which {lean}`ψ` is continuous and stays at distance at least
 $`\delta > 0` from {lean}`q₀`. -/
 theorem exists_hasFPowerSeriesOnBall_setIntegral_cauchyFueterKernel_mul (hS : IsCompact S)
@@ -593,7 +610,7 @@ theorem exists_hasFPowerSeriesOnBall_setIntegral_cauchyFueterKernel_mul (hS : Is
       integral_subtype_comap hSm fun x ↦ cauchyFueterKernel (ψ x) q * g x⟩
 
 /-- Power-series expansion on $`\operatorname{eball}(q_0, (\sqrt{2} - 1)(\delta))` of a right
-Cauchy–Fueter potential `q ↦ ∫ x in S, g x * cauchyFueterKernel (ψ x) q ∂μ` over a compact
+Cauchy–Fueter potential {lean}`fun q ↦ ∫ x in S, g x * cauchyFueterKernel (ψ x) q ∂μ` over a compact
 measurable set {lean}`S` on which {lean}`ψ` is continuous and stays at distance at least
 $`\delta > 0` from {lean}`q₀`. -/
 theorem exists_hasFPowerSeriesOnBall_setIntegral_mul_cauchyFueterKernel (hS : IsCompact S)
@@ -726,7 +743,7 @@ section BoxBoundaryPotentials
 
 open TauCeti.Quaternion
 
-/-- The compact parameter domain of the oriented face `(i, side)` of the coordinate box
+/-- The compact parameter domain of the oriented face $`(i, \mathrm{side})` of the coordinate box
 {lean}`Icc a b`. -/
 private abbrev BoxFaceDomain (a b : Fin 4 → ℝ) (p : Fin 4 × Bool) : Type :=
   ↥(Icc (a ∘ p.1.succAbove) (b ∘ p.1.succAbove))

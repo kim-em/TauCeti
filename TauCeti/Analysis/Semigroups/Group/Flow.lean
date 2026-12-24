@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Dynamics.Flow
 public import TauCeti.Analysis.Semigroups.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear flows from strongly continuous groups
 
 A strongly continuous one-parameter group of bounded linear operators acts continuously on its
-underlying normed space, and hence determines a `Flow`. This file supplies that bridge between the
-operator-valued semigroup API and the point-valued dynamical API.
+underlying normed space, and hence determines a {name}`Flow`. This file supplies that bridge between
+the operator-valued semigroup API and the point-valued dynamical API.
 
 The construction forgets only linear structure: its time maps are the operators of the group.
 Consequently it commutes with time reversal, and its orbits are definitionally the group orbits.
 
 ## Main declarations
 
-* `TauCeti.Semigroups.StronglyContinuousGroup.toFlow`: the flow underlying a strongly continuous
-  group.
-* `TauCeti.Semigroups.StronglyContinuousGroup.toFlow_reflect`: time reversal commutes with passage
-  to the underlying flow.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.toFlow`: the flow underlying a strongly
+  continuous group.
+* {forward}`TauCeti.Semigroups.StronglyContinuousGroup.toFlow_reflect`: time reversal commutes with
+  passage to the underlying flow.
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace StronglyContinuousGroup
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
-/-- The continuous flow on `X` underlying a strongly continuous one-parameter group of bounded
+/-- The continuous flow on {lean}`X` underlying a strongly continuous one-parameter group of bounded
 linear operators. -/
 def toFlow (U : StronglyContinuousGroup X) : _root_.Flow ℝ X where
   toFun t x := U t x

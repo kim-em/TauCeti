@@ -8,29 +8,33 @@ module
 public import TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic
 public import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact Sobolev embeddings of `H^s(ℝⁿ)` into `C^k` with a fixed compact support
+# Compact Sobolev embeddings of $`H^s(\mathbb{R}^n)` into $`C^k` with a fixed compact support
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` and `F` a
-finite-dimensional complex Hilbert space. For a Schwartz function `φ` with topological support in a
-compact set `K` and `s > k + n / 2`, the bounded operator `u ↦ φ u` from the Bessel-potential space
-`H^s(E, F)` to Mathlib's space `𝓓^{k}_{K}(E, F)` of `C^k` functions vanishing outside `K`
-(`BesselPotentialSpace.smulLeftContDiffMapSupportedIn`) is compact
-(`BesselPotentialSpace.isCompactOperator_smulLeftContDiffMapSupportedIn`). So a bounded set of
-elements of `H^s` supported in a fixed compact set, on a neighbourhood of which `φ = 1`, has
-relatively compact image in `C^k`: every bounded sequence has a subsequence whose derivatives of
-order at most `k` converge uniformly.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` and $`F` a
+finite-dimensional complex Hilbert space. For a Schwartz function $`\varphi` with topological
+support in a compact set $`K` and $`s > k + n / 2`, the bounded operator $`u \mapsto \varphi u` from
+the Bessel-potential space $`H^s(E, F)` to Mathlib's space $`\mathcal{D}^k_K(E, F)` of $`C^k`
+functions vanishing outside $`K` ({name}`BesselPotentialSpace.smulLeftContDiffMapSupportedIn`) is
+compact ({forward}`BesselPotentialSpace.isCompactOperator_smulLeftContDiffMapSupportedIn`). So a
+bounded set of elements of $`H^s` supported in a fixed compact set, on a neighbourhood of which
+$`\varphi = 1`, has relatively compact image in $`C^k`: every bounded sequence has a subsequence
+whose derivatives of order at most $`k` converge uniformly.
 
-The compactness is Rellich's theorem composed with the continuous embedding. Choose an order `r`
-with `k + n / 2 < r < s` and a compactly supported Schwartz function `ψ` equal to `1` near the
-support of `φ`. Then `φ u = φ (ψ u)`, so the operator factors as `u ↦ ψ u`, which is compact from
-`H^s` to `H^r` (`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`), followed by
-the bounded operator `v ↦ φ v` from `H^r` to `𝓓^{k}_{K}(E, F)`.
+The compactness is Rellich's theorem composed with the continuous embedding. Choose an order $`r`
+with $`k + n / 2 < r < s` and a compactly supported Schwartz function $`\psi` equal to $`1` near the
+support of $`\varphi`. Then $`\varphi u = \varphi (\psi u)`, so the operator factors as
+$`u \mapsto \psi u`, which is compact from $`H^s` to $`H^r`
+({name}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`), followed by the bounded
+operator $`v \mapsto \varphi v` from $`H^r` to $`\mathcal{D}^k_K(E, F)`.
 
 ## References
 
-* G. B. Folland, *Introduction to Partial Differential Equations*, 2nd ed., Princeton University
+* G. B. Folland, _Introduction to Partial Differential Equations_, 2nd ed., Princeton University
   Press, 1995, Chapter 6 (Rellich's theorem for a common compact support).
 -/
 
@@ -49,12 +53,13 @@ namespace BesselPotentialSpace
 
 variable {s : ℝ} {k : ℕ} {φ : 𝓢(E, ℂ)} {K : Compacts E}
 
-/-- **Compactness of the Sobolev embedding into `C^k` with a fixed compact support.** For a
-finite-dimensional fibre `F`, a Schwartz function `φ` with topological support in a compact set `K`
-and `s > k + dim E / 2`, the operator `u ↦ φ u` from `H^s(E, F)` to `𝓓^{k}_{K}(E, F)` is compact.
-In particular a bounded subset of `H^s` on which multiplication by `φ` is the identity, for
-instance one of elements supported in a compact set on a neighbourhood of which `φ = 1`, has
-relatively compact image in `𝓓^{k}_{K}(E, F)`. -/
+/-- *Compactness of the Sobolev embedding into $`C^k` with a fixed compact support.* For a
+finite-dimensional fibre {lean}`F`, a Schwartz function {lean}`φ` with topological support in a
+compact set {lean}`K` and $`s > k + \dim E / 2`, the operator $`u \mapsto \varphi u` from
+$`H^s(E, F)` to $`\mathcal{D}^k_K(E, F)` is compact. In particular a bounded subset of $`H^s` on
+which multiplication by {lean}`φ` is the identity, for instance one of elements supported in a
+compact set on a neighbourhood of which $`\varphi = 1`, has relatively compact image in
+$`\mathcal{D}^k_K(E, F)`. -/
 theorem isCompactOperator_smulLeftContDiffMapSupportedIn [FiniteDimensional ℂ F]
     (hk : finrank ℝ E + 2 * k < 2 * s) (hφ : tsupport φ ⊆ K) :
     IsCompactOperator (smulLeftContDiffMapSupportedIn F hk hφ) := by

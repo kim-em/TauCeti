@@ -8,17 +8,24 @@ module
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly continuous semigroups
 
 This file contains the foundational C₀-semigroup structures, the nonnegative-time API
-(`map_zero`, `map_add`, `continuousAt_zero`, and their pointwise/tendsto forms),
-the `realOperator` real-time extension and its rebasing law `realOperator_apply_eq_sub_apply`,
+({name}`map_zero`, {name}`map_add`,
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.continuousAt_zero)}`continuousAt_zero`,
+and their pointwise/tendsto forms), the
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator)}`realOperator`
+real-time extension and its rebasing law
+{forward (full := TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_apply_eq_sub_apply)}`realOperator_apply_eq_sub_apply`,
 operator-norm local boundedness, and strong continuity within the nonnegative half-line.
 
-## References
-Ported and adapted (Apache 2.0) from `mrdouglasny/hille-yosida`; references include
+## References Ported and adapted (Apache 2.0) from
+[mrdouglasny/hille-yosida](https://github.com/mrdouglasny/hille-yosida); references include
 Engel--Nagel, Linares, Pazy, Hille, and Yosida.
 -/
 
@@ -34,18 +41,18 @@ namespace TauCeti.Semigroups
 
 variable (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A strongly continuous one-parameter semigroup (C₀-semigroup) on a normed space `X`.
+/-- A strongly continuous one-parameter semigroup (C₀-semigroup) on a normed space {lean}`X`.
 
-The semigroup is indexed by nonnegative real time. The axioms are `S 0 = Id`,
-`S (s + t) = S s ∘ S t`, and strong continuity at `0`. Note that the C₀-semigroup theory
+The semigroup is indexed by nonnegative real time. The axioms are $`S(0) = \operatorname{Id}`,
+$`S (s + t) = S s \circ S t`, and strong continuity at $`0`. Note that the C₀-semigroup theory
 proper (uniform boundedness, continuity of orbits at positive times) additionally
-needs `X` complete. -/
+needs {lean}`X` complete. -/
 structure StronglyContinuousSemigroup where
-  /-- The semigroup operator at time `t : ℝ≥0`. -/
+  /-- The semigroup operator at time $`t : \mathbb{R}\ge0`. -/
   toFun : ℝ≥0 → X →L[ℝ] X
-  /-- `S 0 = Id`. -/
+  /-- $`S(0) = \operatorname{Id}`. -/
   map_zero' : toFun 0 = ContinuousLinearMap.id ℝ X
-  /-- `S (s + t) = S s ∘ S t`. -/
+  /-- $`S (s + t) = S s \circ S t`. -/
   map_add' : ∀ s t : ℝ≥0, toFun (s + t) = (toFun s).comp (toFun t)
   /-- Strong continuity at 0. -/
   continuousAt_zero' : ∀ x : X, ContinuousAt (fun t : ℝ≥0 => toFun t x) 0
@@ -70,7 +77,7 @@ theorem map_zero (S : StronglyContinuousSemigroup X) :
     S 0 = ContinuousLinearMap.id ℝ X :=
   S.map_zero'
 
-/-- Pointwise form of `StronglyContinuousSemigroup.map_zero`. -/
+/-- Pointwise form of {name}`StronglyContinuousSemigroup.map_zero`. -/
 theorem map_zero_apply (S : StronglyContinuousSemigroup X) (x : X) :
     S 0 x = x := by
   rw [S.map_zero]
@@ -82,10 +89,11 @@ theorem map_add (S : StronglyContinuousSemigroup X) (s t : ℝ≥0) :
     S (s + t) = (S s).comp (S t) :=
   S.map_add' s t
 
-/-- **The operator at a natural multiple of a time is a power.** `S (k • t) = (S t) ^ k`.
+/-- *The operator at a natural multiple of a time is a power.* {lean}`S (k • t) = (S t) ^ k`.
 
-Not a `simp` lemma: `nsmul_eq_mul` rewrites the left-hand side to `S (↑k * t)`, so tagging this
-would put it out of simp normal form (`simpNF`). -/
+Not a {tactic}`simp` lemma: {name}`nsmul_eq_mul` rewrites the left-hand side to {lean}`S (↑k * t)`,
+so tagging this would put it out of simp normal form (the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter). -/
 theorem map_nsmul (S : StronglyContinuousSemigroup X) (t : ℝ≥0) (k : ℕ) :
     S (k • t) = (S t) ^ k := by
   induction k with
@@ -93,17 +101,17 @@ theorem map_nsmul (S : StronglyContinuousSemigroup X) (t : ℝ≥0) (k : ℕ) :
   | succ k ih =>
     rw [succ_nsmul', S.map_add, ih, pow_succ', ContinuousLinearMap.mul_def]
 
-/-- **The power identity in simp normal form.** `S (↑k * t) = (S t) ^ k`.
+/-- *The power identity in simp normal form.* {lean}`S (↑k * t) = (S t) ^ k`.
 
-This is `map_nsmul` with the left-hand side normalised: `nsmul_eq_mul` rewrites `k • t` to
-`↑k * t`, so this spelling is the one `simp` can reach. -/
+This is {name}`map_nsmul` with the left-hand side normalised: {name}`nsmul_eq_mul` rewrites
+$`k \cdot t` to {lean}`↑k * t`, so this spelling is the one {tactic}`simp` can reach. -/
 @[simp]
 theorem map_natCast_mul (S : StronglyContinuousSemigroup X) (t : ℝ≥0) (k : ℕ) :
     S ((k : ℝ≥0) * t) = (S t) ^ k := by
   simpa [nsmul_eq_mul] using S.map_nsmul t k
 
-/-- **The multi-step operator-norm bound.** If `‖S t‖ ≤ M`, then `‖S (k • t)‖ ≤ M ^ k` at every
-natural multiple of `t`. -/
+/-- *The multi-step operator-norm bound.* If {lean}`‖S t‖ ≤ M`, then {lean}`‖S (k • t)‖ ≤ M ^ k` at
+every natural multiple of {lean}`t`. -/
 theorem norm_map_nsmul_le_pow (S : StronglyContinuousSemigroup X) (t : ℝ≥0) {M : ℝ}
     (hMt : ‖S t‖ ≤ M) (k : ℕ) : ‖S (k • t)‖ ≤ M ^ k := by
   rw [S.map_nsmul]
@@ -111,13 +119,13 @@ theorem norm_map_nsmul_le_pow (S : StronglyContinuousSemigroup X) (t : ℝ≥0) 
   · simpa [ContinuousLinearMap.one_def] using ContinuousLinearMap.norm_id_le
   · exact (norm_pow_le' _ hk).trans (pow_le_pow_left₀ (norm_nonneg _) hMt k)
 
-/-- Pointwise form of `StronglyContinuousSemigroup.map_add`. -/
+/-- Pointwise form of {name}`StronglyContinuousSemigroup.map_add`. -/
 theorem map_add_apply (S : StronglyContinuousSemigroup X) (s t : ℝ≥0) (x : X) :
     S (s + t) x = S s (S t x) := by
   rw [S.map_add]
   rfl
 
-/-- **The increment of a semigroup over `[a, b]` factors through its value at `a`.** -/
+/-- *The increment of a semigroup over $`[a, b]` factors through its value at {lean}`a`.* -/
 theorem sub_eq_comp_sub_one_of_le (S : StronglyContinuousSemigroup X) {a b : ℝ≥0} (hab : a ≤ b) :
     S b - S a = (S a).comp (S (b - a) - 1) := by
   have hmap := S.map_add a (b - a)
@@ -136,42 +144,46 @@ theorem continuousAt_zero (S : StronglyContinuousSemigroup X) (x : X) :
     ContinuousAt (fun t : ℝ≥0 => S t x) 0 :=
   S.continuousAt_zero' x
 
-/-- Tendsto form of `StronglyContinuousSemigroup.continuousAt_zero`. -/
+/-- Tendsto form of {name}`StronglyContinuousSemigroup.continuousAt_zero`. -/
 theorem continuousAt_zero_tendsto (S : StronglyContinuousSemigroup X) (x : X) :
     Filter.Tendsto (fun t : ℝ≥0 => S t x) (nhds 0) (nhds x) := by
   simpa using (S.continuousAt_zero x).tendsto
 
-/-- The semigroup as a function of real time, extended by `id` for `t < 0`. -/
+/-- The semigroup as a function of real time, extended by {name}`id` for $`t < 0`. -/
 noncomputable def realOperator (S : StronglyContinuousSemigroup X) (t : ℝ) : X →L[ℝ] X :=
   S t.toNNReal
 
-/-- The real-time operator is the native semigroup operator at the nonnegative part of `t`.
+/-- The real-time operator is the native semigroup operator at the nonnegative part of {lean}`t`.
 
-This is not a `simp` lemma: the simp normal form keeps `realOperator` folded, so that the more
-specific lemmas `realOperator_coe`, `realOperator_zero` and `realOperator_derivWithin_zero` fire. -/
+This is not a {tactic}`simp` lemma: the simp normal form keeps {name}`realOperator` folded, so that
+the more specific lemmas {forward}`realOperator_coe`, {forward}`realOperator_zero` and
+{name (scope := "TauCeti.Analysis.Semigroups.Generator.OrbitDerivative")}`TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator_derivWithin_zero`
+fire. -/
 theorem realOperator_def (S : StronglyContinuousSemigroup X) (t : ℝ) :
     S.realOperator t = S t.toNNReal :=
   (rfl)
 
-/-- At a nonnegative real time `t : ℝ≥0`, the real-time operator is the native operator. -/
+/-- At a nonnegative real time $`t : \mathbb{R}\ge0`, the real-time operator is the native operator.
+-/
 @[simp]
 lemma realOperator_coe (S : StronglyContinuousSemigroup X) (t : ℝ≥0) :
     S.realOperator t = S t := by
   rw [realOperator, Real.toNNReal_coe]
 
-/-- The real-time operator at zero is the identity: `S.realOperator 0 = id`. -/
+/-- The real-time operator at zero is the identity:
+{lean}`S.realOperator 0 = ContinuousLinearMap.id ℝ X`. -/
 @[simp]
 theorem realOperator_zero (S : StronglyContinuousSemigroup X) :
     S.realOperator 0 = ContinuousLinearMap.id ℝ X := by
   rw [realOperator, Real.toNNReal_zero, S.map_zero]
 
-/-- At a nonpositive real time the real-time operator is the identity: `realOperator` extends the
-semigroup to `ℝ` by `id` for `t ≤ 0`. -/
+/-- At a nonpositive real time the real-time operator is the identity: {name}`realOperator` extends
+the semigroup to $`\mathbb{R}` by {name}`id` for $`t \le 0`. -/
 theorem realOperator_of_nonpos (S : StronglyContinuousSemigroup X) {t : ℝ} (ht : t ≤ 0) :
     S.realOperator t = ContinuousLinearMap.id ℝ X := by
   rw [realOperator, Real.toNNReal_of_nonpos ht, S.map_zero]
 
-/-- The real-time operator at `t` is the one at the nonnegative part `max t 0`. -/
+/-- The real-time operator at {lean}`t` is the one at the nonnegative part {lean}`max t 0`. -/
 @[simp]
 theorem realOperator_max_zero (S : StronglyContinuousSemigroup X) (t : ℝ) :
     S.realOperator (max t 0) = S.realOperator t := by
@@ -201,16 +213,18 @@ theorem realOperator_apply_eq_sub_apply (S : StronglyContinuousSemigroup X)
   rw [← S.realOperator_add_apply (t - s) s (sub_nonneg.mpr ht) hs, sub_add_cancel]
 
 /-- Submultiplicativity of the real-time operator norm at nonnegative times: the semigroup law
-`S.realOperator (s + t) = S.realOperator s ∘ S.realOperator t` bounds the norm of the composite
-by the product of the norms. -/
+{lean}`S.realOperator (s + t) = S.realOperator s ∘ S.realOperator t` bounds the norm of the
+composite by the product of the norms. -/
 theorem norm_realOperator_add_le (S : StronglyContinuousSemigroup X) (s t : ℝ)
     (hs : 0 ≤ s) (ht : 0 ≤ t) :
     ‖S.realOperator (s + t)‖ ≤ ‖S.realOperator s‖ * ‖S.realOperator t‖ := by
   rw [realOperator, realOperator, realOperator, Real.toNNReal_add hs ht]
   exact S.norm_map_add_le s.toNNReal t.toNNReal
 
-/-- Strong continuity at zero of the real-time orbit `t ↦ S.realOperator t x`. As the orbit is
-constant for `t ≤ 0`, this is continuity at `0` in `ℝ`, not merely along `0 ≤ t`. -/
+/-- Strong continuity at zero of the real-time orbit {lean}`fun t ↦ S.realOperator t x`. As the
+orbit is constant for $`t \le 0`, this is continuity at $`0` in $`\mathbb{R}`, not merely along
+$`0 \le t`.
+-/
 theorem realOperator_continuousAt_zero (S : StronglyContinuousSemigroup X) (x : X) :
     ContinuousAt (fun t => S.realOperator t x) 0 := by
   simp only [realOperator_def]
@@ -220,10 +234,10 @@ end StronglyContinuousSemigroup
 
 variable (X)
 
-/-- A contraction semigroup: `‖S(t)‖ ≤ 1` for all `t ≥ 0`
-([EN] Def. I.5.6, [Linares] Def. 3). Has the growth estimate `M = 1`, `ω = 0`. -/
+/-- A contraction semigroup: $`\|S(t)\| \le 1` for all $`t \ge 0`
+(\[EN\] Def. I.5.6, \[Linares\] Def. 3). Has the growth estimate $`M = 1`, $`\omega = 0`. -/
 structure ContractionSemigroup extends StronglyContinuousSemigroup X where
-  /-- `‖S(t)‖ ≤ 1` for all `t : ℝ≥0`. -/
+  /-- $`\|S(t)\| \le 1` for all $`t : \mathbb{R}\ge0`. -/
   contracting : ∀ t : ℝ≥0, ‖toFun t‖ ≤ 1
 
 variable {X}
@@ -251,9 +265,10 @@ theorem toStronglyContinuousSemigroup_apply (S : ContractionSemigroup X) (t : �
     S.toStronglyContinuousSemigroup t = S t :=
   rfl
 
-/-- A contraction semigroup's real-time orbit evaluates at the nonnegative part of the time.
-This is an explicit rewrite: keeping `realOperator` folded in simp allows orbit derivative
-lemmas to match. -/
+/-- A contraction semigroup's real-time orbit evaluates at the nonnegative part of the time. This is
+an explicit rewrite: keeping
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.realOperator)}`realOperator` folded in
+simp allows orbit derivative lemmas to match. -/
 theorem toStronglyContinuousSemigroup_realOperator_apply (S : ContractionSemigroup X)
     (t : ℝ) (x : X) : S.toStronglyContinuousSemigroup.realOperator t x = S t.toNNReal x := by
   rw [StronglyContinuousSemigroup.realOperator_def, toStronglyContinuousSemigroup_apply]
@@ -269,15 +284,15 @@ theorem ContractionSemigroup.contracting_real (S : ContractionSemigroup X) (t : 
   rw [StronglyContinuousSemigroup.realOperator_def]
   exact S.contracting t.toNNReal
 
-/-- `S(t) x` at `t = 0` equals `x`, pointwise version. -/
+/-- $`S(t)\,x` at $`t = 0` equals {lean}`x`, pointwise version. -/
 theorem StronglyContinuousSemigroup.realOperator_zero_apply
     (S : StronglyContinuousSemigroup X) (x : X) :
     S.realOperator 0 x = x := by
   rw [S.realOperator_zero, ContinuousLinearMap.id_apply]
 
-/-- A pointwise orbit bound `‖S.realOperator t x‖ ≤ B` valid on the initial interval `[0, δ)`
-propagates, via the semigroup law, to the geometric bound `(max ‖S.realOperator δ‖ 1) ^ k * B`
-on `[0, (k + 1) * δ)`. -/
+/-- A pointwise orbit bound {lean}`‖S.realOperator t x‖ ≤ B` valid on the initial interval
+$`[0, \delta)` propagates, via the semigroup law, to the geometric bound
+{lean}`(max ‖S.realOperator δ‖ 1) ^ k * B` on $`[0, (k + 1) \cdot \delta)`. -/
 private theorem StronglyContinuousSemigroup.norm_realOperator_apply_le_pow_mul_of_near_zero
     (S : StronglyContinuousSemigroup X) (x : X) {δ B : ℝ} (hδ_pos : 0 < δ)
     (h_near : ∀ t : ℝ, 0 ≤ t → t < δ → ‖S.realOperator t x‖ ≤ B) :
@@ -317,7 +332,7 @@ private theorem StronglyContinuousSemigroup.norm_realOperator_apply_le_pow_mul_o
               (by positivity) (by positivity)
         _ = L ^ (k + 1) * B := by ring
 
-/-- Pointwise boundedness on `[0, 1]`, the hypothesis needed for Banach-Steinhaus. -/
+/-- Pointwise boundedness on $`[0, 1]`, the hypothesis needed for Banach-Steinhaus. -/
 private theorem StronglyContinuousSemigroup.exists_norm_realOperator_apply_le_on_unitInterval
     (S : StronglyContinuousSemigroup X) :
     ∀ x : X, ∃ C, ∀ (i : Set.Icc (0 : ℝ) 1),
@@ -342,8 +357,8 @@ private theorem StronglyContinuousSemigroup.exists_norm_realOperator_apply_le_on
   rintro ⟨t, ht0, ht1⟩
   exact S.norm_realOperator_apply_le_pow_mul_of_near_zero x hδ_pos h_near N t ht0 (by linarith)
 
-/-- Right continuity of the real-time orbit at a nonnegative time `t₀` follows by applying
-strong continuity at zero to the orbit of `S t₀ x`. -/
+/-- Right continuity of the real-time orbit at a nonnegative time {lean}`t₀` follows by applying
+strong continuity at zero to the orbit of $`S t_0 x`. -/
 private theorem StronglyContinuousSemigroup.realOperator_continuousWithinAt_Ici
     (S : StronglyContinuousSemigroup X) (x : X) {t₀ : ℝ} (ht₀ : 0 ≤ t₀) :
     ContinuousWithinAt (fun t => S.realOperator t x) (Set.Ici t₀) t₀ := by
@@ -354,8 +369,9 @@ private theorem StronglyContinuousSemigroup.realOperator_continuousWithinAt_Ici
   · rw [S.realOperator_apply_eq_sub_apply ht₀ ht x]
   · rw [sub_self, S.realOperator_zero_apply]
 
-/-- Left continuity of the real-time orbit at `t₀` within `[0, t₀]`, given a positive bound `C`
-on `‖S t‖` for `t ∈ [0, t₀]`: the semigroup law gives `S t x - S t₀ x = S t (x - S (t₀ - t) x)`. -/
+/-- Left continuity of the real-time orbit at {lean}`t₀` within $`[0, t_0]`, given a positive bound
+{lean}`C` on $`\|S t\|` for $`t \in [0, t_0]`: the semigroup law gives
+$`S t x - S t_0 x = S t (x - S (t_0 - t) x)`. -/
 private theorem StronglyContinuousSemigroup.realOperator_continuousWithinAt_Icc
     (S : StronglyContinuousSemigroup X) (x : X) {t₀ C : ℝ} (hC_pos : 0 < C)
     (hC_bound : ∀ t : ℝ, 0 ≤ t → t ≤ t₀ → ‖S.realOperator t‖ ≤ C) :
@@ -381,12 +397,13 @@ private theorem StronglyContinuousSemigroup.realOperator_continuousWithinAt_Icc
         rwa [Real.dist_0_eq_abs, abs_sub_comm, ← Real.dist_eq]
     _ = ε := mul_div_cancel₀ ε hC_pos.ne'
 
-/-- Strong continuity of the real-time orbit at every `t₀ : ℝ`, given a bound on `‖S t‖` for
-`t ∈ [0, t₀]`. This needs no completeness: in
-`StronglyContinuousSemigroup.continuous_realOperator_apply` the bound comes from the
+/-- Strong continuity of the real-time orbit at every $`t_0 : \mathbb{R}`, given a bound on
+$`\|S t\|` for $`t \in [0, t_0]`. This needs no completeness: in
+{forward}`StronglyContinuousSemigroup.continuous_realOperator_apply` the bound comes from the
 Banach--Steinhaus theorem, while a growth bound supplies it directly
-(`StronglyContinuousSemigroup.HasGrowthBound.continuous_realOperator_apply`). For `t₀ < 0` the
-orbit is locally constant, and for `t₀ = 0` this is strong continuity at `0`. -/
+({name (scope := "TauCeti.Analysis.Semigroups.GrowthBound")}`TauCeti.Semigroups.StronglyContinuousSemigroup.HasGrowthBound.continuous_realOperator_apply`).
+For $`t_0 < 0` the orbit is locally constant, and for $`t_0 = 0` this is strong continuity at $`0`.
+-/
 theorem StronglyContinuousSemigroup.realOperator_continuousAt_of_norm_le
     (S : StronglyContinuousSemigroup X) (x : X) {t₀ C : ℝ}
     (hC : ∀ t : ℝ, 0 ≤ t → t ≤ t₀ → ‖S.realOperator t‖ ≤ C) :
@@ -403,19 +420,19 @@ theorem StronglyContinuousSemigroup.realOperator_continuousAt_of_norm_le
 
 /-! ## Results requiring completeness
 
-When `X` is complete, pointwise boundedness on `[0, 1]` implies uniform operator-norm
-boundedness on `[0, 1]` via the Banach--Steinhaus theorem. From this, uniform boundedness on
+When $`X` is complete, pointwise boundedness on $`[0, 1]` implies uniform operator-norm
+boundedness on $`[0, 1]` via the Banach--Steinhaus theorem. From this, uniform boundedness on
 compact intervals and left-continuity (and thus full continuity) of orbits follow. -/
 
 section CompleteSpace
 
 variable [CompleteSpace X]
 
-/-- The operator norm of a C₀-semigroup is bounded on `[0, 1]`.
+/-- The operator norm of a C₀-semigroup is bounded on $`[0, 1]`.
 
-One direction of [EN] Prop. I.5.3: strong continuity implies uniform boundedness
+One direction of \[EN\] Prop. I.5.3: strong continuity implies uniform boundedness
 on compact intervals. This rests on the Banach--Steinhaus theorem and therefore
-requires `X` to be complete. -/
+requires {lean}`X` to be complete. -/
 theorem StronglyContinuousSemigroup.exists_norm_realOperator_le_on_unitInterval
     (S : StronglyContinuousSemigroup X) :
     ∃ (M : ℝ), 1 ≤ M ∧
@@ -424,7 +441,7 @@ theorem StronglyContinuousSemigroup.exists_norm_realOperator_le_on_unitInterval
   exact ⟨max C 1, le_max_right _ _, fun t ht0 ht1 =>
     (hC ⟨t, ht0, ht1⟩).trans (le_max_left _ _)⟩
 
-/-- The operator norm of a C₀-semigroup is bounded on `[0, n]` for any `n : ℕ`. -/
+/-- The operator norm of a C₀-semigroup is bounded on $`[0, n]` for any $`n : \mathbb{N}`. -/
 private theorem StronglyContinuousSemigroup.exists_norm_realOperator_le_of_le_natCast
     (S : StronglyContinuousSemigroup X) (n : ℕ) :
     ∃ (C : ℝ), 0 < C ∧
@@ -461,8 +478,8 @@ private theorem StronglyContinuousSemigroup.exists_norm_realOperator_le_of_le_na
             mul_le_mul (hMbound _ htk_nn htk_le) (hC_k_bound ↑k hk_nn le_rfl)
               (norm_nonneg _) (le_of_lt hM_pos)
 
-/-- The real-time orbit is continuous on all of `ℝ` ([EN] Prop. I.5.3, [Linares] Cor. 1); at
-negative times it is constant. -/
+/-- The real-time orbit is continuous on all of $`\mathbb{R}` (\[EN\] Prop. I.5.3, \[Linares\] Cor.
+1); at negative times it is constant. -/
 theorem StronglyContinuousSemigroup.continuous_realOperator_apply
     (S : StronglyContinuousSemigroup X) (x : X) :
     Continuous (fun t : ℝ => S.realOperator t x) := by
@@ -471,8 +488,8 @@ theorem StronglyContinuousSemigroup.continuous_realOperator_apply
   exact S.realOperator_continuousAt_of_norm_le x
     fun t ht htt₀ => hC t ht (htt₀.trans (Nat.le_ceil t₀))
 
-/-- Strong continuity at every `t₀` within the nonnegative half-line. For `t₀ < 0` the statement
-holds trivially, since `t₀` lies outside the closure of the half-line. -/
+/-- Strong continuity at every {lean}`t₀` within the nonnegative half-line. For $`t_0 < 0` the
+statement holds trivially, since {lean}`t₀` lies outside the closure of the half-line. -/
 theorem StronglyContinuousSemigroup.realOperator_continuousWithinAt
     (S : StronglyContinuousSemigroup X) (x : X) (t₀ : ℝ) :
     ContinuousWithinAt (fun t => S.realOperator t x) (Set.Ici 0) t₀ :=

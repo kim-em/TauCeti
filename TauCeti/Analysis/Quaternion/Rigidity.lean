@@ -12,29 +12,33 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Algebra.Quaternion.Basic
 import TauCeti.Topology.Algebra.Star.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of one-sided quaternionic quotient differentiation
 
-On a connected open subset of the real quaternions, the functions with a left quotient
-slope at every point are exactly `q ↦ a + q * b` (`TauCeti.leftQuotient_rigidity`), those with a
-right quotient slope at every point are exactly `q ↦ a + b * q` (`TauCeti.rightQuotient_rigidity`),
-and those with both are exactly `q ↦ a + r • q` with `r` real
-(`TauCeti.twoSidedQuotient_rigidity`). No continuity of the derivative is assumed.
+On a connected open subset of the real quaternions, the functions with a left quotient slope at
+every point are exactly $`q \mapsto a + q \cdot b` ({forward}`TauCeti.leftQuotient_rigidity`), those
+with a right quotient slope at every point are exactly $`q \mapsto a + b \cdot q`
+({forward}`TauCeti.rightQuotient_rigidity`), and those with both are exactly
+$`q \mapsto a + r \cdot q` with $`r` real ({forward}`TauCeti.twoSidedQuotient_rigidity`). No
+continuity of the derivative is assumed.
 
-For left slopes, the real derivative becomes complex-linear in `Quaternion.leftComplexCoords`. The
-several-variable complex analyticity theorem then supplies smoothness. Symmetry of the
-second derivative forces the slope to have zero derivative, so it is constant on each
-connected open component. Integrating the resulting constant derivative gives the affine form.
-The reflection `q ↦ star (f (star q))` exchanges right and left slopes, which carries the left
-classification to the right one. A left and a right slope at the same point agree and are real,
-which gives the two-sided classification.
+For left slopes, the real derivative becomes complex-linear in {name}`Quaternion.leftComplexCoords`.
+The several-variable complex analyticity theorem then supplies smoothness. Symmetry of the second
+derivative forces the slope to have zero derivative, so it is constant on each connected open
+component. Integrating the resulting constant derivative gives the affine form. The reflection
+$`q \mapsto \operatorname{star}(f(\operatorname{star}(q)))` exchanges right and left slopes, which
+carries the left classification to the right one. A left and a right slope at the same point agree
+and are real, which gives the two-sided classification.
 
 ## References
 
-* A. Sudbery, *Quaternionic analysis*, Math. Proc. Cambridge Philos. Soc. 85 (1979),
+* A. Sudbery, _Quaternionic analysis_, Math. Proc. Cambridge Philos. Soc. 85 (1979),
   199–225, Theorem 1, for the classification of one-sided quaternionic differentiation.
-* O. Dzagnidze, *On the differentiability of quaternion functions*, arXiv:1203.5619v1,
+* O. Dzagnidze, _On the differentiability of quaternion functions_, arXiv:1203.5619v1,
   §1, p. 2, for the ordered quotient convention and the affine classification.
 -/
 
@@ -47,15 +51,15 @@ namespace TauCeti
 
 variable {f : ℍ → ℍ} {s : Set ℍ}
 
-/-- A function agreeing on an open neighbourhood of `q` with `x ↦ a + x * b` has left slope `b`
-at `q`. -/
+/-- A function agreeing on an open neighbourhood of {lean}`q` with $`x \mapsto a + x \cdot b` has
+left slope {lean}`b` at {lean}`q`. -/
 theorem hasLeftQuotientFDerivAt_of_eqOn_add_mul {a b q : ℍ} (hs : IsOpen s) (hq : q ∈ s)
     (hab : ∀ x ∈ s, f x = a + x * b) : HasLeftQuotientFDerivAt f q b :=
   ((hasLeftQuotientFDerivAt_mul_const b q).const_add a).congr_of_eventuallyEq
     (eventually_of_mem (hs.mem_nhds hq) hab)
 
-/-- A function agreeing on an open neighbourhood of `q` with `x ↦ a + b * x` has right slope `b`
-at `q`. -/
+/-- A function agreeing on an open neighbourhood of {lean}`q` with $`x \mapsto a + b \cdot x` has
+right slope {lean}`b` at {lean}`q`. -/
 theorem hasRightQuotientFDerivAt_of_eqOn_add_mul {a b q : ℍ} (hs : IsOpen s) (hq : q ∈ s)
     (hab : ∀ x ∈ s, f x = a + b * x) : HasRightQuotientFDerivAt f q b :=
   ((hasRightQuotientFDerivAt_const_mul b q).const_add a).congr_of_eventuallyEq
@@ -116,7 +120,7 @@ theorem LeftQuotientDifferentiableOn.hasFDerivAt_slope (hf : LeftQuotientDiffere
     simp [hB h, hc]
   simpa only [hzero] using hbq
 
-/-- **Left quotient rigidity.** On a connected open set (including the empty set),
+/-- *Left quotient rigidity.* On a connected open set (including the empty set),
 pointwise existence of a left quotient slope is equivalent to a single left-affine formula.
 Only the function's values on the set are constrained. -/
 theorem leftQuotient_rigidity (hs : IsOpen s) (hc : IsPreconnected s) :
@@ -179,9 +183,9 @@ theorem RightQuotientDifferentiableOn.contDiffOn (hf : RightQuotientDifferentiab
     (hT.comp (starL' ℝ : ℍ ≃L[ℝ] ℍ).contDiff.contDiffOn fun x hx ↦ Set.star_mem_star.mpr hx)
   simpa [Function.comp_def] using hc
 
-/-- **Right quotient rigidity.** On a connected open set (including the empty set),
+/-- *Right quotient rigidity.* On a connected open set (including the empty set),
 pointwise existence of a right quotient slope is equivalent to a single right-affine formula
-`q ↦ a + b * q`. Only the function's values on the set are constrained. -/
+$`q \mapsto a + b \cdot q`. Only the function's values on the set are constrained. -/
 theorem rightQuotient_rigidity (hs : IsOpen s) (hc : IsPreconnected s) :
     RightQuotientDifferentiableOn f s ↔ ∃ a b : ℍ, ∀ q ∈ s, f q = a + b * q := by
   have hc' : IsPreconnected (star s) := by
@@ -212,8 +216,8 @@ theorem RightQuotientDifferentiableOn.existsUnique_affine
     simpa only [hdb] using (hcd q hq).symm.trans (hab q hq)
   · exact hdb
 
-/-- On an arbitrary open set, right quotient differentiability is equivalent to an affine
-formula `x ↦ a + b * x` on each connected component; different components may have different
+/-- On an arbitrary open set, right quotient differentiability is equivalent to an affine formula
+$`x \mapsto a + b \cdot x` on each connected component; different components may have different
 slopes. -/
 theorem rightQuotientDifferentiableOn_iff_affine_on_connectedComponentIn (hs : IsOpen s) :
     RightQuotientDifferentiableOn f s ↔
@@ -228,9 +232,9 @@ theorem rightQuotientDifferentiableOn_iff_affine_on_connectedComponentIn (hs : I
     exact (hasRightQuotientFDerivAt_of_eqOn_add_mul hs.connectedComponentIn
       (mem_connectedComponentIn hq) hab).rightQuotientDifferentiableAt
 
-/-- **Two-sided quotient rigidity.** On a connected open set (including the empty set), a
+/-- *Two-sided quotient rigidity.* On a connected open set (including the empty set), a
 function has both a left and a right quotient slope at every point exactly when it agrees there
-with `q ↦ a + r • q` for a quaternion `a` and a real `r`. -/
+with $`q \mapsto a + r \cdot q` for a quaternion $`a` and a real $`r`. -/
 theorem twoSidedQuotient_rigidity (hs : IsOpen s) (hc : IsPreconnected s) :
     LeftQuotientDifferentiableOn f s ∧ RightQuotientDifferentiableOn f s ↔
       ∃ (a : ℍ) (r : ℝ), ∀ q ∈ s, f q = a + r • q := by

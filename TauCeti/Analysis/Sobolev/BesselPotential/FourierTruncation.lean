@@ -12,59 +12,70 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import TauCeti.Analysis.Fourier.Postcomposition
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
 import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar Fourier multipliers and Fourier truncation on `Hˢ`
+# Scalar Fourier multipliers and Fourier truncation on $`H^s`
 
-Let `m ∈ L^∞(E)` be a bounded scalar symbol. The Fourier multiplier `T_m` on `L²`
-(`MeasureTheory.Lp.fourierMultiplierCLM`), transported through the isometries `u ↦ J^s u` of `Hˢ`
-and `Hʳ` onto `L²`, is a bounded operator `Hˢ → Hʳ`
-(`BesselPotentialSpace.fourierMultiplierLinftyCLM r s m`). It multiplies the weighted Fourier
-transform `⟨ξ⟩ ^ s û(ξ)` of `u ∈ Hˢ`, an `L²` function, by `m ξ`; so on the tempered
-distributions of `Hˢ` (not on arbitrary ones) it multiplies the function `û` by
-`m ξ ⟨ξ⟩ ^ (s - r)`. It commutes with every operator-valued Fourier multiplier, such as the Leray
-projection, and with the conjugation of the values when `m (-ξ) = conj (m ξ)`.
+Let $`m \in L^{\infty}(E)` be a bounded scalar symbol. The Fourier multiplier $`T_m` on $`L^2`
+({name}`MeasureTheory.Lp.fourierMultiplierCLM`), transported through the isometries
+$`u \mapsto J^s u` of $`H^s` and $`H^r` onto $`L^2`, is a bounded operator $`H^s \to H^r`
+({forward}`BesselPotentialSpace.fourierMultiplierLinftyCLM` applied to $`r`, $`s` and $`m`). It
+multiplies the weighted Fourier transform $`\langle\xi\rangle^{s} \hat{u}(\xi)` of $`u \in H^s`, an
+$`L^2` function, by $`m \xi`; so on the tempered distributions of $`H^s` (not on arbitrary ones) it
+multiplies the function {forward_lean}`û` by $`m \xi \langle\xi\rangle^{s - r}`. It commutes with
+every operator-valued Fourier multiplier, such as the Leray projection, and with the conjugation of
+the values when $`m(-\xi) = \operatorname{conj}(m(\xi))`.
 
-The **Fourier truncation** `P_N` to the frequencies `‖ξ‖ ≤ N` has the symbol
-`1_{‖ξ‖ ≤ N} ⟨ξ⟩ ^ (r - s)` on the weighted `L²` Fourier representatives, from `Hˢ` to `Hʳ`
-(`BesselPotentialSpace.truncationCLM N r s`). The truncations of all orders agree as
-distributions on the overlaps of their domains: elements of `Hˢ` and `Hᵗ` that are the same
-distribution have truncations that are the same distribution
-(`BesselPotentialSpace.toDistr_truncationCLM_eq_of_toDistr_eq`), so a band-limited element of `Hˢ`
-lies in every `Hʳ`, with `‖P_N u‖_{Hʳ} ≤ ⟨N⟩ ^ (r - s) ‖u‖_{Hˢ}` for `r ≥ s`
-(`BesselPotentialSpace.norm_truncationCLM_apply_le`). For `r ≤ s` the frequencies `‖ξ‖ > N` of
-`u ∈ Hˢ` have `Hʳ` norm at most `⟨N⟩ ^ (r - s) ‖u‖_{Hˢ}`
-(`BesselPotentialSpace.norm_inclusion_sub_truncationCLM_le`), the frequencies `‖ξ‖ > N` of nearby
-elements are close (`BesselPotentialSpace.norm_sub_truncationCLM_le`), and `P_N u → u` in `Hˢ`
-(`BesselPotentialSpace.tendsto_truncationCLM_self`). Above the Sobolev threshold the lift
-`P_N u ∈ Hʳ` of a band-limited `u` has the continuous representative of `u`
-(`BesselPotentialSpace.toZeroAtInfty_truncationCLM_of_eq`). On `Hˢ`, `P_N` is an orthogonal
-projection that commutes with the Leray projection and with conjugation.
+The *Fourier truncation* $`P_N` to the frequencies $`\|\xi\| \le N` has the symbol
+$`1_{\|\xi\| \le N} \langle\xi\rangle^{r - s}` on the weighted $`L^2` Fourier representatives, from
+$`H^s` to $`H^r` ({forward}`BesselPotentialSpace.truncationCLM` applied to $`N`, $`r` and $`s`).
+The truncations of all orders agree as distributions on the overlaps of their domains: elements
+of $`H^s` and $`H^t` that are the same distribution have truncations that are the same distribution
+({forward}`BesselPotentialSpace.toDistr_truncationCLM_eq_of_toDistr_eq`), so a band-limited element
+of $`H^s` lies in every $`H^r`, with $`\|P_N u\|_{H^r} \le \langle N\rangle^{r - s} \|u\|_{H^s}` for
+$`r \ge s` ({forward}`BesselPotentialSpace.norm_truncationCLM_apply_le`). For $`r \le s` the
+frequencies $`\|\xi\| > N` of $`u \in H^s` have $`H^r` norm at most
+$`\langle N\rangle^{r - s} \|u\|_{H^s}`
+({forward}`BesselPotentialSpace.norm_inclusion_sub_truncationCLM_le`), the frequencies
+$`\|\xi\| > N` of nearby elements are close
+({forward}`BesselPotentialSpace.norm_sub_truncationCLM_le`), and $`P_N u \to u` in $`H^s`
+({forward}`BesselPotentialSpace.tendsto_truncationCLM_self`). Above the Sobolev threshold the lift
+$`P_N u \in H^r` of a band-limited $`u` has the continuous representative of $`u`
+({forward}`BesselPotentialSpace.toZeroAtInfty_truncationCLM_of_eq`). On $`H^s`, $`P_N` is an
+orthogonal projection that commutes with the Leray projection and with conjugation.
 
-The **truncated Laplacian** `Δ_N = -A_N²`, where `A_N = (-Δ_N) ^ (1 / 2)` has the symbol
-`2π ‖ξ‖ 1_{‖ξ‖ ≤ N}` (`BesselPotentialSpace.sqrtNegLaplacianTruncationCLM`), is a bounded operator
-on `Hˢ` with symbol `-4π² ‖ξ‖² 1_{‖ξ‖ ≤ N}`
-(`BesselPotentialSpace.coeFn_fourier_toLp_laplacianTruncationCLM`), and it is dissipative:
-`Re ⟪Δ_N u, u⟫_{Hˢ} = -‖A_N u‖² ≤ 0` (`BesselPotentialSpace.re_inner_laplacianTruncationCLM_self`).
+The *truncated Laplacian* $`\Delta_N = -A_N^2`, where $`A_N = (-\Delta_N)^{1 / 2}` has the symbol
+$`2\pi \|\xi\| 1_{\|\xi\| \le N}` ({forward}`BesselPotentialSpace.sqrtNegLaplacianTruncationCLM`),
+is a bounded operator on $`H^s` with symbol $`-4\pi^2 \|\xi\|^2 1_{\|\xi\| \le N}`
+({forward}`BesselPotentialSpace.coeFn_fourier_toLp_laplacianTruncationCLM`), and it is dissipative:
+$`\operatorname{Re} \langle \Delta_N u, u \rangle_{H^s} = -\|A_N u\|^2 \le 0`
+({forward}`BesselPotentialSpace.re_inner_laplacianTruncationCLM_self`).
 
 These are the operators of the Fourier-truncated Euler and Navier–Stokes equations
-`∂ₜu = -P_N ℙ ((u · ∇) P_N u) + ν Δ_N u`, the approximations used in the proof of Kato's existence
-theorem.
+$`\partial_t u = -P_N \mathbb{P}((u \cdot \nabla) P_N u) + \nu \Delta_N u`, the approximations used
+in the proof of Kato's existence theorem.
 
 ## Main declarations
 
-* `BesselPotentialSpace.fourierMultiplierLinftyCLM r s m : Hˢ(E, F) →L[ℂ] Hʳ(E, F)`, with
-  `BesselPotentialSpace.coeFn_fourier_toLp_fourierMultiplierLinftyCLM`,
-  `BesselPotentialSpace.norm_fourierMultiplierLinftyCLM_apply_le`,
-  `BesselPotentialSpace.fourierOperatorMultiplierCLM_fourierMultiplierLinftyCLM` and
-  `BesselPotentialSpace.fourierMultiplierLinftyCLM_conjPostcomp`.
-* `BesselPotentialSpace.truncationCLM N r s : Hˢ(E, F) →L[ℂ] Hʳ(E, F)`, the Fourier truncation,
-  with symbol `BesselPotentialSpace.truncationSymbol N (r - s)`
-  (`BesselPotentialSpace.coeFn_fourier_toLp_truncationCLM`).
-* `BesselPotentialSpace.sqrtNegLaplacianTruncationCLM N s`, the operator `A_N` on `Hˢ`, with symbol
-  `BesselPotentialSpace.sqrtNegLaplacianTruncationSymbol N`
-  (`BesselPotentialSpace.coeFn_fourier_toLp_sqrtNegLaplacianTruncationCLM`).
-* `BesselPotentialSpace.laplacianTruncationCLM N s`, the truncated Laplacian `Δ_N = -A_N²` on `Hˢ`.
+* {forward}`BesselPotentialSpace.fourierMultiplierLinftyCLM` applied to $`r`, $`s` and $`m`, a
+  continuous $`\mathbb{C}`-linear map $`H^s(E, F) \to H^r(E, F)`, with
+  {forward}`BesselPotentialSpace.coeFn_fourier_toLp_fourierMultiplierLinftyCLM`,
+  {forward}`BesselPotentialSpace.norm_fourierMultiplierLinftyCLM_apply_le`,
+  {forward}`BesselPotentialSpace.fourierOperatorMultiplierCLM_fourierMultiplierLinftyCLM` and
+  {forward}`BesselPotentialSpace.fourierMultiplierLinftyCLM_conjPostcomp`.
+* {forward}`BesselPotentialSpace.truncationCLM` applied to $`N`, $`r` and $`s`, a continuous
+  $`\mathbb{C}`-linear map $`H^s(E, F) \to H^r(E, F)`, the Fourier truncation,
+  with symbol {forward}`BesselPotentialSpace.truncationSymbol` applied to $`N` and $`r - s`
+  ({forward}`BesselPotentialSpace.coeFn_fourier_toLp_truncationCLM`).
+* {forward}`BesselPotentialSpace.sqrtNegLaplacianTruncationCLM` applied to $`N` and $`s`, the
+  operator $`A_N` on $`H^s`, with symbol
+  {forward}`BesselPotentialSpace.sqrtNegLaplacianTruncationSymbol` applied to $`N`
+  ({forward}`BesselPotentialSpace.coeFn_fourier_toLp_sqrtNegLaplacianTruncationCLM`).
+* {forward}`BesselPotentialSpace.laplacianTruncationCLM` applied to $`N` and $`s`, the truncated
+  Laplacian $`\Delta_N = -A_N^2` on $`H^s`.
 -/
 
 public section
@@ -81,14 +92,15 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] {r s t : ℝ}
 
-/-! ### Scalar Fourier multipliers between the spaces `Hˢ` -/
+/-! ### Scalar Fourier multipliers between the spaces $`H^s` -/
 
 variable (r s) in
-/-- The **scalar Fourier multiplier** `Hˢ → Hʳ` with bounded symbol `m`: the `L²` multiplier
-`MeasureTheory.Lp.fourierMultiplierCLM m` transported through the isometries `u ↦ J^s u` of `Hˢ`
-and `Hʳ` onto `L²`. It multiplies the weighted Fourier transform `⟨ξ⟩ ^ s û(ξ)` by `m ξ`
-(`BesselPotentialSpace.coeFn_fourier_toLp_fourierMultiplierLinftyCLM`), so on tempered
-distributions it multiplies `û` by `m ξ ⟨ξ⟩ ^ (s - r)`. -/
+/-- The *scalar Fourier multiplier* $`H^s \to H^r` with bounded symbol {lean}`m`: the $`L^2`
+multiplier {name}`MeasureTheory.Lp.fourierMultiplierCLM` of {lean}`m` transported through the
+isometries $`u \mapsto J^s u` of $`H^s` and $`H^r` onto $`L^2`. It multiplies the weighted Fourier
+transform $`\langle\xi\rangle^{s} \hat{u}(\xi)` by $`m \xi`
+({forward}`BesselPotentialSpace.coeFn_fourier_toLp_fourierMultiplierLinftyCLM`), so on tempered
+distributions it multiplies {forward_lean}`û` by $`m \xi \langle\xi\rangle^{s - r}`. -/
 def fourierMultiplierLinftyCLM (m : Lp ℂ ∞ (volume : Measure E)) :
     H^{s}(E, F) →L[ℂ] H^{r}(E, F) :=
   (toLpₗᵢ E F r 2).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L
@@ -97,7 +109,7 @@ def fourierMultiplierLinftyCLM (m : Lp ℂ ∞ (volume : Measure E)) :
 
 variable (m m₁ m₂ : Lp ℂ ∞ (volume : Measure E))
 
-/-- The `L²` part of `T_m u` is the `L²` multiplier applied to the `L²` part of `u`. -/
+/-- The $`L^2` part of $`T_m u` is the $`L^2` multiplier applied to the $`L^2` part of {lean}`u`. -/
 @[simp]
 theorem toLp_fourierMultiplierLinftyCLM (u : H^{s}(E, F)) :
     (fourierMultiplierLinftyCLM r s m u).toLp = Lp.fourierMultiplierCLM F m u.toLp := by
@@ -105,7 +117,7 @@ theorem toLp_fourierMultiplierLinftyCLM (u : H^{s}(E, F)) :
     ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv]
   rw [toLpₗᵢ_symm_apply_eq_ofLp, toLp_ofLp, toLpₗᵢ_apply]
 
-/-- **The symbol.** The weighted Fourier transform of `T_m u` is `m ξ` times that of `u`. -/
+/-- *The symbol.* The weighted Fourier transform of $`T_m u` is $`m \xi` times that of {lean}`u`. -/
 theorem coeFn_fourier_toLp_fourierMultiplierLinftyCLM (u : H^{s}(E, F)) :
     ⇑(𝓕 (fourierMultiplierLinftyCLM r s m u).toLp : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ m ξ • (𝓕 u.toLp : Lp F 2 (volume : Measure E)) ξ := by
@@ -114,7 +126,8 @@ theorem coeFn_fourier_toLp_fourierMultiplierLinftyCLM (u : H^{s}(E, F)) :
     with ξ h
   rw [h, Pi.smul_apply']
 
-/-- The scalar multiplier with symbol `m` has norm at most `‖m‖_∞` from `Hˢ` to `Hʳ`. -/
+/-- The scalar multiplier with symbol {lean}`m` has norm at most $`\|m\|_{\infty}` from $`H^s` to
+$`H^r`. -/
 theorem norm_fourierMultiplierLinftyCLM_apply_le (u : H^{s}(E, F)) :
     ‖fourierMultiplierLinftyCLM r s m u‖ ≤ ‖m‖ * ‖u‖ := by
   rw [← norm_toLp_eq, ← norm_toLp_eq u, toLp_fourierMultiplierLinftyCLM]
@@ -127,7 +140,7 @@ theorem fourierMultiplierLinftyCLM_fourierMultiplierLinftyCLM (u : H^{t}(E, F)) 
   refine injective_toLp E F r 2 ?_
   simp only [toLp_fourierMultiplierLinftyCLM, Lp.fourierMultiplierCLM_fourierMultiplierCLM_apply]
 
-/-- Two scalar multipliers commute: `T_{m₁} T_{m₂} = T_{m₂} T_{m₁}` from `Hˢ` to `Hʳ`. -/
+/-- Two scalar multipliers commute: $`T_{m_1} T_{m_2} = T_{m_2} T_{m_1}` from $`H^s` to $`H^r`. -/
 theorem fourierMultiplierLinftyCLM_comm (u : H^{s}(E, F)) :
     fourierMultiplierLinftyCLM r s m₁ (fourierMultiplierLinftyCLM s s m₂ u) =
       fourierMultiplierLinftyCLM r r m₂ (fourierMultiplierLinftyCLM r s m₁ u) := by
@@ -135,7 +148,7 @@ theorem fourierMultiplierLinftyCLM_comm (u : H^{s}(E, F)) :
   simp only [toLp_fourierMultiplierLinftyCLM]
   exact Lp.fourierMultiplierCLM_fourierMultiplierCLM_comm m₁ m₂ u.toLp
 
-/-- A scalar multiplier with real symbol is self-adjoint on `Hˢ`. -/
+/-- A scalar multiplier with real symbol is self-adjoint on $`H^s`. -/
 theorem inner_fourierMultiplierLinftyCLM_left {m : Lp ℂ ∞ (volume : Measure E)} (hm : star m = m)
     (u v : H^{s}(E, F)) :
     ⟪fourierMultiplierLinftyCLM s s m u, v⟫_ℂ = ⟪u, fourierMultiplierLinftyCLM s s m v⟫_ℂ := by
@@ -143,7 +156,7 @@ theorem inner_fourierMultiplierLinftyCLM_left {m : Lp ℂ ∞ (volume : Measure 
     toLp_fourierMultiplierLinftyCLM]
   exact (Lp.isSelfAdjoint_fourierMultiplierCLM hm).isSymmetric _ _
 
-/-- **Scalar and operator-valued multipliers commute**, for instance a scalar multiplier and the
+/-- *Scalar and operator-valued multipliers commute*, for instance a scalar multiplier and the
 Leray projection. -/
 theorem fourierOperatorMultiplierCLM_fourierMultiplierLinftyCLM
     (p : Lp (F →L[ℂ] G) ∞ (volume : Measure E)) (u : H^{s}(E, F)) :
@@ -157,8 +170,8 @@ theorem fourierOperatorMultiplierCLM_fourierMultiplierLinftyCLM
     coeFn_fourier_toLp_fourierOperatorMultiplierCLM p u] with ξ h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, h₄, map_smul]
 
-/-- **Conjugation.** If `m (-ξ) = conj (m ξ)`, the scalar multiplier with symbol `m` commutes with
-a conjugate-linear map applied to the values. -/
+/-- *Conjugation.* If $`m(-\xi) = \operatorname{conj}(m(\xi))`, the scalar multiplier with symbol
+{lean}`m` commutes with a conjugate-linear map applied to the values. -/
 theorem fourierMultiplierLinftyCLM_conjPostcomp {m : Lp ℂ ∞ (volume : Measure E)}
     (hm : ∀ᵐ ξ, m ξ = conj (m (-ξ))) (L : F →L⋆[ℂ] G) (u : H^{s}(E, F)) :
     fourierMultiplierLinftyCLM r s m (conjPostcomp E s 2 L u) =
@@ -169,19 +182,20 @@ theorem fourierMultiplierLinftyCLM_conjPostcomp {m : Lp ℂ ∞ (volume : Measur
 
 /-! ### The truncation symbols -/
 
-/-- The weight `⟨ξ⟩ ^ a = (1 + ‖ξ‖²) ^ (a / 2)` cut off to the closed ball `‖ξ‖ ≤ N`. -/
+/-- The weight $`\langle\xi\rangle^{a} = (1 + \|\xi\|^2)^{a / 2}` cut off to the closed ball
+$`\|\xi\| \le N`. -/
 def truncationSymbol (N a : ℝ) (ξ : E) : ℂ :=
   (Metric.closedBall (0 : E) N).indicator (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (a / 2) : ℝ) : ℂ)) ξ
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The truncation symbol inside the ball `‖ξ‖ ≤ N`. -/
+/-- The truncation symbol inside the ball $`\|\xi\| \le N`. -/
 @[simp]
 theorem truncationSymbol_of_mem {N : ℝ} {ξ : E} (hξ : ξ ∈ Metric.closedBall (0 : E) N) (a : ℝ) :
     truncationSymbol N a ξ = (((1 + ‖ξ‖ ^ 2) ^ (a / 2) : ℝ) : ℂ) :=
   Set.indicator_of_mem hξ _
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The truncation symbol vanishes outside the ball `‖ξ‖ ≤ N`. -/
+/-- The truncation symbol vanishes outside the ball $`\|\xi\| \le N`. -/
 @[simp]
 theorem truncationSymbol_of_notMem {N : ℝ} {ξ : E} (hξ : ξ ∉ Metric.closedBall (0 : E) N)
     (a : ℝ) : truncationSymbol N a ξ = 0 :=
@@ -260,7 +274,7 @@ theorem memLp_truncationSymbol (N a : ℝ) : MemLp (truncationSymbol (E := E) N 
       · exact (norm_truncationSymbol_le_one ha N ξ).trans (le_max_left _ _)
       · exact (norm_truncationSymbol_le ha N ξ).trans (le_max_right _ _))
 
-/-- The truncation symbol as an element of `L^∞`. -/
+/-- The truncation symbol as an element of $`L^{\infty}`. -/
 def truncationSymbolLinfty (N a : ℝ) : Lp ℂ ∞ (volume : Measure E) :=
   (memLp_truncationSymbol N a).toLp _
 
@@ -277,11 +291,12 @@ theorem star_truncationSymbolLinfty (N a : ℝ) :
 
 /-! ### The Fourier truncation -/
 
-/-- The **Fourier truncation** `Hˢ → Hʳ` to the frequencies `‖ξ‖ ≤ N`: the scalar multiplier with
-symbol `1_{‖ξ‖ ≤ N} ⟨ξ⟩ ^ (r - s)` on the weighted `L²` Fourier transforms `⟨ξ⟩ ^ s û` of
-`u ∈ Hˢ`. It multiplies the function `û` by `1_{‖ξ‖ ≤ N}`, so truncations of different orders agree
-as distributions on elements of `Hˢ` and `Hᵗ` that are the same distribution
-(`BesselPotentialSpace.toDistr_truncationCLM_eq_of_toDistr_eq`). -/
+/-- The *Fourier truncation* $`H^s \to H^r` to the frequencies $`\|\xi\| \le N`: the scalar
+multiplier with symbol $`1_{\|\xi\| \le N} \langle\xi\rangle^{r - s}` on the weighted $`L^2` Fourier
+transforms $`\langle\xi\rangle^{s} \hat{u}` of $`u \in H^s`. It multiplies the function
+{forward_lean}`û` by $`1_{\|\xi\| \le N}`, so truncations of different orders agree as distributions
+on elements of $`H^s` and $`H^t` that are the same distribution
+({forward}`BesselPotentialSpace.toDistr_truncationCLM_eq_of_toDistr_eq`). -/
 def truncationCLM (N r s : ℝ) : H^{s}(E, F) →L[ℂ] H^{r}(E, F) :=
   fourierMultiplierLinftyCLM r s (truncationSymbolLinfty N (r - s))
 
@@ -290,8 +305,8 @@ theorem truncationCLM_def (N r s : ℝ) :
       fourierMultiplierLinftyCLM r s (truncationSymbolLinfty N (r - s)) :=
   (rfl)
 
-/-- The weighted Fourier transform of the truncation `P_N u ∈ Hʳ` of `u ∈ Hˢ` is
-`1_{‖ξ‖ ≤ N} ⟨ξ⟩ ^ (r - s)` times that of `u`. -/
+/-- The weighted Fourier transform of the truncation $`P_N u \in H^r` of $`u \in H^s` is
+$`1_{\|\xi\| \le N} \langle\xi\rangle^{r - s}` times that of {lean}`u`. -/
 theorem coeFn_fourier_toLp_truncationCLM (N : ℝ) (u : H^{s}(E, F)) :
     ⇑(𝓕 (truncationCLM N r s u).toLp : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ truncationSymbol N (r - s) ξ • (𝓕 u.toLp : Lp F 2 (volume : Measure E)) ξ := by
@@ -301,8 +316,8 @@ theorem coeFn_fourier_toLp_truncationCLM (N : ℝ) (u : H^{s}(E, F)) :
   rw [← h₂]
   exact h₁
 
-/-- **The truncations of all orders agree.** If `u ∈ Hˢ` and `v ∈ Hᵗ` are the same tempered
-distribution, so are their truncations `P_N u ∈ Hʳ` and `P_N v ∈ H^{r'}`. -/
+/-- *The truncations of all orders agree.* If $`u \in H^s` and $`v \in H^t` are the same tempered
+distribution, so are their truncations $`P_N u \in H^r` and $`P_N v \in H^{r'}`. -/
 theorem toDistr_truncationCLM_eq_of_toDistr_eq {r' : ℝ} (N : ℝ) {u : H^{s}(E, F)}
     {v : H^{t}(E, F)} (h : u.toDistr = v.toDistr) :
     (truncationCLM N r s u).toDistr = (truncationCLM N r' t v).toDistr := by
@@ -314,14 +329,14 @@ theorem toDistr_truncationCLM_eq_of_toDistr_eq {r' : ℝ} (N : ℝ) {u : H^{s}(E
     weight_mul_truncationSymbol, weight_mul_truncationSymbol,
     show t - s + (r' - t) = r' - r + (r - s) by ring]
 
-/-- A band-limited element of `Hˢ`, `P_N u = u`, is the distribution `P_N u ∈ Hʳ` for every
-real `r`, so it lies in every `Hʳ`. -/
+/-- A band-limited element of $`H^s`, $`P_N u = u`, is the distribution $`P_N u \in H^r` for every
+real {lean}`r`, so it lies in every $`H^r`. -/
 theorem toDistr_truncationCLM_eq_of_eq {N : ℝ} {u : H^{s}(E, F)} (h : truncationCLM N s s u = u) :
     (truncationCLM N r s u).toDistr = u.toDistr := by
   conv_rhs => rw [← h]
   exact toDistr_truncationCLM_eq_of_toDistr_eq N rfl
 
-/-- **Composition of truncations.** In particular the truncation `P_N` on `Hˢ` is idempotent. -/
+/-- *Composition of truncations.* In particular the truncation $`P_N` on $`H^s` is idempotent. -/
 @[simp]
 theorem truncationCLM_truncationCLM (N : ℝ) (u : H^{t}(E, F)) :
     truncationCLM N r s (truncationCLM N s t u) = truncationCLM N r t u := by
@@ -332,8 +347,8 @@ theorem truncationCLM_truncationCLM (N : ℝ) (u : H^{t}(E, F)) :
   rw [h₁, h₂, h₃, smul_smul, truncationSymbol_mul_truncationSymbol,
     show r - s + (s - t) = r - t by ring]
 
-/-- **The truncation gains as many derivatives as wanted**, at the cost `⟨N⟩ ^ (r - s)`: for
-`s ≤ r`, `‖P_N u‖_{Hʳ} ≤ (1 + N²) ^ ((r - s) / 2) ‖u‖_{Hˢ}`. -/
+/-- *The truncation gains as many derivatives as wanted*, at the cost $`\langle N\rangle^{r - s}`:
+for $`s \le r`, $`\|P_N u\|_{H^r} \le (1 + N^2)^{(r - s) / 2} \|u\|_{H^s}`. -/
 theorem norm_truncationCLM_apply_le (h : s ≤ r) (N : ℝ) (u : H^{s}(E, F)) :
     ‖truncationCLM N r s u‖ ≤ (1 + N ^ 2) ^ ((r - s) / 2) * ‖u‖ :=
   norm_le_of_fourier_toLp (by
@@ -342,7 +357,7 @@ theorem norm_truncationCLM_apply_le (h : s ≤ r) (N : ℝ) (u : H^{s}(E, F)) :
     exact mul_le_mul_of_nonneg_right (norm_truncationSymbol_le (by linarith) N ξ)
       (norm_nonneg _))
 
-/-- For `r ≤ s`, the truncation `Hˢ → Hʳ` has norm at most `1`. -/
+/-- For $`r \le s`, the truncation $`H^s \to H^r` has norm at most $`1`. -/
 theorem norm_truncationCLM_apply_le_of_le (h : r ≤ s) (N : ℝ) (u : H^{s}(E, F)) :
     ‖truncationCLM N r s u‖ ≤ ‖u‖ := by
   simpa only [one_mul] using norm_le_of_fourier_toLp (C := 1) (by
@@ -351,8 +366,8 @@ theorem norm_truncationCLM_apply_le_of_le (h : r ≤ s) (N : ℝ) (u : H^{s}(E, 
     exact mul_le_of_le_one_left (norm_nonneg _)
       (norm_truncationSymbol_le_one (by linarith) N ξ))
 
-/-- **The tail of the truncation.** For `r ≤ s` and `N ≥ 0`, the frequencies `‖ξ‖ > N` of
-`u ∈ Hˢ` have `Hʳ` norm at most `(1 + N²) ^ ((r - s) / 2) ‖u‖_{Hˢ}`. -/
+/-- *The tail of the truncation.* For $`r \le s` and $`N \ge 0`, the frequencies $`\|\xi\| > N` of
+$`u \in H^s` have $`H^r` norm at most $`(1 + N^2)^{(r - s) / 2} \|u\|_{H^s}`. -/
 theorem norm_inclusion_sub_truncationCLM_le (h : r ≤ s) {N : ℝ} (hN : 0 ≤ N)
     (u : H^{s}(E, F)) :
     ‖inclusion h u - truncationCLM N r s u‖ ≤ (1 + N ^ 2) ^ ((r - s) / 2) * ‖u‖ := by
@@ -374,7 +389,7 @@ theorem norm_inclusion_sub_truncationCLM_le (h : r ≤ s) {N : ℝ} (hN : 0 ≤ 
       (by nlinarith [pow_le_pow_left₀ hN hξN 2]) (by linarith)
 
 /-- The high frequencies of nearby elements are close:
-`‖u' - P_N u'‖_{Hˢ} ≤ ‖u - P_N u‖_{Hˢ} + 2 ‖u' - u‖_{Hˢ}`. -/
+$`\|u' - P_N u'\|_{H^s} \le \|u - P_N u\|_{H^s} + 2 \|u' - u\|_{H^s}`. -/
 theorem norm_sub_truncationCLM_le (N : ℝ) (u u' : H^{s}(E, F)) :
     ‖u' - truncationCLM N s s u'‖ ≤ ‖u - truncationCLM N s s u‖ + 2 * ‖u' - u‖ := by
   have h : u' - truncationCLM N s s u' =
@@ -385,7 +400,7 @@ theorem norm_sub_truncationCLM_le (N : ℝ) (u u' : H^{s}(E, F)) :
   refine (norm_add_le _ _).trans (add_le_add le_rfl ((norm_sub_le _ _).trans ?_))
   linarith [norm_truncationCLM_apply_le_of_le (le_refl s) N (u' - u)]
 
-/-- **The truncation converges to the identity** on `Hˢ` as `N → ∞` along the integers. -/
+/-- *The truncation converges to the identity* on $`H^s` as $`N \to \infty` along the integers. -/
 theorem tendsto_truncationCLM_self (u : H^{s}(E, F)) :
     Tendsto (fun n : ℕ ↦ truncationCLM n s s u) atTop (𝓝 u) := by
   have h := Lp.tendsto_fourierMultiplierCLM_apply_self (F := F) (C := 1) (l := atTop)
@@ -411,23 +426,24 @@ theorem tendsto_truncationCLM_self (u : H^{s}(E, F)) :
   rw [Function.comp_apply, toLpₗᵢ_symm_apply_eq_ofLp, toLp_ofLp, truncationCLM_def,
     toLp_fourierMultiplierLinftyCLM]
 
-/-- The high frequencies of `u ∈ Hˢ` tend to `0`: `‖u - P_n u‖_{Hˢ} → 0` as `n → ∞` along the
-integers. -/
+/-- The high frequencies of $`u \in H^s` tend to $`0`: $`\|u - P_n u\|_{H^s} \to 0` as
+$`n \to \infty` along the integers. -/
 theorem tendsto_norm_sub_truncationCLM_self (u : H^{s}(E, F)) :
     Tendsto (fun n : ℕ ↦ ‖u - truncationCLM n s s u‖) atTop (𝓝 0) := by
   simpa [norm_sub_rev] using tendsto_iff_norm_sub_tendsto_zero.1 (tendsto_truncationCLM_self u)
 
-/-- **Continuous representatives of band-limited fields.** For `s, r > dim E / 2`, the lift
-`P_N u ∈ Hʳ` of a band-limited `u ∈ Hˢ`, `P_N u = u`, has the continuous representative of `u`. -/
+/-- *Continuous representatives of band-limited fields.* For $`s, r > \dim E / 2`, the lift
+$`P_N u \in H^r` of a band-limited $`u \in H^s`, $`P_N u = u`, has the continuous representative of
+{lean}`u`. -/
 theorem toZeroAtInfty_truncationCLM_of_eq {N : ℝ} {u : H^{s}(E, F)}
     (h : truncationCLM N s s u = u) (hs : Module.finrank ℝ E < 2 * s)
     (hr : Module.finrank ℝ E < 2 * r) :
     toZeroAtInfty hr (truncationCLM N r s u) = toZeroAtInfty hs u :=
   toZeroAtInfty_congr (toDistr_truncationCLM_eq_of_eq h)
 
-/-! ### The truncation on `Hˢ` -/
+/-! ### The truncation on $`H^s` -/
 
-/-- The truncation `P_N` on `Hˢ` is self-adjoint. -/
+/-- The truncation $`P_N` on $`H^s` is self-adjoint. -/
 theorem inner_truncationCLM_left (N : ℝ) (u v : H^{s}(E, F)) :
     ⟪truncationCLM N s s u, v⟫_ℂ = ⟪u, truncationCLM N s s v⟫_ℂ :=
   inner_fourierMultiplierLinftyCLM_left (star_truncationSymbolLinfty N _) u v
@@ -449,12 +465,13 @@ theorem truncationCLM_conjPostcomp (N : ℝ) (L : F →L⋆[ℂ] G) (u : H^{s}(E
 
 /-! ### The truncated Laplacian -/
 
-/-- The symbol `2π ‖ξ‖` of `(-Δ) ^ (1 / 2)`, cut off to the closed ball `‖ξ‖ ≤ N`. -/
+/-- The symbol $`2\pi \|\xi\|` of $`(-\Delta)^{1 / 2}`, cut off to the closed ball $`\|\xi\| \le N`.
+-/
 def sqrtNegLaplacianTruncationSymbol (N : ℝ) (ξ : E) : ℂ :=
   (Metric.closedBall (0 : E) N).indicator (fun ξ ↦ ((2 * π * ‖ξ‖ : ℝ) : ℂ)) ξ
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol of `(-Δ_N) ^ (1 / 2)` inside the ball `‖ξ‖ ≤ N`. -/
+/-- The symbol of $`(-\Delta_N)^{1 / 2}` inside the ball $`\|\xi\| \le N`. -/
 @[simp]
 theorem sqrtNegLaplacianTruncationSymbol_of_mem {N : ℝ} {ξ : E}
     (hξ : ξ ∈ Metric.closedBall (0 : E) N) :
@@ -462,14 +479,14 @@ theorem sqrtNegLaplacianTruncationSymbol_of_mem {N : ℝ} {ξ : E}
   Set.indicator_of_mem hξ _
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol of `(-Δ_N) ^ (1 / 2)` vanishes outside the ball `‖ξ‖ ≤ N`. -/
+/-- The symbol of $`(-\Delta_N)^{1 / 2}` vanishes outside the ball $`\|\xi\| \le N`. -/
 @[simp]
 theorem sqrtNegLaplacianTruncationSymbol_of_notMem {N : ℝ} {ξ : E}
     (hξ : ξ ∉ Metric.closedBall (0 : E) N) : sqrtNegLaplacianTruncationSymbol N ξ = 0 :=
   Set.indicator_of_notMem hξ _
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol of `(-Δ_N) ^ (1 / 2)` is even. -/
+/-- The symbol of $`(-\Delta_N)^{1 / 2}` is even. -/
 @[simp]
 theorem sqrtNegLaplacianTruncationSymbol_neg (N : ℝ) (ξ : E) :
     sqrtNegLaplacianTruncationSymbol N (-ξ) = sqrtNegLaplacianTruncationSymbol N ξ := by
@@ -478,7 +495,7 @@ theorem sqrtNegLaplacianTruncationSymbol_neg (N : ℝ) (ξ : E) :
   simp only [Set.indicator_apply, Metric.mem_closedBall, dist_zero_right, norm_neg]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol of `(-Δ_N) ^ (1 / 2)` is real. -/
+/-- The symbol of $`(-\Delta_N)^{1 / 2}` is real. -/
 @[simp]
 theorem conj_sqrtNegLaplacianTruncationSymbol (N : ℝ) (ξ : E) :
     conj (sqrtNegLaplacianTruncationSymbol N ξ) = sqrtNegLaplacianTruncationSymbol N ξ := by
@@ -505,7 +522,7 @@ theorem memLp_sqrtNegLaplacianTruncationSymbol (N : ℝ) :
     Metric.isClosed_closedBall.measurableSet).aestronglyMeasurable (2 * π * |N|)
     (.of_forall (norm_sqrtNegLaplacianTruncationSymbol_le N))
 
-/-- The symbol of `(-Δ_N) ^ (1 / 2)` as an element of `L^∞`. -/
+/-- The symbol of $`(-\Delta_N)^{1 / 2}` as an element of $`L^{\infty}`. -/
 def sqrtNegLaplacianTruncationSymbolLinfty (N : ℝ) : Lp ℂ ∞ (volume : Measure E) :=
   (memLp_sqrtNegLaplacianTruncationSymbol N).toLp _
 
@@ -522,8 +539,9 @@ theorem star_sqrtNegLaplacianTruncationSymbolLinfty (N : ℝ) :
     coeFn_sqrtNegLaplacianTruncationSymbolLinfty (E := E) N] with ξ h₁ h₂
   rw [h₁, Pi.star_apply, h₂, Complex.star_def, conj_sqrtNegLaplacianTruncationSymbol]
 
-/-- The operator `A_N = (-Δ_N) ^ (1 / 2)` on `Hˢ`, with symbol `2π ‖ξ‖ 1_{‖ξ‖ ≤ N}`
-(`BesselPotentialSpace.coeFn_fourier_toLp_sqrtNegLaplacianTruncationCLM`). -/
+/-- The operator $`A_N = (-\Delta_N)^{1 / 2}` on $`H^s`, with symbol
+$`2\pi \|\xi\| 1_{\|\xi\| \le N}`
+({forward}`BesselPotentialSpace.coeFn_fourier_toLp_sqrtNegLaplacianTruncationCLM`). -/
 def sqrtNegLaplacianTruncationCLM (N s : ℝ) : H^{s}(E, F) →L[ℂ] H^{s}(E, F) :=
   fourierMultiplierLinftyCLM s s (sqrtNegLaplacianTruncationSymbolLinfty N)
 
@@ -532,7 +550,8 @@ theorem sqrtNegLaplacianTruncationCLM_def (N s : ℝ) :
       fourierMultiplierLinftyCLM s s (sqrtNegLaplacianTruncationSymbolLinfty N) :=
   (rfl)
 
-/-- The weighted Fourier transform of `A_N u` is `2π ‖ξ‖ 1_{‖ξ‖ ≤ N}` times that of `u`. -/
+/-- The weighted Fourier transform of $`A_N u` is $`2\pi \|\xi\| 1_{\|\xi\| \le N}` times that of
+{lean}`u`. -/
 theorem coeFn_fourier_toLp_sqrtNegLaplacianTruncationCLM (N : ℝ) (u : H^{s}(E, F)) :
     ⇑(𝓕 (sqrtNegLaplacianTruncationCLM N s u).toLp : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ sqrtNegLaplacianTruncationSymbol N ξ •
@@ -543,8 +562,9 @@ theorem coeFn_fourier_toLp_sqrtNegLaplacianTruncationCLM (N : ℝ) (u : H^{s}(E,
   rw [← h₂]
   exact h₁
 
-/-- The **truncated Laplacian** `Δ_N = -A_N²` on `Hˢ`, with symbol `-4π² ‖ξ‖² 1_{‖ξ‖ ≤ N}`
-(`BesselPotentialSpace.coeFn_fourier_toLp_laplacianTruncationCLM`). -/
+/-- The *truncated Laplacian* $`\Delta_N = -A_N^2` on $`H^s`, with symbol
+$`-4\pi^2 \|\xi\|^2 1_{\|\xi\| \le N}`
+({forward}`BesselPotentialSpace.coeFn_fourier_toLp_laplacianTruncationCLM`). -/
 def laplacianTruncationCLM (N s : ℝ) : H^{s}(E, F) →L[ℂ] H^{s}(E, F) :=
   -(sqrtNegLaplacianTruncationCLM N s ∘L sqrtNegLaplacianTruncationCLM N s)
 
@@ -553,7 +573,8 @@ theorem laplacianTruncationCLM_def (N s : ℝ) :
       -(sqrtNegLaplacianTruncationCLM N s ∘L sqrtNegLaplacianTruncationCLM N s) :=
   (rfl)
 
-/-- The weighted Fourier transform of `Δ_N u` is `-(2π ‖ξ‖ 1_{‖ξ‖ ≤ N}) ^ 2` times that of `u`. -/
+/-- The weighted Fourier transform of $`\Delta_N u` is $`-(2\pi \|\xi\| 1_{\|\xi\| \le N})^2` times
+that of {lean}`u`. -/
 theorem coeFn_fourier_toLp_laplacianTruncationCLM (N : ℝ) (u : H^{s}(E, F)) :
     ⇑(𝓕 (laplacianTruncationCLM N s u).toLp : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ (-sqrtNegLaplacianTruncationSymbol N ξ ^ 2) •
@@ -566,7 +587,8 @@ theorem coeFn_fourier_toLp_laplacianTruncationCLM (N : ℝ) (u : H^{s}(E, F)) :
     coeFn_fourier_toLp_sqrtNegLaplacianTruncationCLM N u] with ξ h₁ h₂ h₃
   rw [h₁, Pi.neg_apply, h₂, h₃, smul_smul, neg_smul, sq]
 
-/-- **The truncated Laplacian is dissipative**: `Re ⟪Δ_N u, u⟫_{Hˢ} = -‖A_N u‖² ≤ 0`. -/
+/-- *The truncated Laplacian is dissipative*:
+$`\operatorname{Re} \langle \Delta_N u, u \rangle_{H^s} = -\|A_N u\|^2 \le 0`. -/
 theorem re_inner_laplacianTruncationCLM_self (N : ℝ) (u : H^{s}(E, F)) :
     (⟪laplacianTruncationCLM N s u, u⟫_ℂ).re = -‖sqrtNegLaplacianTruncationCLM N s u‖ ^ 2 := by
   have h : ⟪sqrtNegLaplacianTruncationCLM N s (sqrtNegLaplacianTruncationCLM N s u), u⟫_ℂ =
@@ -581,7 +603,7 @@ theorem re_inner_laplacianTruncationCLM_self_nonpos (N : ℝ) (u : H^{s}(E, F)) 
   rw [re_inner_laplacianTruncationCLM_self]
   exact neg_nonpos.2 (sq_nonneg _)
 
-/-- The truncated Laplacian is bounded, with norm at most `4π² N²`. -/
+/-- The truncated Laplacian is bounded, with norm at most $`4\pi^2 N^2`. -/
 theorem norm_laplacianTruncationCLM_apply_le (N : ℝ) (u : H^{s}(E, F)) :
     ‖laplacianTruncationCLM N s u‖ ≤ (2 * π * |N|) ^ 2 * ‖u‖ := by
   have hA (v : H^{s}(E, F)) : ‖sqrtNegLaplacianTruncationCLM N s v‖ ≤ 2 * π * |N| * ‖v‖ :=

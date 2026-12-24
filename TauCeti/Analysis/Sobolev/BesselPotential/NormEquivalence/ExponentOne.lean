@@ -22,74 +22,83 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.Lp.RCLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bessel-potential and weak-derivative scales differ at `p = 1`
+# The Bessel-potential and weak-derivative scales differ at $`p = 1`
 
-For `1 < p < ∞` and every natural order `k`, Calderón's theorem
-(`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) identifies the real functions in
-Mathlib's Bessel-potential space `H^{k,p}(ℝⁿ)` with the values of the weak-derivative Sobolev space
-`W^{k,p}(ℝⁿ)`. This file shows that the identification fails at `p = 1` in both directions, already
-on the line and at order one.
+For $`1 < p < \infty` and every natural order $`k`, Calderón's theorem
+({name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) identifies the real functions
+in Mathlib's Bessel-potential space $`H^{k,p}(\mathbb{R}^n)` with the values of the weak-derivative
+Sobolev space $`W^{k,p}(\mathbb{R}^n)`. This file shows that the identification fails at $`p = 1` in
+both directions, already on the line and at order one.
 
-* There is a real integrable function on `ℝ` lying in `H^{1,1}(ℝ)` that agrees almost everywhere
-  with no element of `W^{1,1}(ℝ)` (`TauCeti.exists_memSobolev_one_one_and_not_exists_wkp_value_eq`).
-  So `H^{1,1}(ℝ)` is not contained in `W^{1,1}(ℝ)`.
-* There is a real integrable function on `ℝ` that agrees almost everywhere with an element of
-  `W^{1,1}(ℝ)` but does not lie in `H^{1,1}(ℝ)`
-  (`TauCeti.exists_wkp_value_ae_eq_and_not_memSobolev_one_one`). So `W^{1,1}(ℝ)` is not contained
-  in `H^{1,1}(ℝ)`.
+* There is a real integrable function on $`\mathbb{R}` lying in $`H^{1,1}(\mathbb{R})` that agrees
+  almost everywhere with no element of $`W^{1,1}(\mathbb{R})`
+  ({forward}`TauCeti.exists_memSobolev_one_one_and_not_exists_wkp_value_eq`). So
+  $`H^{1,1}(\mathbb{R})` is not contained in $`W^{1,1}(\mathbb{R})`.
+* There is a real integrable function on $`\mathbb{R}` that agrees almost everywhere with an element
+  of $`W^{1,1}(\mathbb{R})` but does not lie in $`H^{1,1}(\mathbb{R})`
+  ({forward}`TauCeti.exists_wkp_value_ae_eq_and_not_memSobolev_one_one`). So $`W^{1,1}(\mathbb{R})`
+  is not contained in $`H^{1,1}(\mathbb{R})`.
 
 Bessel-potential spaces therefore cannot replace weak-derivative ones as the domain theory at this
 endpoint.
 
-Neither witness is explicit; both arguments are by contradiction. Let `J = (1 - (2π)⁻² Δ)^{1/2}` be
-the Bessel potential of order one, so that `J^{-1}` maps `L¹` onto `H^{1,1}`, and the distributional
-derivative of `J^{-1} g` is `2πi T g`, where `T` is the Fourier multiplier with the bounded smooth
-symbol `ξ (1 + ξ²)^{-1/2}`.
+Neither witness is explicit; both arguments are by contradiction. Let
+$`J = (1 - (2\pi)^{-2} \Delta)^{1/2}` be the Bessel potential of order one, so that $`J^{-1}` maps
+$`L^1` onto $`H^{1,1}`, and the distributional derivative of $`J^{-1} g` is $`2\pi i T g`, where
+$`T` is the Fourier multiplier with the bounded smooth symbol $`\xi (1 + \xi^2)^{-1/2}`.
 
-* If every real function of `H^{1,1}(ℝ)` were the value of an element of `W^{1,1}(ℝ)`, then for
-  every real `g ∈ L¹`, and so by linearity for every complex `g ∈ L¹`, the distribution `T g` would
-  be an `L¹` function. The closed graph theorem, in the form of `BesselPotentialSpace.mapCLM` on
-  `H^{0,1} = L¹`, would then give `‖T g‖₁ ≤ C ‖g‖₁`. Real functions
-  suffice because `J^{-1}` commutes with complex conjugation
-  (`TemperedDistribution.besselPotential_conjPostcompCLM`).
-* On `L¹ ∩ L²` this distribution is the `L²` multiplier with the same symbol
-  (`MeasureTheory.Lp.fourierMultiplierCLM_toTemperedDistribution_eq`), and the dilated symbols
-  `c ξ (1 + c² ξ²)^{-1/2}` tend to `sign ξ` as `c → ∞`
-  (`TauCeti.tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half_sign`). So the bound would pass
-  to the multiplier with symbol `sign ξ`, which is `i` times the Hilbert transform; but the Hilbert
-  transform is not bounded on `L¹`
-  (`TauCeti.not_exists_eLpNorm_one_fourierMultiplierCLM_le_of_tendsto_sign`).
+* If every real function of $`H^{1,1}(\mathbb{R})` were the value of an element of
+  $`W^{1,1}(\mathbb{R})`, then for every real $`g \in L^1`, and so by linearity for every complex
+  $`g \in L^1`, the distribution $`T g` would be an $`L^1` function. The closed graph theorem, in
+  the form of {name}`BesselPotentialSpace.mapCLM` on $`H^{0,1} = L^1`, would then give
+  $`\|T g\|_1 \le C \|g\|_1`. Real functions suffice because $`J^{-1}` commutes with complex
+  conjugation ({name}`TemperedDistribution.besselPotential_conjPostcompCLM`).
+* On $`L^1 \cap L^2` this distribution is the $`L^2` multiplier with the same symbol
+  ({name}`MeasureTheory.Lp.fourierMultiplierCLM_toTemperedDistribution_eq`), and the dilated symbols
+  $`c \xi (1 + c^2 \xi^2)^{-1/2}` tend to $`\operatorname{sign}(\xi)` as $`c \to \infty`
+  ({name}`TauCeti.tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half_sign`). So the bound would
+  pass to the multiplier with symbol $`\operatorname{sign}(\xi)`, which is $`i` times the Hilbert
+  transform; but the Hilbert transform is not bounded on $`L^1`
+  ({name}`TauCeti.not_exists_eLpNorm_one_fourierMultiplierCLM_le_of_tendsto_sign`).
 
-Since the symbol of `T` is smooth, only its behaviour at high frequencies, where it agrees with
-that of `i H` asymptotically, enters the argument, and no explicit function is exhibited.
+Since the symbol of $`T` is smooth, only its behaviour at high frequencies, where it agrees with
+that of $`i H` asymptotically, enters the argument, and no explicit function is exhibited.
 
-For the converse, let `u ∈ W^{1,1}(ℝ)` have weak derivative `g ∈ L¹ ∩ L²`. On the line
-`J u = J^{-1} (u - (2π)⁻² ∂ g) = J^{-1} u - (i / 2π) T g`
-(`TauCeti.besselPotential_one_eq_of_lineDerivOp_eq`), and `J^{-1} u ∈ L¹`, so `u ∈ H^{1,1}` forces
-`T g ∈ L¹`.
+For the converse, let $`u \in W^{1,1}(\mathbb{R})` have weak derivative $`g \in L^1 \cap L^2`. On
+the line $`J u = J^{-1} (u - (2\pi)^{-2} \partial g) = J^{-1} u - (i / 2\pi) T g`
+({name}`TauCeti.besselPotential_one_eq_of_lineDerivOp_eq`), and $`J^{-1} u \in L^1`, so
+$`u \in H^{1,1}` forces $`T g \in L^1`.
 
-* If every real function of `W^{1,1}(ℝ)` were in `H^{1,1}(ℝ)`, the inclusion would be bounded by
-  the closed graph theorem (`BesselPotentialSpace.continuous_of_continuous_toDistr`), and so
-  `‖T g‖₁ ≤ C ‖u‖_{W^{1,1}}`.
-* The symbol of `T` differs from `sign ξ` by an integrable function
-  (`TauCeti.integrable_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign`), so
-  `T g = i H g + S g` (`TauCeti.fourierMultiplierCLM_besselDerivSymbol_eq`) with
-  `‖S g‖_∞ ≤ C' ‖g‖₁` (`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_one`).
-* Test this on the trapezoids `u_ε` that rise with slope `ε⁻¹` on `[-ε, 0]`, equal `1` on `[0, 1]`
-  and fall with slope `-1` on `[1, 2]`. Their `W^{1,1}` norms and the `L¹` norms of their
-  derivatives `g_ε = ε⁻¹ 1_{[-ε, 0]} - 1_{[1, 2]}` stay bounded, but on `(0, 1)` the Hilbert
-  transform `H g_ε (x) = π⁻¹ (ε⁻¹ log ((x + ε) / x) - log ((x - 1) / (x - 2)))`
-  (`TauCeti.ae_rieszTransform_indicatorConstLp_eq_log_smul`) is at least `π⁻¹ (x + ε)⁻¹`, whose
-  integral `π⁻¹ log ((1 + ε) / ε)` is unbounded as `ε → 0`.
+* If every real function of $`W^{1,1}(\mathbb{R})` were in $`H^{1,1}(\mathbb{R})`, the inclusion
+  would be bounded by the closed graph theorem
+  ({name}`BesselPotentialSpace.continuous_of_continuous_toDistr`), and so
+  $`\|T g\|_1 \le C \|u\|_{W^{1,1}}`.
+* The symbol of $`T` differs from $`\operatorname{sign}(\xi)` by an integrable function
+  ({name}`TauCeti.integrable_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign`), so
+  $`T g = i H g + S g` ({name}`TauCeti.fourierMultiplierCLM_besselDerivSymbol_eq`) with
+  $`\|S g\|_\infty \le C' \|g\|_1`
+  ({name}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_one`).
+* Test this on the trapezoids $`u_{\varepsilon}` that rise with slope $`\varepsilon^{-1}` on
+  $`[-\varepsilon, 0]`, equal $`1` on $`[0, 1]` and fall with slope $`-1` on $`[1, 2]`. Their
+  $`W^{1,1}` norms and the $`L^1` norms of their derivatives
+  $`g_{\varepsilon} = \varepsilon^{-1} 1_{[-\varepsilon, 0]} - 1_{[1, 2]}` stay bounded, but on
+  $`(0, 1)` the Hilbert transform
+  $`H g_{\varepsilon} (x) = \pi^{-1} (\varepsilon^{-1} \log ((x + \varepsilon) / x) - \log ((x - 1) / (x - 2)))`
+  ({name}`TauCeti.ae_rieszTransform_indicatorConstLp_eq_log_smul`) is at least
+  $`\pi^{-1} (x + \varepsilon)^{-1}`, whose integral
+  $`\pi^{-1} \log ((1 + \varepsilon) / \varepsilon)` is unbounded as $`\varepsilon \to 0`.
 
 ## References
 
-* A.-P. Calderón, *Lebesgue spaces of differentiable functions and distributions*, Proc. Sympos.
-  Pure Math. **4** (1961), 33–49 (the identification for `1 < p < ∞`).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3
-  (the identification for `1 < p < ∞`), and Chapter II, §1 (the Hilbert transform).
+* A.-P. Calderón, _Lebesgue spaces of differentiable functions and distributions_, Proc. Sympos.
+  Pure Math. *4* (1961), 33–49 (the identification for $`1 < p < \infty`).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3
+  (the identification for $`1 < p < \infty`), and Chapter II, §1 (the Hilbert transform).
 -/
 
 public section
@@ -101,18 +110,18 @@ open scoped ENNReal NNReal Real LineDeriv Laplacian SchwartzMap BesselPotentialS
 
 namespace TauCeti
 
-/-! ### `W^{1,1}` regularity of `H^{1,1}` would make `T` bounded on `L¹` -/
+/-! ### $`W^{1,1}` regularity of $`H^{1,1}` would make $`T` bounded on $`L^1` -/
 
-/-- The hypothesis that every real function of `H^{1,1}(ℝ)` is the value of an element of
-`W^{1,1}(ℝ)`, under which this file derives a contradiction. -/
+/-- The hypothesis that every real function of $`H^{1,1}(\mathbb{R})` is the value of an element of
+$`W^{1,1}(\mathbb{R})`, under which this file derives a contradiction. -/
 private abbrev HOneOneSubsetWOneOne : Prop :=
   ∀ u : Lp ℝ 1 (volume : Measure ℝ),
     MemSobolev 1 1 (Lp.toTemperedDistribution (Complex.ofRealCLM.compLp u)) →
       ∃ w : Wkp volume ⊤ 1 1, (Wkp.value 1 w : ℝ → ℝ) =ᵐ[volume] u
 
-/-- If every real `H^{1,1}` function is `W^{1,1}`, then `T` maps the complexification of every real
-`L¹` function to an `L¹` function: `J^{-1} g` is real, so it has a weak derivative in `L¹`, which is
-its distributional derivative `2πi T g`. -/
+/-- If every real $`H^{1,1}` function is $`W^{1,1}`, then $`T` maps the complexification of every
+real $`L^1` function to an $`L^1` function: $`J^{-1} g` is real, so it has a weak derivative in
+$`L^1`, which is its distributional derivative $`2\pi i T g`. -/
 private theorem exists_fourierMultiplierCLM_ofReal_eq (h : HOneOneSubsetWOneOne)
     (g : Lp ℝ 1 (volume : Measure ℝ)) :
     ∃ v : Lp ℂ 1 (volume : Measure ℝ),
@@ -150,8 +159,8 @@ private theorem exists_fourierMultiplierCLM_ofReal_eq (h : HOneOneSubsetWOneOne)
   rw [Lp.toTemperedDistribution_smul, ← hD, smul_smul,
     inv_mul_cancel₀ (by simp [Real.pi_ne_zero]), one_smul]
 
-/-- If every real `H^{1,1}` function is `W^{1,1}`, then `T` maps every complex `L¹` function to an
-`L¹` function, by linearity from its real and imaginary parts. -/
+/-- If every real $`H^{1,1}` function is $`W^{1,1}`, then $`T` maps every complex $`L^1` function to
+an $`L^1` function, by linearity from its real and imaginary parts. -/
 private theorem exists_fourierMultiplierCLM_eq (h : HOneOneSubsetWOneOne)
     (g : Lp ℂ 1 (volume : Measure ℝ)) :
     ∃ v : Lp ℂ 1 (volume : Measure ℝ),
@@ -167,9 +176,9 @@ private theorem exists_fourierMultiplierCLM_eq (h : HOneOneSubsetWOneOne)
     rw [hg, map_add, map_smul, hv₁, hv₂, Lp.toTemperedDistribution_add,
       Lp.toTemperedDistribution_smul]⟩
 
-/-- If every real `H^{1,1}` function is `W^{1,1}`, the `L²` multiplier with symbol
-`ξ (1 + ξ²)^{-1/2}` is bounded in the `L¹` norm: by the closed graph theorem, `T` is bounded on
-`H^{0,1} = L¹`, and on `L¹ ∩ L²` it agrees with the `L²` multiplier. -/
+/-- If every real $`H^{1,1}` function is $`W^{1,1}`, the $`L^2` multiplier with symbol
+$`\xi (1 + \xi^2)^{-1/2}` is bounded in the $`L^1` norm: by the closed graph theorem, $`T` is
+bounded on $`H^{0,1} = L^1`, and on $`L^1 \cap L^2` it agrees with the $`L^2` multiplier. -/
 private theorem exists_eLpNorm_one_fourierMultiplierCLM_le (h : HOneOneSubsetWOneOne) :
     ∃ C : ℝ≥0, ∀ f : Lp ℂ 2 (volume : Measure ℝ),
       eLpNorm (Lp.fourierMultiplierCLM ℂ (memLp_top_besselDerivSymbol.toLp _) f) 1 volume ≤
@@ -210,13 +219,14 @@ private theorem exists_eLpNorm_one_fourierMultiplierCLM_le (h : HOneOneSubsetWOn
         gcongr
         exact_mod_cast le_self_add
 
-/-! ### `H^{1,1}(ℝ)` is not contained in `W^{1,1}(ℝ)` -/
+/-! ### $`H^{1,1}(\mathbb{R})` is not contained in $`W^{1,1}(\mathbb{R})` -/
 
-/-- **`H^{1,1}(ℝ)` is not contained in `W^{1,1}(ℝ)`.** There is a real integrable function `u` on
-`ℝ` whose complexification lies in Mathlib's Bessel-potential space `H^{1,1}(ℝ)` but which agrees
-almost everywhere with no element of the weak-derivative Sobolev space `W^{1,1}(ℝ)`. So Calderón's
-identification `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales
-for `1 < p < ∞` fails at `p = 1`. -/
+/-- *$`H^{1,1}(\mathbb{R})` is not contained in $`W^{1,1}(\mathbb{R})`.* There is a real integrable
+function $`u` on $`\mathbb{R}` whose complexification lies in Mathlib's Bessel-potential space
+$`H^{1,1}(\mathbb{R})` but which agrees almost everywhere with no element of the weak-derivative
+Sobolev space $`W^{1,1}(\mathbb{R})`. So Calderón's identification
+{name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales for
+$`1 < p < \infty` fails at $`p = 1`. -/
 theorem exists_memSobolev_one_one_and_not_exists_wkp_value_eq :
     ∃ u : Lp ℝ 1 (volume : Measure ℝ),
       MemSobolev 1 1 (Lp.toTemperedDistribution (Complex.ofRealCLM.compLp u)) ∧
@@ -231,22 +241,22 @@ theorem exists_memSobolev_one_one_and_not_exists_wkp_value_eq :
     (tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half_sign
       (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop) 1 ξ)
 
-/-! ### `W^{1,1}(ℝ)` is not contained in `H^{1,1}(ℝ)` -/
+/-! ### $`W^{1,1}(\mathbb{R})` is not contained in $`H^{1,1}(\mathbb{R})` -/
 
-/-- The hypothesis that every real function of `W^{1,1}(ℝ)` lies in `H^{1,1}(ℝ)`, under which this
-section derives a contradiction. -/
+/-- The hypothesis that every real function of $`W^{1,1}(\mathbb{R})` lies in
+$`H^{1,1}(\mathbb{R})`, under which this section derives a contradiction. -/
 private abbrev WOneOneSubsetHOneOne : Prop :=
   ∀ u : Lp ℝ 1 (volume : Measure ℝ),
     (∃ w : Wkp volume ⊤ 1 1, (Wkp.value 1 w : ℝ → ℝ) =ᵐ[volume] u) →
       MemSobolev 1 1 (Lp.toTemperedDistribution (Complex.ofRealCLM.compLp u))
 
-/-- The value of `w ∈ W^{1,1}(ℝ)` as an element of `L¹(ℝ)`. -/
+/-- The value of $`w \in W^{1,1}(\mathbb{R})` as an element of $`L^1(\mathbb{R})`. -/
 private abbrev valueLp (w : W1p volume (⊤ : TopologicalSpace.Opens ℝ) 1) :
     Lp ℝ 1 (volume : Measure ℝ) :=
   castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top volume) (W1p.value w)
 
-/-- The complexified value of `w ∈ W^{1,1}(ℝ)` as a tempered distribution, a continuous real-linear
-function of `w`. -/
+/-- The complexified value of $`w \in W^{1,1}(\mathbb{R})` as a tempered distribution, a continuous
+real-linear function of $`w`. -/
 private def valueDistrCLM : W1p volume (⊤ : TopologicalSpace.Opens ℝ) 1 →L[ℝ] 𝓢'(ℝ, ℂ) :=
   ((Lp.toTemperedDistributionCLM ℂ volume 1).restrictScalars ℝ).comp
     ((Complex.ofRealCLM.compLpL 1 volume).comp
@@ -257,9 +267,9 @@ private theorem valueDistrCLM_apply (w : W1p volume (⊤ : TopologicalSpace.Open
     valueDistrCLM w = Lp.toTemperedDistribution (Complex.ofRealCLM.compLp (valueLp w)) :=
   (rfl)
 
-/-- If every real `W^{1,1}` function is `H^{1,1}`, then `J u ∈ L¹` for `u ∈ W^{1,1}(ℝ)`, with
-`‖J u‖₁ ≤ C ‖u‖_{W^{1,1}}`: the inclusion `W^{1,1}(ℝ) → H^{1,1}(ℝ)` is bounded by the closed graph
-theorem. -/
+/-- If every real $`W^{1,1}` function is $`H^{1,1}`, then $`J u \in L^1` for
+$`u \in W^{1,1}(\mathbb{R})`, with $`\|J u\|_1 \le C \|u\|_{W^{1,1}}`: the inclusion
+$`W^{1,1}(\mathbb{R}) \to H^{1,1}(\mathbb{R})` is bounded by the closed graph theorem. -/
 private theorem exists_besselPotential_valueDistrCLM_eq_and_norm_le (h : WOneOneSubsetHOneOne) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ w : W1p volume (⊤ : TopologicalSpace.Opens ℝ) 1,
       ∃ f : Lp ℂ 1 (volume : Measure ℝ),
@@ -285,10 +295,10 @@ private theorem exists_besselPotential_valueDistrCLM_eq_and_norm_le (h : WOneOne
   · rw [BesselPotentialSpace.norm_toLp_eq]
     exact Lc.le_opNorm w
 
-/-- **`T g` through Bessel potentials.** Let `g ∈ L²` be the weak derivative of
-`w ∈ W^{1,1}(ℝ)`, and let `J u = f` and `J^{-1} u = b` for the value `u` of `w` and some
-`f, b ∈ L¹`. Then `T g = -2πi (b - f)`: on the line `J u = J^{-1} (u - (2π)⁻² ∂ g)`, and
-`J^{-1} ∂ g = 2πi T g`. -/
+/-- *$`T g` through Bessel potentials.* Let $`g \in L^2` be the weak derivative of
+$`w \in W^{1,1}(\mathbb{R})`, and let $`J u = f` and $`J^{-1} u = b` for the value $`u` of {lean}`w`
+and some $`f, b \in L^1`. Then $`T g = -2\pi i (b - f)`: on the line
+$`J u = J^{-1} (u - (2\pi)^{-2} \partial g)`, and $`J^{-1} \partial g = 2\pi i T g`. -/
 private theorem toTemperedDistribution_fourierMultiplierCLM_eq
     {w : W1p volume (⊤ : TopologicalSpace.Opens ℝ) 1} {g : Lp ℝ 2 (volume : Measure ℝ)}
     (hg : HasWeakLineDerivOn volume ⊤ (valueLp w) g 1) {f b : Lp ℂ 1 (volume : Measure ℝ)}
@@ -315,9 +325,11 @@ private theorem toTemperedDistribution_fourierMultiplierCLM_eq
   rw [Lp.toTemperedDistribution_smul, Lp.toTemperedDistribution_sub, hf', sub_sub_cancel,
     ← Complex.coe_smul, smul_smul, smul_smul, hc, one_smul]
 
-/-- If every real `W^{1,1}` function is `H^{1,1}`, then `T` is bounded in the `L¹` norm on the
-derivatives of `W^{1,1}(ℝ)` functions: `‖T g‖₁ ≤ C ‖u‖_{W^{1,1}}` when `g ∈ L²` is the weak
-derivative of `u`, since `T g` is a combination of the `L¹` functions `J u` and `J^{-1} u`. -/
+/-- If every real $`W^{1,1}` function is $`H^{1,1}`, then $`T` is bounded in the $`L^1` norm on the
+derivatives of $`W^{1,1}(\mathbb{R})` functions: $`\|T g\|_1 \le C \|u\|_{W^{1,1}}` when
+$`g \in L^2` is the weak derivative of $`u`, since $`T g` is a combination of the $`L^1` functions
+$`J u` and $`J^{-1} u`.
+-/
 private theorem exists_eLpNorm_one_fourierMultiplierCLM_le_of_hasWeakLineDerivOn
     (h : WOneOneSubsetHOneOne) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : W1p volume (⊤ : TopologicalSpace.Opens ℝ) 1)
@@ -348,12 +360,13 @@ private theorem exists_eLpNorm_one_fourierMultiplierCLM_le_of_hasWeakLineDerivOn
 
 /-! ### The test functions: trapezoids with a steep ramp -/
 
-/-- The trapezoid that rises with slope `ε⁻¹` on `[-ε, 0]`, equals `1` on `[0, 1]`, falls with
-slope `-1` on `[1, 2]` and vanishes outside `[-ε, 2]`: the difference of the ramps of widths `ε`
-and `1` starting at `-ε` and at `1`. -/
+/-- The trapezoid that rises with slope $`\varepsilon^{-1}` on $`[-\varepsilon, 0]`, equals $`1` on
+$`[0, 1]`, falls with slope $`-1` on $`[1, 2]` and vanishes outside $`[-\varepsilon, 2]`: the
+difference of the ramps of widths {lean}`ε` and $`1` starting at $`-\varepsilon` and at $`1`. -/
 private def rampTrapezoid (ε x : ℝ) : ℝ := ramp (-ε) ε x - ramp 1 1 x
 
-/-- The derivative `ε⁻¹ 1_{(-ε, 0)} - 1_{(1, 2)}` of `rampTrapezoid ε`, away from its corners. -/
+/-- The derivative $`\varepsilon^{-1} 1_{(-\varepsilon, 0)} - 1_{(1, 2)}` of
+{lean}`rampTrapezoid ε`, away from its corners. -/
 private def rampTrapezoidDeriv (ε x : ℝ) : ℝ :=
   (Ioo (-ε) 0).indicator (fun _ ↦ ε⁻¹) x - (Ioo (1 : ℝ) 2).indicator (fun _ ↦ 1) x
 
@@ -361,7 +374,8 @@ private theorem lipschitzWith_rampTrapezoid (ε : ℝ) :
     LipschitzWith (‖ε‖₊⁻¹ + ‖(1 : ℝ)‖₊⁻¹) (rampTrapezoid ε) :=
   (lipschitzWith_ramp (-ε) ε).sub (lipschitzWith_ramp 1 1)
 
-/-- For `0 < ε ≤ 1`, `rampTrapezoid ε` takes values in `[-1, 1]` and vanishes outside `[-1, 2]`. -/
+/-- For $`0 < \varepsilon \le 1`, {lean}`rampTrapezoid ε` takes values in $`[-1, 1]` and vanishes
+outside $`[-1, 2]`. -/
 private theorem abs_rampTrapezoid_le {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) (x : ℝ) :
     |rampTrapezoid ε x| ≤ (Icc (-1 : ℝ) 2).indicator (fun _ ↦ 1) x := by
   unfold rampTrapezoid
@@ -381,7 +395,7 @@ private theorem ae_hasDerivAt_rampTrapezoid {ε : ℝ} (hε : 0 < ε) :
   filter_upwards [ae_hasDerivAt_ramp_sub_ramp (s := -ε) (t := 1) hε one_pos] with x h
   exact h.congr_deriv (by norm_num [rampTrapezoidDeriv])
 
-/-- The derivative of `rampTrapezoid ε` as an element of `L²(ℝ)`. -/
+/-- The derivative of {lean}`rampTrapezoid ε` as an element of $`L^2(\mathbb{R})`. -/
 private abbrev rampTrapezoidDeriv₂ (ε : ℝ) : Lp ℝ 2 (volume : Measure ℝ) :=
   indicatorConstLp 2 (s := Icc (-ε) 0) measurableSet_Icc measure_Icc_lt_top.ne ε⁻¹ -
     indicatorConstLp 2 (s := Icc (1 : ℝ) 2) measurableSet_Icc measure_Icc_lt_top.ne 1
@@ -392,21 +406,23 @@ private theorem rampTrapezoidDeriv₂_ae_eq (ε : ℝ) :
     ((indicatorConstLp_coeFn.trans (indicator_ae_eq_of_ae_eq_set Ioo_ae_eq_Icc.symm)).sub
       (indicatorConstLp_coeFn.trans (indicator_ae_eq_of_ae_eq_set Ioo_ae_eq_Icc.symm)))
 
-/-- `ε⁻¹` times the indicator of `[-ε, 0]` as an element of `L²(ℝ, ℂ)`. -/
+/-- $`\varepsilon^{-1}` times the indicator of $`[-\varepsilon, 0]` as an element of
+$`L^2(\mathbb{R}, \mathbb{C})`. -/
 private abbrev rampIndicator (ε : ℝ) : Lp ℂ 2 (volume : Measure ℝ) :=
   indicatorConstLp 2 (s := Icc (-ε) 0) measurableSet_Icc measure_Icc_lt_top.ne (ε : ℂ)⁻¹
 
-/-- The indicator of `[1, 2]` as an element of `L²(ℝ, ℂ)`. -/
+/-- The indicator of $`[1, 2]` as an element of $`L^2(\mathbb{R}, \mathbb{C})`. -/
 private abbrev indicatorIcc₁₂ : Lp ℂ 2 (volume : Measure ℝ) :=
   indicatorConstLp 2 (s := Icc (1 : ℝ) 2) measurableSet_Icc measure_Icc_lt_top.ne 1
 
-/-- The complexification of `rampTrapezoidDeriv₂ ε` is the difference of complex indicators. -/
+/-- The complexification of {lean}`rampTrapezoidDeriv₂ ε` is the difference of complex indicators.
+-/
 private theorem ofRealCLM_compLp_rampTrapezoidDeriv₂ (ε : ℝ) :
     Complex.ofRealCLM.compLp (rampTrapezoidDeriv₂ ε) = rampIndicator ε - indicatorIcc₁₂ := by
   rw [← ContinuousLinearMap.compLpₗ_apply, map_sub]
   simp
 
-/-- The derivative of `rampTrapezoid ε` has `L¹` norm at most `2`. -/
+/-- The derivative of {lean}`rampTrapezoid ε` has $`L^1` norm at most $`2`. -/
 private theorem eLpNorm_one_rampTrapezoidDeriv_le {ε : ℝ} (hε : 0 < ε) :
     eLpNorm (rampTrapezoidDeriv ε) 1 volume ≤ 2 := by
   refine (eLpNorm_sub_le le_rfl).trans ?_
@@ -423,8 +439,8 @@ private theorem eLpNorm_one_ofRealCLM_compLp_rampTrapezoidDeriv₂_le {ε : ℝ}
     rampTrapezoidDeriv₂_ae_eq ε] with x h₁ h₂
   rw [h₁, Complex.ofRealCLM_apply, Complex.norm_real, h₂]
 
-/-- For `0 < ε ≤ 1`, `rampTrapezoid ε` is represented in `W^{1,1}(ℝ)` with norm at most `5`, and
-its weak derivative is `rampTrapezoidDeriv₂ ε`. -/
+/-- For $`0 < \varepsilon \le 1`, {lean}`rampTrapezoid ε` is represented in $`W^{1,1}(\mathbb{R})`
+with norm at most $`5`, and its weak derivative is {lean}`rampTrapezoidDeriv₂ ε`. -/
 private theorem exists_w1p_hasWeakLineDerivOn_rampTrapezoid {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     ∃ w : W1p volume (⊤ : TopologicalSpace.Opens ℝ) 1,
       HasWeakLineDerivOn volume ⊤ (valueLp w) (rampTrapezoidDeriv₂ ε) 1 ∧ ‖w‖ ≤ 5 := by
@@ -470,10 +486,11 @@ private theorem exists_w1p_hasWeakLineDerivOn_rampTrapezoid {ε : ℝ} (hε : 0 
       h.trans ((add_le_add hu₁' hg₁').trans_eq (by norm_num))
     rwa [← ofReal_norm, ENNReal.ofReal_le_ofReal_iff (by norm_num)] at h5
 
-/-- On `(0, 1)`, the Hilbert transform of the derivative of `rampTrapezoid ε` is at least
-`π⁻¹ (x + ε)⁻¹`: off the supports of the indicators it is
-`π⁻¹ (ε⁻¹ log ((x + ε) / x) - log ((x - 1) / (x - 2)))`, where the second logarithm is negative
-and `log ((x + ε) / x) ≥ ε / (x + ε)`. -/
+/-- On $`(0, 1)`, the Hilbert transform of the derivative of {lean}`rampTrapezoid ε` is at least
+$`\pi^{-1} (x + \varepsilon)^{-1}`: off the supports of the indicators it is
+$`\pi^{-1} (\varepsilon^{-1} \log ((x + \varepsilon) / x) - \log ((x - 1) / (x - 2)))`, where the
+second logarithm is negative and
+$`\log ((x + \varepsilon) / x) \ge \varepsilon / (x + \varepsilon)`. -/
 private theorem ae_inv_le_norm_rieszTransform_rampTrapezoidDeriv₂ {ε : ℝ} (hε : 0 < ε) :
     ∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1), π⁻¹ * (x + ε)⁻¹ ≤
       ‖rieszTransform ℂ (1 : ℝ) (Complex.ofRealCLM.compLp (rampTrapezoidDeriv₂ ε)) x‖ := by
@@ -508,7 +525,9 @@ private theorem continuousOn_inv_add_Icc {ε : ℝ} (hε : 0 < ε) :
   (by fun_prop : Continuous fun x : ℝ ↦ x + ε).continuousOn.inv₀
     fun x hx ↦ (by linarith [hx.1] : 0 < x + ε).ne'
 
-/-- `∫₀¹ (π⁻¹ (x + ε)⁻¹ - A) dx = π⁻¹ log ((1 + ε) / ε) - A`. -/
+/-- The integral $`\int_0^1 (\pi^{-1} (x + \varepsilon)^{-1} - A) \, dx` equals
+$`\pi^{-1} \log((1 + \varepsilon) / \varepsilon) - A`.
+-/
 private theorem setIntegral_Ioo_inv_add_sub {ε : ℝ} (hε : 0 < ε) (A : ℝ) :
     ∫ x in Ioo (0 : ℝ) 1, (π⁻¹ * (x + ε)⁻¹ - A) = π⁻¹ * Real.log ((1 + ε) / ε) - A := by
   rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
@@ -518,12 +537,13 @@ private theorem setIntegral_Ioo_inv_add_sub {ε : ℝ} (hε : 0 < ε) (A : ℝ) 
   simp [intervalIntegral.integral_comp_add_right (fun x ↦ x⁻¹),
     integral_inv_of_pos hε (by linarith : 0 < 1 + ε)]
 
-/-- The bound `2 ‖ψ‖₁` for the multiplier `S` with the integrable symbol
-`ψ = besselDerivSymbolSubSign`, applied to the derivatives of the trapezoids. -/
+/-- The bound $`2 \|\psi\|_1` for the multiplier $`S` with the integrable symbol
+{forward_lean}`ψ = besselDerivSymbolSubSign`, applied to the derivatives of the trapezoids. -/
 private abbrev subSignBound : ℝ := (eLpNorm besselDerivSymbolSubSign 1 volume).toReal * 2
 
-/-- The multiplier `S` with the integrable symbol `besselDerivSymbolSubSign` is bounded by
-`subSignBound` on the derivative of `rampTrapezoid ε`, whose `L¹` norm is at most `2`. -/
+/-- The multiplier $`S` with the integrable symbol {name}`besselDerivSymbolSubSign` is bounded by
+{name}`subSignBound` on the derivative of {lean}`rampTrapezoid ε`, whose $`L^1` norm is at most
+$`2`. -/
 private theorem ae_norm_fourierMultiplierCLM_rampTrapezoidDeriv₂_le {ε : ℝ} (hε : 0 < ε) :
     ∀ᵐ x ∂volume, ‖Lp.fourierMultiplierCLM ℂ (memLp_top_besselDerivSymbolSubSign.toLp _)
       (Complex.ofRealCLM.compLp (rampTrapezoidDeriv₂ ε)) x‖ ≤ subSignBound := by
@@ -541,9 +561,10 @@ private theorem ae_norm_fourierMultiplierCLM_rampTrapezoidDeriv₂_le {ε : ℝ}
   rw [← ofReal_norm] at hx
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 (hx.trans hSA)
 
-/-- On `(0, 1)`, `T` applied to the derivative of `rampTrapezoid ε` is at least
-`π⁻¹ (x + ε)⁻¹ - subSignBound`: it is `i H` of the derivative, bounded below by
-`ae_inv_le_norm_rieszTransform_rampTrapezoidDeriv₂`, plus `S` of it, bounded by `subSignBound`. -/
+/-- On $`(0, 1)`, $`T` applied to the derivative of {lean}`rampTrapezoid ε` is at least
+$`\pi^{-1} (x + \varepsilon)^{-1} -` {name}`subSignBound`: it is $`i H` of the derivative, bounded
+below by {name}`ae_inv_le_norm_rieszTransform_rampTrapezoidDeriv₂`, plus $`S` of it, bounded by
+{name}`subSignBound`. -/
 private theorem ae_inv_sub_le_norm_fourierMultiplierCLM_rampTrapezoidDeriv₂ {ε : ℝ}
     (hε : 0 < ε) :
     ∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1), π⁻¹ * (x + ε)⁻¹ - subSignBound ≤
@@ -562,9 +583,9 @@ private theorem ae_inv_sub_le_norm_fourierMultiplierCLM_rampTrapezoidDeriv₂ {�
   rw [add_sub_cancel_right, norm_smul, Complex.norm_I, one_mul] at h₅
   linarith
 
-/-- An `L¹` bound `K` on `T` applied to the derivative of `rampTrapezoid ε` bounds
-`π⁻¹ log ((1 + ε) / ε) - subSignBound`, the integral over `(0, 1)` of the lower bound
-`ae_inv_sub_le_norm_fourierMultiplierCLM_rampTrapezoidDeriv₂`. -/
+/-- An $`L^1` bound {lean}`K` on $`T` applied to the derivative of {lean}`rampTrapezoid ε` bounds
+$`\pi^{-1} \log((1 + \varepsilon) / \varepsilon) -` {name}`subSignBound`, the integral over
+$`(0, 1)` of the lower bound {name}`ae_inv_sub_le_norm_fourierMultiplierCLM_rampTrapezoidDeriv₂`. -/
 private theorem inv_mul_log_sub_le_of_eLpNorm_le {ε : ℝ} (hε : 0 < ε) {K : ℝ} (hK : 0 ≤ K)
     (hT : eLpNorm (Lp.fourierMultiplierCLM ℂ (memLp_top_besselDerivSymbol.toLp _)
       (Complex.ofRealCLM.compLp (rampTrapezoidDeriv₂ ε))) 1 volume ≤ ENNReal.ofReal K) :
@@ -585,12 +606,12 @@ private theorem inv_mul_log_sub_le_of_eLpNorm_le {ε : ℝ} (hε : 0 < ε) {K : 
           ← eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable T)]
         exact ENNReal.toReal_le_of_le_ofReal hK hT
 
-/-- **`W^{1,1}(ℝ)` is not contained in `H^{1,1}(ℝ)`.** There is a real integrable function `u` on
-`ℝ` that agrees almost everywhere with an element of the weak-derivative Sobolev space
-`W^{1,1}(ℝ)` but whose complexification does not lie in Mathlib's Bessel-potential space
-`H^{1,1}(ℝ)`. So Calderón's identification
-`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales for `1 < p < ∞`
-fails at `p = 1` in this direction as well. -/
+/-- *$`W^{1,1}(\mathbb{R})` is not contained in $`H^{1,1}(\mathbb{R})`.* There is a real integrable
+function $`u` on $`\mathbb{R}` that agrees almost everywhere with an element of the weak-derivative
+Sobolev space $`W^{1,1}(\mathbb{R})` but whose complexification does not lie in Mathlib's
+Bessel-potential space $`H^{1,1}(\mathbb{R})`. So Calderón's identification
+{name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` of the two scales for
+$`1 < p < \infty` fails at $`p = 1` in this direction as well. -/
 theorem exists_wkp_value_ae_eq_and_not_memSobolev_one_one :
     ∃ u : Lp ℝ 1 (volume : Measure ℝ),
       (∃ w : Wkp volume ⊤ 1 1, (Wkp.value 1 w : ℝ → ℝ) =ᵐ[volume] u) ∧

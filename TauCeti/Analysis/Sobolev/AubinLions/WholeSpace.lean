@@ -11,47 +11,52 @@ public import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Normed.Group.CompactSupport
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Aubin–Lions theorem on the whole space
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-`F` a finite-dimensional real inner product space. Write `H¹(E, F)` for the first-order Sobolev
-space `TauCeti.WeakDerivStep μ ⊤ 2 (id)` of `F`-valued fields on `E`, and `H⁻¹(E, F)` for its dual.
-A field `u ∈ H¹(E, F)` acts on `H¹(E, F)` through the `L²` pairing `v ↦ ∫ ⟪u, v⟫`, which is
-`ι.gelfandDual (ι u)` for the field map `ι : H¹(E, F) → L²(E, F)`.
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+$`F` a finite-dimensional real inner product space. Write $`H^1(E, F)` for the first-order Sobolev
+space of $`F`-valued fields on $`E` (the graph space {name}`TauCeti.WeakDerivStep` for $`\mu` on
+all of $`E`, with exponent $`2` and the identity of $`L^2(E, F)` as base), and $`H^{-1}(E, F)` for
+its dual. A field $`u \in H^1(E, F)` acts on $`H^1(E, F)` through the $`L^2` pairing
+$`v \mapsto \int \langle u, v \rangle`, which is the Gelfand dual of $`\iota` applied to $`\iota(u)`
+for the field map $`\iota : H^1(E, F) \to L^2(E, F)`.
 
 This file proves the local form of the Aubin–Lions theorem used on the whole space: for
-`1 ≤ p ≤ ∞`, a sequence `uₙ` bounded in `Lᵖ(a, b; H¹(E, F))`, whose time derivatives, taken in
-`H⁻¹(E, F)`, are bounded in `Lʳ(a, b; H⁻¹(E, F))` for some `r > 1`, has a subsequence whose
-restrictions to `B` converge in `Lᵖ(a, b; L²(B, F))` for every bounded set `B ⊆ E`
-(`TauCeti.exists_subseq_forall_isBounded_tendsto_eLpNorm_restrictOfSubsetL_of_hasWeakLineDerivOn`).
-This is the compactness step in the construction of Leray–Hopf weak solutions of the
-Navier–Stokes equations on the whole space, with `p = 2`.
+$`1 \le p \le \infty`, a sequence $`u_n` bounded in $`L^p(a, b; H^1(E, F))`, whose time derivatives,
+taken in $`H^{-1}(E, F)`, are bounded in $`L^r(a, b; H^{-1}(E, F))` for some $`r > 1`, has a
+subsequence whose restrictions to $`B` converge in $`L^p(a, b; L^2(B, F))` for every bounded set
+$`B \subseteq E`
+({forward}`TauCeti.exists_subseq_forall_isBounded_tendsto_eLpNorm_restrictOfSubsetL_of_hasWeakLineDerivOn`).
+This is the compactness step in the construction of Leray–Hopf weak solutions of the Navier–Stokes
+equations on the whole space, with $`p = 2`.
 
-The conclusion is only local, and global convergence in `Lᵖ(a, b; L²(E, F))` fails in general.
-When `E` has positive dimension, pick a nonzero vector `e ∈ E`: the translates `u(· - n e)` of a
-fixed nonzero `u ∈ H¹(E, F)`, constant in time, are bounded with zero time derivative, and have no
-subsequence converging in `L²(E, F)`.
+The conclusion is only local, and global convergence in $`L^p(a, b; L^2(E, F))` fails in general.
+When $`E` has positive dimension, pick a nonzero vector $`e \in E`: the translates $`u(\cdot - n e)`
+of a fixed nonzero $`u \in H^1(E, F)`, constant in time, are bounded with zero time derivative, and
+have no subsequence converging in $`L^2(E, F)`.
 
 ## Proof
 
-Fix a smooth cutoff `χ` with compact support, equal to one on a ball. Multiplication by `χ`
-followed by the field map, `u ↦ χ u`, is a compact operator `H¹(E, F) → L²(E, F)`
-(`TauCeti.WeakDerivStep.isCompactOperator_comp_prevL_comp_smulLeftCLM`), and multiplication by
-`χ` is symmetric for the `L²` pairing
-(`TauCeti.WeakDerivStep.inner_prev_smulLeftCLM`). The form of the abstract theorem with the time
-derivative in the dual,
-`IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual`, then gives a
-subsequence along which `χ uₙ` converges in `Lᵖ(a, b; L²(E, F))`, hence `uₙ` converges on the ball
-where `χ = 1`. A diagonal extraction over the balls of integer radius gives one subsequence for
-every bounded set.
+Fix a smooth cutoff $`\chi` with compact support, equal to one on a ball. Multiplication by $`\chi`
+followed by the field map, $`u \mapsto \chi u`, is a compact operator $`H^1(E, F) \to L^2(E, F)`
+({name}`TauCeti.WeakDerivStep.isCompactOperator_comp_prevL_comp_smulLeftCLM`), and multiplication by
+$`\chi` is symmetric for the $`L^2` pairing ({name}`TauCeti.WeakDerivStep.inner_prev_smulLeftCLM`).
+The form of the abstract theorem with the time derivative in the dual,
+{name}`IsCompactOperator.exists_subseq_tendsto_eLpNorm_of_hasWeakLineDerivOn_gelfandDual`, then
+gives a subsequence along which $`\chi u_n` converges in $`L^p(a, b; L^2(E, F))`, hence $`u_n`
+converges on the ball where $`\chi = 1`. A diagonal extraction over the balls of integer radius
+gives one subsequence for every bounded set.
 
 ## References
 
-* J.-L. Lions, *Quelques méthodes de résolution des problèmes aux limites non linéaires*,
+* J.-L. Lions, _Quelques méthodes de résolution des problèmes aux limites non linéaires_,
   Dunod, 1969, Chapitre 1, Théorème 5.1.
-* J. Simon, *Compact sets in the space `Lᵖ(0, T; B)`*, Ann. Mat. Pura Appl. **146** (1987),
+* J. Simon, _Compact sets in the space $`L^p(0, T; B)`_, Ann. Mat. Pura Appl. *146* (1987),
   65–96, Corollary 4.
 -/
 
@@ -71,30 +76,31 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
     (WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp F 2 (μ.restrict (⊤ : Opens E)))))}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- A smooth function with compact support is bounded on `⊤ : Opens E`, the bound that
-`WeakDerivStep.smulLeftCLM` asks of a multiplier on the whole space. -/
+/-- A smooth function with compact support is bounded on {lean}`⊤ : Opens E`, the bound that
+{name}`WeakDerivStep.smulLeftCLM` asks of a multiplier on the whole space. -/
 private theorem exists_forall_mem_top_norm_le {ψ : E → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hc : HasCompactSupport ψ) : ∃ C, ∀ x ∈ (⊤ : Opens E), ‖ψ x‖ ≤ C :=
   hψ.continuous.continuousOn.exists_forall_norm_le_of_hasCompactSupport (⊤ : Opens E).isOpen hc
     (subset_univ _)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- A smooth function with compact support has bounded derivative on `⊤ : Opens E`, the derivative
-bound that `WeakDerivStep.smulLeftCLM` asks of a multiplier on the whole space. -/
+/-- A smooth function with compact support has bounded derivative on {lean}`⊤ : Opens E`, the
+derivative bound that {name}`WeakDerivStep.smulLeftCLM` asks of a multiplier on the whole space. -/
 private theorem exists_forall_mem_top_norm_fderiv_le {ψ : E → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hc : HasCompactSupport ψ) : ∃ C, ∀ x ∈ (⊤ : Opens E), ‖fderiv ℝ ψ x‖ ≤ C :=
   (hψ.of_le (by exact_mod_cast le_top)).contDiffOn
     |>.exists_forall_norm_fderiv_le_of_hasCompactSupport (⊤ : Opens E).isOpen hc (subset_univ _)
 
-/-- Multiplication by a smooth function `ψ` with compact support, as an operator on `H¹(E, F)`. -/
+/-- Multiplication by a smooth function {lean}`ψ` with compact support, as an operator on
+$`H^1(E, F)`. -/
 private noncomputable def cutoffL {ψ : E → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
     WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp F 2 (μ.restrict (⊤ : Opens E)))) →L[ℝ]
       WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp F 2 (μ.restrict (⊤ : Opens E)))) :=
   WeakDerivStep.smulLeftCLM ψ hψ.contDiffOn (exists_forall_mem_top_norm_le hψ hc)
     (exists_forall_mem_top_norm_fderiv_le hψ hc) fun _ _ ↦ rfl
 
-/-- If `ψ = 1` almost everywhere on `B`, then multiplication by `ψ` leaves the restriction to `B` of
-the field of `w ∈ H¹(E, F)` unchanged. -/
+/-- If $`\psi = 1` almost everywhere on {lean}`B`, then multiplication by {lean}`ψ` leaves the
+restriction to {lean}`B` of the field of $`w \in H^1(E, F)` unchanged. -/
 private theorem restrictOfSubsetL_prev_cutoffL {ψ : E → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hc : HasCompactSupport ψ) {B : Set E} (hB : ∀ᵐ x ∂μ.restrict B, ψ x = 1)
     (w : WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp F 2 (μ.restrict (⊤ : Opens E))))) :
@@ -112,9 +118,9 @@ private theorem restrictOfSubsetL_prev_cutoffL {ψ : E → ℝ} (hψ : ContDiff 
     ae_mono (Measure.restrict_mono_set μ (subset_univ B)) hψw, hB] with x hx₁ hx₂ hx₃ hx
   rw [hx₁, hx₂, hx₃, hx, one_smul]
 
-/-- The Aubin–Lions theorem on the whole space for the localized fields `ψ u n`, where `ψ` is a
-smooth function with compact support: a subsequence of `ψ u n` converges in
-`Lᵖ(a, b; L²(E, F))`. -/
+/-- The Aubin–Lions theorem on the whole space for the localized fields $`\psi u n`, where {lean}`ψ`
+is a smooth function with compact support: a subsequence of $`\psi u n` converges in
+$`L^p(a, b; L^2(E, F))`. -/
 private theorem exists_subseq_tendsto_eLpNorm_prev_cutoffL {ψ : E → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hc : HasCompactSupport ψ) (hp : 1 ≤ p) (hr : 1 < r)
     (huM : ∀ n, eLpNorm (u n) p (volume.restrict (Ioo a b)) ≤ M)
@@ -185,11 +191,12 @@ private theorem exists_subseq_forall_subset_ball_tendsto_eLpNorm (hp : 1 ≤ p) 
           simp only [map_sub, hL, restrictOfSubsetL_prev_cutoffL _ _ hχB]
     _ ≤ _ := L.eLpNorm_comp_le.trans (mul_le_of_le_one_left' hL1)
 
-/-- **The Aubin–Lions theorem on the whole space, local form.** Let `1 ≤ p ≤ ∞` and `1 < r ≤ ∞`.
-Let `u n` be bounded in `Lᵖ(a, b; H¹(E, F))`, and let the `H⁻¹(E, F)`-valued functions
-`t ↦ (v ↦ ∫ ⟪u n t, v⟫)` have weak time derivatives `u' n` on `(a, b)` bounded in
-`Lʳ(a, b; H⁻¹(E, F))`. Then for one subsequence of `u n`, the restrictions of the fields to `B`
-(`Lp.restrictOfSubsetL`) converge in `Lᵖ(a, b; L²(B, F))` for every bounded set `B ⊆ E`. -/
+/-- *The Aubin–Lions theorem on the whole space, local form.* Let $`1 \le p \le \infty` and
+$`1 < r \le \infty`. Let $`u(n)` be bounded in $`L^p(a, b; H^1(E, F))`, and let the
+$`H^{-1}(E, F)`-valued functions $`t \mapsto (v \mapsto \int \langle u(n, t), v \rangle)` have weak
+time derivatives $`u'(n)` on $`(a, b)` bounded in $`L^r(a, b; H^{-1}(E, F))`. Then for one
+subsequence of $`u(n)`, the restrictions of the fields to $`B` ({name}`Lp.restrictOfSubsetL`)
+converge in $`L^p(a, b; L^2(B, F))` for every bounded set $`B \subseteq E`. -/
 theorem exists_subseq_forall_isBounded_tendsto_eLpNorm_restrictOfSubsetL_of_hasWeakLineDerivOn
     (hp : 1 ≤ p)
     (hr : 1 < r) (huM : ∀ n, eLpNorm (u n) p (volume.restrict (Ioo a b)) ≤ M)

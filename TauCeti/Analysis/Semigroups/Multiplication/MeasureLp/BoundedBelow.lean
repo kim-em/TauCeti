@@ -10,25 +10,27 @@ import TauCeti.Analysis.Semigroups.Generator.ExponentialShift
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Shift
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Measure-space Lᵖ multiplication semigroups with multipliers bounded below
 
-For an almost everywhere measurable real multiplier `m` with almost everywhere lower bound `b`,
-`S(t)f = exp (-t * m) • f` defines a C₀-semigroup on `Lᵖ(μ; E)`, `1 ≤ p < ∞`.
-Its growth exponent is `-b`, its generator acts as multiplication by `-m`, and its generator
-domain is exactly the vectors for which `m • f` belongs to Lᵖ. For `λ > -b`, the resolvent
-is multiplication by `(λ + m)⁻¹`. The measure is arbitrary and the multiplier may be unbounded
-above or negative on a set of positive measure.
+For an almost everywhere measurable real multiplier $`m` with almost everywhere lower bound $`b`,
+$`S(t)f = \exp(-t m) \cdot f` defines a C₀-semigroup on $`L^p(\mu; E)`, $`1 \le p < \infty`. Its
+growth exponent is $`-b`, its generator acts as multiplication by $`-m`, and its generator domain is
+exactly the vectors for which $`m \cdot f` belongs to Lᵖ. For $`\lambda > -b`, the resolvent is
+multiplication by $`(\lambda + m)^{-1}`. The measure is arbitrary and the multiplier may be
+unbounded above or negative on a set of positive measure.
 
-The construction exponentially shifts the nonnegative multiplication semigroup for `(m - b)⁺`.
+The construction exponentially shifts the nonnegative multiplication semigroup for $`(m - b)^+`.
 All action formulas hold almost everywhere; changing the multiplier on a null set or choosing
 a different lower bound does not change the semigroup. The argument uses the same exponential
 shift as the discrete ℓᵖ construction in
-`TauCeti.Analysis.Semigroups.Multiplication.Lp.BoundedBelow`.
+{module -checked}`TauCeti.Analysis.Semigroups.Multiplication.Lp.BoundedBelow`.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section I.4.c (multiplication semigroups).
 -/
 
@@ -44,14 +46,14 @@ namespace TauCeti.Semigroups.StronglyContinuousSemigroup
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : α → ℝ}
 
-/-- Multiplication by `exp (-t * m)` on measure-space Lᵖ for a real multiplier with an
+/-- Multiplication by $`\exp (-t \cdot m)` on measure-space Lᵖ for a real multiplier with an
 almost everywhere lower bound. No upper bound or finiteness of the measure is required. -/
 def ofMeasureLpMultiplication (hm : AEMeasurable m μ) (hp : p ≠ ∞) (b : ℝ)
     (_hb : ∀ᵐ a ∂μ, b ≤ m a) : StronglyContinuousSemigroup (Lp E p μ) :=
   (ContractionSemigroup.ofMeasureLpMultiplication
     (m := fun a => (m a - b).toNNReal) (by fun_prop) hp).toStronglyContinuousSemigroup.expShift b
 
-/-- The real multiplication semigroup acts by `exp (-t * m)` almost everywhere. -/
+/-- The real multiplication semigroup acts by $`\exp (-t \cdot m)` almost everywhere. -/
 @[simp]
 theorem ofMeasureLpMultiplication_apply_apply_ae (hm : AEMeasurable m μ) (hp : p ≠ ∞)
     (b : ℝ) (hb : ∀ᵐ a ∂μ, b ≤ m a) (t : ℝ≥0) (f : Lp E p μ) :
@@ -84,7 +86,8 @@ theorem ofMeasureLpMultiplication_congr_ae {n : α → ℝ}
     ofMeasureLpMultiplication_apply_apply_ae hn hp c hc t f, hmn] with a hS hT ha
   rw [hS, hT, ha]
 
-/-- A lower bound `b` on the multiplier gives growth exponent `-b` and growth constant one. -/
+/-- A lower bound {lean}`b` on the multiplier gives growth exponent $`-b` and growth constant one.
+-/
 theorem ofMeasureLpMultiplication_hasGrowthBound (hm : AEMeasurable m μ) (hp : p ≠ ∞)
     (b : ℝ) (hb : ∀ᵐ a ∂μ, b ≤ m a) :
     (ofMeasureLpMultiplication (E := E) hm hp b hb).HasGrowthBound (-b) 1 := by
@@ -93,7 +96,7 @@ theorem ofMeasureLpMultiplication_hasGrowthBound (hm : AEMeasurable m μ) (hp : 
     (ContractionSemigroup.ofMeasureLpMultiplication (E := E) (p := p)
       (m := fun a => (m a - b).toNNReal) (by fun_prop) hp).hasGrowthBound.expShift (lambda := b)
 
-/-- The generator acts as multiplication by `-m` almost everywhere. -/
+/-- The generator acts as multiplication by $`-m` almost everywhere. -/
 @[simp]
 theorem ofMeasureLpMultiplication_generator_apply_ae (hm : AEMeasurable m μ) (hp : p ≠ ∞)
     (b : ℝ) (hb : ∀ᵐ a ∂μ, b ≤ m a)
@@ -118,8 +121,8 @@ theorem ofMeasureLpMultiplication_generator_apply_ae (hm : AEMeasurable m μ) (h
     Real.coe_toNNReal _ (sub_nonneg.mpr ha)]
   module
 
-/-- The generator domain consists exactly of the vectors whose product with `m` belongs to Lᵖ.
-Neither boundedness of `m` nor finiteness of the measure is needed. -/
+/-- The generator domain consists exactly of the vectors whose product with {lean}`m` belongs to Lᵖ.
+Neither boundedness of {lean}`m` nor finiteness of the measure is needed. -/
 theorem ofMeasureLpMultiplication_mem_domain_iff (hm : AEMeasurable m μ) (hp : p ≠ ∞)
     (b : ℝ) (hb : ∀ᵐ a ∂μ, b ≤ m a) (f : Lp E p μ) :
     f ∈ (ofMeasureLpMultiplication hm hp b hb).domain ↔ MemLp (fun a => m a • f a) p μ := by
@@ -142,7 +145,7 @@ theorem ofMeasureLpMultiplication_mem_domain_iff (hm : AEMeasurable m μ) (hp : 
 
 variable [CompleteSpace E]
 
-/-- Above the growth exponent, the generator resolvent multiplies by `(λ + m)⁻¹`
+/-- Above the growth exponent, the generator resolvent multiplies by $`(\lambda + m)^{-1}`
 almost everywhere. The spectral parameter need not be positive. -/
 @[simp]
 theorem ofMeasureLpMultiplication_generator_resolvent_apply_ae (hm : AEMeasurable m μ)

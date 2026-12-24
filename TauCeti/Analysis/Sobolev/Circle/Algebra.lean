@@ -9,51 +9,57 @@ public import TauCeti.Analysis.Sobolev.Circle.Basic
 public import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
 public import Mathlib.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.Normed.Lp.DiscreteConvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products on the circle Sobolev spaces `H^s` for `s > 1/2`
+# Products on the circle Sobolev spaces $`H^s` for $`s > 1/2`
 
-For `s > 1/2` the Fourier-coefficient Sobolev space `H^s` of the circle is an algebra: the
-product of two functions corresponds to the convolution of their Fourier coefficients, and
-convolution maps `H^s × H^s` boundedly to `H^s`. More generally, a continuous bilinear map
-`L : E →L[ℂ] E' →L[ℂ] F` induces a bounded bilinear map `H^s(E) × H^s(E') → H^s(F)`, which on
-continuous representatives is `x ↦ L (a x) (b x)`.
+For $`s > 1/2` the Fourier-coefficient Sobolev space $`H^s` of the circle is an algebra: the product
+of two functions corresponds to the convolution of their Fourier coefficients, and convolution maps
+$`H^s \times H^s` boundedly to $`H^s`. More generally, a continuous bilinear map
+$`L : E \times E' \to F` induces a bounded bilinear map $`H^s(E) \times H^s(E') \to H^s(F)`, which
+on continuous representatives is $`x \mapsto L(a(x), b(x))`.
 
 The coefficient estimate is
-`DiscreteConvolution.tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le`; this file transfers it
-to the spaces `TauCeti.CircleSobolev s E` and identifies the result with pointwise products of the
-continuous functions `CircleSobolev.toContinuousMap`.
+{name}`DiscreteConvolution.tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le`; this file transfers
+it to the spaces $`H^s(E)` ({name}`TauCeti.CircleSobolev`) and identifies the result with
+pointwise products of the continuous functions
+{name (full := TauCeti.CircleSobolev.toContinuousMap)}`CircleSobolev.toContinuousMap`.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.convolution hs L`: for `s > 1/2`, the continuous bilinear map
-  `H^s(E) → H^s(E') → H^s(F)` whose coefficients are the discrete convolution
-  `a.coeff ⋆₊[L] b.coeff`.
-* For a complete normed `ℂ`-algebra `A` and `[Fact (1 / 2 < s)]`, the ring structure on
-  `CircleSobolev s A` with this product and unit `single 0 1` (commutative when `A` is), and the
-  algebra structure over `ℂ`.
-* `TauCeti.CircleSobolev.toContinuousMapAlgHom`: `toContinuousMap` as an algebra homomorphism
-  `H^s(A) →ₐ[ℂ] C(AddCircle T, A)`.
+* {forward}`TauCeti.CircleSobolev.convolution` applied to $`hs` and $`L`: for $`s > 1/2`, the
+  continuous bilinear map $`H^s(E) \to H^s(E') \to H^s(F)` whose coefficients are the discrete
+  convolution $`\operatorname{coeff}(a) \star_{+,L} \operatorname{coeff}(b)`.
+* For a complete normed $`\mathbb{C}`-algebra $`A` and {forward_lean}`[Fact (1 / 2 < s)]`, the ring
+  structure on $`H^s(A)` with this product and unit $`\operatorname{single}(0, 1)`
+  (commutative when $`A` is), and the algebra structure over $`\mathbb{C}`.
+* {forward}`TauCeti.CircleSobolev.toContinuousMapAlgHom`:
+  {name (full := TauCeti.CircleSobolev.toContinuousMap)}`toContinuousMap` as an algebra
+  homomorphism over $`\mathbb{C}` from $`H^s(A)` to $`C(\operatorname{AddCircle}(T), A)`.
 
 ## Main statements
 
-* `TauCeti.CircleSobolev.norm_convolution_le`: the product estimate
-  `‖convolution hs L a b‖ ≤ 2 ^ (s + 1) √(∑ₙ (1 + |n|) ^ (-2 s)) ‖L‖ ‖a‖ ‖b‖`.
-* `TauCeti.CircleSobolev.toContinuousMap_convolution_apply`: on continuous representatives the
-  bilinear map is pointwise, `x ↦ L (a x) (b x)`.
-* `TauCeti.CircleSobolev.toContinuousMap_mul` and `TauCeti.CircleSobolev.norm_mul_le`: the product
-  of `H^s(A)` is the pointwise product, and
-  `‖a * b‖ ≤ 2 ^ (s + 1) √(∑ₙ (1 + |n|) ^ (-2 s)) ‖a‖ ‖b‖`.
-* `TauCeti.CircleSobolev.norm_list_prod_le` and `TauCeti.CircleSobolev.norm_pow_le`: the same
-  estimate for finite products and powers, `‖a ^ k‖ ≤ mulConst s ^ (k - 1) ‖a‖ ^ k`, where
-  `TauCeti.CircleSobolev.mulConst s` is the maximum of `1` and the constant above.
+* {forward}`TauCeti.CircleSobolev.norm_convolution_le`: the product estimate
+  $`\|\operatorname{convolution}(hs, L, a, b)\| \le 2^{s+1} \sqrt{\sum_n (1 + |n|)^{-2s}}\, \|L\| \|a\| \|b\|`.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_convolution_apply`: on continuous representatives
+  the bilinear map is pointwise, $`x \mapsto L(a(x), b(x))`.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_mul` and
+  {forward}`TauCeti.CircleSobolev.norm_mul_le`: the product of $`H^s(A)` is the pointwise product,
+  and $`\|a \cdot b\| \le 2^{s+1} \sqrt{\sum_n (1 + |n|)^{-2s}}\, \|a\| \|b\|`.
+* {forward}`TauCeti.CircleSobolev.norm_list_prod_le` and
+  {forward}`TauCeti.CircleSobolev.norm_pow_le`: the same estimate for finite products and powers,
+  $`\|a^k\| \le \operatorname{mulConst}(s)^{k-1} \|a\|^k`, where
+  {forward_lean}`TauCeti.CircleSobolev.mulConst s` is the maximum of $`1` and the constant above.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13, Section 3 (Sobolev spaces as
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13, Section 3 (Sobolev spaces as
   algebras).
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699 (products of boundary maps in Hardy decompositions).
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699 (products of boundary maps in Hardy decompositions).
 -/
 
 public section
@@ -83,8 +89,8 @@ section Convolution
 
 variable [CompleteSpace F]
 
-/-- For `s > 1/2`, the convolution of the coefficients of `a ∈ H^s(E)` and `b ∈ H^s(E')` exists
-and is again weighted square-summable. -/
+/-- For $`s > 1/2`, the convolution of the coefficients of $`a \in H^s(E)` and $`b \in H^s(E')`
+exists and is again weighted square-summable. -/
 private theorem addConvolutionExists_and_memℓp (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] F)
     (a : CircleSobolev s E) (b : CircleSobolev s E') :
     AddConvolutionExists L.toLinearMap₁₂ a.coeff b.coeff ∧
@@ -93,7 +99,8 @@ private theorem addConvolutionExists_and_memℓp (hs : 1 / 2 < s) (L : E →L[�
     L hs (summable_sq_weight_mul_norm_coeff a) (summable_sq_weight_mul_norm_coeff b)
   exact ⟨h₁, (memℓp_weight_smul_iff _).2 (by simpa only [weight_def] using h₂)⟩
 
-/-- The element of `H^s(F)` with coefficients `a.coeff ⋆₊[L] b.coeff`. -/
+/-- The element of $`H^s(F)` with coefficients
+$`\operatorname{coeff}(a) \star_{+,L} \operatorname{coeff}(b)`. -/
 private def convolutionAux (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] F) (a : CircleSobolev s E)
     (b : CircleSobolev s E') : CircleSobolev s F where
   coeff := a.coeff ⋆₊[L.toLinearMap₁₂] b.coeff
@@ -121,11 +128,11 @@ private theorem norm_convolutionAux_le (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L
   simp only [mul_pow, Real.sq_sqrt hK, h4]
   ring
 
-/-- **The product on `H^s`, `s > 1/2`.** A continuous bilinear map `L : E →L[ℂ] E' →L[ℂ] F`
-induces the continuous bilinear map `H^s(E) → H^s(E') → H^s(F)` sending `a` and `b` to the
-element with coefficients `a.coeff ⋆₊[L] b.coeff`, the discrete convolution of their
-coefficients. On continuous representatives it is the pointwise map `x ↦ L (a x) (b x)`
-(`CircleSobolev.toContinuousMap_convolution_apply`). -/
+/-- *The product on $`H^s`, $`s > 1/2`.* A continuous bilinear map {lean}`L : E →L[ℂ] E' →L[ℂ] F`
+induces the continuous bilinear map $`H^s(E) \to H^s(E') \to H^s(F)` sending $`a` and $`b` to the
+element with coefficients $`\operatorname{coeff}(a) \star_{+,L} \operatorname{coeff}(b)`, the
+discrete convolution of their coefficients. On continuous representatives it is the pointwise map
+$`x \mapsto L(a(x), b(x))` ({forward}`CircleSobolev.toContinuousMap_convolution_apply`). -/
 def convolution (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] F) :
     CircleSobolev s E →L[ℂ] CircleSobolev s E' →L[ℂ] CircleSobolev s F :=
   LinearMap.mkContinuous₂
@@ -149,7 +156,7 @@ theorem coeff_convolution (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] F) (a :
   (rfl)
 
 /-- The coefficients of the product are the convolution sums
-`∑ₘ L (a.coeff (n - m)) (b.coeff m)`. -/
+$`\sum_m L(\operatorname{coeff}(a)(n - m), \operatorname{coeff}(b)(m))`. -/
 theorem coeff_convolution_apply (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] F)
     (a : CircleSobolev s E) (b : CircleSobolev s E') (n : ℤ) :
     (convolution hs L a b).coeff n = ∑' m, L (a.coeff (n - m)) (b.coeff m) := by
@@ -161,8 +168,9 @@ theorem hasSum_coeff_convolution (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] 
     HasSum (fun m ↦ L (a.coeff (n - m)) (b.coeff m)) ((convolution hs L a b).coeff n) :=
   ((addConvolutionExists_and_memℓp hs L a b).1 n).hasSum_sub
 
-/-- **The product estimate on `H^s`, `s > 1/2`:**
-`‖convolution hs L a b‖ ≤ 2 ^ (s + 1) √(∑ₙ (1 + |n|) ^ (-2 s)) ‖L‖ ‖a‖ ‖b‖`. -/
+/-- *The product estimate on $`H^s`, $`s > 1/2`:*
+$`\|\operatorname{convolution}(hs, L, a, b)\| \le 2^{s+1} \sqrt{\sum_n (1 + |n|)^{-2s}}\, \|L\| \|a\| \|b\|`.
+-/
 theorem norm_convolution_le (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] F) (a : CircleSobolev s E)
     (b : CircleSobolev s E') :
     ‖convolution hs L a b‖ ≤ 2 ^ (s + 1) * √(∑' n, weight (-(2 * s)) n) * ‖L‖ * ‖a‖ * ‖b‖ :=
@@ -178,7 +186,8 @@ theorem convolution_single_single (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ]
     (y : E') : convolution hs L (single m x) (single n y) = single (m + n) (L x y) :=
   CircleSobolev.ext <| by simp
 
-/-- The bilinear map `convolution hs L` commutes with the inclusions `H^s → H^t`, `1/2 < t ≤ s`. -/
+/-- The bilinear map {name}`TauCeti.CircleSobolev.convolution` applied to $`hs` and $`L` commutes
+with the inclusions $`H^s \to H^t`, $`1/2 < t \le s`. -/
 @[simp]
 theorem convolution_inclusion {t : ℝ} (ht : 1 / 2 < t) (h : t ≤ s) (L : E →L[ℂ] E' →L[ℂ] F)
     (a : CircleSobolev s E) (b : CircleSobolev s E') :
@@ -188,8 +197,8 @@ theorem convolution_inclusion {t : ℝ} (ht : 1 / 2 < t) (h : t ≤ s) (L : E �
 
 variable (T : ℝ) [Fact (0 < T)] [CompleteSpace E] [CompleteSpace E']
 
-/-- **On continuous representatives the product is pointwise:** for `s > 1/2`, the continuous
-function attached to `convolution hs L a b` is `x ↦ L (a x) (b x)`. -/
+/-- *On continuous representatives the product is pointwise:* for $`s > 1/2`, the continuous
+function attached to {lean}`convolution hs L a b` is $`x \mapsto L(a(x), b(x))`. -/
 @[simp]
 theorem toContinuousMap_convolution_apply (hs : 1 / 2 < s) (L : E →L[ℂ] E' →L[ℂ] F)
     (a : CircleSobolev s E) (b : CircleSobolev s E') (x : AddCircle T) :
@@ -236,11 +245,11 @@ theorem toContinuousMap_convolution_apply (hs : 1 / 2 < s) (L : E →L[ℂ] E' �
 
 end Convolution
 
-/-! ### The algebra `H^s(A)` -/
+/-! ### The algebra $`H^s(A)` -/
 
 variable (s) in
-/-- The constant of the product estimate for finite products in `H^s`: the maximum of `1` and the
-constant `2 ^ (s + 1) √(∑ₙ (1 + |n|) ^ (-2 s))` of `norm_mul_le`. -/
+/-- The constant of the product estimate for finite products in $`H^s`: the maximum of $`1` and the
+constant $`2^{s+1} \sqrt{\sum_n (1 + |n|)^{-2s}}` of {forward}`norm_mul_le`. -/
 def mulConst : ℝ :=
   max (2 ^ (s + 1) * √(∑' n, weight (-(2 * s)) n)) 1
 
@@ -251,7 +260,7 @@ section Ring
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-/-- The unit of `H^s(A)`: the constant function `1`. -/
+/-- The unit of $`H^s(A)`: the constant function $`1`. -/
 instance : One (CircleSobolev s A) :=
   ⟨single 0 1⟩
 
@@ -264,14 +273,15 @@ theorem coeff_one : (1 : CircleSobolev s A).coeff = Pi.single 0 1 :=
 
 variable [CompleteSpace A] [hs : Fact (1 / 2 < s)]
 
-/-- For `s > 1/2`, the product on `H^s(A)`: the convolution of the coefficients. -/
+/-- For $`s > 1/2`, the product on $`H^s(A)`: the convolution of the coefficients. -/
 instance : Mul (CircleSobolev s A) :=
   ⟨fun a b ↦ convolution hs.out (.mul ℂ A) a b⟩
 
 theorem mul_def (a b : CircleSobolev s A) : a * b = convolution hs.out (.mul ℂ A) a b :=
   (rfl)
 
-/-- The coefficients of a product are the convolution sums `∑ₘ a.coeff (n - m) * b.coeff m`. -/
+/-- The coefficients of a product are the convolution sums
+$`\sum_m \operatorname{coeff}(a)(n - m) \cdot \operatorname{coeff}(b)(m)`. -/
 @[simp]
 theorem coeff_mul (a b : CircleSobolev s A) (n : ℤ) :
     (a * b).coeff n = ∑' m, a.coeff (n - m) * b.coeff m :=
@@ -286,7 +296,7 @@ theorem single_mul_single (m n : ℤ) (x y : A) :
     (single m x * single n y : CircleSobolev s A) = single (m + n) (x * y) :=
   convolution_single_single hs.out _ m n x y
 
-/-- **The product estimate in `H^s(A)`, `s > 1/2`.** -/
+/-- *The product estimate in $`H^s(A)`, $`s > 1/2`.* -/
 theorem norm_mul_le (a b : CircleSobolev s A) :
     ‖a * b‖ ≤ 2 ^ (s + 1) * √(∑' n, weight (-(2 * s)) n) * ‖a‖ * ‖b‖ :=
   calc ‖a * b‖
@@ -297,7 +307,7 @@ theorem norm_mul_le (a b : CircleSobolev s A) :
         exact ContinuousLinearMap.opNorm_mul_le ℂ A
     _ = 2 ^ (s + 1) * √(∑' n, weight (-(2 * s)) n) * ‖a‖ * ‖b‖ := by rw [mul_one]
 
-/-- On continuous representatives the product of `H^s(A)` is the pointwise product. -/
+/-- On continuous representatives the product of $`H^s(A)` is the pointwise product. -/
 @[simp]
 theorem toContinuousMap_mul (T : ℝ) [Fact (0 < T)] (a b : CircleSobolev s A) :
     toContinuousMap T hs.out (a * b) = toContinuousMap T hs.out a * toContinuousMap T hs.out b :=
@@ -309,15 +319,16 @@ theorem toContinuousMap_one (T : ℝ) [Fact (0 < T)] :
   ext x
   simp [one_def]
 
-/-- Elements of `H^s(A)` with the same continuous representatives on the unit circle are equal;
-used to transfer ring identities from `C(AddCircle 1, A)`. -/
+/-- Elements of $`H^s(A)` with the same continuous representatives on the unit circle are equal;
+used to transfer ring identities from {lean}`C(AddCircle (1 : ℝ), A)`. -/
 private theorem eq_of_toContinuousMap_one_eq {a b : CircleSobolev s A}
     (h : ∀ [Fact ((0 : ℝ) < 1)], toContinuousMap 1 hs.out a = toContinuousMap 1 hs.out b) :
     a = b :=
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   toContinuousMap_injective 1 hs.out h
 
-/-- For `s > 1/2`, `H^s(A)` is a ring under the convolution product, with unit `single 0 1`. -/
+/-- For $`s > 1/2`, $`H^s(A)` is a ring under the convolution product, with unit
+$`\operatorname{single}(0, 1)`. -/
 instance : Ring (CircleSobolev s A) where
   mul_assoc a b c := by
     exact eq_of_toContinuousMap_one_eq <| by intro; simp only [toContinuousMap_mul, mul_assoc]
@@ -335,7 +346,7 @@ instance : Ring (CircleSobolev s A) where
   mul_zero a := (convolution hs.out _ a).map_zero
   __ := (inferInstance : AddCommGroup (CircleSobolev s A))
 
-/-- For `s > 1/2`, `H^s(A)` is a `ℂ`-algebra. -/
+/-- For $`s > 1/2`, $`H^s(A)` is a $`\mathbb{C}`-algebra. -/
 instance : Algebra ℂ (CircleSobolev s A) :=
   Algebra.ofModule
     (fun c a b ↦ by simp only [mul_def, map_smul, smul_apply])
@@ -345,16 +356,17 @@ theorem algebraMap_eq_single (c : ℂ) :
     algebraMap ℂ (CircleSobolev s A) c = single 0 (algebraMap ℂ A c) := by
   rw [Algebra.algebraMap_eq_smul_one, one_def, ← map_smul, Algebra.algebraMap_eq_smul_one]
 
-/-- The product of `H^s(A)` is continuous, since it is a bounded bilinear map. -/
+/-- The product of $`H^s(A)` is continuous, since it is a bounded bilinear map. -/
 instance : IsTopologicalRing (CircleSobolev s A) where
   continuous_mul := (convolution hs.out (.mul ℂ A)).continuous₂
 
-/-- The product estimate `norm_mul_le`, with the constant `mulConst s`. -/
+/-- The product estimate {name}`norm_mul_le`, with the constant {lean}`mulConst s`. -/
 theorem norm_mul_le_mulConst (a b : CircleSobolev s A) : ‖a * b‖ ≤ mulConst s * ‖a‖ * ‖b‖ :=
   (norm_mul_le a b).trans (by gcongr; exact le_max_left _ _)
 
-/-- The product estimate for a finite product in `H^s(A)`:
-`‖a₁ ⋯ aₖ‖ ≤ mulConst s ^ (k - 1) ‖a₁‖ ⋯ ‖aₖ‖`, with natural-number subtraction. -/
+/-- The product estimate for a finite product in $`H^s(A)`:
+$`\|a_1 \cdots a_k\| \le \operatorname{mulConst}(s)^{k-1} \|a_1\| \cdots \|a_k\|`, with
+natural-number subtraction. -/
 theorem norm_list_prod_le [NormOneClass A] (l : List (CircleSobolev s A)) :
     ‖l.prod‖ ≤ mulConst s ^ (l.length - 1) * (l.map norm).prod := by
   induction l with
@@ -372,13 +384,15 @@ theorem norm_list_prod_le [NormOneClass A] (l : List (CircleSobolev s A)) :
             (mul_nonneg (zero_le_one.trans one_le_mulConst) (norm_nonneg a))
         _ = _ := by simp only [List.length_cons, Nat.add_sub_cancel, List.prod_cons, pow_succ]; ring
 
-/-- The product estimate for powers in `H^s(A)`:
-`‖a ^ k‖ ≤ mulConst s ^ (k - 1) ‖a‖ ^ k`, with natural-number subtraction. -/
+/-- The product estimate for powers in $`H^s(A)`:
+$`\|a^k\| \le \operatorname{mulConst}(s)^{k-1} \|a\|^k`, with natural-number subtraction. -/
 theorem norm_pow_le [NormOneClass A] (a : CircleSobolev s A) (k : ℕ) :
     ‖a ^ k‖ ≤ mulConst s ^ (k - 1) * ‖a‖ ^ k := by
   simpa [List.prod_replicate] using norm_list_prod_le (List.replicate k a)
 
-/-- For `s > 1/2`, `toContinuousMap` is an algebra homomorphism `H^s(A) → C(AddCircle T, A)`. -/
+/-- For $`s > 1/2`, {name}`toContinuousMap` is an algebra homomorphism
+$`H^s(A) \to C(\operatorname{AddCircle}(T), A)`.
+-/
 def toContinuousMapAlgHom (T : ℝ) [Fact (0 < T)] : CircleSobolev s A →ₐ[ℂ] C(AddCircle T, A) :=
   AlgHom.ofLinearMap (toContinuousMap T hs.out).toLinearMap (toContinuousMap_one T)
     (toContinuousMap_mul T)
@@ -388,7 +402,7 @@ theorem coe_toContinuousMapAlgHom (T : ℝ) [Fact (0 < T)] :
     ⇑(toContinuousMapAlgHom (s := s) (A := A) T) = toContinuousMap T hs.out :=
   (rfl)
 
-/-- On continuous representatives the powers of `H^s(A)` are the pointwise powers. -/
+/-- On continuous representatives the powers of $`H^s(A)` are the pointwise powers. -/
 @[simp]
 theorem toContinuousMap_pow (T : ℝ) [Fact (0 < T)] (a : CircleSobolev s A) (k : ℕ) :
     toContinuousMap T hs.out (a ^ k) = toContinuousMap T hs.out a ^ k := by
@@ -401,7 +415,7 @@ section CommRing
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
   [hs : Fact (1 / 2 < s)]
 
-/-- For `s > 1/2` and a commutative `A`, `H^s(A)` is a commutative ring. -/
+/-- For $`s > 1/2` and a commutative {lean}`A`, $`H^s(A)` is a commutative ring. -/
 instance : CommRing (CircleSobolev s A) where
   mul_comm a b := by
     exact eq_of_toContinuousMap_one_eq <| by intro; simp only [toContinuousMap_mul, mul_comm]

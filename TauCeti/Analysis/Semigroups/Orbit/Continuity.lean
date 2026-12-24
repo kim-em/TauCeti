@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Semigroups.Basic
 public import Mathlib.Analysis.Convex.Hull
 
+set_option doc.verso true
+
 /-! # Closed invariant sets and determination by dense orbits
 
 This file develops the continuity consequences of the semigroup action: agreement on dense

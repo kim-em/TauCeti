@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Semigroups.Group.Generator
 public import TauCeti.Analysis.Semigroups.Generator.ComplexLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reversal of complex-linear strongly continuous groups
@@ -17,18 +20,21 @@ complex generator, just as for the real generator.
 
 ## Main results
 
-* `StronglyContinuousGroup.reflect_isComplexLinear`: time reversal preserves complex linearity.
-* `StronglyContinuousGroup.map_smul_of_isComplexLinear`: forward complex linearity extends to all
-  real times.
-* `StronglyContinuousGroup.complexLinearOperator`: the operator at a real time, bundled as a
-  complex continuous linear map.
-* `StronglyContinuousGroup.complexLinearOperator_restrictScalars`,
-  `StronglyContinuousGroup.complexLinearOperator_zero` and
-  `StronglyContinuousGroup.complexLinearOperator_add`: the bundle restricts to `U t` over `ℝ` and
-  satisfies the group laws.
-* `StronglyContinuousGroup.toSemigroup_complexLinearOperator`: at nonnegative times it agrees
-  with the complex-linear bundle of the forward semigroup.
-* `StronglyContinuousGroup.reflect_complexGenerator`: time reversal negates the complex generator.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.reflect_isComplexLinear)}`StronglyContinuousGroup.reflect_isComplexLinear`:
+  time reversal preserves complex linearity.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.map_smul_of_isComplexLinear)}`StronglyContinuousGroup.map_smul_of_isComplexLinear`:
+  forward complex linearity extends to all real times.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.complexLinearOperator)}`StronglyContinuousGroup.complexLinearOperator`:
+  the operator at a real time, bundled as a complex continuous linear map.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.complexLinearOperator_restrictScalars)}`StronglyContinuousGroup.complexLinearOperator_restrictScalars`,
+  {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.complexLinearOperator_zero)}`StronglyContinuousGroup.complexLinearOperator_zero`
+  and
+  {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.complexLinearOperator_add)}`StronglyContinuousGroup.complexLinearOperator_add`:
+  the bundle restricts to $`U(t)` over $`\mathbb{R}` and satisfies the group laws.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.toSemigroup_complexLinearOperator)}`StronglyContinuousGroup.toSemigroup_complexLinearOperator`:
+  at nonnegative times it agrees with the complex-linear bundle of the forward semigroup.
+* {forward (full := TauCeti.Semigroups.StronglyContinuousGroup.reflect_complexGenerator)}`StronglyContinuousGroup.reflect_complexGenerator`:
+  time reversal negates the complex generator.
 -/
 
 public section
@@ -61,8 +67,8 @@ theorem map_smul_of_isComplexLinear (U : StronglyContinuousGroup X)
     have h := (U.reflect_isComplexLinear hU).realOperator_map_smul (-t) z x
     rwa [U.reflect.toSemigroup_realOperator_of_nonneg hneg, reflect_apply, neg_neg] at h
 
-/-- The operator `U t` of a complex-linear strongly continuous group at a real time `t`, bundled
-as a complex continuous linear map. -/
+/-- The operator {lean}`U t` of a complex-linear strongly continuous group at a real time {lean}`t`,
+bundled as a complex continuous linear map. -/
 noncomputable def complexLinearOperator (U : StronglyContinuousGroup X)
     (hU : U.toSemigroup.IsComplexLinear) (t : ℝ) : X →L[ℂ] X where
   toFun := U t
@@ -84,7 +90,7 @@ theorem complexLinearOperator_restrictScalars (U : StronglyContinuousGroup X)
     (U.complexLinearOperator hU t).restrictScalars ℝ = U t :=
   ContinuousLinearMap.ext fun x => U.complexLinearOperator_apply hU t x
 
-/-- The complex-linear bundle at time `0` is the identity. -/
+/-- The complex-linear bundle at time $`0` is the identity. -/
 @[simp]
 theorem complexLinearOperator_zero (U : StronglyContinuousGroup X)
     (hU : U.toSemigroup.IsComplexLinear) :

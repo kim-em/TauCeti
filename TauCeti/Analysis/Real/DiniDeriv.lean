@@ -11,47 +11,68 @@ public import Mathlib.Topology.Algebra.Group.Order
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dini derivatives of real functions
 
-The four one-sided Dini derivatives are the `limsup` and `liminf` of the
-`EReal`-valued difference quotient, formed using `slope`.
-The one-sided characterizations `hasDerivWithinAt_Ioi_iff_dini` and
-`hasDerivWithinAt_Iio_iff_dini` combine to give `hasDerivAt_iff_dini`:
-the ordinary derivative exists with value `d` exactly when all four Dini derivatives agree at `d`.
-The theorem `measurable_dini_of_continuous` proves Borel measurability for continuous functions
-using semicontinuity of the slope bounds over fixed sets of increments.
-Dini's bounds theorem identifies the supremum and the infimum of each Dini derivative over an
-interval with those of the secant slopes in it: `iSup_upperRightDini_eq_iSup_slope`,
-`iSup_lowerRightDini_eq_iSup_slope`, `iInf_upperRightDini_eq_iInf_slope` and
-`iInf_lowerRightDini_eq_iInf_slope` on `[a, b)`, and their left-hand counterparts on `(a, b]`.
-Each needs only the semicontinuity of `f` on `[a, b]` that its pointwise secant bound uses, such as
-`exists_mem_Ico_slope_le_lowerRightDini` for lower semicontinuous `f`; the left-hand secant bounds
-come from the right-hand ones through the reflection identities `upperLeftDini_comp_neg` and its
-three siblings for `t ↦ f (-t)`. As a consequence, if one Dini derivative of a function continuous
-near `x` is continuous at `x`, then all four agree there (`dini_eq_upperRightDini_of_continuousAt`
-and its siblings), and `f` is differentiable at `x` when the common value is finite
-(`hasDerivAt_of_continuousAt_upperRightDini` and its siblings).
-Young’s theorems `countable_setOf_upperRightDini_lt_lowerLeftDini` and
-`countable_setOf_upperLeftDini_lt_lowerRightDini` bound the exceptional sets where the upper
-derivative from one side is strictly below the lower derivative from the other, including when one
-or both derivatives are infinite. Negation interchanges upper and lower derivatives on each side:
-`upperRightDini_neg`, `lowerRightDini_neg`, `upperLeftDini_neg`, and `lowerLeftDini_neg`.
+The four one-sided Dini derivatives are the $`\limsup` and $`\liminf` of the {name}`EReal`-valued
+difference quotient, formed using {name}`slope`. The one-sided characterizations
+{forward (full := TauCeti.Real.hasDerivWithinAt_Ioi_iff_dini)}`hasDerivWithinAt_Ioi_iff_dini` and
+{forward (full := TauCeti.Real.hasDerivWithinAt_Iio_iff_dini)}`hasDerivWithinAt_Iio_iff_dini`
+combine to give {forward (full := TauCeti.Real.hasDerivAt_iff_dini)}`hasDerivAt_iff_dini`: the
+ordinary derivative exists with value $`d` exactly when all four Dini derivatives agree at $`d`. The
+theorem
+{forward (full := TauCeti.Real.measurable_dini_of_continuous)}`measurable_dini_of_continuous` proves
+Borel measurability for continuous functions using semicontinuity of the slope bounds over fixed
+sets of increments. Dini's bounds theorem identifies the supremum and the infimum of each Dini
+derivative over an interval with those of the secant slopes in it:
+{forward (full := TauCeti.Real.iSup_upperRightDini_eq_iSup_slope)}`iSup_upperRightDini_eq_iSup_slope`,
+{forward (full := TauCeti.Real.iSup_lowerRightDini_eq_iSup_slope)}`iSup_lowerRightDini_eq_iSup_slope`,
+{forward (full := TauCeti.Real.iInf_upperRightDini_eq_iInf_slope)}`iInf_upperRightDini_eq_iInf_slope`
+and
+{forward (full := TauCeti.Real.iInf_lowerRightDini_eq_iInf_slope)}`iInf_lowerRightDini_eq_iInf_slope`
+on $`[a, b)`, and their left-hand counterparts on $`(a, b]`. Each needs only the semicontinuity of
+$`f` on $`[a, b]` that its pointwise secant bound uses, such as
+{forward (full := TauCeti.Real.exists_mem_Ico_slope_le_lowerRightDini)}`exists_mem_Ico_slope_le_lowerRightDini`
+for lower semicontinuous $`f`; the left-hand secant bounds come from the right-hand ones through the
+reflection identities
+{forward (full := TauCeti.Real.upperLeftDini_comp_neg)}`upperLeftDini_comp_neg` and its three
+siblings for $`t \mapsto f (-t)`. As a consequence, if one Dini derivative of a function continuous
+near $`x` is continuous at $`x`, then all four agree there
+({forward (full := TauCeti.Real.dini_eq_upperRightDini_of_continuousAt)}`dini_eq_upperRightDini_of_continuousAt`
+and its siblings), and $`f` is differentiable at $`x` when the common value is finite
+({forward (full := TauCeti.Real.hasDerivAt_of_continuousAt_upperRightDini)}`hasDerivAt_of_continuousAt_upperRightDini`
+and its siblings). Young’s theorems
+{forward (full := TauCeti.Real.countable_setOf_upperRightDini_lt_lowerLeftDini)}`countable_setOf_upperRightDini_lt_lowerLeftDini`
+and
+{forward (full := TauCeti.Real.countable_setOf_upperLeftDini_lt_lowerRightDini)}`countable_setOf_upperLeftDini_lt_lowerRightDini`
+bound the exceptional sets where the upper derivative from one side is strictly below the lower
+derivative from the other, including when one or both derivatives are infinite. Negation
+interchanges upper and lower derivatives on each side:
+{forward (full := TauCeti.Real.upperRightDini_neg)}`upperRightDini_neg`,
+{forward (full := TauCeti.Real.lowerRightDini_neg)}`lowerRightDini_neg`,
+{forward (full := TauCeti.Real.upperLeftDini_neg)}`upperLeftDini_neg`, and
+{forward (full := TauCeti.Real.lowerLeftDini_neg)}`lowerLeftDini_neg`.
 
-The four definitions adapt the Dini derivatives in `CKMA/Analysis/Real/Dini/Basic.lean` from
-[lean-CKMA](https://github.com/bjbraams/lean-CKMA) (commit `f4bd822`, Apache 2.0).
+The four definitions adapt the Dini derivatives in [CKMA/Analysis/Real/Dini/Basic.lean][Basic] from
+[lean-CKMA](https://github.com/bjbraams/lean-CKMA) (commit [f4bd822][leanCKMA-f4bd822], Apache 2.0).
 Where CKMA uses increments approaching zero from one side,
-these definitions use `slope` with the second point approaching `x` from that side.
+these definitions use {name}`slope` with the second point approaching $`x` from that side.
 
 ## References
 
-- E. Hewitt and K. Stromberg, *Real and Abstract Analysis*, Springer-Verlag, 1965,
+- E. Hewitt and K. Stromberg, _Real and Abstract Analysis_, Springer-Verlag, 1965,
   §17, (17.1)–(17.2).
-- A. M. Bruckner, *Differentiation of Real Functions*, 2nd ed., CRM Monograph Series 5,
+- A. M. Bruckner, _Differentiation of Real Functions_, 2nd ed., CRM Monograph Series 5,
   American Mathematical Society, 1994, Chapter IV, Theorems 1.1–1.3.
-- B. S. Thomson, *Real Functions*, Lecture Notes in Mathematics 1170, Springer, 1985,
+- B. S. Thomson, _Real Functions_, Lecture Notes in Mathematics 1170, Springer, 1985,
   §59, p. 143.
+
+[Basic]: https://github.com/bjbraams/lean-CKMA/blob/f4bd822bb2dcaaef265d8bdf04a768c18ea189f1/CKMA/Analysis/Real/Dini/Basic.lean
+[leanCKMA-f4bd822]: https://github.com/bjbraams/lean-CKMA/tree/f4bd822bb2dcaaef265d8bdf04a768c18ea189f1
 -/
 
 public section
@@ -61,48 +82,48 @@ open scoped Function Topology
 
 namespace TauCeti.Real
 
-/-- The upper right Dini derivative is the `limsup` of the slope as the second point approaches
-`x` from the right, taken in `EReal` (Hewitt–Stromberg, (17.1)). -/
+/-- The upper right Dini derivative is the {name}`limsup` of the slope as the second point
+approaches {lean}`x` from the right, taken in {name}`EReal` (Hewitt–Stromberg, (17.1)). -/
 noncomputable def upperRightDini (f : ℝ → ℝ) (x : ℝ) : EReal :=
   limsup (fun y ↦ (slope f x y : EReal)) (𝓝[>] x)
 
-/-- The lower right Dini derivative is the `liminf` of the slope as the second point approaches
-`x` from the right, taken in `EReal` (Hewitt–Stromberg, (17.1)). -/
+/-- The lower right Dini derivative is the {name}`liminf` of the slope as the second point
+approaches {lean}`x` from the right, taken in {name}`EReal` (Hewitt–Stromberg, (17.1)). -/
 noncomputable def lowerRightDini (f : ℝ → ℝ) (x : ℝ) : EReal :=
   liminf (fun y ↦ (slope f x y : EReal)) (𝓝[>] x)
 
-/-- The upper left Dini derivative is the `limsup` of the slope as the second point approaches
-`x` from the left, taken in `EReal` (Hewitt–Stromberg, (17.2)). -/
+/-- The upper left Dini derivative is the {name}`limsup` of the slope as the second point approaches
+{lean}`x` from the left, taken in {name}`EReal` (Hewitt–Stromberg, (17.2)). -/
 noncomputable def upperLeftDini (f : ℝ → ℝ) (x : ℝ) : EReal :=
   limsup (fun y ↦ (slope f x y : EReal)) (𝓝[<] x)
 
-/-- The lower left Dini derivative is the `liminf` of the slope as the second point approaches
-`x` from the left, taken in `EReal` (Hewitt–Stromberg, (17.2)). -/
+/-- The lower left Dini derivative is the {name}`liminf` of the slope as the second point approaches
+{lean}`x` from the left, taken in {name}`EReal` (Hewitt–Stromberg, (17.2)). -/
 noncomputable def lowerLeftDini (f : ℝ → ℝ) (x : ℝ) : EReal :=
   liminf (fun y ↦ (slope f x y : EReal)) (𝓝[<] x)
 
-/-- The upper right Dini derivative is the `limsup` of the slope over the right punctured
+/-- The upper right Dini derivative is the {name}`limsup` of the slope over the right punctured
 neighborhood. -/
 theorem upperRightDini_def (f : ℝ → ℝ) (x : ℝ) :
     upperRightDini f x = limsup (fun y ↦ (slope f x y : EReal)) (𝓝[>] x) := (rfl)
 
-/-- The lower right Dini derivative is the `liminf` of the slope over the right punctured
+/-- The lower right Dini derivative is the {name}`liminf` of the slope over the right punctured
 neighborhood. -/
 theorem lowerRightDini_def (f : ℝ → ℝ) (x : ℝ) :
     lowerRightDini f x = liminf (fun y ↦ (slope f x y : EReal)) (𝓝[>] x) := (rfl)
 
-/-- The upper left Dini derivative is the `limsup` of the slope over the left punctured
+/-- The upper left Dini derivative is the {name}`limsup` of the slope over the left punctured
 neighborhood. -/
 theorem upperLeftDini_def (f : ℝ → ℝ) (x : ℝ) :
     upperLeftDini f x = limsup (fun y ↦ (slope f x y : EReal)) (𝓝[<] x) := (rfl)
 
-/-- The lower left Dini derivative is the `liminf` of the slope over the left punctured
+/-- The lower left Dini derivative is the {name}`liminf` of the slope over the left punctured
 neighborhood. -/
 theorem lowerLeftDini_def (f : ℝ → ℝ) (x : ℝ) :
     lowerLeftDini f x = liminf (fun y ↦ (slope f x y : EReal)) (𝓝[<] x) := (rfl)
 
 /-- All four one-sided Dini derivatives of a continuous real function are Borel measurable.
-See A. M. Bruckner, *Differentiation of Real Functions*, 2nd ed., Chapter IV, Theorem 2.2. -/
+See A. M. Bruckner, _Differentiation of Real Functions_, 2nd ed., Chapter IV, Theorem 2.2. -/
 theorem measurable_dini_of_continuous {f : ℝ → ℝ} (hf : Continuous f) :
     Measurable (upperRightDini f) ∧ Measurable (lowerRightDini f) ∧
       Measurable (upperLeftDini f) ∧ Measurable (lowerLeftDini f) := by
@@ -143,8 +164,8 @@ theorem lowerLeftDini_le_upperLeftDini (f : ℝ → ℝ) (x : ℝ) :
   rw [lowerLeftDini_def, upperLeftDini_def]
   exact Filter.liminf_le_limsup
 
-/-- A real function has derivative `d` from the right at `x` exactly when both right Dini
-derivatives equal `(d : EReal)`. -/
+/-- A real function has derivative {lean}`d` from the right at {lean}`x` exactly when both right
+Dini derivatives equal {lean}`(d : EReal)`. -/
 theorem hasDerivWithinAt_Ioi_iff_dini {f : ℝ → ℝ} {d x : ℝ} :
     HasDerivWithinAt f d (Ioi x) x ↔
       upperRightDini f x = (d : EReal) ∧ lowerRightDini f x = (d : EReal) := by
@@ -152,8 +173,8 @@ theorem hasDerivWithinAt_Ioi_iff_dini {f : ℝ → ℝ} {d x : ℝ} :
   rw [upperRightDini_def, lowerRightDini_def]
   exact ⟨fun h ↦ ⟨h.limsup_eq, h.liminf_eq⟩, fun h ↦ tendsto_of_liminf_eq_limsup h.2 h.1⟩
 
-/-- A real function has derivative `d` from the left at `x` exactly when both left Dini
-derivatives equal `(d : EReal)`. -/
+/-- A real function has derivative {lean}`d` from the left at {lean}`x` exactly when both left Dini
+derivatives equal {lean}`(d : EReal)`. -/
 theorem hasDerivWithinAt_Iio_iff_dini {f : ℝ → ℝ} {d x : ℝ} :
     HasDerivWithinAt f d (Iio x) x ↔
       upperLeftDini f x = (d : EReal) ∧ lowerLeftDini f x = (d : EReal) := by
@@ -161,8 +182,8 @@ theorem hasDerivWithinAt_Iio_iff_dini {f : ℝ → ℝ} {d x : ℝ} :
   rw [upperLeftDini_def, lowerLeftDini_def]
   exact ⟨fun h ↦ ⟨h.limsup_eq, h.liminf_eq⟩, fun h ↦ tendsto_of_liminf_eq_limsup h.2 h.1⟩
 
-/-- A real function has derivative `d` at `x` exactly when all four Dini derivatives equal
-the finite value `d` (Bruckner, Chapter IV, Theorem 1.1). -/
+/-- A real function has derivative {lean}`d` at {lean}`x` exactly when all four Dini derivatives
+equal the finite value {lean}`d` (Bruckner, Chapter IV, Theorem 1.1). -/
 theorem hasDerivAt_iff_dini {f : ℝ → ℝ} {d x : ℝ} :
     HasDerivAt f d x ↔
       upperRightDini f x = (d : EReal) ∧ lowerRightDini f x = (d : EReal) ∧
@@ -175,24 +196,28 @@ theorem hasDerivAt_iff_dini {f : ℝ → ℝ} {d x : ℝ} :
     _ ↔ _ := by
       simp only [hasDerivWithinAt_Ioi_iff_dini, hasDerivWithinAt_Iio_iff_dini, and_assoc]
 
-/-- The upper right Dini derivative of `-f` is the negative of the lower right derivative of `f`. -/
+/-- The upper right Dini derivative of $`-f` is the negative of the lower right derivative of
+{lean}`f`. -/
 @[simp] theorem upperRightDini_neg (f : ℝ → ℝ) (x : ℝ) :
     upperRightDini (-f) x = -lowerRightDini f x := by
   simp only [upperRightDini_def, lowerRightDini_def, slope_neg_fun, Pi.neg_apply, EReal.coe_neg,
     ← Pi.neg_def, EReal.limsup_neg]
 
-/-- The lower right Dini derivative of `-f` is the negative of the upper right derivative of `f`. -/
+/-- The lower right Dini derivative of $`-f` is the negative of the upper right derivative of
+{lean}`f`. -/
 @[simp] theorem lowerRightDini_neg (f : ℝ → ℝ) (x : ℝ) :
     lowerRightDini (-f) x = -upperRightDini f x := by
   simpa only [neg_neg] using congrArg Neg.neg (upperRightDini_neg (-f) x).symm
 
-/-- The lower left Dini derivative of `-f` is the negative of the upper left derivative of `f`. -/
+/-- The lower left Dini derivative of $`-f` is the negative of the upper left derivative of
+{lean}`f`. -/
 @[simp] theorem lowerLeftDini_neg (f : ℝ → ℝ) (x : ℝ) :
     lowerLeftDini (-f) x = -upperLeftDini f x := by
   simp only [lowerLeftDini_def, upperLeftDini_def, slope_neg_fun, Pi.neg_apply, EReal.coe_neg,
     ← Pi.neg_def, EReal.liminf_neg]
 
-/-- The upper left Dini derivative of `-f` is the negative of the lower left derivative of `f`. -/
+/-- The upper left Dini derivative of $`-f` is the negative of the lower left derivative of
+{lean}`f`. -/
 @[simp] theorem upperLeftDini_neg (f : ℝ → ℝ) (x : ℝ) :
     upperLeftDini (-f) x = -lowerLeftDini f x := by
   simpa only [neg_neg] using congrArg Neg.neg (lowerLeftDini_neg (-f) x).symm
@@ -234,8 +259,8 @@ theorem countable_setOf_upperLeftDini_lt_lowerRightDini (f : ℝ → ℝ) :
   simpa only [upperRightDini_neg, lowerLeftDini_neg, EReal.neg_lt_neg_iff] using
     countable_setOf_upperRightDini_lt_lowerLeftDini (-f)
 
-/-- A secant of a lower semicontinuous function on `[x, y]` has slope at most the lower right
-Dini derivative somewhere in `[x, y)` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
+/-- A secant of a lower semicontinuous function on $`[x, y]` has slope at most the lower right
+Dini derivative somewhere in $`[x, y)` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
 theorem exists_mem_Ico_slope_le_lowerRightDini {f : ℝ → ℝ} {x y : ℝ}
     (hf : LowerSemicontinuousOn f (Icc x y)) (hxy : x < y) :
     ∃ z ∈ Ico x y, (slope f x y : EReal) ≤ lowerRightDini f z := by
@@ -267,8 +292,8 @@ theorem exists_mem_Ico_slope_le_lowerRightDini {f : ℝ → ℝ} {x y : ℝ}
     linarith only [hgt, hs, sub_mul t z m]
   exact EReal.coe_le_coe_iff.mpr (le_of_mul_le_mul_left hmul (sub_pos.mpr ht.1))
 
-/-- The upper left Dini derivative of `t ↦ f (-t)` at `x` is the negative of the lower right Dini
-derivative of `f` at `-x`. -/
+/-- The upper left Dini derivative of $`t \mapsto f (-t)` at {lean}`x` is the negative of the lower
+right Dini derivative of {lean}`f` at $`-x`. -/
 @[simp] theorem upperLeftDini_comp_neg (f : ℝ → ℝ) (x : ℝ) :
     upperLeftDini (fun t ↦ f (-t)) x = -lowerRightDini f (-x) := by
   have hslope (y : ℝ) :
@@ -279,8 +304,8 @@ derivative of `f` at `-x`. -/
     ← Filter.map_neg, ← Filter.limsup_comp]
   simp only [hslope, Function.comp_def, Pi.neg_apply]
 
-/-- The lower left Dini derivative of `t ↦ f (-t)` at `x` is the negative of the upper right Dini
-derivative of `f` at `-x`. -/
+/-- The lower left Dini derivative of $`t \mapsto f (-t)` at {lean}`x` is the negative of the upper
+right Dini derivative of {lean}`f` at $`-x`. -/
 @[simp] theorem lowerLeftDini_comp_neg (f : ℝ → ℝ) (x : ℝ) :
     lowerLeftDini (fun t ↦ f (-t)) x = -upperRightDini f (-x) := by
   have h₁ := upperLeftDini_comp_neg (-f) x
@@ -289,24 +314,24 @@ derivative of `f` at `-x`. -/
   simp only [Pi.neg_def, h₁] at h₂
   rw [h₂, neg_neg]
 
-/-- The upper right Dini derivative of `t ↦ f (-t)` at `x` is the negative of the lower left Dini
-derivative of `f` at `-x`. -/
+/-- The upper right Dini derivative of $`t \mapsto f (-t)` at {lean}`x` is the negative of the lower
+left Dini derivative of {lean}`f` at $`-x`. -/
 @[simp] theorem upperRightDini_comp_neg (f : ℝ → ℝ) (x : ℝ) :
     upperRightDini (fun t ↦ f (-t)) x = -lowerLeftDini f (-x) := by
   have h := lowerLeftDini_comp_neg (fun t ↦ f (-t)) (-x)
   simp only [neg_neg] at h
   rw [h, neg_neg]
 
-/-- The lower right Dini derivative of `t ↦ f (-t)` at `x` is the negative of the upper left Dini
-derivative of `f` at `-x`. -/
+/-- The lower right Dini derivative of $`t \mapsto f (-t)` at {lean}`x` is the negative of the upper
+left Dini derivative of {lean}`f` at $`-x`. -/
 @[simp] theorem lowerRightDini_comp_neg (f : ℝ → ℝ) (x : ℝ) :
     lowerRightDini (fun t ↦ f (-t)) x = -upperLeftDini f (-x) := by
   have h := upperLeftDini_comp_neg (fun t ↦ f (-t)) (-x)
   simp only [neg_neg] at h
   rw [h, neg_neg]
 
-/-- A secant of an upper semicontinuous function on `[x, y]` has slope at least the upper right
-Dini derivative somewhere in `[x, y)` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
+/-- A secant of an upper semicontinuous function on $`[x, y]` has slope at least the upper right
+Dini derivative somewhere in $`[x, y)` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
 theorem exists_mem_Ico_upperRightDini_le_slope {f : ℝ → ℝ} {x y : ℝ}
     (hf : UpperSemicontinuousOn f (Icc x y)) (hxy : x < y) :
     ∃ z ∈ Ico x y, upperRightDini f z ≤ slope f x y := by
@@ -315,8 +340,8 @@ theorem exists_mem_Ico_upperRightDini_le_slope {f : ℝ → ℝ} {x y : ℝ}
   simpa only [lowerRightDini_neg, slope_neg_fun, Pi.neg_apply, EReal.coe_neg, EReal.neg_le_neg_iff]
     using h
 
-/-- A secant of an upper semicontinuous function on `[x, y]` has slope at most the lower left
-Dini derivative somewhere in `(x, y]` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
+/-- A secant of an upper semicontinuous function on $`[x, y]` has slope at most the lower left
+Dini derivative somewhere in $`(x, y]` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
 theorem exists_mem_Ioc_slope_le_lowerLeftDini {f : ℝ → ℝ} {x y : ℝ}
     (hf : UpperSemicontinuousOn f (Icc x y)) (hxy : x < y) :
     ∃ z ∈ Ioc x y, (slope f x y : EReal) ≤ lowerLeftDini f z := by
@@ -329,8 +354,8 @@ theorem exists_mem_Ioc_slope_le_lowerLeftDini {f : ℝ → ℝ} {x y : ℝ}
   refine ⟨-w, ⟨lt_neg.mpr hw.2, neg_le.mpr hw.1⟩, ?_⟩
   rwa [upperRightDini_comp_neg, hs, EReal.coe_neg, EReal.neg_le_neg_iff] at h
 
-/-- A secant of a lower semicontinuous function on `[x, y]` has slope at least the upper left
-Dini derivative somewhere in `(x, y]` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
+/-- A secant of a lower semicontinuous function on $`[x, y]` has slope at least the upper left
+Dini derivative somewhere in $`(x, y]` (cf. Bruckner, Chapter IV, Theorem 1.2). -/
 theorem exists_mem_Ioc_upperLeftDini_le_slope {f : ℝ → ℝ} {x y : ℝ}
     (hf : LowerSemicontinuousOn f (Icc x y)) (hxy : x < y) :
     ∃ z ∈ Ioc x y, upperLeftDini f z ≤ slope f x y := by
@@ -339,8 +364,8 @@ theorem exists_mem_Ioc_upperLeftDini_le_slope {f : ℝ → ℝ} {x y : ℝ}
   simpa only [lowerLeftDini_neg, slope_neg_fun, Pi.neg_apply, EReal.coe_neg, EReal.neg_le_neg_iff]
     using h
 
-/-- The upper right Dini derivative at a point of `[a, b)` is at most the supremum of the slopes
-of secants in `[a, b]`. -/
+/-- The upper right Dini derivative at a point of $`[a, b)` is at most the supremum of the slopes
+of secants in $`[a, b]`. -/
 theorem upperRightDini_le_iSup_slope {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈ Ico a b) :
     upperRightDini f x ≤ ⨆ (p : Ico a b) (q : Ioc (p : ℝ) b), (slope f p q : EReal) := by
   rw [upperRightDini_def]
@@ -348,8 +373,8 @@ theorem upperRightDini_le_iSup_slope {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈
   filter_upwards [Ioc_mem_nhdsGT hx.2] with t ht
   exact le_iSup_of_le ⟨x, hx⟩ (le_iSup (fun y : Ioc x b ↦ (slope f x y : EReal)) ⟨t, ht⟩)
 
-/-- The upper left Dini derivative at a point of `(a, b]` is at most the supremum of the slopes
-of secants in `[a, b]`. -/
+/-- The upper left Dini derivative at a point of $`(a, b]` is at most the supremum of the slopes
+of secants in $`[a, b]`. -/
 theorem upperLeftDini_le_iSup_slope {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈ Ioc a b) :
     upperLeftDini f x ≤ ⨆ (p : Ico a b) (q : Ioc (p : ℝ) b), (slope f p q : EReal) := by
   rw [upperLeftDini_def]
@@ -359,8 +384,8 @@ theorem upperLeftDini_le_iSup_slope {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈ 
   exact le_iSup_of_le ⟨t, ht.1, ht.2.trans_le hx.2⟩
     (le_iSup (fun y : Ioc t b ↦ (slope f t y : EReal)) ⟨x, ht.2, hx.2⟩)
 
-/-- The infimum of the slopes of secants in `[a, b]` is at most the lower right Dini derivative at
-a point of `[a, b)`. -/
+/-- The infimum of the slopes of secants in $`[a, b]` is at most the lower right Dini derivative at
+a point of $`[a, b)`. -/
 theorem iInf_slope_le_lowerRightDini {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈ Ico a b) :
     ⨅ (p : Ico a b) (q : Ioc (p : ℝ) b), (slope f p q : EReal) ≤ lowerRightDini f x := by
   rw [lowerRightDini_def]
@@ -368,8 +393,8 @@ theorem iInf_slope_le_lowerRightDini {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈
   filter_upwards [Ioc_mem_nhdsGT hx.2] with t ht
   exact iInf_le_of_le ⟨x, hx⟩ (iInf_le (fun y : Ioc x b ↦ (slope f x y : EReal)) ⟨t, ht⟩)
 
-/-- The infimum of the slopes of secants in `[a, b]` is at most the lower left Dini derivative at
-a point of `(a, b]`. -/
+/-- The infimum of the slopes of secants in $`[a, b]` is at most the lower left Dini derivative at
+a point of $`(a, b]`. -/
 theorem iInf_slope_le_lowerLeftDini {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈ Ioc a b) :
     ⨅ (p : Ico a b) (q : Ioc (p : ℝ) b), (slope f p q : EReal) ≤ lowerLeftDini f x := by
   rw [lowerLeftDini_def]
@@ -379,8 +404,8 @@ theorem iInf_slope_le_lowerLeftDini {f : ℝ → ℝ} {a b x : ℝ} (hx : x ∈ 
   exact iInf_le_of_le ⟨t, ht.1, ht.2.trans_le hx.2⟩
     (iInf_le (fun y : Ioc t b ↦ (slope f t y : EReal)) ⟨x, ht.2, hx.2⟩)
 
-/-- The supremum of the lower right Dini derivative on `[a, b)` equals the supremum of the slopes
-of secants in `[a, b]` for a lower semicontinuous function
+/-- The supremum of the lower right Dini derivative on $`[a, b)` equals the supremum of the slopes
+of secants in $`[a, b]` for a lower semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iSup_lowerRightDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : LowerSemicontinuousOn f (Icc a b)) :
@@ -392,8 +417,8 @@ theorem iSup_lowerRightDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
       (hf.mono (Icc_subset_Icc x.property.1 y.property.2)) y.property.1
     exact le_iSup_of_le ⟨z, x.property.1.trans hz.1, hz.2.trans_le y.property.2⟩ hs
 
-/-- The supremum of the upper right Dini derivative on `[a, b)` equals the supremum of the slopes
-of secants in `[a, b]` for a lower semicontinuous function
+/-- The supremum of the upper right Dini derivative on $`[a, b)` equals the supremum of the slopes
+of secants in $`[a, b]` for a lower semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iSup_upperRightDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : LowerSemicontinuousOn f (Icc a b)) :
@@ -403,8 +428,8 @@ theorem iSup_upperRightDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
     ((iSup_lowerRightDini_eq_iSup_slope hf).ge.trans
       (iSup_mono fun x : Ico a b ↦ lowerRightDini_le_upperRightDini f x))
 
-/-- The infimum of the upper right Dini derivative on `[a, b)` equals the infimum of the slopes of
-secants in `[a, b]` for an upper semicontinuous function
+/-- The infimum of the upper right Dini derivative on $`[a, b)` equals the infimum of the slopes of
+secants in $`[a, b]` for an upper semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iInf_upperRightDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : UpperSemicontinuousOn f (Icc a b)) :
@@ -416,8 +441,8 @@ theorem iInf_upperRightDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
     exact iInf_le_of_le ⟨z, x.property.1.trans hz.1, hz.2.trans_le y.property.2⟩ hs
   · exact (iInf_slope_le_lowerRightDini x.property).trans (lowerRightDini_le_upperRightDini f x)
 
-/-- The infimum of the lower right Dini derivative on `[a, b)` equals the infimum of the slopes of
-secants in `[a, b]` for an upper semicontinuous function
+/-- The infimum of the lower right Dini derivative on $`[a, b)` equals the infimum of the slopes of
+secants in $`[a, b]` for an upper semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iInf_lowerRightDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : UpperSemicontinuousOn f (Icc a b)) :
@@ -427,8 +452,8 @@ theorem iInf_lowerRightDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
       (iInf_upperRightDini_eq_iInf_slope hf).le)
     (le_iInf fun x ↦ iInf_slope_le_lowerRightDini x.property)
 
-/-- The supremum of the lower left Dini derivative on `(a, b]` equals the supremum of the slopes of
-secants in `[a, b]` for an upper semicontinuous function
+/-- The supremum of the lower left Dini derivative on $`(a, b]` equals the supremum of the slopes of
+secants in $`[a, b]` for an upper semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iSup_lowerLeftDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : UpperSemicontinuousOn f (Icc a b)) :
@@ -440,8 +465,8 @@ theorem iSup_lowerLeftDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
       (hf.mono (Icc_subset_Icc x.property.1 y.property.2)) y.property.1
     exact le_iSup_of_le ⟨z, x.property.1.trans_lt hz.1, hz.2.trans y.property.2⟩ hs
 
-/-- The supremum of the upper left Dini derivative on `(a, b]` equals the supremum of the slopes of
-secants in `[a, b]` for an upper semicontinuous function
+/-- The supremum of the upper left Dini derivative on $`(a, b]` equals the supremum of the slopes of
+secants in $`[a, b]` for an upper semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iSup_upperLeftDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : UpperSemicontinuousOn f (Icc a b)) :
@@ -451,8 +476,8 @@ theorem iSup_upperLeftDini_eq_iSup_slope {f : ℝ → ℝ} {a b : ℝ}
     ((iSup_lowerLeftDini_eq_iSup_slope hf).ge.trans
       (iSup_mono fun x : Ioc a b ↦ lowerLeftDini_le_upperLeftDini f x))
 
-/-- The infimum of the upper left Dini derivative on `(a, b]` equals the infimum of the slopes of
-secants in `[a, b]` for a lower semicontinuous function
+/-- The infimum of the upper left Dini derivative on $`(a, b]` equals the infimum of the slopes of
+secants in $`[a, b]` for a lower semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iInf_upperLeftDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : LowerSemicontinuousOn f (Icc a b)) :
@@ -464,8 +489,8 @@ theorem iInf_upperLeftDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
     exact iInf_le_of_le ⟨z, x.property.1.trans_lt hz.1, hz.2.trans y.property.2⟩ hs
   · exact (iInf_slope_le_lowerLeftDini x.property).trans (lowerLeftDini_le_upperLeftDini f x)
 
-/-- The infimum of the lower left Dini derivative on `(a, b]` equals the infimum of the slopes of
-secants in `[a, b]` for a lower semicontinuous function
+/-- The infimum of the lower left Dini derivative on $`(a, b]` equals the infimum of the slopes of
+secants in $`[a, b]` for a lower semicontinuous function
 (Bruckner, Chapter IV, Theorem 1.2). -/
 theorem iInf_lowerLeftDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
     (hf : LowerSemicontinuousOn f (Icc a b)) :
@@ -475,9 +500,10 @@ theorem iInf_lowerLeftDini_eq_iInf_slope {f : ℝ → ℝ} {a b : ℝ}
       (iInf_upperLeftDini_eq_iInf_slope hf).le)
     (le_iInf fun x ↦ iInf_slope_le_lowerLeftDini x.property)
 
-/-- Let `f` be continuous near `x` and `D` continuous at `x`. If, on every closed interval on which
-`f` is continuous, each upper or lower bound of `D` bounds the secant slopes of `f` in the same
-way, then all four Dini derivatives of `f` at `x` equal `D x`. -/
+/-- Let {lean}`f` be continuous near {lean}`x` and {lean}`D` continuous at {lean}`x`. If, on every
+closed interval on which {lean}`f` is continuous, each upper or lower bound of {lean}`D` bounds the
+secant slopes of {lean}`f` in the same way, then all four Dini derivatives of {lean}`f` at {lean}`x`
+equal {lean}`D x`. -/
 private theorem dini_eq_of_continuousAt_of_slope_bounds {f : ℝ → ℝ} {x : ℝ} {D : ℝ → EReal}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt D x)
     (hsup : ∀ a b u, ContinuousOn f (Icc a b) → (∀ y ∈ Icc a b, D y ≤ u) →
@@ -511,8 +537,8 @@ private theorem dini_eq_of_continuousAt_of_slope_bounds {f : ℝ → ℝ} {x : �
   exact ⟨hUR.antisymm (hLR.trans hR), (hR.trans hUR).antisymm hLR, hUL.antisymm (hLL.trans hL),
     (hL.trans hUL).antisymm hLL⟩
 
-/-- If the upper right Dini derivative of a function continuous near `x` is continuous at `x`, as
-an `EReal`-valued function, then the four Dini derivatives agree at `x`
+/-- If the upper right Dini derivative of a function continuous near {lean}`x` is continuous at
+{lean}`x`, as an {name}`EReal`-valued function, then the four Dini derivatives agree at {lean}`x`
 (Bruckner, Chapter IV, Theorem 1.3). -/
 theorem dini_eq_upperRightDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (upperRightDini f) x) :
@@ -526,8 +552,8 @@ theorem dini_eq_upperRightDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     rw [← iInf_upperRightDini_eq_iInf_slope hc.upperSemicontinuousOn]
     exact le_iInf fun y ↦ hv y (Ico_subset_Icc_self y.property)
 
-/-- If the lower right Dini derivative of a function continuous near `x` is continuous at `x`, as
-an `EReal`-valued function, then the four Dini derivatives agree at `x`
+/-- If the lower right Dini derivative of a function continuous near {lean}`x` is continuous at
+{lean}`x`, as an {name}`EReal`-valued function, then the four Dini derivatives agree at {lean}`x`
 (Bruckner, Chapter IV, Theorem 1.3). -/
 theorem dini_eq_lowerRightDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (lowerRightDini f) x) :
@@ -541,8 +567,8 @@ theorem dini_eq_lowerRightDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     rw [← iInf_lowerRightDini_eq_iInf_slope hc.upperSemicontinuousOn]
     exact le_iInf fun y ↦ hv y (Ico_subset_Icc_self y.property)
 
-/-- If the upper left Dini derivative of a function continuous near `x` is continuous at `x`, as
-an `EReal`-valued function, then the four Dini derivatives agree at `x`
+/-- If the upper left Dini derivative of a function continuous near {lean}`x` is continuous at
+{lean}`x`, as an {name}`EReal`-valued function, then the four Dini derivatives agree at {lean}`x`
 (Bruckner, Chapter IV, Theorem 1.3). -/
 theorem dini_eq_upperLeftDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (upperLeftDini f) x) :
@@ -556,8 +582,8 @@ theorem dini_eq_upperLeftDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     rw [← iInf_upperLeftDini_eq_iInf_slope hc.lowerSemicontinuousOn]
     exact le_iInf fun y ↦ hv y (Ioc_subset_Icc_self y.property)
 
-/-- If the lower left Dini derivative of a function continuous near `x` is continuous at `x`, as
-an `EReal`-valued function, then the four Dini derivatives agree at `x`
+/-- If the lower left Dini derivative of a function continuous near {lean}`x` is continuous at
+{lean}`x`, as an {name}`EReal`-valued function, then the four Dini derivatives agree at {lean}`x`
 (Bruckner, Chapter IV, Theorem 1.3). -/
 theorem dini_eq_lowerLeftDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (lowerLeftDini f) x) :
@@ -571,32 +597,36 @@ theorem dini_eq_lowerLeftDini_of_continuousAt {f : ℝ → ℝ} {x : ℝ}
     rw [← iInf_lowerLeftDini_eq_iInf_slope hc.lowerSemicontinuousOn]
     exact le_iInf fun y ↦ hv y (Ioc_subset_Icc_self y.property)
 
-/-- A function continuous near `x` whose upper right Dini derivative is continuous at `x` with the
-finite value `d` has derivative `d` at `x` (Bruckner, Chapter IV, Theorem 1.3). -/
+/-- A function continuous near {lean}`x` whose upper right Dini derivative is continuous at
+{lean}`x` with the finite value {lean}`d` has derivative {lean}`d` at {lean}`x` (Bruckner, Chapter
+IV, Theorem 1.3). -/
 theorem hasDerivAt_of_continuousAt_upperRightDini {f : ℝ → ℝ} {d x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (upperRightDini f) x)
     (hd : upperRightDini f x = d) : HasDerivAt f d x := by
   obtain ⟨h₁, h₂, h₃⟩ := dini_eq_upperRightDini_of_continuousAt hf hD
   exact hasDerivAt_iff_dini.mpr ⟨hd, h₁.trans hd, h₂.trans hd, h₃.trans hd⟩
 
-/-- A function continuous near `x` whose lower right Dini derivative is continuous at `x` with the
-finite value `d` has derivative `d` at `x` (Bruckner, Chapter IV, Theorem 1.3). -/
+/-- A function continuous near {lean}`x` whose lower right Dini derivative is continuous at
+{lean}`x` with the finite value {lean}`d` has derivative {lean}`d` at {lean}`x` (Bruckner, Chapter
+IV, Theorem 1.3). -/
 theorem hasDerivAt_of_continuousAt_lowerRightDini {f : ℝ → ℝ} {d x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (lowerRightDini f) x)
     (hd : lowerRightDini f x = d) : HasDerivAt f d x := by
   obtain ⟨h₁, h₂, h₃⟩ := dini_eq_lowerRightDini_of_continuousAt hf hD
   exact hasDerivAt_iff_dini.mpr ⟨h₁.trans hd, hd, h₂.trans hd, h₃.trans hd⟩
 
-/-- A function continuous near `x` whose upper left Dini derivative is continuous at `x` with the
-finite value `d` has derivative `d` at `x` (Bruckner, Chapter IV, Theorem 1.3). -/
+/-- A function continuous near {lean}`x` whose upper left Dini derivative is continuous at {lean}`x`
+with the finite value {lean}`d` has derivative {lean}`d` at {lean}`x` (Bruckner, Chapter IV, Theorem
+1.3). -/
 theorem hasDerivAt_of_continuousAt_upperLeftDini {f : ℝ → ℝ} {d x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (upperLeftDini f) x)
     (hd : upperLeftDini f x = d) : HasDerivAt f d x := by
   obtain ⟨h₁, h₂, h₃⟩ := dini_eq_upperLeftDini_of_continuousAt hf hD
   exact hasDerivAt_iff_dini.mpr ⟨h₁.trans hd, h₂.trans hd, hd, h₃.trans hd⟩
 
-/-- A function continuous near `x` whose lower left Dini derivative is continuous at `x` with the
-finite value `d` has derivative `d` at `x` (Bruckner, Chapter IV, Theorem 1.3). -/
+/-- A function continuous near {lean}`x` whose lower left Dini derivative is continuous at {lean}`x`
+with the finite value {lean}`d` has derivative {lean}`d` at {lean}`x` (Bruckner, Chapter IV, Theorem
+1.3). -/
 theorem hasDerivAt_of_continuousAt_lowerLeftDini {f : ℝ → ℝ} {d x : ℝ}
     (hf : ∀ᶠ y in 𝓝 x, ContinuousAt f y) (hD : ContinuousAt (lowerLeftDini f) x)
     (hd : lowerLeftDini f x = d) : HasDerivAt f d x := by

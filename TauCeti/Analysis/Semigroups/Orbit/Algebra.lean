@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Semigroups.Orbit.Estimates
 
+set_option doc.verso true
+
 /-! # Orbit estimates and fixed vectors of semigroups
 
 This file develops orbit increments, fixed-vector algebra, and norm estimates at nonnegative
