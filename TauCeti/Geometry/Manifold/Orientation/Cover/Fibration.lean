@@ -8,55 +8,62 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FundamentalClass.Twisted
 public import TauCeti.Geometry.Manifold.Orientation.Cover.LivesOver
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted fundamental class of the total space of a fibration
 
-Let `M` be a compact boundaryless smooth manifold of dimension `n + 1`, orientable or not, with
-orientation local system `o(TM)` and orientation-twisted fundamental class
-`[M]_or ∈ Hₙ₊₁(M; o(TM))` (`TauCeti.Manifold.OrientationCover.twistedFundamentalClass`). Let
-`p : M ⟶ B` be a Serre fibration over a `T₁` space with a chart of dimension `r` at `b`, and `L` a
-local system on `B` whose pullback is the orientation system of `M`, through an isomorphism
-`η : o(TM) ≅ p*L`. For `L` the orientation system of a manifold base `B`, such an `η` says that the
-fibres of `p` are oriented coherently along `B`. The class `η_*[M]_or ∈ Hₙ₊₁(M; p*L)` is the twisted
-top class of the total space, and the twisted shriek map of the inclusion of `b`
+Let $`M` be a compact boundaryless smooth manifold of dimension $`n + 1`, orientable or not, with
+orientation local system $`o(TM)` and orientation-twisted fundamental class
+$`[M]_{\mathrm{or}} \in H_{n+1}(M; o(TM))`
+({name}`TauCeti.Manifold.OrientationCover.twistedFundamentalClass`). Let $`p : M \longrightarrow B`
+be a Serre fibration over a $`T_1` space with a chart of dimension $`r` at $`b`, and $`L` a local
+system on $`B` whose pullback is the orientation system of $`M`, through an isomorphism
+$`\eta : o(TM) \cong p^*L`. For $`L` the orientation system of a manifold base $`B`, such an $`\eta`
+says that the fibres of $`p` are oriented coherently along $`B`. The class
+$`\eta_*[M]_{\mathrm{or}} \in H_{n+1}(M; p^*L)` is the twisted top class of the total space, and the
+twisted shriek map of the inclusion of $`b`
 
-`j_! : Hₙ₊₁(M; p*L) → Hₙ₊₁(M, M ∖ p⁻¹(b); p*L) ≅ Hₖ(p⁻¹(b); L_b)`, `k + r = n + 1`,
+$`j_! : H_{n+1}(M; p^*L) \to H_{n+1}(M, M \setminus p^{-1}(b); p^*L) \cong H_k(p^{-1}(b); L_b)`,
+$`k + r = n + 1`,
 
-sends it to a generator of `Hₖ(p⁻¹(b); L_b)` whenever that group is isomorphic to `ℤ`
-(`span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top` in the namespace
-`TauCeti.Manifold.OrientationCover`): the twisted top class of the total space restricts to the
-top class of the fibre, up to sign. This is the orientation-twisted form of the identity
-`j_![E] = [F]` of Barraud, Damian, Humilière and Oancea (Remark 2.10), which the untwisted
-`TauCeti.IsFundamentalClass.span_singularHomologyComplFiberIso_hom_fiberLocalization_eq_top`
+sends it to a generator of $`H_k(p^{-1}(b); L_b)` whenever that group is isomorphic to $`\mathbb{Z}`
+({forward (full := TauCeti.Manifold.OrientationCover.span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top)}`span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top`
+in the namespace {name}`TauCeti.Manifold.OrientationCover`): the twisted top class of the total
+space restricts to the top class of the fibre, up to sign. This is the orientation-twisted form of
+the identity $`j_![E] = [F]` of Barraud, Damian, Humilière and Oancea (Remark 2.10), which the
+untwisted
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FundamentalClass")}`TauCeti.IsFundamentalClass.span_singularHomologyComplFiberIso_hom_fiberLocalization_eq_top`
 states for an integral fundamental class.
 
-The input is local. The localization of `[M]_or` at a point `y` of the fibre generates the twisted
-local homology `Hₙ₊₁(M, M ∖ {y}; o(TM))`
-(`TauCeti.Manifold.OrientationCover.span_fiberLocalization_twistedFundamentalClass_eq_top`), which
-is a copy of `ℤ`: it is the fibre of `o(TM)` at `y`
-(`TauCeti.TopCat.twistedHomologyComplSingletonIso`), identified with `ℤ` by evaluation at a local
-orientation over `y`
-(`TauCeti.Manifold.OrientationCover.nonempty_twistedLocalHomology_linearEquiv`). The isomorphism
-`η` carries both facts to the coefficients `p*L`
-(`TopPair.twistedHomologyCoefficientIso`, `ModuleCat.span_singleton_apply_eq_top_iff`), and the
-general statement for pulled-back coefficients
-(`TauCeti.LocalCoefficientSystem.span_twistedHomologyComplFiberIso_hom_fiberLocalization_eq_top`)
+The input is local. The localization of $`[M]_{\mathrm{or}}` at a point $`y` of the fibre generates
+the twisted local homology $`H_{n+1}(M, M \setminus \{y\}; o(TM))`
+({name}`TauCeti.Manifold.OrientationCover.span_fiberLocalization_twistedFundamentalClass_eq_top`),
+which is a copy of $`\mathbb{Z}`: it is the fibre of $`o(TM)` at $`y`
+({name}`TauCeti.TopCat.twistedHomologyComplSingletonIso`), identified with $`\mathbb{Z}` by
+evaluation at a local orientation over $`y`
+({name}`TauCeti.Manifold.OrientationCover.nonempty_twistedLocalHomology_linearEquiv`). The
+isomorphism $`\eta` carries both facts to the coefficients $`p\cdot L`
+({name}`TopPair.twistedHomologyCoefficientIso`, {name}`ModuleCat.span_singleton_apply_eq_top_iff`),
+and the general statement for pulled-back coefficients
+({name}`TauCeti.LocalCoefficientSystem.span_twistedHomologyComplFiberIso_hom_fiberLocalization_eq_top`)
 applies.
 
 With the naturality of the twisted shriek map this gives Corollary 2.13 for the twisted top class:
-for a map `f : M ⟶ E'` over `B` to a second Serre fibration whose restriction to the fibres does not
-kill a generator of `Hₖ(p⁻¹(b); L_b)`, the class `f_* η_*[M]_or ∈ Hₙ₊₁(E'; p'*L)` lives over the
-fundamental class at `b`
-(`TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_homologyMap_twistedFundamentalClass`).
-No integral fundamental class of `M` or of the base is used.
+for a map $`f : M \longrightarrow E'` over $`B` to a second Serre fibration whose restriction to the
+fibres does not kill a generator of $`H_k(p^{-1}(b); L_b)`, the class
+$`f_* \eta_*[M]_{\mathrm{or}} \in H_{n+1}(E'; p'^*L)` lives over the fundamental class at $`b`
+({forward}`TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_homologyMap_twistedFundamentalClass`).
+No integral fundamental class of $`M` or of the base is used.
 
 ## Main results
 
-* `span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top`, in the namespace
-  `TauCeti.Manifold.OrientationCover`: the twisted shriek image of the twisted top class of the
-  total space generates the homology of the fibre.
-* `TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_homologyMap_twistedFundamentalClass`:
+* {forward (full := TauCeti.Manifold.OrientationCover.span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top)}`span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top`,
+  in the namespace {name}`TauCeti.Manifold.OrientationCover`: the twisted shriek image of the
+  twisted top class of the total space generates the homology of the fibre.
+* {forward}`TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_homologyMap_twistedFundamentalClass`:
   its image under a map of fibrations lives over the fundamental class when the restriction to the
   fibres does not kill a generator.
 
@@ -64,7 +71,7 @@ No integral fundamental class of `M` or of the base is used.
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4 (Remark 2.10 and Corollary 2.13).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H, the orientation
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H, the orientation
   local system and the fundamental class of a nonorientable manifold with twisted coefficients.
 -/
 
@@ -90,10 +97,10 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 
 omit [T1Space B] in
 include hE in
-/-- **The twisted local homology of `M` at a point is infinite cyclic, with coefficients pulled
-back to the orientation system**: for `η : o(TM) ≅ p*L` and a point `y` of `M`, the twisted local
-homology `Hₙ₊₁(M, M ∖ {y}; p*L)` is a copy of `ℤ`, and the localization of `η_*[M]_or` at `y`
-generates it. -/
+/-- *The twisted local homology of {lean}`M` at a point is infinite cyclic, with coefficients pulled
+back to the orientation system*: for $`\eta : o(TM) \cong p^*L` and a point {lean}`y` of {lean}`M`,
+the twisted local homology $`H_{n+1}(M, M \setminus \{y\}; p^*L)` is a copy of $`\mathbb{Z}`, and
+the localization of $`\eta_*[M]_{\mathrm{or}}` at {lean}`y` generates it. -/
 private theorem exists_linearEquiv_and_span_fiberLocalization_eq_top (y : M) :
     ∃ _ : (TopPair.ofSubset (((id : M → M) ⁻¹' {y})ᶜ : Set (_root_.TopCat.of M))).twistedHomology
         ((pullback p.hom).obj L) (n + 1) ≃ₗ[ℤ] ℤ,
@@ -113,8 +120,8 @@ private theorem exists_linearEquiv_and_span_fiberLocalization_eq_top (y : M) :
     (span_fiberLocalization_twistedFundamentalClass_eq_top hE y)
 
 omit [T2Space M] [CompactSpace M] [T1Space B] in
-/-- A fibre whose homology in some degree is a copy of `ℤ` is nonempty, since a space with nonzero
-singular homology is nonempty (`TauCeti.nonempty_of_not_isZero_singularHomology`). -/
+/-- A fibre whose homology in some degree is a copy of $`\mathbb{Z}` is nonempty, since a space with
+nonzero singular homology is nonempty ({name}`TauCeti.nonempty_of_not_isZero_singularHomology`). -/
 private theorem exists_apply_eq_of_linearEquiv {N : ModuleCat.{0} ℤ}
     (ψ : (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj N).obj
       (_root_.TopCat.of (p ⁻¹' {b})) : ModuleCat.{0} ℤ) ≃ₗ[ℤ] ℤ) :
@@ -124,13 +131,15 @@ private theorem exists_apply_eq_of_linearEquiv {N : ModuleCat.{0} ℤ}
   exact ⟨y, hy⟩
 
 include hE in
-/-- **The twisted shriek image of the twisted top class of the total space generates the homology
-of the fibre** (the orientation-twisted form of `j_![E] = [F]`, Barraud–Damian–Humilière–Oancea,
-Remark 2.10). Let `M` be a compact boundaryless manifold of dimension `n + 1`, `p : M ⟶ B` a Serre
-fibration over a `T₁` space with a chart `e` of dimension `r` at `b`, and `L` a
-local system on `B` with an isomorphism `η : o(TM) ≅ p*L`. If the homology `Hₖ(p⁻¹(b); L_b)` of the
-fibre, `k + r = n + 1`, is isomorphic to `ℤ`, then the twisted shriek map
-`Hₙ₊₁(M; p*L) → Hₙ₊₁(M, M ∖ p⁻¹(b); p*L) ≅ Hₖ(p⁻¹(b); L_b)` sends `η_*[M]_or` to a generator. -/
+/-- *The twisted shriek image of the twisted top class of the total space generates the homology of
+the fibre* (the orientation-twisted form of $`j_![E] = [F]`, Barraud–Damian–Humilière–Oancea, Remark
+2.10). Let {lean}`M` be a compact boundaryless manifold of dimension $`n + 1`,
+$`p : M \longrightarrow B` a Serre fibration over a $`T_1` space with a chart {lean}`e` of dimension
+$`r` at {lean}`b`, and {lean}`L` a local system on {lean}`B` with an isomorphism
+$`\eta : o(TM) \cong p^*L`. If the homology $`H_k(p^{-1}(b); L_b)` of the fibre, $`k + r = n + 1`,
+is isomorphic to $`\mathbb{Z}`, then the twisted shriek map
+$`H_{n+1}(M; p^*L) \to H_{n+1}(M, M \setminus p^{-1}(b); p^*L) \cong H_k(p^{-1}(b); L_b)` sends
+$`\eta_*[M]_{\mathrm{or}}` to a generator. -/
 theorem span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top {ε : ℝ}
     (hε : ball (e b) ε ⊆ e.target) (hε₀ : 0 < ε) (hp : TopCat.serreFibrations p)
     (ψ : (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (L.obj (FundamentalGroupoid.mk b))).obj
@@ -145,14 +154,16 @@ theorem span_twistedHomologyComplFiberIso_hom_twistedFundamentalClass_eq_top {ε
   exact span_twistedHomologyComplFiberIso_hom_fiberLocalization_eq_top e hb h hy hε hε₀ φ ψ hp hμ
 
 include hE hb h in
-/-- **The image of the twisted top class under a map of fibrations lives over the fundamental
-class** (Barraud–Damian–Humilière–Oancea, Corollary 2.13, in its orientation-twisted form). Let `M`
-be a compact boundaryless manifold of dimension `n + 1`, `p : M ⟶ B` and `p' : E' ⟶ B` Serre
-fibrations over a `T₁` space with a chart `e` of dimension `r` at `b`,
-`L` a local system on `B` with an isomorphism `η : o(TM) ≅ p*L`, and `f : M ⟶ E'` a map over `B`.
-Suppose that the homology `Hₖ(p⁻¹(b); L_b)` of the fibre, `k + r = n + 1`, is isomorphic to `ℤ`. If
-the restriction `p⁻¹(b) ⟶ p'⁻¹(b)` of `f` does not kill a generator `ν` of `Hₖ(p⁻¹(b); L_b)`, then
-`f_* η_*[M]_or ∈ Hₙ₊₁(E'; p'*L)` lives over the fundamental class at `b`. -/
+/-- *The image of the twisted top class under a map of fibrations lives over the fundamental class*
+(Barraud–Damian–Humilière–Oancea, Corollary 2.13, in its orientation-twisted form). Let {lean}`M` be
+a compact boundaryless manifold of dimension $`n + 1`, $`p : M \longrightarrow B` and
+$`p' : E' \longrightarrow B` Serre fibrations over a $`T_1` space with a chart {lean}`e` of
+dimension $`r` at {lean}`b`, {lean}`L` a local system on {lean}`B` with an isomorphism
+$`\eta : o(TM) \cong p^*L`, and $`f : M \longrightarrow E'` a map over {lean}`B`. Suppose that the
+homology $`H_k(p^{-1}(b); L_b)` of the fibre, $`k + r = n + 1`, is isomorphic to $`\mathbb{Z}`. If
+the restriction $`p^{-1}(b) \longrightarrow p'^{-1}(b)` of {lean}`f` does not kill a generator
+{lean}`ν` of $`H_k(p^{-1}(b); L_b)`, then $`f_* \eta_*[M]_{\mathrm{or}} \in H_{n+1}(E'; p'^*L)`
+lives over the fundamental class at {lean}`b`. -/
 theorem livesOverFundamentalClass_homologyMap_twistedFundamentalClass
     {E' : _root_.TopCat.{0}} {p' : E' ⟶ B} {f : _root_.TopCat.of M ⟶ E'} (hf : f ≫ p' = p)
     (ψ : (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (L.obj (FundamentalGroupoid.mk b))).obj

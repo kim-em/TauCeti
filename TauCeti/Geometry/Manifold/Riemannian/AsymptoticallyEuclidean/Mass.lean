@@ -11,54 +11,60 @@ import TauCeti.Analysis.Normed.Module.Ball.Opens
 import TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.Decay
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the ADM mass of an asymptotically Euclidean end
 
-Let `φ` be an asymptotically Euclidean end of order `t` of a smooth Riemannian manifold `M` of
-dimension `n`, with pulled-back metric coefficients `g_ij`. This file shows that the mass of the
-end exists when `t > (n - 2) / 2` and the scalar curvature of `M` is integrable on the end: the
-normalized coordinate ADM flux `TauCeti.normalizedCoordinateFlux` of `g_ij` converges as the radius
-tends to infinity (`TauCeti.IsAsymptoticallyEuclideanEnd.exists_tendsto_normalizedCoordinateFlux`).
+Let $`\varphi` be an asymptotically Euclidean end of order $`t` of a smooth Riemannian manifold $`M`
+of dimension $`n`, with pulled-back metric coefficients $`g_{ij}`. This file shows that the mass of
+the end exists when $`t > (n - 2) / 2` and the scalar curvature of $`M` is integrable on the end:
+the normalized coordinate ADM flux {name}`TauCeti.normalizedCoordinateFlux` of $`g_{ij}` converges
+as the radius tends to infinity
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.exists_tendsto_normalizedCoordinateFlux`).
 
 The coordinate form of this statement is
-`TauCeti.exists_tendsto_normalizedCoordinateFlux_of_integrableAtFilter`, whose integrability
-hypothesis is on the coordinate scalar curvature `TauCeti.coordinateScalarCurvature` of `g_ij`
-against Lebesgue measure. Two facts about the end translate the integrability of the scalar
-curvature of `M` against its Riemannian volume into that hypothesis.
+{name}`TauCeti.exists_tendsto_normalizedCoordinateFlux_of_integrableAtFilter`, whose integrability
+hypothesis is on the coordinate scalar curvature {name}`TauCeti.coordinateScalarCurvature` of
+$`g_{ij}` against Lebesgue measure. Two facts about the end translate the integrability of the
+scalar curvature of $`M` against its Riemannian volume into that hypothesis.
 
-* **The scalar curvature in end coordinates.** At every point `x` of the exterior of the ball of
-  the end, the scalar curvature of the Levi-Civita connection of `M` at `φ x` is the coordinate
-  scalar curvature of `g_ij` at `x`
-  (`TauCeti.IsAsymptoticallyEuclideanEnd.scalarCurvature_eq_coordinateScalarCurvature`). The end
-  is a smooth map with invertible differential from the exterior `U` of the ball, an open
-  submanifold of `ℝⁿ`, so it is a local Riemannian isometry from the pulled-back metric on `U`,
-  whose scalar curvature is therefore that of `M` along `φ`. On `U` the identity is a chart, in
-  which the pulled-back metric has the coefficients `g_ij`, and the scalar curvature in a chart is
-  the scalar curvature of the coordinate jet of the metric.
-* **The volume of an end.** By the change of variables formula, integrating against the
+* *The scalar curvature in end coordinates.* At every point $`x` of the exterior of the ball of the
+  end, the scalar curvature of the Levi-Civita connection of $`M` at $`\varphi x` is the coordinate
+  scalar curvature of $`g_{ij}` at $`x`
+  ({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.scalarCurvature_eq_coordinateScalarCurvature`).
+  The end is a smooth map with invertible differential from the exterior $`U` of the ball, an open
+  submanifold of $`\mathbb{R}^n`, so it is a local Riemannian isometry from the pulled-back metric
+  on $`U`, whose scalar curvature is therefore that of $`M` along $`\varphi`. On $`U` the identity
+  is a chart, in which the pulled-back metric has the coefficients $`g_{ij}`, and the scalar
+  curvature in a chart is the scalar curvature of the coordinate jet of the metric.
+* *The volume of an end.* By the change of variables formula, integrating against the
   Riemannian volume over the image of the end is integrating against the Lebesgue measure weighted
-  by the volume density `√(det g)`, which tends to `1`
-  (`TauCeti.IsAsymptoticallyEuclideanEnd.integrableAtFilter_coordinateScalarCurvature`).
+  by the volume density $`\sqrt{\det g}`, which tends to $`1`
+  ({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.integrableAtFilter_coordinateScalarCurvature`).
 
-Integrability of the scalar curvature over all of `M`, as in the positive mass theorem, gives
-integrability on the image of every end through `MeasureTheory.Integrable.integrableOn`.
+Integrability of the scalar curvature over all of $`M`, as in the positive mass theorem, gives
+integrability on the image of every end through {name}`MeasureTheory.Integrable.integrableOn`.
 
 ## Main results
 
-* `TauCeti.IsAsymptoticallyEuclideanEnd.scalarCurvature_eq_coordinateScalarCurvature`: the scalar
-  curvature of `M` along an end is the coordinate scalar curvature of its metric coefficients.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.integrableAtFilter_coordinateScalarCurvature`: if the
-  scalar curvature of `M` is integrable on the image of an end of positive order, then the
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.scalarCurvature_eq_coordinateScalarCurvature`: the
+  scalar curvature of $`M` along an end is the coordinate scalar curvature of its metric
+  coefficients.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.integrableAtFilter_coordinateScalarCurvature`: if
+  the scalar curvature of $`M` is integrable on the image of an end of positive order, then the
   coordinate scalar curvature is integrable at infinity.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.exists_tendsto_normalizedCoordinateFlux`: **existence of
-  the mass** of an end of order `t > (n - 2) / 2` on which the scalar curvature is integrable.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.exists_tendsto_normalizedCoordinateFlux`:
+  *existence of the mass* of an end of order $`t > (n - 2) / 2` on which the scalar curvature is
+  integrable.
 
 ## References
 
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Definition 8.2,
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Definition 8.2,
   Lemma 9.4 and Theorem 9.6 (existence of the mass).
-* R. Bartnik, *The mass of an asymptotically flat manifold*, Comm. Pure Appl. Math. 39 (1986),
+* R. Bartnik, _The mass of an asymptotically flat manifold_, Comm. Pure Appl. Math. 39 (1986),
   §4.
 -/
 
@@ -80,9 +86,9 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finit
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {t R : ℝ} {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- **The scalar curvature in end coordinates.** At a point `x` of the exterior of the ball of an
-asymptotically Euclidean end `φ`, the scalar curvature of `M` at `φ x` is the coordinate scalar
-curvature of the pulled-back metric coefficients at `x`. -/
+/-- *The scalar curvature in end coordinates.* At a point {lean}`x` of the exterior of the ball of
+an asymptotically Euclidean end {lean}`φ`, the scalar curvature of {lean}`M` at {lean}`φ x` is the
+coordinate scalar curvature of the pulled-back metric coefficients at {lean}`x`. -/
 theorem scalarCurvature_eq_coordinateScalarCurvature (h : IsAsymptoticallyEuclideanEnd I t R φ)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ (closedBall 0 R)ᶜ) :
     (CovariantDerivative.leviCivitaConnection I M).scalarCurvature (φ x) =
@@ -138,7 +144,7 @@ section Volume
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Integrability of the scalar curvature in end coordinates.** If the scalar curvature of `M`
+/-- *Integrability of the scalar curvature in end coordinates.* If the scalar curvature of {lean}`M`
 is integrable, for the Riemannian volume, on the image of an asymptotically Euclidean end of
 positive order, then the coordinate scalar curvature of its metric coefficients is integrable at
 infinity for the Lebesgue measure. -/
@@ -194,11 +200,11 @@ theorem integrableAtFilter_coordinateScalarCurvature (h : IsAsymptoticallyEuclid
           rw [lintegral_const_mul' _ _ ENNReal.ofNat_ne_top, hcov]
       _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofNat_lt_top hfin
 
-/-- **Existence of the mass of an asymptotically Euclidean end.** Let `φ` be an asymptotically
-Euclidean end of order `t > 0` with `2 t + 2 > n`, that is `t > (n - 2) / 2`, and suppose that the
-scalar curvature of `M` is integrable, for the Riemannian volume, on the image of the end. Then the
-normalized coordinate ADM flux of its metric coefficients converges as the radius tends to
-infinity; the limit is the mass of the end. -/
+/-- *Existence of the mass of an asymptotically Euclidean end.* Let {lean}`φ` be an asymptotically
+Euclidean end of order $`t > 0` with {lean}`2 * t + 2 > (n : ℝ)`, that is $`t > (n - 2) / 2`, and
+suppose that the scalar curvature of {lean}`M` is integrable, for the Riemannian volume, on the
+image of the end. Then the normalized coordinate ADM flux of its metric coefficients converges as
+the radius tends to infinity; the limit is the mass of the end. -/
 theorem exists_tendsto_normalizedCoordinateFlux (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (ht : 0 < t) (htn : (n : ℝ) < 2 * t + 2)
     (hint : IntegrableOn (CovariantDerivative.leviCivitaConnection I M).scalarCurvature

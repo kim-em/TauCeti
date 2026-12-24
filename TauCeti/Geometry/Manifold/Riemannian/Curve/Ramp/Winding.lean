@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.Ramp.Graph
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Winding
 
+set_option doc.verso true
+
 /-!
 # Winding bounds in the ramp metric
 
@@ -16,7 +18,7 @@ bundle. Winding bounds therefore apply to loops measured in the ramp metric.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 19.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 19.7.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

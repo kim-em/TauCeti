@@ -9,37 +9,44 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Augment
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CellChainSystem
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Prism
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Slide.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cell chain systems from slides along unbroken trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold, with an adapted pseudo-gradient,
-with a critical point `q` of index `0` such that every other critical point has index `k + 1` and
-no trajectory to `q` breaks, as for the height functions on the spheres and the circle. A cell
-chain system on the Latour cells (`TauCeti.CellChainSystem`) over a twisting chain system `S` on
-the trajectory spaces, graded by the Morse index, asks for chains of the cells of degree the index
-whose boundaries are their cell sums.
+Let $`f` be a Morse function on a compact boundaryless manifold, with an adapted pseudo-gradient,
+with a critical point $`q` of index $`0` such that every other critical point has index $`k + 1` and
+no trajectory to $`q` breaks, as for the height functions on the spheres and the circle. A cell
+chain system on the Latour cells ({name}`TauCeti.CellChainSystem`) over a twisting chain system $`S`
+on the trajectory spaces, graded by the Morse index, asks for chains of the cells of degree the
+index whose boundaries are their cell sums.
 
-The chain of the Latour cell of `q` is the point chain of the trivial half-trajectory at `q`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`), of augmentation `1`. The cell sum of every
-other critical point `x` has the single term `w ↦ κ (w, (q, (q)ᵢ))` pushing forward the `k`-chain
-`s` of `S` from `x` to `q`. Sliding along the trajectories
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellSlide`) is a homotopy from the constant map at the
-trivial half-trajectory at `x` to that map, and its prism applied to `s` is the chain of `x`, as
-soon as the boundary of that prism is the push-forward of `s`. By the prism identity this holds
-when `s` is a cycle of positive dimension, and when `s` is a `0`-chain of augmentation zero.
+The chain of the Latour cell of $`q` is the point chain of the trivial half-trajectory at $`q`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`), of augmentation $`1`. The cell sum of
+every other critical point $`x` has the single term $`w \mapsto \kappa (w, (q, (q)_i))` pushing
+forward the $`k`-chain $`s` of $`S` from $`x` to $`q`. Sliding along the trajectories
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellSlide`) is a homotopy from the constant map
+at the trivial half-trajectory at $`x` to that map, and its prism applied to $`s` is the chain of
+$`x`, as soon as the boundary of that prism is the push-forward of $`s`. By the prism identity this
+holds when $`s` is a cycle of positive dimension, and when $`s` is a $`0`-chain of augmentation
+zero.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.slideCellChainSystem`: the cell chain system whose chains are
-  the point chain at `q` and the prisms of the slides to `q`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.slideCellChainSystem`: the cell chain system whose
+  chains are the point chain at $`q` and the prisms of the slides to $`q`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `slideCellChainSystem_chain_self`, `slideCellChainSystem_chain_of_ne`: its chains.
-* `augment_slideCellChainSystem_chain`: the chain of the Latour cell of `q` has augmentation `1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.slideCellChainSystem_chain_self)}`slideCellChainSystem_chain_self`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.slideCellChainSystem_chain_of_ne)}`slideCellChainSystem_chain_of_ne`:
+  its chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.augment_slideCellChainSystem_chain)}`augment_slideCellChainSystem_chain`:
+  the chain of the Latour cell of $`q` has augmentation $`1`.
 
 ## References
 
@@ -77,8 +84,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     (hX.morseBrokenTrajectorySpaceComp hc) R)
 
 open Classical in
-/-- The chain of the Latour cell of `x`: the point chain of the trivial half-trajectory at `q`,
-and otherwise the prism of the slide to `q` applied to the `k`-chain of `S` from `x` to `q`. -/
+/-- The chain of the Latour cell of {lean}`x`: the point chain of the trivial half-trajectory at
+{lean}`q`, and otherwise the prism of the slide to {lean}`q` applied to the {lean}`k`-chain of
+{lean}`S` from {lean}`x` to {lean}`q`. -/
 private def slideCellChain (x : criticalPoints 𝓘(ℝ, E) f) :
     normalizedCubicalChainAlgebra (hX.morseLatourCell c x) R :=
   if x = q then cubicalChainPoint _ R (hX.morseLatourCellBase c x)
@@ -87,7 +95,7 @@ private def slideCellChain (x : criticalPoints 𝓘(ℝ, E) f) :
       (S.chain x q k))
 
 include hq hk in
-/-- The chain of the Latour cell of `x` has cohomological degree `-ind x`. -/
+/-- The chain of the Latour cell of {lean}`x` has cohomological degree $`-\operatorname{ind}(x)`. -/
 private theorem slideCellChain_mem (x : criticalPoints 𝓘(ℝ, E) f) :
     hX.slideCellChain hc hf hdense hb k S x ∈ cubicalChainGrading (hX.morseLatourCell c x) R
       (-(manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) := by
@@ -107,13 +115,14 @@ variable (hprism : ∀ x, x ≠ q →
       ((ContinuousMap.id _).prodMk (ContinuousMap.const _ (hX.morseLatourCellBase c q)))) k
       (S.chain x q k))
 
-/-- **The cell chain system of the slides to a critical point of index `0`.** Let `q` be a
-critical point of index `0` such that every other critical point has index `k + 1` and no
-trajectory to `q` breaks, and let `S` be a twisting chain system on the trajectory spaces, graded
-by the Morse index, such that for every `x ≠ q` the boundary of the prism of the slide from `x` to
-`q` applied to the `k`-chain of `S` from `x` to `q` is its push-forward along
-`w ↦ κ (w, (q, (q)ᵢ))`. Then the chain of the Latour cell of `q` is the point chain of the trivial
-half-trajectory at `q`, and the chain of the Latour cell of `x ≠ q` is that prism. -/
+/-- *The cell chain system of the slides to a critical point of index $`0`.* Let {lean}`q` be a
+critical point of index $`0` such that every other critical point has index $`k + 1` and no
+trajectory to {lean}`q` breaks, and let {lean}`S` be a twisting chain system on the trajectory
+spaces, graded by the Morse index, such that for every $`x \ne q` the boundary of the prism of the
+slide from $`x` to {lean}`q` applied to the {lean}`k`-chain of {lean}`S` from $`x` to {lean}`q` is
+its push-forward along $`w \mapsto \kappa (w, (q, (q)_i))`. Then the chain of the Latour cell of
+{lean}`q` is the point chain of the trivial half-trajectory at {lean}`q`, and the chain of the
+Latour cell of $`x \ne q` is that prism. -/
 def slideCellChainSystem : CellChainSystem (hX.morseLatourCellComp hc) S where
   chain := hX.slideCellChain hc hf hdense hb k S
   mem_graded := hX.slideCellChain_mem hc hf hdense hb k hq hk S
@@ -137,16 +146,16 @@ def slideCellChainSystem : CellChainSystem (hX.morseLatourCellComp hc) S where
         omega)
     rw [hprism x hxq, ← cubicalChainSumMap_lof, hs]
 
-/-- The chain of the Latour cell of `q` is the point chain of the trivial half-trajectory at
-`q`. -/
+/-- The chain of the Latour cell of {lean}`q` is the point chain of the trivial half-trajectory at
+{lean}`q`. -/
 @[simp]
 theorem slideCellChainSystem_chain_self :
     (hX.slideCellChainSystem hc hf hdense hb k hq hk S hprism).chain q =
       cubicalChainPoint _ R (hX.morseLatourCellBase c q) := by
   simp only [slideCellChainSystem, slideCellChain, ↓reduceIte]
 
-/-- The chain of the Latour cell of a critical point `x ≠ q` is the prism of the slide from `x` to
-`q` applied to the `k`-chain of `S` from `x` to `q`. -/
+/-- The chain of the Latour cell of a critical point $`x \ne q` is the prism of the slide from
+{lean}`x` to {lean}`q` applied to the {lean}`k`-chain of {lean}`S` from {lean}`x` to {lean}`q`. -/
 theorem slideCellChainSystem_chain_of_ne {x : criticalPoints 𝓘(ℝ, E) f} (hxq : x ≠ q) :
     (hX.slideCellChainSystem hc hf hdense hb k hq hk S hprism).chain x =
       cubicalChainLof _ R (k + 1)
@@ -154,8 +163,8 @@ theorem slideCellChainSystem_chain_of_ne {x : criticalPoints 𝓘(ℝ, E) f} (hx
           (S.chain x q k)) := by
   simp only [slideCellChainSystem, slideCellChain, hxq, ↓reduceIte]
 
-/-- **The chain of the Latour cell of `q` has augmentation `1`**: it is the point chain of the
-trivial half-trajectory at `q`. -/
+/-- *The chain of the Latour cell of {lean}`q` has augmentation $`1`*: it is the point chain of the
+trivial half-trajectory at {lean}`q`. -/
 theorem augment_slideCellChainSystem_chain :
     NormalizedCubicalChain.augment _ R
       ((hX.slideCellChainSystem hc hf hdense hb k hq hk S hprism).chain q 0) = 1 := by

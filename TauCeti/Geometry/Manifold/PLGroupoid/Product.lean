@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
 public import TauCeti.Topology.PL.Product
 
+set_option doc.verso true
+
 /-!
 # Products of PL manifolds
 
@@ -16,10 +18,10 @@ with corners. Consequently Mathlib's product atlas makes a product of PL manifol
 manifold. This applies to models with boundary and corners as well as boundaryless models;
 neither compactness nor finite-dimensionality is required.
 
-The construction follows Mathlib's `contDiffGroupoid_prod` and `IsManifold.prod`, by
+The construction follows Mathlib's {name}`contDiffGroupoid_prod` and {name}`IsManifold.prod`, by
 Sébastien Gouëzel, with the PL product calculus in place of differentiability.
 
-Reference: C. Rourke and B. Sanderson, *Introduction to Piecewise-Linear Topology*,
+Reference: C. Rourke and B. Sanderson, _Introduction to Piecewise-Linear Topology_,
 Chapters 1–2.
 -/
 

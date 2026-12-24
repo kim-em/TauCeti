@@ -9,53 +9,59 @@ public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.LeviCivita
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.ClosedTwoForm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weitzenböck formula for closed two-forms
 
-On an oriented Riemannian manifold with Levi-Civita connection `∇` and curvature `R`, the Hodge
-Laplacian `Δ = d d* + d* d` of a two-form differs from its rough Laplacian `∇*∇` by an operator of
-order zero built from `R`, the Weitzenböck curvature term. On a closed two-form `F`, `Δ F = d d* F`,
-and this file proves the formula in that case: in every orthonormal basis `(eᵢ)` of `TₓM`,
+On an oriented Riemannian manifold with Levi-Civita connection $`\nabla` and curvature $`R`, the
+Hodge Laplacian $`\Delta = d d^* + d^* d` of a two-form differs from its rough Laplacian
+$`\nabla^*\nabla` by an operator of order zero built from $`R`, the Weitzenböck curvature term. On a
+closed two-form $`F`, $`\Delta F = d d^* F`, and this file proves the formula in that case: in every
+orthonormal basis $`(e_i)` of $`T_xM`,
 
-`(d d* F)(u, v) = (∇*∇F)(u, v)`
-`  - ∑ᵢ (F(R(eᵢ, u) eᵢ, v) + F(eᵢ, R(eᵢ, u) v) - F(R(eᵢ, v) eᵢ, u) - F(eᵢ, R(eᵢ, v) u))`
+$`(d(d^*, F))(u, v) = (\nabla\cdot\nabla F)(u, v)`
+$`\quad - \sum_i \left(F(R(e_i, u) e_i, v) + F(e_i, R(e_i, u) v) - F(R(e_i, v) e_i, u) - F(e_i, R(e_i, v) u)\right)`
 
-(`TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`). Here `∇*∇` is the
-rough Laplacian of the connection induced on two-forms
-(`CovariantDerivative.roughLaplacian`). The curvature form of a connection on a line bundle is
-closed, and a curvature equation prescribes its codifferential, so this expresses `∇*∇F` through
-the derivative of the prescribed codifferential and the curvature of the metric.
+({forward}`TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`). Here
+$`\nabla^*\nabla` is the rough Laplacian of the connection induced on two-forms
+({name}`CovariantDerivative.roughLaplacian`). The curvature form of a connection on a line bundle is
+closed, and a curvature equation prescribes its codifferential, so this expresses
+$`\nabla\cdot\nabla F` through the derivative of the prescribed codifferential and the curvature of
+the metric.
 
 The proof combines two facts.
 
-* The codifferential is the negative divergence, `(d*F)(w) = -∑ᵢ (∇_{eᵢ} F)(eᵢ, w)`
-  (`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection`). Since the metric is
-  parallel, the derivative of this metric trace is the trace of the derivative
-  (`CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace_apply_eq_sum`), so the covariant
-  derivative of the one-form `d*F` is `(∇_u d*F)(w) = -∑ᵢ ∇²F(u, eᵢ)(eᵢ, w)`
-  (`TauCeti.SmoothForm.hom_degreeOneEquiv_codifferential_apply`). The exterior derivative of a
-  one-form is the alternation of its covariant derivative, so `d d* F` is the alternation of
-  `-∑ᵢ ∇²F(·, eᵢ)(eᵢ, ·)`.
+* The codifferential is the negative divergence, $`(d^*F)(w) = -\sum_i (\nabla_{e_i} F)(e_i, w)`
+  ({name}`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection`). Since the
+  metric is parallel, the derivative of this metric trace is the trace of the derivative
+  ({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace_apply_eq_sum`), so the
+  covariant derivative of the one-form $`d\cdot F` is
+  $`(\nabla_u d^*F)(w) = -\sum_i \nabla^2 F(u, e_i)(e_i, w)`
+  ({forward}`TauCeti.SmoothForm.hom_degreeOneEquiv_codifferential_apply`). The exterior derivative
+  of a one-form is the alternation of its covariant derivative, so $`d d^* F` is the alternation of
+  $`-\sum_i \nabla^2 F(\cdot, e_i)(e_i, \cdot)`.
 * For a closed two-form and a torsion-free connection, the rough Laplacian is minus that
   alternation plus the curvature terms
-  (`CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`).
+  ({name}`CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SmoothForm.hom_degreeOneEquiv_codifferential_apply`: the covariant derivative of the
-  codifferential of a two-form, `(∇_u d*F)(w) = -∑ᵢ ∇²F(u, eᵢ)(eᵢ, w)`.
-* `TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`: the Weitzenböck
-  formula for a closed two-form.
-* `TauCeti.SmoothForm.abs_sum_apply_curvatureTensor_le`: the curvature term of the formula is
-  bounded by the curvature of the metric and the form.
+* {forward}`TauCeti.SmoothForm.hom_degreeOneEquiv_codifferential_apply`: the covariant derivative of
+  the codifferential of a two-form, $`(\nabla_u d^*F)(w) = -\sum_i \nabla^2 F(u, e_i)(e_i, w)`.
+* {forward}`TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`: the
+  Weitzenböck formula for a closed two-form.
+* {forward}`TauCeti.SmoothForm.abs_sum_apply_curvatureTensor_le`: the curvature term of the formula
+  is bounded by the curvature of the metric and the form.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, third edition, GTM 171, Springer, 2016 (the Bochner
+* P. Petersen, _Riemannian Geometry_, third edition, GTM 171, Springer, 2016 (the Bochner
   technique and the Weitzenböck formula for forms).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
-  Chapter II (the Weitzenböck formula `Δ = ∇*∇ + ℛ` on the exterior bundle).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II
+  (the Weitzenböck formula $`\Delta = \nabla\cdot\nabla + \mathcal{R}` on the exterior bundle).
 -/
 
 public section
@@ -75,8 +81,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace SmoothForm
 
-/-- The field of bilinear forms `(a, c) ↦ (∇_a F)(c, W)` on the tangent spaces, for a two-form `F`
-and a vector field `W`; its metric trace is minus the codifferential of `F` evaluated on `W`. -/
+/-- The field of bilinear forms $`(a, c) \mapsto (\nabla_a F)(c, W)` on the tangent spaces, for a
+two-form {lean}`F` and a vector field {lean}`W`; its metric trace is minus the codifferential of
+{lean}`F` evaluated on {lean}`W`. -/
 private def covariantDerivativeContract (F : SmoothForm I M ℝ 2)
     (W : Π y : M, TangentSpace I y) (y : M) :
     TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
@@ -100,10 +107,10 @@ private theorem covariantDerivativeContract_apply (F : SmoothForm I M ℝ 2)
   -- because `a` and `c` live in the type synonym `TangentSpace I y` rather than in `E`.
   (rfl)
 
-/-- **The covariant derivative of the codifferential of a two-form.** On an oriented Riemannian
-manifold with Levi-Civita connection `∇`, the covariant derivative of the one-form `d*F` is minus
-the trace of the second covariant derivative of `F`: in every orthonormal basis `(eᵢ)` of `TₓM`,
-`(∇_u d*F)(w) = -∑ᵢ ∇²F(u, eᵢ)(eᵢ, w)`. -/
+/-- *The covariant derivative of the codifferential of a two-form.* On an oriented Riemannian
+manifold with Levi-Civita connection $`\nabla`, the covariant derivative of the one-form $`d\cdot F`
+is minus the trace of the second covariant derivative of {lean}`F`: in every orthonormal basis
+$`(e_i)` of $`T_xM`, $`(\nabla_u d^*F)(w) = -\sum_i \nabla^2 F(u, e_i)(e_i, w)`. -/
 theorem hom_degreeOneEquiv_codifferential_apply {m l : ℕ} (o : Manifold.Orientation I M (Fin m))
     (hkl : 1 + 1 + l = m) (F : SmoothForm I M ℝ 2) (x : M) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (u w : TangentSpace I x) :
@@ -161,13 +168,15 @@ theorem hom_degreeOneEquiv_codifferential_apply {m l : ℕ} (o : Manifold.Orient
   simp only [hdiag, Finset.sum_add_distrib]
   ring
 
-/-- **The Weitzenböck formula for a closed two-form.** On an oriented Riemannian manifold with
-Levi-Civita connection `∇` and curvature `R`, let `F` be a closed smooth two-form. In every
-orthonormal basis `(eᵢ)` of `TₓM`, the Hodge Laplacian `d d* F` of `F` and the rough Laplacian
-`∇*∇F` for the connection induced on two-forms differ by the Weitzenböck curvature term:
+/-- *The Weitzenböck formula for a closed two-form.* On an oriented Riemannian manifold with
+Levi-Civita connection $`\nabla` and curvature $`R`, let {lean}`F` be a closed smooth two-form. In
+every orthonormal basis $`(e_i)` of $`T_xM`, the Hodge Laplacian $`d d^* F` of {lean}`F` and the
+rough Laplacian $`\nabla\cdot\nabla F` for the connection induced on two-forms differ by the
+Weitzenböck curvature term:
 
-`(d d* F)(u, v) = (∇*∇F)(u, v)`
-`  - ∑ᵢ (F(R(eᵢ, u) eᵢ, v) + F(eᵢ, R(eᵢ, u) v) - F(R(eᵢ, v) eᵢ, u) - F(eᵢ, R(eᵢ, v) u))`. -/
+$`(d(d^*, F))(u, v) = (\nabla\cdot\nabla F)(u, v)`
+$`\quad - \sum_i \left(F(R(e_i, u) e_i, v) + F(e_i, R(e_i, u) v) - F(R(e_i, v) e_i, u) - F(e_i, R(e_i, v) u)\right)`.
+-/
 theorem mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub {m l : ℕ}
     (o : Manifold.Orientation I M (Fin m)) (hkl : 1 + 1 + l = m) (F : SmoothForm I M ℝ 2)
     (hd : mextDerivₗ I 2 F = 0) (x : M) {ι : Type*} [Fintype ι]
@@ -198,14 +207,15 @@ theorem mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub {m l : ℕ}
   simp only [Finset.sum_sub_distrib]
   abel
 
-/-- **The Weitzenböck curvature term is bounded by the curvature and the form.** On a Riemannian
-manifold with Levi-Civita curvature `R`, let `F` be a two-form and suppose that at the point `x`,
-`|R(u, w) z| ≤ C_R |u| |w| |z|` and `|F(a, c)| ≤ C_F |a| |c|`. Then for every orthonormal basis
-`(eᵢ)` of `TₓM`, indexed by a type with `n` elements, the curvature term of the Weitzenböck formula
-(`TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`) satisfies
+/-- *The Weitzenböck curvature term is bounded by the curvature and the form.* On a Riemannian
+manifold with Levi-Civita curvature $`R`, let {lean}`F` be a two-form and suppose that at the point
+{lean}`x`, $`|R(u, w) z| \le C_R |u| |w| |z|` and $`|F(a, c)| \le C_F |a| |c|`. Then for every
+orthonormal basis $`(e_i)` of $`T_xM`, indexed by a type with $`n` elements, the curvature term of
+the Weitzenböck formula
+({name}`TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`) satisfies
 
-`|∑ᵢ (F(R(eᵢ, u) eᵢ, v) + F(eᵢ, R(eᵢ, u) v) - F(R(eᵢ, v) eᵢ, u) - F(eᵢ, R(eᵢ, v) u))|`
-`  ≤ 4 n C_R C_F |u| |v|`. -/
+$`\left|\sum_i \left(F(R(e_i, u) e_i, v) + F(e_i, R(e_i, u) v) - F(R(e_i, v) e_i, u) - F(e_i, R(e_i, v) u)\right)\right|`
+$`\le 4 n C_R C_F |u| |v|`. -/
 theorem abs_sum_apply_curvatureTensor_le (F : SmoothForm I M ℝ 2) (x : M) {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) {C_R C_F : ℝ}
     (hR : ∀ u w z : TangentSpace I x,

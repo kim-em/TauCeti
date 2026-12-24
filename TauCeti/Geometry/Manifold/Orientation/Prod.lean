@@ -12,6 +12,9 @@ public import TauCeti.Geometry.Manifold.Orientation.Preserving
 public import TauCeti.Geometry.Manifold.IsManifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientability of product manifolds
@@ -20,37 +23,45 @@ The preferred transition derivative of a product is block diagonal. Products of 
 therefore give an orientation lift of the product, including manifolds with boundary and corners.
 The ordered product of tangent bases of the factors is positive for the product orientation exactly
 when the two bases are both positive or both negative
-(`TauCeti.Manifold.Orientation.orientation_eq_orientationAt_prod_iff`).
+({forward}`TauCeti.Manifold.Orientation.orientation_eq_orientationAt_prod_iff`).
 
-Exchanging the factors, `Prod.swap : M × M' → M' × M`, compares the product orientation of `M`
-and `M'` with that of `M'` and `M`. Its derivative exchanges the components of tangent vectors, so
-by the linear sign rule `Orientation.map_prodComm_prod` it preserves orientation at every point
-when the product `m * n` of the dimensions is even, and reverses it when `m * n` is odd
-(`TauCeti.Manifold.Orientation.isOrientationPreservingAt_swap_prod`,
-`TauCeti.Manifold.Orientation.isOrientationReversingAt_swap_prod`). The two products are indexed by
-`Fin (m + n)` and `Fin (n + m)`, identified by `TauCeti.Manifold.Orientation.reindex`.
+Exchanging the factors, {forward_lean}`(Prod.swap : M × M' → M' × M)`, compares the product
+orientation of $`M` and $`M'` with that of $`M'` and $`M`. Its derivative exchanges the components
+of tangent vectors, so by the linear sign rule {name}`Orientation.map_prodComm_prod` it preserves
+orientation at every point when the product $`m \cdot n` of the dimensions is even, and reverses it
+when $`m \cdot n` is odd
+({forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_swap_prod`,
+{forward}`TauCeti.Manifold.Orientation.isOrientationReversingAt_swap_prod`). The two products are
+indexed by {forward_lean}`Fin (m + n)` and {forward_lean}`Fin (n + m)`, identified by
+{name}`TauCeti.Manifold.Orientation.reindex`.
 
-Reassociating `(M × M') × M'' → M × (M' × M'')` preserves the product orientations at every point,
-the index types `Fin (m + n + p)` and `Fin (m + (n + p))` being identified by `reindex`
-(`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodAssoc`).
+Reassociating $`(M \times M') \times M'' \to M \times (M' \times M'')` preserves the product
+orientations at every point, the index types {forward_lean}`Fin (m + n + p)` and
+{forward_lean}`Fin (m + (n + p))` being identified by
+{name (full := TauCeti.Manifold.Orientation.reindex)}`reindex`
+({forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodAssoc`).
 
-When the factors are modelled on normed spaces `E` and `E'`, the same product charts with values in
-the normed space `E × E'` (`TauCeti.chartedSpaceProd`) make `M × M'` a manifold for the model
-`𝓘(ℝ, E × E')`, which is orientable as soon as the factors are
-(`TauCeti.orientable_chartedSpaceProd`). For this model the product of orientations `o` and `o'`
-is `o.prodChartedSpaceProd o'` (`TauCeti.Manifold.Orientation.prodChartedSpaceProd`), indexed by
-`Fin (finrank ℝ (E × E'))` like every orientation of a manifold modelled on `E × E'`; its tangent
-orientation at `x` is the ordered product of those of `o` at `x.1` and `o'` at `x.2`
-(`TauCeti.Manifold.Orientation.orientationAt_prodChartedSpaceProd`).
+When the factors are modelled on normed spaces $`E` and $`E'`, the same product charts with values
+in the normed space $`E \times E'` ({name}`TauCeti.chartedSpaceProd`) make $`M \times M'` a manifold
+for the model $`\mathcal{I}(\mathbb{R}, E \times E')`, which is orientable as soon as the factors
+are ({forward}`TauCeti.orientable_chartedSpaceProd`). For this model the product of orientations
+$`o` and $`o'` is {forward}`TauCeti.Manifold.Orientation.prodChartedSpaceProd` applied to $`o` and
+$`o'` ({forward}`TauCeti.Manifold.Orientation.prodChartedSpaceProd`), indexed by
+$`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{R}}(E \times E'))` like every orientation of a
+manifold modelled on $`E \times E'`; its tangent orientation at $`x` is the ordered product of those
+of $`o` at the first component of $`x` and $`o'` at the second component of $`x`
+({forward}`TauCeti.Manifold.Orientation.orientationAt_prodChartedSpaceProd`).
 
-A product `Prod.map f g` of maps preserving orientations at `p.1` and at `p.2` preserves the
-product orientations at `p` (`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.prodMap`).
-So does a product of maps reversing orientations at `p.1` and at `p.2`, since the two reversals
-cancel (`TauCeti.Manifold.Orientation.IsOrientationReversingAt.prodMap`).
+A product {forward_lean}`Prod.map f g` of maps preserving orientations at the first component of
+$`p` and at the second component of $`p` preserves the product orientations at $`p`
+({forward}`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.prodMap`). So does a product of
+maps reversing orientations at the first component of $`p` and at the second component of $`p`,
+since the two reversals cancel
+({forward}`TauCeti.Manifold.Orientation.IsOrientationReversingAt.prodMap`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 15 (product orientations).
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 15 (product orientations).
 -/
 
 public section
@@ -133,7 +144,7 @@ theorem prod_signAt_of_mem (o : OrientationLift I M (Fin m)) (o' : OrientationLi
         And.intro hp₁ hp₂), signAt_of_mem _ hp₁, signAt_of_mem _ hp₂]
   exact prod_sign o o' α ⟨p.1, hp₁⟩ ⟨p.2, hp₂⟩
 
-/-- A product with the lift of a model space all of whose chart signs are `1` has the total chart
+/-- A product with the lift of a model space all of whose chart signs are $`1` has the total chart
 signs of its first factor. -/
 @[simp]
 theorem prod_ofHasGroupoid_signAt (o : OrientationLift I M (Fin m))
@@ -247,8 +258,9 @@ theorem prod_neg_neg (o : Orientation I M (Fin m)) (o' : Orientation I' M' (Fin 
     (-o).prod (-o') = o.prod o' := by
   rw [prod_neg_left, prod_neg_right, neg_neg]
 
-/-- The ordered product of tangent bases `b` at `x.1` and `c` at `x.2` is positive for the product
-orientation exactly when `b` and `c` are both positive or both negative. -/
+/-- The ordered product of tangent bases {lean}`b` at {lean}`x.1` and {lean}`c` at {lean}`x.2` is
+positive for the product orientation exactly when {lean}`b` and {lean}`c` are both positive or both
+negative. -/
 theorem orientation_eq_orientationAt_prod_iff (o : Orientation I M (Fin m))
     (o' : Orientation I' M' (Fin n)) {x : M × M'}
     (b : Module.Basis (Fin m) ℝ (TangentSpace I x.1))
@@ -285,8 +297,8 @@ variable {F G N F' G' N' : Type*}
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] [TopologicalSpace G']
   {J' : ModelWithCorners ℝ F' G'} [TopologicalSpace N'] [ChartedSpace G' N'] [IsManifold J' 1 N']
 
-/-- A product of maps preserving orientations at `p.1` and at `p.2` preserves the product
-orientations at `p`. -/
+/-- A product of maps preserving orientations at {lean}`p.1` and at {lean}`p.2` preserves the
+product orientations at {lean}`p`. -/
 theorem IsOrientationPreservingAt.prodMap {o : Orientation I M (Fin m)}
     {o' : Orientation I' M' (Fin n)} {q : Orientation J N (Fin m)} {q' : Orientation J' N' (Fin n)}
     {f : M → N} {g : M' → N'} {p : M × M'} (hf : IsOrientationPreservingAt o q f p.1)
@@ -302,8 +314,8 @@ theorem IsOrientationPreservingAt.prodMap {o : Orientation I M (Fin m)}
   · rw [orientationAt_prod, orientationAt_prod, Prod.map_fst, Prod.map_snd, ← h, ← h']
     exact _root_.Orientation.map_prod _ _ _ _ e.toLinearEquiv e'.toLinearEquiv
 
-/-- A product of maps reversing orientations at `p.1` and at `p.2` preserves the product
-orientations at `p`: the two reversals cancel. -/
+/-- A product of maps reversing orientations at {lean}`p.1` and at {lean}`p.2` preserves the product
+orientations at {lean}`p`: the two reversals cancel. -/
 theorem IsOrientationReversingAt.prodMap {o : Orientation I M (Fin m)}
     {o' : Orientation I' M' (Fin n)} {q : Orientation J N (Fin m)} {q' : Orientation J' N' (Fin n)}
     {f : M → N} {g : M' → N'} {p : M × M'} (hf : IsOrientationReversingAt o q f p.1)
@@ -315,8 +327,8 @@ theorem IsOrientationReversingAt.prodMap {o : Orientation I M (Fin m)}
 
 end ProdMap
 
-/-- The derivative of `Prod.swap : M × M' → M' × M` at `x`, as a continuous linear equivalence
-of tangent spaces. -/
+/-- The derivative of {lean}`Prod.swap : M × M' → M' × M` at {lean}`x`, as a continuous linear
+equivalence of tangent spaces. -/
 private def mfderivSwapEquiv (x : M × M') :
     TangentSpace (I.prod I') x ≃L[ℝ] TangentSpace (I'.prod I) (Prod.swap x) :=
   ContinuousLinearEquiv.prodComm ℝ (TangentSpace I x.1) (TangentSpace I' x.2)
@@ -331,8 +343,9 @@ private theorem coe_mfderivSwapEquiv (x : M × M') :
   -- tangent spaces of the products are the products of the tangent spaces.
   rfl
 
-/-- Exchanging the factors carries the product of the tangent orientations of `o` and `o'` at `x`
-to `(-1) ^ (m * n)` times the product of those of `o'` and `o` at `Prod.swap x`. -/
+/-- Exchanging the factors carries the product of the tangent orientations of {lean}`o` and
+{lean}`o'` at {lean}`x` to $`(-1)^{m \cdot n}` times the product of those of {lean}`o'` and
+{lean}`o` at {lean}`Prod.swap x`. -/
 private theorem map_mfderivSwapEquiv_orientationAt_prod (o : Orientation I M (Fin m))
     (o' : Orientation I' M' (Fin n)) (x : M × M') :
     _root_.Orientation.map (Fin (m + n)) (mfderivSwapEquiv (I := I) (I' := I') x).toLinearEquiv
@@ -342,8 +355,8 @@ private theorem map_mfderivSwapEquiv_orientationAt_prod (o : Orientation I M (Fi
   rw [orientationAt_reindex, orientationAt_prod, orientationAt_prod]
   exact _root_.Orientation.map_prodComm_prod _ _ _ _
 
-/-- If the product `m * n` of the dimensions is even, exchanging the factors of `M × M'` preserves
-the product orientations at every point. -/
+/-- If the product $`m \cdot n` of the dimensions is even, exchanging the factors of $`M \times M'`
+preserves the product orientations at every point. -/
 theorem isOrientationPreservingAt_swap_prod (o : Orientation I M (Fin m))
     (o' : Orientation I' M' (Fin n)) (h : Even (m * n)) (x : M × M') :
     IsOrientationPreservingAt (o.prod o') ((o'.prod o).reindex (finCongr (add_comm n m)))
@@ -351,8 +364,8 @@ theorem isOrientationPreservingAt_swap_prod (o : Orientation I M (Fin m))
   rw [isOrientationPreservingAt_iff_of_coe_eq _ _ _ _ _ (coe_mfderivSwapEquiv x),
     map_mfderivSwapEquiv_orientationAt_prod, h.neg_one_pow, one_smul]
 
-/-- If the product `m * n` of the dimensions is odd, exchanging the factors of `M × M'` reverses
-the product orientations at every point. -/
+/-- If the product $`m \cdot n` of the dimensions is odd, exchanging the factors of $`M \times M'`
+reverses the product orientations at every point. -/
 theorem isOrientationReversingAt_swap_prod (o : Orientation I M (Fin m))
     (o' : Orientation I' M' (Fin n)) (h : Odd (m * n)) (x : M × M') :
     IsOrientationReversingAt (o.prod o') ((o'.prod o).reindex (finCongr (add_comm n m)))
@@ -366,8 +379,8 @@ variable {E'' H'' M'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
   [FiniteDimensional ℝ E''] [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''}
   [TopologicalSpace M''] [ChartedSpace H'' M''] [IsManifold I'' 1 M''] {p : ℕ}
 
-/-- The derivative of `Equiv.prodAssoc M M' M''` at `x`, as a continuous linear equivalence of
-tangent spaces. -/
+/-- The derivative of {lean}`Equiv.prodAssoc M M' M''` at {lean}`x`, as a continuous linear
+equivalence of tangent spaces. -/
 private def mfderivAssocEquiv (x : (M × M') × M'') :
     TangentSpace ((I.prod I').prod I'') x ≃L[ℝ]
       TangentSpace (I.prod (I'.prod I'')) (Equiv.prodAssoc M M' M'' x) :=
@@ -383,8 +396,8 @@ private theorem coe_mfderivAssocEquiv (x : (M × M') × M'') :
       mfderiv ((I.prod I').prod I'') (I.prod (I'.prod I'')) (Equiv.prodAssoc M M' M'') x :=
   (mfderiv_prodAssoc x).symm
 
-/-- Reassociating carries the tangent orientation of `(o × o') × o''` at `x` to that of
-`o × (o' × o'')`, up to the identification of the index types. -/
+/-- Reassociating carries the tangent orientation of $`(o \times o') \times o''` at {lean}`x` to
+that of $`o \times (o' \times o'')`, up to the identification of the index types. -/
 private theorem map_mfderivAssocEquiv_orientationAt_prod (o : Orientation I M (Fin m))
     (o' : Orientation I' M' (Fin n)) (o'' : Orientation I'' M'' (Fin p))
     (x : (M × M') × M'') :
@@ -397,9 +410,9 @@ private theorem map_mfderivAssocEquiv_orientationAt_prod (o : Orientation I M (F
     orientationAt_prod]
   exact _root_.Orientation.map_prodAssoc_prod _ _ _ _ _ _
 
-/-- **Associativity of product orientations.** Reassociating `(M × M') × M''` as `M × (M' × M'')`
-preserves the product orientations at every point, once the index types `Fin (m + n + p)` and
-`Fin (m + (n + p))` are identified. -/
+/-- *Associativity of product orientations.* Reassociating $`(M \times M') \times M''` as
+$`M \times (M' \times M'')` preserves the product orientations at every point, once the index types
+{lean}`Fin (m + n + p)` and {lean}`Fin (m + (n + p))` are identified. -/
 theorem isOrientationPreservingAt_prodAssoc (o : Orientation I M (Fin m))
     (o' : Orientation I' M' (Fin n)) (o'' : Orientation I'' M'' (Fin p))
     (x : (M × M') × M'') :
@@ -432,10 +445,11 @@ attribute [local instance low] chartedSpaceProd
 variable {N N' : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N]
   [TopologicalSpace N'] [ChartedSpace E' N'] [IsManifold 𝓘(ℝ, E') 1 N']
 
-/-- A product of orientable manifolds modelled on normed spaces `E` and `E'` is orientable for the
-model `𝓘(ℝ, E × E')` of its product charts with values in `E × E'` (`TauCeti.chartedSpaceProd`).
-These are the charts of the product model `𝓘(ℝ, E).prod 𝓘(ℝ, E')`, read in the normed space
-`E × E'` rather than in the type synonym `ModelProd E E'`. -/
+/-- A product of orientable manifolds modelled on normed spaces {lean}`E` and {lean}`E'` is
+orientable for the model $`\mathcal{I}(\mathbb{R}, E \times E')` of its product charts with values
+in $`E \times E'` ({name}`TauCeti.chartedSpaceProd`). These are the charts of the product model
+{lean}`𝓘(ℝ, E).prod 𝓘(ℝ, E')`, read in the normed space $`E \times E'` rather than in the type
+synonym {lean}`ModelProd E E'`. -/
 theorem orientable_chartedSpaceProd [Orientable 𝓘(ℝ, E) N] [Orientable 𝓘(ℝ, E') N'] :
     Orientable 𝓘(ℝ, E × E') (N × N') := by
   obtain ⟨o⟩ := Orientable.nonempty_orientation (I := 𝓘(ℝ, E).prod 𝓘(ℝ, E')) (M := N × N')
@@ -445,19 +459,21 @@ namespace Manifold.Orientation
 
 attribute [local instance] isManifold_chartedSpaceProd
 
-/-- **The product orientation in the product charts with values in `E × E'`**: the product
-orientation `o.prod o'`, read for the model `𝓘(ℝ, E × E')` of the charts
-`TauCeti.chartedSpaceProd` and indexed by `Fin (finrank ℝ (E × E'))`, the index type of
-orientations of a manifold modelled on `E × E'`. It lists the tangent directions of `N` before
-those of `N'` (`TauCeti.Manifold.Orientation.orientationAt_prodChartedSpaceProd`). -/
+/-- *The product orientation in the product charts with values in $`E \times E'`*: the product
+orientation {lean}`o.prod o'`, read for the model $`\mathcal{I}(\mathbb{R}, E \times E')` of the
+charts {name}`TauCeti.chartedSpaceProd` and indexed by
+$`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{R}}(E \times E'))`, the index type of
+orientations of a manifold modelled on $`E \times E'`. It lists the tangent directions of {lean}`N`
+before those of {lean}`N'`
+({forward}`TauCeti.Manifold.Orientation.orientationAt_prodChartedSpaceProd`). -/
 def prodChartedSpaceProd (o : Orientation 𝓘(ℝ, E) N (Fin (Module.finrank ℝ E)))
     (o' : Orientation 𝓘(ℝ, E') N' (Fin (Module.finrank ℝ E'))) :
     Orientation 𝓘(ℝ, E × E') (N × N') (Fin (Module.finrank ℝ (E × E'))) :=
   ((o.prod o').congrModel modelWithCornersSelf_prod.symm).reindex
     (finCongr Module.finrank_prod.symm)
 
-/-- The product orientation in the product charts induces at `x` the ordered product of the tangent
-orientations at `x.1` and `x.2`. -/
+/-- The product orientation in the product charts induces at {lean}`x` the ordered product of the
+tangent orientations at {lean}`x.1` and {lean}`x.2`. -/
 @[simp]
 theorem orientationAt_prodChartedSpaceProd
     (o : Orientation 𝓘(ℝ, E) N (Fin (Module.finrank ℝ E)))

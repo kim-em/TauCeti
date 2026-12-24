@@ -10,49 +10,55 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parametric Morse lemma along the zero section over a manifold
 
-Let `1 ≤ n ≤ ∞`, let `S` be a finite-dimensional boundaryless `C^{n+2}` manifold, `E` a
-finite-dimensional real normed space and `F (b, v)` a real function on `S × E`, `C^{n+2}` near the
-zero section `S × {0}` over an open set `U` of `S`, whose zero section is critical in the
-fibres, with invertible vertical Hessians `H_b = D²(F (b, ·))(0)` for `b ∈ U`. This file shows
-that the canonical parametric Morse coordinate `TauCeti.parametricMorseCoord F (b, v)` of
-`TauCeti.Analysis.Calculus.Morse.Parametric` is a fibre coordinate on a neighbourhood of the whole
-zero section over `U`: the map `(b, v) ↦ (b, parametricMorseCoord F (b, v))` is a single `C^n`
-partial diffeomorphism of `S × E`, preserving the base in both directions, in which `F` is its
-vertical Hessian quadratic form, `F (b, v) = F (b, 0) + ½ H_b (ψ (b, v)).2 (ψ (b, v)).2`
-(`TauCeti.exists_partialDiffeomorph_parametricMorseCoord`). Its source contains the zero section
-over `U` and meets each fibre in a set star-convex about `0`.
+Let $`1 \le n \le \infty`, let $`S` be a finite-dimensional boundaryless $`C^{n+2}` manifold, $`E` a
+finite-dimensional real normed space and $`F(b, v)` a real function on $`S \times E`, $`C^{n+2}`
+near the zero section $`S \times \{0\}` over an open set $`U` of $`S`, whose zero section is
+critical in the fibres, with invertible vertical Hessians $`H_b = D^2(F (b, \cdot))(0)` for
+$`b \in U`. This file shows that the canonical parametric Morse coordinate
+{name}`TauCeti.parametricMorseCoord` $`F(b, v)` of
+{module}`TauCeti.Analysis.Calculus.Morse.Parametric` is a fibre coordinate on a neighbourhood of the
+whole zero section over $`U`: the map
+$`(b, v) \mapsto (b, \operatorname{parametricMorseCoord}(F, (b, v)))` is a single $`C^n` partial
+diffeomorphism of $`S \times E`, preserving the base in both directions, in which $`F` is its
+vertical Hessian quadratic form, $`F(b, v) = F(b, 0) + \tfrac{1}{2} H_b(\psi(b, v)_2, \psi(b, v)_2)`
+({forward}`TauCeti.exists_partialDiffeomorph_parametricMorseCoord`). Its source contains the zero
+section over $`U` and meets each fibre in a set star-convex about $`0`.
 
-This is the parametric Morse lemma of `TauCeti.exists_parametricMorseCoord_chart` with the base
-vector space replaced by a manifold. The canonical coordinate reads `F` only along the fibres, so
-in an extended chart `φ` of `S` it is the canonical coordinate of `(x, v) ↦ F (φ⁻¹ x, v)`
-(`TauCeti.parametricMorseCoord_comp_prodMap`). The local normal forms near the points of the zero
-section are therefore the chart normal forms of
-`TauCeti.exists_parametricMorseCoord_partialDiffeomorph_prod_ball`, read back through `φ × id`.
-They are all restrictions of the one map `(b, v) ↦ (b, parametricMorseCoord F (b, v))`, and their
-sources contain products of open sets of `S` with balls about `0`. Over each base point these balls
-are nested, so the map is injective on their union and glues to a single partial diffeomorphism
-(`TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`).
+This is the parametric Morse lemma of {name}`TauCeti.exists_parametricMorseCoord_chart` with the
+base vector space replaced by a manifold. The canonical coordinate reads $`F` only along the fibres,
+so in an extended chart $`\varphi` of $`S` it is the canonical coordinate of
+$`(x, v) \mapsto F(\varphi^{-1}(x), v)` ({name}`TauCeti.parametricMorseCoord_comp_prodMap`). The
+local normal forms near the points of the zero section are therefore the chart normal forms of
+{name}`TauCeti.exists_parametricMorseCoord_partialDiffeomorph_prod_ball`, read back through
+$`\varphi \times id`. They are all restrictions of the one map
+$`(b, v) \mapsto (b, \operatorname{parametricMorseCoord}(F, (b, v)))`, and their sources contain
+products of open sets of $`S` with balls about $`0`. Over each base point these balls are nested, so
+the map is injective on their union and glues to a single partial diffeomorphism
+({name}`TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`).
 
-Families of this form arise along a Morse–Bott critical submanifold, from a function read in
-normal coordinates once the normal spaces over an open set `S` of it are presented inside a
-product `S × E`, for instance by a trivialization of the normal bundle over `S`. The canonical
-coordinate is then defined along the whole of `S` at once, with no choice of charts of `S`.
+Families of this form arise along a Morse–Bott critical submanifold, from a function read in normal
+coordinates once the normal spaces over an open set $`S` of it are presented inside a product
+$`S \times E`, for instance by a trivialization of the normal bundle over $`S`. The canonical
+coordinate is then defined along the whole of $`S` at once, with no choice of charts of $`S`.
 
 ## Main declarations
 
-* `TauCeti.exists_partialDiffeomorph_parametricMorseCoord`: the parametric Morse lemma along the
-  zero section over an open set of a manifold, as a single partial diffeomorphism given by the
-  canonical coordinate.
+* {forward}`TauCeti.exists_partialDiffeomorph_parametricMorseCoord`: the parametric Morse lemma
+  along the zero section over an open set of a manifold, as a single partial diffeomorphism given by
+  the canonical coordinate.
 
 ## References
 
-* R. S. Palais, *Morse theory on Hilbert manifolds*, Topology **2** (1963), 299--340, Section 2,
+* R. S. Palais, _Morse theory on Hilbert manifolds_, Topology *2* (1963), 299--340, Section 2,
   for the operator square root.
-* R. Bott, *Nondegenerate critical manifolds*, Ann. of Math. (2) **60** (1954), 248--261.
+* R. Bott, _Nondegenerate critical manifolds_, Ann. of Math. (2) *60* (1954), 248--261.
 -/
 
 public section
@@ -72,12 +78,13 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
 
 variable [IsManifold I (n + 2) S] [BoundarylessManifold I S]
 
-/-- **The parametric Morse chart of `F` read in a chart of `S`.** Let `φ` be the extended chart of
-`S` at a point `b₀` of the critical zero section over `U`. The family
-`F_φ (x, v) = F (φ⁻¹ x, v)` on the model space `EB × E` is in normal form in its canonical
-coordinate, on the source `U₀ ×ˢ ball 0 r` of a `C^n` partial diffeomorphism `Θ` of `EB × E`, by
-`TauCeti.exists_parametricMorseCoord_partialDiffeomorph_prod_ball`. The source lies over the
-interior of the chart target, and is carried into `W` by `φ⁻¹ × id`. -/
+/-- *The parametric Morse chart of {lean}`F` read in a chart of {lean}`S`.* Let $`\varphi` be the
+extended chart of {lean}`S` at a point {lean}`b₀` of the critical zero section over {lean}`U`. The
+family $`F_\varphi(x, v) = F(\varphi^{-1}(x), v)` on the model space {lean}`EB × E` is in normal
+form in its canonical coordinate, on the source $`U_0 \times \operatorname{ball}(0, r)` of a $`C^n`
+partial diffeomorphism $`\Theta` of {lean}`EB × E`, by
+{name}`TauCeti.exists_parametricMorseCoord_partialDiffeomorph_prod_ball`. The source lies over the
+interior of the chart target, and is carried into {lean}`W` by $`\varphi^{-1} \times id`. -/
 private theorem exists_extChartAt_parametricMorseCoord_prod_ball (hW : IsOpen W)
     (hF : ContMDiffOn (I.prod 𝓘(ℝ, E)) 𝓘(ℝ) (n + 2) F W) (hU : IsOpen U) {b₀ : S} (hb₀ : b₀ ∈ U)
     (hb₀W : (b₀, (0 : E)) ∈ W) (hcrit : ∀ b ∈ U, fderiv ℝ (fun v ↦ F (b, v)) 0 = 0)
@@ -127,13 +134,14 @@ private theorem exists_extChartAt_parametricMorseCoord_prod_ball (hW : IsOpen W)
   obtain ⟨⟨hz₁, -⟩, hzW⟩ := hsubWc (hΘsource ▸ hz)
   exact ⟨hz₁, hzW⟩
 
-/-- **The local parametric Morse chart over a manifold.** Near a point `(b₀, 0)` of the critical
-zero section over `U`, the canonical map `(b, v) ↦ (b, parametricMorseCoord F (b, v))` agrees on
-its source with a `C^n` partial diffeomorphism `e` of `S × E`, whose source contains a product
-`V ×ˢ ball 0 r` of an open neighbourhood `V` of `b₀` with a ball, inside `W`, on which `F` is in
-normal form. The map `e` is the chart normal form of
-`TauCeti.exists_extChartAt_parametricMorseCoord_prod_ball` conjugated by the extended chart of
-`S × E` at `(b₀, 0)`, which is `φ × id`. -/
+/-- *The local parametric Morse chart over a manifold.* Near a point $`(b_0, 0)` of the critical
+zero section over {lean}`U`, the canonical map
+$`(b, v) \mapsto (b, \operatorname{parametricMorseCoord}(F, (b, v)))` agrees on its source with a
+$`C^n` partial diffeomorphism $`e` of $`S \times E`, whose source contains a product
+$`V \times \operatorname{ball}(0, r)` of an open neighbourhood $`V` of {lean}`b₀` with a ball,
+inside {lean}`W`, on which {lean}`F` is in normal form. The map $`e` is the chart normal form of
+{name}`TauCeti.exists_extChartAt_parametricMorseCoord_prod_ball` conjugated by the extended chart of
+$`S \times E` at $`(b_0, 0)`, which is $`\varphi \times id`. -/
 private theorem exists_partialDiffeomorph_parametricMorseCoord_prod_ball (hW : IsOpen W)
     (hF : ContMDiffOn (I.prod 𝓘(ℝ, E)) 𝓘(ℝ) (n + 2) F W) (hU : IsOpen U) {b₀ : S} (hb₀ : b₀ ∈ U)
     (hb₀W : (b₀, (0 : E)) ∈ W) (hcrit : ∀ b ∈ U, fderiv ℝ (fun v ↦ F (b, v)) 0 = 0)
@@ -205,16 +213,17 @@ private theorem exists_partialDiffeomorph_parametricMorseCoord_prod_ball (hW : I
     exact h
 
 
-/-- **The parametric Morse lemma along the zero section over a manifold.** Let `F (b, v)` be
-`C^{n+2}`, with `1 ≤ n ≤ ∞`, on an open set `W` of `S × E` containing the zero section over an
-open set `U` of the finite-dimensional boundaryless `C^{n+2}` manifold `S`, with `E` a
-finite-dimensional real normed space, with critical zero section and invertible vertical Hessian
-`H_b` at every `(b, 0)`, `b ∈ U`. Then there is a single `C^n` partial diffeomorphism `ψ`
-of `S × E`, with source in `W` containing the whole zero section over `U` and meeting each fibre in
-a set star-convex about `0`, which is given on its source by the canonical parametric Morse
-coordinate, `ψ (b, v) = (b, parametricMorseCoord F (b, v))`, preserves the base in both
-directions, and puts `F` in normal form:
-`F (b, v) = F (b, 0) + ½ H_b (ψ (b, v)).2 (ψ (b, v)).2`. -/
+/-- *The parametric Morse lemma along the zero section over a manifold.* Let $`F(b, v)` be
+$`C^{n+2}`, with $`1 \le n \le \infty`, on an open set {lean}`W` of $`S \times E` containing the
+zero section over an open set {lean}`U` of the finite-dimensional boundaryless $`C^{n+2}` manifold
+{lean}`S`, with {lean}`E` a finite-dimensional real normed space, with critical zero section and
+invertible vertical Hessian $`H_b` at every $`(b, 0)`, $`b \in U`. Then there is a single $`C^n`
+partial diffeomorphism $`\psi` of $`S \times E`, with source in {lean}`W` containing the whole zero
+section over {lean}`U` and meeting each fibre in a set star-convex about $`0`, which is given on its
+source by the canonical parametric Morse coordinate,
+$`\psi(b, v) = (b, \operatorname{parametricMorseCoord}(F, (b, v)))`, preserves the base in both
+directions, and puts {lean}`F` in normal form:
+$`F(b, v) = F(b, 0) + \tfrac{1}{2} H_b(\psi(b, v)_2, \psi(b, v)_2)`. -/
 theorem exists_partialDiffeomorph_parametricMorseCoord (hW : IsOpen W)
     (hF : ContMDiffOn (I.prod 𝓘(ℝ, E)) 𝓘(ℝ) (n + 2) F W) (hU : IsOpen U)
     (hUW : ∀ b ∈ U, (b, (0 : E)) ∈ W) (hcrit : ∀ b ∈ U, fderiv ℝ (fun v ↦ F (b, v)) 0 = 0)

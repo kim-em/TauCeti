@@ -11,52 +11,56 @@ import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Analysis.SpecialFunctions.Log.ExpNegLogOneAdd
 import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable and unstable manifolds as smoothly embedded vector spaces
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, `X` a
-pseudo-gradient field adapted to `f`, and `x` a critical point of index `k`. The stable manifold
-`W^s(x)` is the image of a smooth embedding of a real vector space of dimension `n - k`, sending `0`
-to `x`, and the unstable manifold `W^u(x)` is the image of a smooth embedding of a real vector space
-of dimension `k`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, $`X` a
+pseudo-gradient field adapted to $`f`, and $`x` a critical point of index $`k`. The stable manifold
+$`W^s(x)` is the image of a smooth embedding of a real vector space of dimension $`n - k`, sending
+$`0` to $`x`, and the unstable manifold $`W^u(x)` is the image of a smooth embedding of a real
+vector space of dimension $`k`.
 
-The parametrization is read off the flow `Φ` of `X`. In a Morse chart `φ` at `x` in which `X` is
-linear, the flow contracts the stable subspace `L` of the chart: for small `w ∈ L` and `t ≥ 0` it
-moves `φ⁻¹ w` to `φ⁻¹ (e^{-t} w)`. The parametrization sends `v ∈ L` to `Φ_{-T} (φ⁻¹ (e^{-T} v))`
-for any time `T` that makes `e^{-T} v` small; by the contraction, the result does not depend on
-`T`. Near `0` it is `φ⁻¹` restricted to `L`, so it is an immersion there, and it intertwines the
-scaling `v ↦ e^{-s} v` of `L` with the time-`s` map of the flow, so it is an immersion everywhere.
-It covers `W^s(x)` because every point of `W^s(x)` reaches the small cube of the chart where
-`W^s(x)` is `L`.
-The resulting embeddings of `W^s(x)` and `W^u(x)`, with the Hessian of `f` on their tangent spaces,
-are `TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_stableSet` and
-`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_unstableSet`
-(`TauCeti/Geometry/Manifold/Morse/Stable/Tangent.lean`).
+The parametrization is read off the flow $`\Phi` of $`X`. In a Morse chart $`\varphi` at $`x` in
+which $`X` is linear, the flow contracts the stable subspace $`L` of the chart: for small $`w \in L`
+and $`t \ge 0` it moves $`\varphi^{-1} w` to $`\varphi^{-1} (e^{-t} w)`. The parametrization sends
+$`v \in L` to $`\Phi_{-T} (\varphi^{-1} (e^{-T} v))` for any time $`T` that makes $`e^{-T} v` small;
+by the contraction, the result does not depend on $`T`. Near $`0` it is $`\varphi^{-1}` restricted
+to $`L`, so it is an immersion there, and it intertwines the scaling $`v \mapsto e^{-s} v` of $`L`
+with the time-$`s` map of the flow, so it is an immersion everywhere. It covers $`W^s(x)` because
+every point of $`W^s(x)` reaches the small cube of the chart where $`W^s(x)` is $`L`. The resulting
+embeddings of $`W^s(x)` and $`W^u(x)`, with the Hessian of $`f` on their tangent spaces, are
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Tangent")}`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_stableSet`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Tangent")}`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_unstableSet`
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Tangent`).
 
 ## Main declarations
 
-* `TauCeti.IsAdaptedPseudoGradient.stableParam`: the parametrization of `W^s(x)` by the stable
-  subspace of a Morse chart.
-* `TauCeti.IsAdaptedPseudoGradient.stableParam_smul`: it intertwines the scaling of the stable
-  subspace with the flow.
-* `TauCeti.IsAdaptedPseudoGradient.mfderiv_toChart_comp_stableParam_zero`: read in the chart, its
-  derivative at `0` is the inclusion of the stable subspace, so the tangent space of `W^s(x)` at `x`
-  is the stable subspace of the chart.
-* `TauCeti.IsAdaptedPseudoGradient.mfderiv_toChart_mfderiv_stableParam_zero`: the derivative of the
-  chart at `x` sends the tangent vector `dι₀ u` back to `u`.
-* `TauCeti.IsAdaptedPseudoGradient.isSmoothEmbedding_stableParam` and
-  `TauCeti.IsAdaptedPseudoGradient.range_stableParam`: it is a smooth embedding with image
-  `W^s(x)`.
-* `TauCeti.IsAdaptedPseudoGradient.exists_stableParam`: a Morse chart and a scale for which the
-  parametrization is a smooth embedding onto `W^s(x)`, whose derivative at `0` the chart inverts,
-  and which intertwines the scaling with the flow.
-* `TauCeti.IsAdaptedPseudoGradient.exists_mem_stableSet_ne`: below the top index, the stable
-  manifold of a critical point is not reduced to that point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.stableParam`: the parametrization of $`W^s(x)` by the
+  stable subspace of a Morse chart.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.stableParam_smul`: it intertwines the scaling of the
+  stable subspace with the flow.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mfderiv_toChart_comp_stableParam_zero`: read in the
+  chart, its derivative at $`0` is the inclusion of the stable subspace, so the tangent space of
+  $`W^s(x)` at $`x` is the stable subspace of the chart.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mfderiv_toChart_mfderiv_stableParam_zero`: the
+  derivative of the chart at $`x` sends the tangent vector $`d\iota_0(u)` back to $`u`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isSmoothEmbedding_stableParam` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.range_stableParam`: it is a smooth embedding with image
+  $`W^s(x)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_stableParam`: a Morse chart and a scale for which
+  the parametrization is a smooth embedding onto $`W^s(x)`, whose derivative at $`0` the chart
+  inverts, and which intertwines the scaling with the flow.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_stableSet_ne`: below the top index, the
+  stable manifold of a critical point is not reduced to that point.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1.
 -/
 
@@ -75,8 +79,8 @@ namespace MorseChart
 
 variable (φ : MorseChart E f x)
 
-/-- The time `log (1 + ‖v‖ / δ)` used by the parametrization of the stable manifold brings `v`
-into the ball of radius `δ`, in norm form. -/
+/-- The time $`\log (1 + \|v\| / \delta)` used by the parametrization of the stable manifold brings
+{lean}`v` into the ball of radius {lean}`δ`, in norm form. -/
 theorem norm_exp_neg_log_smul_lt {δ : ℝ} (hδ : 0 < δ) (v : φ.stableSubspace) :
     ‖Real.exp (-Real.log (1 + ‖v‖ / δ)) • v‖ < δ := by
   rw [norm_smul_of_nonneg (Real.exp_pos _).le]
@@ -114,16 +118,16 @@ section
 
 variable (φ : MorseChart E f x)
 
-/-- The **parametrization of the stable manifold** by the stable subspace `L` of a Morse chart `φ`:
-the point `Φ_{-T} (φ⁻¹ (e^{-T} v))`, where `Φ` is the flow, for the time
-`T = log (1 + ‖v‖ / δ)`, which makes `‖e^{-T} v‖ < δ`. When `X` is linear in the chart and `δ` is
-small enough, the result does not depend on the choice of such a time
-(`TauCeti.IsAdaptedPseudoGradient.stableParam_eq`). -/
+/-- The *parametrization of the stable manifold* by the stable subspace $`L` of a Morse chart
+{lean}`φ`: the point $`\Phi_{-T} (\varphi^{-1} (e^{-T} v))`, where $`\Phi` is the flow, for the time
+$`T = \log (1 + \|v\| / \delta)`, which makes $`\|e^{-T} v\| < \delta`. When {lean}`X` is linear in
+the chart and {lean}`δ` is small enough, the result does not depend on the choice of such a time
+({forward}`TauCeti.IsAdaptedPseudoGradient.stableParam_eq`). -/
 noncomputable def stableParam (δ : ℝ) (v : φ.stableSubspace) : M :=
   hX.flow (-Real.log (1 + ‖v‖ / δ))
     (φ.toChart.symm (Real.exp (-Real.log (1 + ‖v‖ / δ)) • (v : E)))
 
-/-- The parametrization sends `0` to the critical point. -/
+/-- The parametrization sends $`0` to the critical point. -/
 @[simp]
 theorem stableParam_zero (δ : ℝ) : hX.stableParam φ δ 0 = x := by
   rw [stableParam]
@@ -137,8 +141,8 @@ variable (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘
   {δ : ℝ} (hδr : ∀ w : φ.stableSubspace, ‖w‖ < δ → ‖φ.coord w‖ < r / 2)
 include hφ hrT hδr
 
-/-- **The flow contracts the stable subspace.** For small `w` in the stable subspace and `s ≥ 0`,
-the flow moves `φ⁻¹ w` to `φ⁻¹ (e^{-s} w)`. -/
+/-- *The flow contracts the stable subspace.* For small {lean}`w` in the stable subspace and
+$`s \ge 0`, the flow moves $`\varphi^{-1} w` to $`\varphi^{-1} (e^{-s} w)`. -/
 theorem flow_toChart_symm_stableSubspace {w : φ.stableSubspace} (hw : ‖w‖ < δ) {s : ℝ}
     (hs : 0 ≤ s) : hX.flow s (φ.toChart.symm w) = φ.toChart.symm (Real.exp (-s) • (w : E)) := by
   simpa using hX.flow_toChart_symm_of_forall_coord_eq_zero φ hφ hrT (hδr w hw)
@@ -153,8 +157,8 @@ theorem toChart_symm_mem_stableSet {w : φ.stableSubspace} (hw : ‖w‖ < δ) :
   · exact hδr w hw
   · exact φ.mem_stableSubspace.1 w.property
 
-/-- **Flowing along the stable subspace adds times.** If `e^{-T} ‖v‖ < δ`, the flow for a time
-`s ≥ 0` moves `φ⁻¹ (e^{-T} v)` to `φ⁻¹ (e^{-(T + s)} v)`. -/
+/-- *Flowing along the stable subspace adds times.* If $`e^{-T} \|v\| < \delta`, the flow for a time
+$`s \ge 0` moves $`\varphi^{-1} (e^{-T} v)` to $`\varphi^{-1} (e^{-(T + s)} v)`. -/
 theorem flow_toChart_symm_exp_smul {v : φ.stableSubspace} {T s : ℝ}
     (hT : Real.exp (-T) * ‖v‖ < δ) (hs : 0 ≤ s) :
     hX.flow s (φ.toChart.symm (Real.exp (-T) • (v : E))) =
@@ -173,8 +177,9 @@ theorem flow_neg_toChart_symm_eq {v : φ.stableSubspace} {T T' : ℝ} (hTT' : T 
   rw [add_sub_cancel] at h
   rw [← h, ← Flow.map_add, neg_add_eq_sub, sub_sub_cancel_left]
 
-/-- **The parametrization does not depend on the time.** For every time `T` with
-`e^{-T} ‖v‖ < δ`, the parametrization of `v` is `Φ_{-T} (φ⁻¹ (e^{-T} v))`. -/
+/-- *The parametrization does not depend on the time.* For every time {lean}`T` with
+$`e^{-T} \|v\| < \delta`, the parametrization of {lean}`v` is
+$`\Phi_{-T} (\varphi^{-1} (e^{-T} v))`. -/
 theorem stableParam_eq {v : φ.stableSubspace} {T : ℝ}
     (hT : Real.exp (-T) * ‖v‖ < δ) :
     hX.stableParam φ δ v = hX.flow (-T) (φ.toChart.symm (Real.exp (-T) • (v : E))) := by
@@ -185,14 +190,14 @@ theorem stableParam_eq {v : φ.stableSubspace} {T : ℝ}
   · exact (hX.flow_neg_toChart_symm_eq φ hφ hrT hδr h hT).symm
   · exact hX.flow_neg_toChart_symm_eq φ hφ hrT hδr h hτ
 
-/-- Near `0`, the parametrization is the inverse of the chart. -/
+/-- Near $`0`, the parametrization is the inverse of the chart. -/
 theorem stableParam_of_norm_lt {v : φ.stableSubspace} (hv : ‖v‖ < δ) :
     hX.stableParam φ δ v = φ.toChart.symm v := by
   rw [hX.stableParam_eq φ hφ hrT hδr (T := 0) (by simpa using hv)]
   simp
 
-/-- **The tangent space of the stable manifold at the critical point.** Read in the Morse chart,
-the derivative of the parametrization at `0` is the inclusion of the stable subspace. -/
+/-- *The tangent space of the stable manifold at the critical point.* Read in the Morse chart,
+the derivative of the parametrization at $`0` is the inclusion of the stable subspace. -/
 theorem mfderiv_toChart_comp_stableParam_zero (hδ : 0 < δ) :
     mfderiv 𝓘(ℝ, φ.stableSubspace) 𝓘(ℝ, E) (φ.toChart ∘ hX.stableParam φ δ) 0 =
       φ.stableSubspace.subtypeL := by
@@ -207,8 +212,8 @@ theorem mfderiv_toChart_comp_stableParam_zero (hδ : 0 < δ) :
   -- The identifications of the tangent spaces with the model spaces are identities.
   rfl
 
-/-- **The parametrization intertwines the scaling with the flow.** Scaling `v` by `e^{-s}` moves its
-image by the time-`s` map of the flow. -/
+/-- *The parametrization intertwines the scaling with the flow.* Scaling {lean}`v` by $`e^{-s}`
+moves its image by the time-{lean}`s` map of the flow. -/
 theorem stableParam_smul (hδ : 0 < δ) (v : φ.stableSubspace) (s : ℝ) :
     hX.stableParam φ δ (Real.exp (-s) • v) = hX.flow s (hX.stableParam φ δ v) := by
   set τ := Real.log (1 + ‖v‖ / δ)
@@ -250,9 +255,10 @@ theorem stableParam_injective (hδ : 0 < δ) : Injective (hX.stableParam φ δ) 
     (by simpa using φ.coe_mem_target_of_norm_lt hrT hδr (hsmall hT')) h1
   exact Subtype.ext (smul_right_injective E (Real.exp_pos _).ne' h2)
 
-/-- **Points of the stable manifold near the critical point.** Let `y ∈ W^s(x)` reach, at time
-`T`, a point of the small cube of the chart in which `W^s(x)` is the stable subspace. Then the
-coordinates `u` of that point lie in the stable subspace, and `y` is the image of `e^T u`. -/
+/-- *Points of the stable manifold near the critical point.* Let $`y \in W^s(x)` reach, at time
+{lean}`T`, a point of the small cube of the chart in which $`W^s(x)` is the stable subspace. Then
+the coordinates $`u` of that point lie in the stable subspace, and {lean}`y` is the image of
+$`e^T u`. -/
 theorem exists_eq_stableParam {ε : ℝ}
     (hε : ∀ y ∈ φ.toChart.source, ‖φ.coord (φ.toChart y)‖ < ε →
       y ∈ hX.flow.stableSet x → ∀ i, φ.weight i < 0 → φ.coord (φ.toChart y) i = 0)
@@ -270,7 +276,7 @@ theorem exists_eq_stableParam {ε : ℝ}
     inv_smul_smul₀ (Real.exp_ne_zero T), Submodule.coe_mk, φ.toChart.left_inv hTs,
     ← Flow.map_add, neg_add_cancel, Flow.map_zero_apply]
 
-/-- **The parametrization covers the stable manifold.** Its image is `W^s(x)`. -/
+/-- *The parametrization covers the stable manifold.* Its image is $`W^s(x)`. -/
 theorem range_stableParam (hδ : 0 < δ) {ε : ℝ} (hε0 : 0 < ε)
     (hε : ∀ y ∈ φ.toChart.source, ‖φ.coord (φ.toChart y)‖ < ε →
       y ∈ hX.flow.stableSet x → ∀ i, φ.weight i < 0 → φ.coord (φ.toChart y) i = 0) :
@@ -283,7 +289,7 @@ theorem range_stableParam (hδ : 0 < δ) {ε : ℝ} (hε0 : 0 < ε)
   obtain ⟨u, -, hyu⟩ := hX.exists_eq_stableParam φ hφ hrT hδr hε hy hTs hTε hTδ
   exact ⟨_, hyu.symm⟩
 
-/-- Near `0`, the parametrization is an immersion. -/
+/-- Near $`0`, the parametrization is an immersion. -/
 theorem isImmersionAt_stableParam_of_norm_lt {v : φ.stableSubspace}
     (hv : ‖v‖ < δ) : IsImmersionAt 𝓘(ℝ, φ.stableSubspace) 𝓘(ℝ, E) ∞ (hX.stableParam φ δ) v := by
   -- Near `0` the parametrization is the inverse of the chart, restricted to the stable subspace.
@@ -306,8 +312,8 @@ theorem isImmersionAt_stableParam_of_norm_lt {v : φ.stableSubspace}
     simp [hX.stableParam_of_norm_lt φ hφ hrT hδr hu',
       φ.toChart.right_inv (φ.coe_mem_target_of_norm_lt hrT hδr hu')]
 
-/-- **The chart inverts the derivative of the parametrization at `0`.** The derivative of the
-Morse chart at `x` sends the tangent vector `dι₀ u` of `W^s(x)` back to `u`. -/
+/-- *The chart inverts the derivative of the parametrization at $`0`.* The derivative of the
+Morse chart at {lean}`x` sends the tangent vector $`d\iota_0(u)` of $`W^s(x)` back to {lean}`u`. -/
 theorem mfderiv_toChart_mfderiv_stableParam_zero (hδ : 0 < δ) (u : φ.stableSubspace) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart x
       (mfderiv 𝓘(ℝ, φ.stableSubspace) 𝓘(ℝ, E) (hX.stableParam φ δ) 0 u) = (u : E) := by
@@ -318,7 +324,7 @@ theorem mfderiv_toChart_mfderiv_stableParam_zero (hδ : 0 < δ) (u : φ.stableSu
   rw [hX.mfderiv_toChart_comp_stableParam_zero φ hφ hrT hδr hδ] at h
   exact h.symm
 
-/-- **The parametrization is an immersion.** -/
+/-- *The parametrization is an immersion.* -/
 theorem isImmersion_stableParam (hδ : 0 < δ) :
     IsImmersion 𝓘(ℝ, φ.stableSubspace) 𝓘(ℝ, E) ∞ (hX.stableParam φ δ) := by
   refine isImmersion_iff_forall_isImmersionAt.2 fun v ↦ ?_
@@ -334,7 +340,7 @@ theorem isImmersion_stableParam (hδ : 0 < δ) :
   rw [hcomp, isImmersionAt_diffeomorph_comp_iff, isImmersionAt_comp_diffeomorph_iff, he]
   exact hX.isImmersionAt_stableParam_of_norm_lt φ hφ hrT hδr (φ.norm_exp_neg_log_smul_lt hδ v)
 
-/-- **The parametrization is a topological embedding.** -/
+/-- *The parametrization is a topological embedding.* -/
 theorem isEmbedding_stableParam (hδ : 0 < δ) {ε : ℝ} (hεδ : ∀ w : φ.stableSubspace, ‖w‖ < δ →
       ‖φ.coord w‖ < ε)
     (hε : ∀ y ∈ φ.toChart.source, ‖φ.coord (φ.toChart y)‖ < ε →
@@ -377,7 +383,7 @@ theorem isEmbedding_stableParam (hδ : 0 < δ) {ε : ℝ} (hεδ : ∀ w : φ.st
   rw [Topology.IsInducing.subtypeVal.nhds_eq_comap, ← tendsto_iff_comap]
   exact (hh.comp tendsto_comap).congr' (mem_of_superset (preimage_mem_comap hV) hinv)
 
-/-- **The parametrization is a smooth embedding.** -/
+/-- *The parametrization is a smooth embedding.* -/
 theorem isSmoothEmbedding_stableParam (hδ : 0 < δ) {ε : ℝ} (hεδ : ∀ w : φ.stableSubspace,
       ‖w‖ < δ → ‖φ.coord w‖ < ε)
     (hε : ∀ y ∈ φ.toChart.source, ‖φ.coord (φ.toChart y)‖ < ε →
@@ -388,11 +394,12 @@ theorem isSmoothEmbedding_stableParam (hδ : 0 < δ) {ε : ℝ} (hεδ : ∀ w :
 
 end
 
-/-- **The parametrization of the stable manifold, with its chart.** For a critical point `x`, there
-are a Morse chart `φ` at `x` and a scale `δ` for which `stableParam φ δ` is a smooth embedding of
-the stable subspace of `φ` with image `W^s(x)`, sending `0` to `x`, whose derivative at `0`, read in
-the chart, is the inclusion of the stable subspace, and which carries the scaling `v ↦ e^{-s} v` to
-the time-`s` map of the flow. -/
+/-- *The parametrization of the stable manifold, with its chart.* For a critical point {lean}`x`,
+there are a Morse chart $`\varphi` at {lean}`x` and a scale $`\delta` for which
+$`\operatorname{stableParam}(\varphi, \delta)` is a smooth embedding of the stable subspace of
+$`\varphi` with image $`W^s(x)`, sending $`0` to {lean}`x`, whose derivative at $`0`, read in the
+chart, is the inclusion of the stable subspace, and which carries the scaling $`v \mapsto e^{-s} v`
+to the time-$`s` map of the flow. -/
 theorem exists_stableParam
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) :
     ∃ (φ : MorseChart E f x) (δ : ℝ),
@@ -425,8 +432,8 @@ theorem exists_stableParam
     hX.mfderiv_toChart_mfderiv_stableParam_zero φ hφ hrT hδr hδ,
     hX.stableParam_smul φ hφ hrT hδr hδ⟩
 
-/-- **Below the top index, the stable manifold is not a point.** If the Morse index of a critical
-point `q` is less than the dimension, some point other than `q` flows into `q`. -/
+/-- *Below the top index, the stable manifold is not a point.* If the Morse index of a critical
+point {lean}`q` is less than the dimension, some point other than {lean}`q` flows into {lean}`q`. -/
 theorem exists_mem_stableSet_ne {q : M}
     (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f q < Module.finrank ℝ E) :

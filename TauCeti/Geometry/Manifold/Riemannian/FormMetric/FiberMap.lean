@@ -11,33 +11,40 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.LinearAlgebra.BilinearMap.Sum
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators linear over smooth functions are bounded on compact sets
 
-Let `T` be an `ℝ`-linear operator from the smooth `k`-forms to the smooth `l`-forms on a
-finite-dimensional Hausdorff manifold `M` with a continuous Riemannian metric. If `T` is linear
-over smooth functions, it acts at each point `x` by a linear map `T_x` of the fibres
-(`TauCeti.SmoothForm.fiberMap`). This file shows that these fibre maps are bounded uniformly on
-compact sets, for the pointwise inner product of forms `⟨·, ·⟩_x`
-(`TauCeti.alternatingFormInner`): for every compact `K` there is `C ≥ 0` with
+Let $`T` be an $`\mathbb{R}`-linear operator from the smooth $`k`-forms to the smooth $`l`-forms on
+a finite-dimensional Hausdorff manifold $`M` with a continuous Riemannian metric. If $`T` is linear
+over smooth functions, it acts at each point $`x` by a linear map $`T_x` of the fibres
+({name}`TauCeti.SmoothForm.fiberMap`). This file shows that these fibre maps are bounded uniformly
+on compact sets, for the pointwise inner product of forms $`\langle\cdot, \cdot\rangle_x`
+({name}`TauCeti.alternatingFormInner`): for every compact $`K` there is $`C \ge 0` with
 
-`⟨T_x a, T_x a⟩_x ≤ C ⟨a, a⟩_x` for all `x ∈ K` and all `k`-forms `a` at `x`
+$`\langle T_x a, T_x a\rangle_x \le C \langle a, a\rangle_x` for all $`x \in K` and all $`k`-forms
+$`a` at $`x`
 
-(`TauCeti.SmoothForm.exists_alternatingFormInner_fiberMap_le`). For an operator from `k`-forms to
-`k`-forms, the Cauchy–Schwarz inequality turns this into a bound on the quadratic form,
-`|⟨T_x a, a⟩_x| ≤ C ⟨a, a⟩_x` (`TauCeti.SmoothForm.exists_abs_alternatingFormInner_fiberMap_le`).
-This is the bound needed to treat a zeroth-order term, such as the Hessian term of the Witten
-Laplacian, as a bounded perturbation in energy estimates.
+({forward}`TauCeti.SmoothForm.exists_alternatingFormInner_fiberMap_le`). For an operator from
+$`k`-forms to $`k`-forms, the Cauchy–Schwarz inequality turns this into a bound on the quadratic
+form, $`|\langle T_x a, a\rangle_x| \le C \langle a, a\rangle_x`
+({forward}`TauCeti.SmoothForm.exists_abs_alternatingFormInner_fiberMap_le`). This is the bound
+needed to treat a zeroth-order term, such as the Hessian term of the Witten Laplacian, as a bounded
+perturbation in energy estimates.
 
-The bound is local. Near a point `x₀`, choose smooth forms `αᵢ` whose values at `x₀` form a basis
-of the fibre (`TauCeti.SmoothForm.exists_val_eq`). The squared lengths of `∑ᵢ cᵢ αᵢ(x)` and of
-`T_x (∑ᵢ cᵢ αᵢ(x)) = ∑ᵢ cᵢ (T αᵢ)(x)` are quadratic forms in `c` whose coefficients are continuous
-in `x`. On the unit sphere of coefficients the first is positive at `x₀`, hence bounded below by
-some `ε > 0` near `x₀` by compactness of the sphere, and the second is bounded above. So near `x₀`
-the `αᵢ(x)` are still a basis of the fibre and the bound holds with `C = B / ε`; a finite cover
-of `K` gives the uniform bound. No trivialization of the bundle of forms is used: only the
-continuity of the inner products of smooth forms enters.
+The bound is local. Near a point $`x_0`, choose smooth forms $`\alpha_i` whose values at $`x_0` form
+a basis of the fibre ({name}`TauCeti.SmoothForm.exists_val_eq`). The squared lengths of
+$`\sum_i c_i \alpha_i(x)` and of
+$`T_x \left(\sum_i c_i \alpha_i(x)\right) = \sum_i c_i (T \alpha_i)(x)` are quadratic forms in $`c`
+whose coefficients are continuous in $`x`. On the unit sphere of coefficients the first is positive
+at $`x_0`, hence bounded below by some $`\varepsilon > 0` near $`x_0` by compactness of the sphere,
+and the second is bounded above. So near $`x_0` the $`\alpha_i(x)` are still a basis of the fibre
+and the bound holds with $`C = B / \varepsilon`; a finite cover of $`K` gives the uniform bound. No
+trivialization of the bundle of forms is used: only the continuity of the inner products of smooth
+forms enters.
 -/
 
 public section
@@ -56,7 +63,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] {k l : ℕ}
 
 omit [T2Space M] in
-/-- The squared length of `∑ᵢ cᵢ αᵢ(x)` is jointly continuous in `x` and the coefficients `c`. -/
+/-- The squared length of $`\sum_i c_i \alpha_i(x)` is jointly continuous in $`x` and the
+coefficients $`c`. -/
 private theorem continuous_alternatingFormInner_sum_smul {ι : Type*} [Fintype ι]
     (α : ι → SmoothForm I M ℝ k) :
     Continuous fun p : M × (ι → ℝ) ↦ alternatingFormInner (TangentSpace I p.1) k
@@ -70,7 +78,7 @@ private theorem continuous_alternatingFormInner_sum_smul {ι : Type*} [Fintype �
     ((continuous_apply i).comp continuous_snd).mul (((continuous_apply j).comp
       continuous_snd).mul ((hG i j).comp continuous_fst))
 
-/-- The squared length of `∑ᵢ cᵢ uᵢ` is homogeneous of degree two in `c`. -/
+/-- The squared length of $`\sum_i c_i u_i` is homogeneous of degree two in {lean}`c`. -/
 private theorem alternatingFormInner_sum_smul_smul {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {ι : Type*} [Fintype ι]
     (u : ι → V [⋀^Fin k]→L[ℝ] ℝ) (r : ℝ) (c : ι → ℝ) :
@@ -80,8 +88,8 @@ private theorem alternatingFormInner_sum_smul_smul {V : Type*} [NormedAddCommGro
     LinearMap.smul_apply]
   ring
 
-/-- The local form of `TauCeti.SmoothForm.exists_alternatingFormInner_fiberMap_le`: the fibre maps
-of `T` are uniformly bounded near each point. -/
+/-- The local form of {forward}`TauCeti.SmoothForm.exists_alternatingFormInner_fiberMap_le`: the
+fibre maps of {lean}`T` are uniformly bounded near each point. -/
 private theorem eventually_alternatingFormInner_fiberMap_le
     {T : SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ l}
     (hT : ∀ (g : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k), T (funSMulₗ g α) = funSMulₗ g (T α))
@@ -134,10 +142,11 @@ private theorem eventually_alternatingFormInner_fiberMap_le
   · simp
   · exact (hx c hc).2
 
-/-- **Operators linear over smooth functions are bounded on compact sets**: if an `ℝ`-linear
-operator `T` from smooth `k`-forms to smooth `l`-forms satisfies `T (g α) = g T α` for every smooth
-function `g`, then on each compact set `K` its fibre maps `T_x` are uniformly bounded for the
-pointwise inner product of forms: `⟨T_x a, T_x a⟩_x ≤ C ⟨a, a⟩_x` for all `x ∈ K`. -/
+/-- *Operators linear over smooth functions are bounded on compact sets*: if an $`\mathbb{R}`-linear
+operator {lean}`T` from smooth {lean}`k`-forms to smooth {lean}`l`-forms satisfies
+$`T(g \alpha) = g \, T \alpha` for every smooth function $`g`, then on each compact set {lean}`K`
+its fibre maps $`T_x` are uniformly bounded for the pointwise inner product of forms:
+$`\langle T_x a, T_x a\rangle_x \le C \langle a, a\rangle_x` for all $`x \in K`. -/
 theorem exists_alternatingFormInner_fiberMap_le
     {T : SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ l}
     (hT : ∀ (g : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k), T (funSMulₗ g α) = funSMulₗ g (T α))
@@ -156,9 +165,10 @@ theorem exists_alternatingFormInner_fiberMap_le
   exact ⟨max C 0, le_max_right C 0, fun x hx a ↦ (hC x hx a).trans
     (mul_le_mul_of_nonneg_right (le_max_left C 0) (alternatingFormInner_self_nonneg a))⟩
 
-/-- **The quadratic form of an operator linear over smooth functions is bounded on compact sets**:
-if an `ℝ`-linear operator `T` on smooth `k`-forms satisfies `T (g α) = g T α` for every smooth
-function `g`, then on each compact set `K`, `|⟨T_x a, a⟩_x| ≤ C ⟨a, a⟩_x` for all `x ∈ K`. -/
+/-- *The quadratic form of an operator linear over smooth functions is bounded on compact sets*: if
+an $`\mathbb{R}`-linear operator {lean}`T` on smooth {lean}`k`-forms satisfies
+$`T(g \alpha) = g \, T \alpha` for every smooth function $`g`, then on each compact set {lean}`K`,
+$`|\langle T_x a, a\rangle_x| \le C \langle a, a\rangle_x` for all $`x \in K`. -/
 theorem exists_abs_alternatingFormInner_fiberMap_le
     {T : SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ k}
     (hT : ∀ (g : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k), T (funSMulₗ g α) = funSMulₗ g (T α))

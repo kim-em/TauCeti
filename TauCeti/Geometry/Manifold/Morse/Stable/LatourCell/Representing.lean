@@ -9,72 +9,83 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Representing
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Face
 import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.TotallyDisconnected
 import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Collar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental classes of the Latour cells and representing cell chain systems
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, and record the broken half-trajectories on countably
-many levels `c i` that avoid the critical values and are dense between them. The Latour cell
-`Ū(x)` of a critical point `x` (`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is the compact
-space of these records, and its boundary `∂Ū(x)`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`) is made of the half-trajectories that
-break. The fibration comparison of the DG Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`) takes as input a cell chain system on
-the Latour cells over a twisting chain system on the trajectory spaces: fundamental chains of the
-cells relative to their boundaries, whose boundaries are the sums of the products of the chains of
-the trajectory spaces with the chains of the smaller cells.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, and record the broken half-trajectories on countably
+many levels $`c_i` that avoid the critical values and are dense between them. The Latour cell
+$`\bar{U}(x)` of a critical point $`x` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is
+the compact space of these records, and its boundary $`\partial \bar{U}(x)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`) is made of the half-trajectories
+that break. The fibration comparison of the DG Morse complex
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Fibration")}`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`)
+takes as input a cell chain system on the Latour cells over a twisting chain system on the
+trajectory spaces: fundamental chains of the cells relative to their boundaries, whose boundaries
+are the sums of the products of the chains of the trajectory spaces with the chains of the smaller
+cells.
 
-This file produces such cell chain systems with coefficients in a commutative ring `k` whose only
-unit is `1`, such as `ZMod 2`, from the charts and collars of the boundaries of the cells.
+This file produces such cell chain systems with coefficients in a commutative ring $`k` whose only
+unit is $`1`, such as {lean}`ZMod 2`, from the charts and collars of the boundaries of the cells.
 
-* The complement of `∂Ū(x)`, the unbroken half-trajectories, is a manifold of dimension `ind x`
-  (`TauCeti.IsAdaptedPseudoGradient.nonempty_chartedSpace_compl_morseLatourCellBoundary`), and if
-  `ind x = 0` the boundary is empty
-  (`IsMorseSmale.morseLatourCellBoundary_eq_empty_of_manifoldMorseIndex_eq_zero`), both in
-  `TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Face`.
-* So when `∂Ū(x)` is collared, which is automatic in index `0`, exactly one class of
-  `H_{ind x}(Ū(x), ∂Ū(x); k)` generates the local homology at every unbroken half-trajectory
-  (`TauCeti.IsFundamentalClassRel`): the mod `2` fundamental class of the cell relative to its
-  boundary (`IsMorseSmale.existsUnique_isFundamentalClassRel_morseLatourCell`), by the fundamental
-  class of a compact space relative to a collared subspace
-  (`TauCeti.existsUnique_isFundamentalClassRel`).
-* Given a twisting chain system on the trajectory spaces representing their fundamental classes,
-  and charts of dimension `ind x - 1` and collars on the boundaries `∂Ū(x)` of the cells of
-  positive index, some cell chain system over it represents the fundamental classes of the cells
-  (`IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units`). The faces of the
-  boundaries are those of `TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Face`, and the
-  assembly is `TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`.
+* The complement of $`\partial \bar{U}(x)`, the unbroken half-trajectories, is a manifold of
+  dimension $`\operatorname{ind}(x)`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.nonempty_chartedSpace_compl_morseLatourCellBoundary`), and
+  if $`\operatorname{ind}(x) = 0` the boundary is empty
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseLatourCellBoundary_eq_empty_of_manifoldMorseIndex_eq_zero)}`IsMorseSmale.morseLatourCellBoundary_eq_empty_of_manifoldMorseIndex_eq_zero`),
+  both in {module}`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Face`.
+* So when $`\partial \bar{U}(x)` is collared, which is automatic in index $`0`, exactly one class of
+  $`H_{\operatorname{ind}(x)}(\bar{U}(x), \partial \bar{U}(x); k)` generates the local homology at
+  every unbroken half-trajectory ({name}`TauCeti.IsFundamentalClassRel`): the mod $`2` fundamental
+  class of the cell relative to its boundary
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.existsUnique_isFundamentalClassRel_morseLatourCell)}`IsMorseSmale.existsUnique_isFundamentalClassRel_morseLatourCell`),
+  by the fundamental class of a compact space relative to a collared subspace
+  ({name}`TauCeti.existsUnique_isFundamentalClassRel`).
+* Given a twisting chain system on the trajectory spaces representing their fundamental classes, and
+  charts of dimension $`\operatorname{ind}(x) - 1` and collars on the boundaries
+  $`\partial \bar{U}(x)` of the cells of positive index, some cell chain system over it represents
+  the fundamental classes of the cells
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units)}`IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units`).
+  The faces of the boundaries are those of
+  {module}`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Face`, and the assembly is
+  {name}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`.
 * When no two critical points have Morse indices differing by more than two, as for every Morse
   function on a surface, the twisting chain system exists
-  (`IsMorseSmale.exists_isRepresenting_of_subsingleton_units`), and the charts and collars of the
-  boundaries of the cells give both chain systems together
-  (`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting`).
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_subsingleton_units)}`IsMorseSmale.exists_isRepresenting_of_subsingleton_units`),
+  and the charts and collars of the boundaries of the cells give both chain systems together
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting)}`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting`).
 
-The statements in the namespace `IsMorseSmale` are in `TauCeti.IsAdaptedPseudoGradient`.
+The statements in the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale` are in
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main results
 
-* `IsMorseSmale.existsUnique_isFundamentalClassRel_morseLatourCell`: a Latour cell with collared
-  boundary has exactly one fundamental class relative to its boundary.
-* `IsMorseSmale.isUnit_augment_of_isFundamentalClassRel_morseLatourCell`: a fundamental chain of
-  the Latour cell of a critical point of index `0`, a point, has unit augmentation.
-* `IsMorseSmale.augment_chain_eq_one_of_isRepresenting`: so a representing cell chain system has
-  augmentation `1` in index `0` when `1` is the only unit.
-* `IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units`: representing cell
-  chain systems over a representing twisting chain system.
-* `IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting`: both chain
-  systems in index differences at most two.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.existsUnique_isFundamentalClassRel_morseLatourCell)}`IsMorseSmale.existsUnique_isFundamentalClassRel_morseLatourCell`:
+  a Latour cell with collared boundary has exactly one fundamental class relative to its boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isUnit_augment_of_isFundamentalClassRel_morseLatourCell)}`IsMorseSmale.isUnit_augment_of_isFundamentalClassRel_morseLatourCell`:
+  a fundamental chain of the Latour cell of a critical point of index $`0`, a point, has unit
+  augmentation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augment_chain_eq_one_of_isRepresenting)}`IsMorseSmale.augment_chain_eq_one_of_isRepresenting`:
+  so a representing cell chain system has augmentation $`1` in index $`0` when $`1` is the only
+  unit.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units)}`IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units`:
+  representing cell chain systems over a representing twisting chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting)}`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting`:
+  both chain systems in index differences at most two.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Lemma 2.2 and Section 2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6 and Chapter 7
   (the fundamental chains of the Latour cells).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
 -/
 
 public section
@@ -100,8 +111,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-! ### The fundamental class of a Latour cell -/
 
 include hf in
-/-- The charts of the unbroken half-trajectories, with the dimension `ind x` written as the degree
-`(ind x : ℤ).toNat` of the cell chain systems. -/
+/-- The charts of the unbroken half-trajectories, with the dimension $`\operatorname{ind}(x)`
+written as the degree $`\operatorname{toNat}(\operatorname{ind}(x))` of the cell chain systems. -/
 private theorem nonempty_chartedSpace_toNat_compl_morseLatourCellBoundary
     (x : criticalPoints 𝓘(ℝ, E) f) :
     Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ).toNat))
@@ -111,8 +122,8 @@ private theorem nonempty_chartedSpace_toNat_compl_morseLatourCellBoundary
 
 include h hf hc in
 /-- The boundaries of the Latour cells, written as the complements of the unbroken
-half-trajectories, are manifolds of dimension `ind x - 1` when the boundaries of the cells of
-positive index are; in index `0` the boundary is empty. -/
+half-trajectories, are manifolds of dimension $`\operatorname{ind}(x) - 1` when the boundaries of
+the cells of positive index are; in index $`0` the boundary is empty. -/
 private theorem nonempty_chartedSpace_compl_range
     (hch : ∀ x : criticalPoints 𝓘(ℝ, E) f, 0 < manifoldMorseIndex 𝓘(ℝ, E) f x →
       Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x - 1)))
@@ -130,7 +141,7 @@ private theorem nonempty_chartedSpace_compl_range
     exact hn ▸ hch x hx
 
 include h hf hc in
-/-- In index `0` the boundary of a Latour cell is empty, hence collared. -/
+/-- In index $`0` the boundary of a Latour cell is empty, hence collared. -/
 private theorem isCollared_morseLatourCellBoundary {x : criticalPoints 𝓘(ℝ, E) f}
     (hcol : 0 < manifoldMorseIndex 𝓘(ℝ, E) f x →
       IsCollared (Subtype.val : ↥(hX.morseLatourCellBoundary c x) → hX.morseLatourCell c x)) :
@@ -141,11 +152,11 @@ private theorem isCollared_morseLatourCellBoundary {x : criticalPoints 𝓘(ℝ,
   · exact hcol hx
 
 include h hf hc in
-/-- **A fundamental chain of the Latour cell of a critical point of index `0` has unit
-augmentation.** The Latour cell `Ū(x)` of a critical point `x` of index `0` is a single point, the
-constant half-trajectory at `x`, and its boundary is empty. A chain `a` representing a fundamental
-class of `Ū(x)` relative to its boundary, with coefficients in `k`, has a `0`-dimensional part of
-unit augmentation. -/
+/-- *A fundamental chain of the Latour cell of a critical point of index $`0` has unit
+augmentation.* The Latour cell $`\bar{U}(x)` of a critical point {lean}`x` of index $`0` is a single
+point, the constant half-trajectory at {lean}`x`, and its boundary is empty. A chain {lean}`a`
+representing a fundamental class of $`\bar{U}(x)` relative to its boundary, with coefficients in
+{lean}`k`, has a $`0`-dimensional part of unit augmentation. -/
 theorem isUnit_augment_of_isFundamentalClassRel_morseLatourCell {k : Type} [CommRing k]
     {x : criticalPoints 𝓘(ℝ, E) f} (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 0)
     {μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseLatourCell c x))
@@ -166,10 +177,10 @@ theorem isUnit_augment_of_isFundamentalClassRel_morseLatourCell {k : Type} [Comm
   exact ha.isUnit_augment_of_isFundamentalClassRel hμ hub
 
 include h hf hc in
-/-- **A representing cell chain system has augmentation `1` in index `0`.** When `1` is the only
-unit of the coefficients `k`, such as for `ZMod 2`, a cell chain system on the Latour cells
-representing classes that are fundamental at the critical points of index `0` has, at every such
-critical point, a chain of augmentation `1`. -/
+/-- *A representing cell chain system has augmentation $`1` in index $`0`.* When $`1` is the only
+unit of the coefficients {lean}`k`, such as for {lean}`ZMod 2`, a cell chain system on the Latour
+cells representing classes that are fundamental at the critical points of index $`0` has, at every
+such critical point, a chain of augmentation $`1`. -/
 theorem augment_chain_eq_one_of_isRepresenting [Fintype (criticalPoints 𝓘(ℝ, E) f)] {k : Type}
     [CommRing k] [Subsingleton kˣ]
     {S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
@@ -217,9 +228,10 @@ private theorem dense_setOf_mem_range_morseLatourCellComp (x : criticalPoints �
 
 include h hf hc hdense
 
-/-- **The fundamental class of a Latour cell**, relative to any subset `B` equal to the boundary
+/-- *The fundamental class of a Latour cell*, relative to any subset {lean}`B` equal to the boundary
 written as the complement of the unbroken half-trajectories: the form of the boundary in
-`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`, and the boundary itself. -/
+{name}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`, and the boundary
+itself. -/
 private theorem existsUnique_isFundamentalClassRel_of_compl_range_eq [Countable ι] (k : Type)
     [CommRing k] [Subsingleton kˣ] {x : criticalPoints 𝓘(ℝ, E) f}
     {B : Set (TopCat.of (hX.morseLatourCell c x))}
@@ -241,13 +253,15 @@ private theorem existsUnique_isFundamentalClassRel_of_compl_range_eq [Countable 
   rw [Subtype.range_coe, compl_compl]
   exact h.isCollared_morseLatourCellBoundary hf hc hcol
 
-/-- **The fundamental class of a Latour cell relative to its boundary.** Let `k` be a commutative
-ring whose only unit is `1`, such as `ZMod 2`, and `x` a critical point whose Latour cell `Ū(x)` has
-collared boundary when the Morse index of `x` is positive; in index `0` the boundary is empty.
-Then exactly one class of `H_{ind x}(Ū(x), ∂Ū(x); k)` is a fundamental class relative to the
-boundary: its image in the local homology `H(Ū(x), Ū(x) ∖ {r}; k)` generates it at every unbroken
-half-trajectory `r`. This is `TauCeti.existsUnique_isFundamentalClassRel` for the unbroken
-half-trajectories, a manifold of dimension `ind x`. -/
+/-- *The fundamental class of a Latour cell relative to its boundary.* Let {lean}`k` be a
+commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`, and {lean}`x` a critical point
+whose Latour cell $`\bar{U}(x)` has collared boundary when the Morse index of {lean}`x` is positive;
+in index $`0` the boundary is empty. Then exactly one class of
+$`H_{\operatorname{ind}(x)}(\bar{U}(x), \partial \bar{U}(x); k)` is a fundamental class relative to
+the boundary: its image in the local homology $`H(\bar{U}(x), \bar{U}(x) \setminus \{r\}; k)`
+generates it at every unbroken half-trajectory $`r`. This is
+{name}`TauCeti.existsUnique_isFundamentalClassRel` for the unbroken half-trajectories, a manifold of
+dimension $`\operatorname{ind}(x)`. -/
 theorem existsUnique_isFundamentalClassRel_morseLatourCell [Countable ι] (k : Type) [CommRing k]
     [Subsingleton kˣ] {x : criticalPoints 𝓘(ℝ, E) f}
     (hcol : 0 < manifoldMorseIndex 𝓘(ℝ, E) f x →
@@ -261,10 +275,10 @@ theorem existsUnique_isFundamentalClassRel_morseLatourCell [Countable ι] (k : T
 
 /-! ### Representing cell chain systems -/
 
-/-- **Representing cell chain systems on the Latour cells**, for any families of subsets `A` and `B`
-equal to the boundaries of the trajectory spaces and of the cells, written as the complements of the
-unbroken (half-)trajectories, the form in which
-`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units` produces them. -/
+/-- *Representing cell chain systems on the Latour cells*, for any families of subsets {lean}`A` and
+{lean}`B` equal to the boundaries of the trajectory spaces and of the cells, written as the
+complements of the unbroken (half-)trajectories, the form in which
+{name}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units` produces them. -/
 private theorem exists_cellChainSystem_isRepresenting_compl_range [Countable ι]
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] (k : Type) [CommRing k] [Subsingleton kˣ]
     {A : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Set (TopCat.of (hX.morseBrokenTrajectorySpace c x y))}
@@ -352,16 +366,18 @@ private theorem exists_cellChainSystem_isRepresenting_compl_range [Countable ι]
   · exact (TopPair.range_ofSubset_map (B := (range (o x y))ᶜ) ▸ hp) (mem_range_self r.1)
   · exact (TopPair.range_ofSubset_map (B := (range (j y))ᶜ) ▸ hp) (mem_range_self r.2)
 
-/-- **Representing cell chain systems on the Latour cells.** Let `k` be a commutative ring whose
-only unit is `1`, such as `ZMod 2`, and let `S` be a twisting chain system on the trajectory spaces
-representing their fundamental classes relative to the boundaries `μ x y`, as the chain systems of
-`exists_isRepresenting_of_subsingleton_units` do. Suppose that the boundary `∂Ū(x)` of the Latour
-cell of every critical point `x` of positive Morse index is collared in `Ū(x)` and is a topological
-manifold of dimension `ind x - 1`. Then every Latour cell has a fundamental class `ν x` relative to
-its boundary, and some cell chain system over `S` represents these classes: its chains are
+/-- *Representing cell chain systems on the Latour cells.* Let {lean}`k` be a commutative ring whose
+only unit is $`1`, such as {lean}`ZMod 2`, and let {lean}`S` be a twisting chain system on the
+trajectory spaces representing their fundamental classes relative to the boundaries $`\mu x y`, as
+the chain systems of {name}`exists_isRepresenting_of_subsingleton_units` do. Suppose that the
+boundary $`\partial \bar{U}(x)` of the Latour cell of every critical point $`x` of positive Morse
+index is collared in $`\bar{U}(x)` and is a topological manifold of dimension
+$`\operatorname{ind}(x) - 1`. Then every Latour cell has a fundamental class $`\nu x` relative to
+its boundary, and some cell chain system over {lean}`S` represents these classes: its chains are
 fundamental chains of the cells relative to their boundaries, whose boundaries are the sums of the
-products of the chains of `S` with the chains of the smaller cells (Barraud–Damian–Humilière–Oancea,
-Chapter 7, the existence of the representing chains of the Latour cells). -/
+products of the chains of {lean}`S` with the chains of the smaller cells
+(Barraud–Damian–Humilière–Oancea, Chapter 7, the existence of the representing chains of the Latour
+cells). -/
 theorem exists_cellChainSystem_isRepresenting_of_subsingleton_units [Countable ι]
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] (k : Type) [CommRing k] [Subsingleton kˣ]
     {μ : ∀ x y : criticalPoints 𝓘(ℝ, E) f,
@@ -400,14 +416,14 @@ theorem exists_cellChainSystem_isRepresenting_of_subsingleton_units [Countable �
     (fun _ ↦ by rw [Subtype.range_coe, compl_compl])
     hμ hS hch hcol
 
-/-- **Representing twisting and cell chain systems in index differences at most two.** Suppose
-that no two critical points have Morse indices differing by more than two, as for every Morse
-function on a surface, and let `k` be a commutative ring whose only unit is `1`, such as `ZMod 2`.
-If the boundary `∂Ū(x)` of the Latour cell of every critical point `x` of positive Morse index is
-collared and is a topological manifold of dimension `ind x - 1`, then some twisting chain system on
-the trajectory spaces represents their fundamental classes relative to the boundaries, and some
-cell chain system over it represents the fundamental classes of the Latour cells relative to their
-boundaries. -/
+/-- *Representing twisting and cell chain systems in index differences at most two.* Suppose that no
+two critical points have Morse indices differing by more than two, as for every Morse function on a
+surface, and let {lean}`k` be a commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`. If
+the boundary $`\partial \bar{U}(x)` of the Latour cell of every critical point $`x` of positive
+Morse index is collared and is a topological manifold of dimension $`\operatorname{ind}(x) - 1`,
+then some twisting chain system on the trajectory spaces represents their fundamental classes
+relative to the boundaries, and some cell chain system over it represents the fundamental classes of
+the Latour cells relative to their boundaries. -/
 theorem exists_isRepresenting_and_exists_cellChainSystem_isRepresenting [Countable ι]
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] (k : Type) [CommRing k] [Subsingleton kˣ]
     (hind : ∀ x y : criticalPoints 𝓘(ℝ, E) f,

@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.InjectivityRadius.Di
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.InjectivityRadius.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.MetricSegment
 import TauCeti.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity radii of Riemannian coverings
@@ -19,14 +22,14 @@ nonidentity deck translates controls the injectivity radius in the target.
 
 ## Main results
 
-* `IsQuotientCoveringMap.injectivityRadiusAt_eq_min_iInf_ofReal_dist_smul_div_two`
+* {forward}`IsQuotientCoveringMap.injectivityRadiusAt_eq_min_iInf_ofReal_dist_smul_div_two`
   computes the target injectivity radius of a locally Riemannian isometric quotient
   covering at a geodesically complete source point, as the minimum of the source radius
   and the infimum of half the distances to its nonidentity deck translates.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer, 2018,
   Chapters 5 and 6.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture

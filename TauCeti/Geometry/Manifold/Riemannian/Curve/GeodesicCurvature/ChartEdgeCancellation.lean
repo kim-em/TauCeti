@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curve.GeodesicCurvature.Integ
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+
 /-!
 # Cancellation of signed geodesic curvature on a shared chart edge
 
@@ -19,7 +21,7 @@ change through the chart transition.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 9.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/

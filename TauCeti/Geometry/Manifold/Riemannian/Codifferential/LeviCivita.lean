@@ -14,78 +14,93 @@ public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Symbol
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Dual
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The codifferential through the Levi-Civita connection
 
-On an oriented Riemannian manifold `M`, the codifferential `d* = ± ⋆ d ⋆` of smooth forms
-(`TauCeti.SmoothForm.codifferential`) is the negative trace of the Levi-Civita covariant
-derivative: for a smooth `(k + 1)`-form `β`, at every point `x`, in every orthonormal basis `(eᵢ)`
-of `TₓM` and for all tangent vectors `v₁, …, vₖ`,
+On an oriented Riemannian manifold $`M`, the codifferential $`d^* = \pm \star d \star` of smooth
+forms ({name}`TauCeti.SmoothForm.codifferential`) is the negative trace of the Levi-Civita covariant
+derivative: for a smooth $`(k + 1)`-form $`\beta`, at every point $`x`, in every orthonormal basis
+$`(e_i)` of $`T_xM` and for all tangent vectors $`v_1, \ldots, v_k`,
 
-`(d*β)(v₁, …, vₖ) = -∑ᵢ (∇_{eᵢ} β)(eᵢ, v₁, …, vₖ)`
+$`(d^*\beta)(v_1, \ldots, v_k) = -\sum_i (\nabla_{e_i} \beta)(e_i, v_1, \ldots, v_k)`
 
-(`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection`), where `∇β` is the
-covariant derivative of `β` for the connection induced by the Levi-Civita connection on the bundle
-of `(k + 1)`-forms. This is the expression `d* = -∑ᵢ ι_{eᵢ} ∇_{eᵢ}` of the codifferential of Hodge
-theory in an orthonormal frame, through which the Witten Laplacian and the Bochner and Weitzenböck
-formulas are expanded. On flat space it is `Orientation.codifferential_eq_neg_sum_curryLeft`.
+({forward}`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection`), where
+$`\nabla\beta` is the covariant derivative of $`\beta` for the connection induced by the Levi-Civita
+connection on the bundle of $`(k + 1)`-forms. This is the expression
+$`d^* = -\sum_i \iota_{e_i} \nabla_{e_i}` of the codifferential of Hodge theory in an orthonormal
+frame, through which the Witten Laplacian and the Bochner and Weitzenböck formulas are expanded. On
+flat space it is
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.HodgeLaplacian")}`Orientation.codifferential_eq_neg_sum_curryLeft`.
 
 The proof is by induction on the degree and uses no local coordinates.
 
-* In degree one, `d*σ = -div σ♯`
-  (`TauCeti.SmoothForm.codifferential_apply_eq_neg_divergence_metricDual`) and the Levi-Civita
-  connection is metric, so `(∇_u σ)(w) = ⟪∇_u σ♯, w⟫`.
-* Let `Y = grad f` be the gradient of a smooth function, the metric dual of the closed one-form
-  `σ = df`. Applying `d* d* = 0` to the Leibniz rule `d*(f β) = f d*β - ι_Y β` gives
-  `d*(ι_Y β) = -ι_Y d*β` (`TauCeti.SmoothForm.codifferential_gradInteriorₗ`): the
-  codifferential anticommutes with the contraction by `Y`.
-* The covariant derivative of `ι_Y β` is `(∇_u β)(Y, ·) + β(∇_u Y, ·)`
-  (`CovariantDerivative.continuousAlternatingMap_interior_apply`). Since `∇` is torsion free
-  and `dσ = 0`, the endomorphism `∇Y` of `TₓM` is symmetric
-  (`TauCeti.SmoothForm.mextDerivₗ_one_apply_eq_inner_leviCivitaConnection`), so the trace
-  `∑ᵢ β(∇_{eᵢ} Y, eᵢ, ·)` of the second term against the alternating form `β` vanishes
-  (`ContinuousAlternatingMap.sum_apply_vecCons_eq_zero_of_symm`).
+* In degree one, $`d^*\sigma = -\operatorname{div}(\sigma^\sharp)`
+  ({name}`TauCeti.SmoothForm.codifferential_apply_eq_neg_divergence_metricDual`) and the Levi-Civita
+  connection is metric, so $`(\nabla_u \sigma)(w) = \langle \nabla_u \sigma^\sharp, w \rangle`.
+* Let $`Y = \operatorname{grad}(f)` be the gradient of a smooth function, the metric dual of the
+  closed one-form $`\sigma = df`. Applying $`d^* d^* = 0` to the Leibniz rule
+  $`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_Y(\beta)` gives
+  $`d\cdot(\iota_Y(\beta)) = -\iota_Y(d)\cdot\beta`
+  ({name}`TauCeti.SmoothForm.codifferential_gradInteriorₗ`): the codifferential anticommutes with
+  the contraction by $`Y`.
+* The covariant derivative of $`\iota_Y \beta` is
+  $`(\nabla_u \beta)(Y, \cdot) + \beta(\nabla_u Y, \cdot)`
+  ({name}`CovariantDerivative.continuousAlternatingMap_interior_apply`). Since $`\nabla` is torsion
+  free and $`d\sigma = 0`, the endomorphism $`\nabla Y` of $`T_xM` is symmetric
+  ({forward}`TauCeti.SmoothForm.mextDerivₗ_one_apply_eq_inner_leviCivitaConnection`), so the trace
+  $`\sum_i \beta(\nabla_{e_i} Y, e_i, \cdot)` of the second term against the alternating form
+  $`\beta` vanishes ({name}`ContinuousAlternatingMap.sum_apply_vecCons_eq_zero_of_symm`).
 
-Every tangent vector at `x` is the value of a gradient `grad f`
-(`TauCeti.exists_contMDiffMap_mvfderiv_eq`), so the formula for `β` in degree `k + 2`, evaluated
-on `(Y x, v₁, …, vₖ)`, follows from the formula for the `(k + 1)`-form `ι_Y β`.
+Every tangent vector at $`x` is the value of a gradient $`\operatorname{grad}(f)`
+({name}`TauCeti.exists_contMDiffMap_mvfderiv_eq`), so the formula for $`\beta` in degree $`k + 2`,
+evaluated on $`(Y x, v_1, \ldots, v_k)`, follows from the formula for the $`(k + 1)`-form
+$`\iota_Y \beta`.
 
-Read as identities of alternating forms on `TₓM`, these are `d* = -∑ᵢ ι_{eᵢ} ∇_{eᵢ}`
-(`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection`) and, since
-the Levi-Civita connection is torsion free, `d = ∑ᵢ eⁱ ∧ ∇_{eᵢ}`
-(`TauCeti.SmoothForm.mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection`). The zeroth-order
-operators `ι_(grad g)` and `df ∧ ·` satisfy the Leibniz rules
-`∇_u (ι_(grad g) β) = ι_(grad g) ∇_u β + ι_{∇_u grad g} β`
-(`TauCeti.SmoothForm.leviCivitaConnection_gradInteriorₗ`) and
-`∇_u (df ∧ α) = (∇_u grad f)♭ ∧ α + df ∧ ∇_u α`
-(`TauCeti.SmoothForm.leviCivitaConnection_extDerivWedgeₗ`). The second is proved by induction on
-the degree: contracting with `grad g` and using the Koszul identity
-`ι_(grad g) (df ∧ α) + df ∧ ι_(grad g) α = ⟪grad g, grad f⟫ α` reduces it to the rule for the form
-`ι_(grad g) α` of lower degree. These are the inputs of Witten's frame formula for the Hessian
-term of the Witten Laplacian.
+Read as identities of alternating forms on $`T_xM`, these are
+$`d^* = -\sum_i \iota_{e_i} \nabla_{e_i}`
+({forward}`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection`) and,
+since the Levi-Civita connection is torsion free, $`d = \sum_i e^i \land \nabla_{e_i}`
+({forward}`TauCeti.SmoothForm.mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection`). The
+zeroth-order operators $`\iota_{\operatorname{grad}(g)}` and $`df \land \cdot` satisfy the Leibniz
+rules
+$`\nabla_u (\iota_{\operatorname{grad}(g)} \beta) = \iota_{\operatorname{grad}(g)} \nabla_u \beta + \iota_{\nabla_u \operatorname{grad}(g)} \beta`
+({forward}`TauCeti.SmoothForm.leviCivitaConnection_gradInteriorₗ`) and
+$`\nabla_u (df \land \alpha) = (\nabla_u \operatorname{grad}(f))^\flat \land \alpha + df \land \nabla_u \alpha`
+({forward}`TauCeti.SmoothForm.leviCivitaConnection_extDerivWedgeₗ`). The second is proved by
+induction on the degree: contracting with $`\operatorname{grad}(g)` and using the Koszul identity
+$`\iota_{\operatorname{grad}(g)} (df \land \alpha) + df \land \iota_{\operatorname{grad}(g)} \alpha = \langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle \alpha`
+reduces it to the rule for the form $`\iota_{\operatorname{grad}(g)} \alpha` of lower degree. These
+are the inputs of Witten's frame formula for the Hessian term of the Witten Laplacian.
 
 ## Main results
 
-* `TauCeti.SmoothForm.inner_leviCivitaConnection_metricDual`: the Levi-Civita derivative of the
-  metric dual of a one-form `σ` is the metric dual of the covariant derivative of `σ`.
-* `TauCeti.SmoothForm.mextDerivₗ_one_apply_eq_inner_leviCivitaConnection`: the exterior derivative
-  of a one-form is `dσ(u, w) = ⟪∇_u σ♯, w⟫ - ⟪∇_w σ♯, u⟫`.
-* `TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection`: the codifferential
-  of a form of any positive degree is `(d*β)(v) = -∑ᵢ (∇_{eᵢ} β)(eᵢ, v)`.
-* `TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection`,
-  `TauCeti.SmoothForm.mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection`: the frame
-  expressions `d* = -∑ᵢ ι_{eᵢ} ∇_{eᵢ}` and `d = ∑ᵢ eⁱ ∧ ∇_{eᵢ}` at a point.
-* `TauCeti.SmoothForm.leviCivitaConnection_gradInteriorₗ`,
-  `TauCeti.SmoothForm.leviCivitaConnection_extDerivWedgeₗ`: the Leibniz rules for `ι_(grad g)` and
-  `df ∧ ·`.
+* {forward}`TauCeti.SmoothForm.inner_leviCivitaConnection_metricDual`: the Levi-Civita derivative of
+  the metric dual of a one-form $`\sigma` is the metric dual of the covariant derivative of
+  $`\sigma`.
+* {forward}`TauCeti.SmoothForm.mextDerivₗ_one_apply_eq_inner_leviCivitaConnection`: the exterior
+  derivative of a one-form is
+  $`d\sigma(u, w) = \langle \nabla_u \sigma^\sharp, w \rangle - \langle \nabla_w \sigma^\sharp, u \rangle`.
+* {forward}`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection`: the
+  codifferential of a form of any positive degree is
+  $`(d^*\beta)(v) = -\sum_i (\nabla_{e_i} \beta)(e_i, v)`.
+* {forward}`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection`,
+  {forward}`TauCeti.SmoothForm.mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection`: the
+  frame expressions $`d^* = -\sum_i \iota_{e_i} \nabla_{e_i}` and
+  $`d = \sum_i e^i \land \nabla_{e_i}` at a point.
+* {forward}`TauCeti.SmoothForm.leviCivitaConnection_gradInteriorₗ`,
+  {forward}`TauCeti.SmoothForm.leviCivitaConnection_extDerivWedgeₗ`: the Leibniz rules for
+  $`\iota_{\operatorname{grad}(g)}` and $`df \land \cdot`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
-  Chapter II (the operators `d = ∑ⱼ eⱼ ∧ ∇_{eⱼ}` and `d* = -∑ⱼ eⱼ ⌟ ∇_{eⱼ}` on the exterior
-  bundle).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989), Chapter II
+  (the operators $`d = \sum_j e_j \land \nabla_{e_j}` and
+  $`d^* = -\sum_j e_j \lrcorner \nabla_{e_j}` on the exterior bundle).
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2 (the codifferential).
 -/
 
@@ -106,9 +121,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace SmoothForm
 
-/-- **The Levi-Civita derivative of a metric dual**: for a smooth one-form `σ` with metric dual
-`σ♯`, `⟪∇_u σ♯, w⟫ = (∇_u σ)(w)`, where `∇σ` is the covariant derivative of `σ` as a section of
-the cotangent bundle, for the connection induced by the Levi-Civita connection. -/
+/-- *The Levi-Civita derivative of a metric dual*: for a smooth one-form {lean}`σ` with metric dual
+$`\sigma^\sharp`, $`\langle \nabla_u \sigma^\sharp, w \rangle = (\nabla_u \sigma)(w)`, where
+$`\nabla\sigma` is the covariant derivative of {lean}`σ` as a section of the cotangent bundle, for
+the connection induced by the Levi-Civita connection. -/
 theorem inner_leviCivitaConnection_metricDual (σ : SmoothForm I M ℝ 1) (x : M)
     (u w : TangentSpace I x) :
     ⟪leviCivitaConnection I M (RoughForm.metricDual σ.val) x u, w⟫ =
@@ -121,8 +137,10 @@ theorem inner_leviCivitaConnection_metricDual (σ : SmoothForm I M ℝ 1) (x : M
   rw [hσ, (isMetricCompatible_leviCivitaConnection I).hom_trivial_innerSL hY u,
     innerSL_apply_apply]
 
-/-- **The exterior derivative of a one-form through the Levi-Civita connection**: for a smooth
-one-form `σ` with metric dual `σ♯`, `dσ(u, w) = ⟪∇_u σ♯, w⟫ - ⟪∇_w σ♯, u⟫`. -/
+/-- *The exterior derivative of a one-form through the Levi-Civita connection*: for a smooth
+one-form {lean}`σ` with metric dual $`\sigma^\sharp`,
+$`d\sigma(u, w) = \langle \nabla_u \sigma^\sharp, w \rangle - \langle \nabla_w \sigma^\sharp, u \rangle`.
+-/
 theorem mextDerivₗ_one_apply_eq_inner_leviCivitaConnection (σ : SmoothForm I M ℝ 1) (x : M)
     (u w : TangentSpace I x) :
     (mextDerivₗ I 1 σ).val x ![u, w] =
@@ -142,7 +160,8 @@ theorem mextDerivₗ_one_apply_eq_inner_leviCivitaConnection (σ : SmoothForm I 
   simp only [innerSL_apply_apply]
 
 /-- The Levi-Civita derivative of a one-form, evaluated on a vector, is the inner product with the
-derivative of its metric dual: `(∇_u σ)(w) = ⟪∇_u σ♯, w⟫`. -/
+derivative of its metric dual: $`(\nabla_u \sigma)(w) = \langle \nabla_u \sigma^\sharp, w \rangle`.
+-/
 private theorem leviCivitaConnection_one_apply (σ : SmoothForm I M ℝ 1) (x : M)
     (u w : TangentSpace I x) :
     (leviCivitaConnection I M).continuousAlternatingMap (Fin 1) (trivial ℝ) σ.val x u ![w] =
@@ -165,14 +184,14 @@ private theorem leviCivitaConnection_one_apply (σ : SmoothForm I M ℝ 1) (x : 
   rw [hWx]
   ring
 
-/-- **The codifferential is the negative trace of the covariant derivative**: on an oriented
-Riemannian manifold of dimension `k + 1 + l`, for a smooth `(k + 1)`-form `β`, a point `x`, an
-orthonormal basis `(eᵢ)` of `TₓM` and tangent vectors `v`,
+/-- *The codifferential is the negative trace of the covariant derivative*: on an oriented
+Riemannian manifold of dimension $`k + 1 + l`, for a smooth $`(k + 1)`-form {lean}`β`, a point
+{lean}`x`, an orthonormal basis $`(e_i)` of $`T_xM` and tangent vectors {lean}`v`,
 
-`(d*β)(v) = -∑ᵢ (∇_{eᵢ} β)(eᵢ, v)`,
+$`(d^*\beta)(v) = -\sum_i (\nabla_{e_i} \beta)(e_i, v)`,
 
-where `∇β` is the covariant derivative of `β` for the connection induced by the Levi-Civita
-connection on the bundle of `(k + 1)`-forms. -/
+where $`\nabla\beta` is the covariant derivative of {lean}`β` for the connection induced by the
+Levi-Civita connection on the bundle of $`(k + 1)`-forms. -/
 theorem codifferential_apply_eq_neg_sum_leviCivitaConnection [T2Space M] {k l m : ℕ}
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) (β : SmoothForm I M ℝ (k + 1))
     (x : M) {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x))
@@ -227,9 +246,10 @@ theorem codifferential_apply_eq_neg_sum_leviCivitaConnection [T2Space M] {k l m 
     exact Finset.sum_congr rfl fun i _ ↦
       ContinuousAlternatingMap.apply_vecCons_vecCons_swap _ _ _ _
 
-/-- **The codifferential in an orthonormal frame**: `d*β = -∑ᵢ ι_{eᵢ} ∇_{eᵢ} β` at `x`. This is
-`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection` as an identity of
-alternating forms on `TₓM`. -/
+/-- *The codifferential in an orthonormal frame*:
+$`d^*\beta = -\sum_i \iota_{e_i} \nabla_{e_i} \beta` at {lean}`x`. This is
+{name}`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_leviCivitaConnection` as an identity of
+alternating forms on $`T_xM`. -/
 theorem codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection [T2Space M] {k l m : ℕ}
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) (β : SmoothForm I M ℝ (k + 1))
     (x : M) {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
@@ -240,9 +260,10 @@ theorem codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection [T2Space 
   rw [codifferential_apply_eq_neg_sum_leviCivitaConnection o hkl β x b v]
   simp only [neg_apply, sum_apply, ContinuousAlternatingMap.curryLeft_apply_apply]
 
-/-- **The exterior derivative in an orthonormal frame**: `dα = ∑ᵢ eⁱ ∧ ∇_{eᵢ} α` at `x`, where
-`eⁱ ∧ ·` is exterior multiplication by `⟪eᵢ, ·⟫` (`TauCeti.wedgeCovector`), since the Levi-Civita
-connection is torsion free. -/
+/-- *The exterior derivative in an orthonormal frame*:
+$`d\alpha = \sum_i e^i \land \nabla_{e_i} \alpha` at {lean}`x`, where $`e^i \land \cdot` is exterior
+multiplication by $`\langle e_i, \cdot \rangle` ({name}`TauCeti.wedgeCovector`), since the
+Levi-Civita connection is torsion free. -/
 theorem mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection {k : ℕ}
     (α : SmoothForm I M ℝ k) (x : M) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
@@ -259,8 +280,9 @@ theorem mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection {k : ℕ}
     (leviCivitaConnection I M).mextDeriv_apply_of_torsion_eq_zero
       (by rw [torsion_leviCivitaConnection_eq_zero]; rfl) (α.mdifferentiableAt x)]
 
-/-- **The Leibniz rule for the contraction with a gradient**:
-`∇_u (ι_{grad g} β) = ι_{grad g} ∇_u β + ι_{∇_u grad g} β` at `x`. -/
+/-- *The Leibniz rule for the contraction with a gradient*:
+$`\nabla_u (\iota_{\operatorname{grad}(g)} \beta) = \iota_{\operatorname{grad}(g)} \nabla_u \beta + \iota_{\nabla_u \operatorname{grad}(g)} \beta`
+at {lean}`x`. -/
 theorem leviCivitaConnection_gradInteriorₗ {k : ℕ} (g : C^∞⟮I, M; ℝ⟯)
     (β : SmoothForm I M ℝ (k + 1)) (x : M) (u : TangentSpace I x) :
     (leviCivitaConnection I M).continuousAlternatingMap (Fin k) (trivial ℝ)
@@ -274,8 +296,9 @@ theorem leviCivitaConnection_gradInteriorₗ {k : ℕ} (g : C^∞⟮I, M; ℝ⟯
     (leviCivitaConnection I M).continuousAlternatingMap_interior_apply (β.mdifferentiableAt x)
       ((Manifold.contMDiff_mgradient_infty g.contMDiff).mdifferentiableAt (by simp)) u w]
 
-/-- The covariant derivative of `⟪grad g, grad f⟫ α`, by the Leibniz rule and the compatibility
-of the Levi-Civita connection with the metric. -/
+/-- The covariant derivative of
+$`\langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle \alpha`, by the Leibniz rule and
+the compatibility of the Levi-Civita connection with the metric. -/
 private theorem leviCivitaConnection_inner_mgradient_smul {k : ℕ} (f g : C^∞⟮I, M; ℝ⟯)
     (α : SmoothForm I M ℝ k) (x : M) (u : TangentSpace I x) :
     (leviCivitaConnection I M).continuousAlternatingMap (Fin k) (trivial ℝ)
@@ -295,8 +318,9 @@ private theorem leviCivitaConnection_inner_mgradient_smul {k : ℕ} (f g : C^∞
     add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     (isMetricCompatible_leviCivitaConnection I).mvfderiv_inner_eq (fun _ ↦ u) hg hf]
 
-/-- **The Leibniz rule for exterior multiplication by `df`**:
-`∇_u (df ∧ α) = (∇_u grad f)♭ ∧ α + df ∧ ∇_u α` at `x`. -/
+/-- *The Leibniz rule for exterior multiplication by $`df`*:
+$`\nabla_u (df \land \alpha) = (\nabla_u \operatorname{grad}(f))^\flat \land \alpha + df \land \nabla_u \alpha`
+at {lean}`x`. -/
 theorem leviCivitaConnection_extDerivWedgeₗ [T2Space M] {k : ℕ} (f : C^∞⟮I, M; ℝ⟯)
     (α : SmoothForm I M ℝ k) (x : M) (u : TangentSpace I x) :
     (leviCivitaConnection I M).continuousAlternatingMap (Fin (k + 1)) (trivial ℝ)

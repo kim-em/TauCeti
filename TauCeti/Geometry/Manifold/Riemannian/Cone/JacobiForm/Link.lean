@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Topology.Algebra.Support
 
+set_option doc.verso true
+
 /-!
 # Lowest Jacobi mode of a spherical link
 
@@ -90,7 +92,7 @@ theorem exists_lowest_sphericalLinkJacobiEigenpair [I.Boundaryless] [T2Space M] 
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The optimal inverse-square bound on compactly supported `C¹` cone profiles is the
+/-- The optimal inverse-square bound on compactly supported $`C^1` cone profiles is the
 lowest link Jacobi eigenvalue plus the sharp radial Hardy constant. The link Rayleigh quotient
 attains its minimum at this eigenvalue. -/
 theorem exists_isGreatest_coneJacobi_lowerBound [I.Boundaryless] [T2Space M] [Nonempty M]

@@ -7,37 +7,44 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.OnePointSphereHomeomorph
 public import TauCeti.Geometry.Manifold.PontryaginThom.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the framing of a Pontryagin–Thom collapse
 
-Let `τ : S × ℝᵏ → Q` be a tube around a compact core `S`, and let `A` be a linear automorphism of
-`ℝᵏ`. Changing the framing by `A` gives the tube `(x, v) ↦ τ (x, A v)` around the same core
-(`TauCeti.IsFramedTube.comp_prodUnitsHomeomorph`). Its collapse onto the sphere `Sᵏ` is the
-collapse of `τ` followed by the homeomorphism `ContinuousLinearEquiv.onePointSphereHomeomorph` of
-`Sᵏ ≅ OnePoint ℝᵏ` induced by `A⁻¹`
-(`TauCeti.pontryaginThomSphereMap_comp_prodUnitsHomeomorph_const`). Composing with that
-homeomorphism multiplies degrees by `sign (det A)`
-(`ContinuousLinearEquiv.degree_onePointSphereHomeomorph_comp`).
+Let $`\tau : S \times \mathbb{R}^k \to Q` be a tube around a compact core $`S`, and let $`A` be a
+linear automorphism of $`\mathbb{R}^k`. Changing the framing by $`A` gives the tube
+$`(x, v) \mapsto \tau(x, A v)` around the same core
+({name}`TauCeti.IsFramedTube.comp_prodUnitsHomeomorph`). Its collapse onto the sphere $`S^k` is the
+collapse of $`\tau` followed by the homeomorphism
+{name}`ContinuousLinearEquiv.onePointSphereHomeomorph` of
+$`S^k \cong \operatorname{OnePoint}(\mathbb{R}^k)` induced by $`A^{-1}`
+({name}`TauCeti.pontryaginThomSphereMap_comp_prodUnitsHomeomorph_const`). Composing with that
+homeomorphism multiplies degrees by $`\operatorname{sign}(\det A)`
+({name}`ContinuousLinearEquiv.degree_onePointSphereHomeomorph_comp`).
 
-Hence the degree of the collapse along a map `σ : M → Q` from a compact oriented `k`-manifold,
-the intersection number of `σ` with the framed core, depends on the framing only through its
-orientation: changing the framing by `A` multiplies it by `sign (det A)`
-(`TauCeti.degree_pontryaginThomSphereMap_comp_prodUnitsHomeomorph_const`). In particular,
+Hence the degree of the collapse along a map $`\sigma : M \to Q` from a compact oriented
+$`k`-manifold, the intersection number of $`\sigma` with the framed core, depends on the framing
+only through its orientation: changing the framing by $`A` multiplies it by
+$`\operatorname{sign}(\det A)`
+({forward}`TauCeti.degree_pontryaginThomSphereMap_comp_prodUnitsHomeomorph_const`). In particular,
 reversing one vector of the framing reverses the degree, and a change of framing preserving the
-orientation of `ℝᵏ` leaves it unchanged. For instance, the collapse of a framed point of a
-compact oriented `k`-manifold has degree `±1`
-(`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one`), and reversing one
-vector of its framing exchanges the two signs.
+orientation of $`\mathbb{R}^k` leaves it unchanged. For instance, the collapse of a framed point of
+a compact oriented $`k`-manifold has degree $`\pm1`
+({name}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one`), and reversing
+one vector of its framing exchanges the two signs.
 
 ## Main results
 
-* `TauCeti.degree_pontryaginThomSphereMap_comp_prodUnitsHomeomorph_const`: changing the framing
-  by `A` multiplies the degree of the collapse along a map by `sign (det A)`.
+* {forward}`TauCeti.degree_pontryaginThomSphereMap_comp_prodUnitsHomeomorph_const`: changing the
+  framing by $`A` multiplies the degree of the collapse along a map by
+  $`\operatorname{sign}(\det A)`.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia,
   1965, §7.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Remark 9.2.4 (the orientation of
@@ -55,11 +62,11 @@ namespace TauCeti
 variable {S Q : Type*} [TopologicalSpace S] [TopologicalSpace Q] {k : ℕ} [CompactSpace S]
   [T2Space Q] {τ : S × (Fin k → ℝ) → Q}
 
-/-- **The degree of the collapse depends on the framing only through its orientation.** Let
-`τ : S × ℝᵏ → Q` be a tube around a compact core and `σ : M → Q` a map from a compact oriented
-`k`-manifold. Changing the framing by a linear automorphism `A` of `ℝᵏ`, to the tube
-`(x, v) ↦ τ (x, A v)`, multiplies the degree of the composite of `σ` with the collapse onto `Sᵏ`
-by `sign (det A)`. -/
+/-- *The degree of the collapse depends on the framing only through its orientation.* Let
+$`\tau : S \times \mathbb{R}^k \to Q` be a tube around a compact core and $`\sigma : M \to Q` a map
+from a compact oriented {lean}`k`-manifold. Changing the framing by a linear automorphism {lean}`A`
+of $`\mathbb{R}^k`, to the tube $`(x, v) \mapsto \tau(x, A v)`, multiplies the degree of the
+composite of {lean}`σ` with the collapse onto $`S^k` by $`\operatorname{sign}(\det A)`. -/
 theorem degree_pontryaginThomSphereMap_comp_prodUnitsHomeomorph_const {M E : Type}
     [TopologicalSpace M] [T2Space M] [CompactSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E M] (o : HomologicalOrientation M E k)

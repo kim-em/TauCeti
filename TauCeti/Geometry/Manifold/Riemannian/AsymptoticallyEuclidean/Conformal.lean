@@ -11,59 +11,63 @@ import TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.Decay
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ADM flux under a conformal change
 
-Let `g_ij` be the metric coefficients of an asymptotically Euclidean end of an `n`-dimensional
-Riemannian manifold, `n ≥ 3`, and let `u` be a function on the end with
+Let $`g_{ij}` be the metric coefficients of an asymptotically Euclidean end of an $`n`-dimensional
+Riemannian manifold, $`n \ge 3`, and let $`u` be a function on the end with
 
-`u = 1 + c |x| ^ (2 - n) + o(|x| ^ (2 - n))`, `∇u = c ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))`
+$`u = 1 + c |x|^{2 - n} + o(|x|^{2 - n})`, $`\nabla u = c \nabla(|x|^{2 - n}) + o(|x|^{1 - n})`
 
-as `|x| → ∞`. The conformal metric `u ^ (4 / (n - 2)) g` has coefficients
-`u ^ (4 / (n - 2)) g_ij`. This file proves that the normalized coordinate fluxes
-(`TauCeti.normalizedCoordinateFlux`) of these coefficients and of `g_ij` at radius `r` differ by
-`2 c + o(1)` as `r → ∞`. In particular, if `g` has mass `m` at the end, then
-`u ^ (4 / (n - 2)) g` has mass `m + 2 c` there. Of the expansion of `u` itself only
-`u - 1 = O(|x| ^ (2 - n))` is used. For `g` Euclidean and `u = 1 + c |x| ^ (2 - n)` this is the
-mass `2 c` of the metric `(1 + c |x| ^ (2 - n)) ^ (4 / (n - 2)) δ`
-(`TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`). In particular the limit
-`u → 1` alone does not determine the change of the mass: these factors all tend to `1`, and the
-change `2 c` is read off from the coefficient of `|x| ^ (2 - n)`.
+as $`|x| \to \infty`. The conformal metric $`u^{4 / (n - 2)} g` has coefficients
+$`u^{4 / (n - 2)} g_{ij}`. This file proves that the normalized coordinate fluxes
+({name}`TauCeti.normalizedCoordinateFlux`) of these coefficients and of $`g_{ij}` at radius $`r`
+differ by $`2 c + o(1)` as $`r \to \infty`. In particular, if $`g` has mass $`m` at the end, then
+$`u^{4 / (n - 2)} g` has mass $`m + 2 c` there. Of the expansion of $`u` itself only
+$`u - 1 = O(|x|^{2 - n})` is used. For $`g` Euclidean and $`u = 1 + c |x|^{2 - n}` this is the mass
+$`2 c` of the metric $`(1 + c |x|^{2 - n})^{4 / (n - 2)} \delta`
+({name}`TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`). In particular the
+limit $`u \to 1` alone does not determine the change of the mass: these factors all tend to $`1`,
+and the change $`2 c` is read off from the coefficient of $`|x|^{2 - n}`.
 
-The computation is carried out for a general factor `w`. By the product rule
-(`TauCeti.coordinateFluxIntegrand_mul`), the flux density of `w g_ij` is `w` times that of `g`
-plus `Σ_j (Σ_i (∂_i w g_ij - ∂_j w g_ii)) x_j / |x|`. As `g_ij → δ_ij`, the second term is the
-radial derivative `(1 - n) ∂_r w` up to `o(|x| ^ (1 - n))`. If `w - 1 = O(|x| ^ (2 - n))` and
-`∇w = a ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))`, the flux densities therefore differ by
-`(n - 1)(n - 2) a |x| ^ (1 - n) + o(|x| ^ (1 - n))`, and the normalized fluxes by
-`(n - 2) a / 2 + o(1)`. For `w = u ^ p` one has `a = p c`, and `p = 4 / (n - 2)` gives `2 c`.
+The computation is carried out for a general factor $`w`. By the product rule
+({name}`TauCeti.coordinateFluxIntegrand_mul`), the flux density of $`w g_{ij}` is $`w` times that of
+$`g` plus $`\sum_j \left(\sum_i (\partial_i w \, g_{ij} - \partial_j w \, g_{ii})\right) x_j / |x|`.
+As $`g_{ij} \to \delta_{ij}`, the second term is the radial derivative $`(1 - n) \partial_r w` up to
+$`o(|x|^{1 - n})`. If $`w - 1 = O(|x|^{2 - n})` and
+$`\nabla w = a \nabla(|x|^{2 - n}) + o(|x|^{1 - n})`, the flux densities therefore differ by
+$`(n - 1)(n - 2) a |x|^{1 - n} + o(|x|^{1 - n})`, and the normalized fluxes by
+$`(n - 2) a / 2 + o(1)`. For $`w = u^p` one has $`a = p c`, and $`p = 4 / (n - 2)` gives $`2 c`.
 
-All asymptotic hypotheses are stated along `Bornology.cobounded`, that is as `|x| → ∞`. On the
-coefficients `g_ij` they ask that `g_ij → δ_ij` and `∂g_ij = o(|x|⁻¹)`, which holds on an
-asymptotically Euclidean end of any positive order
-(`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_pullbackMetricCoeff` and
-`TauCeti.IsAsymptoticallyEuclideanEnd.isLittleO_fderiv_pullbackMetricCoeff`).
+All asymptotic hypotheses are stated along {name}`Bornology.cobounded`, that is as
+$`|x| \to \infty`. On the coefficients $`g_{ij}` they ask that $`g_{ij} \to \delta_{ij}` and
+$`\partial g_{ij} = o(|x|^{-1})`, which holds on an asymptotically Euclidean end of any positive
+order ({name}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_pullbackMetricCoeff` and
+{name}`TauCeti.IsAsymptoticallyEuclideanEnd.isLittleO_fderiv_pullbackMetricCoeff`).
 
 ## Main results
 
-* `TauCeti.isLittleO_coordinateFluxIntegrand_mul_sub`: the flux densities of `w g_ij` and `g_ij`
-  differ by `(n - 1)(n - 2) a |x| ^ (1 - n) + o(|x| ^ (1 - n))`.
-* `TauCeti.tendsto_normalizedCoordinateFlux_mul_sub`: their normalized fluxes differ by
-  `(n - 2) a / 2 + o(1)`.
-* `TauCeti.tendsto_normalizedCoordinateFlux_rpow_mul_sub`: for the factor `u ^ p`, the normalized
-  fluxes differ by `(n - 2) p c / 2 + o(1)`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_rpow_mul_sub` and
-  `TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_rpow_mul`: on an
-  asymptotically Euclidean end of positive order, the conformal factor `u ^ (4 / (n - 2))` changes
-  the normalized flux by `2 c + o(1)`, and a mass `m` into the mass `m + 2 c`.
+* {forward}`TauCeti.isLittleO_coordinateFluxIntegrand_mul_sub`: the flux densities of $`w g_{ij}`
+  and $`g_{ij}` differ by $`(n - 1)(n - 2) a |x|^{1 - n} + o(|x|^{1 - n})`.
+* {forward}`TauCeti.tendsto_normalizedCoordinateFlux_mul_sub`: their normalized fluxes differ by
+  $`(n - 2) a / 2 + o(1)`.
+* {forward}`TauCeti.tendsto_normalizedCoordinateFlux_rpow_mul_sub`: for the factor $`u^p`, the
+  normalized fluxes differ by $`(n - 2) p c / 2 + o(1)`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_rpow_mul_sub` and
+  {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_rpow_mul`: on an
+  asymptotically Euclidean end of positive order, the conformal factor $`u^{4 / (n - 2)}` changes
+  the normalized flux by $`2 c + o(1)`, and a mass $`m` into the mass $`m + 2 c`.
 
 ## References
 
 * S. Cecchini, R. Zeidler, *The positive mass theorem and distance estimates in the spin
   setting*, arXiv:2108.11972, equation (2.1) and Example 2.2.
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
-* R. Schoen, S.-T. Yau, *Positive scalar curvature and minimal hypersurface singularities*,
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
+* R. Schoen, S.-T. Yau, _Positive scalar curvature and minimal hypersurface singularities_,
   arXiv:1704.05490, §5.
 -/
 
@@ -80,8 +84,8 @@ variable {n : ℕ}
 
 /-! ### Asymptotic estimates -/
 
-/-- A function whose derivative is `a ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))` has derivative
-`O(|x| ^ (1 - n))`. -/
+/-- A function whose derivative is $`a \nabla(|x|^{2 - n}) + o(|x|^{1 - n})` has derivative
+$`O(|x|^{1 - n})`. -/
 private theorem isBigO_fderiv_of_isLittleO {w : EuclideanSpace ℝ (Fin n) → ℝ} {a : ℝ}
     (hw : (fun x ↦ fderiv ℝ w x - a • fderiv ℝ (fun y ↦ ‖y‖ ^ (2 - n : ℝ)) x) =o[cobounded _]
       fun x ↦ ‖x‖ ^ (1 - n : ℝ)) :
@@ -89,8 +93,8 @@ private theorem isBigO_fderiv_of_isLittleO {w : EuclideanSpace ℝ (Fin n) → �
   (hw.isBigO.add (((isBigO_fderiv_norm_rpow_cobounded (2 - n : ℝ)).congr_right fun x ↦ by
     ring_nf).const_smul_left a)).congr_left fun x ↦ by simp
 
-/-- The flux density of the conformally changed coefficients `w g_ij`, minus that of `g` and the
-leading term `(n - 1)(n - 2) a |x| ^ (1 - n)`, split into three error terms. -/
+/-- The flux density of the conformally changed coefficients $`w g_{ij}`, minus that of {lean}`g`
+and the leading term $`(n - 1)(n - 2) a |x|^{1 - n}`, split into three error terms. -/
 private theorem coordinateFluxIntegrand_mul_sub_eq {w : EuclideanSpace ℝ (Fin n) → ℝ}
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)} (a : ℝ)
     (hw : DifferentiableAt ℝ w x) (hg : ∀ i j, DifferentiableAt ℝ (fun y ↦ g y i j) x)
@@ -134,10 +138,11 @@ private theorem coordinateFluxIntegrand_mul_sub_eq {w : EuclideanSpace ℝ (Fin 
 
 /-! ### The flux under a conformal change -/
 
-/-- **The flux density under a conformal change.** Let `g` be coefficients with `g_ij → δ_ij` and
-`∂g_ij = o(|x|⁻¹)` at infinity, and let `w` be a factor with `w - 1 = O(|x| ^ (2 - n))` and
-`∇w = a ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))`. Then the flux densities of `w g_ij` and of `g_ij`
-differ by `(n - 1)(n - 2) a |x| ^ (1 - n) + o(|x| ^ (1 - n))`. -/
+/-- *The flux density under a conformal change.* Let {lean}`g` be coefficients with
+$`g_{ij} \to \delta_{ij}` and $`\partial g_{ij} = o(|x|^{-1})` at infinity, and let {lean}`w` be a
+factor with $`w - 1 = O(|x|^{2 - n})` and $`\nabla w = a \nabla(|x|^{2 - n}) + o(|x|^{1 - n})`. Then
+the flux densities of $`w g_{ij}` and of $`g_{ij}` differ by
+$`(n - 1)(n - 2) a |x|^{1 - n} + o(|x|^{1 - n})`. -/
 theorem isLittleO_coordinateFluxIntegrand_mul_sub {w : EuclideanSpace ℝ (Fin n) → ℝ}
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {a : ℝ}
     (hgd : ∀ᶠ x in cobounded _, ∀ i j, DifferentiableAt ℝ (fun y ↦ g y i j) x)
@@ -182,9 +187,9 @@ theorem isLittleO_coordinateFluxIntegrand_mul_sub {w : EuclideanSpace ℝ (Fin n
   filter_upwards [hgd, hwd, hx0] with x hg hw hx
   exact (coordinateFluxIntegrand_mul_sub_eq a hw hg (norm_pos_iff.1 hx)).symm
 
-/-- At a radius `r > 0` where the flux densities are integrable on the sphere, the normalized
-fluxes of `w g_ij` and of `g_ij` differ by `(n - 2) a / 2` plus the normalized sphere integral of
-the error term of `TauCeti.isLittleO_coordinateFluxIntegrand_mul_sub`. -/
+/-- At a radius $`r > 0` where the flux densities are integrable on the sphere, the normalized
+fluxes of $`w g_{ij}` and of $`g_{ij}` differ by $`(n - 2) a / 2` plus the normalized sphere
+integral of the error term of {name}`TauCeti.isLittleO_coordinateFluxIntegrand_mul_sub`. -/
 private theorem normalizedCoordinateFlux_mul_sub_eq (hn : 2 ≤ n) {w : EuclideanSpace ℝ (Fin n) → ℝ}
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} (a : ℝ) {r : ℝ} (hr : 0 < r)
     (hig : IntegrableOn (coordinateFluxIntegrand g) (sphere 0 r) μHE[n - 1])
@@ -236,10 +241,11 @@ private theorem normalizedCoordinateFlux_mul_sub_eq (hn : 2 ≤ n) {w : Euclidea
   field_simp
   ring
 
-/-- **The flux under a conformal change.** For `n ≥ 2`, let `g` be coefficients with
-`g_ij → δ_ij` and `∂g_ij = o(|x|⁻¹)` at infinity, and let `w` be a factor with
-`w - 1 = O(|x| ^ (2 - n))` and `∇w = a ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))`. Then the normalized
-fluxes of `w g_ij` and of `g_ij` at radius `r` differ by `(n - 2) a / 2 + o(1)` as `r → ∞`. -/
+/-- *The flux under a conformal change.* For $`n \ge 2`, let {lean}`g` be coefficients with
+$`g_{ij} \to \delta_{ij}` and $`\partial g_{ij} = o(|x|^{-1})` at infinity, and let {lean}`w` be a
+factor with $`w - 1 = O(|x|^{2 - n})` and $`\nabla w = a \nabla(|x|^{2 - n}) + o(|x|^{1 - n})`. Then
+the normalized fluxes of $`w g_{ij}` and of $`g_{ij}` at radius $`r` differ by
+$`(n - 2) a / 2 + o(1)` as $`r \to \infty`. -/
 theorem tendsto_normalizedCoordinateFlux_mul_sub (hn : 2 ≤ n) {w : EuclideanSpace ℝ (Fin n) → ℝ}
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {a : ℝ}
     (hgd : ∀ᶠ x in cobounded _, ∀ i j, DifferentiableAt ℝ (fun y ↦ g y i j) x)
@@ -280,11 +286,11 @@ theorem tendsto_normalizedCoordinateFlux_mul_sub (hn : 2 ≤ n) {w : EuclideanSp
     eventually_gt_atTop 0] with r hig hiF hr
   exact (normalizedCoordinateFlux_mul_sub_eq hn a hr hig hiF).symm
 
-/-- **The flux under the conformal factor `u ^ p`.** For `n ≥ 3`, let `g` be coefficients with
-`g_ij → δ_ij` and `∂g_ij = o(|x|⁻¹)` at infinity, and let `u` be a function with
-`u - 1 = O(|x| ^ (2 - n))` and `∇u = c ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))`, as for
-`u = 1 + c |x| ^ (2 - n) + o(|x| ^ (2 - n))` with differentiated remainder. Then the normalized
-fluxes of `u ^ p g_ij` and of `g_ij` at radius `r` differ by `(n - 2) p c / 2 + o(1)`. -/
+/-- *The flux under the conformal factor $`u^p`.* For $`n \ge 3`, let {lean}`g` be coefficients with
+$`g_{ij} \to \delta_{ij}` and $`\partial g_{ij} = o(|x|^{-1})` at infinity, and let {lean}`u` be a
+function with $`u - 1 = O(|x|^{2 - n})` and $`\nabla u = c \nabla(|x|^{2 - n}) + o(|x|^{1 - n})`, as
+for $`u = 1 + c |x|^{2 - n} + o(|x|^{2 - n})` with differentiated remainder. Then the normalized
+fluxes of $`u^p g_{ij}` and of $`g_{ij}` at radius $`r` differ by $`(n - 2) p c / 2 + o(1)`. -/
 theorem tendsto_normalizedCoordinateFlux_rpow_mul_sub (hn : 3 ≤ n) (p : ℝ)
     {u : EuclideanSpace ℝ (Fin n) → ℝ} {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {c : ℝ}
     (hgd : ∀ᶠ x in cobounded _, ∀ i j, DifferentiableAt ℝ (fun y ↦ g y i j) x)
@@ -327,12 +333,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {t R : ℝ} {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- **The flux of an end under a conformal change.** Let `φ` be an asymptotically Euclidean end of
-order `t > 0` in dimension `n ≥ 3`, with metric coefficients `g_ij`, and let `u` be a function
-with `u - 1 = O(|x| ^ (2 - n))` and `∇u = c ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))` at infinity, as
-for `u = 1 + c |x| ^ (2 - n) + o(|x| ^ (2 - n))` with differentiated remainder. Then the
-normalized fluxes of the coefficients `u ^ (4 / (n - 2)) g_ij` of the conformal metric
-`u ^ (4 / (n - 2)) g` and of `g_ij` at radius `r` differ by `2 c + o(1)` as `r → ∞`. -/
+/-- *The flux of an end under a conformal change.* Let {lean}`φ` be an asymptotically Euclidean end
+of order $`t > 0` in dimension $`n \ge 3`, with metric coefficients $`g_{ij}`, and let {lean}`u` be
+a function with $`u - 1 = O(|x|^{2 - n})` and $`\nabla u = c \nabla(|x|^{2 - n}) + o(|x|^{1 - n})`
+at infinity, as for $`u = 1 + c |x|^{2 - n} + o(|x|^{2 - n})` with differentiated remainder. Then
+the normalized fluxes of the coefficients $`u^{4 / (n - 2)} g_{ij}` of the conformal metric
+$`u^{4 / (n - 2)} g` and of $`g_{ij}` at radius $`r` differ by $`2 c + o(1)` as $`r \to \infty`. -/
 theorem tendsto_normalizedCoordinateFlux_rpow_mul_sub (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (ht : 0 < t) (hn : 3 ≤ n) {u : EuclideanSpace ℝ (Fin n) → ℝ} {c : ℝ}
     (hud : ∀ᶠ x in cobounded _, DifferentiableAt ℝ u x)
@@ -351,11 +357,11 @@ theorem tendsto_normalizedCoordinateFlux_rpow_mul_sub (h : IsAsymptoticallyEucli
   field_simp
   ring
 
-/-- **The mass of an end under a conformal change.** If the asymptotically Euclidean end `φ` of
-order `t > 0` in dimension `n ≥ 3` has mass `m`, and `u` is a function with
-`u - 1 = O(|x| ^ (2 - n))` and `∇u = c ∇(|x| ^ (2 - n)) + o(|x| ^ (1 - n))` at infinity, then the
-coefficients `u ^ (4 / (n - 2)) g_ij` of the conformal metric `u ^ (4 / (n - 2)) g` have
-mass `m + 2 c`. -/
+/-- *The mass of an end under a conformal change.* If the asymptotically Euclidean end {lean}`φ` of
+order $`t > 0` in dimension $`n \ge 3` has mass {lean}`m`, and {lean}`u` is a function with
+$`u - 1 = O(|x|^{2 - n})` and $`\nabla u = c \nabla(|x|^{2 - n}) + o(|x|^{1 - n})` at infinity, then
+the coefficients $`u^{4 / (n - 2)} g_{ij}` of the conformal metric $`u^{4 / (n - 2)} g` have mass
+$`m + 2 c`. -/
 theorem tendsto_normalizedCoordinateFlux_rpow_mul (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (ht : 0 < t) (hn : 3 ≤ n) {u : EuclideanSpace ℝ (Fin n) → ℝ} {c m : ℝ}
     (hm : Tendsto (normalizedCoordinateFlux (pullbackMetricCoeff I φ)) atTop (𝓝 m))

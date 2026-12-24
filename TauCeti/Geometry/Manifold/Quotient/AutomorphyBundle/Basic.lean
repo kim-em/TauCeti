@@ -10,6 +10,8 @@ public import TauCeti.Topology.Covering.AutomorphyBundle
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.LocalInverse
 
+set_option doc.verso true
+
 /-!
 # Smooth transitions and sections of automorphy bundles
 
@@ -36,8 +38,8 @@ variable {EE : Type*} [NormedAddCommGroup EE] [NormedSpace 𝕜 EE] {HE : Type*}
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [ChartedSpace HE E] [ChartedSpace HB X] {n : ℕ∞ω}
 
-/-- The transitions of a continuous automorphy factor are `C^n` when the factor and the
-local diffeomorphism defining the cover are `C^n`. -/
+/-- The transitions of a continuous automorphy factor are $`C^n` when the factor and the
+local diffeomorphism defining the cover are $`C^n`. -/
 theorem isContMDiff_automorphyCore {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (J : AutomorphyFactor G E (F →L[𝕜] F)ˣ) (hJ : ∀ g, Continuous fun y ↦ (J g y).val)
     (hp_diff : IsLocalDiffeomorph IE IB n p)
@@ -58,8 +60,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (J : AutomorphyFactor G E (F →L[𝕜] F)ˣ) (hJ : ∀ g, Continuous fun y ↦ (J g y).val)
   {m : ℕ∞ω} [hcore : (hp.automorphyCore J hJ).IsContMDiff IB m]
 
-/-- If `p` is a `C^n` local diffeomorphism at `y` and `m ≤ n`, a section of the automorphy bundle
-is `C^m` at `p y` exactly when the corresponding equivariant function is `C^m` at `y`. -/
+/-- If {lean}`p` is a $`C^n` local diffeomorphism at {lean}`y` and $`m \le n`, a section of the
+automorphy bundle is $`C^m` at {lean}`p y` exactly when the corresponding equivariant function is
+$`C^m` at {lean}`y`. -/
 theorem contMDiffAt_section_automorphyCore_iff {y : E}
     (hpd : IsLocalDiffeomorphAt IE IB n p y) (hm : m ≤ n)
     {σ : ∀ x, (hp.automorphyCore J hJ).Fiber x} :
@@ -71,8 +74,8 @@ theorem contMDiffAt_section_automorphyCore_iff {y : E}
     ← hpd.contMDiffAt_comp_iff hm]
   exact (hp.eventuallyEq_localTriv_automorphySectionEquiv J hJ σ y).contMDiffAt_iff
 
-/-- If `p` is a `C^n` local diffeomorphism and `m ≤ n`, a section of the automorphy bundle is
-`C^m` exactly when the corresponding equivariant function is `C^m`. -/
+/-- If {lean}`p` is a $`C^n` local diffeomorphism and $`m \le n`, a section of the automorphy bundle
+is $`C^m` exactly when the corresponding equivariant function is $`C^m`. -/
 theorem contMDiff_section_automorphyCore_iff (hpd : IsLocalDiffeomorph IE IB n p)
     (hm : m ≤ n)
     {σ : ∀ x, (hp.automorphyCore J hJ).Fiber x} :

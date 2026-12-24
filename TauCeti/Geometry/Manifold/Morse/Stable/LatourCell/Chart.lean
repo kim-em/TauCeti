@@ -13,80 +13,93 @@ import TauCeti.Geometry.Manifold.Instances.Sigma
 import TauCeti.Geometry.Manifold.ModelTransport.Finrank
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Collar
 import TauCeti.Topology.OpenPartialHomeomorph.TwoArcs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts on the boundaries of the Latour cells
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, and record broken half-trajectories on countably many
-levels `c i` that avoid the critical values and are dense between any two of them. The Latour cell
-`Ū(x)` of a critical point `x` (`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`), the
-compactified unstable manifold, has the boundary `∂Ū(x)` of the half-trajectories that break
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`), the union of the faces, the images of
-the composition maps `κ : L(x, z) × Ū(z) → Ū(x)`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`). Representing cell chain systems of the
-Latour cells (`IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units`) ask for
-`∂Ū(x)` to be a topological manifold of dimension `ind x - 1` and to be collared in `Ū(x)`. This
-file supplies the charts in index at most two, as
-`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Interior` and
-`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Corner` do for the trajectory spaces in index
-difference at most three.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, and record broken half-trajectories on countably many
+levels $`c(i)` that avoid the critical values and are dense between any two of them. The Latour cell
+$`\bar{U}(x)` of a critical point $`x` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`),
+the compactified unstable manifold, has the boundary $`\partial \bar{U}(x)` of the half-trajectories
+that break ({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`), the union of the
+faces, the images of the composition maps $`\kappa : L(x, z) \times \bar{U}(z) \to \bar{U}(x)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`). Representing cell chain systems of
+the Latour cells
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_cellChainSystem_isRepresenting_of_subsingleton_units`)
+ask for $`\partial \bar{U}(x)` to be a topological manifold of dimension
+$`\operatorname{ind}(x) - 1` and to be collared in $`\bar{U}(x)`. This file supplies the charts in
+index at most two, as {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Interior`
+and {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Corner` do for the
+trajectory spaces in index difference at most three.
 
-**The once-broken half-trajectories.** In every index, the part of the boundary made of the
+*The once-broken half-trajectories.* In every index, the part of the boundary made of the
 half-trajectories broken exactly once
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellFaceInterior`) is open in the boundary
-(`IsMorseSmale.isOpen_morseLatourCellFaceInterior`), and it is the disjoint
-union over the critical points `z` of the products of the unbroken trajectories from `x` to `z`
-with the unbroken half-trajectories leaving `z`
-(`IsMorseSmale.exists_homeomorph_sigma_morseLatourCellFaceInterior`), since the interior of a face
-misses every other face. These form manifolds of dimensions `ind x - ind z - 1` and `ind z`, so the
-once-broken half-trajectories form a manifold of dimension `ind x - 1`
-(`IsMorseSmale.nonempty_chartedSpace_morseLatourCellFaceInterior`).
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellFaceInterior`) is open in the boundary
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpen_morseLatourCellFaceInterior)}`IsMorseSmale.isOpen_morseLatourCellFaceInterior`),
+and it is the disjoint union over the critical points $`z` of the products of the unbroken
+trajectories from $`x` to $`z` with the unbroken half-trajectories leaving $`z`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_sigma_morseLatourCellFaceInterior)}`IsMorseSmale.exists_homeomorph_sigma_morseLatourCellFaceInterior`),
+since the interior of a face misses every other face. These form manifolds of dimensions
+$`\operatorname{ind}(x) - \operatorname{ind}(z) - 1` and $`\operatorname{ind}(z)`, so the
+once-broken half-trajectories form a manifold of dimension $`\operatorname{ind}(x) - 1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseLatourCellFaceInterior)}`IsMorseSmale.nonempty_chartedSpace_morseLatourCellFaceInterior`).
 
-**The corners in index two.** Let `ind x = 2`. A half-trajectory of `∂Ū(x)` broken more than once
-is `w = a ⋆ (r ⋆ t)`, for a rigid trajectory `a` from `x` to a critical point `z₁` of index `1`,
-a rigid trajectory `r` from `z₁` to a critical point `z₂` of index `0`, and the constant
-half-trajectory `t` at `z₂`
-(`IsMorseSmale.exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two`). So `w` lies on two
-faces, and on no other
-(`IsMorseSmale.eq_or_eq_of_morseLatourCellComp_eq`): on the face `L(x, z₁) × Ū(z₁)` of `z₁`, as
-the pair of the rigid `a` and the boundary point `r ⋆ t` of the index-one cell `Ū(z₁)`, and on the
-face `L(x, z₂) × Ū(z₂)` of `z₂`, as the pair of the boundary point `a ⋆ r` of the one-dimensional
-`L(x, z₂)` and the point `t` of the cell `Ū(z₂) = {t}`. The collar of the boundary of the index-one
-Latour cell `Ū(z₁)`
-(`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`) and the collar of
-the boundary of the index-two trajectory space `L(x, z₂)`
-(`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`) give an arc in each face, starting
-at `w` (`TauCeti.exists_arc_of_isCollared`). Away from `w` the two arcs are broken exactly once, at
-`z₁` and at `z₂`, so they meet only at `w`, and together they contain a neighbourhood of `w` in the
-boundary. Running along one arc backwards and then along the other is a chart at `w`
-(`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`).
+*The corners in index two.* Let $`\operatorname{ind}(x) = 2`. A half-trajectory of
+$`\partial \bar{U}(x)` broken more than once is $`w = a \star (r \star t)`, for a rigid trajectory
+$`a` from $`x` to a critical point $`z_1` of index $`1`, a rigid trajectory $`r` from $`z_1` to a
+critical point $`z_2` of index $`0`, and the constant half-trajectory $`t` at $`z_2`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two)}`IsMorseSmale.exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two`).
+So $`w` lies on two faces, and on no other
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_or_eq_of_morseLatourCellComp_eq)}`IsMorseSmale.eq_or_eq_of_morseLatourCellComp_eq`):
+on the face $`L(x, z_1) \times \bar{U}(z_1)` of $`z_1`, as the pair of the rigid $`a` and the
+boundary point $`r \star t` of the index-one cell $`\bar{U}(z_1)`, and on the face
+$`L(x, z_2) \times \bar{U}(z_2)` of $`z_2`, as the pair of the boundary point $`a \star r` of the
+one-dimensional $`L(x, z_2)` and the point $`t` of the cell $`\bar{U}(z_2) = \{t\}`. The collar of
+the boundary of the index-one Latour cell $`\bar{U}(z_1)`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`)
+and the collar of the boundary of the index-two trajectory space $`L(x, z_2)`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`)
+give an arc in each face, starting at $`w` ({name}`TauCeti.exists_arc_of_isCollared`). Away from
+$`w` the two arcs are broken exactly once, at $`z_1` and at $`z_2`, so they meet only at $`w`, and
+together they contain a neighbourhood of $`w` in the boundary. Running along one arc backwards and
+then along the other is a chart at $`w`
+({name}`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`).
 
-So for `ind x ≤ 2` the boundary `∂Ū(x)` is a topological manifold of dimension `ind x - 1`
-(`IsMorseSmale.nonempty_chartedSpace_morseLatourCellBoundary`): empty in index `0`, a finite set of
-points in index `1`, and a one-dimensional manifold in index `2`, also at its corners. For a Morse
-function all of whose critical points have index at most two, as on a surface, these are the
-dimensions that the existence of representing twisting and cell chain systems asks for; the
-collars of the boundaries are the other input
-(`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two`, in
-`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.IndexTwo`).
+So for $`\operatorname{ind}(x) \le 2` the boundary $`\partial \bar{U}(x)` is a topological manifold
+of dimension $`\operatorname{ind}(x) - 1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseLatourCellBoundary)}`IsMorseSmale.nonempty_chartedSpace_morseLatourCellBoundary`):
+empty in index $`0`, a finite set of points in index $`1`, and a one-dimensional manifold in index
+$`2`, also at its corners. For a Morse function all of whose critical points have index at most two,
+as on a surface, these are the dimensions that the existence of representing twisting and cell chain
+systems asks for; the collars of the boundaries are the other input
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.IndexTwo")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.IndexTwo`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `isOpen_morseLatourCellFaceInterior`: the once-broken half-trajectories are open in the boundary.
-* `exists_homeomorph_sigma_morseLatourCellFaceInterior`: they form the disjoint union of the
-  products of the spaces of their unbroken components.
-* `nonempty_chartedSpace_morseLatourCellFaceInterior`: they form a manifold of dimension
-  `ind x - 1`.
-* `exists_morseLatourCellComp_eq_of_notMem_morseLatourCellFaceInterior`: a half-trajectory broken
-  more than once is an unbroken trajectory followed by a broken half-trajectory.
-* `exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two`: in index two, such a corner is
-  `a ⋆ (r ⋆ t)` for rigid trajectories `a`, `r` and a constant half-trajectory `t`.
-* `eq_or_eq_of_morseLatourCellComp_eq`: a corner lies only on the faces of its two breaks.
-* `nonempty_chartedSpace_morseLatourCellBoundary`: in index at most two, the boundary of a Latour
-  cell is a topological manifold of dimension `ind x - 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpen_morseLatourCellFaceInterior)}`isOpen_morseLatourCellFaceInterior`:
+  the once-broken half-trajectories are open in the boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_sigma_morseLatourCellFaceInterior)}`exists_homeomorph_sigma_morseLatourCellFaceInterior`:
+  they form the disjoint union of the products of the spaces of their unbroken components.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseLatourCellFaceInterior)}`nonempty_chartedSpace_morseLatourCellFaceInterior`:
+  they form a manifold of dimension $`\operatorname{ind}(x) - 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_morseLatourCellComp_eq_of_notMem_morseLatourCellFaceInterior)}`exists_morseLatourCellComp_eq_of_notMem_morseLatourCellFaceInterior`:
+  a half-trajectory broken more than once is an unbroken trajectory followed by a broken
+  half-trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two)}`exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two`:
+  in index two, such a corner is $`a \star (r \star t)` for rigid trajectories $`a`, $`r` and a
+  constant half-trajectory $`t`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_or_eq_of_morseLatourCellComp_eq)}`eq_or_eq_of_morseLatourCellComp_eq`:
+  a corner lies only on the faces of its two breaks.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseLatourCellBoundary)}`nonempty_chartedSpace_morseLatourCellBoundary`:
+  in index at most two, the boundary of a Latour cell is a topological manifold of dimension
+  $`\operatorname{ind}(x) - 1`.
 
 ## References
 
@@ -94,8 +107,8 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7 (the Latour cells
   are manifolds with corners, and their fundamental chains).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Appendix A.
 -/
 
@@ -124,8 +137,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include h hf hc hdense in
 /-- Concatenation at the critical point of the summand is an open embedding of the disjoint union
-over `z` of the products of the unbroken trajectories from `x` to `z` and the unbroken
-half-trajectories leaving `z` into the boundary of `Ū(x)`, with range the once-broken
+over $`z` of the products of the unbroken trajectories from {lean}`x` to $`z` and the unbroken
+half-trajectories leaving $`z` into the boundary of $`\bar{U}(x)`, with range the once-broken
 half-trajectories. -/
 private theorem exists_isOpenEmbedding_sigma_compl_prod_compl [Countable ι]
     (x : criticalPoints 𝓘(ℝ, E) f) :
@@ -159,21 +172,21 @@ private theorem exists_isOpenEmbedding_sigma_compl_prod_compl [Countable ι]
       exact ⟨⟨z, ⟨a, ha⟩, ⟨b, hb⟩⟩, Subtype.ext hab⟩
 
 include h hf hc hdense in
-/-- **The once-broken half-trajectories are open in the boundary.** The concatenations at some
-critical point `z` of an unbroken trajectory and an unbroken half-trajectory form an open subset of
-the boundary of the Latour cell `Ū(x)`: they are the union of the interiors of the faces, each of
-which is open. -/
+/-- *The once-broken half-trajectories are open in the boundary.* The concatenations at some
+critical point $`z` of an unbroken trajectory and an unbroken half-trajectory form an open subset of
+the boundary of the Latour cell $`\bar{U}(x)`: they are the union of the interiors of the faces,
+each of which is open. -/
 theorem isOpen_morseLatourCellFaceInterior [Countable ι] (x : criticalPoints 𝓘(ℝ, E) f) :
     IsOpen (hX.morseLatourCellFaceInterior hc x) := by
   obtain ⟨F, hF, hrange, -⟩ := h.exists_isOpenEmbedding_sigma_compl_prod_compl hf hc hdense x
   exact hrange ▸ hF.isOpen_range
 
 include h hf hc hdense in
-/-- **The once-broken half-trajectories form a disjoint union of products.** The concatenations at
-some critical point `z` of an unbroken trajectory and an unbroken half-trajectory, a subspace of
-the boundary of the Latour cell `Ū(x)`, are homeomorphic to the disjoint union over `z` of the
-products of the unbroken trajectories from `x` to `z` and the unbroken half-trajectories leaving
-`z`, through concatenation at `z`. -/
+/-- *The once-broken half-trajectories form a disjoint union of products.* The concatenations at
+some critical point $`z` of an unbroken trajectory and an unbroken half-trajectory, a subspace of
+the boundary of the Latour cell $`\bar{U}(x)`, are homeomorphic to the disjoint union over $`z` of
+the products of the unbroken trajectories from {lean}`x` to $`z` and the unbroken half-trajectories
+leaving $`z`, through concatenation at $`z`. -/
 theorem exists_homeomorph_sigma_morseLatourCellFaceInterior [Countable ι]
     (x : criticalPoints 𝓘(ℝ, E) f) :
     ∃ Φ : (Σ z : criticalPoints 𝓘(ℝ, E) f, ↥(hX.morseBrokenTrajectorySpaceBoundary c x z)ᶜ ×
@@ -186,8 +199,9 @@ theorem exists_homeomorph_sigma_morseLatourCellFaceInterior [Countable ι]
 /-! ### Charts on the once-broken half-trajectories -/
 
 include h hf hc hdense in
-/-- The product of the unbroken trajectories from `x` to `z` and the unbroken half-trajectories
-leaving `z` is a manifold of dimension `ind x - 1`. When it is empty every dimension serves. -/
+/-- The product of the unbroken trajectories from {lean}`x` to {lean}`z` and the unbroken
+half-trajectories leaving {lean}`z` is a manifold of dimension $`\operatorname{ind}(x) - 1`. When it
+is empty every dimension serves. -/
 private theorem nonempty_chartedSpace_compl_prod_compl [Countable ι]
     {x z : criticalPoints 𝓘(ℝ, E) f} {d : ℕ}
     (hd : 0 < manifoldMorseIndex 𝓘(ℝ, E) f x → d + 1 = manifoldMorseIndex 𝓘(ℝ, E) f x) :
@@ -214,12 +228,15 @@ private theorem nonempty_chartedSpace_compl_prod_compl [Countable ι]
     (by simp only [finrank_euclideanSpace_fin]; omega)⟩
 
 include h hf hc hdense in
-/-- **The once-broken half-trajectories form a manifold of dimension `ind x - 1`.** For countably
-many levels, dense between the critical values and none of which is a critical value, the
-concatenations at some critical point `z` of an unbroken trajectory and an unbroken
-half-trajectory, a subspace of the boundary of the Latour cell `Ū(x)`, form a topological manifold
-modelled on `ℝᵈ`, `d + 1 = ind x`. It is the disjoint union over `z` of products of manifolds of
-dimensions `ind x - ind z - 1` and `ind z`. When `ind x = 0` it is empty, and every `d` serves. -/
+/-- *The once-broken half-trajectories form a manifold of dimension $`\operatorname{ind}(x) - 1`.*
+For countably many levels, dense between the critical values and none of which is a critical value,
+the concatenations at some critical point $`z` of an unbroken trajectory and an unbroken
+half-trajectory, a subspace of the boundary of the Latour cell $`\bar{U}(x)`, form a topological
+manifold modelled on $`\mathbb{R}^d`, $`d + 1 = \operatorname{ind}(x)`. It is the disjoint union
+over $`z` of products of manifolds of dimensions
+$`\operatorname{ind}(x) - \operatorname{ind}(z) - 1` and $`\operatorname{ind}(z)`. When
+$`\operatorname{ind}(x) = 0` it is empty, and every {lean}`d` serves.
+-/
 theorem nonempty_chartedSpace_morseLatourCellFaceInterior [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f} {d : ℕ}
     (hd : 0 < manifoldMorseIndex 𝓘(ℝ, E) f x → d + 1 = manifoldMorseIndex 𝓘(ℝ, E) f x) :
@@ -235,11 +252,11 @@ theorem nonempty_chartedSpace_morseLatourCellFaceInterior [Countable ι]
 /-! ### The corners in index two -/
 
 include h hf hc in
-/-- **A half-trajectory broken more than once breaks first at `z` and again after `z`.** A boundary
-point of the Latour cell `Ū(x)` that is not the concatenation of an unbroken trajectory and an
-unbroken half-trajectory is the concatenation `a ⋆ b` at a critical point `z` of an unbroken
-trajectory `a` from `x` to `z` and a broken half-trajectory `b` leaving `z`, so that
-`0 < ind z < ind x`. -/
+/-- *A half-trajectory broken more than once breaks first at $`z` and again after $`z`.* A boundary
+point of the Latour cell $`\bar{U}(x)` that is not the concatenation of an unbroken trajectory and
+an unbroken half-trajectory is the concatenation $`a \star b` at a critical point $`z` of an
+unbroken trajectory $`a` from {lean}`x` to $`z` and a broken half-trajectory $`b` leaving $`z`, so
+that $`0 < \operatorname{ind}(z) < \operatorname{ind}(x)`. -/
 theorem exists_morseLatourCellComp_eq_of_notMem_morseLatourCellFaceInterior
     {x : criticalPoints 𝓘(ℝ, E) f} {w : hX.morseLatourCellBoundary c x}
     (hw : w ∉ hX.morseLatourCellFaceInterior hc x) :
@@ -265,10 +282,11 @@ theorem exists_morseLatourCellComp_eq_of_notMem_morseLatourCellFaceInterior
     hb, hab⟩
 
 include h hf hc in
-/-- **In index two, a half-trajectory broken more than once breaks twice.** For `ind x = 2` it is
-`a ⋆ (r ⋆ t)` for rigid trajectories `a` from `x` to a critical point `z₁` of index `1` and `r`
-from `z₁` to a critical point `z₂` of index `0`, and a half-trajectory `t` leaving `z₂`, which is
-constant since `Ū(z₂)` is a point. -/
+/-- *In index two, a half-trajectory broken more than once breaks twice.* For
+$`\operatorname{ind}(x) = 2` it is $`a \star (r \star t)` for rigid trajectories $`a` from {lean}`x`
+to a critical point $`z_1` of index $`1` and $`r` from $`z_1` to a critical point $`z_2` of index
+$`0`, and a half-trajectory $`t` leaving $`z_2`, which is constant since $`\bar{U}(z_2)` is a point.
+-/
 theorem exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two
     {x : criticalPoints 𝓘(ℝ, E) f} (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 2)
     {w : hX.morseLatourCellBoundary c x} (hw : w ∉ hX.morseLatourCellFaceInterior hc x) :
@@ -286,9 +304,9 @@ theorem exists_morseLatourCellComp_eq_of_manifoldMorseIndex_eq_two
   exact ⟨z₁, z₂, a, r, t, by omega, by omega, ha, hr, hab⟩
 
 include h hf hc hdense in
-/-- **A corner lies only on the faces of its two breaks.** A corner `a ⋆ (r ⋆ t)` of the boundary of
-a Latour cell, with `a` and `r` unbroken and `ind z₁ = 1`, lies on the faces of `z₁` and `z₂`
-only. -/
+/-- *A corner lies only on the faces of its two breaks.* A corner $`a \star (r \star t)` of the
+boundary of a Latour cell, with {lean}`a` and {lean}`r` unbroken and $`\operatorname{ind}(z_1) = 1`,
+lies on the faces of {lean}`z₁` and {lean}`z₂` only. -/
 theorem eq_or_eq_of_morseLatourCellComp_eq {x z₁ z₂ z : criticalPoints 𝓘(ℝ, E) f}
     (hz₁ : manifoldMorseIndex 𝓘(ℝ, E) f z₁ = 1)
     {a : hX.morseBrokenTrajectorySpace c x z₁} {r : hX.morseBrokenTrajectorySpace c z₁ z₂}
@@ -320,12 +338,13 @@ theorem eq_or_eq_of_morseLatourCellComp_eq {x z₁ z₂ z : criticalPoints 𝓘(
 /-! ### The arcs at a corner -/
 
 include h hf hc hdense in
-/-- **The arc of a corner in the face of its first break.** Let `ind z = 1`, `a` a rigid
-trajectory from `x` to `z` and `b` a boundary point of the index-one Latour cell `Ū(z)`. Moving the
-second factor of `a ⋆ b` into `Ū(z)` along the collar of its boundary is an arc `α` in `∂Ū(x)`,
-injective on `[0, 1/2]`, made of half-trajectories broken exactly once at positive depth, with open
-image of `(0, 1/2)`, and containing all the points `a ⋆ b'` with `b'` in some neighbourhood of
-`b`. -/
+/-- *The arc of a corner in the face of its first break.* Let $`\operatorname{ind}(z) = 1`,
+{lean}`a` a rigid trajectory from {lean}`x` to {lean}`z` and {lean}`b` a boundary point of the
+index-one Latour cell $`\bar{U}(z)`. Moving the second factor of $`a \star b` into $`\bar{U}(z)`
+along the collar of its boundary is an arc $`\alpha` in $`\partial \bar{U}(x)`, injective on
+$`[0, 1/2]`, made of half-trajectories broken exactly once at positive depth, with open image of
+$`(0, 1/2)`, and containing all the points $`a \star b'` with $`b'` in some neighbourhood of
+{lean}`b`. -/
 private theorem exists_arc_left [Countable ι] {x z : criticalPoints 𝓘(ℝ, E) f}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f z + 1)
     (hz : manifoldMorseIndex 𝓘(ℝ, E) f z = 1)
@@ -365,12 +384,13 @@ private theorem exists_arc_left [Countable ι] {x z : criticalPoints 𝓘(ℝ, E
     exact hαO ⟨v, hv, Subtype.ext hp⟩
 
 include h hf hc hdense in
-/-- **The arc of a corner in the face of its last break.** Let `ind x = ind z + 2` and
-`ind z = 0`, `v` a boundary point of the one-dimensional trajectory space `L(x, z)` and `t` the
-point of `Ū(z)`. Moving the first factor of `v ⋆ t` into `L(x, z)` along the collar of its boundary
-is an arc `β` in `∂Ū(x)`, injective on `[0, 1/2]`, made of half-trajectories broken exactly once at
-positive depth, with open image of `(0, 1/2)`, and containing all the points `v' ⋆ t` with `v'` in
-some neighbourhood of `v`. -/
+/-- *The arc of a corner in the face of its last break.* Let
+$`\operatorname{ind}(x) = \operatorname{ind}(z) + 2` and $`\operatorname{ind}(z) = 0`, {lean}`v` a
+boundary point of the one-dimensional trajectory space $`L(x, z)` and {lean}`t` the point of
+$`\bar{U}(z)`. Moving the first factor of $`v \star t` into $`L(x, z)` along the collar of its
+boundary is an arc $`\beta` in $`\partial \bar{U}(x)`, injective on $`[0, 1/2]`, made of
+half-trajectories broken exactly once at positive depth, with open image of $`(0, 1/2)`, and
+containing all the points $`v' \star t` with $`v'` in some neighbourhood of {lean}`v`. -/
 private theorem exists_arc_right [Countable ι] {x z : criticalPoints 𝓘(ℝ, E) f}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f z + 2)
     (hz : manifoldMorseIndex 𝓘(ℝ, E) f z = 0)
@@ -414,12 +434,13 @@ private theorem exists_arc_right [Countable ι] {x z : criticalPoints 𝓘(ℝ, 
     exact hβO ⟨u, hu, Subtype.ext hp⟩
 
 include h hf hc hdense in
-/-- **Near a corner the boundary lies in the two faces through it.** For a corner
-`w = a ⋆ (r ⋆ t)` of the boundary of a Latour cell, with `ind z₁ = 1` and `ind z₂ = 0`, and
-neighbourhoods `O₁` of `r ⋆ t` in `Ū(z₁)` and `O₂` of `a ⋆ r` in `L(x, z₂)`, the boundary points
-`a ⋆ b'` with `b' ∈ O₁` and `v' ⋆ t` with `v' ∈ O₂` form a neighbourhood of `w` in `∂Ū(x)`: the
-other faces and the parts of these two faces away from `(a, r ⋆ t)` and `(a ⋆ r, t)` form a closed
-set missing `w`. -/
+/-- *Near a corner the boundary lies in the two faces through it.* For a corner
+$`w = a \star (r \star t)` of the boundary of a Latour cell, with $`\operatorname{ind}(z_1) = 1` and
+$`\operatorname{ind}(z_2) = 0`, and neighbourhoods {lean}`O₁` of $`r \star t` in $`\bar{U}(z_1)` and
+{lean}`O₂` of $`a \star r` in $`L(x, z_2)`, the boundary points $`a \star b'` with $`b' \in O_1` and
+$`v' \star t` with $`v' \in O_2` form a neighbourhood of {lean}`w` in $`\partial \bar{U}(x)`: the
+other faces and the parts of these two faces away from $`(a, r \star t)` and $`(a \star r, t)` form
+a closed set missing {lean}`w`. -/
 private theorem mem_nhds_of_corner [Countable ι] {x z₁ z₂ : criticalPoints 𝓘(ℝ, E) f}
     (hxz₁ : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f z₁ + 1)
     (hz₁ : manifoldMorseIndex 𝓘(ℝ, E) f z₁ = 1) (hz₂ : manifoldMorseIndex 𝓘(ℝ, E) f z₂ = 0)
@@ -491,9 +512,9 @@ private theorem mem_nhds_of_corner [Countable ι] {x z₁ z₂ : criticalPoints 
 /-! ### The chart at a corner -/
 
 include h hf hc hdense in
-/-- **The boundary is a one-dimensional manifold at a corner.** In index two, a boundary point of
-the Latour cell `Ū(x)` broken more than once lies in the source of an open partial homeomorphism
-from `∂Ū(x)` to `ℝ`: the arcs of the two faces through it form a chart. -/
+/-- *The boundary is a one-dimensional manifold at a corner.* In index two, a boundary point of the
+Latour cell $`\bar{U}(x)` broken more than once lies in the source of an open partial homeomorphism
+from $`\partial \bar{U}(x)` to $`\mathbb{R}`: the arcs of the two faces through it form a chart. -/
 private theorem exists_openPartialHomeomorph_real_mem_source [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f} (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 2)
     {w : hX.morseLatourCellBoundary c x} (hw : w ∉ hX.morseLatourCellFaceInterior hc x) :
@@ -526,12 +547,13 @@ private theorem exists_openPartialHomeomorph_real_mem_source [Countable ι]
 /-! ### The boundary is a manifold -/
 
 include h hf hc hdense in
-/-- **In index at most two, the boundary of a Latour cell is a manifold of dimension `ind x - 1`.**
-For countably many levels, dense between the critical values and none of which is a critical
-value, if `ind x ≤ 2` then the boundary `∂Ū(x)` of the Latour cell of `x` is a topological manifold
-modelled on `ℝᵈ`, `d + 1 = ind x`. In index one it is a finite set of points; in index two it is a
-one-dimensional manifold, also at the half-trajectories broken twice, where two faces meet. When
-`ind x = 0` it is empty, and every `d` serves. -/
+/-- *In index at most two, the boundary of a Latour cell is a manifold of dimension
+$`\operatorname{ind}(x) - 1`.* For countably many levels, dense between the critical values and none
+of which is a critical value, if $`\operatorname{ind}(x) \le 2` then the boundary
+$`\partial \bar{U}(x)` of the Latour cell of {lean}`x` is a topological manifold modelled on
+$`\mathbb{R}^d`, $`d + 1 = \operatorname{ind}(x)`. In index one it is a finite set of points; in
+index two it is a one-dimensional manifold, also at the half-trajectories broken twice, where two
+faces meet. When $`\operatorname{ind}(x) = 0` it is empty, and every {lean}`d` serves. -/
 theorem nonempty_chartedSpace_morseLatourCellBoundary [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f} {d : ℕ} (hx : manifoldMorseIndex 𝓘(ℝ, E) f x ≤ 2)
     (hd : 0 < manifoldMorseIndex 𝓘(ℝ, E) f x → d + 1 = manifoldMorseIndex 𝓘(ℝ, E) f x) :

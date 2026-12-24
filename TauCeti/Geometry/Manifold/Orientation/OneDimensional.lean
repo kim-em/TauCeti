@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Geometry.Manifold.Orientation.TopForm.Existence
 import TauCeti.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Oriented parametrization of compact one-manifolds
 

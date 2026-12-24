@@ -10,59 +10,67 @@ import Mathlib.Geometry.Manifold.Metrizable
 import TauCeti.Data.Fin.Basic
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential compactness of trajectories on a compact manifold
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, and `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition. This file proves that spaces of trajectories
-of `X` are sequentially compact up to breaking.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, and $`X` a pseudo-gradient
+field adapted to $`f` satisfying the Morse–Smale condition. This file proves that spaces of
+trajectories of $`X` are sequentially compact up to breaking.
 
-For any critical points `p` and `r`, every sequence of points of trajectories from `p` to `r` has a
-subsequence converging to a *broken trajectory*: a chain of critical points
-`p = x 0, x 1, …, x k = r` of strictly decreasing Morse index, together with points `z i` on
-trajectories from `x i` to `x (i + 1)`, which are the limits of the points of the orbits of the
-subsequence at times `s i`. The time shifts are ordered, `s i' - s i` tending to `+∞` whenever
-`i < i'`, so the components appear in order and move apart. Convergence of these points gives
-convergence of the orbits on compact time windows, locally uniformly in time for any compatible
-uniform structure, by `TauCeti.tendstoLocallyUniformly_of_forall_continuousAt` applied to the
-joint continuity of the flow. When each trajectory is represented by its point on a level `c`
-containing no critical point, the representatives themselves converge to the point of the level
-`c` on the component crossing it.
+For any critical points $`p` and $`r`, every sequence of points of trajectories from $`p` to $`r`
+has a subsequence converging to a _broken trajectory_: a chain of critical points
+$`p = x 0, x 1, \ldots, x k = r` of strictly decreasing Morse index, together with points $`z(i)` on
+trajectories from $`x(i)` to $`x(i + 1)`, which are the limits of the points of the orbits of the
+subsequence at times $`s(i)`. The time shifts are ordered, $`s(i') - s(i)` tending to $`+\infty`
+whenever $`i < i'`, so the components appear in order and move apart. Convergence of these points
+gives convergence of the orbits on compact time windows, locally uniformly in time for any
+compatible uniform structure, by
+{name (scope := "TauCeti.Topology.UniformSpace.LocallyUniformConvergence")}`TauCeti.tendstoLocallyUniformly_of_forall_continuousAt`
+applied to the joint continuity of the flow. When each trajectory is represented by its point on a
+level $`c` containing no critical point, the representatives themselves converge to the point of the
+level $`c` on the component crossing it.
 
-When `ind p = ind r + 2`, the broken trajectories at a regular level are described more explicitly:
-the subsequence converges either to a trajectory from `p` to `r`, or to a trajectory broken once,
-at a critical point `q` with `ind p = ind q + 1 = ind r + 2`. In the broken case, the
-representatives converge to a point of the component crossing the level `c`, and time translates of
-the same subsequence converge to a point of the other component, at times tending to `+∞` when the
-level is crossed by the component from `p` to `q`, and to `-∞` when it is crossed by the component
-from `q` to `r`. This is the compactness half of the classical proof that the Morse boundary
-squares to zero: the broken index-two trajectories counted by
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_morseBoundary_single_apply` are the
-only possible limits of unbroken ones.
+When $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, the broken trajectories at a regular
+level are described more explicitly: the subsequence converges either to a trajectory from $`p` to
+$`r`, or to a trajectory broken once, at a critical point $`q` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1 = \operatorname{ind}(r) + 2`. In the broken
+case, the representatives converge to a point of the component crossing the level $`c`, and time
+translates of the same subsequence converge to a point of the other component, at times tending to
+$`+\infty` when the level is crossed by the component from $`p` to $`q`, and to $`-\infty` when it
+is crossed by the component from $`q` to $`r`. This is the compactness half of the classical proof
+that the Morse boundary squares to zero: the broken index-two trajectories counted by
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Square")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_morseBoundary_single_apply`
+are the only possible limits of unbroken ones.
 
 None of this constructs a topology on the compactified trajectory spaces, and it does not prove
-gluing, the converse statement that every broken trajectory is such a limit. The index-two result
-is the manifold form of `TauCeti.exists_subseq_unbroken_or_broken_of_morseIndex_eq_add_two`, for a
-negative-gradient flow on a vector space with compact sublevels.
+gluing, the converse statement that every broken trajectory is such a limit. The index-two result is
+the manifold form of
+{name (scope := "TauCeti.Analysis.Calculus.Morse.SequentialCompactness")}`TauCeti.exists_subseq_unbroken_or_broken_of_morseIndex_eq_add_two`,
+for a negative-gradient flow on a vector space with compact sublevels.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`: a sequence in `W^s(r)`
-  converging to a point of `W^s(b)` converges, after time shifts tending to `+∞`, to a broken
-  trajectory from `b` to `r`.
-* `IsMorseSmale.exists_subseq_tendsto_broken`: sequential compactness of the trajectories from
-  `p` to `r`, with broken limits and ordered time shifts.
-* `IsMorseSmale.exists_subseq_tendsto_broken_of_mem_level`: the same for representatives on a
-  regular level, which converge to the level point of the component crossing it.
-* `IsMorseSmale.exists_subseq_unbroken_or_broken_of_manifoldMorseIndex_eq_add_two`: index-two
-  sequential compactness at a regular intermediate level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet)}`IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`:
+  a sequence in $`W^s(r)` converging to a point of $`W^s(b)` converges, after time shifts tending to
+  $`+\infty`, to a broken trajectory from $`b` to $`r`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_subseq_tendsto_broken)}`IsMorseSmale.exists_subseq_tendsto_broken`:
+  sequential compactness of the trajectories from $`p` to $`r`, with broken limits and ordered time
+  shifts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_subseq_tendsto_broken_of_mem_level)}`IsMorseSmale.exists_subseq_tendsto_broken_of_mem_level`:
+  the same for representatives on a regular level, which converge to the level point of the
+  component crossing it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_subseq_unbroken_or_broken_of_manifoldMorseIndex_eq_add_two)}`IsMorseSmale.exists_subseq_unbroken_or_broken_of_manifoldMorseIndex_eq_add_two`:
+  index-two sequential compactness at a regular intermediate level.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness of spaces of trajectories).
 -/
 
@@ -82,13 +90,14 @@ namespace IsAdaptedPseudoGradient.IsMorseSmale
 
 variable {hX : IsAdaptedPseudoGradient f X}
 
-/-- **Forward broken limits.** Let `v` be a sequence of points of the stable manifold `W^s(r)`
-converging to a point `y` of the stable manifold `W^s(b)` of a critical point `b`. Then a
-subsequence of `v` converges, after time shifts tending to `+∞`, to a trajectory broken along a
-chain of critical points `b = x 0, x 1, …, x k = r` of strictly decreasing Morse index. The
-component from `x i` to `x (i + 1)` passes through the point `z i`, which is the limit of the
-points of the orbits of the subsequence at the times `s i`. The time shifts are ordered:
-`s i' - s i` tends to `+∞` whenever `i < i'`. When `b = r` the chain is the single point `r`. -/
+/-- *Forward broken limits.* Let {lean}`v` be a sequence of points of the stable manifold $`W^s(r)`
+converging to a point {lean}`y` of the stable manifold $`W^s(b)` of a critical point {lean}`b`. Then
+a subsequence of {lean}`v` converges, after time shifts tending to $`+\infty`, to a trajectory
+broken along a chain of critical points $`b = x 0, x 1, \ldots, x k = r` of strictly decreasing
+Morse index. The component from $`x(i)` to $`x(i + 1)` passes through the point $`z(i)`, which is
+the limit of the points of the orbits of the subsequence at the times $`s(i)`. The time shifts are
+ordered: $`s(i') - s(i)` tends to $`+\infty` whenever $`i < i'`. When $`b = r` the chain is the
+single point {lean}`r`. -/
 theorem exists_subseq_tendsto_broken_of_tendsto_mem_stableSet (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) {b r y : M} (hy : y ∈ hX.flow.stableSet b) {v : ℕ → M}
     (hv : Tendsto v atTop (𝓝 y)) (hvr : ∀ j, v j ∈ hX.flow.stableSet r) :
@@ -147,18 +156,20 @@ theorem exists_subseq_tendsto_broken_of_tendsto_mem_stableSet (h : hX.IsMorseSma
         | succ i => simpa using hss i i' (Fin.succ_lt_succ_iff.1 hii')
     · simpa [Flow.map_add] using hzlim i
 
-/-- **Sequential compactness of trajectories, with broken limits.** Let `p` and `r` be critical
-points, and `u` a sequence of points of trajectories from `p` to `r`. Then a subsequence of `u`
-converges, after time shifts, to a trajectory broken along a chain of critical points
-`p = x 0, x 1, …, x k = r` of strictly decreasing Morse index. The component from `x i` to
-`x (i + 1)` passes through the point `z i`, which is the limit of the points of the orbits of the
-subsequence at the times `s i`, and the time shifts are ordered: `s i' - s i` tends to `+∞`
-whenever `i < i'`. By `TauCeti.tendstoLocallyUniformly_of_forall_continuousAt`, the orbits of the
-shifted subsequence then converge to the components on compact time windows, for any compatible
-uniform structure.
+/-- *Sequential compactness of trajectories, with broken limits.* Let {lean}`p` and {lean}`r` be
+critical points, and {lean}`u` a sequence of points of trajectories from {lean}`p` to {lean}`r`.
+Then a subsequence of {lean}`u` converges, after time shifts, to a trajectory broken along a chain
+of critical points $`p = x 0, x 1, \ldots, x k = r` of strictly decreasing Morse index. The
+component from $`x(i)` to $`x(i + 1)` passes through the point $`z(i)`, which is the limit of the
+points of the orbits of the subsequence at the times $`s(i)`, and the time shifts are ordered:
+$`s(i') - s(i)` tends to $`+\infty` whenever $`i < i'`. By
+{name (scope := "TauCeti.Topology.UniformSpace.LocallyUniformConvergence")}`TauCeti.tendstoLocallyUniformly_of_forall_continuousAt`,
+the orbits of the shifted subsequence then converge to the components on compact time windows, for
+any compatible uniform structure.
 
-Since the chain runs from `p` to `r`, it has at least one component when `p ≠ r`, and the strict
-decrease of the index bounds the number `k` of components by `ind p - ind r`. -/
+Since the chain runs from {lean}`p` to {lean}`r`, it has at least one component when $`p \ne r`, and
+the strict decrease of the index bounds the number $`k` of components by
+$`\operatorname{ind}(p) - \operatorname{ind}(r)`. -/
 theorem exists_subseq_tendsto_broken (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p r : M}
     (u : ℕ → M)
     (hu : ∀ j, u j ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r) :
@@ -186,14 +197,14 @@ theorem exists_subseq_tendsto_broken (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(�
   · simpa only [add_sub_add_right_eq_sub] using hss i i' hii'
   · simpa only [Flow.map_add] using hzlim i
 
-/-- **Sequential compactness of trajectories at a regular level.** Let `p` and `r` be critical
-points, `c` a level containing no critical point, and `u` a sequence of points of trajectories from
-`p` to `r` on the level `c`, each representing its unparametrized trajectory. Then a subsequence of
-`u` converges, after ordered time shifts, to a trajectory broken along a chain of critical points
-`p = x 0, x 1, …, x k = r` of strictly decreasing Morse index, as in `exists_subseq_tendsto_broken`.
-Moreover, for the component crossing the level `c`, the point `z i` lies on the level `c`, its
-time shift `s i` tends to `0`, and the representatives of the subsequence themselves converge to
-`z i`. -/
+/-- *Sequential compactness of trajectories at a regular level.* Let {lean}`p` and {lean}`r` be
+critical points, {lean}`c` a level containing no critical point, and {lean}`u` a sequence of points
+of trajectories from {lean}`p` to {lean}`r` on the level {lean}`c`, each representing its
+unparametrized trajectory. Then a subsequence of {lean}`u` converges, after ordered time shifts, to
+a trajectory broken along a chain of critical points $`p = x 0, x 1, \ldots, x k = r` of strictly
+decreasing Morse index, as in {name}`exists_subseq_tendsto_broken`. Moreover, for the component
+crossing the level {lean}`c`, the point $`z(i)` lies on the level {lean}`c`, its time shift $`s(i)`
+tends to $`0`, and the representatives of the subsequence themselves converge to $`z(i)`. -/
 theorem exists_subseq_tendsto_broken_of_mem_level (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) {p r : M} {c : ℝ}
     (hreg : ∀ y, f y = c → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (u : ℕ → M)
@@ -256,14 +267,15 @@ theorem exists_subseq_tendsto_broken_of_mem_level (h : hX.IsMorseSmale)
     fun i₁ i₂ h₁₂ ↦ ?_, hzlim', i, hτ, by simpa using hσ.neg, hlim.congr fun j ↦ huw j⟩
   simpa only [add_sub_add_right_eq_sub] using hss i₁ i₂ h₁₂
 
-/-- **Index-two sequential compactness at a regular intermediate level.** Let `p` and `r` be
-critical points with `ind p = ind r + 2`, and `c` a level containing no critical point. Every
-sequence `u` of points of trajectories from `p` to `r` on the level `c` has a subsequence
-converging to a point `y` of the level `c`, which lies either on a trajectory from `p` to `r`, or
-on one component of a trajectory broken at a critical point `q` of the intermediate index. In the
-latter case, time translates of the same subsequence converge to a point `z` of the other
-component: the times tend to `+∞` if `y` runs from `p` to `q`, and to `-∞` if `y` runs from `q`
-to `r`. -/
+/-- *Index-two sequential compactness at a regular intermediate level.* Let {lean}`p` and {lean}`r`
+be critical points with $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, and {lean}`c` a level
+containing no critical point. Every sequence {lean}`u` of points of trajectories from {lean}`p` to
+{lean}`r` on the level {lean}`c` has a subsequence converging to a point $`y` of the level
+{lean}`c`, which lies either on a trajectory from {lean}`p` to {lean}`r`, or on one component of a
+trajectory broken at a critical point $`q` of the intermediate index. In the latter case, time
+translates of the same subsequence converge to a point $`z` of the other component: the times tend
+to $`+\infty` if $`y` runs from {lean}`p` to $`q`, and to $`-\infty` if $`y` runs from $`q` to
+{lean}`r`. -/
 theorem exists_subseq_unbroken_or_broken_of_manifoldMorseIndex_eq_add_two
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p r : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f r + 2) {c : ℝ}

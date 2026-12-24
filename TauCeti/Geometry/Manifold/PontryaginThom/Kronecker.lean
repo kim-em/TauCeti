@@ -7,62 +7,71 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 public import TauCeti.Geometry.Manifold.PontryaginThom.FundamentalClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating the class pulled back by a Pontryagin–Thom collapse
 
-Let `τ : S × V → M` be a framed tube around `f : S → M` (`TauCeti.IsFramedTube`), with `S` compact
-and `M` Hausdorff. Let `c : M → V⁺` be its collapse, `o` a class of `H_{p+1}(V, V ∖ 0)` and `u` a
-class of `Hᵖ⁺¹(V⁺, V⁺ ∖ 0)`. If the image of a class `z ∈ H_{p+q+1}(M)` relative to the complement
-of the core is the image under the tube of `o × x` for a class `x ∈ H_q(S)`, the convention "fibre
-followed by core", then capping `z` with the class `c^* u` pulled back by the collapse gives
-`⟨u, o⟩ • f_* x` (`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`). This file reads the
-same statement through the Kronecker pairing of `c^* u` with homology classes of `M`.
+Let $`\tau : S \times V \to M` be a framed tube around $`f : S \to M`
+({name}`TauCeti.IsFramedTube`), with $`S` compact and $`M` Hausdorff. Let $`c : M \to V^+` be its
+collapse, $`o` a class of $`H_{p+1}(V, V \setminus 0)` and $`u` a class of
+$`H^{p+1}(V^+, V^+ \setminus 0)`. If the image of a class $`z \in H_{p+q+1}(M)` relative to the
+complement of the core is the image under the tube of $`o \times x` for a class $`x \in H_q(S)`, the
+convention "fibre followed by core", then capping $`z` with the class $`c^* u` pulled back by the
+collapse gives $`\langle u, o\rangle \cdot f_* x`
+({name}`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`). This file reads the same
+statement through the Kronecker pairing of $`c^* u` with homology classes of $`M`.
 
-For a class `φ ∈ H^q(M)`,
+For a class $`\varphi \in H^q(M)`,
 
-`⟨c^* u, z ⌢ φ⟩ = (-1)^((p + 1) q) ⟨u, o⟩ ⟨φ, f_* x⟩`
+$`\langle c^* u, z \frown \varphi \rangle = (-1)^{(p + 1) q} \langle u, o\rangle \langle \varphi, f_* x\rangle`
 
-(`TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_singularCap`): exchanging the two
-classes of the pairing, `⟨c^* u, z ⌢ φ⟩ = (-1)^((p + 1) q) ⟨φ, z ⌢ c^* u⟩`
-(`TopCat.singularCap_comp_singularKronecker_gradedComm`, from the cup–cap relation and graded
+({forward}`TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_singularCap`): exchanging
+the two classes of the pairing,
+$`\langle c^* u, z \frown \varphi \rangle = (-1)^{(p + 1) q} \langle \varphi, z \frown c^* u\rangle`
+({name}`TopCat.singularCap_comp_singularKronecker_gradedComm`, from the cup–cap relation and graded
 commutativity of the cup product), brings it to the cap formula.
 
-When `S` is a compact manifold of dimension `q`, `V` has dimension `p + 1` and `o` generates
-`H_{p+1}(V, V ∖ 0)`, the class `y` of the core in the orientation convention of Barraud, Damian,
-Humilière and Oancea, "core followed by fibre" (their Remark 9.2.4), differs from `x` by the same
-sign
-(`TauCeti.IsFramedTube.shriek_eq_neg_one_pow_smul_of_singularHomologyToLocalHomology_eq`), and the
-two signs cancel:
+When $`S` is a compact manifold of dimension $`q`, $`V` has dimension $`p + 1` and $`o` generates
+$`H_{p+1}(V, V \setminus 0)`, the class $`y` of the core in the orientation convention of Barraud,
+Damian, Humilière and Oancea, "core followed by fibre" (their Remark 9.2.4), differs from $`x` by
+the same sign
+({name}`TauCeti.IsFramedTube.shriek_eq_neg_one_pow_smul_of_singularHomologyToLocalHomology_eq`), and
+the two signs cancel:
 
-`⟨c^* u, z ⌢ φ⟩ = ⟨u, o⟩ ⟨φ, f_* y⟩`
+$`\langle c^* u, z \frown \varphi \rangle = \langle u, o\rangle \langle \varphi, f_* y\rangle`
 
-(`singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq`).
-When capping with `z` is a bijection `D`, as capping with the fundamental class `[M]` of a closed
-oriented manifold is (Poincaré duality), this evaluates `c^* u` on every class `w` of degree
-`p + 1`: `⟨c^* u, w⟩ = ⟨u, o⟩ ⟨D⁻¹ w, f_* y⟩`
-(`TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_of_bijective`). For `⟨u, o⟩ = 1`,
-`z = [M]` and `y = [N]` this is `⟨c^* u, w⟩ = ⟨D_M⁻¹ w, i_*[N]⟩`, the cohomological reading of the
-cap formula `[M] ⌢ c^* u = (-1)^((p + 1) q) i_*[N]`: the sign there is the one that graded
+({forward (full := TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq)}`singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq`).
+When capping with $`z` is a bijection $`D`, as capping with the fundamental class $`[M]` of a closed
+oriented manifold is (Poincaré duality), this evaluates $`c^* u` on every class $`w` of degree
+$`p + 1`: $`\langle c^* u, w\rangle = \langle u, o\rangle \langle D^{-1} w, f_* y\rangle`
+({forward}`TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_of_bijective`). For
+$`\langle u, o\rangle = 1`, $`z = [M]` and $`y = [N]` this is
+$`\langle c^* u, w\rangle = \langle D_M^{-1} w, i_*[N]\rangle`, the cohomological reading of the cap
+formula $`[M] \frown c^* u = (-1)^{(p + 1) q} i_*[N]`: the sign there is the one that graded
 commutativity of the cup product removes.
 
 ## Main results
 
-All in the namespace `TauCeti.IsFramedTube`:
+All in the namespace {name}`TauCeti.IsFramedTube`:
 
-* `singularKronecker_pontryaginThomCollapse_singularCap`:
-  `⟨c^* u, z ⌢ φ⟩ = (-1)^((p + 1) q) ⟨u, o⟩ ⟨φ, f_* x⟩` for the class `x` of the convention
-  "fibre followed by core".
-* `singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq`:
-  `⟨c^* u, z ⌢ φ⟩ = ⟨u, o⟩ ⟨φ, f_* y⟩` for the class `y` of the convention "core followed by fibre".
-* `singularKronecker_pontryaginThomCollapse_of_bijective`:
-  `⟨c^* u, w⟩ = ⟨u, o⟩ ⟨D⁻¹ w, f_* y⟩` when capping with `z` is a bijection `D`.
+* {forward (full := TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_singularCap)}`singularKronecker_pontryaginThomCollapse_singularCap`:
+  $`\langle c^* u, z \frown \varphi \rangle = (-1)^{(p + 1) q} \langle u, o\rangle \langle \varphi, f_* x\rangle`
+  for the class $`x` of the convention "fibre followed by core".
+* {forward (full := TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq)}`singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq`:
+  $`\langle c^* u, z \frown \varphi \rangle = \langle u, o\rangle \langle \varphi, f_* y\rangle` for
+  the class $`y` of the convention "core followed by fibre".
+* {forward (full := TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse_of_bijective)}`singularKronecker_pontryaginThomCollapse_of_bijective`:
+  $`\langle c^* u, w\rangle = \langle u, o\rangle \langle D^{-1} w, f_* y\rangle` when capping with
+  $`z` is a bijection $`D`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3 (the cup–cap relation `ψ(σ ⌢ φ) = (φ ⌣ ψ)(σ)` and Poincaré duality) and Section 3.2,
-  Theorem 3.11 (graded commutativity).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.3
+  (the cup–cap relation $`\psi(\sigma \frown \varphi) = (\varphi \smile \psi)(\sigma)` and Poincaré
+  duality) and Section 3.2, Theorem 3.11 (graded commutativity).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Remarks 9.2.4 and 9.2.5.
 -/
@@ -88,14 +97,16 @@ section FibreFirst
 variable {V : Type w} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousSMul ℝ V]
   [ContinuousAdd V] {τ : S × V → M} {R : ModuleCat.{w} k}
 
-/-- **Evaluating the class pulled back by a Pontryagin–Thom collapse.** Let `τ : S × V → M` be a
-framed tube around `f : S → M`, with compact `S` and Hausdorff `M`, `c : M → V⁺` its collapse, and
-`u ∈ Hᵖ⁺¹(V⁺, V⁺ ∖ 0)`. Suppose that the image in `Hₚ₊q₊₁(M, M ∖ f(S))` of a class
-`z ∈ Hₚ₊q₊₁(M)` is the image under the tube of the relative cross product `o × x` of
-`o ∈ Hₚ₊₁(V, V ∖ 0)` and `x ∈ H_q(S)`, the convention "fibre followed by core". Then for every
-class `φ ∈ H^q(M)`, evaluating `c^* u` on the cap product `z ⌢ φ` gives
-`⟨c^* u, z ⌢ φ⟩ = (-1)^((p + 1) q) ⟨u, o⟩ ⟨φ, f_* x⟩`, where `⟨u, o⟩` is the Kronecker pairing of
-the restriction of `u` to `(V, V ∖ 0)` with `o`. -/
+/-- *Evaluating the class pulled back by a Pontryagin–Thom collapse.* Let $`\tau : S \times V \to M`
+be a framed tube around $`f : S \to M`, with compact {lean}`S` and Hausdorff {lean}`M`,
+$`c : M \to V^+` its collapse, and $`u \in H^{p+1}(V^+, V^+ \setminus 0)`. Suppose that the image in
+$`H_{p+}q_{+1}(M, M \setminus f(S))` of a class $`z \in H_{p+}q_{+1}(M)` is the image under the tube
+of the relative cross product $`o \times x` of $`o \in H_{p+1}(V, V \setminus 0)` and
+$`x \in H_q(S)`, the convention "fibre followed by core". Then for every class
+$`\varphi \in H^q(M)`, evaluating $`c^* u` on the cap product $`z \frown \varphi` gives
+$`\langle c^* u, z \frown \varphi \rangle = (-1)^{(p + 1) q} \langle u, o\rangle \langle \varphi, f_* x\rangle`,
+where $`\langle u, o\rangle` is the Kronecker pairing of the restriction of {lean}`u` to
+$`(V, V \setminus 0)` with {lean}`o`. -/
 theorem singularKronecker_pontryaginThomCollapse_singularCap (h : IsFramedTube f τ)
     (u : (onePointThomPair V).singularCohomology R k (𝟙_ (ModuleCat.{w} k)) (p + 1))
     (o : ((TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ).singularHomology R (p + 1) :
@@ -138,14 +149,16 @@ section CoreFirst
 variable {V : Type w} [NormedAddCommGroup V] [NormedSpace ℝ V] {τ : S × V → M} {E : Type w}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E S] (L)
 
-/-- **Evaluating the class pulled back by a Pontryagin–Thom collapse, in the orientation convention
-"core followed by fibre".** Let `τ : S × V → M` be a framed tube around `f`, with `S` a compact
-manifold of dimension `q`, `M` Hausdorff and `V` of dimension `p + 1`, let `c : M → V⁺` be its
-collapse, `o` a generator of `H_{p+1}(V, V ∖ 0; k)` and `u ∈ Hᵖ⁺¹(V⁺, V⁺ ∖ 0; k)`. Let
-`y ∈ H_q(S; L)` be related to `z ∈ H_{p+q+1}(M; k ⊗ L)` by the convention "core followed by fibre":
-at every point `s` of `S`, the image of `z` in the local homology at `f s` is the image under the
-tube of `y × o`. Then for every class `φ ∈ H^q(M)`,
-`⟨c^* u, z ⌢ φ⟩ = ⟨u, o⟩ ⟨φ, f_* y⟩`, with no sign. -/
+/-- *Evaluating the class pulled back by a Pontryagin–Thom collapse, in the orientation convention
+"core followed by fibre".* Let $`\tau : S \times V \to M` be a framed tube around {lean}`f`, with
+{lean}`S` a compact manifold of dimension {lean}`q`, {lean}`M` Hausdorff and {lean}`V` of dimension
+$`p + 1`, let $`c : M \to V^+` be its collapse, {lean}`o` a generator of
+$`H_{p+1}(V, V \setminus 0; k)` and $`u \in H^{p+1}(V^+, V^+ \setminus 0; k)`. Let
+$`y \in H_q(S; L)` be related to $`z \in H_{p+q+1}(M; k \otimes L)` by the convention "core followed
+by fibre": at every point $`s` of {lean}`S`, the image of {lean}`z` in the local homology at $`f(s)`
+is the image under the tube of $`y \times o`. Then for every class $`\varphi \in H^q(M)`,
+$`\langle c^* u, z \frown \varphi \rangle = \langle u, o\rangle \langle \varphi, f_* y\rangle`, with
+no sign. -/
 theorem singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq
     (h : IsFramedTube f τ) (hr : finrank ℝ V = p + 1) (hS : finrank ℝ E = q)
     {o : (TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ).singularHomology
@@ -187,12 +200,14 @@ theorem singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomology
           (((singularHomologyFunctor (ModuleCat.{w} k) q).obj L).map
             (TopCat.ofHom ⟨f, h.continuous⟩) y) : k) * hsq
 
-/-- **The Pontryagin–Thom collapse through Poincaré duality.** In the setting of
-`singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq`,
-suppose that capping with `z` is a bijection `D : H^q(M) → H_{p+1}(M; k)`, as capping with the
-fundamental class of a closed oriented manifold is (Poincaré duality). Then for every class
-`w ∈ H_{p+1}(M; k)`, `⟨c^* u, w⟩ = ⟨u, o⟩ ⟨D⁻¹ w, f_* y⟩`. For the fundamental classes `z = [M]`,
-`y = [N]` and `⟨u, o⟩ = 1` this is `⟨c^* u, w⟩ = ⟨D_M⁻¹ w, i_*[N]⟩`. -/
+/-- *The Pontryagin–Thom collapse through Poincaré duality.* In the setting of
+{name}`singularKronecker_pontryaginThomCollapse_singularCap_of_singularHomologyToLocalHomology_eq`,
+suppose that capping with {lean}`z` is a bijection $`D : H^q(M) \to H_{p+1}(M; k)`, as capping with
+the fundamental class of a closed oriented manifold is (Poincaré duality). Then for every class
+$`w \in H_{p+1}(M; k)`,
+$`\langle c^* u, w\rangle = \langle u, o\rangle \langle D^{-1} w, f_* y\rangle`. For the fundamental
+classes $`z = [M]`, $`y = [N]` and $`\langle u, o\rangle = 1` this is
+$`\langle c^* u, w\rangle = \langle D_M^{-1} w, i_*[N]\rangle`. -/
 theorem singularKronecker_pontryaginThomCollapse_of_bijective
     (h : IsFramedTube f τ) (hr : finrank ℝ V = p + 1) (hS : finrank ℝ E = q)
     {o : (TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ).singularHomology

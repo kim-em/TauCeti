@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inclusion of the closed unit ball is a local Riemannian isometry
 
-The inclusion of the closed unit ball of a real inner product space `E` of dimension `n`, with its
-Euclidean metric `TauCeti.closedBallEuclideanMetric`, into `E` with its flat metric is a local
-Riemannian isometry: it is analytic, its differential is invertible at every point, including the
-points of the boundary sphere, and the metric of the ball is induced by it.
+The inclusion of the closed unit ball of a real inner product space $`E` of dimension $`n`, with its
+Euclidean metric {name}`TauCeti.closedBallEuclideanMetric`, into $`E` with its flat metric is a
+local Riemannian isometry: it is analytic, its differential is invertible at every point, including
+the points of the boundary sphere, and the metric of the ball is induced by it.
 
 ## Main statements
 
-* `TauCeti.isLocalRiemannianIsometry_subtypeVal_closedBall`: the inclusion of the closed unit
-  ball into `E` is a local Riemannian isometry.
+* {forward}`TauCeti.isLocalRiemannianIsometry_subtypeVal_closedBall`: the inclusion of the closed
+  unit ball into $`E` is a local Riemannian isometry.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (induced metrics on submanifolds).
 -/
 
@@ -37,7 +40,7 @@ namespace TauCeti
 variable {n : ℕ} [NeZero n] {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = n)]
 
-/-- The inclusion of the closed unit ball, with its Euclidean metric, into `E`, with its flat
+/-- The inclusion of the closed unit ball, with its Euclidean metric, into {lean}`E`, with its flat
 metric, is a local Riemannian isometry. -/
 theorem isLocalRiemannianIsometry_subtypeVal_closedBall :
     IsLocalRiemannianIsometry (𝓡∂ n) 𝓘(ℝ, E) (Subtype.val : closedBall (0 : E) 1 → E) where

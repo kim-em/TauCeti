@@ -7,31 +7,35 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian distances within connected components
 
 On a manifold with a continuous Riemannian metric, the Riemannian distance between two points is
 finite exactly when they lie in the same connected component
-(`TauCeti.Manifold.riemannianEDist_lt_top_iff_mem_connectedComponent`). This file proves a
+({name}`TauCeti.Manifold.riemannianEDist_lt_top_iff_mem_connectedComponent`). This file proves a
 quantitative bound on distances inside one component.
 
-On a compact manifold the connected components have uniformly bounded Riemannian diameter: there
-is a constant `D` with `d(x, y) ≤ D` whenever `y` lies in the connected component of `x`
-(`TauCeti.Manifold.exists_riemannianEDist_le_of_mem_connectedComponent`). Finitely many unit
-Riemannian balls cover the manifold, and the triangle inequality bounds `d(x, y)` by `2` plus the
-largest finite distance between their centres. Different components remain at infinite distance,
+On a compact manifold the connected components have uniformly bounded Riemannian diameter: there is
+a constant $`D` with $`d(x, y) \le D` whenever $`y` lies in the connected component of $`x`
+({forward}`TauCeti.Manifold.exists_riemannianEDist_le_of_mem_connectedComponent`). Finitely many
+unit Riemannian balls cover the manifold, and the triangle inequality bounds $`d(x, y)` by $`2` plus
+the largest finite distance between their centres. Different components remain at infinite distance,
 so the bound is only asserted inside a component.
 
-A `C¹` map `f` into a real normed space whose differential stretches tangent vectors by at most `C`
-satisfies `‖f x - f y‖ ≤ C d(x, y)` whenever `d(x, y)` is finite
-(`TauCeti.Manifold.norm_sub_le_mul_toReal_riemannianEDist`), so together with that estimate the
-bound controls the oscillation of `f` on every component by `C D`. For instance, this bounds the
-primitives of a one-form whose pointwise norm is at most `C` on a compact manifold.
+A $`C^1` map $`f` into a real normed space whose differential stretches tangent vectors by at most
+$`C` satisfies $`\|f x - f y\| \le C d(x, y)` whenever $`d(x, y)` is finite
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.MetricBridge")}`TauCeti.Manifold.norm_sub_le_mul_toReal_riemannianEDist`),
+so together with that estimate the bound controls the oscillation of $`f` on every component by
+$`C D`. For instance, this bounds the primitives of a one-form whose pointwise norm is at most $`C`
+on a compact manifold.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7 §2 (the Riemannian distance).
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7 §2 (the Riemannian distance).
 -/
 
 public section
@@ -47,9 +51,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- **The connected components of a compact Riemannian manifold have bounded diameter.** There
-is a constant `D` such that any two points of a common connected component are at Riemannian
-distance at most `D`. Points of different components are at infinite distance, so no bound holds
+/-- *The connected components of a compact Riemannian manifold have bounded diameter.* There
+is a constant $`D` such that any two points of a common connected component are at Riemannian
+distance at most $`D`. Points of different components are at infinite distance, so no bound holds
 between them. -/
 theorem exists_riemannianEDist_le_of_mem_connectedComponent [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [CompactSpace M] :

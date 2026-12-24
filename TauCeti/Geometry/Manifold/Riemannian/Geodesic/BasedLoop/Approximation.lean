@@ -7,63 +7,76 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Approximation
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.VertexSlide
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating compact families of based loops by broken geodesics
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, and let `r > 0` be a
-radius such that the tangent ball of radius `r` at every point is a normal domain. The free loop
-space `𝓛M` is approximated by the distance cuts `𝓛ⁿM = {q | d(qᵢ, qᵢ₋₁) ≤ δᵢ}` through the closed
-broken geodesics `geoⁿ : 𝓛ⁿM → 𝓛M` and the samplings `evₙ : 𝓛M → Mⁿ⁺¹`: on a compact family of
-free loops, every sufficiently fine `geoⁿ ∘ evₙ` is homotopic to the inclusion
-(`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic`), and repeating the
-first vertex `k` more times, `ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ`, is homotopic to `evₙ₊ₖ₊₁ ∘ geoⁿ`
-(`TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`). These
-are the two hypotheses under which the distance cuts compute the homology of the free loop space
-as a colimit.
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r > 0` be a
+radius such that the tangent ball of radius $`r` at every point is a normal domain. The free loop
+space $`\mathcal{L}M` is approximated by the distance cuts
+$`\mathcal{L}^n M = \{q \mid d(q_i, q_{i-1}) \le \delta_i\}` through the closed broken geodesics
+$`\operatorname{geo}^n : \mathcal{L}^n M \to \mathcal{L}M` and the samplings
+$`\operatorname{ev}_n : \mathcal{L}M \to M^{n+1}`: on a compact family of free loops, every
+sufficiently fine $`\operatorname{geo}^n \circ \operatorname{ev}_n` is homotopic to the inclusion
+({name}`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic`), and repeating the
+first vertex $`k` more times, $`\iota^{n+k-1} \circ \cdots \circ \iota^n`, is homotopic to
+$`\operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n`
+({name}`TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`). These
+are the two hypotheses under which the distance cuts compute the homology of the free loop space as
+a colimit.
 
-This file proves the same two statements for the Moore loops `Ω_x M` based at a point `x`, with
-the **based distance cuts** `𝓛ⁿ_x M = {q ∈ 𝓛ⁿM | q₀ = x}` (`TauCeti.basedCyclicDistanceCut`) in
-place of the distance cuts. The closed broken geodesic through a tuple with first vertex `x` is a
-loop based at `x` (`TauCeti.Manifold.basedCyclicDistanceCutBrokenGeodesic`), and the sampling of a
-loop based at `x` has first vertex `x`. Both homotopies of the free statements keep the base
-point: the homotopy from a free loop to the broken geodesic through its sampled vertices fixes the
-first sampled vertex (`TauCeti.Manifold.basepoint_sampleBrokenGeodesicLoopHomotopy`), and so does
+This file proves the same two statements for the Moore loops $`\Omega_x M` based at a point $`x`,
+with the *based distance cuts* $`\mathcal{L}^n_x M = \{q \in \mathcal{L}^n M \mid q_0 = x\}`
+({name}`TauCeti.basedCyclicDistanceCut`) in place of the distance cuts. The closed broken geodesic
+through a tuple with first vertex $`x` is a loop based at $`x`
+({forward}`TauCeti.Manifold.basedCyclicDistanceCutBrokenGeodesic`), and the sampling of a loop based
+at $`x` has first vertex $`x`. Both homotopies of the free statements keep the base point: the
+homotopy from a free loop to the broken geodesic through its sampled vertices fixes the first
+sampled vertex ({name}`TauCeti.Manifold.basepoint_sampleBrokenGeodesicLoopHomotopy`), and so does
 the slide of the vertices along a broken geodesic
-(`TauCeti.Manifold.coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply_zero`). So they
-restrict to the based loops (`TauCeti.MooreLoopSpace.homotopic_codRestrictFreeLoop`) and to the
-based distance cuts (`TauCeti.homotopic_basedCyclicDistanceCutRestrict`).
+({name}`TauCeti.Manifold.coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply_zero`). So they
+restrict to the based loops ({name}`TauCeti.MooreLoopSpace.homotopic_codRestrictFreeLoop`) and to
+the based distance cuts ({name}`TauCeti.homotopic_basedCyclicDistanceCutRestrict`).
 
-* **Compact-family approximation.** For a compact family `K` of Moore loops based at `x` and
-  cut-offs bounded below by `ε > 0` and less than `r`, every sufficiently fine sampling maps `K`
-  into the based distance cut, and `geoⁿ ∘ evₙ : K → Ω_x M` is homotopic to the inclusion of `K`
-  (`TauCeti.Manifold.exists_basedCyclicDistanceCutBrokenGeodesic_comp_homotopic`).
-* **Sliding the vertices.** Repeating the first vertex `k` more times and sampling the broken
-  geodesics at `n + k + 1` equally spaced times are homotopic maps `𝓛ⁿ_x M → 𝓛ⁿ⁺ᵏ_x M`
-  (`TauCeti.Manifold.homotopic_basedCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`).
+* *Compact-family approximation.* For a compact family $`K` of Moore loops based at $`x` and
+  cut-offs bounded below by $`\varepsilon > 0` and less than $`r`, every sufficiently fine sampling
+  maps $`K` into the based distance cut, and
+  $`\operatorname{geo}^n \circ \operatorname{ev}_n : K \to \Omega_x M` is homotopic to the inclusion
+  of $`K` ({forward}`TauCeti.Manifold.exists_basedCyclicDistanceCutBrokenGeodesic_comp_homotopic`).
+* *Sliding the vertices.* Repeating the first vertex $`k` more times and sampling the broken
+  geodesics at $`n + k + 1` equally spaced times are homotopic maps
+  $`\mathcal{L}^n_x M \to \mathcal{L}^{n+k}_x M`
+  ({forward}`TauCeti.Manifold.homotopic_basedCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`).
 
 ## Main definitions
 
-* `TauCeti.Manifold.basedCyclicDistanceCutBrokenGeodesic`: the map `geoⁿ : 𝓛ⁿ_x M → Ω_x M` to the
-  closed broken geodesics, as Moore loops based at `x`.
-* `TauCeti.Manifold.basedCyclicDistanceCutSampleBrokenGeodesic`: the composite
-  `evₘ₊₁ ∘ geoⁿ : 𝓛ⁿ_x M → 𝓛ᵐ_x M` of based distance cuts.
+* {forward}`TauCeti.Manifold.basedCyclicDistanceCutBrokenGeodesic`: the map
+  $`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` to the closed broken geodesics, as
+  Moore loops based at $`x`.
+* {forward}`TauCeti.Manifold.basedCyclicDistanceCutSampleBrokenGeodesic`: the composite
+  $`\operatorname{ev}_{m+1} \circ \operatorname{geo}^n : \mathcal{L}^n_x M \to \mathcal{L}^m_x M` of
+  based distance cuts.
 
 ## Main results
 
-* `TauCeti.Manifold.homotopic_codRestrictFreeLoop_sampleBrokenGeodesicLoop`: a family of loops
-  based at `x` is homotopic, through loops based at `x`, to the broken geodesics through its
+* {forward}`TauCeti.Manifold.homotopic_codRestrictFreeLoop_sampleBrokenGeodesicLoop`: a family of
+  loops based at $`x` is homotopic, through loops based at $`x`, to the broken geodesics through its
   sampled vertices.
-* `TauCeti.Manifold.exists_basedCyclicDistanceCutBrokenGeodesic_comp_homotopic`: on a compact
-  family of based loops, every sufficiently fine `geoⁿ ∘ evₙ` is homotopic to the inclusion.
-* `TauCeti.Manifold.homotopic_basedCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
-  `ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₙ₊ₖ₊₁ ∘ geoⁿ` as maps `𝓛ⁿ_x M → 𝓛ⁿ⁺ᵏ_x M`.
+* {forward}`TauCeti.Manifold.exists_basedCyclicDistanceCutBrokenGeodesic_comp_homotopic`: on a
+  compact family of based loops, every sufficiently fine
+  $`\operatorname{geo}^n \circ \operatorname{ev}_n` is homotopic to the inclusion.
+* {forward}`TauCeti.Manifold.homotopic_basedCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
+  $`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq \operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n`
+  as maps $`\mathcal{L}^n_x M \to \mathcal{L}^{n+k}_x M`.
 
 ## References
 
-* J. Milnor, *Morse theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §16 (the approximation of the based path space by broken geodesics).
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -90,10 +103,11 @@ include hr
 
 /-! ### Broken geodesics on a based distance cut -/
 
-/-- **The broken geodesics through the tuples of a based distance cut**, `geoⁿ : 𝓛ⁿ_x M → Ω_x M`:
-for cut-offs `δ i < r`, the closed broken geodesic through each tuple of the distance cut with
-first vertex `x`, as a continuous map to the Moore loops based at `x`. It is the restriction of
-`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`. -/
+/-- *The broken geodesics through the tuples of a based distance cut*,
+$`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M`: for cut-offs $`\delta i < r`, the closed
+broken geodesic through each tuple of the distance cut with first vertex {lean}`x`, as a continuous
+map to the Moore loops based at {lean}`x`. It is the restriction of
+{name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`. -/
 def basedCyclicDistanceCutBrokenGeodesic {n : ℕ} {δ : Fin (n + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (x : M) : C(basedCyclicDistanceCut (X := M) δ x, MooreLoopSpace M x) :=
   MooreLoopSpace.codRestrictFreeLoop ((cyclicDistanceCutBrokenGeodesic hr hδ).comp
@@ -113,11 +127,11 @@ theorem toFreeLoop_basedCyclicDistanceCutBrokenGeodesic_apply {n : ℕ} {δ : Fi
 
 /-! ### Compact families of based loops -/
 
-/-- **Based loops are homotopic, through based loops, to the broken geodesics through their sampled
-vertices.** For a continuous family `ι` of free loops based at `x` whose `n + 1` arcs lie within
-distance `r` of their initial vertices, the family and the closed broken geodesics through its
-sampled vertices are homotopic as families of Moore loops based at `x`: the homotopy
-`TauCeti.Manifold.sampleBrokenGeodesicLoopHomotopy` keeps the base point. -/
+/-- *Based loops are homotopic, through based loops, to the broken geodesics through their sampled
+vertices.* For a continuous family {lean}`ι` of free loops based at {lean}`x` whose $`n + 1` arcs
+lie within distance {lean}`r` of their initial vertices, the family and the closed broken geodesics
+through its sampled vertices are homotopic as families of Moore loops based at {lean}`x`: the
+homotopy {name}`TauCeti.Manifold.sampleBrokenGeodesicLoopHomotopy` keeps the base point. -/
 theorem homotopic_codRestrictFreeLoop_sampleBrokenGeodesicLoop {Y : Type*} [TopologicalSpace Y]
     {n : ℕ} {x : M}
     (ι : C(Y, MooreFreeLoopSpace.arcsWithin {p : M × M | dist p.1 p.2 < r} (n + 1)))
@@ -127,11 +141,13 @@ theorem homotopic_codRestrictFreeLoop_sampleBrokenGeodesicLoop {Y : Type*} [Topo
   MooreLoopSpace.homotopic_codRestrictFreeLoop
     ((sampleBrokenGeodesicLoopHomotopy hr n).compContinuousMap ι) fun p ↦ by simpa using hf p.2
 
-/-- **The compact-family approximation of the based loop space by broken geodesics.** For a
-compact family `K` of Moore loops based at `x` and `ε > 0` there is `N` such that for every `n ≥ N`
-and all cut-offs `ε ≤ δ i < r`, the sampling `evₙ` at `n + 1` times maps `K` into the based distance
-cut `𝓛ⁿ_x M = {q | q 0 = x, dist (q i) (q (i - 1)) ≤ δ i}`, and `geoⁿ ∘ evₙ : K → Ω_x M`, with
-`geoⁿ` the closed broken geodesic map, is homotopic to the inclusion of `K`. -/
+/-- *The compact-family approximation of the based loop space by broken geodesics.* For a compact
+family {lean}`K` of Moore loops based at {lean}`x` and $`\varepsilon > 0` there is $`N` such that
+for every $`n \ge N` and all cut-offs $`\varepsilon \le \delta i < r`, the sampling $`ev_n` at
+$`n + 1` times maps {lean}`K` into the based distance cut
+$`\mathcal{L}^n_x M = \{q \mid q(0) = x, \operatorname{dist}(q(i), q(i - 1)) \le \delta(i)\}`, and
+$`\operatorname{geo}^n \circ \operatorname{ev}_n : K \to \Omega_x M`, with $`\operatorname{geo}^n`
+the closed broken geodesic map, is homotopic to the inclusion of {lean}`K`. -/
 theorem exists_basedCyclicDistanceCutBrokenGeodesic_comp_homotopic {x : M}
     {K : Set (MooreLoopSpace M x)} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ δ : Fin (n + 1) → ℝ, (∀ i, ε ≤ δ i) → ∀ hδ : ∀ i, δ i < r,
@@ -184,11 +200,13 @@ theorem exists_basedCyclicDistanceCutBrokenGeodesic_comp_homotopic {x : M}
 
 /-! ### Sliding the samples inside a based distance cut -/
 
-/-- **Sampling based broken geodesics, `evₘ₊₁ ∘ geoⁿ : 𝓛ⁿ_x M → 𝓛ᵐ_x M`.** For cut-offs `δ i < r`,
-the `m + 1` equally spaced samples of the closed broken geodesic through each tuple of the based
-distance cut at `x` with cut-offs `δ`, as a continuous map to the based distance cut at `x` with
-cut-offs `δ'`, when `∑ i, δ i ≤ (m + 1) * δ' j` for every `j`. It is the restriction of
-`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`. -/
+/-- *Sampling based broken geodesics,
+$`\operatorname{ev}_{m+1} \circ \operatorname{geo}^n : \mathcal{L}^n_x M \to \mathcal{L}^m_x M`.*
+For cut-offs $`\delta i < r`, the $`m + 1` equally spaced samples of the closed broken geodesic
+through each tuple of the based distance cut at {lean}`x` with cut-offs {lean}`δ`, as a continuous
+map to the based distance cut at {lean}`x` with cut-offs {lean}`δ'`, when
+$`\sum_i \delta(i) \le (m + 1) \cdot \delta'(j)` for every $`j`. It is the restriction of
+{name}`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`. -/
 def basedCyclicDistanceCutSampleBrokenGeodesic {n : ℕ} {δ : Fin (n + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (m : ℕ) {δ' : Fin (m + 1) → ℝ} (hm : ∀ j, ∑ i, δ i ≤ ((m + 1 : ℕ) : ℝ) * δ' j) (x : M) :
     C(basedCyclicDistanceCut (X := M) δ x, basedCyclicDistanceCut (X := M) δ' x) :=
@@ -205,10 +223,12 @@ theorem coe_basedCyclicDistanceCutSampleBrokenGeodesic_apply {n : ℕ} {δ : Fin
   rw [basedCyclicDistanceCutSampleBrokenGeodesic, coe_basedCyclicDistanceCutRestrict_apply,
     coe_cyclicDistanceCutSampleBrokenGeodesic_apply]
 
-/-- **`ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₙ₊ₖ₊₁ ∘ geoⁿ` on based distance cuts.** For cut-offs `δ i < r` with
-`δ (j - k) ≤ δ' j` and `∑ i, δ i ≤ (n + k + 1) * δ' j` for every `j`, repeating the first vertex `k`
-more times and sampling the broken geodesics at `n + k + 1` equally spaced times are homotopic
-maps from the based distance cut at `x` with cut-offs `δ` to the one with cut-offs `δ'`. -/
+/-- *$`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq \operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n`
+on based distance cuts.* For cut-offs $`\delta i < r` with $`\delta (j - k) \le \delta' j` and
+$`\sum_i \delta(i) \le (n + k + 1) \cdot \delta'(j)` for every $`j`, repeating the first vertex
+{lean}`k` more times and sampling the broken geodesics at $`n + k + 1` equally spaced times are
+homotopic maps from the based distance cut at {lean}`x` with cut-offs {lean}`δ` to the one with
+cut-offs {lean}`δ'`. -/
 theorem homotopic_basedCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic {n k : ℕ}
     {δ : Fin (n + 1) → ℝ} {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)

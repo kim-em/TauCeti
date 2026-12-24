@@ -12,47 +12,57 @@ import Mathlib.Analysis.Calculus.Deriv.ZPow
 import TauCeti.Analysis.Analytic.MultiIndex.Homogeneous
 import TauCeti.Analysis.Complex.Hartogs
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic sections of `𝒪(k)` on complex projective space
+# Holomorphic sections of $`\mathcal{O}(k)` on complex projective space
 
-This file computes the global holomorphic sections of the line bundles `𝒪(k)`
-(`Projectivization.twistCore k`) on complex projective space `ℂℙⁿ = ℙ ℂ (Fin (n + 1) → ℂ)`.
-For `k = d ≥ 0` they are exactly the sections `homogeneousSection d P` of the homogeneous
-polynomials `P` of degree `d` (`Projectivization.mdifferentiable_section_twistCore_natCast_iff`),
-so `H⁰(ℂℙⁿ, 𝒪(d))` is isomorphic to the space of homogeneous polynomials of degree `d` in `n + 1`
-variables (`Projectivization.holomorphicTwistSectionsEquiv`) and has dimension
-`binomial (n + d) n` (`Projectivization.finrank_holomorphicTwistSections`). For `k < 0` and
-`n ≥ 1` the only holomorphic section is `0`
-(`Projectivization.eq_zero_of_mdifferentiable_section_twistCore`). On the point `ℂℙ⁰` every
-`𝒪(k)` is trivial, so the hypothesis `n ≠ 0` is needed there.
+This file computes the global holomorphic sections of the line bundles $`\mathcal{O}(k)`
+({name}`Projectivization.twistCore` applied to $`k`) on complex projective space
+$`\mathbb{CP}^n = \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})`. For
+$`k = d \ge 0` they are exactly the sections $`\operatorname{homogeneousSection}(d, P)` of the
+homogeneous polynomials $`P` of degree $`d`
+({forward}`Projectivization.mdifferentiable_section_twistCore_natCast_iff`), so
+$`H^0(\mathbb{CP}^n, \mathcal{O}(d))` is isomorphic to the space of homogeneous polynomials of
+degree $`d` in $`n + 1` variables ({forward}`Projectivization.holomorphicTwistSectionsEquiv`) and
+has dimension $`\operatorname{binomial}(n + d, n)`
+({forward}`Projectivization.finrank_holomorphicTwistSections`). For $`k < 0` and $`n \ge 1` the only
+holomorphic section is $`0`
+({forward}`Projectivization.eq_zero_of_mdifferentiable_section_twistCore`). On the point
+$`\mathbb{CP}^0` every $`\mathcal{O}(k)` is trivial, so the hypothesis $`n \ne 0` is needed there.
 
-The proof is the transition-function and Hartogs argument. A section `s` of `𝒪(k)` defines on
-`ℂⁿ⁺¹ \ {0}` the function `v ↦ s [v] * v a ^ k`, for `a` the preferred chart at `[v]`. On each
-open set `v j ≠ 0` it is the coordinate of `s` in the frame of the chart `j`, read at the affine
-coordinates of `[v]`, times `v j ^ k`, so it is holomorphic when `s` is; and it is homogeneous of
-degree `k`. For `n ≥ 1` Hartogs' theorem extends it across the origin to an entire function. If
-`k < 0`, homogeneity and continuity at the origin force it to vanish. If `k = d ≥ 0`, the
-extension is homogeneous of degree `d` on all of `ℂⁿ⁺¹`, hence a homogeneous polynomial
-(`AnalyticAt.exists_isHomogeneous_eval_eq`), and `s` is the section of that polynomial.
+The proof is the transition-function and Hartogs argument. A section $`s` of $`\mathcal{O}(k)`
+defines on $`\mathbb{C}^{n+1} \setminus \{0\}` the function $`v \mapsto s([v]) \cdot v(a)^k`, for
+$`a` the preferred chart at $`[v]`. On each open set $`v j \ne 0` it is the coordinate of $`s` in
+the frame of the chart $`j`, read at the affine coordinates of $`[v]`, times $`v j^k`, so it is
+holomorphic when $`s` is; and it is homogeneous of degree $`k`. For $`n \ge 1` Hartogs' theorem
+extends it across the origin to an entire function. If $`k < 0`, homogeneity and continuity at the
+origin force it to vanish. If $`k = d \ge 0`, the extension is homogeneous of degree $`d` on all of
+$`\mathbb{C}^{n+1}`, hence a homogeneous polynomial
+({name}`AnalyticAt.exists_isHomogeneous_eval_eq`), and $`s` is the section of that polynomial.
 
 ## Main declarations
 
-* `Projectivization.holomorphicTwistSections n k`: the complex vector space `H⁰(ℂℙⁿ, 𝒪(k))` of
-  holomorphic sections of `𝒪(k)`.
-* `Projectivization.mdifferentiable_section_twistCore_natCast_iff`: a section of `𝒪(d)` is
-  holomorphic exactly when it is the section of a homogeneous polynomial of degree `d`.
-* `Projectivization.eq_zero_of_mdifferentiable_section_twistCore` and
-  `Projectivization.holomorphicTwistSections_eq_bot`: `H⁰(ℂℙⁿ, 𝒪(k)) = 0` for `k < 0`, `n ≥ 1`.
-* `Projectivization.holomorphicTwistSectionsEquiv`: `H⁰(ℂℙⁿ, 𝒪(d))` is isomorphic to the space
-  of homogeneous polynomials of degree `d` in `n + 1` variables.
-* `Projectivization.finrank_holomorphicTwistSections`: it has dimension `binomial (n + d) n`.
+* {forward_lean}`Projectivization.holomorphicTwistSections n k`: the complex vector space
+  $`H^0(\mathbb{CP}^n, \mathcal{O}(k))` of holomorphic sections of $`\mathcal{O}(k)`.
+* {forward}`Projectivization.mdifferentiable_section_twistCore_natCast_iff`: a section of
+  $`\mathcal{O}(d)` is holomorphic exactly when it is the section of a homogeneous polynomial of
+  degree $`d`.
+* {forward}`Projectivization.eq_zero_of_mdifferentiable_section_twistCore` and
+  {forward}`Projectivization.holomorphicTwistSections_eq_bot`:
+  $`H^0(\mathbb{CP}^n, \mathcal{O}(k)) = 0` for $`k < 0`, $`n \ge 1`.
+* {forward}`Projectivization.holomorphicTwistSectionsEquiv`: $`H^0(\mathbb{CP}^n, \mathcal{O}(d))`
+  is isomorphic to the space of homogeneous polynomials of degree $`d` in $`n + 1` variables.
+* {forward}`Projectivization.finrank_holomorphicTwistSections`: it has dimension
+  $`\operatorname{binomial}(n + d, n)`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1, for the sections
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1, for the sections
   of the hyperplane bundle and its powers through Hartogs' theorem.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter V, (15.5)–(15.6).
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter V, (15.5)–(15.6).
 -/
 
 public noncomputable section
@@ -66,9 +76,9 @@ variable {n : ℕ}
 
 /-! ### The space of holomorphic sections -/
 
-/-- The complex vector space `H⁰(ℂℙⁿ, 𝒪(k))` of **holomorphic sections** of `𝒪(k)` on complex
-projective space: the sections `s` for which `x ↦ (x, s x)` is a holomorphic map into the total
-space of `𝒪(k)`. -/
+/-- The complex vector space $`H^0(\mathbb{CP}^n, \mathcal{O}(k))` of *holomorphic sections* of
+$`\mathcal{O}(k)` on complex projective space: the sections $`s` for which $`x \mapsto (x, s x)` is
+a holomorphic map into the total space of $`\mathcal{O}(k)`. -/
 def holomorphicTwistSections (n : ℕ) (k : ℤ) : Submodule ℂ (ℙ ℂ (Fin (n + 1) → ℂ) → ℂ) where
   carrier := {s | MDifferentiable 𝓘(ℂ, Fin n → ℂ) (𝓘(ℂ, Fin n → ℂ).prod 𝓘(ℂ))
     (fun x ↦ TotalSpace.mk' ℂ (E := (twistCore (n := n) k).Fiber) x (s x))}
@@ -82,7 +92,8 @@ theorem mem_holomorphicTwistSections {k : ℤ} {s : ℙ ℂ (Fin (n + 1) → ℂ
       (fun x ↦ TotalSpace.mk' ℂ (E := (twistCore (n := n) k).Fiber) x (s x)) :=
   (Iff.rfl)
 
-/-- The section of a homogeneous polynomial of degree `d` is a holomorphic section of `𝒪(d)`. -/
+/-- The section of a homogeneous polynomial of degree {lean}`d` is a holomorphic section of
+$`\mathcal{O}(d)`. -/
 theorem homogeneousSection_mem_holomorphicTwistSections {d : ℕ}
     {P : MvPolynomial (Fin (n + 1)) ℂ} (hP : P.IsHomogeneous d) :
     homogeneousSection d P ∈ holomorphicTwistSections n d :=
@@ -90,9 +101,10 @@ theorem homogeneousSection_mem_holomorphicTwistSections {d : ℕ}
 
 /-! ### The homogeneous function of a section -/
 
-/-- The function on `ℂⁿ⁺¹` attached to a section `s` of `𝒪(k)`: at `v ≠ 0` it is `s [v] * v a ^ k`,
-for `a` the preferred chart at `[v]`, and it is `0` at the origin. For the section of a
-homogeneous polynomial it is the polynomial function away from the origin. -/
+/-- The function on $`\mathbb{C}^{n+1}` attached to a section {lean}`s` of $`\mathcal{O}(k)`: at
+$`v \ne 0` it is $`s([v]) \cdot v(a)^k`, for $`a` the preferred chart at $`[v]`, and it is $`0` at
+the origin. For the section of a homogeneous polynomial it is the polynomial function away from the
+origin. -/
 private def homogeneousLift (k : ℤ) (s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ) (v : Fin (n + 1) → ℂ) :
     ℂ :=
   if hv : v = 0 then 0 else s (mk ℂ v hv) * v ((twistCore (𝕜 := ℂ) k).indexAt (mk ℂ v hv)) ^ k
@@ -103,15 +115,15 @@ private theorem homogeneousLift_of_ne_zero (k : ℤ) (s : ℙ ℂ (Fin (n + 1) �
       s (mk ℂ v hv) * v ((twistCore (𝕜 := ℂ) k).indexAt (mk ℂ v hv)) ^ k := by
   simp only [homogeneousLift, hv, ↓reduceDIte]
 
-/-- On the chosen representative of `x`, the homogeneous function of `s` is `s x` times the
-`k`-th power of the coordinate of the preferred chart. -/
+/-- On the chosen representative of {lean}`x`, the homogeneous function of {lean}`s` is {lean}`s x`
+times the {lean}`k`-th power of the coordinate of the preferred chart. -/
 private theorem homogeneousLift_rep (k : ℤ) (s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ)
     (x : ℙ ℂ (Fin (n + 1) → ℂ)) :
     homogeneousLift k s x.rep = s x * x.rep ((twistCore (𝕜 := ℂ) k).indexAt x) ^ k := by
   rw [homogeneousLift_of_ne_zero k s x.rep_ne_zero, mk_rep]
 
-/-- Where `v j ≠ 0`, the homogeneous function of `s` is the coordinate of `s` in the frame of the
-chart `j` at `[v]`, times `v j ^ k`. -/
+/-- Where {lean}`v j ≠ 0`, the homogeneous function of {lean}`s` is the coordinate of {lean}`s` in
+the frame of the chart {lean}`j` at $`[v]`, times {lean}`v j ^ k`. -/
 private theorem homogeneousLift_eq_twistTransition_mul (k : ℤ) (s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ)
     {v : Fin (n + 1) → ℂ} (hv : v ≠ 0) {j : Fin (n + 1)} (hj : v j ≠ 0) :
     homogeneousLift k s v = twistTransition k ((twistCore (𝕜 := ℂ) k).indexAt (mk ℂ v hv)) j
@@ -120,7 +132,8 @@ private theorem homogeneousLift_eq_twistTransition_mul (k : ℤ) (s : ℙ ℂ (F
   rw [homogeneousLift_of_ne_zero k s hv, twistTransition_mk, div_zpow]
   field_simp
 
-/-- The homogeneous function of a section of `𝒪(k)` is homogeneous of degree `k`. -/
+/-- The homogeneous function of a section of $`\mathcal{O}(k)` is homogeneous of degree {lean}`k`.
+-/
 private theorem homogeneousLift_smul (k : ℤ) (s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ) {t : ℂ}
     (ht : t ≠ 0) (v : Fin (n + 1) → ℂ) :
     homogeneousLift k s (t • v) = t ^ k * homogeneousLift k s v := by
@@ -132,8 +145,8 @@ private theorem homogeneousLift_smul (k : ℤ) (s : ℙ ℂ (Fin (n + 1) → ℂ
     smul_eq_mul, mul_zpow]
   ring
 
-/-- The coordinate of a holomorphic section of `𝒪(k)` in the frame of the chart `j`, read in the
-affine coordinates of that chart, is an entire function. -/
+/-- The coordinate of a holomorphic section of $`\mathcal{O}(k)` in the frame of the chart
+{lean}`j`, read in the affine coordinates of that chart, is an entire function. -/
 private theorem differentiable_twistTransition_mul_comp_affineChart_symm {k : ℤ}
     {s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ} (hs : s ∈ holomorphicTwistSections n k) (j : Fin (n + 1)) :
     Differentiable ℂ ((fun x ↦ twistTransition k ((twistCore (𝕜 := ℂ) k).indexAt x) j x * s x) ∘
@@ -146,8 +159,8 @@ private theorem differentiable_twistTransition_mul_comp_affineChart_symm {k : �
   exact mdifferentiableAt_iff_differentiableAt.1
     (hcoord.comp z ((contMDiff_affineChart_symm j 1).mdifferentiable one_ne_zero z))
 
-/-- The homogeneous function of a holomorphic section of `𝒪(k)` is holomorphic away from the
-origin. -/
+/-- The homogeneous function of a holomorphic section of $`\mathcal{O}(k)` is holomorphic away from
+the origin. -/
 private theorem differentiableOn_homogeneousLift {k : ℤ} {s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ}
     (hs : s ∈ holomorphicTwistSections n k) : DifferentiableOn ℂ (homogeneousLift k s) {0}ᶜ := by
   intro v hv
@@ -170,8 +183,9 @@ private theorem differentiableOn_homogeneousLift {k : ℤ} {s : ℙ ℂ (Fin (n 
   rw [homogeneousLift_eq_twistTransition_mul k s hw0 hw, Pi.mul_apply, comp_apply, comp_apply,
     comp_apply, hmk]
 
-/-- **Hartogs extension of the homogeneous function.** For `n ≥ 1` the homogeneous function of a
-holomorphic section of `𝒪(k)` agrees off the origin with an analytic function on `ℂⁿ⁺¹`. -/
+/-- *Hartogs extension of the homogeneous function.* For $`n \ge 1` the homogeneous function of a
+holomorphic section of $`\mathcal{O}(k)` agrees off the origin with an analytic function on
+$`\mathbb{C}^{n+1}`. -/
 private theorem exists_analyticOnNhd_eqOn_homogeneousLift (hn : n ≠ 0) {k : ℤ}
     {s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ} (hs : s ∈ holomorphicTwistSections n k) :
     ∃ G : (Fin (n + 1) → ℂ) → ℂ, AnalyticOnNhd ℂ G univ ∧ EqOn G (homogeneousLift k s) {0}ᶜ := by
@@ -182,8 +196,9 @@ private theorem exists_analyticOnNhd_eqOn_homogeneousLift (hn : n ≠ 0) {k : �
     (by simpa [compl_eq_univ_sdiff] using differentiableOn_homogeneousLift hs)
   exact ⟨G, hG, by simpa [compl_eq_univ_sdiff] using hGeq⟩
 
-/-- For `k = d ≥ 0` the homogeneous function of a holomorphic section of `𝒪(d)` is, away from the
-origin, a homogeneous polynomial of degree `d`. On `ℂℙ⁰` this holds for every section. -/
+/-- For $`k = d \ge 0` the homogeneous function of a holomorphic section of $`\mathcal{O}(d)` is,
+away from the origin, a homogeneous polynomial of degree {lean}`d`. On $`\mathbb{CP}^0` this holds
+for every section. -/
 private theorem exists_isHomogeneous_eval_eq_homogeneousLift (d : ℕ)
     {s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ} (hs : s ∈ holomorphicTwistSections n d) :
     ∃ P : MvPolynomial (Fin (n + 1)) ℂ, P.IsHomogeneous d ∧
@@ -214,10 +229,10 @@ private theorem exists_isHomogeneous_eval_eq_homogeneousLift (d : ℕ)
     obtain ⟨P, hP, hPeval⟩ := (hG 0 trivial).exists_isHomogeneous_eval_eq hhom
     exact ⟨P, hP, fun v hv ↦ (hPeval v).trans (hGeq hv)⟩
 
-/-! ### Holomorphic sections of `𝒪(k)` -/
+/-! ### Holomorphic sections of $`\mathcal{O}(k)` -/
 
-/-- **`H⁰(ℂℙⁿ, 𝒪(k)) = 0` for `k < 0`.** For `n ≥ 1` and `k < 0`, the only holomorphic section of
-`𝒪(k)` on `ℂℙⁿ` is zero. -/
+/-- *$`H^0(\mathbb{CP}^n, \mathcal{O}(k)) = 0` for $`k < 0`.* For $`n \ge 1` and $`k < 0`, the only
+holomorphic section of $`\mathcal{O}(k)` on $`\mathbb{CP}^n` is zero. -/
 theorem eq_zero_of_mdifferentiable_section_twistCore (hn : n ≠ 0) {k : ℤ} (hk : k < 0)
     {s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ}
     (hs : MDifferentiable 𝓘(ℂ, Fin n → ℂ) (𝓘(ℂ, Fin n → ℂ).prod 𝓘(ℂ))
@@ -243,9 +258,9 @@ theorem eq_zero_of_mdifferentiable_section_twistCore (hn : n ≠ 0) {k : ℤ} (h
   exact (mul_eq_zero.1 hlift.symm).resolve_right
     (zpow_ne_zero _ (rep_indexAt_twistCore_ne_zero k x))
 
-/-- **Holomorphic sections of `𝒪(d)` are homogeneous polynomials.** A section of `𝒪(d)` on
-`ℂℙⁿ`, for `d ≥ 0`, is holomorphic exactly when it is the section `homogeneousSection d P` of a
-homogeneous polynomial `P` of degree `d`. -/
+/-- *Holomorphic sections of $`\mathcal{O}(d)` are homogeneous polynomials.* A section of
+$`\mathcal{O}(d)` on $`\mathbb{CP}^n`, for $`d \ge 0`, is holomorphic exactly when it is the section
+$`\operatorname{homogeneousSection}(d, P)` of a homogeneous polynomial $`P` of degree {lean}`d`. -/
 theorem mdifferentiable_section_twistCore_natCast_iff (d : ℕ) (s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ) :
     MDifferentiable 𝓘(ℂ, Fin n → ℂ) (𝓘(ℂ, Fin n → ℂ).prod 𝓘(ℂ))
         (fun x ↦ TotalSpace.mk' ℂ (E := (twistCore (d : ℤ)).Fiber) x (s x)) ↔
@@ -258,21 +273,21 @@ theorem mdifferentiable_section_twistCore_natCast_iff (d : ℕ) (s : ℙ ℂ (Fi
   rw [homogeneousSection_def, hPeval _ x.rep_ne_zero, homogeneousLift_rep, zpow_natCast,
     mul_div_cancel_right₀ _ (pow_ne_zero _ (rep_indexAt_twistCore_ne_zero _ x))]
 
-/-- `H⁰(ℂℙⁿ, 𝒪(k)) = 0` for `n ≥ 1` and `k < 0`. -/
+/-- $`H^0(\mathbb{CP}^n, \mathcal{O}(k)) = 0` for $`n \ge 1` and $`k < 0`. -/
 theorem holomorphicTwistSections_eq_bot (hn : n ≠ 0) {k : ℤ} (hk : k < 0) :
     holomorphicTwistSections n k = ⊥ :=
   (Submodule.eq_bot_iff _).2 fun _ hs ↦
     eq_zero_of_mdifferentiable_section_twistCore hn hk (mem_holomorphicTwistSections.1 hs)
 
-/-- The holomorphic sections of `𝒪(d)` are exactly the sections of the homogeneous polynomials of
-degree `d`. -/
+/-- The holomorphic sections of $`\mathcal{O}(d)` are exactly the sections of the homogeneous
+polynomials of degree {lean}`d`. -/
 theorem mem_holomorphicTwistSections_natCast_iff (d : ℕ) {s : ℙ ℂ (Fin (n + 1) → ℂ) → ℂ} :
     s ∈ holomorphicTwistSections n d ↔
       ∃ P : MvPolynomial (Fin (n + 1)) ℂ, P.IsHomogeneous d ∧ homogeneousSection d P = s := by
   rw [mem_holomorphicTwistSections, mdifferentiable_section_twistCore_natCast_iff]
 
-/-- The section map from homogeneous polynomials of degree `d` to holomorphic sections of
-`𝒪(d)`. -/
+/-- The section map from homogeneous polynomials of degree {lean}`d` to holomorphic sections of
+$`\mathcal{O}(d)`. -/
 private def homogeneousSectionLinearMap (d : ℕ) :
     homogeneousSubmodule (Fin (n + 1)) ℂ d →ₗ[ℂ] holomorphicTwistSections n d where
   toFun P := ⟨homogeneousSection d P, homogeneousSection_mem_holomorphicTwistSections P.property⟩
@@ -288,9 +303,10 @@ private theorem bijective_homogeneousSectionLinearMap (d : ℕ) :
   · obtain ⟨P, hP, hPs⟩ := (mem_holomorphicTwistSections_natCast_iff d).1 s.property
     exact ⟨⟨P, hP⟩, Subtype.ext hPs⟩
 
-/-- **`H⁰(ℂℙⁿ, 𝒪(d))` is the space of homogeneous polynomials of degree `d`.** The holomorphic
-sections of `𝒪(d)` on `ℂℙⁿ` correspond to the homogeneous polynomials of degree `d` in `n + 1`
-variables, the polynomial `P` corresponding to `homogeneousSection d P`. -/
+/-- *$`H^0(\mathbb{CP}^n, \mathcal{O}(d))` is the space of homogeneous polynomials of degree
+{lean}`d`.* The holomorphic sections of $`\mathcal{O}(d)` on $`\mathbb{CP}^n` correspond to the
+homogeneous polynomials of degree {lean}`d` in $`n + 1` variables, the polynomial $`P` corresponding
+to $`\operatorname{homogeneousSection}(d, P)`. -/
 def holomorphicTwistSectionsEquiv (n d : ℕ) :
     holomorphicTwistSections n d ≃ₗ[ℂ] homogeneousSubmodule (Fin (n + 1)) ℂ d :=
   (LinearEquiv.ofBijective _ (bijective_homogeneousSectionLinearMap d)).symm
@@ -303,7 +319,7 @@ theorem coe_holomorphicTwistSectionsEquiv_symm_apply (d : ℕ)
       homogeneousSection d P :=
   (rfl)
 
-/-- A holomorphic section of `𝒪(d)` is the section of its corresponding homogeneous
+/-- A holomorphic section of $`\mathcal{O}(d)` is the section of its corresponding homogeneous
 polynomial. -/
 @[simp]
 theorem homogeneousSection_holomorphicTwistSectionsEquiv_apply (d : ℕ)
@@ -312,16 +328,17 @@ theorem homogeneousSection_holomorphicTwistSectionsEquiv_apply (d : ℕ)
       s := by
   rw [← coe_holomorphicTwistSectionsEquiv_symm_apply, LinearEquiv.symm_apply_apply]
 
-/-- **The dimension of `H⁰(ℂℙⁿ, 𝒪(d))`.** The holomorphic sections of `𝒪(d)` on `ℂℙⁿ` form a
-complex vector space of dimension `binomial (n + d) n`. -/
+/-- *The dimension of $`H^0(\mathbb{CP}^n, \mathcal{O}(d))`.* The holomorphic sections of
+$`\mathcal{O}(d)` on $`\mathbb{CP}^n` form a complex vector space of dimension
+$`\operatorname{binomial}(n + d, n)`. -/
 theorem finrank_holomorphicTwistSections (n d : ℕ) :
     Module.finrank ℂ (holomorphicTwistSections n d) = (n + d).choose n := by
   rw [(holomorphicTwistSectionsEquiv n d).finrank_eq,
     TauCeti.finrank_homogeneousSubmodule_eq_multichoose]
   simpa [Nat.multichoose_eq, Nat.add_right_comm] using Nat.choose_symm_add.symm
 
-/-- The holomorphic sections of `𝒪(k)` on `ℂℙⁿ` form a space of dimension `0` when `n ≥ 1` and
-`k < 0`. -/
+/-- The holomorphic sections of $`\mathcal{O}(k)` on $`\mathbb{CP}^n` form a space of dimension $`0`
+when $`n \ge 1` and $`k < 0`. -/
 theorem finrank_holomorphicTwistSections_of_neg (hn : n ≠ 0) {k : ℤ} (hk : k < 0) :
     Module.finrank ℂ (holomorphicTwistSections n k) = 0 := by
   rw [holomorphicTwistSections_eq_bot hn hk, finrank_bot]

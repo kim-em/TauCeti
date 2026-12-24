@@ -24,60 +24,65 @@ import TauCeti.Analysis.InnerProductSpace.LinearMap
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of asymptotically Euclidean coordinates are rigid motions at infinity
 
-Let `E` be a Euclidean space of dimension at least two. A Riemannian metric on the exterior of a
-ball in `E` is written here as a field `G` of self-adjoint operators, the metric being
-`(u, v) ↦ ⟪G x u, v⟫`; in the standard basis of `EuclideanSpace ℝ (Fin n)`, `G x` is the matrix of
-metric coefficients `g_ij(x)` acting on vectors. The metric is asymptotically Euclidean of order
-`t > 0` when `G - 1` is `O(‖x‖ ^ (-t))` with first derivatives `O(‖x‖ ^ (-t - 1))`: a symbol of
-order `-t` and regularity one at infinity (`TauCeti.IsSymbolAtInfinity 1 (-t)`).
+Let $`E` be a Euclidean space of dimension at least two. A Riemannian metric on the exterior of a
+ball in $`E` is written here as a field $`G` of self-adjoint operators, the metric being
+$`(u, v) \mapsto \langle G(x) u, v \rangle`; in the standard basis of
+{forward_lean}`EuclideanSpace ℝ (Fin n)`, $`G(x)` is the matrix of metric coefficients $`g_{ij}(x)`
+acting on vectors. The metric is asymptotically Euclidean of order $`t > 0` when $`G - 1` is
+$`O(\|x\|^{-t})` with first derivatives $`O(\|x\|^{-t - 1})`: a symbol of order $`-t` and regularity
+one at infinity ({name}`TauCeti.IsSymbolAtInfinity` with regularity $`1` and order $`-t`).
 
-Let `G₁` and `G₂` be two such metrics of order `t`, and let `ψ` be a `C²` map near infinity pulling
-the second back to the first, `⟪G₁ x u, v⟫ = ⟪G₂ (ψ x) (Dψ(x) u), Dψ(x) v⟫`, and going off to
-infinity at least linearly, `‖x‖ = O(‖ψ x‖)`. Such a `ψ` is the change of coordinates between two
-asymptotically Euclidean parametrizations of the same end of a Riemannian manifold. Then `ψ` is a
-rigid motion up to lower order terms: there is a linear isometry `A` of `E` such that
+Let $`G_1` and $`G_2` be two such metrics of order $`t`, and let $`\psi` be a $`C^2` map near
+infinity pulling the second back to the first,
+$`\langle G_1(x) u, v \rangle = \langle G_2(\psi(x)) (D\psi(x) u), D\psi(x) v \rangle`, and going
+off to infinity at least linearly, $`\|x\| = O(\|\psi x\|)`. Such a $`\psi` is the change of
+coordinates between two asymptotically Euclidean parametrizations of the same end of a Riemannian
+manifold. Then $`\psi` is a rigid motion up to lower order terms: there is a linear isometry $`A` of
+$`E` such that
 
-* `Dψ - A` is `O₁(‖x‖ ^ (-t))`
-  (`TauCeti.exists_isSymbolAtInfinity_fderiv_sub_of_pullback`), and
-* for every order `σ ≥ 1 - t`, with `σ > 0` when `t = 1`, there is a translation `c` with
-  `ψ - A - c` of class `O₂(‖x‖ ^ σ)`
-  (`TauCeti.exists_forall_isSymbolAtInfinity_sub_of_pullback`). For `t ≠ 1` this is the sharp
-  order `1 - t`; for every `t` it gives, for every `ε > 0`, the order `1 - t + ε`
-  (`TauCeti.exists_isSymbolAtInfinity_sub_of_pullback`).
+* $`D\psi - A` is $`O_1(\|x\|^{-t})`
+  ({forward}`TauCeti.exists_isSymbolAtInfinity_fderiv_sub_of_pullback`), and
+* for every order $`\sigma \ge 1 - t`, with $`\sigma > 0` when $`t = 1`, there is a translation $`c`
+  with $`\psi - A - c` of class $`O_2(\|x\|^{\sigma})`
+  ({forward}`TauCeti.exists_forall_isSymbolAtInfinity_sub_of_pullback`). For $`t \ne 1` this is the
+  sharp order $`1 - t`; for every $`t` it gives, for every $`\varepsilon > 0`, the order
+  $`1 - t + \varepsilon` ({forward}`TauCeti.exists_isSymbolAtInfinity_sub_of_pullback`).
 
 This is the rigidity of asymptotically Euclidean coordinates through which the mass of an end is
 shown not to depend on its parametrization.
 
 The proof has three steps.
 
-* **The second derivative.** Differentiating the pullback identity gives, by the general identity
-  `TauCeti.inner_fderiv_apply_eq_of_pullback`,
-  `⟪DG₁(x) a b, c⟫ = ⟪DG₂(ψ x)(Dψ a)(Dψ b), Dψ c⟫ + ⟪G₂(ψ x)(D²ψ(a, b)), Dψ c⟫
-    + ⟪G₂(ψ x)(Dψ b), D²ψ(a, c)⟫`.
-  As `D²ψ` is symmetric, Koszul's formula recovers
-  `2 ⟪G₂(ψ x)(D²ψ(a, b)), Dψ c⟫` from the left side and the first term with permuted arguments,
-  as the Christoffel symbols are recovered from the derivatives of a metric
-  (`TauCeti.opNorm_le_of_abs_le_of_coercive`). Near infinity both metrics are uniformly
-  equivalent to the Euclidean one, so `Dψ` and its inverse are bounded, and
-  `D²ψ(x) = O(‖DG₁(x)‖ + ‖DG₂(ψ x)‖) = O(‖x‖ ^ (-t - 1))`
-  (`TauCeti.isBigO_fderiv_fderiv_of_pullback`).
-* **The linear part.** A map whose derivative is `O(‖x‖ ^ (-t - 1))` converges at infinity at rate
-  `‖x‖ ^ (-t)` (`TauCeti.exists_isBigO_sub_rpow_of_isBigO_fderiv`), so `Dψ` tends to a linear map
-  `A`. Passing to the limit in the pullback identity, `A` preserves norms.
-* **The translation.** Then `D(ψ - A) = O(‖x‖ ^ (-t))`. For `t > 1` the map `ψ - A` converges to
-  some `c` at rate `‖x‖ ^ (1 - t)`; for `t ≤ 1` it grows at most like `‖x‖ ^ σ` for every
-  `σ ≥ 1 - t` with `σ > 0` (`TauCeti.isBigO_rpow_of_isBigO_fderiv`). Only at `t = 1` is an order
-  lost, to a logarithm.
+* *The second derivative.* Differentiating the pullback identity gives, by the general identity
+  {name}`TauCeti.inner_fderiv_apply_eq_of_pullback`,
+  $`\langle DG_1(x)(a)(b), c \rangle = \langle DG_2(\psi(x))(D\psi(a))(D\psi(b)), D\psi(c) \rangle + \langle G_2(\psi(x))(D^2\psi(a, b)), D\psi(c) \rangle + \langle G_2(\psi(x))(D\psi(b)), D^2\psi(a, c) \rangle`.
+  As $`D^2\psi` is symmetric, Koszul's formula recovers
+  $`2 \langle G_2(\psi(x))(D^2\psi(a, b)), D\psi(c) \rangle` from the left side and the first term
+  with permuted arguments, as the Christoffel symbols are recovered from the derivatives of a metric
+  ({name}`TauCeti.opNorm_le_of_abs_le_of_coercive`). Near infinity both metrics are uniformly
+  equivalent to the Euclidean one, so $`D\psi` and its inverse are bounded, and
+  $`D^2\psi(x) = O(\|DG_1(x)\| + \|DG_2(\psi(x))\|) = O(\|x\|^{-t - 1})`
+  ({forward}`TauCeti.isBigO_fderiv_fderiv_of_pullback`).
+* *The linear part.* A map whose derivative is $`O(\|x\|^{-t - 1})` converges at infinity at rate
+  $`\|x\|^{-t}` ({name}`TauCeti.exists_isBigO_sub_rpow_of_isBigO_fderiv`), so $`D\psi` tends to a
+  linear map $`A`. Passing to the limit in the pullback identity, $`A` preserves norms.
+* *The translation.* Then $`D(\psi - A) = O(\|x\|^{-t})`. For $`t > 1` the map $`\psi - A` converges
+  to some $`c` at rate $`\|x\|^{1 - t}`; for $`t \le 1` it grows at most like $`\|x\|^{\sigma}` for
+  every $`\sigma \ge 1 - t` with $`\sigma > 0` ({name}`TauCeti.isBigO_rpow_of_isBigO_fderiv`). Only
+  at $`t = 1` is an order lost, to a logarithm.
 
 ## References
 
-* R. Bartnik, *The mass of an asymptotically flat manifold*, Comm. Pure Appl. Math. 39 (1986),
+* R. Bartnik, _The mass of an asymptotically flat manifold_, Comm. Pure Appl. Math. 39 (1986),
   §3 (the rigidity of asymptotic coordinates).
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §9
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §9
   (Theorem 9.5 and its use in Theorem 9.6).
 -/
 
@@ -94,9 +99,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] {G₁ G₂ : E → E →L[ℝ] E} {ψ : E → E} {t : ℝ}
 
-/-- The common consequences of the hypotheses near infinity: `Dψ` is invertible, with
-`‖Dψ‖ ≤ 2` and right inverses of norm at most `2 ‖v‖`, and `G₂ (ψ x)` is coercive with constant
-`1 / 2`. -/
+/-- The common consequences of the hypotheses near infinity: $`D\psi` is invertible, with
+$`\|D\psi\| \le 2` and right inverses of norm at most $`2 \|v\|`, and $`G_2(\psi(x))` is coercive
+with constant $`1 / 2`. -/
 private theorem eventually_pullback_bounds (ht : 0 < t)
     (hG₁ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₁ x - 1)
     (hG₂ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₂ x - 1)
@@ -137,11 +142,12 @@ private theorem eventually_pullback_bounds (ht : 0 < t)
     exact ⟨c, rfl, hsq (norm_nonneg _) (hcomp c).2⟩
   · linarith [abs_le.1 (hquad h₂ v)]
 
-/-- **The second derivative of a change of asymptotically Euclidean coordinates.** Let `G₁` and
-`G₂` be fields of operators differing from the identity by symbols of order `-t < 0` and regularity
-one at infinity, `G₂` self-adjoint near infinity, so that `⟪G₁ x u, v⟫` and `⟪G₂ y u, v⟫` are
-asymptotically Euclidean metrics. Let `ψ` be `C²` near infinity, with `‖x‖ = O(‖ψ x‖)`, pulling the
-second metric back to the first. Then `D²ψ(x) = O(‖x‖ ^ (-t - 1))`. -/
+/-- *The second derivative of a change of asymptotically Euclidean coordinates.* Let {lean}`G₁` and
+{lean}`G₂` be fields of operators differing from the identity by symbols of order $`-t < 0` and
+regularity one at infinity, {lean}`G₂` self-adjoint near infinity, so that
+$`\langle G_1(x) u, v \rangle` and $`\langle G_2(y) u, v \rangle` are asymptotically Euclidean
+metrics. Let {lean}`ψ` be $`C^2` near infinity, with $`\|x\| = O(\|\psi x\|)`, pulling the second
+metric back to the first. Then $`D^2\psi(x) = O(\|x\|^{-t - 1})`. -/
 theorem isBigO_fderiv_fderiv_of_pullback (ht : 0 < t)
     (hG₁ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₁ x - 1)
     (hG₂ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₂ x - 1)
@@ -201,10 +207,10 @@ theorem isBigO_fderiv_fderiv_of_pullback (ht : 0 < t)
     _ ≤ 6 * (C₁ * ‖‖x‖ ^ (-t - 1)‖ + 8 * (C₂ * ‖‖x‖ ^ (-t - 1)‖)) := by gcongr
     _ = 6 * (C₁ + 8 * C₂) * ‖‖x‖ ^ (-t - 1)‖ := by ring
 
-/-- **The derivative of a change of asymptotically Euclidean coordinates tends to an isometry.**
-Under the hypotheses of `TauCeti.isBigO_fderiv_fderiv_of_pullback`, in dimension at least two,
-there is a linear isometry `A` of `E` with `Dψ - A` a symbol of order `-t` and regularity one at
-infinity: `Dψ(x) - A = O(‖x‖ ^ (-t))` and `D²ψ(x) = O(‖x‖ ^ (-t - 1))`. -/
+/-- *The derivative of a change of asymptotically Euclidean coordinates tends to an isometry.* Under
+the hypotheses of {name}`TauCeti.isBigO_fderiv_fderiv_of_pullback`, in dimension at least two, there
+is a linear isometry $`A` of {lean}`E` with $`D\psi - A` a symbol of order $`-t` and regularity one
+at infinity: $`D\psi(x) - A = O(\|x\|^{-t})` and $`D^2\psi(x) = O(\|x\|^{-t - 1})`. -/
 theorem exists_isSymbolAtInfinity_fderiv_sub_of_pullback (hE : 1 < Module.finrank ℝ E)
     (ht : 0 < t) (hG₁ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₁ x - 1)
     (hG₂ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₂ x - 1)
@@ -251,15 +257,17 @@ theorem exists_isSymbolAtInfinity_fderiv_sub_of_pullback (hE : 1 < Module.finran
     obtain rfl : j = 0 := by omega
     simpa using isBigO_iteratedFDeriv_zero_iff (𝕜 := ℝ) |>.2 hD2
 
-/-- **Changes of asymptotically Euclidean coordinates are rigid motions at infinity, sharp form.**
-Let `G₁` and `G₂` be fields of operators on a Euclidean space `E` of dimension at least two,
-differing from the identity by symbols of order `-t < 0` and regularity one at infinity, `G₂`
-self-adjoint near infinity, so that `⟪G₁ x u, v⟫` and `⟪G₂ y u, v⟫` are asymptotically Euclidean
-metrics of order `t`. Let `ψ` be `C²` near infinity, with `‖x‖ = O(‖ψ x‖)`, pulling the second
-metric back to the first: `⟪G₁ x u, v⟫ = ⟪G₂ (ψ x) (Dψ u), Dψ v⟫`. Then there is a linear isometry
-`A` of `E` such that for every order `σ ≥ 1 - t`, with `σ > 0` when `t = 1`, there is a translation
-`c` with `ψ x - A x - c` a symbol of order `σ` and regularity two at infinity. For `t ≠ 1` this
-gives the sharp order `σ = 1 - t`; for `t = 1` the order `0` is lost to a logarithm. -/
+/-- *Changes of asymptotically Euclidean coordinates are rigid motions at infinity, sharp form.* Let
+{lean}`G₁` and {lean}`G₂` be fields of operators on a Euclidean space {lean}`E` of dimension at
+least two, differing from the identity by symbols of order $`-t < 0` and regularity one at infinity,
+{lean}`G₂` self-adjoint near infinity, so that $`\langle G_1(x) u, v \rangle` and
+$`\langle G_2(y) u, v \rangle` are asymptotically Euclidean metrics of order {lean}`t`. Let
+{lean}`ψ` be $`C^2` near infinity, with $`\|x\| = O(\|\psi x\|)`, pulling the second metric back to
+the first: $`\langle G_1(x) u, v \rangle = \langle G_2(\psi(x)) (D\psi(u)), D\psi(v) \rangle`. Then
+there is a linear isometry $`A` of {lean}`E` such that for every order $`\sigma \ge 1 - t`, with
+$`\sigma > 0` when $`t = 1`, there is a translation $`c` with $`\psi x - A x - c` a symbol of order
+$`\sigma` and regularity two at infinity. For $`t \ne 1` this gives the sharp order
+$`\sigma = 1 - t`; for $`t = 1` the order $`0` is lost to a logarithm. -/
 theorem exists_forall_isSymbolAtInfinity_sub_of_pullback (hE : 1 < Module.finrank ℝ E)
     (ht : 0 < t) (hG₁ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₁ x - 1)
     (hG₂ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₂ x - 1)
@@ -296,10 +304,10 @@ theorem exists_forall_isSymbolAtInfinity_sub_of_pullback (hE : 1 < Module.finran
   · rw [fderiv_sub_const_fun]
     exact hDe.mono (by linarith)
 
-/-- **Changes of asymptotically Euclidean coordinates are rigid motions at infinity.** Under the
-hypotheses of `TauCeti.exists_forall_isSymbolAtInfinity_sub_of_pullback`, there is a linear
-isometry `A` of `E` such that for every `ε > 0` there is a translation `c` with `ψ x - A x - c` a
-symbol of order `1 - t + ε` and regularity two at infinity. -/
+/-- *Changes of asymptotically Euclidean coordinates are rigid motions at infinity.* Under the
+hypotheses of {name}`TauCeti.exists_forall_isSymbolAtInfinity_sub_of_pullback`, there is a linear
+isometry $`A` of {lean}`E` such that for every $`\varepsilon > 0` there is a translation $`c` with
+$`\psi x - A x - c` a symbol of order $`1 - t + \varepsilon` and regularity two at infinity. -/
 theorem exists_isSymbolAtInfinity_sub_of_pullback (hE : 1 < Module.finrank ℝ E) (ht : 0 < t)
     (hG₁ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₁ x - 1)
     (hG₂ : IsSymbolAtInfinity 1 (-t) fun x ↦ G₂ x - 1)

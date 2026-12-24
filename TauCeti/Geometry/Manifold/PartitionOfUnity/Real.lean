@@ -10,18 +10,21 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.Compact
 import TauCeti.Analysis.Calculus.Deriv.LocallyFinite
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth partitions of unity of the real line
 
-The real line has a smooth partition of unity indexed by `ℤ` whose `k`-th function is supported
-in `(k - 1, k + 1)` (`TauCeti.exists_smoothPartitionOfUnity_isSubordinate_Ioo_int`). Gluing
-small constant multiples of its functions puts a positive `C¹` function with derivative bounded
-by `1` below any positive continuous function
-(`Continuous.exists_contDiff_pos_le_abs_deriv_le_one`). Above any continuous function there is
-a smooth function which is constant near each member of a locally finite family of pairwise
-disjoint compact sets, with values there above prescribed constants
-(`Continuous.exists_contDiff_lt_eventuallyEq_const`).
+The real line has a smooth partition of unity indexed by $`\mathbb{Z}` whose $`k`-th function is
+supported in $`(k - 1, k + 1)`
+({forward}`TauCeti.exists_smoothPartitionOfUnity_isSubordinate_Ioo_int`). Gluing small constant
+multiples of its functions puts a positive $`C^1` function with derivative bounded by $`1` below any
+positive continuous function ({forward}`Continuous.exists_contDiff_pos_le_abs_deriv_le_one`). Above
+any continuous function there is a smooth function which is constant near each member of a locally
+finite family of pairwise disjoint compact sets, with values there above prescribed constants
+({forward}`Continuous.exists_contDiff_lt_eventuallyEq_const`).
 -/
 
 public section
@@ -31,7 +34,8 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- A smooth partition of unity of `ℝ` by functions supported in `(k - 1, k + 1)`, `k ∈ ℤ`. -/
+/-- A smooth partition of unity of $`\mathbb{R}` by functions supported in $`(k - 1, k + 1)`,
+$`k \in \mathbb{Z}`. -/
 theorem exists_smoothPartitionOfUnity_isSubordinate_Ioo_int :
     ∃ ρ : SmoothPartitionOfUnity ℤ 𝓘(ℝ, ℝ) ℝ,
       ρ.IsSubordinate fun k : ℤ ↦ Ioo ((k : ℝ) - 1) (k + 1) :=
@@ -41,8 +45,8 @@ theorem exists_smoothPartitionOfUnity_isSubordinate_Ioo_int :
 end TauCeti
 
 open TauCeti in
-/-- Below a positive continuous function `δ` on `ℝ` there is a positive `C¹` function `Ψ` with
-`|Ψ'| ≤ 1`. -/
+/-- Below a positive continuous function {lean}`δ` on $`\mathbb{R}` there is a positive $`C^1`
+function $`\Psi` with $`|\Psi'| \le 1`. -/
 theorem Continuous.exists_contDiff_pos_le_abs_deriv_le_one {δ : ℝ → ℝ} (hδ : Continuous δ)
     (hδ0 : ∀ x, 0 < δ x) :
     ∃ Ψ : ℝ → ℝ, ContDiff ℝ 1 Ψ ∧ ∀ x, 0 < Ψ x ∧ Ψ x ≤ δ x ∧ |deriv Ψ x| ≤ 1 := by
@@ -104,9 +108,9 @@ theorem Continuous.exists_contDiff_pos_le_abs_deriv_le_one {δ : ℝ → ℝ} (h
     exact this.trans hs1'
 
 open Filter Function Metric Topology in
-/-- Let `K i` be pairwise disjoint compact subsets of `ℝ` forming a locally finite family. Above a
-continuous function `G` there is a smooth function `F` which is constant on a neighbourhood of
-each `K i`, with a value there above a prescribed constant `M i`. -/
+/-- Let $`K(i)` be pairwise disjoint compact subsets of $`\mathbb{R}` forming a locally finite
+family. Above a continuous function {lean}`G` there is a smooth function $`F` which is constant on a
+neighbourhood of each $`K(i)`, with a value there above a prescribed constant $`M(i)`. -/
 theorem Continuous.exists_contDiff_lt_eventuallyEq_const {G : ℝ → ℝ} (hG : Continuous G)
     {ι : Type*} {K : ι → Set ℝ} (hK : ∀ i, IsCompact (K i)) (hdisj : Pairwise (Disjoint on K))
     (hlf : LocallyFinite K) (M : ι → ℝ) :

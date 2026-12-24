@@ -9,37 +9,40 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.Geometry.Manifold.GroupAction.SmoothFunctions
 public import TauCeti.Geometry.Manifold.Quotient.Descent
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions on the orbit space of a group action
 
-Let a group `G` act freely and properly discontinuously on a manifold `M` by `C^n` maps. Then the
-orbit space `M ⧸ G` is a `C^n` manifold and the orbit projection `π : M → M ⧸ G` is a surjective
-`C^n` local diffeomorphism (`TauCeti.isLocalDiffeomorph_quotientMk`). Pullback along `π`
-identifies the `C^n` maps `M ⧸ G → F` with the invariant vectors of the representation
-`TauCeti.smoothFunctionRep` of `G` on the `C^n` maps `M → F`
-(`TauCeti.smoothQuotientEquivInvariants`): a `G`-invariant `C^n` map descends to a map on the
-orbit space (`ContMDiffMap.orbitRelQuotientLift`), which is again `C^n` because `π` is a local
-diffeomorphism.
+Let a group $`G` act freely and properly discontinuously on a manifold $`M` by $`C^n` maps. Then the
+orbit space $`M / G` is a $`C^n` manifold and the orbit projection $`\pi : M \to M / G` is a
+surjective $`C^n` local diffeomorphism ({name}`TauCeti.isLocalDiffeomorph_quotientMk`). Pullback
+along $`\pi` identifies the $`C^n` maps $`M / G \to F` with the invariant vectors of the
+representation {name}`TauCeti.smoothFunctionRep` of $`G` on the $`C^n` maps $`M \to F`
+({forward}`TauCeti.smoothQuotientEquivInvariants`): a $`G`-invariant $`C^n` map descends to a map on
+the orbit space ({name}`ContMDiffMap.orbitRelQuotientLift`), which is again $`C^n` because $`\pi` is
+a local diffeomorphism.
 
-This is how spectral problems on a quotient are lifted to its cover. If an operator `T` on the
-functions on `M` and an operator `S` on the functions on `M ⧸ G` are intertwined by pullback,
-`T (f ∘ π) = S f ∘ π`, then pullback identifies each eigenspace of `S` with the `G`-invariant
-vectors of the corresponding eigenspace of `T`
-(`TauCeti.eigenspaceEquivInvariantsInfEigenspace`). Sunada's theorem, which combines this with the
-representation theory of almost-conjugate subgroups, is in
-`TauCeti.Geometry.Manifold.Quotient.Sunada`.
+This is how spectral problems on a quotient are lifted to its cover. If an operator $`T` on the
+functions on $`M` and an operator $`S` on the functions on $`M / G` are intertwined by pullback,
+$`T (f \circ \pi) = S f \circ \pi`, then pullback identifies each eigenspace of $`S` with the
+$`G`-invariant vectors of the corresponding eigenspace of $`T`
+({forward}`TauCeti.eigenspaceEquivInvariantsInfEigenspace`). Sunada's theorem, which combines this
+with the representation theory of almost-conjugate subgroups, is in
+{module -checked}`TauCeti.Geometry.Manifold.Quotient.Sunada`.
 
 ## Main definitions and results
 
-* `TauCeti.smoothQuotientEquivInvariants`: pullback along the orbit projection is a linear
-  equivalence from the `C^n` maps on `M ⧸ G` onto the `G`-invariant `C^n` maps on `M`.
-* `TauCeti.eigenspaceEquivInvariantsInfEigenspace`: for operators intertwined by pullback, each
-  eigenspace on the orbit space is the space of invariant eigenvectors on `M`.
+* {forward}`TauCeti.smoothQuotientEquivInvariants`: pullback along the orbit projection is a linear
+  equivalence from the $`C^n` maps on $`M / G` onto the $`G`-invariant $`C^n` maps on $`M`.
+* {forward}`TauCeti.eigenspaceEquivInvariantsInfEigenspace`: for operators intertwined by pullback,
+  each eigenspace on the orbit space is the space of invariant eigenvectors on $`M`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -62,10 +65,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [T2Space M] [LocallyCompactSpace M] [IsManifold I n M]
 
 variable (𝕜 I M F n G) in
-/-- **Smooth functions on an orbit space are invariant smooth functions.** For a free, properly
-discontinuous action by `C^n` maps, pullback `f ↦ f ∘ π` along the orbit projection
-`π : M → M ⧸ G` is a linear equivalence from the `C^n` maps `M ⧸ G → F` onto the `G`-invariant
-`C^n` maps `M → F`. -/
+/-- *Smooth functions on an orbit space are invariant smooth functions.* For a free, properly
+discontinuous action by $`C^n` maps, pullback $`f \mapsto f \circ \pi` along the orbit projection
+$`\pi : M \to M / G` is a linear equivalence from the $`C^n` maps $`M / G \to F` onto the
+{lean}`G`-invariant $`C^n` maps $`M \to F`. -/
 def smoothQuotientEquivInvariants :
     C^n⟮I, MulAction.orbitRel.Quotient G M; 𝓘(𝕜, F), F⟯ ≃ₗ[𝕜]
       (smoothFunctionRep 𝕜 I M F n G).invariants where
@@ -94,11 +97,11 @@ theorem smoothQuotientEquivInvariants_symm_apply
         (mem_invariants_smoothFunctionRep_iff.1 f.property) :=
   (rfl)
 
-/-- **Eigenfunctions on an orbit space are invariant eigenfunctions.** If an operator `T` on the
-`C^n` maps `M → F` and an operator `S` on the `C^n` maps `M ⧸ G → F` are intertwined by pullback
-along the orbit projection, `T (u ∘ π) = S u ∘ π`, then pullback is a linear equivalence from each
-eigenspace of `S` onto the `G`-invariant vectors of the eigenspace of `T` for the same
-eigenvalue. -/
+/-- *Eigenfunctions on an orbit space are invariant eigenfunctions.* If an operator {lean}`T` on the
+$`C^n` maps $`M \to F` and an operator {lean}`S` on the $`C^n` maps $`M / G \to F` are intertwined
+by pullback along the orbit projection, $`T (u \circ \pi) = S u \circ \pi`, then pullback is a
+linear equivalence from each eigenspace of {lean}`S` onto the {lean}`G`-invariant vectors of the
+eigenspace of {lean}`T` for the same eigenvalue. -/
 def eigenspaceEquivInvariantsInfEigenspace {T : End 𝕜 C^n⟮I, M; 𝓘(𝕜, F), F⟯}
     {S : End 𝕜 C^n⟮I, MulAction.orbitRel.Quotient G M; 𝓘(𝕜, F), F⟯}
     (hTS : ∀ u, T (u.comp (smoothQuotientMk I M n G)) = (S u).comp (smoothQuotientMk I M n G))

@@ -8,40 +8,48 @@ module
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Veronese map of the two-sphere into the four-sphere
 
-The degree-two map `V : ℝ³ → ℝ⁵`,
+The degree-two map $`V : \mathbb{R}^3 \to \mathbb{R}^5`,
 
-`V(x, y, z) = (√3 (x² - y²) / 2, √3 xy, √3 xz, √3 yz, (2z² - x² - y²) / 2)`,
+$`V(x, y, z) = (\sqrt{3} (x^2 - y^2) / 2, \sqrt{3} xy, \sqrt{3} xz, \sqrt{3} yz, (2z^2 - x^2 - y^2) / 2)`,
 
-is `V(p) = B(p, p)` for an explicit symmetric bilinear map `B`. It satisfies `‖V(p)‖ = ‖p‖²`, so
-it maps the unit sphere `S²` into the unit sphere `S⁴`, and the Gram identity
-`⟪dV_p v, dV_p w⟫ = 3 ‖p‖² ⟪v, w⟫ + ⟪p, v⟫ ⟪p, w⟫` shows that the induced metric on `S²` is three
-times the round metric. Two points of `S²` have the same image exactly when they are equal or
-antipodal, as follows from the polarization identity and the equality case of Cauchy–Schwarz.
+is $`V(p) = B(p, p)` for an explicit symmetric bilinear map $`B`. It satisfies
+$`\|V(p)\| = \|p\|^2`, so it maps the unit sphere $`S^2` into the unit sphere $`S^4`, and the Gram
+identity
+$`\langle dV_p v, dV_p w\rangle = 3 \|p\|^2 \langle v, w\rangle + \langle p, v\rangle \langle p, w\rangle`
+shows that the induced metric on $`S^2` is three times the round metric. Two points of $`S^2` have
+the same image exactly when they are equal or antipodal, as follows from the polarization identity
+and the equality case of Cauchy–Schwarz.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Veronese.bilin`: the symmetric bilinear map `B : ℝ³ × ℝ³ → ℝ⁵`.
-* `TauCeti.Manifold.Veronese.veroneseMap`: the polynomial map `V(p) = B(p, p)`.
-* `TauCeti.Manifold.Veronese.veronese`: its restriction `S² → S⁴`.
+* {forward}`TauCeti.Manifold.Veronese.bilin`: the symmetric bilinear map
+  $`B : \mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}^5`.
+* {forward}`TauCeti.Manifold.Veronese.veroneseMap`: the polynomial map $`V(p) = B(p, p)`.
+* {forward}`TauCeti.Manifold.Veronese.veronese`: its restriction $`S^2 \to S^4`.
 
 ## Main results
 
-* `TauCeti.Manifold.Veronese.norm_veroneseMap`: `‖V(p)‖ = ‖p‖²`.
-* `TauCeti.Manifold.Veronese.inner_bilin_bilin`: the polarization identity of the bilinear model.
-* `TauCeti.Manifold.Veronese.inner_bilin_bilin_left`: the Gram identity of the differential.
-* `TauCeti.Manifold.Veronese.inner_mfderiv_veronese`: the induced metric is three times the
+* {forward}`TauCeti.Manifold.Veronese.norm_veroneseMap`: $`\|V(p)\| = \|p\|^2`.
+* {forward}`TauCeti.Manifold.Veronese.inner_bilin_bilin`: the polarization identity of the bilinear
+  model.
+* {forward}`TauCeti.Manifold.Veronese.inner_bilin_bilin_left`: the Gram identity of the
+  differential.
+* {forward}`TauCeti.Manifold.Veronese.inner_mfderiv_veronese`: the induced metric is three times the
   round metric.
-* `TauCeti.Manifold.Veronese.veroneseMap_eq_veroneseMap_iff`: the fibers on `ℝ³` are antipodal
-  pairs.
-* `TauCeti.Manifold.Veronese.veronese_eq_veronese_iff`: the corresponding result on `S²`.
+* {forward}`TauCeti.Manifold.Veronese.veroneseMap_eq_veroneseMap_iff`: the fibers on $`\mathbb{R}^3`
+  are antipodal pairs.
+* {forward}`TauCeti.Manifold.Veronese.veronese_eq_veronese_iff`: the corresponding result on $`S^2`.
 
 ## References
 
-* T. Takahashi, *Minimal immersions of Riemannian manifolds*, J. Math. Soc. Japan 18 (1966),
+* T. Takahashi, _Minimal immersions of Riemannian manifolds_, J. Math. Soc. Japan 18 (1966),
   380–385.
 -/
 
@@ -59,10 +67,10 @@ local notation "E₅" => EuclideanSpace ℝ (Fin 5)
 local notation "S²" => sphere (0 : E₃) 1
 local notation "S⁴" => sphere (0 : E₅) 1
 
-/-- `ℝ³` has dimension `2 + 1`, so its unit sphere is a surface. -/
+/-- $`\mathbb{R}^3` has dimension $`2 + 1`, so its unit sphere is a surface. -/
 local instance instFactFinrankThreeVeronese : Fact (finrank ℝ E₃ = 2 + 1) := ⟨by simp⟩
 
-/-- `ℝ⁵` has dimension `4 + 1`, so its unit sphere is a four-manifold. -/
+/-- $`\mathbb{R}^5` has dimension $`4 + 1`, so its unit sphere is a four-manifold. -/
 local instance instFactFinrankFiveVeronese : Fact (finrank ℝ E₅ = 4 + 1) := ⟨by simp⟩
 
 /-- The symmetric bilinear map whose diagonal is the Veronese map. -/
@@ -78,7 +86,8 @@ private def bilinLin : E₃ →ₗ[ℝ] E₃ →ₗ[ℝ] E₅ :=
     (fun p q q' ↦ by ext i; fin_cases i <;> simp [bilinFun] <;> ring)
     (fun c p q ↦ by ext i; fin_cases i <;> simp [bilinFun] <;> ring)
 
-/-- The symmetric bilinear map `B : ℝ³ × ℝ³ → ℝ⁵` with `V(p) = B(p, p)`. -/
+/-- The symmetric bilinear map $`B : \mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}^5` with
+$`V(p) = B(p, p)`. -/
 def bilin : E₃ →L[ℝ] E₃ →L[ℝ] E₅ :=
   bilinLin.toContinuousBilinearMap
 
@@ -93,7 +102,7 @@ theorem bilin_comm (p q : E₃) : bilin p q = bilin q p := by
   ext i
   fin_cases i <;> simp <;> ring
 
-/-- **The Veronese map** `V(p) = B(p, p)` of `ℝ³` into `ℝ⁵`. -/
+/-- *The Veronese map* $`V(p) = B(p, p)` of $`\mathbb{R}^3` into $`\mathbb{R}^5`. -/
 def veroneseMap (p : E₃) : E₅ := bilin p p
 
 /-- The Veronese map is the diagonal of its symmetric bilinear model. -/
@@ -139,18 +148,20 @@ theorem inner_bilin_bilin (p q p' q' : E₃) :
   simp [PiLp.inner_apply, Fin.sum_univ_three, mul_comm]
   ring
 
-/-- `‖V(p)‖² = ‖p‖⁴`. -/
+/-- $`\|V(p)\|^2 = \|p\|^4`. -/
 theorem inner_veroneseMap_self (p : E₃) : ⟪veroneseMap p, veroneseMap p⟫_ℝ = ⟪p, p⟫_ℝ ^ 2 := by
   rw [veroneseMap_def, inner_bilin_bilin]
   ring
 
-/-- `‖V(p)‖ = ‖p‖²`. -/
+/-- $`\|V(p)\| = \|p\|^2`. -/
 @[simp]
 theorem norm_veroneseMap (p : E₃) : ‖veroneseMap p‖ = ‖p‖ ^ 2 := by
   rw [← sq_eq_sq₀ (norm_nonneg _) (by positivity), ← real_inner_self_eq_norm_sq,
     inner_veroneseMap_self, real_inner_self_eq_norm_sq]
 
-/-- **The Gram identity**: `⟪B(p, v), B(p, w)⟫ = (3 ‖p‖² ⟪v, w⟫ + ⟪p, v⟫ ⟪p, w⟫) / 4`. -/
+/-- *The Gram identity*:
+$`\langle B(p, v), B(p, w)\rangle = (3 \|p\|^2 \langle v, w\rangle + \langle p, v\rangle \langle p, w\rangle) / 4`.
+-/
 theorem inner_bilin_bilin_left (p v w : E₃) :
     ⟪bilin p v, bilin p w⟫_ℝ = (3 * ⟪p, p⟫_ℝ * ⟪v, w⟫_ℝ + ⟪p, v⟫_ℝ * ⟪p, w⟫_ℝ) / 4 := by
   rw [inner_bilin_bilin, real_inner_comm v p]
@@ -159,7 +170,7 @@ theorem inner_bilin_bilin_left (p v w : E₃) :
 theorem contDiff_veroneseMap {n : WithTop ℕ∞} : ContDiff ℝ n veroneseMap :=
   bilin.contDiff_apply_self
 
-/-- The differential of the Veronese map is `v ↦ 2 B(p, v)`. -/
+/-- The differential of the Veronese map is $`v \mapsto 2 B(p, v)`. -/
 theorem hasFDerivAt_veroneseMap (p : E₃) : HasFDerivAt veroneseMap ((2 : ℝ) • bilin p) p := by
   have heq : bilin.flip p + bilin p = (2 : ℝ) • bilin p := by
     ext v
@@ -171,7 +182,7 @@ theorem hasFDerivAt_veroneseMap (p : E₃) : HasFDerivAt veroneseMap ((2 : ℝ) 
 theorem fderiv_veroneseMap_apply (p v : E₃) : fderiv ℝ veroneseMap p v = (2 : ℝ) • bilin p v := by
   rw [(hasFDerivAt_veroneseMap p).fderiv, smul_apply]
 
-/-- **The Veronese map** `S² → S⁴`. -/
+/-- *The Veronese map* $`S^2 \to S^4`. -/
 def veronese (p : S²) : S⁴ :=
   ⟨veroneseMap p, by
     rw [mem_sphere_zero_iff_norm, norm_veroneseMap, norm_eq_of_mem_sphere p, one_pow]⟩
@@ -187,8 +198,8 @@ theorem veronese_neg (p : S²) : veronese (-p) = veronese p := by
   apply Subtype.ext
   simp only [coe_veronese, coe_neg_sphere, veroneseMap_neg]
 
-/-- The differential of the Veronese map of spheres, read in `ℝ⁵`, is `2 B(p, ·)` applied to the
-tangent vector read in `ℝ³`. -/
+/-- The differential of the Veronese map of spheres, read in $`\mathbb{R}^5`, is $`2 B(p, \cdot)`
+applied to the tangent vector read in $`\mathbb{R}^3`. -/
 theorem mvfderiv_subtypeVal_mfderiv_veronese (p : S²) (v : TangentSpace (𝓡 2) p) :
     mvfderiv (𝓡 4) ((↑) : S⁴ → E₅) (veronese p) (mfderiv (𝓡 2) (𝓡 4) veronese p v) =
       (2 : ℝ) • bilin p (mvfderiv (𝓡 2) ((↑) : S² → E₃) p v) := by
@@ -202,7 +213,7 @@ theorem mvfderiv_subtypeVal_mfderiv_veronese (p : S²) (v : TangentSpace (𝓡 2
   rw [fderiv_veroneseMap_apply] at h
   exact h
 
-/-- **The induced metric of the Veronese map is three times the round metric.** -/
+/-- *The induced metric of the Veronese map is three times the round metric.* -/
 theorem inner_mfderiv_veronese (p : S²) (v w : TangentSpace (𝓡 2) p) :
     ⟪mfderiv (𝓡 2) (𝓡 4) veronese p v, mfderiv (𝓡 2) (𝓡 4) veronese p w⟫_ℝ = 3 * ⟪v, w⟫_ℝ := by
   rw [inner_tangentSpace_sphere, mvfderiv_subtypeVal_mfderiv_veronese,
@@ -212,7 +223,7 @@ theorem inner_mfderiv_veronese (p : S²) (v w : TangentSpace (𝓡 2) p) :
   simp only [conj_trivial]
   ring
 
-/-- The fibers of the Veronese map on `ℝ³` are antipodal pairs. -/
+/-- The fibers of the Veronese map on $`\mathbb{R}^3` are antipodal pairs. -/
 theorem veroneseMap_eq_veroneseMap_iff {p q : E₃} :
     veroneseMap p = veroneseMap q ↔ q = p ∨ q = -p := by
   constructor
@@ -246,7 +257,7 @@ theorem veroneseMap_eq_veroneseMap_iff {p q : E₃} :
     · rfl
     · exact (veroneseMap_neg p).symm
 
-/-- **The fibers of the Veronese map are antipodal pairs.** -/
+/-- *The fibers of the Veronese map are antipodal pairs.* -/
 theorem veronese_eq_veronese_iff {p q : S²} : veronese p = veronese q ↔ q = p ∨ q = -p := by
   simp only [Subtype.ext_iff, coe_veronese, veroneseMap_eq_veroneseMap_iff, coe_neg_sphere]
 

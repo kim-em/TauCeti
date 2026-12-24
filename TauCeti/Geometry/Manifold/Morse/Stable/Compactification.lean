@@ -19,28 +19,28 @@ set_option doc.verso true
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
 adapted to $`f`, and $`p`, $`r` critical points. Choose levels $`c(i)`, for $`i` in a type $`\iota`,
-strictly between $`f(r)` and $`f(p)` and containing no critical point. A trajectory from $`p` to $`r`
-crosses each level $`c(i)` exactly once, so it is recorded by the family $`w : \iota \to M` of its
-points on the levels ({forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`). Its
+strictly between $`f(r)` and $`f(p)` and containing no critical point. A trajectory from $`p` to
+$`r` crosses each level $`c(i)` exactly once, so it is recorded by the family $`w : \iota \to M` of
+its points on the levels ({forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`). Its
 compactified space is the closure of these records in the compact Hausdorff space $`\iota \to M`; it
 is compact and Hausdorff because $`\iota \to M` is. For countable $`\iota` the space $`\iota \to M`
 is moreover metrizable, so the closure is described by limits of sequences.
 
 A _broken trajectory_ from $`p` to $`r` is a chain of critical points
-$`p = x 0, x 1, \ldots, x k = r`, consecutive ones distinct, with a point $`z(j)` on a trajectory from
-$`x(j)` to $`x(j + 1)` for each $`j`. The values of $`f` decrease strictly along the chain, so each
-level $`c(i)` is crossed by exactly one component, and a broken trajectory is recorded in the same
-way, by the points of its components on the levels
+$`p = x 0, x 1, \ldots, x k = r`, consecutive ones distinct, with a point $`z(j)` on a trajectory
+from $`x(j)` to $`x(j + 1)` for each $`j`. The values of $`f` decrease strictly along the chain, so
+each level $`c(i)` is crossed by exactly one component, and a broken trajectory is recorded in the
+same way, by the points of its components on the levels
 ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`). An unbroken trajectory is
 a broken one with a single component
 ({forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords_subset_morseBrokenTrajectoryRecords`).
 
 The main results are:
 
-* *Broken convergence is convergence of the records.* If points $`u(a)` of trajectories converge to a
-  broken trajectory in the sense of Morse theory, meaning that for each component $`j` the points of
-  their orbits at suitable times $`s(j, a)` converge to $`z(j)`, then their records converge to a record
-  of that broken trajectory
+* *Broken convergence is convergence of the records.* If points $`u(a)` of trajectories converge to
+  a broken trajectory in the sense of Morse theory, meaning that for each component $`j` the points
+  of their orbits at suitable times $`s(j, a)` converge to $`z(j)`, then their records converge to a
+  record of that broken trajectory
   ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_mem_morseBrokenTrajectoryRecords`). This
   needs no transversality.
 * *The compactification adds only broken trajectories.* Under the Morse–Smale condition every point
@@ -65,10 +65,10 @@ This generalizes the compactified space of index-two trajectories of
 {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Compactification`, which records them on
 two levels in $`M \times M`, to any index difference and any family of levels, countable for the
 closure result. That every broken trajectory is a limit of unbroken ones needs gluing; it is
-{name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.Compactification")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`. Charts of the
-compactified space near broken trajectories are only constructed for index two
-({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Gluing") (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet)}`IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet` in the namespace
-{name}`TauCeti.IsAdaptedPseudoGradient`).
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.Compactification")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`.
+Charts of the compactified space near broken trajectories are only constructed for index two
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Gluing") (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet)}`IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
 ## Main declarations
 
@@ -96,8 +96,8 @@ In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_morseTrajectoryRecords_of_chain_one)}`mem_morseTrajectoryRecords_of_chain_one`:
   conversely, a broken trajectory with one component is unbroken.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_morseTrajectoryRecords_of_forall_notMem)}`morseBrokenTrajectoryRecords_eq_morseTrajectoryRecords_of_forall_notMem`:
-  when no critical value lies strictly between $`f(r)` and $`f(p)`, every broken trajectory from $`p` to
-  $`r` is unbroken.
+  when no critical value lies strictly between $`f(r)` and $`f(p)`, every broken trajectory from
+  $`p` to $`r` is unbroken.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_mem_morseBrokenTrajectoryRecords)}`exists_tendsto_mem_morseBrokenTrajectoryRecords`:
   broken convergence of trajectories gives convergence of their records.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords_subset)}`IsMorseSmale.closure_morseTrajectoryRecords_subset`:
@@ -144,9 +144,10 @@ def morseTrajectoryRecords (p r : M) (c : ι → ℝ) : Set (ι → M) :=
     ∀ i, f (w i) = c i ∧ ∃ t, hX.flow t y = w i}
 
 /-- The broken trajectories from {lean}`p` to {lean}`r` recorded on the levels {lean}`c`: the
-families $`w` of points with $`f(w(i)) = c(i)` that each lie on a component of one broken trajectory.
-A broken trajectory is a chain of critical points $`p = x 0, \ldots, x k = r`, consecutive ones
-distinct, with a point $`z(j)` of a trajectory from $`x(j)` to $`x(j + 1)` for each $`j`. -/
+families $`w` of points with $`f(w(i)) = c(i)` that each lie on a component of one broken
+trajectory. A broken trajectory is a chain of critical points $`p = x 0, \ldots, x k = r`,
+consecutive ones distinct, with a point $`z(j)` of a trajectory from $`x(j)` to $`x(j + 1)` for each
+$`j`. -/
 def morseBrokenTrajectoryRecords (p r : M) (c : ι → ℝ) : Set (ι → M) :=
   {w | ∃ (k : ℕ) (x : Fin (k + 1) → M) (z : Fin k → M), x 0 = p ∧ x (Fin.last k) = r ∧
     (∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0) ∧ (∀ j : Fin k, x j.castSucc ≠ x j.succ) ∧
@@ -205,8 +206,8 @@ theorem antitone_apply_of_chain {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k →
       (hX.mem_Icc_of_mem_unstableSet_inter_stableSet (hz j)).2
 
 /-- *Prolonging a broken trajectory by one trajectory.* A chain {lean}`x` joined by trajectories
-through the components $`z(j)`, followed by a trajectory through {lean}`y` from its last point $`x(k)`
-to a point $`r \ne x k`, is the chain {forward_lean}`Fin.snoc x r` joined by the components
+through the components $`z(j)`, followed by a trajectory through {lean}`y` from its last point
+$`x(k)` to a point $`r \ne x k`, is the chain {forward_lean}`Fin.snoc x r` joined by the components
 {forward_lean}`Fin.snoc z y`. -/
 theorem chain_snoc {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M} {r y : M}
     (hxne : ∀ j : Fin k, x j.castSucc ≠ x j.succ)
@@ -324,11 +325,12 @@ private theorem exists_lt_lt_of_chain {p r : M}
     (hx0 ▸ hc.2) (hxk ▸ hc.1)
 
 /-- *Broken convergence gives convergence of the records.* Let {lean}`x`, {lean}`z` be a broken
-trajectory from {lean}`p` to {lean}`r`, and $`u(a)` points converging to it in the sense that for each
-component $`j` the points of their orbits at the times $`s(j, a)` converge to $`z(j)`. If $`w(a)` records
-the orbit of $`u(a)` on regular levels $`c(i)` strictly between {lean}`f r` and {lean}`f p`, then the
-records $`w(a)` converge to a record of the broken trajectory: the point of $`w(a)` on the level $`c(i)`
-converges to the point where the component crossing that level meets it. -/
+trajectory from {lean}`p` to {lean}`r`, and $`u(a)` points converging to it in the sense that for
+each component $`j` the points of their orbits at the times $`s(j, a)` converge to $`z(j)`. If
+$`w(a)` records the orbit of $`u(a)` on regular levels $`c(i)` strictly between {lean}`f r` and
+{lean}`f p`, then the records $`w(a)` converge to a record of the broken trajectory: the point of
+$`w(a)` on the level $`c(i)` converges to the point where the component crossing that level meets
+it. -/
 theorem exists_tendsto_mem_morseBrokenTrajectoryRecords
     {p r : M} {c : ι → ℝ} (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0)
     (hc : ∀ i, c i ∈ Ioo (f r) (f p)) {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M}
@@ -359,7 +361,8 @@ theorem exists_tendsto_mem_morseBrokenTrajectoryRecords
 
 /-- *The records of unbroken trajectories form a copy of a level slice.* Reading off the point on
 the level {lean}`c i₀` identifies the records of trajectories from {lean}`p` to {lean}`r` on levels
-strictly between {lean}`f r` and {lean}`f p` with the level slice $`W^u(p) \cap W^s(r) \cap \{f = c(i_0)\}`. -/
+strictly between {lean}`f r` and {lean}`f p` with the level slice
+$`W^u(p) \cap W^s(r) \cap \{f = c(i_0)\}`. -/
 theorem exists_homeomorph_morseTrajectoryRecords {p r : M} (hpr : p ≠ r) {c : ι → ℝ}
     (hc : ∀ i, c i ∈ Ioo (f r) (f p)) (i₀ : ι) :
     ∃ Φ : hX.morseTrajectoryRecords p r c ≃ₜ
@@ -451,11 +454,11 @@ theorem add_manifoldMorseIndex_le_of_chain (h : hX.IsMorseSmale) (hf : IsMorse �
 
 /-- *The compactified space of trajectories adds only broken trajectories.* Let {lean}`X` satisfy
 the Morse–Smale condition, and record the trajectories from {lean}`p` to {lean}`r` on countably many
-levels $`c(i)` strictly between {lean}`f r` and {lean}`f p` that contain no critical point. Then every
-limit of records of trajectories from {lean}`p` to {lean}`r` is the record of a broken trajectory
-from {lean}`p` to {lean}`r`. The Morse indices along its chain of critical points decrease strictly
-({name}`IsMorseSmale.strictAnti_manifoldMorseIndex_of_chain`), so a limit with $`k` components has
-$`k + \operatorname{ind}(r) \le \operatorname{ind}(p)`
+levels $`c(i)` strictly between {lean}`f r` and {lean}`f p` that contain no critical point. Then
+every limit of records of trajectories from {lean}`p` to {lean}`r` is the record of a broken
+trajectory from {lean}`p` to {lean}`r`. The Morse indices along its chain of critical points
+decrease strictly ({name}`IsMorseSmale.strictAnti_manifoldMorseIndex_of_chain`), so a limit with
+$`k` components has $`k + \operatorname{ind}(r) \le \operatorname{ind}(p)`
 ({name}`IsMorseSmale.add_manifoldMorseIndex_le_of_chain`). Countability makes $`\iota \to M`
 metrizable, so that its closure is sequential. -/
 theorem closure_morseTrajectoryRecords_subset [Countable ι] (h : hX.IsMorseSmale)

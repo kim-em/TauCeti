@@ -7,42 +7,49 @@ module
 
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle
 public import TauCeti.Topology.VectorBundle.Orientation.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orientability of the line bundles `𝒪(k)` on real projective space
+# Orientability of the line bundles $`\mathcal{O}(k)` on real projective space
 
-The real line bundle `𝒪(k)` on `ℝℙⁿ = ℙ ℝ (Fin (n + 1) → ℝ)` (`Projectivization.twistCore k`) is
-glued from the trivial lines over the standard affine opens `U_i = {[v] | v i ≠ 0}` along the
-transition functions `[v] ↦ (v i / v j) ^ k`. This file shows that for `n ≥ 1` it is orientable
-exactly when `k` is even (`Projectivization.nonempty_vectorBundleOrientation_twistCore_iff`).
+The real line bundle $`\mathcal{O}(k)` on $`\mathbb{RP}^n` =
+{forward_lean (ns := Projectivization)}`Projectivization ℝ (Fin (n + 1) → ℝ)`
+({name}`Projectivization.twistCore` of $`k`) is glued from the trivial lines over the standard
+affine opens $`U_i = \{[v] \mid v(i) \ne 0\}` along the transition functions
+$`[v] \mapsto (v i / v j)^k`. This file shows that for $`n \ge 1` it is orientable exactly when $`k`
+is even ({forward}`Projectivization.nonempty_vectorBundleOrientation_twistCore_iff`).
 
-For even `k` the transition functions are positive on the overlaps, so the standard charts form a
-positive atlas, which orients the bundle (`VectorBundleCore.orientationOfPositiveAtlas`). For odd
-`k` and `n ≥ 1`, consider the points `[1 : c : 0 : ⋯ : 0]` for `c = ±1`, which lie in both `U_0`
-and `U_1`. The open sets `U_0` and `U_1` are copies of `ℝⁿ`, hence connected
-(`Projectivization.isPreconnected_affineOpen`), so an orientation reads as a single orientation of
-`ℝ` in each of the two charts. At `[1 : c : 0 : ⋯ : 0]` the two readings differ by the sign of
-the transition `(1 / c) ^ k`, which is `1` for `c = 1` and `-1` for `c = -1`, a contradiction
-(`TauCeti.VectorBundleOrientation.isEmpty_of_det_coordChangeL_pos_of_neg`). For `n = 0` the space
-`ℝℙ⁰` is a point and every `𝒪(k)` is orientable.
+For even $`k` the transition functions are positive on the overlaps, so the standard charts form a
+positive atlas, which orients the bundle ({name}`VectorBundleCore.orientationOfPositiveAtlas`). For
+odd $`k` and $`n \ge 1`, consider the points $`[1 : c : 0 : \cdots : 0]` for $`c = \pm1`, which lie
+in both $`U_0` and $`U_1`. The open sets $`U_0` and $`U_1` are copies of $`\mathbb{R}^n`, hence
+connected ({name}`Projectivization.isPreconnected_affineOpen`), so an orientation reads as a single
+orientation of $`\mathbb{R}` in each of the two charts. At $`[1 : c : 0 : \cdots : 0]` the two
+readings differ by the sign of the transition $`(1 / c)^k`, which is $`1` for $`c = 1` and $`-1` for
+$`c = -1`, a contradiction
+({name}`TauCeti.VectorBundleOrientation.isEmpty_of_det_coordChangeL_pos_of_neg`). For $`n = 0` the
+space $`\mathbb{RP}^0` is a point and every $`\mathcal{O}(k)` is orientable.
 
-For `n = 1`, `ℝℙ¹` is a circle and `𝒪(1)` and the tautological bundle `𝒪(-1)` are the Möbius line
-bundle, the simplest bundle that is not orientable. This is the case in which the integral Thom
-comparison for a Morse–Bott critical circle of index one with this negative normal bundle needs the
-orientation local system of the bundle: the zeroth homology of the circle with coefficients in that
-local system is `ℤ/2` rather than `ℤ`.
+For $`n = 1`, $`\mathbb{RP}^1` is a circle and $`\mathcal{O}(1)` and the tautological bundle
+$`\mathcal{O}(-1)` are the Möbius line bundle, the simplest bundle that is not orientable. This is
+the case in which the integral Thom comparison for a Morse–Bott critical circle of index one with
+this negative normal bundle needs the orientation local system of the bundle: the zeroth homology of
+the circle with coefficients in that local system is $`\mathbb{Z}/2` rather than $`\mathbb{Z}`.
 
 ## Main results
 
-* `Projectivization.nonempty_vectorBundleOrientation_twistCore_iff`: `𝒪(k)` on `ℝℙⁿ` is orientable
-  if and only if `n = 0` or `k` is even.
-* `Projectivization.isEmpty_vectorBundleOrientation_twistCore`: for `n ≠ 0` and odd `k`, in
-  particular for the Möbius line bundles `𝒪(±1)` on `ℝℙ¹`, `𝒪(k)` is not orientable.
+* {forward}`Projectivization.nonempty_vectorBundleOrientation_twistCore_iff`: $`\mathcal{O}(k)` on
+  $`\mathbb{RP}^n` is orientable if and only if $`n = 0` or $`k` is even.
+* {forward}`Projectivization.isEmpty_vectorBundleOrientation_twistCore`: for $`n \ne 0` and odd
+  $`k`, in particular for the Möbius line bundles $`\mathcal{O}(\pm1)` on $`\mathbb{RP}^1`,
+  $`\mathcal{O}(k)` is not orientable.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §2 (the canonical line bundle on `ℝℙⁿ`) and §9 (orientations).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §2 (the canonical line bundle on $`\mathbb{RP}^n`) and §9 (orientations).
 -/
 
 public section
@@ -56,9 +63,9 @@ namespace Projectivization
 
 variable {n : ℕ} {ι : Type*} [Fintype ι]
 
-/-- **`𝒪(k)` is not orientable for odd `k`.** For `n ≠ 0` and odd `k`, the line bundle `𝒪(k)` on
-`ℝℙⁿ` has no orientation. For `n = 1` and `k = ±1` this is the Möbius line bundle on the circle
-`ℝℙ¹`. -/
+/-- *$`\mathcal{O}(k)` is not orientable for odd {lean}`k`.* For $`n \ne 0` and odd {lean}`k`, the
+line bundle $`\mathcal{O}(k)` on $`\mathbb{RP}^n` has no orientation. For $`n = 1` and $`k = \pm1`
+this is the Möbius line bundle on the circle $`\mathbb{RP}^1`. -/
 theorem isEmpty_vectorBundleOrientation_twistCore (hι : Fintype.card ι = 1) (hn : n ≠ 0)
     {k : ℤ} (hk : Odd k) :
     IsEmpty (TauCeti.VectorBundleOrientation ℝ (twistCore (𝕜 := ℝ) (n := n) k).Fiber ι) := by
@@ -91,9 +98,9 @@ theorem isEmpty_vectorBundleOrientation_twistCore (hι : Fintype.card ι = 1) (h
       ((twistCore_baseSet k 1).ge (hp1 (neg_ne_zero.2 one_ne_zero)))]
     simp [htr, hk.neg_one_zpow]
 
-/-- **Orientability of `𝒪(k)` on `ℝℙⁿ`.** The line bundle `𝒪(k)` on `ℝℙⁿ` is orientable if and
-only if `n = 0` or `k` is even. For even `k` its transition functions are positive, and for
-`n = 0` the base is a point. -/
+/-- *Orientability of $`\mathcal{O}(k)` on $`\mathbb{RP}^n`.* The line bundle $`\mathcal{O}(k)` on
+$`\mathbb{RP}^n` is orientable if and only if $`n = 0` or {lean}`k` is even. For even {lean}`k` its
+transition functions are positive, and for $`n = 0` the base is a point. -/
 theorem nonempty_vectorBundleOrientation_twistCore_iff (hι : Fintype.card ι = 1) (k : ℤ) :
     Nonempty (TauCeti.VectorBundleOrientation ℝ (twistCore (𝕜 := ℝ) (n := n) k).Fiber ι) ↔
       n = 0 ∨ Even k := by

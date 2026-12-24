@@ -13,27 +13,31 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.Orientation.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation-preserving charts
 
-Every interior point of an oriented positive-dimensional real manifold has an
-orientation-preserving `C^n` chart into any oriented real normed space of the same dimension,
-for `n ≠ 0`. Its source can lie inside any prescribed open neighborhood
-(see `exists_partialDiffeomorph_isOrientationPreservingAt_of_isInteriorPoint` in the namespace
-`TauCeti.Manifold.Orientation`).
-On a boundaryless manifold this applies at every point
-(`TauCeti.Manifold.Orientation.exists_partialDiffeomorph_isOrientationPreservingAt`).
+Every interior point of an oriented positive-dimensional real manifold has an orientation-preserving
+$`C^n` chart into any oriented real normed space of the same dimension, for $`n \ne 0`. Its source
+can lie inside any prescribed open neighborhood (see
+{forward (full := TauCeti.Manifold.Orientation.exists_partialDiffeomorph_isOrientationPreservingAt_of_isInteriorPoint)}`exists_partialDiffeomorph_isOrientationPreservingAt_of_isInteriorPoint`
+in the namespace {name}`TauCeti.Manifold.Orientation`). On a boundaryless manifold this applies at
+every point
+({forward}`TauCeti.Manifold.Orientation.exists_partialDiffeomorph_isOrientationPreservingAt`).
 
-For surfaces, specialize the target to `ℂ` with the model orientation induced by
-`Complex.orientation`. These real-smooth ℂ-valued coordinates transfer orientation-sensitive
-planar notions, such as signed turning and the boundary orientation with the domain on the left,
-to the surface. The inverse parametrization preserves orientation by
-`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.partialDiffeomorph_symm`.
+For surfaces, specialize the target to $`\mathbb{C}` with the model orientation induced by
+{name (scope := "Mathlib.Analysis.InnerProductSpace.TwoDim")}`Complex.orientation`. These
+real-smooth ℂ-valued coordinates transfer orientation-sensitive planar notions, such as signed
+turning and the boundary orientation with the domain on the left, to the surface. The inverse
+parametrization preserves orientation by
+{name}`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.partialDiffeomorph_symm`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 15.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 15.
 -/
 
 public section
@@ -80,8 +84,8 @@ private theorem exists_partialDiffeomorph_isOrientationPreservingAt_self
     rw [PartialDiffeomorph.coe_trans, ContinuousLinearEquiv.coe_toPartialDiffeomorph]
     exact (isOrientationReversingAt_of_det_neg oF L hL (χ₁ x₀)).comp hr
 
-/-- An interior point of an oriented manifold has a `C^n` chart into any oriented
-positive-dimensional real normed space of the same dimension, for `n ≠ 0`, preserving
+/-- An interior point of an oriented manifold has a $`C^n` chart into any oriented
+positive-dimensional real normed space of the same dimension, for $`n \ne 0`, preserving
 orientations throughout its source and contained in the prescribed open neighborhood. -/
 theorem exists_partialDiffeomorph_isOrientationPreservingAt_of_isInteriorPoint
     (o : Manifold.Orientation I M ι) (oF : Manifold.Orientation 𝓘(ℝ, F) F ι)
@@ -102,8 +106,8 @@ theorem exists_partialDiffeomorph_isOrientationPreservingAt_of_isInteriorPoint
     rw [PartialDiffeomorph.coe_restrOpen]
     exact hON hx.2.1
 
-/-- Every point of an oriented boundaryless manifold has a `C^n` chart into an oriented
-positive-dimensional real normed space of the same dimension, for `n ≠ 0`, preserving
+/-- Every point of an oriented boundaryless manifold has a $`C^n` chart into an oriented
+positive-dimensional real normed space of the same dimension, for $`n \ne 0`, preserving
 orientations throughout its source and contained in the prescribed open neighborhood. -/
 theorem exists_partialDiffeomorph_isOrientationPreservingAt [BoundarylessManifold I M]
     (o : Manifold.Orientation I M ι) (oF : Manifold.Orientation 𝓘(ℝ, F) F ι)

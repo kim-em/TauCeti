@@ -12,43 +12,47 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.ChangeOfVariables
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large balls in a manifold with an asymptotically Euclidean end
 
-Let `φ` be an asymptotically Euclidean end of order `t > 0` of a Riemannian manifold `M`, and let
-`p` be any point of `M`. This file shows that the Riemannian volume of the metric ball `B_r(p)` is
-asymptotically at least the Euclidean volume `ωₙ rⁿ` of a ball of the same radius in `ℝⁿ`:
+Let $`\varphi` be an asymptotically Euclidean end of order $`t > 0` of a Riemannian manifold $`M`,
+and let $`p` be any point of $`M`. This file shows that the Riemannian volume of the metric ball
+$`B_r(p)` is asymptotically at least the Euclidean volume $`\omega_n r^n` of a ball of the same
+radius in $`\mathbb{R}^n`:
 
-`liminf_{r → ∞} Vol(B_r(p)) / (ωₙ rⁿ) ≥ 1`.
+$`\liminf_{r \to \infty} \operatorname{Vol}(B_r(p)) / (\omega_n r^n) \ge 1`.
 
-Two facts about the end combine. The ratio of the Riemannian distance from `p` to `φ x` and of
-`‖x‖` tends to `1` (`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_dist_div_norm`), so for `q < 1`
-the ball `B_r(p)` contains the image of the Euclidean annulus `{a < ‖x‖ < q r}` for a fixed `a`
-and every `r`. The volume density
-`√(det g)` of the end tends to `1`
-(`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_sqrt_det_pullbackMetricCoeff_sub_one`),
-so by the change of variables formula for the Riemannian volume the image of that annulus has
-volume at least `q` times its Euclidean volume, which is `qⁿ ωₙ rⁿ` up to a constant.
+Two facts about the end combine. The ratio of the Riemannian distance from $`p` to $`\varphi x` and
+of $`\|x\|` tends to $`1` ({name}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_dist_div_norm`), so
+for $`q < 1` the ball $`B_r(p)` contains the image of the Euclidean annulus $`\{a < \|x\| < q r\}`
+for a fixed $`a` and every $`r`. The volume density $`\sqrt{\det g}` of the end tends to $`1`
+({name}`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_sqrt_det_pullbackMetricCoeff_sub_one`),
+so by the change of variables formula for the Riemannian volume the image of that annulus has volume
+at least $`q` times its Euclidean volume, which is $`q^n \omega_n r^n` up to a constant.
 
-Only the end enters: nothing is assumed about the rest of `M`, which may have other ends or be
-incomplete. Combined with the Bishop–Gromov inequality, which bounds the same ratio by `1` when
+Only the end enters: nothing is assumed about the rest of $`M`, which may have other ends or be
+incomplete. Combined with the Bishop–Gromov inequality, which bounds the same ratio by $`1` when
 the Ricci curvature is nonnegative, this lower bound forces equality in volume comparison, the
 input to the rigidity of a complete manifold with nonnegative Ricci curvature and an
 asymptotically Euclidean end.
 
 ## Main results
 
-* `TauCeti.IsAsymptoticallyEuclideanEnd.setLIntegral_riemannianVolume_image`: change of variables
-  along an end, with the volume density `√(det g)` of its metric coefficients as Jacobian.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.eventually_mul_volume_ball_le_riemannianVolume_ball`: for
-  every `c < 1`, eventually `c ωₙ rⁿ ≤ Vol(B_r(p))`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.one_le_liminf_riemannianVolume_ball_div_volume_ball`:
-  `liminf_{r → ∞} Vol(B_r(p)) / (ωₙ rⁿ) ≥ 1`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.setLIntegral_riemannianVolume_image`: change of
+  variables along an end, with the volume density $`\sqrt{\det g}` of its metric coefficients as
+  Jacobian.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.eventually_mul_volume_ball_le_riemannianVolume_ball`:
+  for every $`c < 1`, eventually $`c \omega_n r^n \le \operatorname{Vol}(B_r(p))`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.one_le_liminf_riemannianVolume_ball_div_volume_ball`:
+  $`\liminf_{r \to \infty} \operatorname{Vol}(B_r(p)) / (\omega_n r^n) \ge 1`.
 
 ## References
 
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
 -/
 
 public section
@@ -73,10 +77,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- **Change of variables along an end.** Integrating a nonnegative function `f` over the image
-under an end of a measurable subset `s` of the exterior of its ball, against the Riemannian volume,
-is integrating `f ∘ φ` over `s` against Lebesgue measure weighted by the volume density
-`√(det g)` of the pulled-back metric coefficients. The function `f` need not be measurable. -/
+/-- *Change of variables along an end.* Integrating a nonnegative function {lean}`f` over the image
+under an end of a measurable subset {lean}`s` of the exterior of its ball, against the Riemannian
+volume, is integrating $`f \circ \varphi` over {lean}`s` against Lebesgue measure weighted by the
+volume density $`\sqrt{\det g}` of the pulled-back metric coefficients. The function {lean}`f` need
+not be measurable. -/
 theorem setLIntegral_riemannianVolume_image (h : IsAsymptoticallyEuclideanEnd I t R φ)
     {s : Set (EuclideanSpace ℝ (Fin n))} (hs : MeasurableSet s) (hsR : s ⊆ (closedBall 0 R)ᶜ)
     (f : M → ℝ≥0∞) :
@@ -102,9 +107,9 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
   {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- For `0 < q < 1`, the metric ball `B_r(p)` has volume at least `q ^ (n + 1) ωₙ rⁿ`, up to an
-additive constant: it contains the image of the annulus `{a < ‖x‖ < q r}`, on which the volume
-density is at least `q`. -/
+/-- For $`0 < q < 1`, the metric ball $`B_r(p)` has volume at least $`q^{n + 1} \omega_n r^n`, up to
+an additive constant: it contains the image of the annulus $`\{a < \|x\| < q r\}`, on which the
+volume density is at least {lean}`q`. -/
 private theorem exists_ofReal_pow_mul_volume_ball_le (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (ht : 0 < t) (p : M) {q : ℝ} (hq₀ : 0 < q) (hq₁ : q < 1) :
     ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ r,
@@ -158,9 +163,10 @@ private theorem exists_ofReal_pow_mul_volume_ball_le (h : IsAsymptoticallyEuclid
         gcongr
         exact himage.trans (measure_mono hsball)
 
-/-- **Large balls are at least Euclidean.** On a manifold with an asymptotically Euclidean end of
-positive order, for every point `p` and every `c < 1`, the metric ball `B_r(p)` eventually has
-Riemannian volume at least `c` times the volume `ωₙ rⁿ` of a Euclidean ball of the same radius. -/
+/-- *Large balls are at least Euclidean.* On a manifold with an asymptotically Euclidean end of
+positive order, for every point {lean}`p` and every $`c < 1`, the metric ball $`B_r(p)` eventually
+has Riemannian volume at least {lean}`c` times the volume $`\omega_n r^n` of a Euclidean ball of the
+same radius. -/
 theorem eventually_mul_volume_ball_le_riemannianVolume_ball
     (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) (p : M) {c : ℝ≥0∞} (hc : c < 1) :
     ∀ᶠ r in atTop,
@@ -195,10 +201,10 @@ theorem eventually_mul_volume_ball_le_riemannianVolume_ball
         rw [← add_mul, add_tsub_cancel_of_le hcd.le]
     _ ≤ riemannianVolume I M (ball p r) + K := hle r
 
-/-- **The large-ball volume ratio of an asymptotically Euclidean end.** On a manifold with an
-asymptotically Euclidean end of positive order, for every point `p` the ratio of the Riemannian
-volume of the metric ball `B_r(p)` to the volume `ωₙ rⁿ` of a Euclidean ball of the same radius has
-`liminf` at least `1` as `r → ∞`. -/
+/-- *The large-ball volume ratio of an asymptotically Euclidean end.* On a manifold with an
+asymptotically Euclidean end of positive order, for every point {lean}`p` the ratio of the
+Riemannian volume of the metric ball $`B_r(p)` to the volume $`\omega_n r^n` of a Euclidean ball of
+the same radius has {name}`liminf` at least $`1` as $`r \to \infty`. -/
 theorem one_le_liminf_riemannianVolume_ball_div_volume_ball
     (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) (p : M) :
     1 ≤ liminf (fun r ↦ riemannianVolume I M (ball p r) /

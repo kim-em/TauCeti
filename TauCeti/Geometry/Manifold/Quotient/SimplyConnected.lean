@@ -11,6 +11,8 @@ import Mathlib.Topology.Covering.Quotient
 import TauCeti.Topology.Covering.SimplyConnected
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth quotients with simply connected orbit space
 
@@ -19,7 +21,7 @@ has a diffeomorphic orbit projection when the orbit space is simply connected.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.3 (the covering-space argument).
+* A. Hatcher, _Algebraic Topology_, §1.3 (the covering-space argument).
 -/
 
 public noncomputable section

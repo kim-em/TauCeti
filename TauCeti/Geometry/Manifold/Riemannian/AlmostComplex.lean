@@ -12,56 +12,70 @@ public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Geometry.Manifold.Riemannian.DegreeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth forms on almost-Hermitian Riemannian manifolds
 
-Let `(M, g)` be a Riemannian manifold equipped with a smooth almost complex structure `J` that is
-fibrewise orthogonal (`⟪J_x u, J_x w⟫ = ⟪u, w⟫`). This file bridges the pointwise exterior-power
-algebra of `TauCeti.AlmostComplexStructure` (`kahlerForm`, `lieMap`, and Riesz duality) with global
-smooth differential forms:
+Let $`(M, g)` be a Riemannian manifold equipped with a smooth almost complex structure $`J` that is
+fibrewise orthogonal ($`\langle J_x u, J_x w\rangle = \langle u, w\rangle`). This file bridges the
+pointwise exterior-power algebra of {name}`TauCeti.AlmostComplexStructure`
+({name (full := TauCeti.AlmostComplexStructure.kahlerForm)}`kahlerForm`,
+{name (full := exteriorPower.lieMap)}`lieMap`, and Riesz duality) with global smooth differential
+forms:
 
-1. Under `Riemannian.Tensor.rieszDual` and `SmoothForm.degreeOneEquiv`, the covector complex
-   structure `J.covectorComplexStructure` on smooth one-forms intertwines fibrewise with `J_x`
-   (`TauCeti.SmoothAlmostComplexStructure.rieszDual_covectorComplexStructure`).
-2. The fibrewise Kähler two-vectors `(J.almostComplexStructureAt x).kahlerForm` assemble into a
-   smooth two-form `J.kahlerTwoForm hJ : SmoothForm I M ℝ 2` representing `ω_x(u, w) = ⟪J_x u, w⟫`.
-3. Under `(alternatingFormEquiv (TangentSpace I x) 2).symm`, the negative real derivation
-   `-J.toEndomorphism.realAlternatingDerivation` on smooth two-forms acts fibrewise as
-   `exteriorPower.lieMap 2 (J.almostComplexStructureAt x).toLinearMap`.
+1. Under {name}`Riemannian.Tensor.rieszDual` and
+   {name (full := TauCeti.SmoothForm.degreeOneEquiv)}`SmoothForm.degreeOneEquiv`, the covector
+   complex structure {name}`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure` of $`J`
+   on smooth one-forms intertwines fibrewise with $`J_x`
+   ({forward}`TauCeti.SmoothAlmostComplexStructure.rieszDual_covectorComplexStructure`).
+2. The fibrewise Kähler two-vectors {name}`TauCeti.AlmostComplexStructure.kahlerForm` of
+   {name}`TauCeti.SmoothAlmostComplexStructure.almostComplexStructureAt` $`J` $`x` assemble into a
+   smooth two-form
+   $`\operatorname{kahlerTwoForm}(J, hJ) : \operatorname{SmoothForm}(I, M, \mathbb{R}, 2)`
+   representing $`\omega_x(u, w) = \langle J_x u, w\rangle`.
+3. Under $`\operatorname{alternatingFormEquiv}(\operatorname{TangentSpace}(I, x), 2)^{-1}`, the
+   negative real derivation
+   $`-\operatorname{realAlternatingDerivation}(\operatorname{toEndomorphism}(J))` on smooth
+   two-forms acts fibrewise as {name}`exteriorPower.lieMap` $`2` applied to the underlying linear
+   map of {name}`TauCeti.SmoothAlmostComplexStructure.almostComplexStructureAt` $`J` $`x`.
 
 ## Main definitions
 
-* `TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm`: the smooth Kähler two-form
-  `ω_x(u, w) = ⟪J_x u, w⟫` of an orthogonal smooth almost complex structure `J`.
-* `TauCeti.SmoothAlmostComplexStructure.tangentLinearIsometryEquiv`: an orthogonal `J` as
+* {forward}`TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm`: the smooth Kähler two-form
+  $`\omega_x(u, w) = \langle J_x u, w\rangle` of an orthogonal smooth almost complex structure $`J`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.tangentLinearIsometryEquiv`: an orthogonal $`J` as
   fibrewise linear isometries, continuous on the tangent bundle
-  (`TauCeti.SmoothAlmostComplexStructure.continuous_totalSpaceMk_tangentLinearIsometryEquiv`).
-* `TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation`: existence at every point of an
-  oriented Riemannian four-manifold `(M, g, o)` of a positively oriented unitary orthonormal tangent
-  frame `(e₀, e₁, e₂, e₃)` with `J_x e₀ = e₁` and `J_x e₂ = e₃`.
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.continuous_totalSpaceMk_tangentLinearIsometryEquiv`).
+* {forward}`TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation`: existence at every point
+  of an oriented Riemannian four-manifold $`(M, g, o)` of a positively oriented unitary orthonormal
+  tangent frame $`(e_0, e_1, e_2, e_3)` with $`J_x e_0 = e_1` and $`J_x e_2 = e_3`.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.rieszDual_covectorComplexStructure`: Riesz duality
-  intertwines `J.covectorComplexStructure` with `J`.
-* `TauCeti.SmoothAlmostComplexStructure.isSmoothForm_kahlerForm`: smoothness of the Kähler
+* {forward}`TauCeti.SmoothAlmostComplexStructure.rieszDual_covectorComplexStructure`: Riesz duality
+  intertwines {name}`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure` of $`J` with
+  $`J`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isSmoothForm_kahlerForm`: smoothness of the Kähler
   two-form.
-* `TauCeti.SmoothAlmostComplexStructure.alternatingFormEquiv_symm_kahlerTwoForm` and
-  `SmoothAlmostComplexStructure.alternatingFormEquiv_symm_neg_realAlternatingDerivation_two`:
-  fibrewise bivector formulas for `J.kahlerTwoForm` and
-  `-J.toEndomorphism.realAlternatingDerivation`.
-* `TauCeti.SmoothAlmostComplexStructure.inner_almostComplexStructureAt_almostComplexStructureAt`:
-  fibrewise orthogonality of `J.almostComplexStructureAt x` for an orthogonal `J`.
-* `TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation.exists_frame` and
-  `TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation.inner_apply_apply`: fibrewise
-  unitary frames and orthogonality for metric- and orientation-compatible smooth almost complex
-  structures on four-manifolds.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.alternatingFormEquiv_symm_kahlerTwoForm` and
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.alternatingFormEquiv_symm_neg_realAlternatingDerivation_two)}`SmoothAlmostComplexStructure.alternatingFormEquiv_symm_neg_realAlternatingDerivation_two`:
+  fibrewise bivector formulas for {forward}`TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm` of
+  $`J` and $`-\operatorname{realAlternatingDerivation}(\operatorname{toEndomorphism}(J))`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.inner_almostComplexStructureAt_almostComplexStructureAt`:
+  fibrewise orthogonality of {name}`TauCeti.SmoothAlmostComplexStructure.almostComplexStructureAt`
+  $`J` $`x` for an orthogonal $`J`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation.exists_frame` and
+  {forward}`TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation.inner_apply_apply`:
+  fibrewise unitary frames and orthogonality for metric- and orientation-compatible smooth almost
+  complex structures on four-manifolds.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005, Section 1.2.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* D. Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005, Section 1.2.
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990.
 -/
 
@@ -80,8 +94,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] in
-/-- A fibrewise orthogonal smooth almost complex structure `J`, restated for the fibrewise
-`AlmostComplexStructure` `J.almostComplexStructureAt x`. -/
+/-- A fibrewise orthogonal smooth almost complex structure {lean}`J`, restated for the fibrewise
+{name}`AlmostComplexStructure` {lean}`J.almostComplexStructureAt x`. -/
 theorem inner_almostComplexStructureAt_almostComplexStructureAt
     {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫) (x : M)
@@ -89,8 +103,8 @@ theorem inner_almostComplexStructureAt_almostComplexStructureAt
     ⟪J.almostComplexStructureAt x u, J.almostComplexStructureAt x w⟫ = ⟪u, w⟫ := by
   simpa only [almostComplexStructureAt_apply] using hJ x u w
 
-/-- When `J` is fibrewise orthogonal, `J.covectorComplexStructure` corresponds under the Riesz
-isomorphism on `T_x M` to `J_x`. -/
+/-- When {lean}`J` is fibrewise orthogonal, {lean}`J.covectorComplexStructure` corresponds under the
+Riesz isomorphism on $`T_x M` to $`J_x`. -/
 theorem rieszDual_covectorComplexStructure {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫)
     (a : SmoothForm I M ℝ 1) (x : M) :
@@ -109,8 +123,9 @@ theorem rieszDual_covectorComplexStructure {J : SmoothAlmostComplexStructure I M
     AlmostComplexStructure.inner_apply_left hJ'
       (Riemannian.Tensor.rieszDual (I := I) x (SmoothForm.degreeOneEquiv a x)) w
 
-/-- When `J` is fibrewise orthogonal, `J.covectorComplexStructure` preserves the pointwise inner
-product of one-forms: `⟨(J₁ a)_x, (J₁ b)_x⟩ = ⟨a_x, b_x⟩`. -/
+/-- When {lean}`J` is fibrewise orthogonal, {lean}`J.covectorComplexStructure` preserves the
+pointwise inner product of one-forms:
+$`\langle(J_1 a)_x, (J_1 b)_x\rangle = \langle a_x, b_x\rangle`. -/
 theorem alternatingFormInner_covectorComplexStructure {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫)
     (a b : SmoothForm I M ℝ 1) (x : M) :
@@ -121,8 +136,9 @@ theorem alternatingFormInner_covectorComplexStructure {J : SmoothAlmostComplexSt
     SmoothForm.alternatingFormInner_eq_inner_rieszDual, rieszDual_covectorComplexStructure hJ,
     rieszDual_covectorComplexStructure hJ, hJ]
 
-/-- When `J` is fibrewise orthogonal, `J.covectorComplexStructure` is skew for the pointwise inner
-product of one-forms: `⟨(J₁ a)_x, b_x⟩ = -⟨a_x, (J₁ b)_x⟩`. -/
+/-- When {lean}`J` is fibrewise orthogonal, {lean}`J.covectorComplexStructure` is skew for the
+pointwise inner product of one-forms:
+$`\langle(J_1 a)_x, b_x\rangle = -\langle a_x, (J_1 b)_x\rangle`. -/
 theorem alternatingFormInner_covectorComplexStructure_left {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫)
     (a b : SmoothForm I M ℝ 1) (x : M) :
@@ -133,8 +149,9 @@ theorem alternatingFormInner_covectorComplexStructure_left {J : SmoothAlmostComp
     AlmostComplexStructure.apply_apply, Submodule.coe_neg, Pi.neg_apply, LinearMap.map_neg]
   rw [_root_.neg_neg]
 
-/-- Under `(alternatingFormEquiv _ 2).symm`, `-J.toEndomorphism.realAlternatingDerivation` of an
-orthogonal `J` acts on smooth two-forms as `exteriorPower.lieMap 2 J_x`. -/
+/-- Under $`\operatorname{alternatingFormEquiv}(\operatorname{TangentSpace}(I, x), 2)^{-1}`,
+{lean}`-J.toEndomorphism.realAlternatingDerivation` of an orthogonal {lean}`J` acts on smooth
+two-forms as {name}`exteriorPower.lieMap` in degree $`2` of $`J_x`. -/
 theorem alternatingFormEquiv_symm_neg_realAlternatingDerivation_two
     {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫)
@@ -170,8 +187,8 @@ section SmoothKahler
 
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Smoothness of the Kähler two-form** of an orthogonal smooth almost complex structure `J` on a
-smooth Riemannian manifold. -/
+/-- *Smoothness of the Kähler two-form* of an orthogonal smooth almost complex structure {lean}`J`
+on a smooth Riemannian manifold. -/
 theorem isSmoothForm_kahlerForm (J : SmoothAlmostComplexStructure I M)
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫) :
     IsSmoothForm I ∞
@@ -225,8 +242,8 @@ theorem isSmoothForm_kahlerForm (J : SmoothAlmostComplexStructure I M)
       (contMDiffAt_const (c := b.repr (v 1) j)).mul (hinner i j)).congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun y ↦ by simpa only [Pi.mul_apply] using hval y)
 
-/-- **The smooth Kähler two-form** `ω_x(u, w) = ⟪J_x u, w⟫` associated to an orthogonal smooth
-almost complex structure `J` on a smooth Riemannian manifold. -/
+/-- *The smooth Kähler two-form* $`\omega_x(u, w) = \langle J_x u, w\rangle` associated to an
+orthogonal smooth almost complex structure {lean}`J` on a smooth Riemannian manifold. -/
 def kahlerTwoForm (J : SmoothAlmostComplexStructure I M)
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫) :
     SmoothForm I M ℝ 2 :=
@@ -278,7 +295,7 @@ def tangentLinearIsometryEquiv (J : SmoothAlmostComplexStructure I M)
   (J.tangentEquiv x).toLinearEquiv.isometryOfInner fun u v ↦ by simpa using hJ x u v
 
 omit [FiniteDimensional ℝ E] in
-/-- The isometry `tangentLinearIsometryEquiv` at `x` acts as `J x`. -/
+/-- The isometry {name}`tangentLinearIsometryEquiv` at {lean}`x` acts as {lean}`J x`. -/
 @[simp]
 theorem tangentLinearIsometryEquiv_apply (J : SmoothAlmostComplexStructure I M)
     (hJ : ∀ (x : M) (u v : TangentSpace I x), ⟪J x u, J x v⟫ = ⟪u, v⟫) (x : M)
@@ -286,7 +303,7 @@ theorem tangentLinearIsometryEquiv_apply (J : SmoothAlmostComplexStructure I M)
   simp [tangentLinearIsometryEquiv]
 
 omit [FiniteDimensional ℝ E] in
-/-- The isometries of an orthogonal almost complex structure square to `-1`. -/
+/-- The isometries of an orthogonal almost complex structure square to $`-1`. -/
 theorem tangentLinearIsometryEquiv_apply_apply (J : SmoothAlmostComplexStructure I M)
     (hJ : ∀ (x : M) (u v : TangentSpace I x), ⟪J x u, J x v⟫ = ⟪u, v⟫) (x : M)
     (v : TangentSpace I x) :
@@ -294,7 +311,7 @@ theorem tangentLinearIsometryEquiv_apply_apply (J : SmoothAlmostComplexStructure
   rw [tangentLinearIsometryEquiv_apply, tangentLinearIsometryEquiv_apply, apply_apply]
 
 /-- The isometries of a fibrewise orthogonal smooth almost complex structure are continuous on the
-tangent bundle: `v ↦ (v.proj, J v)` is continuous. -/
+tangent bundle: $`v \mapsto (\operatorname{proj}(v), J(v))` is continuous. -/
 theorem continuous_totalSpaceMk_tangentLinearIsometryEquiv (J : SmoothAlmostComplexStructure I M)
     (hJ : ∀ (x : M) (u v : TangentSpace I x), ⟪J x u, J x v⟫ = ⟪u, v⟫) :
     Continuous fun v : TangentBundle I M ↦
@@ -307,15 +324,15 @@ end Isometry
 
 section FourManifolds
 
-/-- A smooth almost complex structure `J` on an oriented Riemannian four-manifold `(M, g, o)` is
-**compatible with the metric and orientation** if every tangent space `T_x M` admits a positively
-oriented orthonormal basis `(e₀, e₁, e₂, e₃)` with `J_x e₀ = e₁` and `J_x e₂ = e₃`. -/
+/-- A smooth almost complex structure {lean}`J` on an oriented Riemannian four-manifold $`(M, g, o)`
+is *compatible with the metric and orientation* if every tangent space $`T_x M` admits a positively
+oriented orthonormal basis $`(e_0, e_1, e_2, e_3)` with $`J_x e_0 = e_1` and $`J_x e_2 = e_3`. -/
 def IsCompatibleOrientation (J : SmoothAlmostComplexStructure I M)
     (o : Manifold.Orientation I M (Fin 4)) : Prop :=
   ∀ x : M, ∃ e : OrthonormalBasis (Fin 4) ℝ (TangentSpace I x),
     e.toBasis.orientation = o.orientationAt x ∧ J x (e 0) = e 1 ∧ J x (e 2) = e 3
 
-/-- Pointwise characterization of `J.IsCompatibleOrientation o`. -/
+/-- Pointwise characterization of {lean}`J.IsCompatibleOrientation o`. -/
 theorem isCompatibleOrientation_iff (J : SmoothAlmostComplexStructure I M)
     (o : Manifold.Orientation I M (Fin 4)) :
     J.IsCompatibleOrientation o ↔
@@ -323,8 +340,8 @@ theorem isCompatibleOrientation_iff (J : SmoothAlmostComplexStructure I M)
         e.toBasis.orientation = o.orientationAt x ∧ J x (e 0) = e 1 ∧ J x (e 2) = e 3 :=
   Iff.rfl
 
-/-- Unpacks `J.IsCompatibleOrientation o` at `x : M` in terms of the fibrewise
-`AlmostComplexStructure` `J.almostComplexStructureAt x`. -/
+/-- Unpacks {lean}`J.IsCompatibleOrientation o` at $`x : M` in terms of the fibrewise
+{name}`AlmostComplexStructure` {lean}`J.almostComplexStructureAt x`. -/
 theorem IsCompatibleOrientation.exists_frame {J : SmoothAlmostComplexStructure I M}
     {o : Manifold.Orientation I M (Fin 4)} (hJo : J.IsCompatibleOrientation o) (x : M) :
     ∃ e : OrthonormalBasis (Fin 4) ℝ (TangentSpace I x),

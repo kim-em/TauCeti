@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 
+set_option doc.verso true
+
 /-!
 # Finitely many connected components of a compact regular level
 
-Let `f : M → F` be a map from a boundaryless charted space to a finite-dimensional normed space,
-over `ℝ` or `ℂ`. If `c` is a regular value of `f`, `f` is `C¹` at every point of the level, and
-the level is compact, then the level has finitely many connected components.
+Let $`f : M \to F` be a map from a boundaryless charted space to a finite-dimensional normed space,
+over $`\mathbb{R}` or $`\mathbb{C}`. If $`c` is a regular value of $`f`, $`f` is $`C^1` at every
+point of the level, and the level is compact, then the level has finitely many connected components.
 
-No differentiable manifold structure on `M` is needed; the level carries the regular-level atlas
-`TauCeti.regularLevelChartedSpace`.
+No differentiable manifold structure on $`M` is needed; the level carries the regular-level atlas
+{name}`TauCeti.regularLevelChartedSpace`.
 -/
 
 public section
@@ -31,9 +33,9 @@ variable {𝕜 E H M F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpac
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   {f : M → F} {c : F}
 
-/-- **Finitely many components of a compact regular level.** If `c` is a regular value of `f`,
-`f` is `C¹` at every point of `f⁻¹(c)`, and the level is compact, then it has finitely many
-connected components. -/
+/-- *Finitely many components of a compact regular level.* If {lean}`c` is a regular value of
+{lean}`f`, {lean}`f` is $`C^1` at every point of $`f^{-1}(c)`, and the level is compact, then it has
+finitely many connected components. -/
 theorem finite_connectedComponents_regularLevel
     (hreg : IsRegularValue I 𝓘(𝕜, F) f c)
     (hf : ∀ x, f x = c → ContMDiffAt I 𝓘(𝕜, F) 1 f x)

@@ -11,59 +11,68 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order quantities under a conformal change of metric
 
-Let `g` be a Riemannian metric on `M` and `f` a positive function, and let `ĝ = f g` be the
-conformally rescaled metric `Bundle.ContMDiffRiemannianMetric.rescale`. The two metrics live on the
-copies `TauCeti.WithMetric g` and `TauCeti.WithMetric ĝ` of `M`, so that each carries its own
-`RiemannianBundle` instance. This file compares the quantities of first order in the metric:
+Let $`g` be a Riemannian metric on $`M` and $`f` a positive function, and let $`\hat{g} = f g` be
+the conformally rescaled metric {name}`Bundle.ContMDiffRiemannianMetric.rescale`. The two metrics
+live on the copies {name}`TauCeti.WithMetric` $`g` and {name}`TauCeti.WithMetric` ĝ of $`M`, so that
+each carries its own {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle`
+instance. This file compares the quantities of first order in the metric:
 
-* the inner product: `⟪v, w⟫_ĝ = f ⟪v, w⟫_g`;
+* the inner product: $`\langle v, w \rangle_{\hat{g}} = f \langle v, w \rangle_g`;
 * the inverse metric on arbitrary covectors: raising an index and pairing covectors scale by
-  `f⁻¹`, and the covector operator norm scales by `1 / √f`;
-* the gradient, through the inverse metric: `grad_ĝ u = f⁻¹ grad_g u`, and hence
-  `⟪grad_ĝ u, grad_ĝ w⟫_ĝ = f⁻¹ ⟪grad_g u, grad_g w⟫_g`;
-* the chart Gram matrix and its inverse, `G_ĝ = f G_g` and `G_ĝ⁻¹ = f⁻¹ G_g⁻¹`, and the
-  volume density, `dV_ĝ = f ^ (n / 2) dV_g` in real dimension `n`.
+  $`f^{-1}`, and the covector operator norm scales by $`1 / \sqrt{f}`;
+* the gradient, through the inverse metric:
+  $`\operatorname{grad}_{\hat{g}} u = f^{-1} \operatorname{grad}_g u`, and hence
+  $`\langle \operatorname{grad}_{\hat{g}} u, \operatorname{grad}_{\hat{g}} w \rangle_{\hat{g}} = f^{-1} \langle \operatorname{grad}_g u, \operatorname{grad}_g w \rangle_g`;
+* the chart Gram matrix and its inverse, $`G_{\hat{g}} = f G_g` and
+  $`G_{\hat{g}}^{-1} = f^{-1} G_g^{-1}`, and the volume density, $`dV_{\hat{g}} = f^{n / 2} dV_g` in
+  real dimension $`n`.
 
-Tangent vectors of the copies are compared with tangent vectors of `M` through the differential of
-`TauCeti.WithMetric.ofWithMetric`, which is the identity of the model space. Covectors on `M`
+Tangent vectors of the copies are compared with tangent vectors of $`M` through the differential of
+{name}`TauCeti.WithMetric.ofWithMetric`, which is the identity of the model space. Covectors on $`M`
 are pulled back by that same differential, so each copy carries its own metric norm. Index raising
-uses `Riemannian.Tensor.rieszDual`. The inverse-metric laws hold for `Cⁿ` metrics and positive
-`Cⁿ` factors, including `n = 0`.
+uses {name}`Riemannian.Tensor.rieszDual`. The inverse-metric laws hold for $`C^n` metrics and
+positive $`C^n` factors, including $`n = 0`.
 
-For the Yamabe problem, `f = u ^ (4 / (n - 2))` with `u` positive, so that
-`f ^ (n / 2) = u ^ (2 n / (n - 2))`.
+For the Yamabe problem, $`f = u^{4 / (n - 2)}` with $`u` positive, so that
+$`f^{n / 2} = u^{2 n / (n - 2)}`.
 
 ## Main results
 
-* `TauCeti.WithMetric.inner_rescale`: the inner product of the rescaled metric.
-* `TauCeti.WithMetric.mfderiv_ofWithMetric_rieszDual_rescale`: raising a covector's index
-  for the rescaled metric multiplies its transported Riesz dual by `f⁻¹`.
-* `TauCeti.WithMetric.apply_rieszDual_rescale`: the inverse-metric pairing scales by `f⁻¹`.
-* `TauCeti.WithMetric.norm_sq_covector_rescale` and `TauCeti.WithMetric.norm_covector_rescale`:
-  the squared covector norm scales by `f⁻¹`, and the norm by `1 / √f`.
-* `TauCeti.WithMetric.mfderiv_ofWithMetric_mgradient_rescale`: the gradient for the rescaled
-  metric is `f⁻¹` times the gradient for `g`.
-* `TauCeti.WithMetric.inner_mgradient_rescale`: the corresponding identity for the pointwise
-  Dirichlet energy density.
-* `Bundle.ContMDiffRiemannianMetric.mgradient_rescale` and
-  `Bundle.ContMDiffRiemannianMetric.norm_mgradient_rescale`: the same gradient law for the metric
-  installed as the `RiemannianBundle` instance of `M` itself, `grad_{f g} u = f⁻¹ grad_g u`, and
-  `|grad_{f g} u|_{f g} = f^{-1/2} |grad_g u|_g`.
-* `TauCeti.WithMetric.chartGramMatrix_rescale` and
-  `TauCeti.WithMetric.chartInvGramMatrix_rescale`: the chart Gram matrix scales by `f`, and its
-  inverse by `f⁻¹`.
-* `TauCeti.WithMetric.chartVolumeDensity_rescale`: the volume density of the rescaled metric is
-  `f ^ (n / 2)` times that of `g`.
+* {forward}`TauCeti.WithMetric.inner_rescale`: the inner product of the rescaled metric.
+* {forward}`TauCeti.WithMetric.mfderiv_ofWithMetric_rieszDual_rescale`: raising a covector's index
+  for the rescaled metric multiplies its transported Riesz dual by $`f^{-1}`.
+* {forward}`TauCeti.WithMetric.apply_rieszDual_rescale`: the inverse-metric pairing scales by
+  $`f^{-1}`.
+* {forward}`TauCeti.WithMetric.norm_sq_covector_rescale` and
+  {forward}`TauCeti.WithMetric.norm_covector_rescale`: the squared covector norm scales by
+  $`f^{-1}`, and the norm by $`1 / \sqrt{f}`.
+* {forward}`TauCeti.WithMetric.mfderiv_ofWithMetric_mgradient_rescale`: the gradient for the
+  rescaled metric is $`f^{-1}` times the gradient for $`g`.
+* {forward}`TauCeti.WithMetric.inner_mgradient_rescale`: the corresponding identity for the
+  pointwise Dirichlet energy density.
+* {forward}`Bundle.ContMDiffRiemannianMetric.mgradient_rescale` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.norm_mgradient_rescale`: the same gradient law for the
+  metric installed as the {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle`
+  instance of $`M` itself, $`\operatorname{grad}_{f g} u = f^{-1} \operatorname{grad}_g u`, and
+  $`|\operatorname{grad}_{f g} u|_{f g} = f^{-1/2} |\operatorname{grad}_g u|_g`.
+* {forward}`TauCeti.WithMetric.chartGramMatrix_rescale` and
+  {forward}`TauCeti.WithMetric.chartInvGramMatrix_rescale`: the chart Gram matrix scales by $`f`,
+  and its inverse by $`f^{-1}`.
+* {forward}`TauCeti.WithMetric.chartVolumeDensity_rescale`: the volume density of the rescaled
+  metric is $`f^{n / 2}` times that of $`g`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (conformal metrics, dual metric, gradient and volume form).
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 2.
 -/
 
@@ -84,13 +93,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
   {f : M → ℝ} {hf : ContMDiff I 𝓘(ℝ) n f} {hf_pos : ∀ x, 0 < f x}
 
-/-- The inner product of the rescaled metric `f g` is `f` times that of `g`. -/
+/-- The inner product of the rescaled metric $`f g` is {lean}`f` times that of {lean}`g`. -/
 theorem inner_rescale (x : WithMetric (g.rescale f hf hf_pos)) (v w : TangentSpace I x) :
     inner ℝ v w = f x.ofWithMetric *
       g.inner x.ofWithMetric (mfderiv I I ofWithMetric x v) (mfderiv I I ofWithMetric x w) := by
   rw [inner_def, ContMDiffRiemannianMetric.rescale_inner]
 
-/-- Raising the index of a covector for `f g` gives `f⁻¹` times its Riesz dual for `g`,
+/-- Raising the index of a covector for $`f g` gives $`f^{-1}` times its Riesz dual for {lean}`g`,
 with both vectors transported to the underlying manifold. -/
 theorem mfderiv_ofWithMetric_rieszDual_rescale (x : M) (φ : TangentSpace I x →L[ℝ] ℝ) :
     mfderiv I I ofWithMetric (toWithMetric (g.rescale f hf hf_pos) x)
@@ -118,7 +127,9 @@ theorem mfderiv_ofWithMetric_rieszDual_rescale (x : M) (φ : TangentSpace I x �
   rw [mul_inv_cancel_left₀ (hf_pos x).ne', h]
   rw [mfderiv_ofWithMetric_apply, mfderiv_toWithMetric_apply]
 
-/-- The inverse-metric pairing `φ(ψ♯)` of two covectors scales by `f⁻¹` under `g ↦ f g`. -/
+/-- The inverse-metric pairing $`\varphi(\psi^\sharp)` of two covectors scales by $`f^{-1}` under
+$`g \mapsto f g`.
+-/
 theorem apply_rieszDual_rescale (x : M) (φ ψ : TangentSpace I x →L[ℝ] ℝ) :
     (φ.comp (mfderiv I I ofWithMetric (toWithMetric (g.rescale f hf hf_pos) x)))
         (rieszDual (I := I) (toWithMetric (g.rescale f hf hf_pos) x)
@@ -130,14 +141,15 @@ theorem apply_rieszDual_rescale (x : M) (φ ψ : TangentSpace I x →L[ℝ] ℝ)
   rw [mfderiv_ofWithMetric_rieszDual_rescale (g := g) (hf := hf) (hf_pos := hf_pos),
     map_smul, smul_eq_mul]
 
-/-- The squared operator norm of an arbitrary covector scales by `f⁻¹` under `g ↦ f g`. -/
+/-- The squared operator norm of an arbitrary covector scales by $`f^{-1}` under $`g \mapsto f g`.
+-/
 theorem norm_sq_covector_rescale (x : M) (φ : TangentSpace I x →L[ℝ] ℝ) :
     ‖φ.comp (mfderiv I I ofWithMetric (toWithMetric (g.rescale f hf hf_pos) x))‖ ^ 2 =
       (f x)⁻¹ * ‖φ.comp (mfderiv I I ofWithMetric (toWithMetric g x))‖ ^ 2 := by
   simp only [norm_sq_eq_apply_rieszDual]
   exact apply_rieszDual_rescale x φ φ
 
-/-- The operator norm of a covector for `f g` is its norm for `g` divided by `√f`. -/
+/-- The operator norm of a covector for $`f g` is its norm for {lean}`g` divided by $`\sqrt{f}`. -/
 theorem norm_covector_rescale (x : M) (φ : TangentSpace I x →L[ℝ] ℝ) :
     ‖φ.comp (mfderiv I I ofWithMetric (toWithMetric (g.rescale f hf hf_pos) x))‖ =
       (Real.sqrt (f x))⁻¹ * ‖φ.comp (mfderiv I I ofWithMetric (toWithMetric g x))‖ := by
@@ -150,8 +162,8 @@ theorem norm_covector_rescale (x : M) (φ : TangentSpace I x →L[ℝ] ℝ) :
   simpa only [Real.sqrt_mul (inv_nonneg.mpr (hf_pos x).le), Real.sqrt_inv,
     Real.sqrt_sq h₁, Real.sqrt_sq h₂] using h
 
-/-- **Gradient under conformal change.** The gradient of a function for the rescaled metric
-`f g` is `f⁻¹` times its gradient for `g`, both read as tangent vectors of `M`. -/
+/-- *Gradient under conformal change.* The gradient of a function for the rescaled metric
+$`f g` is $`f^{-1}` times its gradient for {lean}`g`, both read as tangent vectors of {lean}`M`. -/
 theorem mfderiv_ofWithMetric_mgradient_rescale (u : M → ℝ) (x : M) :
     mfderiv I I ofWithMetric (toWithMetric (g.rescale f hf hf_pos) x)
         (mgradient I (u ∘ ofWithMetric) (toWithMetric (g.rescale f hf hf_pos) x)) =
@@ -162,9 +174,9 @@ theorem mfderiv_ofWithMetric_mgradient_rescale (u : M → ℝ) (x : M) :
     (mfderiv_ofWithMetric_rieszDual_rescale (g := g) (hf := hf) (hf_pos := hf_pos)
       x (mvfderiv I u x))
 
-/-- The inner product of two gradients for the rescaled metric `f g` is `f⁻¹` times the inner
-product of the gradients for `g`. With `u = w`, this is the pointwise Dirichlet energy
-density `|du|²_{f g} = f⁻¹ |du|²_g`. -/
+/-- The inner product of two gradients for the rescaled metric $`f g` is $`f^{-1}` times the inner
+product of the gradients for {lean}`g`. With $`u = w`, this is the pointwise Dirichlet energy
+density $`|du|^2_{f g} = f^{-1} |du|^2_g`. -/
 theorem inner_mgradient_rescale (u w : M → ℝ) (x : M) :
     inner ℝ (mgradient I (u ∘ ofWithMetric) (toWithMetric (g.rescale f hf hf_pos) x))
         (mgradient I (w ∘ ofWithMetric) (toWithMetric (g.rescale f hf hf_pos) x)) =
@@ -176,7 +188,7 @@ theorem inner_mgradient_rescale (u w : M → ℝ) (x : M) :
     (apply_rieszDual_rescale (g := g) (hf := hf) (hf_pos := hf_pos)
       x (mvfderiv I u x) (mvfderiv I w x))
 
-/-- The chart Gram matrix of the rescaled metric `f g` is `f` times that of `g`. -/
+/-- The chart Gram matrix of the rescaled metric $`f g` is {lean}`f` times that of {lean}`g`. -/
 theorem chartGramMatrix_rescale (α x : M) :
     chartGramMatrix (I := I) (toWithMetric (g.rescale f hf hf_pos) α)
         (toWithMetric (g.rescale f hf hf_pos) x) =
@@ -187,7 +199,7 @@ theorem chartGramMatrix_rescale (α x : M) :
     mfderiv_ofWithMetric_chartLocalFrame, mfderiv_ofWithMetric_chartLocalFrame]
   simp only [smul_eq_mul]
 
-/-- In chart coordinates, the inverse Gram matrix of `f g` is `f⁻¹` times that of `g`. -/
+/-- In chart coordinates, the inverse Gram matrix of $`f g` is $`f^{-1}` times that of {lean}`g`. -/
 theorem chartInvGramMatrix_rescale (α x : M) :
     chartInvGramMatrix (I := I) (toWithMetric (g.rescale f hf hf_pos) α)
         (toWithMetric (g.rescale f hf hf_pos) x) =
@@ -201,8 +213,8 @@ theorem chartInvGramMatrix_rescale (α x : M) :
     rw [Matrix.det_smul, IsUnit.mul_iff]
     exact fun hdet ↦ h hdet.2
 
-/-- **Volume density under conformal change.** In real dimension `n`, the volume density of the
-rescaled metric `f g` in any chart is `f ^ (n / 2)` times that of `g`. -/
+/-- *Volume density under conformal change.* In real dimension {lean}`n`, the volume density of the
+rescaled metric $`f g` in any chart is $`f^{n / 2}` times that of {lean}`g`. -/
 theorem chartVolumeDensity_rescale (α x : M) :
     chartVolumeDensity (I := I) (toWithMetric (g.rescale f hf hf_pos) α)
         (toWithMetric (g.rescale f hf hf_pos) x) =
@@ -222,8 +234,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Multiplying a metric by a positive function `f` divides the gradient of every function at `x`
-by `f x`. -/
+/-- Multiplying a metric by a positive function {lean}`f` divides the gradient of every function at
+{lean}`x` by {lean}`f x`. -/
 theorem mgradient_rescale [IsManifold I 1 M] {k : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x) (u : M → ℝ) (x : M) :
@@ -243,8 +255,8 @@ theorem mgradient_rescale [IsManifold I 1 M] {k : ℕ∞ω}
   rw [inner_riemannianBundle, rescale_inner, map_smul, smul_apply, hg, smul_eq_mul,
     ← mul_assoc, mul_inv_cancel₀ (hf_pos x).ne', one_mul]
 
-/-- Multiplying a metric by a positive function `f` divides the length of the gradient of every
-function at `x` by `√(f x)`. -/
+/-- Multiplying a metric by a positive function {lean}`f` divides the length of the gradient of
+every function at {lean}`x` by {lean}`√(f x)`. -/
 theorem norm_mgradient_rescale [IsManifold I 1 M] {k : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x) (u : M → ℝ) (x : M) :

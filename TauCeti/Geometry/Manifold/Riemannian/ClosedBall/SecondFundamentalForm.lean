@@ -10,29 +10,34 @@ public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.OutwardUnitNormal
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalForm.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.LeviCivita
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second fundamental form of the unit sphere bounding the closed unit ball
 
-For the Euclidean metric on the closed unit ball of a real inner product space `E` of dimension
-`n + 1`, the second fundamental form of the boundary sphere is the induced metric `h`:
+For the Euclidean metric on the closed unit ball of a real inner product space $`E` of dimension
+$`n + 1`, the second fundamental form of the boundary sphere is the induced metric $`h`:
 
-`II_q(u, w) = ⟨dι u, dι w⟩`,
+$`\mathrm{II}_q(u, w) = \langle d\iota\, u, d\iota\, w \rangle`,
 
-where `ι : ∂B → B` is the inclusion of the boundary manifold
-(`TauCeti.boundarySecondFundamentalForm_closedBall`; as an equality of bilinear forms,
-`TauCeti.boundarySecondFundamentalForm_closedBall_eq_boundaryInducedForm`). The proof extends
-the outward unit normal by the radial vector field `x ↦ x`, the pullback along the inclusion
-`B → E` of the identity vector field of `E`. The inclusion is a local Riemannian isometry
-(`TauCeti.isLocalRiemannianIsometry_subtypeVal_closedBall`), so the Levi-Civita derivative of the
-radial field in the direction `v` is `v`, and `II_q(u, w) = ⟨∇_{dι u} N, dι w⟩` is the induced
-metric.
+where $`\iota : \partial B \to B` is the inclusion of the boundary manifold
+({forward}`TauCeti.boundarySecondFundamentalForm_closedBall`; as an equality of bilinear forms,
+{forward}`TauCeti.boundarySecondFundamentalForm_closedBall_eq_boundaryInducedForm`). The proof
+extends the outward unit normal by the radial vector field $`x \mapsto x`, the pullback along the
+inclusion $`B \to E` of the identity vector field of $`E`. The inclusion is a local Riemannian
+isometry ({name}`TauCeti.isLocalRiemannianIsometry_subtypeVal_closedBall`), so the Levi-Civita
+derivative of the radial field in the direction $`v` is $`v`, and
+$`\mathrm{II}_q(u, w) = \langle \nabla_{d\iota\, u} N, d\iota\, w \rangle` is the induced metric.
 
-With the outward-normal convention, the unit sphere therefore has `II = h`. Replacing the outward
-normal by the inward normal in `II_q(u, w) = ⟨∇_{dι u} N, dι w⟩` instead gives
-`⟨∇_{dι u} N, dι w⟩ = -h(u, w)` for every extension `N` of the inward unit normal
-(`TauCeti.inner_leviCivitaConnection_closedBall_of_eq_inwardUnitNormal`): that convention would
-give the unit ball `II = -h`.
+With the outward-normal convention, the unit sphere therefore has $`\mathrm{II} = h`. Replacing the
+outward normal by the inward normal in
+$`\mathrm{II}_q(u, w) = \langle \nabla_{d\iota\, u} N, d\iota\, w \rangle` instead gives
+$`\langle \nabla_{d\iota\, u} N, d\iota\, w \rangle = -h(u, w)` for every extension $`N` of the
+inward unit normal
+({forward}`TauCeti.inner_leviCivitaConnection_closedBall_of_eq_inwardUnitNormal`): that convention
+would give the unit ball $`\mathrm{II} = -h`.
 -/
 
 public section
@@ -47,9 +52,9 @@ namespace TauCeti
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **The second fundamental form of the unit sphere.** For the Euclidean metric on the closed
+/-- *The second fundamental form of the unit sphere.* For the Euclidean metric on the closed
 unit ball, the second fundamental form of the boundary sphere is the induced metric:
-`II_q(u, w) = ⟨dι u, dι w⟩`. -/
+$`\mathrm{II}_q(u, w) = \langle d\iota\, u, d\iota\, w \rangle`. -/
 theorem boundarySecondFundamentalForm_closedBall
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -84,11 +89,13 @@ theorem boundarySecondFundamentalForm_closedBall
     simp only [Y]; exact fderiv_fun_id] at hΓ
   exact congrArg (fun v ↦ ⟪v, _⟫) (hΓ.trans (ContinuousLinearMap.id_apply _))
 
-/-- **The inward-normal convention gives the wrong sign on the unit ball.** For every vector
-field `N` on the closed unit ball, differentiable at `q` and equal to the inward unit normal at
-the boundary points near `q`, `⟨∇_{dι u} N, dι w⟩ = -⟨dι u, dι w⟩`: with the inward normal in place
-of the outward normal in `II_q(u, w) = ⟨∇_{dι u} N, dι w⟩`, the unit sphere would have
-`II = -h`. -/
+/-- *The inward-normal convention gives the wrong sign on the unit ball.* For every vector field
+{lean}`N` on the closed unit ball, differentiable at {lean}`q` and equal to the inward unit normal
+at the boundary points near {lean}`q`,
+$`\langle \nabla_{d\iota\, u} N, d\iota\, w \rangle = -\langle d\iota\, u, d\iota\, w \rangle`: with
+the inward normal in place of the outward normal in
+$`\mathrm{II}_q(u, w) = \langle \nabla_{d\iota\, u} N, d\iota\, w \rangle`, the unit sphere would
+have $`\mathrm{II} = -h`. -/
 theorem inner_leviCivitaConnection_closedBall_of_eq_inwardUnitNormal
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
@@ -116,7 +123,7 @@ theorem inner_leviCivitaConnection_closedBall_of_eq_inwardUnitNormal
     boundarySecondFundamentalForm_closedBall]
 
 /-- The second fundamental form of the unit sphere bounding the closed unit ball is the induced
-metric: `II = h`. -/
+metric: $`\mathrm{II} = h`. -/
 theorem boundarySecondFundamentalForm_closedBall_eq_boundaryInducedForm
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     boundarySecondFundamentalForm q = boundaryInducedForm q := by

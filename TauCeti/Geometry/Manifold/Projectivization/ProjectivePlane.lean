@@ -8,61 +8,73 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Geometry.Manifold.Projectivization.Projector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth embedding of the real projective plane in four-space
 
-The *normalized trace-free projector* `Projectivization.traceFreeProjector` sends the line `[v]` of
-`ℝ³` to the matrix `Q [v] = √(3/2) • (v vᵀ / (vᵀ v) - I / 3)`, read in its entries as a point of
-`EuclideanSpace ℝ (Fin 3 × Fin 3)`, so that the Euclidean norm is the Frobenius norm. Its values are
-symmetric, have trace zero and have norm one, so `Q` maps `ℝP²` into the unit sphere of the
-five-dimensional space `V` of symmetric trace-free matrices; this is the classical Veronese surface
-in `S⁴`. Since `Q` differs from the projector embedding `Projectivization.projector` by an affine
-isomorphism of the entries, it is a smooth embedding.
+The _normalized trace-free projector_ {forward}`Projectivization.traceFreeProjector` sends the line
+$`[v]` of $`\mathbb{R}^3` to the matrix $`Q [v] = \sqrt{3/2} \cdot (v v^T / (v^T v) - I / 3)`, read
+in its entries as a point of {lean}`EuclideanSpace ℝ (Fin 3 × Fin 3)`, so that the Euclidean norm is
+the Frobenius norm. Its values are symmetric, have trace zero and have norm one, so $`Q` maps
+$`\mathbb{R}P^2` into the unit sphere of the five-dimensional space $`V` of symmetric trace-free
+matrices; this is the classical Veronese surface in $`S^4`. Since $`Q` differs from the projector
+embedding {name}`Projectivization.projector` by an affine isomorphism of the entries, it is a smooth
+embedding.
 
-The unit vector `TauCeti.traceFreePole = diag(1, 0, -1) / √2` of `V` lies off the image: its inner
-product with every `Q [v]` is less than one. The four vectors `TauCeti.traceFreeFrame`,
-`diag(1, -2, 1) / √6` and `(E₀₁ + E₁₀) / √2`, `(E₀₂ + E₂₀) / √2`, `(E₁₂ + E₂₁) / √2`, are an
-orthonormal basis of the orthogonal complement of the pole in `V`; together with the pole they
-span all symmetric trace-free matrices (`TauCeti.eq_inner_traceFreePole_smul_add_sum`). The map
-`Projectivization.projectivePlaneEmbedding` is the stereographic projection `stereoToFun` from the
-pole, applied to `Q`, read in the coordinates of this frame. The stereographic image is exactly the
-corresponding combination of frame vectors (`Projectivization.sum_projectivePlaneEmbedding_smul`),
-so the inverse stereographic projection recovers `Q`.
+The unit vector {forward}`TauCeti.traceFreePole` $`= \operatorname{diag}(1, 0, -1) / \sqrt{2}` of
+$`V` lies off the image: its inner product with every $`Q [v]` is less than one. The four vectors
+{forward}`TauCeti.traceFreeFrame`, $`\operatorname{diag}(1, -2, 1) / \sqrt{6}` and
+$`(E_{01} + E_{10}) / \sqrt{2}`, $`(E_{02} + E_{20}) / \sqrt{2}`, $`(E_{12} + E_{21}) / \sqrt{2}`,
+are an orthonormal basis of the orthogonal complement of the pole in $`V`; together with the pole
+they span all symmetric trace-free matrices
+({forward}`TauCeti.eq_inner_traceFreePole_smul_add_sum`). The map
+{forward}`Projectivization.projectivePlaneEmbedding` is the stereographic projection
+{name}`stereoToFun` from the pole, applied to $`Q`, read in the coordinates of this frame. The
+stereographic image is exactly the corresponding combination of frame vectors
+({forward}`Projectivization.sum_projectivePlaneEmbedding_smul`), so the inverse stereographic
+projection recovers $`Q`.
 
-That gives a smooth map from `ℝ⁴` back to the matrix entries which sends the image of a line to its
-projector. Since the projector map is an immersion, so is the composite map to `ℝ⁴`
-(`ContMDiff.isImmersion_of_isImmersion_comp`), and since projective space is compact it is a closed
-smooth embedding `ℝP² → ℝ⁴` (`Projectivization.isSmoothEmbedding_projectivePlaneEmbedding` and
-`Projectivization.isClosedEmbedding_projectivePlaneEmbedding`).
-Projective space carries its standard atlas of affine charts, modelled on `Fin 2 → ℝ`.
+That gives a smooth map from $`\mathbb{R}^4` back to the matrix entries which sends the image of a
+line to its projector. Since the projector map is an immersion, so is the composite map to
+$`\mathbb{R}^4` ({name}`ContMDiff.isImmersion_of_isImmersion_comp`), and since projective space is
+compact it is a closed smooth embedding $`\mathbb{R}P^2 \to \mathbb{R}^4`
+({forward}`Projectivization.isSmoothEmbedding_projectivePlaneEmbedding` and
+{forward}`Projectivization.isClosedEmbedding_projectivePlaneEmbedding`). Projective space carries
+its standard atlas of affine charts, modelled on {lean}`Fin 2 → ℝ`.
 
 ## Main definitions
 
-* `Projectivization.traceFreeProjector`: the normalized trace-free projector `ℝP² → S⁴ ⊆ V`.
-* `TauCeti.traceFreePole`, `TauCeti.traceFreeFrame`: the pole and the orthonormal frame of its
-  orthogonal complement in `V`.
-* `Projectivization.projectivePlaneEmbedding`: the stereographic image of `Q` in frame coordinates.
+* {forward}`Projectivization.traceFreeProjector`: the normalized trace-free projector
+  $`\mathbb{R}P^2 \to S^4 \subseteq V`.
+* {forward}`TauCeti.traceFreePole`, {forward}`TauCeti.traceFreeFrame`: the pole and the orthonormal
+  frame of its orthogonal complement in $`V`.
+* {forward}`Projectivization.projectivePlaneEmbedding`: the stereographic image of $`Q` in frame
+  coordinates.
 
 ## Main results
 
-* `Projectivization.norm_traceFreeProjector`, `Projectivization.traceFreeProjector_apply_swap`,
-  `Projectivization.sum_traceFreeProjector_apply_self`: the values of `Q` are unit symmetric
-  trace-free matrices.
-* `Projectivization.isSmoothEmbedding_traceFreeProjector`: `Q` is a smooth embedding.
-* `Projectivization.traceFreeProjector_ne_traceFreePole`: the pole is not in the image of `Q`.
-* `Projectivization.isSmoothEmbedding_projectivePlaneEmbedding`: the real projective plane is
-  smoothly embedded in `EuclideanSpace ℝ (Fin 4)`, as a closed subset
-  (`Projectivization.isClosedEmbedding_projectivePlaneEmbedding`).
+* {forward}`Projectivization.norm_traceFreeProjector`,
+  {forward}`Projectivization.traceFreeProjector_apply_swap`,
+  {forward}`Projectivization.sum_traceFreeProjector_apply_self`: the values of $`Q` are unit
+  symmetric trace-free matrices.
+* {forward}`Projectivization.isSmoothEmbedding_traceFreeProjector`: $`Q` is a smooth embedding.
+* {forward}`Projectivization.traceFreeProjector_ne_traceFreePole`: the pole is not in the image of
+  $`Q`.
+* {forward}`Projectivization.isSmoothEmbedding_projectivePlaneEmbedding`: the real projective plane
+  is smoothly embedded in {lean}`EuclideanSpace ℝ (Fin 4)`, as a closed subset
+  ({forward}`Projectivization.isClosedEmbedding_projectivePlaneEmbedding`).
 
 ## References
 
 The projector embedding and its immersion property are from
-`TauCeti.Geometry.Manifold.Projectivization.Projector`, and the stereographic projection and its
-inverse are Mathlib's, from `Mathlib.Geometry.Manifold.Instances.Sphere`. For the Veronese surface
-in `S⁴` see S. S. Chern, M. do Carmo and S. Kobayashi, *Minimal submanifolds of a sphere with
-second fundamental form of constant length*, in *Functional Analysis and Related Fields*,
-Springer (1970), 59–75.
+{module}`TauCeti.Geometry.Manifold.Projectivization.Projector`, and the stereographic projection and
+its inverse are Mathlib's, from {module}`Mathlib.Geometry.Manifold.Instances.Sphere`. For the
+Veronese surface in $`S^4` see S. S. Chern, M. do Carmo and S. Kobayashi, *Minimal submanifolds of a
+sphere with second fundamental form of constant length*, in _Functional Analysis and Related
+Fields_, Springer (1970), 59–75.
 -/
 
 public section
@@ -74,9 +86,9 @@ open scoped ContDiff Manifold LinearAlgebra.Projectivization RealInnerProductSpa
 
 namespace Projectivization
 
-/-- The **normalized trace-free projector** `Q [v] = √(3/2) • (v vᵀ / (vᵀ v) - I / 3)` of a line of
-`ℝ³`, read in its matrix entries, whose Euclidean norm is the Frobenius norm. Its values are unit
-symmetric trace-free matrices, and its image is the Veronese surface in `S⁴`. -/
+/-- The *normalized trace-free projector* $`Q [v] = \sqrt{3/2} \cdot (v v^T / (v^T v) - I / 3)` of a
+line of $`\mathbb{R}^3`, read in its matrix entries, whose Euclidean norm is the Frobenius norm. Its
+values are unit symmetric trace-free matrices, and its image is the Veronese surface in $`S^4`. -/
 def traceFreeProjector (p : ℙ ℝ (Fin 3 → ℝ)) : EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   WithLp.toLp 2 fun q ↦ √(3 / 2) * (projector p - (3 : ℝ)⁻¹ • 1) q.1 q.2
 
@@ -86,7 +98,7 @@ theorem traceFreeProjector_apply (p : ℙ ℝ (Fin 3 → ℝ)) (i j : Fin 3) :
     traceFreeProjector p (i, j) = √(3 / 2) * (projector p i j - if i = j then 3⁻¹ else 0) := by
   simp [traceFreeProjector, Matrix.one_apply]
 
-/-- The entries of `Q` in terms of a unit vector spanning the line. -/
+/-- The entries of $`Q` in terms of a unit vector spanning the line. -/
 private theorem exists_traceFreeProjector_apply (p : ℙ ℝ (Fin 3 → ℝ)) :
     ∃ x : Fin 3 → ℝ, x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 = 1 ∧ ∀ i j,
       traceFreeProjector p (i, j) = √(3 / 2) * (x i * x j - if i = j then 3⁻¹ else 0) := by
@@ -135,9 +147,9 @@ end Projectivization
 
 namespace TauCeti
 
-/-- The **pole** `diag(1, 0, -1) / √2`, a symmetric trace-free matrix of Frobenius norm one, read in
-its entries. It is not a value of the normalized trace-free projector
-(`Projectivization.traceFreeProjector_ne_traceFreePole`). -/
+/-- The *pole* $`\operatorname{diag}(1, 0, -1) / \sqrt{2}`, a symmetric trace-free matrix of
+Frobenius norm one, read in its entries. It is not a value of the normalized trace-free projector
+({forward}`Projectivization.traceFreeProjector_ne_traceFreePole`). -/
 def traceFreePole : EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   WithLp.toLp 2 fun q ↦ (√2)⁻¹ * !![1, 0, 0; 0, 0, 0; 0, 0, -1] q.1 q.2
 
@@ -157,9 +169,10 @@ theorem traceFreePole_apply_swap (i j : Fin 3) :
 theorem sum_traceFreePole_apply_self : ∑ i, traceFreePole (i, i) = 0 := by
   simp [traceFreePole, Fin.sum_univ_three]
 
-/-- The **frame** `diag(1, -2, 1) / √6`, `(E₀₁ + E₁₀) / √2`, `(E₀₂ + E₂₀) / √2`, `(E₁₂ + E₂₁) / √2`,
-read in matrix entries: an orthonormal basis of the symmetric trace-free matrices orthogonal to
-`TauCeti.traceFreePole`. -/
+/-- The *frame* $`\operatorname{diag}(1, -2, 1) / \sqrt{6}`, $`(E_{01} + E_{10}) / \sqrt{2}`,
+$`(E_{02} + E_{20}) / \sqrt{2}`, $`(E_{12} + E_{21}) / \sqrt{2}`, read in matrix entries: an
+orthonormal basis of the symmetric trace-free matrices orthogonal to {name}`TauCeti.traceFreePole`.
+-/
 def traceFreeFrame : Fin 4 → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   ![WithLp.toLp 2 fun q ↦ (√6)⁻¹ * !![1, 0, 0; 0, -2, 0; 0, 0, 1] q.1 q.2,
     WithLp.toLp 2 fun q ↦ (√2)⁻¹ * !![0, 1, 0; 1, 0, 0; 0, 0, 0] q.1 q.2,
@@ -273,18 +286,18 @@ theorem traceFreeProjector_ne_traceFreePole (p : ℙ ℝ (Fin 3 → ℝ)) :
   rw [h, real_inner_self_eq_norm_sq, norm_traceFreePole] at this
   norm_num at this
 
-/-- The **embedding of the real projective plane in `ℝ⁴`**: the stereographic projection from
-`TauCeti.traceFreePole` of the normalized trace-free projector, read in the coordinates of the
-orthonormal frame `TauCeti.traceFreeFrame`
-(see `Projectivization.sum_projectivePlaneEmbedding_smul`). It is a closed smooth embedding
-(`Projectivization.isSmoothEmbedding_projectivePlaneEmbedding` and
-`Projectivization.isClosedEmbedding_projectivePlaneEmbedding`). -/
+/-- The *embedding of the real projective plane in $`\mathbb{R}^4`*: the stereographic projection
+from {name}`TauCeti.traceFreePole` of the normalized trace-free projector, read in the coordinates
+of the orthonormal frame {name}`TauCeti.traceFreeFrame` (see
+{forward}`Projectivization.sum_projectivePlaneEmbedding_smul`). It is a closed smooth embedding
+({forward}`Projectivization.isSmoothEmbedding_projectivePlaneEmbedding` and
+{forward}`Projectivization.isClosedEmbedding_projectivePlaneEmbedding`). -/
 def projectivePlaneEmbedding (p : ℙ ℝ (Fin 3 → ℝ)) : EuclideanSpace ℝ (Fin 4) :=
   WithLp.toLp 2 fun i ↦ ⟪traceFreeFrame i,
     (stereoToFun traceFreePole (traceFreeProjector p) : EuclideanSpace ℝ (Fin 3 × Fin 3))⟫
 
-/-- The coordinates of the embedding: the frame coordinates of `Q` scaled by the stereographic
-factor `2 / (1 - ⟪P, Q⟫)`. -/
+/-- The coordinates of the embedding: the frame coordinates of $`Q` scaled by the stereographic
+factor $`2 / (1 - \langle P, Q \rangle)`. -/
 theorem projectivePlaneEmbedding_apply (p : ℙ ℝ (Fin 3 → ℝ)) (i : Fin 4) :
     projectivePlaneEmbedding p i = 2 / (1 - ⟪traceFreePole, traceFreeProjector p⟫) *
       ⟪traceFreeFrame i, traceFreeProjector p⟫ := by
@@ -292,7 +305,7 @@ theorem projectivePlaneEmbedding_apply (p : ℙ ℝ (Fin 3 → ℝ)) (i : Fin 4)
     Submodule.starProjection_unit_singleton ℝ norm_traceFreePole, inner_smul_right,
     inner_sub_right, inner_traceFreeFrame_traceFreePole]
 
-/-- The embedding lists the frame coordinates of the stereographic projection of `Q`: this
+/-- The embedding lists the frame coordinates of the stereographic projection of $`Q`: this
 projection lies in the span of the frame. -/
 theorem sum_projectivePlaneEmbedding_smul (p : ℙ ℝ (Fin 3 → ℝ)) :
     ∑ i, projectivePlaneEmbedding p i • traceFreeFrame i =
@@ -305,11 +318,11 @@ theorem sum_projectivePlaneEmbedding_smul (p : ℙ ℝ (Fin 3 → ℝ)) :
   congr 1
   exact eq_sub_iff_add_eq.mpr (by simpa only [add_comm] using h.symm)
 
-/-- The affine identification of matrix entries with the trace-free coordinates of `Q`. -/
+/-- The affine identification of matrix entries with the trace-free coordinates of $`Q`. -/
 private def ofProjectorEntries (a : Fin 3 × Fin 3 → ℝ) : EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   WithLp.toLp 2 fun q ↦ √(3 / 2) * (a q - if q.1 = q.2 then 3⁻¹ else 0)
 
-/-- The inverse of `ofProjectorEntries`. -/
+/-- The inverse of {name}`ofProjectorEntries`. -/
 private def toProjectorEntries (X : EuclideanSpace ℝ (Fin 3 × Fin 3)) : Fin 3 × Fin 3 → ℝ :=
   fun q ↦ (√(3 / 2))⁻¹ * X q + if q.1 = q.2 then 3⁻¹ else 0
 
@@ -349,14 +362,15 @@ theorem stereoInvFunAux_sum_projectivePlaneEmbedding_smul (p : ℙ ℝ (Fin 3 �
     (x := ⟨traceFreeProjector p, by simp [norm_traceFreeProjector]⟩)
     (traceFreeProjector_ne_traceFreePole p))
 
-/-- The normalized trace-free projector is `C^r` for every `r`, including the analytic order. -/
+/-- The normalized trace-free projector is $`C^r` for every {lean}`r`, including the analytic order.
+-/
 theorem contMDiff_traceFreeProjector (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3 × Fin 3)) r traceFreeProjector := by
   rw [← funext ofProjectorEntries_projector]
   exact contDiff_ofProjectorEntries.comp_contMDiff (contMDiff_projector r)
 
-/-- **The Veronese surface.** The normalized trace-free projector is a `C^r` embedding of the
-real projective plane in the space of `3 × 3` matrices, for every `r ≥ 1`. -/
+/-- *The Veronese surface.* The normalized trace-free projector is a $`C^r` embedding of the
+real projective plane in the space of $`3 \times 3` matrices, for every $`r \ge 1`. -/
 theorem isSmoothEmbedding_traceFreeProjector {r : ℕ∞ω} (hr : 1 ≤ r) :
     IsSmoothEmbedding 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3 × Fin 3)) r
       traceFreeProjector := by
@@ -368,14 +382,14 @@ theorem isSmoothEmbedding_traceFreeProjector {r : ℕ∞ω} (hr : 1 ≤ r) :
   rw [toProjectorEntries_comp_traceFreeProjector]
   exact isImmersion_projector hr
 
-/-- The embedding of the real projective plane in `ℝ⁴` is injective. -/
+/-- The embedding of the real projective plane in $`\mathbb{R}^4` is injective. -/
 theorem projectivePlaneEmbedding_injective : Injective projectivePlaneEmbedding := fun p p' h ↦
   traceFreeProjector_injective (by
     rw [← stereoInvFunAux_sum_projectivePlaneEmbedding_smul p, h,
       stereoInvFunAux_sum_projectivePlaneEmbedding_smul])
 
-/-- The embedding of the real projective plane in `ℝ⁴` is `C^r` for every `r`, including the
-analytic order. -/
+/-- The embedding of the real projective plane in $`\mathbb{R}^4` is $`C^r` for every {lean}`r`,
+including the analytic order. -/
 theorem contMDiff_projectivePlaneEmbedding (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) r projectivePlaneEmbedding := by
   have hΦ : ContDiffOn ℝ r (fun X : EuclideanSpace ℝ (Fin 3 × Fin 3) ↦ WithLp.toLp 2 fun i ↦
@@ -387,14 +401,14 @@ theorem contMDiff_projectivePlaneEmbedding (r : ℕ∞ω) :
   exact hΦ.contMDiffOn.comp_contMDiff (contMDiff_traceFreeProjector r) fun p ↦
     (inner_traceFreePole_traceFreeProjector_lt_one p).ne
 
-/-- The embedding of the real projective plane in `ℝ⁴` is a closed embedding. -/
+/-- The embedding of the real projective plane in $`\mathbb{R}^4` is a closed embedding. -/
 theorem isClosedEmbedding_projectivePlaneEmbedding : IsClosedEmbedding projectivePlaneEmbedding :=
   (contMDiff_projectivePlaneEmbedding 0).continuous.isClosedEmbedding
     projectivePlaneEmbedding_injective
 
-/-- **The real projective plane embeds smoothly in `ℝ⁴`.** The map
-`Projectivization.projectivePlaneEmbedding` is a `C^r` embedding of `ℝP²` in
-`EuclideanSpace ℝ (Fin 4)` for every `r ≥ 1`, including the analytic order. -/
+/-- *The real projective plane embeds smoothly in $`\mathbb{R}^4`.* The map
+{name}`Projectivization.projectivePlaneEmbedding` is a $`C^r` embedding of $`\mathbb{R}P^2` in
+{lean}`EuclideanSpace ℝ (Fin 4)` for every $`r \ge 1`, including the analytic order. -/
 theorem isSmoothEmbedding_projectivePlaneEmbedding {r : ℕ∞ω} (hr : 1 ≤ r) :
     IsSmoothEmbedding 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) r
       projectivePlaneEmbedding := by

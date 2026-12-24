@@ -14,93 +14,106 @@ import TauCeti.AlgebraicTopology.Cohomology.Point
 import TauCeti.AlgebraicTopology.Singular.Homotopy.IntoSubspace
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capping with the class pulled back by a Pontryagin–Thom collapse
 
-Let `τ : S × V → M` be a framed tube around `f : S → M` (`TauCeti.IsFramedTube`), with `S`
-compact, `M` Hausdorff and `V` a real topological vector space, and let `c : M → V⁺ = OnePoint V`
-be its Pontryagin–Thom collapse (`TauCeti.pontryaginThomCollapseMap`). A cohomology class of `V⁺`
-(the sphere `Sᵏ` for `V = ℝᵏ`) supported near the origin, that is a class
-`u ∈ Hᵖ⁺¹(V⁺, V⁺ ∖ 0)` of the pair
-(`TauCeti.onePointThomPair`), pulls back along `c` to a class of `(M, M ∖ f(S))`, since the core
-`f(S)` is the preimage of the origin. This file computes the cap product with its image
-`c^* u ∈ Hᵖ⁺¹(M)` in absolute cohomology: capping a class that restricts along the core to the
-image of a cross product `o × x` with `c^* u` gives `⟨u, o⟩ • f_* x`. Informally, and only under
-this restriction hypothesis, this says that `c^* u` behaves as a Poincaré dual of the submanifold;
+Let $`\tau : S \times V \to M` be a framed tube around $`f : S \to M`
+({name}`TauCeti.IsFramedTube`), with $`S` compact, $`M` Hausdorff and $`V` a real topological vector
+space, and let $`c : M \to V^+ = \operatorname{OnePoint}(V)` be its Pontryagin–Thom collapse
+({name}`TauCeti.pontryaginThomCollapseMap`). A cohomology class of $`V^+` (the sphere $`S^k` for
+$`V = \mathbb{R}^k`) supported near the origin, that is a class
+$`u \in H^{p+1}(V^+, V^+ \setminus 0)` of the pair ({forward}`TauCeti.onePointThomPair`), pulls back
+along $`c` to a class of $`(M, M \setminus f(S))`, since the core $`f(S)` is the preimage of the
+origin. This file computes the cap product with its image $`c^* u \in H^{p+1}(M)` in absolute
+cohomology: capping a class that restricts along the core to the image of a cross product
+$`o \times x` with $`c^* u` gives $`\langle u, o\rangle \cdot f_* x`. Informally, and only under
+this restriction hypothesis, this says that $`c^* u` behaves as a Poincaré dual of the submanifold;
 no Poincaré duality statement is proved here.
 
-Let `z ∈ Hₚ₊₁₊q(M)` be a class whose image in `Hₚ₊₁₊q(M, M ∖ f(S))` is the image under the tube of
-a relative cross product `o × x`, with `o ∈ Hₚ₊₁(V, V ∖ 0)` and `x ∈ H_q(S)`. Then
+Let $`z \in H_{p+1+}q(M)` be a class whose image in $`H_{p+1+}q(M, M \setminus f(S))` is the image
+under the tube of a relative cross product $`o \times x`, with $`o \in H_{p+1}(V, V \setminus 0)`
+and $`x \in H_q(S)`. Then
 
-`z ⌢ c^* u = ⟨u, o⟩ • f_* x`
+$`z \frown c^* u = \langle u, o\rangle \cdot f_* x`
 
-in `H_q(M)` (`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`), where `⟨u, o⟩` is the
-Kronecker pairing of the restriction of `u` to `(V, V ∖ 0)` with `o`. For an oriented closed
-manifold `M` of dimension `n + k`, a framed submanifold `S` of dimension `n`, the local orientation
-`o ∈ Hₖ(ℝᵏ, ℝᵏ ∖ 0)` of the fibre and the class `u` taking the value `1` on it, take `z = [M]` and
-`x = [S]`. The hypothesis then asks that the fundamental class `[M]` restricts along the core to
-`o × [S]`, which is the orientation convention *the fibre followed by the core*; this file takes it
-as an assumption and does not derive it from orientations of `M` and of the normal framing. Under
-it, the formula is `[M] ⌢ c^* u = f_*[S]`, the image of the fundamental class of the submanifold.
-With the opposite convention *the core followed by the fibre* of Barraud–Damian–Humilière–Oancea
-(Remark 9.2.4), the cross product `[S] × o` differs from `o × [S]` by the sign `(-1)^(n k)` of the
-exchange of the factors, so that the formula would read `[M] ⌢ c^* u = (-1)^(n k) f_*[S]`; that
-exchange of factors is not proved here.
+in $`H_q(M)` ({forward}`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`), where
+$`\langle u, o\rangle` is the Kronecker pairing of the restriction of $`u` to $`(V, V \setminus 0)`
+with $`o`. For an oriented closed manifold $`M` of dimension $`n + k`, a framed submanifold $`S` of
+dimension $`n`, the local orientation $`o \in H_k(\mathbb{R}^k, \mathbb{R}^k \setminus 0)` of the
+fibre and the class $`u` taking the value $`1` on it, take $`z = [M]` and $`x = [S]`. The hypothesis
+then asks that the fundamental class $`[M]` restricts along the core to $`o \times [S]`, which is
+the orientation convention _the fibre followed by the core_; this file takes it as an assumption and
+does not derive it from orientations of $`M` and of the normal framing. Under it, the formula is
+$`[M] \frown c^* u = f_*[S]`, the image of the fundamental class of the submanifold. With the
+opposite convention _the core followed by the fibre_ of Barraud–Damian–Humilière–Oancea (Remark
+9.2.4), the cross product $`[S] \times o` differs from $`o \times [S]` by the sign $`(-1)^{n k}` of
+the exchange of the factors, so that the formula would read $`[M] \frown c^* u = (-1)^{n k} f_*[S]`;
+that exchange of factors is not proved here.
 
 The proof is the chain of identities
 
-`z ⌢ c^* u = j_* z ⌢ c^* u = T_*(o × x) ⌢ c^* u = T_*((o × x) ⌢ T^* c^* u) = f_*(x ⟨u, o⟩)`,
+$`z \frown c^* u = j_* z \frown c^* u = T_*(o \times x) \frown c^* u = T_*((o \times x) \frown T^* c^* u) = f_*(x \langle u, o\rangle)`,
 
-where `j_* : Hₚ₊₁₊q(M) → Hₚ₊₁₊q(M, M ∖ f(S))` and `T : (V × S, (V ∖ 0) × S) → (M, M ∖ f(S))` is
-the tube with its factors exchanged (`TauCeti.IsFramedTube.tubePairMap`). The first step is the
-compatibility of the absolute and relative cap products (`TopPair.singularCap_singularCohomologyπ`)
-and the third is the projection formula (`TopPair.singularCap_naturality`). For the last, the
-collapse reads in the tube as the projection to the fibre, so `T^* c^* u = pr₁^* u|_(V, V ∖ 0)`
-(`TauCeti.IsFramedTube.tubePairMap_comp_pontryaginThomCollapsePairMap`); the tube is homotopic to
-`f ∘ pr₂` by shrinking the fibre (`TauCeti.IsFramedTube.singularHomologyFunctor_map_tubePairMap`);
-and `pr₂_*((o × x) ⌢ pr₁^* u) = ⟨u, o⟩ • x` because `V` is contractible
-(`TopCat.singularCap_singularHomologyCrossRel_of_isZero`).
+where $`j_* : H_{p+1+q}(M) \to H_{p+1+q}(M, M \setminus f(S))` and
+$`T : (V \times S, (V \setminus 0) \times S) \to (M, M \setminus f(S))` is the tube with its factors
+exchanged ({forward}`TauCeti.IsFramedTube.tubePairMap`). The first step is the compatibility of the
+absolute and relative cap products ({name}`TopPair.singularCap_singularCohomologyπ`) and the third
+is the projection formula ({name}`TopPair.singularCap_naturality`). For the last, the collapse reads
+in the tube as the projection to the fibre, so
+$`T^* c^* u = \operatorname{pr}_1^* u|_{(V, V \setminus 0)}`
+({forward}`TauCeti.IsFramedTube.tubePairMap_comp_pontryaginThomCollapsePairMap`); the tube is
+homotopic to $`f \circ pr_2` by shrinking the fibre
+({forward}`TauCeti.IsFramedTube.singularHomologyFunctor_map_tubePairMap`); and
+$`\operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* u) = \langle u, o\rangle \cdot x`
+because $`V` is contractible ({name}`TopCat.singularCap_singularHomologyCrossRel_of_isZero`).
 
 ## Main definitions
 
-* `TauCeti.onePointThomPair V`: the pair `(V⁺, V⁺ ∖ 0)`.
-* `TauCeti.IsFramedTube.tubeMap`: the tube with its factors exchanged, `(v, x) ↦ τ (x, v)`.
-* `TauCeti.IsFramedTube.tubePairMap`: the tube as a map of pairs
-  `(V × S, (V ∖ 0) × S) → (M, M ∖ f(S))`.
-* `TauCeti.IsFramedTube.pontryaginThomCollapsePairMap`: the collapse as a map of pairs
-  `(M, M ∖ f(S)) → (V⁺, V⁺ ∖ 0)`.
-* `TauCeti.IsFramedTube.framingPairMap`: the framing at a point of the core as a map of pairs
-  `(V, V ∖ 0) → (M, M ∖ f(S))`.
+* {forward}`TauCeti.onePointThomPair` of $`V`: the pair $`(V^+, V^+ \setminus 0)`.
+* {forward}`TauCeti.IsFramedTube.tubeMap`: the tube with its factors exchanged,
+  $`(v, x) \mapsto \tau (x, v)`.
+* {forward}`TauCeti.IsFramedTube.tubePairMap`: the tube as a map of pairs
+  $`(V \times S, (V \setminus 0) \times S) \to (M, M \setminus f(S))`.
+* {forward}`TauCeti.IsFramedTube.pontryaginThomCollapsePairMap`: the collapse as a map of pairs
+  $`(M, M \setminus f(S)) \to (V^+, V^+ \setminus 0)`.
+* {forward}`TauCeti.IsFramedTube.framingPairMap`: the framing at a point of the core as a map of
+  pairs $`(V, V \setminus 0) \to (M, M \setminus f(S))`.
 
 ## Main results
 
-* `TauCeti.IsFramedTube.isIso_singularHomologyMap_tubePairMap`: excision along the tube, when the
-  core is closed.
-* `TauCeti.IsFramedTube.tubePairMap_comp_pontryaginThomCollapsePairMap`: the collapse reads in the
-  tube as the projection to the fibre.
-* `TauCeti.IsFramedTube.framingPairMap_comp_pontryaginThomCollapsePairMap`: the collapse reads on
-  a fibre as the inclusion `(V, V ∖ 0) → (V⁺, V⁺ ∖ 0)`.
-* `TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse`: `⟨c^* u, z⟩ = ⟨u, c_* z⟩`, with
-  `z` read in `H(M, M ∖ f(S))`.
-* `TauCeti.IsFramedTube.map_comp_singularKronecker_pontryaginThomCollapse_eq_zero_of_homotopic`:
-  `⟨c^* u, f_* x⟩ = 0` when the core is homotopic to a map missing it.
-* `TauCeti.IsFramedTube.singularHomologyFunctor_map_tubePairMap`,
-  `TauCeti.IsFramedTube.singularCohomologyMap_tubePairMap`: on singular homology and cohomology the
-  tube induces the maps of `f ∘ pr₂`.
-* `TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`: `z ⌢ c^* u = ⟨u, o⟩ • f_* x` when
-  `z` restricts along the core to the image of `o × x`.
-* `TauCeti.isIso_singularCohomologyMap_onePointThomPairIncl`: excision of the point at infinity,
-  `Hⁿ(V⁺, V⁺ ∖ 0) ≅ Hⁿ(V, V ∖ 0)`, so restriction to `(V, V ∖ 0)` is surjective
-  (`TauCeti.exists_singularCohomologyMap_onePointThomPairIncl_eq`) and injective
-  (`TauCeti.singularCohomologyMap_onePointThomPairIncl_injective`).
-* `TauCeti.exists_singularKronecker_onePointThomPairIncl_eq_one`: for a finite-dimensional real
-  normed space `V`, every generator `o` of the local homology of `V` at `0` has a class `u` of
-  `(V⁺, V⁺ ∖ 0)` with `⟨u, o⟩ = 1`, so the formula has instances with `⟨u, o⟩ = 1`.
+* {forward}`TauCeti.IsFramedTube.isIso_singularHomologyMap_tubePairMap`: excision along the tube,
+  when the core is closed.
+* {forward}`TauCeti.IsFramedTube.tubePairMap_comp_pontryaginThomCollapsePairMap`: the collapse reads
+  in the tube as the projection to the fibre.
+* {forward}`TauCeti.IsFramedTube.framingPairMap_comp_pontryaginThomCollapsePairMap`: the collapse
+  reads on a fibre as the inclusion $`(V, V \setminus 0) \to (V^+, V^+ \setminus 0)`.
+* {forward}`TauCeti.IsFramedTube.singularKronecker_pontryaginThomCollapse`:
+  $`\langle c^* u, z\rangle = \langle u, c_* z\rangle`, with $`z` read in $`H(M, M \setminus f(S))`.
+* {forward}`TauCeti.IsFramedTube.map_comp_singularKronecker_pontryaginThomCollapse_eq_zero_of_homotopic`:
+  $`\langle c^* u, f_* x\rangle = 0` when the core is homotopic to a map missing it.
+* {forward}`TauCeti.IsFramedTube.singularHomologyFunctor_map_tubePairMap`,
+  {forward}`TauCeti.IsFramedTube.singularCohomologyMap_tubePairMap`: on singular homology and
+  cohomology the tube induces the maps of $`f \circ pr_2`.
+* {forward}`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`:
+  $`z \frown c^* u = \langle u, o\rangle \cdot f_* x` when $`z` restricts along the core to the
+  image of $`o \times x`.
+* {forward}`TauCeti.isIso_singularCohomologyMap_onePointThomPairIncl`: excision of the point at
+  infinity, $`H^n(V^+, V^+ \setminus 0) \cong H^n(V, V \setminus 0)`, so restriction to
+  $`(V, V \setminus 0)` is surjective
+  ({forward}`TauCeti.exists_singularCohomologyMap_onePointThomPairIncl_eq`) and injective
+  ({forward}`TauCeti.singularCohomologyMap_onePointThomPairIncl_injective`).
+* {forward}`TauCeti.exists_singularKronecker_onePointThomPairIncl_eq_one`: for a finite-dimensional
+  real normed space $`V`, every generator $`o` of the local homology of $`V` at $`0` has a class
+  $`u` of $`(V^+, V^+ \setminus 0)` with $`\langle u, o\rangle = 1`, so the formula has instances
+  with $`\langle u, o\rangle = 1`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (cap products) and Section 4.D (the Thom class of a product bundle).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Remarks 9.2.4 and 9.2.5.
@@ -121,13 +134,13 @@ section Pairs
 
 variable (V : Type w) [TopologicalSpace V] [Zero V]
 
-/-- The pair `(V⁺, V⁺ ∖ 0)` of the one-point compactification of `V` and the complement of the
-origin, the target of the Pontryagin–Thom collapse as a map of pairs. -/
+/-- The pair $`(V^+, V^+ \setminus 0)` of the one-point compactification of {lean}`V` and the
+complement of the origin, the target of the Pontryagin–Thom collapse as a map of pairs. -/
 abbrev onePointThomPair : TopPair.{w} :=
   TopPair.ofSubset (X := TopCat.of (OnePoint V)) {((0 : V) : OnePoint V)}ᶜ
 
-/-- The inclusion `(V, V ∖ 0) → (V⁺, V⁺ ∖ 0)` of a space into its one-point compactification, as a
-map of pairs. -/
+/-- The inclusion $`(V, V \setminus 0) \to (V^+, V^+ \setminus 0)` of a space into its one-point
+compactification, as a map of pairs. -/
 abbrev onePointThomPairIncl :
     TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ ⟶ onePointThomPair V :=
   TopPair.ofSubsetMap (TopCat.ofHom ⟨((↑) : V → OnePoint V), OnePoint.continuous_coe⟩)
@@ -138,15 +151,15 @@ namespace IsFramedTube
 variable {V} {S M : Type w} [TopologicalSpace S] [TopologicalSpace M] {f : S → M}
   {τ : S × V → M}
 
-/-- The tube with its factors exchanged, `(v, x) ↦ τ (x, v)`, as a continuous map: the map of
-ambient spaces of `TauCeti.IsFramedTube.tubePairMap`. -/
+/-- The tube with its factors exchanged, $`(v, x) \mapsto \tau (x, v)`, as a continuous map: the map
+of ambient spaces of {forward}`TauCeti.IsFramedTube.tubePairMap`. -/
 def tubeMap (h : IsFramedTube f τ) : C((TopCat.of V ⊗ TopCat.of S : TopCat), M) :=
   ⟨fun p ↦ τ (snd (TopCat.of V) (TopCat.of S) p, fst (TopCat.of V) (TopCat.of S) p),
     h.isOpenEmbedding.continuous.comp
       ((snd (TopCat.of V) (TopCat.of S)).hom.continuous.prodMk
         (fst (TopCat.of V) (TopCat.of S)).hom.continuous)⟩
 
-/-- The tube with its factors exchanged sends `(v, x)` to `τ (x, v)`. -/
+/-- The tube with its factors exchanged sends $`(v, x)` to $`\tau (x, v)`. -/
 @[simp]
 theorem tubeMap_apply (h : IsFramedTube f τ) (p : (TopCat.of V ⊗ TopCat.of S : TopCat)) :
     h.tubeMap p = τ (snd (TopCat.of V) (TopCat.of S) p, fst (TopCat.of V) (TopCat.of S) p) :=
@@ -166,9 +179,9 @@ theorem preimage_tubeMap_range (h : IsFramedTube f τ) :
   · rw [← h.apply_zero]
     exact congrArg (fun v ↦ τ (snd (TopCat.of V) (TopCat.of S) p, v)) hp.symm
 
-/-- **The framed tube as a map of pairs**: the tube with its factors exchanged,
-`(v, x) ↦ τ (x, v)`, carries the Thom pair `(V × S, (V ∖ 0) × S)` of the product bundle into the
-complement of the core, `(M, M ∖ f(S))`. -/
+/-- *The framed tube as a map of pairs*: the tube with its factors exchanged,
+$`(v, x) \mapsto \tau (x, v)`, carries the Thom pair $`(V \times S, (V \setminus 0) \times S)` of
+the product bundle into the complement of the core, $`(M, M \setminus f(S))`. -/
 def tubePairMap (h : IsFramedTube f τ) :
     TopPair.ofSubset (fst (TopCat.of V) (TopCat.of S) ⁻¹' {(0 : V)}ᶜ) ⟶
       TopPair.ofSubset (X := TopCat.of M) (range f)ᶜ :=
@@ -189,15 +202,16 @@ theorem tubePairMap_fst (h : IsFramedTube f τ) :
     TopPair.Hom.fst h.tubePairMap = TopCat.ofHom h.tubeMap :=
   TopPair.ofSubsetMap_fst _ _
 
-/-- The tube as a map of pairs sends `(v, x)` to `τ (x, v)`. -/
+/-- The tube as a map of pairs sends $`(v, x)` to $`\tau (x, v)`. -/
 theorem tubePairMap_fst_apply (h : IsFramedTube f τ)
     (p : (TopCat.of V ⊗ TopCat.of S : TopCat)) :
     TopPair.Hom.fst h.tubePairMap p =
       τ (snd (TopCat.of V) (TopCat.of S) p, fst (TopCat.of V) (TopCat.of S) p) :=
   TopPair.ofSubsetMap_fst_apply _ _ p
 
-/-- **Excision along the tube**: when the core is closed, `(V × S, (V ∖ 0) × S) → (M, M ∖ f(S))`
-induces isomorphisms on relative homology. -/
+/-- *Excision along the tube*: when the core is closed,
+$`(V \times S, (V \setminus 0) \times S) \to (M, M \setminus f(S))` induces isomorphisms on relative
+homology. -/
 theorem isIso_singularHomologyMap_tubePairMap (h : IsFramedTube f τ) (hf : IsClosed (range f))
     {A : Type*} [Category* A] [HasCoproducts.{w} A] [Abelian A] (N : A) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap h.tubePairMap N n) := by
@@ -205,15 +219,15 @@ theorem isIso_singularHomologyMap_tubePairMap (h : IsFramedTube f τ) (hf : IsCl
     (by rintro _ ⟨x, rfl⟩; exact ⟨((0 : V), x), h.apply_zero x⟩) n
   rwa [localHomologyMap_def] at this
 
-/-- The framing of a framed tube at `x ∈ S`, `v ↦ τ (x, v)`, as a map of pairs
-`(V, V ∖ 0) → (M, M ∖ f(S))`: the inclusion of the fibre pair over `x`. -/
+/-- The framing of a framed tube at $`x \in S`, $`v \mapsto \tau (x, v)`, as a map of pairs
+$`(V, V \setminus 0) \to (M, M \setminus f(S))`: the inclusion of the fibre pair over {lean}`x`. -/
 def framingPairMap (h : IsFramedTube f τ) (x : S) :
     TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ ⟶
       TopPair.ofSubset (X := TopCat.of M) (range f)ᶜ :=
   TopPair.ofSubsetMap (TopCat.ofHom (h.framing x)) fun v hv hvf ↦ hv <|
     h.apply_mem_range_iff.1 (by simpa only [ConcreteCategory.hom_ofHom, framing_apply] using hvf)
 
-/-- The framing at `x` as a map of pairs is the framing on the ambient spaces. -/
+/-- The framing at {lean}`x` as a map of pairs is the framing on the ambient spaces. -/
 @[simp]
 theorem framingPairMap_fst (h : IsFramedTube f τ) (x : S) :
     TopPair.Hom.fst (h.framingPairMap x) = TopCat.ofHom (h.framing x) :=
@@ -221,9 +235,9 @@ theorem framingPairMap_fst (h : IsFramedTube f τ) (x : S) :
 
 variable [CompactSpace S] [T2Space M]
 
-/-- **The Pontryagin–Thom collapse as a map of pairs**: the collapse `c : M → V⁺` carries the
+/-- *The Pontryagin–Thom collapse as a map of pairs*: the collapse $`c : M \to V^+` carries the
 complement of the core into the complement of the origin, since the core is the preimage of the
-origin (`TauCeti.IsFramedTube.pontryaginThomCollapse_eq_zero_iff`). -/
+origin ({name}`TauCeti.IsFramedTube.pontryaginThomCollapse_eq_zero_iff`). -/
 def pontryaginThomCollapsePairMap (h : IsFramedTube f τ) :
     TopPair.ofSubset (X := TopCat.of M) (range f)ᶜ ⟶ onePointThomPair V :=
   TopPair.ofSubsetMap (TopCat.ofHom (pontryaginThomCollapseMap h.isOpenEmbedding))
@@ -236,9 +250,9 @@ theorem pontryaginThomCollapsePairMap_fst (h : IsFramedTube f τ) :
       TopCat.ofHom (pontryaginThomCollapseMap h.isOpenEmbedding) :=
   TopPair.ofSubsetMap_fst _ _
 
-/-- **The collapse reads in the tube as the projection to the fibre**: the tube followed by the
-collapse is the projection `(V × S, (V ∖ 0) × S) → (V, V ∖ 0)` followed by the inclusion into
-`(V⁺, V⁺ ∖ 0)`. -/
+/-- *The collapse reads in the tube as the projection to the fibre*: the tube followed by the
+collapse is the projection $`(V \times S, (V \setminus 0) \times S) \to (V, V \setminus 0)` followed
+by the inclusion into $`(V^+, V^+ \setminus 0)`. -/
 theorem tubePairMap_comp_pontryaginThomCollapsePairMap (h : IsFramedTube f τ) :
     h.tubePairMap ≫ h.pontryaginThomCollapsePairMap =
       TopPair.ofSubsetMap (fst (TopCat.of V) (TopCat.of S)) (mapsTo_preimage _ _) ≫
@@ -249,8 +263,8 @@ theorem tubePairMap_comp_pontryaginThomCollapsePairMap (h : IsFramedTube f τ) :
     ContinuousMap.coe_mk, coe_pontryaginThomCollapseMap]
   exact pontryaginThomCollapse_apply h.isOpenEmbedding.injective _ _
 
-/-- **The collapse reads on a fibre as the inclusion into `V⁺`**: the framing at `x` followed by
-the collapse is the inclusion `(V, V ∖ 0) → (V⁺, V⁺ ∖ 0)`. -/
+/-- *The collapse reads on a fibre as the inclusion into $`V^+`*: the framing at {lean}`x` followed
+by the collapse is the inclusion $`(V, V \setminus 0) \to (V^+, V^+ \setminus 0)`. -/
 theorem framingPairMap_comp_pontryaginThomCollapsePairMap (h : IsFramedTube f τ) (x : S) :
     h.framingPairMap x ≫ h.pontryaginThomCollapsePairMap = onePointThomPairIncl V :=
   TopPair.hom_ext_of_fst _ (ConcreteCategory.hom_ext _ _ fun v ↦ by
@@ -261,9 +275,9 @@ theorem framingPairMap_comp_pontryaginThomCollapsePairMap (h : IsFramedTube f τ
     exact (TopPair.ofSubsetMap_fst_apply
       (TopCat.ofHom ⟨((↑) : V → OnePoint V), OnePoint.continuous_coe⟩) _ v).symm)
 
-/-- **Pulling back by the collapse commutes with forgetting the subspace**: reading the pull-back
-`c^* u ∈ Hⁿ(M, M ∖ f(S))` of `u ∈ Hⁿ(V⁺, V⁺ ∖ 0)` in absolute cohomology gives the pull-back
-along `c : M → V⁺` of the absolute class of `u`. -/
+/-- *Pulling back by the collapse commutes with forgetting the subspace*: reading the pull-back
+$`c^* u \in H^n(M, M \setminus f(S))` of $`u \in H^n(V^+, V^+ \setminus 0)` in absolute cohomology
+gives the pull-back along $`c : M \to V^+` of the absolute class of {lean}`u`. -/
 theorem singularCohomologyπ_singularCohomologyMap_pontryaginThomCollapsePairMap
     (h : IsFramedTube f τ) {C : Type*} [Category C] [Abelian C] [HasCoproducts.{w} C] {R N : C}
     {k : Type*} [Ring k] [Linear k C] {n : ℕ}
@@ -283,9 +297,10 @@ section Kronecker
 variable {C : Type*} [Category C] [Abelian C] [HasCoproducts.{w} C] {R N : C} (k : Type*) [Ring k]
   [Linear k C] {n : ℕ}
 
-/-- **Evaluating the class pulled back by the collapse**: `⟨c^* u, z⟩ = ⟨u, c_* z⟩`, where `z` is
-first read in `H_n(M, M ∖ f(S))` and `c_*` is the collapse as a map of pairs
-`(M, M ∖ f(S)) → (V⁺, V⁺ ∖ 0)`. -/
+/-- *Evaluating the class pulled back by the collapse*:
+$`\langle c^* u, z\rangle = \langle u, c_* z\rangle`, where $`z` is first read in
+$`H_n(M, M \setminus f(S))` and $`c_*` is the collapse as a map of pairs
+$`(M, M \setminus f(S)) \to (V^+, V^+ \setminus 0)`. -/
 theorem singularKronecker_pontryaginThomCollapse (h : IsFramedTube f τ)
     (u : (onePointThomPair V).singularCohomology R k N n) :
     (TopCat.of M).singularKronecker k n (TopCat.singularCohomologyMap
@@ -302,9 +317,9 @@ theorem singularKronecker_pontryaginThomCollapse (h : IsFramedTube f τ)
   refine (congrArg (_ ≫ ·) (TopPair.singularKronecker_singularCohomologyπ _ k n u)).trans ?_
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hπ).trans (Category.assoc _ _ _))
 
-/-- **The class pulled back by the collapse vanishes on a core that moves off itself.** If the
-core `f` is homotopic to a map `g` that misses `f(S)`, then `⟨c^* u, f_* x⟩ = 0` for every class
-`x` of `S`. -/
+/-- *The class pulled back by the collapse vanishes on a core that moves off itself.* If the core
+{lean}`f` is homotopic to a map {lean}`g` that misses $`f(S)`, then
+$`\langle c^* u, f_* x\rangle = 0` for every class $`x` of {lean}`S`. -/
 theorem map_comp_singularKronecker_pontryaginThomCollapse_eq_zero_of_homotopic
     (h : IsFramedTube f τ) {g : C(S, M)} (H : ContinuousMap.Homotopic ⟨f, h.continuous⟩ g)
     (hg : ∀ s, g s ∉ range f) (u : (onePointThomPair V).singularCohomology R k N n) :
@@ -324,9 +339,10 @@ end Pairs
 
 section ThomClass
 
-/-- **Excision onto the finite part of `V⁺`.** For a `T₁` space `V`, the inclusion
-`(V, V ∖ 0) → (V⁺, V⁺ ∖ 0)` induces isomorphisms on relative singular cohomology: the point at
-infinity lies in the open set `V⁺ ∖ 0`, and `V` is open in `V⁺`. -/
+/-- *Excision onto the finite part of $`V^+`.* For a $`T_1` space {lean}`V`, the inclusion
+$`(V, V \setminus 0) \to (V^+, V^+ \setminus 0)` induces isomorphisms on relative singular
+cohomology: the point at infinity lies in the open set $`V^+ \setminus 0`, and {lean}`V` is open in
+$`V^+`. -/
 theorem isIso_singularCohomologyMap_onePointThomPairIncl {C : Type*} [Category.{w} C]
     [HasCoproducts.{w} C] [Abelian C] {R : C} {k : Type*} [Ring k] [Linear k C] {N : C}
     (V : Type w) [TopologicalSpace V] [T1Space V] [Zero V] (n : ℕ) :
@@ -338,9 +354,10 @@ theorem isIso_singularCohomologyMap_onePointThomPairIncl {C : Type*} [Category.{
     (isClosed_singleton (x := ((0 : V) : OnePoint V))).isOpen_compl
     (fun _ hx ↦ ⟨0, (not_not.1 hx).symm⟩) n
 
-/-- **Every class of `(V, V ∖ 0)` extends to `(V⁺, V⁺ ∖ 0)`.** For a `T₁` space `V`, every class of
-`(V, V ∖ 0)` is the restriction of a class of `(V⁺, V⁺ ∖ 0)`, by excision onto the finite part of
-`V⁺` (`TauCeti.isIso_singularCohomologyMap_onePointThomPairIncl`). -/
+/-- *Every class of $`(V, V \setminus 0)` extends to $`(V^+, V^+ \setminus 0)`.* For a $`T_1` space
+{lean}`V`, every class of $`(V, V \setminus 0)` is the restriction of a class of
+$`(V^+, V^+ \setminus 0)`, by excision onto the finite part of $`V^+`
+({name}`TauCeti.isIso_singularCohomologyMap_onePointThomPairIncl`). -/
 theorem exists_singularCohomologyMap_onePointThomPairIncl_eq {C : Type*} [Category.{w} C]
     [HasCoproducts.{w} C] [Abelian C] {R : C} {k : Type*} [Ring k] [Linear k C] {N : C}
     (V : Type w) [TopologicalSpace V] [T1Space V] [Zero V] {n : ℕ}
@@ -351,9 +368,10 @@ theorem exists_singularCohomologyMap_onePointThomPairIncl_eq {C : Type*} [Catego
   (ConcreteCategory.bijective_of_isIso
     (TopPair.singularCohomologyMap (R := R) (k := k) (M := N) (onePointThomPairIncl V) n)).2 γ
 
-/-- **A class of `(V⁺, V⁺ ∖ 0)` is determined by its restriction to `(V, V ∖ 0)`.** For a `T₁`
-space `V`, restriction along `(V, V ∖ 0) → (V⁺, V⁺ ∖ 0)` is injective, by excision onto the finite
-part of `V⁺` (`TauCeti.isIso_singularCohomologyMap_onePointThomPairIncl`). -/
+/-- *A class of $`(V^+, V^+ \setminus 0)` is determined by its restriction to
+$`(V, V \setminus 0)`.* For a $`T_1` space {lean}`V`, restriction along
+$`(V, V \setminus 0) \to (V^+, V^+ \setminus 0)` is injective, by excision onto the finite part of
+$`V^+` ({name}`TauCeti.isIso_singularCohomologyMap_onePointThomPairIncl`). -/
 theorem singularCohomologyMap_onePointThomPairIncl_injective {C : Type*} [Category.{w} C]
     [HasCoproducts.{w} C] [Abelian C] {R : C} {k : Type*} [Ring k] [Linear k C] {N : C}
     (V : Type w) [TopologicalSpace V] [T1Space V] [Zero V] (n : ℕ) :
@@ -363,10 +381,11 @@ theorem singularCohomologyMap_onePointThomPairIncl_injective {C : Type*} [Catego
   (ConcreteCategory.bijective_of_isIso
     (TopPair.singularCohomologyMap (R := R) (k := k) (M := N) (onePointThomPairIncl V) n)).1
 
-/-- **A Thom class dual to a generator of the fibre.** Let `V` be a real normed space of finite
-dimension `d` and `o` a generator of `H_d(V, V ∖ 0; k)`. There is a class `u ∈ Hᵈ(V⁺, V⁺ ∖ 0; k)`
-whose restriction to `(V, V ∖ 0)` has Kronecker pairing `1` with `o`, such as the class of
-`Sᵈ = V⁺` taking the value `1` on its fundamental class. -/
+/-- *A Thom class dual to a generator of the fibre.* Let {lean}`V` be a real normed space of finite
+dimension {lean}`d` and {lean}`o` a generator of $`H_d(V, V \setminus 0; k)`. There is a class
+$`u \in H^d(V^+, V^+ \setminus 0; k)` whose restriction to $`(V, V \setminus 0)` has Kronecker
+pairing $`1` with {lean}`o`, such as the class of $`S^d = V^+` taking the value $`1` on its
+fundamental class. -/
 theorem exists_singularKronecker_onePointThomPairIncl_eq_one {V : Type w} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] {k : Type w} [CommRing k] {d : ℕ}
     (hd : Module.finrank ℝ V = d)
@@ -391,8 +410,9 @@ variable {V : Type w} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [Cont
   {S M : Type w} [TopologicalSpace S] [TopologicalSpace M] {f : S → M}
   {τ : S × V → M}
 
-/-- **The tube is homotopic to the core composed with the projection.** Shrinking the fibre,
-`(t, (v, x)) ↦ τ (x, t • v)`, joins the tube with its factors exchanged to `(v, x) ↦ f x`. -/
+/-- *The tube is homotopic to the core composed with the projection.* Shrinking the fibre,
+$`(t, (v, x)) \mapsto \tau (x, t \cdot v)`, joins the tube with its factors exchanged to
+$`(v, x) \mapsto f x`. -/
 private noncomputable def tubePairMapHomotopy (h : IsFramedTube f τ) :
     TopCat.Homotopy (snd (TopCat.of V) (TopCat.of S) ≫ TopCat.ofHom ⟨f, h.continuous⟩)
       (TopPair.Hom.fst h.tubePairMap) where
@@ -409,8 +429,8 @@ private noncomputable def tubePairMapHomotopy (h : IsFramedTube f τ) :
     rw [one_smul]
     exact (h.tubePairMap_fst_apply p).symm
 
-/-- **The tube is homotopic to the core composed with the projection**, so on singular homology the
-tube with its factors exchanged induces the map of `(v, x) ↦ f x`. -/
+/-- *The tube is homotopic to the core composed with the projection*, so on singular homology the
+tube with its factors exchanged induces the map of $`(v, x) \mapsto f x`. -/
 theorem singularHomologyFunctor_map_tubePairMap (h : IsFramedTube f τ) {C : Type*} [Category C]
     [Preadditive C] [HasCoproducts.{w} C] [CategoryWithHomology C] (A : C) (n : ℕ) :
     ((singularHomologyFunctor C n).obj A).map (TopPair.Hom.fst h.tubePairMap) =
@@ -422,8 +442,8 @@ theorem singularHomologyFunctor_map_tubePairMap (h : IsFramedTube f τ) {C : Typ
   exact (TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor
     (tubePairMapHomotopy h) A n).symm
 
-/-- **The tube is homotopic to the core composed with the projection**, so on singular cohomology
-the tube with its factors exchanged pulls classes back as `(v, x) ↦ f x` does. -/
+/-- *The tube is homotopic to the core composed with the projection*, so on singular cohomology
+the tube with its factors exchanged pulls classes back as $`(v, x) \mapsto f x` does. -/
 theorem singularCohomologyMap_tubePairMap (h : IsFramedTube f τ) {C : Type*} [Category C]
     [HasCoproducts.{w} C] [Abelian C] (R : C) (k : Type*) [Ring k] [Linear k C] (N : C) (n : ℕ) :
     TopCat.singularCohomologyMap (R := R) (k := k) (M := N) (TopPair.Hom.fst h.tubePairMap) n =
@@ -435,13 +455,14 @@ theorem singularCohomologyMap_tubePairMap (h : IsFramedTube f τ) {C : Type*} [C
 variable [ContinuousAdd V] [CompactSpace S] [T2Space M] {k : Type w} [CommRing k]
   {R L : ModuleCat.{w} k} {p q : ℕ}
 
-/-- **Capping with the class pulled back by a Pontryagin–Thom collapse.** Let `τ : S × V → M` be a
-framed tube around `f : S → M`, with compact `S` and Hausdorff `M`, `c : M → V⁺` its collapse, and
-`u ∈ Hᵖ⁺¹(V⁺, V⁺ ∖ 0)`. If the image in `Hₚ₊q₊₁(M, M ∖ f(S))` of a class `z ∈ Hₚ₊q₊₁(M)` is the
-image under the tube of the relative cross product `o × x` of `o ∈ Hₚ₊₁(V, V ∖ 0)` and
-`x ∈ H_q(S)`, then capping `z` with the pull-back `c^* u` of `u` to absolute cohomology gives
-`⟨u, o⟩ • f_* x`, where `⟨u, o⟩` is the Kronecker pairing of the restriction of `u` to
-`(V, V ∖ 0)` with `o`. -/
+/-- *Capping with the class pulled back by a Pontryagin–Thom collapse.* Let
+$`\tau : S \times V \to M` be a framed tube around $`f : S \to M`, with compact {lean}`S` and
+Hausdorff {lean}`M`, $`c : M \to V^+` its collapse, and $`u \in H^{p+1}(V^+, V^+ \setminus 0)`. If
+the image in $`H_{p+}q_{+1}(M, M \setminus f(S))` of a class $`z \in H_{p+}q_{+1}(M)` is the image
+under the tube of the relative cross product $`o \times x` of $`o \in H_{p+1}(V, V \setminus 0)` and
+$`x \in H_q(S)`, then capping {lean}`z` with the pull-back $`c^* u` of {lean}`u` to absolute
+cohomology gives $`\langle u, o\rangle \cdot f_* x`, where $`\langle u, o\rangle` is the Kronecker
+pairing of the restriction of {lean}`u` to $`(V, V \setminus 0)` with {lean}`o`. -/
 theorem singularCap_pontryaginThomCollapse (h : IsFramedTube f τ)
     (u : (onePointThomPair V).singularCohomology R k (𝟙_ (ModuleCat.{w} k)) (p + 1))
     (o : ((TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ).singularHomology R (p + 1) :

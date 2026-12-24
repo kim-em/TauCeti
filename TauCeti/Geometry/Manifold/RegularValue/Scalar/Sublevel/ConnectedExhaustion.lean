@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Topology
 import TauCeti.Topology.Connected.CompactExhaustion
 
+set_option doc.verso true
+
 /-!
 # Exhaustion by connected regular sublevels
 
@@ -20,19 +22,19 @@ admits a compact exhaustion by connected smooth domains with connected interiors
 contains a chosen point in its interior and is the zero sublevel of a smooth real-valued
 function at a regular value.
 
-The construction takes the connected components of a regular Morse exhaustion containing the
-chosen point, using `TauCeti.exists_isMorse_isProperMap_bddBelow` and
-`TauCeti.IsMorse.exists_regular_sublevel_exhaustion`. A component is relatively clopen.
-Removing the other components leaves an open neighbourhood defining just that component;
-the regular defining function is globalized by
-`IsRegularValue.exists_contMDiffMap_regular_definingFunction_connectedComponentIn`.
-`CompactExhaustion.iUnion_connectedComponentIn_interior_eq_univ`
-supplies coverage, and `IsRegularValue.isPreconnected_interior_setOfPred_le` gives preconnected
-interiors.
+The construction takes the connected components of a regular Morse exhaustion containing the chosen
+point, using {name}`TauCeti.exists_isMorse_isProperMap_bddBelow` and
+{name}`TauCeti.IsMorse.exists_regular_sublevel_exhaustion`. A component is relatively clopen.
+Removing the other components leaves an open neighbourhood defining just that component; the regular
+defining function is globalized by
+{name (full := TauCeti.IsRegularValue.exists_contMDiffMap_regular_definingFunction_connectedComponentIn)}`IsRegularValue.exists_contMDiffMap_regular_definingFunction_connectedComponentIn`.
+{name}`CompactExhaustion.iUnion_connectedComponentIn_interior_eq_univ` supplies coverage, and
+{name (full := TauCeti.IsRegularValue.isPreconnected_interior_setOfPred_le)}`IsRegularValue.isPreconnected_interior_setOfPred_le`
+gives preconnected interiors.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer, 2013, Proposition 5.47
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer, 2013, Proposition 5.47
   (regular sublevels are regular domains).
 -/
 

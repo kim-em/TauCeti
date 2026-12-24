@@ -13,116 +13,134 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Space
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Basic
 import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Rigid
 import TauCeti.Topology.Homeomorph.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of the continuation and parametrized spaces in low dimension
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them forming a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let `c₀`, `c₁` be countably many levels
-of `f₀` and of `f₁` containing no critical value. For a critical point `p` of `f₀` and a critical
-point `r` of `f₁`, the continuation space `N(p, r)` along the identity of `M`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is the space of pairs of a broken
-half-trajectory of `X₀` leaving `p` and a broken half-trajectory of `X₁` arriving at `r` with a
-common end. Its unbroken part is `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, of dimension `ind p - ind r`, and
-its boundary `∂N(p, r)` is made of the broken configurations. This file describes the boundary when
-that dimension is at most one; these are the inputs, in the lowest dimensions, of the existence
-theorem for representing continuation chain systems of fundamental classes
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`), whose
-push-forwards are the continuation maps of DG Morse complexes comparing two choices of Morse data
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`).
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them forming a Morse–Smale pair
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let $`c_0`, $`c_1` be countably many
+levels of $`f_0` and of $`f_1` containing no critical value. For a critical point $`p` of $`f_0` and
+a critical point $`r` of $`f_1`, the continuation space $`N(p, r)` along the identity of $`M`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is the space of pairs of a broken
+half-trajectory of $`X_0` leaving $`p` and a broken half-trajectory of $`X_1` arriving at $`r` with
+a common end. Its unbroken part is $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, of dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(r)`, and its boundary $`\partial N(p, r)` is made of
+the broken configurations. This file describes the boundary when that dimension is at most one;
+these are the inputs, in the lowest dimensions, of the existence theorem for representing
+continuation chain systems of fundamental classes
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`),
+whose push-forwards are the continuation maps of DG Morse complexes comparing two choices of Morse
+data
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Continuation")}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`).
 
-The end `y` of a configuration lies in `W^u_{X₀}(a) ∩ W^s_{X₁}(b)`, where `a` is the last critical
-point of its half-trajectory of `X₀` and `b` that of its half-trajectory of `X₁`. Each break lowers
-the index of `a` below that of `p`, or raises the index of `b` above that of `r`
-(`IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet`, for the identity of `M`,
-which is a Morse–Smale map for the pair), and the Morse–Smale condition for the pair gives
-`ind b ≤ ind a`. Hence:
+The end $`y` of a configuration lies in $`W^u_{X_0}(a) \cap W^s_{X_1}(b)`, where $`a` is the last
+critical point of its half-trajectory of $`X_0` and $`b` that of its half-trajectory of $`X_1`. Each
+break lowers the index of $`a` below that of $`p`, or raises the index of $`b` above that of $`r`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet)}`IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet`,
+for the identity of $`M`, which is a Morse–Smale map for the pair), and the Morse–Smale condition
+for the pair gives $`\operatorname{ind}(b) \le \operatorname{ind}(a)`. Hence:
 
-* if `ind p < ind r`, the continuation space is empty
-  (`IsMorseSmaleMap.isEmpty_morseContinuationSpace`);
-* if `ind p ≤ ind r`, its boundary is empty
-  (`IsMorseSmaleMap.morseContinuationSpaceBoundary_eq_empty`): the rigid continuation
-  trajectories never break;
-* if `ind p ≤ ind r`, the continuation space is finite
-  (`IsMorseSmalePair.finite_morseContinuationSpace`), being the finite intersection
-  `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`;
-* if `ind p = ind r + 1`, a broken configuration breaks exactly once, either at the source,
-  along a trajectory of `X₀` from `p` to a critical point `a` with `ind a = ind r`, or at the
-  target, along a trajectory of `X₁` from a critical point `b` with `ind b = ind p` to `r`; for
-  levels dense between the critical values the boundary is then the finite union of these
-  composites of rigid pieces (`IsMorseSmalePair.finite_morseContinuationSpaceBoundary`).
+* if $`\operatorname{ind}(p) < \operatorname{ind}(r)`, the continuation space is empty
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isEmpty_morseContinuationSpace)}`IsMorseSmaleMap.isEmpty_morseContinuationSpace`);
+* if $`\operatorname{ind}(p) \le \operatorname{ind}(r)`, its boundary is empty
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.morseContinuationSpaceBoundary_eq_empty)}`IsMorseSmaleMap.morseContinuationSpaceBoundary_eq_empty`):
+  the rigid continuation trajectories never break;
+* if $`\operatorname{ind}(p) \le \operatorname{ind}(r)`, the continuation space is finite
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finite_morseContinuationSpace)}`IsMorseSmalePair.finite_morseContinuationSpace`),
+  being the finite intersection $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`;
+* if $`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, a broken configuration breaks exactly
+  once, either at the source, along a trajectory of $`X_0` from $`p` to a critical point $`a` with
+  $`\operatorname{ind}(a) = \operatorname{ind}(r)`, or at the target, along a trajectory of $`X_1`
+  from a critical point $`b` with $`\operatorname{ind}(b) = \operatorname{ind}(p)` to $`r`; for
+  levels dense between the critical values the boundary is then the finite union of these composites
+  of rigid pieces
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finite_morseContinuationSpaceBoundary)}`IsMorseSmalePair.finite_morseContinuationSpaceBoundary`).
 
 In the last case the boundary is collared
-(`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`): there is an open embedding
-`∂N(p, r) × [0, 1) → N(p, r)` which is the inclusion at depth `0`. The proof reads a configuration
-on two levels: its point on a level `c₀ j₀` just below `f₀ p`, its end, and its point on a level
-`c₁ j₁` just above `f₁ r`. This is a continuous injection of the compact space `N(p, r)` onto the
-closure of the records `TauCeti.IsAdaptedPseudoGradient.pairRecord` of the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, hence a homeomorphism, which carries the boundary onto the records
-of broken configurations
-(`IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords`). That closure is
-a compact space modelled on the half-line whose boundary is the set of records of broken
-configurations, by the gluing of broken configurations of a Morse–Smale pair
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ChainMap`), so this boundary is collared
-(`IsMorseSmalePair.isCollared_closure_diff_pairRecords`). Injectivity rests on a fact about a
-single Latour cell: two half-trajectories broken once at the same critical point, with the same
-end and the same point on one level above the break, are equal
-(`IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords`).
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary)}`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`):
+there is an open embedding $`\partial N(p, r) \times [0, 1) \to N(p, r)` which is the inclusion at
+depth $`0`. The proof reads a configuration on two levels: its point on a level $`c_0 j_0` just
+below $`f_0 p`, its end, and its point on a level $`c_1 j_1` just above $`f_1 r`. This is a
+continuous injection of the compact space $`N(p, r)` onto the closure of the records
+{name}`TauCeti.IsAdaptedPseudoGradient.pairRecord` of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, hence a homeomorphism, which carries the boundary onto the
+records of broken configurations
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords)}`IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords`).
+That closure is a compact space modelled on the half-line whose boundary is the set of records of
+broken configurations, by the gluing of broken configurations of a Morse–Smale pair
+({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ChainMap`), so this boundary is collared
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCollared_closure_diff_pairRecords)}`IsMorseSmalePair.isCollared_closure_diff_pairRecords`).
+Injectivity rests on a fact about a single Latour cell: two half-trajectories broken once at the
+same critical point, with the same end and the same point on one level above the break, are equal
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords)}`IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords`).
 
 The same reading describes the parametrized spaces of dimension one, which carry the chain
-homotopies between continuation maps. Let `Φ : [0, 1] × M → M` be a homotopy that agrees on
-`[0, 1] × M` with a smooth family `F : ℝ → M → M`, Morse–Smale for the pseudo-gradients
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`), with a smooth family of
-inverses and transverse pairs on the edges `λ = 0` and `λ = 1`
-(`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`). The parametrized space `H(p, r)` along `Φ`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) consists of the triples of a parameter
-`λ ∈ [0, 1]`, a broken half-trajectory of `X₀` leaving `p` and a broken half-trajectory of `X₁`
-arriving at `r`, matched by `Φ λ`. Its unbroken part has dimension `ind p - ind r + 1`, and its
-boundary consists of the configurations on the edges and of the broken ones. Let `ind p = ind r`.
-The end of a configuration, with its parameter, lies in the parametrized intersection from the last
-critical point `a` of its half-trajectory of `X₀` to the last critical point `b` of its
-half-trajectory of `X₁`, so `ind b ≤ ind a + 1`
-(`IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one`), while each break lowers the index
-of `a` below that of `p` or raises the index of `b` above that of `r`. Hence a configuration breaks
-at most once, through rigid pieces. Reading a configuration on the levels `c₀ j₀` and `c₁ j₁`,
-together with its parameter, is then a continuous injection of the compact space `H(p, r)` onto the
-closure of the records `TauCeti.IsAdaptedPseudoGradient.parametrizedRecord` of the parametrized
-intersection from `p` to `r`, hence a homeomorphism. It carries the boundary of `H(p, r)` onto the
-records of the ends of that intersection, the edge points and the broken configurations
-(`exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords`, in the namespace
-`IsParametrizedMorseSmalePair`). These are collared and finitely many in the closure
-(`IsParametrizedMorseSmalePair.isCollared_parametrizedEndRecords`,
-`IsParametrizedMorseSmalePair.finite_parametrizedEndRecords`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair`), so the boundary of `H(p, r)` is
-collared and finite (`IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary`,
-`IsParametrizedMorseSmalePair.finite_morseParametrizedSpaceBoundary`). These are the collar and
-boundary inputs, for the parametrized spaces of dimension one, of the existence theorem for
-representing parametrized chain systems
-(`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`).
+homotopies between continuation maps. Let $`\Phi : [0, 1] \times M \to M` be a homotopy that agrees
+on $`[0, 1] \times M` with a smooth family $`F : \mathbb{R} \to M \to M`, Morse–Smale for the
+pseudo-gradients ({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`), with a
+smooth family of inverses and transverse pairs on the edges $`\lambda = 0` and $`\lambda = 1`
+({name}`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`). The parametrized space $`H(p, r)`
+along $`\Phi` ({name}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) consists of the
+triples of a parameter $`\lambda \in [0, 1]`, a broken half-trajectory of $`X_0` leaving $`p` and a
+broken half-trajectory of $`X_1` arriving at $`r`, matched by $`\Phi(\lambda)`. Its unbroken part
+has dimension $`\operatorname{ind}(p) - \operatorname{ind}(r) + 1`, and its boundary consists of the
+configurations on the edges and of the broken ones. Let
+$`\operatorname{ind}(p) = \operatorname{ind}(r)`. The end of a configuration, with its parameter,
+lies in the parametrized intersection from the last critical point $`a` of its half-trajectory of
+$`X_0` to the last critical point $`b` of its half-trajectory of $`X_1`, so
+$`\operatorname{ind}(b) \le \operatorname{ind}(a) + 1`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one)}`IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one`),
+while each break lowers the index of $`a` below that of $`p` or raises the index of $`b` above that
+of $`r`. Hence a configuration breaks at most once, through rigid pieces. Reading a configuration on
+the levels $`c_0 j_0` and $`c_1 j_1`, together with its parameter, is then a continuous injection of
+the compact space $`H(p, r)` onto the closure of the records
+{name}`TauCeti.IsAdaptedPseudoGradient.parametrizedRecord` of the parametrized intersection from
+$`p` to $`r`, hence a homeomorphism. It carries the boundary of $`H(p, r)` onto the records of the
+ends of that intersection, the edge points and the broken configurations
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords)}`exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords`,
+in the namespace
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair)}`IsParametrizedMorseSmalePair`).
+These are collared and finitely many in the closure
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isCollared_parametrizedEndRecords)}`IsParametrizedMorseSmalePair.isCollared_parametrizedEndRecords`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finite_parametrizedEndRecords)}`IsParametrizedMorseSmalePair.finite_parametrizedEndRecords`,
+in {module}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair`), so the boundary of
+$`H(p, r)` is collared and finite
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary)}`IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finite_morseParametrizedSpaceBoundary)}`IsParametrizedMorseSmalePair.finite_morseParametrizedSpaceBoundary`).
+These are the collar and boundary inputs, for the parametrized spaces of dimension one, of the
+existence theorem for representing parametrized chain systems
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmalePair.manifoldMorseIndex_le_of_mem_morseContinuationSpace`,
-  `IsMorseSmalePair.manifoldMorseIndex_lt_of_mem_morseContinuationSpaceBoundary`: a configuration
-  from `p` to `r` has `ind r ≤ ind p`, and a broken one `ind r < ind p`.
-* `IsMorseSmalePair.finite_morseContinuationSpace`,
-  `IsMorseSmalePair.finite_morseContinuationSpaceBoundary`: the continuation spaces of dimension
-  zero are finite, and so are the boundaries of those of dimension at most one.
-* `IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords`: in dimension
-  one, reading two levels identifies the continuation space with the compactified intersection.
-* `IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`: in dimension one, the boundary of
-  the continuation space is collared.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.manifoldMorseIndex_le_of_mem_morseContinuationSpace)}`IsMorseSmalePair.manifoldMorseIndex_le_of_mem_morseContinuationSpace`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.manifoldMorseIndex_lt_of_mem_morseContinuationSpaceBoundary)}`IsMorseSmalePair.manifoldMorseIndex_lt_of_mem_morseContinuationSpaceBoundary`:
+  a configuration from $`p` to $`r` has $`\operatorname{ind}(r) \le \operatorname{ind}(p)`, and a
+  broken one $`\operatorname{ind}(r) < \operatorname{ind}(p)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finite_morseContinuationSpace)}`IsMorseSmalePair.finite_morseContinuationSpace`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finite_morseContinuationSpaceBoundary)}`IsMorseSmalePair.finite_morseContinuationSpaceBoundary`:
+  the continuation spaces of dimension zero are finite, and so are the boundaries of those of
+  dimension at most one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords)}`IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords`:
+  in dimension one, reading two levels identifies the continuation space with the compactified
+  intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary)}`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`:
+  in dimension one, the boundary of the continuation space is collared.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
 
-* `exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords`: in dimension one,
-  reading two levels and the parameter identifies the parametrized space with the compactified
-  parametrized intersection.
-* `isCollared_morseParametrizedSpaceBoundary`, `finite_morseParametrizedSpaceBoundary`: in
-  dimension one, the boundary of the parametrized space is collared and finite.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords)}`exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords`:
+  in dimension one, reading two levels and the parameter identifies the parametrized space with the
+  compactified parametrized intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary)}`isCollared_morseParametrizedSpaceBoundary`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finite_morseParametrizedSpaceBoundary)}`finite_morseParametrizedSpaceBoundary`:
+  in dimension one, the boundary of the parametrized space is collared and finite.
 
 ## References
 
@@ -158,12 +176,12 @@ variable {f₀ f₁ : M → ℝ} {X₁ : (x : M) → TangentSpace 𝓘(ℝ, E) x
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M] in
-/-- The level `c₁ j₁` of the reading lies above `f₁ r`. -/
+/-- The level {lean}`c₁ j₁` of the reading lies above {lean}`f₁ r`. -/
 private theorem lt_apply_of_mem (j₁ : (-c₁) ⁻¹' Iio ((-f₁) r)) : f₁ r < c₁ j₁ :=
   neg_lt_neg_iff.1 j₁.property
 
-/-- On an unbroken half-trajectory of `X₁` arriving at `r`, the point on the level `c₁ j₁` is the
-point of the `X₁`-orbit of its end on that level. -/
+/-- On an unbroken half-trajectory of {lean}`X₁` arriving at {lean}`r`, the point on the level
+{lean}`c₁ j₁` is the point of the {lean}`X₁`-orbit of its end on that level. -/
 theorem lowerLevelPoint_eq_apply_of_mem_morseUnstableRecords_neg
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     {j₁ : (-c₁) ⁻¹' Iio ((-f₁) r)} {v : M × ((-c₁) ⁻¹' Iio ((-f₁) r) → M)}
@@ -199,16 +217,16 @@ private theorem fst_fst_eq_snd_fst (uv : hX₀.morseContinuationSpace (.id M) hX
   (ContinuousMap.id_apply _).symm.trans (mem_morseContinuationSpace.1 uv.property)
 
 omit h h₀ h₁ hf₀ in
-/-- Two configurations whose half-trajectories of `X₀` have the same end also have
-half-trajectories of `X₁` with the same end. -/
+/-- Two configurations whose half-trajectories of {lean}`X₀` have the same end also have
+half-trajectories of {lean}`X₁` with the same end. -/
 private theorem snd_fst_eq_of_fst_fst_eq
     {uv uv' : hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r}
     (e : (uv.val.1.val.1 : M) = uv'.val.1.val.1) : (uv.val.2.val.1 : M) = uv'.val.2.val.1 :=
   (fst_fst_eq_snd_fst uv).symm.trans (e.trans (fst_fst_eq_snd_fst uv'))
 
 omit h h₀ h₁ hf₀ in
-/-- The end of a configuration lies on the stable manifold of `b` for `X₁` exactly when the end of
-its half-trajectory of `-X₁` lies on the unstable manifold of `b` for `-X₁`. -/
+/-- The end of a configuration lies on the stable manifold of {lean}`b` for {lean}`X₁` exactly when
+the end of its half-trajectory of $`-X_1` lies on the unstable manifold of {lean}`b` for $`-X_1`. -/
 private theorem mem_stableSet_iff_mem_unstableSet_neg
     (uv : hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r) {b : M} :
     (uv.val.1.val.1 : M) ∈ hX₁.flow.stableSet b ↔
@@ -216,14 +234,15 @@ private theorem mem_stableSet_iff_mem_unstableSet_neg
   rw [hX₁.stableSet_eq_unstableSet_neg hf₁, fst_fst_eq_snd_fst uv]
 
 omit h₀ h₁ hf₀ in
-/-- The identity of `M`, as a continuous map, is a Morse–Smale map for the Morse–Smale pair. -/
+/-- The identity of {lean}`M`, as a continuous map, is a Morse–Smale map for the Morse–Smale pair.
+-/
 private theorem isMorseSmaleMap_coe_id : IsMorseSmaleMap hX₀ hX₁ ⇑(ContinuousMap.id M) := by
   rw [ContinuousMap.coe_id]
   exact isMorseSmaleMap_id_iff.2 h
 
-/-- **Continuation does not raise the index.** For a Morse–Smale pair of Morse–Smale
-pseudo-gradients adapted to Morse functions, the continuation space from `p` to `r` is empty unless
-`ind r ≤ ind p`. -/
+/-- *Continuation does not raise the index.* For a Morse–Smale pair of Morse–Smale pseudo-gradients
+adapted to Morse functions, the continuation space from {lean}`p` to {lean}`r` is empty unless
+$`\operatorname{ind}(r) \le \operatorname{ind}(p)`. -/
 theorem manifoldMorseIndex_le_of_mem_morseContinuationSpace
     {uv : hX₀.morseLatourCell c₀ p × (hX₁.neg hf₁).morseLatourCell (-c₁) r}
     (huv : uv ∈ hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r) :
@@ -231,9 +250,9 @@ theorem manifoldMorseIndex_le_of_mem_morseContinuationSpace
   not_lt.1 fun hlt ↦
     ((isMorseSmaleMap_coe_id h).isEmpty_morseContinuationSpace h₀ h₁ hf₀ hlt).false ⟨uv, huv⟩
 
-/-- **A broken configuration lowers the index.** For a Morse–Smale pair of Morse–Smale
-pseudo-gradients adapted to Morse functions, the boundary of the continuation space from `p` to `r`
-is empty unless `ind r < ind p`. -/
+/-- *A broken configuration lowers the index.* For a Morse–Smale pair of Morse–Smale
+pseudo-gradients adapted to Morse functions, the boundary of the continuation space from {lean}`p`
+to {lean}`r` is empty unless $`\operatorname{ind}(r) < \operatorname{ind}(p)`. -/
 theorem manifoldMorseIndex_lt_of_mem_morseContinuationSpaceBoundary
     {uv : hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r}
     (huv : uv ∈ hX₀.morseContinuationSpaceBoundary (.id M) hX₁ hf₁ c₀ c₁ p r) :
@@ -242,19 +261,21 @@ theorem manifoldMorseIndex_lt_of_mem_morseContinuationSpaceBoundary
     rw [(isMorseSmaleMap_coe_id h).morseContinuationSpaceBoundary_eq_empty h₀ h₁ hf₀ hle] at huv
     exact huv
 
-/-- **The rigid continuation spaces are finite.** For a Morse–Smale pair of Morse–Smale
-pseudo-gradients adapted to Morse functions, if `ind p ≤ ind r` no configuration from `p` to `r` is
-broken, and the unbroken ones are the finitely many points of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`. -/
+/-- *The rigid continuation spaces are finite.* For a Morse–Smale pair of Morse–Smale
+pseudo-gradients adapted to Morse functions, if $`\operatorname{ind}(p) \le \operatorname{ind}(r)`
+no configuration from {lean}`p` to {lean}`r` is broken, and the unbroken ones are the finitely many
+points of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`. -/
 theorem finite_morseContinuationSpace
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ r) :
     Finite (hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r) :=
   (isMorseSmaleMap_coe_id h).finite_morseContinuationSpace h₀ h₁ hf₀ contMDiff_id hind
 
-/-- **In dimension at most one, the boundary of a continuation space is finite.** For a
-Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions, and levels containing
-no critical value of `f₀` and of `f₁`, dense between `f₀ p` and the critical values of `f₀` below it
-and between `f₁ r` and those of `f₁` above it, if `ind p ≤ ind r + 1` every broken configuration
-from `p` to `r` is a composite of a rigid trajectory and a rigid configuration, of which there are
+/-- *In dimension at most one, the boundary of a continuation space is finite.* For a Morse–Smale
+pair of Morse–Smale pseudo-gradients adapted to Morse functions, and levels containing no critical
+value of {lean}`f₀` and of {lean}`f₁`, dense between {lean}`f₀ p` and the critical values of
+{lean}`f₀` below it and between {lean}`f₁ r` and those of {lean}`f₁` above it, if
+$`\operatorname{ind}(p) \le \operatorname{ind}(r) + 1` every broken configuration from {lean}`p` to
+{lean}`r` is a composite of a rigid trajectory and a rigid configuration, of which there are
 finitely many. -/
 theorem finite_morseContinuationSpaceBoundary
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
@@ -293,8 +314,8 @@ theorem finite_morseContinuationSpaceBoundary
 variable {j₀ : c₀ ⁻¹' Iio (f₀ p)} {j₁ : (-c₁) ⁻¹' Iio ((-f₁) r)}
 
 omit h h₀ h₁ hf₀ in
-/-- The reading of an unbroken configuration from `p` to `r` on the levels `c₀ j₀` and `c₁ j₁` is
-the record of its end, a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`. -/
+/-- The reading of an unbroken configuration from {lean}`p` to {lean}`r` on the levels {lean}`c₀ j₀`
+and {lean}`c₁ j₁` is the record of its end, a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`. -/
 private theorem reading_mem_pairRecords
     {uv : hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r}
     (huv : uv ∉ hX₀.morseContinuationSpaceBoundary (.id M) hX₁ hf₁ c₀ c₁ p r) :
@@ -307,11 +328,12 @@ private theorem reading_mem_pairRecords
     ← lowerLevelPoint_eq_apply_of_mem_morseUnstableRecords_neg hX₁ hf₁ hv, ← fst_fst_eq_snd_fst uv]
   simp only [Set.domRestrict_apply]
 
-/-- **Broken configurations in dimension one.** If `ind p = ind r + 1`, a broken configuration from
-`p` to `r` breaks once: either its half-trajectory of `X₀` breaks and that of `X₁` does not, and its
-reading on levels `c₀ j₀` just below `f₀ p` and `c₁ j₁` just above `f₁ r` is the record of a
-configuration broken at the source; or the other way round, and its reading is the record of a
-configuration broken at the target. -/
+/-- *Broken configurations in dimension one.* If
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, a broken configuration from {lean}`p` to
+{lean}`r` breaks once: either its half-trajectory of {lean}`X₀` breaks and that of {lean}`X₁` does
+not, and its reading on levels {lean}`c₀ j₀` just below {lean}`f₀ p` and {lean}`c₁ j₁` just above
+{lean}`f₁ r` is the record of a configuration broken at the source; or the other way round, and its
+reading is the record of a configuration broken at the target. -/
 private theorem mem_brokenRecords_of_mem_morseContinuationSpaceBoundary
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ r + 1)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀ j₀)
@@ -374,8 +396,8 @@ private theorem mem_brokenRecords_of_mem_morseContinuationSpaceBoundary
     rw [fst_fst_eq_snd_fst uv]
     exact (lowerLevelPoint_eq_apply_of_mem_morseUnstableRecords_neg hX₁ hf₁ hv').symm
 
-/-- The reading of a configuration is the record of a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` exactly
-when the configuration is unbroken. -/
+/-- The reading of a configuration is the record of a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`
+exactly when the configuration is unbroken. -/
 private theorem reading_mem_pairRecords_iff
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ r + 1)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀ j₀)
@@ -391,8 +413,8 @@ private theorem reading_mem_pairRecords_iff
   · exact Or.inl hs
   · exact Or.inr ht
 
-/-- In dimension one, two broken configurations with the same reading on the levels `c₀ j₀` and
-`c₁ j₁` are equal: they break on the same side, at the same critical point, and the
+/-- In dimension one, two broken configurations with the same reading on the levels {lean}`c₀ j₀`
+and {lean}`c₁ j₁` are equal: they break on the same side, at the same critical point, and the
 half-trajectories broken there agree on one level above the break. -/
 private theorem eq_of_reading_eq_of_mem_morseContinuationSpaceBoundary
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
@@ -445,7 +467,8 @@ private theorem eq_of_reading_eq_of_mem_morseContinuationSpaceBoundary
       (mem_morseLatourCell.1 uv'.val.2.property) hv hv' hyb' (by omega) e₂'
       (neg_lt_neg (hgap₁ b hb (neg_lt_neg_iff.1 hbr))) e₃
 
-/-- In dimension one, reading the configurations on the levels `c₀ j₀` and `c₁ j₁` is injective. -/
+/-- In dimension one, reading the configurations on the levels {lean}`c₀ j₀` and {lean}`c₁ j₁` is
+injective. -/
 private theorem injective_reading
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
     (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₁), c₁ i ≠ f₁ x)
@@ -470,8 +493,8 @@ private theorem injective_reading
     (Subtype.ext ((hX₁.neg hf₁).injOn_fst_morseUnstableRecords _ _ hv hv' e₂')))
 
 omit h h₀ h₁ hf₀ in
-/-- Every record of a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` is the reading of a configuration: the
-unbroken configuration ending at that point. -/
+/-- Every record of a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)` is the reading of a configuration:
+the unbroken configuration ending at that point. -/
 private theorem pairRecords_subset_range_reading :
     hX₀.pairRecord hX₁ (c₀ j₀) (c₁ j₁) '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r) ⊆
       range fun uv : hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r ↦
@@ -486,15 +509,17 @@ private theorem pairRecords_subset_range_reading :
     ((hX₁.neg hf₁).mk_mem_morseUnstableRecords hys _)]
   simp only [coe_morseLatourCellOfMemUnstableSet, Set.domRestrict_apply]
 
-/-- **The one-dimensional continuation space is the compactified intersection.** Let `(X₀, X₁)` be
+/-- *The one-dimensional continuation space is the compactified intersection.* Let $`(X_0, X_1)` be
 a Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions, record the
-configurations on countably many levels `c₀` and `c₁` containing no critical value of `f₀` and of
-`f₁` respectively, and let `ind p = ind r + 1`. If the level `c₀ j₀` lies just below `f₀ p` and the
-level `c₁ j₁` just above `f₁ r`, reading a configuration as its point on the level `c₀ j₀`, its end
-and its point on the level `c₁ j₁` is a homeomorphism from the continuation space `N(p, r)` along
-the identity onto the closure of the records `TauCeti.IsAdaptedPseudoGradient.pairRecord` of the
-points of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, which carries the boundary of `N(p, r)` onto the points of
-the closure that are not such records. -/
+configurations on countably many levels {lean}`c₀` and {lean}`c₁` containing no critical value of
+{lean}`f₀` and of {lean}`f₁` respectively, and let
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`. If the level {lean}`c₀ j₀` lies just below
+{lean}`f₀ p` and the level {lean}`c₁ j₁` just above {lean}`f₁ r`, reading a configuration as its
+point on the level {lean}`c₀ j₀`, its end and its point on the level {lean}`c₁ j₁` is a
+homeomorphism from the continuation space $`N(p, r)` along the identity onto the closure of the
+records {name}`TauCeti.IsAdaptedPseudoGradient.pairRecord` of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, which carries the boundary of $`N(p, r)` onto the points of the
+closure that are not such records. -/
 theorem exists_homeomorph_morseContinuationSpace_closure_pairRecords [Countable ι]
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
     (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₁), c₁ i ≠ f₁ x)
@@ -535,14 +560,16 @@ theorem exists_homeomorph_morseContinuationSpace_closure_pairRecords [Countable 
   rw [hΨ]
   exact (reading_mem_pairRecords_iff h h₀ h₁ hf₀ hind hgap₀ hgap₁ uv).not_left.symm
 
-/-- **The boundary of a one-dimensional continuation space is collared.** Let `(X₀, X₁)` be a
+/-- *The boundary of a one-dimensional continuation space is collared.* Let $`(X_0, X_1)` be a
 Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions, and record the
-configurations on countably many levels `c₀` and `c₁` containing no critical value of `f₀` and of
-`f₁` respectively, dense below `f₀ p` and above `f₁ r`. If `ind p = ind r + 1`, the boundary of the
-continuation space `N(p, r)` along the identity, its once-broken configurations, has a collar: an
-open embedding `∂N(p, r) × [0, 1) → N(p, r)` which is the inclusion at depth `0`. This is the collar
-hypothesis of `TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units` for the
-continuation spaces of dimension one. -/
+configurations on countably many levels {lean}`c₀` and {lean}`c₁` containing no critical value of
+{lean}`f₀` and of {lean}`f₁` respectively, dense below {lean}`f₀ p` and above {lean}`f₁ r`. If
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, the boundary of the continuation space
+$`N(p, r)` along the identity, its once-broken configurations, has a collar: an open embedding
+$`\partial N(p, r) \times [0, 1) \to N(p, r)` which is the inclusion at depth $`0`. This is the
+collar hypothesis of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`
+for the continuation spaces of dimension one. -/
 theorem isCollared_morseContinuationSpaceBoundary [Countable ι]
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
     (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₁), c₁ i ≠ f₁ x)
@@ -591,19 +618,20 @@ variable (h : IsParametrizedMorseSmalePair hX₀ hX₁ F) (h₀ : hX₀.IsMorseS
 include h h₀ h₁ hf₀ hΦF
 
 omit h h₀ h₁ hf₀ in
-/-- The family, at the parameter of a configuration, sends the end of its half-trajectory of `X₀`
-to the end of its half-trajectory of `-X₁`. -/
+/-- The family, at the parameter of a configuration, sends the end of its half-trajectory of
+{lean}`X₀` to the end of its half-trajectory of $`-X_1`. -/
 private theorem apply_fst_fst_eq_snd_fst (w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r) :
     F (w.val.1 : ℝ) (w.val.2.1.val.1 : M) = w.val.2.2.val.1 :=
   (hΦF _).symm.trans (mem_morseParametrizedSpace.1 w.property)
 
 omit h in
-/-- **The indices along a configuration.** The parameter and the end of a configuration from `p`
-to `r` form a point of the parametrized intersection from `a` to `b`, for critical points `a` of
-`f₀` and `b` of `f₁` with `ind a ≤ ind p` and `ind r ≤ ind b`, where the first inequality is strict
-if the half-trajectory of `X₀` breaks, and the second one if the half-trajectory of `X₁` breaks.
-The end of the half-trajectory of `-X₁` lies on the unstable manifold of `b` for `-X₁`, and the
-indices of `b` and `r` for `f₁` and `-f₁` have the same sums. -/
+/-- *The indices along a configuration.* The parameter and the end of a configuration from {lean}`p`
+to {lean}`r` form a point of the parametrized intersection from $`a` to $`b`, for critical points
+$`a` of {lean}`f₀` and $`b` of {lean}`f₁` with $`\operatorname{ind}(a) \le \operatorname{ind}(p)`
+and $`\operatorname{ind}(r) \le \operatorname{ind}(b)`, where the first inequality is strict if the
+half-trajectory of {lean}`X₀` breaks, and the second one if the half-trajectory of {lean}`X₁`
+breaks. The end of the half-trajectory of $`-X_1` lies on the unstable manifold of $`b` for $`-X_1`,
+and the indices of $`b` and {lean}`r` for {lean}`f₁` and $`-f_1` have the same sums. -/
 private theorem exists_mem_parametrizedPairSlice
     (w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r) :
     ∃ a ∈ criticalPoints 𝓘(ℝ, E) f₀, ∃ b ∈ criticalPoints 𝓘(ℝ, E) f₁,
@@ -634,9 +662,9 @@ private theorem exists_mem_parametrizedPairSlice
   exact hyb
 
 omit h h₀ h₁ hf₀ in
-/-- The reading of a configuration with two unbroken half-trajectories, on the levels `c₀ j₀` and
-`c₁ j₁`, is the record of its parameter and end, a point of the parametrized intersection from `p`
-to `r`. -/
+/-- The reading of a configuration with two unbroken half-trajectories, on the levels {lean}`c₀ j₀`
+and {lean}`c₁ j₁`, is the record of its parameter and end, a point of the parametrized intersection
+from {lean}`p` to {lean}`r`. -/
 private theorem reading_mem_parametrizedRecords
     {w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r} (hw : IsUnbroken w) :
     (w.val.2.1.val.2 j₀, ((w.val.1 : ℝ), w.val.2.1.val.1), w.val.2.2.val.2 j₁) ∈
@@ -652,11 +680,12 @@ private theorem reading_mem_parametrizedRecords
       ← apply_fst_fst_eq_snd_fst hΦF w]
     simp only [Set.domRestrict_apply]
 
-/-- **Broken configurations in dimension one.** If `ind p = ind r`, a configuration from `p` to `r`
-with a broken half-trajectory breaks once: either its half-trajectory of `X₀` breaks and that of
-`X₁` does not, and its reading on levels `c₀ j₀` just below `f₀ p` and `c₁ j₁` just above `f₁ r` is
-the record of a configuration broken at the source; or the other way round, and its reading is the
-record of a configuration broken at the target. -/
+/-- *Broken configurations in dimension one.* If $`\operatorname{ind}(p) = \operatorname{ind}(r)`, a
+configuration from {lean}`p` to {lean}`r` with a broken half-trajectory breaks once: either its
+half-trajectory of {lean}`X₀` breaks and that of {lean}`X₁` does not, and its reading on levels
+{lean}`c₀ j₀` just below {lean}`f₀ p` and {lean}`c₁ j₁` just above {lean}`f₁ r` is the record of a
+configuration broken at the source; or the other way round, and its reading is the record of a
+configuration broken at the target. -/
 private theorem mem_brokenRecords_of_not_and
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ r)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀ j₀)
@@ -736,8 +765,9 @@ private theorem reading_mem_parametrizedRecords_iff
   · exact Or.inr ht
 
 omit h h₀ h₁ hf₀ in
-/-- Two configurations with the same reading on the levels `c₀ j₀` and `c₁ j₁` have the same points
-on these levels and the same parameter, and their two half-trajectories have the same ends. -/
+/-- Two configurations with the same reading on the levels {lean}`c₀ j₀` and {lean}`c₁ j₁` have the
+same points on these levels and the same parameter, and their two half-trajectories have the same
+ends. -/
 private theorem eq_of_reading_eq {w w' : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r}
     (hR : (w.val.2.1.val.2 j₀, ((w.val.1 : ℝ), w.val.2.1.val.1), w.val.2.2.val.2 j₁) =
       (w'.val.2.1.val.2 j₀, ((w'.val.1 : ℝ), w'.val.2.1.val.1), w'.val.2.2.val.2 j₁)) :
@@ -749,9 +779,9 @@ private theorem eq_of_reading_eq {w w' : hX₀.morseParametrizedSpace Φ hX₁ h
   refine ⟨e₁, eT, e₂, ?_, e₃⟩
   rw [← apply_fst_fst_eq_snd_fst hΦF w, ← apply_fst_fst_eq_snd_fst hΦF w', eT, e₂]
 
-/-- In dimension one, two configurations with broken half-trajectories and with the same reading
-on the levels `c₀ j₀` and `c₁ j₁` are equal: they break on the same side, at the same critical
-point, and the half-trajectories broken there agree on one level above the break. -/
+/-- In dimension one, two configurations with broken half-trajectories and with the same reading on
+the levels {lean}`c₀ j₀` and {lean}`c₁ j₁` are equal: they break on the same side, at the same
+critical point, and the half-trajectories broken there agree on one level above the break. -/
 private theorem eq_of_reading_eq_of_not_and
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
     (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₁), c₁ i ≠ f₁ x)
@@ -800,8 +830,8 @@ private theorem eq_of_reading_eq_of_not_and
       (mem_morseLatourCell.1 w'.val.2.2.property) hv hv' hyb (by omega) e₂'
       (neg_lt_neg (hgap₁ b hb (neg_lt_neg_iff.1 hbr))) e₃
 
-/-- In dimension one, reading the configurations on the levels `c₀ j₀` and `c₁ j₁`, together with
-their parameters, is injective. -/
+/-- In dimension one, reading the configurations on the levels {lean}`c₀ j₀` and {lean}`c₁ j₁`,
+together with their parameters, is injective. -/
 private theorem injective_reading
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
     (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₁), c₁ i ≠ f₁ x)
@@ -825,9 +855,9 @@ private theorem injective_reading
       (Subtype.ext ((hX₁.neg hf₁).injOn_fst_morseUnstableRecords _ _ hB.2 hv' e₂'))))
 
 omit h h₀ h₁ hf₀ in
-/-- Every record of a point of the parametrized intersection from `p` to `r` is the reading of a
-configuration: the configuration with its parameter and the unbroken half-trajectories ending at
-its point and at the image of its point. -/
+/-- Every record of a point of the parametrized intersection from {lean}`p` to {lean}`r` is the
+reading of a configuration: the configuration with its parameter and the unbroken half-trajectories
+ending at its point and at the image of its point. -/
 private theorem parametrizedRecords_subset_range_reading :
     hX₀.parametrizedRecord hX₁ F (c₀ j₀) (c₁ j₁) '' hX₀.parametrizedPairSlice hX₁ F p r ⊆
       range fun w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r ↦
@@ -862,9 +892,9 @@ private theorem reading_mem_parametrizedEndRecords_of_not_and
   · exact Or.inl (Or.inr ht)
 
 /-- In dimension one, a configuration lies on the boundary of the parametrized space exactly when
-its reading on the levels `c₀ j₀` and `c₁ j₁` is the record of an end: of a point on an edge
-`λ = 0` or `λ = 1` when its half-trajectories are unbroken, and of a broken configuration
-otherwise. -/
+its reading on the levels {lean}`c₀ j₀` and {lean}`c₁ j₁` is the record of an end: of a point on an
+edge $`\lambda = 0` or $`\lambda = 1` when its half-trajectories are unbroken, and of a broken
+configuration otherwise. -/
 private theorem mem_morseParametrizedSpaceBoundary_iff
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ r)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀ j₀)
@@ -910,19 +940,20 @@ private theorem mem_morseParametrizedSpaceBoundary_iff
     · exact Or.inl h0
     · exact Or.inr (Or.inl h1)
 
-/-- **The one-dimensional parametrized space is the compactified parametrized intersection.** Let
-`(X₀, X₁)` be Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless
-manifold, and `F` a smooth Morse–Smale family of maps with a smooth family of inverses `G`, whose
-pairs on the edges `λ = 0` and `λ = 1` are transverse, agreeing on `[0, 1] × M` with the homotopy
-`Φ`. Record the configurations on countably many levels `c₀` and `c₁` containing no critical value
-of `f₀` and of `f₁` respectively, and let `ind p = ind r`. If the level `c₀ j₀` lies just below
-`f₀ p` and the level `c₁ j₁` just above `f₁ r`, reading a configuration as its point on the level
-`c₀ j₀`, its parameter with its end, and its point on the level `c₁ j₁` is a homeomorphism from the
-parametrized space `H(p, r)` along `Φ` onto the closure of the records
-`TauCeti.IsAdaptedPseudoGradient.parametrizedRecord` of the parametrized intersection from `p` to
-`r`, which carries the boundary of `H(p, r)` onto the records of the ends
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedEndRecords`): the configurations on the edges and
-the broken ones. -/
+/-- *The one-dimensional parametrized space is the compactified parametrized intersection.* Let
+$`(X_0, X_1)` be Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless
+manifold, and {lean}`F` a smooth Morse–Smale family of maps with a smooth family of inverses
+{lean}`G`, whose pairs on the edges $`\lambda = 0` and $`\lambda = 1` are transverse, agreeing on
+$`[0, 1] \times M` with the homotopy {lean}`Φ`. Record the configurations on countably many levels
+{lean}`c₀` and {lean}`c₁` containing no critical value of {lean}`f₀` and of {lean}`f₁` respectively,
+and let $`\operatorname{ind}(p) = \operatorname{ind}(r)`. If the level {lean}`c₀ j₀` lies just below
+{lean}`f₀ p` and the level {lean}`c₁ j₁` just above {lean}`f₁ r`, reading a configuration as its
+point on the level {lean}`c₀ j₀`, its parameter with its end, and its point on the level
+{lean}`c₁ j₁` is a homeomorphism from the parametrized space $`H(p, r)` along {lean}`Φ` onto the
+closure of the records {name}`TauCeti.IsAdaptedPseudoGradient.parametrizedRecord` of the
+parametrized intersection from {lean}`p` to {lean}`r`, which carries the boundary of $`H(p, r)` onto
+the records of the ends ({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedEndRecords`): the
+configurations on the edges and the broken ones. -/
 theorem exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords [Countable ι]
     (hF : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry F)) {G : ℝ → M → M}
     (hG : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry G)) (hGF : ∀ s y, G s (F s y) = y)
@@ -964,17 +995,19 @@ theorem exists_homeomorph_morseParametrizedSpace_closure_parametrizedRecords [Co
   rw [hΘ]
   exact h.mem_morseParametrizedSpaceBoundary_iff h₀ h₁ hf₀ hΦF hind hgap₀ hgap₁ w
 
-/-- **The boundary of a one-dimensional parametrized space is collared.** Let `(X₀, X₁)` be
+/-- *The boundary of a one-dimensional parametrized space is collared.* Let $`(X_0, X_1)` be
 Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, and
-`F` a smooth Morse–Smale family of maps with a smooth family of inverses, whose pairs on the edges
-`λ = 0` and `λ = 1` are transverse, agreeing on `[0, 1] × M` with the homotopy `Φ`. Record the
-configurations on countably many levels `c₀` and `c₁` containing no critical value of `f₀` and of
-`f₁` respectively, dense below `f₀ p` and above `f₁ r`. If `ind p = ind r`, the boundary of the
-parametrized space `H(p, r)` along `Φ`, made of its configurations on the edges and of its
-once-broken configurations, has a collar: an open embedding `∂H(p, r) × [0, 1) → H(p, r)` which is
-the inclusion at depth `0`. This is the collar hypothesis of
-`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units` for the parametrized
-spaces of dimension one. -/
+{lean}`F` a smooth Morse–Smale family of maps with a smooth family of inverses, whose pairs on the
+edges $`\lambda = 0` and $`\lambda = 1` are transverse, agreeing on $`[0, 1] \times M` with the
+homotopy {lean}`Φ`. Record the configurations on countably many levels {lean}`c₀` and {lean}`c₁`
+containing no critical value of {lean}`f₀` and of {lean}`f₁` respectively, dense below {lean}`f₀ p`
+and above {lean}`f₁ r`. If $`\operatorname{ind}(p) = \operatorname{ind}(r)`, the boundary of the
+parametrized space $`H(p, r)` along {lean}`Φ`, made of its configurations on the edges and of its
+once-broken configurations, has a collar: an open embedding
+$`\partial H(p, r) \times [0, 1) \to H(p, r)` which is the inclusion at depth $`0`. This is the
+collar hypothesis of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`
+for the parametrized spaces of dimension one. -/
 theorem isCollared_morseParametrizedSpaceBoundary [Countable ι]
     (hF : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry F)) {G : ℝ → M → M}
     (hG : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry G)) (hGF : ∀ s y, G s (F s y) = y)
@@ -994,10 +1027,10 @@ theorem isCollared_morseParametrizedSpaceBoundary [Countable ι]
   exact (h.isCollared_parametrizedEndRecords h₀ h₁ hf₀ hf₁ hF.continuous hind j₀.property hgap₀
     (lt_apply_of_mem j₁) hgap₁ hF hG hGF hFG p.property r.property hedge).of_homeomorph Θ hΘB
 
-/-- **The boundary of a one-dimensional parametrized space is finite.** Under the hypotheses of
-`IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary`, the configurations on
-the edges and the once-broken configurations from `p` to `r` are finitely many, being the ends of
-the compactified one-dimensional parametrized intersection. -/
+/-- *The boundary of a one-dimensional parametrized space is finite.* Under the hypotheses of
+{name}`IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary`, the configurations
+on the edges and the once-broken configurations from {lean}`p` to {lean}`r` are finitely many, being
+the ends of the compactified one-dimensional parametrized intersection. -/
 theorem finite_morseParametrizedSpaceBoundary [Countable ι]
     (hF : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry F)) {G : ℝ → M → M}
     (hG : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry G)) (hGF : ∀ s y, G s (F s y) = y)

@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.SecondFundamentalForm
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Weingarten.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weingarten map of the unit sphere bounding the closed unit ball
 
-For the Euclidean metric on the closed unit ball of a real inner product space `E` of dimension
-`n + 1`, the second fundamental form of the boundary sphere is the induced metric
-(`TauCeti.boundarySecondFundamentalForm_closedBall`). Hence the Weingarten map is the identity
-(`TauCeti.boundaryWeingarten_closedBall`), every principal curvature is `1`
-(`TauCeti.boundaryPrincipalCurvatures_closedBall`) and, for `n ≥ 1`, the mean curvature is `1`
-(`TauCeti.boundaryMeanCurvature_closedBall`).
+For the Euclidean metric on the closed unit ball of a real inner product space $`E` of dimension
+$`n + 1`, the second fundamental form of the boundary sphere is the induced metric
+({name}`TauCeti.boundarySecondFundamentalForm_closedBall`). Hence the Weingarten map is the identity
+({forward}`TauCeti.boundaryWeingarten_closedBall`), every principal curvature is $`1`
+({forward}`TauCeti.boundaryPrincipalCurvatures_closedBall`) and, for $`n \ge 1`, the mean curvature
+is $`1` ({forward}`TauCeti.boundaryMeanCurvature_closedBall`).
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **The Weingarten map of the unit sphere is the identity**: `S_q = id` at every point of the
+/-- *The Weingarten map of the unit sphere is the identity*: $`S_q = id` at every point of the
 boundary of the closed unit ball. -/
 @[simp]
 theorem boundaryWeingarten_closedBall (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
@@ -39,7 +42,7 @@ theorem boundaryWeingarten_closedBall (q : (𝓡∂ (n + 1)).boundary (closedBal
   rw [← one_smul ℝ (LinearMap.id : Module.End ℝ _), boundaryWeingarten_eq_smul_id_iff, one_smul]
   exact boundarySecondFundamentalForm_closedBall_eq_boundaryInducedForm q
 
-/-- **Every principal curvature of the unit sphere is `1`.** -/
+/-- *Every principal curvature of the unit sphere is $`1`.* -/
 @[simp]
 theorem boundaryPrincipalCurvatures_closedBall
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) (i : Fin n) :
@@ -47,7 +50,7 @@ theorem boundaryPrincipalCurvatures_closedBall
   boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul
     (by rw [boundaryWeingarten_closedBall, one_smul]) i
 
-/-- **The mean curvature of the unit sphere is `1`**, for `n ≥ 1`. -/
+/-- *The mean curvature of the unit sphere is $`1`*, for $`n \ge 1`. -/
 @[simp]
 theorem boundaryMeanCurvature_closedBall [NeZero n]
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :

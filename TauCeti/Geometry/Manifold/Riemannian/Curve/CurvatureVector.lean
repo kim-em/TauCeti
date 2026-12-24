@@ -12,6 +12,8 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Curvature vectors of regular curves
 
@@ -21,8 +23,8 @@ an arclength reparametrization.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §19.2.
-* J. Morgan and G. Tian, *Correction to Section 19.2 of Ricci Flow and the Poincare Conjecture*,
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §19.2.
+* J. Morgan and G. Tian, _Correction to Section 19.2 of Ricci Flow and the Poincare Conjecture_,
   [arXiv:1512.00699](https://arxiv.org/abs/1512.00699).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)

@@ -8,91 +8,98 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Transfer.Diagonal
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.TwoSheets
 public import TauCeti.Geometry.Manifold.Orientation.Cover.LivesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental class of the orientation cover with pulled-back orientation coefficients
 
-Let `M` be a compact boundaryless smooth manifold of dimension `n + 1`, orientable or not, with
-orientation double cover `π : M' → M`, deck involution `τ` and orientation local system `o(TM)`,
-the sign local system of `τ`. The cover is a fibration over `M` whose fibres are two points, and
-its total space carries the fundamental class `[M'] ∈ Hₙ₊₁(M'; ℤ)`
-(`TauCeti.Manifold.OrientationCover.coverFundamentalClass`). Over a base that need not be
+Let $`M` be a compact boundaryless smooth manifold of dimension $`n + 1`, orientable or not, with
+orientation double cover $`\pi : M' \to M`, deck involution $`\tau` and orientation local system
+$`o(TM)`, the sign local system of $`\tau`. The cover is a fibration over $`M` whose fibres are two
+points, and its total space carries the fundamental class $`[M'] \in H_{n+1}(M'; \mathbb{Z})`
+({name}`TauCeti.Manifold.OrientationCover.coverFundamentalClass`). Over a base that need not be
 orientable, Barraud, Damian, Humilière and Oancea read the classes of a total space with the
-coefficients `π*o(TM)` pulled back from the base, and ask whether they live over the twisted
-fundamental class `[M]_or ∈ Hₙ₊₁(M; o(TM))`
-(`TauCeti.Manifold.OrientationCover.twistedFundamentalClass`).
+coefficients $`\pi^* o(TM)` pulled back from the base, and ask whether they live over the twisted
+fundamental class $`[M]_{\mathrm{or}} \in H_{n+1}(M; o(TM))`
+({name}`TauCeti.Manifold.OrientationCover.twistedFundamentalClass`).
 
-On the cover, `π*o(TM)` has a tautological flat section: a point `x` of `M'` is an orientation of
-`T_{π x} M`, and the function on the fibre over `π x` taking the value `1` at `x` and `-1` at
-`τ x` is an element of the fibre of `o(TM)` there
-(`IsCoveringMap.signLocalSystemDiagonal`). Through it `[M']` becomes a class
-`[M']_π ∈ Hₙ₊₁(M'; π*o(TM))`
-(`TauCeti.Manifold.OrientationCover.pullbackCoverFundamentalClass`). Pushed forward to the base it
-is twice the twisted fundamental class (`π_*[M']_π = 2 • [M]_or`,
-`TauCeti.Manifold.OrientationCover.twistedHomologyMap_projHom_pullbackCoverFundamentalClass`):
+On the cover, $`\pi^* o(TM)` has a tautological flat section: a point $`x` of $`M'` is an
+orientation of $`T_{\pi x} M`, and the function on the fibre over $`\pi x` taking the value $`1` at
+$`x` and $`-1` at $`\tau x` is an element of the fibre of $`o(TM)` there
+({name}`IsCoveringMap.signLocalSystemDiagonal`). Through it $`[M']` becomes a class
+$`[M']_{\pi} \in H_{n+1}(M'; \pi^* o(TM))`
+({forward}`TauCeti.Manifold.OrientationCover.pullbackCoverFundamentalClass`). Pushed forward to the
+base it is twice the twisted fundamental class ($`\pi_*[M']_{\pi} = 2 \cdot [M]_{\mathrm{or}}`,
+{forward}`TauCeti.Manifold.OrientationCover.twistedHomologyMap_projHom_pullbackCoverFundamentalClass`):
 pushing forward along the section is the identification of the homology of the cover with the
-homology of `M` twisted by the permutation local system, followed by antisymmetrization
-(`IsCoveringMap.sectionHomologyMap_signLocalSystemDiagonal_apply`), which carries `[M']` to
-`2 • [M]_or` (`OrientationCover.permutationLocalSystemToSign_coverFundamentalClass`).
+homology of $`M` twisted by the permutation local system, followed by antisymmetrization
+({name}`IsCoveringMap.sectionHomologyMap_signLocalSystemDiagonal_apply`), which carries $`[M']` to
+$`2 \cdot [M]_{\mathrm{or}}`
+({name (full := TauCeti.Manifold.OrientationCover.permutationLocalSystemToSign_coverFundamentalClass)}`OrientationCover.permutationLocalSystemToSign_coverFundamentalClass`).
 
-Hence `[M']_π` lives over the fundamental class of `M` at every point `b`
-(`TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_pullbackCoverFundamentalClass`):
-its localization `Hₙ₊₁(M'; π*o(TM)) → Hₙ₊₁(M', M' ∖ π⁻¹(b); π*o(TM))` at the fibre is nonzero.
-Carried to the twisted local homology of `M` at `b` and contracted to `ℤ` by
-`TauCeti.Manifold.OrientationCover.twistedLocalContraction`, that localization is `2`
-(`twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass`
-in the namespace `TauCeti.Manifold.OrientationCover`). Untwisted, the push-forward of `[M']`
-vanishes, `π_*[M'] = 0` in `Hₙ₊₁(M; ℤ)`
-(`TauCeti.Manifold.OrientationCover.homologyMap_projHom_coverFundamentalClass`): through a local
-orientation at `b` the two sheets read `ε` and `-ε` for a unit `ε`, as
-`TauCeti.RealProjectiveSpace.exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`
-shows for the even-dimensional real projective spaces. For `M = ℝP²`, whose orientation cover is
-the double cover `S² → ℝP²`, `[S²]` with `π*o` coefficients lives over `[ℝP²]_or`, although
-`ℝP²` has no integral fundamental class.
+Hence $`[M']_{\pi}` lives over the fundamental class of $`M` at every point $`b`
+({forward}`TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_pullbackCoverFundamentalClass`):
+its localization $`H_{n+1}(M'; \pi^* o(TM)) \to H_{n+1}(M', M' \setminus \pi^{-1}(b); \pi^* o(TM))`
+at the fibre is nonzero. Carried to the twisted local homology of $`M` at $`b` and contracted to
+$`\mathbb{Z}` by {name}`TauCeti.Manifold.OrientationCover.twistedLocalContraction`, that
+localization is $`2`
+({forward (full := TauCeti.Manifold.OrientationCover.twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass)}`twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass`
+in the namespace {name}`TauCeti.Manifold.OrientationCover`). Untwisted, the push-forward of $`[M']`
+vanishes, $`\pi_*[M'] = 0` in $`H_{n+1}(M; \mathbb{Z})`
+({name}`TauCeti.Manifold.OrientationCover.homologyMap_projHom_coverFundamentalClass`): through a
+local orientation at $`b` the two sheets read $`\varepsilon` and $`-\varepsilon` for a unit
+$`\varepsilon`, as
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Transfer.RealProjective")}`TauCeti.RealProjectiveSpace.exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`
+shows for the even-dimensional real projective spaces. For $`M = \mathbb{R}P^2`, whose orientation
+cover is the double cover $`S^2 \to \mathbb{R}P^2`, $`[S^2]` with $`\pi\cdot o` coefficients lives
+over $`[\mathbb{R}P^2]_{\mathrm{or}}`, although $`\mathbb{R}P^2` has no integral fundamental class.
 
-The twisted reading `2` is the sum of the readings of the two sheets over `b`. The reading of a
-class on the sheet through a point `x` of the cover
-(`TauCeti.Manifold.OrientationCover.sheetReading`) localizes it at `x`, carries it to the twisted
-local homology of `M` at `π x` by the sheet through `x`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`), and contracts.
-The readings at `x` and at `τ x` add up to the reading of the fibre
-(`TauCeti.Manifold.OrientationCover.sheetReading_add_sheetReading_deck`), by the decomposition of
-local homology along a fibre of two points
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_eq_add_of_preimage_subset_pair`). Each
-reading of `[M']_π` is a unit of `ℤ`
-(`TauCeti.Manifold.OrientationCover.isUnit_sheetReading_pullbackCoverFundamentalClass`): the
-tautological section identifies `π*o(TM)` with the constant system `ℤ`
-(`IsCoveringMap.isIso_signLocalSystemDiagonal`), under which the localization of `[M']_π` at `x` is
-the local orientation of the cover. Two units of `ℤ` with sum `2` are both `1`, so `[M']_π` reads
-`1` on every sheet (`TauCeti.Manifold.OrientationCover.sheetReading_pullbackCoverFundamentalClass`):
-read sheet by sheet, its localization at the fibre over `b` is `(1, 1)`.
+The twisted reading $`2` is the sum of the readings of the two sheets over $`b`. The reading of a
+class on the sheet through a point $`x` of the cover
+({forward}`TauCeti.Manifold.OrientationCover.sheetReading`) localizes it at $`x`, carries it to the
+twisted local homology of $`M` at $`\pi x` by the sheet through $`x`
+({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`), and contracts.
+The readings at $`x` and at $`\tau x` add up to the reading of the fibre
+({forward}`TauCeti.Manifold.OrientationCover.sheetReading_add_sheetReading_deck`), by the
+decomposition of local homology along a fibre of two points
+({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_eq_add_of_preimage_subset_pair`).
+Each reading of $`[M']_{\pi}` is a unit of $`\mathbb{Z}`
+({forward}`TauCeti.Manifold.OrientationCover.isUnit_sheetReading_pullbackCoverFundamentalClass`):
+the tautological section identifies $`\pi^* o(TM)` with the constant system $`\mathbb{Z}`
+({name}`IsCoveringMap.isIso_signLocalSystemDiagonal`), under which the localization of $`[M']_{\pi}`
+at $`x` is the local orientation of the cover. Two units of $`\mathbb{Z}` with sum $`2` are both
+$`1`, so $`[M']_{\pi}` reads $`1` on every sheet
+({forward}`TauCeti.Manifold.OrientationCover.sheetReading_pullbackCoverFundamentalClass`): read
+sheet by sheet, its localization at the fibre over $`b` is $`(1, 1)`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.OrientationCover.pullbackCoverFundamentalClass`: the class
-  `[M']_π ∈ Hₙ₊₁(M'; π*o(TM))`.
-* `TauCeti.Manifold.OrientationCover.sheetReading`: the reading of a class of `Hₙ₊₁(M'; π*o(TM))`
-  on the sheet through a point of the cover.
+* {forward}`TauCeti.Manifold.OrientationCover.pullbackCoverFundamentalClass`: the class
+  $`[M']_{\pi} \in H_{n+1}(M'; \pi^* o(TM))`.
+* {forward}`TauCeti.Manifold.OrientationCover.sheetReading`: the reading of a class of
+  $`H_{n+1}(M'; \pi^* o(TM))` on the sheet through a point of the cover.
 
 ## Main results
 
-* `TauCeti.Manifold.OrientationCover.twistedHomologyMap_projHom_pullbackCoverFundamentalClass`:
-  `π_*[M']_π = 2 • [M]_or`.
-* `TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_pullbackCoverFundamentalClass`:
-  `[M']_π` lives over the fundamental class of `M` at every point.
-* `twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass`
-  in the namespace `TauCeti.Manifold.OrientationCover`: its localization at the fibre over `b`,
-  read in the twisted local homology of `M` at `b`, contracts to `2`.
-* `TauCeti.Manifold.OrientationCover.sheetReading_add_sheetReading_deck`: the readings of the two
-  sheets over a point add up to the reading of the fibre.
-* `TauCeti.Manifold.OrientationCover.sheetReading_pullbackCoverFundamentalClass`: `[M']_π` reads
-  `1` on every sheet.
+* {forward}`TauCeti.Manifold.OrientationCover.twistedHomologyMap_projHom_pullbackCoverFundamentalClass`:
+  $`\pi_*[M']_{\pi} = 2 \cdot [M]_{\mathrm{or}}`.
+* {forward}`TauCeti.Manifold.OrientationCover.livesOverFundamentalClass_pullbackCoverFundamentalClass`:
+  $`[M']_{\pi}` lives over the fundamental class of $`M` at every point.
+* {forward (full := TauCeti.Manifold.OrientationCover.twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass)}`twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass`
+  in the namespace {name}`TauCeti.Manifold.OrientationCover`: its localization at the fibre over
+  $`b`, read in the twisted local homology of $`M` at $`b`, contracts to $`2`.
+* {forward}`TauCeti.Manifold.OrientationCover.sheetReading_add_sheetReading_deck`: the readings of
+  the two sheets over a point add up to the reading of the fibre.
+* {forward}`TauCeti.Manifold.OrientationCover.sheetReading_pullbackCoverFundamentalClass`:
+  $`[M']_{\pi}` reads $`1` on every sheet.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4 (Definition 2.3 and Example 2.4).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H, the orientation
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H, the orientation
   local system and the fundamental class of a nonorientable manifold with twisted coefficients.
 -/
 
@@ -110,10 +117,10 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   (hE : finrank ℝ E = n + 1) [CompactSpace M]
 
 variable (M) in
-/-- **The fundamental class of the orientation cover with pulled-back orientation coefficients**:
-the class `[M']_π ∈ Hₙ₊₁(M'; π*o(TM))` given by `[M']` and the tautological flat section of
-`π*o(TM)`, whose value at an orientation `x` of `T_{π x} M` is the function on the fibre taking the
-value `1` at `x` and `-1` at the opposite orientation. -/
+/-- *The fundamental class of the orientation cover with pulled-back orientation coefficients*: the
+class $`[M']_{\pi} \in H_{n+1}(M'; \pi^* o(TM))` given by $`[M']` and the tautological flat section
+of $`\pi^* o(TM)`, whose value at an orientation $`x` of $`T_{\pi x} M` is the function on the fibre
+taking the value $`1` at $`x` and $`-1` at the opposite orientation. -/
 def pullbackCoverFundamentalClass :
     twistedHomology ((pullback (projHom (E := E) M).hom).obj
       ((isCoveringMap_projHom E M).signLocalSystem ℤ _
@@ -123,8 +130,8 @@ def pullbackCoverFundamentalClass :
         (n + 1)).hom
     ((twistedHomologyConstantIso _ (ModuleCat.of ℤ ℤ) (n + 1)).inv.hom (coverFundamentalClass M hE))
 
-/-- `[M']_π` is the image of `[M']` under the change of coefficients along the tautological flat
-section of `π*o(TM)`. -/
+/-- $`[M']_{\pi}` is the image of $`[M']` under the change of coefficients along the tautological
+flat section of $`\pi^* o(TM)`. -/
 theorem pullbackCoverFundamentalClass_def :
     pullbackCoverFundamentalClass M hE =
       (twistedHomologyCoefficientMap ((isCoveringMap_projHom E M).signLocalSystemDiagonal ℤ
@@ -134,11 +141,11 @@ theorem pullbackCoverFundamentalClass_def :
           (coverFundamentalClass M hE)) :=
   (rfl)
 
-/-- **The projection of the orientation cover carries `[M']_π` to twice the twisted fundamental
-class**: `π_*[M']_π = 2 • [M]_or` in `Hₙ₊₁(M; o(TM))`. Pushing forward along the tautological
-section is the identification of the homology of the cover with the homology of `M` twisted by the
-permutation local system, followed by antisymmetrization, and antisymmetrization carries `[M']` to
-`2 • [M]_or`. -/
+/-- *The projection of the orientation cover carries $`[M']_{\pi}` to twice the twisted fundamental
+class*: $`\pi_*[M']_{\pi} = 2 \cdot [M]_{\mathrm{or}}` in $`H_{n+1}(M; o(TM))`. Pushing forward
+along the tautological section is the identification of the homology of the cover with the homology
+of {lean}`M` twisted by the permutation local system, followed by antisymmetrization, and
+antisymmetrization carries $`[M']` to $`2 \cdot [M]_{\mathrm{or}}`. -/
 theorem twistedHomologyMap_projHom_pullbackCoverFundamentalClass :
     (twistedHomologyMap (projHom M) ((isCoveringMap_projHom E M).signLocalSystem ℤ _
         VectorBundleOrientationCover.proj_comp_deck) (n + 1)).hom
@@ -155,13 +162,15 @@ theorem twistedHomologyMap_projHom_pullbackCoverFundamentalClass :
   -- `h` is matched against the goal as a term instead.
   exact h
 
-/-- **The localization of `[M']_π` at the fibre over `b`, read at `b`, contracts to `2`.** The
-localization of `[M']_π` at the fibre `π⁻¹(b)`, a class of `Hₙ₊₁(M', M' ∖ π⁻¹(b); π*o(TM))`, is
-carried by `π` to the twisted local homology `Hₙ₊₁(M, M ∖ {b}; o(TM))`, where the contraction of
-the two orientation factors (`TauCeti.Manifold.OrientationCover.twistedLocalContraction`) reads it
-as `2`, the sum of the readings of the two sheets over `b`. Untwisted, the push-forward of `[M']`
-vanishes, `π_*[M'] = 0`
-(`TauCeti.Manifold.OrientationCover.homologyMap_projHom_coverFundamentalClass`). -/
+/-- *The localization of $`[M']_{\pi}` at the fibre over {lean}`b`, read at {lean}`b`, contracts to
+$`2`.* The localization of $`[M']_{\pi}` at the fibre $`\pi^{-1}(b)`, a class of
+$`H_{n+1}(M', M' \setminus \pi^{-1}(b); \pi^* o(TM))`, is carried by $`\pi` to the twisted local
+homology $`H_{n+1}(M, M \setminus \{b\}; o(TM))`, where the contraction of the two orientation
+factors ({name}`TauCeti.Manifold.OrientationCover.twistedLocalContraction`) reads it as $`2`, the
+sum of the readings of the two sheets over {lean}`b`. Untwisted, the push-forward of $`[M']`
+vanishes, $`\pi_*[M'] = 0`
+({name}`TauCeti.Manifold.OrientationCover.homologyMap_projHom_coverFundamentalClass`).
+-/
 theorem twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass
     (b : M) :
     twistedLocalContraction M hE b
@@ -185,11 +194,12 @@ theorem twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCov
   rw [twistedHomologyMap_projHom_pullbackCoverFundamentalClass, map_zsmul, map_zsmul,
     twistedLocalContraction_fiberLocalization_twistedFundamentalClass, smul_eq_mul, mul_one]
 
-/-- **`[M']_π` lives over the fundamental class of `M`** at every point `b`: its localization at
-the fibre `π⁻¹(b)` is nonzero, since its push-forward to the twisted local homology of `M` at `b`
-contracts to `2`. This holds whether or not `M` is orientable; for `M = ℝP²` the cover is the double
-cover `S² → ℝP²`, and `[S²]` with coefficients pulled back from the orientation local system of
-`ℝP²` lives over `[ℝP²]_or`. -/
+/-- *$`[M']_{\pi}` lives over the fundamental class of {lean}`M`* at every point {lean}`b`: its
+localization at the fibre $`\pi^{-1}(b)` is nonzero, since its push-forward to the twisted local
+homology of {lean}`M` at {lean}`b` contracts to $`2`. This holds whether or not {lean}`M` is
+orientable; for $`M = \mathbb{R}P^2` the cover is the double cover $`S^2 \to \mathbb{R}P^2`, and
+$`[S^2]` with coefficients pulled back from the orientation local system of $`\mathbb{R}P^2` lives
+over $`[\mathbb{R}P^2]_{\mathrm{or}}`. -/
 theorem livesOverFundamentalClass_pullbackCoverFundamentalClass (b : M) :
     ((pullback (projHom (E := E) M).hom).obj ((isCoveringMap_projHom E M).signLocalSystem ℤ _
       VectorBundleOrientationCover.proj_comp_deck)).LivesOverFundamentalClass (projHom M) b
@@ -204,7 +214,8 @@ theorem livesOverFundamentalClass_pullbackCoverFundamentalClass (b : M) :
 /-! ### The readings of the two sheets -/
 
 include hE in
-/-- Restricting from `{b'}` to `{b}` for `b = b'` does not change the contraction. -/
+/-- Restricting from {lean}`({b'} : Set M)` to {lean}`({b} : Set M)` for $`b = b'` does not change
+the contraction. -/
 private theorem twistedLocalContraction_twistedHomologyComplRestriction {b b' : M} (h : b = b')
     (α : (TopPair.ofSubset (({b'} : Set (TopCat.of M))ᶜ)).twistedHomology
       ((isCoveringMap_projHom E M).signLocalSystem ℤ _
@@ -220,13 +231,14 @@ private theorem twistedLocalContraction_twistedHomologyComplRestriction {b b' : 
   rfl
 
 variable (M) in
-/-- **The reading of a class of the orientation cover on the sheet through `x`.** A class of
-`Hₙ₊₁(M'; π*o(TM))` is localized at the point `x` of the cover, carried to the twisted local
-homology `Hₙ₊₁(M, M ∖ {π x}; o(TM))` of `M` by the sheet of the cover through `x`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`), and contracted to
-`ℤ` (`TauCeti.Manifold.OrientationCover.twistedLocalContraction`). The readings of the two sheets
-over a point add up to the contraction of the localization at the fibre
-(`TauCeti.Manifold.OrientationCover.sheetReading_add_sheetReading_deck`). -/
+/-- *The reading of a class of the orientation cover on the sheet through {lean}`x`.* A class of
+$`H_{n+1}(M'; \pi^* o(TM))` is localized at the point {lean}`x` of the cover, carried to the twisted
+local homology $`H_{n+1}(M, M \setminus \{\pi x\}; o(TM))` of {lean}`M` by the sheet of the cover
+through {lean}`x`
+({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`), and contracted
+to $`\mathbb{Z}` ({name}`TauCeti.Manifold.OrientationCover.twistedLocalContraction`). The readings
+of the two sheets over a point add up to the contraction of the localization at the fibre
+({forward}`TauCeti.Manifold.OrientationCover.sheetReading_add_sheetReading_deck`). -/
 def sheetReading (x : OrientationCover 𝓘(ℝ, E) M) :
     twistedHomology ((pullback (projHom (E := E) M).hom).obj
       ((isCoveringMap_projHom E M).signLocalSystem ℤ _
@@ -238,8 +250,8 @@ def sheetReading (x : OrientationCover 𝓘(ℝ, E) M) :
       ((TopPair.ofSubset (({x} : Set (TopCat.of (OrientationCover 𝓘(ℝ, E) M))))ᶜ).twistedHomologyπ
         _ (n + 1)).hom
 
-/-- The reading on the sheet through `x` is localization at `x`, followed by the identification of
-the sheet and the contraction. -/
+/-- The reading on the sheet through {lean}`x` is localization at {lean}`x`, followed by the
+identification of the sheet and the contraction. -/
 theorem sheetReading_apply (x : OrientationCover 𝓘(ℝ, E) M)
     (α : twistedHomology ((pullback (projHom (E := E) M).hom).obj
       ((isCoveringMap_projHom E M).signLocalSystem ℤ _
@@ -254,10 +266,11 @@ theorem sheetReading_apply (x : OrientationCover 𝓘(ℝ, E) M)
               _ (n + 1)).hom α)) :=
   (rfl)
 
-/-- **The readings of the two sheets over a point add up to the reading of the fibre.** For a
-point `x` of the orientation cover and a class `α` of `Hₙ₊₁(M'; π*o(TM))`, the readings of `α` on
-the sheets through `x` and through `τ x` add up to the contraction of the localization of `α` at
-the fibre `π⁻¹(π x) = {x, τ x}`, carried to `M` by `π`. -/
+/-- *The readings of the two sheets over a point add up to the reading of the fibre.* For a point
+{lean}`x` of the orientation cover and a class {lean}`α` of $`H_{n+1}(M'; \pi^* o(TM))`, the
+readings of {lean}`α` on the sheets through {lean}`x` and through $`\tau x` add up to the
+contraction of the localization of {lean}`α` at the fibre $`\pi^{-1}(\pi x) = \{x, \tau x\}`,
+carried to {lean}`M` by $`\pi`. -/
 theorem sheetReading_add_sheetReading_deck (x : OrientationCover 𝓘(ℝ, E) M)
     (α : twistedHomology ((pullback (projHom (E := E) M).hom).obj
       ((isCoveringMap_projHom E M).signLocalSystem ℤ _
@@ -316,11 +329,12 @@ theorem sheetReading_add_sheetReading_deck (x : OrientationCover 𝓘(ℝ, E) M)
       twistedHomologyπ_comp_twistedHomologyComplRestriction_apply,
       twistedLocalContraction_twistedHomologyComplRestriction hE hx'.symm]
 
-/-- **`[M']_π` reads a unit on every sheet.** The localization of `[M']_π` at a point `x` of the
-cover generates the twisted local homology there: the tautological section identifies `π*o(TM)`
-with the constant system `ℤ` on `M'`, under which the localization of `[M']_π` is the local
-orientation of the cover at `x`. Identifying the sheet through `x` and contracting are
-isomorphisms onto `ℤ`, so the reading is a unit. -/
+/-- *$`[M']_{\pi}` reads a unit on every sheet.* The localization of $`[M']_{\pi}` at a point
+{lean}`x` of the cover generates the twisted local homology there: the tautological section
+identifies $`\pi^* o(TM)` with the constant system $`\mathbb{Z}` on $`M'`, under which the
+localization of $`[M']_{\pi}` is the local orientation of the cover at {lean}`x`. Identifying the
+sheet through {lean}`x` and contracting are isomorphisms onto $`\mathbb{Z}`, so the reading is a
+unit. -/
 theorem isUnit_sheetReading_pullbackCoverFundamentalClass (x : OrientationCover 𝓘(ℝ, E) M) :
     IsUnit (sheetReading M hE x (pullbackCoverFundamentalClass M hE)) := by
   -- The tautological section is an isomorphism of local systems on the cover.
@@ -370,14 +384,15 @@ theorem isUnit_sheetReading_pullbackCoverFundamentalClass (x : OrientationCover 
   rw [← Ideal.submodule_span_eq, hread, ← Set.image_singleton, ← Submodule.map_span, hspan,
     Submodule.map_top, LinearMap.range_eq_top.2 hf.2]
 
-/-- **`[M']_π` reads `1` on every sheet.** For every point `x` of the orientation cover, the
-localization of `[M']_π` at `x`, carried to `M` by the sheet through `x` and contracted, is `1`.
-The two sheets over `b` read `1` each, so read sheet by sheet the localization of `[M']_π` at the
-fibre over `b` is `(1, 1)`: the sum of the readings is the reading `2` of the whole fibre
-(`twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass` in the
-namespace `TauCeti.Manifold.OrientationCover`), and each is a unit of `ℤ`. For `M = ℝP²` this is the
-class `[S²]` with `π*o` coefficients, which lives over `[ℝP²]_or` and reads `(1, 1)` on the two
-sheets. -/
+/-- *$`[M']_{\pi}` reads $`1` on every sheet.* For every point {lean}`x` of the orientation cover,
+the localization of $`[M']_{\pi}` at {lean}`x`, carried to {lean}`M` by the sheet through {lean}`x`
+and contracted, is $`1`. The two sheets over $`b` read $`1` each, so read sheet by sheet the
+localization of $`[M']_{\pi}` at the fibre over $`b` is $`(1, 1)`: the sum of the readings is the
+reading $`2` of the whole fibre
+({name}`twistedLocalContraction_twistedHomologyMap_fiberLocalization_pullbackCoverFundamentalClass`
+in the namespace {name}`TauCeti.Manifold.OrientationCover`), and each is a unit of $`\mathbb{Z}`.
+For $`M = \mathbb{R}P^2` this is the class $`[S^2]` with $`\pi\cdot o` coefficients, which lives
+over $`[\mathbb{R}P^2]_{\mathrm{or}}` and reads $`(1, 1)` on the two sheets. -/
 theorem sheetReading_pullbackCoverFundamentalClass (x : OrientationCover 𝓘(ℝ, E) M) :
     sheetReading M hE x (pullbackCoverFundamentalClass M hE) = 1 := by
   have h := (sheetReading_add_sheetReading_deck hE x (pullbackCoverFundamentalClass M hE)).trans

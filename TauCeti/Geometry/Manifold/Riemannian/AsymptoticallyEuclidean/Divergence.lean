@@ -9,61 +9,65 @@ public import TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.Flux
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import TauCeti.Geometry.Euclidean.Volume.Divergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence form of the ADM flux
 
-Let `g : ℝⁿ → (Fin n → Fin n → ℝ)` be metric coefficients in a coordinate system on the exterior
-of a ball. The ADM flux density `TauCeti.coordinateFluxIntegrand g` at `x` is `⟪U x, x / |x|⟫`
-for the vector field `U_j = Σ_i (∂_i g_ij - ∂_j g_ii)`, whose divergence is the
-**linearized scalar curvature**
+Let $`g : \mathbb{R}^n \to (\operatorname{Fin}(n) \to \operatorname{Fin}(n) \to \mathbb{R})` be
+metric coefficients in a coordinate system on the exterior of a ball. The ADM flux density
+{forward_lean}`TauCeti.coordinateFluxIntegrand g` at $`x` is $`\langle U(x), x / |x| \rangle` for
+the vector field $`U_j = \sum_i (\partial_i g_{ij} - \partial_j g_{ii})`, whose divergence is the
+*linearized scalar curvature*
 
-`TauCeti.linearizedScalarCurvature g = Σ_j Σ_i (∂_j ∂_i g_ij - ∂_j ∂_j g_ii)
-  = Σ_{i,j} ∂_i ∂_j g_ij - Δ (tr g)`,
+$`\operatorname{linearizedScalarCurvature}(g) = \sum_j \sum_i (\partial_j \partial_i g_{ij} - \partial_j \partial_j g_{ii}) = \sum_{i,j} \partial_i \partial_j g_{ij} - \Delta (\operatorname{tr} g)`,
 
-the derivative at the Euclidean metric `δ` of the coordinate expression of the scalar curvature,
-in the direction `g - δ`. By the divergence theorem on spherical shells
-(`TauCeti.integral_divergence_ball_sdiff_closedBall`), for `C²` coefficients the normalized flux
-at two radii `0 ≤ r₁ ≤ r₂` differs by the integral of the linearized scalar curvature over the
-shell between them, divided by `2 (n - 1) |Sⁿ⁻¹|`
-(`TauCeti.normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature`).
+the derivative at the Euclidean metric $`\delta` of the coordinate expression of the scalar
+curvature, in the direction $`g - \delta`. By the divergence theorem on spherical shells
+({name}`TauCeti.integral_divergence_ball_sdiff_closedBall`), for $`C^2` coefficients the normalized
+flux at two radii $`0 \le r_1 \le r_2` differs by the integral of the linearized scalar curvature
+over the shell between them, divided by $`2 (n - 1) |S^{n-1}|`
+({forward}`TauCeti.normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature`).
 
-Consequently, if the coefficients are `C²` on the exterior `‖x‖ > R` and the linearized scalar
-curvature is integrable there, the flux converges as `r → ∞`, to its value at any radius `r > R`
-plus the normalized integral of the linearized scalar curvature over `‖x‖ > r`
-(`TauCeti.tendsto_normalizedCoordinateFlux_of_integrableOn`): the ADM mass exists
-(`TauCeti.exists_tendsto_normalizedCoordinateFlux_of_integrableOn`). This is the analytic half of
-the existence of the mass of an asymptotically Euclidean end of order `t > (n - 2) / 2`: there the
-scalar curvature differs from its linearization by terms quadratic in `g - δ` and its derivatives,
-which are `O(|x|^(-2t-2))` and so integrable since `2t + 2 > n`, so that integrability of the
-scalar curvature gives integrability of the linearized scalar curvature. That comparison is
-`TauCeti.isBigO_coordinateScalarCurvature_sub_linearizedScalarCurvature`, in
-`TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.ScalarCurvature`.
+Consequently, if the coefficients are $`C^2` on the exterior $`\|x\| > R` and the linearized scalar
+curvature is integrable there, the flux converges as $`r \to \infty`, to its value at any radius
+$`r > R` plus the normalized integral of the linearized scalar curvature over $`\|x\| > r`
+({forward}`TauCeti.tendsto_normalizedCoordinateFlux_of_integrableOn`): the ADM mass exists
+({forward}`TauCeti.exists_tendsto_normalizedCoordinateFlux_of_integrableOn`). This is the analytic
+half of the existence of the mass of an asymptotically Euclidean end of order $`t > (n - 2) / 2`:
+there the scalar curvature differs from its linearization by terms quadratic in $`g - \delta` and
+its derivatives, which are $`O(|x|^{-2t-2})` and so integrable since $`2t + 2 > n`, so that
+integrability of the scalar curvature gives integrability of the linearized scalar curvature. That
+comparison is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.ScalarCurvature")}`TauCeti.isBigO_coordinateScalarCurvature_sub_linearizedScalarCurvature`,
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.ScalarCurvature`.
 
 ## Main declarations
 
-* `TauCeti.linearizedScalarCurvature`: the linearized scalar curvature
-  `Σ_{i,j} ∂_i ∂_j g_ij - Δ (tr g)` of metric coefficients, with its basic API: it is measurable
-  (`TauCeti.measurable_linearizedScalarCurvature`), local
-  (`TauCeti.linearizedScalarCurvature_congr_of_eventuallyEq`) and linear in the coefficients
-  (`TauCeti.linearizedScalarCurvature_smul`, `TauCeti.linearizedScalarCurvature_add`), and
-  continuous where the coefficients are `C²` (`TauCeti.continuousAt_linearizedScalarCurvature`);
-  for translated coefficients `g (· + c)` it is translated
-  (`TauCeti.linearizedScalarCurvature_comp_add_right`).
-* `TauCeti.normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature`: the flux
+* {forward}`TauCeti.linearizedScalarCurvature`: the linearized scalar curvature
+  $`\sum_{i,j} \partial_i \partial_j g_{ij} - \Delta (\operatorname{tr} g)` of metric coefficients,
+  with its basic API: it is measurable ({forward}`TauCeti.measurable_linearizedScalarCurvature`),
+  local ({forward}`TauCeti.linearizedScalarCurvature_congr_of_eventuallyEq`) and linear in the
+  coefficients ({forward}`TauCeti.linearizedScalarCurvature_smul`,
+  {forward}`TauCeti.linearizedScalarCurvature_add`), and continuous where the coefficients are
+  $`C^2` ({forward}`TauCeti.continuousAt_linearizedScalarCurvature`); for translated coefficients
+  $`g (\cdot + c)` it is translated ({forward}`TauCeti.linearizedScalarCurvature_comp_add_right`).
+* {forward}`TauCeti.normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature`: the flux
   difference between two radii is the integral of the linearized scalar curvature over the shell.
-* `TauCeti.tendsto_normalizedCoordinateFlux_of_integrableOn`,
-  `TauCeti.exists_tendsto_normalizedCoordinateFlux_of_integrableOn`: integrability of the
+* {forward}`TauCeti.tendsto_normalizedCoordinateFlux_of_integrableOn`,
+  {forward}`TauCeti.exists_tendsto_normalizedCoordinateFlux_of_integrableOn`: integrability of the
   linearized scalar curvature on an exterior region gives convergence of the flux.
-* `TauCeti.tendsto_normalizedCoordinateFlux_integral_linearizedScalarCurvature`: for coefficients
-  `C²` on all of `ℝⁿ` with integrable linearized scalar curvature, the flux tends to the normalized
-  integral of the linearized scalar curvature over `ℝⁿ`.
+* {forward}`TauCeti.tendsto_normalizedCoordinateFlux_integral_linearizedScalarCurvature`: for
+  coefficients $`C^2` on all of $`\mathbb{R}^n` with integrable linearized scalar curvature, the
+  flux tends to the normalized integral of the linearized scalar curvature over $`\mathbb{R}^n`.
 
 ## References
 
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Definition 8.2
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Definition 8.2
   and §9 (existence of the mass).
-* R. Bartnik, *The mass of an asymptotically flat manifold*, Comm. Pure Appl. Math. 39 (1986),
+* R. Bartnik, _The mass of an asymptotically flat manifold_, Comm. Pure Appl. Math. 39 (1986),
   §4.
 -/
 
@@ -78,11 +82,13 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The **linearized scalar curvature** of metric coefficients `g i j` on `ℝⁿ`:
-`Σ_j Σ_i (∂_j ∂_i g_ij - ∂_j ∂_j g_ii)`, that is, `Σ_{i,j} ∂_i ∂_j g_ij - Δ (tr g)`. It is the
-derivative at the Euclidean metric of the coordinate expression of the scalar curvature, in the
-direction `g - δ`, and the divergence of the vector field `Σ_i (∂_i g_ij - ∂_j g_ii)` whose
-radial component is the ADM flux density `TauCeti.coordinateFluxIntegrand g`. -/
+/-- The *linearized scalar curvature* of metric coefficients $`g_{ij}` on $`\mathbb{R}^n`:
+$`\sum_j \sum_i (\partial_j \partial_i g_{ij} - \partial_j \partial_j g_{ii})`, that is,
+$`\sum_{i,j} \partial_i \partial_j g_{ij} - \Delta (\operatorname{tr} g)`. It is the derivative at
+the Euclidean metric of the coordinate expression of the scalar curvature, in the direction
+$`g - \delta`, and the divergence of the vector field
+$`\sum_i (\partial_i g_{ij} - \partial_j g_{ii})` whose radial component is the ADM flux density
+{lean}`TauCeti.coordinateFluxIntegrand g`. -/
 def linearizedScalarCurvature (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ∑ j, ∑ i,
@@ -91,7 +97,7 @@ def linearizedScalarCurvature (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin 
       fderiv ℝ (fun y ↦ fderiv ℝ (fun z ↦ g z i i) y (EuclideanSpace.single j 1)) x
         (EuclideanSpace.single j 1))
 
-/-- Unfolding lemma for `TauCeti.linearizedScalarCurvature`. -/
+/-- Unfolding lemma for {name}`TauCeti.linearizedScalarCurvature`. -/
 theorem linearizedScalarCurvature_def (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     linearizedScalarCurvature g x =
@@ -102,15 +108,15 @@ theorem linearizedScalarCurvature_def (g : EuclideanSpace ℝ (Fin n) → Fin n 
             (EuclideanSpace.single j 1)) :=
   (rfl)
 
-/-- Constant coefficients, such as those of the Euclidean metric `δ_ij`, have vanishing linearized
-scalar curvature. -/
+/-- Constant coefficients, such as those of the Euclidean metric $`\delta_{ij}`, have vanishing
+linearized scalar curvature. -/
 @[simp]
 theorem linearizedScalarCurvature_const (a : Fin n → Fin n → ℝ) (x : EuclideanSpace ℝ (Fin n)) :
     linearizedScalarCurvature (fun _ ↦ a) x = 0 := by
   simp [linearizedScalarCurvature_def]
 
-/-- Adding constant coefficients, such as those of the Euclidean metric `δ_ij`, does not change
-the linearized scalar curvature. -/
+/-- Adding constant coefficients, such as those of the Euclidean metric $`\delta_{ij}`, does not
+change the linearized scalar curvature. -/
 @[simp]
 theorem linearizedScalarCurvature_const_add (a : Fin n → Fin n → ℝ)
     (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ) (x : EuclideanSpace ℝ (Fin n)) :
@@ -124,7 +130,7 @@ theorem measurable_linearizedScalarCurvature
   rw [funext (linearizedScalarCurvature_def g)]
   fun_prop
 
-/-- The linearized scalar curvature at `x` only depends on the coefficients near `x`. -/
+/-- The linearized scalar curvature at {lean}`x` only depends on the coefficients near {lean}`x`. -/
 theorem linearizedScalarCurvature_congr_of_eventuallyEq
     {g g' : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (h : g =ᶠ[𝓝 x] g') :
@@ -151,14 +157,14 @@ theorem linearizedScalarCurvature_smul (c : ℝ)
   simp only [linearizedScalarCurvature_def, Pi.smul_apply, smul_eq_mul, hd, FunLike.coe_smul,
     ← mul_sub, ← Finset.mul_sum]
 
-/-- For `C²` coefficients, the first partial derivatives of the coefficients are `C¹`. -/
+/-- For $`C^2` coefficients, the first partial derivatives of the coefficients are $`C^1`. -/
 private lemma contDiffAt_fderiv_apply_single
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (hg : ∀ i j, ContDiffAt ℝ 2 (fun y ↦ g y i j) x) (i j k : Fin n) :
     ContDiffAt ℝ 1 (fun y ↦ fderiv ℝ (fun z ↦ g z i j) y (EuclideanSpace.single k 1)) x :=
   ((hg i j).fderiv_right (m := 1) (by norm_num)).clm_apply contDiffAt_const
 
-/-- The linearized scalar curvature is additive in coefficients of class `C²` at the point. -/
+/-- The linearized scalar curvature is additive in coefficients of class $`C^2` at the point. -/
 theorem linearizedScalarCurvature_add {g h : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ}
     {x : EuclideanSpace ℝ (Fin n)} (hg : ∀ i j, ContDiffAt ℝ 2 (fun y ↦ g y i j) x)
     (hh : ∀ i j, ContDiffAt ℝ 2 (fun y ↦ h y i j) x) :
@@ -184,8 +190,8 @@ theorem linearizedScalarCurvature_add {g h : EuclideanSpace ℝ (Fin n) → Fin 
   simp only [linearizedScalarCurvature_def, hd, add_apply, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The linearized scalar curvature of translated coefficients `y ↦ g (y + c)` at `x` is the
-linearized scalar curvature of `g` at `x + c`. -/
+/-- The linearized scalar curvature of translated coefficients $`y \mapsto g (y + c)` at {lean}`x`
+is the linearized scalar curvature of {lean}`g` at $`x + c`. -/
 theorem linearizedScalarCurvature_comp_add_right
     (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ) (c x : EuclideanSpace ℝ (Fin n)) :
     linearizedScalarCurvature (fun y ↦ g (y + c)) x = linearizedScalarCurvature g (x + c) := by
@@ -203,7 +209,7 @@ theorem linearizedScalarCurvature_comp_add_right
       (f := fun y ↦ fderiv ℝ (fun z ↦ g z i j) y (EuclideanSpace.single k 1)) (x := x) c) _
   simp only [linearizedScalarCurvature_def, hd, hdd]
 
-/-- The linearized scalar curvature is continuous at a point where the coefficients are `C²`. -/
+/-- The linearized scalar curvature is continuous at a point where the coefficients are $`C^2`. -/
 theorem continuousAt_linearizedScalarCurvature
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (hg : ∀ i j, ContDiffAt ℝ 2 (fun y ↦ g y i j) x) :
@@ -217,8 +223,8 @@ theorem continuousAt_linearizedScalarCurvature
   exact tendsto_finsetSum _ fun j _ ↦ tendsto_finsetSum _ fun i _ ↦
     (hD i j i j).sub (hD i i j j)
 
-/-- The vector field `U_j = Σ_i (∂_i g_ij - ∂_j g_ii)` whose radial component is the ADM flux
-density. -/
+/-- The vector field $`U_j = \sum_i (\partial_i g_{ij} - \partial_j g_{ii})` whose radial component
+is the ADM flux density. -/
 private def coordinateFluxField (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 fun j ↦ ∑ i, (fderiv ℝ (fun y ↦ g y i j) x (EuclideanSpace.single i 1) -
@@ -230,7 +236,7 @@ private lemma coordinateFluxField_apply (g : EuclideanSpace ℝ (Fin n) → Fin 
       fderiv ℝ (fun y ↦ g y i i) x (EuclideanSpace.single j 1)) := by
   simp only [coordinateFluxField, PiLp.toLp_apply]
 
-/-- The flux density is the radial component of `coordinateFluxField`. -/
+/-- The flux density is the radial component of {name}`coordinateFluxField`. -/
 private lemma coordinateFluxIntegrand_eq_inner_div_norm
     (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ) (x : EuclideanSpace ℝ (Fin n)) :
     coordinateFluxIntegrand g x = ⟪coordinateFluxField g x, x⟫_ℝ / ‖x‖ := by
@@ -238,7 +244,7 @@ private lemma coordinateFluxIntegrand_eq_inner_div_norm
     Finset.sum_div, RCLike.inner_apply, conj_trivial]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- For `C²` coefficients, `coordinateFluxField` is `C¹`. -/
+/-- For $`C^2` coefficients, {name}`coordinateFluxField` is $`C^1`. -/
 private lemma contDiffAt_coordinateFluxField {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ}
     {x : EuclideanSpace ℝ (Fin n)} (hg : ∀ i j, ContDiffAt ℝ 2 (fun y ↦ g y i j) x) :
     ContDiffAt ℝ 1 (coordinateFluxField g) x := by
@@ -247,7 +253,7 @@ private lemma contDiffAt_coordinateFluxField {g : EuclideanSpace ℝ (Fin n) →
   simp only [coordinateFluxField_apply]
   exact ContDiffAt.sum fun i _ ↦ (hD i j i).sub (hD i i j)
 
-/-- For `C²` coefficients, the divergence of `coordinateFluxField` is the linearized scalar
+/-- For $`C^2` coefficients, the divergence of {name}`coordinateFluxField` is the linearized scalar
 curvature. -/
 private lemma trace_fderiv_coordinateFluxField
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
@@ -267,10 +273,10 @@ private lemma trace_fderiv_coordinateFluxField
   exact Finset.sum_congr rfl fun i _ ↦ by
     rw [fderiv_fun_sub (hD i j i) (hD i i j), _root_.sub_apply]
 
-/-- **The flux identity.** For metric coefficients of class `C²` near the closed shell
-`r₁ ≤ ‖x‖ ≤ r₂`, `0 ≤ r₁ ≤ r₂`, the normalized ADM flux at radius `r₂` minus that at radius `r₁`
-is the integral of the linearized scalar curvature over the open shell between them, divided by
-`2 (n - 1) |Sⁿ⁻¹|`. -/
+/-- *The flux identity.* For metric coefficients of class $`C^2` near the closed shell
+$`r_1 \le \|x\| \le r_2`, $`0 \le r_1 \le r_2`, the normalized ADM flux at radius {lean}`r₂` minus
+that at radius {lean}`r₁` is the integral of the linearized scalar curvature over the open shell
+between them, divided by $`2 (n - 1) |S^{n-1}|`. -/
 theorem normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁) (hr : r₁ ≤ r₂)
     (hg : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) r₂ \ ball 0 r₁, ∀ i j,
@@ -289,10 +295,11 @@ theorem normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature
     hdiv]
   simp only [coordinateFluxIntegrand_eq_inner_div_norm]
 
-/-- **Convergence of the flux.** If the metric coefficients are `C²` on the exterior `‖x‖ > R`
-and their linearized scalar curvature is integrable there, then for every radius `r > R`, `r ≥ 0`,
-the normalized ADM flux converges as the radius tends to infinity, to its value at `r` plus the
-integral of the linearized scalar curvature over `‖x‖ > r` divided by `2 (n - 1) |Sⁿ⁻¹|`. -/
+/-- *Convergence of the flux.* If the metric coefficients are $`C^2` on the exterior $`\|x\| > R`
+and their linearized scalar curvature is integrable there, then for every radius $`r > R`,
+$`r \ge 0`, the normalized ADM flux converges as the radius tends to infinity, to its value at
+{lean}`r` plus the integral of the linearized scalar curvature over $`\|x\| > r` divided by
+$`2 (n - 1) |S^{n-1}|`. -/
 theorem tendsto_normalizedCoordinateFlux_of_integrableOn
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {R r : ℝ} (hr : 0 ≤ r) (hRr : R < r)
     (hg : ∀ i j, ContDiffOn ℝ 2 (fun y ↦ g y i j) (closedBall 0 R)ᶜ)
@@ -325,7 +332,7 @@ theorem tendsto_normalizedCoordinateFlux_of_integrableOn
   rw [hU] at hlim
   exact (tendsto_const_nhds.add (hlim.div_const _)).congr' hshell
 
-/-- **Existence of the mass.** If the metric coefficients are `C²` on the exterior `‖x‖ > R` and
+/-- *Existence of the mass.* If the metric coefficients are $`C^2` on the exterior $`\|x\| > R` and
 their linearized scalar curvature is integrable there, then the normalized ADM flux converges as
 the radius tends to infinity. -/
 theorem exists_tendsto_normalizedCoordinateFlux_of_integrableOn
@@ -336,9 +343,10 @@ theorem exists_tendsto_normalizedCoordinateFlux_of_integrableOn
   ⟨_, tendsto_normalizedCoordinateFlux_of_integrableOn (r := max R 0 + 1) (by positivity)
     ((le_max_left R 0).trans_lt (lt_add_one _)) hg hL⟩
 
-/-- **The mass of globally `C²` coefficients.** If the metric coefficients are `C²` on all of
-`ℝⁿ` and their linearized scalar curvature is integrable, then the normalized ADM flux tends to the
-integral of the linearized scalar curvature over `ℝⁿ`, divided by `2 (n - 1) |Sⁿ⁻¹|`. -/
+/-- *The mass of globally $`C^2` coefficients.* If the metric coefficients are $`C^2` on all of
+$`\mathbb{R}^n` and their linearized scalar curvature is integrable, then the normalized ADM flux
+tends to the integral of the linearized scalar curvature over $`\mathbb{R}^n`, divided by
+$`2 (n - 1) |S^{n-1}|`. -/
 theorem tendsto_normalizedCoordinateFlux_integral_linearizedScalarCurvature
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} (hg : ∀ i j, ContDiff ℝ 2 fun y ↦ g y i j)
     (hL : Integrable (linearizedScalarCurvature g)) :

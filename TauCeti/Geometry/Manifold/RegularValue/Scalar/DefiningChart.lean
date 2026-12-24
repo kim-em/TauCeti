@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Submersion
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-space charts from local defining functions
 
-Let `ρ : M → ℝ` be `C^n`, `1 ≤ n`, on an open subset `U` of a boundaryless manifold modelled on a
-finite-dimensional real space `E`, and let `p ∈ U` be a regular point of `ρ`. Then `ρ` is affine in
-a `C^n` partial diffeomorphism `e` from a neighbourhood of `p` inside `U` onto an open subset of
-`E`, centred at `p`: `ρ (e.symm z) = ℓ z + ρ p` for a nonzero continuous linear functional `ℓ`.
-Consequently, if a set `D` agrees on `U` with the superlevel set `{ρ ≥ 0}` and `ρ p = 0`, then `D`
-reads in `e` as the closed half-space `{z | 0 ≤ ℓ z}`.
+Let $`\rho : M \to \mathbb{R}` be $`C^n`, $`1 \le n`, on an open subset $`U` of a boundaryless
+manifold modelled on a finite-dimensional real space $`E`, and let $`p \in U` be a regular point of
+$`\rho`. Then $`\rho` is affine in a $`C^n` partial diffeomorphism $`e` from a neighbourhood of $`p`
+inside $`U` onto an open subset of $`E`, centred at $`p`: $`\rho(e^{-1}(z)) = \ell(z) + \rho(p)` for
+a nonzero continuous linear functional $`\mathcal{l}`. Consequently, if a set $`D` agrees on $`U`
+with the superlevel set $`\{\rho \ge 0\}` and $`\rho p = 0`, then $`D` reads in $`e` as the closed
+half-space $`\{z \mid 0 \le \ell(z)\}`.
 
-No regularity of `ρ` outside `U` is needed. The chart is the scalar submersion chart
-`TauCeti.scalarSubmersionChartAt` of the restriction of `ρ` to `U`, which is `C^n` on all of `U`
-and therefore lies in the maximal atlas of `U`, carried to `M` by the inclusion of `U`.
+No regularity of $`\rho` outside $`U` is needed. The chart is the scalar submersion chart
+{name}`TauCeti.scalarSubmersionChartAt` of the restriction of $`\rho` to $`U`, which is $`C^n` on
+all of $`U` and therefore lies in the maximal atlas of $`U`, carried to $`M` by the inclusion of
+$`U`.
 
 ## Main results
 
-* `TauCeti.IsRegularPoint.exists_partialDiffeomorph_normalForm`: a function that is `C^n` on an
-  open set and regular at `p` is affine in a `C^n` partial diffeomorphism centred at `p`.
-* `TauCeti.IsRegularPoint.exists_partialDiffeomorph_halfSpace`: a set with a local defining
-  function regular at a zero `p` is a half-space in a `C^n` partial diffeomorphism centred at `p`.
+* {forward}`TauCeti.IsRegularPoint.exists_partialDiffeomorph_normalForm`: a function that is $`C^n`
+  on an open set and regular at $`p` is affine in a $`C^n` partial diffeomorphism centred at $`p`.
+* {forward}`TauCeti.IsRegularPoint.exists_partialDiffeomorph_halfSpace`: a set with a local defining
+  function regular at a zero $`p` is a half-space in a $`C^n` partial diffeomorphism centred at
+  $`p`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 4 (the rank theorem) and Proposition 5.47 (regular domains).
 -/
 
@@ -47,11 +53,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} [IsManifold I n M]
   {ρ : M → ℝ} {U : Set M} {p : M}
 
-/-- **The submersion normal form in a partial diffeomorphism.** If `ρ` is `C^n`, `1 ≤ n`, on an
-open set `U` and regular at `p ∈ U`, then there are a `C^n` partial diffeomorphism `e` from a
-neighbourhood of `p` inside `U` onto an open subset of the model space, with `e p = 0`, and a
-nonzero continuous linear functional `ℓ` such that `ρ (e.symm z) = ℓ z + ρ p` on the target
-of `e`. -/
+/-- *The submersion normal form in a partial diffeomorphism.* If {lean}`ρ` is $`C^n`, $`1 \le n`, on
+an open set {lean}`U` and regular at $`p \in U`, then there are a $`C^n` partial diffeomorphism $`e`
+from a neighbourhood of {lean}`p` inside {lean}`U` onto an open subset of the model space, with
+$`e(p) = 0`, and a nonzero continuous linear functional $`\mathcal{l}` such that
+$`\rho(e^{-1}(z)) = \ell(z) + \rho(p)` on the target of $`e`. -/
 theorem IsRegularPoint.exists_partialDiffeomorph_normalForm (hreg : IsRegularPoint I 𝓘(ℝ) ρ p)
     (hn : 1 ≤ n) (hU : IsOpen U) (hρ : ContMDiffOn I 𝓘(ℝ) n ρ U) (hp : p ∈ U) :
     ∃ e : PartialDiffeomorph I 𝓘(ℝ, E) M E n, p ∈ e.source ∧ e.source ⊆ U ∧ e p = 0 ∧
@@ -88,11 +94,12 @@ theorem IsRegularPoint.exists_partialDiffeomorph_normalForm (hreg : IsRegularPoi
     rw [hesymm z, OpenPartialHomeomorph.coe_toPartialDiffeomorphOfMemMaximalAtlas_symm]
     exact apply_scalarSubmersionChartAt_extend_symm hf1 hregf hzΦ
 
-/-- **Half-space charts from a local defining function.** Let `ρ` be `C^n`, `1 ≤ n`, on an open set
-`U`, on which a set `D` is the superlevel set `{ρ ≥ 0}`, and let `p ∈ U` be a regular zero of
-`ρ`. Then there are a `C^n` partial diffeomorphism `e` from a neighbourhood of `p` inside `U` onto
-an open subset of the model space, with `e p = 0`, and a nonzero continuous linear functional `ℓ`
-such that `D` reads in `e` as the half-space `{z | 0 ≤ ℓ z}`. -/
+/-- *Half-space charts from a local defining function.* Let {lean}`ρ` be $`C^n`, $`1 \le n`, on an
+open set {lean}`U`, on which a set {lean}`D` is the superlevel set $`\{\rho \ge 0\}`, and let
+$`p \in U` be a regular zero of {lean}`ρ`. Then there are a $`C^n` partial diffeomorphism $`e` from
+a neighbourhood of {lean}`p` inside {lean}`U` onto an open subset of the model space, with
+$`e(p) = 0`, and a nonzero continuous linear functional $`\mathcal{l}` such that {lean}`D` reads in
+$`e` as the half-space $`\{z \mid 0 \le \ell(z)\}`. -/
 theorem IsRegularPoint.exists_partialDiffeomorph_halfSpace (hreg : IsRegularPoint I 𝓘(ℝ) ρ p)
     (hn : 1 ≤ n) (hU : IsOpen U) (hρ : ContMDiffOn I 𝓘(ℝ) n ρ U) (hp : p ∈ U) (hρp : ρ p = 0)
     {D : Set M} (hD : ∀ x ∈ U, x ∈ D ↔ 0 ≤ ρ x) :

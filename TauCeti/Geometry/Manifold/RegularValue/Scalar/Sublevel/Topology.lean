@@ -9,46 +9,53 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Basic
 import TauCeti.Geometry.Manifold.Boundary.Interior
 import TauCeti.Topology.Order.LocalExtr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of sublevels at a regular value
 
-Let `f : M → ℝ` be a continuous function on a boundaryless manifold and `c` a regular value of
-`f`. A point of the level `f⁻¹(c)` is neither a local maximum nor a local minimum of `f`, by
-Fermat's theorem (`IsLocalExtr.mem_criticalPoints`), so it is a limit both of points where
-`f < c` and of points where `f > c`. Hence the topological interior of the sublevel `{f ≤ c}` in
-`M` is the strict sublevel `{f < c}`, the closure of `{f < c}` is `{f ≤ c}`, and the frontier of
-`{f ≤ c}` is the level `f⁻¹(c)`. These set identities use continuity and a regular value.
-At each point of the level, the nonzero derivative implies differentiability there.
+Let $`f : M \to \mathbb{R}` be a continuous function on a boundaryless manifold and $`c` a regular
+value of $`f`. A point of the level $`f^{-1}(c)` is neither a local maximum nor a local minimum of
+$`f`, by Fermat's theorem ({name}`IsLocalExtr.mem_criticalPoints`), so it is a limit both of points
+where $`f < c` and of points where $`f > c`. Hence the topological interior of the sublevel
+$`\{f \le c\}` in $`M` is the strict sublevel $`\{f < c\}`, the closure of $`\{f < c\}` is
+$`\{f \le c\}`, and the frontier of $`\{f \le c\}` is the level $`f^{-1}(c)`. These set identities
+use continuity and a regular value. At each point of the level, the nonzero derivative implies
+differentiability there.
 
-For the closure equality alone, it suffices that `{f ≤ c}` is closed and every point of
-`f⁻¹(c)` lies in the manifold interior. The manifold may have boundary away from that level.
+For the closure equality alone, it suffices that $`\{f \le c\}` is closed and every point of
+$`f^{-1}(c)` lies in the manifold interior. The manifold may have boundary away from that level.
 
-When `f` is `C¹`, `M` is modelled on a space of dimension `n + 1` and the model `I` is
-boundaryless (`I.Boundaryless`), the sublevel `{f ≤ c}` is a manifold with boundary for the atlas
-`TauCeti.scalarRegularSublevelChartedSpace` (`TauCeti.isManifold_scalarRegularSublevel`), whose
-manifold interior and boundary are `{f < c}` and `f⁻¹(c)` (`TauCeti.interior_scalarRegularSublevel`,
-`TauCeti.boundary_scalarRegularSublevel`). The results here say that these are also its topological
-interior and frontier in `M`, so the sublevel is a regular domain: a closed codimension-zero
-submanifold with boundary. The `C¹` local connectedness and interior preconnectedness results
-use the sublevel atlas in positive dimension. In dimension zero the model is discrete.
+When $`f` is $`C^1`, $`M` is modelled on a space of dimension $`n + 1` and the model $`I` is
+boundaryless ({name}`ModelWithCorners.Boundaryless` for $`I`), the sublevel $`\{f \le c\}` is a
+manifold with boundary for the atlas {name}`TauCeti.scalarRegularSublevelChartedSpace`
+({name}`TauCeti.isManifold_scalarRegularSublevel`), whose manifold interior and boundary are
+$`\{f < c\}` and $`f^{-1}(c)` ({name}`TauCeti.interior_scalarRegularSublevel`,
+{name}`TauCeti.boundary_scalarRegularSublevel`). The results here say that these are also its
+topological interior and frontier in $`M`, so the sublevel is a regular domain: a closed
+codimension-zero submanifold with boundary. The $`C^1` local connectedness and interior
+preconnectedness results use the sublevel atlas in positive dimension. In dimension zero the model
+is discrete.
 
 ## Main results
 
-* `TauCeti.mem_criticalPoints_of_mem_interior_setOf_le`: an interior point of the manifold in the
-  interior of the sublevel through it is critical.
-* `TauCeti.IsRegularValue.interior_setOfPred_le`, `TauCeti.IsRegularValue.closure_setOfPred_lt`,
-  `TauCeti.IsRegularValue.closure_setOfPred_gt` and
-  `TauCeti.IsRegularValue.frontier_setOfPred_le`: the interior, closure and frontier of the
+* {forward}`TauCeti.mem_criticalPoints_of_mem_interior_setOf_le`: an interior point of the manifold
+  in the interior of the sublevel through it is critical.
+* {forward}`TauCeti.IsRegularValue.interior_setOfPred_le`,
+  {forward}`TauCeti.IsRegularValue.closure_setOfPred_lt`,
+  {forward}`TauCeti.IsRegularValue.closure_setOfPred_gt` and
+  {forward}`TauCeti.IsRegularValue.frontier_setOfPred_le`: the interior, closure and frontier of the
   sublevels at a regular value.
-* `TauCeti.IsRegularValue.locallyConnectedSpace_setOfPred_le`: a `C¹` regular sublevel is locally
-  connected in the subspace topology.
-* `TauCeti.IsRegularValue.isPreconnected_interior_setOfPred_le`: the ambient interior of a
-  preconnected `C¹` regular sublevel is preconnected.
+* {forward}`TauCeti.IsRegularValue.locallyConnectedSpace_setOfPred_le`: a $`C^1` regular sublevel is
+  locally connected in the subspace topology.
+* {forward}`TauCeti.IsRegularValue.isPreconnected_interior_setOfPred_le`: the ambient interior of a
+  preconnected $`C^1` regular sublevel is preconnected.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 5.47 (regular sublevel sets are regular domains).
 -/
 
@@ -62,8 +69,8 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- An interior point of the manifold lying in the interior of the sublevel `{y | f y ≤ f x}`
-through it is a critical point of `f`: it is a local maximum. -/
+/-- An interior point of the manifold lying in the interior of the sublevel {lean}`{y | f y ≤ f x}`
+through it is a critical point of {lean}`f`: it is a local maximum. -/
 theorem mem_criticalPoints_of_mem_interior_setOf_le {f : M → ℝ} {x : M}
     (hx : x ∈ interior {y | f y ≤ f x}) (hxI : I.IsInteriorPoint x) : x ∈ criticalPoints I f :=
   IsLocalMax.mem_criticalPoints (mem_interior_iff_mem_nhds.1 hx) hxI
@@ -72,10 +79,10 @@ section Topology
 
 variable [BoundarylessManifold I M] {f : M → ℝ} {c : ℝ}
 
-/-- **The interior of a regular sublevel.** On a boundaryless manifold, the interior of the
-sublevel `{f ≤ c}` of a continuous function at a regular value `c` is the strict sublevel
-`{f < c}`: a point of the level `f⁻¹(c)` in that interior would be a local maximum of `f`, hence a
-critical point. -/
+/-- *The interior of a regular sublevel.* On a boundaryless manifold, the interior of the sublevel
+$`\{f \le c\}` of a continuous function at a regular value {lean}`c` is the strict sublevel
+$`\{f < c\}`: a point of the level $`f^{-1}(c)` in that interior would be a local maximum of
+{lean}`f`, hence a critical point. -/
 theorem IsRegularValue.interior_setOfPred_le (hreg : IsRegularValue I 𝓘(ℝ) f c)
     (hf : Continuous f) : interior {x | f x ≤ c} = {x | f x < c} := by
   refine Subset.antisymm (fun x hx ↦ ?_)
@@ -88,9 +95,9 @@ theorem IsRegularValue.interior_setOfPred_le (hreg : IsRegularValue I 𝓘(ℝ) 
   exact hy.trans hxc.ge
 
 omit [BoundarylessManifold I M] in
-/-- **The closure of a regular strict sublevel.** If `c` is a regular value of `f`, the sublevel
-`{f ≤ c}` is closed and the level `f⁻¹(c)` lies in the manifold interior, then the closure of
-`{f < c}` is `{f ≤ c}`. -/
+/-- *The closure of a regular strict sublevel.* If {lean}`c` is a regular value of {lean}`f`, the
+sublevel $`\{f \le c\}` is closed and the level $`f^{-1}(c)` lies in the manifold interior, then the
+closure of $`\{f < c\}` is $`\{f \le c\}`. -/
 theorem IsRegularValue.closure_setOfPred_lt (hreg : IsRegularValue I 𝓘(ℝ) f c)
     (hclosed : IsClosed {x | f x ≤ c}) (hint : ∀ x, f x = c → I.IsInteriorPoint x) :
     closure {x | f x < c} = {x | f x ≤ c} := by
@@ -99,9 +106,9 @@ theorem IsRegularValue.closure_setOfPred_lt (hreg : IsRegularValue I 𝓘(ℝ) f
     (IsLocalMin.mem_criticalPoints hmin (hint x hxc))
 
 omit [BoundarylessManifold I M] in
-/-- **The closure of a regular strict superlevel.** If `c` is a regular value of `f`, the superlevel
-`{c ≤ f}` is closed and the level `f⁻¹(c)` lies in the manifold interior, then the closure of
-`{c < f}` is `{c ≤ f}`. -/
+/-- *The closure of a regular strict superlevel.* If {lean}`c` is a regular value of {lean}`f`, the
+superlevel $`\{c \le f\}` is closed and the level $`f^{-1}(c)` lies in the manifold interior, then
+the closure of $`\{c < f\}` is $`\{c \le f\}`. -/
 theorem IsRegularValue.closure_setOfPred_gt (hreg : IsRegularValue I 𝓘(ℝ) f c)
     (hclosed : IsClosed {x | c ≤ f x}) (hint : ∀ x, f x = c → I.IsInteriorPoint x) :
     closure {x | c < f x} = {x | c ≤ f x} := by
@@ -109,9 +116,9 @@ theorem IsRegularValue.closure_setOfPred_gt (hreg : IsRegularValue I 𝓘(ℝ) f
   exact isRegularPoint_iff_notMem_criticalPoints.1 (hreg.isRegularPoint hxc)
     (IsLocalMax.mem_criticalPoints hmax (hint x hxc))
 
-/-- **The frontier of a regular sublevel is the level.** On a boundaryless manifold, the frontier
-of the sublevel `{f ≤ c}` of a continuous function at a regular value `c` is the level
-`f⁻¹(c)`. -/
+/-- *The frontier of a regular sublevel is the level.* On a boundaryless manifold, the frontier
+of the sublevel $`\{f \le c\}` of a continuous function at a regular value {lean}`c` is the level
+$`f^{-1}(c)`. -/
 theorem IsRegularValue.frontier_setOfPred_le (hreg : IsRegularValue I 𝓘(ℝ) f c)
     (hf : Continuous f) : frontier {x | f x ≤ c} = {x | f x = c} := by
   rw [frontier, (isClosed_le hf continuous_const).closure_eq, hreg.interior_setOfPred_le hf]
@@ -123,8 +130,8 @@ end Topology
 variable [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I 1 M]
   {f : M → ℝ} {a : ℝ}
 
-/-- A preconnected regular sublevel of a `C¹` function on a finite-dimensional boundaryless
-`C¹` manifold has preconnected ambient interior. -/
+/-- A preconnected regular sublevel of a $`C^1` function on a finite-dimensional boundaryless
+$`C^1` manifold has preconnected ambient interior. -/
 theorem IsRegularValue.isPreconnected_interior_setOfPred_le
     (hreg : IsRegularValue I 𝓘(ℝ) f a) (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hD : IsPreconnected {x | f x ≤ a}) :
@@ -149,7 +156,7 @@ theorem IsRegularValue.isPreconnected_interior_setOfPred_le
     exact hi.image _ continuous_subtypeVal.continuousOn
 
 omit [IsManifold I 1 M] in
-/-- A regular sublevel of a `C¹` function on a finite-dimensional boundaryless manifold
+/-- A regular sublevel of a $`C^1` function on a finite-dimensional boundaryless manifold
 is locally connected, including in dimension zero. -/
 theorem IsRegularValue.locallyConnectedSpace_setOfPred_le
     (hreg : IsRegularValue I 𝓘(ℝ) f a) (hf : ContMDiff I 𝓘(ℝ) 1 f) :

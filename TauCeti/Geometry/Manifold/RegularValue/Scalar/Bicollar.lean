@@ -10,32 +10,38 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.Separation
 public import TauCeti.Geometry.Manifold.LocallyFlat.Smooth
 import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bicollars of regular level components
 
-Let `M` be a smooth manifold without boundary and let `a` be a regular value of a scalar function
-`f : M → ℝ` of any dimension. The level `f⁻¹(a)` is then a smooth embedded hypersurface
-(`TauCeti.isSmoothEmbedding_coe_regularFiber`). Smooth embeddings are locally flat
-(`TauCeti.IsLocallyFlat.of_isSmoothEmbedding`), and hence locally bicollared. When the level
-`f⁻¹(a)` is compact, Brown's bicollaring theorem
-(`TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`) turns the two sides `{f < a}` and
-`{f > a}` and the local bicollars into a global bicollar of the whole level. Restricting along the
-open inclusion of a connected component of the level gives a bicollar for each level component.
+Let $`M` be a smooth manifold without boundary and let $`a` be a regular value of a scalar function
+$`f : M \to \mathbb{R}` of any dimension. The level $`f^{-1}(a)` is then a smooth embedded
+hypersurface ({name}`TauCeti.isSmoothEmbedding_coe_regularFiber`). Smooth embeddings are locally
+flat ({name}`TauCeti.IsLocallyFlat.of_isSmoothEmbedding`), and hence locally bicollared. When the
+level $`f^{-1}(a)` is compact, Brown's bicollaring theorem
+({name}`TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`) turns the two sides $`\{f < a\}`
+and $`\{f > a\}` and the local bicollars into a global bicollar of the whole level. Restricting
+along the open inclusion of a connected component of the level gives a bicollar for each level
+component.
 
 These are the bicollars needed by the separation theorem for compact connected hypersurfaces
-(`TauCeti.IsBicollar.separates_of_subsingleton_deRhamCohomology_one`). They are proved here for a
-regular level directly; no Riemannian metric or gradient normal field is needed. The surface case
-is the specialization `Module.finrank ℝ E = 2` at the use site.
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.Separation")}`TauCeti.IsBicollar.separates_of_subsingleton_deRhamCohomology_one`).
+They are proved here for a regular level directly; no Riemannian metric or gradient normal field is
+needed. The surface case is the specialization
+{lean}`∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E], Module.finrank ℝ E = 2` at the use
+site.
 
 ## Main results
 
-* `TauCeti.isLocallyBicollared_coe_regularLevel`: the inclusion of a regular level of a scalar
-  function is locally bicollared in the ambient manifold.
-* `TauCeti.exists_isBicollar_coe_regularLevel`: if the level is compact, the inclusion of the whole
-  regular level has a global bicollar, with positive side in `{f < a}` and negative side in
-  `{f > a}`.
-* `TauCeti.exists_isBicollar_connectedComponent_regularLevel`: if the level is compact, the
+* {forward}`TauCeti.isLocallyBicollared_coe_regularLevel`: the inclusion of a regular level of a
+  scalar function is locally bicollared in the ambient manifold.
+* {forward}`TauCeti.exists_isBicollar_coe_regularLevel`: if the level is compact, the inclusion of
+  the whole regular level has a global bicollar, with positive side in $`\{f < a\}` and negative
+  side in $`\{f > a\}`.
+* {forward}`TauCeti.exists_isBicollar_connectedComponent_regularLevel`: if the level is compact, the
   inclusion of each connected component of the regular level has a global bicollar with the same
   side information.
 -/
@@ -56,9 +62,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable {m : ℕ∞ω} [IsManifold I m M]
 
-/-- **A regular level is locally bicollared.** Every point of the regular level `{x | f x = a}` has
-a neighbourhood in the level whose inclusion into `M` extends to an open embedding of the product
-of that neighbourhood with `ℝ`, with that neighbourhood as the zero slice. -/
+/-- *A regular level is locally bicollared.* Every point of the regular level {lean}`{x | f x = a}`
+has a neighbourhood in the level whose inclusion into {lean}`M` extends to an open embedding of the
+product of that neighbourhood with $`\mathbb{R}`, with that neighbourhood as the zero slice. -/
 theorem isLocallyBicollared_coe_regularLevel (hm : 1 ≤ m)
     (hreg : IsRegularValue I 𝓘(ℝ) f a) (hf : ContMDiff I 𝓘(ℝ) m f) :
     IsLocallyBicollared (Subtype.val : {x : M // f x = a} → M) := by
@@ -88,8 +94,9 @@ theorem isLocallyBicollared_coe_regularLevel (hm : 1 ≤ m)
     intro x
     exact (hne ⟨x⟩).elim
 
-/-- **A compact regular level is bicollared.** If the level `{f = a}` is compact, the whole level
-gets a global bicollar; its positive side lies in `{f < a}` and its negative side in `{f > a}`. -/
+/-- *A compact regular level is bicollared.* If the level $`\{f = a\}` is compact, the whole level
+gets a global bicollar; its positive side lies in $`\{f < a\}` and its negative side in
+$`\{f > a\}`. -/
 theorem exists_isBicollar_coe_regularLevel [T2Space M] (hm : 1 ≤ m)
     (hreg : IsRegularValue I 𝓘(ℝ) f a) (hf : ContMDiff I 𝓘(ℝ) m f)
     (hcompactLevel : IsCompact {x | f x = a}) :
@@ -130,7 +137,7 @@ theorem exists_isBicollar_coe_regularLevel [T2Space M] (hm : 1 ≤ m)
       hcompl hclA hclB
   exact htwo.exists_isBicollar Subtype.val_injective hA hB hAB
 
-/-- **Each connected component of a compact regular level is bicollared.** The bicollar is the
+/-- *Each connected component of a compact regular level is bicollared.* The bicollar is the
 restriction of the global one to the open component, with the same side information. -/
 theorem exists_isBicollar_connectedComponent_regularLevel [T2Space M] (hm : 1 ≤ m)
     (hreg : IsRegularValue I 𝓘(ℝ) f a) (hf : ContMDiff I 𝓘(ℝ) m f)

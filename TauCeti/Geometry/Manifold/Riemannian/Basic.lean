@@ -10,73 +10,84 @@ public import TauCeti.Topology.VectorBundle.Riemannian.Basic
 public import Mathlib.Analysis.Normed.Module.Normalize
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic Riemannian bundle constructions
 
 This file provides conversions between Mathlib's Riemannian bundle classes and bundled
-Riemannian metrics, and records that the Riemannian norm of the differential of a `C¹` map
+Riemannian metrics, and records that the Riemannian norm of the differential of a $`C^1` map
 depends continuously on both the base point and the tangent vector. It also gives a
 differentiability criterion for maps whose tangent maps preserve inner products.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle`: package the metric of a
-  `C^n` Riemannian bundle.
-* `Bundle.ContMDiffRiemannianMetric.InducesRiemannianDistance`: express that a smooth metric
-  induces the ambient Riemannian distance.
-* `Bundle.ContMDiffRiemannianMetric.ext`: smooth Riemannian metrics with the same fibrewise inner
-  products are equal.
-* `Bundle.ContMDiffRiemannianMetric.InducesRiemannianDistance.toIsRiemannianManifold`: a metric
-  that induces the Riemannian distance makes the manifold a Riemannian manifold once its metric
-  bundle is installed.
-* `Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle_inner`: the packaged metric is
-  the bundle's inner product.
-* `Bundle.ContMDiffRiemannianMetric.ofInnerProductSpace`: package the inner products of the
-  fibres of a `C^n` Riemannian bundle, rather than those of a `RiemannianBundle` instance, as a
-  `C^n` Riemannian metric; `Bundle.ContMDiffRiemannianMetric.ofInnerProductSpace_inner` says it is
-  the fibre inner product.
-* `Bundle.ContMDiffRiemannianMetric.toRiemannianMetric_ofIsContMDiffRiemannianBundle`: forgetting
-  regularity after packaging recovers the bundle's metric.
-* `Bundle.ContMDiffRiemannianMetric.inner_riemannianBundle`: conversely, installing a metric as the
-  `RiemannianBundle` instance makes its inner product the fiber inner product.
-* `Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle_eq`: installing a metric as the
-  `RiemannianBundle` instance and packaging it back recovers the metric.
-* `Bundle.IsContinuousRiemannianBundle.toIsContMDiffZero`: view a continuous Riemannian bundle as
-  a `C^0` Riemannian bundle.
-* `IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle`: conversely, view a `C^n`
+* {forward}`Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle`: package the metric of a
+  $`C^n` Riemannian bundle.
+* {forward}`Bundle.ContMDiffRiemannianMetric.InducesRiemannianDistance`: express that a smooth
+  metric induces the ambient Riemannian distance.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ext`: smooth Riemannian metrics with the same fibrewise
+  inner products are equal.
+* {forward}`Bundle.ContMDiffRiemannianMetric.InducesRiemannianDistance.toIsRiemannianManifold`: a
+  metric that induces the Riemannian distance makes the manifold a Riemannian manifold once its
+  metric bundle is installed.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle_inner`: the packaged
+  metric is the bundle's inner product.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ofInnerProductSpace`: package the inner products of the
+  fibres of a $`C^n` Riemannian bundle, rather than those of a
+  {forward_lean (ns := Bundle.ContMDiffRiemannianMetric.InducesRiemannianDistance)}`RiemannianBundle`
+  instance, as a $`C^n` Riemannian metric;
+  {forward}`Bundle.ContMDiffRiemannianMetric.ofInnerProductSpace_inner` says it is the fibre inner
+  product.
+* {forward}`Bundle.ContMDiffRiemannianMetric.toRiemannianMetric_ofIsContMDiffRiemannianBundle`:
+  forgetting regularity after packaging recovers the bundle's metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.inner_riemannianBundle`: conversely, installing a
+  metric as the
+  {forward_lean (ns := Bundle.ContMDiffRiemannianMetric.InducesRiemannianDistance)}`RiemannianBundle`
+  instance makes its inner product the fiber inner product.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle_eq`: installing a metric
+  as the
+  {forward_lean (ns := Bundle.ContMDiffRiemannianMetric.InducesRiemannianDistance)}`RiemannianBundle`
+  instance and packaging it back recovers the metric.
+* {forward}`Bundle.IsContinuousRiemannianBundle.toIsContMDiffZero`: view a continuous Riemannian
+  bundle as a $`C^0` Riemannian bundle.
+* {forward}`IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle`: conversely, view a $`C^n`
   Riemannian bundle as a continuous Riemannian bundle.
-* `IsContMDiffRiemannianBundle.vectorSpace`: the standard metric of an inner product space is
-  analytic.
-* `TauCeti.injective_mfderiv_of_inner_mfderiv`, `TauCeti.mdifferentiableAt_of_inner_mfderiv`: a
-  map whose tangent map preserves the inner products has injective tangent map and is
-  differentiable.
-* `TauCeti.exists_linearIsometryEquiv_eq_mfderiv_of_isInvertible`: an invertible differential
-  preserving the inner products is a linear isometric equivalence of tangent spaces.
-* `ContMDiffOn.continuousOn_norm_mfderiv_apply`: the norm `‖df_z ξ‖` is jointly continuous
-  in `z` and `ξ` on an open domain.
-* `ContMDiffOn.continuousOn_norm_mfderiv`: for a `C¹` map `f` from an open subset of a normed space
-  to a Riemannian manifold, `z ↦ ‖df_z ξ‖` is continuous.
-* `ContMDiff.isClosed_setOf_norm_mfderiv_le`: for a `C¹` map `f` between manifolds whose tangent
-  spaces carry continuous Riemannian metrics, the tangent vectors `v` with `‖df v‖ ≤ c‖v‖` form a
-  closed subset of the tangent bundle.
-* `ContMDiffOn.contDiffOn_inner_mfderiv`: for a `C^(m+1)` map `f` from an open subset of a normed
-  space to a `C^m` Riemannian manifold, `z ↦ ⟪df_z ξ, df_z η⟫` is `C^m`.
-* `TauCeti.fromTangentSpaceₗᵢ x`: the identification of a tangent space of a real inner product
-  space with the space itself, as a linear isometry for the standard Riemannian metric. It
-  evaluates as `NormedSpace.fromTangentSpace x` (`TauCeti.fromTangentSpaceₗᵢ_apply`), and its
-  underlying linear equivalence is the identity (`TauCeti.fromTangentSpaceₗᵢ_toLinearEquiv`).
-* `TauCeti.inner_tangentSpace_congr` and `TauCeti.norm_tangentSpace_congr`: inner products and
-  norms of vectors in the tangent spaces at two equal points agree.
-* `TauCeti.mfderiv_mem_ball_of_apply_eq_self`: if `f` fixes `p` and its differential at `p`
-  preserves the metric there, it maps every ball around the origin of `T_p M` into itself.
-* `TauCeti.Manifold.inner_tangentSpace_vectorSpace` and
-  `TauCeti.Manifold.inner_mfderiv_eq_inner_mvfderiv`: the canonical identification of a tangent
-  space of a real inner-product space with the model space preserves inner products, and rewrites
-  inner products of `mfderiv` into `mvfderiv`.
-* `ContinuousLinearMap.norm_mfderiv_iterate_apply`: for a continuous linear map `A` of a real
-  inner product space, the norm of the derivative of `Aⁿ` applied to a tangent vector is the norm
-  of `Aⁿ` applied to that vector.
+* {forward}`IsContMDiffRiemannianBundle.vectorSpace`: the standard metric of an inner product space
+  is analytic.
+* {forward}`TauCeti.injective_mfderiv_of_inner_mfderiv`,
+  {forward}`TauCeti.mdifferentiableAt_of_inner_mfderiv`: a map whose tangent map preserves the inner
+  products has injective tangent map and is differentiable.
+* {forward}`TauCeti.exists_linearIsometryEquiv_eq_mfderiv_of_isInvertible`: an invertible
+  differential preserving the inner products is a linear isometric equivalence of tangent spaces.
+* {forward}`ContMDiffOn.continuousOn_norm_mfderiv_apply`: the norm $`\|df_z \xi\|` is jointly
+  continuous in $`z` and $`\xi` on an open domain.
+* {forward}`ContMDiffOn.continuousOn_norm_mfderiv`: for a $`C^1` map $`f` from an open subset of a
+  normed space to a Riemannian manifold, $`z \mapsto \|df_z \xi\|` is continuous.
+* {forward}`ContMDiff.isClosed_setOf_norm_mfderiv_le`: for a $`C^1` map $`f` between manifolds whose
+  tangent spaces carry continuous Riemannian metrics, the tangent vectors $`v` with
+  $`\|df v\| \le c\|v\|` form a closed subset of the tangent bundle.
+* {forward}`ContMDiffOn.contDiffOn_inner_mfderiv`: for a $`C^{m+1}` map $`f` from an open subset of
+  a normed space to a $`C^m` Riemannian manifold, $`z \mapsto \langle df_z \xi, df_z \eta \rangle`
+  is $`C^m`.
+* {forward}`TauCeti.fromTangentSpaceₗᵢ` at $`x`: the identification of a tangent space of a real
+  inner product space with the space itself, as a linear isometry for the standard Riemannian
+  metric. It evaluates as {name}`NormedSpace.fromTangentSpace` at $`x`
+  ({forward}`TauCeti.fromTangentSpaceₗᵢ_apply`), and its underlying linear equivalence is the
+  identity ({forward}`TauCeti.fromTangentSpaceₗᵢ_toLinearEquiv`).
+* {forward}`TauCeti.inner_tangentSpace_congr` and {forward}`TauCeti.norm_tangentSpace_congr`: inner
+  products and norms of vectors in the tangent spaces at two equal points agree.
+* {forward}`TauCeti.mfderiv_mem_ball_of_apply_eq_self`: if $`f` fixes $`p` and its differential at
+  $`p` preserves the metric there, it maps every ball around the origin of $`T_p M` into itself.
+* {forward}`TauCeti.Manifold.inner_tangentSpace_vectorSpace` and
+  {forward}`TauCeti.Manifold.inner_mfderiv_eq_inner_mvfderiv`: the canonical identification of a
+  tangent space of a real inner-product space with the model space preserves inner products, and
+  rewrites inner products of {name}`mfderiv` into {name}`mvfderiv`.
+* {forward}`ContinuousLinearMap.norm_mfderiv_iterate_apply`: for a continuous linear map $`A` of a
+  real inner product space, the norm of the derivative of $`A^n` applied to a tangent vector is the
+  norm of $`A^n` applied to that vector.
 -/
 
 public section
@@ -127,7 +138,7 @@ theorem ext {g h : ContMDiffRiemannianMetric IB n F V}
       ext v w
       exact heq x v w
 
-/-- Package the metric of a `C^n` Riemannian bundle as a `C^n` Riemannian metric. -/
+/-- Package the metric of a $`C^n` Riemannian bundle as a $`C^n` Riemannian metric. -/
 noncomputable def ofIsContMDiffRiemannianBundle
     [RiemannianBundle V] [IsContMDiffRiemannianBundle IB n F V] :
     ContMDiffRiemannianMetric IB n F V where
@@ -144,7 +155,7 @@ noncomputable def ofIsContMDiffRiemannianBundle
     ext v w
     exact hinner x v w
 
-/-- The Riemannian metric packaged from a `C^n` Riemannian bundle is its inner product. -/
+/-- The Riemannian metric packaged from a $`C^n` Riemannian bundle is its inner product. -/
 @[simp]
 theorem ofIsContMDiffRiemannianBundle_inner
     [RiemannianBundle V] [IsContMDiffRiemannianBundle IB n F V]
@@ -171,15 +182,15 @@ theorem toRiemannianMetric_ofIsContMDiffRiemannianBundle
     (ofIsContMDiffRiemannianBundle (IB := IB) (n := n) (F := F) (V := V)).toRiemannianMetric =
       RiemannianBundle.g := (rfl)
 
-/-- Once a `C^n` Riemannian metric `g` is installed as the `RiemannianBundle` instance, the inner
-product of each fiber is `g.inner`. -/
+/-- Once a $`C^n` Riemannian metric {lean}`g` is installed as the {name}`RiemannianBundle` instance,
+the inner product of each fiber is {lean}`g.inner`. -/
 theorem inner_riemannianBundle (g : ContMDiffRiemannianMetric IB n F V) (x : B) (v w : V x) :
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
     Inner.inner ℝ v w = g.inner x v w := by
   rfl
 
-/-- Installing a `C^n` Riemannian metric `g` as the `RiemannianBundle` instance and packaging the
-metric of the bundle back as a `C^n` Riemannian metric gives `g`. -/
+/-- Installing a $`C^n` Riemannian metric {lean}`g` as the {name}`RiemannianBundle` instance and
+packaging the metric of the bundle back as a $`C^n` Riemannian metric gives {lean}`g`. -/
 theorem ofIsContMDiffRiemannianBundle_eq (g : ContMDiffRiemannianMetric IB n F V) :
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
     ofIsContMDiffRiemannianBundle (IB := IB) (n := n) (F := F) (V := V) = g :=
@@ -201,9 +212,10 @@ variable
   [FiberBundle F V] [VectorBundle ℝ F V]
 
 variable (IB n F V) in
-/-- The inner products of the fibres of a `C^n` Riemannian bundle, as a `C^n` Riemannian metric.
-Unlike `Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle`, it takes the inner
-products from the inner product spaces of the fibres, not from a `RiemannianBundle` instance. -/
+/-- The inner products of the fibres of a $`C^n` Riemannian bundle, as a $`C^n` Riemannian metric.
+Unlike {name}`Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle`, it takes the inner
+products from the inner product spaces of the fibres, not from a {name}`RiemannianBundle` instance.
+-/
 def ofInnerProductSpace [IsContMDiffRiemannianBundle IB n F V] :
     ContMDiffRiemannianMetric IB n F V :=
   let h := IsContMDiffRiemannianBundle.exists_contMDiff (IB := IB) (n := n) (F := F) (E := V)
@@ -216,8 +228,8 @@ def ofInnerProductSpace [IsContMDiffRiemannianBundle IB n F V] :
     isVonNBounded := fun x ↦ (hg x).2.2
     contMDiff := h.choose_spec.1 }
 
-/-- The metric `Bundle.ContMDiffRiemannianMetric.ofInnerProductSpace` is the inner product of the
-fibres. -/
+/-- The metric {name}`Bundle.ContMDiffRiemannianMetric.ofInnerProductSpace` is the inner product of
+the fibres. -/
 @[simp]
 theorem ofInnerProductSpace_inner [IsContMDiffRiemannianBundle IB n F V] (x : B) (v w : V x) :
     (ofInnerProductSpace IB n F V).inner x v w = Inner.inner ℝ v w :=
@@ -237,7 +249,7 @@ variable
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- A continuous Riemannian bundle is a `C^0` Riemannian bundle. This is deliberately a theorem,
+/-- A continuous Riemannian bundle is a $`C^0` Riemannian bundle. This is deliberately a theorem,
 not an instance, because Mathlib avoids the corresponding inference path. -/
 theorem toIsContMDiffZero [IsContinuousRiemannianBundle F V] :
     IsContMDiffRiemannianBundle IB 0 F V := by
@@ -257,9 +269,9 @@ variable
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- A `C^n` Riemannian bundle is a continuous Riemannian bundle. Like
-`Bundle.IsContinuousRiemannianBundle.toIsContMDiffZero`, this is a theorem rather than an instance:
-the model `IB` and the smoothness `n` do not appear in its conclusion. -/
+/-- A $`C^n` Riemannian bundle is a continuous Riemannian bundle. Like
+{name}`Bundle.IsContinuousRiemannianBundle.toIsContMDiffZero`, this is a theorem rather than an
+instance: the model {lean}`IB` and the smoothness {lean}`n` do not appear in its conclusion. -/
 theorem toIsContinuousRiemannianBundle [IsContMDiffRiemannianBundle IB n F V] :
     IsContinuousRiemannianBundle F V := by
   obtain ⟨g, hg, hinner⟩ :=
@@ -275,7 +287,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace (TangentBundle I M)] [FiberBundle E (TangentSpace I : M → Type _)]
   [VectorBundle ℝ E (TangentSpace I : M → Type _)]
 
-/-- Local instance passing from a `C¹` tangent metric to a continuous one. -/
+/-- Local instance passing from a $`C^1` tangent metric to a continuous one. -/
 local instance toIsContinuousRiemannianBundleTangentOfOne
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] :
     IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
@@ -292,7 +304,7 @@ local instance toIsContinuousRiemannianBundleTangentOfInfty
 end Tangent
 
 /-- The standard Riemannian metric of a real inner product space, given by its inner product on
-every tangent space (`riemannianMetricVectorSpace`), is analytic, in particular smooth. -/
+every tangent space ({name}`riemannianMetricVectorSpace`), is analytic, in particular smooth. -/
 instance vectorSpace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
     IsContMDiffRiemannianBundle 𝓘(ℝ, E) ω E (fun x : E ↦ TangentSpace 𝓘(ℝ, E) x) :=
   Bundle.instIsContMDiffRiemannianBundle (riemannianMetricVectorSpace E)
@@ -316,7 +328,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- The metric `g` induces the Riemannian distance on `M` through the ambient metric space. -/
+/-- The metric {lean}`g` induces the Riemannian distance on {lean}`M` through the ambient metric
+space. -/
 def InducesRiemannianDistance
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) : Prop :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
@@ -346,8 +359,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [RiemannianBundle (fun y : N ↦ TangentSpace I' y)]
 
-/-- A map whose tangent map at `x` preserves the Riemannian inner products has injective tangent
-map at `x`. -/
+/-- A map whose tangent map at {lean}`x` preserves the Riemannian inner products has injective
+tangent map at {lean}`x`. -/
 theorem injective_mfderiv_of_inner_mfderiv {Φ : M → N} {x : M}
     (hinner : ∀ v : TangentSpace I x, ⟪mfderiv I I' Φ x v, mfderiv I I' Φ x v⟫_ℝ = ⟪v, v⟫_ℝ) :
     Function.Injective (mfderiv I I' Φ x) := by
@@ -356,14 +369,14 @@ theorem injective_mfderiv_of_inner_mfderiv {Φ : M → N} {x : M}
   rw [hv, inner_zero_left] at h
   exact inner_self_eq_zero (𝕜 := ℝ) (E := TangentSpace I x) |>.1 h.symm
 
-/-- A map whose tangent map at `x` preserves the Riemannian inner products is differentiable at
-`x`. -/
+/-- A map whose tangent map at {lean}`x` preserves the Riemannian inner products is differentiable
+at {lean}`x`. -/
 theorem mdifferentiableAt_of_inner_mfderiv {Φ : M → N} {x : M}
     (hinner : ∀ v : TangentSpace I x, ⟪mfderiv I I' Φ x v, mfderiv I I' Φ x v⟫_ℝ = ⟪v, v⟫_ℝ) :
     MDifferentiableAt I I' Φ x :=
   mdifferentiableAt_of_mfderiv_injective (injective_mfderiv_of_inner_mfderiv hinner)
 
-/-- At a point where the differential of `Φ` is invertible and preserves the Riemannian inner
+/-- At a point where the differential of {lean}`Φ` is invertible and preserves the Riemannian inner
 products, it is a linear isometric equivalence of tangent spaces. -/
 theorem exists_linearIsometryEquiv_eq_mfderiv_of_isInvertible {Φ : M → N} {x : M}
     (hinv : (mfderiv I I' Φ x).IsInvertible)
@@ -385,39 +398,41 @@ theorem riemannianMetricVectorSpace_inner {V : Type*} [NormedAddCommGroup V]
   -- identification `fromTangentSpace` with `V` is the identity.
   rfl
 
-/-- The canonical identification `NormedSpace.fromTangentSpace` of a tangent space of a real inner
-product space `F` with `F`, as a linear isometry equivalence for the standard Riemannian metric. -/
+/-- The canonical identification {name}`NormedSpace.fromTangentSpace` of a tangent space of a real
+inner product space {lean}`F` with {lean}`F`, as a linear isometry equivalence for the standard
+Riemannian metric. -/
 noncomputable def fromTangentSpaceₗᵢ {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (x : F) : TangentSpace 𝓘(ℝ, F) x ≃ₗᵢ[ℝ] F where
   toLinearEquiv := (NormedSpace.fromTangentSpace x).toLinearEquiv
   norm_map' _ := norm_tangentSpace_vectorSpace.symm
 
-/-- `TauCeti.fromTangentSpaceₗᵢ x` applies `NormedSpace.fromTangentSpace x`. -/
+/-- {lean}`TauCeti.fromTangentSpaceₗᵢ x` applies {name}`NormedSpace.fromTangentSpace` at $`x`. -/
 @[simp]
 theorem fromTangentSpaceₗᵢ_apply {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (x : F) (v : TangentSpace 𝓘(ℝ, F) x) :
     fromTangentSpaceₗᵢ x v = NormedSpace.fromTangentSpace x v :=
   (rfl)
 
-/-- The inverse of `TauCeti.fromTangentSpaceₗᵢ x` applies the inverse of
-`NormedSpace.fromTangentSpace x`. -/
+/-- The inverse of {lean}`TauCeti.fromTangentSpaceₗᵢ x` applies the inverse of
+{name}`NormedSpace.fromTangentSpace` at $`x`. -/
 @[simp]
 theorem fromTangentSpaceₗᵢ_symm_apply {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (x : F) (u : F) :
     (fromTangentSpaceₗᵢ x).symm u = (NormedSpace.fromTangentSpace x).symm u :=
   (rfl)
 
-/-- The linear equivalence underlying `TauCeti.fromTangentSpaceₗᵢ x` is the identity of `F`, since
-`TangentSpace 𝓘(ℝ, F) x` is a type synonym for `F`. -/
+/-- The linear equivalence underlying {lean}`TauCeti.fromTangentSpaceₗᵢ x` is the identity of
+{lean}`F`, since {lean}`TangentSpace 𝓘(ℝ, F) x` is a type synonym for {lean}`F`. -/
 @[simp]
 theorem fromTangentSpaceₗᵢ_toLinearEquiv {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (x : F) :
     (fromTangentSpaceₗᵢ x).toLinearEquiv = LinearEquiv.refl ℝ F :=
   (rfl)
 
-/-- The linear equivalence underlying the inverse of `TauCeti.fromTangentSpaceₗᵢ x` is the identity
-of `F`, since `TangentSpace 𝓘(ℝ, F) x` is a type synonym for `F`. Not `@[simp]`: simp first
-rewrites the left side by `LinearIsometryEquiv.toLinearEquiv_symm`. -/
+/-- The linear equivalence underlying the inverse of {lean}`TauCeti.fromTangentSpaceₗᵢ x` is the
+identity of {lean}`F`, since {lean}`TangentSpace 𝓘(ℝ, F) x` is a type synonym for {lean}`F`. Not
+{attr}`@[simp]`: simp first rewrites the left side by
+{name}`LinearIsometryEquiv.toLinearEquiv_symm`. -/
 theorem fromTangentSpaceₗᵢ_symm_toLinearEquiv {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (x : F) :
     (fromTangentSpaceₗᵢ x).symm.toLinearEquiv = LinearEquiv.refl ℝ F :=
@@ -434,7 +449,7 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The Riemannian norm of the differential of a `C¹` map on an open subset of a normed
+/-- The Riemannian norm of the differential of a $`C^1` map on an open subset of a normed
 space is jointly continuous in the base point and the tangent vector. -/
 theorem ContMDiffOn.continuousOn_norm_mfderiv_apply
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -449,9 +464,9 @@ theorem ContMDiffOn.continuousOn_norm_mfderiv_apply
   exact ((TauCeti.continuous_norm_bundle E (fun x : M ↦ TangentSpace I x)).continuousAt.comp
     h).continuousWithinAt
 
-/-- Let `f` be a `C^n` map, `1 ≤ n`, from an open subset `U` of a real normed space to a manifold
-whose tangent spaces carry a continuous Riemannian metric. For each fixed vector `ξ`, the
-Riemannian norm of `df_z ξ` depends continuously on `z ∈ U`. -/
+/-- Let {lean}`f` be a $`C^n` map, $`1 \le n`, from an open subset {lean}`U` of a real normed space
+to a manifold whose tangent spaces carry a continuous Riemannian metric. For each fixed vector
+{lean}`ξ`, the Riemannian norm of $`df_z \xi` depends continuously on $`z \in U`. -/
 theorem ContMDiffOn.continuousOn_norm_mfderiv
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {f : F → M} {U : Set F} {n : ℕ∞ω}
@@ -461,9 +476,9 @@ theorem ContMDiffOn.continuousOn_norm_mfderiv
     (continuous_id.prodMk (continuous_const (y := ξ))).continuousOn
     (fun _ hz ↦ ⟨hz, Set.mem_univ _⟩)
 
-/-- For a `C^n` map `f`, `1 ≤ n`, between manifolds whose tangent spaces carry continuous
-Riemannian metrics, and a real `c`, the tangent vectors `v` with `‖df v‖ ≤ c‖v‖` form a closed
-subset of the tangent bundle. -/
+/-- For a $`C^n` map {lean}`f`, $`1 \le n`, between manifolds whose tangent spaces carry continuous
+Riemannian metrics, and a real {lean}`c`, the tangent vectors $`v` with $`\|df v\| \le c\|v\|` form
+a closed subset of the tangent bundle. -/
 theorem ContMDiff.isClosed_setOf_norm_mfderiv_le
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -478,9 +493,10 @@ theorem ContMDiff.isClosed_setOf_norm_mfderiv_le
       (hf.continuous_tangentMap hn))
     (continuous_const.mul (TauCeti.continuous_norm_bundle E (fun x : M ↦ TangentSpace I x)))
 
-/-- Let `f` be a `C^n` map from an open subset `U` of a real normed space to a manifold whose
-tangent spaces carry a `C^m` Riemannian metric, with `m + 1 ≤ n`. For fixed vectors `ξ` and `η`,
-the Riemannian inner product `⟪df_z ξ, df_z η⟫` is a `C^m` function of `z ∈ U`. -/
+/-- Let {lean}`f` be a $`C^n` map from an open subset {lean}`U` of a real normed space to a manifold
+whose tangent spaces carry a $`C^m` Riemannian metric, with $`m + 1 \le n`. For fixed vectors
+{lean}`ξ` and {lean}`η`, the Riemannian inner product $`\langle df_z \xi, df_z \eta \rangle` is a
+$`C^m` function of $`z \in U`. -/
 theorem ContMDiffOn.contDiffOn_inner_mfderiv {f : F → M} {U : Set F} {m n : ℕ∞ω}
     [IsContMDiffRiemannianBundle I m E (fun x : M ↦ TangentSpace I x)]
     (hf : ContMDiffOn 𝓘(ℝ, F) I n f U) (hmn : m + 1 ≤ n) (hU : IsOpen U) (ξ η : F) :
@@ -525,8 +541,9 @@ theorem normalize_tangentSpace_congr {p q : M} (hp : p = q)
   subst hp hv
   rfl
 
-/-- **Ball stability at a fixed point.** If `f` fixes `p` and its differential at `p` preserves
-the metric there, that differential maps every ball around the origin of `T_p M` into itself. -/
+/-- *Ball stability at a fixed point.* If {lean}`f` fixes {lean}`p` and its differential at
+{lean}`p` preserves the metric there, that differential maps every ball around the origin of
+$`T_p M` into itself. -/
 theorem mfderiv_mem_ball_of_apply_eq_self {f : M → M} {p : M} (hfp : f p = p)
     (hf : ∀ u w : TangentSpace I p,
       inner ℝ (mfderiv I I f p u) (mfderiv I I f p w) = inner ℝ u w)
@@ -557,8 +574,8 @@ theorem inner_tangentSpace_vectorSpace {F : Type*} [NormedAddCommGroup F]
   -- Mathlib's `norm_tangentSpace_vectorSpace`.
   rfl
 
-/-- For a map into a real inner product space, the inner product of `mfderiv` values in the target
-tangent space equals the inner product of `mvfderiv` values in the model space. -/
+/-- For a map into a real inner product space, the inner product of {name}`mfderiv` values in the
+target tangent space equals the inner product of {name}`mvfderiv` values in the model space. -/
 theorem inner_mfderiv_eq_inner_mvfderiv
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -571,8 +588,9 @@ theorem inner_mfderiv_eq_inner_mvfderiv
 
 end TauCeti.Manifold
 
-/-- The norm of the derivative of an iterate of a continuous linear map `A` of a real inner product
-space, applied to a tangent vector, is the norm of the iterate of `A` applied to that vector. -/
+/-- The norm of the derivative of an iterate of a continuous linear map {lean}`A` of a real inner
+product space, applied to a tangent vector, is the norm of the iterate of {lean}`A` applied to that
+vector. -/
 theorem ContinuousLinearMap.norm_mfderiv_iterate_apply {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (A : F →L[ℝ] F) (n : ℕ) (x : F) (v : TangentSpace 𝓘(ℝ, F) x) :
     ‖mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F) (⇑A)^[n] x v‖ = ‖(⇑A)^[n] v‖ := by

@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Length
 import TauCeti.Topology.Covering.Convex
 
+set_option doc.verso true
+
 /-!
 # Distance in Riemannian coverings
 
@@ -22,7 +24,7 @@ they also apply to disconnected manifolds.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 2 and 6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 2 and 6.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

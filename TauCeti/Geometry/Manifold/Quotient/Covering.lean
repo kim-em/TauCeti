@@ -8,32 +8,37 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient coverings by local diffeomorphisms
 
-Let a group `G` act on a manifold `M`, and let `q : M → N` be a quotient covering map for this
-action (`IsQuotientCoveringMap q G`): a quotient map whose fibres are the `G`-orbits, every point of
-`M` having a neighbourhood disjoint from its nontrivial translates. Suppose that `q` is moreover a
-`C^n` local diffeomorphism onto a manifold `N`. This is the situation of the projection of a
-manifold onto its quotient by a free properly discontinuous group of diffeomorphisms, with `N` any
-manifold structure on the quotient for which the projection is a local diffeomorphism, for
-instance a Riemannian covering `X → X / H`.
+Let a group $`G` act on a manifold $`M`, and let $`q : M \to N` be a quotient covering map for this
+action ({name}`IsQuotientCoveringMap` $`q` $`G`): a quotient map whose fibres are the $`G`-orbits,
+every point of $`M` having a neighbourhood disjoint from its nontrivial translates. Suppose that
+$`q` is moreover a $`C^n` local diffeomorphism onto a manifold $`N`. This is the situation of the
+projection of a manifold onto its quotient by a free properly discontinuous group of
+diffeomorphisms, with $`N` any manifold structure on the quotient for which the projection is a
+local diffeomorphism, for instance a Riemannian covering $`X \to X / H`.
 
-The smooth structure of `M` then determines that of the action and of the functions on `N`:
+The smooth structure of $`M` then determines that of the action and of the functions on $`N`:
 
-* each translation `x ↦ g • x` is `C^n`, since its composite with `q` is `q` itself
-  (`IsQuotientCoveringMap.contMDiffConstSMul`);
-* a `C^m` map on `M` that is constant on the `G`-orbits, `m ≤ n`, is the pullback `f' ∘ q` of a
-  `C^m` map `f'` on `N` (`IsQuotientCoveringMap.exists_contMDiff_comp_eq`).
+* each translation $`x \mapsto g \cdot x` is $`C^n`, since its composite with $`q` is $`q` itself
+  ({forward}`IsQuotientCoveringMap.contMDiffConstSMul`);
+* a $`C^m` map on $`M` that is constant on the $`G`-orbits, $`m \le n`, is the pullback
+  $`f' \circ q` of a $`C^m` map $`f'` on $`N`
+  ({forward}`IsQuotientCoveringMap.exists_contMDiff_comp_eq`).
 
-For the orbit space `M ⧸ G` with its quotient manifold structure, the descended map is
-`TauCeti.MulAction.orbitRelQuotientLift`; the statements here apply to an arbitrary target `N`
-of a quotient covering map, without identifying it with the orbit space.
+For the orbit space $`M / G` with its quotient manifold structure, the descended map is
+{name (scope := "TauCeti.Geometry.Manifold.Quotient.Descent")}`TauCeti.MulAction.orbitRelQuotientLift`;
+the statements here apply to an arbitrary target $`N` of a quotient covering map, without
+identifying it with the orbit space.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -50,9 +55,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I' : ModelWithCorners 𝕜 E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {G : Type*} [Group G] [MulAction G M] {q : M → N} {m n : ℕ∞ω}
 
-/-- **Translations are smooth.** If a quotient covering map `q : M → N` for an action of `G` is a
-`C^n` local diffeomorphism, then `G` acts on `M` by `C^n` maps: the composite of `x ↦ g • x` with
-`q` is `q` itself. -/
+/-- *Translations are smooth.* If a quotient covering map $`q : M \to N` for an action of {lean}`G`
+is a $`C^n` local diffeomorphism, then {lean}`G` acts on {lean}`M` by $`C^n` maps: the composite of
+$`x \mapsto g \cdot x` with {lean}`q` is {lean}`q` itself. -/
 theorem contMDiffConstSMul (hq : IsQuotientCoveringMap q G) (hp : IsLocalDiffeomorph I I' n q) :
     ContMDiffConstSMul I n G M where
   contMDiff_const_smul g := by
@@ -65,9 +70,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H'' : Type*}
   [TopologicalSpace H''] {J : ModelWithCorners 𝕜 F H''} {P : Type*} [TopologicalSpace P]
   [ChartedSpace H'' P]
 
-/-- **Descent of invariant maps.** If a quotient covering map `q : M → N` for an action of `G` is a
-`C^n` local diffeomorphism and `m ≤ n`, then every `C^m` map `f` on `M` that is constant on the
-`G`-orbits is the pullback `f' ∘ q` of a `C^m` map `f'` on `N`. -/
+/-- *Descent of invariant maps.* If a quotient covering map $`q : M \to N` for an action of
+{lean}`G` is a $`C^n` local diffeomorphism and $`m \le n`, then every $`C^m` map {lean}`f` on
+{lean}`M` that is constant on the {lean}`G`-orbits is the pullback $`f' \circ q` of a $`C^m` map
+$`f'` on {lean}`N`. -/
 theorem exists_contMDiff_comp_eq (hq : IsQuotientCoveringMap q G)
     (hp : IsLocalDiffeomorph I I' n q) (hm : m ≤ n) {f : M → P} (hf : ContMDiff I J m f)
     (hinv : ∀ (g : G) (x : M), f (g • x) = f x) :

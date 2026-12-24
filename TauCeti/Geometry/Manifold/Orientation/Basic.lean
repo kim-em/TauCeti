@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Orientation.Lift
 public import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of manifolds with corners
@@ -16,14 +19,15 @@ model orientation and all chart signs. It induces an actual, locally constant or
 tangent bundle. This definition includes boundary and corner points.
 Orientability records existence; every model with corners is orientable.
 
-Reindexing along an equivalence of index types (`TauCeti.Manifold.Orientation.reindex`) reindexes
-every tangent orientation, and reindexing twice is reindexing along the composite
-(`TauCeti.Manifold.Orientation.reindex_reindex`). It compares orientations indexed by
-`Fin (m + n)` and `Fin (n + m)`, such as the products of two oriented manifolds taken in either
-order.
+Reindexing along an equivalence of index types ({forward}`TauCeti.Manifold.Orientation.reindex`)
+reindexes every tangent orientation, and reindexing twice is reindexing along the composite
+({forward}`TauCeti.Manifold.Orientation.reindex_reindex`). It compares orientations indexed by
+{forward_lean}`Fin (m + n)` and {forward_lean}`Fin (n + m)`, such as the products of two oriented
+manifolds taken in either order.
 
 Orientability records existence; every model with corners is orientable, and
-`TauCeti.Manifold.Orientation.congrModel` casts manifold orientations along an equality of models.
+{forward}`TauCeti.Manifold.Orientation.congrModel` casts manifold orientations along an equality of
+models.
 -/
 
 public section
@@ -116,13 +120,13 @@ theorem finrank_tangentSpace_eq (o : Orientation I M ι) (x : M) :
     Module.finrank ℝ (TangentSpace I x) = Fintype.card ι :=
   (TauCeti.finrank_tangentSpace (I := I) x).trans o.card_eq.symm
 
-/-- The orientation index supplies the tangent-space finrank as a `Fact` instance. -/
+/-- The orientation index supplies the tangent-space finrank as a {name}`Fact` instance. -/
 theorem fact_finrank_tangentSpace {m : ℕ} (o : Orientation I M (Fin m)) (x : M) :
     Fact (Module.finrank ℝ (TangentSpace I x) = m) :=
   ⟨by simpa using o.finrank_tangentSpace_eq x⟩
 
-/-- The model space `Fin (finrank ℝ E) → ℝ` has dimension `m` when the orientation is indexed by
-`Fin m`. -/
+/-- The model space {lean}`Fin (Module.finrank ℝ E) → ℝ` has dimension {lean}`m` when the
+orientation is indexed by {lean}`Fin m`. -/
 theorem finrank_fin_fun_eq {m : ℕ} (o : Orientation I M (Fin m)) :
     Module.finrank ℝ (Fin (Module.finrank ℝ E) → ℝ) = m := by
   rw [Module.finrank_fin_fun, ← o.card_eq, Fintype.card_fin]
@@ -338,8 +342,8 @@ theorem orientationAt_model (o : _root_.Orientation ℝ E ι)
   -- The tangent space of the model uses its model-space scalar structure.
   rfl
 
-/-- Transporting the tangent orientation of the constant model orientation to `E` through
-`NormedSpace.fromTangentSpace` recovers the original orientation. -/
+/-- Transporting the tangent orientation of the constant model orientation to {lean}`E` through
+{name}`NormedSpace.fromTangentSpace` recovers the original orientation. -/
 theorem map_orientationAt_model (o : _root_.Orientation ℝ E ι)
     (hι : Fintype.card ι = Module.finrank ℝ E) (x : E) :
     _root_.Orientation.map ι (NormedSpace.fromTangentSpace x).toLinearEquiv
@@ -348,22 +352,24 @@ theorem map_orientationAt_model (o : _root_.Orientation ℝ E ι)
   -- `NormedSpace.fromTangentSpace x` is the identity of `E`, as the tangent space is `E`.
   exact congrArg (· o) (_root_.Orientation.map_refl (R := ℝ) (M := E) ι)
 
-/-- The standard orientation of `ℝ`, in which the unit vector `1` is positive. -/
+/-- The standard orientation of $`\mathbb{R}`, in which the unit vector $`1` is positive. -/
 def real : Orientation 𝓘(ℝ, ℝ) ℝ (Fin 1) :=
   model (Module.Basis.singleton (Fin 1) ℝ).orientation (by simp)
 
-/-- The standard orientation of `ℝ` is the constant model orientation of the singleton basis. -/
+/-- The standard orientation of $`\mathbb{R}` is the constant model orientation of the singleton
+basis. -/
 theorem real_eq_model :
     real = model (Module.Basis.singleton (Fin 1) ℝ).orientation (by simp) := (rfl)
 
-/-- At every point of `ℝ`, the standard orientation is the orientation of the singleton basis. -/
+/-- At every point of $`\mathbb{R}`, the standard orientation is the orientation of the singleton
+basis. -/
 @[simp]
 theorem orientationAt_real (x : ℝ) :
     orientationAt real x = (Module.Basis.singleton (Fin 1) ℝ).orientation := by
   rw [real_eq_model, orientationAt_model]
 
-/-- The basis of the tangent line of `ℝ` at `x` given by the unit vector `1` is positively
-oriented for the standard orientation. -/
+/-- The basis of the tangent line of $`\mathbb{R}` at {lean}`x` given by the unit vector $`1` is
+positively oriented for the standard orientation. -/
 theorem orientation_map_fromTangentSpace_symm_singleton (x : ℝ) :
     ((Module.Basis.singleton (Fin 1) ℝ).map
         (NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm.toLinearEquiv).orientation =

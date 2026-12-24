@@ -7,48 +7,56 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Prod
 public import TauCeti.Geometry.Manifold.Morse.Stable.Frame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal coordinates and unstable frames on a product manifold
 
-Let `X` be a pseudo-gradient adapted to `f` on a compact manifold `M`, and `Y` one adapted to `g`
-on a compact manifold `N`, so that the product field `(X, Y)` is adapted to the separated sum
-`f ∘ Prod.fst + g ∘ Prod.snd` on `M × N` (`TauCeti.IsAdaptedPseudoGradient.prod`). Let `φ` be a
-Morse chart of `f` at `x` in which `X` is linear and `ψ` one of `g` at `y` in which `Y` is linear,
-so that `(X, Y)` is linear in the product chart `φ.prod ψ` at `(x, y)`
-(`TauCeti.MorseChart.forall_coord_mfderiv_prod`).
+Let $`X` be a pseudo-gradient adapted to $`f` on a compact manifold $`M`, and $`Y` one adapted to
+$`g` on a compact manifold $`N`, so that the product field $`(X, Y)` is adapted to the separated sum
+$`f \circ \operatorname{fst} + g \circ \operatorname{snd}` on $`M \times N`
+({name}`TauCeti.IsAdaptedPseudoGradient.prod`). Let $`\varphi` be a Morse chart of $`f` at $`x` in
+which $`X` is linear and $`\psi` one of $`g` at $`y` in which $`Y` is linear, so that $`(X, Y)` is
+linear in the product chart $`\varphi \times \psi` ({name}`TauCeti.MorseChart.prod`) at $`(x, y)`
+({name}`TauCeti.MorseChart.forall_coord_mfderiv_prod`).
 
-The coordinates of negative weight of `φ.prod ψ` are those of `φ` followed by those of `ψ`
-(`TauCeti.MorseChart.prodNegativeEquiv`). This file shows that the normal coordinates of the
-stable manifold and the frame of the unstable manifold of `(x, y)`, which orient the Morse complex
-of `M × N`, are the products of those of the factors:
+The coordinates of negative weight of $`\varphi \times \psi` ({name}`TauCeti.MorseChart.prod`) are
+those of $`\varphi` followed by those of $`\psi` ({forward}`TauCeti.MorseChart.prodNegativeEquiv`).
+This file shows that the normal coordinates of the stable manifold and the frame of the unstable
+manifold of $`(x, y)`, which orient the Morse complex of $`M \times N`, are the products of those of
+the factors:
 
-* at a point `(y₁, y₂)` of `W^s(x) × W^s(y)`, the normal coordinates of `φ.prod ψ` send `(u, v)`
-  to the pair of normal coordinates of `u` and `v`
-  (`TauCeti.IsAdaptedPseudoGradient.prodNegativeEquiv_stableNormal_prod`);
-* at a point `(y₁, y₂)` of `W^u(x) × W^u(y)`, the unstable frame of `φ.prod ψ` sends the pair
-  `(a, b)` of coordinates of negative weight to the pair of frames
-  (`TauCeti.IsAdaptedPseudoGradient.unstableFrame_prod_prodNegativeEquiv_symm`).
+* at a point $`(y_1, y_2)` of $`W^s(x) \times W^s(y)`, the normal coordinates of
+  $`\varphi \times \psi` ({name}`TauCeti.MorseChart.prod`) send $`(u, v)` to the pair of normal
+  coordinates of $`u` and $`v`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.prodNegativeEquiv_stableNormal_prod`);
+* at a point $`(y_1, y_2)` of $`W^u(x) \times W^u(y)`, the unstable frame of $`\varphi \times \psi`
+  ({name}`TauCeti.MorseChart.prod`) sends the pair $`(a, b)` of coordinates of negative weight to
+  the pair of frames
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.unstableFrame_prod_prodNegativeEquiv_symm`).
 
-Both follow from the formulas of `TauCeti.Geometry.Manifold.Morse.Stable.Frame` at an admissible
-time common to the two factors, since the flow of `(X, Y)` is the product of the flows
-(`TauCeti.IsAdaptedPseudoGradient.flow_prod_apply`) and the linear flow of `φ.prod ψ` is the
-product of the linear flows. At the centre of a Morse chart, the normal coordinates invert the
-unstable frame (`TauCeti.IsAdaptedPseudoGradient.stableNormal_unstableFrame_self`): there the two
-maps are read off the chart itself.
+Both follow from the formulas of {module}`TauCeti.Geometry.Manifold.Morse.Stable.Frame` at an
+admissible time common to the two factors, since the flow of $`(X, Y)` is the product of the flows
+({name}`TauCeti.IsAdaptedPseudoGradient.flow_prod_apply`) and the linear flow of
+$`\varphi \times \psi` ({name}`TauCeti.MorseChart.prod`) is the product of the linear flows. At
+the centre of a Morse chart, the normal coordinates invert the unstable frame
+({name}`TauCeti.IsAdaptedPseudoGradient.stableNormal_unstableFrame_self`): there the two maps are
+read off the chart itself.
 
-As in `TauCeti.Geometry.Manifold.Morse.PseudoGradient.Prod`, the charts of `M × N` are read on the
-normed space `E × E'` (`TauCeti.chartedSpaceProd` and `TauCeti.isManifold_chartedSpaceProd`, local
-instances).
+As in {module}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.Prod`, the charts of $`M \times N` are
+read on the normed space $`E \times E'` ({name}`TauCeti.chartedSpaceProd` and
+{name}`TauCeti.isManifold_chartedSpaceProd`, local instances).
 
 ## Main declarations
 
-* `TauCeti.MorseChart.prodNegativeEquiv`: the coordinates of negative weight of a product of Morse
-  charts are the pairs of coordinates of negative weight of the factors.
-* `TauCeti.IsAdaptedPseudoGradient.prodNegativeEquiv_stableNormal_prod`: the normal coordinates of
-  a product.
-* `TauCeti.IsAdaptedPseudoGradient.unstableFrame_prod_prodNegativeEquiv_symm`: the unstable frame
-  of a product.
+* {forward}`TauCeti.MorseChart.prodNegativeEquiv`: the coordinates of negative weight of a product
+  of Morse charts are the pairs of coordinates of negative weight of the factors.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.prodNegativeEquiv_stableNormal_prod`: the normal
+  coordinates of a product.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.unstableFrame_prod_prodNegativeEquiv_symm`: the unstable
+  frame of a product.
 
 ## References
 
@@ -72,7 +80,7 @@ attribute [local instance low] chartedSpaceProd
 
 attribute [local instance] isManifold_chartedSpaceProd
 
-/-! ### Coordinates of negative weight of a product of Morse charts -/
+/-! # Coordinates of negative weight of a product of Morse charts -/
 
 namespace MorseChart
 
@@ -88,7 +96,7 @@ noncomputable def prodNegativeWeightEquiv :
     (Equiv.subtypeSum (p := fun k ↦ Sum.elim φ.weight ψ.weight k < 0))
 
 /-- A coordinate of negative weight of a product of Morse charts is the corresponding coordinate
-of `E` or of `E'`. -/
+of {lean}`E` or of {lean}`E'`. -/
 @[simp]
 theorem sumMap_val_prodNegativeWeightEquiv (i : {i // (φ.prod ψ).weight i < 0}) :
     Sum.map Subtype.val Subtype.val (φ.prodNegativeWeightEquiv ψ i) =
@@ -96,7 +104,7 @@ theorem sumMap_val_prodNegativeWeightEquiv (i : {i // (φ.prod ψ).weight i < 0}
   rcases h : MorseBottChart.prodIndexEquiv E E' i with j | j <;>
     simp [prodNegativeWeightEquiv, Equiv.subtypeSum, h]
 
-/-- **The coordinates of negative weight of a product of Morse charts** are the pairs of
+/-- *The coordinates of negative weight of a product of Morse charts* are the pairs of
 coordinates of negative weight of the two charts. -/
 noncomputable def prodNegativeEquiv :
     ({i // (φ.prod ψ).weight i < 0} → ℝ) ≃ₗ[ℝ]
@@ -104,7 +112,7 @@ noncomputable def prodNegativeEquiv :
   (LinearEquiv.funCongrLeft ℝ ℝ (φ.prodNegativeWeightEquiv ψ).symm).trans
     (LinearEquiv.sumArrowLequivProdArrow _ _ ℝ ℝ)
 
-/-- The coordinates of negative weight of `(a, b)` read in the product chart. -/
+/-- The coordinates of negative weight of $`(a, b)` read in the product chart. -/
 theorem prodNegativeEquiv_symm_apply (a : {j // φ.weight j < 0} → ℝ)
     (b : {j // ψ.weight j < 0} → ℝ) (i : {i // (φ.prod ψ).weight i < 0}) :
     (φ.prodNegativeEquiv ψ).symm (a, b) i = Sum.elim a b (φ.prodNegativeWeightEquiv ψ i) := by
@@ -115,7 +123,8 @@ theorem prodNegativeEquiv_symm_apply (a : {j // φ.weight j < 0} → ℝ)
   · rw [LinearEquiv.sumArrowLequivProdArrow_symm_apply_inl, Sum.elim_inl]
   · rw [LinearEquiv.sumArrowLequivProdArrow_symm_apply_inr, Sum.elim_inr]
 
-/-- The coordinates of negative weight of `v` in the product chart, split between the two charts. -/
+/-- The coordinates of negative weight of {lean}`v` in the product chart, split between the two
+charts. -/
 theorem prodNegativeEquiv_apply (v : {i // (φ.prod ψ).weight i < 0} → ℝ) :
     φ.prodNegativeEquiv ψ v =
       (fun j ↦ v ((φ.prodNegativeWeightEquiv ψ).symm (Sum.inl j)),
@@ -127,8 +136,8 @@ theorem prodNegativeEquiv_apply (v : {i // (φ.prod ψ).weight i < 0} → ℝ) :
   · rw [Sum.elim_inl, ← h, Equiv.symm_apply_apply]
   · rw [Sum.elim_inr, ← h, Equiv.symm_apply_apply]
 
-/-- The coordinates of negative weight of a vector of `E × E'` in a product of Morse charts are
-those of its two components. -/
+/-- The coordinates of negative weight of a vector of $`E \times E'` in a product of Morse charts
+are those of its two components. -/
 @[simp]
 theorem prodNegativeEquiv_negativeCoord (v : E × E') :
     φ.prodNegativeEquiv ψ ((φ.prod ψ).negativeCoord v) =
@@ -140,7 +149,7 @@ theorem prodNegativeEquiv_negativeCoord (v : E × E') :
   have h := φ.sumMap_val_prodNegativeWeightEquiv ψ i
   rcases hi : φ.prodNegativeWeightEquiv ψ i with j | j <;> rw [hi] at h <;> simp [← h]
 
-/-- The vector of a product of Morse charts with coordinates of negative weight `(a, b)` and
+/-- The vector of a product of Morse charts with coordinates of negative weight $`(a, b)` and
 vanishing coordinates of positive weight has these components in the two charts. -/
 @[simp]
 theorem prod_negativeExtend_prodNegativeEquiv_symm (a : {j // φ.weight j < 0} → ℝ)
@@ -172,7 +181,7 @@ theorem prod_coord_symm_linearFlow_coord (t : ℝ) (z : E × E') :
 
 end MorseChart
 
-/-! ### Normal coordinates and unstable frames of a product -/
+/-! # Normal coordinates and unstable frames of a product -/
 
 namespace IsAdaptedPseudoGradient
 
@@ -183,8 +192,8 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] [Finit
   {hY : IsAdaptedPseudoGradient g Y} {x : M} {y : N} {φ : MorseChart E f x}
   {ψ : MorseChart E' g y} {y₁ : M} {y₂ : N} {T : ℝ}
 
-/-- A time of linear forward flow of `y₁` in `φ` and of `y₂` in `ψ` is a time of linear forward
-flow of `(y₁, y₂)` in the product chart. -/
+/-- A time of linear forward flow of {lean}`y₁` in {lean}`φ` and of {lean}`y₂` in {lean}`ψ` is a
+time of linear forward flow of $`(y_1, y_2)` in the product chart. -/
 theorem prod_mem_linearForwardTimes (h₁ : T ∈ hX.linearForwardTimes φ y₁)
     (h₂ : T ∈ hY.linearForwardTimes ψ y₂) :
     T ∈ (hX.prod hY).linearForwardTimes (φ.prod ψ) (y₁, y₂) := by
@@ -196,8 +205,8 @@ theorem prod_mem_linearForwardTimes (h₁ : T ∈ hX.linearForwardTimes φ y₁)
       MorseChart.prod_toChart, OpenPartialHomeomorph.prod_target]
     exact ⟨((hX.mem_linearForwardTimes φ).1 h₁).2 t ht, ((hY.mem_linearForwardTimes ψ).1 h₂).2 t ht⟩
 
-/-- A time of linear backward flow of `y₁` in `φ` and of `y₂` in `ψ` is a time of linear backward
-flow of `(y₁, y₂)` in the product chart. -/
+/-- A time of linear backward flow of {lean}`y₁` in {lean}`φ` and of {lean}`y₂` in {lean}`ψ` is a
+time of linear backward flow of $`(y_1, y_2)` in the product chart. -/
 theorem prod_mem_linearBackwardTimes (h₁ : T ∈ hX.linearBackwardTimes φ y₁)
     (h₂ : T ∈ hY.linearBackwardTimes ψ y₂) :
     T ∈ (hX.prod hY).linearBackwardTimes (φ.prod ψ) (y₁, y₂) := by
@@ -210,8 +219,8 @@ theorem prod_mem_linearBackwardTimes (h₁ : T ∈ hX.linearBackwardTimes φ y�
     exact ⟨((hX.mem_linearBackwardTimes φ).1 h₁).2 t ht,
       ((hY.mem_linearBackwardTimes ψ).1 h₂).2 t ht⟩
 
-/-- The derivative of the product chart composed with the time-`T` map of the product flow acts
-componentwise. -/
+/-- The derivative of the product chart composed with the time-{lean}`T` map of the product flow
+acts componentwise. -/
 theorem mfderiv_prod_toChart_comp_flow (h₁ : hX.flow T y₁ ∈ φ.toChart.source)
     (h₂ : hY.flow T y₂ ∈ ψ.toChart.source) (w : E × E') :
     mfderiv 𝓘(ℝ, E × E') 𝓘(ℝ, E × E') ((φ.prod ψ).toChart ∘ (hX.prod hY).flow T) (y₁, y₂) w =
@@ -241,9 +250,10 @@ variable (hφ : ∀ z ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘
     fun i ↦ -(ψ.weight i * ψ.coord (ψ.toChart z) i))
 include hφ hψ
 
-/-- **The normal coordinates of a product.** At a point `(y₁, y₂)` of `W^s(x) × W^s(y)`, the
-normal coordinates of the stable manifold of `(x, y)` in the product chart send `w` to the pair of
-normal coordinates of its components, in the coordinates of negative weight of the two charts. -/
+/-- *The normal coordinates of a product.* At a point $`(y_1, y_2)` of $`W^s(x) \times W^s(y)`, the
+normal coordinates of the stable manifold of $`(x, y)` in the product chart send {lean}`w` to the
+pair of normal coordinates of its components, in the coordinates of negative weight of the two
+charts. -/
 theorem prodNegativeEquiv_stableNormal_prod (h₁ : y₁ ∈ hX.flow.stableSet x)
     (h₂ : y₂ ∈ hY.flow.stableSet y) (w : E × E') :
     φ.prodNegativeEquiv ψ ((hX.prod hY).stableNormal (φ.prod ψ) (y₁, y₂) w) =
@@ -262,9 +272,9 @@ theorem prodNegativeEquiv_stableNormal_prod (h₁ : y₁ ∈ hX.flow.stableSet x
   -- The components are vectors of the tangent spaces of `M` and `N`, which are `E` and `E'`.
   exact Prod.ext (hX.stableNormal_apply hφ hT₁ w.1).symm (hY.stableNormal_apply hψ hT₂ w.2).symm
 
-/-- **The unstable frame of a product.** At a point `(y₁, y₂)` of `W^u(x) × W^u(y)`, the unstable
-frame of `(x, y)` in the product chart sends the pair `(a, b)` of coordinates of negative weight of
-the two charts to the pair of unstable frames. -/
+/-- *The unstable frame of a product.* At a point $`(y_1, y_2)` of $`W^u(x) \times W^u(y)`, the
+unstable frame of $`(x, y)` in the product chart sends the pair $`(a, b)` of coordinates of negative
+weight of the two charts to the pair of unstable frames. -/
 theorem unstableFrame_prod_prodNegativeEquiv_symm (hf : IsMorse 𝓘(ℝ, E) f)
     (hg : IsMorse 𝓘(ℝ, E') g) (h₁ : y₁ ∈ hX.flow.unstableSet x) (h₂ : y₂ ∈ hY.flow.unstableSet y)
     (a : {j // φ.weight j < 0} → ℝ) (b : {j // ψ.weight j < 0} → ℝ) :

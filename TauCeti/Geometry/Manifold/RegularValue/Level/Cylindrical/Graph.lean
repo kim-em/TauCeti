@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.RegularValue.Level.Graph
 import TauCeti.Geometry.Manifold.SmoothEmbedding.PartialDiffeomorph
 
+set_option doc.verso true
+
 /-!
 # Embedded graphs of transverse levels in cylindrical coordinates
 
@@ -18,7 +20,7 @@ once. The resulting smooth graph parametrizes the part of the level in the open 
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

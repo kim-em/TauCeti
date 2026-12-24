@@ -14,37 +14,41 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of injective differential into regular levels
 
-Let `f : M → N` map a boundaryless manifold modelled on a finite-dimensional space `E` into
-any charted space modelled on a finite-dimensional space `F`. Suppose `g : P → M` maps a
-neighbourhood of an interior point `q₀` into the level `f⁻¹(c)`, where `P` has dimension
-`dim E - dim F`. If `f` is regular and `C¹` at `g q₀`, and `g` is `C¹` at `q₀` with injective
-differential there, then every point of the level sufficiently close to `g q₀` belongs to
-`g '' S`, for any prescribed neighbourhood `S` of `q₀`.
+Let $`f : M \to N` map a boundaryless manifold modelled on a finite-dimensional space $`E` into any
+charted space modelled on a finite-dimensional space $`F`. Suppose $`g : P \to M` maps a
+neighbourhood of an interior point $`q_0` into the level $`f^{-1}(c)`, where $`P` has dimension
+$`\dim E - \dim F`. If $`f` is regular and $`C^1` at $`g q_0`, and $`g` is $`C^1` at $`q_0` with
+injective differential there, then every point of the level sufficiently close to $`g q_0` belongs
+to $`g '' S`, for any prescribed neighbourhood $`S` of $`q_0`.
 
-Locally the level is a manifold of dimension `dim E - dim F`, and the inverse function theorem
-makes the induced map into that level a local diffeomorphism at `q₀`. No regularity or `C¹`
+Locally the level is a manifold of dimension $`\dim E - \dim F`, and the inverse function theorem
+makes the induced map into that level a local diffeomorphism at $`q_0`. No regularity or $`C^1`
 hypotheses are needed away from the chosen points.
 
-For a curve `δ` in a level of dimension one near a parameter `s₀`, injectivity of the differential
-amounts to nonzero velocity at `s₀`. For instance, if a function on a surface is regular and `C¹`
-at `δ s₀`, and the curve is `C¹` with nonzero velocity there and lies in its zero set near `s₀`,
-then every zero sufficiently close to `δ s₀` lies on the prescribed curve segment.
+For a curve $`\delta` in a level of dimension one near a parameter $`s_0`, injectivity of the
+differential amounts to nonzero velocity at $`s_0`. For instance, if a function on a surface is
+regular and $`C^1` at $`\delta s_0`, and the curve is $`C^1` with nonzero velocity there and lies in
+its zero set near $`s_0`, then every zero sufficiently close to $`\delta s_0` lies on the prescribed
+curve segment.
 
 ## Main results
 
-* `TauCeti.IsRegularPoint.eventually_mem_image`: a map with injective differential covers a
-  level of a map into any charted target locally under regularity and `C¹` hypotheses only at
+* {forward}`TauCeti.IsRegularPoint.eventually_mem_image`: a map with injective differential covers a
+  level of a map into any charted target locally under regularity and $`C^1` hypotheses only at
   the chosen points.
-* `TauCeti.IsRegularPoint.eventually_mem_image_of_curveVelocity_ne_zero`: the corresponding
+* {forward}`TauCeti.IsRegularPoint.eventually_mem_image_of_curveVelocity_ne_zero`: the corresponding
   pointwise result for a curve in a level of dimension one.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Corollary 5.14 (regular level sets) and Theorem 4.5 (the inverse function
   theorem for manifolds).
 -/
@@ -147,10 +151,11 @@ section ChartedTarget
 variable {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners 𝕜 F H''}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H'' N] {f : M → N} {c : N}
 
-/-- A map `g` into a level near an interior point `q₀`, with injective differential and source
-dimension `dim E - dim F`, covers that level near `g q₀`. The target of the defining map may be any
-charted space modelled on `F`. Regularity of `f` and `C¹` regularity of both maps are required
-only at the chosen points; the image can be restricted to any source neighbourhood `S`. -/
+/-- A map {lean}`g` into a level near an interior point {lean}`q₀`, with injective differential and
+source dimension $`\dim E - \dim F`, covers that level near {lean}`g q₀`. The target of the defining
+map may be any charted space modelled on {lean}`F`. Regularity of {lean}`f` and $`C^1` regularity of
+both maps are required only at the chosen points; the image can be restricted to any source
+neighbourhood {lean}`S`. -/
 theorem IsRegularPoint.eventually_mem_image
     {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [FiniteDimensional 𝕜 G]
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 G H'}
@@ -170,10 +175,10 @@ theorem IsRegularPoint.eventually_mem_image
     (hgc.mono fun q hq ↦ congrArg (extChartAt K (f (g q₀))) hq) hinj hq₀
   exact hmem.mono fun x hx hxc ↦ hx (congrArg (extChartAt K (f (g q₀))) hxc)
 
-/-- A curve with nonzero velocity in a level of dimension one covers that level locally.
-The defining function need only be regular and `C¹` at `δ s₀`, the curve need only be `C¹`
-at `s₀`, and its values need lie in the level only near `s₀`. Coverage holds using parameters
-in any prescribed neighbourhood `S` of `s₀`. -/
+/-- A curve with nonzero velocity in a level of dimension one covers that level locally. The
+defining function need only be regular and $`C^1` at {lean}`δ s₀`, the curve need only be $`C^1` at
+{lean}`s₀`, and its values need lie in the level only near {lean}`s₀`. Coverage holds using
+parameters in any prescribed neighbourhood {lean}`S` of {lean}`s₀`. -/
 theorem IsRegularPoint.eventually_mem_image_of_curveVelocity_ne_zero
     {δ : 𝕜 → M} {s₀ : 𝕜} (hreg : IsRegularPoint I K f (δ s₀))
     (hf : ContMDiffAt I K 1 f (δ s₀))

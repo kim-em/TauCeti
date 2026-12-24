@@ -14,104 +14,113 @@ import TauCeti.Topology.ContinuousOn.Extension
 import TauCeti.Topology.MetricSpace.Pseudo.Prod
 import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.LineEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The line bundle `𝒪(Σ mᵢ Cᵢ)` of the cores of framed tubes
+# The line bundle $`\mathcal{O}(\Sigma m_i C_i)` of the cores of framed tubes
 
-Let `τ i : S i × ℂ → B` be finitely many framed tubes around maps `f i : S i → B`
-(`TauCeti.IsFramedTube`), with pairwise disjoint images, and let `m i` be natural numbers. The
-cores `Cᵢ = f i (S i)` carry the weighted cycle `D = Σ mᵢ Cᵢ`. This file constructs its complex
-line bundle `𝒪(D)` by clutching (`TauCeti.tubeDivisorCore`): the trivial line over the complement
-of the cores is glued to the trivial lines over the tubes, the transition from the chart of the
-complement to the chart of the tube `τ i` at `τ i (x, v)`, `v ≠ 0`, being multiplication by
-`v ^ mᵢ`. Here `τ i (x, v) ↦ v` is the normal coordinate of the tube, read on `B` by
-`TauCeti.tubeCoord`; the coordinate of the canonical section below in each chart is
-`TauCeti.tubeDivisorSectionCoord`.
+Let $`\tau i : S i \times \mathbb{C} \to B` be finitely many framed tubes around maps
+$`f i : S i \to B` ({name}`TauCeti.IsFramedTube`), with pairwise disjoint images, and let $`m_i` be
+natural numbers. The cores $`C_i = f_i(S_i)` carry the weighted cycle $`D = \Sigma m_i C_i`. This
+file constructs its complex line bundle $`\mathcal{O}(D)` by clutching
+({forward}`TauCeti.tubeDivisorCore`): the trivial line over the complement of the cores is glued to
+the trivial lines over the tubes, the transition from the chart of the complement to the chart of
+the tube $`\tau i` at $`\tau i (x, v)`, $`v \ne 0`, being multiplication by $`v^m_i`. Here
+$`\tau i (x, v) \mapsto v` is the normal coordinate of the tube, read on $`B` by
+{name}`TauCeti.tubeCoord`; the coordinate of the canonical section below in each chart is
+{forward}`TauCeti.tubeDivisorSectionCoord`.
 
-The line `𝒪(D)` has a **canonical section** `1_D` (`TauCeti.tubeDivisorSection`), which is `1` in
-the chart of the complement and `v ^ mᵢ` in the chart of the tube `τ i`
-(`TauCeti.localTriv_tubeDivisorSection`). It is continuous
-(`TauCeti.continuous_tubeDivisorSection`) and vanishes exactly on the cores of positive
-multiplicity (`TauCeti.tubeDivisorSection_eq_zero_iff`), to order `mᵢ` along `Cᵢ`.
+The line $`\mathcal{O}(D)` has a *canonical section* $`1_D` ({forward}`TauCeti.tubeDivisorSection`),
+which is $`1` in the chart of the complement and $`v^m_i` in the chart of the tube $`\tau i`
+({forward}`TauCeti.localTriv_tubeDivisorSection`). It is continuous
+({forward}`TauCeti.continuous_tubeDivisorSection`) and vanishes exactly on the cores of positive
+multiplicity ({forward}`TauCeti.tubeDivisorSection_eq_zero_iff`), to order $`m_i` along $`C_i`.
 
-**The first Chern class.** When the `S i` are compact and `B` is Hausdorff, the first Chern class of
-`𝒪(D)` is the weighted sum of the Thom classes of the tubes, the classes `cᵢ^* θ` pulled back by
-their Pontryagin–Thom collapses `cᵢ : B → ℂ⁺`:
+*The first Chern class.* When the $`S_i` are compact and $`B` is Hausdorff, the first Chern class of
+$`\mathcal{O}(D)` is the weighted sum of the Thom classes of the tubes, the classes $`c_i^* \theta`
+pulled back by their Pontryagin–Thom collapses $`c_i : B \to \mathbb{C}^+`:
 
-`c₁(𝒪(D)) = Σ mᵢ • cᵢ^* θ`
+$`c_1(\mathcal{O}(D)) = \Sigma m_i \cdot c_i^* \theta`
 
-(`TauCeti.lineFirstChernClass_tubeDivisorCore`), natural under maps `g : B' → B` pulling the tubes
-back to tubes: `g^* c₁(𝒪(D)) = c₁(𝒪(D'))` for the cycle `D'` of the pulled-back cores
-(`TauCeti.singularCohomologyMap_lineFirstChernClass_tubeDivisorCore`), and, capped with a
-fundamental class `[B]`, it is the cycle `D` itself: `[B] ⌢ c₁(𝒪(D)) = Σ mᵢ • (f i)_*[S i]` for
-fundamental classes `[S i]` of the cores, oriented by the convention "core followed by the complex
-fibre of the tube"
-(`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_tubeDivisorCore_eq_sum_nsmul`).
+({forward}`TauCeti.lineFirstChernClass_tubeDivisorCore`), natural under maps $`g : B' \to B` pulling
+the tubes back to tubes: $`g^* c_1(\mathcal{O}(D)) = c_1(\mathcal{O}(D'))` for the cycle $`D'` of
+the pulled-back cores
+({forward}`TauCeti.singularCohomologyMap_lineFirstChernClass_tubeDivisorCore`), and, capped with a
+fundamental class $`[B]`, it is the cycle $`D` itself:
+$`[B] \frown c_1(\mathcal{O}(D)) = \Sigma m_i \cdot (f_i)_*[S_i]` for fundamental classes $`[S_i]`
+of the cores, oriented by the convention "core followed by the complex fibre of the tube"
+({forward}`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_tubeDivisorCore_eq_sum_nsmul`).
 The formula and its cap form follow from the corresponding formulas for the Euler class of a plane
 bundle with a section
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`), applied to the
-canonical section, whose fibre coordinate in the chart of a tube is exactly `v ^ mᵢ`.
+({name}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`), applied to
+the canonical section, whose fibre coordinate in the chart of a tube is exactly $`v^m_i`.
 
-For an arbitrary complex line bundle `E` the same formula holds as soon as `E` has a section that
-vanishes, near each core, like `u (g ^ mᵢ)` in a complex-linear trivialization, with `u` vanishing
-nowhere and `g` vanishing exactly on the core and close to the normal coordinate of the tube
-(`TauCeti.lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse`), and so does its cap form
-`[B] ⌢ c₁(E) = Σ mᵢ • (f i)_*[S i]`
-(`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul`). Hence such an
-`E` has the
-first Chern class of `𝒪(D)`, torsion included
-(`TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore`): the line bundle of a
-section is determined in integral cohomology by the zero cycle of the section. This is the form in
+For an arbitrary complex line bundle $`E` the same formula holds as soon as $`E` has a section that
+vanishes, near each core, like $`u (g^m_i)` in a complex-linear trivialization, with $`u` vanishing
+nowhere and $`g` vanishing exactly on the core and close to the normal coordinate of the tube
+({forward}`TauCeti.lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse`), and so does its cap
+form $`[B] \frown c_1(E) = \Sigma m_i \cdot (f_i)_*[S_i]`
+({forward}`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul`). Hence
+such an $`E` has the first Chern class of $`\mathcal{O}(D)`, torsion included
+({forward}`TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore`): the line bundle of
+a section is determined in integral cohomology by the zero cycle of the section. This is the form in
 which the line of a limit of sections, such as the framing sections of large-parameter
 Seiberg–Witten solutions, is compared with the line of its limiting cycle.
 
-**The line bundle itself.** When there are finitely many cores, the same hypotheses identify `E`
-with `𝒪(D)` as a topological line bundle, not only in cohomology
-(`TauCeti.exists_continuousLinearEquiv_tubeDivisorCore`): for every neighbourhood `N` of the cores
-there is a family of continuous complex-linear isomorphisms `𝒪(D)_b ≃ E_b`, continuous on total
-spaces in both directions, carrying `1_D` to `s` off `N`. Near the core of `τ i`, in the chart of
-the tube, `s / 1_D` reads `u (g / v) ^ mᵢ` at `τ i (x, v)`, and `g / v` need not extend continuously
-to the core; but it lies in the disc `‖z - 1‖ < 1`, and so does its interpolation
-`r (g / v) + (1 - r)` with a ramp `r` of `‖v‖` (`TauCeti.ramp`) equal to `0` near the core and to
-`1` off `N`. The isomorphism is glued from the frames of `E` with these coordinates
-(`TauCeti.VectorBundle.continuous_totalSpaceMk_of_eventually_apply_eq`). No classification of line
-bundles by their first Chern class is used.
+*The line bundle itself.* When there are finitely many cores, the same hypotheses identify $`E` with
+$`\mathcal{O}(D)` as a topological line bundle, not only in cohomology
+({forward}`TauCeti.exists_continuousLinearEquiv_tubeDivisorCore`): for every neighbourhood $`N` of
+the cores there is a family of continuous complex-linear isomorphisms
+$`\mathcal{O}(D)_b \simeq E_b`, continuous on total spaces in both directions, carrying $`1_D` to
+$`s` off $`N`. Near the core of $`\tau i`, in the chart of the tube, $`s / 1_D` reads
+$`u (g / v)^m_i` at $`\tau i (x, v)`, and $`g / v` need not extend continuously to the core; but it
+lies in the disc $`\|z - 1\| < 1`, and so does its interpolation $`r(g / v) + (1 - r)` with a ramp
+$`r` of $`\|v\|` ({name}`TauCeti.ramp`) equal to $`0` near the core and to $`1` off $`N`. The
+isomorphism is glued from the frames of $`E` with these coordinates
+({name}`TauCeti.VectorBundle.continuous_totalSpaceMk_of_eventually_apply_eq`). No classification of
+line bundles by their first Chern class is used.
 
 ## Main definitions
 
-* `TauCeti.tubeDivisorSectionCoord`: the coordinate of the canonical section in each chart.
-* `TauCeti.tubeDivisorCore`: the coordinate core of the line bundle `𝒪(Σ mᵢ Cᵢ)`.
-* `TauCeti.tubeDivisorSection`: its canonical section `1_D`.
+* {forward}`TauCeti.tubeDivisorSectionCoord`: the coordinate of the canonical section in each chart.
+* {forward}`TauCeti.tubeDivisorCore`: the coordinate core of the line bundle
+  $`\mathcal{O}(\Sigma m_i C_i)`.
+* {forward}`TauCeti.tubeDivisorSection`: its canonical section $`1_D`.
 
 ## Main results
 
-* `TauCeti.localTriv_tubeDivisorSection`: the canonical section reads `1` in the chart of the
-  complement of the cores and `v ^ mᵢ` in the chart of the tube `τ i`.
-* `TauCeti.continuous_tubeDivisorSection`, `TauCeti.tubeDivisorSection_eq_zero_iff`: the canonical
-  section is continuous and vanishes exactly on the cores of positive multiplicity.
-* `TauCeti.lineFirstChernClass_tubeDivisorCore`: `c₁(𝒪(D)) = Σ mᵢ • cᵢ^* θ`.
-* `TauCeti.singularCohomologyMap_lineFirstChernClass_tubeDivisorCore`: `g^* c₁(𝒪(D)) = c₁(𝒪(D'))`
-  for a map `g` pulling the tubes back to tubes.
-* `TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul`: for a complex
-  line `E` with a section vanishing to order `mᵢ` along the cores,
-  `[B] ⌢ c₁(E) = Σ mᵢ • (f i)_*[S i]`.
-* `TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_tubeDivisorCore_eq_sum_nsmul`:
-  `[B] ⌢ c₁(𝒪(D)) = Σ mᵢ • (f i)_*[S i]`.
-* `TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore`: a complex line with a
-  section vanishing to order `mᵢ` along the cores has the first Chern class of `𝒪(D)`.
-* `TauCeti.exists_continuousLinearEquiv_tubeDivisorCore`: a complex line with a section vanishing
-  to order `mᵢ` along finitely many cores is isomorphic to `𝒪(D)`, by an isomorphism carrying
-  `1_D` to the section off any given neighbourhood of the cores.
+* {forward}`TauCeti.localTriv_tubeDivisorSection`: the canonical section reads $`1` in the chart of
+  the complement of the cores and $`v^m_i` in the chart of the tube $`\tau i`.
+* {forward}`TauCeti.continuous_tubeDivisorSection`,
+  {forward}`TauCeti.tubeDivisorSection_eq_zero_iff`: the canonical section is continuous and
+  vanishes exactly on the cores of positive multiplicity.
+* {forward}`TauCeti.lineFirstChernClass_tubeDivisorCore`:
+  $`c_1(\mathcal{O}(D)) = \Sigma m_i \cdot c_i^* \theta`.
+* {forward}`TauCeti.singularCohomologyMap_lineFirstChernClass_tubeDivisorCore`:
+  $`g^* c_1(\mathcal{O}(D)) = c_1(\mathcal{O}(D'))` for a map $`g` pulling the tubes back to tubes.
+* {forward}`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul`: for a
+  complex line $`E` with a section vanishing to order $`m_i` along the cores,
+  $`[B] \frown c_1(E) = \Sigma m_i \cdot (f_i)_*[S_i]`.
+* {forward}`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_tubeDivisorCore_eq_sum_nsmul`:
+  $`[B] \frown c_1(\mathcal{O}(D)) = \Sigma m_i \cdot (f_i)_*[S_i]`.
+* {forward}`TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore`: a complex line with
+  a section vanishing to order $`m_i` along the cores has the first Chern class of
+  $`\mathcal{O}(D)`.
+* {forward}`TauCeti.exists_continuousLinearEquiv_tubeDivisorCore`: a complex line with a section
+  vanishing to order $`m_i` along finitely many cores is isomorphic to $`\mathcal{O}(D)`, by an
+  isomorphism carrying $`1_D` to the section off any given neighbourhood of the cores.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1,
   Section 1 (the line bundle of a divisor and its canonical section).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §6 and §12 (the Thom class of a tube and the Poincaré dual of a zero set).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
-  J. Amer. Math. Soc. 9 (1996), 845–918, Section 5 (the line bundle `E ≃ 𝒪(Σ mᵢ Cᵢ)` of the
-  limiting cycle).
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_, J. Amer.
+  Math. Soc. 9 (1996), 845–918, Section 5 (the line bundle $`E \simeq \mathcal{O}(\Sigma m_i C_i)`
+  of the limiting cycle).
 -/
 
 public section
@@ -123,22 +132,23 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-! ### The coordinate core of `𝒪(Σ mᵢ Cᵢ)` -/
+/-! ### The coordinate core of $`\mathcal{O}(\Sigma m_i C_i)` -/
 
 section Core
 
 variable {B : Type*} {ι : Type*} {S : ι → Type*} {f : ∀ i, S i → B} {τ : ∀ i, S i × ℂ → B}
 
 variable (f τ) in
-/-- The base sets of the charts of `𝒪(Σ mᵢ Cᵢ)`: the complement of the cores for `none`, the tube
-`τ i` for `some i`. -/
+/-- The base sets of the charts of $`\mathcal{O}(\Sigma m_i C_i)`: the complement of the cores for
+{name}`none`, the tube $`\tau i` for {forward_lean}`some i`. -/
 private def tubeDivisorBaseSet : Option ι → Set B
   | none => (⋃ i, range (f i))ᶜ
   | some i => range (τ i)
 
 variable (τ) in
-/-- The coordinate of the canonical section of `𝒪(Σ mᵢ Cᵢ)` in each chart: `1` in the chart of the
-complement of the cores, `v ^ mᵢ` at `τ i (x, v)` in the chart of the tube `τ i`. -/
+/-- The coordinate of the canonical section of $`\mathcal{O}(\Sigma m_i C_i)` in each chart: $`1` in
+the chart of the complement of the cores, $`v^m_i` at $`\tau i (x, v)` in the chart of the tube
+$`\tau i`. -/
 def tubeDivisorSectionCoord (m : ι → ℕ) : Option ι → B → ℂ
   | none, _ => 1
   | some i, b => tubeCoord (τ i) b ^ m i
@@ -152,8 +162,8 @@ theorem tubeDivisorSectionCoord_some (m : ι → ℕ) (i : ι) (b : B) :
     tubeDivisorSectionCoord τ m (some i) b = tubeCoord (τ i) b ^ m i :=
   (rfl)
 
-/-- The index of the chart of `𝒪(Σ mᵢ Cᵢ)` at a point: the tube containing it, or the complement of
-the cores off the tubes. -/
+/-- The index of the chart of $`\mathcal{O}(\Sigma m_i C_i)` at a point: the tube containing it, or
+the complement of the cores off the tubes. -/
 private def tubeDivisorIndexAt (τ : ∀ i, S i × ℂ → B) (b : B) : Option ι := by
   classical exact if hb : ∃ i, b ∈ range (τ i) then some hb.choose else none
 
@@ -187,8 +197,9 @@ private theorem continuousOn_tubeDivisorSectionCoord (h : ∀ i, IsFramedTube (f
 
 open Classical in
 variable (τ) in
-/-- The transition factor of `𝒪(Σ mᵢ Cᵢ)` from the chart `j` to the chart `k`: the ratio of the
-coordinates of the canonical section, and `1` from a chart to itself. -/
+/-- The transition factor of $`\mathcal{O}(\Sigma m_i C_i)` from the chart {lean}`j` to the chart
+{lean}`k`: the ratio of the coordinates of the canonical section, and $`1` from a chart to itself.
+-/
 private def tubeDivisorRatio (m : ι → ℕ) (j k : Option ι) (b : B) : ℂ :=
   if j = k then 1 else tubeDivisorSectionCoord τ m k b / tubeDivisorSectionCoord τ m j b
 
@@ -213,13 +224,14 @@ private theorem mem_tubeDivisorBaseSet_indexAt (h : ∀ i, IsFramedTube (f i) (�
     exact hb ⟨i, (h i).apply_zero x ▸ mem_range_self _⟩
 
 open Classical in
-/-- **The coordinate core of the line bundle `𝒪(Σ mᵢ Cᵢ)`** of the cores `Cᵢ = f i (S i)` of
-framed tubes `τ i : S i × ℂ → B` with pairwise disjoint images, weighted by `m i`. It has one chart
-over the complement of the cores (index `none`) and one over each tube (index `some i`), and the
-transition from the chart of the complement to the chart of the tube `τ i` at `τ i (x, v)`, `v ≠ 0`,
-is multiplication by `v ^ mᵢ`. The union of the cores is assumed closed, which holds when there
-are finitely many compact cores in a Hausdorff space, by `isClosed_iUnion_of_finite` and
-`TauCeti.IsFramedTube.isClosed_range`. -/
+/-- *The coordinate core of the line bundle $`\mathcal{O}(\Sigma m_i C_i)`* of the cores
+$`C_i = f_i(S_i)` of framed tubes $`\tau i : S i \times \mathbb{C} \to B` with pairwise disjoint
+images, weighted by $`m_i`. It has one chart over the complement of the cores (index {name}`none`)
+and one over each tube (index {forward_lean}`some i`), and the transition from the chart of the
+complement to the chart of the tube $`\tau i` at $`\tau i (x, v)`, $`v \ne 0`, is multiplication by
+$`v^m_i`. The union of the cores is assumed closed, which holds when there are finitely many compact
+cores in a Hausdorff space, by {name}`isClosed_iUnion_of_finite` and
+{name}`TauCeti.IsFramedTube.isClosed_range`. -/
 def tubeDivisorCore (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise (Disjoint on fun i ↦ range (τ i))) (hZ : IsClosed (⋃ i, range (f i)))
     (m : ι → ℕ) : VectorBundleCore ℂ B ℂ (Option ι) where
@@ -264,26 +276,29 @@ def tubeDivisorCore (h : ∀ i, IsFramedTube (f i) (τ i))
 variable (h : ∀ i, IsFramedTube (f i) (τ i)) (hd : Pairwise (Disjoint on fun i ↦ range (τ i)))
   (hZ : IsClosed (⋃ i, range (f i))) (m : ι → ℕ)
 
-/-- The chart of `𝒪(Σ mᵢ Cᵢ)` indexed by `none` lives over the complement of the cores. -/
+/-- The chart of $`\mathcal{O}(\Sigma m_i C_i)` indexed by {name}`none` lives over the complement of
+the cores. -/
 @[simp]
 theorem tubeDivisorCore_localTriv_baseSet_none :
     ((tubeDivisorCore h hd hZ m).localTriv none).baseSet = (⋃ i, range (f i))ᶜ :=
   (rfl)
 
-/-- The chart of `𝒪(Σ mᵢ Cᵢ)` indexed by `some i` lives over the tube `τ i`. -/
+/-- The chart of $`\mathcal{O}(\Sigma m_i C_i)` indexed by {lean}`some i` lives over the tube
+{lean}`τ i`. -/
 @[simp]
 theorem tubeDivisorCore_localTriv_baseSet_some (i : ι) :
     ((tubeDivisorCore h hd hZ m).localTriv (some i)).baseSet = range (τ i) :=
   (rfl)
 
-/-- The transition from the chart `j` to the chart `k` of `𝒪(Σ mᵢ Cᵢ)` is multiplication by
-`tubeDivisorRatio τ m j k`. -/
+/-- The transition from the chart {lean}`j` to the chart {lean}`k` of $`\mathcal{O}(\Sigma m_i C_i)`
+is multiplication by {lean}`tubeDivisorRatio τ m j k`. -/
 @[simp]
 private theorem tubeDivisorCore_coordChange (j k : Option ι) (b : B) (v : ℂ) :
     (tubeDivisorCore h hd hZ m).coordChange j k b v = tubeDivisorRatio τ m j k b * v := by
   simp [tubeDivisorCore]
 
-/-- The chart of `𝒪(Σ mᵢ Cᵢ)` at a point of the tube `τ i` is the chart of that tube. -/
+/-- The chart of $`\mathcal{O}(\Sigma m_i C_i)` at a point of the tube {lean}`τ i` is the chart of
+that tube. -/
 theorem tubeDivisorCore_indexAt_of_mem {i : ι} {b : B} (hb : b ∈ range (τ i)) :
     (tubeDivisorCore h hd hZ m).indexAt b = some i := by
   have hex : ∃ i, b ∈ range (τ i) := ⟨i, hb⟩
@@ -291,15 +306,16 @@ theorem tubeDivisorCore_indexAt_of_mem {i : ι} {b : B} (hb : b ∈ range (τ i)
   by_contra hne
   exact (hd hne).ne_of_mem hex.choose_spec hb rfl
 
-/-- The chart of `𝒪(Σ mᵢ Cᵢ)` at a point off the tubes is the chart of the complement of the
-cores. -/
+/-- The chart of $`\mathcal{O}(\Sigma m_i C_i)` at a point off the tubes is the chart of the
+complement of the cores. -/
 theorem tubeDivisorCore_indexAt_of_notMem {b : B} (hb : ∀ i, b ∉ range (τ i)) :
     (tubeDivisorCore h hd hZ m).indexAt b = none := by
   simp only [tubeDivisorCore, tubeDivisorIndexAt, dite_eq_right (not_exists.2 hb)]
 
-/-- **The transition functions of `𝒪(Σ mᵢ Cᵢ)` carry the coordinates of the canonical section to
-each other**: on the overlap of the charts `j` and `k`, the transition from `j` to `k` sends the
-coordinate of the canonical section in the chart `j` to its coordinate in the chart `k`. -/
+/-- *The transition functions of $`\mathcal{O}(\Sigma m_i C_i)` carry the coordinates of the
+canonical section to each other*: on the overlap of the charts {lean}`j` and {lean}`k`, the
+transition from {lean}`j` to {lean}`k` sends the coordinate of the canonical section in the chart
+{lean}`j` to its coordinate in the chart {lean}`k`. -/
 theorem tubeDivisorCore_coordChange_sectionCoord {j k : Option ι} {b : B}
     (hj : b ∈ (tubeDivisorCore h hd hZ m).baseSet j)
     (hk : b ∈ (tubeDivisorCore h hd hZ m).baseSet k) :
@@ -308,15 +324,15 @@ theorem tubeDivisorCore_coordChange_sectionCoord {j k : Option ι} {b : B}
   rw [tubeDivisorCore_coordChange]
   exact tubeDivisorRatio_mul_sectionCoord h hd m hj hk
 
-/-- The transition functions of `𝒪(Σ mᵢ Cᵢ)` are complex multiplications. -/
+/-- The transition functions of $`\mathcal{O}(\Sigma m_i C_i)` are complex multiplications. -/
 theorem tubeDivisorCore_coordChange_apply (j k : Option ι) (b : B) (v : ℂ) :
     (tubeDivisorCore h hd hZ m).coordChange j k b v =
       (tubeDivisorCore h hd hZ m).coordChange j k b 1 * v := by
   simp only [tubeDivisorCore_coordChange, mul_one]
 
-/-- **The clutching function of `𝒪(Σ mᵢ Cᵢ)`.** At a point `τ i (x, v)` of the tube `τ i` off its
-core, `v ≠ 0`, the transition from the chart of the complement of the cores to the chart of the tube
-is multiplication by `v ^ mᵢ`. -/
+/-- *The clutching function of $`\mathcal{O}(\Sigma m_i C_i)`.* At a point {lean}`τ i (x, v)` of the
+tube {lean}`τ i` off its core, $`v \ne 0`, the transition from the chart of the complement of the
+cores to the chart of the tube is multiplication by $`v^m_i`. -/
 theorem tubeDivisorCore_coordChange_none_some (i : ι) (x : S i) {v : ℂ} (hv : v ≠ 0) (w : ℂ) :
     (tubeDivisorCore h hd hZ m).coordChange none (some i) (τ i (x, v)) w = v ^ m i * w := by
   have hb : τ i (x, v) ∈ (⋃ j, range (f j))ᶜ :=
@@ -331,9 +347,9 @@ theorem tubeDivisorCore_coordChange_none_some (i : ι) (x : S i) {v : ℂ} (hv :
 
 /-! ### The canonical section -/
 
-/-- **The canonical section `1_D` of `𝒪(Σ mᵢ Cᵢ)`**: `1` in the chart of the complement of the
-cores and `v ^ mᵢ` at `τ i (x, v)` in the chart of the tube `τ i`
-(`TauCeti.localTriv_tubeDivisorSection`). -/
+/-- *The canonical section $`1_D` of $`\mathcal{O}(\Sigma m_i C_i)`*: $`1` in the chart of the
+complement of the cores and $`v^m_i` at $`\tau i (x, v)` in the chart of the tube $`\tau i`
+({forward}`TauCeti.localTriv_tubeDivisorSection`). -/
 def tubeDivisorSection (b : B) : (tubeDivisorCore h hd hZ m).Fiber b :=
   tubeDivisorSectionCoord τ m ((tubeDivisorCore h hd hZ m).indexAt b) b
 
@@ -343,9 +359,10 @@ theorem tubeDivisorSection_def (b : B) :
       tubeDivisorSectionCoord τ m ((tubeDivisorCore h hd hZ m).indexAt b) b :=
   (rfl)
 
-/-- **The canonical section in a chart.** In every chart `j` of `𝒪(Σ mᵢ Cᵢ)` the fibre coordinate of
-the canonical section is `tubeDivisorSectionCoord τ m j`: `1` in the chart of the complement of the
-cores, `v ^ mᵢ` at `τ i (x, v)` in the chart of the tube `τ i`. -/
+/-- *The canonical section in a chart.* In every chart {lean}`j` of $`\mathcal{O}(\Sigma m_i C_i)`
+the fibre coordinate of the canonical section is {lean}`tubeDivisorSectionCoord τ m j`: $`1` in the
+chart of the complement of the cores, $`v^m_i` at $`\tau i (x, v)` in the chart of the tube
+$`\tau i`. -/
 theorem localTriv_tubeDivisorSection {j : Option ι} {b : B}
     (hb : b ∈ (tubeDivisorCore h hd hZ m).baseSet j) :
     ((tubeDivisorCore h hd hZ m).localTriv j
@@ -355,14 +372,15 @@ theorem localTriv_tubeDivisorSection {j : Option ι} {b : B}
   exact tubeDivisorCore_coordChange_sectionCoord h hd hZ m
     ((tubeDivisorCore h hd hZ m).mem_baseSet_at b) hb
 
-/-- In the chart of the tube `τ i`, the canonical section reads `v ^ mᵢ` at `τ i (x, v)`. -/
+/-- In the chart of the tube {lean}`τ i`, the canonical section reads $`v^m_i` at
+{lean}`τ i (x, v)`. -/
 theorem localTriv_some_tubeDivisorSection (i : ι) (x : S i) (v : ℂ) :
     ((tubeDivisorCore h hd hZ m).localTriv (some i)
       (TotalSpace.mk' ℂ (τ i (x, v)) (tubeDivisorSection h hd hZ m (τ i (x, v))))).2 = v ^ m i := by
   rw [localTriv_tubeDivisorSection h hd hZ m (mem_range_self _), tubeDivisorSectionCoord_some,
     tubeCoord_apply (h i).isOpenEmbedding.injective]
 
-/-- The canonical section of `𝒪(Σ mᵢ Cᵢ)` is continuous. -/
+/-- The canonical section of $`\mathcal{O}(\Sigma m_i C_i)` is continuous. -/
 theorem continuous_tubeDivisorSection :
     Continuous fun b ↦ TotalSpace.mk' ℂ b (tubeDivisorSection h hd hZ m b) := by
   refine continuous_iff_continuousAt.2 fun b ↦
@@ -374,14 +392,14 @@ theorem continuous_tubeDivisorSection :
   filter_upwards [hU] with y hy
   exact (localTriv_tubeDivisorSection h hd hZ m hy).symm
 
-/-- The canonical section of `𝒪(Σ mᵢ Cᵢ)` vanishes nowhere off the cores. -/
+/-- The canonical section of $`\mathcal{O}(\Sigma m_i C_i)` vanishes nowhere off the cores. -/
 theorem tubeDivisorSection_ne_zero {b : B} (hb : b ∉ ⋃ i, range (f i)) :
     tubeDivisorSection h hd hZ m b ≠ 0 := by
   rw [tubeDivisorSection_def]
   exact tubeDivisorSectionCoord_ne_zero h m ((tubeDivisorCore h hd hZ m).mem_baseSet_at b) hb
 
-/-- **The zeros of the canonical section.** The canonical section of `𝒪(Σ mᵢ Cᵢ)` vanishes exactly
-on the cores `Cᵢ` with `mᵢ ≠ 0`. -/
+/-- *The zeros of the canonical section.* The canonical section of $`\mathcal{O}(\Sigma m_i C_i)`
+vanishes exactly on the cores $`C_i` with $`m_i \ne 0`. -/
 theorem tubeDivisorSection_eq_zero_iff {b : B} :
     tubeDivisorSection h hd hZ m b = 0 ↔ ∃ i, m i ≠ 0 ∧ b ∈ range (f i) := by
   -- The fibre of the core is the model fibre `ℂ` by definition, and the canonical section is its
@@ -399,7 +417,7 @@ theorem tubeDivisorSection_eq_zero_iff {b : B} :
   · rw [tubeDivisorCore_indexAt_of_notMem h hd hZ m (not_exists.1 hb), tubeDivisorSectionCoord_none]
     exact iff_of_false one_ne_zero fun ⟨j, _, hbj⟩ ↦ hb ⟨j, (h j).range_subset_range hbj⟩
 
-/-- The normal coordinate of the tube `τ i`, as a continuous function on the tube. -/
+/-- The normal coordinate of the tube {lean}`τ i`, as a continuous function on the tube. -/
 private def tubeCoordOnRange (i : ι) : C(range (τ i), ℂ) :=
   ⟨fun b ↦ tubeCoord (τ i) b, (continuousOn_tubeCoord (h i).isOpenEmbedding).domRestrict⟩
 
@@ -407,13 +425,14 @@ private theorem tubeCoordOnRange_apply (i : ι) (b : range (τ i)) :
     tubeCoordOnRange h i b = tubeCoord (τ i) b :=
   (rfl)
 
-/-- Off the core, the normal coordinate of the tube `τ i` does not vanish. -/
+/-- Off the core, the normal coordinate of the tube {lean}`τ i` does not vanish. -/
 private theorem tubeCoordOnRange_ne_zero (i : ι)
     (b : range (τ i)) (hb : b ∉ (Subtype.val ⁻¹' range (f i) : Set (range (τ i)))) :
     tubeCoordOnRange h i b ≠ 0 :=
   fun h0 ↦ hb (((h i).tubeCoord_eq_zero_iff b.property).1 h0)
 
-/-- The canonical section reads `1 * qᵐ` in the chart of the tube, `q` its normal coordinate. -/
+/-- The canonical section reads $`1 \cdot q^m` in the chart of the tube, $`q` its normal coordinate.
+-/
 private theorem localTriv_tubeDivisorSection_eq_one_mul (i : ι) (b : range (τ i)) :
     ((tubeDivisorCore h hd hZ m).localTriv (some i)
       (TotalSpace.mk' ℂ b.val (tubeDivisorSection h hd hZ m b.val))).2 =
@@ -438,7 +457,8 @@ variable {B : Type} [TopologicalSpace B] [T2Space B] {ι : Type*} [Fintype ι] {
   [∀ i, TopologicalSpace (S i)] [∀ i, CompactSpace (S i)] {f : ∀ i, S i → B}
   {τ : ∀ i, S i × ℂ → B}
 
-/-- The fibres of `𝒪(Σ mᵢ Cᵢ)` are real vector spaces, through the model fibre `ℂ`. -/
+/-- The fibres of $`\mathcal{O}(\Sigma m_i C_i)` are real vector spaces, through the model fibre
+$`\mathbb{C}`. -/
 instance (priority := 50) tubeDivisorCore.moduleRealFiber {B : Type*} [TopologicalSpace B]
     {ι : Type*} {S : ι → Type*} [∀ i, TopologicalSpace (S i)] {f : ∀ i, S i → B}
     {τ : ∀ i, S i × ℂ → B} (h : ∀ i, IsFramedTube (f i) (τ i))
@@ -453,15 +473,16 @@ instance (priority := 50) tubeDivisorCore.isScalarTowerRealFiber {B : Type*}
     (m : ι → ℕ) (b : B) : IsScalarTower ℝ ℂ ((tubeDivisorCore h hd hZ m).Fiber b) :=
   (tubeDivisorCore h hd hZ m).scalarTowerFiberRestrictScalars ℝ b
 
-/-- **The first Chern class of a complex line with a section vanishing along cores of tubes.** Let
-`E` be a complex line bundle with model fibre `ℂ` and `s` a continuous section of `E`, nonzero off
-the pairwise disjoint compact cores of framed tubes `τ i`. Suppose that each core has an open
-neighbourhood `W i` meeting the union of the cores only in it, with a complex-linear
-trivialization `e i` over `W i` in which the fibre coordinate of `s` is `u i * g i ^ m i`, for
-`u i` vanishing nowhere and `g i` vanishing only on the core and close to the normal coordinate of
-`τ i`. Then `c₁(E) = ∑ i, m i • cᵢ^* θ`, where `cᵢ` is the Pontryagin–Thom collapse of `τ i` and
-`θ` a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the
-complex orientation. -/
+/-- *The first Chern class of a complex line with a section vanishing along cores of tubes.* Let
+{lean}`E` be a complex line bundle with model fibre $`\mathbb{C}` and {lean}`s` a continuous section
+of {lean}`E`, nonzero off the pairwise disjoint compact cores of framed tubes $`\tau i`. Suppose
+that each core has an open neighbourhood $`W_i` meeting the union of the cores only in it, with a
+complex-linear trivialization $`e_i` over $`W_i` in which the fibre coordinate of {lean}`s` is
+$`u_i \cdot g_i^{m_i}`, for $`u_i` vanishing nowhere and $`g_i` vanishing only on the core and close
+to the normal coordinate of $`\tau i`. Then $`c_1(E) = \sum_i m_i \cdot c_i^* \theta`, where $`c_i`
+is the Pontryagin–Thom collapse of $`\tau i` and {lean}`θ` a class of
+$`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. -/
 theorem lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse {E : B → Type}
     [TopologicalSpace (TotalSpace ℂ E)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
     [∀ b, Module ℂ (E b)] [∀ b, IsScalarTower ℝ ℂ (E b)] [∀ b, TopologicalSpace (E b)]
@@ -493,18 +514,20 @@ theorem lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse {E : B → Type}
       (hWe i hb)) u g hu hg m hsug hgτ θ hθ
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
-/-- **The first Chern class of a complex line is Poincaré dual to the zero cycle of a section.**
-Under the hypotheses of `TauCeti.lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse`, capping
-a fundamental class `[B] ∈ H_n(B; ℤ)` with `c₁(E)` gives the image of the zero cycle of the
-section, each core weighted by its order of vanishing: there are fundamental classes
-`[S i] ∈ H_d(S i; ℤ)`, `2 + d = n`, with
+/-- *The first Chern class of a complex line is Poincaré dual to the zero cycle of a section.* Under
+the hypotheses of {name}`TauCeti.lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse`, capping a
+fundamental class $`[B] \in H_n(B; \mathbb{Z})` with $`c_1(E)` gives the image of the zero cycle of
+the section, each core weighted by its order of vanishing: there are fundamental classes
+$`[S_i] \in H_d(S_i; \mathbb{Z})`, $`2 + d = n`, with
 
-`[B] ⌢ c₁(E) = ∑ i, m i • (f i)_*[S i]`.
+$`[B] \frown c_1(E) = \sum_i m_i \cdot (f_i)_*[S_i]`.
 
-The fundamental classes of the cores are those that `[B]` induces by the convention "core followed
-by fibre", the fibre `ℂ` of each tube carrying its complex orientation: at every point `x` of
-`S i`, the local class of `[B]` at `f i x` is the image under the tube of the local class of
-`[S i]` at `x` times the complex local orientation `TauCeti.complexUnitLocalOrientation`. -/
+The fundamental classes of the cores are those that $`[B]` induces by the convention "core followed
+by fibre", the fibre $`\mathbb{C}` of each tube carrying its complex orientation: at every point
+$`x` of $`S_i`, the local class of $`[B]` at $`f_i(x)` is the image under the tube of the local
+class of $`[S_i]` at $`x` times the complex local orientation
+{name}`TauCeti.complexUnitLocalOrientation`.
+-/
 theorem exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul {E : B → Type}
     [TopologicalSpace (TotalSpace ℂ E)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
     [∀ b, Module ℂ (E b)] [∀ b, IsScalarTower ℝ ℂ (E b)] [∀ b, TopologicalSpace (E b)]
@@ -547,10 +570,11 @@ theorem exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul {
 variable (h : ∀ i, IsFramedTube (f i) (τ i)) (hd : Pairwise (Disjoint on fun i ↦ range (τ i)))
   (hZ : IsClosed (⋃ i, range (f i))) (m : ι → ℕ)
 
-/-- **The first Chern class of `𝒪(Σ mᵢ Cᵢ)`** is the weighted sum of the Thom classes of the
-tubes: `c₁(𝒪(D)) = ∑ i, m i • cᵢ^* θ`, where `cᵢ : B → ℂ⁺` is the Pontryagin–Thom collapse of the
-tube `τ i` and `θ` a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)`
-selected by the complex orientation. -/
+/-- *The first Chern class of $`\mathcal{O}(\Sigma m_i C_i)`* is the weighted sum of the Thom
+classes of the tubes: $`c_1(\mathcal{O}(D)) = \sum_i m_i \cdot c_i^* \theta`, where
+$`c_i : B \to \mathbb{C}^+` is the Pontryagin–Thom collapse of the tube $`\tau i` and {lean}`θ` a
+class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. -/
 theorem lineFirstChernClass_tubeDivisorCore
     (θ : (onePointThomPair ℂ).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
@@ -571,10 +595,12 @@ theorem lineFirstChernClass_tubeDivisorCore
     θ hθ
 
 omit [Fintype ι] in
-/-- **Naturality of the divisor line.** Let `g : B' → B` carry the framed tubes `τ' i` of `B'` to
-the framed tubes `τ i` of `B` fibre by fibre, `g (τ' i (x, v)) = τ i (φ i x, v)`, and pull the
-image of each `τ i` back into that of `τ' i`. Then `g` pulls the class of the line `𝒪(Σ mᵢ Cᵢ)` of
-the cores of the `τ i` back to the class of the line `𝒪(Σ mᵢ C'ᵢ)` of the cores of the `τ' i`. -/
+/-- *Naturality of the divisor line.* Let $`g : B' \to B` carry the framed tubes $`\tau' i` of
+{lean}`B'` to the framed tubes $`\tau i` of {lean}`B` fibre by fibre,
+{lean}`∀ i x v, g (τ' i (x, v)) = τ i (φ i x, v)`, and pull the image of each $`\tau i` back into
+that of $`\tau' i`. Then {lean}`g` pulls the class of the line $`\mathcal{O}(\Sigma m_i C_i)` of the
+cores of the $`\tau i` back to the class of the line $`\mathcal{O}(\Sigma m_i C'_i)` of the cores of
+the $`\tau' i`. -/
 theorem singularCohomologyMap_lineFirstChernClass_tubeDivisorCore [Finite ι] {B' : Type}
     [TopologicalSpace B'] [T2Space B'] {S' : ι → Type} [∀ i, TopologicalSpace (S' i)]
     [∀ i, CompactSpace (S' i)] {f' : ∀ i, S' i → B'} {τ' : ∀ i, S' i × ℂ → B'}
@@ -602,16 +628,19 @@ theorem singularCohomologyMap_lineFirstChernClass_tubeDivisorCore [Finite ι] {B
     hc]
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
-/-- **`𝒪(Σ mᵢ Cᵢ)` is Poincaré dual to the cycle `Σ mᵢ Cᵢ`.** Capping a fundamental class
-`[B] ∈ H_n(B; ℤ)` with `c₁(𝒪(D))` gives the image of the weighted cycle of the cores: there are
-fundamental classes `[S i] ∈ H_d(S i; ℤ)`, `2 + d = n`, with
+/-- *$`\mathcal{O}(\Sigma m_i C_i)` is Poincaré dual to the cycle $`\Sigma m_i C_i`.* Capping a
+fundamental class $`[B] \in H_n(B; \mathbb{Z})` with $`c_1(\mathcal{O}(D))` gives the image of the
+weighted cycle of the cores: there are fundamental classes $`[S_i] \in H_d(S_i; \mathbb{Z})`,
+$`2 + d = n`, with
 
-`[B] ⌢ c₁(𝒪(D)) = ∑ i, m i • (f i)_*[S i]`.
+$`[B] \frown c_1(\mathcal{O}(D)) = \sum_i m_i \cdot (f_i)_*[S_i]`.
 
-The fundamental classes of the cores are those that `[B]` induces by the convention "core followed
-by fibre", the fibre `ℂ` of each tube carrying its complex orientation: at every point `x` of
-`S i`, the local class of `[B]` at `f i x` is the image under the tube of the local class of
-`[S i]` at `x` times the complex local orientation `TauCeti.complexUnitLocalOrientation`. -/
+The fundamental classes of the cores are those that $`[B]` induces by the convention "core followed
+by fibre", the fibre $`\mathbb{C}` of each tube carrying its complex orientation: at every point
+$`x` of $`S_i`, the local class of $`[B]` at $`f_i(x)` is the image under the tube of the local
+class of $`[S_i]` at $`x` times the complex local orientation
+{name}`TauCeti.complexUnitLocalOrientation`.
+-/
 theorem exists_isFundamentalClass_singularCap_lineFirstChernClass_tubeDivisorCore_eq_sum_nsmul
     {d n : ℕ} (hn : 2 + d = n) {z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
       (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of B)} (hz : IsFundamentalClass z) :
@@ -641,14 +670,15 @@ theorem exists_isFundamentalClass_singularCap_lineFirstChernClass_tubeDivisorCor
     hn hz
 
 omit [Fintype ι] in
-/-- **A complex line with a section vanishing to order `mᵢ` along the cores has the first Chern
-class of `𝒪(Σ mᵢ Cᵢ)`.** Let `E` be a complex line bundle with model fibre `ℂ` and `s` a continuous
-section of `E`, nonzero off the cores of the framed tubes `τ i`, which have pairwise disjoint
-images.
-Suppose that each core has an open neighbourhood `W i` meeting the union of the cores only in it,
-with a complex-linear trivialization `e i` over `W i` in which the fibre coordinate of `s` is
-`u i * g i ^ m i`, for `u i` vanishing nowhere and `g i` vanishing only on the core and close to
-the normal coordinate of `τ i`. Then `c₁(E) = c₁(𝒪(Σ mᵢ Cᵢ))` in `H²(B; ℤ)`, torsion included. -/
+/-- *A complex line with a section vanishing to order $`m_i` along the cores has the first Chern
+class of $`\mathcal{O}(\Sigma m_i C_i)`.* Let {lean}`E` be a complex line bundle with model fibre
+$`\mathbb{C}` and {lean}`s` a continuous section of {lean}`E`, nonzero off the cores of the framed
+tubes $`\tau i`, which have pairwise disjoint images. Suppose that each core has an open
+neighbourhood $`W_i` meeting the union of the cores only in it, with a complex-linear trivialization
+$`e_i` over $`W_i` in which the fibre coordinate of {lean}`s` is $`u_i \cdot g_i^{m_i}`, for $`u_i`
+vanishing nowhere and $`g_i` vanishing only on the core and close to the normal coordinate of
+$`\tau i`. Then $`c_1(E) = c_1(\mathcal{O}(\Sigma m_i C_i))` in $`H^2(B; \mathbb{Z})`, torsion
+included. -/
 theorem lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore [Finite ι] {E : B → Type}
     [TopologicalSpace (TotalSpace ℂ E)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
     [∀ b, Module ℂ (E b)] [∀ b, IsScalarTower ℝ ℂ (E b)] [∀ b, TopologicalSpace (E b)]
@@ -676,8 +706,9 @@ end ChernClass
 
 section Interp
 
-/-- The interpolation `r (a / v) + (1 - r)`, with `r = ramp (δ / 4) (δ / 4) ‖v‖`, from `1` for
-`‖v‖ ≤ δ / 4` to the ratio `a / v` for `‖v‖ ≥ δ / 2`. -/
+/-- The interpolation $`r(a / v) + (1 - r)`, with
+$`r = \operatorname{ramp}(\delta / 4, \delta / 4, \|v\|)`, from $`1` for $`\|v\| \le \delta / 4` to
+the ratio $`a / v` for $`\|v\| \ge \delta / 2`. -/
 private def tubeInterp (δ : ℝ) (a v : ℂ) : ℂ :=
   ramp (δ / 4) (δ / 4) ‖v‖ * (a / v) + (1 - ramp (δ / 4) (δ / 4) ‖v‖)
 
@@ -691,7 +722,8 @@ private theorem tubeInterp_of_ge {δ : ℝ} (hδ : 0 < δ) (a : ℂ) {v : ℂ} (
   rw [tubeInterp, ramp_eq_one (by positivity : 0 < δ / 4) (by linarith : δ / 4 + δ / 4 ≤ ‖v‖)]
   simp
 
-/-- The interpolation vanishes nowhere where `a` is closer to `v` than `v` is to `0`. -/
+/-- The interpolation vanishes nowhere where {lean}`a` is closer to {lean}`v` than {lean}`v` is to
+$`0`. -/
 private theorem tubeInterp_ne_zero {δ : ℝ} (hδ : 0 < δ) {a v : ℂ}
     (hav : v ≠ 0 → ‖a - v‖ < ‖v‖) : tubeInterp δ a v ≠ 0 := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -710,7 +742,8 @@ private theorem tubeInterp_ne_zero {δ : ℝ} (hδ : 0 < δ) {a v : ℂ}
   intro h0
   simp [h0] at hlt
 
-/-- The interpolation is continuous: near `‖v‖ ≤ δ / 4` it is constant, elsewhere `v ≠ 0`. -/
+/-- The interpolation is continuous: near $`\|v\| \le \delta / 4` it is constant, elsewhere
+$`v \ne 0`. -/
 private theorem continuousAt_tubeInterp {X : Type*} [TopologicalSpace X] {δ : ℝ} (hδ : 0 < δ)
     {a w : X → ℂ} {x₀ : X} (ha : ContinuousAt a x₀) (hw : ContinuousAt w x₀) :
     ContinuousAt (fun x ↦ tubeInterp δ (a x) (w x)) x₀ := by
@@ -736,9 +769,10 @@ variable {B : Type*} [TopologicalSpace B] {S : Type*} [TopologicalSpace S] {f : 
   {δ : ℝ}
 
 variable (τ e u g m δ) in
-/-- The local frame of `E` along the tube `τ` with coordinate `u (r (g / v) + (1 - r)) ^ m` in the
-trivialization `e` at `τ (x, v)`, where `r = ramp (δ / 4) (δ / 4) ‖v‖`: off `‖v‖ < δ / 2` it is
-`s / vᵐ` for the section `s = u gᵐ`, and near the core it reads `u`. -/
+/-- The local frame of {lean}`E` along the tube {lean}`τ` with coordinate
+$`u (r (g / v) + (1 - r))^m` in the trivialization {lean}`e` at $`\tau (x, v)`, where
+$`r = \operatorname{ramp}(\delta / 4, \delta / 4, \|v\|)`: off $`\|v\| < \delta / 2` it is
+$`s / v^m` for the section $`s = u g^m`, and near the core it reads {lean}`u`. -/
 private def tubeFrame (b : B) : E b :=
   e.symm b (extend Subtype.val u 0 b * tubeInterp δ (extend Subtype.val g 0 b) (tubeCoord τ b) ^ m)
 
@@ -762,7 +796,7 @@ private theorem continuousAt_tubeFrame (hτ : IsFramedTube f τ) (hWe : W ⊆ e.
     (e.continuousAt_mk_symm (hWe (mem_of_mem_nhds hWn)) _) (continuousAt_id.prodMk hc)
 
 omit [∀ b, Module ℂ (E b)] in
-/-- The frame at `τ (x, v) ∈ W`, read in the chart of the tube. -/
+/-- The frame at {lean}`τ (x, v) ∈ W`, read in the chart of the tube. -/
 private theorem tubeFrame_apply (hτ : IsFramedTube f τ) {x : S} {v : ℂ} (hq : τ (x, v) ∈ W) :
     tubeFrame τ e u g m δ (τ (x, v)) =
       e.symm _ (u ⟨_, hq⟩ * tubeInterp δ (g ⟨_, hq⟩) v ^ m) := by
@@ -778,7 +812,7 @@ private theorem tubeFrame_ne_zero [e.IsLinear ℂ]
   rw [tubeFrame_apply hτ hq, e.symm_apply_ne_zero_iff ℂ (hWe hq)]
   exact mul_ne_zero (hu _) (pow_ne_zero _ (tubeInterp_ne_zero hδ hgv))
 
-/-- Off `‖v‖ < δ / 2`, `vᵐ` times the frame is the section `s = u gᵐ`. -/
+/-- Off $`\|v\| < \delta / 2`, $`v^m` times the frame is the section $`s = u g^m`. -/
 private theorem pow_smul_tubeFrame [e.IsLinear ℂ] (hτ : IsFramedTube f τ)
     (hWe : W ⊆ e.baseSet) {s : ∀ b, E b}
     (hsug : ∀ x : W, (e (TotalSpace.mk' ℂ x.val (s x.val))).2 = u x * g x ^ m) (hδ : 0 < δ)
@@ -794,16 +828,16 @@ private theorem pow_smul_tubeFrame [e.IsLinear ℂ] (hτ : IsFramedTube f τ)
 
 end Frame
 
-/-! ### The isomorphism `E ≃ 𝒪(Σ mᵢ Cᵢ)` -/
+/-! ### The isomorphism $`E \simeq \mathcal{O}(\Sigma m_i C_i)` -/
 
 section Equiv
 
 variable {B : Type*} [TopologicalSpace B] {S : Type*} [TopologicalSpace S] [CompactSpace S]
   {f : S → B} {τ : S × ℂ → B} {W N : Set B} {g : C(W, ℂ)}
 
-/-- **A uniform radius of the tube.** Within a uniform normal radius `δ` the tube `τ` lies in the
-neighbourhoods `W` and `N` of its core, and there `g` is closer to the normal coordinate `v` than
-`v` is to `0`. -/
+/-- *A uniform radius of the tube.* Within a uniform normal radius $`\delta` the tube {lean}`τ` lies
+in the neighbourhoods {lean}`W` and {lean}`N` of its core, and there {lean}`g` is closer to the
+normal coordinate $`v` than $`v` is to $`0`. -/
 private theorem exists_tubeRadius (hτ : IsFramedTube f τ) (hW : IsOpen W) (hZW : range f ⊆ W)
     (hN : N ∈ 𝓝ˢ (range f))
     (hgτ : ∀ᶠ q in 𝓝ˢ {q : S × ℂ | q.2 = 0},
@@ -829,10 +863,10 @@ variable {B : Type*} [TopologicalSpace B] {ι : Type*} {S : ι → Type*}
 omit [TopologicalSpace (TotalSpace ℂ E)] [∀ b, TopologicalSpace (E b)] [FiberBundle ℂ E]
   [VectorBundle ℂ ℂ E] in
 include h hd in
-/-- **The image of the unit of the charts of `𝒪(Σ mᵢ Cᵢ)`.** Under the hypotheses of
-`exists_continuousLinearEquiv_tubeDivisorCore_of_frame`, there is a nowhere-vanishing family
-`ψ b ∈ E b` equal to the frame `σ i` on `U i`, such that off `K` the coordinate of `1_D` in the
-chart at `b` times `ψ b` is `s b`. -/
+/-- *The image of the unit of the charts of $`\mathcal{O}(\Sigma m_i C_i)`.* Under the hypotheses of
+{forward}`TauCeti.exists_continuousLinearEquiv_tubeDivisorCore_of_frame`, there is a
+nowhere-vanishing family $`\psi b \in E b` equal to the frame $`\sigma i` on $`U_i`, such that off
+{lean}`K` the coordinate of $`1_D` in the chart at $`b` times $`\psi b` is $`s(b)`. -/
 private theorem exists_tubeDivisorCore_unit_image {K : Set B} (hs₀ : ∀ b ∉ K, s b ≠ 0)
     (hfK : ⋃ i, range (f i) ⊆ K) {U : ι → Set B} (hUτ : ∀ i, U i ⊆ range (τ i))
     (hKU : K ⊆ ⋃ i, U i) (σ : ι → ∀ b, E b) (hσ₀ : ∀ i, ∀ b ∈ U i, σ i b ≠ 0)
@@ -868,10 +902,12 @@ private theorem exists_tubeDivisorCore_unit_image {K : Set B} (hs₀ : ∀ b ∉
     · simp only [ψ, hbU, ↓reduceDIte, smul_smul, mul_inv_cancel₀ (hc₀ hb), one_smul]
 
 include h hd in
-/-- **Clutching `E` to `𝒪(Σ mᵢ Cᵢ)` by local frames.** Let `s` be a continuous section of `E`, `K` a
-closed set containing the cores off which `s` vanishes nowhere, covered by open sets `U i` inside
-the tubes, and `σ i` frames of `E` over `U i` with `s = vᵐⁱ σ i` at `τ i (x, v) ∈ U i ∖ K`. Then
-`E ≃ 𝒪(Σ mᵢ Cᵢ)` by an isomorphism carrying `1_D` to `s` off `K`. -/
+/-- *Clutching {lean}`E` to $`\mathcal{O}(\Sigma m_i C_i)` by local frames.* Let {lean}`s` be a
+continuous section of {lean}`E`, {lean}`K` a closed set containing the cores off which {lean}`s`
+vanishes nowhere, covered by open sets $`U_i` inside the tubes, and $`\sigma i` frames of {lean}`E`
+over $`U_i` with $`s = v^{mi} \sigma i` at $`\tau i (x, v) \in U i \setminus K`. Then
+$`E \simeq \mathcal{O}(\Sigma m_i C_i)` by an isomorphism carrying $`1_D` to {lean}`s` off
+{lean}`K`. -/
 private theorem exists_continuousLinearEquiv_tubeDivisorCore_of_frame
     (hs : Continuous fun b ↦ TotalSpace.mk' ℂ b (s b)) {K : Set B} (hK : IsClosed K)
     (hs₀ : ∀ b ∉ K, s b ≠ 0) (hfK : ⋃ i, range (f i) ⊆ K) {U : ι → Set B}
@@ -923,15 +959,16 @@ private theorem exists_continuousLinearEquiv_tubeDivisorCore_of_frame
 
 variable [T2Space B] [Finite ι] [∀ i, CompactSpace (S i)] in
 include h hd in
-/-- **A complex line with a section vanishing to order `mᵢ` along the cores is `𝒪(Σ mᵢ Cᵢ)`.**
-Let `E` be a complex line bundle with model fibre `ℂ` and `s` a continuous section of `E`, nonzero
-off the cores of finitely many framed tubes `τ i` with compact sources and pairwise disjoint images.
-Suppose that each core has an open neighbourhood `W i` with a complex-linear trivialization `e i`
-over it in which the fibre coordinate of `s` is `u i * g i ^ m i`, for `u i` vanishing nowhere and
-`g i` close to the normal coordinate of `τ i` near the core. Then for every neighbourhood `N` of
-the cores there are continuous complex-linear isomorphisms `Φ b : 𝒪(Σ mᵢ Cᵢ)_b ≃ E_b`,
-continuous on total spaces in both directions, carrying the canonical section `1_D` to `s` off
-`N`. -/
+/-- *A complex line with a section vanishing to order $`m_i` along the cores is
+$`\mathcal{O}(\Sigma m_i C_i)`.* Let {lean}`E` be a complex line bundle with model fibre
+$`\mathbb{C}` and {lean}`s` a continuous section of {lean}`E`, nonzero off the cores of finitely
+many framed tubes $`\tau i` with compact sources and pairwise disjoint images. Suppose that each
+core has an open neighbourhood $`W_i` with a complex-linear trivialization $`e_i` over it in which
+the fibre coordinate of {lean}`s` is $`u_i \cdot g_i^{m_i}`, for $`u_i` vanishing nowhere and $`g_i`
+close to the normal coordinate of $`\tau i` near the core. Then for every neighbourhood {lean}`N` of
+the cores there are continuous complex-linear isomorphisms
+$`\Phi b : \mathcal{O}(\Sigma m_i C_i)_b \simeq E_b`, continuous on total spaces in both directions,
+carrying the canonical section $`1_D` to {lean}`s` off {lean}`N`. -/
 theorem exists_continuousLinearEquiv_tubeDivisorCore
     (hs : Continuous fun b ↦ TotalSpace.mk' ℂ b (s b))
     (hs₀ : ∀ b ∉ ⋃ i, range (f i), s b ≠ 0) {W : ι → Set B} (hW : ∀ i, IsOpen (W i))

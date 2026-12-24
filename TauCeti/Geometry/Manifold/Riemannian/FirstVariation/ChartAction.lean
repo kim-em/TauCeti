@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 
+set_option doc.verso true
+
 /-!
 # The moving-metric action in a chart
 

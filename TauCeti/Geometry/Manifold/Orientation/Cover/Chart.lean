@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.Orientation.Cover.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations read through a chart
 
-Let `e` be a chart of the `C¹` maximal atlas of a manifold `M` modelled on a finite-dimensional
-real space `E`. Its derivative identifies each tangent space `T_y M`, for `y` in the source of
-`e`, with `E`. This file shows that a family of orientations of the tangent spaces which all read
-as one fixed orientation `O` of `E` through these derivatives is continuous as a map into the
-orientation double cover of `M`
-(`TauCeti.Manifold.OrientationCover.continuous_mk_of_map_mfderiv_eq`). Such a family is the
-orientation of `M` that the chart pulls back from `O`, restricted to a subset of the source, so it
+Let $`e` be a chart of the $`C^1` maximal atlas of a manifold $`M` modelled on a finite-dimensional
+real space $`E`. Its derivative identifies each tangent space $`T_y M`, for $`y` in the source of
+$`e`, with $`E`. This file shows that a family of orientations of the tangent spaces which all read
+as one fixed orientation $`O` of $`E` through these derivatives is continuous as a map into the
+orientation double cover of $`M`
+({forward}`TauCeti.Manifold.OrientationCover.continuous_mk_of_map_mfderiv_eq`). Such a family is the
+orientation of $`M` that the chart pulls back from $`O`, restricted to a subset of the source, so it
 is a local section of the cover.
 
-The family is the orientation of the bases obtained by pushing a fixed basis of `E` through the
+The family is the orientation of the bases obtained by pushing a fixed basis of $`E` through the
 derivative of the inverse chart, up to the deck involution. The derivative of the inverse chart is
-continuous in the tangent bundle, since the inverse chart is `C¹`, so these bases vary
+continuous in the tangent bundle, since the inverse chart is $`C^1`, so these bases vary
 continuously and their orientations form a continuous map to the cover
-(`TauCeti.VectorBundleOrientationCover.continuous_mk_basis_orientation`).
+({name}`TauCeti.VectorBundleOrientationCover.continuous_mk_basis_orientation`).
 
 This is how continuity of orientations defined by a geometric construction, such as the
 orientations of the tangent spaces along the unstable manifold of a critical point given by a
@@ -33,10 +36,10 @@ becomes constant.
 
 ## Main results
 
-* `TauCeti.Manifold.OrientationCover.continuous_mk_of_map_mfderiv_eq`: orientations read as a
-  fixed orientation through a chart form a continuous map to the orientation double cover.
-* `TauCeti.Manifold.OrientationCover.continuous_mk_of_forall_exists_map_mfderiv_eq`: the same
-  when each point has a neighbourhood with such a chart.
+* {forward}`TauCeti.Manifold.OrientationCover.continuous_mk_of_map_mfderiv_eq`: orientations read as
+  a fixed orientation through a chart form a continuous map to the orientation double cover.
+* {forward}`TauCeti.Manifold.OrientationCover.continuous_mk_of_forall_exists_map_mfderiv_eq`: the
+  same when each point has a neighbourhood with such a chart.
 -/
 
 public section
@@ -50,10 +53,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]
   {e : OpenPartialHomeomorph M E}
 
-/-- **Orientations read through a chart.** Let `e` be a chart of the `C¹` maximal atlas, `S` a
-subset of its source and `o y` an orientation of `T_y M` for each `y ∈ S`. If the derivative of
-`e` at every `y ∈ S` carries `o y` to one fixed orientation `O` of the model space, then
-`y ↦ (y, o y)` is continuous as a map from `S` to the orientation double cover. -/
+/-- *Orientations read through a chart.* Let {lean}`e` be a chart of the $`C^1` maximal atlas,
+{lean}`S` a subset of its source and $`o(y)` an orientation of $`T_y M` for each $`y \in S`. If the
+derivative of {lean}`e` at every $`y \in S` carries $`o(y)` to one fixed orientation {lean}`O` of
+the model space, then $`y \mapsto (y, o y)` is continuous as a map from {lean}`S` to the orientation
+double cover. -/
 theorem continuous_mk_of_map_mfderiv_eq (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)
     {S : Set M} (hS : S ⊆ e.source) (O : _root_.Orientation ℝ E (Fin (finrank ℝ E)))
     (o : ∀ y : S, _root_.Orientation ℝ (TangentSpace 𝓘(ℝ, E) (y : M)) (Fin (finrank ℝ E)))
@@ -91,11 +95,11 @@ theorem continuous_mk_of_map_mfderiv_eq (he : e ∈ IsManifold.maximalAtlas 𝓘
     rw [hvo, ho', hO]
     exact congrArg (fun o ↦ (⟨y, o⟩ : OrientationCover 𝓘(ℝ, E) M)) (Orientation.map_neg _ _).symm
 
-/-- **Orientations read locally through charts.** Let `o y` be an orientation of `T_y M` for each
-`y ∈ S`. If every point of `S` has a neighbourhood `U` and a chart `e` of the `C¹` maximal atlas,
-defined on `S ∩ U`, whose derivative carries `o y` to one fixed orientation of the model space for
-all `y ∈ S ∩ U`, then `y ↦ (y, o y)` is continuous as a map from `S` to the orientation double
-cover. -/
+/-- *Orientations read locally through charts.* Let $`o(y)` be an orientation of $`T_y M` for each
+$`y \in S`. If every point of {lean}`S` has a neighbourhood $`U` and a chart $`e` of the $`C^1`
+maximal atlas, defined on $`S \cap U`, whose derivative carries $`o(y)` to one fixed orientation of
+the model space for all $`y \in S \cap U`, then $`y \mapsto (y, o y)` is continuous as a map from
+{lean}`S` to the orientation double cover. -/
 theorem continuous_mk_of_forall_exists_map_mfderiv_eq {S : Set M}
     (o : ∀ y : S, _root_.Orientation ℝ (TangentSpace 𝓘(ℝ, E) (y : M)) (Fin (finrank ℝ E)))
     (ho : ∀ y₀ : S, ∃ U ∈ 𝓝 (y₀ : M), ∃ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M,

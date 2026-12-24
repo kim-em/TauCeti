@@ -9,54 +9,62 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Basic
 public import TauCeti.Geometry.Manifold.Morse.Stable.LevelPath
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
 import TauCeti.Geometry.Manifold.Morse.Stable.Transversality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sliding along the trajectories into a Latour cell
 
-Let `f` be a Morse function on a compact boundaryless manifold, with an adapted pseudo-gradient,
-and record broken half-trajectories on the levels of a family `c` that avoids the critical values.
-Every critical point `x` carries the **trivial half-trajectory** `(x, (x)ᵢ)`, which stays at `x`,
-as a point of its Latour cell `Ū(x)` (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`, in
-`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Basic`).
+Let $`f` be a Morse function on a compact boundaryless manifold, with an adapted pseudo-gradient,
+and record broken half-trajectories on the levels of a family $`c` that avoids the critical values.
+Every critical point $`x` carries the *trivial half-trajectory* $`(x, (x)_i)`, which stays at $`x`,
+as a point of its Latour cell $`\bar{U}(x)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`, in
+{module}`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Basic`).
 
-A broken trajectory `ρ` from `x` to `r` **stopped at a level `τ`**
-(`TauCeti.IsAdaptedPseudoGradient.morseStopRecord`) is the broken half-trajectory that runs along
-`ρ` down to its point on the level `τ` (`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`) and
-stops there; its records are the points of `ρ` on the levels `max τ (c i)`. Stopped at the level
-of `r`, it is `ρ` followed by the trivial half-trajectory at `r`.
+A broken trajectory $`\rho` from $`x` to $`r` *stopped at a level $`\tau`*
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseStopRecord`) is the broken half-trajectory that runs
+along $`\rho` down to its point on the level $`\tau`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`) and stops there; its records are the
+points of $`\rho` on the levels $`\max(\tau, c(i))`. Stopped at the level of $`r`, it is $`\rho`
+followed by the trivial half-trajectory at $`r`.
 
-For a second critical point `z`, putting a broken trajectory `w` from `x` to `z` in front of the
-trivial half-trajectory at `z` is the composition map `κ (w, (z, (z)ᵢ))` of the Latour cells
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`), a map `L(x, z) → Ū(x)` into the boundary
-of `Ū(x)`. When no trajectory from `x` to `z` breaks, this map is homotopic to the constant map at
-the trivial half-trajectory at `x` (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellSlide`): at
-time `t` the half-trajectory is `w` stopped at the level `f x - t (f x - f z)`. At `t = 0` the
-half-trajectory stays at `x`; at `t = 1` it is all of `w`, followed by `z`. The stopped records
-depend continuously on the trajectory and the level together
-(`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseStopRecord`), so this is a homotopy.
+For a second critical point $`z`, putting a broken trajectory $`w` from $`x` to $`z` in front of the
+trivial half-trajectory at $`z` is the composition map $`\kappa (w, (z, (z)_i))` of the Latour cells
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`), a map $`L(x, z) \to \bar{U}(x)` into
+the boundary of $`\bar{U}(x)`. When no trajectory from $`x` to $`z` breaks, this map is homotopic to
+the constant map at the trivial half-trajectory at $`x`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellSlide`): at time $`t` the half-trajectory
+is $`w` stopped at the level $`f(x) - t(f(x) - f(z))`. At $`t = 0` the half-trajectory stays at
+$`x`; at $`t = 1` it is all of $`w`, followed by $`z`. The stopped records depend continuously on
+the trajectory and the level together
+({forward}`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseStopRecord`), so this is a homotopy.
 
-This is the deformation that contracts the face `L(x, z) × {(z, (z)ᵢ)}` of the Latour cell of `x`
-to a point. It is what the cell chain systems of the Latour cells need when the face is the only
-one: the cell sum of `x` is then the push-forward of a cycle of `L(x, z)` along the composition
-map, which the homotopy makes a boundary.
+This is the deformation that contracts the face $`L(x, z) \times \{(z, (z)_i)\}` of the Latour cell
+of $`x` to a point. It is what the cell chain systems of the Latour cells need when the face is the
+only one: the cell sum of $`x` is then the push-forward of a cycle of $`L(x, z)` along the
+composition map, which the homotopy makes a boundary.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseStopRecord`: a broken trajectory stopped at a level, as a record of a broken
-  half-trajectory.
-* `morseLatourCellSlide`: the homotopy from the constant map at the trivial half-trajectory at `x`
-  to `w ↦ κ (w, (z, (z)ᵢ))`, sliding along the trajectories from `x` to `z`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseStopRecord)}`morseStopRecord`: a broken
+  trajectory stopped at a level, as a record of a broken half-trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourCellSlide)}`morseLatourCellSlide`:
+  the homotopy from the constant map at the trivial half-trajectory at $`x` to
+  $`w \mapsto \kappa (w, (z, (z)_i))`, sliding along the trajectories from $`x` to $`z`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.continuousOn_morseStopRecord`: the stopped records depend
-  continuously on the broken trajectory and the level together.
-* `TauCeti.IsAdaptedPseudoGradient.coe_morseLatourCellComp_morseLatourCellBase`: a trajectory
-  followed by the trivial half-trajectory at its end is the trajectory stopped at its end.
-* `TauCeti.IsAdaptedPseudoGradient.coe_morseLatourCellSlide_apply`: the half-trajectory of the
-  slide at time `t`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseStopRecord`: the stopped records
+  depend continuously on the broken trajectory and the level together.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.coe_morseLatourCellComp_morseLatourCellBase`: a
+  trajectory followed by the trivial half-trajectory at its end is the trajectory stopped at its
+  end.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.coe_morseLatourCellSlide_apply`: the half-trajectory of
+  the slide at time $`t`.
 
 ## References
 
@@ -64,7 +72,7 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient`:
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (the Latour cells and
   the fibration theorem).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
 -/
 
 public section
@@ -92,10 +100,10 @@ section Stop
 variable {c : ι → ℝ}
 
 variable (c) in
-/-- The broken half-trajectory that runs along the broken trajectory from `x` to `r` recorded by
-`ρ` down to the level `τ` and stops there, as a record on the levels of `c` below `f x`: its end is
-the point of `ρ` on the level `τ`, and its point on the level `c i` is the point of `ρ` on the level
-`max τ (c i)`. -/
+/-- The broken half-trajectory that runs along the broken trajectory from {lean}`x` to {lean}`r`
+recorded by {lean}`ρ` down to the level {lean}`τ` and stops there, as a record on the levels of
+{lean}`c` below {lean}`f x`: its end is the point of {lean}`ρ` on the level {lean}`τ`, and its point
+on the level $`c(i)` is the point of {lean}`ρ` on the level $`\max(\tau, c(i))`. -/
 def morseStopRecord (x r : M) (ρ : c ⁻¹' Ioo (f r) (f x) → M) (τ : ℝ) :
     M × (c ⁻¹' Iio (f x) → M) :=
   (hX.morseLevelPoint x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ρ τ,
@@ -107,8 +115,8 @@ theorem morseStopRecord_fst (x r : M) (ρ : c ⁻¹' Ioo (f r) (f x) → M) (τ 
       hX.morseLevelPoint x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ρ τ :=
   (rfl)
 
-/-- The point of a stopped record on the level `c i` is the point of the broken trajectory on the
-level `max τ (c i)`. -/
+/-- The point of a stopped record on the level {lean}`c i` is the point of the broken trajectory on
+the level {lean}`max τ (c i)`. -/
 theorem morseStopRecord_snd_apply (x r : M) (ρ : c ⁻¹' Ioo (f r) (f x) → M) (τ : ℝ)
     (i : c ⁻¹' Iio (f x)) :
     (hX.morseStopRecord c x r ρ τ).2 i =
@@ -146,12 +154,13 @@ theorem morseStopRecord_snd_of_lt {τ : ℝ} (j : c ⁻¹' Ioo (f r) (f x)) (hτ
     (subset_closure_range_domRestrict_preimage isOpen_Ioo hdense) hρ j
 
 include hρ in
-/-- Stopped at the level of `r` or below, a stopped record ends at `r`. -/
+/-- Stopped at the level of {lean}`r` or below, a stopped record ends at {lean}`r`. -/
 theorem morseStopRecord_fst_of_le_apply {τ : ℝ} (hτ : τ ≤ f r) :
     (hX.morseStopRecord c x r ρ τ).1 = r :=
   hX.morseLevelPoint_of_le_apply hρ hτ
 
-/-- At or above the level of `x`, a stopped record is the trivial half-trajectory at `x`. -/
+/-- At or above the level of {lean}`x`, a stopped record is the trivial half-trajectory at
+{lean}`x`. -/
 theorem morseStopRecord_of_apply_le {τ : ℝ} (hτ : f x ≤ τ) :
     hX.morseStopRecord c x r ρ τ = ((x : M), fun _ ↦ (x : M)) :=
   Prod.ext (hX.morseLevelPoint_of_apply_le hτ)
@@ -168,7 +177,8 @@ variable {c : ι → ℝ} (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i �
   (hdense : Ioo (f z) (f x) ⊆ closure (range c))
   (hxz : hX.morseBrokenTrajectorySpaceBoundary c x z = ∅)
 
-/-- The level `a - t (a - b)` of the slide at time `t`, from `a` at `t = 0` to `b` at `t = 1`. -/
+/-- The level $`a - t(a - b)` of the slide at time {lean}`t`, from {lean}`a` at $`t = 0` to
+{lean}`b` at $`t = 1`. -/
 private def slideLevel (a b : ℝ) (t : I) : ℝ :=
   a - t * (a - b)
 
@@ -180,9 +190,9 @@ private theorem slideLevel_mem_Icc {a b : ℝ} (hba : b < a) (t : I) :
   constructor <;> simp only [slideLevel] <;> nlinarith
 
 include hf hdense in
-/-- **Following a trajectory into `z` and staying at `z` is stopping it at `z`.** The composite of
-a broken trajectory `w` from `x` to `z` with the trivial half-trajectory at `z` is `w` stopped at
-the level of `z`. -/
+/-- *Following a trajectory into {lean}`z` and staying at {lean}`z` is stopping it at {lean}`z`.*
+The composite of a broken trajectory {lean}`w` from {lean}`x` to {lean}`z` with the trivial
+half-trajectory at {lean}`z` is {lean}`w` stopped at the level of {lean}`z`. -/
 theorem coe_morseLatourCellComp_morseLatourCellBase (w : hX.morseBrokenTrajectorySpace c x z) :
     (hX.morseLatourCellComp hc x z (w, hX.morseLatourCellBase c z) : M × (c ⁻¹' Iio (f x) → M)) =
       hX.morseStopRecord c x z w (f z) := by
@@ -197,7 +207,7 @@ theorem coe_morseLatourCellComp_morseLatourCellBase (w : hX.morseBrokenTrajector
     exact (hX.morseStopRecord_snd_of_lt hf hdense hw ⟨i, hi, i.property⟩ hi).symm
 
 include hc hf hdense hxz in
-/-- The half-trajectory of the slide lies in the Latour cell of `x`. -/
+/-- The half-trajectory of the slide lies in the Latour cell of {lean}`x`. -/
 private theorem morseStopRecord_slideLevel_mem (q : I × hX.morseBrokenTrajectorySpace c x z) :
     hX.morseStopRecord c x z q.2.val (slideLevel (f x) (f z) q.1) ∈ hX.morseLatourCell c x := by
   obtain ⟨t, w⟩ := q
@@ -242,12 +252,14 @@ private theorem morseStopRecord_slideLevel_mem (q : I × hX.morseBrokenTrajector
   · rw [morseStopRecord_snd_apply, hX.apply_morseLevelPoint hw (hb i),
       hX.apply_morseLevelPoint hw ha]
 
-/-- **Sliding along the trajectories from `x` to `z`.** Let no level of `c` be a critical value,
-let the levels be dense between `f z` and `f x`, and let no trajectory from `x` to `z` break. Then
-the map `w ↦ κ (w, (z, (z)ᵢ))`, putting a trajectory from `x` to `z` in front of the trivial
-half-trajectory at `z`, is homotopic in the Latour cell of `x` to the constant map at the trivial
-half-trajectory at `x`. At time `t` the half-trajectory runs along `w` down to the level
-`f x - t (f x - f z)` (`TauCeti.IsAdaptedPseudoGradient.coe_morseLatourCellSlide_apply`). -/
+/-- *Sliding along the trajectories from {lean}`x` to {lean}`z`.* Let no level of {lean}`c` be a
+critical value, let the levels be dense between {lean}`f z` and {lean}`f x`, and let no trajectory
+from {lean}`x` to {lean}`z` break. Then the map $`w \mapsto \kappa (w, (z, (z)_i))`, putting a
+trajectory from {lean}`x` to {lean}`z` in front of the trivial half-trajectory at {lean}`z`, is
+homotopic in the Latour cell of {lean}`x` to the constant map at the trivial half-trajectory at
+{lean}`x`. At time $`t` the half-trajectory runs along $`w` down to the level
+$`f(x) - t(f(x) - f(z))`
+({forward}`TauCeti.IsAdaptedPseudoGradient.coe_morseLatourCellSlide_apply`). -/
 def morseLatourCellSlide :
     (ContinuousMap.const (hX.morseBrokenTrajectorySpace c x z)
         (hX.morseLatourCellBase c x)).Homotopy ((hX.morseLatourCellComp hc x z).comp
@@ -268,8 +280,9 @@ def morseLatourCellSlide :
     (congrArg (hX.morseStopRecord c x z w) (by simp [slideLevel])).trans
       (hX.coe_morseLatourCellComp_morseLatourCellBase hc hf hdense w).symm
 
-/-- **The half-trajectory of the slide at time `t`** runs along `w` down to its point on the level
-`f x - t (f x - f z)`, recording the points of `w` on the levels `max (f x - t (f x - f z)) (c i)`.
+/-- *The half-trajectory of the slide at time {lean}`t`* runs along {lean}`w` down to its point on
+the level $`f(x) - t(f(x) - f(z))`, recording the points of {lean}`w` on the levels
+$`\max(f(x) - t(f(x) - f(z)), c(i))`.
 -/
 @[simp]
 theorem coe_morseLatourCellSlide_apply (t : I) (w : hX.morseBrokenTrajectorySpace c x z) :

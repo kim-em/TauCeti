@@ -16,13 +16,15 @@ import TauCeti.Geometry.Manifold.Riemannian.Rademacher
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Divergence
 import TauCeti.MeasureTheory.Integral.Bochner.Finset
 
+set_option doc.verso true
+
 /-!
 # Weak integration by parts on Riemannian manifolds
 
 A scalar function on a Riemannian manifold without boundary satisfies the
-divergence integration-by-parts formula against a compactly supported `C¹`
+divergence integration-by-parts formula against a compactly supported $`C^1`
 vector field when it is locally Lipschitz near the field's support. Taking the
-gradient of a compactly supported `C²` function gives Green's first identity,
+gradient of a compactly supported $`C^2` function gives Green's first identity,
 including the case of distance functions.
 
 The proof applies weak integration by parts to the density-weighted fluxes in a
@@ -116,7 +118,7 @@ private theorem weakIntegrationByParts_support_subset_chart
   · simp only [image_eq_zero_of_notMem_tsupport (fun h ↦ hx (hs h))]
     exact (mvfderiv I f x).map_zero
 
-/-- Weak integration by parts for a compactly supported `C¹` vector field whose topological
+/-- Weak integration by parts for a compactly supported $`C^1` vector field whose topological
 support lies in an open region of a chart where the scalar function is locally Lipschitz. -/
 theorem integral_mul_divergence_of_tsupport_subset_chart {U : Set M} (hU : IsOpen U)
     (hf : LocallyLipschitzOn ((extChartAt I α).target ∩ (extChartAt I α).symm ⁻¹' U)
@@ -194,7 +196,7 @@ theorem integral_mul_divergence_of_tsupport_subset_chart {U : Set M} (hU : IsOpe
 
 variable [T2Space M]
 
-/-- Integration by parts for a compactly supported `C¹` field, when the scalar function is
+/-- Integration by parts for a compactly supported $`C^1` field, when the scalar function is
 locally Lipschitz in charts on an open neighborhood of the field's topological support. -/
 theorem integral_mul_divergence_of_locallyLipschitzOn_chart_of_tsupport_subset {U : Set M}
     (hU : IsOpen U) (hXs : tsupport (α := E) X ⊆ U)
@@ -220,7 +222,7 @@ theorem integral_mul_divergence_of_locallyLipschitzOn_chart_of_tsupport_subset {
   exact integral_finsetSum_eq_neg_of_integral_eq_neg fun i _ ↦ hloc i
 
 /-- Integration by parts for a scalar function locally Lipschitz in charts and a
-compactly supported `C¹` vector field. Both integrands are integrable. -/
+compactly supported $`C^1` vector field. Both integrands are integrable. -/
 theorem integral_mul_divergence_of_locallyLipschitzOn_chart
     (hf : ∀ α : M, LocallyLipschitzOn (extChartAt I α).target (f ∘ (extChartAt I α).symm))
     (hX : ContMDiff I I.tangent 1 (T% X)) (hXc : HasCompactSupport (β := E) X) :
@@ -232,7 +234,7 @@ theorem integral_mul_divergence_of_locallyLipschitzOn_chart
     isOpen_univ (subset_univ _) (by simpa only [preimage_univ, inter_univ] using hf) hX hXc
 
 /-- Weak Green's first identity when the scalar function is locally Lipschitz in charts on an
-open neighborhood of the compactly supported `C²` test function's topological support. -/
+open neighborhood of the compactly supported $`C^2` test function's topological support. -/
 theorem integral_mul_laplaceBeltrami_of_locallyLipschitzOn_chart_of_tsupport_subset
     {U : Set M} {φ : M → ℝ} (hU : IsOpen U) (hφs : tsupport φ ⊆ U)
     (hf : ∀ α : M, LocallyLipschitzOn ((extChartAt I α).target ∩ (extChartAt I α).symm ⁻¹' U)
@@ -249,7 +251,7 @@ theorem integral_mul_laplaceBeltrami_of_locallyLipschitzOn_chart_of_tsupport_sub
     (hφc.mgradient I)
 
 /-- Weak Green's first identity for a scalar function locally Lipschitz in charts
-and a compactly supported `C²` test function. -/
+and a compactly supported $`C^2` test function. -/
 theorem integral_mul_laplaceBeltrami_of_locallyLipschitzOn_chart {φ : M → ℝ}
     (hf : ∀ α : M, LocallyLipschitzOn (extChartAt I α).target (f ∘ (extChartAt I α).symm))
     (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hφc : HasCompactSupport φ) :
@@ -271,7 +273,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- Integration by parts for a compactly supported `C¹` field, when the scalar function is
+/-- Integration by parts for a compactly supported $`C^1` field, when the scalar function is
 intrinsically locally Lipschitz on an open neighborhood of the field's topological support. -/
 theorem integral_mul_divergence_of_locallyLipschitzOn_of_tsupport_subset {f : M → ℝ}
     {X : (x : M) → TangentSpace I x} {U : Set M} (hU : IsOpen U)
@@ -287,7 +289,7 @@ theorem integral_mul_divergence_of_locallyLipschitzOn_of_tsupport_subset {f : M 
     hf.comp_extChartAt_symm (I := I) hU α
 
 /-- Integration by parts for an intrinsically locally Lipschitz scalar function
-and a compactly supported `C¹` vector field. -/
+and a compactly supported $`C^1` vector field. -/
 theorem integral_mul_divergence_of_locallyLipschitz {f : M → ℝ} (hf : LocallyLipschitz f)
     {X : (x : M) → TangentSpace I x}
     (hX : ContMDiff I I.tangent 1 (T% X)) (hXc : HasCompactSupport (β := E) X) :
@@ -299,7 +301,7 @@ theorem integral_mul_divergence_of_locallyLipschitz {f : M → ℝ} (hf : Locall
     isOpen_univ (subset_univ _) hf.locallyLipschitzOn hX hXc
 
 /-- Weak Green's first identity when the scalar function is intrinsically locally Lipschitz
-on an open neighborhood of the compactly supported `C²` test function's topological support. -/
+on an open neighborhood of the compactly supported $`C^2` test function's topological support. -/
 theorem integral_mul_laplaceBeltrami_of_locallyLipschitzOn_of_tsupport_subset
     {f φ : M → ℝ} {U : Set M} (hU : IsOpen U) (hφs : tsupport φ ⊆ U)
     (hf : LocallyLipschitzOn U f) (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hφc : HasCompactSupport φ) :
@@ -313,7 +315,7 @@ theorem integral_mul_laplaceBeltrami_of_locallyLipschitzOn_of_tsupport_subset
     (contMDiff_mgradient (n := 1) (by rwa [one_add_one_eq_two])) (hφc.mgradient I)
 
 /-- Weak Green's first identity for an intrinsically locally Lipschitz function
-and a compactly supported `C²` test function. -/
+and a compactly supported $`C^2` test function. -/
 theorem integral_mul_laplaceBeltrami_of_locallyLipschitz {f φ : M → ℝ}
     (hf : LocallyLipschitz f) (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hφc : HasCompactSupport φ) :
     Integrable (fun x ↦ f x * laplaceBeltrami I φ x) (riemannianVolume I M) ∧
@@ -334,9 +336,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- The distance to `p` satisfies Green's first identity against any compactly supported `C²`
-test function. The integral uses `mvfderiv`, which agrees almost everywhere with the classical
-differential and vanishes at points of nondifferentiability. -/
+/-- The distance to {lean}`p` satisfies Green's first identity against any compactly supported
+$`C^2` test function. The integral uses {name}`mvfderiv`, which agrees almost everywhere with the
+classical differential and vanishes at points of nondifferentiability. -/
 theorem integral_dist_mul_laplaceBeltrami (p : M) {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hφc : HasCompactSupport φ) :
     Integrable (fun x ↦ dist p x * laplaceBeltrami I φ x) (riemannianVolume I M) ∧

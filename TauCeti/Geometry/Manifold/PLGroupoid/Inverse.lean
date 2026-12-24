@@ -9,26 +9,29 @@ public import TauCeti.Geometry.Manifold.ModelWithCorners.Polyhedron
 public import TauCeti.Geometry.Manifold.PLGroupoid.Map
 import TauCeti.Geometry.Manifold.ExtChartAt.Inverse
 import TauCeti.Topology.PL.LocalInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PL homeomorphisms have PL inverses
 
-A homeomorphism of charted spaces which is a PL map has a PL inverse (`TauCeti.IsPLMap.symm`),
-pointwise as `TauCeti.IsPLMapAt.symm`. So the PL homeomorphisms between PL manifolds are exactly
-the homeomorphisms that are PL maps, with no separate condition on the inverse. The model spaces
-are finite dimensional, and the range of the source model with corners is a convex polyhedron.
-This covers the boundaryless models, whose range is the whole space
-(`ModelWithCorners.isConvexPolyhedron_range`), and the half-space model
-`TauCeti.modelWithCornersHalfSpace`
-(`TauCeti.isConvexPolyhedron_range_modelWithCornersHalfSpace`), on which the realizations of
-combinatorial manifolds with boundary are modelled. In the same way, an open partial
-homeomorphism of the model which is PL in the forward direction belongs to the PL groupoid
-(`TauCeti.mem_PLGroupoid_iff_isPLOn`).
+A homeomorphism of charted spaces which is a PL map has a PL inverse
+({forward}`TauCeti.IsPLMap.symm`), pointwise as {forward}`TauCeti.IsPLMapAt.symm`. So the PL
+homeomorphisms between PL manifolds are exactly the homeomorphisms that are PL maps, with no
+separate condition on the inverse. The model spaces are finite dimensional, and the range of the
+source model with corners is a convex polyhedron. This covers the boundaryless models, whose range
+is the whole space ({name}`ModelWithCorners.isConvexPolyhedron_range`), and the half-space model
+{name (scope := "TauCeti.Geometry.Manifold.Instances.HalfSpace")}`TauCeti.modelWithCornersHalfSpace`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.HalfSpace")}`TauCeti.isConvexPolyhedron_range_modelWithCornersHalfSpace`),
+on which the realizations of combinatorial manifolds with boundary are modelled. In the same way, an
+open partial homeomorphism of the model which is PL in the forward direction belongs to the PL
+groupoid ({forward}`TauCeti.mem_PLGroupoid_iff_isPLOn`).
 
 Read in charts, the inverse is a local inverse of the chart reading of the map, so this is
-`TauCeti.IsPLWithinAt.of_local_left_inverse` applied in the model vector spaces.
+{name}`TauCeti.IsPLWithinAt.of_local_left_inverse` applied in the model vector spaces.
 
-Reference: C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+Reference: C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
 (1972), Chapter 1 (PL maps and PL manifolds).
 -/
 
@@ -45,9 +48,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {M M' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M']
   [ChartedSpace H' M']
 
-/-- **A PL homeomorphism has a PL inverse, pointwise.** If a homeomorphism `φ` is PL at `x`,
-then its inverse is PL at `φ x`, provided the model spaces are finite dimensional and the range
-of the model of the source is a convex polyhedron. -/
+/-- *A PL homeomorphism has a PL inverse, pointwise.* If a homeomorphism {lean}`φ` is PL at
+{lean}`x`, then its inverse is PL at {lean}`φ x`, provided the model spaces are finite dimensional
+and the range of the model of the source is a convex polyhedron. -/
 theorem IsPLMapAt.symm [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
     (hI : IsConvexPolyhedron (range I)) {φ : M ≃ₜ M'} {x : M} (h : IsPLMapAt I I' φ x) :
     IsPLMapAt I' I φ.symm (φ x) := by
@@ -75,7 +78,7 @@ theorem IsPLMapAt.symm [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
   filter_upwards [hback] with y hy
   exact ⟨mem_range_self _, hy⟩
 
-/-- **A PL homeomorphism has a PL inverse.** The inverse of a homeomorphism which is a PL map is
+/-- *A PL homeomorphism has a PL inverse.* The inverse of a homeomorphism which is a PL map is
 a PL map, provided the model spaces are finite dimensional and the range of the model of the
 source is a convex polyhedron. -/
 theorem IsPLMap.symm [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
@@ -83,10 +86,10 @@ theorem IsPLMap.symm [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
     IsPLMap I' I φ.symm := isPLMap_iff_forall_isPLMapAt.2 fun y => by
   simpa using (h.isPLMapAt (φ.symm y)).symm hI
 
-/-- **The PL groupoid consists of the PL open partial homeomorphisms.** When the model space is
-finite dimensional and the range of the model is a convex polyhedron, an open partial
-homeomorphism of the model belongs to `TauCeti.PLGroupoid I` as soon as it is PL when read in the
-model vector space: its inverse is then PL automatically. -/
+/-- *The PL groupoid consists of the PL open partial homeomorphisms.* When the model space is finite
+dimensional and the range of the model is a convex polyhedron, an open partial homeomorphism of the
+model belongs to {lean}`TauCeti.PLGroupoid I` as soon as it is PL when read in the model vector
+space: its inverse is then PL automatically. -/
 theorem mem_PLGroupoid_iff_isPLOn [FiniteDimensional ℝ E] (hI : IsConvexPolyhedron (range I))
     {e : OpenPartialHomeomorph H H} :
     e ∈ PLGroupoid I ↔ IsPLOn (I ∘ e ∘ I.symm) (I.symm ⁻¹' e.source ∩ range I) := by

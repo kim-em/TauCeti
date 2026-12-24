@@ -15,24 +15,27 @@ import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.LinearAlgebra.Alternating.Uncurry.Fin
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem.HalfSpace
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-chart boundary divergence theorem
 
 This module proves the single-chart Riemannian divergence theorem on a manifold with boundary
-modeled on `EuclideanHalfSpace (n + 1)` (`𝓡∂ (n + 1)`), in every dimension `n ≥ 0` and without
-global orientability assumptions.
+modeled on {forward_lean}`EuclideanHalfSpace (n + 1)` ($`\mathcal{R}\partial (n + 1)`), in every
+dimension $`n \ge 0` and without global orientability assumptions.
 
 ## Main result
 
-* `TauCeti.Manifold.integral_divergence_eq_boundaryFlux_of_tsupport_subset_chart`: the single-chart
-  Riemannian divergence theorem on a half-space chart centered at the boundary or disjoint from the
-  boundary.
+* {forward}`TauCeti.Manifold.integral_divergence_eq_boundaryFlux_of_tsupport_subset_chart`: the
+  single-chart Riemannian divergence theorem on a half-space chart centered at the boundary or
+  disjoint from the boundary.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 16.32.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 16.32.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2.
 -/
 
 public section
@@ -74,7 +77,9 @@ private abbrev ambTsupport (X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x) : 
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- At `q ∈ ∂M` in a boundary chart at `α`, `ρ X⁰ = -ρ_∂ ⟪X, N⟫` (all `n ≥ 0`). -/
+/-- At $`q \in \partial M` in a boundary chart at {lean}`α`,
+$`\rho X^0 = -\rho_\partial \langle X, N \rangle` (all $`n \ge 0`).
+-/
 private theorem stdChartVolumeDensity_mul_localFrameCoeff_zero_boundary
     (α q : (𝓡∂ (n + 1)).boundary M) (hq : q ∈ (extChartAt (bdryI n) α).source)
     (u : TangentSpace (𝓡∂ (n + 1)) (q : M)) :
@@ -114,12 +119,14 @@ private theorem stdChartVolumeDensity_mul_localFrameCoeff_zero_boundary
   have hmain := volumeForm_cons_mfderiv_subtypeVal_boundary q o_q u B
   rw [hlhs, hrhs_vol] at hmain; linarith
 
-/-- The `i`-th standard-frame flux of `X` in `extChartAt` at `α`, extended by zero off target. -/
+/-- The {lean}`i`-th standard-frame flux of {lean}`X` in {name}`extChartAt` at {lean}`α`, extended
+by zero off target. -/
 private abbrev stdChartFluxE (α : M) (X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x)
     (i : Fin (n + 1)) : Espace (n + 1) → ℝ :=
   (stdBasis (n + 1)).chartFlux (stdChartVolumeDensity (I := 𝓡∂ (n + 1)) α) α X i
 
-/-- Boundary trace of the zeroth chart flux on `x₀ = 0` equals the negated boundary flux density. -/
+/-- Boundary trace of the zeroth chart flux on $`x_0 = 0` equals the negated boundary flux density.
+-/
 private theorem stdChartFluxE_zero_boundaryParam (α₀ : (𝓡∂ (n + 1)).boundary M)
     (X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x) (w : Espace n) :
     stdChartFluxE (α₀ : M) X 0 (euclideanHalfSpaceBoundaryParam n w) =
@@ -174,7 +181,7 @@ private theorem sum_fderivWithin_stdChartFluxE {α : M} {X : (x : M) → Tangent
         hKc i fun h ↦ hz (himage h))).hasFDerivWithinAt (s := range (𝓡∂ (n + 1)))
     simp [h0.fderivWithin ((𝓡∂ (n + 1)).uniqueDiffOn z hz_range)]
 
-/-- Pull the chart divergence formula back along `piToE (n + 1)` to `piHalfSpace n`. -/
+/-- Pull the chart divergence formula back along {lean}`piToE (n + 1)` to {lean}`piHalfSpace n`. -/
 private theorem sum_fderivWithin_stdChartFlux_pi {α : M} {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hX : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent 1 (T% X))
     (hKc : IsCompact (extChartAt (𝓡∂ (n + 1)) α '' ambTsupport X))
@@ -210,7 +217,8 @@ variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- Boundary-trace integral transport: the negated `x₀ = 0` slice equals `∫_{∂M} ⟪X, N⟫ dS`. -/
+/-- Boundary-trace integral transport: the negated $`x_0 = 0` slice equals
+$`\int_{\partial M} \langle X, N \rangle \, dS`. -/
 private theorem neg_integral_stdChartFlux_zero_eq_boundaryFlux (α₀ : (𝓡∂ (n + 1)).boundary M)
     {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hKs : ambTsupport X ⊆ (chartAt (EuclideanHalfSpace (n + 1)) (α₀ : M)).source) :
@@ -243,7 +251,8 @@ private theorem neg_integral_stdChartFlux_zero_eq_boundaryFlux (α₀ : (𝓡∂
   exact setIntegral_congr_fun (isOpen_extChartAt_target α₀).measurableSet fun _ hw ↦
     indicator_of_mem hw _
 
-/-- Both the `x₀ = 0` slice integral and boundary flux vanish when `tsupport X` misses `∂M`. -/
+/-- Both the $`x_0 = 0` slice integral and boundary flux vanish when {lean}`tsupport X` misses
+$`\partial M`. -/
 private theorem neg_integral_stdChartFlux_zero_eq_boundaryFlux_of_disjoint {α : M}
     {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hdisj : Disjoint (ambTsupport X) ((𝓡∂ (n + 1)).boundary M)) :
@@ -276,8 +285,8 @@ private theorem neg_integral_stdChartFlux_zero_eq_boundaryFlux_of_disjoint {α :
 variable [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
   (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- Coordinate-integral transport: `∫ div X dV` equals the coordinate divergence integral on
-`piHalfSpace n`. -/
+/-- Coordinate-integral transport: $`\int \operatorname{div} X \, dV` equals the coordinate
+divergence integral on {lean}`piHalfSpace n`. -/
 private theorem integral_divergence_eq_setIntegral_pi_halfSpace {α : M}
     {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hX : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent 1 (T% X))
@@ -320,9 +329,11 @@ private theorem integral_divergence_eq_setIntegral_pi_halfSpace {α : M}
     _ = _ := setIntegral_congr_fun hHm fun x hx ↦
           (sum_fderivWithin_stdChartFlux_pi hX hKc himage hf_diff hx).symm
 
-/-- **Single-chart divergence theorem on a manifold with boundary.** For a compactly supported `C¹`
-vector field `X` supported in `(chartAt _ α).source`, where either `α` lies on the boundary or the
-support of `X` is disjoint from the boundary, `∫ div X dV = ∫_{∂M} ⟪X, N⟫ dS`. -/
+/-- *Single-chart divergence theorem on a manifold with boundary.* For a compactly supported $`C^1`
+vector field {lean}`X` supported in the source of the chart at $`\alpha`, where either {lean}`α`
+lies on the boundary or the support of {lean}`X` is disjoint from the boundary,
+$`\int \operatorname{div} X \, dV = \int_{\partial M} \langle X, N \rangle \, dS`.
+-/
 theorem integral_divergence_eq_boundaryFlux_of_tsupport_subset_chart {α : M}
     {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hX : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent 1 (T% X))

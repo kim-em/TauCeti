@@ -10,63 +10,70 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Unit
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Bundle
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outward unit normal along the boundary
 
-Let `M` be a manifold modelled on the half-space `𝓡∂ (n + 1)` whose tangent spaces carry a
-Riemannian metric, and let `ι : ∂M → M` be the inclusion of its boundary manifold. At a boundary
-point `q` the differential `dι_q` maps the `n`-dimensional tangent space of `∂M` injectively into
-the `(n + 1)`-dimensional `T_q M`, so its orthogonal complement is a line, the normal space
-`TauCeti.orthogonalNormalSpace` of `ι` at `q`. That line contains exactly two unit vectors, and
-exactly one of them points outward. This is the **outward unit normal**
-`TauCeti.outwardUnitNormal q`: the unique vector of `T_q M` that has norm one, points outward
-(`TauCeti.IsOutwardPointing`) and is orthogonal to the range of `dι_q`
-(`TauCeti.IsOutwardUnitNormal`, `TauCeti.eq_outwardUnitNormal_iff`). It spans the normal space
-(`TauCeti.orthogonalNormalSpace_subtypeVal_boundary_eq_span`).
+Let $`M` be a manifold modelled on the half-space $`\mathcal{R}\partial (n + 1)` whose tangent
+spaces carry a Riemannian metric, and let $`\iota : \partial M \to M` be the inclusion of its
+boundary manifold. At a boundary point $`q` the differential $`d\iota_q` maps the $`n`-dimensional
+tangent space of $`\partial M` injectively into the $`(n + 1)`-dimensional $`T_q M`, so its
+orthogonal complement is a line, the normal space {name}`TauCeti.orthogonalNormalSpace` of $`\iota`
+at $`q`. That line contains exactly two unit vectors, and exactly one of them points outward. This
+is the *outward unit normal* {forward}`TauCeti.outwardUnitNormal` at $`q`: the unique vector of
+$`T_q M` that has norm one, points outward ({name}`TauCeti.IsOutwardPointing`) and is orthogonal to
+the range of $`d\iota_q` ({forward}`TauCeti.IsOutwardUnitNormal`,
+{forward}`TauCeti.eq_outwardUnitNormal_iff`). It spans the normal space
+({forward}`TauCeti.orthogonalNormalSpace_subtypeVal_boundary_eq_span`).
 
-It is the unit gradient of `-x⁰`, for the normal coordinate `x⁰` of the preferred half-space chart
-at `q`: that gradient is orthogonal to the boundary, since `x⁰` vanishes along it, and has
+It is the unit gradient of $`-x^0`, for the normal coordinate $`x^0` of the preferred half-space
+chart at $`q`: that gradient is orthogonal to the boundary, since $`x^0` vanishes along it, and has
 positive normal coordinate. The same formula holds with the normal coordinate of every chart of the
-`C¹` maximal atlas whose source contains `q` (`TauCeti.outwardUnitNormal_eq_normalize_mgradient`),
-since at `q` the differentials of two such normal coordinates are positive multiples of each other.
-Because the unit gradient of a function with nonvanishing differential is as regular as the metric
-(`TauCeti.Manifold.contMDiffAt_normalize_mgradient`), this local formula makes `q ↦ (q, ν(q))` a
-`C^k` map `∂M → TM` for a `C^k` metric on a `C^(k + 1)` manifold
-(`TauCeti.contMDiff_outwardUnitNormal`). The pointwise uniqueness glues the chart formulas, so no
-partition of unity, Hausdorff or countability hypothesis is needed. Since diffeomorphisms preserve
-outward vectors and the tangent space of the boundary, the differential of an isometry of
-Riemannian manifolds with boundary carries outward unit normals to outward unit normals
-(`TauCeti.RiemannianIsometry.mfderiv_outwardUnitNormal`).
+$`C^1` maximal atlas whose source contains $`q`
+({forward}`TauCeti.outwardUnitNormal_eq_normalize_mgradient`), since at $`q` the differentials of
+two such normal coordinates are positive multiples of each other. Because the unit gradient of a
+function with nonvanishing differential is as regular as the metric
+({name}`TauCeti.Manifold.contMDiffAt_normalize_mgradient`), this local formula makes
+$`q \mapsto (q, \nu(q))` a $`C^k` map $`\partial M \to TM` for a $`C^k` metric on a $`C^{k + 1}`
+manifold ({forward}`TauCeti.contMDiff_outwardUnitNormal`). The pointwise uniqueness glues the chart
+formulas, so no partition of unity, Hausdorff or countability hypothesis is needed. Since
+diffeomorphisms preserve outward vectors and the tangent space of the boundary, the differential of
+an isometry of Riemannian manifolds with boundary carries outward unit normals to outward unit
+normals ({forward}`TauCeti.RiemannianIsometry.mfderiv_outwardUnitNormal`).
 
-The outward unit normal is the normal field of the divergence theorem on a Riemannian manifold
-with boundary, and the reference vector of the hypersurface geometry of `∂M`: inward and outward
+The outward unit normal is the normal field of the divergence theorem on a Riemannian manifold with
+boundary, and the reference vector of the hypersurface geometry of $`\partial M`: inward and outward
 directions, boundary defining functions and the second fundamental form are read against it.
 
 ## Main declarations
 
-* `TauCeti.finrank_orthogonalNormalSpace_subtypeVal_boundary`: the normal space of the boundary
-  is a line.
-* `TauCeti.IsOutwardUnitNormal`: the three laws of an outward unit normal.
-* `TauCeti.outwardUnitNormal`: the outward unit normal at a boundary point.
-* `TauCeti.norm_outwardUnitNormal`, `TauCeti.isOutwardPointing_outwardUnitNormal` and
-  `TauCeti.inner_outwardUnitNormal_mfderiv_subtypeVal`: its three defining laws.
-* `TauCeti.eq_outwardUnitNormal_iff`: the three laws characterize it, and
-  `TauCeti.eq_outwardUnitNormal_iff_of_dim_one` drops orthogonality in dimension one.
-* `TauCeti.orthogonalNormalSpace_subtypeVal_boundary_eq_span`: it spans the normal space.
-* `TauCeti.mgradient_neg_chartAt_normal_ne_zero`: at a boundary point, minus the normal coordinate
-  of a preferred chart has nonzero gradient.
-* `TauCeti.outwardUnitNormal_eq_normalize_mgradient`: its formula in any chart of the `C¹` maximal
-  atlas.
-* `TauCeti.contMDiff_outwardUnitNormal`: it is a `C^k` map `∂M → TM` for a `C^k` metric.
-* `TauCeti.exists_halfSpaceOutwardUnitNormal`: a smooth field along the boundary satisfying the
-  three laws exists.
-* `TauCeti.inner_outwardUnitNormal_of_mem_boundaryTangentSpace`: it is orthogonal to `T_q∂M`.
-* `TauCeti.RiemannianIsometry.mfderiv_outwardUnitNormal`: naturality under isometries.
+* {forward}`TauCeti.finrank_orthogonalNormalSpace_subtypeVal_boundary`: the normal space of the
+  boundary is a line.
+* {forward}`TauCeti.IsOutwardUnitNormal`: the three laws of an outward unit normal.
+* {forward}`TauCeti.outwardUnitNormal`: the outward unit normal at a boundary point.
+* {forward}`TauCeti.norm_outwardUnitNormal`, {forward}`TauCeti.isOutwardPointing_outwardUnitNormal`
+  and {forward}`TauCeti.inner_outwardUnitNormal_mfderiv_subtypeVal`: its three defining laws.
+* {forward}`TauCeti.eq_outwardUnitNormal_iff`: the three laws characterize it, and
+  {forward}`TauCeti.eq_outwardUnitNormal_iff_of_dim_one` drops orthogonality in dimension one.
+* {forward}`TauCeti.orthogonalNormalSpace_subtypeVal_boundary_eq_span`: it spans the normal space.
+* {forward}`TauCeti.mgradient_neg_chartAt_normal_ne_zero`: at a boundary point, minus the normal
+  coordinate of a preferred chart has nonzero gradient.
+* {forward}`TauCeti.outwardUnitNormal_eq_normalize_mgradient`: its formula in any chart of the
+  $`C^1` maximal atlas.
+* {forward}`TauCeti.contMDiff_outwardUnitNormal`: it is a $`C^k` map $`\partial M \to TM` for a
+  $`C^k` metric.
+* {forward}`TauCeti.exists_halfSpaceOutwardUnitNormal`: a smooth field along the boundary satisfying
+  the three laws exists.
+* {forward}`TauCeti.inner_outwardUnitNormal_of_mem_boundaryTangentSpace`: it is orthogonal to
+  $`T_q\partial M`.
+* {forward}`TauCeti.RiemannianIsometry.mfderiv_outwardUnitNormal`: naturality under isometries.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 15
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 15
   (the outward unit normal along the boundary of a Riemannian manifold with boundary) and
   Theorem 16.32 (the divergence theorem, which uses it).
 -/
@@ -88,8 +95,8 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 /-! ### The normal space of the boundary -/
 
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- The normal space of the boundary inclusion at a boundary point is a line: `dι_q` embeds the
-`n`-dimensional tangent space of the boundary into the `(n + 1)`-dimensional `T_q M`. -/
+/-- The normal space of the boundary inclusion at a boundary point is a line: $`d\iota_q` embeds the
+{lean}`n`-dimensional tangent space of the boundary into the $`(n + 1)`-dimensional $`T_q M`. -/
 theorem finrank_orthogonalNormalSpace_subtypeVal_boundary (q : (𝓡∂ (n + 1)).boundary M) :
     Module.finrank ℝ (orthogonalNormalSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ (n + 1))
       (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) q) = 1 := by
@@ -101,9 +108,10 @@ theorem finrank_orthogonalNormalSpace_subtypeVal_boundary (q : (𝓡∂ (n + 1))
   omega
 
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- A tangent vector `v` at a boundary point `q` is an **outward unit normal** when it has norm
-one, points outward and is orthogonal to the tangent vectors of the boundary. These three laws
-determine `v`: it is `TauCeti.outwardUnitNormal q` (`TauCeti.eq_outwardUnitNormal_iff`). -/
+/-- A tangent vector {lean}`v` at a boundary point {lean}`q` is an *outward unit normal* when it has
+norm one, points outward and is orthogonal to the tangent vectors of the boundary. These three laws
+determine {lean}`v`: it is {forward}`TauCeti.outwardUnitNormal` at $`q`
+({forward}`TauCeti.eq_outwardUnitNormal_iff`). -/
 structure IsOutwardUnitNormal (q : (𝓡∂ (n + 1)).boundary M)
     (v : TangentSpace (𝓡∂ (n + 1)) (q : M)) : Prop where
   /-- An outward unit normal has norm one. -/
@@ -177,10 +185,10 @@ private theorem isOutwardUnitNormal_normalize_mgradient_neg_chartAt_normal {α :
 
 /-! ### The outward unit normal -/
 
-/-- The **outward unit normal** at a boundary point `q` of a Riemannian manifold modelled on the
-half-space: the unit vector of `T_q M` orthogonal to the tangent space of the boundary and pointing
+/-- The *outward unit normal* at a boundary point {lean}`q` of a Riemannian manifold modelled on the
+half-space: the unit vector of $`T_q M` orthogonal to the tangent space of the boundary and pointing
 outward. It is defined as the unit gradient of minus the normal coordinate of the preferred chart
-at `q`; `TauCeti.eq_outwardUnitNormal_iff` characterizes it by its three laws. -/
+at {lean}`q`; {forward}`TauCeti.eq_outwardUnitNormal_iff` characterizes it by its three laws. -/
 def outwardUnitNormal (q : (𝓡∂ (n + 1)).boundary M) : TangentSpace (𝓡∂ (n + 1)) (q : M) :=
   NormedSpace.normalize (Manifold.mgradient (𝓡∂ (n + 1))
     (fun y ↦ -(chartAt (EuclideanHalfSpace (n + 1)) (q : M) y).val 0) q)
@@ -229,7 +237,7 @@ theorem orthogonalNormalSpace_subtypeVal_boundary_eq_span (q : (𝓡∂ (n + 1))
   eq_span_singleton_of_mem_of_finrank_eq_one (finrank_orthogonalNormalSpace_subtypeVal_boundary q)
     (outwardUnitNormal_mem_orthogonalNormalSpace q) (isOutwardPointing_outwardUnitNormal q).ne_zero
 
-/-- **The three laws determine the outward unit normal**: a tangent vector at a boundary point is
+/-- *The three laws determine the outward unit normal*: a tangent vector at a boundary point is
 the outward unit normal exactly when it has norm one, points outward and is orthogonal to the
 tangent vectors of the boundary. -/
 theorem eq_outwardUnitNormal_iff {q : (𝓡∂ (n + 1)).boundary M}
@@ -255,9 +263,9 @@ theorem eq_outwardUnitNormal_iff_of_dim_one {q : (𝓡∂ (0 + 1)).boundary M}
 
 end DimOne
 
-/-- **The outward unit normal in a chart**: for every chart of the `C¹` maximal atlas whose source
-contains the boundary point `q`, the outward unit normal at `q` is the unit gradient of minus the
-normal coordinate `x⁰` of that chart. -/
+/-- *The outward unit normal in a chart*: for every chart of the $`C^1` maximal atlas whose source
+contains the boundary point {lean}`q`, the outward unit normal at {lean}`q` is the unit gradient of
+minus the normal coordinate $`x^0` of that chart. -/
 theorem outwardUnitNormal_eq_normalize_mgradient
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))}
     (he : e ∈ IsManifold.maximalAtlas (𝓡∂ (n + 1)) 1 M) {q : (𝓡∂ (n + 1)).boundary M}
@@ -276,8 +284,9 @@ theorem outwardUnitNormal_eq_normalize_mgradient
 
 /-! ### Regularity -/
 
-/-- **The outward unit normal is as regular as the metric**: for a `C^k` metric on a `C^(k + 1)`
-manifold, `q ↦ (q, ν(q))` is a `C^k` map from the boundary manifold to the tangent bundle. -/
+/-- *The outward unit normal is as regular as the metric*: for a $`C^k` metric on a $`C^{k + 1}`
+manifold, $`q \mapsto (q, \nu(q))` is a $`C^k` map from the boundary manifold to the tangent bundle.
+-/
 theorem contMDiff_outwardUnitNormal {k : ℕ∞ω} [IsManifold (𝓡∂ (n + 1)) (k + 1) M]
     [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) k (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] :
@@ -300,11 +309,11 @@ theorem contMDiff_outwardUnitNormal {k : ℕ∞ω} [IsManifold (𝓡∂ (n + 1))
   simp only [Function.comp_apply,
     outwardUnitNormal_eq_normalize_mgradient (IsManifold.chart_mem_maximalAtlas _) hq, ψ]
 
-/-- **Existence of the outward unit normal**: along the boundary of a smooth Riemannian manifold
+/-- *Existence of the outward unit normal*: along the boundary of a smooth Riemannian manifold
 modelled on the half-space there is a smooth field of unit vectors that point outward and are
-orthogonal to the tangent vectors of the boundary. By `TauCeti.eq_outwardUnitNormal_iff` it is
-`TauCeti.outwardUnitNormal`. The three laws are spelled out, rather than bundled as
-`TauCeti.IsOutwardUnitNormal`, to keep the roadmap statement self-contained. -/
+orthogonal to the tangent vectors of the boundary. By {name}`TauCeti.eq_outwardUnitNormal_iff` it is
+{name}`TauCeti.outwardUnitNormal`. The three laws are spelled out, rather than bundled as
+{name}`TauCeti.IsOutwardUnitNormal`, to keep the roadmap statement self-contained. -/
 theorem exists_halfSpaceOutwardUnitNormal [IsManifold (𝓡∂ (n + 1)) ∞ M]
     [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) ∞ (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] :
@@ -337,9 +346,9 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace (EuclideanHalfSpace (n
   [IsManifold (𝓡∂ (n + 1)) 1 M']
   [RiemannianBundle (fun x : M' ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- **Naturality of the outward unit normal.** The differential of an isometry of Riemannian
-manifolds with boundary carries the outward unit normal at `q` to the outward unit normal at
-`Φ q`. -/
+/-- *Naturality of the outward unit normal.* The differential of an isometry of Riemannian
+manifolds with boundary carries the outward unit normal at {lean}`q` to the outward unit normal at
+{lean}`Φ q`. -/
 theorem RiemannianIsometry.mfderiv_outwardUnitNormal
     (Φ : RiemannianIsometry (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) M M') (q : (𝓡∂ (n + 1)).boundary M) :
     mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) Φ q (outwardUnitNormal q) =

@@ -13,87 +13,96 @@ public import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.Geometry.Manifold.Complex.ReciprocalExhaustion
 import TauCeti.Topology.Algebra.Projectivization.AffineDistance
 import TauCeti.Topology.Algebra.Projectivization.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lefschetz hyperplane theorems in homotopy and homology
 
-Let `X ⊆ ℂℙⁿ` be a closed subset and `H = {x_i = 0}` a coordinate hyperplane, with complement the
-standard affine chart `U_i = Projectivization.affineOpen i ≅ ℂⁿ`. Suppose that the affine part
-`Z = affineChart i '' (X ∩ U_i) ⊆ ℂⁿ` carries a complex manifold structure of finite complex
-dimension `d` for which the inclusion `Z → ℂⁿ` is a smooth holomorphic immersion; nothing is assumed
-about `X` along the hyperplane section `X ∩ H`, where `X` may be singular.
+Let $`X \subseteq \mathbb{C}\mathbb{P}^n` be a closed subset and $`H = \{x_i = 0\}` a coordinate
+hyperplane, with complement the standard affine chart $`U_i =` {name}`Projectivization.affineOpen`
+$`i \cong \mathbb{C}^n`. Suppose that the affine part
+$`Z = \operatorname{affineChart}(i) '' (X \cap U_i) \subseteq \mathbb{C}^n` carries a complex
+manifold structure of finite complex dimension $`d` for which the inclusion $`Z \to \mathbb{C}^n` is
+a smooth holomorphic immersion; nothing is assumed about $`X` along the hyperplane section
+$`X \cap H`, where $`X` may be singular.
 
-For almost every centre `c ∈ ℂⁿ`, the squared Euclidean distance `ρ(z) = ‖z - c‖²` on `Z` is a
-Morse function (`TauCeti.ae_isMorse_norm_sq_sub_comp`). Because `Z → ℂⁿ` is a holomorphic
-immersion, `ρ` is strictly plurisubharmonic, so its reciprocal transform `(1 + ρ)⁻¹` is a Morse
-function on `Z` whose critical points all have real Morse index at least `d`
-(`TauCeti.IsManifoldStrictlyPlurisubharmonicAt.le_manifoldMorseIndex_inv_one_add`). Read on `X`,
-this reciprocal transform extends by `0` across `X ∩ H` to the continuous function
-`F = Projectivization.affineChartInvOneAddDistSq i c`, which takes values in `[0, 1]` and is
-strictly positive outside `X ∩ H`. The construction uses only that the affine coordinates give a
-holomorphic immersion, so it applies to any compact space `X` with a continuous map
-`P : X → ℂℙⁿ` and a map `j : M → X` from a complex manifold into `P⁻¹(U_i)` whose affine
-coordinates `z ↦ affineChart i (P (j z))` form a holomorphic immersion, with
-`F = affineChartInvOneAddDistSq i c ∘ P`
-(`TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp`). Taking for `P` a Veronese map turns
-a hypersurface section into a hyperplane section.
+For almost every centre $`c \in \mathbb{C}^n`, the squared Euclidean distance
+$`\rho(z) = \lVert z - c \rVert^2` on $`Z` is a Morse function
+({name}`TauCeti.ae_isMorse_norm_sq_sub_comp`). Because $`Z \to \mathbb{C}^n` is a holomorphic
+immersion, $`\rho` is strictly plurisubharmonic, so its reciprocal transform $`(1 + \rho)^{-1}` is a
+Morse function on $`Z` whose critical points all have real Morse index at least $`d`
+({name}`TauCeti.IsManifoldStrictlyPlurisubharmonicAt.le_manifoldMorseIndex_inv_one_add`). Read on
+$`X`, this reciprocal transform extends by $`0` across $`X \cap H` to the continuous function $`F =`
+{name}`Projectivization.affineChartInvOneAddDistSq` $`i\ c`, which takes values in $`[0, 1]` and is
+strictly positive outside $`X \cap H`. The construction uses only that the affine coordinates give a
+holomorphic immersion, so it applies to any compact space $`X` with a continuous map
+$`P : X \to \mathbb{C}\mathbb{P}^n` and a map $`j : M \to X` from a complex manifold into
+$`P^{-1}(U_i)` whose affine coordinates $`z \mapsto \operatorname{affineChart}(i, P(j(z)))` form a
+holomorphic immersion, with $`F = \operatorname{affineChartInvOneAddDistSq}(i, c) \circ P`
+({forward}`TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp`). Taking for $`P` a Veronese map
+turns a hypersurface section into a hyperplane section.
 
-Consequently, whenever `X ∩ H` admits a neighbourhood `W` in `X` whose inclusion `(X ∩ H) ↪ W` is
-a weak homotopy equivalence (for example when `W` deformation retracts onto `X ∩ H`), compactness
-of `X` places a positive sublevel `{F ≤ δ}` inside `W`, and reversed handle attachments of `F` of
-index at least `d` yield Milnor's relative homotopy Lefschetz theorem (Theorem 7.4):
+Consequently, whenever $`X \cap H` admits a neighbourhood $`W` in $`X` whose inclusion
+$`(X \cap H) \hookrightarrow W` is a weak homotopy equivalence (for example when $`W` deformation
+retracts onto $`X \cap H`), compactness of $`X` places a positive sublevel $`\{F \le \delta\}`
+inside $`W`, and reversed handle attachments of $`F` of index at least $`d` yield Milnor's relative
+homotopy Lefschetz theorem (Theorem 7.4):
 
-* the relative homotopy sets `π_j(X, X ∩ H, a₀)` vanish for `1 ≤ j < d`
-  (`TauCeti.subsingleton_relHomotopyGroup_notMem_affineOpen`);
-* the inclusion `X ∩ H ↪ X` induces surjections `π_j(X ∩ H, a₀) → π_j(X, a₀)` for `j < d` and
-  bijections for `j + 1 < d` (`TauCeti.surjective_homotopyGroupMap_notMem_affineOpen`,
-  `TauCeti.bijective_homotopyGroupMap_notMem_affineOpen`).
+* the relative homotopy sets $`\pi_j(X, X \cap H, a_0)` vanish for $`1 \le j < d`
+  ({forward}`TauCeti.subsingleton_relHomotopyGroup_notMem_affineOpen`);
+* the inclusion $`X \cap H \hookrightarrow X` induces surjections
+  $`\pi_j(X \cap H, a_0) \to \pi_j(X, a_0)` for $`j < d` and bijections for $`j + 1 < d`
+  ({forward}`TauCeti.surjective_homotopyGroupMap_notMem_affineOpen`,
+  {forward}`TauCeti.bijective_homotopyGroupMap_notMem_affineOpen`).
 
 Directly from the cellular homology of the same high-index cell attachments — without passing
-through Hurewicz or homotopy groups — if `(X ∩ H) ↪ W` induces isomorphisms on singular homology
-in the relevant degrees with coefficients in an object `R` of an abelian category with small
-coproducts, then:
+through Hurewicz or homotopy groups — if $`(X \cap H) \hookrightarrow W` induces isomorphisms on
+singular homology in the relevant degrees with coefficients in an object $`R` of an abelian category
+with small coproducts, then:
 
-* the relative singular homology `H_j(X, X ∩ H; R)` vanishes for `j < d`
-  (`TauCeti.isZero_singularHomology_notMem_affineOpen`);
-* the inclusion `X ∩ H ↪ X` induces epimorphisms on `H_j(·; R)` for `j < d` and isomorphisms for
-  `j + 1 < d` (`TauCeti.epi_homologyMap_notMem_affineOpen`,
-  `TauCeti.isIso_homologyMap_notMem_affineOpen`).
+* the relative singular homology $`H_j(X, X \cap H; R)` vanishes for $`j < d`
+  ({forward}`TauCeti.isZero_singularHomology_notMem_affineOpen`);
+* the inclusion $`X \cap H \hookrightarrow X` induces epimorphisms on $`H_j(\cdot; R)` for $`j < d`
+  and isomorphisms for $`j + 1 < d` ({forward}`TauCeti.epi_homologyMap_notMem_affineOpen`,
+  {forward}`TauCeti.isIso_homologyMap_notMem_affineOpen`).
 
-Specializing to `X = complexProjectiveZeroLocus p` for a finite family `p` of homogeneous
-polynomials whose dehomogenizations in chart `i` have surjective Jacobian at every common zero
-yields the corresponding relative homotopy and homology Lefschetz theorems in degrees below the
-affine complete-intersection dimension `n - |ι|`.
+Specializing to {forward_lean (ns := TauCeti)}`X = complexProjectiveZeroLocus p` for a finite family
+$`p` of homogeneous polynomials whose dehomogenizations in chart $`i` have surjective Jacobian at
+every common zero yields the corresponding relative homotopy and homology Lefschetz theorems in
+degrees below the affine complete-intersection dimension $`n - |\iota|`.
 
 ## Main results
 
-* `TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp`: for a compact space `X` with a map
-  `P : X → ℂℙⁿ` and a map `j : M → X` from a complex manifold whose affine coordinates under `P`
-  are a holomorphic immersion, a Morse function on `M` with critical points of high index,
-  nonpositive where `P` meets `H_i`.
-* `TauCeti.exists_openEmbedding_isMorse_affineChartInvOneAddDistSq`: a Morse function on `X \ H_i`
-  with critical points of high index, nonpositive on `X ∩ H_i`.
-* `TauCeti.subsingleton_relHomotopyGroup_notMem_affineOpen`,
-  `TauCeti.surjective_homotopyGroupMap_notMem_affineOpen`,
-  `TauCeti.bijective_homotopyGroupMap_notMem_affineOpen`: Milnor's Theorem 7.4 on relative
-  homotopy and homotopy-group maps of `(X, X ∩ H)`.
-* `TauCeti.isZero_singularHomology_notMem_affineOpen`,
-  `TauCeti.epi_homologyMap_notMem_affineOpen`,
-  `TauCeti.isIso_homologyMap_notMem_affineOpen`: direct cellular/Morse proof of the homological
-  weak Lefschetz theorem for `(X, X ∩ H)` with arbitrary abelian-category coefficients.
-* `TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_notMem_affineOpen`,
-  `TauCeti.surjective_homotopyGroupMap_complexProjectiveZeroLocus_notMem_affineOpen`,
-  `TauCeti.bijective_homotopyGroupMap_complexProjectiveZeroLocus_notMem_affineOpen`,
-  `TauCeti.isZero_singularHomology_complexProjectiveZeroLocus_notMem_affineOpen`,
-  `TauCeti.epi_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen`,
-  `TauCeti.isIso_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen`: specializations to
-  projective zero loci with smooth complete-intersection affine complement.
+* {forward}`TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp`: for a compact space $`X` with a
+  map $`P : X \to \mathbb{C}\mathbb{P}^n` and a map $`j : M \to X` from a complex manifold whose
+  affine coordinates under $`P` are a holomorphic immersion, a Morse function on $`M` with critical
+  points of high index, nonpositive where $`P` meets $`H_i`.
+* {forward}`TauCeti.exists_openEmbedding_isMorse_affineChartInvOneAddDistSq`: a Morse function on
+  $`X \setminus H_i` with critical points of high index, nonpositive on $`X \cap H_i`.
+* {forward}`TauCeti.subsingleton_relHomotopyGroup_notMem_affineOpen`,
+  {forward}`TauCeti.surjective_homotopyGroupMap_notMem_affineOpen`,
+  {forward}`TauCeti.bijective_homotopyGroupMap_notMem_affineOpen`: Milnor's Theorem 7.4 on relative
+  homotopy and homotopy-group maps of $`(X, X \cap H)`.
+* {forward}`TauCeti.isZero_singularHomology_notMem_affineOpen`,
+  {forward}`TauCeti.epi_homologyMap_notMem_affineOpen`,
+  {forward}`TauCeti.isIso_homologyMap_notMem_affineOpen`: direct cellular/Morse proof of the
+  homological weak Lefschetz theorem for $`(X, X \cap H)` with arbitrary abelian-category
+  coefficients.
+* {forward}`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_notMem_affineOpen`,
+  {forward}`TauCeti.surjective_homotopyGroupMap_complexProjectiveZeroLocus_notMem_affineOpen`,
+  {forward}`TauCeti.bijective_homotopyGroupMap_complexProjectiveZeroLocus_notMem_affineOpen`,
+  {forward}`TauCeti.isZero_singularHomology_complexProjectiveZeroLocus_notMem_affineOpen`,
+  {forward}`TauCeti.epi_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen`,
+  {forward}`TauCeti.isIso_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen`: specializations
+  to projective zero loci with smooth complete-intersection affine complement.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 7, Theorem 7.4.
-* A. Andreotti and T. Frankel, *The Lefschetz theorem on hyperplane sections*, Annals of
+* A. Andreotti and T. Frankel, _The Lefschetz theorem on hyperplane sections_, Annals of
   Mathematics (2) 69 (1959), 713–717.
 -/
 
@@ -112,14 +121,16 @@ section General
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {n : ℕ}
 
-/-- **A high-index Morse function off the preimage of a hyperplane.** Let `X` be a compact space
-with a continuous map `P : X → ℂℙⁿ`, and let `j : M → X` be a map from a complex manifold of finite
-dimension into the part of `X` sent into the standard affine chart `U_i`, such that
-`z ↦ affineChart i (P (j z))` is a holomorphic immersion `M → ℂⁿ`. Then there is a continuous
-function `F : X → ℝ`, bounded above, nonpositive where `P` meets the hyperplane `H_i`, positive
-elsewhere, with compact bands `F ⁻¹' [a, b]` for `0 < a ≤ b`, such that `F ∘ j` is a Morse function
-all of whose critical points have Morse index at least `dim_ℂ E`. The proof takes `F` to be
-`affineChartInvOneAddDistSq i c ∘ P` for a generic centre `c ∈ ℂⁿ`. -/
+/-- *A high-index Morse function off the preimage of a hyperplane.* Let {name}`X` be a compact space
+with a continuous map $`P : X \to \mathbb{C}\mathbb{P}^n`, and let $`j : M \to X` be a map from a
+complex manifold of finite dimension into the part of {name}`X` sent into the standard affine chart
+$`U_i`, such that $`z \mapsto \operatorname{affineChart}(i, P(j(z)))` is a holomorphic immersion
+$`M \to \mathbb{C}^n`. Then there is a continuous function $`F : X \to \mathbb{R}`, bounded above,
+nonpositive where {lean}`P` meets the hyperplane $`H_i`, positive elsewhere, with compact bands
+$`F^{-1}([a, b])` for $`0 < a \le b`, such that $`F \circ j` is a Morse function all of whose
+critical points have Morse index at least $`\dim_{\mathbb{C}} E`. The proof takes $`F` to be
+$`\operatorname{affineChartInvOneAddDistSq}(i, c) \circ P` for a generic centre
+$`c \in \mathbb{C}^n`. -/
 theorem exists_isMorse_affineChartInvOneAddDistSq_comp {X : Type*}
     [TopologicalSpace X] [CompactSpace X] {P : X → ℙ ℂ (Fin (n + 1) → ℂ)} (hP : Continuous P)
     (i : Fin (n + 1)) {M : Type*} [TopologicalSpace M] [SecondCountableTopology M]
@@ -150,13 +161,15 @@ theorem exists_isMorse_affineChartInvOneAddDistSq_comp {X : Type*}
     fun x hx ↦ (Projectivization.affineChartInvOneAddDistSq_pos_iff i c).2 hx,
     fun _ _ _ _ ↦ (isClosed_Icc.preimage hF).isCompact, hFj ▸ hindex⟩
 
-/-- **A high-index Morse function off a hyperplane section.** Let `X ⊆ ℂℙⁿ` be closed, with affine
-part `Z ⊆ ℂⁿ` in chart `i` a holomorphically immersed finite-dimensional complex manifold. Then
-there are an open embedding `j : Z → X` onto `X \ H_i` and a continuous function `F : X → ℝ`,
-bounded above, nonpositive off the range of `j` and on `X ∩ H_i`, positive off `X ∩ H_i`, with
-compact bands `F ⁻¹' [a, b]` for `0 < a ≤ b`, such that `F ∘ j` is a Morse function all of whose
-critical points have Morse index at least `dim_ℂ E`. The proof constructs `F` as
-`affineChartInvOneAddDistSq i c` for a generic centre `c ∈ ℂⁿ`. -/
+/-- *A high-index Morse function off a hyperplane section.* Let
+$`X \subseteq \mathbb{C}\mathbb{P}^n` be closed, with affine part $`Z \subseteq \mathbb{C}^n` in
+chart {lean}`i` a holomorphically immersed finite-dimensional complex manifold. Then there are an
+open embedding $`j : Z \to X` onto $`X \setminus H_i` and a continuous function
+$`F : X \to \mathbb{R}`, bounded above, nonpositive off the range of $`j` and on $`X \cap H_i`,
+positive off $`X \cap H_i`, with compact bands $`F^{-1}([a, b])` for $`0 < a \le b`, such that
+$`F \circ j` is a Morse function all of whose critical points have Morse index at least
+$`\dim_{\mathbb{C}} E`. The proof constructs $`F` as
+$`\operatorname{affineChartInvOneAddDistSq}(i, c)` for a generic centre $`c \in \mathbb{C}^n`. -/
 theorem exists_openEmbedding_isMorse_affineChartInvOneAddDistSq
     {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X) (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -197,10 +210,11 @@ theorem exists_openEmbedding_isMorse_affineChartInvOneAddDistSq
   exact ⟨⟨Projectivization.affineChart i (x : ℙ ℂ (Fin (n + 1) → ℂ)), by
     rw [mem_preimage, hl]; exact x.property⟩, Subtype.ext hl⟩
 
-/-- **Path-component surjectivity of a hyperplane section.** If `X ⊆ ℂℙⁿ` is closed, `X \ H_i` is a
-holomorphically immersed complex manifold of positive finite complex dimension, and `X ∩ H_i` admits
-a neighbourhood `W` in `X` whose inclusion `(X ∩ H_i) ↪ W` is a weak homotopy equivalence, then
-every point of `X` can be joined by a path in `X` to a point of `X ∩ H_i`. -/
+/-- *Path-component surjectivity of a hyperplane section.* If $`X \subseteq \mathbb{C}\mathbb{P}^n`
+is closed, $`X \setminus H_i` is a holomorphically immersed complex manifold of positive finite
+complex dimension, and $`X \cap H_i` admits a neighbourhood {lean}`W` in {name}`X` whose inclusion
+$`(X \cap H_i) \hookrightarrow W` is a weak homotopy equivalence, then every point of {name}`X` can
+be joined by a path in {name}`X` to a point of $`X \cap H_i`. -/
 theorem exists_joined_notMem_affineOpen {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X)
     (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -222,9 +236,9 @@ theorem exists_joined_notMem_affineOpen {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))
   exact hf.exists_joined_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex hW
     (exists_pos_sublevel_subset_of_mem_nhdsSet hF hpos hW_nhds) hd x
 
-/-- **Path-component injectivity of a hyperplane section.** When the affine complement has finite
-complex dimension at least `2`, two points of `X ∩ H_i` are joined by a path in `X` if and only if
-they are joined by a path in `X ∩ H_i`. -/
+/-- *Path-component injectivity of a hyperplane section.* When the affine complement has finite
+complex dimension at least $`2`, two points of $`X \cap H_i` are joined by a path in {name}`X` if
+and only if they are joined by a path in $`X \cap H_i`. -/
 theorem joined_notMem_affineOpen_iff {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X)
     (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -246,9 +260,9 @@ theorem joined_notMem_affineOpen_iff {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (
   exact hf.joined_subtypeVal_iff_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex hW
     (exists_pos_sublevel_subset_of_mem_nhdsSet hF hpos hW_nhds) hd
 
-/-- **Lefschetz hyperplane surjectivity on homotopy groups (Milnor, Theorem 7.4).** The inclusion
-`X ∩ H_i ↪ X` induces a surjection `π_k(X ∩ H_i, a₀) → π_k(X, a₀)` when `Z` has finite complex
-dimension greater than `k`. -/
+/-- *Lefschetz hyperplane surjectivity on homotopy groups (Milnor, Theorem 7.4).* The inclusion
+$`X \cap H_i \hookrightarrow X` induces a surjection $`\pi_k(X \cap H_i, a_0) \to \pi_k(X, a_0)`
+when {lean}`Z` has finite complex dimension greater than $`k`. -/
 theorem surjective_homotopyGroupMap_notMem_affineOpen {J : Type v} [Finite J]
     {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X) (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -273,9 +287,9 @@ theorem surjective_homotopyGroupMap_notMem_affineOpen {J : Type v} [Finite J]
   exact hf.surjective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex
     hW (exists_pos_sublevel_subset_of_mem_nhdsSet hF hpos hW_nhds) hJ a₀
 
-/-- **Lefschetz hyperplane bijectivity on homotopy groups (Milnor, Theorem 7.4).** The inclusion
-`X ∩ H_i ↪ X` induces a bijection `π_k(X ∩ H_i, a₀) → π_k(X, a₀)` when `Z` has finite complex
-dimension greater than `k + 1`. -/
+/-- *Lefschetz hyperplane bijectivity on homotopy groups (Milnor, Theorem 7.4).* The inclusion
+$`X \cap H_i \hookrightarrow X` induces a bijection $`\pi_k(X \cap H_i, a_0) \to \pi_k(X, a_0)` when
+{lean}`Z` has finite complex dimension greater than $`k + 1`. -/
 theorem bijective_homotopyGroupMap_notMem_affineOpen {J : Type v} [Finite J]
     {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X) (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -300,11 +314,12 @@ theorem bijective_homotopyGroupMap_notMem_affineOpen {J : Type v} [Finite J]
   exact hf.bijective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex
     hW (exists_pos_sublevel_subset_of_mem_nhdsSet hF hpos hW_nhds) hJ a₀
 
-/-- **Relative homotopy Lefschetz theorem (Milnor, Theorem 7.4).** Let `X ⊆ ℂℙⁿ` be closed, with
-affine part `X \ H_i ≅ Z` a holomorphically immersed complex manifold of finite complex dimension
-`d`, and let `W` be a neighbourhood of `X ∩ H_i` in `X` whose inclusion `(X ∩ H_i) ↪ W` is a weak
-homotopy equivalence. Then `π_{k+1}(X, X ∩ H_i, a₀) = 0` whenever `k + 1 < d`. No smoothness of `X`
-is assumed along `X ∩ H_i`. -/
+/-- *Relative homotopy Lefschetz theorem (Milnor, Theorem 7.4).* Let
+$`X \subseteq \mathbb{C}\mathbb{P}^n` be closed, with affine part $`X \setminus H_i \cong Z` a
+holomorphically immersed complex manifold of finite complex dimension $`d`, and let {lean}`W` be a
+neighbourhood of $`X \cap H_i` in {name}`X` whose inclusion $`(X \cap H_i) \hookrightarrow W` is a
+weak homotopy equivalence. Then $`\pi_{k+1}(X, X \cap H_i, a_0) = 0` whenever $`k + 1 < d`. No
+smoothness of {name}`X` is assumed along $`X \cap H_i`. -/
 theorem subsingleton_relHomotopyGroup_notMem_affineOpen {J : Type v} [Finite J]
     {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X) (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -332,10 +347,10 @@ section Homology
 
 variable {A_cat : Type v} [Category.{w} A_cat] [Abelian A_cat] [HasCoproducts.{0} A_cat]
 
-/-- **Homological Lefschetz epimorphism.** If `(X ∩ H_i) ↪ W` induces a singular homology
-isomorphism in degree `k` on a neighbourhood `W` of `X ∩ H_i` in `X`, then `(X ∩ H_i) ↪ X` induces
-an epimorphism `H_k(X ∩ H_i; R) ⟶ H_k(X; R)` when `Z` has finite complex dimension greater than
-`k`. -/
+/-- *Homological Lefschetz epimorphism.* If $`(X \cap H_i) \hookrightarrow W` induces a singular
+homology isomorphism in degree {lean}`k` on a neighbourhood {lean}`W` of $`X \cap H_i` in {name}`X`,
+then $`(X \cap H_i) \hookrightarrow X` induces an epimorphism $`H_k(X \cap H_i; R) \to H_k(X; R)`
+when {lean}`Z` has finite complex dimension greater than {lean}`k`. -/
 theorem epi_homologyMap_notMem_affineOpen {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X)
     (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -358,10 +373,10 @@ theorem epi_homologyMap_notMem_affineOpen {X : Set (ℙ ℂ (Fin (n + 1) → ℂ
   exact hf.epi_homologyMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex R hW
     (exists_pos_sublevel_subset_of_mem_nhdsSet hF hpos hW_nhds) hk
 
-/-- **Homological Lefschetz isomorphism.** If `(X ∩ H_i) ↪ W` induces a singular homology
-isomorphism in degree `k` on a neighbourhood `W` of `X ∩ H_i` in `X`, then `(X ∩ H_i) ↪ X` induces
-an isomorphism `H_k(X ∩ H_i; R) ≅ H_k(X; R)` when `Z` has finite complex dimension greater than
-`k + 1`. -/
+/-- *Homological Lefschetz isomorphism.* If $`(X \cap H_i) \hookrightarrow W` induces a singular
+homology isomorphism in degree {lean}`k` on a neighbourhood {lean}`W` of $`X \cap H_i` in {name}`X`,
+then $`(X \cap H_i) \hookrightarrow X` induces an isomorphism $`H_k(X \cap H_i; R) \cong H_k(X; R)`
+when {lean}`Z` has finite complex dimension greater than $`k + 1`. -/
 theorem isIso_homologyMap_notMem_affineOpen {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))} (hX : IsClosed X)
     (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -384,10 +399,11 @@ theorem isIso_homologyMap_notMem_affineOpen {X : Set (ℙ ℂ (Fin (n + 1) → �
   exact hf.isIso_homologyMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex R hW
     (exists_pos_sublevel_subset_of_mem_nhdsSet hF hpos hW_nhds) hk
 
-/-- **Homological weak Lefschetz theorem.** If `(X ∩ H_i) ↪ W` induces singular homology
-isomorphisms in degree `k` and (when `k > 0`) degree `k - 1` on a neighbourhood `W` of `X ∩ H_i` in
-`X`, then the relative singular homology `H_k(X, X ∩ H_i; R)` vanishes when `Z` has finite complex
-dimension greater than `k`, proved directly from high-index Morse cell attachments on `X \ H_i`. -/
+/-- *Homological weak Lefschetz theorem.* If $`(X \cap H_i) \hookrightarrow W` induces singular
+homology isomorphisms in degree {lean}`k` and (when $`k > 0`) degree $`k - 1` on a neighbourhood
+{lean}`W` of $`X \cap H_i` in {name}`X`, then the relative singular homology
+$`H_k(X, X \cap H_i; R)` vanishes when {lean}`Z` has finite complex dimension greater than
+{lean}`k`, proved directly from high-index Morse cell attachments on $`X \setminus H_i`. -/
 theorem isZero_singularHomology_notMem_affineOpen {X : Set (ℙ ℂ (Fin (n + 1) → ℂ))}
     (hX : IsClosed X) (i : Fin (n + 1)) {Z : Set (Fin n → ℂ)}
     (hZ : Projectivization.affineChart i '' (X ∩ Projectivization.affineOpen i) = Z)
@@ -419,7 +435,7 @@ section ZeroLocus
 
 variable {n : ℕ} {ι : Type*} [Fintype ι] {p : ι → MvPolynomial (Fin (n + 1)) ℂ} {d : ι → ℕ}
 
-/-- **Path-component surjectivity for a hyperplane section of a projective zero locus.** -/
+/-- *Path-component surjectivity for a hyperplane section of a projective zero locus.* -/
 theorem exists_joined_complexProjectiveZeroLocus_notMem_affineOpen
     (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),
@@ -441,7 +457,7 @@ theorem exists_joined_complexProjectiveZeroLocus_notMem_affineOpen
     (contMDiff_coe_affineZeroLocus hrank ∞) (injective_mfderiv_coe_affineZeroLocus hrank)
     hW hW_nhds (by simpa [Module.finrank_fin_fun] using hd) x
 
-/-- **Path-component injectivity for a hyperplane section of a projective zero locus.** -/
+/-- *Path-component injectivity for a hyperplane section of a projective zero locus.* -/
 theorem joined_complexProjectiveZeroLocus_notMem_affineOpen_iff
     (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),
@@ -464,11 +480,13 @@ theorem joined_complexProjectiveZeroLocus_notMem_affineOpen_iff
     (contMDiff_coe_affineZeroLocus hrank ∞) (injective_mfderiv_coe_affineZeroLocus hrank)
     hW hW_nhds (by simpa [Module.finrank_fin_fun] using hd)
 
-/-- **Relative homotopy Lefschetz theorem for a projective zero locus.** Let `X` be the zero locus
-in `ℂℙⁿ` of a finite family of homogeneous polynomials whose dehomogenizations in chart `i` have
-surjective Jacobian at every common zero, so `X \ H_i` is a smooth affine complete intersection of
-dimension `n - |ι|`. If `W` is a neighbourhood of `X ∩ H_i` in `X` whose inclusion `(X ∩ H_i) ↪ W`
-is a weak homotopy equivalence, then `π_{k+1}(X, X ∩ H_i, a₀) = 0` for `k + 1 < n - |ι|`. -/
+/-- *Relative homotopy Lefschetz theorem for a projective zero locus.* Let {name}`X` be the zero
+locus in $`\mathbb{C}\mathbb{P}^n` of a finite family of homogeneous polynomials whose
+dehomogenizations in chart {lean}`i` have surjective Jacobian at every common zero, so
+$`X \setminus H_i` is a smooth affine complete intersection of dimension $`n - |\iota|`. If
+{lean}`W` is a neighbourhood of $`X \cap H_i` in {name}`X` whose inclusion
+$`(X \cap H_i) \hookrightarrow W` is a weak homotopy equivalence, then
+$`\pi_{k+1}(X, X \cap H_i, a_0) = 0` for $`k + 1 < n - |\iota|`. -/
 theorem subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_notMem_affineOpen
     {J : Type v} [Finite J] (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),
@@ -493,9 +511,9 @@ theorem subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_notMem_affineOp
     (contMDiff_coe_affineZeroLocus hrank ∞) (injective_mfderiv_coe_affineZeroLocus hrank)
     hW hW_nhds (by simpa [Module.finrank_fin_fun] using hJ) a₀
 
-/-- **Homotopy-group surjectivity for a hyperplane section of a projective zero locus.** Under the
-same hypotheses, `(X ∩ H_i) ↪ X` induces a surjection `π_k(X ∩ H_i, a₀) → π_k(X, a₀)` for
-`k < n - |ι|`. -/
+/-- *Homotopy-group surjectivity for a hyperplane section of a projective zero locus.* Under the
+same hypotheses, $`(X \cap H_i) \hookrightarrow X` induces a surjection
+$`\pi_k(X \cap H_i, a_0) \to \pi_k(X, a_0)` for $`k < n - |\iota|`. -/
 theorem surjective_homotopyGroupMap_complexProjectiveZeroLocus_notMem_affineOpen
     {J : Type v} [Finite J] (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),
@@ -520,9 +538,9 @@ theorem surjective_homotopyGroupMap_complexProjectiveZeroLocus_notMem_affineOpen
     (contMDiff_coe_affineZeroLocus hrank ∞) (injective_mfderiv_coe_affineZeroLocus hrank)
     hW hW_nhds (by simpa [Module.finrank_fin_fun] using hJ) a₀
 
-/-- **Homotopy-group bijectivity for a hyperplane section of a projective zero locus.** Under the
-same hypotheses, `(X ∩ H_i) ↪ X` induces a bijection `π_k(X ∩ H_i, a₀) → π_k(X, a₀)` for
-`k + 1 < n - |ι|`. -/
+/-- *Homotopy-group bijectivity for a hyperplane section of a projective zero locus.* Under the same
+hypotheses, $`(X \cap H_i) \hookrightarrow X` induces a bijection
+$`\pi_k(X \cap H_i, a_0) \to \pi_k(X, a_0)` for $`k + 1 < n - |\iota|`. -/
 theorem bijective_homotopyGroupMap_complexProjectiveZeroLocus_notMem_affineOpen
     {J : Type v} [Finite J] (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),
@@ -551,7 +569,7 @@ section ZeroLocusHomology
 
 variable {A_cat : Type v} [Category.{w} A_cat] [Abelian A_cat] [HasCoproducts.{0} A_cat]
 
-/-- **Homological Lefschetz epimorphism for a projective zero locus.** -/
+/-- *Homological Lefschetz epimorphism for a projective zero locus.* -/
 theorem epi_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen
     (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),
@@ -574,7 +592,7 @@ theorem epi_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen
     (contMDiff_coe_affineZeroLocus hrank ∞) (injective_mfderiv_coe_affineZeroLocus hrank)
     R hW hW_nhds (by simpa [Module.finrank_fin_fun] using hk)
 
-/-- **Homological Lefschetz isomorphism for a projective zero locus.** -/
+/-- *Homological Lefschetz isomorphism for a projective zero locus.* -/
 theorem isIso_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen
     (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),
@@ -597,7 +615,7 @@ theorem isIso_homologyMap_complexProjectiveZeroLocus_notMem_affineOpen
     (contMDiff_coe_affineZeroLocus hrank ∞) (injective_mfderiv_coe_affineZeroLocus hrank)
     R hW hW_nhds (by simpa [Module.finrank_fin_fun] using hk)
 
-/-- **Homological weak Lefschetz theorem for a projective zero locus.** -/
+/-- *Homological weak Lefschetz theorem for a projective zero locus.* -/
 theorem isZero_singularHomology_complexProjectiveZeroLocus_notMem_affineOpen
     (hp : ∀ m, (p m).IsHomogeneous (d m)) (i : Fin (n + 1))
     (hrank : ∀ z ∈ affineZeroLocus fun m ↦ dehomogenize i (p m),

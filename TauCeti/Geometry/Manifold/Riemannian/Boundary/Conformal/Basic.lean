@@ -9,41 +9,54 @@ public import TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalFor
 public import TauCeti.Geometry.Manifold.Riemannian.Hessian.Conformal
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary under a conformal change of metric
 
-Let `M` be a manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, `g` a `C¹`
-Riemannian metric on `M` and `ĝ = f g` its rescaling by a positive `C¹` function `f`
-(`Bundle.ContMDiffRiemannianMetric.rescale`). For `f = e^{2φ}` this is the conformal change
-`ĝ = e^{2φ} g`. At a boundary point `q`, with `h_q(u, w) = g(dι u, dι w)` the induced metric of the
-boundary:
+Let $`M` be a manifold with boundary modelled on the half-space $`\mathcal{R}\partial (n + 1)`, $`g`
+a $`C^1` Riemannian metric on $`M` and $`\hat{g} = f g` its rescaling by a positive $`C^1` function
+$`f` ({name}`Bundle.ContMDiffRiemannianMetric.rescale`). For $`f = e^{2\varphi}` this is the
+conformal change $`\hat{g} = e^{2\varphi} g`. At a boundary point $`q`, with
+$`h_q(u, w) = g(d\iota\, u, d\iota\, w)` the induced metric of the boundary:
 
-* the gradient of every function is divided by `f`
-  (`Bundle.ContMDiffRiemannianMetric.mgradient_rescale`, in `Riemannian/Conformal.lean`);
-* the unit normals are divided by `√f`: `ν_out^ĝ = f(q)^(-1/2) ν_out` and
-  `ν_in^ĝ = f(q)^(-1/2) ν_in` (`outwardUnitNormal_rescale`, `inwardUnitNormal_rescale`), while the
-  induced metric is multiplied by `f(q)` (`boundaryInducedForm_rescale`);
+* the gradient of every function is divided by $`f`
+  ({name}`Bundle.ContMDiffRiemannianMetric.mgradient_rescale`, in
+  {module}`TauCeti.Geometry.Manifold.Riemannian.Conformal`);
+* the unit normals are divided by $`\sqrt{f}`:
+  $`\nu_{\mathrm{out}}^{\hat{g}} = f(q)^{-1/2} \nu_{\mathrm{out}}` and
+  $`\nu_{\mathrm{in}}^{\hat{g}} = f(q)^{-1/2} \nu_{\mathrm{in}}`
+  ({forward (full := Bundle.ContMDiffRiemannianMetric.outwardUnitNormal_rescale)}`outwardUnitNormal_rescale`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.inwardUnitNormal_rescale)}`inwardUnitNormal_rescale`),
+  while the induced metric is multiplied by $`f(q)`
+  ({forward (full := Bundle.ContMDiffRiemannianMetric.boundaryInducedForm_rescale)}`boundaryInducedForm_rescale`);
 * the second fundamental form of the boundary changes by
-  `II^ĝ_q(u, w) = √(f q) (II_q(u, w) - (2 f q)⁻¹ df_q(ν_in) h_q(u, w))`
-  (`boundarySecondFundamentalForm_rescale`). For `f = e^{2φ}` this is
-  `II^ĝ_q = e^{φ(q)} (II_q - dφ_q(ν_in) h_q)`.
+  $`\mathrm{II}^{\hat{g}}_q(u, w) = \sqrt{f(q)} \left(\mathrm{II}_q(u, w) - (2 f(q))^{-1} df_q(\nu_{\mathrm{in}}) h_q(u, w)\right)`
+  ({forward (full := Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale)}`boundarySecondFundamentalForm_rescale`).
+  For $`f = e^{2\varphi}` this is
+  $`\mathrm{II}^{\hat{g}}_q = e^{\varphi(q)} \left(\mathrm{II}_q - d\varphi_q(\nu_{\mathrm{in}}) h_q\right)`.
 
-In particular a constant factor `c² > 0` gives `II^{c² g} = c II`
-(`boundarySecondFundamentalForm_rescale_const`), and when `df_q(ν_in) = 0` the second fundamental
-form is multiplied by `√(f q)`, so the sign of `II_q(u, u)` is preserved
-(`boundarySecondFundamentalForm_rescale_of_mvfderiv_inwardUnitNormal_eq_zero`). All declarations
-of this file are in the `Bundle.ContMDiffRiemannianMetric` namespace, for dot notation on `g`.
+In particular a constant factor $`c^2 > 0` gives $`\mathrm{II}^{c^2 g} = c\, \mathrm{II}`
+({forward (full := Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale_const)}`boundarySecondFundamentalForm_rescale_const`),
+and when $`df_q(\nu_{\mathrm{in}}) = 0` the second fundamental form is multiplied by $`\sqrt{f q}`,
+so the sign of $`\mathrm{II}_q(u, u)` is preserved
+({forward (full := Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale_of_mvfderiv_inwardUnitNormal_eq_zero)}`boundarySecondFundamentalForm_rescale_of_mvfderiv_inwardUnitNormal_eq_zero`).
+All declarations of this file are in the {name}`Bundle.ContMDiffRiemannianMetric` namespace, for dot
+notation on $`g`.
 
-The proof writes `II` through the normal coordinate `x⁰` of the preferred chart at `q`,
-`II_q(u, w) = Hess ψ(dι u, dι w) / |grad ψ(q)|` for `ψ = -x⁰`, and combines the conformal Hessian
-formula `Bundle.ContMDiffRiemannianMetric.hessian_rescale` (whose correction terms involving
-`dψ(dι u)` and `dψ(dι w)` vanish) with `|grad_ĝ ψ|_ĝ = f^(-1/2) |grad_g ψ|_g`
-(`Bundle.ContMDiffRiemannianMetric.norm_mgradient_rescale`).
+The proof writes $`\mathrm{II}` through the normal coordinate $`x^0` of the preferred chart at $`q`,
+$`\mathrm{II}_q(u, w) = \operatorname{Hess} \psi(d\iota\, u, d\iota\, w) / |\operatorname{grad} \psi(q)|`
+for $`\psi = -x^0`, and combines the conformal Hessian formula
+{name}`Bundle.ContMDiffRiemannianMetric.hessian_rescale` (whose correction terms involving
+$`d\psi(d\iota\, u)` and $`d\psi(d\iota\, w)` vanish) with
+$`|\operatorname{grad}_{\hat{g}} \psi|_{\hat{g}} = f^{-1/2} |\operatorname{grad}_g \psi|_g`
+({name}`Bundle.ContMDiffRiemannianMetric.norm_mgradient_rescale`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 7 and 8.
 -/
 
@@ -68,8 +81,8 @@ variable [IsManifold (𝓡∂ (n + 1)) 1 M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x))
   {f : M → ℝ} (hf : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x)
 
-/-- **The induced metric of the boundary under a rescaling**: for `ĝ = f g`,
-`h^ĝ_q = f(q) h_q`. -/
+/-- *The induced metric of the boundary under a rescaling*: for $`\hat{g} = f g`,
+$`h^{\hat{g}}_q = f(q) h_q`. -/
 theorem boundaryInducedForm_rescale (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -90,8 +103,8 @@ variable [IsManifold (𝓡∂ (n + 1)) 1 M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x))
   {f : M → ℝ} (hf : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x)
 
-/-- **The outward unit normal under a rescaling**: for `ĝ = f g`,
-`ν_out^ĝ(q) = f(q)^(-1/2) ν_out(q)`. -/
+/-- *The outward unit normal under a rescaling*: for $`\hat{g} = f g`,
+$`\nu_{\mathrm{out}}^{\hat{g}}(q) = f(q)^{-1/2} \nu_{\mathrm{out}}(q)`. -/
 theorem outwardUnitNormal_rescale (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;
@@ -122,8 +135,8 @@ theorem outwardUnitNormal_rescale (q : (𝓡∂ (n + 1)).boundary M) :
   · rw [inner_riemannianBundle, rescale_inner, map_smul, smul_apply, horth]
     simp
 
-/-- **The inward unit normal under a rescaling**: for `ĝ = f g`,
-`ν_in^ĝ(q) = f(q)^(-1/2) ν_in(q)`. -/
+/-- *The inward unit normal under a rescaling*: for $`\hat{g} = f g`,
+$`\nu_{\mathrm{in}}^{\hat{g}}(q) = f(q)^{-1/2} \nu_{\mathrm{in}}(q)`. -/
 theorem inwardUnitNormal_rescale (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;
@@ -152,10 +165,12 @@ variable [IsManifold (𝓡∂ (n + 1)) 2 M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x))
   {f : M → ℝ} (hf : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x)
 
-/-- **The second fundamental form of the boundary under a rescaling.** For `ĝ = f g` with `f`
-positive and `C¹` and a `C¹` metric `g`, at `q ∈ ∂M`,
-`II^ĝ_q(u, w) = √(f q) (II_q(u, w) - (2 f q)⁻¹ df_q(ν_in) g(dι u, dι w))`, where `ν_in` is the
-inward unit normal of `g`. For `f = e^{2φ}` this is `II^ĝ_q = e^{φ(q)} (II_q - dφ_q(ν_in) h_q)`. -/
+/-- *The second fundamental form of the boundary under a rescaling.* For $`\hat{g} = f g` with
+{lean}`f` positive and $`C^1` and a $`C^1` metric {lean}`g`, at $`q \in \partial M`,
+$`\mathrm{II}^{\hat{g}}_q(u, w) = \sqrt{f(q)} \left(\mathrm{II}_q(u, w) - (2 f(q))^{-1} df_q(\nu_{\mathrm{in}}) g(d\iota\, u, d\iota\, w)\right)`,
+where $`\nu_{\mathrm{in}}` is the inward unit normal of {lean}`g`. For $`f = e^{2\varphi}` this is
+$`\mathrm{II}^{\hat{g}}_q = e^{\varphi(q)} \left(\mathrm{II}_q - d\varphi_q(\nu_{\mathrm{in}}) h_q\right)`.
+-/
 theorem boundarySecondFundamentalForm_rescale (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -204,8 +219,9 @@ theorem boundarySecondFundamentalForm_rescale (hk : 1 ≤ k) (q : (𝓡∂ (n + 
   field_simp
   ring
 
-/-- If `df_q(ν_in) = 0`, rescaling the metric by `f` multiplies the second fundamental form at `q`
-by `√(f q)`; in particular the sign of `II_q(u, u)` is preserved. -/
+/-- If $`df_q(\nu_{\mathrm{in}}) = 0`, rescaling the metric by {lean}`f` multiplies the second
+fundamental form at {lean}`q` by {lean}`√(f q)`; in particular the sign of $`\mathrm{II}_q(u, u)` is
+preserved. -/
 theorem boundarySecondFundamentalForm_rescale_of_mvfderiv_inwardUnitNormal_eq_zero (hk : 1 ≤ k)
     {q : (𝓡∂ (n + 1)).boundary M}
     (hq : mvfderiv (𝓡∂ (n + 1)) f q
@@ -225,7 +241,7 @@ theorem boundarySecondFundamentalForm_rescale_of_mvfderiv_inwardUnitNormal_eq_ze
   rw [boundarySecondFundamentalForm_rescale g hf hf_pos hk q u w, hq, mul_zero, zero_mul,
     sub_zero]
 
-/-- **Constant rescaling**: for a constant `c > 0`, `II^{c² g} = c II`. -/
+/-- *Constant rescaling*: for a constant $`c > 0`, $`\mathrm{II}^{c^2 g} = c\, \mathrm{II}`. -/
 theorem boundarySecondFundamentalForm_rescale_const (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c)
     (q : (𝓡∂ (n + 1)).boundary M) (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=

@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Examples.Sphere
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Outward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outward criterion on the closed unit ball and on a half-space
 
-A regular domain `{ρ ≥ 0}` is the regular sublevel `{φ ≤ 0}` of `φ = -ρ`, and a tangent vector at
-a boundary point points outward exactly when `dφ(dj v) > 0`
-(`TauCeti.isOutwardPointing_scalarRegularSublevel_iff_mfderiv`). Two examples fix the sign.
+A regular domain $`\{\rho \ge 0\}` is the regular sublevel $`\{\varphi \le 0\}` of
+$`\varphi = -\rho`, and a tangent vector at a boundary point points outward exactly when
+$`d\varphi(dj\, v) > 0` ({name}`TauCeti.isOutwardPointing_scalarRegularSublevel_iff_mfderiv`). Two
+examples fix the sign.
 
-* **The closed unit ball** `{‖x‖² ≤ 1}` in a real inner product space of dimension `n + 1`, the
-  sublevel of `‖x‖²` at the regular value `1`, that is `φ = ‖x‖² - 1`: at a point `x` of the unit
-  sphere, `dφ(w) = 2 ⟪x, w⟫`, so `v` points outward iff
-  `⟪x, dj v⟫ > 0` (`TauCeti.isOutwardPointing_normSqSublevel_iff`). The vector over the radius `x`
-  points outward and the one over `-x` does not
-  (`TauCeti.isOutwardPointing_normSqSublevel_of_mfderiv_eq_self`,
-  `TauCeti.not_isOutwardPointing_normSqSublevel_of_mfderiv_eq_neg_self`).
-* **The half-space** `{x₀ ≥ 0}` in `ℝⁿ⁺¹`, with `ρ = x₀` and `φ = -x₀`: `v` points outward iff
-  `(dj v)₀ < 0` (`TauCeti.isOutwardPointing_halfSpaceSublevel_iff`), so the vector over `-e₀`
-  points outward and the one over `e₀` does not
-  (`TauCeti.isOutwardPointing_halfSpaceSublevel_of_mfderiv_eq_neg_single`,
-  `TauCeti.not_isOutwardPointing_halfSpaceSublevel_of_mfderiv_eq_single`).
+* *The closed unit ball* $`\{\|x\|^2 \le 1\}` in a real inner product space of dimension $`n + 1`,
+  the sublevel of $`\|x\|^2` at the regular value $`1`, that is $`\varphi = \|x\|^2 - 1`: at a point
+  $`x` of the unit sphere, $`d\varphi(w) = 2 \langle x, w \rangle`, so $`v` points outward iff
+  $`\langle x, dj\, v \rangle > 0` ({forward}`TauCeti.isOutwardPointing_normSqSublevel_iff`). The
+  vector over the radius $`x` points outward and the one over $`-x` does not
+  ({forward}`TauCeti.isOutwardPointing_normSqSublevel_of_mfderiv_eq_self`,
+  {forward}`TauCeti.not_isOutwardPointing_normSqSublevel_of_mfderiv_eq_neg_self`).
+* *The half-space* $`\{x_0 \ge 0\}` in $`\mathbb{R}^{n+1}`, with $`\rho = x_0` and
+  $`\varphi = -x_0`: $`v` points outward iff $`(dj v)_0 < 0`
+  ({forward}`TauCeti.isOutwardPointing_halfSpaceSublevel_iff`), so the vector over $`-e_0` points
+  outward and the one over $`e_0` does not
+  ({forward}`TauCeti.isOutwardPointing_halfSpaceSublevel_of_mfderiv_eq_neg_single`,
+  {forward}`TauCeti.not_isOutwardPointing_halfSpaceSublevel_of_mfderiv_eq_single`).
 
-Reading the criterion with `ρ` in place of `φ` would make the radius inward on the sphere and `e₀`
-outward on the half-space.
+Reading the criterion with $`\rho` in place of $`\varphi` would make the radius inward on the sphere
+and $`e_0` outward on the half-space.
 -/
 
 public section
@@ -46,9 +51,9 @@ section Ball
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (finrank ℝ E = n + 1)]
 
-/-- **The outward criterion on the closed unit ball.** At a point `x` of the unit sphere, a tangent
-vector `v` of the closed unit ball `{‖x‖² ≤ 1}`, with its sublevel atlas, points outward iff
-`⟪x, dj v⟫ > 0`, where `j` is the inclusion. -/
+/-- *The outward criterion on the closed unit ball.* At a point {lean}`x` of the unit sphere, a
+tangent vector {lean}`v` of the closed unit ball $`\{\|x\|^2 \le 1\}`, with its sublevel atlas,
+points outward iff $`\langle x, dj\, v \rangle > 0`, where $`j` is the inclusion. -/
 theorem isOutwardPointing_normSqSublevel_iff {x : {x : E | ‖x‖ ^ 2 ≤ 1}}
     (hx : ‖(x : E)‖ ^ 2 = 1)
     (v : letI := normSqSublevelChartedSpace (E := E) one_pos (Fact.out : finrank ℝ E = n + 1)
@@ -64,8 +69,8 @@ theorem isOutwardPointing_normSqSublevel_iff {x : {x : E | ‖x‖ ^ 2 ≤ 1}}
   rw [ContinuousLinearEquiv.coe_coe, NormedSpace.fromTangentSpace_apply]
   exact ⟨fun h ↦ pos_of_mul_pos_right h zero_le_two, fun h ↦ mul_pos zero_lt_two h⟩
 
-/-- On the closed unit ball, the tangent vector over the radius `x` at a point `x` of the unit
-sphere points outward. -/
+/-- On the closed unit ball, the tangent vector over the radius {lean}`x` at a point {lean}`x` of
+the unit sphere points outward. -/
 theorem isOutwardPointing_normSqSublevel_of_mfderiv_eq_self {x : {x : E | ‖x‖ ^ 2 ≤ 1}}
     (hx : ‖(x : E)‖ ^ 2 = 1)
     {v : letI := normSqSublevelChartedSpace (E := E) one_pos (Fact.out : finrank ℝ E = n + 1)
@@ -77,8 +82,8 @@ theorem isOutwardPointing_normSqSublevel_of_mfderiv_eq_self {x : {x : E | ‖x�
   rw [isOutwardPointing_normSqSublevel_iff hx, hv, real_inner_self_eq_norm_sq, hx]
   exact one_pos
 
-/-- On the closed unit ball, the tangent vector over `-x` at a point `x` of the unit sphere does
-not point outward. -/
+/-- On the closed unit ball, the tangent vector over $`-x` at a point {lean}`x` of the unit sphere
+does not point outward. -/
 theorem not_isOutwardPointing_normSqSublevel_of_mfderiv_eq_neg_self {x : {x : E | ‖x‖ ^ 2 ≤ 1}}
     (hx : ‖(x : E)‖ ^ 2 = 1)
     {v : letI := normSqSublevelChartedSpace (E := E) one_pos (Fact.out : finrank ℝ E = n + 1)
@@ -97,14 +102,14 @@ section HalfSpace
 
 variable {n : ℕ}
 
-/-- The function `x ↦ -x₀` on `ℝⁿ⁺¹` is `C^k` for every `k`. -/
+/-- The function $`x \mapsto -x_0` on $`\mathbb{R}^{n+1}` is $`C^k` for every {lean}`k`. -/
 theorem contMDiff_neg_apply_zero {k : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) 𝓘(ℝ) k
       (fun x : EuclideanSpace ℝ (Fin (n + 1)) ↦ -x 0) :=
   (EuclideanSpace.proj (0 : Fin (n + 1)) : EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] ℝ).contDiff.neg
     |>.contMDiff
 
-/-- The derivative of `x ↦ -x₀` on `ℝⁿ⁺¹` is `w ↦ -w₀`. -/
+/-- The derivative of $`x \mapsto -x_0` on $`\mathbb{R}^{n+1}` is $`w \mapsto -w_0`. -/
 private theorem fderiv_neg_apply_zero_apply (x w : EuclideanSpace ℝ (Fin (n + 1))) :
     fderiv ℝ (fun x : EuclideanSpace ℝ (Fin (n + 1)) ↦ -x 0) x w = -w 0 := by
   have h : HasFDerivAt (fun x : EuclideanSpace ℝ (Fin (n + 1)) ↦ -x 0)
@@ -113,8 +118,8 @@ private theorem fderiv_neg_apply_zero_apply (x w : EuclideanSpace ℝ (Fin (n + 
       (EuclideanSpace.proj (0 : Fin (n + 1)) : EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] ℝ)).neg
   rw [h.fderiv, neg_apply, PiLp.proj_apply]
 
-/-- Every value of `x ↦ -x₀` on `ℝⁿ⁺¹` is regular: its derivative is the nonzero linear form
-`w ↦ -w₀`. -/
+/-- Every value of $`x \mapsto -x_0` on $`\mathbb{R}^{n+1}` is regular: its derivative is the
+nonzero linear form $`w \mapsto -w_0`. -/
 theorem isRegularValue_neg_apply_zero (c : ℝ) :
     IsRegularValue 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) 𝓘(ℝ)
       (fun x : EuclideanSpace ℝ (Fin (n + 1)) ↦ -x 0) c := by
@@ -127,8 +132,9 @@ theorem isRegularValue_neg_apply_zero (c : ℝ) :
   simp
 
 variable (n) in
-/-- The sublevel atlas `TauCeti.scalarRegularSublevelChartedSpace` of the half-space
-`{-x₀ ≤ 0} = {x₀ ≥ 0}` in `ℝⁿ⁺¹`, modelled on `EuclideanHalfSpace (n + 1)`. -/
+/-- The sublevel atlas {name}`TauCeti.scalarRegularSublevelChartedSpace` of the half-space
+$`\{-x_0 \le 0\} = \{x_0 \ge 0\}` in $`\mathbb{R}^{n+1}`, modelled on
+{lean}`EuclideanHalfSpace (n + 1)`. -/
 noncomputable abbrev halfSpaceSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) {x : EuclideanSpace ℝ (Fin (n + 1)) | -x 0 ≤ 0} :=
   scalarRegularSublevelChartedSpace contMDiff_neg_apply_zero (isRegularValue_neg_apply_zero 0)
@@ -136,9 +142,9 @@ noncomputable abbrev halfSpaceSublevelChartedSpace :
 
 attribute [local instance] halfSpaceSublevelChartedSpace
 
-/-- **The outward criterion on a half-space.** At a point `x` of the hyperplane `{x₀ = 0}`, a
-tangent vector `v` of the half-space `{-x₀ ≤ 0} = {x₀ ≥ 0}`, with its sublevel atlas, points
-outward iff `(dj v)₀ < 0`, where `j` is the inclusion. -/
+/-- *The outward criterion on a half-space.* At a point {lean}`x` of the hyperplane $`\{x_0 = 0\}`,
+a tangent vector {lean}`v` of the half-space $`\{-x_0 \le 0\} = \{x_0 \ge 0\}`, with its sublevel
+atlas, points outward iff $`(dj v)_0 < 0`, where $`j` is the inclusion. -/
 theorem isOutwardPointing_halfSpaceSublevel_iff
     {x : {x : EuclideanSpace ℝ (Fin (n + 1)) | -x 0 ≤ 0}}
     (hx : -(x : EuclideanSpace ℝ (Fin (n + 1))) 0 = 0) (v : TangentSpace (𝓡∂ (n + 1)) x) :
@@ -149,8 +155,8 @@ theorem isOutwardPointing_halfSpaceSublevel_iff
     mvfderiv_eq_fderiv, ContinuousLinearMap.comp_apply, fderiv_neg_apply_zero_apply]
   rw [ContinuousLinearEquiv.coe_coe, NormedSpace.fromTangentSpace_apply, neg_pos]
 
-/-- On the half-space `{x₀ ≥ 0}`, the tangent vector over `-e₀` at a point of the hyperplane
-`{x₀ = 0}` points outward. -/
+/-- On the half-space $`\{x_0 \ge 0\}`, the tangent vector over $`-e_0` at a point of the hyperplane
+$`\{x_0 = 0\}` points outward. -/
 theorem isOutwardPointing_halfSpaceSublevel_of_mfderiv_eq_neg_single
     {x : {x : EuclideanSpace ℝ (Fin (n + 1)) | -x 0 ≤ 0}}
     (hx : -(x : EuclideanSpace ℝ (Fin (n + 1))) 0 = 0) {v : TangentSpace (𝓡∂ (n + 1)) x}
@@ -161,8 +167,8 @@ theorem isOutwardPointing_halfSpaceSublevel_of_mfderiv_eq_neg_single
   rw [isOutwardPointing_halfSpaceSublevel_iff hx, hv]
   simp
 
-/-- On the half-space `{x₀ ≥ 0}`, the tangent vector over `e₀` at a point of the hyperplane
-`{x₀ = 0}` does not point outward. -/
+/-- On the half-space $`\{x_0 \ge 0\}`, the tangent vector over $`e_0` at a point of the hyperplane
+$`\{x_0 = 0\}` does not point outward. -/
 theorem not_isOutwardPointing_halfSpaceSublevel_of_mfderiv_eq_single
     {x : {x : EuclideanSpace ℝ (Fin (n + 1)) | -x 0 ≤ 0}}
     (hx : -(x : EuclideanSpace ℝ (Fin (n + 1))) 0 = 0) {v : TangentSpace (𝓡∂ (n + 1)) x}

@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalForm.Isometry
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Weingarten.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Weingarten map, principal curvatures and mean curvature
 
-An isometry `Φ : M → M'` of Riemannian manifolds with boundary maps `∂M` onto `∂M'` and carries
-`T_q∂M` onto `T_{Φ q}∂M'`: tangent vectors `u ∈ T_q∂M` and `u' ∈ T_{Φ q}∂M'` correspond
-(`TauCeti.BoundaryTangentCorr`) when `dι' u' = dΦ (dι u)`, that is, when `u'` is the image of `u`
-under the boundary tangent map `TauCeti.boundaryTangentMap`
-(`TauCeti.RiemannianIsometry.boundaryTangentCorr_boundaryTangentMap`). This file shows that `Φ`
-preserves the extrinsic geometry of the boundary built on the second fundamental form:
+An isometry $`\Phi : M \to M'` of Riemannian manifolds with boundary maps $`\partial M` onto
+$`\partial M'` and carries $`T_q\partial M` onto $`T_{\Phi q}\partial M'`: tangent vectors
+$`u \in T_q\partial M` and $`u' \in T_{\Phi q}\partial M'` correspond
+({name}`TauCeti.BoundaryTangentCorr`) when $`d\iota'(u') = d\Phi(d\iota(u))`, that is, when $`u'` is
+the image of $`u` under the boundary tangent map {name}`TauCeti.boundaryTangentMap`
+({name}`TauCeti.RiemannianIsometry.boundaryTangentCorr_boundaryTangentMap`). This file shows that
+$`\Phi` preserves the extrinsic geometry of the boundary built on the second fundamental form:
 
-* the Weingarten map: if `u` and `u'` correspond, so do `S_q u` and `S'_{Φ q} u'`
-  (`TauCeti.RiemannianIsometry.boundaryWeingarten_map`), that is `(Φ|∂M)^* S' = S`;
-* the principal curvatures and the mean curvature, `κ'(Φ q) = κ(q)` and `H'(Φ q) = H(q)`
-  (`TauCeti.RiemannianIsometry.boundaryPrincipalCurvatures_map`,
-  `TauCeti.RiemannianIsometry.boundaryMeanCurvature_map`).
+* the Weingarten map: if $`u` and $`u'` correspond, so do $`S_q u` and $`S'_{\Phi q} u'`
+  ({forward}`TauCeti.RiemannianIsometry.boundaryWeingarten_map`), that is
+  $`(\Phi|_{\partial M})^* S' = S`;
+* the principal curvatures and the mean curvature, $`\kappa'(\Phi q) = \kappa(q)` and
+  $`H'(\Phi q) = H(q)` ({forward}`TauCeti.RiemannianIsometry.boundaryPrincipalCurvatures_map`,
+  {forward}`TauCeti.RiemannianIsometry.boundaryMeanCurvature_map`).
 
-The Weingarten map is determined by `h(S_q u, w) = II_q(u, w)`, and both the induced metric `h`
-and the second fundamental form are natural (`TauCeti.RiemannianIsometry.boundaryInducedForm_map`,
-`TauCeti.RiemannianIsometry.boundarySecondFundamentalForm_map`).
+The Weingarten map is determined by $`h(S_q u, w) = \mathrm{II}_q(u, w)`, and both the induced
+metric $`h` and the second fundamental form are natural
+({name}`TauCeti.RiemannianIsometry.boundaryInducedForm_map`,
+{name}`TauCeti.RiemannianIsometry.boundarySecondFundamentalForm_map`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -57,9 +63,9 @@ namespace RiemannianIsometry
 
 variable (Φ : RiemannianIsometry (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) M M') (q : (𝓡∂ (n + 1)).boundary M)
 
-/-- **Naturality of the Weingarten map of the boundary.** If `u ∈ T_q∂M` corresponds under an
-isometry `Φ` to `u' ∈ T_{Φ q}∂M'`, then `S_q u` corresponds to `S'_{Φ q} u'`:
-`dι' (S'_{Φ q} u') = dΦ (dι (S_q u))`. -/
+/-- *Naturality of the Weingarten map of the boundary.* If $`u \in T_q\partial M` corresponds under
+an isometry {lean}`Φ` to $`u' \in T_{\Phi q}\partial M'`, then $`S_q u` corresponds to
+$`S'_{\Phi q} u'`: $`d\iota'(S'_{\Phi q} u') = d\Phi(d\iota(S_q u))`. -/
 theorem boundaryWeingarten_map {u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q}
     {u' : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (⟨Φ q, Φ.apply_mem_boundary q.property⟩ : (𝓡∂ (n + 1)).boundary M')}
@@ -80,8 +86,8 @@ theorem boundaryWeingarten_map {u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (F
   rw [h]
   exact hL _
 
-/-- **Naturality of the principal curvatures of the boundary**: an isometry `Φ` preserves them,
-`κ'(Φ q) = κ(q)`. -/
+/-- *Naturality of the principal curvatures of the boundary*: an isometry {lean}`Φ` preserves them,
+$`\kappa'(\Phi q) = \kappa(q)`. -/
 @[simp]
 theorem boundaryPrincipalCurvatures_map :
     boundaryPrincipalCurvatures (⟨Φ q, Φ.apply_mem_boundary q.property⟩ :
@@ -96,8 +102,8 @@ theorem boundaryPrincipalCurvatures_map :
   rw [Φ.boundaryWeingarten_map q (hL _), boundaryWeingarten_boundaryPrincipalDirection, map_smul,
     map_smul, map_smul, hL]
 
-/-- **Naturality of the mean curvature of the boundary**: an isometry `Φ` preserves it,
-`H'(Φ q) = H(q)`. -/
+/-- *Naturality of the mean curvature of the boundary*: an isometry {lean}`Φ` preserves it,
+$`H'(\Phi q) = H(q)`. -/
 @[simp]
 theorem boundaryMeanCurvature_map :
     boundaryMeanCurvature (⟨Φ q, Φ.apply_mem_boundary q.property⟩ :

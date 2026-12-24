@@ -7,42 +7,49 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Topology.PL.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PL structure groupoid
 
-Mathlib builds a manifold out of a `StructureGroupoid` on the model space: `contDiffGroupoid n I`
-for smooth manifolds, `continuousGroupoid H` for topological ones. Between the two sits the
-piecewise-linear structure, and Mathlib has nothing for it. This file supplies it, in the same
-shape as `contDiffGroupoid`: a `Pregroupoid` whose property is "PL when read in the model through
-`I`", and the `StructureGroupoid` it generates.
+Mathlib builds a manifold out of a {name}`StructureGroupoid` on the model space:
+$`\operatorname{contDiffGroupoid}(n, I)` for smooth manifolds,
+$`\operatorname{continuousGroupoid}(H)` for topological ones. Between the two sits the
+piecewise-linear structure, and Mathlib has nothing for it. This file supplies it, in the same shape
+as {name}`contDiffGroupoid`: a {name}`Pregroupoid` whose property is "PL when read in the model
+through $`I`", and the {name}`StructureGroupoid` it generates.
 
-Given a model with corners `I : ModelWithCorners ℝ E H`, a map `f : H → H` is declared PL on
-`s : Set H` when `I ∘ f ∘ I.symm` is piecewise linear (`TauCeti.IsPLOn`) on
-`I.symm ⁻¹' s ∩ range I`. Reading the property in the model this way — exactly as
-`contDiffPregroupoid` does — is what makes the definition apply verbatim to the half-space and
-quadrant models, so PL manifolds with boundary and with corners come out of the same definition as
-boundaryless ones, with no separate half-space predicate.
+Given a model with corners $`I` of type {name}`ModelWithCorners` over $`\mathbb{R}`, $`E` and $`H`,
+a map $`f : H \to H` is declared PL on $`s \subseteq H` when $`I \circ f \circ I^{-1}` is piecewise
+linear ({name}`TauCeti.IsPLOn`) on $`(I^{-1})^{-1}(s) \cap \operatorname{range}(I)`. Reading the
+property in the model this way — exactly as {name}`contDiffPregroupoid` does — is what makes the
+definition apply verbatim to the half-space and quadrant models, so PL manifolds with boundary and
+with corners come out of the same definition as boundaryless ones, with no separate half-space
+predicate.
 
-A *PL manifold* is then a charted space `M` over `H` with `HasGroupoid M (PLGroupoid I)`. No new
-structure is introduced for it, matching Mathlib's treatment of `IsManifold`.
+A _PL manifold_ is then a charted space $`M` over $`H` with {name}`HasGroupoid` for $`M` and
+{forward}`TauCeti.PLGroupoid` $`I`. No new structure is introduced for it, matching Mathlib's
+treatment of {name}`IsManifold`.
 
 ## Main definitions
 
-* `TauCeti.PLPregroupoid`: the pregroupoid of maps of `H` that are PL read in the model.
-* `TauCeti.PLGroupoid`: the structure groupoid of PL open partial homeomorphisms of `H`.
+* {forward}`TauCeti.PLPregroupoid`: the pregroupoid of maps of $`H` that are PL read in the model.
+* {forward}`TauCeti.PLGroupoid`: the structure groupoid of PL open partial homeomorphisms of $`H`.
 
 ## Main results
 
-* `TauCeti.PLGroupoid_le_continuousGroupoid`: the forgetful inclusion "PL implies Top".
-* `TauCeti.ofSet_mem_PLGroupoid` and the `ClosedUnderRestriction (PLGroupoid I)` instance: the
-  identity of an open set is PL, so the groupoid is closed under restriction. `HasGroupoid` does
-  not itself ask for this, but the standard constructions downstream of it do — restricting a
-  chart to an open subset (`StructureGroupoid.restr_mem_maximalAtlas`) and the charted-space
-  structure an open subset inherits (`TopologicalSpace.Opens.instHasGroupoid`) both take
-  `ClosedUnderRestriction` as an instance argument.
+* {forward}`TauCeti.PLGroupoid_le_continuousGroupoid`: the forgetful inclusion "PL implies Top".
+* {forward}`TauCeti.ofSet_mem_PLGroupoid` and the {name}`ClosedUnderRestriction`
+  ({forward}`TauCeti.PLGroupoid` $`I`) instance: the identity of an open set is PL, so the groupoid
+  is closed under restriction. {name}`HasGroupoid` does not itself ask for this, but the standard
+  constructions downstream of it do — restricting a chart to an open subset
+  ({name}`restr_mem_maximalAtlas`) and the charted-space structure an open subset
+  inherits ({name}`TopologicalSpace.Opens.instHasGroupoid`) both take {name}`ClosedUnderRestriction`
+  as an instance argument.
 
-There is deliberately no inclusion in the other direction against `contDiffGroupoid`: a smooth
+There is deliberately no inclusion in the other direction against {name}`contDiffGroupoid`: a smooth
 transition map is not literally piecewise affine, and the comparison between the smooth and the PL
 structures is the Whitehead smoothing theory, not a containment of groupoids.
 -/
@@ -58,15 +65,16 @@ namespace TauCeti
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H)
 
-/-- Reading a map of `H` in the model through `I` turns it into a map between subsets of `E`;
-the identity `I ∘ I.symm` read this way is the identity of `range I`, and is therefore PL. This is
-the workhorse behind both the identity axiom of `TauCeti.PLPregroupoid` and the fact that
-`TauCeti.PLGroupoid` is closed under restriction. -/
+/-- Reading a map of {lean}`H` in the model through {lean}`I` turns it into a map between subsets of
+{lean}`E`; the identity {lean}`I ∘ I.symm` read this way is the identity of {lean}`range I`, and is
+therefore PL. This is the workhorse behind both the identity axiom of
+{forward}`TauCeti.PLPregroupoid` and the fact that {forward}`TauCeti.PLGroupoid` is closed under
+restriction. -/
 theorem isPLOn_comp_symm (s : Set H) : IsPLOn (I ∘ I.symm) (I.symm ⁻¹' s ∩ range I) :=
   (isPLOn_id _).congr fun _ hx => I.right_inv hx.2
 
-/-- Given a model with corners `(E, H)`, the pregroupoid of PL transformations of `H`: those maps
-that are piecewise linear when read in `E` through `I`. -/
+/-- Given a model with corners $`(E, H)`, the pregroupoid of PL transformations of {lean}`H`: those
+maps that are piecewise linear when read in {lean}`E` through {lean}`I`. -/
 def PLPregroupoid : Pregroupoid H where
   property f s := IsPLOn (I ∘ f ∘ I.symm) (I.symm ⁻¹' s ∩ range I)
   comp {f g u v} hf hg _ _ _ := by
@@ -98,13 +106,14 @@ def PLPregroupoid : Pregroupoid H where
     simp only [mfld_simps] at hy1 ⊢
     rw [fg _ hy1]
 
-/-- Given a model with corners `(E, H)`, the groupoid of invertible PL transformations of `H`:
-the open partial homeomorphisms that are PL, with PL inverse, when read in `E` through `I`. -/
+/-- Given a model with corners $`(E, H)`, the groupoid of invertible PL transformations of
+{lean}`H`: the open partial homeomorphisms that are PL, with PL inverse, when read in {lean}`E`
+through {lean}`I`. -/
 def PLGroupoid : StructureGroupoid H :=
   Pregroupoid.groupoid (PLPregroupoid I)
 
-/-- Membership in `TauCeti.PLGroupoid`, unfolded: both the map and its inverse are PL when read in
-the model. -/
+/-- Membership in {name}`TauCeti.PLGroupoid`, unfolded: both the map and its inverse are PL when
+read in the model. -/
 theorem mem_PLGroupoid_iff {e : OpenPartialHomeomorph H H} :
     e ∈ PLGroupoid I ↔ IsPLOn (I ∘ e ∘ I.symm) (I.symm ⁻¹' e.source ∩ range I) ∧
       IsPLOn (I ∘ e.symm ∘ I.symm) (I.symm ⁻¹' e.target ∩ range I) :=
@@ -150,12 +159,12 @@ instance : ClosedUnderRestriction (PLGroupoid I) :=
 
 /-! ### A non-affine element of the PL groupoid
 
-The PL groupoid of the trivial model on `ℝ` contains a homeomorphism that agrees with no affine
-map. So `TauCeti.PLGroupoid` is strictly larger than the groupoid of affine transition maps, and
-the definition above is not a roundabout way of asking for affineness. -/
+The PL groupoid of the trivial model on $`\mathbb{R}` contains a homeomorphism that agrees with no
+affine map. So {forward}`TauCeti.PLGroupoid` is strictly larger than the groupoid of affine
+transition maps, and the definition above is not a roundabout way of asking for affineness. -/
 
-/-- The piecewise-linear homeomorphism of `ℝ` that is the identity on the non-positive half-line
-and multiplication by `2` on the non-negative one. -/
+/-- The piecewise-linear homeomorphism of $`\mathbb{R}` that is the identity on the non-positive
+half-line and multiplication by $`2` on the non-negative one. -/
 noncomputable def doubleRight : ℝ ≃ₜ ℝ where
   toFun x := if x ≤ 0 then x else 2 * x
   invFun y := if y ≤ 0 then y else y / 2
@@ -182,7 +191,8 @@ theorem doubleRight_apply (x : ℝ) : doubleRight x = if x ≤ 0 then x else 2 *
 theorem doubleRight_symm_apply (y : ℝ) :
     doubleRight.symm y = if y ≤ 0 then y else y / 2 := (rfl)
 
-/-- `TauCeti.doubleRight` is an element of the PL groupoid of the trivial model on `ℝ`. -/
+/-- {name}`TauCeti.doubleRight` is an element of the PL groupoid of the trivial model on
+$`\mathbb{R}`. -/
 theorem doubleRight_mem_PLGroupoid :
     doubleRight.toOpenPartialHomeomorph ∈ PLGroupoid 𝓘(ℝ, ℝ) := by
   obtain ⟨B, hB⟩ : ∃ B : ℝ →ᴬ[ℝ] ℝ, ∀ x : ℝ, B x = 2 * x :=
@@ -205,8 +215,8 @@ theorem doubleRight_mem_PLGroupoid :
       · simp [hC, ← h]
       · simp [hC, not_le.2 h]
 
-/-- `TauCeti.doubleRight` agrees with no continuous affine map: it fails to send the midpoint of
-`-1` and `1` to the midpoint of their images. -/
+/-- {name}`TauCeti.doubleRight` agrees with no continuous affine map: it fails to send the midpoint
+of $`-1` and $`1` to the midpoint of their images. -/
 theorem not_exists_continuousAffineMap_eq_doubleRight :
     ¬∃ A : ℝ →ᴬ[ℝ] ℝ, ∀ x : ℝ, doubleRight x = A x :=
   not_exists_continuousAffineMap_eq (x := 1) (y := -1) (by norm_num)

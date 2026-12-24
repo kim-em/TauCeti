@@ -10,56 +10,64 @@ public import TauCeti.Geometry.Manifold.Projectivization.TransverseSection
 
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.Projectivization.Veronese
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lefschetz theorems for a transverse hypersurface section
 
-Let `X = complexProjectiveZeroLocus p ⊆ ℂℙⁿ` be the zero locus of a finite family of homogeneous
-polynomials and `Y = {g = 0}` the hypersurface cut out by a homogeneous polynomial `g` of positive
-degree `e`. Call `Y` transverse to `X` when the cone Jacobian of the enlarged family
-`Sum.elim p (fun _ ↦ g)` is onto at every point of `X ∩ Y`. When `X` is smooth off `Y` and `Y` is
-transverse to `X`, the pair `(X, X ∩ Y)` satisfies the Lefschetz theorems of a transverse
-hyperplane section: the relative homotopy groups `π_{k+1}(X, X ∩ Y)` vanish for `k + 1 < n - |ι|`,
-the inclusion `X ∩ Y ↪ X` induces surjections on `π_k` for `k < n - |ι|` and bijections for
-`k + 1 < n - |ι|`, and likewise on singular homology with coefficients in any abelian category with
-coproducts, where also `H_k(X, X ∩ Y)` vanishes for `k < n - |ι|`.
+Let $`X = \operatorname{complexProjectiveZeroLocus}(p) \subseteq \mathbb{CP}^n` be the zero locus of
+a finite family of homogeneous polynomials and $`Y = \{g = 0\}` the hypersurface cut out by a
+homogeneous polynomial $`g` of positive degree $`e`. Call $`Y` transverse to $`X` when the cone
+Jacobian of the enlarged family {forward_lean}`Sum.elim p (fun _ ↦ g)` is onto at every point of
+$`X \cap Y`. When $`X` is smooth off $`Y` and $`Y` is transverse to $`X`, the pair $`(X, X \cap Y)`
+satisfies the Lefschetz theorems of a transverse hyperplane section: the relative homotopy groups
+$`\pi_{k+1}(X, X \cap Y)` vanish for $`k + 1 < n - |\iota|`, the inclusion
+$`X \cap Y \hookrightarrow X` induces surjections on $`\pi_k` for $`k < n - |\iota|` and bijections
+for $`k + 1 < n - |\iota|`, and likewise on singular homology with coefficients in any abelian
+category with coproducts, where also $`H_k(X, X \cap Y)` vanishes for $`k < n - |\iota|`.
 
-The proof transports the hyperplane argument through the Veronese map of degree `e`, under which
-`Y` becomes a hyperplane section. Writing `ℓ` for the coefficient vector of `g` in the monomials of
-degree `e`, the value of `g` at `v` is `ℓ ⬝ᵥ veroneseMonomials e v`
-(`TauCeti.eval_veroneseMonomials_veroneseLinearForm`). A linear change of coordinates `φ` of the
-target of the Veronese map making `ℓ` a coordinate `x_i` sends the image of `ℂℙⁿ \ Y` into the
-standard affine chart `U_i` (`TauCeti.exists_map_veronese_mem_affineOpen_iff`), and the Veronese map
-read through `φ` is a holomorphic immersion (`Projectivization.isImmersion_map_comp_veronese`). So
-the affine coordinates of the image of a point of `X \ Y` give a holomorphic immersion of the
-complex manifold `X \ Y` into affine space, and the reciprocal squared distance of
-`TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp`, read on `X`, is a Morse function on
-`X \ Y`, nonpositive on `X ∩ Y`, whose critical points have index at least `n - |ι|`. The tubular
-neighbourhood of the transverse section `X ∩ Y`
-(`TauCeti.exists_isOpen_homotopyEquiv_complexProjectiveZeroLocus_mem_complexProjectiveZeroLocus`)
-supplies a neighbourhood of `X ∩ Y` homotopy equivalent to it, and the high-index Morse theory of
-`TauCeti.Geometry.Manifold.Morse.Cell.Connectivity` gives the theorems. For `e = 1` they are the
-Lefschetz theorems for a transverse hyperplane `{g = 0}`, which
-`TauCeti.Geometry.Manifold.Projectivization.TransverseHyperplane` derives from them.
+The proof transports the hyperplane argument through the Veronese map of degree $`e`, under which
+$`Y` becomes a hyperplane section. Writing $`\mathcal{l}` for the coefficient vector of $`g` in the
+monomials of degree $`e`, the value of $`g` at $`v` is
+$`\ell \cdot \operatorname{veroneseMonomials}(e, v)`
+({name}`TauCeti.eval_veroneseMonomials_veroneseLinearForm`). A linear change of coordinates
+$`\varphi` of the target of the Veronese map making $`\mathcal{l}` a coordinate $`x_i` sends the
+image of $`\mathbb{CP}^n \setminus Y` into the standard affine chart $`U_i`
+({name}`TauCeti.exists_map_veronese_mem_affineOpen_iff`), and the Veronese map read through
+$`\varphi` is a holomorphic immersion ({name}`Projectivization.isImmersion_map_comp_veronese`). So
+the affine coordinates of the image of a point of $`X \setminus Y` give a holomorphic immersion of
+the complex manifold $`X \setminus Y` into affine space, and the reciprocal squared distance of
+{name}`TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp`, read on $`X`, is a Morse function on
+$`X \setminus Y`, nonpositive on $`X \cap Y`, whose critical points have index at least
+$`n - |\iota|`. The tubular neighbourhood of the transverse section $`X \cap Y`
+({name}`TauCeti.exists_isOpen_homotopyEquiv_complexProjectiveZeroLocus_mem_complexProjectiveZeroLocus`)
+supplies a neighbourhood of $`X \cap Y` homotopy equivalent to it, and the high-index Morse theory
+of {module}`TauCeti.Geometry.Manifold.Morse.Cell.Connectivity` gives the theorems. For $`e = 1` they
+are the Lefschetz theorems for a transverse hyperplane $`\{g = 0\}`, which
+{module -checked}`TauCeti.Geometry.Manifold.Projectivization.TransverseHyperplane` derives from
+them.
 
 ## Main results
 
-* `TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`,
-  `TauCeti.surjective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface`,
-  `TauCeti.bijective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface`: Milnor's relative
-  homotopy Lefschetz theorem for a transverse hypersurface section.
-* `TauCeti.isZero_singularHomology_complexProjectiveZeroLocus_hypersurface`,
-  `TauCeti.epi_homologyMap_complexProjectiveZeroLocus_hypersurface`,
-  `TauCeti.isIso_homologyMap_complexProjectiveZeroLocus_hypersurface`: the homological Lefschetz
-  theorem for a transverse hypersurface section.
-* `TauCeti.exists_joined_complexProjectiveZeroLocus_hypersurface`,
-  `TauCeti.joined_complexProjectiveZeroLocus_hypersurface_iff`: the statements on path components.
+* {forward}`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`,
+  {forward}`TauCeti.surjective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface`,
+  {forward}`TauCeti.bijective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface`: Milnor's
+  relative homotopy Lefschetz theorem for a transverse hypersurface section.
+* {forward}`TauCeti.isZero_singularHomology_complexProjectiveZeroLocus_hypersurface`,
+  {forward}`TauCeti.epi_homologyMap_complexProjectiveZeroLocus_hypersurface`,
+  {forward}`TauCeti.isIso_homologyMap_complexProjectiveZeroLocus_hypersurface`: the homological
+  Lefschetz theorem for a transverse hypersurface section.
+* {forward}`TauCeti.exists_joined_complexProjectiveZeroLocus_hypersurface`,
+  {forward}`TauCeti.joined_complexProjectiveZeroLocus_hypersurface_iff`: the statements on path
+  components.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 7, Theorem 7.4.
-* J. Harris, *Algebraic Geometry: A First Course*, Graduate Texts in Mathematics 133, Springer,
+* J. Harris, _Algebraic Geometry: A First Course_, Graduate Texts in Mathematics 133, Springer,
   1992, Lecture 2, Example 2.4, for the Veronese map.
 -/
 
@@ -75,12 +83,13 @@ namespace TauCeti
 variable {n : ℕ} {ι : Type*} {p : ι → MvPolynomial (Fin (n + 1)) ℂ} {d : ι → ℕ}
   {g : MvPolynomial (Fin (n + 1)) ℂ} {e : ℕ}
 
-/-- **A high-index Morse function off a hypersurface section.** Let `X` be the zero locus of a
-homogeneous family `p` whose cone Jacobian is onto off the hypersurface `Y = {g = 0}` of a nonzero
-homogeneous polynomial `g` of positive degree. Reading the affine coordinates of the Veronese image
-of `X \ Y` in a chart where `Y` becomes a hyperplane, the Morse function of
-`TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp` is a Morse function on the complex
-manifold `X \ Y`, nonpositive on `X ∩ Y`, whose critical points have index at least `n - |ι|`. -/
+/-- *A high-index Morse function off a hypersurface section.* Let {name}`X` be the zero locus of a
+homogeneous family {lean}`p` whose cone Jacobian is onto off the hypersurface $`Y = \{g = 0\}` of a
+nonzero homogeneous polynomial {lean}`g` of positive degree. Reading the affine coordinates of the
+Veronese image of $`X \setminus Y` in a chart where $`Y` becomes a hyperplane, the Morse function of
+{name}`TauCeti.exists_isMorse_affineChartInvOneAddDistSq_comp` is a Morse function on the complex
+manifold $`X \setminus Y`, nonpositive on $`X \cap Y`, whose critical points have index at least
+$`n - |\iota|`. -/
 private theorem exists_isMorse_of_ne_zero [Fintype ι] (hp : ∀ m, (p m).IsHomogeneous (d m))
     (hg : g.IsHomogeneous e) (he : e ≠ 0) (hg0 : g ≠ 0)
     (hX : ∀ L ∈ complexProjectiveZeroLocus p, L ∉ complexProjectiveZeroLocus (fun _ : Unit ↦ g) →
@@ -148,12 +157,12 @@ private theorem exists_isMorse_of_ne_zero [Fintype ι] (hp : ∀ m, (p m).IsHomo
     fun x hx ↦ hpos x ((hfi x).2 hx), hcpt, fun q hq ↦ ?_⟩
   simpa [Module.finrank_fin_fun] using hindex q hq
 
-/-- **The Morse function and the tubular neighbourhood of a transverse hypersurface section.**
-If `X` is smooth off the hypersurface `Y = {g = 0}` of positive degree and `Y` is transverse to
-`X`, then `X` is smooth and carries the Morse function off the hypersurface section, and the
-tubular neighbourhood of the transverse section supplies a neighbourhood `W` of `X ∩ Y`
-homotopy equivalent to it, containing a positive sublevel of that function. The zero polynomial
-is transverse to `X` only when `X` is empty, where everything is vacuous. -/
+/-- *The Morse function and the tubular neighbourhood of a transverse hypersurface section.* If
+{name}`X` is smooth off the hypersurface $`Y = \{g = 0\}` of positive degree and $`Y` is transverse
+to {name}`X`, then {name}`X` is smooth and carries the Morse function off the hypersurface section,
+and the tubular neighbourhood of the transverse section supplies a neighbourhood $`W` of $`X \cap Y`
+homotopy equivalent to it, containing a positive sublevel of that function. The zero polynomial is
+transverse to {name}`X` only when {name}`X` is empty, where everything is vacuous. -/
 private theorem exists_isMorse_of_sumElim [Fintype ι] (hp : ∀ m, (p m).IsHomogeneous (d m))
     (hg : g.IsHomogeneous e) (he : e ≠ 0)
     (hX : ∀ L ∈ complexProjectiveZeroLocus p, L ∉ complexProjectiveZeroLocus (fun _ : Unit ↦ g) →
@@ -212,11 +221,12 @@ include hp hg he hX htrans
 
 variable [Fintype ι]
 
-/-- **Path-component surjectivity for a transverse hypersurface section.** Let `X ⊆ ℂℙⁿ` be the
-zero locus of a homogeneous family `p` and `Y = {g = 0}` the hypersurface of a homogeneous
-polynomial `g` of positive degree, such that `X` is smooth off `Y` and `Y` is transverse to `X`. If
-`X` has positive dimension `n - |ι|`, then every point of `X` is joined by a path in `X` to a point
-of `X ∩ Y`. -/
+/-- *Path-component surjectivity for a transverse hypersurface section.* Let
+$`X \subseteq \mathbb{CP}^n` be the zero locus of a homogeneous family {lean}`p` and
+$`Y = \{g = 0\}` the hypersurface of a homogeneous polynomial {lean}`g` of positive degree, such
+that {name}`X` is smooth off $`Y` and $`Y` is transverse to {name}`X`. If {name}`X` has positive
+dimension $`n - |\iota|`, then every point of {name}`X` is joined by a path in {name}`X` to a point
+of $`X \cap Y`. -/
 theorem exists_joined_complexProjectiveZeroLocus_hypersurface (hd : 0 < n - Fintype.card ι)
     (x : complexProjectiveZeroLocus p) :
     ∃ a : {x : complexProjectiveZeroLocus p | (x : ℙ ℂ (Fin (n + 1) → ℂ)) ∈
@@ -227,10 +237,10 @@ theorem exists_joined_complexProjectiveZeroLocus_hypersurface (hd : 0 < n - Fint
   exact hf.exists_joined_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex
     (hφ ▸ φ.isWeakHomotopyEquivalence) hδ hd x
 
-/-- **Path-component injectivity for a transverse hypersurface section.** Under the hypotheses of
-`TauCeti.exists_joined_complexProjectiveZeroLocus_hypersurface`, if `X` has dimension at least
-`2`, then two points of `X ∩ Y` are joined by a path in `X` if and only if they are joined by a
-path in `X ∩ Y`. -/
+/-- *Path-component injectivity for a transverse hypersurface section.* Under the hypotheses of
+{name}`TauCeti.exists_joined_complexProjectiveZeroLocus_hypersurface`, if {name}`X` has dimension at
+least $`2`, then two points of $`X \cap Y` are joined by a path in {name}`X` if and only if they are
+joined by a path in $`X \cap Y`. -/
 theorem joined_complexProjectiveZeroLocus_hypersurface_iff (hd : 1 < n - Fintype.card ι)
     {a₀ a₁ : {x : complexProjectiveZeroLocus p | (x : ℙ ℂ (Fin (n + 1) → ℂ)) ∈
       complexProjectiveZeroLocus fun _ : Unit ↦ g}} :
@@ -241,11 +251,12 @@ theorem joined_complexProjectiveZeroLocus_hypersurface_iff (hd : 1 < n - Fintype
   exact hf.joined_subtypeVal_iff_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex
     (hφ ▸ φ.isWeakHomotopyEquivalence) hδ hd
 
-/-- **Relative homotopy Lefschetz theorem for a transverse hypersurface section.** Let
-`X ⊆ ℂℙⁿ` be the zero locus of a homogeneous family `p` and `Y = {g = 0}` the hypersurface of a
-homogeneous polynomial `g` of positive degree, such that `X` is smooth off `Y` and `Y` is
-transverse to `X`, so that `X` is a smooth complete intersection of dimension `n - |ι|`. Then
-`π_{k+1}(X, X ∩ Y, a₀) = 0` for `k + 1 < n - |ι|`. -/
+/-- *Relative homotopy Lefschetz theorem for a transverse hypersurface section.* Let
+$`X \subseteq \mathbb{CP}^n` be the zero locus of a homogeneous family {lean}`p` and
+$`Y = \{g = 0\}` the hypersurface of a homogeneous polynomial {lean}`g` of positive degree, such
+that {name}`X` is smooth off $`Y` and $`Y` is transverse to {name}`X`, so that {name}`X` is a smooth
+complete intersection of dimension $`n - |\iota|`. Then $`\pi_{k+1}(X, X \cap Y, a_0) = 0` for
+$`k + 1 < n - |\iota|`. -/
 theorem subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface
     {J : Type v} [Finite J] (hJ : Nat.card J + 1 < n - Fintype.card ι)
     (a₀ : {x : complexProjectiveZeroLocus p | (x : ℙ ℂ (Fin (n + 1) → ℂ)) ∈
@@ -259,9 +270,10 @@ theorem subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface
   exact hf.subsingleton_relHomotopyGroup_ofSubset_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex
     (hφ ▸ φ.isWeakHomotopyEquivalence) hδ hJ a₀
 
-/-- **Homotopy-group surjectivity for a transverse hypersurface section.** Under the hypotheses of
-`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`, the inclusion
-`X ∩ Y ↪ X` induces a surjection `π_k(X ∩ Y, a₀) → π_k(X, a₀)` for `k < n - |ι|`. -/
+/-- *Homotopy-group surjectivity for a transverse hypersurface section.* Under the hypotheses of
+{name}`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`, the inclusion
+$`X \cap Y \hookrightarrow X` induces a surjection $`\pi_k(X \cap Y, a_0) \to \pi_k(X, a_0)` for
+$`k < n - |\iota|`. -/
 theorem surjective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface
     {J : Type v} [Finite J] (hJ : Nat.card J < n - Fintype.card ι)
     (a₀ : {x : complexProjectiveZeroLocus p | (x : ℙ ℂ (Fin (n + 1) → ℂ)) ∈
@@ -275,9 +287,10 @@ theorem surjective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface
   exact hf.surjective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex
     (hφ ▸ φ.isWeakHomotopyEquivalence) hδ hJ a₀
 
-/-- **Homotopy-group bijectivity for a transverse hypersurface section.** Under the hypotheses of
-`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`, the inclusion
-`X ∩ Y ↪ X` induces a bijection `π_k(X ∩ Y, a₀) → π_k(X, a₀)` for `k + 1 < n - |ι|`. -/
+/-- *Homotopy-group bijectivity for a transverse hypersurface section.* Under the hypotheses of
+{name}`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`, the inclusion
+$`X \cap Y \hookrightarrow X` induces a bijection $`\pi_k(X \cap Y, a_0) \to \pi_k(X, a_0)` for
+$`k + 1 < n - |\iota|`. -/
 theorem bijective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface
     {J : Type v} [Finite J] (hJ : Nat.card J + 1 < n - Fintype.card ι)
     (a₀ : {x : complexProjectiveZeroLocus p | (x : ℙ ℂ (Fin (n + 1) → ℂ)) ∈
@@ -293,10 +306,10 @@ theorem bijective_homotopyGroupMap_complexProjectiveZeroLocus_hypersurface
 
 variable {A_cat : Type v} [Category.{w} A_cat] [Abelian A_cat] [HasCoproducts.{0} A_cat]
 
-/-- **Homological Lefschetz epimorphism for a transverse hypersurface section.** Under the
-hypotheses of `TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`,
-the inclusion `X ∩ Y ↪ X` induces an epimorphism `H_k(X ∩ Y; R) ⟶ H_k(X; R)` for
-`k < n - |ι|`. -/
+/-- *Homological Lefschetz epimorphism for a transverse hypersurface section.* Under the hypotheses
+of {name}`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`, the
+inclusion $`X \cap Y \hookrightarrow X` induces an epimorphism $`H_k(X \cap Y; R) \to H_k(X; R)` for
+$`k < n - |\iota|`. -/
 theorem epi_homologyMap_complexProjectiveZeroLocus_hypersurface (R : A_cat) {k : ℕ}
     (hk : k < n - Fintype.card ι) :
     Epi (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom (ContinuousMap.subtypeVal
@@ -307,10 +320,10 @@ theorem epi_homologyMap_complexProjectiveZeroLocus_hypersurface (R : A_cat) {k :
   exact hf.epi_homologyMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex R
     (hφ ▸ φ.isIso_homologyMap R k) hδ hk
 
-/-- **Homological Lefschetz isomorphism for a transverse hypersurface section.** Under the
-hypotheses of `TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`,
-the inclusion `X ∩ Y ↪ X` induces an isomorphism `H_k(X ∩ Y; R) ≅ H_k(X; R)` for
-`k + 1 < n - |ι|`. -/
+/-- *Homological Lefschetz isomorphism for a transverse hypersurface section.* Under the hypotheses
+of {name}`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`, the
+inclusion $`X \cap Y \hookrightarrow X` induces an isomorphism $`H_k(X \cap Y; R) \cong H_k(X; R)`
+for $`k + 1 < n - |\iota|`. -/
 theorem isIso_homologyMap_complexProjectiveZeroLocus_hypersurface (R : A_cat) {k : ℕ}
     (hk : k + 1 < n - Fintype.card ι) :
     IsIso (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom (ContinuousMap.subtypeVal
@@ -321,9 +334,9 @@ theorem isIso_homologyMap_complexProjectiveZeroLocus_hypersurface (R : A_cat) {k
   exact hf.isIso_homologyMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcpt hindex R
     (hφ ▸ φ.isIso_homologyMap R k) hδ hk
 
-/-- **Homological weak Lefschetz theorem for a transverse hypersurface section.** Under the
-hypotheses of `TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`,
-the relative singular homology `H_k(X, X ∩ Y; R)` vanishes for `k < n - |ι|`. -/
+/-- *Homological weak Lefschetz theorem for a transverse hypersurface section.* Under the
+hypotheses of {name}`TauCeti.subsingleton_relHomotopyGroup_complexProjectiveZeroLocus_hypersurface`,
+the relative singular homology $`H_k(X, X \cap Y; R)` vanishes for $`k < n - |\iota|`. -/
 theorem isZero_singularHomology_complexProjectiveZeroLocus_hypersurface (R : A_cat) {k : ℕ}
     (hk : k < n - Fintype.card ι) :
     IsZero ((TopPair.ofSubset (X := TopCat.of (complexProjectiveZeroLocus p))

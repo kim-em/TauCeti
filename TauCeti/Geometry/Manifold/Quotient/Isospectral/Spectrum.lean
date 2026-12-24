@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Geometry.Manifold.Quotient.Isospectral.Weak
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sunada's theorem for the self-adjoint Laplacian
 
-Let a finite group `Q` act on a closed manifold `M` by isometries, and let `K₁`, `K₂` be
+Let a finite group $`Q` act on a closed manifold $`M` by isometries, and let $`K_1`, $`K_2` be
 almost-conjugate subgroups acting freely, with metrics on the orbit spaces making the orbit
-projections local isometries. **Sunada's theorem** says that the Laplacians of `M ⧸ K₁` and
-`M ⧸ K₂` are isospectral with multiplicities. This file states it for the self-adjoint
-realizations `Δ⁺` of the nonnegative Laplacian `-div grad` on `L²(M ⧸ K₁)` and `L²(M ⧸ K₂)`
-(`TauCeti.Manifold.SobolevH1.negLaplacian`):
+projections local isometries. *Sunada's theorem* says that the Laplacians of $`M / K_1` and
+$`M / K_2` are isospectral with multiplicities. This file states it for the self-adjoint
+realizations $`\Delta^+` of the nonnegative Laplacian $`-\operatorname{div} \operatorname{grad}` on
+$`L^2(M / K_1)` and $`L^2(M / K_2)` ({name}`TauCeti.Manifold.SobolevH1.negLaplacian`):
 
 * the two operators have the same spectrum
-  (`Subgroup.AlmostConjugate.spectrum_negLaplacian_eq`);
-* for every `μ`, their eigenspaces `ker (Δ⁺ - μ)` are linearly equivalent
-  (`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`), so they have the
-  same dimension (`Subgroup.AlmostConjugate.finrank_ker_subScalar_negLaplacian_eq`).
+  ({forward}`Subgroup.AlmostConjugate.spectrum_negLaplacian_eq`);
+* for every $`\mu`, their eigenspaces $`\ker (\Delta^+ - \mu)` are linearly equivalent
+  ({forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`), so they
+  have the same dimension
+  ({forward}`Subgroup.AlmostConjugate.finrank_ker_subScalar_negLaplacian_eq`).
 
-The eigenspaces of `Δ⁺` are the values in `L²` of the weak eigenspaces in `H¹`
-(`TauCeti.Manifold.SobolevH1.weakEigenspaceEquivKerSubScalar`), which Sunada's theorem for the weak
-eigenspaces identifies on the two quotients
-(`Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`). Since `Δ⁺` has compact
-resolvent, its spectrum consists of the eigenvalues
-(`TauCeti.Manifold.SobolevH1.mem_spectrum_negLaplacian_iff`), so equal eigenspaces give equal
+The eigenspaces of $`\Delta^+` are the values in $`L^2` of the weak eigenspaces in $`H^1`
+({name}`TauCeti.Manifold.SobolevH1.weakEigenspaceEquivKerSubScalar`), which Sunada's theorem for the
+weak eigenspaces identifies on the two quotients
+({name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`). Since $`\Delta^+` has
+compact resolvent, its spectrum consists of the eigenvalues
+({name}`TauCeti.Manifold.SobolevH1.mem_spectrum_negLaplacian_iff`), so equal eigenspaces give equal
 spectra.
 
 ## Main results
 
-* `Subgroup.AlmostConjugate.spectrum_negLaplacian_eq`: the self-adjoint Laplacians of the two
-  quotients have the same spectrum.
-* `Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`,
-  `Subgroup.AlmostConjugate.finrank_ker_subScalar_negLaplacian_eq`: their eigenspaces are linearly
-  equivalent, with the same dimension.
+* {forward}`Subgroup.AlmostConjugate.spectrum_negLaplacian_eq`: the self-adjoint Laplacians of the
+  two quotients have the same spectrum.
+* {forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`,
+  {forward}`Subgroup.AlmostConjugate.finrank_ker_subScalar_negLaplacian_eq`: their eigenspaces are
+  linearly equivalent, with the same dimension.
 
 ## References
 
-* T. Sunada, *Riemannian coverings and isospectral manifolds*, Ann. of Math. **121** (1985),
+* T. Sunada, _Riemannian coverings and isospectral manifolds_, Ann. of Math. *121* (1985),
   169–186.
-* P. Bérard, *Transplantation et isospectralité I*, Math. Ann. **292** (1992), §II, Theorem 17.
+* P. Bérard, _Transplantation et isospectralité I_, Math. Ann. *292* (1992), §II, Theorem 17.
 -/
 
 public section
@@ -77,12 +81,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfInfty
 
-/-- **Sunada's theorem** for the eigenspaces of the self-adjoint Laplacian. Let a finite group `Q`
-act on a closed manifold `M` by isometries, and let `K₁`, `K₂` be almost-conjugate subgroups of `Q`
-acting freely on `M`. Give the orbit spaces `M ⧸ K₁` and `M ⧸ K₂` smooth metrics for which the
-orbit projections are local Riemannian isometries. Then for every `μ` the eigenspaces
-`ker (Δ⁺ - μ)` of the self-adjoint Laplacians on `L²(M ⧸ K₁)` and on `L²(M ⧸ K₂)` are linearly
-equivalent. -/
+/-- *Sunada's theorem* for the eigenspaces of the self-adjoint Laplacian. Let a finite group
+{lean}`Q` act on a closed manifold {lean}`M` by isometries, and let {lean}`K₁`, {lean}`K₂` be
+almost-conjugate subgroups of {lean}`Q` acting freely on {lean}`M`. Give the orbit spaces $`M / K_1`
+and $`M / K_2` smooth metrics for which the orbit projections are local Riemannian isometries. Then
+for every {lean}`μ` the eigenspaces $`\ker (\Delta^+ - \mu)` of the self-adjoint Laplacians on
+$`L^2(M / K_1)` and on $`L^2(M / K_2)` are linearly equivalent. -/
 theorem nonempty_linearEquiv_ker_subScalar_negLaplacian (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
     (h₁ : IsLocalRiemannianIsometry I I (Quotient.mk (MulAction.orbitRel K₁ M)))
@@ -94,10 +98,10 @@ theorem nonempty_linearEquiv_ker_subScalar_negLaplacian (h : K₁.AlmostConjugat
   ⟨(SobolevH1.weakEigenspaceEquivKerSubScalar I _ μ).symm ≪≫ₗ e ≪≫ₗ
     SobolevH1.weakEigenspaceEquivKerSubScalar I _ μ⟩
 
-/-- **Equal multiplicities.** Under the hypotheses of
-`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`, the eigenspaces
-`ker (Δ⁺ - μ)` of the self-adjoint Laplacians on `L²(M ⧸ K₁)` and on `L²(M ⧸ K₂)` have the same
-`finrank`. -/
+/-- *Equal multiplicities.* Under the hypotheses of
+{name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`, the eigenspaces
+$`\ker (\Delta^+ - \mu)` of the self-adjoint Laplacians on $`L^2(M / K_1)` and on $`L^2(M / K_2)`
+have the same {name}`finrank`. -/
 theorem finrank_ker_subScalar_negLaplacian_eq (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
     (h₁ : IsLocalRiemannianIsometry I I (Quotient.mk (MulAction.orbitRel K₁ M)))
@@ -107,9 +111,9 @@ theorem finrank_ker_subScalar_negLaplacian_eq (h : K₁.AlmostConjugate K₂)
   let ⟨e⟩ := h.nonempty_linearEquiv_ker_subScalar_negLaplacian hQ h₁ h₂ μ
   e.finrank_eq
 
-/-- **Isospectrality.** Under the hypotheses of
-`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`, the self-adjoint
-Laplacians on `L²(M ⧸ K₁)` and on `L²(M ⧸ K₂)` have the same spectrum. -/
+/-- *Isospectrality.* Under the hypotheses of
+{name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`, the self-adjoint
+Laplacians on $`L^2(M / K_1)` and on $`L^2(M / K_2)` have the same spectrum. -/
 theorem spectrum_negLaplacian_eq (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
     (h₁ : IsLocalRiemannianIsometry I I (Quotient.mk (MulAction.orbitRel K₁ M)))

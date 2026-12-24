@@ -13,28 +13,35 @@ public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geodesic curvature of plane curves
 
 In a finite-dimensional real inner-product space with its standard Riemannian metric the covariant
-acceleration of a `C²` curve is its second derivative, so the signed geodesic curvature of `γ`
-relative to a field `n` along it is the classical `k_g = ⟪γ'', n⟫ / ‖γ'‖²`. In particular straight
-lines have zero geodesic curvature, and for `R > 0` the circle `circleMap c R` of radius `R` in `ℂ`
-has geodesic curvature `1 / R` relative to the unit normal pointing to its centre.
+acceleration of a $`C^2` curve is its second derivative, so the signed geodesic curvature of
+$`\gamma` relative to a field $`n` along it is the classical
+$`k_g = \langle \gamma'', n \rangle / \|\gamma'\|^2`. In particular straight lines have zero
+geodesic curvature, and for $`R > 0` the circle {forward_lean}`circleMap c R` of radius $`R` in
+$`\mathbb{C}` has geodesic curvature $`1 / R` relative to the unit normal pointing to its centre.
 
 ## Main results
 
-* `TauCeti.Manifold.geodesicCurvature_model_space`: the formula `k_g = ⟪γ'', n⟫ / ‖γ'‖²`.
-* `TauCeti.Manifold.geodesicCurvature_add_smul`: an affine line has zero geodesic curvature.
-* `TauCeti.Manifold.geodesicCurvature_circleMap`: the circle `circleMap c R` has geodesic curvature
-  `R⁻¹` relative to the normal `-circleMap 0 1`.
-* `TauCeti.Manifold.geodesicCurvature_circleMap_outward`: the circle `circleMap c R` has geodesic
-  curvature `-R⁻¹` relative to the normal `circleMap 0 1`, which points outward for `R > 0`.
+* {forward}`TauCeti.Manifold.geodesicCurvature_model_space`: the formula
+  $`k_g = \langle \gamma'', n \rangle / \|\gamma'\|^2`.
+* {forward}`TauCeti.Manifold.geodesicCurvature_add_smul`: an affine line has zero geodesic
+  curvature.
+* {forward}`TauCeti.Manifold.geodesicCurvature_circleMap`: the circle {forward_lean}`circleMap c R`
+  has geodesic curvature $`R^{-1}` relative to the normal {lean}`-circleMap 0 1`.
+* {forward}`TauCeti.Manifold.geodesicCurvature_circleMap_outward`: the circle
+  {forward_lean}`circleMap c R` has geodesic curvature $`-R^{-1}` relative to the normal
+  {lean}`circleMap 0 1`, which points outward for $`R > 0`.
 
 ## References
 
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, Prentice-Hall, 1976, §1-5
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, Prentice-Hall, 1976, §1-5
   and §4-4.
 -/
 
@@ -47,8 +54,8 @@ namespace TauCeti.Manifold
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The geodesic curvature of a curve in an inner-product space** which is `C²` at `t` is
-`⟪γ'', n⟫ / ‖γ'‖²`. -/
+/-- *The geodesic curvature of a curve in an inner-product space* which is $`C^2` at {lean}`t` is
+$`\langle \gamma'', n \rangle / \|\gamma'\|^2`. -/
 theorem geodesicCurvature_model_space {γ : ℝ → F} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t)
     (n : ℝ → F) :
     geodesicCurvature (I := 𝓘(ℝ, F)) γ n t = ⟪deriv (deriv γ) t, n t⟫_ℝ / ‖deriv γ t‖ ^ 2 := by
@@ -56,7 +63,8 @@ theorem geodesicCurvature_model_space {γ : ℝ → F} {t : ℝ} (hγ : ContDiff
   rw [acceleration_model_space hγ, norm_tangentSpace_vectorSpace, curveVelocity_eq_deriv]
   rfl
 
-/-- An affine line `s ↦ p + s • v` has zero geodesic curvature, relative to every normal. -/
+/-- An affine line $`s \mapsto p + s \cdot v` has zero geodesic curvature, relative to every normal.
+-/
 @[simp]
 theorem geodesicCurvature_add_smul (p v : F) (n : ℝ → F) (t : ℝ) :
     geodesicCurvature (I := 𝓘(ℝ, F)) (fun s : ℝ ↦ p + s • v) n t = 0 := by
@@ -65,9 +73,10 @@ theorem geodesicCurvature_add_smul (p v : F) (n : ℝ → F) (t : ℝ) :
     simpa using ((hasDerivAt_id s).smul_const v).const_add p |>.deriv
   rw [geodesicCurvature_model_space (by fun_prop), hd, deriv_const', inner_zero_left, zero_div]
 
-/-- The circle `circleMap c R` of centre `c` and radius `|R|` has geodesic curvature `R⁻¹` relative
-to the unit normal `-circleMap 0 1`. For `R > 0` this normal points to the centre; for `R < 0` it
-points away from the centre and the curvature `R⁻¹ = -1 / |R|` is negative. -/
+/-- The circle {lean}`circleMap c R` of centre {lean}`c` and radius $`|R|` has geodesic curvature
+$`R^{-1}` relative to the unit normal {lean}`-circleMap 0 1`. For $`R > 0` this normal points to the
+centre; for $`R < 0` it points away from the centre and the curvature $`R^{-1} = -1 / |R|` is
+negative. -/
 @[simp]
 theorem geodesicCurvature_circleMap (c : ℂ) (R θ : ℝ) :
     geodesicCurvature (I := 𝓘(ℝ, ℂ)) (circleMap c R) (fun θ ↦ -circleMap 0 1 θ) θ = R⁻¹ := by
@@ -80,8 +89,8 @@ theorem geodesicCurvature_circleMap (c : ℂ) (R θ : ℝ) :
   simp only [norm_circleMap_zero, abs_one, one_pow, mul_one, sq_abs]
   rw [sq, div_self_mul_self']
 
-/-- The circle `circleMap c R` has geodesic curvature `-R⁻¹` relative to the unit normal
-`circleMap 0 1`. For `R > 0` this normal points away from the centre. -/
+/-- The circle {lean}`circleMap c R` has geodesic curvature $`-R^{-1}` relative to the unit normal
+{lean}`circleMap 0 1`. For $`R > 0` this normal points away from the centre. -/
 @[simp]
 theorem geodesicCurvature_circleMap_outward (c : ℂ) (R θ : ℝ) :
     geodesicCurvature (I := 𝓘(ℝ, ℂ)) (circleMap c R) (circleMap 0 1) θ = -R⁻¹ := by

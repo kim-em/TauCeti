@@ -13,37 +13,39 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular fibres of manifold-valued maps
 
-A regular fibre over an interior value of a `C^m` map, `m ≥ 1`, from a finite-dimensional
+A regular fibre over an interior value of a $`C^m` map, $`m \ge 1`, from a finite-dimensional
 boundaryless real manifold to a finite-dimensional real manifold is an embedded submanifold of
 the expected dimension. The carrier is the actual subtype
-`{x // f x = c}`, with its subspace topology; neither manifold needs to be Hausdorff, and the
+$`\{x \mid f(x) = c\}`, with its subspace topology; neither manifold needs to be Hausdorff, and the
 fibre may be empty.
 
-`TauCeti.regularFiberChartedSpace` constructs an atlas using the preferred extended target chart.
-`TauCeti.RegularFiber.chartedSpaceOfChart` allows any target chart containing the value.
-`TauCeti.isManifold_regularFiber`, `TauCeti.isSmoothEmbedding_coe_regularFiber`, and
-`TauCeti.range_mfderiv_coe_regularFiber` give its manifold, embedding, and tangent-kernel
-properties.
-`TauCeti.exists_regularFiber_smoothEmbedding` packages these properties existentially.
-`TauCeti.RegularFiber.diffeomorphOfProd` identifies a fibre over an interior regular value with
-the other factor when domain and base diffeomorphisms identify its map with a product projection.
-It uses the canonical fibre atlas and requires `1 ≤ m`.
-The smooth universal property follows from Mathlib's `ContMDiff.iff_comp_isImmersion`
-and continuity into a subtype. No global charted-space instance is installed on a fibre or on its
-ambient manifold.
+{forward}`TauCeti.regularFiberChartedSpace` constructs an atlas using the preferred extended target
+chart. {forward}`TauCeti.RegularFiber.chartedSpaceOfChart` allows any target chart containing the
+value. {forward}`TauCeti.isManifold_regularFiber`,
+{forward}`TauCeti.isSmoothEmbedding_coe_regularFiber`, and
+{forward}`TauCeti.range_mfderiv_coe_regularFiber` give its manifold, embedding, and tangent-kernel
+properties. {forward}`TauCeti.exists_regularFiber_smoothEmbedding` packages these properties
+existentially. {forward}`TauCeti.RegularFiber.diffeomorphOfProd` identifies a fibre over an interior
+regular value with the other factor when domain and base diffeomorphisms identify its map with a
+product projection. It uses the canonical fibre atlas and requires $`1 \le m`. The smooth universal
+property follows from Mathlib's {name}`ContMDiff.iff_comp_isImmersion` and continuity into a
+subtype. No global charted-space instance is installed on a fibre or on its ambient manifold.
 
-The construction uses one extended target chart at `c`. Its open preimage contains the entire
+The construction uses one extended target chart at $`c`. Its open preimage contains the entire
 fibre, and the regular level of the coordinate map there is homeomorphic to the original fibre.
-The atlas is transported from `TauCeti.regularLevelChartedSpace`; no gluing of local fibre
+The atlas is transported from {name}`TauCeti.regularLevelChartedSpace`; no gluing of local fibre
 atlases is needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013,
   Corollary 5.14 and Proposition 5.38 (regular level sets and their tangent spaces).
 -/
 
@@ -114,8 +116,8 @@ private theorem regularValue_coordinate (hm : 1 ≤ m) (hf : ContMDiff I J m f)
 variable [I.Boundaryless] [IsManifold I m M]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- The atlas of a regular fibre transported from its coordinate level in a target chart `φ`
-containing the value `c`. The fibre retains its subspace topology, and no global instance is
+/-- The atlas of a regular fibre transported from its coordinate level in a target chart {lean}`φ`
+containing the value {lean}`c`. The fibre retains its subspace topology, and no global instance is
 installed. -/
 @[instance_reducible]
 noncomputable def chartedSpaceOfChart (hm : 1 ≤ m) (hf : ContMDiff I J m f)
@@ -162,7 +164,7 @@ private theorem isManifold_and_isSmoothEmbedding_of_chart (hm : 1 ≤ m)
   exact ⟨hpost.isImmersion, Topology.IsEmbedding.subtypeVal⟩
 
 /-- A regular fibre with the atlas constructed in any target chart containing its value is a
-`C^m` manifold. -/
+$`C^m` manifold. -/
 theorem isManifold_of_chart (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (φ : PartialDiffeomorph J 𝓘(ℝ, F) N F m) (hc : c ∈ φ.source)
     (hreg : IsRegularValue I J f c) :
@@ -170,7 +172,7 @@ theorem isManifold_of_chart (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     IsManifold 𝓘(ℝ, Fin (finrank ℝ E - finrank ℝ F) → ℝ) m {x : M // f x = c} :=
   (isManifold_and_isSmoothEmbedding_of_chart hm hf φ hc hreg).1
 
-/-- The inclusion of a regular fibre is a `C^m` smooth embedding for the atlas constructed in
+/-- The inclusion of a regular fibre is a $`C^m` smooth embedding for the atlas constructed in
 any target chart containing its value. -/
 theorem isSmoothEmbedding_coe_of_chart (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (φ : PartialDiffeomorph J 𝓘(ℝ, F) N F m) (hc : c ∈ φ.source)
@@ -191,9 +193,9 @@ variable {E H M F G N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J m N]
   {f : M → N} {c : N}
 
-/-- The atlas on a regular fibre of a `C^m` map, `m ≥ 1`, over an interior value `c`, transported
-from the regular level in the preferred extended target chart at `c`. It uses the subspace
-topology and is not a global instance. -/
+/-- The atlas on a regular fibre of a $`C^m` map, $`m \ge 1`, over an interior value {lean}`c`,
+transported from the regular level in the preferred extended target chart at {lean}`c`. It uses the
+subspace topology and is not a global instance. -/
 @[instance_reducible]
 noncomputable def regularFiberChartedSpace (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (hc : J.IsInteriorPoint c) (hreg : IsRegularValue I J f c) :
@@ -211,7 +213,7 @@ theorem regularFiberChartedSpace_eq_chartedSpaceOfChart (hm : 1 ≤ m) (hf : Con
         ((mem_extChartPartialDiffeomorph_source J m c).2 hc) hreg :=
   (rfl)
 
-/-- The regular fibre over an interior value with its preferred atlas is a `C^m` manifold. -/
+/-- The regular fibre over an interior value with its preferred atlas is a $`C^m` manifold. -/
 theorem isManifold_regularFiber (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (hc : J.IsInteriorPoint c) (hreg : IsRegularValue I J f c) :
     letI := regularFiberChartedSpace hm hf hc hreg
@@ -221,7 +223,7 @@ theorem isManifold_regularFiber (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     ((mem_extChartPartialDiffeomorph_source J m c).2 hc) hreg).1
 
 omit [IsManifold I m M] in
-/-- A regular fibre over an interior value of a `C^m` map (`1 ≤ m`) is locally connected in the
+/-- A regular fibre over an interior value of a $`C^m` map ($`1 \le m`) is locally connected in the
 subspace topology. -/
 theorem locallyConnectedSpace_regularFiber (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (hc : J.IsInteriorPoint c) (hreg : IsRegularValue I J f c) :
@@ -230,7 +232,7 @@ theorem locallyConnectedSpace_regularFiber (hm : 1 ≤ m) (hf : ContMDiff I J m 
   exact ChartedSpace.locallyConnectedSpace (Fin (finrank ℝ E - finrank ℝ F) → ℝ) _
 
 /-- The inclusion of the regular fibre over an interior value with its preferred atlas is a
-`C^m` smooth embedding. -/
+$`C^m` smooth embedding. -/
 theorem isSmoothEmbedding_coe_regularFiber (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (hc : J.IsInteriorPoint c) (hreg : IsRegularValue I J f c) :
     letI := regularFiberChartedSpace hm hf hc hreg
@@ -258,10 +260,10 @@ theorem range_mfderiv_coe_regularFiber (hm : 1 ≤ m) (hf : ContMDiff I J m f)
   rw [finrank_fin_fun]
   omega
 
-/-- **The regular-fibre theorem.** A regular fibre over an interior value of a `C^m` map,
-`m ≥ 1`, from a finite-dimensional boundaryless real manifold to a finite-dimensional real
-manifold admits a `C^m` manifold structure of dimension `dim M - dim N`, with its subspace
-topology, for which the inclusion is a `C^m` smooth embedding and has tangent image `ker df`.
+/-- *The regular-fibre theorem.* A regular fibre over an interior value of a $`C^m` map,
+$`m \ge 1`, from a finite-dimensional boundaryless real manifold to a finite-dimensional real
+manifold admits a $`C^m` manifold structure of dimension $`\dim M - \dim N`, with its subspace
+topology, for which the inclusion is a $`C^m` smooth embedding and has tangent image $`\ker df`.
 No separation or countability assumptions are needed, and an empty fibre is allowed. -/
 theorem exists_regularFiber_smoothEmbedding (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (hc : J.IsInteriorPoint c) (hreg : IsRegularValue I J f c) :
@@ -317,7 +319,7 @@ private theorem coe_prodEquiv_symm_apply (e : M ≃ P × Q) (d : N ≃ Q)
 
 /-- A fibre over an interior regular value of a map identified with a product projection is
 diffeomorphic to the other factor. The fibre carries its canonical regular-fibre atlas, and
-`1 ≤ m` is required; no separation, countability, or nonemptiness assumption is needed. -/
+$`1 \le m` is required; no separation, countability, or nonemptiness assumption is needed. -/
 noncomputable def diffeomorphOfProd (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (hc : J.IsInteriorPoint c) (hreg : IsRegularValue I J f c)
     (e : M ≃ₘ^m⟮I, I₁.prod I₂⟯ P × Q) (d : N ≃ₘ^m⟮J, I₂⟯ Q)

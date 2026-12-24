@@ -28,8 +28,8 @@ set_option doc.verso true
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
 to $`f` satisfying the Morse–Smale condition, and record the broken trajectories on countably many
-levels $`c(i)` that avoid the critical values and are dense between them. For critical points $`x` and
-$`y`, the space $`L(x, y)` of broken trajectories
+levels $`c(i)` that avoid the critical values and are dense between them. For critical points $`x`
+and $`y`, the space $`L(x, y)` of broken trajectories
 ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is compact, and its boundary
 $`\partial L(x, y)` ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) is
 made of the trajectories that break.
@@ -81,11 +81,11 @@ This gives the main theorem
 if no two critical points have Morse indices differing by more than two, as for every Morse function
 on a surface, then representing chain systems of the fundamental classes exist. This is the
 chain-level input of the Barraud–Cornea cocycle
-({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.BarraudCornea")}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`). The existence theorem works in a single
-universe, that of the coefficients and of the model spaces $`\mathbb{R}^n` of the trajectory spaces,
-so the main theorem takes $`M`, the index type of the levels and $`k` in {lean}`Type`. In higher
-index differences the boundary has corners. In index difference three its charts come from the
-collars of the index-two spaces
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.BarraudCornea")}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`).
+The existence theorem works in a single universe, that of the coefficients and of the model spaces
+$`\mathbb{R}^n` of the trajectory spaces, so the main theorem takes $`M`, the index type of the
+levels and $`k` in {lean}`Type`. In higher index differences the boundary has corners. In index
+difference three its charts come from the collars of the index-two spaces
 ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary`,
 in {module}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Corner`), but its collar, and its
 charts beyond index difference three, need the gluing of trajectories broken several times, which is
@@ -102,9 +102,11 @@ and
 {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.existsUnique_isFundamentalClassRel)}`IsMorseSmale.existsUnique_isFundamentalClassRel`
 in index differences one and two), so any two twisting chain systems representing the fundamental
 classes represent the same classes, and are therefore joined by a homotopy and give isomorphic DG
-Morse complexes ({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_homotopy_of_isCollared` and
-{name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isCollared`, in
-{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Representing`). In particular a trajectory
+Morse complexes
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_homotopy_of_isCollared`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isCollared`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Representing`). In particular a trajectory
 space with no broken trajectory has a unique fundamental class
 ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.existsUnique_isFundamentalClassRel_of_eq_empty)}`IsMorseSmale.existsUnique_isFundamentalClassRel_of_eq_empty`),
 the mod $`2` fundamental class of a closed manifold when {forward_lean}`k = ZMod 2`.
@@ -134,17 +136,18 @@ of the classes of two points is the class of the pair
 ({name}`TauCeti.localHomologyCross_localHomologyPointClass_tmul`), so along the face $`u \cdot v`
 the product orientation of the rigid orientations is also $`\varepsilon(u) \varepsilon(v)` times the
 class of the point. Reversing the orientation in index difference two therefore gives the sign
-$`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} = -1` of relation (5.11). Hence, when no two critical points have Morse
-indices differing by more than two, some twisting chain system with integral coefficients represents
-fundamental classes of the trajectory spaces relative to their boundaries, and its $`0`-chains are
-the signed counts of the rigid trajectories
+$`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} = -1` of relation (5.11). Hence, when no two
+critical points have Morse indices differing by more than two, some twisting chain system with
+integral coefficients represents fundamental classes of the trajectory spaces relative to their
+boundaries, and its $`0`-chains are the signed counts of the rigid trajectories
 ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_morseOrientation)}`IsMorseSmale.exists_isRepresenting_of_morseOrientation`
 over $`\mathbb{Z}`), the hypothesis under which the Barraud–Cornea cocycle acts in degree zero as
 the integral Morse boundary
-({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Classical")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.classicalAction_barraudCorneaCocycle_m_eq_twistedMorseBoundaryMap`, in
-{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Classical`). Changing its coefficients along
-the ring homomorphism from $`\mathbb{Z}` to $`R` ({name}`TauCeti.TwistingChainSystem.mapRingHom`) gives, over every commutative ring $`R`,
-a twisting chain system whose $`0`-chains are the same signed counts
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Classical")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.classicalAction_barraudCorneaCocycle_m_eq_twistedMorseBoundaryMap`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Classical`). Changing its coefficients along
+the ring homomorphism from $`\mathbb{Z}` to $`R` ({name}`TauCeti.TwistingChainSystem.mapRingHom`)
+gives, over every commutative ring $`R`, a twisting chain system whose $`0`-chains are the same
+signed counts
 ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_twistingChainSystem_zeroEquiv_chain_eq_trajectorySign)}`IsMorseSmale.exists_twistingChainSystem_zeroEquiv_chain_eq_trajectorySign`).
 It represents the images of the integral fundamental classes, which are fundamental classes over
 $`R` ({name}`TauCeti.IsFundamentalClassRel.cubicalHomologyMapRingHom`), so representing chain
@@ -496,10 +499,10 @@ $`\operatorname{ind}(y) + 1 < \operatorname{ind}(x)`, the boundary $`\partial L(
 trajectory space is a topological manifold of dimension
 $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2` and is collared in $`L(x, y)`. Then every
 trajectory space $`L(x, y)` with $`\operatorname{ind}(y) < \operatorname{ind}(x)` has a class
-$`\mu x y` of $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` whose image in the local homology
-$`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken trajectory $`r` generates it, the fundamental class
-relative to the boundary with coefficients in {lean}`k`, and some twisting chain system on the
-trajectory spaces represents these classes. -/
+$`\mu x y` of $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)`
+whose image in the local homology $`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken
+trajectory $`r` generates it, the fundamental class relative to the boundary with coefficients in
+{lean}`k`, and some twisting chain system on the trajectory spaces represents these classes. -/
 theorem exists_isRepresenting_of_isCollared [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     (k : Type) [CommRing k] [Subsingleton kˣ]
     (hchart : ∀ x y : criticalPoints 𝓘(ℝ, E) f,
@@ -537,12 +540,12 @@ that avoid the critical values and are dense between them, and suppose that no t
 have Morse indices differing by more than two, as for every Morse function on a surface. Let
 {lean}`k` be a commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`. Then every
 trajectory space $`L(x, y)` with $`\operatorname{ind}(y) < \operatorname{ind}(x)` has a class
-$`\mu x y` of $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` whose image in the local homology
-$`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken trajectory $`r` generates it, the fundamental class
-relative to the boundary with coefficients in {lean}`k` (the mod $`2` class when
-{lean}`k = ZMod 2`), and some twisting chain system on the trajectory spaces represents these
-classes. This is {name}`exists_isRepresenting_of_isCollared`: in index difference two the boundary
-is discrete and collared. -/
+$`\mu x y` of $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)`
+whose image in the local homology $`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken
+trajectory $`r` generates it, the fundamental class relative to the boundary with coefficients in
+{lean}`k` (the mod $`2` class when {lean}`k = ZMod 2`), and some twisting chain system on the
+trajectory spaces represents these classes. This is {name}`exists_isRepresenting_of_isCollared`: in
+index difference two the boundary is discrete and collared. -/
 theorem exists_isRepresenting_of_subsingleton_units [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     (k : Type) [CommRing k] [Subsingleton kˣ]
     (hind : ∀ x y : criticalPoints 𝓘(ℝ, E) f,
@@ -574,8 +577,8 @@ theorem exists_isRepresenting_of_subsingleton_units [Fintype (criticalPoints �
 boundary $`\partial L(x, y)` of a trajectory space with
 $`\operatorname{ind}(y) < \operatorname{ind}(x)` is collared, then with coefficients in a
 commutative ring {lean}`k` whose only unit is $`1`, such as {lean}`ZMod 2`, exactly one class of
-$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` generates the local homology
-$`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken trajectory $`r`. -/
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` generates the
+local homology $`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken trajectory $`r`. -/
 theorem existsUnique_isFundamentalClassRel_of_isCollared (k : Type) [CommRing k]
     [Subsingleton kˣ] {x y : criticalPoints 𝓘(ℝ, E) f}
     (hyx : manifoldMorseIndex 𝓘(ℝ, E) f y < manifoldMorseIndex 𝓘(ℝ, E) f x)
@@ -590,9 +593,11 @@ theorem existsUnique_isFundamentalClassRel_of_isCollared (k : Type) [CommRing k]
 
 /-- *Fundamental classes relative to the boundary in index differences one and two.* With
 coefficients in a commutative ring {lean}`k` whose only unit is $`1`, such as {lean}`ZMod 2`,
-exactly one class of $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` generates the local homology
-$`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken trajectory $`r`. Some twisting chain system
-represents these classes by {name}`exists_isRepresenting_of_subsingleton_units`. -/
+exactly one class of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` generates the
+local homology $`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every unbroken trajectory $`r`. Some
+twisting chain system represents these classes by
+{name}`exists_isRepresenting_of_subsingleton_units`. -/
 theorem existsUnique_isFundamentalClassRel (k : Type) [CommRing k] [Subsingleton kˣ]
     {x y : criticalPoints 𝓘(ℝ, E) f}
     (hyx : manifoldMorseIndex 𝓘(ℝ, E) f y < manifoldMorseIndex 𝓘(ℝ, E) f x)
@@ -607,9 +612,10 @@ theorem existsUnique_isFundamentalClassRel (k : Type) [CommRing k] [Subsingleton
 /-- *The fundamental class of a trajectory space without broken trajectories.* If the trajectory
 space $`L(x, y)`, with $`\operatorname{ind}(y) < \operatorname{ind}(x)`, has empty boundary, then
 with coefficients in a commutative ring {lean}`k` whose only unit is $`1`, such as {lean}`ZMod 2`,
-exactly one class of $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` generates the local homology
-$`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every trajectory $`r`: the mod $`2` fundamental class of the
-closed manifold $`L(x, y)`, in every index difference. -/
+exactly one class of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` generates the
+local homology $`H(L(x, y), L(x, y) \setminus \{r\}; k)` at every trajectory $`r`: the mod $`2`
+fundamental class of the closed manifold $`L(x, y)`, in every index difference. -/
 theorem existsUnique_isFundamentalClassRel_of_eq_empty (k : Type) [CommRing k] [Subsingleton kˣ]
     {x y : criticalPoints 𝓘(ℝ, E) f}
     (hyx : manifoldMorseIndex 𝓘(ℝ, E) f y < manifoldMorseIndex 𝓘(ℝ, E) f x)
@@ -723,7 +729,8 @@ rigid trajectories by their signs is then $`(-1)^{\operatorname{ind}(x) - \opera
 times the boundary orientation of $`-o`. The orientations are given in degrees {lean}`a`, {lean}`b`
 and {lean}`d` equal to $`0`, $`0` and $`1`, and identified with the rigid orientations and $`-o` up
 to these equalities, the form of the face condition of
-{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_boundaryOrientation_compl_range`. -/
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_boundaryOrientation_compl_range`.
+-/
 private theorem face_eq_negOnePow_smul_boundary_aux {x z y : criticalPoints 𝓘(ℝ, E) f}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f z + 1)
     (hzy : manifoldMorseIndex 𝓘(ℝ, E) f z = manifoldMorseIndex 𝓘(ℝ, E) f y + 1)
@@ -1050,25 +1057,25 @@ critical values and are dense between them. Suppose that:
 
 * whenever $`\operatorname{ind}(y) + 1 < \operatorname{ind}(x)`, the boundary $`\partial L(x, y)` is
   a topological manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2`, charted
-  on $`G(x, y)` when written as the complement of the unbroken trajectories (the form on which boundary
-  orientations are defined), and is collared in $`L(x, y)`;
+  on $`G(x, y)` when written as the complement of the unbroken trajectories (the form on which
+  boundary orientations are defined), and is collared in $`L(x, y)`;
 * whenever $`\operatorname{ind}(y) < \operatorname{ind}(x)`, the unbroken trajectories
   $`L(x, y) \setminus \partial L(x, y)`, a manifold of dimension
-  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` charted on {lean}`F x y`, carry an orientation
-  {lean}`o x y`;
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` charted on $`F(x, y)`, carry an orientation
+  $`o(x, y)`;
 * the orientations satisfy relation (5.11) on every face: at each pair $`r` of unbroken trajectories
-  from $`x` to $`z` and from $`z` to $`y`, the product of the orientations {lean}`o x z` and {lean}`o z y`,
-  carried into $`\partial L(x, y)` by concatenation, is
-  $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the boundary orientation of {lean}`o x y`
-  ({name}`TauCeti.HomologicalOrientation.boundary`).
+  from $`x` to $`z` and from $`z` to $`y`, the product of the orientations $`o(x, z)` and
+  $`o(z, y)`, carried into $`\partial L(x, y)` by concatenation, is
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the boundary orientation of
+  $`o(x, y)` ({name}`TauCeti.HomologicalOrientation.boundary`).
 
 Then, for every commutative ring {lean}`R`, every trajectory space $`L(x, y)` with
 $`\operatorname{ind}(y) < \operatorname{ind}(x)` has a class $`\mu x y` of
-$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); R)`, the image of the integral relative fundamental class
-of $`o(x, y)` ({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`) under
-{lean}`ℤ →+* R`. Its image in the local homology at every unbroken trajectory generates it, a
-fundamental class relative to the boundary, and some twisting chain system with coefficients in
-{lean}`R` represents these classes. -/
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); R)`, the image of
+the integral relative fundamental class of $`o(x, y)`
+({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`) under {lean}`ℤ →+* R`. Its image
+in the local homology at every unbroken trajectory generates it, a fundamental class relative to the
+boundary, and some twisting chain system with coefficients in {lean}`R` represents these classes. -/
 theorem exists_isRepresenting_of_boundaryOrientation [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     {F G : criticalPoints 𝓘(ℝ, E) f → criticalPoints 𝓘(ℝ, E) f → Type}
     [∀ x y, NormedAddCommGroup (F x y)] [∀ x y, NormedSpace ℝ (F x y)]
@@ -1328,10 +1335,10 @@ suppose that no two critical points have Morse indices differing by more than tw
 Morse function on a surface, and let {lean}`𝔬` orient the unstable manifolds. Then, for every
 commutative ring {lean}`R`, every trajectory space $`L(x, y)` with
 $`\operatorname{ind}(y) < \operatorname{ind}(x)` has a fundamental class $`\mu x y` of
-$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); R)` relative to its boundary, and some twisting chain
-system with coefficients in {lean}`R` represents these classes and gives every trajectory $`w`
-between critical points of consecutive index its sign $`\varepsilon(w)` for {lean}`𝔬`: its
-$`0`-chains are the signed counts of the rigid trajectories. -/
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); R)` relative to
+its boundary, and some twisting chain system with coefficients in {lean}`R` represents these classes
+and gives every trajectory $`w` between critical points of consecutive index its sign
+$`\varepsilon(w)` for {lean}`𝔬`: its $`0`-chains are the signed counts of the rigid trajectories. -/
 theorem exists_isRepresenting_of_morseOrientation [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     (hind : ∀ x y : criticalPoints 𝓘(ℝ, E) f,
       manifoldMorseIndex 𝓘(ℝ, E) f x ≤ manifoldMorseIndex 𝓘(ℝ, E) f y + 2)
@@ -1406,9 +1413,9 @@ Let {lean}`X` be a Morse–Smale pseudo-gradient adapted to a Morse function {le
 points have indices differing by at most one, and {lean}`S` a twisting chain system with integral
 coefficients on its trajectory spaces whose $`0`-chains give every rigid trajectory its sign for
 {lean}`𝔬`. Then the unbroken trajectories carry orientations identified with the orientations of the
-rigid trajectories by their signs, charted on a family of zero-dimensional spaces $`F(x, y)` and given
-in the degrees $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`, whose relative fundamental
-classes {lean}`S` represents: the form in which
+rigid trajectories by their signs, charted on a family of zero-dimensional spaces $`F(x, y)` and
+given in the degrees $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`, whose relative
+fundamental classes {lean}`S` represents: the form in which
 {name}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation` asks for the
 twisting chain systems at the ends. -/
 theorem exists_isRepresenting_rigidTrajectoryOrientation [Fintype (criticalPoints 𝓘(ℝ, E) f)]

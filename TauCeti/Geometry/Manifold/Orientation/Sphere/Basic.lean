@@ -18,90 +18,101 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.Orientation.OpenSubset
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outward-normal orientation of a unit sphere and the antipodal map
 
-Let `E` be an oriented real inner product space of dimension `n + 1`, with unit sphere `Sⁿ`.
-The tangent space of `Sⁿ` at `u` is carried by the derivative of the inclusion onto the
-hyperplane `u^⊥` (`range_mvfderiv_subtypeVal`), and `u` itself is the outward normal there. The
-*outward-normal orientation* `o.sphereOrientation` declares a tangent basis
-`v₁, …, vₙ` at `u` positive exactly when `u, v₁, …, vₙ` is a positive basis of `E`
-(`Orientation.orientation_eq_orientationAt_sphereOrientation_iff`), the convention by which
-`o.orthogonalSpanSingleton` orients the hyperplane `u^⊥`.
+Let $`E` be an oriented real inner product space of dimension $`n + 1`, with unit sphere $`S^n`. The
+tangent space of $`S^n` at $`u` is carried by the derivative of the inclusion onto the hyperplane
+$`u^\perp` ({name}`range_mvfderiv_subtypeVal`), and $`u` itself is the outward normal there. The
+_outward-normal orientation_ {forward}`Orientation.sphereOrientation` of $`o` declares a tangent
+basis $`v_1, \ldots, v_n` at $`u` positive exactly when $`u, v_1, \ldots, v_n` is a positive basis
+of $`E` ({forward}`Orientation.orientation_eq_orientationAt_sphereOrientation_iff`), the convention
+by which {name}`Orientation.orthogonalSpanSingleton` of $`o` orients the hyperplane $`u^\perp`.
 
-Putting the outward normal first is the usual convention for the boundary orientation of the
-closed unit ball. For the unit circle of `ℂ` with its standard orientation, the
-positive tangent direction at `z` is `i z`, the counterclockwise one
-(`Complex.orientation_eq_orientationAt_sphereOrientation_iff`). Mathlib's stereographic
+Putting the outward normal first is the usual convention for the boundary orientation of the closed
+unit ball. For the unit circle of $`\mathbb{C}` with its standard orientation, the positive tangent
+direction at $`z` is $`i z`, the counterclockwise one
+({forward}`Complex.orientation_eq_orientationAt_sphereOrientation_iff`). Mathlib's stereographic
 atlas of the sphere is not coherently oriented, so the orientation is constructed instead from the
-nowhere-vanishing top form `(v₁, …, vₙ) ↦ vol(u, v₁, …, vₙ)` (`Orientation.sphereVolumeForm`),
-the pullback to `Sⁿ` of the contraction of the volume form of `E` with the position vector,
-through `TauCeti.Manifold.Orientation.ofTopForm`. Reversing `o` reverses it.
+nowhere-vanishing top form $`(v_1, \ldots, v_n) \mapsto \operatorname{vol}(u, v_1, \ldots, v_n)`
+({forward}`Orientation.sphereVolumeForm`), the pullback to $`S^n` of the contraction of the volume
+form of $`E` with the position vector, through {name}`TauCeti.Manifold.Orientation.ofTopForm`.
+Reversing $`o` reverses it.
 
-A linear isometry `e` of `E`, restricted to the sphere, pulls this top form back to `det e` times
-itself, since it acts by `e` on both the point `u` and the tangent vectors. So it preserves the
-outward-normal orientation when `det e > 0` and reverses it when `det e < 0`; for instance, a
-reflection across a hyperplane, or complex conjugation on the unit circle of `ℂ`, reverses it.
-The antipodal map `u ↦ -u` is the restriction of `-1`, of determinant `(-1)^(n+1)`. So it
-preserves the outward-normal orientation of `Sⁿ` when `n` is odd and reverses it when `n` is even.
-When `n ≥ 1` the sphere is connected (`TauCeti.connectedSpace_sphere`), so it has exactly two
-orientations, and the antipodal map has orientation sign `(-1)^(n+1)` for every orientation of
-`Sⁿ`. Since every point has exactly one antipodal preimage, the antipodal map has degree
-`(-1)^(n+1)` at every value, and every value is regular, so its mapping degree `TauCeti.degree` is
-`(-1)^(n+1)`.
+A linear isometry $`e` of $`E`, restricted to the sphere, pulls this top form back to $`\det e`
+times itself, since it acts by $`e` on both the point $`u` and the tangent vectors. So it preserves
+the outward-normal orientation when $`\det e > 0` and reverses it when $`\det e < 0`; for instance,
+a reflection across a hyperplane, or complex conjugation on the unit circle of $`\mathbb{C}`,
+reverses it. The antipodal map $`u \mapsto -u` is the restriction of $`-1`, of determinant
+$`(-1)^{n+1}`. So it preserves the outward-normal orientation of $`S^n` when $`n` is odd and
+reverses it when $`n` is even. When $`n \ge 1` the sphere is connected
+({name}`TauCeti.connectedSpace_sphere`), so it has exactly two orientations, and the antipodal map
+has orientation sign $`(-1)^{n+1}` for every orientation of $`S^n`. Since every point has exactly
+one antipodal preimage, the antipodal map has degree $`(-1)^{n+1}` at every value, and every value
+is regular, so its mapping degree {name}`TauCeti.degree` is $`(-1)^{n+1}`.
 
 ## Main declarations
 
-* `Orientation.sphereVolumeForm`: the nowhere-vanishing top form `vol(u, ·)` of the unit sphere.
-* `Orientation.sphereVolumeForm_neg`: reversing the orientation of `E` negates it.
-* `Orientation.mpullback_unitSphereEquiv_sphereVolumeForm`: a linear isometry `e` pulls the
-  volume form of `Sⁿ` back to `det e` times itself.
-* `Orientation.isOrientationPreservingAt_unitSphereEquiv`,
-  `Orientation.isOrientationReversingAt_unitSphereEquiv`: a linear isometry preserves the
+* {forward}`Orientation.sphereVolumeForm`: the nowhere-vanishing top form
+  $`\operatorname{vol}(u, \cdot)` of the unit sphere.
+* {forward}`Orientation.sphereVolumeForm_neg`: reversing the orientation of $`E` negates it.
+* {forward}`Orientation.mpullback_unitSphereEquiv_sphereVolumeForm`: a linear isometry $`e` pulls
+  the volume form of $`S^n` back to $`\det e` times itself.
+* {forward}`Orientation.isOrientationPreservingAt_unitSphereEquiv`,
+  {forward}`Orientation.isOrientationReversingAt_unitSphereEquiv`: a linear isometry preserves the
   outward-normal orientation when its determinant is positive and reverses it when negative.
-* `TauCeti.det_mfderiv_unitSphereEquiv_neg`: a linear isometry of negative determinant fixing a
-  point `u` of the sphere has a differential of negative determinant at `u`.
-* `Orientation.mpullback_neg_sphereVolumeForm`: the antipodal map pulls the volume form of `Sⁿ`
-  back to `(-1)^(n+1)` times itself.
-* `Orientation.sphereOrientation`: the outward-normal orientation of the unit sphere.
-* `Orientation.orientation_eq_orientationAt_sphereOrientation_iff`: a tangent basis at `u` is
-  positive exactly when `u` followed by its image in `E` has positive volume, and
-  `Orientation.orientation_eq_neg_orientationAt_sphereOrientation_iff` its negative counterpart.
-* `Complex.orientation_eq_orientationAt_sphereOrientation_iff`: a tangent vector `w` of the unit
-  circle of `ℂ` at `z` is positive exactly when it points counterclockwise,
-  `Re z Im w - Im z Re w > 0`, equivalently `Im (conj z * w) > 0`
-  (`Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_conj_mul`).
-* `TauCeti.circleTangentBasis`: a positively oriented tangent basis of the unit circle of `ℂ`.
-* `TauCeti.isOrientationPreservingAt_sphere_iff_im_conj_mul`,
-  `TauCeti.isOrientationReversingAt_sphere_iff_im_conj_mul`: a self-map of the unit circle of `ℂ`
-  with nonvanishing derivative preserves (reverses) orientation at `z` exactly when it carries a
-  counterclockwise tangent vector at `z` to a counterclockwise (clockwise) one.
-* `TauCeti.isOrientationReversingAt_conjSphere`, `TauCeti.orientationSign_conjSphere`,
-  `TauCeti.degreeAtRegularValue_conjSphere`, `TauCeti.degree_conjSphere`: complex conjugation
-  reverses the orientation of the unit circle and has orientation sign and mapping degree `-1`.
-* `Orientation.sphereOrientation_neg`: reversing `o` reverses the outward-normal orientation.
-* `TauCeti.orientable_sphere`: the unit sphere is orientable.
-* `Orientation.isOrientationPreservingAt_neg_sphere`,
-  `Orientation.isOrientationReversingAt_neg_sphere`: the antipodal map of `Sⁿ` preserves the
-  outward-normal orientation for odd `n` and reverses it for even `n`.
-* `TauCeti.Manifold.Orientation.orientationSign_neg_sphere`: for `n ≥ 1` and every orientation of
-  `Sⁿ`, the antipodal map has orientation sign `(-1)^(n+1)` at every point.
-* `TauCeti.Manifold.Orientation.orientationSign_of_comp_eq_prodMap_neg_sphere`: the same sign
-  on a preconnected open domain in `Sⁿ × ℝ` where negation acts on the first coordinate.
-* `TauCeti.Manifold.Orientation.degreeAtRegularValue_neg_sphere`: for `n ≥ 1` the antipodal map
-  of `Sⁿ` has degree `(-1)^(n+1)`.
-* `TauCeti.Manifold.Orientation.degree_neg_sphere`: for `n ≥ 1` the mapping degree of the
-  antipodal map of `Sⁿ` is `(-1)^(n+1)`.
+* {forward}`TauCeti.det_mfderiv_unitSphereEquiv_neg`: a linear isometry of negative determinant
+  fixing a point $`u` of the sphere has a differential of negative determinant at $`u`.
+* {forward}`Orientation.mpullback_neg_sphereVolumeForm`: the antipodal map pulls the volume form of
+  $`S^n` back to $`(-1)^{n+1}` times itself.
+* {forward}`Orientation.sphereOrientation`: the outward-normal orientation of the unit sphere.
+* {forward}`Orientation.orientation_eq_orientationAt_sphereOrientation_iff`: a tangent basis at $`u`
+  is positive exactly when $`u` followed by its image in $`E` has positive volume, and
+  {forward}`Orientation.orientation_eq_neg_orientationAt_sphereOrientation_iff` its negative
+  counterpart.
+* {forward}`Complex.orientation_eq_orientationAt_sphereOrientation_iff`: a tangent vector $`w` of
+  the unit circle of $`\mathbb{C}` at $`z` is positive exactly when it points counterclockwise,
+  $`\operatorname{Re}(z) \operatorname{Im}(w) - \operatorname{Im}(z) \operatorname{Re}(w) > 0`,
+  equivalently $`\operatorname{Im}(\operatorname{conj}(z) \cdot w) > 0`
+  ({forward}`Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_conj_mul`).
+* {forward}`TauCeti.circleTangentBasis`: a positively oriented tangent basis of the unit circle of
+  $`\mathbb{C}`.
+* {forward}`TauCeti.isOrientationPreservingAt_sphere_iff_im_conj_mul`,
+  {forward}`TauCeti.isOrientationReversingAt_sphere_iff_im_conj_mul`: a self-map of the unit circle
+  of $`\mathbb{C}` with nonvanishing derivative preserves (reverses) orientation at $`z` exactly
+  when it carries a counterclockwise tangent vector at $`z` to a counterclockwise (clockwise) one.
+* {forward}`TauCeti.isOrientationReversingAt_conjSphere`,
+  {forward}`TauCeti.orientationSign_conjSphere`, {forward}`TauCeti.degreeAtRegularValue_conjSphere`,
+  {forward}`TauCeti.degree_conjSphere`: complex conjugation reverses the orientation of the unit
+  circle and has orientation sign and mapping degree $`-1`.
+* {forward}`Orientation.sphereOrientation_neg`: reversing $`o` reverses the outward-normal
+  orientation.
+* {forward}`TauCeti.orientable_sphere`: the unit sphere is orientable.
+* {forward}`Orientation.isOrientationPreservingAt_neg_sphere`,
+  {forward}`Orientation.isOrientationReversingAt_neg_sphere`: the antipodal map of $`S^n` preserves
+  the outward-normal orientation for odd $`n` and reverses it for even $`n`.
+* {forward}`TauCeti.Manifold.Orientation.orientationSign_neg_sphere`: for $`n \ge 1` and every
+  orientation of $`S^n`, the antipodal map has orientation sign $`(-1)^{n+1}` at every point.
+* {forward}`TauCeti.Manifold.Orientation.orientationSign_of_comp_eq_prodMap_neg_sphere`: the same
+  sign on a preconnected open domain in $`S^n \times \mathbb{R}` where negation acts on the first
+  coordinate.
+* {forward}`TauCeti.Manifold.Orientation.degreeAtRegularValue_neg_sphere`: for $`n \ge 1` the
+  antipodal map of $`S^n` has degree $`(-1)^{n+1}`.
+* {forward}`TauCeti.Manifold.Orientation.degree_neg_sphere`: for $`n \ge 1` the mapping degree of
+  the antipodal map of $`S^n` is $`(-1)^{n+1}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 15 (orientations from nonvanishing top forms, outward normals and
   boundary orientations) and Chapter 17, section Degree Theory (the degree of the antipodal map).
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5.
-* M. Spivak, *Calculus on Manifolds*, Benjamin, 1965, Chapter 5 (outward normals and the
+* M. Spivak, _Calculus on Manifolds_, Benjamin, 1965, Chapter 5 (outward normals and the
   orientation of a boundary).
 -/
 
@@ -117,25 +128,27 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The contraction `x ↦ vol(x, ·)` of the volume form of `E` with the position vector. -/
+/-- The contraction $`x \mapsto \operatorname{vol}(x, \cdot)` of the volume form of {lean}`E` with
+the position vector. -/
 private def radialVolumeForm (o : Orientation ℝ E (Fin (n + 1))) : SmoothForm 𝓘(ℝ, E) E ℝ n :=
   ⟨fun x ↦ o.volumeFormL.curryLeft x,
     (isSmoothForm_modelSpace_iff.2
       (o.volumeFormL.curryLeft : E →L[ℝ] _).contDiff).mem_smoothBundleForms⟩
 
-/-- The **volume form of the unit sphere** `Sⁿ` of an oriented real inner product space `E` of
-dimension `n + 1`: the top form `(v₁, …, vₙ) ↦ vol(u, v₁, …, vₙ)` at `u`, with the tangent vectors
-read in `E` (`Orientation.sphereVolumeForm_apply`). It is the pullback along the inclusion of the
-contraction of the volume form of `E` with the position vector, it vanishes nowhere
-(`Orientation.sphereVolumeForm_apply_ne_zero`), and it defines the outward-normal orientation
-`Orientation.sphereOrientation`. -/
+/-- The *volume form of the unit sphere* $`S^n` of an oriented real inner product space {lean}`E` of
+dimension $`n + 1`: the top form
+$`(v_1, \ldots, v_n) \mapsto \operatorname{vol}(u, v_1, \ldots, v_n)` at $`u`, with the tangent
+vectors read in {lean}`E` ({forward}`Orientation.sphereVolumeForm_apply`). It is the pullback along
+the inclusion of the contraction of the volume form of {lean}`E` with the position vector, it
+vanishes nowhere ({forward}`Orientation.sphereVolumeForm_apply_ne_zero`), and it defines the
+outward-normal orientation {forward}`Orientation.sphereOrientation`. -/
 def _root_.Orientation.sphereVolumeForm (o : Orientation ℝ E (Fin (n + 1))) :
     SmoothForm (𝓡 n) (sphere (0 : E) 1) ℝ n :=
   SmoothForm.mpullback ((↑) : sphere (0 : E) 1 → E) contMDiff_coe_sphere (radialVolumeForm o)
 
-/-- The volume form of the unit sphere evaluates tangent vectors `v₁, …, vₙ` at `u` as
-`vol(u, v₁, …, vₙ)`, with the tangent vectors read in `E` through the derivative of the
-inclusion. -/
+/-- The volume form of the unit sphere evaluates tangent vectors $`v_1, \ldots, v_n` at {lean}`u` as
+$`\operatorname{vol}(u, v_1, \ldots, v_n)`, with the tangent vectors read in {lean}`E` through the
+derivative of the inclusion. -/
 @[simp]
 theorem _root_.Orientation.sphereVolumeForm_apply (o : Orientation ℝ E (Fin (n + 1)))
     (u : sphere (0 : E) 1) (v : Fin n → TangentSpace (𝓡 n) u) :
@@ -157,7 +170,7 @@ theorem _root_.Orientation.sphereVolumeForm_apply_ne_zero (o : Orientation ℝ E
   exact Orientation.volumeForm_apply_ne_zero_iff.2
     (LinearIndependent.finCons_mvfderiv_coe_sphere u b.linearIndependent) (by simpa using hb)
 
-/-- Reversing the orientation of `E` negates the volume form of its unit sphere. -/
+/-- Reversing the orientation of {lean}`E` negates the volume form of its unit sphere. -/
 @[simp]
 theorem _root_.Orientation.sphereVolumeForm_neg (o : Orientation ℝ E (Fin (n + 1))) :
     (-o).sphereVolumeForm = -o.sphereVolumeForm := by
@@ -165,10 +178,10 @@ theorem _root_.Orientation.sphereVolumeForm_neg (o : Orientation ℝ E (Fin (n +
   ext v
   simp [Orientation.volumeForm_neg_orientation]
 
-/-- The **outward-normal orientation** of the unit sphere `Sⁿ` of an oriented real inner product
-space `E` of dimension `n + 1`: a tangent basis `v₁, …, vₙ` at `u` is positive exactly when
-`u, v₁, …, vₙ` is a positive basis of `E`
-(`Orientation.orientation_eq_orientationAt_sphereOrientation_iff`). -/
+/-- The *outward-normal orientation* of the unit sphere $`S^n` of an oriented real inner product
+space {lean}`E` of dimension $`n + 1`: a tangent basis $`v_1, \ldots, v_n` at $`u` is positive
+exactly when $`u, v_1, \ldots, v_n` is a positive basis of {lean}`E`
+({forward}`Orientation.orientation_eq_orientationAt_sphereOrientation_iff`). -/
 def _root_.Orientation.sphereOrientation (o : Orientation ℝ E (Fin (n + 1))) :
     Manifold.Orientation (𝓡 n) (sphere (0 : E) 1) (Fin n) :=
   Manifold.Orientation.ofTopForm finrank_euclideanSpace_fin o.sphereVolumeForm.val
@@ -182,9 +195,9 @@ theorem _root_.Orientation.sphereOrientation_def (o : Orientation ℝ E (Fin (n 
       o.sphereVolumeForm_apply_ne_zero :=
   (rfl)
 
-/-- A tangent basis `v` of the unit sphere at `u` is positive for the outward-normal orientation
-exactly when `u, v₁, …, vₙ`, read in `E` through the derivative of the inclusion, has positive
-volume, that is, is a positive basis of `E`. -/
+/-- A tangent basis {lean}`v` of the unit sphere at {lean}`u` is positive for the outward-normal
+orientation exactly when $`u, v_1, \ldots, v_n`, read in {lean}`E` through the derivative of the
+inclusion, has positive volume, that is, is a positive basis of {lean}`E`. -/
 theorem _root_.Orientation.orientation_eq_orientationAt_sphereOrientation_iff
     (o : Orientation ℝ E (Fin (n + 1))) {u : sphere (0 : E) 1}
     (v : Basis (Fin n) ℝ (TangentSpace (𝓡 n) u)) :
@@ -195,9 +208,9 @@ theorem _root_.Orientation.orientation_eq_orientationAt_sphereOrientation_iff
     Manifold.Orientation.orientation_eq_orientationAt_ofTopForm_iff,
     Orientation.sphereVolumeForm_apply]
 
-/-- A tangent basis `v` of the unit sphere at `u` is negative for the outward-normal orientation
-exactly when `u, v₁, …, vₙ`, read in `E` through the derivative of the inclusion, has negative
-volume. -/
+/-- A tangent basis {lean}`v` of the unit sphere at {lean}`u` is negative for the outward-normal
+orientation exactly when $`u, v_1, \ldots, v_n`, read in {lean}`E` through the derivative of the
+inclusion, has negative volume. -/
 theorem _root_.Orientation.orientation_eq_neg_orientationAt_sphereOrientation_iff
     (o : Orientation ℝ E (Fin (n + 1))) {u : sphere (0 : E) 1}
     (v : Basis (Fin n) ℝ (TangentSpace (𝓡 n) u)) :
@@ -210,7 +223,7 @@ theorem _root_.Orientation.orientation_eq_neg_orientationAt_sphereOrientation_if
   exact (Orientation.volumeForm_apply_ne_zero_iff.2
     (LinearIndependent.finCons_mvfderiv_coe_sphere u v.linearIndependent)).le_iff_lt
 
-/-- Reversing the orientation of `E` reverses the outward-normal orientation of its unit
+/-- Reversing the orientation of {lean}`E` reverses the outward-normal orientation of its unit
 sphere. -/
 @[simp]
 theorem _root_.Orientation.sphereOrientation_neg (o : Orientation ℝ E (Fin (n + 1))) :
@@ -235,9 +248,10 @@ theorem _root_.Orientation.sphereOrientation_neg (o : Orientation ℝ E (Fin (n 
     rw [← hpos, hv]
     exact (neg_neg (G := Orientation ℝ (TangentSpace (𝓡 n) u) (Fin n)) _).symm
 
-/-- A linear isometry `e` of `E`, restricted to the unit sphere, pulls the volume form
-`(v₁, …, vₙ) ↦ vol(u, v₁, …, vₙ)` of the sphere back to `det e` times itself: it acts by `e` on
-the point and, read in `E`, on the tangent vectors. -/
+/-- A linear isometry {lean}`e` of {lean}`E`, restricted to the unit sphere, pulls the volume form
+$`(v_1, \ldots, v_n) \mapsto \operatorname{vol}(u, v_1, \ldots, v_n)` of the sphere back to
+$`\det e` times itself: it acts by {lean}`e` on the point and, read in {lean}`E`, on the tangent
+vectors. -/
 theorem _root_.Orientation.mpullback_unitSphereEquiv_sphereVolumeForm
     (o : Orientation ℝ E (Fin (n + 1))) (e : E ≃ₗᵢ[ℝ] E) (u : sphere (0 : E) 1) :
     mpullback (𝓡 n) (𝓡 n) e.unitSphereEquiv o.sphereVolumeForm.val u =
@@ -249,8 +263,8 @@ theorem _root_.Orientation.mpullback_unitSphereEquiv_sphereVolumeForm
   simp_rw [LinearIsometryEquiv.mvfderiv_coe_sphere_unitSphereEquiv, Function.comp_def,
     LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv]
 
-/-- **A linear isometry of positive determinant preserves the outward-normal orientation of the
-unit sphere.** -/
+/-- *A linear isometry of positive determinant preserves the outward-normal orientation of the
+unit sphere.* -/
 theorem _root_.Orientation.isOrientationPreservingAt_unitSphereEquiv
     (o : Orientation ℝ E (Fin (n + 1))) {e : E ≃ₗᵢ[ℝ] E}
     (he : 0 < LinearMap.det (e.toLinearEquiv : E →ₗ[ℝ] E)) (u : sphere (0 : E) 1) :
@@ -260,8 +274,8 @@ theorem _root_.Orientation.isOrientationPreservingAt_unitSphereEquiv
   exact Manifold.Orientation.isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul _ _ _ _ _ _
     he (o.mpullback_unitSphereEquiv_sphereVolumeForm e u)
 
-/-- **A linear isometry of negative determinant reverses the outward-normal orientation of the
-unit sphere.** For instance, a reflection across a hyperplane reverses it. -/
+/-- *A linear isometry of negative determinant reverses the outward-normal orientation of the
+unit sphere.* For instance, a reflection across a hyperplane reverses it. -/
 theorem _root_.Orientation.isOrientationReversingAt_unitSphereEquiv
     (o : Orientation ℝ E (Fin (n + 1))) {e : E ≃ₗᵢ[ℝ] E}
     (he : LinearMap.det (e.toLinearEquiv : E →ₗ[ℝ] E) < 0) (u : sphere (0 : E) 1) :
@@ -271,10 +285,11 @@ theorem _root_.Orientation.isOrientationReversingAt_unitSphereEquiv
   exact Manifold.Orientation.isOrientationReversingAt_ofTopForm_of_mpullback_eq_smul _ _ _ _ _ _
     he (o.mpullback_unitSphereEquiv_sphereVolumeForm e u)
 
-/-- **A linear isometry of negative determinant fixing `u` has a differential of negative
-determinant at `u`.** The tangent spaces of `Sⁿ` at `u` and at `e u = u` are both the model space
-`EuclideanSpace ℝ (Fin n)`, and the differential of `e` reverses the outward-normal orientation
-there. For instance, a reflection across a hyperplane containing `u`. -/
+/-- *A linear isometry of negative determinant fixing {lean}`u` has a differential of negative
+determinant at {lean}`u`.* The tangent spaces of $`S^n` at {lean}`u` and at {lean}`e u = u` are both
+the model space {lean}`EuclideanSpace ℝ (Fin n)`, and the differential of {lean}`e` reverses the
+outward-normal orientation there. For instance, a reflection across a hyperplane containing
+{lean}`u`. -/
 theorem det_mfderiv_unitSphereEquiv_neg {e : E ≃ₗᵢ[ℝ] E}
     (he : LinearMap.det (e.toLinearEquiv : E →ₗ[ℝ] E) < 0) {u : sphere (0 : E) 1}
     (hu : e u = u) :
@@ -301,9 +316,9 @@ theorem det_mfderiv_unitSphereEquiv_neg {e : E ≃ₗᵢ[ℝ] E}
     rfl
   rwa [hf'] at h
 
-/-- The antipodal map `u ↦ -u` pulls the volume form `(v₁, …, vₙ) ↦ vol(u, v₁, …, vₙ)` of the
-sphere back to `(-1)^(n+1)` times itself: it is the restriction of `-1`, of determinant
-`(-1)^(n+1)`. -/
+/-- The antipodal map $`u \mapsto -u` pulls the volume form
+$`(v_1, \ldots, v_n) \mapsto \operatorname{vol}(u, v_1, \ldots, v_n)` of the sphere back to
+$`(-1)^{n+1}` times itself: it is the restriction of $`-1`, of determinant $`(-1)^{n+1}`. -/
 theorem _root_.Orientation.mpullback_neg_sphereVolumeForm (o : Orientation ℝ E (Fin (n + 1)))
     (u : sphere (0 : E) 1) :
     mpullback (𝓡 n) (𝓡 n) (fun y : sphere (0 : E) 1 ↦ -y) o.sphereVolumeForm.val u =
@@ -318,8 +333,8 @@ theorem _root_.Orientation.mpullback_neg_sphereVolumeForm (o : Orientation ℝ E
       LinearMap.det_id, mul_one, (Fact.out : finrank ℝ E = n + 1)]
   rw [hneg, o.mpullback_unitSphereEquiv_sphereVolumeForm, hdet]
 
-/-- **The antipodal map of an odd-dimensional sphere preserves the outward-normal
-orientation.** -/
+/-- *The antipodal map of an odd-dimensional sphere preserves the outward-normal
+orientation.* -/
 theorem _root_.Orientation.isOrientationPreservingAt_neg_sphere
     (o : Orientation ℝ E (Fin (n + 1))) (hn : Odd n) (u : sphere (0 : E) 1) :
     Manifold.Orientation.IsOrientationPreservingAt o.sphereOrientation o.sphereOrientation
@@ -330,8 +345,8 @@ theorem _root_.Orientation.isOrientationPreservingAt_neg_sphere
   rw [hn.add_one.neg_one_pow]
   exact one_pos
 
-/-- **The antipodal map of an even-dimensional sphere reverses the outward-normal
-orientation.** -/
+/-- *The antipodal map of an even-dimensional sphere reverses the outward-normal
+orientation.* -/
 theorem _root_.Orientation.isOrientationReversingAt_neg_sphere
     (o : Orientation ℝ E (Fin (n + 1))) (hn : Even n) (u : sphere (0 : E) 1) :
     Manifold.Orientation.IsOrientationReversingAt o.sphereOrientation o.sphereOrientation
@@ -342,8 +357,8 @@ theorem _root_.Orientation.isOrientationReversingAt_neg_sphere
   rw [hn.add_one.neg_one_pow]
   exact neg_one_lt_zero
 
-/-- **The orientation sign of the antipodal map.** For `n ≥ 1` and every orientation of the
-connected sphere `Sⁿ`, the antipodal map has orientation sign `(-1)^(n+1)` at every point. -/
+/-- *The orientation sign of the antipodal map.* For $`n \ge 1` and every orientation of the
+connected sphere $`S^n`, the antipodal map has orientation sign $`(-1)^{n+1}` at every point. -/
 @[simp]
 theorem Manifold.Orientation.orientationSign_neg_sphere [NeZero n]
     (o : Manifold.Orientation (𝓡 n) (sphere (0 : E) 1) (Fin n)) (u : sphere (0 : E) 1) :
@@ -363,7 +378,7 @@ theorem Manifold.Orientation.orientationSign_neg_sphere [NeZero n]
   exact (orientationSign_self_eq o oE.sphereOrientation).trans key
 
 /-- On a preconnected open subset of the unit sphere times the real line, a self-map acting
-antipodally on the sphere and fixing the real coordinate has sign `(-1)^(n+1)` for every
+antipodally on the sphere and fixing the real coordinate has sign $`(-1)^{n+1}` for every
 orientation. -/
 theorem Manifold.Orientation.orientationSign_of_comp_eq_prodMap_neg_sphere
     (U : TopologicalSpace.Opens (sphere (0 : E) 1 × ℝ)) [PreconnectedSpace U]
@@ -392,8 +407,8 @@ theorem Manifold.Orientation.orientationSign_of_comp_eq_prodMap_neg_sphere
         hn.add_one.neg_one_pow]
   exact (orientationSign_self_eq o (q.restrict U)).trans hq
 
-/-- **The degree of the antipodal map.** For `n ≥ 1` and every orientation of `Sⁿ`, the antipodal
-map has degree `(-1)^(n+1)` at every value: its only preimage is the antipodal point. -/
+/-- *The degree of the antipodal map.* For $`n \ge 1` and every orientation of $`S^n`, the antipodal
+map has degree $`(-1)^{n+1}` at every value: its only preimage is the antipodal point. -/
 @[simp]
 theorem Manifold.Orientation.degreeAtRegularValue_neg_sphere [NeZero n]
     (o : Manifold.Orientation (𝓡 n) (sphere (0 : E) 1) (Fin n)) (y : sphere (0 : E) 1) :
@@ -402,8 +417,8 @@ theorem Manifold.Orientation.degreeAtRegularValue_neg_sphere [NeZero n]
     rw [Finset.mem_singleton, neg_eq_iff_eq_neg], Finset.sum_singleton,
     orientationSign_neg_sphere]
 
-/-- **The mapping degree of the antipodal map.** For `n ≥ 1` and every orientation of `Sⁿ`, the
-antipodal map has mapping degree `(-1)^(n+1)`. -/
+/-- *The mapping degree of the antipodal map.* For $`n \ge 1` and every orientation of $`S^n`, the
+antipodal map has mapping degree $`(-1)^{n+1}`. -/
 @[simp]
 theorem Manifold.Orientation.degree_neg_sphere [NeZero n]
     (o : Manifold.Orientation (𝓡 n) (sphere (0 : E) 1) (Fin n)) :
@@ -431,9 +446,11 @@ open scoped ComplexConjugate
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- A tangent basis `c` of the unit circle of `ℂ` at `z` is positive for the outward-normal
-orientation exactly when its vector `w`, read in `ℂ`, points counterclockwise:
-`Re z Im w - Im z Re w > 0`. So the positive direction at `z` is that of `i z`. -/
+/-- A tangent basis {lean}`c` of the unit circle of $`\mathbb{C}` at {lean}`z` is positive for the
+outward-normal orientation exactly when its vector $`w`, read in $`\mathbb{C}`, points
+counterclockwise:
+$`\operatorname{Re}(z) \operatorname{Im}(w) - \operatorname{Im}(z) \operatorname{Re}(w) > 0`. So the
+positive direction at {lean}`z` is that of $`i z`. -/
 theorem _root_.Complex.orientation_eq_orientationAt_sphereOrientation_iff
     {z : sphere (0 : ℂ) 1} (c : Basis (Fin 1) ℝ (TangentSpace (𝓡 1) z)) :
     c.orientation = Complex.orientation.sphereOrientation.orientationAt z ↔
@@ -448,9 +465,9 @@ theorem _root_.Complex.orientation_eq_orientationAt_sphereOrientation_iff
   generalize mvfderiv (𝓡 1) ((↑) : sphere (0 : ℂ) 1 → ℂ) z (c 0) = w
   simp [Complex.mul_im]
 
-/-- A tangent basis `c` of the unit circle of `ℂ` at `z` is positive for the outward-normal
-orientation exactly when its vector `w`, read in `ℂ`, has positive counterclockwise component
-`Im (conj z * w)`. -/
+/-- A tangent basis {lean}`c` of the unit circle of $`\mathbb{C}` at {lean}`z` is positive for the
+outward-normal orientation exactly when its vector $`w`, read in $`\mathbb{C}`, has positive
+counterclockwise component $`\operatorname{Im}(\operatorname{conj}(z) \cdot w)`. -/
 theorem _root_.Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_conj_mul
     {z : sphere (0 : ℂ) 1} (c : Basis (Fin 1) ℝ (TangentSpace (𝓡 1) z)) :
     c.orientation = Complex.orientation.sphereOrientation.orientationAt z ↔
@@ -458,21 +475,23 @@ theorem _root_.Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_con
   rw [Complex.orientation_eq_orientationAt_sphereOrientation_iff, Complex.mul_im,
     Complex.conj_re, Complex.conj_im, neg_mul, ← sub_eq_add_neg]
 
-/-- A positively oriented tangent basis of the unit circle of `ℂ` at `z`
-(`TauCeti.orientation_circleTangentBasis`). -/
+/-- A positively oriented tangent basis of the unit circle of $`\mathbb{C}` at {lean}`z`
+({forward}`TauCeti.orientation_circleTangentBasis`). -/
 def circleTangentBasis (z : sphere (0 : ℂ) 1) : Basis (Fin 1) ℝ (TangentSpace (𝓡 1) z) :=
   (finBasisOfFinrankEq ℝ (TangentSpace (𝓡 1) z)
     ((Complex.orientation.sphereOrientation.finrank_tangentSpace_eq z).trans
       (Fintype.card_fin 1))).adjustToOrientation
       (Complex.orientation.sphereOrientation.orientationAt z)
 
-/-- The tangent basis `TauCeti.circleTangentBasis z` of the unit circle is positively oriented. -/
+/-- The tangent basis {lean}`TauCeti.circleTangentBasis z` of the unit circle is positively
+oriented. -/
 theorem orientation_circleTangentBasis (z : sphere (0 : ℂ) 1) :
     (circleTangentBasis z).orientation = Complex.orientation.sphereOrientation.orientationAt z :=
   Basis.orientation_adjustToOrientation _ _
 
-/-- A self-map `f` of the unit circle of `ℂ` whose derivative at `z` does not vanish carries the
-positive tangent basis `TauCeti.circleTangentBasis z` to a tangent basis at `f z`. -/
+/-- A self-map {lean}`f` of the unit circle of $`\mathbb{C}` whose derivative at {lean}`z` does not
+vanish carries the positive tangent basis {lean}`TauCeti.circleTangentBasis z` to a tangent basis at
+{lean}`f z`. -/
 private theorem exists_basis_mfderiv_circleTangentBasis {f : sphere (0 : ℂ) 1 → sphere (0 : ℂ) 1}
     {z : sphere (0 : ℂ) 1} (hf : mfderiv (𝓡 1) (𝓡 1) f z (circleTangentBasis z 0) ≠ 0) :
     ∃ b' : Basis (Fin 1) ℝ (TangentSpace (𝓡 1) (f z)),
@@ -485,10 +504,11 @@ private theorem exists_basis_mfderiv_circleTangentBasis {f : sphere (0 : ℂ) 1 
   fin_cases i
   simp
 
-/-- **Orientation preservation on the circle.** A self-map `f` of the unit circle of `ℂ` whose
-derivative at `z` does not vanish preserves the counterclockwise orientation at `z` exactly when
-the image of the positive tangent vector, read in `ℂ` as `w`, points counterclockwise at `f z`:
-`Im (conj (f z) * w) > 0`. -/
+/-- *Orientation preservation on the circle.* A self-map {lean}`f` of the unit circle of
+$`\mathbb{C}` whose derivative at {lean}`z` does not vanish preserves the counterclockwise
+orientation at {lean}`z` exactly when the image of the positive tangent vector, read in
+$`\mathbb{C}` as $`w`, points counterclockwise at {lean}`f z`:
+$`\operatorname{Im}(\operatorname{conj}(f(z)) \cdot w) > 0`. -/
 theorem isOrientationPreservingAt_sphere_iff_im_conj_mul {f : sphere (0 : ℂ) 1 → sphere (0 : ℂ) 1}
     {z : sphere (0 : ℂ) 1} (hf : mfderiv (𝓡 1) (𝓡 1) f z (circleTangentBasis z 0) ≠ 0) :
     Manifold.Orientation.IsOrientationPreservingAt Complex.orientation.sphereOrientation
@@ -500,10 +520,10 @@ theorem isOrientationPreservingAt_sphere_iff_im_conj_mul {f : sphere (0 : ℂ) 1
     iff_true_left (orientation_circleTangentBasis z),
     Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_conj_mul, hb']
 
-/-- **Orientation reversal on the circle.** A self-map `f` of the unit circle of `ℂ` whose
-derivative at `z` does not vanish reverses the counterclockwise orientation at `z` exactly when
-the image of the positive tangent vector, read in `ℂ` as `w`, points clockwise at `f z`:
-`Im (conj (f z) * w) < 0`. -/
+/-- *Orientation reversal on the circle.* A self-map {lean}`f` of the unit circle of $`\mathbb{C}`
+whose derivative at {lean}`z` does not vanish reverses the counterclockwise orientation at {lean}`z`
+exactly when the image of the positive tangent vector, read in $`\mathbb{C}` as $`w`, points
+clockwise at {lean}`f z`: $`\operatorname{Im}(\operatorname{conj}(f(z)) \cdot w) < 0`. -/
 theorem isOrientationReversingAt_sphere_iff_im_conj_mul {f : sphere (0 : ℂ) 1 → sphere (0 : ℂ) 1}
     {z : sphere (0 : ℂ) 1} (hf : mfderiv (𝓡 1) (𝓡 1) f z (circleTangentBasis z 0) ≠ 0) :
     Manifold.Orientation.IsOrientationReversingAt Complex.orientation.sphereOrientation
@@ -522,7 +542,7 @@ theorem isOrientationReversingAt_sphere_iff_im_conj_mul {f : sphere (0 : ℂ) 1 
   rw [mul_neg, Complex.neg_im, neg_pos]
 
 /-- Complex conjugation, restricted to the unit circle, reverses its orientation: it is the
-restriction of a linear isometry of `ℂ` of determinant `-1`. -/
+restriction of a linear isometry of $`\mathbb{C}` of determinant $`-1`. -/
 theorem isOrientationReversingAt_conjSphere (z : sphere (0 : ℂ) 1) :
     Manifold.Orientation.IsOrientationReversingAt Complex.orientation.sphereOrientation
       Complex.orientation.sphereOrientation conjSphere z := by
@@ -531,8 +551,8 @@ theorem isOrientationReversingAt_conjSphere (z : sphere (0 : ℂ) 1) :
   exact Complex.orientation.isOrientationReversingAt_unitSphereEquiv
     (by rw [Complex.det_conjLIE]; exact neg_one_lt_zero) z
 
-/-- Complex conjugation `conjSphere` on `sphere (0 : ℂ) 1` has orientation sign `-1` at every
-point, for either orientation `o` of the circle. -/
+/-- Complex conjugation {name}`conjSphere` on {lean}`sphere (0 : ℂ) 1` has orientation sign $`-1` at
+every point, for either orientation {lean}`o` of the circle. -/
 @[simp]
 theorem orientationSign_conjSphere
     (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) (z : sphere (0 : ℂ) 1) :
@@ -545,7 +565,8 @@ theorem orientationSign_conjSphere
   exact (Manifold.Orientation.orientationSign_self_eq o Complex.orientation.sphereOrientation).trans
     hstd
 
-/-- Complex conjugation `conjSphere` on `sphere (0 : ℂ) 1` has degree `-1` at every value. -/
+/-- Complex conjugation {name}`conjSphere` on {lean}`sphere (0 : ℂ) 1` has degree $`-1` at every
+value. -/
 @[simp]
 theorem degreeAtRegularValue_conjSphere
     (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) (y : sphere (0 : ℂ) 1) :
@@ -556,8 +577,8 @@ theorem degreeAtRegularValue_conjSphere
       fun h ↦ by rw [← h, conjSphere_conjSphere]⟩,
     Finset.sum_singleton, orientationSign_conjSphere]
 
-/-- **Degree of complex conjugation on `S¹`.** On `sphere (0 : ℂ) 1`, complex conjugation
-`z ↦ conj z` has smooth mapping degree `-1` for every orientation `o`. -/
+/-- *Degree of complex conjugation on $`S^1`.* On {lean}`sphere (0 : ℂ) 1`, complex conjugation
+{lean}`fun z : ℂ ↦ conj z` has smooth mapping degree $`-1` for every orientation {lean}`o`. -/
 @[simp]
 theorem degree_conjSphere (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) :
     degree o o conjSphere = -1 := by

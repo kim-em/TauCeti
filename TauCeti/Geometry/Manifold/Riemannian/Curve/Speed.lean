@@ -8,20 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the speed of a curve
 
-For a `C²` curve `γ` in a Riemannian manifold, metric compatibility of the Levi-Civita connection
-gives `(‖γ'‖²)' = 2 ⟪D_t γ', γ'⟫`. In particular a curve of locally constant speed, for instance
-a unit-speed curve, has acceleration orthogonal to its velocity.
+For a $`C^2` curve $`\gamma` in a Riemannian manifold, metric compatibility of the Levi-Civita
+connection gives $`(\|\gamma'\|^2)' = 2 \langle D_t \gamma', \gamma' \rangle`. In particular a curve
+of locally constant speed, for instance a unit-speed curve, has acceleration orthogonal to its
+velocity.
 
 ## Main results
 
-* `ContMDiffAt.hasDerivAt_norm_sq_curveVelocity`: the derivative of the squared speed is twice the
-  pairing of acceleration and velocity.
-* `TauCeti.Manifold.inner_acceleration_curveVelocity_eq_zero`: at a parameter near which the speed
-  is constant, the acceleration is orthogonal to the velocity.
+* {forward}`ContMDiffAt.hasDerivAt_norm_sq_curveVelocity`: the derivative of the squared speed is
+  twice the pairing of acceleration and velocity.
+* {forward}`TauCeti.Manifold.inner_acceleration_curveVelocity_eq_zero`: at a parameter near which
+  the speed is constant, the acceleration is orthogonal to the velocity.
 -/
 
 public noncomputable section
@@ -40,10 +44,11 @@ variable
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {t : ℝ}
 
-/-- **The derivative of the squared speed of a curve.** At a parameter where the curve `γ` is
-`C²`, the function `r ↦ ‖γ'(r)‖²` has derivative `2 ⟪D_t γ', γ'⟫`. This is the derivative along
-the curve; `TauCeti.Manifold.hasDerivAt_norm_sq_curveVelocity` is the derivative across a family
-of curves. -/
+/-- *The derivative of the squared speed of a curve.* At a parameter where the curve {lean}`γ` is
+$`C^2`, the function $`r \mapsto \|\gamma'(r)\|^2` has derivative
+$`2 \langle D_t \gamma', \gamma' \rangle`. This is the derivative along the curve;
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.VariationField")}`TauCeti.Manifold.hasDerivAt_norm_sq_curveVelocity`
+is the derivative across a family of curves. -/
 theorem _root_.ContMDiffAt.hasDerivAt_norm_sq_curveVelocity
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t) :
     HasDerivAt (fun r ↦ ‖curveVelocity I γ r‖ ^ 2)

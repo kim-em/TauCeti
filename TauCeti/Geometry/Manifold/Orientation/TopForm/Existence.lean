@@ -8,36 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.Orientation.TopForm
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top forms of an orientation
 
 A nowhere-vanishing continuous top form orients a manifold
-(`TauCeti.Manifold.Orientation.ofTopForm`). This file proves the converse on a Hausdorff
-σ-compact smooth manifold modelled on a finite-dimensional space: every orientation `o` is the
+({name}`TauCeti.Manifold.Orientation.ofTopForm`). This file proves the converse on a Hausdorff
+σ-compact smooth manifold modelled on a finite-dimensional space: every orientation $`o` is the
 orientation of a smooth top form, which vanishes nowhere and is positive exactly on the bases
-positively oriented by `o` (`TauCeti.exists_topForm_of_orientation`). So such a manifold is
-orientable exactly when it carries a nowhere-vanishing smooth top form
-(`TauCeti.orientable_iff_exists_smoothForm_ne_zero`).
+positively oriented by $`o` ({forward}`TauCeti.exists_topForm_of_orientation`). So such a manifold
+is orientable exactly when it carries a nowhere-vanishing smooth top form
+({forward}`TauCeti.orientable_iff_exists_smoothForm_ne_zero`).
 
-The form is the Riemannian volume form of `o` (`TauCeti.riemannianVolumeForm`) for a smooth
+The form is the Riemannian volume form of $`o` ({name}`TauCeti.riemannianVolumeForm`) for a smooth
 Riemannian metric, which exists by a partition of unity
-(`TauCeti.nonempty_contMDiffRiemannianMetric`); the volume form is smooth and positive exactly on
-positively oriented bases. Boundary and corner points are allowed. On a surface such a top form
+({name}`TauCeti.nonempty_contMDiffRiemannianMetric`); the volume form is smooth and positive exactly
+on positively oriented bases. Boundary and corner points are allowed. On a surface such a top form
 is an area form, a symplectic form inducing the given orientation.
 
 ## Main results
 
-* `TauCeti.exists_topForm_of_orientation`: an orientation has a nowhere-vanishing smooth top form
-  positive exactly on its positively oriented bases.
-* `TauCeti.Manifold.Orientation.exists_ofTopForm_eq`: every orientation is the orientation of a
-  nowhere-vanishing smooth top form.
-* `TauCeti.orientable_iff_exists_smoothForm_ne_zero`: a manifold is orientable exactly when it
-  carries a nowhere-vanishing smooth top form.
+* {forward}`TauCeti.exists_topForm_of_orientation`: an orientation has a nowhere-vanishing smooth
+  top form positive exactly on its positively oriented bases.
+* {forward}`TauCeti.Manifold.Orientation.exists_ofTopForm_eq`: every orientation is the orientation
+  of a nowhere-vanishing smooth top form.
+* {forward}`TauCeti.orientable_iff_exists_smoothForm_ne_zero`: a manifold is orientable exactly when
+  it carries a nowhere-vanishing smooth top form.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Proposition 15.5 (orientations and nonvanishing top forms) and Proposition 15.29 (the Riemannian
   volume form).
 -/
@@ -53,9 +56,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] {m : ℕ}
 
-/-- **Top forms of an orientation.** On a Hausdorff σ-compact smooth manifold, every orientation
-`o` has a smooth top form `φ` which vanishes nowhere and is positive on a tangent basis exactly
-when the basis is positively oriented by `o`. -/
+/-- *Top forms of an orientation.* On a Hausdorff σ-compact smooth manifold, every orientation
+{lean}`o` has a smooth top form $`\varphi` which vanishes nowhere and is positive on a tangent basis
+exactly when the basis is positively oriented by {lean}`o`. -/
 theorem exists_topForm_of_orientation (o : Manifold.Orientation I M (Fin m)) :
     ∃ φ : SmoothForm I M ℝ m, (∀ x, φ.val x ≠ 0) ∧
       ∀ x (b : Basis (Fin m) ℝ (TangentSpace I x)),
@@ -74,8 +77,8 @@ theorem exists_topForm_of_orientation (o : Manifold.Orientation I M (Fin m)) :
 
 namespace Manifold.Orientation
 
-/-- **Every orientation is the orientation of a top form.** On a Hausdorff σ-compact smooth
-manifold, every orientation is `TauCeti.Manifold.Orientation.ofTopForm` of a nowhere-vanishing
+/-- *Every orientation is the orientation of a top form.* On a Hausdorff σ-compact smooth
+manifold, every orientation is {name}`TauCeti.Manifold.Orientation.ofTopForm` of a nowhere-vanishing
 smooth top form. -/
 theorem exists_ofTopForm_eq (hk : finrank ℝ E = m) (o : Orientation I M (Fin m)) :
     ∃ (φ : SmoothForm I M ℝ m) (h0 : ∀ x, φ.val x ≠ 0),
@@ -96,7 +99,7 @@ theorem exists_ofTopForm_eq (hk : finrank ℝ E = m) (o : Orientation I M (Fin m
 
 end Manifold.Orientation
 
-/-- **Orientability through top forms.** A Hausdorff σ-compact smooth manifold is orientable
+/-- *Orientability through top forms.* A Hausdorff σ-compact smooth manifold is orientable
 exactly when it carries a nowhere-vanishing smooth top form. -/
 theorem orientable_iff_exists_smoothForm_ne_zero :
     Orientable I M ↔ ∃ φ : SmoothForm I M ℝ (finrank ℝ E), ∀ x, φ.val x ≠ 0 :=

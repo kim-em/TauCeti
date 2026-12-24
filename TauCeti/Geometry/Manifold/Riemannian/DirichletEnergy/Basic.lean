@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet energy
 
-The Dirichlet energy of a real function `φ` on a Riemannian manifold `M` is
-`E(φ) = ∫ ‖grad φ‖² dV`, the integral of the squared length of its Riemannian gradient against
-the Riemannian volume. We do not include the factor `1 / 2` used by some authors. The energy on a
-subset `s` of `M` is `∫_s ‖grad φ‖² dV`.
+The Dirichlet energy of a real function $`\varphi` on a Riemannian manifold $`M` is
+$`E(\varphi) = \int \|\operatorname{grad} \varphi\|^2 \, dV`, the integral of the squared length of
+its Riemannian gradient against the Riemannian volume. We do not include the factor $`1 / 2` used by
+some authors. The energy on a subset $`s` of $`M` is
+$`\int_s \|\operatorname{grad} \varphi\|^2 \, dV`.
 
-The integrand vanishes outside the topological support of `φ`. Hence for a compactly supported
-`C¹` function the integrand is integrable, and the energy of `φ` can be computed on any subset
-containing its support, in particular on any open subdomain containing it.
+The integrand vanishes outside the topological support of $`\varphi`. Hence for a compactly
+supported $`C^1` function the integrand is integrable, and the energy of $`\varphi` can be computed
+on any subset containing its support, in particular on any open subdomain containing it.
 
 ## Main definitions
 
-* `TauCeti.Manifold.dirichletEnergy`: the Dirichlet energy `∫ ‖grad φ‖² dV`.
-* `TauCeti.Manifold.dirichletEnergyOn`: the Dirichlet energy `∫_s ‖grad φ‖² dV` on a subset `s`.
+* {forward}`TauCeti.Manifold.dirichletEnergy`: the Dirichlet energy
+  $`\int \|\operatorname{grad} \varphi\|^2 \, dV`.
+* {forward}`TauCeti.Manifold.dirichletEnergyOn`: the Dirichlet energy
+  $`\int_s \|\operatorname{grad} \varphi\|^2 \, dV` on a subset $`s`.
 
 ## Main results
 
-* `TauCeti.Manifold.integrable_norm_sq_mgradient`: the integrand `‖grad φ‖²` of a compactly
-  supported `C¹` function is integrable.
-* `TauCeti.Manifold.dirichletEnergyOn_eq_of_tsupport_subset`: the energy on a subset containing
-  the support of `φ` is the energy of `φ`.
+* {forward}`TauCeti.Manifold.integrable_norm_sq_mgradient`: the integrand
+  $`\|\operatorname{grad} \varphi\|^2` of a compactly supported $`C^1` function is integrable.
+* {forward}`TauCeti.Manifold.dirichletEnergyOn_eq_of_tsupport_subset`: the energy on a subset
+  containing the support of $`\varphi` is the energy of $`\varphi`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 2.
 -/
 
 public section
@@ -54,12 +60,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The Dirichlet energy `∫ ‖grad φ‖² dV` of a real function, without the factor `1 / 2`. -/
+/-- The Dirichlet energy $`\int \|\operatorname{grad} \varphi\|^2 \, dV` of a real function, without
+the factor $`1 / 2`. -/
 def dirichletEnergy (φ : M → ℝ) : ℝ :=
   ∫ x, ‖mgradient I φ x‖ ^ 2 ∂riemannianVolume I M
 
 variable (I) in
-/-- The Dirichlet energy `∫_s ‖grad φ‖² dV` of a real function on a subset `s`. -/
+/-- The Dirichlet energy $`\int_s \|\operatorname{grad} \varphi\|^2 \, dV` of a real function on a
+subset {lean}`s`. -/
 def dirichletEnergyOn (φ : M → ℝ) (s : Set M) : ℝ :=
   ∫ x in s, ‖mgradient I φ x‖ ^ 2 ∂riemannianVolume I M
 
@@ -114,15 +122,15 @@ theorem dirichletEnergy_nonneg (φ : M → ℝ) : 0 ≤ dirichletEnergy I φ :=
 theorem dirichletEnergyOn_nonneg (φ : M → ℝ) (s : Set M) : 0 ≤ dirichletEnergyOn I φ s :=
   integral_nonneg fun _ ↦ sq_nonneg _
 
-/-- The squared length of the gradient of a compactly supported `C¹` function is integrable. -/
+/-- The squared length of the gradient of a compactly supported $`C^1` function is integrable. -/
 theorem integrable_norm_sq_mgradient {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) 1 φ)
     (hc : HasCompactSupport φ) :
     Integrable (fun x ↦ ‖mgradient I φ x‖ ^ 2) (riemannianVolume I M) := by
   refine (continuous_norm_sq_mgradient hφ).integrable_of_hasCompactSupport ?_
   simpa only [real_inner_self_eq_norm_sq] using hc.inner_mgradient (mgradient I φ)
 
-/-- The Dirichlet energy on a subset containing the topological support of `φ` is the Dirichlet
-energy of `φ`. -/
+/-- The Dirichlet energy on a subset containing the topological support of {lean}`φ` is the
+Dirichlet energy of {lean}`φ`. -/
 theorem dirichletEnergyOn_eq_of_tsupport_subset {φ : M → ℝ} {s : Set M}
     (hs : tsupport φ ⊆ s) : dirichletEnergyOn I φ s = dirichletEnergy I φ := by
   refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ ?_

@@ -10,6 +10,8 @@ public import TauCeti.Topology.Order.Sublevel
 import Mathlib.Topology.Connected.Clopen
 import TauCeti.Topology.Homeomorph.SetCongr
 
+set_option doc.verso true
+
 /-!
 # Disc sublevels at nondegenerate extrema
 
@@ -24,11 +26,11 @@ No properness, global Morse condition, metric on the manifold, or compactness of
 is required. All statements include zero-dimensional manifolds.
 
 The local construction uses the normalized Morse charts of
-`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart`.
+{name}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Sections 2 and 3.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Sections 2 and 3.
 -/
 
 public section
@@ -192,10 +194,11 @@ theorem IsManifoldNondegenerateCriticalPoint.exists_sublevel_homeomorph_closedBa
   rw [Homeomorph.trans_apply, Homeomorph.setCongr_apply]
   simpa only [Homeomorph.setCongr_apply] using he ((Homeomorph.setCongr hset) y)
 
-/-- The dual of `IsManifoldNondegenerateCriticalPoint.exists_sublevel_homeomorph_closedBall`: if a
-function has a unique global maximum at a nondegenerate critical point and one compact superlevel
-strictly below it on which it is continuous, all sufficiently small whole superlevels are closed
-discs. The radial coordinate records the function value, subtracted from the maximum value. -/
+/-- The dual of {name}`IsManifoldNondegenerateCriticalPoint.exists_sublevel_homeomorph_closedBall`:
+if a function has a unique global maximum at a nondegenerate critical point and one compact
+superlevel strictly below it on which it is continuous, all sufficiently small whole superlevels are
+closed discs. The radial coordinate records the function value, subtracted from the maximum value.
+-/
 theorem IsManifoldNondegenerateCriticalPoint.exists_superlevel_homeomorph_closedBall
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)
     (h : IsManifoldNondegenerateCriticalPoint I f x)

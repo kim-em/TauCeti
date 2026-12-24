@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Sum
 
+set_option doc.verso true
+
 /-!
 # First cohomology of split holomorphic bundles on the projective line
 
-On the complex projective line the summand `𝒪(k)` contributes `max(-k - 1, 0)` to the
+On the complex projective line the summand $`\mathcal{O}(k)` contributes $`\max(-k - 1, 0)` to the
 dimension of the first Čech cohomology of the sheaf of holomorphic sections. For twists
 of a direct sum, this determines the exact vanishing threshold from the least summand degree.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§16–17.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§16–17.
 -/
 
 public noncomputable section
@@ -26,8 +28,8 @@ open scoped Manifold ContDiff LinearAlgebra.Projectivization
 
 namespace Projectivization
 
-/-- The first cohomology of the holomorphic line bundle `𝒪(k)` on `ℂℙ¹` has dimension
-`max(-k - 1, 0)`. -/
+/-- The first cohomology of the holomorphic line bundle $`\mathcal{O}(k)` on $`\mathbb{CP}^1` has
+dimension $`\max(-k - 1, 0)`. -/
 @[simp]
 theorem finrank_holomorphicSectionCechCohomology_one_twistCore (k : ℤ) :
     Module.finrank ℂ (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) ℂ
@@ -36,8 +38,9 @@ theorem finrank_holomorphicSectionCechCohomology_one_twistCore (k : ℤ) :
     (twistCoreDivisorHom k))).toLinearEquiv.finrank_eq]
   simp [map_zsmul]
 
-/-- On `ℂℙ¹` the dimension of the first cohomology of a split holomorphic bundle
-`⨁ᵢ 𝒪(kᵢ)` is the sum of the contributions `max(-kᵢ - 1, 0)` of its summands. -/
+/-- On $`\mathbb{CP}^1` the dimension of the first cohomology of a split holomorphic bundle
+$`\bigoplus_i \mathcal{O}(k_i)` is the sum of the contributions $`\max(-k_i - 1, 0)` of its
+summands. -/
 @[simp]
 theorem finrank_holomorphicSectionCechCohomology_one_twistSumCore {ι : Type} [Fintype ι]
     (k : ι → ℤ) :
@@ -46,7 +49,7 @@ theorem finrank_holomorphicSectionCechCohomology_one_twistSumCore {ι : Type} [F
   simp [finrank_holomorphicSectionCechCohomology_twistSumCore]
 
 /-- On the projective line the first cohomology of a line vanishes exactly from degree
-`-1` onwards. -/
+$`-1` onwards. -/
 theorem isZero_holomorphicSectionCechCohomology_one_twistCore_iff (k : ℤ) :
     Limits.IsZero (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) ℂ
       (twistCore (𝕜 := ℂ) (n := 1) k).Fiber 1) ↔ -1 ≤ k := by
@@ -54,7 +57,7 @@ theorem isZero_holomorphicSectionCechCohomology_one_twistCore_iff (k : ℤ) :
     finrank_holomorphicSectionCechCohomology_one_twistCore]
   omega
 
-/-- First cohomology vanishes precisely when each summand has degree at least `-1`. -/
+/-- First cohomology vanishes precisely when each summand has degree at least $`-1`. -/
 theorem isZero_holomorphicSectionCechCohomology_one_twistSumCore_iff {ι : Type} [Fintype ι]
     (k : ι → ℤ) :
     Limits.IsZero (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) (ι → ℂ)

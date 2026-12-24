@@ -11,23 +11,26 @@ public import TauCeti.Topology.VectorBundle.Orientation.Basic
 public import TauCeti.Geometry.Manifold.Orientation.OrientedAtlas
 import TauCeti.Topology.VectorBundle.Coordinates
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Source-indexed orientation lifts
 
-An orientation lift consists of an orientation of the model vector space and locally constant
-signs defined only on the source of each preferred chart. The signs compensate for the sign of
-the transition derivative within the model range, including boundary and corner points.
-Simultaneously reversing the model orientation and every chart sign leaves the induced tangent
-orientations unchanged, and `TauCeti.Manifold.OrientationLift.congrModel` casts lifts along an
-equality of models on the same model vector space and chart carrier.
+An orientation lift consists of an orientation of the model vector space and locally constant signs
+defined only on the source of each preferred chart. The signs compensate for the sign of the
+transition derivative within the model range, including boundary and corner points. Simultaneously
+reversing the model orientation and every chart sign leaves the induced tangent orientations
+unchanged, and {forward}`TauCeti.Manifold.OrientationLift.congrModel` casts lifts along an equality
+of models on the same model vector space and chart carrier.
 
 ## References
 
 * Michael Lee's [Mathlib PR #35376](https://github.com/leanprover-community/mathlib4/pull/35376):
   the chart-sign lift and diagonal-quotient design, adapted here to source-indexed signs and
   actual tangent-bundle trivializations.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 15.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 15.
 * [TauCeti PR #15107](https://github.com/TauCetiProject/TauCeti/pull/15107): the earlier
   formalization of the chart-sign lift and diagonal-flip quotient.
 -/
@@ -48,7 +51,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*}
 
 /-- A model orientation with source-indexed chart signs. Compatibility is expressed through
-actual transition Jacobians within `range I`, including boundary and corner points. -/
+actual transition Jacobians within {lean}`range I`, including boundary and corner points. -/
 @[ext]
 structure OrientationLift (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     (ι : Type*) [Fintype ι] [FiniteDimensional ℝ E] where
@@ -220,7 +223,7 @@ theorem reindex_flip {ι' : Type*} [Fintype ι'] (e : ι ≃ ι') (o : Orientati
   · simp only [reindex_sign, flip_sign]
 
 open Classical in
-/-- A total chart sign with the fixed value `1` off the chart source. Only the source-indexed
+/-- A total chart sign with the fixed value $`1` off the chart source. Only the source-indexed
 signs are part of the lift. -/
 def signAt (o : OrientationLift I M ι) (α x : M) : ℤˣ :=
   if hx : x ∈ (chartAt H α).source then o.sign α ⟨x, hx⟩ else 1
@@ -364,8 +367,8 @@ theorem signBasis_orientationAt [DecidableEq ι] (o : OrientationLift I M ι)
     simp [h]
 
 omit [IsManifold I 1 M] in
-/-- The chart sign and the absolute determinant of a linear equivalence carrying a basis `b` to
-a basis of the chart orientation combine to the determinant itself. -/
+/-- The chart sign and the absolute determinant of a linear equivalence carrying a basis {lean}`b`
+to a basis of the chart orientation combine to the determinant itself. -/
 theorem signBasis_mul_signAt_mul_abs_det_eq [DecidableEq ι]
     (l : OrientationLift I M ι) (b : Module.Basis ι ℝ E)
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source) (L : E ≃ₗ[ℝ] E)
@@ -498,7 +501,7 @@ theorem orientationAt_ofVectorBundleOrientation (model : _root_.Orientation ℝ 
   exact _root_.Orientation.intCast_units_smul_ite_eq _ _ hι
 
 /-- When the given atlas has positive transition derivatives, every model orientation is the
-model orientation of the orientation lift all of whose chart signs are `1`. On a model with
+model orientation of the orientation lift all of whose chart signs are $`1`. On a model with
 corners, whose preferred charts are all the identity, this is the constant model orientation. -/
 def ofHasGroupoid [HasGroupoid M (orientationPreservingGroupoid I)]
     (model : _root_.Orientation ℝ E ι) (hι : Fintype.card ι = Module.finrank ℝ E) :
@@ -525,8 +528,8 @@ theorem ofHasGroupoid_modelOrientation :
 theorem ofHasGroupoid_sign (α : M) (x : (chartAt H α).source) :
     (ofHasGroupoid (I := I) (M := M) model hι).sign α x = 1 := (rfl)
 
-/-- At every point, the tangent orientation of `ofHasGroupoid model hι`, read in the preferred
-chart at that point, is the model orientation. -/
+/-- At every point, the tangent orientation of {lean}`ofHasGroupoid (I := I) (M := M) model hι`,
+read in the preferred chart at that point, is the model orientation. -/
 @[simp]
 theorem orientationAt_ofHasGroupoid (x : M) :
     (ofHasGroupoid (I := I) (M := M) model hι).orientationAt x = model := by

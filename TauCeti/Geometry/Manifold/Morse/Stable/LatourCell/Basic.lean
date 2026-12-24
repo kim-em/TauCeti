@@ -11,111 +11,119 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.UnstableCompactification
 import TauCeti.Data.Fin.Basic
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition maps of the Latour cells
 
-Let `f` be a smooth function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f`, and `c : ι → ℝ` a family of levels of `f`. A broken half-trajectory leaving a
-critical point `p` is recorded by its end `y` and its points `w i` on the levels `max (f y) (c i)`,
-for the levels `c i < f p` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords`). For a
-Morse function, a Morse–Smale pseudo-gradient and countably many regular levels, these records
-form the compactified unstable manifold of `p`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseUnstableRecords`), the *Latour cell*
-`Ū(p)` of Barraud, Damian, Humilière and Oancea. A broken trajectory from `p` to a critical point
-`q` followed by a broken half-trajectory leaving `q` is a broken half-trajectory leaving `p`. This
-file constructs these composition maps `κ : L(p, q) × Ū(q) → Ū(p)` and identifies their images
-with the boundary of the cell.
+Let $`f` be a smooth function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f`, and $`c : \iota \to \mathbb{R}` a family of levels of $`f`. A broken
+half-trajectory leaving a critical point $`p` is recorded by its end $`y` and its points $`w(i)` on
+the levels $`\max(f(y), c(i))`, for the levels $`c(i) < f(p)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords`). For a Morse function, a
+Morse–Smale pseudo-gradient and countably many regular levels, these records form the compactified
+unstable manifold of $`p`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseUnstableRecords`), the _Latour
+cell_ $`\bar{U}(p)` of Barraud, Damian, Humilière and Oancea. A broken trajectory from $`p` to a
+critical point $`q` followed by a broken half-trajectory leaving $`q` is a broken half-trajectory
+leaving $`p`. This file constructs these composition maps
+$`\kappa : L(p, q) \times \bar{U}(q) \to \bar{U}(p)` and identifies their images with the boundary
+of the cell.
 
-On records, a record `w₁` of a trajectory from `p` to `q`, on the levels strictly between `f q`
-and `f p`, and the record `(y, w₂)` of a half-trajectory leaving `q`, on the levels below `f q`,
-are **concatenated** (`TauCeti.concatUnstableRecords`): the result is `w₁` above the level of `q`
-and `w₂` below it, with the same end `y`. As for the concatenation of trajectories
-(`TauCeti.concatLevelRecords`), no level may be the level of `q`. Then:
+On records, a record $`w_1` of a trajectory from $`p` to $`q`, on the levels strictly between
+$`f(q)` and $`f(p)`, and the record $`(y, w_2)` of a half-trajectory leaving $`q`, on the levels
+below $`f(q)`, are *concatenated* ({forward}`TauCeti.concatUnstableRecords`): the result is $`w_1`
+above the level of $`q` and $`w_2` below it, with the same end $`y`. As for the concatenation of
+trajectories ({name}`TauCeti.concatLevelRecords`), no level may be the level of $`q`. Then:
 
-* concatenation is continuous (`TauCeti.continuous_concatUnstableRecords`) and associative with
-  the concatenation of trajectories (`TauCeti.concatUnstableRecords_assoc`);
-* it sends a broken trajectory from `p` to `q` and a broken half-trajectory leaving `q` to a broken
-  half-trajectory leaving `p` (`TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_mem`),
-  through the two chains of critical points put end to end;
-* if some level lies strictly between `f q` and `f p`, a concatenation is not the record of an
-  unbroken half-trajectory, a point of the unstable manifold of `p`
-  (`TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_notMem_morseUnstableRecords`), since an
-  unbroken half-trajectory leaving a point above `q` and ending below `q` meets no broken
-  trajectory ending at `q`
-  (`apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords` in
-  `IsAdaptedPseudoGradient`);
-* every broken half-trajectory leaving `p` is unbroken or the concatenation at its first breaking
-  point `q` of an unbroken trajectory from `p` to `q` and a broken half-trajectory leaving `q`
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords_eq_union`).
+* concatenation is continuous ({forward}`TauCeti.continuous_concatUnstableRecords`) and associative
+  with the concatenation of trajectories ({forward}`TauCeti.concatUnstableRecords_assoc`);
+* it sends a broken trajectory from $`p` to $`q` and a broken half-trajectory leaving $`q` to a
+  broken half-trajectory leaving $`p`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_mem`), through the two chains of
+  critical points put end to end;
+* if some level lies strictly between $`f(q)` and $`f(p)`, a concatenation is not the record of an
+  unbroken half-trajectory, a point of the unstable manifold of $`p`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_notMem_morseUnstableRecords`),
+  since an unbroken half-trajectory leaving a point above $`q` and ending below $`q` meets no broken
+  trajectory ending at $`q`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords)}`apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords`
+  in {name (full := TauCeti.IsAdaptedPseudoGradient)}`IsAdaptedPseudoGradient`);
+* every broken half-trajectory leaving $`p` is unbroken or the concatenation at its first breaking
+  point $`q` of an unbroken trajectory from $`p` to $`q` and a broken half-trajectory leaving $`q`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords_eq_union`).
 
-Indexed by the critical points, with a single family of levels avoiding the critical values,
-the **Latour cell** of `x` (`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is the space of
-records of broken half-trajectories leaving `x` on the levels below `f x`, and its **boundary**
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`) is made of the broken ones. The
-composition maps (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`) are associative with the
-composition maps of the trajectory spaces
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp_assoc`). Every point of the boundary of the
-cell of `x` is in the image of the composition map at its first break
-(`exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary` in `IsAdaptedPseudoGradient`), so
-when the levels are dense between the critical values, the boundary is exactly the union of their
-images (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary_eq_iUnion_range`). Every critical
-point `x` carries the **trivial half-trajectory** `(x, (x)ᵢ)`, which stays at `x`, as a point of
-its Latour cell (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`). These are the
-spaces `U x`, the maps `κ x y` and the associativity hypothesis of a cell chain system
-(`TauCeti.CellChainSystem`), and the decomposition of the boundary of `U x` into the faces
-`L(x, y) × U y` along which its gluing condition is checked. How these faces fit together is
-`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Face`.
+Indexed by the critical points, with a single family of levels avoiding the critical values, the
+*Latour cell* of $`x` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is the space of
+records of broken half-trajectories leaving $`x` on the levels below $`f(x)`, and its *boundary*
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`) is made of the broken ones. The
+composition maps ({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`) are associative
+with the composition maps of the trajectory spaces
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp_assoc`). Every point of the boundary
+of the cell of $`x` is in the image of the composition map at its first break
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary)}`exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary`
+in {name (full := TauCeti.IsAdaptedPseudoGradient)}`IsAdaptedPseudoGradient`), so when the levels
+are dense between the critical values, the boundary is exactly the union of their images
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary_eq_iUnion_range`). Every critical
+point $`x` carries the *trivial half-trajectory* $`(x, (x)_i)`, which stays at $`x`, as a point of
+its Latour cell ({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`). These are the
+spaces $`U(x)`, the maps $`\kappa x y` and the associativity hypothesis of a cell chain system
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CellChainSystem")}`TauCeti.CellChainSystem`),
+and the decomposition of the boundary of $`U(x)` into the faces $`L(x, y) \times U y` along which
+its gluing condition is checked. How these faces fit together is
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Face`.
 
 ## Main definitions
 
-* `TauCeti.concatUnstableRecords`: the concatenation of a record of a trajectory with a record of
-  a half-trajectory.
-* `TauCeti.IsAdaptedPseudoGradient.morseUnstableRecordsConcat`: the concatenation of a broken
-  trajectory with a broken half-trajectory, as a continuous map.
-* `TauCeti.IsAdaptedPseudoGradient.morseLatourCell`,
-  `TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`: the Latour cells and their
+* {forward}`TauCeti.concatUnstableRecords`: the concatenation of a record of a trajectory with a
+  record of a half-trajectory.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseUnstableRecordsConcat`: the concatenation of a
+  broken trajectory with a broken half-trajectory, as a continuous map.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`: the Latour cells and their
   boundaries.
-* `TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`: the composition maps of the Latour cells,
-  indexed by the critical points.
-* `TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`: the trivial half-trajectory at a
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`: the composition maps of the Latour
+  cells, indexed by the critical points.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`: the trivial half-trajectory at a
   critical point, as a point of its Latour cell.
-* `TauCeti.IsAdaptedPseudoGradient.morseLatourCellOfMemUnstableSet`: the unbroken half-trajectory
-  ending at a point of the unstable manifold, as a point of the Latour cell.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellOfMemUnstableSet`: the unbroken
+  half-trajectory ending at a point of the unstable manifold, as a point of the Latour cell.
 
 ## Main results
 
-* `TauCeti.concatUnstableRecords_assoc`: concatenation is associative.
-* `TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_mem`: the concatenation of a broken
-  trajectory with a broken half-trajectory is a broken half-trajectory.
-* `apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords` in
-  `TauCeti.IsAdaptedPseudoGradient`: an unbroken half-trajectory leaving a higher point misses a
-  broken trajectory.
-* `TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_notMem_morseUnstableRecords`: it is not
-  unbroken.
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords_eq_union`: a broken half-trajectory
-  is unbroken or a concatenation at its first breaking point.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCompact_morseLatourCell`,
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseLatourCell`: the Latour cells of
-  a Morse–Smale pseudo-gradient are compact.
-* `TauCeti.IsAdaptedPseudoGradient.mk_self_mem_morseLatourCell`: the constant half-trajectory at a
-  critical point lies in its Latour cell.
-* `TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp_assoc`: the composition maps are
+* {forward}`TauCeti.concatUnstableRecords_assoc`: concatenation is associative.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_mem`: the concatenation of a
+  broken trajectory with a broken half-trajectory is a broken half-trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords)}`apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords`
+  in {name}`TauCeti.IsAdaptedPseudoGradient`: an unbroken half-trajectory leaving a higher point
+  misses a broken trajectory.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.concatUnstableRecords_notMem_morseUnstableRecords`: it
+  is not unbroken.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords_eq_union`: a broken
+  half-trajectory is unbroken or a concatenation at its first breaking point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCompact_morseLatourCell`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseLatourCell`: the Latour
+  cells of a Morse–Smale pseudo-gradient are compact.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mk_self_mem_morseLatourCell`: the constant
+  half-trajectory at a critical point lies in its Latour cell.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp_assoc`: the composition maps are
   associative.
-* `exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary` in
-  `TauCeti.IsAdaptedPseudoGradient`: the first break of a broken half-trajectory.
-* `TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary_eq_iUnion_range`: the boundary of a
-  Latour cell is the union of the images of the composition maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary)}`exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary`
+  in {name}`TauCeti.IsAdaptedPseudoGradient`: the first break of a broken half-trajectory.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary_eq_iUnion_range`: the boundary
+  of a Latour cell is the union of the images of the composition maps.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7 (the Latour cells
   and the fibration theorem).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
 -/
 
 public section
@@ -132,10 +140,10 @@ section Concat
 variable {M : Type*} {f : M → ℝ} {ι : Type*} {p q : M} {c : ι → ℝ}
 
 variable (c) in
-/-- **Concatenation of a record of a trajectory with a record of a half-trajectory.** A record
-`w₁` on the levels of `c` between `f q` and `f p` and a record `w₂` on the levels below `f q`, none
-of which is the level of `q`, give the record on the levels below `f p` that is `w₁` above the
-level of `q` and `w₂` below it. -/
+/-- *Concatenation of a record of a trajectory with a record of a half-trajectory.* A record
+{lean}`w₁` on the levels of {lean}`c` between {lean}`f q` and {lean}`f p` and a record {lean}`w₂` on
+the levels below {lean}`f q`, none of which is the level of {lean}`q`, give the record on the levels
+below {lean}`f p` that is {lean}`w₁` above the level of {lean}`q` and {lean}`w₂` below it. -/
 noncomputable def concatUnstableRecords (hq : ∀ i, c i ≠ f q) (w₁ : c ⁻¹' Ioo (f q) (f p) → M)
     (w₂ : c ⁻¹' Iio (f q) → M) (i : c ⁻¹' Iio (f p)) : M :=
   if h : f q < c i then w₁ ⟨i, h, i.property⟩
@@ -143,18 +151,19 @@ noncomputable def concatUnstableRecords (hq : ∀ i, c i ≠ f q) (w₁ : c ⁻�
 
 variable (hq : ∀ i, c i ≠ f q) (w₁ : c ⁻¹' Ioo (f q) (f p) → M) (w₂ : c ⁻¹' Iio (f q) → M)
 
-/-- Above the level of `q`, a concatenation is the record of the trajectory. -/
+/-- Above the level of {lean}`q`, a concatenation is the record of the trajectory. -/
 theorem concatUnstableRecords_of_lt {i : c ⁻¹' Iio (f p)} (h : f q < c i) :
     concatUnstableRecords c hq w₁ w₂ i = w₁ ⟨i, h, i.property⟩ := by
   simp only [concatUnstableRecords, h, ↓reduceDIte]
 
-/-- Below the level of `q`, a concatenation is the record of the half-trajectory. -/
+/-- Below the level of {lean}`q`, a concatenation is the record of the half-trajectory. -/
 theorem concatUnstableRecords_of_gt {i : c ⁻¹' Iio (f p)} (h : c i < f q) :
     concatUnstableRecords c hq w₁ w₂ i = w₂ ⟨i, h⟩ := by
   simp only [concatUnstableRecords, h.not_gt, ↓reduceDIte]
 
-/-- **The values of a concatenation are those of the two records.** If every value of `w₁` and
-every value of `w₂` satisfies `P` at its level, so does every value of their concatenation. -/
+/-- *The values of a concatenation are those of the two records.* If every value of {lean}`w₁` and
+every value of {lean}`w₂` satisfies {lean}`P` at its level, so does every value of their
+concatenation. -/
 theorem concatUnstableRecords_induction {P : ι → M → Prop}
     (h₁ : ∀ i : c ⁻¹' Ioo (f q) (f p), P i (w₁ i)) (h₂ : ∀ i : c ⁻¹' Iio (f q), P i (w₂ i))
     (i : c ⁻¹' Iio (f p)) : P i (concatUnstableRecords c hq w₁ w₂ i) := by
@@ -164,16 +173,16 @@ theorem concatUnstableRecords_induction {P : ι → M → Prop}
   · rw [concatUnstableRecords_of_lt hq w₁ w₂ h]
     exact h₁ ⟨i, h, i.property⟩
 
-/-- **Concatenation at the source is trivial.** No level lies strictly between `f p` and itself, so
-concatenating at `p` returns the record of the half-trajectory. -/
+/-- *Concatenation at the source is trivial.* No level lies strictly between {lean}`f p` and itself,
+so concatenating at {lean}`p` returns the record of the half-trajectory. -/
 @[simp]
 theorem concatUnstableRecords_self_left (hp : ∀ i, c i ≠ f p) (w₁ : c ⁻¹' Ioo (f p) (f p) → M)
     (w₂ : c ⁻¹' Iio (f p) → M) : concatUnstableRecords c hp w₁ w₂ = w₂ :=
   funext fun i ↦ concatUnstableRecords_of_gt hp w₁ w₂ i.property
 
-/-- **Concatenation is associative.** If `f s ≤ f q` and no level of `c` is the level of `q` or of
-`s`, concatenating trajectories at `q` and then a half-trajectory at `s` is concatenating
-half-trajectories at `s` and then at `q`. -/
+/-- *Concatenation is associative.* If {lean}`f s ≤ f q` and no level of {lean}`c` is the level of
+{lean}`q` or of {lean}`s`, concatenating trajectories at {lean}`q` and then a half-trajectory at
+{lean}`s` is concatenating half-trajectories at {lean}`s` and then at {lean}`q`. -/
 theorem concatUnstableRecords_assoc {s : M} (hs : ∀ i, c i ≠ f s) (hsq : f s ≤ f q)
     (a : c ⁻¹' Ioo (f q) (f p) → M) (b : c ⁻¹' Ioo (f s) (f q) → M) (d : c ⁻¹' Iio (f s) → M) :
     concatUnstableRecords c hs (concatLevelRecords c hq a b) d =
@@ -219,8 +228,8 @@ variable {p q y : M} {c : ι → ℝ} (hq : ∀ i, c i ≠ f q) {w₁ : c ⁻¹'
   {w₂ : c ⁻¹' Iio (f q) → M}
 
 variable {hX} in
-/-- **The concatenation of a broken trajectory with a broken half-trajectory is a broken
-half-trajectory**, through the two chains of critical points put end to end. -/
+/-- *The concatenation of a broken trajectory with a broken half-trajectory is a broken
+half-trajectory*, through the two chains of critical points put end to end. -/
 theorem concatUnstableRecords_mem
     (hw₁ : w₁ ∈ hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f q) (f p)).domRestrict c))
     (hw₂ : (y, w₂) ∈ hX.morseBrokenUnstableRecords q ((c ⁻¹' Iio (f q)).domRestrict c)) :
@@ -248,12 +257,12 @@ theorem concatUnstableRecords_mem
     · exact ⟨hf, .inr ⟨t, ht⟩⟩
 
 variable {hX} in
-/-- **An unbroken half-trajectory leaving a higher point misses a broken trajectory.** Let `w`
-record a broken trajectory from `p` to `q`, and `(y, w')` the half-trajectory ending at a point `y`
-of the unstable manifold of `r`, with `f y ≤ f q < f r`. Then no point of `w` is a point of `w'`:
-such a point would lie on the backward orbit of `y` and in the stable set of a point of the chain,
-at or above `f q`, so the forward orbit of `y` would stay at or above `f y`, and `y` would be the
-critical point `r`. -/
+/-- *An unbroken half-trajectory leaving a higher point misses a broken trajectory.* Let {lean}`w`
+record a broken trajectory from {lean}`p` to {lean}`q`, and $`(y, w')` the half-trajectory ending at
+a point {lean}`y` of the unstable manifold of {lean}`r`, with $`f y \le f q < f r`. Then no point of
+{lean}`w` is a point of {lean}`w'`: such a point would lie on the backward orbit of {lean}`y` and in
+the stable set of a point of the chain, at or above {lean}`f q`, so the forward orbit of {lean}`y`
+would stay at or above {lean}`f y`, and {lean}`y` would be the critical point {lean}`r`. -/
 theorem apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords
     {κ κ' : Type*} {r : M} {d : κ → ℝ} {d' : κ' → ℝ} {w : κ → M} {w' : κ' → M}
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p q d) (hyw : (y, w') ∈ hX.morseUnstableRecords r d')
@@ -283,9 +292,10 @@ theorem apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseUnstableRecords
     exact absurd (hyq.trans (hqx.trans h₁)) (not_le.2 h₂)
 
 variable {hX} in
-/-- **Concatenations are not unbroken.** If some level of `c` lies strictly between `f q` and
-`f p`, the concatenation of a broken trajectory from `p` to `q` with a broken half-trajectory
-leaving `q` is not the record of a point of the unstable manifold of `p`. -/
+/-- *Concatenations are not unbroken.* If some level of {lean}`c` lies strictly between {lean}`f q`
+and {lean}`f p`, the concatenation of a broken trajectory from {lean}`p` to {lean}`q` with a broken
+half-trajectory leaving {lean}`q` is not the record of a point of the unstable manifold of
+{lean}`p`. -/
 theorem concatUnstableRecords_notMem_morseUnstableRecords {i₀ : ι}
     (hi₀ : c i₀ ∈ Ioo (f q) (f p))
     (hw₁ : w₁ ∈ hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f q) (f p)).domRestrict c))
@@ -305,10 +315,10 @@ section ConcatMap
 
 variable {p q : M} {c : ι → ℝ}
 
-/-- **Concatenation of a broken trajectory with a broken half-trajectory**, as a continuous map
-from pairs of a record of a broken trajectory from `p` to `q` and a record of a broken
-half-trajectory leaving `q` to records of broken half-trajectories leaving `p`, on the levels of
-`c` below the levels of the starts. -/
+/-- *Concatenation of a broken trajectory with a broken half-trajectory*, as a continuous map from
+pairs of a record of a broken trajectory from {lean}`p` to {lean}`q` and a record of a broken
+half-trajectory leaving {lean}`q` to records of broken half-trajectories leaving {lean}`p`, on the
+levels of {lean}`c` below the levels of the starts. -/
 noncomputable def morseUnstableRecordsConcat (hq : ∀ i, c i ≠ f q) :
     C(hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f q) (f p)).domRestrict c) ×
         hX.morseBrokenUnstableRecords q ((c ⁻¹' Iio (f q)).domRestrict c),
@@ -329,9 +339,9 @@ theorem coe_morseUnstableRecordsConcat (hq : ∀ i, c i ≠ f q)
       (w.2.val.1, concatUnstableRecords c hq w.1.val w.2.val.2) :=
   (rfl)
 
-/-- **Concatenation is associative.** If no level of `c` is the level of `q` or of `s`,
-concatenating broken trajectories at `q` and then a broken half-trajectory at `s` is concatenating
-broken half-trajectories at `s` and then at `q`. -/
+/-- *Concatenation is associative.* If no level of {lean}`c` is the level of {lean}`q` or of
+{lean}`s`, concatenating broken trajectories at {lean}`q` and then a broken half-trajectory at
+{lean}`s` is concatenating broken half-trajectories at {lean}`s` and then at {lean}`q`. -/
 theorem morseUnstableRecordsConcat_assoc {s : M} (hq : ∀ i, c i ≠ f q) (hs : ∀ i, c i ≠ f s)
     (a : hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f q) (f p)).domRestrict c))
     (b : hX.morseBrokenTrajectoryRecords q s ((c ⁻¹' Ioo (f s) (f q)).domRestrict c))
@@ -351,11 +361,11 @@ section Split
 
 variable {p : M} {c : ι → ℝ}
 
-/-- **Splitting a broken half-trajectory at its first breaking point.** Let no level of `c` be a
-critical value of `f`. A broken half-trajectory leaving `p` with at least two components, through
-the chain `x 0 = p, x 1, …, x (k + 1)` and with end `y`, is the concatenation at `q = x 1` of the
-unbroken trajectory from `p` to `q` formed by its first component and the broken half-trajectory
-leaving `q` formed by the others. -/
+/-- *Splitting a broken half-trajectory at its first breaking point.* Let no level of {lean}`c` be a
+critical value of {lean}`f`. A broken half-trajectory leaving {lean}`p` with at least two
+components, through the chain $`x 0 = p, x 1, \ldots, x (k + 1)` and with end {lean}`y`, is the
+concatenation at $`q = x(1)` of the unbroken trajectory from {lean}`p` to $`q` formed by its first
+component and the broken half-trajectory leaving $`q` formed by the others. -/
 private theorem mem_iUnion_image2_concatUnstableRecords_of_chain {k : ℕ}
     {x : Fin (k + 1 + 1) → M} {z : Fin (k + 1) → M} {y : M} {w : c ⁻¹' Iio (f p) → M}
     (hx0 : x 0 = p) (hxc : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0)
@@ -409,11 +419,12 @@ private theorem mem_iUnion_image2_concatUnstableRecords_of_chain {k : ℕ}
     · rw [concatUnstableRecords_of_gt _ _ _ h]
     · rw [concatUnstableRecords_of_lt _ _ _ h]
 
-/-- **A broken half-trajectory is unbroken, or a concatenation at its first breaking point.** Let
-no level of `c` be a critical value of `f`. A broken half-trajectory leaving the critical point
-`p`, recorded on the levels of `c` below `f p`, is either unbroken, or the concatenation at a
-critical point `q ≠ p` of an unbroken trajectory from `p` to `q` and a broken half-trajectory
-leaving `q`; conversely all of these are broken half-trajectories leaving `p`. -/
+/-- *A broken half-trajectory is unbroken, or a concatenation at its first breaking point.* Let no
+level of {lean}`c` be a critical value of {lean}`f`. A broken half-trajectory leaving the critical
+point {lean}`p`, recorded on the levels of {lean}`c` below {lean}`f p`, is either unbroken, or the
+concatenation at a critical point $`q \ne p` of an unbroken trajectory from {lean}`p` to $`q` and a
+broken half-trajectory leaving $`q`; conversely all of these are broken half-trajectories leaving
+{lean}`p`. -/
 theorem morseBrokenUnstableRecords_eq_union (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0)
     (hc : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → ∀ i, c i ≠ f y) :
     hX.morseBrokenUnstableRecords p ((c ⁻¹' Iio (f p)).domRestrict c) =
@@ -443,15 +454,16 @@ section Cells
 
 variable (c : ι → ℝ)
 
-/-- **The Latour cell of `x`**: the records of the broken half-trajectories leaving `x`, on the
-levels of `c` below `f x`. For a Morse function, a Morse–Smale pseudo-gradient, a critical point `x`
-and countably many regular levels, it is the compactified unstable manifold of `x`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseUnstableRecords`). -/
+/-- *The Latour cell of {lean}`x`*: the records of the broken half-trajectories leaving {lean}`x`,
+on the levels of {lean}`c` below {lean}`f x`. For a Morse function, a Morse–Smale pseudo-gradient, a
+critical point {lean}`x` and countably many regular levels, it is the compactified unstable manifold
+of {lean}`x` ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseUnstableRecords`). -/
 def morseLatourCell (x : M) : Set (M × (c ⁻¹' Iio (f x) → M)) :=
   hX.morseBrokenUnstableRecords x ((c ⁻¹' Iio (f x)).domRestrict c)
 
-/-- **The boundary of the Latour cell of `x`**: its broken half-trajectories that are not
-unbroken, that is, whose records are not the records of points of the unstable manifold of `x`. -/
+/-- *The boundary of the Latour cell of {lean}`x`*: its broken half-trajectories that are not
+unbroken, that is, whose records are not the records of points of the unstable manifold of
+{lean}`x`. -/
 def morseLatourCellBoundary (x : M) : Set (hX.morseLatourCell c x) :=
   {yw | (yw : M × (c ⁻¹' Iio (f x) → M)) ∉
     hX.morseUnstableRecords x ((c ⁻¹' Iio (f x)).domRestrict c)}
@@ -466,7 +478,7 @@ theorem mem_morseLatourCell {x : M} {yw : M × (c ⁻¹' Iio (f x) → M)} :
   Iff.rfl
 
 variable (hX c) in
-/-- **The constant half-trajectory at a critical point lies in its Latour cell.** -/
+/-- *The constant half-trajectory at a critical point lies in its Latour cell.* -/
 theorem mk_self_mem_morseLatourCell {p : M} (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) :
     (p, fun _ ↦ p) ∈ hX.morseLatourCell c p :=
   mem_morseLatourCell.2 <| hX.mk_self_mem_morseBrokenUnstableRecords hp fun i ↦ le_of_lt i.property
@@ -485,16 +497,17 @@ theorem notMem_morseLatourCellBoundary {x : M} {yw : hX.morseLatourCell c x} :
       hX.morseUnstableRecords x ((c ⁻¹' Iio (f x)).domRestrict c) :=
   not_not
 
-/-- **The Latour cells are compact.** For a Morse function, a Morse–Smale pseudo-gradient and
-countably many levels `c` containing no critical point, the Latour cell of every point is compact
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCompact_morseBrokenUnstableRecords`). -/
+/-- *The Latour cells are compact.* For a Morse function, a Morse–Smale pseudo-gradient and
+countably many levels {lean}`c` containing no critical point, the Latour cell of every point is
+compact ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCompact_morseBrokenUnstableRecords`).
+-/
 theorem IsMorseSmale.isCompact_morseLatourCell [Countable ι] (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (x : M) :
     IsCompact (hX.morseLatourCell c x) :=
   h.isCompact_morseBrokenUnstableRecords hf (fun i y hy ↦ hreg i y hy) fun i ↦ i.property
 
-/-- **The Latour cells are compact spaces**, the `CompactSpace` form of
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCompact_morseLatourCell`. -/
+/-- *The Latour cells are compact spaces*, the {name}`CompactSpace` form of
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCompact_morseLatourCell`. -/
 theorem IsMorseSmale.compactSpace_morseLatourCell [Countable ι] (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (x : M) :
     CompactSpace (hX.morseLatourCell c x) :=
@@ -506,8 +519,9 @@ section Comp
 
 variable {c : ι → ℝ} (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
-/-- **The composition maps of the Latour cells**, indexed by the critical points of `f`: a broken
-trajectory from `x` to `y` followed by a broken half-trajectory leaving `y`, concatenated at `y`. -/
+/-- *The composition maps of the Latour cells*, indexed by the critical points of {lean}`f`: a
+broken trajectory from {lean}`x` to {lean}`y` followed by a broken half-trajectory leaving
+{lean}`y`, concatenated at {lean}`y`. -/
 noncomputable def morseLatourCellComp (x y : criticalPoints 𝓘(ℝ, E) f) :
     C(hX.morseBrokenTrajectorySpace c x y × hX.morseLatourCell c y, hX.morseLatourCell c x) :=
   (hX.morseUnstableRecordsConcat fun i ↦ hc i y).comp
@@ -524,9 +538,10 @@ theorem coe_morseLatourCellComp_apply (x y : criticalPoints 𝓘(ℝ, E) f)
         (w.2 : M × (c ⁻¹' Iio (f y) → M)).2) :=
   (rfl)
 
-/-- **The composition maps of the Latour cells are associative** with those of the trajectory
-spaces, in the form of the hypothesis on the composition maps of a cell chain system
-(`TauCeti.cubicalChainDifferential_cellChainSum`). -/
+/-- *The composition maps of the Latour cells are associative* with those of the trajectory spaces,
+in the form of the hypothesis on the composition maps of a cell chain system
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CellChainSystem")}`TauCeti.cubicalChainDifferential_cellChainSum`).
+-/
 theorem morseLatourCellComp_assoc (x y z : criticalPoints 𝓘(ℝ, E) f)
     (a : hX.morseBrokenTrajectorySpace c x y) (b : hX.morseBrokenTrajectorySpace c y z)
     (d : hX.morseLatourCell c z) :
@@ -537,9 +552,10 @@ theorem morseLatourCellComp_assoc (x y z : criticalPoints 𝓘(ℝ, E) f)
     exact concatUnstableRecords_assoc _ _
       (value_lt_of_mem_morseBrokenTrajectorySpace b.property).le _ _ _
 
-/-- **The composition maps take values in the boundary.** If the levels of `c` are dense between
-`f y` and `f x`, a broken trajectory from `x` to `y` followed by a broken half-trajectory leaving
-`y` is a broken half-trajectory leaving `x` that is not unbroken. -/
+/-- *The composition maps take values in the boundary.* If the levels of {lean}`c` are dense between
+{lean}`f y` and {lean}`f x`, a broken trajectory from {lean}`x` to {lean}`y` followed by a broken
+half-trajectory leaving {lean}`y` is a broken half-trajectory leaving {lean}`x` that is not
+unbroken. -/
 theorem morseLatourCellComp_mem_morseLatourCellBoundary {x y : criticalPoints 𝓘(ℝ, E) f}
     (hdense : Ioo (f y) (f x) ⊆ closure (range c))
     (w : hX.morseBrokenTrajectorySpace c x y × hX.morseLatourCell c y) :
@@ -550,10 +566,10 @@ theorem morseLatourCellComp_mem_morseLatourCellBoundary {x y : criticalPoints �
   exact concatUnstableRecords_notMem_morseUnstableRecords _ hi₀
     (mem_morseBrokenTrajectorySpace.1 w.1.property).2 w.2.property
 
-/-- **A broken half-trajectory breaks first at a critical point.** A point of the boundary of the
-Latour cell of `x` is the concatenation, at some critical point `z`, of an unbroken trajectory from
-`x` to `z` and a broken half-trajectory leaving `z`: the point `z` is the end of the first
-component. -/
+/-- *A broken half-trajectory breaks first at a critical point.* A point of the boundary of the
+Latour cell of {lean}`x` is the concatenation, at some critical point $`z`, of an unbroken
+trajectory from {lean}`x` to $`z` and a broken half-trajectory leaving $`z`: the point $`z` is the
+end of the first component. -/
 theorem exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary
     {x : criticalPoints 𝓘(ℝ, E) f} {w : hX.morseLatourCell c x}
     (hw : w ∈ hX.morseLatourCellBoundary c x) :
@@ -572,10 +588,11 @@ theorem exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary
     ⟨yw₂, mem_morseLatourCell.2 h₂⟩, notMem_morseBrokenTrajectorySpaceBoundary.2 h₁,
     Subtype.ext (by rw [coe_morseLatourCellComp_apply]; exact heq)⟩
 
-/-- **A broken half-trajectory through a stable manifold first breaks there.** If every critical
-value below `f x` lies below the level `c j`, a point of the boundary of the Latour cell of `x`
-whose record on `c j` lies in the stable manifold of a critical point `q` is an unbroken trajectory
-from `x` to `q` followed by a broken half-trajectory leaving `q`. -/
+/-- *A broken half-trajectory through a stable manifold first breaks there.* If every critical value
+below {lean}`f x` lies below the level {lean}`c j`, a point of the boundary of the Latour cell of
+{lean}`x` whose record on {lean}`c j` lies in the stable manifold of a critical point {lean}`q` is
+an unbroken trajectory from {lean}`x` to {lean}`q` followed by a broken half-trajectory leaving
+{lean}`q`. -/
 theorem exists_morseLatourCellComp_eq_of_apply_mem_stableSet
     {x q : criticalPoints 𝓘(ℝ, E) f} {j : c ⁻¹' Iio (f x)}
     (hj : ∀ y ∈ criticalPoints 𝓘(ℝ, E) f, f y < f x → f y < c j)
@@ -599,11 +616,11 @@ theorem exists_morseLatourCellComp_eq_of_apply_mem_stableSet
       ((Flow.apply_mem_stableSet_iff _ t).2 hp.2) (ht ▸ hq)
   exact ⟨a, b, ha, rfl⟩
 
-/-- **The boundary of a Latour cell is the union of the images of the composition maps.** If no
-level of `c` is a critical value and the levels are dense between the value at `x` and the values
-at the other critical points, a point of the Latour cell of `x` lies in its boundary exactly when it
-is a broken trajectory from `x` to some critical point `y` followed by a broken half-trajectory
-leaving `y`. -/
+/-- *The boundary of a Latour cell is the union of the images of the composition maps.* If no level
+of {lean}`c` is a critical value and the levels are dense between the value at {lean}`x` and the
+values at the other critical points, a point of the Latour cell of {lean}`x` lies in its boundary
+exactly when it is a broken trajectory from {lean}`x` to some critical point $`y` followed by a
+broken half-trajectory leaving $`y`. -/
 theorem morseLatourCellBoundary_eq_iUnion_range (x : criticalPoints 𝓘(ℝ, E) f)
     (hdense : ∀ y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c)) :
     hX.morseLatourCellBoundary c x = ⋃ y, range (hX.morseLatourCellComp hc x y) := by
@@ -620,15 +637,17 @@ section Base
 
 variable (c : ι → ℝ)
 
-/-- **The trivial half-trajectory at a critical point** `x`, which stays at `x`: the end `x` with
-every record equal to `x`, as an unbroken point of the Latour cell of `x`. -/
+/-- *The trivial half-trajectory at a critical point* {lean}`x`, which stays at {lean}`x`: the end
+{lean}`x` with every record equal to {lean}`x`, as an unbroken point of the Latour cell of
+{lean}`x`. -/
 def morseLatourCellBase (x : criticalPoints 𝓘(ℝ, E) f) : hX.morseLatourCell c x :=
   ⟨((x : M), fun _ ↦ (x : M)),
     hX.morseUnstableRecords_subset_morseBrokenUnstableRecords (fun i ↦ i.property)
       (hX.mem_morseUnstableRecords.2 ⟨hX.mem_unstableSet_self x.property,
         fun i ↦ (hX.upperLevelPoint_of_le i.property.le).symm⟩)⟩
 
-/-- The trivial half-trajectory at `x` ends at `x`, with every record equal to `x`. -/
+/-- The trivial half-trajectory at {lean}`x` ends at {lean}`x`, with every record equal to
+{lean}`x`. -/
 @[simp]
 theorem coe_morseLatourCellBase (x : criticalPoints 𝓘(ℝ, E) f) :
     (hX.morseLatourCellBase c x : M × (c ⁻¹' Iio (f x) → M)) = ((x : M), fun _ ↦ (x : M)) :=
@@ -642,25 +661,25 @@ section Unbroken
 
 variable (c : ι → ℝ)
 
-/-- **The unbroken half-trajectory ending at a point of the unstable manifold**: the record of the
-unbroken half-trajectory leaving `x` and ending at a point `q` of `W^u(x)`, as a point of the Latour
-cell of `x`. -/
+/-- *The unbroken half-trajectory ending at a point of the unstable manifold*: the record of the
+unbroken half-trajectory leaving {lean}`x` and ending at a point {lean}`q` of $`W^u(x)`, as a point
+of the Latour cell of {lean}`x`. -/
 noncomputable def morseLatourCellOfMemUnstableSet {x q : M} (hq : q ∈ hX.flow.unstableSet x) :
     hX.morseLatourCell c x :=
   ⟨(q, fun i : c ⁻¹' Iio (f x) ↦ hX.upperLevelPoint (c i) q), mem_morseLatourCell.2 <|
     hX.morseUnstableRecords_subset_morseBrokenUnstableRecords (fun i ↦ i.property)
       (hX.mk_mem_morseUnstableRecords hq _)⟩
 
-/-- The unbroken half-trajectory ending at `q` ends at `q`, with its records the points of the
-trajectory of `q` on the levels. -/
+/-- The unbroken half-trajectory ending at {lean}`q` ends at {lean}`q`, with its records the points
+of the trajectory of {lean}`q` on the levels. -/
 @[simp]
 theorem coe_morseLatourCellOfMemUnstableSet {x q : M} (hq : q ∈ hX.flow.unstableSet x) :
     (hX.morseLatourCellOfMemUnstableSet c hq : M × (c ⁻¹' Iio (f x) → M)) =
       (q, fun i : c ⁻¹' Iio (f x) ↦ hX.upperLevelPoint (c i) q) :=
   (rfl)
 
-/-- The unbroken half-trajectory ending at a point of `W^u(x)` is not in the boundary of the Latour
-cell of `x`. -/
+/-- The unbroken half-trajectory ending at a point of $`W^u(x)` is not in the boundary of the Latour
+cell of {lean}`x`. -/
 theorem morseLatourCellOfMemUnstableSet_notMem_morseLatourCellBoundary {x q : M}
     (hq : q ∈ hX.flow.unstableSet x) :
     hX.morseLatourCellOfMemUnstableSet c hq ∉ hX.morseLatourCellBoundary c x :=
@@ -668,14 +687,14 @@ theorem morseLatourCellOfMemUnstableSet_notMem_morseLatourCellBoundary {x q : M}
 
 variable {c}
 
-/-- A point of the Latour cell of `x` outside its boundary ends at a point of `W^u(x)`. -/
+/-- A point of the Latour cell of {lean}`x` outside its boundary ends at a point of $`W^u(x)`. -/
 theorem fst_mem_unstableSet_of_notMem_morseLatourCellBoundary {x : M}
     {w : hX.morseLatourCell c x} (hw : w ∉ hX.morseLatourCellBoundary c x) :
     (w : M × (c ⁻¹' Iio (f x) → M)).1 ∈ hX.flow.unstableSet x :=
   (hX.mem_morseUnstableRecords.1 (notMem_morseLatourCellBoundary.1 hw)).1
 
-/-- The records of a point of the Latour cell of `x` outside its boundary are the points of the
-trajectory of its end point on the levels. -/
+/-- The records of a point of the Latour cell of {lean}`x` outside its boundary are the points of
+the trajectory of its end point on the levels. -/
 theorem apply_eq_upperLevelPoint_of_notMem_morseLatourCellBoundary {x : M}
     {w : hX.morseLatourCell c x} (hw : w ∉ hX.morseLatourCellBoundary c x)
     (i : c ⁻¹' Iio (f x)) :
@@ -684,12 +703,12 @@ theorem apply_eq_upperLevelPoint_of_notMem_morseLatourCellBoundary {x : M}
   simpa only [Set.domRestrict_apply] using
     (hX.mem_morseUnstableRecords.1 (notMem_morseLatourCellBoundary.1 hw)).2 i
 
-/-- **A point of the Latour cell outside its boundary is unbroken**: it is the unbroken
-half-trajectory `TauCeti.IsAdaptedPseudoGradient.morseLatourCellOfMemUnstableSet` ending at its end
-point, the converse of
-`TauCeti.IsAdaptedPseudoGradient.morseLatourCellOfMemUnstableSet_notMem_morseLatourCellBoundary`
-(the end point lies in `W^u(x)` by
-`TauCeti.IsAdaptedPseudoGradient.fst_mem_unstableSet_of_notMem_morseLatourCellBoundary`). -/
+/-- *A point of the Latour cell outside its boundary is unbroken*: it is the unbroken
+half-trajectory {name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellOfMemUnstableSet` ending at
+its end point, the converse of
+{name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellOfMemUnstableSet_notMem_morseLatourCellBoundary`
+(the end point lies in $`W^u(x)` by
+{name}`TauCeti.IsAdaptedPseudoGradient.fst_mem_unstableSet_of_notMem_morseLatourCellBoundary`). -/
 theorem eq_morseLatourCellOfMemUnstableSet_of_notMem_morseLatourCellBoundary {x : M}
     {w : hX.morseLatourCell c x} (hw : w ∉ hX.morseLatourCellBoundary c x) :
     w = hX.morseLatourCellOfMemUnstableSet c

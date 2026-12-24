@@ -8,14 +8,16 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 
+set_option doc.verso true
+
 /-!
 # Squared speed in a varying Riemannian metric
 
 Joint regularity of a metric family gives joint regularity of a curve family's squared
-speed. The metric time and the curve-family parameters can be independent `C¹` maps.
+speed. The metric time and the curve-family parameters can be independent $`C^1` maps.
 
-The squared-speed argument follows the Chow–Liao–Qin formalization
-`pathLength_timeDeriv_of_ricciFlow` (Apache-2.0), whose original notice is:
+The squared-speed argument follows the Chow–Liao–Qin formalization the source's path-length
+time-derivative lemma for Ricci flow (Apache-2.0), whose original notice is:
 
 DifferentialGeometry
 Copyright 2026 The DifferentialGeometry contributors
@@ -40,8 +42,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {c : ℝ → ℝ → M} {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {s : P → ℝ} {q : P → ℝ × ℝ} {z : P}
 
-/-- The squared speed of a `C²` family of curves is jointly `C¹` in a jointly
-`C¹` metric under `C¹` reparametrizations of metric time and the curve-family parameters. -/
+/-- The squared speed of a $`C^2` family of curves is jointly $`C^1` in a jointly
+$`C^1` metric under $`C^1` reparametrizations of metric time and the curve-family parameters. -/
 theorem _root_.ContMDiffAt.contDiffAt_movingMetric_speed_sq
     (hc : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun p : ℝ × ℝ ↦ c p.1 p.2) (q z))
     (hs : ContDiffAt ℝ 1 s z) (hq : ContDiffAt ℝ 1 q z)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.Lattice
 public import TauCeti.Algebra.Module.ZLattice.Quotient.Haar
 
+set_option doc.verso true
+
 /-!
 # Haar measure of the flat lattice quotient
 

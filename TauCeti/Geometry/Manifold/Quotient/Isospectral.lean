@@ -8,57 +8,63 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.LaplaceType.Basic
 public import TauCeti.Geometry.Manifold.Quotient.Sunada
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isospectral quotients of a Riemannian manifold
 
-Let a finite group `Q` act on a Riemannian manifold `M` by isometries, and let `K₁`, `K₂` be
-almost-conjugate subgroups of `Q` (subgroups meeting every conjugacy class of `Q` in the same
-number of elements) acting freely on `M`. Give the orbit spaces `M ⧸ K₁` and `M ⧸ K₂` the quotient
-metrics, the metrics for which the orbit projections `π₁` and `π₂` are local Riemannian
-isometries. **Sunada's theorem** says that the Laplace–Beltrami operators of `M ⧸ K₁` and
-`M ⧸ K₂` have the same eigenvalues with the same multiplicities. Here this is proved for their
-smooth eigenfunctions: for every `μ`, the `μ`-eigenspaces of the Laplace–Beltrami operators on
-the smooth functions of `M ⧸ K₁` and of `M ⧸ K₂` are linearly equivalent.
+Let a finite group $`Q` act on a Riemannian manifold $`M` by isometries, and let $`K_1`, $`K_2` be
+almost-conjugate subgroups of $`Q` (subgroups meeting every conjugacy class of $`Q` in the same
+number of elements) acting freely on $`M`. Give the orbit spaces $`M / K_1` and $`M / K_2` the
+quotient metrics, the metrics for which the orbit projections $`\pi_1` and $`\pi_2` are local
+Riemannian isometries. *Sunada's theorem* says that the Laplace–Beltrami operators of $`M / K_1` and
+$`M / K_2` have the same eigenvalues with the same multiplicities. Here this is proved for their
+smooth eigenfunctions: for every $`\mu`, the $`\mu`-eigenspaces of the Laplace–Beltrami operators on
+the smooth functions of $`M / K_1` and of $`M / K_2` are linearly equivalent.
 
 The proof applies Sunada's theorem for operators on smooth functions intertwined by pullback
-(`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_of_intertwine`) to the Laplacians
-`Δ_M`, `Δ₁` and `Δ₂`. Its two hypotheses are naturality properties of the Laplacian under local
-isometries (`TauCeti.IsLocalRiemannianIsometry.smoothLaplaceBeltrami_comp`):
+({name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_of_intertwine`) to the Laplacians
+$`\Delta_M`, $`\Delta_1` and $`\Delta_2`. Its two hypotheses are naturality properties of the
+Laplacian under local isometries
+({name}`TauCeti.IsLocalRiemannianIsometry.smoothLaplaceBeltrami_comp`):
 
-* since `Q` acts by isometries, `Δ_M` commutes with the action `u ↦ u ∘ q⁻¹` of `Q` on smooth
-  functions (`TauCeti.commute_smoothLaplaceBeltrami_smoothFunctionRep`);
-* since the orbit projections are local isometries, `Δ_M (u ∘ πᵢ) = (Δᵢ u) ∘ πᵢ` for every
-  smooth function `u` on `M ⧸ Kᵢ`.
+* since $`Q` acts by isometries, $`\Delta_M` commutes with the action $`u \mapsto u \circ q^{-1}` of
+  $`Q` on smooth functions ({forward}`TauCeti.commute_smoothLaplaceBeltrami_smoothFunctionRep`);
+* since the orbit projections are local isometries,
+  $`\Delta_M (u \circ \pi_i) = (\Delta_i u) \circ \pi_i` for every smooth function $`u` on
+  $`M / K_i`.
 
-On a compact manifold every `L²` eigenfunction of the Laplacian is smooth by elliptic
+On a compact manifold every $`L^2` eigenfunction of the Laplacian is smooth by elliptic
 regularity, so there these smooth eigenspaces are the eigenspaces of the self-adjoint Laplacian;
 that comparison is not made here.
 
-The quotient metrics exist and are unique (`Bundle.ContMDiffRiemannianMetric.quotient`,
-`Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_quotient`). The theorem is stated both for
-arbitrary metrics on `M ⧸ Kᵢ` making the projections local isometries and for these quotient
+The quotient metrics exist and are unique ({name}`Bundle.ContMDiffRiemannianMetric.quotient`,
+{name}`Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_quotient`). The theorem is stated both
+for arbitrary metrics on $`M / K_i` making the projections local isometries and for these quotient
 metrics.
 
 ## Main results
 
-* `TauCeti.commute_smoothLaplaceBeltrami_smoothFunctionRep`: the Laplace–Beltrami operator
+* {forward}`TauCeti.commute_smoothLaplaceBeltrami_smoothFunctionRep`: the Laplace–Beltrami operator
   commutes with an action by isometries.
-* `Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`: **Sunada's
-  theorem** for the Laplace–Beltrami operators, for metrics on the orbit spaces making the orbit
-  projections local Riemannian isometries.
-* `Subgroup.AlmostConjugate.hasEigenvalue_smoothLaplaceBeltrami_iff`,
-  `Subgroup.AlmostConjugate.finrank_eigenspace_smoothLaplaceBeltrami_eq`: the two Laplacians have
-  the same eigenvalues, with eigenspaces of the same `finrank`.
-* `Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami_quotient`:
+* {forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`:
+  *Sunada's theorem* for the Laplace–Beltrami operators, for metrics on the orbit spaces making the
+  orbit projections local Riemannian isometries.
+* {forward}`Subgroup.AlmostConjugate.hasEigenvalue_smoothLaplaceBeltrami_iff`,
+  {forward}`Subgroup.AlmostConjugate.finrank_eigenspace_smoothLaplaceBeltrami_eq`: the two
+  Laplacians have the same eigenvalues, with eigenspaces of the same
+  {name (full := Module.finrank)}`finrank`.
+* {forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami_quotient`:
   the same for the quotient metrics.
 
 ## References
 
-* T. Sunada, *Riemannian coverings and isospectral manifolds*, Ann. of Math. **121** (1985),
+* T. Sunada, _Riemannian coverings and isospectral manifolds_, Ann. of Math. *121* (1985),
   169–186.
-* P. Bérard, *Transplantation et isospectralité I*, Séminaire de Théorie spectrale et
-  géométrie **9** (1990–1991), §II, Theorem 17, p. 159.
+* P. Bérard, _Transplantation et isospectralité I_, Séminaire de Théorie spectrale et
+  géométrie *9* (1990–1991), §II, Theorem 17, p. 159.
 -/
 
 public section
@@ -74,8 +80,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- If a group `G` acts on `M` by isometries, the Laplace–Beltrami operator commutes with the
-action `u ↦ u ∘ g⁻¹` of `G` on smooth functions (`TauCeti.smoothFunctionRep`). -/
+/-- If a group {lean}`G` acts on {lean}`M` by isometries, the Laplace–Beltrami operator commutes
+with the action $`u \mapsto u \circ g^{-1}` of {lean}`G` on smooth functions
+({name}`TauCeti.smoothFunctionRep`). -/
 theorem commute_smoothLaplaceBeltrami_smoothFunctionRep {G : Type*} [Group G] [MulAction G M]
     [ContMDiffConstSMul I ∞ G M] (hG : ∀ g : G, IsLocalRiemannianIsometry I I (g • · : M → M))
     (g : G) : Commute (smoothLaplaceBeltrami I M) (smoothFunctionRep ℝ I M ℝ ∞ G g) :=
@@ -108,11 +115,12 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [RiemannianBundle (fun x : MulAction.orbitRel.Quotient K₂ M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : MulAction.orbitRel.Quotient K₂ M ↦ TangentSpace I x)]
 
-/-- **Sunada's theorem** for the Laplace–Beltrami operators. Let a finite group `Q` act on `M` by
-isometries, and let `K₁`, `K₂` be almost-conjugate subgroups of `Q` acting freely on `M`. Give the
-orbit spaces `M ⧸ K₁` and `M ⧸ K₂` metrics for which the orbit projections are local Riemannian
-isometries. Then for every `μ` the `μ`-eigenspaces of the Laplace–Beltrami operators on the smooth
-functions of `M ⧸ K₁` and of `M ⧸ K₂` are linearly equivalent. -/
+/-- *Sunada's theorem* for the Laplace–Beltrami operators. Let a finite group {lean}`Q` act on
+{lean}`M` by isometries, and let {lean}`K₁`, {lean}`K₂` be almost-conjugate subgroups of {lean}`Q`
+acting freely on {lean}`M`. Give the orbit spaces $`M / K_1` and $`M / K_2` metrics for which the
+orbit projections are local Riemannian isometries. Then for every {lean}`μ` the
+{lean}`μ`-eigenspaces of the Laplace–Beltrami operators on the smooth functions of $`M / K_1` and of
+$`M / K_2` are linearly equivalent. -/
 theorem nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
     (h₁ : IsLocalRiemannianIsometry I I (Quotient.mk (MulAction.orbitRel K₁ M)))
@@ -126,9 +134,9 @@ theorem nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami (h : K₁.AlmostCo
     (commute_smoothLaplaceBeltrami_smoothFunctionRep hQ) h₁.smoothLaplaceBeltrami_comp
     h₂.smoothLaplaceBeltrami_comp μ
 
-/-- **Isospectrality.** Under the hypotheses of
-`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`, the
-Laplace–Beltrami operators on the smooth functions of `M ⧸ K₁` and of `M ⧸ K₂` have the same
+/-- *Isospectrality.* Under the hypotheses of
+{name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`, the
+Laplace–Beltrami operators on the smooth functions of $`M / K_1` and of $`M / K_2` have the same
 eigenvalues. -/
 theorem hasEigenvalue_smoothLaplaceBeltrami_iff (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
@@ -141,10 +149,10 @@ theorem hasEigenvalue_smoothLaplaceBeltrami_iff (h : K₁.AlmostConjugate K₂)
     ← Submodule.nontrivial_iff_ne_bot]
   exact e.toEquiv.nontrivial_congr
 
-/-- **Equal multiplicities.** Under the hypotheses of
-`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`, the eigenspaces
-of the Laplace–Beltrami operators on the smooth functions of `M ⧸ K₁` and of `M ⧸ K₂` have the
-same `finrank`. -/
+/-- *Equal multiplicities.* Under the hypotheses of
+{name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`, the
+eigenspaces of the Laplace–Beltrami operators on the smooth functions of $`M / K_1` and of
+$`M / K_2` have the same {name}`finrank`. -/
 theorem finrank_eigenspace_smoothLaplaceBeltrami_eq (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
     (h₁ : IsLocalRiemannianIsometry I I (Quotient.mk (MulAction.orbitRel K₁ M)))
@@ -156,12 +164,13 @@ theorem finrank_eigenspace_smoothLaplaceBeltrami_eq (h : K₁.AlmostConjugate K�
 
 end LocalIsometry
 
-/-- **Sunada's theorem** for the quotient metrics. Let `g` be a smooth Riemannian metric on `M`
-invariant under a finite group `Q` acting on `M`, and let `K₁`, `K₂` be almost-conjugate subgroups
-of `Q` acting freely on `M`. Give the orbit spaces `M ⧸ K₁` and `M ⧸ K₂` the metrics descended
-from `g` (`Bundle.ContMDiffRiemannianMetric.quotient`). Then for every `μ` the `μ`-eigenspaces of
-the Laplace–Beltrami operators on the smooth functions of `M ⧸ K₁` and of `M ⧸ K₂` are linearly
-equivalent. -/
+/-- *Sunada's theorem* for the quotient metrics. Let {lean}`g` be a smooth Riemannian metric on
+{lean}`M` invariant under a finite group {lean}`Q` acting on {lean}`M`, and let {lean}`K₁`,
+{lean}`K₂` be almost-conjugate subgroups of {lean}`Q` acting freely on {lean}`M`. Give the orbit
+spaces $`M / K_1` and $`M / K_2` the metrics descended from {lean}`g`
+({name}`Bundle.ContMDiffRiemannianMetric.quotient`). Then for every {lean}`μ` the
+{lean}`μ`-eigenspaces of the Laplace–Beltrami operators on the smooth functions of $`M / K_1` and of
+$`M / K_2` are linearly equivalent. -/
 theorem nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami_quotient
     (h : K₁.AlmostConjugate K₂) (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hg : ∀ (q : Q) (x : M) (v w : TangentSpace I x),

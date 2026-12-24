@@ -11,72 +11,78 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics of a Riemannian manifold
 
-A curve in a Riemannian manifold is a geodesic when its velocity is parallel along it: its
-covariant acceleration `D_t γ'`, taken for the Levi-Civita connection of the manifold's Riemannian
-bundle instance, vanishes.  This file introduces that predicate, carrying the parameter set on
-which it is asserted, and identifies it with the classical second-order geodesic ODE in a chart.
+A curve in a Riemannian manifold is a geodesic when its velocity is parallel along it: its covariant
+acceleration $`D_t \gamma'`, taken for the Levi-Civita connection of the manifold's Riemannian
+bundle instance, vanishes. This file introduces that predicate, carrying the parameter set on which
+it is asserted, and identifies it with the classical second-order geodesic ODE in a chart.
 
-The covariant acceleration is `CovariantDerivative.accelerationWithin`, the along-curve derivative
-`CovariantDerivative.alongCurveWithin` of the velocity field.
+The covariant acceleration is {name}`CovariantDerivative.accelerationWithin`, the along-curve
+derivative {name}`CovariantDerivative.alongCurveWithin` of the velocity field.
 
-The predicate is stated *within* a parameter set `s`, so that a geodesic segment on a closed
-interval and an all-time geodesic are the same notion at two values of `s`; the all-time
-predicate is the `s = Set.univ` case.  Both the velocity `TauCeti.Manifold.curveVelocityWithin`
-and its derivative along the curve are then read within `s`, and the predicate carries
-`UniqueDiffOn ℝ s` — satisfied by the nondegenerate intervals and by `Set.univ` which the theory
-uses — because that is the hypothesis under which a derivative within
-`s` is determined by the curve.  Together with the `C²` regularity it is the hypothesis under
-which the equation is read as one between honest derivatives.  In particular,
-`TauCeti.Manifold.hasDerivWithinAt_derivWithin_extChartAt_comp_curve` witnesses the second
+The predicate is stated _within_ a parameter set $`s`, so that a geodesic segment on a closed
+interval and an all-time geodesic are the same notion at two values of $`s`; the all-time predicate
+is the {forward_lean}`s = Set.univ` case. Both the velocity
+{name}`TauCeti.Manifold.curveVelocityWithin` and its derivative along the curve are then read within
+$`s`, and the predicate carries `UniqueDiffOn ℝ s` — satisfied by the nondegenerate intervals and by
+{name}`Set.univ` which the theory uses — because that is the hypothesis under which a derivative
+within $`s` is determined by the curve. Together with the $`C^2` regularity it is the hypothesis
+under which the equation is read as one between honest derivatives. In particular,
+{name}`TauCeti.Manifold.hasDerivWithinAt_derivWithin_extChartAt_comp_curve` witnesses the second
 derivative occurring in the chart equation.
 
 Reading the curve in the extended chart centred at the current point turns the definition into
 the second-order equation
 
-`u'' + Γ_{γ t} (u', u') = 0`,
+$`u'' + \Gamma_{\gamma t} (u', u') = 0`,
 
-where `u = extChartAt I (γ t) ∘ γ` and `Γ` is the model-space Christoffel map of the Levi-Civita
-connection.  That is `TauCeti.Manifold.isGeodesicCurveOn_iff_chart`.  Chart-reading the curve at
-its *current* point, rather than in one fixed chart, is what makes this a statement about the
-whole parameter set at once.  The bridge lemma doing the work,
-`CovariantDerivative.accelerationWithin_eq_zero_iff`, holds for an arbitrary connection and lives
-with the rest of the acceleration API in
-`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/AlongCurve/Acceleration.lean`.
+where $`u = \operatorname{extChartAt}(I, \gamma(t)) \circ \gamma` and $`\Gamma` is the model-space
+Christoffel map of the Levi-Civita connection. That is
+{forward}`TauCeti.Manifold.isGeodesicCurveOn_iff_chart`. Chart-reading the curve at its _current_
+point, rather than in one fixed chart, is what makes this a statement about the whole parameter set
+at once. The bridge lemma doing the work,
+{name}`CovariantDerivative.accelerationWithin_eq_zero_iff`, holds for an arbitrary connection and
+lives with the rest of the acceleration API in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn`: the geodesic equation on a parameter set, and
-  `TauCeti.Manifold.IsGeodesicCurve` its all-time case, related by
-  `TauCeti.Manifold.isGeodesicCurveOn_univ` and unfolded by
-  `TauCeti.Manifold.isGeodesicCurve_iff`.
-* `TauCeti.Manifold.isGeodesicCurveOn_iff_isGeodesicOn`: these are the geodesics, in the sense of
-  `CovariantDerivative.IsGeodesicOn`, of the Levi-Civita connection; the connection-level results
-  of `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/AlongCurve/Geodesic.lean`
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn`: the geodesic equation on a parameter set, and
+  {forward}`TauCeti.Manifold.IsGeodesicCurve` its all-time case, related by
+  {forward}`TauCeti.Manifold.isGeodesicCurveOn_univ` and unfolded by
+  {forward}`TauCeti.Manifold.isGeodesicCurve_iff`.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_iff_isGeodesicOn`: these are the geodesics, in the
+  sense of {name}`CovariantDerivative.IsGeodesicOn`, of the Levi-Civita connection; the
+  connection-level results of
+  {module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Geodesic`
   specialize to them through it.
-* `TauCeti.Manifold.IsGeodesicCurveOnFrom`: a geodesic together with its initial data, the point
-  and velocity at parameter `0`, read off by `TauCeti.Manifold.IsGeodesicCurveOnFrom.base_eq` and
-  `TauCeti.Manifold.IsGeodesicCurveOnFrom.velocity_eq`, with
-  `TauCeti.Manifold.IsGeodesicCurveOnFrom.hasMFDerivWithinAt_zero` the derivative at `0` within
-  the parameter set and `TauCeti.Manifold.IsGeodesicCurveOnFrom.hasMFDerivAt_zero` the
-  unrestricted one.
-* `TauCeti.Manifold.isGeodesicCurveOn_iff_chart`: **the geodesic equation in a chart**, the
-  second-order ODE `u'' + Γ (u', u') = 0`.
-* `TauCeti.Manifold.hasDerivWithinAt_derivWithin_extChartAt_comp_curve`: the second
-  within-derivative in that ODE is the derivative of the first one, rather than a junk value.
-* `TauCeti.Manifold.isGeodesicCurveOn_iff_of_isOpen`: on an open parameter set the equation is
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom`: a geodesic together with its initial data, the
+  point and velocity at parameter $`0`, read off by
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom.base_eq` and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom.velocity_eq`, with
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom.hasMFDerivWithinAt_zero` the derivative at $`0`
+  within the parameter set and {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom.hasMFDerivAt_zero`
   the unrestricted one.
-* `TauCeti.Manifold.isGeodesicCurveOn_const`: a constant curve is a geodesic.
-* `TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_smul_curveVelocityWithin`: the covariant
-  derivative of `f γ'` along a geodesic is `f' γ'`.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_iff_chart`: *the geodesic equation in a chart*, the
+  second-order ODE $`u'' + \Gamma (u', u') = 0`.
+* {name}`TauCeti.Manifold.hasDerivWithinAt_derivWithin_extChartAt_comp_curve`: the second
+  within-derivative in that ODE is the derivative of the first one, rather than a junk value.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_iff_of_isOpen`: on an open parameter set the equation
+  is the unrestricted one.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_const`: a constant curve is a geodesic.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_smul_curveVelocityWithin`: the
+  covariant derivative of $`f \gamma'` along a geodesic is $`f' \gamma'`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §2.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 4.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 4.
 -/
 
 public section
@@ -99,32 +105,34 @@ variable
 /-! ### The geodesic equation -/
 
 variable (I γ s) in
-/-- **A geodesic on a parameter set**: a `C²` curve whose covariant acceleration within `s`, taken
-for the Levi-Civita connection of the ambient Riemannian bundle instance, vanishes.
+/-- *A geodesic on a parameter set*: a $`C^2` curve whose covariant acceleration within {lean}`s`,
+taken for the Levi-Civita connection of the ambient Riemannian bundle instance, vanishes.
 
-The covariant acceleration is `CovariantDerivative.accelerationWithin`, the derivative along the
-curve of the velocity `TauCeti.Manifold.curveVelocityWithin`, both taken within `s`. -/
+The covariant acceleration is {name}`CovariantDerivative.accelerationWithin`, the derivative along
+the curve of the velocity {name}`TauCeti.Manifold.curveVelocityWithin`, both taken within {lean}`s`.
+-/
 structure IsGeodesicCurveOn : Prop where
-  /-- The parameter set has unique derivatives.  Without this the derivatives within `s` are not
-  determined by the curve, and the geodesic equation below does not say what it should. -/
+  /-- The parameter set has unique derivatives. Without this the derivatives within {lean}`s` are
+  not determined by the curve, and the geodesic equation below does not say what it should. -/
   uniqueDiffOn : UniqueDiffOn ℝ s
-  /-- A geodesic is `C²` on its parameter set, so the two derivatives in its chart equation are
+  /-- A geodesic is $`C^2` on its parameter set, so the two derivatives in its chart equation are
   genuine within-derivatives. -/
   contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s
-  /-- **The geodesic equation**: the covariant acceleration vanishes at every parameter of `s`. -/
+  /-- *The geodesic equation*: the covariant acceleration vanishes at every parameter of {lean}`s`.
+-/
   accelerationWithin_eq_zero : ∀ r ∈ s, accelerationWithin (leviCivitaConnection I M) γ s r = 0
 
 variable (I γ) in
-/-- **A geodesic**, defined at every real parameter.  This is the `s = Set.univ` case of
-`TauCeti.Manifold.IsGeodesicCurveOn`. -/
+/-- *A geodesic*, defined at every real parameter.  This is the {forward_lean}`s = Set.univ` case of
+{name}`TauCeti.Manifold.IsGeodesicCurveOn`. -/
 def IsGeodesicCurve : Prop := IsGeodesicCurveOn I γ univ
 
 /-- Asserting the geodesic equation on the whole parameter space gives the all-time predicate. -/
 theorem isGeodesicCurveOn_univ : IsGeodesicCurveOn I γ univ ↔ IsGeodesicCurve I γ := Iff.rfl
 
-/-- **Riemannian geodesics are the geodesics of the Levi-Civita connection**: a curve is a
+/-- *Riemannian geodesics are the geodesics of the Levi-Civita connection*: a curve is a
 geodesic of the Riemannian manifold on a parameter set exactly when it is a geodesic there, in the
-sense of `CovariantDerivative.IsGeodesicOn`, of the Levi-Civita connection of the Riemannian
+sense of {name}`CovariantDerivative.IsGeodesicOn`, of the Levi-Civita connection of the Riemannian
 bundle instance. -/
 theorem isGeodesicCurveOn_iff_isGeodesicOn :
     IsGeodesicCurveOn I γ s ↔ (leviCivitaConnection I M).IsGeodesicOn γ s :=
@@ -150,16 +158,16 @@ theorem IsGeodesicCurveOn.continuousOn (h : IsGeodesicCurveOn I γ s) : Continuo
   h.contMDiffOn.continuousOn
 
 variable (I γ s) in
-/-- **A geodesic with prescribed initial data**: a geodesic on a parameter set containing `0`
-which starts at `p` with velocity `v`.  The two pieces of initial data are packaged as a single
-equality of points of the tangent bundle, which avoids transporting `v` along `γ 0 = p` and is
-the form in which the geodesic flow on `TM` will consume them. -/
+/-- *A geodesic with prescribed initial data*: a geodesic on a parameter set containing $`0` which
+starts at {lean}`p` with velocity {lean}`v`. The two pieces of initial data are packaged as a single
+equality of points of the tangent bundle, which avoids transporting {lean}`v` along {lean}`γ 0 = p`
+and is the form in which the geodesic flow on `TM` will consume them. -/
 structure IsGeodesicCurveOnFrom (p : M) (v : TangentSpace I p) : Prop where
-  /-- The curve is a geodesic on `s`. -/
+  /-- The curve is a geodesic on {lean}`s`. -/
   isGeodesicCurveOn : IsGeodesicCurveOn I γ s
   /-- The initial parameter belongs to the parameter set. -/
   zero_mem : (0 : ℝ) ∈ s
-  /-- The curve leaves `p` with velocity `v`. -/
+  /-- The curve leaves {lean}`p` with velocity {lean}`v`. -/
   initial_eq :
     TotalSpace.mk' E (γ 0) (curveVelocityWithin I γ s 0) = TotalSpace.mk' E p v
 
@@ -170,18 +178,19 @@ theorem IsGeodesicCurveOnFrom.base_eq (h : IsGeodesicCurveOnFrom I γ s p v) : �
   congrArg TotalSpace.proj h.initial_eq
 
 /-- A geodesic with initial data leaves with the prescribed velocity.  The equality is
-heterogeneous because the two sides live in the tangent spaces at `γ 0` and at `p`. -/
+heterogeneous because the two sides live in the tangent spaces at {lean}`γ 0` and at {lean}`p`. -/
 theorem IsGeodesicCurveOnFrom.velocity_heq (h : IsGeodesicCurveOnFrom I γ s p v) :
     HEq (curveVelocityWithin I γ s 0) v :=
   (TotalSpace.ext_iff.mp h.initial_eq).2
 
 /-- A geodesic with initial data leaves with the prescribed velocity, transported to
-`TangentSpace I p` along `TauCeti.Manifold.IsGeodesicCurveOnFrom.base_eq`. -/
+{lean}`TangentSpace I p` along {name}`TauCeti.Manifold.IsGeodesicCurveOnFrom.base_eq`. -/
 theorem IsGeodesicCurveOnFrom.velocity_eq (h : IsGeodesicCurveOnFrom I γ s p v) :
     cast (congrArg (TangentSpace I) h.base_eq) (curveVelocityWithin I γ s 0) = v :=
   eq_of_heq ((cast_heq _ _).trans h.velocity_heq)
 
-/-- A geodesic with initial data `(p, v)` has velocity `v` at `0` within its parameter set. -/
+/-- A geodesic with initial data $`(p, v)` has velocity {lean}`v` at $`0` within its parameter set.
+-/
 theorem IsGeodesicCurveOnFrom.hasMFDerivWithinAt_zero (h : IsGeodesicCurveOnFrom I γ s p v) :
     HasMFDerivWithinAt 𝓘(ℝ, ℝ) I γ s 0 ((1 : ℝ →L[ℝ] ℝ).smulRight v) := by
   have hp := h.base_eq
@@ -192,14 +201,14 @@ theorem IsGeodesicCurveOnFrom.hasMFDerivWithinAt_zero (h : IsGeodesicCurveOnFrom
     simpa using h.velocity_eq
   rwa [hv] at hvel
 
-/-- A geodesic with initial data `(p, v)` on a neighbourhood of `0` has `v` as its unrestricted
-velocity at `0`. -/
+/-- A geodesic with initial data $`(p, v)` on a neighbourhood of $`0` has {lean}`v` as its
+unrestricted velocity at $`0`. -/
 theorem IsGeodesicCurveOnFrom.hasMFDerivAt_zero (h : IsGeodesicCurveOnFrom I γ s p v)
     (hs : s ∈ 𝓝 (0 : ℝ)) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight v) :=
   h.hasMFDerivWithinAt_zero.hasMFDerivAt hs
 
-/-- A geodesic on a parameter set containing `0` is a geodesic with the initial data it has
+/-- A geodesic on a parameter set containing $`0` is a geodesic with the initial data it has
 there. -/
 theorem IsGeodesicCurveOn.isGeodesicCurveOnFrom (h : IsGeodesicCurveOn I γ s) (h0 : (0 : ℝ) ∈ s) :
     IsGeodesicCurveOnFrom I γ s (γ 0) (curveVelocityWithin I γ s 0) :=
@@ -207,9 +216,9 @@ theorem IsGeodesicCurveOn.isGeodesicCurveOnFrom (h : IsGeodesicCurveOn I γ s) (
 
 /-! ### The geodesic equation in a chart -/
 
-/-- **The geodesic equation in a chart.**  A `C²` curve is a geodesic on a parameter set with
-unique derivatives exactly when, at every parameter of that set, the curve read in the extended
-chart centred at the *current* point solves `u'' + Γ (u', u') = 0`, with `Γ` the model-space
+/-- *The geodesic equation in a chart.* A $`C^2` curve is a geodesic on a parameter set with unique
+derivatives exactly when, at every parameter of that set, the curve read in the extended chart
+centred at the _current_ point solves $`u'' + \Gamma (u', u') = 0`, with $`\Gamma` the model-space
 Christoffel map of the Levi-Civita connection in the tangent-bundle trivialization there. -/
 theorem isGeodesicCurveOn_iff_chart (hs : UniqueDiffOn ℝ s) :
     IsGeodesicCurveOn I γ s ↔ ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s ∧ ∀ r ∈ s,
@@ -269,7 +278,7 @@ theorem IsGeodesicCurveOn.eq_curveVelocityWithin_of_alongCurveWithin_eq_zero
 
 /-! ### Constant curves -/
 
-/-- **A constant curve is a geodesic.**  Its covariant acceleration vanishes. -/
+/-- *A constant curve is a geodesic.*  Its covariant acceleration vanishes. -/
 theorem isGeodesicCurveOn_const (hs : UniqueDiffOn ℝ s) (x : M) :
     IsGeodesicCurveOn I (fun _ : ℝ ↦ x) s :=
   isGeodesicCurveOn_iff_isGeodesicOn.2 (isGeodesicOn_const _ hs x)

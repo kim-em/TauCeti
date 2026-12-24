@@ -11,41 +11,44 @@ import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Slice
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections through regular points
 
-Let `f : M → N` be a `C^n` map, `1 ≤ n`, from a boundaryless manifold to a manifold modelled on a
-finite-dimensional real space, and let `x` be a regular point of `f`. Then `f` has a `C^n` local
-section through `x`: a map `s`, `C^n` on an open neighbourhood `t` of `f x`, with `s (f x) = x` and
-`f (s y) = y` for `y ∈ t` (`TauCeti.IsRegularPoint.exists_contMDiffOn_section`). Conversely, for
-general manifolds over any nontrivially normed field, any point in the image of a `C^n` local
-section (`n ≠ 0`) where `f` is `C^n` is a regular point
-(`TauCeti.isRegularPoint_of_contMDiffOn_section`).
+Let $`f : M \to N` be a $`C^n` map, $`1 \le n`, from a boundaryless manifold to a manifold modelled
+on a finite-dimensional real space, and let $`x` be a regular point of $`f`. Then $`f` has a $`C^n`
+local section through $`x`: a map $`s`, $`C^n` on an open neighbourhood $`t` of $`f(x)`, with
+$`s(f(x)) = x` and $`f(s(y)) = y` for $`y \in t`
+({forward}`TauCeti.IsRegularPoint.exists_contMDiffOn_section`). Conversely, for general manifolds
+over any nontrivially normed field, any point in the image of a $`C^n` local section ($`n \ne 0`)
+where $`f` is $`C^n` is a regular point ({forward}`TauCeti.isRegularPoint_of_contMDiffOn_section`).
 
-For a map `f : M → V` into a finite-dimensional real space, `C^n` near `x`, and a linear map
-`L : V × K → T_x M` with `df_x (L (a, b)) = a`, the sections can moreover be chosen as a family
-`s (a, b)` with `f (s (a, b)) = a`, parametrised by the extra slice coordinates `b ∈ K`, whose
-differential at `(f x, 0)` is `L` up to a linear isomorphism of `V × K`
-(`TauCeti.exists_contMDiffOn_section_prod_mfderiv_eq_comp`).
+For a map $`f : M \to V` into a finite-dimensional real space, $`C^n` near $`x`, and a linear map
+$`L : V \times K \to T_x M` with $`df_x (L (a, b)) = a`, the sections can moreover be chosen as a
+family $`s(a, b)` with $`f(s(a, b)) = a`, parametrised by the extra slice coordinates $`b \in K`,
+whose differential at $`(f(x), 0)` is $`L` up to a linear isomorphism of $`V \times K`
+({forward}`TauCeti.exists_contMDiffOn_section_prod_mfderiv_eq_comp`).
 
-Such sections show that near a regular point the level sets of `f` are transverse to a smooth
-family of points meeting each level once. For instance, a group action preserving `f` whose orbits
+Such sections show that near a regular point the level sets of $`f` are transverse to a smooth
+family of points meeting each level once. For instance, a group action preserving $`f` whose orbits
 fill out the tangent spaces of the levels sweeps out a neighbourhood from the section.
 
 ## Main results
 
-* `TauCeti.IsRegularPoint.exists_contMDiffOn_section`: a `C^n` map has a `C^n` local section
-  through each of its regular points.
-* `TauCeti.exists_contMDiffOn_section_prod_mfderiv_eq_comp`: a family of `C^n` local sections of a
-  map into a vector space along a chart slice, whose differential at `(f x, 0)` is a prescribed
-  `L` up to a linear isomorphism of `V × K`.
-* `TauCeti.isRegularPoint_of_contMDiffOn_section`: a `C^n` map admitting a `C^n` local section
-  (`n ≠ 0`) is regular at points of the section.
+* {forward}`TauCeti.IsRegularPoint.exists_contMDiffOn_section`: a $`C^n` map has a $`C^n` local
+  section through each of its regular points.
+* {forward}`TauCeti.exists_contMDiffOn_section_prod_mfderiv_eq_comp`: a family of $`C^n` local
+  sections of a map into a vector space along a chart slice, whose differential at $`(f(x), 0)` is a
+  prescribed $`L` up to a linear isomorphism of $`V \times K`.
+* {forward}`TauCeti.isRegularPoint_of_contMDiffOn_section`: a $`C^n` map admitting a $`C^n` local
+  section ($`n \ne 0`) is regular at points of the section.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 4.26 (local section theorem).
 -/
 
@@ -64,10 +67,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : WithTop ℕ∞} [IsManifold I n M] {u : Set M} {x : M}
 
-/-- **Sections of a smooth map along a chart slice.** Let `f : M → V` be `C^n`, `1 ≤ n`, on an
-open neighbourhood `u` of `x`, and `L : V × K → T_x M` linear with `df_x (L (a, b)) = a`. Then
-over an open neighbourhood of `(f x, 0)` there is a `C^n` map `s` through `s (f x, 0) = x` with
-`f (s (a, b)) = a`, whose differential at `(f x, 0)` is `L` precomposed with a linear isomorphism.
+/-- *Sections of a smooth map along a chart slice.* Let $`f : M \to V` be $`C^n`, $`1 \le n`, on an
+open neighbourhood {lean}`u` of {lean}`x`, and $`L : V \times K \to T_x M` linear with
+$`df_x (L (a, b)) = a`. Then over an open neighbourhood of {lean}`(f x, 0)` there is a $`C^n` map
+$`s` through $`s(f(x), 0) = x` with $`f(s(a, b)) = a`, whose differential at {lean}`(f x, 0)` is
+{lean}`L` precomposed with a linear isomorphism.
 -/
 theorem exists_contMDiffOn_section_prod_mfderiv_eq_comp
     {V K : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -151,10 +155,11 @@ private theorem IsRegularPoint.exists_contMDiffOn_section_normedSpace
   exact ⟨(fun w : V ↦ (w, (0 : ℝ))) ⁻¹' W, hW.preimage hι.continuous, hxW,
     fun w ↦ s (w, 0), hsx, hs.comp hι.contMDiffOn fun _ hw ↦ hw, fun y hy ↦ hfs _ hy⟩
 
-/-- **Local sections through regular points.** Let `f` be a map from a boundaryless manifold to a
-manifold modelled on a finite-dimensional real space which is `C^n`, `1 ≤ n`, on an open set `u`,
-and let `x ∈ u` be a regular point of `f`. Then there are an open neighbourhood `t` of `f x` and a
-map `s`, `C^n` on `t`, such that `s (f x) = x` and `f (s y) = y` for every `y ∈ t`. -/
+/-- *Local sections through regular points.* Let {lean}`f` be a map from a boundaryless manifold to
+a manifold modelled on a finite-dimensional real space which is $`C^n`, $`1 \le n`, on an open set
+{lean}`u`, and let $`x \in u` be a regular point of {lean}`f`. Then there are an open neighbourhood
+$`t` of {lean}`f x` and a map $`s`, $`C^n` on $`t`, such that $`s(f(x)) = x` and $`f(s(y)) = y` for
+every $`y \in t`. -/
 theorem IsRegularPoint.exists_contMDiffOn_section [IsManifold J n N] {f : M → N}
     (hreg : IsRegularPoint I J f x) (hf : ContMDiffOn I J n f u) (hu : IsOpen u) (hx : x ∈ u)
     (hn : 1 ≤ n) :
@@ -192,8 +197,9 @@ theorem IsRegularPoint.exists_contMDiffOn_section [IsManifold J n N] {f : M → 
   · rw [Function.comp_apply]
     exact φ.injOn (mem_preimage.1 hy.2.2.2) hy.1 (hgs₀ (φ y) hy.2.1)
 
-/-- If `s : B → P` is a `C^n` local section (`n ≠ 0`) of `p : P → B` on an open neighbourhood `U`
-of `b` and `p` is `C^n` at `s b`, then `s b` is a regular point of `p`. -/
+/-- If $`s : B \to P` is a $`C^n` local section ($`n \ne 0`) of $`p : P \to B` on an open
+neighbourhood {lean}`U` of {lean}`b` and {lean}`p` is $`C^n` at $`s(b)`, then $`s(b)` is a regular
+point of {lean}`p`. -/
 theorem isRegularPoint_of_contMDiffOn_section {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace 𝕜 EP]
     {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners 𝕜 EP HP}

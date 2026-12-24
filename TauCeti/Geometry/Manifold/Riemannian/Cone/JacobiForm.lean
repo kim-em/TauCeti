@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Cone.Volume
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Polar decomposition of the cone Jacobi quadratic form
 

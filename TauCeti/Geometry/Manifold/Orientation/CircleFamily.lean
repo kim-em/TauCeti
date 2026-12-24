@@ -9,61 +9,70 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.CircleFamily
 public import TauCeti.Geometry.Manifold.Orientation.AddCircle
 public import TauCeti.Geometry.Manifold.Orientation.OpenSubset
 public import TauCeti.Geometry.Manifold.Orientation.TopForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation of the family of positive-period circles
 
-The total family `C = {(p, x) : p > 0, x ∈ AddCircle p}` (`TauCeti.CircleFamily`) carries the
-nowhere-vanishing total form `dp ∧ η` (`TauCeti.CircleFamily.totalForm`), the wedge of the
-differential of the period with the time form `η` of the family. Its orientation
-`TauCeti.CircleFamily.orientation` is the one on which `dp ∧ η` is positive.
+The total family $`C = \{(p, x) : p > 0, x \in \operatorname{AddCircle}(p)\}`
+({name}`TauCeti.CircleFamily`) carries the nowhere-vanishing total form $`dp \land \eta`
+({name}`TauCeti.CircleFamily.totalForm`), the wedge of the differential of the period with the time
+form $`\eta` of the family. Its orientation {forward}`TauCeti.CircleFamily.orientation` is the one
+on which $`dp \land \eta` is positive.
 
 This orientation is compatible with the positive orientations of the individual circles
-(`AddCircle.orientation`), on which the time form `dt_p` is positive, and with the real cover.
+({name}`AddCircle.orientation`), on which the time form $`dt_p` is positive, and with the real
+cover.
 
-* **Base followed by fiber.** At a point of the circle of period `p`, a tangent basis whose second
-  vector is tangent to that circle, the image of `w ∈ T AddCircle p`, is positive exactly when
-  `dp(b₀) * dt_p(w) > 0`. So a basis made of a vector increasing the period followed by a positive
-  tangent vector of the circle is positive.
-* **The real cover.** The covering map `Q(p, t) = (p, [t]_p)` from `ℝ_{>0} × ℝ` sends a basis
-  `(v, w)` to a positive basis exactly when `v.1 * w.2 - w.1 * v.2 > 0`, that is, exactly when
-  `(v, w)` is positive for the coordinate orientation `dp ∧ dt` of `ℝ_{>0} × ℝ`. So `Q` preserves
-  orientation from the product of the standard orientations of `ℝ_{>0}`
-  (`TauCeti.CircleFamily.periodOrientation`) and of `ℝ`.
-* **The normalization.** Read through the normalization `N(p, x) = (p, D_(p,1) x)` onto
-  `ℝ_{>0} × AddCircle 1`, the total form at a point of period `p` is `p` times the coordinate area
-  form (`TauCeti.CircleFamily.eval₂_totalForm_eq_mul`). Since `p > 0`, `N` preserves orientation,
-  to the product of the standard orientation of `ℝ_{>0}` and the positive orientation of
-  `AddCircle 1`.
-* **The oriented atlas.** The charts of the family are those of `ℝ_{>0} × AddCircle 1` after `N`,
-  so its coordinate changes preserve orientation, and the chart at each point carries the
-  orientation of the family there to the orientation of `ℝ × ℝ` of the standard frame. Hence the
-  orientation of the family is the orientation of its oriented atlas.
+* *Base followed by fiber.* At a point of the circle of period $`p`, a tangent basis whose second
+  vector is tangent to that circle, the image of $`w \in T\,\operatorname{AddCircle}(p)`, is
+  positive exactly when $`dp(b_0) \cdot dt_p(w) > 0`. So a basis made of a vector increasing the
+  period followed by a positive tangent vector of the circle is positive.
+* *The real cover.* The covering map $`Q(p, t) = (p, [t]_p)` from
+  $`\mathbb{R}_{>0} \times \mathbb{R}` sends a basis $`(v, w)` to a positive basis exactly when
+  $`v_1 \cdot w_2 - w_1 \cdot v_2 > 0`, that is, exactly when $`(v, w)` is positive for the
+  coordinate orientation $`dp \land dt` of $`\mathbb{R}_{>0} \times \mathbb{R}`. So $`Q` preserves
+  orientation from the product of the standard orientations of $`\mathbb{R}_{>0}`
+  ({forward}`TauCeti.CircleFamily.periodOrientation`) and of $`\mathbb{R}`.
+* *The normalization.* Read through the normalization $`N(p, x) = (p, D_{p,1} x)` onto
+  $`\mathbb{R}_{>0} \times \operatorname{AddCircle}(1)`, the total form at a point of period $`p` is
+  $`p` times the coordinate area form ({name}`TauCeti.CircleFamily.eval₂_totalForm_eq_mul`). Since
+  $`p > 0`, $`N` preserves orientation, to the product of the standard orientation of
+  $`\mathbb{R}_{>0}` and the positive orientation of {lean}`AddCircle (1 : ℝ)`.
+* *The oriented atlas.* The charts of the family are those of
+  $`\mathbb{R}_{>0} \times \operatorname{AddCircle}(1)` after $`N`, so its coordinate changes
+  preserve orientation, and the chart at each point carries the orientation of the family there to
+  the orientation of $`\mathbb{R} \times \mathbb{R}` of the standard frame. Hence the orientation of
+  the family is the orientation of its oriented atlas.
 
 The restrictions of these laws to open subsets of the family are in
-`TauCeti.Geometry.Manifold.Orientation.CircleFamily.Opens`.
+{module -checked}`TauCeti.Geometry.Manifold.Orientation.CircleFamily.Opens`.
 
 ## Main declarations
 
-* `TauCeti.CircleFamily.orientation`: the orientation of the family on which `dp ∧ η` is positive.
-* `TauCeti.CircleFamily.orientation_eq_orientationAt_orientation_iff`: a tangent basis is positive
-  exactly when the total form is positive on it.
-* `TauCeti.CircleFamily.orientation_eq_orientationAt_orientation_iff_of_mfderiv_mk`: the base
-  direction followed by a fiber direction.
-* `TauCeti.CircleFamily.orientation_eq_orientationAt_orientation_iff_of_mfderiv_representative`:
+* {forward}`TauCeti.CircleFamily.orientation`: the orientation of the family on which
+  $`dp \land \eta` is positive.
+* {forward}`TauCeti.CircleFamily.orientation_eq_orientationAt_orientation_iff`: a tangent basis is
+  positive exactly when the total form is positive on it.
+* {forward}`TauCeti.CircleFamily.orientation_eq_orientationAt_orientation_iff_of_mfderiv_mk`: the
+  base direction followed by a fiber direction.
+* {forward}`TauCeti.CircleFamily.orientation_eq_orientationAt_orientation_iff_of_mfderiv_representative`:
   the images of tangent bases of the real cover.
-* `TauCeti.CircleFamily.periodOrientation`: the standard orientation of the half-line of periods.
-* `TauCeti.CircleFamily.isOrientationPreservingAt_normalization`,
-  `TauCeti.CircleFamily.isOrientationPreservingAt_representative`: the normalization and the real
-  cover preserve orientation.
-* `TauCeti.CircleFamily.instHasGroupoidOrientationPreservingGroupoid`,
-  `TauCeti.CircleFamily.isOrientationPreservingAt_chartAt`,
-  `TauCeti.CircleFamily.orientation_eq_isOrientedAtlas_orientation`: the oriented atlas of the
-  family and its orientation.
+* {forward}`TauCeti.CircleFamily.periodOrientation`: the standard orientation of the half-line of
+  periods.
+* {forward}`TauCeti.CircleFamily.isOrientationPreservingAt_normalization`,
+  {forward}`TauCeti.CircleFamily.isOrientationPreservingAt_representative`: the normalization and
+  the real cover preserve orientation.
+* {forward}`TauCeti.CircleFamily.instHasGroupoidOrientationPreservingGroupoid`,
+  {forward}`TauCeti.CircleFamily.isOrientationPreservingAt_chartAt`,
+  {forward}`TauCeti.CircleFamily.orientation_eq_isOrientedAtlas_orientation`: the oriented atlas of
+  the family and its orientation.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15 (orientations from nonvanishing top forms).
 -/
 
@@ -77,14 +86,14 @@ namespace TauCeti
 
 namespace CircleFamily
 
-/-- The **positive orientation** of the family of positive-period circles: the orientation on which
-the nowhere-vanishing total form `dp ∧ η` is positive. -/
+/-- The *positive orientation* of the family of positive-period circles: the orientation on which
+the nowhere-vanishing total form $`dp \land \eta` is positive. -/
 protected def orientation : Manifold.Orientation (𝓘(ℝ).prod 𝓘(ℝ)) CircleFamily (Fin 2) :=
   Manifold.Orientation.ofTopForm (by simp) totalForm.val (totalForm.isSmoothForm.of_le zero_le)
     totalForm_apply_ne_zero
 
-/-- A tangent basis of the family is positive for `TauCeti.CircleFamily.orientation` exactly when
-the total form `dp ∧ η` is positive on it. -/
+/-- A tangent basis of the family is positive for {name}`TauCeti.CircleFamily.orientation` exactly
+when the total form $`dp \land \eta` is positive on it. -/
 theorem orientation_eq_orientationAt_orientation_iff {z : CircleFamily}
     (b : Module.Basis (Fin 2) ℝ (TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) z)) :
     b.orientation = CircleFamily.orientation.orientationAt z ↔ 0 < totalForm.val z b :=
@@ -100,9 +109,9 @@ private theorem orientation_eq_orientationAt_orientation_iff_eval₂ {z : Circle
     (FinVec.etaExpand_eq _).symm
   rw [orientation_eq_orientationAt_orientation_iff, SmoothBundleForm.eval₂_apply, ← hb]
 
-/-- **Base followed by fiber.** At a point `x` of the circle of period `p`, a tangent basis whose
-second vector is the image of a tangent vector `w` of `AddCircle p` is positive exactly when
-`dp(b₀) * dt_p(w) > 0`. -/
+/-- *Base followed by fiber.* At a point {lean}`x` of the circle of period {lean}`p`, a tangent
+basis whose second vector is the image of a tangent vector {lean}`w` of {lean}`AddCircle (p : ℝ)` is
+positive exactly when $`dp(b_0) \cdot dt_p(w) > 0`. -/
 theorem orientation_eq_orientationAt_orientation_iff_of_mfderiv_mk {p : PositivePeriod}
     {x : AddCircle (p : ℝ)} (b : Module.Basis (Fin 2) ℝ (TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) (mk p x)))
     {w : TangentSpace 𝓘(ℝ) x} (hb : b 1 = mfderiv 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ)) (mk p) x w) :
@@ -112,9 +121,10 @@ theorem orientation_eq_orientationAt_orientation_iff_of_mfderiv_mk {p : Positive
         (AddCircle.timeForm (p : ℝ)).val x ![w] := by
   rw [orientation_eq_orientationAt_orientation_iff_eval₂, hb, eval₂_totalForm_mfderiv_mk]
 
-/-- **The real cover.** The covering map `Q(p, t) = (p, [t]_p)` sends a tangent basis `(v, w)` of
-`ℝ_{>0} × ℝ` to a positive basis exactly when `v.1 * w.2 - w.1 * v.2 > 0`, that is, exactly when
-`(v, w)` is positive for the coordinate area form `dp ∧ dt`. -/
+/-- *The real cover.* The covering map $`Q(p, t) = (p, [t]_p)` sends a tangent basis $`(v, w)` of
+$`\mathbb{R}_{>0} \times \mathbb{R}` to a positive basis exactly when
+{lean}`v.1 * w.2 - w.1 * v.2 > 0`, that is, exactly when $`(v, w)` is positive for the coordinate
+area form $`dp \land dt`. -/
 theorem orientation_eq_orientationAt_orientation_iff_of_mfderiv_representative
     {y : PositivePeriod × ℝ}
     (b : Module.Basis (Fin 2) ℝ (TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) (representative y)))
@@ -128,22 +138,23 @@ theorem orientation_eq_orientationAt_orientation_iff_of_mfderiv_representative
 
 /-! ### The normalized coordinates and the real cover -/
 
-/-- The **standard orientation of the half-line of periods** `ℝ_{>0}`: the restriction of the
-orientation of `ℝ` in which `1` is positive. -/
+/-- The *standard orientation of the half-line of periods* $`\mathbb{R}_{>0}`: the restriction of
+the orientation of $`\mathbb{R}` in which $`1` is positive. -/
 def periodOrientation : Manifold.Orientation 𝓘(ℝ) PositivePeriod (Fin 1) :=
   Manifold.Orientation.real.restrict _
 
-/-- At every period, whose tangent line is read as `ℝ`, the standard orientation of `ℝ_{>0}` is the
-orientation of `ℝ` in which `1` is positive. -/
+/-- At every period, whose tangent line is read as $`\mathbb{R}`, the standard orientation of
+$`\mathbb{R}_{>0}` is the orientation of $`\mathbb{R}` in which $`1` is positive. -/
 @[simp]
 theorem orientationAt_periodOrientation (p : PositivePeriod) :
     periodOrientation.orientationAt p = (Module.Basis.singleton (Fin 1) ℝ).orientation := by
   rw [periodOrientation, Manifold.Orientation.orientationAt_restrict,
     Manifold.Orientation.orientationAt_real]
 
-/-- At every point of `ℝ_{>0} × AddCircle 1`, whose tangent spaces are read as `ℝ × ℝ`, the product
-of the standard orientation of `ℝ_{>0}` and the positive orientation of the unit-period circle is
-the orientation of the standard frame `((1, 0), (0, 1))`. -/
+/-- At every point of $`\mathbb{R}_{>0} \times \operatorname{AddCircle}(1)`, whose tangent spaces
+are read as $`\mathbb{R} \times \mathbb{R}`, the product of the standard orientation of
+$`\mathbb{R}_{>0}` and the positive orientation of the unit-period circle is the orientation of the
+standard frame $`((1, 0), (0, 1))`. -/
 theorem orientationAt_periodOrientation_prod_orientation (z : PositivePeriod × AddCircle (1 : ℝ)) :
     (periodOrientation.prod (AddCircle.orientation 1)).orientationAt z =
       (Module.Basis.finTwoProd ℝ).orientation := by
@@ -151,8 +162,9 @@ theorem orientationAt_periodOrientation_prod_orientation (z : PositivePeriod × 
     AddCircle.orientationAt_orientation]
   exact _root_.Orientation.prod_singleton_orientation
 
-/-- At every point of the real cover `ℝ_{>0} × ℝ`, the product of the standard orientations of the
-two factors is the orientation of the standard frame `((1, 0), (0, 1))`. -/
+/-- At every point of the real cover $`\mathbb{R}_{>0} \times \mathbb{R}`, the product of the
+standard orientations of the two factors is the orientation of the standard frame
+$`((1, 0), (0, 1))`. -/
 theorem orientationAt_periodOrientation_prod_real (y : PositivePeriod × ℝ) :
     (periodOrientation.prod Manifold.Orientation.real).orientationAt y =
       (Module.Basis.finTwoProd ℝ).orientation := by
@@ -160,9 +172,9 @@ theorem orientationAt_periodOrientation_prod_real (y : PositivePeriod × ℝ) :
     Manifold.Orientation.orientationAt_real]
   exact _root_.Orientation.prod_singleton_orientation
 
-/-- **The normalization preserves orientation.** The normalization
-`N(p, x) = (p, D_(p,1) x)` preserves orientation, from the orientation of the family to the
-product of the standard orientation of `ℝ_{>0}` and the positive orientation of `AddCircle 1`. -/
+/-- *The normalization preserves orientation.* The normalization $`N(p, x) = (p, D_{p,1} x)`
+preserves orientation, from the orientation of the family to the product of the standard orientation
+of $`\mathbb{R}_{>0}` and the positive orientation of {lean}`AddCircle (1 : ℝ)`. -/
 theorem isOrientationPreservingAt_normalization (n : ℕ∞ω) (z : CircleFamily) :
     Manifold.Orientation.IsOrientationPreservingAt CircleFamily.orientation
       (periodOrientation.prod (AddCircle.orientation 1)) (normalization n) z := by
@@ -185,9 +197,9 @@ theorem isOrientationPreservingAt_normalization (n : ℕ∞ω) (z : CircleFamily
   have hp : (0 : ℝ) < z.period := z.period.property
   simpa using hp
 
-/-- **The real cover preserves orientation.** The covering map `Q(p, t) = (p, [t]_p)` preserves
-orientation, from the product of the standard orientations of `ℝ_{>0}` and `ℝ` to the orientation
-of the family. -/
+/-- *The real cover preserves orientation.* The covering map $`Q(p, t) = (p, [t]_p)` preserves
+orientation, from the product of the standard orientations of $`\mathbb{R}_{>0}` and $`\mathbb{R}`
+to the orientation of the family. -/
 theorem isOrientationPreservingAt_representative (y : PositivePeriod × ℝ) :
     Manifold.Orientation.IsOrientationPreservingAt
       (periodOrientation.prod Manifold.Orientation.real) CircleFamily.orientation representative
@@ -214,14 +226,15 @@ theorem isOrientationPreservingAt_representative (y : PositivePeriod × ℝ) :
 /-! ### The oriented atlas -/
 
 /-- The coordinate changes of the family preserve orientation: its charts are the products of the
-charts of `ℝ_{>0}` and of `AddCircle 1`, precomposed with the normalization, so its coordinate
-changes are those of `ℝ_{>0} × AddCircle 1`. -/
+charts of $`\mathbb{R}_{>0}` and of {lean}`AddCircle (1 : ℝ)`, precomposed with the normalization,
+so its coordinate changes are those of $`\mathbb{R}_{>0} \times \operatorname{AddCircle}(1)`. -/
 instance instHasGroupoidOrientationPreservingGroupoid :
     HasGroupoid CircleFamily (orientationPreservingGroupoid (𝓘(ℝ).prod 𝓘(ℝ))) :=
   normalizationHomeomorph.pullback_hasGroupoid _
 
-/-- The preferred chart at `z` preserves orientation at `z`, from the orientation of the family to
-the orientation of `ℝ × ℝ` in which the standard frame `((1, 0), (0, 1))` is positive. -/
+/-- The preferred chart at {lean}`z` preserves orientation at {lean}`z`, from the orientation of the
+family to the orientation of $`\mathbb{R} \times \mathbb{R}` in which the standard frame
+$`((1, 0), (0, 1))` is positive. -/
 theorem isOrientationPreservingAt_chartAt (z : CircleFamily) :
     Manifold.Orientation.IsOrientationPreservingAt CircleFamily.orientation
       (Manifold.Orientation.model (I := 𝓘(ℝ).prod 𝓘(ℝ)) (Module.Basis.finTwoProd ℝ).orientation
@@ -244,9 +257,9 @@ theorem isOrientationPreservingAt_chartAt (z : CircleFamily) :
   rw [hchart]
   exact hw.comp (isOrientationPreservingAt_normalization ∞ z)
 
-/-- **The oriented atlas of the family.** The orientation of the family is the orientation of its
-oriented atlas, in which every chart carries the tangent orientation to the orientation of `ℝ × ℝ`
-of the standard frame `((1, 0), (0, 1))`. -/
+/-- *The oriented atlas of the family.* The orientation of the family is the orientation of its
+oriented atlas, in which every chart carries the tangent orientation to the orientation of
+$`\mathbb{R} \times \mathbb{R}` of the standard frame $`((1, 0), (0, 1))`. -/
 theorem orientation_eq_isOrientedAtlas_orientation {n : ℕ∞ω} [NeZero n] :
     CircleFamily.orientation =
       (isOrientedAtlas_atlas (𝓘(ℝ).prod 𝓘(ℝ)) n CircleFamily).orientation

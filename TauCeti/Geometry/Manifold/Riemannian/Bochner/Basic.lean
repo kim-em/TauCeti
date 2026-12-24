@@ -11,53 +11,64 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bochner formula for functions
 
-For a smooth function `f` on a Riemannian manifold with Levi-Civita connection `∇`, the
-**Bochner formula** is
+For a smooth function $`f` on a Riemannian manifold with Levi-Civita connection $`\nabla`, the
+*Bochner formula* is
 
-`½ Δ |grad f|² = |Hess f|² + ⟨grad f, grad Δ f⟩ + Ric(grad f, grad f)`,
+$`\frac{1}{2} \Delta |\operatorname{grad} f|^2 = |\operatorname{Hess} f|^2 + \langle \operatorname{grad} f, \operatorname{grad} \Delta f \rangle + \operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f)`,
 
-where `Δ = div ∘ grad` is `TauCeti.Manifold.laplaceBeltrami` and
-`|Hess f|² = ∑ᵢⱼ Hess f(eᵢ, eⱼ)²` in an orthonormal basis `eᵢ`. With the nonnegative Laplacian
-`Δ⁺ = -Δ` it reads `Δ⁺ |df|² + 2 |Hess f|² + 2 Ric(grad f, grad f) = 2 ⟨df, d Δ⁺ f⟩`. The
-statement is pointwise: it needs neither compactness nor completeness, and it holds in every
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami` and
+$`|\operatorname{Hess} f|^2 = \sum_{i,j} \operatorname{Hess} f(e_i, e_j)^2` in an orthonormal basis
+$`e_i`. With the nonnegative Laplacian $`\Delta^+ = -\Delta` it reads
+$`\Delta^+ |df|^2 + 2 |\operatorname{Hess} f|^2 + 2 \operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f) = 2 \langle df, d \Delta^+ f \rangle`.
+The statement is pointwise: it needs neither compactness nor completeness, and it holds in every
 dimension, including zero and one. Integrated over a closed manifold it is the source of the
 Lichnerowicz eigenvalue estimate and of Bochner's vanishing theorems.
 
-The formula combines three local identities for the gradient `G = grad f`, all stated with the
-second covariant derivative `∇²G(u, v) = ∇_u ∇_V G - ∇_{∇_u V} G`
-(`CovariantDerivative.secondCovariantDerivative`).
+The formula combines three local identities for the gradient $`G = \operatorname{grad}(f)`, all
+stated with the second covariant derivative
+$`\nabla^2 G(u, v) = \nabla_u \nabla_V G - \nabla_{\nabla_u V} G`
+({name}`CovariantDerivative.secondCovariantDerivative`).
 
-* For every smooth vector field `X`, metric compatibility gives
-  `Hess |X|²(u, v) = 2 ⟨∇²X(u, v), X⟩ + 2 ⟨∇_u X, ∇_v X⟩`; tracing gives the first term.
-* Since `Hess f(v, w) = ⟨∇_v G, w⟩` is symmetric, so is `w ↦ ⟨∇²G(u, v), w⟩` in `(v, w)`:
-  the third covariant derivative of `f` is symmetric in its last two slots.
-* The Ricci identity `∇²G(u, v) - ∇²G(v, u) = R(u, v) G` moves the traced direction past the
-  free one, and the trace of `∇_w Hess f` is `d(Δ f)(w)`
-  (`CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace`). Together they give the
-  contracted identity `∑ᵢ ⟨∇²G(eᵢ, eᵢ), w⟩ = d(Δ f)(w) + Ric(w, G)`, which says that the rough
-  Laplacian of `grad f` is `grad Δ f + Ric(grad f)`.
+* For every smooth vector field $`X`, metric compatibility gives
+  $`\operatorname{Hess} |X|^2(u, v) = 2 \langle \nabla^2 X(u, v), X \rangle + 2 \langle \nabla_u X, \nabla_v X \rangle`;
+  tracing gives the first term.
+* Since $`\operatorname{Hess} f(v, w) = \langle \nabla_v G, w \rangle` is symmetric, so is
+  $`w \mapsto \langle \nabla^2 G(u, v), w \rangle` in $`(v, w)`: the third covariant derivative of
+  $`f` is symmetric in its last two slots.
+* The Ricci identity $`\nabla^2 G(u, v) - \nabla^2 G(v, u) = R(u, v) G` moves the traced direction
+  past the free one, and the trace of $`\nabla_w \operatorname{Hess} f` is $`d(\Delta f)(w)`
+  ({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace`). Together they give the
+  contracted identity
+  $`\sum_i \langle \nabla^2 G(e_i, e_i), w \rangle = d(\Delta f)(w) + \operatorname{Ric}(w, G)`,
+  which says that the rough Laplacian of $`\operatorname{grad}(f)` is
+  $`\operatorname{grad} \Delta f + \operatorname{Ric}(\operatorname{grad} f)`.
 
 The first identity is the tangent-bundle case of
-`CovariantDerivative.IsMetricCompatible.hessian_norm_sq`, which holds for every smooth section of
-a Riemannian vector bundle with a metric connection. The second,
-`TauCeti.Manifold.inner_secondCovariantDerivative_mgradient_comm`, holds for every smooth function.
-Both live with the other Hessian identities.
+{name}`CovariantDerivative.IsMetricCompatible.hessian_norm_sq`, which holds for every smooth section
+of a Riemannian vector bundle with a metric connection. The second,
+{name}`TauCeti.Manifold.inner_secondCovariantDerivative_mgradient_comm`, holds for every smooth
+function. Both live with the other Hessian identities.
 
 ## Main results
 
-* `TauCeti.Manifold.sum_inner_secondCovariantDerivative_mgradient_self`: the contracted Ricci
-  identity `∑ᵢ ⟨∇²(grad f)(eᵢ, eᵢ), w⟩ = d(Δ f)(w) + Ric(w, grad f)`.
-* `TauCeti.Manifold.laplaceBeltrami_norm_sq_mgradient`: **the Bochner formula**.
+* {forward}`TauCeti.Manifold.sum_inner_secondCovariantDerivative_mgradient_self`: the contracted
+  Ricci identity
+  $`\sum_i \langle \nabla^2(\operatorname{grad} f)(e_i, e_i), w \rangle = d(\Delta f)(w) + \operatorname{Ric}(w, \operatorname{grad} f)`.
+* {forward}`TauCeti.Manifold.laplaceBeltrami_norm_sq_mgradient`: *the Bochner formula*.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
   technique).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (the Ricci identities).
 -/
 
@@ -81,16 +92,18 @@ section Gradient
 variable {f : M → ℝ}
 
 omit [T2Space M] in
-/-- The Hessian form of a smooth function pairs vector fields differentiable at `x` to a function
-differentiable at `x`. -/
+/-- The Hessian form of a smooth function pairs vector fields differentiable at {lean}`x` to a
+function differentiable at {lean}`x`. -/
 private theorem mdifferentiableAt_hessianForm_apply_of_contMDiff (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {x : M} {σ τ : Π y : M, TangentSpace I y} (hσ : MDiffAt (T% σ) x)
     (hτ : MDiffAt (T% τ) x) : MDiffAt (fun y ↦ I.hessianForm f y (σ y) (τ y)) x :=
   mdifferentiableAt_hessianForm_apply_of_contMDiffAt (m := ∞) (k := ∞) (by simp) (by simp)
     ((hf.of_le (by simp)).contMDiffAt) hσ hτ
 
-/-- Pairing the second covariant derivative of `grad f` with a vector is the covariant derivative
-of the Hessian: `⟪∇²(grad f)(u, v), w⟫ = (∇_u Hess f)(v, w)`. -/
+/-- Pairing the second covariant derivative of $`\operatorname{grad}(f)` with a vector is the
+covariant derivative of the Hessian:
+$`\langle\!\langle \nabla^2(\operatorname{grad} f)(u, v), w \rangle\!\rangle = (\nabla_u \operatorname{Hess} f)(v, w)`.
+-/
 private theorem inner_secondCovariantDerivative_mgradient_eq (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (x : M) (u v w : TangentSpace I x) :
     letI cov := CovariantDerivative.leviCivitaConnection I M
@@ -105,10 +118,13 @@ private theorem inner_secondCovariantDerivative_mgradient_eq (hf : ContMDiff I �
       (hV.mdifferentiable (by simp) x) hWd u]
   simp only [I.hessianForm_apply]
 
-/-- **The contracted Ricci identity for the gradient.** In every orthonormal basis `eᵢ` of the
-tangent space at `x`, `∑ᵢ ⟪∇²(grad f)(eᵢ, eᵢ), w⟫ = d(Δ f)(w) + Ric(w, grad f)`, where
-`Δ = div ∘ grad` is `TauCeti.Manifold.laplaceBeltrami`. Equivalently, the rough Laplacian of
-`grad f` is `grad Δ f + Ric(grad f)`. -/
+/-- *The contracted Ricci identity for the gradient.* In every orthonormal basis $`e_i` of the
+tangent space at {lean}`x`,
+$`\sum_i \langle\!\langle \nabla^2(\operatorname{grad} f)(e_i, e_i), w \rangle\!\rangle = d(\Delta f)(w) + \operatorname{Ric}(w, \operatorname{grad} f)`,
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami`. Equivalently, the rough Laplacian of
+$`\operatorname{grad}(f)` is
+$`\operatorname{grad} \Delta f + \operatorname{Ric}(\operatorname{grad} f)`. -/
 theorem sum_inner_secondCovariantDerivative_mgradient_self (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x))
     (w : TangentSpace I x) :
@@ -142,12 +158,14 @@ theorem sum_inner_secondCovariantDerivative_mgradient_self (hf : ContMDiff I �
   rw [Finset.sum_congr rfl fun i _ ↦ hswap i, Finset.sum_add_distrib, ← htr,
     cov.ricciTensor_eq_sum_inner x b]
 
-/-- **The Bochner formula.** For a smooth function `f` and every orthonormal basis `eᵢ` of the
-tangent space at `x`,
-`Δ |grad f|² = 2 ∑ᵢⱼ Hess f(eᵢ, eⱼ)² + 2 d(Δ f)(grad f) + 2 Ric(grad f, grad f)`,
-where `Δ = div ∘ grad` is `TauCeti.Manifold.laplaceBeltrami` and `Ric` is the Ricci tensor of the
-Levi-Civita connection. For the nonnegative Laplacian `Δ⁺ = -Δ` this is
-`Δ⁺ |df|² + 2 |Hess f|² + 2 Ric(grad f, grad f) = 2 ⟨df, d Δ⁺ f⟩`. -/
+/-- *The Bochner formula.* For a smooth function {lean}`f` and every orthonormal basis $`e_i` of the
+tangent space at {lean}`x`,
+$`\Delta |\operatorname{grad} f|^2 = 2 \sum_{i,j} \operatorname{Hess} f(e_i, e_j)^2 + 2\, d(\Delta f)(\operatorname{grad} f) + 2 \operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f)`,
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami` and $`\operatorname{Ric}` is the Ricci tensor of the
+Levi-Civita connection. For the nonnegative Laplacian $`\Delta^+ = -\Delta` this is
+$`\Delta^+ |df|^2 + 2 |\operatorname{Hess} f|^2 + 2 \operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f) = 2 \langle df, d \Delta^+ f \rangle`.
+-/
 theorem laplaceBeltrami_norm_sq_mgradient (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     laplaceBeltrami I (fun y ↦ ‖mgradient I f y‖ ^ 2) x =

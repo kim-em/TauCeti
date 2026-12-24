@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Cone.SecondFundamentalForm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # Pointwise second fundamental forms of cone parametrizations
 

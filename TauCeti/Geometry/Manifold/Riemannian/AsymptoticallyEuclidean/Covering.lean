@@ -12,49 +12,52 @@ import TauCeti.Analysis.Normed.Module.Ball.Exterior
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Topology.Covering.LiftOn
 import TauCeti.Topology.Covering.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting asymptotically Euclidean ends to Riemannian coverings
 
-Let `p : N → M` be a Riemannian covering map, that is a covering map which is a local Riemannian
-isometry, and let `φ` be an asymptotically Euclidean end of `M` of order `t`, parametrized by the
-exterior `U = {x : R < ‖x‖}` of a ball in `ℝⁿ`. For `n ≥ 3` the exterior `U` is simply connected,
-so `φ` lifts through `p`: for every base point `x₀ ∈ U` and every point `y` of `N` over `φ x₀`
-there is a lift `ψ` of `φ` on `U` with `ψ x₀ = y`. Each lift is an asymptotically Euclidean end of
-`N` of the same order, with the same pulled-back metric coefficients, hence the same coordinate
-ADM flux at every radius and the same mass. The lifts through distinct points of the fibre have
-disjoint images, and together they cover the preimage `p⁻¹(φ U)`. So over a covering with fibres
-of cardinality `d`, each end of `M` lifts to exactly `d` ends of `N`, each with the mass of the end
-below.
+Let $`p : N \to M` be a Riemannian covering map, that is a covering map which is a local Riemannian
+isometry, and let $`\varphi` be an asymptotically Euclidean end of $`M` of order $`t`, parametrized
+by the exterior $`U = \{x : R < \|x\|\}` of a ball in $`\mathbb{R}^n`. For $`n \ge 3` the exterior
+$`U` is simply connected, so $`\varphi` lifts through $`p`: for every base point $`x_0 \in U` and
+every point $`y` of $`N` over $`\varphi x_0` there is a lift $`\psi` of $`\varphi` on $`U` with
+$`\psi x_0 = y`. Each lift is an asymptotically Euclidean end of $`N` of the same order, with the
+same pulled-back metric coefficients, hence the same coordinate ADM flux at every radius and the
+same mass. The lifts through distinct points of the fibre have disjoint images, and together they
+cover the preimage $`p^{-1}(\varphi U)`. So over a covering with fibres of cardinality $`d`, each
+end of $`M` lifts to exactly $`d` ends of $`N`, each with the mass of the end below.
 
-Consequently a finite-ended asymptotically Euclidean structure on `M` lifts to one on any finite
-Riemannian covering `N`: the ends of `N` are indexed by pairs of an end of `M` and a point of the
+Consequently a finite-ended asymptotically Euclidean structure on $`M` lifts to one on any finite
+Riemannian covering $`N`: the ends of $`N` are indexed by pairs of an end of $`M` and a point of the
 fibre over its base point, and the complement of their images is the preimage of the compact
 complement downstairs, which is compact since a covering with finite fibres is proper. This is how
 the positive mass theorem passes to finite covers, for instance to the orientation double cover.
 
 ## Main results
 
-* `TauCeti.normalizedCoordinateFlux_pullbackMetricCoeff_eq_of_eqOn_comp` and
-  `TauCeti.tendsto_normalizedCoordinateFlux_pullbackMetricCoeff_iff_of_eqOn_comp`: a lift of an end
-  through a local Riemannian isometry has the coordinate flux, and so the mass, of the end below;
-  `TauCeti.normalizedCoordinateFlux_pullbackMetricCoeff_comp` is the invariance of the flux under
-  composition with a local Riemannian isometry.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.exists_lift`: for `n ≥ 3`, an end lifts through a
-  Riemannian covering map to an end of the same order, through any prescribed point over a base
-  point. The exterior is simply connected (`TauCeti.simplyConnectedSpace_compl_closedBall`), so
-  the topological lift comes from `IsCoveringMap.exists_continuousOn_lift`.
-* `TauCeti.IsFiniteEndedAsymptoticallyEuclidean.exists_lift`: a finite-ended asymptotically
+* {forward}`TauCeti.normalizedCoordinateFlux_pullbackMetricCoeff_eq_of_eqOn_comp` and
+  {forward}`TauCeti.tendsto_normalizedCoordinateFlux_pullbackMetricCoeff_iff_of_eqOn_comp`: a lift
+  of an end through a local Riemannian isometry has the coordinate flux, and so the mass, of the end
+  below; {forward}`TauCeti.normalizedCoordinateFlux_pullbackMetricCoeff_comp` is the invariance of
+  the flux under composition with a local Riemannian isometry.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.exists_lift`: for $`n \ge 3`, an end lifts through
+  a Riemannian covering map to an end of the same order, through any prescribed point over a base
+  point. The exterior is simply connected ({name}`TauCeti.simplyConnectedSpace_compl_closedBall`),
+  so the topological lift comes from {name}`IsCoveringMap.exists_continuousOn_lift`.
+* {forward}`TauCeti.IsFiniteEndedAsymptoticallyEuclidean.exists_lift`: a finite-ended asymptotically
   Euclidean structure lifts to a surjective Riemannian covering with finite fibres, with one end
   over each end and each point of the fibre over its base point. The lifts of one end are disjoint
-  and cover the preimage of its image by `IsCoveringMap.pairwise_disjoint_image_lift` and
-  `IsCoveringMap.preimage_image_eq_iUnion_image_lift`.
+  and cover the preimage of its image by {name}`IsCoveringMap.pairwise_disjoint_image_lift` and
+  {name}`IsCoveringMap.preimage_image_eq_iUnion_image_lift`.
 
 ## References
 
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Theorem 9.6 and
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Theorem 9.6 and
   the remark after Theorem 10.3.
-* A. Hatcher, *Algebraic Topology*, Propositions 1.33 and 1.34, for the lifting of maps out of
+* A. Hatcher, _Algebraic Topology_, Propositions 1.33 and 1.34, for the lifting of maps out of
   simply connected spaces and the uniqueness of lifts.
 -/
 
@@ -79,9 +82,9 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The flux of a lift -/
 
-/-- If `ψ`, differentiable on the exterior of the ball of radius `R`, lifts `φ` there through a
-local Riemannian isometry `p`, then `ψ` and `φ` have the same coordinate ADM flux at every radius
-`r > R`. -/
+/-- If {lean}`ψ`, differentiable on the exterior of the ball of radius {lean}`R`, lifts {lean}`φ`
+there through a local Riemannian isometry {lean}`p`, then {lean}`ψ` and {lean}`φ` have the same
+coordinate ADM flux at every radius $`r > R`. -/
 theorem normalizedCoordinateFlux_pullbackMetricCoeff_eq_of_eqOn_comp
     (hp : IsLocalRiemannianIsometry J I p) {ψ : EuclideanSpace ℝ (Fin n) → N}
     {φ : EuclideanSpace ℝ (Fin n) → M}
@@ -93,9 +96,10 @@ theorem normalizedCoordinateFlux_pullbackMetricCoeff_eq_of_eqOn_comp
     pullbackMetricCoeff_eqOn_of_eqOn_comp hp isClosed_closedBall.isOpen_compl hψ h
       (by simpa using hx)) hr
 
-/-- **A lift of an end has the mass of the end below.** If `ψ`, differentiable on the exterior of
-the ball of radius `R`, lifts `φ` there through a local Riemannian isometry `p`, then the coordinate
-ADM flux of `ψ` tends to `m` exactly when that of `φ` does. -/
+/-- *A lift of an end has the mass of the end below.* If {lean}`ψ`, differentiable on the exterior
+of the ball of radius {lean}`R`, lifts {lean}`φ` there through a local Riemannian isometry
+{lean}`p`, then the coordinate ADM flux of {lean}`ψ` tends to {lean}`m` exactly when that of
+{lean}`φ` does. -/
 theorem tendsto_normalizedCoordinateFlux_pullbackMetricCoeff_iff_of_eqOn_comp
     (hp : IsLocalRiemannianIsometry J I p) {ψ : EuclideanSpace ℝ (Fin n) → N}
     {φ : EuclideanSpace ℝ (Fin n) → M}
@@ -106,9 +110,9 @@ theorem tendsto_normalizedCoordinateFlux_pullbackMetricCoeff_iff_of_eqOn_comp
   tendsto_congr' <| (eventually_gt_atTop R).mono fun _ hr ↦
     normalizedCoordinateFlux_pullbackMetricCoeff_eq_of_eqOn_comp hp hψ h hr
 
-/-- **Invariance of the flux under isometries.** Composing a parametrization, differentiable on
-the exterior of the ball of radius `R`, with a local Riemannian isometry does not change its
-coordinate ADM flux at any radius `r > R`. -/
+/-- *Invariance of the flux under isometries.* Composing a parametrization, differentiable on
+the exterior of the ball of radius {lean}`R`, with a local Riemannian isometry does not change its
+coordinate ADM flux at any radius $`r > R`. -/
 theorem normalizedCoordinateFlux_pullbackMetricCoeff_comp (hp : IsLocalRiemannianIsometry J I p)
     {ψ : EuclideanSpace ℝ (Fin n) → N}
     (hψ : MDifferentiableOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) J ψ (closedBall 0 R)ᶜ) {r : ℝ}
@@ -123,10 +127,11 @@ namespace IsAsymptoticallyEuclideanEnd
 
 variable {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- **Lifting an end to a Riemannian covering.** For `n ≥ 3`, an asymptotically Euclidean end `φ`
-of order `t` of `M`, on the exterior of the ball of radius `R`, lifts through a Riemannian covering
-map `p : N → M`: for every point `x₀` of the exterior and every `y₀` over `φ x₀` there is an end
-`ψ` of `N` of order `t` on the same exterior with `ψ x₀ = y₀` and `p ∘ ψ = φ` there. -/
+/-- *Lifting an end to a Riemannian covering.* For $`n \ge 3`, an asymptotically Euclidean end
+{lean}`φ` of order {lean}`t` of {lean}`M`, on the exterior of the ball of radius {lean}`R`, lifts
+through a Riemannian covering map $`p : N \to M`: for every point {lean}`x₀` of the exterior and
+every {lean}`y₀` over {lean}`φ x₀` there is an end $`\psi` of {lean}`N` of order {lean}`t` on the
+same exterior with $`\psi x_0 = y_0` and $`p \circ \psi = \varphi` there. -/
 theorem exists_lift [CompleteSpace F] [BoundarylessManifold J N] [IsManifold J ∞ N]
     [IsManifold I ∞ M] (hcov : IsCoveringMap p) (hp : IsLocalRiemannianIsometry J I p)
     (h : IsAsymptoticallyEuclideanEnd I t R φ) (hn : 3 ≤ n) {x₀ : EuclideanSpace ℝ (Fin n)}
@@ -154,13 +159,15 @@ namespace IsFiniteEndedAsymptoticallyEuclidean
 
 variable {ι : Type*} {R : ι → ℝ} {φ : ι → EuclideanSpace ℝ (Fin n) → M}
 
-/-- **Lifting a finite-ended structure to a finite Riemannian covering.** Let `p : N → M` be a
-surjective Riemannian covering map with finite fibres, and let the ends `φ e` of `M` form a
-finite-ended asymptotically Euclidean structure of order `t`, `n ≥ 3`, with base points `x₀ e` in
-the exteriors of their balls. Then `N` carries a finite-ended asymptotically Euclidean structure
-of order `t` whose ends `ψ ⟨e, y⟩` are indexed by an end `e` of `M` and a point `y` of `N` over
-`φ e (x₀ e)`: each `ψ ⟨e, y⟩` lifts `φ e` on the exterior of the same ball and takes the value `y`
-at `x₀ e`. In particular every end of `M` lifts to as many ends of `N` as there are sheets. -/
+/-- *Lifting a finite-ended structure to a finite Riemannian covering.* Let $`p : N \to M` be a
+surjective Riemannian covering map with finite fibres, and let the ends $`\varphi e` of {lean}`M`
+form a finite-ended asymptotically Euclidean structure of order {lean}`t`, $`n \ge 3`, with base
+points $`x_0 e` in the exteriors of their balls. Then {lean}`N` carries a finite-ended
+asymptotically Euclidean structure of order {lean}`t` whose ends $`\psi \langle e, y\rangle` are
+indexed by an end $`e` of {lean}`M` and a point $`y` of {lean}`N` over $`\varphi e (x_0 e)`: each
+$`\psi \langle e, y\rangle` lifts $`\varphi e` on the exterior of the same ball and takes the value
+$`y` at $`x_0 e`. In particular every end of {lean}`M` lifts to as many ends of {lean}`N` as there
+are sheets. -/
 theorem exists_lift [CompleteSpace F] [BoundarylessManifold J N] [IsManifold J ∞ N]
     [IsManifold I ∞ M] (hcov : IsCoveringMap p) (hp : IsLocalRiemannianIsometry J I p)
     (hfin : ∀ x, Finite (p ⁻¹' {x})) (hsurj : Surjective p)

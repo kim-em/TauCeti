@@ -13,44 +13,52 @@ public import TauCeti.Topology.Algebra.MvPolynomial.ZeroLocus
 import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 import TauCeti.Topology.Maps.Proper.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth affine complete intersections
 
-Let `p : ι → MvPolynomial σ 𝕜` be a finite family of polynomials over a complete nontrivially
-normed field, and let `TauCeti.affineZeroLocus p ⊆ 𝕜^σ` be its common zero set. Suppose the
-Jacobian matrix `(∂pᵢ/∂xⱼ)` of the family is surjective at every common zero, so that the zero set
-is a smooth complete intersection. Then the zero set is a closed analytic submanifold of `𝕜^σ` of
-dimension `|σ| - |ι|`:
+Let $`p : \iota \to \operatorname{MvPolynomial}(\sigma, \mathbb{k})` be a finite family of
+polynomials over a complete nontrivially normed field, and let
+$`\operatorname{affineZeroLocus}(p) \subseteq \mathbb{k}^{\sigma}` be its common zero set. Suppose
+the Jacobian matrix $`(\partial p_i/\partial x_j)` of the family is surjective at every common zero,
+so that the zero set is a smooth complete intersection. Then the zero set is a closed analytic
+submanifold of $`\mathbb{k}^{\sigma}` of dimension $`|\sigma| - |\iota|`:
 
-* `TauCeti.affineZeroLocusChartedSpace` and `TauCeti.isManifold_affineZeroLocus`: the zero set,
-  with its subspace topology, is a `C^r` manifold modelled on `Fin (|σ| - |ι|) → 𝕜` for every
-  `r : ℕ∞ω`, with the implicit-function charts of the evaluation map;
-* `TauCeti.contMDiff_coe_affineZeroLocus`, `TauCeti.injective_mfderiv_coe_affineZeroLocus` and
-  `TauCeti.range_mfderiv_coe_affineZeroLocus`: its inclusion into `𝕜^σ` is analytic and an
-  immersion, with tangent space at `x` the kernel of the Jacobian matrix at `x`.
+* {forward}`TauCeti.affineZeroLocusChartedSpace` and {forward}`TauCeti.isManifold_affineZeroLocus`:
+  the zero set, with its subspace topology, is a $`C^r` manifold modelled on
+  $`\operatorname{Fin}(|\sigma| - |\iota|) \to \mathbb{k}` for every
+  $`r \in \mathbb{N} \cup \{\infty, \omega\}`, with the implicit-function charts of the evaluation
+  map;
+* {forward}`TauCeti.contMDiff_coe_affineZeroLocus`,
+  {forward}`TauCeti.injective_mfderiv_coe_affineZeroLocus` and
+  {forward}`TauCeti.range_mfderiv_coe_affineZeroLocus`: its inclusion into $`\mathbb{k}^{\sigma}` is
+  analytic and an immersion, with tangent space at $`x` the kernel of the Jacobian matrix at $`x`.
 
-The zero set is closed (`TauCeti.isClosed_affineZeroLocus`). The surjectivity hypothesis forces
-the zero set to have codimension `|ι|`, so a smooth affine variety is covered only through a
-defining family with as many equations as its codimension; a family with more equations than the
-codimension never satisfies it.
+The zero set is closed ({name}`TauCeti.isClosed_affineZeroLocus`). The surjectivity hypothesis
+forces the zero set to have codimension $`|\iota|`, so a smooth affine variety is covered only
+through a defining family with as many equations as its codimension; a family with more equations
+than the codimension never satisfies it.
 
-Over `ℂ` this is the input to Milnor's theorem that a smooth affine algebraic variety of complex
-dimension `n` has the homotopy type of a CW complex of dimension at most `n`, for smooth complete
-intersections. The Euclidean squared distance `x ↦ ‖x - a‖²` from any point `a` restricts to a
-proper function on the zero set (`TauCeti.isProperMap_norm_sq_sub_toLp_affineZeroLocus`), and
-every critical point of this restriction has real Morse index at most the complex dimension
-`|σ| - |ι|` (`TauCeti.manifoldMorseIndex_norm_sq_sub_toLp_affineZeroLocus_le`). The latter is the
-Levi-form bound `TauCeti.manifoldMorseIndex_norm_sq_sub_comp_le` for a holomorphic immersion,
-applied to the inclusion of the zero set into Euclidean space `ℂ^σ`, which is holomorphic and an
-immersion (`TauCeti.contMDiff_toLp_coe_affineZeroLocus` and
-`TauCeti.injective_mvfderiv_toLp_coe_affineZeroLocus`).
+Over $`\mathbb{C}` this is the input to Milnor's theorem that a smooth affine algebraic variety of
+complex dimension $`n` has the homotopy type of a CW complex of dimension at most $`n`, for smooth
+complete intersections. The Euclidean squared distance $`x \mapsto \|x - a\|^2` from any point $`a`
+restricts to a proper function on the zero set
+({forward}`TauCeti.isProperMap_norm_sq_sub_toLp_affineZeroLocus`), and every critical point of this
+restriction has real Morse index at most the complex dimension $`|\sigma| - |\iota|`
+({forward}`TauCeti.manifoldMorseIndex_norm_sq_sub_toLp_affineZeroLocus_le`). The latter is the
+Levi-form bound {name}`TauCeti.manifoldMorseIndex_norm_sq_sub_comp_le` for a holomorphic immersion,
+applied to the inclusion of the zero set into Euclidean space $`\mathbb{C}^{\sigma}`, which is
+holomorphic and an immersion ({forward}`TauCeti.contMDiff_toLp_coe_affineZeroLocus` and
+{forward}`TauCeti.injective_mvfderiv_toLp_coe_affineZeroLocus`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 7, Theorem 7.2.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Corollary 5.14, for regular
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Corollary 5.14, for regular
   level sets.
 -/
 
@@ -61,9 +69,9 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-- **Squared distance is proper on an affine algebraic set.** For every point `a` of Euclidean
-space `𝕜^σ`, the Euclidean squared distance from `a`, restricted to the common zero set of a family
-of polynomials, is a proper map. -/
+/-- *Squared distance is proper on an affine algebraic set.* For every point {lean}`a` of Euclidean
+space $`\mathbb{k}^{\sigma}`, the Euclidean squared distance from {lean}`a`, restricted to the
+common zero set of a family of polynomials, is a proper map. -/
 theorem isProperMap_norm_sq_sub_toLp_affineZeroLocus {𝕜 σ ι : Type*} [RCLike 𝕜] [Fintype σ]
     (p : ι → MvPolynomial σ 𝕜) (a : EuclideanSpace 𝕜 σ) :
     IsProperMap fun x : affineZeroLocus p ↦ ‖WithLp.toLp 2 (x : σ → 𝕜) - a‖ ^ 2 :=
@@ -101,10 +109,10 @@ private theorem index_fderiv_eval_family_of_mem
 
 variable [CompleteSpace 𝕜]
 
-/-- **The charts of a smooth affine complete intersection.** If the Jacobian matrix of a
-polynomial family is surjective at every common zero, the zero set is a charted space modelled on
-`Fin (|σ| - |ι|) → 𝕜`, the charts being the implicit-function charts
-`TauCeti.levelSetChartAt` of the evaluation map. -/
+/-- *The charts of a smooth affine complete intersection.* If the Jacobian matrix of a polynomial
+family is surjective at every common zero, the zero set is a charted space modelled on
+$`\operatorname{Fin}(|\sigma| - |\iota|) \to \mathbb{k}`, the charts being the implicit-function
+charts {name}`TauCeti.levelSetChartAt` of the evaluation map. -/
 @[instance_reducible]
 noncomputable def affineZeroLocusChartedSpace
     (hp : ∀ x ∈ affineZeroLocus p, Function.Surjective (jacobiMatrixAt p x).mulVec) :
@@ -115,31 +123,33 @@ noncomputable def affineZeroLocusChartedSpace
 
 variable (hp : ∀ x ∈ affineZeroLocus p, Function.Surjective (jacobiMatrixAt p x).mulVec)
 
-/-- **A smooth affine complete intersection is an analytic manifold.** If the Jacobian matrix of a
-polynomial family is surjective at every common zero, the zero set is a `C^r` manifold of
-dimension `|σ| - |ι|` for every `r`, including `r = ω`. -/
+/-- *A smooth affine complete intersection is an analytic manifold.* If the Jacobian matrix of a
+polynomial family is surjective at every common zero, the zero set is a $`C^r` manifold of
+dimension $`|\sigma| - |\iota|` for every {lean}`r`, including $`r = \omega`. -/
 theorem isManifold_affineZeroLocus (r : ℕ∞ω) :
     letI := affineZeroLocusChartedSpace hp
     IsManifold 𝓘(𝕜, Fin (Fintype.card σ - Fintype.card ι) → 𝕜) r (affineZeroLocus p) :=
   isManifold_levelSet _ _ _ _ fun _ _ ↦ (analyticOnNhd_eval_family p).contDiff.contDiffAt
 
-/-- The inclusion of a smooth affine complete intersection into `𝕜^σ` is `C^r` for every `r`,
-including `r = ω`. -/
+/-- The inclusion of a smooth affine complete intersection into $`\mathbb{k}^{\sigma}` is $`C^r` for
+every {lean}`r`, including $`r = \omega`. -/
 theorem contMDiff_coe_affineZeroLocus (r : ℕ∞ω) :
     letI := affineZeroLocusChartedSpace hp
     ContMDiff 𝓘(𝕜, Fin (Fintype.card σ - Fintype.card ι) → 𝕜) 𝓘(𝕜, σ → 𝕜) r
       (Subtype.val : affineZeroLocus p → σ → 𝕜) :=
   contMDiff_coe_levelSet _ _ _ _ fun _ _ ↦ (analyticOnNhd_eval_family p).contDiff.contDiffAt
 
-/-- The inclusion of a smooth affine complete intersection into `𝕜^σ` is an immersion. -/
+/-- The inclusion of a smooth affine complete intersection into $`\mathbb{k}^{\sigma}` is an
+immersion. -/
 theorem injective_mfderiv_coe_affineZeroLocus (x : affineZeroLocus p) :
     letI := affineZeroLocusChartedSpace hp
     Function.Injective (mfderiv 𝓘(𝕜, Fin (Fintype.card σ - Fintype.card ι) → 𝕜) 𝓘(𝕜, σ → 𝕜)
       (Subtype.val : affineZeroLocus p → σ → 𝕜) x) :=
   injective_mfderiv_coe_levelSet _ _ _ _ x
 
-/-- **The tangent space of a smooth affine complete intersection.** At a point `x` of the zero
-set, the range of the differential of the inclusion is the kernel of the Jacobian matrix at `x`. -/
+/-- *The tangent space of a smooth affine complete intersection.* At a point {lean}`x` of the zero
+set, the range of the differential of the inclusion is the kernel of the Jacobian matrix at
+{lean}`x`. -/
 theorem range_mfderiv_coe_affineZeroLocus (x : affineZeroLocus p) :
     letI := affineZeroLocusChartedSpace hp
     (mfderiv 𝓘(𝕜, Fin (Fintype.card σ - Fintype.card ι) → 𝕜) 𝓘(𝕜, σ → 𝕜)
@@ -159,14 +169,15 @@ variable {σ ι : Type*} [Fintype σ] [Fintype ι] {p : ι → MvPolynomial σ �
   (hp : ∀ x ∈ affineZeroLocus p, Function.Surjective (jacobiMatrixAt p x).mulVec)
 
 omit [Fintype σ] [Fintype ι] in
-/-- The Euclidean inclusion is the inclusion followed by the linear identification `toLp`. -/
+/-- The Euclidean inclusion is the inclusion followed by the linear identification
+{name}`WithLp.toLp`. -/
 private theorem toLp_coe_affineZeroLocus_eq :
     (fun y : affineZeroLocus p ↦ WithLp.toLp 2 (y : σ → ℂ)) =
       (EuclideanSpace.equiv σ ℂ).symm ∘ Subtype.val := by
   rw [PiLp.coe_symm_continuousLinearEquiv, Function.comp_def]
 
-/-- The inclusion of a smooth affine complete intersection into Euclidean space `ℂ^σ` is
-holomorphic of every order. -/
+/-- The inclusion of a smooth affine complete intersection into Euclidean space
+$`\mathbb{C}^{\sigma}` is holomorphic of every order. -/
 theorem contMDiff_toLp_coe_affineZeroLocus (r : ℕ∞ω) :
     letI := affineZeroLocusChartedSpace hp
     ContMDiff 𝓘(ℂ, Fin (Fintype.card σ - Fintype.card ι) → ℂ) 𝓘(ℂ, EuclideanSpace ℂ σ) r
@@ -175,8 +186,8 @@ theorem contMDiff_toLp_coe_affineZeroLocus (r : ℕ∞ω) :
   rw [toLp_coe_affineZeroLocus_eq]
   exact (EuclideanSpace.equiv σ ℂ).symm.contDiff.contMDiff.comp (contMDiff_coe_affineZeroLocus hp r)
 
-/-- The inclusion of a smooth affine complete intersection into Euclidean space `ℂ^σ` is an
-immersion. -/
+/-- The inclusion of a smooth affine complete intersection into Euclidean space
+$`\mathbb{C}^{\sigma}` is an immersion. -/
 theorem injective_mvfderiv_toLp_coe_affineZeroLocus (x : affineZeroLocus p) :
     letI := affineZeroLocusChartedSpace hp
     Function.Injective (mvfderiv 𝓘(ℂ, Fin (Fintype.card σ - Fintype.card ι) → ℂ)
@@ -192,10 +203,10 @@ theorem injective_mvfderiv_toLp_coe_affineZeroLocus (x : affineZeroLocus p) :
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, NormedSpace.fromTangentSpace_apply] at hvw
   exact injective_mfderiv_coe_affineZeroLocus hp x (e.injective hvw)
 
-/-- **Milnor's index bound on a smooth affine complete intersection.** On the common zero set in
-`ℂ^σ` of a polynomial family with surjective Jacobian at every common zero, every critical point of
-the Euclidean squared distance from a point `a` has real Morse index at most the complex dimension
-`|σ| - |ι|` of the zero set. -/
+/-- *Milnor's index bound on a smooth affine complete intersection.* On the common zero set in
+$`\mathbb{C}^{\sigma}` of a polynomial family with surjective Jacobian at every common zero, every
+critical point of the Euclidean squared distance from a point {lean}`a` has real Morse index at most
+the complex dimension $`|\sigma| - |\iota|` of the zero set. -/
 theorem manifoldMorseIndex_norm_sq_sub_toLp_affineZeroLocus_le (a : EuclideanSpace ℂ σ)
     (x : affineZeroLocus p)
     (hcrit : letI := affineZeroLocusChartedSpace hp

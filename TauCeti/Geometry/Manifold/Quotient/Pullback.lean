@@ -8,13 +8,15 @@ module
 public import TauCeti.Topology.Covering.Equivariant
 public import TauCeti.Geometry.Manifold.Instances.Comap.Basic
 
+set_option doc.verso true
+
 /-!
 # Manifold comparison with the pullback of an orbit space
 
-For an equivariant map `p : X → Y` and a quotient covering `β : Y → Z`, the map
-`x ↦ (p x, [x])` identifies `X` with the literal pullback `Y ×_Z (X/G)`.
-If the orbit projection `X → X/G` is a local diffeomorphism, this identification is a
-diffeomorphism for the atlas pulled back from `X/G` through the second projection.
+For an equivariant map $`p : X \to Y` and a quotient covering $`\beta : Y \to Z`, the map
+$`x \mapsto (p x, [x])` identifies $`X` with the literal pullback $`Y \times_Z (X/G)`.
+If the orbit projection $`X \to X/G` is a local diffeomorphism, this identification is a
+diffeomorphism for the atlas pulled back from $`X/G` through the second projection.
 No atlas on the fibre product is an input. Its topology is inherited from the product.
 
 In particular, the comparison is biholomorphic for holomorphic quotient families,
@@ -22,7 +24,7 @@ including those with nontrivial monodromy around a puncture.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 21
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 21
   (quotient manifolds).
 -/
 
@@ -42,7 +44,7 @@ variable {G X Y Z : Type*} [Group G] [MulAction G X] [MulAction G Y]
   [NormedSpace 𝕜 V] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 V H}
   [ChartedSpace H X] [ChartedSpace H (MulAction.orbitRel.Quotient G X)] {n : ℕ∞ω}
 
-/-- The canonical comparison with the pullback of the orbit space is a `C^n` diffeomorphism.
+/-- The canonical comparison with the pullback of the orbit space is a $`C^n` diffeomorphism.
 The target atlas is constructed by lifting the orbit space atlas through local inverse
 branches of the base covering, via the second pullback projection. -/
 noncomputable def orbitRelQuotientPullbackDiffeomorph

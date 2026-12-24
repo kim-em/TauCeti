@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.ExteriorSquare
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback of curvature operator pairings
 

@@ -10,63 +10,73 @@ public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's formulas, formal adjointness, and positivity of the Hodge Laplacian
 
-On an oriented Riemannian manifold `M` of dimension `m = k + l + 1`, the exterior derivative and
+On an oriented Riemannian manifold $`M` of dimension $`m = k + l + 1`, the exterior derivative and
 codifferential satisfy the pointwise Green's formula
 
-`d (α ∧ ⋆β) = ⟨dα, β⟩ vol - ⟨α, d*β⟩ vol`
+$`d(\alpha \wedge \star\beta) = \langle d\alpha, \beta\rangle \operatorname{vol} - \langle \alpha, d^*\beta\rangle \operatorname{vol}`
 
-(`TauCeti.SmoothForm.mextDeriv_wedge_hodgeStar`), proved from the Leibniz rule,
-`α ∧ ⋆γ = ⟨α, γ⟩ vol`, and `⋆d*β = (-1) ^ (k + 1) d⋆β`. On a boundaryless T2 sigma-compact
-manifold, Stokes' theorem turns this into the formal-adjoint identity
+({forward}`TauCeti.SmoothForm.mextDeriv_wedge_hodgeStar`), proved from the Leibniz rule,
+$`\alpha \wedge \star\gamma = \langle \alpha, \gamma\rangle \operatorname{vol}`, and
+$`\star d^*\beta = (-1)^{k + 1} d\star\beta`. On a boundaryless T2 sigma-compact manifold, Stokes'
+theorem turns this into the formal-adjoint identity
 
-`∫_M ⟨dα, β⟩ vol = ∫_M ⟨α, d*β⟩ vol`
+$`\int_M \langle d\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \alpha, d^*\beta\rangle \operatorname{vol}`
 
-whenever `α` or `β` is compactly supported
-(`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_inner_codifferential`).
+whenever $`\alpha` or $`\beta` is compactly supported
+({forward}`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_inner_codifferential`).
 
-More generally, for any pair `(D, δ)` of operators on smooth forms such that `δ` is a formal
-adjoint of `D` and both preserve compact support, Green's formulas
-`∫_M ⟨δDα, β⟩ vol = ∫_M ⟨Dα, Dβ⟩ vol` and `∫_M ⟨Dδα, β⟩ vol = ∫_M ⟨δα, δβ⟩ vol` show that the
-Laplacian `Δ = δD + Dδ` (`TauCeti.SmoothForm.laplacian`) is formally self-adjoint and nonnegative,
-and a compactly supported form lies in its kernel exactly when `D` and, in positive degree, `δ`
-annihilate it. Specializing to `(d, d*)` gives formal self-adjointness and nonnegativity of the
-Hodge Laplacian and shows that a compactly supported form is harmonic exactly when it is closed
-and coclosed.
+More generally, for any pair $`(D, \delta)` of operators on smooth forms such that $`\delta` is a
+formal adjoint of $`D` and both preserve compact support, Green's formulas
+$`\int_M \langle \delta D\alpha, \beta\rangle \operatorname{vol} = \int_M \langle D\alpha, D\beta\rangle \operatorname{vol}`
+and
+$`\int_M \langle D\delta\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \delta\alpha, \delta\beta\rangle \operatorname{vol}`
+show that the Laplacian $`\Delta = \delta D + D\delta` ({name}`TauCeti.SmoothForm.laplacian`) is
+formally self-adjoint and nonnegative, and a compactly supported form lies in its kernel exactly
+when $`D` and, in positive degree, $`\delta` annihilate it. Specializing to $`(d, d^*)` gives formal
+self-adjointness and nonnegativity of the Hodge Laplacian and shows that a compactly supported form
+is harmonic exactly when it is closed and coclosed.
 
 ## Main results
 
-* `TauCeti.SmoothForm.mextDeriv_wedge_hodgeStar`: Green's formula
-  `d (α ∧ ⋆β) = ⟨dα, β⟩ vol - ⟨α, d*β⟩ vol`.
-* `TauCeti.SmoothForm.integralTopForm_inner_codiff_diff`,
-  `TauCeti.SmoothForm.integralTopForm_inner_diff_codiff`: Green's formulas for `δD` and `Dδ` when
-  `δ` is a formal adjoint of `D`.
-* `TauCeti.SmoothForm.integralTopForm_inner_laplacian_add_one_add_one`,
-  `TauCeti.SmoothForm.integralTopForm_inner_laplacian_eq_inner_laplacian`,
-  `TauCeti.SmoothForm.integralTopForm_inner_laplacian_self_nonneg`,
-  `TauCeti.SmoothForm.laplacian_eq_zero_iff_apply_eq_zero`,
-  `TauCeti.SmoothForm.laplacian_eq_zero_iff`: if `δ` is a formal adjoint of `D` and both preserve
-  compact support, then `δD + Dδ` is formally self-adjoint and nonnegative, and a compactly
-  supported form lies in its kernel exactly when `D` and, in positive degree, `δ` annihilate it.
-* `TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_inner_codifferential`: `d*` is the
-  formal adjoint of `d`, `∫_M ⟨dα, β⟩ vol = ∫_M ⟨α, d*β⟩ vol`.
-* `TauCeti.SmoothForm.integralTopForm_inner_codifferential_mextDeriv`,
-  `TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_codifferential`: Green's formulas for `d*d`
-  and `dd*`.
-* `TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_add_one_add_one`,
-  `TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_eq_inner_hodgeLaplacian`: `Δ` is
-  formally self-adjoint, `∫_M ⟨Δα, β⟩ vol = ∫_M ⟨α, Δβ⟩ vol`.
-* `TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_self_nonneg`: `0 ≤ ∫_M ⟨Δα, α⟩ vol`.
-* `TauCeti.SmoothForm.hodgeLaplacian_eq_zero_iff_mextDeriv_eq_zero`,
-  `TauCeti.SmoothForm.hodgeLaplacian_eq_zero_iff`: a compactly supported form is harmonic exactly
-  when it is closed and coclosed.
+* {forward}`TauCeti.SmoothForm.mextDeriv_wedge_hodgeStar`: Green's formula
+  $`d(\alpha \wedge \star\beta) = \langle d\alpha, \beta\rangle \operatorname{vol} - \langle \alpha, d^*\beta\rangle \operatorname{vol}`.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_codiff_diff`,
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_diff_codiff`: Green's formulas for $`\delta D`
+  and $`D\delta` when $`\delta` is a formal adjoint of $`D`.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_laplacian_add_one_add_one`,
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_laplacian_eq_inner_laplacian`,
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_laplacian_self_nonneg`,
+  {forward}`TauCeti.SmoothForm.laplacian_eq_zero_iff_apply_eq_zero`,
+  {forward}`TauCeti.SmoothForm.laplacian_eq_zero_iff`: if $`\delta` is a formal adjoint of $`D` and
+  both preserve compact support, then $`\delta D + D\delta` is formally self-adjoint and
+  nonnegative, and a compactly supported form lies in its kernel exactly when $`D` and, in positive
+  degree, $`\delta` annihilate it.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_inner_codifferential`: $`d^*` is
+  the formal adjoint of $`d`,
+  $`\int_M \langle d\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \alpha, d^*\beta\rangle \operatorname{vol}`.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_codifferential_mextDeriv`,
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_codifferential`: Green's formulas for
+  $`d\cdot d` and $`dd^*`.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_add_one_add_one`,
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_eq_inner_hodgeLaplacian`:
+  $`\Delta` is formally self-adjoint,
+  $`\int_M \langle \Delta\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \alpha, \Delta\beta\rangle \operatorname{vol}`.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_self_nonneg`:
+  $`0 \le \int_M \langle \Delta\alpha, \alpha\rangle \operatorname{vol}`.
+* {forward}`TauCeti.SmoothForm.hodgeLaplacian_eq_zero_iff_mextDeriv_eq_zero`,
+  {forward}`TauCeti.SmoothForm.hodgeLaplacian_eq_zero_iff`: a compactly supported form is harmonic
+  exactly when it is closed and coclosed.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2.
 -/
 
@@ -90,10 +100,11 @@ section PointwiseGreen
 
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {k l : ℕ}
 
-/-- **Green's formula for the codifferential**: for smooth forms `α` of degree `k` and `β` of
-degree `k + 1` on an oriented Riemannian manifold of dimension `k + l + 1`,
-`d (α ∧ ⋆β) = ⟨dα, β⟩ vol - ⟨α, d*β⟩ vol`, where `⟨·, ·⟩` is the pointwise inner product of forms
-and `vol` the Riemannian volume form. -/
+/-- *Green's formula for the codifferential*: for smooth forms {lean}`α` of degree {lean}`k` and
+{lean}`β` of degree $`k + 1` on an oriented Riemannian manifold of dimension $`k + l + 1`,
+$`d(\alpha \wedge \star\beta) = \langle d\alpha, \beta\rangle \operatorname{vol} - \langle \alpha, d^*\beta\rangle \operatorname{vol}`,
+where $`\langle \cdot, \cdot \rangle` is the pointwise inner product of forms and
+$`\operatorname{vol}` the Riemannian volume form. -/
 theorem mextDeriv_wedge_hodgeStar (o : Manifold.Orientation I M (Fin (k + l + 1)))
     (α : SmoothForm I M ℝ k) (β : SmoothForm I M ℝ (k + 1)) :
     mextDeriv (RoughForm.wedge α.val (hodgeStar o (add_right_comm k 1 l) β).val) =
@@ -148,7 +159,9 @@ variable {m k l : ℕ} (o : Manifold.Orientation I M (Fin m))
 include hadj
 
 include hD in
-/-- Green's formula `∫_M ⟨δDα, β⟩ vol = ∫_M ⟨Dα, Dβ⟩ vol` for a formal adjoint `δ` of `D`. -/
+/-- Green's formula
+$`\int_M \langle \delta D\alpha, \beta\rangle \operatorname{vol} = \int_M \langle D\alpha, D\beta\rangle \operatorname{vol}`
+for a formal adjoint {lean}`δ` of {lean}`D`. -/
 theorem integralTopForm_inner_codiff_diff (hkl : k + 1 + l = m)
     (α β : SmoothForm I M ℝ k)
     (h : α ∈ compactlySupportedForms I M k ∨ β ∈ compactlySupportedForms I M k) :
@@ -161,7 +174,9 @@ theorem integralTopForm_inner_codiff_diff (hkl : k + 1 + l = m)
     RoughForm.integralTopForm_inner_smul_riemannianVolumeForm_comm]
 
 include hδ in
-/-- Green's formula `∫_M ⟨Dδα, β⟩ vol = ∫_M ⟨δα, δβ⟩ vol` for a formal adjoint `δ` of `D`. -/
+/-- Green's formula
+$`\int_M \langle D\delta\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \delta\alpha, \delta\beta\rangle \operatorname{vol}`
+for a formal adjoint {lean}`δ` of {lean}`D`. -/
 theorem integralTopForm_inner_diff_codiff (hkl : k + 1 + l = m)
     (α β : SmoothForm I M ℝ (k + 1))
     (h : α ∈ compactlySupportedForms I M (k + 1) ∨ β ∈ compactlySupportedForms I M (k + 1)) :
@@ -193,10 +208,11 @@ variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 include hadj
 
 include hD hδ in
-/-- **The Dirichlet pairing of a Laplacian**: if `δ` is a formal adjoint of `D` and both preserve
-compact support, then strictly between degree `0` and the top degree
-`∫_M ⟨Δα, β⟩ vol = ∫_M ⟨Dα, Dβ⟩ vol + ∫_M ⟨δα, δβ⟩ vol` for `Δ = δD + Dδ` and smooth forms `α`
-and `β`, one of them compactly supported. -/
+/-- *The Dirichlet pairing of a Laplacian*: if {lean}`δ` is a formal adjoint of {lean}`D` and both
+preserve compact support, then strictly between degree $`0` and the top degree
+$`\int_M \langle \Delta\alpha, \beta\rangle \operatorname{vol} = \int_M \langle D\alpha, D\beta\rangle \operatorname{vol} + \int_M \langle \delta\alpha, \delta\beta\rangle \operatorname{vol}`
+for $`\Delta = \delta D + D\delta` and smooth forms {lean}`α` and {lean}`β`, one of them compactly
+supported. -/
 theorem integralTopForm_inner_laplacian_add_one_add_one (hkl : k + 1 + (l + 1) = m)
     (α β : SmoothForm I M ℝ (k + 1))
     (h : α ∈ compactlySupportedForms I M (k + 1) ∨ β ∈ compactlySupportedForms I M (k + 1)) :
@@ -213,9 +229,11 @@ theorem integralTopForm_inner_laplacian_add_one_add_one (hkl : k + 1 + (l + 1) =
     integralTopForm_inner_diff_codiff o hδ hadj hkl α β h]
 
 include hD hδ in
-/-- **A Laplacian is formally self-adjoint**: if `δ` is a formal adjoint of `D` and both preserve
-compact support, then `∫_M ⟨Δα, β⟩ vol = ∫_M ⟨α, Δβ⟩ vol` for `Δ = δD + Dδ` and smooth `k`-forms
-`α` and `β`, one of them compactly supported. -/
+/-- *A Laplacian is formally self-adjoint*: if {lean}`δ` is a formal adjoint of {lean}`D` and both
+preserve compact support, then
+$`\int_M \langle \Delta\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \alpha, \Delta\beta\rangle \operatorname{vol}`
+for $`\Delta = \delta D + D\delta` and smooth {lean}`k`-forms {lean}`α` and {lean}`β`, one of them
+compactly supported. -/
 theorem integralTopForm_inner_laplacian_eq_inner_laplacian (hkl : k + l = m)
     (α β : SmoothForm I M ℝ k)
     (h : α ∈ compactlySupportedForms I M k ∨ β ∈ compactlySupportedForms I M k) :
@@ -241,8 +259,9 @@ theorem integralTopForm_inner_laplacian_eq_inner_laplacian (hkl : k + l = m)
       RoughForm.integralTopForm_inner_smul_riemannianVolumeForm_comm (β := (D _ α).val),
       RoughForm.integralTopForm_inner_smul_riemannianVolumeForm_comm (β := (δ hkl α).val)]
 
-/-- **A Laplacian is nonnegative**: if `δ` is a formal adjoint of `D`, then `0 ≤ ∫_M ⟨Δα, α⟩ vol`
-for `Δ = δD + Dδ` and every compactly supported smooth form `α`. -/
+/-- *A Laplacian is nonnegative*: if {lean}`δ` is a formal adjoint of {lean}`D`, then
+$`0 \le \int_M \langle \Delta\alpha, \alpha\rangle \operatorname{vol}` for
+$`\Delta = \delta D + D\delta` and every compactly supported smooth form {lean}`α`. -/
 theorem integralTopForm_inner_laplacian_self_nonneg (hkl : k + l = m) {α : SmoothForm I M ℝ k}
     (hα : α ∈ compactlySupportedForms I M k) :
     0 ≤ integralTopForm o (fun x ↦ alternatingFormInner (TangentSpace I x) k
@@ -270,9 +289,9 @@ theorem integralTopForm_inner_laplacian_self_nonneg (hkl : k + l = m) {α : Smoo
       (RoughForm.integralTopForm_inner_self_smul_riemannianVolumeForm_nonneg o _)
 
 include hD in
-/-- **The kernel of a Laplacian on functions**: if `δ` is a formal adjoint of `D` and `D`
-preserves compact support, then a compactly supported smooth function `f` satisfies `Δf = 0`
-for `Δ = δD` exactly when `Df = 0`. -/
+/-- *The kernel of a Laplacian on functions*: if {lean}`δ` is a formal adjoint of {lean}`D` and
+{lean}`D` preserves compact support, then a compactly supported smooth function {lean}`f` satisfies
+$`\Delta f = 0` for $`\Delta = \delta D` exactly when $`Df = 0`. -/
 theorem laplacian_eq_zero_iff_apply_eq_zero (hl : 0 + l = m) {f : SmoothForm I M ℝ 0}
     (hf : f ∈ compactlySupportedForms I M 0) : laplacian D δ hl f = 0 ↔ D 0 f = 0 := by
   rcases l with _ | l
@@ -287,9 +306,10 @@ theorem laplacian_eq_zero_iff_apply_eq_zero (hl : 0 + l = m) {f : SmoothForm I M
     hint.symm
 
 include hD hδ in
-/-- **The kernel of a Laplacian in positive degree**: if `δ` is a formal adjoint of `D` and both
-preserve compact support, then a compactly supported smooth `(k + 1)`-form `α` satisfies `Δα = 0`
-for `Δ = δD + Dδ` exactly when `Dα = 0` and `δα = 0`. -/
+/-- *The kernel of a Laplacian in positive degree*: if {lean}`δ` is a formal adjoint of {lean}`D`
+and both preserve compact support, then a compactly supported smooth $`(k + 1)`-form {lean}`α`
+satisfies $`\Delta\alpha = 0` for $`\Delta = \delta D + D\delta` exactly when $`D\alpha = 0` and
+$`\delta\alpha = 0`. -/
 theorem laplacian_eq_zero_iff (hkl : k + 1 + l = m) {α : SmoothForm I M ℝ (k + 1)}
     (hα : α ∈ compactlySupportedForms I M (k + 1)) :
     laplacian D δ hkl α = 0 ↔ D (k + 1) α = 0 ∧ δ hkl α = 0 := by
@@ -324,10 +344,12 @@ section Boundaryless
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {m k l : ℕ} [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The codifferential is the formal adjoint of the exterior derivative**: on an oriented
-boundaryless Riemannian manifold, for smooth forms `α` of degree `k` and `β` of degree `k + 1`,
-one of them compactly supported, `∫_M ⟨dα, β⟩ vol = ∫_M ⟨α, d*β⟩ vol`, where `⟨·, ·⟩` is the
-pointwise inner product of forms and `vol` the Riemannian volume form. -/
+/-- *The codifferential is the formal adjoint of the exterior derivative*: on an oriented
+boundaryless Riemannian manifold, for smooth forms {lean}`α` of degree {lean}`k` and {lean}`β` of
+degree $`k + 1`, one of them compactly supported,
+$`\int_M \langle d\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \alpha, d^*\beta\rangle \operatorname{vol}`,
+where $`\langle \cdot, \cdot \rangle` is the pointwise inner product of forms and
+$`\operatorname{vol}` the Riemannian volume form. -/
 theorem integralTopForm_inner_mextDeriv_eq_inner_codifferential
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) (α : SmoothForm I M ℝ k)
     (β : SmoothForm I M ℝ (k + 1))
@@ -362,9 +384,9 @@ theorem integralTopForm_inner_mextDeriv_eq_inner_codifferential
 
 /-! ### Green's formulas and positivity of the Hodge Laplacian -/
 
-/-- **Green's formula for `d*d`**: on an oriented boundaryless Riemannian manifold,
-`∫_M ⟨d*dα, β⟩ vol = ∫_M ⟨dα, dβ⟩ vol` for smooth `k`-forms `α` and `β`, one of them compactly
-supported. -/
+/-- *Green's formula for $`d\cdot d`*: on an oriented boundaryless Riemannian manifold,
+$`\int_M \langle d^*d\alpha, \beta\rangle \operatorname{vol} = \int_M \langle d\alpha, d\beta\rangle \operatorname{vol}`
+for smooth {lean}`k`-forms {lean}`α` and {lean}`β`, one of them compactly supported. -/
 theorem integralTopForm_inner_codifferential_mextDeriv (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (α β : SmoothForm I M ℝ k)
     (h : α ∈ compactlySupportedForms I M k ∨ β ∈ compactlySupportedForms I M k) :
@@ -375,9 +397,9 @@ theorem integralTopForm_inner_codifferential_mextDeriv (o : Manifold.Orientation
   integralTopForm_inner_codiff_diff o (mextDerivₗ_mem_compactlySupportedForms I)
     (integralTopForm_inner_mextDeriv_eq_inner_codifferential o) hkl α β h
 
-/-- **Green's formula for `dd*`**: on an oriented boundaryless Riemannian manifold,
-`∫_M ⟨dd*α, β⟩ vol = ∫_M ⟨d*α, d*β⟩ vol` for smooth `(k + 1)`-forms `α` and `β`, one of them
-compactly supported. -/
+/-- *Green's formula for $`dd^*`*: on an oriented boundaryless Riemannian manifold,
+$`\int_M \langle dd^*\alpha, \beta\rangle \operatorname{vol} = \int_M \langle d^*\alpha, d^*\beta\rangle \operatorname{vol}`
+for smooth $`(k + 1)`-forms {lean}`α` and {lean}`β`, one of them compactly supported. -/
 theorem integralTopForm_inner_mextDeriv_codifferential (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (α β : SmoothForm I M ℝ (k + 1))
     (h : α ∈ compactlySupportedForms I M (k + 1) ∨ β ∈ compactlySupportedForms I M (k + 1)) :
@@ -389,10 +411,10 @@ theorem integralTopForm_inner_mextDeriv_codifferential (o : Manifold.Orientation
   integralTopForm_inner_diff_codiff o (codifferential_mem_compactlySupportedForms o)
     (integralTopForm_inner_mextDeriv_eq_inner_codifferential o) hkl α β h
 
-/-- **The Dirichlet pairing of the Hodge Laplacian**: on an oriented boundaryless Riemannian
-manifold, strictly between degree `0` and the top degree,
-`∫_M ⟨Δα, β⟩ vol = ∫_M ⟨dα, dβ⟩ vol + ∫_M ⟨d*α, d*β⟩ vol` for smooth forms `α` and `β`, one of
-them compactly supported. -/
+/-- *The Dirichlet pairing of the Hodge Laplacian*: on an oriented boundaryless Riemannian manifold,
+strictly between degree $`0` and the top degree,
+$`\int_M \langle \Delta\alpha, \beta\rangle \operatorname{vol} = \int_M \langle d\alpha, d\beta\rangle \operatorname{vol} + \int_M \langle d^*\alpha, d^*\beta\rangle \operatorname{vol}`
+for smooth forms {lean}`α` and {lean}`β`, one of them compactly supported. -/
 theorem integralTopForm_inner_hodgeLaplacian_add_one_add_one
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + (l + 1) = m)
     (α β : SmoothForm I M ℝ (k + 1))
@@ -411,9 +433,9 @@ theorem integralTopForm_inner_hodgeLaplacian_add_one_add_one
     (codifferential_mem_compactlySupportedForms o)
     (integralTopForm_inner_mextDeriv_eq_inner_codifferential o) hkl α β h
 
-/-- **The Hodge Laplacian is formally self-adjoint**: on an oriented boundaryless Riemannian
-manifold, `∫_M ⟨Δα, β⟩ vol = ∫_M ⟨α, Δβ⟩ vol` for smooth `k`-forms `α` and `β`, one of them
-compactly supported. -/
+/-- *The Hodge Laplacian is formally self-adjoint*: on an oriented boundaryless Riemannian manifold,
+$`\int_M \langle \Delta\alpha, \beta\rangle \operatorname{vol} = \int_M \langle \alpha, \Delta\beta\rangle \operatorname{vol}`
+for smooth {lean}`k`-forms {lean}`α` and {lean}`β`, one of them compactly supported. -/
 theorem integralTopForm_inner_hodgeLaplacian_eq_inner_hodgeLaplacian
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) (α β : SmoothForm I M ℝ k)
     (h : α ∈ compactlySupportedForms I M k ∨ β ∈ compactlySupportedForms I M k) :
@@ -427,8 +449,9 @@ theorem integralTopForm_inner_hodgeLaplacian_eq_inner_hodgeLaplacian
     (codifferential_mem_compactlySupportedForms o)
     (integralTopForm_inner_mextDeriv_eq_inner_codifferential o) hkl α β h
 
-/-- **The Hodge Laplacian is nonnegative**: on an oriented boundaryless Riemannian manifold,
-`0 ≤ ∫_M ⟨Δα, α⟩ vol` for every compactly supported smooth form `α`. -/
+/-- *The Hodge Laplacian is nonnegative*: on an oriented boundaryless Riemannian manifold,
+$`0 \le \int_M \langle \Delta\alpha, \alpha\rangle \operatorname{vol}` for every compactly supported
+smooth form {lean}`α`. -/
 theorem integralTopForm_inner_hodgeLaplacian_self_nonneg (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) {α : SmoothForm I M ℝ k} (hα : α ∈ compactlySupportedForms I M k) :
     0 ≤ integralTopForm o (fun x ↦ alternatingFormInner (TangentSpace I x) k
@@ -437,8 +460,10 @@ theorem integralTopForm_inner_hodgeLaplacian_self_nonneg (o : Manifold.Orientati
   exact integralTopForm_inner_laplacian_self_nonneg o
     (integralTopForm_inner_mextDeriv_eq_inner_codifferential o) hkl hα
 
-/-- **The kernel of the Hodge Laplacian on functions**: on an oriented boundaryless Riemannian
-manifold, a compactly supported smooth function `f` satisfies `Δf = 0` exactly when `df = 0`. -/
+/-- *The kernel of the Hodge Laplacian on functions*: on an oriented boundaryless Riemannian
+manifold, a compactly supported smooth function {lean}`f` satisfies $`\Delta f = 0` exactly when
+$`df = 0`.
+-/
 theorem hodgeLaplacian_eq_zero_iff_mextDeriv_eq_zero (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + l = m) {f : SmoothForm I M ℝ 0} (hf : f ∈ compactlySupportedForms I M 0) :
     hodgeLaplacian o hl f = 0 ↔ mextDerivₗ I 0 f = 0 := by
@@ -446,9 +471,9 @@ theorem hodgeLaplacian_eq_zero_iff_mextDeriv_eq_zero (o : Manifold.Orientation I
   exact laplacian_eq_zero_iff_apply_eq_zero o (mextDerivₗ_mem_compactlySupportedForms I)
     (integralTopForm_inner_mextDeriv_eq_inner_codifferential o) hl hf
 
-/-- **Harmonic forms are closed and coclosed**: on an oriented boundaryless Riemannian manifold,
-a compactly supported smooth `(k + 1)`-form `α` satisfies `Δα = 0` exactly when `dα = 0` and
-`d*α = 0`. -/
+/-- *Harmonic forms are closed and coclosed*: on an oriented boundaryless Riemannian manifold, a
+compactly supported smooth $`(k + 1)`-form {lean}`α` satisfies $`\Delta\alpha = 0` exactly when
+$`d\alpha = 0` and $`d\cdot\alpha = 0`. -/
 theorem hodgeLaplacian_eq_zero_iff (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     {α : SmoothForm I M ℝ (k + 1)} (hα : α ∈ compactlySupportedForms I M (k + 1)) :
     hodgeLaplacian o hkl α = 0 ↔ mextDerivₗ I (k + 1) α = 0 ∧ codifferential o hkl α = 0 := by

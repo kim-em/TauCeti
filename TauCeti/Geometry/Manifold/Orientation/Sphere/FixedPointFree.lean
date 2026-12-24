@@ -12,24 +12,31 @@ import TauCeti.Geometry.Diffeomorphism.OrientationPreserving
 import TauCeti.Geometry.Manifold.Degree.Homological
 import TauCeti.Geometry.Manifold.Orientation.Pullback
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation signs of fixed-point-free sphere diffeomorphisms
 
-On a positive-dimensional unit sphere, a fixed-point-free `C¹` diffeomorphism has
-orientation sign `(-1)^(n+1)` (`orientationSign_sphere_eq_neg_one_pow_of_forall_ne_self`).
-A nonidentity element of a free `C¹` action has this sign
-(`orientationSign_smul_sphere_of_ne_one`), so a free `C¹` action in odd dimension
-preserves every orientation (`isOrientationPreservingAt_smul_sphere`). This gives
-orientation descent in `Sphere/Quotient.lean`.
+On a positive-dimensional unit sphere, a fixed-point-free $`C^1` diffeomorphism has orientation sign
+$`(-1)^{n+1}`
+({forward (full := TauCeti.Manifold.Orientation.orientationSign_sphere_eq_neg_one_pow_of_forall_ne_self)}`orientationSign_sphere_eq_neg_one_pow_of_forall_ne_self`).
+A nonidentity element of a free $`C^1` action has this sign
+({forward (full := TauCeti.Manifold.Orientation.orientationSign_smul_sphere_of_ne_one)}`orientationSign_smul_sphere_of_ne_one`),
+so a free $`C^1` action in odd dimension preserves every orientation
+({forward (full := TauCeti.Manifold.Orientation.isOrientationPreservingAt_smul_sphere)}`isOrientationPreservingAt_smul_sphere`).
+This gives orientation descent in
+{module -checked}`TauCeti.Geometry.Manifold.Orientation.Sphere.Quotient`.
 
-The argument uses `ContinuousMap.homotopic_of_forall_ne_neg`, the homological degree,
-and `Manifold.Orientation.orientationSign_neg_sphere`, whose smooth mapping degree
-counterpart is `Manifold.Orientation.degree_neg_sphere`.
+The argument uses {name}`ContinuousMap.homotopic_of_forall_ne_neg`, the homological degree, and
+{name (full := TauCeti.Manifold.Orientation.orientationSign_neg_sphere)}`Manifold.Orientation.orientationSign_neg_sphere`,
+whose smooth mapping degree counterpart is
+{name (full := TauCeti.Manifold.Orientation.degree_neg_sphere)}`Manifold.Orientation.degree_neg_sphere`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 1.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -89,8 +96,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 local notation "S" => sphere (0 : E) 1
 
-/-- At every point of a positive-dimensional unit sphere, a fixed-point-free `C¹`
-diffeomorphism has orientation sign `(-1)^(n+1)`. -/
+/-- At every point of a positive-dimensional unit sphere, a fixed-point-free $`C^1`
+diffeomorphism has orientation sign $`(-1)^{n+1}`. -/
 theorem orientationSign_sphere_eq_neg_one_pow_of_forall_ne_self [NeZero n]
     (o : Orientation (𝓡 n) S (Fin n)) (f : S ≃ₘ^1⟮𝓡 n, 𝓡 n⟯ S)
     (hf : ∀ x, f x ≠ x) (x : S) :
@@ -128,7 +135,7 @@ theorem orientationSign_sphere_eq_neg_one_pow_of_forall_ne_self [NeZero n]
 variable {G : Type*} [Group G] [MulAction G (sphere (0 : E) 1)]
   [IsCancelSMul G (sphere (0 : E) 1)] [ContMDiffConstSMul (𝓡 n) 1 G (sphere (0 : E) 1)]
 
-/-- A nonidentity element of a free `C¹` sphere action has sign `(-1)^(n+1)`. -/
+/-- A nonidentity element of a free $`C^1` sphere action has sign $`(-1)^{n+1}`. -/
 theorem orientationSign_smul_sphere_of_ne_one [NeZero n]
     (o : Orientation (𝓡 n) S (Fin n)) {g : G} (hg : g ≠ 1) (x : S) :
     orientationSign o o (g • ·) x = (-1) ^ (n + 1) := by
@@ -138,7 +145,7 @@ theorem orientationSign_smul_sphere_of_ne_one [NeZero n]
   rw [Diffeomorph.constSmul_apply] at hy
   exact hg (IsCancelSMul.eq_one_of_smul hy)
 
-/-- A free `C¹` action on an odd-dimensional unit sphere preserves every orientation. -/
+/-- A free $`C^1` action on an odd-dimensional unit sphere preserves every orientation. -/
 theorem isOrientationPreservingAt_smul_sphere (hn : Odd n)
     (o : Orientation (𝓡 n) S (Fin n)) (g : G) (x : S) :
     IsOrientationPreservingAt o o (g • ·) x := by

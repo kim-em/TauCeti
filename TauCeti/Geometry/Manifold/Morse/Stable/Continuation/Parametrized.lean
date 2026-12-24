@@ -6,113 +6,123 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces of broken continuation trajectories along a homotopy
 
-Let `f₀` be a smooth function on a compact boundaryless manifold `M` and `f₁` a Morse function on
-a compact boundaryless manifold `M'`, with adapted pseudo-gradients `X₀` and `X₁`, and let
-`Φ : [0, 1] × M → M'` be a homotopy between the maps `Φ 0` and `Φ 1`. The spaces of broken
-continuation trajectories along each map `Φ λ`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) carry the continuation chain systems
-whose continuation maps model the direct maps `(Φ λ)_*` of Morse homology with DG coefficients.
-Comparing the two ends of `Φ` takes one more dimension: the continuation trajectories along all the
-maps `Φ λ` at once. This file constructs these spaces, in every dimension, with the composition
-maps and the two end inclusions of the spaces `H x y` of a parametrized chain system
-(`TauCeti.ParametrizedChainSystem`) between the continuation chain systems along `Φ 0` and along
-`Φ 1`.
+Let $`f_0` be a smooth function on a compact boundaryless manifold $`M` and $`f_1` a Morse function
+on a compact boundaryless manifold $`M'`, with adapted pseudo-gradients $`X_0` and $`X_1`, and let
+$`\Phi : [0, 1] \times M \to M'` be a homotopy between the maps $`\Phi 0` and $`\Phi 1`. The spaces
+of broken continuation trajectories along each map $`\Phi(\lambda)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) carry the continuation chain
+systems whose continuation maps model the direct maps $`\Phi(\lambda)_*` of Morse homology with DG
+coefficients. Comparing the two ends of $`\Phi` takes one more dimension: the continuation
+trajectories along all the maps $`\Phi(\lambda)` at once. This file constructs these spaces, in
+every dimension, with the composition maps and the two end inclusions of the spaces $`H(x, y)` of a
+parametrized chain system
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.ParametrizedChainSystem`)
+between the continuation chain systems along $`\Phi 0` and along $`\Phi 1`.
 
-The **parametrized space** along `Φ` from `p` to `r`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) consists of the triples `(λ, a, b)` of a
-parameter `λ ∈ [0, 1]`, a broken half-trajectory `a` of `X₀` leaving `p` (a point of the Latour
-cell of `p` for `X₀`) and a broken half-trajectory `b` of `-X₁` leaving `r` (a point of the Latour
-cell of `r` for `-X₁`) such that `Φ λ` sends the end of `a` to the end of `b`. Its slice at `λ` is
-the continuation space along `Φ λ`: including the latter at the parameter `λ`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl`) is a closed embedding onto the
-configurations with parameter `λ`
-(`TauCeti.IsAdaptedPseudoGradient.isClosedEmbedding_morseParametrizedSpaceIncl`,
-`TauCeti.IsAdaptedPseudoGradient.range_morseParametrizedSpaceIncl`). Its unbroken interior, where
-`0 < λ < 1` and neither half-trajectory is broken, is a copy of the parametrized intersection
-`{(λ, y) | 0 < λ < 1, y ∈ W^u_{X₀}(p), Φ λ y ∈ W^s_{X₁}(r)}`
-(`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary`), and so
-is the same set of pairs read in `ℝ × M` through any `Ψ : ℝ → M → M'` agreeing with `Φ` on
-`[0, 1] × M`
-(`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary_uncurry`),
-the form in which a smooth homotopy cuts out a manifold. It is
-compact when `f₀` is also Morse, `X₀` and `X₁` are Morse–Smale, and the countably many levels
-contain no critical points
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseParametrizedSpace`).
+The *parametrized space* along $`\Phi` from $`p` to $`r`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) consists of the triples
+$`(\lambda, a, b)` of a parameter $`\lambda \in [0, 1]`, a broken half-trajectory $`a` of $`X_0`
+leaving $`p` (a point of the Latour cell of $`p` for $`X_0`) and a broken half-trajectory $`b` of
+$`-X_1` leaving $`r` (a point of the Latour cell of $`r` for $`-X_1`) such that $`\Phi(\lambda)`
+sends the end of $`a` to the end of $`b`. Its slice at $`\lambda` is the continuation space along
+$`\Phi(\lambda)`: including the latter at the parameter $`\lambda`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl`) is a closed embedding onto
+the configurations with parameter $`\lambda`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isClosedEmbedding_morseParametrizedSpaceIncl`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.range_morseParametrizedSpaceIncl`). Its unbroken interior,
+where $`0 < \lambda < 1` and neither half-trajectory is broken, is a copy of the parametrized
+intersection
+$`\{(\lambda, y) \mid 0 < \lambda < 1,\ y \in W^u_{X_0}(p),\ \Phi(\lambda, y) \in W^s_{X_1}(r)\}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary`),
+and so is the same set of pairs read in $`\mathbb{R} \times M` through any
+$`\Psi : \mathbb{R} \to M \to M'` agreeing with $`\Phi` on $`[0, 1] \times M`
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary_uncurry`),
+the form in which a smooth homotopy cuts out a manifold. It is compact when $`f_0` is also Morse,
+$`X_0` and $`X_1` are Morse–Smale, and the countably many levels contain no critical points
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseParametrizedSpace`).
 
-As for a single map, a configuration breaks at the source, along a broken trajectory of `X₀`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp`), or at the target, along a
-broken trajectory of `X₁` (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp`);
-neither changes the parameter. At the parameter `λ` they are the composition maps of the
-continuation space along `Φ λ`, placed at `λ`, so their laws are those of the continuation spaces
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp_assoc` and its siblings).
-With the composition maps `ι` and `ι'` of the trajectory spaces of `X₀` and of `X₁`, the
-composition maps `κ_λ` and `κ'_λ` of the continuation spaces along `Φ λ` and the end inclusions
-`j_λ`, they satisfy the laws that make the parametrized sum of a parametrized chain system a cycle
-(`TauCeti.cubicalChainDifferential_parametrizedChainSum`):
+As for a single map, a configuration breaks at the source, along a broken trajectory of $`X_0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp`), or at the target,
+along a broken trajectory of $`X_1`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp`); neither changes the
+parameter. At the parameter $`\lambda` they are the composition maps of the continuation space along
+$`\Phi(\lambda)`, placed at $`\lambda`, so their laws are those of the continuation spaces
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp_assoc` and its siblings).
+With the composition maps $`\iota` and $`\iota'` of the trajectory spaces of $`X_0` and of $`X_1`,
+the composition maps $`\kappa_\lambda` and $`\kappa'_\lambda` of the continuation spaces along
+$`\Phi(\lambda)` and the end inclusions $`j_\lambda`, they satisfy the laws that make the
+parametrized sum of a parametrized chain system a cycle
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_parametrizedChainSum`):
 
-* `κH (ι (a, b), c) = κH (a, κH (b, c))`
-  (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp_assoc`);
-* `κH' (κH (a, b), c) = κH (a, κH' (b, c))`
-  (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_sourceComp`);
-* `κH' (κH' (a, b), c) = κH' (a, ι' (b, c))`
-  (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_assoc`);
-* `j_λ (κ_λ (u, v)) = κH (u, j_λ v)` and `j_λ (κ'_λ (u, v)) = κH' (j_λ u, v)`
-  (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceSourceComp`,
-  `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceTargetComp`).
+* $`\kappa_H(\iota(a, b), c) = \kappa_H(a, \kappa_H(b, c))`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp_assoc`);
+* $`\kappa_H'(\kappa_H(a, b), c) = \kappa_H(a, \kappa_H'(b, c))`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_sourceComp`);
+* $`\kappa_H'(\kappa_H'(a, b), c) = \kappa_H'(a, \iota'(b, c))`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_assoc`);
+* $`j_\lambda(\kappa_\lambda(u, v)) = \kappa_H(u, j_\lambda(v))` and
+  $`j_\lambda(\kappa'_\lambda(u, v)) = \kappa_H'(j_\lambda(u), v)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceSourceComp`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceTargetComp`).
 
-The **boundary** of the parametrized space, the configurations at the ends `λ = 0` and `λ = 1` or
-with a broken half-trajectory (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary`),
-is exactly the union of the images of the two end inclusions and of the two kinds of composition
-maps, when the levels avoid the critical values and are dense between them
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary_eq_iUnion_range`).
+The *boundary* of the parametrized space, the configurations at the ends $`\lambda = 0` and
+$`\lambda = 1` or with a broken half-trajectory
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary`), is exactly the union of
+the images of the two end inclusions and of the two kinds of composition maps, when the levels avoid
+the critical values and are dense between them
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary_eq_iUnion_range`).
 
-Neither the fundamental chains of these spaces nor their evaluation into Moore loops is
-constructed here. The chains are the input of a parametrized chain system, and the push-forwards
-of such chains along an evaluation form a parametrized cocycle
-(`TauCeti.ParametrizedChainSystem.parametrizedCocycle`), the chain homotopy between the
-continuation maps along `Φ 0` and along `Φ 1`.
+Neither the fundamental chains of these spaces nor their evaluation into Moore loops is constructed
+here. The chains are the input of a parametrized chain system, and the push-forwards of such chains
+along an evaluation form a parametrized cocycle
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.ParametrizedChainSystem.parametrizedCocycle`),
+the chain homotopy between the continuation maps along $`\Phi 0` and along $`\Phi 1`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`: the space of broken continuation
-  trajectories along the homotopy `Φ` from `p` to `r`.
-* `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary`: its configurations at the ends
-  of the homotopy or with a broken half-trajectory.
-* `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl`: the inclusion of the continuation
-  space along `Φ λ` as the slice at `λ`.
-* `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp`,
-  `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp`: the composition maps,
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`: the space of broken
+  continuation trajectories along the homotopy $`\Phi` from $`p` to $`r`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary`: its configurations at
+  the ends of the homotopy or with a broken half-trajectory.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl`: the inclusion of the
+  continuation space along $`\Phi(\lambda)` as the slice at $`\lambda`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp`: the composition maps,
   breaking at the source and at the target.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp_assoc`,
-  `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_sourceComp`,
-  `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_assoc`: the composition maps
-  are associative.
-* `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceSourceComp`,
-  `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceTargetComp`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceSourceComp_assoc`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_sourceComp`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceTargetComp_assoc`: the composition
+  maps are associative.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceSourceComp`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceIncl_morseContinuationSpaceTargetComp`:
   the slice inclusions commute with the composition maps.
-* `TauCeti.IsAdaptedPseudoGradient.isClosedEmbedding_morseParametrizedSpaceIncl`,
-  `TauCeti.IsAdaptedPseudoGradient.range_morseParametrizedSpaceIncl`: the slice inclusion at `λ` is
-  a closed embedding onto the configurations with parameter `λ`.
-* `TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary_eq_iUnion_range`: the boundary
-  is the union of the images of the end inclusions and of the composition maps.
-* `TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary`: the
-  unbroken interior is a copy of the parametrized intersection.
-* `TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary_uncurry`:
-  the same, read in `ℝ × M` through a family `Ψ : ℝ → M → M'` agreeing with `Φ` on `[0, 1] × M`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseParametrizedSpace`: for Morse
-  functions with Morse–Smale pseudo-gradients and regular levels, the parametrized spaces are
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isClosedEmbedding_morseParametrizedSpaceIncl`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.range_morseParametrizedSpaceIncl`: the slice inclusion
+  at $`\lambda` is a closed embedding onto the configurations with parameter $`\lambda`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceBoundary_eq_iUnion_range`: the
+  boundary is the union of the images of the end inclusions and of the composition maps.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary`:
+  the unbroken interior is a copy of the parametrized intersection.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseParametrizedSpaceBoundary_uncurry`:
+  the same, read in $`\mathbb{R} \times M` through a family $`\Psi : \mathbb{R} \to M \to M'`
+  agreeing with $`\Phi` on $`[0, 1] \times M`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseParametrizedSpace`: for
+  Morse functions with Morse–Smale pseudo-gradients and regular levels, the parametrized spaces are
   compact.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 6 (the parametrized spaces
@@ -146,20 +156,22 @@ section Space
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (Φ : C(I × M, M'))
   (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (c₀ c₁ : ι → ℝ)
 
-/-- **The space of broken continuation trajectories along the homotopy `Φ` from `p` to `r`**: the
-triples of a parameter `λ ∈ [0, 1]`, a broken half-trajectory of `X₀` leaving `p`, recorded on the
-levels `c₀` of `f₀` (a point of the Latour cell of `p` for `X₀`), and a broken half-trajectory of
-`-X₁` leaving `r`, recorded on the levels `-c₁` of `-f₁` (a point of the Latour cell of `r` for
-`-X₁`), such that `Φ λ` sends the end of the first to the end of the second. Its slice at `λ` is
-the continuation space along `Φ λ`. -/
+/-- *The space of broken continuation trajectories along the homotopy {lean}`Φ` from {lean}`p` to
+{lean}`r`*: the triples of a parameter $`\lambda \in [0, 1]`, a broken half-trajectory of {lean}`X₀`
+leaving {lean}`p`, recorded on the levels {lean}`c₀` of {lean}`f₀` (a point of the Latour cell of
+{lean}`p` for {lean}`X₀`), and a broken half-trajectory of $`-X_1` leaving {lean}`r`, recorded on
+the levels $`-c_1` of $`-f_1` (a point of the Latour cell of {lean}`r` for $`-X_1`), such that
+$`\Phi(\lambda)` sends the end of the first to the end of the second. Its slice at $`\lambda` is the
+continuation space along $`\Phi(\lambda)`.
+-/
 def morseParametrizedSpace (p : M) (r : M') :
     Set (I × (hX₀.morseLatourCell c₀ p × (hX₁.neg hf₁).morseLatourCell (-c₁) r)) :=
   {w | Φ (w.1, (w.2.1 : M × (c₀ ⁻¹' Iio (f₀ p) → M)).1) =
     (w.2.2 : M' × ((-c₁) ⁻¹' Iio ((-f₁) r) → M')).1}
 
-/-- **The boundary of the parametrized space from `p` to `r`**: its configurations at one of the
-two ends `λ = 0` and `λ = 1` of the homotopy, or in which one of the two half-trajectories is
-broken, that is, lies in the boundary of its Latour cell. -/
+/-- *The boundary of the parametrized space from {lean}`p` to {lean}`r`*: its configurations at one
+of the two ends $`\lambda = 0` and $`\lambda = 1` of the homotopy, or in which one of the two
+half-trajectories is broken, that is, lies in the boundary of its Latour cell. -/
 def morseParametrizedSpaceBoundary (p : M) (r : M') :
     Set (hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r) :=
   {w | w.val.1 = 0 ∨ w.val.1 = 1 ∨ w.val.2.1 ∈ hX₀.morseLatourCellBoundary c₀ p ∨
@@ -185,10 +197,10 @@ theorem mem_morseParametrizedSpaceBoundary {p : M} {r : M'}
         w.val.2.2 ∈ (hX₁.neg hf₁).morseLatourCellBoundary (-c₁) r :=
   Iff.rfl
 
-/-- **The unbroken interior configurations.** A configuration lies outside the boundary of the
-parametrized space exactly when its parameter lies in the open interval `(0, 1)` and both of its
-half-trajectories are unbroken: the first records a point of the unstable manifold of `p` for `X₀`,
-and the second a point of the unstable manifold of `r` for `-X₁`. -/
+/-- *The unbroken interior configurations.* A configuration lies outside the boundary of the
+parametrized space exactly when its parameter lies in the open interval $`(0, 1)` and both of its
+half-trajectories are unbroken: the first records a point of the unstable manifold of {lean}`p` for
+{lean}`X₀`, and the second a point of the unstable manifold of {lean}`r` for $`-X_1`. -/
 theorem notMem_morseParametrizedSpaceBoundary {p : M} {r : M'}
     {w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r} :
     w ∉ hX₀.morseParametrizedSpaceBoundary Φ hX₁ hf₁ c₀ c₁ p r ↔
@@ -200,9 +212,11 @@ theorem notMem_morseParametrizedSpaceBoundary {p : M} {r : M'}
   simp only [mem_morseParametrizedSpaceBoundary, mem_morseLatourCellBoundary, not_or, not_not,
     mem_Ioo, unitInterval.pos_iff_ne_zero, unitInterval.lt_one_iff_ne_one, and_assoc, ne_eq]
 
-/-- **The end of an unbroken interior configuration from `p` to `r`**: its parameter lies in
-`(0, 1)`, the end of its half-trajectory of `X₀` lies in the unstable manifold of `p` for `X₀`, and
-`Φ λ` sends it into the stable manifold of `r` for `X₁`. -/
+/-- *The end of an unbroken interior configuration from {lean}`p` to {lean}`r`*: its parameter lies
+in $`(0, 1)`, the end of its half-trajectory of {lean}`X₀` lies in the unstable manifold of
+{lean}`p` for {lean}`X₀`, and $`\Phi(\lambda)` sends it into the stable manifold of {lean}`r` for
+{lean}`X₁`.
+-/
 theorem mem_inter_preimage_stableSet_of_notMem_morseParametrizedSpaceBoundary
     {p : M} {r : M'} {w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r}
     (hw : w ∉ hX₀.morseParametrizedSpaceBoundary Φ hX₁ hf₁ c₀ c₁ p r) :
@@ -213,11 +227,11 @@ theorem mem_inter_preimage_stableSet_of_notMem_morseParametrizedSpaceBoundary
   rw [mem_preimage, hX₁.stableSet_eq_unstableSet_neg hf₁, mem_morseParametrizedSpace.1 w.property]
   exact ((hX₁.neg hf₁).mem_morseUnstableRecords.1 h₁).1
 
-/-- **The unbroken interior of a parametrized space along `Φ` is the parametrized intersection.**
-Reading off the parameter and the end of the half-trajectory of `X₀` identifies the unbroken
-interior configurations from `p` to `r` with the pairs `(λ, y)` of a parameter `0 < λ < 1` and a
-point `y` of the unstable manifold of `p` for `X₀` that `Φ λ` sends into the stable manifold of `r`
-for `X₁`. -/
+/-- *The unbroken interior of a parametrized space along {lean}`Φ` is the parametrized
+intersection.* Reading off the parameter and the end of the half-trajectory of {lean}`X₀` identifies
+the unbroken interior configurations from {lean}`p` to {lean}`r` with the pairs $`(\lambda, y)` of a
+parameter $`0 < \lambda < 1` and a point $`y` of the unstable manifold of {lean}`p` for {lean}`X₀`
+that $`\Phi(\lambda)` sends into the stable manifold of {lean}`r` for {lean}`X₁`. -/
 theorem exists_homeomorph_compl_morseParametrizedSpaceBoundary (p : M) (r : M') :
     ∃ Ψ : ↥(hX₀.morseParametrizedSpaceBoundary Φ hX₁ hf₁ c₀ c₁ p r)ᶜ ≃ₜ
         ↥((Ioo 0 1 ×ˢ hX₀.flow.unstableSet p) ∩ Φ ⁻¹' hX₁.flow.stableSet r),
@@ -272,11 +286,12 @@ theorem exists_homeomorph_compl_morseParametrizedSpaceBoundary (p : M) (r : M') 
         fun_prop },
     fun _ ↦ rfl⟩
 
-/-- **The unbroken interior of a parametrized space, read in `ℝ × M`.** If `Ψ : ℝ → M → M'`
-agrees on `[0, 1] × M` with the homotopy `Φ`, reading off the parameter and the end of the
-half-trajectory of `X₀` identifies the unbroken interior configurations of the parametrized space
-from `p` to `r` along `Φ` with the pairs `(λ, y)` of `ℝ × M` with `0 < λ < 1`, `y ∈ W^u_{X₀}(p)`
-and `Ψ λ y ∈ W^s_{X₁}(r)`. -/
+/-- *The unbroken interior of a parametrized space, read in $`\mathbb{R} \times M`.* If
+$`\Psi : \mathbb{R} \to M \to M'` agrees on $`[0, 1] \times M` with the homotopy {lean}`Φ`, reading
+off the parameter and the end of the half-trajectory of {lean}`X₀` identifies the unbroken interior
+configurations of the parametrized space from {lean}`p` to {lean}`r` along {lean}`Φ` with the pairs
+$`(\lambda, y)` of $`\mathbb{R} \times M` with $`0 < \lambda < 1`, $`y \in W^u_{X_0}(p)` and
+$`\Psi(\lambda, y) \in W^s_{X_1}(r)`. -/
 theorem exists_homeomorph_compl_morseParametrizedSpaceBoundary_uncurry {Ψ : ℝ → M → M'}
     (hΨΦ : ∀ (t : I) (y : M), Ψ t y = Φ (t, y)) (p : M) (r : M') :
     ∃ Θ : ↥(hX₀.morseParametrizedSpaceBoundary Φ hX₁ hf₁ c₀ c₁ p r)ᶜ ≃ₜ
@@ -311,9 +326,9 @@ section Slice
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (Φ : C(I × M, M'))
   (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (c₀ c₁ : ι → ℝ)
 
-/-- **The slice inclusion at `λ`**: a continuation configuration along the map `Φ λ`, placed at
-the parameter `λ`. For `λ = 0` and `λ = 1` these are the inclusions `j₀` and `j₁` of the two ends
-of the homotopy. -/
+/-- *The slice inclusion at $`\lambda`*: a continuation configuration along the map
+$`\Phi(\lambda)`, placed at the parameter $`\lambda`. For $`\lambda = 0` and $`\lambda = 1` these
+are the inclusions $`j_0` and $`j_1` of the two ends of the homotopy. -/
 def morseParametrizedSpaceIncl (t : I) (p : M) (r : M') :
     C(hX₀.morseContinuationSpace (Φ.curry t) hX₁ hf₁ c₀ c₁ p r,
       hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r) where
@@ -323,16 +338,16 @@ def morseParametrizedSpaceIncl (t : I) (p : M) (r : M') :
 
 variable {hX₀ Φ hX₁ hf₁ c₀ c₁}
 
-/-- The configuration underlying the slice inclusion: the parameter `λ`, and the unchanged pair of
-half-trajectories. -/
+/-- The configuration underlying the slice inclusion: the parameter $`\lambda`, and the unchanged
+pair of half-trajectories. -/
 @[simp]
 theorem coe_morseParametrizedSpaceIncl_apply (t : I) (p : M) (r : M')
     (uv : hX₀.morseContinuationSpace (Φ.curry t) hX₁ hf₁ c₀ c₁ p r) :
     (hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ t p r uv).val = (t, uv.val) :=
   (rfl)
 
-/-- **The slice at `λ` is the image of the slice inclusion**: the configurations with parameter
-`λ` are exactly the continuation configurations along `Φ λ`. -/
+/-- *The slice at $`\lambda` is the image of the slice inclusion*: the configurations with parameter
+$`\lambda` are exactly the continuation configurations along $`\Phi(\lambda)`. -/
 theorem range_morseParametrizedSpaceIncl (t : I) (p : M) (r : M') :
     range (hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ t p r) = {w | w.val.1 = t} := by
   refine subset_antisymm (range_subset_iff.2 fun _ ↦ rfl) fun w (hw : w.val.1 = t) ↦ ?_
@@ -340,7 +355,7 @@ theorem range_morseParametrizedSpaceIncl (t : I) (p : M) (r : M') :
   obtain rfl : s = t := hw
   exact ⟨⟨uv, mem_morseContinuationSpace.2 ((Φ.curry_apply s _).trans hsuv)⟩, rfl⟩
 
-/-- **The slice inclusion at `λ` is a closed embedding.** -/
+/-- *The slice inclusion at $`\lambda` is a closed embedding.* -/
 theorem isClosedEmbedding_morseParametrizedSpaceIncl (t : I) (p : M) (r : M') :
     IsClosedEmbedding (hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ t p r) := by
   refine ⟨?_, ?_⟩
@@ -351,7 +366,7 @@ theorem isClosedEmbedding_morseParametrizedSpaceIncl (t : I) (p : M) (r : M') :
   · rw [range_morseParametrizedSpaceIncl]
     exact isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
 
-/-- **The slice inclusions at the two ends take values in the boundary.** -/
+/-- *The slice inclusions at the two ends take values in the boundary.* -/
 theorem morseParametrizedSpaceIncl_mem_morseParametrizedSpaceBoundary {t : I} (ht : t = 0 ∨ t = 1)
     {p : M} {r : M'} (uv : hX₀.morseContinuationSpace (Φ.curry t) hX₁ hf₁ c₀ c₁ p r) :
     hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ t p r uv ∈
@@ -360,7 +375,7 @@ theorem morseParametrizedSpaceIncl_mem_morseParametrizedSpaceBoundary {t : I} (h
   · exact Or.inl ht
   · exact Or.inr (Or.inl ht)
 
-/-- **The images of the two end inclusions are disjoint.** -/
+/-- *The images of the two end inclusions are disjoint.* -/
 theorem disjoint_range_morseParametrizedSpaceIncl_zero_one (p : M) (r : M') :
     Disjoint (range (hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ 0 p r))
       (range (hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ 1 p r)) := by
@@ -378,11 +393,12 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (Φ : C(I × M, M'))
   (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
   (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E') f₁), c₁ i ≠ f₁ x)
 
-/-- **The composition maps breaking at the source**: a broken trajectory of `X₀` from `x` to `y`,
-followed by a configuration from `y` to `r` at the parameter `λ`, is their composite as a
-continuation configuration along `Φ λ`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp`), placed at `λ`: the
-trajectories are concatenated at `y` by the composition maps of the Latour cells of `X₀`. -/
+/-- *The composition maps breaking at the source*: a broken trajectory of {lean}`X₀` from {lean}`x`
+to {lean}`y`, followed by a configuration from {lean}`y` to {lean}`r` at the parameter $`\lambda`,
+is their composite as a continuation configuration along $`\Phi(\lambda)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp`), placed at $`\lambda`:
+the trajectories are concatenated at {lean}`y` by the composition maps of the Latour cells of
+{lean}`X₀`. -/
 noncomputable def morseParametrizedSpaceSourceComp
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x) (x y : criticalPoints 𝓘(ℝ, E) f₀)
     (r : M') :
@@ -398,7 +414,7 @@ noncomputable def morseParametrizedSpaceSourceComp
     fun_prop
 
 /-- The configuration underlying a composite breaking at the source: the unchanged parameter, the
-composite in the Latour cell of `X₀`, and the unchanged half-trajectory of `-X₁`. -/
+composite in the Latour cell of {lean}`X₀`, and the unchanged half-trajectory of $`-X_1`. -/
 @[simp]
 theorem coe_morseParametrizedSpaceSourceComp_apply (x y : criticalPoints 𝓘(ℝ, E) f₀) (r : M')
     (w : hX₀.morseBrokenTrajectorySpace c₀ x y × hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ y r) :
@@ -407,12 +423,13 @@ theorem coe_morseParametrizedSpaceSourceComp_apply (x y : criticalPoints 𝓘(�
   simp only [morseParametrizedSpaceSourceComp, ContinuousMap.coe_mk,
     coe_morseParametrizedSpaceIncl_apply, coe_morseContinuationSpaceSourceComp_apply]
 
-/-- **The composition maps breaking at the target**: a configuration from `p` to `y` at the
-parameter `λ`, followed by a broken trajectory of `X₁` from `y` to `z`, is their composite as a
-continuation configuration along `Φ λ`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp`), placed at `λ`. Read
-backwards, the trajectory is a broken trajectory of `-X₁` from `z` to `y`, put in front of the
-half-trajectory of `-X₁` leaving `y` by the composition maps of the Latour cells of `-X₁`. -/
+/-- *The composition maps breaking at the target*: a configuration from {lean}`p` to {lean}`y` at
+the parameter $`\lambda`, followed by a broken trajectory of {lean}`X₁` from {lean}`y` to {lean}`z`,
+is their composite as a continuation configuration along $`\Phi(\lambda)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp`), placed at $`\lambda`.
+Read backwards, the trajectory is a broken trajectory of $`-X_1` from {lean}`z` to {lean}`y`, put in
+front of the half-trajectory of $`-X_1` leaving {lean}`y` by the composition maps of the Latour
+cells of $`-X_1`. -/
 noncomputable def morseParametrizedSpaceTargetComp
     (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E') f₁), c₁ i ≠ f₁ x) (p : M)
     (y z : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -428,8 +445,8 @@ noncomputable def morseParametrizedSpaceTargetComp
     fun_prop
 
 /-- The configuration underlying a composite breaking at the target: the unchanged parameter and
-half-trajectory of `X₀`, and the composite in the Latour cell of `-X₁` of the backward reading of
-the trajectory of `X₁`. -/
+half-trajectory of {lean}`X₀`, and the composite in the Latour cell of $`-X_1` of the backward
+reading of the trajectory of {lean}`X₁`. -/
 @[simp]
 theorem coe_morseParametrizedSpaceTargetComp_apply (p : M) (y z : criticalPoints 𝓘(ℝ, E') f₁)
     (w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p y × hX₁.morseBrokenTrajectorySpace c₁ y z) :
@@ -443,9 +460,10 @@ theorem coe_morseParametrizedSpaceTargetComp_apply (p : M) (y z : criticalPoints
   -- The two sides differ only in proof arguments.
   rfl
 
-/-- **The composition maps breaking at the source are associative** with the composition maps of
-the trajectory spaces of `X₀`, in the form of the hypothesis `hκH` of
-`TauCeti.cubicalChainDifferential_parametrizedChainSum`. -/
+/-- *The composition maps breaking at the source are associative* with the composition maps of the
+trajectory spaces of {lean}`X₀`, in the form of the hypothesis $`h\kappa_H` of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_parametrizedChainSum`.
+-/
 theorem morseParametrizedSpaceSourceComp_assoc (x w z : criticalPoints 𝓘(ℝ, E) f₀) (r : M')
     (a : hX₀.morseBrokenTrajectorySpace c₀ x w) (b : hX₀.morseBrokenTrajectorySpace c₀ w z)
     (d : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ z r) :
@@ -456,9 +474,11 @@ theorem morseParametrizedSpaceSourceComp_assoc (x w z : criticalPoints 𝓘(ℝ,
   congrArg (hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ d.val.1 x r)
     (hX₀.morseContinuationSpaceSourceComp_assoc (Φ.curry d.val.1) hX₁ hf₁ hc₀ x w z r a b _)
 
-/-- **The two kinds of composition maps commute**: breaking at the source and then at the target
-is breaking at the target and then at the source, in the form of the hypothesis `hκHκH'` of
-`TauCeti.cubicalChainDifferential_parametrizedChainSum`. -/
+/-- *The two kinds of composition maps commute*: breaking at the source and then at the target is
+breaking at the target and then at the source, in the form of the hypothesis $`h\kappa_H\kappa_H'`
+of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_parametrizedChainSum`.
+-/
 theorem morseParametrizedSpaceTargetComp_sourceComp (x w : criticalPoints 𝓘(ℝ, E) f₀)
     (z y : criticalPoints 𝓘(ℝ, E') f₁) (a : hX₀.morseBrokenTrajectorySpace c₀ x w)
     (b : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ w z)
@@ -471,9 +491,10 @@ theorem morseParametrizedSpaceTargetComp_sourceComp (x w : criticalPoints 𝓘(�
     (hX₀.morseContinuationSpaceTargetComp_sourceComp (Φ.curry b.val.1) hX₁ hf₁ hc₀ hc₁ x w z y a
       _ d)
 
-/-- **The composition maps breaking at the target are associative** with the composition maps of
-the trajectory spaces of `X₁`, in the form of the hypothesis `hκH'` of
-`TauCeti.cubicalChainDifferential_parametrizedChainSum`. -/
+/-- *The composition maps breaking at the target are associative* with the composition maps of the
+trajectory spaces of {lean}`X₁`, in the form of the hypothesis $`h\kappa_H'` of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_parametrizedChainSum`.
+-/
 theorem morseParametrizedSpaceTargetComp_assoc (p : M) (w z y : criticalPoints 𝓘(ℝ, E') f₁)
     (a : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p w)
     (b : hX₁.morseBrokenTrajectorySpace c₁ w z) (d : hX₁.morseBrokenTrajectorySpace c₁ z y) :
@@ -484,10 +505,12 @@ theorem morseParametrizedSpaceTargetComp_assoc (p : M) (w z y : criticalPoints �
   congrArg (hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ a.val.1 p y)
     (hX₀.morseContinuationSpaceTargetComp_assoc (Φ.curry a.val.1) hX₁ hf₁ hc₁ p w z y _ b d)
 
-/-- **The slice inclusions commute with breaking at the source**: a continuation configuration
-along `Φ λ` broken at the source, placed at `λ`, is the configuration placed at `λ` broken at the
-source. This is the hypothesis `hj₀κ`, respectively `hj₁κ`, of
-`TauCeti.cubicalChainDifferential_parametrizedChainSum` for `λ = 0`, respectively `λ = 1`. -/
+/-- *The slice inclusions commute with breaking at the source*: a continuation configuration along
+$`\Phi(\lambda)` broken at the source, placed at $`\lambda`, is the configuration placed at
+$`\lambda` broken at the source. This is the hypothesis $`hj_0\kappa`, respectively $`hj_1\kappa`,
+of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_parametrizedChainSum`
+for $`\lambda = 0`, respectively $`\lambda = 1`. -/
 theorem morseParametrizedSpaceIncl_morseContinuationSpaceSourceComp (t : I)
     (x z : criticalPoints 𝓘(ℝ, E) f₀) (r : M') (u : hX₀.morseBrokenTrajectorySpace c₀ x z)
     (v : hX₀.morseContinuationSpace (Φ.curry t) hX₁ hf₁ c₀ c₁ z r) :
@@ -497,10 +520,12 @@ theorem morseParametrizedSpaceIncl_morseContinuationSpaceSourceComp (t : I)
         (u, hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ t z r v) :=
   (rfl)
 
-/-- **The slice inclusions commute with breaking at the target**: a continuation configuration
-along `Φ λ` broken at the target, placed at `λ`, is the configuration placed at `λ` broken at the
-target. This is the hypothesis `hj₀κ'`, respectively `hj₁κ'`, of
-`TauCeti.cubicalChainDifferential_parametrizedChainSum` for `λ = 0`, respectively `λ = 1`. -/
+/-- *The slice inclusions commute with breaking at the target*: a continuation configuration along
+$`\Phi(\lambda)` broken at the target, placed at $`\lambda`, is the configuration placed at
+$`\lambda` broken at the target. This is the hypothesis $`hj_0\kappa'`, respectively $`hj_1\kappa'`,
+of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_parametrizedChainSum`
+for $`\lambda = 0`, respectively $`\lambda = 1`. -/
 theorem morseParametrizedSpaceIncl_morseContinuationSpaceTargetComp (t : I) (p : M)
     (z y : criticalPoints 𝓘(ℝ, E') f₁)
     (u : hX₀.morseContinuationSpace (Φ.curry t) hX₁ hf₁ c₀ c₁ p z)
@@ -522,9 +547,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {Φ : C(I × M, M')}
   (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
   (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E') f₁), c₁ i ≠ f₁ x)
 
-/-- **The composites breaking at the source lie in the boundary.** If the levels `c₀` are dense
-between `f₀ y` and `f₀ x`, a configuration broken at the source along a trajectory of `X₀` from `x`
-to `y` is broken. -/
+/-- *The composites breaking at the source lie in the boundary.* If the levels {lean}`c₀` are dense
+between {lean}`f₀ y` and {lean}`f₀ x`, a configuration broken at the source along a trajectory of
+{lean}`X₀` from {lean}`x` to {lean}`y` is broken. -/
 theorem morseParametrizedSpaceSourceComp_mem_morseParametrizedSpaceBoundary
     {x y : criticalPoints 𝓘(ℝ, E) f₀} {r : M'} (hdense : Ioo (f₀ y) (f₀ x) ⊆ closure (range c₀))
     (w : hX₀.morseBrokenTrajectorySpace c₀ x y × hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ y r) :
@@ -534,9 +559,9 @@ theorem morseParametrizedSpaceSourceComp_mem_morseParametrizedSpaceBoundary
   rw [coe_morseParametrizedSpaceSourceComp_apply hX₀ Φ hX₁ hf₁ hc₀]
   exact hX₀.morseLatourCellComp_mem_morseLatourCellBoundary hc₀ hdense _
 
-/-- **The composites breaking at the target are broken at the target.** If the levels `c₁` are
-dense between `f₁ z` and `f₁ y`, the half-trajectory of `X₁` of a configuration broken at the target
-along a trajectory of `X₁` from `y` to `z` is broken. -/
+/-- *The composites breaking at the target are broken at the target.* If the levels {lean}`c₁` are
+dense between {lean}`f₁ z` and {lean}`f₁ y`, the half-trajectory of {lean}`X₁` of a configuration
+broken at the target along a trajectory of {lean}`X₁` from {lean}`y` to {lean}`z` is broken. -/
 theorem snd_snd_morseParametrizedSpaceTargetComp_mem_morseLatourCellBoundary {p : M}
     {y z : criticalPoints 𝓘(ℝ, E') f₁} (hdense : Ioo (f₁ z) (f₁ y) ⊆ closure (range c₁))
     (w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p y × hX₁.morseBrokenTrajectorySpace c₁ y z) :
@@ -548,9 +573,9 @@ theorem snd_snd_morseParametrizedSpaceTargetComp_mem_morseLatourCellBoundary {p 
     (neg_apply_ne_of_forall_criticalPoints_ne hc₁) (x := Set.equivOfEq criticalPoints_neg.symm z)
     (y := Set.equivOfEq criticalPoints_neg.symm y) (Ioo_neg_neg_subset_closure_range_neg hdense) _
 
-/-- **The composites breaking at the target lie in the boundary.** If the levels `c₁` are dense
-between `f₁ z` and `f₁ y`, a configuration broken at the target along a trajectory of `X₁` from `y`
-to `z` is broken. -/
+/-- *The composites breaking at the target lie in the boundary.* If the levels {lean}`c₁` are dense
+between {lean}`f₁ z` and {lean}`f₁ y`, a configuration broken at the target along a trajectory of
+{lean}`X₁` from {lean}`y` to {lean}`z` is broken. -/
 theorem morseParametrizedSpaceTargetComp_mem_morseParametrizedSpaceBoundary {p : M}
     {y z : criticalPoints 𝓘(ℝ, E') f₁} (hdense : Ioo (f₁ z) (f₁ y) ⊆ closure (range c₁))
     (w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p y × hX₁.morseBrokenTrajectorySpace c₁ y z) :
@@ -559,13 +584,14 @@ theorem morseParametrizedSpaceTargetComp_mem_morseParametrizedSpaceBoundary {p :
   Or.inr (Or.inr (Or.inr
     (snd_snd_morseParametrizedSpaceTargetComp_mem_morseLatourCellBoundary hc₁ hdense w)))
 
-/-- **The boundary of a parametrized space is the union of the images of the end inclusions and of
-the composition maps.** If no level of `c₀` is a critical value of `f₀`, no level of `c₁` is a
-critical value of `f₁`, and the levels are dense between the critical values, a configuration from
-`x` to `r` lies in the boundary exactly when it is a continuation configuration along `Φ 0` or
-along `Φ 1` placed at that end, or it is broken at the source, along a trajectory of `X₀` from `x`
-to some critical point `y` of `f₀`, or at the target, along a trajectory of `X₁` from some critical
-point `y` of `f₁` to `r`. -/
+/-- *The boundary of a parametrized space is the union of the images of the end inclusions and of
+the composition maps.* If no level of {lean}`c₀` is a critical value of {lean}`f₀`, no level of
+{lean}`c₁` is a critical value of {lean}`f₁`, and the levels are dense between the critical values,
+a configuration from {lean}`x` to {lean}`r` lies in the boundary exactly when it is a continuation
+configuration along $`\Phi 0` or along $`\Phi 1` placed at that end, or it is broken at the source,
+along a trajectory of {lean}`X₀` from {lean}`x` to some critical point $`y` of {lean}`f₀`, or at the
+target, along a trajectory of {lean}`X₁` from some critical point $`y` of {lean}`f₁` to {lean}`r`.
+-/
 theorem morseParametrizedSpaceBoundary_eq_iUnion_range (x : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁)
     (hdense₀ : ∀ y : criticalPoints 𝓘(ℝ, E) f₀, Ioo (f₀ y) (f₀ x) ⊆ closure (range c₀))
@@ -614,11 +640,11 @@ end Boundary
 
 /-! ### Compactness -/
 
-/-- **The parametrized spaces of Morse–Smale pseudo-gradients are compact.** If `X₀` and `X₁` are
-Morse–Smale and the countably many levels `c₀` and `c₁` contain no critical point of `f₀` and of
-`f₁` respectively, every parametrized space is compact: it is the closed subset of the product of
-`[0, 1]` and two compact Latour cells where `Φ λ` sends the end of the first half-trajectory to
-the end of the second. -/
+/-- *The parametrized spaces of Morse–Smale pseudo-gradients are compact.* If {lean}`X₀` and
+{lean}`X₁` are Morse–Smale and the countably many levels {lean}`c₀` and {lean}`c₁` contain no
+critical point of {lean}`f₀` and of {lean}`f₁` respectively, every parametrized space is compact: it
+is the closed subset of the product of $`[0, 1]` and two compact Latour cells where $`\Phi(\lambda)`
+sends the end of the first half-trajectory to the end of the second. -/
 theorem IsMorseSmale.compactSpace_morseParametrizedSpace [Countable ι]
     {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁} (Φ : C(I × M, M'))
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)

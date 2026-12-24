@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.Quotient.Isospectral
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Eigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sunada's theorem for the weak eigenspaces
 
-Let a finite group `Q` act on a closed manifold `M` by isometries, and let `K₁`, `K₂` be
+Let a finite group $`Q` act on a closed manifold $`M` by isometries, and let $`K_1`, $`K_2` be
 almost-conjugate subgroups acting freely, with metrics on the orbit spaces making the orbit
-projections local isometries. Then the weak `μ`-eigenspaces
-(`TauCeti.Manifold.SobolevH1.weakEigenspace`) in `H¹(M ⧸ K₁)` and `H¹(M ⧸ K₂)` are linearly
-equivalent for every `μ` (`Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`), so they
-have the same dimension (`Subgroup.AlmostConjugate.finrank_weakEigenspace_eq`). This transfers the
-smooth version `Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`
-through `TauCeti.Manifold.SobolevH1.weakEigenspaceEquiv` on both quotients.
+projections local isometries. Then the weak $`\mu`-eigenspaces
+({name}`TauCeti.Manifold.SobolevH1.weakEigenspace`) in $`H^1(M / K_1)` and $`H^1(M / K_2)` are
+linearly equivalent for every $`\mu`
+({forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`), so they have the same
+dimension ({forward}`Subgroup.AlmostConjugate.finrank_weakEigenspace_eq`). This transfers the smooth
+version {name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami`
+through {name}`TauCeti.Manifold.SobolevH1.weakEigenspaceEquiv` on both quotients.
 
 ## Main results
 
-* `Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`,
-  `Subgroup.AlmostConjugate.finrank_weakEigenspace_eq`: Sunada's theorem for the weak eigenspaces.
+* {forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`,
+  {forward}`Subgroup.AlmostConjugate.finrank_weakEigenspace_eq`: Sunada's theorem for the weak
+  eigenspaces.
 
 ## References
 
-* T. Sunada, *Riemannian coverings and isospectral manifolds*, Ann. of Math. **121** (1985),
+* T. Sunada, _Riemannian coverings and isospectral manifolds_, Ann. of Math. *121* (1985),
   169–186.
-* P. Bérard, *Transplantation et isospectralité I*, Séminaire de Théorie spectrale et
-  géométrie **9** (1990–1991), §II, Theorem 17, p. 159.
+* P. Bérard, _Transplantation et isospectralité I_, Séminaire de Théorie spectrale et
+  géométrie *9* (1990–1991), §II, Theorem 17, p. 159.
 -/
 
 public section
@@ -63,11 +68,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfInfty
 
-/-- **Sunada's theorem** for the weak eigenspaces. Let a finite group `Q` act on a closed manifold
-`M` by isometries, and let `K₁`, `K₂` be almost-conjugate subgroups of `Q` acting freely on `M`.
-Give the orbit spaces `M ⧸ K₁` and `M ⧸ K₂` smooth metrics for which the orbit projections are
-local Riemannian isometries. Then for every `μ` the weak `μ`-eigenspaces of `Δ⁺` in `H¹(M ⧸ K₁)`
-and in `H¹(M ⧸ K₂)` are linearly equivalent. -/
+/-- *Sunada's theorem* for the weak eigenspaces. Let a finite group {lean}`Q` act on a closed
+manifold {lean}`M` by isometries, and let {lean}`K₁`, {lean}`K₂` be almost-conjugate subgroups of
+{lean}`Q` acting freely on {lean}`M`. Give the orbit spaces $`M / K_1` and $`M / K_2` smooth metrics
+for which the orbit projections are local Riemannian isometries. Then for every {lean}`μ` the weak
+{lean}`μ`-eigenspaces of $`\Delta^+` in $`H^1(M / K_1)` and in $`H^1(M / K_2)` are linearly
+equivalent. -/
 theorem nonempty_linearEquiv_weakEigenspace (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
     (h₁ : IsLocalRiemannianIsometry I I (Quotient.mk (MulAction.orbitRel K₁ M)))
@@ -77,9 +83,9 @@ theorem nonempty_linearEquiv_weakEigenspace (h : K₁.AlmostConjugate K₂)
   let ⟨e⟩ := h.nonempty_linearEquiv_eigenspace_smoothLaplaceBeltrami hQ h₁ h₂ (-μ)
   ⟨(SobolevH1.weakEigenspaceEquiv I _ μ).symm ≪≫ₗ e ≪≫ₗ SobolevH1.weakEigenspaceEquiv I _ μ⟩
 
-/-- **Equal multiplicities.** Under the hypotheses of
-`Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`, the weak eigenspaces of `Δ⁺` in
-`H¹(M ⧸ K₁)` and in `H¹(M ⧸ K₂)` have the same `finrank`. -/
+/-- *Equal multiplicities.* Under the hypotheses of
+{name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_weakEigenspace`, the weak eigenspaces of
+$`\Delta^+` in $`H^1(M / K_1)` and in $`H^1(M / K_2)` have the same {name}`finrank`. -/
 theorem finrank_weakEigenspace_eq (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry I I (q • · : M → M))
     (h₁ : IsLocalRiemannianIsometry I I (Quotient.mk (MulAction.orbitRel K₁ M)))

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Orientation.Quotient
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
 
+set_option doc.verso true
+
 /-!
 # Orientation of the antipodal sphere-line quotient
 
@@ -18,7 +20,7 @@ orientation. Their product preserves orientation and the quotient inherits it.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.42.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.42.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -41,8 +43,8 @@ local notation "P" => ModelWithCorners.prod (𝓡 n) 𝓘(ℝ)
 
 attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 
-/-- The simultaneous antipodal and reflection quotient of `Sⁿ × ℝ` is orientable for even `n`.
-In particular, the twisted round cylinder in dimension three is orientable. -/
+/-- The simultaneous antipodal and reflection quotient of $`S^n \times \mathbb{R}` is orientable for
+even {lean}`n`. In particular, the twisted round cylinder in dimension three is orientable. -/
 theorem orientable (hn : Even n) : Orientable P (SphereLineQuotient n) := by
   let oAmbient := (finBasisOfFinrankEq ℝ Ambient finrank_euclideanSpace_fin).orientation
   let oSphere := oAmbient.sphereOrientation

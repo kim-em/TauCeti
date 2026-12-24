@@ -11,6 +11,8 @@ public import TauCeti.Topology.PL.Orthant.HalfSpace
 public import TauCeti.Geometry.Manifold.Instances.HalfSpace
 public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
 
+set_option doc.verso true
+
 /-!
 # Half-space PL charts on a solid simplex
 
@@ -26,7 +28,7 @@ The construction includes the segment, with no tangential coordinates.
 
 Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear
 Topology*, Springer (1972), Chapters 1–2 (polyhedral local models). The construction
-uses `coordinateSimplexVertexSwap` and `orthantFlattening`.
+uses {forward}`TauCeti.coordinateSimplexVertexSwap` and {forward}`TauCeti.orthantFlattening`.
 -/
 
 public section

@@ -11,12 +11,14 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 
+set_option doc.verso true
+
 /-!
 # Nonnegative curvature operator of a Riemannian metric
 
 A smooth metric has nonnegative curvature operator at a point when its native Levi-Civita
 curvature endomorphism has nonnegative quadratic form on all bivectors. The endomorphism is
-symmetric, so this condition is equivalent to `LinearMap.IsPositive`. This pointwise predicate
+symmetric, so this condition is equivalent to {name}`LinearMap.IsPositive`. This pointwise predicate
 lets geometric hypotheses be shared across arbitrary metric families.
 
 The curvature bilinear form and the metric on the exterior square have explicit formulas on
@@ -24,7 +26,7 @@ generating wedges.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 4.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 4.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -41,8 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
-/-- A metric has nonnegative curvature operator at `x` if its Levi-Civita curvature endomorphism
-has nonnegative quadratic form on every bivector at `x`. -/
+/-- A metric has nonnegative curvature operator at {lean}`x` if its Levi-Civita curvature
+endomorphism has nonnegative quadratic form on every bivector at {lean}`x`. -/
 def HasNonnegativeCurvatureOperatorAt (x : M) : Prop :=
   letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩;
   ∀ z : ⋀[ℝ]^2 (TangentSpace I x),

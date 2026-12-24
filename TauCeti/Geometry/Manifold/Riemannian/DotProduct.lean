@@ -9,49 +9,57 @@ public import TauCeti.Geometry.Manifold.Algebra.Quotient
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 import Mathlib.LinearAlgebra.Matrix.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dot-product metric on `ι → ℝ` and its quotients by discrete subgroups
+# The dot-product metric on $`\iota \to \mathbb{R}` and its quotients by discrete subgroups
 
-The space `ι → ℝ` of real functions on a finite type carries the sup norm, which is not an inner
-product norm, so no Riemannian metric is installed on it by instance. This file defines its
-Euclidean metric `⟪v, w⟫ = v ⬝ᵥ w = Σ_i v_i w_i` (`TauCeti.dotProductMetric`), the same at every
-point, as the pullback of the metric of `EuclideanSpace ℝ ι` along the identification
-`(ι → ℝ) ≃ EuclideanSpace ℝ ι`.
+The space $`\iota \to \mathbb{R}` of real functions on a finite type carries the sup norm, which is
+not an inner product norm, so no Riemannian metric is installed on it by instance. This file defines
+its Euclidean metric $`\langle v, w \rangle = v \cdot w = \sum_i v_i w_i`
+({forward}`TauCeti.dotProductMetric`), the same at every point, as the pullback of the metric of
+{forward_lean}`EuclideanSpace ℝ ι` along the identification
+{forward_lean}`(ι → ℝ) ≃ EuclideanSpace ℝ ι`.
 
-Translations preserve this metric, so it descends to the quotient `(ι → ℝ) ⧸ N` by any discrete
-subgroup `N` (`AddSubgroup.quotientDotProductMetric`), with its manifold structure of a quotient by
-a discrete subgroup. The tangent spaces of the quotient are read in its charts, which are local
-inverses of the projection, so the differential of the projection is the identity of `ι → ℝ`
-(`AddSubgroup.mfderiv_quotientMk`) and the descended metric is again the dot product
-(`AddSubgroup.quotientDotProductMetric_inner`). With these metrics the projection is a local
-Riemannian isometry (`AddSubgroup.isLocalRiemannianIsometry_quotientMk`).
+Translations preserve this metric, so it descends to the quotient $`(\iota \to \mathbb{R}) / N` by
+any discrete subgroup $`N` ({forward}`AddSubgroup.quotientDotProductMetric`), with its manifold
+structure of a quotient by a discrete subgroup. The tangent spaces of the quotient are read in its
+charts, which are local inverses of the projection, so the differential of the projection is the
+identity of $`\iota \to \mathbb{R}` ({name}`AddSubgroup.mfderiv_quotientMk`) and the descended
+metric is again the dot product ({forward}`AddSubgroup.quotientDotProductMetric_inner`). With these
+metrics the projection is a local Riemannian isometry
+({forward}`AddSubgroup.isLocalRiemannianIsometry_quotientMk`).
 
-For any manifold modelled on `ι → ℝ` whose metric is the dot product in its charts, such as
-`ι → ℝ` itself and its quotients by discrete subgroups, the gradient of a function is the vector of
-its partial derivatives, `grad f x = (df_x(e_i))_i` for the standard basis vectors `e_i`
-(`TauCeti.Manifold.mgradient_eq_of_inner_eq_dotProduct`).
+For any manifold modelled on $`\iota \to \mathbb{R}` whose metric is the dot product in its charts,
+such as $`\iota \to \mathbb{R}` itself and its quotients by discrete subgroups, the gradient of a
+function is the vector of its partial derivatives, $`\operatorname{grad} f(x) = (df_x(e_i))_i` for
+the standard basis vectors $`e_i` ({forward}`TauCeti.Manifold.mgradient_eq_of_inner_eq_dotProduct`).
 
-Examples of such quotients are the flat tori `ℝⁿ / ℤⁿ` and the flat cylinders, such as the
-quotient of `ℝⁿ` by the diagonal integers `ℤ (1, …, 1)`, a circle times `ℝⁿ⁻¹`.
+Examples of such quotients are the flat tori $`\mathbb{R}^n / \mathbb{Z}^n` and the flat cylinders,
+such as the quotient of $`\mathbb{R}^n` by the diagonal integers $`\mathbb{Z} (1, \ldots, 1)`, a
+circle times $`\mathbb{R}^{n-1}`.
 
 ## Main definitions
 
-* `TauCeti.dotProductMetric ι`: the Euclidean metric `⟪v, w⟫ = v ⬝ᵥ w` on `ι → ℝ`.
-* `AddSubgroup.quotientDotProductMetric N`: the metric descended to `(ι → ℝ) ⧸ N`.
+* {forward}`TauCeti.dotProductMetric` applied to ι: the Euclidean metric
+  $`\langle v, w \rangle = v \cdot w` on $`\iota \to \mathbb{R}`.
+* {forward}`AddSubgroup.quotientDotProductMetric` applied to N: the metric descended to
+  $`(\iota \to \mathbb{R}) / N`.
 
 ## Main results
 
-* `TauCeti.dotProductMetric_inner`, `AddSubgroup.quotientDotProductMetric_inner`: both metrics
-  are the dot product.
-* `AddSubgroup.isLocalRiemannianIsometry_quotientMk`: the projection is a local Riemannian
+* {forward}`TauCeti.dotProductMetric_inner`, {forward}`AddSubgroup.quotientDotProductMetric_inner`:
+  both metrics are the dot product.
+* {forward}`AddSubgroup.isLocalRiemannianIsometry_quotientMk`: the projection is a local Riemannian
   isometry.
-* `TauCeti.Manifold.mgradient_eq_of_inner_eq_dotProduct`: for the dot-product metric, the gradient
-  is the vector of partial derivatives.
+* {forward}`TauCeti.Manifold.mgradient_eq_of_inner_eq_dotProduct`: for the dot-product metric, the
+  gradient is the vector of partial derivatives.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (Riemannian coverings and flat quotients of Euclidean space).
 -/
 
@@ -66,9 +74,9 @@ namespace TauCeti
 
 variable (ι : Type*) [Fintype ι]
 
-/-- The **dot-product metric** `⟪v, w⟫ = v ⬝ᵥ w = Σ_i v_i w_i` on `ι → ℝ`, the same at every point:
-the pullback of the Euclidean metric of `EuclideanSpace ℝ ι` along the identification
-`(ι → ℝ) ≃ EuclideanSpace ℝ ι`. -/
+/-- The *dot-product metric* $`\langle v, w \rangle = v \cdot w = \sum_i v_i w_i` on
+$`\iota \to \mathbb{R}`, the same at every point: the pullback of the Euclidean metric of
+{lean}`EuclideanSpace ℝ ι` along the identification {lean}`(ι → ℝ) ≃ EuclideanSpace ℝ ι`. -/
 def dotProductMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ι → ℝ) ∞ (ι → ℝ)
       (fun x : ι → ℝ ↦ TangentSpace 𝓘(ℝ, ι → ℝ) x) :=
@@ -80,7 +88,8 @@ def dotProductMetric :
       rw [ContinuousLinearEquiv.mfderiv_eq]
       exact (EuclideanSpace.equiv ι ℝ).symm.injective
 
-/-- The dot-product metric is the dot product of the tangent vectors, read in `ι → ℝ`. -/
+/-- The dot-product metric is the dot product of the tangent vectors, read in
+$`\iota \to \mathbb{R}`. -/
 @[simp]
 theorem dotProductMetric_inner (x : ι → ℝ) (v w : TangentSpace 𝓘(ℝ, ι → ℝ) x) :
     (dotProductMetric ι).inner x v w = dotProduct (v : ι → ℝ) w := by
@@ -101,8 +110,8 @@ namespace AddSubgroup
 
 variable {ι : Type*} [Fintype ι] (N : AddSubgroup (ι → ℝ)) [DiscreteTopology N]
 
-/-- The dot-product metric is compatible with the projection onto `(ι → ℝ) ⧸ N`: the differential
-of the projection is the identity at every point. -/
+/-- The dot-product metric is compatible with the projection onto $`(\iota \to \mathbb{R}) / N`: the
+differential of the projection is the identity at every point. -/
 private theorem dotProductMetric_inner_eq_of_mk_eq (x x' : ι → ℝ)
     (v w : TangentSpace 𝓘(ℝ, ι → ℝ) x) (v' w' : TangentSpace 𝓘(ℝ, ι → ℝ) x')
     (_ : (x : (ι → ℝ) ⧸ N) = x')
@@ -116,16 +125,17 @@ private theorem dotProductMetric_inner_eq_of_mk_eq (x x' : ι → ℝ)
   -- `hv` and `hw` state `v = v'` and `w = w'`, through the identity map of `ι → ℝ`
   exact congrArg₂ (fun a b : ι → ℝ ↦ dotProduct a b) hv hw
 
-/-- The **dot-product metric of a quotient** of `ι → ℝ` by a discrete subgroup `N`: the
-dot-product metric of `ι → ℝ`, descended along the projection `ι → ℝ → (ι → ℝ) ⧸ N`. -/
+/-- The *dot-product metric of a quotient* of $`\iota \to \mathbb{R}` by a discrete subgroup
+{lean}`N`: the dot-product metric of $`\iota \to \mathbb{R}`, descended along the projection
+$`\iota \to \mathbb{R} \to (\iota \to \mathbb{R}) / N`. -/
 def quotientDotProductMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ι → ℝ) ∞ (ι → ℝ)
       (fun y : (ι → ℝ) ⧸ N ↦ TangentSpace 𝓘(ℝ, ι → ℝ) y) :=
   (TauCeti.dotProductMetric ι).descend N.isLocalDiffeomorph_quotientMk
     QuotientAddGroup.mk_surjective (dotProductMetric_inner_eq_of_mk_eq N)
 
-/-- The metric of `(ι → ℝ) ⧸ N` is the dot product of the tangent vectors, read in the charts of
-the quotient. -/
+/-- The metric of $`(\iota \to \mathbb{R}) / N` is the dot product of the tangent vectors, read in
+the charts of the quotient. -/
 @[simp]
 theorem quotientDotProductMetric_inner (y : (ι → ℝ) ⧸ N) (v w : TangentSpace 𝓘(ℝ, ι → ℝ) y) :
     N.quotientDotProductMetric.inner y v w = dotProduct (v : ι → ℝ) w := by
@@ -135,8 +145,8 @@ theorem quotientDotProductMetric_inner (y : (ι → ℝ) ⧸ N) (v w : TangentSp
   rw [mfderiv_quotientMk] at h
   exact h.trans (TauCeti.dotProductMetric_inner ι x v w)
 
-/-- **The projection onto `(ι → ℝ) ⧸ N` is a local Riemannian isometry** for the dot-product
-metrics. -/
+/-- *The projection onto $`(\iota \to \mathbb{R}) / N` is a local Riemannian isometry* for the
+dot-product metrics. -/
 theorem isLocalRiemannianIsometry_quotientMk :
     letI : RiemannianBundle (fun x : ι → ℝ ↦ TangentSpace 𝓘(ℝ, ι → ℝ) x) :=
       ⟨(TauCeti.dotProductMetric ι).toRiemannianMetric⟩
@@ -155,9 +165,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Type*} [TopologicalSpac
   [ChartedSpace (ι → ℝ) M] [IsManifold 𝓘(ℝ, ι → ℝ) 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, ι → ℝ) x)]
 
-/-- **The gradient for the dot-product metric.** If the metric of a manifold modelled on `ι → ℝ`
-is the dot product at `x`, the gradient of a function at `x` is the vector of its partial
-derivatives `df_x(e_i)` along the standard basis vectors `e_i`. -/
+/-- *The gradient for the dot-product metric.* If the metric of a manifold modelled on
+$`\iota \to \mathbb{R}` is the dot product at {lean}`x`, the gradient of a function at {lean}`x` is
+the vector of its partial derivatives $`df_x(e_i)` along the standard basis vectors $`e_i`. -/
 theorem mgradient_eq_of_inner_eq_dotProduct {x : M}
     (hx : ∀ v w : TangentSpace 𝓘(ℝ, ι → ℝ) x, inner ℝ v w = dotProduct (v : ι → ℝ) w)
     (f : M → ℝ) :

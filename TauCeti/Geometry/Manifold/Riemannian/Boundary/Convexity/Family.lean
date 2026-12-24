@@ -12,53 +12,65 @@ import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict convexity of the boundary in a family of metrics
 
-Let `M` be a smooth manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, and let
-`(g p)_{p ∈ P}` be a family of smooth Riemannian metrics on `M`, parametrized by a `C¹` manifold
-`P`, whose pairings depend jointly `C¹` on `(p, x) ∈ P × M`, as in
-`TauCeti.Manifold.contMDiffOn_hessian_family`. With jointly `C^∞` pairings such a family is a
-smooth metric family `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily` whose forms are positive
-definite
-(`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.exists_metric_eq_toNondegenerateMetric`).
+Let $`M` be a smooth manifold with boundary modelled on the half-space
+$`\mathcal{R}\partial (n + 1)`, and let $`(g p)_{p \in P}` be a family of smooth Riemannian metrics
+on $`M`, parametrized by a $`C^1` manifold $`P`, whose pairings depend jointly $`C^1` on
+$`(p, x) \in P \times M`, as in {name}`TauCeti.Manifold.contMDiffOn_hessian_family`. With jointly
+$`C^{\infty}` pairings such a family is a smooth metric family
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily` whose forms are positive definite
+({name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.exists_metric_eq_toNondegenerateMetric`).
 
 This file proves that strict convexity of the boundary is stable under such perturbations of the
 metric:
 
-* `TauCeti.isOpen_setOf_isStrictlyConvexAt_family`: the set of `(p, q) ∈ P × ∂M` such that `∂M` is
-  strictly convex at `q` for `g p` is open; likewise for strict concavity
-  (`TauCeti.isOpen_setOf_isStrictlyConcaveAt_family`);
-* `TauCeti.eventually_isStrictlyConvexOn_family`: if `∂M` is strictly convex for `g p₀` on a
-  compact set `K ⊆ ∂M`, it is strictly convex on `K` for every `g p` with `p` near `p₀`;
-* `TauCeti.eventually_isStrictlyConvexBoundary_family`: in particular, if `∂M` is compact and
-  strictly convex for `g p₀`, it is strictly convex for every `g p` with `p` near `p₀`.
+* {forward}`TauCeti.isOpen_setOf_isStrictlyConvexAt_family`: the set of
+  $`(p, q) \in P \times \partial M` such that $`\partial M` is strictly convex at $`q` for $`g(p)`
+  is open; likewise for strict concavity
+  ({forward}`TauCeti.isOpen_setOf_isStrictlyConcaveAt_family`);
+* {forward}`TauCeti.eventually_isStrictlyConvexOn_family`: if $`\partial M` is strictly convex for
+  $`g p_0` on a compact set $`K \subseteq \partial M`, it is strictly convex on $`K` for every
+  $`g(p)` with $`p` near $`p_0`;
+* {forward}`TauCeti.eventually_isStrictlyConvexBoundary_family`: in particular, if $`\partial M` is
+  compact and strictly convex for $`g p_0`, it is strictly convex for every $`g(p)` with $`p` near
+  $`p_0`.
 
 Only the strict predicates are treated: convexity without strictness is not an open condition, as
-the boundary of `{y ≥ x³} ⊆ ℝ²` is convex exactly at its points with `x ≥ 0`.
+the boundary of $`\{y \ge x^3\} \subseteq \mathbb{R}^2` is convex exactly at its points with
+$`x \ge 0`.
 
-The proof reads strict convexity at a boundary point `q` off the Hessian of the normal coordinate
-`x⁰` of a fixed half-space chart around `q`, which is a boundary defining function
-(`TauCeti.IsBoundaryDefiningFunctionOn.isStrictlyConvexAt_iff_forall_hessian_neg`): `∂M` is
-strictly convex at `q` iff `Hess x⁰` is negative definite on `T_q∂M`, the vectors whose chart
-coordinates lie in the hyperplane `{v⁰ = 0}`. In the tangent trivialization of that chart,
-`Hess x⁰` for `g p` at `x` becomes a bilinear form on the fixed hyperplane, continuous in `(p, x)`
-by `TauCeti.Manifold.contMDiffOn_hessian_family`, and negative definiteness on a fixed
+The proof reads strict convexity at a boundary point $`q` off the Hessian of the normal coordinate
+$`x^0` of a fixed half-space chart around $`q`, which is a boundary defining function
+({name}`TauCeti.IsBoundaryDefiningFunctionOn.isStrictlyConvexAt_iff_forall_hessian_neg`):
+$`\partial M` is strictly convex at $`q` iff $`\operatorname{Hess} x^0` is negative definite on
+$`T_q\partial M`, the vectors whose chart coordinates lie in the hyperplane $`\{v^0 = 0\}`. In the
+tangent trivialization of that chart, $`\operatorname{Hess} x^0` for $`g(p)` at $`x` becomes a
+bilinear form on the fixed hyperplane, continuous in $`(p, x)` by
+{name}`TauCeti.Manifold.contMDiffOn_hessian_family`, and negative definiteness on a fixed
 finite-dimensional space is an open condition
-(`TauCeti.isOpen_setOf_forall_bilinear_apply_self_pos`).
-The compact case follows by the tube lemma.
+({name}`TauCeti.isOpen_setOf_forall_bilinear_apply_self_pos`). The compact case follows by the tube
+lemma.
 
-For a positive smooth metric family `g : TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`,
-the same statements are also derived from the joint continuity of the family boundary second
-fundamental form (`SecondFundamentalForm.Family`), using the bilinear positivity results in
-`Topology.VectorBundle.Bilinear`, for the slice metrics `g.riemannianMetric hpos p`:
+For a positive smooth metric family $`g` of type
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`, the same statements are also derived
+from the joint continuity of the family boundary second fundamental form
+({module}`TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalForm.Family`), using the
+bilinear positivity results in {module}`TauCeti.Topology.VectorBundle.Bilinear`, for the slice
+metrics
+{name (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.riemannianMetric)}`riemannianMetric`
+of $`g` at each parameter $`p` (using the positivity hypothesis):
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.isOpen_setOf_isStrictlyConvexAt`: joint
-  openness;
-* `IsCompact.isOpen_setOf_metricFamily_isStrictlyConvexOn`: openness in the parameter of strict
-  convexity on a compact subset of the boundary;
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.eventually_isStrictlyConvexBoundary`:
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.isOpen_setOf_isStrictlyConvexAt`:
+  joint openness;
+* {forward}`IsCompact.isOpen_setOf_metricFamily_isStrictlyConvexOn`: openness in the parameter of
+  strict convexity on a compact subset of the boundary;
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.eventually_isStrictlyConvexBoundary`:
   stability of a compact strictly convex boundary.
 
 ## References
@@ -66,7 +78,7 @@ fundamental form (`SecondFundamentalForm.Family`), using the bilinear positivity
 * G. P. Paternain, M. Salo, G. Uhlmann, *Geometric Inverse Problems, with Emphasis on Two
   Dimensions*, Cambridge University Press (2023), Section 3.1 (Definition 3.1.7) and Section 3.3,
   discussion around Proposition 3.3.1.
-* G. Uhlmann, A. Vasy, *The inverse problem for the local geodesic ray transform*, Invent. Math.
+* G. Uhlmann, A. Vasy, _The inverse problem for the local geodesic ray transform_, Invent. Math.
   205 (2016), 83–120, Section 1.
 -/
 
@@ -84,9 +96,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   (g : P → ContMDiffRiemannianMetric (𝓡∂ (n + 1)) ∞ (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x))
 
-/-- `σ` times the Hessian, for the metric `g p`, of the normal coordinate `x⁰` of the preferred
-chart at `α`, at the point `x`, read on the coordinate hyperplane `{v⁰ = 0}` through the tangent
-trivialization at `α`. -/
+/-- {lean}`σ` times the Hessian, for the metric $`g(p)`, of the normal coordinate $`x^0` of the
+preferred chart at {lean}`α`, at the point $`x`, read on the coordinate hyperplane $`\{v^0 = 0\}`
+through the tangent trivialization at {lean}`α`. -/
 private def chartHessianForm (σ : ℝ) (α : M) (z : P × M) :
     euclideanHalfSpaceBoundary n →L[ℝ] euclideanHalfSpaceBoundary n →L[ℝ] ℝ :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -98,8 +110,8 @@ private def chartHessianForm (σ : ℝ) (α : M) (z : P × M) :
       (((trivializationAt (EuclideanSpace ℝ (Fin (n + 1))) (TangentSpace (𝓡∂ (n + 1))) α).symmL
         ℝ z.2).comp (euclideanHalfSpaceBoundary n).subtypeL)
 
-/-- The values of `chartHessianForm`: `σ` times the Hessian on the vectors with the given chart
-coordinates. -/
+/-- The values of {name}`chartHessianForm`: {lean}`σ` times the Hessian on the vectors with the
+given chart coordinates. -/
 private theorem chartHessianForm_apply (σ : ℝ) (α : M) (z : P × M)
     (v w : euclideanHalfSpaceBoundary n) :
     chartHessianForm g σ α z v w =
@@ -113,9 +125,10 @@ private theorem chartHessianForm_apply (σ : ℝ) (α : M) (z : P × M)
           ℝ z.2 w)) := by
   simp [chartHessianForm, ModelWithCorners.hessianForm_apply]
 
-/-- At a boundary point `q` in the source of the preferred chart at `α`, the sign condition
-`0 < σ Hess x⁰(dι u, dι u)` on the nonzero `u ∈ T_q∂M`, for the metric `g p`, is positivity of
-`chartHessianForm g σ α (p, q)` on the nonzero vectors of the coordinate hyperplane. -/
+/-- At a boundary point {lean}`q` in the source of the preferred chart at {lean}`α`, the sign
+condition $`0 < \sigma \operatorname{Hess} x^0(d\iota\, u, d\iota\, u)` on the nonzero
+$`u \in T_q\partial M`, for the metric {lean}`g p`, is positivity of
+{lean}`chartHessianForm g σ α (p, q)` on the nonzero vectors of the coordinate hyperplane. -/
 private theorem forall_mul_hessian_pos_iff (σ : ℝ) (α : M) (p : P)
     {q : (𝓡∂ (n + 1)).boundary M}
     (hq : (q : M) ∈ (chartAt (EuclideanHalfSpace (n + 1)) α).source) :
@@ -185,7 +198,8 @@ variable {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
 
 include hg
 
-/-- `chartHessianForm g σ α` is continuous in the parameter and the point on the chart source. -/
+/-- {lean}`chartHessianForm g σ α` is continuous in the parameter and the point on the chart source.
+-/
 private theorem continuousOn_chartHessianForm
     (σ : ℝ) (α : M) :
     ContinuousOn (chartHessianForm g σ α)
@@ -211,8 +225,9 @@ private theorem continuousOn_chartHessianForm
       (TangentSpace (𝓡∂ (n + 1))) α).baseSet := by simpa using hz.2
   simp only [Trivialization.symmL_apply _ hz']
 
-/-- A predicate `Q p q` on parameters and boundary points which agrees, in the source of every
-preferred chart, with positivity of `chartHessianForm g σ α` is an open condition on `P × ∂M`. -/
+/-- A predicate $`Q(p, q)` on parameters and boundary points which agrees, in the source of every
+preferred chart, with positivity of {lean}`chartHessianForm g σ` at α is an open condition on
+$`P \times \partial M`. -/
 private theorem isOpen_of_iff_chartHessianForm
     (σ : ℝ) {Q : P → (𝓡∂ (n + 1)).boundary M → Prop}
     (hQ : ∀ p (q : (𝓡∂ (n + 1)).boundary M) α,
@@ -235,9 +250,10 @@ private theorem isOpen_of_iff_chartHessianForm
   filter_upwards [hpos, (chartAt _ _).open_source.preimage hval |>.mem_nhds hz₀] with z hz hzU
   exact (hQ z.1 z.2 _ hzU).2 hz
 
-/-- **Strict convexity is open in a family of metrics.** For a family `g` of smooth Riemannian
-metrics on `M` depending jointly `C¹` on a parameter `p ∈ P`, the set of pairs `(p, q)` such that
-`∂M` is strictly convex at `q` for the metric `g p` is open in `P × ∂M`. -/
+/-- *Strict convexity is open in a family of metrics.* For a family {lean}`g` of smooth Riemannian
+metrics on {lean}`M` depending jointly $`C^1` on a parameter $`p \in P`, the set of pairs $`(p, q)`
+such that $`\partial M` is strictly convex at $`q` for the metric $`g(p)` is open in
+$`P \times \partial M`. -/
 theorem isOpen_setOf_isStrictlyConvexAt_family :
     IsOpen {z : P × (𝓡∂ (n + 1)).boundary M |
       letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -254,9 +270,10 @@ theorem isOpen_setOf_isStrictlyConvexAt_family :
     rw [← forall_mul_hessian_pos_iff g (-1) α p hq, hρ.isStrictlyConvexAt_iff_forall_hessian_neg hq]
     simp only [neg_one_mul, neg_pos]
 
-/-- **Strict concavity is open in a family of metrics.** For a family `g` of smooth Riemannian
-metrics on `M` depending jointly `C¹` on a parameter `p ∈ P`, the set of pairs `(p, q)` such that
-`∂M` is strictly concave at `q` for the metric `g p` is open in `P × ∂M`. -/
+/-- *Strict concavity is open in a family of metrics.* For a family {lean}`g` of smooth Riemannian
+metrics on {lean}`M` depending jointly $`C^1` on a parameter $`p \in P`, the set of pairs $`(p, q)`
+such that $`\partial M` is strictly concave at $`q` for the metric $`g(p)` is open in
+$`P \times \partial M`. -/
 theorem isOpen_setOf_isStrictlyConcaveAt_family :
     IsOpen {z : P × (𝓡∂ (n + 1)).boundary M |
       letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -273,10 +290,10 @@ theorem isOpen_setOf_isStrictlyConcaveAt_family :
     rw [← forall_mul_hessian_pos_iff g 1 α p hq, hρ.isStrictlyConcaveAt_iff_forall_hessian_pos hq]
     simp only [one_mul]
 
-/-- **Stability of strict convexity on a compact set.** For a family `g` of smooth Riemannian
-metrics on `M` depending jointly `C¹` on a parameter `p ∈ P`, if `∂M` is strictly convex for
-`g p₀` at every point of a compact set `K ⊆ ∂M`, then it is strictly convex on `K` for `g p` for
-every `p` near `p₀`. -/
+/-- *Stability of strict convexity on a compact set.* For a family {lean}`g` of smooth Riemannian
+metrics on {lean}`M` depending jointly $`C^1` on a parameter $`p \in P`, if $`\partial M` is
+strictly convex for {lean}`g p₀` at every point of a compact set $`K \subseteq \partial M`, then it
+is strictly convex on {lean}`K` for $`g(p)` for every $`p` near {lean}`p₀`. -/
 theorem eventually_isStrictlyConvexOn_family
     {K : Set ((𝓡∂ (n + 1)).boundary M)} (hK : IsCompact K) {p₀ : P}
     (h : letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -298,9 +315,10 @@ theorem eventually_isStrictlyConvexOn_family
   let : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) := ⟨(g p).toRiemannianMetric⟩
   exact isStrictlyConvexOn_iff.2 hp
 
-/-- **Stability of a compact strictly convex boundary.** For a family `g` of smooth Riemannian
-metrics on `M` depending jointly `C¹` on a parameter `p ∈ P`, if `∂M` is compact and strictly
-convex for `g p₀`, then it is strictly convex for `g p` for every `p` near `p₀`. -/
+/-- *Stability of a compact strictly convex boundary.* For a family {lean}`g` of smooth Riemannian
+metrics on {lean}`M` depending jointly $`C^1` on a parameter $`p \in P`, if $`\partial M` is compact
+and strictly convex for {lean}`g p₀`, then it is strictly convex for $`g(p)` for every $`p` near
+{lean}`p₀`. -/
 theorem eventually_isStrictlyConvexBoundary_family [CompactSpace ((𝓡∂ (n + 1)).boundary M)]
     {p₀ : P}
     (h : letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=

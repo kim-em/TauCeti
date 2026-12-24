@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import TauCeti.Topology.MetricSpace.PointPicking.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar-curvature point picking
 
@@ -18,7 +20,7 @@ controlled by its value at the selected center.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.62.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.62.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/

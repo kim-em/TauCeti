@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Embedding
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable and unstable manifolds and their tangent spaces
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, `X` a
-pseudo-gradient field adapted to `f`, and `x` a critical point of index `k`. The stable manifold
-`W^s(x)` is the image of a smooth embedding `ι : L → M` of a real vector space `L` of dimension
-`n - k`, sending `0` to `x`, and the unstable manifold `W^u(x)` is the image of a smooth embedding
-of a real vector space of dimension `k`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, $`X` a
+pseudo-gradient field adapted to $`f`, and $`x` a critical point of index $`k`. The stable manifold
+$`W^s(x)` is the image of a smooth embedding $`\iota : L \to M` of a real vector space $`L` of
+dimension $`n - k`, sending $`0` to $`x`, and the unstable manifold $`W^u(x)` is the image of a
+smooth embedding of a real vector space of dimension $`k`.
 
-Read in the preferred chart at `x`, the Hessian of `f` at `x` is a nondegenerate quadratic form `Q`
-on `T_x M`. It is positive definite on the tangent space `dι₀(L)` of `W^s(x)` at `x`, and negative
-definite on the tangent space of `W^u(x)`. These are the stable and unstable subspaces of the
-Hessian, in the form that needs no metric: subspaces of the maximal dimensions `n - k` and `k` on
-which the Hessian is definite.
+Read in the preferred chart at $`x`, the Hessian of $`f` at $`x` is a nondegenerate quadratic form
+$`Q` on $`T_x M`. It is positive definite on the tangent space $`d\iota_0(L)` of $`W^s(x)` at $`x`,
+and negative definite on the tangent space of $`W^u(x)`. These are the stable and unstable subspaces
+of the Hessian, in the form that needs no metric: subspaces of the maximal dimensions $`n - k` and
+$`k` on which the Hessian is definite.
 
-The embedding of `W^s(x)` is the parametrization of
-`TauCeti.IsAdaptedPseudoGradient.exists_stableParam`, built from a Morse chart `φ`. The derivative
-of `φ` at `x` sends `dι₀ u` back to `u`, a vector of the stable subspace of the chart, and in the
-preferred chart `Q v` is the diagonal form `Σᵢ wᵢ cᵢ(dφ v)²` in the coordinates `cᵢ` of the chart
-(`TauCeti.MorseChart.hessianQuadraticForm_extChartAt`), which is positive on the nonzero vectors
-of the stable subspace. The unstable side follows from the stable side for `-X`, adapted to `-f`.
+The embedding of $`W^s(x)` is the parametrization of
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_stableParam`, built from a Morse chart $`\varphi`. The
+derivative of $`\varphi` at $`x` sends $`d\iota_0(u)` back to $`u`, a vector of the stable subspace
+of the chart, and in the preferred chart $`Q(v)` is the diagonal form
+$`\sum_i w_i \, c_i(d\varphi(v))^2` in the coordinates $`c_i` of the chart
+({name}`TauCeti.MorseChart.hessianQuadraticForm_extChartAt`), which is positive on the nonzero
+vectors of the stable subspace. The unstable side follows from the stable side for $`-X`, adapted to
+$`-f`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_stableSet`: `W^s(x)` is a smoothly
-  embedded vector space of dimension `n - k`, on whose tangent space at `x` the Hessian is positive
-  definite.
-* `TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_unstableSet`: `W^u(x)` is a smoothly
-  embedded vector space of dimension `k`, on whose tangent space at `x` the Hessian is negative
-  definite.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_stableSet`: $`W^s(x)` is a
+  smoothly embedded vector space of dimension $`n - k`, on whose tangent space at $`x` the Hessian
+  is positive definite.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_unstableSet`: $`W^u(x)` is a
+  smoothly embedded vector space of dimension $`k`, on whose tangent space at $`x` the Hessian is
+  negative definite.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1.
 -/
 
@@ -61,11 +66,12 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **The stable manifold is a smoothly embedded vector space, with positive definite Hessian on
-its tangent space.** For a critical point `x` of index `k`, the stable manifold `W^s(x)` of the flow
-of an adapted pseudo-gradient is the image of a smooth embedding `ι : L → M` of a real vector space
-`L` of dimension `n - k`, sending `0` to `x`. The Hessian of `f` at `x`, read in the preferred
-chart, is positive on every nonzero vector of the tangent space `dι₀(L)` of `W^s(x)` at `x`. -/
+/-- *The stable manifold is a smoothly embedded vector space, with positive definite Hessian on its
+tangent space.* For a critical point {lean}`x` of index $`k`, the stable manifold $`W^s(x)` of the
+flow of an adapted pseudo-gradient is the image of a smooth embedding $`\iota : L \to M` of a real
+vector space $`L` of dimension $`n - k`, sending $`0` to {lean}`x`. The Hessian of {lean}`f` at
+{lean}`x`, read in the preferred chart, is positive on every nonzero vector of the tangent space
+$`d\iota_0(L)` of $`W^s(x)` at {lean}`x`. -/
 theorem exists_isSmoothEmbedding_stableSet
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) :
     ∃ L : Submodule ℝ E,
@@ -82,12 +88,12 @@ theorem exists_isSmoothEmbedding_stableSet
   rw [hd] at hQ
   exact (φ.sum_weight_mul_coord_sq_pos u.property (by simpa using hu)).trans_eq hQ.symm
 
-/-- **The unstable manifold is a smoothly embedded vector space, with negative definite Hessian on
-its tangent space.** For a critical point `x` of index `k` of a Morse function, the unstable
-manifold `W^u(x)` of the flow of an adapted pseudo-gradient is the image of a smooth embedding
-`ι : L → M` of a real vector space `L` of dimension `k`, sending `0` to `x`. The Hessian of `f` at
-`x`, read in the preferred chart, is negative on every nonzero vector of the tangent space `dι₀(L)`
-of `W^u(x)` at `x`. -/
+/-- *The unstable manifold is a smoothly embedded vector space, with negative definite Hessian on
+its tangent space.* For a critical point {lean}`x` of index $`k` of a Morse function, the unstable
+manifold $`W^u(x)` of the flow of an adapted pseudo-gradient is the image of a smooth embedding
+$`\iota : L \to M` of a real vector space $`L` of dimension $`k`, sending $`0` to {lean}`x`. The
+Hessian of {lean}`f` at {lean}`x`, read in the preferred chart, is negative on every nonzero vector
+of the tangent space $`d\iota_0(L)` of $`W^u(x)` at {lean}`x`. -/
 theorem exists_isSmoothEmbedding_unstableSet (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) :
     ∃ L : Submodule ℝ E, Module.finrank ℝ L = manifoldMorseIndex 𝓘(ℝ, E) f x ∧

@@ -13,62 +13,72 @@ import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Collar
 import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Rigid
 import TauCeti.Topology.Maps.IsEmbedding
 import TauCeti.Topology.OpenPartialHomeomorph.TwoArcs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corners of the continuation spaces in dimension two
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` forming a Morse–Smale pair, and let `N(x, r)` be the continuation
-space along the identity from a critical point `x` of `f₀` to a critical point `r` of `f₁`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`). The existence theorem for representing
-continuation chain systems of fundamental classes
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`) asks for the
-boundary `∂N(x, r)` to be a manifold of dimension `ind x - ind r - 1`. Away from the corners this
-is `IsMorseSmale.nonempty_chartedSpace_morseContinuationSpaceFaceInterior`. This file charts the
-corners in dimension two, as `TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Corner` does for
-the trajectory spaces.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` forming a Morse–Smale pair, and let $`N(x, r)` be the
+continuation space along the identity from a critical point $`x` of $`f_0` to a critical point $`r`
+of $`f_1` ({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`). The existence theorem
+for representing continuation chain systems of fundamental classes
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`)
+asks for the boundary $`\partial N(x, r)` to be a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`. Away from the corners this is
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseContinuationSpaceFaceInterior)}`IsMorseSmale.nonempty_chartedSpace_morseContinuationSpaceFaceInterior`.
+This file charts the corners in dimension two, as
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Corner` does for the trajectory
+spaces.
 
-Let `ind x = ind r + 2`. A configuration of `∂N(x, r)` that is not broken exactly once is a corner
-broken exactly twice, in one of three ways, each break lowering the index by one through rigid
-pieces:
+Let $`\operatorname{ind}(x) = \operatorname{ind}(r) + 2`. A configuration of $`\partial N(x, r)`
+that is not broken exactly once is a corner broken exactly twice, in one of three ways, each break
+lowering the index by one through rigid pieces:
 
-* twice at the source, `a ⋆ (a' ⋆ n) = (a ⋆ a') ⋆ n`, on the faces at the source of its two
-  breaks `z` and `z₂`;
-* once at the source and once at the target, `a ⋆ (n ⋆ b) = (a ⋆ n) ⋆ b`, on the face at the
-  source of `z` and the face at the target of `w`;
-* twice at the target, `(n ⋆ b') ⋆ b = n ⋆ (b' ⋆ b)`, on the faces at the target of its two
-  breaks `w₁` and `w₂`.
+* twice at the source, $`a \star (a' \star n) = (a \star a') \star n`, on the faces at the source of
+  its two breaks $`z` and $`z_2`;
+* once at the source and once at the target, $`a \star (n \star b) = (a \star n) \star b`, on the
+  face at the source of $`z` and the face at the target of $`w`;
+* twice at the target, $`(n \star b') \star b = n \star (b' \star b)`, on the faces at the target of
+  its two breaks $`w_1` and $`w_2`.
 
-Such a corner lies on no other face. In each of its two faces one factor is rigid and the other is
-a boundary point of a one-dimensional space: a continuation space `N(z, r)` or `N(x, w)`, whose
-boundary is collared (`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`), or a
-trajectory space `L₀(x, z₂)` or `L₁(w₂, r)` of index difference two, whose boundary is collared
-(`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`). Moving that factor along its
-collar is an arc in the face (`TauCeti.exists_arc_snd_of_isCollared`,
-`TauCeti.exists_arc_fst_of_isCollared`). The two arcs meet only at the
-corner, since away from it they are broken exactly once and the interiors of distinct faces are
-disjoint, and together they contain a neighbourhood of the corner, so running along one backwards
-and then along the other is a chart
-(`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`). Hence the whole boundary is a
-topological manifold of dimension `ind x - ind r - 1` whenever `ind x ≤ ind r + 2`
-(`IsMorseSmalePair.nonempty_chartedSpace_morseContinuationSpaceBoundary`): empty below, a finite
-set of points in dimension one, and a one-dimensional manifold in dimension two.
+Such a corner lies on no other face. In each of its two faces one factor is rigid and the other is a
+boundary point of a one-dimensional space: a continuation space $`N(z, r)` or $`N(x, w)`, whose
+boundary is collared
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary)}`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`),
+or a trajectory space $`L_0(x, z_2)` or $`L_1(w_2, r)` of index difference two, whose boundary is
+collared
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`).
+Moving that factor along its collar is an arc in the face
+({name}`TauCeti.exists_arc_snd_of_isCollared`, {name}`TauCeti.exists_arc_fst_of_isCollared`). The
+two arcs meet only at the corner, since away from it they are broken exactly once and the interiors
+of distinct faces are disjoint, and together they contain a neighbourhood of the corner, so running
+along one backwards and then along the other is a chart
+({name}`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`). Hence the whole boundary is
+a topological manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1` whenever
+$`\operatorname{ind}(x) \le \operatorname{ind}(r) + 2`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.nonempty_chartedSpace_morseContinuationSpaceBoundary)}`IsMorseSmalePair.nonempty_chartedSpace_morseContinuationSpaceBoundary`):
+empty below, a finite set of points in dimension one, and a one-dimensional manifold in dimension
+two.
 
-The levels on which configurations are recorded are dense between any two critical values, and
-for `∂N(x, r)` also below `f₀ x` and above `f₁ r`, as the collars of the one-dimensional
+The levels on which configurations are recorded are dense between any two critical values, and for
+$`\partial N(x, r)` also below $`f_0 x` and above $`f_1 r`, as the collars of the one-dimensional
 continuation spaces require. In higher dimensions the charts at a corner need the gluing of
 configurations broken several times.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
 
-* `nonempty_chartedSpace_morseContinuationSpaceBoundary`: along the identity, in dimension at most
-  two, the boundary of a continuation space is a manifold of dimension `ind x - ind r - 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.nonempty_chartedSpace_morseContinuationSpaceBoundary)}`nonempty_chartedSpace_morseContinuationSpaceBoundary`:
+  along the identity, in dimension at most two, the boundary of a continuation space is a manifold
+  of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 6 (the spaces of
@@ -104,7 +114,8 @@ variable (h : IsMorseSmalePair hX₀ hX₁) (h₀ : hX₀.IsMorseSmale) (h₁ : 
 /-! #### Index bounds -/
 
 include h h₀ h₁ hf₀ in
-/-- A configuration from `z` to `r` along the identity with `ind z ≤ ind r` is unbroken. -/
+/-- A configuration from {lean}`z` to {lean}`r` along the identity with
+$`\operatorname{ind}(z) \le \operatorname{ind}(r)` is unbroken. -/
 private theorem notMem_morseContinuationSpaceBoundary_of_le {z : criticalPoints 𝓘(ℝ, E) f₀}
     {r : criticalPoints 𝓘(ℝ, E) f₁} (hzr : manifoldMorseIndex 𝓘(ℝ, E) f₀ z ≤
       manifoldMorseIndex 𝓘(ℝ, E) f₁ r)
@@ -120,12 +131,14 @@ variable (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ 
   (hdense₁ : ∀ x y : criticalPoints 𝓘(ℝ, E) f₁, Ioo (f₁ y) (f₁ x) ⊆ closure (range c₁))
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The arc of a corner in a face at the source, moving the configuration.** For
-`ind x = ind z + 1 = ind r + 2`, a rigid trajectory `a` from `x` to `z` and a boundary point `u` of
-the one-dimensional `N(z, r)`, moving the second factor of the composite at the source of `a` and
-`u` into `N(z, r)` along the collar of its boundary is an arc `α` in `∂N(x, r)`, injective on
-`[0, 1/2]`, made of configurations broken exactly once at positive depth, with open image of
-`(0, 1/2)`, and containing the composites of `a` with the points of a neighbourhood of `u`. -/
+/-- *The arc of a corner in a face at the source, moving the configuration.* For
+$`\operatorname{ind}(x) = \operatorname{ind}(z) + 1 = \operatorname{ind}(r) + 2`, a rigid trajectory
+{lean}`a` from {lean}`x` to {lean}`z` and a boundary point {lean}`u` of the one-dimensional
+$`N(z, r)`, moving the second factor of the composite at the source of {lean}`a` and {lean}`u` into
+$`N(z, r)` along the collar of its boundary is an arc $`\alpha` in $`\partial N(x, r)`, injective on
+$`[0, 1/2]`, made of configurations broken exactly once at positive depth, with open image of
+$`(0, 1/2)`, and containing the composites of {lean}`a` with the points of a neighbourhood of
+{lean}`u`. -/
 private theorem exists_arc_source_snd [Countable ι] {x z : criticalPoints 𝓘(ℝ, E) f₀}
     {r : criticalPoints 𝓘(ℝ, E) f₁}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₀ z + 1)
@@ -159,10 +172,12 @@ private theorem exists_arc_source_snd [Countable ι] {x z : criticalPoints 𝓘(
       hf₀ hdense₀ hdense₁ x z r).isOpenMap ha (isOpen_discrete _) hu
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The arc of a corner in a face at the source, moving the trajectory.** For
-`ind x = ind z + 2` and `ind z = ind r`, a boundary point `u` of the one-dimensional `L₀(x, z)` and
-a rigid configuration `n` from `z` to `r`, moving the first factor of the composite at the source
-of `u` and `n` into `L₀(x, z)` along the collar of its boundary, as in `exists_arc_source_snd`. -/
+/-- *The arc of a corner in a face at the source, moving the trajectory.* For
+$`\operatorname{ind}(x) = \operatorname{ind}(z) + 2` and
+$`\operatorname{ind}(z) = \operatorname{ind}(r)`, a boundary point {lean}`u` of the one-dimensional
+$`L_0(x, z)` and a rigid configuration {lean}`n` from {lean}`z` to {lean}`r`, moving the first
+factor of the composite at the source of {lean}`u` and {lean}`n` into $`L_0(x, z)` along the collar
+of its boundary, as in {name}`exists_arc_source_snd`. -/
 private theorem exists_arc_source_fst [Countable ι] {x z : criticalPoints 𝓘(ℝ, E) f₀}
     {r : criticalPoints 𝓘(ℝ, E) f₁}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₀ z + 2)
@@ -194,10 +209,11 @@ private theorem exists_arc_source_fst [Countable ι] {x z : criticalPoints 𝓘(
       hf₀ hdense₀ hdense₁ x z r).isOpenMap hn (isOpen_discrete _) hu
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The arc of a corner in a face at the target, moving the configuration.** For
-`ind x = ind w + 1 = ind r + 2`, a boundary point `u` of the one-dimensional `N(x, w)` and a rigid
-trajectory `b` from `w` to `r`, moving the first factor of the composite at the target of `u` and
-`b` into `N(x, w)` along the collar of its boundary, as in `exists_arc_source_snd`. -/
+/-- *The arc of a corner in a face at the target, moving the configuration.* For
+$`\operatorname{ind}(x) = \operatorname{ind}(w) + 1 = \operatorname{ind}(r) + 2`, a boundary point
+{lean}`u` of the one-dimensional $`N(x, w)` and a rigid trajectory {lean}`b` from {lean}`w` to
+{lean}`r`, moving the first factor of the composite at the target of {lean}`u` and {lean}`b` into
+$`N(x, w)` along the collar of its boundary, as in {name}`exists_arc_source_snd`. -/
 private theorem exists_arc_target_fst [Countable ι] {x : criticalPoints 𝓘(ℝ, E) f₀}
     {w r : criticalPoints 𝓘(ℝ, E) f₁}
     (hxw : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₁ w + 1)
@@ -231,10 +247,12 @@ private theorem exists_arc_target_fst [Countable ι] {x : criticalPoints 𝓘(�
       hf₀ hdense₀ hdense₁ x w r).isOpenMap hb (isOpen_discrete _) hu
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The arc of a corner in a face at the target, moving the trajectory.** For `ind x = ind w`
-and `ind w = ind r + 2`, a rigid configuration `n` from `x` to `w` and a boundary point `u` of the
-one-dimensional `L₁(w, r)`, moving the second factor of the composite at the target of `n` and `u`
-into `L₁(w, r)` along the collar of its boundary, as in `exists_arc_source_snd`. -/
+/-- *The arc of a corner in a face at the target, moving the trajectory.* For
+$`\operatorname{ind}(x) = \operatorname{ind}(w)` and
+$`\operatorname{ind}(w) = \operatorname{ind}(r) + 2`, a rigid configuration {lean}`n` from {lean}`x`
+to {lean}`w` and a boundary point {lean}`u` of the one-dimensional $`L_1(w, r)`, moving the second
+factor of the composite at the target of {lean}`n` and {lean}`u` into $`L_1(w, r)` along the collar
+of its boundary, as in {name}`exists_arc_source_snd`. -/
 private theorem exists_arc_target_snd [Countable ι] {x : criticalPoints 𝓘(ℝ, E) f₀}
     {w r : criticalPoints 𝓘(ℝ, E) f₁}
     (hxw : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₁ w)
@@ -266,11 +284,11 @@ private theorem exists_arc_target_snd [Countable ι] {x : criticalPoints 𝓘(�
       hf₀ hdense₀ hdense₁ x w r).isOpenMap hn (isOpen_discrete _) hu
 
 include h h₀ h₁ hf₀ in
-/-- **The corners in dimension two.** For `ind x = ind r + 2`, a configuration of `∂N(x, r)` that is
-not broken exactly once is broken exactly twice: twice at the source, through critical points `z`
-and `z₂` of `f₀`; once at the source, through `z`, and once at the target, through `w`; or twice at
-the target, through critical points `w₂` and `w₁` of `f₁`. Each break lowers the index by one, and
-the pieces are rigid. -/
+/-- *The corners in dimension two.* For $`\operatorname{ind}(x) = \operatorname{ind}(r) + 2`, a
+configuration of $`\partial N(x, r)` that is not broken exactly once is broken exactly twice: twice
+at the source, through critical points $`z` and $`z_2` of {lean}`f₀`; once at the source, through
+$`z`, and once at the target, through $`w`; or twice at the target, through critical points $`w_2`
+and $`w_1` of {lean}`f₁`. Each break lowers the index by one, and the pieces are rigid. -/
 private theorem exists_eq_of_notMem_morseContinuationSpaceFaceInterior
     {x : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E) f₁}
     (hxr : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₁ r + 2)
@@ -345,7 +363,7 @@ private theorem exists_eq_of_notMem_morseContinuationSpaceFaceInterior
       exact Or.inr (Or.inr ⟨w₂, w₁, n, b', b, by omega, by omega, by omega, hb', hb, heb⟩)
 
 include h h₀ h₁ hf₀ hdense₀ hdense₁ in
-/-- **The faces through a corner broken twice at the source.** Such a corner lies on no face at
+/-- *The faces through a corner broken twice at the source.* Such a corner lies on no face at
 the target, and on the faces at the source of its two breaks only. -/
 private theorem faces_of_source_source {x z z₂ : criticalPoints 𝓘(ℝ, E) f₀}
     {r : criticalPoints 𝓘(ℝ, E) f₁}
@@ -388,7 +406,7 @@ private theorem faces_of_source_source {x z z₂ : criticalPoints 𝓘(ℝ, E) f
   · exact Or.inl (eq_of_morseContinuationSpaceSourceComp_eq hc₀ hdense₀ ha'' ha hq)
 
 include h h₀ h₁ hf₀ hdense₀ hdense₁ in
-/-- **The faces through a corner broken once at the source and once at the target.** Such a corner
+/-- *The faces through a corner broken once at the source and once at the target.* Such a corner
 lies on the face at the source of its first break and on the face at the target of its last break
 only. -/
 private theorem faces_of_source_target {x z : criticalPoints 𝓘(ℝ, E) f₀}
@@ -436,7 +454,7 @@ private theorem faces_of_source_target {x z : criticalPoints 𝓘(ℝ, E) f₀}
     · exact eq_of_morseContinuationSpaceTargetComp_eq hc₁ hdense₁ hb'' hb (hq.trans hcomm.symm)
 
 include h h₀ h₁ hf₀ hdense₀ hdense₁ in
-/-- **The faces through a corner broken twice at the target.** Such a corner lies on no face at
+/-- *The faces through a corner broken twice at the target.* Such a corner lies on no face at
 the source, and on the faces at the target of its two breaks only. -/
 private theorem faces_of_target_target {x : criticalPoints 𝓘(ℝ, E) f₀}
     {w₂ w₁ r : criticalPoints 𝓘(ℝ, E) f₁}
@@ -482,10 +500,11 @@ private theorem faces_of_target_target {x : criticalPoints 𝓘(ℝ, E) f₀}
 /-! #### Charts at the corners -/
 
 include h₀ h₁ hf₀ hdense₀ hdense₁ in
-/-- **A neighbourhood of a point of `∂N(x, r)` read on the faces through it.** If `v` lies on no
-face at the source of a critical point outside `T₀` and on no face at the target of a critical
-point outside `T₁`, a set that is a neighbourhood of `v` within each face of `T₀` and of `T₁` is a
-neighbourhood of `v`: the other faces are closed, and with these they cover the boundary. -/
+/-- *A neighbourhood of a point of $`\partial N(x, r)` read on the faces through it.* If {lean}`v`
+lies on no face at the source of a critical point outside {lean}`T₀` and on no face at the target of
+a critical point outside {lean}`T₁`, a set that is a neighbourhood of {lean}`v` within each face of
+{lean}`T₀` and of {lean}`T₁` is a neighbourhood of {lean}`v`: the other faces are closed, and with
+these they cover the boundary. -/
 private theorem mem_nhds_of_mem_nhdsWithin_faces [Countable ι] {x : criticalPoints 𝓘(ℝ, E) f₀}
     {r : criticalPoints 𝓘(ℝ, E) f₁} (T₀ : Set (criticalPoints 𝓘(ℝ, E) f₀))
     (T₁ : Set (criticalPoints 𝓘(ℝ, E) f₁))
@@ -542,11 +561,13 @@ private theorem mem_nhds_of_mem_nhdsWithin_faces [Countable ι] {x : criticalPoi
     Filter.mem_iSup.2 fun w ↦ Filter.mem_iSup.2 (hS₁ w)⟩
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Two arcs through a corner form a chart.** Let `v ∈ ∂N(x, r)` lie on no face at the source of
-a critical point outside `T₀` and on no face at the target of a critical point outside `T₁`, and let
-`α` and `β` be arcs from `v` as in `TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`
-whose images of `[0, 1/2)` together form a neighbourhood of `v` within each face of `T₀` and of
-`T₁`. Then `v` lies in the source of an open partial homeomorphism from `∂N(x, r)` to `ℝ`. -/
+/-- *Two arcs through a corner form a chart.* Let $`v \in \partial N(x, r)` lie on no face at the
+source of a critical point outside {lean}`T₀` and on no face at the target of a critical point
+outside {lean}`T₁`, and let {lean}`α` and {lean}`β` be arcs from {lean}`v` as in
+{name}`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs` whose images of $`[0, 1/2)`
+together form a neighbourhood of {lean}`v` within each face of {lean}`T₀` and of {lean}`T₁`. Then
+{lean}`v` lies in the source of an open partial homeomorphism from $`\partial N(x, r)` to
+$`\mathbb{R}`. -/
 private theorem exists_openPartialHomeomorph_of_arcs [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E) f₁}
     (T₀ : Set (criticalPoints 𝓘(ℝ, E) f₀)) (T₁ : Set (criticalPoints 𝓘(ℝ, E) f₁))
@@ -573,9 +594,9 @@ private theorem exists_openPartialHomeomorph_of_arcs [Countable ι]
     (mem_nhds_of_mem_nhdsWithin_faces h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ T₀ T₁ hv₀ hv₁ hS₀ hS₁)
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **A chart at a corner broken twice at the source.** The arcs in the faces of the two breaks,
-along the collars of the boundaries of `N(z, r)` and of `L₀(x, z₂)`, form a chart of `∂N(x, r)` at
-the corner. -/
+/-- *A chart at a corner broken twice at the source.* The arcs in the faces of the two breaks, along
+the collars of the boundaries of $`N(z, r)` and of $`L_0(x, z_2)`, form a chart of
+$`\partial N(x, r)` at the corner. -/
 private theorem exists_openPartialHomeomorph_source_source [Countable ι]
     {x z z₂ : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E) f₁}
     (hx : Iio (f₀ x) ⊆ closure (range c₀)) (hr : Ioi (f₁ r) ⊆ closure (range c₁))
@@ -627,9 +648,9 @@ private theorem exists_openPartialHomeomorph_source_source [Countable ι]
       (hβO.trans (image_mono subset_union_right))
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **A chart at a corner broken once at the source and once at the target.** The arcs in the face
-at the source and in the face at the target, along the collars of the boundaries of `N(z, r)` and
-of `N(x, w)`, form a chart of `∂N(x, r)` at the corner. -/
+/-- *A chart at a corner broken once at the source and once at the target.* The arcs in the face
+at the source and in the face at the target, along the collars of the boundaries of $`N(z, r)` and
+of $`N(x, w)`, form a chart of $`\partial N(x, r)` at the corner. -/
 private theorem exists_openPartialHomeomorph_source_target [Countable ι]
     {x z : criticalPoints 𝓘(ℝ, E) f₀} {w r : criticalPoints 𝓘(ℝ, E) f₁}
     (hx : Iio (f₀ x) ⊆ closure (range c₀)) (hr : Ioi (f₁ r) ⊆ closure (range c₁))
@@ -684,9 +705,9 @@ private theorem exists_openPartialHomeomorph_source_target [Countable ι]
       (hβO.trans (image_mono subset_union_right))
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **A chart at a corner broken twice at the target.** The arcs in the faces of the two breaks,
-along the collars of the boundaries of `N(x, w₁)` and of `L₁(w₂, r)`, form a chart of `∂N(x, r)` at
-the corner. -/
+/-- *A chart at a corner broken twice at the target.* The arcs in the faces of the two breaks, along
+the collars of the boundaries of $`N(x, w_1)` and of $`L_1(w_2, r)`, form a chart of
+$`\partial N(x, r)` at the corner. -/
 private theorem exists_openPartialHomeomorph_target_target [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {w₂ w₁ r : criticalPoints 𝓘(ℝ, E) f₁}
     (hx : Iio (f₀ x) ⊆ closure (range c₀)) (hr : Ioi (f₁ r) ⊆ closure (range c₁))
@@ -738,10 +759,11 @@ private theorem exists_openPartialHomeomorph_target_target [Countable ι]
       (hβO.trans (image_mono subset_union_right))
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **A chart at every corner in dimension two.** For `ind x = ind r + 2`, a configuration of
-`∂N(x, r)` that is not broken exactly once is a corner of one of the three kinds
-(`exists_eq_of_notMem_morseContinuationSpaceFaceInterior`), and the arcs of the two faces through it
-form a chart. -/
+/-- *A chart at every corner in dimension two.* For
+$`\operatorname{ind}(x) = \operatorname{ind}(r) + 2`, a configuration of $`\partial N(x, r)` that is
+not broken exactly once is a corner of one of the three kinds
+({name}`exists_eq_of_notMem_morseContinuationSpaceFaceInterior`), and the arcs of the two faces
+through it form a chart. -/
 private theorem exists_openPartialHomeomorph_of_notMem_morseContinuationSpaceFaceInterior
     [Countable ι] {x : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E) f₁}
     (hx : Iio (f₀ x) ⊆ closure (range c₀)) (hr : Ioi (f₁ r) ⊆ closure (range c₁))
@@ -764,14 +786,16 @@ private theorem exists_openPartialHomeomorph_of_notMem_morseContinuationSpaceFac
 /-! #### The boundary is a manifold -/
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **In dimension at most two, the boundary of a continuation space along the identity is a
-manifold.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients of Morse functions `f₀` and `f₁`
-forming a Morse–Smale pair, and record configurations on countably many levels, none of which is a
-critical value, dense between any two critical values, below `f₀ x` and above `f₁ r`.
-If `ind x ≤ ind r + 2`, the boundary `∂N(x, r)` of the continuation space along the identity is a
-topological manifold modelled on `ℝᵈ`, `d + ind r + 1 = ind x`. In dimension one it is a finite
-set of points. In dimension two it is a one-dimensional manifold, also at the configurations broken
-twice, where two faces meet. When `ind x ≤ ind r` it is empty, and every `d` serves. -/
+/-- *In dimension at most two, the boundary of a continuation space along the identity is a
+manifold.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients of Morse functions
+{lean}`f₀` and {lean}`f₁` forming a Morse–Smale pair, and record configurations on countably many
+levels, none of which is a critical value, dense between any two critical values, below {lean}`f₀ x`
+and above {lean}`f₁ r`. If $`\operatorname{ind}(x) \le \operatorname{ind}(r) + 2`, the boundary
+$`\partial N(x, r)` of the continuation space along the identity is a topological manifold modelled
+on $`\mathbb{R}^d`, $`d + \operatorname{ind}(r) + 1 = \operatorname{ind}(x)`. In dimension one it is
+a finite set of points. In dimension two it is a one-dimensional manifold, also at the
+configurations broken twice, where two faces meet. When
+$`\operatorname{ind}(x) \le \operatorname{ind}(r)` it is empty, and every {lean}`d` serves. -/
 theorem nonempty_chartedSpace_morseContinuationSpaceBoundary [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E) f₁} {d : ℕ}
     (hx : Iio (f₀ x) ⊆ closure (range c₀)) (hr : Ioi (f₁ r) ⊆ closure (range c₁))

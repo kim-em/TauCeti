@@ -13,55 +13,62 @@ public import TauCeti.Geometry.Manifold.Projectivization.LineBundle
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 import TauCeti.Topology.Separation.Hausdorff
 import TauCeti.Topology.Sheaves.Cech.ClosedEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first cohomology of `𝒪(k)` on the complex projective line
+# The first cohomology of $`\mathcal{O}(k)` on the complex projective line
 
 This file proves that the first Čech cohomology of the sheaf of holomorphic sections of the line
-bundle `𝒪(k)` (`Projectivization.twistCore k`) on the complex projective line
-`ℂℙ¹ = ℙ ℂ (Fin 2 → ℂ)` vanishes for `k ≥ -1`
-(`Projectivization.isZero_holomorphicSectionCechCohomology_one_twistCore_of_neg_one_le`). This is
-the vanishing `H¹(ℂℙ¹, 𝒪(k)) = 0` that makes a holomorphic sphere `u` with
-`u* TX ≅ 𝒪(a₁) ⊕ ⋯ ⊕ 𝒪(aₘ)`, all `aᵢ ≥ -1`, a regular sphere: for a line in `ℂPⁿ`,
-`u* TℂPⁿ ≅ 𝒪(2) ⊕ 𝒪(1)ⁿ⁻¹`.
+bundle $`\mathcal{O}(k)` ({name}`Projectivization.twistCore` at $`k`) on the complex projective line
+$`\mathbb{C}\mathbb{P}^1 = \mathbb{P}(\operatorname{Fin} 2 \to \mathbb{C})` vanishes for $`k \ge -1`
+({forward}`Projectivization.isZero_holomorphicSectionCechCohomology_one_twistCore_of_neg_one_le`).
+This is the vanishing $`H^1(\mathbb{C}\mathbb{P}^1, \mathcal{O}(k)) = 0` that makes a holomorphic
+sphere $`u` with $`u^* TX \cong \mathcal{O}(a_1) \oplus \cdots \oplus \mathcal{O}(a_m)`, all
+$`a_i \ge -1`, a regular sphere: for a line in $`\mathbb{C}\mathbb{P}^n`,
+$`u^* T\mathbb{C}\mathbb{P}^n \cong \mathcal{O}(2) \oplus \mathcal{O}(1)^{n-1}`.
 
-The proof compares `𝒪(k)` with the divisor sheaf `𝒪(k [∞])` of the Riemann sphere `OnePoint ℂ`,
-whose cohomology is known from Riemann–Roch on `ℙ¹`
-(`TauCeti.RiemannSurface.isZero_divisorCechCohomology_one_sphere_of_neg_one_le_degree`), along
-the identification `OnePoint.equivProjectivization` of `OnePoint ℂ` with `ℂℙ¹`, `t ↦ [t : 1]` and
-`∞ ↦ [1 : 0]`. The coordinate changes of `𝒪(k)` are `[v] ↦ (v i / v j) ^ k`, so a section with
-coordinate `g(t)` in the frame of the chart `1` has coordinate `t⁻ᵏ g(t)` in the frame of the
-chart `0`, whose coordinate is `w = t⁻¹`. This coordinate is holomorphic at `[1 : 0]`, where
-`w = 0`, exactly when `g` has a pole of order at most `k` at `∞`, which is the condition defining
-`𝒪(k [∞])`. Thus reading a section of `𝒪(k)` in the frame of the chart `1` identifies the sheaf of
-holomorphic sections of `𝒪(k)` with `𝒪(k [∞])` (`Projectivization.twistCoreDivisorHom`, an
-isomorphism of presheaves by `Projectivization.isIso_twistCoreDivisorHom`). The coordinate of a
-divisor section in the frame of the chart `0` is defined at `∞` by filling the removable
-singularity of `t⁻ᵏ g(t)` (`TauCeti.RiemannSurface.toDivisorSection`). Čech cohomology is
-identified in every degree by pullback along the homeomorphism, and `𝒪(k [∞])` has degree `k`.
+The proof compares $`\mathcal{O}(k)` with the divisor sheaf $`\mathcal{O}(k [\infty])` of the
+Riemann sphere {lean}`OnePoint ℂ`, whose cohomology is known from Riemann–Roch on $`\mathbb{P}^1`
+({name}`TauCeti.RiemannSurface.isZero_divisorCechCohomology_one_sphere_of_neg_one_le_degree`), along
+the identification {name}`OnePoint.equivProjectivization` of {lean}`OnePoint ℂ` with
+$`\mathbb{C}\mathbb{P}^1`, $`t \mapsto [t : 1]` and $`\infty \mapsto [1 : 0]`. The coordinate
+changes of $`\mathcal{O}(k)` are $`[v] \mapsto (v i / v j)^k`, so a section with coordinate $`g(t)`
+in the frame of the chart $`1` has coordinate $`t^{-k} g(t)` in the frame of the chart $`0`, whose
+coordinate is $`w = t^{-1}`. This coordinate is holomorphic at $`[1 : 0]`, where $`w = 0`, exactly
+when $`g` has a pole of order at most $`k` at $`\infty`, which is the condition defining
+$`\mathcal{O}(k [\infty])`. Thus reading a section of $`\mathcal{O}(k)` in the frame of the chart
+$`1` identifies the sheaf of holomorphic sections of $`\mathcal{O}(k)` with
+$`\mathcal{O}(k [\infty])` ({forward}`Projectivization.twistCoreDivisorHom`, an isomorphism of
+presheaves by {forward}`Projectivization.isIso_twistCoreDivisorHom`). The coordinate of a divisor
+section in the frame of the chart $`0` is defined at $`\infty` by filling the removable singularity
+of $`t^{-k} g(t)` ({name}`TauCeti.RiemannSurface.toDivisorSection`). Čech cohomology is identified
+in every degree by pullback along the homeomorphism, and $`\mathcal{O}(k [\infty])` has degree $`k`.
 
-The argument uses no Serre duality: it computes `H¹(ℂℙ¹, 𝒪(k))` from the divisor sheaves of the
-Riemann sphere, whose first cohomology vanishes in degree at least `-1`.
+The argument uses no Serre duality: it computes $`H^1(\mathbb{C}\mathbb{P}^1, \mathcal{O}(k))` from
+the divisor sheaves of the Riemann sphere, whose first cohomology vanishes in degree at least $`-1`.
 
 ## Main declarations
 
-* `Projectivization.projectiveLineToSphere`: the identification of `ℂℙ¹` with the Riemann sphere,
-  as a morphism of topological spaces.
-* `Projectivization.twistCoreDivisorHom`: the morphism from `𝒪(k [∞])` to the pushforward of the
-  sheaf of holomorphic sections of `𝒪(k)`; `Projectivization.isIso_twistCoreDivisorHom`: it is
-  an isomorphism. It is computed in the frame of the chart `1` by
-  `Projectivization.twistCoreDivisorHom_app_apply_of_mem_affineOpen_one`, in the frame of the
-  chart `0` by
-  `Projectivization.twistTransition_smul_twistCoreDivisorHom_app_apply_of_mem_affineOpen_zero`,
-  and its inverse by `Projectivization.inv_twistCoreDivisorHom_app_apply`.
-* `Projectivization.isZero_holomorphicSectionCechCohomology_one_twistCore_of_neg_one_le`:
-  `H¹(ℂℙ¹, 𝒪(k)) = 0` for `k ≥ -1`.
+* {forward}`Projectivization.projectiveLineToSphere`: the identification of
+  $`\mathbb{C}\mathbb{P}^1` with the Riemann sphere, as a morphism of topological spaces.
+* {forward}`Projectivization.twistCoreDivisorHom`: the morphism from $`\mathcal{O}(k [\infty])` to
+  the pushforward of the sheaf of holomorphic sections of $`\mathcal{O}(k)`;
+  {forward}`Projectivization.isIso_twistCoreDivisorHom`: it is an isomorphism. It is computed in the
+  frame of the chart $`1` by
+  {forward}`Projectivization.twistCoreDivisorHom_app_apply_of_mem_affineOpen_one`, in the frame of
+  the chart $`0` by
+  {forward}`Projectivization.twistTransition_smul_twistCoreDivisorHom_app_apply_of_mem_affineOpen_zero`,
+  and its inverse by {forward}`Projectivization.inv_twistCoreDivisorHom_app_apply`.
+* {forward}`Projectivization.isZero_holomorphicSectionCechCohomology_one_twistCore_of_neg_one_le`:
+  $`H^1(\mathbb{C}\mathbb{P}^1, \mathcal{O}(k)) = 0` for $`k \ge -1`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§16–17 and §29.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§16–17 and §29.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1.
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   arXiv:alg-geom/9608011, Lemma 10, for the regularity of lines.
 -/
 
@@ -76,8 +83,8 @@ namespace Projectivization
 
 variable (k : ℤ)
 
-/-- The coordinate in the frame of the chart `j` of a function `s` read as a section of `𝒪(k)` on
-the projective line. -/
+/-- The coordinate in the frame of the chart {lean}`j` of a function {lean}`s` read as a section of
+$`\mathcal{O}(k)` on the projective line. -/
 private def coord (j : Fin 2) (s : ℙ ℂ (Fin 2 → ℂ) → ℂ) (x : ℙ ℂ (Fin 2 → ℂ)) : ℂ :=
   twistTransition k ((twistCore (𝕜 := ℂ) (n := 1) k).indexAt x) j x * s x
 
@@ -104,7 +111,7 @@ private theorem contMDiff_mk_iff {W : Opens (ℙ ℂ (Fin 2 → ℂ))}
 
 /-! ### The projective line and the Riemann sphere -/
 
-/-- Near `∞`, the points of the Riemann sphere are finite and nonzero. -/
+/-- Near $`\infty`, the points of the Riemann sphere are finite and nonzero. -/
 private theorem eventually_ne_infty_and_ne_zero :
     ∀ᶠ z in 𝓝[≠] (∞ : OnePoint ℂ), z ≠ (∞ : OnePoint ℂ) ∧ z ≠ ((0 : ℂ) : OnePoint ℂ) :=
   (eventually_mem_nhdsWithin (a := (∞ : OnePoint ℂ))).and
@@ -114,28 +121,29 @@ private theorem eventually_ne_infty_and_ne_zero :
 
 /-! ### The coordinate at infinity -/
 
-/-- The coordinate in the frame of the chart `0` of the section of `𝒪(k)` with coordinate `g` in
-the frame of the chart `1`, read on the Riemann sphere: the product of `g` with the `k`-th power of
-the inverted coordinate, with its removable singularity at `∞` filled. -/
+/-- The coordinate in the frame of the chart $`0` of the section of $`\mathcal{O}(k)` with
+coordinate {lean}`g` in the frame of the chart $`1`, read on the Riemann sphere: the product of
+{lean}`g` with the {lean}`k`-th power of the inverted coordinate, with its removable singularity at
+$`\infty` filled. -/
 private def lowerCoord (g : OnePoint ℂ → ℂ) : OnePoint ℂ → ℂ :=
   toDivisorSection 0 fun y ↦ invChart y ^ k * g y
 
-/-- The divisor `k [∞]` has coefficient `k` at `∞`. -/
+/-- The divisor $`k [\infty]` has coefficient {lean}`k` at $`\infty`. -/
 private theorem zsmul_ofPoint_apply_infty :
     (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) (∞ : OnePoint ℂ) = k := by
   have h := WeilDivisor.coeff_ofPoint_self (∞ : OnePoint ℂ)
   simp only [WeilDivisor.coeff] at h
   simp [h]
 
-/-- The divisor `k [∞]` has coefficient `0` away from `∞`. -/
+/-- The divisor $`k [\infty]` has coefficient $`0` away from $`\infty`. -/
 private theorem zsmul_ofPoint_apply_of_ne {y : OnePoint ℂ} (hy : y ≠ (∞ : OnePoint ℂ)) :
     (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) y = 0 := by
   have h := WeilDivisor.coeff_ofPoint_of_ne hy
   simp only [WeilDivisor.coeff] at h
   simp [h]
 
-/-- For a local section `g` of `𝒪(k [∞])` at a point `y ≠ 0`, the coordinate at infinity is a
-holomorphic local function at `y`. -/
+/-- For a local section {lean}`g` of $`\mathcal{O}(k [\infty])` at a point $`y \ne 0`, the
+coordinate at infinity is a holomorphic local function at {lean}`y`. -/
 private theorem isDivisorSectionAt_lowerCoord {g : OnePoint ℂ → ℂ} {y : OnePoint ℂ}
     (hg : IsDivisorSectionAt (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) g y)
     (hy : y ≠ ((0 : ℂ) : OnePoint ℂ)) :
@@ -177,8 +185,8 @@ private theorem lowerCoord_congr {g g' : OnePoint ℂ → ℂ} {y : OnePoint ℂ
     (h : g =ᶠ[𝓝[≠] y] g') : lowerCoord k g y = lowerCoord k g' y :=
   toDivisorSection_congr_nhdsNE (by filter_upwards [h] with z hz; rw [hz])
 
-/-- At a finite point `y ≠ 0` where `g` is continuous, the coordinate at infinity is
-`(y⁻¹)^k g y`. -/
+/-- At a finite point $`y \ne 0` where {lean}`g` is continuous, the coordinate at infinity is
+$`(y^{-1})^k g y`. -/
 private theorem lowerCoord_apply {g : OnePoint ℂ → ℂ} {y : OnePoint ℂ}
     (hg : IsDivisorSectionAt (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) g y)
     (hy : y ≠ ((0 : ℂ) : OnePoint ℂ)) (hy' : y ≠ (∞ : OnePoint ℂ)) (hc : ContinuousAt g y) :
@@ -216,29 +224,30 @@ private theorem lowerCoord_smul {g : OnePoint ℂ → ℂ} {y : OnePoint ℂ}
 
 /-! ### The comparison morphism -/
 
-/-- The identification of the projective line `ℙ ℂ (Fin 2 → ℂ)` with the Riemann sphere
-`OnePoint ℂ`, `[t : 1] ↦ t` and `[1 : 0] ↦ ∞`, as a morphism of topological spaces. -/
+/-- The identification of the projective line {lean}`ℙ ℂ (Fin 2 → ℂ)` with the Riemann sphere
+{lean}`OnePoint ℂ`, $`[t : 1] \mapsto t` and $`[1 : 0] \mapsto \infty`, as a morphism of topological
+spaces. -/
 def projectiveLineToSphere : TopCat.of (ℙ ℂ (Fin 2 → ℂ)) ⟶ TopCat.of (OnePoint ℂ) :=
   TopCat.ofHom ⟨(equivProjectivization ℂ).symm, contMDiff_equivProjectivization_symm.continuous⟩
 
-/-- The identification of `ℂℙ¹` with the Riemann sphere is the inverse of
-`OnePoint.equivProjectivization`. -/
+/-- The identification of $`\mathbb{C}\mathbb{P}^1` with the Riemann sphere is the inverse of
+{name}`OnePoint.equivProjectivization`. -/
 @[simp]
 theorem projectiveLineToSphere_apply (x : ℙ ℂ (Fin 2 → ℂ)) :
     projectiveLineToSphere x = (equivProjectivization ℂ).symm x :=
   (rfl)
 
-/-- A point of `ℂℙ¹` lies in the inverse image of an open set `U` of the Riemann sphere exactly
-when the corresponding point of the sphere lies in `U`. -/
+/-- A point of $`\mathbb{C}\mathbb{P}^1` lies in the inverse image of an open set {lean}`U` of the
+Riemann sphere exactly when the corresponding point of the sphere lies in {lean}`U`. -/
 @[simp]
 theorem mem_map_projectiveLineToSphere {U : Opens (OnePoint ℂ)} {x : ℙ ℂ (Fin 2 → ℂ)} :
     x ∈ (Opens.map projectiveLineToSphere).obj U ↔ (equivProjectivization ℂ).symm x ∈ U :=
   Iff.rfl
 
 open Classical in
-/-- The section of `𝒪(k)` attached to a section `g` of `𝒪(k [∞])` over `U`: its coordinate in the
-frame of the chart `1` is `g`, and its coordinate in the frame of the chart `0` is
-`lowerCoord k g`. -/
+/-- The section of $`\mathcal{O}(k)` attached to a section {lean}`g` of $`\mathcal{O}(k [\infty])`
+over {lean}`U`: its coordinate in the frame of the chart $`1` is {lean}`g`, and its coordinate in
+the frame of the chart $`0` is $`\operatorname{lowerCoord}(k, g)`. -/
 private def sectionFun {U : Opens (OnePoint ℂ)}
     (g : divisorSections (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) U)
     (x : ℙ ℂ (Fin 2 → ℂ)) : ℂ :=
@@ -259,7 +268,8 @@ private theorem coord_one_sectionFun {U : Opens (OnePoint ℂ)}
   rw [← mul_assoc, twistTransition_mul_twistTransition k 1 1 (mem_affineOpen_twistCore_indexAt k x),
     twistTransition_self k hx, one_mul]
 
-/-- A section `g` of `𝒪(k [∞])` is holomorphic at the finite points of its domain. -/
+/-- A section {lean}`g` of $`\mathcal{O}(k [\infty])` is holomorphic at the finite points of its
+domain. -/
 private theorem contMDiffAt_extend {U : Opens (OnePoint ℂ)}
     (g : divisorSections (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) U) {y : OnePoint ℂ}
     (hyU : y ∈ U) (hy : y ≠ (∞ : OnePoint ℂ)) :
@@ -321,7 +331,7 @@ private theorem sectionFun_contMDiff {U : Opens (OnePoint ℂ)}
     · simp only [coord, hext x hx.1, Function.comp_apply]
       exact coord_one_sectionFun g hx.2
 
-/-- The point of the Riemann sphere corresponding to a point outside `U₁` is not `0`. -/
+/-- The point of the Riemann sphere corresponding to a point outside $`U_1` is not $`0`. -/
 private theorem symm_ne_zero_of_notMem_affineOpen_one {x : ℙ ℂ (Fin 2 → ℂ)}
     (hx : x ∉ affineOpen 1) : (equivProjectivization ℂ).symm x ≠ ((0 : ℂ) : OnePoint ℂ) := by
   rw [(equivProjectivization_symm_eq_infty_iff _).2 hx]
@@ -353,8 +363,9 @@ private theorem sectionFun_smul {U : Opens (OnePoint ℂ)} (c : ℂ)
       (symm_ne_zero_of_notMem_affineOpen_one hx1) c
 
 variable (k) in
-/-- The component over `U` of the comparison morphism: the holomorphic section of `𝒪(k)` over the
-inverse image of `U` attached to a section of `𝒪(k [∞])` over `U`. -/
+/-- The component over {lean}`U` of the comparison morphism: the holomorphic section of
+$`\mathcal{O}(k)` over the inverse image of {lean}`U` attached to a section of
+$`\mathcal{O}(k [\infty])` over {lean}`U`. -/
 private def compLinearMap (U : Opens (OnePoint ℂ)) :
     (divisorSheaf (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ))).obj.obj (op U) →ₗ[ℂ]
       (holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) ℂ (twistCore (𝕜 := ℂ) (n := 1) k).Fiber).obj.obj
@@ -382,7 +393,8 @@ private theorem compLinearMap_apply {U : Opens (OnePoint ℂ)}
     compLinearMap k U g x = sectionFun k (divisorSheafSectionsEquiv _ U g) x :=
   holomorphicSectionSheaf.ofContMDiff_apply _ _ x
 
-/-- Restricting a section of `𝒪(k [∞])` does not change the attached section of `𝒪(k)`. -/
+/-- Restricting a section of $`\mathcal{O}(k [\infty])` does not change the attached section of
+$`\mathcal{O}(k)`. -/
 private theorem sectionFun_restrict {U V : Opens (OnePoint ℂ)} (h : V ≤ U)
     (g : divisorSections (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) U)
     (g' : divisorSections (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) V)
@@ -401,11 +413,13 @@ private theorem sectionFun_restrict {U V : Opens (OnePoint ℂ)} (h : V ≤ U)
   · exact lowerCoord_congr k (heq.filter_mono nhdsWithin_le_nhds)
 
 variable (k) in
-/-- **The comparison morphism.** A section of the divisor sheaf `𝒪(k [∞])` over an open set `U` of
-the Riemann sphere, read as the coordinate in the frame of the chart `1`, is a holomorphic section
-of `𝒪(k)` over the corresponding open set of `ℂℙ¹`: this is a morphism from `𝒪(k [∞])` to the
-pushforward of the sheaf of holomorphic sections of `𝒪(k)` along the identification of `ℂℙ¹`
-with the Riemann sphere. It is an isomorphism (`Projectivization.isIso_twistCoreDivisorHom`). -/
+/-- *The comparison morphism.* A section of the divisor sheaf $`\mathcal{O}(k [\infty])` over an
+open set $`U` of the Riemann sphere, read as the coordinate in the frame of the chart $`1`, is a
+holomorphic section of $`\mathcal{O}(k)` over the corresponding open set of
+$`\mathbb{C}\mathbb{P}^1`: this is a morphism from $`\mathcal{O}(k [\infty])` to the pushforward of
+the sheaf of holomorphic sections of $`\mathcal{O}(k)` along the identification of
+$`\mathbb{C}\mathbb{P}^1` with the Riemann sphere. It is an isomorphism
+({forward}`Projectivization.isIso_twistCoreDivisorHom`). -/
 def twistCoreDivisorHom : (divisorSheaf (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ))).obj ⟶
     (TopCat.Presheaf.pushforward (ModuleCat.{0} ℂ) projectiveLineToSphere).obj
       (holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) ℂ (twistCore (𝕜 := ℂ) (n := 1) k).Fiber).obj where
@@ -422,16 +436,17 @@ def twistCoreDivisorHom : (divisorSheaf (k • WeilDivisor.ofPoint (∞ : OnePoi
       compLinearMap_apply]
     exact sectionFun_restrict i.unop.le _ _ (divisorSheafSectionsEquiv_map _ i.unop g) x x.property
 
-/-- The component of `Projectivization.twistCoreDivisorHom` at `U` is `compLinearMap k U`. -/
+/-- The component of {name}`Projectivization.twistCoreDivisorHom` at {lean}`U` is
+{lean}`compLinearMap k U`. -/
 private theorem twistCoreDivisorHom_app_apply {U : Opens (OnePoint ℂ)}
     (g : (divisorSheaf (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ))).obj.obj (op U)) :
     (twistCoreDivisorHom k).app (op U) g = compLinearMap k U g :=
   rfl
 
-/-- On `U₁`, the section of `𝒪(k)` attached by `Projectivization.twistCoreDivisorHom` to a section
-`g` of `𝒪(k [∞])` is `g` read in the frame of the chart `1`: its value is `g` at the corresponding
-point of the Riemann sphere, multiplied by the transition from the chart `1` to the preferred
-chart. -/
+/-- On $`U_1`, the section of $`\mathcal{O}(k)` attached by
+{name}`Projectivization.twistCoreDivisorHom` to a section {lean}`g` of $`\mathcal{O}(k [\infty])` is
+{lean}`g` read in the frame of the chart $`1`: its value is {lean}`g` at the corresponding point of
+the Riemann sphere, multiplied by the transition from the chart $`1` to the preferred chart. -/
 theorem twistCoreDivisorHom_app_apply_of_mem_affineOpen_one {U : Opens (OnePoint ℂ)}
     (g : (divisorSheaf (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ))).obj.obj (op U))
     {x : ℙ ℂ (Fin 2 → ℂ)} (hxU : x ∈ (Opens.map projectiveLineToSphere).obj U)
@@ -491,8 +506,8 @@ section Surjective
 
 variable {U : Opens (OnePoint ℂ)} {t : ℙ ℂ (Fin 2 → ℂ) → ℂ}
 
-/-- The two coordinates of a holomorphic section of `𝒪(k)` over the inverse image of `U`, read on
-the Riemann sphere, are holomorphic where they are defined. -/
+/-- The two coordinates of a holomorphic section of $`\mathcal{O}(k)` over the inverse image of
+{lean}`U`, read on the Riemann sphere, are holomorphic where they are defined. -/
 private theorem contMDiffAt_coord_comp
     (hs : ∀ j, ContMDiffOn 𝓘(ℂ, Fin 1 → ℂ) 𝓘(ℂ) ω (coord k j t)
       ((Opens.map projectiveLineToSphere).obj U ∩ affineOpen j))
@@ -504,8 +519,8 @@ private theorem contMDiffAt_coord_comp
   exact ((hs j _ hmem).contMDiffAt ((((Opens.map projectiveLineToSphere).obj U).isOpen.inter
     (isOpen_affineOpen j)).mem_nhds hmem)).comp y contMDiff_equivProjectivization.contMDiffAt
 
-/-- At a finite nonzero point, the coordinate of a section in the frame of the chart `1` is the
-coordinate in the frame of the chart `0` times the `(-k)`-th power of the inverted coordinate. -/
+/-- At a finite nonzero point, the coordinate of a section in the frame of the chart $`1` is the
+coordinate in the frame of the chart $`0` times the $`(-k)`-th power of the inverted coordinate. -/
 private theorem coord_one_equivProjectivization (t : ℙ ℂ (Fin 2 → ℂ) → ℂ) {y : OnePoint ℂ}
     (hyi : y ≠ (∞ : OnePoint ℂ)) (hy0 : y ≠ ((0 : ℂ) : OnePoint ℂ)) :
     coord k 1 t (equivProjectivization ℂ y) =
@@ -514,8 +529,8 @@ private theorem coord_one_equivProjectivization (t : ℙ ℂ (Fin 2 → ℂ) →
   rw [coord, coord, ← twistTransition_mul_twistTransition k _ 1 h0,
     twistTransition_zero_one_equivProjectivization k y hyi, mul_assoc]
 
-/-- The coordinate in the frame of the chart `1` of a holomorphic section of `𝒪(k)`, read on the
-Riemann sphere and normalized, is a section of `𝒪(k [∞])`. -/
+/-- The coordinate in the frame of the chart $`1` of a holomorphic section of $`\mathcal{O}(k)`,
+read on the Riemann sphere and normalized, is a section of $`\mathcal{O}(k [\infty])`. -/
 private theorem isDivisorSectionAt_coord_one
     (hs : ∀ j, ContMDiffOn 𝓘(ℂ, Fin 1 → ℂ) 𝓘(ℂ) ω (coord k j t)
       ((Opens.map projectiveLineToSphere).obj U ∩ affineOpen j))
@@ -549,7 +564,7 @@ private theorem isDivisorSectionAt_coord_one
     rw [zsmul_ofPoint_apply_of_ne k (coe_ne_infty z)]
     simpa using h.neg_le_meromorphicOrderAt
 
-/-- At a finite point, the normalized coordinate in the frame of the chart `1` is that
+/-- At a finite point, the normalized coordinate in the frame of the chart $`1` is that
 coordinate. -/
 private theorem toDivisorSection_coord_one_apply
     (hs : ∀ j, ContMDiffOn 𝓘(ℂ, Fin 1 → ℂ) 𝓘(ℂ) ω (coord k j t)
@@ -563,8 +578,8 @@ private theorem toDivisorSection_coord_one_apply
     ((equivProjectivization_mem_affineOpen_one_iff y).2 hyi)).continuousAt, affineChart_coe]
   rfl
 
-/-- At `∞`, the coordinate at infinity of the normalized coordinate in the frame of the chart `1`
-is the coordinate in the frame of the chart `0`. -/
+/-- At $`\infty`, the coordinate at infinity of the normalized coordinate in the frame of the chart
+$`1` is the coordinate in the frame of the chart $`0`. -/
 private theorem lowerCoord_coord_one_infty
     (hs : ∀ j, ContMDiffOn 𝓘(ℂ, Fin 1 → ℂ) 𝓘(ℂ) ω (coord k j t)
       ((Opens.map projectiveLineToSphere).obj U ∩ affineOpen j))
@@ -586,8 +601,8 @@ private theorem lowerCoord_coord_one_infty
     ← zpow_add₀ (invChart_ne_zero hz'.1 hz'.2), add_neg_cancel, zpow_zero, one_mul]
   rfl
 
-/-- The coordinates of a holomorphic section `s` of `𝒪(k)` over the inverse image of `U` are
-holomorphic on the standard charts. -/
+/-- The coordinates of a holomorphic section {lean}`s` of $`\mathcal{O}(k)` over the inverse image
+of {lean}`U` are holomorphic on the standard charts. -/
 private theorem contMDiffOn_coord_extend
     (s : (holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) ℂ (twistCore (𝕜 := ℂ) (n := 1) k).Fiber).obj.obj
       (op ((Opens.map projectiveLineToSphere).obj U))) (j : Fin 2) :
@@ -599,9 +614,9 @@ private theorem contMDiffOn_coord_extend
     (holomorphicSectionSheaf.contMDiff s) j
 
 variable (k) in
-/-- The section of `𝒪(k [∞])` attached to a holomorphic section `s` of `𝒪(k)` over the inverse
-image of `U`: the coordinate of `s` in the frame of the chart `1`, read on the Riemann sphere and
-normalized. -/
+/-- The section of $`\mathcal{O}(k [\infty])` attached to a holomorphic section {lean}`s` of
+$`\mathcal{O}(k)` over the inverse image of {lean}`U`: the coordinate of {lean}`s` in the frame of
+the chart $`1`, read on the Riemann sphere and normalized. -/
 private def divisorSectionOf
     (s : (holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) ℂ (twistCore (𝕜 := ℂ) (n := 1) k).Fiber).obj.obj
       (op ((Opens.map projectiveLineToSphere).obj U))) :
@@ -622,7 +637,7 @@ private theorem divisorSectionOf_val_apply
           equivProjectivization ℂ) y :=
   rfl
 
-/-- The section of `𝒪(k [∞])` attached to `s` is sent back to `s`. -/
+/-- The section of $`\mathcal{O}(k [\infty])` attached to {lean}`s` is sent back to {lean}`s`. -/
 private theorem compLinearMap_symm_divisorSectionOf
     (s : (holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) ℂ (twistCore (𝕜 := ℂ) (n := 1) k).Fiber).obj.obj
       (op ((Opens.map projectiveLineToSphere).obj U))) :
@@ -666,19 +681,20 @@ private theorem compLinearMap_surjective (U : Opens (OnePoint ℂ)) :
 
 end Surjective
 
-/-- The comparison morphism `Projectivization.twistCoreDivisorHom k` is an isomorphism: the sheaf
-of holomorphic sections of `𝒪(k)` on `ℂℙ¹` is the divisor sheaf `𝒪(k [∞])` of the Riemann
-sphere, transported along the identification of the two. -/
+/-- The comparison morphism {lean}`Projectivization.twistCoreDivisorHom k` is an isomorphism: the
+sheaf of holomorphic sections of $`\mathcal{O}(k)` on $`\mathbb{C}\mathbb{P}^1` is the divisor sheaf
+$`\mathcal{O}(k [\infty])` of the Riemann sphere, transported along the identification of the two.
+-/
 instance isIso_twistCoreDivisorHom : IsIso (twistCoreDivisorHom k) := by
   have : ∀ U, IsIso ((twistCoreDivisorHom k).app U) := fun U ↦
     (ConcreteCategory.isIso_iff_bijective _).2
       ⟨compLinearMap_injective U.unop, compLinearMap_surjective U.unop⟩
   exact NatIso.isIso_of_isIso_app _
 
-/-- On `U₀`, the coordinate in the frame of the chart `0` of the section of `𝒪(k)` attached by
-`Projectivization.twistCoreDivisorHom` to a section `g` of `𝒪(k [∞])` is `t⁻ᵏ g(t)` read on the
-Riemann sphere, with its removable singularity at `∞` filled by
-`TauCeti.RiemannSurface.toDivisorSection`. -/
+/-- On $`U_0`, the coordinate in the frame of the chart $`0` of the section of $`\mathcal{O}(k)`
+attached by {name}`Projectivization.twistCoreDivisorHom` to a section {lean}`g` of
+$`\mathcal{O}(k [\infty])` is $`t^{-k} g(t)` read on the Riemann sphere, with its removable
+singularity at $`\infty` filled by {name}`TauCeti.RiemannSurface.toDivisorSection`. -/
 theorem twistTransition_smul_twistCoreDivisorHom_app_apply_of_mem_affineOpen_zero
     {U : Opens (OnePoint ℂ)}
     (g : (divisorSheaf (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ))).obj.obj (op U))
@@ -696,10 +712,11 @@ theorem twistTransition_smul_twistCoreDivisorHom_app_apply_of_mem_affineOpen_zer
   -- the fiber `(twistCore k).Fiber x` is `ℂ`, on which the scalar action of `ℂ` is multiplication
   exact h
 
-/-- The inverse of `Projectivization.twistCoreDivisorHom` reads a holomorphic section `s` of `𝒪(k)`
-in the frame of the chart `1`: the section of `𝒪(k [∞])` it gives is the coordinate of `s` in
-that frame, read on the Riemann sphere, with its removable singularities filled by
-`TauCeti.RiemannSurface.toDivisorSection`. -/
+/-- The inverse of {name}`Projectivization.twistCoreDivisorHom` reads a holomorphic section
+{lean}`s` of $`\mathcal{O}(k)` in the frame of the chart $`1`: the section of
+$`\mathcal{O}(k [\infty])` it gives is the coordinate of {lean}`s` in that frame, read on the
+Riemann sphere, with its removable singularities filled by
+{name}`TauCeti.RiemannSurface.toDivisorSection`. -/
 theorem inv_twistCoreDivisorHom_app_apply {U : Opens (OnePoint ℂ)}
     (s : (holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) ℂ (twistCore (𝕜 := ℂ) (n := 1) k).Fiber).obj.obj
       (op ((Opens.map projectiveLineToSphere).obj U))) (y : U) :
@@ -719,8 +736,8 @@ theorem inv_twistCoreDivisorHom_app_apply {U : Opens (OnePoint ℂ)}
   rw [h, LinearEquiv.apply_symm_apply, divisorSectionOf_val_apply]
   simp only [coord, Function.comp_def]
 
-/-- The comparison between the sections of `𝒪(k[∞])` on the Riemann sphere and those of
-`𝒪(k)` on the projective line induces an isomorphism in each cohomological degree. -/
+/-- The comparison between the sections of $`\mathcal{O}(k[\infty])` on the Riemann sphere and those
+of $`\mathcal{O}(k)` on the projective line induces an isomorphism in each cohomological degree. -/
 instance (k : ℤ) (q : ℕ) :
     IsIso (TopCat.Hom.cechCohomologyPullback projectiveLineToSphere q (twistCoreDivisorHom k)) := by
   have : IsIso (twistCoreDivisorHom k) := isIso_twistCoreDivisorHom
@@ -734,7 +751,8 @@ instance (k : ℤ) (q : ℕ) :
     exact isClosed_univ
 
 /-- Finiteness of sphere divisor cohomology transfers to the corresponding line bundle on
-`ℂℙ¹`. In degrees zero and one the divisor groups are finite-dimensional for every `k`. -/
+$`\mathbb{C}\mathbb{P}^1`. In degrees zero and one the divisor groups are finite-dimensional for
+every {lean}`k`. -/
 instance (k : ℤ) (q : ℕ)
     [FiniteDimensional ℂ (divisorCechCohomology (k • WeilDivisor.ofPoint (∞ : OnePoint ℂ)) q)] :
     FiniteDimensional ℂ (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) ℂ
@@ -743,8 +761,9 @@ instance (k : ℤ) (q : ℕ)
     (twistCoreDivisorHom k))).toLinearEquiv
 
 variable (k) in
-/-- **`H¹(ℂℙ¹, 𝒪(k)) = 0` for `k ≥ -1`.** The first Čech cohomology of the sheaf of holomorphic
-sections of the line bundle `𝒪(k)` on the complex projective line vanishes for `k ≥ -1`. -/
+/-- *$`H^1(\mathbb{C}\mathbb{P}^1, \mathcal{O}(k)) = 0` for $`k \ge -1`.* The first Čech cohomology
+of the sheaf of holomorphic sections of the line bundle $`\mathcal{O}(k)` on the complex projective
+line vanishes for $`k \ge -1`. -/
 theorem isZero_holomorphicSectionCechCohomology_one_twistCore_of_neg_one_le (hk : -1 ≤ k) :
     IsZero (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) ℂ
       (twistCore (𝕜 := ℂ) (n := 1) k).Fiber 1) := by

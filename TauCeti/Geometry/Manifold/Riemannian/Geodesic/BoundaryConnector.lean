@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 import TauCeti.Topology.Frontier
 import TauCeti.Topology.JordanCurve.Interval
 
+set_option doc.verso true
+
 /-!
 # Short minimizing connectors from a geodesic side
 
@@ -37,8 +39,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- If a set near `p` is a short regular radial geodesic, the normal logarithm
-at `p` identifies that set with the line spanned by its initial velocity. -/
+/-- If a set near {lean}`p` is a short regular radial geodesic, the normal logarithm
+at {lean}`p` identifies that set with the line spanned by its initial velocity. -/
 theorem exists_ball_mem_iff_riemannianLog_mem_span_singleton {S : Set M} {p : M}
     {v : TangentSpace I p} (hv : v ≠ 0) {R a : ℝ} (ha : 0 < a) (haR : a * ‖v‖ ≤ R)
     (hN : IsNormalDomain I M p (ball 0 R))
@@ -128,9 +130,9 @@ theorem exists_isGeodesicCurveOn_Icc_pathELength_eq_edist_mapsTo_interior {D : S
   · exact ⟨h ⟨t, ht, rfl⟩, hcb (Ioc_subset_Icc_self ht)⟩
   · exact (h ⟨1, ⟨zero_lt_one, le_rfl⟩, hc1⟩ (subset_closure (interior_subset hy.1))).elim
 
-/-- If the frontier germ at `p` is a regular radial geodesic, the exponential map
-parametrizes the nearby interior by tangent vectors closed under positive contractions.
-Their norms give distances from `p` and the vectors lie outside the tangent line to the side. -/
+/-- If the frontier germ at {lean}`p` is a regular radial geodesic, the exponential map parametrizes
+the nearby interior by tangent vectors closed under positive contractions. Their norms give
+distances from {lean}`p` and the vectors lie outside the tangent line to the side. -/
 theorem exists_ball_bijOn_riemannianExp_interior_of_eventually_mem_frontier {D : Set M} {p : M}
     {v : TangentSpace I p} (hv : v ≠ 0) {R a : ℝ} (ha : 0 < a) (haR : a * ‖v‖ ≤ R)
     (hN : IsNormalDomain I M p (ball 0 R))
@@ -212,10 +214,10 @@ theorem exists_isNormalDomain_ball_eventually_mem_frontier_iff_mem_image_riemann
   rw [hJimage] at hfront'
   exact ⟨R, hR, hN, d, hd, hdR, hfront'⟩
 
-/-- **Interior minimizing connector from a geodesic boundary side.** If the frontier of
-`D` is a simple closed curve and a subarc is a regular geodesic, each nearby interior point
-is joined to an inner point of the side by a minimizing radial connector. Its initial
-direction is transverse to the side and its positive-time trace stays in the interior of `D`. -/
+/-- *Interior minimizing connector from a geodesic boundary side.* If the frontier of {lean}`D` is a
+simple closed curve and a subarc is a regular geodesic, each nearby interior point is joined to an
+inner point of the side by a minimizing radial connector. Its initial direction is transverse to the
+side and its positive-time trace stays in the interior of {lean}`D`. -/
 theorem exists_isNormalDomain_ball_isGeodesicCurveOn_Icc_pathELength_eq_edist_mapsTo_interior
     {D : Set M}
     {q : ℝ → M} (hq : ContinuousOn q (Icc 0 1)) (hclose : q 0 = q 1)

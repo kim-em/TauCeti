@@ -9,38 +9,45 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import TauCeti.Geometry.Manifold.Instances.EuclideanProd
 public import TauCeti.Geometry.Manifold.Orientation.Prod
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of Euclidean products
 
-A product `M × N` of manifolds modelled on `ℝᵐ` and `ℝⁿ` is charted on the single Euclidean space
-`ℝᵐ⁺ⁿ` by `TauCeti.prodEuclideanChartedSpace`, and the identity map is a diffeomorphism
-`TauCeti.prodEuclideanDiffeomorph` onto the product with its native charted space. This file
-transports the product orientation `TauCeti.Manifold.Orientation.prod` along that diffeomorphism,
-and shows that the block permutation and the reassociation of the Euclidean product charts
-(`TauCeti.prodEuclideanComm`, `TauCeti.prodEuclideanAssoc`) have the expected effect on
-orientations: the sign rule `(-1) ^ (m * n)` for the swap, and no sign for associativity.
+A product $`M \times N` of manifolds modelled on $`\mathbb{R}^m` and $`\mathbb{R}^n` is charted on
+the single Euclidean space $`\mathbb{R}^{m+n}` by {name}`TauCeti.prodEuclideanChartedSpace`, and the
+identity map is a diffeomorphism {name}`TauCeti.prodEuclideanDiffeomorph` onto the product with its
+native charted space. This file transports the product orientation
+{name}`TauCeti.Manifold.Orientation.prod` along that diffeomorphism, and shows that the block
+permutation and the reassociation of the Euclidean product charts
+({name}`TauCeti.prodEuclideanComm`, {name}`TauCeti.prodEuclideanAssoc`) have the expected effect on
+orientations: the sign rule $`(-1)^{m \cdot n}` for the swap, and no sign for associativity.
 
-In the statements, `TauCeti.prodEuclideanChartedSpace` is a local instance, and the index types
-`Fin (m + n)` and `Fin (n + m)` (or `Fin (m + n + p)` and `Fin (m + (n + p))`) are identified by
-`TauCeti.Manifold.Orientation.reindex`.
+In the statements, {name}`TauCeti.prodEuclideanChartedSpace` is a local instance, and the index
+types {forward_lean}`Fin (m + n)` and {forward_lean}`Fin (n + m)` (or
+{forward_lean}`Fin (m + n + p)` and {forward_lean}`Fin (m + (n + p))`) are identified by
+{name}`TauCeti.Manifold.Orientation.reindex`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Orientation.prodEuclidean`: the product orientation of `M × N` for the charts
-  on `ℝᵐ⁺ⁿ`, the pullback of `o.prod o'` along the identity diffeomorphism.
+* {forward}`TauCeti.Manifold.Orientation.prodEuclidean`: the product orientation of $`M \times N`
+  for the charts on $`\mathbb{R}^{m+n}`, the pullback of $`\operatorname{prod}(o, o')` along the
+  identity diffeomorphism.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodEuclideanDiffeomorph`: the identity
-  from the Euclidean charts to the native product charts preserves orientation.
-* `TauCeti.Manifold.Orientation.eq_prodEuclidean_iff`: `prodEuclidean o o'` is the only orientation
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodEuclideanDiffeomorph`: the
+  identity from the Euclidean charts to the native product charts preserves orientation.
+* {forward}`TauCeti.Manifold.Orientation.eq_prodEuclidean_iff`:
+  {forward}`TauCeti.Manifold.Orientation.prodEuclidean` of $`o` and $`o'` is the only orientation
   for which this identity preserves orientation.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodEuclideanComm`,
-  `TauCeti.Manifold.Orientation.isOrientationReversingAt_prodEuclideanComm`: the block permutation
-  preserves orientation if `m * n` is even and reverses it if `m * n` is odd.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodEuclideanAssoc`: the reassociation
-  preserves orientation.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodEuclideanComm`,
+  {forward}`TauCeti.Manifold.Orientation.isOrientationReversingAt_prodEuclideanComm`: the block
+  permutation preserves orientation if $`m \cdot n` is even and reverses it if $`m \cdot n` is odd.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prodEuclideanAssoc`: the
+  reassociation preserves orientation.
 -/
 
 public section
@@ -60,13 +67,14 @@ variable {m n p : ℕ} {M N P : Type*}
 
 attribute [local instance] prodEuclideanChartedSpace
 
-/-- The Euclidean product charts make `M × N` a `C¹` manifold. -/
+/-- The Euclidean product charts make $`M \times N` a $`C^1` manifold. -/
 local instance : IsManifold (𝓡 (m + n)) 1 (M × N) :=
   isManifold_prodEuclideanChartedSpace 1
 
-/-- **The product orientation in the Euclidean product charts.** The orientation of `M × N`, charted
-on `ℝᵐ⁺ⁿ` by `TauCeti.prodEuclideanChartedSpace`, pulled back from the product orientation
-`o.prod o'` along the identity diffeomorphism `TauCeti.prodEuclideanDiffeomorph`. -/
+/-- *The product orientation in the Euclidean product charts.* The orientation of $`M \times N`,
+charted on $`\mathbb{R}^{m+n}` by {name}`TauCeti.prodEuclideanChartedSpace`, pulled back from the
+product orientation {lean}`o.prod o'` along the identity diffeomorphism
+{name}`TauCeti.prodEuclideanDiffeomorph`. -/
 def prodEuclidean (o : Orientation (𝓡 m) M (Fin m)) (o' : Orientation (𝓡 n) N (Fin n)) :
     Orientation (𝓡 (m + n)) (M × N) (Fin (m + n)) :=
   (o.prod o').pullback
@@ -74,7 +82,7 @@ def prodEuclidean (o : Orientation (𝓡 m) M (Fin m)) (o' : Orientation (𝓡 n
     (fun _ ↦ Diffeomorph.isInvertible_mfderiv _ one_ne_zero) (by simp)
 
 /-- The identity from the Euclidean product charts to the native product charts preserves the
-orientations `prodEuclidean o o'` and `o.prod o'`. -/
+orientations {lean}`prodEuclidean o o'` and {lean}`o.prod o'`. -/
 theorem isOrientationPreservingAt_prodEuclideanDiffeomorph (o : Orientation (𝓡 m) M (Fin m))
     (o' : Orientation (𝓡 n) N (Fin n)) (x : M × N) :
     IsOrientationPreservingAt (prodEuclidean o o') (o.prod o')
@@ -102,7 +110,7 @@ theorem prodEuclidean_neg_right (o : Orientation (𝓡 m) M (Fin m))
   rw [prodEuclidean, prodEuclidean, prod_neg_right, pullback_neg]
 
 /-- The identity from the native product charts to the Euclidean ones preserves orientation, from
-`o.prod o'` to `prodEuclidean o o'`. -/
+{lean}`o.prod o'` to {lean}`prodEuclidean o o'`. -/
 theorem isOrientationPreservingAt_prodEuclideanDiffeomorph_symm (o : Orientation (𝓡 m) M (Fin m))
     (o' : Orientation (𝓡 n) N (Fin n)) (x : M × N) :
     IsOrientationPreservingAt (o.prod o') (prodEuclidean o o')
@@ -110,8 +118,8 @@ theorem isOrientationPreservingAt_prodEuclideanDiffeomorph_symm (o : Orientation
   (isOrientationPreservingAt_prodEuclideanDiffeomorph o o' _).diffeomorph_symm one_ne_zero
 
 omit [IsManifold (𝓡 m) 1 M] [IsManifold (𝓡 n) 1 N] in
-/-- The block permutation of the Euclidean product charts is `Prod.swap`, read through the identity
-diffeomorphisms to the native product charts. -/
+/-- The block permutation of the Euclidean product charts is {name}`Prod.swap`, read through the
+identity diffeomorphisms to the native product charts. -/
 private theorem coe_prodEuclideanComm_eq_comp :
     ⇑(prodEuclideanComm (𝕜 := ℝ) (n := m) (m := n) (M := M) (N := N) 1) =
       ⇑(prodEuclideanDiffeomorph (𝕜 := ℝ) (n := n) (m := m) (M := N) (N := M) 1).symm ∘
@@ -119,8 +127,8 @@ private theorem coe_prodEuclideanComm_eq_comp :
   rw [coe_prodEuclideanComm, coe_prodEuclideanDiffeomorph, coe_prodEuclideanDiffeomorph_symm]
   rfl
 
-/-- The block permutation `Prod.swap : M × N → N × M` of the Euclidean product charts preserves the
-product orientations if `m * n` is even. -/
+/-- The block permutation {lean}`Prod.swap : M × N → N × M` of the Euclidean product charts
+preserves the product orientations if $`m \cdot n` is even. -/
 theorem isOrientationPreservingAt_prodEuclideanComm (o : Orientation (𝓡 m) M (Fin m))
     (o' : Orientation (𝓡 n) N (Fin n)) (h : Even (m * n)) (x : M × N) :
     IsOrientationPreservingAt (prodEuclidean o o')
@@ -132,7 +140,7 @@ theorem isOrientationPreservingAt_prodEuclideanComm (o : Orientation (𝓡 m) M 
       (isOrientationPreservingAt_prodEuclideanDiffeomorph o o' x))
 
 /-- The block permutation of the Euclidean product charts reverses the product orientations if
-`m * n` is odd. -/
+$`m \cdot n` is odd. -/
 theorem isOrientationReversingAt_prodEuclideanComm (o : Orientation (𝓡 m) M (Fin m))
     (o' : Orientation (𝓡 n) N (Fin n)) (h : Odd (m * n)) (x : M × N) :
     IsOrientationReversingAt (prodEuclidean o o')
@@ -144,7 +152,7 @@ theorem isOrientationReversingAt_prodEuclideanComm (o : Orientation (𝓡 m) M (
       ).comp_preserving (isOrientationPreservingAt_prodEuclideanDiffeomorph o o' x))
 
 omit [IsManifold (𝓡 m) 1 M] [IsManifold (𝓡 n) 1 N] [IsManifold (𝓡 p) 1 P] in
-/-- The reassociation of the Euclidean product charts is `Equiv.prodAssoc`, read through the
+/-- The reassociation of the Euclidean product charts is {name}`Equiv.prodAssoc`, read through the
 identity diffeomorphisms to the native product charts. -/
 private theorem coe_prodEuclideanAssoc_eq_comp :
     ⇑(prodEuclideanAssoc (𝕜 := ℝ) (n := m) (m := n) (k := p) (M := M) (N := N)
@@ -158,9 +166,10 @@ private theorem coe_prodEuclideanAssoc_eq_comp :
   simp only [coe_prodEuclideanDiffeomorph, coe_prodEuclideanDiffeomorph_symm, Prod.map_id,
     Function.comp_id, Function.id_comp]
 
-/-- **Associativity of the Euclidean product orientation.** The reassociation
-`(M × N) × P → M × (N × P)` of the Euclidean product charts preserves the product orientations at
-every point, the index types `Fin (m + n + p)` and `Fin (m + (n + p))` being identified. -/
+/-- *Associativity of the Euclidean product orientation.* The reassociation
+$`(M \times N) \times P \to M \times (N \times P)` of the Euclidean product charts preserves the
+product orientations at every point, the index types {lean}`Fin (m + n + p)` and
+{lean}`Fin (m + (n + p))` being identified. -/
 theorem isOrientationPreservingAt_prodEuclideanAssoc (o : Orientation (𝓡 m) M (Fin m))
     (o' : Orientation (𝓡 n) N (Fin n)) (o'' : Orientation (𝓡 p) P (Fin p))
     (x : (M × N) × P) :

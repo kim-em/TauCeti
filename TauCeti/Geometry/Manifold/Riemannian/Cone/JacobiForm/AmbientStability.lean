@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Cone.AmbientTest
 import TauCeti.Geometry.Manifold.Riemannian.Cone.JacobiForm.Integrability
 
+set_option doc.verso true
+
 /-!
 # Ambient stability of a cone over a closed spherical link
 
@@ -20,12 +22,13 @@ The tests are compactly supported smooth functions on the whole ambient space.
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, Proposition 26.1, for the Hardy–Rayleigh
+* O. Chodosh, _Introduction to minimal surfaces_, Proposition 26.1, for the Hardy–Rayleigh
   threshold of a regular cone.
-* L. Simon, *A Liouville-type theorem for stable minimal hypersurfaces*, Ars Inveniendi Analytica
+* L. Simon, _A Liouville-type theorem for stable minimal hypersurfaces_, Ars Inveniendi Analytica
   (2021), Paper No. 5, §§1.1–1.5, for strict stability and the inverse-square weight.
-* L. Simon, *Stable minimal hypersurfaces in ℝ^(N+1+ℓ) with singular set an arbitrary closed
-  K ⊂ {0} × ℝ^ℓ*, Annals of Mathematics 197 (2023), §4.12, for the cone coercivity comparison.
+* L. Simon, _Stable minimal hypersurfaces in $`\mathbb{R}^{N+1+\ell}` with singular set an
+  arbitrary closed $`K \subset \{0\} \times \mathbb{R}^\ell`_, Annals of Mathematics 197
+  (2023), §4.12, for the cone coercivity comparison.
 -/
 
 public section

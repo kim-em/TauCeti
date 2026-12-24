@@ -15,6 +15,8 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 
+set_option doc.verso true
+
 /-!
 # Geometric Hardy–Rayleigh bound for the cone Jacobi form
 
@@ -178,8 +180,8 @@ theorem coneJacobi_lower_bound_of_hasCompactSupport
     integral_jacobiIntegrand_parametrization_sphere g hf u hdif hd hR'' hL'']
   simpa only [conePolarMass_def, conePolarEnergy_def, integral_const_mul, Q] using h_bound
 
-/-- A nonzero compactly supported link test with Rayleigh value `c_link` produces regular
-cone tests with Rayleigh value arbitrarily close from above to `c_link` plus the Hardy constant. -/
+/-- A nonzero compactly supported link test with Rayleigh value {lean}`c_link` produces regular cone
+tests with Rayleigh value arbitrarily close from above to {lean}`c_link` plus the Hardy constant. -/
 theorem exists_coneJacobi_lt_of_linkRayleigh
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     (hf : ContMDiff I (𝓡 n) 2 f) (ψ : M → ℝ) (hψ : ContMDiff I 𝓘(ℝ) 1 ψ)

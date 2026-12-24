@@ -11,60 +11,69 @@ import TauCeti.Analysis.Normed.Group.NearbyNorm
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
 import TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ADM mass under a translation of the coordinates
 
-Let `g : ℝⁿ → (Fin n → Fin n → ℝ)` be metric coefficients, `C²` on the exterior of a ball, whose
-linearized scalar curvature `TauCeti.linearizedScalarCurvature g` is integrable there. Translating
-the coordinates by `c` replaces `g` by `g (· + c)`, whose normalized ADM flux at radius `r` is the
-flux of `g` through the sphere of radius `r` about `c` rather than about the origin. This file
-shows that the two fluxes have the same behaviour as `r → ∞`: their difference tends to `0`
-(`TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_sub`), so one converges to `m` exactly
-when the other does (`TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_iff`).
+Let $`g : \mathbb{R}^n \to (\operatorname{Fin}(n) \to \operatorname{Fin}(n) \to \mathbb{R})` be
+metric coefficients, $`C^2` on the exterior of a ball, whose linearized scalar curvature
+{forward_lean}`TauCeti.linearizedScalarCurvature g` is integrable there. Translating the coordinates
+by $`c` replaces $`g` by $`g (\cdot + c)`, whose normalized ADM flux at radius $`r` is the flux of
+$`g` through the sphere of radius $`r` about $`c` rather than about the origin. This file shows that
+the two fluxes have the same behaviour as $`r \to \infty`: their difference tends to $`0`
+({forward}`TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_sub`), so one converges to $`m`
+exactly when the other does
+({forward}`TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_iff`).
 
-If `φ` is an asymptotically Euclidean end of order `t` on the exterior of the ball of radius `R`,
-then the translated parametrization `y ↦ φ (y + c)` is an end of the same order on the exterior
-of the ball of radius `R + ‖c‖` (`TauCeti.IsAsymptoticallyEuclideanEnd.comp_add_right`), with the
-translated coefficients `g (· + c)` (`TauCeti.pullbackMetricCoeff_comp_add_right`). When
-`t > (n - 2) / 2` and the scalar curvature is integrable on the image of `φ`, the two ends
-therefore have the same mass
-(`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_comp_add_right_iff`). A
-change of asymptotically Euclidean coordinates is a rigid motion `x ↦ A x + c` up to an error of
-order `|x| ^ (1 - t + ε)` (`TauCeti.exists_isSymbolAtInfinity_sub_of_pullback`); this is the
-invariance of the mass under its translation part.
+If $`\varphi` is an asymptotically Euclidean end of order $`t` on the exterior of the ball of radius
+$`R`, then the translated parametrization $`y \mapsto \varphi (y + c)` is an end of the same order
+on the exterior of the ball of radius $`R + \|c\|`
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.comp_add_right`), with the translated coefficients
+$`g (\cdot + c)` ({name}`TauCeti.pullbackMetricCoeff_comp_add_right`). When $`t > (n - 2) / 2` and
+the scalar curvature is integrable on the image of $`\varphi`, the two ends therefore have the same
+mass
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_comp_add_right_iff`).
+A change of asymptotically Euclidean coordinates is a rigid motion $`x \mapsto A x + c` up to an
+error of order $`|x|^{1 - t + \varepsilon}`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.ChartChange")}`TauCeti.exists_isSymbolAtInfinity_sub_of_pullback`);
+this is the invariance of the mass under its translation part.
 
 ## The argument
 
-The spheres about the origin and about `c` are not the boundaries of a common shell, so the
-divergence identity `TauCeti.normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature`
-does not compare their fluxes directly. Instead, multiply `g` by a smooth cutoff vanishing near the
-ball on which `g` may fail to be `C²` and equal to `1` far out. The result `g'` is `C²` on all of
-`ℝⁿ`, agrees with `g` outside a larger ball, and has integrable linearized scalar curvature. The
-flux of `g'` through the sphere of radius `r` is the integral of its linearized scalar curvature
-over the ball of radius `r`, so it tends to the integral `I` over all of `ℝⁿ`
-(`TauCeti.tendsto_normalizedCoordinateFlux_integral_linearizedScalarCurvature`). The translate
-`g' (· + c)` has the translated linearized scalar curvature
-(`TauCeti.linearizedScalarCurvature_comp_add_right`), whose integral is again `I` by translation
-invariance of Lebesgue measure. For large radii the fluxes of `g` and `g (· + c)` are those of `g'`
-and `g' (· + c)`, so both tend to `I` up to the same normalization.
+The spheres about the origin and about $`c` are not the boundaries of a common shell, so the
+divergence identity
+{name}`TauCeti.normalizedCoordinateFlux_sub_eq_setIntegral_linearizedScalarCurvature` does not
+compare their fluxes directly. Instead, multiply $`g` by a smooth cutoff vanishing near the ball on
+which $`g` may fail to be $`C^2` and equal to $`1` far out. The result $`g'` is $`C^2` on all of
+$`\mathbb{R}^n`, agrees with $`g` outside a larger ball, and has integrable linearized scalar
+curvature. The flux of $`g'` through the sphere of radius $`r` is the integral of its linearized
+scalar curvature over the ball of radius $`r`, so it tends to the integral $`I` over all of
+$`\mathbb{R}^n`
+({name}`TauCeti.tendsto_normalizedCoordinateFlux_integral_linearizedScalarCurvature`). The translate
+$`g' (\cdot + c)` has the translated linearized scalar curvature
+({name}`TauCeti.linearizedScalarCurvature_comp_add_right`), whose integral is again $`I` by
+translation invariance of Lebesgue measure. For large radii the fluxes of $`g` and $`g (\cdot + c)`
+are those of $`g'` and $`g' (\cdot + c)`, so both tend to $`I` up to the same normalization.
 
 ## Main results
 
-* `TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_sub`: the fluxes of `g (· + c)` and of
-  `g` differ by a quantity tending to `0`.
-* `TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_iff`: the flux of `g (· + c)` converges
-  to `m` exactly when that of `g` does.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.comp_add_right`: a translated end is an end of the same
-  order.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_comp_add_right_iff`:
+* {forward}`TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_sub`: the fluxes of
+  $`g (\cdot + c)` and of $`g` differ by a quantity tending to $`0`.
+* {forward}`TauCeti.tendsto_normalizedCoordinateFlux_comp_add_right_iff`: the flux of
+  $`g (\cdot + c)` converges to $`m` exactly when that of $`g` does.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.comp_add_right`: a translated end is an end of the
+  same order.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_comp_add_right_iff`:
   translating the parametrization of an end does not change its mass.
 
 ## References
 
-* R. Bartnik, *The mass of an asymptotically flat manifold*, Comm. Pure Appl. Math. 39 (1986),
+* R. Bartnik, _The mass of an asymptotically flat manifold_, Comm. Pure Appl. Math. 39 (1986),
   §4 (coordinate invariance of the mass).
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Theorem 9.6.
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Theorem 9.6.
 -/
 
 public section
@@ -78,10 +87,10 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The flux under a translation of the coordinates.** If the metric coefficients `g` are `C²`
-on the exterior `‖x‖ > R` and their linearized scalar curvature is integrable there, then for
-every `c` the normalized ADM fluxes of the translated coefficients `y ↦ g (y + c)` and of `g` at
-radius `r` differ by a quantity tending to `0` as `r → ∞`. -/
+/-- *The flux under a translation of the coordinates.* If the metric coefficients {lean}`g` are
+$`C^2` on the exterior $`\|x\| > R` and their linearized scalar curvature is integrable there, then
+for every {lean}`c` the normalized ADM fluxes of the translated coefficients $`y \mapsto g (y + c)`
+and of {lean}`g` at radius $`r` differ by a quantity tending to $`0` as $`r \to \infty`. -/
 theorem tendsto_normalizedCoordinateFlux_comp_add_right_sub
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {R : ℝ}
     (hg : ∀ i j, ContDiffOn ℝ 2 (fun y ↦ g y i j) (closedBall 0 R)ᶜ)
@@ -132,10 +141,10 @@ theorem tendsto_normalizedCoordinateFlux_comp_add_right_sub
     normalizedCoordinateFlux_congr_of_eqOn (R := max R R')
       (fun x hx ↦ (hfar x hx).eq_of_nhds) (by linarith [norm_nonneg c])]
 
-/-- **The mass under a translation of the coordinates.** If the metric coefficients `g` are `C²`
-on the exterior `‖x‖ > R` and their linearized scalar curvature is integrable there, then for
-every `c` the normalized ADM flux of the translated coefficients `y ↦ g (y + c)` converges to `m`
-exactly when that of `g` does. -/
+/-- *The mass under a translation of the coordinates.* If the metric coefficients {lean}`g` are
+$`C^2` on the exterior $`\|x\| > R` and their linearized scalar curvature is integrable there, then
+for every {lean}`c` the normalized ADM flux of the translated coefficients $`y \mapsto g (y + c)`
+converges to {lean}`m` exactly when that of {lean}`g` does. -/
 theorem tendsto_normalizedCoordinateFlux_comp_add_right_iff
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {R : ℝ}
     (hg : ∀ i j, ContDiffOn ℝ 2 (fun y ↦ g y i j) (closedBall 0 R)ᶜ)
@@ -156,10 +165,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {t R : ℝ} {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- **Translating an end.** If `φ` is an asymptotically Euclidean end of order `t` on the exterior
-of the ball of radius `R`, then for every `c` the translated parametrization `y ↦ φ (y + c)` is an
-end of the same order on the exterior of the ball of radius `R + ‖c‖`, which the translation maps
-into the exterior of the ball of radius `R`. -/
+/-- *Translating an end.* If {lean}`φ` is an asymptotically Euclidean end of order {lean}`t` on the
+exterior of the ball of radius {lean}`R`, then for every {lean}`c` the translated parametrization
+$`y \mapsto \varphi (y + c)` is an end of the same order on the exterior of the ball of radius
+$`R + \|c\|`, which the translation maps into the exterior of the ball of radius {lean}`R`. -/
 theorem comp_add_right (h : IsAsymptoticallyEuclideanEnd I t R φ) (c : EuclideanSpace ℝ (Fin n)) :
     IsAsymptoticallyEuclideanEnd I t (R + ‖c‖) fun y ↦ φ (y + c) := by
   have hR := h.radius_pos
@@ -217,12 +226,12 @@ variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
   [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The mass of an end does not depend on the origin of its coordinates.** Let `φ` be an
-asymptotically Euclidean end of order `t` with `2 t + 2 > n`, that is `t > (n - 2) / 2`, such that
-the scalar curvature of `M` is integrable, for the Riemannian volume, on the image of the end.
-Then for every `c` the normalized ADM flux of the translated parametrization `y ↦ φ (y + c)`
-converges to `m` exactly when that of `φ` does: the translated parametrization has the mass of
-`φ`. -/
+/-- *The mass of an end does not depend on the origin of its coordinates.* Let {lean}`φ` be an
+asymptotically Euclidean end of order {lean}`t` with {lean}`2 * t + 2 > (n : ℝ)`, that is
+$`t > (n - 2) / 2`, such that the scalar curvature of {lean}`M` is integrable, for the Riemannian
+volume, on the image of the end. Then for every {lean}`c` the normalized ADM flux of the translated
+parametrization $`y \mapsto \varphi (y + c)` converges to {lean}`m` exactly when that of {lean}`φ`
+does: the translated parametrization has the mass of {lean}`φ`. -/
 theorem tendsto_normalizedCoordinateFlux_comp_add_right_iff
     (h : IsAsymptoticallyEuclideanEnd I t R φ) (htn : (n : ℝ) < 2 * t + 2)
     (hint : IntegrableOn (CovariantDerivative.leviCivitaConnection I M).scalarCurvature

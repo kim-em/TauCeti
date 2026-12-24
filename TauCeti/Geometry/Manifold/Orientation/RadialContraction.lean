@@ -8,18 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Radial.Contraction
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial contractions preserve orientation at their centre
 
-A radial contraction of a finite-dimensional real normed space `E` fixes its centre, and its
-derivative there is the identity. So it preserves every orientation of `E` at its centre
-(`TauCeti.isOrientationPreservingAt_radialContraction_self`).
+A radial contraction of a finite-dimensional real normed space $`E` fixes its centre, and its
+derivative there is the identity. So it preserves every orientation of $`E` at its centre
+({forward}`TauCeti.isOrientationPreservingAt_radialContraction_self`).
 
 ## Main results
 
-* `TauCeti.isOrientationPreservingAt_radialContraction_self`: a radial contraction preserves every
-  orientation of `E` at its centre.
+* {forward}`TauCeti.isOrientationPreservingAt_radialContraction_self`: a radial contraction
+  preserves every orientation of $`E` at its centre.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [Fintype ι]
 
-/-- A radial contraction preserves every orientation of `E` at its centre. -/
+/-- A radial contraction preserves every orientation of {lean}`E` at its centre. -/
 theorem isOrientationPreservingAt_radialContraction_self
     (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (c : E) (κ : ℝ) :
     o.IsOrientationPreservingAt o (radialContraction c κ) c := by

@@ -10,97 +10,108 @@ public import TauCeti.Geometry.Manifold.Boundary.HalfSpaceChart
 public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Submersion
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublevels and bands at regular values are manifolds with boundary
 
-Let `f : M → ℝ` be a `C¹` function on a boundaryless manifold modelled on a real space `E` of
-dimension `n + 1`, and let `a` be a regular value of `f`. Then the sublevel `{x | f x ≤ a}` carries
-the atlas `TauCeti.scalarRegularSublevelChartedSpace`, modelled on the half-space
-`EuclideanHalfSpace (n + 1)`, and it is a `C^m` manifold with boundary when `f` is `C^m`, `m ≥ 1`
-(`TauCeti.isManifold_scalarRegularSublevel`). Its manifold boundary is the level `f⁻¹(a)`
-(`TauCeti.boundary_scalarRegularSublevel`).
+Let $`f : M \to \mathbb{R}` be a $`C^1` function on a boundaryless manifold modelled on a real space
+$`E` of dimension $`n + 1`, and let $`a` be a regular value of $`f`. Then the sublevel
+$`\{x \mid f(x) \le a\}` carries the atlas {forward}`TauCeti.scalarRegularSublevelChartedSpace`,
+modelled on the half-space {forward_lean}`EuclideanHalfSpace (n + 1)`, and it is a $`C^m` manifold
+with boundary when $`f` is $`C^m`, $`m \ge 1` ({forward}`TauCeti.isManifold_scalarRegularSublevel`).
+Its manifold boundary is the level $`f^{-1}(a)` ({forward}`TauCeti.boundary_scalarRegularSublevel`).
 
-The preferred charts `TauCeti.scalarRegularSublevelChartAt` are of two kinds.
+The preferred charts {forward}`TauCeti.scalarRegularSublevelChartAt` are of two kinds.
 
-* **Face charts.** At a point `x` of the level `f⁻¹(a)`, the chart is the submersion chart
-  `TauCeti.scalarSubmersionChartAt` of `f` at `x`, read in `ℝⁿ⁺¹` with the inward coordinate
-  `a - f` in slot `0` and the tangential coordinates in slots `1, …, n`, placed by
-  `TauCeti.euclideanFinConsEquiv`. Writing `D` for the derivative of `f` in the preferred extended
-  chart at `x`, `P` for the chosen projection onto `ker D` and
-  `K : ker D ≃ (Fin (dim E - 1) → ℝ)` for the identification used by the level atlas, the
-  tangential coordinates of `w` are `K (P (extChartAt I x w - extChartAt I x x))`, reindexed by
-  `Fin.cast` along `dim E - 1 = n` (`TauCeti.scalarRegularSublevelChartAt_apply_zero_of_eq` and
-  `TauCeti.scalarRegularSublevelChartAt_apply_succ_of_eq`). On the level these are the coordinates
-  of the level chart `TauCeti.regularLevelChartAt`
-  (`TauCeti.scalarRegularSublevelChartAt_apply_succ_eq_regularLevelChartAt`).
-* **Interior charts.** At a point `x` with `f x < a`, the chart is the preferred chart of `M`,
-  restricted to `{f < a}`, read in `ℝⁿ⁺¹` through a fixed linear equivalence and recentred at `x`.
-  It is then restricted to a ball of radius `r` contained in its target and translated by `2 r`
-  in the zeroth coordinate, so that its image lies in the open half-space
-  (`TauCeti.exists_scalarRegularSublevelChartAt_of_lt`).
+* *Face charts.* At a point $`x` of the level $`f^{-1}(a)`, the chart is the submersion chart
+  {name}`TauCeti.scalarSubmersionChartAt` of $`f` at $`x`, read in $`\mathbb{R}^{n+1}` with the
+  inward coordinate $`a - f` in slot $`0` and the tangential coordinates in slots $`1, \ldots, n`,
+  placed by {name}`TauCeti.euclideanFinConsEquiv`. Writing $`D` for the derivative of $`f` in the
+  preferred extended chart at $`x`, $`P` for the chosen projection onto $`\ker D` and
+  $`K : \ker D \simeq (\operatorname{Fin}(\dim E - 1) \to \mathbb{R})` for the identification used
+  by the level atlas, the tangential coordinates of $`w` are
+  $`K(P(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)))`, reindexed by
+  {name}`Fin.cast` along $`\dim E - 1 = n`
+  ({forward}`TauCeti.scalarRegularSublevelChartAt_apply_zero_of_eq` and
+  {forward}`TauCeti.scalarRegularSublevelChartAt_apply_succ_of_eq`). On the level these are the
+  coordinates of the level chart {name}`TauCeti.regularLevelChartAt`
+  ({forward}`TauCeti.scalarRegularSublevelChartAt_apply_succ_eq_regularLevelChartAt`).
+* *Interior charts.* At a point $`x` with $`f(x) < a`, the chart is the preferred chart of $`M`,
+  restricted to $`\{f < a\}`, read in $`\mathbb{R}^{n+1}` through a fixed linear equivalence and
+  recentred at $`x`. It is then restricted to a ball of radius $`r` contained in its target and
+  translated by $`2 r` in the zeroth coordinate, so that its image lies in the open half-space
+  ({forward}`TauCeti.exists_scalarRegularSublevelChartAt_of_lt`).
 
-Both kinds are restrictions `OpenPartialHomeomorph.halfSpaceChart` of `ℝⁿ⁺¹`-valued charts
-`OpenPartialHomeomorph.extendTrans` of `M` on whose sources `f ≤ a` exactly when the zeroth
-coordinate is nonnegative. Their transition maps are therefore restrictions of transition maps of
-`M`, composed with smooth maps of the model spaces. No compactness of the sublevel and no
-assumption on the critical points of `f` away from the level are needed.
+Both kinds are restrictions {name}`OpenPartialHomeomorph.halfSpaceChart` of
+$`\mathbb{R}^{n+1}`-valued charts {name}`OpenPartialHomeomorph.extendTrans` of $`M` on whose sources
+$`f \le a` exactly when the zeroth coordinate is nonnegative. Their transition maps are therefore
+restrictions of transition maps of $`M`, composed with smooth maps of the model spaces. No
+compactness of the sublevel and no assumption on the critical points of $`f` away from the level are
+needed.
 
-The same construction applies to the band `f⁻¹([a, b])` between regular values `a < b`, with atlas
-`TauCeti.scalarRegularBandChartedSpace` (`TauCeti.isManifold_scalarRegularBand`). Its manifold
-boundary is the union of the two levels `f⁻¹(a)` and `f⁻¹(b)`
-(`TauCeti.boundary_scalarRegularBand`). At a point of the upper level `f⁻¹(b)` the preferred chart
-`TauCeti.scalarRegularBandChartAt` is the face chart of the sublevel `{f ≤ b}`, restricted to
-`{a < f}`, with inward coordinate `b - f`. At a point of the lower level `f⁻¹(a)` it is the
-submersion chart of `f`, restricted to `{f < b}`, read through
-`TauCeti.scalarRegularBandLowerFaceEquiv`: the inward coordinate is `f - a`, and the tangential
-coordinates are again those of the level chart. At a point of `{a < f < b}` it is an interior chart
-as above.
+The same construction applies to the band $`f^{-1}([a, b])` between regular values $`a < b`, with
+atlas {forward}`TauCeti.scalarRegularBandChartedSpace`
+({forward}`TauCeti.isManifold_scalarRegularBand`). Its manifold boundary is the union of the two
+levels $`f^{-1}(a)` and $`f^{-1}(b)` ({forward}`TauCeti.boundary_scalarRegularBand`). At a point of
+the upper level $`f^{-1}(b)` the preferred chart {forward}`TauCeti.scalarRegularBandChartAt` is the
+face chart of the sublevel $`\{f \le b\}`, restricted to $`\{a < f\}`, with inward coordinate
+$`b - f`. At a point of the lower level $`f^{-1}(a)` it is the submersion chart of $`f`, restricted
+to $`\{f < b\}`, read through {forward}`TauCeti.scalarRegularBandLowerFaceEquiv`: the inward
+coordinate is $`f - a`, and the tangential coordinates are again those of the level chart. At a
+point of $`\{a < f < b\}` it is an interior chart as above.
 
 ## Main declarations
 
-* `TauCeti.scalarRegularSublevelChartAt` and `TauCeti.scalarRegularSublevelChartedSpace`: the
-  preferred charts and the atlas of a sublevel at a regular value.
-* `TauCeti.scalarRegularSublevelFaceEquiv`: the linear part of the face charts, with the source,
-  target, apply and inverse laws `TauCeti.scalarRegularSublevelChartAt_source_of_eq`,
-  `TauCeti.scalarRegularSublevelChartAt_apply_of_eq`,
-  `TauCeti.mem_scalarRegularSublevelChartAt_target_iff_of_eq` and
-  `TauCeti.coe_scalarRegularSublevelChartAt_symm_apply_of_eq`.
-* `TauCeti.isManifold_scalarRegularSublevel`: the sublevel is a `C^m` manifold with boundary.
-* `TauCeti.boundary_scalarRegularSublevel` and `TauCeti.interior_scalarRegularSublevel`: its
-  manifold boundary is the level `f⁻¹(a)`, and its manifold interior is `{x | f x < a}`.
-* `TauCeti.nonempty_boundary_scalarRegularSublevel`: a nonempty proper regular sublevel of a
-  preconnected manifold has nonempty boundary.
-* `TauCeti.contMDiff_subtypeVal_scalarRegularSublevel` and
-  `TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularSublevel`: its inclusion into `M` is
-  smooth, with invertible derivative at every point, also on the level `f⁻¹(a)`.
-* `TauCeti.contMDiffWithinAt_subtypeVal_comp_scalarRegularSublevel_iff` and
-  `TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularSublevel_iff`: a map into the sublevel is
-  smooth exactly when its composite with the inclusion into `M` is.
-* `TauCeti.scalarRegularSublevelDiffeomorphOfEq`: the atlas does not depend on the function
-  defining the sublevel. If `{f ≤ a} = {f' ≤ a'}` for regular values `a` of `f` and `a'` of `f'`,
-  the identity of points is a diffeomorphism between the two atlases.
-* `TauCeti.scalarRegularBandChartAt` and `TauCeti.scalarRegularBandChartedSpace`: the preferred
-  charts and the atlas of a band between regular values, with the lower face equivalence
-  `TauCeti.scalarRegularBandLowerFaceEquiv` and the face laws
-  `TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_left`,
-  `TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_right` and their tangential, source, target
-  and inverse companions.
-* `TauCeti.isManifold_scalarRegularBand`: the band is a `C^m` manifold with boundary.
-* `TauCeti.boundary_scalarRegularBand` and `TauCeti.interior_scalarRegularBand`: its manifold
-  boundary is `f⁻¹(a) ∪ f⁻¹(b)`, and its manifold interior is `f⁻¹((a, b))`.
-* `TauCeti.contMDiff_subtypeVal_scalarRegularBand` and
-  `TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularBand`: its inclusion into `M` is smooth,
-  with invertible derivative at every point, also on the two levels.
-* `TauCeti.contMDiffWithinAt_subtypeVal_comp_scalarRegularBand_iff` and
-  `TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularBand_iff`: a map into the band is smooth
-  exactly when its composite with the inclusion into `M` is.
+* {forward}`TauCeti.scalarRegularSublevelChartAt` and
+  {forward}`TauCeti.scalarRegularSublevelChartedSpace`: the preferred charts and the atlas of a
+  sublevel at a regular value.
+* {forward}`TauCeti.scalarRegularSublevelFaceEquiv`: the linear part of the face charts, with the
+  source, target, apply and inverse laws
+  {forward}`TauCeti.scalarRegularSublevelChartAt_source_of_eq`,
+  {forward}`TauCeti.scalarRegularSublevelChartAt_apply_of_eq`,
+  {forward}`TauCeti.mem_scalarRegularSublevelChartAt_target_iff_of_eq` and
+  {forward}`TauCeti.coe_scalarRegularSublevelChartAt_symm_apply_of_eq`.
+* {forward}`TauCeti.isManifold_scalarRegularSublevel`: the sublevel is a $`C^m` manifold with
+  boundary.
+* {forward}`TauCeti.boundary_scalarRegularSublevel` and
+  {forward}`TauCeti.interior_scalarRegularSublevel`: its manifold boundary is the level
+  $`f^{-1}(a)`, and its manifold interior is $`\{x \mid f(x) < a\}`.
+* {forward}`TauCeti.nonempty_boundary_scalarRegularSublevel`: a nonempty proper regular sublevel of
+  a preconnected manifold has nonempty boundary.
+* {forward}`TauCeti.contMDiff_subtypeVal_scalarRegularSublevel` and
+  {forward}`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularSublevel`: its inclusion into $`M`
+  is smooth, with invertible derivative at every point, also on the level $`f^{-1}(a)`.
+* {forward}`TauCeti.contMDiffWithinAt_subtypeVal_comp_scalarRegularSublevel_iff` and
+  {forward}`TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularSublevel_iff`: a map into the sublevel
+  is smooth exactly when its composite with the inclusion into $`M` is.
+* {forward}`TauCeti.scalarRegularSublevelDiffeomorphOfEq`: the atlas does not depend on the function
+  defining the sublevel. If $`\{f \le a\} = \{f' \le a'\}` for regular values $`a` of $`f` and $`a'`
+  of $`f'`, the identity of points is a diffeomorphism between the two atlases.
+* {forward}`TauCeti.scalarRegularBandChartAt` and {forward}`TauCeti.scalarRegularBandChartedSpace`:
+  the preferred charts and the atlas of a band between regular values, with the lower face
+  equivalence {forward}`TauCeti.scalarRegularBandLowerFaceEquiv` and the face laws
+  {forward}`TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_left`,
+  {forward}`TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_right` and their tangential, source,
+  target and inverse companions.
+* {forward}`TauCeti.isManifold_scalarRegularBand`: the band is a $`C^m` manifold with boundary.
+* {forward}`TauCeti.boundary_scalarRegularBand` and {forward}`TauCeti.interior_scalarRegularBand`:
+  its manifold boundary is $`f^{-1}(a) \cup f^{-1}(b)`, and its manifold interior is
+  $`f^{-1}((a, b))`.
+* {forward}`TauCeti.contMDiff_subtypeVal_scalarRegularBand` and
+  {forward}`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularBand`: its inclusion into $`M` is
+  smooth, with invertible derivative at every point, also on the two levels.
+* {forward}`TauCeti.contMDiffWithinAt_subtypeVal_comp_scalarRegularBand_iff` and
+  {forward}`TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularBand_iff`: a map into the band is
+  smooth exactly when its composite with the inclusion into $`M` is.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 5.47 (regular sublevel sets are regular domains).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3.
 -/
 
@@ -123,13 +134,15 @@ section Interior
 
 variable [I.Boundaryless] [FiniteDimensional ℝ E]
 
-/-- The fixed linear identification of `E` with `ℝⁿ⁺¹` used by the interior charts. -/
+/-- The fixed linear identification of {lean}`E` with $`\mathbb{R}^{n+1}` used by the interior
+charts. -/
 private noncomputable abbrev modelEquiv (hn : finrank ℝ E = n + 1) :
     E ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
   ContinuousLinearEquiv.ofFinrankEq (by rw [hn, finrank_euclideanSpace_fin])
 
 variable (I) in
-/-- The preferred chart of `M` at `x`, read in `ℝⁿ⁺¹` through `modelEquiv` and recentred at `x`. -/
+/-- The preferred chart of {lean}`M` at {lean}`x`, read in $`\mathbb{R}^{n+1}` through
+{name}`modelEquiv` and recentred at {lean}`x`. -/
 private noncomputable abbrev centredChart (hn : finrank ℝ E = n + 1) (x : M) :
     OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))) :=
   (chartAt H x).extendTrans I
@@ -143,8 +156,8 @@ private theorem centredChart_source (hn : finrank ℝ E = n + 1) (x : M) :
     (centredChart I hn x).source = (chartAt H x).source := by
   simp [mfld_simps]
 
-/-- The recentred chart at a point of an open set `U` maps the part of its source in `U` onto a
-neighbourhood of `0`, which contains a ball about `0`. -/
+/-- The recentred chart at a point of an open set {lean}`U` maps the part of its source in {lean}`U`
+onto a neighbourhood of $`0`, which contains a ball about $`0`. -/
 private theorem exists_ball_subset_image {U : Set M} (hU : IsOpen U) (hn : finrank ℝ E = n + 1)
     {x : M} (hx : x ∈ U) :
     ∃ r > 0, ball 0 r ⊆ centredChart I hn x '' ((chartAt H x).source ∩ U) := by
@@ -170,8 +183,9 @@ private theorem ball_interiorRadius_subset {U : Set M} (hU : IsOpen U) (hn : fin
   (exists_ball_subset_image (I := I) hU hn hx).choose_spec.2
 
 variable (I) in
-/-- The domain of the interior chart at a point `x` of an open set `U`: the points of `U` which the
-recentred chart at `x` sends into the ball of radius `interiorRadius`. -/
+/-- The domain of the interior chart at a point {lean}`x` of an open set {lean}`U`: the points of
+{lean}`U` which the recentred chart at {lean}`x` sends into the ball of radius
+{name}`interiorRadius`. -/
 private noncomputable abbrev interiorDomain {U : Set M} (hU : IsOpen U)
     (hn : finrank ℝ E = n + 1) {x : M} (hx : x ∈ U) : Set M :=
   ((centredChart I hn x).source ∩ centredChart I hn x ⁻¹' ball 0 (interiorRadius I hU hn hx)) ∩ U
@@ -181,8 +195,9 @@ private theorem isOpen_interiorDomain {U : Set M} (hU : IsOpen U) (hn : finrank 
   ((centredChart I hn x).isOpen_inter_preimage isOpen_ball).inter hU
 
 variable (I) in
-/-- The interior chart at a point `x` of an open set `U`: the recentred chart at `x`, restricted to
-the ball of radius `r = interiorRadius` and translated by `2 r` in the zeroth coordinate. -/
+/-- The interior chart at a point {lean}`x` of an open set {lean}`U`: the recentred chart at
+{lean}`x`, restricted to the ball of radius $`r` given by {name}`interiorRadius` and translated by
+$`2 r` in the zeroth coordinate. -/
 private noncomputable def interiorChart {U : Set M} (hU : IsOpen U) (hn : finrank ℝ E = n + 1)
     {x : M} (hx : x ∈ U) : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))) :=
   ((chartAt H x).restr (interiorDomain I hU hn hx)).extendTrans I
@@ -217,8 +232,8 @@ private theorem interiorChart_apply_zero_pos {U : Set M} (hU : IsOpen U)
   rw [← Real.norm_eq_abs] at h1
   linarith [norm_nonneg (centredChart I hn x w 0)]
 
-/-- An interior chart at a point of an open set `U` contained in `s` cuts out `s` by the sign of its
-zeroth coordinate, which is positive on its whole source. -/
+/-- An interior chart at a point of an open set {lean}`U` contained in {lean}`s` cuts out {lean}`s`
+by the sign of its zeroth coordinate, which is positive on its whole source. -/
 private theorem interiorChart_mem_iff {U s : Set M} (hU : IsOpen U) (hn : finrank ℝ E = n + 1)
     {x : M} (hx : x ∈ U) (hUs : U ⊆ s) :
     ∀ w ∈ (interiorChart I hU hn hx).source, w ∈ s ↔ 0 ≤ interiorChart I hU hn hx w 0 := by
@@ -237,12 +252,14 @@ section FaceEquiv
 
 variable [I.Boundaryless] [FiniteDimensional ℝ E]
 
-/-- The linear part `v ↦ (-D v, K (P v))` of the face chart of a sublevel at a regular point `x`
-of `f`, with `-D v` in slot `0` and `K (P v)`, reindexed along `dim E - 1 = n`, in slots
-`1, …, n` (`TauCeti.scalarRegularSublevelFaceEquiv_apply_zero`,
-`TauCeti.scalarRegularSublevelFaceEquiv_apply_succ`). Here `D` is the derivative of `f` in the
-preferred extended chart at `x`, `P` the chosen projection onto `ker D` and
-`K : ker D ≃ (Fin (dim E - 1) → ℝ)` the identification used by the level atlas. -/
+/-- The linear part $`v \mapsto (-D(v), K(P(v)))` of the face chart of a sublevel at a regular point
+{lean}`x` of {lean}`f`, with $`-D(v)` in slot $`0` and $`K(P(v))`, reindexed along
+$`\dim E - 1 = n`, in slots $`1, \ldots, n`
+({forward}`TauCeti.scalarRegularSublevelFaceEquiv_apply_zero`,
+{forward}`TauCeti.scalarRegularSublevelFaceEquiv_apply_succ`). Here $`D` is the derivative of
+{lean}`f` in the preferred extended chart at {lean}`x`, $`P` the chosen projection onto $`\ker D`
+and $`K : \ker D \simeq (\operatorname{Fin}(\dim E - 1) \to \mathbb{R})` the identification used by
+the level atlas. -/
 noncomputable def scalarRegularSublevelFaceEquiv (hn : finrank ℝ E = n + 1) {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ) f x) : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
   let D := fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)
@@ -252,8 +269,8 @@ noncomputable def scalarRegularSublevelFaceEquiv (hn : finrank ℝ E = n + 1) {x
       (D.kerModelEquiv D.isFredholm_of_finiteDimensional.finite_ker
         hx.finrank_ker_fderiv_comp_extChartAt_symm)).trans (euclideanFinConsEquiv (by omega)))
 
-/-- The zeroth coordinate of `TauCeti.scalarRegularSublevelFaceEquiv` is `-D v`, where `D` is the
-derivative of `f` in the preferred extended chart at `x`. -/
+/-- The zeroth coordinate of {name}`TauCeti.scalarRegularSublevelFaceEquiv` is $`-D(v)`, where $`D`
+is the derivative of {lean}`f` in the preferred extended chart at {lean}`x`. -/
 theorem scalarRegularSublevelFaceEquiv_apply_zero (hn : finrank ℝ E = n + 1) {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ) f x) (v : E) :
     scalarRegularSublevelFaceEquiv hn hx v 0 =
@@ -262,10 +279,10 @@ theorem scalarRegularSublevelFaceEquiv_apply_zero (hn : finrank ℝ E = n + 1) {
     ContinuousLinearEquiv.prodCongr_apply, ContinuousLinearEquiv.neg_apply,
     euclideanFinConsEquiv_apply_zero, ContinuousLinearMap.implicitCoordEquiv_apply]
 
-/-- The coordinates of `TauCeti.scalarRegularSublevelFaceEquiv` in slots `1, …, n` are `K (P v)`,
-reindexed along `dim E - 1 = n`, where `P` is the chosen projection onto the kernel of the
-preferred-chart derivative `D` of `f` at `x` and `K` the identification of `ker D` used by the level
-atlas. -/
+/-- The coordinates of {name}`TauCeti.scalarRegularSublevelFaceEquiv` in slots $`1, \ldots, n` are
+$`K(P(v))`, reindexed along $`\dim E - 1 = n`, where $`P` is the chosen projection onto the kernel
+of the preferred-chart derivative $`D` of {lean}`f` at {lean}`x` and $`K` the identification of
+$`\ker D` used by the level atlas. -/
 theorem scalarRegularSublevelFaceEquiv_apply_succ (hn : finrank ℝ E = n + 1) {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ) f x) (v : E) (i : Fin n) :
     scalarRegularSublevelFaceEquiv hn hx v i.succ =
@@ -278,11 +295,13 @@ theorem scalarRegularSublevelFaceEquiv_apply_succ (hn : finrank ℝ E = n + 1) {
     ContinuousLinearEquiv.prodCongr_apply, euclideanFinConsEquiv_apply_succ,
     ContinuousLinearMap.implicitCoordEquiv_apply]
 
-/-- The linear part `v ↦ (D v, K (P v))` of the face chart of a band `f⁻¹([a, b])` at a regular
-point `x` of its lower level `f⁻¹(a)`. It is `TauCeti.scalarRegularSublevelFaceEquiv` with the sign
-of slot `0` reversed: slot `0` holds `D v`, the inward coordinate at the lower level
-(`TauCeti.scalarRegularBandLowerFaceEquiv_apply_zero`), and slots `1, …, n` hold the same tangential
-coordinates `K (P v)` (`TauCeti.scalarRegularBandLowerFaceEquiv_apply_succ`). -/
+/-- The linear part $`v \mapsto (D(v), K(P(v)))` of the face chart of a band $`f^{-1}([a, b])` at a
+regular point {lean}`x` of its lower level $`f^{-1}(a)`. It is
+{name}`TauCeti.scalarRegularSublevelFaceEquiv` with the sign of slot $`0` reversed: slot $`0` holds
+$`D(v)`, the inward coordinate at the lower level
+({forward}`TauCeti.scalarRegularBandLowerFaceEquiv_apply_zero`), and slots $`1, \ldots, n` hold the
+same tangential coordinates $`K(P(v))`
+({forward}`TauCeti.scalarRegularBandLowerFaceEquiv_apply_succ`). -/
 noncomputable def scalarRegularBandLowerFaceEquiv (hn : finrank ℝ E = n + 1) {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ) f x) : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
   (scalarRegularSublevelFaceEquiv hn hx).trans <|
@@ -290,16 +309,16 @@ noncomputable def scalarRegularBandLowerFaceEquiv (hn : finrank ℝ E = n + 1) {
       ((ContinuousLinearEquiv.neg ℝ).prodCongr (ContinuousLinearEquiv.refl ℝ (Fin n → ℝ)))).trans
     (euclideanFinConsEquiv rfl)
 
-/-- The zeroth coordinate of `TauCeti.scalarRegularBandLowerFaceEquiv` is `D v`, where `D` is the
-derivative of `f` in the preferred extended chart at `x`. -/
+/-- The zeroth coordinate of {name}`TauCeti.scalarRegularBandLowerFaceEquiv` is $`D(v)`, where $`D`
+is the derivative of {lean}`f` in the preferred extended chart at {lean}`x`. -/
 theorem scalarRegularBandLowerFaceEquiv_apply_zero (hn : finrank ℝ E = n + 1) {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ) f x) (v : E) :
     scalarRegularBandLowerFaceEquiv hn hx v 0 =
       fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x) v := by
   simp [scalarRegularBandLowerFaceEquiv, scalarRegularSublevelFaceEquiv_apply_zero]
 
-/-- The coordinates of `TauCeti.scalarRegularBandLowerFaceEquiv` in slots `1, …, n` are those of
-`TauCeti.scalarRegularSublevelFaceEquiv`. -/
+/-- The coordinates of {name}`TauCeti.scalarRegularBandLowerFaceEquiv` in slots $`1, \ldots, n` are
+those of {name}`TauCeti.scalarRegularSublevelFaceEquiv`. -/
 theorem scalarRegularBandLowerFaceEquiv_apply_succ (hn : finrank ℝ E = n + 1) {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ) f x) (v : E) (i : Fin n) :
     scalarRegularBandLowerFaceEquiv hn hx v i.succ =
@@ -315,8 +334,9 @@ section RestrFace
 variable [I.Boundaryless] [FiniteDimensional ℝ E]
 
 variable (I) in
-/-- The submersion chart of `f` at a regular point `x`, restricted to a set `V` and read in `ℝⁿ⁺¹`
-through a linear equivalence `Ψ`. The face charts of sublevels and bands are of this form. -/
+/-- The submersion chart of {lean}`f` at a regular point {lean}`x`, restricted to a set {lean}`V`
+and read in $`\mathbb{R}^{n+1}` through a linear equivalence {lean}`Ψ`. The face charts of sublevels
+and bands are of this form. -/
 private noncomputable def restrFaceChart {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 1 f x)
     (hx : IsRegularPoint I 𝓘(ℝ) f x) (V : Set M) (Ψ : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1))) :
     OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))) :=
@@ -344,8 +364,9 @@ section Face
 
 variable [I.Boundaryless] [FiniteDimensional ℝ E]
 
-/-- `TauCeti.scalarRegularSublevelFaceEquiv` reads the extended submersion chart of `f` at a regular
-point `x` as `f x - f` in slot `0` and the tangential coordinates in slots `1, …, n`. -/
+/-- {name}`TauCeti.scalarRegularSublevelFaceEquiv` reads the extended submersion chart of {lean}`f`
+at a regular point {lean}`x` as $`f(x) - f` in slot $`0` and the tangential coordinates in slots
+$`1, \ldots, n`. -/
 private theorem scalarRegularSublevelFaceEquiv_extend_apply (hn : finrank ℝ E = n + 1) {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ) 1 f x) (hx : IsRegularPoint I 𝓘(ℝ) f x) {w : M}
     (hw : w ∈ (chartAt H x).source) :
@@ -379,8 +400,8 @@ section Atlas
 
 variable [I.Boundaryless] [FiniteDimensional ℝ E]
 
-/-- The target of the interior chart is the ball of radius `r = interiorRadius` about the point
-`2 r e₀` of `ℝⁿ⁺¹`. -/
+/-- The target of the interior chart is the ball of radius $`r` given by {name}`interiorRadius`
+about the point $`2 r e_0` of $`\mathbb{R}^{n+1}`. -/
 private theorem interiorChart_target {U : Set M} (hU : IsOpen U) (hn : finrank ℝ E = n + 1)
     {x : M} (hx : x ∈ U) :
     (interiorChart I hU hn hx).target = ball (EuclideanSpace.single 0
@@ -398,8 +419,8 @@ private theorem interiorChart_target {U : Set M} (hU : IsOpen U) (hn : finrank �
     rw [mem_preimage, hwv, mem_ball_zero_iff]
     exact hv
 
-/-- An interior chart is a restriction of a chart of `M` from its maximal atlas, read in `ℝⁿ⁺¹` by a
-smooth homeomorphism with smooth inverse. -/
+/-- An interior chart is a restriction of a chart of {lean}`M` from its maximal atlas, read in
+$`\mathbb{R}^{n+1}` by a smooth homeomorphism with smooth inverse. -/
 private theorem isExtendTransChart_interiorChart {m : ℕ∞ω} [IsManifold I m M] {U : Set M}
     (hU : IsOpen U) (hn : finrank ℝ E = n + 1) {x : M} (hx : x ∈ U) :
     (interiorChart I hU hn hx).IsExtendTransChart I m := by
@@ -412,8 +433,8 @@ private theorem isExtendTransChart_interiorChart {m : ℕ∞ω} [IsManifold I m 
     ext1 v
     simp [Homeomorph.addRight_symm, sub_eq_add_neg]
 
-/-- A restricted face chart is a restriction of a chart of `M` from its maximal atlas, read in
-`ℝⁿ⁺¹` by a smooth linear equivalence. -/
+/-- A restricted face chart is a restriction of a chart of {lean}`M` from its maximal atlas, read in
+$`\mathbb{R}^{n+1}` by a smooth linear equivalence. -/
 private theorem isExtendTransChart_restrFaceChart {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) {x : M} (hx : IsRegularPoint I 𝓘(ℝ) f x) {V : Set M}
     (hV : IsOpen V) (Ψ : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1))) :
@@ -437,15 +458,17 @@ private theorem preimage_Iio_subset_setOf_le : f ⁻¹' Iio a ⊆ {x | f x ≤ a
 variable [I.Boundaryless] [FiniteDimensional ℝ E] (hf : ContMDiff I 𝓘(ℝ) 1 f)
   (hreg : IsRegularValue I 𝓘(ℝ) f a) (hn : finrank ℝ E = n + 1)
 
-/-- The preferred chart at a point `x` of the sublevel `{f ≤ a}` of a `C¹` function at a regular
-value `a`, modelled on the half-space `EuclideanHalfSpace (n + 1)`, where `n + 1 = dim E`.
+/-- The preferred chart at a point {lean}`x` of the sublevel $`\{f \le a\}` of a $`C^1` function at
+a regular value {lean}`a`, modelled on the half-space {lean}`EuclideanHalfSpace (n + 1)`, where
+$`n + 1 = \dim E`.
 
-At a point of the level `f⁻¹(a)` it is the face chart: the submersion chart of `f` at `x`, with
-the inward coordinate `a - f` in slot `0` and the tangential coordinates of the level chart in
-slots `1, …, n` (`TauCeti.scalarRegularSublevelChartAt_apply_zero_of_eq`,
-`TauCeti.scalarRegularSublevelChartAt_apply_succ_of_eq`). At a point of `{f < a}` it is an
-interior chart, whose target is a ball in the open half-space
-(`TauCeti.exists_scalarRegularSublevelChartAt_of_lt`). -/
+At a point of the level $`f^{-1}(a)` it is the face chart: the submersion chart of {lean}`f` at
+{lean}`x`, with the inward coordinate $`a - f` in slot $`0` and the tangential coordinates of the
+level chart in slots $`1, \ldots, n`
+({forward}`TauCeti.scalarRegularSublevelChartAt_apply_zero_of_eq`,
+{forward}`TauCeti.scalarRegularSublevelChartAt_apply_succ_of_eq`). At a point of $`\{f < a\}` it is
+an interior chart, whose target is a ball in the open half-space
+({forward}`TauCeti.exists_scalarRegularSublevelChartAt_of_lt`). -/
 noncomputable def scalarRegularSublevelChartAt (x : {x | f x ≤ a}) :
     OpenPartialHomeomorph {x | f x ≤ a} (EuclideanHalfSpace (n + 1)) :=
   if hx : f x < a then
@@ -484,9 +507,9 @@ theorem mem_scalarRegularSublevelChartAt_source (x : {x | f x ≤ a}) :
       restrFaceChart_source _ _ _ isOpen_univ, inter_univ]
     exact mem_scalarSubmersionChartAt_source _ _
 
-/-- The atlas of the sublevel `{f ≤ a}` of a `C¹` function at a regular value `a`, modelled on the
-half-space `EuclideanHalfSpace (n + 1)`, where `n + 1 = dim E`, with preferred charts
-`TauCeti.scalarRegularSublevelChartAt`. -/
+/-- The atlas of the sublevel $`\{f \le a\}` of a $`C^1` function at a regular value {lean}`a`,
+modelled on the half-space {lean}`EuclideanHalfSpace (n + 1)`, where $`n + 1 = \dim E`, with
+preferred charts {name}`TauCeti.scalarRegularSublevelChartAt`. -/
 @[irreducible]
 noncomputable def scalarRegularSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) {x | f x ≤ a} where
@@ -495,7 +518,7 @@ noncomputable def scalarRegularSublevelChartedSpace :
   mem_chart_source := mem_scalarRegularSublevelChartAt_source hf hreg hn
   chart_mem_atlas := mem_range_self
 
-/-- The installed preferred charts are `TauCeti.scalarRegularSublevelChartAt`. -/
+/-- The installed preferred charts are {name}`TauCeti.scalarRegularSublevelChartAt`. -/
 @[simp]
 theorem scalarRegularSublevelChartedSpace_chartAt (x : {x | f x ≤ a}) :
     @chartAt (EuclideanHalfSpace (n + 1)) _ {x | f x ≤ a} _
@@ -518,16 +541,17 @@ section Face
 variable {x : {x | f x ≤ a}} (hx : f x = a)
 include hx
 
-/-- The source of the preferred chart at a point `x` of the level `f⁻¹(a)` is the part of the
-sublevel in the source of the submersion chart of `f` at `x`. -/
+/-- The source of the preferred chart at a point {lean}`x` of the level $`f^{-1}(a)` is the part of
+the sublevel in the source of the submersion chart of {lean}`f` at {lean}`x`. -/
 theorem scalarRegularSublevelChartAt_source_of_eq :
     (scalarRegularSublevelChartAt hf hreg hn x).source =
       Subtype.val ⁻¹' (scalarSubmersionChartAt hf.contMDiffAt (hreg.isRegularPoint hx)).source := by
   rw [scalarRegularSublevelChartAt_of_eq hf hreg hn hx, halfSpaceChart_source,
     restrFaceChart_source _ _ _ isOpen_univ, inter_univ]
 
-/-- At a point `x` of the level `f⁻¹(a)`, the preferred chart reads a point of its source in the
-extended submersion chart of `f` at `x`, followed by `TauCeti.scalarRegularSublevelFaceEquiv`. -/
+/-- At a point {lean}`x` of the level $`f^{-1}(a)`, the preferred chart reads a point of its source
+in the extended submersion chart of {lean}`f` at {lean}`x`, followed by
+{name}`TauCeti.scalarRegularSublevelFaceEquiv`. -/
 theorem scalarRegularSublevelChartAt_apply_of_eq {w : {x | f x ≤ a}}
     (hw : w ∈ (scalarRegularSublevelChartAt hf hreg hn x).source) :
     (scalarRegularSublevelChartAt hf hreg hn x w).val =
@@ -538,9 +562,9 @@ theorem scalarRegularSublevelChartAt_apply_of_eq {w : {x | f x ≤ a}}
     coe_halfSpaceChart_apply _ _ (by rwa [restrFaceChart_source _ _ _ isOpen_univ, inter_univ]),
     restrFaceChart_apply]
 
-/-- At a point `x` of the level `f⁻¹(a)`, a point `z` of the half-space lies in the target of the
-preferred chart exactly when `TauCeti.scalarRegularSublevelFaceEquiv` sends it back into the target
-of the extended submersion chart of `f` at `x`. -/
+/-- At a point {lean}`x` of the level $`f^{-1}(a)`, a point {lean}`z` of the half-space lies in the
+target of the preferred chart exactly when {name}`TauCeti.scalarRegularSublevelFaceEquiv` sends it
+back into the target of the extended submersion chart of {lean}`f` at {lean}`x`. -/
 theorem mem_scalarRegularSublevelChartAt_target_iff_of_eq (z : EuclideanHalfSpace (n + 1)) :
     z ∈ (scalarRegularSublevelChartAt hf hreg hn x).target ↔
       (scalarRegularSublevelFaceEquiv hn (hreg.isRegularPoint hx)).symm z.val ∈
@@ -549,9 +573,9 @@ theorem mem_scalarRegularSublevelChartAt_target_iff_of_eq (z : EuclideanHalfSpac
     OpenPartialHomeomorph.extend_target, I.range_eq_univ, inter_univ]
   simp [restrFaceChart, mfld_simps]
 
-/-- At a point `x` of the level `f⁻¹(a)`, the inverse of the preferred chart is the inverse of
-`TauCeti.scalarRegularSublevelFaceEquiv` followed by the inverse extended submersion chart of `f`
-at `x`. -/
+/-- At a point {lean}`x` of the level $`f^{-1}(a)`, the inverse of the preferred chart is the
+inverse of {name}`TauCeti.scalarRegularSublevelFaceEquiv` followed by the inverse extended
+submersion chart of {lean}`f` at {lean}`x`. -/
 theorem coe_scalarRegularSublevelChartAt_symm_apply_of_eq {z : EuclideanHalfSpace (n + 1)}
     (hz : z ∈ (scalarRegularSublevelChartAt hf hreg hn x).target) :
     ((scalarRegularSublevelChartAt hf hreg hn x).symm z : M) =
@@ -562,8 +586,8 @@ theorem coe_scalarRegularSublevelChartAt_symm_apply_of_eq {z : EuclideanHalfSpac
   rw [coe_halfSpaceChart_symm_apply _ _ hz]
   simp [restrFaceChart, mfld_simps]
 
-/-- At a point `x` of the level `f⁻¹(a)`, the zeroth coordinate of the preferred chart is the
-inward coordinate `a - f`. -/
+/-- At a point {lean}`x` of the level $`f^{-1}(a)`, the zeroth coordinate of the preferred chart is
+the inward coordinate $`a - f`. -/
 theorem scalarRegularSublevelChartAt_apply_zero_of_eq {w : {x | f x ≤ a}}
     (hw : w ∈ (scalarRegularSublevelChartAt hf hreg hn x).source) :
     (scalarRegularSublevelChartAt hf hreg hn x w).val 0 = a - f w := by
@@ -575,11 +599,13 @@ theorem scalarRegularSublevelChartAt_apply_zero_of_eq {w : {x | f x ≤ a}}
     restrFaceChart_apply, scalarRegularSublevelFaceEquiv_extend_apply hn _ _ hw.1,
     euclideanFinConsEquiv_apply_zero, hx]
 
-/-- At a point `x` of the level `f⁻¹(a)`, the coordinates of the preferred chart in slots
-`1, …, n` are the tangential coordinates `K (P (extChartAt I x w - extChartAt I x x))`, reindexed
-along `dim E - 1 = n`. Here `D` is the derivative of `f` in the preferred extended chart at `x`,
-`P` the chosen projection onto `ker D` and `K : ker D ≃ (Fin (dim E - 1) → ℝ)` the identification
-used by the level atlas. -/
+/-- At a point {lean}`x` of the level $`f^{-1}(a)`, the coordinates of the preferred chart in slots
+$`1, \ldots, n` are the tangential coordinates
+$`K(P(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)))`, reindexed along
+$`\dim E - 1 = n`. Here $`D` is the derivative of {lean}`f` in the preferred extended chart at
+{lean}`x`, $`P` the chosen projection onto $`\ker D` and
+$`K : \ker D \simeq (\operatorname{Fin}(\dim E - 1) \to \mathbb{R})` the identification used by the
+level atlas. -/
 theorem scalarRegularSublevelChartAt_apply_succ_of_eq {w : {x | f x ≤ a}}
     (hw : w ∈ (scalarRegularSublevelChartAt hf hreg hn x).source) (i : Fin n) :
     (scalarRegularSublevelChartAt hf hreg hn x w).val i.succ =
@@ -596,10 +622,10 @@ theorem scalarRegularSublevelChartAt_apply_succ_of_eq {w : {x | f x ≤ a}}
     restrFaceChart_apply, scalarRegularSublevelFaceEquiv_extend_apply hn _ _ hw.1,
     euclideanFinConsEquiv_apply_succ]
 
-/-- **On the level, the tangential coordinates are those of the level chart.** At a point `x` of
-the level `f⁻¹(a)`, the coordinates in slots `1, …, n` of the preferred chart of the sublevel at a
-point `w` of the level are the coordinates of the preferred level chart
-`TauCeti.regularLevelChartAt` at `x`, reindexed along `dim E - 1 = n`. -/
+/-- *On the level, the tangential coordinates are those of the level chart.* At a point {lean}`x` of
+the level $`f^{-1}(a)`, the coordinates in slots $`1, \ldots, n` of the preferred chart of the
+sublevel at a point {lean}`w` of the level are the coordinates of the preferred level chart
+{name}`TauCeti.regularLevelChartAt` at {lean}`x`, reindexed along $`\dim E - 1 = n`. -/
 theorem scalarRegularSublevelChartAt_apply_succ_eq_regularLevelChartAt {w : {x | f x ≤ a}}
     (hw : w ∈ (scalarRegularSublevelChartAt hf hreg hn x).source) (hwa : f w = a) (i : Fin n) :
     (scalarRegularSublevelChartAt hf hreg hn x w).val i.succ =
@@ -611,10 +637,11 @@ theorem scalarRegularSublevelChartAt_apply_succ_eq_regularLevelChartAt {w : {x |
 
 end Face
 
-/-- At a point `x` of `{f < a}`, the preferred chart of the sublevel is an interior chart: for some
-`r > 0` its target is the ball of radius `r` about the point `2 r e₀` of the open half-space, its
-source lies in `{f < a}`, and it reads a point `w` as `T (extChartAt I x w - extChartAt I x x)`,
-translated by `2 r e₀`, for a fixed linear equivalence `T : E ≃ ℝⁿ⁺¹`. -/
+/-- At a point {lean}`x` of $`\{f < a\}`, the preferred chart of the sublevel is an interior chart:
+for some $`r > 0` its target is the ball of radius $`r` about the point $`2 r e_0` of the open
+half-space, its source lies in $`\{f < a\}`, and it reads a point $`w` as
+$`T(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x))`, translated by
+$`2 r e_0`, for a fixed linear equivalence $`T : E \simeq \mathbb{R}^{n+1}`. -/
 theorem exists_scalarRegularSublevelChartAt_of_lt {x : {x | f x ≤ a}} (hx : f x < a) :
     ∃ r > 0, (scalarRegularSublevelChartAt hf hreg hn x).target =
         (𝓡∂ (n + 1)) ⁻¹' ball (EuclideanSpace.single 0 (2 * r)) r ∧
@@ -634,8 +661,8 @@ theorem exists_scalarRegularSublevelChartAt_of_lt {x : {x | f x ≤ a}} (hx : f 
     rw [interiorChart_source] at hw
     exact ⟨hw.2, rfl⟩
 
-/-- Each preferred chart of the sublevel is the half-space restriction of a chart of `M` from its
-maximal atlas, read in `ℝⁿ⁺¹` by a smooth homeomorphism with smooth inverse. -/
+/-- Each preferred chart of the sublevel is the half-space restriction of a chart of {lean}`M` from
+its maximal atlas, read in $`\mathbb{R}^{n+1}` by a smooth homeomorphism with smooth inverse. -/
 private theorem exists_scalarRegularSublevelChartAt_eq_halfSpaceChart {m : ℕ∞ω} [IsManifold I m M]
     (hm : 1 ≤ m) (hfm : ContMDiff I 𝓘(ℝ) m f) (x : {x | f x ≤ a}) :
     ∃ (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))))
@@ -650,8 +677,9 @@ private theorem exists_scalarRegularSublevelChartAt_eq_halfSpaceChart {m : ℕ�
   · exact ⟨_, _, x, isExtendTransChart_restrFaceChart hm hfm _ isOpen_univ _,
       scalarRegularSublevelChartAt_of_eq _ hreg hn hx⟩
 
-/-- Every chart of the atlas of the sublevel is the half-space restriction of a chart of `M` from
-its maximal atlas, read in `ℝⁿ⁺¹` by a smooth homeomorphism with smooth inverse. -/
+/-- Every chart of the atlas of the sublevel is the half-space restriction of a chart of {lean}`M`
+from its maximal atlas, read in $`\mathbb{R}^{n+1}` by a smooth homeomorphism with smooth inverse.
+-/
 private theorem forall_mem_atlas_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) :
     letI := scalarRegularSublevelChartedSpace (hfm.of_le hm) hreg hn
@@ -664,10 +692,10 @@ private theorem forall_mem_atlas_scalarRegularSublevel {m : ℕ∞ω} [IsManifol
   obtain ⟨x, rfl⟩ := he
   exact exists_scalarRegularSublevelChartAt_eq_halfSpaceChart hreg hn hm hfm x
 
-/-- **A sublevel at a regular value is a manifold with boundary.** If `f` is `C^m`, `m ≥ 1`, and
-`a` is a regular value of `f`, then the sublevel `{x | f x ≤ a}` is a `C^m` manifold with boundary
-for its preferred atlas `TauCeti.scalarRegularSublevelChartedSpace`, modelled on the half-space
-`EuclideanHalfSpace (n + 1)`, where `n + 1 = dim E`. -/
+/-- *A sublevel at a regular value is a manifold with boundary.* If {lean}`f` is $`C^m`, $`m \ge 1`,
+and {lean}`a` is a regular value of {lean}`f`, then the sublevel {lean}`{x | f x ≤ a}` is a $`C^m`
+manifold with boundary for its preferred atlas {name}`TauCeti.scalarRegularSublevelChartedSpace`,
+modelled on the half-space {lean}`EuclideanHalfSpace (n + 1)`, where $`n + 1 = \dim E`. -/
 theorem isManifold_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) :
     letI := scalarRegularSublevelChartedSpace (hfm.of_le hm) hreg hn
@@ -676,8 +704,8 @@ theorem isManifold_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I m M] (hm :
   isManifold_of_forall_mem_atlas_halfSpaceChart (I := I)
     (forall_mem_atlas_scalarRegularSublevel hreg hn hm hfm)
 
-/-- The inclusion of a sublevel at a regular value of a `C^m` function, `m ≥ 1`, into `M` is
-`C^m` for the preferred atlas of the sublevel. -/
+/-- The inclusion of a sublevel at a regular value of a $`C^m` function, $`m \ge 1`, into {lean}`M`
+is $`C^m` for the preferred atlas of the sublevel. -/
 theorem contMDiff_subtypeVal_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) :
     letI := scalarRegularSublevelChartedSpace (hfm.of_le hm) hreg hn
@@ -686,10 +714,10 @@ theorem contMDiff_subtypeVal_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I 
   contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart
     (forall_mem_atlas_scalarRegularSublevel hreg hn hm hfm)
 
-/-- **Maps into a sublevel at a regular value.** A map `g` into the sublevel `{f ≤ a}` at a regular
-value `a` of a `C^m` function, `m ≥ 1`, is `C^k`, `k ≤ m`, within a set `t` at a point for the
-preferred atlas of the sublevel exactly when its composite with the inclusion into `M` is, also
-where `g` meets the level `f⁻¹(a)`. -/
+/-- *Maps into a sublevel at a regular value.* A map {lean}`g` into the sublevel $`\{f \le a\}` at a
+regular value {lean}`a` of a $`C^m` function, $`m \ge 1`, is $`C^k`, $`k \le m`, within a set
+{lean}`t` at a point for the preferred atlas of the sublevel exactly when its composite with the
+inclusion into {lean}`M` is, also where {lean}`g` meets the level $`f^{-1}(a)`. -/
 theorem contMDiffWithinAt_subtypeVal_comp_scalarRegularSublevel_iff {m : ℕ∞ω} [IsManifold I m M]
     (hm : 1 ≤ m) (hfm : ContMDiff I 𝓘(ℝ) m f) {E' H' X : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
@@ -700,9 +728,9 @@ theorem contMDiffWithinAt_subtypeVal_comp_scalarRegularSublevel_iff {m : ℕ∞�
   contMDiffWithinAt_subtypeVal_comp_iff_of_forall_mem_atlas_halfSpaceChart hk
     (forall_mem_atlas_scalarRegularSublevel hreg hn hm hfm)
 
-/-- A map `g` into the sublevel `{f ≤ a}` at a regular value `a` of a `C^m` function, `m ≥ 1`, is
-`C^k`, `k ≤ m`, on a set for the preferred atlas of the sublevel exactly when its composite with
-the inclusion into `M` is. -/
+/-- A map {lean}`g` into the sublevel $`\{f \le a\}` at a regular value {lean}`a` of a $`C^m`
+function, $`m \ge 1`, is $`C^k`, $`k \le m`, on a set for the preferred atlas of the sublevel
+exactly when its composite with the inclusion into {lean}`M` is. -/
 theorem contMDiffOn_subtypeVal_comp_scalarRegularSublevel_iff {m : ℕ∞ω} [IsManifold I m M]
     (hm : 1 ≤ m) (hfm : ContMDiff I 𝓘(ℝ) m f) {E' H' X : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
@@ -712,9 +740,9 @@ theorem contMDiffOn_subtypeVal_comp_scalarRegularSublevel_iff {m : ℕ∞ω} [Is
   forall₂_congr fun _ _ ↦
     contMDiffWithinAt_subtypeVal_comp_scalarRegularSublevel_iff hreg hn hm hfm hk
 
-/-- The inclusion of a sublevel at a regular value of a `C¹` function into `M` has invertible
-manifold derivative at every point, also on the level `f⁻¹(a)`, for the preferred atlas of the
-sublevel. -/
+/-- The inclusion of a sublevel at a regular value of a $`C^1` function into {lean}`M` has
+invertible manifold derivative at every point, also on the level $`f^{-1}(a)`, for the preferred
+atlas of the sublevel. -/
 theorem isInvertible_mfderiv_subtypeVal_scalarRegularSublevel [IsManifold I 1 M]
     (x : {x | f x ≤ a}) :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
@@ -723,8 +751,8 @@ theorem isInvertible_mfderiv_subtypeVal_scalarRegularSublevel [IsManifold I 1 M]
   isInvertible_mfderiv_subtypeVal_of_forall_mem_atlas_halfSpaceChart hn one_ne_zero
     (forall_mem_atlas_scalarRegularSublevel hreg hn le_rfl hf) x
 
-/-- At a level point `w` of the sublevel, the zeroth coordinate of the preferred sublevel chart at
-`w` is zero. -/
+/-- At a level point {lean}`w` of the sublevel, the zeroth coordinate of the preferred sublevel
+chart at {lean}`w` is zero. -/
 theorem scalarRegularSublevelChartAt_self_apply_zero_of_eq (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hreg : IsRegularValue I 𝓘(ℝ) f a) (hn : finrank ℝ E = n + 1) {w : {x | f x ≤ a}}
     (hw : f w = a) :
@@ -732,9 +760,9 @@ theorem scalarRegularSublevelChartAt_self_apply_zero_of_eq (hf : ContMDiff I �
   rw [scalarRegularSublevelChartAt_apply_zero_of_eq hf hreg hn hw
       (mem_scalarRegularSublevelChartAt_source hf hreg hn w), hw, sub_self]
 
-/-- **The boundary of a sublevel at a regular value is the level.** If `f` is `C^m`, `m ≥ 1`, and
-`a` is a regular value of `f`, then the manifold boundary of the sublevel `{x | f x ≤ a}`, for its
-preferred atlas, is the level `f⁻¹(a)`. -/
+/-- *The boundary of a sublevel at a regular value is the level.* If {lean}`f` is $`C^m`,
+$`m \ge 1`, and {lean}`a` is a regular value of {lean}`f`, then the manifold boundary of the
+sublevel {lean}`{x | f x ≤ a}`, for its preferred atlas, is the level $`f^{-1}(a)`. -/
 theorem boundary_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) :
     letI := scalarRegularSublevelChartedSpace (hfm.of_le hm) hreg hn
@@ -754,8 +782,8 @@ theorem boundary_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1
   · exact iff_of_true
       (scalarRegularSublevelChartAt_self_apply_zero_of_eq (hfm.of_le hm) hreg hn hx) hx
 
-/-- **A nonempty proper regular sublevel has nonempty boundary.** On a preconnected manifold, if
-`{f ≤ a}` is nonempty and not everything, then its manifold boundary is nonempty. -/
+/-- *A nonempty proper regular sublevel has nonempty boundary.* On a preconnected manifold, if
+$`\{f \le a\}` is nonempty and not everything, then its manifold boundary is nonempty. -/
 theorem nonempty_boundary_scalarRegularSublevel [PreconnectedSpace M]
     (hne : ({x | f x ≤ a} : Set M).Nonempty) (hproper : {x | f x ≤ a} ≠ univ) :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
@@ -769,8 +797,9 @@ theorem nonempty_boundary_scalarRegularSublevel [PreconnectedSpace M]
     scalarRegularSublevelChartedSpace_chartAt]
   exact scalarRegularSublevelChartAt_self_apply_zero_of_eq hf hreg hn hx
 
-/-- The manifold interior of the sublevel `{x | f x ≤ a}` at a regular value `a` of a `C^m`
-function, `m ≥ 1`, for its preferred atlas, is the strict sublevel `{x | f x < a}`. -/
+/-- The manifold interior of the sublevel {lean}`{x | f x ≤ a}` at a regular value {lean}`a` of a
+$`C^m` function, $`m \ge 1`, for its preferred atlas, is the strict sublevel {lean}`{x | f x < a}`.
+-/
 theorem interior_scalarRegularSublevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) :
     letI := scalarRegularSublevelChartedSpace (hfm.of_le hm) hreg hn
@@ -788,11 +817,11 @@ variable {f' : M → ℝ} {a' : ℝ} (hreg' : IsRegularValue I 𝓘(ℝ) f' a') 
   [IsManifold I m M] (hm : 1 ≤ m) (hfm : ContMDiff I 𝓘(ℝ) m f) (hfm' : ContMDiff I 𝓘(ℝ) m f')
   (h : {x | f x ≤ a} = {x | f' x ≤ a'})
 
-/-- **The sublevel structure does not depend on the defining function.** If `f` and `f'` are
-`C^m`, `m ≥ 1`, with regular values `a` and `a'`, and have the same sublevel
-`{f ≤ a} = {f' ≤ a'}`, then the identity of points is a `C^m` diffeomorphism from the sublevel
-with the preferred atlas built from `f` onto the sublevel with the preferred atlas built from
-`f'`. -/
+/-- *The sublevel structure does not depend on the defining function.* If {lean}`f` and {lean}`f'`
+are $`C^m`, $`m \ge 1`, with regular values {lean}`a` and {lean}`a'`, and have the same sublevel
+$`\{f \le a\} = \{f' \le a'\}`, then the identity of points is a $`C^m` diffeomorphism from the
+sublevel with the preferred atlas built from {lean}`f` onto the sublevel with the preferred atlas
+built from {lean}`f'`. -/
 noncomputable def scalarRegularSublevelDiffeomorphOfEq :
     letI := scalarRegularSublevelChartedSpace (hfm.of_le hm) hreg hn
     letI := scalarRegularSublevelChartedSpace (hfm'.of_le hm) hreg' hn
@@ -810,7 +839,7 @@ noncomputable def scalarRegularSublevelDiffeomorphOfEq :
           simpa [Function.comp_def] using
             contMDiff_subtypeVal_scalarRegularSublevel hreg' hn hm hfm' }
 
-/-- The diffeomorphism `TauCeti.scalarRegularSublevelDiffeomorphOfEq` is the identity on
+/-- The diffeomorphism {name}`TauCeti.scalarRegularSublevelDiffeomorphOfEq` is the identity on
 points. -/
 @[simp]
 theorem coe_scalarRegularSublevelDiffeomorphOfEq_apply (x : {x | f x ≤ a}) :
@@ -819,7 +848,8 @@ theorem coe_scalarRegularSublevelDiffeomorphOfEq_apply (x : {x | f x ≤ a}) :
     (scalarRegularSublevelDiffeomorphOfEq hreg hn hreg' hm hfm hfm' h x : M) = x :=
   (rfl)
 
-/-- The inverse of `TauCeti.scalarRegularSublevelDiffeomorphOfEq` is the identity on points. -/
+/-- The inverse of {name}`TauCeti.scalarRegularSublevelDiffeomorphOfEq` is the identity on points.
+-/
 @[simp]
 theorem coe_scalarRegularSublevelDiffeomorphOfEq_symm_apply (x : {x | f' x ≤ a'}) :
     letI := scalarRegularSublevelChartedSpace (hfm.of_le hm) hreg hn
@@ -836,18 +866,18 @@ section Band
 variable [I.Boundaryless] [FiniteDimensional ℝ E] {b : ℝ}
 
 variable (I) in
-/-- The face chart of the band `f⁻¹([a, b])` at a regular point `x` of the lower level `f⁻¹(a)`:
-the submersion chart of `f` at `x`, restricted to `{f < b}` and read in `ℝⁿ⁺¹` through
-`TauCeti.scalarRegularBandLowerFaceEquiv`. -/
+/-- The face chart of the band $`f^{-1}([a, b])` at a regular point {lean}`x` of the lower level
+$`f^{-1}(a)`: the submersion chart of {lean}`f` at {lean}`x`, restricted to $`\{f < b\}` and read in
+$`\mathbb{R}^{n+1}` through {name}`TauCeti.scalarRegularBandLowerFaceEquiv`. -/
 private noncomputable abbrev lowerFaceChart (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hn : finrank ℝ E = n + 1) (b : ℝ) {x : M} (hx : IsRegularPoint I 𝓘(ℝ) f x) :
     OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))) :=
   restrFaceChart I hf.contMDiffAt hx (f ⁻¹' Iio b) (scalarRegularBandLowerFaceEquiv hn hx)
 
 variable (I) in
-/-- The face chart of the band `f⁻¹([a, b])` at a regular point `x` of the upper level `f⁻¹(b)`:
-the submersion chart of `f` at `x`, restricted to `{a < f}` and read in `ℝⁿ⁺¹` through
-`TauCeti.scalarRegularSublevelFaceEquiv`. -/
+/-- The face chart of the band $`f^{-1}([a, b])` at a regular point {lean}`x` of the upper level
+$`f^{-1}(b)`: the submersion chart of {lean}`f` at {lean}`x`, restricted to $`\{a < f\}` and read in
+$`\mathbb{R}^{n+1}` through {name}`TauCeti.scalarRegularSublevelFaceEquiv`. -/
 private noncomputable abbrev upperFaceChart (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hn : finrank ℝ E = n + 1) (a : ℝ) {x : M} (hx : IsRegularPoint I 𝓘(ℝ) f x) :
     OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))) :=
@@ -855,7 +885,7 @@ private noncomputable abbrev upperFaceChart (hf : ContMDiff I 𝓘(ℝ) 1 f)
 
 variable (hf : ContMDiff I 𝓘(ℝ) 1 f) (hn : finrank ℝ E = n + 1)
 
-/-- The zeroth coordinate of the lower face chart at `x` is `f - f x`. -/
+/-- The zeroth coordinate of the lower face chart at {lean}`x` is $`f - f(x)`. -/
 private theorem lowerFaceChart_apply_zero {x : M} (hx : IsRegularPoint I 𝓘(ℝ) f x) {w : M}
     (hw : w ∈ (chartAt H x).source) : lowerFaceChart I hf hn b hx w 0 = f w - f x := by
   have h := scalarRegularSublevelFaceEquiv_apply_zero hn hx
@@ -865,14 +895,14 @@ private theorem lowerFaceChart_apply_zero {x : M} (hx : IsRegularPoint I 𝓘(�
   rw [restrFaceChart_apply, scalarRegularBandLowerFaceEquiv_apply_zero]
   linarith
 
-/-- The zeroth coordinate of the upper face chart at `x` is `f x - f`. -/
+/-- The zeroth coordinate of the upper face chart at {lean}`x` is $`f(x) - f`. -/
 private theorem upperFaceChart_apply_zero {x : M} (hx : IsRegularPoint I 𝓘(ℝ) f x) {w : M}
     (hw : w ∈ (chartAt H x).source) : upperFaceChart I hf hn a hx w 0 = f x - f w := by
   rw [restrFaceChart_apply, scalarRegularSublevelFaceEquiv_extend_apply hn _ hx hw,
     euclideanFinConsEquiv_apply_zero]
 
-/-- On the source of a face chart, the submersion chart at `x` is defined, hence so is the preferred
-chart of `M` at `x`. -/
+/-- On the source of a face chart, the submersion chart at {lean}`x` is defined, hence so is the
+preferred chart of {lean}`M` at {lean}`x`. -/
 private theorem mem_chartAt_source_of_mem_restrFaceChart_source {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ) f x) {V : Set M} (hV : IsOpen V)
     (Ψ : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1))) {w : M}
@@ -907,19 +937,21 @@ private theorem mem_preimage_Ioo_of_ne {x : M} (hx : x ∈ f ⁻¹' Icc a b) (hx
 
 variable (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
 
-/-- The preferred chart at a point `x` of the band `f⁻¹([a, b])` of a `C¹` function between regular
-values `a < b`, modelled on the half-space `EuclideanHalfSpace (n + 1)`, where `n + 1 = dim E`.
+/-- The preferred chart at a point {lean}`x` of the band $`f^{-1}([a, b])` of a $`C^1` function
+between regular values $`a < b`, modelled on the half-space {lean}`EuclideanHalfSpace (n + 1)`,
+where $`n + 1 = \dim E`.
 
-At a point of the lower level `f⁻¹(a)` it is the submersion chart of `f` at `x`, restricted to
-`{f < b}`, with the inward coordinate `f - a` in slot `0` and the tangential coordinates of the
-level chart in slots `1, …, n` (`TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_left`,
-`TauCeti.scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_left`). At a point of the
-upper level `f⁻¹(b)` it is the face chart of the sublevel `{f ≤ b}`, restricted to `{a < f}`, with
-the inward coordinate `b - f` in slot `0` and the same kind of tangential coordinates
-(`TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_right`,
-`TauCeti.scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_right`). At a point of
-`{a < f < b}` it is an interior chart, whose target is a ball in the open half-space
-(`TauCeti.exists_scalarRegularBandChartAt_of_mem_Ioo`). -/
+At a point of the lower level $`f^{-1}(a)` it is the submersion chart of {lean}`f` at {lean}`x`,
+restricted to $`\{f < b\}`, with the inward coordinate $`f - a` in slot $`0` and the tangential
+coordinates of the level chart in slots $`1, \ldots, n`
+({forward}`TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_left`,
+{forward}`TauCeti.scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_left`). At a
+point of the upper level $`f^{-1}(b)` it is the face chart of the sublevel $`\{f \le b\}`,
+restricted to $`\{a < f\}`, with the inward coordinate $`b - f` in slot $`0` and the same kind of
+tangential coordinates ({forward}`TauCeti.scalarRegularBandChartAt_apply_zero_of_eq_right`,
+{forward}`TauCeti.scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_right`). At a
+point of $`\{a < f < b\}` it is an interior chart, whose target is a ball in the open half-space
+({forward}`TauCeti.exists_scalarRegularBandChartAt_of_mem_Ioo`). -/
 noncomputable def scalarRegularBandChartAt (x : f ⁻¹' Icc a b) :
     OpenPartialHomeomorph (f ⁻¹' Icc a b) (EuclideanHalfSpace (n + 1)) :=
   if hxa : f x = a then
@@ -954,8 +986,9 @@ private theorem scalarRegularBandChartAt_of_ne {x : f ⁻¹' Icc a b} (hxa : f x
         (interiorChart_mem_iff _ hn _ (preimage_mono Ioo_subset_Icc_self)) x :=
   (dite_eq_right hxa).trans (dite_eq_right hxb)
 
-/-- A point of the source of the preferred chart at a point `x` of the upper level `f⁻¹(b)` forces
-`a < b`: for `b ≤ a` the chart at `x` is the lower face chart, whose source misses the band. -/
+/-- A point of the source of the preferred chart at a point {lean}`x` of the upper level
+$`f^{-1}(b)` forces $`a < b`: for $`b \le a` the chart at {lean}`x` is the lower face chart, whose
+source misses the band. -/
 private theorem lt_of_mem_scalarRegularBandChartAt_source_of_eq_right {x w : f ⁻¹' Icc a b}
     (hx : f x = b) (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) : a < b := by
   by_contra hab
@@ -984,9 +1017,9 @@ theorem mem_scalarRegularBandChartAt_source (x : f ⁻¹' Icc a b) :
   rw [mem_preimage, centredChart_apply, sub_self, map_zero]
   exact mem_ball_self (interiorRadius_pos (isOpen_Ioo.preimage hf.continuous) hn _)
 
-/-- The atlas of the band `f⁻¹([a, b])` of a `C¹` function between regular values `a < b`,
-modelled on the half-space `EuclideanHalfSpace (n + 1)`, where `n + 1 = dim E`, with preferred
-charts `TauCeti.scalarRegularBandChartAt`. -/
+/-- The atlas of the band $`f^{-1}([a, b])` of a $`C^1` function between regular values $`a < b`,
+modelled on the half-space {lean}`EuclideanHalfSpace (n + 1)`, where $`n + 1 = \dim E`, with
+preferred charts {name}`TauCeti.scalarRegularBandChartAt`. -/
 @[irreducible]
 noncomputable def scalarRegularBandChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) (f ⁻¹' Icc a b) where
@@ -995,7 +1028,7 @@ noncomputable def scalarRegularBandChartedSpace :
   mem_chart_source := mem_scalarRegularBandChartAt_source hf hn ha hb hab
   chart_mem_atlas := mem_range_self
 
-/-- The installed preferred charts are `TauCeti.scalarRegularBandChartAt`. -/
+/-- The installed preferred charts are {name}`TauCeti.scalarRegularBandChartAt`. -/
 @[simp]
 theorem scalarRegularBandChartedSpace_chartAt (x : f ⁻¹' Icc a b) :
     @chartAt (EuclideanHalfSpace (n + 1)) _ (f ⁻¹' Icc a b) _
@@ -1020,8 +1053,8 @@ section LowerFace
 variable {x : f ⁻¹' Icc a b} (hx : f x = a)
 include hx
 
-/-- The source of the preferred chart at a point `x` of the lower level `f⁻¹(a)` is the part of the
-band in the source of the submersion chart of `f` at `x` where `f < b`. -/
+/-- The source of the preferred chart at a point {lean}`x` of the lower level $`f^{-1}(a)` is the
+part of the band in the source of the submersion chart of {lean}`f` at {lean}`x` where $`f < b`. -/
 theorem scalarRegularBandChartAt_source_of_eq_left :
     (scalarRegularBandChartAt hf hn ha hb x).source = Subtype.val ⁻¹'
       ((scalarSubmersionChartAt hf.contMDiffAt (ha.isRegularPoint hx)).source ∩
@@ -1029,9 +1062,9 @@ theorem scalarRegularBandChartAt_source_of_eq_left :
   rw [scalarRegularBandChartAt_of_eq_left hf hn ha hb hx, halfSpaceChart_source,
     restrFaceChart_source _ _ _ (isOpen_Iio.preimage hf.continuous)]
 
-/-- At a point `x` of the lower level `f⁻¹(a)`, the preferred chart reads a point of its source in
-the extended submersion chart of `f` at `x`, followed by
-`TauCeti.scalarRegularBandLowerFaceEquiv`. -/
+/-- At a point {lean}`x` of the lower level $`f^{-1}(a)`, the preferred chart reads a point of its
+source in the extended submersion chart of {lean}`f` at {lean}`x`, followed by
+{name}`TauCeti.scalarRegularBandLowerFaceEquiv`. -/
 theorem scalarRegularBandChartAt_apply_of_eq_left {w : f ⁻¹' Icc a b}
     (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) :
     (scalarRegularBandChartAt hf hn ha hb x w).val =
@@ -1041,9 +1074,10 @@ theorem scalarRegularBandChartAt_apply_of_eq_left {w : f ⁻¹' Icc a b}
   rw [scalarRegularBandChartAt_of_eq_left hf hn ha hb hx, coe_halfSpaceChart_apply _ _ hw,
     restrFaceChart_apply]
 
-/-- At a point `x` of the lower level `f⁻¹(a)`, a point `z` of the half-space lies in the target of
-the preferred chart exactly when `TauCeti.scalarRegularBandLowerFaceEquiv` sends it back into the
-target of the extended submersion chart of `f` at `x`, at a point where `f < b`. -/
+/-- At a point {lean}`x` of the lower level $`f^{-1}(a)`, a point {lean}`z` of the half-space lies
+in the target of the preferred chart exactly when {name}`TauCeti.scalarRegularBandLowerFaceEquiv`
+sends it back into the target of the extended submersion chart of {lean}`f` at {lean}`x`, at a point
+where $`f < b`. -/
 theorem mem_scalarRegularBandChartAt_target_iff_of_eq_left (z : EuclideanHalfSpace (n + 1)) :
     z ∈ (scalarRegularBandChartAt hf hn ha hb x).target ↔
       (scalarRegularBandLowerFaceEquiv hn (ha.isRegularPoint hx)).symm z.val ∈
@@ -1054,9 +1088,9 @@ theorem mem_scalarRegularBandChartAt_target_iff_of_eq_left (z : EuclideanHalfSpa
     OpenPartialHomeomorph.extend_target, I.range_eq_univ, inter_univ]
   simp [restrFaceChart, (isOpen_Iio.preimage hf.continuous).interior_eq, mfld_simps]
 
-/-- At a point `x` of the lower level `f⁻¹(a)`, the inverse of the preferred chart is the inverse of
-`TauCeti.scalarRegularBandLowerFaceEquiv` followed by the inverse extended submersion chart of `f`
-at `x`. -/
+/-- At a point {lean}`x` of the lower level $`f^{-1}(a)`, the inverse of the preferred chart is the
+inverse of {name}`TauCeti.scalarRegularBandLowerFaceEquiv` followed by the inverse extended
+submersion chart of {lean}`f` at {lean}`x`. -/
 theorem coe_scalarRegularBandChartAt_symm_apply_of_eq_left {z : EuclideanHalfSpace (n + 1)}
     (hz : z ∈ (scalarRegularBandChartAt hf hn ha hb x).target) :
     ((scalarRegularBandChartAt hf hn ha hb x).symm z : M) =
@@ -1066,8 +1100,8 @@ theorem coe_scalarRegularBandChartAt_symm_apply_of_eq_left {z : EuclideanHalfSpa
   rw [halfSpaceChart_target, mem_preimage, modelWithCornersEuclideanHalfSpace_toFun] at hz
   rw [coe_halfSpaceChart_symm_apply _ _ hz, restrFaceChart_symm_apply]
 
-/-- At a point `x` of the lower level `f⁻¹(a)`, the zeroth coordinate of the preferred chart is the
-inward coordinate `f - a`. -/
+/-- At a point {lean}`x` of the lower level $`f^{-1}(a)`, the zeroth coordinate of the preferred
+chart is the inward coordinate $`f - a`. -/
 theorem scalarRegularBandChartAt_apply_zero_of_eq_left {w : f ⁻¹' Icc a b}
     (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) :
     (scalarRegularBandChartAt hf hn ha hb x w).val 0 = f w - a := by
@@ -1077,11 +1111,13 @@ theorem scalarRegularBandChartAt_apply_zero_of_eq_left {w : f ⁻¹' Icc a b}
       (mem_chartAt_source_of_mem_restrFaceChart_source hf _
         (isOpen_Iio.preimage hf.continuous) _ hw).1, hx]
 
-/-- At a point `x` of the lower level `f⁻¹(a)`, the coordinates of the preferred chart in slots
-`1, …, n` are the tangential coordinates `K (P (extChartAt I x w - extChartAt I x x))`, reindexed
-along `dim E - 1 = n`. Here `D` is the derivative of `f` in the preferred extended chart at `x`,
-`P` the chosen projection onto `ker D` and `K : ker D ≃ (Fin (dim E - 1) → ℝ)` the identification
-used by the level atlas. -/
+/-- At a point {lean}`x` of the lower level $`f^{-1}(a)`, the coordinates of the preferred chart in
+slots $`1, \ldots, n` are the tangential coordinates
+$`K(P(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)))`, reindexed along
+$`\dim E - 1 = n`. Here $`D` is the derivative of {lean}`f` in the preferred extended chart at
+{lean}`x`, $`P` the chosen projection onto $`\ker D` and
+$`K : \ker D \simeq (\operatorname{Fin}(\dim E - 1) \to \mathbb{R})` the identification used by the
+level atlas. -/
 theorem scalarRegularBandChartAt_apply_succ_of_eq_left {w : f ⁻¹' Icc a b}
     (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) (i : Fin n) :
     (scalarRegularBandChartAt hf hn ha hb x w).val i.succ =
@@ -1100,10 +1136,10 @@ theorem scalarRegularBandChartAt_apply_succ_of_eq_left {w : f ⁻¹' Icc a b}
         (isOpen_Iio.preimage hf.continuous) _ hw').1,
     euclideanFinConsEquiv_apply_succ]
 
-/-- **On the lower level, the tangential coordinates are those of the level chart.** At a point `x`
-of the lower level `f⁻¹(a)`, the coordinates in slots `1, …, n` of the preferred chart of the
-band at a point `w` of that level are the coordinates of the preferred level chart
-`TauCeti.regularLevelChartAt` at `x`, reindexed along `dim E - 1 = n`. -/
+/-- *On the lower level, the tangential coordinates are those of the level chart.* At a point
+{lean}`x` of the lower level $`f^{-1}(a)`, the coordinates in slots $`1, \ldots, n` of the preferred
+chart of the band at a point {lean}`w` of that level are the coordinates of the preferred level
+chart {name}`TauCeti.regularLevelChartAt` at {lean}`x`, reindexed along $`\dim E - 1 = n`. -/
 theorem scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_left
     {w : f ⁻¹' Icc a b} (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) (hwa : f w = a)
     (i : Fin n) :
@@ -1119,8 +1155,8 @@ section UpperFace
 variable {x : f ⁻¹' Icc a b} (hx : f x = b)
 include hx
 
-/-- The source of the preferred chart at a point `x` of the upper level `f⁻¹(b)` is the part of the
-band in the source of the submersion chart of `f` at `x` where `a < f`. -/
+/-- The source of the preferred chart at a point {lean}`x` of the upper level $`f^{-1}(b)` is the
+part of the band in the source of the submersion chart of {lean}`f` at {lean}`x` where $`a < f`. -/
 theorem scalarRegularBandChartAt_source_of_eq_right :
     (scalarRegularBandChartAt hf hn ha hb x).source = Subtype.val ⁻¹'
       ((scalarSubmersionChartAt hf.contMDiffAt (hb.isRegularPoint hx)).source ∩
@@ -1133,8 +1169,9 @@ theorem scalarRegularBandChartAt_source_of_eq_right :
       (lt_of_mem_scalarRegularBandChartAt_source_of_eq_right hf hn ha hb hx hw)) fun hw ↦ hab ?_
     exact (mem_Ioi.1 hw.2).trans_le (mem_Icc.1 w.property).2
 
-/-- At a point `x` of the upper level `f⁻¹(b)`, the preferred chart reads a point of its source in
-the extended submersion chart of `f` at `x`, followed by `TauCeti.scalarRegularSublevelFaceEquiv`.
+/-- At a point {lean}`x` of the upper level $`f^{-1}(b)`, the preferred chart reads a point of its
+source in the extended submersion chart of {lean}`f` at {lean}`x`, followed by
+{name}`TauCeti.scalarRegularSublevelFaceEquiv`.
 -/
 theorem scalarRegularBandChartAt_apply_of_eq_right {w : f ⁻¹' Icc a b}
     (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) :
@@ -1147,9 +1184,10 @@ theorem scalarRegularBandChartAt_apply_of_eq_right {w : f ⁻¹' Icc a b}
   rw [scalarRegularBandChartAt_of_eq_right hf hn ha hb hab hx, coe_halfSpaceChart_apply _ _ hw,
     restrFaceChart_apply]
 
-/-- At a point `x` of the upper level `f⁻¹(b)`, a point `z` of the half-space lies in the target of
-the preferred chart exactly when `TauCeti.scalarRegularSublevelFaceEquiv` sends it back into the
-target of the extended submersion chart of `f` at `x`, at a point where `a < f`. -/
+/-- At a point {lean}`x` of the upper level $`f^{-1}(b)`, a point {lean}`z` of the half-space lies
+in the target of the preferred chart exactly when {name}`TauCeti.scalarRegularSublevelFaceEquiv`
+sends it back into the target of the extended submersion chart of {lean}`f` at {lean}`x`, at a point
+where $`a < f`. -/
 theorem mem_scalarRegularBandChartAt_target_iff_of_eq_right (z : EuclideanHalfSpace (n + 1)) :
     z ∈ (scalarRegularBandChartAt hf hn ha hb x).target ↔
       (scalarRegularSublevelFaceEquiv hn (hb.isRegularPoint hx)).symm z.val ∈
@@ -1173,9 +1211,9 @@ theorem mem_scalarRegularBandChartAt_target_iff_of_eq_right (z : EuclideanHalfSp
     rw [h0, euclideanFinConsEquiv_apply_zero, hx] at hz
     exact h₂.trans_le (by linarith)
 
-/-- At a point `x` of the upper level `f⁻¹(b)`, the inverse of the preferred chart is the inverse of
-`TauCeti.scalarRegularSublevelFaceEquiv` followed by the inverse extended submersion chart of `f`
-at `x`. -/
+/-- At a point {lean}`x` of the upper level $`f^{-1}(b)`, the inverse of the preferred chart is the
+inverse of {name}`TauCeti.scalarRegularSublevelFaceEquiv` followed by the inverse extended
+submersion chart of {lean}`f` at {lean}`x`. -/
 theorem coe_scalarRegularBandChartAt_symm_apply_of_eq_right {z : EuclideanHalfSpace (n + 1)}
     (hz : z ∈ (scalarRegularBandChartAt hf hn ha hb x).target) :
     ((scalarRegularBandChartAt hf hn ha hb x).symm z : M) =
@@ -1187,8 +1225,8 @@ theorem coe_scalarRegularBandChartAt_symm_apply_of_eq_right {z : EuclideanHalfSp
   rw [halfSpaceChart_target, mem_preimage, modelWithCornersEuclideanHalfSpace_toFun] at hz
   rw [coe_halfSpaceChart_symm_apply _ _ hz, restrFaceChart_symm_apply]
 
-/-- At a point `x` of the upper level `f⁻¹(b)`, the zeroth coordinate of the preferred chart is the
-inward coordinate `b - f`. -/
+/-- At a point {lean}`x` of the upper level $`f^{-1}(b)`, the zeroth coordinate of the preferred
+chart is the inward coordinate $`b - f`. -/
 theorem scalarRegularBandChartAt_apply_zero_of_eq_right {w : f ⁻¹' Icc a b}
     (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) :
     (scalarRegularBandChartAt hf hn ha hb x w).val 0 = b - f w := by
@@ -1200,11 +1238,13 @@ theorem scalarRegularBandChartAt_apply_zero_of_eq_right {w : f ⁻¹' Icc a b}
       (mem_chartAt_source_of_mem_restrFaceChart_source hf _
         (isOpen_Ioi.preimage hf.continuous) _ hw).1, hx]
 
-/-- At a point `x` of the upper level `f⁻¹(b)`, the coordinates of the preferred chart in slots
-`1, …, n` are the tangential coordinates `K (P (extChartAt I x w - extChartAt I x x))`, reindexed
-along `dim E - 1 = n`. Here `D` is the derivative of `f` in the preferred extended chart at `x`,
-`P` the chosen projection onto `ker D` and `K : ker D ≃ (Fin (dim E - 1) → ℝ)` the identification
-used by the level atlas. -/
+/-- At a point {lean}`x` of the upper level $`f^{-1}(b)`, the coordinates of the preferred chart in
+slots $`1, \ldots, n` are the tangential coordinates
+$`K(P(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)))`, reindexed along
+$`\dim E - 1 = n`. Here $`D` is the derivative of {lean}`f` in the preferred extended chart at
+{lean}`x`, $`P` the chosen projection onto $`\ker D` and
+$`K : \ker D \simeq (\operatorname{Fin}(\dim E - 1) \to \mathbb{R})` the identification used by the
+level atlas. -/
 theorem scalarRegularBandChartAt_apply_succ_of_eq_right {w : f ⁻¹' Icc a b}
     (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) (i : Fin n) :
     (scalarRegularBandChartAt hf hn ha hb x w).val i.succ =
@@ -1223,10 +1263,10 @@ theorem scalarRegularBandChartAt_apply_succ_of_eq_right {w : f ⁻¹' Icc a b}
         (isOpen_Ioi.preimage hf.continuous) _ hw').1,
     euclideanFinConsEquiv_apply_succ]
 
-/-- **On the upper level, the tangential coordinates are those of the level chart.** At a point `x`
-of the upper level `f⁻¹(b)`, the coordinates in slots `1, …, n` of the preferred chart of the
-band at a point `w` of that level are the coordinates of the preferred level chart
-`TauCeti.regularLevelChartAt` at `x`, reindexed along `dim E - 1 = n`. -/
+/-- *On the upper level, the tangential coordinates are those of the level chart.* At a point
+{lean}`x` of the upper level $`f^{-1}(b)`, the coordinates in slots $`1, \ldots, n` of the preferred
+chart of the band at a point {lean}`w` of that level are the coordinates of the preferred level
+chart {name}`TauCeti.regularLevelChartAt` at {lean}`x`, reindexed along $`\dim E - 1 = n`. -/
 theorem scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_right
     {w : f ⁻¹' Icc a b} (hw : w ∈ (scalarRegularBandChartAt hf hn ha hb x).source) (hwb : f w = b)
     (i : Fin n) :
@@ -1238,10 +1278,11 @@ theorem scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_right
 
 end UpperFace
 
-/-- At a point `x` of `{a < f < b}`, the preferred chart of the band is an interior chart: for some
-`r > 0` its target is the ball of radius `r` about the point `2 r e₀` of the open half-space, its
-source lies in `{a < f < b}`, and it reads a point `w` as `T (extChartAt I x w - extChartAt I x x)`,
-translated by `2 r e₀`, for a fixed linear equivalence `T : E ≃ ℝⁿ⁺¹`. -/
+/-- At a point {lean}`x` of $`\{a < f < b\}`, the preferred chart of the band is an interior chart:
+for some $`r > 0` its target is the ball of radius $`r` about the point $`2 r e_0` of the open
+half-space, its source lies in $`\{a < f < b\}`, and it reads a point $`w` as
+$`T(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x))`, translated by
+$`2 r e_0`, for a fixed linear equivalence $`T : E \simeq \mathbb{R}^{n+1}`. -/
 theorem exists_scalarRegularBandChartAt_of_mem_Ioo {x : f ⁻¹' Icc a b} (hx : f x ∈ Ioo a b) :
     ∃ r > 0, (scalarRegularBandChartAt hf hn ha hb x).target =
         (𝓡∂ (n + 1)) ⁻¹' ball (EuclideanSpace.single 0 (2 * r)) r ∧
@@ -1264,8 +1305,8 @@ theorem exists_scalarRegularBandChartAt_of_mem_Ioo {x : f ⁻¹' Icc a b} (hx : 
     rw [interiorChart_source] at hw
     exact ⟨mem_preimage.1 hw.2, rfl⟩
 
-/-- Each preferred chart of the band is the half-space restriction of a chart of `M` from its
-maximal atlas, read in `ℝⁿ⁺¹` by a smooth homeomorphism with smooth inverse. -/
+/-- Each preferred chart of the band is the half-space restriction of a chart of {lean}`M` from its
+maximal atlas, read in $`\mathbb{R}^{n+1}` by a smooth homeomorphism with smooth inverse. -/
 private theorem exists_scalarRegularBandChartAt_eq_halfSpaceChart {m : ℕ∞ω} [IsManifold I m M]
     (hm : 1 ≤ m) (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) (x : f ⁻¹' Icc a b) :
     ∃ (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))))
@@ -1284,8 +1325,8 @@ private theorem exists_scalarRegularBandChartAt_eq_halfSpaceChart {m : ℕ∞ω}
       isExtendTransChart_interiorChart (isOpen_Ioo.preimage (hfm.of_le hm).continuous) hn _,
       scalarRegularBandChartAt_of_ne _ hn ha hb hxa hxb⟩
 
-/-- Every chart of the atlas of the band is the half-space restriction of a chart of `M` from its
-maximal atlas, read in `ℝⁿ⁺¹` by a smooth homeomorphism with smooth inverse. -/
+/-- Every chart of the atlas of the band is the half-space restriction of a chart of {lean}`M` from
+its maximal atlas, read in $`\mathbb{R}^{n+1}` by a smooth homeomorphism with smooth inverse. -/
 private theorem forall_mem_atlas_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) :
     letI := scalarRegularBandChartedSpace (hfm.of_le hm) hn ha hb hab
@@ -1298,10 +1339,10 @@ private theorem forall_mem_atlas_scalarRegularBand {m : ℕ∞ω} [IsManifold I 
   obtain ⟨x, rfl⟩ := he
   exact exists_scalarRegularBandChartAt_eq_halfSpaceChart hn ha hb hm hfm hab x
 
-/-- **A band between regular values is a manifold with boundary.** If `f` is `C^m`, `m ≥ 1`, and
-`a < b` are regular values of `f`, then the band `f⁻¹([a, b])` is a `C^m` manifold with boundary
-for its preferred atlas `TauCeti.scalarRegularBandChartedSpace`, modelled on the half-space
-`EuclideanHalfSpace (n + 1)`, where `n + 1 = dim E`. -/
+/-- *A band between regular values is a manifold with boundary.* If {lean}`f` is $`C^m`, $`m \ge 1`,
+and $`a < b` are regular values of {lean}`f`, then the band $`f^{-1}([a, b])` is a $`C^m` manifold
+with boundary for its preferred atlas {name}`TauCeti.scalarRegularBandChartedSpace`, modelled on the
+half-space {lean}`EuclideanHalfSpace (n + 1)`, where $`n + 1 = \dim E`. -/
 theorem isManifold_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) :
     letI := scalarRegularBandChartedSpace (hfm.of_le hm) hn ha hb hab
@@ -1310,8 +1351,8 @@ theorem isManifold_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M] (hm : 1 �
   isManifold_of_forall_mem_atlas_halfSpaceChart (I := I)
     (forall_mem_atlas_scalarRegularBand hn ha hb hm hfm hab)
 
-/-- The inclusion of a band between regular values of a `C^m` function, `m ≥ 1`, into `M` is
-`C^m` for the preferred atlas of the band. -/
+/-- The inclusion of a band between regular values of a $`C^m` function, $`m \ge 1`, into {lean}`M`
+is $`C^m` for the preferred atlas of the band. -/
 theorem contMDiff_subtypeVal_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) :
     letI := scalarRegularBandChartedSpace (hfm.of_le hm) hn ha hb hab
@@ -1320,10 +1361,10 @@ theorem contMDiff_subtypeVal_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M]
   contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart
     (forall_mem_atlas_scalarRegularBand hn ha hb hm hfm hab)
 
-/-- **Maps into a band between regular values.** A map `g` into the band `f⁻¹([a, b])` between
-regular values `a < b` of a `C^m` function, `m ≥ 1`, is `C^k`, `k ≤ m`, within a set `t` at a point
-for the preferred atlas of the band exactly when its composite with the inclusion into `M` is, also
-where `g` meets the levels `f⁻¹(a)` and `f⁻¹(b)`. -/
+/-- *Maps into a band between regular values.* A map {lean}`g` into the band $`f^{-1}([a, b])`
+between regular values $`a < b` of a $`C^m` function, $`m \ge 1`, is $`C^k`, $`k \le m`, within a
+set {lean}`t` at a point for the preferred atlas of the band exactly when its composite with the
+inclusion into {lean}`M` is, also where {lean}`g` meets the levels $`f^{-1}(a)` and $`f^{-1}(b)`. -/
 theorem contMDiffWithinAt_subtypeVal_comp_scalarRegularBand_iff {m : ℕ∞ω} [IsManifold I m M]
     (hm : 1 ≤ m) (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) {E' H' X : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
@@ -1335,9 +1376,9 @@ theorem contMDiffWithinAt_subtypeVal_comp_scalarRegularBand_iff {m : ℕ∞ω} [
   contMDiffWithinAt_subtypeVal_comp_iff_of_forall_mem_atlas_halfSpaceChart hk
     (forall_mem_atlas_scalarRegularBand hn ha hb hm hfm hab)
 
-/-- A map `g` into the band `f⁻¹([a, b])` between regular values `a < b` of a `C^m` function,
-`m ≥ 1`, is `C^k`, `k ≤ m`, on a set for the preferred atlas of the band exactly when its composite
-with the inclusion into `M` is. -/
+/-- A map {lean}`g` into the band $`f^{-1}([a, b])` between regular values $`a < b` of a $`C^m`
+function, $`m \ge 1`, is $`C^k`, $`k \le m`, on a set for the preferred atlas of the band exactly
+when its composite with the inclusion into {lean}`M` is. -/
 theorem contMDiffOn_subtypeVal_comp_scalarRegularBand_iff {m : ℕ∞ω} [IsManifold I m M]
     (hm : 1 ≤ m) (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) {E' H' X : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
@@ -1348,9 +1389,9 @@ theorem contMDiffOn_subtypeVal_comp_scalarRegularBand_iff {m : ℕ∞ω} [IsMani
   forall₂_congr fun _ _ ↦
     contMDiffWithinAt_subtypeVal_comp_scalarRegularBand_iff hn ha hb hm hfm hab hk
 
-/-- The inclusion of a band between regular values of a `C¹` function into `M` has invertible
-manifold derivative at every point, also on the two boundary levels, for the preferred atlas of
-the band. -/
+/-- The inclusion of a band between regular values of a $`C^1` function into {lean}`M` has
+invertible manifold derivative at every point, also on the two boundary levels, for the preferred
+atlas of the band. -/
 theorem isInvertible_mfderiv_subtypeVal_scalarRegularBand [IsManifold I 1 M]
     (hf : ContMDiff I 𝓘(ℝ) 1 f) (hab : a < b) (x : f ⁻¹' Icc a b) :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab
@@ -1359,9 +1400,10 @@ theorem isInvertible_mfderiv_subtypeVal_scalarRegularBand [IsManifold I 1 M]
   isInvertible_mfderiv_subtypeVal_of_forall_mem_atlas_halfSpaceChart hn one_ne_zero
     (forall_mem_atlas_scalarRegularBand hn ha hb le_rfl hf hab) x
 
-/-- **The boundary of a band between regular values is the union of its two levels.** If `f` is
-`C^m`, `m ≥ 1`, and `a < b` are regular values of `f`, then the manifold boundary of the band
-`f⁻¹([a, b])`, for its preferred atlas, consists of the points where `f = a` or `f = b`. -/
+/-- *The boundary of a band between regular values is the union of its two levels.* If {lean}`f` is
+$`C^m`, $`m \ge 1`, and $`a < b` are regular values of {lean}`f`, then the manifold boundary of the
+band $`f^{-1}([a, b])`, for its preferred atlas, consists of the points where $`f = a` or $`f = b`.
+-/
 theorem boundary_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) :
     letI := scalarRegularBandChartedSpace (hfm.of_le hm) hn ha hb hab
@@ -1384,8 +1426,8 @@ theorem boundary_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤
   simp only [EuclideanSpace.single, PiLp.single_apply, ite_true]
   exact iff_of_false (by positivity) (by tauto)
 
-/-- The manifold interior of the band `f⁻¹([a, b])` between regular values `a < b` of a `C^m`
-function, `m ≥ 1`, for its preferred atlas, is the open band `f⁻¹((a, b))`. -/
+/-- The manifold interior of the band $`f^{-1}([a, b])` between regular values $`a < b` of a $`C^m`
+function, $`m \ge 1`, for its preferred atlas, is the open band $`f^{-1}((a, b))`. -/
 theorem interior_scalarRegularBand {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ContMDiff I 𝓘(ℝ) m f) (hab : a < b) :
     letI := scalarRegularBandChartedSpace (hfm.of_le hm) hn ha hb hab

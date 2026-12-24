@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Family
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 
+set_option doc.verso true
+
 /-!
 # Transverse bands in cylindrical coordinates
 
@@ -20,7 +22,7 @@ coordinates on a band of levels. The new axial coordinate is the function value.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -134,7 +136,7 @@ theorem exists_diffeomorph_levelBand
   rw [IsLocalDiffeomorph.coe_diffeomorphOfBijective]
   exact ⟨rfl, rfl⟩
 
-/-- Uniform axial crossing bounds give product coordinates over the entire set `V` of
+/-- Uniform axial crossing bounds give product coordinates over the entire set {lean}`V` of
 specified values. Both signs of the axial derivative are allowed. -/
 theorem exists_diffeomorph_levelBand_of_le_abs_deriv
     (Φ : PartialDiffeomorph (I.prod 𝓘(ℝ)) J (P × ℝ) M n) {f : M → ℝ}

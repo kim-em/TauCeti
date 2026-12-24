@@ -8,42 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.Exhaustion
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Topology
 import TauCeti.Geometry.Manifold.Sard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact regular sublevels around a compact set
 
-Let `f : M → ℝ` be a continuous function on a boundaryless manifold and `c` a regular value of
-`f`. The interior of the sublevel `{f ≤ c}` is the strict sublevel `{f < c}` and its frontier is
-the level `f⁻¹(c)` (`TauCeti.IsRegularValue.interior_setOfPred_le`,
-`TauCeti.IsRegularValue.frontier_setOfPred_le`). When moreover `f` is `C¹`, `M` is modelled on a
-space of dimension `n + 1` and the model `I` is boundaryless (`I.Boundaryless`), the atlas
-`TauCeti.scalarRegularSublevelChartedSpace` makes the sublevel a regular domain: a closed
+Let $`f : M \to \mathbb{R}` be a continuous function on a boundaryless manifold and $`c` a regular
+value of $`f`. The interior of the sublevel $`\{f \le c\}` is the strict sublevel $`\{f < c\}` and
+its frontier is the level $`f^{-1}(c)` ({name}`TauCeti.IsRegularValue.interior_setOfPred_le`,
+{name}`TauCeti.IsRegularValue.frontier_setOfPred_le`). When moreover $`f` is $`C^1`, $`M` is
+modelled on a space of dimension $`n + 1` and the model $`I` is boundaryless
+({name}`ModelWithCorners.Boundaryless` of $`I`), the atlas
+{name}`TauCeti.scalarRegularSublevelChartedSpace` makes the sublevel a regular domain: a closed
 codimension-zero submanifold with boundary.
 
-Every compact subset `K` of a Hausdorff, σ-compact (for instance second-countable),
-finite-dimensional smooth manifold without boundary lies in the strict sublevel `{f < c}` of a
-smooth function `f` at a regular value `c` whose sublevel `{f ≤ c}` is compact
-(`IsCompact.exists_isRegularValue_isCompact_setOfPred_le`). In positive dimension and on a
-boundaryless model, this sublevel is a compact regular domain of the kind above with `K` in its
-interior. The manifold carries a smooth proper exhaustion function `f ≥ 0`
-(`TauCeti.exists_contMDiffMap_isProperMap_nonneg`). By Sard's theorem
-(`ContMDiff.dense_isRegularValue`) the regular values of `f` are dense, so one of them, `c`,
-exceeds the maximum of `f` on `K`. Properness makes `{f ≤ c}` compact. Such compact neighbourhoods
-with smooth boundary are the compact pieces on which doubling arguments run, for instance to
-reduce approximation and transversality into a non-compact target to a compact one.
+Every compact subset $`K` of a Hausdorff, σ-compact (for instance second-countable),
+finite-dimensional smooth manifold without boundary lies in the strict sublevel $`\{f < c\}` of a
+smooth function $`f` at a regular value $`c` whose sublevel $`\{f \le c\}` is compact
+({forward}`IsCompact.exists_isRegularValue_isCompact_setOfPred_le`). In positive dimension and on a
+boundaryless model, this sublevel is a compact regular domain of the kind above with $`K` in its
+interior. The manifold carries a smooth proper exhaustion function $`f \ge 0`
+({name}`TauCeti.exists_contMDiffMap_isProperMap_nonneg`). By Sard's theorem
+({name}`ContMDiff.dense_isRegularValue`) the regular values of $`f` are dense, so one of them, $`c`,
+exceeds the maximum of $`f` on $`K`. Properness makes $`\{f \le c\}` compact. Such compact
+neighbourhoods with smooth boundary are the compact pieces on which doubling arguments run, for
+instance to reduce approximation and transversality into a non-compact target to a compact one.
 
-In dimension zero every point is critical, so a regular value `c` is not a value of `f` and the
-sublevel `{f ≤ c}` is open and closed. The existence theorem holds in every dimension; only the
+In dimension zero every point is critical, so a regular value $`c` is not a value of $`f` and the
+sublevel $`\{f \le c\}` is open and closed. The existence theorem holds in every dimension; only the
 manifold structure with boundary needs positive dimension and a boundaryless model.
 
 ## Main results
 
-* `IsCompact.exists_isRegularValue_isCompact_setOfPred_le`: every compact set lies in the strict
-  sublevel of a smooth function at a regular value whose sublevel is compact.
+* {forward}`IsCompact.exists_isRegularValue_isCompact_setOfPred_le`: every compact set lies in the
+  strict sublevel of a smooth function at a regular value whose sublevel is compact.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 2.28 (smooth exhaustion functions) and Theorem 6.10 (Sard).
 -/
 
@@ -62,13 +66,13 @@ section Neighbourhood
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M]
 
-/-- **Compact regular neighbourhoods.** Every compact subset `K` of a Hausdorff, σ-compact,
+/-- *Compact regular neighbourhoods.* Every compact subset {lean}`K` of a Hausdorff, σ-compact,
 finite-dimensional smooth manifold without boundary, for instance a second-countable one, lies in
-the strict sublevel `{f < c}` of a smooth function `f` at a regular value `c` whose sublevel
-`{f ≤ c}` is compact. When `M` is modelled on a space of dimension `n + 1` and the model `I` is
-boundaryless (`I.Boundaryless`), this sublevel is a compact manifold with boundary `f⁻¹(c)` for
-`TauCeti.scalarRegularSublevelChartedSpace`, and `K` lies in its interior
-(`TauCeti.IsRegularValue.interior_setOfPred_le`). -/
+the strict sublevel $`\{f < c\}` of a smooth function $`f` at a regular value $`c` whose sublevel
+$`\{f \le c\}` is compact. When {lean}`M` is modelled on a space of dimension $`n + 1` and the model
+{lean}`I` is boundaryless ({lean}`I.Boundaryless`), this sublevel is a compact manifold with
+boundary $`f^{-1}(c)` for {name}`TauCeti.scalarRegularSublevelChartedSpace`, and {lean}`K` lies in
+its interior ({name}`TauCeti.IsRegularValue.interior_setOfPred_le`). -/
 theorem _root_.IsCompact.exists_isRegularValue_isCompact_setOfPred_le {K : Set M}
     (hK : IsCompact K) :
     ∃ (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) (c : ℝ), IsRegularValue I 𝓘(ℝ) f c ∧

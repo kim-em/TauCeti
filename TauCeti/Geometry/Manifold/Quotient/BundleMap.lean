@@ -8,31 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.Quotient.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Descending linear bundle maps through an orbit projection
 
-Let `q : M → M/G` be the orbit projection of a free properly discontinuous action by `C^n`
-maps. For vector bundles `V` and `W` over `M/G`, an invariant family of continuous linear maps
-`φ x : V (q x) →L[𝕜] W (q x)` descends through the existing dependent recursor
-`TauCeti.MulAction.orbitRelQuotientRec`. No quotient bundle or new total-space carrier is needed.
+Let $`q : M \to M/G` be the orbit projection of a free properly discontinuous action by $`C^n` maps.
+For vector bundles $`V` and $`W` over $`M/G`, an invariant family of continuous linear maps
+$`\varphi(x)`, a continuous $`\Bbbk`-linear map from $`V(q(x))` to $`W(q(x))` descends through the
+existing dependent recursor {name}`TauCeti.MulAction.orbitRelQuotientRec`. No quotient bundle or new
+total-space carrier is needed.
 
-For finite-dimensional model source fibre, the descended map of total spaces is `C^m`, for
-`m ≤ n`, exactly when the invariant family is a `C^m` section of the pullback of the Hom bundle.
-The descent is unique among fibrewise continuous linear maps with the prescribed pullback.
-It underlies a `C^m` diffeomorphism exactly when, in addition, every upstairs fibre map is
-bijective. The target fibre need not be finite-dimensional. Over `ℂ` at regularity `∞`, these
+For finite-dimensional model source fibre, the descended map of total spaces is $`C^m`, for
+$`m \le n`, exactly when the invariant family is a $`C^m` section of the pullback of the Hom bundle.
+The descent is unique among fibrewise continuous linear maps with the prescribed pullback. It
+underlies a $`C^m` diffeomorphism exactly when, in addition, every upstairs fibre map is bijective.
+The target fibre need not be finite-dimensional. Over $`\mathbb{C}` at regularity $`\infty`, these
 are holomorphic bundle-map descent and the corresponding bundle-equivalence criterion.
 
 These results concern bundles already defined on the quotient and their pullbacks. They do not
 construct the quotient of an arbitrary equivariant vector bundle.
 
-The proofs combine the section descent in `TauCeti.Geometry.Manifold.Quotient.Section` with
-`TauCeti.contMDiff_hom_bundle_iff` and `TauCeti.exists_bundleDiffeomorph_iff`.
+The proofs combine the section descent in {module}`TauCeti.Geometry.Manifold.Quotient.Section` with
+{name}`TauCeti.contMDiff_hom_bundle_iff` and {name}`TauCeti.exists_bundleDiffeomorph_iff`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 21.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Section 2.2.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 21.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Section 2.2.
 -/
 
 public section
@@ -60,8 +63,8 @@ variable {G M : Type*} [Group G] [MulAction G M] [TopologicalSpace M]
     W (Quotient.mk (MulAction.orbitRel G M) x)}
   {hφ : ∀ (g : G) (x : M), φ (g • x) ≍ φ x}
 
-/-- The total-space map descended from an invariant linear family is `C^m` exactly when the
-family is a `C^m` section of the pulled-back Hom bundle. No smoothness assumption on the bundle
+/-- The total-space map descended from an invariant linear family is $`C^m` exactly when the
+family is a $`C^m` section of the pulled-back Hom bundle. No smoothness assumption on the bundle
 transition functions is needed for this comparison of the two regularity predicates. -/
 theorem contMDiff_totalSpaceMap_orbitRelQuotientRec_iff (hm : m ≤ n) :
     ContMDiff (I.prod 𝓘(𝕜, F₁)) (I.prod 𝓘(𝕜, F₂)) m
@@ -77,8 +80,8 @@ theorem contMDiff_totalSpaceMap_orbitRelQuotientRec_iff (hm : m ≤ n) :
     (V := fun q ↦ V q →L[𝕜] W q) (t := φ) (ht := hφ) hm).symm
 
 include hφ in
-/-- An invariant linear family is a `C^m` section of the pulled-back Hom bundle exactly when
-it is the pullback of a unique family inducing a `C^m` map of total spaces downstairs. -/
+/-- An invariant linear family is a $`C^m` section of the pulled-back Hom bundle exactly when
+it is the pullback of a unique family inducing a $`C^m` map of total spaces downstairs. -/
 theorem existsUnique_contMDiff_bundleMap_iff (hm : m ≤ n) :
     (∃! ψ : ∀ q, V q →L[𝕜] W q,
       ContMDiff (I.prod 𝓘(𝕜, F₁)) (I.prod 𝓘(𝕜, F₂)) m
@@ -101,8 +104,8 @@ theorem existsUnique_contMDiff_bundleMap_iff (hm : m ≤ n) :
     intro ψ hψ
     exact MulAction.eq_orbitRelQuotientRec_iff.2 hψ.2
 
-/-- The descended linear family underlies a `C^m` diffeomorphism of total spaces exactly when
-its pulled-back Hom section is `C^m` and all its fibre maps upstairs are bijective. Smoothness of
+/-- The descended linear family underlies a $`C^m` diffeomorphism of total spaces exactly when
+its pulled-back Hom section is $`C^m` and all its fibre maps upstairs are bijective. Smoothness of
 the inverse downstairs follows automatically. -/
 theorem exists_bundleDiffeomorph_orbitRelQuotientRec_iff (hm : m ≤ n) :
     (∃ Φ : TotalSpace F₁ V ≃ₘ^m⟮I.prod 𝓘(𝕜, F₁), I.prod 𝓘(𝕜, F₂)⟯ TotalSpace F₂ W,

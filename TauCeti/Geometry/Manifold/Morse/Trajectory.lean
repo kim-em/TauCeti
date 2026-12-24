@@ -10,53 +10,58 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of prescribed forward gradient trajectories
 
 The maximal negative-gradient flow estimates also apply to any prescribed integral curve on
-`[0, ∞)`. A compact trap with finitely many critical points forces convergence to a critical point
-in that trap. In particular this applies to Morse functions, without compactness of the ambient
-manifold, and to proper bounded-below Morse functions without a separately supplied trap.
+$`[0, \infty)`. A compact trap with finitely many critical points forces convergence to a critical
+point in that trap. In particular this applies to Morse functions, without compactness of the
+ambient manifold, and to proper bounded-below Morse functions without a separately supplied trap.
 
 If a forward curve converges to a nondegenerate critical point, its Riemannian extended distance
-`Manifold.riemannianEDist I` to that point is bounded by `C * exp (-c * t)` for every `t ≥ 0`. This
-is the intrinsic distance of the metric on the tangent bundle, so no metric space structure on `M`
-is assumed; it induces the topology of `M` (`PseudoEMetricSpace.ofRiemannianMetric`), so it is
-continuous along the curve. The existing eventual estimate
-`TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient` supplies the tail
-bound, and `TauCeti.exists_tendsto_maximalIntegralCurve_neg_mgradient` supplies compact-trap
-convergence. Continuity on the initial compact time interval absorbs that interval into `C`.
-No adapted metric or positivity of the Hessian is required, so a trajectory may converge to a
+{name}`Manifold.riemannianEDist` for $`I` to that point is bounded by $`C \cdot \exp (-c \cdot t)`
+for every $`t \ge 0`. This is the intrinsic distance of the metric on the tangent bundle, so no
+metric space structure on $`M` is assumed; it induces the topology of $`M`
+({name}`PseudoEMetricSpace.ofRiemannianMetric`), so it is continuous along the curve. The existing
+eventual estimate
+{name}`TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient` supplies the
+tail bound, and {name}`TauCeti.exists_tendsto_maximalIntegralCurve_neg_mgradient` supplies
+compact-trap convergence. Continuity on the initial compact time interval absorbs that interval into
+$`C`. No adapted metric or positivity of the Hessian is required, so a trajectory may converge to a
 saddle. For Morse functions, convergence alone supplies the nondegenerate critical point:
-`IsMIntegralCurveOn.mem_criticalPoints_of_tendsto_neg_mgradient` proves criticality of the limit,
-and `TauCeti.IsMorse.exists_riemannianEDist_le_mul_exp_of_tendsto_neg_mgradient` gives the distance
-bound.
+{forward}`IsMIntegralCurveOn.mem_criticalPoints_of_tendsto_neg_mgradient` proves criticality of the
+limit, and {forward}`TauCeti.IsMorse.exists_riemannianEDist_le_mul_exp_of_tendsto_neg_mgradient`
+gives the distance bound.
 
-The comparison with the maximal curve moves the time origin to time `1`, which lies in the
+The comparison with the maximal curve moves the time origin to time $`1`, which lies in the
 interior of the prescribed curve's domain. It therefore does not require a two-sided derivative
 of the prescribed curve at its initial endpoint.
 
 The trajectories split into equilibria and the rest. Uniqueness of integral curves also holds from
-the endpoint `0` (`IsMIntegralCurveOn.apply_eq_of_eq_zero`), so a forward curve that meets a
-critical point at some time `t₀ ≥ 0` is constant on `[0, ∞)`
-(`IsMIntegralCurveOn.apply_eq_of_mem_criticalPoints_neg_mgradient`). Its energy and its tail length
-(`IsMIntegralCurveOn.pathELength_eq_zero_of_mem_criticalPoints_neg_mgradient`) vanish, and the
-exponential distance bound holds with the constant `0`. Any other forward curve meets no critical
-point, so `f` strictly decreases along it (`IsMIntegralCurveOn.strictAntiOn_comp_neg_mgradient`).
-If such a curve converges to `p`, then at every time `t ≥ 0` its energy `f (γ t) - f p` and its
-Riemannian distance to `p` are both positive
-(`IsMIntegralCurveOn.forall_eq_or_forall_pos_of_tendsto_neg_mgradient`). An estimate by a power
-of the energy may therefore divide by the energy only off the equilibria.
+the endpoint $`0` ({name}`IsMIntegralCurveOn.apply_eq_of_eq_zero`), so a forward curve that meets a
+critical point at some time $`t_0 \ge 0` is constant on $`[0, \infty)`
+({forward}`IsMIntegralCurveOn.apply_eq_of_mem_criticalPoints_neg_mgradient`). Its energy and its
+tail length ({forward}`IsMIntegralCurveOn.pathELength_eq_zero_of_mem_criticalPoints_neg_mgradient`)
+vanish, and the exponential distance bound holds with the constant $`0`. Any other forward curve
+meets no critical point, so $`f` strictly decreases along it
+({forward}`IsMIntegralCurveOn.strictAntiOn_comp_neg_mgradient`). If such a curve converges to $`p`,
+then at every time $`t \ge 0` its energy $`f(\gamma(t)) - f(p)` and its Riemannian distance to $`p`
+are both positive ({forward}`IsMIntegralCurveOn.forall_eq_or_forall_pos_of_tendsto_neg_mgradient`).
+An estimate by a power of the energy may therefore divide by the energy only off the equilibria.
 
-The same holds for trajectories defined for all times. Along any negative gradient trajectory `f`
-does not increase (`IsMIntegralCurve.antitone_comp_neg_mgradient`). A trajectory through a critical
-point is constant (`IsMIntegralCurve.apply_eq_of_mem_criticalPoints_neg_mgradient`), and `f`
-strictly decreases along any other one (`IsMIntegralCurve.strictAnti_comp_neg_mgradient`).
+The same holds for trajectories defined for all times. Along any negative gradient trajectory $`f`
+does not increase ({forward}`IsMIntegralCurve.antitone_comp_neg_mgradient`). A trajectory through a
+critical point is constant
+({forward}`IsMIntegralCurve.apply_eq_of_mem_criticalPoints_neg_mgradient`), and $`f` strictly
+decreases along any other one ({forward}`IsMIntegralCurve.strictAnti_comp_neg_mgradient`).
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Proposition 2.1.6 and Chapter 2.
 -/
 
@@ -110,7 +115,7 @@ theorem IsMIntegralCurveOn.mem_criticalPoints_of_tendsto_neg_mgradient
 namespace TauCeti
 
 /-- A forward trajectory of a Morse function trapped in a compact set converges to a critical
-point belonging to that set, for an arbitrary `C¹` metric. -/
+point belonging to that set, for an arbitrary $`C^1` metric. -/
 theorem IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient
     (hf : IsMorse I f) (hγ : IsMIntegralCurveOn γ (-mgradient I f) (Ici 0))
     (hK : IsCompact K) (hmem : MapsTo γ (Ici 0) K) :
@@ -168,8 +173,8 @@ private theorem eventually_riemannianEDist_neg_mgradient
 
 /-- A prescribed forward negative-gradient curve converging to a nondegenerate critical point
 satisfies an exponential bound on its Riemannian extended distance to that point, for every
-nonnegative time and not only eventually. No metric space structure on `M` is assumed. The limit
-may be a saddle. -/
+nonnegative time and not only eventually. No metric space structure on {lean}`M` is assumed. The
+limit may be a saddle. -/
 theorem IsMIntegralCurveOn.exists_riemannianEDist_le_mul_exp_of_tendsto_neg_mgradient
     (hγ : IsMIntegralCurveOn γ (-mgradient I f) (Ici 0)) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hp : IsManifoldNondegenerateCriticalPoint I f p) (hconv : Tendsto γ atTop (𝓝 p)) :
@@ -209,7 +214,7 @@ namespace TauCeti
 
 /-- A convergent prescribed forward trajectory of a Morse function satisfies an exponential bound
 on its Riemannian extended distance to the limit, for every nonnegative time. No compact trap,
-criticality hypothesis on the limit or metric space structure on `M` needs to be supplied. -/
+criticality hypothesis on the limit or metric space structure on {lean}`M` needs to be supplied. -/
 theorem IsMorse.exists_riemannianEDist_le_mul_exp_of_tendsto_neg_mgradient
     (hf : IsMorse I f) (hγ : IsMIntegralCurveOn γ (-mgradient I f) (Ici 0))
     (hconv : Tendsto γ atTop (𝓝 p)) :
@@ -233,19 +238,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {f : M → ℝ} {γ : ℝ → M} {p : M}
 
-/-- **A forward trajectory through a critical point is the equilibrium there.** If a prescribed
-forward negative-gradient curve meets a critical point of `f` at some time `t₀ ≥ 0`, it is constant
-on `[0, ∞)`. Uniqueness of integral curves holds from the endpoint `0` as well, so the curve agrees
-with the constant curve at that point. -/
+/-- *A forward trajectory through a critical point is the equilibrium there.* If a prescribed
+forward negative-gradient curve meets a critical point of {lean}`f` at some time $`t_0 \ge 0`, it is
+constant on $`[0, \infty)`. Uniqueness of integral curves holds from the endpoint $`0` as well, so
+the curve agrees with the constant curve at that point. -/
 theorem IsMIntegralCurveOn.apply_eq_of_mem_criticalPoints_neg_mgradient
     (hγ : IsMIntegralCurveOn γ (-mgradient I f) (Ici 0)) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     {t₀ t : ℝ} (ht₀ : 0 ≤ t₀) (hcrit : γ t₀ ∈ criticalPoints I f) (ht : 0 ≤ t) : γ t = γ t₀ :=
   hγ.apply_eq_of_eq_zero isPreconnected_Ici ht₀ (contMDiff_neg_mgradient_one hf).contMDiffAt
     (neg_mgradient_eq_zero_of_mem_criticalPoints hcrit) ht
 
-/-- **Off the equilibria, `f` strictly decreases.** Along a prescribed forward negative-gradient
-curve that does not start at a critical point, `f` strictly decreases on `[0, ∞)`: the curve meets
-no critical point, so `f` has the negative derivative `-‖grad f‖²` along it. -/
+/-- *Off the equilibria, {lean}`f` strictly decreases.* Along a prescribed forward negative-gradient
+curve that does not start at a critical point, {lean}`f` strictly decreases on $`[0, \infty)`: the
+curve meets no critical point, so {lean}`f` has the negative derivative
+$`-\|\operatorname{grad} f\|^2` along it. -/
 theorem IsMIntegralCurveOn.strictAntiOn_comp_neg_mgradient
     (hγ : IsMIntegralCurveOn γ (-mgradient I f) (Ici 0)) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (h0 : γ 0 ∉ criticalPoints I f) : StrictAntiOn (f ∘ γ) (Ici 0) := by
@@ -258,24 +264,26 @@ theorem IsMIntegralCurveOn.strictAntiOn_comp_neg_mgradient
   positivity
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- **Energy monotonicity along a trajectory.** A differentiable function `f` does not increase
-along a negative gradient trajectory of `f`. -/
+/-- *Energy monotonicity along a trajectory.* A differentiable function {lean}`f` does not increase
+along a negative gradient trajectory of {lean}`f`. -/
 theorem IsMIntegralCurve.antitone_comp_neg_mgradient (hγ : IsMIntegralCurve γ (-mgradient I f))
     (hf : MDifferentiable I 𝓘(ℝ) f) : Antitone (f ∘ γ) :=
   hγ.antitone_comp (fun _ ↦ hf _) fun _ ↦ by
     rw [Pi.neg_apply, mvfderiv_apply_neg_mgradient, neg_nonpos]
     positivity
 
-/-- **A trajectory through a critical point is the equilibrium there.** If a negative gradient
-trajectory of `f` meets a critical point of `f` at some time `t₀`, it is constant. -/
+/-- *A trajectory through a critical point is the equilibrium there.* If a negative gradient
+trajectory of {lean}`f` meets a critical point of {lean}`f` at some time {lean}`t₀`, it is constant.
+-/
 theorem IsMIntegralCurve.apply_eq_of_mem_criticalPoints_neg_mgradient
     (hγ : IsMIntegralCurve γ (-mgradient I f)) (hf : ContMDiff I 𝓘(ℝ) 2 f) {t₀ : ℝ}
     (hcrit : γ t₀ ∈ criticalPoints I f) (t : ℝ) : γ t = γ t₀ :=
   hγ.apply_eq_of_eq_zero (contMDiff_neg_mgradient_one hf).contMDiffAt
     (by rwa [Pi.neg_apply, neg_eq_zero, mgradient_eq_zero_iff, ← mem_criticalPoints]) t
 
-/-- **Off the equilibria, `f` strictly decreases along a trajectory.** Along a negative gradient
-trajectory of `f` which does not start at a critical point, `f` is strictly decreasing. -/
+/-- *Off the equilibria, {lean}`f` strictly decreases along a trajectory.* Along a negative gradient
+trajectory of {lean}`f` which does not start at a critical point, {lean}`f` is strictly decreasing.
+-/
 theorem IsMIntegralCurve.strictAnti_comp_neg_mgradient
     (hγ : IsMIntegralCurve γ (-mgradient I f)) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (h0 : γ 0 ∉ criticalPoints I f) : StrictAnti (f ∘ γ) := by
@@ -291,9 +299,9 @@ theorem IsMIntegralCurve.strictAnti_comp_neg_mgradient
     rw [Pi.neg_apply, mvfderiv_apply_neg_mgradient, neg_lt_zero]
     positivity
 
-/-- **The equilibrium has length zero.** A prescribed forward negative-gradient curve starting at a
-critical point has Riemannian length `0` from any time `t ≥ 0` to any time `s`, so its tail length
-vanishes. -/
+/-- *The equilibrium has length zero.* A prescribed forward negative-gradient curve starting at a
+critical point has Riemannian length $`0` from any time $`t \ge 0` to any time {lean}`s`, so its
+tail length vanishes. -/
 theorem IsMIntegralCurveOn.pathELength_eq_zero_of_mem_criticalPoints_neg_mgradient
     (hγ : IsMIntegralCurveOn γ (-mgradient I f) (Ici 0)) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (h0 : γ 0 ∈ criticalPoints I f) {t s : ℝ} (ht : 0 ≤ t) :
@@ -302,12 +310,13 @@ theorem IsMIntegralCurveOn.pathELength_eq_zero_of_mem_criticalPoints_neg_mgradie
     hγ.apply_eq_of_mem_criticalPoints_neg_mgradient hf le_rfl h0 (ht.trans hu.1)]
   simp [Manifold.pathELength_eq_lintegral_mfderiv_Icc, mfderiv_const]
 
-/-- **Equilibrium or positive energy.** Let a prescribed forward negative-gradient curve converge
-to `p`. Either it is the equilibrium at `p`, constant on `[0, ∞)`, or at every time `t ≥ 0` both
-its energy `f (γ t) - f p` and its Riemannian distance to `p` are positive. At the equilibrium the
-energy, the tail length
-(`IsMIntegralCurveOn.pathELength_eq_zero_of_mem_criticalPoints_neg_mgradient`) and the distance
-to `p` all vanish, so the exponential bound on the distance holds with the constant `0`. -/
+/-- *Equilibrium or positive energy.* Let a prescribed forward negative-gradient curve converge to
+{lean}`p`. Either it is the equilibrium at {lean}`p`, constant on $`[0, \infty)`, or at every time
+$`t \ge 0` both its energy $`f(\gamma(t)) - f(p)` and its Riemannian distance to {lean}`p` are
+positive. At the equilibrium the energy, the tail length
+({name}`IsMIntegralCurveOn.pathELength_eq_zero_of_mem_criticalPoints_neg_mgradient`) and the
+distance to {lean}`p` all vanish, so the exponential bound on the distance holds with the constant
+$`0`. -/
 theorem IsMIntegralCurveOn.forall_eq_or_forall_pos_of_tendsto_neg_mgradient
     (hγ : IsMIntegralCurveOn γ (-mgradient I f) (Ici 0)) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hconv : Tendsto γ atTop (𝓝 p)) :

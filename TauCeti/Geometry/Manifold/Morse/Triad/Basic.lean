@@ -14,17 +14,20 @@ import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Icc
 import TauCeti.Geometry.Manifold.Morse.ScalarComposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triad functions and excellent functions
 
-A compact triad `(W; V₀, V₁)` is a compact manifold `W` with boundary whose boundary is split into
-two disjoint closed sets `V₀` and `V₁`. Morse theory and Cerf theory on cobordisms study the
-*triad functions*: smooth `f : W → [0, 1]`, equal to `0` exactly on `V₀` and to `1` exactly on
-`V₁`, with no critical point on the boundary. Such a function is *excellent* when it is Morse on
-the interior and its critical values are pairwise distinct; an excellent triad function gives a
-handle decomposition of `W` relative to `V₀`, one handle for each critical point, attached in the
-order of the critical values.
+A compact triad $`(W; V_0, V_1)` is a compact manifold $`W` with boundary whose boundary is split
+into two disjoint closed sets $`V_0` and $`V_1`. Morse theory and Cerf theory on cobordisms study
+the _triad functions_: smooth $`f : W \to [0, 1]`, equal to $`0` exactly on $`V_0` and to $`1`
+exactly on $`V_1`, with no critical point on the boundary. Such a function is _excellent_ when it is
+Morse on the interior and its critical values are pairwise distinct; an excellent triad function
+gives a handle decomposition of $`W` relative to $`V_0`, one handle for each critical point,
+attached in the order of the critical values.
 
 This file sets up both notions for a manifold over an arbitrary model with corners, and proves the
 first facts about them:
@@ -32,42 +35,43 @@ first facts about them:
 * the critical set of a triad function is closed, lies in the interior, and its complement is a
   neighbourhood of the boundary; on a compact manifold it is compact;
 * an excellent triad function on a compact manifold has finitely many critical points;
-* the triad functions with given `V₀` and `V₁` form a convex set, as soon as the boundary is
-  contained in `V₀ ∪ V₁`, and any two of them are joined by a smooth path of triad functions,
-  constant in time for `t ≤ 0` and for `t ≥ 1`;
-* on an interval `[a, b]` the affine function `(x - a) / (b - a)` is an excellent triad function
-  for the triad `([a, b]; {a}, {b})`.
+* the triad functions with given $`V_0` and $`V_1` form a convex set, as soon as the boundary is
+  contained in $`V_0 \cup V_1`, and any two of them are joined by a smooth path of triad functions,
+  constant in time for $`t \le 0` and for $`t \ge 1`;
+* on an interval $`[a, b]` the affine function $`(x - a) / (b - a)` is an excellent triad function
+  for the triad $`([a, b]; \{a\}, \{b\})`.
 
-Convexity rests on a boundary form of Fermat's theorem: at every point `x` there is one tangent
-vector `v` on which the differential of *every* function with a local minimum at `x` and no
-critical point there is positive (`TauCeti.exists_forall_isLocalMin_mvfderiv_pos`). The vector
-`v` points into the interior of the model range, whose convexity makes the differential at a local
-minimum nonnegative on all such directions. At a boundary point lying in `V₀` every triad function
-has a minimum, and at one in `V₁` a maximum, so the differentials of two triad functions there are
+Convexity rests on a boundary form of Fermat's theorem: at every point $`x` there is one tangent
+vector $`v` on which the differential of _every_ function with a local minimum at $`x` and no
+critical point there is positive ({name}`TauCeti.exists_forall_isLocalMin_mvfderiv_pos`). The vector
+$`v` points into the interior of the model range, whose convexity makes the differential at a local
+minimum nonnegative on all such directions. At a boundary point lying in $`V_0` every triad function
+has a minimum, and at one in $`V_1` a maximum, so the differentials of two triad functions there are
 positive, respectively negative, on a common vector, and so is every convex combination.
 
 ## Main declarations
 
-* `TauCeti.IsTriadFunction`: triad functions for the triad `(M; V₀, V₁)`.
-* `TauCeti.IsExcellent`: Morse on the interior, with pairwise distinct critical values.
-* `TauCeti.isTriadFunction_iff`, `TauCeti.isExcellent_iff`: both predicates unfolded as
-  conjunctions.
-* `TauCeti.IsTriadFunction.isCompact_criticalPoints`,
-  `TauCeti.IsTriadFunction.criticalPoints_subset_interior`: the critical set lies in the interior
-  and, on a compact manifold, is compact.
-* `TauCeti.isTriadFunction_iff_mapsTo_criticalPoints_Ioo`: on a compact manifold with boundary
-  `V₀ ∪ V₁`, a smooth function equal to `0` on `V₀` and `1` on `V₁` is a triad function exactly
-  when all its critical values lie in `(0, 1)`.
-* `TauCeti.IsExcellent.finite_criticalPoints`: on a compact manifold, an excellent triad function
-  has finitely many critical points.
-* `TauCeti.convex_setOf_isTriadFunction`: triad functions form a convex set.
-* `TauCeti.IsTriadFunction.exists_path`: two triad functions are joined by a smooth path of triad
-  functions.
-* `TauCeti.isTriadFunction_Icc`, `TauCeti.isExcellent_Icc`: the affine function on an interval.
+* {forward}`TauCeti.IsTriadFunction`: triad functions for the triad $`(M; V_0, V_1)`.
+* {forward}`TauCeti.IsExcellent`: Morse on the interior, with pairwise distinct critical values.
+* {forward}`TauCeti.isTriadFunction_iff`, {forward}`TauCeti.isExcellent_iff`: both predicates
+  unfolded as conjunctions.
+* {forward}`TauCeti.IsTriadFunction.isCompact_criticalPoints`,
+  {forward}`TauCeti.IsTriadFunction.criticalPoints_subset_interior`: the critical set lies in the
+  interior and, on a compact manifold, is compact.
+* {forward}`TauCeti.isTriadFunction_iff_mapsTo_criticalPoints_Ioo`: on a compact manifold with
+  boundary $`V_0 \cup V_1`, a smooth function equal to $`0` on $`V_0` and $`1` on $`V_1` is a triad
+  function exactly when all its critical values lie in $`(0, 1)`.
+* {forward}`TauCeti.IsExcellent.finite_criticalPoints`: on a compact manifold, an excellent triad
+  function has finitely many critical points.
+* {forward}`TauCeti.convex_setOf_isTriadFunction`: triad functions form a convex set.
+* {forward}`TauCeti.IsTriadFunction.exists_path`: two triad functions are joined by a smooth path of
+  triad functions.
+* {forward}`TauCeti.isTriadFunction_Icc`, {forward}`TauCeti.isExcellent_Icc`: the affine function on
+  an interval.
 
 ## References
 
-* J. Milnor, *Lectures on the h-cobordism theorem*, §§2–3 (Morse functions on triads).
+* J. Milnor, _Lectures on the h-cobordism theorem_, §§2–3 (Morse functions on triads).
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*, Publ. Math. IHÉS 39 (1970), Chapter I (excellent functions).
 -/
@@ -85,24 +89,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### Triad functions -/
 
-/-- A **triad function** for the triad `(M; V₀, V₁)`: a smooth function with values in `[0, 1]`,
-equal to `0` exactly on `V₀` and to `1` exactly on `V₁`, with no critical point on the boundary
-of `M`. That the boundary is contained in `V₀ ∪ V₁` is a hypothesis of the results which need it,
-not part of this predicate. -/
+/-- A *triad function* for the triad $`(M; V_0, V_1)`: a smooth function with values in $`[0, 1]`,
+equal to $`0` exactly on {lean}`V₀` and to $`1` exactly on {lean}`V₁`, with no critical point on the
+boundary of {lean}`M`. That the boundary is contained in $`V_0 \cup V_1` is a hypothesis of the
+results which need it, not part of this predicate. -/
 structure IsTriadFunction (I : ModelWithCorners ℝ E H) (V₀ V₁ : Set M) (f : M → ℝ) : Prop where
   /-- A triad function is smooth. -/
   contMDiff : ContMDiff I 𝓘(ℝ) ∞ f
-  /-- A triad function takes values in `[0, 1]`. -/
+  /-- A triad function takes values in $`[0, 1]`. -/
   mem_Icc (x : M) : f x ∈ Icc 0 1
-  /-- A triad function vanishes exactly on `V₀`. -/
+  /-- A triad function vanishes exactly on {lean}`V₀`. -/
   preimage_zero : f ⁻¹' {0} = V₀
-  /-- A triad function equals `1` exactly on `V₁`. -/
+  /-- A triad function equals $`1` exactly on {lean}`V₁`. -/
   preimage_one : f ⁻¹' {1} = V₁
   /-- A triad function has no critical point on the boundary. -/
   disjoint_criticalPoints_boundary : Disjoint (criticalPoints I f) (I.boundary M)
 
-/-- `IsTriadFunction` unfolded: smooth, with range in `[0, 1]`, vanishing exactly on `V₀`, equal
-to `1` exactly on `V₁`, and with no critical point on the boundary. -/
+/-- {name}`IsTriadFunction` unfolded: smooth, with range in $`[0, 1]`, vanishing exactly on
+{lean}`V₀`, equal to $`1` exactly on {lean}`V₁`, and with no critical point on the boundary. -/
 theorem isTriadFunction_iff : IsTriadFunction I V₀ V₁ f ↔
     ContMDiff I 𝓘(ℝ) ∞ f ∧ range f ⊆ Icc 0 1 ∧ f ⁻¹' {0} = V₀ ∧ f ⁻¹' {1} = V₁ ∧
       criticalPoints I f ∩ I.boundary M = ∅ := by
@@ -118,29 +122,29 @@ include hf
 /-- A triad function is nonnegative. -/
 theorem nonneg (x : M) : 0 ≤ f x := (hf.mem_Icc x).1
 
-/-- A triad function is at most `1`. -/
+/-- A triad function is at most $`1`. -/
 theorem le_one (x : M) : f x ≤ 1 := (hf.mem_Icc x).2
 
-/-- The range of a triad function lies in `[0, 1]`. -/
+/-- The range of a triad function lies in $`[0, 1]`. -/
 theorem range_subset_Icc : range f ⊆ Icc 0 1 := range_subset_iff.2 hf.mem_Icc
 
-/-- A triad function vanishes exactly at the points of `V₀`. -/
+/-- A triad function vanishes exactly at the points of {lean}`V₀`. -/
 theorem apply_eq_zero_iff : f x = 0 ↔ x ∈ V₀ := by
   rw [← hf.preimage_zero, mem_preimage, mem_singleton_iff]
 
-/-- A triad function equals `1` exactly at the points of `V₁`. -/
+/-- A triad function equals $`1` exactly at the points of {lean}`V₁`. -/
 theorem apply_eq_one_iff : f x = 1 ↔ x ∈ V₁ := by
   rw [← hf.preimage_one, mem_preimage, mem_singleton_iff]
 
-/-- A triad function attains its minimum `0` at every point of `V₀`. -/
+/-- A triad function attains its minimum $`0` at every point of {lean}`V₀`. -/
 theorem isMinOn (hx : x ∈ V₀) : IsMinOn f univ x := fun y _ ↦ by
   simpa [(hf.apply_eq_zero_iff).2 hx] using hf.nonneg y
 
-/-- A triad function attains its maximum `1` at every point of `V₁`. -/
+/-- A triad function attains its maximum $`1` at every point of {lean}`V₁`. -/
 theorem isMaxOn (hx : x ∈ V₁) : IsMaxOn f univ x := fun y _ ↦ by
   simpa [(hf.apply_eq_one_iff).2 hx] using hf.le_one y
 
-/-- The two ends `V₀` and `V₁` of a triad admitting a triad function are disjoint. -/
+/-- The two ends {lean}`V₀` and {lean}`V₁` of a triad admitting a triad function are disjoint. -/
 theorem disjoint : Disjoint V₀ V₁ := by
   rw [← hf.preimage_zero, ← hf.preimage_one]
   exact (disjoint_singleton.2 zero_ne_one).preimage f
@@ -154,7 +158,7 @@ theorem criticalPoints_subset_interior : criticalPoints I f ⊆ I.interior M :=
   I.compl_boundary (M := M) ▸ hf.disjoint_criticalPoints_boundary.subset_compl_right
 
 /-- If both ends lie in the boundary, every critical value of a triad function is strictly
-between `0` and `1`. -/
+between $`0` and $`1`. -/
 theorem mapsTo_criticalPoints_Ioo (hV : V₀ ∪ V₁ ⊆ I.boundary M) :
     MapsTo f (criticalPoints I f) (Ioo 0 1) := by
   intro x hx
@@ -180,9 +184,9 @@ theorem isCompact_criticalPoints [CompactSpace M] : IsCompact (criticalPoints I 
 
 end IsTriadFunction
 
-/-- Suppose `M` is compact with boundary `V₀ ∪ V₁` and `f` is smooth, equal to `0` on `V₀`
-and `1` on `V₁`. Then `f` is a triad function if and only if all its critical values lie in
-`(0, 1)`. Either end may be empty. -/
+/-- Suppose {lean}`M` is compact with boundary $`V_0 \cup V_1` and {lean}`f` is smooth, equal to
+$`0` on {lean}`V₀` and $`1` on {lean}`V₁`. Then {lean}`f` is a triad function if and only if all its
+critical values lie in $`(0, 1)`. Either end may be empty. -/
 theorem isTriadFunction_iff_mapsTo_criticalPoints_Ioo [CompactSpace M]
     (hV : I.boundary M = V₀ ∪ V₁) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (h₀ : ∀ x ∈ V₀, f x = 0) (h₁ : ∀ x ∈ V₁, f x = 1) :
@@ -222,8 +226,8 @@ theorem isTriadFunction_iff_mapsTo_criticalPoints_Ioo [CompactSpace M]
     exact ⟨fun e ↦ (hend (.inr e)).resolve_left fun hx ↦ one_ne_zero (e.symm.trans (h₀ x hx)),
       h₁ x⟩
 
-/-- **A convex combination of two triad functions is a triad function**, when the boundary is
-contained in `V₀ ∪ V₁`. -/
+/-- *A convex combination of two triad functions is a triad function*, when the boundary is
+contained in $`V_0 \cup V_1`. -/
 theorem IsTriadFunction.smul_add_smul (hf : IsTriadFunction I V₀ V₁ f)
     (hg : IsTriadFunction I V₀ V₁ g) (hV : I.boundary M ⊆ V₀ ∪ V₁) {a b : ℝ} (ha : 0 ≤ a)
     (hb : 0 ≤ b) (hab : a + b = 1) : IsTriadFunction I V₀ V₁ (a • f + b • g) := by
@@ -261,14 +265,15 @@ theorem IsTriadFunction.smul_add_smul (hf : IsTriadFunction I V₀ V₁ f)
         (by rw [criticalPoints_neg]; exact hg.notMem_criticalPoints hx) ha hb hab'
       rwa [smul_neg, smul_neg, ← neg_add, criticalPoints_neg] at this
 
-/-- **Triad functions form a convex set**, when the boundary is contained in `V₀ ∪ V₁`. -/
+/-- *Triad functions form a convex set*, when the boundary is contained in $`V_0 \cup V_1`. -/
 theorem convex_setOf_isTriadFunction (hV : I.boundary M ⊆ V₀ ∪ V₁) :
     Convex ℝ {f : M → ℝ | IsTriadFunction I V₀ V₁ f} :=
   fun _ hf _ hg _ _ ha hb hab ↦ IsTriadFunction.smul_add_smul hf hg hV ha hb hab
 
-/-- **Two triad functions are joined by a smooth path of triad functions**, when the boundary is
-contained in `V₀ ∪ V₁`: there is a jointly smooth `F : ℝ × M → ℝ`, a triad function at every
-time, equal to `f` at times `t ≤ 0` and to `g` at times `t ≥ 1`. -/
+/-- *Two triad functions are joined by a smooth path of triad functions*, when the boundary is
+contained in $`V_0 \cup V_1`: there is a jointly smooth $`F : \mathbb{R} \times M \to \mathbb{R}`, a
+triad function at every time, equal to {lean}`f` at times $`t \le 0` and to {lean}`g` at times
+$`t \ge 1`. -/
 theorem IsTriadFunction.exists_path (hf : IsTriadFunction I V₀ V₁ f)
     (hg : IsTriadFunction I V₀ V₁ g) (hV : I.boundary M ⊆ V₀ ∪ V₁) :
     ∃ F : C^∞⟮𝓘(ℝ).prod I, ℝ × M; 𝓘(ℝ), ℝ⟯, (∀ t, IsTriadFunction I V₀ V₁ fun x ↦ F (t, x)) ∧
@@ -289,7 +294,7 @@ theorem IsTriadFunction.exists_path (hf : IsTriadFunction I V₀ V₁ f)
 
 /-! ### Excellent functions -/
 
-/-- A function is **excellent** when it is Morse on the interior and takes pairwise distinct
+/-- A function is *excellent* when it is Morse on the interior and takes pairwise distinct
 values at its critical points. -/
 structure IsExcellent (I : ModelWithCorners ℝ E H) (f : M → ℝ) : Prop where
   /-- An excellent function is Morse on the interior. -/
@@ -297,7 +302,7 @@ structure IsExcellent (I : ModelWithCorners ℝ E H) (f : M → ℝ) : Prop wher
   /-- An excellent function takes pairwise distinct values at its critical points. -/
   injOn_criticalPoints : InjOn f (criticalPoints I f)
 
-/-- `IsExcellent` unfolded: Morse on the interior, and injective on the critical set. -/
+/-- {name}`IsExcellent` unfolded: Morse on the interior, and injective on the critical set. -/
 theorem isExcellent_iff :
     IsExcellent I f ↔ IsMorseOn I f (I.interior M) ∧ InjOn f (criticalPoints I f) :=
   ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩⟩
@@ -316,8 +321,8 @@ theorem isExcellent_of_criticalPoints_eq_empty (hf : ContMDiff I 𝓘(ℝ) ∞ f
     simp [hcrit] at hc
   injOn_criticalPoints := by simp [hcrit]
 
-/-- **An excellent function has finitely many critical points** on a compact manifold, when it is
-`C¹` and has no critical point on the boundary; in particular an excellent triad function does. -/
+/-- *An excellent function has finitely many critical points* on a compact manifold, when it is
+$`C^1` and has no critical point on the boundary; in particular an excellent triad function does. -/
 theorem IsExcellent.finite_criticalPoints [IsManifold I 1 M] [CompactSpace M]
     (he : IsExcellent I f) (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hb : Disjoint (criticalPoints I f) (I.boundary M)) : (criticalPoints I f).Finite := by
@@ -334,7 +339,8 @@ section Interval
 
 variable {a b : ℝ} [Fact (a < b)]
 
-/-- The affine function `x ↦ (x - a) / (b - a)` on an interval `[a, b]` has no critical point. -/
+/-- The affine function $`x \mapsto (x - a) / (b - a)` on an interval $`[a, b]` has no critical
+point. -/
 private theorem criticalPoints_div_Icc :
     criticalPoints (𝓡∂ 1) (fun z : Icc a b ↦ ((z : ℝ) - a) / (b - a)) = ∅ := by
   have hab : b - a ≠ 0 := (sub_pos.2 Fact.out).ne'
@@ -350,8 +356,8 @@ private theorem criticalPoints_div_Icc :
     mem_criticalPoints_scalar_comp_iff hval (hφ' _), criticalPoints_subtypeVal_Icc] at hz
   exact hz
 
-/-- On the triad `([a, b]; {a}, {b})`, the affine function `x ↦ (x - a) / (b - a)` is a triad
-function. -/
+/-- On the triad $`([a, b]; \{a\}, \{b\})`, the affine function $`x \mapsto (x - a) / (b - a)` is a
+triad function. -/
 theorem isTriadFunction_Icc :
     IsTriadFunction (𝓡∂ 1) {z : Icc a b | (z : ℝ) = a} {z | (z : ℝ) = b}
       fun z ↦ ((z : ℝ) - a) / (b - a) := by
@@ -365,8 +371,8 @@ theorem isTriadFunction_Icc :
   · ext z
     simp [div_eq_one_iff_eq hab.ne']
 
-/-- On the triad `([a, b]; {a}, {b})`, the affine function `x ↦ (x - a) / (b - a)` is excellent:
-it has no critical point. -/
+/-- On the triad $`([a, b]; \{a\}, \{b\})`, the affine function $`x \mapsto (x - a) / (b - a)` is
+excellent: it has no critical point. -/
 theorem isExcellent_Icc : IsExcellent (𝓡∂ 1) fun z : Icc a b ↦ ((z : ℝ) - a) / (b - a) :=
   isExcellent_of_criticalPoints_eq_empty isTriadFunction_Icc.contMDiff criticalPoints_div_Icc
 

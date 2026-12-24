@@ -8,61 +8,67 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.RealProjectivePlane
 public import TauCeti.Geometry.Manifold.Morse.Boundary.UniqueExtremum
 import TauCeti.Dynamics.Flow.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stable and unstable manifolds of the moment function on `ℝℙ²`
+# The stable and unstable manifolds of the moment function on $`\mathbb{R}\mathbb{P}^2`
 
-On the real projective plane `ℝℙ² = ℙ ℝ (Fin 3 → ℝ)`, the moment function
-`f [v] = (∑ i, w i * v i ^ 2) / ∑ i, v i ^ 2` with three distinct weights has a minimum `[eᵢ]`, a
-saddle and a maximum `[eₖ]` at the coordinate points
-(`TauCeti.criticalPoints_projectiveMomentFunction`).
-Let `X` be a pseudo-gradient adapted to `f` which commutes with the sign changes of the homogeneous
-coordinates, such as the one of
-`TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`. This file computes
-the stable manifold of the minimum and the unstable manifold of the maximum of `X`: they are the
-affine opens of the standard charts at these points,
+On the real projective plane
+$`\mathbb{R}\mathbb{P}^2 = \mathbb{P}(\mathbb{R}, \operatorname{Fin}(3) \to \mathbb{R})`, the moment
+function $`f([v]) = \left(\sum_i w_i v_i^2\right) / \sum_i v_i^2` with three distinct weights has a
+minimum $`[e_i]`, a saddle and a maximum $`[e_k]` at the coordinate points
+({name}`TauCeti.criticalPoints_projectiveMomentFunction`). Let $`X` be a pseudo-gradient adapted to
+$`f` which commutes with the sign changes of the homogeneous coordinates, such as the one of
+{name}`TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`. This file
+computes the stable manifold of the minimum and the unstable manifold of the maximum of $`X`: they
+are the affine opens of the standard charts at these points,
 
-`W^s([eᵢ]) = {[v] | v i ≠ 0}`, `W^u([eₖ]) = {[v] | v k ≠ 0}`
+$`W^s([e_i]) = \{[v] \mid v_i \ne 0\}`, $`W^u([e_k]) = \{[v] \mid v_k \ne 0\}`
 
-(`TauCeti.IsAdaptedPseudoGradient.stableSet_mk_single_projectiveMomentFunction_real`,
-`TauCeti.IsAdaptedPseudoGradient.unstableSet_mk_single_projectiveMomentFunction_real`). Since the
-stable manifolds of the critical points partition `ℝℙ²`, the stable manifolds of the saddle and of
-the maximum together make up the projective line `v i = 0` through them, and dually the unstable
-manifolds of the saddle and of the minimum make up the line `v k = 0`. These lines are what make the
-Y-shaped flow lines of three such pseudo-gradients, which count the Morse cup product, computable.
+({forward}`TauCeti.IsAdaptedPseudoGradient.stableSet_mk_single_projectiveMomentFunction_real`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_mk_single_projectiveMomentFunction_real`).
+Since the stable manifolds of the critical points partition $`\mathbb{R}\mathbb{P}^2`, the stable
+manifolds of the saddle and of the maximum together make up the projective line $`v_i = 0` through
+them, and dually the unstable manifolds of the saddle and of the minimum make up the line
+$`v_k = 0`. These lines are what make the Y-shaped flow lines of three such pseudo-gradients, which
+count the Morse cup product, computable.
 
-**Invariant lines.** The reflection negating the `i`-th homogeneous coordinate fixes exactly the
-line `v i = 0` and the point `[eᵢ]` (`TauCeti.mulSingle_neg_one_smul_eq_of_notMem_affineOpen`,
-`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`). A flow commuting with it and resting at `[eᵢ]`
-therefore preserves the line, which is closed, so the trajectories through its points converge to
-critical points on it
-(`TauCeti.IsAdaptedPseudoGradient.notMem_affineOpen_of_notMem_affineOpen_of_mem_stableSet`). This
-applies to `X` and to `-X`, and gives the inclusions of the line, away from the maximum, in the
-stable manifold of the saddle, and away from the saddle, in the unstable manifold of the maximum.
+*Invariant lines.* The reflection negating the $`i`-th homogeneous coordinate fixes exactly the line
+$`v_i = 0` and the point $`[e_i]` ({name}`TauCeti.mulSingle_neg_one_smul_eq_of_notMem_affineOpen`,
+{name}`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`). A flow commuting with it and resting at
+$`[e_i]` therefore preserves the line, which is closed, so the trajectories through its points
+converge to critical points on it
+({name}`TauCeti.IsAdaptedPseudoGradient.notMem_affineOpen_of_notMem_affineOpen_of_mem_stableSet`).
+This applies to $`X` and to $`-X`, and gives the inclusions of the line, away from the maximum, in
+the stable manifold of the saddle, and away from the saddle, in the unstable manifold of the
+maximum.
 
-**Counting.** Conversely, every point `y ≠ [eⱼ]` of the stable manifold of the saddle `[eⱼ]` lies on
-a trajectory from the maximum, and the level of `f` through `y` meets the trajectories from the
-maximum to the saddle in exactly two points
-(`TauCeti.IsAdaptedPseudoGradient.ncard_unstableSet_inter_stableSet_inter_level_eq_two`). The line
-`v i = 0` already supplies two such points, `[v]` with `v i = 0`, `v j = 1` and `v k = ±t`, so `y`
-is one of them. So no point of the affine open at `i` flows to the saddle or to the maximum.
+*Counting.* Conversely, every point $`y \ne [e_j]` of the stable manifold of the saddle $`[e_j]`
+lies on a trajectory from the maximum, and the level of $`f` through $`y` meets the trajectories
+from the maximum to the saddle in exactly two points
+({name}`TauCeti.IsAdaptedPseudoGradient.ncard_unstableSet_inter_stableSet_inter_level_eq_two`). The
+line $`v_i = 0` already supplies two such points, $`[v]` with $`v_i = 0`, $`v_j = 1` and
+$`v k = \pm t`, so $`y` is one of them. So no point of the affine open at $`i` flows to the saddle
+or to the maximum.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `stableSet_mk_single_projectiveMomentFunction_real`: the stable manifold of the minimum `[eᵢ]` is
-  the affine open at `i`.
-* `unstableSet_mk_single_projectiveMomentFunction_real`: the unstable manifold of the maximum `[eₖ]`
-  is the affine open at `k`.
-* `notMem_affineOpen_of_mem_stableSet_projectiveMomentFunction_real`,
-  `notMem_affineOpen_of_mem_unstableSet_projectiveMomentFunction_real`: the stable manifolds of the
-  other critical points lie in the line `v i = 0`, and the unstable manifolds of the other critical
-  points in the line `v k = 0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.stableSet_mk_single_projectiveMomentFunction_real)}`stableSet_mk_single_projectiveMomentFunction_real`:
+  the stable manifold of the minimum $`[e_i]` is the affine open at $`i`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableSet_mk_single_projectiveMomentFunction_real)}`unstableSet_mk_single_projectiveMomentFunction_real`:
+  the unstable manifold of the maximum $`[e_k]` is the affine open at $`k`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.notMem_affineOpen_of_mem_stableSet_projectiveMomentFunction_real)}`notMem_affineOpen_of_mem_stableSet_projectiveMomentFunction_real`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.notMem_affineOpen_of_mem_unstableSet_projectiveMomentFunction_real)}`notMem_affineOpen_of_mem_unstableSet_projectiveMomentFunction_real`:
+  the stable manifolds of the other critical points lie in the line $`v_i = 0`, and the unstable
+  manifolds of the other critical points in the line $`v_k = 0`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex of the real projective plane).
 -/
 
@@ -82,8 +88,8 @@ variable {w : Fin 3 → ℝ} {X : (x : ℙ ℝ (Fin 3 → ℝ)) → TangentSpace
   (hXε : ∀ (ε : Fin 3 → ℤˣ) x,
     mfderiv 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, Fin 2 → ℝ) (ε • ·) x (X x) = X (ε • x))
 
-/-- The point `[v]` of the line `v i = 0` with `v j = 1` and `v k = s`, for distinct `i`, `j`,
-`k`. -/
+/-- The point $`[v]` of the line $`v_i = 0` with $`v_j = 1` and $`v_k = s`, for distinct $`i`,
+{lean}`j`, {lean}`k`. -/
 private noncomputable def linePoint (j k : Fin 3) (hjk : j ≠ k) (s : ℝ) : ℙ ℝ (Fin 3 → ℝ) :=
   Projectivization.mk ℝ (Pi.single j 1 + Pi.single k s) fun h ↦ by
     simpa [Pi.single_eq_of_ne hjk] using congrFun h j
@@ -104,7 +110,7 @@ private theorem linePoint_injective {j k : Fin 3} (hjk : j ≠ k) {s s' : ℝ}
   simp only [zero_add, hj, one_mul] at hk
   exact hk.symm
 
-/-- The value of the moment function at `linePoint j k s`. -/
+/-- The value of the moment function at {lean}`linePoint j k hjk s`. -/
 private theorem projectiveMomentFunction_linePoint {j k : Fin 3} (hjk : j ≠ k) (s : ℝ) :
     projectiveMomentFunction ℝ w (linePoint j k hjk s) = (w j + w k * s ^ 2) / (1 + s ^ 2) := by
   -- Only the coordinates `j` and `k` of the point are nonzero.
@@ -116,8 +122,9 @@ private theorem projectiveMomentFunction_linePoint {j k : Fin 3} (hjk : j ≠ k)
     Fintype.sum_eq_add j k hjk fun x hx ↦ by simp [h x hx]]
   simp [Pi.single_eq_of_ne hjk, Pi.single_eq_of_ne hjk.symm]
 
-/-- The value of the moment function at the points `linePoint j k (±s)` of the line through `[eⱼ]`
-and `[eₖ]` with `s ^ 2 = (c - w j) / (w k - c)` is `c`, for `w j < c < w k`. -/
+/-- The value of the moment function at the points {name}`linePoint` at $`j`, $`k` and $`\pm s` of
+the line through $`[e_j]` and $`[e_k]` with $`s^2 = (c - w j) / (w k - c)` is {lean}`c`, for
+{lean}`w j < c ∧ c < w k`. -/
 private theorem projectiveMomentFunction_linePoint_eq {j k : Fin 3} (hjk : j ≠ k) {c σ : ℝ}
     (hc : c ∈ Ioo (w j) (w k)) (hσ : σ ^ 2 = (c - w j) / (w k - c)) :
     projectiveMomentFunction ℝ w (linePoint j k hjk σ) = c := by
@@ -130,9 +137,9 @@ private theorem projectiveMomentFunction_linePoint_eq {j k : Fin 3} (hjk : j ≠
   ring
 
 include hXε in
-/-- A point of the line `v i = 0` through `[eₗ]` and `[eₘ]`, at a level strictly between `w l` and
-`w m`, lies on a trajectory from `[eₘ]` to `[eₗ]`: the line is invariant in both directions of
-time, and the flow decreases the moment function. -/
+/-- A point of the line $`v_i = 0` through $`[e_l]` and $`[e_m]`, at a level strictly between
+{lean}`w l` and {lean}`w m`, lies on a trajectory from $`[e_m]` to $`[e_l]`: the line is invariant
+in both directions of time, and the flow decreases the moment function. -/
 private theorem linePoint_mem_unstableSet_inter_stableSet (hw : Injective w) {i l m : Fin 3}
     (hli : l ≠ i) (hmi : m ≠ i) (hlm : l ≠ m) {σ : ℝ}
     (hl : w l < projectiveMomentFunction ℝ w (linePoint l m hlm σ))
@@ -172,9 +179,9 @@ private theorem linePoint_mem_unstableSet_inter_stableSet (hw : Injective w) {i 
       rw [projectiveMomentFunction_mk_single] at hle'
       linarith
 
-/-- A point `y ≠ [eₗ]` flowing to a coordinate point `[eₗ]` other than the minimum `[eᵢ]` comes
-from a coordinate point `[eₘ]`, with `i`, `l` and `m` distinct. Then `[eₗ]` is the saddle and
-`[eₘ]` the maximum, from which every trajectory into `[eₗ]` comes. -/
+/-- A point $`y \ne [e_l]` flowing to a coordinate point $`[e_l]` other than the minimum $`[e_i]`
+comes from a coordinate point $`[e_m]`, with {lean}`i`, {lean}`l` and $`m` distinct. Then $`[e_l]`
+is the saddle and $`[e_m]` the maximum, from which every trajectory into $`[e_l]` comes. -/
 private theorem exists_mem_unstableSet_of_mem_stableSet_mk_single (hw : Injective w) {i l : Fin 3}
     (hi : ∀ l, l ≠ i → w i < w l) (hli : l ≠ i) {y : ℙ ℝ (Fin 3 → ℝ)}
     (hy : y ∈ hX.flow.stableSet (Projectivization.mk ℝ (Pi.single l 1 : Fin 3 → ℝ) (by simp)))
@@ -226,10 +233,10 @@ private theorem exists_mem_unstableSet_of_mem_stableSet_mk_single (hw : Injectiv
   rwa [← hsub 2 ⟨hp', by omega⟩ ⟨mfderiv_projectiveMomentFunction_mk_single_eq_zero m, by omega⟩]
 
 include hXε in
-/-- **The stable manifolds of the saddle and of the maximum lie on a line.** Let `[eᵢ]` be the
-minimum of the moment function on `ℝℙ²`, for distinct weights, and `X` an adapted pseudo-gradient
-commuting with the sign changes. Then every point flowing to another critical point `c` lies on the
-line `v i = 0`. -/
+/-- *The stable manifolds of the saddle and of the maximum lie on a line.* Let $`[e_i]` be the
+minimum of the moment function on $`\mathbb{R}\mathbb{P}^2`, for distinct weights, and {lean}`X` an
+adapted pseudo-gradient commuting with the sign changes. Then every point flowing to another
+critical point {lean}`c` lies on the line $`v_i = 0`. -/
 theorem notMem_affineOpen_of_mem_stableSet_projectiveMomentFunction_real (hw : Injective w)
     {i : Fin 3} (hi : ∀ l, l ≠ i → w i < w l) {c y : ℙ ℝ (Fin 3 → ℝ)}
     (hc : c ≠ Projectivization.mk ℝ (Pi.single i 1 : Fin 3 → ℝ) (by simp))
@@ -288,10 +295,10 @@ theorem notMem_affineOpen_of_mem_stableSet_projectiveMomentFunction_real (hw : I
   omega
 
 include hXε in
-/-- **The stable manifold of the minimum of `ℝℙ²` is an affine open.** For distinct weights and an
-adapted pseudo-gradient of the moment function on the real projective plane commuting with the sign
-changes of the homogeneous coordinates, the stable manifold of the minimum `[eᵢ]` is the affine open
-`{[v] | v i ≠ 0}`. -/
+/-- *The stable manifold of the minimum of $`\mathbb{R}\mathbb{P}^2` is an affine open.* For
+distinct weights and an adapted pseudo-gradient of the moment function on the real projective plane
+commuting with the sign changes of the homogeneous coordinates, the stable manifold of the minimum
+$`[e_i]` is the affine open $`\{[v] \mid v_i \ne 0\}`. -/
 theorem stableSet_mk_single_projectiveMomentFunction_real (hw : Injective w) {i : Fin 3}
     (hi : ∀ l, l ≠ i → w i < w l) :
     hX.flow.stableSet (Projectivization.mk ℝ (Pi.single i 1 : Fin 3 → ℝ) (by simp)) =
@@ -312,10 +319,10 @@ theorem stableSet_mk_single_projectiveMomentFunction_real (hw : Injective w) {i 
     exact hX.notMem_affineOpen_of_mem_stableSet_projectiveMomentFunction_real hXε hw hi hci hyc hyi
 
 include hXε in
-/-- **The unstable manifold of the maximum of `ℝℙ²` is an affine open.** For distinct weights and
-an adapted pseudo-gradient of the moment function on the real projective plane commuting with the
-sign changes of the homogeneous coordinates, the unstable manifold of the maximum `[eₖ]` is the
-affine open `{[v] | v k ≠ 0}`. -/
+/-- *The unstable manifold of the maximum of $`\mathbb{R}\mathbb{P}^2` is an affine open.* For
+distinct weights and an adapted pseudo-gradient of the moment function on the real projective plane
+commuting with the sign changes of the homogeneous coordinates, the unstable manifold of the maximum
+$`[e_k]` is the affine open $`\{[v] \mid v_k \ne 0\}`. -/
 theorem unstableSet_mk_single_projectiveMomentFunction_real (hw : Injective w) {k : Fin 3}
     (hk : ∀ l, l ≠ k → w l < w k) :
     hX.flow.unstableSet (Projectivization.mk ℝ (Pi.single k 1 : Fin 3 → ℝ) (by simp)) =
@@ -338,10 +345,10 @@ theorem unstableSet_mk_single_projectiveMomentFunction_real (hw : Injective w) {
     (fun a b hab ↦ hw (by simpa using hab)) fun l hl ↦ neg_lt_neg (hk l hl)
 
 include hXε in
-/-- **The unstable manifolds of the saddle and of the minimum lie on a line.** Let `[eₖ]` be the
-maximum of the moment function on `ℝℙ²`, for distinct weights, and `X` an adapted pseudo-gradient
-commuting with the sign changes. Then every point coming from another critical point `c` lies on
-the line `v k = 0`. -/
+/-- *The unstable manifolds of the saddle and of the minimum lie on a line.* Let $`[e_k]` be the
+maximum of the moment function on $`\mathbb{R}\mathbb{P}^2`, for distinct weights, and {lean}`X` an
+adapted pseudo-gradient commuting with the sign changes. Then every point coming from another
+critical point {lean}`c` lies on the line $`v_k = 0`. -/
 theorem notMem_affineOpen_of_mem_unstableSet_projectiveMomentFunction_real (hw : Injective w)
     {k : Fin 3} (hk : ∀ l, l ≠ k → w l < w k) {c y : ℙ ℝ (Fin 3 → ℝ)}
     (hc : c ≠ Projectivization.mk ℝ (Pi.single k 1 : Fin 3 → ℝ) (by simp))

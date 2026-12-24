@@ -19,30 +19,35 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Topology.Covering.Clopen
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local isometries from complete manifolds are coverings
 
-Let `f : M → N` be a local Riemannian isometry, where every geodesic of `M` is defined for all
-time. Then `f` is a covering map; if moreover `M` is nonempty and `N` is connected, `f` is
-surjective. Completeness of `M` cannot be dropped: the restriction of the universal covering
-`ℝ → S¹` to `ℝ ∖ {0}` is a surjective local isometry which is not a covering map.
+Let $`f : M \to N` be a local Riemannian isometry, where every geodesic of $`M` is defined for all
+time. Then $`f` is a covering map; if moreover $`M` is nonempty and $`N` is connected, $`f` is
+surjective. Completeness of $`M` cannot be dropped: the restriction of the universal covering
+$`\mathbb{R} \to S^1` to $`\mathbb{R} \setminus \{0\}` is a surjective local isometry which is not a
+covering map.
 
-The proof uses the exponential map. Since `M` is geodesically complete, `f` intertwines the
-exponential maps, `f ∘ exp_e = exp_{f e} ∘ df_e`. Every point `y` of `N` has a uniformly normal
-neighbourhood `W`: there is `r > 0` such that for every `q ∈ W` the tangent ball of radius `r`
-at `q` is a normal domain whose exponential image contains `W`, with logarithm `log_q`. For every
-point `e` with `f e ∈ W`, the map `z ↦ exp_e (df_e⁻¹ (log_{f e} z))` is then a continuous section
-of `f` over `W` through `e`. Since `f` is a local diffeomorphism, local sections through every
-point make it a covering map (`IsCoveringMap.of_isLocallyInjective_of_forall_exists_section`).
-No distance structure and no completeness are needed on `N`.
+The proof uses the exponential map. Since $`M` is geodesically complete, $`f` intertwines the
+exponential maps, $`f \circ \exp_e = \exp_{f e} \circ df_e`. Every point $`y` of $`N` has a
+uniformly normal neighbourhood $`W`: there is $`r > 0` such that for every $`q \in W` the tangent
+ball of radius $`r` at $`q` is a normal domain whose exponential image contains $`W`, with logarithm
+$`\log_q`. For every point $`e` with $`f e \in W`, the map
+$`z \mapsto \exp_e(df_e^{-1}(\log_{f e}(z)))` is then a continuous section of $`f` over $`W` through
+$`e`. Since $`f` is a local diffeomorphism, local sections through every point make it a covering
+map ({name}`IsCoveringMap.of_isLocallyInjective_of_forall_exists_section`). No distance structure
+and no completeness are needed on $`N`.
 
-The same conclusion holds for a local diffeomorphism `f` from a complete Riemannian manifold
-which does not decrease the length of tangent vectors, `|v| ≤ |df_x v|`. The pullback `f^* g_N`
-of the metric of `N` dominates the metric of `M`, so it is geodesically complete
-(`TauCeti.WithMetric.isGeodesicallyCompleteAt_of_sq_norm_le_mul`), and `f` is a local isometry for
-it. This is the form of the criterion used in the Cartan–Hadamard theorem, for the exponential
-map of a manifold of nonpositive curvature.
+The same conclusion holds for a local diffeomorphism $`f` from a complete Riemannian manifold which
+does not decrease the length of tangent vectors, $`|v| \le |df_x v|`. The pullback $`f^* g_N` of the
+metric of $`N` dominates the metric of $`M`, so it is geodesically complete
+({name}`TauCeti.WithMetric.isGeodesicallyCompleteAt_of_sq_norm_le_mul`), and $`f` is a local
+isometry for it. This is the form of the criterion used in the Cartan–Hadamard theorem, for the
+exponential map of a manifold of nonpositive curvature.
 
 Completeness also upgrades the based lift of a local isometry through a local isometric covering
 to a Riemannian isometry when the two source manifolds are simply connected. The lift is a local
@@ -50,25 +55,25 @@ isometry and hence a covering of its simply connected target.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.isCoveringMap`: a local Riemannian isometry from a
+* {forward}`TauCeti.IsLocalRiemannianIsometry.isCoveringMap`: a local Riemannian isometry from a
   geodesically complete manifold is a covering map.
-* `TauCeti.IsLocalRiemannianIsometry.surjective`: it is surjective when the source is nonempty
-  and the target connected.
-* `TauCeti.IsLocalRiemannianIsometry.isCoveringMap_of_completeSpace` and
-  `TauCeti.IsLocalRiemannianIsometry.surjective_of_completeSpace`: the same for a source which is
-  complete for its Riemannian distance.
-* `TauCeti.IsLocalRiemannianIsometry.exists_riemannianIsometry_comp_eq`: based comparison of a
-  local isometry and a local isometric covering with simply connected sources.
-* `TauCeti.Manifold.isCoveringMap_of_norm_le_norm_mfderiv`: a local diffeomorphism from a
+* {forward}`TauCeti.IsLocalRiemannianIsometry.surjective`: it is surjective when the source is
+  nonempty and the target connected.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.isCoveringMap_of_completeSpace` and
+  {forward}`TauCeti.IsLocalRiemannianIsometry.surjective_of_completeSpace`: the same for a source
+  which is complete for its Riemannian distance.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.exists_riemannianIsometry_comp_eq`: based comparison
+  of a local isometry and a local isometric covering with simply connected sources.
+* {forward}`TauCeti.Manifold.isCoveringMap_of_norm_le_norm_mfderiv`: a local diffeomorphism from a
   complete Riemannian manifold which does not decrease lengths is a covering map.
-* `TauCeti.Manifold.surjective_of_norm_le_norm_mfderiv`: it is surjective when the source is
-  nonempty and the target is connected.
+* {forward}`TauCeti.Manifold.surjective_of_norm_le_norm_mfderiv`: it is surjective when the source
+  is nonempty and the target is connected.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §3, Lemma 3.3 and
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §3, Lemma 3.3 and
   Proposition 3.4.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 6.23 (local isometries from complete manifolds are coverings) and Problem 6-20.
 -/
 
@@ -98,9 +103,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {f : M → N}
 
-/-- **A local isometry from a geodesically complete manifold is a covering map.** If every
-geodesic of `M` is defined for all time, a local Riemannian isometry `f : M → N` is a covering
-map. -/
+/-- *A local isometry from a geodesically complete manifold is a covering map.* If every geodesic of
+{lean}`M` is defined for all time, a local Riemannian isometry $`f : M \to N` is a covering map. -/
 theorem isCoveringMap (hf : IsLocalRiemannianIsometry I J f)
     (hM : ∀ x : M, IsGeodesicallyCompleteAt I M x) : IsCoveringMap f := by
   have : LocallyConnectedSpace H' := J.toHomeomorph.locallyConnectedSpace
@@ -137,7 +141,7 @@ variable {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] {f : M → N}
 
-/-- **A local isometry from a complete Riemannian manifold is a covering map.** -/
+/-- *A local isometry from a complete Riemannian manifold is a covering map.* -/
 theorem isCoveringMap_of_completeSpace (hf : IsLocalRiemannianIsometry I J f) :
     IsCoveringMap f :=
   hf.isCoveringMap isGeodesicallyCompleteAt_of_completeSpace
@@ -149,9 +153,10 @@ theorem surjective_of_completeSpace [Nonempty M] [PreconnectedSpace N]
   hf.isCoveringMap_of_completeSpace.surjective
 
 omit [FiniteDimensional ℝ F] in
-/-- Let `p : M → X` be a local Riemannian isometry from a complete simply connected manifold
-and `q : N → X` a local isometric covering with `N` simply connected. For any points `a` and `b`
-with `p a = q b`, there is a Riemannian isometry from `M` to `N` over `X` taking `a` to `b`. -/
+/-- Let $`p : M \to X` be a local Riemannian isometry from a complete simply connected manifold and
+$`q : N \to X` a local isometric covering with {lean}`N` simply connected. For any points {lean}`a`
+and {lean}`b` with {lean}`p a = q b`, there is a Riemannian isometry from {lean}`M` to {lean}`N`
+over {lean}`X` taking {lean}`a` to {lean}`b`. -/
 theorem exists_riemannianIsometry_comp_eq
     {G H'' X : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [TopologicalSpace H''] {K : ModelWithCorners ℝ G H''}
@@ -200,7 +205,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : N ↦ TangentSpace J x)]
   [IsContMDiffRiemannianBundle J ∞ E' (fun x : N ↦ TangentSpace J x)]
 
-/-- **Covering criterion for length-nondecreasing local diffeomorphisms.** A smooth local
+/-- *Covering criterion for length-nondecreasing local diffeomorphisms.* A smooth local
 diffeomorphism from a complete Riemannian manifold which does not decrease tangent lengths is a
 covering map. -/
 theorem isCoveringMap_of_norm_le_norm_mfderiv {f : M → N}

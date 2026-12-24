@@ -12,17 +12,20 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 
+set_option doc.verso true
+
 /-!
 # Bounds and scaling for the full Riemann curvature norm
 
-The full Riemann curvature norm of a smooth metric satisfies `|Rm(c g)| = c⁻¹ |Rm(g)|` for
-positive constants `c`. Consequently, any compact set admits arbitrarily large constant metric
-rescalings whose full curvature norm is below a prescribed positive threshold. On a compact
-manifold this gives a global curvature normalization.
+The full Riemann curvature norm of a smooth metric satisfies
+$`|\operatorname{Rm}(c g)| = c^{-1} |\operatorname{Rm}(g)|` for positive constants $`c`.
+Consequently, any compact set admits arbitrarily large constant metric rescalings whose full
+curvature norm is below a prescribed positive threshold. On a compact manifold this gives a global
+curvature normalization.
 
 A constant-curvature metric in dimension at least two has full curvature norm bounded below
 by the absolute value of its sectional curvature. The exact squared norm at a point with
-space-form curvature `κ` is `2 d (d - 1) κ²` in dimension `d`.
+space-form curvature $`\kappa` is $`2 d (d - 1) \kappa^2` in dimension $`d`.
 
 The norm and rescaling arguments are adapted from the formalizations in
 [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
@@ -128,7 +131,7 @@ private theorem riemannCurvatureNorm_sq_rescale_const {c : ℝ} (hc : 0 < c) (x 
   simp_rw [hcoeff, mul_pow, ← Finset.mul_sum] at hsum
   rw [hsum, g.riemannCurvatureNorm_sq_eq_sum x b]
 
-/-- Multiplying a metric by `c > 0` divides its full Riemann curvature norm by `c`. -/
+/-- Multiplying a metric by $`c > 0` divides its full Riemann curvature norm by {lean}`c`. -/
 theorem riemannCurvatureNorm_rescale_const {c : ℝ} (hc : 0 < c) (x : M) :
     (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).riemannCurvatureNorm x =
       c⁻¹ * g.riemannCurvatureNorm x := by
@@ -216,8 +219,8 @@ namespace Bundle.ContMDiffRiemannianMetric
 
 variable {g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
 
-/-- In dimension `d`, a metric of constant curvature `κ` has squared full curvature
-norm `2 d (d - 1) κ²`. The dimension subtraction is in the natural numbers. -/
+/-- In dimension $`d`, a metric of constant curvature {lean}`κ` has squared full curvature
+norm $`2 d (d - 1) \kappa^2`. The dimension subtraction is in the natural numbers. -/
 theorem IsConstantCurvatureTensor.riemannCurvatureNorm_sq
     (h : g.IsConstantCurvatureTensor κ) (x : M) :
     g.riemannCurvatureNorm x ^ 2 =

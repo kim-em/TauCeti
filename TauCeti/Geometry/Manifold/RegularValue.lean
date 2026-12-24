@@ -15,87 +15,98 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.ModelWithCorners.LinearEquiv
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular points and regular values of maps between manifolds
 
-A point `x` is a *regular point* of a map `f : M → N` between manifolds when the manifold
-derivative `mfderiv I J f x` is surjective, and `y : N` is a *regular value* of `f` when every
-point of the fibre `f ⁻¹' {y}` is a regular point. A value outside the range of `f` is regular.
-These are the points and values at which a mapping degree is counted. Sard's theorem
-(`TauCeti.dense_isRegularValue`) says that the regular values of a differentiable map from a
-Lindelöf real manifold to a real manifold, both modelled on finite-dimensional spaces of the same
-dimension and of class at least `C¹`, are dense.
+A point $`x` is a _regular point_ of a map $`f : M \to N` between manifolds when the manifold
+derivative $`\operatorname{mfderiv}(I, J, f, x)` is surjective, and $`y : N` is a _regular value_ of
+$`f` when every point of the fibre {forward_lean}`f ⁻¹' {y}` is a regular point. A value outside the
+range of $`f` is regular. These are the points and values at which a mapping degree is counted.
+Sard's theorem
+({name (scope := "TauCeti.Geometry.Manifold.Sard.EqualDimension")}`TauCeti.dense_isRegularValue`)
+says that the regular values of a differentiable map from a Lindelöf real manifold to a real
+manifold, both modelled on finite-dimensional spaces of the same dimension and of class at least
+$`C^1`, are dense.
 
-Read in the extended charts at arbitrary points `x₀` and `y₀` whose sources contain `x` and
-`f x`, the point `x` is regular exactly when the Fréchet derivative of the coordinate expression
-of `f` within `range I` is surjective. This is how flat statements about critical points transfer
-to manifolds, including manifolds with boundary or corners.
+Read in the extended charts at arbitrary points $`x_0` and $`y_0` whose sources contain $`x` and
+$`f(x)`, the point $`x` is regular exactly when the Fréchet derivative of the coordinate expression
+of $`f` within $`\operatorname{range}(I)` is surjective. This is how flat statements about critical
+points transfer to manifolds, including manifolds with boundary or corners.
 
 ## Main definitions
 
-* `TauCeti.IsRegularPoint I J f x`: the manifold derivative of `f` at `x` is surjective.
-* `TauCeti.IsRegularValue I J f y`: every point of the fibre of `f` over `y` is regular.
+* {forward}`TauCeti.IsRegularPoint` $`I`, $`J`, $`f`, $`x`: the manifold derivative of $`f` at $`x`
+  is surjective.
+* {forward}`TauCeti.IsRegularValue` $`I`, $`J`, $`f`, $`y`: every point of the fibre of $`f` over
+  $`y` is regular.
 
 ## Main results
 
-* `TauCeti.isRegularValue_iff_notMem_image`: the regular values are the complement of the image
-  of the set of non-regular points.
-* `TauCeti.IsRegularValue.restrict`: restricting the source to an open subset preserves regular
-  values.
-* `TauCeti.isRegularValue_restrict_of_forall_isRegularPoint`: every value of the restriction of a
-  map to an open set of regular points is a regular value.
-* `TauCeti.IsRegularValue.comp`: precomposing with a map regular on the fibre preserves regular
-  values.
-* `TauCeti.exists_isRegularValue_forall_mem_Ioo`: a continuous real function on a compact
+* {forward}`TauCeti.isRegularValue_iff_notMem_image`: the regular values are the complement of the
+  image of the set of non-regular points.
+* {forward}`TauCeti.IsRegularValue.restrict`: restricting the source to an open subset preserves
+  regular values.
+* {forward}`TauCeti.isRegularValue_restrict_of_forall_isRegularPoint`: every value of the
+  restriction of a map to an open set of regular points is a regular value.
+* {forward}`TauCeti.IsRegularValue.comp`: precomposing with a map regular on the fibre preserves
+  regular values.
+* {forward}`TauCeti.exists_isRegularValue_forall_mem_Ioo`: a continuous real function on a compact
   manifold takes all its values strictly between two regular values.
-* `TauCeti.isRegularPoint_iff_surjective_fderivWithin`: regularity read in arbitrary charts.
-* `TauCeti.isRegularPoint_iff_surjective_fderiv_extChartAt`: the same on a boundaryless source,
-  with the Fréchet derivative of the coordinate expression.
-* `TauCeti.isRegularPoint_iff_surjective_fderiv`: for maps between normed spaces, regularity is
-  surjectivity of the Fréchet derivative.
-* `TauCeti.isRegularPoint_iff_injective_mfderiv`: between models of the same finite dimension,
-  regularity is injectivity of the manifold derivative.
-* `TauCeti.isRegularPoint_iff_isInvertible_mfderiv`: between models of the same finite dimension
-  over a complete field, regularity is invertibility of the manifold derivative.
-* `TauCeti.isRegularPoint_comp_iff`: a composite of differentiable maps is regular exactly when
-  the derivative of the outer map sends the tangent image of the inner map onto the target; in
-  particular the outer map is then regular (`TauCeti.IsRegularPoint.of_comp`).
-* `TauCeti.isRegularPoint_of_comp_eventuallyEq_id`: a point of a differentiable local right
+* {forward}`TauCeti.isRegularPoint_iff_surjective_fderivWithin`: regularity read in arbitrary
+  charts.
+* {forward}`TauCeti.isRegularPoint_iff_surjective_fderiv_extChartAt`: the same on a boundaryless
+  source, with the Fréchet derivative of the coordinate expression.
+* {forward}`TauCeti.isRegularPoint_iff_surjective_fderiv`: for maps between normed spaces,
+  regularity is surjectivity of the Fréchet derivative.
+* {forward}`TauCeti.isRegularPoint_iff_injective_mfderiv`: between models of the same finite
+  dimension, regularity is injectivity of the manifold derivative.
+* {forward}`TauCeti.isRegularPoint_iff_isInvertible_mfderiv`: between models of the same finite
+  dimension over a complete field, regularity is invertibility of the manifold derivative.
+* {forward}`TauCeti.isRegularPoint_comp_iff`: a composite of differentiable maps is regular exactly
+  when the derivative of the outer map sends the tangent image of the inner map onto the target; in
+  particular the outer map is then regular ({forward}`TauCeti.IsRegularPoint.of_comp`).
+* {forward}`TauCeti.isRegularPoint_of_comp_eventuallyEq_id`: a point of a differentiable local right
   inverse of a map is a regular point of the map.
-* `IsLocalDiffeomorphAt.isRegularPoint`, `IsLocalDiffeomorph.isRegularValue`: a local
-  diffeomorphism is regular at every point, so every value of a local diffeomorphism is regular.
-* `TauCeti.isRegularPoint_snd`: the second projection of a product is regular everywhere.
-* `ContinuousLinearEquiv.comp_isRegularPoint_iff`, `ContinuousLinearEquiv.comp_isRegularValue_iff`:
-  postcomposing a map into a normed space with a continuous linear equivalence preserves regular
-  points and regular values.
-* `IsLocalDiffeomorphAt.isRegularPoint_comp_iff`, `IsLocalDiffeomorph.isRegularValue_comp_iff`,
-  `Diffeomorph.isRegularPoint_comp_iff`, `Diffeomorph.isRegularValue_comp_iff`: precomposing
-  with a `C^n` local diffeomorphism (surjective, for regular values) or diffeomorphism (`n ≠ 0`)
-  preserves regular points and regular values.
-* `IsLocalDiffeomorph.isRegularValue_comp`: a regular value stays regular after precomposing with
-  a `C^n` local diffeomorphism (`n ≠ 0`), surjective or not.
-* `TauCeti.isRegularPoint_transContinuousLinearEquiv_left_iff`,
-  `TauCeti.isRegularValue_transContinuousLinearEquiv_left_iff`: continuous linear changes of
-  source model coordinates preserve regular points and regular values.
-* `TauCeti.IsRegularPoint.mdifferentiableAt`: a map into a normed space is differentiable at its
-  regular points.
-* `TauCeti.range_mfderiv_le_ker_mfderiv_of_eventually_eq`: a map into a level set `f ⁻¹' {y}`
-  near a point has tangent images there in the kernel of the derivative of `f`.
-* `TauCeti.IsRegularPoint.finrank_ker_mfderiv_add_finrank` and
-  `TauCeti.IsRegularPoint.range_mfderiv_eq_ker_mfderiv`: at a regular point the kernel of the
-  derivative has codimension the dimension of the target, and it is the tangent image of every
+* {forward}`IsLocalDiffeomorphAt.isRegularPoint`, {forward}`IsLocalDiffeomorph.isRegularValue`: a
+  local diffeomorphism is regular at every point, so every value of a local diffeomorphism is
+  regular.
+* {forward}`TauCeti.isRegularPoint_snd`: the second projection of a product is regular everywhere.
+* {forward}`ContinuousLinearEquiv.comp_isRegularPoint_iff`,
+  {forward}`ContinuousLinearEquiv.comp_isRegularValue_iff`: postcomposing a map into a normed space
+  with a continuous linear equivalence preserves regular points and regular values.
+* {forward}`IsLocalDiffeomorphAt.isRegularPoint_comp_iff`,
+  {forward}`IsLocalDiffeomorph.isRegularValue_comp_iff`,
+  {forward}`Diffeomorph.isRegularPoint_comp_iff`, {forward}`Diffeomorph.isRegularValue_comp_iff`:
+  precomposing with a $`C^n` local diffeomorphism (surjective, for regular values) or diffeomorphism
+  ($`n \ne 0`) preserves regular points and regular values.
+* {forward}`IsLocalDiffeomorph.isRegularValue_comp`: a regular value stays regular after
+  precomposing with a $`C^n` local diffeomorphism ($`n \ne 0`), surjective or not.
+* {forward}`TauCeti.isRegularPoint_transContinuousLinearEquiv_left_iff`,
+  {forward}`TauCeti.isRegularValue_transContinuousLinearEquiv_left_iff`: continuous linear changes
+  of source model coordinates preserve regular points and regular values.
+* {forward}`TauCeti.IsRegularPoint.mdifferentiableAt`: a map into a normed space is differentiable
+  at its regular points.
+* {forward}`TauCeti.range_mfderiv_le_ker_mfderiv_of_eventually_eq`: a map into a level set
+  {forward_lean}`f ⁻¹' {y}` near a point has tangent images there in the kernel of the derivative of
+  $`f`.
+* {forward}`TauCeti.IsRegularPoint.finrank_ker_mfderiv_add_finrank` and
+  {forward}`TauCeti.IsRegularPoint.range_mfderiv_eq_ker_mfderiv`: at a regular point the kernel of
+  the derivative has codimension the dimension of the target, and it is the tangent image of every
   immersion into the level from a manifold of that dimension.
-* `TauCeti.IsRegularPoint.surjective_fderiv_comp_extChartAt_symm`,
-  `TauCeti.IsRegularPoint.finrank_ker_fderiv_comp_extChartAt_symm_add_finrank` and
-  `TauCeti.IsRegularPoint.finrank_ker_fderiv_comp_extChartAt_symm`: on a boundaryless manifold, at
-  a regular point of a map into a normed space the derivative in the preferred extended chart is
-  surjective, with kernel of codimension the dimension of the target, so of codimension one for
-  scalar functions.
+* {forward}`TauCeti.IsRegularPoint.surjective_fderiv_comp_extChartAt_symm`,
+  {forward}`TauCeti.IsRegularPoint.finrank_ker_fderiv_comp_extChartAt_symm_add_finrank` and
+  {forward}`TauCeti.IsRegularPoint.finrank_ker_fderiv_comp_extChartAt_symm`: on a boundaryless
+  manifold, at a regular point of a map into a normed space the derivative in the preferred extended
+  chart is surjective, with kernel of codimension the dimension of the target, so of codimension one
+  for scalar functions.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 4 (regular points and values) and Theorem 6.10 (Sard).
 -/
 
@@ -116,15 +127,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {f : M → N} {x : M} {y : N}
 
 variable (I J) in
-/-- A point `x` is a regular point of `f` when the manifold derivative of `f` at `x` is
-surjective. Where `f` is not differentiable its manifold derivative is `0`, so such a point is
-regular only when the model of the target is the zero space. -/
+/-- A point {lean}`x` is a regular point of {lean}`f` when the manifold derivative of {lean}`f` at
+{lean}`x` is surjective. Where {lean}`f` is not differentiable its manifold derivative is $`0`, so
+such a point is regular only when the model of the target is the zero space. -/
 def IsRegularPoint (f : M → N) (x : M) : Prop :=
   Surjective (mfderiv I J f x)
 
 variable (I J) in
-/-- A value `y` is a regular value of `f` when every point of the fibre of `f` over `y` is a
-regular point. In particular every value outside the range of `f` is regular. -/
+/-- A value {lean}`y` is a regular value of {lean}`f` when every point of the fibre of {lean}`f`
+over {lean}`y` is a regular point. In particular every value outside the range of {lean}`f` is
+regular. -/
 def IsRegularValue (f : M → N) (y : N) : Prop :=
   ∀ x, f x = y → IsRegularPoint I J f x
 
@@ -157,7 +169,7 @@ theorem setOf_isRegularValue_eq_compl_image :
     {y | IsRegularValue I J f y} = (f '' {x | ¬ IsRegularPoint I J f x})ᶜ :=
   ext fun _ ↦ isRegularValue_iff_notMem_image
 
-/-- A value outside the range of `f` is a regular value. -/
+/-- A value outside the range of {lean}`f` is a regular value. -/
 theorem isRegularValue_of_notMem_range (hy : y ∉ range f) : IsRegularValue I J f y :=
   fun x hx ↦ (hy ⟨x, hx⟩).elim
 
@@ -185,10 +197,10 @@ theorem isRegularValue_iff_notMem_range_of_subsingleton [Subsingleton E] [Nontri
     IsRegularValue I J f y ↔ y ∉ range f :=
   ⟨fun h ⟨x, hx⟩ ↦ not_isRegularPoint_of_subsingleton (h x hx), isRegularValue_of_notMem_range⟩
 
-/-- Read in the extended charts at `x₀` and `y₀`, whose sources contain `x` and `f x`, a point
-`x` at which `f` is differentiable is regular exactly when the Fréchet derivative within
-`range I` of the coordinate expression of `f` is surjective at the chart image of `x`. The charts
-need not be centred at `x` and `f x`. -/
+/-- Read in the extended charts at {lean}`x₀` and {lean}`y₀`, whose sources contain {lean}`x` and
+{lean}`f x`, a point {lean}`x` at which {lean}`f` is differentiable is regular exactly when the
+Fréchet derivative within {lean}`range I` of the coordinate expression of {lean}`f` is surjective at
+the chart image of {lean}`x`. The charts need not be centred at {lean}`x` and {lean}`f x`. -/
 theorem isRegularPoint_iff_surjective_fderivWithin [IsManifold I 1 M] [IsManifold J 1 N]
     {x₀ : M} {y₀ : N} (hf : MDifferentiableAt I J f x) (hx : x ∈ (chartAt H x₀).source)
     (hfx : f x ∈ (chartAt H' y₀).source) :
@@ -225,7 +237,7 @@ theorem ker_mvfderiv {g : M → E'} :
   (NormedSpace.fromTangentSpace (g x)).toLinearEquiv.ker_comp _
 
 /-- For a scalar function, regularity is equivalent to a nonzero differential, read in the
-scalar field using `mvfderiv`. No differentiability hypothesis is needed. -/
+scalar field using {name}`mvfderiv`. No differentiability hypothesis is needed. -/
 theorem isRegularPoint_iff_mvfderiv_ne_zero {g : M → 𝕜} :
     IsRegularPoint I 𝓘(𝕜) g x ↔ mvfderiv I g x ≠ 0 := by
   rw [isRegularPoint_iff_surjective_mvfderiv, ContinuousLinearMap.surjective_iff_ne_zero]
@@ -279,7 +291,8 @@ theorem isRegularPoint_iff_isInvertible_mfderiv [CompleteSpace 𝕜] [FiniteDime
     ContinuousLinearMap.ext fun _ ↦ rfl⟩
 
 /-- A regular point of a map into a normed space is a point of differentiability. Without
-differentiability the derivative is `0`, so the target is the zero space and the map is constant. -/
+differentiability the derivative is $`0`, so the target is the zero space and the map is constant.
+-/
 theorem IsRegularPoint.mdifferentiableAt {g : M → E'} (h : IsRegularPoint I 𝓘(𝕜, E') g x) :
     MDifferentiableAt I 𝓘(𝕜, E') g x := by
   by_contra hg
@@ -298,7 +311,7 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P] {g : P → M} {p : P}
 
 /-- A composite is regular at a point if both maps are regular at the corresponding points. Where
-a map is not differentiable its manifold derivative is `0`, so regularity then forces the target
+a map is not differentiable its manifold derivative is $`0`, so regularity then forces the target
 tangent space to be trivial and the composite is regular for that reason. -/
 theorem IsRegularPoint.comp (hf : IsRegularPoint I J f (g p))
     (hg : IsRegularPoint K I g p) : IsRegularPoint K J (f ∘ g) p := by
@@ -325,10 +338,10 @@ theorem IsRegularPoint.comp (hf : IsRegularPoint I J f (g p))
     exact isRegularPoint_iff.2
       (Function.surjective_to_subsingleton (β := TangentSpace J (f (g p))) _)
 
-/-- A composite `f ∘ g` of differentiable maps is regular at `p` exactly when the derivative of
-`f` at `g p` maps the tangent image of `g` at `p` onto the tangent space of the target. For the
-inclusion `g` of a submanifold this reads regularity of the restriction of `f` on the tangent
-space of the submanifold. -/
+/-- A composite $`f \circ g` of differentiable maps is regular at {lean}`p` exactly when the
+derivative of {lean}`f` at {lean}`g p` maps the tangent image of {lean}`g` at {lean}`p` onto the
+tangent space of the target. For the inclusion {lean}`g` of a submanifold this reads regularity of
+the restriction of {lean}`f` on the tangent space of the submanifold. -/
 theorem isRegularPoint_comp_iff (hfd : MDifferentiableAt I J f (g p))
     (hgd : MDifferentiableAt K I g p) :
     IsRegularPoint K J (f ∘ g) p ↔
@@ -336,22 +349,22 @@ theorem isRegularPoint_comp_iff (hfd : MDifferentiableAt I J f (g p))
   rw [isRegularPoint_iff, mfderiv_comp p hfd hgd, ← LinearMap.range_comp, LinearMap.range_eq_top,
     ← ContinuousLinearMap.toLinearMap_comp, ContinuousLinearMap.coe_coe]
 
-/-- If a composite `f ∘ g` of differentiable maps is regular at `p`, then `f` is regular at
-`g p`. -/
+/-- If a composite $`f \circ g` of differentiable maps is regular at {lean}`p`, then {lean}`f` is
+regular at {lean}`g p`. -/
 theorem IsRegularPoint.of_comp (h : IsRegularPoint K J (f ∘ g) p)
     (hfd : MDifferentiableAt I J f (g p)) (hgd : MDifferentiableAt K I g p) :
     IsRegularPoint I J f (g p) := by
   rw [isRegularPoint_iff, mfderiv_comp p hfd hgd, ContinuousLinearMap.coe_comp] at h
   exact isRegularPoint_iff.2 h.of_comp
 
-/-- A point `s y` is a regular point of `f` if `s` is a differentiable right inverse of `f` near
-`y`, that is, `f ∘ s` is the identity near `y`. -/
+/-- A point {lean}`s y` is a regular point of {lean}`f` if {lean}`s` is a differentiable right
+inverse of {lean}`f` near {lean}`y`, that is, $`f \circ s` is the identity near {lean}`y`. -/
 theorem isRegularPoint_of_comp_eventuallyEq_id {s : N → M} (hfd : MDifferentiableAt I J f (s y))
     (hsd : MDifferentiableAt J I s y) (hfs : f ∘ s =ᶠ[𝓝 y] id) : IsRegularPoint I J f (s y) :=
   ((isRegularValue_id (I := J) y).isRegularPoint rfl |>.congr_of_eventuallyEq hfs).of_comp hfd hsd
 
-/-- A composite `f ∘ g` has `y` as a regular value if `y` is a regular value of `f` and `g` is
-regular at every point of the fibre `(f ∘ g) ⁻¹' {y}`. -/
+/-- A composite $`f \circ g` has {lean}`y` as a regular value if {lean}`y` is a regular value of
+{lean}`f` and {lean}`g` is regular at every point of the fibre {lean}`(f ∘ g) ⁻¹' {y}`. -/
 theorem IsRegularValue.comp (hf : IsRegularValue I J f y)
     (hg : ∀ p, f (g p) = y → IsRegularPoint K I g p) :
     IsRegularValue K J (f ∘ g) y :=
@@ -370,15 +383,17 @@ theorem _root_.ContinuousLinearEquiv.comp_isRegularPoint_iff (e : E' ≃L[𝕜] 
   refine ⟨fun h ↦ ?_, fun h ↦ (e.isRegularPoint _).comp h⟩
   simpa [← comp_assoc] using (e.symm.isRegularPoint _).comp h
 
-/-- Postcomposing a map into a normed space with a continuous linear equivalence `e` preserves
-regular values: `e z` is a regular value of `e ∘ g` exactly when `z` is one of `g`. -/
+/-- Postcomposing a map into a normed space with a continuous linear equivalence {lean}`e` preserves
+regular values: {lean}`e z` is a regular value of $`e \circ g` exactly when {lean}`z` is one of
+{lean}`g`. -/
 theorem _root_.ContinuousLinearEquiv.comp_isRegularValue_iff (e : E' ≃L[𝕜] E'') {g : M → E'}
     {z : E'} : IsRegularValue I 𝓘(𝕜, E'') (e ∘ g) (e z) ↔ IsRegularValue I 𝓘(𝕜, E') g z := by
   simp only [isRegularValue_iff, comp_apply, e.injective.eq_iff, e.comp_isRegularPoint_iff]
 
 end Composition
 
-/-- A `C^n` local diffeomorphism at `x`, with `n ≠ 0`, has `x` as a regular point. -/
+/-- A $`C^n` local diffeomorphism at {lean}`x`, with $`n \ne 0`, has {lean}`x` as a regular point.
+-/
 theorem _root_.IsLocalDiffeomorphAt.isRegularPoint {n : ℕ∞ω}
     (h : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) : IsRegularPoint I J f x :=
   (h.isInvertible_mfderiv hn).surjective
@@ -424,9 +439,9 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners 𝕜 E'' H''}
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P] {g : P → M}
 
-/-- The tangent images at `p` of a map into a level set `f ⁻¹' {y}` near `p` lie in the kernel of
-the derivative of `f`. No differentiability is needed: where `g` or `f` is not differentiable, the
-tangent image is `0` or the kernel is everything. -/
+/-- The tangent images at {lean}`p` of a map into a level set {lean}`f ⁻¹' {y}` near {lean}`p` lie
+in the kernel of the derivative of {lean}`f`. No differentiability is needed: where {lean}`g` or
+{lean}`f` is not differentiable, the tangent image is $`0` or the kernel is everything. -/
 theorem range_mfderiv_le_ker_mfderiv_of_eventually_eq {p : P} (hg : ∀ᶠ q in 𝓝 p, f (g q) = y) :
     (mfderiv K I g p).range ≤ (mfderiv I J f (g p)).ker := by
   by_cases hgp : MDifferentiableAt K I g p
@@ -441,8 +456,8 @@ theorem range_mfderiv_le_ker_mfderiv_of_eventually_eq {p : P} (hg : ∀ᶠ q in 
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- **Dimension of the tangent space of a regular level.** At a regular point the kernel of the
-derivative has codimension `dim N`. -/
+/-- *Dimension of the tangent space of a regular level.* At a regular point the kernel of the
+derivative has codimension $`\dim N`. -/
 theorem IsRegularPoint.finrank_ker_mfderiv_add_finrank (h : IsRegularPoint I J f x) :
     Module.finrank 𝕜 ((mfderiv I J f x).ker) + Module.finrank 𝕜 E' =
       Module.finrank 𝕜 E := by
@@ -450,24 +465,25 @@ theorem IsRegularPoint.finrank_ker_mfderiv_add_finrank (h : IsRegularPoint I J f
   rw [LinearMap.range_eq_top.2 h, finrank_top, finrank_tangentSpace, finrank_tangentSpace] at this
   rw [← this, add_comm]
 
-/-- At a regular point the target is at most as large as the source: `dim N ≤ dim M`. Thus a
-nonempty regular fibre has the dimension `dim M - dim N` without truncation of the natural-number
+/-- At a regular point the target is at most as large as the source: $`\dim N \le \dim M`. Thus a
+nonempty regular fibre has the dimension $`\dim M - \dim N` without truncation of the natural-number
 subtraction. -/
 theorem IsRegularPoint.finrank_le (h : IsRegularPoint I J f x) :
     Module.finrank 𝕜 E' ≤ Module.finrank 𝕜 E := by
   have := h.finrank_ker_mfderiv_add_finrank
   omega
 
-/-- At a regular point the kernel of the derivative has dimension `dim M - dim N`, the
-subtraction being exact by `TauCeti.IsRegularPoint.finrank_le`. -/
+/-- At a regular point the kernel of the derivative has dimension $`\dim M - \dim N`, the
+subtraction being exact by {name}`TauCeti.IsRegularPoint.finrank_le`. -/
 theorem IsRegularPoint.finrank_ker_mfderiv (h : IsRegularPoint I J f x) :
     Module.finrank 𝕜 ((mfderiv I J f x).ker) = Module.finrank 𝕜 E - Module.finrank 𝕜 E' := by
   have := h.finrank_ker_mfderiv_add_finrank
   omega
 
-/-- **The tangent space of a regular level.** Let `g : P → M` map into the level `f ⁻¹' {y}` near
-`p`, with injective derivative at `p`, from a manifold of the dimension of the level. If `g p` is a
-regular point of `f`, the tangent image of `g` at `p` is the kernel of the derivative of `f`. -/
+/-- *The tangent space of a regular level.* Let $`g : P \to M` map into the level {lean}`f ⁻¹' {y}`
+near {lean}`p`, with injective derivative at {lean}`p`, from a manifold of the dimension of the
+level. If {lean}`g p` is a regular point of {lean}`f`, the tangent image of {lean}`g` at {lean}`p`
+is the kernel of the derivative of {lean}`f`. -/
 theorem IsRegularPoint.range_mfderiv_eq_ker_mfderiv {p : P} (hg : ∀ᶠ q in 𝓝 p, f (g q) = y)
     (h : IsRegularPoint I J f (g p)) (hinj : Injective (mfderiv K I g p))
     (hdim : Module.finrank 𝕜 E'' + Module.finrank 𝕜 E' = Module.finrank 𝕜 E) :
@@ -483,9 +499,10 @@ section Boundaryless
 
 variable [I.Boundaryless]
 
-/-- On a boundaryless source, read in the extended charts at `x₀` and `y₀`, whose sources contain
-`x` and `f x`, a point `x` at which `f` is differentiable is regular exactly when the Fréchet
-derivative of the coordinate expression of `f` is surjective at the chart image of `x`. -/
+/-- On a boundaryless source, read in the extended charts at {lean}`x₀` and {lean}`y₀`, whose
+sources contain {lean}`x` and {lean}`f x`, a point {lean}`x` at which {lean}`f` is differentiable is
+regular exactly when the Fréchet derivative of the coordinate expression of {lean}`f` is surjective
+at the chart image of {lean}`x`. -/
 theorem isRegularPoint_iff_surjective_fderiv_extChartAt [IsManifold I 1 M] [IsManifold J 1 N]
     {x₀ : M} {y₀ : N} (hf : MDifferentiableAt I J f x) (hx : x ∈ (chartAt H x₀).source)
     (hfx : f x ∈ (chartAt H' y₀).source) :
@@ -539,9 +556,9 @@ theorem IsRegularPoint.finrank_ker_fderiv_comp_extChartAt_symm
 
 end Boundaryless
 
-/-- On a compact manifold, a continuous real function `f` has bounds `a ≤ b` with `a < f x < b`
-for every `x`. Lying outside the range of `f`, both are regular values, and the band `f⁻¹[a, b]`
-is all of `M`. -/
+/-- On a compact manifold, a continuous real function {lean}`f` has bounds $`a \le b` with
+$`a < f(x) < b` for every $`x`. Lying outside the range of {lean}`f`, both are regular values, and
+the band $`f^{-1}[a, b]` is all of {lean}`M`. -/
 theorem exists_isRegularValue_forall_mem_Ioo {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
@@ -570,8 +587,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω}
 
-/-- Precomposing a map with a `C^n` local diffeomorphism at `x` (`n ≠ 0`) preserves regularity at
-`x`. No manifold smoothness or finite-dimensionality assumption is needed. -/
+/-- Precomposing a map with a $`C^n` local diffeomorphism at {lean}`x` ($`n \ne 0`) preserves
+regularity at {lean}`x`. No manifold smoothness or finite-dimensionality assumption is needed. -/
 theorem _root_.IsLocalDiffeomorphAt.isRegularPoint_comp_iff {φ : M' → M} {f : M → N} {x : M'}
     (hφ : IsLocalDiffeomorphAt I' I n φ x) (hn : n ≠ 0) :
     IsRegularPoint I' J (f ∘ φ) x ↔ IsRegularPoint I J f (φ x) := by
@@ -583,14 +600,14 @@ theorem _root_.IsLocalDiffeomorphAt.isRegularPoint_comp_iff {φ : M' → M} {f :
     simp [isRegularPoint_iff, mfderiv_zero_of_not_mdifferentiableAt hf,
       mfderiv_zero_of_not_mdifferentiableAt hcomp, Function.Surjective]
 
-/-- A regular value of a map stays regular after precomposing with a `C^n` local diffeomorphism
-(`n ≠ 0`). No surjectivity is needed for this direction. -/
+/-- A regular value of a map stays regular after precomposing with a $`C^n` local diffeomorphism
+($`n \ne 0`). No surjectivity is needed for this direction. -/
 theorem _root_.IsLocalDiffeomorph.isRegularValue_comp {φ : M' → M} {f : M → N} {y : N}
     (hφ : IsLocalDiffeomorph I' I n φ) (hn : n ≠ 0) (hy : IsRegularValue I J f y) :
     IsRegularValue I' J (f ∘ φ) y :=
   isRegularValue_iff.2 fun x hx ↦ ((hφ x).isRegularPoint_comp_iff hn).2 (hy.isRegularPoint hx)
 
-/-- Precomposing a map with a surjective `C^n` local diffeomorphism (`n ≠ 0`) preserves regular
+/-- Precomposing a map with a surjective $`C^n` local diffeomorphism ($`n \ne 0`) preserves regular
 values. -/
 theorem _root_.IsLocalDiffeomorph.isRegularValue_comp_iff {φ : M' → M} {f : M → N} {y : N}
     (hφ : IsLocalDiffeomorph I' I n φ) (hsurj : Surjective φ) (hn : n ≠ 0) :
@@ -599,14 +616,14 @@ theorem _root_.IsLocalDiffeomorph.isRegularValue_comp_iff {φ : M' → M} {f : M
   obtain ⟨x, rfl⟩ := hsurj z
   exact ((hφ x).isRegularPoint_comp_iff hn).1 (h.isRegularPoint hz)
 
-/-- Precomposing a map with a `C^n` diffeomorphism (`n ≠ 0`) preserves regular points. No manifold
-smoothness or finite-dimensionality assumption is needed. -/
+/-- Precomposing a map with a $`C^n` diffeomorphism ($`n \ne 0`) preserves regular points. No
+manifold smoothness or finite-dimensionality assumption is needed. -/
 theorem _root_.Diffeomorph.isRegularPoint_comp_iff (Φ : M' ≃ₘ^n⟮I', I⟯ M) (hn : n ≠ 0)
     {f : M → N} {x : M'} :
     IsRegularPoint I' J (f ∘ Φ) x ↔ IsRegularPoint I J f (Φ x) :=
   (Φ.isLocalDiffeomorph x).isRegularPoint_comp_iff hn
 
-/-- Precomposing a map with a `C^n` diffeomorphism (`n ≠ 0`) preserves regular values. -/
+/-- Precomposing a map with a $`C^n` diffeomorphism ($`n \ne 0`) preserves regular values. -/
 theorem _root_.Diffeomorph.isRegularValue_comp_iff (Φ : M' ≃ₘ^n⟮I', I⟯ M) (hn : n ≠ 0)
     {f : M → N} {y : N} :
     IsRegularValue I' J (f ∘ Φ) y ↔ IsRegularValue I J f y :=

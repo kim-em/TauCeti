@@ -8,22 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.Riemannian.PathELength
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance comparison from a local differential bound
 
 The source-ball comparison is provided by
-`TauCeti.Manifold.riemannianEDist_le_mul_of_norm_mfderiv_le_on_ball` in the general distance
+{name}`TauCeti.Manifold.riemannianEDist_le_mul_of_norm_mfderiv_le_on_ball` in the general distance
 module.
 
-When the differential bound holds on the preimage of a target ball, a first-exit argument
-gives the distance comparison if the distance from the target center to the starting image
-plus the scaled source distance is smaller than the target radius
-(`riemannianEDist_le_mul_of_norm_mfderiv_le_on_target_ball`).
+When the differential bound holds on the preimage of a target ball, a first-exit argument gives the
+distance comparison if the distance from the target center to the starting image plus the scaled
+source distance is smaller than the target radius
+({forward (full := TauCeti.Manifold.riemannianEDist_le_mul_of_norm_mfderiv_le_on_target_ball)}`riemannianEDist_le_mul_of_norm_mfderiv_le_on_target_ball`).
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 3.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 3.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

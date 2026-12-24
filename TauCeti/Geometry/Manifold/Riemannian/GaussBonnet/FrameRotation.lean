@@ -8,38 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.RankTwo
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 import TauCeti.Geometry.Manifold.Riemannian.Orientation.Preserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection forms of two positively oriented frames of a surface
 
-Let `(e₀, e₁)` and `(f₀, f₁)` be orthonormal local frames of an oriented Riemannian surface, both
-positively oriented, `vol(e₀, e₁) = vol(f₀, f₁) = 1`. At a point of both domains, `e₀` is the unit
-vector `z₀ f₀ + z₁ f₁`, `zₖ = ⟪fₖ, e₀⟫`, and positive orientation forces
-`e₁ = J e₀ = -z₁ f₀ + z₀ f₁`, where `J` is the rotation by `+π/2`. The connection one-forms
-`ω(X) = ⟪e₁, ∇_X e₀⟫` of a metric connection therefore differ by the pullback of the angle form
-of the circle under `z`:
+Let $`(e_0, e_1)` and $`(f_0, f_1)` be orthonormal local frames of an oriented Riemannian surface,
+both positively oriented, $`\operatorname{vol}(e_0, e_1) = \operatorname{vol}(f_0, f_1) = 1`. At a
+point of both domains, $`e_0` is the unit vector $`z_0 f_0 + z_1 f_1`,
+$`z_k = \langle f_k, e_0 \rangle`, and positive orientation forces
+$`e_1 = J e_0 = -z_1 f_0 + z_0 f_1`, where $`J` is the rotation by $`+\pi/2`. The connection
+one-forms $`\omega(X) = \langle e_1, \nabla_X e_0 \rangle` of a metric connection therefore differ
+by the pullback of the angle form of the circle under $`z`:
 
-`ω(e) = ω(f) + z₀ dz₁ - z₁ dz₀`
+$`\omega(e) = \omega(f) + z_0 dz_1 - z_1 dz_0`
 
-(`IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul_of_riemannianVolumeForm_eq_one`).
+({forward}`IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul_of_riemannianVolumeForm_eq_one`).
 
-This is the local step of Chern's proof of the Gauss–Bonnet theorem. With `e₀ = X / ‖X‖` for a
-vector field `X` with isolated zeros and `f` a frame on a disc around a zero, the two structure
-equations `dω(e) = dω(f) = -K vol` agree on the punctured disc, and the difference of the
-connection forms is the angle form whose integral over a small circle measures the index of the
-zero.
+This is the local step of Chern's proof of the Gauss–Bonnet theorem. With $`e_0 = X / \|X\|` for a
+vector field $`X` with isolated zeros and $`f` a frame on a disc around a zero, the two structure
+equations $`d\omega(e) = d\omega(f) = -K \operatorname{vol}` agree on the punctured disc, and the
+difference of the connection forms is the angle form whose integral over a small circle measures the
+index of the zero.
 
 ## Main results
 
-* `IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul_of_riemannianVolumeForm_eq_one`: the
-  connection forms of two positively oriented orthonormal tangent frames differ by
-  `z₀ dz₁ - z₁ dz₀`.
+* {forward}`IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul_of_riemannianVolumeForm_eq_one`:
+  the connection forms of two positively oriented orthonormal tangent frames differ by
+  $`z_0 dz_1 - z_1 dz_0`.
 
 ## References
 
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapter 9.
 -/
 
 public section
@@ -59,14 +63,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n n' : ℕ∞ω} {s t : Fin 2 → Π x : M, TangentSpace I x} {u u' : Set M}
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
 
-/-- **The connection forms of two positively oriented frames of a surface.** Let `(t₀, t₁)` be a
-`C¹` local frame of an oriented Riemannian surface, orthonormal on its open domain, and `(s₀, s₁)`
-a local frame, and let `x` be a point of both domains at which `s₀` is a unit vector and both
-frames have oriented area one, `vol(s₀, s₁) = vol(t₀, t₁) = 1`. If `s₀` is differentiable at `x`,
-then for a metric connection the connection forms `A¹₀`, `ω(X) = ⟪s₁, ∇_X s₀⟫` for orthonormal
-`s`, satisfy at `x`
+/-- *The connection forms of two positively oriented frames of a surface.* Let $`(t_0, t_1)` be a
+$`C^1` local frame of an oriented Riemannian surface, orthonormal on its open domain, and
+$`(s_0, s_1)` a local frame, and let {lean}`x` be a point of both domains at which $`s_0` is a unit
+vector and both frames have oriented area one,
+$`\operatorname{vol}(s_0, s_1) = \operatorname{vol}(t_0, t_1) = 1`. If $`s_0` is differentiable at
+{lean}`x`, then for a metric connection the connection forms $`A^1_0`,
+$`\omega(X) = \langle s_1, \nabla_X s_0 \rangle` for orthonormal {lean}`s`, satisfy at {lean}`x`
 
-`A¹₀(s) = A¹₀(t) + z₀ dz₁ - z₁ dz₀`, where `zₖ = ⟪tₖ, s₀⟫`. -/
+$`A^1_0(s) = A^1_0(t) + z_0 dz_1 - z_1 dz_0`, where $`z_k = \langle t_k, s_0 \rangle`. -/
 theorem connectionForm_zero_one_eq_add_smul_sub_smul_of_riemannianVolumeForm_eq_one
     (o : Manifold.Orientation I M (Fin 2)) (hs : IsLocalFrameOn I E n s u)
     (ht : IsLocalFrameOn I E n' t u') (hn' : 1 ≤ n') (hu' : IsOpen u')

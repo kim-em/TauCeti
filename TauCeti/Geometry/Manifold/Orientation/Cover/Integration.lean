@@ -8,25 +8,29 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 public import TauCeti.Geometry.Manifold.Orientation.Cover.Descent
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of top forms on the orientation double cover
 
-Let `π : M' → M` be the orientation double cover of a manifold `M`, and `τ` its deck involution,
-which reverses the canonical orientation of `M'`. By the change of variables formula, the
-integral of a `τ`-invariant top form on `M'` equals its own negative, so it vanishes. Pullbacks
-along `π` are `τ`-invariant, so `∫_{M'} π^*φ = 0` for every top form `φ` on `M`.
+Let $`\pi : M' \to M` be the orientation double cover of a manifold $`M`, and $`\tau` its deck
+involution, which reverses the canonical orientation of $`M'`. By the change of variables formula,
+the integral of a $`\tau`-invariant top form on $`M'` equals its own negative, so it vanishes.
+Pullbacks along $`\pi` are $`\tau`-invariant, so $`\int_{M'} \pi^*\varphi = 0` for every top form
+$`\varphi` on $`M`.
 
 ## Main results
 
-* `TauCeti.Manifold.OrientationCover.integralTopForm_eq_zero_of_mpullback_deck_eq`: a
+* {forward}`TauCeti.Manifold.OrientationCover.integralTopForm_eq_zero_of_mpullback_deck_eq`: a
   deck-invariant top form on the cover has integral zero.
-* `TauCeti.Manifold.OrientationCover.integralTopForm_mpullback_proj_eq_zero`: the pullback of a
-  top form on `M` to the cover has integral zero.
+* {forward}`TauCeti.Manifold.OrientationCover.integralTopForm_mpullback_proj_eq_zero`: the pullback
+  of a top form on $`M` to the cover has integral zero.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, proof of Theorem 17.34.
 -/
 
@@ -55,8 +59,8 @@ theorem integralTopForm_eq_zero_of_mpullback_deck_eq
   rw [hφ] at h
   linarith
 
-/-- The pullback of every top form on `M` to the orientation double cover has integral zero for
-the canonical orientation. -/
+/-- The pullback of every top form on {lean}`M` to the orientation double cover has integral zero
+for the canonical orientation. -/
 @[simp]
 theorem integralTopForm_mpullback_proj_eq_zero (φ : RoughForm I M ℝ (Module.finrank ℝ E)) :
     integralTopForm canonicalOrientation (mpullback I I VectorBundleOrientationCover.proj φ) = 0 :=

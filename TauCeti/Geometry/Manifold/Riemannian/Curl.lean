@@ -11,58 +11,72 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curl of an oriented Riemannian three-manifold
 
-On an oriented Riemannian manifold `M` of dimension `3`, the *curl* of a smooth one-form `α` is
-the one-form
+On an oriented Riemannian manifold $`M` of dimension $`3`, the _curl_ of a smooth one-form $`\alpha`
+is the one-form
 
-`curl α = ⋆dα`,
+$`\operatorname{curl}(\alpha) = \star d\alpha`,
 
-the Hodge star of its exterior derivative (`TauCeti.SmoothForm.curl`). Through the musical
-isomorphisms it is the curl `∇ × X` of vector fields: on `ℝ³` with the standard metric and
-orientation, the one-form `α = a dx + b dy + c dz` has the classical curl
-`curl α = (c_y - b_z) dx + (a_z - c_x) dy + (b_x - a_y) dz`. It is one of the model first-order
-operators built from `d`, `d*` and `⋆`, alongside the codifferential and the Hodge Laplacian of
-`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`.
+the Hodge star of its exterior derivative ({forward}`TauCeti.SmoothForm.curl`). Through the musical
+isomorphisms it is the curl $`\nabla \times X` of vector fields: on $`\mathbb{R}^3` with the
+standard metric and orientation, the one-form $`\alpha = a dx + b dy + c dz` has the classical curl
+$`\operatorname{curl}(\alpha) = (c_y - b_z)\, dx + (a_z - c_x)\, dy + (b_x - a_y)\, dz`. It is one
+of the model first-order operators built from $`d`, $`d^*` and $`\star`, alongside the
+codifferential and the Hodge Laplacian of
+{module}`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`.
 
 The classical vector-calculus identities are identities of forms:
 
-* `curl (df) = ⋆ddf = 0` (`TauCeti.SmoothForm.curl_mextDerivₗ`): gradients are curl-free;
-* `d* (curl α) = 0` (`TauCeti.SmoothForm.codifferential_curl`): curls are divergence-free, where
-  `d*` on one-forms is minus the divergence;
-* `curl α = d* ⋆α` (`TauCeti.SmoothForm.curl_eq_codifferential_hodgeStar`);
-* `curl (curl α) = d* dα` (`TauCeti.SmoothForm.curl_curl`), and hence
-  `curl (curl α) = Δα - d d* α` for the Hodge Laplacian `Δ = d*d + dd*`
-  (`TauCeti.SmoothForm.curl_curl_add_mextDerivₗ_codifferential`), the form version of
-  `∇ × ∇ × X = ∇(∇ · X) - ∇²X`;
-* on a boundaryless manifold, `curl` is formally self-adjoint for the `L²` pairing of forms,
-  `∫_M ⟨curl α, β⟩ vol = ∫_M ⟨α, curl β⟩ vol` when `α` or `β` is compactly supported
-  (`TauCeti.SmoothForm.integralTopForm_inner_curl_eq_inner_curl`);
-* reversing the orientation negates the curl (`TauCeti.SmoothForm.curl_neg_orientation`).
+* $`\operatorname{curl}(df) = \star ddf = 0` ({forward}`TauCeti.SmoothForm.curl_mextDerivₗ`):
+  gradients are curl-free;
+* $`d^*(\operatorname{curl}(\alpha)) = 0` ({forward}`TauCeti.SmoothForm.codifferential_curl`): curls
+  are divergence-free, where $`d^*` on one-forms is minus the divergence;
+* $`\operatorname{curl}(\alpha) = d^* \star\alpha`
+  ({forward}`TauCeti.SmoothForm.curl_eq_codifferential_hodgeStar`);
+* $`\operatorname{curl}(\operatorname{curl}(\alpha)) = d^* d\alpha`
+  ({forward}`TauCeti.SmoothForm.curl_curl`), and hence
+  $`\operatorname{curl}(\operatorname{curl}(\alpha)) = \Delta\alpha - d d^* \alpha` for the Hodge
+  Laplacian $`\Delta = d\cdot d + dd^*`
+  ({forward}`TauCeti.SmoothForm.curl_curl_add_mextDerivₗ_codifferential`), the form version of
+  $`\nabla \times \nabla \times X = \nabla(\nabla \cdot X) - \nabla^2 X`;
+* on a boundaryless manifold, {forward (full := TauCeti.SmoothForm.curl)}`curl` is formally
+  self-adjoint for the $`L^2` pairing of forms,
+  $`\int_M \langle \operatorname{curl}(\alpha), \beta \rangle \operatorname{vol} = \int_M \langle \alpha, \operatorname{curl}(\beta) \rangle \operatorname{vol}`
+  when $`\alpha` or $`\beta` is compactly supported
+  ({forward}`TauCeti.SmoothForm.integralTopForm_inner_curl_eq_inner_curl`);
+* reversing the orientation negates the curl ({forward}`TauCeti.SmoothForm.curl_neg_orientation`).
 
 ## The principal symbol
 
-By the Leibniz rule `d (f α) = f dα + df ∧ α`, the commutator of `curl` with multiplication by a
-smooth function `f` is the zeroth-order operator
+By the Leibniz rule $`d(f \alpha) = f\, d\alpha + df \wedge \alpha`, the commutator of
+{forward (full := TauCeti.SmoothForm.curl)}`curl` with multiplication by a smooth function $`f` is
+the zeroth-order operator
 
-`[curl, f] α = ⋆(df ∧ α)`
+$`[\operatorname{curl}, f]\, \alpha = \star(df \wedge \alpha)`
 
-(`TauCeti.SmoothForm.coe_curl_funSMulₗ`). It is multiplication by a smooth tensor, so every double
-commutator `[[curl, f], g]` vanishes (`TauCeti.SmoothForm.lie_lie_curl_funSMulₗ`): the curl is a
-first-order operator, with geometric principal symbol `σ_geom(curl)(ξ) α = ⋆(ξ ∧ α)` in the
-iterated-commutator normalization `σ_geom(P)(df) = [P, f]` of first-order operators, the cross
-product `ξ × α` on `ℝ³`. In the Fourier convention `σ(∂ⱼ) = i ξⱼ` its symbol is
-`i ⋆(ξ ∧ ·)`. Since `ξ ∧ ξ = 0`, this symbol kills `ξ` itself, so the curl is not elliptic:
-concretely `curl (f df) = 0` for every smooth function `f`
-(`TauCeti.SmoothForm.curl_funSMulₗ_mextDerivₗ_self`).
+({forward}`TauCeti.SmoothForm.coe_curl_funSMulₗ`). It is multiplication by a smooth tensor, so every
+double commutator $`[[\operatorname{curl}, f], g]` vanishes
+({forward}`TauCeti.SmoothForm.lie_lie_curl_funSMulₗ`): the curl is a first-order operator, with
+geometric principal symbol
+$`\sigma_{\mathrm{geom}}(\operatorname{curl})(\xi)\, \alpha = \star(\xi \wedge \alpha)` in the
+iterated-commutator normalization $`\sigma_{\mathrm{geom}}(P)(df) = [P, f]` of first-order
+operators, the cross product $`\xi \times \alpha` on $`\mathbb{R}^3`. In the Fourier convention
+$`\sigma(\partial_j) = i \xi_j` its symbol is $`i \star(\xi \wedge \cdot)`. Since
+$`\xi \land \xi = 0`, this symbol kills $`\xi` itself, so the curl is not elliptic: concretely
+$`\operatorname{curl}(f\, df) = 0` for every smooth function $`f`
+({forward}`TauCeti.SmoothForm.curl_funSMulₗ_mextDerivₗ_self`).
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1 and Exercise 6.2.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer,
   1993, §19 (local operators and their symbols).
 -/
 
@@ -83,15 +97,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace SmoothForm
 
-/-- The curl `curl α = ⋆dα` of a smooth one-form `α` on an oriented Riemannian three-manifold:
-the Hodge star of the two-form `dα`, again a one-form. -/
+/-- The curl $`\operatorname{curl}(\alpha) = \star d\alpha` of a smooth one-form $`\alpha` on an
+oriented Riemannian three-manifold: the Hodge star of the two-form $`d\alpha`, again a one-form. -/
 def curl (o : Manifold.Orientation I M (Fin 3)) :
     SmoothForm I M ℝ 1 →ₗ[ℝ] SmoothForm I M ℝ 1 :=
   hodgeStar o (k := 2) (l := 1) rfl ∘ₗ mextDerivₗ I 1
 
 variable (o : Manifold.Orientation I M (Fin 3))
 
-/-- The curl is `⋆d`. -/
+/-- The curl is $`\star d`. -/
 theorem curl_apply (α : SmoothForm I M ℝ 1) :
     curl o α = hodgeStar o (k := 2) (l := 1) rfl (mextDerivₗ I 1 α) :=
   (rfl)
@@ -106,15 +120,15 @@ theorem coe_curl_apply (α : SmoothForm I M ℝ 1) (x : M) :
 theorem curl_neg_orientation (α : SmoothForm I M ℝ 1) : curl (-o) α = -curl o α := by
   simp only [curl_apply, hodgeStar_neg_orientation]
 
-/-- **Gradients are curl-free**: `curl (df) = ⋆ddf = 0`. -/
+/-- *Gradients are curl-free*: $`\operatorname{curl}(df) = \star ddf = 0`. -/
 @[simp]
 theorem curl_mextDerivₗ (f : SmoothForm I M ℝ 0) : curl o (mextDerivₗ I 0 f) = 0 := by
   have h := LinearMap.congr_fun (mextDerivₗ_comp_mextDerivₗ I (M := M) (F := ℝ) 0) f
   rw [LinearMap.comp_apply, LinearMap.zero_apply] at h
   rw [curl_apply, h, map_zero]
 
-/-- **Curls are divergence-free**: `d* (curl α) = 0`, where `d*` on one-forms is minus the
-divergence. -/
+/-- *Curls are divergence-free*: $`d^*(\operatorname{curl}(\alpha)) = 0`, where $`d^*` on one-forms
+is minus the divergence. -/
 @[simp]
 theorem codifferential_curl (α : SmoothForm I M ℝ 1) :
     codifferential o (k := 0) (l := 2) rfl (curl o α) = 0 := by
@@ -123,20 +137,23 @@ theorem codifferential_curl (α : SmoothForm I M ℝ 1) :
   rw [codifferential_apply o rfl (by norm_num : 2 + 1 + 0 = 3), curl_apply,
     hodgeStar_hodgeStar, map_smul, h, smul_zero, map_zero, smul_zero]
 
-/-- The curl of a one-form on a three-manifold is `curl α = d* ⋆α`. -/
+/-- The curl of a one-form on a three-manifold is $`\operatorname{curl}(\alpha) = d^* \star\alpha`.
+-/
 theorem curl_eq_codifferential_hodgeStar (α : SmoothForm I M ℝ 1) :
     curl o α = codifferential o (k := 1) (l := 1) rfl (hodgeStar o (k := 1) (l := 2) rfl α) := by
   rw [curl_apply, hodgeStar_mextDeriv o (k := 1) (l := 1) rfl rfl rfl α]
   norm_num
 
-/-- **The curl of the curl** is `curl (curl α) = d* dα`. -/
+/-- *The curl of the curl* is $`\operatorname{curl}(\operatorname{curl}(\alpha)) = d^* d\alpha`. -/
 theorem curl_curl (α : SmoothForm I M ℝ 1) :
     curl o (curl o α) = codifferential o (k := 1) (l := 1) rfl (mextDerivₗ I 1 α) := by
   rw [curl_eq_codifferential_hodgeStar, curl_apply, hodgeStar_hodgeStar]
   norm_num
 
-/-- **The curl of the curl and the Hodge Laplacian**: `curl (curl α) + d d* α = Δα` for the Hodge
-Laplacian `Δ = d*d + dd*` of one-forms, the form version of `∇ × ∇ × X = ∇(∇ · X) - ∇²X`. -/
+/-- *The curl of the curl and the Hodge Laplacian*:
+$`\operatorname{curl}(\operatorname{curl}(\alpha)) + d d^* \alpha = \Delta\alpha` for the Hodge
+Laplacian $`\Delta = d\cdot d + dd^*` of one-forms, the form version of
+$`\nabla \times \nabla \times X = \nabla(\nabla \cdot X) - \nabla^2 X`. -/
 theorem curl_curl_add_mextDerivₗ_codifferential (α : SmoothForm I M ℝ 1) :
     curl o (curl o α) + mextDerivₗ I 0 (codifferential o (k := 0) (l := 2) rfl α) =
       hodgeLaplacian o (k := 1) (l := 2) rfl α := by
@@ -144,9 +161,10 @@ theorem curl_curl_add_mextDerivₗ_codifferential (α : SmoothForm I M ℝ 1) :
 
 /-! ### The commutator with functions and the principal symbol -/
 
-/-- **The commutator of the curl with a function**: `curl (f α) = f curl α + ⋆(df ∧ α)`. The
-commutator `[curl, f] α = ⋆(df ∧ α)` is the principal symbol of the curl at `df`, the cross
-product with `df`. -/
+/-- *The commutator of the curl with a function*:
+$`\operatorname{curl}(f \alpha) = f \operatorname{curl}(\alpha) + \star(df \wedge \alpha)`. The
+commutator $`[\operatorname{curl}, f]\, \alpha = \star(df \wedge \alpha)` is the principal symbol of
+the curl at $`df`, the cross product with $`df`. -/
 theorem coe_curl_funSMulₗ (f : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ 1) :
     (curl o (funSMulₗ f α) : RoughForm I M ℝ 1) = fun x ↦
       f x • (curl o α).val x + formHodgeStarCLM o (k := 2) (l := 1) rfl x
@@ -160,8 +178,8 @@ theorem coe_curl_funSMulₗ (f : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ 
   simp only [extDerivWedgeₗ_apply, RoughForm.wedge_def, RoughForm.wedgeWith_apply', Fin.cast_refl,
     CompTriple.comp_eq, ContinuousAlternatingMap.wedge_def]
 
-/-- **The curl has order one**: its double commutators with multiplication operators vanish,
-`[[curl, f], g] = 0`. -/
+/-- *The curl has order one*: its double commutators with multiplication operators vanish,
+$`[[\operatorname{curl}, f], g] = 0`. -/
 @[simp]
 theorem lie_lie_curl_funSMulₗ (f g : C^∞⟮I, M; ℝ⟯) :
     ⁅⁅curl o, funSMulₗ (F := ℝ) (k := 1) f⁆, funSMulₗ (F := ℝ) (k := 1) g⁆ = 0 := by
@@ -172,8 +190,8 @@ theorem lie_lie_curl_funSMulₗ (f g : C^∞⟮I, M; ℝ⟯) :
     coe_funSMulₗ, map_sub, map_smul, ContinuousAlternatingMap.wedge_smul_right]
   module
 
-/-- **The curl is not elliptic**: its principal symbol `⋆(df ∧ ·)` at `df` kills `df`, that is
-`curl (f df) = 0` for every smooth function `f`. -/
+/-- *The curl is not elliptic*: its principal symbol $`\star(df \wedge \cdot)` at $`df` kills $`df`,
+that is $`\operatorname{curl}(f\, df) = 0` for every smooth function {lean}`f`. -/
 @[simp]
 theorem curl_funSMulₗ_mextDerivₗ_self (f : C^∞⟮I, M; ℝ⟯) :
     curl o (funSMulₗ f (mextDerivₗ I 0 (ofFunction f))) = 0 := by
@@ -187,9 +205,9 @@ theorem curl_funSMulₗ_mextDerivₗ_self (f : C^∞⟮I, M; ℝ⟯) :
 
 variable [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The curl is formally self-adjoint**: on an oriented boundaryless Riemannian three-manifold,
-`∫_M ⟨curl α, β⟩ vol = ∫_M ⟨α, curl β⟩ vol` for smooth one-forms `α` and `β`, one of them
-compactly supported. -/
+/-- *The curl is formally self-adjoint*: on an oriented boundaryless Riemannian three-manifold,
+$`\int_M \langle \operatorname{curl}(\alpha), \beta \rangle \operatorname{vol} = \int_M \langle \alpha, \operatorname{curl}(\beta) \rangle \operatorname{vol}`
+for smooth one-forms {lean}`α` and {lean}`β`, one of them compactly supported. -/
 theorem integralTopForm_inner_curl_eq_inner_curl (α β : SmoothForm I M ℝ 1)
     (h : α ∈ compactlySupportedForms I M 1 ∨ β ∈ compactlySupportedForms I M 1) :
     integralTopForm o (fun x ↦ alternatingFormInner (TangentSpace I x) 1

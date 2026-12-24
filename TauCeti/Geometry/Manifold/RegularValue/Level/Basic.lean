@@ -13,70 +13,78 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Manifold
 import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular levels of maps into finite-dimensional spaces
 
-Let `𝕜` be an `RCLike` field, such as `ℝ` or `ℂ`, and let `f : M → F` be a map from a
-boundaryless manifold modelled on a finite-dimensional `𝕜`-space `E` to a finite-dimensional
-normed `𝕜`-space `F`.
-Suppose `f` is `C¹` at every point of the level `f⁻¹(c)` and `c` is a regular value of `f`. Then
-the actual subtype `{x // f x = c}` carries the atlas `TauCeti.regularLevelChartedSpace`, modelled
-on `Fin n → 𝕜` for `n = dim E - dim F`, and is a `C^m` manifold when `f` is `C^m` at the points
-of the level, `m ≥ 1` (`TauCeti.isManifold_regularLevel`). No Hausdorff or second-countability
-hypothesis is used, and the level may be empty. When it is nonempty, regularity forces
-`dim F ≤ dim E`, so the natural-number subtraction is exact. The model dimension is a parameter
-`n` together with a proof of `dim E - dim F = n`, so that special cases can fix a convenient
-expression for it: for scalar functions, `F = 𝕜`, users take `n = dim E - 1`, with the proof
-`by rw [finrank_self]`.
+Let $`\mathbb{k}` be an {name}`RCLike` field, such as $`\mathbb{R}` or $`\mathbb{C}`, and let
+$`f : M \to F` be a map from a boundaryless manifold modelled on a finite-dimensional
+$`\mathbb{k}`-space $`E` to a finite-dimensional normed $`\mathbb{k}`-space $`F`. Suppose $`f` is
+$`C^1` at every point of the level $`f^{-1}(c)` and $`c` is a regular value of $`f`. Then the actual
+subtype $`\{x \mid f(x) = c\}` carries the atlas {forward}`TauCeti.regularLevelChartedSpace`,
+modelled on {forward_lean}`Fin n → 𝕜` for $`n = \dim E - \dim F`, and is a $`C^m` manifold when $`f`
+is $`C^m` at the points of the level, $`m \ge 1` ({forward}`TauCeti.isManifold_regularLevel`). No
+Hausdorff or second-countability hypothesis is used, and the level may be empty. When it is
+nonempty, regularity forces $`\dim F \le \dim E`, so the natural-number subtraction is exact. The
+model dimension is a parameter $`n` together with a proof of $`\dim E - \dim F = n`, so that special
+cases can fix a convenient expression for it: for scalar functions, $`F = \mathbb{k}`, users take
+$`n = \dim E - 1`, with the proof obtained by rewriting with
+{name}`Module.finrank_self`.
 
-The atlas is the section-zero atlas `TauCeti.sectionZeroChartedSpace` of the section `f - c` of
-the trivial bundle with fibre `F` over the self-modelled copy `TauCeti.BoundarylessModel I M`,
-transported to `f⁻¹(c)` along the identity of points. The trivialization coordinate of this
-section is `f - c` itself, and the linearization at `x` is the derivative
+The atlas is the section-zero atlas {name}`TauCeti.sectionZeroChartedSpace` of the section $`f - c`
+of the trivial bundle with fibre $`F` over the self-modelled copy {name}`TauCeti.BoundarylessModel`
+of $`I` and $`M`, transported to $`f^{-1}(c)` along the identity of points. The trivialization
+coordinate of this section is $`f - c` itself, and the linearization at $`x` is the derivative
 
-`D_x = fderiv 𝕜 (f ∘ (extChartAt I x).symm) (extChartAt I x x)`
+$`D_x = \operatorname{fderiv}_{\mathbb{k}}(f \circ \operatorname{extChartAt}(I, x)^{-1})(\operatorname{extChartAt}(I, x)(x))`
 
-of `f` in the preferred extended chart. Writing `π_x` for the chosen projection of `E` onto
-`ker D_x` and `K_x : ker D_x ≃ (Fin n → 𝕜)` for the index-model identification, the preferred
-chart at `x` is
+of $`f` in the preferred extended chart. Writing $`\pi_x` for the chosen projection of $`E` onto
+$`\ker D_x` and $`K_x : \ker D_x \simeq (\operatorname{Fin}(n) \to \mathbb{k})` for the index-model
+identification, the preferred chart at $`x` is
 
-`w ↦ K_x (π_x (extChartAt I x w - extChartAt I x x))`
+$`w \mapsto K_x(\pi_x(\operatorname{extChartAt}(I, x)(w) - \operatorname{extChartAt}(I, x)(x)))`
 
-(`TauCeti.regularLevelChartAt_apply`). Its inverse is the inverse preferred extended chart of `M`
-applied to the inverse implicit-function chart of `f - c` on the zero slice
-(`TauCeti.coe_regularLevelChartAt_symm_apply`).
+({forward}`TauCeti.regularLevelChartAt_apply`). Its inverse is the inverse preferred extended chart
+of $`M` applied to the inverse implicit-function chart of $`f - c` on the zero slice
+({forward}`TauCeti.coe_regularLevelChartAt_symm_apply`).
 
-For this atlas the level is an embedded submanifold: the inclusion `{x // f x = c} → M` is a
-`C^m` immersion with complement `F` and a topological embedding, hence a smooth embedding
-(`TauCeti.isSmoothEmbedding_coe_regularLevel`), and its differential at `x` has range
-`ker (mfderiv I 𝓘(𝕜, F) f x)` (`TauCeti.range_mfderiv_coe_regularLevel`).
+For this atlas the level is an embedded submanifold: the inclusion $`\{x \mid f(x) = c\} \to M` is a
+$`C^m` immersion with complement $`F` and a topological embedding, hence a smooth embedding
+({forward}`TauCeti.isSmoothEmbedding_coe_regularLevel`), and its differential at $`x` has range
+$`\ker(\operatorname{mfderiv}(I, \mathcal{I}(\mathbb{k}, F), f, x))`
+({forward}`TauCeti.range_mfderiv_coe_regularLevel`).
 
-In particular, over `ℂ` and at order `m = ∞` (or `m = ω`), this constructs the complex-manifold
-atlas and holomorphic embedding of a regular holomorphic level in arbitrary codimension
-`dim ℂ F`. The tangent-kernel equation is complex-linear. The `RCLike` assumption is used to
-obtain strict differentiability from `C¹` regularity; the underlying section-zero construction
-works over arbitrary complete nontrivially normed fields when strict differentiability is given.
+In particular, over $`\mathbb{C}` and at order $`m = \infty` (or $`m = \omega`), this constructs the
+complex-manifold atlas and holomorphic embedding of a regular holomorphic level in arbitrary
+codimension $`\dim \mathbb{C} F`. The tangent-kernel equation is complex-linear. The {name}`RCLike`
+assumption is used to obtain strict differentiability from $`C^1` regularity; the underlying
+section-zero construction works over arbitrary complete nontrivially normed fields when strict
+differentiability is given.
 
 ## Main declarations
 
-* `TauCeti.regularLevelChartAt` and `TauCeti.regularLevelChartedSpace`: the preferred charts and
-  the atlas of a regular level.
-* `TauCeti.regularLevelChartAt_apply`, `TauCeti.regularLevelChartAt_source`,
-  `TauCeti.regularLevelChartAt_symm_zero`, `TauCeti.mem_regularLevelChartAt_target_iff` and
-  `TauCeti.coe_regularLevelChartAt_symm_apply`: the chart formulas.
-* `TauCeti.isManifold_regularLevel`: the level is a manifold of dimension `dim E - dim F`.
-* `TauCeti.isImmersionOfComplement_coe_regularLevel` and
-  `TauCeti.isSmoothEmbedding_coe_regularLevel`: the inclusion of the level is an immersion with
-  complement `F` and a smooth embedding.
-* `TauCeti.range_mfderiv_coe_regularLevel`: the tangent space of the level at `x` is the kernel of
-  the differential of `f` at `x`.
-* `TauCeti.ker_mfderiv_eq_of_forall_eq_imp`: two defining maps of a regular level have the same
-  tangent kernels along it.
+* {forward}`TauCeti.regularLevelChartAt` and {forward}`TauCeti.regularLevelChartedSpace`: the
+  preferred charts and the atlas of a regular level.
+* {forward}`TauCeti.regularLevelChartAt_apply`, {forward}`TauCeti.regularLevelChartAt_source`,
+  {forward}`TauCeti.regularLevelChartAt_symm_zero`,
+  {forward}`TauCeti.mem_regularLevelChartAt_target_iff` and
+  {forward}`TauCeti.coe_regularLevelChartAt_symm_apply`: the chart formulas.
+* {forward}`TauCeti.isManifold_regularLevel`: the level is a manifold of dimension
+  $`\dim E - \dim F`.
+* {forward}`TauCeti.isImmersionOfComplement_coe_regularLevel` and
+  {forward}`TauCeti.isSmoothEmbedding_coe_regularLevel`: the inclusion of the level is an immersion
+  with complement $`F` and a smooth embedding.
+* {forward}`TauCeti.range_mfderiv_coe_regularLevel`: the tangent space of the level at $`x` is the
+  kernel of the differential of $`f` at $`x`.
+* {forward}`TauCeti.ker_mfderiv_eq_of_forall_eq_imp`: two defining maps of a regular level have the
+  same tangent kernels along it.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Corollary 5.14 (regular level sets) and Proposition 5.38 (their tangent
   spaces).
 -/
@@ -97,14 +105,14 @@ variable {𝕜 E H M F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpac
 namespace RegularLevel
 
 variable (I f c) in
-/-- The section `f - c` of the trivial bundle with fibre `F` over the base point `0`, on the
-self-modelled copy of `M`. -/
+/-- The section $`f - c` of the trivial bundle with fibre {lean}`F` over the base point $`0`, on the
+self-modelled copy of {lean}`M`. -/
 private noncomputable def sec (y : BoundarylessModel I M) :
     Bundle.Trivial 𝕜 F ((fun _ ↦ (0 : 𝕜)) y) :=
   f ((BoundarylessModel.homeomorph I M).symm y) - c
 
 variable (I f c) in
-/-- The zero set of `f - c` on the self-modelled copy is the level `f⁻¹(c)`. -/
+/-- The zero set of $`f - c` on the self-modelled copy is the level $`f^{-1}(c)`. -/
 private noncomputable def zeroHomeomorph :
     ↥{y : BoundarylessModel I M | sec I f c y = 0} ≃ₜ {x : M // f x = c} :=
   (BoundarylessModel.homeomorph I M).symm.subtype fun y ↦ by
@@ -120,8 +128,8 @@ private theorem coe_zeroHomeomorph_symm (x : {x : M // f x = c}) :
 
 variable [I.Boundaryless] [ChartedSpace H M]
 
-/-- A zero lies in the preferred chart source of the copy at `z` exactly when the corresponding
-point of the level lies in the preferred chart source of `M`. -/
+/-- A zero lies in the preferred chart source of the copy at {lean}`z` exactly when the
+corresponding point of the level lies in the preferred chart source of {lean}`M`. -/
 private theorem mem_chartAt_source_iff (z w : ↥{y : BoundarylessModel I M | sec I f c y = 0}) :
     w.val ∈ (chartAt E z.val).source ↔
       (zeroHomeomorph I f c w : M) ∈ (chartAt H (zeroHomeomorph I f c z : M)).source := by
@@ -132,8 +140,8 @@ private theorem chartAt_self (z : ↥{y : BoundarylessModel I M | sec I f c y = 
     chartAt E z.val z.val = extChartAt I (zeroHomeomorph I f c z : M) (zeroHomeomorph I f c z) := by
   rw [BoundarylessModel.chartAt_apply, coe_zeroHomeomorph]
 
-/-- The trivialization coordinate of `f - c` in the preferred chart is `f - c` read in the
-preferred extended chart of `M`. -/
+/-- The trivialization coordinate of $`f - c` in the preferred chart is $`f - c` read in the
+preferred extended chart of {lean}`M`. -/
 private theorem coord_eq (z : ↥{y : BoundarylessModel I M | sec I f c y = 0}) :
     (fun y ↦ ((trivializationAt F (Bundle.Trivial 𝕜 F) ((fun _ ↦ (0 : 𝕜)) z.val))
       ⟨(fun _ ↦ (0 : 𝕜)) ((chartAt E z.val).symm y), sec I f c ((chartAt E z.val).symm y)⟩).2) =
@@ -146,7 +154,7 @@ private theorem coord_eq (z : ↥{y : BoundarylessModel I M | sec I f c y = 0}) 
 
 variable [NormedSpace 𝕜 F]
 
-/-- The section-zero linearization at a zero: the preferred-chart derivative of `f`. -/
+/-- The section-zero linearization at a zero: the preferred-chart derivative of {lean}`f`. -/
 private noncomputable abbrev linearization (z : ↥{y : BoundarylessModel I M | sec I f c y = 0}) :
     E →L[𝕜] F :=
   fderiv 𝕜 (f ∘ (extChartAt I (zeroHomeomorph I f c z : M)).symm)
@@ -179,8 +187,8 @@ private theorem isFredholm_linearization (z : ↥{y : BoundarylessModel I M | se
   ContinuousLinearMap.isFredholm_of_finiteDimensional _
 
 omit [FiniteDimensional 𝕜 F] in
-/-- The kernel of the section-zero linearization at a zero, of dimension `dim E - dim F`,
-identified with the model `Fin n → 𝕜`. -/
+/-- The kernel of the section-zero linearization at a zero, of dimension $`\dim E - \dim F`,
+identified with the model {lean}`Fin n → 𝕜`. -/
 private noncomputable abbrev kerEquiv (hreg : IsRegularValue I 𝓘(𝕜, F) f c)
     (hn : finrank 𝕜 E - finrank 𝕜 F = n) (z : ↥{y : BoundarylessModel I M | sec I f c y = 0}) :
     (linearization z).ker ≃L[𝕜] (Fin n → 𝕜) :=
@@ -189,7 +197,7 @@ private noncomputable abbrev kerEquiv (hreg : IsRegularValue I 𝓘(𝕜, F) f c
       |>.finrank_ker_fderiv_comp_extChartAt_symm_add_finrank)).trans hn)
 
 /-- The implicit-function chart and regular neighbourhood of the section-zero chart at a zero are
-those of `f - c` read in the preferred extended chart of `M`. -/
+those of $`f - c` read in the preferred extended chart of {lean}`M`. -/
 private theorem implicit_coord_eq (hf : ∀ x, f x = c → ContMDiffAt I 𝓘(𝕜, F) 1 f x)
     (hreg : IsRegularValue I 𝓘(𝕜, F) f c) (z : ↥{y : BoundarylessModel I M | sec I f c y = 0}) :
     let x := (zeroHomeomorph I f c z : M)
@@ -222,10 +230,12 @@ local instance instCompleteSpaceRegularLevelDomain : CompleteSpace E :=
 local instance instCompleteSpaceRegularLevelCodomain : CompleteSpace F :=
   FiniteDimensional.completeSpace 𝕜 F
 
-/-- The preferred chart at a point `x` of a regular level `f⁻¹(c)`, modelled on `Fin n → 𝕜` for
-`n = dim E - dim F`: the section-zero chart of `f - c` at `x`. It reads a point `w` as the kernel
-component of `extChartAt I x w - extChartAt I x x` for the derivative of `f` in the preferred
-extended chart at `x` (`TauCeti.regularLevelChartAt_apply`). -/
+/-- The preferred chart at a point {lean}`x` of a regular level $`f^{-1}(c)`, modelled on
+{lean}`Fin n → 𝕜` for $`n = \dim E - \dim F`: the section-zero chart of $`f - c` at {lean}`x`. It
+reads a point $`w` as the kernel component of
+$`\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)` for the derivative of
+{lean}`f` in the preferred extended chart at {lean}`x`
+({forward}`TauCeti.regularLevelChartAt_apply`). -/
 noncomputable def regularLevelChartAt (x : {x : M // f x = c}) :
     OpenPartialHomeomorph {x : M // f x = c} (Fin n → 𝕜) :=
   (zeroHomeomorph I f c).symm.transOpenPartialHomeomorph
@@ -233,8 +243,8 @@ noncomputable def regularLevelChartAt (x : {x : M // f x = c}) :
       (fun z ↦ (isFredholm_linearization z).closedComplemented_ker) (kerEquiv hreg hn)
       ((zeroHomeomorph I f c).symm x))
 
-/-- The preferred chart at the point of the level corresponding to a zero `z` of `f - c` is the
-section-zero chart at `z`, transported along the level homeomorphism. -/
+/-- The preferred chart at the point of the level corresponding to a zero {lean}`z` of $`f - c` is
+the section-zero chart at {lean}`z`, transported along the level homeomorphism. -/
 private theorem regularLevelChartAt_zeroHomeomorph
     (z : ↥{y : BoundarylessModel I M | sec I f c y = 0}) :
     regularLevelChartAt hf hreg hn (zeroHomeomorph I f c z) =
@@ -251,8 +261,9 @@ theorem mem_regularLevelChartAt_source (x : {x : M // f x = c}) :
   exact mem_sectionZeroChartAt_source _ _ _ _ (fun _ ↦ continuousAt_const)
     (fun _ ↦ mem_baseSet_trivializationAt F (Bundle.Trivial 𝕜 F) _) _
 
-/-- The atlas of a regular level `f⁻¹(c)`: the section-zero atlas of `f - c`, with preferred
-charts `TauCeti.regularLevelChartAt`. It is modelled on `Fin n → 𝕜` for `n = dim E - dim F`. -/
+/-- The atlas of a regular level $`f^{-1}(c)`: the section-zero atlas of $`f - c`, with preferred
+charts {name}`TauCeti.regularLevelChartAt`. It is modelled on {lean}`Fin n → 𝕜` for
+$`n = \dim E - \dim F`. -/
 @[irreducible]
 noncomputable def regularLevelChartedSpace : ChartedSpace (Fin n → 𝕜) {x : M // f x = c} where
   atlas := range (regularLevelChartAt hf hreg hn)
@@ -260,7 +271,7 @@ noncomputable def regularLevelChartedSpace : ChartedSpace (Fin n → 𝕜) {x : 
   mem_chart_source := mem_regularLevelChartAt_source hf hreg hn
   chart_mem_atlas := mem_range_self
 
-/-- The installed preferred charts are `TauCeti.regularLevelChartAt`. -/
+/-- The installed preferred charts are {name}`TauCeti.regularLevelChartAt`. -/
 @[simp]
 theorem regularLevelChartedSpace_chartAt (x : {x : M // f x = c}) :
     @chartAt (Fin n → 𝕜) _ {x : M // f x = c} _ (regularLevelChartedSpace hf hreg hn) x =
@@ -276,9 +287,10 @@ theorem regularLevelChartedSpace_atlas :
   unfold atlas regularLevelChartedSpace
   rfl
 
-/-- The preferred chart at `x` reads the displacement `extChartAt I x w - extChartAt I x x` through
-the chosen projection onto the kernel of the preferred-chart derivative `D` of `f` at `x`,
-followed by the identification of that kernel with `Fin n → 𝕜`. -/
+/-- The preferred chart at {lean}`x` reads the displacement
+$`\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)` through the chosen
+projection onto the kernel of the preferred-chart derivative $`D` of {lean}`f` at {lean}`x`,
+followed by the identification of that kernel with {lean}`Fin n → 𝕜`. -/
 theorem regularLevelChartAt_apply (x w : {x : M // f x = c}) :
     regularLevelChartAt hf hreg hn x w =
       let D := fderiv 𝕜 (f ∘ (extChartAt I (x : M)).symm) (extChartAt I (x : M) x)
@@ -305,16 +317,16 @@ theorem mem_regularLevelChartAt_target (x : {x : M // f x = c}) :
   regularLevelChartAt_apply_self hf hreg hn x ▸
     (regularLevelChartAt hf hreg hn x).map_source (mem_regularLevelChartAt_source hf hreg hn x)
 
-/-- The inverse preferred chart at `x` sends the origin to `x`. -/
+/-- The inverse preferred chart at {lean}`x` sends the origin to {lean}`x`. -/
 @[simp]
 theorem regularLevelChartAt_symm_zero (x : {x : M // f x = c}) :
     (regularLevelChartAt hf hreg hn x).symm 0 = x := by
   rw [← regularLevelChartAt_apply_self hf hreg hn x]
   exact (regularLevelChartAt hf hreg hn x).left_inv (mem_regularLevelChartAt_source hf hreg hn x)
 
-/-- The source of the preferred chart at `x`: points of the level in the preferred chart of `M`
-at `x` whose extended coordinates lie in the source of the implicit-function chart of `f - c` and
-in the neighbourhood where its derivative stays invertible. -/
+/-- The source of the preferred chart at {lean}`x`: points of the level in the preferred chart of
+{lean}`M` at {lean}`x` whose extended coordinates lie in the source of the implicit-function chart
+of $`f - c` and in the neighbourhood where its derivative stays invertible. -/
 @[simp]
 theorem regularLevelChartAt_source (x : {x : M // f x = c}) :
     (regularLevelChartAt hf hreg hn x).source =
@@ -342,9 +354,10 @@ theorem regularLevelChartAt_source (x : {x : M // f x = c}) :
     Bundle.Trivial.fiberBundle_trivializationAt', Bundle.Trivial.trivialization_baseSet,
     preimage_univ, interior_univ, mem_univ, and_true]
 
-/-- The target of the preferred chart at `x`: model points `k` whose kernel vector `K.symm k`
-gives a point `(0, K.symm k)` of the implicit-function chart target of `f - c`, whose inverse lies
-in the regular neighbourhood and in the target of the preferred extended chart at `x`. -/
+/-- The target of the preferred chart at {lean}`x`: model points {lean}`k` whose kernel vector
+$`K^{-1}(k)` gives a point $`(0, K^{-1}(k))` of the implicit-function chart target of $`f - c`,
+whose inverse lies in the regular neighbourhood and in the target of the preferred extended chart at
+{lean}`x`. -/
 @[simp]
 theorem mem_regularLevelChartAt_target_iff (x : {x : M // f x = c}) (k : Fin n → 𝕜) :
     k ∈ (regularLevelChartAt hf hreg hn x).target ↔
@@ -375,8 +388,9 @@ theorem mem_regularLevelChartAt_target_iff (x : {x : M // f x = c}) (k : Fin n �
     Bundle.Trivial.fiberBundle_trivializationAt', Bundle.Trivial.trivialization_baseSet,
     preimage_univ, interior_univ, mem_univ, and_true]
 
-/-- On its target, the inverse preferred chart at `x` is the inverse preferred extended chart of
-`M` at `x`, applied to the inverse implicit-function chart of `f - c` on the zero slice. -/
+/-- On its target, the inverse preferred chart at {lean}`x` is the inverse preferred extended chart
+of {lean}`M` at {lean}`x`, applied to the inverse implicit-function chart of $`f - c` on the zero
+slice. -/
 theorem coe_regularLevelChartAt_symm_apply (x : {x : M // f x = c}) {k : Fin n → 𝕜}
     (hk : k ∈ (regularLevelChartAt hf hreg hn x).target) :
     ((regularLevelChartAt hf hreg hn x).symm k : M) =
@@ -405,9 +419,9 @@ theorem coe_regularLevelChartAt_symm_apply (x : {x : M // f x = c}) {k : Fin n �
   -- the preferred-chart derivative at `x`.
   rfl
 
-/-- The coordinate smoothness input of the section-zero atlas of `f - c`: when `f` is `C^m` at the
-points of the level, the trivialization coordinate of `f - c` is `C^m` in the preferred chart of
-the self-modelled copy at every zero of its chart domain. -/
+/-- The coordinate smoothness input of the section-zero atlas of $`f - c`: when {lean}`f` is $`C^m`
+at the points of the level, the trivialization coordinate of $`f - c` is $`C^m` in the preferred
+chart of the self-modelled copy at every zero of its chart domain. -/
 private theorem contDiffAt_coord {m : ℕ∞ω} [IsManifold I m M]
     (hfm : ∀ x, f x = c → ContMDiffAt I 𝓘(𝕜, F) m f x) :
     m ≠ 0 → ∀ z w : ↥{y : BoundarylessModel I M | sec I f c y = 0},
@@ -430,7 +444,7 @@ private theorem contDiffAt_coord {m : ℕ∞ω} [IsManifold I m M]
 
 /-! ### The level as a submanifold -/
 
-/-- The section-zero atlas of `f - c` on the zero set in the self-modelled copy. -/
+/-- The section-zero atlas of $`f - c` on the zero set in the self-modelled copy. -/
 private noncomputable abbrev zeroChartedSpace :
     ChartedSpace (Fin n → 𝕜) ↥{y : BoundarylessModel I M | sec I f c y = 0} :=
   sectionZeroChartedSpace (hasStrictFDerivAt_coord hf) (surjective_linearization hreg)
@@ -438,7 +452,7 @@ private noncomputable abbrev zeroChartedSpace :
     (fun _ ↦ continuousAt_const)
     (fun _ ↦ mem_baseSet_trivializationAt F (Bundle.Trivial 𝕜 F) _)
 
-/-- The atlas of the level is the section-zero atlas of `f - c`, pulled back along the
+/-- The atlas of the level is the section-zero atlas of $`f - c`, pulled back along the
 identification of the level with the zero set. -/
 private theorem regularLevelChartedSpace_eq_pullbackChartedSpace :
     regularLevelChartedSpace hf hreg hn =
@@ -457,8 +471,8 @@ private theorem regularLevelChartedSpace_eq_pullbackChartedSpace :
       (Eq.trans ?_ (Homeomorph.pullbackChartedSpace_chartAt _ x).symm)
     rw [sectionZeroChartedSpace_chartAt, regularLevelChartAt]
 
-/-- A regular level `f⁻¹(c)` of a map which is `C^m` at the points of the level, with `m ≥ 1`, is
-a `C^m` manifold of dimension `dim E - dim F` for its preferred atlas. -/
+/-- A regular level $`f^{-1}(c)` of a map which is $`C^m` at the points of the level, with
+$`m \ge 1`, is a $`C^m` manifold of dimension $`\dim E - \dim F` for its preferred atlas. -/
 theorem isManifold_regularLevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ∀ x, f x = c → ContMDiffAt I 𝓘(𝕜, F) m f x) (hreg : IsRegularValue I 𝓘(𝕜, F) f c)
     (hn : finrank 𝕜 E - finrank 𝕜 F = n) :
@@ -474,10 +488,10 @@ theorem isManifold_regularLevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
   rw [regularLevelChartedSpace_eq_pullbackChartedSpace]
   exact (zeroHomeomorph I f c).symm.pullback_isManifold _ m
 
-/-- **The inclusion of a regular level is an immersion with complement `F`.** For the preferred
-atlas `TauCeti.regularLevelChartedSpace`, the inclusion of a regular level `f⁻¹(c)` of a map which
-is `C^m` at the points of the level, `m ≥ 1`, is a `C^m` immersion whose normal forms have the
-space `F` of values of `f` as complement. -/
+/-- *The inclusion of a regular level is an immersion with complement {lean}`F`.* For the preferred
+atlas {name}`TauCeti.regularLevelChartedSpace`, the inclusion of a regular level $`f^{-1}(c)` of a
+map which is $`C^m` at the points of the level, $`m \ge 1`, is a $`C^m` immersion whose normal forms
+have the space {lean}`F` of values of {lean}`f` as complement. -/
 theorem isImmersionOfComplement_coe_regularLevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ∀ x, f x = c → ContMDiffAt I 𝓘(𝕜, F) m f x) (hreg : IsRegularValue I 𝓘(𝕜, F) f c)
     (hn : finrank 𝕜 E - finrank 𝕜 F = n) :
@@ -509,9 +523,9 @@ theorem isImmersionOfComplement_coe_regularLevel {m : ℕ∞ω} [IsManifold I m 
   rw [hcomp]
   exact isImmersionOfComplement_comp_diffeomorph _ hZ
 
-/-- **A regular level is an embedded submanifold.** For the preferred atlas
-`TauCeti.regularLevelChartedSpace`, the inclusion of a regular level `f⁻¹(c)` of a map which is
-`C^m` at the points of the level, `m ≥ 1`, is a `C^m` smooth embedding. -/
+/-- *A regular level is an embedded submanifold.* For the preferred atlas
+{name}`TauCeti.regularLevelChartedSpace`, the inclusion of a regular level $`f^{-1}(c)` of a map
+which is $`C^m` at the points of the level, $`m \ge 1`, is a $`C^m` smooth embedding. -/
 theorem isSmoothEmbedding_coe_regularLevel {m : ℕ∞ω} [IsManifold I m M] (hm : 1 ≤ m)
     (hfm : ∀ x, f x = c → ContMDiffAt I 𝓘(𝕜, F) m f x) (hreg : IsRegularValue I 𝓘(𝕜, F) f c)
     (hn : finrank 𝕜 E - finrank 𝕜 F = n) :
@@ -521,9 +535,10 @@ theorem isSmoothEmbedding_coe_regularLevel {m : ℕ∞ω} [IsManifold I m M] (hm
   ⟨(isImmersionOfComplement_coe_regularLevel hm hfm hreg hn).isImmersion,
     Topology.IsEmbedding.subtypeVal⟩
 
-/-- **The tangent space of a regular level is the kernel of `df`.** At a point `x` of a regular
-level `f⁻¹(c)`, the differential of the inclusion, for the preferred atlas
-`TauCeti.regularLevelChartedSpace`, has range the kernel of the differential of `f` at `x`. -/
+/-- *The tangent space of a regular level is the kernel of $`df`.* At a point {lean}`x` of a regular
+level $`f^{-1}(c)`, the differential of the inclusion, for the preferred atlas
+{name}`TauCeti.regularLevelChartedSpace`, has range the kernel of the differential of {lean}`f` at
+{lean}`x`. -/
 theorem range_mfderiv_coe_regularLevel [IsManifold I 1 M] (x : {x : M // f x = c}) :
     letI := regularLevelChartedSpace hf hreg hn
     (mfderiv 𝓘(𝕜, Fin n → 𝕜) I (Subtype.val : {x : M // f x = c} → M) x).range =
@@ -538,10 +553,10 @@ theorem range_mfderiv_coe_regularLevel [IsManifold I 1 M] (x : {x : M // f x = c
   rw [finrank_fin_fun]
   omega
 
-/-- **Two defining maps of a regular level have the same tangent kernels.** If the regular level
-`f⁻¹(c)` of a map which is `C¹` near the level is contained in the level `g⁻¹(c')` of a second map
-into the same space, then `ker dg_x = ker df_x` at each of its points `x` which is a regular point
-of `g`. -/
+/-- *Two defining maps of a regular level have the same tangent kernels.* If the regular level
+$`f^{-1}(c)` of a map which is $`C^1` near the level is contained in the level $`g^{-1}(c')` of a
+second map into the same space, then $`\ker dg_x = \ker df_x` at each of its points {lean}`x` which
+is a regular point of {lean}`g`. -/
 theorem ker_mfderiv_eq_of_forall_eq_imp [IsManifold I 1 M]
     (hf : ∀ x, f x = c → ContMDiffAt I 𝓘(𝕜, F) 1 f x) (hreg : IsRegularValue I 𝓘(𝕜, F) f c)
     {g : M → F} {c' : F} (hfg : ∀ x, f x = c → g x = c') {x : M} (hx : f x = c)

@@ -10,69 +10,78 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
 public import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 public import TauCeti.Geometry.Manifold.PontryaginThom.Basic
 public import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree of a Pontryagin–Thom collapse along a map meeting the core once
 
-Let `τ : S × ℝᵏ → Q` be a framed tube around `f : S → Q` with compact core `S`, and let
-`c : Q → Sᵏ` be its Pontryagin–Thom collapse onto the sphere
-(`TauCeti.pontryaginThomSphereMap`). The core is exactly the preimage under `c` of the image
-`c₀` of the origin of `ℝᵏ` (`TauCeti.IsFramedTube.pontryaginThomSphereMap_eq_iff`).
+Let $`\tau : S \times \mathbb{R}^k \to Q` be a framed tube around $`f : S \to Q` with compact core
+$`S`, and let $`c : Q \to S^k` be its Pontryagin–Thom collapse onto the sphere
+({name}`TauCeti.pontryaginThomSphereMap`). The core is exactly the preimage under $`c` of the image
+$`c_0` of the origin of $`\mathbb{R}^k`
+({forward}`TauCeti.IsFramedTube.pontryaginThomSphereMap_eq_iff`).
 
-Let `σ : M → Q` be a map from a compact oriented `k`-manifold, `k ≥ 1`. The fibre of
-`c ∘ σ : M → Sᵏ` over `c₀` is the set `σ⁻¹(f(S))` of points where `σ` meets the core. When it is
-finite, the degree of `c ∘ σ` is the sum of the local indices of `c ∘ σ` over these points
-(`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_sum_localIndex`). This is the
-intersection number of `σ` with the framed submanifold `f(S)`: by the identity
-`(c ∘ σ)_*[M] = deg (c ∘ σ) • [Sᵏ]` it computes the effect of the collapse on the fundamental class
-carried by `σ`.
+Let $`\sigma : M \to Q` be a map from a compact oriented $`k`-manifold, $`k \ge 1`. The fibre of
+$`c \circ \sigma : M \to S^k` over $`c_0` is the set $`\sigma^{-1}(f(S))` of points where $`\sigma`
+meets the core. When it is finite, the degree of $`c \circ \sigma` is the sum of the local indices
+of $`c \circ \sigma` over these points
+({forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_sum_localIndex`). This is the
+intersection number of $`\sigma` with the framed submanifold $`f(S)`: by the identity
+$`(c \circ \sigma)_*[M] = \operatorname{deg}(c \circ \sigma) \cdot [S^k]` it computes the effect of
+the collapse on the fundamental class carried by $`\sigma`.
 
-Suppose now that `σ` meets the core in exactly one point `x`, and that `c ∘ σ` is a local
-homeomorphism at `x`. For a smooth tube and a smooth `σ` transverse to the core at `x`, the inverse
-function theorem in the normal coordinate of the tube gives this hypothesis; here it is assumed in
-its topological form. Then `x` is the only preimage of `c₀` under `c ∘ σ`, the local index there is
-`±1`, and so the degree of `c ∘ σ` is `±1`
-(`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one`). For connected
-`M` the composite `c ∘ σ` therefore induces a bijection `Hₖ(M; ℤ) → Hₖ(Sᵏ; ℤ)`
-(`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp`). For `M = Sᵏ`
-with `k ≥ 2` the orientation comes from simple connectivity, and the self-map `c ∘ σ` of the sphere
-induces a bijection on `Hₖ(Sᵏ; ℤ)`
-(`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp_sphere`), as in
-the proof of Lemma 7.6 of Barraud–Damian–Humilière–Oancea.
+Suppose now that $`\sigma` meets the core in exactly one point $`x`, and that $`c \circ \sigma` is a
+local homeomorphism at $`x`. For a smooth tube and a smooth $`\sigma` transverse to the core at
+$`x`, the inverse function theorem in the normal coordinate of the tube gives this hypothesis; here
+it is assumed in its topological form. Then $`x` is the only preimage of $`c_0` under
+$`c \circ \sigma`, the local index there is $`\pm1`, and so the degree of $`c \circ \sigma` is
+$`\pm1` ({forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one`).
+For connected $`M` the composite $`c \circ \sigma` therefore induces a bijection
+$`H_k(M; \mathbb{Z}) \to H_k(S^k; \mathbb{Z})`
+({forward}`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp`). For
+$`M = S^k` with $`k \ge 2` the orientation comes from simple connectivity, and the self-map
+$`c \circ \sigma` of the sphere induces a bijection on $`H_k(S^k; \mathbb{Z})`
+({forward}`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp_sphere`),
+as in the proof of Lemma 7.6 of Barraud–Damian–Humilière–Oancea.
 
-Near an isolated point `s` of the core, the collapse is read on `ℝᵏ` through the framing
-`v ↦ τ (s, v)` (`TauCeti.IsFramedTube.framing`), along which it is the chart `ℝᵏ → Sᵏ` of the
-complement of the basepoint (`TauCeti.IsFramedTube.pontryaginThomSphereMap_comp_framing`). By the
-chain rule, its local index at `f s` is the sign of this chart times the sign of the framing, both
-read against one orientation of `ℝᵏ`
-(`TauCeti.IsFramedTube.localIndex_pontryaginThomSphereMap_eq_localIndex_mul_localIndex`).
+Near an isolated point $`s` of the core, the collapse is read on $`\mathbb{R}^k` through the framing
+$`v \mapsto \tau (s, v)` ({name}`TauCeti.IsFramedTube.framing`), along which it is the chart
+$`\mathbb{R}^k \to S^k` of the complement of the basepoint
+({name}`TauCeti.IsFramedTube.pontryaginThomSphereMap_comp_framing`). By the chain rule, its local
+index at $`f(s)` is the sign of this chart times the sign of the framing, both read against one
+orientation of $`\mathbb{R}^k`
+({forward}`TauCeti.IsFramedTube.localIndex_pontryaginThomSphereMap_eq_localIndex_mul_localIndex`).
 
-A framed point of a compact oriented `k`-manifold `M` is the case `σ = id` with a core of a single
-point: the collapse `M → Sᵏ` is the inverse of the chart `v ↦ τ (x, v)` near the point, so it has
-degree `±1` (`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one`).
+A framed point of a compact oriented $`k`-manifold $`M` is the case $`\sigma = id` with a core of a
+single point: the collapse $`M \to S^k` is the inverse of the chart $`v \mapsto \tau (x, v)` near
+the point, so it has degree $`\pm1`
+({forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one`).
 
 ## Main results
 
-* `TauCeti.IsFramedTube.pontryaginThomSphereMap_eq_iff`: the core is the fibre of the collapse
-  over the image of the origin.
-* `TauCeti.IsFramedTube.localIndex_pontryaginThomSphereMap_eq_localIndex_mul_localIndex`: the
-  local index of the collapse at an isolated point of the core is the sign of the chart of the
+* {forward}`TauCeti.IsFramedTube.pontryaginThomSphereMap_eq_iff`: the core is the fibre of the
+  collapse over the image of the origin.
+* {forward}`TauCeti.IsFramedTube.localIndex_pontryaginThomSphereMap_eq_localIndex_mul_localIndex`:
+  the local index of the collapse at an isolated point of the core is the sign of the chart of the
   sphere times the sign of the framing.
-* `TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_sum_localIndex`: the degree of
-  `c ∘ σ` is the sum of the local indices over the points where `σ` meets the core.
-* `TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one`: a map meeting
-  the core once, at a point where its composite with the collapse is a local homeomorphism, has
-  composite of degree `±1`.
-* `TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one`: the collapse of a
-  framed point has degree `±1`.
-* `TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp`: for connected
-  `M`, such a composite is bijective on `Hₖ(-; ℤ)`; the variant
-  `TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp_sphere` treats
-  `M = Sᵏ`, `k ≥ 2`, with no orientation hypotheses.
+* {forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_sum_localIndex`: the degree
+  of $`c \circ \sigma` is the sum of the local indices over the points where $`\sigma` meets the
+  core.
+* {forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one`: a map
+  meeting the core once, at a point where its composite with the collapse is a local homeomorphism,
+  has composite of degree $`\pm1`.
+* {forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one`: the collapse
+  of a framed point has degree $`\pm1`.
+* {forward}`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp`: for
+  connected $`M`, such a composite is bijective on $`H_k(-; \mathbb{Z})`; the variant
+  {forward}`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp_sphere`
+  treats $`M = S^k`, $`k \ge 2`, with no orientation hypotheses.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia,
   1965, §§5 and 7.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §7, proof of Lemma 7.6.
@@ -89,9 +98,9 @@ namespace IsFramedTube
 variable {S Q : Type} [TopologicalSpace S] [CompactSpace S] [TopologicalSpace Q] [T2Space Q]
   {k : ℕ} {f : S → Q} {τ : S × (Fin k → ℝ) → Q}
 
-/-- **The core is the fibre of the collapse over the image of the origin.** A point of `Q` is sent
-by the collapse onto the sphere to the image of the origin of `ℝᵏ` exactly when it lies on the core
-of the framed tube. -/
+/-- *The core is the fibre of the collapse over the image of the origin.* A point of {lean}`Q` is
+sent by the collapse onto the sphere to the image of the origin of $`\mathbb{R}^k` exactly when it
+lies on the core of the framed tube. -/
 theorem pontryaginThomSphereMap_eq_iff (h : IsFramedTube f τ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) {m : Q} :
     pontryaginThomSphereMap h.isOpenEmbedding s₀ m = onePointHomeomorphSphere k s₀ (0 : Fin k → ℝ)
@@ -110,9 +119,10 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 omit [CompactSpace S] in
 include hE in
-/-- **The sign of a framing.** The framing `v ↦ τ (s, v)` at an isolated point `s` of the core of
-a framed tube in an oriented `k`-manifold is an open embedding of `ℝᵏ`, so its local index at the
-origin, read against an orientation `oV` of `ℝᵏ`, is `1` or `-1`. -/
+/-- *The sign of a framing.* The framing $`v \mapsto \tau (s, v)` at an isolated point {lean}`s` of
+the core of a framed tube in an oriented {lean}`k`-manifold is an open embedding of $`\mathbb{R}^k`,
+so its local index at the origin, read against an orientation {lean}`oV` of $`\mathbb{R}^k`, is $`1`
+or $`-1`. -/
 theorem localIndex_framing_eq_one_or_eq_neg_one (h : IsFramedTube f τ) {s : S}
     (hs : IsOpen ({s} : Set S)) :
     oV.localIndex o (h.framing s) 0 = 1 ∨ oV.localIndex o (h.framing s) 0 = -1 :=
@@ -120,14 +130,16 @@ theorem localIndex_framing_eq_one_or_eq_neg_one (h : IsFramedTube f τ) {s : S}
     (h.isOpenEmbedding_framing hs).isLocalHomeomorph.isLocalHomeomorphOn (mem_univ 0)
 
 include hE in
-/-- **The local index of the collapse at a framed point is the sign of the chart times the sign of
-its framing.** Let `τ : S × ℝᵏ → Q` be a framed tube in an oriented `k`-manifold around a core
-`f : S → Q`, and let `s` be an isolated point of `S`. Fix an orientation `oV` of `ℝᵏ`. The local
-index of the collapse `Q → Sᵏ` at `f s` is the product of two signs: that of the chart `ℝᵏ → Sᵏ` of
-the complement of the basepoint, comparing `oV` with the orientation of the sphere, and that of the
-framing `v ↦ τ (s, v)` at the origin, comparing `oV` with the orientation of `Q`. The product does
-not depend on `oV`. So the local index is `1` exactly when the framing at `f s` and the chart of the
-sphere induce the same orientation on `ℝᵏ`. -/
+/-- *The local index of the collapse at a framed point is the sign of the chart times the sign of
+its framing.* Let $`\tau : S \times \mathbb{R}^k \to Q` be a framed tube in an oriented
+{lean}`k`-manifold around a core $`f : S \to Q`, and let {lean}`s` be an isolated point of
+{lean}`S`. Fix an orientation {lean}`oV` of $`\mathbb{R}^k`. The local index of the collapse
+$`Q \to S^k` at {lean}`f s` is the product of two signs: that of the chart $`\mathbb{R}^k \to S^k`
+of the complement of the basepoint, comparing {lean}`oV` with the orientation of the sphere, and
+that of the framing $`v \mapsto \tau (s, v)` at the origin, comparing {lean}`oV` with the
+orientation of {lean}`Q`. The product does not depend on {lean}`oV`. So the local index is $`1`
+exactly when the framing at {lean}`f s` and the chart of the sphere induce the same orientation on
+$`\mathbb{R}^k`. -/
 theorem localIndex_pontryaginThomSphereMap_eq_localIndex_mul_localIndex (h : IsFramedTube f τ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) {s : S} (hs : IsOpen ({s} : Set S)) :
     o.localIndex o' (pontryaginThomSphereMap h.isOpenEmbedding s₀) (f s) =
@@ -149,10 +161,11 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     (EuclideanSpace ℝ (Fin k)) k)
   (hE : finrank ℝ E = k)
 
-/-- **The degree of a collapse along a map is an intersection number.** Let `σ : M → Q` be a map
-from a compact oriented `k`-manifold, `k ≥ 1`, meeting the core of a framed tube with fibre `ℝᵏ` in
-finitely many points. Then the degree of the composite of `σ` with the Pontryagin–Thom collapse onto
-`Sᵏ` is the sum of the local indices of this composite at these points. -/
+/-- *The degree of a collapse along a map is an intersection number.* Let $`\sigma : M \to Q` be a
+map from a compact oriented {lean}`k`-manifold, $`k \ge 1`, meeting the core of a framed tube with
+fibre $`\mathbb{R}^k` in finitely many points. Then the degree of the composite of {lean}`σ` with
+the Pontryagin–Thom collapse onto $`S^k` is the sum of the local indices of this composite at these
+points. -/
 theorem degree_pontryaginThomSphereMap_comp_eq_sum_localIndex (h : IsFramedTube f τ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) (hk : 1 ≤ k) (σ : C(M, Q))
     (hσ : (σ ⁻¹' range f).Finite) :
@@ -168,10 +181,11 @@ theorem degree_pontryaginThomSphereMap_comp_eq_sum_localIndex (h : IsFramedTube 
     (hpre ▸ hσ : (_ ⁻¹' {onePointHomeomorphSphere k s₀ (0 : Fin k → ℝ)}).Finite)]
   exact Finset.sum_congr (Finite.toFinset_inj.2 hpre) fun _ _ ↦ rfl
 
-/-- **A map meeting the core once has collapse of degree `±1`.** Let `σ : M → Q` be a map from a
-compact oriented `k`-manifold, `k ≥ 1`, meeting the core of a framed tube with fibre `ℝᵏ` in the
-single point `x`. If the composite of `σ` with the Pontryagin–Thom collapse onto `Sᵏ` is a local
-homeomorphism at `x`, then this composite has degree `1` or `-1`. -/
+/-- *A map meeting the core once has collapse of degree $`\pm1`.* Let $`\sigma : M \to Q` be a map
+from a compact oriented {lean}`k`-manifold, $`k \ge 1`, meeting the core of a framed tube with fibre
+$`\mathbb{R}^k` in the single point {lean}`x`. If the composite of {lean}`σ` with the
+Pontryagin–Thom collapse onto $`S^k` is a local homeomorphism at {lean}`x`, then this composite has
+degree $`1` or $`-1`. -/
 theorem degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one (h : IsFramedTube f τ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) (hk : 1 ≤ k) (σ : C(M, Q)) {x : M}
     (hx : σ ⁻¹' range f = {x})
@@ -192,10 +206,11 @@ theorem degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one (h : IsFramedTu
     (map_continuous _).isProperMap hfib hσ (mem_singleton x)
 
 include o o' hE in
-/-- **A map meeting the core once is detected on homology.** Let `σ : M → Q` be a map from a
-compact connected oriented `k`-manifold, `k ≥ 1`, meeting the core of a framed tube with fibre `ℝᵏ`
-in the single point `x`. If the composite of `σ` with the Pontryagin–Thom collapse onto `Sᵏ` is a
-local homeomorphism at `x`, then this composite induces a bijection `Hₖ(M; ℤ) → Hₖ(Sᵏ; ℤ)`. -/
+/-- *A map meeting the core once is detected on homology.* Let $`\sigma : M \to Q` be a map from a
+compact connected oriented {lean}`k`-manifold, $`k \ge 1`, meeting the core of a framed tube with
+fibre $`\mathbb{R}^k` in the single point {lean}`x`. If the composite of {lean}`σ` with the
+Pontryagin–Thom collapse onto $`S^k` is a local homeomorphism at {lean}`x`, then this composite
+induces a bijection $`H_k(M; \mathbb{Z}) \to H_k(S^k; \mathbb{Z})`. -/
 theorem bijective_singularHomologyMap_pontryaginThomSphereMap_comp [ConnectedSpace M]
     (h : IsFramedTube f τ) (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) (hk : 1 ≤ k)
     (σ : C(M, Q)) {x : M} (hx : σ ⁻¹' range f = {x})
@@ -207,10 +222,11 @@ theorem bijective_singularHomologyMap_pontryaginThomSphereMap_comp [ConnectedSpa
   exact (o.bijective_singularHomologyMap_iff o' hE finrank_euclideanSpace_fin _).2
     (h.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one o o' hE s₀ hk σ hx hσ)
 
-/-- **A framed point is collapsed by a map of degree `±1`.** Let `ρ : S × ℝᵏ → M` be a framed tube
-in a compact oriented `k`-manifold, `k ≥ 1`, around a core `S` with a single point. Then the
-Pontryagin–Thom collapse `M → Sᵏ` has degree `1` or `-1`: near the point it is the inverse of the
-chart `v ↦ ρ (x, v)`, and every point outside the image of the tube is sent to the basepoint. -/
+/-- *A framed point is collapsed by a map of degree $`\pm1`.* Let
+$`\rho : S \times \mathbb{R}^k \to M` be a framed tube in a compact oriented {lean}`k`-manifold,
+$`k \ge 1`, around a core {lean}`S` with a single point. Then the Pontryagin–Thom collapse
+$`M \to S^k` has degree $`1` or $`-1`: near the point it is the inverse of the chart
+$`v \mapsto \rho (x, v)`, and every point outside the image of the tube is sent to the basepoint. -/
 theorem degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one [Unique S] {g : S → M}
     {ρ : S × (Fin k → ℝ) → M} (h : IsFramedTube g ρ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) (hk : 1 ≤ k) :
@@ -242,10 +258,11 @@ theorem degree_pontryaginThomSphereMap_eq_one_or_eq_neg_one [Unique S] {g : S �
   simpa using h.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one o o' hE s₀ hk
     (ContinuousMap.id M) hcore hσ
 
-/-- **The collapse of a sphere meeting the core once is bijective on `Hₖ(Sᵏ; ℤ)`.** For
-`k ≥ 2`, let `σ : Sᵏ → Q` meet the core of a framed tube with fibre `ℝᵏ` in the single point `x`.
-If the composite of `σ` with the Pontryagin–Thom collapse onto `Sᵏ` is a local homeomorphism at
-`x`, then this composite induces a bijection on `Hₖ(Sᵏ; ℤ)`. -/
+/-- *The collapse of a sphere meeting the core once is bijective on $`H_k(S^k; \mathbb{Z})`.* For
+$`k \ge 2`, let $`\sigma : S^k \to Q` meet the core of a framed tube with fibre $`\mathbb{R}^k` in
+the single point {lean}`x`. If the composite of {lean}`σ` with the Pontryagin–Thom collapse onto
+$`S^k` is a local homeomorphism at {lean}`x`, then this composite induces a bijection on
+$`H_k(S^k; \mathbb{Z})`. -/
 theorem bijective_singularHomologyMap_pontryaginThomSphereMap_comp_sphere (h : IsFramedTube f τ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) (hk : 2 ≤ k)
     (σ : C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1, Q)) {x : sphere (0 : EuclideanSpace ℝ

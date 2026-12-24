@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue.Factorization
 import Mathlib.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+
 /-!
 # Separation by a regular scalar level
 

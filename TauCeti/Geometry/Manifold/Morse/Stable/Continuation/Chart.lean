@@ -25,11 +25,12 @@ configurations form a manifold of dimension $`\operatorname{ind}(x) - \operatorn
 $`\varphi` is a Morse–Smale map of class $`C^1`, and its boundary $`\partial N(x, r)`, the broken
 configurations, is the union of the faces at the source and at the target. The existence theorem for
 representing continuation chain systems of fundamental classes
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`), whose push-forwards
-are the continuation maps of DG Morse complexes, asks for the whole boundary to be a manifold of
-dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`. This file supplies the charts away
-from the corners, as {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Interior`
-does for the trajectory spaces.
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`),
+whose push-forwards are the continuation maps of DG Morse complexes, asks for the whole boundary to
+be a manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`. This file supplies
+the charts away from the corners, as
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Interior` does for the
+trajectory spaces.
 
 Along a Morse–Smale map $`\varphi`, in every dimension, the interiors of the faces
 ({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceFaceInterior`), the composites at the
@@ -38,9 +39,9 @@ an unbroken configuration and an unbroken trajectory:
 
 * are open in the boundary
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpen_morseContinuationSpaceFaceInterior)}`IsMorseSmale.isOpen_morseContinuationSpaceFaceInterior`);
-* form the disjoint union of the products `L₀(x, z)° × N(z, r)°` over the critical points $`z` of
-  $`f_0` and `N(x, w)° × L₁(w, r)°` over the critical points $`w` of $`f_1`, where `°` marks the
-  unbroken part
+* form the disjoint union of the products $`L_0(x, z)^\circ \times N(z, r)^\circ` over the critical
+  points $`z` of $`f_0` and $`N(x, w)^\circ \times L_1(w, r)^\circ` over the critical points $`w` of
+  $`f_1`, where $`{}^\circ` marks the unbroken part
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior)}`IsMorseSmale.exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior`),
   since the interior of each face misses every other face;
 * hence form a topological manifold of dimension
@@ -186,9 +187,9 @@ theorem isOpen_morseContinuationSpaceFaceInterior [Countable ι] (x : criticalPo
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- *The configurations broken exactly once form a disjoint union of products.* The interiors of the
 faces of $`\partial N(x, r)` are homeomorphic, through the composition maps, to the disjoint union
-of the products `L₀(x, z)° × N(z, r)°` over the critical points $`z` of {lean}`f₀` and the products
-`N(x, w)° × L₁(w, r)°` over the critical points $`w` of {lean}`f₁`, where `°` marks the unbroken
-part. -/
+of the products $`L_0(x, z)^\circ \times N(z, r)^\circ` over the critical points $`z` of {lean}`f₀`
+and the products $`N(x, w)^\circ \times L_1(w, r)^\circ` over the critical points $`w` of
+{lean}`f₁`, where $`{}^\circ` marks the unbroken part. -/
 theorem exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior [Countable ι]
     (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁) :
     ∃ Φ : (Σ z : criticalPoints 𝓘(ℝ, E) f₀, ↥(hX₀.morseBrokenTrajectorySpaceBoundary c₀ x z)ᶜ ×

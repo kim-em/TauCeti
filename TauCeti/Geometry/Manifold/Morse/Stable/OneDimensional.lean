@@ -9,49 +9,54 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Embedding
 import TauCeti.Geometry.Manifold.Morse.Stable.Frame
 import TauCeti.Dynamics.Flow.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional stable and unstable manifolds consist of two trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, and `X` a
-pseudo-gradient field adapted to `f`. At a critical point `x` of index `1`, the unstable manifold
-`W^u(x)` is an embedded line through `x`. Its two half-lines are single trajectories of the flow, so
-`W^u(x)` is `x` together with two disjoint orbits. Likewise, at a critical point of index `n - 1`,
-the stable manifold `W^s(x)` is `x` together with two disjoint orbits.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, and $`X` a
+pseudo-gradient field adapted to $`f`. At a critical point $`x` of index $`1`, the unstable manifold
+$`W^u(x)` is an embedded line through $`x`. Its two half-lines are single trajectories of the flow,
+so $`W^u(x)` is $`x` together with two disjoint orbits. Likewise, at a critical point of index
+$`n - 1`, the stable manifold $`W^s(x)` is $`x` together with two disjoint orbits.
 
-This is the geometric input for the Morse complex in its lowest and highest degrees. When `X` also
+This is the geometric input for the Morse complex in its lowest and highest degrees. When $`X` also
 satisfies the Morse–Smale condition, each of the two orbits ends at, respectively starts from, a
-critical point of index `0`, respectively `n`. So the boundary of an index-one critical point
-counts the two ends of its unstable manifold, and every critical point of index `n - 1` is reached
-by exactly two trajectories from the critical points of index `n`. The decompositions themselves
+critical point of index $`0`, respectively $`n`. So the boundary of an index-one critical point
+counts the two ends of its unstable manifold, and every critical point of index $`n - 1` is reached
+by exactly two trajectories from the critical points of index $`n`. The decompositions themselves
 hold for every adapted pseudo-gradient.
 
-The proof reads the stable manifold through its parametrization by the stable subspace `L` of a
-Morse chart (`TauCeti.IsAdaptedPseudoGradient.exists_stableParam`), which carries the scaling
-`v ↦ e^{-s} v` of `L` to the time-`s` map of the flow. When `L` is a line spanned by `v`, the
-points `c • v` with `c > 0` form the orbit of the image of `v`, and those with `c < 0` the orbit of
-the image of `-v`. The unstable side is the stable side for `-X`, adapted to `-f`.
+The proof reads the stable manifold through its parametrization by the stable subspace $`L` of a
+Morse chart ({name}`TauCeti.IsAdaptedPseudoGradient.exists_stableParam`), which carries the scaling
+$`v \mapsto e^{-s} v` of $`L` to the time-$`s` map of the flow. When $`L` is a line spanned by $`v`,
+the points $`c \cdot v` with $`c > 0` form the orbit of the image of $`v`, and those with $`c < 0`
+the orbit of the image of $`-v`. The unstable side is the stable side for $`-X`, adapted to $`-f`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_stableSet_eq_insert_union_orbit`: at a critical point of
-  index `n - 1`, the stable manifold is the critical point together with two disjoint orbits.
-* `TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_eq_insert_union_orbit`: at a critical point
-  of index `1`, the unstable manifold is the critical point together with two disjoint orbits.
-* `TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_eq_insert_orbit_union_orbit`: at a critical
-  point of index `1`, one of these two orbits can be taken to be the orbit of any given point of the
-  unstable manifold other than the critical point.
-* `TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_eq_orbit`: at a critical point of
-  index `n - 1`, the trajectories from `p` form a single orbit when one of the two trajectories
-  into the critical point comes from `p` and the other does not.
-* `TauCeti.IsAdaptedPseudoGradient.eventually_unstableSet_eq_insert_union_orbit`: at a critical
-  point of index `1` at which `X` is linear in a Morse chart, the two orbits are those of the
-  points `y_c` and `y_{-c}` of the chart with coordinates `c` and `-c` in the direction of negative
-  weight, for every small `c ≠ 0`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_stableSet_eq_insert_union_orbit`: at a critical
+  point of index $`n - 1`, the stable manifold is the critical point together with two disjoint
+  orbits.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_eq_insert_union_orbit`: at a critical
+  point of index $`1`, the unstable manifold is the critical point together with two disjoint
+  orbits.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_eq_insert_orbit_union_orbit`: at a
+  critical point of index $`1`, one of these two orbits can be taken to be the orbit of any given
+  point of the unstable manifold other than the critical point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_eq_orbit`: at a critical
+  point of index $`n - 1`, the trajectories from $`p` form a single orbit when one of the two
+  trajectories into the critical point comes from $`p` and the other does not.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eventually_unstableSet_eq_insert_union_orbit`: at a
+  critical point of index $`1` at which $`X` is linear in a Morse chart, the two orbits are those of
+  the points $`y_c` and $`y_{-c}` of the chart with coordinates $`c` and $`-c` in the direction of
+  negative weight, for every small $`c \ne 0`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1 (stable and unstable manifolds) and Chapter 4 (the Morse complex).
 -/
 
@@ -71,9 +76,10 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **A one-dimensional stable manifold consists of two trajectories.** If the critical point `x`
-has Morse index `n - 1`, its stable manifold `W^s(x)` is `x` together with the orbits of two points
-`y₁` and `y₂` different from `x`, and these two orbits are disjoint. -/
+/-- *A one-dimensional stable manifold consists of two trajectories.* If the critical point
+{lean}`x` has Morse index $`n - 1`, its stable manifold $`W^s(x)` is {lean}`x` together with the
+orbits of two points $`y_1` and $`y_2` different from {lean}`x`, and these two orbits are disjoint.
+-/
 theorem exists_stableSet_eq_insert_union_orbit
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x + 1 = finrank ℝ E) :
@@ -118,9 +124,10 @@ theorem exists_stableSet_eq_insert_union_orbit
       · exact ⟨_, hsmul v t⟩
       · exact ⟨_, hsmul (-v) t⟩
 
-/-- **A one-dimensional unstable manifold consists of two trajectories.** If the critical point `x`
-has Morse index `1`, its unstable manifold `W^u(x)` is `x` together with the orbits of two points
-`y₁` and `y₂` different from `x`, and these two orbits are disjoint. -/
+/-- *A one-dimensional unstable manifold consists of two trajectories.* If the critical point
+{lean}`x` has Morse index $`1`, its unstable manifold $`W^u(x)` is {lean}`x` together with the
+orbits of two points $`y_1` and $`y_2` different from {lean}`x`, and these two orbits are disjoint.
+-/
 theorem exists_unstableSet_eq_insert_union_orbit (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1) :
     ∃ y₁ y₂ : M, y₁ ≠ x ∧ y₂ ≠ x ∧ Disjoint (hX.flow.orbit y₁) (hX.flow.orbit y₂) ∧
@@ -135,10 +142,10 @@ theorem exists_unstableSet_eq_insert_union_orbit (hf : IsMorse 𝓘(ℝ, E) f)
   rw [hX.neg_flow hf, Flow.orbit_reverse, Flow.orbit_reverse] at hdisj
   exact ⟨y₁, y₂, h₁, h₂, hdisj, hW⟩
 
-/-- **The trajectory through a given point of a one-dimensional unstable manifold.** If the critical
-point `x` has Morse index `1`, every point `p ≠ x` of `W^u(x)` lies on one of its two trajectories:
-`W^u(x)` is `x` together with the orbit of `p` and the orbit of a point `q ≠ x` off the orbit of
-`p`. -/
+/-- *The trajectory through a given point of a one-dimensional unstable manifold.* If the critical
+point {lean}`x` has Morse index $`1`, every point $`p \ne x` of $`W^u(x)` lies on one of its two
+trajectories: $`W^u(x)` is {lean}`x` together with the orbit of {lean}`p` and the orbit of a point
+$`q \ne x` off the orbit of {lean}`p`. -/
 theorem exists_unstableSet_eq_insert_orbit_union_orbit (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1) {p : M}
     (hp : p ∈ hX.flow.unstableSet x) (hpx : p ≠ x) :
@@ -151,12 +158,12 @@ theorem exists_unstableSet_eq_insert_orbit_union_orbit (hf : IsMorse 𝓘(ℝ, E
   · exact ⟨y₁, h₁, hdisj.notMem_of_mem_right hp₂,
       by rw [hW, (hX.flow.orbit_eq_iff).2 hp₂, union_comm]⟩
 
-/-- **A single trajectory into a critical point of index `n - 1`.** Let `x` be a critical point of
-index `n - 1`, so that `W^s(x) - {x}` consists of two trajectories. If a point `y` of `W^s(x)`
-lies in the unstable manifold of `p` and a point `z ≠ x` of `W^s(x)` does not, then the
-trajectories from `p` to `x` form the single orbit of `y`: membership in `W^u(p)` is constant along
-each of the two trajectories, and `z` lies on the other one. When `y = x`, the point `p` is `x`
-and both sides are `{x}`. -/
+/-- *A single trajectory into a critical point of index $`n - 1`.* Let {lean}`x` be a critical point
+of index $`n - 1`, so that $`W^s(x) - \{x\}` consists of two trajectories. If a point {lean}`y` of
+$`W^s(x)` lies in the unstable manifold of {lean}`p` and a point $`z \ne x` of $`W^s(x)` does not,
+then the trajectories from {lean}`p` to {lean}`x` form the single orbit of {lean}`y`: membership in
+$`W^u(p)` is constant along each of the two trajectories, and {lean}`z` lies on the other one. When
+$`y = x`, the point {lean}`p` is {lean}`x` and both sides are {lean}`({x} : Set M)`. -/
 theorem unstableSet_inter_stableSet_eq_orbit (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x + 1 = finrank ℝ E) {p y z : M}
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet x) (hz : z ∈ hX.flow.stableSet x)
@@ -203,10 +210,10 @@ variable {hX} {φ : MorseChart E f x} (hφ : ∀ y ∈ φ.toChart.source,
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
 include hφ
 
-/-- On the unstable axis, the points with opposite coordinates `c` and `-c ≠ 0` lie on different
-orbits: the unstable frame of `c` is the velocity at the first point and its opposite at the
-second, while the flow carries the frame and the velocity at the first point to positive multiples
-of those at the second. -/
+/-- On the unstable axis, the points with opposite coordinates {lean}`c` and $`-c \ne 0` lie on
+different orbits: the unstable frame of {lean}`c` is the velocity at the first point and its
+opposite at the second, while the flow carries the frame and the velocity at the first point to
+positive multiples of those at the second. -/
 private theorem notMem_orbit_toChart_symm_negativeExtend_neg (hf : IsMorse 𝓘(ℝ, E) f)
     {c : {i // φ.weight i < 0} → ℝ} (hc : c ≠ 0)
     (h₁ : φ.negativeExtend c ∈ φ.toChart.target ∧
@@ -238,11 +245,12 @@ private theorem notMem_orbit_toChart_symm_negativeExtend_neg (hf : IsMorse 𝓘(
   exact φ.toChart_symm_negativeExtend_ne (neg_ne_zero.2 hc) h₂.1
     (hX.eq_of_mem_unstableSet_of_mfderiv_eq_zero hcrit h₂.2.1)
 
-/-- **The two trajectories leaving a critical point of index one.** Let `X` be linear in the Morse
-chart `φ` at a critical point `x` of index `1`. For every small `c ≠ 0` in the space of coordinates
-of negative weight, which is a line, the points `y_c` and `y_{-c}` of the chart with coordinates
-`c` and `-c` in the direction of negative weight and `0` elsewhere lie on different orbits, and the
-unstable manifold of `x` is `x` together with these two orbits. -/
+/-- *The two trajectories leaving a critical point of index one.* Let {lean}`X` be linear in the
+Morse chart {lean}`φ` at a critical point {lean}`x` of index $`1`. For every small $`c \ne 0` in the
+space of coordinates of negative weight, which is a line, the points $`y_c` and $`y_{-c}` of the
+chart with coordinates $`c` and $`-c` in the direction of negative weight and $`0` elsewhere lie on
+different orbits, and the unstable manifold of {lean}`x` is {lean}`x` together with these two
+orbits. -/
 theorem eventually_unstableSet_eq_insert_union_orbit (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 1) :
     ∀ᶠ c in 𝓝[≠] (0 : {i // φ.weight i < 0} → ℝ),

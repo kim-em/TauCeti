@@ -9,49 +9,54 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.PathELength
 public import TauCeti.Geometry.Manifold.Riemannian.PiecewisePath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The piecewise smooth description of the Riemannian distance
 
 do Carmo defines the distance between two points of a Riemannian manifold as the infimum of the
-lengths of the *piecewise* `C¹` paths joining them, whereas Mathlib's `Manifold.riemannianEDist`
-is the infimum over `C¹` paths only. This file proves that the two infima agree.
+lengths of the _piecewise_ $`C^1` paths joining them, whereas Mathlib's
+{name}`Manifold.riemannianEDist` is the infimum over $`C^1` paths only. This file proves that the
+two infima agree.
 
-The bridge is corner smoothing. Each piece of a piecewise `C¹` path is first reparametrized
-affinely onto `[0, 1]`, which changes neither its endpoints nor its length, and then flattened
-near its endpoints by `TauCeti.Manifold.exists_contMDiff_pathELength_eq`; the flattened pieces
-can be concatenated with `TauCeti.Manifold.exists_contMDiff_pathELength_eq_add` while staying
-globally `C¹`.
-Iterating over the partition replaces a broken path by a `C¹` path with the same endpoints and
+The bridge is corner smoothing. Each piece of a piecewise $`C^1` path is first reparametrized
+affinely onto $`[0, 1]`, which changes neither its endpoints nor its length, and then flattened
+near its endpoints by {name}`TauCeti.Manifold.exists_contMDiff_pathELength_eq`; the flattened pieces
+can be concatenated with {name}`TauCeti.Manifold.exists_contMDiff_pathELength_eq_add` while staying
+globally $`C^1`.
+Iterating over the partition replaces a broken path by a $`C^1` path with the same endpoints and
 exactly the same length, so neither infimum can be smaller than the other.
 
 The explicit-partition induction used for the subinterval comparison is adapted from the
-Apache-2.0 do Carmo formalization at revision `24f32e4d600878bfaac6bc2f2f9324175571c321`.
+Apache-2.0 do Carmo formalization at revision 24f32e4d600878bfaac6bc2f2f9324175571c321.
 
 ## Main results
 
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq`: **corner smoothing**,
-  every piecewise `Cⁿ` path of positive regularity has a globally `Cⁿ` path on `[0, 1]` with the
-  same endpoints and length, whose image stays in the original path's image.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq_of_mapsTo`: smooth a
-  piecewise path while keeping it inside any set containing the original path.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength`: a piecewise `C¹` path
-  bounds the Riemannian extended distance between its endpoints.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength_of_subset`: the same
-  bound between any two ordered parameters in the path's interval, and
-  `TauCeti.Manifold.IsPiecewiseContMDiffOn.edist_le_pathELength_of_subset`, its form for the
-  ambient extended distance of a Riemannian manifold.
-* `TauCeti.Manifold.riemannianEDist_eq_iInf_pathELength_piecewise` and
-  `TauCeti.Manifold.riemannianEDist_eq_iInf_pathELength_piecewise_zero_one`: the piecewise `C¹`
-  infimum, over arbitrary parameter intervals and over `[0, 1]`, is `Manifold.riemannianEDist`.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq`: *corner
+  smoothing*, every piecewise $`C^n` path of positive regularity has a globally $`C^n` path on
+  $`[0, 1]` with the same endpoints and length, whose image stays in the original path's image.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq_of_mapsTo`:
+  smooth a piecewise path while keeping it inside any set containing the original path.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength`: a piecewise
+  $`C^1` path bounds the Riemannian extended distance between its endpoints.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength_of_subset`: the
+  same bound between any two ordered parameters in the path's interval, and
+  {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.edist_le_pathELength_of_subset`, its form for
+  the ambient extended distance of a Riemannian manifold.
+* {forward}`TauCeti.Manifold.riemannianEDist_eq_iInf_pathELength_piecewise` and
+  {forward}`TauCeti.Manifold.riemannianEDist_eq_iInf_pathELength_piecewise_zero_one`: the piecewise
+  $`C^1` infimum, over arbitrary parameter intervals and over $`[0, 1]`, is
+  {name}`Manifold.riemannianEDist`.
 
-Only Mathlib's `Manifold.pathELength` and `Manifold.riemannianEDist` occur here; the piecewise
-formulation is exposed exclusively through the comparison theorems above, and no competing notion
-of length or distance is introduced.
+Only Mathlib's {name}`Manifold.pathELength` and {name}`Manifold.riemannianEDist` occur here; the
+piecewise formulation is exposed exclusively through the comparison theorems above, and no competing
+notion of length or distance is introduced.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 1, Definition 2.9 and Chapter 7, Section 2,
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 1, Definition 2.9 and Chapter 7, Section 2,
   Definition 2.4.
 -/
 
@@ -73,7 +78,7 @@ variable
   {γ : ℝ → M} {a b : ℝ}
 
 /-- The Riemannian extended distance is bounded by path length on every ordered subinterval of a
-path which is `C¹` along an explicit finite partition. -/
+path which is $`C^1` along an explicit finite partition. -/
 private theorem riemannianEDist_le_pathELength_of_partition :
     ∀ {k : ℕ} (τ : Fin (k + 2) → ℝ),
       (∀ i : Fin (k + 1),
@@ -112,13 +117,13 @@ private theorem riemannianEDist_le_pathELength_of_partition :
                 rfl rfl hmt
           _ = Manifold.pathELength I γ s t := Manifold.pathELength_add hsm hmt
 
-/-- **Corner smoothing along an explicit partition.** A path which is `Cⁿ` on every piece of a
-finite ordered partition is replaced by a globally `Cⁿ` path on `[0, 1]` with the same endpoints
+/-- *Corner smoothing along an explicit partition.* A path which is $`C^n` on every piece of a
+finite ordered partition is replaced by a globally $`C^n` path on $`[0, 1]` with the same endpoints
 whose length is the sum of the lengths of the pieces.
 
 The induction concatenates the smoothed pieces one at a time with
-`TauCeti.Manifold.exists_contMDiff_pathELength_eq_add`, which is available precisely because each
-smoothed piece is constant near its endpoints. -/
+{name}`TauCeti.Manifold.exists_contMDiff_pathELength_eq_add`, which is available precisely because
+each smoothed piece is constant near its endpoints. -/
 private theorem exists_contMDiff_pathELength_eq_sum {n : ℕ∞} (hn : n ≠ 0) (γ : ℝ → M) :
     ∀ (k : ℕ) (τ : Fin (k + 2) → ℝ), (∀ i : Fin (k + 1), τ i.castSucc ≤ τ i.succ) →
       (∀ i : Fin (k + 1), ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc (τ i.castSucc) (τ i.succ))) →
@@ -162,10 +167,10 @@ private theorem exists_contMDiff_pathELength_eq_sum {n : ℕ∞} (hn : n ≠ 0) 
           exact ⟨u, ⟨(Fin.monotone_iff_le_succ.mpr hτ (Fin.zero_le _)).trans hu.1,
             hu.2⟩, hus.trans hst⟩
 
-/-- **Corner smoothing.** A piecewise `Cⁿ` path of positive regularity admits a globally `Cⁿ`
-path on `[0, 1]` with the same endpoints and length, whose image stays in the original image.
-At regularity `C¹`, this identifies the piecewise and globally `C¹` length infima for
-`Manifold.riemannianEDist`. -/
+/-- *Corner smoothing.* A piecewise $`C^n` path of positive regularity admits a globally $`C^n`
+path on $`[0, 1]` with the same endpoints and length, whose image stays in the original image.
+At regularity $`C^1`, this identifies the piecewise and globally $`C^1` length infima for
+{name}`Manifold.riemannianEDist`. -/
 theorem IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq {n : ℕ∞}
     (h : IsPiecewiseContMDiffOn I n γ a b) (hn : n ≠ 0 := by simp) :
     ∃ η : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I n η ∧ η 0 = γ a ∧ η 1 = γ b ∧
@@ -177,8 +182,8 @@ theorem IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq {n : ℕ∞}
   exact ⟨η, hη, by rw [hη₀, hτa], by rw [hη₁, hτb], by rw [hlen, hsum], by
     simpa only [hτa, hτb] using hmaps⟩
 
-/-- **Corner smoothing inside a set.** A piecewise `Cⁿ` path of positive regularity in `S`
-admits a globally `Cⁿ` path on `[0, 1]` in `S` with the same endpoints and length. -/
+/-- *Corner smoothing inside a set.* A piecewise $`C^n` path of positive regularity in {lean}`S`
+admits a globally $`C^n` path on $`[0, 1]` in {lean}`S` with the same endpoints and length. -/
 theorem IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq_of_mapsTo {n : ℕ∞}
     (h : IsPiecewiseContMDiffOn I n γ a b) {S : Set M} (hγS : MapsTo γ (Icc a b) S)
     (hn : n ≠ 0 := by simp) :
@@ -191,8 +196,8 @@ theorem IsPiecewiseContMDiffOn.exists_contMDiff_pathELength_eq_of_mapsTo {n : �
   obtain ⟨s, hs, hst⟩ := hmaps ht
   exact hst ▸ hγS hs
 
-/-- The Riemannian extended distance between the endpoints of a piecewise `C¹` path is at most
-the length of that path. This is Mathlib's `Manifold.riemannianEDist_le_pathELength` for broken
+/-- The Riemannian extended distance between the endpoints of a piecewise $`C^1` path is at most the
+length of that path. This is Mathlib's {name}`Manifold.riemannianEDist_le_pathELength` for broken
 competitors. -/
 theorem IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength
     (h : IsPiecewiseContMDiffOn I 1 γ a b) :
@@ -204,7 +209,7 @@ theorem IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength
     _ = Manifold.pathELength I γ a b := hlen
 
 /-- The Riemannian extended distance between two ordered points in the parameter interval of a
-piecewise `C¹` path is at most the path length between those points. -/
+piecewise $`C^1` path is at most the path length between those points. -/
 theorem IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength_of_subset
     (h : IsPiecewiseContMDiffOn I 1 γ a b) {s t : ℝ}
     (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b) :
@@ -214,12 +219,12 @@ theorem IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength_of_subset
     (by simpa only [hτa] using has) hst (by simpa only [hτb] using htb)
 
 variable (I) in
-/-- **do Carmo's distance is Mathlib's distance.** The Riemannian extended distance, defined by
-Mathlib as an infimum over `C¹` paths, is also the infimum of the lengths of the piecewise `C¹`
+/-- *do Carmo's distance is Mathlib's distance.* The Riemannian extended distance, defined by
+Mathlib as an infimum over $`C^1` paths, is also the infimum of the lengths of the piecewise $`C^1`
 paths joining the two points, over all parameter intervals.
 
-The inequality `≥` holds because a `C¹` path is piecewise `C¹`, and `≤` because corner smoothing
-turns a piecewise `C¹` competitor into a `C¹` one of the same length. -/
+The inequality $`\ge` holds because a $`C^1` path is piecewise $`C^1`, and $`\le` because corner
+smoothing turns a piecewise $`C^1` competitor into a $`C^1` one of the same length. -/
 theorem riemannianEDist_eq_iInf_pathELength_piecewise (x y : M) :
     Manifold.riemannianEDist I x y =
       ⨅ (γ : ℝ → M) (a : ℝ) (b : ℝ) (_ : IsPiecewiseContMDiffOn I 1 γ a b)
@@ -237,13 +242,13 @@ theorem riemannianEDist_eq_iInf_pathELength_piecewise (x y : M) :
         (iInf_le_of_le hγ₀ (iInf_le_of_le hγ₁ le_rfl)))))
 
 variable (I) in
-/-- The Riemannian extended distance is the infimum of the lengths of the piecewise `C¹` paths
-joining the two points on the fixed parameter interval `[0, 1]`. Restricting to `[0, 1]` loses
-nothing, because corner smoothing sends a competitor on an arbitrary interval to one on `[0, 1]`
+/-- The Riemannian extended distance is the infimum of the lengths of the piecewise $`C^1` paths
+joining the two points on the fixed parameter interval $`[0, 1]`. Restricting to $`[0, 1]` loses
+nothing, because corner smoothing sends a competitor on an arbitrary interval to one on $`[0, 1]`
 with the same endpoints and the same length.
 
-This is `TauCeti.Manifold.riemannianEDist_eq_iInf_pathELength_piecewise` specialized to the
-parameter interval `[0, 1]`: the two infima are compared directly, the `[0, 1]` competitors
+This is {name}`TauCeti.Manifold.riemannianEDist_eq_iInf_pathELength_piecewise` specialized to the
+parameter interval $`[0, 1]`: the two infima are compared directly, the $`[0, 1]` competitors
 being a subfamily of the arbitrary-interval ones. -/
 theorem riemannianEDist_eq_iInf_pathELength_piecewise_zero_one (x y : M) :
     Manifold.riemannianEDist I x y =
@@ -270,9 +275,9 @@ variable {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M]
   {γ : ℝ → M} {a b : ℝ}
 
 /-- In a Riemannian manifold, the ambient extended distance between two ordered parameters of a
-piecewise `C¹` path is at most the length of the path between them. This is
-`TauCeti.Manifold.IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength_of_subset` read through
-`IsRiemannianManifold.out`. -/
+piecewise $`C^1` path is at most the length of the path between them. This is
+{name}`TauCeti.Manifold.IsPiecewiseContMDiffOn.riemannianEDist_le_pathELength_of_subset` read
+through {name}`IsRiemannianManifold.out`. -/
 theorem IsPiecewiseContMDiffOn.edist_le_pathELength_of_subset
     (h : IsPiecewiseContMDiffOn I 1 γ a b) {s t : ℝ}
     (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b) :

@@ -14,77 +14,88 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.LinearAlgebra.Basis.Exact
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal orientation of Stiefel manifolds
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`. The Stiefel manifold
-`TauCeti.stiefel E k` of orthonormal `k`-frames `v = (v₀, …, v_{k-1})` is the regular level set of
-the Gram map `v ↦ (s(i, j) ↦ ⟪v i, v j⟫)` in the space `Fin k → E` of `k`-families, a manifold of
-dimension `m = k n - (k + 1).choose 2`. For each unordered pair `s = s(i, j)` of indices the
-**normal vector field** `ν_s` (`TauCeti.stiefelNormal`) puts `v j` in slot `i`, `v i` in slot `j`
-and `0` elsewhere; it is the gradient of `⟪v i, v j⟫` (half of it when `i = j`). At a frame the
-derivative of the Gram map sends `ν_s v` to `2` times the coordinate vector of `s`
-(`TauCeti.gramSym2Deriv_stiefelNormal`) and the tangent vectors to `0`, so the `(k + 1).choose 2`
-normals together with the tangent space span `Fin k → E`.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`. The Stiefel manifold
+{name}`TauCeti.stiefel` $`E` $`k` of orthonormal $`k`-frames $`v = (v_0, \ldots, v_{k-1})` is the
+regular level set of the Gram map $`v \mapsto (s(i, j) \mapsto \langle v(i), v(j) \rangle)` in the
+space {forward_lean}`Fin k → E` of $`k`-families, a manifold of dimension
+$`m = k n - \binom{k + 1}{2}`. For each unordered pair $`s = s(i, j)` of indices the *normal vector
+field* $`\nu_s` ({name}`TauCeti.stiefelNormal`) puts $`v(j)` in slot $`i`, $`v(i)` in slot $`j` and
+$`0` elsewhere; it is the gradient of $`\langle v(i), v(j) \rangle` (half of it when $`i = j`). At a
+frame the derivative of the Gram map sends $`\nu_s v` to $`2` times the coordinate vector of $`s`
+({name}`TauCeti.gramSym2Deriv_stiefelNormal`) and the tangent vectors to $`0`, so the
+{forward_lean}`(k + 1).choose 2` normals together with the tangent space span
+{forward_lean}`Fin k → E`.
 
-So an orientation `O` of the space of `k`-families orients the Stiefel manifold, once the normals
-are put in an order `σ : Fin N ≃ Sym2 (Fin k)`, exactly as an orientation of `E` orients its unit
-sphere by the outward normal: a tangent basis `t₁, …, t_m` at `v` is positive for the *normal
-orientation* `O.stiefelOrientation σ hm` exactly when
+So an orientation $`O` of the space of $`k`-families orients the Stiefel manifold, once the normals
+are put in an order {forward_lean}`(σ : Fin N ≃ Sym2 (Fin k))`, exactly as an orientation of $`E`
+orients its unit sphere by the outward normal: a tangent basis $`t_1, \ldots, t_m` at $`v` is
+positive for the *normal orientation* {forward}`Orientation.stiefelOrientation` of $`O`, σ and the
+dimension hypothesis hm exactly when
 
-`ν_{σ 0} v, …, ν_{σ (N - 1)} v, t₁, …, t_m`,
+$`\nu_{\sigma 0} v, \ldots, \nu_{\sigma (N - 1)} v, t_1, \ldots, t_m`,
 
-with the tangent vectors read in `Fin k → E` through the derivative of the inclusion, is a positive
-basis for `O` (`Orientation.orientation_eq_orientationAt_stiefelOrientation_iff`). Reversing `O`
-reverses it (`Orientation.stiefelOrientation_neg`). For instance this orients the manifold
-`V₃(ℝⁿ⁺¹)` of orthonormal three-frames, the parameter space of the family
-`TauCeti.stiefelSphereFamily` of round two-spheres in `Sⁿ` of Barraud–Damian–Humilière–Oancea,
-Example 6.16, which is required to be a closed oriented manifold there.
+with the tangent vectors read in {forward_lean}`Fin k → E` through the derivative of the inclusion,
+is a positive basis for $`O`
+({forward}`Orientation.orientation_eq_orientationAt_stiefelOrientation_iff`). Reversing $`O`
+reverses it ({forward}`Orientation.stiefelOrientation_neg`). For instance this orients the manifold
+$`V_3(\mathbb{R}^{n+1})` of orthonormal three-frames, the parameter space of the family
+{name (scope := "TauCeti.AlgebraicTopology.Sphere.Stiefel.SphereFamily")}`TauCeti.stiefelSphereFamily`
+of round two-spheres in $`S^n` of Barraud–Damian–Humilière–Oancea, Example 6.16, which is required
+to be a closed oriented manifold there.
 
-For two-frames, with the normals in the order `s(0, 0), s(1, 1), s(0, 1)`, that is
+For two-frames, with the normals in the order $`s(0, 0), s(1, 1), s(0, 1)`, that is
 
-`(v₀, 0)`, `(0, v₁)`, `(v₁, v₀)`,
+$`(v_0, 0)`, $`(0, v_1)`, $`(v_1, v_0)`,
 
-this is `O.stiefelTwoOrientation`, the orientation of the unit tangent bundle of the unit sphere
-of `E` (`Orientation.orientation_eq_orientationAt_stiefelTwoOrientation_iff`). When `E` has
-dimension `n + 2`, the **frame reflection** `(u, v) ↦ (u, -v)` (`TauCeti.stiefelTwoReflection`)
-is the restriction of the linear map `(a, b) ↦ (a, -b)` of determinant `(-1)ⁿ⁺²`. It sends the
-normals at `(u, v)` to `(u, 0)`, `(0, -v)` and `-(-v, u)`, the normals at `(u, -v)` up to the sign
-of the third, so it pulls the top form back to `-(-1)ⁿ⁺² = (-1)ⁿ⁺¹` times itself: it preserves the
-normal orientation when `n` is odd and reverses it when `n` is even
-(`TauCeti.isOrientationPreservingAt_stiefelTwoReflection`,
-`TauCeti.isOrientationReversingAt_stiefelTwoReflection`). This is the sign by which the two
-preimages of a point under the rotation map of Proposition 6.17 of the same paper are compared,
-and the two-frame orientation orients the domain `T¹Sⁿ⁺¹ × S¹` of that map.
+this is {forward}`Orientation.stiefelTwoOrientation` of $`O`, the orientation of the unit tangent
+bundle of the unit sphere of $`E`
+({forward}`Orientation.orientation_eq_orientationAt_stiefelTwoOrientation_iff`). When $`E` has
+dimension $`n + 2`, the *frame reflection* $`(u, v) \mapsto (u, -v)`
+({name}`TauCeti.stiefelTwoReflection`) is the restriction of the linear map
+$`(a, b) \mapsto (a, -b)` of determinant $`(-1)^{n+2}`. It sends the normals at $`(u, v)` to
+$`(u, 0)`, $`(0, -v)` and $`-(-v, u)`, the normals at $`(u, -v)` up to the sign of the third, so it
+pulls the top form back to $`-(-1)^{n+2} = (-1)^{n+1}` times itself: it preserves the normal
+orientation when $`n` is odd and reverses it when $`n` is even
+({forward}`TauCeti.isOrientationPreservingAt_stiefelTwoReflection`,
+{forward}`TauCeti.isOrientationReversingAt_stiefelTwoReflection`). This is the sign by which the two
+preimages of a point under the rotation map of Proposition 6.17 of the same paper are compared, and
+the two-frame orientation orients the domain $`T^1S^{n+1} \times S^1` of that map.
 
-The orientation is constructed, as for the sphere, from a nowhere-vanishing continuous top form:
-the pullback to the Stiefel manifold of the contraction of a volume form of `Fin k → E` with the
-normal vector fields (`ContinuousAlternatingMap.curryLeftVec`). It does not vanish because the
-normals are sent by the derivative of the Gram map to independent vectors, while the tangent
-vectors are sent to zero.
+The orientation is constructed, as for the sphere, from a nowhere-vanishing continuous top form: the
+pullback to the Stiefel manifold of the contraction of a volume form of {forward_lean}`Fin k → E`
+with the normal vector fields ({name}`ContinuousAlternatingMap.curryLeftVec`). It does not vanish
+because the normals are sent by the derivative of the Gram map to independent vectors, while the
+tangent vectors are sent to zero.
 
 ## Main declarations
 
-* `Orientation.stiefelOrientation`: the normal orientation of the Stiefel manifold of orthonormal
-  `k`-frames.
-* `Orientation.orientation_eq_orientationAt_stiefelOrientation_iff`,
-  `Orientation.orientation_eq_neg_orientationAt_stiefelOrientation_iff`: a tangent basis is
+* {forward}`Orientation.stiefelOrientation`: the normal orientation of the Stiefel manifold of
+  orthonormal $`k`-frames.
+* {forward}`Orientation.orientation_eq_orientationAt_stiefelOrientation_iff`,
+  {forward}`Orientation.orientation_eq_neg_orientationAt_stiefelOrientation_iff`: a tangent basis is
   positive (negative) exactly when the normals followed by it form a positive (negative) basis of
-  `Fin k → E`.
-* `Orientation.stiefelOrientation_neg`: reversing the orientation of `Fin k → E` reverses the
-  normal orientation.
-* `Orientation.stiefelTwoOrientation`: the normal orientation of the Stiefel manifold of
-  orthonormal two-frames, with the normals `(v₀, 0)`, `(0, v₁)`, `(v₁, v₀)`; it is
-  `Orientation.stiefelOrientation` for the order `TauCeti.stiefelTwoNormalOrder` of the normals
-  (`Orientation.stiefelTwoOrientation_eq_stiefelOrientation`).
-* `TauCeti.isOrientationPreservingAt_stiefelTwoReflection`,
-  `TauCeti.isOrientationReversingAt_stiefelTwoReflection`: the frame reflection `(u, v) ↦ (u, -v)`
-  preserves or reverses the normal orientation according to the parity of the dimension.
+  {forward_lean}`Fin k → E`.
+* {forward}`Orientation.stiefelOrientation_neg`: reversing the orientation of
+  {forward_lean}`Fin k → E` reverses the normal orientation.
+* {forward}`Orientation.stiefelTwoOrientation`: the normal orientation of the Stiefel manifold of
+  orthonormal two-frames, with the normals $`(v_0, 0)`, $`(0, v_1)`, $`(v_1, v_0)`; it is
+  {forward}`Orientation.stiefelOrientation` for the order {forward}`TauCeti.stiefelTwoNormalOrder`
+  of the normals ({forward}`Orientation.stiefelTwoOrientation_eq_stiefelOrientation`).
+* {forward}`TauCeti.isOrientationPreservingAt_stiefelTwoReflection`,
+  {forward}`TauCeti.isOrientationReversingAt_stiefelTwoReflection`: the frame reflection
+  $`(u, v) \mapsto (u, -v)` preserves or reverses the normal orientation according to the parity of
+  the dimension.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 15 (orientations from nonvanishing top forms and orientations of
   hypersurfaces) and Chapter 5 (regular level sets).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
@@ -101,7 +112,7 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace TauCeti
 
-/-! ### The normal orientation of `V_k(E)` -/
+/-! ### The normal orientation of $`V_k(E)` -/
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {k N m : ℕ}
@@ -109,13 +120,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-- The model space of the Stiefel manifold of orthonormal `k`-frames of `E`. -/
 local notation "𝓥" => 𝓘(ℝ, Fin (k * finrank ℝ E - Nat.choose (k + 1) 2) → ℝ)
 
-/-- A volume form of the space of `k`-families, positive on the bases of orientation `O`. -/
+/-- A volume form of the space of {lean}`k`-families, positive on the bases of orientation
+{lean}`O`. -/
 private def stiefelVolume (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N))) :
     (Fin k → E) [⋀^Fin (m + N)]→L[ℝ] ℝ :=
   AlternatingMap.toContinuousAlternatingMap (Module.Ray.someVector O)
 
-/-- The contraction of `stiefelVolume O` with the normal vector fields `ν_{σ 0}, …, ν_{σ (N - 1)}`,
-a form of degree `m` on the space of `k`-families. -/
+/-- The contraction of {lean}`stiefelVolume O` with the normal vector fields
+$`\nu_{\sigma 0}, \ldots, \nu_{\sigma (N - 1)}`, a form of degree {lean}`m` on the space of
+{lean}`k`-families. -/
 private def stiefelNormalForm (σ : Fin N ≃ Sym2 (Fin k))
     (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N))) :
     (Fin k → E) → (Fin k → E) [⋀^Fin m]→L[ℝ] ℝ := fun x ↦
@@ -129,14 +142,14 @@ private theorem stiefelNormalForm_apply (σ : Fin N ≃ Sym2 (Fin k))
   rw [stiefelNormalForm, ContinuousAlternatingMap.curryLeftVec_apply, stiefelVolume,
     AlternatingMap.coe_toContinuousAlternatingMap]
 
-/-- `stiefelNormalForm σ O`, as a form on the space of `k`-families. -/
+/-- {lean}`stiefelNormalForm σ O`, as a form on the space of {lean}`k`-families. -/
 private def stiefelNormalRoughForm (σ : Fin N ≃ Sym2 (Fin k))
     (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N))) :
     RoughForm 𝓘(ℝ, Fin k → E) (Fin k → E) ℝ m :=
   stiefelNormalForm σ O
 
 /-- The top form of the Stiefel manifold: the pullback along the inclusion of the contraction of
-a volume form of the space of `k`-families with the normal vector fields. -/
+a volume form of the space of {lean}`k`-families with the normal vector fields. -/
 private def stiefelTopForm (σ : Fin N ≃ Sym2 (Fin k))
     (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N))) : RoughForm 𝓥 (stiefel E k) ℝ m :=
   mpullback _ 𝓘(ℝ, Fin k → E) ((↑) : stiefel E k → Fin k → E) (stiefelNormalRoughForm σ O)
@@ -157,10 +170,10 @@ private theorem isSmoothForm_stiefelTopForm (σ : Fin N ≃ Sym2 (Fin k))
     (continuous_pi fun i ↦ (stiefelNormal (σ i)).continuous)))).mpullback
     (contMDiff_coe_stiefel E k)
 
-/-- At a frame `v`, the normals `ν_{σ 0} v, …, ν_{σ (N - 1)} v` followed by the image in
-`Fin k → E` of a tangent basis `b` form a basis of the space of `k`-families: the derivative of
-the Gram map sends the normals to `2` times the coordinate vectors, and the tangent space is its
-kernel (`Module.Basis.ofExactLift`). -/
+/-- At a frame {lean}`v`, the normals $`\nu_{\sigma 0} v, \ldots, \nu_{\sigma (N - 1)} v` followed
+by the image in {lean}`Fin k → E` of a tangent basis {lean}`b` form a basis of the space of
+{lean}`k`-families: the derivative of the Gram map sends the normals to $`2` times the coordinate
+vectors, and the tangent space is its kernel ({name}`Module.Basis.ofExactLift`). -/
 private theorem exists_basis_coe_eq_vecAppend_stiefelNormal (σ : Fin N ≃ Sym2 (Fin k))
     {v : stiefel E k} (b : Basis (Fin m) ℝ (TangentSpace 𝓥 v)) :
     ∃ B : Basis (Fin (m + N)) ℝ (Fin k → E), ⇑B = Matrix.vecAppend (Nat.add_comm m N)
@@ -201,23 +214,24 @@ private theorem stiefelTopForm_ne_zero (σ : Fin N ≃ Sym2 (Fin k))
   exact ((Module.Ray.someVector O).map_basis_ne_zero_iff B).2
     (Module.Ray.someVector_ne_zero O) hb
 
-/-- The **normal orientation** of the Stiefel manifold `V_k(E)` of orthonormal `k`-frames, for an
-orientation `O` of the space `Fin k → E` of `k`-families and an ordering `σ` of the unordered pairs
-of indices: a tangent basis `t` at `v` is positive exactly when the normals
-`ν_{σ 0} v, …, ν_{σ (N - 1)} v` (`TauCeti.stiefelNormal`) followed by `t`, read in `Fin k → E`,
-form a positive basis for `O`
-(`Orientation.orientation_eq_orientationAt_stiefelOrientation_iff`). Here `m` is the dimension
-`k n - (k + 1).choose 2` of `V_k(E)`, for `n` the dimension of `E`. -/
+/-- The *normal orientation* of the Stiefel manifold $`V_k(E)` of orthonormal {lean}`k`-frames, for
+an orientation {lean}`O` of the space {lean}`Fin k → E` of {lean}`k`-families and an ordering
+{lean}`σ` of the unordered pairs of indices: a tangent basis $`t` at $`v` is positive exactly when
+the normals $`\nu_{\sigma 0} v, \ldots, \nu_{\sigma (N - 1)} v` ({name}`TauCeti.stiefelNormal`)
+followed by $`t`, read in {lean}`Fin k → E`, form a positive basis for {lean}`O`
+({forward}`Orientation.orientation_eq_orientationAt_stiefelOrientation_iff`). Here {lean}`m` is the
+dimension $`k n - \binom{k + 1}{2}` of $`V_k(E)`, for $`n` the dimension of {lean}`E`. -/
 def _root_.Orientation.stiefelOrientation (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N)))
     (σ : Fin N ≃ Sym2 (Fin k)) (hm : k * finrank ℝ E - (k + 1).choose 2 = m) :
     Manifold.Orientation 𝓥 (stiefel E k) (Fin m) :=
   Manifold.Orientation.ofTopForm ((Module.finrank_fin_fun ℝ).trans hm) (stiefelTopForm σ O)
     (isSmoothForm_stiefelTopForm σ O) (stiefelTopForm_ne_zero σ hm O)
 
-/-- A tangent basis `b` of `V_k(E)` at `v` is positive for the normal orientation of `O` and `σ`
-exactly when the normals `ν_{σ 0} v, …, ν_{σ (N - 1)} v` followed by `b`, read in `Fin k → E`
-through the derivative of the inclusion, have positive determinant in a basis `e` of
-orientation `O`, that is, form a positive basis for `O`. -/
+/-- A tangent basis {lean}`b` of $`V_k(E)` at {lean}`v` is positive for the normal orientation of
+{lean}`O` and {lean}`σ` exactly when the normals $`\nu_{\sigma 0} v, \ldots, \nu_{\sigma (N - 1)} v`
+followed by {lean}`b`, read in {lean}`Fin k → E` through the derivative of the inclusion, have
+positive determinant in a basis {lean}`e` of orientation {lean}`O`, that is, form a positive basis
+for {lean}`O`. -/
 theorem _root_.Orientation.orientation_eq_orientationAt_stiefelOrientation_iff
     (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N))) (σ : Fin N ≃ Sym2 (Fin k))
     (hm : k * finrank ℝ E - (k + 1).choose 2 = m) {v : stiefel E k}
@@ -234,7 +248,7 @@ theorem _root_.Orientation.orientation_eq_orientationAt_stiefelOrientation_iff
   exact mul_pos_iff_of_pos_left hr
 
 /-- The normals followed by the image of a tangent basis have nonzero determinant in any basis of
-the space of `k`-families. -/
+the space of {lean}`k`-families. -/
 private theorem det_vecAppend_stiefelNormal_ne_zero (σ : Fin N ≃ Sym2 (Fin k)) {v : stiefel E k}
     (b : Basis (Fin m) ℝ (TangentSpace 𝓥 v)) (e : Basis (Fin (m + N)) ℝ (Fin k → E)) :
     e.det (Matrix.vecAppend (Nat.add_comm m N) (fun i ↦ stiefelNormal (σ i) (v : Fin k → E))
@@ -243,9 +257,9 @@ private theorem det_vecAppend_stiefelNormal_ne_zero (σ : Fin N ≃ Sym2 (Fin k)
   rw [← hB]
   exact (e.isUnit_det B).ne_zero
 
-/-- A tangent basis `b` of `V_k(E)` at `v` is negative for the normal orientation of `O` and `σ`
-exactly when the normals `ν_{σ 0} v, …, ν_{σ (N - 1)} v` followed by `b` have negative determinant
-in a basis `e` of orientation `O`. -/
+/-- A tangent basis {lean}`b` of $`V_k(E)` at {lean}`v` is negative for the normal orientation of
+{lean}`O` and {lean}`σ` exactly when the normals $`\nu_{\sigma 0} v, \ldots, \nu_{\sigma (N - 1)} v`
+followed by {lean}`b` have negative determinant in a basis {lean}`e` of orientation {lean}`O`. -/
 theorem _root_.Orientation.orientation_eq_neg_orientationAt_stiefelOrientation_iff
     (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N))) (σ : Fin N ≃ Sym2 (Fin k))
     (hm : k * finrank ℝ E - (k + 1).choose 2 = m) {v : stiefel E k}
@@ -261,8 +275,8 @@ theorem _root_.Orientation.orientation_eq_neg_orientationAt_stiefelOrientation_i
     Ne, O.orientation_eq_orientationAt_stiefelOrientation_iff σ hm b e he, not_lt]
   exact (det_vecAppend_stiefelNormal_ne_zero σ b e).le_iff_lt
 
-/-- Reversing the orientation of the space of `k`-families reverses the normal orientation of the
-Stiefel manifold. -/
+/-- Reversing the orientation of the space of {lean}`k`-families reverses the normal orientation of
+the Stiefel manifold. -/
 @[simp]
 theorem _root_.Orientation.stiefelOrientation_neg
     (O : _root_.Orientation ℝ (Fin k → E) (Fin (m + N))) (σ : Fin N ≃ Sym2 (Fin k))
@@ -282,32 +296,32 @@ section Two
 
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1 + 1)]
 
-/-- The order `s(0, 0)`, `s(1, 1)`, `s(0, 1)` of the unordered pairs of indices of two-frames,
-in which `Orientation.stiefelTwoOrientation` lists the normals. -/
+/-- The order $`s(0, 0)`, $`s(1, 1)`, $`s(0, 1)` of the unordered pairs of indices of two-frames,
+in which {forward}`Orientation.stiefelTwoOrientation` lists the normals. -/
 def stiefelTwoNormalOrder : Fin 3 ≃ Sym2 (Fin 2) :=
   Equiv.ofBijective ![s(0, 0), s(1, 1), s(0, 1)] (by decide)
 
-/-- The first pair in the order of the normals of two-frames is `s(0, 0)`. -/
+/-- The first pair in the order of the normals of two-frames is $`s(0, 0)`. -/
 @[simp]
 theorem stiefelTwoNormalOrder_zero : stiefelTwoNormalOrder 0 = s(0, 0) := by
   rw [stiefelTwoNormalOrder, Equiv.ofBijective_apply]
   rfl
 
-/-- The second pair in the order of the normals of two-frames is `s(1, 1)`. -/
+/-- The second pair in the order of the normals of two-frames is $`s(1, 1)`. -/
 @[simp]
 theorem stiefelTwoNormalOrder_one : stiefelTwoNormalOrder 1 = s(1, 1) := by
   rw [stiefelTwoNormalOrder, Equiv.ofBijective_apply]
   rfl
 
-/-- The third pair in the order of the normals of two-frames is `s(0, 1)`. -/
+/-- The third pair in the order of the normals of two-frames is $`s(0, 1)`. -/
 @[simp]
 theorem stiefelTwoNormalOrder_two : stiefelTwoNormalOrder 2 = s(0, 1) := by
   rw [stiefelTwoNormalOrder, Equiv.ofBijective_apply]
   rfl
 
 omit [FiniteDimensional ℝ E] [Fact (finrank ℝ E = n + 1 + 1)] in
-/-- For two-frames, the normals in the order of `stiefelTwoNormalOrder` are
-`(v₀, 0)`, `(0, v₁)`, `(v₁, v₀)`. -/
+/-- For two-frames, the normals in the order of {name}`stiefelTwoNormalOrder` are
+$`(v_0, 0)`, $`(0, v_1)`, $`(v_1, v_0)`. -/
 private theorem vecAppend_stiefelTwoNormal (v : Fin 2 → E) {m : ℕ} (t : Fin m → Fin 2 → E) :
     Matrix.vecAppend (Nat.add_comm m 3) (fun i ↦ stiefelNormal (stiefelTwoNormalOrder i) v) t =
       Fin.cons ![v 0, 0] (Fin.cons ![0, v 1] (Fin.cons ![v 1, v 0] t)) := by
@@ -331,21 +345,21 @@ private theorem vecAppend_stiefelTwoNormal (v : Fin 2 → E) {m : ℕ} (t : Fin 
       omega
     · exact congrArg t (Fin.ext (by simp))
 
-/-- The space of pairs of vectors of `E` has dimension `2 n + 4`. -/
+/-- The space of pairs of vectors of {lean}`E` has dimension $`2 n + 4`. -/
 private theorem finrank_fin_two_fun : finrank ℝ (Fin 2 → E) = 2 * n + 4 := by
   rw [Module.finrank_pi_fintype, Fin.sum_univ_two, Fact.out (p := finrank ℝ E = n + 1 + 1)]
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- The manifold of orthonormal two-frames of `E` has dimension `2 n + 1`. -/
+/-- The manifold of orthonormal two-frames of {lean}`E` has dimension $`2 n + 1`. -/
 private theorem stiefelTwo_dim : 2 * finrank ℝ E - (2 + 1).choose 2 = 2 * n + 1 := by
   rw [Fact.out (p := finrank ℝ E = n + 1 + 1)]
   simp only [Nat.choose, Nat.reduceAdd]
   omega
 
 omit [Fact (finrank ℝ E = n + 1 + 1)] in
-/-- The top form of the normal orientation of two-frames, evaluated on a family `t` of tangent
-vectors: the volume of the normals `(v₀, 0)`, `(0, v₁)`, `(v₁, v₀)` followed by `t`. -/
+/-- The top form of the normal orientation of two-frames, evaluated on a family {lean}`t` of tangent
+vectors: the volume of the normals $`(v_0, 0)`, $`(0, v_1)`, $`(v_1, v_0)` followed by {lean}`t`. -/
 private theorem stiefelTopForm_stiefelTwoNormalOrder_apply
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4))) (v : stiefel E 2)
     (t : Fin (2 * n + 1) →
@@ -358,19 +372,20 @@ private theorem stiefelTopForm_stiefelTwoNormalOrder_apply
   rw [stiefelTopForm_apply]
   exact congrArg _ (vecAppend_stiefelTwoNormal _ _)
 
-/-- The **normal orientation** of the Stiefel manifold of orthonormal two-frames of `E`, for an
-orientation `O` of the space `Fin 2 → E` of pairs: a tangent basis `t` at `v` is positive exactly
-when the normals `(v₀, 0)`, `(0, v₁)`, `(v₁, v₀)` followed by `t`, read in `Fin 2 → E`, form a
-positive basis for `O` (`Orientation.orientation_eq_orientationAt_stiefelTwoOrientation_iff`).
-It is `O.stiefelOrientation` for the order `s(0, 0)`, `s(1, 1)`, `s(0, 1)` of the normals. -/
+/-- The *normal orientation* of the Stiefel manifold of orthonormal two-frames of {lean}`E`, for an
+orientation {lean}`O` of the space {lean}`Fin 2 → E` of pairs: a tangent basis $`t` at $`v` is
+positive exactly when the normals $`(v_0, 0)`, $`(0, v_1)`, $`(v_1, v_0)` followed by $`t`, read in
+{lean}`Fin 2 → E`, form a positive basis for {lean}`O`
+({forward}`Orientation.orientation_eq_orientationAt_stiefelTwoOrientation_iff`). It is
+{lean}`O.stiefelOrientation` for the order $`s(0, 0)`, $`s(1, 1)`, $`s(0, 1)` of the normals. -/
 def _root_.Orientation.stiefelTwoOrientation
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4))) :
     Manifold.Orientation 𝓘(ℝ, Fin (2 * finrank ℝ E - (2 + 1).choose 2) → ℝ) (stiefel E 2)
       (Fin (2 * n + 1)) :=
   O.stiefelOrientation (m := 2 * n + 1) (N := 3) stiefelTwoNormalOrder stiefelTwo_dim
 
-/-- The normal orientation of two-frames is the normal orientation of `V_k(E)` for `k = 2`, with
-the normals in the order `stiefelTwoNormalOrder`. -/
+/-- The normal orientation of two-frames is the normal orientation of $`V_k(E)` for $`k = 2`, with
+the normals in the order {name}`stiefelTwoNormalOrder`. -/
 theorem _root_.Orientation.stiefelTwoOrientation_eq_stiefelOrientation
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4)))
     (hm : 2 * finrank ℝ E - (2 + 1).choose 2 = 2 * n + 1) :
@@ -378,10 +393,11 @@ theorem _root_.Orientation.stiefelTwoOrientation_eq_stiefelOrientation
       O.stiefelOrientation (m := 2 * n + 1) (N := 3) stiefelTwoNormalOrder hm := by
   rw [Orientation.stiefelTwoOrientation]
 
-/-- A tangent basis `b` of the Stiefel manifold at `v` is positive for the normal orientation of
-`O` exactly when the normals `(v₀, 0)`, `(0, v₁)`, `(v₁, v₀)` followed by `b`, read in `Fin 2 → E`
-through the derivative of the inclusion, have positive determinant in a basis `e` of
-orientation `O`, that is, form a positive basis for `O`. -/
+/-- A tangent basis {lean}`b` of the Stiefel manifold at {lean}`v` is positive for the normal
+orientation of {lean}`O` exactly when the normals $`(v_0, 0)`, $`(0, v_1)`, $`(v_1, v_0)` followed
+by {lean}`b`, read in {lean}`Fin 2 → E` through the derivative of the inclusion, have positive
+determinant in a basis {lean}`e` of orientation {lean}`O`, that is, form a positive basis for
+{lean}`O`. -/
 theorem _root_.Orientation.orientation_eq_orientationAt_stiefelTwoOrientation_iff
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4))) {v : stiefel E 2}
     (b : Basis (Fin (2 * n + 1)) ℝ
@@ -396,9 +412,9 @@ theorem _root_.Orientation.orientation_eq_orientationAt_stiefelTwoOrientation_if
     O.orientation_eq_orientationAt_stiefelOrientation_iff (m := 2 * n + 1) (N := 3) _ _ b e he]
   exact iff_of_eq (congrArg (fun w ↦ 0 < e.det w) (vecAppend_stiefelTwoNormal _ _))
 
-/-- A tangent basis `b` of the Stiefel manifold at `v` is negative for the normal orientation of
-`O` exactly when the normals `(v₀, 0)`, `(0, v₁)`, `(v₁, v₀)` followed by `b` have negative
-determinant in a basis `e` of orientation `O`. -/
+/-- A tangent basis {lean}`b` of the Stiefel manifold at {lean}`v` is negative for the normal
+orientation of {lean}`O` exactly when the normals $`(v_0, 0)`, $`(0, v_1)`, $`(v_1, v_0)` followed
+by {lean}`b` have negative determinant in a basis {lean}`e` of orientation {lean}`O`. -/
 theorem _root_.Orientation.orientation_eq_neg_orientationAt_stiefelTwoOrientation_iff
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4))) {v : stiefel E 2}
     (b : Basis (Fin (2 * n + 1)) ℝ
@@ -426,7 +442,7 @@ theorem _root_.Orientation.stiefelTwoOrientation_neg
 /-- The model space of the Stiefel manifold of orthonormal two-frames of `E`. -/
 local notation "𝓢" => 𝓘(ℝ, Fin (2 * finrank ℝ E - Nat.choose (2 + 1) 2) → ℝ)
 
-/-- The linear map `(a, b) ↦ (a, -b)` of the space of pairs. -/
+/-- The linear map $`(a, b) \mapsto (a, -b)` of the space of pairs. -/
 private def frameFlip : (Fin 2 → E) →L[ℝ] Fin 2 → E :=
   ContinuousLinearMap.pi ![ContinuousLinearMap.proj 0, -ContinuousLinearMap.proj 1]
 
@@ -436,7 +452,7 @@ private theorem frameFlip_apply (w : Fin 2 → E) : frameFlip w = ![w 0, -w 1] :
   fin_cases i <;> rfl
 
 omit [Fact (finrank ℝ E = n + 1 + 1)] in
-/-- The map `(a, b) ↦ (a, -b)` has determinant `(-1) ^ finrank ℝ E`. -/
+/-- The map $`(a, b) \mapsto (a, -b)` has determinant {lean}`(-1) ^ finrank ℝ E`. -/
 private theorem det_frameFlip :
     LinearMap.det (frameFlip (E := E) : (Fin 2 → E) →ₗ[ℝ] Fin 2 → E) = (-1) ^ finrank ℝ E := by
   have h : (frameFlip (E := E) : (Fin 2 → E) →ₗ[ℝ] Fin 2 → E) =
@@ -448,8 +464,8 @@ private theorem det_frameFlip :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, LinearMap.det_id, one_mul]
   rw [← neg_one_smul ℝ (LinearMap.id : E →ₗ[ℝ] E), LinearMap.det_smul, LinearMap.det_id, mul_one]
 
-/-- A top-degree alternating form of the space of pairs is multiplied by `(-1) ^ finrank ℝ E`
-under `(a, b) ↦ (a, -b)`. -/
+/-- A top-degree alternating form of the space of pairs is multiplied by {lean}`(-1) ^ finrank ℝ E`
+under $`(a, b) \mapsto (a, -b)`. -/
 private theorem alternatingMap_frameFlip_comp
     (f : (Fin 2 → E) [⋀^Fin (2 * n + 4)]→ₗ[ℝ] ℝ) (w : Fin (2 * n + 4) → Fin 2 → E) :
     f (frameFlip ∘ w) = (-1) ^ finrank ℝ E * f w := by
@@ -458,7 +474,8 @@ private theorem alternatingMap_frameFlip_comp
     (frameFlip (E := E) : (Fin 2 → E) →ₗ[ℝ] Fin 2 → E)) w)
   rwa [det_frameFlip, AlternatingMap.compLinearMap_apply, smul_apply, smul_eq_mul] at h
 
-/-- The derivative of the frame reflection, read in `Fin 2 → E`, is `(a, b) ↦ (a, -b)`. -/
+/-- The derivative of the frame reflection, read in {lean}`Fin 2 → E`, is $`(a, b) \mapsto (a, -b)`.
+-/
 private theorem mfderiv_coe_mfderiv_stiefelTwoReflection (w : stiefel E 2)
     (t : TangentSpace 𝓢 w) :
     mfderiv 𝓢 𝓘(ℝ, Fin 2 → E) ((↑) : stiefel E 2 → Fin 2 → E) (stiefelTwoReflection w)
@@ -480,9 +497,10 @@ private theorem mfderiv_coe_mfderiv_stiefelTwoReflection (w : stiefel E 2)
   -- agree by definition.
   rfl
 
-/-- The frame reflection pulls the top form of the normal orientation back to `(-1)ⁿ⁺¹` times
-itself: the normals `(u, 0)`, `(0, v)`, `(v, u)` at `(u, v)` are carried by `(a, b) ↦ (a, -b)` to
-`(u, 0)`, `(0, -v)`, `-(-v, u)`, the normals at `(u, -v)` up to the sign of the third. -/
+/-- The frame reflection pulls the top form of the normal orientation back to $`(-1)^{n+1}` times
+itself: the normals $`(u, 0)`, $`(0, v)`, $`(v, u)` at $`(u, v)` are carried by
+$`(a, b) \mapsto (a, -b)` to $`(u, 0)`, $`(0, -v)`, $`-(-v, u)`, the normals at $`(u, -v)` up to the
+sign of the third. -/
 private theorem mpullback_stiefelTwoReflection_stiefelTopForm
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4))) (w : stiefel E 2) :
     mpullback 𝓢 𝓢 stiefelTwoReflection (stiefelTopForm (m := 2 * n + 1) stiefelTwoNormalOrder O)
@@ -530,9 +548,9 @@ private theorem mpullback_stiefelTwoReflection_stiefelTopForm
   rw [hdet, smul_eq_mul]
   ring
 
-/-- **The frame reflection in odd dimension.** When `n` is odd, the frame reflection
-`(u, v) ↦ (u, -v)` of the orthonormal two-frames of the `(n + 2)`-dimensional space `E` preserves
-the normal orientation `O.stiefelTwoOrientation`. -/
+/-- *The frame reflection in odd dimension.* When {lean}`n` is odd, the frame reflection
+$`(u, v) \mapsto (u, -v)` of the orthonormal two-frames of the $`(n + 2)`-dimensional space
+{lean}`E` preserves the normal orientation {lean}`O.stiefelTwoOrientation`. -/
 theorem isOrientationPreservingAt_stiefelTwoReflection (hn : Odd n)
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4))) (w : stiefel E 2) :
     IsOrientationPreservingAt O.stiefelTwoOrientation O.stiefelTwoOrientation
@@ -544,9 +562,9 @@ theorem isOrientationPreservingAt_stiefelTwoReflection (hn : Odd n)
     norm_num
   rw [mpullback_stiefelTwoReflection_stiefelTopForm, hc]
 
-/-- **The frame reflection in even dimension.** When `n` is even, the frame reflection
-`(u, v) ↦ (u, -v)` of the orthonormal two-frames of the `(n + 2)`-dimensional space `E` reverses
-the normal orientation `O.stiefelTwoOrientation`. -/
+/-- *The frame reflection in even dimension.* When {lean}`n` is even, the frame reflection
+$`(u, v) \mapsto (u, -v)` of the orthonormal two-frames of the $`(n + 2)`-dimensional space
+{lean}`E` reverses the normal orientation {lean}`O.stiefelTwoOrientation`. -/
 theorem isOrientationReversingAt_stiefelTwoReflection (hn : Even n)
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4))) (w : stiefel E 2) :
     IsOrientationReversingAt O.stiefelTwoOrientation O.stiefelTwoOrientation

@@ -14,6 +14,9 @@ import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.Boundary.Charts
 import TauCeti.Geometry.Manifold.Boundary.Derivative
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary second fundamental form in a smooth metric family
@@ -23,20 +26,21 @@ metrics with the same coefficients. The second fundamental form uses the native 
 carrier and the Hessian of a fixed normal-coordinate function on each chart neighbourhood.
 
 Joint continuity requires the parameter space to be a C¹ manifold. Strict-convexity openness
-and compact stability are supplied by `Boundary.Convexity.Family`.
+and compact stability are supplied by the module Boundary.Convexity.Family.
 
 ## Main results
 
-* `ContMDiffNondegenerateMetricFamily.boundarySecondFundamentalForm`: the canonical slice form.
-* `ContMDiffNondegenerateMetricFamily.continuous_boundarySecondFundamentalForm`: joint continuity
-  in the metric parameter and boundary point.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.boundarySecondFundamentalForm)}`ContMDiffNondegenerateMetricFamily.boundarySecondFundamentalForm`:
+  the canonical slice form.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.continuous_boundarySecondFundamentalForm)}`ContMDiffNondegenerateMetricFamily.continuous_boundarySecondFundamentalForm`:
+  joint continuity in the metric parameter and boundary point.
 
 The generic positive Riemannian slices and their coefficient equations are supplied by
-`VectorBundle.NondegenerateMetric.Riemannian`.
+{module}`TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Riemannian`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*.
+* J. M. Lee, _Introduction to Riemannian Manifolds_.
 -/
 
 public noncomputable section
@@ -164,7 +168,7 @@ private theorem continuousAt_boundarySecondFundamentalForm_apply
     using (TauCeti.boundarySecondFundamentalForm_apply_of_mem_chart_source hz (U z.2) (W z.2))
 
 /-- The canonical boundary second fundamental form is jointly continuous in the parameter
-and boundary point, in the native bundle of continuous bilinear forms on `T∂M`. -/
+and boundary point, in the native bundle of continuous bilinear forms on $`T\partial M`. -/
 theorem continuous_boundarySecondFundamentalForm :
     Continuous (fun z : P × (𝓡∂ (n + 1)).boundary M ↦ TotalSpace.mk'
       (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)

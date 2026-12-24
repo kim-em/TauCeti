@@ -8,40 +8,46 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a curve
 
-The *energy* of a curve `γ` in a Riemannian manifold between the parameters `a` and `b` is
-`E(γ) = ½ ∫_a^b ‖γ'(t)‖² dt`, where `γ'` is the velocity `TauCeti.Manifold.curveVelocity`.  This
-file defines it and records its elementary properties: it vanishes on constant curves and on
-degenerate parameter intervals, changes sign under reversal of the parameter interval, and is
-nonnegative on positively oriented ones, and adds over adjacent parameter intervals.  On a
-parameter set `s` containing the interval, it may equally be computed from the within-set velocity
-`TauCeti.Manifold.curveVelocityWithin`, which is the form used for geodesics on closed intervals,
-where the unrestricted velocity can take junk values at the endpoints.  Its first
-variation is in `TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic`, and its value on
-geodesic segments is in `TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed`.
+The _energy_ of a curve $`\gamma` in a Riemannian manifold between the parameters $`a` and $`b` is
+$`E(\gamma) = \frac{1}{2} \int_a^b \|\gamma'(t)\|^2 \, dt`, where $`\gamma'` is the velocity
+{name}`TauCeti.Manifold.curveVelocity`. This file defines it and records its elementary properties:
+it vanishes on constant curves and on degenerate parameter intervals, changes sign under reversal of
+the parameter interval, and is nonnegative on positively oriented ones, and adds over adjacent
+parameter intervals. On a parameter set $`s` containing the interval, it may equally be computed
+from the within-set velocity {name}`TauCeti.Manifold.curveVelocityWithin`, which is the form used
+for geodesics on closed intervals, where the unrestricted velocity can take junk values at the
+endpoints. Its first variation is in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic`, and its value on
+geodesic segments is in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.energy`: the energy of a curve between two parameters.
-* `TauCeti.Manifold.energy_const`, `TauCeti.Manifold.energy_self`: the energy vanishes on a
-  constant curve and on a degenerate parameter interval.
-* `TauCeti.Manifold.energy_symm`, `TauCeti.Manifold.energy_nonneg`: the energy is odd in the
-  orientation of the parameter interval and nonnegative on positively oriented ones.
-* `TauCeti.Manifold.energy_add_adjacent`: the energy is additive over adjacent parameter
+* {forward}`TauCeti.Manifold.energy`: the energy of a curve between two parameters.
+* {forward}`TauCeti.Manifold.energy_const`, {forward}`TauCeti.Manifold.energy_self`: the energy
+  vanishes on a constant curve and on a degenerate parameter interval.
+* {forward}`TauCeti.Manifold.energy_symm`, {forward}`TauCeti.Manifold.energy_nonneg`: the energy is
+  odd in the orientation of the parameter interval and nonnegative on positively oriented ones.
+* {forward}`TauCeti.Manifold.energy_add_adjacent`: the energy is additive over adjacent parameter
   intervals.
-* `TauCeti.Manifold.energy_congr`: energy depends only on the open-interval restriction.
-* `TauCeti.Manifold.sum_energy_adjacent_intervals`: energy is additive over finite partitions.
-* `TauCeti.Manifold.energy_eq_integral_curveVelocityWithin`: the energy computed from the velocity
-  within any parameter set containing the interval.
+* {forward}`TauCeti.Manifold.energy_congr`: energy depends only on the open-interval restriction.
+* {forward}`TauCeti.Manifold.sum_energy_adjacent_intervals`: energy is additive over finite
+  partitions.
+* {forward}`TauCeti.Manifold.energy_eq_integral_curveVelocityWithin`: the energy computed from the
+  velocity within any parameter set containing the interval.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §12, the energy
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §12, the energy
   of a path.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 9, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 9, §2.
 -/
 
 public section
@@ -61,9 +67,10 @@ variable
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The **energy** of a curve `γ` between the parameters `a` and `b`: half the integral of its
-squared Riemannian speed, `E(γ) = ½ ∫_a^b ‖γ'(t)‖² dt`.  It is meant for curves which are `C¹`
-near `[a, b]`; for other curves the integrand may take junk values. -/
+/-- The *energy* of a curve {lean}`γ` between the parameters {lean}`a` and {lean}`b`: half the
+integral of its squared Riemannian speed,
+$`E(\gamma) = \frac{1}{2} \int_a^b \|\gamma'(t)\|^2 \, dt`. It is meant for curves which are $`C^1`
+near $`[a, b]`; for other curves the integrand may take junk values. -/
 def energy (γ : ℝ → M) (a b : ℝ) : ℝ :=
   (∫ t in a..b, ‖curveVelocity I γ t‖ ^ 2) / 2
 
@@ -144,9 +151,9 @@ theorem sum_energy_adjacent_intervals (γ : ℝ → M) {n : ℕ} (τ : Fin (n + 
   simp_rw [energy_def]
   rw [← Finset.sum_div, TauCeti.intervalIntegral.sum_integral_adjacent_intervals_fin τ hint]
 
-/-- On any parameter set `s` containing the interval between `a` and `b`, the energy may be
-computed from the velocity within `s`.  The two velocities agree on the open interval, so no
-regularity of `γ` is needed. -/
+/-- On any parameter set {lean}`s` containing the interval between {lean}`a` and {lean}`b`, the
+energy may be computed from the velocity within {lean}`s`. The two velocities agree on the open
+interval, so no regularity of {lean}`γ` is needed. -/
 theorem energy_eq_integral_curveVelocityWithin (γ : ℝ → M) {s : Set ℝ} {a b : ℝ}
     (hs : uIcc a b ⊆ s) :
     energy I γ a b = (∫ t in a..b, ‖curveVelocityWithin I γ s t‖ ^ 2) / 2 := by

@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Length.Basic
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
+set_option doc.verso true
+
 /-!
 # Smooth dependence of the length of regular curves
 
-For a family jointly `C^(n+1)` along `{w₀} × [a, b]` whose central curve has nonzero
-velocity, its real-valued length is `C^n` at `w₀` when the metric is `C^n`.
+For a family jointly $`C^{n+1}` along $`\{w_0\} \times [a, b]` whose central curve has nonzero
+velocity, its real-valued length is $`C^n` at $`w_0` when the metric is $`C^n`.
 This includes smooth dependence on any normed-space parameter and supplies the length
 regularity used in smooth upper distance barriers in comparison geometry.
 No completeness assumption is needed.
@@ -33,9 +35,9 @@ variable
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {C : P → ℝ → M} {w₀ : P}
 
-/-- If `C` is jointly `C^(n+1)` along `{w₀} × [a, b]` and `C w₀` has nonzero velocity there,
-then `w ↦ (pathELength I (C w) a b).toReal` is `C^n` at `w₀` for a `C^n` metric.
-The order `n = ∞` gives smoothness at `w₀`. -/
+/-- If {lean}`C` is jointly $`C^{n+1}` along $`\{w_0\} \times [a, b]` and {lean}`C w₀` has nonzero
+velocity there, then {lean}`fun w ↦ (Manifold.pathELength I (C w) a b).toReal` is $`C^n` at
+{lean}`w₀` for a $`C^n` metric. The order $`n = \infty` gives smoothness at {lean}`w₀`. -/
 theorem contDiffAt_toReal_pathELength_of_curveVelocity_ne_zero {n : ℕ∞}
     [IsManifold I 1 M] [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] {a b : ℝ}

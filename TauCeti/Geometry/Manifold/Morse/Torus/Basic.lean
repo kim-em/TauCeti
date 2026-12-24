@@ -12,49 +12,56 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Count
 public import TauCeti.Geometry.Manifold.IsManifold.Pi
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cosine Morse function on a torus
 
-For a finite family of positive periods `p i`, the torus `Tᵐ = ∀ i, AddCircle (p i)`, with
-`m = card ι`, carries the **cosine function**
+For a finite family of positive periods $`p_i`, the torus
+$`T^m = \prod_i \operatorname{AddCircle}(p_i)`, with $`m = \operatorname{card} \iota`, carries the
+*cosine function*
 
-`torusCos p x = ∑ i, cos (2π xᵢ / pᵢ)`,
+$`\operatorname{torusCos}(p, x) = \sum_i \cos(2\pi x_i / p_i)`,
 
-defined through the real parts of `AddCircle.toCircle`. It is the standard Morse function on a
-torus. Its critical points are the `2ᵐ` points all of whose coordinates are `0` or the half period
-`pᵢ / 2`; each of them is nondegenerate, and its Morse index is the number of coordinates equal to
-`0`, where the cosine of that factor attains its maximum. Hence the cosine function has exactly
-`(m choose j)` critical points of index `j`, and `2ᵐ` critical points in all. These binomial
-coefficients are the Betti numbers of `Tᵐ`, which makes the cosine function the standard test case
-for the Morse inequalities. Comparing them with the homology of the torus shows that the cosine
-function is a perfect Morse function (`TauCeti.isPerfectMorse_torusCos`).
+defined through the real parts of {name}`AddCircle.toCircle`. It is the standard Morse function on a
+torus. Its critical points are the $`2^m` points all of whose coordinates are $`0` or the half
+period $`p_i / 2`; each of them is nondegenerate, and its Morse index is the number of coordinates
+equal to $`0`, where the cosine of that factor attains its maximum. Hence the cosine function has
+exactly $`\binom{m}{j}` critical points of index $`j`, and $`2^m` critical points in all. These
+binomial coefficients are the Betti numbers of $`T^m`, which makes the cosine function the standard
+test case for the Morse inequalities. Comparing them with the homology of the torus shows that the
+cosine function is a perfect Morse function
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Perfect")}`TauCeti.isPerfectMorse_torusCos`).
 
 In the preferred chart at any point, whose coordinates are local real lifts of the coordinates of
-the point, the cosine function is the separated sum `y ↦ ∑ i, cos (2π yᵢ / pᵢ)`
-(`TauCeti.torusCos_comp_extChartAt_symm_eventuallyEq`). The statements about critical points
-and indices are therefore those of `TauCeti.Analysis.Calculus.Morse.Pi` for the one-variable
-functions `t ↦ cos (2π t / pᵢ)`. For `m = 2` this is the classical function on the two-torus with
-one minimum, two saddles and one maximum.
+the point, the cosine function is the separated sum $`y \mapsto \sum_i \cos(2\pi y_i / p_i)`
+({forward}`TauCeti.torusCos_comp_extChartAt_symm_eventuallyEq`). The statements about critical
+points and indices are therefore those of {module}`TauCeti.Analysis.Calculus.Morse.Pi` for the
+one-variable functions $`t \mapsto \cos(2\pi t / p_i)`. For $`m = 2` this is the classical function
+on the two-torus with one minimum, two saddles and one maximum.
 
 ## Main declarations
 
-* `TauCeti.torusCos`: the cosine function on a torus, with `TauCeti.torusCos_coe` evaluating it
-  at the class of a real vector.
-* `TauCeti.torusCos_comp_extChartAt_symm_eventuallyEq`: its expression in the preferred charts.
-* `TauCeti.contMDiff_torusCos` and `TauCeti.isMorse_torusCos`: it is a smooth Morse function.
-* `TauCeti.mem_criticalPoints_torusCos_iff`: its critical points are the points with all
-  coordinates `0` or the half period.
-* `TauCeti.manifoldMorseIndex_torusCos`: the Morse index at a critical point is the number of
-  coordinates equal to `0`.
-* `TauCeti.criticalCount_torusCos` and `TauCeti.totalCriticalCount_torusCos`: there are
-  `(m choose j)` critical points of index `j`, and `2ᵐ` critical points in all.
+* {forward}`TauCeti.torusCos`: the cosine function on a torus, with {forward}`TauCeti.torusCos_coe`
+  evaluating it at the class of a real vector.
+* {forward}`TauCeti.torusCos_comp_extChartAt_symm_eventuallyEq`: its expression in the preferred
+  charts.
+* {forward}`TauCeti.contMDiff_torusCos` and {forward}`TauCeti.isMorse_torusCos`: it is a smooth
+  Morse function.
+* {forward}`TauCeti.mem_criticalPoints_torusCos_iff`: its critical points are the points with all
+  coordinates $`0` or the half period.
+* {forward}`TauCeti.manifoldMorseIndex_torusCos`: the Morse index at a critical point is the number
+  of coordinates equal to $`0`.
+* {forward}`TauCeti.criticalCount_torusCos` and {forward}`TauCeti.totalCriticalCount_torusCos`:
+  there are $`\binom{m}{j}` critical points of index $`j`, and $`2^m` critical points in all.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
 -/
 
@@ -67,18 +74,19 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] (p : ι → ℝ)
 
-/-- **The cosine function on a torus** `∀ i, AddCircle (p i)`: the sum over the factors of the
-cosine of the angle, `x ↦ ∑ i, cos (2π xᵢ / pᵢ)`, written with the real parts of
-`AddCircle.toCircle`. -/
+/-- *The cosine function on a torus* {lean}`∀ i, AddCircle (p i)`: the sum over the factors of the
+cosine of the angle, $`x \mapsto \sum_i \cos(2\pi x_i / p_i)`, written with the real parts of
+{name}`AddCircle.toCircle`. -/
 noncomputable def torusCos (x : ∀ i, AddCircle (p i)) : ℝ :=
   ∑ i, (toCircle (x i) : ℂ).re
 
-/-- The cosine function on a torus is the sum of the real parts of `AddCircle.toCircle` of the
+/-- The cosine function on a torus is the sum of the real parts of {name}`AddCircle.toCircle` of the
 coordinates. -/
 theorem torusCos_def (x : ∀ i, AddCircle (p i)) : torusCos p x = ∑ i, (toCircle (x i) : ℂ).re :=
   (rfl)
 
-/-- At the class of a real vector `t`, the cosine function on a torus is `∑ i, cos (2π tᵢ / pᵢ)`. -/
+/-- At the class of a real vector {lean}`t`, the cosine function on a torus is
+$`\sum_i \cos(2\pi t_i / p_i)`. -/
 @[simp]
 theorem torusCos_coe (t : ι → ℝ) :
     torusCos p (fun i ↦ (t i : AddCircle (p i))) = ∑ i, Real.cos (2 * π / p i * t i) := by
@@ -90,9 +98,9 @@ theorem continuous_torusCos : Continuous (torusCos p) :=
 
 variable [∀ i, Fact (0 < p i)]
 
-/-- **The cosine function in the preferred charts.** Near the image of `x` in its preferred chart,
-the coordinate expression of the cosine function on the torus is the separated sum
-`y ↦ ∑ i, cos (2π yᵢ / pᵢ)`. -/
+/-- *The cosine function in the preferred charts.* Near the image of {lean}`x` in its preferred
+chart, the coordinate expression of the cosine function on the torus is the separated sum
+$`y \mapsto \sum_i \cos(2\pi y_i / p_i)`. -/
 theorem torusCos_comp_extChartAt_symm_eventuallyEq (x : ∀ i, AddCircle (p i)) :
     torusCos p ∘ (extChartAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x).symm
       =ᶠ[𝓝 (extChartAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x x)]
@@ -109,20 +117,20 @@ theorem contMDiff_torusCos :
     ContDiffAt.congr_of_eventuallyEq (by fun_prop) (torusCos_comp_extChartAt_symm_eventuallyEq p x)
 
 omit [Fintype ι] in
-/-- The angular frequency `2π / pᵢ` of the `i`-th factor is nonzero. -/
+/-- The angular frequency $`2\pi / p_i` of the {lean}`i`-th factor is nonzero. -/
 private theorem two_pi_div_ne_zero (i : ι) : 2 * π / p i ≠ 0 :=
   div_ne_zero (by positivity) (Fact.out : 0 < p i).ne'
 
-/-- The second derivative of the angle cosine of the `i`-th factor at a lift of `x i` is
-`-(2π / pᵢ)²` times the cosine of the angle of `x i`. -/
+/-- The second derivative of the angle cosine of the {lean}`i`-th factor at a lift of {lean}`x i` is
+$`-(2\pi / p_i)^2` times the cosine of the angle of {lean}`x i`. -/
 private theorem deriv_deriv_cos_extChartAt (i : ι) (x : ∀ i, AddCircle (p i)) :
     deriv (deriv fun s ↦ Real.cos (2 * π / p i * s))
         (extChartAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x x i) =
       -((2 * π / p i) ^ 2 * (toCircle (x i) : ℂ).re) := by
   rw [deriv_deriv_cos_mul, ← re_toCircle_coe, extChartAt_pi_apply, coe_extChartAt_self]
 
-/-- The derivative of the angle cosine of the `i`-th factor at a lift of `x i` vanishes exactly
-when `x i` is `0` or the half period. -/
+/-- The derivative of the angle cosine of the {lean}`i`-th factor at a lift of {lean}`x i` vanishes
+exactly when {lean}`x i` is $`0` or the half period. -/
 private theorem deriv_cos_eq_zero_iff (i : ι) (x : ∀ i, AddCircle (p i)) :
     deriv (fun s ↦ Real.cos (2 * π / p i * s))
         (extChartAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x x i) = 0 ↔
@@ -131,8 +139,8 @@ private theorem deriv_cos_eq_zero_iff (i : ι) (x : ∀ i, AddCircle (p i)) :
     ← im_toCircle_coe, extChartAt_pi_apply, coe_extChartAt_self,
     im_toCircle_eq_zero_iff (Fact.out : 0 < p i).ne']
 
-/-- The second derivative of the angle cosine of the `i`-th factor at a lift of `x i` is negative
-exactly when the cosine is positive. -/
+/-- The second derivative of the angle cosine of the {lean}`i`-th factor at a lift of {lean}`x i` is
+negative exactly when the cosine is positive. -/
 private theorem deriv_deriv_cos_neg_iff (i : ι) (x : ∀ i, AddCircle (p i)) :
     deriv (deriv fun s ↦ Real.cos (2 * π / p i * s))
         (extChartAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x x i) < 0 ↔
@@ -140,8 +148,8 @@ private theorem deriv_deriv_cos_neg_iff (i : ι) (x : ∀ i, AddCircle (p i)) :
   rw [deriv_deriv_cos_extChartAt, neg_lt_zero,
     mul_pos_iff_of_pos_left (sq_pos_of_ne_zero (two_pi_div_ne_zero p i))]
 
-/-- **Critical points of the cosine function on a torus**: the points all of whose coordinates are
-`0` or the half period. -/
+/-- *Critical points of the cosine function on a torus*: the points all of whose coordinates are
+$`0` or the half period. -/
 theorem mem_criticalPoints_torusCos_iff {x : ∀ i, AddCircle (p i)} :
     x ∈ criticalPoints (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (torusCos p) ↔
       ∀ i, x i = 0 ∨ x i = ((p i / 2 : ℝ) : AddCircle (p i)) := by
@@ -151,7 +159,7 @@ theorem mem_criticalPoints_torusCos_iff {x : ∀ i, AddCircle (p i)} :
       fun i ↦ by fun_prop]
   exact forall_congr' fun i ↦ deriv_cos_eq_zero_iff p i x
 
-/-- **The cosine function on a torus is a Morse function.** -/
+/-- *The cosine function on a torus is a Morse function.* -/
 theorem isMorse_torusCos : IsMorse (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (torusCos p) := by
   refine isMorse_iff.2 ⟨contMDiff_torusCos p, fun x hx ↦ ?_⟩
   have hcrit := (mem_criticalPoints_torusCos_iff p).1
@@ -168,8 +176,8 @@ theorem isMorse_torusCos : IsMorse (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)
   refine ⟨pow_ne_zero 2 (two_pi_div_ne_zero p i), ?_⟩
   rcases hcrit i with h | h <;> simp [h, (Fact.out : 0 < p i).ne']
 
-/-- **The Morse index of the cosine function on a torus** at a critical point is the number of
-coordinates equal to `0`, where the cosine of the factor attains its maximum. -/
+/-- *The Morse index of the cosine function on a torus* at a critical point is the number of
+coordinates equal to $`0`, where the cosine of the factor attains its maximum. -/
 theorem manifoldMorseIndex_torusCos {x : ∀ i, AddCircle (p i)}
     (hx : x ∈ criticalPoints (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (torusCos p)) :
     manifoldMorseIndex (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (torusCos p) x =
@@ -185,8 +193,8 @@ theorem manifoldMorseIndex_torusCos {x : ∀ i, AddCircle (p i)}
   · simp [h, coe_half_period_ne_zero (Fact.out : 0 < p i).ne', (Fact.out : 0 < p i).ne']
 
 open scoped Classical in
-/-- The critical point of the cosine function whose coordinates are `0` on `s` and the half period
-off `s`. -/
+/-- The critical point of the cosine function whose coordinates are $`0` on {lean}`s` and the half
+period off {lean}`s`. -/
 private noncomputable def torusCosCriticalPoint (s : Finset ι) : ∀ i, AddCircle (p i) :=
   fun i ↦ if i ∈ s then 0 else ((p i / 2 : ℝ) : AddCircle (p i))
 
@@ -199,8 +207,9 @@ private theorem torusCosCriticalPoint_injective : Injective (torusCosCriticalPoi
   simp only [torusCosCriticalPoint] at h
   by_cases hs : i ∈ s <;> by_cases ht : i ∈ t <;> simp [hs, ht, hne, hne.symm] at h ⊢
 
-/-- The critical points of the cosine function are the points `torusCosCriticalPoint p s`, and
-the one indexed by `s` has `s` as its set of zero coordinates. -/
+/-- The critical points of the cosine function are the values of
+{lean}`torusCosCriticalPoint p`, and the one indexed by $`s`
+has $`s` as its set of zero coordinates. -/
 private theorem torusCosCriticalPoint_toFinset_setOf_eq_zero {x : ∀ i, AddCircle (p i)}
     (hx : x ∈ criticalPoints (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (torusCos p)) :
     torusCosCriticalPoint p {i | x i = 0}.toFinset = x := by
@@ -232,8 +241,9 @@ private theorem criticalPoints_torusCos_eq_range :
   rintro ⟨s, rfl⟩
   exact torusCosCriticalPoint_mem_criticalPoints p s
 
-/-- **Binomial critical counts on a torus.** The cosine function on the torus `∀ i, AddCircle (p i)`
-has exactly `(m choose j)` critical points of Morse index `j`, where `m = card ι`. -/
+/-- *Binomial critical counts on a torus.* The cosine function on the torus
+{lean}`∀ i, AddCircle (p i)` has exactly $`\binom{m}{j}` critical points of Morse index {lean}`j`,
+where $`m = \operatorname{card} \iota`. -/
 theorem criticalCount_torusCos (j : ℕ) :
     criticalCount (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (torusCos p) j =
       (Fintype.card ι).choose j := by
@@ -256,8 +266,8 @@ theorem criticalCount_torusCos (j : ℕ) :
     (torusCosCriticalPoint_injective p).injOn.encard_image, encard_coe_eq_coe_finsetCard,
     Finset.card_powersetCard, Finset.card_univ]
 
-/-- The cosine function on the torus `∀ i, AddCircle (p i)` has exactly `2 ^ m` critical points,
-where `m = card ι`. -/
+/-- The cosine function on the torus {lean}`∀ i, AddCircle (p i)` has exactly $`2^m` critical
+points, where $`m = \operatorname{card} \iota`. -/
 theorem totalCriticalCount_torusCos :
     totalCriticalCount (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (torusCos p) =
       2 ^ Fintype.card ι := by

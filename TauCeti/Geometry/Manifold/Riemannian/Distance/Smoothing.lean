@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Connection
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 
+set_option doc.verso true
+
 /-!
 # Local intrinsic smoothing from upper supports
 
@@ -265,7 +267,7 @@ private theorem strongConcaveOn_comp_riemannianExp (p : M) {R r : ℝ}
       (hexp z hz) (hconn z hz)⟩
 
 /-- A function Lipschitz on an open set with touching upper supports of bounded gradient and
-Hessian can be smoothed locally. The gradient and Hessian bounds increase by at most `η`.
+Hessian can be smoothed locally. The gradient and Hessian bounds increase by at most {lean}`η`.
 The open neighbourhood can be chosen uniformly for all positive value accuracies. -/
 private theorem exists_local_smoothing_of_const_hessian_upper_supports
     {f : M → ℝ} {K : ℝ≥0} {O : Set M} (hO : IsOpen O) {p : M} (hp : p ∈ O)
@@ -342,7 +344,7 @@ private theorem exists_local_smoothing_of_const_hessian_upper_supports
 
 /-- A locally Lipschitz function with touching upper supports of controlled gradient and Hessian
 admits smooth approximations. The Hessian coefficient need only be continuous at the centre.
-The gradient and Hessian bounds each gain at most `η` on a fixed open neighbourhood. -/
+The gradient and Hessian bounds each gain at most {lean}`η` on a fixed open neighbourhood. -/
 theorem exists_local_smoothing_of_lipschitzOnWith_upper_supports
     {f B : M → ℝ} {K : ℝ≥0} {O : Set M} (hO : IsOpen O) {p : M} (hp : p ∈ O)
     (hLip : LipschitzOnWith K f O) (hB : ContinuousAt B p) (hB₀ : 0 ≤ B p)
@@ -376,7 +378,7 @@ theorem exists_local_smoothing_of_lipschitzOnWith_upper_supports
 
 /-- Local smoothing of the distance to a set at points admitting a nearest point in a normal
 ball. A common upper Hessian bound on the chosen point-distance supports gives the same bound
-for the approximation up to `η`. The nearest point may vary across the neighbourhood. -/
+for the approximation up to {lean}`η`. The nearest point may vary across the neighbourhood. -/
 theorem exists_local_smoothing_infDist
     {S O : Set M} (hO : IsOpen O) (hdisj : Disjoint O S) {p : M} (hp : p ∈ O)
     {B : ℝ} (hB : 0 ≤ B)

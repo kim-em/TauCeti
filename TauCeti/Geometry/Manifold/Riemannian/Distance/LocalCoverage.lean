@@ -14,24 +14,26 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Riemannian
 import TauCeti.Topology.Order.Interval.Basic
 
+set_option doc.verso true
+
 /-!
 # Quantitative ball coverage by local diffeomorphisms
 
-The image of an open source ball of radius `R` under a partial diffeomorphism covers the
-open target ball of radius `r` centered at the image of the source center, provided the
+The image of an open source ball of radius $`R` under a partial diffeomorphism covers the
+open target ball of radius $`r` centered at the image of the source center, provided the
 open source ball is contained in the domain and the closure of its image is contained
-in the inverse domain. The inverse differential must have positive norm bound `C`
-on the image of the open source ball, with `C * r ≤ R`.
+in the inverse domain. The inverse differential must have positive norm bound $`C`
+on the image of the open source ball, with $`C \cdot r \le R`.
 
 The same constant controls radial distances of the inverse inside the target ball. For an
 ordinary map that is locally diffeomorphic and injective on a compact closed source ball,
-the forward bound `‖v‖ ≤ C * ‖df v‖` on the open source ball gives a preimage in that
+the forward bound $`\|v\| \le C \cdot \|df(v)\|` on the open source ball gives a preimage in that
 open ball with the same radial distance bound.
 
 For maps from a reference manifold into targets indexed by a filter, the
-images of the radius-`R` ball eventually cover the target balls of any positive radius `r`
+images of the radius-$`R` ball eventually cover the target balls of any positive radius $`r`
 when the injective local-diffeomorphism and lower tangent norm bounds hold eventually
-with factor `R / r`, the radius `R` is positive, and the closed reference ball is compact.
+with factor $`R / r`, the radius $`R` is positive, and the closed reference ball is compact.
 
 This is the local coverage argument used in pointed geometric convergence, adapted from
 [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture), with
@@ -80,10 +82,10 @@ private theorem inverse_edist_le_mul_pathELength
   have hstart : e.symm (γ 0) = p := h0.symm ▸ e.toPartialEquiv.left_inv hp
   rwa [hstart] at hd
 
-/-- The image of the open source ball of radius `R` contains the open ball of radius `r`
-centered at `e p` when the inverse differential has positive norm bound `C` on the
-image of the open source ball and `C * r ≤ R`, assuming the open source ball lies
-in `e.source` and the closure of its image lies in `e.target`. -/
+/-- The image of the open source ball of radius {lean}`R` contains the open ball of radius {lean}`r`
+centered at {lean}`e p` when the inverse differential has positive norm bound {lean}`C` on the
+image of the open source ball and $`C \cdot r \le R`, assuming the open source ball lies
+in {lean}`e.source` and the closure of its image lies in {lean}`e.target`. -/
 theorem eball_subset_image_eball_of_norm_mfderiv_symm_le
     (e : PartialDiffeomorph I J M N 1) {p : M} {R r : ℝ≥0∞} {C : ℝ≥0}
     (hC : C ≠ 0) (hsource : Metric.eball p R ⊆ e.source)
@@ -123,9 +125,9 @@ theorem eball_subset_image_eball_of_norm_mfderiv_symm_le
   exact ⟨httarget, hsmall⟩
 
 /-- On the covered open ball centered at the image of the source center, the inverse expands
-radial extended distances from that center by at most the positive differential bound `C`.
-This assumes the open source ball lies in `e.source`, the closure of its image lies
-in `e.target`, and `C * r ≤ R`. -/
+radial extended distances from that center by at most the positive differential bound {lean}`C`.
+This assumes the open source ball lies in {lean}`e.source`, the closure of its image lies
+in {lean}`e.target`, and $`C \cdot r \le R`. -/
 theorem edist_symm_le_mul_of_norm_mfderiv_symm_le
     (e : PartialDiffeomorph I J M N 1) {p : M} {R r : ℝ≥0∞} {C : ℝ≥0}
     (hC : C ≠ 0) (hsource : Metric.eball p R ⊆ e.source)
@@ -171,9 +173,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)] [IsRiemannianManifold J N]
 
 /-- For a map locally diffeomorphic and injective on a compact closed source ball of radius
-`R`, each point `y` in the open target ball of radius `r` centered at `f p` has a preimage
-`x` in the open source ball with `edist p x ≤ C * edist (f p) y`. The forward differential
-satisfies `‖v‖ ≤ C * ‖df v‖` on the open source ball, `C` is positive, and `C * r ≤ R`. -/
+{lean}`R`, each point {lean}`y` in the open target ball of radius {lean}`r` centered at {lean}`f p`
+has a preimage $`x` in the open source ball with
+$`\operatorname{edist}(p, x) \le C \cdot \operatorname{edist}(f(p), y)`. The forward differential
+satisfies $`\|v\| \le C \cdot \|df(v)\|` on the open source ball, {lean}`C` is positive, and
+$`C \cdot r \le R`.
+-/
 theorem exists_preimage_eball_edist_le_mul_of_norm_le_mul_norm_mfderiv {f : M → N}
     {p : M} {R r : ℝ≥0∞} {C : ℝ≥0}
     (hf : IsLocalDiffeomorphOn I J 1 f (Metric.closedEBall p R))
@@ -215,10 +220,10 @@ theorem exists_preimage_eball_edist_le_mul_of_norm_le_mul_norm_mfderiv {f : M �
   simpa only [hinverse, he] using
     e.edist_symm_le_mul_of_norm_mfderiv_symm_le hC hsource hclosure hr hb hy'
 
-/-- A map locally diffeomorphic and injective on a compact closed source ball of radius
-`R` maps the open source ball onto a set containing the open target ball of radius `r`
-centered at `f p` when `‖v‖ ≤ C * ‖df v‖` on the open source ball, `C` is positive,
-and `C * r ≤ R`. -/
+/-- A map locally diffeomorphic and injective on a compact closed source ball of radius {lean}`R`
+maps the open source ball onto a set containing the open target ball of radius {lean}`r` centered at
+{lean}`f p` when $`\|v\| \le C \cdot \|df(v)\|` on the open source ball, {lean}`C` is positive, and
+$`C \cdot r \le R`. -/
 theorem eball_subset_image_eball_of_norm_le_mul_norm_mfderiv {f : M → N}
     {p : M} {R r : ℝ≥0∞} {C : ℝ≥0}
     (hf : IsLocalDiffeomorphOn I J 1 f (Metric.closedEBall p R))
@@ -248,9 +253,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ a, RiemannianBundle (fun y : N a ↦ TangentSpace J y)]
   [∀ a, IsRiemannianManifold J (N a)]
 
-/-- The images of a fixed ball of positive radius `R` eventually contain the target balls of
-positive radius `r` if the closed reference ball is compact and the maps are eventually
-injective local diffeomorphisms whose inverse tangent norm is bounded by `R / r`.
+/-- The images of a fixed ball of positive radius {lean}`R` eventually contain the target balls of
+positive radius {lean}`r` if the closed reference ball is compact and the maps are eventually
+injective local diffeomorphisms whose inverse tangent norm is bounded by $`R / r`.
 The target manifolds may vary with the index. -/
 theorem eventually_eball_subset_image_ball_of_norm_le_mul_norm_mfderiv
     {l : Filter A} (f : ∀ a, M → N a) (p : M) {r R : ℝ} (hr : 0 < r) (hR : 0 < R)

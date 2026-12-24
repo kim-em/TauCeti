@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular and critical levels of functions on the real line
 
-Two functions on `ℝ` test the regular-level and boundary-face API of
-`TauCeti.Geometry.Manifold.RegularValue.Scalar`.
+Two functions on $`\mathbb{R}` test the regular-level and boundary-face API of the scalar
+regular-value modules, as imported through
+{module}`TauCeti.Geometry.Manifold.RegularValue.Scalar.Orientation`.
 
-**The coordinate on an interval.** Every value of the coordinate function `x ↦ x` is regular
-(`TauCeti.isRegularValue_id`), so for `a < b` the band `[a, b]` carries the atlas
-`TauCeti.scalarRegularBandChartedSpace`. Orient `ℝ` by its standard orientation
-`TauCeti.Manifold.Orientation.real`, the band by the induced orientation and its boundary
-`{a, b}` by the outward-first orientation `TauCeti.boundaryOrientation`. Then the outgoing
-endpoint `b` is positively oriented
-(`TauCeti.orientationAt_boundaryOrientation_scalarRegularBand_id_of_eq_right`) and the incoming
-endpoint `a` negatively oriented
-(`TauCeti.orientationAt_boundaryOrientation_scalarRegularBand_id_of_eq_left`). The derivative of
-the coordinate is positive on the outward vectors at `b` and negative on those at `a`, and the
-signs agree with those of the closed interval `Icc a b` with its own atlas
-(`TauCeti.orientationAt_boundaryOrientation_interval_right` and
-`TauCeti.orientationAt_boundaryOrientation_interval_left`).
+*The coordinate on an interval.* Every value of the coordinate function $`x \mapsto x` is regular
+({name}`TauCeti.isRegularValue_id`), so for $`a < b` the band $`[a, b]` carries the atlas
+{name}`TauCeti.scalarRegularBandChartedSpace`. Orient $`\mathbb{R}` by its standard orientation
+{name}`TauCeti.Manifold.Orientation.real`, the band by the induced orientation and its boundary
+$`\{a, b\}` by the outward-first orientation {name}`TauCeti.boundaryOrientation`. Then the outgoing
+endpoint $`b` is positively oriented
+({forward}`TauCeti.orientationAt_boundaryOrientation_scalarRegularBand_id_of_eq_right`) and the
+incoming endpoint $`a` negatively oriented
+({forward}`TauCeti.orientationAt_boundaryOrientation_scalarRegularBand_id_of_eq_left`). The
+derivative of the coordinate is positive on the outward vectors at $`b` and negative on those at
+$`a`, and the signs agree with those of the closed interval $`[a, b]` with its own atlas
+({name (scope := "TauCeti.Geometry.Manifold.Orientation.Interval")}`TauCeti.orientationAt_boundaryOrientation_interval_right`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Orientation.Interval")}`TauCeti.orientationAt_boundaryOrientation_interval_left`).
 
-**The square at its minimum.** The derivative of `x ↦ x²` vanishes at `0`, so `0` is not a
-regular value (`TauCeti.not_isRegularValue_sq_zero`). Its level is the single point `0`, and the
-conclusion of the regular-level theorem fails there for every atlas of the expected dimension
-`1 - 1 = 0`: the derivative of the inclusion of a zero-dimensional manifold has range `0`, while the
-kernel of the derivative of `x²` at `0` is all of `ℝ`
-(`TauCeti.range_mfderiv_coe_ne_ker_mfderiv_sq`).
+*The square at its minimum.* The derivative of $`x \mapsto x^2` vanishes at $`0`, so $`0` is not a
+regular value ({forward}`TauCeti.not_isRegularValue_sq_zero`). Its level is the single point $`0`,
+and the conclusion of the regular-level theorem fails there for every atlas of the expected
+dimension $`1 - 1 = 0`: the derivative of the inclusion of a zero-dimensional manifold has range
+$`0`, while the kernel of the derivative of $`x^2` at $`0` is all of $`\mathbb{R}`
+({forward}`TauCeti.range_mfderiv_coe_ne_ker_mfderiv_sq`).
 -/
 
 public section
@@ -43,15 +48,15 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-! ### The band of the coordinate function -/
+/-! ## The band of the coordinate function -/
 
 section Band
 
 variable {a b : ℝ} (hab : a < b)
 
-/-- **The outgoing endpoint of an interval is positively oriented.** Orient the band `[a, b]` of
-the coordinate function on `ℝ` by the standard orientation of `ℝ`, and its boundary by the
-outward-first orientation. Then the endpoint `b` is positively oriented. -/
+/-- *The outgoing endpoint of an interval is positively oriented.* Orient the band $`[a, b]` of the
+coordinate function on $`\mathbb{R}` by the standard orientation of $`\mathbb{R}`, and its boundary
+by the outward-first orientation. Then the endpoint {lean}`b` is positively oriented. -/
 theorem orientationAt_boundaryOrientation_scalarRegularBand_id_of_eq_right :
     letI := scalarRegularBandChartedSpace contMDiff_id (finrank_self ℝ)
       (isRegularValue_id a) (isRegularValue_id b) hab
@@ -76,9 +81,9 @@ theorem orientationAt_boundaryOrientation_scalarRegularBand_id_of_eq_right :
     rw [Fin.fin_one_eq_zero i]
     simp [e]
 
-/-- **The incoming endpoint of an interval is negatively oriented.** Orient the band `[a, b]` of
-the coordinate function on `ℝ` by the standard orientation of `ℝ`, and its boundary by the
-outward-first orientation. Then the endpoint `a` is negatively oriented. -/
+/-- *The incoming endpoint of an interval is negatively oriented.* Orient the band $`[a, b]` of the
+coordinate function on $`\mathbb{R}` by the standard orientation of $`\mathbb{R}`, and its boundary
+by the outward-first orientation. Then the endpoint {lean}`a` is negatively oriented. -/
 theorem orientationAt_boundaryOrientation_scalarRegularBand_id_of_eq_left :
     letI := scalarRegularBandChartedSpace contMDiff_id (finrank_self ℝ)
       (isRegularValue_id a) (isRegularValue_id b) hab
@@ -114,14 +119,15 @@ end Band
 
 section Square
 
-/-- The derivative of `x ↦ x²` vanishes at `0`, so `0` is not a regular value. -/
+/-- The derivative of $`x \mapsto x^2` vanishes at $`0`, so $`0` is not a regular value. -/
 theorem not_isRegularValue_sq_zero : ¬IsRegularValue 𝓘(ℝ) 𝓘(ℝ) (fun x : ℝ ↦ x ^ 2) 0 := by
   rw [isRegularValue_iff_notMem_image_criticalPoints, criticalPoints_pow le_rfl]
   simp
 
-/-- **The square has no regular level at `0`.** For every atlas on the level `{x | x² = 0}` of the
-expected dimension `1 - 1 = 0`, the derivative of the inclusion into `ℝ` does not have range the
-kernel of the derivative of `x²`: the range is `0`, and the kernel is all of `ℝ`. -/
+/-- *The square has no regular level at $`0`.* For every atlas on the level $`\{x \mid x^2 = 0\}` of
+the expected dimension $`1 - 1 = 0`, the derivative of the inclusion into $`\mathbb{R}` does not
+have range the kernel of the derivative of $`x^2`: the range is $`0`, and the kernel is all of
+$`\mathbb{R}`. -/
 theorem range_mfderiv_coe_ne_ker_mfderiv_sq (c : ChartedSpace (Fin 0 → ℝ) {x : ℝ // x ^ 2 = 0})
     (x : {x : ℝ // x ^ 2 = 0}) :
     (mfderiv 𝓘(ℝ, Fin 0 → ℝ) 𝓘(ℝ) (Subtype.val : {x : ℝ // x ^ 2 = 0} → ℝ) x).range ≠

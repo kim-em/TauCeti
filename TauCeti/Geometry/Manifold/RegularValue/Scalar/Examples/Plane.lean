@@ -8,35 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 public import TauCeti.Geometry.Manifold.RegularValue.NormSq
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular levels and sublevels of functions on the plane
 
 Two functions test the regular-level and boundary-face API of
-`TauCeti.Geometry.Manifold.RegularValue.Scalar` in dimension two.
+{module -checked}`TauCeti.Geometry.Manifold.RegularValue.Scalar` in dimension two.
 
-**A coordinate function.** Every value `c` of the first coordinate `(x, y) ↦ x` on `ℝ × ℝ` is
-regular (`TauCeti.isRegularValue_fst`), so the level `{p | p.1 = c}` carries the atlas
-`TauCeti.regularLevelChartedSpace`, modelled on `Fin 1 → ℝ`
-(`TauCeti.regularLevelFstChartedSpace`). For this atlas the level is a copy
-of `ℝ`: the second coordinate is a diffeomorphism onto `ℝ`
-(`TauCeti.regularLevelFstDiffeomorph`). Its tangent space at every point, the range of the
-derivative of the inclusion, is the line spanned by `e₂ = (0, 1)`, which is the kernel of the
-derivative of the first coordinate (`TauCeti.range_mfderiv_coe_regularLevel_fst`). Read through
-the diffeomorphism with `ℝ`, the inclusion is `y ↦ (c, y)`, with derivative `v ↦ (0, v)`
-(`TauCeti.fderiv_coe_regularLevelFstDiffeomorph_symm`).
+*A coordinate function.* Every value $`c` of the first coordinate $`(x, y) \mapsto x` on
+$`\mathbb{R} \times \mathbb{R}` is regular ({name}`TauCeti.isRegularValue_fst`), so the level
+$`\{p \mid p_1 = c\}` carries the atlas {name}`TauCeti.regularLevelChartedSpace`, modelled on
+{lean}`Fin 1 → ℝ` ({forward}`TauCeti.regularLevelFstChartedSpace`). For this atlas the level is a
+copy of $`\mathbb{R}`: the second coordinate is a diffeomorphism onto $`\mathbb{R}`
+({forward}`TauCeti.regularLevelFstDiffeomorph`). Its tangent space at every point, the range of the
+derivative of the inclusion, is the line spanned by $`e_2 = (0, 1)`, which is the kernel of the
+derivative of the first coordinate ({forward}`TauCeti.range_mfderiv_coe_regularLevel_fst`). Read
+through the diffeomorphism with $`\mathbb{R}`, the inclusion is $`y \mapsto (c, y)`, with derivative
+$`v \mapsto (0, v)` ({forward}`TauCeti.fderiv_coe_regularLevelFstDiffeomorph_symm`).
 
-**The squared norm.** On a real inner product space every nonzero value of `x ↦ ‖x‖²` is regular
-(`TauCeti.isRegularValue_norm_sq`). So in dimension `n + 1` the closed unit ball `{‖x‖² ≤ 1}`
-carries the half-space atlas `TauCeti.scalarRegularSublevelChartedSpace`, and its manifold boundary
-is the unit sphere (the case `c = 1` of `TauCeti.boundary_normSqSublevel`, in
-`TauCeti.Geometry.Manifold.RegularValue.Scalar.Examples.Sphere`). For the plane, `n = 1`, the
-boundary is the unit circle. Its boundary atlas is modelled on `EuclideanSpace ℝ (Fin 1)`, its
-regular-level atlas on `Fin 1 → ℝ`, and `TauCeti.scalarRegularSublevelBoundaryDiffeomorph`
-identifies the two by the identity of points. At a point of the circle such as `(1, 0)` the
-preferred chart of the disc is a face chart, whose zeroth coordinate is the inward coordinate
-`1 - ‖x‖²` (`TauCeti.scalarRegularSublevelChartAt_apply_zero_of_eq`), which vanishes on the circle;
-an example at the end of the file checks this at `(1, 0)`.
+*The squared norm.* On a real inner product space every nonzero value of $`x \mapsto \|x\|^2` is
+regular ({name}`TauCeti.isRegularValue_norm_sq`). So in dimension $`n + 1` the closed unit ball
+$`\{\|x\|^2 \le 1\}` carries the half-space atlas {name}`TauCeti.scalarRegularSublevelChartedSpace`,
+and its manifold boundary is the unit sphere (the case $`c = 1` of
+{name (scope := "TauCeti.Geometry.Manifold.RegularValue.Scalar.Examples.Sphere")}`TauCeti.boundary_normSqSublevel`,
+in {module -checked}`TauCeti.Geometry.Manifold.RegularValue.Scalar.Examples.Sphere`). For the plane,
+$`n = 1`, the boundary is the unit circle. Its boundary atlas is modelled on
+{lean}`EuclideanSpace ℝ (Fin 1)`, its regular-level atlas on {lean}`Fin 1 → ℝ`, and
+{name}`TauCeti.scalarRegularSublevelBoundaryDiffeomorph` identifies the two by the identity of
+points. At a point of the circle such as $`(1, 0)` the preferred chart of the disc is a face chart,
+whose zeroth coordinate is the inward coordinate $`1 - \|x\|^2`
+({name}`TauCeti.scalarRegularSublevelChartAt_apply_zero_of_eq`), which vanishes on the circle; an
+example at the end of the file checks this at $`(1, 0)`.
 -/
 
 public section
@@ -46,14 +51,15 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-! ### The levels of a coordinate function -/
+/-! ## The levels of a coordinate function -/
 
 section Coordinate
 
 variable (c : ℝ)
 
-/-- The regular-level atlas `TauCeti.regularLevelChartedSpace` on the level `{p | p.1 = c}` of the
-first coordinate on `ℝ × ℝ`, modelled on `Fin 1 → ℝ`. -/
+/-- The regular-level atlas {name}`TauCeti.regularLevelChartedSpace` on the level
+{lean}`{p : ℝ × ℝ | p.1 = c}` of the first coordinate on $`\mathbb{R} \times \mathbb{R}`, modelled
+on {lean}`Fin 1 → ℝ`. -/
 noncomputable abbrev regularLevelFstChartedSpace :
     ChartedSpace (Fin 1 → ℝ) {p : ℝ × ℝ // p.1 = c} :=
   regularLevelChartedSpace (fun _ _ ↦ contDiff_fst.contMDiff.contMDiffAt) (isRegularValue_fst c)
@@ -61,9 +67,10 @@ noncomputable abbrev regularLevelFstChartedSpace :
 
 attribute [local instance] regularLevelFstChartedSpace
 
-/-- **The tangent line of a coordinate level.** At every point of the level `{p | p.1 = c}` of the
-first coordinate on `ℝ × ℝ`, the derivative of the inclusion, for the regular-level atlas, has
-range the line spanned by `(0, 1)`. -/
+/-- *The tangent line of a coordinate level.* At every point of the level
+{lean}`{p : ℝ × ℝ | p.1 = c}` of the first coordinate on $`\mathbb{R} \times \mathbb{R}`, the
+derivative of the inclusion, for the regular-level atlas, has range the line spanned by $`(0, 1)`.
+-/
 theorem range_mfderiv_coe_regularLevel_fst (x : {p : ℝ × ℝ // p.1 = c}) :
     (mfderiv 𝓘(ℝ, Fin 1 → ℝ) 𝓘(ℝ, ℝ × ℝ) (Subtype.val : {p : ℝ × ℝ // p.1 = c} → ℝ × ℝ)
         x).range =
@@ -71,9 +78,10 @@ theorem range_mfderiv_coe_regularLevel_fst (x : {p : ℝ × ℝ // p.1 = c}) :
   rw [range_mfderiv_coe_regularLevel, mfderiv_eq_fderiv, fderiv_fst]
   exact (LinearMap.ker_fst ℝ ℝ ℝ).trans (LinearMap.range_inr ℝ ℝ ℝ).symm
 
-/-- **A coordinate level is a copy of `ℝ`.** For the regular-level atlas, the second coordinate is a
-smooth diffeomorphism from the level `{p | p.1 = c}` of the first coordinate on `ℝ × ℝ` onto `ℝ`,
-with inverse `y ↦ (c, y)`. -/
+/-- *A coordinate level is a copy of $`\mathbb{R}`.* For the regular-level atlas, the second
+coordinate is a smooth diffeomorphism from the level {lean}`{p : ℝ × ℝ | p.1 = c}` of the first
+coordinate on $`\mathbb{R} \times \mathbb{R}` onto $`\mathbb{R}`, with inverse $`y \mapsto (c, y)`.
+-/
 noncomputable def regularLevelFstDiffeomorph :
     {p : ℝ × ℝ // p.1 = c} ≃ₘ⟮𝓘(ℝ, Fin 1 → ℝ), 𝓘(ℝ)⟯ ℝ :=
   have hi := (isSmoothEmbedding_coe_regularLevel (n := 1) (m := ∞) (by simp)
@@ -87,21 +95,22 @@ noncomputable def regularLevelFstDiffeomorph :
       ⟨(continuous_const.prodMk continuous_id).subtype_mk _,
         (contDiff_const.prodMk contDiff_id).contMDiff⟩ }
 
-/-- The diffeomorphism of a coordinate level with `ℝ` is the second coordinate. -/
+/-- The diffeomorphism of a coordinate level with $`\mathbb{R}` is the second coordinate. -/
 @[simp]
 theorem regularLevelFstDiffeomorph_apply (p : {p : ℝ × ℝ // p.1 = c}) :
     regularLevelFstDiffeomorph c p = p.val.2 :=
   (rfl)
 
-/-- The inverse of the diffeomorphism of the level `{p | p.1 = c}` with `ℝ` is `y ↦ (c, y)`. -/
+/-- The inverse of the diffeomorphism of the level {lean}`{p : ℝ × ℝ | p.1 = c}` with $`\mathbb{R}`
+is $`y \mapsto (c, y)`. -/
 @[simp]
 theorem coe_regularLevelFstDiffeomorph_symm_apply (y : ℝ) :
     ((regularLevelFstDiffeomorph c).symm y : ℝ × ℝ) = (c, y) :=
   (rfl)
 
-/-- **The derivative of the inclusion of a coordinate level.** Read through the diffeomorphism of
-the level `{p | p.1 = c}` with `ℝ`, the inclusion into `ℝ × ℝ` is `y ↦ (c, y)`, whose derivative is
-`v ↦ (0, v)`. -/
+/-- *The derivative of the inclusion of a coordinate level.* Read through the diffeomorphism of the
+level {lean}`{p : ℝ × ℝ | p.1 = c}` with $`\mathbb{R}`, the inclusion into
+$`\mathbb{R} \times \mathbb{R}` is $`y \mapsto (c, y)`, whose derivative is $`v \mapsto (0, v)`. -/
 theorem fderiv_coe_regularLevelFstDiffeomorph_symm (y : ℝ) :
     fderiv ℝ (fun y ↦ ((regularLevelFstDiffeomorph c).symm y : ℝ × ℝ)) y =
       ContinuousLinearMap.inr ℝ ℝ ℝ := by

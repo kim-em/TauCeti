@@ -12,84 +12,91 @@ import TauCeti.Geometry.Manifold.Morse.PseudoGradient.UniformConvergence
 import TauCeti.Geometry.Manifold.Morse.Stable.Manifold
 import TauCeti.Geometry.Manifold.Morse.Stable.OneDimensional
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collars of the boundaries of the Latour cells
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale adapted
-pseudo-gradient, and record broken half-trajectories on levels `c i` that avoid the critical
-values. The Latour cell `Ū(x)` of a critical point `x`, the compactified unstable manifold
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`), has the boundary `∂Ū(x)` of the broken
-half-trajectories that are not unbroken (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`).
-Representing cell chain systems of fundamental classes
-(`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`) ask for this boundary to
-be a manifold of dimension `ind x - 1` with a collar in `Ū(x)`. This file supplies both in the
-lowest index for which a boundary exists, `ind x = 1`, where it has no corners, and in every index
-it supplies the local collars at the boundary points that stop at a critical point of index `0`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale adapted
+pseudo-gradient, and record broken half-trajectories on levels $`c(i)` that avoid the critical
+values. The Latour cell $`\bar{U}(x)` of a critical point $`x`, the compactified unstable manifold
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`), has the boundary $`\partial \bar{U}(x)`
+of the broken half-trajectories that are not unbroken
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`). Representing cell chain systems
+of fundamental classes
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`)
+ask for this boundary to be a manifold of dimension $`\operatorname{ind}(x) - 1` with a collar in
+$`\bar{U}(x)`. This file supplies both in the lowest index for which a boundary exists,
+$`\operatorname{ind}(x) = 1`, where it has no corners, and in every index it supplies the local
+collars at the boundary points that stop at a critical point of index $`0`.
 
-* A critical point `z` of index `0` has the single point `(z, z, …)` as Latour cell
-  (`TauCeti.IsAdaptedPseudoGradient.morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero`):
-  its unstable manifold is `{z}`.
-* So for `ind x = 1` a boundary point of `Ū(x)` runs along a single trajectory from `x` to a
-  critical point `z` of index `0` and stops there: it is recorded by `z` and by the points of the
-  trajectory on the levels above `f z`
-  (`IsMorseSmale.exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`). Since
-  `W^u(x)` is `x` together with two trajectories
-  (`TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_eq_insert_union_orbit`), the boundary has at
-  most two points, and in particular it is discrete
-  (`IsMorseSmale.finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`), a manifold of
-  dimension `0`.
-* **The collar.** Along the trajectory through a point `p` ending at `z`, the records of the points
-  `flow t p` converge, as `t → ∞`, to the boundary point stopping at `z`
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_flow_atTop`). Reparametrizing the time
-  by `t = -log s` gives a path `[0, 1) → Ū(x)` starting at that boundary point. It is an open
-  embedding: when `p` lies on a level `c j₀` of the family, its image is the set of points of the
-  cell whose end lies below `c j₀` and whose point on `c j₀` avoids the other trajectory of
-  `W^u(x)`. These local collars at the finitely many boundary points assemble, by Brown's collaring
-  theorem (`TauCeti.IsLocallyCollared.isCollared`), into a collar of the boundary
-  (`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`). For this the
-  levels must be dense between `f x` and the lower critical values: for the height function of the
-  circle recorded on no level at all, `Ū(x)` would be the whole circle, and the minimum, its only
-  boundary point, would have no collar.
-* **Local collars at a sink, in every index.** Let `z` be a critical point of index `0` and
-  `w ∈ ∂Ū(x)` the half-trajectory that runs along an unbroken trajectory from `x` to `z` and stops
-  at `z`, a point of the interior of the face `L(x, z) × Ū(z)`, since `Ū(z)` is a point. If the
-  levels `c i` are dense between `f z` and `f x`, the paths of records along all the trajectories
-  from `x` to `z` near that of `w` form a local collar at `w`, an open embedding
-  `U × [0, 1) → Ū(x)` of a neighbourhood `U` of `w` in `∂Ū(x)` meeting the boundary only at
-  depth `0`
-  (`IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero`). The paths
-  depend continuously on the trajectory, also at depth `0`, because the trajectories through a
-  compact part of the open stable manifold `W^s(z)` converge to `z` uniformly
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atTop_prod_principal`). Their image is open:
-  near `w` the cell is cut out by the reading on one level `c j₀` between `f z` and `f x`, which
-  the density of the levels supplies, since the readings on `c j₀` of the half-trajectories
-  breaking above `c j₀` form a compact set of points on the unstable manifolds of critical points
-  below `x`, away from the reading of `w`. This is the local collar of Brown's collaring theorem
-  at these points. In index `1` every boundary point is of this kind.
+* A critical point $`z` of index $`0` has the single point $`(z, z, \ldots)` as Latour cell
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero`):
+  its unstable manifold is $`\{z\}`.
+* So for $`\operatorname{ind}(x) = 1` a boundary point of $`\bar{U}(x)` runs along a single
+  trajectory from $`x` to a critical point $`z` of index $`0` and stops there: it is recorded by
+  $`z` and by the points of the trajectory on the levels above $`f(z)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`).
+  Since $`W^u(x)` is $`x` together with two trajectories
+  ({name}`TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_eq_insert_union_orbit`), the boundary
+  has at most two points, and in particular it is discrete
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`),
+  a manifold of dimension $`0`.
+* *The collar.* Along the trajectory through a point $`p` ending at $`z`, the records of the points
+  $`\operatorname{flow}(t, p)` converge, as $`t \to \infty`, to the boundary point stopping at $`z`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_flow_atTop`). Reparametrizing the
+  time by $`t = -\log s` gives a path $`[0, 1) \to \bar{U}(x)` starting at that boundary point. It
+  is an open embedding: when $`p` lies on a level $`c j_0` of the family, its image is the set of
+  points of the cell whose end lies below $`c j_0` and whose point on $`c j_0` avoids the other
+  trajectory of $`W^u(x)`. These local collars at the finitely many boundary points assemble, by
+  Brown's collaring theorem ({name}`TauCeti.IsLocallyCollared.isCollared`), into a collar of the
+  boundary
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`).
+  For this the levels must be dense between $`f(x)` and the lower critical values: for the height
+  function of the circle recorded on no level at all, $`\bar{U}(x)` would be the whole circle, and
+  the minimum, its only boundary point, would have no collar.
+* *Local collars at a sink, in every index.* Let $`z` be a critical point of index $`0` and
+  $`w \in \partial \bar{U}(x)` the half-trajectory that runs along an unbroken trajectory from $`x`
+  to $`z` and stops at $`z`, a point of the interior of the face $`L(x, z) \times \bar{U}(z)`, since
+  $`\bar{U}(z)` is a point. If the levels $`c(i)` are dense between $`f(z)` and $`f(x)`, the paths
+  of records along all the trajectories from $`x` to $`z` near that of $`w` form a local collar at
+  $`w`, an open embedding $`U \times [0, 1) \to \bar{U}(x)` of a neighbourhood $`U` of $`w` in
+  $`\partial \bar{U}(x)` meeting the boundary only at depth $`0`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero)}`IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero`).
+  The paths depend continuously on the trajectory, also at depth $`0`, because the trajectories
+  through a compact part of the open stable manifold $`W^s(z)` converge to $`z` uniformly
+  ({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atTop_prod_principal`). Their image is open:
+  near $`w` the cell is cut out by the reading on one level $`c j_0` between $`f(z)` and $`f(x)`,
+  which the density of the levels supplies, since the readings on $`c j_0` of the half-trajectories
+  breaking above $`c j_0` form a compact set of points on the unstable manifolds of critical points
+  below $`x`, away from the reading of $`w`. This is the local collar of Brown's collaring theorem
+  at these points. In index $`1` every boundary point is of this kind.
 
-From index `2` on the boundary has other points: the half-trajectories that stop at a critical
+From index $`2` on the boundary has other points: the half-trajectories that stop at a critical
 point of positive index or at a point of its unstable manifold, and the corners where a
 half-trajectory breaks several times. Their local collars need the gluing of broken trajectories
 through Morse boxes, and are not treated here.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero`: the Latour cell of a critical
-  point of index `0` is a point.
-* `subsingleton_morseLatourCell_of_manifoldMorseIndex_eq_zero`: so it is a subsingleton.
-* `IsMorseSmale.exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`: a boundary
-  point of an index-one Latour cell stops at the end of a single trajectory.
-* `IsMorseSmale.finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`: the boundary of an
-  index-one Latour cell is finite.
-* `IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`: the boundary of
-  an index-one Latour cell is collared.
-* `IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero`: in every
-  index, if the levels are dense between `f z` and `f x`, the boundary of a Latour cell has a local
-  collar at each half-trajectory that runs along an unbroken trajectory into a critical point `z`
-  of index `0` and stops there.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero)}`morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero`:
+  the Latour cell of a critical point of index $`0` is a point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.subsingleton_morseLatourCell_of_manifoldMorseIndex_eq_zero)}`subsingleton_morseLatourCell_of_manifoldMorseIndex_eq_zero`:
+  so it is a subsingleton.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`:
+  a boundary point of an index-one Latour cell stops at the end of a single trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`:
+  the boundary of an index-one Latour cell is finite.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`:
+  the boundary of an index-one Latour cell is collared.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero)}`IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero`:
+  in every index, if the levels are dense between $`f(z)` and $`f(x)`, the boundary of a Latour cell
+  has a local collar at each half-trajectory that runs along an unbroken trajectory into a critical
+  point $`z` of index $`0` and stops there.
 
 ## References
 
@@ -97,8 +104,8 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient`:
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7 (the Latour cells
   and their fundamental chains).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Ann. of Math. (2) **75** (1962),
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Ann. of Math. (2) *75* (1962),
   331–341 (the collaring theorem).
 -/
 
@@ -120,7 +127,7 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ}
 
 /-! ### The Latour cell of an index-zero critical point -/
 
-/-- **The Latour cell of a critical point of index `0` is a single point**: the constant
+/-- *The Latour cell of a critical point of index $`0` is a single point*: the constant
 half-trajectory at that point, recorded by the point itself on every level. The unstable manifold of
 such a point is the point, so a half-trajectory leaving it neither moves nor breaks. -/
 theorem morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero (hf : IsMorse 𝓘(ℝ, E) f)
@@ -151,8 +158,8 @@ theorem morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero (hf : IsMorse
       rw [Fin.castSucc_zero, hx0]
       exact hX.eq_of_mem_stableSet_of_mfderiv_eq_zero hz (h0.1 ▸ h0.2))).elim
 
-/-- **The Latour cell of a critical point of index `0` is a subsingleton**, since it is a single
-point (`morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero`). -/
+/-- *The Latour cell of a critical point of index $`0` is a subsingleton*, since it is a single
+point ({name}`morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero`). -/
 theorem subsingleton_morseLatourCell_of_manifoldMorseIndex_eq_zero (hf : IsMorse 𝓘(ℝ, E) f)
     {z : M} (hz : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f z = 0) (hind : manifoldMorseIndex 𝓘(ℝ, E) f z = 0) :
     Subsingleton (hX.morseLatourCell c z) := by
@@ -162,9 +169,10 @@ theorem subsingleton_morseLatourCell_of_manifoldMorseIndex_eq_zero (hf : IsMorse
 /-! ### The path of records along a trajectory -/
 
 variable (c) in
-/-- The path of records along the trajectory through `p` from `x` to `z`: at `s ≠ 0` the record of
-the point `flow (-log s) p`, and at `s = 0` the record of the broken half-trajectory that follows
-the trajectory and stops at `z`. On `(0, 1]` the time `-log s` runs from `∞` down to `0`. -/
+/-- The path of records along the trajectory through {lean}`p` from {lean}`x` to {lean}`z`: at
+$`s \ne 0` the record of the point $`\operatorname{flow}(-\log s, p)`, and at $`s = 0` the record of
+the broken half-trajectory that follows the trajectory and stops at {lean}`z`. On $`(0, 1]` the time
+$`-\log s` runs from $`\infty` down to $`0`. -/
 private noncomputable def endPath (x z p : M) (s : ℝ) : M × (c ⁻¹' Iio (f x) → M) :=
   if s = 0 then (z, fun i : c ⁻¹' Iio (f x) ↦ if f z < c i then hX.levelPoint (c i) p else z)
   else (hX.flow (-Real.log s) p,
@@ -180,7 +188,7 @@ private theorem endPath_of_ne_zero (x z p : M) {s : ℝ} (hs : s ≠ 0) :
       fun i : c ⁻¹' Iio (f x) ↦ hX.upperLevelPoint (c i) (hX.flow (-Real.log s) p)) := by
   simp only [endPath, hs, ↓reduceIte]
 
-/-- Away from `0`, the path consists of unbroken half-trajectories. -/
+/-- Away from $`0`, the path consists of unbroken half-trajectories. -/
 private theorem endPath_mem_morseUnstableRecords {x z p : M} (hp : p ∈ hX.flow.unstableSet x)
     {s : ℝ} (hs : s ≠ 0) :
     hX.endPath c x z p s ∈ hX.morseUnstableRecords x ((c ⁻¹' Iio (f x)).domRestrict c) := by
@@ -200,9 +208,9 @@ private theorem endPath_flow_zero {x z p : M} (hxz : x ≠ z)
       (hX.existsUnique_flow_eq_of_mem_unstableSet_inter_stableSet hp hzi i.property).exists t
   · rfl
 
-/-- **A trajectory is singled out by its point on one level.** If `W^u(x)` is `x` together with the
-orbits of `p` and `q`, a trajectory from `x` to a critical point below the level `c` whose point on
-`c` lies off the orbit of `q` is the orbit of `p`. -/
+/-- *A trajectory is singled out by its point on one level.* If $`W^u(x)` is {lean}`x` together with
+the orbits of {lean}`p` and {lean}`q`, a trajectory from {lean}`x` to a critical point below the
+level $`c` whose point on $`c` lies off the orbit of {lean}`q` is the orbit of {lean}`p`. -/
 private theorem exists_flow_eq_of_levelPoint_notMem {x p q y a : M}
     (hW : hX.flow.unstableSet x = insert x (hX.flow.orbit p ∪ hX.flow.orbit q)) (hxa : x ≠ a)
     (hy : y ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet a) {c₀ : ℝ} (hac : f a < c₀)
@@ -218,7 +226,7 @@ private theorem exists_flow_eq_of_levelPoint_notMem {x p q y a : M}
     rw [levelPoint_def]
     exact hX.flow.mem_orbit_of_mem_orbit _ hyq
 
-/-- **The path of records is continuous on `[0, 1]`**: at `0` by the convergence of the records
+/-- *The path of records is continuous on $`[0, 1]`*: at $`0` by the convergence of the records
 of the points of the trajectory to the record of its end. -/
 private theorem continuousOn_endPath {x z p : M}
     (hp : p ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) (hcz : ∀ i, c i ≠ f z) :
@@ -247,7 +255,7 @@ private theorem continuousOn_endPath {x z p : M}
     rw [hX.endPath_of_ne_zero x z p hs']
     simp only [Function.comp_apply, Pi.neg_apply]
 
-/-- **The path of records is injective on `[0, ∞)`**: the ends of its records lie at distinct
+/-- *The path of records is injective on $`[0, \infty)`*: the ends of its records lie at distinct
 levels. -/
 private theorem injOn_endPath {x z p : M} (hxz : x ≠ z)
     (hp : p ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) :
@@ -269,8 +277,8 @@ private theorem injOn_endPath {x z p : M} (hxz : x ≠ z)
     exact Real.log_injOn_pos (lt_of_le_of_ne hs (Ne.symm hs0)) (lt_of_le_of_ne hs' (Ne.symm hs0'))
       (neg_injective (hsa.injective h1))
 
-/-- On the level `c j₀` of its point `p`, the path of records along the trajectory through `p`
-reads `p` at every parameter in `[0, 1]`. -/
+/-- On the level {lean}`c j₀` of its point {lean}`p`, the path of records along the trajectory
+through {lean}`p` reads {lean}`p` at every parameter in $`[0, 1]`. -/
 private theorem endPath_snd_eq {x z p : M} (hxz : x ≠ z)
     (hp : p ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) {j₀ : c ⁻¹' Iio (f x)}
     (hpj : f p = c j₀) {s : ℝ} (hs : s ∈ Icc 0 1) : (hX.endPath c x z p s).2 j₀ = p := by
@@ -293,9 +301,9 @@ private theorem endPath_snd_eq {x z p : M} (hxz : x ≠ z)
     · rw [hX.upperLevelPoint_of_le heq.ge, ← hX.levelPoint_eq hxz hp heq,
         hX.levelPoint_eq_self hxz hp hpj]
 
-/-- On `[0, 1)`, the path of records along the trajectory through a point `p ∈ O` on the level
-`c j₀` stays in the set of records whose end lies below `c j₀` and whose reading on `c j₀` lies in
-`O`. -/
+/-- On $`[0, 1)`, the path of records along the trajectory through a point $`p \in O` on the level
+{lean}`c j₀` stays in the set of records whose end lies below {lean}`c j₀` and whose reading on
+{lean}`c j₀` lies in {lean}`O`. -/
 private theorem endPath_mem_of_mem_Ico {x z p : M} (hxz : x ≠ z)
     (hp : p ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) {j₀ : c ⁻¹' Iio (f x)}
     (hpj : f p = c j₀) {O : Set M} (hpO : p ∈ O) {s : ℝ} (hs : s ∈ Ico 0 1) :
@@ -309,8 +317,9 @@ private theorem endPath_mem_of_mem_Ico {x z p : M} (hxz : x ≠ z)
     rw [hX.endPath_of_ne_zero x z p hs0, ← hpj, ← congrArg f (Flow.map_zero_apply hX.flow p)]
     exact hX.strictAnti_flow_of_mem_unstableSet_inter_stableSet hxz hp ht
 
-/-- The level points of the trajectories from `x` to `z` above `f z` converge along every filter on
-pairs `(q, s)` whose first component tends to a point of such a trajectory. -/
+/-- The level points of the trajectories from {lean}`x` to {lean}`z` above {lean}`f z` converge
+along every filter on pairs $`(q, s)` whose first component tends to a point of such a trajectory.
+-/
 private theorem tendsto_levelPoint_fst {x z : M} (i : c ⁻¹' Iio (f x)) (hzi : f z < c i) {q₀ : M}
     (hq₀ : q₀ ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) {l : Filter (M × ℝ)}
     (hl : Tendsto Prod.fst l (𝓝 q₀))
@@ -319,12 +328,13 @@ private theorem tendsto_levelPoint_fst {x z : M} (i : c ⁻¹' Iio (f x)) (hzi :
   hX.tendsto_levelPoint hq₀ hzi i.property hl (hlS.mono fun _ hqs ↦
     (hX.existsUnique_flow_eq_of_mem_unstableSet_inter_stableSet hqs hzi i.property).exists)
 
-/-- **At depth `0`, the paths of records into a sink converge uniformly in the trajectory.** If
-the stable set of `z` is open, as for a critical point of index `0`, the record
-`endPath c x z q s` tends to `endPath c x z q₀ 0` as `q` tends to a point `q₀` of a trajectory from
-`x` to `z` along such trajectories and `s ∈ [0, 1]` tends to `0`: the trajectories through a
-compact neighbourhood of `q₀` in `W^s(z)` converge to `z` uniformly
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atTop_prod_principal`). -/
+/-- *At depth $`0`, the paths of records into a sink converge uniformly in the trajectory.* If the
+stable set of {lean}`z` is open, as for a critical point of index $`0`, the record
+$`\operatorname{endPath}(c, x, z, q, s)` tends to {lean}`hX.endPath c x z q₀ 0` as $`q` tends to a
+point {lean}`q₀` of a trajectory from {lean}`x` to {lean}`z` along such trajectories and
+$`s \in [0, 1]` tends to $`0`: the trajectories through a compact neighbourhood of {lean}`q₀` in
+$`W^s(z)` converge to {lean}`z` uniformly
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atTop_prod_principal`). -/
 private theorem tendsto_endPath_zero {x z : M} (hxz : x ≠ z)
     (hzo : IsOpen (hX.flow.stableSet z)) (hcz : ∀ i, c i ≠ f z) {q₀ : M}
     (hq₀ : q₀ ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) :
@@ -376,10 +386,10 @@ private theorem tendsto_endPath_zero {x z : M} (hxz : x ≠ z)
     exact (hX.upperLevelPoint_of_le (hiz.le.trans (hX.mem_Ioo_of_mem_unstableSet_inter_stableSet
       hxz (Flow.isInvariant_unstableSet_inter_stableSet hX.flow x z _ hqs.1)).1.le)).symm
 
-/-- **The paths of records along the trajectories into a sink depend continuously on the
-trajectory.** If the stable set of `z` is open, as for a critical point of index `0`, the record
-`endPath c x z q s` is continuous in the pair `(q, s)`, for `q` on a trajectory from `x` to `z` and
-`s ∈ [0, 1]`. -/
+/-- *The paths of records along the trajectories into a sink depend continuously on the trajectory.*
+If the stable set of {lean}`z` is open, as for a critical point of index $`0`, the record
+$`\operatorname{endPath}(c, x, z, q, s)` is continuous in the pair $`(q, s)`, for $`q` on a
+trajectory from {lean}`x` to {lean}`z` and $`s \in [0, 1]`. -/
 private theorem continuousOn_endPath_prod {x z : M} (hxz : x ≠ z)
     (hzo : IsOpen (hX.flow.stableSet z)) (hcz : ∀ i, c i ≠ f z) :
     ContinuousOn (fun qs : M × ℝ ↦ hX.endPath c x z qs.1 qs.2)
@@ -407,8 +417,8 @@ private theorem continuousOn_endPath_prod {x z : M} (hxz : x ≠ z)
     ).filter_mono nhdsWithin_le_nhds] with qs hqs
   exact hX.endPath_of_ne_zero x z qs.1 hqs
 
-/-- The record at depth `0` along a trajectory from `x` to a different critical point `z` stops at
-`z`, so it is not the record of a point of `W^u(x)`. -/
+/-- The record at depth $`0` along a trajectory from {lean}`x` to a different critical point
+{lean}`z` stops at {lean}`z`, so it is not the record of a point of $`W^u(x)`. -/
 private theorem endPath_zero_notMem_morseUnstableRecords {x z : M}
     (hz : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f z = 0) (hxz : x ≠ z) (q : M) :
     hX.endPath c x z q 0 ∉ hX.morseUnstableRecords x ((c ⁻¹' Iio (f x)).domRestrict c) := by
@@ -417,11 +427,12 @@ private theorem endPath_zero_notMem_morseUnstableRecords {x z : M}
   exact hxz (hX.eq_of_mem_unstableSet_of_mfderiv_eq_zero hz
     (hX.mem_morseUnstableRecords.1 hu).1).symm
 
-/-- **An unbroken half-trajectory is a record along the trajectory through its reading.** If the
-end of an unbroken half-trajectory `w` leaving `x` lies below a level `c j₀` of the family, and its
-reading `q` on `c j₀` lies in the stable set of `z`, then `q` is a point of a trajectory from `x` to
-`z` on `c j₀`, and `w` is the record `endPath c x z q s` at the depth `s = e^{-t} ∈ (0, 1)`, where
-`t > 0` is the time from `q` down to the end of `w`. -/
+/-- *An unbroken half-trajectory is a record along the trajectory through its reading.* If the end
+of an unbroken half-trajectory {lean}`w` leaving {lean}`x` lies below a level {lean}`c j₀` of the
+family, and its reading $`q` on {lean}`c j₀` lies in the stable set of {lean}`z`, then $`q` is a
+point of a trajectory from {lean}`x` to {lean}`z` on {lean}`c j₀`, and {lean}`w` is the record
+$`\operatorname{endPath}(c, x, z, q, s)` at the depth $`s = e^{-t} \in (0, 1)`, where $`t > 0` is
+the time from $`q` down to the end of {lean}`w`. -/
 private theorem exists_endPath_eq_of_mem_morseUnstableRecords {x z : M} (hxz : x ≠ z)
     {w : M × (c ⁻¹' Iio (f x) → M)}
     (hw : w.1 ∈ hX.flow.unstableSet x ∧
@@ -453,10 +464,10 @@ variable {hX} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
   (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
 include hf hc in
-/-- **A half-trajectory stopping at a sink is a record at depth `0`.** If `z` has index `0`, an
-unbroken trajectory `a` from `x` to `z`, through `p'`, followed by the half-trajectory of `Ū(z)`,
-which stays at `z`, is the record at depth `0` along the trajectory through any point of the orbit
-of `p'`. -/
+/-- *A half-trajectory stopping at a sink is a record at depth $`0`.* If {lean}`z` has index $`0`,
+an unbroken trajectory {lean}`a` from {lean}`x` to {lean}`z`, through {lean}`p'`, followed by the
+half-trajectory of $`\bar{U}(z)`, which stays at {lean}`z`, is the record at depth $`0` along the
+trajectory through any point of the orbit of {lean}`p'`. -/
 private theorem coe_morseLatourCellComp_eq_endPath {x z : criticalPoints 𝓘(ℝ, E) f}
     (hz : manifoldMorseIndex 𝓘(ℝ, E) f z = 0) {a : hX.morseBrokenTrajectorySpace c x z} {p' : M}
     (hp' : p' ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z)
@@ -480,10 +491,11 @@ private theorem coe_morseLatourCellComp_eq_endPath {x z : criticalPoints 𝓘(�
   · rw [concatUnstableRecords_of_gt _ _ _ (lt_of_le_of_ne (not_lt.1 hzi) (hc i z))]
 
 include h hf hc in
-/-- **A boundary point of an index-one Latour cell is the end of a single trajectory.** Under the
-Morse–Smale condition, a broken half-trajectory leaving a critical point `x` of index `1` that is
-not unbroken runs along one trajectory from `x` to a critical point `z` of index `0` and stops at
-`z`: it is recorded by `z` and the points of the trajectory on the levels above `f z`. -/
+/-- *A boundary point of an index-one Latour cell is the end of a single trajectory.* Under the
+Morse–Smale condition, a broken half-trajectory leaving a critical point {lean}`x` of index $`1`
+that is not unbroken runs along one trajectory from {lean}`x` to a critical point $`z` of index $`0`
+and stops at $`z`: it is recorded by $`z` and the points of the trajectory on the levels above
+$`f(z)`. -/
 theorem exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one
     {x : criticalPoints 𝓘(ℝ, E) f} (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1)
     {w : hX.morseLatourCell c x} (hw : w ∈ hX.morseLatourCellBoundary c x) :
@@ -505,12 +517,13 @@ theorem exists_eq_of_mem_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one
     hX.endPath_zero]
 
 include h hf hc in
-/-- **Near the end of a trajectory, an index-one Latour cell is cut out by one reading.** Let `x`
-have index `1`, let `p` lie on a trajectory from `x` to a critical point `z`, and let `f p` be the
-level `c j₀`. There is an open set `O ∋ p` such that every point of the Latour cell of `x` whose end
-lies below `c j₀` and whose reading on the level `c j₀` lies in `O` is either the broken
-half-trajectory stopping at `z`, or an unbroken half-trajectory ending at `flow t p` for some
-`t > 0`. The set `O` avoids the point of the other orbit of `W^u(x)` on the level `c j₀`. -/
+/-- *Near the end of a trajectory, an index-one Latour cell is cut out by one reading.* Let
+{lean}`x` have index $`1`, let {lean}`p` lie on a trajectory from {lean}`x` to a critical point
+{lean}`z`, and let {lean}`f p` be the level {lean}`c j₀`. There is an open set $`O \ni p` such that
+every point of the Latour cell of {lean}`x` whose end lies below {lean}`c j₀` and whose reading on
+the level {lean}`c j₀` lies in $`O` is either the broken half-trajectory stopping at {lean}`z`, or
+an unbroken half-trajectory ending at $`\operatorname{flow}(t, p)` for some $`t > 0`. The set $`O`
+avoids the point of the other orbit of $`W^u(x)` on the level {lean}`c j₀`. -/
 private theorem exists_isOpen_forall_mem_morseLatourCell
     {x : criticalPoints 𝓘(ℝ, E) f} (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1) {z p : M}
     (hxz : (x : M) ≠ z) (hp : p ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z)
@@ -563,8 +576,8 @@ private theorem exists_isOpen_forall_mem_morseLatourCell
     exact ⟨s, hs, hwp ▸ hsw⟩
 
 include h hf hc in
-/-- **Every boundary point of an index-one Latour cell starts a path of records**, along a
-trajectory from `x` through a point `p` on a level `c j₀` of the family. -/
+/-- *Every boundary point of an index-one Latour cell starts a path of records*, along a
+trajectory from {lean}`x` through a point $`p` on a level $`c j_0` of the family. -/
 private theorem exists_endPath_zero_eq {x : criticalPoints 𝓘(ℝ, E) f}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1)
     (hdense : ∀ y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
@@ -583,9 +596,9 @@ private theorem exists_endPath_zero_eq {x : criticalPoints 𝓘(ℝ, E) f}
     by rw [hX.endPath_flow_zero hxz hp₁, hX.endPath_zero, hb]⟩
 
 include h hf hc in
-/-- **A local collar at each boundary point of an index-one Latour cell.** The path of records along
-the trajectory ending at a boundary point `b`, read on `[0, 1)`, is an open embedding into the cell
-that starts at `b` and meets the boundary only there. -/
+/-- *A local collar at each boundary point of an index-one Latour cell.* The path of records along
+the trajectory ending at a boundary point {lean}`b`, read on $`[0, 1)`, is an open embedding into
+the cell that starts at {lean}`b` and meets the boundary only there. -/
 private theorem exists_isOpenEmbedding_of_mem_morseLatourCellBoundary
     {x : criticalPoints 𝓘(ℝ, E) f} (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1)
     (hdense : ∀ y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
@@ -624,10 +637,10 @@ private theorem exists_isOpenEmbedding_of_mem_morseLatourCellBoundary
     exact mem_morseLatourCellBoundary.1 hs (hunb hs0)
 
 include h hf hc in
-/-- **The boundary of an index-one Latour cell is finite.** Under the Morse–Smale condition, a
-broken half-trajectory leaving a critical point `x` of index `1` that is not unbroken stops at the
-end of one of the two trajectories that make up `W^u(x) ∖ {x}`, so there are at most two of them. In
-particular the boundary is discrete (`Finite.instDiscreteTopology`). -/
+/-- *The boundary of an index-one Latour cell is finite.* Under the Morse–Smale condition, a broken
+half-trajectory leaving a critical point {lean}`x` of index $`1` that is not unbroken stops at the
+end of one of the two trajectories that make up $`W^u(x) \setminus \{x\}`, so there are at most two
+of them. In particular the boundary is discrete ({name}`Finite.instDiscreteTopology`). -/
 theorem finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one
     {x : criticalPoints 𝓘(ℝ, E) f} (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1) :
     (hX.morseLatourCellBoundary c x).Finite := by
@@ -656,12 +669,14 @@ theorem finite_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one
   · exact Or.inr (key hz₂ hp₂)
 
 include h hf hc in
-/-- **The boundary of an index-one Latour cell is collared.** Under the Morse–Smale condition, for
-levels avoiding the critical values and dense between the value at a critical point `x` of index `1`
-and those of the other critical points, the boundary `∂Ū(x)` of the Latour cell of `x` has a collar:
-an open embedding `∂Ū(x) × [0, 1) → Ū(x)` which is the inclusion at depth `0`. This is the collar
-hypothesis of `TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units` for the
-critical points of index `1`. -/
+/-- *The boundary of an index-one Latour cell is collared.* Under the Morse–Smale condition, for
+levels avoiding the critical values and dense between the value at a critical point {lean}`x` of
+index $`1` and those of the other critical points, the boundary $`\partial \bar{U}(x)` of the Latour
+cell of {lean}`x` has a collar: an open embedding
+$`\partial \bar{U}(x) \times [0, 1) \to \bar{U}(x)` which is the inclusion at depth $`0`. This is
+the collar hypothesis of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`
+for the critical points of index $`1`. -/
 theorem isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one
     {x : criticalPoints 𝓘(ℝ, E) f} (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 1)
     (hdense : ∀ y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c)) :
@@ -682,9 +697,9 @@ theorem isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one
 /-! ### Local collars at the half-trajectories stopping at a sink -/
 
 include h hf hc in
-/-- The records along a trajectory from `x` into a point `z` lie in the Latour cell of `x`: at
-positive depth they are unbroken half-trajectories, and at depth `0` their limit, since the cell is
-closed. -/
+/-- The records along a trajectory from {lean}`x` into a point {lean}`z` lie in the Latour cell of
+{lean}`x`: at positive depth they are unbroken half-trajectories, and at depth $`0` their limit,
+since the cell is closed. -/
 private theorem endPath_mem_morseLatourCell [Countable ι] {x z q : M} (hcz : ∀ i, c i ≠ f z)
     (hq : q ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     hX.endPath c x z q s ∈ hX.morseLatourCell c x := by
@@ -701,13 +716,15 @@ private theorem endPath_mem_morseLatourCell [Countable ι] {x z q : M} (hcz : �
   · exact hIoc s ⟨lt_of_le_of_ne hs.1 (Ne.symm hs0), hs.2⟩
 
 include h hf hc in
-/-- **Near a half-trajectory stopping at a sink, a Latour cell is cut out by one reading.** Let
-`z` be a critical point of index `0`, `p` a point of a trajectory from `x` to `z`, and `c j₀` the
-level of `p`. There is an open set `O ∋ p` such that every point `w` of the Latour cell of `x`
-whose end lies below `c j₀` and whose reading `q` on the level `c j₀` lies in `O` is the record
-`endPath c x z q s` for some `s ∈ [0, 1)`, with `q` a point of a trajectory from `x` to `z` on that
-level. The set `O` avoids the readings on `c j₀` of the half-trajectories breaking above `c j₀`, a
-compact set of points on the unstable manifolds of critical points below `x`. -/
+/-- *Near a half-trajectory stopping at a sink, a Latour cell is cut out by one reading.* Let
+{lean}`z` be a critical point of index $`0`, {lean}`p` a point of a trajectory from {lean}`x` to
+{lean}`z`, and {lean}`c j₀` the level of {lean}`p`. There is an open set $`O \ni p` such that every
+point $`w` of the Latour cell of {lean}`x` whose end lies below {lean}`c j₀` and whose reading $`q`
+on the level {lean}`c j₀` lies in $`O` is the record $`\operatorname{endPath}(c, x, z, q, s)` for
+some $`s \in [0, 1)`, with $`q` a point of a trajectory from {lean}`x` to {lean}`z` on that level.
+The set $`O` avoids the readings on {lean}`c j₀` of the half-trajectories breaking above
+{lean}`c j₀`, a compact set of points on the unstable manifolds of critical points below {lean}`x`.
+-/
 private theorem exists_isOpen_forall_mem_morseLatourCell_of_manifoldMorseIndex_eq_zero
     [Countable ι] {x z : criticalPoints 𝓘(ℝ, E) f} (hz : manifoldMorseIndex 𝓘(ℝ, E) f z = 0)
     (hxz : (x : M) ≠ z) {p : M} (hp : p ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z)
@@ -766,14 +783,16 @@ private theorem exists_isOpen_forall_mem_morseLatourCell_of_manifoldMorseIndex_e
       (hX.mem_morseUnstableRecords.1 (notMem_morseLatourCellBoundary.1 hb)) hwy hwO.1
 
 include h hf hc in
-/-- **The records on a compact family of trajectories into a sink form an open embedding.** Let
-`K` be a compact set of points of trajectories from `x` to a sink `z` on one level `c j₀`, and `W`
-an open set with `W ∩ S ⊆ K`, where `S` is the set of all such points, such that the reading on
-`c j₀` cuts the Latour cell out near `S ∩ W` as in
-`exists_isOpen_forall_mem_morseLatourCell_of_manifoldMorseIndex_eq_zero`. Then
-`(q, s) ↦ endPath c x z q s` is an open embedding of `(S ∩ W) × [0, 1)` into the Latour cell. On
-the compact `K × [0, 1]` it is a closed embedding, since the reading recovers `q` and the end
-recovers `s`, and its image on `(S ∩ W) × [0, 1)` is cut out by the reading. -/
+/-- *The records on a compact family of trajectories into a sink form an open embedding.* Let
+{lean}`K` be a compact set of points of trajectories from {lean}`x` to a sink {lean}`z` on one level
+{lean}`c j₀`, and {lean}`W` an open set with $`W \cap S \subseteq K`, where $`S` is the set of all
+such points, such that the reading on {lean}`c j₀` cuts the Latour cell out near $`S \cap W` as in
+{name}`exists_isOpen_forall_mem_morseLatourCell_of_manifoldMorseIndex_eq_zero`. Then
+$`(q, s) \mapsto \operatorname{endPath}(c, x, z, q, s)` is an open embedding of
+$`(S \cap W) \times [0, 1)` into the Latour cell. On the compact $`K \times [0, 1]` it is a closed
+embedding, since the reading recovers $`q` and the end recovers $`s`, and its image on
+$`(S \cap W) \times [0, 1)` is cut out by the reading.
+-/
 private theorem exists_isOpenEmbedding_endPath [Countable ι] {x z : criticalPoints 𝓘(ℝ, E) f}
     (hz : manifoldMorseIndex 𝓘(ℝ, E) f z = 0) (hxz : (x : M) ≠ z) {j₀ : c ⁻¹' Iio (f x)}
     {K W : Set M} (hK : IsCompact K)
@@ -827,11 +846,11 @@ private theorem exists_isOpenEmbedding_endPath [Countable ι] {x z : criticalPoi
     fun_prop
 
 include h hf hc in
-/-- **The boundary points cut out by a reading are a copy of the trajectories they follow.** In
-the setting of `exists_isOpenEmbedding_endPath`, the points of `∂Ū(x)` that end below `c j₀` and
-read a point of `W` on `c j₀` are, through that reading, a copy of the points of trajectories from
-`x` to `z` on `c j₀` in `W`; each is the record at depth `0` along the trajectory through its
-reading. -/
+/-- *The boundary points cut out by a reading are a copy of the trajectories they follow.* In the
+setting of {name}`exists_isOpenEmbedding_endPath`, the points of $`\partial \bar{U}(x)` that end
+below {lean}`c j₀` and read a point of {lean}`W` on {lean}`c j₀` are, through that reading, a copy
+of the points of trajectories from {lean}`x` to {lean}`z` on {lean}`c j₀` in {lean}`W`; each is the
+record at depth $`0` along the trajectory through its reading. -/
 private theorem exists_homeomorph_morseLatourCellBoundary [Countable ι]
     {x z : criticalPoints 𝓘(ℝ, E) f} (hz0 : manifoldMorseIndex 𝓘(ℝ, E) f z = 0)
     (hxz : (x : M) ≠ z) {j₀ : c ⁻¹' Iio (f x)} {W : Set M}
@@ -884,18 +903,19 @@ private theorem exists_homeomorph_morseLatourCellBoundary [Countable ι]
           fun q ↦ ⟨q.property.1.1, ⟨le_rfl, zero_le_one⟩⟩ }, fun β ↦ (hcut₀ β β.property).2⟩
 
 include h hf hc in
-/-- **The boundary of a Latour cell is locally collared at the half-trajectories stopping at a
-sink.** Let `z` be a critical point of index `0`, `a` an unbroken trajectory from `x` to `z`, and
-`w` the point of the boundary `∂Ū(x)` that follows `a` and stops at `z`, a point of the interior
-of the face at `z` (the Latour cell of `z` is a single point). If the levels `c i` are dense
-between `f z` and `f x`, then the inclusion of the boundary is collared near `w`: there is an open
-neighbourhood `U` of `w` in `∂Ū(x)` with a collar, an open embedding `U × [0, 1) → Ū(x)` which is
-the inclusion at depth `0` and meets the boundary only at depth `0`. This is the local collar of
-Brown's collaring theorem (`TauCeti.IsLocallyCollared`) at these points, in every index.
+/-- *The boundary of a Latour cell is locally collared at the half-trajectories stopping at a sink.*
+Let {lean}`z` be a critical point of index $`0`, {lean}`a` an unbroken trajectory from {lean}`x` to
+{lean}`z`, and $`w` the point of the boundary $`\partial \bar{U}(x)` that follows {lean}`a` and
+stops at {lean}`z`, a point of the interior of the face at {lean}`z` (the Latour cell of {lean}`z`
+is a single point). If the levels $`c(i)` are dense between {lean}`f z` and {lean}`f x`, then the
+inclusion of the boundary is collared near $`w`: there is an open neighbourhood $`U` of $`w` in
+$`\partial \bar{U}(x)` with a collar, an open embedding $`U \times [0, 1) \to \bar{U}(x)` which is
+the inclusion at depth $`0` and meets the boundary only at depth $`0`. This is the local collar of
+Brown's collaring theorem ({name}`TauCeti.IsLocallyCollared`) at these points, in every index.
 
-The collar runs each half-trajectory of `U`, which stops at `z` after a trajectory through a point
-`q` on a level `c j₀` below `f x`, back up that trajectory: at depth `s ∈ (0, 1)` it is the
-unbroken half-trajectory ending at `flow (-log s) q`. -/
+The collar runs each half-trajectory of $`U`, which stops at {lean}`z` after a trajectory through a
+point $`q` on a level $`c j_0` below {lean}`f x`, back up that trajectory: at depth $`s \in (0, 1)`
+it is the unbroken half-trajectory ending at $`\operatorname{flow}(-\log s, q)`. -/
 theorem exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero [Countable ι]
     {x z : criticalPoints 𝓘(ℝ, E) f} (hz : manifoldMorseIndex 𝓘(ℝ, E) f z = 0)
     (hdense : Ioo (f z) (f x) ⊆ closure (range c)) {a : hX.morseBrokenTrajectorySpace c x z}

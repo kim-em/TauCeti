@@ -11,66 +11,71 @@ public import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.RegularValue.Open
 import TauCeti.Analysis.Normed.Module.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back orientations
 
-Let `f : M → M'` be a `C¹` map between manifolds with corners whose manifold derivative is
-invertible at every point. An orientation `o'` of `M'` pulls back to an orientation of `M`: the
-tangent orientation at `x` is the one carried to `o'`'s tangent orientation at `f x` by the
-derivative of `f` at `x`. It is the unique orientation of `M` for which `f` preserves orientation
-at every point [Lee, Prop. 15.15].
+Let $`f : M \to M'` be a $`C^1` map between manifolds with corners whose manifold derivative is
+invertible at every point. An orientation $`o'` of $`M'` pulls back to an orientation of $`M`: the
+tangent orientation at $`x` is the one carried to $`o'`'s tangent orientation at $`f(x)` by the
+derivative of $`f` at $`x`. It is the unique orientation of $`M` for which $`f` preserves
+orientation at every point \[Lee, Prop. 15.15\].
 
-Local diffeomorphisms of class `C^n`, `n ≠ 0`, are the main examples, through
-`IsLocalDiffeomorph.isInvertible_mfderiv`. The weaker hypothesis also covers maps that are not
+Local diffeomorphisms of class $`C^n`, $`n \ne 0`, are the main examples, through
+{name}`IsLocalDiffeomorph.isInvertible_mfderiv`. The weaker hypothesis also covers maps that are not
 local diffeomorphisms at boundary points, such as the inclusion of a closed ball into its ambient
 space, whose image is not open.
 
-The local constancy of the pulled-back tangent orientations holds for any family of orientations
-of the tangent spaces of `M'` along `f` that is locally constant in trivializations
-(`TauCeti.Manifold.Orientation.eventually_mapOrientation_map_symm_eq`), not only for those of an
-orientation of `M'`; this is the form needed for orientations defined fibrewise, such as the
+The local constancy of the pulled-back tangent orientations holds for any family of orientations of
+the tangent spaces of $`M'` along $`f` that is locally constant in trivializations
+({forward}`TauCeti.Manifold.Orientation.eventually_mapOrientation_map_symm_eq`), not only for those
+of an orientation of $`M'`; this is the form needed for orientations defined fibrewise, such as the
 canonical orientation of an orientation double cover.
 
 Conversely, orientations descend along local diffeomorphisms: a family of orientations of the
-tangent spaces of `M'` which is carried, near `a`, from an orientation of `M` by the derivative of a
-local diffeomorphism `f` at `a` is locally constant near `f a`
-(`IsLocalDiffeomorphAt.eventually_mapOrientation_eq`). This is the form needed for orientations of
-spaces glued from oriented pieces, such as the connected sum.
+tangent spaces of $`M'` which is carried, near $`a`, from an orientation of $`M` by the derivative
+of a local diffeomorphism $`f` at $`a` is locally constant near $`f(a)`
+({forward}`IsLocalDiffeomorphAt.eventually_mapOrientation_eq`). This is the form needed for
+orientations of spaces glued from oriented pieces, such as the connected sum.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Orientation.pullback`: the pullback of an orientation along a `C¹` map with
-  everywhere invertible derivative.
+* {forward}`TauCeti.Manifold.Orientation.pullback`: the pullback of an orientation along a $`C^1`
+  map with everywhere invertible derivative.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_pullback`: `f` preserves orientation
-  from the pullback orientation.
-* `TauCeti.Manifold.Orientation.eq_pullback_iff`: the pullback is the only orientation from which
-  `f` preserves orientation everywhere.
-* `TauCeti.Manifold.Orientation.eq_neg_pullback_iff`: its opposite is the only orientation from
-  which `f` reverses orientation everywhere.
-* `TauCeti.Manifold.Orientation.pullback_id`, `TauCeti.Manifold.Orientation.pullback_comp`:
-  functoriality.
-* `IsLocalDiffeomorphAt.eventually_mapOrientation_eq`: tangent orientations carried from an
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_pullback`: $`f` preserves
+  orientation from the pullback orientation.
+* {forward}`TauCeti.Manifold.Orientation.eq_pullback_iff`: the pullback is the only orientation from
+  which $`f` preserves orientation everywhere.
+* {forward}`TauCeti.Manifold.Orientation.eq_neg_pullback_iff`: its opposite is the only orientation
+  from which $`f` reverses orientation everywhere.
+* {forward}`TauCeti.Manifold.Orientation.pullback_id`,
+  {forward}`TauCeti.Manifold.Orientation.pullback_comp`: functoriality.
+* {forward}`IsLocalDiffeomorphAt.eventually_mapOrientation_eq`: tangent orientations carried from an
   orientation by a local diffeomorphism are locally constant.
-* `TauCeti.Manifold.Orientation.eventually_isOrientationPreservingAt`,
-  `TauCeti.Manifold.Orientation.eventually_isOrientationReversingAt`: a `C¹` map that preserves
-  (reverses) orientation at a point does so at every nearby point.
-* `IsPreconnected.isOrientationPreservingAt_iff`: on a preconnected set where a `C¹` map has
-  invertible derivative, it preserves orientation at one point exactly when it does at any other.
-* `Diffeomorph.isOrientationPreservingAt_iff_of_isPreconnected`: the same for a diffeomorphism.
-* `Diffeomorph.forall_isOrientationPreservingAt_or_forall_isOrientationReversingAt`: on a
+* {forward}`TauCeti.Manifold.Orientation.eventually_isOrientationPreservingAt`,
+  {forward}`TauCeti.Manifold.Orientation.eventually_isOrientationReversingAt`: a $`C^1` map that
+  preserves (reverses) orientation at a point does so at every nearby point.
+* {forward}`IsPreconnected.isOrientationPreservingAt_iff`: on a preconnected set where a $`C^1` map
+  has invertible derivative, it preserves orientation at one point exactly when it does at any
+  other.
+* {forward}`Diffeomorph.isOrientationPreservingAt_iff_of_isPreconnected`: the same for a
+  diffeomorphism.
+* {forward}`Diffeomorph.forall_isOrientationPreservingAt_or_forall_isOrientationReversingAt`: on a
   preconnected manifold a diffeomorphism preserves the orientations everywhere or reverses them
   everywhere.
-* `TauCeti.Manifold.Orientation.exists_eventually_isOrientationPreservingAt`: a map into the model
-  space with invertible derivative at a point, such as a chart, preserves orientations near that
-  point for one of the orientations of the model space.
+* {forward}`TauCeti.Manifold.Orientation.exists_eventually_isOrientationPreservingAt`: a map into
+  the model space with invertible derivative at a point, such as a chart, preserves orientations
+  near that point for one of the orientations of the model space.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Proposition 15.15.
 -/
 
@@ -95,11 +100,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*} [Fintype ι]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- Let `f` be a map that is `C¹` at `a` and whose derivative at each `x` near `a` is the
-equivalence `D x`, and let `ω x` be an orientation of the tangent space of `M'` at `f x`, locally
-constant near `a` when read in the preferred trivialization at `f a`. Then the orientations of the
-tangent spaces of `M` obtained by transporting `ω x` back along `D x` are locally constant near `a`
-when read in the preferred trivialization at `a`. -/
+/-- Let {lean}`f` be a map that is $`C^1` at {lean}`a` and whose derivative at each $`x` near
+{lean}`a` is the equivalence $`D(x)`, and let $`\omega x` be an orientation of the tangent space of
+{lean}`M'` at $`f(x)`, locally constant near {lean}`a` when read in the preferred trivialization at
+{lean}`f a`. Then the orientations of the tangent spaces of {lean}`M` obtained by transporting
+$`\omega x` back along $`D(x)` are locally constant near {lean}`a` when read in the preferred
+trivialization at {lean}`a`. -/
 theorem eventually_mapOrientation_map_symm_eq {f : M → M'} {a : M}
     (hf : ContMDiffAt I I' 1 f a)
     (D : ∀ x, TangentSpace I x ≃L[ℝ] TangentSpace I' (f x))
@@ -159,15 +165,15 @@ theorem eventually_mapOrientation_map_symm_eq {f : M → M'} {a : M}
     Equiv.apply_symm_apply]
 
 open Classical in
-/-- The pullback of an orientation `o'` of `M'` along a `C¹` map `f : M → M'` whose manifold
-derivative is invertible at every point: the tangent orientation at `x` is carried to that of `o'`
-at `f x` by the derivative of `f` (`map_orientationAt_pullback`). It is the unique orientation
-from which `f` preserves orientation everywhere (`eq_pullback_iff`). For a `C^n` local
-diffeomorphism, `n ≠ 0`, invertibility of the derivative is
-`IsLocalDiffeomorph.isInvertible_mfderiv`.
+/-- The pullback of an orientation {lean}`o'` of {lean}`M'` along a $`C^1` map $`f : M \to M'` whose
+manifold derivative is invertible at every point: the tangent orientation at $`x` is carried to that
+of {lean}`o'` at $`f(x)` by the derivative of {lean}`f` ({forward}`map_orientationAt_pullback`). It
+is the unique orientation from which {lean}`f` preserves orientation everywhere
+({forward}`eq_pullback_iff`). For a $`C^n` local diffeomorphism, $`n \ne 0`, invertibility of the
+derivative is {name}`IsLocalDiffeomorph.isInvertible_mfderiv`.
 
-The hypothesis `hι` says that `ι` indexes orientations of the model of `M`; it follows from the
-invertibility of the derivative unless `M` is empty. -/
+The hypothesis {lean}`hι` says that {lean}`ι` indexes orientations of the model of {lean}`M`; it
+follows from the invertibility of the derivative unless {lean}`M` is empty. -/
 def pullback (o' : Orientation I' M' ι) {f : M → M'} (hf : ContMDiff I I' 1 f)
     (hdf : ∀ x, (mfderiv I I' f x).IsInvertible) (hι : Fintype.card ι = finrank ℝ E) :
     Orientation I M ι :=
@@ -186,8 +192,8 @@ def pullback (o' : Orientation I' M' ι) {f : M → M'} (hf : ContMDiff I I' 1 f
 variable (o' : Orientation I' M' ι) {f : M → M'} (hf : ContMDiff I I' 1 f)
   (hdf : ∀ x, (mfderiv I I' f x).IsInvertible) (hι : Fintype.card ι = finrank ℝ E)
 
-/-- The derivative of `f` carries the tangent orientations of the pullback orientation to those of
-the original orientation. -/
+/-- The derivative of {lean}`f` carries the tangent orientations of the pullback orientation to
+those of the original orientation. -/
 theorem map_orientationAt_pullback (x : M) (D : TangentSpace I x ≃L[ℝ] TangentSpace I' (f x))
     (hD : (D : TangentSpace I x →L[ℝ] TangentSpace I' (f x)) = mfderiv I I' f x) :
     _root_.Orientation.map ι D.toLinearEquiv ((o'.pullback hf hdf hι).orientationAt x) =
@@ -205,7 +211,7 @@ theorem isOrientationPreservingAt_pullback (x : M) :
   (isOrientationPreservingAt_iff_of_coe_eq _ o' f x (hdf x).choose (hdf x).choose_spec).mpr
     (map_orientationAt_pullback o' hf hdf hι x _ (hdf x).choose_spec)
 
-/-- The pullback orientation is the only orientation from which `f` preserves orientation at
+/-- The pullback orientation is the only orientation from which {lean}`f` preserves orientation at
 every point. -/
 theorem eq_pullback_iff {o : Orientation I M ι} :
     o = o'.pullback hf hdf hι ↔ ∀ x, IsOrientationPreservingAt o o' f x := by
@@ -215,14 +221,15 @@ theorem eq_pullback_iff {o : Orientation I M ι} :
   apply (_root_.Orientation.map ι D.toLinearEquiv).injective
   rw [hx, map_orientationAt_pullback o' hf hdf hι x D hD]
 
-/-- Two orientations with the same pullback along `f` agree at every point of the range of `f`. -/
+/-- Two orientations with the same pullback along {lean}`f` agree at every point of the range of
+{lean}`f`. -/
 theorem orientationAt_eq_of_pullback_eq {p' : Orientation I' M' ι}
     (h : o'.pullback hf hdf hι = p'.pullback hf hdf hι) (x : M) :
     o'.orientationAt (f x) = p'.orientationAt (f x) :=
   (isOrientationPreservingAt_pullback o' hf hdf hι x).orientationAt_eq
     (h ▸ isOrientationPreservingAt_pullback p' hf hdf hι x)
 
-/-- The opposite of the pullback orientation is the only orientation from which `f` reverses
+/-- The opposite of the pullback orientation is the only orientation from which {lean}`f` reverses
 orientation at every point. -/
 theorem eq_neg_pullback_iff {o : Orientation I M ι} :
     o = -o'.pullback hf hdf hι ↔ ∀ x, IsOrientationReversingAt o o' f x := by
@@ -253,11 +260,11 @@ theorem pullback_comp (o'' : Orientation I'' M'' ι) {g : M' → M''} (hg : Cont
       (isOrientationPreservingAt_pullback _ hf hdf hι x)
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Orientations descend along local diffeomorphisms.** Let `f : M → M'` be a `C^n` local
-diffeomorphism at `a`, `n ≠ 0`, and let `ω y` be an orientation of the tangent space of `M'` at
-each `y`. If near `a` the derivative of `f` carries the tangent orientations of an orientation `o`
-of `M` to `ω`, then `ω` is locally constant near `f a` when read in the preferred trivialization
-at `f a`. -/
+/-- *Orientations descend along local diffeomorphisms.* Let $`f : M \to M'` be a $`C^n` local
+diffeomorphism at {lean}`a`, $`n \ne 0`, and let $`\omega y` be an orientation of the tangent space
+of {lean}`M'` at each $`y`. If near {lean}`a` the derivative of {lean}`f` carries the tangent
+orientations of an orientation {lean}`o` of {lean}`M` to {lean}`ω`, then {lean}`ω` is locally
+constant near {lean}`f a` when read in the preferred trivialization at {lean}`f a`. -/
 theorem _root_.IsLocalDiffeomorphAt.eventually_mapOrientation_eq {n : WithTop ℕ∞} [NeZero n]
     {f : M → M'} {a : M} (hf : IsLocalDiffeomorphAt I I' n f a) (o : Orientation I M ι)
     (ω : ∀ y, _root_.Orientation ℝ (TangentSpace I' y) ι)
@@ -330,8 +337,9 @@ theorem _root_.IsLocalDiffeomorphAt.eventually_mapOrientation_eq {n : WithTop �
   filter_upwards [hback, hkey] with y hby hky hy
   rw [← hky, hby hy, hkey.self_of_nhds]
 
-/-- **Orientation preservation is an open condition.** If a map `f` that is `C¹` at `a` preserves
-the orientations `o` and `o'` at `a`, then it preserves them at every point near `a`. -/
+/-- *Orientation preservation is an open condition.* If a map {lean}`f` that is $`C^1` at {lean}`a`
+preserves the orientations {lean}`o` and {lean}`o'` at {lean}`a`, then it preserves them at every
+point near {lean}`a`. -/
 theorem eventually_isOrientationPreservingAt {f : M → M'} {a : M} (hf : ContMDiffAt I I' 1 f a)
     {o : Orientation I M ι} {o' : Orientation I' M' ι}
     (ho : IsOrientationPreservingAt o o' f a) :
@@ -376,8 +384,9 @@ theorem eventually_isOrientationPreservingAt {f : M → M'} {a : M} (hf : ContMD
   rw [ContinuousLinearEquiv.toLinearEquiv_symm, ← _root_.Orientation.map_symm] at h
   exact (Equiv.symm_apply_eq _).mp h |>.symm
 
-/-- **Orientation reversal is an open condition.** If a map `f` that is `C¹` at `a` reverses the
-orientations `o` and `o'` at `a`, then it reverses them at every point near `a`. -/
+/-- *Orientation reversal is an open condition.* If a map {lean}`f` that is $`C^1` at {lean}`a`
+reverses the orientations {lean}`o` and {lean}`o'` at {lean}`a`, then it reverses them at every
+point near {lean}`a`. -/
 theorem eventually_isOrientationReversingAt {f : M → M'} {a : M} (hf : ContMDiffAt I I' 1 f a)
     {o : Orientation I M ι} {o' : Orientation I' M' ι}
     (ho : IsOrientationReversingAt o o' f a) :
@@ -385,10 +394,11 @@ theorem eventually_isOrientationReversingAt {f : M → M'} {a : M} (hf : ContMDi
   simpa only [isOrientationPreservingAt_neg_right] using
     eventually_isOrientationPreservingAt hf ((isOrientationPreservingAt_neg_right o o' f a).mpr ho)
 
-/-- **Orientation preservation is constant on preconnected sets.** If a map `f` is `C¹` with
-invertible derivative at every point of a preconnected set `s`, then it preserves the orientations
-`o` and `o'` at one point of `s` exactly when it does at any other: the points where it preserves
-them and those where it reverses them cover `s`, and both conditions are open. -/
+/-- *Orientation preservation is constant on preconnected sets.* If a map {lean}`f` is $`C^1` with
+invertible derivative at every point of a preconnected set {lean}`s`, then it preserves the
+orientations {lean}`o` and {lean}`o'` at one point of {lean}`s` exactly when it does at any other:
+the points where it preserves them and those where it reverses them cover {lean}`s`, and both
+conditions are open. -/
 theorem _root_.IsPreconnected.isOrientationPreservingAt_iff {f : M → M'} {s : Set M}
     (hs : IsPreconnected s) (hf : ∀ x ∈ s, ContMDiffAt I I' 1 f x)
     (hd : ∀ x ∈ s, (mfderiv I I' f x).IsInvertible) (o : Orientation I M ι)
@@ -415,10 +425,11 @@ theorem _root_.IsPreconnected.isOrientationPreservingAt_iff {f : M → M'} {s : 
       (fun h' ↦ not_isOrientationPreservingAt_and_isOrientationReversingAt o o' f b
         ⟨h', (h hb).self_of_nhds⟩)
 
-/-- **A map into the model space preserves orientations near a point, for an orientation of the
-model space.** If `g : M → E` is `C¹` at `a` with invertible derivative there, then for some
-orientation `oE` of `E`, `g` preserves the orientations `o` and `oE` at every point near `a`: the
-constant orientation of `E` given by the image of `o` at `a`. -/
+/-- *A map into the model space preserves orientations near a point, for an orientation of the model
+space.* If $`g : M \to E` is $`C^1` at {lean}`a` with invertible derivative there, then for some
+orientation $`\mathit{oE}` of {lean}`E`, {lean}`g` preserves the orientations {lean}`o` and
+$`\mathit{oE}` at every point near {lean}`a`: the constant orientation of {lean}`E` given by the
+image of {lean}`o` at {lean}`a`. -/
 theorem exists_eventually_isOrientationPreservingAt {g : M → E} {a : M}
     (hg : ContMDiffAt I 𝓘(ℝ, E) 1 g a) (hd : (mfderiv I 𝓘(ℝ, E) g a).IsInvertible)
     (o : Orientation I M ι) :
@@ -444,8 +455,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold J 1 N]
   {ι : Type*} [Fintype ι] {n : ℕ∞ω}
 
-/-- On a preconnected set `s`, a `C^n` diffeomorphism, `n ≠ 0`, preserves the orientations `o` and
-`o'` at one point of `s` exactly when it does at any other. -/
+/-- On a preconnected set {lean}`s`, a $`C^n` diffeomorphism, $`n \ne 0`, preserves the orientations
+{lean}`o` and {lean}`o'` at one point of {lean}`s` exactly when it does at any other. -/
 theorem isOrientationPreservingAt_iff_of_isPreconnected (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0)
     {s : Set M} (hs : IsPreconnected s) (o : TauCeti.Manifold.Orientation I M ι)
     (o' : TauCeti.Manifold.Orientation J N ι) {a b : M} (ha : a ∈ s) (hb : b ∈ s) :
@@ -456,8 +467,9 @@ theorem isOrientationPreservingAt_iff_of_isPreconnected (Φ : M ≃ₘ^n⟮I, J�
 
 variable [PreconnectedSpace M]
 
-/-- On a preconnected manifold `M`, a `C^n` diffeomorphism onto `N`, `n ≠ 0`, either preserves
-the orientations `o` and `o'` at every point or reverses them at every point. -/
+/-- On a preconnected manifold {lean}`M`, a $`C^n` diffeomorphism onto {lean}`N`, $`n \ne 0`, either
+preserves the orientations {lean}`o` and {lean}`o'` at every point or reverses them at every point.
+-/
 theorem forall_isOrientationPreservingAt_or_forall_isOrientationReversingAt
     (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (o : TauCeti.Manifold.Orientation I M ι)
     (o' : TauCeti.Manifold.Orientation J N ι) :
@@ -468,8 +480,9 @@ theorem forall_isOrientationPreservingAt_or_forall_isOrientationReversingAt
     hx₀ ((Φ.isOrientationPreservingAt_iff_of_isPreconnected hn isPreconnected_univ o o'
       (mem_univ x) (mem_univ x₀)).1 hx)
 
-/-- A `C^n` diffeomorphism of a preconnected manifold, `n ≠ 0`, outside `Diff⁺(M)` reverses the
-orientation at every point. -/
+/-- A $`C^n` diffeomorphism of a preconnected manifold, $`n \ne 0`, outside
+$`\operatorname{Diff}^+(M)` ({lean}`orientationPreservingSubgroup hn o`) reverses the orientation at
+every point. -/
 theorem isOrientationReversingAt_of_notMem_orientationPreservingSubgroup {hn : n ≠ 0}
     {o : TauCeti.Manifold.Orientation I M ι} {Φ : TauCeti.Diff I M n}
     (h : Φ ∉ orientationPreservingSubgroup hn o) (x : M) :

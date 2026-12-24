@@ -11,78 +11,95 @@ public import TauCeti.LinearAlgebra.Orientation.Exact.Basic
 import TauCeti.Geometry.Manifold.Orientation.Family
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the manifold along stable and unstable manifolds
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold `M`, and `φ` a
-Morse chart at a critical point `x` in which `X` is linear. Write `V⁻` and `V⁺` for its spaces of
-coordinates of negative and of positive weight. At a point `y` of the unstable manifold `W^u(x)`,
-the unstable frame of `X` and the normal coordinates of the stable manifold of `x` for `-X` form a
-short exact sequence `0 → V⁻ → T_y M → V⁺ → 0`
-(`TauCeti.IsAdaptedPseudoGradient.exact_unstableFrame_neg_stableNormal`), so orientations `op` of
-`V⁻` and `op'` of `V⁺` orient `T_y M`, subspace first (`Orientation.ofExact`): this is
-`TauCeti.IsAdaptedPseudoGradient.unstableFrameOrientation`. At a point of the stable manifold
-`W^s(x)` the sequence `0 → V⁺ → T_y M → V⁻ → 0` does the same
-(`TauCeti.IsAdaptedPseudoGradient.exact_neg_unstableFrame_stableNormal`), giving
-`TauCeti.IsAdaptedPseudoGradient.stableNormalOrientation`.
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold $`M`, and
+$`\varphi` a Morse chart at a critical point $`x` in which $`X` is linear. Write $`V^-` and $`V^+`
+for its spaces of coordinates of negative and of positive weight. At a point $`y` of the unstable
+manifold $`W^u(x)`, the unstable frame of $`X` and the normal coordinates of the stable manifold of
+$`x` for $`-X` form a short exact sequence $`0 \to V^- \to T_y M \to V^+ \to 0`
+({name}`TauCeti.IsAdaptedPseudoGradient.exact_unstableFrame_neg_stableNormal`), so orientations
+$`\operatorname{op}` of $`V^-` and $`\operatorname{op}'` of $`V^+` orient $`T_y M`, subspace first
+({name}`Orientation.ofExact`): this is
+{forward}`TauCeti.IsAdaptedPseudoGradient.unstableFrameOrientation`. At a point of the stable
+manifold $`W^s(x)` the sequence $`0 \to V^+ \to T_y M \to V^- \to 0` does the same
+({name}`TauCeti.IsAdaptedPseudoGradient.exact_neg_unstableFrame_stableNormal`), giving
+{forward}`TauCeti.IsAdaptedPseudoGradient.stableNormalOrientation`.
 
-This file compares these orientations with an orientation `o` of `M`. Whether they agree with `o`
-does not depend on the point: on `W^u(x)` the frame orientation is the orientation of `o` at one
+This file compares these orientations with an orientation $`o` of $`M`. Whether they agree with $`o`
+does not depend on the point: on $`W^u(x)` the frame orientation is the orientation of $`o` at one
 point exactly when it is at any other
-(`TauCeti.IsAdaptedPseudoGradient.reindex_unstableFrameOrientation_eq_orientationAt_iff`), and
-likewise on `W^s(x)`
-(`TauCeti.IsAdaptedPseudoGradient.reindex_stableNormalOrientation_eq_orientationAt_iff`). Taking
-one of the points to be `x` itself, if `op` followed by `op'` orients `T_x M` like `o`, then the
-frame orientation is the orientation of `o` all along `W^u(x)`. This supplies the `ε = 1` step in
-comparing the signed trajectory counts of `-f` and of `f` on an oriented manifold: the two
-orientations of the tangent space at a point of a trajectory compared in
-`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign` are then both the orientation of `o`.
+({forward}`TauCeti.IsAdaptedPseudoGradient.reindex_unstableFrameOrientation_eq_orientationAt_iff`),
+and likewise on $`W^s(x)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.reindex_stableNormalOrientation_eq_orientationAt_iff`).
+Taking one of the points to be $`x` itself, if $`\operatorname{op}` followed by
+$`\operatorname{op}'` orients $`T_x M` like $`o`, then the frame orientation is the orientation of
+$`o` all along $`W^u(x)`. This supplies the $`\varepsilon = 1` step in comparing the signed
+trajectory counts of $`-f` and of $`f` on an oriented manifold: the two orientations of the tangent
+space at a point of a trajectory compared in
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.ReversedSign")}`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign`
+are then both the orientation of $`o`.
 
-The proof reads the tangent spaces in the model space through the chart, after flowing into the
-part of the chart where the flow is linear. There the frame and the normal coordinates at `y` are
-positive multiples of those at `x` (`Orientation.map_ofExact_of_pos`). The orientation of `o` is
-carried along too: the flow preserves every orientation of `M`
-(`TauCeti.IsAdaptedPseudoGradient.isOrientationPreservingAt_flow`), since its time-`t` maps are
-joined to the identity, and the chart preserves `o` at the points of a trajectory converging to
-`x` exactly when it does at `x`, since together with `x` they form a preconnected subset of the
-source of the chart (`IsPreconnected.isOrientationPreservingAt_iff`).
+The proof reads the tangent spaces in the model space through the chart, after flowing into the part
+of the chart where the flow is linear. There the frame and the normal coordinates at $`y` are
+positive multiples of those at $`x` ({name}`Orientation.map_ofExact_of_pos`). The orientation of
+$`o` is carried along too: the flow preserves every orientation of $`M`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isOrientationPreservingAt_flow`), since its time-$`t`
+maps are joined to the identity, and the chart preserves $`o` at the points of a trajectory
+converging to $`x` exactly when it does at $`x`, since together with $`x` they form a preconnected
+subset of the source of the chart ({name}`IsPreconnected.isOrientationPreservingAt_iff`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `unstableFrameOrientation`, `stableNormalOrientation`: the orientations of the tangent spaces
-  along the unstable and the stable manifold induced by orientations of `V⁻` and `V⁺`.
-* `isOrientationPreservingAt_flow`: the time-`t` maps of the flow preserve every orientation.
-* `map_orientationAt_eq_of_tendsto`: read in the model space through the chart after flowing, an
-  orientation of `M` is the same at a point and at the centre of the chart.
-* `map_orientationAt_eq_of_mem_linearBackwardTimes`: the same along the backward flow from a point
-  of the unstable manifold.
-* `map_orientationAt_eq_of_mem_linearForwardTimes`: the same along the forward flow from a point
-  of the stable manifold.
-* `map_unstableFrameOrientation_eq`, `map_stableNormalOrientation_eq`: read in the chart after
-  flowing into the part of the Morse chart where the flow is linear, the frame orientation at a
-  point is the frame orientation at the critical point read in the Morse chart. No orientation of
-  `M` is involved.
-* `reindex_unstableFrameOrientation_eq_orientationAt_iff`: along the unstable manifold, the frame
-  orientation agrees with `o` everywhere or nowhere.
-* `reindex_stableNormalOrientation_eq_orientationAt_iff`: the same along the stable manifold.
-* `stableNormalOrientation_self`: at the critical point the two frame orientations differ by
-  `(-1) ^ (ind_f x * ind_{-f} x)`, the sign of exchanging the two factors.
-* `reindex_stableNormalOrientation_eq_neg_one_pow_smul`: so if the frame orientation at `x` along
-  the unstable manifold is that of `o`, the one along the stable manifold is
-  `(-1) ^ (ind_f x * ind_{-f} x)` times that of `o` all along `W^s(x)`.
-* `complementaryOrientation`, `reindex_unstableFrameOrientation_complementaryOrientation`,
-  `complementaryOrientation_eq_iff`: the orientation of `V⁺` completing an orientation of `V⁻` to
-  that of `o` at `x`, and its characterization.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableFrameOrientation)}`unstableFrameOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.stableNormalOrientation)}`stableNormalOrientation`:
+  the orientations of the tangent spaces along the unstable and the stable manifold induced by
+  orientations of $`V^-` and $`V^+`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isOrientationPreservingAt_flow)}`isOrientationPreservingAt_flow`:
+  the time-$`t` maps of the flow preserve every orientation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_orientationAt_eq_of_tendsto)}`map_orientationAt_eq_of_tendsto`:
+  read in the model space through the chart after flowing, an orientation of $`M` is the same at a
+  point and at the centre of the chart.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_orientationAt_eq_of_mem_linearBackwardTimes)}`map_orientationAt_eq_of_mem_linearBackwardTimes`:
+  the same along the backward flow from a point of the unstable manifold.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_orientationAt_eq_of_mem_linearForwardTimes)}`map_orientationAt_eq_of_mem_linearForwardTimes`:
+  the same along the forward flow from a point of the stable manifold.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_unstableFrameOrientation_eq)}`map_unstableFrameOrientation_eq`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.map_stableNormalOrientation_eq)}`map_stableNormalOrientation_eq`:
+  read in the chart after flowing into the part of the Morse chart where the flow is linear, the
+  frame orientation at a point is the frame orientation at the critical point read in the Morse
+  chart. No orientation of $`M` is involved.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.reindex_unstableFrameOrientation_eq_orientationAt_iff)}`reindex_unstableFrameOrientation_eq_orientationAt_iff`:
+  along the unstable manifold, the frame orientation agrees with $`o` everywhere or nowhere.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.reindex_stableNormalOrientation_eq_orientationAt_iff)}`reindex_stableNormalOrientation_eq_orientationAt_iff`:
+  the same along the stable manifold.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.stableNormalOrientation_self)}`stableNormalOrientation_self`:
+  at the critical point the two frame orientations differ by
+  $`(-1)^{\operatorname{ind}_f(x) \cdot \operatorname{ind}_{-f}(x)}`, the sign of exchanging the two
+  factors.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.reindex_stableNormalOrientation_eq_neg_one_pow_smul)}`reindex_stableNormalOrientation_eq_neg_one_pow_smul`:
+  so if the frame orientation at $`x` along the unstable manifold is that of $`o`, the one along the
+  stable manifold is $`(-1)^{\operatorname{ind}_f(x) \cdot \operatorname{ind}_{-f}(x)}` times that
+  of $`o` all along $`W^s(x)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.complementaryOrientation)}`complementaryOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.reindex_unstableFrameOrientation_complementaryOrientation)}`reindex_unstableFrameOrientation_complementaryOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.complementaryOrientation_eq_iff)}`complementaryOrientation_eq_iff`:
+  the orientation of $`V^+` completing an orientation of $`V^-` to that of $`o` at $`x`, and its
+  characterization.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations) and §3, Exercise 5 (the Morse complex of
-  `-f` and Poincaré duality).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  $`-f` and Poincaré duality).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (orientations of the stable and unstable manifolds).
 -/
 
@@ -103,8 +120,8 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **The flow preserves orientations.** Every time-`t` map of the flow of an adapted
-pseudo-gradient preserves every orientation of `M`, since it is joined to the identity by the
+/-- *The flow preserves orientations.* Every time-{lean}`t` map of the flow of an adapted
+pseudo-gradient preserves every orientation of {lean}`M`, since it is joined to the identity by the
 flow. -/
 theorem isOrientationPreservingAt_flow (o : Manifold.Orientation 𝓘(ℝ, E) M ι) (t : ℝ) (y : M) :
     o.IsOrientationPreservingAt o (hX.flow t) y :=
@@ -120,8 +137,8 @@ variable {hX} {φ : MorseChart E f x}
 
 omit [CompactSpace M] [T2Space M] in
 /-- Along a curve that stays in the source of a Morse chart and converges to its centre, the chart
-preserves an orientation `o` of `M` at the start of the curve exactly when it does at the centre:
-the curve and the centre form a preconnected subset of the source. -/
+preserves an orientation {lean}`o` of {lean}`M` at the start of the curve exactly when it does at
+the centre: the curve and the centre form a preconnected subset of the source. -/
 private theorem isOrientationPreservingAt_toChart_iff_of_tendsto
     (o : Manifold.Orientation 𝓘(ℝ, E) M ι) (O : Manifold.Orientation 𝓘(ℝ, E) E ι) {γ : ℝ → M}
     (hγ : Continuous γ) (hγs : ∀ s, 0 ≤ s → γ s ∈ φ.toChart.source)
@@ -140,10 +157,11 @@ private theorem isOrientationPreservingAt_toChart_iff_of_tendsto
     (fun z hz ↦ isInvertible_mfderiv_chart φ.mem_maximalAtlas_one (hsub hz)) o O
     (mem_insert_of_mem _ (mem_image_of_mem γ self_mem_Ici)) (mem_insert x _)
 
-/-- **Reading an orientation of `M` in a Morse chart along the flow.** Let `γ` be a curve that
-starts at `Φ_τ y`, stays in the source of the Morse chart `φ` and converges to its centre `x`. The
-derivatives of `φ ∘ Φ_τ` at `y` and of `φ` at `x` carry the orientations of `o` at `y` and at `x`
-to the same orientation of the model space. -/
+/-- *Reading an orientation of {lean}`M` in a Morse chart along the flow.* Let {lean}`γ` be a curve
+that starts at $`\Phi_{\tau} y`, stays in the source of the Morse chart {lean}`φ` and converges to
+its centre {lean}`x`. The derivatives of $`\varphi \circ \Phi_{\tau}` at {lean}`y` and of {lean}`φ`
+at {lean}`x` carry the orientations of {lean}`o` at {lean}`y` and at {lean}`x` to the same
+orientation of the model space. -/
 theorem map_orientationAt_eq_of_tendsto (o : Manifold.Orientation 𝓘(ℝ, E) M ι) {y : M}
     {τ : ℝ} {γ : ℝ → M} (hγ : Continuous γ) (hγ0 : γ 0 = hX.flow τ y)
     (hγs : ∀ s, 0 ≤ s → γ s ∈ φ.toChart.source) (hγx : Tendsto γ atTop (𝓝 x))
@@ -169,9 +187,10 @@ theorem map_orientationAt_eq_of_tendsto (o : Manifold.Orientation 𝓘(ℝ, E) M
     (Manifold.Orientation.orientationAt_model _ _ _)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- Read in the model space through `eDy` and `eDx`, two short exact sequences
-`0 → A → T_y M → C → 0` and `0 → A → T_x M → C → 0` induce the same orientation when `eDx⁻¹ ∘ eDy`
-rescales the first sequence positively into the second. -/
+/-- Read in the model space through {lean}`eDy` and {lean}`eDx`, two short exact sequences
+$`0 \to A \to T_y M \to C \to 0` and $`0 \to A \to T_x M \to C \to 0` induce the same orientation
+when $`\mathit{eDx}^{-1} \circ \mathit{eDy}` rescales the first sequence positively into the second.
+-/
 private theorem map_ofExact_eq_of_map_eq_smul {y : M}
     (eDy : TangentSpace 𝓘(ℝ, E) y ≃L[ℝ] E) (eDx : TangentSpace 𝓘(ℝ, E) x ≃L[ℝ] E)
     {A C : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup C] [Module ℝ C]
@@ -205,10 +224,10 @@ variable (hφ : ∀ y ∈ φ.toChart.source,
 
 include hφ
 
-/-- **Reading an orientation of `M` in a Morse chart along the backward flow.** Let `y` be a point
-of `W^u(x)` and `T` a time of linear backward flow from `y`. The derivatives of `φ ∘ Φ_{-T}` at `y`
-and of `φ` at `x` carry the orientations of `o` at `y` and at `x` to the same orientation of the
-model space. -/
+/-- *Reading an orientation of {lean}`M` in a Morse chart along the backward flow.* Let {lean}`y` be
+a point of $`W^u(x)` and {lean}`T` a time of linear backward flow from {lean}`y`. The derivatives of
+$`\varphi \circ \Phi_{-T}` at {lean}`y` and of {lean}`φ` at {lean}`x` carry the orientations of
+{lean}`o` at {lean}`y` and at {lean}`x` to the same orientation of the model space. -/
 theorem map_orientationAt_eq_of_mem_linearBackwardTimes (o : Manifold.Orientation 𝓘(ℝ, E) M ι)
     {y : M} (hy : y ∈ hX.flow.unstableSet x) {T : ℝ} (hT : T ∈ hX.linearBackwardTimes φ y)
     (eDy : TangentSpace 𝓘(ℝ, E) y ≃L[ℝ] TangentSpace 𝓘(ℝ, E) ((φ.toChart ∘ hX.flow (-T)) y))
@@ -226,10 +245,10 @@ theorem map_orientationAt_eq_of_mem_linearBackwardTimes (o : Manifold.Orientatio
       (tendsto_neg_atTop_atBot.comp (tendsto_atTop_add_const_left _ T tendsto_id)))
     eDy heDy eDx heDx
 
-/-- **Reading an orientation of `M` in a Morse chart along the forward flow.** Let `y` be a point
-of `W^s(x)` and `T` a time of linear forward flow from `y`. The derivatives of `φ ∘ Φ_T` at `y`
-and of `φ` at `x` carry the orientations of `o` at `y` and at `x` to the same orientation of the
-model space. -/
+/-- *Reading an orientation of {lean}`M` in a Morse chart along the forward flow.* Let {lean}`y` be
+a point of $`W^s(x)` and {lean}`T` a time of linear forward flow from {lean}`y`. The derivatives of
+$`\varphi \circ \Phi_T` at {lean}`y` and of {lean}`φ` at {lean}`x` carry the orientations of
+{lean}`o` at {lean}`y` and at {lean}`x` to the same orientation of the model space. -/
 theorem map_orientationAt_eq_of_mem_linearForwardTimes (o : Manifold.Orientation 𝓘(ℝ, E) M ι)
     {y : M} (hy : y ∈ hX.flow.stableSet x) {T : ℝ} (hT : T ∈ hX.linearForwardTimes φ y)
     (eDy : TangentSpace 𝓘(ℝ, E) y ≃L[ℝ] TangentSpace 𝓘(ℝ, E) ((φ.toChart ∘ hX.flow T) y))
@@ -246,10 +265,11 @@ theorem map_orientationAt_eq_of_mem_linearForwardTimes (o : Manifold.Orientation
     ((Flow.mem_stableSet.1 hy).comp (tendsto_atTop_add_const_right _ T tendsto_id))
     eDy heDy eDx heDx
 
-/-- **The frame orientation along the unstable manifold.** At a point `y` of `W^u(x)`, the unstable
-frame of `X` and the normal coordinates of the stable manifold of `x` for `-X` form a short exact
-sequence `0 → V⁻ → T_y M → V⁺ → 0`. This is the orientation of `T_y M` that it induces from the
-orientations `op` of `V⁻` and `op'` of `V⁺`, subspace first (`Orientation.ofExact`). -/
+/-- *The frame orientation along the unstable manifold.* At a point {lean}`y` of $`W^u(x)`, the
+unstable frame of {lean}`X` and the normal coordinates of the stable manifold of {lean}`x` for $`-X`
+form a short exact sequence $`0 \to V^- \to T_y M \to V^+ \to 0`. This is the orientation of
+$`T_y M` that it induces from the orientations {lean}`op` of $`V^-` and {lean}`op'` of $`V^+`,
+subspace first ({name}`Orientation.ofExact`). -/
 noncomputable def unstableFrameOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -264,7 +284,7 @@ noncomputable def unstableFrameOrientation (hf : IsMorse 𝓘(ℝ, E) f)
       ((hX.unstableSet_eq_stableSet_neg hf x).subset hy)) op op'
     φ.finrank_negativeWeight_fun (φ.neg hx).finrank_negativeWeight_fun
 
-/-- The defining formula of `unstableFrameOrientation`. -/
+/-- The defining formula of {name}`unstableFrameOrientation`. -/
 theorem unstableFrameOrientation_def (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -279,10 +299,11 @@ theorem unstableFrameOrientation_def (hf : IsMorse 𝓘(ℝ, E) f)
         φ.finrank_negativeWeight_fun (φ.neg hx).finrank_negativeWeight_fun :=
   (rfl)
 
-/-- **The frame orientation along the stable manifold.** At a point `y` of `W^s(x)`, the unstable
-frame of `-X` and the normal coordinates of the stable manifold of `x` for `X` form a short exact
-sequence `0 → V⁺ → T_y M → V⁻ → 0`. This is the orientation of `T_y M` that it induces from the
-orientations `op'` of `V⁺` and `op` of `V⁻`, subspace first (`Orientation.ofExact`). -/
+/-- *The frame orientation along the stable manifold.* At a point {lean}`y` of $`W^s(x)`, the
+unstable frame of $`-X` and the normal coordinates of the stable manifold of {lean}`x` for {lean}`X`
+form a short exact sequence $`0 \to V^+ \to T_y M \to V^- \to 0`. This is the orientation of
+$`T_y M` that it induces from the orientations {lean}`op'` of $`V^+` and {lean}`op` of $`V^-`,
+subspace first ({name}`Orientation.ofExact`). -/
 noncomputable def stableNormalOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op' : Orientation ℝ ({i // (φ.neg hx).weight i < 0} → ℝ)
@@ -298,7 +319,7 @@ noncomputable def stableNormalOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (surjective_stableNormal_of_mem hφ hy) op' op
     (φ.neg hx).finrank_negativeWeight_fun φ.finrank_negativeWeight_fun
 
-/-- The defining formula of `stableNormalOrientation`. -/
+/-- The defining formula of {name}`stableNormalOrientation`. -/
 theorem stableNormalOrientation_def (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op' : Orientation ℝ ({i // (φ.neg hx).weight i < 0} → ℝ)
@@ -314,12 +335,12 @@ theorem stableNormalOrientation_def (hf : IsMorse 𝓘(ℝ, E) f)
         (φ.neg hx).finrank_negativeWeight_fun φ.finrank_negativeWeight_fun :=
   (rfl)
 
-/-- **The two frame orientations at the critical point.** At the centre `x` of the chart, the
-unstable frame of `X` and that of `-X` are the inclusions of the coordinates of negative and of
-positive weight, and the normal coordinates of the stable manifolds of `X` and of `-X` read off
-the same coordinates. So `T_x M = V⁻ ⊕ V⁺`, the frame orientation along the stable manifold puts
-`V⁺` first and the one along the unstable manifold puts `V⁻` first, and they differ by
-`(-1) ^ (ind_f x * ind_{-f} x)`. -/
+/-- *The two frame orientations at the critical point.* At the centre {lean}`x` of the chart, the
+unstable frame of {lean}`X` and that of $`-X` are the inclusions of the coordinates of negative and
+of positive weight, and the normal coordinates of the stable manifolds of {lean}`X` and of $`-X`
+read off the same coordinates. So $`T_x M = V^- \oplus V^+`, the frame orientation along the stable
+manifold puts $`V^+` first and the one along the unstable manifold puts $`V^-` first, and they
+differ by $`(-1)^{\operatorname{ind}_f(x) \cdot \operatorname{ind}_{-f}(x)}`. -/
 theorem stableNormalOrientation_self (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -336,10 +357,11 @@ theorem stableNormalOrientation_self (hf : IsMorse 𝓘(ℝ, E) f)
 
 /-! ### Frame orientations read in a chart -/
 
-/-- **The frame orientation along the unstable manifold, read in a chart.** Let `y` be a point of
-`W^u(x)` and `T` a time of linear backward flow from `y`. The derivative of `φ ∘ Φ_{-T}` at `y`
-carries the frame orientation at `y` to the orientation of the model space to which the
-derivative of `φ` at `x` carries the frame orientation at `x`. -/
+/-- *The frame orientation along the unstable manifold, read in a chart.* Let {lean}`y` be a point
+of $`W^u(x)` and {lean}`T` a time of linear backward flow from {lean}`y`. The derivative of
+$`\varphi \circ \Phi_{-T}` at {lean}`y` carries the frame orientation at {lean}`y` to the
+orientation of the model space to which the derivative of {lean}`φ` at {lean}`x` carries the frame
+orientation at {lean}`x`. -/
 theorem map_unstableFrameOrientation_eq (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -378,10 +400,11 @@ theorem map_unstableFrameOrientation_eq (hf : IsMorse 𝓘(ℝ, E) f)
     simp only [smul_smul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_smul]
     exact congrArg _ (eDx.apply_symm_apply (eDy w))
 
-/-- **The frame orientation along the stable manifold, read in a chart.** Let `y` be a point of
-`W^s(x)` and `T` a time of linear forward flow from `y`. The derivative of `φ ∘ Φ_T` at `y`
-carries the frame orientation at `y` to the orientation of the model space to which the
-derivative of `φ` at `x` carries the frame orientation at `x`. -/
+/-- *The frame orientation along the stable manifold, read in a chart.* Let {lean}`y` be a point of
+$`W^s(x)` and {lean}`T` a time of linear forward flow from {lean}`y`. The derivative of
+$`\varphi \circ \Phi_T` at {lean}`y` carries the frame orientation at {lean}`y` to the orientation
+of the model space to which the derivative of {lean}`φ` at {lean}`x` carries the frame orientation
+at {lean}`x`. -/
 theorem map_stableNormalOrientation_eq (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op' : Orientation ℝ ({i // (φ.neg hx).weight i < 0} → ℝ)
@@ -416,8 +439,8 @@ theorem map_stableNormalOrientation_eq (hf : IsMorse 𝓘(ℝ, E) f)
     simp only [smul_smul, ← Real.exp_add, add_neg_cancel, neg_zero, Real.exp_zero, one_smul]
     exact congrArg _ (eDx.apply_symm_apply (eDy w))
 
-/-- The comparison of the frame orientation along the unstable manifold with `o`, at a point of
-`W^u(x)` and at `x`. -/
+/-- The comparison of the frame orientation along the unstable manifold with {lean}`o`, at a point
+of $`W^u(x)` and at {lean}`x`. -/
 private theorem reindex_unstableFrameOrientation_eq_orientationAt_iff_self
     (hf : IsMorse 𝓘(ℝ, E) f) (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M ι)
@@ -442,8 +465,8 @@ private theorem reindex_unstableFrameOrientation_eq_orientationAt_iff_self
     (map_unstableFrameOrientation_eq hφ hf hx op op' hxu hy hT eDy heDy eDx heDx)).trans
       (Orientation.map_reindex _ _ _).symm)
 
-/-- The comparison of the frame orientation along the stable manifold with `o`, at a point of
-`W^s(x)` and at `x`. -/
+/-- The comparison of the frame orientation along the stable manifold with {lean}`o`, at a point of
+$`W^s(x)` and at {lean}`x`. -/
 private theorem reindex_stableNormalOrientation_eq_orientationAt_iff_self
     (hf : IsMorse 𝓘(ℝ, E) f) (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M ι)
@@ -468,13 +491,14 @@ private theorem reindex_stableNormalOrientation_eq_orientationAt_iff_self
     (map_stableNormalOrientation_eq hφ hf hx op' op hxs hy hT eDy heDy eDx heDx)).trans
       (Orientation.map_reindex _ _ _).symm)
 
-/-- **The frame orientations along the unstable manifold.** Let `o` be an orientation of `M`, and
-orient the coordinates of negative weight of a Morse chart `φ` at `x`, in which `X` is linear, by
-`op`, and those of positive weight by `op'`. At each point `y` of `W^u(x)`, the unstable frame
-of `X` and the normal coordinates of the stable manifold of `x` for `-X` form a short exact
-sequence `0 → V⁻ → T_y M → V⁺ → 0`, so `op` and `op'` orient `T_y M` (`unstableFrameOrientation`).
-Whether this orientation is the one of `o` does not depend on the point of `W^u(x)`; in
-particular, it is the one of `o` everywhere on `W^u(x)` as soon as it is at `x`. -/
+/-- *The frame orientations along the unstable manifold.* Let {lean}`o` be an orientation of
+{lean}`M`, and orient the coordinates of negative weight of a Morse chart {lean}`φ` at {lean}`x`, in
+which {lean}`X` is linear, by {lean}`op`, and those of positive weight by {lean}`op'`. At each point
+$`y` of $`W^u(x)`, the unstable frame of {lean}`X` and the normal coordinates of the stable manifold
+of {lean}`x` for $`-X` form a short exact sequence $`0 \to V^- \to T_y M \to V^+ \to 0`, so
+{lean}`op` and {lean}`op'` orient $`T_y M` ({name}`unstableFrameOrientation`). Whether this
+orientation is the one of {lean}`o` does not depend on the point of $`W^u(x)`; in particular, it is
+the one of {lean}`o` everywhere on $`W^u(x)` as soon as it is at {lean}`x`. -/
 theorem reindex_unstableFrameOrientation_eq_orientationAt_iff
     (hf : IsMorse 𝓘(ℝ, E) f) (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M ι)
@@ -491,13 +515,14 @@ theorem reindex_unstableFrameOrientation_eq_orientationAt_iff
   (reindex_unstableFrameOrientation_eq_orientationAt_iff_self hφ hf hx o e op op' hxu hy₁).trans
     (reindex_unstableFrameOrientation_eq_orientationAt_iff_self hφ hf hx o e op op' hxu hy₂).symm
 
-/-- **The frame orientations along the stable manifold.** Let `o` be an orientation of `M`, and
-orient the coordinates of positive weight of a Morse chart `φ` at `x`, in which `X` is linear, by
-`op'`, and those of negative weight by `op`. At each point `y` of `W^s(x)`, the unstable frame
-of `-X` and the normal coordinates of the stable manifold of `x` for `X` form a short exact
-sequence `0 → V⁺ → T_y M → V⁻ → 0`, so `op'` and `op` orient `T_y M` (`stableNormalOrientation`).
-Whether this orientation is the one of `o` does not depend on the point of `W^s(x)`; in
-particular, it is the one of `o` everywhere on `W^s(x)` as soon as it is at `x`. -/
+/-- *The frame orientations along the stable manifold.* Let {lean}`o` be an orientation of
+{lean}`M`, and orient the coordinates of positive weight of a Morse chart {lean}`φ` at {lean}`x`, in
+which {lean}`X` is linear, by {lean}`op'`, and those of negative weight by {lean}`op`. At each point
+$`y` of $`W^s(x)`, the unstable frame of $`-X` and the normal coordinates of the stable manifold of
+{lean}`x` for {lean}`X` form a short exact sequence $`0 \to V^+ \to T_y M \to V^- \to 0`, so
+{lean}`op'` and {lean}`op` orient $`T_y M` ({name}`stableNormalOrientation`). Whether this
+orientation is the one of {lean}`o` does not depend on the point of $`W^s(x)`; in particular, it is
+the one of {lean}`o` everywhere on $`W^s(x)` as soon as it is at {lean}`x`. -/
 theorem reindex_stableNormalOrientation_eq_orientationAt_iff
     (hf : IsMorse 𝓘(ℝ, E) f) (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M ι)
@@ -514,11 +539,12 @@ theorem reindex_stableNormalOrientation_eq_orientationAt_iff
     (reindex_stableNormalOrientation_eq_orientationAt_iff_self hφ hf hx o e op' op hxs hy₂).symm
 
 
-/-- **The frame orientations along the stable manifold, from the order at the critical point.** If
-`op` followed by `op'` orients `T_x M` like `o`, then at every point `y` of `W^s(x)` the frame
-orientation along the stable manifold, which puts `op'` first, is `(-1) ^ (ind_f x * ind_{-f} x)`
-times the orientation of `o`: the factors are exchanged at `x` (`stableNormalOrientation_self`),
-and the comparison with `o` does not depend on the point of `W^s(x)`. -/
+/-- *The frame orientations along the stable manifold, from the order at the critical point.* If
+{lean}`op` followed by {lean}`op'` orients $`T_x M` like {lean}`o`, then at every point {lean}`y` of
+$`W^s(x)` the frame orientation along the stable manifold, which puts {lean}`op'` first, is
+$`(-1)^{\operatorname{ind}_f(x) \cdot \operatorname{ind}_{-f}(x)}` times the orientation of
+{lean}`o`: the factors are exchanged at {lean}`x` ({name}`stableNormalOrientation_self`), and the
+comparison with {lean}`o` does not depend on the point of $`W^s(x)`. -/
 theorem reindex_stableNormalOrientation_eq_neg_one_pow_smul (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))
@@ -554,12 +580,13 @@ theorem reindex_stableNormalOrientation_eq_neg_one_pow_smul (hf : IsMorse 𝓘(�
 
 
 variable (hX) in
-/-- **The complementary orientation.** At the centre `x` of a Morse chart `φ` in which `X` is
-linear, the orientation of the coordinates of positive weight `V⁺` such that the orientation `op`
-of the coordinates of negative weight `V⁻` followed by it is the orientation `o` of `M` at `x`,
-through the exact sequence `0 → V⁻ → T_x M → V⁺ → 0` of `unstableFrameOrientation`. The
-coordinates of positive weight are those of negative weight of the negated chart, so this orients
-the unstable manifold of `x` for `-X`. -/
+/-- *The complementary orientation.* At the centre {lean}`x` of a Morse chart {lean}`φ` in which
+{lean}`X` is linear, the orientation of the coordinates of positive weight $`V^+` such that the
+orientation {lean}`op` of the coordinates of negative weight $`V^-` followed by it is the
+orientation {lean}`o` of {lean}`M` at {lean}`x`, through the exact sequence
+$`0 \to V^- \to T_x M \to V^+ \to 0` of {name}`unstableFrameOrientation`. The coordinates of
+positive weight are those of negative weight of the negated chart, so this orients the unstable
+manifold of {lean}`x` for $`-X`. -/
 noncomputable def complementaryOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))
@@ -574,9 +601,9 @@ noncomputable def complementaryOrientation (hf : IsMorse 𝓘(ℝ, E) f)
       hx.manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank).symm) (o.orientationAt x))
     φ.finrank_negativeWeight_fun (φ.neg hx).finrank_negativeWeight_fun
 
-/-- **The complementary orientation completes `op` to the orientation of `M`.** The orientation
-`op` of the coordinates of negative weight followed by the complementary orientation of those of
-positive weight is the orientation of `o` at the critical point. -/
+/-- *The complementary orientation completes {lean}`op` to the orientation of {lean}`M`.* The
+orientation {lean}`op` of the coordinates of negative weight followed by the complementary
+orientation of those of positive weight is the orientation of {lean}`o` at the critical point. -/
 theorem reindex_unstableFrameOrientation_complementaryOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))
@@ -590,9 +617,9 @@ theorem reindex_unstableFrameOrientation_complementaryOrientation (hf : IsMorse 
     Orientation.reindex_finCongr_reindex_finCongr, finCongr_refl, Orientation.reindex_refl,
     Equiv.refl_apply]
 
-/-- **The characterization of the complementary orientation**: it is the only orientation of the
-coordinates of positive weight which, following `op`, orients `M` like `o` at the critical
-point. -/
+/-- *The characterization of the complementary orientation*: it is the only orientation of the
+coordinates of positive weight which, following {lean}`op`, orients {lean}`M` like {lean}`o` at the
+critical point. -/
 theorem complementaryOrientation_eq_iff (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))

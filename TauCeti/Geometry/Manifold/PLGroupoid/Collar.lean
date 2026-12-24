@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Chart
 public import TauCeti.Geometry.Manifold.PLGroupoid.Transport
 
+set_option doc.verso true
+
 /-!
 # PL structure in collar coordinates
 

@@ -15,74 +15,86 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arc-length reparametrization of regular Riemannian curves
 
-Every regular `C¹` curve on a compact interval admits a unit-speed forward reparametrization,
-whether it is `C¹` on an open parameter set containing the interval or only within the interval
+Every regular $`C^1` curve on a compact interval admits a unit-speed forward reparametrization,
+whether it is $`C^1` on an open parameter set containing the interval or only within the interval
 itself. The new parameter is the accumulated Riemannian speed
 
-`s(t) = ∫ r in a..t, ‖γ'(r)‖`.
+$`s(t) = \int_a^t \|\gamma'(r)\| \, dr`.
 
-Extending the speed by constants outside `[a, b]` makes `s` a `C¹` increasing bijection of `ℝ`
-with positive derivative. Its inverse `ψ` is `C¹`, with derivative the reciprocal speed, and
-the chain rule then gives `‖(γ ∘ ψ)'‖ = 1`. Besides unit speed, the theorems record the inverse
-identities, endpoint values, monotonicity, and invariance of `Manifold.pathELength`, making the
-results usable without unfolding their construction.
+Extending the speed by constants outside $`[a, b]` makes $`s` a $`C^1` increasing bijection of
+$`\mathbb{R}` with positive derivative. Its inverse $`\psi` is $`C^1`, with derivative the
+reciprocal speed, and the chain rule then gives $`\|(\gamma \circ \psi)'\| = 1`. Besides unit speed,
+the theorems record the inverse identities, endpoint values, monotonicity, and invariance of
+{name}`Manifold.pathELength`, making the results usable without unfolding their construction.
 
-The first part of the file computes lengths from speeds: the length of a `C¹` curve is the integral
-of its speed, a curve of constant speed `C` on `(a, b)` has length `C * (b - a)`, and the length
-`L` and energy `E` over `[a, b]` satisfy the Cauchy–Schwarz bound `L ^ 2 ≤ 2 * (b - a) * E`, so
-that energy less than `(b - a) / 2` forces length less than `b - a`.
+The first part of the file computes lengths from speeds: the length of a $`C^1` curve is the
+integral of its speed, a curve of constant speed $`C` on $`(a, b)` has length $`C \cdot (b - a)`,
+and the length $`L` and energy $`E` over $`[a, b]` satisfy the Cauchy–Schwarz bound
+$`L^2 \le 2 \cdot (b - a) \cdot E`, so that energy less than $`(b - a) / 2` forces length less than
+$`b - a`.
 
 ## Main results
 
-* `TauCeti.Manifold.pathELength_eq_setLIntegral_enorm_curveVelocity_Icc` and its `Ioo` variant:
-  the Riemannian length of any curve is the integral of its speed.
-* `ContMDiffOn.continuousOn_norm_curveVelocityWithin`: the speed of a `C¹` curve is continuous on
-  a parameter set with unique derivatives, and `ContMDiffOn.continuousOn_norm_curveVelocity` is
-  its open-set case.
-* `ContMDiffAt.continuousAt_norm_curveVelocity`: speed is continuous at each `C¹` parameter.
-* `TauCeti.Manifold.norm_curveVelocity_eq_Icc_of_Ioo` and
-  `TauCeti.Manifold.norm_curveVelocity_eq_Icc_of_totalSpaceMk_eq`: a curve that is `C¹` at every
-  point of `[a, b]` (`a < b`) and has constant speed `C` on `(a, b)` has constant speed `C` on
-  `[a, b]`, and the same transfers to any `C^k` (`1 ≤ k`) extension agreeing in the tangent bundle.
-* `ContMDiffOn.setLIntegral_enorm_curveVelocity_lt_top`: a `C¹` curve on an open parameter set
-  has finite length on every compact subset of it.
-* `TauCeti.Manifold.eventually_pathELength_ne_top_of_contMDiffAt`: a jointly `C¹` family
+* {forward}`TauCeti.Manifold.pathELength_eq_setLIntegral_enorm_curveVelocity_Icc` and its
+  {name}`Set.Ioo` variant: the Riemannian length of any curve is the integral of its speed.
+* {forward}`ContMDiffOn.continuousOn_norm_curveVelocityWithin`: the speed of a $`C^1` curve is
+  continuous on a parameter set with unique derivatives, and
+  {forward}`ContMDiffOn.continuousOn_norm_curveVelocity` is its open-set case.
+* {forward}`ContMDiffAt.continuousAt_norm_curveVelocity`: speed is continuous at each $`C^1`
+  parameter.
+* {forward}`TauCeti.Manifold.norm_curveVelocity_eq_Icc_of_Ioo` and
+  {forward}`TauCeti.Manifold.norm_curveVelocity_eq_Icc_of_totalSpaceMk_eq`: a curve that is $`C^1`
+  at every point of $`[a, b]` ($`a < b`) and has constant speed $`C` on $`(a, b)` has constant speed
+  $`C` on $`[a, b]`, and the same transfers to any $`C^k` ($`1 \le k`) extension agreeing in the
+  tangent bundle.
+* {forward}`ContMDiffOn.setLIntegral_enorm_curveVelocity_lt_top`: a $`C^1` curve on an open
+  parameter set has finite length on every compact subset of it.
+* {forward}`TauCeti.Manifold.eventually_pathELength_ne_top_of_contMDiffAt`: a jointly $`C^1` family
   along a compact interval has finite length for all nearby parameters.
-* `ContMDiffOn.pathELength_eq_ofReal_integral_norm_curveVelocityWithin`: the Riemannian length of a
-  `C¹` curve over a compact interval is the integral of its speed.
-* `ContMDiff.integral_eq_intervalIntegral_norm_curveVelocity_smul`: integrals against the image of
-  the speed-weighted Lebesgue measure on `(a, b]` under a `C¹` curve `γ` are integrals over
-  `[a, b]` of the composite with `γ`, weighted by the speed.
-* `TauCeti.Manifold.pathELength_eq_of_norm_curveVelocity_eq`: a curve of constant speed `C` on
-  `(a, b)` has length `C * (b - a)`.
-* `TauCeti.Manifold.pathELength_le_ofReal_sqrt_energy_of_intervalIntegrable`: the length `L` and
-  the energy `E` of a curve with square-integrable speed over `[a, b]` satisfy
-  `L ^ 2 ≤ 2 * (b - a) * E`; `ContMDiffOn.pathELength_le_ofReal_sqrt_energy` is the `C¹` case.
-* `TauCeti.Manifold.pathELength_lt_of_energy_lt_of_intervalIntegrable`: energy less than
-  `(b - a) * v ^ 2 / 2` forces length less than `v * (b - a)` for a nonnegative speed `v`.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_norm_curveVelocity_sq`,
-  `TauCeti.Manifold.IsPiecewiseContMDiffOn.pathELength_le_ofReal_sqrt_energy`, and
-  `TauCeti.Manifold.IsPiecewiseContMDiffOn.pathELength_lt_of_energy_lt` apply the speed and
-  energy estimates to piecewise `C¹` paths.
-* `TauCeti.Manifold.exists_unit_speed_reparametrization`: a regular curve, `C¹` on an open set
-  containing `[a, b]`, has a `C¹`, unit-speed reparametrization on the interval from zero to its
-  length.
-* `TauCeti.Manifold.exists_unit_speed_reparametrization_Icc`: the same for a curve which is only
-  `C¹` within `[a, b]`, with velocities read within the parameter intervals.
+* {forward}`ContMDiffOn.pathELength_eq_ofReal_integral_norm_curveVelocityWithin`: the Riemannian
+  length of a $`C^1` curve over a compact interval is the integral of its speed.
+* {forward}`ContMDiff.integral_eq_intervalIntegral_norm_curveVelocity_smul`: integrals against the
+  image of the speed-weighted Lebesgue measure on $`(a, b]` under a $`C^1` curve $`\gamma` are
+  integrals over $`[a, b]` of the composite with $`\gamma`, weighted by the speed.
+* {forward}`TauCeti.Manifold.pathELength_eq_of_norm_curveVelocity_eq`: a curve of constant speed
+  $`C` on $`(a, b)` has length $`C \cdot (b - a)`.
+* {forward}`TauCeti.Manifold.pathELength_le_ofReal_sqrt_energy_of_intervalIntegrable`: the length
+  $`L` and the energy $`E` of a curve with square-integrable speed over $`[a, b]` satisfy
+  $`L^2 \le 2 \cdot (b - a) \cdot E`; {forward}`ContMDiffOn.pathELength_le_ofReal_sqrt_energy` is
+  the $`C^1` case.
+* {forward}`TauCeti.Manifold.pathELength_lt_of_energy_lt_of_intervalIntegrable`: energy less than
+  $`(b - a) \cdot v^2 / 2` forces length less than $`v \cdot (b - a)` for a nonnegative speed $`v`.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_norm_curveVelocity_sq`,
+  {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.pathELength_le_ofReal_sqrt_energy`, and
+  {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.pathELength_lt_of_energy_lt` apply the speed and
+  energy estimates to piecewise $`C^1` paths.
+* {forward}`TauCeti.Manifold.exists_unit_speed_reparametrization`: a regular curve, $`C^1` on an
+  open set containing $`[a, b]`, has a $`C^1`, unit-speed reparametrization on the interval from
+  zero to its length.
+* {forward}`TauCeti.Manifold.exists_unit_speed_reparametrization_Icc`: the same for a curve which is
+  only $`C^1` within $`[a, b]`, with velocities read within the parameter intervals.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Proposition 2.49(a).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §12, for the
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Proposition 2.49(a).
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §12, for the
   comparison of length and energy.
-* The proof is adapted from `LeeLib/Ch02/ArcLengthReparametrization.lean` in the Apache-2.0
-  [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-  repository, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`. This version works at the
-  `C¹` regularity of the theorem and uses Mathlib's Riemannian bundle and path-length APIs.
+* The proof is adapted from
+  [LeeLib/Ch02/ArcLengthReparametrization.lean][ArcLengthReparametrization] in the Apache-2.0
+  [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) repository,
+  revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4]. This version
+  works at the $`C^1` regularity of the theorem and uses Mathlib's Riemannian bundle and path-length
+  APIs.
+
+[ArcLengthReparametrization]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/LeeRiemannian/LeeLib/Ch02/ArcLengthReparametrization.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -104,8 +116,8 @@ variable
 /-! ### Length as the integral of speed -/
 
 omit [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- The Riemannian length of a curve from `a` to `b` is the integral of its speed over `Icc a b`.
-No regularity of the curve is assumed. -/
+/-- The Riemannian length of a curve from {lean}`a` to {lean}`b` is the integral of its speed over
+{lean}`Icc a b`. No regularity of the curve is assumed. -/
 theorem pathELength_eq_setLIntegral_enorm_curveVelocity_Icc {γ : ℝ → M} {a b : ℝ} :
     Manifold.pathELength I γ a b = ∫⁻ t in Icc a b, ‖curveVelocity I γ t‖ₑ := by
   simp only [Manifold.pathELength_eq_lintegral_mfderiv_Icc, curveVelocity_apply]
@@ -114,8 +126,9 @@ theorem pathELength_eq_setLIntegral_enorm_curveVelocity_Icc {γ : ℝ → M} {a 
   rfl
 
 omit [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- The Riemannian length of a curve from `a` to `b` is the integral of its speed over `Ioo a b`.
-No regularity of the curve is assumed, and its velocities at `a` and `b` play no role. -/
+/-- The Riemannian length of a curve from {lean}`a` to {lean}`b` is the integral of its speed over
+{lean}`Ioo a b`. No regularity of the curve is assumed, and its velocities at {lean}`a` and
+{lean}`b` play no role. -/
 theorem pathELength_eq_setLIntegral_enorm_curveVelocity_Ioo {γ : ℝ → M} {a b : ℝ} :
     Manifold.pathELength I γ a b = ∫⁻ t in Ioo a b, ‖curveVelocity I γ t‖ₑ := by
   rw [pathELength_eq_setLIntegral_enorm_curveVelocity_Icc, restrict_Ioo_eq_restrict_Icc]
@@ -127,7 +140,7 @@ omit [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSp
   rw [Manifold.pathELength_eq_lintegral_mfderiv_Ioo, Ioo_eq_empty_of_le h]
   simp
 
-/-- The Riemannian speed of a curve that is `C¹` within a set with unique derivatives is
+/-- The Riemannian speed of a curve that is $`C^1` within a set with unique derivatives is
 continuous within that set at the tested parameter. -/
 theorem _root_.ContMDiffWithinAt.continuousWithinAt_norm_curveVelocityWithin
     {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
@@ -142,14 +155,14 @@ theorem _root_.ContMDiffWithinAt.continuousWithinAt_norm_curveVelocityWithin
   exact (TauCeti.continuous_norm_bundle E (TangentSpace I)).continuousAt.comp_continuousWithinAt
     hlift
 
-/-- The Riemannian speed of a `C¹` curve, read within a parameter set with unique derivatives, is
+/-- The Riemannian speed of a $`C^1` curve, read within a parameter set with unique derivatives, is
 continuous on that set. -/
 theorem _root_.ContMDiffOn.continuousOn_norm_curveVelocityWithin {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) (hs : UniqueMDiffOn 𝓘(ℝ, ℝ) s) :
     ContinuousOn (fun t ↦ ‖curveVelocityWithin I γ s t‖) s :=
   fun t ht ↦ (hγ t ht).continuousWithinAt_norm_curveVelocityWithin ht hs
 
-/-- The Riemannian speed of a curve that is `C¹` at a parameter is continuous there. -/
+/-- The Riemannian speed of a curve that is $`C^1` at a parameter is continuous there. -/
 theorem _root_.ContMDiffAt.continuousAt_norm_curveVelocity {γ : ℝ → M} {t : ℝ}
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t) :
     ContinuousAt (fun r ↦ ‖curveVelocity I γ r‖) t := by
@@ -157,15 +170,16 @@ theorem _root_.ContMDiffAt.continuousAt_norm_curveVelocity {γ : ℝ → M} {t :
     hγ.contMDiffWithinAt.continuousWithinAt_norm_curveVelocityWithin (mem_univ t)
       uniqueMDiffOn_univ
 
-/-- The Riemannian speed of a `C¹` curve on an open parameter set is continuous there. -/
+/-- The Riemannian speed of a $`C^1` curve on an open parameter set is continuous there. -/
 theorem _root_.ContMDiffOn.continuousOn_norm_curveVelocity {γ : ℝ → M} {O : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ O) (hO : IsOpen O) :
     ContinuousOn (fun t ↦ ‖curveVelocity I γ t‖) O :=
   (hγ.continuousOn_norm_curveVelocityWithin hO.uniqueMDiffOn).congr fun t ht ↦ by
     simp only [curveVelocityWithin_of_mem_nhds (hO.mem_nhds ht)]
 
-/-- If a curve `γ` is `C¹` at every point of `[a, b]` (`a < b`) and has constant Riemannian speed
-`C` on `(a, b)`, then it has constant Riemannian speed `C` on `[a, b]`. -/
+/-- If a curve {lean}`γ` is $`C^1` at every point of $`[a, b]` ($`a < b`) and has constant
+Riemannian speed {lean}`C` on $`(a, b)`, then it has constant Riemannian speed {lean}`C` on
+$`[a, b]`. -/
 theorem norm_curveVelocity_eq_Icc_of_Ioo {γ : ℝ → M} {a b C : ℝ} (hab : a < b)
     (hγ : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t)
     (hspeed : ∀ t ∈ Ioo a b, ‖curveVelocity I γ t‖ = C) :
@@ -174,8 +188,9 @@ theorem norm_curveVelocity_eq_Icc_of_Ioo {γ : ℝ → M} {a b C : ℝ} (hab : a
     (fun t ht ↦ (hγ t ht).continuousAt_norm_curveVelocity.continuousWithinAt)
     continuousOn_const Ioo_subset_Icc_self (by rw [closure_Ioo hab.ne])
 
-/-- Transfer constant Riemannian speed `C` on `(a, b)` from `(γ, V)` to a `C^k` (`1 ≤ k`)
-extension `(γ', V')` whose tangent-bundle lift agrees with `(γ, V)` on `uIcc a b`. -/
+/-- Transfer constant Riemannian speed {lean}`C` on $`(a, b)` from $`(\gamma, V)` to a $`C^k`
+($`1 \le k`) extension $`(\gamma', V')` whose tangent-bundle lift agrees with $`(\gamma, V)` on
+{lean}`uIcc a b`. -/
 theorem norm_curveVelocity_eq_Icc_of_totalSpaceMk_eq {k : ℕ∞ω} (hk : 1 ≤ k)
     {γ γ' : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {V' : ∀ t, TangentSpace I (γ' t)}
     {a b C : ℝ} (hab : a < b)
@@ -192,7 +207,7 @@ theorem norm_curveVelocity_eq_Icc_of_totalSpaceMk_eq {k : ℕ∞ω} (hk : 1 ≤ 
         fun r hr ↦ congrArg TotalSpace.proj (hEq r (by rwa [uIcc_of_le hab.le]))
       rw [(eventuallyEq_of_mem (Icc_mem_nhds ht.1 ht.2) hγEq).norm_curveVelocity_eq, hspeed t ht]
 
-/-- A `C¹` curve on an open parameter set has finite length on every compact subset of it: the
+/-- A $`C^1` curve on an open parameter set has finite length on every compact subset of it: the
 integral of its speed over such a set is finite. -/
 theorem _root_.ContMDiffOn.setLIntegral_enorm_curveVelocity_lt_top {γ : ℝ → M} {O : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ O) (hO : IsOpen O) {K : Set ℝ} (hK : IsCompact K)
@@ -201,7 +216,7 @@ theorem _root_.ContMDiffOn.setLIntegral_enorm_curveVelocity_lt_top {γ : ℝ →
     (((hγ.continuousOn_norm_curveVelocity hO).mono hKO).integrableOn_compact
       (μ := volume) hK).lintegral_lt_top
 
-/-- The Riemannian length of a `C¹` curve over a compact interval inside its parameter set is the
+/-- The Riemannian length of a $`C^1` curve over a compact interval inside its parameter set is the
 integral of its speed. -/
 theorem _root_.ContMDiffOn.pathELength_eq_ofReal_integral_norm_curveVelocityWithin
     {γ : ℝ → M} {s : Set ℝ}
@@ -234,7 +249,7 @@ theorem _root_.ContMDiffOn.pathELength_eq_ofReal_integral_norm_curveVelocityWith
       ENNReal.ofReal_of_nonpos]
     exact neg_nonpos.2 (intervalIntegral.integral_nonneg hab.le fun _ _ ↦ norm_nonneg _)
 
-/-- The Riemannian length of a `C¹` curve on an open set is `ENNReal.ofReal` of its speed
+/-- The Riemannian length of a $`C^1` curve on an open set is {name}`ENNReal.ofReal` of its speed
 integral between any two times whose intervening interval lies in that set. -/
 theorem _root_.ContMDiffOn.pathELength_eq_ofReal_integral_norm_curveVelocity
     {γ : ℝ → M} {s : Set ℝ} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) (hs : IsOpen s)
@@ -251,8 +266,8 @@ section Finiteness
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {C : P → ℝ → M} {w₀ : P}
 
-/-- If `C` is jointly `C¹` along `{w₀} × [a, b]`, then `C w` has finite length on `[a, b]`
-for all `w` near `w₀`. No nonvanishing-velocity assumption is required. -/
+/-- If {lean}`C` is jointly $`C^1` along $`\{w_0\} \times [a, b]`, then $`C(w)` has finite length on
+$`[a, b]` for all $`w` near {lean}`w₀`. No nonvanishing-velocity assumption is required. -/
 theorem eventually_pathELength_ne_top_of_contMDiffAt {a b : ℝ}
     (hC : ∀ t ∈ Icc a b,
       ContMDiffAt 𝓘(ℝ, P × ℝ) I 1 (fun z : P × ℝ ↦ C z.1 z.2) (w₀, t)) :
@@ -273,7 +288,7 @@ theorem eventually_pathELength_ne_top_of_contMDiffAt {a b : ℝ}
 
 end Finiteness
 
-/-- The squared Riemannian speed of a `C¹` curve is interval integrable between any two
+/-- The squared Riemannian speed of a $`C^1` curve is interval integrable between any two
 parameters of a parameter set with unique derivatives containing the interval between them. -/
 theorem _root_.ContMDiffOn.intervalIntegrable_norm_curveVelocity_sq {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) (hs : UniqueMDiffOn 𝓘(ℝ, ℝ) s) {a b : ℝ}
@@ -285,8 +300,9 @@ theorem _root_.ContMDiffOn.intervalIntegrable_norm_curveVelocity_sq {γ : ℝ �
     mem_interior_iff_mem_nhds.mp (interior_mono hsub (by rwa [uIcc, interior_Icc]))
   rw [Pi.pow_apply, curveVelocityWithin_of_mem_nhds hmem]
 
-/-- If a `C¹` curve `γ` carries the Lebesgue measure on `(a, b]`, weighted by its speed, to a
-measure `ν`, then integrals against `ν` are integrals over `[a, b]` weighted by the speed. -/
+/-- If a $`C^1` curve {lean}`γ` carries the Lebesgue measure on $`(a, b]`, weighted by its speed, to
+a measure {lean}`ν`, then integrals against {lean}`ν` are integrals over $`[a, b]` weighted by the
+speed. -/
 theorem _root_.ContMDiff.integral_eq_intervalIntegral_norm_curveVelocity_smul
     [MeasurableSpace M] [BorelSpace M] {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ) I 1 γ) {a b : ℝ} (hab : a ≤ b) {ν : Measure M}
@@ -305,9 +321,9 @@ theorem _root_.ContMDiff.integral_eq_intervalIntegral_norm_curveVelocity_smul
   simp only [toReal_eNorm]
 
 omit [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- A curve whose Riemannian speed is `C` on the open interval `(a, b)` has length `C * (b - a)`
-from `a` to `b`. No regularity of the curve is assumed, and its velocities at `a` and `b` play no
-role. -/
+/-- A curve whose Riemannian speed is {lean}`C` on the open interval $`(a, b)` has length
+$`C \cdot (b - a)` from {lean}`a` to {lean}`b`. No regularity of the curve is assumed, and its
+velocities at {lean}`a` and {lean}`b` play no role. -/
 theorem pathELength_eq_of_norm_curveVelocity_eq {γ : ℝ → M} {a b C : ℝ}
     (h : ∀ t ∈ Ioo a b, ‖curveVelocity I γ t‖ = C) :
     Manifold.pathELength I γ a b = ENNReal.ofReal C * ENNReal.ofReal (b - a) := by
@@ -318,8 +334,8 @@ theorem pathELength_eq_of_norm_curveVelocity_eq {γ : ℝ → M} {a b C : ℝ}
     setLIntegral_const, Real.volume_Ioo]
 
 omit [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- A curve with unit Riemannian speed on the open interval `(a, b)` has length `b - a` from `a`
-to `b`. -/
+/-- A curve with unit Riemannian speed on the open interval $`(a, b)` has length $`b - a` from
+{lean}`a` to {lean}`b`. -/
 theorem pathELength_eq_of_norm_curveVelocity_eq_one {γ : ℝ → M} {a b : ℝ}
     (h : ∀ t ∈ Ioo a b, ‖curveVelocity I γ t‖ = 1) :
     Manifold.pathELength I γ a b = ENNReal.ofReal (b - a) := by
@@ -328,10 +344,11 @@ theorem pathELength_eq_of_norm_curveVelocity_eq_one {γ : ℝ → M} {a b : ℝ}
 /-! ### Length and energy -/
 
 omit [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- **Length is controlled by energy.** If the squared Riemannian speed of a curve is integrable
-on `[a, b]`, its length `L` and its energy `E` over `[a, b]` satisfy `L ^ 2 ≤ 2 * (b - a) * E`.
-This is the Cauchy–Schwarz inequality for the speed `‖γ'‖` on `[a, b]`. No regularity of the
-curve is assumed, so this applies to curves with finitely many corners. -/
+/-- *Length is controlled by energy.* If the squared Riemannian speed of a curve is integrable on
+$`[a, b]`, its length $`L` and its energy {lean}`E` over $`[a, b]` satisfy
+$`L^2 \le 2 \cdot (b - a) \cdot E`. This is the Cauchy–Schwarz inequality for the speed
+$`\|\gamma'\|` on $`[a, b]`. No regularity of the curve is assumed, so this applies to curves with
+finitely many corners. -/
 theorem pathELength_le_ofReal_sqrt_energy_of_intervalIntegrable {γ : ℝ → M} {a b : ℝ}
     (hab : a ≤ b) (hγ : IntervalIntegrable (fun t ↦ ‖curveVelocity I γ t‖ ^ 2) volume a b) :
     Manifold.pathELength I γ a b ≤ ENNReal.ofReal √(2 * (b - a) * energy I γ a b) := by
@@ -361,8 +378,8 @@ theorem pathELength_le_ofReal_sqrt_energy_of_intervalIntegrable {γ : ℝ → M}
         ring
 
 omit [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- If the squared speed is integrable and the curve has less energy on `[a, b]` than a
-curve of constant speed `v`, its length is less than `v * (b - a)`. -/
+/-- If the squared speed is integrable and the curve has less energy on $`[a, b]` than a
+curve of constant speed {lean}`v`, its length is less than $`v \cdot (b - a)`. -/
 theorem pathELength_lt_of_energy_lt_of_intervalIntegrable {γ : ℝ → M} {a b v : ℝ} (hab : a < b)
     (hγ : IntervalIntegrable (fun t ↦ ‖curveVelocity I γ t‖ ^ 2) volume a b)
     (hv : 0 ≤ v) (hE : energy I γ a b < (b - a) * v ^ 2 / 2) :
@@ -379,9 +396,10 @@ theorem pathELength_lt_of_energy_lt_of_intervalIntegrable {γ : ℝ → M} {a b 
   exact (pathELength_le_ofReal_sqrt_energy_of_intervalIntegrable hab.le hγ).trans_lt
     ((ENNReal.ofReal_lt_ofReal_iff ((Real.sqrt_nonneg _).trans_lt hroot)).mpr hroot)
 
-/-- **Length is controlled by energy.** The Riemannian length `L` of a `C¹` curve over a compact
-interval `[a, b]` inside its parameter set and its energy `E` satisfy `L ^ 2 ≤ 2 * (b - a) * E`.
-This is the Cauchy–Schwarz inequality for the speed `‖γ'‖` on `[a, b]`. -/
+/-- *Length is controlled by energy.* The Riemannian length $`L` of a $`C^1` curve over a compact
+interval $`[a, b]` inside its parameter set and its energy {lean}`E` satisfy
+$`L^2 \le 2 \cdot (b - a) \cdot E`. This is the Cauchy–Schwarz inequality for the speed
+$`\|\gamma'\|` on $`[a, b]`. -/
 theorem _root_.ContMDiffOn.pathELength_le_ofReal_sqrt_energy {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) {a b : ℝ} (hsub : Icc a b ⊆ s) :
     Manifold.pathELength I γ a b ≤ ENNReal.ofReal √(2 * (b - a) * energy I γ a b) := by
@@ -395,8 +413,9 @@ theorem _root_.ContMDiffOn.pathELength_le_ofReal_sqrt_energy {γ : ℝ → M} {s
       Measure.restrict_empty, lintegral_zero_measure]
     exact zero_le
 
-/-- If the energy of a `C¹` curve over a compact interval `[a, b]` inside its parameter set, where
-`a < b`, is less than `(b - a) / 2`, then its length over `[a, b]` is less than `b - a`. -/
+/-- If the energy of a $`C^1` curve over a compact interval $`[a, b]` inside its parameter set,
+where $`a < b`, is less than $`(b - a) / 2`, then its length over $`[a, b]` is less than $`b - a`.
+-/
 theorem _root_.ContMDiffOn.pathELength_lt_of_energy_lt {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) (hs : UniqueMDiffOn 𝓘(ℝ, ℝ) s)
     {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ s) (hE : energy I γ a b < (b - a) / 2) :
@@ -405,7 +424,7 @@ theorem _root_.ContMDiffOn.pathELength_lt_of_energy_lt {γ : ℝ → M} {s : Set
     (hγ.intervalIntegrable_norm_curveVelocity_sq hs (by rwa [uIcc_of_le hab.le]))
     zero_le_one (by simpa only [one_pow, mul_one] using hE)
 
-/-- The squared speed of a piecewise `C¹` path is integrable on its parameter interval. -/
+/-- The squared speed of a piecewise $`C^1` path is integrable on its parameter interval. -/
 theorem IsPiecewiseContMDiffOn.intervalIntegrable_norm_curveVelocity_sq
     {γ : ℝ → M} {a b : ℝ} (hγ : IsPiecewiseContMDiffOn I 1 γ a b) :
     IntervalIntegrable (fun t ↦ ‖curveVelocity I γ t‖ ^ 2) volume a b :=
@@ -414,7 +433,7 @@ theorem IsPiecewiseContMDiffOn.intervalIntegrable_norm_curveVelocity_sq
       (uniqueDiffOn_Icc huv).uniqueMDiffOn (by rw [uIcc_of_le huv.le]))
     (fun _ _ _ _ _ h₁ h₂ ↦ h₁.trans h₂)
 
-/-- The length of a piecewise `C¹` path is bounded by the square root of twice its energy
+/-- The length of a piecewise $`C^1` path is bounded by the square root of twice its energy
 times its parameter duration. -/
 theorem IsPiecewiseContMDiffOn.pathELength_le_ofReal_sqrt_energy
     {γ : ℝ → M} {a b : ℝ} (hγ : IsPiecewiseContMDiffOn I 1 γ a b) :
@@ -422,8 +441,8 @@ theorem IsPiecewiseContMDiffOn.pathELength_le_ofReal_sqrt_energy
   pathELength_le_ofReal_sqrt_energy_of_intervalIntegrable hγ.lt.le
     hγ.intervalIntegrable_norm_curveVelocity_sq
 
-/-- A piecewise `C¹` path with energy below that of constant speed `v` has length below
-`v * (b - a)`. -/
+/-- A piecewise $`C^1` path with energy below that of constant speed {lean}`v` has length below
+$`v \cdot (b - a)`. -/
 theorem IsPiecewiseContMDiffOn.pathELength_lt_of_energy_lt
     {γ : ℝ → M} {a b v : ℝ} (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hv : 0 ≤ v) (hE : energy I γ a b < (b - a) * v ^ 2 / 2) :
@@ -433,16 +452,17 @@ theorem IsPiecewiseContMDiffOn.pathELength_lt_of_energy_lt
 
 /-! ### Unit-speed reparametrization -/
 
-/-- **Arc-length reparametrization of a regular curve on a closed interval.** Let `γ` be `C¹`
-within `[a, b]`, where `a < b`, with nonzero velocity within `[a, b]` at every point of `[a, b]`.
-There is a globally `C¹` function `ψ`, increasing from `[0, ∫_a^b ‖γ'(t)‖ dt]` onto `[a, b]`,
-which inverts accumulated length. The curve `γ ∘ ψ` has the same endpoints and path length as
-`γ`, and its velocity within its parameter interval has norm one throughout that interval. The
-accumulated-speed endpoint is identified with the real value of `Manifold.pathELength`.
+/-- *Arc-length reparametrization of a regular curve on a closed interval.* Let {lean}`γ` be $`C^1`
+within $`[a, b]`, where $`a < b`, with nonzero velocity within $`[a, b]` at every point of
+$`[a, b]`. There is a globally $`C^1` function $`\psi`, increasing from
+$`[0, \int_a^b \|\gamma'(t)\| dt]` onto $`[a, b]`, which inverts accumulated length. The curve
+$`\gamma \circ \psi` has the same endpoints and path length as {lean}`γ`, and its velocity within
+its parameter interval has norm one throughout that interval. The accumulated-speed endpoint is
+identified with the real value of {name}`Manifold.pathELength`.
 
-Unlike `exists_unit_speed_reparametrization`, nothing is assumed about `γ` outside `[a, b]`, and
-all velocities are read within the parameter interval. The interval is nondegenerate because a
-velocity within a singleton carries no information. -/
+Unlike {forward}`exists_unit_speed_reparametrization`, nothing is assumed about {lean}`γ` outside
+$`[a, b]`, and all velocities are read within the parameter interval. The interval is nondegenerate
+because a velocity within a singleton carries no information. -/
 theorem exists_unit_speed_reparametrization_Icc {γ : ℝ → M} {a b : ℝ} (hab : a < b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b))
     (hreg : ∀ t ∈ Icc a b, curveVelocityWithin I γ (Icc a b) t ≠ 0) :
@@ -495,9 +515,9 @@ theorem exists_unit_speed_reparametrization_Icc {γ : ℝ → M} {a b : ℝ} (ha
   exact inv_mul_cancel₀ hpos.ne'
 
 omit [IsManifold I 1 M] in
-/-- The degenerate case `a = b` of `exists_unit_speed_reparametrization`: on a singleton the
-within-interval velocity is not unique, so the reparametrization is the affine inverse
-`s ↦ a + ‖γ' a‖⁻¹ * s`. -/
+/-- The degenerate case $`a = b` of {forward}`exists_unit_speed_reparametrization`: on a singleton
+the within-interval velocity is not unique, so the reparametrization is the affine inverse
+$`s \mapsto a + \|\gamma'(a)\|^{-1} \cdot s`. -/
 private lemma exists_unit_speed_reparametrization_self {γ : ℝ → M} {J : Set ℝ} (hJ : IsOpen J)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ J) {a : ℝ} (hsub : Icc a a ⊆ J)
     (hreg : ∀ t ∈ Icc a a, curveVelocity I γ t ≠ 0) :
@@ -545,16 +565,16 @@ private lemma exists_unit_speed_reparametrization_self {γ : ℝ → M} {J : Set
   exact ⟨by simp [StrictMonoOn], hC1.contDiffOn,
     by simpa only [Icc_self] using hcomp, hunit⟩
 
-/-- **Arc-length reparametrization of a regular curve.** Let `γ` be `C¹` on an open set `J`
-containing `[a, b]`, with nonzero velocity along `[a, b]`. There is an increasing `C¹` function
-`ψ` from
-`[0, ∫_a^b ‖γ'(t)‖ dt]` to `[a, b]` which inverts accumulated length. The curve `γ ∘ ψ`
-has the same endpoints and path length as `γ`, and its velocity has norm one throughout its
-parameter interval. The accumulated-speed endpoint is identified with the real value of
-`Manifold.pathELength`.
+/-- *Arc-length reparametrization of a regular curve.* Let {lean}`γ` be $`C^1` on an open set
+{lean}`J` containing $`[a, b]`, with nonzero velocity along $`[a, b]`. There is an increasing $`C^1`
+function $`\psi` from $`[0, \int_a^b \|\gamma'(t)\| dt]` to $`[a, b]` which inverts accumulated
+length. The curve $`\gamma \circ \psi` has the same endpoints and path length as {lean}`γ`, and its
+velocity has norm one throughout its parameter interval. The accumulated-speed endpoint is
+identified with the real value of {name}`Manifold.pathELength`.
 
-The case `a = b` is included: the new parameter interval is then the singleton `{0}`. For a curve
-which is only `C¹` within `[a, b]`, see `exists_unit_speed_reparametrization_Icc`. -/
+The case $`a = b` is included: the new parameter interval is then the singleton
+{lean}`({0} : Set ℝ)`. For a curve which is only $`C^1` within $`[a, b]`, see
+{name}`exists_unit_speed_reparametrization_Icc`. -/
 theorem exists_unit_speed_reparametrization {γ : ℝ → M} {J : Set ℝ} (hJ : IsOpen J)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ J) {a b : ℝ} (hab : a ≤ b)
     (hsub : Icc a b ⊆ J) (hreg : ∀ t ∈ Icc a b, curveVelocity I γ t ≠ 0) :

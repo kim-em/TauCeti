@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Calculus.Variational.QuadraticAction.Minimizer
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak action minimizers in a Riemannian chart
@@ -22,16 +25,18 @@ within the closed interval.
 
 ## Main results
 
-* `isQuadraticActionMinimizerOn_chartMetric` transports moving-metric minimality to a
-  quadratic action in chart coordinates, giving access to its first variation and momentum.
-* `contMDiffOn_of_minimizing_movingMetricAction_in_chart` proves smoothness on the closed
-  interval under jointly smooth metric and potential coefficients.
+* {forward (full := TauCeti.Manifold.isQuadraticActionMinimizerOn_chartMetric)}`isQuadraticActionMinimizerOn_chartMetric`
+  transports moving-metric minimality to a quadratic action in chart coordinates, giving access to
+  its first variation and momentum.
+* {forward (full := TauCeti.Manifold.contMDiffOn_of_minimizing_movingMetricAction_in_chart)}`contMDiffOn_of_minimizing_movingMetricAction_in_chart`
+  proves smoothness on the closed interval under jointly smooth metric and potential coefficients.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 7.2.
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 7.2.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

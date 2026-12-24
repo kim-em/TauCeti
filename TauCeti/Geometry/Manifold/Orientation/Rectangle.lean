@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Instances.Rectangle
 public import TauCeti.Geometry.Manifold.Orientation.Interval
 public import TauCeti.Geometry.Manifold.Orientation.Prod
 
+set_option doc.verso true
+
 /-!
 # Orientation of the rectangle manifold
 

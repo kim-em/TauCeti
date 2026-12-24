@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pul
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ConnectionForm
 
+set_option doc.verso true
+
 /-!
 # Geodesic curvature integral in a moving frame
 
@@ -19,7 +21,7 @@ is the sum of the tangent turning integral and the integral of the connection fo
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 9.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -41,7 +43,7 @@ namespace IsLocalFrameOn
 variable [T2Space M]
   [ContMDiffCovariantDerivative (leviCivitaConnection I M) 1]
 
-/-- Along a regular `C²` arc, the geodesic curvature integral in an oriented orthonormal
+/-- Along a regular $`C^2` arc, the geodesic curvature integral in an oriented orthonormal
 frame equals the angular integral of the frame velocity coordinates plus the integral
 of its connection form. -/
 theorem integral_geodesicCurvature_mul_norm_curveVelocity_eq {n : ℕ∞ω}

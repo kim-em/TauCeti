@@ -7,95 +7,109 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Compactification
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strata of the compactified spaces of trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f`, and `c i`, for `i` in a type `ι`, regular levels of `f`. The compactified space of
-trajectories from `p` to `r` is the closure of their records on the levels `c`, the families of
-their points on these levels (`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`). Under the
-Morse–Smale condition, for countably many regular levels strictly between `f r` and `f p`, its
-points are records of broken trajectories
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`,
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords_subset`): chains of
-critical points `p = x 0, …, x k = r` with a trajectory from `x j` to `x (j + 1)` for each `j`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f`, and $`c(i)`, for $`i` in a type $`\iota`, regular levels of $`f`. The compactified
+space of trajectories from $`p` to $`r` is the closure of their records on the levels $`c`, the
+families of their points on these levels
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`). Under the Morse–Smale condition,
+for countably many regular levels strictly between $`f(r)` and $`f(p)`, its points are records of
+broken trajectories ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`,
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords_subset`): chains
+of critical points $`p = x 0, \ldots, x k = r` with a trajectory from $`x(j)` to $`x(j + 1)` for
+each $`j`.
 
-This file sorts these records by their chain of critical points. The *stratum* of a chain
-`x : Fin (k + 1) → M` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryStratum`) consists of
-the records of the broken trajectories through `x`. The records of broken trajectories are the
-union of the strata of the chains of critical points from `p` to `r` with consecutive points
-distinct (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_iUnion`), and:
+This file sorts these records by their chain of critical points. The _stratum_ of a chain
+$`x \colon \operatorname{Fin}(k + 1) \to M`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryStratum`) consists of the records of
+the broken trajectories through $`x`. The records of broken trajectories are the union of the strata
+of the chains of critical points from $`p` to $`r` with consecutive points distinct
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_iUnion`), and:
 
-* **Each stratum is the ordered product of the trajectory spaces of its steps.** Along a chain the
-  values of `f` decrease, and every level strictly between `f r` and `f p` that is not a value of
-  the chain lies strictly between `f (x (j + 1))` and `f (x j)` for exactly one step `j`. A record
-  in the stratum of `x` is therefore the same as a family, indexed by the steps `j`, of records of
-  trajectories from `x j` to `x (j + 1)` on the levels of step `j`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectoryStratum`). When every
-  step has a level, the stratum is homeomorphic to the product, over the steps, of the spaces of
-  unparametrized trajectories from `x j` to `x (j + 1)`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectoryStratum_orbitQuotient`).
-  The stratum of the one-step chain `p, r` is the space of unbroken trajectories
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryStratum_eq_morseTrajectoryRecords`).
-* **A record determines its chain.** If every step of a chain `x` has a level, a record in the
-  stratum of `x` lies in the stratum of no other chain from `x 0` to `x k` with consecutive points
-  distinct (`TauCeti.IsAdaptedPseudoGradient.sigma_mk_eq_of_mem_morseBrokenTrajectoryStratum`,
-  `TauCeti.IsAdaptedPseudoGradient.disjoint_morseBrokenTrajectoryStratum`). The point of the record
-  on a level of step `j` determines the trajectory from `x j` to `x (j + 1)`, whose limits are its
-  ends. The record does not see a step without a level, hence the hypothesis.
-* **A record is determined by one point on each step.** If the point of a record on one level lies
-  on a trajectory from `a` to `b`, its points on all the levels between `f b` and `f a` lie on the
-  orbit of that point, which crosses each of these levels once
-  (`TauCeti.IsAdaptedPseudoGradient.apply_eq_apply_of_apply_eq_of_mem`). So a record of a
-  trajectory broken once, at `q`, is determined by its points on one level above `f q` and one
-  below (`TauCeti.IsAdaptedPseudoGradient.eq_of_apply_eq_of_apply_eq`).
+* *Each stratum is the ordered product of the trajectory spaces of its steps.* Along a chain the
+  values of $`f` decrease, and every level strictly between $`f(r)` and $`f(p)` that is not a value
+  of the chain lies strictly between $`f(x(j + 1))` and $`f(x(j))` for exactly one step $`j`. A
+  record in the stratum of $`x` is therefore the same as a family, indexed by the steps $`j`, of
+  records of trajectories from $`x(j)` to $`x(j + 1)` on the levels of step $`j`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectoryStratum`). When
+  every step has a level, the stratum is homeomorphic to the product, over the steps, of the spaces
+  of unparametrized trajectories from $`x(j)` to $`x(j + 1)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectoryStratum_orbitQuotient`).
+  The stratum of the one-step chain $`p, r` is the space of unbroken trajectories
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryStratum_eq_morseTrajectoryRecords`).
+* *A record determines its chain.* If every step of a chain $`x` has a level, a record in the
+  stratum of $`x` lies in the stratum of no other chain from $`x(0)` to $`x(k)` with consecutive
+  points distinct
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.sigma_mk_eq_of_mem_morseBrokenTrajectoryStratum`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.disjoint_morseBrokenTrajectoryStratum`). The point of
+  the record on a level of step $`j` determines the trajectory from $`x(j)` to $`x(j + 1)`, whose
+  limits are its ends. The record does not see a step without a level, hence the hypothesis.
+* *A record is determined by one point on each step.* If the point of a record on one level lies on
+  a trajectory from $`a` to $`b`, its points on all the levels between $`f(b)` and $`f(a)` lie on
+  the orbit of that point, which crosses each of these levels once
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.apply_eq_apply_of_apply_eq_of_mem`). So a record of a
+  trajectory broken once, at $`q`, is determined by its points on one level above $`f(q)` and one
+  below ({forward}`TauCeti.IsAdaptedPseudoGradient.eq_of_apply_eq_of_apply_eq`).
 
-The strata need no Morse–Smale hypothesis. When `f` is Morse and the Morse–Smale condition holds,
-the Morse index drops strictly along each chain with consecutive points distinct, so the stratum
-of such a chain from `p` to `r` with `k` steps is empty unless `k ≤ ind p - ind r`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.add_manifoldMorseIndex_le_of_chain`).
+The strata need no Morse–Smale hypothesis. When $`f` is Morse and the Morse–Smale condition holds,
+the Morse index drops strictly along each chain with consecutive points distinct, so the stratum of
+such a chain from $`p` to $`r` with $`k` steps is empty unless
+$`k \le \operatorname{ind}(p) - \operatorname{ind}(r)`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.add_manifoldMorseIndex_le_of_chain`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseBrokenTrajectoryStratum`: the records of the broken trajectories through a chain.
-* `morseBrokenTrajectoryRecords_eq_iUnion`: the records of broken trajectories are the union of the
-  strata.
-* `morseBrokenTrajectoryStratum_eq_morseTrajectoryRecords`: the stratum of a one-step chain is the
-  space of unbroken trajectories.
-* `strictAnti_apply_of_chain`: `f` decreases strictly along a chain of critical points joined by
-  trajectories with consecutive points distinct.
-* `value_lt_of_mem_morseBrokenTrajectoryRecords`: `f` decreases strictly from the start to the end
-  of a broken trajectory between distinct points.
-* `apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords`: a broken
-  trajectory to `q` shares no point with an unbroken trajectory to `r` when `f r < f q`, and more
-  generally when `f r ≤ f q` and `q ≠ r`
-  (`apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords_of_le`).
-* `exists_flow_eq_of_mem_Ioo`: the point of a record on a level of step `j` lies on the orbit of
-  the component of step `j`.
-* `mem_morseTrajectoryRecords_of_chain`, `mem_morseBrokenTrajectoryRecords_of_chain`: on the levels
-  of its first step, a record along a chain is the record of its first component, and below them
-  it is the record of the broken trajectory formed by the other components.
-* `mem_unstableSet_inter_stableSet_of_mem_morseBrokenTrajectoryStratum`: the point of a record on a
-  level of step `j` lies on a trajectory from `x j` to `x (j + 1)`.
-* `exists_homeomorph_morseBrokenTrajectoryStratum`: a stratum is the product of the spaces of
-  records of the trajectories of its steps.
-* `exists_homeomorph_morseBrokenTrajectoryStratum_orbitQuotient`: when every step has a level, it is
-  the product of the spaces of unparametrized trajectories of its steps.
-* `sigma_mk_eq_of_mem_morseBrokenTrajectoryStratum`, `disjoint_morseBrokenTrajectoryStratum`: a
-  record determines its chain.
-* `apply_eq_apply_of_apply_eq_of_mem`: two records of broken trajectories with the same point on a
-  level, lying on a trajectory from `a` to `b`, agree on every level between `f b` and `f a`.
-* `mem_morseTrajectoryRecords_of_apply_mem`: a record of a broken trajectory from `p` to `r` with
-  a point on a trajectory from `p` to `r` is unbroken.
-* `eq_of_apply_eq_of_apply_eq`: a once-broken record is determined by its points on one level of
-  each step.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryStratum)}`morseBrokenTrajectoryStratum`:
+  the records of the broken trajectories through a chain.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_iUnion)}`morseBrokenTrajectoryRecords_eq_iUnion`:
+  the records of broken trajectories are the union of the strata.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryStratum_eq_morseTrajectoryRecords)}`morseBrokenTrajectoryStratum_eq_morseTrajectoryRecords`:
+  the stratum of a one-step chain is the space of unbroken trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.strictAnti_apply_of_chain)}`strictAnti_apply_of_chain`:
+  $`f` decreases strictly along a chain of critical points joined by trajectories with consecutive
+  points distinct.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.value_lt_of_mem_morseBrokenTrajectoryRecords)}`value_lt_of_mem_morseBrokenTrajectoryRecords`:
+  $`f` decreases strictly from the start to the end of a broken trajectory between distinct points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords)}`apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords`:
+  a broken trajectory to $`q` shares no point with an unbroken trajectory to $`r` when
+  $`f(r) < f(q)`, and more generally when $`f r \le f q` and $`q \ne r`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords_of_le)}`apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords_of_le`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_flow_eq_of_mem_Ioo)}`exists_flow_eq_of_mem_Ioo`:
+  the point of a record on a level of step $`j` lies on the orbit of the component of step $`j`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_morseTrajectoryRecords_of_chain)}`mem_morseTrajectoryRecords_of_chain`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectoryRecords_of_chain)}`mem_morseBrokenTrajectoryRecords_of_chain`:
+  on the levels of its first step, a record along a chain is the record of its first component, and
+  below them it is the record of the broken trajectory formed by the other components.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_unstableSet_inter_stableSet_of_mem_morseBrokenTrajectoryStratum)}`mem_unstableSet_inter_stableSet_of_mem_morseBrokenTrajectoryStratum`:
+  the point of a record on a level of step $`j` lies on a trajectory from $`x(j)` to $`x(j + 1)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectoryStratum)}`exists_homeomorph_morseBrokenTrajectoryStratum`:
+  a stratum is the product of the spaces of records of the trajectories of its steps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectoryStratum_orbitQuotient)}`exists_homeomorph_morseBrokenTrajectoryStratum_orbitQuotient`:
+  when every step has a level, it is the product of the spaces of unparametrized trajectories of its
+  steps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.sigma_mk_eq_of_mem_morseBrokenTrajectoryStratum)}`sigma_mk_eq_of_mem_morseBrokenTrajectoryStratum`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.disjoint_morseBrokenTrajectoryStratum)}`disjoint_morseBrokenTrajectoryStratum`:
+  a record determines its chain.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.apply_eq_apply_of_apply_eq_of_mem)}`apply_eq_apply_of_apply_eq_of_mem`:
+  two records of broken trajectories with the same point on a level, lying on a trajectory from $`a`
+  to $`b`, agree on every level between $`f(b)` and $`f(a)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_morseTrajectoryRecords_of_apply_mem)}`mem_morseTrajectoryRecords_of_apply_mem`:
+  a record of a broken trajectory from $`p` to $`r` with a point on a trajectory from $`p` to $`r`
+  is unbroken.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eq_of_apply_eq_of_apply_eq)}`eq_of_apply_eq_of_apply_eq`:
+  a once-broken record is determined by its points on one level of each step.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of broken trajectories).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (the compactified spaces of flow lines and their strata of
@@ -118,10 +132,10 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- The stratum of a chain `x 0, …, x k` of points in the records of broken trajectories on the
-levels `c`: the families `w` of points with `f (w i) = c i` that each lie on a component of a
-broken trajectory through this chain, made of a point `z j` of a trajectory from `x j` to
-`x (j + 1)` for each `j`. -/
+/-- The stratum of a chain $`x 0, \ldots, x k` of points in the records of broken trajectories on
+the levels {lean}`c`: the families $`w` of points with $`f(w(i)) = c(i)` that each lie on a
+component of a broken trajectory through this chain, made of a point $`z(j)` of a trajectory from
+$`x(j)` to $`x(j + 1)` for each $`j`. -/
 def morseBrokenTrajectoryStratum {k : ℕ} (x : Fin (k + 1) → M) (c : ι → ℝ) : Set (ι → M) :=
   {w | ∃ z : Fin k → M,
     (∀ j : Fin k, z j ∈ hX.flow.unstableSet (x j.castSucc) ∩ hX.flow.stableSet (x j.succ)) ∧
@@ -136,8 +150,8 @@ theorem mem_morseBrokenTrajectoryStratum {k : ℕ} {x : Fin (k + 1) → M} {c : 
       ∀ i, f (w i) = c i ∧ ∃ j t, hX.flow t (z j) = w i :=
   Iff.rfl
 
-/-- **The records of broken trajectories are the union of the strata** of the chains of critical
-points from `p` to `r` with consecutive points distinct. -/
+/-- *The records of broken trajectories are the union of the strata* of the chains of critical
+points from {lean}`p` to {lean}`r` with consecutive points distinct. -/
 theorem morseBrokenTrajectoryRecords_eq_iUnion (p r : M) (c : ι → ℝ) :
     hX.morseBrokenTrajectoryRecords p r c =
       ⋃ (k : ℕ) (x : Fin (k + 1) → M) (_ : x 0 = p ∧ x (Fin.last k) = r ∧
@@ -152,8 +166,8 @@ theorem morseBrokenTrajectoryRecords_eq_iUnion (p r : M) (c : ι → ℝ) :
   · rintro ⟨k, x, ⟨hx0, hxk, hxc, hxne⟩, z, hz, hw⟩
     exact ⟨k, x, z, hx0, hxk, hxc, hxne, hz, hw⟩
 
-/-- **The stratum of a one-step chain is the space of unbroken trajectories.** The broken
-trajectories through the chain `p, r` are the trajectories from `p` to `r`. -/
+/-- *The stratum of a one-step chain is the space of unbroken trajectories.* The broken
+trajectories through the chain $`p, r` are the trajectories from {lean}`p` to {lean}`r`. -/
 theorem morseBrokenTrajectoryStratum_eq_morseTrajectoryRecords (p r : M) (c : ι → ℝ) :
     hX.morseBrokenTrajectoryStratum ![p, r] c = hX.morseTrajectoryRecords p r c := by
   ext w
@@ -165,9 +179,9 @@ theorem morseBrokenTrajectoryStratum_eq_morseTrajectoryRecords (p r : M) (c : ι
   · rintro ⟨y, hy, hw⟩
     exact ⟨![y], hy, hw⟩
 
-/-- **`f` decreases strictly along a chain of distinct points joined by trajectories.** If each
-`x j` is joined to a different point `x (j + 1)` by a trajectory, then `f (x (j + 1)) < f (x j)`
-for all `j`. -/
+/-- *{lean}`f` decreases strictly along a chain of distinct points joined by trajectories.* If each
+$`x(j)` is joined to a different point $`x(j + 1)` by a trajectory, then $`f(x(j + 1)) < f(x(j))`
+for all $`j`. -/
 theorem strictAnti_apply_of_chain {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M}
     (hxne : ∀ j : Fin k, x j.castSucc ≠ x j.succ)
     (hz : ∀ j : Fin k, z j ∈ hX.flow.unstableSet (x j.castSucc) ∩ hX.flow.stableSet (x j.succ)) :
@@ -176,19 +190,19 @@ theorem strictAnti_apply_of_chain {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k �
     (hX.mem_Ioo_of_mem_unstableSet_inter_stableSet (hxne j) (hz j)).1.trans
       (hX.mem_Ioo_of_mem_unstableSet_inter_stableSet (hxne j) (hz j)).2
 
-/-- **The function decreases strictly along a broken trajectory between distinct points.** If there
-is a broken trajectory from `p` to `r ≠ p`, recorded on any levels, then `f r < f p`. -/
+/-- *The function decreases strictly along a broken trajectory between distinct points.* If there is
+a broken trajectory from {lean}`p` to $`r \ne p`, recorded on any levels, then {lean}`f r < f p`. -/
 theorem value_lt_of_mem_morseBrokenTrajectoryRecords {p r : M} {c : ι → ℝ} {w : ι → M}
     (hpr : p ≠ r) (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c) : f r < f p := by
   obtain ⟨k, x, z, rfl, rfl, -, hne, hz, -⟩ := hX.mem_morseBrokenTrajectoryRecords.1 hw
   exact hX.strictAnti_apply_of_chain hne hz
     ((Fin.zero_le _).lt_of_ne fun h ↦ hpr (congrArg x h))
 
-/-- **A broken trajectory meets no unbroken trajectory to another critical point not above its
-end.** If `f r ≤ f q` and `q ≠ r`, no point of a record of a broken trajectory from `p` to `q` is a
-point of a record of an unbroken trajectory from `p'` to `r`, on any levels: the first lies in the
-stable set of a critical point `x` of the broken trajectory with `f q ≤ f x`, which is `q` itself
-if `f x = f q`, the second in that of `r`. -/
+/-- *A broken trajectory meets no unbroken trajectory to another critical point not above its end.*
+If {lean}`f r ≤ f q` and $`q \ne r`, no point of a record of a broken trajectory from {lean}`p` to
+{lean}`q` is a point of a record of an unbroken trajectory from {lean}`p'` to {lean}`r`, on any
+levels: the first lies in the stable set of a critical point $`x` of the broken trajectory with
+$`f q \le f x`, which is {lean}`q` itself if $`f(x) = f(q)`, the second in that of {lean}`r`. -/
 theorem apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords_of_le
     {κ : Type*} {p q p' r : M} {c : ι → ℝ} {c' : κ → ℝ} {w : ι → M} {w' : κ → M}
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p q c) (hw' : w' ∈ hX.morseTrajectoryRecords p' r c')
@@ -209,9 +223,9 @@ theorem apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecor
     h ▸ hX.apply_mem_stableSet_of_mem_morseTrajectoryRecords hw' i'
   exact disjoint_left.1 (Flow.disjoint_stableSet hne) h₁ h₂
 
-/-- **A broken trajectory meets no unbroken trajectory to a lower critical point.** If
-`f r < f q`, no point of a record of a broken trajectory from `p` to `q` is a point of a record of
-an unbroken trajectory from `p'` to `r`, on any levels. -/
+/-- *A broken trajectory meets no unbroken trajectory to a lower critical point.* If
+{lean}`f r < f q`, no point of a record of a broken trajectory from {lean}`p` to {lean}`q` is a
+point of a record of an unbroken trajectory from {lean}`p'` to {lean}`r`, on any levels. -/
 theorem apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords
     {κ : Type*} {p q p' r : M} {c : ι → ℝ} {c' : κ → ℝ} {w : ι → M} {w' : κ → M}
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p q c) (hw' : w' ∈ hX.morseTrajectoryRecords p' r c')
@@ -219,8 +233,8 @@ theorem apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecor
   hX.apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords_of_le hw hw' hrq.le
     (fun h ↦ hrq.ne' (congrArg f h)) i i'
 
-/-- The point of a record of a broken trajectory through `x`, made of the points `z j`, on a level
-strictly between `f (x (j + 1))` and `f (x j)` lies on the orbit of `z j`. -/
+/-- The point of a record of a broken trajectory through {lean}`x`, made of the points {lean}`z j`,
+on a level strictly between $`f(x(j + 1))` and $`f(x(j))` lies on the orbit of {lean}`z j`. -/
 theorem exists_flow_eq_of_mem_Ioo {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M}
     {c : ι → ℝ} {w : ι → M}
     (hz : ∀ j : Fin k, z j ∈ hX.flow.unstableSet (x j.castSucc) ∩ hX.flow.stableSet (x j.succ))
@@ -235,9 +249,9 @@ theorem exists_flow_eq_of_mem_Ioo {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k �
   obtain rfl : j = j' := (hX.antitone_apply_of_chain hz).eq_of_mem_Ioo_of_mem_Icc_fin hij hj'
   exact ⟨t, ht⟩
 
-/-- **The first component of a broken trajectory.** A record of a broken trajectory through the
-chain `p = x 0, q = x 1, …`, on levels strictly between `f q` and `f p`, is the record of the
-trajectory from `p` to `q` formed by its first component. -/
+/-- *The first component of a broken trajectory.* A record of a broken trajectory through the chain
+$`p = x 0, q = x 1, \ldots`, on levels strictly between {lean}`f q` and {lean}`f p`, is the record
+of the trajectory from {lean}`p` to {lean}`q` formed by its first component. -/
 theorem mem_morseTrajectoryRecords_of_chain {k : ℕ} {x : Fin (k + 1 + 1) → M}
     {z : Fin (k + 1) → M} {p q : M} {c : ι → ℝ} {w : ι → M} (hx0 : x 0 = p) (hx1 : x 1 = q)
     (hz : ∀ j : Fin (k + 1),
@@ -249,10 +263,10 @@ theorem mem_morseTrajectoryRecords_of_chain {k : ℕ} {x : Fin (k + 1 + 1) → M
   exact hX.mem_morseTrajectoryRecords.2 ⟨z 0, by simpa using hz 0, fun i ↦ ⟨(hw i).1,
     hX.exists_flow_eq_of_mem_Ioo hz hw (j := 0) (by simpa using hc i)⟩⟩
 
-/-- **The other components of a broken trajectory.** A record of a broken trajectory through the
-chain `x 0, q = x 1, …, x (k + 1) = r`, on levels below `f q`, is the record of the broken
-trajectory from `q` to `r` formed by its other components: no point on such a level lies on the
-first component, whose values are at least `f q`. -/
+/-- *The other components of a broken trajectory.* A record of a broken trajectory through the chain
+$`x 0, q = x 1, \ldots, x (k + 1) = r`, on levels below {lean}`f q`, is the record of the broken
+trajectory from {lean}`q` to {lean}`r` formed by its other components: no point on such a level lies
+on the first component, whose values are at least {lean}`f q`. -/
 theorem mem_morseBrokenTrajectoryRecords_of_chain {k : ℕ} {x : Fin (k + 1 + 1) → M}
     {z : Fin (k + 1) → M} {q r : M} {c : ι → ℝ} {w : ι → M} (hx1 : x 1 = q)
     (hxk : x (Fin.last (k + 1)) = r) (hxc : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0)
@@ -275,9 +289,9 @@ theorem mem_morseBrokenTrajectoryRecords_of_chain {k : ℕ} {x : Fin (k + 1 + 1)
     exact absurd (hc i) (not_lt.2 (by simpa using h.1))
   | succ j => exact ⟨hwc, j, t, ht⟩
 
-/-- **The points of a record on the levels of a step lie on a trajectory of that step.** The point
-of a record in the stratum of `x` on a level strictly between `f (x (j + 1))` and `f (x j)` lies on
-a trajectory from `x j` to `x (j + 1)`. -/
+/-- *The points of a record on the levels of a step lie on a trajectory of that step.* The point of
+a record in the stratum of {lean}`x` on a level strictly between $`f(x(j + 1))` and $`f(x(j))` lies
+on a trajectory from $`x(j)` to $`x(j + 1)`. -/
 theorem mem_unstableSet_inter_stableSet_of_mem_morseBrokenTrajectoryStratum {k : ℕ}
     {x : Fin (k + 1) → M} {c : ι → ℝ} {w : ι → M} (hw : w ∈ hX.morseBrokenTrajectoryStratum x c)
     {i : ι} {j : Fin k} (hij : c i ∈ Ioo (f (x j.succ)) (f (x j.castSucc))) :
@@ -286,11 +300,11 @@ theorem mem_unstableSet_inter_stableSet_of_mem_morseBrokenTrajectoryStratum {k :
   obtain ⟨t, ht⟩ := hX.exists_flow_eq_of_mem_Ioo hz hw hij
   exact ht ▸ hX.flow.isInvariant_unstableSet_inter_stableSet _ _ t (hz j)
 
-/-- **A stratum is the product of the trajectory spaces of its steps.** Let `x 0, …, x k` be a
-chain and `c i` levels strictly between `f (x k)` and `f (x 0)` that are not values of the chain.
-Restricting a record to the levels of each step `j`, those strictly between `f (x (j + 1))` and
-`f (x j)`, identifies the stratum of `x` with the product over `j` of the records of trajectories
-from `x j` to `x (j + 1)` on the levels of step `j`. -/
+/-- *A stratum is the product of the trajectory spaces of its steps.* Let $`x 0, \ldots, x k` be a
+chain and $`c(i)` levels strictly between $`f(x(k))` and {lean}`f (x 0)` that are not values of the
+chain. Restricting a record to the levels of each step $`j`, those strictly between $`f(x(j + 1))`
+and $`f(x(j))`, identifies the stratum of {lean}`x` with the product over $`j` of the records of
+trajectories from $`x(j)` to $`x(j + 1)` on the levels of step $`j`. -/
 theorem exists_homeomorph_morseBrokenTrajectoryStratum {k : ℕ} {x : Fin (k + 1) → M}
     {c : ι → ℝ} (hc : ∀ i, c i ∈ Ioo (f (x (Fin.last k))) (f (x 0)))
     (hcx : ∀ i j, c i ≠ f (x j)) :
@@ -338,11 +352,11 @@ theorem exists_homeomorph_morseBrokenTrajectoryStratum {k : ℕ} {x : Fin (k + 1
     (hX.antitone_apply_of_chain hy).eq_of_mem_Ioo_of_mem_Icc_fin (hJ i) (Ioo_subset_Icc_self hi)
   rfl
 
-/-- **A stratum is the product of the spaces of unparametrized trajectories of its steps.** Let
-`x 0, …, x k` be a chain and `c i` levels strictly between `f (x k)` and `f (x 0)` that are not
-values of the chain, with at least one level strictly between `f (x (j + 1))` and `f (x j)` for
-every step `j`. Then the stratum of `x` is homeomorphic to the product over `j` of the quotients of
-`W^u(x j) ∩ W^s(x (j + 1))` by the orbits of the flow. -/
+/-- *A stratum is the product of the spaces of unparametrized trajectories of its steps.* Let
+$`x 0, \ldots, x k` be a chain and $`c(i)` levels strictly between $`f(x(k))` and {lean}`f (x 0)`
+that are not values of the chain, with at least one level strictly between $`f(x(j + 1))` and
+$`f(x(j))` for every step $`j`. Then the stratum of {lean}`x` is homeomorphic to the product over
+$`j` of the quotients of $`W^u(x j) \cap W^s(x (j + 1))` by the orbits of the flow. -/
 theorem exists_homeomorph_morseBrokenTrajectoryStratum_orbitQuotient {k : ℕ}
     {x : Fin (k + 1) → M} {c : ι → ℝ} (hc : ∀ i, c i ∈ Ioo (f (x (Fin.last k))) (f (x 0)))
     (hcx : ∀ i j, c i ≠ f (x j))
@@ -359,10 +373,10 @@ theorem exists_homeomorph_morseBrokenTrajectoryStratum_orbitQuotient {k : ℕ}
     exact (hi.1.trans hi.2).ne (by rw [h])
   exact (hX.exists_homeomorph_morseTrajectoryRecords_orbitQuotient hne fun i ↦ i.property).some
 
-/-- **A record determines its chain.** Let `x 0, …, x k` be a chain with a level strictly between
-`f (x (j + 1))` and `f (x j)` for every step `j`, and `x' 0, …, x' k'` a chain with the same ends
-and consecutive points distinct. If a record lies in the strata of both chains, the chains are
-equal. -/
+/-- *A record determines its chain.* Let $`x 0, \ldots, x k` be a chain with a level strictly
+between $`f(x(j + 1))` and $`f(x(j))` for every step $`j`, and $`x' 0, \ldots, x' k'` a chain with
+the same ends and consecutive points distinct. If a record lies in the strata of both chains, the
+chains are equal. -/
 theorem sigma_mk_eq_of_mem_morseBrokenTrajectoryStratum {k k' : ℕ} {x : Fin (k + 1) → M}
     {x' : Fin (k' + 1) → M} {c : ι → ℝ} {w : ι → M} (hx0 : x 0 = x' 0)
     (hxk : x (Fin.last k) = x' (Fin.last k'))
@@ -407,8 +421,8 @@ theorem sigma_mk_eq_of_mem_morseBrokenTrajectoryStratum {k k' : ℕ} {x : Fin (k
   funext j
   exact (hagree j (by omega)).2
 
-/-- **Strata of different chains are disjoint.** Let `x 0, …, x k` be a chain with a level
-strictly between `f (x (j + 1))` and `f (x j)` for every step `j`, and `x' 0, …, x' k'` a
+/-- *Strata of different chains are disjoint.* Let $`x 0, \ldots, x k` be a chain with a level
+strictly between $`f(x(j + 1))` and $`f(x(j))` for every step $`j`, and $`x' 0, \ldots, x' k'` a
 different chain with the same ends and consecutive points distinct. Their strata are disjoint. -/
 theorem disjoint_morseBrokenTrajectoryStratum {k k' : ℕ} {x : Fin (k + 1) → M}
     {x' : Fin (k' + 1) → M} {c : ι → ℝ} (hx0 : x 0 = x' 0)
@@ -422,9 +436,10 @@ theorem disjoint_morseBrokenTrajectoryStratum {k k' : ℕ} {x : Fin (k + 1) → 
 
 /-! ### Records determined by one point on each step -/
 
-/-- **The points of a broken record on the levels of the step through one of them.** If the point
-of a record of a broken trajectory on the level `c i₀` lies on a trajectory from `a` to `b`, then
-its point on every level strictly between `f b` and `f a` lies on the orbit of that point. -/
+/-- *The points of a broken record on the levels of the step through one of them.* If the point of a
+record of a broken trajectory on the level {lean}`c i₀` lies on a trajectory from {lean}`a` to
+{lean}`b`, then its point on every level strictly between {lean}`f b` and {lean}`f a` lies on the
+orbit of that point. -/
 theorem exists_flow_eq_of_apply_mem_unstableSet_inter_stableSet {p r a b : M} {c : ι → ℝ}
     {w : ι → M} (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c) {i₀ : ι}
     (hi₀ : w i₀ ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b) {i : ι}
@@ -442,10 +457,11 @@ theorem exists_flow_eq_of_apply_mem_unstableSet_inter_stableSet {p r a b : M} {c
   obtain ⟨t, ht⟩ := hX.exists_flow_eq_of_mem_Ioo hz hrec (j := j) (by rwa [ha, hb])
   exact ⟨t - t₀, by rw [← ht₀, ← Flow.map_add, sub_add_cancel, ht]⟩
 
-/-- **Two broken records agree along the step through a common point.** If two records of broken
-trajectories, on the same levels, have the same point on the level `c i₀`, and this point lies on a
-trajectory from `a` to `b`, then they have the same point on every level strictly between `f b` and
-`f a`: both points lie on the orbit of the common one, which crosses each such level once. -/
+/-- *Two broken records agree along the step through a common point.* If two records of broken
+trajectories, on the same levels, have the same point on the level {lean}`c i₀`, and this point lies
+on a trajectory from {lean}`a` to {lean}`b`, then they have the same point on every level strictly
+between {lean}`f b` and {lean}`f a`: both points lie on the orbit of the common one, which crosses
+each such level once. -/
 theorem apply_eq_apply_of_apply_eq_of_mem {p r p' r' a b : M} {c : ι → ℝ} {w w' : ι → M}
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (hw' : w' ∈ hX.morseBrokenTrajectoryRecords p' r' c) {i₀ : ι} (h₀ : w i₀ = w' i₀)
@@ -459,9 +475,9 @@ theorem apply_eq_apply_of_apply_eq_of_mem {p r p' r' a b : M} {c : ι → ℝ} {
       (by rw [h₀, ht', hX.value_apply_eq_of_mem_morseBrokenTrajectoryRecords hw'])
   rw [← ht, ← ht', h₀]
 
-/-- **A broken record through a trajectory from `p` to `r` is unbroken.** A record of a broken
-trajectory from `p` to `r` whose point on one level lies on a trajectory from `p` to `r` is the
-record of that trajectory. -/
+/-- *A broken record through a trajectory from {lean}`p` to {lean}`r` is unbroken.* A record of a
+broken trajectory from {lean}`p` to {lean}`r` whose point on one level lies on a trajectory from
+{lean}`p` to {lean}`r` is the record of that trajectory. -/
 theorem mem_morseTrajectoryRecords_of_apply_mem {p r : M} {c : ι → ℝ} {w : ι → M}
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c) {i₀ : ι}
     (hi₀ : w i₀ ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r) :
@@ -471,11 +487,11 @@ theorem mem_morseTrajectoryRecords_of_apply_mem {p r : M} {c : ι → ℝ} {w : 
       hX.exists_flow_eq_of_apply_mem_unstableSet_inter_stableSet hw hi₀
         (hX.level_mem_Ioo_of_mem_morseBrokenTrajectoryRecords hw i)⟩⟩
 
-/-- **A once-broken record is determined by its points on two levels.** Let the levels avoid
-`f q`. A record `w` of a broken trajectory from `p` to `r`, whose point on the level `c i₁` lies on
-a trajectory from `p` to `q` and whose point on the level `c i₂` lies on a trajectory from `q` to
-`r`, is the only record of a broken trajectory, between any two points, with these points on
-these two levels. -/
+/-- *A once-broken record is determined by its points on two levels.* Let the levels avoid
+{lean}`f q`. A record {lean}`w` of a broken trajectory from {lean}`p` to {lean}`r`, whose point on
+the level {lean}`c i₁` lies on a trajectory from {lean}`p` to {lean}`q` and whose point on the level
+{lean}`c i₂` lies on a trajectory from {lean}`q` to {lean}`r`, is the only record of a broken
+trajectory, between any two points, with these points on these two levels. -/
 theorem eq_of_apply_eq_of_apply_eq {p q r p' r' : M} {c : ι → ℝ} (hcq : ∀ i, c i ≠ f q)
     {w w' : ι → M} (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (hw' : w' ∈ hX.morseBrokenTrajectoryRecords p' r' c) {i₁ i₂ : ι} (h₁ : w i₁ = w' i₁)

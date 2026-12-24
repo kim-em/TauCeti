@@ -12,6 +12,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.InnerProductSpa
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 
+set_option doc.verso true
+
 /-!
 # Flat quotients by Euclidean lattices
 

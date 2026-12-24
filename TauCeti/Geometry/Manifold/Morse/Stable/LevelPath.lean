@@ -16,105 +16,120 @@ import TauCeti.Dynamics.Flow.LevelCrossing
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Geometry.Manifold.Morse.Stable.Stratum
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Broken trajectories parametrized by the values of `f`
+# Broken trajectories parametrized by the values of $`f`
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f`, and `p`, `r` critical points. A broken trajectory from `p` to `r` is a chain of
-critical points `p = x 0, …, x k = r` with a trajectory from each `x j` to `x (j + 1)`. The values
-of `f` decrease strictly along it, so it meets every level `a` between `f r` and `f p` in exactly
-one point: the critical point `x j` if `a = f (x j)`, and otherwise a point of the unique
-trajectory of the chain crossing the level `a`. Parametrizing a broken trajectory by the values of
-`f` makes it a path from `p` to `r`, and concatenating broken trajectories concatenates these
-paths.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f`, and $`p`, $`r` critical points. A broken trajectory from $`p` to $`r` is a chain of
+critical points $`p = x 0, \ldots, x k = r` with a trajectory from each $`x(j)` to $`x(j + 1)`. The
+values of $`f` decrease strictly along it, so it meets every level $`a` between $`f(r)` and $`f(p)`
+in exactly one point: the critical point $`x(j)` if $`a = f(x(j))`, and otherwise a point of the
+unique trajectory of the chain crossing the level $`a`. Parametrizing a broken trajectory by the
+values of $`f` makes it a path from $`p` to $`r`, and concatenating broken trajectories concatenates
+these paths.
 
-Broken trajectories are recorded by their points `w i` on levels `c i`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`); under the Morse–Smale condition
-the records of broken trajectories form the compactified space of trajectories from `p` to `r`, the
-closure of the records of unbroken ones
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`). When the levels
-are dense in the interval between `f r` and `f p`, the record of a broken trajectory determines its
-point on every level `a` (`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`), and the main result of
-this file is that this point depends **continuously on the record and the level together**
-(`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLevelPoint`). So the records carry a continuous
-evaluation into the Moore paths from `p` to `r` (`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`):
-the point at time `t` of the path of a broken trajectory is its point on the level `f p - t`, and
-the path has length `f p - f r`.
+Broken trajectories are recorded by their points $`w(i)` on levels $`c(i)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`); under the Morse–Smale
+condition the records of broken trajectories form the compactified space of trajectories from $`p`
+to $`r`, the closure of the records of unbroken ones
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.Compactification")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`).
+When the levels are dense in the interval between $`f(r)` and $`f(p)`, the record of a broken
+trajectory determines its point on every level $`a`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`), and the main result of this file is
+that this point depends *continuously on the record and the level together*
+({forward}`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLevelPoint`). So the records carry a
+continuous evaluation into the Moore paths from $`p` to $`r`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`): the point at time $`t` of the path of a
+broken trajectory is its point on the level $`f(p) - t`, and the path has length $`f(p) - f(r)`.
 
-Records on the levels of a family `c` that avoid the level of a critical point `q` are
-concatenated at `q` (`TauCeti.concatLevelRecords`,
-`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`). When the levels are dense, the Moore path of
-a concatenation is the concatenation of the Moore paths
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_morseRecordsConcat`): above the level of `q` the
-points of the concatenation are those of the first broken trajectory, and below it those of the
-second. These are the evaluation into Moore paths and the composition maps of the compactified
+Records on the levels of a family $`c` that avoid the level of a critical point $`q` are
+concatenated at $`q` ({name}`TauCeti.concatLevelRecords`,
+{name}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`). When the levels are dense, the Moore
+path of a concatenation is the concatenation of the Moore paths
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_morseRecordsConcat`): above the level of
+$`q` the points of the concatenation are those of the first broken trajectory, and below it those of
+the second. These are the evaluation into Moore paths and the composition maps of the compactified
 trajectory spaces through which twisting chain systems give the twisting cocycle
-`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle` and, restricted to the
-trajectory spaces with boundary, the Barraud–Cornea cocycle
-`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.DG.BarraudCornea")}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle`
+and, restricted to the trajectory spaces with boundary, the Barraud–Cornea cocycle
+{name (scope := "TauCeti.Geometry.Manifold.Morse.DG.BarraudCornea")}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`.
 
 The continuity is a consequence of two local estimates for the flow
-(`TauCeti.Geometry.Manifold.Morse.PseudoGradient.Trapping`). Let records `w n` of broken
-trajectories converge to `w`, and levels `a n` to `a`.
+({module}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.Trapping`). Let records $`w(n)` of broken
+trajectories converge to $`w`, and levels $`a(n)` to $`a`.
 
-* If the point of `w` on the level `a` is a regular point `m`, take a level `c i` slightly above
-  `a` at which `w` is close to `m`. For large `n`, the point of `w n` on `c i` is close to `m`, and
-  the point of `w n` on `a n` is reached from it by losing a little height. An orbit starting close
-  to the regular point `m` and losing little height stays close to `m`; in particular it cannot
-  converge to a critical point, so the broken trajectory `w n` does not break between the two
-  levels.
-* If the point of `w` on the level `a` is a critical point `q`, the same argument applies from a
-  level slightly above `a` to the points of `w n` above the level of `q`, using that an orbit
-  starting close to `q` stays close to `q` as long as it is above the level of `q`. Should `w n`
-  break between the two levels, at a critical point close to `q`, that critical point is `q`
-  itself. The points below the level of `q` are treated backwards in time from a level slightly
-  below `a`.
+* If the point of $`w` on the level $`a` is a regular point $`m`, take a level $`c(i)` slightly
+  above $`a` at which $`w` is close to $`m`. For large $`n`, the point of $`w(n)` on $`c(i)` is
+  close to $`m`, and the point of $`w(n)` on $`a(n)` is reached from it by losing a little height.
+  An orbit starting close to the regular point $`m` and losing little height stays close to $`m`; in
+  particular it cannot converge to a critical point, so the broken trajectory $`w(n)` does not break
+  between the two levels.
+* If the point of $`w` on the level $`a` is a critical point $`q`, the same argument applies from a
+  level slightly above $`a` to the points of $`w(n)` above the level of $`q`, using that an orbit
+  starting close to $`q` stays close to $`q` as long as it is above the level of $`q`. Should
+  $`w(n)` break between the two levels, at a critical point close to $`q`, that critical point is
+  $`q` itself. The points below the level of $`q` are treated backwards in time from a level
+  slightly below $`a`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`: the point on a level of the broken trajectory
-  recorded by `w`.
-* `TauCeti.IsAdaptedPseudoGradient.morseLevelPath`: the Moore path from `p` to `r` of a record of a
-  broken trajectory, its points on the successive levels.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`: the point on a level of the broken
+  trajectory recorded by $`w`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`: the Moore path from $`p` to $`r` of a
+  record of a broken trajectory, its points on the successive levels.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseLevelPoint_eq`: the point on the level `a` is the point of any broken trajectory recorded
-  by `w` on that level.
-* `morseLevelPoint_eq_of_orbit`: its case for the record of a single trajectory.
-* `exists_morseLevelPoint_eq`: the point on a level is a critical point of the chain or a point of
-  one of its orbits.
-* `morseLevelPoint_apply_flow`, `morseLevelPoint_eq_of_morseLevelPoint_eq`: a broken trajectory
-  contains the whole orbit of each of its regular points, so two records with the same regular
-  point on one level agree on the levels of its orbit.
-* `morseLevelPoint_mem_of_mem_morseTrajectoryRecords`: on an unbroken record, the points strictly
-  between the ends lie on a trajectory from `p` to `r`.
-* `apply_morseLevelPoint`, `morseLevelPoint_apply_level`: it lies on the level `a`, and on the
-  recorded levels it is the recorded point.
-* `continuousOn_morseLevelPoint`: it depends continuously on the record and the level.
-* `continuous_morseLevelPoint`: for a fixed record, it depends continuously on the level.
-* `morseLevelPoint_eqOn_Icc`: records whose points agree on levels dense in an interval agree on
-  its closure.
-* `morseLevelPath_apply`, `length_morseLevelPath`, `source_morseLevelPath`,
-  `target_morseLevelPath`: the Moore path of a record.
-* `morseLevelPath_injective`: a record is determined by its Moore path.
-* `morseLevelPath_eq_ofLevel`: the Moore path of an unbroken trajectory is its orbit parametrized by
-  the values of `f`, `TauCeti.MoorePath.ofLevel`.
-* `morseLevelPoint_concatLevelRecords_of_le`, `morseLevelPoint_concatLevelRecords_of_ge`: the
-  points of a concatenation at `q` are those of the first broken trajectory above the level of `q`,
-  and of the second below.
-* `morseLevelPath_morseRecordsConcat`: the Moore path of a concatenation is the concatenation of
-  the Moore paths.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eq)}`morseLevelPoint_eq`: the
+  point on the level $`a` is the point of any broken trajectory recorded by $`w` on that level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eq_of_orbit)}`morseLevelPoint_eq_of_orbit`:
+  its case for the record of a single trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseLevelPoint_eq)}`exists_morseLevelPoint_eq`:
+  the point on a level is a critical point of the chain or a point of one of its orbits.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_apply_flow)}`morseLevelPoint_apply_flow`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eq_of_morseLevelPoint_eq)}`morseLevelPoint_eq_of_morseLevelPoint_eq`:
+  a broken trajectory contains the whole orbit of each of its regular points, so two records with
+  the same regular point on one level agree on the levels of its orbit.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_mem_of_mem_morseTrajectoryRecords)}`morseLevelPoint_mem_of_mem_morseTrajectoryRecords`:
+  on an unbroken record, the points strictly between the ends lie on a trajectory from $`p` to $`r`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.apply_morseLevelPoint)}`apply_morseLevelPoint`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_apply_level)}`morseLevelPoint_apply_level`:
+  it lies on the level $`a`, and on the recorded levels it is the recorded point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLevelPoint)}`continuousOn_morseLevelPoint`:
+  it depends continuously on the record and the level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.continuous_morseLevelPoint)}`continuous_morseLevelPoint`:
+  for a fixed record, it depends continuously on the level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eqOn_Icc)}`morseLevelPoint_eqOn_Icc`:
+  records whose points agree on levels dense in an interval agree on its closure.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPath_apply)}`morseLevelPath_apply`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.length_morseLevelPath)}`length_morseLevelPath`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.source_morseLevelPath)}`source_morseLevelPath`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.target_morseLevelPath)}`target_morseLevelPath`:
+  the Moore path of a record.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPath_injective)}`morseLevelPath_injective`:
+  a record is determined by its Moore path.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPath_eq_ofLevel)}`morseLevelPath_eq_ofLevel`:
+  the Moore path of an unbroken trajectory is its orbit parametrized by the values of $`f`,
+  {name}`TauCeti.MoorePath.ofLevel`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_concatLevelRecords_of_le)}`morseLevelPoint_concatLevelRecords_of_le`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_concatLevelRecords_of_ge)}`morseLevelPoint_concatLevelRecords_of_ge`:
+  the points of a concatenation at $`q` are those of the first broken trajectory above the level of
+  $`q`, and of the second below.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPath_morseRecordsConcat)}`morseLevelPath_morseRecordsConcat`:
+  the Moore path of a concatenation is the concatenation of the Moore paths.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of broken trajectories).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
-  Math. 166 (2007), 657–722, §2, where broken trajectories parametrized by the values of `f` are
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
+  Math. 166 (2007), 657–722, §2, where broken trajectories parametrized by the values of $`f` are
   evaluated into Moore paths.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3.
@@ -142,8 +157,8 @@ section Chain
 
 variable {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M}
 
-/-- `m` lies on the broken trajectory through the chain `x` made of the orbits of the points
-`z j`. -/
+/-- {lean}`m` lies on the broken trajectory through the chain {lean}`x` made of the orbits of the
+points $`z(j)`. -/
 private def OnChain (x : Fin (k + 1) → M) (z : Fin k → M) (m : M) : Prop :=
   (∃ l, x l = m) ∨ ∃ j t, hX.flow t (z j) = m
 
@@ -152,7 +167,7 @@ variable (hxne : ∀ j : Fin k, x j.castSucc ≠ x j.succ)
   (hz : ∀ j : Fin k, z j ∈ hX.flow.unstableSet (x j.castSucc) ∩ hX.flow.stableSet (x j.succ))
 include hxne hz
 
-/-- The orbit of `z j` lies strictly between the levels of `x (j + 1)` and `x j`. -/
+/-- The orbit of {lean}`z j` lies strictly between the levels of $`x(j + 1)` and $`x(j)`. -/
 private theorem apply_flow_mem_Ioo (j : Fin k) (t : ℝ) :
     f (hX.flow t (z j)) ∈ Ioo (f (x j.succ)) (f (x j.castSucc)) :=
   hX.mem_Ioo_of_mem_unstableSet_inter_stableSet (hxne j)
@@ -177,7 +192,7 @@ private theorem apply_mem_Icc_of_onChain {m : M} (hm : hX.OnChain x z m) :
   · have h := apply_flow_mem_Ioo hxne hz j t
     exact ⟨(hanti (Fin.le_last _)).trans h.1.le, h.2.le.trans (hanti (Fin.zero_le _))⟩
 
-/-- **A broken trajectory meets each level at most once.** -/
+/-- *A broken trajectory meets each level at most once.* -/
 private theorem eq_of_onChain {m m' : M} (hm : hX.OnChain x z m) (hm' : hX.OnChain x z m')
     (h : f m = f m') : m = m' := by
   rcases hm with ⟨l, rfl⟩ | ⟨j, t, rfl⟩ <;> rcases hm' with ⟨l', rfl⟩ | ⟨j', t', rfl⟩
@@ -189,7 +204,7 @@ private theorem eq_of_onChain {m m' : M} (hm : hX.OnChain x z m) (hm' : hX.OnCha
     rw [(hX.strictAnti_flow_of_mem_unstableSet_inter_stableSet (hxne j) (hz j)).injective h]
 
 omit hxne in
-/-- **A broken trajectory meets each level between its ends.** -/
+/-- *A broken trajectory meets each level between its ends.* -/
 private theorem exists_onChain {a : ℝ} (ha : a ∈ Icc (f (x (Fin.last k))) (f (x 0))) :
     ∃ m, hX.OnChain x z m ∧ f m = a := by
   by_cases hcrit : ∃ l, f (x l) = a
@@ -204,9 +219,9 @@ private theorem exists_onChain {a : ℝ} (ha : a ∈ Icc (f (x (Fin.last k))) (f
     hfc.continuousAt (hz j) ⟨hj₁, hj₂⟩
   exact ⟨_, Or.inr ⟨j, t, rfl⟩, ht⟩
 
-/-- **Going down a broken trajectory.** A point `m` of a broken trajectory below a point `u` of the
-orbit of `z j` is either on the forward orbit of `u`, or at most at the level of the end
-`x (j + 1)` of that orbit. -/
+/-- *Going down a broken trajectory.* A point {lean}`m` of a broken trajectory below a point $`u` of
+the orbit of {lean}`z j` is either on the forward orbit of $`u`, or at most at the level of the end
+$`x(j + 1)` of that orbit. -/
 private theorem onChain_forward {j : Fin k} {s : ℝ} {m : M} (hm : hX.OnChain x z m)
     (hlt : f m < f (hX.flow s (z j))) :
     (∃ t, 0 ≤ t ∧ hX.flow t (hX.flow s (z j)) = m) ∨ f m ≤ f (x j.succ) := by
@@ -225,9 +240,9 @@ private theorem onChain_forward {j : Fin k} {s : ℝ} {m : M} (hm : hX.OnChain x
       linarith
     · exact Or.inr (hm.2.le.trans (hanti (Fin.succ_le_castSucc_iff.2 h)))
 
-/-- **Going up a broken trajectory.** A point `m` of a broken trajectory above a point `u` of the
-orbit of `z j` is either on the backward orbit of `u`, or at least at the level of the start `x j`
-of that orbit. -/
+/-- *Going up a broken trajectory.* A point {lean}`m` of a broken trajectory above a point $`u` of
+the orbit of {lean}`z j` is either on the backward orbit of $`u`, or at least at the level of the
+start $`x(j)` of that orbit. -/
 private theorem onChain_backward {j : Fin k} {s : ℝ} {m : M} (hm : hX.OnChain x z m)
     (hgt : f (hX.flow s (z j)) < f m) :
     (∃ t, 0 ≤ t ∧ hX.flow (-t) (hX.flow s (z j)) = m) ∨ f (x j.castSucc) ≤ f m := by
@@ -258,8 +273,8 @@ variable {hX} {p r : M} {c : ι → ℝ} {w : ι → M} {k : ℕ} {x : Fin (k + 
   (hw : ∀ i, f (w i) = c i ∧ ∃ j t, hX.flow t (z j) = w i)
 include hxne hz hw
 
-/-- If the orbit of `z j` stays in `V` for times in `[t₁, t₂]`, then so do the recorded points on
-the levels it crosses during that time. -/
+/-- If the orbit of {lean}`z j` stays in {lean}`V` for times in $`[t_1, t_2]`, then so do the
+recorded points on the levels it crosses during that time. -/
 private theorem apply_mem_of_mem_Icc {j : Fin k} {t₁ t₂ : ℝ} (ht : t₁ ≤ t₂) {V : Set M}
     (hV : ∀ s ∈ Icc t₁ t₂, hX.flow s (z j) ∈ V) {i : ι}
     (hi : c i ∈ Icc (f (hX.flow t₂ (z j))) (f (hX.flow t₁ (z j)))) : w i ∈ V := by
@@ -279,7 +294,7 @@ private theorem apply_flow_mem_Ioo_ends (hx0 : x 0 = p) (hxk : x (Fin.last k) = 
   rw [← hx0, ← hxk]
   exact ⟨(hanti (Fin.le_last _)).trans_lt h.1, h.2.trans_le (hanti (Fin.zero_le _))⟩
 
-/-- **Records just above a point of a trajectory of the chain are close to it.** -/
+/-- *Records just above a point of a trajectory of the chain are close to it.* -/
 private theorem exists_lt_apply_mem_of_flow (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hx0 : x 0 = p) (hxk : x (Fin.last k) = r) {j : Fin k} {t₀ : ℝ} {V : Set M}
     (hV : V ∈ 𝓝 (hX.flow t₀ (z j))) {δ : ℝ} (hδ : 0 < δ) :
@@ -299,7 +314,7 @@ private theorem exists_lt_apply_mem_of_flow (hdense : Ioo (f r) (f p) ⊆ closur
   rw [Metric.mem_ball, Real.dist_eq, abs_lt]
   constructor <;> linarith [hs.1, hs.2]
 
-/-- **Records just above a critical point of the chain are close to it.** -/
+/-- *Records just above a critical point of the chain are close to it.* -/
 private theorem exists_lt_apply_mem_of_succ (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hx0 : x 0 = p) (hxk : x (Fin.last k) = r) {j : Fin k} {V : Set M} (hV : V ∈ 𝓝 (x j.succ))
     {δ : ℝ} (hδ : 0 < δ) : ∃ i, c i ∈ Ioo (f (x j.succ)) (f (x j.succ) + δ) ∧ w i ∈ V := by
@@ -320,7 +335,7 @@ private theorem exists_lt_apply_mem_of_succ (hdense : Ioo (f r) (f p) ⊆ closur
     apply_mem_of_mem_Icc hxne hz hw hT₀₁ (fun s hs ↦ hT₀ s hs.1)
       ⟨hT₁.le, (hi.2.trans_le (min_le_left _ _)).le⟩⟩
 
-/-- **Records just below a critical point of the chain are close to it.** -/
+/-- *Records just below a critical point of the chain are close to it.* -/
 private theorem exists_apply_lt_mem_of_castSucc (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hx0 : x 0 = p) (hxk : x (Fin.last k) = r) {j : Fin k} {V : Set M}
     (hV : V ∈ 𝓝 (x j.castSucc)) {δ : ℝ} (hδ : 0 < δ) :
@@ -350,7 +365,8 @@ section LevelPoint
 
 variable {p r : M} {c : ι → ℝ}
 
-/-- `m` is the point on the level `a` of a broken trajectory from `p` to `r` recorded by `w`. -/
+/-- {lean}`m` is the point on the level {lean}`a` of a broken trajectory from {lean}`p` to {lean}`r`
+recorded by {lean}`w`. -/
 private def IsLevelPoint (p r : M) (c : ι → ℝ) (w : ι → M) (a : ℝ) (m : M) : Prop :=
   ∃ (k : ℕ) (x : Fin (k + 1) → M) (z : Fin k → M), x 0 = p ∧ x (Fin.last k) = r ∧
     (∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0) ∧ (∀ j : Fin k, x j.castSucc ≠ x j.succ) ∧
@@ -376,10 +392,11 @@ private theorem IsLevelPoint.eq_of_eq_bot (h : hX.IsLevelPoint p r c w a m) (ha 
   rw [← hxk] at ha ⊢
   exact eq_of_onChain hxne hz hm (Or.inl ⟨_, rfl⟩) ha
 
-/-- **The forward step of the continuity argument.** Let `m` be the point of a broken trajectory
-on the level `a`, below a recorded level `c i`. If the forward orbit of the recorded point `w i`
-lies in a closed set `U` as long as it stays above the level `a`, then either `m` lies in `U`, or
-the broken trajectory breaks, between the two levels, at a critical point of `U` above `a`. -/
+/-- *The forward step of the continuity argument.* Let {lean}`m` be the point of a broken trajectory
+on the level {lean}`a`, below a recorded level {lean}`c i`. If the forward orbit of the recorded
+point {lean}`w i` lies in a closed set {lean}`U` as long as it stays above the level {lean}`a`, then
+either {lean}`m` lies in {lean}`U`, or the broken trajectory breaks, between the two levels, at a
+critical point of {lean}`U` above {lean}`a`. -/
 private theorem IsLevelPoint.mem_or_exists_of_lt (h : hX.IsLevelPoint p r c w a m) {i : ι}
     (hlt : a < c i) {U : Set M} (hU : IsClosed U)
     (hstep : ∀ t, 0 ≤ t → a ≤ f (hX.flow t (w i)) → hX.flow t (w i) ∈ U) :
@@ -400,10 +417,11 @@ private theorem IsLevelPoint.mem_or_exists_of_lt (h : hX.IsLevelPoint p r c w a 
   · exact Or.inl (eq_of_onChain hxne hz hm (Or.inl ⟨_, rfl⟩) heq ▸ hyU)
   · exact Or.inr ⟨_, hyU, hxc _, lt_of_le_of_ne hle heq⟩
 
-/-- **The backward step of the continuity argument.** Let `m` be the point of a broken trajectory
-on the level `a`, above a recorded level `c i`. If the backward orbit of the recorded point `w i`
-lies in a closed set `U` as long as it stays below the level `a`, then either `m` lies in `U`, or
-the broken trajectory breaks, between the two levels, at a critical point of `U` below `a`. -/
+/-- *The backward step of the continuity argument.* Let {lean}`m` be the point of a broken
+trajectory on the level {lean}`a`, above a recorded level {lean}`c i`. If the backward orbit of the
+recorded point {lean}`w i` lies in a closed set {lean}`U` as long as it stays below the level
+{lean}`a`, then either {lean}`m` lies in {lean}`U`, or the broken trajectory breaks, between the two
+levels, at a critical point of {lean}`U` below {lean}`a`. -/
 private theorem IsLevelPoint.mem_or_exists_of_gt (h : hX.IsLevelPoint p r c w a m) {i : ι}
     (hgt : c i < a) {U : Set M} (hU : IsClosed U)
     (hstep : ∀ t, 0 ≤ t → f (hX.flow (-t) (w i)) ≤ a → hX.flow (-t) (w i) ∈ U) :
@@ -435,10 +453,11 @@ variable {α : Type*} {l : Filter α} {w : α → ι → M} {w₀ : ι → M} (h
   (hw₀ : ∀ i, f (w₀ i) = c i ∧ ∃ j t, hX.flow t (z j) = w₀ i)
 include hw hx0 hxk hxne hz hw₀
 
-/-- **Continuity at a regular point, from above.** If records `w n` of broken trajectories
-converge to a record `w₀` of a broken trajectory, and levels `a n` to the level of a regular point
-`m₀` of that broken trajectory, then the points of `w n` on the levels `a n` converge to `m₀`. The
-records are compared on a recorded level slightly above, where `w₀` is close to `m₀`. -/
+/-- *Continuity at a regular point, from above.* If records $`w(n)` of broken trajectories converge
+to a record {lean}`w₀` of a broken trajectory, and levels $`a(n)` to the level of a regular point
+$`m_0` of that broken trajectory, then the points of $`w(n)` on the levels $`a(n)` converge to
+$`m_0`. The records are compared on a recorded level slightly above, where {lean}`w₀` is close to
+$`m_0`. -/
 private theorem tendsto_of_isLevelPoint_of_flow (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hm : ∀ᶠ n in l, hX.IsLevelPoint p r c (w n) (a n) (m n))
     (hf : IsMorse 𝓘(ℝ, E) f) {j : Fin k} {t₀ : ℝ}
@@ -469,11 +488,11 @@ variable {l₀ : Fin (k + 1)} {U : Set M} (hU : U ∈ 𝓝 (x l₀)) (hUc : IsCl
   (honly : ∀ y ∈ U, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → y = x l₀)
 include hU hUc honly
 
-/-- **Continuity at a critical point, from above.** If records `w n` of broken trajectories
-converge to a record `w₀` of a broken trajectory through a critical point `x l₀`, and levels `a n`
-to the level of `x l₀`, then the points of `w n` on the levels `a n` at least that of `x l₀` lie,
-eventually, in a closed neighbourhood `U` of `x l₀` containing no other critical point. The records
-are compared on a recorded level slightly above. -/
+/-- *Continuity at a critical point, from above.* If records $`w(n)` of broken trajectories converge
+to a record {lean}`w₀` of a broken trajectory through a critical point {lean}`x l₀`, and levels
+$`a(n)` to the level of {lean}`x l₀`, then the points of $`w(n)` on the levels $`a(n)` at least that
+of {lean}`x l₀` lie, eventually, in a closed neighbourhood {lean}`U` of {lean}`x l₀` containing no
+other critical point. The records are compared on a recorded level slightly above. -/
 private theorem eventually_mem_of_isLevelPoint_of_le
     (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hm : ∀ᶠ n in l, hX.IsLevelPoint p r c (w n) (a n) (m n))
@@ -494,11 +513,11 @@ private theorem eventually_mem_of_isLevelPoint_of_le
   · exact h
   · exact absurd (honly y hy hyc ▸ hlt) hle.not_gt
 
-/-- **Continuity at a critical point, from below.** If records `w n` of broken trajectories
-converge to a record `w₀` of a broken trajectory through a critical point `x l₀`, and levels `a n`
-to the level of `x l₀`, then the points of `w n` on the levels `a n` at most that of `x l₀` lie,
-eventually, in a closed neighbourhood `U` of `x l₀` containing no other critical point. The records
-are compared on a recorded level slightly below. -/
+/-- *Continuity at a critical point, from below.* If records $`w(n)` of broken trajectories converge
+to a record {lean}`w₀` of a broken trajectory through a critical point {lean}`x l₀`, and levels
+$`a(n)` to the level of {lean}`x l₀`, then the points of $`w(n)` on the levels $`a(n)` at most that
+of {lean}`x l₀` lie, eventually, in a closed neighbourhood {lean}`U` of {lean}`x l₀` containing no
+other critical point. The records are compared on a recorded level slightly below. -/
 private theorem eventually_mem_of_isLevelPoint_of_ge
     (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hm : ∀ᶠ n in l, hX.IsLevelPoint p r c (w n) (a n) (m n)) (hf : IsMorse 𝓘(ℝ, E) f)
@@ -521,10 +540,10 @@ private theorem eventually_mem_of_isLevelPoint_of_ge
 
 end Continuity
 
-/-- **The points on the levels of recorded broken trajectories depend continuously on the record
-and the level.** If records `w n` of broken trajectories converge to a record `w₀`, and levels
-`a n` to `a₀`, then the points of `w n` on the levels `a n` converge to the point of `w₀` on the
-level `a₀`. -/
+/-- *The points on the levels of recorded broken trajectories depend continuously on the record and
+the level.* If records $`w(n)` of broken trajectories converge to a record {lean}`w₀`, and levels
+$`a(n)` to {lean}`a₀`, then the points of $`w(n)` on the levels $`a(n)` converge to the point of
+{lean}`w₀` on the level {lean}`a₀`. -/
 private theorem tendsto_of_isLevelPoint (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) {α : Type*} {l : Filter α} {w : α → ι → M}
     {w₀ : ι → M} (hw : Tendsto w l (𝓝 w₀)) {a : α → ℝ} {a₀ : ℝ} (ha : Tendsto a l (𝓝 a₀))
@@ -556,11 +575,12 @@ private theorem IsLevelPoint.unique (hf : IsMorse 𝓘(ℝ, E) f)
 
 open Classical in
 variable (hX) in
-/-- **The point on the level `a` of the broken trajectory from `p` to `r` recorded by `w`.** It is
-`p` above the level of `p` and `r` below the level of `r`. For a record of a broken trajectory on
-levels dense between `f r` and `f p`, it is the point of that broken trajectory on the level `a`
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eq`); for other families `w` it is not
-meaningful. -/
+/-- *The point on the level {lean}`a` of the broken trajectory from {lean}`p` to {lean}`r` recorded
+by {lean}`w`.* It is {lean}`p` above the level of {lean}`p` and {lean}`r` below the level of
+{lean}`r`. For a record of a broken trajectory on levels dense between {lean}`f r` and {lean}`f p`,
+it is the point of that broken trajectory on the level {lean}`a`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eq`); for other families {lean}`w` it is
+not meaningful. -/
 noncomputable def morseLevelPoint (p r : M) (c : ι → ℝ) (w : ι → M) (a : ℝ) : M :=
   if f p ≤ a then p else if a ≤ f r then r else
     if h : ∃ m, hX.IsLevelPoint p r c w a m then h.choose else p
@@ -584,10 +604,10 @@ private theorem isLevelPoint_morseLevelPoint (hw : w ∈ hX.morseBrokenTrajector
       ⟨hxk ▸ (not_le.1 h₂).le, hx0 ▸ (not_le.1 h₁).le⟩
     exact h₃ ⟨m, k, x, z, hx0, hxk, hxc, hxne, hz, hrec, hm, hfm⟩
 
-/-- **The point on a level of a recorded broken trajectory.** Let `w` record a broken trajectory
-from `p` to `r`, through the chain `x` of critical points and the orbits of the points `z j`, on
-levels dense between `f r` and `f p`. Then its point on the level of a point `m` of that broken
-trajectory is `m`. -/
+/-- *The point on a level of a recorded broken trajectory.* Let {lean}`w` record a broken trajectory
+from {lean}`p` to {lean}`r`, through the chain {lean}`x` of critical points and the orbits of the
+points $`z(j)`, on levels dense between {lean}`f r` and {lean}`f p`. Then its point on the level of
+a point {lean}`m` of that broken trajectory is {lean}`m`. -/
 theorem morseLevelPoint_eq (hf : IsMorse 𝓘(ℝ, E) f) (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M} (hx0 : x 0 = p) (hxk : x (Fin.last k) = r)
     (hxc : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0) (hxne : ∀ j : Fin k, x j.castSucc ≠ x j.succ)
@@ -600,9 +620,9 @@ theorem morseLevelPoint_eq (hf : IsMorse 𝓘(ℝ, E) f) (hdense : Ioo (f r) (f 
   rw [min_eq_left h.mem_Icc.2, max_eq_right h.mem_Icc.1] at h'
   exact h'.unique hf hdense h
 
-/-- On the record `w` of the trajectory through `y` from `p` to `r`, the point on the level of a
-point `m` of that trajectory, or of one of its ends, is `m`: the case of one component of
-`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eq`. -/
+/-- On the record {lean}`w` of the trajectory through {lean}`y` from {lean}`p` to {lean}`r`, the
+point on the level of a point {lean}`m` of that trajectory, or of one of its ends, is {lean}`m`: the
+case of one component of {name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_eq`. -/
 theorem morseLevelPoint_eq_of_orbit {y : M} (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0)
     (hr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0) (hpr : p ≠ r)
@@ -617,10 +637,11 @@ theorem morseLevelPoint_eq_of_orbit {y : M} (hf : IsMorse 𝓘(ℝ, E) f)
   · exact Or.inl ⟨1, rfl⟩
   · exact Or.inr ⟨0, t, rfl⟩
 
-/-- **The point on a level of a recorded broken trajectory lies on that broken trajectory.** Let
-`w` record a broken trajectory from `p` to `r`, through the chain `x` of critical points and the
-orbits of the points `z j`, on levels dense between `f r` and `f p`. Its point on a level between
-`f r` and `f p` is a critical point of the chain or a point of one of the orbits. -/
+/-- *The point on a level of a recorded broken trajectory lies on that broken trajectory.* Let
+{lean}`w` record a broken trajectory from {lean}`p` to {lean}`r`, through the chain {lean}`x` of
+critical points and the orbits of the points $`z(j)`, on levels dense between {lean}`f r` and
+{lean}`f p`. Its point on a level between {lean}`f r` and {lean}`f p` is a critical point of the
+chain or a point of one of the orbits. -/
 theorem exists_morseLevelPoint_eq (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M}
     (hx0 : x 0 = p) (hxk : x (Fin.last k) = r) (hxc : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0)
@@ -634,10 +655,10 @@ theorem exists_morseLevelPoint_eq (hf : IsMorse 𝓘(ℝ, E) f)
   rw [hX.morseLevelPoint_eq hf hdense rfl rfl hxc hxne hz hw hm]
   exact hm
 
-/-- **A broken trajectory contains the whole orbit of each of its regular points.** If the point
-of a recorded broken trajectory on the level `a` is not a critical point, then for every time `t`
-the point of the broken trajectory on the level of its image under the flow at time `t` is that
-image. -/
+/-- *A broken trajectory contains the whole orbit of each of its regular points.* If the point of a
+recorded broken trajectory on the level {lean}`a` is not a critical point, then for every time
+{lean}`t` the point of the broken trajectory on the level of its image under the flow at time
+{lean}`t` is that image. -/
 theorem morseLevelPoint_apply_flow (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (ha : a ∈ Icc (f r) (f p))
@@ -651,8 +672,9 @@ theorem morseLevelPoint_apply_flow (hf : IsMorse 𝓘(ℝ, E) f)
   · rw [← hs, ← Flow.map_add]
     exact hX.morseLevelPoint_eq hf hdense hx0 hxk hxc hxne hz hrec (Or.inr ⟨j, t + s, rfl⟩)
 
-/-- Two recorded broken trajectories with the same point `m` on a level, where `m` lies on a
-trajectory from `q₁` to `q₂`, have the same points on every level between `f q₂` and `f q₁`. -/
+/-- Two recorded broken trajectories with the same point $`m` on a level, where $`m` lies on a
+trajectory from {lean}`q₁` to {lean}`q₂`, have the same points on every level between {lean}`f q₂`
+and {lean}`f q₁`. -/
 theorem morseLevelPoint_eq_of_morseLevelPoint_eq {w' : ι → M} (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (hw' : w' ∈ hX.morseBrokenTrajectoryRecords p r c) (ha : a ∈ Icc (f r) (f p))
@@ -667,8 +689,8 @@ theorem morseLevelPoint_eq_of_morseLevelPoint_eq {w' : ι → M} (hf : IsMorse �
   rw [hX.morseLevelPoint_apply_flow hf hdense hw ha hreg, heq,
     hX.morseLevelPoint_apply_flow hf hdense hw' ha (heq ▸ hreg)]
 
-/-- On the record of an unbroken trajectory from `p` to `r`, the point on each level strictly
-between `f r` and `f p` lies on a trajectory from `p` to `r`. -/
+/-- On the record of an unbroken trajectory from {lean}`p` to {lean}`r`, the point on each level
+strictly between {lean}`f r` and {lean}`f p` lies on a trajectory from {lean}`p` to {lean}`r`. -/
 theorem morseLevelPoint_mem_of_mem_morseTrajectoryRecords (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0)
     (hr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0) (hpr : p ≠ r) (hw : w ∈ hX.morseTrajectoryRecords p r c)
@@ -680,14 +702,14 @@ theorem morseLevelPoint_mem_of_mem_morseTrajectoryRecords (hf : IsMorse 𝓘(ℝ
   rw [hX.morseLevelPoint_eq_of_orbit hf hdense hp hr hpr hy hwy (Or.inr (Or.inr ⟨t, rfl⟩))]
   exact hX.flow.isInvariant_unstableSet_inter_stableSet p r t hy
 
-/-- The point on the level `a`, between the levels of the ends, of a recorded broken trajectory
-lies on the level `a`. -/
+/-- The point on the level {lean}`a`, between the levels of the ends, of a recorded broken
+trajectory lies on the level {lean}`a`. -/
 theorem apply_morseLevelPoint (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (ha : a ∈ Icc (f r) (f p)) : f (hX.morseLevelPoint p r c w a) = a := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, h⟩ := isLevelPoint_morseLevelPoint hw a
   rw [h, min_eq_left ha.2, max_eq_right ha.1]
 
-/-- **On a recorded level, the point of a recorded broken trajectory is the recorded point.** -/
+/-- *On a recorded level, the point of a recorded broken trajectory is the recorded point.* -/
 theorem morseLevelPoint_apply_level (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (i : ι) : hX.morseLevelPoint p r c w (c i) = w i := by
@@ -695,11 +717,11 @@ theorem morseLevelPoint_apply_level (hf : IsMorse 𝓘(ℝ, E) f)
   rw [← (hrec i).1]
   exact hX.morseLevelPoint_eq hf hdense hx0 hxk hxc hxne hz hrec (Or.inr (hrec i).2)
 
-/-- Above the level of `p`, the point of a recorded broken trajectory is `p`. -/
+/-- Above the level of {lean}`p`, the point of a recorded broken trajectory is {lean}`p`. -/
 theorem morseLevelPoint_of_apply_le (h : f p ≤ a) : hX.morseLevelPoint p r c w a = p := by
   simp only [morseLevelPoint, h, ↓reduceIte]
 
-/-- Below the level of `r`, the point of a recorded broken trajectory is `r`. -/
+/-- Below the level of {lean}`r`, the point of a recorded broken trajectory is {lean}`r`. -/
 theorem morseLevelPoint_of_le_apply (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (h : a ≤ f r) : hX.morseLevelPoint p r c w a = r := by
   by_cases hp : f p ≤ a
@@ -710,8 +732,8 @@ theorem morseLevelPoint_of_le_apply (hw : w ∈ hX.morseBrokenTrajectoryRecords 
     exact h'.eq_of_eq_bot (le_antisymm (hp.trans h) hrp)
   · simp only [morseLevelPoint, hp, h, ↓reduceIte]
 
-/-- **The points on the levels of recorded broken trajectories depend continuously on the record
-and the level together**, for records on levels dense between `f r` and `f p`. -/
+/-- *The points on the levels of recorded broken trajectories depend continuously on the record
+and the level together*, for records on levels dense between {lean}`f r` and {lean}`f p`. -/
 theorem continuousOn_morseLevelPoint (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) :
     ContinuousOn (fun q : (ι → M) × ℝ ↦ hX.morseLevelPoint p r c q.1 q.2)
@@ -723,17 +745,17 @@ theorem continuousOn_morseLevelPoint (hf : IsMorse 𝓘(ℝ, E) f)
       isLevelPoint_morseLevelPoint (mem_prod.1 hq').1 q'.2)
     (isLevelPoint_morseLevelPoint hq.1 q.2)
 
-/-- **The point on a level of a recorded broken trajectory depends continuously on the level**,
-for a record on levels dense between `f r` and `f p`. -/
+/-- *The point on a level of a recorded broken trajectory depends continuously on the level*,
+for a record on levels dense between {lean}`f r` and {lean}`f p`. -/
 theorem continuous_morseLevelPoint (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c) : Continuous (hX.morseLevelPoint p r c w) :=
   (hX.continuousOn_morseLevelPoint hf hdense).comp_continuous
     (continuous_const.prodMk continuous_id) fun _ ↦ ⟨hw, mem_univ _⟩
 
-/-- **Recorded broken trajectories whose points agree on a set of levels dense in `Ioo a b` agree
-on `Icc a b`**, for records on levels dense between the levels of their ends: their points are
-continuous in the level. -/
+/-- *Recorded broken trajectories whose points agree on a set of levels dense in {lean}`Ioo a b`
+agree on {lean}`Icc a b`*, for records on levels dense between the levels of their ends: their
+points are continuous in the level. -/
 theorem morseLevelPoint_eqOn_Icc {ι' : Type*} {p' r' : M} {c' : ι' → ℝ} {w' : ι' → M}
     (hf : IsMorse 𝓘(ℝ, E) f) (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hdense' : Ioo (f r') (f p') ⊆ closure (range c'))
@@ -754,10 +776,10 @@ section LevelPath
 
 variable {p r : M} {c : ι → ℝ}
 
-/-- **The Moore path of a recorded broken trajectory.** For records of broken trajectories from
-`p` to `r` on levels dense between `f r` and `f p`, the Moore path of length `f p - f r` whose
-point at time `t` is the point of the broken trajectory on the level `f p - t`. It runs from `p`
-to `r`, and depends continuously on the record. -/
+/-- *The Moore path of a recorded broken trajectory.* For records of broken trajectories from
+{lean}`p` to {lean}`r` on levels dense between {lean}`f r` and {lean}`f p`, the Moore path of length
+{lean}`f p - f r` whose point at time $`t` is the point of the broken trajectory on the level
+$`f(p) - t`. It runs from {lean}`p` to {lean}`r`, and depends continuously on the record. -/
 noncomputable def morseLevelPath (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) :
     C(hX.morseBrokenTrajectoryRecords p r c, MoorePath M) where
@@ -781,32 +803,34 @@ noncomputable def morseLevelPath (hf : IsMorse 𝓘(ℝ, E) f)
 variable (hf : IsMorse 𝓘(ℝ, E) f) (hdense : Ioo (f r) (f p) ⊆ closure (range c))
   (w : hX.morseBrokenTrajectoryRecords p r c)
 
-/-- The point at time `t` of the Moore path of a recorded broken trajectory is its point on the
-level `f p - t`. -/
+/-- The point at time {lean}`t` of the Moore path of a recorded broken trajectory is its point on
+the level {lean}`f p - t`. -/
 @[simp]
 theorem morseLevelPath_apply (t : ℝ≥0) :
     hX.morseLevelPath hf hdense w t = hX.morseLevelPoint p r c w (f p - t) :=
   (rfl)
 
-/-- The Moore path of a recorded broken trajectory from `p` to `r` has length `f p - f r`. -/
+/-- The Moore path of a recorded broken trajectory from {lean}`p` to {lean}`r` has length
+{lean}`f p - f r`. -/
 @[simp]
 theorem length_morseLevelPath : (hX.morseLevelPath hf hdense w).length = (f p - f r).toNNReal :=
   (rfl)
 
-/-- The Moore path of a recorded broken trajectory from `p` to `r` starts at `p`. -/
+/-- The Moore path of a recorded broken trajectory from {lean}`p` to {lean}`r` starts at {lean}`p`.
+-/
 @[simp]
 theorem source_morseLevelPath : (hX.morseLevelPath hf hdense w).source = p := by
   rw [MoorePath.source_def, morseLevelPath_apply, NNReal.coe_zero, sub_zero,
     hX.morseLevelPoint_of_apply_le le_rfl]
 
-/-- The Moore path of a recorded broken trajectory from `p` to `r` ends at `r`. -/
+/-- The Moore path of a recorded broken trajectory from {lean}`p` to {lean}`r` ends at {lean}`r`. -/
 @[simp]
 theorem target_morseLevelPath : (hX.morseLevelPath hf hdense w).target = r := by
   rw [MoorePath.target_def, morseLevelPath_apply, length_morseLevelPath,
     hX.morseLevelPoint_of_le_apply w.property (sub_le_comm.1 (Real.le_coe_toNNReal (f p - f r)))]
 
-/-- **A recorded broken trajectory is determined by its Moore path**: the recorded point on the
-level `c i` is the point of the path at time `f p - c i`. -/
+/-- *A recorded broken trajectory is determined by its Moore path*: the recorded point on the
+level $`c(i)` is the point of the path at time $`f(p) - c(i)`. -/
 theorem morseLevelPath_injective : Injective (hX.morseLevelPath hf hdense) := fun w w' h ↦
   Subtype.ext <| funext fun i ↦ by
     have hi := (hX.level_mem_Ioo_of_mem_morseBrokenTrajectoryRecords w.property i).2
@@ -816,10 +840,11 @@ theorem morseLevelPath_injective : Injective (hX.morseLevelPath hf hdense) := fu
       hX.morseLevelPoint_apply_level hf hdense w'.property] at h'
     exact h'
 
-/-- **The Moore path of an unbroken trajectory is its orbit parametrized by the values of `f`.**
-If the record `w` lies on the orbit of a point `y` of a trajectory from the critical point `p` to a
-different critical point `r`, its Moore path is the orbit `t ↦ φ_t(y)` read at the speed at which
-`f` decreases along it, `TauCeti.MoorePath.ofLevel`. -/
+/-- *The Moore path of an unbroken trajectory is its orbit parametrized by the values of {lean}`f`.*
+If the record {lean}`w` lies on the orbit of a point {lean}`y` of a trajectory from the critical
+point {lean}`p` to a different critical point {lean}`r`, its Moore path is the orbit
+$`t \mapsto \varphi_t(y)` read at the speed at which {lean}`f` decreases along it,
+{name}`TauCeti.MoorePath.ofLevel`. -/
 theorem morseLevelPath_eq_ofLevel (hpr : p ≠ r) {y : M}
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r)
     (hwy : ∀ i, ∃ t, hX.flow t y = w.val i) :
@@ -852,8 +877,8 @@ variable {p q r : M} {c : ι → ℝ} (hq : ∀ i, c i ≠ f q) {w₁ : c ⁻¹'
   {w₂ : c ⁻¹' Ioo (f r) (f q) → M}
 
 variable {hX} in
-/-- The concatenation of two broken trajectories recorded by `w₁` and `w₂` is recorded by the
-concatenation of the records, and contains the points of both. -/
+/-- The concatenation of two broken trajectories recorded by {lean}`w₁` and {lean}`w₂` is recorded
+by the concatenation of the records, and contains the points of both. -/
 private theorem exists_chain_concatLevelRecords {k₁ : ℕ} {x₁ : Fin (k₁ + 1) → M}
     {z₁ : Fin k₁ → M} (hx0₁ : x₁ 0 = p) (hxk₁ : x₁ (Fin.last k₁) = q)
     (hxc₁ : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x₁ j) = 0)
@@ -887,8 +912,8 @@ variable (hw₁ : w₁ ∈ hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f
   (hw₂ : w₂ ∈ hX.morseBrokenTrajectoryRecords q r ((c ⁻¹' Ioo (f r) (f q)).domRestrict c))
 include hw₁ hw₂
 
-/-- **Above the level of `q`, the points of a concatenation are those of the first broken
-trajectory.** -/
+/-- *Above the level of {lean}`q`, the points of a concatenation are those of the first broken
+trajectory.* -/
 theorem morseLevelPoint_concatLevelRecords_of_le (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range ((c ⁻¹' Ioo (f r) (f p)).domRestrict c)))
     (hdense₁ : Ioo (f q) (f p) ⊆ closure (range ((c ⁻¹' Ioo (f q) (f p)).domRestrict c)))
@@ -907,8 +932,8 @@ theorem morseLevelPoint_concatLevelRecords_of_le (hf : IsMorse 𝓘(ℝ, E) f)
   rw [hX.morseLevelPoint_eq hf hdense hx0 hxk hxc hxne hz hrec (h₁ m hm),
     hX.morseLevelPoint_eq hf hdense₁ hx0₁ hxk₁ hxc₁ hxne₁ hz₁ hrec₁ hm]
 
-/-- **Below the level of `q`, the points of a concatenation are those of the second broken
-trajectory.** -/
+/-- *Below the level of {lean}`q`, the points of a concatenation are those of the second broken
+trajectory.* -/
 theorem morseLevelPoint_concatLevelRecords_of_ge (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range ((c ⁻¹' Ioo (f r) (f p)).domRestrict c)))
     (hdense₂ : Ioo (f r) (f q) ⊆ closure (range ((c ⁻¹' Ioo (f r) (f q)).domRestrict c)))
@@ -934,8 +959,9 @@ section ConcatPath
 
 variable {p q r : M} {c : ι → ℝ}
 
-/-- **The Moore path of a concatenation of broken trajectories is the concatenation of their Moore
-paths**, for levels of `c` that are dense between `f r` and `f p` and avoid the level of `q`. -/
+/-- *The Moore path of a concatenation of broken trajectories is the concatenation of their Moore
+paths*, for levels of {lean}`c` that are dense between {lean}`f r` and {lean}`f p` and avoid the
+level of {lean}`q`. -/
 theorem morseLevelPath_morseRecordsConcat (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hq : ∀ i, c i ≠ f q)
     (w : hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f q) (f p)).domRestrict c) ×

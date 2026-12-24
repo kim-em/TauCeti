@@ -18,8 +18,9 @@ set_option doc.verso true
 # The orientations of the unbroken Morse trajectories in every index difference
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
-to $`f` satisfying the Morse–Smale condition, and `𝔬 : TauCeti.MorseOrientation f X` orientations of
-the unstable manifolds. Record the broken trajectories on the levels of a family
+to $`f` satisfying the Morse–Smale condition, and $`\mathfrak{o}` orientations of the unstable
+manifolds, a term of {name}`TauCeti.MorseOrientation` for $`f` and $`X`.
+Record the broken trajectories on the levels of a family
 $`c : \iota \to \mathbb{R}`. For distinct critical points $`x` and $`y`, the unbroken trajectories
 of the space $`L(x, y)` of broken trajectories
 ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`), the complement of its boundary

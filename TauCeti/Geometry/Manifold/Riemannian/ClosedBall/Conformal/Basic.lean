@@ -11,40 +11,50 @@ public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.OutwardUnitNormal
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Conformal.Weingarten
 public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.SecondFundamentalForm
 public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.Weingarten
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal changes of the Euclidean metric on the closed unit ball
 
-Let `B` be the closed unit ball of a real inner product space `E` of dimension `n + 1`, with its
-Euclidean metric `g` (`TauCeti.closedBallEuclideanMetric`), whose boundary sphere has `II = h`.
-For an analytic function `Φ : E → ℝ` positive on `B`, the conformal law of the second
-fundamental form (`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`) for
-`ĝ = Φ g` reads, at `q ∈ ∂B`, where the inward unit normal is `-q`,
+Let $`B` be the closed unit ball of a real inner product space $`E` of dimension $`n + 1`, with its
+Euclidean metric $`g` ({name}`TauCeti.closedBallEuclideanMetric`), whose boundary sphere has
+$`\mathrm{II} = h`. For an analytic function $`\Phi : E \to \mathbb{R}` positive on $`B`, the
+conformal law of the second fundamental form
+({name}`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`) for
+$`\hat{g} = \Phi g` reads, at $`q \in \partial B`, where the inward unit normal is $`-q`,
 
     II^ĝ_q = √(Φ q) (1 + (2 Φ q)⁻¹ DΦ(q) q) h_q
 
-(`TauCeti.boundarySecondFundamentalForm_closedBall_rescale`). In particular, with
-`ĝ = e^{2φ} g`:
+({forward}`TauCeti.boundarySecondFundamentalForm_closedBall_rescale`). In particular, with
+$`\hat{g} = e^{2\varphi} g`:
 
-* `φ = log c` for a constant `c > 0`, that is `ĝ = c² g`: `II^ĝ = c h`, so for instance
-  `ĝ = 4 g` gives `II^ĝ = 2h` (`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_const`);
-* `ĝ = e^{α|x|²} g` for `α : ℝ`: `II^ĝ = e^{α/2} (1 + α) h`
-  (`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq`). For `α = -2`,
-  that is `φ = -|x|²`, `dφ(ν_in) = 2` on the sphere and `II^ĝ = e^{-1} (1 - 2) h = -e^{-1} h`
-  (`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_neg_two_mul_norm_sq`). The wrong
-  sign `e^{φ} (II + dφ(ν_in) h)` would give `3 e^{-1} h`. For `α = -1` the sphere is totally
-  geodesic, `II^ĝ = 0`
-  (`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_neg_one_mul_norm_sq_eq_zero`);
-* `ĝ = e^{α(|x|² - 1)²} g` for `α : ℝ`, which for `α = 2` is `φ = (|x|² - 1)²`: `φ = 0` and
-  `dφ = 0` on the sphere, so `II^ĝ = II = h`
-  (`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq_sub_one_sq`).
+* $`\varphi = \log c` for a constant $`c > 0`, that is $`\hat{g} = c^2 g`:
+  $`\mathrm{II}^{\hat{g}} = c h`, so for instance $`\hat{g} = 4 g` gives
+  $`\mathrm{II}^{\hat{g}} = 2h`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_const`);
+* $`\hat{g} = e^{\alpha|x|^2} g` for $`\alpha : \mathbb{R}`:
+  $`\mathrm{II}^{\hat{g}} = e^{\alpha/2} (1 + \alpha) h`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq`). For
+  $`\alpha = -2`, that is $`\varphi = -|x|^2`, $`d\varphi(\nu_{\mathrm{in}}) = 2` on the sphere and
+  $`\mathrm{II}^{\hat{g}} = e^{-1} (1 - 2) h = -e^{-1} h`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_neg_two_mul_norm_sq`). The
+  wrong sign $`e^{\varphi} (\mathrm{II} + d\varphi(\nu_{\mathrm{in}}) h)` would give $`3 e^{-1} h`.
+  For $`\alpha = -1` the sphere is totally geodesic, $`\mathrm{II}^{\hat{g}} = 0`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_neg_one_mul_norm_sq_eq_zero`);
+* $`\hat{g} = e^{\alpha(|x|^2 - 1)^2} g` for $`\alpha : \mathbb{R}`, which for $`\alpha = 2` is
+  $`\varphi = (|x|^2 - 1)^2`: $`\varphi = 0` and $`d\varphi = 0` on the sphere, so
+  $`\mathrm{II}^{\hat{g}} = \mathrm{II} = h`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq_sub_one_sq`).
 
-For `n ≥ 1` the mean curvature of the sphere, `1` for `g`, becomes
-`H^ĝ_q = (√(Φ q))⁻¹ (1 + (2 Φ q)⁻¹ DΦ(q) q)` (`TauCeti.boundaryMeanCurvature_closedBall_rescale`),
-so `H^ĝ = e^{-α/2} (1 + α)` for `ĝ = e^{α|x|²} g`
-(`TauCeti.boundaryMeanCurvature_closedBall_rescale_exp_mul_norm_sq`). For the closed unit disc
-with `φ = -|x|²` this is `H^ĝ = e (1 - 2) = -e`
-(`TauCeti.boundaryMeanCurvature_closedBall_rescale_exp_neg_two_mul_norm_sq`).
+For $`n \ge 1` the mean curvature of the sphere, $`1` for $`g`, becomes
+$`H^{\hat{g}}_q = \left(\sqrt{\Phi(q)}\right)^{-1} \left(1 + (2 \Phi(q))^{-1} D\Phi(q)(q)\right)`
+({forward}`TauCeti.boundaryMeanCurvature_closedBall_rescale`), so
+$`H^{\hat{g}} = e^{-\alpha/2} (1 + \alpha)` for $`\hat{g} = e^{\alpha|x|^2} g`
+({forward}`TauCeti.boundaryMeanCurvature_closedBall_rescale_exp_mul_norm_sq`). For the closed unit
+disc with $`\varphi = -|x|^2` this is $`H^{\hat{g}} = e (1 - 2) = -e`
+({forward}`TauCeti.boundaryMeanCurvature_closedBall_rescale_exp_neg_two_mul_norm_sq`).
 -/
 
 public section
@@ -64,8 +74,8 @@ private theorem norm_boundary_closedBall (q : (𝓡∂ (n + 1)).boundary (closed
     ‖((q : closedBall (0 : E) 1) : E)‖ = 1 :=
   (isBoundaryPoint_closedBall_iff (n := n + 1)).mp q.property
 
-/-- For a differentiable `Φ : E → ℝ`, the derivative of `Φ` along the inward unit normal `-q` of
-the sphere at `q ∈ ∂B` is `-DΦ(q) q`. -/
+/-- For a differentiable $`\Phi : E \to \mathbb{R}`, the derivative of {lean}`Φ` along the inward
+unit normal $`-q` of the sphere at $`q \in \partial B` is $`-D\Phi(q)(q)`. -/
 private theorem mvfderiv_comp_subtypeVal_inwardUnitNormal_closedBall {Φ : E → ℝ}
     (hΦ : Differentiable ℝ Φ) (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     mvfderiv (𝓡∂ (n + 1)) (Φ ∘ Subtype.val) (q : closedBall (0 : E) 1) (inwardUnitNormal q) =
@@ -74,10 +84,11 @@ private theorem mvfderiv_comp_subtypeVal_inwardUnitNormal_closedBall {Φ : E →
       ((contMDiff_subtypeVal_closedBall (k := 1)).mdifferentiableAt one_ne_zero),
     inwardUnitNormal_def, map_neg, mvfderiv_outwardUnitNormal_closedBall, map_neg]
 
-/-- **The second fundamental form of the sphere under a conformal change of the Euclidean metric
-of the ball.** For an analytic `Φ : E → ℝ` positive on the ball and `ĝ = Φ g`, at `q ∈ ∂B`,
-`II^ĝ_q(u, w) = √(Φ q) (1 + (2 Φ q)⁻¹ DΦ(q) q) h_q(u, w)`, where `h_q(u, w) = ⟨dι u, dι w⟩` is
-the induced metric of `g`. -/
+/-- *The second fundamental form of the sphere under a conformal change of the Euclidean metric of
+the ball.* For an analytic $`\Phi : E \to \mathbb{R}` positive on the ball and $`\hat{g} = \Phi g`,
+at $`q \in \partial B`,
+$`\mathrm{II}^{\hat{g}}_q(u, w) = \sqrt{\Phi(q)} \left(1 + (2 \Phi(q))^{-1} D\Phi(q)(q)\right) h_q(u, w)`,
+where $`h_q(u, w) = \langle d\iota(u), d\iota(w) \rangle` is the induced metric of $`g`. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale {Φ : E → ℝ} (hΦ : ContDiff ℝ ω Φ)
     (hΦ_pos : ∀ x ∈ closedBall (0 : E) 1, 0 < Φ x)
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
@@ -107,8 +118,9 @@ theorem boundarySecondFundamentalForm_closedBall_rescale {Φ : E → ℝ} (hΦ :
   rw [boundarySecondFundamentalForm_closedBall, hd, boundaryInducedForm_apply]
   ring
 
-/-- **Constant rescaling.** For a constant `c > 0` and `ĝ = c² g = e^{2 log c} g` on the closed
-unit ball, `II^ĝ = c h`; for instance `ĝ = 4 g` gives `II^ĝ = 2 h`. -/
+/-- *Constant rescaling.* For a constant $`c > 0` and $`\hat{g} = c^2 g = e^{2 \log c} g` on the
+closed unit ball, $`\mathrm{II}^{\hat{g}} = c h`; for instance $`\hat{g} = 4 g` gives
+$`\mathrm{II}^{\hat{g}} = 2 h`. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale_const {c : ℝ} (hc : 0 < c)
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -127,15 +139,17 @@ theorem boundarySecondFundamentalForm_closedBall_rescale_const {c : ℝ} (hc : 0
   change c * boundarySecondFundamentalForm q u w = _
   rw [boundarySecondFundamentalForm_closedBall, boundaryInducedForm_apply]
 
-/-- On the unit sphere, `x ↦ e^{α|x|²}` has derivative `2 α e^α` in the radial direction. -/
+/-- On the unit sphere, $`x \mapsto e^{\alpha|x|^2}` has derivative $`2 \alpha e^{\alpha}` in the
+radial direction. -/
 private theorem fderiv_exp_mul_norm_sq_apply_self (α : ℝ) {x : E} (hx : ‖x‖ = 1) :
     fderiv ℝ (fun y : E ↦ Real.exp (α * ‖y‖ ^ 2)) x x = 2 * α * Real.exp α := by
   rw [(by simpa using hasFDerivAt_exp_neg_mul_norm_sub_sq (-α) (0 : E) x :
     HasFDerivAt _ ((2 * α * Real.exp (α * ‖x‖ ^ 2)) • innerSL ℝ x) x).fderiv]
   simp [hx]
 
-/-- **The conformal factor `e^{α|x|²}`.** For `α : ℝ` and `ĝ = e^{α|x|²} g` on the closed unit
-ball, `II^ĝ = e^{α/2} (1 + α) h`. -/
+/-- *The conformal factor $`e^{\alpha|x|^2}`.* For $`\alpha : \mathbb{R}` and
+$`\hat{g} = e^{\alpha|x|^2} g` on the closed unit ball,
+$`\mathrm{II}^{\hat{g}} = e^{\alpha/2} (1 + \alpha) h`. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq (α : ℝ)
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -155,9 +169,10 @@ theorem boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq (α : �
   rw [fderiv_exp_mul_norm_sq_apply_self α hq, hq, one_pow, mul_one, ← Real.exp_half]
   field_simp
 
-/-- **The conformal factor `e^{-2|x|²}`.** For `ĝ = e^{-2|x|²} g` on the closed unit ball,
-`dφ(ν_in) = 2` on the sphere and `II^ĝ = e^{-1} (1 - 2) h = -e^{-1} h`; this is the case
-`α = -2` of `boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq`. -/
+/-- *The conformal factor $`e^{-2|x|^2}`.* For $`\hat{g} = e^{-2|x|^2} g` on the closed unit ball,
+$`d\varphi(\nu_{\mathrm{in}}) = 2` on the sphere and
+$`\mathrm{II}^{\hat{g}} = e^{-1} (1 - 2) h = -e^{-1} h`; this is the case $`\alpha = -2` of
+{name}`boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq`. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale_exp_neg_two_mul_norm_sq
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -174,9 +189,9 @@ theorem boundarySecondFundamentalForm_closedBall_rescale_exp_neg_two_mul_norm_sq
   refine (boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq (-2) q u w).trans ?_
   norm_num
 
-/-- **The conformal factor `e^{-|x|²}`.** For `ĝ = e^{-|x|²} g` on the closed unit ball,
-`II^ĝ = e^{-1/2} (1 - 1) h = 0`: the unit sphere is totally geodesic. This is the case `α = -1` of
-`boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq`. -/
+/-- *The conformal factor $`e^{-|x|^2}`.* For $`\hat{g} = e^{-|x|^2} g` on the closed unit ball,
+$`\mathrm{II}^{\hat{g}} = e^{-1/2} (1 - 1) h = 0`: the unit sphere is totally geodesic. This is the
+case $`\alpha = -1` of {name}`boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq`. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale_exp_neg_one_mul_norm_sq_eq_zero
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -192,15 +207,17 @@ theorem boundarySecondFundamentalForm_closedBall_rescale_exp_neg_one_mul_norm_sq
   refine (boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq (-1) q u w).trans ?_
   norm_num
 
-/-- On the unit sphere, `x ↦ e^{α(|x|² - 1)²}` has derivative `0` in the radial direction. -/
+/-- On the unit sphere, $`x \mapsto e^{\alpha(|x|^2 - 1)^2}` has derivative $`0` in the radial
+direction. -/
 private theorem fderiv_exp_mul_norm_sq_sub_one_sq_apply_self (α : ℝ) {x : E} (hx : ‖x‖ = 1) :
     fderiv ℝ (fun y : E ↦ Real.exp (α * (‖y‖ ^ 2 - 1) ^ 2)) x x = 0 := by
   rw [(hasFDerivAt_exp_mul_norm_sq_sub_sq α 1 x).fderiv]
   simp [hx]
 
-/-- **The conformal factor `e^{α(|x|² - 1)²}`.** For `α : ℝ` and `ĝ = e^{α(|x|² - 1)²} g` on the
-closed unit ball, `φ` and `dφ` vanish on the sphere, so `II^ĝ = II = h`. The case `α = 2` is
-`ĝ = e^{2φ} g` with `φ = (|x|² - 1)²`. -/
+/-- *The conformal factor $`e^{\alpha(|x|^2 - 1)^2}`.* For $`\alpha : \mathbb{R}` and
+$`\hat{g} = e^{\alpha(|x|^2 - 1)^2} g` on the closed unit ball, $`\varphi` and $`d\varphi` vanish on
+the sphere, so $`\mathrm{II}^{\hat{g}} = \mathrm{II} = h`. The case $`\alpha = 2` is
+$`\hat{g} = e^{2\varphi} g` with $`\varphi = (|x|^2 - 1)^2`. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq_sub_one_sq (α : ℝ)
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -220,9 +237,11 @@ theorem boundarySecondFundamentalForm_closedBall_rescale_exp_mul_norm_sq_sub_one
     (contDiff_exp_mul_norm_sq_sub_sq α 1) (fun _ _ ↦ Real.exp_pos _) q u w).trans ?_
   simp [fderiv_exp_mul_norm_sq_sub_one_sq_apply_self α hq, hq]
 
-/-- **The mean curvature of the sphere under a conformal change of the Euclidean metric of the
-ball.** For `n ≥ 1`, an analytic `Φ : E → ℝ` positive on the ball and `ĝ = Φ g`, at `q ∈ ∂B`,
-`H^ĝ_q = (√(Φ q))⁻¹ (1 + (2 Φ q)⁻¹ DΦ(q) q)`. -/
+/-- *The mean curvature of the sphere under a conformal change of the Euclidean metric of the ball.*
+For $`n \ge 1`, an analytic $`\Phi : E \to \mathbb{R}` positive on the ball and $`\hat{g} = \Phi g`,
+at $`q \in \partial B`,
+$`H^{\hat{g}}_q = \left(\sqrt{\Phi(q)}\right)^{-1} \left(1 + (2 \Phi(q))^{-1} D\Phi(q)(q)\right)`.
+-/
 theorem boundaryMeanCurvature_closedBall_rescale [NeZero n] {Φ : E → ℝ} (hΦ : ContDiff ℝ ω Φ)
     (hΦ_pos : ∀ x ∈ closedBall (0 : E) 1, 0 < Φ x)
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
@@ -247,8 +266,9 @@ theorem boundaryMeanCurvature_closedBall_rescale [NeZero n] {Φ : E → ℝ} (h�
   rw [boundaryMeanCurvature_closedBall, hd]
   ring
 
-/-- **Mean curvature for the conformal factor `e^{α|x|²}`.** For `n ≥ 1`, `α : ℝ` and
-`ĝ = e^{α|x|²} g` on the closed unit ball, `H^ĝ = e^{-α/2} (1 + α)`. -/
+/-- *Mean curvature for the conformal factor $`e^{\alpha|x|^2}`.* For $`n \ge 1`,
+$`\alpha : \mathbb{R}` and $`\hat{g} = e^{\alpha|x|^2} g` on the closed unit ball,
+$`H^{\hat{g}} = e^{-\alpha/2} (1 + \alpha)`. -/
 theorem boundaryMeanCurvature_closedBall_rescale_exp_mul_norm_sq [NeZero n] (α : ℝ)
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     (letI : RiemannianBundle (fun x : closedBall (0 : E) 1 ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -268,9 +288,9 @@ theorem boundaryMeanCurvature_closedBall_rescale_exp_mul_norm_sq [NeZero n] (α 
     Real.exp_neg]
   field_simp
 
-/-- **The mean curvature of the conformal disc.** For `n ≥ 1` and `ĝ = e^{-2|x|²} g` on the
-closed unit ball, that is `φ = -|x|²`, `H^ĝ = e (1 - 2) = -e`; in particular this holds for the
-closed unit disc (`n = 1`). -/
+/-- *The mean curvature of the conformal disc.* For $`n \ge 1` and $`\hat{g} = e^{-2|x|^2} g` on the
+closed unit ball, that is $`\varphi = -|x|^2`, $`H^{\hat{g}} = e (1 - 2) = -e`; in particular this
+holds for the closed unit disc ($`n = 1`). -/
 theorem boundaryMeanCurvature_closedBall_rescale_exp_neg_two_mul_norm_sq [NeZero n]
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     (letI : RiemannianBundle (fun x : closedBall (0 : E) 1 ↦ TangentSpace (𝓡∂ (n + 1)) x) :=

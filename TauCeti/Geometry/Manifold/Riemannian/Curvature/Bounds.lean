@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Norm.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Operator
 
+set_option doc.verso true
+
 /-!
 # Pointwise scalar bounds for nonnegative curvature operators
 
-At a point where a metric has nonnegative curvature operator and scalar curvature at most `C`,
-the native curvature vector is bounded by `C / 2` times the three input norms. The full
-curvature norm is at most the scalar curvature, so the same cap bounds that norm.
-The corresponding connection-level estimates are supplied by `Scalar.Bounds`.
+At a point where a metric has nonnegative curvature operator and scalar curvature at most $`C`, the
+native curvature vector is bounded by $`C / 2` times the three input norms. The full curvature norm
+is at most the scalar curvature, so the same cap bounds that norm. The corresponding
+connection-level estimates are supplied by the companion scalar-curvature bounds module.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Section 41.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Section 41.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -36,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
-/-- A pointwise scalar cap and nonnegative curvature operator bound `R(u,v)w` by the product
-of the three tangent norms, all measured using `g` at `x`. -/
+/-- A pointwise scalar cap and nonnegative curvature operator bound $`R(u,v)w` by the product
+of the three tangent norms, all measured using {lean}`g` at {lean}`x`. -/
 theorem norm_curvatureTensor_le_div_two_mul_of_scalarCurvature_le
     (x : M) {C : ℝ} (hpos : g.HasNonnegativeCurvatureOperatorAt x)
     (hscalar : g.scalarCurvature x ≤ C) :

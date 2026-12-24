@@ -12,47 +12,55 @@ public import TauCeti.Geometry.Manifold.RegularValue.Polynomial
 public import TauCeti.Topology.Algebra.Projectivization.AffineDistance
 public import TauCeti.Topology.Algebra.Projectivization.ZeroLocus
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology of a projective variety modulo a neighbourhood of a hyperplane section
 
-Let `X` be a closed subset of projective space `ℙ(𝕜ⁿ⁺¹)`, over `ℝ` or `ℂ`, and `H = {x_i = 0}` a
-coordinate hyperplane. Suppose the image `Z ⊆ 𝕜ⁿ` of `X \ H` in the standard affine chart is a
-finite-dimensional smooth manifold of real dimension `m` on which the squared Euclidean distance
-`ρ = ‖z - a‖²` from a centre `a` is a Morse function whose critical points all have index at most
-`d`. The reciprocal transform `F = (1 + ρ)⁻¹`, extended by `0` on `H`, is the continuous function
-`Projectivization.affineChartInvOneAddDistSq i a` on projective space. Its sublevel
-`X_ε = X ∩ {F ≤ ε}` is a closed neighbourhood of the hyperplane section `X ∩ H` in `X`.
+Let $`X` be a closed subset of projective space $`\mathbb{P}(\mathbb{k}^{n+1})`, over $`\mathbb{R}`
+or $`\mathbb{C}`, and $`H = \{x_i = 0\}` a coordinate hyperplane. Suppose the image
+$`Z \subseteq \mathbb{k}^n` of $`X \setminus H` in the standard affine chart is a finite-dimensional
+smooth manifold of real dimension $`m` on which the squared Euclidean distance $`\rho = \|z - a\|^2`
+from a centre $`a` is a Morse function whose critical points all have index at most $`d`. The
+reciprocal transform $`F = (1 + \rho)^{-1}`, extended by $`0` on $`H`, is the continuous function
+{name}`Projectivization.affineChartInvOneAddDistSq` applied to $`i` and $`a` on projective space.
+Its sublevel $`X_{\varepsilon} = X \cap \{F \le \varepsilon\}` is a closed neighbourhood of the
+hyperplane section $`X \cap H` in $`X`.
 
-On `Z`, the function `F` is Morse with indices `m - λ ≥ m - d` at the critical points of `ρ`, and
-for `ε > 0` the band `{ε ≤ F}` is compact. Running Morse theory for `F` from `X_ε` up to all of `X`
-therefore attaches only cells of dimension at least `m - d`, so the relative singular homology
-`Hⱼ(X, X_ε)` vanishes for `j < m - d` whenever `ε > 0` is a regular value of `F` on `Z`
-(`TauCeti.isZero_singularHomology_inter_setOf_affineChartInvOneAddDistSq_le`). Since `F` vanishes on
-`H`, excision of the open set `{F < ε}` identifies `Hⱼ(X, X_ε)` with the relative homology of the
-sublevel pair `({F ≤ 1}, {F ≤ ε})` of `F` on the manifold `Z`.
+On $`Z`, the function $`F` is Morse with indices $`m - \lambda \ge m - d` at the critical points of
+$`\rho`, and for $`\varepsilon > 0` the band $`\{\varepsilon \le F\}` is compact. Running Morse
+theory for $`F` from $`X_{\varepsilon}` up to all of $`X` therefore attaches only cells of dimension
+at least $`m - d`, so the relative singular homology $`H_j(X, X_{\varepsilon})` vanishes for
+$`j < m - d` whenever $`\varepsilon > 0` is a regular value of $`F` on $`Z`
+({forward}`TauCeti.isZero_singularHomology_inter_setOf_affineChartInvOneAddDistSq_le`). Since $`F`
+vanishes on $`H`, excision of the open set $`\{F < \varepsilon\}` identifies
+$`H_j(X, X_{\varepsilon})` with the relative homology of the sublevel pair
+$`(\{F \le 1\}, \{F \le \varepsilon\})` of $`F` on the manifold $`Z`.
 
-For a complex projective zero locus whose affine part `X \ H` is a smooth complete intersection of
-complex dimension `k`, the squared distance from almost every centre is such a Morse function with
-`m = 2k` and `d = k`, so `Hⱼ(X, X_ε)` vanishes for `j < k`
-(`TauCeti.ae_isZero_singularHomology_complexProjectiveZeroLocus_inter_setOf_le`). No smoothness is
-assumed at the points of `X ∩ H`. This is the homological form of the reversed handle attachment in
-Milnor's proof of the Lefschetz hyperplane theorem; it reduces `Hⱼ(X, X ∩ H) = 0` for `j < k` to
-the comparison of `X ∩ H` with its neighbourhoods `X_ε`.
+For a complex projective zero locus whose affine part $`X \setminus H` is a smooth complete
+intersection of complex dimension $`k`, the squared distance from almost every centre is such a
+Morse function with $`m = 2k` and $`d = k`, so $`H_j(X, X_{\varepsilon})` vanishes for $`j < k`
+({forward}`TauCeti.ae_isZero_singularHomology_complexProjectiveZeroLocus_inter_setOf_le`). No
+smoothness is assumed at the points of $`X \cap H`. This is the homological form of the reversed
+handle attachment in Milnor's proof of the Lefschetz hyperplane theorem; it reduces
+$`H_j(X, X \cap H) = 0` for $`j < k` to the comparison of $`X \cap H` with its neighbourhoods
+$`X_{\varepsilon}`.
 
 ## Main results
 
-* `TauCeti.isZero_singularHomology_inter_setOf_affineChartInvOneAddDistSq_le`: `Hⱼ(X, X_ε) = 0`
-  for `j + d < m`.
-* `TauCeti.ae_isZero_singularHomology_complexProjectiveZeroLocus_inter_setOf_le`: for almost every
-  centre, `Hⱼ(X, X_ε) = 0` for `j` below the dimension of the smooth affine complete intersection
-  `X \ H`.
+* {forward}`TauCeti.isZero_singularHomology_inter_setOf_affineChartInvOneAddDistSq_le`:
+  $`H_j(X, X_{\varepsilon}) = 0` for $`j + d < m`.
+* {forward}`TauCeti.ae_isZero_singularHomology_complexProjectiveZeroLocus_inter_setOf_le`: for
+  almost every centre, $`H_j(X, X_{\varepsilon}) = 0` for $`j` below the dimension of the smooth
+  affine complete intersection $`X \setminus H`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 7.4 and its proof.
-* A. Andreotti and T. Frankel, *The Lefschetz theorem on hyperplane sections*, Annals of
+* A. Andreotti and T. Frankel, _The Lefschetz theorem on hyperplane sections_, Annals of
   Mathematics 69 (1959), 713–717.
 -/
 
@@ -74,8 +82,8 @@ section Sublevel
 variable {X : Set (ℙ 𝕜 (Fin (n + 1) → 𝕜))} {i : Fin (n + 1)} {Z : Set (Fin n → 𝕜)}
   {a : EuclideanSpace 𝕜 (Fin n)} {ε : ℝ}
 
-/-- On the affine part of `X`, the function `affineChartInvOneAddDistSq i a` is the reciprocal
-transform of the squared distance on `Z`. -/
+/-- On the affine part of {name}`X`, the function {lean}`affineChartInvOneAddDistSq i a` is the
+reciprocal transform of the squared distance on {lean}`Z`. -/
 private theorem inv_one_add_norm_sub_sq_interAffineOpenHomeomorph
     (hZ : affineChart i '' (X ∩ affineOpen i) = Z) (y : ↥(X ∩ affineOpen i)) :
     (1 + ‖WithLp.toLp 2 (interAffineOpenHomeomorph hZ y : Fin n → 𝕜) - a‖ ^ 2)⁻¹ =
@@ -83,10 +91,11 @@ private theorem inv_one_add_norm_sub_sq_interAffineOpenHomeomorph
   rw [affineChartInvOneAddDistSq_of_mem y.property.2, dist_eq_norm]
   simp
 
-/-- **Excision onto the affine part.** For `ε > 0`, the inclusion of the sublevel pair
-`({g ≤ ε + 1}, {g ≤ ε})` of `g = (1 + ‖z - a‖²)⁻¹` on `Z` into `(X, X ∩ {F ≤ ε})` induces
-isomorphisms on relative homology: the open set `{F < ε}` contains the hyperplane section and lies
-in the subspace, and its complement lies in the affine part. -/
+/-- *Excision onto the affine part.* For $`\varepsilon > 0`, the inclusion of the sublevel pair
+$`(\{g \le \varepsilon + 1\}, \{g \le \varepsilon\})` of $`g = (1 + \|z - a\|^2)^{-1}` on {lean}`Z`
+into $`(X, X \cap \{F \le \varepsilon\})` induces isomorphisms on relative homology: the open set
+$`\{F < \varepsilon\}` contains the hyperplane section and lies in the subspace, and its complement
+lies in the affine part. -/
 private theorem isZero_singularHomology_inter_setOf_le_of_isZero_sublevelPair
     (hZ : affineChart i '' (X ∩ affineOpen i) = Z) (hε : 0 < ε)
     {C : Type v} [Category.{w} C] [Abelian C] [HasCoproducts.{u} C] (R : C) (j : ℕ)
@@ -144,14 +153,16 @@ private theorem isZero_singularHomology_inter_setOf_le_of_isZero_sublevelPair
         exact ⟨⟨x, hxX, hx.le⟩, rfl⟩) j
   exact h.of_iso (asIso (TopPair.singularHomologyMap f R j)).symm
 
-/-- **The relative homology of a projective variety modulo a reciprocal distance sublevel.** Let
-`X ⊆ ℙ(𝕜ⁿ⁺¹)` be closed, and suppose the image `Z ⊆ 𝕜ⁿ` of `X \ {x_i = 0}` in the standard affine
-chart is a finite-dimensional smooth manifold of dimension `m = finrank ℝ E` on which the squared
-distance `‖z - a‖²` is a Morse function whose critical points all have index at most `d`. Let `F` be
-`Projectivization.affineChartInvOneAddDistSq i a` and `ε > 0` a regular value of `F` on `Z`. Then
-the relative singular homology `Hⱼ(X, X ∩ {F ≤ ε}; R)` vanishes for every `j` with `j + d < m`
-(which forces `0 < m` and hence `FiniteDimensional ℝ E`) and every coefficient object `R` of an
-abelian category with coproducts. -/
+/-- *The relative homology of a projective variety modulo a reciprocal distance sublevel.* Let
+$`X \subseteq \mathbb{P}(\mathbb{k}^{n+1})` be closed, and suppose the image
+$`Z \subseteq \mathbb{k}^n` of $`X \setminus \{x_i = 0\}` in the standard affine chart is a
+finite-dimensional smooth manifold of dimension $`m = \operatorname{finrank}(\mathbb{R}, E)` on
+which the squared distance $`\|z - a\|^2` is a Morse function whose critical points all have index
+at most {lean}`d`. Let $`F` be {lean}`Projectivization.affineChartInvOneAddDistSq i a` and
+$`\varepsilon > 0` a regular value of $`F` on {lean}`Z`. Then the relative singular homology
+$`H_j(X, X \cap \{F \le \varepsilon\}; R)` vanishes for every {lean}`j` with $`j + d < m` (which
+forces $`0 < m` and hence {lean}`FiniteDimensional ℝ E`) and every coefficient object {lean}`R` of
+an abelian category with coproducts. -/
 theorem isZero_singularHomology_inter_setOf_affineChartInvOneAddDistSq_le
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -209,14 +220,15 @@ theorem isZero_singularHomology_inter_setOf_affineChartInvOneAddDistSq_le
 
 end Sublevel
 
-/-- **The relative homology of a projective zero locus modulo a reciprocal distance sublevel.** Let
-`X ⊆ ℂℙⁿ` be the zero locus of a finite family of homogeneous polynomials, and suppose that its part
-outside the hyperplane `{x_i = 0}` is a smooth affine complete intersection of complex dimension
-`k = n - |ι|`: the dehomogenized equations have surjective Jacobian at each of their common zeros.
-For almost every centre `a`, with respect to any additive Haar measure, and every regular value
-`ε > 0` of `F = Projectivization.affineChartInvOneAddDistSq i a` on the affine part, the relative
-singular homology `Hⱼ(X, X ∩ {F ≤ ε}; R)` vanishes for every `j < k`. No smoothness is assumed at
-the points of `X ∩ {x_i = 0}`. -/
+/-- *The relative homology of a projective zero locus modulo a reciprocal distance sublevel.* Let
+$`X \subseteq \mathbb{C}\mathbb{P}^n` be the zero locus of a finite family of homogeneous
+polynomials, and suppose that its part outside the hyperplane $`\{x_i = 0\}` is a smooth affine
+complete intersection of complex dimension $`k = n - |\iota|`: the dehomogenized equations have
+surjective Jacobian at each of their common zeros. For almost every centre $`a`, with respect to any
+additive Haar measure, and every regular value $`\varepsilon > 0` of $`F` =
+{name}`Projectivization.affineChartInvOneAddDistSq` applied to $`i` and $`a` on the affine part, the
+relative singular homology $`H_j(X, X \cap \{F \le \varepsilon\}; R)` vanishes for every $`j < k`.
+No smoothness is assumed at the points of $`X \cap \{x_i = 0\}`. -/
 theorem ae_isZero_singularHomology_complexProjectiveZeroLocus_inter_setOf_le {ι : Type*}
     [Fintype ι] {p : ι → MvPolynomial (Fin (n + 1)) ℂ} {d : ι → ℕ}
     (hp : ∀ k, (p k).IsHomogeneous (d k)) (i : Fin (n + 1))

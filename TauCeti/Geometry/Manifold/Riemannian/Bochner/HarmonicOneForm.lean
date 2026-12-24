@@ -16,6 +16,8 @@ import TauCeti.Geometry.Manifold.Riemannian.OneForm.Basic
 import TauCeti.Geometry.Manifold.Riemannian.OneForm.Harmonic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 
+set_option doc.verso true
+
 /-!
 # Bochner vanishing in degree one
 
@@ -24,7 +26,7 @@ is the degree-one Bochner formula. The maximum principle applied to the norm of 
 dual proves vanishing under positive Ricci curvature. The global Coulomb decomposition
 supplies the closed and coclosed representative of each degree-one de Rham class.
 
-See L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, Theorem 12.2.5(b).
+See L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, Theorem 12.2.5(b).
 -/
 
 public section
@@ -40,9 +42,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Pointwise Bochner vanishing.** If a smooth function is harmonic near an interior point `x`,
-the squared norm of its gradient has a local maximum at `x`, and the Ricci tensor at `x` is
-positive on nonzero vectors, then its gradient vanishes at `x`. -/
+/-- *Pointwise Bochner vanishing.* If a smooth function is harmonic near an interior point
+{lean}`x`, the squared norm of its gradient has a local maximum at {lean}`x`, and the Ricci tensor
+at {lean}`x` is positive on nonzero vectors, then its gradient vanishes at {lean}`x`. -/
 theorem mgradient_eq_zero_of_isLocalMax_of_ricciTensor_pos {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hx : I.IsInteriorPoint x)
     (hΔ : laplaceBeltrami I f =ᶠ[𝓝 x] 0)
@@ -143,7 +145,7 @@ theorem subsingleton_deRhamCohomology_one_of_ricciTensor_pos_of_orientation
   exact ⟨g, (sub_eq_zero.1 hz).symm⟩
 
 
-/-- **Bochner vanishing in degree one.** A compact boundaryless Riemannian manifold with
+/-- *Bochner vanishing in degree one.* A compact boundaryless Riemannian manifold with
 positive Ricci curvature has trivial first de Rham cohomology. -/
 theorem subsingleton_deRhamCohomology_one_of_ricciTensor_pos
     (hRic : ∀ x (v : TangentSpace I x), v ≠ 0 →

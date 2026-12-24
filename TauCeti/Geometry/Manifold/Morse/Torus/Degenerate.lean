@@ -9,50 +9,61 @@ public import TauCeti.Geometry.Manifold.Morse.MinCriticalCount
 public import TauCeti.Geometry.Manifold.Morse.Torus.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.Pi
 import TauCeti.Geometry.Manifold.Morse.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A function with three critical points on the two-torus
 
-On the two-torus `T² = ∀ i : Fin 2, AddCircle (p i)`, with angles `θᵢ = 2π xᵢ / pᵢ`, the
-**sine sum**
+On the two-torus $`T^2 = \prod_{i : \operatorname{Fin} 2} \operatorname{AddCircle}(p_i)`, with
+angles $`\theta_i = 2\pi x_i / p_i`, the *sine sum*
 
-`torusSineSum p x = sin θ₀ + sin θ₁ + sin (θ₀ + θ₁)`
+$`\operatorname{torusSineSum}(p, x) = \sin \theta_0 + \sin \theta_1 + \sin (\theta_0 + \theta_1)`
 
-has exactly three critical points (`TauCeti.criticalPoints_torusSineSum`): the points with
-`θ₀ = θ₁ = π / 3` and `θ₀ = θ₁ = -π / 3`, where it takes the values `3√3 / 2` and `-3√3 / 2`, and
-the point with `θ₀ = θ₁ = π`, where it vanishes. Writing `u = e^{iθ₀}` and `v = e^{iθ₁}`, the two
-partial derivatives vanish exactly when `Re u + Re (u v) = 0` and `Re v + Re (u v) = 0`. Then
-`Re u = Re v`, so `v = u` or `v = ū`. If `v = ū` then `u v = 1` and `u = -1`; if `v = u` then
-`Re u + Re u² = 2 (Re u)² + Re u - 1 = 0`, so `Re u = 1 / 2` or `u = -1`.
+has exactly three critical points ({forward}`TauCeti.criticalPoints_torusSineSum`): the points with
+$`\theta_0 = \theta_1 = \pi / 3` and $`\theta_0 = \theta_1 = -\pi / 3`, where it takes the values
+$`3\sqrt{3} / 2` and $`-3\sqrt{3} / 2`, and the point with $`\theta_0 = \theta_1 = \pi`, where it
+vanishes. Writing $`u = e^{i\theta_0}` and $`v = e^{i\theta_1}`, the two partial derivatives vanish
+exactly when $`\operatorname{Re} u + \operatorname{Re}(u(v)) = 0` and
+$`\operatorname{Re} v + \operatorname{Re}(u(v)) = 0`. Then
+$`\operatorname{Re} u = \operatorname{Re} v`, so $`v = u` or {forward_lean}`v = ū`. If
+{forward_lean}`v = ū` then $`u v = 1` and $`u = -1`; if $`v = u` then
+$`\operatorname{Re} u + \operatorname{Re} u^2 = 2 (\operatorname{Re} u)^2 + \operatorname{Re} u - 1 = 0`,
+so $`\operatorname{Re} u = 1 / 2` or $`u = -1`.
 
-Every smooth function on `T²` has at least three critical points, by the Lusternik–Schnirelmann
-bound (`TauCeti.card_add_one_le_minCriticalCount_torus`), so the sine sum attains the minimal
-number of critical points: `c(T²) = 3` (`TauCeti.minCriticalCount_torus_fin_two`). Every Morse
-function on `T²` has at least four critical points, the sum of the Betti numbers
-(`TauCeti.IsMorse.two_pow_card_le_totalCriticalCount_torus`), so the sine sum is not a Morse
-function (`TauCeti.not_isMorse_torusSineSum`). So on `T²` the bound `c(M)` of the degenerate
-Arnold comparison (`TauCeti.SmoothTwoForm.DegenerateArnoldCriticalNumberStatement`) is `3`, strictly
-below the bound `4` of the nondegenerate Arnold conjecture, the sum of the Betti numbers.
+Every smooth function on $`T^2` has at least three critical points, by the Lusternik–Schnirelmann
+bound ({name}`TauCeti.card_add_one_le_minCriticalCount_torus`), so the sine sum attains the minimal
+number of critical points: $`c(T^2) = 3` ({forward}`TauCeti.minCriticalCount_torus_fin_two`). Every
+Morse function on $`T^2` has at least four critical points, the sum of the Betti numbers
+({name}`TauCeti.IsMorse.two_pow_card_le_totalCriticalCount_torus`), so the sine sum is not a Morse
+function ({forward}`TauCeti.not_isMorse_torusSineSum`). So on $`T^2` the bound $`c(M)` of the
+degenerate Arnold comparison
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Arnold")}`TauCeti.SmoothTwoForm.DegenerateArnoldCriticalNumberStatement`)
+is $`3`, strictly below the bound $`4` of the nondegenerate Arnold conjecture, the sum of the Betti
+numbers.
 
 ## Main declarations
 
-* `TauCeti.torusSineSum`: the function `sin θ₀ + sin θ₁ + sin (θ₀ + θ₁)` on the two-torus, with
-  `TauCeti.torusSineSum_coe` evaluating it at the class of a real vector.
-* `TauCeti.contMDiff_torusSineSum`: it is smooth.
-* `TauCeti.mem_criticalPoints_torusSineSum_iff` and `TauCeti.criticalPoints_torusSineSum`: its
-  critical points are the three diagonal points with angles `π`, `π / 3` and `-π / 3`.
-* `TauCeti.totalCriticalCount_torusSineSum`: it has exactly three critical points.
-* `TauCeti.not_isMorse_torusSineSum`: it is not a Morse function.
-* `TauCeti.minCriticalCount_torus_fin_two`: the minimal number of critical points of a smooth
-  function on the two-torus is `3`.
-* `TauCeti.minCriticalCount_torus_of_card_eq_two`: the same for the torus indexed by any type with
-  two elements, through the reindexing diffeomorphism `Diffeomorph.piCongrLeft`.
+* {forward}`TauCeti.torusSineSum`: the function
+  $`\sin \theta_0 + \sin \theta_1 + \sin (\theta_0 + \theta_1)` on the two-torus, with
+  {forward}`TauCeti.torusSineSum_coe` evaluating it at the class of a real vector.
+* {forward}`TauCeti.contMDiff_torusSineSum`: it is smooth.
+* {forward}`TauCeti.mem_criticalPoints_torusSineSum_iff` and
+  {forward}`TauCeti.criticalPoints_torusSineSum`: its critical points are the three diagonal points
+  with angles $`\pi`, $`\pi / 3` and $`-\pi / 3`.
+* {forward}`TauCeti.totalCriticalCount_torusSineSum`: it has exactly three critical points.
+* {forward}`TauCeti.not_isMorse_torusSineSum`: it is not a Morse function.
+* {forward}`TauCeti.minCriticalCount_torus_fin_two`: the minimal number of critical points of a
+  smooth function on the two-torus is $`3`.
+* {forward}`TauCeti.minCriticalCount_torus_of_card_eq_two`: the same for the torus indexed by any
+  type with two elements, through the reindexing diffeomorphism {name}`Diffeomorph.piCongrLeft`.
 
 ## References
 
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*, Mathematical
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_, Mathematical
   Surveys and Monographs 103, American Mathematical Society, 2003, Chapter 1.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 11, the Arnold conjecture and its degenerate form.
 -/
 
@@ -63,9 +74,10 @@ open scoped Manifold ContDiff Real
 
 namespace TauCeti
 
-/-- **The critical equations of the sine sum on the circle.** For `u = e^{iθ₀}` and `v = e^{iθ₁}`,
-the equations `cos θ₀ + cos (θ₀ + θ₁) = 0` and `cos θ₁ + cos (θ₀ + θ₁) = 0` hold exactly when
-`u = v` is `-1`, `e^{iπ/3}` or `e^{-iπ/3}`. -/
+/-- *The critical equations of the sine sum on the circle.* For $`u = e^{i\theta_0}` and
+$`v = e^{i\theta_1}`, the equations $`\cos \theta_0 + \cos (\theta_0 + \theta_1) = 0` and
+$`\cos \theta_1 + \cos (\theta_0 + \theta_1) = 0` hold exactly when $`u = v` is $`-1`, $`e^{i\pi/3}`
+or $`e^{-i\pi/3}`. -/
 private theorem re_add_re_mul_eq_zero_iff (u v : Circle) :
     (u : ℂ).re + ((u * v : Circle) : ℂ).re = 0 ∧ (v : ℂ).re + ((u * v : Circle) : ℂ).re = 0 ↔
       (u = Circle.exp π ∧ v = Circle.exp π) ∨
@@ -116,22 +128,23 @@ private theorem re_add_re_mul_eq_zero_iff (u v : Circle) :
 
 variable (p : Fin 2 → ℝ)
 
-/-- **The sine sum on the two-torus** `∀ i : Fin 2, AddCircle (p i)`: in the angles
-`θᵢ = 2π xᵢ / pᵢ`, the function `sin θ₀ + sin θ₁ + sin (θ₀ + θ₁)`, written with the imaginary
-parts of `AddCircle.toCircle`. -/
+/-- *The sine sum on the two-torus* {lean}`∀ i : Fin 2, AddCircle (p i)`: in the angles
+$`\theta_i = 2\pi x_i / p_i`, the function
+$`\sin \theta_0 + \sin \theta_1 + \sin (\theta_0 + \theta_1)`, written with the imaginary parts of
+{name}`AddCircle.toCircle`. -/
 noncomputable def torusSineSum (x : ∀ i, AddCircle (p i)) : ℝ :=
   (toCircle (x 0) : ℂ).im + (toCircle (x 1) : ℂ).im +
     ((toCircle (x 0) * toCircle (x 1) : Circle) : ℂ).im
 
-/-- The sine sum is the sum of the imaginary parts of `AddCircle.toCircle` of the two coordinates
-and of their product. -/
+/-- The sine sum is the sum of the imaginary parts of {name}`AddCircle.toCircle` of the two
+coordinates and of their product. -/
 theorem torusSineSum_def (x : ∀ i, AddCircle (p i)) :
     torusSineSum p x = (toCircle (x 0) : ℂ).im + (toCircle (x 1) : ℂ).im +
       ((toCircle (x 0) * toCircle (x 1) : Circle) : ℂ).im :=
   (rfl)
 
-/-- At the class of a real vector `t`, the sine sum is
-`sin (2π t₀ / p₀) + sin (2π t₁ / p₁) + sin (2π t₀ / p₀ + 2π t₁ / p₁)`. -/
+/-- At the class of a real vector {lean}`t`, the sine sum is
+$`\sin (2\pi t_0 / p_0) + \sin (2\pi t_1 / p_1) + \sin (2\pi t_0 / p_0 + 2\pi t_1 / p_1)`. -/
 @[simp]
 theorem torusSineSum_coe (t : Fin 2 → ℝ) :
     torusSineSum p (fun i ↦ (t i : AddCircle (p i))) =
@@ -142,9 +155,10 @@ theorem torusSineSum_coe (t : Fin 2 → ℝ) :
 
 variable [∀ i, Fact (0 < p i)]
 
-/-- **The sine sum in the preferred charts.** Near the image of `x` in its preferred chart, the
+/-- *The sine sum in the preferred charts.* Near the image of {lean}`x` in its preferred chart, the
 coordinate expression of the sine sum is
-`y ↦ sin (2π y₀ / p₀) + sin (2π y₁ / p₁) + sin (2π y₀ / p₀ + 2π y₁ / p₁)`. -/
+$`y \mapsto \sin (2\pi y_0 / p_0) + \sin (2\pi y_1 / p_1) + \sin (2\pi y_0 / p_0 + 2\pi y_1 / p_1)`.
+-/
 theorem torusSineSum_comp_extChartAt_symm_eventuallyEq (x : ∀ i, AddCircle (p i)) :
     torusSineSum p ∘ (extChartAt (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) x).symm
       =ᶠ[𝓝 (extChartAt (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) x x)]
@@ -162,8 +176,9 @@ theorem contMDiff_torusSineSum :
     ContDiffAt.congr_of_eventuallyEq (by fun_prop)
       (torusSineSum_comp_extChartAt_symm_eventuallyEq p x)
 
-/-- The derivative of `y ↦ sin (a y₀) + sin (b y₁) + sin (a y₀ + b y₁)` vanishes exactly when
-`cos (a y₀) + cos (a y₀ + b y₁)` and `cos (b y₁) + cos (a y₀ + b y₁)` vanish, for `a, b ≠ 0`. -/
+/-- The derivative of $`y \mapsto \sin (a y_0) + \sin (b y_1) + \sin (a y_0 + b y_1)` vanishes
+exactly when $`\cos(a(y_0)) + \cos(a(y_0) + b(y_1))` and $`\cos(b(y_1)) + \cos(a(y_0) + b(y_1))`
+vanish, for $`a, b \ne 0`. -/
 private theorem fderiv_sineSum_eq_zero_iff {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (y : Fin 2 → ℝ) :
     fderiv ℝ (fun y : Fin 2 → ℝ ↦ Real.sin (a * y 0) + Real.sin (b * y 1) +
         Real.sin (a * y 0 + b * y 1)) y = 0 ↔
@@ -194,9 +209,10 @@ private theorem fderiv_sineSum_eq_zero_iff {a b : ℝ} (ha : a ≠ 0) (hb : b �
     rw [hL, e₀, e₁, zero_apply]
     ring
 
-/-- **The critical equations of the sine sum.** A point `x` of the two-torus is a critical point of
-the sine sum exactly when `cos θ₀ + cos (θ₀ + θ₁) = 0` and `cos θ₁ + cos (θ₀ + θ₁) = 0`, written
-with the real parts of `u = e^{iθ₀}`, `v = e^{iθ₁}` and `u v`. -/
+/-- *The critical equations of the sine sum.* A point {lean}`x` of the two-torus is a critical point
+of the sine sum exactly when $`\cos \theta_0 + \cos (\theta_0 + \theta_1) = 0` and
+$`\cos \theta_1 + \cos (\theta_0 + \theta_1) = 0`, written with the real parts of
+$`u = e^{i\theta_0}`, $`v = e^{i\theta_1}` and $`u v`. -/
 private theorem mem_criticalPoints_torusSineSum_iff_re {x : ∀ i, AddCircle (p i)} :
     x ∈ criticalPoints (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) (torusSineSum p) ↔
       (toCircle (x 0) : ℂ).re + ((toCircle (x 0) * toCircle (x 1) : Circle) : ℂ).re = 0 ∧
@@ -212,21 +228,21 @@ private theorem mem_criticalPoints_torusSineSum_iff_re {x : ∀ i, AddCircle (p 
     toCircle_apply_mk, ← Circle.exp_add]
   simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
 
-/-- The angle `2π (q / 2) / q` is `π`. -/
+/-- The angle $`2\pi (q / 2) / q` is $`\pi`. -/
 private theorem two_pi_div_mul_half {q : ℝ} (hq : q ≠ 0) : 2 * π / q * (q / 2) = π := by
   field_simp
 
-/-- The angle `2π (q / 6) / q` is `π / 3`. -/
+/-- The angle $`2\pi (q / 6) / q` is $`\pi / 3`. -/
 private theorem two_pi_div_mul_sixth {q : ℝ} (hq : q ≠ 0) : 2 * π / q * (q / 6) = π / 3 := by
   field_simp; ring
 
-/-- The angle `2π (-(q / 6)) / q` is `-(π / 3)`. -/
+/-- The angle $`2\pi (-(q / 6)) / q` is $`-(\pi / 3)`. -/
 private theorem two_pi_div_mul_neg_sixth {q : ℝ} (hq : q ≠ 0) :
     2 * π / q * -(q / 6) = -(π / 3) := by
   field_simp; ring
 
-/-- **Critical points of the sine sum.** A point of the two-torus is a critical point of the sine
-sum exactly when its angles are both `π`, both `π / 3` or both `-π / 3`. -/
+/-- *Critical points of the sine sum.* A point of the two-torus is a critical point of the sine
+sum exactly when its angles are both $`\pi`, both $`\pi / 3` or both $`-\pi / 3`. -/
 theorem mem_criticalPoints_torusSineSum_iff {x : ∀ i, AddCircle (p i)} :
     x ∈ criticalPoints (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) (torusSineSum p) ↔
       x = (fun i ↦ ((p i / 2 : ℝ) : AddCircle (p i))) ∨
@@ -241,8 +257,8 @@ theorem mem_criticalPoints_torusSineSum_iff {x : ∀ i, AddCircle (p i)} :
   simp only [funext_iff, Fin.forall_fin_two, hcircle, two_pi_div_mul_half (hp _),
     two_pi_div_mul_sixth (hp _), two_pi_div_mul_neg_sixth (hp _)]
 
-/-- **The sine sum has three critical points**: the diagonal points of the two-torus with angles
-`π`, `π / 3` and `-π / 3`. -/
+/-- *The sine sum has three critical points*: the diagonal points of the two-torus with angles
+$`\pi`, $`\pi / 3` and $`-\pi / 3`. -/
 theorem criticalPoints_torusSineSum :
     criticalPoints (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) (torusSineSum p) =
       {fun i ↦ ((p i / 2 : ℝ) : AddCircle (p i)), fun i ↦ ((p i / 6 : ℝ) : AddCircle (p i)),
@@ -269,8 +285,8 @@ theorem totalCriticalCount_torusSineSum :
     simp only [h₁, h₂, h₃] at this <;>
     linarith
 
-/-- **The sine sum is not a Morse function**: every Morse function on the two-torus has at least
-`4` critical points (`TauCeti.IsMorse.two_pow_card_le_totalCriticalCount_torus`), and the sine sum
+/-- *The sine sum is not a Morse function*: every Morse function on the two-torus has at least $`4`
+critical points ({name}`TauCeti.IsMorse.two_pow_card_le_totalCriticalCount_torus`), and the sine sum
 has three. -/
 theorem not_isMorse_torusSineSum :
     ¬IsMorse (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) (torusSineSum p) := fun h ↦ by
@@ -278,10 +294,10 @@ theorem not_isMorse_torusSineSum :
   rw [totalCriticalCount_torusSineSum, Fintype.card_fin] at this
   norm_num at this
 
-/-- **The minimal number of critical points of the two-torus is `3`**: every smooth function on
-`T²` has at least three critical points by the Lusternik–Schnirelmann bound
-(`TauCeti.card_add_one_le_minCriticalCount_torus`), and the sine sum `TauCeti.torusSineSum` has
-exactly three. A Morse function has at least four. -/
+/-- *The minimal number of critical points of the two-torus is $`3`*: every smooth function on
+$`T^2` has at least three critical points by the Lusternik–Schnirelmann bound
+({name}`TauCeti.card_add_one_le_minCriticalCount_torus`), and the sine sum
+{name}`TauCeti.torusSineSum` has exactly three. A Morse function has at least four. -/
 theorem minCriticalCount_torus_fin_two :
     minCriticalCount (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) = 3 := by
   refine le_antisymm ?_ ?_
@@ -291,9 +307,9 @@ theorem minCriticalCount_torus_fin_two :
     rw [Fintype.card_fin]
     norm_num
 
-/-- **Every two-dimensional torus has `c = 3`.** For any index type `ι` with two elements, such as
-`Unit ⊕ Unit` for the standard symplectic two-torus, the minimal number of critical points of a
-smooth function on the torus `∀ i : ι, AddCircle (q i)` is `3`. -/
+/-- *Every two-dimensional torus has $`c = 3`.* For any index type {lean}`ι` with two elements, such
+as {lean}`Unit ⊕ Unit` for the standard symplectic two-torus, the minimal number of critical points
+of a smooth function on the torus {lean}`∀ i : ι, AddCircle (q i)` is $`3`. -/
 theorem minCriticalCount_torus_of_card_eq_two {ι : Type*} [Fintype ι] (hι : Fintype.card ι = 2)
     (q : ι → ℝ) [∀ i, Fact (0 < q i)] :
     minCriticalCount (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ i, AddCircle (q i)) = 3 := by

@@ -12,49 +12,57 @@ import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.Orientation.Cover.Chart
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frame orientations along stable and unstable manifolds in the orientation double cover
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold `M`, and `φ` a
-Morse chart at a critical point `x` in which `X` is linear. Orientations `op` and `op'` of the
-coordinates of negative and of positive weight orient the tangent space at every point `y` of the
-unstable manifold `W^u(x)`, through the unstable frame and the normal coordinates of the stable
-manifold of `-X` (`TauCeti.IsAdaptedPseudoGradient.unstableFrameOrientation`), and likewise at
-every point of the stable manifold `W^s(x)`
-(`TauCeti.IsAdaptedPseudoGradient.stableNormalOrientation`). No orientation of `M` is assumed.
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold $`M`, and
+$`\varphi` a Morse chart at a critical point $`x` in which $`X` is linear. Orientations
+$`\operatorname{op}` and $`\operatorname{op}'` of the coordinates of negative and of positive weight
+orient the tangent space at every point $`y` of the unstable manifold $`W^u(x)`, through the
+unstable frame and the normal coordinates of the stable manifold of $`-X`
+({name}`TauCeti.IsAdaptedPseudoGradient.unstableFrameOrientation`), and likewise at every point of
+the stable manifold $`W^s(x)` ({name}`TauCeti.IsAdaptedPseudoGradient.stableNormalOrientation`). No
+orientation of $`M` is assumed.
 
-This file shows that these orientations vary continuously: as maps from `W^u(x)`, respectively
-`W^s(x)`, to the orientation double cover of `M` they are continuous
-(`TauCeti.IsAdaptedPseudoGradient.continuous_mk_unstableFrameOrientation`,
-`TauCeti.IsAdaptedPseudoGradient.continuous_mk_stableNormalOrientation`). Consequently, along any
-path inside `W^u(x)`, transport of orientations
-(`TauCeti.VectorBundleOrientationCover.orientationTransport`, the monodromy of the orientation
+This file shows that these orientations vary continuously: as maps from $`W^u(x)`, respectively
+$`W^s(x)`, to the orientation double cover of $`M` they are continuous
+({forward}`TauCeti.IsAdaptedPseudoGradient.continuous_mk_unstableFrameOrientation`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.continuous_mk_stableNormalOrientation`). Consequently,
+along any path inside $`W^u(x)`, transport of orientations
+({name}`TauCeti.VectorBundleOrientationCover.orientationTransport`, the monodromy of the orientation
 double cover) carries the frame orientation at the start to the frame orientation at the end
-(`TauCeti.IsAdaptedPseudoGradient.orientationTransport_unstableFrameOrientation`), and likewise
-inside `W^s(x)` (`TauCeti.IsAdaptedPseudoGradient.orientationTransport_stableNormalOrientation`).
-On an oriented manifold this recovers the statement that the frame orientation agrees with the
-orientation of `M` everywhere on `W^u(x)` or nowhere
-(`TauCeti.IsAdaptedPseudoGradient.reindex_unstableFrameOrientation_eq_orientationAt_iff`); without
-an orientation, it identifies the twist of the orientation local system along a trajectory.
+({forward}`TauCeti.IsAdaptedPseudoGradient.orientationTransport_unstableFrameOrientation`), and
+likewise inside $`W^s(x)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.orientationTransport_stableNormalOrientation`). On an
+oriented manifold this recovers the statement that the frame orientation agrees with the orientation
+of $`M` everywhere on $`W^u(x)` or nowhere
+({name}`TauCeti.IsAdaptedPseudoGradient.reindex_unstableFrameOrientation_eq_orientationAt_iff`);
+without an orientation, it identifies the twist of the orientation local system along a trajectory.
 
-The proof reads the tangent spaces in a single chart. Near a point of `W^u(x)` one time `T` of
-linear backward flow serves all nearby points of `W^u(x)`, and in the chart `φ ∘ Φ_{-T}` the frame
-and the normal coordinates at each of these points are positive multiples of those at `x` read
-in `φ` (`TauCeti.IsAdaptedPseudoGradient.map_unstableFrameOrientation_eq`). So the frame
-orientations read as one fixed orientation of the model space through this chart, and a family
-read in this way near every point is continuous into the orientation double cover
-(`TauCeti.Manifold.OrientationCover.continuous_mk_of_forall_exists_map_mfderiv_eq`). The stable
-manifold is treated in the same way with the forward flow
-(`TauCeti.IsAdaptedPseudoGradient.map_stableNormalOrientation_eq`).
+The proof reads the tangent spaces in a single chart. Near a point of $`W^u(x)` one time $`T` of
+linear backward flow serves all nearby points of $`W^u(x)`, and in the chart
+$`\varphi \circ \Phi_{-T}` the frame and the normal coordinates at each of these points are positive
+multiples of those at $`x` read in $`\varphi`
+({name}`TauCeti.IsAdaptedPseudoGradient.map_unstableFrameOrientation_eq`). So the frame orientations
+read as one fixed orientation of the model space through this chart, and a family read in this way
+near every point is continuous into the orientation double cover
+({name}`TauCeti.Manifold.OrientationCover.continuous_mk_of_forall_exists_map_mfderiv_eq`). The
+stable manifold is treated in the same way with the forward flow
+({name}`TauCeti.IsAdaptedPseudoGradient.map_stableNormalOrientation_eq`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `continuous_mk_unstableFrameOrientation`, `continuous_mk_stableNormalOrientation`: the frame
-  orientations are continuous maps to the orientation double cover.
-* `orientationTransport_unstableFrameOrientation`, `orientationTransport_stableNormalOrientation`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.continuous_mk_unstableFrameOrientation)}`continuous_mk_unstableFrameOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.continuous_mk_stableNormalOrientation)}`continuous_mk_stableNormalOrientation`:
+  the frame orientations are continuous maps to the orientation double cover.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.orientationTransport_unstableFrameOrientation)}`orientationTransport_unstableFrameOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.orientationTransport_stableNormalOrientation)}`orientationTransport_stableNormalOrientation`:
   along a path in the unstable, respectively stable, manifold, orientation transport carries the
   frame orientation at the start to the frame orientation at the end.
 
@@ -62,7 +70,7 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient`:
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover).
 -/
 
@@ -82,8 +90,8 @@ namespace IsAdaptedPseudoGradient
 
 variable {hX : IsAdaptedPseudoGradient f X} {φ : MorseChart E f x}
 
-/-- The chart `φ ∘ Φ_t` of the `C¹` maximal atlas, defined at the points that the flow carries into
-the source of `φ` in time `t`. -/
+/-- The chart $`\varphi \circ \Phi_t` of the $`C^1` maximal atlas, defined at the points that the
+flow carries into the source of {lean}`φ` in time {lean}`t`. -/
 private theorem exists_mem_maximalAtlas_coe_eq_comp_flow (t : ℝ) :
     ∃ c ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M,
       c.source = hX.flow t ⁻¹' φ.toChart.source ∧ (c : M → E) = φ.toChart ∘ hX.flow t :=
@@ -101,9 +109,9 @@ include hφ
 
 /-! ### Continuity in the orientation double cover -/
 
-/-- **The frame orientations along the unstable manifold are continuous.** Reindexed to the
-dimension of `M`, the frame orientations of `T_y M` induced by `op` and `op'` form a continuous
-map from `W^u(x)` to the orientation double cover of `M`. -/
+/-- *The frame orientations along the unstable manifold are continuous.* Reindexed to the dimension
+of {lean}`M`, the frame orientations of $`T_y M` induced by {lean}`op` and {lean}`op'` form a
+continuous map from $`W^u(x)` to the orientation double cover of {lean}`M`. -/
 theorem continuous_mk_unstableFrameOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -130,9 +138,9 @@ theorem continuous_mk_unstableFrameOrientation (hf : IsMorse 𝓘(ℝ, E) f)
   exact map_unstableFrameOrientation_eq hφ hf hx op op' hxu z.property (hz z.property) L
     (hL.trans (by rw [hcoe])) eDx heDx
 
-/-- **The frame orientations along the stable manifold are continuous.** Reindexed to the
-dimension of `M`, the frame orientations of `T_y M` induced by `op'` and `op` form a continuous
-map from `W^s(x)` to the orientation double cover of `M`. -/
+/-- *The frame orientations along the stable manifold are continuous.* Reindexed to the dimension of
+{lean}`M`, the frame orientations of $`T_y M` induced by {lean}`op'` and {lean}`op` form a
+continuous map from $`W^s(x)` to the orientation double cover of {lean}`M`. -/
 theorem continuous_mk_stableNormalOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op' : Orientation ℝ ({i // (φ.neg hx).weight i < 0} → ℝ)
@@ -161,7 +169,7 @@ theorem continuous_mk_stableNormalOrientation (hf : IsMorse 𝓘(ℝ, E) f)
 
 /-! ### Transport along paths in the stable and unstable manifolds -/
 
-/-- **Orientation transport along the unstable manifold.** Along a path inside `W^u(x)`,
+/-- *Orientation transport along the unstable manifold.* Along a path inside $`W^u(x)`,
 orientation transport carries the frame orientation at the start to the frame orientation at the
 end. -/
 theorem orientationTransport_unstableFrameOrientation (hf : IsMorse 𝓘(ℝ, E) f)
@@ -181,7 +189,7 @@ theorem orientationTransport_unstableFrameOrientation (hf : IsMorse 𝓘(ℝ, E)
     (fun y ↦ Orientation.reindex ℝ _ e (unstableFrameOrientation hφ hf hx op op' y.property))
     (continuous_mk_unstableFrameOrientation hφ hf hx op op' e) γ hγ ha hb
 
-/-- **Orientation transport along the stable manifold.** Along a path inside `W^s(x)`,
+/-- *Orientation transport along the stable manifold.* Along a path inside $`W^s(x)`,
 orientation transport carries the frame orientation at the start to the frame orientation at the
 end. -/
 theorem orientationTransport_stableNormalOrientation (hf : IsMorse 𝓘(ℝ, E) f)

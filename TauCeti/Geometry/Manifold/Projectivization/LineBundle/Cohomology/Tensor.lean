@@ -8,16 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Tensor.Sum
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Dimension
 
+set_option doc.verso true
+
 /-!
 # Cohomology of a tensor twist of a split projective bundle
 
-Tensoring a finite split bundle by `𝒪(m)` shifts all summand degrees by `m`.
+Tensoring a finite split bundle by $`\mathcal{O}(m)` shifts all summand degrees by $`m`.
 On the projective line this gives the dimension of the first cohomology group and
 its precise vanishing threshold, including for the empty family of summands.
 
 ## References
 
-* Forster, *Lectures on Riemann Surfaces*, GTM 81, §§16–17.
+* Forster, _Lectures on Riemann Surfaces_, GTM 81, §§16–17.
 -/
 
 public noncomputable section
@@ -62,7 +64,7 @@ theorem twistSumTensorSectionIso_inv_app_apply {n : ℕ}
       (twistSumTensorEquiv k m x.val).symm (s x) :=
   holomorphicSectionSheaf.isoOfLinearEquiv_inv_app_apply _ _ _ s x
 
-/-- The analytic isomorphism shifting the degrees of a split bundle by `m` induces an
+/-- The analytic isomorphism shifting the degrees of a split bundle by {lean}`m` induces an
 isomorphism from the cohomology of the actual tensor bundle in every degree. -/
 def twistSumTensorCechIso (n q : ℕ) :
     holomorphicSectionCechCohomology 𝓘(ℂ, Fin n → ℂ) (ProjectiveTensor ℂ (ι → ℂ) ℂ)
@@ -84,7 +86,7 @@ theorem twistSumTensorCechIso_inv (n q : ℕ) :
       (Topology.cechCohomology _ (ModuleCat.{0} ℂ) q).map
         (twistSumTensorSectionIso k m n).inv.hom := (rfl)
 
-/-- Projection onto the summands of shifted degree at most `-2` identifies their biproduct
+/-- Projection onto the summands of shifted degree at most $`-2` identifies their biproduct
 in first cohomology with the entire first cohomology of the tensor bundle. -/
 def twistSumTensorCechOneIso :
     holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) (ProjectiveTensor ℂ (ι → ℂ) ℂ)
@@ -117,8 +119,8 @@ theorem ι_twistSumTensorCechOneIso_inv (i : {i // k i + m < -1}) :
   classical
   simp [twistSumTensorCechOneIso]
 
-/-- For a split bundle tensored by `𝒪(m)` on the projective line, each degree `k i`
-contributes exactly `max(-k i - m - 1, 0)` to the first cohomology dimension. -/
+/-- For a split bundle tensored by $`\mathcal{O}(m)` on the projective line, each degree $`k_i`
+contributes exactly $`\max(-k(i) - m - 1, 0)` to the first cohomology dimension. -/
 @[simp]
 theorem finrank_holomorphicSectionCechCohomology_one_twistSumTensor :
     Module.finrank ℂ (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ)
@@ -129,7 +131,7 @@ theorem finrank_holomorphicSectionCechCohomology_one_twistSumTensor :
     finrank_holomorphicSectionCechCohomology_one_twistSumCore]
 
 /-- The first cohomology of a tensor twist of a finite split bundle on the projective line
-vanishes exactly when the twist raises every summand degree to at least `-1`. -/
+vanishes exactly when the twist raises every summand degree to at least $`-1`. -/
 theorem isZero_holomorphicSectionCechCohomology_one_twistSumTensor_iff :
     IsZero (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) (ProjectiveTensor ℂ (ι → ℂ) ℂ)
       (fun x : ℙ ℂ (Fin 2 → ℂ) ↦ (twistSumCore k).Fiber x ⊗[ℂ] (twistCore m).Fiber x) 1) ↔

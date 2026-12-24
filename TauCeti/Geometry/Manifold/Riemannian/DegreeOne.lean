@@ -8,26 +8,33 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlternatingForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric duality of smooth one-forms on Riemannian manifolds
 
-On a Riemannian manifold `(M, g)`, a smooth real one-form `a : SmoothForm I M ℝ 1` defines at each
-point `x : M` a continuous linear functional
-`SmoothForm.degreeOneEquiv a x : TangentSpace I x →L[ℝ] ℝ` whose Riesz-dual tangent vector is
-`Riemannian.Tensor.rieszDual x (SmoothForm.degreeOneEquiv a x)`. This file bridges that musical
-identification with `TauCeti.alternatingFormEquiv` in degree `1`.
+On a Riemannian manifold $`(M, g)`, a smooth real one-form $`a`, an element of
+{name}`TauCeti.SmoothForm` of degree $`1` with values in $`\mathbb{R}` for $`I` and $`M` defines at
+each point $`x : M` a continuous $`\mathbb{R}`-linear functional
+$`\operatorname{degreeOneEquiv}(a, x) : T_x M \to \mathbb{R}` whose Riesz-dual tangent vector is
+{name}`Riemannian.Tensor.rieszDual` at $`x` of {name}`TauCeti.SmoothForm.degreeOneEquiv` applied to
+$`a` and $`x`. This file bridges that musical identification with
+{name}`TauCeti.alternatingFormEquiv` in degree $`1`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.alternatingFormEquiv_rieszDual_degreeOneEquiv`: under
-  `TauCeti.alternatingFormEquiv`, the `1`-vector `ιMulti ℝ 1 ![(a_x)♯]` maps to `a.1 x`.
-* `TauCeti.SmoothForm.alternatingFormInner_eq_inner_rieszDual`: the pointwise inner product of
-  two one-forms is the inner product of their Riesz-dual tangent vectors.
+* {forward}`TauCeti.SmoothForm.alternatingFormEquiv_rieszDual_degreeOneEquiv`: under
+  {name}`TauCeti.alternatingFormEquiv`, the $`1`-vector
+  $`\operatorname{\iota Multi}(\mathbb{R}, 1, ![(a_x)^\sharp])` maps to
+  the value $`a(x)` at $`x` of the underlying section of $`a`.
+* {forward}`TauCeti.SmoothForm.alternatingFormInner_eq_inner_rieszDual`: the pointwise inner product
+  of two one-forms is the inner product of their Riesz-dual tangent vectors.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Graduate Texts in Mathematics 176,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Graduate Texts in Mathematics 176,
   Springer, 2018, Chapter 2.
 -/
 
@@ -45,8 +52,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [FiniteDimensional ℝ E] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- Under `alternatingFormEquiv`, a smooth one-form at `x` corresponds to the tangent vector given
-by the Riesz dual of `SmoothForm.degreeOneEquiv`. -/
+/-- Under {name}`alternatingFormEquiv`, a smooth one-form at {lean}`x` corresponds to the tangent
+vector given by the Riesz dual of {name}`SmoothForm.degreeOneEquiv`. -/
 theorem alternatingFormEquiv_rieszDual_degreeOneEquiv (a : SmoothForm I M ℝ 1) (x : M) :
     (letI : FiniteDimensional ℝ (TangentSpace I x) :=
       VectorBundle.finiteDimensional ℝ E (TangentSpace I) x
@@ -62,7 +69,8 @@ theorem alternatingFormEquiv_rieszDual_degreeOneEquiv (a : SmoothForm I M ℝ 1)
     degreeOneEquiv_apply_apply_vec, hw]
 
 /-- The pointwise inner product of two smooth one-forms is the inner product of their Riesz-dual
-tangent vectors: `⟨a_x, b_x⟩ = ⟪(a_x)♯, (b_x)♯⟫`. -/
+tangent vectors:
+$`\langle a_x, b_x\rangle = \langle\!\langle (a_x)^\sharp, (b_x)^\sharp\rangle\!\rangle`. -/
 theorem alternatingFormInner_eq_inner_rieszDual (a b : SmoothForm I M ℝ 1) (x : M) :
     (letI : FiniteDimensional ℝ (TangentSpace I x) :=
       VectorBundle.finiteDimensional ℝ E (TangentSpace I) x

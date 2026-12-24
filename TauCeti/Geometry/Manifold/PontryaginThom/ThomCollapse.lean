@@ -9,74 +9,82 @@ public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FramedTube
 public import TauCeti.Topology.Compactification.OnePoint.Collapse
 public import TauCeti.Topology.Compactification.OnePoint.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shriek map of a framed submanifold through its Thom space
 
-Let `τ : S × V → B` be a framed tube around a compact submanifold `f : S → B` of codimension
-`k = dim V`, in a Hausdorff space `B`. The one-point compactification `OnePoint (S × V)` of the
-trivial bundle is its Thom space `S₊ ∧ Sᵏ`, and the **Thom collapse**
-`c_S : B → OnePoint (S × V)` (`TauCeti.thomCollapse`) sends `τ (x, v)` to `(x, v)` and every point
-outside the tube to `∞`. Following it by the projection `OnePoint (S × V) → OnePoint V` gives the
-Pontryagin–Thom collapse onto the sphere (`TauCeti.map_snd_thomCollapse`).
+Let $`\tau : S \times V \to B` be a framed tube around a compact submanifold $`f : S \to B` of
+codimension $`k = \dim V`, in a Hausdorff space $`B`. The one-point compactification
+{forward_lean}`OnePoint (S × V)` of the trivial bundle is its Thom space $`S_+ \land S^k`, and the
+*Thom collapse* $`c_S : B \to \operatorname{OnePoint}(S \times V)` ({forward}`TauCeti.thomCollapse`)
+sends $`\tau (x, v)` to $`(x, v)` and every point outside the tube to $`\infty`. Following it by the
+projection {forward_lean}`OnePoint (S × V) → OnePoint V` gives the Pontryagin–Thom collapse onto the
+sphere ({forward}`TauCeti.map_snd_thomCollapse`).
 
-The Thom space carries the framed tube `S × V → OnePoint (S × V)` around its zero section
-(`TauCeti.isFramedTube_onePoint_coe`), whose complement is contractible
-(`TauCeti.contractibleSpace_compl_range_onePoint_zeroSection`). So the homology of the Thom space
-in a positive degree `n + k` is its homology relative to that complement, which is the shifted
-homology of the zero section:
+The Thom space carries the framed tube {forward_lean}`S × V → OnePoint (S × V)` around its zero
+section ({forward}`TauCeti.isFramedTube_onePoint_coe`), whose complement is contractible
+({name}`TauCeti.contractibleSpace_compl_range_onePoint_zeroSection`). So the homology of the Thom
+space in a positive degree $`n + k` is its homology relative to that complement, which is the
+shifted homology of the zero section:
 
-`H_{n+k}(OnePoint (S × V)) ≅ H_{n+k}(OnePoint (S × V), OnePoint (S × V) ∖ S) ≅ Hₙ(S)`
+$`H_{n+k}(\operatorname{OnePoint}(S \times V)) \cong H_{n+k}(\operatorname{OnePoint}(S \times V), \operatorname{OnePoint}(S \times V) \setminus S) \cong H_n(S)`
 
-(`TauCeti.TopCat.onePointProdHomologyIso`). This is the Thom isomorphism of the trivial bundle, read
-on its Thom space.
+({forward}`TauCeti.TopCat.onePointProdHomologyIso`). This is the Thom isomorphism of the trivial
+bundle, read on its Thom space.
 
-The **shriek map** `i_! : H_{n+k}(B) → Hₙ(f(S))` of the framed submanifold is the map to the
-homology of `B` relative to the complement of the core, followed by the local homology along the
-core (`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`). It is the map induced by the Thom
-collapse, followed by the Thom isomorphism of the Thom space and the map induced by the core
-`f : S → f(S)` (`TauCeti.IsFramedTube.coreHom`)
-(`TauCeti.TopCat.singularHomologyπ_comp_singularHomologyComplPreimageCoreIso_hom`):
+The *shriek map* $`i_! : H_{n+k}(B) \to H_n(f(S))` of the framed submanifold is the map to the
+homology of $`B` relative to the complement of the core, followed by the local homology along the
+core ({name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`). It is the map induced by the
+Thom collapse, followed by the Thom isomorphism of the Thom space and the map induced by the core
+$`f : S \to f(S)` ({name}`TauCeti.IsFramedTube.coreHom`)
+({forward}`TauCeti.TopCat.singularHomologyπ_comp_singularHomologyComplPreimageCoreIso_hom`):
 
-`i_! = f_* ∘ (Thom isomorphism) ∘ (c_S)_*`.
+$`i_! = f_* \circ (\text{Thom isomorphism}) \circ (c_S)_*`.
 
 This is how the shriek map of a closed submanifold is computed from its Pontryagin–Thom collapse.
 The local homology along the core needs no orientation and no fundamental class: Poincaré duality
-enters only when `i_!` is compared with `[S] ⌢ i^* D_B⁻¹`.
+enters only when $`i_!` is compared with $`[S] \frown i^* D_B^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.thomCollapse τ`: the collapse of `B` onto the Thom space `OnePoint (S × V)`, and
-  `TauCeti.IsFramedTube.thomCollapseHom`, the same as a morphism of topological spaces.
-* `TauCeti.TopCat.onePointProdHomologyIso`: `H_{n+k}(OnePoint (S × V)) ≅ Hₙ(S)` in positive degrees.
+* {forward_lean}`TauCeti.thomCollapse τ`: the collapse of $`B` onto the Thom space
+  {forward_lean}`OnePoint (S × V)`, and {forward}`TauCeti.IsFramedTube.thomCollapseHom`, the same as
+  a morphism of topological spaces.
+* {forward}`TauCeti.TopCat.onePointProdHomologyIso`:
+  $`H_{n+k}(\operatorname{OnePoint}(S \times V)) \cong H_n(S)` in positive degrees.
 
 ## Main results
 
-* `TauCeti.continuous_thomCollapse`: the Thom collapse is continuous.
-* `TauCeti.map_snd_thomCollapse`: the Thom collapse followed by the projection is the
+* {forward}`TauCeti.continuous_thomCollapse`: the Thom collapse is continuous.
+* {forward}`TauCeti.map_snd_thomCollapse`: the Thom collapse followed by the projection is the
   Pontryagin–Thom collapse onto the sphere.
-* `TauCeti.TopCat.onePointProdHomologyIso_hom_comp_map_coreHom`: the Thom isomorphism of the Thom
-  space, read in its zero section, is the local homology along the zero section.
-* `TauCeti.TopCat.singularHomologyπ_comp_singularHomologyComplPreimageCoreIso_hom`: the shriek map
-  of the core is the Thom collapse followed by the Thom isomorphism of the Thom space and the map
-  induced by the core.
+* {forward}`TauCeti.TopCat.onePointProdHomologyIso_hom_comp_map_coreHom`: the Thom isomorphism of
+  the Thom space, read in its zero section, is the local homology along the zero section.
+* {forward}`TauCeti.TopCat.singularHomologyπ_comp_singularHomologyComplPreimageCoreIso_hom`: the
+  shriek map of the core is the Thom collapse followed by the Thom isomorphism of the Thom space and
+  the map induced by the core.
 
 ## Implementation notes
 
-For compact `S` the one-point compactification `OnePoint (S × V)` is homeomorphic to the disc
-bundle modulo the sphere bundle, the model `TauCeti.thomSpace` of the Thom space of a general
-vector bundle. The one-point model is used here because the Thom collapse is then a
-`TauCeti.onePointCollapse`, like the Pontryagin–Thom collapse `TauCeti.pontryaginThomCollapse`
-onto `OnePoint V`, and the two are related by the projection `OnePoint (S × V) → OnePoint V`.
+For compact $`S` the one-point compactification {forward_lean}`OnePoint (S × V)` is homeomorphic to
+the disc bundle modulo the sphere bundle, the model
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.Space")}`TauCeti.thomSpace` of the Thom space of
+a general vector bundle. The one-point model is used here because the Thom collapse is then a
+{name}`TauCeti.onePointCollapse`, like the Pontryagin–Thom collapse
+{name}`TauCeti.pontryaginThomCollapse` onto {forward_lean}`OnePoint V`, and the two are related by
+the projection {forward_lean}`OnePoint (S × V) → OnePoint V`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Remark 9.2.5 (the shriek map of
   a closed submanifold is the Thom isomorphism of its tube).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.D (Thom spaces and the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.D (Thom spaces and the
   Thom isomorphism).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §18.
 -/
 
@@ -96,15 +104,16 @@ section Collapse
 
 variable {S V M : Type*}
 
-/-- The **Thom collapse** of a tube `τ : S × V → M` onto the Thom space `OnePoint (S × V)`: the
-point `τ (x, v)` goes to `(x, v)`, and every point outside the tube goes to `∞`. It is continuous
-when `τ` is an open embedding into a Hausdorff space (`TauCeti.continuous_thomCollapse`). -/
+/-- The *Thom collapse* of a tube $`\tau : S \times V \to M` onto the Thom space
+{lean}`OnePoint (S × V)`: the point $`\tau (x, v)` goes to $`(x, v)`, and every point outside the
+tube goes to $`\infty`. It is continuous when {lean}`τ` is an open embedding into a Hausdorff space
+({forward}`TauCeti.continuous_thomCollapse`). -/
 def thomCollapse (τ : S × V → M) : M → OnePoint (S × V) :=
   onePointCollapse τ id
 
 variable {τ : S × V → M}
 
-/-- The Thom collapse is the collapse `TauCeti.onePointCollapse τ id`. -/
+/-- The Thom collapse is the collapse {lean}`TauCeti.onePointCollapse τ id`. -/
 theorem thomCollapse_eq_onePointCollapse : thomCollapse τ = onePointCollapse τ id :=
   (rfl)
 
@@ -116,19 +125,20 @@ theorem thomCollapse_apply (hτ : Injective τ) (z : S × V) : thomCollapse τ (
 theorem thomCollapse_of_notMem_range {m : M} (hm : m ∉ range τ) : thomCollapse τ m = ∞ :=
   onePointCollapse_of_notMem_range hm
 
-/-- The Thom collapse sends exactly the points outside the tube to `∞`. -/
+/-- The Thom collapse sends exactly the points outside the tube to $`\infty`. -/
 theorem thomCollapse_eq_infty_iff (hτ : Injective τ) {m : M} :
     thomCollapse τ m = ∞ ↔ m ∉ range τ :=
   onePointCollapse_eq_infty_iff hτ
 
-/-- The Thom collapse sends `m` to the point `z` of `S × V` exactly when `m = τ z`. -/
+/-- The Thom collapse sends {lean}`m` to the point {lean}`z` of $`S \times V` exactly when
+{lean}`m = τ z`. -/
 theorem thomCollapse_eq_coe_iff (hτ : Injective τ) {m : M} {z : S × V} :
     thomCollapse τ m = z ↔ τ z = m := by
   rw [thomCollapse, onePointCollapse_eq_coe_iff hτ]
   exact ⟨fun ⟨_, hz, hm⟩ ↦ hz ▸ hm, fun hm ↦ ⟨z, rfl, hm⟩⟩
 
-/-- The Thom collapse followed by the projection `OnePoint (S × V) → OnePoint V` is the
-Pontryagin–Thom collapse onto `OnePoint V`. -/
+/-- The Thom collapse followed by the projection {lean}`OnePoint (S × V) → OnePoint V` is the
+Pontryagin–Thom collapse onto {lean}`OnePoint V`. -/
 theorem map_snd_thomCollapse (hτ : Injective τ) (m : M) :
     OnePoint.map Prod.snd (thomCollapse τ m) = pontryaginThomCollapse τ m := by
   rw [thomCollapse_eq_onePointCollapse, pontryaginThomCollapse_eq_onePointCollapse]
@@ -136,7 +146,7 @@ theorem map_snd_thomCollapse (hτ : Injective τ) (m : M) :
 
 variable [TopologicalSpace S] [TopologicalSpace V] [TopologicalSpace M]
 
-/-- The Thom collapse of an open embedding `τ : S × V → M` into a Hausdorff space is
+/-- The Thom collapse of an open embedding $`\tau : S \times V \to M` into a Hausdorff space is
 continuous. -/
 theorem continuous_thomCollapse [T2Space M] (hτ : IsOpenEmbedding τ) :
     Continuous (thomCollapse τ) :=
@@ -144,8 +154,8 @@ theorem continuous_thomCollapse [T2Space M] (hτ : IsOpenEmbedding τ) :
 
 variable [Zero V]
 
-/-- The Thom space `OnePoint (S × V)` is a framed tube around its zero section `x ↦ (x, 0)`, through
-the inclusion of `S × V`. -/
+/-- The Thom space {lean}`OnePoint (S × V)` is a framed tube around its zero section
+$`x \mapsto (x, 0)`, through the inclusion of $`S \times V`. -/
 theorem isFramedTube_onePoint_coe :
     IsFramedTube (fun x : S ↦ ((x, (0 : V)) : OnePoint (S × V))) ((↑) : S × V → OnePoint (S × V)) :=
   ⟨isOpenEmbedding_coe, fun _ ↦ rfl⟩
@@ -203,12 +213,12 @@ theorem isIso_singularHomologyπ_onePointProd (m : ℕ) :
   @TopPair.isIso_singularHomologyπ_of_contractibleSpace _ _ _ _ _ M
     contractibleSpace_compl_range_onePoint_zeroSection m
 
-/-- **The Thom isomorphism of a trivial bundle, on its Thom space.** For a compact Hausdorff space
-`S` and a real normed space `V` of finite dimension `k`, the homology of the Thom space
-`OnePoint (S × V)` in a positive degree `n + k` is the homology of `S` in degree `n`. It is the
-quotient map onto the homology relative to the complement of the zero section, an isomorphism
-because that complement is contractible, followed by the Thom isomorphism along the zero section
-(`TauCeti.TopCat.singularHomologyComplRangeIso`). -/
+/-- *The Thom isomorphism of a trivial bundle, on its Thom space.* For a compact Hausdorff space
+{lean}`S` and a real normed space {lean}`V` of finite dimension $`k`, the homology of the Thom space
+{lean}`OnePoint (S × V)` in a positive degree $`n + k` is the homology of {lean}`S` in degree
+{lean}`n`. It is the quotient map onto the homology relative to the complement of the zero section,
+an isomorphism because that complement is contractible, followed by the Thom isomorphism along the
+zero section ({name}`TauCeti.TopCat.singularHomologyComplRangeIso`). -/
 def onePointProdHomologyIso (n m : ℕ) (h : n + finrank ℝ V = m + 1) :
     (_root_.TopCat.toSSet.obj (_root_.TopCat.of (OnePoint (S × V)))).homology M (m + 1) ≅
       ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) n).obj M).obj
@@ -217,9 +227,9 @@ def onePointProdHomologyIso (n m : ℕ) (h : n + finrank ℝ V = m + 1) :
     singularHomologyComplRangeIso isFramedTube_onePoint_coe M
       isFramedTube_onePoint_coe.isClosed_range one_pos n (m + 1) h
 
-/-- The forward morphism of `TauCeti.TopCat.onePointProdHomologyIso` is the quotient map onto
+/-- The forward morphism of {name}`TauCeti.TopCat.onePointProdHomologyIso` is the quotient map onto
 the homology relative to the complement of the zero section, followed by the Thom isomorphism
-along the zero section (`TauCeti.TopCat.singularHomologyComplRangeIso`). -/
+along the zero section ({name}`TauCeti.TopCat.singularHomologyComplRangeIso`). -/
 @[reassoc]
 lemma onePointProdHomologyIso_hom (n m : ℕ) (h : n + finrank ℝ V = m + 1) :
     (onePointProdHomologyIso M n m h).hom =
@@ -231,8 +241,8 @@ lemma onePointProdHomologyIso_hom (n m : ℕ) (h : n + finrank ℝ V = m + 1) :
   -- of `π` with `OnePoint (S × V)`.
   (rfl)
 
-/-- `TauCeti.TopCat.onePointProdHomologyIso`, read in the zero section of the Thom space, is the
-quotient map onto the homology relative to the complement of the zero section followed by the
+/-- {name}`TauCeti.TopCat.onePointProdHomologyIso`, read in the zero section of the Thom space, is
+the quotient map onto the homology relative to the complement of the zero section followed by the
 local homology along the zero section. -/
 @[reassoc]
 lemma onePointProdHomologyIso_hom_comp_map_coreHom (n m : ℕ) (h : n + finrank ℝ V = m + 1) :
@@ -263,9 +273,9 @@ variable [CompactSpace S] [T2Space S] [NormedSpace ℝ V] [FiniteDimensional ℝ
   [Ring R] (M : ModuleCat.{u} R)
 
 omit [CompactSpace S] [T2Space S] [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- The Thom collapse sends the point `f x` of the core to the point `(x, 0)` of the zero section,
-so its restriction to the cores, followed by the identification of the zero section with `S` and
-the core `S → f(S)`, is the identity of the core. -/
+/-- The Thom collapse sends the point $`f(x)` of the core to the point $`(x, 0)` of the zero
+section, so its restriction to the cores, followed by the identification of the zero section with
+{lean}`S` and the core $`S \to f(S)`, is the identity of the core. -/
 private lemma preimageMapOver_thomCollapseHom_comp_coreHom
     (hg : hτ.thomCollapseHom ≫ 𝟙 _ = 𝟙 B ≫ hτ.thomCollapseHom)
     (hs : ∀ x v, hτ.thomCollapseHom (τ (x, v)) = ((x, v) : OnePoint (S × V))) :
@@ -290,14 +300,15 @@ private lemma preimageMapOver_thomCollapseHom_comp_coreHom
     Homeomorph.coe_toContinuousMap, hx, ConcreteCategory.id_apply]
   exact hτ.coe_coreHom_apply x
 
-/-- **The shriek map of a framed submanifold is the Thom collapse followed by the Thom
-isomorphism.** Let `τ : S × V → B` be a framed tube around `f : S → B`, with `S` compact
-Hausdorff and `B` Hausdorff, and let `m + 1 = n + dim V`. The shriek map
-`H_{m+1}(B) → Hₙ(f(S))`, the map to the homology of `B` relative to the complement of the core
-followed by the local homology along the core
-(`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`), is the map induced by the Thom collapse
-`B → OnePoint (S × V)`, followed by the Thom isomorphism `H_{m+1}(OnePoint (S × V)) ≅ Hₙ(S)` of
-the Thom space (`TauCeti.TopCat.onePointProdHomologyIso`) and the map induced by `f : S → f(S)`. -/
+/-- *The shriek map of a framed submanifold is the Thom collapse followed by the Thom isomorphism.*
+Let $`\tau : S \times V \to B` be a framed tube around $`f : S \to B`, with {lean}`S` compact
+Hausdorff and {lean}`B` Hausdorff, and let $`m + 1 = n + \dim V`. The shriek map
+$`H_{m+1}(B) \to H_n(f(S))`, the map to the homology of {lean}`B` relative to the complement of the
+core followed by the local homology along the core
+({name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`), is the map induced by the Thom
+collapse {lean}`B → OnePoint (S × V)`, followed by the Thom isomorphism
+$`H_{m+1}(\operatorname{OnePoint}(S \times V)) \cong H_n(S)` of the Thom space
+({name}`TauCeti.TopCat.onePointProdHomologyIso`) and the map induced by $`f : S \to f(S)`. -/
 theorem singularHomologyπ_comp_singularHomologyComplPreimageCoreIso_hom (n m : ℕ)
     (h : n + finrank ℝ V = m + 1) :
     (TopPair.ofSubset ((𝟙 B) ⁻¹' range f)ᶜ).singularHomologyπ M (m + 1) ≫

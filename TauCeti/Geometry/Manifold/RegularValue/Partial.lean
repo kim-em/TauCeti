@@ -6,33 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.RegularValue.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Onto partial derivatives form an open set
 
-For a map `F : S × M → N` of two variables, the derivative of the slice `s ↦ F (s, x)` at `s` is
-onto exactly when `(s, x)` is a regular point of `p ↦ (F p, p.2) : S × M → N × M`
-(`TauCeti.isRegularPoint_prodMk_snd_iff`): the second component accounts for every direction of
-`M`, so the first one only has to reach the directions of `N` missed by the derivative in `x`.
-Regular points of a `C¹` map into a finite-dimensional manifold form an open set
-(`TauCeti.isOpen_setOf_isRegularPoint`), so for a `C¹` map `F` whose second factor `M` and target
-`N` are finite-dimensional, the points `(s, x)` at which the derivative in `s` is onto form an open
-set (`TauCeti.isOpen_setOf_surjective_mfderiv_left`).
+For a map $`F : S \times M \to N` of two variables, the derivative of the slice
+$`s \mapsto F (s, x)` at $`s` is onto exactly when $`(s, x)` is a regular point of
+$`p \mapsto (F(p), p_2) : S \times M \to N \times M`
+({forward}`TauCeti.isRegularPoint_prodMk_snd_iff`): the second component accounts for every
+direction of $`M`, so the first one only has to reach the directions of $`N` missed by the
+derivative in $`x`. Regular points of a $`C^1` map into a finite-dimensional manifold form an open
+set ({name}`TauCeti.isOpen_setOf_isRegularPoint`), so for a $`C^1` map $`F` whose second factor $`M`
+and target $`N` are finite-dimensional, the points $`(s, x)` at which the derivative in $`s` is onto
+form an open set ({forward}`TauCeti.isOpen_setOf_surjective_mfderiv_left`).
 
-This is the openness used for families of maps `F (·, x)` parametrized by `x` that move every
+This is the openness used for families of maps $`F (\cdot, x)` parametrized by $`x` that move every
 point in all directions: once the derivative in the parameter is onto along a compact set of
-points `x` at one parameter, it stays onto for nearby parameters.
+points $`x` at one parameter, it stays onto for nearby parameters.
 
 ## Main results
 
-* `TauCeti.isRegularPoint_prodMk_snd_iff`: `(s, x)` is a regular point of `p ↦ (F p, p.2)`
-  exactly when the derivative of `F (·, x)` at `s` is onto.
-* `TauCeti.isOpen_setOf_surjective_mfderiv_left`: for a `C¹` map, the points at which the
+* {forward}`TauCeti.isRegularPoint_prodMk_snd_iff`: $`(s, x)` is a regular point of
+  $`p \mapsto (F(p), p_2)` exactly when the derivative of $`F (\cdot, x)` at $`s` is onto.
+* {forward}`TauCeti.isOpen_setOf_surjective_mfderiv_left`: for a $`C^1` map, the points at which the
   derivative in the first variable is onto form an open set.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 4.1 (submersion points form an open set).
 -/
 
@@ -55,9 +59,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {F : S × M → N}
 
-/-- **Regular points of `p ↦ (F p, p.2)`.** For a map `F : S × M → N` differentiable at `p`, the
-point `p` is a regular point of `p ↦ (F p, p.2)` exactly when the derivative of the slice
-`s ↦ F (s, p.2)` at `p.1` is onto. -/
+/-- *Regular points of $`p \mapsto (F(p), p_2)`.* For a map $`F : S \times M \to N` differentiable
+at {lean}`p`, the point {lean}`p` is a regular point of $`p \mapsto (F(p), p_2)` exactly when the
+derivative of the slice {lean}`fun s ↦ F (s, p.2)` at {lean}`p.1` is onto. -/
 theorem isRegularPoint_prodMk_snd_iff {p : S × M} (hF : MDifferentiableAt (IS.prod I) J F p) :
     IsRegularPoint (IS.prod I) (J.prod I) (fun q : S × M ↦ (F q, q.2)) p ↔
       Surjective (mfderiv IS J (fun s ↦ F (s, p.2)) p.1) := by
@@ -86,9 +90,9 @@ theorem isRegularPoint_prodMk_snd_iff {p : S × M} (hF : MDifferentiableAt (IS.p
     exact ⟨(τ, w.2), (key _).trans
       (Prod.ext ((congrArg (· + B w.2) hτ).trans (sub_add_cancel _ _)) rfl)⟩
 
-/-- **Onto partial derivatives form an open set.** For a `C¹` map `F : S × M → N`, with `M` and
-`N` modelled on finite-dimensional spaces, the points `(s, x)` at which the derivative of the slice
-`F (·, x)` at `s` is onto form an open set. -/
+/-- *Onto partial derivatives form an open set.* For a $`C^1` map $`F : S \times M \to N`, with
+{lean}`M` and {lean}`N` modelled on finite-dimensional spaces, the points $`(s, x)` at which the
+derivative of the slice $`F (\cdot, x)` at $`s` is onto form an open set. -/
 theorem isOpen_setOf_surjective_mfderiv_left [CompleteSpace 𝕜] [IsManifold IS 1 S]
     [IsManifold I 1 M] [IsManifold J 1 N] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E']
     {n : ℕ∞ω} (hF : ContMDiff (IS.prod I) J n F) (hn : 1 ≤ n) :

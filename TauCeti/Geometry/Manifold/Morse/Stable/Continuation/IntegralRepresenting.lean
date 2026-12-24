@@ -9,61 +9,70 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Orientation
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Representing
 import TauCeti.Data.Set.Image
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Representing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral representing continuation chain systems of the Morse continuation spaces
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them forming a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let `𝔬₀ : TauCeti.MorseOrientation f₀ X₀`
-and `𝔬₁ : TauCeti.MorseOrientation f₁ X₁` orient their unstable manifolds. The continuation spaces
-`N(x, y)` along the identity of `M` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`)
-carry representing continuation chain systems with coefficients in a ring whose only unit is `1`,
-such as `ZMod 2` (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`).
-This file gives them with integral coefficients when every continuation space has dimension at
-most one, `ind x ≤ ind y + 1`, as for Morse functions on the circle.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them forming a Morse–Smale pair
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let
+$`\mathfrak{o}_0 : \operatorname{MorseOrientation}(f_0, X_0)` and
+$`\mathfrak{o}_1 : \operatorname{MorseOrientation}(f_1, X_1)` orient their unstable manifolds. The
+continuation spaces $`N(x, y)` along the identity of $`M`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) carry representing continuation
+chain systems with coefficients in a ring whose only unit is $`1`, such as {lean}`ZMod 2` (in the
+namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one)}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`).
+This file gives them with integral coefficients when every continuation space has dimension at most
+one, $`\operatorname{ind}(x) \le \operatorname{ind}(y) + 1`, as for Morse functions on the circle.
 
 With integral coefficients the fundamental classes are those of orientations of the unbroken
 configurations, and the existence theorem
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`) asks that along
-the interior of each face the product orientation be the boundary orientation, with no sign on the
-faces `L₀(x, z) × N(z, y)` at the source and the sign `(-1) ^ (ind x - ind w - 1)` on the faces
-`N(x, w) × L₁(w, y)` at the target. In dimension at most one these relations hold for the
-following orientations:
+({name}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`) asks that
+along the interior of each face the product orientation be the boundary orientation, with no sign on
+the faces $`L_0(x, z) \times N(z, y)` at the source and the sign
+$`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(w) - 1}` on the faces $`N(x, w) \times L_1(w, y)`
+at the target. In dimension at most one these relations hold for the following orientations:
 
-* the rigid trajectories of `X₀` and of `X₁` and the rigid configurations are oriented by their
-  signs (`IsMorseSmale.rigidTrajectoryOrientation`,
-  `IsMorseSmalePair.rigidContinuationOrientation`);
-* the one-dimensional continuation spaces are oriented so that the boundary orientation is the
-  sign of each configuration broken at the source and minus the sign of each configuration broken
-  at the target
-  (`IsMorseSmalePair.exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul`).
+* the rigid trajectories of $`X_0` and of $`X_1` and the rigid configurations are oriented by their
+  signs
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.rigidTrajectoryOrientation)}`IsMorseSmale.rigidTrajectoryOrientation`,
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.rigidContinuationOrientation)}`IsMorseSmalePair.rigidContinuationOrientation`);
+* the one-dimensional continuation spaces are oriented so that the boundary orientation is the sign
+  of each configuration broken at the source and minus the sign of each configuration broken at the
+  target
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul)}`IsMorseSmalePair.exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul`).
 
 The sign of a broken configuration is the product of the signs of its two pieces
-(`sourceBrokenPairSign_of_morseIndex_eq`, `targetBrokenPairSign_of_morseIndex_eq`), so the
-product orientation of a face is the boundary orientation at the source, and minus it at the
-target, where `ind x - ind w - 1 = -1`. These are relation (5.11) of Barraud, Damian, Humilière
-and Oancea for the continuation spaces.
+({name (full := TauCeti.IsAdaptedPseudoGradient.sourceBrokenPairSign_of_morseIndex_eq)}`sourceBrokenPairSign_of_morseIndex_eq`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign_of_morseIndex_eq)}`targetBrokenPairSign_of_morseIndex_eq`),
+so the product orientation of a face is the boundary orientation at the source, and minus it at the
+target, where $`\operatorname{ind}(x) - \operatorname{ind}(w) - 1 = -1`. These are relation (5.11)
+of Barraud, Damian, Humilière and Oancea for the continuation spaces.
 
-In dimension at most one the trajectory spaces of `X₀` and of `X₁` have index difference at most
-one as well: a global minimum of `f₁` is a critical point of index `0` and a global maximum of `f₀`
-one of index `dim M`. So a twisting chain system on them whose `0`-chains are the signed counts of
-the rigid trajectories represents the integral fundamental classes of the orientations by the
-signs (`IsMorseSmale.exists_isRepresenting_rigidTrajectoryOrientation`). The main theorem takes
-the twisting chain systems in this form, in which
-`IsMorseSmale.exists_twistingChainSystem_zeroEquiv_chain_eq_trajectorySign` provides them.
+In dimension at most one the trajectory spaces of $`X_0` and of $`X_1` have index difference at most
+one as well: a global minimum of $`f_1` is a critical point of index $`0` and a global maximum of
+$`f_0` one of index $`\dim M`. So a twisting chain system on them whose $`0`-chains are the signed
+counts of the rigid trajectories represents the integral fundamental classes of the orientations by
+the signs
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_rigidTrajectoryOrientation)}`IsMorseSmale.exists_isRepresenting_rigidTrajectoryOrientation`).
+The main theorem takes the twisting chain systems in this form, in which
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_twistingChainSystem_zeroEquiv_chain_eq_trajectorySign)}`IsMorseSmale.exists_twistingChainSystem_zeroEquiv_chain_eq_trajectorySign`
+provides them.
 
-The statements are in the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`.
+The statements are in the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`.
 
 ## Main results
 
-* `exists_continuationChainSystem_isRepresenting_of_morseOrientation`: when every continuation
-  space has dimension at most one, a continuation chain system with integral coefficients, between
-  twisting chain systems whose `0`-chains are the signed counts of the rigid trajectories,
-  represents integral fundamental classes of the continuation spaces relative to their boundaries,
-  and its `0`-chains are the signed counts of the rigid configurations, the coefficients of the
-  integral continuation map.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_morseOrientation)}`exists_continuationChainSystem_isRepresenting_of_morseOrientation`:
+  when every continuation space has dimension at most one, a continuation chain system with integral
+  coefficients, between twisting chain systems whose $`0`-chains are the signed counts of the rigid
+  trajectories, represents integral fundamental classes of the continuation spaces relative to their
+  boundaries, and its $`0`-chains are the signed counts of the rigid configurations, the
+  coefficients of the integral continuation map.
 
 ## References
 
@@ -101,14 +110,16 @@ variable [Countable ι] (h : hX₀.IsMorseSmalePair hX₁) (h₀ : hX₀.IsMorse
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The face relation at the source in dimension one.** Let `ind x = ind z + 1` and
-`ind z = ind y`, and let `o` orient the unbroken configurations from `x` to `y` so that its
-boundary orientation at each configuration `u · v` broken at the source is the sign `ε(u) ε(v)` of
-`u · v` times the class of the point. Along the face of `z`, the product of the orientations of the
-rigid trajectories and of the rigid configurations by their signs is then the boundary orientation
-of `o`. The orientations are given in degrees `a`, `b` and `d` equal to `0`, `0` and `1`, and
-identified with the rigid orientations and `o` up to these equalities, the form in which the
-existence theorem asks for them. -/
+/-- *The face relation at the source in dimension one.* Let
+$`\operatorname{ind}(x) = \operatorname{ind}(z) + 1` and
+$`\operatorname{ind}(z) = \operatorname{ind}(y)`, and let {lean}`o` orient the unbroken
+configurations from {lean}`x` to {lean}`y` so that its boundary orientation at each configuration
+$`u \cdot v` broken at the source is the sign $`\varepsilon(u) \varepsilon(v)` of $`u \cdot v` times
+the class of the point. Along the face of {lean}`z`, the product of the orientations of the rigid
+trajectories and of the rigid configurations by their signs is then the boundary orientation of
+{lean}`o`. The orientations are given in degrees {lean}`a`, {lean}`b` and {lean}`d` equal to $`0`,
+$`0` and $`1`, and identified with the rigid orientations and {lean}`o` up to these equalities, the
+form in which the existence theorem asks for them. -/
 private theorem face_eq_boundary_aux {x z : criticalPoints 𝓘(ℝ, E) f₀}
     {y : criticalPoints 𝓘(ℝ, E) f₁}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₀ z + 1)
@@ -197,14 +208,17 @@ private theorem face_eq_boundary_aux {x z : criticalPoints 𝓘(ℝ, E) f₀}
   rw [← ULift.one_down (α := ℤ), ULift.up_down]
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The face relation at the target in dimension one.** Let `ind x = ind w` and
-`ind w = ind y + 1`, and let `o` orient the unbroken configurations from `x` to `y` so that its
-boundary orientation at each configuration `v · u` broken at the target is minus the sign
-`ε(v) ε(u)` of `v · u` times the class of the point. Along the face of `w`, the product of the
-orientations of the rigid configurations and of the rigid trajectories by their signs is then
-`(-1) ^ (ind x - ind w - 1) = -1` times the boundary orientation of `o`. The orientations are given
-in degrees `a`, `b` and `d` equal to `0`, `0` and `1`, and identified with the rigid orientations
-and `o` up to these equalities, the form in which the existence theorem asks for them. -/
+/-- *The face relation at the target in dimension one.* Let
+$`\operatorname{ind}(x) = \operatorname{ind}(w)` and
+$`\operatorname{ind}(w) = \operatorname{ind}(y) + 1`, and let {lean}`o` orient the unbroken
+configurations from {lean}`x` to {lean}`y` so that its boundary orientation at each configuration
+$`v \cdot u` broken at the target is minus the sign $`\varepsilon(v) \varepsilon(u)` of $`v \cdot u`
+times the class of the point. Along the face of {lean}`w`, the product of the orientations of the
+rigid configurations and of the rigid trajectories by their signs is then
+$`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(w) - 1} = -1` times the boundary orientation of
+{lean}`o`. The orientations are given in degrees {lean}`a`, {lean}`b` and {lean}`d` equal to $`0`,
+$`0` and $`1`, and identified with the rigid orientations and {lean}`o` up to these equalities, the
+form in which the existence theorem asks for them. -/
 private theorem face_eq_negOnePow_smul_boundary_aux {x : criticalPoints 𝓘(ℝ, E) f₀}
     {w y : criticalPoints 𝓘(ℝ, E) f₁}
     (hxw : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₁ w)
@@ -302,10 +316,11 @@ private theorem face_eq_negOnePow_smul_boundary_aux {x : criticalPoints 𝓘(ℝ
 
 omit [Countable ι] in
 include h h₀ h₁ hf₀ in
-/-- **A chain representing the fundamental class of the rigid configurations is their signed
-count.** For `ind x = ind y`, a chain representing the cubical relative fundamental class of an
-orientation identified with the orientation of the rigid configurations by their signs, given in a
-degree `d` equal to `0`, gives every configuration the sign of its end. -/
+/-- *A chain representing the fundamental class of the rigid configurations is their signed count.*
+For $`\operatorname{ind}(x) = \operatorname{ind}(y)`, a chain representing the cubical relative
+fundamental class of an orientation identified with the orientation of the rigid configurations by
+their signs, given in a degree {lean}`d` equal to $`0`, gives every configuration the sign of its
+end. -/
 private theorem zeroEquiv_eq_pairSign_aux {x : criticalPoints 𝓘(ℝ, E) f₀}
     {y : criticalPoints 𝓘(ℝ, E) f₁}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f₀ x = manifoldMorseIndex 𝓘(ℝ, E) f₁ y)
@@ -359,9 +374,9 @@ private theorem zeroEquiv_eq_pairSign_aux {x : criticalPoints 𝓘(ℝ, E) f₀}
 omit [Countable ι] in
 include h hf₀ in
 /-- In dimensions zero and one, an orientation of the unbroken configurations in the degree
-`ind x - ind y`, charted on a family of spaces `G x y` of that dimension: the orientation of the
-rigid configurations by their signs in dimension zero, and a given orientation `O` in dimension
-one, up to the equality of degrees. -/
+$`\operatorname{ind}(x) - \operatorname{ind}(y)`, charted on a family of spaces $`G(x, y)` of that
+dimension: the orientation of the rigid configurations by their signs in dimension zero, and a given
+orientation {lean}`O` in dimension one, up to the equality of degrees. -/
 private theorem exists_heq_rigidContinuationOrientation
     (hind : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E) f₁),
       manifoldMorseIndex 𝓘(ℝ, E) f₀ x ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ y + 1)
@@ -414,10 +429,11 @@ private theorem exists_heq_rigidContinuationOrientation
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- Integral representing continuation chain systems in dimension at most one, for any family of
-subsets `A` equal to the boundaries of the continuation spaces written as the complements of the
-ranges of the inclusions of their unbroken parts, the form in which
-`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation` produces them. The
-trajectory spaces of `X₀` and of `X₁` are asked to have index difference at most one. -/
+subsets {lean}`A` equal to the boundaries of the continuation spaces written as the complements of
+the ranges of the inclusions of their unbroken parts, the form in which
+{name}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation` produces them.
+The trajectory spaces of {lean}`X₀` and of {lean}`X₁` are asked to have index difference at most
+one. -/
 private theorem exists_isRepresenting_of_morseOrientation_compl_range
     [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E) f₁)]
     (hind : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E) f₁),
@@ -639,8 +655,8 @@ private theorem exists_isRepresenting_of_morseOrientation_compl_range
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [Countable ι] in
 include hf₁ in
 /-- If every continuation space along the identity has dimension at most one, so does every
-trajectory space of `X₀`: a global minimum of `f₁` is a critical point of index `0`, so every
-critical point of `f₀` has index at most one. -/
+trajectory space of $`X_0`: a global minimum of {lean}`f₁` is a critical point of index $`0`, so
+every critical point of {lean}`f₀` has index at most one. -/
 private theorem manifoldMorseIndex_le_add_one_of_le_add_one_left
     (hind : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E) f₁),
       manifoldMorseIndex 𝓘(ℝ, E) f₀ x ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ y + 1)
@@ -656,8 +672,8 @@ private theorem manifoldMorseIndex_le_add_one_of_le_add_one_left
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [Countable ι] in
 include hf₀ in
 /-- If every continuation space along the identity has dimension at most one, so does every
-trajectory space of `X₁`: a global maximum of `f₀` is a critical point of index `dim M`, so every
-critical point of `f₁` has index at least `dim M - 1`. -/
+trajectory space of $`X_1`: a global maximum of {lean}`f₀` is a critical point of index $`\dim M`,
+so every critical point of {lean}`f₁` has index at least $`\dim M - 1`. -/
 private theorem manifoldMorseIndex_le_add_one_of_le_add_one_right
     (hind : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E) f₁),
       manifoldMorseIndex 𝓘(ℝ, E) f₀ x ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ y + 1)
@@ -672,22 +688,26 @@ private theorem manifoldMorseIndex_le_add_one_of_le_add_one_right
   omega
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Integral representing continuation chain systems in dimension at most one.** Let `X₀` and
-`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-boundaryless manifold, forming a Morse–Smale pair, let `𝔬₀` and `𝔬₁` orient their unstable
-manifolds, and record broken half-trajectories on countably many levels `c₀` and `c₁` that avoid
-the critical values, with `c₀` dense below every critical value of `f₀` and `c₁` dense above every
-critical value of `f₁`. Suppose that every continuation space `N(x, y)` along the identity has
-dimension at most one, `ind x ≤ ind y + 1`, as for Morse functions on the circle, and let `S₀` and
-`S₁` be twisting chain systems with integral coefficients on the trajectory spaces of `X₀` and of
-`X₁` whose `0`-chains give every rigid trajectory its sign for `𝔬₀`, respectively `𝔬₁`.
+/-- *Integral representing continuation chain systems in dimension at most one.* Let {lean}`X₀` and
+{lean}`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁` on a
+compact boundaryless manifold, forming a Morse–Smale pair, let {lean}`𝔬₀` and {lean}`𝔬₁` orient
+their unstable manifolds, and record broken half-trajectories on countably many levels {lean}`c₀`
+and {lean}`c₁` that avoid the critical values, with {lean}`c₀` dense below every critical value of
+{lean}`f₀` and {lean}`c₁` dense above every critical value of {lean}`f₁`. Suppose that every
+continuation space $`N(x, y)` along the identity has dimension at most one,
+$`\operatorname{ind}(x) \le \operatorname{ind}(y) + 1`, as for Morse functions on the circle, and
+let {lean}`S₀` and {lean}`S₁` be twisting chain systems with integral coefficients on the trajectory
+spaces of {lean}`X₀` and of {lean}`X₁` whose $`0`-chains give every rigid trajectory its sign for
+{lean}`𝔬₀`, respectively {lean}`𝔬₁`.
 
-Then every continuation space `N(x, y)` with `ind y ≤ ind x` has an integral fundamental class
-`ν x y` of `H_{ind x - ind y}(N(x, y), ∂N(x, y); ℤ)` relative to its boundary, and some
-continuation chain system from `S₀` to `S₁` represents these classes and gives every rigid
-continuation trajectory the sign of its end for `𝔬₀` and `𝔬₁`: its `0`-chains are the coefficients
-of the integral continuation map. This is the integral form of
-`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`, with the
+Then every continuation space $`N(x, y)` with $`\operatorname{ind}(y) \le \operatorname{ind}(x)` has
+an integral fundamental class $`\nu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y)}(N(x, y), \partial N(x, y); \mathbb{Z})` relative
+to its boundary, and some continuation chain system from {lean}`S₀` to {lean}`S₁` represents these
+classes and gives every rigid continuation trajectory the sign of its end for {lean}`𝔬₀` and
+{lean}`𝔬₁`: its $`0`-chains are the coefficients of the integral continuation map. This is the
+integral form of
+{name}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`, with the
 orientations of the continuation spaces of Barraud, Damian, Humilière and Oancea, Chapter 6. -/
 theorem exists_continuationChainSystem_isRepresenting_of_morseOrientation
     [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E) f₁)]

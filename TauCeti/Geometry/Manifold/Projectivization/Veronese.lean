@@ -13,59 +13,65 @@ public import TauCeti.Topology.Algebra.Projectivization.Veronese
 public import TauCeti.Topology.Algebra.Projectivization.ZeroLocus
 
 import Mathlib.Algebra.MvPolynomial.Funext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Veronese map is a closed analytic embedding
 
-The Veronese map `Projectivization.veronese 𝕜 d` sends `[v]` to the point of
-`ℙ 𝕜 (Fin (veroneseDim (m + 1) d) → 𝕜)` whose homogeneous coordinates are the monomials of degree
-`d` in `v`. The manifold structure of projective space is defined on `ℙ 𝕜 (Fin (n + 1) → 𝕜)`, so
-the Veronese map is read through an injective linear map `f` from its space of homogeneous
-coordinates to `Fin (n + 1) → 𝕜`, such as a reindexing of the monomials by a linear equivalence
-when `veroneseDim (m + 1) d = n + 1`, or its composite with a linear inclusion into a larger
-projective space. The resulting map `Projectivization.map f hf ∘ Projectivization.veronese 𝕜 d`
-is given in homogeneous coordinates by the polynomial map `f ∘ veroneseMonomials d`, so it is
-analytic (`Projectivization.contMDiff_map_comp_veronese`); over `ℂ` it is holomorphic.
+The Veronese map $`\operatorname{veronese}(\Bbbk, d)` sends $`[v]` to the point of
+$`\mathbb{P}(\operatorname{Fin}(\operatorname{veroneseDim}(m + 1, d)) \to \Bbbk)` whose homogeneous
+coordinates are the monomials of degree $`d` in $`v`. The manifold structure of projective space is
+defined on $`\mathbb{P}(\operatorname{Fin}(n + 1) \to \Bbbk)`, so the Veronese map is read through
+an injective linear map $`f` from its space of homogeneous coordinates to
+{forward_lean}`Fin (n + 1) → 𝕜`, such as a reindexing of the monomials by a linear equivalence when
+{forward_lean (ns := TauCeti)}`veroneseDim (m + 1) d = n + 1`, or its composite with a linear
+inclusion into a larger projective space. The resulting map
+$`\operatorname{map}(f, hf) \circ \operatorname{veronese}(\Bbbk, d)` is given in homogeneous
+coordinates by the polynomial map $`f \circ \operatorname{veroneseMonomials}(d)`, so it is analytic
+({forward}`Projectivization.contMDiff_map_comp_veronese`); over $`\mathbb{C}` it is holomorphic.
 
-The target `ℙ 𝕜 (Fin (veroneseDim (m + 1) d) → 𝕜)` can also carry its own atlas
-`Projectivization.finChartedSpace`, the standard atlas pulled back along the canonical reindexing
-of the homogeneous coordinates by `Fin (veroneseDim (m + 1) d - 1 + 1)`. For it, the Veronese map
-itself is analytic (`Projectivization.contMDiff_veronese`).
+The target $`\mathbb{P}(\operatorname{Fin}(\operatorname{veroneseDim}(m + 1, d)) \to \Bbbk)` can
+also carry its own atlas {name}`Projectivization.finChartedSpace`, the standard atlas pulled back
+along the canonical reindexing of the homogeneous coordinates by
+{forward_lean (ns := TauCeti)}`Fin (veroneseDim (m + 1) d - 1 + 1)`. For it, the Veronese map itself
+is analytic ({forward}`Projectivization.contMDiff_veronese`).
 
-For positive degree `e + 1` it is moreover an immersion. On the affine open where the `i`-th
-homogeneous coordinate is nonzero, the coordinates `y_(e e_i + e_j)` of the image of `[v]` are the
-coordinates of `v i ^ e • v` (`TauCeti.veroneseLocalInverse_veroneseMonomials`). Composed with a
-linear left inverse `g` of `f`, they induce the map
-`Projectivization.linearProjection (veroneseLocalInverse 𝕜 e i ∘ₗ g)`, analytic on an open
-neighbourhood of the image (`Projectivization.contMDiffOn_linearProjection`), which is a left
-inverse of the Veronese map near `[v]`
-(`Projectivization.leftInvOn_linearProjection_veroneseLocalInverse`), so its differential is
-injective (`Projectivization.isImmersion_map_comp_veronese`). Since projective space is compact
-and the Veronese map of positive degree is injective, it is a closed embedding
-(`Projectivization.isClosedEmbedding_map_comp_veronese`), and hence a closed analytic embedding
-(`Projectivization.isSmoothEmbedding_map_comp_veronese`).
+For positive degree $`e + 1` it is moreover an immersion. On the affine open where the $`i`-th
+homogeneous coordinate is nonzero, the coordinates $`y_{e e_i + e_j}` of the image of $`[v]` are the
+coordinates of $`v i^e \cdot v` ({name}`TauCeti.veroneseLocalInverse_veroneseMonomials`). Composed
+with a linear left inverse $`g` of $`f`, they induce the map
+$`\operatorname{linearProjection}(\operatorname{veroneseLocalInverse}(\Bbbk, e, i) \circ g)`,
+analytic on an open neighbourhood of the image
+({name}`Projectivization.contMDiffOn_linearProjection`), which is a left inverse of the Veronese map
+near $`[v]` ({name}`Projectivization.leftInvOn_linearProjection_veroneseLocalInverse`), so its
+differential is injective ({forward}`Projectivization.isImmersion_map_comp_veronese`). Since
+projective space is compact and the Veronese map of positive degree is injective, it is a closed
+embedding ({name}`Projectivization.isClosedEmbedding_map_comp_veronese`), and hence a closed
+analytic embedding ({forward}`Projectivization.isSmoothEmbedding_map_comp_veronese`).
 
 ## Main results
 
-* `TauCeti.contDiff_veroneseMonomials`: the vector of monomials of degree `d` is a `C^r` function
-  of the vector, for every `r`.
-* `Projectivization.contMDiff_map_comp_veronese`: the Veronese map, read through an injective
-  linear map, is `C^r` for every `r`, including the analytic order `ω`.
-* `Projectivization.contMDiff_veronese`: the Veronese map is `C^r` for every `r`, for the atlas
-  `Projectivization.finChartedSpace` on its target.
-* `Projectivization.isImmersion_map_comp_veronese`: for positive degree it is an immersion.
-* `Projectivization.isSmoothEmbedding_map_comp_veronese`: for positive degree it is a `C^r`
-  embedding over `ℝ` or `ℂ`, with closed image by
-  `Projectivization.isClosedEmbedding_map_comp_veronese`.
-* `TauCeti.exists_map_veronese_mem_affineOpen_iff`: a hypersurface `{g = 0}` of degree `e` is
-  the preimage of a hyperplane under the Veronese map of degree `e`, read through a suitable
-  linear isomorphism.
+* {forward}`TauCeti.contDiff_veroneseMonomials`: the vector of monomials of degree $`d` is a $`C^r`
+  function of the vector, for every $`r`.
+* {forward}`Projectivization.contMDiff_map_comp_veronese`: the Veronese map, read through an
+  injective linear map, is $`C^r` for every $`r`, including the analytic order $`\omega`.
+* {forward}`Projectivization.contMDiff_veronese`: the Veronese map is $`C^r` for every $`r`, for the
+  atlas {name}`Projectivization.finChartedSpace` on its target.
+* {forward}`Projectivization.isImmersion_map_comp_veronese`: for positive degree it is an immersion.
+* {forward}`Projectivization.isSmoothEmbedding_map_comp_veronese`: for positive degree it is a
+  $`C^r` embedding over $`\mathbb{R}` or $`\mathbb{C}`, with closed image by
+  {name}`Projectivization.isClosedEmbedding_map_comp_veronese`.
+* {forward}`TauCeti.exists_map_veronese_mem_affineOpen_iff`: a hypersurface $`\{g = 0\}` of degree
+  $`e` is the preimage of a hyperplane under the Veronese map of degree $`e`, read through a
+  suitable linear isomorphism.
 
 ## References
 
-* J. Harris, *Algebraic Geometry: A First Course*, Graduate Texts in Mathematics 133, Springer,
+* J. Harris, _Algebraic Geometry: A First Course_, Graduate Texts in Mathematics 133, Springer,
   1992, Lecture 2, Example 2.4.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1.
 -/
 
 public section
@@ -77,7 +83,8 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {N : ℕ}
 
-/-- The vector of monomials of degree `d` of `v` is a `C^r` function of `v`, for every `r`. -/
+/-- The vector of monomials of degree {lean}`d` of $`v` is a $`C^r` function of $`v`, for every
+{lean}`r`. -/
 @[fun_prop]
 theorem contDiff_veroneseMonomials (d : ℕ) {r : ℕ∞ω} :
     ContDiff 𝕜 r (veroneseMonomials (N := N) (K := 𝕜) d) :=
@@ -95,9 +102,9 @@ section NontriviallyNormedField
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {m n d : ℕ}
 
-/-- The Veronese map, read through an injective linear map `f` from its space of homogeneous
-coordinates to `Fin (n + 1) → 𝕜`, is `C^r` for every `r`; for `r = ω` it is analytic. Over `ℂ`
-it is holomorphic. -/
+/-- The Veronese map, read through an injective linear map {lean}`f` from its space of homogeneous
+coordinates to {lean}`Fin (n + 1) → 𝕜`, is $`C^r` for every {lean}`r`; for $`r = \omega` it is
+analytic. Over $`\mathbb{C}` it is holomorphic. -/
 theorem contMDiff_map_comp_veronese
     (f : (Fin (veroneseDim (m + 1) d) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜) (hf : Injective f)
     (r : ℕ∞ω) : ContMDiff 𝓘(𝕜, Fin m → 𝕜) 𝓘(𝕜, Fin n → 𝕜) r (map f hf ∘ veronese 𝕜 d) :=
@@ -107,9 +114,10 @@ theorem contMDiff_map_comp_veronese
     (fun _ hv ↦ (map_ne_zero_iff f hf).2 (veroneseMonomials_ne_zero d hv))
     fun _ _ ↦ by simp [map_mk]
 
-/-- The Veronese map of degree `d` is `C^r` for every `r`, from `ℙ 𝕜 (Fin (m + 1) → 𝕜)` with its
-standard atlas to `ℙ 𝕜 (Fin (veroneseDim (m + 1) d) → 𝕜)` with the atlas `finChartedSpace`. For
-`r = ω` it is analytic; over `ℂ` it is holomorphic. -/
+/-- The Veronese map of degree {lean}`d` is $`C^r` for every {lean}`r`, from
+{lean}`ℙ 𝕜 (Fin (m + 1) → 𝕜)` with its standard atlas to
+{lean}`ℙ 𝕜 (Fin (veroneseDim (m + 1) d) → 𝕜)` with the atlas {name}`finChartedSpace`. For
+$`r = \omega` it is analytic; over $`\mathbb{C}` it is holomorphic. -/
 theorem contMDiff_veronese (d : ℕ) (r : ℕ∞ω) :
     letI := finChartedSpace 𝕜 (veroneseDim (m + 1) d)
     ContMDiff 𝓘(𝕜, Fin m → 𝕜) 𝓘(𝕜, Fin (veroneseDim (m + 1) d - 1) → 𝕜) r
@@ -125,10 +133,11 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜] {m n d : ℕ}
 
-/-- **The Veronese map is an immersion.** For positive degree, the Veronese map read through an
-injective linear map `f` is a `C^r` immersion for every `r ≥ 1`. Near a point where the `i`-th
-homogeneous coordinate is nonzero, it has the analytic left inverse
-`[w] ↦ [veroneseLocalInverse 𝕜 (d - 1) i (g w)]` for a linear left inverse `g` of `f`. -/
+/-- *The Veronese map is an immersion.* For positive degree, the Veronese map read through an
+injective linear map {lean}`f` is a $`C^r` immersion for every $`r \ge 1`. Near a point where the
+$`i`-th homogeneous coordinate is nonzero, it has the analytic left inverse
+$`[w] \mapsto [\operatorname{veroneseLocalInverse}(\Bbbk, d - 1, i, g(w))]` for a linear left
+inverse $`g` of {lean}`f`. -/
 theorem isImmersion_map_comp_veronese (hd : d ≠ 0)
     (f : (Fin (veroneseDim (m + 1) d) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜) (hf : Injective f)
     {r : ℕ∞ω} (hr : 1 ≤ r) :
@@ -149,10 +158,11 @@ theorem isImmersion_map_comp_veronese (hd : d ≠ 0)
     (Filter.eventuallyEq_of_mem ((isOpen_affineOpen i).mem_nhds hi)
       (leftInvOn_linearProjection_veroneseLocalInverse hf hg i))
 
-/-- **The Veronese map is a closed analytic embedding.** For positive degree, the Veronese map read
-through an injective linear map is a `C^r` embedding for every `r ≥ 1`, including the analytic
-order `ω`; its image is closed by `Projectivization.isClosedEmbedding_map_comp_veronese`. Over `ℂ`
-it is a holomorphic embedding. -/
+/-- *The Veronese map is a closed analytic embedding.* For positive degree, the Veronese map read
+through an injective linear map is a $`C^r` embedding for every $`r \ge 1`, including the analytic
+order $`\omega`; its image is closed by
+{name}`Projectivization.isClosedEmbedding_map_comp_veronese`. Over $`\mathbb{C}` it is a holomorphic
+embedding. -/
 theorem isSmoothEmbedding_map_comp_veronese (hd : d ≠ 0)
     (f : (Fin (veroneseDim (m + 1) d) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜) (hf : Injective f)
     {r : ℕ∞ω} (hr : 1 ≤ r) :
@@ -171,11 +181,12 @@ namespace TauCeti
 open MvPolynomial
 open scoped Matrix
 
-/-- **A hypersurface is a hyperplane section through the Veronese map.** For a nonzero
-homogeneous polynomial `g` of degree `e`, the Veronese map of degree `e`, read through a suitable
-linear isomorphism `f` of its space of homogeneous coordinates, sends a point of `ℂℙⁿ` into the
-standard affine open `U_i` exactly when it lies off the hypersurface `{g = 0}`. So the hypersurface
-`{g = 0}` is the preimage of the hyperplane `{x_i = 0}` under this map. -/
+/-- *A hypersurface is a hyperplane section through the Veronese map.* For a nonzero homogeneous
+polynomial {lean}`g` of degree {lean}`e`, the Veronese map of degree {lean}`e`, read through a
+suitable linear isomorphism $`f` of its space of homogeneous coordinates, sends a point of
+$`\mathbb{CP}^n` into the standard affine open $`U_i` exactly when it lies off the hypersurface
+$`\{g = 0\}`. So the hypersurface $`\{g = 0\}` is the preimage of the hyperplane $`\{x_i = 0\}`
+under this map. -/
 theorem exists_map_veronese_mem_affineOpen_iff {n e : ℕ} {g : MvPolynomial (Fin (n + 1)) ℂ}
     (hg : g.IsHomogeneous e) (hg0 : g ≠ 0) :
     ∃ (i : Fin (veroneseDim (n + 1) e - 1 + 1))

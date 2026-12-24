@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 
+set_option doc.verso true
+
 /-!
 # Open restrictions of regular fibres
 
@@ -23,7 +25,7 @@ the implicit-function charts themselves.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013,
   Corollary 5.14 and Proposition 5.38.
 -/
 
@@ -43,9 +45,9 @@ variable {E H M F G N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J m N]
   {f : M → N} {c : N}
 
-/-- The regular fibre of `f` restricted to an open subset `U` is diffeomorphic to the open
-submanifold of the regular fibre consisting of points in `U`. The map and its inverse preserve
-the ambient point. Each fibre uses its preferred regular-fibre atlas. -/
+/-- The regular fibre of {lean}`f` restricted to an open subset {lean}`U` is diffeomorphic to the
+open submanifold of the regular fibre consisting of points in {lean}`U`. The map and its inverse
+preserve the ambient point. Each fibre uses its preferred regular-fibre atlas. -/
 noncomputable def regularFiberRestrictDiffeomorph (hm : 1 ≤ m) (hf : ContMDiff I J m f)
     (hc : J.IsInteriorPoint c) (hreg : IsRegularValue I J f c) (U : Opens M) :
     letI := regularFiberChartedSpace hm hf hc hreg

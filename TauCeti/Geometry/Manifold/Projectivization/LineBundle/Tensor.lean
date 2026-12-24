@@ -9,58 +9,73 @@ public import TauCeti.Geometry.Manifold.Projectivization.LineBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Associator
 public import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tensor and dual laws for the line bundles `𝒪(k)` on projective space
+# The tensor and dual laws for the line bundles $`\mathcal{O}(k)` on projective space
 
-Let `𝕜` be a complete nontrivially normed field and `ℙⁿ = ℙ 𝕜 (Fin (n + 1) → 𝕜)`. The transition
-function of `𝒪(k)` from the chart `i` to the chart `j` is `[v] ↦ (v i / v j) ^ k`
-(`Projectivization.twistTransition`), so the transitions of `𝒪(a + b)` are the products of those of
-`𝒪(a)` and `𝒪(b)`, and those of `𝒪(-k)` are the inverses of those of `𝒪(k)`. This file turns these
-identities of cocycles into isomorphisms of analytic line bundles,
+Let $`\mathbb{k}` be a complete nontrivially normed field and
+$`\mathbb{P}^n = \mathbb{P}(\mathbb{k}, \operatorname{Fin}(n + 1) \to \mathbb{k})`. The transition
+function of $`\mathcal{O}(k)` from the chart $`i` to the chart $`j` is $`[v] \mapsto (v i / v j)^k`
+({name}`Projectivization.twistTransition`), so the transitions of $`\mathcal{O}(a + b)` are the
+products of those of $`\mathcal{O}(a)` and $`\mathcal{O}(b)`, and those of $`\mathcal{O}(-k)` are
+the inverses of those of $`\mathcal{O}(k)`. This file turns these identities of cocycles into
+isomorphisms of analytic line bundles,
 
-`𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)` and `𝒪(k)* ≃ 𝒪(-k)`,
+$`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)` and
+$`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)`,
 
-for all integers `a`, `b` and `k`, where `𝒪(k)*` is the bundle of linear maps from `𝒪(k)` to the
-trivial line. For `𝕜 = ℂ` they are holomorphic isomorphisms of holomorphic line bundles on `ℂPⁿ`.
+for all integers $`a`, $`b` and $`k`, where $`\mathcal{O}(k)^*` is the bundle of linear maps from
+$`\mathcal{O}(k)` to the trivial line. For $`\mathbb{k} = \mathbb{C}` they are holomorphic
+isomorphisms of holomorphic line bundles on $`\mathbb{C}P^n`.
 
-**The tensor law.** At `x`, the fibre map `Projectivization.twistTensorEquiv a b x` multiplies the
-coordinates in the frames of the preferred chart: `c ⊗ d ↦ c * d`. In the trivializations at any
-`x₀` it is again the product of coordinates
-(`Projectivization.trivializationAt_twistTensorEquiv_tmul`), because the transition functions
-satisfy `twistTransition (a + b) = twistTransition a * twistTransition b`. Its expression in these
-trivializations is therefore the constant map `ProjectiveTensor.lid`
-(`Projectivization.inCoordinates_twistTensorEquiv`), so it is an analytic section of the Hom
-bundle (`Projectivization.contMDiff_twistTensorEquiv`) and gives an analytic diffeomorphism of
-total spaces (`Projectivization.twistTensorDiffeomorph`). The tensor product of the sections
-defined by two polynomials is the section defined by their product
-(`Projectivization.twistTensorEquiv_homogeneousSection_tmul`).
+*The tensor law.* At $`x`, the fibre map {forward}`Projectivization.twistTensorEquiv` applied to
+$`a`, $`b` and $`x` multiplies the coordinates in the frames of the preferred chart:
+$`c \otimes d \mapsto c \cdot d`. In the trivializations at any $`x_0` it is again the product of
+coordinates ({forward}`Projectivization.trivializationAt_twistTensorEquiv_tmul`), because the
+transition functions satisfy
+$`\operatorname{twistTransition}(a + b) = \operatorname{twistTransition}(a) \cdot \operatorname{twistTransition}(b)`.
+Its expression in these trivializations is therefore the constant map
+{name (full := TauCeti.ProjectiveTensor.lid)}`ProjectiveTensor.lid`
+({forward}`Projectivization.inCoordinates_twistTensorEquiv`), so it is an analytic section of the
+Hom bundle ({forward}`Projectivization.contMDiff_twistTensorEquiv`) and gives an analytic
+diffeomorphism of total spaces ({forward}`Projectivization.twistTensorDiffeomorph`). The tensor
+product of the sections defined by two polynomials is the section defined by their product
+({forward}`Projectivization.twistTensorEquiv_homogeneousSection_tmul`).
 
-**The dual law.** At `x`, the fibre map `Projectivization.twistDualEquiv k x` evaluates a linear
-form on `𝒪(k)` at the frame of the preferred chart; its inverse sends `c` to the form `d ↦ d * c`.
-Read in the trivializations at `x₀`, it evaluates the coordinate expression of the form at `1`
-(`Projectivization.trivializationAt_twistDualEquiv`), since
-`twistTransition (-k) i j = twistTransition k j i`. Its expression in coordinates is the constant
-evaluation map `𝕜 →L[𝕜] 𝕜 → 𝕜` at `1` (`Projectivization.inCoordinates_twistDualEquiv`), so it gives
-an analytic diffeomorphism of total spaces (`Projectivization.twistDualDiffeomorph`).
+*The dual law.* At $`x`, the fibre map {forward}`Projectivization.twistDualEquiv` applied to $`k`
+and $`x` evaluates a linear form on $`\mathcal{O}(k)` at the frame of the preferred chart; its
+inverse sends $`c` to the form $`d \mapsto d \cdot c`. Read in the trivializations at $`x_0`, it
+evaluates the coordinate expression of the form at $`1`
+({forward}`Projectivization.trivializationAt_twistDualEquiv`), since
+$`\operatorname{twistTransition}(-k, i, j) = \operatorname{twistTransition}(k, j, i)`. Its
+expression in coordinates is the constant evaluation map from continuous $`\mathbb{k}`-linear maps
+from $`\mathbb{k}` to $`\mathbb{k}`, to $`\mathbb{k}`, at $`1`
+({forward}`Projectivization.inCoordinates_twistDualEquiv`), so it gives an analytic diffeomorphism
+of total spaces ({forward}`Projectivization.twistDualDiffeomorph`).
 
-The tensor product fibres `𝒪(a)ₓ ⊗ 𝒪(b)ₓ` are assumed to carry the `𝕜`-module topology, as for the
-tensor product bundle in `TauCeti.Geometry.Manifold.VectorBundle.TensorProduct`; opening
-`TauCeti.ModuleTopology` provides it.
+The tensor product fibres $`\mathcal{O}(a)_x \otimes \mathcal{O}(b)_x` are assumed to carry the
+$`\mathbb{k}`-module topology, as for the tensor product bundle in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.TensorProduct`; opening the namespace
+TauCeti.ModuleTopology provides it.
 
 ## Main declarations
 
-* `Projectivization.twistTensorEquiv`: the fibrewise isomorphism `𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)`.
-* `Projectivization.twistTensorDiffeomorph`: the analytic diffeomorphism of total spaces.
-* `Projectivization.twistDualEquiv`: the fibrewise isomorphism `𝒪(k)* ≃ 𝒪(-k)`.
-* `Projectivization.twistDualDiffeomorph`: the analytic diffeomorphism of total spaces.
+* {forward}`Projectivization.twistTensorEquiv`: the fibrewise isomorphism
+  $`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)`.
+* {forward}`Projectivization.twistTensorDiffeomorph`: the analytic diffeomorphism of total spaces.
+* {forward}`Projectivization.twistDualEquiv`: the fibrewise isomorphism
+  $`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)`.
+* {forward}`Projectivization.twistDualDiffeomorph`: the analytic diffeomorphism of total spaces.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §5
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §5
   (transition functions of tensor products and duals of vector bundles).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2
-  (holomorphic line bundles by cocycles, and the line bundles `𝒪(k)` on projective space).
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2 (holomorphic
+  line bundles by cocycles, and the line bundles $`\mathcal{O}(k)` on projective space).
 -/
 
 public noncomputable section
@@ -80,9 +95,10 @@ variable (a b : ℤ)
   [∀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜),
     IsModuleTopology 𝕜 ((twistCore a).Fiber x ⊗[𝕜] (twistCore b).Fiber x)]
 
-/-- **The fibres of `𝒪(a) ⊗ 𝒪(b)` and `𝒪(a + b)`.** At `x`, the tensor product of vectors with
-coordinates `c` and `d` in the frames of the preferred chart goes to the vector with coordinate
-`c * d` (`Projectivization.twistTensorEquiv_tmul`). -/
+/-- *The fibres of $`\mathcal{O}(a) \otimes \mathcal{O}(b)` and $`\mathcal{O}(a + b)`.* At
+{lean}`x`, the tensor product of vectors with coordinates $`c` and $`d` in the frames of the
+preferred chart goes to the vector with coordinate $`c \cdot d`
+({forward}`Projectivization.twistTensorEquiv_tmul`). -/
 def twistTensorEquiv (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     (twistCore a).Fiber x ⊗[𝕜] (twistCore b).Fiber x ≃L[𝕜] (twistCore (a + b)).Fiber x :=
   haveI : IsModuleTopology 𝕜 ((twistCore (𝕜 := 𝕜) (n := n) (a + b)).Fiber x) :=
@@ -92,8 +108,8 @@ def twistTensorEquiv (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     (TensorProduct.lid 𝕜 𝕜)).trans
       (LinearEquiv.refl 𝕜 ((twistCore (a + b)).Fiber x))).toContinuousLinearEquivOfIsModuleTopology
 
-/-- The isomorphism `𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)` multiplies the coordinates in the frames of the
-preferred chart. -/
+/-- The isomorphism $`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)` multiplies
+the coordinates in the frames of the preferred chart. -/
 @[simp]
 theorem twistTensorEquiv_tmul (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) (c d : 𝕜) :
     twistTensorEquiv a b x (c ⊗ₜ d) = c * d := by
@@ -101,9 +117,9 @@ theorem twistTensorEquiv_tmul (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) (c d : 𝕜)
   -- The two identity equivalences only identify the fibres with `𝕜`.
   exact TensorProduct.lid_tmul d c
 
-/-- The inverse isomorphism `𝒪(a + b) ≃ 𝒪(a) ⊗ 𝒪(b)` sends a vector with coordinate `c` in the
-frame of the preferred chart to the frame of `𝒪(a)` tensored with the vector of `𝒪(b)` with
-coordinate `c`. -/
+/-- The inverse isomorphism $`\mathcal{O}(a + b) \simeq \mathcal{O}(a) \otimes \mathcal{O}(b)` sends
+a vector with coordinate {lean}`c` in the frame of the preferred chart to the frame of
+$`\mathcal{O}(a)` tensored with the vector of $`\mathcal{O}(b)` with coordinate {lean}`c`. -/
 @[simp]
 theorem twistTensorEquiv_symm_apply (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) (c : 𝕜) :
     (twistTensorEquiv a b x).symm c = (1 : 𝕜) ⊗ₜ c := by
@@ -111,9 +127,10 @@ theorem twistTensorEquiv_symm_apply (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) (c : �
     LinearEquiv.coe_toContinuousLinearEquivOfIsModuleTopology]
   exact TensorProduct.lid_symm_apply c
 
-/-- **The tensor law in the trivializations of a chart.** Read in the trivializations at `x₀`, the
-isomorphism `𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)` again multiplies the coordinates, since the transition
-functions of `𝒪(a + b)` are the products of those of `𝒪(a)` and `𝒪(b)`. -/
+/-- *The tensor law in the trivializations of a chart.* Read in the trivializations at {lean}`x₀`,
+the isomorphism $`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)` again multiplies
+the coordinates, since the transition functions of $`\mathcal{O}(a + b)` are the products of those
+of $`\mathcal{O}(a)` and $`\mathcal{O}(b)`. -/
 theorem trivializationAt_twistTensorEquiv_tmul {x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ (trivializationAt 𝕜 (twistCore (𝕜 := 𝕜) (n := n) (a + b)).Fiber x₀).baseSet)
     (c d : 𝕜) :
@@ -129,9 +146,10 @@ theorem trivializationAt_twistTensorEquiv_tmul {x₀ x : ℙ 𝕜 (Fin (n + 1) �
 
 variable [CompleteSpace 𝕜]
 
-/-- **The tensor law in coordinates.** In the trivializations of `𝒪(a) ⊗ 𝒪(b)` and `𝒪(a + b)` at
-`x₀`, the isomorphism `𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)` is the constant map `c ⊗ d ↦ c * d` on the model
-fibres. -/
+/-- *The tensor law in coordinates.* In the trivializations of
+$`\mathcal{O}(a) \otimes \mathcal{O}(b)` and $`\mathcal{O}(a + b)` at {lean}`x₀`, the isomorphism
+$`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)` is the constant map
+$`c \otimes d \mapsto c \cdot d` on the model fibres. -/
 theorem inCoordinates_twistTensorEquiv {x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ (trivializationAt 𝕜 (twistCore (𝕜 := 𝕜) (n := n) (a + b)).Fiber x₀).baseSet) :
     ContinuousLinearMap.inCoordinates (ProjectiveTensor 𝕜 𝕜 𝕜)
@@ -150,8 +168,9 @@ theorem inCoordinates_twistTensorEquiv {x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜)
   rw [Trivialization.apply_mk_symm _ hx₁, Trivialization.apply_mk_symm _ hx₂]
   simp
 
-/-- **The tensor law is analytic.** The fibrewise isomorphisms `𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)` form an
-analytic section of the Hom bundle; for `𝕜 = ℂ` it is holomorphic. -/
+/-- *The tensor law is analytic.* The fibrewise isomorphisms
+$`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)` form an analytic section of the
+Hom bundle; for $`\mathbb{k} = \mathbb{C}` it is holomorphic. -/
 theorem contMDiff_twistTensorEquiv :
     ContMDiff 𝓘(𝕜, Fin n → 𝕜) (𝓘(𝕜, Fin n → 𝕜).prod 𝓘(𝕜, ProjectiveTensor 𝕜 𝕜 𝕜 →L[𝕜] 𝕜)) ω
       (fun x : ℙ 𝕜 (Fin (n + 1) → 𝕜) ↦ TotalSpace.mk' (ProjectiveTensor 𝕜 𝕜 𝕜 →L[𝕜] 𝕜)
@@ -163,10 +182,12 @@ theorem contMDiff_twistTensorEquiv :
       ProjectiveTensor 𝕜 𝕜 𝕜 →L[𝕜] 𝕜))
     fun _ _ _ hx ↦ inCoordinates_twistTensorEquiv a b hx
 
-/-- **`𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)`.** The fibrewise isomorphisms
-`Projectivization.twistTensorEquiv` form an analytic diffeomorphism from the total space of
-`𝒪(a) ⊗ 𝒪(b)` to that of `𝒪(a + b)`, covering the identity of projective space. For `𝕜 = ℂ` it is
-the holomorphic isomorphism `𝒪(a) ⊗ 𝒪(b) ≃ 𝒪(a + b)` of line bundles on `ℂPⁿ`. -/
+/-- *$`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)`.* The fibrewise isomorphisms
+{name}`Projectivization.twistTensorEquiv` form an analytic diffeomorphism from the total space of
+$`\mathcal{O}(a) \otimes \mathcal{O}(b)` to that of $`\mathcal{O}(a + b)`, covering the identity of
+projective space. For $`\mathbb{k} = \mathbb{C}` it is the holomorphic isomorphism
+$`\mathcal{O}(a) \otimes \mathcal{O}(b) \simeq \mathcal{O}(a + b)` of line bundles on
+$`\mathbb{C}P^n`. -/
 def twistTensorDiffeomorph :
     TotalSpace (ProjectiveTensor 𝕜 𝕜 𝕜)
         (fun x : ℙ 𝕜 (Fin (n + 1) → 𝕜) ↦ (twistCore a).Fiber x ⊗[𝕜] (twistCore b).Fiber x)
@@ -189,9 +210,10 @@ theorem twistTensorDiffeomorph_symm_apply
 
 end Tensor
 
-/-- **Products of homogeneous sections.** Under the isomorphism `𝒪(d) ⊗ 𝒪(e) ≃ 𝒪(d + e)`, the tensor
-product of the sections of `𝒪(d)` and `𝒪(e)` defined by polynomials `P` and `Q` is the section of
-`𝒪(d + e)` defined by `P * Q`. -/
+/-- *Products of homogeneous sections.* Under the isomorphism
+$`\mathcal{O}(d) \otimes \mathcal{O}(e) \simeq \mathcal{O}(d + e)`, the tensor product of the
+sections of $`\mathcal{O}(d)` and $`\mathcal{O}(e)` defined by polynomials {lean}`P` and {lean}`Q`
+is the section of $`\mathcal{O}(d + e)` defined by $`P \cdot Q`. -/
 theorem twistTensorEquiv_homogeneousSection_tmul (d e : ℕ)
     [∀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜),
       TopologicalSpace ((twistCore (d : ℤ)).Fiber x ⊗[𝕜] (twistCore (e : ℤ)).Fiber x)]
@@ -209,9 +231,10 @@ section Dual
 
 variable (k : ℤ)
 
-/-- **The fibres of `𝒪(k)*` and `𝒪(-k)`.** At `x`, a linear form `φ` on the fibre of `𝒪(k)` goes to
-the vector of `𝒪(-k)` whose coordinate in the frame of the preferred chart is the value `φ 1` of `φ`
-on the frame of `𝒪(k)` (`Projectivization.twistDualEquiv_apply`). -/
+/-- *The fibres of $`\mathcal{O}(k)^*` and $`\mathcal{O}(-k)`.* At {lean}`x`, a linear form
+$`\varphi` on the fibre of $`\mathcal{O}(k)` goes to the vector of $`\mathcal{O}(-k)` whose
+coordinate in the frame of the preferred chart is the value $`\varphi 1` of $`\varphi` on the frame
+of $`\mathcal{O}(k)` ({forward}`Projectivization.twistDualEquiv_apply`). -/
 def twistDualEquiv (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     ((twistCore k).Fiber x →L[𝕜] Trivial (ℙ 𝕜 (Fin (n + 1) → 𝕜)) 𝕜 x) ≃L[𝕜]
       (twistCore (-k)).Fiber x :=
@@ -221,23 +244,25 @@ def twistDualEquiv (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     (ContinuousLinearMap.toSpanSingletonLIE 𝕜 𝕜).symm.toContinuousLinearEquiv).trans
       (ContinuousLinearEquiv.refl 𝕜 ((twistCore (-k)).Fiber x))
 
-/-- The isomorphism `𝒪(k)* ≃ 𝒪(-k)` evaluates a linear form at the frame of the preferred chart. -/
+/-- The isomorphism $`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)` evaluates a linear form at the frame
+of the preferred chart. -/
 @[simp]
 theorem twistDualEquiv_apply (x : ℙ 𝕜 (Fin (n + 1) → 𝕜))
     (φ : (twistCore k).Fiber x →L[𝕜] Trivial (ℙ 𝕜 (Fin (n + 1) → 𝕜)) 𝕜 x) :
     twistDualEquiv k x φ = φ (1 : 𝕜) :=
   (rfl)
 
-/-- The inverse isomorphism `𝒪(-k) ≃ 𝒪(k)*` sends a vector with coordinate `c` to the linear form
-multiplying coordinates by `c`. -/
+/-- The inverse isomorphism $`\mathcal{O}(-k) \simeq \mathcal{O}(k)^*` sends a vector with
+coordinate {lean}`c` to the linear form multiplying coordinates by {lean}`c`. -/
 @[simp]
 theorem twistDualEquiv_symm_apply_apply (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) (c d : 𝕜) :
     (twistDualEquiv k x).symm c d = d * c :=
   (rfl)
 
-/-- **The dual law in the trivializations of a chart.** Read in the trivializations at `x₀`, the
-isomorphism `𝒪(k)* ≃ 𝒪(-k)` evaluates the coordinate expression of a linear form at `1`, since the
-transition functions of `𝒪(-k)` are those of `𝒪(k)` in the opposite direction. -/
+/-- *The dual law in the trivializations of a chart.* Read in the trivializations at {lean}`x₀`, the
+isomorphism $`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)` evaluates the coordinate expression of a
+linear form at $`1`, since the transition functions of $`\mathcal{O}(-k)` are those of
+$`\mathcal{O}(k)` in the opposite direction. -/
 theorem trivializationAt_twistDualEquiv {x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ (trivializationAt 𝕜 (twistCore (𝕜 := 𝕜) (n := n) (-k)).Fiber x₀).baseSet)
     (φ : (twistCore k).Fiber x →L[𝕜] Trivial (ℙ 𝕜 (Fin (n + 1) → 𝕜)) 𝕜 x) :
@@ -265,8 +290,9 @@ theorem trivializationAt_twistDualEquiv {x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜
       (congrArg (fun L : 𝕜 →L[𝕜] (twistCore k).Fiber x ↦ φ (L 1))
         (VectorBundleCore.trivializationAt_symmL _ hxk).symm)))
 
-/-- **The dual law in coordinates.** In the trivializations of `𝒪(k)*` and `𝒪(-k)` at `x₀`, the
-isomorphism `𝒪(k)* ≃ 𝒪(-k)` is the constant map `ψ ↦ ψ 1` on the model fibres. -/
+/-- *The dual law in coordinates.* In the trivializations of $`\mathcal{O}(k)^*` and
+$`\mathcal{O}(-k)` at {lean}`x₀`, the isomorphism $`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)` is the
+constant map $`\psi \mapsto \psi 1` on the model fibres. -/
 theorem inCoordinates_twistDualEquiv {x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ (trivializationAt 𝕜 (twistCore (𝕜 := 𝕜) (n := n) (-k)).Fiber x₀).baseSet) :
     ContinuousLinearMap.inCoordinates (𝕜 →L[𝕜] 𝕜)
@@ -290,8 +316,9 @@ theorem inCoordinates_twistDualEquiv {x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     trivializationAt_twistDualEquiv k hx, Trivialization.apply_mk_symm _ hxd]
   simp
 
-/-- **The dual law is analytic.** The fibrewise isomorphisms `𝒪(k)* ≃ 𝒪(-k)` form an analytic
-section of the Hom bundle; for `𝕜 = ℂ` it is holomorphic. -/
+/-- *The dual law is analytic.* The fibrewise isomorphisms
+$`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)` form an analytic section of the Hom bundle; for
+$`\mathbb{k} = \mathbb{C}` it is holomorphic. -/
 theorem contMDiff_twistDualEquiv :
     ContMDiff 𝓘(𝕜, Fin n → 𝕜) (𝓘(𝕜, Fin n → 𝕜).prod 𝓘(𝕜, (𝕜 →L[𝕜] 𝕜) →L[𝕜] 𝕜)) ω
       (fun x : ℙ 𝕜 (Fin (n + 1) → 𝕜) ↦ TotalSpace.mk' ((𝕜 →L[𝕜] 𝕜) →L[𝕜] 𝕜)
@@ -305,10 +332,11 @@ theorem contMDiff_twistDualEquiv :
 
 variable [CompleteSpace 𝕜]
 
-/-- **`𝒪(k)* ≃ 𝒪(-k)`.** The fibrewise isomorphisms `Projectivization.twistDualEquiv` form an
-analytic diffeomorphism from the total space of the dual `𝒪(k)*` of `𝒪(k)` to that of `𝒪(-k)`,
-covering the identity of projective space. For `𝕜 = ℂ` it is the holomorphic isomorphism
-`𝒪(k)* ≃ 𝒪(-k)` of line bundles on `ℂPⁿ`. -/
+/-- *$`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)`.* The fibrewise isomorphisms
+{name}`Projectivization.twistDualEquiv` form an analytic diffeomorphism from the total space of the
+dual $`\mathcal{O}(k)^*` of $`\mathcal{O}(k)` to that of $`\mathcal{O}(-k)`, covering the identity
+of projective space. For $`\mathbb{k} = \mathbb{C}` it is the holomorphic isomorphism
+$`\mathcal{O}(k)^* \simeq \mathcal{O}(-k)` of line bundles on $`\mathbb{C}P^n`. -/
 def twistDualDiffeomorph :
     TotalSpace (𝕜 →L[𝕜] 𝕜)
         (fun x : ℙ 𝕜 (Fin (n + 1) → 𝕜) ↦

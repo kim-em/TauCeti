@@ -7,47 +7,53 @@ module
 
 public import TauCeti.Geometry.Manifold.Quotient.Descent
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending sections of bundles to quotient manifolds
 
-Let a group `G` act freely and properly discontinuously by `C^n` maps on a `C^n` manifold `M`, and
-let `V` be a fibre bundle over the orbit space `M ⧸ G`. A section `t` of the pullback of `V` along
-the orbit projection `q : M → M ⧸ G` assigns to each `x : M` a vector `t x` of the fibre of `V`
-over `q x`. When `t` is invariant under `G`, that is, `t (g • x) = t x` in the common fibre over
-`q (g • x) = q x`, it descends to a section `TauCeti.MulAction.orbitRelQuotientRec t ht` of `V`
-whose value at `q x` is `t x`. Every section of `V` arises in this way from exactly one invariant
-section upstairs, its pullback (`TauCeti.MulAction.eq_orbitRelQuotientRec_iff`,
-`TauCeti.MulAction.orbitRelQuotientRec_apply_mk`).
+Let a group $`G` act freely and properly discontinuously by $`C^n` maps on a $`C^n` manifold $`M`,
+and let $`V` be a fibre bundle over the orbit space $`M / G`. A section $`t` of the pullback of $`V`
+along the orbit projection $`q : M \to M / G` assigns to each $`x : M` a vector $`t(x)` of the fibre
+of $`V` over $`q(x)`. When $`t` is invariant under $`G`, that is, $`t (g \cdot x) = t x` in the
+common fibre over $`q (g \cdot x) = q x`, it descends to a section
+{name}`TauCeti.MulAction.orbitRelQuotientRec` applied to $`t` and $`ht` of $`V` whose value at
+$`q(x)` is $`t(x)`. Every section of $`V` arises in this way from exactly one invariant section
+upstairs, its pullback ({name}`TauCeti.MulAction.eq_orbitRelQuotientRec_iff`,
+{name}`TauCeti.MulAction.orbitRelQuotientRec_apply_mk`).
 
-This file shows that the descended section is `C^m` for `m ≤ n` exactly when `t` is, read as a
-map `x ↦ (q x, t x)` into the total space of `V` or, equivalently, as a section of Mathlib's
-pullback bundle `q *ᵖ V`. The continuous analogue,
-`TauCeti.continuous_section_orbitRelQuotientRec_iff`, needs no manifold structure. The orbit
-projection is a surjective `C^n` local diffeomorphism (`TauCeti.isLocalDiffeomorph_quotientMk`),
-so regularity can be tested after composing with it. This extends the descent of invariant maps
-(`TauCeti.contMDiff_orbitRelQuotientLift_iff`) from maps into a fixed manifold to sections of a
-bundle over the quotient. Likewise, a section of `V` is `C^m` exactly when its pullback along
-the orbit projection is (`IsLocalDiffeomorph.contMDiff_section_iff_pullback`).
+This file shows that the descended section is $`C^m` for $`m \le n` exactly when $`t` is, read as a
+map $`x \mapsto (q x, t x)` into the total space of $`V` or, equivalently, as a section of Mathlib's
+pullback bundle {forward_lean}`q *ᵖ V`. The continuous analogue,
+{name}`TauCeti.continuous_section_orbitRelQuotientRec_iff`, needs no manifold structure. The orbit
+projection is a surjective $`C^n` local diffeomorphism
+({name}`TauCeti.isLocalDiffeomorph_quotientMk`), so regularity can be tested after composing with
+it. This extends the descent of invariant maps ({name}`TauCeti.contMDiff_orbitRelQuotientLift_iff`)
+from maps into a fixed manifold to sections of a bundle over the quotient. Likewise, a section of
+$`V` is $`C^m` exactly when its pullback along the orbit projection is
+({name}`IsLocalDiffeomorph.contMDiff_section_iff_pullback`).
 
-Over `𝓘(ℂ, E)` with `n = m = ∞` this is holomorphic descent of sections: the holomorphic sections
-of a holomorphic vector bundle over a quotient of a complex manifold by a free properly
-discontinuous group of biholomorphisms are the invariant holomorphic sections of its pullback.
+Over $`\mathcal{I}(\mathbb{C}, E)` with $`n = m = \infty` this is holomorphic descent of sections:
+the holomorphic sections of a holomorphic vector bundle over a quotient of a complex manifold by a
+free properly discontinuous group of biholomorphisms are the invariant holomorphic sections of its
+pullback.
 
 ## Main results
 
-* `TauCeti.contMDiffAt_section_orbitRelQuotientRec_iff`,
-  `TauCeti.contMDiff_section_orbitRelQuotientRec_iff`: the descended section is `C^m`, at the orbit
-  of a point or globally, exactly when the invariant section upstairs is.
-* `TauCeti.contMDiffAt_pullback_section_iff_orbitRelQuotientRec`,
-  `TauCeti.contMDiff_pullback_section_iff_orbitRelQuotientRec`: the same, with the invariant
-  section read as a section of the pullback bundle along the orbit projection.
+* {forward}`TauCeti.contMDiffAt_section_orbitRelQuotientRec_iff`,
+  {forward}`TauCeti.contMDiff_section_orbitRelQuotientRec_iff`: the descended section is $`C^m`, at
+  the orbit of a point or globally, exactly when the invariant section upstairs is.
+* {forward}`TauCeti.contMDiffAt_pullback_section_iff_orbitRelQuotientRec`,
+  {forward}`TauCeti.contMDiff_pullback_section_iff_orbitRelQuotientRec`: the same, with the
+  invariant section read as a section of the pullback bundle along the orbit projection.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §§4–5 (holomorphic maps through coverings).
 -/
 
@@ -70,9 +76,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [ProperlyDiscontinuousSMul G M] [ContinuousConstSMul G M] [IsCancelSMul G M] [T2Space M]
   [LocallyCompactSpace M] [IsManifold I n M] [ContMDiffConstSMul I n G M] [FiberBundle F V]
 
-/-- For a free properly discontinuous action by `C^n` maps on a `C^n` manifold and `m ≤ n`, the
-descent of an invariant section is `C^m` at the orbit of `x` exactly when the section upstairs is
-`C^m` at `x`. -/
+/-- For a free properly discontinuous action by $`C^n` maps on a $`C^n` manifold and $`m \le n`, the
+descent of an invariant section is $`C^m` at the orbit of {lean}`x` exactly when the section
+upstairs is $`C^m` at {lean}`x`. -/
 theorem contMDiffAt_section_orbitRelQuotientRec_iff (hm : m ≤ n) {x : M} :
     ContMDiffAt I (I.prod 𝓘(𝕜, F)) m
         (fun q ↦ TotalSpace.mk' F q (MulAction.orbitRelQuotientRec t ht q))
@@ -82,8 +88,8 @@ theorem contMDiffAt_section_orbitRelQuotientRec_iff (hm : m ≤ n) {x : M} :
   rw [← (isLocalDiffeomorph_quotientMk (I := I) (n := n) (G := G) x).contMDiffAt_comp_iff hm]
   simp only [Function.comp_def, MulAction.orbitRelQuotientRec_mk]
 
-/-- For a free properly discontinuous action by `C^n` maps on a `C^n` manifold and `m ≤ n`, the
-descent of an invariant section is `C^m` exactly when the section upstairs is. For holomorphic
+/-- For a free properly discontinuous action by $`C^n` maps on a $`C^n` manifold and $`m \le n`, the
+descent of an invariant section is $`C^m` exactly when the section upstairs is. For holomorphic
 actions on complex manifolds, this is the holomorphic descent of invariant holomorphic
 sections. -/
 theorem contMDiff_section_orbitRelQuotientRec_iff (hm : m ≤ n) :
@@ -95,9 +101,9 @@ theorem contMDiff_section_orbitRelQuotientRec_iff (hm : m ≤ n) :
     Quotient.mk_surjective hm]
   simp only [Function.comp_def, MulAction.orbitRelQuotientRec_mk]
 
-/-- For a free properly discontinuous action by `C^n` maps on a `C^n` manifold and `m ≤ n`, an
-invariant section of the pullback bundle of `V` along the orbit projection is `C^m` at `x` exactly
-when its descent to a section of `V` is `C^m` at the orbit of `x`. -/
+/-- For a free properly discontinuous action by $`C^n` maps on a $`C^n` manifold and $`m \le n`, an
+invariant section of the pullback bundle of {lean}`V` along the orbit projection is $`C^m` at
+{lean}`x` exactly when its descent to a section of {lean}`V` is $`C^m` at the orbit of {lean}`x`. -/
 theorem contMDiffAt_pullback_section_iff_orbitRelQuotientRec [∀ q, Nonempty (V q)] (hm : m ≤ n)
     {x : M} :
     ContMDiffAt I (I.prod 𝓘(𝕜, F)) m
@@ -112,9 +118,9 @@ theorem contMDiffAt_pullback_section_iff_orbitRelQuotientRec [∀ q, Nonempty (V
       C(M, MulAction.orbitRel.Quotient G M))) hm (σ := MulAction.orbitRelQuotientRec t ht)).symm
   simp only [ContinuousMap.coe_mk, MulAction.orbitRelQuotientRec_mk]
 
-/-- For a free properly discontinuous action by `C^n` maps on a `C^n` manifold and `m ≤ n`, an
-invariant section of the pullback bundle of `V` along the orbit projection is `C^m` exactly when
-its descent to a section of `V` is. -/
+/-- For a free properly discontinuous action by $`C^n` maps on a $`C^n` manifold and $`m \le n`, an
+invariant section of the pullback bundle of {lean}`V` along the orbit projection is $`C^m` exactly
+when its descent to a section of {lean}`V` is. -/
 theorem contMDiff_pullback_section_iff_orbitRelQuotientRec [∀ q, Nonempty (V q)] (hm : m ≤ n) :
     ContMDiff I (I.prod 𝓘(𝕜, F)) m
         (fun x ↦ TotalSpace.mk' F

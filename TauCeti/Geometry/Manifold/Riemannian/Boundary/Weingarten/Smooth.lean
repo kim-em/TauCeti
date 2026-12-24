@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalForm.Smooth
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Weingarten.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the Weingarten map and the mean curvature of the boundary
 
-Let `M` be a Riemannian manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, on a
-`C^(k + 2)` manifold with a `C^(k + 1)` metric. The second fundamental form `II` of the boundary is
-then a `C^k` section of the bundle of bilinear forms on `T∂M`
-(`TauCeti.contMDiffAt_boundarySecondFundamentalForm_apply`). This file shows that the same holds for
-the quantities built from `II` and the induced metric `h`:
+Let $`M` be a Riemannian manifold with boundary modelled on the half-space
+$`\mathcal{R}\partial (n + 1)`, on a $`C^{k + 2}` manifold with a $`C^{k + 1}` metric. The second
+fundamental form $`\mathrm{II}` of the boundary is then a $`C^k` section of the bundle of bilinear
+forms on $`T\partial M` ({name}`TauCeti.contMDiffAt_boundarySecondFundamentalForm_apply`). This file
+shows that the same holds for the quantities built from $`\mathrm{II}` and the induced metric $`h`:
 
-* the Weingarten map `S` is a `C^k` section of the bundle of endomorphisms of `T∂M`: it carries a
-  tangent field `U` of the boundary manifold that is `C^k` at `q₀` to the field `q ↦ S_q (U q)`,
-  again `C^k` at `q₀` (`TauCeti.contMDiffAt_boundaryWeingarten_apply`);
-* the mean curvature `H` is a `C^k` function on `∂M` (`TauCeti.contMDiffAt_boundaryMeanCurvature`).
+* the Weingarten map $`S` is a $`C^k` section of the bundle of endomorphisms of $`T\partial M`: it
+  carries a tangent field $`U` of the boundary manifold that is $`C^k` at $`q_0` to the field
+  $`q \mapsto S_q(U(q))`, again $`C^k` at $`q_0`
+  ({forward}`TauCeti.contMDiffAt_boundaryWeingarten_apply`);
+* the mean curvature $`H` is a $`C^k` function on $`\partial M`
+  ({forward}`TauCeti.contMDiffAt_boundaryMeanCurvature`).
 
-Near every point the boundary carries tangent fields `e₁, …, eₙ` that are `C^k` and orthonormal
-for `h` (`TauCeti.exists_contMDiffAt_boundaryInducedForm_orthonormal`). In such a frame
-`S_q u = ∑ᵢ II_q(u, eᵢ) eᵢ` (`TauCeti.boundaryWeingarten_apply_eq_sum`) and
-`n H = ∑ᵢ II_q(eᵢ, eᵢ)` (`TauCeti.sum_boundarySecondFundamentalForm_eq_mul_boundaryMeanCurvature`),
-whose terms are `C^k`.
+Near every point the boundary carries tangent fields $`e_1, \ldots, e_n` that are $`C^k` and
+orthonormal for $`h` ({name}`TauCeti.exists_contMDiffAt_boundaryInducedForm_orthonormal`). In such a
+frame $`S_q u = \sum_i \mathrm{II}_q(u, e_i) e_i` ({name}`TauCeti.boundaryWeingarten_apply_eq_sum`)
+and $`n H = \sum_i \mathrm{II}_q(e_i, e_i)`
+({name}`TauCeti.sum_boundarySecondFundamentalForm_eq_mul_boundaryMeanCurvature`), whose terms are
+$`C^k`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -52,9 +58,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 ((𝓡∂ (n + 1)).boundary M)]
 
-/-- **The Weingarten map of the boundary is a `C^k` section** of the bundle of endomorphisms of
-`T∂M`, on a `C^(k + 2)` manifold with a `C^(k + 1)` metric: it carries a tangent field `U` of the
-boundary manifold that is `C^k` at `q₀` to the field `q ↦ S_q (U q)`, again `C^k` at `q₀`. -/
+/-- *The Weingarten map of the boundary is a $`C^k` section* of the bundle of endomorphisms of
+$`T\partial M`, on a $`C^{k + 2}` manifold with a $`C^{k + 1}` metric: it carries a tangent field
+{lean}`U` of the boundary manifold that is $`C^k` at {lean}`q₀` to the field $`q \mapsto S_q(U(q))`,
+again $`C^k` at {lean}`q₀`. -/
 theorem contMDiffAt_boundaryWeingarten_apply (hm : k + 2 ≤ m) (hl : k + 1 ≤ l)
     {U : (q : (𝓡∂ (n + 1)).boundary M) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q}
     {q₀ : (𝓡∂ (n + 1)).boundary M}
@@ -73,9 +80,9 @@ theorem contMDiffAt_boundaryWeingarten_apply (hm : k + 2 ≤ m) (hl : k + 1 ≤ 
   filter_upwards [hon] with q hq
   rw [boundaryWeingarten_apply_eq_sum q (fun i ↦ e i q) hq]
 
-/-- **The Weingarten map of the boundary is a `C^k` section**: for a `C^k` tangent field `U` of the
-boundary manifold, `q ↦ S_q (U q)` is `C^k`, on a `C^(k + 2)` manifold with a `C^(k + 1)`
-metric. -/
+/-- *The Weingarten map of the boundary is a $`C^k` section*: for a $`C^k` tangent field {lean}`U`
+of the boundary manifold, $`q \mapsto S_q(U(q))` is $`C^k`, on a $`C^{k + 2}` manifold with a
+$`C^{k + 1}` metric. -/
 theorem contMDiff_boundaryWeingarten_apply (hm : k + 2 ≤ m) (hl : k + 1 ≤ l)
     {U : (q : (𝓡∂ (n + 1)).boundary M) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q}
     (hU : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)).tangent k
@@ -86,8 +93,8 @@ theorem contMDiff_boundaryWeingarten_apply (hm : k + 2 ≤ m) (hl : k + 1 ≤ l)
 
 omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 ((𝓡∂ (n + 1)).boundary M)]
 
-/-- **The mean curvature of the boundary is `C^k`** at every point, on a `C^(k + 2)` manifold with
-a `C^(k + 1)` metric. -/
+/-- *The mean curvature of the boundary is $`C^k`* at every point, on a $`C^{k + 2}` manifold with
+a $`C^{k + 1}` metric. -/
 theorem contMDiffAt_boundaryMeanCurvature (hm : k + 2 ≤ m) (hl : k + 1 ≤ l)
     (q₀ : (𝓡∂ (n + 1)).boundary M) :
     ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) k
@@ -109,8 +116,8 @@ theorem contMDiffAt_boundaryMeanCurvature (hm : k + 2 ≤ m) (hl : k + 1 ≤ l)
   · simp [boundaryMeanCurvature_def]
   · rw [inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 hn)]
 
-/-- **The mean curvature of the boundary is a `C^k` function**, on a `C^(k + 2)` manifold with a
-`C^(k + 1)` metric. -/
+/-- *The mean curvature of the boundary is a $`C^k` function*, on a $`C^{k + 2}` manifold with a
+$`C^{k + 1}` metric. -/
 theorem contMDiff_boundaryMeanCurvature (hm : k + 2 ≤ m) (hl : k + 1 ≤ l) :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) k (boundaryMeanCurvature (n := n) (M := M)) :=
   contMDiffAt_boundaryMeanCurvature hm hl

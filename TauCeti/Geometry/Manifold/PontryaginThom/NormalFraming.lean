@@ -14,76 +14,81 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.RadialContraction
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pontryagin–Thom collapse depends only on the framing
 
-Let `f : S → M` be an immersion and `τ : S × V → M` a tube around it, with `τ (x, 0) = f x`. The
-differential of `τ` along the fibre `V` at a core point `(x, 0)`, read modulo the tangent space of
-`f`, is a linear map
+Let $`f : S \to M` be an immersion and $`\tau : S \times V \to M` a tube around it, with
+$`\tau (x, 0) = f x`. The differential of $`\tau` along the fibre $`V` at a core point $`(x, 0)`,
+read modulo the tangent space of $`f`, is a linear map
 
-`N_τ(x) : V → T_{f x} M ⧸ df(T_x S)`
+$`N_{\tau}(x) : V \to T_{f x} M / df(T_x S)`
 
-into the intrinsic normal space of `f` (`Manifold.IsImmersion.NormalSpace`), the **normal framing
-induced by `τ`** (`Manifold.IsImmersion.tubeNormalMap`). When `τ` is a local diffeomorphism along
-the core it is injective (`Manifold.IsImmersion.tubeNormalMap_injective`), so in the expected
-codimension it identifies `V` with the normal space: `τ` frames the normal bundle of `f`.
+into the intrinsic normal space of $`f` ({name}`Manifold.IsImmersion.NormalSpace`), the *normal
+framing induced by $`\tau`* ({forward}`Manifold.IsImmersion.tubeNormalMap`). When $`\tau` is a local
+diffeomorphism along the core it is injective
+({forward}`Manifold.IsImmersion.tubeNormalMap_injective`), so in the expected codimension it
+identifies $`V` with the normal space: $`\tau` frames the normal bundle of $`f`.
 
 The collapse of a tube depends, up to homotopy, only on the transition fibre derivative
-`TauCeti.transitionFDeriv I J τ₀ τ₁` from a second tube
-(`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`). This file
+$`\operatorname{transitionFDeriv}(I, J, \tau_0, \tau_1)` from a second tube
+({name}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`). This file
 identifies that derivative with the change of normal framing:
 
-`N_{τ₀}(x) ∘ transitionFDeriv I J τ₀ τ₁ x = N_{τ₁}(x)`
+$`N_{\tau_0}(x) \circ \operatorname{transitionFDeriv}(I, J, \tau_0, \tau_1, x) = N_{\tau_1}(x)`
 
-(`Manifold.IsImmersion.tubeNormalMap_comp_transitionFDeriv`), since `dτ₁(0, v)` and
-`dτ₀(0, w)` differ by a vector tangent to `f` when `w` is the normal coordinate of
-`dτ₀⁻¹ dτ₁ (0, v)`. Hence the transition fibre derivative is `A` exactly when the normal framing of
-`τ₁` is that of `τ₀` composed with `A`
-(`Manifold.IsImmersion.transitionFDeriv_eq_iff_tubeNormalMap_eq_comp`), and:
+({forward}`Manifold.IsImmersion.tubeNormalMap_comp_transitionFDeriv`), since $`d\tau_1(0, v)` and
+$`d\tau_0(0, w)` differ by a vector tangent to $`f` when $`w` is the normal coordinate of
+$`d\tau_0^{-1}\, d\tau_1(0, v)`. Hence the transition fibre derivative is $`A` exactly when the
+normal framing of $`\tau_1` is that of $`\tau_0` composed with $`A`
+({forward}`Manifold.IsImmersion.transitionFDeriv_eq_iff_tubeNormalMap_eq_comp`), and:
 
 * two smooth tubes inducing the same normal framing, one of them a local diffeomorphism, have
   collapses homotopic relative to the points outside both tubes, so by a based homotopy for a
   base point outside them
-  (`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap_eq`); more
+  ({forward}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap_eq`); more
   generally it suffices that the two normal framings differ by a family of linear automorphisms
   homotopic to the identity
-  (`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap`);
-* every smooth framing `φ : ν ≅ S × P` of the normal bundle of a smooth embedding of a compact
-  manifold is induced by a smooth tube, inside any prescribed neighbourhood of the image
-  (`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq`): the normal exponential of an
-  auxiliary Riemannian metric, which along the zero section sends a normal vector to its
-  orthogonal representative (`TauCeti.SmoothEmbedding.mfderiv_normalExp_zeroSection_apply`),
-  composed with `φ⁻¹` and with a radial contraction of the fibre into a ball on which the normal
+  ({forward}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap`);
+* every smooth framing $`\varphi : \nu \cong S \times P` of the normal bundle of a smooth embedding
+  of a compact manifold is induced by a smooth tube, inside any prescribed neighbourhood of the
+  image ({forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq`): the normal
+  exponential of an auxiliary Riemannian metric, which along the zero section sends a normal vector
+  to its orthogonal representative
+  ({name}`TauCeti.SmoothEmbedding.mfderiv_normalExp_zeroSection_apply`), composed with
+  $`\varphi^{-1}` and with a radial contraction of the fibre into a ball on which the normal
   exponential is a diffeomorphism.
 
-Together, the Pontryagin–Thom collapse of a framed embedding `(f, φ)` of a compact manifold is
-well defined up to based homotopy: it can be computed from any smooth tube inducing `φ`, and one
-exists. This replaces the isotopy of tubular neighbourhoods by a first-order comparison along the
-core.
+Together, the Pontryagin–Thom collapse of a framed embedding $`(f, \varphi)` of a compact manifold
+is well defined up to based homotopy: it can be computed from any smooth tube inducing $`\varphi`,
+and one exists. This replaces the isotopy of tubular neighbourhoods by a first-order comparison
+along the core.
 
 ## Main definitions
 
-* `Manifold.IsImmersion.tubeNormalMap hf hm τ x`: the normal framing induced by the tube `τ` at
-  the core point `(x, 0)`.
+* $`\operatorname{tubeNormalMap}(hf, hm, \tau, x)`: the normal framing induced by the tube $`\tau`
+  at the core point $`(x, 0)`.
 
 ## Main results
 
-* `Manifold.IsImmersion.tubeNormalMap_comp_transitionFDeriv`,
-  `Manifold.IsImmersion.transitionFDeriv_eq_iff_tubeNormalMap_eq_comp`: the transition fibre
-  derivative of two tubes is the change of their induced normal framings.
-* `Manifold.IsImmersion.tubeNormalMap_comp_prodMap`: reparametrizing the fibre by a map fixing `0`
-  composes the induced normal framing with its derivative there.
-* `TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap_eq`: tubes
+* {forward}`Manifold.IsImmersion.tubeNormalMap_comp_transitionFDeriv`,
+  {forward}`Manifold.IsImmersion.transitionFDeriv_eq_iff_tubeNormalMap_eq_comp`: the transition
+  fibre derivative of two tubes is the change of their induced normal framings.
+* {forward}`Manifold.IsImmersion.tubeNormalMap_comp_prodMap`: reparametrizing the fibre by a map
+  fixing $`0` composes the induced normal framing with its derivative there.
+* {forward}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap_eq`: tubes
   inducing the same normal framing have homotopic collapses.
-* `TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq`: every smooth framing of the
-  normal bundle is induced by a smooth tube.
+* {forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq`: every smooth framing of
+  the normal bundle is induced by a smooth tube.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia,
   1965, §7.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 4, §5 (uniqueness of tubular neighbourhoods).
 -/
 
@@ -101,19 +106,19 @@ variable {E H S F G M V : Type*}
   [TopologicalSpace M] [ChartedSpace G M]
   [NormedAddCommGroup V] [NormedSpace ℝ V] {m : WithTop ℕ∞} {f : S → M}
 
-/-- The **normal framing induced by a tube** `τ : S × V → M` around an immersion `f : S → M`, at
-the core point `(x, 0)`: the differential of `τ` on the fibre direction `V`, followed by the
-projection of `T_{f x} M` onto the normal space `T_{f x} M ⧸ df(T_x S)`
-(`Manifold.IsImmersion.NormalSpace`). For a tube that is a local diffeomorphism along the core it
-is injective (`Manifold.IsImmersion.tubeNormalMap_injective`), hence in the expected codimension
-an isomorphism of `V` onto the normal space, so it reads the tube as a framing of the normal bundle
-of `f`. -/
+/-- The *normal framing induced by a tube* $`\tau : S \times V \to M` around an immersion
+$`f : S \to M`, at the core point $`(x, 0)`: the differential of {lean}`τ` on the fibre direction
+{lean}`V`, followed by the projection of $`T_{f x} M` onto the normal space $`T_{f x} M / df(T_x S)`
+({name}`Manifold.IsImmersion.NormalSpace`). For a tube that is a local diffeomorphism along the core
+it is injective ({forward}`Manifold.IsImmersion.tubeNormalMap_injective`), hence in the expected
+codimension an isomorphism of {lean}`V` onto the normal space, so it reads the tube as a framing of
+the normal bundle of {lean}`f`. -/
 noncomputable def tubeNormalMap (hf : IsImmersion I J m f) (hm : m ≠ 0) (τ : S × V → M)
     (x : S) : V →L[ℝ] hf.NormalSpace x hm :=
   (hf.normalClassL x hm : F →L[ℝ] hf.NormalSpace x hm) ∘L
     (mfderiv (I.prod 𝓘(ℝ, V)) J τ (x, 0) : E × V →L[ℝ] F) ∘L ContinuousLinearMap.inr ℝ E V
 
-/-- The induced normal framing sends `v` to the normal class of `dτ_(x,0) (0, v)`. -/
+/-- The induced normal framing sends {lean}`v` to the normal class of $`d\tau_{(x,0)}(0, v)`. -/
 @[simp]
 theorem tubeNormalMap_apply (hf : IsImmersion I J m f) (hm : m ≠ 0) (τ : S × V → M) (x : S)
     (v : V) :
@@ -124,11 +129,11 @@ theorem tubeNormalMap_apply (hf : IsImmersion I J m f) (hm : m ≠ 0) (τ : S ×
   -- model space `E × V` while `dτ` is applied in the definitionally equal tangent space.
   rfl
 
-/-- **The induced normal framings of two tubes differ by their transition fibre derivative.** Let
-`τ₀` restrict to `f` near `x` and be differentiable at the core point `(x, 0)` with invertible
-differential, as a tube that is a local diffeomorphism is. Then for every map `τ₁`, the normal
-framing induced by `τ₁` at `x` is that of `τ₀` composed with the transition fibre derivative
-`TauCeti.transitionFDeriv I J τ₀ τ₁ x`. -/
+/-- *The induced normal framings of two tubes differ by their transition fibre derivative.* Let
+{lean}`τ₀` restrict to {lean}`f` near {lean}`x` and be differentiable at the core point $`(x, 0)`
+with invertible differential, as a tube that is a local diffeomorphism is. Then for every map
+{lean}`τ₁`, the normal framing induced by {lean}`τ₁` at {lean}`x` is that of {lean}`τ₀` composed
+with the transition fibre derivative {lean}`TauCeti.transitionFDeriv I J τ₀ τ₁ x`. -/
 theorem tubeNormalMap_comp_transitionFDeriv (hf : IsImmersion I J m f) (hm : m ≠ 0)
     {τ₀ : S × V → M} (τ₁ : S × V → M) {x : S}
     (hτ₀ : MDifferentiableAt (I.prod 𝓘(ℝ, V)) J τ₀ (x, 0))
@@ -161,9 +166,9 @@ theorem tubeNormalMap_comp_transitionFDeriv (hf : IsImmersion I J m f) (hm : m �
   rw [map_neg]
   abel
 
-/-- **The normal framing induced by a tube is injective** at a core point `(x, 0)` where the tube
-restricts to `f` nearby and has invertible differential: a fibre vector whose image is tangent to
-`f` is zero. -/
+/-- *The normal framing induced by a tube is injective* at a core point $`(x, 0)` where the tube
+restricts to {lean}`f` nearby and has invertible differential: a fibre vector whose image is tangent
+to {lean}`f` is zero. -/
 theorem tubeNormalMap_injective (hf : IsImmersion I J m f) (hm : m ≠ 0) {τ : S × V → M} {x : S}
     (hτ : MDifferentiableAt (I.prod 𝓘(ℝ, V)) J τ (x, 0))
     (hinv : (mfderiv (I.prod 𝓘(ℝ, V)) J τ (x, 0)).IsInvertible)
@@ -181,10 +186,10 @@ theorem tubeNormalMap_injective (hf : IsImmersion I J m f) (hm : m ≠ 0) {τ : 
   rw [hd.inverse_apply_self, hd.inverse_apply_self] at h
   exact (Prod.mk.inj h).2.symm
 
-/-- **The transition fibre derivative is read off the induced normal framings.** Under the
-hypotheses of `Manifold.IsImmersion.tubeNormalMap_comp_transitionFDeriv`, the transition fibre
-derivative from `τ₁` to `τ₀` at `x` is `A` exactly when the normal framing induced by `τ₁` is that
-of `τ₀` composed with `A`. -/
+/-- *The transition fibre derivative is read off the induced normal framings.* Under the hypotheses
+of {name}`Manifold.IsImmersion.tubeNormalMap_comp_transitionFDeriv`, the transition fibre derivative
+from {lean}`τ₁` to {lean}`τ₀` at {lean}`x` is {lean}`A` exactly when the normal framing induced by
+{lean}`τ₁` is that of {lean}`τ₀` composed with {lean}`A`. -/
 theorem transitionFDeriv_eq_iff_tubeNormalMap_eq_comp (hf : IsImmersion I J m f) (hm : m ≠ 0)
     {τ₀ : S × V → M} (τ₁ : S × V → M) {x : S}
     (hτ₀ : MDifferentiableAt (I.prod 𝓘(ℝ, V)) J τ₀ (x, 0))
@@ -196,9 +201,9 @@ theorem transitionFDeriv_eq_iff_tubeNormalMap_eq_comp (hf : IsImmersion I J m f)
   refine ⟨fun h ↦ h ▸ rfl, fun h ↦ ContinuousLinearMap.ext fun v ↦ ?_⟩
   exact tubeNormalMap_injective hf hm hτ₀ hinv hcore (DFunLike.congr_fun h v)
 
-/-- **Reparametrizing the fibre of a tube.** If `ρ : V → V` fixes `0` with derivative `A` there,
-the tube `τ ∘ (id × ρ)`, which sends `(x, v)` to `τ (x, ρ v)`, induces the normal framing of `τ`
-composed with `A`. -/
+/-- *Reparametrizing the fibre of a tube.* If $`\rho : V \to V` fixes $`0` with derivative {lean}`A`
+there, the tube $`\tau \circ (id \times \rho)`, which sends $`(x, v)` to $`\tau(x, \rho(v))`,
+induces the normal framing of {lean}`τ` composed with {lean}`A`. -/
 theorem tubeNormalMap_comp_prodMap (hf : IsImmersion I J m f) (hm : m ≠ 0) {τ : S × V → M}
     {x : S} (hτ : MDifferentiableAt (I.prod 𝓘(ℝ, V)) J τ (x, 0)) {ρ : V → V} {A : V →L[ℝ] V}
     (hρ : HasFDerivAt ρ A 0) (hρ0 : ρ 0 = 0) :
@@ -228,12 +233,13 @@ variable {E H S F G M V : Type*}
   [I.Boundaryless] [CompactSpace S] [IsManifold I n S] [T2Space M]
   {f : S → M} {τ₀ τ₁ : S × V → M}
 
-/-- **The collapse depends only on the induced normal framing, up to homotopy.** Let `τ₀` and
-`τ₁` be framed tubes around an immersion `f : S → M` of a compact boundaryless manifold into a
-Hausdorff manifold, with `τ₀` a `C^n` local diffeomorphism and `τ₁` a `C^n` map, `n ≥ 1`. If the
-normal framing induced by `τ₁` is that of `τ₀` composed with `B (0, ·)`, for a homotopy `B` of
-linear automorphisms of `V` ending at the identity, their collapses are homotopic relative to the
-points outside both tubes, so by a based homotopy for a base point outside both tubes. -/
+/-- *The collapse depends only on the induced normal framing, up to homotopy.* Let {lean}`τ₀` and
+{lean}`τ₁` be framed tubes around an immersion $`f : S \to M` of a compact boundaryless manifold
+into a Hausdorff manifold, with {lean}`τ₀` a $`C^n` local diffeomorphism and {lean}`τ₁` a $`C^n`
+map, $`n \ge 1`. If the normal framing induced by {lean}`τ₁` is that of {lean}`τ₀` composed with
+$`B (0, \cdot)`, for a homotopy {lean}`B` of linear automorphisms of {lean}`V` ending at the
+identity, their collapses are homotopic relative to the points outside both tubes, so by a based
+homotopy for a base point outside both tubes. -/
 theorem IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap
     (hf : IsImmersion I J m f) (hm : m ≠ 0) (h₁ : IsFramedTube f τ₁) (h₀ : IsFramedTube f τ₀)
     (hn : 1 ≤ n) (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀)
@@ -249,11 +255,11 @@ theorem IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap
   exact ((hf.transitionFDeriv_eq_iff_tubeNormalMap_eq_comp hm τ₁ ((hτ₀ _).mdifferentiableAt hn0)
     ((hτ₀ _).isInvertible_mfderiv hn0) (.of_forall h₀.apply_zero)).2 (hB₀ x)).symm
 
-/-- **Tubes inducing the same normal framing have homotopic collapses.** Two framed tubes around
-an immersion `f : S → M` of a compact boundaryless manifold into a Hausdorff manifold, `τ₀` a
-`C^n` local diffeomorphism and `τ₁` a `C^n` map with `n ≥ 1`, which induce the same framing of the
-normal bundle of `f` along the whole core, have collapses homotopic relative to the points outside
-both tubes. -/
+/-- *Tubes inducing the same normal framing have homotopic collapses.* Two framed tubes around an
+immersion $`f : S \to M` of a compact boundaryless manifold into a Hausdorff manifold, {lean}`τ₀` a
+$`C^n` local diffeomorphism and {lean}`τ₁` a $`C^n` map with $`n \ge 1`, which induce the same
+framing of the normal bundle of {lean}`f` along the whole core, have collapses homotopic relative to
+the points outside both tubes. -/
 theorem IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_tubeNormalMap_eq
     (hf : IsImmersion I J m f) (hm : m ≠ 0) (h₁ : IsFramedTube f τ₁) (h₀ : IsFramedTube f τ₀)
     (hn : 1 ≤ n) (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀)
@@ -280,9 +286,10 @@ variable {E V P H G M N : Type*}
   [T2Space N] [SecondCountableTopology N]
 
 omit [I.Boundaryless] [SecondCountableTopology N] in
-/-- The tube `Ψ ∘ σ`, for the normal exponential `Ψ` and a map `σ : M × P → ν` that is a linear map
-`L` on the fibre over `x`, induces the normal framing `L` at `x`: the normal exponential sends a
-vertical vector at the zero section to its orthogonal representative. -/
+/-- The tube $`\Psi \circ \sigma`, for the normal exponential {lean}`Ψ` and a map
+$`\sigma : M \times P \to \nu` that is a linear map {lean}`L` on the fibre over {lean}`x`, induces
+the normal framing {lean}`L` at {lean}`x`: the normal exponential sends a vertical vector at the
+zero section to its orthogonal representative. -/
 private theorem tubeNormalMap_normalExp_comp [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
     [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
     (f : SmoothEmbedding I J ∞ M N) (hn : (∞ : ℕ∞ω) ≠ 0)
@@ -337,8 +344,8 @@ private theorem tubeNormalMap_normalExp_comp [RiemannianBundle (fun y : N ↦ Ta
     mfderiv_normalExp_zeroSection_apply f hn (by simp) hdim x 0 (L v), map_zero, zero_add,
     normalClass_normalRepresentative]
 
-/-- `TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq` for a given Riemannian metric on
-`N`, whose normal exponential gives the tube. -/
+/-- {forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq` for a given Riemannian
+metric on {lean}`N`, whose normal exponential gives the tube. -/
 private theorem exists_isFramedTube_tubeNormalMap_eq_of_riemannian [Nonempty M] [CompactSpace M]
     [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
     [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
@@ -411,11 +418,12 @@ private theorem exists_isFramedTube_tubeNormalMap_eq_of_riemannian [Nonempty M] 
       v).trans (φ.symmₗ_apply (R := ℝ) (hbase x) v)
   rw [hΦ, φ.symmₗ_apply (R := ℝ) (hbase x)]
 
-/-- **Every smooth framing is induced by a tube.** Let `f : M → N` be a smooth embedding of a
-compact boundaryless manifold, and `φ` a smooth framing of its intrinsic normal bundle with smooth
-inverse, a global trivialization `ν ≅ M × P` linear on fibres. Then inside any open neighbourhood
-`O` of the image of `f` there is a framed tube `τ : M × P → N` around `f` which is a smooth local
-diffeomorphism and induces `φ`: its normal framing at every core point is `φ⁻¹`. -/
+/-- *Every smooth framing is induced by a tube.* Let $`f : M \to N` be a smooth embedding of a
+compact boundaryless manifold, and {lean}`φ` a smooth framing of its intrinsic normal bundle with
+smooth inverse, a global trivialization $`\nu \cong M \times P` linear on fibres. Then inside any
+open neighbourhood {lean}`O` of the image of {lean}`f` there is a framed tube
+$`\tau : M \times P \to N` around {lean}`f` which is a smooth local diffeomorphism and induces
+{lean}`φ`: its normal framing at every core point is $`\varphi^{-1}`. -/
 theorem exists_isFramedTube_tubeNormalMap_eq [CompactSpace M] (f : SmoothEmbedding I J ∞ M N)
     (hn : (∞ : ℕ∞ω) ≠ 0) (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
     (φ : Trivialization P (π P fun x ↦ f.isImmersion.NormalSpace x hn)) [φ.IsLinear ℝ]

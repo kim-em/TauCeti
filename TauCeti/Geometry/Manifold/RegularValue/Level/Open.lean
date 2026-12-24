@@ -10,35 +10,40 @@ public import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular levels on an open set
 
-Let `f : M → F` be a map from a boundaryless manifold modelled on a finite-dimensional `𝕜`-space
-`E` to a finite-dimensional normed `𝕜`-space `F`, let `U` be an open subset of `M` and let `p` be a
-predicate cutting out the points `x ∈ U` with `f x = c`. If `f` is `C¹` and has a regular point at
-every point satisfying `p`, then `c` is a regular value of the restriction of `f` to the open
-submanifold `U`, and the actual subtype `{x : M // p x}` carries the regular-level atlas
-`TauCeti.regularLevelChartedSpace` of that restriction, transported along the identity of points.
-Regularity is only needed on `U`: outside `U` the level `f⁻¹(c)` may be singular. The predicate
-`p` lets users keep their own description of the set, such as a cross-section
-`{x ∈ U | μ(x) ∈ S°}` of a moment map read in coordinates.
+Let $`f : M \to F` be a map from a boundaryless manifold modelled on a finite-dimensional
+$`\mathbb{k}`-space $`E` to a finite-dimensional normed $`\mathbb{k}`-space $`F`, let $`U` be an
+open subset of $`M` and let $`p` be a predicate cutting out the points $`x \in U` with $`f(x) = c`.
+If $`f` is $`C^1` and has a regular point at every point satisfying $`p`, then $`c` is a regular
+value of the restriction of $`f` to the open submanifold $`U`, and the actual subtype
+$`\{x : M \mid p(x)\}` carries the regular-level atlas {name}`TauCeti.regularLevelChartedSpace` of
+that restriction, transported along the identity of points. Regularity is only needed on $`U`:
+outside $`U` the level $`f^{-1}(c)` may be singular. The predicate $`p` lets users keep their own
+description of the set, such as a cross-section $`\{x \in U \mid \mu(x) \in S^\circ\}` of a moment
+map read in coordinates.
 
-* `TauCeti.regularLevelOnChartedSpace`: the atlas, modelled on `Fin n → 𝕜` for
-  `n = dim E - dim F`.
-* `TauCeti.regularLevelOnChartedSpace_chartAt` and `TauCeti.regularLevelOnChartedSpace_atlas`: its
-  charts are the preferred charts `TauCeti.regularLevelChartAt` of the restriction of `f` to `U`,
-  read through the identification `TauCeti.regularLevelOnHomeomorph` of the two levels.
-* `TauCeti.isManifold_regularLevelOn`: when `f` is `C^m` at the points of the level, `m ≥ 1`, the
-  level is a `C^m` manifold.
-* `TauCeti.isSmoothEmbedding_coe_regularLevelOn`: its inclusion into `M` is a `C^m` smooth
-  embedding.
-* `TauCeti.range_mfderiv_coe_regularLevelOn`: its tangent space at `z` is the kernel of the
-  differential of `f` at `z`.
+* {forward}`TauCeti.regularLevelOnChartedSpace`: the atlas, modelled on {forward_lean}`Fin n → 𝕜`
+  for $`n = \dim E - \dim F`.
+* {forward}`TauCeti.regularLevelOnChartedSpace_chartAt` and
+  {forward}`TauCeti.regularLevelOnChartedSpace_atlas`: its charts are the preferred charts
+  {name}`TauCeti.regularLevelChartAt` of the restriction of $`f` to $`U`, read through the
+  identification {forward}`TauCeti.regularLevelOnHomeomorph` of the two levels.
+* {forward}`TauCeti.isManifold_regularLevelOn`: when $`f` is $`C^m` at the points of the level,
+  $`m \ge 1`, the level is a $`C^m` manifold.
+* {forward}`TauCeti.isSmoothEmbedding_coe_regularLevelOn`: its inclusion into $`M` is a $`C^m`
+  smooth embedding.
+* {forward}`TauCeti.range_mfderiv_coe_regularLevelOn`: its tangent space at $`z` is the kernel of
+  the differential of $`f` at $`z`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Corollary 5.14 (regular level sets) and Proposition 5.38 (their tangent
   spaces).
 -/
@@ -57,8 +62,8 @@ variable {𝕜 E H M F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpac
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : M → F} {c : F} {U : TopologicalSpace.Opens M}
   {p : M → Prop} {n : ℕ}
 
-/-- A set cut out in `U` by `f x = c` is the level of the restriction of `f` to the open
-submanifold `U`, with the same points. -/
+/-- A set cut out in {lean}`U` by $`f(x) = c` is the level of the restriction of {lean}`f` to the
+open submanifold {lean}`U`, with the same points. -/
 def regularLevelOnHomeomorph (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c) :
     {x : M // p x} ≃ₜ {x : U // f x = c} where
   toFun x := ⟨⟨x.val, ((hp x).1 x.property).1⟩, ((hp x).1 x.property).2⟩
@@ -84,15 +89,15 @@ theorem coe_regularLevelOnHomeomorph_symm_apply (hp : ∀ x, p x ↔ x ∈ U ∧
     ((regularLevelOnHomeomorph hp).symm y : M) = y :=
   (rfl)
 
-/-- If `f` is `C^m` at the points of `{x : M // p x}`, its restriction to `U` is `C^m` at the
-points of its level. -/
+/-- If {lean}`f` is $`C^m` at the points of {lean}`{x : M // p x}`, its restriction to {lean}`U` is
+$`C^m` at the points of its level. -/
 theorem contMDiffAt_restrict_regularLevelOn {m : ℕ∞ω} (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c)
     (hf : ∀ x, p x → ContMDiffAt I 𝓘(𝕜, F) m f x) (x : U) (hx : f x = c) :
     ContMDiffAt I 𝓘(𝕜, F) m (fun x : U ↦ f x) x :=
   contMDiffAt_subtype_iff.2 (hf x ((hp x).2 ⟨x.property, hx⟩))
 
-/-- If `f` has a regular point at each point of `{x : M // p x}`, then `c` is a regular value of
-the restriction of `f` to `U`. -/
+/-- If {lean}`f` has a regular point at each point of {lean}`{x : M // p x}`, then {lean}`c` is a
+regular value of the restriction of {lean}`f` to {lean}`U`. -/
 theorem isRegularValue_restrict_regularLevelOn (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c)
     (hreg : ∀ x, p x → IsRegularPoint I 𝓘(𝕜, F) f x) :
     IsRegularValue I 𝓘(𝕜, F) (fun x : U ↦ f x) c :=
@@ -101,7 +106,7 @@ theorem isRegularValue_restrict_regularLevelOn (hp : ∀ x, p x ↔ x ∈ U ∧ 
 
 variable [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] [I.Boundaryless]
 
-/-- The regular-level atlas of the level of the restriction of `f` to `U`. -/
+/-- The regular-level atlas of the level of the restriction of {lean}`f` to {lean}`U`. -/
 @[instance_reducible]
 private def regularLevelOnOpensChartedSpace (hf : ∀ x, p x → ContMDiffAt I 𝓘(𝕜, F) 1 f x)
     (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c) (hreg : ∀ x, p x → IsRegularPoint I 𝓘(𝕜, F) f x)
@@ -110,11 +115,12 @@ private def regularLevelOnOpensChartedSpace (hf : ∀ x, p x → ContMDiffAt I �
   regularLevelChartedSpace (contMDiffAt_restrict_regularLevelOn hp hf)
     (isRegularValue_restrict_regularLevelOn hp hreg) hn
 
-/-- The **atlas of a regular level on an open set**. Let `U` be an open subset of `M` and `p` a
-predicate cutting out the points `x ∈ U` with `f x = c`, at each of which `f` is `C¹` and has a
-regular point. This is the regular-level atlas `TauCeti.regularLevelChartedSpace` of the
-restriction of `f` to the open submanifold `U`, carried to `{x : M // p x}` along the identity of
-points, and modelled on `Fin n → 𝕜` for `n = dim E - dim F`. -/
+/-- The *atlas of a regular level on an open set*. Let {lean}`U` be an open subset of {lean}`M` and
+{lean}`p` a predicate cutting out the points $`x \in U` with $`f(x) = c`, at each of which {lean}`f`
+is $`C^1` and has a regular point. This is the regular-level atlas
+{name}`TauCeti.regularLevelChartedSpace` of the restriction of {lean}`f` to the open submanifold
+{lean}`U`, carried to {lean}`{x : M // p x}` along the identity of points, and modelled on
+{lean}`Fin n → 𝕜` for $`n = \dim E - \dim F`. -/
 @[instance_reducible]
 def regularLevelOnChartedSpace (hf : ∀ x, p x → ContMDiffAt I 𝓘(𝕜, F) 1 f x)
     (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c) (hreg : ∀ x, p x → IsRegularPoint I 𝓘(𝕜, F) f x)
@@ -123,9 +129,10 @@ def regularLevelOnChartedSpace (hf : ∀ x, p x → ContMDiffAt I 𝓘(𝕜, F) 
   letI := regularLevelOnOpensChartedSpace hf hp hreg hn
   (regularLevelOnHomeomorph hp).pullbackChartedSpace
 
-/-- The chart at `x` of the atlas `TauCeti.regularLevelOnChartedSpace` is the preferred chart
-`TauCeti.regularLevelChartAt` of the level of the restriction of `f` to `U` at the same point, read
-through the identification `TauCeti.regularLevelOnHomeomorph` of the two levels. -/
+/-- The chart at {lean}`x` of the atlas {name}`TauCeti.regularLevelOnChartedSpace` is the preferred
+chart {name}`TauCeti.regularLevelChartAt` of the level of the restriction of {lean}`f` to {lean}`U`
+at the same point, read through the identification {name}`TauCeti.regularLevelOnHomeomorph` of the
+two levels. -/
 theorem regularLevelOnChartedSpace_chartAt (hf : ∀ x, p x → ContMDiffAt I 𝓘(𝕜, F) 1 f x)
     (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c) (hreg : ∀ x, p x → IsRegularPoint I 𝓘(𝕜, F) f x)
     (hn : finrank 𝕜 E - finrank 𝕜 F = n) (x : {x : M // p x}) :
@@ -138,9 +145,9 @@ theorem regularLevelOnChartedSpace_chartAt (hf : ∀ x, p x → ContMDiffAt I �
   ((regularLevelOnHomeomorph hp).pullbackChartedSpace_chartAt x).trans
     (congrArg _ (regularLevelChartedSpace_chartAt _ _ _ _))
 
-/-- The atlas `TauCeti.regularLevelOnChartedSpace` consists of the preferred charts
-`TauCeti.regularLevelChartAt` of the level of the restriction of `f` to `U`, read through the
-identification `TauCeti.regularLevelOnHomeomorph` of the two levels. -/
+/-- The atlas {name}`TauCeti.regularLevelOnChartedSpace` consists of the preferred charts
+{name}`TauCeti.regularLevelChartAt` of the level of the restriction of {lean}`f` to {lean}`U`, read
+through the identification {name}`TauCeti.regularLevelOnHomeomorph` of the two levels. -/
 theorem regularLevelOnChartedSpace_atlas (hf : ∀ x, p x → ContMDiffAt I 𝓘(𝕜, F) 1 f x)
     (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c) (hreg : ∀ x, p x → IsRegularPoint I 𝓘(𝕜, F) f x)
     (hn : finrank 𝕜 E - finrank 𝕜 F = n) :
@@ -164,8 +171,8 @@ private theorem isManifold_regularLevelOnOpens :
   isManifold_regularLevel hm (contMDiffAt_restrict_regularLevelOn hp hfm)
     (isRegularValue_restrict_regularLevelOn hp hreg) hn
 
-/-- The level of the restriction of `f` to `U` is diffeomorphic to `{x : M // p x}` by the identity
-of points. -/
+/-- The level of the restriction of {lean}`f` to {lean}`U` is diffeomorphic to
+{lean}`{x : M // p x}` by the identity of points. -/
 private def regularLevelOnDiffeomorph :
     letI := regularLevelOnChartedSpace (fun x hx ↦ (hfm x hx).of_le hm) hp hreg hn
     letI := regularLevelOnOpensChartedSpace (fun x hx ↦ (hfm x hx).of_le hm) hp hreg hn
@@ -174,8 +181,9 @@ private def regularLevelOnDiffeomorph :
   (regularLevelOnHomeomorph hp).pullbackDiffeomorph _ _
 
 omit [IsManifold I m M] in
-/-- The inclusion of `{x : M // p x}` is the inclusion of the level of the restriction of `f` in
-`U`, followed by the inclusion of `U`, after the identification of the two levels. -/
+/-- The inclusion of {lean}`{x : M // p x}` is the inclusion of the level of the restriction of
+{lean}`f` in {lean}`U`, followed by the inclusion of {lean}`U`, after the identification of the two
+levels. -/
 private theorem coe_comp_regularLevelOnDiffeomorph :
     letI := regularLevelOnChartedSpace (fun x hx ↦ (hfm x hx).of_le hm) hp hreg hn
     letI := regularLevelOnOpensChartedSpace (fun x hx ↦ (hfm x hx).of_le hm) hp hreg hn
@@ -187,9 +195,9 @@ private theorem coe_comp_regularLevelOnDiffeomorph :
   rw [Function.comp_apply, regularLevelOnDiffeomorph, Homeomorph.coe_pullbackDiffeomorph,
     Function.comp_apply, coe_coe_regularLevelOnHomeomorph_apply]
 
-/-- **A regular level on an open set is a manifold.** If `f` is `C^m` at the points of
-`{x : M // p x}`, `m ≥ 1`, this is a `C^m` manifold of dimension `dim E - dim F` for the atlas
-`TauCeti.regularLevelOnChartedSpace`. -/
+/-- *A regular level on an open set is a manifold.* If {lean}`f` is $`C^m` at the points of
+{lean}`{x : M // p x}`, $`m \ge 1`, this is a $`C^m` manifold of dimension $`\dim E - \dim F` for
+the atlas {name}`TauCeti.regularLevelOnChartedSpace`. -/
 theorem isManifold_regularLevelOn :
     letI := regularLevelOnChartedSpace (fun x hx ↦ (hfm x hx).of_le hm) hp hreg hn
     IsManifold 𝓘(𝕜, Fin n → 𝕜) m {x : M // p x} :=
@@ -197,9 +205,10 @@ theorem isManifold_regularLevelOn :
   letI := isManifold_regularLevelOnOpens hm hfm hp hreg hn
   (regularLevelOnHomeomorph hp).pullback_isManifold _ _
 
-/-- **A regular level on an open set is an embedded submanifold.** If `f` is `C^m` at the points of
-`{x : M // p x}`, `m ≥ 1`, then for the atlas `TauCeti.regularLevelOnChartedSpace` the inclusion of
-`{x : M // p x}` into `M` is a `C^m` smooth embedding. -/
+/-- *A regular level on an open set is an embedded submanifold.* If {lean}`f` is $`C^m` at the
+points of {lean}`{x : M // p x}`, $`m \ge 1`, then for the atlas
+{name}`TauCeti.regularLevelOnChartedSpace` the inclusion of {lean}`{x : M // p x}` into {lean}`M` is
+a $`C^m` smooth embedding. -/
 theorem isSmoothEmbedding_coe_regularLevelOn :
     letI := regularLevelOnChartedSpace (fun x hx ↦ (hfm x hx).of_le hm) hp hreg hn
     Manifold.IsSmoothEmbedding 𝓘(𝕜, Fin n → 𝕜) I m (Subtype.val : {x : M // p x} → M) := by
@@ -214,9 +223,10 @@ theorem isSmoothEmbedding_coe_regularLevelOn :
 
 end Smooth
 
-/-- **The tangent space of a regular level on an open set is the kernel of `df`.** At a point `z`
-of `{x : M // p x}`, the differential of the inclusion, for the atlas
-`TauCeti.regularLevelOnChartedSpace`, has range the kernel of the differential of `f` at `z`. -/
+/-- *The tangent space of a regular level on an open set is the kernel of $`df`.* At a point
+{lean}`z` of {lean}`{x : M // p x}`, the differential of the inclusion, for the atlas
+{name}`TauCeti.regularLevelOnChartedSpace`, has range the kernel of the differential of {lean}`f` at
+{lean}`z`. -/
 theorem range_mfderiv_coe_regularLevelOn [IsManifold I 1 M]
     (hf : ∀ x, p x → ContMDiffAt I 𝓘(𝕜, F) 1 f x) (hp : ∀ x, p x ↔ x ∈ U ∧ f x = c)
     (hreg : ∀ x, p x → IsRegularPoint I 𝓘(𝕜, F) f x) (hn : finrank 𝕜 E - finrank 𝕜 F = n)

@@ -12,70 +12,81 @@ import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.Geometry.Manifold.DeRham.DegreeZero
 import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Divergence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The codifferential and the Hodge Laplacian of an oriented Riemannian manifold
 
-On an oriented Riemannian manifold `M` of dimension `m`, the codifferential of smooth real forms
-of degree `j = k + 1` is
+On an oriented Riemannian manifold $`M` of dimension $`m`, the codifferential of smooth real forms
+of degree $`j = k + 1` is
 
-`d* = (-1) ^ (m (j + 1) + 1) ⋆ d ⋆ : Ω^(k+1)(M) → Ω^k(M)`,
+$`d^* = (-1)^{m (j + 1) + 1} \star d \star : \Omega^{k+1}(M) \to \Omega^k(M)`,
 
-built from the Hodge star `TauCeti.SmoothForm.hodgeStar` and the exterior derivative. With this
-sign it is the formal adjoint of `d` for the pointwise inner product of forms integrated against
-the Riemannian volume form (`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green`).
+built from the Hodge star {name}`TauCeti.SmoothForm.hodgeStar` and the exterior derivative. With
+this sign it is the formal adjoint of $`d` for the pointwise inner product of forms integrated
+against the Riemannian volume form
+({module -checked}`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green`).
 
 The codifferential does not depend on the orientation, since reversing it negates both stars,
 it squares to zero, and it does not enlarge supports.
 
-The Hodge Laplacian `Δ = d*d + dd*` of smooth `k`-forms (only `d*d` in degree `0` and only
-`dd*` in the top degree) is the second-order operator of Hodge theory. It is the specialization to
-`(d, d*)` of the general Laplacian `δD + Dδ` (`TauCeti.SmoothForm.laplacian`) of a family of
-differentials `D` and codifferentials `δ`. The sign identities `⋆d*β = (-1) ^ (k + 1) d⋆β` and
-`⋆dα = (-1) ^ (k + 1) d*⋆α` show that `Δ` commutes with the Hodge star, and on smooth functions
-`Δf = -div grad f` agrees with minus the Laplace–Beltrami operator.
+The Hodge Laplacian $`\Delta = d\cdot d + dd^*` of smooth $`k`-forms (only $`d\cdot d` in degree
+$`0` and only $`dd^*` in the top degree) is the second-order operator of Hodge theory. It is the
+specialization to $`(d, d^*)` of the general Laplacian $`\delta D + D\delta`
+({forward}`TauCeti.SmoothForm.laplacian`) of a family of differentials $`D` and codifferentials
+$`\delta`. The sign identities $`\star d^*\beta = (-1)^{k + 1} d\star\beta` and
+$`\star d\alpha = (-1)^{k + 1} d^*\star\alpha` show that $`\Delta` commutes with the Hodge star, and
+on smooth functions $`\Delta f = -\operatorname{div} \operatorname{grad} f` agrees with minus the
+Laplace–Beltrami operator.
 
-Commutators with smooth functions, the Koszul identity, and the principal symbols of `d*` and `Δ`
-are in `TauCeti.Geometry.Manifold.Riemannian.Codifferential.Symbol`. The integrated `L²` pairing
-of forms is in `TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing`, and Green's formulas,
+Commutators with smooth functions, the Koszul identity, and the principal symbols of $`d^*` and
+$`\Delta` are in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Symbol`. The
+integrated $`L^2` pairing of forms is in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing`, and Green's formulas,
 formal adjointness, positivity, and the characterization of harmonic forms are in
-`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green`.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.codifferential`: the codifferential `d* = (-1) ^ (m (k + 2) + 1) ⋆ d ⋆` of
-  smooth `(k + 1)`-forms.
-* `TauCeti.SmoothForm.laplacian`: the Laplacian `δD + Dδ` of a family of differentials `D` and
-  codifferentials `δ`.
-* `TauCeti.SmoothForm.hodgeLaplacian`: the Hodge Laplacian `Δ = d*d + dd*` of smooth `k`-forms.
-* `TauCeti.compactlySupportedForms.codifferential`,
-  `TauCeti.compactlySupportedForms.hodgeLaplacian`: their restrictions to compactly supported
-  forms.
+* {forward}`TauCeti.SmoothForm.codifferential`: the codifferential
+  $`d^* = (-1)^{m (k + 2) + 1} \star d \star` of smooth $`(k + 1)`-forms.
+* {forward}`TauCeti.SmoothForm.laplacian`: the Laplacian $`\delta D + D\delta` of a family of
+  differentials $`D` and codifferentials $`\delta`.
+* {forward}`TauCeti.SmoothForm.hodgeLaplacian`: the Hodge Laplacian $`\Delta = d\cdot d + dd^*` of
+  smooth $`k`-forms.
+* {forward}`TauCeti.compactlySupportedForms.codifferential`,
+  {forward}`TauCeti.compactlySupportedForms.hodgeLaplacian`: their restrictions to compactly
+  supported forms.
 
 ## Main results
 
-* `TauCeti.SmoothForm.hodgeStar_codifferential`: `⋆d*β = (-1) ^ (k + 1) d⋆β`.
-* `TauCeti.SmoothForm.codifferential_neg_orientation`: `d*` does not depend on the orientation.
-* `TauCeti.SmoothForm.codifferential_codifferential`: `d* d* = 0`.
-* `TauCeti.SmoothForm.codifferential_hodgeStar_ofFunction_const`: `d* (c vol) = 0`.
-* `TauCeti.SmoothForm.hodgeStar_mextDeriv`: `⋆dα = (-1) ^ (k + 1) d*⋆α`.
-* `TauCeti.SmoothForm.codifferential_hodgeStar_of_mextDerivₗ_eq_zero`: `d*⋆α = 0` for a closed
-  form `α`.
-* `TauCeti.SmoothForm.codifferential_eq_of_add_hodgeStar_eq`: in the middle degree, a closed form
-  `F` with `F + ⋆F = G` has `d*F = d*G`.
-* `TauCeti.SmoothForm.codifferential_apply_eq_neg_divergence_metricDual`: on one-forms,
-  `d*σ = -div σ♯`.
-* `TauCeti.SmoothForm.laplacian_add_smul`: the Laplacian of `(D + t D', δ + t δ')` is a quadratic
-  polynomial in `t`.
-* `TauCeti.SmoothForm.hodgeStar_laplacian`: the Hodge star intertwines two Laplacians when it
-  intertwines their halves `δD` and `Dδ`, and `TauCeti.SmoothForm.hodgeStar_hodgeLaplacian`:
-  `⋆Δ = Δ⋆`.
-* `TauCeti.SmoothForm.hodgeLaplacian_eq_ofFunction_neg_laplaceBeltrami`: on functions,
-  `Δf = -div grad f`.
+* {forward}`TauCeti.SmoothForm.hodgeStar_codifferential`:
+  $`\star d^*\beta = (-1)^{k + 1} d\star\beta`.
+* {forward}`TauCeti.SmoothForm.codifferential_neg_orientation`: $`d^*` does not depend on the
+  orientation.
+* {forward}`TauCeti.SmoothForm.codifferential_codifferential`: $`d^* d^* = 0`.
+* {forward}`TauCeti.SmoothForm.codifferential_hodgeStar_ofFunction_const`:
+  $`d^* (c \operatorname{vol}) = 0`.
+* {forward}`TauCeti.SmoothForm.hodgeStar_mextDeriv`: $`\star d\alpha = (-1)^{k + 1} d^*\star\alpha`.
+* {forward}`TauCeti.SmoothForm.codifferential_hodgeStar_of_mextDerivₗ_eq_zero`:
+  $`d^*\star\alpha = 0` for a closed form $`\alpha`.
+* {forward}`TauCeti.SmoothForm.codifferential_eq_of_add_hodgeStar_eq`: in the middle degree, a
+  closed form $`F` with $`F + \star F = G` has $`d\cdot F = d\cdot G`.
+* {forward}`TauCeti.SmoothForm.codifferential_apply_eq_neg_divergence_metricDual`: on one-forms,
+  $`d^*\sigma = -\operatorname{div} \sigma^\sharp`.
+* {forward}`TauCeti.SmoothForm.laplacian_add_smul`: the Laplacian of
+  $`(D + t D', \delta + t \delta')` is a quadratic polynomial in $`t`.
+* {forward}`TauCeti.SmoothForm.hodgeStar_laplacian`: the Hodge star intertwines two Laplacians when
+  it intertwines their halves $`\delta D` and $`D\delta`, and
+  {forward}`TauCeti.SmoothForm.hodgeStar_hodgeLaplacian`: $`\star\Delta = \Delta\star`.
+* {forward}`TauCeti.SmoothForm.hodgeLaplacian_eq_ofFunction_neg_laplaceBeltrami`: on functions,
+  $`\Delta f = -\operatorname{div} \operatorname{grad} f`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2.
 -/
 
@@ -100,16 +111,17 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {m k l : ℕ}
 
-/-- The codifferential `d* = (-1) ^ (m (k + 2) + 1) ⋆ d ⋆` of smooth `(k + 1)`-forms on an
-oriented Riemannian manifold of dimension `m = k + 1 + l`. For forms of degree `j = k + 1` the
-sign is `(-1) ^ (m (j + 1) + 1)`, which makes `d*` the formal adjoint of the exterior derivative
-(`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_inner_codifferential`). -/
+/-- The codifferential $`d^* = (-1)^{m (k + 2) + 1} \star d \star` of smooth $`(k + 1)`-forms on an
+oriented Riemannian manifold of dimension $`m = k + 1 + l`. For forms of degree $`j = k + 1` the
+sign is $`(-1)^{m (j + 1) + 1}`, which makes $`d^*` the formal adjoint of the exterior derivative
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green")}`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_inner_codifferential`).
+-/
 def codifferential (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) :
     SmoothForm I M ℝ (k + 1) →ₗ[ℝ] SmoothForm I M ℝ k :=
   (-1 : ℝ) ^ (m * (k + 2) + 1) •
     hodgeStar o (show l + 1 + k = m by omega) ∘ₗ mextDerivₗ I l ∘ₗ hodgeStar o hkl
 
-/-- The codifferential is `(-1) ^ (m (k + 2) + 1) ⋆ d ⋆`. -/
+/-- The codifferential is $`(-1)^{m (k + 2) + 1} \star d \star`. -/
 theorem codifferential_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     (hlk : l + 1 + k = m) (β : SmoothForm I M ℝ (k + 1)) :
     codifferential o hkl β =
@@ -130,7 +142,7 @@ theorem codifferential_congr_of_eventuallyEq (o : Manifold.Orientation I M (Fin 
   simp only [SetLike.val_smul, Pi.smul_apply, coe_hodgeStar, RoughForm.hodgeStar_apply,
     mextDerivₗ_apply, hd]
 
-/-- The sign relating `⋆d*` to `d⋆`. -/
+/-- The sign relating $`\star d^*` to $`d\star`. -/
 private theorem neg_one_pow_mul_neg_one_pow (hkl : k + 1 + l = m) :
     (-1 : ℝ) ^ (m * (k + 2) + 1) * (-1) ^ ((l + 1) * k) = (-1) ^ (k + 1) := by
   subst hkl
@@ -139,8 +151,8 @@ private theorem neg_one_pow_mul_neg_one_pow (hkl : k + 1 + l = m) :
   simp only [Nat.even_add, Nat.even_mul, Nat.even_add_one]
   tauto
 
-/-- **The Hodge star of the codifferential**: `⋆d*β = (-1) ^ (k + 1) d⋆β` for a
-`(k + 1)`-form `β`. -/
+/-- *The Hodge star of the codifferential*: $`\star d^*\beta = (-1)^{k + 1} d\star\beta` for a
+$`(k + 1)`-form {lean}`β`. -/
 theorem hodgeStar_codifferential (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) (β : SmoothForm I M ℝ (k + 1)) :
     hodgeStar o hkl' (codifferential o hkl β) =
@@ -157,8 +169,8 @@ theorem codifferential_neg_orientation (o : Manifold.Orientation I M (Fin m))
   ext β : 1
   simp only [codifferential_apply _ hkl hlk, hodgeStar_neg_orientation, map_neg, neg_neg]
 
-/-- **The codifferential squares to zero**: `d* d* β = 0`, since `⋆⋆` is a sign and
-`d d = 0`. -/
+/-- *The codifferential squares to zero*: $`d^* d^* \beta = 0`, since $`\star\star` is a sign and
+$`d d = 0`. -/
 @[simp]
 theorem codifferential_codifferential {l' : ℕ} (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (hkl' : k + 1 + 1 + l' = m) (β : SmoothForm I M ℝ (k + 1 + 1)) :
@@ -169,15 +181,15 @@ theorem codifferential_codifferential {l' : ℕ} (o : Manifold.Orientation I M (
     ← LinearMap.comp_apply (mextDerivₗ I (l' + 1)) (mextDerivₗ I l'), mextDerivₗ_comp_mextDerivₗ]
   simp
 
-/-- The codifferential squares to zero as a linear map: `d* ∘ d* = 0`. -/
+/-- The codifferential squares to zero as a linear map: $`d^* \circ d^* = 0`. -/
 @[simp]
 theorem codifferential_comp_codifferential {l' : ℕ} (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (hkl' : k + 1 + 1 + l' = m) :
     codifferential o hkl ∘ₗ codifferential o hkl' = 0 :=
   LinearMap.ext (codifferential_codifferential o hkl hkl')
 
-/-- **Constant multiples of the volume form are coclosed**: `d* (c vol) = 0`, since
-`⋆(c vol) = c` is constant and `d c = 0`. -/
+/-- *Constant multiples of the volume form are coclosed*: $`d^* (c \operatorname{vol}) = 0`, since
+$`\star(c \operatorname{vol}) = c` is constant and $`d c = 0`. -/
 @[simp]
 theorem codifferential_hodgeStar_ofFunction_const (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 0 = m) (hl : 0 + (k + 1) = m) (c : ℝ) :
@@ -206,8 +218,8 @@ theorem codifferential_mem_compactlySupportedForms (o : Manifold.Orientation I M
   (mem_compactlySupportedForms I).2 (((mem_compactlySupportedForms I).1 hβ).of_isClosed_subset
     (_root_.isClosed_tsupport _) (tsupport_codifferential_subset o hkl β))
 
-/-- `⋆dα = (-1) ^ (k + 1) d*⋆α` for a `k`-form `α`: the Hodge star of the exterior derivative is,
-up to sign, the codifferential of the Hodge star. -/
+/-- $`\star d\alpha = (-1)^{k + 1} d^*\star\alpha` for a {lean}`k`-form {lean}`α`: the Hodge star of
+the exterior derivative is, up to sign, the codifferential of the Hodge star. -/
 theorem hodgeStar_mextDeriv (o : Manifold.Orientation I M (Fin m)) (hkl : k + (l + 1) = m)
     (hlk : l + 1 + k = m) (hkl' : k + 1 + l = m) (α : SmoothForm I M ℝ k) :
     hodgeStar o hkl' (mextDerivₗ I k α) =
@@ -221,8 +233,8 @@ theorem hodgeStar_mextDeriv (o : Manifold.Orientation I M (Fin m)) (hkl : k + (l
   rw [codifferential_apply o hlk hkl', hodgeStar_hodgeStar, map_smul, map_smul, smul_smul,
     smul_smul, hsign, one_smul]
 
-/-- **The Hodge star of a closed form is coclosed**: `d*⋆α = 0` for a `k`-form `α` with `dα = 0`,
-since `⋆dα = (-1) ^ (k + 1) d*⋆α`. -/
+/-- *The Hodge star of a closed form is coclosed*: $`d^*\star\alpha = 0` for a {lean}`k`-form
+{lean}`α` with $`d\alpha = 0`, since $`\star d\alpha = (-1)^{k + 1} d^*\star\alpha`. -/
 theorem codifferential_hodgeStar_of_mextDerivₗ_eq_zero (o : Manifold.Orientation I M (Fin m))
     (hkl : k + (l + 1) = m) (hlk : l + 1 + k = m) {α : SmoothForm I M ℝ k}
     (hα : mextDerivₗ I k α = 0) : codifferential o hlk (hodgeStar o hkl α) = 0 := by
@@ -230,18 +242,20 @@ theorem codifferential_hodgeStar_of_mextDerivₗ_eq_zero (o : Manifold.Orientati
   rw [hα, map_zero, eq_comm, smul_eq_zero] at h
   exact h.resolve_left (pow_ne_zero _ (by norm_num))
 
-/-- **Prescribing `F + ⋆F` prescribes the codifferential**: on an oriented Riemannian manifold of
-dimension `2 (k + 1)`, a closed `(k + 1)`-form `F` with `F + ⋆F = G` has `d*F = d*G`, since `⋆F`
-is coclosed. For the curvature `F` of a connection on a line bundle over a four-manifold, the
-Seiberg–Witten curvature equation prescribes `F + ⋆F`, and with it `d*F`. -/
+/-- *Prescribing $`F + \star F` prescribes the codifferential*: on an oriented Riemannian manifold
+of dimension $`2 (k + 1)`, a closed $`(k + 1)`-form {lean}`F` with $`F + \star F = G` has
+$`d\cdot F = d\cdot G`, since $`\star F` is coclosed. For the curvature {lean}`F` of a connection on
+a line bundle over a four-manifold, the Seiberg–Witten curvature equation prescribes $`F + \star F`,
+and with it $`d\cdot F`. -/
 theorem codifferential_eq_of_add_hodgeStar_eq (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + (k + 1) = m) {F G : SmoothForm I M ℝ (k + 1)}
     (hF : mextDerivₗ I (k + 1) F = 0) (hG : F + hodgeStar o hkl F = G) :
     codifferential o hkl F = codifferential o hkl G := by
   rw [← hG, map_add, codifferential_hodgeStar_of_mextDerivₗ_eq_zero o hkl hkl hF, add_zero]
 
-/-- **The codifferential of a one-form is minus the divergence of its metric dual**: on an
-oriented Riemannian manifold of dimension `l + 1`, `d*σ = -div σ♯` for a smooth one-form `σ`. -/
+/-- *The codifferential of a one-form is minus the divergence of its metric dual*: on an oriented
+Riemannian manifold of dimension $`l + 1`, $`d^*\sigma = -\operatorname{div} \sigma^\sharp` for a
+smooth one-form {lean}`σ`. -/
 theorem codifferential_apply_eq_neg_divergence_metricDual
     (o : Manifold.Orientation I M (Fin m)) (hkl : 0 + 1 + l = m) (σ : SmoothForm I M ℝ 1) (x : M) :
     (codifferential o hkl σ).val x 0 = -Manifold.divergence I (RoughForm.metricDual σ.val) x := by
@@ -265,14 +279,16 @@ variable [IsManifold I ∞ M] {m k l : ℕ}
   (D : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ (k + 1))
   (δ : ∀ {k l : ℕ}, k + 1 + l = m → SmoothForm I M ℝ (k + 1) →ₗ[ℝ] SmoothForm I M ℝ k)
 
-/-- The Laplacian `δD + Dδ` of smooth `k`-forms on a manifold of dimension `m = k + l`, built from
-a family of differentials `D : Ω^k → Ω^(k+1)` and a family of codifferentials
-`δ : Ω^(k+1) → Ω^k`. In degree `0` only `δD` is present, and in the top degree `k = m` only `Dδ`
-is present; on a zero-dimensional manifold it is zero. The Hodge Laplacian
-(`TauCeti.SmoothForm.hodgeLaplacian`) is the case `D = d`, `δ = d*`. When `δ` is the formal
-adjoint of `D`, this Laplacian is formally self-adjoint and nonnegative
-(`TauCeti.SmoothForm.integralTopForm_inner_laplacian_eq_inner_laplacian`,
-`TauCeti.SmoothForm.integralTopForm_inner_laplacian_self_nonneg`). -/
+/-- The Laplacian $`\delta D + D\delta` of smooth {lean}`k`-forms on a manifold of dimension
+$`m = k + l`, built from a family of differentials $`D : \Omega^k \to \Omega^{k+1}` and a family of
+codifferentials $`\delta : \Omega^{k+1} \to \Omega^k`. In degree $`0` only $`\delta D` is present,
+and in the top degree $`k = m` only $`D\delta` is present; on a zero-dimensional manifold it is
+zero. The Hodge Laplacian ({forward}`TauCeti.SmoothForm.hodgeLaplacian`) is the case $`D = d`,
+$`\delta = d^*`. When {lean}`δ` is the formal adjoint of {lean}`D`, this Laplacian is formally
+self-adjoint and nonnegative
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green")}`TauCeti.SmoothForm.integralTopForm_inner_laplacian_eq_inner_laplacian`,
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green")}`TauCeti.SmoothForm.integralTopForm_inner_laplacian_self_nonneg`).
+-/
 def laplacian : ∀ {k l : ℕ}, k + l = m → SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ k
   | 0, 0, _ => 0
   | 0, l + 1, hkl => δ (show 0 + 1 + l = m by omega) ∘ₗ D 0
@@ -285,25 +301,27 @@ theorem laplacian_zero_zero (hkl : 0 + 0 = m) (f : SmoothForm I M ℝ 0) :
     laplacian D δ hkl f = 0 :=
   (rfl)
 
-/-- In positive dimension the Laplacian of functions is `δDf`. -/
+/-- In positive dimension the Laplacian of functions is $`\delta D f`. -/
 theorem laplacian_zero_add_one (hkl : 0 + (l + 1) = m) (hkl' : 0 + 1 + l = m)
     (f : SmoothForm I M ℝ 0) : laplacian D δ hkl f = δ hkl' (D 0 f) :=
   (rfl)
 
-/-- In the top degree the Laplacian is `Dδα`. -/
+/-- In the top degree the Laplacian is $`D\delta\alpha`. -/
 theorem laplacian_add_one_zero (hkl : k + 1 + 0 = m) (α : SmoothForm I M ℝ (k + 1)) :
     laplacian D δ hkl α = D k (δ hkl α) :=
   (rfl)
 
-/-- Strictly between degree `0` and the top degree the Laplacian is `δDα + Dδα`. -/
+/-- Strictly between degree $`0` and the top degree the Laplacian is
+$`\delta D\alpha + D\delta\alpha`. -/
 theorem laplacian_add_one_add_one (hkl : k + 1 + (l + 1) = m) (hkl' : k + 1 + 1 + l = m)
     (α : SmoothForm I M ℝ (k + 1)) :
     laplacian D δ hkl α = δ hkl' (D (k + 1) α) + D k (δ hkl α) :=
   (rfl)
 
-/-- **The Laplacian of a deformed pair.** For the differentials `D + t D'` and the
-codifferentials `δ + t δ'`, the Laplacian is the quadratic polynomial
-`(δD + Dδ) + t ((δ'D + Dδ') + (δD' + D'δ)) + t² (δ'D' + D'δ')` in `t`, in every degree. -/
+/-- *The Laplacian of a deformed pair.* For the differentials $`D + t D'` and the codifferentials
+$`\delta + t \delta'`, the Laplacian is the quadratic polynomial
+$`(\delta D + D\delta) + t ((\delta'D + D\delta') + (\delta D' + D'\delta)) + t^2 (\delta'D' + D'\delta')`
+in {lean}`t`, in every degree. -/
 theorem laplacian_add_smul (D' : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ (k + 1))
     (δ' : ∀ {k l : ℕ}, k + 1 + l = m → SmoothForm I M ℝ (k + 1) →ₗ[ℝ] SmoothForm I M ℝ k)
     (t : ℝ) (hkl : k + l = m) :
@@ -327,8 +345,8 @@ theorem laplacian_add_smul (D' : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] SmoothF
 
 variable {D δ}
 
-/-- **The Laplacian commutes with a square-zero differential**: if `D ∘ D = 0`, then
-`Δ(Dα) = D(Δα)`, both sides being `DδDα`. -/
+/-- *The Laplacian commutes with a square-zero differential*: if $`D \circ D = 0`, then
+$`\Delta(D\alpha) = D(\Delta\alpha)`, both sides being $`D\delta D\alpha`. -/
 theorem laplacian_D (hD : ∀ k (α : SmoothForm I M ℝ k), D (k + 1) (D k α) = 0)
     (hkl : k + 1 + l = m) (hkl' : k + (l + 1) = m) (α : SmoothForm I M ℝ k) :
     laplacian D δ hkl (D k α) = D k (laplacian D δ hkl' α) := by
@@ -342,8 +360,8 @@ theorem laplacian_D (hD : ∀ k (α : SmoothForm I M ℝ k), D (k + 1) (D k α) 
       laplacian_add_one_add_one D δ hkl' (by omega)]
     simp [hD]
 
-/-- **The Laplacian commutes with a square-zero codifferential**: if `δ ∘ δ = 0`, then
-`Δ(δβ) = δ(Δβ)`, both sides being `δDδβ`. -/
+/-- *The Laplacian commutes with a square-zero codifferential*: if $`\delta \circ \delta = 0`, then
+$`\Delta(\delta\beta) = \delta(\Delta\beta)`, both sides being $`\delta D\delta\beta`. -/
 theorem laplacian_δ
     (hδ : ∀ {k l l' : ℕ} (hkl : k + 1 + l = m) (hkl' : k + 1 + 1 + l' = m)
       (β : SmoothForm I M ℝ (k + 1 + 1)), δ hkl (δ hkl' β) = 0)
@@ -359,7 +377,7 @@ theorem laplacian_δ
       laplacian_add_one_add_one D δ hkl (by omega)]
     simp [hδ]
 
-/-- If `D` and `δ` preserve compact support, then so does their Laplacian. -/
+/-- If {lean}`D` and {lean}`δ` preserve compact support, then so does their Laplacian. -/
 theorem laplacian_mem_compactlySupportedForms
     (hD : ∀ {k : ℕ} {α : SmoothForm I M ℝ k},
       α ∈ compactlySupportedForms I M k → D k α ∈ compactlySupportedForms I M (k + 1))
@@ -373,7 +391,7 @@ theorem laplacian_mem_compactlySupportedForms
   · exact hD (hδ hkl hα)
   · exact add_mem (hδ _ (hD hα)) (hD (hδ hkl hα))
 
-/-- If `D` and `δ` do not enlarge supports, then neither does their Laplacian. -/
+/-- If {lean}`D` and {lean}`δ` do not enlarge supports, then neither does their Laplacian. -/
 theorem tsupport_laplacian_subset
     (hD : ∀ {k : ℕ} (α : SmoothForm I M ℝ k),
       _root_.tsupport (α := E [⋀^Fin (k + 1)]→L[ℝ] ℝ) (D k α).val ⊆
@@ -404,17 +422,18 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {m k l : ℕ}
 
-/-- The Hodge Laplacian `Δ = d*d + dd*` of smooth `k`-forms on an oriented Riemannian manifold of
-dimension `m = k + l`. In degree `0` only `d*d` is present, and in the top degree `k = m` only
-`dd*` is present, since there are no forms of negative degree and the `(m + 1)`-forms vanish; on
-a zero-dimensional manifold it is zero. This is the nonnegative sign convention:
-`0 ≤ ∫_M ⟨Δα, α⟩ vol` (`TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_self_nonneg`).
-It is the Laplacian `TauCeti.SmoothForm.laplacian` of `D = d` and `δ = d*`. -/
+/-- The Hodge Laplacian $`\Delta = d\cdot d + dd^*` of smooth {lean}`k`-forms on an oriented
+Riemannian manifold of dimension $`m = k + l`. In degree $`0` only $`d\cdot d` is present, and in
+the top degree $`k = m` only $`dd^*` is present, since there are no forms of negative degree and the
+$`(m + 1)`-forms vanish; on a zero-dimensional manifold it is zero. This is the nonnegative sign
+convention: $`0 \le \int_M \langle \Delta\alpha, \alpha \rangle \operatorname{vol}`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green")}`TauCeti.SmoothForm.integralTopForm_inner_hodgeLaplacian_self_nonneg`).
+It is the Laplacian {name}`TauCeti.SmoothForm.laplacian` of $`D = d` and $`\delta = d^*`. -/
 def hodgeLaplacian (o : Manifold.Orientation I M (Fin m)) :
     ∀ {k l : ℕ}, k + l = m → SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ k :=
   laplacian (mextDerivₗ I) fun hkl ↦ codifferential o hkl
 
-/-- The Hodge Laplacian is the Laplacian of the pair `(d, d*)`. -/
+/-- The Hodge Laplacian is the Laplacian of the pair $`(d, d^*)`. -/
 theorem hodgeLaplacian_def (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     hodgeLaplacian o hkl = laplacian (mextDerivₗ I) (fun hkl ↦ codifferential o hkl) hkl :=
   (rfl)
@@ -425,51 +444,54 @@ theorem hodgeLaplacian_zero_zero (o : Manifold.Orientation I M (Fin m)) (hkl : 0
     (f : SmoothForm I M ℝ 0) : hodgeLaplacian o hkl f = 0 :=
   (rfl)
 
-/-- In positive dimension the Hodge Laplacian of functions is `Δf = d*df`. -/
+/-- In positive dimension the Hodge Laplacian of functions is $`\Delta f = d^*df`. -/
 theorem hodgeLaplacian_zero_add_one (o : Manifold.Orientation I M (Fin m))
     (hkl : 0 + (l + 1) = m) (hkl' : 0 + 1 + l = m) (f : SmoothForm I M ℝ 0) :
     hodgeLaplacian o hkl f = codifferential o hkl' (mextDerivₗ I 0 f) :=
   (rfl)
 
-/-- In the top degree the Hodge Laplacian is `Δα = dd*α`. -/
+/-- In the top degree the Hodge Laplacian is $`\Delta\alpha = dd^*\alpha`. -/
 theorem hodgeLaplacian_add_one_zero (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 0 = m) (α : SmoothForm I M ℝ (k + 1)) :
     hodgeLaplacian o hkl α = mextDerivₗ I k (codifferential o hkl α) :=
   (rfl)
 
-/-- Strictly between degree `0` and the top degree the Hodge Laplacian is `Δα = d*dα + dd*α`. -/
+/-- Strictly between degree $`0` and the top degree the Hodge Laplacian is
+$`\Delta\alpha = d^*d\alpha + dd^*\alpha`. -/
 theorem hodgeLaplacian_add_one_add_one (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + (l + 1) = m) (hkl' : k + 1 + 1 + l = m) (α : SmoothForm I M ℝ (k + 1)) :
     hodgeLaplacian o hkl α =
       codifferential o hkl' (mextDerivₗ I (k + 1) α) + mextDerivₗ I k (codifferential o hkl α) :=
   (rfl)
 
-/-- In positive dimension the Hodge Laplacian of functions is `Δ = d* ∘ d`. -/
+/-- In positive dimension the Hodge Laplacian of functions is $`\Delta = d^* \circ d`. -/
 theorem hodgeLaplacian_zero_add_one_eq_comp (o : Manifold.Orientation I M (Fin m))
     (hkl : 0 + (l + 1) = m) (hkl' : 0 + 1 + l = m) :
     hodgeLaplacian o hkl = codifferential o hkl' ∘ₗ mextDerivₗ I 0 :=
   (rfl)
 
-/-- In the top degree the Hodge Laplacian is `Δ = d ∘ d*`. -/
+/-- In the top degree the Hodge Laplacian is $`\Delta = d \circ d^*`. -/
 theorem hodgeLaplacian_add_one_zero_eq_comp (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 0 = m) : hodgeLaplacian o hkl = mextDerivₗ I k ∘ₗ codifferential o hkl :=
   (rfl)
 
-/-- Strictly between degree `0` and the top degree the Hodge Laplacian is
-`Δ = d* ∘ d + d ∘ d*`. -/
+/-- Strictly between degree $`0` and the top degree the Hodge Laplacian is
+$`\Delta = d^* \circ d + d \circ d^*`. -/
 theorem hodgeLaplacian_add_one_add_one_eq_comp_add_comp (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + (l + 1) = m) (hkl' : k + 1 + 1 + l = m) :
     hodgeLaplacian o hkl =
       codifferential o hkl' ∘ₗ mextDerivₗ I (k + 1) + mextDerivₗ I k ∘ₗ codifferential o hkl :=
   (rfl)
 
-/-- **The Hodge Laplacian commutes with the exterior derivative**: `Δ(dα) = d(Δα)`. -/
+/-- *The Hodge Laplacian commutes with the exterior derivative*:
+$`\Delta(d\alpha) = d(\Delta\alpha)`. -/
 theorem hodgeLaplacian_mextDerivₗ (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) (α : SmoothForm I M ℝ k) :
     hodgeLaplacian o hkl (mextDerivₗ I k α) = mextDerivₗ I k (hodgeLaplacian o hkl' α) :=
   laplacian_D (fun k α ↦ LinearMap.congr_fun (mextDerivₗ_comp_mextDerivₗ I k) α) hkl hkl' α
 
-/-- **The Hodge Laplacian commutes with the codifferential**: `Δ(d*β) = d*(Δβ)`. -/
+/-- *The Hodge Laplacian commutes with the codifferential*: $`\Delta(d^*\beta) = d^*(\Delta\beta)`.
+-/
 theorem hodgeLaplacian_codifferential (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (hkl' : k + (l + 1) = m) (β : SmoothForm I M ℝ (k + 1)) :
     hodgeLaplacian o hkl' (codifferential o hkl β) =
@@ -503,10 +525,11 @@ theorem hodgeLaplacian_mem_compactlySupportedForms (o : Manifold.Orientation I M
   (mem_compactlySupportedForms I).2 (((mem_compactlySupportedForms I).1 hα).of_isClosed_subset
     (_root_.isClosed_tsupport _) (tsupport_hodgeLaplacian_subset o hkl α))
 
-/-- **The Hodge star intertwines two Laplacians** `δD + Dδ` and `δ'D' + D'δ'` as soon as it
-intertwines their two halves: if `⋆δDα = D'δ'⋆α` and `⋆Dδβ = δ'D'⋆β` in all degrees, then
-`⋆Δα = Δ'⋆α`. The Hodge Laplacian is the case `D = D' = d`, `δ = δ' = d*`
-(`TauCeti.SmoothForm.hodgeStar_hodgeLaplacian`). -/
+/-- *The Hodge star intertwines two Laplacians* $`\delta D + D\delta` and $`\delta'D' + D'\delta'`
+as soon as it intertwines their two halves: if $`\star\delta D\alpha = D'\delta'\star\alpha` and
+$`\star D\delta\beta = \delta'D'\star\beta` in all degrees, then
+$`\star\Delta\alpha = \Delta'\star\alpha`. The Hodge Laplacian is the case $`D = D' = d`,
+$`\delta = \delta' = d^*` ({forward}`TauCeti.SmoothForm.hodgeStar_hodgeLaplacian`). -/
 theorem hodgeStar_laplacian (o : Manifold.Orientation I M (Fin m))
     (D D' : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ (k + 1))
     (δ δ' : ∀ {k l : ℕ}, k + 1 + l = m → SmoothForm I M ℝ (k + 1) →ₗ[ℝ] SmoothForm I M ℝ k)
@@ -530,7 +553,7 @@ theorem hodgeStar_laplacian (o : Manifold.Orientation I M (Fin m))
       hdown (k := k) (l := l + 1) (by omega) (by omega)]
     exact add_comm _ _
 
-/-- **The Hodge star commutes with the Hodge Laplacian**: `⋆Δα = Δ⋆α`. -/
+/-- *The Hodge star commutes with the Hodge Laplacian*: $`\star\Delta\alpha = \Delta\star\alpha`. -/
 theorem hodgeStar_hodgeLaplacian (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) (α : SmoothForm I M ℝ k) :
     hodgeStar o hkl (hodgeLaplacian o hkl α) = hodgeLaplacian o hlk (hodgeStar o hkl α) := by
@@ -543,8 +566,9 @@ theorem hodgeStar_hodgeLaplacian (o : Manifold.Orientation I M (Fin m)) (hkl : k
 
 /-! ### Functions -/
 
-/-- **The Hodge Laplacian of a function is minus its Laplace–Beltrami operator**: for a smooth
-`0`-form `f`, with underlying function `x ↦ f x 0`, `Δf = d*df = -div grad f`. -/
+/-- *The Hodge Laplacian of a function is minus its Laplace–Beltrami operator*: for a smooth
+$`0`-form {lean}`f`, with underlying function $`x \mapsto f x 0`,
+$`\Delta f = d^*df = -\operatorname{div} \operatorname{grad} f`. -/
 theorem hodgeLaplacian_eq_ofFunction_neg_laplaceBeltrami (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + l = m) (f : SmoothForm I M ℝ 0) :
     (hodgeLaplacian o hl f : RoughForm I M ℝ 0) =
@@ -572,7 +596,7 @@ theorem hodgeLaplacian_eq_ofFunction_neg_laplaceBeltrami (o : Manifold.Orientati
       hf, RoughForm.metricDual_mextDeriv_ofFunction]
     simp [Manifold.laplaceBeltrami_def]
 
-/-- The Hodge Laplacian of the `0`-form of a smooth function takes the value minus its
+/-- The Hodge Laplacian of the $`0`-form of a smooth function takes the value minus its
 Laplace–Beltrami operator at each point. -/
 theorem hodgeLaplacian_ofFunction_apply_zero (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + l = m) (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) (x : M) :

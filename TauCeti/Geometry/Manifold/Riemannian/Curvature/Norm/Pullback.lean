@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Norm.Jet
 
+set_option doc.verso true
+
 /-!
 # Convergence of full curvature norms under pullback
 
@@ -16,7 +18,7 @@ the source metrics at the images of the moving evaluation points.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 5.11 and 5.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 5.11 and 5.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

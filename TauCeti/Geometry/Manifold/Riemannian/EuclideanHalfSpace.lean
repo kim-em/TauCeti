@@ -8,37 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Induced
 public import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean metric on the closed half-space
 
-The closed half-space `EuclideanHalfSpace n = {x : ℝⁿ | 0 ≤ x 0}` is a manifold with boundary
-modelled on itself through `𝓡∂ n`, and the differential of its inclusion into
-`EuclideanSpace ℝ (Fin n)` is the identity at every point, including the points of the boundary
-hyperplane (`ModelWithCorners.hasMFDerivAt`). Its *Euclidean metric*
-`TauCeti.euclideanHalfSpaceMetric` is the metric induced by the inclusion, installed as the
-`RiemannianBundle` instance on its tangent bundle.
+The closed half-space
+$`\operatorname{EuclideanHalfSpace}(n) = \{x \in \mathbb{R}^n \mid 0 \le x(0)\}` is a manifold with
+boundary modelled on itself through $`\mathcal{R}\partial n`, and the differential of its inclusion
+into {forward_lean}`EuclideanSpace ℝ (Fin n)` is the identity at every point, including the points
+of the boundary hyperplane ({name}`ModelWithCorners.hasMFDerivAt`). Its _Euclidean metric_
+{forward}`TauCeti.euclideanHalfSpaceMetric` is the metric induced by the inclusion, installed as the
+{name (full := Bundle.RiemannianBundle)}`RiemannianBundle` instance on its tangent bundle.
 
-The inclusion is then a local Riemannian isometry into `EuclideanSpace ℝ (Fin n)` with its flat
-metric (`TauCeti.isLocalRiemannianIsometry_modelWithCornersEuclideanHalfSpace`), so the Hessian of
-the restriction of a `C²` function is its second Fréchet derivative at every point, boundary
-included (`TauCeti.hessian_comp_modelWithCornersEuclideanHalfSpace`). In particular the normal
-coordinate `x⁰` is affine with vanishing Hessian, and the second fundamental form of the boundary
-hyperplane is zero (`TauCeti.boundarySecondFundamentalForm_euclideanHalfSpace`).
+The inclusion is then a local Riemannian isometry into {forward_lean}`EuclideanSpace ℝ (Fin n)` with
+its flat metric ({forward}`TauCeti.isLocalRiemannianIsometry_modelWithCornersEuclideanHalfSpace`),
+so the Hessian of the restriction of a $`C^2` function is its second Fréchet derivative at every
+point, boundary included ({forward}`TauCeti.hessian_comp_modelWithCornersEuclideanHalfSpace`). In
+particular the normal coordinate $`x^0` is affine with vanishing Hessian, and the second fundamental
+form of the boundary hyperplane is zero
+({forward}`TauCeti.boundarySecondFundamentalForm_euclideanHalfSpace`).
 
 ## Main declarations
 
-* `TauCeti.euclideanHalfSpaceMetric`: the analytic Euclidean metric on the closed half-space, with
-  the instances `TauCeti.instRiemannianBundleEuclideanHalfSpace`,
-  `TauCeti.instIsContMDiffRiemannianBundleEuclideanHalfSpace` and
-  `TauCeti.instIsContinuousRiemannianBundleEuclideanHalfSpace`.
-* `TauCeti.inner_tangentSpace_euclideanHalfSpace`: the inner product of two tangent vectors is
-  their inner product in `EuclideanSpace ℝ (Fin n)`.
-* `TauCeti.hessian_comp_modelWithCornersEuclideanHalfSpace`: the Hessian of the restriction of a
-  function is its second Fréchet derivative.
-* `TauCeti.outwardUnitNormal_euclideanHalfSpace`: the outward unit normal is `-e₀`.
-* `TauCeti.boundarySecondFundamentalForm_euclideanHalfSpace`: the boundary hyperplane of the
-  Euclidean half-space has `II = 0`.
+* {forward}`TauCeti.euclideanHalfSpaceMetric`: the analytic Euclidean metric on the closed
+  half-space, with the instances {forward}`TauCeti.instRiemannianBundleEuclideanHalfSpace`,
+  {forward}`TauCeti.instIsContMDiffRiemannianBundleEuclideanHalfSpace` and
+  {forward}`TauCeti.instIsContinuousRiemannianBundleEuclideanHalfSpace`.
+* {forward}`TauCeti.inner_tangentSpace_euclideanHalfSpace`: the inner product of two tangent vectors
+  is their inner product in {forward_lean}`EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.hessian_comp_modelWithCornersEuclideanHalfSpace`: the Hessian of the restriction
+  of a function is its second Fréchet derivative.
+* {forward}`TauCeti.outwardUnitNormal_euclideanHalfSpace`: the outward unit normal is $`-e_0`.
+* {forward}`TauCeti.boundarySecondFundamentalForm_euclideanHalfSpace`: the boundary hyperplane of
+  the Euclidean half-space has $`\mathrm{II} = 0`.
 -/
 
 public section
@@ -52,8 +57,8 @@ namespace TauCeti
 
 variable {n : ℕ} [NeZero n]
 
-/-- The **Euclidean metric** on the closed half-space: the analytic Riemannian metric induced by
-the inclusion into `EuclideanSpace ℝ (Fin n)`. -/
+/-- The *Euclidean metric* on the closed half-space: the analytic Riemannian metric induced by
+the inclusion into {lean}`EuclideanSpace ℝ (Fin n)`. -/
 def euclideanHalfSpaceMetric :
     ContMDiffRiemannianMetric (𝓡∂ n) ω (EuclideanSpace ℝ (Fin n))
       (fun x : EuclideanHalfSpace n ↦ TangentSpace (𝓡∂ n) x) :=
@@ -82,7 +87,7 @@ instance instIsContinuousRiemannianBundleEuclideanHalfSpace :
     (euclideanHalfSpaceMetric (n := n)).toContinuousRiemannianMetric
 
 /-- The Euclidean metric on the closed half-space evaluates the inner product of
-`EuclideanSpace ℝ (Fin n)` on the images of tangent vectors under the differential of the
+{lean}`EuclideanSpace ℝ (Fin n)` on the images of tangent vectors under the differential of the
 inclusion. -/
 @[simp]
 theorem euclideanHalfSpaceMetric_inner (x : EuclideanHalfSpace n) (v w : TangentSpace (𝓡∂ n) x) :
@@ -91,7 +96,7 @@ theorem euclideanHalfSpaceMetric_inner (x : EuclideanHalfSpace n) (v w : Tangent
   inducedRiemannianMetric_inner _ _ _ x v w
 
 /-- The inner product of two tangent vectors of the closed half-space is their inner product in
-`EuclideanSpace ℝ (Fin n)`. -/
+{lean}`EuclideanSpace ℝ (Fin n)`. -/
 @[simp]
 theorem inner_tangentSpace_euclideanHalfSpace (x : EuclideanHalfSpace n)
     (v w : TangentSpace (𝓡∂ n) x) :
@@ -101,7 +106,7 @@ theorem inner_tangentSpace_euclideanHalfSpace (x : EuclideanHalfSpace n)
     mvfderiv_modelWithCorners_apply]
 
 /-- The norm of a tangent vector of the closed half-space is its norm in
-`EuclideanSpace ℝ (Fin n)`. -/
+{lean}`EuclideanSpace ℝ (Fin n)`. -/
 @[simp]
 theorem norm_tangentSpace_euclideanHalfSpace (x : EuclideanHalfSpace n)
     (v : TangentSpace (𝓡∂ n) x) :
@@ -110,7 +115,7 @@ theorem norm_tangentSpace_euclideanHalfSpace (x : EuclideanHalfSpace n)
   exact (@norm_eq_sqrt_real_inner (EuclideanSpace ℝ (Fin n)) _ _ v).symm
 
 /-- The inclusion of the closed half-space, with its Euclidean metric, into
-`EuclideanSpace ℝ (Fin n)`, with its flat metric, is a local Riemannian isometry. -/
+{lean}`EuclideanSpace ℝ (Fin n)`, with its flat metric, is a local Riemannian isometry. -/
 theorem isLocalRiemannianIsometry_modelWithCornersEuclideanHalfSpace :
     IsLocalRiemannianIsometry (𝓡∂ n) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (𝓡∂ n) where
@@ -122,9 +127,10 @@ theorem isLocalRiemannianIsometry_modelWithCornersEuclideanHalfSpace :
     rw [inner_tangentSpace_vectorSpace, (𝓡∂ n).hasMFDerivAt.mfderiv]
     exact (inner_tangentSpace_euclideanHalfSpace x v w).symm
 
-/-- **The Hessian on the closed half-space.** For a function `f`, `C²` at a point `x` of the closed
-half-space, the Hessian of its restriction for the Euclidean metric is the second Fréchet
-derivative of `f` at `x`. This holds at the points of the boundary hyperplane as well. -/
+/-- *The Hessian on the closed half-space.* For a function {lean}`f`, $`C^2` at a point {lean}`x` of
+the closed half-space, the Hessian of its restriction for the Euclidean metric is the second Fréchet
+derivative of {lean}`f` at {lean}`x`. This holds at the points of the boundary hyperplane as well.
+-/
 theorem hessian_comp_modelWithCornersEuclideanHalfSpace {f : EuclideanSpace ℝ (Fin n) → ℝ}
     {x : EuclideanHalfSpace n} (hf : ContDiffAt ℝ 2 f ((𝓡∂ n) x)) (u w : TangentSpace (𝓡∂ n) x) :
     hessian (𝓡∂ n) (f ∘ (𝓡∂ n)) x u w = fderiv ℝ (fderiv ℝ f) ((𝓡∂ n) x) u w := by
@@ -137,8 +143,8 @@ theorem hessian_comp_modelWithCornersEuclideanHalfSpace {f : EuclideanSpace ℝ 
     iteratedFDeriv_two_apply, (𝓡∂ n).hasMFDerivAt.mfderiv]
   rfl
 
-/-- The outward unit normal of the Euclidean half-space `{x⁰ ≥ 0}` at every point of its boundary
-hyperplane is `-e₀`. -/
+/-- The outward unit normal of the Euclidean half-space $`\{x^0 \ge 0\}` at every point of its
+boundary hyperplane is $`-e_0`. -/
 theorem outwardUnitNormal_euclideanHalfSpace {n : ℕ}
     (q : (𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1))) :
     outwardUnitNormal q = -EuclideanSpace.single 0 1 := by
@@ -163,8 +169,8 @@ theorem outwardUnitNormal_euclideanHalfSpace {n : ℕ}
       exact euclideanHalfSpaceBoundaryParam_apply_zero (n := n) w
     exact h0 _ h
 
-/-- **The boundary hyperplane of the Euclidean half-space is totally geodesic.** For the Euclidean
-metric on the closed half-space, the normal coordinate `x⁰` is affine, so its Hessian vanishes and
+/-- *The boundary hyperplane of the Euclidean half-space is totally geodesic.* For the Euclidean
+metric on the closed half-space, the normal coordinate $`x^0` is affine, so its Hessian vanishes and
 the second fundamental form of the boundary is zero. -/
 theorem boundarySecondFundamentalForm_euclideanHalfSpace {n : ℕ}
     (q : (𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1)))

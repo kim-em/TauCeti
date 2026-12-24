@@ -9,58 +9,71 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Integration
 import TauCeti.Analysis.Calculus.FDeriv.Integral
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Divergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on a manifold without boundary
 
-On a `C²` manifold without boundary with a `C¹` Riemannian metric, the divergence of a
-compactly supported `C¹` vector field has integral zero against the Riemannian volume:
+On a $`C^2` manifold without boundary with a $`C^1` Riemannian metric, the divergence of a
+compactly supported $`C^1` vector field has integral zero against the Riemannian volume:
 
-`∫ div X dV = 0`.
+$`\int \operatorname{div} X \, dV = 0`.
 
-Integrating the product rule `div (f X) = f div X + df(X)` then gives the integration-by-parts
-formulas for the divergence and the Laplace–Beltrami operator `Δ = div ∘ grad`:
+Integrating the product rule $`\operatorname{div}(f X) = f \operatorname{div} X + df(X)` then gives
+the integration-by-parts formulas for the divergence and the Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \circ \operatorname{grad}`:
 
-`∫ f div X dV = -∫ df(X) dV`, `∫ f Δg dV = -∫ ⟪grad f, grad g⟫ dV`, `∫ f Δg dV = ∫ (Δf) g dV`.
+$`\int f \operatorname{div} X \, dV = -\int df(X) \, dV`,
+$`\int f \Delta g \, dV = -\int \langle \operatorname{grad} f, \operatorname{grad} g \rangle \, dV`,
+$`\int f \Delta g \, dV = \int (\Delta f) g \, dV`.
 
 These identities underlie the energy (weak) formulation of second-order operators on closed
-manifolds. No orientation is used: the measure is the orientation-free `TauCeti.riemannianVolume`.
+manifolds. No orientation is used: the measure is the orientation-free
+{name}`TauCeti.riemannianVolume`.
 
 ## Main results
 
-* `TauCeti.Manifold.integral_divergence_eq_zero`: the divergence theorem `∫ div X dV = 0`.
-* `TauCeti.Manifold.integral_laplaceBeltrami_eq_zero`: `∫ Δf dV = 0` for a compactly supported
-  `C²` function `f`.
-* `TauCeti.Manifold.integral_le_integral_of_neg_laplaceBeltrami_div_two_add_le`: if
-  `-Δu / 2 + D ≤ f` for a compactly supported `C²` function `u`, then `∫ D dV ≤ ∫ f dV`.
-* `TauCeti.Manifold.integral_mul_divergence`,
-  `TauCeti.Manifold.integral_mul_divergence_of_hasCompactSupport_right`:
-  `∫ f div X dV = -∫ df(X) dV` when `f` or `X` has compact support.
-* `TauCeti.Manifold.integral_mvfderiv_mul`: integration by parts along a vector field,
-  `∫ df(X) g dV = -∫ f (dg(X) + (div X) g) dV` when `f` or `g` has compact support.
-* `TauCeti.Manifold.integral_mul_laplaceBeltrami`,
-  `TauCeti.Manifold.integral_mul_laplaceBeltrami_of_hasCompactSupport_right`: Green's first
-  identity `∫ f Δg dV = -∫ ⟪grad f, grad g⟫ dV` when `f` or `g` has compact support.
-* `TauCeti.Manifold.integral_mul_laplaceBeltrami_right_eq_left`: Green's second identity
-  `∫ f Δg dV = ∫ (Δf) g dV`.
-* `TauCeti.Manifold.integral_mul_eq_zero_of_laplaceBeltrami_eq_neg_mul`: `L²`-orthogonality of
-  `C²` Laplace–Beltrami eigenfunctions with distinct eigenvalues.
+* {forward}`TauCeti.Manifold.integral_divergence_eq_zero`: the divergence theorem
+  $`\int \operatorname{div} X \, dV = 0`.
+* {forward}`TauCeti.Manifold.integral_laplaceBeltrami_eq_zero`: $`\int \Delta f \, dV = 0` for a
+  compactly supported $`C^2` function $`f`.
+* {forward}`TauCeti.Manifold.integral_le_integral_of_neg_laplaceBeltrami_div_two_add_le`: if
+  $`-\Delta u / 2 + D \le f` for a compactly supported $`C^2` function $`u`, then
+  $`\int D \, dV \le \int f \, dV`.
+* {forward}`TauCeti.Manifold.integral_mul_divergence`,
+  {forward}`TauCeti.Manifold.integral_mul_divergence_of_hasCompactSupport_right`:
+  $`\int f \operatorname{div} X \, dV = -\int df(X) \, dV` when $`f` or $`X` has compact support.
+* {forward}`TauCeti.Manifold.integral_mvfderiv_mul`: integration by parts along a vector field,
+  $`\int df(X) g \, dV = -\int f (dg(X) + (\operatorname{div} X) g) \, dV` when $`f` or $`g` has
+  compact support.
+* {forward}`TauCeti.Manifold.integral_mul_laplaceBeltrami`,
+  {forward}`TauCeti.Manifold.integral_mul_laplaceBeltrami_of_hasCompactSupport_right`: Green's first
+  identity
+  $`\int f \Delta g \, dV = -\int \langle \operatorname{grad} f, \operatorname{grad} g \rangle \, dV`
+  when $`f` or $`g` has compact support.
+* {forward}`TauCeti.Manifold.integral_mul_laplaceBeltrami_right_eq_left`: Green's second identity
+  $`\int f \Delta g \, dV = \int (\Delta f) g \, dV`.
+* {forward}`TauCeti.Manifold.integral_mul_eq_zero_of_laplaceBeltrami_eq_neg_mul`:
+  $`L^2`-orthogonality of $`C^2` Laplace–Beltrami eigenfunctions with distinct eigenvalues.
 
 ## Implementation notes
 
-The proof is chart by chart. In the chart at `α`, with chart frame `e₁, …, eₙ`, volume density `ρ`
-and frame coefficients `Xᵏ`, the coordinate formula `ρ div X = ∑ₖ ∂ₖ (ρ Xᵏ)`
-(`TauCeti.chartVolumeDensity_mul_divergence`) turns the integral of the divergence of a field
-supported in the chart into a sum of integrals of partial derivatives of compactly supported `C¹`
+The proof is chart by chart. In the chart at $`\alpha`, with chart frame $`e_1, \ldots, e_n`, volume
+density $`\rho` and frame coefficients $`X^k`, the coordinate formula
+$`\rho \operatorname{div} X = \sum_k \partial_k (\rho X^k)`
+({name}`TauCeti.chartVolumeDensity_mul_divergence`) turns the integral of the divergence of a field
+supported in the chart into a sum of integrals of partial derivatives of compactly supported $`C^1`
 functions on the model space, each of which vanishes. A finite partition of unity built from
-`HasCompactSupport.exists_subordinate_vectorField_sum` reduces a general compactly supported field
-to finitely many such fields on any `C²` Hausdorff Lindelöf manifold with a `C¹` metric.
+{name}`HasCompactSupport.exists_subordinate_vectorField_sum` reduces a general compactly supported
+field to finitely many such fields on any $`C^2` Hausdorff Lindelöf manifold with a $`C^1` metric.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Chapter 16 (the divergence theorem, Theorem 16.32, and Green's identities).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (the divergence and the Riemannian density).
 -/
 
@@ -141,8 +154,8 @@ variable [IsManifold I 2 M] [T2Space M] [LindelofSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   {X : (x : M) → TangentSpace I x}
 
-/-- **The divergence theorem** on a manifold without boundary: the divergence of a compactly
-supported `C¹` vector field has integral zero against the Riemannian volume. -/
+/-- *The divergence theorem* on a manifold without boundary: the divergence of a compactly
+supported $`C^1` vector field has integral zero against the Riemannian volume. -/
 theorem integral_divergence_eq_zero (hX : ContMDiff I I.tangent 1 (T% X))
     (hc : HasCompactSupport (β := E) X) :
     ∫ x, divergence I X x ∂riemannianVolume I M = 0 := by
@@ -157,8 +170,9 @@ theorem integral_divergence_eq_zero (hX : ContMDiff I I.tangent 1 (T% X))
   exact Finset.sum_eq_zero fun i _ ↦
     integral_divergence_eq_zero_of_tsupport_subset (hY i) (hK i) (hsub i)
 
-/-- **Integration by parts for the divergence**: for a compactly supported `C¹` function `f` and a
-`C¹` vector field `X` on a manifold without boundary, `∫ f div X dV = -∫ df(X) dV`. -/
+/-- *Integration by parts for the divergence*: for a compactly supported $`C^1` function {lean}`f`
+and a $`C^1` vector field {lean}`X` on a manifold without boundary,
+$`\int f \operatorname{div} X \, dV = -\int df(X) \, dV`. -/
 theorem integral_mul_divergence {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hfc : HasCompactSupport f) (hX : ContMDiff I I.tangent 1 (T% X)) :
     ∫ x, f x * divergence I X x ∂riemannianVolume I M =
@@ -168,9 +182,9 @@ theorem integral_mul_divergence {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
       (hfc.of_isClosed_subset (isClosed_tsupport _) (tsupport_smul_subset_left _ _)),
     zero_sub]
 
-/-- **Integration by parts for the divergence**, for a compactly supported field: for a `C¹`
-function `f` and a compactly supported `C¹` vector field `X` on a manifold without boundary,
-`∫ f div X dV = -∫ df(X) dV`. -/
+/-- *Integration by parts for the divergence*, for a compactly supported field: for a $`C^1`
+function {lean}`f` and a compactly supported $`C^1` vector field {lean}`X` on a manifold without
+boundary, $`\int f \operatorname{div} X \, dV = -\int df(X) \, dV`. -/
 theorem integral_mul_divergence_of_hasCompactSupport_right {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 1 f) (hX : ContMDiff I I.tangent 1 (T% X))
     (hXc : HasCompactSupport (β := E) X) :
@@ -181,10 +195,10 @@ theorem integral_mul_divergence_of_hasCompactSupport_right {f : M → ℝ}
       (hXc.of_isClosed_subset (isClosed_tsupport _) (tsupport_smul_subset_right _ _)),
     zero_sub]
 
-/-- **Integration by parts along a vector field**: for `C¹` functions `f` and `g`, one of which
-has compact support, and a `C¹` vector field `X` on a manifold without boundary,
-`∫ df(X) g dV = -∫ f (dg(X) + (div X) g) dV`. Thus the formal transpose of differentiation along
-`X` is `g ↦ -dg(X) - (div X) g`. -/
+/-- *Integration by parts along a vector field*: for $`C^1` functions {lean}`f` and {lean}`g`, one
+of which has compact support, and a $`C^1` vector field {lean}`X` on a manifold without boundary,
+$`\int df(X) g \, dV = -\int f (dg(X) + (\operatorname{div} X) g) \, dV`. Thus the formal transpose
+of differentiation along {lean}`X` is $`g \mapsto -dg(X) - (\operatorname{div} X) g`. -/
 theorem integral_mvfderiv_mul {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hg : ContMDiff I 𝓘(ℝ) 1 g) (hX : ContMDiff I I.tangent 1 (T% X))
     (hfg : HasCompactSupport f ∨ HasCompactSupport g) :
@@ -209,7 +223,7 @@ theorem integral_mvfderiv_mul {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
   rw [h, neg_neg]
   simp_rw [mul_comm (g _)]
 
-/-- The Laplace--Beltrami operator of a compactly supported `C²` function on a manifold
+/-- The Laplace--Beltrami operator of a compactly supported $`C^2` function on a manifold
 without boundary has integral zero against the Riemannian volume. -/
 theorem integral_laplaceBeltrami_eq_zero {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hfc : HasCompactSupport f) :
@@ -219,9 +233,10 @@ theorem integral_laplaceBeltrami_eq_zero {f : M → ℝ} (hf : ContMDiff I 𝓘(
   exact integral_divergence_eq_zero
     (contMDiff_mgradient (n := 1) (by rwa [one_add_one_eq_two])) (hfc.mgradient I)
 
-/-- **Integrating a differential inequality** on a manifold without boundary: if a compactly
-supported `C²` function `u` and integrable functions `D` and `f` satisfy `-Δu / 2 + D ≤ f`
-everywhere, with the Laplace–Beltrami operator `Δ = div ∘ grad`, then `∫ D dV ≤ ∫ f dV`: the
+/-- *Integrating a differential inequality* on a manifold without boundary: if a compactly supported
+$`C^2` function {lean}`u` and integrable functions {lean}`D` and {lean}`f` satisfy
+$`-\Delta u / 2 + D \le f` everywhere, with the Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \circ \operatorname{grad}`, then $`\int D \, dV \le \int f \, dV`: the
 Laplacian integrates to zero. -/
 theorem integral_le_integral_of_neg_laplaceBeltrami_div_two_add_le {u D f : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) 2 u) (huc : HasCompactSupport u)
@@ -235,8 +250,10 @@ theorem integral_le_integral_of_neg_laplaceBeltrami_div_two_add_le {u D f : M �
   rwa [integral_add hf (hΔ.div_const 2), integral_div, integral_laplaceBeltrami_eq_zero hu huc,
     zero_div, add_zero] at hle
 
-/-- **Green's first identity** on a manifold without boundary: for a compactly supported `C¹`
-function `f` and a `C²` function `g`, `∫ f Δg dV = -∫ ⟪grad f, grad g⟫ dV`. -/
+/-- *Green's first identity* on a manifold without boundary: for a compactly supported $`C^1`
+function {lean}`f` and a $`C^2` function {lean}`g`,
+$`\int f \Delta g \, dV = -\int \langle \operatorname{grad} f, \operatorname{grad} g \rangle \, dV`.
+-/
 theorem integral_mul_laplaceBeltrami {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hfc : HasCompactSupport f) (hg : ContMDiff I 𝓘(ℝ) 2 g) :
     ∫ x, f x * laplaceBeltrami I g x ∂riemannianVolume I M =
@@ -245,9 +262,10 @@ theorem integral_mul_laplaceBeltrami {f g : M → ℝ} (hf : ContMDiff I 𝓘(�
   simp only [laplaceBeltrami_def, inner_mgradient]
   exact integral_mul_divergence hf hfc (contMDiff_mgradient (n := 1) (by rwa [one_add_one_eq_two]))
 
-/-- **Green's first identity** on a manifold without boundary, for a compactly supported
-Laplacian argument: for a `C¹` function `f` and a compactly supported `C²` function `g`,
-`∫ f Δg dV = -∫ ⟪grad f, grad g⟫ dV`. -/
+/-- *Green's first identity* on a manifold without boundary, for a compactly supported Laplacian
+argument: for a $`C^1` function {lean}`f` and a compactly supported $`C^2` function {lean}`g`,
+$`\int f \Delta g \, dV = -\int \langle \operatorname{grad} f, \operatorname{grad} g \rangle \, dV`.
+-/
 theorem integral_mul_laplaceBeltrami_of_hasCompactSupport_right {f g : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 1 f) (hg : ContMDiff I 𝓘(ℝ) 2 g) (hgc : HasCompactSupport g) :
     ∫ x, f x * laplaceBeltrami I g x ∂riemannianVolume I M =
@@ -257,8 +275,8 @@ theorem integral_mul_laplaceBeltrami_of_hasCompactSupport_right {f g : M → ℝ
   exact integral_mul_divergence_of_hasCompactSupport_right hf
     (contMDiff_mgradient (n := 1) (by rwa [one_add_one_eq_two])) (hgc.mgradient I)
 
-/-- The energy identity for a compactly supported `C²` eigenfunction of the scalar Laplacian
-on a manifold without boundary, using the convention `Δf = -λ f`. -/
+/-- The energy identity for a compactly supported $`C^2` eigenfunction of the scalar Laplacian
+on a manifold without boundary, using the convention $`\Delta f = -\lambda f`. -/
 theorem integral_norm_sq_mgradient_eq_mul_integral_sq_of_laplaceBeltrami_eq_neg_mul
     {f : M → ℝ} {lam : ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f) (hfc : HasCompactSupport f)
     (heig : ∀ x, laplaceBeltrami I f x = -lam * f x) :
@@ -272,8 +290,9 @@ theorem integral_norm_sq_mgradient_eq_mul_integral_sq_of_laplaceBeltrami_eq_neg_
   rw [hfun, integral_const_mul] at h
   linarith
 
-/-- **Green's second identity** on a manifold without boundary: for a compactly supported `C²`
-function `f` and a `C²` function `g`, `∫ f Δg dV = ∫ (Δf) g dV`. -/
+/-- *Green's second identity* on a manifold without boundary: for a compactly supported $`C^2`
+function {lean}`f` and a $`C^2` function {lean}`g`,
+$`\int f \Delta g \, dV = \int (\Delta f) g \, dV`. -/
 theorem integral_mul_laplaceBeltrami_right_eq_left {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hfc : HasCompactSupport f) (hg : ContMDiff I 𝓘(ℝ) 2 g) :
     ∫ x, f x * laplaceBeltrami I g x ∂riemannianVolume I M =
@@ -288,9 +307,10 @@ theorem integral_mul_laplaceBeltrami_right_eq_left {f g : M → ℝ} (hf : ContM
   refine integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
   exact (inner_mgradient_right _).symm.trans (inner_mgradient _)
 
-/-- **Orthogonality of Laplace–Beltrami eigenfunctions with distinct eigenvalues**: on a manifold
-without boundary, if `f` and `g` are `C²` functions with `f` compactly supported satisfying
-`Δf = -λ₁ f` and `Δg = -λ₂ g` for `λ₁ ≠ λ₂`, then `∫ f g dV = 0`. -/
+/-- *Orthogonality of Laplace–Beltrami eigenfunctions with distinct eigenvalues*: on a manifold
+without boundary, if {lean}`f` and {lean}`g` are $`C^2` functions with {lean}`f` compactly supported
+satisfying $`\Delta f = -\lambda_1 f` and $`\Delta g = -\lambda_2 g` for $`\lambda_1 \ne \lambda_2`,
+then $`\int f g \, dV = 0`. -/
 theorem integral_mul_eq_zero_of_laplaceBeltrami_eq_neg_mul {f g : M → ℝ} {lam₁ lam₂ : ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hfc : HasCompactSupport f) (hg : ContMDiff I 𝓘(ℝ) 2 g)
     (hlam₁ : ∀ x, laplaceBeltrami I f x = -lam₁ * f x)

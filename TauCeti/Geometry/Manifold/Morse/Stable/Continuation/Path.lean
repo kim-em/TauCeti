@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.CellPath
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore paths of continuation configurations
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with
-Morse–Smale adapted pseudo-gradients `X₀` and `X₁`, and let `φ : M → M'` be continuous. A point of
-the continuation space `N(p, r)` along `φ` from a critical point `p` of `f₀` to a critical point
-`r` of `f₁` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is a broken
-half-trajectory of `X₀` leaving `p`, with end `e`, and a broken half-trajectory of `X₁` arriving at
-`r`, starting at `φ e`. The first runs along the Moore path of its Latour cell from `p` to `e`,
-parametrized by the values of `f₀` (`TauCeti.IsAdaptedPseudoGradient.morseLatourPath`), and its
-image under `φ` runs from `φ p` to `φ e`; the second, read as a broken half-trajectory of `-X₁`
-leaving `r`, runs along a Moore path from `r` to `φ e` parametrized by the values of `-f₁`, whose
-reversal runs from `φ e` to `r`. Their concatenation is the **Moore path of a continuation
-configuration** (`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath`), a Moore path in `M'`
-from `φ p` to `r`.
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+Morse–Smale adapted pseudo-gradients $`X_0` and $`X_1`, and let $`\varphi : M \to M'` be continuous.
+A point of the continuation space $`N(p, r)` along $`\varphi` from a critical point $`p` of $`f_0`
+to a critical point $`r` of $`f_1` ({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`)
+is a broken half-trajectory of $`X_0` leaving $`p`, with end $`e`, and a broken half-trajectory of
+$`X_1` arriving at $`r`, starting at $`\varphi e`. The first runs along the Moore path of its Latour
+cell from $`p` to $`e`, parametrized by the values of $`f_0`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourPath`), and its image under $`\varphi` runs from
+$`\varphi p` to $`\varphi e`; the second, read as a broken half-trajectory of $`-X_1` leaving $`r`,
+runs along a Moore path from $`r` to $`\varphi e` parametrized by the values of $`-f_1`, whose
+reversal runs from $`\varphi e` to $`r`. Their concatenation is the *Moore path of a continuation
+configuration* ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath`), a Moore path in
+$`M'` from $`\varphi p` to $`r`.
 
 These Moore paths concatenate along the composition maps of the continuation spaces:
 
-* breaking at the source, the Moore path of a broken trajectory of `X₀` from `x` to `y` followed
-  by a configuration from `y` to `r` is the image under `φ` of the Moore path of the trajectory,
-  followed by the Moore path of the configuration
-  (`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceSourceComp`),
+* breaking at the source, the Moore path of a broken trajectory of $`X_0` from $`x` to $`y` followed
+  by a configuration from $`y` to $`r` is the image under $`\varphi` of the Moore path of the
+  trajectory, followed by the Moore path of the configuration
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceSourceComp`),
   since the Latour paths concatenate along the composition maps of the Latour cells;
-* breaking at the target, the half-trajectory of `-X₁` of a configuration from `p` to `y` followed
-  by a broken trajectory of `X₁` from `y` to `z` runs, read backwards, along the Moore path of the
-  half-trajectory of the configuration read backwards followed by that of the trajectory
-  (`TauCeti.IsAdaptedPseudoGradient.symm_morseLatourPath_snd_morseContinuationSpaceTargetComp`),
-  since a broken trajectory of `X₁` read backwards runs along the reversed Moore path
-  (`TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`).
+* breaking at the target, the half-trajectory of $`-X_1` of a configuration from $`p` to $`y`
+  followed by a broken trajectory of $`X_1` from $`y` to $`z` runs, read backwards, along the Moore
+  path of the half-trajectory of the configuration read backwards followed by that of the trajectory
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.symm_morseLatourPath_snd_morseContinuationSpaceTargetComp`),
+  since a broken trajectory of $`X_1` read backwards runs along the reversed Moore path
+  ({name}`TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`).
   Hence the Moore path of the composite is the Moore path of the configuration followed by that of
   the trajectory
-  (`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceTargetComp`).
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceTargetComp`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.morseContinuationPath`: the evaluation of the continuation
-  space along `φ` from `p` to `r` into the Moore paths of `M'`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath`: the evaluation of the
+  continuation space along $`\varphi` from $`p` to $`r` into the Moore paths of $`M'`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseContinuationPath_morseContinuationSpaceSourceComp` and
-  `morseContinuationPath_morseContinuationSpaceTargetComp`: the Moore paths concatenate along the
-  composition maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceSourceComp)}`morseContinuationPath_morseContinuationSpaceSourceComp`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceTargetComp)}`morseContinuationPath_morseContinuationSpaceTargetComp`:
+  the Moore paths concatenate along the composition maps.
 
 ## References
 
@@ -90,12 +95,13 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (φ : C(M, M')) (hX₁ : Is
 
 /-! ### The evaluation into Moore paths -/
 
-/-- **The Moore path of a continuation configuration.** A point of the continuation space along `φ`
-from the critical point `p` of `f₀` to the critical point `r` of `f₁` is a broken half-trajectory
-of `X₀` leaving `p` and a broken half-trajectory of `-X₁` leaving `r`, such that `φ` sends the end
-of the first to the end of the second. Its Moore path is the image under `φ` of the Moore path of
-the first, parametrized by the values of `f₀`, followed by the reversal of the Moore path of the
-second, parametrized by the values of `-f₁`: a Moore path in `M'` from `φ p` to `r`. -/
+/-- *The Moore path of a continuation configuration.* A point of the continuation space along
+{lean}`φ` from the critical point {lean}`p` of {lean}`f₀` to the critical point {lean}`r` of
+{lean}`f₁` is a broken half-trajectory of {lean}`X₀` leaving {lean}`p` and a broken half-trajectory
+of $`-X_1` leaving {lean}`r`, such that {lean}`φ` sends the end of the first to the end of the
+second. Its Moore path is the image under {lean}`φ` of the Moore path of the first, parametrized by
+the values of {lean}`f₀`, followed by the reversal of the Moore path of the second, parametrized by
+the values of $`-f_1`: a Moore path in {lean}`M'` from {lean}`φ p` to {lean}`r`. -/
 def morseContinuationPath (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁) :
     C(hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r, MoorePath M') where
   toFun u := ((hX₀.morseLatourPath h₀ hf₀ hc₀ (hdense₀ p) u.val.1).map φ).trans
@@ -115,9 +121,9 @@ def morseContinuationPath (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPo
         (Ioo_neg_apply_subset_closure_range_neg hdense₁ r)).continuous.comp
           (continuous_snd.comp continuous_subtypeVal) |>.moorePath_symm
 
-/-- The Moore path of a continuation configuration is the image under `φ` of the Moore path of its
-half-trajectory of `X₀`, followed by the reversal of the Moore path of its half-trajectory of
-`-X₁`. -/
+/-- The Moore path of a continuation configuration is the image under {lean}`φ` of the Moore path of
+its half-trajectory of {lean}`X₀`, followed by the reversal of the Moore path of its half-trajectory
+of $`-X_1`. -/
 theorem morseContinuationPath_apply (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r) :
     hX₀.morseContinuationPath φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ p r u =
@@ -130,7 +136,8 @@ theorem morseContinuationPath_apply (p : criticalPoints 𝓘(ℝ, E) f₀)
             exact mem_morseContinuationSpace.1 u.property) :=
   (rfl)
 
-/-- The Moore path of a continuation configuration from `p` to `r` starts at `φ p`. -/
+/-- The Moore path of a continuation configuration from {lean}`p` to {lean}`r` starts at
+{lean}`φ p`. -/
 @[simp]
 theorem source_morseContinuationPath (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r) :
@@ -139,7 +146,7 @@ theorem source_morseContinuationPath (p : criticalPoints 𝓘(ℝ, E) f₀)
   rw [morseContinuationPath_apply, MoorePath.source_trans, MoorePath.source_map,
     source_morseLatourPath]
 
-/-- The Moore path of a continuation configuration from `p` to `r` ends at `r`. -/
+/-- The Moore path of a continuation configuration from {lean}`p` to {lean}`r` ends at {lean}`r`. -/
 @[simp]
 theorem target_morseContinuationPath (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r) :
@@ -147,10 +154,10 @@ theorem target_morseContinuationPath (p : criticalPoints 𝓘(ℝ, E) f₀)
   rw [morseContinuationPath_apply, MoorePath.target_trans, MoorePath.target_symm,
     source_morseLatourPath]
 
-/-- **The Moore paths of continuation configurations concatenate when breaking at the source**: the
-Moore path of a broken trajectory of `X₀` from `x` to `y` followed by a configuration from `y` to
-`r` is the image under `φ` of the Moore path of the trajectory, parametrized by the values of `f₀`,
-followed by that of the configuration. -/
+/-- *The Moore paths of continuation configurations concatenate when breaking at the source*: the
+Moore path of a broken trajectory of {lean}`X₀` from {lean}`x` to {lean}`y` followed by a
+configuration from {lean}`y` to {lean}`r` is the image under {lean}`φ` of the Moore path of the
+trajectory, parametrized by the values of {lean}`f₀`, followed by that of the configuration. -/
 theorem morseContinuationPath_morseContinuationSpaceSourceComp (x y : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) (a : hX₀.morseBrokenTrajectorySpace c₀ x y)
     (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ y r) :
@@ -166,11 +173,11 @@ theorem morseContinuationPath_morseContinuationSpaceSourceComp (x y : criticalPo
     hX₀.morseLatourPath_morseLatourCellComp hf₀ hc₀ hdense₀ a u.val.1 h₀, MoorePath.map_trans]
   exact MoorePath.trans_assoc _ _ _ _ _
 
-/-- **The half-trajectory of `-X₁` of a composite breaking at the target, read backwards.** For a
-configuration from `p` to `y` followed by a broken trajectory of `X₁` from `y` to `z`, the reversed
-Moore path of the half-trajectory of `-X₁` of the composite is the reversed Moore path of that of
-the configuration, followed by the Moore path of the trajectory, parametrized by the values of
-`f₁`. -/
+/-- *The half-trajectory of $`-X_1` of a composite breaking at the target, read backwards.* For a
+configuration from {lean}`p` to {lean}`y` followed by a broken trajectory of {lean}`X₁` from
+{lean}`y` to {lean}`z`, the reversed Moore path of the half-trajectory of $`-X_1` of the composite
+is the reversed Moore path of that of the configuration, followed by the Moore path of the
+trajectory, parametrized by the values of {lean}`f₁`. -/
 theorem symm_morseLatourPath_snd_morseContinuationSpaceTargetComp
     (p : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁)
     (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p y)
@@ -200,10 +207,10 @@ theorem symm_morseLatourPath_snd_morseContinuationSpaceTargetComp
   congr 1
   exact symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph hX₁ hf₁ (hdense₁ y z) b
 
-/-- **The Moore paths of continuation configurations concatenate when breaking at the target**:
-the Moore path of a configuration from `p` to `y` followed by a broken trajectory of `X₁` from `y`
-to `z` is the Moore path of the configuration followed by that of the trajectory, parametrized by
-the values of `f₁`. -/
+/-- *The Moore paths of continuation configurations concatenate when breaking at the target*: the
+Moore path of a configuration from {lean}`p` to {lean}`y` followed by a broken trajectory of
+{lean}`X₁` from {lean}`y` to {lean}`z` is the Moore path of the configuration followed by that of
+the trajectory, parametrized by the values of {lean}`f₁`. -/
 theorem morseContinuationPath_morseContinuationSpaceTargetComp (p : criticalPoints 𝓘(ℝ, E) f₀)
     (y z : criticalPoints 𝓘(ℝ, E') f₁) (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p y)
     (b : hX₁.morseBrokenTrajectorySpace c₁ y z) :

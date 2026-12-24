@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
 public import TauCeti.Topology.OpenPartialHomeomorph.Polyhedral
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 
+set_option doc.verso true
+
 /-!
 # Polyhedral chart patches and their overlaps
 
@@ -21,7 +23,7 @@ On a PL manifold, the intersection of two such closed patches, read in either ch
 exactly a finite union of compact convex polyhedra. Thus the patches and their intersections
 provide polyhedral pieces for fitting chart triangulations together.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Definition 1.8
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Definition 1.8
 (PL manifolds), Corollary 2.3 and Chapter 2 (triangulations).
 -/
 

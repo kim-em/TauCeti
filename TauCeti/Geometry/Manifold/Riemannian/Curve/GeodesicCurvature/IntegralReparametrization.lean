@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curve.GeodesicCurvature.Repar
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
+set_option doc.verso true
+
 /-!
 # Reparametrizing the signed geodesic-curvature integral
 
@@ -17,7 +19,7 @@ change. Consequently the integral follows the order of the new endpoints.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 9.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/

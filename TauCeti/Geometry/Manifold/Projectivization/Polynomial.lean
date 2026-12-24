@@ -14,6 +14,8 @@ public import TauCeti.LinearAlgebra.Projectivization.ZeroLocus
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.Geometry.Manifold.RegularValue
 
+set_option doc.verso true
+
 /-!
 # Differentials of homogeneous equations in projective charts
 
@@ -23,7 +25,7 @@ coordinate column omitted. At common zeros its surjectivity agrees with that of 
 Jacobian, so the full-rank condition can be tested by the actual chart equations, also when they
 are read as functions on projective space and differentiated as maps of manifolds.
 
-On an overlap, a degree-`d` equation changes by the inverse `d`-th power of the new homogeneous
+On an overlap, a degree-$`d` equation changes by the inverse $`d`-th power of the new homogeneous
 coordinate. At a zero, differentiating this identity gives the corresponding scaling law for
 the chart derivatives, composed with the derivative of the native chart transition. These are
 local formulas for the differential of homogeneous equations; no global bundle is constructed
@@ -31,7 +33,7 @@ here.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1, for homogeneous
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1, for homogeneous
   coordinate charts and the transition factors of homogeneous equations.
 -/
 
@@ -90,9 +92,10 @@ theorem surjective_fderiv_eval_dehomogenize_affineChart_iff [Finite ι]
   rw [hchart]
   exact surjective_fderiv_eval_dehomogenize_div_iff i hp hi' hb
 
-/-- **Full rank on projective space.** At a point `L` of the native complex projective zero locus
-of a homogeneous family `p` in the standard affine open `U_i`, the manifold differential of the
-chart equations at `L` is surjective exactly when the cone Jacobian of `p` is surjective. -/
+/-- *Full rank on projective space.* At a point {lean}`L` of the native complex projective zero
+locus of a homogeneous family {lean}`p` in the standard affine open $`U_i`, the manifold
+differential of the chart equations at {lean}`L` is surjective exactly when the cone Jacobian of
+{lean}`p` is surjective. -/
 theorem surjective_mfderiv_eval_dehomogenize_affineChart_iff [Fintype ι]
     (i : Fin (n + 1)) {p : ι → MvPolynomial (Fin (n + 1)) ℂ} {d : ι → ℕ}
     (hp : ∀ k, (p k).IsHomogeneous (d k))

@@ -12,39 +12,44 @@ public import Mathlib.Topology.Sets.Compacts
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Prod
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts with subordinate cutoffs
 
-To transport a construction from model spaces to a manifold `P` one covers `P` by charts into the
-model space `E` and cuts functions off with a partition of unity subordinate to the charts. A
-`TauCeti.ChartCutoffs I P n ι` packages this data: charts `cᵢ : P → E`, `C^n` with `C^n` inverses,
-and `C^n` cutoffs `ρᵢ` summing to `1` with compact `tsupport ρᵢ` in the source of `cᵢ`, finitely
-many of which meet any compact set. The image of `tsupport ρᵢ` under `cᵢ` is a compact subset of the
-target (`TauCeti.ChartCutoffs.chartSupport`).
+To transport a construction from model spaces to a manifold $`P` one covers $`P` by charts into the
+model space $`E` and cuts functions off with a partition of unity subordinate to the charts. A
+{forward}`TauCeti.ChartCutoffs` I P n ι packages this data: charts $`c_i : P \to E`, $`C^n` with
+$`C^n` inverses, and $`C^n` cutoffs $`\rho_i` summing to $`1` with compact
+$`\operatorname{tsupport}(\rho_i)` in the source of $`c_i`, finitely many of which meet any compact
+set. The image of $`\operatorname{tsupport}(\rho_i)` under $`c_i` is a compact subset of the target
+({forward}`TauCeti.ChartCutoffs.chartSupport`).
 
-On a Hausdorff `σ`-compact manifold with finite-dimensional model, every family of such charts
-indexed by the points of `P`, each containing its point, carries cutoffs
-(`TauCeti.ChartCutoffs.exists_chart_eq`); for a boundaryless model, chart cutoffs exist
-(`TauCeti.ChartCutoffs.nonempty`), even with the chart at each point inside a prescribed open
-neighbourhood of it (`TauCeti.ChartCutoffs.exists_source_subset`), since on any boundaryless
-manifold each point has such a chart (`TauCeti.exists_chart_source_subset`). Chart cutoffs on `M`
-and on `N` multiply to chart cutoffs on `M × N` with the product charts
-(`TauCeti.ChartCutoffs.prod`).
+On a Hausdorff $`\sigma`-compact manifold with finite-dimensional model, every family of such charts
+indexed by the points of $`P`, each containing its point, carries cutoffs
+({forward}`TauCeti.ChartCutoffs.exists_chart_eq`); for a boundaryless model, chart cutoffs exist
+({forward}`TauCeti.ChartCutoffs.nonempty`), even with the chart at each point inside a prescribed
+open neighbourhood of it ({forward}`TauCeti.ChartCutoffs.exists_source_subset`), since on any
+boundaryless manifold each point has such a chart ({forward}`TauCeti.exists_chart_source_subset`).
+Chart cutoffs on $`M` and on $`N` multiply to chart cutoffs on $`M \times N` with the product charts
+({forward}`TauCeti.ChartCutoffs.prod`).
 
 ## Main declarations
 
-* `TauCeti.exists_chart_source_subset`: a smooth chart at a point inside a given open
+* {forward}`TauCeti.exists_chart_source_subset`: a smooth chart at a point inside a given open
   neighbourhood of it.
-* `TauCeti.ChartCutoffs`: charts with subordinate cutoffs.
-* `TauCeti.ChartCutoffs.meeting`: the finitely many indices whose cutoffs meet a compact set; the
-  corresponding cutoffs sum to `1` on it (`TauCeti.ChartCutoffs.sum_meeting_eq_one`).
-* `TauCeti.ChartCutoffs.exists_chart_eq`, `TauCeti.ChartCutoffs.nonempty`,
-  `TauCeti.ChartCutoffs.exists_source_subset`: existence.
-* `TauCeti.ChartCutoffs.exists_mem_maximalAtlas_source_subset`: chart cutoffs with charts of the
-  maximal smooth atlas inside prescribed open neighbourhoods of their points.
-* `TauCeti.ChartCutoffs.prod`: product chart cutoffs, with the product targets
-  (`TauCeti.ChartCutoffs.prod_chart_target`).
+* {forward}`TauCeti.ChartCutoffs`: charts with subordinate cutoffs.
+* {forward}`TauCeti.ChartCutoffs.meeting`: the finitely many indices whose cutoffs meet a compact
+  set; the corresponding cutoffs sum to $`1` on it
+  ({forward}`TauCeti.ChartCutoffs.sum_meeting_eq_one`).
+* {forward}`TauCeti.ChartCutoffs.exists_chart_eq`, {forward}`TauCeti.ChartCutoffs.nonempty`,
+  {forward}`TauCeti.ChartCutoffs.exists_source_subset`: existence.
+* {forward}`TauCeti.ChartCutoffs.exists_mem_maximalAtlas_source_subset`: chart cutoffs with charts
+  of the maximal smooth atlas inside prescribed open neighbourhoods of their points.
+* {forward}`TauCeti.ChartCutoffs.prod`: product chart cutoffs, with the product targets
+  ({forward}`TauCeti.ChartCutoffs.prod_chart_target`).
 -/
 
 public noncomputable section
@@ -57,8 +62,9 @@ namespace TauCeti
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {P : Type*} [TopologicalSpace P] [ChartedSpace H P] {n : ℕ∞}
 
-/-- On a manifold without boundary, every open neighbourhood `U` of a point `x` contains the source
-of a `C^n` chart into the model space with `C^n` inverse whose source contains `x`. -/
+/-- On a manifold without boundary, every open neighbourhood {lean}`U` of a point {lean}`x` contains
+the source of a $`C^n` chart into the model space with $`C^n` inverse whose source contains
+{lean}`x`. -/
 theorem exists_chart_source_subset [BoundarylessManifold I P] {n : ℕ∞ω} [IsManifold I n P]
     {U : Set P} (hU : IsOpen U) {x : P} (hx : x ∈ U) :
     ∃ c : OpenPartialHomeomorph P E, ContMDiffOn I 𝓘(ℝ, E) n c c.source ∧
@@ -72,15 +78,15 @@ theorem exists_chart_source_subset [BoundarylessManifold I P] {n : ℕ∞ω} [Is
       (BoundarylessManifold.isInteriorPoint (I := I)), hx⟩
 
 variable (ι : Type*) (I P n) in
-/-- **Charts with subordinate cutoffs** on `P`, indexed by `ι`: `C^n` charts into the model space
-with `C^n` inverses, and `C^n` cutoffs summing to `1`, each with compact support in the source of
-its chart, finitely many of which meet any compact set. -/
+/-- *Charts with subordinate cutoffs* on {lean}`P`, indexed by {lean}`ι`: $`C^n` charts into the
+model space with $`C^n` inverses, and $`C^n` cutoffs summing to $`1`, each with compact support in
+the source of its chart, finitely many of which meet any compact set. -/
 structure ChartCutoffs where
   /-- The charts. -/
   chart : ι → OpenPartialHomeomorph P E
-  /-- The charts are `C^n` on their sources. -/
+  /-- The charts are $`C^n` on their sources. -/
   contMDiffOn_chart : ∀ i, ContMDiffOn I 𝓘(ℝ, E) n (chart i) (chart i).source
-  /-- The inverses of the charts are `C^n` on their targets. -/
+  /-- The inverses of the charts are $`C^n` on their targets. -/
   contMDiffOn_chart_symm : ∀ i, ContMDiffOn 𝓘(ℝ, E) I n (chart i).symm (chart i).target
   /-- The cutoffs. -/
   cutoff : ι → C^n⟮I, P; ℝ⟯
@@ -90,15 +96,15 @@ structure ChartCutoffs where
   isCompact_tsupport : ∀ i, IsCompact (tsupport (cutoff i))
   /-- Finitely many cutoffs meet a compact set. -/
   finite : ∀ K : Set P, IsCompact K → {i | (tsupport (cutoff i) ∩ K).Nonempty}.Finite
-  /-- The cutoffs sum to `1`. -/
+  /-- The cutoffs sum to $`1`. -/
   sum_eq_one : ∀ z, ∑ᶠ i, cutoff i z = 1
 
 namespace ChartCutoffs
 
 variable {ι : Type*}
 
-/-- The image `cᵢ '' tsupport ρᵢ` of the support of a cutoff under its chart, a compact subset of
-the chart target. -/
+/-- The image $`c_i '' \operatorname{tsupport}(\rho_i)` of the support of a cutoff under its chart,
+a compact subset of the chart target. -/
 def chartSupport (A : ChartCutoffs I P n ι) (i : ι) : Compacts E :=
   ⟨A.chart i '' tsupport (A.cutoff i), (A.isCompact_tsupport i).image_of_continuousOn
     ((A.chart i).continuousOn.mono (A.tsupport_subset i))⟩
@@ -108,7 +114,7 @@ theorem coe_chartSupport (A : ChartCutoffs I P n ι) (i : ι) :
     (A.chartSupport i : Set E) = A.chart i '' tsupport (A.cutoff i) :=
   (rfl)
 
-/-- Each compact set `cᵢ '' tsupport ρᵢ` lies in the target of its chart. -/
+/-- Each compact set $`c_i '' \operatorname{tsupport}(\rho_i)` lies in the target of its chart. -/
 theorem chartSupport_subset_target (A : ChartCutoffs I P n ι) (i : ι) :
     (A.chartSupport i : Set E) ⊆ (A.chart i).target := by
   rw [coe_chartSupport]
@@ -129,13 +135,13 @@ theorem mem_meeting (A : ChartCutoffs I P n ι) {K : Set P} {hK : IsCompact K} {
     i ∈ A.meeting K hK ↔ (tsupport (A.cutoff i) ∩ K).Nonempty := by
   simp [meeting]
 
-/-- A cutoff not meeting a compact set `K` vanishes on `K`. -/
+/-- A cutoff not meeting a compact set {lean}`K` vanishes on {lean}`K`. -/
 theorem cutoff_eq_zero (A : ChartCutoffs I P n ι) {K : Set P} {hK : IsCompact K} {i : ι}
     (hi : i ∉ A.meeting K hK) {z : P} (hz : z ∈ K) : A.cutoff i z = 0 := by
   by_contra h
   exact hi (A.mem_meeting.2 ⟨z, subset_tsupport _ h, hz⟩)
 
-/-- On a compact set `K` the cutoffs meeting `K` sum to `1`. -/
+/-- On a compact set {lean}`K` the cutoffs meeting {lean}`K` sum to $`1`. -/
 theorem sum_meeting_eq_one (A : ChartCutoffs I P n ι) {K : Set P} (hK : IsCompact K) {z : P}
     (hz : z ∈ K) : ∑ i ∈ A.meeting K hK, A.cutoff i z = 1 := by
   rw [← A.sum_eq_one z, finsum_eq_sum_of_support_subset]
@@ -143,8 +149,9 @@ theorem sum_meeting_eq_one (A : ChartCutoffs I P n ι) {K : Set P} (hK : IsCompa
   by_contra h
   exact hi (A.cutoff_eq_zero h hz)
 
-/-- A function of pairs of indices which vanishes unless its first index meets the compact set `K`
-and its second index meets the compact set `L` has its sum over the pairs of meeting indices. -/
+/-- A function of pairs of indices which vanishes unless its first index meets the compact set
+{lean}`K` and its second index meets the compact set {lean}`L` has its sum over the pairs of meeting
+indices. -/
 theorem finsum_prod_eq_sum_meeting {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N]
     [ChartedSpace H' N] {κ : Type*} {α : Type*} [AddCommMonoid α] (A : ChartCutoffs I P n ι)
@@ -161,8 +168,9 @@ theorem finsum_prod_eq_sum_meeting {E' H' : Type*} [NormedAddCommGroup E'] [Norm
 
 variable [IsManifold I ∞ P] [FiniteDimensional ℝ E] [T2Space P] [SigmaCompactSpace P]
 
-/-- On a Hausdorff `σ`-compact manifold with finite-dimensional model, a family of `C^n` charts
-with `C^n` inverses, indexed by the points of `P` and each containing its point, carries cutoffs. -/
+/-- On a Hausdorff $`\sigma`-compact manifold with finite-dimensional model, a family of $`C^n`
+charts with $`C^n` inverses, indexed by the points of {lean}`P` and each containing its point,
+carries cutoffs. -/
 theorem exists_chart_eq (c : P → OpenPartialHomeomorph P E)
     (hc : ∀ x, ContMDiffOn I 𝓘(ℝ, E) n (c x) (c x).source)
     (hcs : ∀ x, ContMDiffOn 𝓘(ℝ, E) I n (c x).symm (c x).target) (hxc : ∀ x, x ∈ (c x).source) :
@@ -185,9 +193,9 @@ theorem exists_chart_eq (c : P → OpenPartialHomeomorph P E)
     finite := fun K hK ↦ ρ.locallyFinite.closure.finite_nonempty_inter_compact hK
     sum_eq_one := fun z ↦ ρ.sum_eq_one (mem_univ z) }, rfl⟩
 
-/-- On a boundaryless Hausdorff `σ`-compact manifold with finite-dimensional model, for every
-family of open neighbourhoods `U x` of the points `x`, there are chart cutoffs whose chart at `x`
-has its source in `U x`. For instance the charts can be chosen inside the base sets of
+/-- On a boundaryless Hausdorff $`\sigma`-compact manifold with finite-dimensional model, for every
+family of open neighbourhoods $`U(x)` of the points $`x`, there are chart cutoffs whose chart at
+$`x` has its source in $`U(x)`. For instance the charts can be chosen inside the base sets of
 trivializations of a vector bundle. -/
 theorem exists_source_subset [I.Boundaryless] {U : P → Set P} (hU : ∀ x, IsOpen (U x))
     (hxU : ∀ x, x ∈ U x) : ∃ A : ChartCutoffs I P n P, ∀ x, (A.chart x).source ⊆ U x := by
@@ -197,10 +205,10 @@ theorem exists_source_subset [I.Boundaryless] {U : P → Set P} (hU : ∀ x, IsO
     (fun x ↦ (hcs x).of_le (WithTop.coe_le_coe.2 le_top)) hxc
   exact ⟨A, hA ▸ hcU⟩
 
-/-- On a Hausdorff `σ`-compact manifold modelled on a finite-dimensional space `E`, for every
-family of open neighbourhoods `U x` of the points `x`, there are chart cutoffs whose charts are
-charts of the maximal smooth atlas, with the chart at `x` having its source in `U x`. For instance
-the charts can be chosen inside the base sets of trivializations of fibre bundles. -/
+/-- On a Hausdorff $`\sigma`-compact manifold modelled on a finite-dimensional space {lean}`E`, for
+every family of open neighbourhoods $`U(x)` of the points $`x`, there are chart cutoffs whose charts
+are charts of the maximal smooth atlas, with the chart at $`x` having its source in $`U(x)`. For
+instance the charts can be chosen inside the base sets of trivializations of fibre bundles. -/
 theorem exists_mem_maximalAtlas_source_subset {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q]
     [IsManifold 𝓘(ℝ, E) ∞ Q] [T2Space Q] [SigmaCompactSpace Q] {U : Q → Set Q}
     (hU : ∀ x, IsOpen (U x)) (hxU : ∀ x, x ∈ U x) :
@@ -216,8 +224,8 @@ theorem exists_mem_maximalAtlas_source_subset {Q : Type*} [TopologicalSpace Q] [
   exact ⟨A, hc, hcU⟩
 
 variable (ι I P n) in
-/-- On a boundaryless Hausdorff `σ`-compact manifold with finite-dimensional model, chart cutoffs
-exist. -/
+/-- On a boundaryless Hausdorff $`\sigma`-compact manifold with finite-dimensional model, chart
+cutoffs exist. -/
 theorem nonempty [I.Boundaryless] : Nonempty (ChartCutoffs I P n P) :=
   let ⟨A, _⟩ := exists_source_subset (I := I) (n := n) (fun _ : P ↦ isOpen_univ) fun _ ↦ mem_univ _
   ⟨A⟩
@@ -232,8 +240,8 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {ι κ : Type*}
 
-/-- The product of chart cutoffs on `P` and on `N`: the product charts `cᵢ × dⱼ` with the product
-cutoffs `(x, y) ↦ ρᵢ x * σⱼ y`. -/
+/-- The product of chart cutoffs on {lean}`P` and on {lean}`N`: the product charts $`c_i \times d_j`
+with the product cutoffs $`(x, y) \mapsto \rho_i(x) \cdot \sigma_j(y)`. -/
 def prod (A : ChartCutoffs I P n ι) (B : ChartCutoffs J N n κ) :
     ChartCutoffs (I.prod J) (P × N) n (ι × κ) where
   chart p := (A.chart p.1).prod (B.chart p.2)

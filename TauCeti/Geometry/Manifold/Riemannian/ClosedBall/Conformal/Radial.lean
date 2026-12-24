@@ -9,29 +9,33 @@ public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Convexity.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.Conformal.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotationally symmetric conformal metrics on the closed unit ball
 
-Let `B` be the closed unit ball of a real inner product space `E` of dimension `n + 1`, with its
-Euclidean metric `g` (`TauCeti.closedBallEuclideanMetric`), and for an analytic `φ : ℝ → ℝ` let
-`ĝ = e^{2φ(|x|²)} g` and `b(r) = r e^{φ(r²)}`. At every point of the unit sphere `∂B`,
+Let $`B` be the closed unit ball of a real inner product space $`E` of dimension $`n + 1`, with its
+Euclidean metric $`g` ({name}`TauCeti.closedBallEuclideanMetric`), and for an analytic
+$`\varphi : \mathbb{R} \to \mathbb{R}` let $`\hat{g} = e^{2\varphi(|x|^2)} g` and
+$`b(r) = r e^{\varphi(r^2)}`. At every point of the unit sphere $`\partial B`,
 
-`II^ĝ = e^{φ(1)} (1 + 2φ′(1)) h = b′(1) h`
+$`\mathrm{II}^{\hat{g}} = e^{\varphi(1)} (1 + 2\varphi'(1)) h = b'(1) h`
 
-(`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_sq`,
-`TauCeti.deriv_mul_exp_comp_sq`), where `h` is the induced metric of `g`. So for `n ≥ 1` the
-sphere is strictly convex for `ĝ` exactly when `b′(1) > 0`
-(`TauCeti.isStrictlyConvexAt_closedBall_rescale_exp_two_mul_comp_norm_sq_iff`,
-`TauCeti.isStrictlyConvexBoundary_closedBall_rescale_exp_two_mul_comp_norm_sq_iff`), strictly
-concave exactly when `b′(1) < 0`, and totally geodesic when `b′(1) = 0`; this is the
+({forward}`TauCeti.boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_sq`,
+{name}`TauCeti.deriv_mul_exp_comp_sq`), where $`h` is the induced metric of $`g`. So for $`n \ge 1`
+the sphere is strictly convex for {forward_lean}`ĝ` exactly when $`b'(1) > 0`
+({forward}`TauCeti.isStrictlyConvexAt_closedBall_rescale_exp_two_mul_comp_norm_sq_iff`,
+{forward}`TauCeti.isStrictlyConvexBoundary_closedBall_rescale_exp_two_mul_comp_norm_sq_iff`),
+strictly concave exactly when $`b'(1) < 0`, and totally geodesic when $`b'(1) = 0`; this is the
 outer-boundary form of the Herglotz condition.
 
-Here `b′(r) = e^{φ(r²)} (1 + 2r² φ′(r²))` (`TauCeti.deriv_mul_exp_comp_sq`). For
-`φ(s) = s² - 2s`, `b′(r) = e^{r⁴ - 2r²} (2r² - 1)²`, so `b′(1) = e^{-1} > 0` and the unit sphere is
-strictly convex for `n ≥ 1`
-(`TauCeti.isStrictlyConvexBoundary_closedBall_rescale_exp_two_mul_sq_sub_two_mul_comp_norm_sq`),
-although `b′(1/√2) = 0`: the outer-boundary test does not give `b′ > 0` on `(0, 1]`.
+Here $`b'(r) = e^{\varphi(r^2)} (1 + 2r^2 \varphi'(r^2))` ({name}`TauCeti.deriv_mul_exp_comp_sq`).
+For $`\varphi(s) = s^2 - 2s`, $`b'(r) = e^{r^4 - 2r^2} (2r^2 - 1)^2`, so $`b'(1) = e^{-1} > 0` and
+the unit sphere is strictly convex for $`n \ge 1`
+({forward}`TauCeti.isStrictlyConvexBoundary_closedBall_rescale_exp_two_mul_sq_sub_two_mul_comp_norm_sq`),
+although $`b'(1/\sqrt{2}) = 0`: the outer-boundary test does not give $`b' > 0` on $`(0, 1]`.
 
 ## References
 
@@ -52,9 +56,10 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [Fact (finrank ℝ E = n + 1)]
 
-/-- **The second fundamental form of the sphere for `e^{2φ(|x|²)} g`.** For an analytic
-`φ : ℝ → ℝ` and `ĝ = e^{2φ(|x|²)} g` on the closed unit ball, `II^ĝ = e^{φ(1)} (1 + 2φ′(1)) h`
-at every point of the unit sphere. -/
+/-- *The second fundamental form of the sphere for $`e^{2\varphi(|x|^2)} g`.* For an analytic
+$`\varphi : \mathbb{R} \to \mathbb{R}` and $`\hat{g} = e^{2\varphi(|x|^2)} g` on the closed unit
+ball, $`\mathrm{II}^{\hat{g}} = e^{\varphi(1)} (1 + 2\varphi'(1)) h` at every point of the unit
+sphere. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_sq {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ ω φ) (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -81,8 +86,9 @@ theorem boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_s
   field_simp
   ring
 
-/-- **Strict convexity for `e^{2φ(|x|²)} g`.** For `n ≥ 1`, the unit sphere is strictly convex
-at a point `q` for `ĝ = e^{2φ(|x|²)} g` exactly when `b′(1) > 0`, where `b(r) = r e^{φ(r²)}`. -/
+/-- *Strict convexity for $`e^{2\varphi(|x|^2)} g`.* For $`n \ge 1`, the unit sphere is strictly
+convex at a point {lean}`q` for $`\hat{g} = e^{2\varphi(|x|^2)} g` exactly when $`b'(1) > 0`, where
+$`b(r) = r e^{\varphi(r^2)}`. -/
 theorem isStrictlyConvexAt_closedBall_rescale_exp_two_mul_comp_norm_sq_iff [NeZero n]
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ω φ) (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     (letI : RiemannianBundle (fun x : closedBall (0 : E) 1 ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -100,8 +106,9 @@ theorem isStrictlyConvexAt_closedBall_rescale_exp_two_mul_comp_norm_sq_iff [NeZe
   simp only [isStrictlyConvexAt_iff_of_eq_mul (fun _ ↦ boundaryInducedForm_self_pos _)
     fun u ↦ boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_sq hφ _ u u]
 
-/-- **Strict concavity for `e^{2φ(|x|²)} g`.** For `n ≥ 1`, the unit sphere is strictly concave
-at a point `q` for `ĝ = e^{2φ(|x|²)} g` exactly when `b′(1) < 0`, where `b(r) = r e^{φ(r²)}`. -/
+/-- *Strict concavity for $`e^{2\varphi(|x|^2)} g`.* For $`n \ge 1`, the unit sphere is strictly
+concave at a point {lean}`q` for $`\hat{g} = e^{2\varphi(|x|^2)} g` exactly when $`b'(1) < 0`, where
+$`b(r) = r e^{\varphi(r^2)}`. -/
 theorem isStrictlyConcaveAt_closedBall_rescale_exp_two_mul_comp_norm_sq_iff [NeZero n]
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ω φ) (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     (letI : RiemannianBundle (fun x : closedBall (0 : E) 1 ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -118,8 +125,8 @@ theorem isStrictlyConcaveAt_closedBall_rescale_exp_two_mul_comp_norm_sq_iff [NeZ
     fun u ↦ boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_sq hφ _ u u,
     ← neg_pos (a := Real.exp (φ 1) * _)]
 
-/-- **Total geodesicity at `b′(1) = 0`.** If `b(r) = r e^{φ(r²)}` has `b′(1) = 0`, the unit sphere
-has vanishing second fundamental form for `ĝ = e^{2φ(|x|²)} g`. -/
+/-- *Total geodesicity at $`b'(1) = 0`.* If $`b(r) = r e^{\varphi(r^2)}` has $`b'(1) = 0`, the unit
+sphere has vanishing second fundamental form for $`\hat{g} = e^{2\varphi(|x|^2)} g`. -/
 theorem boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_sq_eq_zero
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ω φ)
     (hb : deriv (fun r : ℝ ↦ r * Real.exp (φ (r ^ 2))) 1 = 0)
@@ -139,8 +146,8 @@ theorem boundarySecondFundamentalForm_closedBall_rescale_exp_two_mul_comp_norm_s
   rw [deriv_mul_exp_comp_sq (hφ.differentiable (by simp) _), one_pow, mul_one] at hb
   rw [hb, zero_mul]
 
-/-- **The outer-boundary Herglotz test.** For `n ≥ 1`, the unit sphere is strictly convex for
-`ĝ = e^{2φ(|x|²)} g` exactly when `b′(1) > 0`, where `b(r) = r e^{φ(r²)}`. -/
+/-- *The outer-boundary Herglotz test.* For $`n \ge 1`, the unit sphere is strictly convex for
+$`\hat{g} = e^{2\varphi(|x|^2)} g` exactly when $`b'(1) > 0`, where $`b(r) = r e^{\varphi(r^2)}`. -/
 theorem isStrictlyConvexBoundary_closedBall_rescale_exp_two_mul_comp_norm_sq_iff [NeZero n]
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ω φ) :
     (letI : RiemannianBundle (fun x : closedBall (0 : E) 1 ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -161,7 +168,8 @@ theorem isStrictlyConvexBoundary_closedBall_rescale_exp_two_mul_comp_norm_sq_iff
 /-! ### Check: the outer boundary versus the full Herglotz condition -/
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- For `φ(s) = s² - 2s` and `b(r) = r e^{φ(r²)}`, `b′(r) = e^{r⁴ - 2r²} (2r² - 1)²`. -/
+/-- For $`\varphi(s) = s^2 - 2s` and $`b(r) = r e^{\varphi(r^2)}`,
+$`b'(r) = e^{r^4 - 2r^2} (2r^2 - 1)^2`. -/
 private theorem deriv_mul_exp_sq_sq_sub_two_mul_sq (r : ℝ) :
     deriv (fun r : ℝ ↦ r * Real.exp ((r ^ 2) ^ 2 - 2 * r ^ 2)) r =
       Real.exp (r ^ 4 - 2 * r ^ 2) * (2 * r ^ 2 - 1) ^ 2 := by
@@ -173,8 +181,9 @@ private theorem deriv_mul_exp_sq_sq_sub_two_mul_sq (r : ℝ) :
     show (r ^ 2) ^ 2 = r ^ 4 by ring]
   ring
 
-/-- **Check: `φ(s) = s² - 2s`.** For `n ≥ 1` and `ĝ = e^{2(|x|⁴ - 2|x|²)} g`, `b′(1) = e^{-1} > 0`,
-so the unit sphere is strictly convex; yet `b′(1/√2) = 0`, so `b′ > 0` fails on `(0, 1]`. -/
+/-- *Check: $`\varphi(s) = s^2 - 2s`.* For $`n \ge 1` and $`\hat{g} = e^{2(|x|^4 - 2|x|^2)} g`,
+$`b'(1) = e^{-1} > 0`, so the unit sphere is strictly convex; yet $`b'(1/\sqrt{2}) = 0`, so
+$`b' > 0` fails on $`(0, 1]`. -/
 theorem isStrictlyConvexBoundary_closedBall_rescale_exp_two_mul_sq_sub_two_mul_comp_norm_sq
     [NeZero n] :
     (letI : RiemannianBundle (fun x : closedBall (0 : E) 1 ↦ TangentSpace (𝓡∂ (n + 1)) x) :=

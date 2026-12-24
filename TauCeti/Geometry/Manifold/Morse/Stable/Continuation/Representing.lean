@@ -15,101 +15,113 @@ import TauCeti.Data.Set.Prod
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Boundary.Basic
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Basic
 import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Rigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing continuation chain systems of the Morse continuation spaces
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them forming a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and record broken half-trajectories on
-countably many levels `c₀` of `f₀` and `c₁` of `f₁` containing no critical value. For a critical
-point `x` of `f₀` and a critical point `y` of `f₁`, the continuation space `N(x, y)` along the
-identity of `M` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is compact, its unbroken
-configurations form a manifold of dimension `ind x - ind y`, and its boundary `∂N(x, y)`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary`) is made of the broken
-configurations, assembled from the faces `L₀(x, z) × N(z, y)` at the source and
-`N(x, w) × L₁(w, y)` at the target.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them forming a Morse–Smale pair
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and record broken half-trajectories on
+countably many levels $`c_0` of $`f_0` and $`c_1` of $`f_1` containing no critical value. For a
+critical point $`x` of $`f_0` and a critical point $`y` of $`f_1`, the continuation space $`N(x, y)`
+along the identity of $`M` ({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is
+compact, its unbroken configurations form a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y)`, and its boundary $`\partial N(x, y)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary`) is made of the broken
+configurations, assembled from the faces $`L_0(x, z) \times N(z, y)` at the source and
+$`N(x, w) \times L_1(w, y)` at the target.
 
 This file assembles these facts into the hypotheses of the existence theorem for representing
 continuation chain systems of fundamental classes
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`). Given twisting
-chain systems `S₀` and `S₁` on the trajectory spaces of `X₀` and of `X₁` representing their
-fundamental classes relative to the boundaries, with coefficients in a commutative ring `k` whose
-only unit is `1`, such as `ZMod 2`, the continuation spaces carry fundamental classes relative to
-their boundaries, and some continuation chain system from `S₀` to `S₁` represents them, when
-every continuation space has dimension at most two and the two-dimensional ones have collared
-boundaries; the fundamental classes are then unique
-(`IsMorseSmalePair.existsUnique_isFundamentalClassRel`). Its push-forward along the evaluation
-into Moore paths is the continuation cocycle, and so the continuation map of DG Morse complexes
-comparing the two choices of Morse data
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`), the comparison of Barraud,
-Damian, Humilière and Oancea, Chapter 6.
+({name}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`). Given
+twisting chain systems $`S_0` and $`S_1` on the trajectory spaces of $`X_0` and of $`X_1`
+representing their fundamental classes relative to the boundaries, with coefficients in a
+commutative ring $`k` whose only unit is $`1`, such as {lean}`ZMod 2`, the continuation spaces carry
+fundamental classes relative to their boundaries, and some continuation chain system from $`S_0` to
+$`S_1` represents them, when every continuation space has dimension at most two and the
+two-dimensional ones have collared boundaries; the fundamental classes are then unique
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.existsUnique_isFundamentalClassRel)}`IsMorseSmalePair.existsUnique_isFundamentalClassRel`).
+Its push-forward along the evaluation into Moore paths is the continuation cocycle, and so the
+continuation map of DG Morse complexes comparing the two choices of Morse data
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Continuation")}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`),
+the comparison of Barraud, Damian, Humilière and Oancea, Chapter 6.
 
-The boundaries are understood in dimension at most two, that is when `ind x ≤ ind y + 2` for every
-critical point `x` of `f₀` and `y` of `f₁`, as for two Morse functions on a surface:
+The boundaries are understood in dimension at most two, that is when
+$`\operatorname{ind}(x) \le \operatorname{ind}(y) + 2` for every critical point $`x` of $`f_0` and
+$`y` of $`f_1`, as for two Morse functions on a surface:
 
 * in every dimension the boundary is closed
-  (`IsMorseSmale.isClosed_morseContinuationSpaceBoundary`), the interiors of its faces are open
-  embeddings of products of unbroken spaces
-  (`IsMorseSmale.isOpenEmbedding_morseContinuationSpaceSourceComp_compl_prod_compl` and its
-  companion at the target), they are dense in it
-  (`TauCeti.IsAdaptedPseudoGradient.dense_morseContinuationSpaceFaceInterior`, with the density of
-  the unbroken configurations `IsMorseSmalePair.dense_compl_morseContinuationSpaceBoundary`), and
-  the interior of each face misses every other face;
-* in dimension at most two the boundary is a manifold of dimension `ind x - ind y - 1`
-  (`IsMorseSmalePair.nonempty_chartedSpace_morseContinuationSpaceBoundary`);
-* in dimension one it is collared (`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`),
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_morseContinuationSpaceBoundary)}`IsMorseSmale.isClosed_morseContinuationSpaceBoundary`),
+  the interiors of its faces are open embeddings of products of unbroken spaces
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpenEmbedding_morseContinuationSpaceSourceComp_compl_prod_compl)}`IsMorseSmale.isOpenEmbedding_morseContinuationSpaceSourceComp_compl_prod_compl`
+  and its companion at the target), they are dense in it
+  ({name}`TauCeti.IsAdaptedPseudoGradient.dense_morseContinuationSpaceFaceInterior`, with the
+  density of the unbroken configurations
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.dense_compl_morseContinuationSpaceBoundary)}`IsMorseSmalePair.dense_compl_morseContinuationSpaceBoundary`),
+  and the interior of each face misses every other face;
+* in dimension at most two the boundary is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.nonempty_chartedSpace_morseContinuationSpaceBoundary)}`IsMorseSmalePair.nonempty_chartedSpace_morseContinuationSpaceBoundary`);
+* in dimension one it is collared
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary)}`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`),
   and in dimension zero it is empty.
 
-So the only missing input is the collar of the boundary in dimension two, where it has corners.
-The main theorem takes it as a hypothesis
-(`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`), and needs no
-hypothesis when every continuation space has dimension at most one
-(`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`). The levels are
-asked to be dense below the critical values of `f₀` and above those of `f₁`, as the collars of the
-one-dimensional continuation spaces require; this contains the density between the critical
-values. In dimension zero the continuation space is the finite set of rigid continuation
-trajectories, and the `0`-chains of a representing system are their mod-two counts
-(`IsMorseSmaleMap.zeroEquiv_chain_apply_eq_one_of_isRepresenting`, along any Morse–Smale map of
-class `C¹`), the coefficients of the classical continuation map.
+So the only missing input is the collar of the boundary in dimension two, where it has corners. The
+main theorem takes it as a hypothesis
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared)}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`),
+and needs no hypothesis when every continuation space has dimension at most one
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one)}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`).
+The levels are asked to be dense below the critical values of $`f_0` and above those of $`f_1`, as
+the collars of the one-dimensional continuation spaces require; this contains the density between
+the critical values. In dimension zero the continuation space is the finite set of rigid
+continuation trajectories, and the $`0`-chains of a representing system are their mod-two counts
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.zeroEquiv_chain_apply_eq_one_of_isRepresenting)}`IsMorseSmaleMap.zeroEquiv_chain_apply_eq_one_of_isRepresenting`,
+along any Morse–Smale map of class $`C^1`), the coefficients of the classical continuation map.
 
-Along a Morse–Smale map `φ` other than the identity, the same holds when every continuation space
-is rigid, `ind x ≤ ind y` for all critical points `x` of `f₀` and `y` of `f₁`, as for the inclusion
-of a point: there is nothing to glue, and representing continuation chain systems exist between any
-two twisting chain systems
-(`IsMorseSmaleMap.exists_continuationChainSystem_isRepresenting_of_forall_le`).
+Along a Morse–Smale map $`\varphi` other than the identity, the same holds when every continuation
+space is rigid, $`\operatorname{ind}(x) \le \operatorname{ind}(y)` for all critical points $`x` of
+$`f_0` and $`y` of $`f_1`, as for the inclusion of a point: there is nothing to glue, and
+representing continuation chain systems exist between any two twisting chain systems
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_continuationChainSystem_isRepresenting_of_forall_le)}`IsMorseSmaleMap.exists_continuationChainSystem_isRepresenting_of_forall_le`).
 
-The statements in the namespaces `IsMorseSmalePair` and `IsMorseSmaleMap` are in
-`TauCeti.IsAdaptedPseudoGradient`.
+The statements in the namespaces
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair)}`IsMorseSmalePair` and
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap)}`IsMorseSmaleMap` are in
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main results
 
-* `IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`: fundamental
-  classes of the continuation spaces relative to their boundaries exist and are represented by a
-  continuation chain system between two representing twisting chain systems, when every
-  continuation space has dimension at most two and those of dimension two have collared
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared)}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`:
+  fundamental classes of the continuation spaces relative to their boundaries exist and are
+  represented by a continuation chain system between two representing twisting chain systems, when
+  every continuation space has dimension at most two and those of dimension two have collared
   boundaries.
-* `IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`: the same with no
-  collar hypothesis, when every continuation space has dimension at most one.
-* `IsMorseSmaleMap.existsUnique_isFundamentalClassRel_of_isCollared`: in every dimension, along
-  any Morse–Smale map of class `C¹`, the fundamental class of a continuation space relative to a
-  collared boundary is unique; `IsMorseSmaleMap.existsUnique_isFundamentalClassRel_of_eq_empty`
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one)}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`:
+  the same with no collar hypothesis, when every continuation space has dimension at most one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.existsUnique_isFundamentalClassRel_of_isCollared)}`IsMorseSmaleMap.existsUnique_isFundamentalClassRel_of_isCollared`:
+  in every dimension, along any Morse–Smale map of class $`C^1`, the fundamental class of a
+  continuation space relative to a collared boundary is unique;
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.existsUnique_isFundamentalClassRel_of_eq_empty)}`IsMorseSmaleMap.existsUnique_isFundamentalClassRel_of_eq_empty`
   covers an empty boundary with no density of the levels.
-* `IsMorseSmalePair.existsUnique_isFundamentalClassRel`: in dimension at most two, given the
-  collar in dimension two, the fundamental class of a continuation space along the identity
-  relative to its boundary is unique; `existsUnique_isFundamentalClassRel_of_le_add_one` needs no
-  collar in dimension at most one.
-* `IsMorseSmaleMap.zeroEquiv_chain_apply_eq_one_of_isRepresenting`: the `0`-chains of a
-  representing continuation chain system along a Morse–Smale map give every rigid continuation
-  trajectory the coefficient `1`.
-* `IsMorseSmaleMap.exists_continuationChainSystem_isRepresenting_of_forall_le`: along a
-  Morse–Smale map of class `C¹` all of whose continuation spaces are rigid, fundamental classes of
-  the continuation spaces exist and are represented by a continuation chain system between any two
-  twisting chain systems.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.existsUnique_isFundamentalClassRel)}`IsMorseSmalePair.existsUnique_isFundamentalClassRel`:
+  in dimension at most two, given the collar in dimension two, the fundamental class of a
+  continuation space along the identity relative to its boundary is unique;
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.existsUnique_isFundamentalClassRel_of_le_add_one)}`existsUnique_isFundamentalClassRel_of_le_add_one`
+  needs no collar in dimension at most one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.zeroEquiv_chain_apply_eq_one_of_isRepresenting)}`IsMorseSmaleMap.zeroEquiv_chain_apply_eq_one_of_isRepresenting`:
+  the $`0`-chains of a representing continuation chain system along a Morse–Smale map give every
+  rigid continuation trajectory the coefficient $`1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_continuationChainSystem_isRepresenting_of_forall_le)}`IsMorseSmaleMap.exists_continuationChainSystem_isRepresenting_of_forall_le`:
+  along a Morse–Smale map of class $`C^1` all of whose continuation spaces are rigid, fundamental
+  classes of the continuation spaces exist and are represented by a continuation chain system
+  between any two twisting chain systems.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Lemma 2.2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6 and Chapter 6
@@ -142,13 +154,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsMorseSmaleMap
 
-/-- **Representing continuation chain systems count rigid configurations with coefficient `1`.**
-Along a Morse–Smale map `φ` of class `C¹`, with coefficients in a commutative ring `k` whose only
-unit is `1`, such as `ZMod 2`, a continuation chain system representing fundamental classes of the
-continuation spaces relative to their boundaries gives every configuration between critical points
-of equal index the coefficient `1`: its `0`-chains are the mod-two counts of the rigid continuation
-trajectories, the coefficients of the classical continuation map for `φ` the identity and of the
-direct map `φ_*` in general. -/
+/-- *Representing continuation chain systems count rigid configurations with coefficient $`1`.*
+Along a Morse–Smale map {lean}`φ` of class $`C^1`, with coefficients in a commutative ring {lean}`k`
+whose only unit is $`1`, such as {lean}`ZMod 2`, a continuation chain system representing
+fundamental classes of the continuation spaces relative to their boundaries gives every
+configuration between critical points of equal index the coefficient $`1`: its $`0`-chains are the
+mod-two counts of the rigid continuation trajectories, the coefficients of the classical
+continuation map for {lean}`φ` the identity and of the direct map $`\varphi_*` in general. -/
 theorem zeroEquiv_chain_apply_eq_one_of_isRepresenting (h : IsMorseSmaleMap hX₀ hX₁ φ)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') 1 φ) [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
@@ -223,7 +235,8 @@ private theorem isClosed_boundary (x : criticalPoints 𝓘(ℝ, E) f₀)
 omit [Countable ι] in
 include h hf₀ hφ in
 /-- The unbroken configurations of a continuation space form a manifold of dimension
-`ind x - ind y`, written as a natural number, with a junk value when `ind x < ind y`. -/
+$`\operatorname{ind}(x) - \operatorname{ind}(y)`, written as a natural number, with a junk value
+when $`\operatorname{ind}(x) < \operatorname{ind}(y)`. -/
 private theorem nonempty_chartedSpace_compl_boundary (x : M) (y : M') :
     Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin ((manifoldMorseIndex 𝓘(ℝ, E) f₀ x : ℤ) -
         manifoldMorseIndex 𝓘(ℝ, E') f₁ y).toNat))
@@ -231,8 +244,8 @@ private theorem nonempty_chartedSpace_compl_boundary (x : M) (y : M') :
   h.nonempty_chartedSpace_compl_morseContinuationSpaceBoundary hf₀ hφ hf₁ c₀ c₁ fun _ ↦ by omega
 
 include h h₀ h₁ hf₀ hφ hc₀ hc₁ in
-/-- **Fundamental classes of the continuation spaces relative to a closed collared boundary**,
-relative to any subset `A` equal to the boundary written as the complement of the unbroken
+/-- *Fundamental classes of the continuation spaces relative to a closed collared boundary*,
+relative to any subset {lean}`A` equal to the boundary written as the complement of the unbroken
 configurations. -/
 private theorem existsUnique_isFundamentalClassRel_of_compl_range_eq (k : Type) [CommRing k]
     [Subsingleton kˣ] {x : criticalPoints 𝓘(ℝ, E) f₀} {y : criticalPoints 𝓘(ℝ, E') f₁}
@@ -255,13 +268,14 @@ private theorem existsUnique_isFundamentalClassRel_of_compl_range_eq (k : Type) 
     (by rwa [compl_range_subtypeVal_compl])
 
 include h h₀ h₁ hf₀ hφ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Fundamental classes of the continuation spaces with collared boundary.** Along a
-Morse–Smale map `φ` of class `C¹`, with levels dense between the critical values, if the boundary
-of the continuation space `N(x, y)` is collared, then with coefficients in a commutative ring `k`
-whose only unit is `1`, such as `ZMod 2`, exactly one class of
-`H_{ind x - ind y}(N(x, y), ∂N(x, y); k)` generates the local homology at every unbroken
-configuration, in every dimension. For `φ` the identity, `isMorseSmaleMap_id_iff` and
-`contMDiff_id` supply the first hypotheses from a Morse–Smale pair. -/
+/-- *Fundamental classes of the continuation spaces with collared boundary.* Along a Morse–Smale map
+{lean}`φ` of class $`C^1`, with levels dense between the critical values, if the boundary of the
+continuation space $`N(x, y)` is collared, then with coefficients in a commutative ring {lean}`k`
+whose only unit is $`1`, such as {lean}`ZMod 2`, exactly one class of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y)}(N(x, y), \partial N(x, y); k)` generates the
+local homology at every unbroken configuration, in every dimension. For {lean}`φ` the identity,
+{name}`isMorseSmaleMap_id_iff` and {name}`contMDiff_id` supply the first hypotheses from a
+Morse–Smale pair. -/
 theorem existsUnique_isFundamentalClassRel_of_isCollared (k : Type) [CommRing k]
     [Subsingleton kˣ] {x : criticalPoints 𝓘(ℝ, E) f₀} {y : criticalPoints 𝓘(ℝ, E') f₁}
     (hcol : IsCollared (Subtype.val :
@@ -277,12 +291,13 @@ theorem existsUnique_isFundamentalClassRel_of_isCollared (k : Type) [CommRing k]
     compl_range_subtypeVal_compl hcol
 
 include h h₀ h₁ hf₀ hφ hc₀ hc₁ in
-/-- **The fundamental class of a continuation space without broken configurations.** Along a
-Morse–Smale map `φ` of class `C¹`, if the continuation space `N(x, y)` has empty boundary, then
-with coefficients in a commutative ring `k` whose only unit is `1`, such as `ZMod 2`, exactly one
-class of `H_{ind x - ind y}(N(x, y), ∂N(x, y); k)` generates the local homology at every
-configuration: the mod `2` fundamental class of the closed manifold `N(x, y)`, in every dimension.
-No density of the levels is needed. -/
+/-- *The fundamental class of a continuation space without broken configurations.* Along a
+Morse–Smale map {lean}`φ` of class $`C^1`, if the continuation space $`N(x, y)` has empty boundary,
+then with coefficients in a commutative ring {lean}`k` whose only unit is $`1`, such as
+{lean}`ZMod 2`, exactly one class of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y)}(N(x, y), \partial N(x, y); k)` generates the
+local homology at every configuration: the mod $`2` fundamental class of the closed manifold
+$`N(x, y)`, in every dimension. No density of the levels is needed. -/
 theorem existsUnique_isFundamentalClassRel_of_eq_empty (k : Type) [CommRing k] [Subsingleton kˣ]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {y : criticalPoints 𝓘(ℝ, E') f₁}
     (hb : hX₀.morseContinuationSpaceBoundary φ hX₁ hf₁ c₀ c₁ x y = ∅) :
@@ -301,18 +316,20 @@ theorem existsUnique_isFundamentalClassRel_of_eq_empty (k : Type) [CommRing k] [
     (isCollared_of_isEmpty _)
 
 include h h₀ h₁ hf₀ hφ hc₀ hc₁ in
-/-- **Representing continuation chain systems of rigid continuation spaces.** Let `φ` be a
-Morse–Smale map of class `C¹` along which every continuation space `N(x, y)` has dimension at most
-zero, `ind x ≤ ind y`, as for the inclusion of a point. Let `k` be a commutative ring whose only
-unit is `1`, such as `ZMod 2`. Then every continuation space `N(x, y)` has a class `ν x y` of
-`H_{ind x - ind y}(N(x, y), ∂N(x, y); k)` whose image in the local homology at every configuration
-generates it, the fundamental class relative to the (empty) boundary, and for any twisting chain
-systems `S₀` and `S₁` on the trajectory spaces of `X₀` and of `X₁` some continuation chain system
-from `S₀` to `S₁` represents these classes.
+/-- *Representing continuation chain systems of rigid continuation spaces.* Let {lean}`φ` be a
+Morse–Smale map of class $`C^1` along which every continuation space $`N(x, y)` has dimension at
+most zero, $`\operatorname{ind}(x) \le \operatorname{ind}(y)`, as for the inclusion of a point. Let
+{lean}`k` be a commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`. Then every
+continuation space $`N(x, y)` has a class $`\nu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y)}(N(x, y), \partial N(x, y); k)` whose image in
+the local homology at every configuration generates it, the fundamental class relative to the
+(empty) boundary, and for any twisting chain systems {lean}`S₀` and {lean}`S₁` on the trajectory
+spaces of {lean}`X₀` and of {lean}`X₁` some continuation chain system from {lean}`S₀` to {lean}`S₁`
+represents these classes.
 
-No density of the levels is needed, and neither `S₀` nor `S₁` has to represent fundamental classes:
-the rigid configurations never break, and the continuation equation constrains only the chains of
-positive dimension. -/
+No density of the levels is needed, and neither {lean}`S₀` nor {lean}`S₁` has to represent
+fundamental classes: the rigid configurations never break, and the continuation equation constrains
+only the chains of positive dimension. -/
 theorem exists_continuationChainSystem_isRepresenting_of_forall_le
     [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E') f₁)] (k : Type)
     [CommRing k] [Subsingleton kˣ]
@@ -533,9 +550,10 @@ variable [Countable ι] (h : hX₀.IsMorseSmalePair hX₁) (h₀ : hX₀.IsMorse
   (hdense₁ : ∀ y : criticalPoints 𝓘(ℝ, E) f₁, Ioi (f₁ y) ⊆ closure (range c₁))
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- In dimension at most two the boundary of a continuation space, written as the complement of
-the unbroken configurations, is a manifold of dimension `ind x - ind y - 1`, written as a natural
-number, with a junk value when `ind x ≤ ind y`. -/
+/-- In dimension at most two the boundary of a continuation space, written as the complement of the
+unbroken configurations, is a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`, written as a natural number, with a junk value
+when $`\operatorname{ind}(x) \le \operatorname{ind}(y)`. -/
 theorem nonempty_chartedSpace_compl_range_subtypeVal_compl_morseContinuationSpaceBoundary
     {x : criticalPoints 𝓘(ℝ, E) f₀} {y : criticalPoints 𝓘(ℝ, E) f₁}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f₀ x ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ y + 2) :
@@ -553,9 +571,9 @@ theorem nonempty_chartedSpace_compl_range_subtypeVal_compl_morseContinuationSpac
     hIoo₀ hIoo₁ (hdense₀ x) (hdense₁ y) hxy fun _ ↦ by omega
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The boundary of a continuation space is collared in dimension at most two**, given the
+/-- *The boundary of a continuation space is collared in dimension at most two*, given the
 collar in dimension two: in dimension at most zero it is empty, and in dimension one this is
-`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`. -/
+{name}`IsMorseSmalePair.isCollared_morseContinuationSpaceBoundary`. -/
 theorem isCollared_morseContinuationSpaceBoundary_of_le_add_two
     {x : criticalPoints 𝓘(ℝ, E) f₀} {y : criticalPoints 𝓘(ℝ, E) f₁}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f₀ x ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ y + 2)
@@ -582,11 +600,12 @@ theorem isCollared_morseContinuationSpaceBoundary_of_le_add_two
 
 omit [Countable ι] in
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- The interiors of the faces, the configurations broken exactly once, are dense in the boundary
-of a continuation space, written as the complement of the unbroken configurations, in the form of
-the hypothesis `hU` of
-`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units` and of
-`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`. -/
+/-- The interiors of the faces, the configurations broken exactly once, are dense in the boundary of
+a continuation space, written as the complement of the unbroken configurations, in the form of the
+hypothesis hU of {name}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`
+and of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.OrientedChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`.
+-/
 theorem dense_setOf_mem_range_morseContinuationSpaceSourceComp_or_morseContinuationSpaceTargetComp
     (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E) f₁) :
     Dense {a : ↥(range (Subtype.val :
@@ -632,12 +651,12 @@ theorem dense_setOf_mem_range_morseContinuationSpaceSourceComp_or_morseContinuat
 
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- The existence of representing continuation chain systems, for families of subsets `B₀`, `B₁`
-and `A` equal to the boundaries of the trajectory spaces of `X₀` and of `X₁` and of the
-continuation spaces, written as the complements of the ranges of the inclusions of their unbroken
-parts: the form in which
-`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units` consumes and produces
-them. -/
+/-- The existence of representing continuation chain systems, for families of subsets {lean}`B₀`,
+{lean}`B₁` and {lean}`A` equal to the boundaries of the trajectory spaces of {lean}`X₀` and of
+{lean}`X₁` and of the continuation spaces, written as the complements of the ranges of the
+inclusions of their unbroken parts: the form in which
+{name}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units` consumes and
+produces them. -/
 private theorem exists_isRepresenting_compl_range [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] (k : Type) [CommRing k] [Subsingleton kˣ]
     (hind : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E) f₁),
@@ -833,21 +852,23 @@ private theorem exists_isRepresenting_compl_range [Fintype (criticalPoints 𝓘(
     exact fun x w y _ _ ↦ mapsTo_codRestrict_morseContinuationSpaceTargetComp hc₁ x w y _
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Representing continuation chain systems of the Morse continuation spaces.** Let `X₀` and
-`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-boundaryless manifold, forming a Morse–Smale pair, and record broken half-trajectories on
-countably many levels `c₀` and `c₁` that avoid the critical values, with `c₀` dense below every
-critical value of `f₀` and `c₁` dense above every critical value of `f₁`. Suppose that every
-continuation space `N(x, y)` along the identity has dimension at most two, `ind x ≤ ind y + 2`, and
-that those of dimension two have collared boundaries. Let `k` be a commutative ring whose only unit
-is `1`, such as `ZMod 2`, and let `S₀` and `S₁` be twisting chain systems on the trajectory spaces
-of `X₀` and of `X₁` representing their fundamental classes relative to the boundaries.
+/-- *Representing continuation chain systems of the Morse continuation spaces.* Let {lean}`X₀` and
+{lean}`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁` on a
+compact boundaryless manifold, forming a Morse–Smale pair, and record broken half-trajectories on
+countably many levels {lean}`c₀` and {lean}`c₁` that avoid the critical values, with {lean}`c₀`
+dense below every critical value of {lean}`f₀` and {lean}`c₁` dense above every critical value of
+{lean}`f₁`. Suppose that every continuation space $`N(x, y)` along the identity has dimension at
+most two, $`\operatorname{ind}(x) \le \operatorname{ind}(y) + 2`, and that those of dimension two
+have collared boundaries. Let {lean}`k` be a commutative ring whose only unit is $`1`, such as
+{lean}`ZMod 2`, and let {lean}`S₀` and {lean}`S₁` be twisting chain systems on the trajectory spaces
+of {lean}`X₀` and of {lean}`X₁` representing their fundamental classes relative to the boundaries.
 
-Then every continuation space `N(x, y)` has a class `ν x y` of
-`H_{ind x - ind y}(N(x, y), ∂N(x, y); k)` whose image in the local homology at every unbroken
-configuration generates it, the fundamental class relative to the boundary with coefficients in
-`k`, and some continuation chain system from `S₀` to `S₁` represents these classes. Its
-continuation cocycle compares the Barraud–Cornea cocycles of the two choices of Morse data. -/
+Then every continuation space $`N(x, y)` has a class $`\nu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y)}(N(x, y), \partial N(x, y); k)` whose image in
+the local homology at every unbroken configuration generates it, the fundamental class relative to
+the boundary with coefficients in {lean}`k`, and some continuation chain system from {lean}`S₀` to
+{lean}`S₁` represents these classes. Its continuation cocycle compares the Barraud–Cornea cocycles
+of the two choices of Morse data. -/
 theorem exists_continuationChainSystem_isRepresenting_of_isCollared
     [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] (k : Type)
     [CommRing k] [Subsingleton kˣ]
@@ -912,14 +933,15 @@ theorem exists_continuationChainSystem_isRepresenting_of_isCollared
     fun _ _ ↦ compl_range_subtypeVal_compl
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Representing continuation chain systems in dimension at most one.** If every continuation
-space `N(x, y)` along the identity has dimension at most one, `ind x ≤ ind y + 1`, as for Morse
-functions on a manifold of dimension at most one such as the circle, the boundaries are finite and
-collared, and fundamental classes of the continuation spaces relative to their
-boundaries exist and are represented by a continuation chain system between any two twisting chain
-systems representing the fundamental classes of the trajectory spaces, with coefficients in a
-commutative ring whose only unit is `1`, such as `ZMod 2`. This is
-`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared` with no collar
+/-- *Representing continuation chain systems in dimension at most one.* If every continuation space
+$`N(x, y)` along the identity has dimension at most one,
+$`\operatorname{ind}(x) \le \operatorname{ind}(y) + 1`, as for Morse functions on a manifold of
+dimension at most one such as the circle, the boundaries are finite and collared, and fundamental
+classes of the continuation spaces relative to their boundaries exist and are represented by a
+continuation chain system between any two twisting chain systems representing the fundamental
+classes of the trajectory spaces, with coefficients in a commutative ring whose only unit is $`1`,
+such as {lean}`ZMod 2`. This is
+{name}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared` with no collar
 hypothesis. -/
 theorem exists_continuationChainSystem_isRepresenting_of_le_add_one
     [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] (k : Type)
@@ -979,13 +1001,14 @@ theorem exists_continuationChainSystem_isRepresenting_of_le_add_one
     hS₀ hμ₁ hS₁
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Fundamental classes of the continuation spaces in dimension at most two.** If the
-continuation space `N(x, y)` along the identity has dimension at most two, `ind x ≤ ind y + 2`, and
-its boundary is collared when the dimension is two, then with coefficients in a commutative ring
-`k` whose only unit is `1`, such as `ZMod 2`, exactly one class of
-`H_{ind x - ind y}(N(x, y), ∂N(x, y); k)` generates the local homology at every unbroken
-configuration. Some continuation chain system represents these classes by
-`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`. -/
+/-- *Fundamental classes of the continuation spaces in dimension at most two.* If the continuation
+space $`N(x, y)` along the identity has dimension at most two,
+$`\operatorname{ind}(x) \le \operatorname{ind}(y) + 2`, and its boundary is collared when the
+dimension is two, then with coefficients in a commutative ring {lean}`k` whose only unit is $`1`,
+such as {lean}`ZMod 2`, exactly one class of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y)}(N(x, y), \partial N(x, y); k)` generates the
+local homology at every unbroken configuration. Some continuation chain system represents these
+classes by {name}`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`. -/
 theorem existsUnique_isFundamentalClassRel (k : Type) [CommRing k] [Subsingleton kˣ]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {y : criticalPoints 𝓘(ℝ, E) f₁}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f₀ x ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ y + 2)
@@ -1006,12 +1029,13 @@ theorem existsUnique_isFundamentalClassRel (k : Type) [CommRing k] [Subsingleton
       hcol)
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Fundamental classes of the continuation spaces in dimension at most one.** If the
-continuation space `N(x, y)` along the identity has dimension at most one, `ind x ≤ ind y + 1`,
-then with coefficients in a commutative ring `k` whose only unit is `1`, such as `ZMod 2`, exactly
-one class of `H_{ind x - ind y}(N(x, y), ∂N(x, y); k)` generates the local homology at every
-unbroken configuration. This is `IsMorseSmalePair.existsUnique_isFundamentalClassRel` with no
-collar hypothesis. -/
+/-- *Fundamental classes of the continuation spaces in dimension at most one.* If the continuation
+space $`N(x, y)` along the identity has dimension at most one,
+$`\operatorname{ind}(x) \le \operatorname{ind}(y) + 1`, then with coefficients in a commutative ring
+{lean}`k` whose only unit is $`1`, such as {lean}`ZMod 2`, exactly one class of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y)}(N(x, y), \partial N(x, y); k)` generates the
+local homology at every unbroken configuration. This is
+{name}`IsMorseSmalePair.existsUnique_isFundamentalClassRel` with no collar hypothesis. -/
 theorem existsUnique_isFundamentalClassRel_of_le_add_one (k : Type) [CommRing k]
     [Subsingleton kˣ] {x : criticalPoints 𝓘(ℝ, E) f₀} {y : criticalPoints 𝓘(ℝ, E) f₁}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f₀ x ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ y + 1) :

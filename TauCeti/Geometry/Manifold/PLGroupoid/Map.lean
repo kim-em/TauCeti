@@ -7,57 +7,67 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear maps between PL manifolds
 
-A PL manifold is a charted space `M` over `H` with `HasGroupoid M (PLGroupoid I)`
-(`TauCeti.PLGroupoid`). This file defines the maps between such spaces that are piecewise linear,
-in the same way as Mathlib defines `ContMDiff` from `ContDiffWithinAt`: a map is PL at a point when
-it is continuous there and, read in the preferred charts at the point and at its image and then in
-the model vector spaces through `I` and `I'`, it is piecewise affine on a neighbourhood of the point
-(`TauCeti.IsPLWithinAt`).
+A PL manifold is a charted space $`M` over $`H` with {name}`HasGroupoid` for $`M` and
+{name (full := TauCeti.PLGroupoid)}`PLGroupoid` of $`I` ({name}`TauCeti.PLGroupoid`). This file
+defines the maps between such spaces that are piecewise linear, in the same way as Mathlib defines
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Defs")}`ContMDiff` from
+{name}`ContDiffWithinAt`: a map is PL at a point when it is continuous there and, read in the
+preferred charts at the point and at its image and then in the model vector spaces through $`I` and
+$`I'`, it is piecewise affine on a neighbourhood of the point ({name}`TauCeti.IsPLWithinAt`).
 
-The property in the model, `TauCeti.PLWithinAtProp`, is local and invariant under the PL groupoids
-in the source and in the target (`TauCeti.plWithinAtProp_localInvariantProp`), so Mathlib's theory
-of local invariant properties applies. In particular, on PL manifolds the preferred charts can be
-replaced by any charts of the maximal PL atlases
-(`TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`): being PL is a property of the PL structures, not of
-the chosen atlases. Charts of the maximal PL atlas and their inverses are PL
-(`TauCeti.isPLMapAt_of_mem_maximalAtlas`, `TauCeti.isPLMapAt_symm_of_mem_maximalAtlas`), so are the
-identity and constant maps, PL maps compose (`TauCeti.IsPLMapAt.comp`), and between real normed
-spaces with their trivial charts the PL maps are exactly the maps piecewise linear on the whole
-space (`TauCeti.isPLMap_iff_isPLOn_univ`).
+The property in the model, {forward}`TauCeti.PLWithinAtProp`, is local and invariant under the PL
+groupoids in the source and in the target ({forward}`TauCeti.plWithinAtProp_localInvariantProp`), so
+Mathlib's theory of local invariant properties applies. In particular, on PL manifolds the preferred
+charts can be replaced by any charts of the maximal PL atlases
+({forward}`TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`): being PL is a property of the PL structures,
+not of the chosen atlases. Charts of the maximal PL atlas and their inverses are PL
+({forward}`TauCeti.isPLMapAt_of_mem_maximalAtlas`,
+{forward}`TauCeti.isPLMapAt_symm_of_mem_maximalAtlas`), so are the identity and constant maps, PL
+maps compose ({forward}`TauCeti.IsPLMapAt.comp`), and between real normed spaces with their trivial
+charts the PL maps are exactly the maps piecewise linear on the whole space
+({forward}`TauCeti.isPLMap_iff_isPLOn_univ`).
 
-The construction and the proof of `TauCeti.plWithinAtProp_localInvariantProp` follow Mathlib's
-`ContDiffWithinAtProp` and `contDiffWithinAt_localInvariantProp`
-(`Mathlib/Geometry/Manifold/ContMDiff/Defs.lean`), by Sébastien Gouëzel and Floris van Doorn.
+The construction and the proof of {forward}`TauCeti.plWithinAtProp_localInvariantProp` follow
+Mathlib's {name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Defs")}`ContDiffWithinAtProp` and
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Defs")}`contDiffWithinAt_localInvariantProp`
+({module -checked}`Mathlib.Geometry.Manifold.ContMDiff.Defs`), by Sébastien Gouëzel and Floris van
+Doorn.
 
 ## Main definitions
 
-* `TauCeti.PLWithinAtProp I I' f s x`: the map `f : H → H'` of model spaces is piecewise linear
-  within `s` at `x` when read in the model vector spaces.
-* `TauCeti.IsPLMapAt I I' f x`: the map `f : M → M'` is continuous at `x` and piecewise linear near
-  `x` when read in charts.
-* `TauCeti.IsPLMap I I' f`: the map `f : M → M'` is piecewise linear at every point.
+* {forward}`TauCeti.PLWithinAtProp` $`I` $`I'` $`f` $`s` $`x`: the map $`f : H \to H'` of model
+  spaces is piecewise linear within $`s` at $`x` when read in the model vector spaces.
+* {forward}`TauCeti.IsPLMapAt` $`I` $`I'` $`f` $`x`: the map $`f : M \to M'` is continuous at $`x`
+  and piecewise linear near $`x` when read in charts.
+* {forward}`TauCeti.IsPLMap` $`I` $`I'` $`f`: the map $`f : M \to M'` is piecewise linear at every
+  point.
 
 ## Main results
 
-* `TauCeti.plWithinAtProp_localInvariantProp`: piecewise linearity in the model is a local property
-  invariant under the PL groupoids.
-* `TauCeti.isPLMapAt_iff`: the defining condition, in the preferred charts.
-* `TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`: the same condition in any charts of the maximal PL
-  atlases.
-* `TauCeti.isPLMapAt_of_mem_maximalAtlas`, `TauCeti.isPLMapAt_symm_of_mem_maximalAtlas`: charts
-  of the maximal PL atlas and their inverses are PL.
-* `TauCeti.isPLMap_id`, `TauCeti.isPLMap_const`, `TauCeti.IsPLMapAt.comp`, `TauCeti.IsPLMap.comp`:
-  identities and constant maps are PL, and PL maps compose.
-* `TauCeti.isPLMap_iff_isPLOn_univ`: a map between real normed spaces is a PL map exactly
+* {forward}`TauCeti.plWithinAtProp_localInvariantProp`: piecewise linearity in the model is a local
+  property invariant under the PL groupoids.
+* {forward}`TauCeti.isPLMapAt_iff`: the defining condition, in the preferred charts.
+* {forward}`TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`: the same condition in any charts of the
+  maximal PL atlases.
+* {forward}`TauCeti.isPLMapAt_of_mem_maximalAtlas`,
+  {forward}`TauCeti.isPLMapAt_symm_of_mem_maximalAtlas`: charts of the maximal PL atlas and their
+  inverses are PL.
+* {forward}`TauCeti.isPLMap_id`, {forward}`TauCeti.isPLMap_const`,
+  {forward}`TauCeti.IsPLMapAt.comp`, {forward}`TauCeti.IsPLMap.comp`: identities and constant maps
+  are PL, and PL maps compose.
+* {forward}`TauCeti.isPLMap_iff_isPLOn_univ`: a map between real normed spaces is a PL map exactly
   when it is piecewise linear on the whole space.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, for PL maps and PL manifolds.
 -/
 
@@ -79,10 +89,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 /-! ### The property in the model spaces -/
 
-/-- A map `f : H → H'` between model spaces is piecewise linear within `s` at `x` when
-`I' ∘ f ∘ I.symm`, its reading in the model vector spaces, is piecewise linear within
-`I.symm ⁻¹' s ∩ range I` at `I x`. This is the property lifted to charted spaces to define PL maps,
-as `ContDiffWithinAtProp` is for `ContMDiff`. -/
+/-- A map $`f : H \to H'` between model spaces is piecewise linear within {lean}`s` at {lean}`x`
+when {lean}`I' ∘ f ∘ I.symm`, its reading in the model vector spaces, is piecewise linear within
+{lean}`I.symm ⁻¹' s ∩ range I` at {lean}`I x`. This is the property lifted to charted spaces to
+define PL maps, as
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Defs")}`ContDiffWithinAtProp` is for
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Defs")}`ContMDiff`. -/
 def PLWithinAtProp (f : H → H') (s : Set H) (x : H) : Prop :=
   IsPLWithinAt (I' ∘ f ∘ I.symm) (I.symm ⁻¹' s ∩ range I) (I x)
 
@@ -91,7 +103,7 @@ theorem plWithinAtProp_id (x : H) : PLWithinAtProp I I id univ x :=
   ((ContinuousAffineMap.id ℝ E).isPLWithinAt _ _).congr
     (fun y hy => by simp [I.right_inv hy.2]) (by simp)
 
-/-- **Piecewise linearity is a local invariant property**: in the model it is local, and invariant
+/-- *Piecewise linearity is a local invariant property*: in the model it is local, and invariant
 under the PL groupoids of the source and of the target. So it lifts to charted spaces, where it
 does not depend on the charts of the maximal PL atlases used to read it. -/
 theorem plWithinAtProp_localInvariantProp :
@@ -143,22 +155,23 @@ theorem plWithinAtProp_localInvariantProp :
 
 /-! ### PL maps between charted spaces -/
 
-/-- A map `f : M → M'` between charted spaces is *piecewise linear at* `x` when it is continuous at
-`x` and, read in the preferred charts at `x` and at `f x` and then in the model vector spaces, it is
-piecewise linear near `x` (`TauCeti.isPLMapAt_iff`). On PL manifolds any charts of the maximal PL
-atlases may be used instead (`TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`). -/
+/-- A map $`f : M \to M'` between charted spaces is _piecewise linear at_ {lean}`x` when it is
+continuous at {lean}`x` and, read in the preferred charts at {lean}`x` and at {lean}`f x` and then
+in the model vector spaces, it is piecewise linear near {lean}`x`
+({forward}`TauCeti.isPLMapAt_iff`). On PL manifolds any charts of the maximal PL atlases may be used
+instead ({forward}`TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`). -/
 def IsPLMapAt (f : M → M') (x : M) : Prop :=
   LiftPropAt (PLWithinAtProp I I') f x
 
-/-- A map `f : M → M'` between charted spaces is *piecewise linear* when it is piecewise linear at
-every point. -/
+/-- A map $`f : M \to M'` between charted spaces is _piecewise linear_ when it is piecewise linear
+at every point. -/
 def IsPLMap (f : M → M') : Prop :=
   LiftProp (PLWithinAtProp I I') f
 
 variable {I I' I''}
 
-/-- A map is PL at `x` exactly when it is continuous at `x` and its reading in the preferred charts
-and the model vector spaces is piecewise linear near the image of `x`. -/
+/-- A map is PL at {lean}`x` exactly when it is continuous at {lean}`x` and its reading in the
+preferred charts and the model vector spaces is piecewise linear near the image of {lean}`x`. -/
 theorem isPLMapAt_iff {f : M → M'} {x : M} :
     IsPLMapAt I I' f x ↔ ContinuousAt f x ∧
       IsPLWithinAt (I' ∘ chartAt H' (f x) ∘ f ∘ (chartAt H x).symm ∘ I.symm) (range I)
@@ -183,9 +196,9 @@ theorem IsPLMapAt.continuousAt {f : M → M'} {x : M} (h : IsPLMapAt I I' f x) :
 theorem IsPLMap.continuous {f : M → M'} (h : IsPLMap I I' f) : Continuous f :=
   continuous_iff_continuousAt.2 fun x => (h.isPLMapAt x).continuousAt
 
-/-- **Chart independence.** A map is PL at `x` exactly when it is continuous at `x` and its reading
-in any charts `e` at `x` and `e'` at `f x` of the maximal PL atlases is piecewise linear near
-`I (e x)`. -/
+/-- *Chart independence.* A map is PL at {lean}`x` exactly when it is continuous at {lean}`x` and
+its reading in any charts {lean}`e` at {lean}`x` and {lean}`e'` at {lean}`f x` of the maximal PL
+atlases is piecewise linear near {lean}`I (e x)`. -/
 theorem isPLMapAt_iff_of_mem_maximalAtlas {f : M → M'} {x : M} {e : OpenPartialHomeomorph M H}
     {e' : OpenPartialHomeomorph M' H'} (he : e ∈ (PLGroupoid I).maximalAtlas M) (hx : x ∈ e.source)
     (he' : e' ∈ (PLGroupoid I').maximalAtlas M') (hy : f x ∈ e'.source) :
@@ -220,7 +233,8 @@ theorem isPLMapAt_symm_of_mem_maximalAtlas {e : OpenPartialHomeomorph M H}
   (plWithinAtProp_localInvariantProp I I).liftPropAt_symm_of_mem_maximalAtlas
     (plWithinAtProp_id I) he hx
 
-/-- **PL maps compose**: if `f` is PL at `x` and `g` is PL at `f x`, then `g ∘ f` is PL at `x`. -/
+/-- *PL maps compose*: if {lean}`f` is PL at {lean}`x` and {lean}`g` is PL at {lean}`f x`, then
+$`g \circ f` is PL at {lean}`x`. -/
 theorem IsPLMapAt.comp {g : M' → M''} {f : M → M'} {x : M} (hg : IsPLMapAt I' I'' g (f x))
     (hf : IsPLMapAt I I' f x) : IsPLMapAt I I'' (g ∘ f) x := by
   rw [isPLMapAt_iff] at hf hg ⊢
@@ -246,7 +260,7 @@ theorem IsPLMapAt.comp {g : M' → M''} {f : M → M'} {x : M} (hg : IsPLMapAt I
   · simp [d.left_inv hy.2.2]
   · simp [c, d, mem_chart_source]
 
-/-- **PL maps compose.** -/
+/-- *PL maps compose.* -/
 theorem IsPLMap.comp {g : M' → M''} {f : M → M'} (hg : IsPLMap I' I'' g) (hf : IsPLMap I I' f) :
     IsPLMap I I'' (g ∘ f) :=
   fun x => IsPLMapAt.comp (hg (f x)) (hf x)

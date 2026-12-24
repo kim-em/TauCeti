@@ -12,44 +12,48 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.HopfRinow
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Completeness
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 import TauCeti.Topology.Covering.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness lifts along Riemannian coverings
 
-Let `f : M → N` be a local Riemannian isometry from a boundaryless Riemannian manifold which is
-moreover a topological covering map. If the geodesics of `N` leaving `f x` are defined for all
-time, then so are the geodesics of `M` leaving `x`. Indeed, let `v ∈ T_x M` and let `γ` be the
-all-time geodesic of `N` with initial data `(f x, df_x v)`. Since `ℝ` is simply connected and
-locally path connected, `γ` lifts uniquely through the covering `f` to a continuous curve `Γ`
-with `Γ 0 = x`. Since `f` is a local diffeomorphism (inverse function theorem), `Γ` is `C²`,
-and since `f` is a local isometry, `Γ` is a geodesic. Its initial velocity is sent by the
-injective differential `df_x` to `df_x v`, so it is `v`.
+Let $`f : M \to N` be a local Riemannian isometry from a boundaryless Riemannian manifold which is
+moreover a topological covering map. If the geodesics of $`N` leaving $`f(x)` are defined for all
+time, then so are the geodesics of $`M` leaving $`x`. Indeed, let $`v \in T_x M` and let $`\gamma`
+be the all-time geodesic of $`N` with initial data $`(f x, df_x v)`. Since $`\mathbb{R}` is simply
+connected and locally path connected, $`\gamma` lifts uniquely through the covering $`f` to a
+continuous curve $`\Gamma` with $`\Gamma 0 = x`. Since $`f` is a local diffeomorphism (inverse
+function theorem), $`\Gamma` is $`C^2`, and since $`f` is a local isometry, $`\Gamma` is a geodesic.
+Its initial velocity is sent by the injective differential $`df_x` to $`df_x v`, so it is $`v`.
 
-Consequently, by the Hopf–Rinow theorem, if `N` is complete for its Riemannian distance then so
-is `M`, for any distance on `M` that is its Riemannian distance. For a preconnected Hausdorff `M`
-this applies to the distance `TauCeti.MetricSpace.ofRiemannianMetric`, whose topology is the
-manifold topology. No completeness assumption is made on `M`. The main application is to a
-pullback metric `f^* g` along a smooth covering map with invertible differential.
+Consequently, by the Hopf–Rinow theorem, if $`N` is complete for its Riemannian distance then so
+is $`M`, for any distance on $`M` that is its Riemannian distance. For a preconnected Hausdorff $`M`
+this applies to the distance {name}`TauCeti.MetricSpace.ofRiemannianMetric`, whose topology is the
+manifold topology. No completeness assumption is made on $`M`. The main application is to a
+pullback metric $`f^* g` along a smooth covering map with invertible differential.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.exists_isGeodesicCurveOnFrom_of_isCoveringMap`: geodesics
-  on intervals lift with prescribed initial data; the all-time case is a corollary.
-* `TauCeti.IsLocalRiemannianIsometry.geodesicInterval_mfderiv_of_isCoveringMap`: corresponding
-  initial data have the same maximal geodesic interval.
-* `TauCeti.IsLocalRiemannianIsometry.isGeodesicallyCompleteAt_of_isCoveringMap`: geodesic
-  completeness at `f x` lifts to geodesic completeness at `x`.
-* `TauCeti.IsLocalRiemannianIsometry.completeSpace_of_isCoveringMap`: metric completeness of `N`
-  lifts to metric completeness of `M`.
-* `Bundle.ContMDiffRiemannianMetric.isGeodesicallyCompleteAt_pullback_of_isCoveringMap`: the
-  pullback of a geodesically complete metric along a smooth covering is geodesically complete.
-* `Bundle.ContMDiffRiemannianMetric.completeSpace_pullback_of_isCoveringMap`: on a preconnected
-  cover, the Riemannian distance of the pullback of a geodesically complete metric is complete.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.exists_isGeodesicCurveOnFrom_of_isCoveringMap`:
+  geodesics on intervals lift with prescribed initial data; the all-time case is a corollary.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.geodesicInterval_mfderiv_of_isCoveringMap`:
+  corresponding initial data have the same maximal geodesic interval.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.isGeodesicallyCompleteAt_of_isCoveringMap`: geodesic
+  completeness at $`f(x)` lifts to geodesic completeness at $`x`.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.completeSpace_of_isCoveringMap`: metric completeness
+  of $`N` lifts to metric completeness of $`M`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isGeodesicallyCompleteAt_pullback_of_isCoveringMap`:
+  the pullback of a geodesically complete metric along a smooth covering is geodesically complete.
+* {forward}`Bundle.ContMDiffRiemannianMetric.completeSpace_pullback_of_isCoveringMap`: on a
+  preconnected cover, the Riemannian distance of the pullback of a geodesically complete metric is
+  complete.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7 (complete manifolds).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Ch. 6
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7 (complete manifolds).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Ch. 6
   (completeness and Riemannian coverings).
 -/
 
@@ -125,8 +129,8 @@ theorem geodesicInterval_mfderiv_of_isCoveringMap
     hcov ordConnected_Ioo hγ
   exact mem_geodesicInterval_iff.mpr ⟨Γ, a, b, hΓ, ht⟩
 
-/-- **Geodesic completeness lifts along a Riemannian covering.** If every geodesic leaving
-`f x` is defined for all time, then every geodesic leaving `x` is defined for all time. -/
+/-- *Geodesic completeness lifts along a Riemannian covering.* If every geodesic leaving {lean}`f x`
+is defined for all time, then every geodesic leaving {lean}`x` is defined for all time. -/
 theorem isGeodesicallyCompleteAt_of_isCoveringMap (hf : IsLocalRiemannianIsometry I J f)
     (hcov : IsCoveringMap f) {x : M} (h : IsGeodesicallyCompleteAt J N (f x)) :
     IsGeodesicallyCompleteAt I M x := by
@@ -140,7 +144,7 @@ theorem isGeodesicallyCompleteAt_iff_of_isCoveringMap
     IsGeodesicallyCompleteAt J N (f x) ↔ IsGeodesicallyCompleteAt I M x :=
   ⟨hf.isGeodesicallyCompleteAt_of_isCoveringMap hcov, hf.isGeodesicallyCompleteAt⟩
 
-/-- **Geodesic completeness lifts along a Riemannian covering**, global form. -/
+/-- *Geodesic completeness lifts along a Riemannian covering*, global form. -/
 theorem forall_isGeodesicallyCompleteAt_of_isCoveringMap (hf : IsLocalRiemannianIsometry I J f)
     (hcov : IsCoveringMap f) (h : ∀ y : N, IsGeodesicallyCompleteAt J N y) (x : M) :
     IsGeodesicallyCompleteAt I M x :=
@@ -158,9 +162,9 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)] [IsRiemannianManifold J N]
   [I.Boundaryless] [J.Boundaryless] {f : M → N}
 
-/-- **Completeness lifts along a Riemannian covering.** If `f : M → N` is a local Riemannian
+/-- *Completeness lifts along a Riemannian covering.* If $`f : M \to N` is a local Riemannian
 isometry between boundaryless Riemannian manifolds, whose distances are their Riemannian
-distances, and a covering map, and `N` is complete, then `M` is complete. -/
+distances, and a covering map, and {lean}`N` is complete, then {lean}`M` is complete. -/
 theorem completeSpace_of_isCoveringMap [CompleteSpace N] (hf : IsLocalRiemannianIsometry I J f)
     (hcov : IsCoveringMap f) : CompleteSpace M := by
   rcases isEmpty_or_nonempty M with hM | ⟨⟨x⟩⟩
@@ -184,10 +188,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-/-- **Pullback metrics along coverings are geodesically complete.** Let `f : M → N` be a smooth
-covering map whose differential is everywhere invertible, and `g` a smooth Riemannian metric on
-`N`. If every geodesic of `g` leaving `f x` is defined for all time, then so is every geodesic of
-the pullback metric `f^* g` leaving `x`. -/
+/-- *Pullback metrics along coverings are geodesically complete.* Let $`f : M \to N` be a smooth
+covering map whose differential is everywhere invertible, and {lean}`g` a smooth Riemannian metric
+on {lean}`N`. If every geodesic of {lean}`g` leaving {lean}`f x` is defined for all time, then so is
+every geodesic of the pullback metric $`f^* g` leaving {lean}`x`. -/
 theorem isGeodesicallyCompleteAt_pullback_of_isCoveringMap [BoundarylessManifold I M]
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) {f : M → N}
     (hf : ContMDiff I J (∞ + 1) f) (hinv : ∀ x, (mfderiv I J f x).IsInvertible)
@@ -203,10 +207,12 @@ theorem isGeodesicallyCompleteAt_pullback_of_isCoveringMap [BoundarylessManifold
   (isLocalRiemannianIsometry_pullback_of_isInvertible g hf hinv
     ).isGeodesicallyCompleteAt_of_isCoveringMap hcov h
 
-/-- **Pullback metrics along coverings of complete manifolds are complete.** Let `f : M → N` be a
+/-- *Pullback metrics along coverings of complete manifolds are complete.* Let $`f : M \to N` be a
 smooth covering map out of a preconnected Hausdorff manifold whose differential is everywhere
-invertible, and `g` a smooth Riemannian metric on `N` all of whose geodesics are defined for all
-time. Then `M` is complete for the Riemannian distance of the pullback metric `f^* g`. -/
+invertible, and {lean}`g` a smooth Riemannian metric on {lean}`N` all of whose geodesics are defined
+for all time. Then {lean}`M` is complete for the Riemannian distance of the pullback metric
+$`f^* g`.
+-/
 theorem completeSpace_pullback_of_isCoveringMap [I.Boundaryless] [T2Space M] [PreconnectedSpace M]
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) {f : M → N}
     (hf : ContMDiff I J (∞ + 1) f) (hinv : ∀ x, (mfderiv I J f x).IsInvertible)

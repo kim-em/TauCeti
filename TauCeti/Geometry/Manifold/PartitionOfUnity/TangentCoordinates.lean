@@ -8,29 +8,33 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing families of linear maps between tangent spaces along a pair of maps
 
-Let `f : Q → M` and `g : Q → N` be maps from a manifold `Q`, and consider families of linear maps
-`A q : T_{f q} M → T_{g q} N`, smooth in the tangent coordinates `inTangentCoordinates` of Mathlib,
-in which the smoothness of `mfderiv` along a map is stated. Such families are not sections of a
-vector bundle over `Q` with a Mathlib bundle structure, so the gluing theorem for sections,
-`exists_contMDiffSection_forall_mem_convex_of_local`, does not apply to them directly.
+Let $`f : Q \to M` and $`g : Q \to N` be maps from a manifold $`Q`, and consider families of linear
+maps $`A q : T_{f q} M \to T_{g q} N`, smooth in the tangent coordinates
+{name}`inTangentCoordinates` of Mathlib, in which the smoothness of {name}`mfderiv` along a map is
+stated. Such families are not sections of a vector bundle over $`Q` with a Mathlib bundle structure,
+so the gluing theorem for sections, {name}`exists_contMDiffSection_forall_mem_convex_of_local`, does
+not apply to them directly.
 
 This file proves the corresponding local-to-global principle
-(`TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`): if `S q` is a
-convex set of linear maps for every `q`, and near every point of `Q` there is a family of maps
-`A q ∈ S q`, `C^n` in tangent coordinates, then there is one such family on all of `Q`. The local
-families are glued by a smooth partition of unity: in the tangent coordinates at a point, the
-glued family is the corresponding combination of the coordinate expressions of the local families
-(`ContinuousLinearMap.inCoordinates_finsum`), and its values are convex combinations of values
-lying in the convex sets `S q`.
+({forward}`TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`): if $`S q`
+is a convex set of linear maps for every $`q`, and near every point of $`Q` there is a family of
+maps $`A q \in S q`, $`C^n` in tangent coordinates, then there is one such family on all of $`Q`.
+The local families are glued by a smooth partition of unity: in the tangent coordinates at a point,
+the glued family is the corresponding combination of the coordinate expressions of the local
+families ({name}`ContinuousLinearMap.inCoordinates_finsum`), and its values are convex combinations
+of values lying in the convex sets $`S q`.
 
 ## Main results
 
-* `TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`: families of linear
-  maps between tangent spaces with values in convex sets glue along a pair of maps.
+* {forward}`TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`: families of
+  linear maps between tangent spaces with values in convex sets glue along a pair of maps.
 -/
 
 public section
@@ -51,12 +55,12 @@ variable {E F E' H G H' M N Q : Type*}
   [TopologicalSpace Q] [ChartedSpace H' Q] [IsManifold I 1 M] [IsManifold K 1 N]
   [IsManifold J ∞ Q]
 
-/-- **Families of linear maps between tangent spaces glue.** Let `f : Q → M` and `g : Q → N` be
-maps from a Hausdorff `σ`-compact manifold `Q` modelled on a finite-dimensional space, and let
-`S q` be a convex set of linear maps `T_{f q} M → T_{g q} N` for every `q`. If every point of `Q`
-has an open neighbourhood `U` with a family `A q ∈ S q` for `q ∈ U` which is `C^n` in tangent
-coordinates at the points of `U`, then there is a family `A q ∈ S q` for all `q` which is `C^n` in
-tangent coordinates everywhere. -/
+/-- *Families of linear maps between tangent spaces glue.* Let $`f : Q \to M` and $`g : Q \to N` be
+maps from a Hausdorff $`\sigma`-compact manifold {lean}`Q` modelled on a finite-dimensional space,
+and let $`S q` be a convex set of linear maps $`T_{f q} M \to T_{g q} N` for every $`q`. If every
+point of {lean}`Q` has an open neighbourhood $`U` with a family $`A q \in S q` for $`q \in U` which
+is $`C^n` in tangent coordinates at the points of $`U`, then there is a family $`A q \in S q` for
+all $`q` which is $`C^n` in tangent coordinates everywhere. -/
 theorem exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local [T2Space Q]
     [SigmaCompactSpace Q] {n : ℕ∞} {f : Q → M} {g : Q → N}
     {S : ∀ q, Set (TangentSpace I (f q) →L[ℝ] TangentSpace K (g q))} (hS : ∀ q, Convex ℝ (S q))

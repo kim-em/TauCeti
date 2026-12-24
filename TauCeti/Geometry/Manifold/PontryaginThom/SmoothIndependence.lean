@@ -15,74 +15,82 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the Pontryagin–Thom collapse from a smooth tube
 
-Let `τ₀, τ₁ : S × V → M` be framed tubes around the same map `f : S → M`
-(`TauCeti.IsFramedTube`), with `S` a compact boundaryless manifold and `V` a real normed space.
-The collapse of `τ₁` is homotopic to that of `τ₀` as soon as the transition from `τ₁` to `τ₀`
-has, along the core, a fibre derivative homotopic to the identity through linear automorphisms
-(`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel`). This file supplies that fibre
-derivative for smooth tubes.
+Let $`\tau_0, \tau_1 : S \times V \to M` be framed tubes around the same map $`f : S \to M`
+({name}`TauCeti.IsFramedTube`), with $`S` a compact boundaryless manifold and $`V` a real normed
+space. The collapse of $`\tau_1` is homotopic to that of $`\tau_0` as soon as the transition from
+$`\tau_1` to $`\tau_0` has, along the core, a fibre derivative homotopic to the identity through
+linear automorphisms ({name}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel`). This
+file supplies that fibre derivative for smooth tubes.
 
-At a point `(x, 0)` of the core both tubes pass through `f x`. The **transition fibre
-derivative** (`TauCeti.transitionFDeriv`) is the normal part of `dτ₀⁻¹ ∘ dτ₁` on the fibre:
+At a point $`(x, 0)` of the core both tubes pass through $`f(x)`. The *transition fibre derivative*
+({forward}`TauCeti.transitionFDeriv`) is the normal part of $`d\tau_0^{-1} \circ d\tau_1` on the
+fibre:
 
-`transitionFDeriv I J τ₀ τ₁ x = pr₂ ∘ (dτ₀_(x,0))⁻¹ ∘ dτ₁_(x,0) ∘ ι₂ : V →L[ℝ] V`.
+$`\operatorname{transitionFDeriv}(I, J, \tau_0, \tau_1, x) = pr_2 \circ ((d\tau_0)_{(x,0)})^{-1} \circ (d\tau_1)_{(x,0)} \circ \iota_2`,
+a continuous $`\mathbb{R}`-linear map from $`V` to $`V`.
 
-It measures how the framing of the normal bundle of `f` carried by `τ₁` reads in the framing
-carried by `τ₀`: it is the identity when the tubes coincide (`TauCeti.transitionFDeriv_self`),
-and for two local diffeomorphisms agreeing on the core it is invertible, with inverse the
-transition fibre derivative in the other direction
-(`TauCeti.transitionFDeriv_comp_transitionFDeriv`, `TauCeti.isInvertible_transitionFDeriv`).
+It measures how the framing of the normal bundle of $`f` carried by $`\tau_1` reads in the framing
+carried by $`\tau_0`: it is the identity when the tubes coincide
+({forward}`TauCeti.transitionFDeriv_self`), and for two local diffeomorphisms agreeing on the core
+it is invertible, with inverse the transition fibre derivative in the other direction
+({forward}`TauCeti.transitionFDeriv_comp_transitionFDeriv`,
+{forward}`TauCeti.isInvertible_transitionFDeriv`).
 
-If `τ₀` is a `C¹` local diffeomorphism and `τ₁` is `C¹`, the transition `τ₀⁻¹ ∘ τ₁` is a `C¹` map
-near the zero section (`IsLocalDiffeomorphOn.contMDiffOn_invFunOn`). Its normal coordinate has a
-jointly continuous derivative in the fibre direction
-(`ContMDiffOn.continuousOn_iteratedFDeriv_partial`), and that derivative along the core is
-`transitionFDeriv` (`TauCeti.transitionFDeriv_eq_fderiv`). So the transition from `τ₁` to `τ₀`
-has fibre derivative `transitionFDeriv I J τ₀ τ₁` along the core
-(`TauCeti.hasTransitionFDeriv_transitionFDeriv`), which is continuous in the point of the core
-(`TauCeti.continuous_transitionFDeriv`); when both tubes are local diffeomorphisms it is a
-continuous family of linear automorphisms (`TauCeti.exists_continuous_units_transitionFDeriv`).
-Hence:
+If $`\tau_0` is a $`C^1` local diffeomorphism and $`\tau_1` is $`C^1`, the transition
+$`\tau_0^{-1} \circ \tau_1` is a $`C^1` map near the zero section
+({name}`IsLocalDiffeomorphOn.contMDiffOn_invFunOn`). Its normal coordinate has a jointly continuous
+derivative in the fibre direction ({name}`ContMDiffOn.continuousOn_iteratedFDeriv_partial`), and
+that derivative along the core is {forward (full := TauCeti.transitionFDeriv)}`transitionFDeriv`
+({forward}`TauCeti.transitionFDeriv_eq_fderiv`). So the transition from $`\tau_1` to $`\tau_0` has
+fibre derivative $`\operatorname{transitionFDeriv}(I, J, \tau_0, \tau_1)` along the core
+({forward}`TauCeti.hasTransitionFDeriv_transitionFDeriv`), which is continuous in the point of the
+core ({forward}`TauCeti.continuous_transitionFDeriv`); when both tubes are local diffeomorphisms it
+is a continuous family of linear automorphisms
+({forward}`TauCeti.exists_continuous_units_transitionFDeriv`). Hence:
 
 * two such tubes whose transition fibre derivative is homotopic to the identity through linear
   automorphisms have homotopic collapses
-  (`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`), also as
-  maps onto `Sᵏ` for `V = ℝᵏ`
-  (`TauCeti.IsFramedTube.pontryaginThomSphereMap_homotopicRel_of_transitionFDeriv`);
+  ({forward}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`), also
+  as maps onto $`S^k` for $`V = \mathbb{R}^k`
+  ({forward}`TauCeti.IsFramedTube.pontryaginThomSphereMap_homotopicRel_of_transitionFDeriv`);
 * in particular two smooth tubes inducing the same framing of the normal bundle, that is with
   transition fibre derivative the identity, have homotopic collapses
-  (`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv_eq_id`).
+  ({forward}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv_eq_id`).
 
-All these homotopies are relative to the points outside both tubes, which stay at `∞`: for a base
-point of `M` outside both tubes they are based homotopies.
+All these homotopies are relative to the points outside both tubes, which stay at $`\infty`: for a
+base point of $`M` outside both tubes they are based homotopies.
 
 ## Main declarations
 
-* `TauCeti.transitionFDeriv I J τ₀ τ₁ x`: the fibre derivative of the transition from `τ₁` to
-  `τ₀` at the core point `(x, 0)`.
-* `TauCeti.transitionFDeriv_apply`: its formula from the differentials of the tubes.
-* `TauCeti.isInvertible_transitionFDeriv`: it is invertible for local diffeomorphisms agreeing on
-  the core.
-* `TauCeti.transitionFDeriv_eq_fderiv`: it is the derivative along the fibre of the normal
-  coordinate of any transition `φ` with `τ₁ = τ₀ ∘ φ` near the core point.
-* `TauCeti.hasTransitionFDeriv_transitionFDeriv`: for smooth tubes it is the fibre derivative of
-  the transition along the core, uniformly in the point of the core.
-* `TauCeti.continuous_transitionFDeriv`: it depends continuously on the point of the core.
-* `TauCeti.exists_continuous_units_transitionFDeriv`: for two smooth local diffeomorphic tubes it
-  lifts to a continuous map into the linear automorphisms of `V`.
-* `TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`: smooth tubes
-  whose transition fibre derivative is homotopic to the identity have collapses homotopic relative
-  to the points outside both tubes.
+* {forward}`TauCeti.transitionFDeriv`: applied to models $`I`, $`J`, tubes $`\tau_0`, $`\tau_1`
+  and $`x`, the fibre derivative of the transition from $`\tau_1` to $`\tau_0` at the core point
+  $`(x, 0)`.
+* {forward}`TauCeti.transitionFDeriv_apply`: its formula from the differentials of the tubes.
+* {forward}`TauCeti.isInvertible_transitionFDeriv`: it is invertible for local diffeomorphisms
+  agreeing on the core.
+* {forward}`TauCeti.transitionFDeriv_eq_fderiv`: it is the derivative along the fibre of the normal
+  coordinate of any transition $`\varphi` with $`\tau_1 = \tau_0 \circ \varphi` near the core point.
+* {forward}`TauCeti.hasTransitionFDeriv_transitionFDeriv`: for smooth tubes it is the fibre
+  derivative of the transition along the core, uniformly in the point of the core.
+* {forward}`TauCeti.continuous_transitionFDeriv`: it depends continuously on the point of the core.
+* {forward}`TauCeti.exists_continuous_units_transitionFDeriv`: for two smooth local diffeomorphic
+  tubes it lifts to a continuous map into the linear automorphisms of $`V`.
+* {forward}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`: smooth
+  tubes whose transition fibre derivative is homotopic to the identity have collapses homotopic
+  relative to the points outside both tubes.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia,
   1965, §7.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 4, §5 (uniqueness of tubular neighbourhoods).
 -/
 
@@ -101,19 +109,22 @@ variable {E H S F G M V : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] {n : WithTop ℕ∞}
 
 variable (I J) in
-/-- The **transition fibre derivative** of two tubes `τ₀, τ₁ : S × V → M` at the core point
-`(x, 0)`: the normal part `pr₂ ∘ (dτ₀_(x,0))⁻¹ ∘ dτ₁_(x,0) ∘ ι₂ : V →L[ℝ] V` of the derivative of
-the transition `τ₀⁻¹ ∘ τ₁` on the fibre `V`, where `pr₂ : E × V → V` and `ι₂ : V → E × V` are the
-projection and the inclusion of the fibre in the tangent space `E × V` of `S × V`. It is
-meaningful when `τ₀ (x, 0) = τ₁ (x, 0)`, as for two framed tubes around the same map, and
-`dτ₀_(x,0)` is invertible, as for a local diffeomorphism `τ₀`. -/
+/-- The *transition fibre derivative* of two tubes $`\tau_0, \tau_1 : S \times V \to M` at the core
+point $`(x, 0)`: the normal part
+$`pr_2 \circ ((d\tau_0)_{(x,0)})^{-1} \circ (d\tau_1)_{(x,0)} \circ \iota_2`, a continuous
+$`\mathbb{R}`-linear map from $`V` to $`V`, of the derivative of the transition
+$`\tau_0^{-1} \circ \tau_1` on the fibre {lean}`V`, where $`pr_2 : E \times V \to V` and
+$`\iota_2 : V \to E \times V` are the projection and the inclusion of the fibre in the tangent space
+$`E \times V` of $`S \times V`. It is meaningful when {lean}`τ₀ (x, 0) = τ₁ (x, 0)`, as for two
+framed tubes around the same map, and $`(d\tau_0)_{(x,0)}` is invertible, as for a local
+diffeomorphism {lean}`τ₀`. -/
 noncomputable def transitionFDeriv (τ₀ τ₁ : S × V → M) (x : S) : V →L[ℝ] V :=
   ContinuousLinearMap.snd ℝ E V ∘L (mfderiv (I.prod 𝓘(ℝ, V)) J τ₀ (x, 0) : E × V →L[ℝ] F).inverse ∘L
     (mfderiv (I.prod 𝓘(ℝ, V)) J τ₁ (x, 0) : E × V →L[ℝ] F) ∘L ContinuousLinearMap.inr ℝ E V
 
 variable (I J) in
-/-- The transition fibre derivative applied to `v` is the normal coordinate of
-`(dτ₀_(x,0))⁻¹ (dτ₁_(x,0) (0, v))`. -/
+/-- The transition fibre derivative applied to {lean}`v` is the normal coordinate of
+$`((d\tau_0)_{(x,0)})^{-1}((d\tau_1)_{(x,0)}(0, v))`. -/
 theorem transitionFDeriv_apply (τ₀ τ₁ : S × V → M) (x : S) (v : V) :
     transitionFDeriv I J τ₀ τ₁ x v =
       ((mfderiv (I.prod 𝓘(ℝ, V)) J τ₀ (x, 0)).inverse
@@ -121,10 +132,11 @@ theorem transitionFDeriv_apply (τ₀ τ₁ : S × V → M) (x : S) (v : V) :
   rw [transitionFDeriv]
   rfl
 
-/-- **The transition fibre derivative is the fibre derivative of the transition.** If `τ₀` is a
-local diffeomorphism at the core point `(x, 0)` and `τ₁ = τ₀ ∘ φ` near `(x, 0)`, for a map `φ`
-fixing `(x, 0)` and differentiable there, then `transitionFDeriv I J τ₀ τ₁ x` is the derivative
-at `0` of the normal coordinate `w ↦ (φ (x, w)).2` of `φ` along the fibre. -/
+/-- *The transition fibre derivative is the fibre derivative of the transition.* If {lean}`τ₀` is a
+local diffeomorphism at the core point $`(x, 0)` and $`\tau_1 = \tau_0 \circ \varphi` near
+$`(x, 0)`, for a map {lean}`φ` fixing $`(x, 0)` and differentiable there, then
+{lean}`transitionFDeriv I J τ₀ τ₁ x` is the derivative at $`0` of the normal coordinate
+{lean}`fun w ↦ (φ (x, w)).2` of {lean}`φ` along the fibre. -/
 theorem transitionFDeriv_eq_fderiv {τ₀ τ₁ : S × V → M} {x : S} (hn : n ≠ 0)
     (hτ₀ : IsLocalDiffeomorphAt (I.prod 𝓘(ℝ, V)) J n τ₀ (x, 0)) {φ : S × V → S × V}
     (hφ : MDifferentiableAt (I.prod 𝓘(ℝ, V)) (I.prod 𝓘(ℝ, V)) φ (x, 0))
@@ -164,10 +176,10 @@ theorem transitionFDeriv_self {τ : S × V → M} {x : S} (hn : n ≠ 0)
     (Filter.Eventually.of_forall fun _ ↦ rfl)).trans ?_
   exact (hasFDerivAt_id (0 : V)).fderiv
 
-/-- **The transition fibre derivatives in both directions are mutually inverse.** If `τ₀` and `τ₁`
-are local diffeomorphisms at the core point `(x, 0)` and agree on the core near `x`, as two framed
-tubes around the same map do, then `transitionFDeriv I J τ₁ τ₀ x` is a right inverse of
-`transitionFDeriv I J τ₀ τ₁ x`. -/
+/-- *The transition fibre derivatives in both directions are mutually inverse.* If {lean}`τ₀` and
+{lean}`τ₁` are local diffeomorphisms at the core point $`(x, 0)` and agree on the core near
+{lean}`x`, as two framed tubes around the same map do, then {lean}`transitionFDeriv I J τ₁ τ₀ x` is
+a right inverse of {lean}`transitionFDeriv I J τ₀ τ₁ x`. -/
 theorem transitionFDeriv_comp_transitionFDeriv {τ₀ τ₁ : S × V → M} {x : S} (hn : n ≠ 0)
     (hτ₀ : IsLocalDiffeomorphAt (I.prod 𝓘(ℝ, V)) J n τ₀ (x, 0))
     (hτ₁ : IsLocalDiffeomorphAt (I.prod 𝓘(ℝ, V)) J n τ₁ (x, 0))
@@ -183,8 +195,9 @@ theorem transitionFDeriv_comp_transitionFDeriv {τ₀ τ₁ : S × V → M} {x :
   exact (hτ₀.isInvertible_mfderiv hn).snd_comp_inverse_comp_inr_comp_snd_comp_inverse_comp_inr
     (hτ₁.isInvertible_mfderiv hn) hbase
 
-/-- The transition fibre derivative of two local diffeomorphisms at the core point `(x, 0)` which
-agree on the core near `x` is invertible, with inverse `transitionFDeriv I J τ₁ τ₀ x`. -/
+/-- The transition fibre derivative of two local diffeomorphisms at the core point $`(x, 0)` which
+agree on the core near {lean}`x` is invertible, with inverse {lean}`transitionFDeriv I J τ₁ τ₀ x`.
+-/
 theorem isInvertible_transitionFDeriv {τ₀ τ₁ : S × V → M} {x : S} (hn : n ≠ 0)
     (hτ₀ : IsLocalDiffeomorphAt (I.prod 𝓘(ℝ, V)) J n τ₀ (x, 0))
     (hτ₁ : IsLocalDiffeomorphAt (I.prod 𝓘(ℝ, V)) J n τ₁ (x, 0))
@@ -199,10 +212,10 @@ section Transition
 
 variable [I.Boundaryless] [CompactSpace S] [IsManifold I n S] {f : S → M} {τ₀ τ₁ : S × V → M}
 
-/-- Near the zero section, a tube `τ₁` reads in a local diffeomorphism `τ₀` around the same map
-through a transition `φ`, which fixes the zero section and is `C^n` there, and whose normal
-coordinate has a jointly continuous derivative in the fibre direction, equal along the core to the
-transition fibre derivative. -/
+/-- Near the zero section, a tube {lean}`τ₁` reads in a local diffeomorphism {lean}`τ₀` around the
+same map through a transition $`\varphi`, which fixes the zero section and is $`C^n` there, and
+whose normal coordinate has a jointly continuous derivative in the fibre direction, equal along the
+core to the transition fibre derivative. -/
 private theorem exists_transition [Nonempty S] (hn : 1 ≤ n) (h₀ : IsFramedTube f τ₀)
     (h₁ : IsFramedTube f τ₁) (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀)
     (hτ₁ : ContMDiff (I.prod 𝓘(ℝ, V)) J n τ₁) :
@@ -254,10 +267,11 @@ private theorem exists_transition [Nonempty S] (hn : 1 ≤ n) (h₀ : IsFramedTu
     fun p _ ↦ ContinuousLinearMap.ext fun w ↦ ?_
   simp
 
-/-- **The transition between smooth tubes has a fibre derivative along the core.** Let `τ₀` and
-`τ₁` be framed tubes around the same map `f : S → M`, from a compact boundaryless manifold `S`,
-with `τ₀` a `C^n` local diffeomorphism and `τ₁` a `C^n` map, `n ≥ 1`. Then near the core,
-`τ₁ (x, v) = τ₀ (x', A x v + o(‖v‖))` uniformly in `x`, for `A = transitionFDeriv I J τ₀ τ₁`. -/
+/-- *The transition between smooth tubes has a fibre derivative along the core.* Let {lean}`τ₀` and
+{lean}`τ₁` be framed tubes around the same map $`f : S \to M`, from a compact boundaryless manifold
+{lean}`S`, with {lean}`τ₀` a $`C^n` local diffeomorphism and {lean}`τ₁` a $`C^n` map, $`n \ge 1`.
+Then near the core, $`\tau_1 (x, v) = \tau_0 (x', A x v + o(\|v\|))` uniformly in $`x`, for
+$`A = \operatorname{transitionFDeriv}(I, J, \tau_0, \tau_1)`. -/
 theorem hasTransitionFDeriv_transitionFDeriv (hn : 1 ≤ n) (h₀ : IsFramedTube f τ₀)
     (h₁ : IsFramedTube f τ₁) (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀)
     (hτ₁ : ContMDiff (I.prod 𝓘(ℝ, V)) J n τ₁) :
@@ -271,8 +285,8 @@ theorem hasTransitionFDeriv_transitionFDeriv (hn : 1 ≤ n) (h₀ : IsFramedTube
     contMDiffAt_snd.comp v ((hφs x v hv).comp v (contMDiffAt_const.prodMk contMDiffAt_id))
   exact (hslice.contDiffAt.differentiableAt (zero_lt_one.trans_le hn).ne').hasFDerivAt
 
-/-- **The transition fibre derivative of smooth tubes is continuous** along the core, under the
-hypotheses of `TauCeti.hasTransitionFDeriv_transitionFDeriv`. -/
+/-- *The transition fibre derivative of smooth tubes is continuous* along the core, under the
+hypotheses of {name}`TauCeti.hasTransitionFDeriv_transitionFDeriv`. -/
 theorem continuous_transitionFDeriv (hn : 1 ≤ n) (h₀ : IsFramedTube f τ₀)
     (h₁ : IsFramedTube f τ₁) (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀)
     (hτ₁ : ContMDiff (I.prod 𝓘(ℝ, V)) J n τ₁) :
@@ -283,12 +297,12 @@ theorem continuous_transitionFDeriv (hn : 1 ≤ n) (h₀ : IsFramedTube f τ₀)
   rw [← funext hD]
   exact hDc.comp_continuous (Continuous.prodMk_left 0) fun x ↦ ⟨mem_univ x, mem_ball_self hr⟩
 
-/-- **The transition fibre derivative of smooth tubes is a continuous family of linear
-automorphisms.** If `τ₀` and `τ₁` are framed tubes around the same map `f : S → M`, from a compact
-boundaryless manifold `S`, and both are `C^n` local diffeomorphisms, `n ≥ 1`, then
-`transitionFDeriv I J τ₀ τ₁` lifts to a continuous map into the units of `V →L[ℝ] V`; this
-supplies the endpoint of the homotopy in
-`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`. -/
+/-- *The transition fibre derivative of smooth tubes is a continuous family of linear
+automorphisms.* If {lean}`τ₀` and {lean}`τ₁` are framed tubes around the same map $`f : S \to M`,
+from a compact boundaryless manifold {lean}`S`, and both are $`C^n` local diffeomorphisms,
+$`n \ge 1`, then {lean}`transitionFDeriv I J τ₀ τ₁` lifts to a continuous map into the units of
+{lean}`V →L[ℝ] V`; this supplies the endpoint of the homotopy in
+{forward}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`. -/
 theorem exists_continuous_units_transitionFDeriv (hn : 1 ≤ n) (h₀ : IsFramedTube f τ₀)
     (h₁ : IsFramedTube f τ₁) (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀)
     (hτ₁ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₁) :
@@ -312,12 +326,12 @@ end Transition
 variable [I.Boundaryless] [CompactSpace S] [IsManifold I n S] [T2Space M]
   {f : S → M} {τ₀ τ₁ : S × V → M}
 
-/-- **Independence of the Pontryagin–Thom collapse from a smooth tube.** Let `τ₀` and `τ₁` be
-framed tubes around the same map `f : S → M`, from a compact boundaryless manifold `S` into a
-Hausdorff manifold `M`, with `τ₀` a `C^n` local diffeomorphism and `τ₁` a `C^n` map, `n ≥ 1`.
-If their transition fibre derivative is homotopic to the identity through a homotopy `B` of linear
-automorphisms of `V`, their collapses are homotopic relative to the points outside both tubes, so
-by a based homotopy for a base point outside both tubes. -/
+/-- *Independence of the Pontryagin–Thom collapse from a smooth tube.* Let {lean}`τ₀` and {lean}`τ₁`
+be framed tubes around the same map $`f : S \to M`, from a compact boundaryless manifold {lean}`S`
+into a Hausdorff manifold {lean}`M`, with {lean}`τ₀` a $`C^n` local diffeomorphism and {lean}`τ₁` a
+$`C^n` map, $`n \ge 1`. If their transition fibre derivative is homotopic to the identity through a
+homotopy {lean}`B` of linear automorphisms of {lean}`V`, their collapses are homotopic relative to
+the points outside both tubes, so by a based homotopy for a base point outside both tubes. -/
 theorem IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv
     (h₁ : IsFramedTube f τ₁) (h₀ : IsFramedTube f τ₀) (hn : 1 ≤ n)
     (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀) (hτ₁ : ContMDiff (I.prod 𝓘(ℝ, V)) J n τ₁)
@@ -329,10 +343,10 @@ theorem IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv
   refine h₁.pontryaginThomCollapseMap_homotopicRel h₀ hB ?_ hB₁
   simpa only [hB₀] using hasTransitionFDeriv_transitionFDeriv hn h₀ h₁ hτ₀ hτ₁
 
-/-- **Smooth tubes inducing the same framing have homotopic collapses.** If the transition fibre
-derivative of two framed tubes around the same map, `τ₀` a `C^n` local diffeomorphism and `τ₁` a
-`C^n` map with `n ≥ 1`, is the identity along the whole core, their collapses are homotopic
-relative to the points outside both tubes. -/
+/-- *Smooth tubes inducing the same framing have homotopic collapses.* If the transition fibre
+derivative of two framed tubes around the same map, {lean}`τ₀` a $`C^n` local diffeomorphism and
+{lean}`τ₁` a $`C^n` map with $`n \ge 1`, is the identity along the whole core, their collapses are
+homotopic relative to the points outside both tubes. -/
 theorem IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv_eq_id
     (h₁ : IsFramedTube f τ₁) (h₀ : IsFramedTube f τ₀) (hn : 1 ≤ n)
     (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, V)) J n τ₀) (hτ₁ : ContMDiff (I.prod 𝓘(ℝ, V)) J n τ₁)
@@ -342,10 +356,11 @@ theorem IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv_
   h₁.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv h₀ hn hτ₀ hτ₁ continuous_const
     (fun x ↦ (hid x).symm) fun _ ↦ rfl
 
-/-- **Independence of the collapse onto the sphere from a smooth tube.** For `V = ℝᵏ`, two framed
-tubes as in `TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`,
-whose transition fibre derivative is homotopic to the identity through linear automorphisms, have
-collapses onto `Sᵏ` homotopic relative to the points outside both tubes. -/
+/-- *Independence of the collapse onto the sphere from a smooth tube.* For $`V = \mathbb{R}^k`, two
+framed tubes as in
+{name}`TauCeti.IsFramedTube.pontryaginThomCollapseMap_homotopicRel_of_transitionFDeriv`, whose
+transition fibre derivative is homotopic to the identity through linear automorphisms, have
+collapses onto $`S^k` homotopic relative to the points outside both tubes. -/
 theorem IsFramedTube.pontryaginThomSphereMap_homotopicRel_of_transitionFDeriv {k : ℕ}
     {τ₀ τ₁ : S × (Fin k → ℝ) → M} (h₁ : IsFramedTube f τ₁) (h₀ : IsFramedTube f τ₀) (hn : 1 ≤ n)
     (hτ₀ : IsLocalDiffeomorph (I.prod 𝓘(ℝ, Fin k → ℝ)) J n τ₀)

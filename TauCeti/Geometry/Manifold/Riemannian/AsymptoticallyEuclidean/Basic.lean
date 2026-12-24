@@ -14,80 +14,87 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotically Euclidean ends
 
-An asymptotically Euclidean end of order `t` of a Riemannian manifold `M` is a smooth
-parametrization `φ` of an open subset of `M` by the exterior `{x ∈ ℝⁿ : R < ‖x‖}`, `n > 0`, of a
-closed ball, injective with invertible differential there, such that the coefficients
-`g_ij(x) = g(dφ_x eᵢ, dφ_x eⱼ)` of the pulled-back metric in the standard basis satisfy
-`|∂^α (g_ij - δ_ij)| ≤ C ‖x‖^(-t-|α|)` for `|α| ≤ 2`. A manifold is finite-ended
-asymptotically Euclidean when finitely many, and at least one, such ends have pairwise disjoint
-images whose union has compact complement.
+An asymptotically Euclidean end of order $`t` of a Riemannian manifold $`M` is a smooth
+parametrization $`\varphi` of an open subset of $`M` by the exterior
+$`\{x \in \mathbb{R}^n : R < \|x\|\}`, $`n > 0`, of a closed ball, injective with invertible
+differential there, such that the coefficients $`g_{ij}(x) = g(d\varphi_x e_i, d\varphi_x e_j)` of
+the pulled-back metric in the standard basis satisfy
+$`|\partial^\alpha (g_{ij} - \delta_{ij})| \le C \|x\|^{-t-|\alpha|}` for $`|\alpha| \le 2`. A
+manifold is finite-ended asymptotically Euclidean when finitely many, and at least one, such ends
+have pairwise disjoint images whose union has compact complement.
 
 These are the asymptotic structures on which the ADM mass and the Riemannian positive mass
 theorem are stated: the mass of an end is the limit of a flux integral of the derivatives of the
-coefficients `g_ij` over large coordinate spheres, and it exists when `t > (n - 2) / 2` and the
+coefficients $`g_{ij}` over large coordinate spheres, and it exists when $`t > (n - 2) / 2` and the
 scalar curvature is integrable. The decay is only a condition on the metric; integrability of the
 scalar curvature is a separate hypothesis wherever a mass is asserted.
 
-The definitions are predicates on the parametrization and the radius, so that the values of `φ`
-inside the ball carry no data. The size of the derivatives is measured by the operator norm of
-`iteratedFDeriv`, which is equivalent to the maximum of the partial derivatives `∂^α` with
-`|α| = k`.
+The definitions are predicates on the parametrization and the radius, so that the values of
+$`\varphi` inside the ball carry no data. The size of the derivatives is measured by the operator
+norm of {name}`iteratedFDeriv`, which is equivalent to the maximum of the partial derivatives
+$`\partial^\alpha` with $`|\alpha| = k`.
 
 ## Main definitions
 
-* `TauCeti.pullbackMetricCoeff`: the matrix of coefficients `g(dφ_x eᵢ, dφ_x eⱼ)` of the metric
-  pulled back along a map from `EuclideanSpace ℝ (Fin n)`, as a `Matrix.gram`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd`: `φ` is an asymptotically Euclidean end of order `t`
-  on the exterior of the closed ball of radius `R`.
-* `TauCeti.IsFiniteEndedAsymptoticallyEuclidean`: a finite nonempty family of such ends with
-  pairwise disjoint images and compact remainder.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.toPartialDiffeomorph`: an end as a diffeomorphism from
-  the exterior of the ball onto its open image.
+* {forward}`TauCeti.pullbackMetricCoeff`: the matrix of coefficients
+  $`g(d\varphi_x e_i, d\varphi_x e_j)` of the metric pulled back along a map from
+  {forward_lean}`EuclideanSpace ℝ (Fin n)`, as a {name}`Matrix.gram`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd`: $`\varphi` is an asymptotically Euclidean end of
+  order $`t` on the exterior of the closed ball of radius $`R`.
+* {forward}`TauCeti.IsFiniteEndedAsymptoticallyEuclidean`: a finite nonempty family of such ends
+  with pairwise disjoint images and compact remainder.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.toPartialDiffeomorph`: an end as a diffeomorphism
+  from the exterior of the ball onto its open image.
 
 ## Main results
 
-* `TauCeti.norm_mfderiv_sq_eq_sum_pullbackMetricCoeff`: the squared length `‖dφ_x v‖²` is the
-  quadratic form `Σᵢⱼ g_ij(x) vᵢ vⱼ` of the pulled-back metric coefficients.
-* `TauCeti.pullbackMetricCoeff_comp_continuousLinearMap`: precomposing with a continuous linear
-  map `L` of `ℝⁿ` with matrix `aₖᵢ` turns the coefficients into `Σₖₗ aₖᵢ gₖₗ(L x) aₗⱼ`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.isOpen_image_of_subset`: an end maps open subsets of the
-  exterior of its ball to open subsets of `M`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.toPartialDiffeomorph_symm_apply_apply`: the inverse of an
-  end, as a partial diffeomorphism, undoes the end on the exterior of its ball.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.eventually_notMem_image_compl_closedBall`: every point of
-  `M` lies outside the image of the exterior of all large balls.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.isOpen_image` and
-  `TauCeti.IsAsymptoticallyEuclideanEnd.isPathConnected_image`: in dimension at least two, the
-  image of an end is open and path-connected.
-* `TauCeti.isAsymptoticallyEuclideanEnd_comp_iff` and
-  `TauCeti.isFiniteEndedAsymptoticallyEuclidean_comp_iff`: both notions are invariant under
+* {forward}`TauCeti.norm_mfderiv_sq_eq_sum_pullbackMetricCoeff`: the squared length
+  $`\|d\varphi_x v\|^2` is the quadratic form $`\Sigma_{ij} g_{ij}(x) v_i v_j` of the pulled-back
+  metric coefficients.
+* {forward}`TauCeti.pullbackMetricCoeff_comp_continuousLinearMap`: precomposing with a continuous
+  linear map $`L` of $`\mathbb{R}^n` with matrix $`a_{ki}` turns the coefficients into
+  $`\Sigma_{kl} a_{ki} g_{kl}(L x) a_{lj}`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isOpen_image_of_subset`: an end maps open subsets
+  of the exterior of its ball to open subsets of $`M`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.toPartialDiffeomorph_symm_apply_apply`: the inverse
+  of an end, as a partial diffeomorphism, undoes the end on the exterior of its ball.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.eventually_notMem_image_compl_closedBall`: every
+  point of $`M` lies outside the image of the exterior of all large balls.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isOpen_image` and
+  {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isPathConnected_image`: in dimension at least two,
+  the image of an end is open and path-connected.
+* {forward}`TauCeti.isAsymptoticallyEuclideanEnd_comp_iff` and
+  {forward}`TauCeti.isFiniteEndedAsymptoticallyEuclidean_comp_iff`: both notions are invariant under
   Riemannian isometries.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.congr`: an end only depends on its parametrization on the
-  exterior of its ball, and `TauCeti.pullbackMetricCoeff_congr_of_eventuallyEq`: the coefficients
-  at a point only depend on the parametrization near that point.
-* `TauCeti.pullbackMetricCoeff_comp_add_right`: translating the parametrization translates the
-  coefficients.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.of_comp`: a map smooth on the exterior of the ball whose
-  composite with a local Riemannian isometry is an end is itself an end; this is how ends lift to
-  Riemannian coverings. Its lift has the coefficients of the end below
-  (`TauCeti.pullbackMetricCoeff_eqOn_of_eqOn_comp`).
-* `TauCeti.isAsymptoticallyEuclideanEnd_id` and
-  `TauCeti.isFiniteEndedAsymptoticallyEuclidean_id`: the identity parametrization of flat
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.congr`: an end only depends on its parametrization
+  on the exterior of its ball, and {forward}`TauCeti.pullbackMetricCoeff_congr_of_eventuallyEq`: the
+  coefficients at a point only depend on the parametrization near that point.
+* {forward}`TauCeti.pullbackMetricCoeff_comp_add_right`: translating the parametrization translates
+  the coefficients.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.of_comp`: a map smooth on the exterior of the ball
+  whose composite with a local Riemannian isometry is an end is itself an end; this is how ends lift
+  to Riemannian coverings. Its lift has the coefficients of the end below
+  ({forward}`TauCeti.pullbackMetricCoeff_eqOn_of_eqOn_comp`).
+* {forward}`TauCeti.isAsymptoticallyEuclideanEnd_id` and
+  {forward}`TauCeti.isFiniteEndedAsymptoticallyEuclidean_id`: the identity parametrization of flat
   Euclidean space of positive dimension is an end of every order, and a finite-ended structure
   with one end.
-* `TauCeti.not_isAsymptoticallyEuclideanEnd_two_smul`: the parametrization `x ↦ 2 • x` of flat
-  Euclidean space, whose pulled-back coefficients are `4 δ_ij`, is not an end of any positive
-  order, although its coefficients are bounded.
+* {forward}`TauCeti.not_isAsymptoticallyEuclideanEnd_two_smul`: the parametrization
+  $`x \mapsto 2 \cdot x` of flat Euclidean space, whose pulled-back coefficients are
+  $`4 \delta_{ij}`, is not an end of any positive order, although its coefficients are bounded.
 
 ## References
 
 * S. Cecchini, R. Zeidler, *The positive mass theorem and distance estimates in the spin
   setting*, arXiv:2108.11972, Definitions 2.1 and 2.3.
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
 -/
 
 public section
@@ -111,16 +118,17 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-! ### Pulled-back metric coefficients -/
 
 variable (I) in
-/-- The matrix of coefficients `g_ij(x) = g(dφ_x eᵢ, dφ_x eⱼ)` of the Riemannian metric of `M`
-pulled back along a map `φ` from Euclidean space, in the standard basis `eᵢ` of
-`EuclideanSpace ℝ (Fin n)`: the Gram matrix of the partial derivatives `dφ_x eᵢ`. -/
+/-- The matrix of coefficients $`g_{ij}(x) = g(d\varphi_x e_i, d\varphi_x e_j)` of the Riemannian
+metric of {lean}`M` pulled back along a map {lean}`φ` from Euclidean space, in the standard basis
+$`e_i` of {lean}`EuclideanSpace ℝ (Fin n)`: the Gram matrix of the partial derivatives
+$`d\varphi_x e_i`. -/
 def pullbackMetricCoeff (φ : EuclideanSpace ℝ (Fin n) → M) (x : EuclideanSpace ℝ (Fin n)) :
     Matrix (Fin n) (Fin n) ℝ :=
   Matrix.gram ℝ fun i ↦
     mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I φ x (EuclideanSpace.basisFun (Fin n) ℝ i)
 
 /-- The pulled-back metric coefficients are the Gram matrix of the partial derivatives
-`dφ_x eᵢ` for the metric of `M`. -/
+$`d\varphi_x e_i` for the metric of {lean}`M`. -/
 theorem pullbackMetricCoeff_def (φ : EuclideanSpace ℝ (Fin n) → M)
     (x : EuclideanSpace ℝ (Fin n)) :
     pullbackMetricCoeff I φ x = Matrix.gram ℝ fun i ↦
@@ -137,8 +145,9 @@ theorem pullbackMetricCoeff_apply (φ : EuclideanSpace ℝ (Fin n) → M)
         (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I φ x (EuclideanSpace.basisFun (Fin n) ℝ j)) :=
   (rfl)
 
-/-- The squared length of the image of a vector `v` under the differential of `φ` is the quadratic
-form of the pulled-back metric coefficients: `‖dφ_x v‖² = Σᵢⱼ g_ij(x) vᵢ vⱼ`. -/
+/-- The squared length of the image of a vector {lean}`v` under the differential of {lean}`φ` is the
+quadratic form of the pulled-back metric coefficients:
+$`\|d\varphi_x v\|^2 = \Sigma_{ij} g_{ij}(x) v_i v_j`. -/
 theorem norm_mfderiv_sq_eq_sum_pullbackMetricCoeff (φ : EuclideanSpace ℝ (Fin n) → M)
     (x v : EuclideanSpace ℝ (Fin n)) :
     ‖mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I φ x v‖ ^ 2 =
@@ -162,10 +171,10 @@ theorem pullbackMetricCoeff_comp {f : M → N} (hf : IsLocalRiemannianIsometry I
   rw [pullbackMetricCoeff_apply, mfderiv_comp x (hf.mdifferentiableAt (φ x)) hφ]
   exact hf.inner_mfderiv _ _ _
 
-/-- **Pulled-back coefficients in linearly changed coordinates.** For a continuous linear map `L`
-of `ℝⁿ` with matrix `aₖᵢ = (L eᵢ)ₖ`, the metric coefficients pulled back along `φ ∘ L` at `x` are
-`g'ᵢⱼ = Σₖₗ aₖᵢ gₖₗ(L x) aₗⱼ`, where `g` are those pulled back along `φ`, when `φ` is
-differentiable at `L x`. -/
+/-- *Pulled-back coefficients in linearly changed coordinates.* For a continuous linear map
+{lean}`L` of $`\mathbb{R}^n` with matrix $`a_{ki} = (L e_i)_k`, the metric coefficients pulled back
+along $`\varphi \circ L` at {lean}`x` are $`g'_{ij} = \Sigma_{kl} a_{ki} g_{kl}(L x) a_{lj}`, where
+$`g` are those pulled back along {lean}`φ`, when {lean}`φ` is differentiable at {lean}`L x`. -/
 theorem pullbackMetricCoeff_comp_continuousLinearMap
     (L : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))
     {φ : EuclideanSpace ℝ (Fin n) → M} {x : EuclideanSpace ℝ (Fin n)}
@@ -192,7 +201,8 @@ theorem pullbackMetricCoeff_comp_continuousLinearMap
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun l _ ↦ by ring
 
-/-- The pulled-back metric coefficients at `x` only depend on the parametrization near `x`. -/
+/-- The pulled-back metric coefficients at {lean}`x` only depend on the parametrization near
+{lean}`x`. -/
 theorem pullbackMetricCoeff_congr_of_eventuallyEq {φ ψ : EuclideanSpace ℝ (Fin n) → M}
     {x : EuclideanSpace ℝ (Fin n)} (h : φ =ᶠ[𝓝 x] ψ) :
     pullbackMetricCoeff I φ x = pullbackMetricCoeff I ψ x := by
@@ -206,7 +216,7 @@ theorem pullbackMetricCoeff_congr_of_eventuallyEq {φ ψ : EuclideanSpace ℝ (F
   all_goals rw [h.mfderiv_eq]; rfl
 
 /-- Translating the parametrization translates the pulled-back metric coefficients: the
-coefficients of `y ↦ φ (y + c)` at `x` are those of `φ` at `x + c`. -/
+coefficients of $`y \mapsto \varphi (y + c)` at {lean}`x` are those of {lean}`φ` at $`x + c`. -/
 theorem pullbackMetricCoeff_comp_add_right (φ : EuclideanSpace ℝ (Fin n) → M)
     (c x : EuclideanSpace ℝ (Fin n)) :
     pullbackMetricCoeff I (fun y ↦ φ (y + c)) x = pullbackMetricCoeff I φ (x + c) := by
@@ -216,9 +226,9 @@ theorem pullbackMetricCoeff_comp_add_right (φ : EuclideanSpace ℝ (Fin n) → 
   -- carrying the inner product, which is `φ (x + c)` after beta reduction.
   rfl
 
-/-- If a map `ψ`, differentiable on an open set `s`, lifts `φ` through a local Riemannian isometry
-`f` on `s`, that is `f ∘ ψ = φ` on `s`, then `ψ` and `φ` have the same pulled-back metric
-coefficients on `s`. -/
+/-- If a map {lean}`ψ`, differentiable on an open set {lean}`s`, lifts {lean}`φ` through a local
+Riemannian isometry {lean}`f` on {lean}`s`, that is $`f \circ \psi = \varphi` on {lean}`s`, then
+{lean}`ψ` and {lean}`φ` have the same pulled-back metric coefficients on {lean}`s`. -/
 theorem pullbackMetricCoeff_eqOn_of_eqOn_comp {f : M → N} (hf : IsLocalRiemannianIsometry I J f)
     {ψ : EuclideanSpace ℝ (Fin n) → M} {φ : EuclideanSpace ℝ (Fin n) → N}
     {s : Set (EuclideanSpace ℝ (Fin n))} (hs : IsOpen s)
@@ -228,7 +238,8 @@ theorem pullbackMetricCoeff_eqOn_of_eqOn_comp {f : M → N} (hf : IsLocalRiemann
     (pullbackMetricCoeff_congr_of_eventuallyEq (eventuallyEq_of_mem (hs.mem_nhds hx) h))
 
 /-- For a map into a real inner product space with its flat metric, the pulled-back metric
-coefficients are the Gram matrix of the partial derivatives `∂ᵢφ = Dφ(x) eᵢ`. -/
+coefficients are the Gram matrix of the partial derivatives $`\partial_i \varphi = D\varphi(x) e_i`.
+-/
 theorem pullbackMetricCoeff_eq_gram_fderiv {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] (φ : EuclideanSpace ℝ (Fin n) → G) (x : EuclideanSpace ℝ (Fin n)) :
     pullbackMetricCoeff 𝓘(ℝ, G) φ x =
@@ -250,17 +261,17 @@ theorem pullbackMetricCoeff_id (x : EuclideanSpace ℝ (Fin n)) :
 /-! ### Asymptotically Euclidean ends -/
 
 variable (I) in
-/-- `φ` is an **asymptotically Euclidean end** of order `t` of `M`, parametrized by the exterior
-`{x | R < ‖x‖}` of the closed ball of radius `R > 0` in `EuclideanSpace ℝ (Fin n)` with `n > 0`,
-so that this exterior is nonempty: on that open set `φ` is smooth and injective with invertible
-differential, the pulled-back metric coefficients `g_ij` are `C²`, and for some constant `C` the
-derivatives of order `k ≤ 2` of the entries `g_ij - δ_ij` of `g - 1` are bounded by
-`C ‖x‖^(-t-k)`.
+/-- {lean}`φ` is an *asymptotically Euclidean end* of order {lean}`t` of {lean}`M`, parametrized by
+the exterior {lean}`{x : EuclideanSpace ℝ (Fin n) | R < ‖x‖}` of the closed ball of radius $`R > 0`
+in {lean}`EuclideanSpace ℝ (Fin n)` with $`n > 0`, so that this exterior is nonempty: on that open
+set {lean}`φ` is smooth and injective with invertible differential, the pulled-back metric
+coefficients $`g_{ij}` are $`C^2`, and for some constant $`C` the derivatives of order $`k \le 2` of
+the entries $`g_{ij} - \delta_{ij}` of $`g - 1` are bounded by $`C \|x\|^{-t-k}`.
 
 Only the decay of the metric is asked for; integrability of the scalar curvature, needed for the
-mass to exist, is a separate hypothesis. The `C²` regularity of the coefficients is automatic for a
-smooth metric, and is asked for since a `RiemannianBundle` alone carries no regularity. The values
-of `φ` on the closed ball are irrelevant. -/
+mass to exist, is a separate hypothesis. The $`C^2` regularity of the coefficients is automatic for
+a smooth metric, and is asked for since a {name}`RiemannianBundle` alone carries no regularity. The
+values of {lean}`φ` on the closed ball are irrelevant. -/
 structure IsAsymptoticallyEuclideanEnd (t R : ℝ) (φ : EuclideanSpace ℝ (Fin n) → M) : Prop where
   /-- The radius of the excised ball is positive. -/
   radius_pos : 0 < R
@@ -278,7 +289,7 @@ structure IsAsymptoticallyEuclideanEnd (t R : ℝ) (φ : EuclideanSpace ℝ (Fin
   of the ball. -/
   contDiffOn_pullbackMetricCoeff (i j : Fin n) :
     ContDiffOn ℝ 2 (pullbackMetricCoeff I φ · i j) (closedBall 0 R)ᶜ
-  /-- The derivatives of order `k ≤ 2` of `g_ij - δ_ij` decay like `‖x‖^(-t-k)`. -/
+  /-- The derivatives of order $`k \le 2` of $`g_{ij} - \delta_{ij}` decay like $`\|x\|^{-t-k}`. -/
   exists_norm_iteratedFDeriv_le : ∃ C : ℝ, ∀ k ≤ 2, ∀ (i j : Fin n),
     ∀ x ∈ (closedBall (0 : EuclideanSpace ℝ (Fin n)) R)ᶜ, ‖iteratedFDeriv ℝ k
       (fun y ↦ (pullbackMetricCoeff I φ y - 1) i j) x‖ ≤
@@ -305,7 +316,7 @@ theorem mono_radius (h : IsAsymptoticallyEuclideanEnd I t R φ) {R' : ℝ} (hR :
       exists_norm_iteratedFDeriv_le :=
         ⟨C, fun k hk i j x hx ↦ hC k hk i j x (hsub hx)⟩ }
 
-/-- An end of order `t` is an end of every smaller order. -/
+/-- An end of order {lean}`t` is an end of every smaller order. -/
 theorem mono_order (h : IsAsymptoticallyEuclideanEnd I t R φ) {t' : ℝ} (ht : t' ≤ t) :
     IsAsymptoticallyEuclideanEnd I t' R φ := by
   obtain ⟨C, hC⟩ := h.exists_norm_iteratedFDeriv_le
@@ -340,9 +351,9 @@ theorem nonempty_image (h : IsAsymptoticallyEuclideanEnd I t R φ) :
   obtain ⟨x, hx⟩ := NormedSpace.exists_lt_norm ℝ (EuclideanSpace ℝ (Fin n)) R
   exact ⟨φ x, x, by simpa using hx, rfl⟩
 
-/-- Every point of `M` lies outside the image of the exterior of all large balls: by injectivity
-of the end, a point `φ z` of its image is not the image of a point outside the ball of radius
-`‖z‖`. -/
+/-- Every point of {lean}`M` lies outside the image of the exterior of all large balls: by
+injectivity of the end, a point $`\varphi z` of its image is not the image of a point outside the
+ball of radius $`\|z\|`. -/
 theorem eventually_notMem_image_compl_closedBall (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (p : M) : ∀ᶠ a in atTop, p ∉ φ '' (closedBall 0 a)ᶜ := by
   by_cases hp : p ∈ φ '' (closedBall 0 R)ᶜ
@@ -506,7 +517,7 @@ theorem isAsymptoticallyEuclideanEnd_comp_iff (Φ : RiemannianIsometry I J M N) 
 
 /-- The identity parametrization of flat Euclidean space is an asymptotically Euclidean end of
 every order on the exterior of every ball, in positive dimension: its coefficients are exactly
-`δ_ij`. -/
+$`\delta_{ij}`. -/
 theorem isAsymptoticallyEuclideanEnd_id (hn : 0 < n) (t : ℝ) {R : ℝ} (hR : 0 < R) :
     IsAsymptoticallyEuclideanEnd 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) t R
       (id : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) where
@@ -524,8 +535,8 @@ theorem isAsymptoticallyEuclideanEnd_id (hn : 0 < n) (t : ℝ) {R : ℝ} (hR : 0
     rw [← Pi.zero_def, iteratedFDeriv_zero]
     simp⟩
 
-/-- The pulled-back coefficients of the dilation `x ↦ 2 • x` of flat Euclidean space are
-`4 δ_ij`. -/
+/-- The pulled-back coefficients of the dilation $`x \mapsto 2 \cdot x` of flat Euclidean space are
+$`4 \delta_{ij}`. -/
 private theorem pullbackMetricCoeff_two_smul (x : EuclideanSpace ℝ (Fin n)) (i j : Fin n) :
     pullbackMetricCoeff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (fun y ↦ (2 : ℝ) • y) x i j =
       4 * if i = j then 1 else 0 := by
@@ -538,9 +549,9 @@ private theorem pullbackMetricCoeff_two_smul (x : EuclideanSpace ℝ (Fin n)) (i
     orthonormal_iff_ite.mp (EuclideanSpace.basisFun (Fin n) ℝ).orthonormal i j]
   ring
 
-/-- The dilation `x ↦ 2 • x` of flat Euclidean space is not an asymptotically Euclidean end of
-any positive order: its coefficients `4 δ_ij` are bounded, but `g_ii - 1 = 3` does not
-decay. -/
+/-- The dilation $`x \mapsto 2 \cdot x` of flat Euclidean space is not an asymptotically Euclidean
+end of any positive order: its coefficients $`4 \delta_{ij}` are bounded, but $`g_{ii} - 1 = 3` does
+not decay. -/
 theorem not_isAsymptoticallyEuclideanEnd_two_smul {t : ℝ} (ht : 0 < t) (R : ℝ) :
     ¬ IsAsymptoticallyEuclideanEnd 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) t R
       (fun y : EuclideanSpace ℝ (Fin n) ↦ (2 : ℝ) • y) := by
@@ -564,17 +575,17 @@ theorem not_isAsymptoticallyEuclideanEnd_two_smul {t : ℝ} (ht : 0 < t) (R : �
 /-! ### Finite-ended asymptotically Euclidean manifolds -/
 
 variable (I) in
-/-- `M` is **finite-ended asymptotically Euclidean** of order `t` with the ends `φ e`, indexed by
-a finite nonempty type, on the exteriors of the balls of radii `R e`: each `φ e` is an
-asymptotically Euclidean end of order `t`, their images are pairwise disjoint, and the complement
-of the union of their images is compact. -/
+/-- {lean}`M` is *finite-ended asymptotically Euclidean* of order {lean}`t` with the ends
+$`\varphi e`, indexed by a finite nonempty type, on the exteriors of the balls of radii $`R(e)`:
+each $`\varphi e` is an asymptotically Euclidean end of order {lean}`t`, their images are pairwise
+disjoint, and the complement of the union of their images is compact. -/
 structure IsFiniteEndedAsymptoticallyEuclidean {ι : Type*} (t : ℝ) (R : ι → ℝ)
     (φ : ι → EuclideanSpace ℝ (Fin n) → M) : Prop where
   /-- There are finitely many ends. -/
   finite : Finite ι
   /-- There is at least one end. -/
   nonempty : Nonempty ι
-  /-- Each parametrization is an asymptotically Euclidean end of order `t`. -/
+  /-- Each parametrization is an asymptotically Euclidean end of order {lean}`t`. -/
   isAsymptoticallyEuclideanEnd (e : ι) : IsAsymptoticallyEuclideanEnd I t (R e) (φ e)
   /-- The images of distinct ends are disjoint. -/
   pairwise_disjoint :
@@ -586,7 +597,7 @@ namespace IsFiniteEndedAsymptoticallyEuclidean
 
 variable {ι : Type*} {t : ℝ} {R : ι → ℝ} {φ : ι → EuclideanSpace ℝ (Fin n) → M}
 
-/-- A finite-ended structure of order `t` is one of every smaller order. -/
+/-- A finite-ended structure of order {lean}`t` is one of every smaller order. -/
 theorem mono_order (h : IsFiniteEndedAsymptoticallyEuclidean I t R φ) {t' : ℝ} (ht : t' ≤ t) :
     IsFiniteEndedAsymptoticallyEuclidean I t' R φ :=
   { h with

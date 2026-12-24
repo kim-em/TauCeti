@@ -8,56 +8,63 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.Circle.FreeLoop
 public import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 public import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path components of the distance cuts of the flat circle are circles
 
-The free loop space `𝓛S¹` of the flat circle `S¹ = ℝ / ℤ` (`TauCeti.FlatTorus 1`) is approximated
-by the closed broken geodesics `geoⁿ : 𝓛ⁿS¹ → 𝓛S¹` through the tuples of Abouzaid's distance cuts
-`𝓛ⁿS¹ = {q ∈ (S¹)ⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ}` (`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`).
-When every cut-off is less than `1 / 2`, the path components of a cut are indexed by the winding
-numbers of their tuples (`TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`), and those of
-`𝓛S¹` by the integers, each homotopy equivalent to `S¹` through evaluation at the base point
-(`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`). This file determines the homotopy
-type of the components of the cuts, and shows that `geoⁿ` is a homotopy equivalence on each of
-them.
+The free loop space $`\mathcal{L}S^1` of the flat circle $`S^1 = \mathbb{R} / \mathbb{Z}`
+({lean}`TauCeti.FlatTorus 1`) is approximated by the closed broken geodesics
+$`\operatorname{geo}^n : \mathcal{L}^n S^1 \to \mathcal{L}S^1` through the tuples of Abouzaid's
+distance cuts $`\mathcal{L}^n S^1 = \{q \in (S^1)^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i\}`
+({name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`). When every cut-off is less than
+$`1 / 2`, the path components of a cut are indexed by the winding numbers of their tuples
+({name}`TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`), and those of $`\mathcal{L}S^1` by
+the integers, each homotopy equivalent to $`S^1` through evaluation at the base point
+({name}`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`). This file determines the
+homotopy type of the components of the cuts, and shows that $`\operatorname{geo}^n` is a homotopy
+equivalence on each of them.
 
-* **Each path component of a cut is homotopy equivalent to the circle**, through evaluation at the
-  first vertex (`TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv`). Write
-  `π : ℝ → S¹` for the projection (`TauCeti.FlatTorus.circleMk`). The tuples of the component of
-  `q`, of winding number `k`
-  (`TauCeti.FlatTorus.mem_pathComponent_iff_cyclicDistanceCutWinding_eq`), are the images under
-  `π` of the lifts of winding number `k` (`TauCeti.FlatTorus.cyclicDistanceCutLifts`), and two
-  lifts of one tuple differ by a constant integer
-  (`TauCeti.FlatTorus.exists_eq_add_intCast_of_mem_cyclicDistanceCutLifts`). Fix a lift
-  `y` of `q`. The homotopy inverse sends `π t` to the translate `π ∘ (y - y₀ + t)` of `q`, and the
-  homotopy from the identity to its composite with evaluation moves a lift `z` along the segment
-  to `y - y₀ + z₀`, inside the convex set of lifts of winding number `k`. Both are continuous
-  because they factor through the lifts whose first vertex lies in `[0, 1]`, a compact set
-  (`TauCeti.FlatTorus.isCompact_cyclicDistanceCutLifts_inter`) mapping onto the component, so
+* *Each path component of a cut is homotopy equivalent to the circle*, through evaluation at the
+  first vertex ({forward}`TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv`). Write
+  $`\pi : \mathbb{R} \to S^1` for the projection ({name}`TauCeti.FlatTorus.circleMk`). The tuples of
+  the component of $`q`, of winding number $`k`
+  ({name}`TauCeti.FlatTorus.mem_pathComponent_iff_cyclicDistanceCutWinding_eq`), are the images
+  under $`\pi` of the lifts of winding number $`k`
+  ({name}`TauCeti.FlatTorus.cyclicDistanceCutLifts`), and two lifts of one tuple differ by a
+  constant integer ({name}`TauCeti.FlatTorus.exists_eq_add_intCast_of_mem_cyclicDistanceCutLifts`).
+  Fix a lift $`y` of $`q`. The homotopy inverse sends $`\pi t` to the translate
+  $`\pi \circ (y - y_0 + t)` of $`q`, and the homotopy from the identity to its composite with
+  evaluation moves a lift $`z` along the segment to $`y - y_0 + z_0`, inside the convex set of lifts
+  of winding number $`k`. Both are continuous because they factor through the lifts whose first
+  vertex lies in $`[0, 1]`, a compact set
+  ({name}`TauCeti.FlatTorus.isCompact_cyclicDistanceCutLifts_inter`) mapping onto the component, so
   that its projection is a quotient map.
-* **The broken geodesics are homotopy equivalences on path components**
-  (`TauCeti.FlatTorus.cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv`): `geoⁿ` maps the
-  component of `q` into the component of `geoⁿ(q)`, and the base point of `geoⁿ(z)` is the first
-  vertex of `z`, so `geoⁿ` commutes with the two homotopy equivalences onto `S¹`.
+* *The broken geodesics are homotopy equivalences on path components*
+  ({forward}`TauCeti.FlatTorus.cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv`):
+  $`\operatorname{geo}^n` maps the component of $`q` into the component of
+  $`\operatorname{geo}^n(q)`, and the base point of $`\operatorname{geo}^n(z)` is the first vertex
+  of $`z`, so $`\operatorname{geo}^n` commutes with the two homotopy equivalences onto $`S^1`.
 
-With the indexing of the components (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk`),
+With the indexing of the components ({name}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk`),
 this is the computation of the free loop space of the circle from its finite-dimensional
-approximation: every component of a cut is a circle, and `geoⁿ` carries it, by a homotopy
-equivalence, onto the component of `𝓛S¹` of the same winding number.
+approximation: every component of a cut is a circle, and $`\operatorname{geo}^n` carries it, by a
+homotopy equivalence, onto the component of $`\mathcal{L}S^1` of the same winding number.
 
 ## Main results
 
-* `TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv`: every path component of the
-  distance cut of the flat circle is homotopy equivalent to the circle, through evaluation at the
-  first vertex.
-* `TauCeti.FlatTorus.cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv`: the closed broken
-  geodesics restrict to a homotopy equivalence from the path component of `q` in the cut onto the
-  path component of `geoⁿ(q)` in the free loop space.
+* {forward}`TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv`: every path component of
+  the distance cut of the flat circle is homotopy equivalent to the circle, through evaluation at
+  the first vertex.
+* {forward}`TauCeti.FlatTorus.cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv`: the closed
+  broken geodesics restrict to a homotopy equivalence from the path component of $`q` in the cut
+  onto the path component of $`\operatorname{geo}^n(q)` in the free loop space.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -82,8 +89,8 @@ section Cut
 
 variable (hδ : ∀ i, δ i < 1 / 2) (q : cyclicDistanceCut (X := FlatTorus 1) δ)
 
-/-- The tuple `π ∘ y` of the path component of `q`, for a lift `y` with the winding number
-of `q`. -/
+/-- The tuple $`\pi \circ y` of the path component of {lean}`q`, for a lift {lean}`y` with the
+winding number of {lean}`q`. -/
 private def liftPoint {y : Fin (m + 1) → ℝ}
     (hy : y ∈ cyclicDistanceCutLifts δ (cyclicDistanceCutWinding q)) : pathComponent q :=
   ⟨⟨circleMk ∘ y, circleMk_comp_mem_cyclicDistanceCut hy⟩,
@@ -108,12 +115,12 @@ private theorem continuous_liftPoint {Z : Type*} [TopologicalSpace Z] {f : Z →
   unfold liftPoint
   fun_prop
 
-/-- The lifts of winding number that of `q` whose first vertex lies in `[0, 1]`: a compact set
-mapping onto the path component of `q`. -/
+/-- The lifts of winding number that of {lean}`q` whose first vertex lies in $`[0, 1]`: a compact
+set mapping onto the path component of {lean}`q`. -/
 private abbrev compactLifts : Set (Fin (m + 1) → ℝ) :=
   cyclicDistanceCutLifts δ (cyclicDistanceCutWinding q) ∩ {y | y 0 ∈ Icc (0 : ℝ) 1}
 
-/-- The projection of the compact set of lifts onto the path component of `q`. -/
+/-- The projection of the compact set of lifts onto the path component of {lean}`q`. -/
 private def compactLiftsProj : C(compactLifts q, pathComponent q) :=
   ⟨fun y ↦ liftPoint hδ q y.property.1, continuous_liftPoint hδ q continuous_subtypeVal _⟩
 
@@ -136,8 +143,9 @@ private theorem prodCompactLiftsProj_apply (p : I × compactLifts q) :
     prodCompactLiftsProj hδ q p = (p.1, compactLiftsProj hδ q p.2) :=
   (rfl)
 
-/-- The interval times the compact set of lifts maps onto the interval times the path component
-of `q` by a quotient map, as a continuous surjection from a compact space to a Hausdorff space. -/
+/-- The interval times the compact set of lifts maps onto the interval times the path component of
+{lean}`q` by a quotient map, as a continuous surjection from a compact space to a Hausdorff space.
+-/
 private theorem isQuotientMap_prodCompactLiftsProj :
     IsQuotientMap (prodCompactLiftsProj hδ q) :=
   haveI : CompactSpace (compactLifts q) := isCompact_iff_compactSpace.1
@@ -146,8 +154,8 @@ private theorem isQuotientMap_prodCompactLiftsProj :
     (surjective_id.prodMap (surjective_compactLiftsProj hδ q))
     (prodCompactLiftsProj hδ q).continuous
 
-/-- A lift of `q` with first vertex `0`: its translates by `t` lift the tuples of the path
-component of `q` starting at `π t`. -/
+/-- A lift of {lean}`q` with first vertex $`0`: its translates by $`t` lift the tuples of the path
+component of {lean}`q` starting at $`\pi t`. -/
 private def baseLift : Fin (m + 1) → ℝ :=
   fun i ↦ (exists_mem_cyclicDistanceCutLifts_cyclicDistanceCutWinding q).choose i +
     -(exists_mem_cyclicDistanceCutLifts_cyclicDistanceCutWinding q).choose 0
@@ -160,8 +168,8 @@ private theorem baseLift_add_mem (t : ℝ) :
 private theorem baseLift_zero : baseLift q 0 = 0 :=
   add_neg_cancel _
 
-/-- The translates of `q`: the tuple `π ∘ (y - y₀ + t)` for a lift `y` of `q`, as a function of
-`t`. -/
+/-- The translates of {lean}`q`: the tuple $`\pi \circ (y - y_0 + t)` for a lift $`y` of {lean}`q`,
+as a function of $`t`. -/
 private def translateLift : C(ℝ, pathComponent q) :=
   ⟨fun t ↦ liftPoint hδ q (baseLift_add_mem q t),
     continuous_liftPoint hδ q (f := fun t i ↦ baseLift q i + t) (by fun_prop) (baseLift_add_mem q)⟩
@@ -178,7 +186,8 @@ private theorem factorsThrough_translateLift :
   refine liftPoint_eq_liftPoint hδ q (funext fun i ↦ ?_)
   simp only [comp_apply, ← add_assoc, circleMk_add_intCast]
 
-/-- The homotopy inverse of evaluation at the first vertex: `π t ↦ π ∘ (y - y₀ + t)`. -/
+/-- The homotopy inverse of evaluation at the first vertex:
+$`\pi t \mapsto \pi \circ (y - y_0 + t)`. -/
 private def cutSection : C(FlatTorus 1, pathComponent q) :=
   IsQuotientMap.lift isQuotientMap_circleMkMap (translateLift hδ q)
     (factorsThrough_translateLift hδ q)
@@ -190,7 +199,7 @@ private theorem cutSection_circleMk (t : ℝ) :
     (factorsThrough_translateLift hδ q)) t
   simpa only [cutSection, ContinuousMap.comp_apply, coe_circleMkMap, translateLift_apply] using h
 
-/-- Evaluation at the first vertex on the path component of `q`. -/
+/-- Evaluation at the first vertex on the path component of {lean}`q`. -/
 private def cutEval : C(pathComponent q, FlatTorus 1) :=
   ⟨fun x ↦ (x : cyclicDistanceCut (X := FlatTorus 1) δ).val 0,
     (continuous_apply 0).comp (continuous_subtypeVal.comp continuous_subtypeVal)⟩
@@ -205,7 +214,7 @@ private theorem cutEval_comp_cutSection : (cutEval q).comp (cutSection hδ q) = 
   obtain ⟨t, rfl⟩ := circleMk_surjective x
   simp [cutEval, cutSection_circleMk, coe_liftPoint, baseLift_zero]
 
-/-- The segment from a lift `z` to `y - y₀ + z₀`, inside the convex set of lifts. -/
+/-- The segment from a lift $`z` to $`y - y_0 + z_0`, inside the convex set of lifts. -/
 private theorem segment_mem (u : I) (y : compactLifts q) :
     (1 - (u : ℝ)) • (y : Fin (m + 1) → ℝ) +
         (u : ℝ) • (fun i ↦ baseLift q i + (y : Fin (m + 1) → ℝ) 0) ∈
@@ -254,7 +263,7 @@ private theorem factorsThrough_segmentLift :
   simp only [comp_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   rw [hi, circleMk_add_intCast]
 
-/-- The straight-line homotopy, descended to the interval times the path component of `q`. -/
+/-- The straight-line homotopy, descended to the interval times the path component of {lean}`q`. -/
 private def cutHomotopyMap : C(I × pathComponent q, pathComponent q) :=
   (isQuotientMap_prodCompactLiftsProj hδ q).lift (segmentLift hδ q)
     (factorsThrough_segmentLift hδ q)
@@ -266,8 +275,8 @@ private theorem cutHomotopyMap_compactLiftsProj (u : I) (y : compactLifts q) :
   rw [ContinuousMap.comp_apply, prodCompactLiftsProj_apply] at h
   rw [cutHomotopyMap, h]
 
-/-- The homotopy from the identity of the path component of `q` to the composite of evaluation at
-the first vertex with its homotopy inverse. -/
+/-- The homotopy from the identity of the path component of {lean}`q` to the composite of evaluation
+at the first vertex with its homotopy inverse. -/
 private def cutHomotopy :
     ContinuousMap.Homotopy (.id (pathComponent q)) ((cutSection hδ q).comp (cutEval q)) where
   toContinuousMap := cutHomotopyMap hδ q
@@ -285,10 +294,11 @@ private def cutHomotopy :
     refine liftPoint_eq_liftPoint hδ q (funext fun i ↦ ?_)
     simp
 
-/-- **Every path component of the distance cut of the flat circle is homotopy equivalent to the
-circle**, through evaluation at the first vertex, when every cut-off is less than `1 / 2`. The
-homotopy inverse sends `π t` to the translate `π ∘ (y - y₀ + t)` of `q`, for a lift `y` of `q`
-(`TauCeti.FlatTorus.coe_cyclicDistanceCutPathComponentHomotopyEquiv_symm_circleMk`). -/
+/-- *Every path component of the distance cut of the flat circle is homotopy equivalent to the
+circle*, through evaluation at the first vertex, when every cut-off is less than $`1 / 2`. The
+homotopy inverse sends $`\pi t` to the translate $`\pi \circ (y - y_0 + t)` of {lean}`q`, for a lift
+$`y` of {lean}`q`
+({forward}`TauCeti.FlatTorus.coe_cyclicDistanceCutPathComponentHomotopyEquiv_symm_circleMk`). -/
 def cyclicDistanceCutPathComponentHomotopyEquiv : pathComponent q ≃ₕ FlatTorus 1 where
   toFun := cutEval q
   invFun := cutSection hδ q
@@ -299,7 +309,7 @@ private theorem cyclicDistanceCutPathComponentHomotopyEquiv_invFun :
     (cyclicDistanceCutPathComponentHomotopyEquiv hδ q).invFun = cutSection hδ q :=
   (rfl)
 
-/-- `TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv` is evaluation at the first
+/-- {name}`TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv` is evaluation at the first
 vertex. -/
 @[simp]
 theorem cyclicDistanceCutPathComponentHomotopyEquiv_apply (x : pathComponent q) :
@@ -307,8 +317,9 @@ theorem cyclicDistanceCutPathComponentHomotopyEquiv_apply (x : pathComponent q) 
       (x : cyclicDistanceCut (X := FlatTorus 1) δ).val 0 :=
   (rfl)
 
-/-- The homotopy inverse of `TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv` sends
-`π t` to the translate `π ∘ (y - y₀ + t)` of `q`, for any lift `y` of `q`. -/
+/-- The homotopy inverse of {name}`TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv`
+sends $`\pi t` to the translate $`\pi \circ (y - y_0 + t)` of {lean}`q`, for any lift {lean}`y` of
+{lean}`q`. -/
 theorem coe_cyclicDistanceCutPathComponentHomotopyEquiv_symm_circleMk {k : ℤ}
     {y : Fin (m + 1) → ℝ} (hy : y ∈ cyclicDistanceCutLifts δ k) (hyq : circleMk ∘ y = q.val)
     (t : ℝ) :
@@ -334,8 +345,8 @@ section BrokenGeodesic
 variable {r : ℝ} (hr : ∀ q : FlatTorus 1, IsNormalDomain 𝓘(ℝ, ℝ¹) (FlatTorus 1) q (ball 0 r))
   (hδr : ∀ i, δ i < r) (hδ : ∀ i, δ i < 1 / 2) (q : cyclicDistanceCut (X := FlatTorus 1) δ)
 
-/-- The closed broken geodesics on the path component of `q`, with values in the path component
-of `geoⁿ(q)`. -/
+/-- The closed broken geodesics on the path component of {lean}`q`, with values in the path
+component of $`\operatorname{geo}^n(q)`. -/
 private def brokenGeodesicPathComponent :
     C(pathComponent q, pathComponent (cyclicDistanceCutBrokenGeodesic hr hδr q)) :=
   ((cyclicDistanceCutBrokenGeodesic hr hδr).comp (.subtypeVal _)).codRestrictPathComponent
@@ -357,8 +368,8 @@ private theorem comp_brokenGeodesicPathComponent :
     coe_brokenGeodesicPathComponent_apply, cyclicDistanceCutBrokenGeodesic_apply,
     basepoint_brokenGeodesicLoop, cyclicDistanceCutPathComponentHomotopyEquiv_apply]
 
-/-- `geoⁿ ≃ e⁻¹ ∘ e ∘ geoⁿ = e⁻¹ ∘ ev₀` for the evaluations `e` at the base point and `ev₀` at
-the first vertex. -/
+/-- $`\operatorname{geo}^n \simeq e^{-1} \circ e \circ \operatorname{geo}^n = e^{-1} \circ ev_0` for
+the evaluations $`e` at the base point and $`ev_0` at the first vertex. -/
 private theorem brokenGeodesicPathComponent_homotopic :
     (brokenGeodesicPathComponent hr hδr q).Homotopic
       ((cyclicDistanceCutPathComponentHomotopyEquiv hδ q).trans
@@ -374,21 +385,24 @@ private theorem brokenGeodesicPathComponent_homotopic :
   rw [ContinuousMap.comp_apply, ContinuousMap.HomotopyEquiv.coe_invFun]
   exact ContinuousMap.HomotopyEquiv.trans_apply _ _ x
 
-/-- **The closed broken geodesics are a homotopy equivalence on each path component** of the
-distance cut of the flat circle, when every cut-off is less than `1 / 2` and than a radius `r` at
-which every tangent ball is a normal domain: `geoⁿ` restricts to a homotopy equivalence from the
-path component of `q` onto the path component of `geoⁿ(q)` in the free loop space. Both are
-homotopy equivalent to the circle by evaluation, at the first vertex and at the base point
-(`TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv`,
-`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`), and `geoⁿ` commutes with them. -/
+/-- *The closed broken geodesics are a homotopy equivalence on each path component* of the distance
+cut of the flat circle, when every cut-off is less than $`1 / 2` and than a radius {lean}`r` at
+which every tangent ball is a normal domain: $`\operatorname{geo}^n` restricts to a homotopy
+equivalence from the path component of {lean}`q` onto the path component of
+$`\operatorname{geo}^n(q)` in the free loop space. Both are homotopy equivalent to the circle by
+evaluation, at the first vertex and at the base point
+({name}`TauCeti.FlatTorus.cyclicDistanceCutPathComponentHomotopyEquiv`,
+{name}`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`), and $`\operatorname{geo}^n`
+commutes with them.
+-/
 def cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv :
     pathComponent q ≃ₕ pathComponent (cyclicDistanceCutBrokenGeodesic hr hδr q) :=
   ((cyclicDistanceCutPathComponentHomotopyEquiv hδ q).trans
       (mooreFreeLoopPathComponentHomotopyEquiv _).symm).ofHomotopic
     (brokenGeodesicPathComponent hr hδr q) (brokenGeodesicPathComponent_homotopic hr hδr hδ q)
 
-/-- `TauCeti.FlatTorus.cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv` is the closed
-broken geodesic `geoⁿ`. -/
+/-- {name}`TauCeti.FlatTorus.cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv` is the
+closed broken geodesic $`\operatorname{geo}^n`. -/
 @[simp]
 theorem coe_cyclicDistanceCutBrokenGeodesicPathComponentHomotopyEquiv_apply
     (x : pathComponent q) :

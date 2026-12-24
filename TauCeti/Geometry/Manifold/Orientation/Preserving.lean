@@ -14,6 +14,9 @@ public import TauCeti.Geometry.Diffeomorphism.Group
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation behavior of manifold maps
@@ -23,46 +26,58 @@ The differential is required to be represented by a continuous linear equivalenc
 orientation must agree with the target orientation (or its opposite). These predicates are the local
 input for pullback orientations and orientation-sensitive integration. A local diffeomorphism at a
 point either preserves or reverses orientations there
-(`IsLocalDiffeomorphAt.isOrientationPreservingAt_or_isOrientationReversingAt`), so it fails to
-preserve them exactly when it reverses them
-(`IsLocalDiffeomorphAt.not_isOrientationPreservingAt_iff`).
-The inverse of a diffeomorphism preserves orientation wherever the diffeomorphism does
-(`IsOrientationPreservingAt.diffeomorph_symm`), so a diffeomorphism of `M` preserving an
-orientation everywhere has all its integer powers orientation preserving
-(`isOrientationPreservingAt_zpow`). These diffeomorphisms form the subgroup
-`Diffeomorph.orientationPreservingSubgroup hn o` of the group of `Cⁿ` diffeomorphisms, for any
-`n ≠ 0`. Likewise,
-the inverse of a partial diffeomorphism, such as a chart, preserves orientation at the points of its
-target where the partial diffeomorphism does (`IsOrientationPreservingAt.partialDiffeomorph_symm`).
+({forward}`IsLocalDiffeomorphAt.isOrientationPreservingAt_or_isOrientationReversingAt`), so it fails
+to preserve them exactly when it reverses them
+({forward}`IsLocalDiffeomorphAt.not_isOrientationPreservingAt_iff`). The inverse of a diffeomorphism
+preserves orientation wherever the diffeomorphism does
+({forward (full := TauCeti.Manifold.Orientation.IsOrientationPreservingAt.diffeomorph_symm)}`IsOrientationPreservingAt.diffeomorph_symm`),
+so a diffeomorphism of $`M` preserving an orientation everywhere has all its integer powers
+orientation preserving
+({forward (full := TauCeti.Manifold.Orientation.isOrientationPreservingAt_zpow)}`isOrientationPreservingAt_zpow`).
+These diffeomorphisms form the subgroup {forward}`Diffeomorph.orientationPreservingSubgroup` of the
+group of $`C^n` diffeomorphisms, for any $`n \ne 0`. Likewise, the inverse of a partial
+diffeomorphism, such as a chart, preserves orientation at the points of its target where the partial
+diffeomorphism does
+({forward (full := TauCeti.Manifold.Orientation.IsOrientationPreservingAt.partialDiffeomorph_symm)}`IsOrientationPreservingAt.partialDiffeomorph_symm`).
 
 For orientation lifts whose model orientations correspond under a linear equivalence of the model
 spaces, the chart signs of the lifts compensate the sign of the coordinate Jacobian of an
 orientation-preserving map, read in the source model through that equivalence.
 
-For one-dimensional manifolds modelled on `ℝ` whose orientations are the standard orientation of
-`ℝ` at the relevant points, `isOrientationPreservingAt_of_orientationAt_eq` and
-`isOrientationReversingAt_of_orientationAt_eq` reduce preservation and reversal to the sign of the
-real number by which the derivative multiplies. In particular, translations of `ℝ` preserve its
-standard orientation (`isOrientationPreservingAt_add_const`).
+For one-dimensional manifolds modelled on $`\mathbb{R}` whose orientations are the standard
+orientation of $`\mathbb{R}` at the relevant points,
+{forward (full := TauCeti.Manifold.Orientation.isOrientationPreservingAt_of_orientationAt_eq)}`isOrientationPreservingAt_of_orientationAt_eq`
+and
+{forward (full := TauCeti.Manifold.Orientation.isOrientationReversingAt_of_orientationAt_eq)}`isOrientationReversingAt_of_orientationAt_eq`
+reduce preservation and reversal to the sign of the real number by which the derivative multiplies.
+In particular, translations of $`\mathbb{R}` preserve its standard orientation
+({forward (full := TauCeti.Manifold.Orientation.isOrientationPreservingAt_add_const)}`isOrientationPreservingAt_add_const`).
 
-On the model space `E` itself, every orientation is constant once the tangent spaces are identified
-with `E` (`orientationAt_eq_orientationAt`). So the derivatives at two points of a map into `E`
-preserving orientations there identify the two tangent spaces, carrying the orientation of the
-source at one point to that at the other (`exists_linearEquiv_map_orientationAt`). Likewise a
-continuous linear automorphism of `E` preserves or reverses every orientation of `E` according to
-the sign of its determinant
-(`isOrientationPreservingAt_of_det_pos`, `isOrientationReversingAt_of_det_neg`). In particular
-precomposing with an automorphism of negative determinant exchanges preservation and reversal
-(`isOrientationPreservingAt_comp_of_det_neg`, `isOrientationReversingAt_comp_of_det_neg`).
+On the model space $`E` itself, every orientation is constant once the tangent spaces are identified
+with $`E`
+({forward (full := TauCeti.Manifold.Orientation.orientationAt_eq_orientationAt)}`orientationAt_eq_orientationAt`).
+So the derivatives at two points of a map into $`E` preserving orientations there identify the two
+tangent spaces, carrying the orientation of the source at one point to that at the other
+({forward (full := TauCeti.Manifold.Orientation.exists_linearEquiv_map_orientationAt)}`exists_linearEquiv_map_orientationAt`).
+Likewise a continuous linear automorphism of $`E` preserves or reverses every orientation of $`E`
+according to the sign of its determinant
+({forward (full := TauCeti.Manifold.Orientation.isOrientationPreservingAt_of_det_pos)}`isOrientationPreservingAt_of_det_pos`,
+{forward (full := TauCeti.Manifold.Orientation.isOrientationReversingAt_of_det_neg)}`isOrientationReversingAt_of_det_neg`).
+In particular precomposing with an automorphism of negative determinant exchanges preservation and
+reversal
+({forward (full := TauCeti.Manifold.Orientation.isOrientationPreservingAt_comp_of_det_neg)}`isOrientationPreservingAt_comp_of_det_neg`,
+{forward (full := TauCeti.Manifold.Orientation.isOrientationReversingAt_comp_of_det_neg)}`isOrientationReversingAt_comp_of_det_neg`).
 More generally, a map with negative derivative determinant reverses orientations at that point
-(`isOrientationReversingAt_of_det_fderiv_neg`), and such a map of `E`, read in a model `H` through
-`I` near interior points of the range of `I`, reverses the constant model orientation
-(`isOrientationReversingAt_modelWithCorners_symm_comp_comp_of_det_neg`).
+({forward (full := TauCeti.Manifold.Orientation.isOrientationReversingAt_of_det_fderiv_neg)}`isOrientationReversingAt_of_det_fderiv_neg`),
+and such a map of $`E`, read in a model $`H` through $`I` near interior points of the range of $`I`,
+reverses the constant model orientation
+({forward (full := TauCeti.Manifold.Orientation.isOrientationReversingAt_modelWithCorners_symm_comp_comp_of_det_neg)}`isOrientationReversingAt_modelWithCorners_symm_comp_comp_of_det_neg`).
 
-If the derivative carries a tangent basis `b` onto a basis `b'`, then, whether `b` is positively
-or negatively oriented, preservation (reversal) means that `b` and `b'` have equal (opposite)
-orientation signs (`isOrientationPreservingAt_iff_of_basis`,
-`isOrientationReversingAt_iff_of_basis`).
+If the derivative carries a tangent basis $`b` onto a basis $`b'`, then, whether $`b` is positively
+or negatively oriented, preservation (reversal) means that $`b` and $`b'` have equal (opposite)
+orientation signs
+({forward (full := TauCeti.Manifold.Orientation.isOrientationPreservingAt_iff_of_basis)}`isOrientationPreservingAt_iff_of_basis`,
+{forward (full := TauCeti.Manifold.Orientation.isOrientationReversingAt_iff_of_basis)}`isOrientationReversingAt_iff_of_basis`).
 -/
 
 public section
@@ -84,8 +99,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M''] [ChartedSpace H'' M''] [FiniteDimensional ℝ E'']
   {ι : Type*} [Fintype ι]
 
-/-- A map preserves orientations at `x` when its manifold derivative is an equivalence that maps
-`o`'s tangent orientation at `x` to `o'`'s tangent orientation at `f x`. -/
+/-- A map preserves orientations at {lean}`x` when its manifold derivative is an equivalence that
+maps {lean}`o`'s tangent orientation at {lean}`x` to {lean}`o'`'s tangent orientation at
+{lean}`f x`. -/
 def IsOrientationPreservingAt [IsManifold I 1 M] [IsManifold I' 1 M']
     (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation I' M' ι)
     (f : M → M') (x : M) : Prop :=
@@ -93,7 +109,8 @@ def IsOrientationPreservingAt [IsManifold I 1 M] [IsManifold I' 1 M']
     (e : TangentSpace I x →L[ℝ] TangentSpace I' (f x)) = mfderiv I I' f x ∧
       _root_.Orientation.map ι e.toLinearEquiv (o.orientationAt x) = o'.orientationAt (f x)
 
-/-- Unfold `IsOrientationPreservingAt` into its derivative witness and orientation equation. -/
+/-- Unfold {name}`IsOrientationPreservingAt` into its derivative witness and orientation equation.
+-/
 theorem isOrientationPreservingAt_iff [IsManifold I 1 M] [IsManifold I' 1 M']
     (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation I' M' ι)
     (f : M → M') (x : M) :
@@ -119,8 +136,9 @@ theorem IsOrientationPreservingAt.orientationAt_eq_positiveOrientation_iff
     exact (_root_.Orientation.map ι e.toLinearEquiv).injective
       (he.trans (hx.trans hp.symm))
 
-/-- A map reverses orientations at `x` when its manifold derivative is an equivalence that maps
-`o`'s tangent orientation at `x` to the opposite of `o'`'s tangent orientation at `f x`. -/
+/-- A map reverses orientations at {lean}`x` when its manifold derivative is an equivalence that
+maps {lean}`o`'s tangent orientation at {lean}`x` to the opposite of {lean}`o'`'s tangent
+orientation at {lean}`f x`. -/
 def IsOrientationReversingAt [IsManifold I 1 M] [IsManifold I' 1 M']
     (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation I' M' ι)
     (f : M → M') (x : M) : Prop :=
@@ -128,7 +146,7 @@ def IsOrientationReversingAt [IsManifold I 1 M] [IsManifold I' 1 M']
     (e : TangentSpace I x →L[ℝ] TangentSpace I' (f x)) = mfderiv I I' f x ∧
       _root_.Orientation.map ι e.toLinearEquiv (o.orientationAt x) = -(o'.orientationAt (f x))
 
-/-- Unfold `IsOrientationReversingAt` into its derivative witness and orientation equation. -/
+/-- Unfold {name}`IsOrientationReversingAt` into its derivative witness and orientation equation. -/
 theorem isOrientationReversingAt_iff [IsManifold I 1 M] [IsManifold I' 1 M']
     (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation I' M' ι)
     (f : M → M') (x : M) :
@@ -170,9 +188,10 @@ theorem isOrientationReversingAt_iff_of_coe_eq [IsManifold I 1 M] [IsManifold I'
   · intro h
     exact ⟨e, he, h⟩
 
-/-- Orientation preservation of a map with invertible derivative at `x`, read in the tangent
-trivializations at `x` and `b`: the continuous equivalence `T` induced by the derivative `D`
-carries the orientation of `x` to that of `g x` exactly when `g` preserves orientation at `x`. -/
+/-- Orientation preservation of a map with invertible derivative at {lean}`x`, read in the tangent
+trivializations at {lean}`x` and {lean}`b`: the continuous equivalence $`T` induced by the
+derivative {lean}`D` carries the orientation of {lean}`x` to that of {lean}`g x` exactly when
+{lean}`g` preserves orientation at {lean}`x`. -/
 theorem isOrientationPreservingAt_iff_map_eq [IsManifold I 1 M] [IsManifold I' 1 M']
     (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation I' M' ι) (g : M → M') (x : M)
     (b : M') (D : TangentSpace I x ≃L[ℝ] TangentSpace I' (g x))
@@ -207,9 +226,10 @@ theorem isOrientationPreservingAt_iff_map_eq [IsManifold I 1 M] [IsManifold I' 1
   rw [hmap]
   exact ((trivializationAt E' (TangentSpace I') b).mapOrientation ι hp).injective.eq_iff.symm
 
-/-- Read through a map `g` preserving the orientations `o` and `o'` at `x`, a linear isomorphism
-`F` onto the tangent space at `x` carries an orientation `ov` to that of `M` exactly when its
-composite with the derivative of `g` carries `ov` to that of `M'`. -/
+/-- Read through a map {lean}`g` preserving the orientations {lean}`o` and {lean}`o'` at {lean}`x`,
+a linear isomorphism {lean}`F` onto the tangent space at {lean}`x` carries an orientation {lean}`ov`
+to that of {lean}`M` exactly when its composite with the derivative of {lean}`g` carries {lean}`ov`
+to that of {lean}`M'`. -/
 theorem IsOrientationPreservingAt.exists_map_eq_orientationAt_iff [IsManifold I 1 M]
     [IsManifold I' 1 M'] {o : Manifold.Orientation I M ι} {o' : Manifold.Orientation I' M' ι}
     {g : M → M'} {x : M} (hg : IsOrientationPreservingAt o o' g x) {V : Type*} [AddCommGroup V]
@@ -223,9 +243,9 @@ theorem IsOrientationPreservingAt.exists_map_eq_orientationAt_iff [IsManifold I 
   rw [_root_.Orientation.map_trans, ← hmap]
   exact (_root_.Orientation.map ι e.toLinearEquiv).injective.eq_iff.symm
 
-/-- If the derivative at `x` carries a basis `b` of the tangent space at `x` to the basis `b'` of
-the tangent space at `f x`, then `f` preserves orientations at `x` exactly when `b` and `b'` are
-both positively or both negatively oriented. -/
+/-- If the derivative at {lean}`x` carries a basis {lean}`b` of the tangent space at {lean}`x` to
+the basis {lean}`b'` of the tangent space at {lean}`f x`, then {lean}`f` preserves orientations at
+{lean}`x` exactly when {lean}`b` and {lean}`b'` are both positively or both negatively oriented. -/
 theorem isOrientationPreservingAt_iff_of_basis [IsManifold I 1 M] [IsManifold I' 1 M']
     [DecidableEq ι] {o : Manifold.Orientation I M ι} {o' : Manifold.Orientation I' M' ι}
     {f : M → M'} {x : M} (b : Module.Basis ι ℝ (TangentSpace I x))
@@ -261,8 +281,8 @@ theorem isOrientationPreservingAt_or_isOrientationReversingAt [IsManifold I 1 M]
   · exact .inl ((isOrientationPreservingAt_iff_of_coe_eq o o' f x e he).2 h)
   · exact .inr ((isOrientationReversingAt_iff_of_coe_eq o o' f x e he).2 h)
 
-/-- A `C^n` local diffeomorphism at `x`, for `n ≠ 0`, either preserves or reverses orientations at
-`x`. -/
+/-- A $`C^n` local diffeomorphism at {lean}`x`, for $`n \ne 0`, either preserves or reverses
+orientations at {lean}`x`. -/
 theorem _root_.IsLocalDiffeomorphAt.isOrientationPreservingAt_or_isOrientationReversingAt
     [IsManifold I 1 M] [IsManifold I' 1 M'] {n : WithTop ℕ∞} {f : M → M'} {x : M}
     (hf : IsLocalDiffeomorphAt I I' n f x) (hn : n ≠ 0) (o : Manifold.Orientation I M ι)
@@ -334,9 +354,10 @@ theorem IsOrientationReversingAt.isInvertible_mfderiv [IsManifold I 1 M]
     IsOrientationReversingAt o (-o') f x ↔ IsOrientationPreservingAt o o' f x := by
   rw [← isOrientationPreservingAt_neg_right, neg_neg]
 
-/-- If the derivative at `x` carries a basis `b` of the tangent space at `x` to the basis `b'` of
-the tangent space at `f x`, then `f` reverses orientations at `x` exactly when `b'` is negatively
-oriented if `b` is positively oriented, and positively oriented if `b` is negatively oriented. -/
+/-- If the derivative at {lean}`x` carries a basis {lean}`b` of the tangent space at {lean}`x` to
+the basis {lean}`b'` of the tangent space at {lean}`f x`, then {lean}`f` reverses orientations at
+{lean}`x` exactly when {lean}`b'` is negatively oriented if {lean}`b` is positively oriented, and
+positively oriented if {lean}`b` is negatively oriented. -/
 theorem isOrientationReversingAt_iff_of_basis [IsManifold I 1 M] [IsManifold I' 1 M']
     [DecidableEq ι] {o : Manifold.Orientation I M ι} {o' : Manifold.Orientation I' M' ι}
     {f : M → M'} {x : M} (b : Module.Basis ι ℝ (TangentSpace I x))
@@ -357,8 +378,8 @@ theorem not_isOrientationPreservingAt_and_isOrientationReversingAt
   exact Module.Ray.ne_neg_self _
     (h.symm.trans ((isOrientationReversingAt_iff_of_coe_eq o o' f x e he).mp hrev))
 
-/-- A `C^n` local diffeomorphism at `x`, for `n ≠ 0`, fails to preserve orientations at `x` exactly
-when it reverses them there. -/
+/-- A $`C^n` local diffeomorphism at {lean}`x`, for $`n \ne 0`, fails to preserve orientations at
+{lean}`x` exactly when it reverses them there. -/
 theorem _root_.IsLocalDiffeomorphAt.not_isOrientationPreservingAt_iff
     [IsManifold I 1 M] [IsManifold I' 1 M'] {n : WithTop ℕ∞} {f : M → M'} {x : M}
     (hf : IsLocalDiffeomorphAt I I' n f x) (hn : n ≠ 0) (o : Manifold.Orientation I M ι)
@@ -367,8 +388,8 @@ theorem _root_.IsLocalDiffeomorphAt.not_isOrientationPreservingAt_iff
   ⟨(hf.isOrientationPreservingAt_or_isOrientationReversingAt hn o o').resolve_left,
     fun h h' ↦ not_isOrientationPreservingAt_and_isOrientationReversingAt o o' f x ⟨h', h⟩⟩
 
-/-- A self-map fixing `x` whose derivative at `x` is the identity preserves every manifold
-orientation at `x`. -/
+/-- A self-map fixing {lean}`x` whose derivative at {lean}`x` is the identity preserves every
+manifold orientation at {lean}`x`. -/
 theorem isOrientationPreservingAt_of_apply_eq_of_mfderiv_eq_id [IsManifold I 1 M]
     (o : Manifold.Orientation I M ι) {f : M → M} {x : M} (hx : f x = x)
     (hd : mfderiv I I f x = ContinuousLinearMap.id ℝ (TangentSpace I x)) :
@@ -438,8 +459,8 @@ theorem IsOrientationPreservingAt.comp [IsManifold I 1 M] [IsManifold I' 1 M']
   · rw [ContinuousLinearEquiv.trans_toLinearEquiv, _root_.Orientation.map_trans, h, h']
     simp only [Function.comp_apply]
 
-/-- Two orientations of `M'` from which a map preserves orientation at `x`, from the same
-orientation of `M`, agree at `f x`. -/
+/-- Two orientations of {lean}`M'` from which a map preserves orientation at {lean}`x`, from the
+same orientation of {lean}`M`, agree at {lean}`f x`. -/
 theorem IsOrientationPreservingAt.orientationAt_eq [IsManifold I 1 M] [IsManifold I' 1 M']
     {o : Manifold.Orientation I M ι} {o' o'' : Manifold.Orientation I' M' ι} {f : M → M'}
     {x : M} (h' : IsOrientationPreservingAt o o' f x) (h'' : IsOrientationPreservingAt o o'' f x) :
@@ -447,8 +468,8 @@ theorem IsOrientationPreservingAt.orientationAt_eq [IsManifold I 1 M] [IsManifol
   obtain ⟨D, hD, hDo⟩ := h'
   rwa [← hDo, ← isOrientationPreservingAt_iff_of_coe_eq _ _ _ _ D hD]
 
-/-- Two orientations of `M` from which a map preserves orientation at `x`, into the same
-orientation of `M'`, agree at `x`. -/
+/-- Two orientations of {lean}`M` from which a map preserves orientation at {lean}`x`, into the same
+orientation of {lean}`M'`, agree at {lean}`x`. -/
 theorem IsOrientationPreservingAt.orientationAt_eq_left [IsManifold I 1 M] [IsManifold I' 1 M']
     {o p : Manifold.Orientation I M ι} {o' : Manifold.Orientation I' M' ι} {f : M → M'}
     {x : M} (h : IsOrientationPreservingAt o o' f x) (h' : IsOrientationPreservingAt p o' f x) :
@@ -458,8 +479,8 @@ theorem IsOrientationPreservingAt.orientationAt_eq_left [IsManifold I 1 M] [IsMa
   rw [hDo]
   exact ((isOrientationPreservingAt_iff_of_coe_eq _ _ _ _ D hD).1 h').symm
 
-/-- A differentiable map `f` preserves orientations at `x` when `g ∘ f` does and `g` preserves
-orientations at `f x`. -/
+/-- A differentiable map {lean}`f` preserves orientations at {lean}`x` when $`g \circ f` does and
+{lean}`g` preserves orientations at {lean}`f x`. -/
 theorem IsOrientationPreservingAt.of_comp [IsManifold I 1 M] [IsManifold I' 1 M']
     [IsManifold I'' 1 M''] {o : Manifold.Orientation I M ι}
     {o' : Manifold.Orientation I' M' ι} {o'' : Manifold.Orientation I'' M'' ι}
@@ -483,8 +504,8 @@ theorem IsOrientationPreservingAt.of_comp [IsManifold I 1 M] [IsManifold I' 1 M'
       ContinuousLinearEquiv.toLinearEquiv_symm, ← _root_.Orientation.map_symm,
       Equiv.symm_apply_apply]
 
-/-- A map `g` differentiable at `f x` preserves orientations there when `g ∘ f` preserves them at
-`x` and `f` does. -/
+/-- A map {lean}`g` differentiable at {lean}`f x` preserves orientations there when $`g \circ f`
+preserves them at {lean}`x` and {lean}`f` does. -/
 theorem IsOrientationPreservingAt.of_comp_right [IsManifold I 1 M] [IsManifold I' 1 M']
     [IsManifold I'' 1 M''] {o : Manifold.Orientation I M ι}
     {o' : Manifold.Orientation I' M' ι} {o'' : Manifold.Orientation I'' M'' ι}
@@ -509,8 +530,8 @@ theorem IsOrientationPreservingAt.of_comp_right [IsManifold I 1 M] [IsManifold I
       ContinuousLinearEquiv.toLinearEquiv_symm, ← _root_.Orientation.map_symm,
       Equiv.symm_apply_apply, h, Function.comp_apply]
 
-/-- The inverse of a `C^n` diffeomorphism `e`, `n ≠ 0`, preserves orientations at `y` when `e`
-preserves them at `e.symm y`. -/
+/-- The inverse of a $`C^n` diffeomorphism {lean}`e`, $`n \ne 0`, preserves orientations at
+{lean}`y` when {lean}`e` preserves them at {lean}`e.symm y`. -/
 theorem IsOrientationPreservingAt.diffeomorph_symm [IsManifold I 1 M] [IsManifold I' 1 M']
     {o : Manifold.Orientation I M ι} {o' : Manifold.Orientation I' M' ι} {n : WithTop ℕ∞}
     {e : M ≃ₘ^n⟮I, I'⟯ M'} {y : M'} (h : IsOrientationPreservingAt o o' e (e.symm y))
@@ -520,8 +541,8 @@ theorem IsOrientationPreservingAt.diffeomorph_symm [IsManifold I 1 M] [IsManifol
   rw [hid]
   exact isOrientationPreservingAt_id o' y
 
-/-- The inverse of a `C^n` partial diffeomorphism `Φ`, `n ≠ 0`, preserves orientations at a point
-`y` of its target when `Φ` preserves them at `Φ.symm y`. -/
+/-- The inverse of a $`C^n` partial diffeomorphism {lean}`Φ`, $`n \ne 0`, preserves orientations at
+a point {lean}`y` of its target when {lean}`Φ` preserves them at {lean}`Φ.symm y`. -/
 theorem IsOrientationPreservingAt.partialDiffeomorph_symm [IsManifold I 1 M]
     [IsManifold I' 1 M'] {o : Manifold.Orientation I M ι} {o' : Manifold.Orientation I' M' ι}
     {n : WithTop ℕ∞} {Φ : PartialDiffeomorph I I' M M' n} {y : M'} (hy : y ∈ Φ.target)
@@ -535,8 +556,8 @@ theorem IsOrientationPreservingAt.partialDiffeomorph_symm [IsManifold I 1 M]
   -- tangent spaces at `y` and `Φ (Φ.symm y)`, which is the identity map.
   exact ContinuousLinearMap.ext fun _ ↦ rfl
 
-/-- If a `C^n` diffeomorphism `φ` of `M`, `n ≠ 0`, preserves an orientation `o` at every point,
-then so does each of its integer powers `φ ^ k`. -/
+/-- If a $`C^n` diffeomorphism {lean}`φ` of {lean}`M`, $`n \ne 0`, preserves an orientation
+{lean}`o` at every point, then so does each of its integer powers $`\varphi^k`. -/
 theorem isOrientationPreservingAt_zpow [IsManifold I 1 M] {o : Manifold.Orientation I M ι}
     {n : WithTop ℕ∞} {φ : M ≃ₘ^n⟮I, I⟯ M} (h : ∀ x, IsOrientationPreservingAt o o φ x)
     (hn : n ≠ 0) (k : ℤ) (x : M) : IsOrientationPreservingAt o o ⇑(φ ^ k) x := by
@@ -600,9 +621,9 @@ section RealLine
 variable {N N' : Type*} [TopologicalSpace N] [ChartedSpace ℝ N] [IsManifold 𝓘(ℝ) 1 N]
   [TopologicalSpace N'] [ChartedSpace ℝ N'] [IsManifold 𝓘(ℝ) 1 N']
 
-/-- For orientations of one-dimensional manifolds modelled on `ℝ` which are the standard
-orientation of `ℝ` at `x` and at `f x`, a map whose derivative at `x` is multiplication by a
-positive real number preserves orientation at `x`. -/
+/-- For orientations of one-dimensional manifolds modelled on $`\mathbb{R}` which are the standard
+orientation of $`\mathbb{R}` at {lean}`x` and at {lean}`f x`, a map whose derivative at {lean}`x` is
+multiplication by a positive real number preserves orientation at {lean}`x`. -/
 theorem isOrientationPreservingAt_of_orientationAt_eq
     {o : Manifold.Orientation 𝓘(ℝ) N (Fin 1)} {o' : Manifold.Orientation 𝓘(ℝ) N' (Fin 1)}
     {f : N → N'} {x : N} (ho : o.orientationAt x = (Module.Basis.singleton (Fin 1) ℝ).orientation)
@@ -618,9 +639,9 @@ theorem isOrientationPreservingAt_of_orientationAt_eq
   -- On `ℝ`, the determinant of multiplication by `c` is `c`.
   exact hc.trans_eq ((LinearMap.det_ring (R := ℝ) _).trans (mul_one c)).symm
 
-/-- For orientations of one-dimensional manifolds modelled on `ℝ` which are the standard
-orientation of `ℝ` at `x` and at `f x`, a map whose derivative at `x` is multiplication by a
-negative real number reverses orientation at `x`. -/
+/-- For orientations of one-dimensional manifolds modelled on $`\mathbb{R}` which are the standard
+orientation of $`\mathbb{R}` at {lean}`x` and at {lean}`f x`, a map whose derivative at {lean}`x` is
+multiplication by a negative real number reverses orientation at {lean}`x`. -/
 theorem isOrientationReversingAt_of_orientationAt_eq
     {o : Manifold.Orientation 𝓘(ℝ) N (Fin 1)} {o' : Manifold.Orientation 𝓘(ℝ) N' (Fin 1)}
     {f : N → N'} {x : N} (ho : o.orientationAt x = (Module.Basis.singleton (Fin 1) ℝ).orientation)
@@ -636,7 +657,7 @@ theorem isOrientationReversingAt_of_orientationAt_eq
   -- On `ℝ`, the determinant of multiplication by `c` is `c`.
   exact ((LinearMap.det_ring (R := ℝ) _).trans (mul_one c)).trans_lt hc
 
-/-- Translations of `ℝ` preserve its standard orientation. -/
+/-- Translations of $`\mathbb{R}` preserve its standard orientation. -/
 theorem isOrientationPreservingAt_add_const (a t : ℝ) :
     IsOrientationPreservingAt real real (· + a) t :=
   isOrientationPreservingAt_of_orientationAt_eq (orientationAt_real t) (orientationAt_real _)
@@ -646,8 +667,9 @@ end RealLine
 
 section ModelSpace
 
-/-- The tangent orientation at `x` of an orientation of the model space `E`, read in `E` through
-the identification `NormedSpace.fromTangentSpace` of the tangent space at `x` with `E`. -/
+/-- The tangent orientation at {lean}`x` of an orientation of the model space {lean}`E`, read in
+{lean}`E` through the identification {name}`NormedSpace.fromTangentSpace` of the tangent space at
+{lean}`x` with {lean}`E`. -/
 private def modelOrientationAt (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (x : E) :
     _root_.Orientation ℝ E ι :=
   _root_.Orientation.map ι (NormedSpace.fromTangentSpace x).toLinearEquiv (o.orientationAt x)
@@ -656,7 +678,7 @@ private theorem modelOrientationAt_neg (o : Manifold.Orientation 𝓘(ℝ, E) E 
     modelOrientationAt (-o) x = -modelOrientationAt o x := by
   rw [modelOrientationAt, modelOrientationAt, orientationAt_neg, _root_.Orientation.map_neg]
 
-/-- An orientation of the connected model space `E`, read in `E`, has the same tangent
+/-- An orientation of the connected model space {lean}`E`, read in {lean}`E`, has the same tangent
 orientation at any two points. -/
 private theorem modelOrientationAt_eq (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (x y : E) :
     modelOrientationAt o x = modelOrientationAt o y := by
@@ -666,8 +688,9 @@ private theorem modelOrientationAt_eq (o : Manifold.Orientation 𝓘(ℝ, E) E �
   · rw [h, modelOrientationAt_neg, modelOrientationAt_neg]
     simp only [modelOrientationAt, map_orientationAt_model]
 
-/-- **An orientation of the model space is constant.** An orientation of the connected model space
-`E` has the same tangent orientation at any two points, the tangent spaces of `E` all being `E`. -/
+/-- *An orientation of the model space is constant.* An orientation of the connected model space
+{lean}`E` has the same tangent orientation at any two points, the tangent spaces of {lean}`E` all
+being {lean}`E`. -/
 theorem orientationAt_eq_orientationAt (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (x y : E) :
     o.orientationAt x = o.orientationAt y :=
   -- `NormedSpace.fromTangentSpace x` and `NormedSpace.fromTangentSpace y` are both the identity
@@ -675,10 +698,10 @@ theorem orientationAt_eq_orientationAt (o : Manifold.Orientation 𝓘(ℝ, E) E 
   (_root_.Orientation.map ι (NormedSpace.fromTangentSpace x).toLinearEquiv).injective
     (modelOrientationAt_eq o x y)
 
-/-- **Transporting the orientation of `M` through a map into the model space.** If a map `g` into
-the model space preserves the orientations `o` and `oE` at two points `y` and `z`, the derivatives
-of `g` there give a linear isomorphism of the tangent spaces at `y` and `z` which carries `o` at
-`y` to `o` at `z`. -/
+/-- *Transporting the orientation of {lean}`M` through a map into the model space.* If a map
+{lean}`g` into the model space preserves the orientations {lean}`o` and {lean}`oE` at two points
+{lean}`y` and {lean}`z`, the derivatives of {lean}`g` there give a linear isomorphism of the tangent
+spaces at {lean}`y` and {lean}`z` which carries {lean}`o` at {lean}`y` to {lean}`o` at {lean}`z`. -/
 theorem exists_linearEquiv_map_orientationAt [IsManifold I 1 M] {o : Manifold.Orientation I M ι}
     {oE : Manifold.Orientation 𝓘(ℝ, E) E ι} {g : M → E} {y z : M}
     (hy : IsOrientationPreservingAt o oE g y) (hz : IsOrientationPreservingAt o oE g z) :
@@ -695,8 +718,9 @@ theorem exists_linearEquiv_map_orientationAt [IsManifold I 1 M] {o : Manifold.Or
     rw [h, hy, orientationAt_eq_orientationAt oE (g y) (g z), ← hz]
     exact _root_.Orientation.map_symm_map _ _
 
-/-- The derivative of a continuous linear automorphism `L` of `E` at `x`, as an equivalence of
-tangent spaces: `L` itself, read through the identifications of the tangent spaces with `E`. -/
+/-- The derivative of a continuous linear automorphism {lean}`L` of {lean}`E` at {lean}`x`, as an
+equivalence of tangent spaces: {lean}`L` itself, read through the identifications of the tangent
+spaces with {lean}`E`. -/
 private def tangentEquiv (L : E ≃L[ℝ] E) (x : E) :
     TangentSpace 𝓘(ℝ, E) x ≃L[ℝ] TangentSpace 𝓘(ℝ, E) (L x) :=
   ((NormedSpace.fromTangentSpace x).trans L).trans (NormedSpace.fromTangentSpace (L x)).symm
@@ -709,8 +733,8 @@ private theorem coe_tangentEquiv (L : E ≃L[ℝ] E) (x : E) :
   ext v
   simp [tangentEquiv]
 
-/-- Read in `E`, the orientation carried along the derivative of `L` is the orientation carried
-along `L`. -/
+/-- Read in {lean}`E`, the orientation carried along the derivative of {lean}`L` is the orientation
+carried along {lean}`L`. -/
 private theorem map_tangentEquiv (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (L : E ≃L[ℝ] E)
     (x : E) :
     _root_.Orientation.map ι (NormedSpace.fromTangentSpace (L x)).toLinearEquiv
@@ -723,8 +747,8 @@ private theorem map_tangentEquiv (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (L
     simp [tangentEquiv]
   rw [← _root_.Orientation.map_trans, he, _root_.Orientation.map_trans, modelOrientationAt]
 
-/-- A continuous linear automorphism of `E` with positive determinant preserves every orientation
-of `E`, at every point. -/
+/-- A continuous linear automorphism of {lean}`E` with positive determinant preserves every
+orientation of {lean}`E`, at every point. -/
 theorem isOrientationPreservingAt_of_det_pos (o : Manifold.Orientation 𝓘(ℝ, E) E ι)
     (L : E ≃L[ℝ] E) (hL : 0 < LinearMap.det (L : E →ₗ[ℝ] E)) (x : E) :
     IsOrientationPreservingAt o o L x := by
@@ -735,8 +759,8 @@ theorem isOrientationPreservingAt_of_det_pos (o : Manifold.Orientation 𝓘(ℝ,
   apply (_root_.Orientation.map ι (NormedSpace.fromTangentSpace (L x)).toLinearEquiv).injective
   rw [map_tangentEquiv, ← modelOrientationAt, hL, modelOrientationAt_eq o x (L x)]
 
-/-- A continuous linear automorphism of `E` with negative determinant reverses every orientation
-of `E`, at every point. -/
+/-- A continuous linear automorphism of {lean}`E` with negative determinant reverses every
+orientation of {lean}`E`, at every point. -/
 theorem isOrientationReversingAt_of_det_neg (o : Manifold.Orientation 𝓘(ℝ, E) E ι)
     (L : E ≃L[ℝ] E) (hL : LinearMap.det (L : E →ₗ[ℝ] E) < 0) (x : E) :
     IsOrientationReversingAt o o L x := by
@@ -748,8 +772,8 @@ theorem isOrientationReversingAt_of_det_neg (o : Manifold.Orientation 𝓘(ℝ, 
   rw [map_tangentEquiv, _root_.Orientation.map_neg, ← modelOrientationAt, hL,
     modelOrientationAt_eq o x (L x)]
 
-/-- **A negative Jacobian determinant reverses orientation.** A map of a finite-dimensional
-real normed space with negative derivative determinant at `v` reverses every orientation there. -/
+/-- *A negative Jacobian determinant reverses orientation.* A map of a finite-dimensional real
+normed space with negative derivative determinant at {lean}`v` reverses every orientation there. -/
 theorem isOrientationReversingAt_of_det_fderiv_neg (o : Manifold.Orientation 𝓘(ℝ, E) E ι)
     {f : E → E} {v : E} (hdet : (fderiv ℝ f v).det < 0) : IsOrientationReversingAt o o f v := by
   let D : E ≃L[ℝ] E := (fderiv ℝ f v).toContinuousLinearEquivOfDetNeZero hdet.ne
@@ -768,9 +792,9 @@ theorem isOrientationReversingAt_real_neg
   rw [hneg, fderiv_neg, fderiv_id]
   simp [ContinuousLinearMap.det]
 
-/-- A map `f` of `E` with derivative `R` of negative determinant at `I z`, read in the model `H`
-through `I`, reverses the constant orientation of the model at `z` when `I z` and `f (I z)` lie in
-the interior of the range of `I`. -/
+/-- A map {lean}`f` of {lean}`E` with derivative {lean}`R` of negative determinant at {lean}`I z`,
+read in the model {lean}`H` through {lean}`I`, reverses the constant orientation of the model at
+{lean}`z` when {lean}`I z` and {lean}`f (I z)` lie in the interior of the range of {lean}`I`. -/
 theorem isOrientationReversingAt_modelWithCorners_symm_comp_comp_of_det_neg
     (μ : _root_.Orientation ℝ E ι) (hι : Fintype.card ι = Module.finrank ℝ E) {f : E → E}
     {R : E ≃L[ℝ] E} {z : H} (hf : HasFDerivAt f (R : E →L[ℝ] E) (I z))
@@ -804,8 +828,9 @@ theorem _root_.ContinuousLinearEquiv.isOrientationReversingAt_modelHomeomorph_if
     orientationAt_model, orientationAt_model]
   exact _root_.Orientation.map_eq_neg_iff_det_neg μ R.toLinearEquiv hι
 
-/-- Precomposing a map which reverses orientations at `L x` with a continuous linear automorphism
-`L` of `E` of negative determinant gives a map which preserves them at `x`. -/
+/-- Precomposing a map which reverses orientations at {lean}`L x` with a continuous linear
+automorphism {lean}`L` of {lean}`E` of negative determinant gives a map which preserves them at
+{lean}`x`. -/
 theorem isOrientationPreservingAt_comp_of_det_neg [IsManifold I 1 M]
     {oE : Manifold.Orientation 𝓘(ℝ, E) E ι} {oM : Manifold.Orientation I M ι} {e : E → M}
     {L : E ≃L[ℝ] E} {x : E} (he : IsOrientationReversingAt oE oM e (L x))
@@ -813,8 +838,9 @@ theorem isOrientationPreservingAt_comp_of_det_neg [IsManifold I 1 M]
     IsOrientationPreservingAt oE oM (e ∘ L) x :=
   he.comp (isOrientationReversingAt_of_det_neg oE L hL x)
 
-/-- Precomposing a map which preserves orientations at `L x` with a continuous linear automorphism
-`L` of `E` of negative determinant gives a map which reverses them at `x`. -/
+/-- Precomposing a map which preserves orientations at {lean}`L x` with a continuous linear
+automorphism {lean}`L` of {lean}`E` of negative determinant gives a map which reverses them at
+{lean}`x`. -/
 theorem isOrientationReversingAt_comp_of_det_neg [IsManifold I 1 M]
     {oE : Manifold.Orientation 𝓘(ℝ, E) E ι} {oM : Manifold.Orientation I M ι} {e : E → M}
     {L : E ≃L[ℝ] E} {x : E} (he : IsOrientationPreservingAt oE oM e (L x))
@@ -858,7 +884,8 @@ theorem isOrientationReversingAt_congrModel_right {I' J' : ModelWithCorners ℝ 
   subst h
   rw [congrModel_refl]
 
-/-- Casting an orientation along an equality of models gives an orientation preserved by `id`. -/
+/-- Casting an orientation along an equality of models gives an orientation preserved by {name}`id`.
+-/
 theorem isOrientationPreservingAt_id_congrModel {I J : ModelWithCorners ℝ E H} (h : I = J)
     [IsManifold I 1 M] [IsManifold J 1 M] (o : Orientation I M ι) (x : M) :
     IsOrientationPreservingAt o (o.congrModel h) id x := by
@@ -879,10 +906,10 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fin
 
 open Set
 
-/-- If `f` preserves the orientations of two lifts whose model orientations correspond under a
-continuous linear equivalence `C : E ≃ E'` of the model spaces, then the chart signs of the lifts
-compensate the sign of the coordinate Jacobian of `f` between any two preferred charts, read in
-`E` through `C`. -/
+/-- If {lean}`f` preserves the orientations of two lifts whose model orientations correspond under a
+continuous linear equivalence $`C : E \simeq E'` of the model spaces, then the chart signs of the
+lifts compensate the sign of the coordinate Jacobian of {lean}`f` between any two preferred charts,
+read in {lean}`E` through {lean}`C`. -/
 theorem signAt_mul_signAt_mul_det_pos
     (l : OrientationLift I M (Fin k)) (l' : OrientationLift J N (Fin k)) (C : E ≃L[ℝ] E')
     (hl : l'.modelOrientation =
@@ -973,8 +1000,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable {ι : Type*} [Fintype ι] {n : ℕ∞ω}
 
-/-- The subgroup of `Cⁿ` self-diffeomorphisms of `M`, for `n ≠ 0`, preserving the orientation `o`
-at every point. -/
+/-- The subgroup of $`C^n` self-diffeomorphisms of {lean}`M`, for $`n \ne 0`, preserving the
+orientation {lean}`o` at every point. -/
 def orientationPreservingSubgroup (hn : n ≠ 0) (o : TauCeti.Manifold.Orientation I M ι) :
     Subgroup (TauCeti.Diff I M n) where
   carrier := {f | ∀ x, TauCeti.Manifold.Orientation.IsOrientationPreservingAt o o f x}
@@ -986,7 +1013,8 @@ def orientationPreservingSubgroup (hn : n ≠ 0) (o : TauCeti.Manifold.Orientati
     rw [coe_inv]
     exact (hf (f.symm y)).diffeomorph_symm hn
 
-/-- Membership in the orientation-preserving subgroup is preservation of `o` at every point. -/
+/-- Membership in the orientation-preserving subgroup is preservation of {lean}`o` at every point.
+-/
 @[simp]
 theorem mem_orientationPreservingSubgroup_iff {hn : n ≠ 0}
     {o : TauCeti.Manifold.Orientation I M ι} {f : TauCeti.Diff I M n} :

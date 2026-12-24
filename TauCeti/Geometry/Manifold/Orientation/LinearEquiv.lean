@@ -10,53 +10,64 @@ public import TauCeti.Geometry.Manifold.Orientation.Atlas
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Orientation.Sign
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recharting manifold orientations along continuous linear equivalences
 
-Let `I : ModelWithCorners ℝ E H` be a real model with corners and `e : E ≃L[ℝ] F` a continuous
-linear equivalence. Replacing `I` by `I.transContinuousLinearEquiv e` changes the model vector
-space coordinates without changing the chart carrier `H`. Because within-range transition
-derivatives conjugate by `e` (`ModelWithCorners.fderivWithin_transContinuousLinearEquiv`), their
-determinants are unchanged (`LinearMap.det_conj`), even when `e` has negative determinant and at
-boundary or corner points. Consequently the orientation-preserving groupoid and the notion of an
-oriented atlas are invariant under `e`.
+Let $`I`, a {name}`ModelWithCorners` over $`\mathbb{R}` with model vector space $`E` and chart
+carrier $`H`, be a real model with corners and $`e`, a {name}`ContinuousLinearEquiv` over
+$`\mathbb{R}` from $`E` to $`F`, a continuous linear equivalence. Replacing $`I` by
+{name}`ModelWithCorners.transContinuousLinearEquiv` applied to $`I` and $`e` changes the model
+vector space coordinates without changing the chart carrier $`H`. Because within-range transition
+derivatives conjugate by $`e` ({name}`ModelWithCorners.fderivWithin_transContinuousLinearEquiv`),
+their determinants are unchanged ({name}`LinearMap.det_conj`), even when $`e` has negative
+determinant and at boundary or corner points. Consequently the orientation-preserving groupoid and
+the notion of an oriented atlas are invariant under $`e`.
 
-An orientation lift or manifold orientation on `(M, I)` transports along `e` by mapping its model
-orientation along `e.toLinearEquiv` while keeping the same source-indexed chart signs. The
-comparison diffeomorphism `ContinuousLinearEquiv.toTransContinuousLinearEquiv` (whose underlying
-map is `id`) always preserves this transported orientation, with orientation sign `1`.
+An orientation lift or manifold orientation on $`(M, I)` transports along $`e` by mapping its model
+orientation along {name}`ContinuousLinearEquiv.toLinearEquiv` of $`e` while keeping the same
+source-indexed chart signs. The comparison diffeomorphism
+{name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv` (whose underlying map is {name}`id`)
+always preserves this transported orientation, with orientation sign $`1`.
 
-By contrast, when an oriented atlas of `M` is oriented before and after recharting using a
-*separately fixed* model orientation (for instance the same orientation of `E` under an
-automorphism `e : E ≃L[ℝ] E`, or fixed basis orientations of `E` and `F`), the comparison
-diffeomorphism preserves or reverses orientation according to the sign of the real determinant of
-`e`, and its `orientationSign` equals `SignType.sign` of that determinant.
+By contrast, when an oriented atlas of $`M` is oriented before and after recharting using a
+_separately fixed_ model orientation (for instance the same orientation of $`E` under an
+automorphism $`e` (a {name}`ContinuousLinearEquiv` over $`\mathbb{R}` from $`E` to itself), or fixed
+basis orientations of $`E` and $`F`), the comparison diffeomorphism preserves or reverses
+orientation according to the sign of the real determinant of $`e`, and its
+{name (full := TauCeti.Manifold.Orientation.orientationSign)}`orientationSign` equals
+{name}`SignType.sign` of that determinant.
 
 ## Main definitions
 
-* `TauCeti.Manifold.OrientationLift.transContinuousLinearEquiv`,
-  `TauCeti.Manifold.Orientation.transContinuousLinearEquiv`: transport an orientation lift or
-  manifold orientation along `e : E ≃L[ℝ] F`.
+* {forward}`TauCeti.Manifold.OrientationLift.transContinuousLinearEquiv`,
+  {forward}`TauCeti.Manifold.Orientation.transContinuousLinearEquiv`: transport an orientation lift
+  or manifold orientation along $`e`, a {name}`ContinuousLinearEquiv` over $`\mathbb{R}` from $`E`
+  to $`F`,.
 
 ## Main results
 
-* `TauCeti.orientationPreservingGroupoid_transContinuousLinearEquiv`,
-  `TauCeti.isOrientedAtlas_transContinuousLinearEquiv_iff`: invariance of orientation-preserving
-  coordinate changes and oriented atlases under `e : E ≃L[ℝ] F`.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv`,
-  `TauCeti.Manifold.Orientation.orientationSign_id_transContinuousLinearEquiv`: real recharting
-  preserves the transported orientation.
-* `TauCeti.IsOrientedAtlas.orientation_transContinuousLinearEquiv`: transporting the orientation
-  determined by an oriented atlas and `model` gives the orientation determined by `map e model`.
-* `TauCeti.IsOrientedAtlas.orientationSign_toTransContinuousLinearEquiv`,
-  `TauCeti.IsOrientedAtlas.orientationSign_toTransContinuousLinearEquiv_basis`: comparison with a
-  separately fixed model orientation has the sign of the real determinant of `e`.
+* {forward}`TauCeti.orientationPreservingGroupoid_transContinuousLinearEquiv`,
+  {forward}`TauCeti.isOrientedAtlas_transContinuousLinearEquiv_iff`: invariance of
+  orientation-preserving coordinate changes and oriented atlases under $`e`, a
+  {name}`ContinuousLinearEquiv` over $`\mathbb{R}` from $`E` to $`F`,.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv`,
+  {forward}`TauCeti.Manifold.Orientation.orientationSign_id_transContinuousLinearEquiv`: real
+  recharting preserves the transported orientation.
+* {forward}`TauCeti.IsOrientedAtlas.orientation_transContinuousLinearEquiv`: transporting the
+  orientation determined by an oriented atlas and $`\mathit{model}` gives the orientation determined
+  by {name}`Orientation.map` applied to $`e` and $`\mathit{model}`.
+* {forward}`TauCeti.IsOrientedAtlas.orientationSign_toTransContinuousLinearEquiv`,
+  {forward}`TauCeti.IsOrientedAtlas.orientationSign_toTransContinuousLinearEquiv_basis`: comparison
+  with a separately fixed model orientation has the sign of the real determinant of $`e`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Volume I, Chapter I.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition, Chapters 15 and 17.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Volume I, Chapter I.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition, Chapters 15 and 17.
 -/
 
 public section
@@ -76,9 +87,9 @@ variable {E F H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
 
-/-- Recharting the model along a continuous linear equivalence `e : E ≃L[ℝ] F` leaves
-`OrientationPreservingOn` unchanged, regardless of the sign of the determinant of `e`: transition
-derivatives conjugate by `e`. -/
+/-- Recharting the model along a continuous linear equivalence {lean}`e : E ≃L[ℝ] F` leaves
+{name}`OrientationPreservingOn` unchanged, regardless of the sign of the determinant of {lean}`e`:
+transition derivatives conjugate by {lean}`e`. -/
 @[simp]
 theorem orientationPreservingOn_transContinuousLinearEquiv_iff (e : E ≃L[ℝ] F) {f : H → H}
     {s : Set H} :
@@ -138,9 +149,9 @@ variable {E F G H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fini
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [Fintype ι]
 
-/-- Transport an orientation lift along a continuous linear equivalence `e : E ≃L[ℝ] F` of model
-spaces: its model orientation is mapped along `e.toLinearEquiv` and its chart signs are kept
-unchanged. -/
+/-- Transport an orientation lift along a continuous linear equivalence {lean}`e : E ≃L[ℝ] F` of
+model spaces: its model orientation is mapped along {lean}`e.toLinearEquiv` and its chart signs are
+kept unchanged. -/
 def transContinuousLinearEquiv (o : OrientationLift I M ι) (e : E ≃L[ℝ] F) :
     OrientationLift (I.transContinuousLinearEquiv e) M ι where
   modelOrientation := _root_.Orientation.map ι e.toLinearEquiv o.modelOrientation
@@ -230,7 +241,7 @@ variable {E F G H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fini
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [Fintype ι]
 
-/-- Transport a manifold orientation along a continuous linear equivalence `e : E ≃L[ℝ] F` of
+/-- Transport a manifold orientation along a continuous linear equivalence {lean}`e : E ≃L[ℝ] F` of
 model spaces. -/
 def transContinuousLinearEquiv (o : Orientation I M ι) (e : E ≃L[ℝ] F) :
     Orientation (I.transContinuousLinearEquiv e) M ι :=
@@ -373,8 +384,8 @@ private theorem map_tangentEquivTrans_orientationAt (o : Orientation I M ι) (e 
       OrientationLift.chartOrientation_transContinuousLinearEquiv]
     congr 1
 
-/-- The derivative of `id : M → M` from `(M, I)` to `(M, I.transContinuousLinearEquiv e)` carries
-each tangent orientation of `o` to that of `o.transContinuousLinearEquiv e`. -/
+/-- The derivative of $`id : M \to M` from $`(M, I)` to {lean}`(M, I.transContinuousLinearEquiv e)`
+carries each tangent orientation of {lean}`o` to that of {lean}`o.transContinuousLinearEquiv e`. -/
 theorem map_orientationAt_id_transContinuousLinearEquiv (o : Orientation I M ι) (e : E ≃L[ℝ] F)
     (x : M) (D : TangentSpace I x ≃L[ℝ] TangentSpace (I.transContinuousLinearEquiv e) x)
     (hD : (D : TangentSpace I x →L[ℝ] TangentSpace (I.transContinuousLinearEquiv e) x) =
@@ -387,7 +398,7 @@ theorem map_orientationAt_id_transContinuousLinearEquiv (o : Orientation I M ι)
   rw [hDeq]
   exact map_tangentEquivTrans_orientationAt o e x
 
-/-- The identity map from `(M, I)` to `(M, I.transContinuousLinearEquiv e)` preserves the
+/-- The identity map from $`(M, I)` to {lean}`(M, I.transContinuousLinearEquiv e)` preserves the
 transported orientation at every point, including boundary and corner points. -/
 @[simp]
 theorem isOrientationPreservingAt_id_transContinuousLinearEquiv (o : Orientation I M ι)
@@ -399,8 +410,8 @@ theorem isOrientationPreservingAt_id_transContinuousLinearEquiv (o : Orientation
     (I.mfderiv_id_transContinuousLinearEquiv e x).symm).2
     (map_tangentEquivTrans_orientationAt o e x)
 
-/-- The identity map from `(M, I.transContinuousLinearEquiv e)` back to `(M, I)` preserves
-orientation from `o.transContinuousLinearEquiv e` to `o`. -/
+/-- The identity map from {lean}`(M, I.transContinuousLinearEquiv e)` back to $`(M, I)` preserves
+orientation from {lean}`o.transContinuousLinearEquiv e` to {lean}`o`. -/
 @[simp]
 theorem isOrientationPreservingAt_id_transContinuousLinearEquiv_symm
     (o : Orientation I M ι) (e : E ≃L[ℝ] F) (x : M) :
@@ -416,7 +427,8 @@ theorem isOrientationPreservingAt_id_transContinuousLinearEquiv_symm
       I.transContinuousLinearEquiv_refl] at h
   exact (isOrientationPreservingAt_id_transContinuousLinearEquiv o e x).of_comp hcomp hid_symm
 
-/-- The orientation sign of `id : M → M` from `o` to `o.transContinuousLinearEquiv e` is `1`. -/
+/-- The orientation sign of $`id : M \to M` from {lean}`o` to {lean}`o.transContinuousLinearEquiv e`
+is $`1`. -/
 @[simp]
 theorem orientationSign_id_transContinuousLinearEquiv (o : Orientation I M ι) (e : E ≃L[ℝ] F)
     (x : M) :
@@ -424,8 +436,9 @@ theorem orientationSign_id_transContinuousLinearEquiv (o : Orientation I M ι) (
   orientationSign_of_isOrientationPreservingAt
     (isOrientationPreservingAt_id_transContinuousLinearEquiv o e x)
 
-/-- `o.transContinuousLinearEquiv e` is the unique orientation of
-`(M, I.transContinuousLinearEquiv e)` from which `id : M → M` preserves orientation everywhere. -/
+/-- {lean}`o.transContinuousLinearEquiv e` is the unique orientation of
+{lean}`(M, I.transContinuousLinearEquiv e)` from which $`id : M \to M` preserves orientation
+everywhere. -/
 theorem eq_transContinuousLinearEquiv_iff_id (o : Orientation I M ι) (e : E ≃L[ℝ] F)
     {o' : Orientation (I.transContinuousLinearEquiv e) M ι} :
     o' = o.transContinuousLinearEquiv e ↔
@@ -446,9 +459,10 @@ variable {E F H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finite
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {n : ℕ∞ω} [NeZero n] [Fintype ι]
 
-/-- Transporting the manifold orientation determined by an oriented atlas `A` and a model
-orientation `model` along `e : E ≃L[ℝ] F` gives the manifold orientation determined by `A` (as an
-oriented atlas for `I.transContinuousLinearEquiv e`) and `Orientation.map ι e.toLinearEquiv model`.
+/-- Transporting the manifold orientation determined by an oriented atlas {lean}`A` and a model
+orientation {lean}`model` along {lean}`e : E ≃L[ℝ] F` gives the manifold orientation determined by
+{lean}`A` (as an oriented atlas for {lean}`I.transContinuousLinearEquiv e`) and
+{lean}`Orientation.map ι e.toLinearEquiv model`.
 -/
 theorem IsOrientedAtlas.orientation_transContinuousLinearEquiv
     {A : Set (OpenPartialHomeomorph M H)} (hA : IsOrientedAtlas I n A)
@@ -490,9 +504,9 @@ theorem IsOrientedAtlas.orientation_transContinuousLinearEquiv
 
 section SelfEquiv
 
-/-- When `e : E ≃L[ℝ] E` has positive determinant, transporting the orientation of an oriented
-atlas with model orientation `model` gives the orientation of that atlas for the same fixed model
-orientation `model`. -/
+/-- When {lean}`e : E ≃L[ℝ] E` has positive determinant, transporting the orientation of an oriented
+atlas with model orientation {lean}`model` gives the orientation of that atlas for the same fixed
+model orientation {lean}`model`. -/
 theorem IsOrientedAtlas.orientation_transContinuousLinearEquiv_eq_of_det_pos
     {A : Set (OpenPartialHomeomorph M H)} (hA : IsOrientedAtlas I n A)
     (model : _root_.Orientation ℝ E ι) (hι : Fintype.card ι = finrank ℝ E) {e : E ≃L[ℝ] E}
@@ -503,9 +517,9 @@ theorem IsOrientedAtlas.orientation_transContinuousLinearEquiv_eq_of_det_pos
   congr 1
   exact (_root_.Orientation.map_eq_iff_det_pos model e.toLinearEquiv hι).2 he
 
-/-- When `e : E ≃L[ℝ] E` has negative determinant, transporting the orientation of an oriented
-atlas with model orientation `model` gives the opposite of the orientation of that atlas for the
-fixed model orientation `model`. -/
+/-- When {lean}`e : E ≃L[ℝ] E` has negative determinant, transporting the orientation of an oriented
+atlas with model orientation {lean}`model` gives the opposite of the orientation of that atlas for
+the fixed model orientation {lean}`model`. -/
 theorem IsOrientedAtlas.orientation_transContinuousLinearEquiv_eq_neg_of_det_neg
     {A : Set (OpenPartialHomeomorph M H)} (hA : IsOrientedAtlas I n A)
     (model : _root_.Orientation ℝ E ι) (hι : Fintype.card ι = finrank ℝ E) {e : E ≃L[ℝ] E}
@@ -516,8 +530,9 @@ theorem IsOrientedAtlas.orientation_transContinuousLinearEquiv_eq_neg_of_det_neg
     (_root_.Orientation.map_eq_neg_iff_det_neg model e.toLinearEquiv hι).2 he,
     IsOrientedAtlas.orientation_neg]
 
-/-- Against a separately fixed model orientation `model` on `E`, `toTransContinuousLinearEquiv`
-preserves orientation when `0 < LinearMap.det e`. -/
+/-- Against a separately fixed model orientation {lean}`model` on {lean}`E`,
+{name (full := ContinuousLinearEquiv.toTransContinuousLinearEquiv)}`toTransContinuousLinearEquiv`
+preserves orientation when {lean}`0 < LinearMap.det (e : E →ₗ[ℝ] E)`. -/
 theorem IsOrientedAtlas.isOrientationPreservingAt_toTransContinuousLinearEquiv_of_det_pos
     {m : ℕ∞ω} {A : Set (OpenPartialHomeomorph M H)}
     (hA : IsOrientedAtlas I n A) (model : _root_.Orientation ℝ E ι)
@@ -529,8 +544,9 @@ theorem IsOrientedAtlas.isOrientationPreservingAt_toTransContinuousLinearEquiv_o
   rw [← hA.orientation_transContinuousLinearEquiv_eq_of_det_pos model hι he]
   exact Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv _ e x
 
-/-- Against a separately fixed model orientation `model` on `E`, `toTransContinuousLinearEquiv`
-reverses orientation when `LinearMap.det e < 0`. -/
+/-- Against a separately fixed model orientation {lean}`model` on {lean}`E`,
+{name (full := ContinuousLinearEquiv.toTransContinuousLinearEquiv)}`toTransContinuousLinearEquiv`
+reverses orientation when {lean}`LinearMap.det (e : E →ₗ[ℝ] E) < 0`. -/
 theorem IsOrientedAtlas.isOrientationReversingAt_toTransContinuousLinearEquiv_of_det_neg
     {m : ℕ∞ω} {A : Set (OpenPartialHomeomorph M H)}
     (hA : IsOrientedAtlas I n A) (model : _root_.Orientation ℝ E ι)
@@ -543,8 +559,9 @@ theorem IsOrientedAtlas.isOrientationReversingAt_toTransContinuousLinearEquiv_of
     ← hA.orientation_transContinuousLinearEquiv_eq_neg_of_det_neg model hι he]
   exact Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv _ e x
 
-/-- Against a separately fixed model orientation `model` on `E`, the orientation sign of
-`toTransContinuousLinearEquiv` at every point is the sign of the real determinant of `e`. -/
+/-- Against a separately fixed model orientation {lean}`model` on {lean}`E`, the orientation sign of
+{name (full := ContinuousLinearEquiv.toTransContinuousLinearEquiv)}`toTransContinuousLinearEquiv` at
+every point is the sign of the real determinant of {lean}`e`. -/
 theorem IsOrientedAtlas.orientationSign_toTransContinuousLinearEquiv
     {m : ℕ∞ω} {A : Set (OpenPartialHomeomorph M H)}
     (hA : IsOrientedAtlas I n A) (model : _root_.Orientation ℝ E ι)
@@ -561,9 +578,10 @@ theorem IsOrientedAtlas.orientationSign_toTransContinuousLinearEquiv
       (hA.isOrientationPreservingAt_toTransContinuousLinearEquiv_of_det_pos model hι hpos x),
       sign_pos hpos, SignType.coe_one]
 
-/-- When the given atlas is oriented, comparing the orientations represented by `ofHasGroupoid`
-with the same fixed model orientation `model` before and after recharting along `e : E ≃L[ℝ] E` has
-orientation sign equal to the sign of `LinearMap.det e`. -/
+/-- When the given atlas is oriented, comparing the orientations represented by
+{name (full := TauCeti.Manifold.OrientationLift.ofHasGroupoid)}`ofHasGroupoid` with the same fixed
+model orientation {lean}`model` before and after recharting along {lean}`e : E ≃L[ℝ] E` has
+orientation sign equal to the sign of {lean}`LinearMap.det (e : E →ₗ[ℝ] E)`. -/
 theorem Manifold.OrientationLift.orientationSign_toTransContinuousLinearEquiv_ofHasGroupoid
     {m : ℕ∞ω} [HasGroupoid M (orientationPreservingGroupoid I)]
     (model : _root_.Orientation ℝ E ι) (hι : Fintype.card ι = finrank ℝ E)
@@ -583,9 +601,10 @@ section BasisSign
 
 variable [DecidableEq ι]
 
-/-- Given bases `bE` of `E` and `bF` of `F`, `toTransContinuousLinearEquiv` along `e : E ≃L[ℝ] F`
-preserves the orientations determined by `bE.orientation` and `bF.orientation` when the matrix of
-`e` in those bases has positive determinant. -/
+/-- Given bases {lean}`bE` of {lean}`E` and {lean}`bF` of {lean}`F`,
+{name (full := ContinuousLinearEquiv.toTransContinuousLinearEquiv)}`toTransContinuousLinearEquiv`
+along {lean}`e : E ≃L[ℝ] F` preserves the orientations determined by {lean}`bE.orientation` and
+{lean}`bF.orientation` when the matrix of {lean}`e` in those bases has positive determinant. -/
 theorem IsOrientedAtlas.isOrientationPreservingAt_toTransContinuousLinearEquiv_basis_of_det_pos
     {m : ℕ∞ω} {A : Set (OpenPartialHomeomorph M H)}
     (hA : IsOrientedAtlas I n A) (bE : Module.Basis ι ℝ E) (bF : Module.Basis ι ℝ F)
@@ -610,9 +629,10 @@ theorem IsOrientedAtlas.isOrientationPreservingAt_toTransContinuousLinearEquiv_b
   rw [ho]
   exact Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv _ e x
 
-/-- Given bases `bE` of `E` and `bF` of `F`, `toTransContinuousLinearEquiv` along `e : E ≃L[ℝ] F`
-reverses the orientations determined by `bE.orientation` and `bF.orientation` when the matrix of
-`e` in those bases has negative determinant. -/
+/-- Given bases {lean}`bE` of {lean}`E` and {lean}`bF` of {lean}`F`,
+{name (full := ContinuousLinearEquiv.toTransContinuousLinearEquiv)}`toTransContinuousLinearEquiv`
+along {lean}`e : E ≃L[ℝ] F` reverses the orientations determined by {lean}`bE.orientation` and
+{lean}`bF.orientation` when the matrix of {lean}`e` in those bases has negative determinant. -/
 theorem IsOrientedAtlas.isOrientationReversingAt_toTransContinuousLinearEquiv_basis_of_det_neg
     {m : ℕ∞ω} {A : Set (OpenPartialHomeomorph M H)}
     (hA : IsOrientedAtlas I n A) (bE : Module.Basis ι ℝ E) (bF : Module.Basis ι ℝ F)
@@ -637,9 +657,10 @@ theorem IsOrientedAtlas.isOrientationReversingAt_toTransContinuousLinearEquiv_ba
   rw [← Manifold.Orientation.isOrientationPreservingAt_neg_right, ho]
   exact Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv _ e x
 
-/-- Given bases `bE` of `E` and `bF` of `F`, the orientation sign of `toTransContinuousLinearEquiv`
-between the orientations determined by `bE.orientation` and `bF.orientation` equals the sign of
-`(LinearMap.toMatrix bE bF e).det`. -/
+/-- Given bases {lean}`bE` of {lean}`E` and {lean}`bF` of {lean}`F`, the orientation sign of
+{name (full := ContinuousLinearEquiv.toTransContinuousLinearEquiv)}`toTransContinuousLinearEquiv`
+between the orientations determined by {lean}`bE.orientation` and {lean}`bF.orientation` equals the
+sign of {lean}`(LinearMap.toMatrix bE bF e).det`. -/
 theorem IsOrientedAtlas.orientationSign_toTransContinuousLinearEquiv_basis
     {m : ℕ∞ω} {A : Set (OpenPartialHomeomorph M H)}
     (hA : IsOrientedAtlas I n A) (bE : Module.Basis ι ℝ E) (bF : Module.Basis ι ℝ F)

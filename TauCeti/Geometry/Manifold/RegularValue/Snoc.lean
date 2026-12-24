@@ -8,16 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Appending a function to a regular family
 
-A point `x` is a regular point of a family `F = (F₁, …, F_k) : M → 𝕜ᵏ` of functions on a manifold
-when the differentials `dF_i(x)` are independent. This file shows that appending a function `g`
-keeps `x` regular as soon as the differential of `g` at `x` does not vanish on some vector of
-`ker dF_x` (`TauCeti.IsRegularPoint.finSnoc`): the family `(F₁, …, F_k, g)` then has independent
-differentials. This is how families of independent functions, such as involutive families on a
-symplectic manifold, are enlarged one function at a time.
+A point $`x` is a regular point of a family $`F = (F_1, \ldots, F_k) : M \to \mathbb{k}^k` of
+functions on a manifold when the differentials $`dF_i(x)` are independent. This file shows that
+appending a function $`g` keeps $`x` regular as soon as the differential of $`g` at $`x` does not
+vanish on some vector of $`\ker dF_x` ({forward}`TauCeti.IsRegularPoint.finSnoc`): the family
+$`(F_1, \ldots, F_k, g)` then has independent differentials. This is how families of independent
+functions, such as involutive families on a symplectic manifold, are enlarged one function at a
+time.
 -/
 
 public section
@@ -29,9 +33,9 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
 
 namespace TauCeti
 
-/-- **Appending a function to a regular family.** If `x` is a regular point of
-`F = (F₁, …, F_k)` and the differential of `g` at `x` does not vanish on some vector of
-`ker dF_x`, then `x` is a regular point of `(F₁, …, F_k, g)`. -/
+/-- *Appending a function to a regular family.* If {lean}`x` is a regular point of
+$`F = (F_1, \ldots, F_k)` and the differential of {lean}`g` at {lean}`x` does not vanish on some
+vector of $`\ker dF_x`, then {lean}`x` is a regular point of $`(F_1, \ldots, F_k, g)`. -/
 theorem IsRegularPoint.finSnoc {F : M → Fin k → 𝕜} {g : M → 𝕜} {x : M}
     (hF : IsRegularPoint I 𝓘(𝕜, Fin k → 𝕜) F x) (hg : MDifferentiableAt I 𝓘(𝕜) g x)
     {w : TangentSpace I x} (hw : w ∈ (mfderiv I 𝓘(𝕜, Fin k → 𝕜) F x).ker)

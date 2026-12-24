@@ -9,15 +9,19 @@ public import TauCeti.Geometry.Manifold.Cone
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.WarpedProd
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian cone metric
 
-This file constructs `Bundle.ContMDiffRiemannianMetric.cone`, the intrinsic `C^n` warped
-metric `dr² + r²g` on `radiusDomain × M`, its inner-product formula, and its `IsWarpedProduct`
-identification. It also proves that the radial vector has unit norm in the inherited real metric.
-Use `open scoped TauCeti` to install that radial metric via
-`TauCeti.Manifold.instRiemannianBundleOpen`.
+This file constructs {forward}`Bundle.ContMDiffRiemannianMetric.cone`, the intrinsic $`C^n` warped
+metric $`dr^2 + r^2g` on {forward_lean (ns := TauCeti.Manifold.Cone)}`radiusDomain × M`, its
+inner-product formula, and its {name}`TauCeti.Manifold.IsWarpedProduct` identification. It also
+proves that the radial vector has unit norm in the inherited real metric.
+Use {syntax command}`open scoped TauCeti` to install that radial metric via
+{name}`TauCeti.Manifold.instRiemannianBundleOpen`.
 
 The induced-metric identity for a spherical isometric immersion is downstream motivation;
 this file constructs the intrinsic metric without an immersion hypothesis.
@@ -56,7 +60,7 @@ variable
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] {n : ℕ∞ω}
 
-/-- The `C^n` warped metric `dr²+r²g` on the positive-radius cone parameter domain. -/
+/-- The $`C^n` warped metric $`dr^2+r^2g` on the positive-radius cone parameter domain. -/
 def cone (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) :
     ContMDiffRiemannianMetric ((𝓘(ℝ)).prod I) n (ℝ × E)
       (fun p : radiusDomain × M ↦ TangentSpace ((𝓘(ℝ)).prod I) p) :=

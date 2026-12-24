@@ -10,16 +10,20 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Curvature
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
-/-!
-# Nonnegative Ricci curvature does not suffice in Frankel's theorem: `S² × S¹`
+set_option doc.verso true
 
-Give `S² × S¹` the product of the round metrics. Its Ricci tensor is the sum of those of the
-factors, `Ric = g_{S²} + 0`, since the round two-sphere has `Ric = g` and a circle has `Ric = 0`.
-So `Ric ≥ 0`, and `Ric(∂_θ, ∂_θ) = 0` for the unit vector `∂_θ` of the circle. The slices
-`S² × {θ₁}` and `S² × {θ₂}`, `θ₁ ≠ θ₂`, are totally geodesic, hence minimal, isometrically embedded
-closed surfaces of the compact manifold `S² × S¹`, and they do not meet. Every hypothesis of
-Frankel's theorem holds except the positivity of the Ricci curvature, which cannot be weakened to
-`Ric ≥ 0`.
+/-!
+# Nonnegative Ricci curvature does not suffice in Frankel's theorem: $`S^2 \times S^1`
+
+Give $`S^2 \times S^1` the product of the round metrics. Its Ricci tensor is the sum of those of the
+factors, $`\operatorname{Ric} = g_{S^2} + 0`, since the round two-sphere has
+$`\operatorname{Ric} = g` and a circle has $`\operatorname{Ric} = 0`. So
+$`\operatorname{Ric} \ge 0`, and $`\operatorname{Ric}(\partial_\theta, \partial_\theta) = 0` for the
+unit vector $`\partial_\theta` of the circle. The slices $`S^2 \times \{\theta_1\}` and
+$`S^2 \times \{\theta_2\}`, $`\theta_1 \ne \theta_2`, are totally geodesic, hence minimal,
+isometrically embedded closed surfaces of the compact manifold $`S^2 \times S^1`, and they do not
+meet. Every hypothesis of Frankel's theorem holds except the positivity of the Ricci curvature,
+which cannot be weakened to $`\operatorname{Ric} \ge 0`.
 
 The embeddedness, closedness and compactness above describe the geometric context. The theorems
 below certify minimal isometric immersion, disjointness and the two Ricci claims.
@@ -27,10 +31,10 @@ below certify minimal isometric immersion, disjointness and the two Ricci claims
 ## References
 
 Adapted from Giada Franz's formalization in
-ColdingMinicozziTheory at commit `06591152bd92`.
+ColdingMinicozziTheory at commit 06591152bd92.
 https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/06591152bd92
 
-* T. Frankel, *On the fundamental group of a compact minimal submanifold*,
+* T. Frankel, _On the fundamental group of a compact minimal submanifold_,
   Ann. of Math. (2) 83 (1966), 68–73, doi:10.2307/1970471.
 -/
 
@@ -49,15 +53,15 @@ local notation "S²" => sphere (0 : E₃) 1
 local notation "S¹" => sphere (0 : E₂) 1
 local notation "I" => ModelWithCorners.prod (𝓡 2) (𝓡 1)
 
-/-- `ℝ³` has dimension `2 + 1`, so its unit sphere is a surface. -/
+/-- $`\mathbb{R}^3` has dimension $`2 + 1`, so its unit sphere is a surface. -/
 local instance instFactFinrankThreeSphereCircle : Fact (finrank ℝ E₃ = 2 + 1) :=
   ⟨by simp⟩
 
-/-- `ℝ²` has dimension `1 + 1`, so its unit sphere is a curve. -/
+/-- $`\mathbb{R}^2` has dimension $`1 + 1`, so its unit sphere is a curve. -/
 local instance instFactFinrankTwoSphereCircle : Fact (finrank ℝ E₂ = 1 + 1) :=
   ⟨by simp⟩
 
-/-- The Ricci tensor of `S² × S¹` is the round metric of the factor `S²`. -/
+/-- The Ricci tensor of $`S^2 \times S^1` is the round metric of the factor $`S^2`. -/
 theorem ricciTensor_eq (p : S² × S¹) (u v : TangentSpace I p) :
     (leviCivitaConnection I (S² × S¹)).ricciTensor p u v =
       ⟪(tangentSpaceProdEquiv p u).1, (tangentSpaceProdEquiv p v).1⟫_ℝ := by
@@ -66,13 +70,13 @@ theorem ricciTensor_eq (p : S² × S¹) (u v : TangentSpace I p) :
   rw [ricciTensor_leviCivitaConnection_prod, ricciTensor_sphere, ricciTensor_sphere,
     hSphere, hCircle, one_mul, zero_mul, add_zero]
 
-/-- The Ricci curvature of `S² × S¹` is nonnegative. -/
+/-- The Ricci curvature of $`S^2 \times S^1` is nonnegative. -/
 theorem ricciTensor_nonneg (p : S² × S¹) (v : TangentSpace I p) :
     0 ≤ (leviCivitaConnection I (S² × S¹)).ricciTensor p v v := by
   rw [ricciTensor_eq]
   exact real_inner_self_nonneg
 
-/-- The Ricci curvature of `S² × S¹` vanishes in the directions of the circle. -/
+/-- The Ricci curvature of $`S^2 \times S^1` vanishes in the directions of the circle. -/
 theorem ricciTensor_tangentSpaceProdEquiv_symm_zero_mk (p : S² × S¹)
     (w : TangentSpace (𝓡 1) p.2) :
     (leviCivitaConnection I (S² × S¹)).ricciTensor p ((tangentSpaceProdEquiv p).symm (0, w))
@@ -80,7 +84,7 @@ theorem ricciTensor_tangentSpaceProdEquiv_symm_zero_mk (p : S² × S¹)
   rw [ricciTensor_eq, ContinuousLinearEquiv.apply_symm_apply]
   exact inner_zero_left _
 
-/-- The Ricci curvature of `S² × S¹` is not positive. -/
+/-- The Ricci curvature of $`S^2 \times S^1` is not positive. -/
 theorem not_forall_ricciTensor_pos :
     ¬ ∀ (p : S² × S¹) (v : TangentSpace I p), v ≠ 0 →
       0 < (leviCivitaConnection I (S² × S¹)).ricciTensor p v v := by
@@ -114,7 +118,7 @@ theorem isMinimalImmersion_prodMk_const_and_ricciTensor_nonneg_and_not_forall_po
       rintro _ ⟨x₁, rfl⟩ ⟨x₂, hx⟩
       exact h (congrArg Prod.snd hx).symm⟩
 
-/-- There exist two disjoint minimal isometric sphere slices in `S² × S¹`, whose Ricci
+/-- There exist two disjoint minimal isometric sphere slices in $`S^2 \times S^1`, whose Ricci
 curvature is nonnegative but not positive. -/
 theorem
     exists_isMinimalImmersion_prodMk_const_and_ricciTensor_nonneg_and_not_forall_pos_and_disjoint :

@@ -9,18 +9,21 @@ public import TauCeti.Geometry.Manifold.Orientation.Cover.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Instances.Comap.Basic
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical orientation of the smooth orientation cover
 
 The orientation cover receives its smooth structure by pulling charts back along its covering
-projection. At a point `(x, o)`, its canonical tangent orientation is the inverse image of `o`
-under the derivative of the projection. Thus the projection carries that tangent orientation
-to the orientation recorded by the point, even when the base manifold is not orientable.
-The deck involution is a smooth diffeomorphism reversing this canonical orientation. The section
-`x ↦ (x, oₓ)` of the cover given by an orientation `o` of `M` is smooth
-(`TauCeti.Manifold.OrientationCover.contMDiff_coverSection`) and carries `o` to the canonical
-orientation.
+projection. At a point $`(x, o)`, its canonical tangent orientation is the inverse image of $`o`
+under the derivative of the projection. Thus the projection carries that tangent orientation to the
+orientation recorded by the point, even when the base manifold is not orientable. The deck
+involution is a smooth diffeomorphism reversing this canonical orientation. The section
+$`x \mapsto (x, o_x)` of the cover given by an orientation $`o` of $`M` is smooth
+({forward}`TauCeti.Manifold.OrientationCover.contMDiff_coverSection`) and carries $`o` to the
+canonical orientation.
 
 The construction works for every finite-dimensional real model with corners. It uses the
 existing topology of the orientation cover and the chart-pullback construction for local
@@ -28,7 +31,7 @@ homeomorphisms, rather than putting the sigma topology on the family of tangent 
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, GTM 218, Springer, 2013,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, GTM 218, Springer, 2013,
   Chapter 15, The Orientation Covering.
 -/
 
@@ -66,7 +69,7 @@ theorem extChartAt_apply (p q : OrientationCover I M) :
     extChartAt I p q = extChartAt I p.proj q.proj :=
   (isCoveringMap_proj I M).isLocalHomeomorph.extChartAt_chartedSpaceComap_apply p q
 
-/-- The orientation cover of a `C^n` manifold is a `C^n` manifold. -/
+/-- The orientation cover of a $`C^n` manifold is a $`C^n` manifold. -/
 instance instIsManifold {n : ℕ∞ω} [IsManifold I n M] :
     IsManifold I n (OrientationCover I M) :=
   (isCoveringMap_proj I M).isLocalHomeomorph.isManifold_chartedSpaceComap
@@ -144,12 +147,12 @@ private def tautologicalTangentOrientation :
     exact (VectorBundleOrientationCover.mem_sheet_iff.mp hq).choose_spec
 
 /-- The canonical orientation of the orientation cover: the derivative of the projection at
-`(x, o)` transports its tangent orientation to `o`. -/
+$`(x, o)` transports its tangent orientation to $`o`. -/
 def canonicalOrientation : Orientation I (OrientationCover I M) (Fin (finrank ℝ E)) :=
   Orientation.ofVectorBundleOrientation (Module.finBasis ℝ E).orientation (Fintype.card_fin _)
     tautologicalTangentOrientation
 
-/-- The tangent orientation of the cover at `(x, o)` is the pullback of `o` through the
+/-- The tangent orientation of the cover at $`(x, o)` is the pullback of $`o` through the
 derivative of the projection. This formula is independent of the equivalence representing it. -/
 theorem orientationAt_canonicalOrientation (p : OrientationCover I M)
     (D : TangentSpace I p ≃L[ℝ] TangentSpace I p.proj)
@@ -222,9 +225,9 @@ theorem isOrientationReversingAt_deck (p : OrientationCover I M) :
   rw [hlin, map_orientationAt_canonicalOrientation p _ (projDerivEquiv_coe _)]
   exact ((congrArg Neg.neg ho).trans (neg_neg p.orientation)).symm
 
-/-- The section `x ↦ (x, oₓ)` of the orientation cover given by an orientation `o` of `M` is
-smooth: the charts of the cover are pulled back along the projection, and its composite with the
-projection is the identity. -/
+/-- The section $`x \mapsto (x, o_x)` of the orientation cover given by an orientation {lean}`o` of
+{lean}`M` is smooth: the charts of the cover are pulled back along the projection, and its composite
+with the projection is the identity. -/
 theorem contMDiff_coverSection {n : ℕ∞ω} (o : Orientation I M (Fin (finrank ℝ E))) :
     ContMDiff I I n (o.toVectorBundleOrientation.coverSection (Fintype.card_fin _)) := by
   have hπs : VectorBundleOrientationCover.proj ∘
@@ -233,10 +236,10 @@ theorem contMDiff_coverSection {n : ℕ∞ω} (o : Orientation I M (Fin (finrank
   apply (isCoveringMap_proj I M).isLocalHomeomorph.contMDiff_chartedSpaceComap_iff.mpr
   exact ⟨(o.toVectorBundleOrientation.coverSection _).continuous, hπs ▸ contMDiff_id⟩
 
-/-- The section `x ↦ (x, oₓ)` of the orientation cover given by an orientation `o` of `M` preserves
-orientations, from `o` to the canonical orientation: it is smooth (`contMDiff_coverSection`), its
-composite with the projection is the identity, and the projection carries the canonical
-orientation at `(x, oₓ)` to `oₓ`. -/
+/-- The section $`x \mapsto (x, o_x)` of the orientation cover given by an orientation {lean}`o` of
+{lean}`M` preserves orientations, from {lean}`o` to the canonical orientation: it is smooth
+({name}`contMDiff_coverSection`), its composite with the projection is the identity, and the
+projection carries the canonical orientation at $`(x, o_x)` to $`o_x`. -/
 theorem isOrientationPreservingAt_coverSection (o : Orientation I M (Fin (finrank ℝ E))) (x : M) :
     IsOrientationPreservingAt o canonicalOrientation
       (o.toVectorBundleOrientation.coverSection (Fintype.card_fin _)) x := by

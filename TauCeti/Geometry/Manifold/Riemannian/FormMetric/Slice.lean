@@ -10,38 +10,43 @@ public import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Analysis.Calculus.ParametricIntegral.CompactSupport
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise inner products of the slices of a form on a product
 
-A smooth form `σ` on a product `N × M` is read as the family of its slices `σ_p = ι_p^* σ`, the
-forms on `M` pulled back along the inclusions `ι_p : y ↦ (p, y)`. On a manifold `M` with a
-continuous Riemannian metric, the pointwise inner product `⟨σ_p, τ_p⟩_y`
-(`TauCeti.alternatingFormInner`) of the slices of two smooth forms is jointly continuous in the
-parameter `p` and the point `y`
-(`TauCeti.SmoothForm.continuous_alternatingFormInner_mpullback_prodMk`). The slices form continuous
-sections of the bundle of forms on `M` along the projection `(p, y) ↦ y`
-(`TauCeti.SmoothForm.contMDiff_mpullback_prodMk`), and the inner product of such sections is
-continuous (`ContMDiff.alternatingFormInner_bundle`).
+A smooth form $`\sigma` on a product $`N \times M` is read as the family of its slices
+$`\sigma_p = \iota_p^* \sigma`, the forms on $`M` pulled back along the inclusions
+$`\iota_p : y \mapsto (p, y)`. On a manifold $`M` with a continuous Riemannian metric, the pointwise
+inner product $`\langle\sigma_p, \tau_p\rangle_y` ({name}`TauCeti.alternatingFormInner`) of the
+slices of two smooth forms is jointly continuous in the parameter $`p` and the point $`y`
+({forward}`TauCeti.SmoothForm.continuous_alternatingFormInner_mpullback_prodMk`). The slices form
+continuous sections of the bundle of forms on $`M` along the projection $`(p, y) \mapsto y`
+({name}`TauCeti.SmoothForm.contMDiff_mpullback_prodMk`), and the inner product of such sections is
+continuous ({name}`ContMDiff.alternatingFormInner_bundle`).
 
-For a time-dependent family, a smooth form `σ` on `ℝ × M`, this joint continuity bounds the
-velocities `∂_t σ_t` (`TauCeti.SmoothForm.timeDeriv`) uniformly on compact sets of times when `M`
-is compact. So the integrated inner product with a fixed smooth form `θ` can be differentiated
-under the integral sign: for every finite measure `μ` on a compact `M`,
+For a time-dependent family, a smooth form $`\sigma` on $`\mathbb{R} \times M`, this joint
+continuity bounds the velocities $`\partial_t \sigma_t` ({name}`TauCeti.SmoothForm.timeDeriv`)
+uniformly on compact sets of times when $`M` is compact. So the integrated inner product with a
+fixed smooth form $`\theta` can be differentiated under the integral sign: for every finite measure
+$`\mu` on a compact $`M`,
 
-`d/dt ∫_M ⟨σ_t, θ⟩ dμ = ∫_M ⟨∂_t σ_t, θ⟩ dμ`
+$`\frac{d}{dt} \int_M \langle\sigma_t, \theta\rangle \, d\mu = \int_M \langle\partial_t \sigma_t, \theta\rangle \, d\mu`
 
-(`TauCeti.SmoothForm.hasDerivAt_integral_alternatingFormInner_mpullback_prodMk`). With the
-Riemannian volume as `μ` this is the derivative of the `L²` pairing of the slices with `θ`, through
-which the harmonic projections of the slices are compared with those of the velocities.
+({forward}`TauCeti.SmoothForm.hasDerivAt_integral_alternatingFormInner_mpullback_prodMk`). With the
+Riemannian volume as $`\mu` this is the derivative of the $`L^2` pairing of the slices with
+$`\theta`, through which the harmonic projections of the slices are compared with those of the
+velocities.
 
 ## Main results
 
-* `TauCeti.SmoothForm.continuous_alternatingFormInner_mpullback_prodMk`: the inner product of the
-  slices of two smooth forms on `N × M` is jointly continuous.
-* `TauCeti.SmoothForm.hasDerivAt_integral_alternatingFormInner_mpullback_prodMk`: the integrated
-  inner product of the slices of a smooth form on `ℝ × M` with a fixed smooth form has the
-  integrated inner product of the velocity as its derivative.
+* {forward}`TauCeti.SmoothForm.continuous_alternatingFormInner_mpullback_prodMk`: the inner product
+  of the slices of two smooth forms on $`N \times M` is jointly continuous.
+* {forward}`TauCeti.SmoothForm.hasDerivAt_integral_alternatingFormInner_mpullback_prodMk`: the
+  integrated inner product of the slices of a smooth form on $`\mathbb{R} \times M` with a fixed
+  smooth form has the integrated inner product of the velocity as its derivative.
 -/
 
 public section
@@ -58,9 +63,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] {k : ℕ}
 
-/-- **The inner product of the slices of two forms is jointly continuous.** For smooth forms `σ`
-and `τ` on `N × M`, the pointwise inner product `⟨σ_p, τ_p⟩_y` of their slices
-`σ_p = ι_p^* σ` and `τ_p = ι_p^* τ` is continuous in `(p, y)`. -/
+/-- *The inner product of the slices of two forms is jointly continuous.* For smooth forms {lean}`σ`
+and {lean}`τ` on $`N \times M`, the pointwise inner product $`\langle\sigma_p, \tau_p\rangle_y` of
+their slices $`\sigma_p = \iota_p^* \sigma` and $`\tau_p = \iota_p^* \tau` is continuous in
+$`(p, y)`. -/
 theorem continuous_alternatingFormInner_mpullback_prodMk {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] [IsManifold J ∞ N] (σ τ : SmoothForm (J.prod I) (N × M) ℝ k) :
@@ -74,8 +80,8 @@ theorem continuous_alternatingFormInner_mpullback_prodMk {EN HN N : Type*} [Norm
   exact ((σ.contMDiff_mpullback_prodMk.of_le (m := 0) zero_le).alternatingFormInner_bundle
     (τ.contMDiff_mpullback_prodMk.of_le (m := 0) zero_le)).continuous
 
-/-- The inner product of the slices of a smooth form on `N × M` with a fixed smooth form on `M` is
-jointly continuous in the parameter and the point. -/
+/-- The inner product of the slices of a smooth form on $`N \times M` with a fixed smooth form on
+{lean}`M` is jointly continuous in the parameter and the point. -/
 theorem continuous_alternatingFormInner_mpullback_prodMk_left {EN HN N : Type*}
     [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN}
     [TopologicalSpace N] [ChartedSpace HN N] [IsManifold J ∞ N]
@@ -87,10 +93,12 @@ theorem continuous_alternatingFormInner_mpullback_prodMk_left {EN HN N : Type*}
 
 variable [I.Boundaryless]
 
-/-- **Differentiation of the integrated inner product of a family of forms.** For a smooth form `σ`
-on `ℝ × M`, with slices `σ_t`, a smooth form `θ` on the compact manifold `M` and a finite measure
-`μ`, the function `t ↦ ∫_M ⟨σ_t, θ⟩ dμ` has derivative `∫_M ⟨∂_t σ_t, θ⟩ dμ`, where `∂_t σ` is the
-time derivative of `σ`. -/
+/-- *Differentiation of the integrated inner product of a family of forms.* For a smooth form
+{lean}`σ` on $`\mathbb{R} \times M`, with slices $`\sigma_t`, a smooth form {lean}`θ` on the compact
+manifold {lean}`M` and a finite measure {lean}`μ`, the function
+$`t \mapsto \int_M \langle\sigma_t, \theta\rangle \, d\mu` has derivative
+$`\int_M \langle\partial_t \sigma_t, \theta\rangle \, d\mu`, where $`\partial_t \sigma` is the time
+derivative of {lean}`σ`. -/
 theorem hasDerivAt_integral_alternatingFormInner_mpullback_prodMk [MeasurableSpace M]
     [BorelSpace M] [CompactSpace M] (μ : Measure M) [IsFiniteMeasure μ]
     (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ k) (θ : SmoothForm I M ℝ k) (t : ℝ) :

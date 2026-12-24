@@ -12,85 +12,100 @@ public import TauCeti.Geometry.Manifold.Orientation.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Cover.Basic
 import TauCeti.Geometry.Manifold.Orientation.Cover.Chart
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientations of the spaces of unparametrized Morse trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and `p ≠ q` critical points. The space of unparametrized
-trajectories from `p` to `q` is the level slice `S = W^u(p) ∩ W^s(q) ∩ {f = c}` for any value `c`
-between `f q` and `f p`, a manifold of dimension `ind p - ind q - 1` (in the namespace
-`TauCeti.IsAdaptedPseudoGradient`,
-`IsMorseSmale.exists_unstableSet_inter_stableSet_level_isManifold`).
-Orientations `op` and `oq` of the unstable manifolds of `p` and `q`, given in Morse charts `φp` and
-`φq` in which `X` is linear, orient its tangent space at every point `y`, by the convention
-`T W^u(p) = T S ⊕ ℝ (-X) ⊕ T W^u(q)`: the kernel of the comparison map `C_y : Vp → ℝ × Vq` is
-oriented by `TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`. This file shows that these
-pointwise orientations form an orientation of the manifold `S`, in every index difference.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and $`p \ne q` critical points. The space of unparametrized
+trajectories from $`p` to $`q` is the level slice $`S = W^u(p) \cap W^s(q) \cap \{f = c\}` for any
+value $`c` between $`f(q)` and $`f(p)`, a manifold of dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(q) - 1` (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_unstableSet_inter_stableSet_level_isManifold)}`IsMorseSmale.exists_unstableSet_inter_stableSet_level_isManifold`).
+Orientations $`\operatorname{op}` and $`\operatorname{oq}` of the unstable manifolds of $`p` and
+$`q`, given in Morse charts $`\varphi_p` and $`\varphi_q` in which $`X` is linear, orient its
+tangent space at every point $`y`, by the convention
+$`T W^u(p) = T S \oplus \mathbb{R} (-X) \oplus T W^u(q)`: the kernel of the comparison map
+$`C_y : V_p \to \mathbb{R} \times V_q` is oriented by
+{name}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`. This file shows that these
+pointwise orientations form an orientation of the manifold $`S`, in every index difference.
 
-* **The kernel is the tangent space of the slice.** The unstable frame `Fp` of `W^u(p)` carries the
-  kernel of `C_y` onto the tangent space of `S` at `y`
-  (`TauCeti.IsAdaptedPseudoGradient.mem_span_mtangentConeAt_level_iff`).
-* **The slice as a manifold.** Give `S` the manifold structure of a family `e` of smooth charts of
-  `M` flattening it onto `F × {0}` (`TauCeti.linearSliceChartedSpace`), for a model `F` of dimension
-  `ind p - ind q - 1`. Such charts exist under the Morse–Smale condition
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_linearSliceCharts_level`). The derivative
-  `D_y` of the inclusion of `S` is then injective
-  (`TauCeti.injective_mfderiv_subtypeVal_linearSliceChartedSpace`) with the tangent space of `S` as
-  range, so there is a unique isomorphism `G_y` from the kernel of `C_y` onto the tangent space
-  `T_y S` with `D_y (G_y v) = Fp v`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_linearEquiv_ker_trajectoryComparison_levelSlice`). It
-  carries the orientation of the kernel to an orientation of `T_y S`
-  (`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`).
-* **Local constancy.** Let `A_y : Vp → F` be continuous linear maps varying continuously with the
-  point `y` of `W^u(p) ∩ W^s(q)`. Where `A_y` restricts to an isomorphism of the kernel of `C_y`
-  onto `F`, the orientation of the kernel carried to `F` by `A_y` is locally constant
-  (`TauCeti.IsAdaptedPseudoGradient.eventually_map_trajectorySpaceOrientation_eq`): the maps
-  `(A_y, C_y) : Vp → F × (ℝ × Vq)` are isomorphisms near such a point, so their inverses vary
-  continuously and carry a basis of `F` to bases of the kernels converging to a basis of the
-  kernel there. In the chart of the structure at `y₀`, which reads the tangential coordinate `g` of
-  the ambient chart `e y₀` (`TauCeti.mfderiv_linearSliceChart`), the tangent orientation at `y`
-  becomes the orientation of the kernel carried to `F` by `dg_y ∘ Fp`, which varies continuously
-  (`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`). So the
-  tangent orientations form a continuous section of the orientation double cover of `S`
-  (`TauCeti.IsAdaptedPseudoGradient.continuous_mk_levelSliceTangentOrientation`).
-* **The orientation.** Hence `S` carries an orientation
-  (`TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation`) whose tangent orientation at `y` is
-  characterized by its positive bases: a basis `b` of `T_y S` is positive exactly when the basis
-  `b'` of the kernel of `C_y` with `Fp (b' i) = D_y (b i)` is positive for the orientation of the
-  space of trajectories
-  (`TauCeti.IsAdaptedPseudoGradient.orientationAt_levelSliceOrientation_eq_iff`). It reverses when
-  either of `op` and `oq` does. It is indexed by `Fin (finrank ℝ F)`. This file does not turn it
-  into a homological orientation: `TauCeti.Manifold.Orientation.toHomologicalOrientation` needs
-  the index reindexed along `finrank ℝ F = n + 1`, so positive dimension, and the slice and its
-  model `F` in one universe, which this file does not assume.
+* *The kernel is the tangent space of the slice.* The unstable frame $`F_p` of $`W^u(p)` carries the
+  kernel of $`C_y` onto the tangent space of $`S` at $`y`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.mem_span_mtangentConeAt_level_iff`).
+* *The slice as a manifold.* Give $`S` the manifold structure of a family $`e` of smooth charts of
+  $`M` flattening it onto $`F \times \{0\}` ({name}`TauCeti.linearSliceChartedSpace`), for a model
+  $`F` of dimension $`\operatorname{ind}(p) - \operatorname{ind}(q) - 1`. Such charts exist under
+  the Morse–Smale condition
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_linearSliceCharts_level`). The
+  derivative $`D_y` of the inclusion of $`S` is then injective
+  ({name}`TauCeti.injective_mfderiv_subtypeVal_linearSliceChartedSpace`) with the tangent space of
+  $`S` as range, so there is a unique isomorphism $`G_y` from the kernel of $`C_y` onto the tangent
+  space $`T_y S` with $`D_y(G_y(v)) = F_p(v)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_linearEquiv_ker_trajectoryComparison_levelSlice`).
+  It carries the orientation of the kernel to an orientation of $`T_y S`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`).
+* *Local constancy.* Let $`A_y : V_p \to F` be continuous linear maps varying continuously with the
+  point $`y` of $`W^u(p) \cap W^s(q)`. Where $`A_y` restricts to an isomorphism of the kernel of
+  $`C_y` onto $`F`, the orientation of the kernel carried to $`F` by $`A_y` is locally constant
+  ({name}`TauCeti.IsAdaptedPseudoGradient.eventually_map_trajectorySpaceOrientation_eq`): the maps
+  $`(A_y, C_y) : V_p \to F \times (\mathbb{R} \times V_q)` are isomorphisms near such a point, so
+  their inverses vary continuously and carry a basis of $`F` to bases of the kernels converging to a
+  basis of the kernel there. In the chart of the structure at $`y_0`, which reads the tangential
+  coordinate $`g` of the ambient chart $`e y_0` ({name}`TauCeti.mfderiv_linearSliceChart`), the
+  tangent orientation at $`y` becomes the orientation of the kernel carried to $`F` by
+  $`dg_y \circ F_p`, which varies continuously
+  ({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`). So the
+  tangent orientations form a continuous section of the orientation double cover of $`S`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.continuous_mk_levelSliceTangentOrientation`).
+* *The orientation.* Hence $`S` carries an orientation
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation`) whose tangent orientation at
+  $`y` is characterized by its positive bases: a basis $`b` of $`T_y S` is positive exactly when the
+  basis $`b'` of the kernel of $`C_y` with $`F_p(b'(i)) = D_y(b(i))` is positive for the orientation
+  of the space of trajectories
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.orientationAt_levelSliceOrientation_eq_iff`). It
+  reverses when either of $`\operatorname{op}` and $`\operatorname{oq}` does. It is indexed by
+  $`\operatorname{Fin}(\operatorname{finrank}(\mathbb{R}, F))`. This file does not turn it into a
+  homological orientation:
+  {name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth")}`TauCeti.Manifold.Orientation.toHomologicalOrientation`
+  needs the index reindexed along $`\operatorname{finrank}(\mathbb{R}, F) = n + 1`, so positive
+  dimension, and the slice and its model $`F` in one universe, which this file does not assume.
 
 These are the orientations of the spaces of trajectories of Barraud, Damian, Humilière and Oancea
-(§5.2), in every index difference. Integral representing chain systems of the trajectory spaces
-take homological orientations of these spaces as input
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`).
+(§5.2), in every index difference. Integral representing chain systems of the trajectory spaces take
+homological orientations of these spaces as input
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.OrientedChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `levelSliceTangentOrientation`: the orientation of the tangent space of the level slice at a
-  point.
-* `levelSliceOrientation`: the orientation of the level slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation)}`levelSliceTangentOrientation`:
+  the orientation of the tangent space of the level slice at a point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation)}`levelSliceOrientation`:
+  the orientation of the level slice.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `mem_span_mtangentConeAt_level_iff`: the unstable frame carries the kernel of the comparison map
-  onto the tangent space of the level slice.
-* `exists_linearEquiv_ker_trajectoryComparison_levelSlice`: the kernel of the comparison map is
-  identified with the tangent space of the slice, compatibly with the unstable frame.
-* `continuous_mk_levelSliceTangentOrientation`: the tangent orientations of the slice vary
-  continuously.
-* `orientationAt_levelSliceOrientation_eq_iff`: the positive bases of the oriented slice.
-* `levelSliceOrientation_neg_left`, `levelSliceOrientation_neg_right`: reversing an orientation of
-  an unstable manifold reverses the orientation of the slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_span_mtangentConeAt_level_iff)}`mem_span_mtangentConeAt_level_iff`:
+  the unstable frame carries the kernel of the comparison map onto the tangent space of the level
+  slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_linearEquiv_ker_trajectoryComparison_levelSlice)}`exists_linearEquiv_ker_trajectoryComparison_levelSlice`:
+  the kernel of the comparison map is identified with the tangent space of the slice, compatibly
+  with the unstable frame.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.continuous_mk_levelSliceTangentOrientation)}`continuous_mk_levelSliceTangentOrientation`:
+  the tangent orientations of the slice vary continuously.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.orientationAt_levelSliceOrientation_eq_iff)}`orientationAt_levelSliceOrientation_eq_iff`:
+  the positive bases of the oriented slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation_neg_left)}`levelSliceOrientation_neg_left`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation_neg_right)}`levelSliceOrientation_neg_right`:
+  reversing an orientation of an unstable manifold reverses the orientation of the slice.
 
 ## References
 
@@ -99,7 +114,7 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient`:
   trajectory spaces).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the spaces of trajectories).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (orientations of the spaces of trajectories).
 -/
 
@@ -129,10 +144,10 @@ include hφp hφq
 
 /-! ### The tangent space of the level slice -/
 
-/-- **The tangent space of the level slice is the image of the kernel of the comparison map.** At a
-point `y` of the level slice `W^u(p) ∩ W^s(q) ∩ {f = c}`, a vector of the model space is tangent to
-the slice exactly when it is the unstable frame `Fp v` of a vector `v` of the kernel of the
-comparison map `C_y : Vp → ℝ × Vq`. -/
+/-- *The tangent space of the level slice is the image of the kernel of the comparison map.* At a
+point {lean}`y` of the level slice $`W^u(p) \cap W^s(q) \cap \{f = c\}`, a vector of the model space
+is tangent to the slice exactly when it is the unstable frame $`F_p(v)` of a vector $`v` of the
+kernel of the comparison map $`C_y : V_p \to \mathbb{R} \times V_q`. -/
 theorem mem_span_mtangentConeAt_level_iff (hMS : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) (hpq : p ≠ q) {y : M}
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q ∩ {x | f x = c}) (w : E) :
@@ -201,11 +216,12 @@ theorem exists_mfderiv_subtypeVal_levelSlice_eq
   rw [← heq] at hw
   exact hw
 
-/-- **The kernel of the comparison map is the tangent space of the level slice.** On the level
-slice with a linear-slice structure modelled on a space `F` of dimension `ind p - 1 - ind q`, at a
-point `y`, there is a linear isomorphism `G` from the kernel of the comparison map onto the tangent
-space `T_y S = F` of the slice whose image under the derivative `D_y` of the inclusion is the
-unstable frame: `D_y (G v) = Fp v`. -/
+/-- *The kernel of the comparison map is the tangent space of the level slice.* On the level slice
+with a linear-slice structure modelled on a space {lean}`F` of dimension
+$`\operatorname{ind}(p) - 1 - \operatorname{ind}(q)`, at a point {lean}`y`, there is a linear
+isomorphism $`G` from the kernel of the comparison map onto the tangent space $`T_y S = F` of the
+slice whose image under the derivative $`D_y` of the inclusion is the unstable frame:
+$`D_y(G(v)) = F_p(v)`. -/
 theorem exists_linearEquiv_ker_trajectoryComparison_levelSlice
     (hs : ∀ x, ∀ z ∈ (e x).source, ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, F × N) 1 (e x) z)
     (hi : ∀ x, ∀ z ∈ (e x).target, ContMDiffAt 𝓘(ℝ, F × N) 𝓘(ℝ, E) 1 (e x).symm z)
@@ -247,11 +263,11 @@ variable (hs : ∀ x, ∀ z ∈ (e x).source, ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ,
   (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f q)))
 
 variable (e he hcover) in
-/-- The orientation of the tangent space `F` of the level slice at `y`: the orientation of the space
-of trajectories (`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`), carried from the
-kernel of the comparison map to `F` by the isomorphism whose image under the derivative of the
-inclusion is the unstable frame
-(`TauCeti.IsAdaptedPseudoGradient.exists_linearEquiv_ker_trajectoryComparison_levelSlice`). -/
+/-- The orientation of the tangent space {lean}`F` of the level slice at {lean}`y`: the orientation
+of the space of trajectories ({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`),
+carried from the kernel of the comparison map to {lean}`F` by the isomorphism whose image under the
+derivative of the inclusion is the unstable frame
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_linearEquiv_ker_trajectoryComparison_levelSlice`). -/
 noncomputable def levelSliceTangentOrientation
     (y : ↥(hX.flow.unstableSet p ∩ hX.flow.stableSet q ∩ {x | f x = c})) :
     letI := linearSliceChartedSpace e he hcover
@@ -262,10 +278,10 @@ noncomputable def levelSliceTangentOrientation
     (hX.trajectorySpaceOrientation φp φq op oq hk y
       (surjective_trajectoryComparison hφp hφq hMS hf hpq y.property.1))
 
-/-- **The tangent orientation of the level slice.** If an isomorphism `G` from the kernel of the
-comparison map at `y` onto the tangent space `F` of the level slice is carried by the derivative of
-the inclusion to the unstable frame, then the tangent orientation of the slice at `y` is the
-orientation of the space of trajectories carried to `F` by `G`. -/
+/-- *The tangent orientation of the level slice.* If an isomorphism {lean}`G` from the kernel of the
+comparison map at {lean}`y` onto the tangent space {lean}`F` of the level slice is carried by the
+derivative of the inclusion to the unstable frame, then the tangent orientation of the slice at
+{lean}`y` is the orientation of the space of trajectories carried to {lean}`F` by {lean}`G`. -/
 theorem levelSliceTangentOrientation_eq_map
     (y : ↥(hX.flow.unstableSet p ∩ hX.flow.stableSet q ∩ {x | f x = c}))
     (hC : Surjective (hX.trajectoryComparison φp φq y))
@@ -285,9 +301,9 @@ theorem levelSliceTangentOrientation_eq_map
   rw [levelSliceTangentOrientation, hGeq]
 
 omit hφp hφq [FiniteDimensional ℝ F] in
-/-- Read through the chart of the linear-slice structure at `y₀`, an isomorphism `G` of the kernel
-of the comparison map onto the tangent space lifting the unstable frame becomes `dg_y ∘ Fp`, where
-`g` is the tangential coordinate of the ambient chart at `y₀`. -/
+/-- Read through the chart of the linear-slice structure at {lean}`y₀`, an isomorphism {lean}`G` of
+the kernel of the comparison map onto the tangent space lifting the unstable frame becomes
+$`dg_y \circ F_p`, where $`g` is the tangential coordinate of the ambient chart at {lean}`y₀`. -/
 private theorem trans_apply_eq_mvfderiv_comp_unstableFrame
     (hs : ∀ x, ∀ z ∈ (e x).source, ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, F × N) 1 (e x) z)
     (hi : ∀ x, ∀ z ∈ (e x).target, ContMDiffAt 𝓘(ℝ, F × N) 𝓘(ℝ, E) 1 (e x).symm z)
@@ -313,9 +329,9 @@ private theorem trans_apply_eq_mvfderiv_comp_unstableFrame
   exact h₁.trans (congrArg (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) (fun z ↦ (e y₀ z).1) y) (hG v))
 
 variable (e he hcover) in
-/-- **The tangent orientations of the level slice vary continuously**: as a map from the slice to
-its orientation double cover, `y ↦ (y, o y)` is continuous, where `o y` is
-`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`. -/
+/-- *The tangent orientations of the level slice vary continuously*: as a map from the slice to
+its orientation double cover, $`y \mapsto (y, o y)` is continuous, where $`o(y)` is
+{name}`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`. -/
 theorem continuous_mk_levelSliceTangentOrientation :
     letI := linearSliceChartedSpace e he hcover
     haveI := isManifold_linearSliceChartedSpace e he hs hi hcover
@@ -367,13 +383,15 @@ theorem continuous_mk_levelSliceTangentOrientation :
       (trans_apply_eq_mvfderiv_comp_unstableFrame hs hi hyU.2 L hL G hG)
 
 variable (e he hcover) in
-/-- **The orientation of a space of unparametrized trajectories.** Given orientations `op` and
-`oq` of the unstable manifolds of `p` and `q`, the level slice `W^u(p) ∩ W^s(q) ∩ {f = c}`, with
-the manifold structure of a family of linear-slice charts `e`, is oriented by the convention
-`T W^u(p) = T S ⊕ ℝ (-X) ⊕ T W^u(q)`: its tangent orientation at every point is
-`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`
-(`TauCeti.IsAdaptedPseudoGradient.orientationAt_levelSliceOrientation`), whose positive bases are
-described by `TauCeti.IsAdaptedPseudoGradient.orientationAt_levelSliceOrientation_eq_iff`. -/
+/-- *The orientation of a space of unparametrized trajectories.* Given orientations {lean}`op` and
+{lean}`oq` of the unstable manifolds of {lean}`p` and {lean}`q`, the level slice
+$`W^u(p) \cap W^s(q) \cap \{f = c\}`, with the manifold structure of a family of linear-slice charts
+{lean}`e`, is oriented by the convention $`T W^u(p) = T S \oplus \mathbb{R} (-X) \oplus T W^u(q)`:
+its tangent orientation at every point is
+{name}`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`
+({forward}`TauCeti.IsAdaptedPseudoGradient.orientationAt_levelSliceOrientation`), whose positive
+bases are described by
+{forward}`TauCeti.IsAdaptedPseudoGradient.orientationAt_levelSliceOrientation_eq_iff`. -/
 noncomputable def levelSliceOrientation :
     letI := linearSliceChartedSpace e he hcover
     Manifold.Orientation 𝓘(ℝ, F) ↥(hX.flow.unstableSet p ∩ hX.flow.stableSet q ∩ {x | f x = c})
@@ -384,8 +402,8 @@ noncomputable def levelSliceOrientation :
     (Fintype.card_fin _) (VectorBundleOrientation.ofContinuous _
       (continuous_mk_levelSliceTangentOrientation hφp hφq e he hcover hs hi hMS hf hpq hk op oq))
 
-/-- The tangent orientation of the oriented level slice at `y` is
-`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`. -/
+/-- The tangent orientation of the oriented level slice at {lean}`y` is
+{name}`TauCeti.IsAdaptedPseudoGradient.levelSliceTangentOrientation`. -/
 @[simp]
 theorem orientationAt_levelSliceOrientation
     (y : ↥(hX.flow.unstableSet p ∩ hX.flow.stableSet q ∩ {x | f x = c})) :
@@ -398,10 +416,11 @@ theorem orientationAt_levelSliceOrientation
   rw [levelSliceOrientation, Manifold.Orientation.orientationAt_ofVectorBundleOrientation,
     VectorBundleOrientation.coe_ofContinuous]
 
-/-- **The positive bases of the oriented level slice.** Let `b` be a basis of the tangent space of
-the level slice at `y`, and `b'` the basis of the kernel of the comparison map whose unstable frame
-is `b` read through the derivative of the inclusion. Then `b` is positive for the orientation of the
-level slice exactly when `b'` is positive for the orientation of the space of trajectories. -/
+/-- *The positive bases of the oriented level slice.* Let {lean}`b` be a basis of the tangent space
+of the level slice at {lean}`y`, and {lean}`b'` the basis of the kernel of the comparison map whose
+unstable frame is {lean}`b` read through the derivative of the inclusion. Then {lean}`b` is positive
+for the orientation of the level slice exactly when {lean}`b'` is positive for the orientation of
+the space of trajectories. -/
 theorem orientationAt_levelSliceOrientation_eq_iff
     (y : ↥(hX.flow.unstableSet p ∩ hX.flow.stableSet q ∩ {x | f x = c}))
     (hC : Surjective (hX.trajectoryComparison φp φq y))
@@ -432,8 +451,8 @@ theorem orientationAt_levelSliceOrientation_eq_iff
     hf hpq hk op oq y hC G hG, ← Equiv.eq_symm_apply, Orientation.map_symm,
     ← Module.Basis.orientation_map, hb']
 
-/-- Reversing the orientation of the unstable manifold of `p` reverses the orientation of the level
-slice. -/
+/-- Reversing the orientation of the unstable manifold of {lean}`p` reverses the orientation of the
+level slice. -/
 @[simp]
 theorem levelSliceOrientation_neg_left :
     letI := linearSliceChartedSpace e he hcover
@@ -446,8 +465,8 @@ theorem levelSliceOrientation_neg_left :
     orientationAt_levelSliceOrientation, levelSliceTangentOrientation,
     levelSliceTangentOrientation, trajectorySpaceOrientation_neg_left, Orientation.map_neg]
 
-/-- Reversing the orientation of the unstable manifold of `q` reverses the orientation of the level
-slice. -/
+/-- Reversing the orientation of the unstable manifold of {lean}`q` reverses the orientation of the
+level slice. -/
 @[simp]
 theorem levelSliceOrientation_neg_right :
     letI := linearSliceChartedSpace e he hcover

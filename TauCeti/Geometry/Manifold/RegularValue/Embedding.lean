@@ -10,13 +10,15 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 
+set_option doc.verso true
+
 /-!
 # Embedded presentations of regular levels
 
-Let `c` be a regular value of a map `φ` that is `C^m`, with `1 ≤ m`, at every point of the level
-`{φ = c}`. A `C^m` embedding with image equal to that level is diffeomorphic to the preferred
-regular-level atlas. That comparison identifies its tangent image with the kernel of the defining
-derivative.
+Let $`c` be a regular value of a map $`\varphi` that is $`C^m`, with $`1 \le m`, at every point of
+the level $`\{\varphi = c\}`. A $`C^m` embedding with image equal to that level is diffeomorphic to
+the preferred regular-level atlas. That comparison identifies its tangent image with the kernel of
+the defining derivative.
 -/
 
 public section
@@ -35,8 +37,9 @@ variable {𝕜 E V F H G M N : Type*} [RCLike 𝕜]
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   {m : ℕ∞ω} [IsManifold J m N] {φ : N → F} {c : F} {n : ℕ}
 
-/-- A `C^m` embedding, with `1 ≤ m`, onto the level of a regular value `c` of a map `φ` that is
-`C^m` at every point of that level is a diffeomorphism to its preferred regular-level atlas. -/
+/-- A $`C^m` embedding, with $`1 \le m`, onto the level of a regular value {lean}`c` of a map
+{lean}`φ` that is $`C^m` at every point of that level is a diffeomorphism to its preferred
+regular-level atlas. -/
 theorem exists_diffeomorph_regularLevel (f : SmoothEmbedding I J m M N) (hm : 1 ≤ m)
     (hφ : ∀ y, φ y = c → ContMDiffAt J 𝓘(𝕜, F) m φ y)
     (hreg : IsRegularValue J 𝓘(𝕜, F) φ c) (hlevel : {y | φ y = c} = range f)
@@ -47,9 +50,9 @@ theorem exists_diffeomorph_regularLevel (f : SmoothEmbedding I J m M N) (hm : 1 
   exact f.isSmoothEmbedding.exists_diffeomorph_of_range_eq
     (isSmoothEmbedding_coe_regularLevel hm hφ hreg hn) (hlevel.symm.trans Subtype.range_coe.symm)
 
-/-- A `C^m` embedding, with `1 ≤ m`, onto the level of a regular value `c` of a map `φ` that is
-`C^m` at every point of that level has tangent image equal to the kernel of the derivative of
-`φ`. -/
+/-- A $`C^m` embedding, with $`1 \le m`, onto the level of a regular value {lean}`c` of a map
+{lean}`φ` that is $`C^m` at every point of that level has tangent image equal to the kernel of the
+derivative of {lean}`φ`. -/
 theorem range_mfderiv_eq_ker_mfderiv_of_regularLevel (f : SmoothEmbedding I J m M N) (hm : 1 ≤ m)
     (hφ : ∀ y, φ y = c → ContMDiffAt J 𝓘(𝕜, F) m φ y)
     (hreg : IsRegularValue J 𝓘(𝕜, F) φ c) (hlevel : {y | φ y = c} = range f) (x : M) :

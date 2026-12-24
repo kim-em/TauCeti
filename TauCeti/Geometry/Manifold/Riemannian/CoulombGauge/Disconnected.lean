@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.CoulombGauge
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Codifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coulomb gauge on manifolds with compact connected components
@@ -16,13 +19,13 @@ components, every smooth one-form has a coclosed representative modulo exact for
 In particular this holds on compact manifolds, without assuming connectedness.
 
 The construction uses the connected solver
-`TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero` on each component.
+{name}`TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero` on each component.
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero_of_isCompact_connectedComponent`:
+* {forward}`TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero_of_isCompact_connectedComponent`:
   a global Coulomb gauge when every connected component is compact.
-* `TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero_of_compactSpace`:
+* {forward}`TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero_of_compactSpace`:
   a global Coulomb gauge on compact manifolds.
 -/
 

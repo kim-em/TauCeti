@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.WarpedProd.Volume
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.InnerProductSpace
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Restriction
 
+set_option doc.verso true
+
 /-!
 # Volume in cone coordinates
 
@@ -32,7 +34,7 @@ variable
   [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M]
 
 /-- In the positive-radius domain, the cone volume is the measure
-`r ^ dim(M) dr dV_g` on radial and link coordinates. -/
+$`r^{\dim(M)}\, dr\, dV_g` on radial and link coordinates. -/
 theorem riemannianVolume_cone
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) :
     letI : RiemannianBundle

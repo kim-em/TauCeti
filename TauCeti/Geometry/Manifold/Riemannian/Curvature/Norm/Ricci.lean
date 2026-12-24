@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Norm.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Norm.Ricci
 
+set_option doc.verso true
+
 /-!
 # Ricci bounds from the Riemann curvature norm
 

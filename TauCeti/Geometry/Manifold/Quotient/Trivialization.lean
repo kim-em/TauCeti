@@ -8,34 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Quotient
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 public import TauCeti.Topology.FiberBundle.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth trivializations descend to quotient manifolds
 
-Let a group `G` act freely and properly discontinuously by `C^n` maps on `C^n` manifolds `M` and
-`N`, so that both orbit spaces are `C^n` manifolds whose orbit projections are local
-diffeomorphisms (`TauCeti.isLocalDiffeomorph_quotientMk`). An equivariant map `φ : M → N` induces
-a map `φ' : M/G → N/G`, and a trivialization `e` of `φ` over a set `U` on which the orbit
-projection of `N` is injective descends to a trivialization `e'` of `φ'` over the image of `U`
-(`Bundle.Trivialization.orbitRelQuotient`).
+Let a group $`G` act freely and properly discontinuously by $`C^n` maps on $`C^n` manifolds $`M` and
+$`N`, so that both orbit spaces are $`C^n` manifolds whose orbit projections are local
+diffeomorphisms ({name}`TauCeti.isLocalDiffeomorph_quotientMk`). An equivariant map
+$`\varphi : M \to N` induces a map $`\varphi' : M/G \to N/G`, and a trivialization $`e` of
+$`\varphi` over a set $`U` on which the orbit projection of $`N` is injective descends to a
+trivialization $`e'` of $`\varphi'` over the image of $`U`
+({name}`Bundle.Trivialization.orbitRelQuotient`).
 
-This file shows that `e'` is `C^n` whenever `e` is, and likewise for the inverses: `e'` is `e` read
-through the orbit projections, which are `C^n`, and through their inverses on open sets where they
-are injective, which are `C^n` because the orbit projections are local diffeomorphisms
-(`IsLocalDiffeomorphOn.contMDiffOn_invFunOn`). Thus smooth local trivializations of an
+This file shows that $`e'` is $`C^n` whenever $`e` is, and likewise for the inverses: $`e'` is $`e`
+read through the orbit projections, which are $`C^n`, and through their inverses on open sets where
+they are injective, which are $`C^n` because the orbit projections are local diffeomorphisms
+({name}`IsLocalDiffeomorphOn.contMDiffOn_invFunOn`). Thus smooth local trivializations of an
 equivariant map descend to smooth local trivializations of the induced map of quotient manifolds,
-and holomorphic ones to holomorphic ones over `ℂ`.
+and holomorphic ones to holomorphic ones over $`\mathbb{C}`.
 
 ## Main results
 
-* `Bundle.Trivialization.contMDiffOn_orbitRelQuotient`: the descended trivialization is `C^n` on
-  its source if `e` is.
-* `Bundle.Trivialization.contMDiffOn_orbitRelQuotient_symm`: its inverse is `C^n` on its target if
-  the inverse of `e` is.
+* {forward}`Bundle.Trivialization.contMDiffOn_orbitRelQuotient`: the descended trivialization is
+  $`C^n` on its source if $`e` is.
+* {forward}`Bundle.Trivialization.contMDiffOn_orbitRelQuotient_symm`: its inverse is $`C^n` on its
+  target if the inverse of $`e` is.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in Mathematics
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in Mathematics
   218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -64,9 +68,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (hinj : InjOn (Quotient.mk (MulAction.orbitRel G N)) e.baseSet)
   (hfree : ∀ y ∈ e.baseSet, ∀ g : G, g • y = y → g = 1)
 
-/-- **A `C^n` trivialization descends to a `C^n` trivialization.** If a trivialization `e` of an
-equivariant map between manifolds with free properly discontinuous actions by `C^n` maps is `C^n`
-on its source, so is the trivialization it induces on the orbit spaces. -/
+/-- *A $`C^n` trivialization descends to a $`C^n` trivialization.* If a trivialization {lean}`e` of
+an equivariant map between manifolds with free properly discontinuous actions by $`C^n` maps is
+$`C^n` on its source, so is the trivialization it induces on the orbit spaces. -/
 theorem contMDiffOn_orbitRelQuotient (he : ContMDiffOn IM (IN.prod IF) n e e.source) :
     ContMDiffOn IM (IN.prod IF) n (e.orbitRelQuotient hinj hfree)
       (e.orbitRelQuotient hinj hfree).source := by
@@ -77,9 +81,9 @@ theorem contMDiffOn_orbitRelQuotient (he : ContMDiffOn IM (IN.prod IF) n e e.sou
     ((isLocalDiffeomorph_quotientMk (I := IM) (n := n) (G := G)).isLocalDiffeomorphOn
       e.source |>.contMDiffOn_invFunOn e.open_source hinjM) (surjOn_image _ _).mapsTo_invFunOn)
 
-/-- **The inverse of a `C^n` trivialization descends to a `C^n` map.** If the inverse of a
-trivialization `e` of an equivariant map between manifolds with free properly discontinuous
-actions by `C^n` maps is `C^n` on its target, so is the inverse of the trivialization it induces
+/-- *The inverse of a $`C^n` trivialization descends to a $`C^n` map.* If the inverse of a
+trivialization {lean}`e` of an equivariant map between manifolds with free properly discontinuous
+actions by $`C^n` maps is $`C^n` on its target, so is the inverse of the trivialization it induces
 on the orbit spaces. -/
 theorem contMDiffOn_orbitRelQuotient_symm
     (he : ContMDiffOn (IN.prod IF) IM n e.toOpenPartialHomeomorph.symm e.target) :

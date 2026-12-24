@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Bochner.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 
+set_option doc.verso true
+
 /-!
 # The integrated Bochner identity
 
 For a compactly supported smooth real function on a σ-compact boundaryless Riemannian manifold,
 
-`∫ (|Hess f|² + Ric(grad f, grad f)) dV = ∫ (Δ f)² dV`.
+$`\int \left(|\operatorname{Hess} f|^2 + \operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f)\right) \, dV = \int (\Delta f)^2 \, dV`.
 
-Here `Δ = div grad` is `TauCeti.Manifold.laplaceBeltrami`; squaring makes the right
-side identical for the nonnegative Laplacian. The measure is the canonical
-`TauCeti.riemannianVolume`. Compact support replaces compactness of the manifold;
-no orientation, completeness, connectedness or positive dimension is needed.
+Here $`\Delta = \operatorname{div} \operatorname{grad}` is {name}`TauCeti.Manifold.laplaceBeltrami`;
+squaring makes the right side identical for the nonnegative Laplacian. The measure is the canonical
+{name}`TauCeti.riemannianVolume`. Compact support replaces compactness of the manifold; no
+orientation, completeness, connectedness or positive dimension is needed.
 
 The Hessian norm is written in arbitrary pointwise orthonormal bases. The bases
 need not vary continuously: the pointwise Bochner formula identifies the combined
@@ -26,12 +28,14 @@ Hessian–Ricci integrand with an integrable scalar expression. In particular th
 integral is not justified by an unproved regularity assumption on a chosen frame.
 This identity is the energy equality underlying the sharp scalar eigenvalue estimate.
 
-The proof uses `laplaceBeltrami_norm_sq_mgradient` and Green's first identity
-`integral_mul_laplaceBeltrami`.
+The proof uses
+{name (full := TauCeti.Manifold.laplaceBeltrami_norm_sq_mgradient)}`laplaceBeltrami_norm_sq_mgradient`
+and Green's first identity
+{name (full := TauCeti.Manifold.integral_mul_laplaceBeltrami)}`integral_mul_laplaceBeltrami`.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016),
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016),
   Chapter 9 (the Bochner technique).
 -/
 
@@ -96,8 +100,9 @@ theorem integrable_sum_hessian_sq_add_ricci (hf : ContMDiff I 𝓘(ℝ) ∞ f)
 
 end Integrability
 
-/-- **The integrated Bochner identity.** For a compactly supported smooth function on a
-boundaryless manifold, `∫ (|Hess f|² + Ric(grad f, grad f)) = ∫ (Δ f)²`.
+/-- *The integrated Bochner identity.* For a compactly supported smooth function on a boundaryless
+manifold,
+$`\int \left(|\operatorname{Hess} f|^2 + \operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f)\right) = \int (\Delta f)^2`.
 Both integrands are integrable, and the identity holds in every pointwise orthonormal basis. -/
 theorem integral_sum_hessian_sq_add_ricci [SigmaCompactSpace M] (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hfc : HasCompactSupport f) (b : ∀ x : M, OrthonormalBasis ι ℝ (TangentSpace I x)) :

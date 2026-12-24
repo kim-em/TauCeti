@@ -8,15 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Involution
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.Orientation.Cover.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of forms along the orientation double cover
 
-The projection of the orientation double cover of a manifold `M` is a local diffeomorphism whose
-fibre through a point `p` is `{p, deck p}`, where `deck` is the orientation-reversing deck
-involution. Hence a form on the cover is the pullback of a form on `M` exactly when it is
-invariant under `deck`, and for smooth forms the form on `M` can be taken smooth. In particular the
-deck-invariant part `(φ + deck⁎φ) / 2` of any form `φ` on the cover descends to `M`.
+The projection of the orientation double cover of a manifold $`M` is a local diffeomorphism whose
+fibre through a point $`p` is $`\{p, \operatorname{deck}(p)\}`, where
+{name}`TauCeti.VectorBundleOrientationCover.deck` is the orientation-reversing deck involution.
+Hence a form on the cover is the pullback of a form on $`M` exactly when it is invariant under
+{name}`TauCeti.VectorBundleOrientationCover.deck`, and for smooth forms the form on $`M` can be
+taken smooth. In particular the deck-invariant part
+$`(\varphi + \operatorname{deck}^{*}\varphi) / 2` of any form $`\varphi` on the cover descends to
+$`M`.
 
 Since the cover is always orientable, this is how statements about forms on nonorientable
 manifolds are reduced to the orientable case: average a form on the cover over the deck
@@ -25,19 +31,20 @@ compactly supported de Rham cohomology of a connected nonorientable manifold van
 
 ## Main results
 
-* `TauCeti.Manifold.OrientationCover.exists_mpullback_proj_eq_iff`: a form on the orientation
-  cover is a pullback from `M` if and only if it is invariant under the deck involution.
-* `TauCeti.Manifold.OrientationCover.exists_smoothForm_mpullback_proj_eq_iff`: the same for
-  smooth forms, with a smooth form on `M`.
-* `TauCeti.Manifold.OrientationCover.exists_mpullback_proj_eq_invariantPart`: the deck-invariant
-  part of every form on the cover descends to `M`.
-* `TauCeti.Manifold.OrientationCover.exists_mextDerivₗ_eq_of_mextDerivₗ_eq_mpullback_proj`: a form
-  whose pullback to the orientation cover is exact is exact, with a primitive pulling back to the
-  deck-invariant part of the given one.
+* {forward}`TauCeti.Manifold.OrientationCover.exists_mpullback_proj_eq_iff`: a form on the
+  orientation cover is a pullback from $`M` if and only if it is invariant under the deck
+  involution.
+* {forward}`TauCeti.Manifold.OrientationCover.exists_smoothForm_mpullback_proj_eq_iff`: the same for
+  smooth forms, with a smooth form on $`M`.
+* {forward}`TauCeti.Manifold.OrientationCover.exists_mpullback_proj_eq_invariantPart`: the
+  deck-invariant part of every form on the cover descends to $`M`.
+* {forward}`TauCeti.Manifold.OrientationCover.exists_mextDerivₗ_eq_of_mextDerivₗ_eq_mpullback_proj`:
+  a form whose pullback to the orientation cover is exact is exact, with a primitive pulling back to
+  the deck-invariant part of the given one.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15, "The Orientation Covering", and the proof of
   Theorem 17.34.
 -/
@@ -54,7 +61,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {k : ℕ}
 
-/-- The two points of the orientation cover over a point of `M` are related by the deck
+/-- The two points of the orientation cover over a point of {lean}`M` are related by the deck
 involution. -/
 private theorem eq_or_exists_deck_eq [IsManifold I 1 M] {p q : OrientationCover I M}
     (h : p.proj = q.proj) :
@@ -66,8 +73,8 @@ section Rough
 
 variable [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsManifold I 1 M]
 
-/-- **Descent along the orientation cover.** A form on the orientation double cover of `M` is
-the pullback of a form on `M` if and only if it is invariant under the deck involution. -/
+/-- *Descent along the orientation cover.* A form on the orientation double cover of {lean}`M` is
+the pullback of a form on {lean}`M` if and only if it is invariant under the deck involution. -/
 theorem exists_mpullback_proj_eq_iff [ContinuousAdd F] [ContinuousConstSMul ℝ F]
     {φ : RoughForm I (OrientationCover I M) F k} :
     (∃ ψ : RoughForm I M F k, mpullback I I VectorBundleOrientationCover.proj ψ = φ) ↔
@@ -78,8 +85,8 @@ theorem exists_mpullback_proj_eq_iff [ContinuousAdd F] [ContinuousConstSMul ℝ 
       (fun _ ↦ contMDiff_deck.mdifferentiable one_ne_zero)
       (fun _ ↦ funext VectorBundleOrientationCover.proj_deck) fun _ _ ↦ eq_or_exists_deck_eq
 
-/-- The deck-invariant part `(φ + deck⁎φ) / 2` of a form `φ` on the orientation double cover of
-`M` is the pullback of a form on `M`. -/
+/-- The deck-invariant part $`(\varphi + \operatorname{deck}^{*}\varphi) / 2` of a form {lean}`φ` on
+the orientation double cover of {lean}`M` is the pullback of a form on {lean}`M`. -/
 theorem exists_mpullback_proj_eq_invariantPart [IsTopologicalAddGroup F]
     [ContinuousConstSMul ℝ F] (φ : RoughForm I (OrientationCover I M) F k) :
     ∃ ψ : RoughForm I M F k, mpullback I I VectorBundleOrientationCover.proj ψ =
@@ -91,9 +98,9 @@ end Rough
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Descent of smooth forms along the orientation cover.** A smooth form on the orientation
-double cover of `M` is the pullback of a smooth form on `M` if and only if it is invariant under
-the deck involution. -/
+/-- *Descent of smooth forms along the orientation cover.* A smooth form on the orientation double
+cover of {lean}`M` is the pullback of a smooth form on {lean}`M` if and only if it is invariant
+under the deck involution. -/
 theorem exists_smoothForm_mpullback_proj_eq_iff [NormedAddCommGroup F] [NormedSpace ℝ F]
     [IsManifold I ∞ M] {φ : SmoothForm I (OrientationCover I M) F k} :
     (∃ ψ : SmoothForm I M F k,
@@ -117,10 +124,10 @@ theorem smoothForm_mpullback_proj_injective :
     (VectorBundleOrientationCover.surjective_proj (Fintype.card_fin _)) fun p ↦
       ((isLocalDiffeomorph_proj (n := 1)).isInvertible_mfderiv one_ne_zero p).surjective
 
-/-- **Descent of primitives along the orientation cover.** If the pullback of a smooth
-`(k + 1)`-form `φ` on `M` to the orientation double cover is the exterior derivative of a smooth
-form `η`, then `φ` is the exterior derivative of a smooth form `ψ` on `M`, whose pullback to the
-cover is the deck-invariant part `(η + τ^*η) / 2` of `η`. -/
+/-- *Descent of primitives along the orientation cover.* If the pullback of a smooth $`(k + 1)`-form
+{lean}`φ` on {lean}`M` to the orientation double cover is the exterior derivative of a smooth form
+{lean}`η`, then {lean}`φ` is the exterior derivative of a smooth form $`\psi` on {lean}`M`, whose
+pullback to the cover is the deck-invariant part $`(\eta + \tau^{*}\eta) / 2` of {lean}`η`. -/
 theorem exists_mextDerivₗ_eq_of_mextDerivₗ_eq_mpullback_proj {φ : SmoothForm I M F (k + 1)}
     {η : SmoothForm I (OrientationCover I M) F k}
     (hη : mextDerivₗ I k η =

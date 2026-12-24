@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Volume
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.OutwardUnitNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity and integrability of the outward boundary flux
 
-For a vector field `X` on a Riemannian manifold `M` with boundary modeled on
-`EuclideanHalfSpace (n + 1)` (`𝓡∂ (n + 1)`), this module proves compact support, continuity, and
-integrability against `TauCeti.halfSpaceBoundaryVolume` of the outward normal boundary flux
-`x ↦ inner ℝ (X x) (outwardUnitNormal x)`.
+For a vector field $`X` on a Riemannian manifold $`M` with boundary modeled on
+{forward_lean}`EuclideanHalfSpace (n + 1)` ($`\mathcal{R}\partial (n + 1)`), this module proves
+compact support, continuity, and integrability against {name}`TauCeti.halfSpaceBoundaryVolume` of
+the outward normal boundary flux
+$`x \mapsto \operatorname{inner}_{\mathbb{R}}(X(x), \operatorname{outwardUnitNormal}(x))`.
 
 ## Main results
 
-* `TauCeti.hasCompactSupport_boundaryFlux`, `TauCeti.continuous_boundaryFlux`,
-  `TauCeti.integrable_boundaryFlux`: compact support, continuity, and integrability of the outward
-  normal boundary flux `x ↦ inner ℝ (X x) (outwardUnitNormal x)`.
+* {forward}`TauCeti.hasCompactSupport_boundaryFlux`, {forward}`TauCeti.continuous_boundaryFlux`,
+  {forward}`TauCeti.integrable_boundaryFlux`: compact support, continuity, and integrability of the
+  outward normal boundary flux
+  $`x \mapsto \operatorname{inner}_{\mathbb{R}}(X(x), \operatorname{outwardUnitNormal}(x))`.
 -/
 
 public section
@@ -38,8 +43,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- The outward normal flux `x ↦ inner ℝ (X x) (N x)` of a compactly supported vector field has
-compact support on the boundary. -/
+/-- The outward normal flux $`x \mapsto \operatorname{inner}_{\mathbb{R}}(X(x), N(x))` of a
+compactly supported vector field has compact support on the boundary. -/
 theorem hasCompactSupport_boundaryFlux {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hc : HasCompactSupport (β := EuclideanSpace ℝ (Fin (n + 1))) X) :
     HasCompactSupport (fun x : (𝓡∂ (n + 1)).boundary M ↦
@@ -54,8 +59,8 @@ theorem hasCompactSupport_boundaryFlux {X : (x : M) → TangentSpace (𝓡∂ (n
 variable [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin (n + 1)))
   (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- The outward normal flux `x ↦ inner ℝ (X x) (N x)` of a continuous vector field `X` is
-continuous on the boundary. -/
+/-- The outward normal flux $`x \mapsto \operatorname{inner}_{\mathbb{R}}(X(x), N(x))` of a
+continuous vector field {lean}`X` is continuous on the boundary. -/
 theorem continuous_boundaryFlux {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hX : Continuous (T% X)) :
     Continuous (fun x : (𝓡∂ (n + 1)).boundary M ↦
@@ -70,8 +75,10 @@ theorem continuous_boundaryFlux {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) 
     (contMDiff_zero_iff (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))).2
       (contMDiff_outwardUnitNormal (n := n) (M := M) (k := 0)).continuous)).continuous
 
-/-- **Integrability of the boundary flux.** The outward normal flux `x ↦ inner ℝ (X x) (N x)` of a
-compactly supported continuous vector field is integrable against `halfSpaceBoundaryVolume`. -/
+/-- *Integrability of the boundary flux.* The outward normal flux
+$`x \mapsto \operatorname{inner}_{\mathbb{R}}(X(x), N(x))` of a compactly supported continuous
+vector field is integrable against {name}`halfSpaceBoundaryVolume`.
+-/
 theorem integrable_boundaryFlux [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x} (hX : Continuous (T% X))
     (hc : HasCompactSupport (β := EuclideanSpace ℝ (Fin (n + 1))) X) :

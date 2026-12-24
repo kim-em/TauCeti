@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
 
+set_option doc.verso true
+
 /-!
 # PL chart transitions from ambient coordinate formulas
 
@@ -22,7 +24,7 @@ usually established first on closed stars and then restricted to the open-star c
 
 ## References
 
-* C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+* C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
   (1972), Chapters 1--2.
 -/
 
@@ -42,10 +44,11 @@ variable {A E H X : Type*}
 /-- Ambient formulas for the inverse of one chart and the forward direction of another
 compose to a PL formula for their chart transition.
 
-The inverse formula `g` is required on the model coordinates of the first chart's target.
-The forward formula `f` may be established on the ambient coordinates of any set `D` containing
-the second chart's source; this is the form used to restrict a closed-star formula to an open-star
-chart.  No embedding or continuity hypothesis on the ambient coordinate map `q` is needed. -/
+The inverse formula {lean}`g` is required on the model coordinates of the first chart's target. The
+forward formula {lean}`f` may be established on the ambient coordinates of any set {lean}`D`
+containing the second chart's source; this is the form used to restrict a closed-star formula to an
+open-star chart. No embedding or continuity hypothesis on the ambient coordinate map {lean}`q` is
+needed. -/
 theorem isPLOn_chartTransition_of_coordinateFormulas
     (q : X → A) (c d : OpenPartialHomeomorph X H) (D : Set X)
     (g : E → A) (f : A → E)
@@ -84,9 +87,10 @@ theorem isPLOn_chartTransition_of_coordinateFormulas
 /-- Two charts whose forward and inverse maps have PL ambient coordinate formulas are compatible
 for the PL structure groupoid.
 
-This is symmetric in the two charts.  The first pair of formulas describes `c` on an ambient
-set `C`, and the second pair describes `d` on `D`; only containment of the corresponding chart
-sources is required.  The theorem applies the one-way transition result in both directions. -/
+This is symmetric in the two charts. The first pair of formulas describes {lean}`c` on an ambient
+set {lean}`C`, and the second pair describes {lean}`d` on {lean}`D`; only containment of the
+corresponding chart sources is required. The theorem applies the one-way transition result in both
+directions. -/
 theorem chartTransition_mem_PLGroupoid_of_coordinateFormulas
     (q : X → A) (c d : OpenPartialHomeomorph X H)
     (C D : Set X) (hc : c.source ⊆ C) (hd : d.source ⊆ D)
@@ -113,7 +117,7 @@ common ambient coordinate space.
 The forward formula may be proved on a set larger than the chart source.  Thus a chart assembled
 from an open part of a compact polyhedron can reuse formulas established on the whole compact
 piece.  Compatibility of every pair of charts then follows from
-`chartTransition_mem_PLGroupoid_of_coordinateFormulas`. -/
+{name}`chartTransition_mem_PLGroupoid_of_coordinateFormulas`. -/
 theorem hasGroupoid_PLGroupoid_of_coordinateFormulas [ChartedSpace H X]
     (q : X → A)
     (h : ∀ c : OpenPartialHomeomorph X H, c ∈ atlas H X →

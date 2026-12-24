@@ -9,34 +9,39 @@ public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Orientation.TopForm
 import TauCeti.Analysis.Normed.Module.Alternating.TopDegree
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back top forms along diffeomorphisms of connected manifolds
 
-Let `Φ : M → M'` be a diffeomorphism and `φ`, `φ'` nowhere-vanishing continuous top forms on `M`
-and `M'`. At each point `x` the pullback `Φ^* φ'` is again a nonzero top form, so it is a nonzero
-multiple `c x • φ x` of `φ` there. The sign of `c x` says whether `Φ` preserves or reverses the
-orientations defined by `φ` and `φ'` at `x`
-(`TauCeti.Manifold.Orientation.isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul`), and on a
-connected manifold a diffeomorphism does one of the two everywhere
-(`Diffeomorph.forall_isOrientationPreservingAt_or_forall_isOrientationReversingAt`). Hence, if
-`M` is connected and `Φ^* φ'` is a positive multiple of `φ` at one point, it is a positive multiple
-of `φ` at every point (`Diffeomorph.exists_pos_mpullback_eq_smul`).
+Let $`\Phi : M \to M'` be a diffeomorphism and $`\varphi`, $`\varphi'` nowhere-vanishing continuous
+top forms on $`M` and $`M'`. At each point $`x` the pullback $`\Phi^* \varphi'` is again a nonzero
+top form, so it is a nonzero multiple $`c x \cdot \varphi x` of $`\varphi` there. The sign of
+$`c(x)` says whether $`\Phi` preserves or reverses the orientations defined by $`\varphi` and
+$`\varphi'` at $`x`
+({name}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul`), and
+on a connected manifold a diffeomorphism does one of the two everywhere
+({name}`Diffeomorph.forall_isOrientationPreservingAt_or_forall_isOrientationReversingAt`). Hence, if
+$`M` is connected and $`\Phi^* \varphi'` is a positive multiple of $`\varphi` at one point, it is a
+positive multiple of $`\varphi` at every point
+({forward}`Diffeomorph.exists_pos_mpullback_eq_smul`).
 
 This is the form in which orientation preservation is used for differential forms: for instance a
-diffeomorphism of a connected symplectic manifold `(X, ω)` that pulls `ω` back to itself at one
-point pulls the volume form `ωⁿ / n!` back to a positive multiple of itself everywhere
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_wedgePow_mpullback_eq_smul`).
+diffeomorphism of a connected symplectic manifold $`(X, \omega)` that pulls $`\omega` back to itself
+at one point pulls the volume form $`\omega^n / n!` back to a positive multiple of itself everywhere
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Volume")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_wedgePow_mpullback_eq_smul`).
 
 ## Main results
 
-* `Diffeomorph.exists_pos_mpullback_eq_smul`: on a connected manifold, a diffeomorphism pulling a
-  nowhere-vanishing top form back to a positive multiple of another one at a single point does so
-  at every point.
+* {forward}`Diffeomorph.exists_pos_mpullback_eq_smul`: on a connected manifold, a diffeomorphism
+  pulling a nowhere-vanishing top form back to a positive multiple of another one at a single point
+  does so at every point.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Proposition 15.13 (orientation-preserving local diffeomorphisms of connected manifolds) and
   Proposition 15.5 (orientations and nonvanishing top forms).
 -/
@@ -55,10 +60,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' 1 M'] {n : ℕ∞ω} {k : ℕ}
 
-/-- **A diffeomorphism of a connected manifold pulls top forms back with a constant sign.** Let
-`φ` and `φ'` be nowhere-vanishing continuous top forms on `M` and `M'`, and `Φ : M → M'` a `C^n`
-diffeomorphism, `n ≠ 0`, of a preconnected manifold `M`. If `Φ^* φ'` is a positive multiple of
-`φ` at one point, then it is a positive multiple of `φ` at every point. -/
+/-- *A diffeomorphism of a connected manifold pulls top forms back with a constant sign.* Let
+{lean}`φ` and {lean}`φ'` be nowhere-vanishing continuous top forms on {lean}`M` and {lean}`M'`, and
+$`\Phi : M \to M'` a $`C^n` diffeomorphism, $`n \ne 0`, of a preconnected manifold {lean}`M`. If
+$`\Phi^* \varphi'` is a positive multiple of {lean}`φ` at one point, then it is a positive multiple
+of {lean}`φ` at every point. -/
 theorem exists_pos_mpullback_eq_smul [PreconnectedSpace M] (Φ : M ≃ₘ^n⟮I, I'⟯ M') (hn : n ≠ 0)
     (hk : Module.finrank ℝ E = k) (hk' : Module.finrank ℝ E' = k) {φ : RoughForm I M ℝ k}
     (hφ : IsSmoothForm I 0 φ) (h0 : ∀ x, φ x ≠ 0) {φ' : RoughForm I' M' ℝ k}

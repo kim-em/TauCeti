@@ -10,61 +10,66 @@ public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Basic
 
 import TauCeti.Geometry.Manifold.RegularValue.Level.Components
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a regular sublevel is the regular level
 
-Let `f : M → ℝ` be a `C¹` function on a boundaryless manifold modelled on a real space `E` of
-dimension `n + 1`, and let `a` be a regular value of `f`. The sublevel `{f ≤ a}` is a manifold with
-boundary for its atlas `TauCeti.scalarRegularSublevelChartedSpace`, and its manifold boundary is
-the level `f⁻¹(a)` as a set (`TauCeti.boundary_scalarRegularSublevel`). The boundary therefore
-carries two manifold structures on the same points: the boundary atlas
-`TauCeti.boundaryChartedSpace`, modelled on `EuclideanSpace ℝ (Fin n)`, and the atlas
-`TauCeti.regularLevelChartedSpace` of the regular level `{x // f x = a}`, modelled on
-`Fin n → ℝ`. This file shows that they agree.
+Let $`f : M \to \mathbb{R}` be a $`C^1` function on a boundaryless manifold modelled on a real space
+$`E` of dimension $`n + 1`, and let $`a` be a regular value of $`f`. The sublevel $`\{f \le a\}` is
+a manifold with boundary for its atlas {name}`TauCeti.scalarRegularSublevelChartedSpace`, and its
+manifold boundary is the level $`f^{-1}(a)` as a set
+({name}`TauCeti.boundary_scalarRegularSublevel`). The boundary therefore carries two manifold
+structures on the same points: the boundary atlas {name}`TauCeti.boundaryChartedSpace`, modelled on
+{forward_lean}`EuclideanSpace ℝ (Fin n)`, and the atlas {name}`TauCeti.regularLevelChartedSpace` of
+the regular level $`\{x \mid f(x) = a\}`, modelled on {forward_lean}`Fin n → ℝ`. This file shows
+that they agree.
 
-The identity of points is a homeomorphism `TauCeti.scalarRegularSublevelBoundaryHomeomorph`
-between the boundary and the level. Both atlases are read from the same coordinates: the face
-chart of the sublevel at a point `p` of the level has the tangential coordinates of the level chart
-at `p` in its slots `1, …, n`, and the boundary chart at `p` is the face chart with slot `0`
-deleted. So, on the source of the boundary chart at `p`, the boundary chart and the level chart
-differ only by the identification `EuclideanSpace.equiv` of `EuclideanSpace ℝ (Fin n)` with
-`Fin n → ℝ`
-(`TauCeti.euclideanSpaceEquiv_chartAt_scalarRegularSublevelBoundary_eq_regularLevelChartAt`). In
-particular, the homeomorphism is a diffeomorphism for the two atlases
-(`TauCeti.scalarRegularSublevelBoundaryDiffeomorph`). Since it reads as a linear map in the
-preferred charts, it is `C^k` for every `k` in the sense of these atlases; both are `C^m` manifolds
-when `f` is `C^m`.
+The identity of points is a homeomorphism {forward}`TauCeti.scalarRegularSublevelBoundaryHomeomorph`
+between the boundary and the level. Both atlases are read from the same coordinates: the face chart
+of the sublevel at a point $`p` of the level has the tangential coordinates of the level chart at
+$`p` in its slots $`1, \ldots, n`, and the boundary chart at $`p` is the face chart with slot $`0`
+deleted. So, on the source of the boundary chart at $`p`, the boundary chart and the level chart
+differ only by the identification {name}`EuclideanSpace.equiv` of
+{forward_lean}`EuclideanSpace ℝ (Fin n)` with {forward_lean}`Fin n → ℝ`
+({forward}`TauCeti.euclideanSpaceEquiv_chartAt_scalarRegularSublevelBoundary_eq_regularLevelChartAt`).
+In particular, the homeomorphism is a diffeomorphism for the two atlases
+({forward}`TauCeti.scalarRegularSublevelBoundaryDiffeomorph`). Since it reads as a linear map in the
+preferred charts, it is $`C^k` for every $`k` in the sense of these atlases; both are $`C^m`
+manifolds when $`f` is $`C^m`.
 
-The same holds for a band `f⁻¹([a, b])` between regular values `a < b`: its manifold boundary,
-for the atlas `TauCeti.scalarRegularBandChartedSpace`, is diffeomorphic to the disjoint union of
-the levels `f⁻¹(a)` and `f⁻¹(b)` (`TauCeti.scalarRegularBandBoundaryDiffeomorph`).
+The same holds for a band $`f^{-1}([a, b])` between regular values $`a < b`: its manifold boundary,
+for the atlas {name}`TauCeti.scalarRegularBandChartedSpace`, is diffeomorphic to the disjoint union
+of the levels $`f^{-1}(a)` and $`f^{-1}(b)`
+({forward}`TauCeti.scalarRegularBandBoundaryDiffeomorph`).
 
-No compactness and no assumption on the critical points of `f` away from the levels are used,
-except for `TauCeti.finite_connectedComponents_boundary_scalarRegularSublevel`, which assumes the
-level is compact.
+No compactness and no assumption on the critical points of $`f` away from the levels are used,
+except for {forward}`TauCeti.finite_connectedComponents_boundary_scalarRegularSublevel`, which
+assumes the level is compact.
 
 ## Main declarations
 
-* `TauCeti.scalarRegularSublevelBoundaryHomeomorph`: the boundary of the sublevel `{f ≤ a}` is
-  homeomorphic to the level `f⁻¹(a)`, by the identity of points.
-* `TauCeti.finite_connectedComponents_boundary_scalarRegularSublevel`: the boundary of the
+* {forward}`TauCeti.scalarRegularSublevelBoundaryHomeomorph`: the boundary of the sublevel
+  $`\{f \le a\}` is homeomorphic to the level $`f^{-1}(a)`, by the identity of points.
+* {forward}`TauCeti.finite_connectedComponents_boundary_scalarRegularSublevel`: the boundary of the
   sublevel of a compact regular level has finitely many connected components.
-* `TauCeti.euclideanSpaceEquiv_chartAt_scalarRegularSublevelBoundary_eq_regularLevelChartAt`: the
-  boundary charts are the level charts, read through `EuclideanSpace.equiv`.
-* `TauCeti.scalarRegularSublevelBoundaryDiffeomorph`: the boundary of the sublevel is
+* {forward}`TauCeti.euclideanSpaceEquiv_chartAt_scalarRegularSublevelBoundary_eq_regularLevelChartAt`:
+  the boundary charts are the level charts, read through {name}`EuclideanSpace.equiv`.
+* {forward}`TauCeti.scalarRegularSublevelBoundaryDiffeomorph`: the boundary of the sublevel is
   diffeomorphic to the level.
-* `TauCeti.scalarRegularBandBoundaryHomeomorph`,
-  `TauCeti.euclideanSpaceEquiv_chartAt_scalarRegularBandBoundary_eq_chartAt` and
-  `TauCeti.scalarRegularBandBoundaryDiffeomorph`: the same for the boundary of a band and the
-  disjoint union of its two levels.
+* {forward}`TauCeti.scalarRegularBandBoundaryHomeomorph`,
+  {forward}`TauCeti.euclideanSpaceEquiv_chartAt_scalarRegularBandBoundary_eq_chartAt` and
+  {forward}`TauCeti.scalarRegularBandBoundaryDiffeomorph`: the same for the boundary of a band and
+  the disjoint union of its two levels.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 5.47 (regular sublevel sets are regular domains, with boundary the
   level).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3.
 -/
 
@@ -75,7 +80,8 @@ open scoped ContDiff Manifold Topology
 
 namespace TauCeti
 
-/-- The dimension of the levels of a real function on a model space `E` of dimension `n + 1`. -/
+/-- The dimension of the levels of a real function on a model space {lean}`E` of dimension $`n + 1`.
+-/
 theorem finrank_sub_finrank_real_eq {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (hn : finrank ℝ E = n + 1) : finrank ℝ E - finrank ℝ ℝ = n := by
   rw [finrank_self]
@@ -90,9 +96,9 @@ section Sublevel
 variable (hf : ContMDiff I 𝓘(ℝ) 1 f) (hreg : IsRegularValue I 𝓘(ℝ) f a)
   (hn : finrank ℝ E = n + 1)
 
-/-- The manifold boundary of the sublevel `{f ≤ a}` at a regular value `a`, for its preferred atlas
-`TauCeti.scalarRegularSublevelChartedSpace`, is homeomorphic to the level `f⁻¹(a)` by the identity
-of points. -/
+/-- The manifold boundary of the sublevel $`\{f \le a\}` at a regular value {lean}`a`, for its
+preferred atlas {name}`TauCeti.scalarRegularSublevelChartedSpace`, is homeomorphic to the level
+$`f^{-1}(a)` by the identity of points. -/
 noncomputable def scalarRegularSublevelBoundaryHomeomorph :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
     ↥((𝓡∂ (n + 1)).boundary {x | f x ≤ a}) ≃ₜ {x : M // f x = a} := by
@@ -112,7 +118,7 @@ noncomputable def scalarRegularSublevelBoundaryHomeomorph :
     continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk h₁
     continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk h₂ }
 
-/-- `TauCeti.scalarRegularSublevelBoundaryHomeomorph` is the identity on underlying points. -/
+/-- {name}`TauCeti.scalarRegularSublevelBoundaryHomeomorph` is the identity on underlying points. -/
 @[simp]
 theorem coe_scalarRegularSublevelBoundaryHomeomorph_apply
     (q : letI := scalarRegularSublevelChartedSpace hf hreg hn
@@ -120,17 +126,17 @@ theorem coe_scalarRegularSublevelBoundaryHomeomorph_apply
     (scalarRegularSublevelBoundaryHomeomorph hf hreg hn q : M) = q.val.val :=
   (rfl)
 
-/-- The inverse of `TauCeti.scalarRegularSublevelBoundaryHomeomorph` is the identity on underlying
-points. -/
+/-- The inverse of {name}`TauCeti.scalarRegularSublevelBoundaryHomeomorph` is the identity on
+underlying points. -/
 @[simp]
 theorem coe_scalarRegularSublevelBoundaryHomeomorph_symm_apply (y : {x : M // f x = a}) :
     ((scalarRegularSublevelBoundaryHomeomorph hf hreg hn).symm y).val.val = y.val :=
   (rfl)
 
-/-- **The boundary charts of a regular sublevel are the level charts.** On the source of the
-preferred boundary chart at a point `p` of the boundary of the sublevel `{f ≤ a}`, that chart, read
-in `Fin n → ℝ` through `EuclideanSpace.equiv`, is the preferred chart
-`TauCeti.regularLevelChartAt` of the level `f⁻¹(a)` at `p`. -/
+/-- *The boundary charts of a regular sublevel are the level charts.* On the source of the preferred
+boundary chart at a point {lean}`p` of the boundary of the sublevel $`\{f \le a\}`, that chart, read
+in {lean}`Fin n → ℝ` through {name}`EuclideanSpace.equiv`, is the preferred chart
+{name}`TauCeti.regularLevelChartAt` of the level $`f^{-1}(a)` at {lean}`p`. -/
 theorem euclideanSpaceEquiv_chartAt_scalarRegularSublevelBoundary_eq_regularLevelChartAt
     (p q : letI := scalarRegularSublevelChartedSpace hf hreg hn
       ↥((𝓡∂ (n + 1)).boundary {x | f x ≤ a}))
@@ -160,12 +166,12 @@ theorem euclideanSpaceEquiv_chartAt_scalarRegularSublevelBoundary_eq_regularLeve
   -- By construction, the homeomorphism sends `q` to `⟨q.1.1, hqa⟩`.
   rfl
 
-/-- **The boundary of a regular sublevel is diffeomorphic to the level.** The identity of points
-`TauCeti.scalarRegularSublevelBoundaryHomeomorph` is a diffeomorphism of every smoothness `k`
-between the manifold boundary of the sublevel `{f ≤ a}`, with its boundary atlas modelled on
-`EuclideanSpace ℝ (Fin n)`, and the level `f⁻¹(a)`, with its atlas
-`TauCeti.regularLevelChartedSpace` modelled on `Fin n → ℝ`. In the preferred charts it is the
-linear identification `EuclideanSpace.equiv`. -/
+/-- *The boundary of a regular sublevel is diffeomorphic to the level.* The identity of points
+{name}`TauCeti.scalarRegularSublevelBoundaryHomeomorph` is a diffeomorphism of every smoothness
+{lean}`k` between the manifold boundary of the sublevel $`\{f \le a\}`, with its boundary atlas
+modelled on {lean}`EuclideanSpace ℝ (Fin n)`, and the level $`f^{-1}(a)`, with its atlas
+{name}`TauCeti.regularLevelChartedSpace` modelled on {lean}`Fin n → ℝ`. In the preferred charts it
+is the linear identification {name}`EuclideanSpace.equiv`. -/
 noncomputable def scalarRegularSublevelBoundaryDiffeomorph (k : ℕ∞ω) :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
     haveI := isManifold_scalarRegularSublevel hreg hn le_rfl hf
@@ -183,8 +189,8 @@ noncomputable def scalarRegularSublevelBoundaryDiffeomorph (k : ℕ∞ω) :
           euclideanSpaceEquiv_chartAt_scalarRegularSublevelBoundary_eq_regularLevelChartAt hf hreg
             hn p q hq]) k
 
-/-- The underlying map of `TauCeti.scalarRegularSublevelBoundaryDiffeomorph` is
-`TauCeti.scalarRegularSublevelBoundaryHomeomorph`. -/
+/-- The underlying map of {name}`TauCeti.scalarRegularSublevelBoundaryDiffeomorph` is
+{name}`TauCeti.scalarRegularSublevelBoundaryHomeomorph`. -/
 @[simp]
 theorem coe_scalarRegularSublevelBoundaryDiffeomorph (k : ℕ∞ω) :
     ⇑(scalarRegularSublevelBoundaryDiffeomorph hf hreg hn k) =
@@ -194,8 +200,8 @@ theorem coe_scalarRegularSublevelBoundaryDiffeomorph (k : ℕ∞ω) :
   let := regularLevelChartedSpace (fun _ _ ↦ hf.contMDiffAt) hreg (finrank_sub_finrank_real_eq hn)
   exact Homeomorph.coe_toDiffeomorphOfChartAt _ _ _ k
 
-/-- The underlying homeomorphism of `TauCeti.scalarRegularSublevelBoundaryDiffeomorph` is
-`TauCeti.scalarRegularSublevelBoundaryHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.scalarRegularSublevelBoundaryDiffeomorph` is
+{name}`TauCeti.scalarRegularSublevelBoundaryHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_scalarRegularSublevelBoundaryDiffeomorph (k : ℕ∞ω) :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
@@ -209,8 +215,8 @@ theorem toHomeomorph_scalarRegularSublevelBoundaryDiffeomorph (k : ℕ∞ω) :
   let := regularLevelChartedSpace (fun _ _ ↦ hf.contMDiffAt) hreg (finrank_sub_finrank_real_eq hn)
   exact Homeomorph.toHomeomorph_toDiffeomorphOfChartAt _ _ _ k
 
-/-- The inverse of `TauCeti.scalarRegularSublevelBoundaryDiffeomorph` is the identity on underlying
-points. -/
+/-- The inverse of {name}`TauCeti.scalarRegularSublevelBoundaryDiffeomorph` is the identity on
+underlying points. -/
 @[simp]
 theorem coe_scalarRegularSublevelBoundaryDiffeomorph_symm_apply (k : ℕ∞ω)
     (y : {x : M // f x = a}) :
@@ -225,9 +231,9 @@ theorem coe_scalarRegularSublevelBoundaryDiffeomorph_symm_apply (k : ℕ∞ω)
   rw [← Diffeomorph.coe_toHomeomorph_symm, toHomeomorph_scalarRegularSublevelBoundaryDiffeomorph,
     coe_scalarRegularSublevelBoundaryHomeomorph_symm_apply]
 
-/-- **Finite boundary components.** If `a` is a regular value of `f` and the level `f⁻¹(a)` is
-compact, then the manifold boundary of the sublevel `{f ≤ a}` has finitely many connected
-components. -/
+/-- *Finite boundary components.* If {lean}`a` is a regular value of {lean}`f` and the level
+$`f^{-1}(a)` is compact, then the manifold boundary of the sublevel $`\{f \le a\}` has finitely many
+connected components. -/
 theorem finite_connectedComponents_boundary_scalarRegularSublevel
     (hcompact : IsCompact {x | f x = a}) :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
@@ -246,9 +252,9 @@ section Band
 variable {b : ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f) (hn : finrank ℝ E = n + 1)
   (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) (hab : a < b)
 
-/-- The manifold boundary of the band `f⁻¹([a, b])` between regular values `a < b`, for its
-preferred atlas `TauCeti.scalarRegularBandChartedSpace`, is homeomorphic to the disjoint union of
-the levels `f⁻¹(a)` and `f⁻¹(b)`, by the identity of points. -/
+/-- The manifold boundary of the band $`f^{-1}([a, b])` between regular values $`a < b`, for its
+preferred atlas {name}`TauCeti.scalarRegularBandChartedSpace`, is homeomorphic to the disjoint union
+of the levels $`f^{-1}(a)` and $`f^{-1}(b)`, by the identity of points. -/
 noncomputable def scalarRegularBandBoundaryHomeomorph :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab
     ↥((𝓡∂ (n + 1)).boundary (f ⁻¹' Icc a b)) ≃ₜ {x : M // f x = a} ⊕ {x : M // f x = b} := by
@@ -295,8 +301,8 @@ noncomputable def scalarRegularBandBoundaryHomeomorph :
   · intro q
     by_cases h : f q.val.val = a <;> simp [h]
 
-/-- A point of the boundary of the band on the lower level `f⁻¹(a)` is sent to itself in the
-copy of `f⁻¹(a)`. -/
+/-- A point of the boundary of the band on the lower level $`f^{-1}(a)` is sent to itself in the
+copy of $`f^{-1}(a)`. -/
 @[simp]
 theorem scalarRegularBandBoundaryHomeomorph_apply_of_eq_left
     (q : letI := scalarRegularBandChartedSpace hf hn ha hb hab
@@ -304,8 +310,8 @@ theorem scalarRegularBandBoundaryHomeomorph_apply_of_eq_left
     scalarRegularBandBoundaryHomeomorph hf hn ha hb hab q = .inl ⟨q.val.val, hq⟩ := by
   simp [scalarRegularBandBoundaryHomeomorph, hq]
 
-/-- A point of the boundary of the band on the upper level `f⁻¹(b)` is sent to itself in the
-copy of `f⁻¹(b)`. -/
+/-- A point of the boundary of the band on the upper level $`f^{-1}(b)` is sent to itself in the
+copy of $`f^{-1}(b)`. -/
 @[simp]
 theorem scalarRegularBandBoundaryHomeomorph_apply_of_eq_right
     (q : letI := scalarRegularBandChartedSpace hf hn ha hb hab
@@ -313,25 +319,25 @@ theorem scalarRegularBandBoundaryHomeomorph_apply_of_eq_right
     scalarRegularBandBoundaryHomeomorph hf hn ha hb hab q = .inr ⟨q.val.val, hq⟩ := by
   simp [scalarRegularBandBoundaryHomeomorph, hq, hab.ne']
 
-/-- The inverse of `TauCeti.scalarRegularBandBoundaryHomeomorph` is the identity on the underlying
-points of `f⁻¹(a)`. -/
+/-- The inverse of {name}`TauCeti.scalarRegularBandBoundaryHomeomorph` is the identity on the
+underlying points of $`f^{-1}(a)`. -/
 @[simp]
 theorem coe_scalarRegularBandBoundaryHomeomorph_symm_apply_inl (y : {x : M // f x = a}) :
     ((scalarRegularBandBoundaryHomeomorph hf hn ha hb hab).symm (.inl y)).val.val = y.val := by
   simp [scalarRegularBandBoundaryHomeomorph]
 
-/-- The inverse of `TauCeti.scalarRegularBandBoundaryHomeomorph` is the identity on the underlying
-points of `f⁻¹(b)`. -/
+/-- The inverse of {name}`TauCeti.scalarRegularBandBoundaryHomeomorph` is the identity on the
+underlying points of $`f^{-1}(b)`. -/
 @[simp]
 theorem coe_scalarRegularBandBoundaryHomeomorph_symm_apply_inr (y : {x : M // f x = b}) :
     ((scalarRegularBandBoundaryHomeomorph hf hn ha hb hab).symm (.inr y)).val.val = y.val := by
   simp [scalarRegularBandBoundaryHomeomorph]
 
-/-- **The boundary charts of a band are the level charts.** On the source of the preferred boundary
-chart at a point `p` of the boundary of the band `f⁻¹([a, b])`, that chart, read in `Fin n → ℝ`
-through `EuclideanSpace.equiv`, is the preferred chart at `p` of the disjoint union of the levels
-`f⁻¹(a)` and `f⁻¹(b)`, that is, the level chart `TauCeti.regularLevelChartAt` of the level
-containing `p`. -/
+/-- *The boundary charts of a band are the level charts.* On the source of the preferred boundary
+chart at a point {lean}`p` of the boundary of the band $`f^{-1}([a, b])`, that chart, read in
+{lean}`Fin n → ℝ` through {name}`EuclideanSpace.equiv`, is the preferred chart at {lean}`p` of the
+disjoint union of the levels $`f^{-1}(a)` and $`f^{-1}(b)`, that is, the level chart
+{name}`TauCeti.regularLevelChartAt` of the level containing {lean}`p`. -/
 theorem euclideanSpaceEquiv_chartAt_scalarRegularBandBoundary_eq_chartAt
     (p q : letI := scalarRegularBandChartedSpace hf hn ha hb hab
       ↥((𝓡∂ (n + 1)).boundary (f ⁻¹' Icc a b)))
@@ -384,12 +390,13 @@ theorem euclideanSpaceEquiv_chartAt_scalarRegularBandBoundary_eq_chartAt
     rw [scalarRegularBandChartAt_apply_succ_eq_regularLevelChartAt_of_eq_right hf hn ha hb hp hq
       hqb, Fin.cast_eq_self]
 
-/-- **The boundary of a band is diffeomorphic to the disjoint union of its levels.** The identity
-of points `TauCeti.scalarRegularBandBoundaryHomeomorph` is a diffeomorphism of every smoothness `k`
-between the manifold boundary of the band `f⁻¹([a, b])` between regular values `a < b`, with its
-boundary atlas modelled on `EuclideanSpace ℝ (Fin n)`, and the disjoint union of the levels
-`f⁻¹(a)` and `f⁻¹(b)`, each with its atlas `TauCeti.regularLevelChartedSpace` modelled on
-`Fin n → ℝ`. In the preferred charts it is the linear identification `EuclideanSpace.equiv`. -/
+/-- *The boundary of a band is diffeomorphic to the disjoint union of its levels.* The identity of
+points {name}`TauCeti.scalarRegularBandBoundaryHomeomorph` is a diffeomorphism of every smoothness
+{lean}`k` between the manifold boundary of the band $`f^{-1}([a, b])` between regular values
+$`a < b`, with its boundary atlas modelled on {lean}`EuclideanSpace ℝ (Fin n)`, and the disjoint
+union of the levels $`f^{-1}(a)` and $`f^{-1}(b)`, each with its atlas
+{name}`TauCeti.regularLevelChartedSpace` modelled on {lean}`Fin n → ℝ`. In the preferred charts it
+is the linear identification {name}`EuclideanSpace.equiv`. -/
 noncomputable def scalarRegularBandBoundaryDiffeomorph (k : ℕ∞ω) :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab
     haveI := isManifold_scalarRegularBand hn ha hb le_rfl hf hab
@@ -407,8 +414,8 @@ noncomputable def scalarRegularBandBoundaryDiffeomorph (k : ℕ∞ω) :
         (euclideanSpaceEquiv_chartAt_scalarRegularBandBoundary_eq_chartAt hf hn ha hb hab p q
           hq).symm) k
 
-/-- The underlying map of `TauCeti.scalarRegularBandBoundaryDiffeomorph` is
-`TauCeti.scalarRegularBandBoundaryHomeomorph`. -/
+/-- The underlying map of {name}`TauCeti.scalarRegularBandBoundaryDiffeomorph` is
+{name}`TauCeti.scalarRegularBandBoundaryHomeomorph`. -/
 @[simp]
 theorem coe_scalarRegularBandBoundaryDiffeomorph (k : ℕ∞ω) :
     ⇑(scalarRegularBandBoundaryDiffeomorph hf hn ha hb hab k) =
@@ -419,8 +426,8 @@ theorem coe_scalarRegularBandBoundaryDiffeomorph (k : ℕ∞ω) :
   let := regularLevelChartedSpace (fun _ _ ↦ hf.contMDiffAt) hb (finrank_sub_finrank_real_eq hn)
   exact Homeomorph.coe_toDiffeomorphOfChartAt _ _ _ k
 
-/-- The underlying homeomorphism of `TauCeti.scalarRegularBandBoundaryDiffeomorph` is
-`TauCeti.scalarRegularBandBoundaryHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.scalarRegularBandBoundaryDiffeomorph` is
+{name}`TauCeti.scalarRegularBandBoundaryHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_scalarRegularBandBoundaryDiffeomorph (k : ℕ∞ω) :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab

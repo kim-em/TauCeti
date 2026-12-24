@@ -10,24 +10,27 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Geometry.Manifold.ChartedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lusin–Souslin theorem on charted spaces
 
 Mathlib's Lusin–Souslin theorem says that a map which is continuous and injective on a measurable
 subset of a Polish space has measurable image. Reading a map in charts, this file extends it to
-maps out of a charted space `M` modelled on a Polish space, with its Borel measurable space, into
-a charted space `N` modelled on a Hausdorff space, in which open sets are measurable: within a
-chart source, and, when `M` is a Lindelöf space, globally.
+maps out of a charted space $`M` modelled on a Polish space, with its Borel measurable space, into
+a charted space $`N` modelled on a Hausdorff space, in which open sets are measurable: within a
+chart source, and, when $`M` is a Lindelöf space, globally.
 
 ## Main results
 
-* `MeasurableSet.image_of_continuousOn_injOn_chartAt`: a map continuous and injective on a
+* {forward}`MeasurableSet.image_of_continuousOn_injOn_chartAt`: a map continuous and injective on a
   measurable subset of a chart source, with image in a chart source, has measurable image.
-* `MeasurableSet.image_of_continuousOn_injOn_chartedSpace`: a map out of a Lindelöf charted space
-  which is continuous and injective on a measurable set has measurable image.
-* `ContinuousOn.measurableEmbedding_chartedSpace`: the restriction of such an injection is a
-  measurable embedding when the target carries its Borel measurable space.
+* {forward}`MeasurableSet.image_of_continuousOn_injOn_chartedSpace`: a map out of a Lindelöf charted
+  space which is continuous and injective on a measurable set has measurable image.
+* {forward}`ContinuousOn.measurableEmbedding_chartedSpace`: the restriction of such an injection is
+  a measurable embedding when the target carries its Borel measurable space.
 -/
 
 public section
@@ -37,11 +40,11 @@ variable {H : Type*} [TopologicalSpace H] [PolishSpace H]
   {H' : Type*} [TopologicalSpace H'] [T2Space H'] {N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [MeasurableSpace N] [OpensMeasurableSpace N]
 
-/-- **Lusin–Souslin theorem in charts.** Let `M` be a charted space modelled on a Polish space, with
-its Borel measurable space, and let `N` be a charted space modelled on a Hausdorff space, in which
-open sets are measurable. A map `M → N` which is continuous and injective on a measurable subset
-`s` of the chart source at `α`, and maps `s` into the chart source at `β`, sends `s` to a measurable
-set. -/
+/-- *Lusin–Souslin theorem in charts.* Let {lean}`M` be a charted space modelled on a Polish space,
+with its Borel measurable space, and let {lean}`N` be a charted space modelled on a Hausdorff space,
+in which open sets are measurable. A map $`M \to N` which is continuous and injective on a
+measurable subset {lean}`s` of the chart source at {lean}`α`, and maps {lean}`s` into the chart
+source at {lean}`β`, sends {lean}`s` to a measurable set. -/
 theorem MeasurableSet.image_of_continuousOn_injOn_chartAt {Φ : M → N} {α : M} {β : N}
     {s : Set M} (hs : MeasurableSet s) (hcont : ContinuousOn Φ s) (hinj : Set.InjOn Φ s)
     (hsα : s ⊆ (chartAt H α).source) (hsβ : Set.MapsTo Φ s (chartAt H' β).source) :
@@ -84,11 +87,11 @@ theorem MeasurableSet.image_of_continuousOn_injOn_chartAt {Φ : M → N} {α : M
 
 variable (H H') in
 include H H' in
-/-- **Lusin–Souslin theorem on charted spaces.** Let `M` be a Lindelöf charted space modelled on a
-Polish space, with its Borel measurable space, and let `N` be a charted space modelled on a
-Hausdorff space, in which open sets are measurable. A map `M → N` which is continuous and injective
-on a measurable set `s` sends `s` to a measurable set. The models only serve to read the map in
-charts, so they are explicit arguments. -/
+/-- *Lusin–Souslin theorem on charted spaces.* Let {lean}`M` be a Lindelöf charted space modelled on
+a Polish space, with its Borel measurable space, and let {lean}`N` be a charted space modelled on a
+Hausdorff space, in which open sets are measurable. A map $`M \to N` which is continuous and
+injective on a measurable set {lean}`s` sends {lean}`s` to a measurable set. The models only serve
+to read the map in charts, so they are explicit arguments. -/
 theorem MeasurableSet.image_of_continuousOn_injOn_chartedSpace [LindelofSpace M]
     {Φ : M → N} {s : Set M} (hs : MeasurableSet s) (hcont : ContinuousOn Φ s)
     (hinj : Set.InjOn Φ s) : MeasurableSet (Φ '' s) := by

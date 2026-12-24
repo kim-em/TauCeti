@@ -9,60 +9,76 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Canonical
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The canonical bundle of the projective line is `𝒪(-2)`
+# The canonical bundle of the projective line is $`\mathcal{O}(-2)`
 
-Let `𝕜` be a complete nontrivially normed field and `ℙ¹ = ℙ 𝕜 (Fin 2 → 𝕜)` the projective line,
-with its two affine charts: the chart `0` has the coordinate `w = v₁ / v₀` and the chart `1` the
-coordinate `z = v₀ / v₁`. This file identifies the canonical bundle `K_ℙ¹`
-(`TauCeti.CanonicalBundle`, the bundle of top-degree forms) with the line bundle `𝒪(-2)`
-(`Projectivization.twistCore (-2)`), as analytic line bundles. For `𝕜 = ℂ` this is the holomorphic
-isomorphism `K_ℂℙ¹ ≃ 𝒪(-2)`.
+Let $`\mathbb{k}` be a complete nontrivially normed field and
+$`\mathbb{P}^1 = \mathbb{P}(\mathbb{k}, \operatorname{Fin}(2) \to \mathbb{k})` the projective line,
+with its two affine charts: the chart $`0` has the coordinate $`w = v_1 / v_0` and the chart $`1`
+the coordinate $`z = v_0 / v_1`. This file identifies the canonical bundle $`K_{\mathbb{P}}^1`
+({name}`TauCeti.CanonicalBundle`, the bundle of top-degree forms) with the line bundle
+$`\mathcal{O}(-2)` ({name}`Projectivization.twistCore` in degree $`-2`), as analytic line bundles.
+For $`\mathbb{k} = \mathbb{C}` this is the holomorphic isomorphism
+$`K_{\mathbb{C}}\mathbb{P}^1 \simeq \mathcal{O}(-2)`.
 
-**Transition functions.** On the overlap of the two charts `z = 1 / w`, so `dz = -w⁻² dw`. More
-precisely, the derivative of the change from the chart `i` to the chart `j ≠ i` is multiplication
-by `-(v j / v i)⁻²` (`Projectivization.hasFDerivAt_affineChart_symm_trans`), and the Jacobian
-determinant of `tangentCoordChange` is `εᵢ εⱼ (v j / v i)⁻²`
-(`Projectivization.det_tangentCoordChange_fin_two`). Here `εᵢ = eulerFormSign i` is `1` for the
-chart `0` and `-1` for the chart `1`. Since the transitions of the canonical bundle are these
-Jacobian determinants (`TauCeti.CanonicalBundle.trivializationAt_apply_snd_basis_eq_det_mul`), and
-those of `𝒪(-2)` are `(v j / v i)⁻²` (`Projectivization.twistTransition`), the two cocycles agree
-up to the coboundary of the locally constant signs `εᵢ`.
+*Transition functions.* On the overlap of the two charts $`z = 1 / w`, so $`dz = -w^{-2} dw`. More
+precisely, the derivative of the change from the chart $`i` to the chart $`j \ne i` is
+multiplication by $`-(v j / v i)^{-2}`
+({forward}`Projectivization.hasFDerivAt_affineChart_symm_trans`), and the Jacobian determinant of
+{name}`tangentCoordChange` is $`\varepsilon_i \varepsilon_j (v j / v i)^{-2}`
+({forward}`Projectivization.det_tangentCoordChange_fin_two`). Here
+$`\varepsilon_i = \operatorname{eulerFormSign}(i)` is $`1` for the chart $`0` and $`-1` for the
+chart $`1`. Since the transitions of the canonical bundle are these Jacobian determinants
+({name}`TauCeti.CanonicalBundle.trivializationAt_apply_snd_basis_eq_det_mul`), and those of
+$`\mathcal{O}(-2)` are $`(v j / v i)^{-2}` ({name}`Projectivization.twistTransition`), the two
+cocycles agree up to the coboundary of the locally constant signs $`\varepsilon_i`.
 
-**The isomorphism.** The fibre map `Projectivization.twistEquivCanonicalBundle x` sends a vector
-of `𝒪(-2)` at `x` with coordinate `c` in the frame of the preferred chart `i` at `x` to the form
-`c εᵢ dzᵢ`, where `dzᵢ` is the coordinate form of that chart
-(`TauCeti.CanonicalBundle.coordForm`). Thus the frame of the chart `0` goes to `dw` and the frame of
-the chart `1` goes to `-dz`. Read in the trivializations of any chart `i₀`, the isomorphism is
-multiplication by the constant `εᵢ₀` (`Projectivization.trivializationAt_twistEquivCanonicalBundle`
-and `Projectivization.trivializationAt_twistEquivCanonicalBundle_symm`), so the maps of total spaces
-in both directions are analytic (`Projectivization.contMDiff_twistEquivCanonicalBundle`,
-`Projectivization.contMDiff_twistEquivCanonicalBundle_symm`), and together they form an analytic
-diffeomorphism of total spaces over `ℙ¹` (`Projectivization.twistDiffeomorphCanonicalBundle`). In
-homogeneous coordinates the isomorphism is multiplication by the Euler form `v₀ dv₁ - v₁ dv₀`,
-which is homogeneous of degree `2` and reads `dw` in the chart `0` and `-dz` in the chart `1`.
+*The isomorphism.* The fibre map {forward}`Projectivization.twistEquivCanonicalBundle` at $`x` sends
+a vector of $`\mathcal{O}(-2)` at $`x` with coordinate $`c` in the frame of the preferred chart $`i`
+at $`x` to the form $`c \varepsilon_i dz_i`, where $`dz_i` is the coordinate form of that chart
+({name}`TauCeti.CanonicalBundle.coordForm`). Thus the frame of the chart $`0` goes to $`dw` and the
+frame of the chart $`1` goes to $`-dz`. Read in the trivializations of any chart $`i_0`, the
+isomorphism is multiplication by the constant $`\varepsilon_{i0}`
+({forward}`Projectivization.trivializationAt_twistEquivCanonicalBundle` and
+{forward}`Projectivization.trivializationAt_twistEquivCanonicalBundle_symm`), so the maps of total
+spaces in both directions are analytic
+({forward}`Projectivization.contMDiff_twistEquivCanonicalBundle`,
+{forward}`Projectivization.contMDiff_twistEquivCanonicalBundle_symm`), and together they form an
+analytic diffeomorphism of total spaces over $`\mathbb{P}^1`
+({forward}`Projectivization.twistDiffeomorphCanonicalBundle`). In homogeneous coordinates the
+isomorphism is multiplication by the Euler form $`v_0 dv_1 - v_1 dv_0`, which is homogeneous of
+degree $`2` and reads $`dw` in the chart $`0` and $`-dz` in the chart $`1`.
 
-Combined with Serre duality, `H¹(ℂℙ¹, 𝒪(k))` is dual to `H⁰(ℂℙ¹, K ⊗ 𝒪(-k)) = H⁰(ℂℙ¹, 𝒪(-2-k))`,
-which vanishes for `k ≥ -1` (`Projectivization.holomorphicTwistSections_eq_bot`). This is the
-vanishing that makes the lines of `ℂPⁿ`, whose normal bundles are sums of `𝒪(1)`, regular
-holomorphic spheres.
+Combined with Serre duality, $`H^1(\mathbb{C}\mathbb{P}^1, \mathcal{O}(k))` is dual to
+$`H^0(\mathbb{C}\mathbb{P}^1, K \otimes \mathcal{O}(-k)) = H^0(\mathbb{C}\mathbb{P}^1, \mathcal{O}(-2-k))`,
+which vanishes for $`k \ge -1`
+({name (scope := "TauCeti.Geometry.Manifold.Projectivization.LineBundle.Sections")}`Projectivization.holomorphicTwistSections_eq_bot`).
+This is the vanishing that makes the lines of $`\mathbb{C}P^n`, whose normal bundles are sums of
+$`\mathcal{O}(1)`, regular holomorphic spheres.
 
 ## Main declarations
 
-* `Projectivization.eulerFormSign`: the sign `εᵢ` of the Euler form in the chart `i`.
-* `Projectivization.det_tangentCoordChange_fin_two`: the Jacobian determinants of the coordinate
-  changes of `ℙ¹`, `dz = -w⁻² dw`.
-* `Projectivization.twistEquivCanonicalBundle`: the fibrewise isomorphism `𝒪(-2) ≃ K_ℙ¹`.
-* `Projectivization.contMDiff_twistEquivCanonicalBundle` and
-  `Projectivization.contMDiff_twistEquivCanonicalBundle_symm`: it is analytic in both directions.
-* `Projectivization.twistDiffeomorphCanonicalBundle`: the analytic diffeomorphism of total spaces.
+* {forward}`Projectivization.eulerFormSign`: the sign $`\varepsilon_i` of the Euler form in the
+  chart $`i`.
+* {forward}`Projectivization.det_tangentCoordChange_fin_two`: the Jacobian determinants of the
+  coordinate changes of $`\mathbb{P}^1`, $`dz = -w^{-2} dw`.
+* {forward}`Projectivization.twistEquivCanonicalBundle`: the fibrewise isomorphism
+  $`\mathcal{O}(-2) \simeq K_{\mathbb{P}}^1`.
+* {forward}`Projectivization.contMDiff_twistEquivCanonicalBundle` and
+  {forward}`Projectivization.contMDiff_twistEquivCanonicalBundle_symm`: it is analytic in both
+  directions.
+* {forward}`Projectivization.twistDiffeomorphCanonicalBundle`: the analytic diffeomorphism of total
+  spaces.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1, §1
-  (the canonical bundle of `ℙⁿ` is `𝒪(-n-1)`, through the Euler form).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.4.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1, §1
+  (the canonical bundle of $`\mathbb{P}^n` is $`\mathcal{O}(-n-1)`, through the Euler form).
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.4.
 -/
 
 public noncomputable section
@@ -78,9 +94,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 section Transition
 
-/-- The sign of the Euler form `v₀ dv₁ - v₁ dv₀` in the affine charts of the projective line: it
-reads `dw` in the chart `0`, with coordinate `w = v₁ / v₀`, and `-dz` in the chart `1`, with
-coordinate `z = v₀ / v₁`. -/
+/-- The sign of the Euler form $`v_0 dv_1 - v_1 dv_0` in the affine charts of the projective line:
+it reads $`dw` in the chart $`0`, with coordinate $`w = v_1 / v_0`, and $`-dz` in the chart $`1`,
+with coordinate $`z = v_0 / v_1`. -/
 def eulerFormSign (i : Fin 2) : 𝕜 :=
   if i = 0 then 1 else -1
 
@@ -101,10 +117,11 @@ theorem eulerFormSign_mul_of_ne {i j : Fin 2} (h : i ≠ j) :
     eulerFormSign (𝕜 := 𝕜) i * eulerFormSign j = -1 := by
   fin_cases i <;> fin_cases j <;> simp_all
 
-/-- **`dz = -w⁻² dw`.** The derivative of the change from the affine chart `i` to the affine chart
-`j` of the projective line, at a point `z` of the chart `i` with homogeneous coordinates
-`v = Fin.insertNth i 1 z`, is multiplication by `εᵢ εⱼ (v j)⁻²`: the identity for `i = j`, and
-`-(z 0)⁻²` for `i ≠ j`. -/
+/-- *$`dz = -w^{-2} dw`.* The derivative of the change from the affine chart {lean}`i` to the affine
+chart {lean}`j` of the projective line, at a point {lean}`z` of the chart {lean}`i` with homogeneous
+coordinates {forward_lean}`v = Fin.insertNth i 1 z`, is multiplication by
+$`\varepsilon_i \varepsilon_j (v j)^{-2}`: the identity for $`i = j`, and $`-(z 0)^{-2}` for
+$`i \ne j`. -/
 theorem hasFDerivAt_affineChart_symm_trans (i j : Fin 2) {z : Fin 1 → 𝕜}
     (hz : Fin.insertNth (α := fun _ ↦ 𝕜) i 1 z j ≠ 0) :
     HasFDerivAt ((affineChart (K := 𝕜) i).symm.trans (affineChart j))
@@ -127,11 +144,11 @@ theorem hasFDerivAt_affineChart_symm_trans (i j : Fin 2) {z : Fin 1 → 𝕜}
     simp [zpow_neg]
     ring
 
-/-- **The Jacobian determinants of the projective line.** The determinant of the derivative of the
-change from the coordinates of the chart at `x₁` to those of the chart at `x₀`, at a point `x` of
-both charts, is `εᵢ₀ εᵢ₁ (v i₀ / v i₁)⁻²`, where `i₀` and `i₁` are the indices of the two charts and
-`[v] = x`. Up to the signs, this is the transition function of `𝒪(-2)` from the chart `i₀` to the
-chart `i₁`. -/
+/-- *The Jacobian determinants of the projective line.* The determinant of the derivative of the
+change from the coordinates of the chart at {lean}`x₁` to those of the chart at {lean}`x₀`, at a
+point {lean}`x` of both charts, is $`\varepsilon_{i0} \varepsilon_{i1} (v i_0 / v i_1)^{-2}`, where
+$`i_0` and $`i_1` are the indices of the two charts and $`[v] = x`. Up to the signs, this is the
+transition function of $`\mathcal{O}(-2)` from the chart $`i_0` to the chart $`i_1`. -/
 theorem det_tangentCoordChange_fin_two {x₀ x₁ x : ℙ 𝕜 (Fin 2 → 𝕜)}
     (hx₀ : x ∈ (chartAt (Fin 1 → 𝕜) x₀).source) (hx₁ : x ∈ (chartAt (Fin 1 → 𝕜) x₁).source) :
     LinearMap.det (tangentCoordChange 𝓘(𝕜, Fin 1 → 𝕜) x₁ x₀ x :
@@ -161,18 +178,19 @@ theorem det_tangentCoordChange_fin_two {x₀ x₁ x : ℙ 𝕜 (Fin 2 → 𝕜)}
 
 end Transition
 
-/-! ### The isomorphism `𝒪(-2) ≃ K_ℙ¹` -/
+/-! ### The isomorphism $`\mathcal{O}(-2) \simeq K_{\mathbb{P}}^1` -/
 
 section Equiv
 
-/-- The standard basis of the model space `Fin 1 → 𝕜` of the affine charts of the projective line,
-indexed by `Fin (finrank 𝕜 (Fin 1 → 𝕜))` as the canonical bundle requires. Its coordinate form
-in a chart (`TauCeti.CanonicalBundle.coordForm`) is the differential `dw` of the affine
-coordinate `w` of that chart. -/
+/-- The standard basis of the model space {lean}`Fin 1 → 𝕜` of the affine charts of the projective
+line, indexed by {lean}`Fin (Module.finrank 𝕜 (Fin 1 → 𝕜))` as the canonical bundle requires. Its
+coordinate form in a chart ({name}`TauCeti.CanonicalBundle.coordForm`) is the differential $`dw` of
+the affine coordinate $`w` of that chart. -/
 def projectiveLineChartBasis : Module.Basis (Fin (Module.finrank 𝕜 (Fin 1 → 𝕜))) 𝕜 (Fin 1 → 𝕜) :=
   (Pi.basisFun 𝕜 (Fin 1)).reindex (finCongr (Module.finrank_fin_fun 𝕜).symm)
 
-/-- The basis `Projectivization.projectiveLineChartBasis` consists of the single vector `1`. -/
+/-- The basis {name}`Projectivization.projectiveLineChartBasis` consists of the single vector $`1`.
+-/
 @[simp]
 theorem projectiveLineChartBasis_apply (i : Fin (Module.finrank 𝕜 (Fin 1 → 𝕜))) :
     projectiveLineChartBasis (𝕜 := 𝕜) i = Pi.single 0 1 := by
@@ -180,11 +198,12 @@ theorem projectiveLineChartBasis_apply (i : Fin (Module.finrank 𝕜 (Fin 1 → 
 
 variable [CompleteSpace 𝕜]
 
-/-- **The fibres of `𝒪(-2)` and of the canonical bundle of the projective line.** At `x`, with
-preferred chart `i`, a vector of `𝒪(-2)` with coordinate `c` in the frame of the chart `i` goes to
-the form `c εᵢ dwᵢ`, where `dwᵢ` is the coordinate form of the chart `i`: the frame of the chart `0`
-goes to `dw` and the frame of the chart `1` to `-dz`. The inverse reads the coefficient of a form in
-the frame `dwᵢ` and multiplies it by `εᵢ`. -/
+/-- *The fibres of $`\mathcal{O}(-2)` and of the canonical bundle of the projective line.* At
+{lean}`x`, with preferred chart $`i`, a vector of $`\mathcal{O}(-2)` with coordinate $`c` in the
+frame of the chart $`i` goes to the form $`c \varepsilon_i dw_i`, where $`dw_i` is the coordinate
+form of the chart $`i`: the frame of the chart $`0` goes to $`dw` and the frame of the chart $`1` to
+$`-dz`. The inverse reads the coefficient of a form in the frame $`dw_i` and multiplies it by
+$`\varepsilon_i`. -/
 def twistEquivCanonicalBundle (x : ℙ 𝕜 (Fin 2 → 𝕜)) :
     (twistCore (𝕜 := 𝕜) (n := 1) (-2)).Fiber x ≃ₗ[𝕜]
       CanonicalBundle 𝓘(𝕜, Fin 1 → 𝕜) (ℙ 𝕜 (Fin 2 → 𝕜)) x :=
@@ -223,9 +242,10 @@ theorem twistEquivCanonicalBundle_symm_apply (x : ℙ 𝕜 (Fin 2 → 𝕜))
             projectiveLineChartBasis :=
   (rfl)
 
-/-- **The isomorphism in the trivializations of a chart.** Read in the trivializations of the chart
-`i₀` at `x₀`, the isomorphism `𝒪(-2) ≃ K_ℙ¹` sends the coordinate `c'` of a vector of `𝒪(-2)` to
-`εᵢ₀ c'` times the determinant form, the coordinate of `dwᵢ₀`. -/
+/-- *The isomorphism in the trivializations of a chart.* Read in the trivializations of the chart
+$`i_0` at {lean}`x₀`, the isomorphism $`\mathcal{O}(-2) \simeq K_{\mathbb{P}}^1` sends the
+coordinate $`c'` of a vector of $`\mathcal{O}(-2)` to $`\varepsilon_{i0} c'` times the determinant
+form, the coordinate of $`dw_{i0}`. -/
 theorem trivializationAt_twistEquivCanonicalBundle (x₀ : ℙ 𝕜 (Fin 2 → 𝕜))
     {x : ℙ 𝕜 (Fin 2 → 𝕜)} (hx : x ∈ (chartAt (Fin 1 → 𝕜) x₀).source) (c : 𝕜) :
     (trivializationAt ((Fin 1 → 𝕜) [⋀^Fin (Module.finrank 𝕜 (Fin 1 → 𝕜))]→L[𝕜] 𝕜)
@@ -247,9 +267,9 @@ theorem trivializationAt_twistEquivCanonicalBundle (x₀ : ℙ 𝕜 (Fin 2 → �
       ((twistCore (𝕜 := 𝕜) (n := 1) (-2)).indexAt x₀) x) *
     eulerFormSign_mul_self (𝕜 := 𝕜) ((twistCore (𝕜 := 𝕜) (n := 1) (-2)).indexAt x)
 
-/-- **The inverse isomorphism in the trivializations of a chart.** Read in the trivializations of
-the chart `i₀` at `x₀`, the inverse isomorphism `K_ℙ¹ ≃ 𝒪(-2)` sends a form to `εᵢ₀` times its
-coefficient in the frame `dwᵢ₀`. -/
+/-- *The inverse isomorphism in the trivializations of a chart.* Read in the trivializations of the
+chart $`i_0` at {lean}`x₀`, the inverse isomorphism $`K_{\mathbb{P}}^1 \simeq \mathcal{O}(-2)` sends
+a form to $`\varepsilon_{i0}` times its coefficient in the frame $`dw_{i0}`. -/
 theorem trivializationAt_twistEquivCanonicalBundle_symm (x₀ : ℙ 𝕜 (Fin 2 → 𝕜))
     {x : ℙ 𝕜 (Fin 2 → 𝕜)} (hx : x ∈ (chartAt (Fin 1 → 𝕜) x₀).source)
     (α : CanonicalBundle 𝓘(𝕜, Fin 1 → 𝕜) (ℙ 𝕜 (Fin 2 → 𝕜)) x) :
@@ -265,8 +285,9 @@ theorem trivializationAt_twistEquivCanonicalBundle_symm (x₀ : ℙ 𝕜 (Fin 2 
     Module.Basis.continuousDet_apply, Module.Basis.det_self, smul_eq_mul, mul_one] at h
   rw [h, ← mul_assoc, eulerFormSign_mul_self, one_mul]
 
-/-- **The isomorphism `𝒪(-2) ≃ K_ℙ¹` is analytic.** The map of total spaces from `𝒪(-2)` to the
-canonical bundle of the projective line is analytic; for `𝕜 = ℂ` it is holomorphic. -/
+/-- *The isomorphism $`\mathcal{O}(-2) \simeq K_{\mathbb{P}}^1` is analytic.* The map of total
+spaces from $`\mathcal{O}(-2)` to the canonical bundle of the projective line is analytic; for
+$`\mathbb{k} = \mathbb{C}` it is holomorphic. -/
 theorem contMDiff_twistEquivCanonicalBundle :
     ContMDiff (𝓘(𝕜, Fin 1 → 𝕜).prod 𝓘(𝕜))
       (𝓘(𝕜, Fin 1 → 𝕜).prod 𝓘(𝕜, (Fin 1 → 𝕜) [⋀^Fin (Module.finrank 𝕜 (Fin 1 → 𝕜))]→L[𝕜] 𝕜)) ω
@@ -292,8 +313,9 @@ theorem contMDiff_twistEquivCanonicalBundle :
   rw [Function.comp_apply, ContinuousLinearMap.toSpanSingleton_apply, smul_smul, mul_comm]
   exact trivializationAt_twistEquivCanonicalBundle _ hp p.snd
 
-/-- **The inverse isomorphism `K_ℙ¹ ≃ 𝒪(-2)` is analytic.** The map of total spaces from the
-canonical bundle of the projective line to `𝒪(-2)` is analytic; for `𝕜 = ℂ` it is holomorphic. -/
+/-- *The inverse isomorphism $`K_{\mathbb{P}}^1 \simeq \mathcal{O}(-2)` is analytic.* The map of
+total spaces from the canonical bundle of the projective line to $`\mathcal{O}(-2)` is analytic; for
+$`\mathbb{k} = \mathbb{C}` it is holomorphic. -/
 theorem contMDiff_twistEquivCanonicalBundle_symm :
     ContMDiff
       (𝓘(𝕜, Fin 1 → 𝕜).prod 𝓘(𝕜, (Fin 1 → 𝕜) [⋀^Fin (Module.finrank 𝕜 (Fin 1 → 𝕜))]→L[𝕜] 𝕜))
@@ -323,10 +345,11 @@ theorem contMDiff_twistEquivCanonicalBundle_symm :
     smul_eq_mul]
   exact trivializationAt_twistEquivCanonicalBundle_symm _ hq q.snd
 
-/-- **The canonical bundle of the projective line is `𝒪(-2)`.** The fibrewise isomorphisms
-`Projectivization.twistEquivCanonicalBundle` form an analytic diffeomorphism from the total space
-of `𝒪(-2)` to that of the canonical bundle of `ℙ¹`, covering the identity of `ℙ¹`. For `𝕜 = ℂ` it
-is the holomorphic isomorphism `𝒪(-2) ≃ K_ℂℙ¹`. -/
+/-- *The canonical bundle of the projective line is $`\mathcal{O}(-2)`.* The fibrewise isomorphisms
+{name}`Projectivization.twistEquivCanonicalBundle` form an analytic diffeomorphism from the total
+space of $`\mathcal{O}(-2)` to that of the canonical bundle of $`\mathbb{P}^1`, covering the
+identity of $`\mathbb{P}^1`. For $`\mathbb{k} = \mathbb{C}` it is the holomorphic isomorphism
+$`\mathcal{O}(-2) \simeq K_{\mathbb{C}}\mathbb{P}^1`. -/
 def twistDiffeomorphCanonicalBundle :
     TotalSpace 𝕜 (twistCore (𝕜 := 𝕜) (n := 1) (-2)).Fiber ≃ₘ^ω⟮𝓘(𝕜, Fin 1 → 𝕜).prod 𝓘(𝕜),
       𝓘(𝕜, Fin 1 → 𝕜).prod 𝓘(𝕜, (Fin 1 → 𝕜) [⋀^Fin (Module.finrank 𝕜 (Fin 1 → 𝕜))]→L[𝕜] 𝕜)⟯

@@ -12,39 +12,42 @@ public import TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of the metric coefficients of an asymptotically Euclidean end
 
-Let `φ` be an asymptotically Euclidean end of order `t > 0`, with pulled-back metric coefficients
-`g_ij`. By definition the entries of `g - 1` are `O₂(‖x‖ ^ (-t))`: they decay like `‖x‖ ^ (-t)`,
-their first derivatives like `‖x‖ ^ (-t - 1)` and their second derivatives like
-`‖x‖ ^ (-t - 2)`. In the language of `TauCeti.IsSymbolAtInfinity` they are symbols of order
-`-t` and regularity `2` at infinity
-(`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_pullbackMetricCoeff_sub_one`).
-In particular, for `t > 0`, `g_ij → δ_ij` and `∂g_ij = o(‖x‖⁻¹)` as `‖x‖ → ∞`
-(`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_pullbackMetricCoeff` and
-`TauCeti.IsAsymptoticallyEuclideanEnd.isLittleO_fderiv_pullbackMetricCoeff`).
+Let $`\varphi` be an asymptotically Euclidean end of order $`t > 0`, with pulled-back metric
+coefficients $`g_{ij}`. By definition the entries of $`g - 1` are $`O_2(\|x\|^{-t})`: they decay
+like $`\|x\|^{-t}`, their first derivatives like $`\|x\|^{-t - 1}` and their second derivatives like
+$`\|x\|^{-t - 2}`. In the language of {name}`TauCeti.IsSymbolAtInfinity` they are symbols of order
+$`-t` and regularity $`2` at infinity
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_pullbackMetricCoeff_sub_one`). In
+particular, for $`t > 0`, $`g_{ij} \to \delta_{ij}` and $`\partial g_{ij} = o(\|x\|^{-1})` as
+$`\|x\| \to \infty` ({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_pullbackMetricCoeff` and
+{forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isLittleO_fderiv_pullbackMetricCoeff`).
 
-This file shows that the other metric quantities expressed through `g_ij` differ from their
-Euclidean values at the same rate. The matrix `g` is positive definite at every point of the end
-(`TauCeti.IsAsymptoticallyEuclideanEnd.posDef_pullbackMetricCoeff`), so it has an inverse
-`g⁻¹ = (g^ij)` and a positive determinant. The entries of `g⁻¹ - 1`
-(`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_inv_pullbackMetricCoeff_sub_one`) and
-the volume density `√(det g)` minus `1`
-(`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_sqrt_det_pullbackMetricCoeff_sub_one`)
-are again `O₂(‖x‖ ^ (-t))`. These are the estimates by which the inverse metric and the Riemannian
-volume of an end are compared with the Euclidean ones, for instance when the ADM flux is related
-to the scalar curvature.
+This file shows that the other metric quantities expressed through $`g_{ij}` differ from their
+Euclidean values at the same rate. The matrix $`g` is positive definite at every point of the end
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.posDef_pullbackMetricCoeff`), so it has an inverse
+$`g^{-1} = (g^{ij})` and a positive determinant. The entries of $`g^{-1} - 1`
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_inv_pullbackMetricCoeff_sub_one`)
+and the volume density $`\sqrt{\det g}` minus $`1`
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isSymbolAtInfinity_sqrt_det_pullbackMetricCoeff_sub_one`)
+are again $`O_2(\|x\|^{-t})`. These are the estimates by which the inverse metric and the Riemannian
+volume of an end are compared with the Euclidean ones, for instance when the ADM flux is related to
+the scalar curvature.
 
-The proofs apply the composition rule `TauCeti.IsSymbolAtInfinity.comp_sub` to inversion and to
-`A ↦ √(det A)`, which are smooth at the identity matrix; the matrices are normed by the `L^∞`
-operator norm, which only enters the proofs, through the reduction of matrix-valued symbols to
-their entries (`TauCeti.isSymbolAlong_matrix_iff`).
+The proofs apply the composition rule {name}`TauCeti.IsSymbolAtInfinity.comp_sub` to inversion and
+to $`A \mapsto \sqrt{\det A}`, which are smooth at the identity matrix; the matrices are normed by
+the $`L^{\infty}` operator norm, which only enters the proofs, through the reduction of
+matrix-valued symbols to their entries ({name}`TauCeti.isSymbolAlong_matrix_iff`).
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
 * S. Cecchini, R. Zeidler, *The positive mass theorem and distance estimates in the spin
   setting*, arXiv:2108.11972, Definition 2.1.
 -/
@@ -68,7 +71,7 @@ namespace IsAsymptoticallyEuclideanEnd
 variable {t R : ℝ} {φ : EuclideanSpace ℝ (Fin n) → M}
 
 /-- The pulled-back metric coefficients of an end are positive definite at every point of the
-exterior of its ball: they are the Gram matrix of the images `dφ_x eᵢ` of a basis under the
+exterior of its ball: they are the Gram matrix of the images $`d\varphi_x e_i` of a basis under the
 invertible differential. -/
 theorem posDef_pullbackMetricCoeff (h : IsAsymptoticallyEuclideanEnd I t R φ)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ (closedBall 0 R)ᶜ) :
@@ -80,9 +83,9 @@ theorem posDef_pullbackMetricCoeff (h : IsAsymptoticallyEuclideanEnd I t R φ)
   exact (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.linearIndependent.map'
     e.toLinearEquiv.toLinearMap e.toLinearEquiv.ker
 
-/-- **The metric coefficients of an end decay.** The entries `g_ij - δ_ij` of the pulled-back
-metric coefficients of an end of order `t` are symbols of order `-t` and regularity `2` at
-infinity: they are `O₂(‖x‖ ^ (-t))`. -/
+/-- *The metric coefficients of an end decay.* The entries $`g_{ij} - \delta_{ij}` of the
+pulled-back metric coefficients of an end of order {lean}`t` are symbols of order $`-t` and
+regularity $`2` at infinity: they are $`O_2(\|x\|^{-t})`. -/
 theorem isSymbolAtInfinity_pullbackMetricCoeff_sub_one (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (i j : Fin n) :
     IsSymbolAtInfinity 2 (-t) fun x ↦ (pullbackMetricCoeff I φ x - 1) i j := by
@@ -99,8 +102,8 @@ theorem isSymbolAtInfinity_pullbackMetricCoeff_sub_one (h : IsAsymptoticallyEucl
     rw [Real.norm_of_nonneg (Real.rpow_nonneg hx0.le _)]
     exact hC k hk i j x hx
 
-/-- The metric coefficients of an end of positive order tend to `δ_ij` at infinity, since
-`|g_ij - δ_ij| ≤ C |x| ^ (-t)`. -/
+/-- The metric coefficients of an end of positive order tend to $`\delta_{ij}` at infinity, since
+$`|g_{ij} - \delta_{ij}| \le C |x|^{-t}`. -/
 theorem tendsto_pullbackMetricCoeff (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t)
     (i j : Fin n) :
     Tendsto (fun x ↦ pullbackMetricCoeff I φ x i j) (Bornology.cobounded _)
@@ -108,8 +111,8 @@ theorem tendsto_pullbackMetricCoeff (h : IsAsymptoticallyEuclideanEnd I t R φ) 
   simpa [Matrix.sub_apply, Matrix.one_apply] using
     (h.isSymbolAtInfinity_pullbackMetricCoeff_sub_one i j).tendsto_of_sub (neg_lt_zero.2 ht)
 
-/-- The derivatives of the metric coefficients of an end of positive order are `o(|x|⁻¹)` at
-infinity, since `|∂g_ij| ≤ C |x| ^ (-t - 1)`. -/
+/-- The derivatives of the metric coefficients of an end of positive order are $`o(|x|^{-1})` at
+infinity, since $`|\partial g_{ij}| \le C |x|^{-t - 1}`. -/
 theorem isLittleO_fderiv_pullbackMetricCoeff (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (ht : 0 < t) (i j : Fin n) :
     (fun x ↦ fderiv ℝ (fun y ↦ pullbackMetricCoeff I φ y i j) x) =o[Bornology.cobounded _]
@@ -133,9 +136,10 @@ namespace IsAsymptoticallyEuclideanEnd
 
 variable {t R : ℝ} {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- **The inverse metric of an end.** For an end of order `t > 0`, the entries `g^ij - δ_ij` of
-the inverse of the pulled-back metric coefficients are symbols of order `-t` and regularity `2`
-at infinity: the inverse metric is `O₂(‖x‖ ^ (-t))`-close to the Euclidean one. -/
+/-- *The inverse metric of an end.* For an end of order $`t > 0`, the entries
+$`g^{ij} - \delta_{ij}` of the inverse of the pulled-back metric coefficients are symbols of order
+$`-t` and regularity $`2` at infinity: the inverse metric is $`O_2(\|x\|^{-t})`-close to the
+Euclidean one. -/
 theorem isSymbolAtInfinity_inv_pullbackMetricCoeff_sub_one
     (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) (i j : Fin n) :
     IsSymbolAtInfinity 2 (-t) fun x ↦ ((pullbackMetricCoeff I φ x)⁻¹ - 1) i j := by
@@ -144,9 +148,9 @@ theorem isSymbolAtInfinity_inv_pullbackMetricCoeff_sub_one
   simpa only [Matrix.nonsing_inv_eq_ringInverse] using
     isSymbolAlong_matrix_iff.1 (hg.ringInverse_sub_one (neg_neg_of_pos ht)) i j
 
-/-- **The volume density of an end.** For an end of order `t > 0`, the Riemannian volume density
-`√(det g)` of the pulled-back metric coefficients, minus `1`, is a symbol of order `-t` and
-regularity `2` at infinity: the volume density is `O₂(‖x‖ ^ (-t))`-close to the Euclidean one. -/
+/-- *The volume density of an end.* For an end of order $`t > 0`, the Riemannian volume density
+$`\sqrt{\det g}` of the pulled-back metric coefficients, minus $`1`, is a symbol of order $`-t` and
+regularity $`2` at infinity: the volume density is $`O_2(\|x\|^{-t})`-close to the Euclidean one. -/
 theorem isSymbolAtInfinity_sqrt_det_pullbackMetricCoeff_sub_one
     (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) :
     IsSymbolAtInfinity 2 (-t) fun x ↦ √(pullbackMetricCoeff I φ x).det - 1 := by

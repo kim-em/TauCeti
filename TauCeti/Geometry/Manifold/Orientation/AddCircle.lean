@@ -10,51 +10,62 @@ public import TauCeti.Geometry.Manifold.Orientation.Atlas
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
 public import TauCeti.Geometry.Manifold.Orientation.Prod
 public import TauCeti.Geometry.Manifold.Orientation.TopForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The positive orientation of the circle `AddCircle p`
+# The positive orientation of the circle {forward_lean}`AddCircle (p : ℝ)`
 
-For a positive real `p`, the charts of the circle `AddCircle p = ℝ ⧸ pℤ` are local real lifts,
-and two local lifts differ near each point by a fixed integer multiple of `p`. The coordinate
-changes of the atlas are therefore translations of `ℝ`, with derivative `1`, so the atlas of
-`AddCircle p` is an oriented atlas (`AddCircle.instHasGroupoidOrientationPreservingGroupoid`,
-together with `TauCeti.isOrientedAtlas_atlas`), in which the real time direction is positive.
+For a positive real $`p`, the charts of the circle
+$`\operatorname{AddCircle}(p) = \mathbb{R} / p\mathbb{Z}` are local real lifts, and two local lifts
+differ near each point by a fixed integer multiple of $`p`. The coordinate changes of the atlas are
+therefore translations of $`\mathbb{R}`, with derivative $`1`, so the atlas of
+{forward_lean}`AddCircle (p : ℝ)` is an oriented atlas
+({forward}`AddCircle.instHasGroupoidOrientationPreservingGroupoid`, together with
+{name}`TauCeti.isOrientedAtlas_atlas`), in which the real time direction is positive.
 
-The time form `dt_p` vanishes nowhere, so it determines an orientation `AddCircle.orientation p`:
-a tangent basis is positive exactly when `dt_p` is positive on it. Read through the local real
-lifts, this is the orientation of `ℝ` in which `1` is positive, so it is the orientation of the
-oriented atlas (`AddCircle.orientation_eq_isOrientedAtlas_orientation`).
+The time form $`dt_p` vanishes nowhere, so it determines an orientation
+{forward}`AddCircle.orientation` of $`p`: a tangent basis is positive exactly when $`dt_p` is
+positive on it. Read through the local real lifts, this is the orientation of $`\mathbb{R}` in which
+$`1` is positive, so it is the orientation of the oriented atlas
+({forward}`AddCircle.orientation_eq_isOrientedAtlas_orientation`).
 
 The maps of the circle that the rest of the circle API constructs behave as expected for this
-orientation. The quotient map `ℝ → AddCircle p`, the charts, the translations, the rescalings
-`AddCircle p ≃ AddCircle q` and the covering maps `AddCircle p → AddCircle q` preserve orientation;
-multiplication by an integer `k` preserves it when `k > 0` and reverses it when `k < 0`, and
-negation reverses it. All of these follow from
-`AddCircle.isOrientationPreservingAt_of_mfderiv_eq_smul` and its reversing counterpart: a map of
-circles whose derivative is multiplication by a positive (negative) real number preserves
-(reverses) orientation.
+orientation. The quotient map {forward_lean}`ℝ → AddCircle (p : ℝ)`, the charts, the translations,
+the rescalings {forward_lean}`AddCircle (p : ℝ) ≃ AddCircle (q : ℝ)` and the covering maps
+{forward_lean}`AddCircle (p : ℝ) → AddCircle (q : ℝ)` preserve orientation; multiplication by an
+integer $`k` preserves it when $`k > 0` and reverses it when $`k < 0`, and negation reverses it. All
+of these follow from {forward}`AddCircle.isOrientationPreservingAt_of_mfderiv_eq_smul` and its
+reversing counterpart: a map of circles whose derivative is multiplication by a positive (negative)
+real number preserves (reverses) orientation.
 
 ## Main declarations
 
-* `AddCircle.instHasGroupoidOrientationPreservingGroupoid`: the coordinate changes of
-  `AddCircle p` preserve orientation.
-* `AddCircle.orientation p`: the orientation of `AddCircle p` on which `dt_p` is positive.
-* `AddCircle.orientation_eq_orientationAt_orientation_iff`, `AddCircle.orientationAt_orientation`:
-  its tangent orientations.
-* `AddCircle.orientation_eq_isOrientedAtlas_orientation`: it is the orientation of the atlas.
-* `AddCircle.orientationAt_orientation_prod_orientation`: the product orientation of a torus of
-  circles is the orientation of the standard frame of `ℝ × ℝ`.
-* `AddCircle.isOrientationPreservingAt_coe`, `AddCircle.isOrientationPreservingAt_of_mem_atlas`:
-  the quotient map and the charts are orientation preserving for the standard orientation of `ℝ`.
-* `AddCircle.isOrientationPreservingAt_add_right`, `AddCircle.isOrientationPreservingAt_zsmul`,
-  `AddCircle.isOrientationReversingAt_zsmul`, `AddCircle.isOrientationReversingAt_neg`,
-  `AddCircle.isOrientationPreservingAt_diffeomorphAddCircle`,
-  `AddCircle.isOrientationPreservingAt_coverMap`: translations, integer multiplications, negation,
-  rescalings and covering maps.
+* {forward}`AddCircle.instHasGroupoidOrientationPreservingGroupoid`: the coordinate changes of
+  {forward_lean}`AddCircle (p : ℝ)` preserve orientation.
+* {forward}`AddCircle.orientation` of $`p`: the orientation of {forward_lean}`AddCircle (p : ℝ)` on
+  which $`dt_p` is positive.
+* {forward}`AddCircle.orientation_eq_orientationAt_orientation_iff`,
+  {forward}`AddCircle.orientationAt_orientation`: its tangent orientations.
+* {forward}`AddCircle.orientation_eq_isOrientedAtlas_orientation`: it is the orientation of the
+  atlas.
+* {forward}`AddCircle.orientationAt_orientation_prod_orientation`: the product orientation of a
+  torus of circles is the orientation of the standard frame of $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`AddCircle.isOrientationPreservingAt_coe`,
+  {forward}`AddCircle.isOrientationPreservingAt_of_mem_atlas`: the quotient map and the charts are
+  orientation preserving for the standard orientation of $`\mathbb{R}`.
+* {forward}`AddCircle.isOrientationPreservingAt_add_right`,
+  {forward}`AddCircle.isOrientationPreservingAt_zsmul`,
+  {forward}`AddCircle.isOrientationReversingAt_zsmul`,
+  {forward}`AddCircle.isOrientationReversingAt_neg`,
+  {forward}`AddCircle.isOrientationPreservingAt_diffeomorphAddCircle`,
+  {forward}`AddCircle.isOrientationPreservingAt_coverMap`: translations, integer multiplications,
+  negation, rescalings and covering maps.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15 (orientations, oriented atlases and orientations
   from nonvanishing top forms).
 -/
@@ -74,8 +85,8 @@ variable (p : ℝ) [Fact (0 < p)]
 
 omit [Fact (0 < p)] in
 variable {p} in
-/-- The coordinate change between two local real lifts of `AddCircle p` preserves orientation:
-near each point of its domain it is a translation of `ℝ`. -/
+/-- The coordinate change between two local real lifts of {lean}`AddCircle p` preserves orientation:
+near each point of its domain it is a translation of $`\mathbb{R}`. -/
 private theorem orientationPreservingOn_symm_trans {c c' : OpenPartialHomeomorph (AddCircle p) ℝ}
     (hc : ∀ x ∈ c.source, (c x : AddCircle p) = x)
     (hc' : ∀ x ∈ c'.source, (c' x : AddCircle p) = x) :
@@ -97,8 +108,8 @@ private theorem orientationPreservingOn_symm_trans {c c' : OpenPartialHomeomorph
     ContinuousLinearMap.coe_id, LinearMap.det_id]
   exact ⟨hd.differentiableAt, one_pos⟩
 
-/-- The coordinate changes of `AddCircle p` preserve orientation: its charts are local real lifts,
-which differ from each other near each point by a translation. -/
+/-- The coordinate changes of {lean}`AddCircle p` preserve orientation: its charts are local real
+lifts, which differ from each other near each point by a translation. -/
 instance instHasGroupoidOrientationPreservingGroupoid :
     HasGroupoid (AddCircle p) (orientationPreservingGroupoid 𝓘(ℝ)) where
   compatible {c c'} hc hc' := by
@@ -110,27 +121,28 @@ instance instHasGroupoidOrientationPreservingGroupoid :
       OpenPartialHomeomorph.symm_symm]
     exact orientationPreservingOn_symm_trans hl' hl
 
-/-- The circle `AddCircle p` is orientable. -/
+/-- The circle {lean}`AddCircle p` is orientable. -/
 instance instOrientable : Orientable 𝓘(ℝ) (AddCircle p) :=
   Orientable.of_hasGroupoid
 
 /-! ### The orientation of the time form -/
 
-/-- The **positive orientation** of `AddCircle p`: the orientation on which the nowhere-vanishing
-time form `dt_p` is positive. -/
+/-- The *positive orientation* of {lean}`AddCircle p`: the orientation on which the
+nowhere-vanishing time form $`dt_p` is positive. -/
 protected def orientation : Manifold.Orientation 𝓘(ℝ) (AddCircle p) (Fin 1) :=
   Manifold.Orientation.ofTopForm (Module.finrank_self ℝ) (timeForm p).val
     ((timeForm p).isSmoothForm.of_le zero_le) (timeForm_apply_ne_zero p)
 
-/-- A tangent basis of `AddCircle p` is positive for `AddCircle.orientation p` exactly when the
-time form is positive on it. -/
+/-- A tangent basis of {lean}`AddCircle p` is positive for {lean}`AddCircle.orientation p` exactly
+when the time form is positive on it. -/
 theorem orientation_eq_orientationAt_orientation_iff {x : AddCircle p}
     (b : Module.Basis (Fin 1) ℝ (TangentSpace 𝓘(ℝ) x)) :
     b.orientation = (AddCircle.orientation p).orientationAt x ↔ 0 < (timeForm p).val x b :=
   Manifold.Orientation.orientation_eq_orientationAt_ofTopForm_iff _ _ _ b
 
-/-- At every point of `AddCircle p`, whose tangent spaces are read as `ℝ` through the local real
-lifts, the positive orientation is the orientation of `ℝ` in which `1` is positive. -/
+/-- At every point of {lean}`AddCircle p`, whose tangent spaces are read as $`\mathbb{R}` through
+the local real lifts, the positive orientation is the orientation of $`\mathbb{R}` in which $`1` is
+positive. -/
 @[simp]
 theorem orientationAt_orientation (x : AddCircle p) :
     (AddCircle.orientation p).orientationAt x = (Module.Basis.singleton (Fin 1) ℝ).orientation := by
@@ -139,9 +151,9 @@ theorem orientationAt_orientation (x : AddCircle p) :
   rw [timeForm_apply]
   exact one_pos.trans_eq (Module.Basis.singleton_apply (Fin 1) ℝ 0).symm
 
-/-- The positive orientation of `AddCircle p` is the orientation of its oriented atlas, in which
-every chart carries the tangent orientation to the orientation of `ℝ` in which `1` is
-positive. -/
+/-- The positive orientation of {lean}`AddCircle p` is the orientation of its oriented atlas, in
+which every chart carries the tangent orientation to the orientation of $`\mathbb{R}` in which $`1`
+is positive. -/
 theorem orientation_eq_isOrientedAtlas_orientation {n : ℕ∞ω} [NeZero n] :
     AddCircle.orientation p =
       (isOrientedAtlas_atlas 𝓘(ℝ) n (AddCircle p)).orientation
@@ -150,9 +162,9 @@ theorem orientation_eq_isOrientedAtlas_orientation {n : ℕ∞ω} [NeZero n] :
     ⟨chartAt ℝ x, chart_mem_atlas ℝ x, mem_chart_source ℝ x,
       isOrientationPreservingAt_chartAt_self_iff.2 (orientationAt_orientation p x)⟩).symm
 
-/-- At every point of the torus `AddCircle p × AddCircle q`, whose tangent spaces are read as
-`ℝ × ℝ`, the product of the positive orientations of the two circles is the orientation of the
-standard frame `((1, 0), (0, 1))`. -/
+/-- At every point of the torus {lean}`AddCircle p × AddCircle q`, whose tangent spaces are read as
+$`\mathbb{R} \times \mathbb{R}`, the product of the positive orientations of the two circles is the
+orientation of the standard frame $`((1, 0), (0, 1))`. -/
 theorem orientationAt_orientation_prod_orientation (q : ℝ) [Fact (0 < q)]
     (x : AddCircle p × AddCircle q) :
     ((AddCircle.orientation p).prod (AddCircle.orientation q)).orientationAt x =
@@ -165,8 +177,8 @@ theorem orientationAt_orientation_prod_orientation (q : ℝ) [Fact (0 < q)]
 
 variable {p} {q : ℝ} [Fact (0 < q)]
 
-/-- A map of circles whose derivative at `x` is multiplication by a positive real number preserves
-the positive orientations at `x`. -/
+/-- A map of circles whose derivative at {lean}`x` is multiplication by a positive real number
+preserves the positive orientations at {lean}`x`. -/
 theorem isOrientationPreservingAt_of_mfderiv_eq_smul {f : AddCircle p → AddCircle q}
     {x : AddCircle p} {c : ℝ} (hc : 0 < c)
     (hf : mfderiv 𝓘(ℝ) 𝓘(ℝ) f x = c • ContinuousLinearMap.id ℝ ℝ) :
@@ -174,8 +186,8 @@ theorem isOrientationPreservingAt_of_mfderiv_eq_smul {f : AddCircle p → AddCir
   isOrientationPreservingAt_of_orientationAt_eq (orientationAt_orientation p x)
     (orientationAt_orientation q (f x)) hc hf
 
-/-- A map of circles whose derivative at `x` is multiplication by a negative real number reverses
-the positive orientations at `x`. -/
+/-- A map of circles whose derivative at {lean}`x` is multiplication by a negative real number
+reverses the positive orientations at {lean}`x`. -/
 theorem isOrientationReversingAt_of_mfderiv_eq_smul {f : AddCircle p → AddCircle q}
     {x : AddCircle p} {c : ℝ} (hc : c < 0)
     (hf : mfderiv 𝓘(ℝ) 𝓘(ℝ) f x = c • ContinuousLinearMap.id ℝ ℝ) :
@@ -185,8 +197,8 @@ theorem isOrientationReversingAt_of_mfderiv_eq_smul {f : AddCircle p → AddCirc
 
 variable (p)
 
-/-- The quotient map `ℝ → AddCircle p` preserves orientation, for the standard orientation of `ℝ`
-in which `1` is positive. -/
+/-- The quotient map {lean}`ℝ → AddCircle p` preserves orientation, for the standard orientation of
+$`\mathbb{R}` in which $`1` is positive. -/
 theorem isOrientationPreservingAt_coe (t : ℝ) :
     IsOrientationPreservingAt
       (Manifold.Orientation.model (I := 𝓘(ℝ)) (Module.Basis.singleton (Fin 1) ℝ).orientation
@@ -196,8 +208,8 @@ theorem isOrientationPreservingAt_coe (t : ℝ) :
     (orientationAt_orientation p t) one_pos ((mfderiv_coe p t).trans (one_smul ℝ _).symm)
 
 variable {p} in
-/-- Every chart of `AddCircle p` preserves orientation, from the positive orientation of
-`AddCircle p` to the standard orientation of `ℝ` in which `1` is positive. -/
+/-- Every chart of {lean}`AddCircle p` preserves orientation, from the positive orientation of
+{lean}`AddCircle p` to the standard orientation of $`\mathbb{R}` in which $`1` is positive. -/
 theorem isOrientationPreservingAt_of_mem_atlas {c : OpenPartialHomeomorph (AddCircle p) ℝ}
     (hc : c ∈ atlas ℝ (AddCircle p)) {x : AddCircle p} (hx : x ∈ c.source) :
     IsOrientationPreservingAt (AddCircle.orientation p)
@@ -208,34 +220,34 @@ theorem isOrientationPreservingAt_of_mem_atlas {c : OpenPartialHomeomorph (AddCi
     ((mfderiv_of_coe_apply (fun _ hy ↦ coe_apply_of_mem_atlas hc hy) hx).trans
       (one_smul ℝ _).symm)
 
-/-- Every translation of `AddCircle p` preserves orientation. -/
+/-- Every translation of {lean}`AddCircle p` preserves orientation. -/
 theorem isOrientationPreservingAt_add_right (a x : AddCircle p) :
     IsOrientationPreservingAt (AddCircle.orientation p) (AddCircle.orientation p) (· + a) x :=
   isOrientationPreservingAt_of_mfderiv_eq_smul one_pos
     ((mfderiv_add_right p a x).trans (one_smul ℝ _).symm)
 
-/-- Multiplication by a positive integer preserves the orientation of `AddCircle p`. -/
+/-- Multiplication by a positive integer preserves the orientation of {lean}`AddCircle p`. -/
 theorem isOrientationPreservingAt_zsmul {k : ℤ} (hk : 0 < k) (x : AddCircle p) :
     IsOrientationPreservingAt (AddCircle.orientation p) (AddCircle.orientation p)
       (fun y ↦ k • y) x :=
   isOrientationPreservingAt_of_mfderiv_eq_smul (Int.cast_pos.mpr hk)
     ((mfderiv_zsmul p k x).trans (Int.cast_smul_eq_zsmul ℝ k _).symm)
 
-/-- Multiplication by a negative integer reverses the orientation of `AddCircle p`. -/
+/-- Multiplication by a negative integer reverses the orientation of {lean}`AddCircle p`. -/
 theorem isOrientationReversingAt_zsmul {k : ℤ} (hk : k < 0) (x : AddCircle p) :
     IsOrientationReversingAt (AddCircle.orientation p) (AddCircle.orientation p)
       (fun y ↦ k • y) x :=
   isOrientationReversingAt_of_mfderiv_eq_smul (Int.cast_lt_zero.mpr hk)
     ((mfderiv_zsmul p k x).trans (Int.cast_smul_eq_zsmul ℝ k _).symm)
 
-/-- Negation reverses the orientation of `AddCircle p`. -/
+/-- Negation reverses the orientation of {lean}`AddCircle p`. -/
 theorem isOrientationReversingAt_neg (x : AddCircle p) :
     IsOrientationReversingAt (AddCircle.orientation p) (AddCircle.orientation p)
       (fun y ↦ -y) x := by
   simpa only [neg_one_zsmul] using isOrientationReversingAt_zsmul p (k := -1) (by norm_num) x
 
 variable (q) in
-/-- The rescaling `AddCircle p ≃ AddCircle q` preserves the positive orientations. -/
+/-- The rescaling {lean}`AddCircle p ≃ AddCircle q` preserves the positive orientations. -/
 theorem isOrientationPreservingAt_diffeomorphAddCircle (n : ℕ∞ω) (x : AddCircle p) :
     IsOrientationPreservingAt (AddCircle.orientation p) (AddCircle.orientation q)
       (diffeomorphAddCircle p q n) x :=
@@ -244,8 +256,8 @@ theorem isOrientationPreservingAt_diffeomorphAddCircle (n : ℕ∞ω) (x : AddCi
     (mfderiv_diffeomorphAddCircle p q n x)
 
 variable {p} in
-/-- For a period `p` that is an integer multiple of `q`, the covering map
-`AddCircle p → AddCircle q` preserves the positive orientations. -/
+/-- For a period {lean}`p` that is an integer multiple of {lean}`q`, the covering map
+{lean}`AddCircle p → AddCircle q` preserves the positive orientations. -/
 theorem isOrientationPreservingAt_coverMap (h : p ∈ AddSubgroup.zmultiples q) (x : AddCircle p) :
     IsOrientationPreservingAt (AddCircle.orientation p) (AddCircle.orientation q) (coverMap h) x :=
   isOrientationPreservingAt_of_mfderiv_eq_smul one_pos

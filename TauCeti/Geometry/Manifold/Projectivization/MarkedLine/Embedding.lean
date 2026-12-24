@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Geometry.Manifold.Projectivization.MarkedLine.Evaluation
 public import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A marked line depends continuously on its marked points
 
-A line of `ℙⁿ = ℙ 𝕜 (Fin (n + 1) → 𝕜)` with three marked points is a point `[A]` of the open subset
-`TauCeti.markedLineSpace 𝕜 n` of `ℙ²ⁿ⁺¹`: the homogeneous coordinates of an injective linear map
-`A : 𝕜² → 𝕜ⁿ⁺¹`, marked at the images of `0 = [0 : 1]`, `1 = [1 : 1]` and `∞ = [1 : 0]`. Its
-evaluation `TauCeti.markedLineEval 𝕜 n` at the marked points is continuous and injective on the
-space of marked lines (`TauCeti.contMDiffOn_markedLineEval`, `TauCeti.injOn_markedLineEval`). This
-file proves that over `ℝ` or `ℂ` it is a topological embedding there
-(`TauCeti.isEmbedding_domRestrict_markedLineEval`): a marked line depends continuously on its
-three marked points, so the topology of the space of marked lines is the one induced from
-`ℙⁿ × ℙⁿ × ℙⁿ`.
+A line of $`\mathbb{P}^n = \mathbb{P}(\mathbb{k}, \operatorname{Fin}(n + 1) \to \mathbb{k})` with
+three marked points is a point $`[A]` of the open subset
+$`\operatorname{markedLineSpace}(\mathbb{k}, n)` of $`\mathbb{P}^{2n+1}`: the homogeneous
+coordinates of an injective linear map $`A : \mathbb{k}^2 \to \mathbb{k}^{n+1}`, marked at the
+images of $`0 = [0 : 1]`, $`1 = [1 : 1]` and $`\infty = [1 : 0]`. Its evaluation
+$`\operatorname{markedLineEval}(\mathbb{k}, n)` at the marked points is continuous and injective on
+the space of marked lines ({name}`TauCeti.contMDiffOn_markedLineEval`,
+{name}`TauCeti.injOn_markedLineEval`). This file proves that over $`\mathbb{R}` or $`\mathbb{C}` it
+is a topological embedding there ({forward}`TauCeti.isEmbedding_domRestrict_markedLineEval`): a
+marked line depends continuously on its three marked points, so the topology of the space of marked
+lines is the one induced from $`\mathbb{P}^n \times \mathbb{P}^n \times \mathbb{P}^n`.
 
-The proof is a compactness argument in `ℙ²ⁿ⁺¹`, which is compact over `ℝ` and `ℂ`
-(`Projectivization.instCompactSpace`). Let marked lines `[A_i]` have marked points converging to
-those of a marked line `[A]`, and let `[B]` be a cluster point of the `[A_i]` in `ℙ²ⁿ⁺¹`. Wherever
-`B` does not vanish at a marked point `t`, the point `[B t]` depends continuously on `[B]`, so it
-is the limit `[A t]` of the points `[A_i t]`.
+The proof is a compactness argument in $`\mathbb{P}^{2n+1}`, which is compact over $`\mathbb{R}` and
+$`\mathbb{C}` ({name}`Projectivization.instCompactSpace`). Let marked lines $`[A_i]` have marked
+points converging to those of a marked line $`[A]`, and let $`[B]` be a cluster point of the
+$`[A_i]` in $`\mathbb{P}^{2n+1}`. Wherever $`B` does not vanish at a marked point $`t`, the point
+$`[B(t)]` depends continuously on $`[B]`, so it is the limit $`[A(t)]` of the points $`[A_i t]`.
 
-* If `B` is injective, this holds at all three marked points, and `[B] = [A]` because a marked line
-  is determined by its marked points.
-* Otherwise the range of `B` is a line, so all nonzero values of `B` give the same point
-  (`Projectivization.mk_eq_mk_of_not_injective`), and `B ≠ 0` vanishes at most at one of the three
-  marked points, since any two of them span `𝕜²` (`TauCeti.apply_ne_zero_pair_of_ne_zero`). So two
-  distinct marked points of `[A]` would agree, which they do not.
+* If $`B` is injective, this holds at all three marked points, and $`[B] = [A]` because a marked
+  line is determined by its marked points.
+* Otherwise the range of $`B` is a line, so all nonzero values of $`B` give the same point
+  ({name}`Projectivization.mk_eq_mk_of_not_injective`), and $`B \ne 0` vanishes at most at one of
+  the three marked points, since any two of them span $`\mathbb{k}^2`
+  ({name}`TauCeti.apply_ne_zero_pair_of_ne_zero`). So two distinct marked points of $`[A]` would
+  agree, which they do not.
 
-So `[A]` is the only cluster point, and the `[A_i]` converge to `[A]` by compactness.
+So $`[A]` is the only cluster point, and the $`[A_i]` converge to $`[A]` by compactness.
 
 ## Main results
 
-* `TauCeti.isEmbedding_domRestrict_markedLineEval`: the evaluation at the marked points is a
-  topological embedding of the space of marked lines into `ℙⁿ × ℙⁿ × ℙⁿ`.
+* {forward}`TauCeti.isEmbedding_domRestrict_markedLineEval`: the evaluation at the marked points is
+  a topological embedding of the space of marked lines into
+  $`\mathbb{P}^n \times \mathbb{P}^n \times \mathbb{P}^n`.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2 (1997), 45–96, §10 (the
   three-pointed lines of projective space).
 -/
@@ -57,10 +64,11 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- A point `[w]` of `ℙ²ⁿ⁺¹` whose homogeneous coordinates give, at each marked point where they do
-not vanish, the marked point of a marked line `[v]` there, is `[v]`. If they are injective, `[w]` is
-a marked line with the marked points of `[v]`. Otherwise all their nonzero values give one point,
-and at least two of them do not vanish, so two distinct marked points of `[v]` would agree. -/
+/-- A point $`[w]` of $`\mathbb{P}^{2n+1}` whose homogeneous coordinates give, at each marked point
+where they do not vanish, the marked point of a marked line $`[v]` there, is $`[v]`. If they are
+injective, $`[w]` is a marked line with the marked points of $`[v]`. Otherwise all their nonzero
+values give one point, and at least two of them do not vanish, so two distinct marked points of
+$`[v]` would agree. -/
 private theorem mk_eq_of_forall_mk_eq {v w : Fin (2 * n + 1 + 1) → 𝕜} (hv : v ≠ 0) (hw : w ≠ 0)
     (hx : mk 𝕜 v hv ∈ markedLineSpace 𝕜 n)
     (h₀ : ∀ ht, mk 𝕜 (markedLineCoords 𝕜 n w (Pi.single 1 1)) ht =
@@ -93,9 +101,9 @@ private theorem mk_eq_of_forall_mk_eq {v w : Fin (2 * n + 1 + 1) → 𝕜} (hv :
   · exact hne.ne (show (1 : Fin 3) ≠ 2 by decide) (by
       simpa [map_mk] using (h₁ ha).symm.trans ((hrk ha hb).trans (h₂ hb)))
 
-/-- A cluster point `z` of a filter of marked lines, at which the value of the homogeneous
-coordinates at `t` does not vanish, has as point `[z t]` the limit of the points at `t` of the
-marked lines. -/
+/-- A cluster point {lean}`z` of a filter of marked lines, at which the value of the homogeneous
+coordinates at {lean}`t` does not vanish, has as point $`[z(t)]` the limit of the points at
+{lean}`t` of the marked lines. -/
 private theorem linearProjection_eq_of_mapClusterPt {t : Fin 2 → 𝕜}
     {l : Filter (markedLineSpace 𝕜 n)} {z : ℙ 𝕜 (Fin (2 * n + 1 + 1) → 𝕜)}
     {p : ℙ 𝕜 (Fin (n + 1) → 𝕜)} (hz : z ∈ linearProjectionDomain (markedLineValue n t))
@@ -109,9 +117,10 @@ private theorem linearProjection_eq_of_mapClusterPt {t : Fin 2 → 𝕜}
       ((isOpen_linearProjectionDomain hG).mem_nhds hz)
   exact eq_of_nhds_neBot ((hcl.continuousAt_comp hc).clusterPt.mono hp)
 
-/-- **A marked line depends continuously on its marked points.** Over `ℝ` or `ℂ`, the evaluation
-`TauCeti.markedLineEval 𝕜 n` of three-pointed lines at their marked points is a topological
-embedding of the space of marked lines `TauCeti.markedLineSpace 𝕜 n` into `ℙⁿ × ℙⁿ × ℙⁿ`. -/
+/-- *A marked line depends continuously on its marked points.* Over $`\mathbb{R}` or $`\mathbb{C}`,
+the evaluation {lean}`TauCeti.markedLineEval 𝕜 n` of three-pointed lines at their marked points is a
+topological embedding of the space of marked lines {lean}`TauCeti.markedLineSpace 𝕜 n` into
+$`\mathbb{P}^n \times \mathbb{P}^n \times \mathbb{P}^n`. -/
 theorem isEmbedding_domRestrict_markedLineEval :
     IsEmbedding ((markedLineSpace 𝕜 n).domRestrict (markedLineEval 𝕜 n)) := by
   set F := (markedLineSpace 𝕜 n).domRestrict (markedLineEval 𝕜 n)

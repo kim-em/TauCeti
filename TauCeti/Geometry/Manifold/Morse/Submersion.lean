@@ -10,39 +10,44 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Morse.Hessian
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Signature.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points along a submersion
 
-Let `π : Z → B` be a map whose derivative is onto at `z` and let `f : B → ℝ`. By the chain rule,
-`z` is a critical point of `f ∘ π` exactly when `π z` is a critical point of `f`, and there the
-critical Hessian of `f ∘ π` is the critical Hessian of `f` read through `dπ`:
+Let $`\pi : Z \to B` be a map whose derivative is onto at $`z` and let $`f : B \to \mathbb{R}`. By
+the chain rule, $`z` is a critical point of $`f \circ \pi` exactly when $`\pi z` is a critical point
+of $`f`, and there the critical Hessian of $`f \circ \pi` is the critical Hessian of $`f` read
+through $`d\pi`:
 
-`Hess (f ∘ π) z (u, w) = Hess f (π z) (dπ u, dπ w)`.
+$`\operatorname{Hess}(f \circ \pi)(z)(u, w) = \operatorname{Hess}(f)(\pi(z))(d\pi(u), d\pi(w))`.
 
-Since `dπ` is onto, the kernel of the Hessian of `f ∘ π` at `z` is the preimage under `dπ` of the
-kernel of the Hessian of `f` at `π z`, and the two Morse indices agree. These are the pointwise
-facts behind the Morse–Bott property of the pullback of a Morse function along a submersion
-(`TauCeti.IsMorse.isMorseBottFamily_comp`).
+Since $`d\pi` is onto, the kernel of the Hessian of $`f \circ \pi` at $`z` is the preimage under
+$`d\pi` of the kernel of the Hessian of $`f` at $`\pi z`, and the two Morse indices agree. These are
+the pointwise facts behind the Morse–Bott property of the pullback of a Morse function along a
+submersion
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Submersion")}`TauCeti.IsMorse.isMorseBottFamily_comp`).
 
 ## Main results
 
-* `TauCeti.IsRegularPoint.mem_criticalPoints_comp_iff`: at a point where `dπ` is onto, `z` is a
-  critical point of `f ∘ π` exactly when `π z` is a critical point of `f`
-  (`Manifold.IsSubmersionAt.mem_criticalPoints_comp_iff` for a submersion).
-* `TauCeti.IsRegularPoint.ker_criticalHessian_comp`: there the kernel of the Hessian of `f ∘ π` is
-  the preimage under `dπ` of the kernel of the Hessian of `f`.
-* `TauCeti.IsRegularPoint.manifoldMorseIndex_comp`: the Morse index of `f ∘ π` at `z` is that of
-  `f` at `π z`.
-* `TauCeti.ker_mfderiv_le_of_finrank_add_manifoldMorseIndex_eq`: over a critical point of `f`, a
-  subspace of largest dimension on which the Hessian of `f ∘ π` is positive semidefinite contains
-  `ker dπ`, which lies in the radical of that Hessian.
-* `TauCeti.eventually_mem_preimage_of_mfderiv_eq_zero`: for a submersion `π`, the preimage of a
-  piece of the critical set of `f` is a piece of the critical set of `f ∘ π`.
+* {forward}`TauCeti.IsRegularPoint.mem_criticalPoints_comp_iff`: at a point where $`d\pi` is onto,
+  $`z` is a critical point of $`f \circ \pi` exactly when $`\pi z` is a critical point of $`f`
+  ({forward}`Manifold.IsSubmersionAt.mem_criticalPoints_comp_iff` for a submersion).
+* {forward}`TauCeti.IsRegularPoint.ker_criticalHessian_comp`: there the kernel of the Hessian of
+  $`f \circ \pi` is the preimage under $`d\pi` of the kernel of the Hessian of $`f`.
+* {forward}`TauCeti.IsRegularPoint.manifoldMorseIndex_comp`: the Morse index of $`f \circ \pi` at
+  $`z` is that of $`f` at $`\pi z`.
+* {forward}`TauCeti.ker_mfderiv_le_of_finrank_add_manifoldMorseIndex_eq`: over a critical point of
+  $`f`, a subspace of largest dimension on which the Hessian of $`f \circ \pi` is positive
+  semidefinite contains $`\ker d\pi`, which lies in the radical of that Hessian.
+* {forward}`TauCeti.eventually_mem_preimage_of_mfderiv_eq_zero`: for a submersion $`\pi`, the
+  preimage of a piece of the critical set of $`f` is a piece of the critical set of $`f \circ \pi`.
 
 ## References
 
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5.
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5.
 -/
 
 public section
@@ -60,9 +65,10 @@ variable {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace IsRegularPoint
 
-/-- **Critical points along a submersion.** At a point `z` where the derivative of `π` is onto,
-`z` is a critical point of `f ∘ π` exactly when `π z` is a critical point of `f`: the differential
-of `f ∘ π` is `df ∘ dπ`, which vanishes exactly when `df` does. -/
+/-- *Critical points along a submersion.* At a point {lean}`z` where the derivative of {lean}`π` is
+onto, {lean}`z` is a critical point of $`f \circ \pi` exactly when {lean}`π z` is a critical point
+of {lean}`f`: the differential of $`f \circ \pi` is $`df \circ d\pi`, which vanishes exactly when
+$`df` does. -/
 theorem mem_criticalPoints_comp_iff (hπ : IsRegularPoint I' I π z)
     (hπd : MDifferentiableAt I' I π z) (hf : MDifferentiableAt I 𝓘(ℝ) f (π z)) :
     z ∈ criticalPoints I' (f ∘ π) ↔ π z ∈ criticalPoints I f := by
@@ -74,10 +80,10 @@ theorem mem_criticalPoints_comp_iff (hπ : IsRegularPoint I' I π z)
 
 variable [I.Boundaryless] [I'.Boundaryless]
 
-/-- **The kernel of the Hessian along a submersion.** If `π z` is a critical point of a function
-`f` which is `C²` there, `π` is `C²` at `z` and its derivative there is onto, then the kernel of the
-critical Hessian of `f ∘ π` at `z` is the preimage under `dπ` of the kernel of the critical Hessian
-of `f` at `π z`. -/
+/-- *The kernel of the Hessian along a submersion.* If {lean}`π z` is a critical point of a function
+{lean}`f` which is $`C^2` there, {lean}`π` is $`C^2` at {lean}`z` and its derivative there is onto,
+then the kernel of the critical Hessian of $`f \circ \pi` at {lean}`z` is the preimage under $`d\pi`
+of the kernel of the critical Hessian of {lean}`f` at {lean}`π z`. -/
 theorem ker_criticalHessian_comp (hπ : IsRegularPoint I' I π z)
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f (π z)) (hπ₂ : ContMDiffAt I' I 2 π z)
     (hcrit : π z ∈ criticalPoints I f) :
@@ -91,10 +97,11 @@ theorem ker_criticalHessian_comp (hπ : IsRegularPoint I' I π z)
     rwa [criticalHessian_comp_apply rfl hf hπ₂ hcrit] at this
   · rw [criticalHessian_comp_apply rfl hf hπ₂ hcrit, hu, zero_apply, zero_apply]
 
-/-- **The Morse index along a submersion.** If `π z` is a critical point of a function `f` which
-is `C²` there, `π` is `C²` at `z` and its derivative there is onto, then the Morse index of
-`f ∘ π` at `z` is the Morse index of `f` at `π z`: the quadratic form of the Hessian of `f ∘ π` is
-that of `f` pulled back along the surjection `dπ`, which does not change its negative index. -/
+/-- *The Morse index along a submersion.* If {lean}`π z` is a critical point of a function {lean}`f`
+which is $`C^2` there, {lean}`π` is $`C^2` at {lean}`z` and its derivative there is onto, then the
+Morse index of $`f \circ \pi` at {lean}`z` is the Morse index of {lean}`f` at {lean}`π z`: the
+quadratic form of the Hessian of $`f \circ \pi` is that of {lean}`f` pulled back along the
+surjection $`d\pi`, which does not change its negative index. -/
 theorem manifoldMorseIndex_comp [FiniteDimensional ℝ E'] (hπ : IsRegularPoint I' I π z)
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f (π z)) (hπ₂ : ContMDiffAt I' I 2 π z)
     (hcrit : π z ∈ criticalPoints I f) :
@@ -107,9 +114,9 @@ theorem manifoldMorseIndex_comp [FiniteDimensional ℝ E'] (hπ : IsRegularPoint
 
 end IsRegularPoint
 
-/-- **Critical points along a submersion**: if `π` is a `C^n` submersion at `z` with `n ≠ 0` and
-`f` is differentiable at `π z`, then `z` is a critical point of `f ∘ π` exactly when `π z` is a
-critical point of `f`. -/
+/-- *Critical points along a submersion*: if {lean}`π` is a $`C^n` submersion at {lean}`z` with
+$`n \ne 0` and {lean}`f` is differentiable at {lean}`π z`, then {lean}`z` is a critical point of
+$`f \circ \pi` exactly when {lean}`π z` is a critical point of {lean}`f`. -/
 theorem _root_.Manifold.IsSubmersionAt.mem_criticalPoints_comp_iff {n : ℕ∞ω}
     (hπ : Manifold.IsSubmersionAt I' I n π z) (hn : n ≠ 0)
     (hf : MDifferentiableAt I 𝓘(ℝ) f (π z)) :
@@ -118,11 +125,13 @@ theorem _root_.Manifold.IsSubmersionAt.mem_criticalPoints_comp_iff {n : ℕ∞ω
     (hπ.contMDiffAt.mdifferentiableAt hn) hf
 
 open Module in
-/-- **Maximal positive semidefinite subspaces contain the fibre directions.** Let `π` be `C²` at
-`z` and let `π z` be a critical point of a function `f` which is `C²` there. A subspace `K` of
-`T_z Z` on which the critical Hessian of `f ∘ π` is positive semidefinite, of the largest possible
-dimension `dim K + ind_z (f ∘ π) = dim Z`, contains `ker dπ_z`: the Hessian of `f ∘ π` is that of
-`f` read through `dπ_z`, so `ker dπ_z` lies in its radical, which such a subspace contains. -/
+/-- *Maximal positive semidefinite subspaces contain the fibre directions.* Let {lean}`π` be $`C^2`
+at {lean}`z` and let {lean}`π z` be a critical point of a function {lean}`f` which is $`C^2` there.
+A subspace {lean}`K` of $`T_z Z` on which the critical Hessian of $`f \circ \pi` is positive
+semidefinite, of the largest possible dimension
+$`\dim K + \operatorname{ind}_z(f \circ \pi) = \dim Z`, contains $`\ker d\pi_z`: the Hessian of
+$`f \circ \pi` is that of {lean}`f` read through $`d\pi_z`, so $`\ker d\pi_z` lies in its radical,
+which such a subspace contains. -/
 theorem ker_mfderiv_le_of_finrank_add_manifoldMorseIndex_eq [I.Boundaryless] [I'.Boundaryless]
     [FiniteDimensional ℝ E'] {K : Submodule ℝ (TangentSpace I' z)}
     (hπ : ContMDiffAt I' I 2 π z) (hf : ContMDiffAt I 𝓘(ℝ) 2 f (π z))
@@ -141,10 +150,11 @@ theorem ker_mfderiv_le_of_finrank_add_manifoldMorseIndex_eq [I.Boundaryless] [I'
   · rw [← manifoldMorseIndex_eq_sigNeg_criticalHessian]
     exact hdim
 
-/-- **Pieces of the critical set along a submersion.** If `π` is differentiable with onto
-derivative everywhere and `f` is differentiable, and every critical point of `f` near a point of `S`
-lies in `S`, then every critical point of `f ∘ π` near a point of `π⁻¹ S` lies in `π⁻¹ S`: it lies
-over a critical point of `f` near a point of `S`. -/
+/-- *Pieces of the critical set along a submersion.* If {lean}`π` is differentiable with onto
+derivative everywhere and {lean}`f` is differentiable, and every critical point of {lean}`f` near a
+point of {lean}`S` lies in {lean}`S`, then every critical point of $`f \circ \pi` near a point of
+$`\pi^{-1} S` lies in $`\pi^{-1} S`: it lies over a critical point of {lean}`f` near a point of
+{lean}`S`. -/
 theorem eventually_mem_preimage_of_mfderiv_eq_zero {S : Set B} (hπ : MDifferentiable I' I π)
     (hreg : ∀ z, IsRegularPoint I' I π z) (hf : MDifferentiable I 𝓘(ℝ) f)
     (hS : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv I 𝓘(ℝ) f q = 0 → q ∈ S) :

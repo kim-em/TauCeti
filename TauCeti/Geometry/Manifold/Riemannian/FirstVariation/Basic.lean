@@ -13,57 +13,66 @@ public import TauCeti.Geometry.Manifold.Riemannian.Energy
 public import TauCeti.Geometry.Manifold.Riemannian.VariationField
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of energy
 
-The *energy* `E(γ) = ½ ∫_a^b ‖γ'(t)‖² dt` of a curve `γ` in a Riemannian manifold between the
-parameters `a` and `b` is `TauCeti.Manifold.energy`, defined in
-`TauCeti.Geometry.Manifold.Riemannian.Energy`.  A *variation* of `γ` is a two-parameter family
-`F` with `F 0 = γ`, with *variation field* `V = TauCeti.Manifold.variationField I F`, the
-transverse velocity `V(t) = ∂F/∂s (0, t)`.  This file computes the derivative at `s = 0` of the
-energy of the curves `F s`:
+The _energy_ $`E(\gamma) = \frac{1}{2} \int_a^b \|\gamma'(t)\|^2 \, dt` of a curve $`\gamma` in a
+Riemannian manifold between the parameters $`a` and $`b` is {name}`TauCeti.Manifold.energy`, defined
+in {module}`TauCeti.Geometry.Manifold.Riemannian.Energy`. A _variation_ of $`\gamma` is a
+two-parameter family $`F` with $`F 0 = \gamma`, with _variation field_ $`V`, given by
+{name}`TauCeti.Manifold.variationField` applied to $`I` and $`F`, the transverse velocity
+$`V(t) = \partial F/\partial s (0, t)`. This file computes the derivative at $`s = 0` of the energy
+of the curves $`F(s)`:
 
-`d/ds E(F s) |₀ = ⟪V(b), γ'(b)⟫ - ⟪V(a), γ'(a)⟫ - ∫_a^b ⟪V(t), D_t γ'(t)⟫ dt`,
+$`\frac{d}{ds} E(F(s)) \big|_{0} = \langle V(b), \gamma'(b) \rangle - \langle V(a), \gamma'(a) \rangle - \int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt`,
 
-where `D_t γ'` is the covariant acceleration of `γ` for the Levi-Civita connection.  When the
-curves near `s = 0` share the endpoints of `γ`, the boundary terms vanish.  The same formula holds
-at every parameter `u` of the family, with `γ = F u` and `V(t) = ∂F/∂s (u, t)`.
+where $`D_t \gamma'` is the covariant acceleration of $`\gamma` for the Levi-Civita connection. When
+the curves near $`s = 0` share the endpoints of $`\gamma`, the boundary terms vanish. The same
+formula holds at every parameter $`u` of the family, with $`\gamma = F u` and
+$`V(t) = \partial F/\partial s (u, t)`.
 
-The formula holds for a family which is `C²` at the points of `{0} × [a, b]`, for the tangent
-bundle of a `C²` manifold carrying a `C¹` Riemannian metric; its integrand is then continuous on
-`[a, b]`.  It is the tool for studying the critical points of the energy, the `C^n` curves for which
-this derivative vanishes for every `C^n` variation with fixed endpoints
-(`TauCeti.Manifold.IsFixedEndpointVariation`), for a regularity `2 ≤ n`.  On a boundaryless
-`C^n` manifold, for `2 ≤ n ≤ ∞`, a `C^n` curve is critical exactly when it is a geodesic on
-`uIoo a b` (`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation`).
+The formula holds for a family which is $`C^2` at the points of $`\{0\} \times [a, b]`, for the
+tangent bundle of a $`C^2` manifold carrying a $`C^1` Riemannian metric; its integrand is then
+continuous on $`[a, b]`. It is the tool for studying the critical points of the energy, the $`C^n`
+curves for which this derivative vanishes for every $`C^n` variation with fixed endpoints
+({name}`TauCeti.Manifold.IsFixedEndpointVariation`), for a regularity $`2 \le n`. On a boundaryless
+$`C^n` manifold, for $`2 \le n \le \infty`, a $`C^n` curve is critical exactly when it is a geodesic
+on $`\operatorname{uIoo}(a, b)`
+({module -checked}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation`).
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.hasDerivAt_energy`: **the first variation formula** for the energy, with
+* {forward}`TauCeti.Manifold.hasDerivAt_energy`: *the first variation formula* for the energy, with
   boundary terms.
-* `TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_energy`: the first variation formula for a
-  `C²` variation with fixed endpoints.
-* `TauCeti.Manifold.hasDerivAt_energy_curveVelocity_fst`: the first variation formula at any
-  parameter `u` of the family, and `TauCeti.Manifold.eventually_differentiableAt_energy`: the
-  energy of `F s` is differentiable for `s` near any parameter `u` at which `F` is `C²` along
-  `{u} × [a, b]`.
-* `TauCeti.Manifold.continuousAt_inner_variationField_acceleration`: the integrand
-  `⟪V(t), D_t γ'(t)⟫` of the first variation formula is continuous where the family is `C²`.
-* `TauCeti.Manifold.IsEnergyCritical`: critical points of the energy among `C^n` variations with
-  fixed endpoints, which are `C^n` curves by definition; for `2 ≤ n`, criticality is characterized
-  through the first variation formula by
-  `TauCeti.Manifold.isEnergyCritical_iff_integral_inner_eq_zero`.
-* `TauCeti.Manifold.exists_isOpen_prod_contDiffOn_norm_sq_curveVelocity`: the squared speed of a
-  `C^n` family `F : P → ℝ → M` over any normed-space parameter is jointly `C^(n-1)` near
-  `{w₀} × [a, b]`, the input to differentiating the energy and the length under the integral sign.
+* {forward}`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_energy`: the first variation
+  formula for a $`C^2` variation with fixed endpoints.
+* {forward}`TauCeti.Manifold.hasDerivAt_energy_curveVelocity_fst`: the first variation formula at
+  any parameter $`u` of the family, and
+  {forward}`TauCeti.Manifold.eventually_differentiableAt_energy`: the energy of $`F(s)` is
+  differentiable for $`s` near any parameter $`u` at which $`F` is $`C^2` along
+  $`\{u\} \times [a, b]`.
+* {forward}`TauCeti.Manifold.continuousAt_inner_variationField_acceleration`: the integrand
+  $`\langle V(t), D_t \gamma'(t) \rangle` of the first variation formula is continuous where the
+  family is $`C^2`.
+* {forward}`TauCeti.Manifold.IsEnergyCritical`: critical points of the energy among $`C^n`
+  variations with fixed endpoints, which are $`C^n` curves by definition; for $`2 \le n`,
+  criticality is characterized through the first variation formula by
+  {forward}`TauCeti.Manifold.isEnergyCritical_iff_integral_inner_eq_zero`.
+* {forward}`TauCeti.Manifold.exists_isOpen_prod_contDiffOn_norm_sq_curveVelocity`: the squared speed
+  of a $`C^n` family $`F : P \to \mathbb{R} \to M` over any normed-space parameter is jointly
+  $`C^{n-1}` near $`\{w_0\} \times [a, b]`, the input to differentiating the energy and the length
+  under the integral sign.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 9, §2, Proposition 2.4.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §12, the energy
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 9, §2, Proposition 2.4.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §12, the energy
   of a path and its first variation.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 6, the first
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 6, the first
   variation formula for length, whose proof follows the same scheme.
 -/
 
@@ -111,10 +120,12 @@ variable [FiniteDimensional ℝ E] [IsManifold I 2 M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- **The squared speed is jointly smooth near `{w₀} × [a, b]`.** If the family is `C^n` at every
-point of `{w₀} × [a, b]`, for an order `n ≠ ∞` with `m + 1 ≤ n`, and the metric is `C^m`,
-then there are open sets `U ∋ w₀` and `V ⊇ [a, b]` such that the family is `C^n` on
-`U ×ˢ V` and the squared speed `(w, t) ↦ ‖∂_t F (w, t)‖²` is `C^m` there. -/
+/-- *The squared speed is jointly smooth near $`\{w_0\} \times [a, b]`.* If the family is $`C^n` at
+every point of $`\{w_0\} \times [a, b]`, for an order $`n \ne \infty` with $`m + 1 \le n`, and the
+metric is $`C^m`, then there are open sets $`U \ni w_0` and $`V \supseteq [a, b]` such that the
+family is $`C^n` on {forward_lean}`U ×ˢ V` and the squared speed
+$`(w, t) \mapsto \|\partial_t F(w, t)\|^2` is $`C^m` there.
+-/
 theorem exists_isOpen_prod_contDiffOn_norm_sq_curveVelocity
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {F : P → ℝ → M} {w₀ : P}
     {m n : ℕ∞ω} [IsManifold I 1 M] [IsManifold I n M]
@@ -133,11 +144,13 @@ theorem exists_isOpen_prod_contDiffOn_norm_sq_curveVelocity
     ((hfUV.contMDiffAt (hUVo.mem_nhds hz)).mdifferentiableAt
       (ne_of_gt (lt_of_lt_of_le (by simp) hmn)))).symm
 
-/-- **The integrand of the first variation.** At a parameter `t` where the family is `C²`, half
-the `s`-derivative at `s = 0` of the squared speed `‖∂_t F (s, t)‖²` is the `t`-derivative of
-`⟪∂_s F (0, t), ∂_t F (0, t)⟫ = ⟪V(t), γ'(t)⟫` minus `⟪V(t), D_t γ'(t)⟫`.  This is the pointwise
-form of the integration by parts in the first variation formula, with the partial velocities
-written through the differential of the uncurried family. -/
+/-- *The integrand of the first variation.* At a parameter {lean}`t` where the family is $`C^2`,
+half the $`s`-derivative at $`s = 0` of the squared speed $`\|\partial_t F(s, t)\|^2` is the
+{lean}`t`-derivative of
+$`\langle \partial_s F(0, t), \partial_t F(0, t) \rangle = \langle V(t), \gamma'(t) \rangle` minus
+$`\langle V(t), D_t \gamma'(t) \rangle`. This is the pointwise form of the integration by parts in
+the first variation formula, with the partial velocities written through the differential of the
+uncurried family. -/
 private theorem fderiv_inner_mfderiv_fst_eq {t : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t)) :
     fderiv ℝ (fun z : ℝ × ℝ ↦
@@ -196,9 +209,10 @@ private theorem fderiv_inner_mfderiv_fst_eq {t : ℝ}
   rw [h1, hKt.deriv, h2]
   ring
 
-/-- **Continuity of the first-variation integrand.** At a parameter `t` where the family is `C²`,
-the integrand `r ↦ ⟪V(r), D_r γ'(r)⟫` of the first variation formula is continuous, where `V` is
-the variation field and `D_r γ'` is the covariant acceleration of `γ = F 0`. -/
+/-- *Continuity of the first-variation integrand.* At a parameter {lean}`t` where the family is
+$`C^2`, the integrand $`r \mapsto \langle V(r), D_r \gamma'(r) \rangle` of the first variation
+formula is continuous, where $`V` is the variation field and $`D_r \gamma'` is the covariant
+acceleration of $`\gamma = F 0`. -/
 theorem continuousAt_inner_variationField_acceleration {t : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t)) :
     ContinuousAt (fun r ↦ inner ℝ (variationField I F r)
@@ -235,13 +249,14 @@ theorem continuousAt_inner_variationField_acceleration {t : ℝ}
   simp only [Pi.sub_apply, hpt r hr]
   ring
 
-/-- **The first variation of energy.** Let `F` be a two-parameter family which is `C²` at every
-point of `{0} × [a, b]`, with central curve `γ = F 0` and variation field `V`.  Then the energy
-of `F s` between `a` and `b` is differentiable at `s = 0`, with derivative
+/-- *The first variation of energy.* Let {lean}`F` be a two-parameter family which is $`C^2` at
+every point of $`\{0\} \times [a, b]`, with central curve $`\gamma = F 0` and variation field $`V`.
+Then the energy of $`F(s)` between {lean}`a` and {lean}`b` is differentiable at $`s = 0`, with
+derivative
 
-`⟪V(b), γ'(b)⟫ - ⟪V(a), γ'(a)⟫ - ∫_a^b ⟪V(t), D_t γ'(t)⟫ dt`,
+$`\langle V(b), \gamma'(b) \rangle - \langle V(a), \gamma'(a) \rangle - \int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt`,
 
-where `D_t γ'` is the covariant acceleration of `γ` for the Levi-Civita connection. -/
+where $`D_t \gamma'` is the covariant acceleration of $`\gamma` for the Levi-Civita connection. -/
 theorem hasDerivAt_energy {a b : ℝ}
     (hF : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t)) :
     HasDerivAt (fun s ↦ energy I (F s) a b)
@@ -315,9 +330,9 @@ theorem hasDerivAt_energy {a b : ℝ}
         intervalIntegral.integral_sub hK'int hVAint
     _ = _ := by rw [hFTC, hKeq b (hV right_mem_uIcc), hKeq a (hV left_mem_uIcc)]
 
-/-- **The first variation of energy for a variation with fixed endpoints.** For a `C²` variation
-`F` of `γ = F 0` with fixed endpoints between `a` and `b`, the derivative at `s = 0` of the energy
-is `-∫_a^b ⟪V(t), D_t γ'(t)⟫ dt`. -/
+/-- *The first variation of energy for a variation with fixed endpoints.* For a $`C^2` variation
+{lean}`F` of $`\gamma = F 0` with fixed endpoints between {lean}`a` and {lean}`b`, the derivative at
+$`s = 0` of the energy is $`-\int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt`. -/
 theorem IsFixedEndpointVariation.hasDerivAt_energy {a b : ℝ}
     (hF : IsFixedEndpointVariation I 2 F a b) :
     HasDerivAt (fun s ↦ energy I (F s) a b)
@@ -328,14 +343,15 @@ theorem IsFixedEndpointVariation.hasDerivAt_energy {a b : ℝ}
     inner_zero_left]
   ring
 
-/-- **The first variation of energy at any parameter of the family.** Let `F` be a two-parameter
-family which is `C²` at every point of `{u} × [a, b]`, and let `γ = F u`. Then the energy of
-`F s` between `a` and `b` is differentiable at `s = u`, with derivative
+/-- *The first variation of energy at any parameter of the family.* Let {lean}`F` be a two-parameter
+family which is $`C^2` at every point of $`\{u\} \times [a, b]`, and let $`\gamma = F u`. Then the
+energy of $`F(s)` between {lean}`a` and {lean}`b` is differentiable at $`s = u`, with derivative
 
-`⟪W(b), γ'(b)⟫ - ⟪W(a), γ'(a)⟫ - ∫_a^b ⟪W(t), D_t γ'(t)⟫ dt`,
+$`\langle W(b), \gamma'(b) \rangle - \langle W(a), \gamma'(a) \rangle - \int_a^b \langle W(t), D_t \gamma'(t) \rangle \, dt`,
 
-where `W(t) = ∂F/∂s (u, t)` is the velocity at `u` of the transverse curve `q ↦ F q t`. For
-`u = 0`, `W` is the variation field and this is `TauCeti.Manifold.hasDerivAt_energy`. -/
+where $`W(t) = \partial F/\partial s (u, t)` is the velocity at {lean}`u` of the transverse curve
+$`q \mapsto F q t`. For $`u = 0`, $`W` is the variation field and this is
+{name}`TauCeti.Manifold.hasDerivAt_energy`. -/
 theorem hasDerivAt_energy_curveVelocity_fst {a b u : ℝ}
     (hF : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (u, t)) :
     HasDerivAt (fun s ↦ energy I (F s) a b)
@@ -365,8 +381,8 @@ theorem hasDerivAt_energy_curveVelocity_fst {a b u : ℝ}
     simp only [Function.comp_apply, id_eq, add_sub_cancel]
   · rw [mul_one]
 
-/-- If a two-parameter family is `C²` at every point of `{u} × [a, b]`, then the energy of `F s`
-between `a` and `b` is differentiable at every `s` near `u`. -/
+/-- If a two-parameter family is $`C^2` at every point of $`\{u\} \times [a, b]`, then the energy of
+$`F(s)` between {lean}`a` and {lean}`b` is differentiable at every $`s` near {lean}`u`. -/
 theorem eventually_differentiableAt_energy {a b u : ℝ}
     (hF : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (u, t)) :
     ∀ᶠ s in 𝓝 u, DifferentiableAt ℝ (fun s ↦ energy I (F s) a b) s := by
@@ -381,37 +397,40 @@ theorem eventually_differentiableAt_energy {a b u : ℝ}
 section Critical
 
 variable (I) in
-/-- A curve `γ` is a **critical point of the energy among `C^n` variations** between the
-parameters `a` and `b` when it is `C^n` at every point of `[a, b]` and every `C^n` variation of
-`γ` with fixed endpoints leaves the energy stationary to first order: for every `C^n`
-fixed-endpoint variation `F` between `a` and `b` (`TauCeti.Manifold.IsFixedEndpointVariation`)
-with `F 0 = γ`, the energy of `F s` between `a` and `b` has derivative `0` at `s = 0`.  The
-regularity of `γ` is part of the definition: a curve which is not `C^n` on `[a, b]` admits no such
-variation, and is not critical.
+/-- A curve {lean}`γ` is a *critical point of the energy among $`C^n` variations* between the
+parameters {lean}`a` and {lean}`b` when it is $`C^n` at every point of $`[a, b]` and every $`C^n`
+variation of {lean}`γ` with fixed endpoints leaves the energy stationary to first order: for every
+$`C^n` fixed-endpoint variation $`F` between {lean}`a` and {lean}`b`
+({name}`TauCeti.Manifold.IsFixedEndpointVariation`) with $`F 0 = \gamma`, the energy of $`F(s)`
+between {lean}`a` and {lean}`b` has derivative $`0` at $`s = 0`. The regularity of {lean}`γ` is part
+of the definition: a curve which is not $`C^n` on $`[a, b]` admits no such variation, and is not
+critical.
 
-The regularity `n` is meant to be at least `2`, where the first variation formula applies; the
-usual notion is `n = ∞`, criticality of a smooth curve among smooth variations.  On a
-boundaryless `C^n` manifold, for `2 ≤ n ≤ ∞`, a curve which is `C^n` on `[a, b]` is critical
-exactly when it is a geodesic; this is `TauCeti.Manifold.isEnergyCritical_iff_isGeodesicCurveOn`
-in `TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation`.  Hence, on a boundaryless
-`C^n` manifold with `n ≤ ∞`, criticality among `C^m` variations is the same for every
-`2 ≤ m ≤ n`, for curves which are `C^n` on `[a, b]`; it is not independent of the regularity in
-general, since it requires `γ` itself to be `C^m`. -/
+The regularity {lean}`n` is meant to be at least $`2`, where the first variation formula applies;
+the usual notion is $`n = \infty`, criticality of a smooth curve among smooth variations. On a
+boundaryless $`C^n` manifold, for $`2 \le n \le \infty`, a curve which is $`C^n` on $`[a, b]` is
+critical exactly when it is a geodesic; this is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation")}`TauCeti.Manifold.isEnergyCritical_iff_isGeodesicCurveOn`
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation`. Hence, on a
+boundaryless $`C^n` manifold with $`n \le \infty`, criticality among $`C^m` variations is the same
+for every $`2 \le m \le n`, for curves which are $`C^n` on $`[a, b]`; it is not independent of the
+regularity in general, since it requires {lean}`γ` itself to be $`C^m`. -/
 structure IsEnergyCritical (n : WithTop ℕ∞) (γ : ℝ → M) (a b : ℝ) : Prop where
-  /-- A critical point of the energy among `C^n` variations is `C^n` at every point of
-  `[a, b]`. -/
+  /-- A critical point of the energy among $`C^n` variations is $`C^n` at every point of
+  $`[a, b]`. -/
   contMDiffAt : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ t
-  /-- The energy of a `C^n` fixed-endpoint variation of a critical point has derivative `0` at
-  `s = 0`. -/
+  /-- The energy of a $`C^n` fixed-endpoint variation of a critical point has derivative $`0` at
+  $`s = 0`. -/
   hasDerivAt : ∀ {F : ℝ → ℝ → M}, F 0 = γ → IsFixedEndpointVariation I n F a b →
     HasDerivAt (fun s ↦ energy I (F s) a b) 0 0
 
 variable {n : WithTop ℕ∞} {γ : ℝ → M} {a b : ℝ}
 
-/-- **Criticality through the first variation formula.** For `2 ≤ n`, a curve `γ` which is `C^n`
-at every point of `[a, b]` is a critical point of the energy among `C^n` variations between `a`
-and `b` exactly when `∫_a^b ⟪V(t), D_t γ'(t)⟫ dt = 0` for the variation field `V` of every `C^n`
-variation `F` of `γ = F 0` with fixed endpoints between `a` and `b`. -/
+/-- *Criticality through the first variation formula.* For $`2 \le n`, a curve {lean}`γ` which is
+$`C^n` at every point of $`[a, b]` is a critical point of the energy among $`C^n` variations between
+{lean}`a` and {lean}`b` exactly when $`\int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt = 0` for
+the variation field $`V` of every $`C^n` variation $`F` of $`\gamma = F 0` with fixed endpoints
+between {lean}`a` and {lean}`b`. -/
 theorem isEnergyCritical_iff_integral_inner_eq_zero (hn : 2 ≤ n)
     (hγ : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ t) :
     IsEnergyCritical I n γ a b ↔ ∀ F : ℝ → ℝ → M, F 0 = γ → IsFixedEndpointVariation I n F a b →

@@ -7,23 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.FrameCoordinates.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.OrientedNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented unit normal in an orthonormal frame
 
-Let `o` orient a Riemannian surface, let `J` be the right-angle rotation of the tangent plane at
-`γ t`, and let `s = (s₀, s₁)` satisfy `‖s₀‖ = 1` and `s₁ = J s₀` there. If `z` is the frame
-coordinate of the velocity, the oriented unit normal `J γ' / ‖γ'‖` has coordinates
-`(-Im z, Re z) / ‖γ'‖` (`TauCeti.Manifold.orientedUnitNormal_eq_frameVelocityCoordinates`).
-Only the pair at the evaluation point is used: neither a local frame nor any regularity is needed.
-At a stationary point both sides are zero, with the totalized division `x / 0 = 0`.
+Let $`o` orient a Riemannian surface, let $`J` be the right-angle rotation of the tangent plane at
+$`\gamma t`, and let $`s = (s_0, s_1)` satisfy $`\|s_0\| = 1` and $`s_1 = J s_0` there. If $`z` is
+the frame coordinate of the velocity, the oriented unit normal $`J \gamma' / \|\gamma'\|` has
+coordinates $`(-\operatorname{Im} z, \operatorname{Re} z) / \|\gamma'\|`
+({forward}`TauCeti.Manifold.orientedUnitNormal_eq_frameVelocityCoordinates`). Only the pair at the
+evaluation point is used: neither a local frame nor any regularity is needed. At a stationary point
+both sides are zero, with the totalized division $`x / 0 = 0`.
 
-For a pair of unit vectors, the compatibility `s₁ = J s₀` is the normalization `vol(s₀, s₁) = 1`
-(`TauCeti.Manifold.Orientation.eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one`).
+For a pair of unit vectors, the compatibility $`s_1 = J s_0` is the normalization
+$`\operatorname{vol}(s_0, s_1) = 1`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Orientation.Rotation")}`TauCeti.Manifold.Orientation.eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 9.
 -/
 
 public section
@@ -41,9 +46,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (TangentSpace I : M → Type _)]
   {s : Fin 2 → Π x : M, TangentSpace I x} {γ : ℝ → M} {t : ℝ}
 
-/-- For a pair `(s₀, s₁)` at `γ t` with `‖s₀‖ = 1` and `s₁ = J s₀`, the oriented unit normal has
-frame coordinates `(-Im z, Re z) / ‖γ'‖`. Only the pair at the evaluation point is used. At a
-stationary point both sides are zero, with the totalized division `x / 0 = 0`. -/
+/-- For a pair $`(s_0, s_1)` at {lean}`γ t` with $`\|s_0\| = 1` and $`s_1 = J s_0`, the oriented
+unit normal has frame coordinates $`(-\operatorname{Im} z, \operatorname{Re} z) / \|\gamma'\|`. Only
+the pair at the evaluation point is used. At a stationary point both sides are zero, with the
+totalized division $`x / 0 = 0`. -/
 theorem orientedUnitNormal_eq_frameVelocityCoordinates
     (o : Orientation I M (Fin 2))
     (hunit : ‖s 0 (γ t)‖ = 1)

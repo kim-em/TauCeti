@@ -8,29 +8,37 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Convexity.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Conformal.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of the boundary under a conformal change of metric
 
-Let `M` be a manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, `g` a `C¹`
-Riemannian metric on `M` and `ĝ = f g` its rescaling by a positive `C¹` function `f`
-(`Bundle.ContMDiffRiemannianMetric.rescale`); for `f = e^{2φ}` this is the conformal change
-`ĝ = e^{2φ} g`. At `q ∈ ∂M` the second fundamental form of the boundary changes by
-`II^ĝ_q = √(f q) (II_q - (2 f q)⁻¹ df_q(ν_in) h_q)`
-(`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`), where `ν_in` is the
-inward unit normal and `h_q` the induced metric of `g`. Since `√(f q) > 0`, the convexity
-predicates of the boundary for `ĝ` are those of the symmetric form
-`II_q - (2 f q)⁻¹ df_q(ν_in) h_q` (`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm`):
+Let $`M` be a manifold with boundary modelled on the half-space $`\mathcal{R}\partial (n + 1)`, $`g`
+a $`C^1` Riemannian metric on $`M` and $`\hat{g} = f g` its rescaling by a positive $`C^1` function
+$`f` ({name}`Bundle.ContMDiffRiemannianMetric.rescale`); for $`f = e^{2\varphi}` this is the
+conformal change $`\hat{g} = e^{2\varphi} g`. At $`q \in \partial M` the second fundamental form of
+the boundary changes by
+$`\mathrm{II}^{\hat{g}}_q = \sqrt{f(q)} \left(\mathrm{II}_q - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}) \, h_q\right)`
+({name}`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`), where
+$`\nu_{\mathrm{in}}` is the inward unit normal and $`h_q` the induced metric of $`g`. Since
+$`\sqrt{f q} > 0`, the convexity predicates of the boundary for {forward_lean}`ĝ` are those of the
+symmetric form $`\mathrm{II}_q - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}) \, h_q`
+({forward}`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm`):
 
-* `∂M` is strictly convex at `q` for `ĝ` iff `II_q - (2 f q)⁻¹ df_q(ν_in) h_q` is positive definite
-  (`Bundle.ContMDiffRiemannianMetric.isStrictlyConvexAt_rescale_iff`); for `f = e^{2φ}` the
-  coefficient `(2 f q)⁻¹ df_q(ν_in)` is `dφ_q(ν_in)`
-  (`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm_exp`), so `∂M` is strictly convex at `q`
-  for `e^{2φ} g` iff `II_q - dφ_q(ν_in) h_q` is positive definite;
-* `∂M` is convex at `q` for `ĝ` iff that form is nonnegative
-  (`Bundle.ContMDiffRiemannianMetric.isConvexAt_rescale_iff`), and strictly concave iff its
+* $`\partial M` is strictly convex at $`q` for {forward_lean}`ĝ` iff
+  $`\mathrm{II}_q - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}) \, h_q` is positive definite
+  ({forward}`Bundle.ContMDiffRiemannianMetric.isStrictlyConvexAt_rescale_iff`); for
+  $`f = e^{2\varphi}` the coefficient $`(2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}})` is
+  $`d\varphi_q(\nu_{\mathrm{in}})`
+  ({forward}`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm_exp`), so $`\partial M` is
+  strictly convex at $`q` for $`e^{2\varphi} g` iff
+  $`\mathrm{II}_q - d\varphi_q(\nu_{\mathrm{in}}) \, h_q` is positive definite;
+* $`\partial M` is convex at $`q` for {forward_lean}`ĝ` iff that form is nonnegative
+  ({forward}`Bundle.ContMDiffRiemannianMetric.isConvexAt_rescale_iff`), and strictly concave iff its
   negative is positive definite
-  (`Bundle.ContMDiffRiemannianMetric.isStrictlyConcaveAt_rescale_iff`).
+  ({forward}`Bundle.ContMDiffRiemannianMetric.isStrictlyConcaveAt_rescale_iff`).
 
 ## References
 
@@ -54,9 +62,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   {f : M → ℝ} (hf : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x)
 
 variable (f) in
-/-- The symmetric form `II_q - (2 f q)⁻¹ df_q(ν_in) h_q` on the tangent space of the boundary at
-`q ∈ ∂M`, for the metric `g`: the second fundamental form of the boundary for `ĝ = f g`, divided by
-`√(f q)`. For `f = e^{2φ}` it is `II_q - dφ_q(ν_in) h_q`. -/
+/-- The symmetric form $`\mathrm{II}_q - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}) \, h_q` on the
+tangent space of the boundary at $`q \in \partial M`, for the metric {lean}`g`: the second
+fundamental form of the boundary for $`\hat{g} = f g`, divided by {lean}`√(f q)`. For
+$`f = e^{2\varphi}` it is $`\mathrm{II}_q - d\varphi_q(\nu_{\mathrm{in}}) \, h_q`. -/
 def conformalBoundaryForm (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M) :
     LinearMap.BilinForm ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) := ⟨g.toRiemannianMetric⟩
@@ -65,7 +74,7 @@ def conformalBoundaryForm (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M) :
   boundarySecondFundamentalForm q -
     ((2 * f q)⁻¹ * mvfderiv (𝓡∂ (n + 1)) f q (inwardUnitNormal q)) • boundaryInducedForm q
 
-/-- The defining formula of `Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm`. -/
+/-- The defining formula of {name}`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm`. -/
 @[simp]
 theorem conformalBoundaryForm_apply (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -79,7 +88,7 @@ theorem conformalBoundaryForm_apply (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).bounda
             boundaryInducedForm q u w) :=
   (rfl)
 
-/-- `Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm` is symmetric. -/
+/-- {name}`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm` is symmetric. -/
 theorem conformalBoundaryForm_isSymm (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M) :
     (conformalBoundaryForm g f hk q).IsSymm := by
   let _ : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) := ⟨g.toRiemannianMetric⟩
@@ -87,8 +96,8 @@ theorem conformalBoundaryForm_isSymm (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).bound
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) := IsContMDiffRiemannianBundle.of_le hk
   exact (boundarySecondFundamentalForm_isSymm q).sub ((boundaryInducedForm_isSymm q).smul _)
 
-/-- The second fundamental form of the boundary for `ĝ = f g` is `√(f q)` times
-`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm`. -/
+/-- The second fundamental form of the boundary for $`\hat{g} = f g` is {lean}`√(f q)` times
+{name}`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm`. -/
 theorem boundarySecondFundamentalForm_rescale_eq_smul (hk : 1 ≤ k)
     (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -102,9 +111,9 @@ theorem boundarySecondFundamentalForm_rescale_eq_smul (hk : 1 ≤ k)
   let _ : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) := ⟨g.toRiemannianMetric⟩
   simp [conformalBoundaryForm_apply, boundaryInducedForm_apply, inner_riemannianBundle]
 
-/-- For `f = e^{2φ}`, the coefficient `(2 f q)⁻¹ df_q(ν_in)` of
-`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm` is `dφ_q(ν_in)`: the form is
-`II_q - dφ_q(ν_in) h_q`. -/
+/-- For $`f = e^{2\varphi}`, the coefficient $`(2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}})` of
+{name}`Bundle.ContMDiffRiemannianMetric.conformalBoundaryForm` is $`d\varphi_q(\nu_{\mathrm{in}})`:
+the form is $`\mathrm{II}_q - d\varphi_q(\nu_{\mathrm{in}}) \, h_q`. -/
 theorem conformalBoundaryForm_exp (hk : 1 ≤ k) (φ : M → ℝ) (q : (𝓡∂ (n + 1)).boundary M) :
     conformalBoundaryForm g (fun x ↦ Real.exp (2 * φ x)) hk q =
       (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -133,9 +142,10 @@ theorem conformalBoundaryForm_exp (hk : 1 ≤ k) (φ : M → ℝ) (q : (𝓡∂ 
   congr 2
   field_simp
 
-/-- **Strict convexity under a conformal change.** For `ĝ = f g`, the boundary is strictly convex
-at `q` iff `II_q - (2 f q)⁻¹ df_q(ν_in) h_q` is positive definite; for `f = e^{2φ}` this is
-`II_q - dφ_q(ν_in) h_q`. -/
+/-- *Strict convexity under a conformal change.* For $`\hat{g} = f g`, the boundary is strictly
+convex at {lean}`q` iff $`\mathrm{II}_q - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}) \, h_q` is
+positive definite; for $`f = e^{2\varphi}` this is
+$`\mathrm{II}_q - d\varphi_q(\nu_{\mathrm{in}}) \, h_q`. -/
 theorem isStrictlyConvexAt_rescale_iff (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;
@@ -148,8 +158,8 @@ theorem isStrictlyConvexAt_rescale_iff (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).bou
     LinearMap.BilinMap.toQuadraticMap_apply, LinearMap.smul_apply, smul_eq_mul,
     mul_pos_iff_of_pos_left hs]
 
-/-- **Convexity under a conformal change.** For `ĝ = f g`, the boundary is convex at `q` iff
-`II_q - (2 f q)⁻¹ df_q(ν_in) h_q` is nonnegative. -/
+/-- *Convexity under a conformal change.* For $`\hat{g} = f g`, the boundary is convex at {lean}`q`
+iff $`\mathrm{II}_q - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}) \, h_q` is nonnegative. -/
 theorem isConvexAt_rescale_iff (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;
@@ -161,8 +171,10 @@ theorem isConvexAt_rescale_iff (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M)
   simp only [isConvexAt_iff_isNonneg, h, LinearMap.isNonneg_def, LinearMap.smul_apply,
     smul_eq_mul, mul_nonneg_iff_of_pos_left hs]
 
-/-- **Strict concavity under a conformal change.** For `ĝ = f g`, the boundary is strictly concave
-at `q` iff `-(II_q - (2 f q)⁻¹ df_q(ν_in) h_q)` is positive definite. -/
+/-- *Strict concavity under a conformal change.* For $`\hat{g} = f g`, the boundary is strictly
+concave at {lean}`q` iff
+$`-\left(\mathrm{II}_q - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}) \, h_q\right)` is positive
+definite. -/
 theorem isStrictlyConcaveAt_rescale_iff (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;

@@ -13,65 +13,75 @@ public import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.Orientation
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.HodgeStar
 
 import TauCeti.Analysis.Calculus.PeriodicDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms depending on one coordinate on the flat torus
 
-On the flat torus `Tⁿ = ℝⁿ / ℤⁿ` (`TauCeti.FlatTorus n`), with its flat metric and the standard
-orientation (`TauCeti.FlatTorus.orientation`), with coordinates `x₀, …, xₙ₋₁` read through the
-projection `π : ℝⁿ → Tⁿ`, this file computes the exterior derivative, codifferential and Hodge
-Laplacian of some forms which only depend on one coordinate. For a smooth `1`-periodic function
-`g : ℝ → ℝ` and a coordinate `i` let
+On the flat torus $`T^n = \mathbb{R}^n / \mathbb{Z}^n` ({forward_lean}`TauCeti.FlatTorus n`), with
+its flat metric and the standard orientation ({name}`TauCeti.FlatTorus.orientation`), with
+coordinates $`x_0, \ldots, x_{n-1}` read through the projection $`\pi : \mathbb{R}^n \to T^n`, this
+file computes the exterior derivative, codifferential and Hodge Laplacian of some forms which only
+depend on one coordinate. For a smooth $`1`-periodic function $`g : \mathbb{R} \to \mathbb{R}` and a
+coordinate $`i` let
 
-* `g(xᵢ)` be the function `TauCeti.FlatTorus.funCoord i g`, as a `0`-form, and
-* `g(xᵢ) dxᵢ` the one-form `TauCeti.FlatTorus.funDx i g`,
+* $`g(x_i)` be the function {forward_lean}`TauCeti.FlatTorus.funCoord i g`, as a $`0`-form, and
+* $`g(x_i) dx_i` the one-form {forward_lean}`TauCeti.FlatTorus.funDx i g`,
 
-and on the two-torus `T²` let
+and on the two-torus $`T^2` let
 
-* `g(x₀) dx₀ ∧ dx₁` be the two-form `TauCeti.FlatTorus.funVolumeForm g`, and
-* `g(x₀) dx₁` the one-form `TauCeti.FlatTorus.funDxOne g`,
+* $`g(x_0) dx_0 \land dx_1` be the two-form {forward_lean}`TauCeti.FlatTorus.funVolumeForm g`, and
+* $`g(x_0) dx_1` the one-form {forward_lean}`TauCeti.FlatTorus.funDxOne g`,
 
-the descents of the corresponding `ℤⁿ`-invariant forms of `ℝⁿ`
-(`TauCeti.FlatTorus.mpullback_mk_funCoord_apply`, `TauCeti.FlatTorus.mpullback_mk_funDx_apply`,
-`TauCeti.FlatTorus.mpullback_mk_funVolumeForm_apply`,
-`TauCeti.FlatTorus.mpullback_mk_funDxOne_apply`). All of them are linear in `g`. Their exterior
-derivatives and codifferentials are
+the descents of the corresponding $`\mathbb{Z}^n`-invariant forms of $`\mathbb{R}^n`
+({forward}`TauCeti.FlatTorus.mpullback_mk_funCoord_apply`,
+{forward}`TauCeti.FlatTorus.mpullback_mk_funDx_apply`,
+{forward}`TauCeti.FlatTorus.mpullback_mk_funVolumeForm_apply`,
+{forward}`TauCeti.FlatTorus.mpullback_mk_funDxOne_apply`). All of them are linear in $`g`. Their
+exterior derivatives and codifferentials are
 
-`d(g(xᵢ)) = g'(xᵢ) dxᵢ`, `d(g(xᵢ) dxᵢ) = 0`, `d*(g(xᵢ) dxᵢ) = -g'(xᵢ)`,
+$`d(g(x_i)) = g'(x_i) dx_i`, $`d(g(x_i) dx_i) = 0`, $`d^*(g(x_i) dx_i) = -g'(x_i)`,
 
-`d(g(x₀) dx₁) = g'(x₀) dx₀ ∧ dx₁`, `d*(g(x₀) dx₀ ∧ dx₁) = -g'(x₀) dx₁`
+$`d(g(x_0) dx_1) = g'(x_0) dx_0 \land dx_1`, $`d^*(g(x_0) dx_0 \land dx_1) = -g'(x_0) dx_1`
 
-(`TauCeti.FlatTorus.mextDerivₗ_funCoord`, `TauCeti.FlatTorus.mextDerivₗ_funDx`,
-`TauCeti.FlatTorus.codifferential_funDx`, `TauCeti.FlatTorus.mextDerivₗ_funDxOne`,
-`TauCeti.FlatTorus.codifferential_funVolumeForm`), so the Hodge Laplacian takes `g(xᵢ)`,
-`g(xᵢ) dxᵢ` and `g(x₀) dx₀ ∧ dx₁` to the same forms with coefficient `-g''`
-(`TauCeti.FlatTorus.hodgeLaplacian_funCoord`, `TauCeti.FlatTorus.hodgeLaplacian_funDx`,
-`TauCeti.FlatTorus.hodgeLaplacian_funVolumeForm`). On the flat circle `ℝ / ℤ` the formula for the
-codifferential reads `d*(g dx) = -g'`, so `g dx` is coclosed exactly when `g` is constant
-(`TauCeti.FlatTorus.codifferential_funDx_eq_zero_iff`). These are computed on `ℝⁿ`, where the
-codifferential is `-∑ⱼ ι_{eⱼ} ∂ⱼ`, and transported to `Tⁿ` along `π`, which is an
-orientation-preserving local isometry.
+({forward}`TauCeti.FlatTorus.mextDerivₗ_funCoord`, {forward}`TauCeti.FlatTorus.mextDerivₗ_funDx`,
+{forward}`TauCeti.FlatTorus.codifferential_funDx`, {forward}`TauCeti.FlatTorus.mextDerivₗ_funDxOne`,
+{forward}`TauCeti.FlatTorus.codifferential_funVolumeForm`), so the Hodge Laplacian takes $`g(x_i)`,
+$`g(x_i) dx_i` and $`g(x_0) dx_0 \land dx_1` to the same forms with coefficient $`-g''`
+({forward}`TauCeti.FlatTorus.hodgeLaplacian_funCoord`,
+{forward}`TauCeti.FlatTorus.hodgeLaplacian_funDx`,
+{forward}`TauCeti.FlatTorus.hodgeLaplacian_funVolumeForm`). On the flat circle
+$`\mathbb{R} / \mathbb{Z}` the formula for the codifferential reads $`d^*(g dx) = -g'`, so $`g dx`
+is coclosed exactly when $`g` is constant
+({forward}`TauCeti.FlatTorus.codifferential_funDx_eq_zero_iff`). These are computed on
+$`\mathbb{R}^n`, where the codifferential is $`-\sum_j \iota_{e_j} \partial_j`, and transported to
+$`T^n` along $`\pi`, which is an orientation-preserving local isometry.
 
 ## Main definitions
 
-* `TauCeti.FlatTorus.funCoord i g hg hp`: the function `g(xᵢ)` on `Tⁿ`, as a `0`-form.
-* `TauCeti.FlatTorus.funDx i g hg hp`: the one-form `g(xᵢ) dxᵢ` on `Tⁿ`.
-* `TauCeti.FlatTorus.funVolumeForm g hg hp`: the two-form `g(x₀) dx₀ ∧ dx₁` on `T²`.
-* `TauCeti.FlatTorus.funDxOne g hg hp`: the one-form `g(x₀) dx₁` on `T²`.
+* {forward}`TauCeti.FlatTorus.funCoord`: the function $`g(x_i)` on $`T^n`, as a $`0`-form.
+* {forward}`TauCeti.FlatTorus.funDx`: the one-form $`g(x_i) dx_i` on $`T^n`.
+* {forward}`TauCeti.FlatTorus.funVolumeForm`: the two-form $`g(x_0) dx_0 \land dx_1` on $`T^2`.
+* {forward}`TauCeti.FlatTorus.funDxOne`: the one-form $`g(x_0) dx_1` on $`T^2`.
 
 ## Main results
 
-* `TauCeti.FlatTorus.mextDerivₗ_funCoord`: `d(g(xᵢ)) = g'(xᵢ) dxᵢ`.
-* `TauCeti.FlatTorus.codifferential_funDx`: `d*(g(xᵢ) dxᵢ) = -g'(xᵢ)`.
-* `TauCeti.FlatTorus.hodgeLaplacian_funCoord`, `TauCeti.FlatTorus.hodgeLaplacian_funDx`:
-  `Δ(g(xᵢ)) = -g''(xᵢ)` and `Δ(g(xᵢ) dxᵢ) = -g''(xᵢ) dxᵢ`.
-* `TauCeti.FlatTorus.mextDerivₗ_funDxOne`: `d(g(x₀) dx₁) = g'(x₀) dx₀ ∧ dx₁`.
-* `TauCeti.FlatTorus.codifferential_funVolumeForm`: `d*(g(x₀) dx₀ ∧ dx₁) = -g'(x₀) dx₁`.
-* `TauCeti.FlatTorus.hodgeLaplacian_funVolumeForm`: `Δ(g(x₀) dx₀ ∧ dx₁) = -g''(x₀) dx₀ ∧ dx₁`.
+* {forward}`TauCeti.FlatTorus.mextDerivₗ_funCoord`: $`d(g(x_i)) = g'(x_i) dx_i`.
+* {forward}`TauCeti.FlatTorus.codifferential_funDx`: $`d^*(g(x_i) dx_i) = -g'(x_i)`.
+* {forward}`TauCeti.FlatTorus.hodgeLaplacian_funCoord`,
+  {forward}`TauCeti.FlatTorus.hodgeLaplacian_funDx`: $`\Delta(g(x_i)) = -g''(x_i)` and
+  $`\Delta(g(x_i) dx_i) = -g''(x_i) dx_i`.
+* {forward}`TauCeti.FlatTorus.mextDerivₗ_funDxOne`: $`d(g(x_0) dx_1) = g'(x_0) dx_0 \land dx_1`.
+* {forward}`TauCeti.FlatTorus.codifferential_funVolumeForm`:
+  $`d^*(g(x_0) dx_0 \land dx_1) = -g'(x_0) dx_1`.
+* {forward}`TauCeti.FlatTorus.hodgeLaplacian_funVolumeForm`:
+  $`\Delta(g(x_0) dx_0 \land dx_1) = -g''(x_0) dx_0 \land dx_1`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2 (the codifferential and the Hodge Laplacian).
 -/
 
@@ -92,26 +102,26 @@ namespace FlatTorus
 
 variable {n k : ℕ} {g : ℝ → ℝ}
 
-/-- The derivative of `x ↦ g(xᵢ)` on `ℝⁿ` is `g'(xᵢ) dxᵢ`. -/
+/-- The derivative of $`x \mapsto g(x_i)` on $`\mathbb{R}^n` is $`g'(x_i) dx_i`. -/
 private theorem hasFDerivAt_comp_proj (hg : Differentiable ℝ g) (i : Fin n) (x : ℝ^n) :
     HasFDerivAt (fun y : ℝ^n ↦ g (y i))
       (deriv g (x i) • (EuclideanSpace.proj i : (ℝ^n) →L[ℝ] ℝ)) x :=
   (hg (x i)).hasDerivAt.comp_hasFDerivAt x (EuclideanSpace.proj i : (ℝ^n) →L[ℝ] ℝ).hasFDerivAt
 
-/-- The function `x ↦ g(xᵢ)` on `ℝⁿ` is smooth when `g` is. -/
+/-- The function $`x \mapsto g(x_i)` on $`\mathbb{R}^n` is smooth when {lean}`g` is. -/
 private theorem contDiff_comp_proj (hg : ContDiff ℝ ∞ g) (i : Fin n) :
     ContDiff ℝ ∞ (fun y : ℝ^n ↦ g (y i)) :=
   hg.comp (EuclideanSpace.proj i : (ℝ^n) →L[ℝ] ℝ).contDiff
 
-/-- The smooth `k`-form `g(xᵢ) α` on `ℝⁿ`, for a constant `k`-form `α`: the constant form `α`
-multiplied by the smooth function `x ↦ g(xᵢ)`. -/
+/-- The smooth {lean}`k`-form $`g(x_i) \alpha` on $`\mathbb{R}^n`, for a constant {lean}`k`-form
+{lean}`α`: the constant form {lean}`α` multiplied by the smooth function $`x \mapsto g(x_i)`. -/
 private def euclideanFunSmul (i : Fin n) (g : ℝ → ℝ) (hg : ContDiff ℝ ∞ g)
     (α : (ℝ^n) [⋀^Fin k]→L[ℝ] ℝ) : SmoothForm 𝓘(ℝ, ℝ^n) (ℝ^n) ℝ k :=
   SmoothForm.funSMulₗ ⟨fun y ↦ g (y i), (contDiff_comp_proj hg i).contMDiff⟩
     (SmoothForm.const α)
 
-/-- The value of `g(xᵢ) α` at `y`, read off `SmoothForm.coe_funSMulₗ` and
-`SmoothForm.const_apply`. -/
+/-- The value of $`g(x_i) \alpha` at $`y`, read off {name}`SmoothForm.coe_funSMulₗ` and
+{name}`SmoothForm.const_apply`. -/
 private theorem coe_euclideanFunSmul (i : Fin n) (hg : ContDiff ℝ ∞ g)
     (α : (ℝ^n) [⋀^Fin k]→L[ℝ] ℝ) :
     ((euclideanFunSmul i g hg α).val : (ℝ^n) → (ℝ^n) [⋀^Fin k]→L[ℝ] ℝ) = fun y ↦ g (y i) • α :=
@@ -125,14 +135,15 @@ private theorem euclideanFunSmul_apply (i : Fin n) (hg : ContDiff ℝ ∞ g)
     (euclideanFunSmul i g hg α).val y v = g (y i) * α v :=
   congrFun (congrArg DFunLike.coe (congrFun (coe_euclideanFunSmul i hg α) y)) v
 
-/-- A `1`-periodic function of `xᵢ` is invariant under the translations by `ℤⁿ`. -/
+/-- A $`1`-periodic function of $`x_i` is invariant under the translations by $`\mathbb{Z}^n`. -/
 private theorem apply_vadd_apply (hp : ∀ t, g (t + 1) = g t) (i : Fin n) (l : lattice n)
     (x : ℝ^n) : g ((l +ᵥ x) i) = g (x i) := by
   obtain ⟨k, hk⟩ := mem_lattice_iff.1 l.property i
   rw [Submodule.vadd_def, vadd_eq_add, PiLp.add_apply, hk, add_comm, ← mul_one (k : ℝ)]
   exact Function.Periodic.int_mul (c := 1) hp k (x i)
 
-/-- The form `g(xᵢ) α` of `ℝⁿ` is invariant under the translations by `ℤⁿ`. -/
+/-- The form $`g(x_i) \alpha` of $`\mathbb{R}^n` is invariant under the translations by
+$`\mathbb{Z}^n`. -/
 private theorem mpullback_vadd_euclideanFunSmul (i : Fin n) (hg : ContDiff ℝ ∞ g)
     (hp : ∀ t, g (t + 1) = g t) (α : (ℝ^n) [⋀^Fin k]→L[ℝ] ℝ) (l : lattice n) :
     SmoothForm.mpullback (l +ᵥ ·) (contMDiff_const_vadd l) (euclideanFunSmul i g hg α) =
@@ -143,8 +154,8 @@ private theorem mpullback_vadd_euclideanFunSmul (i : Fin n) (hg : ContDiff ℝ �
       (congrArg (· * α v) (apply_vadd_apply hp i l x)).trans
         (euclideanFunSmul_apply i hg α x v).symm
 
-/-- The form `g(xᵢ) α` on the flat torus, the descent of the `ℤⁿ`-invariant form `g(xᵢ) α` of
-`ℝⁿ`. -/
+/-- The form $`g(x_i) \alpha` on the flat torus, the descent of the $`\mathbb{Z}^n`-invariant form
+$`g(x_i) \alpha` of $`\mathbb{R}^n`. -/
 private def funSmul (i : Fin n) (g : ℝ → ℝ) (hg : ContDiff ℝ ∞ g) (hp : ∀ t, g (t + 1) = g t)
     (α : (ℝ^n) [⋀^Fin k]→L[ℝ] ℝ) : SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) ℝ k :=
   SmoothForm.addDescend (euclideanFunSmul i g hg α) (mpullback_vadd_euclideanFunSmul i hg hp α)
@@ -154,8 +165,8 @@ private theorem mpullback_mk_funSmul (i : Fin n) (hg : ContDiff ℝ ∞ g)
     SmoothForm.mpullback mk contMDiff_mk (funSmul i g hg hp α) = euclideanFunSmul i g hg α :=
   mpullback_mk_addDescend _
 
-/-- `g(xᵢ) α` is linear in `g`: two such forms agree when their coefficients are related
-linearly. -/
+/-- $`g(x_i) \alpha` is linear in {lean}`g`: two such forms agree when their coefficients are
+related linearly. -/
 private theorem funSmul_eq_smul_add_smul (i : Fin n) (hg : ContDiff ℝ ∞ g)
     (hp : ∀ t, g (t + 1) = g t) {g₁ g₂ : ℝ → ℝ} (hg₁ : ContDiff ℝ ∞ g₁)
     (hp₁ : ∀ t, g₁ (t + 1) = g₁ t) (hg₂ : ContDiff ℝ ∞ g₂) (hp₂ : ∀ t, g₂ (t + 1) = g₂ t)
@@ -168,7 +179,7 @@ private theorem funSmul_eq_smul_add_smul (i : Fin n) (hg : ContDiff ℝ ∞ g)
   change g (x i) • α = a • g₁ (x i) • α + b • g₂ (x i) • α
   rw [hg₁₂, add_smul, mul_smul, mul_smul]
 
-/-- The constant `0`-form `1` of `ℝⁿ`. -/
+/-- The constant $`0`-form $`1` of $`\mathbb{R}^n`. -/
 private def euclideanOne : (ℝ^n) [⋀^Fin 0]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.constOfIsEmpty ℝ (ℝ^n) (Fin 0) 1
 
@@ -176,14 +187,14 @@ private theorem euclideanOne_apply (v : Fin 0 → ℝ^n) :
     (euclideanOne : (ℝ^n) [⋀^Fin 0]→L[ℝ] ℝ) v = 1 :=
   (rfl)
 
-/-- The coordinate one-form `dxᵢ` of `ℝⁿ`. -/
+/-- The coordinate one-form $`dx_i` of $`\mathbb{R}^n`. -/
 private def euclideanDx (i : Fin n) : (ℝ^n) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ (ℝ^n) ℝ 0 (EuclideanSpace.proj i)
 
 private theorem euclideanDx_apply (i : Fin n) (v : Fin 1 → ℝ^n) : euclideanDx i v = v 0 i :=
   (rfl)
 
-/-- `d(g(xᵢ)) = g'(xᵢ) dxᵢ` on `ℝⁿ`. -/
+/-- $`d(g(x_i)) = g'(x_i) dx_i` on $`\mathbb{R}^n`. -/
 private theorem extDeriv_smul_euclideanOne (hg : Differentiable ℝ g) (i : Fin n) (x : ℝ^n) :
     extDeriv (fun y : ℝ^n ↦ g (y i) • euclideanOne) x = deriv g (x i) • euclideanDx i := by
   have hd := (hasFDerivAt_comp_proj hg i x).smul_const (euclideanOne (n := n))
@@ -191,7 +202,7 @@ private theorem extDeriv_smul_euclideanOne (hg : Differentiable ℝ g) (i : Fin 
   rw [extDeriv, ContinuousAlternatingMap.alternatizeUncurryFin_apply, hd.fderiv]
   simp [euclideanOne_apply, euclideanDx_apply]
 
-/-- `d(g(xᵢ) dxᵢ) = g'(xᵢ) dxᵢ ∧ dxᵢ = 0` on `ℝⁿ`. -/
+/-- $`d(g(x_i) dx_i) = g'(x_i) dx_i \land dx_i = 0` on $`\mathbb{R}^n`. -/
 private theorem extDeriv_smul_euclideanDx (hg : Differentiable ℝ g) (i : Fin n) (x : ℝ^n) :
     extDeriv (fun y : ℝ^n ↦ g (y i) • euclideanDx i) x = 0 := by
   have hd := (hasFDerivAt_comp_proj hg i x).smul_const (euclideanDx i)
@@ -201,9 +212,9 @@ private theorem extDeriv_smul_euclideanDx (hg : Differentiable ℝ g) (i : Fin n
   simp [Fin.removeNth, Fin.tail, euclideanDx_apply]
   ring
 
-/-- `d*(g(xᵢ) dxᵢ) = -g'(xᵢ)` on `ℝⁿ`, for either orientation: the codifferential is
-`-∑ⱼ ι_{eⱼ} ∂ⱼ`, and `∂ⱼ(g(xᵢ) dxᵢ)` is `g'(xᵢ) dxᵢ` for `j = i` and zero otherwise, with
-`ι_{eᵢ} dxᵢ = 1`. -/
+/-- $`d^*(g(x_i) dx_i) = -g'(x_i)` on $`\mathbb{R}^n`, for either orientation: the codifferential is
+$`-\sum_j \iota_{e_j} \partial_j`, and $`\partial_j(g(x_i) dx_i)` is $`g'(x_i) dx_i` for $`j = i`
+and zero otherwise, with $`\iota_{e_i} dx_i = 1`. -/
 private theorem codifferential_smul_euclideanDx {l : ℕ} [Fact (finrank ℝ (ℝ^n) = n)]
     (o : Orientation ℝ (ℝ^n) (Fin n)) (hl : 0 + 1 + l = finrank ℝ (ℝ^n))
     (hg : Differentiable ℝ g) (i : Fin n) (x : ℝ^n) :
@@ -220,7 +231,8 @@ private theorem codifferential_smul_euclideanDx {l : ℕ} [Fact (finrank ℝ (�
     smul_apply, euclideanDx_apply]
   simp
 
-/-- If the form `g(xᵢ) α` of the torus vanishes, then `g(yᵢ) α(v) = 0` for all `y` and `v`. -/
+/-- If the form $`g(x_i) \alpha` of the torus vanishes, then $`g(y_i) \alpha(v) = 0` for all
+{lean}`y` and {lean}`v`. -/
 private theorem apply_mul_eq_zero_of_funSmul_eq_zero (i : Fin n) (hg : ContDiff ℝ ∞ g)
     (hp : ∀ t, g (t + 1) = g t) {α : (ℝ^n) [⋀^Fin k]→L[ℝ] ℝ} (h : funSmul i g hg hp α = 0)
     (y : ℝ^n) (v : Fin k → ℝ^n) : g (y i) * α v = 0 := by
@@ -232,65 +244,68 @@ private theorem apply_mul_eq_zero_of_funSmul_eq_zero (i : Fin n) (hg : ContDiff 
 
 section OneCoordinate
 
-/-- The function `g(xᵢ)` on the flat torus `ℝⁿ / ℤⁿ`, as a `0`-form, for a smooth `1`-periodic
-function `g`: the descent of the function `x ↦ g(xᵢ)` of `ℝⁿ`
-(`TauCeti.FlatTorus.mpullback_mk_funCoord_apply`). -/
+/-- The function $`g(x_i)` on the flat torus $`\mathbb{R}^n / \mathbb{Z}^n`, as a $`0`-form, for a
+smooth $`1`-periodic function {lean}`g`: the descent of the function $`x \mapsto g(x_i)` of
+$`\mathbb{R}^n` ({forward}`TauCeti.FlatTorus.mpullback_mk_funCoord_apply`). -/
 def funCoord (i : Fin n) (g : ℝ → ℝ) (hg : ContDiff ℝ ∞ g) (hp : ∀ t, g (t + 1) = g t) :
     SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) ℝ 0 :=
   funSmul i g hg hp euclideanOne
 
-/-- The one-form `g(xᵢ) dxᵢ` on the flat torus `ℝⁿ / ℤⁿ`, for a smooth `1`-periodic function `g`:
-the descent of the `ℤⁿ`-invariant one-form `g(xᵢ) dxᵢ` of `ℝⁿ`
-(`TauCeti.FlatTorus.mpullback_mk_funDx_apply`). -/
+/-- The one-form $`g(x_i) dx_i` on the flat torus $`\mathbb{R}^n / \mathbb{Z}^n`, for a smooth
+$`1`-periodic function {lean}`g`: the descent of the $`\mathbb{Z}^n`-invariant one-form
+$`g(x_i) dx_i` of $`\mathbb{R}^n` ({forward}`TauCeti.FlatTorus.mpullback_mk_funDx_apply`). -/
 def funDx (i : Fin n) (g : ℝ → ℝ) (hg : ContDiff ℝ ∞ g) (hp : ∀ t, g (t + 1) = g t) :
     SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) ℝ 1 :=
   funSmul i g hg hp (euclideanDx i)
 
 variable (i : Fin n) (hg : ContDiff ℝ ∞ g) (hp : ∀ t, g (t + 1) = g t)
 
-/-- Read on `ℝⁿ` along `π`, the function `g(xᵢ)` takes the value `g(xᵢ)` at `x`. -/
+/-- Read on $`\mathbb{R}^n` along $`\pi`, the function $`g(x_i)` takes the value $`g(x_i)` at
+{lean}`x`. -/
 @[simp]
 theorem mpullback_mk_funCoord_apply (x : ℝ^n) (v : Fin 0 → ℝ^n) :
     mpullback 𝓘(ℝ, ℝ^n) 𝓘(ℝ, ℝ^n) mk (funCoord i g hg hp).val x v = g (x i) := by
   rw [← SmoothForm.coe_mpullback _ contMDiff_mk, funCoord, mpullback_mk_funSmul,
     euclideanFunSmul_apply, euclideanOne_apply, mul_one]
 
-/-- Read on `ℝⁿ` along `π`, `g(xᵢ) dxᵢ` evaluates on `v` as `g(xᵢ) vᵢ`. -/
+/-- Read on $`\mathbb{R}^n` along $`\pi`, $`g(x_i) dx_i` evaluates on {lean}`v` as $`g(x_i) v_i`. -/
 @[simp]
 theorem mpullback_mk_funDx_apply (x : ℝ^n) (v : Fin 1 → ℝ^n) :
     mpullback 𝓘(ℝ, ℝ^n) 𝓘(ℝ, ℝ^n) mk (funDx i g hg hp).val x v = g (x i) * v 0 i := by
   rw [← SmoothForm.coe_mpullback _ contMDiff_mk, funDx, mpullback_mk_funSmul,
     euclideanFunSmul_apply, euclideanDx_apply]
 
-/-- `g(xᵢ)` is linear in `g`: if `g = c h`, it is `c` times `h(xᵢ)`. -/
+/-- $`g(x_i)` is linear in {lean}`g`: if {lean}`g = fun t ↦ c * h t`, it is {lean}`c` times
+$`h(x_i)`. -/
 theorem funCoord_eq_smul {h : ℝ → ℝ} (hh : ContDiff ℝ ∞ h) (hph : ∀ t, h (t + 1) = h t)
     (c : ℝ) (hgh : ∀ t, g t = c * h t) :
     funCoord i g hg hp = c • funCoord i h hh hph := by
   rw [funCoord, funSmul_eq_smul_add_smul i hg hp hh hph hh hph _ c 0 (by simpa using hgh),
     zero_smul, add_zero, funCoord]
 
-/-- `g(xᵢ)` is additive in `g`. -/
+/-- $`g(x_i)` is additive in {lean}`g`. -/
 theorem funCoord_eq_add {g₁ g₂ : ℝ → ℝ} (hg₁ : ContDiff ℝ ∞ g₁) (hp₁ : ∀ t, g₁ (t + 1) = g₁ t)
     (hg₂ : ContDiff ℝ ∞ g₂) (hp₂ : ∀ t, g₂ (t + 1) = g₂ t) (hg₁₂ : ∀ t, g t = g₁ t + g₂ t) :
     funCoord i g hg hp = funCoord i g₁ hg₁ hp₁ + funCoord i g₂ hg₂ hp₂ := by
   rw [funCoord, funSmul_eq_smul_add_smul i hg hp hg₁ hp₁ hg₂ hp₂ _ 1 1 (by simpa using hg₁₂),
     one_smul, one_smul, funCoord, funCoord]
 
-/-- `g(xᵢ) dxᵢ` is linear in `g`: if `g = c h`, it is `c` times `h(xᵢ) dxᵢ`. -/
+/-- $`g(x_i) dx_i` is linear in {lean}`g`: if {lean}`g = fun t ↦ c * h t`, it is {lean}`c` times
+$`h(x_i) dx_i`. -/
 theorem funDx_eq_smul {h : ℝ → ℝ} (hh : ContDiff ℝ ∞ h) (hph : ∀ t, h (t + 1) = h t)
     (c : ℝ) (hgh : ∀ t, g t = c * h t) :
     funDx i g hg hp = c • funDx i h hh hph := by
   rw [funDx, funSmul_eq_smul_add_smul i hg hp hh hph hh hph _ c 0 (by simpa using hgh),
     zero_smul, add_zero, funDx]
 
-/-- `g(xᵢ) dxᵢ` is additive in `g`. -/
+/-- $`g(x_i) dx_i` is additive in {lean}`g`. -/
 theorem funDx_eq_add {g₁ g₂ : ℝ → ℝ} (hg₁ : ContDiff ℝ ∞ g₁) (hp₁ : ∀ t, g₁ (t + 1) = g₁ t)
     (hg₂ : ContDiff ℝ ∞ g₂) (hp₂ : ∀ t, g₂ (t + 1) = g₂ t) (hg₁₂ : ∀ t, g t = g₁ t + g₂ t) :
     funDx i g hg hp = funDx i g₁ hg₁ hp₁ + funDx i g₂ hg₂ hp₂ := by
   rw [funDx, funSmul_eq_smul_add_smul i hg hp hg₁ hp₁ hg₂ hp₂ _ 1 1 (by simpa using hg₁₂),
     one_smul, one_smul, funDx, funDx]
 
-/-- The function `g(xᵢ)` vanishes exactly when `g` does. -/
+/-- The function $`g(x_i)` vanishes exactly when {lean}`g` does. -/
 theorem funCoord_eq_zero_iff : funCoord i g hg hp = 0 ↔ ∀ t, g t = 0 := by
   refine ⟨fun h t ↦ ?_, fun h ↦ ?_⟩
   · -- Read `g(xᵢ)` on `ℝⁿ` at the point `t eᵢ`.
@@ -299,7 +314,7 @@ theorem funCoord_eq_zero_iff : funCoord i g hg hp = 0 ↔ ∀ t, g t = 0 := by
       apply_mul_eq_zero_of_funSmul_eq_zero i hg hp h (EuclideanSpace.single i t) Fin.elim0
   · rw [funCoord_eq_smul i hg hp hg hp 0 fun t ↦ by rw [h, zero_mul], zero_smul]
 
-/-- `g(xᵢ) dxᵢ` vanishes exactly when `g` does. -/
+/-- $`g(x_i) dx_i` vanishes exactly when {lean}`g` does. -/
 theorem funDx_eq_zero_iff : funDx i g hg hp = 0 ↔ ∀ t, g t = 0 := by
   refine ⟨fun h t ↦ ?_, fun h ↦ ?_⟩
   · -- Evaluate `g(xᵢ) dxᵢ` on `ℝⁿ` at the point `t eᵢ` on the vector `eᵢ`.
@@ -310,7 +325,7 @@ theorem funDx_eq_zero_iff : funDx i g hg hp = 0 ↔ ∀ t, g t = 0 := by
 
 variable {g' : ℝ → ℝ} (hg' : ContDiff ℝ ∞ g') (hp' : ∀ t, g' (t + 1) = g' t)
 
-/-- **The exterior derivative of `g(xᵢ)`** on the flat torus is `g'(xᵢ) dxᵢ`. -/
+/-- *The exterior derivative of $`g(x_i)`* on the flat torus is $`g'(x_i) dx_i`. -/
 theorem mextDerivₗ_funCoord (hgg' : deriv g = g') :
     mextDerivₗ 𝓘(ℝ, ℝ^n) 0 (funCoord i g hg hp) = funDx i g' hg' hp' := by
   subst hgg'
@@ -321,7 +336,7 @@ theorem mextDerivₗ_funCoord (hgg' : deriv g = g') :
   rw [mextDerivₗ_apply, mextDeriv_eq_extDeriv, coe_euclideanFunSmul, coe_euclideanFunSmul]
   exact extDeriv_smul_euclideanOne (hg.differentiable (by simp)) i x
 
-/-- **The one-forms `g(xᵢ) dxᵢ` on the flat torus are closed.** -/
+/-- *The one-forms $`g(x_i) dx_i` on the flat torus are closed.* -/
 @[simp]
 theorem mextDerivₗ_funDx : mextDerivₗ 𝓘(ℝ, ℝ^n) 1 (funDx i g hg hp) = 0 := by
   refine mpullback_mk_injective ?_
@@ -332,8 +347,8 @@ theorem mextDerivₗ_funDx : mextDerivₗ 𝓘(ℝ, ℝ^n) 1 (funDx i g hg hp) =
   -- The zero rough form is the coercion of the zero smooth form.
   rfl
 
-/-- **The codifferential of `g(xᵢ) dxᵢ`** on the flat torus is `-g'(xᵢ)`. On the flat circle
-`ℝ / ℤ` this is `d*(g dx) = -g'`. -/
+/-- *The codifferential of $`g(x_i) dx_i`* on the flat torus is $`-g'(x_i)`. On the flat circle
+$`\mathbb{R} / \mathbb{Z}` this is $`d^*(g dx) = -g'`. -/
 theorem codifferential_funDx {l : ℕ} (hl : 0 + 1 + l = n) (hgg' : deriv g = g') :
     SmoothForm.codifferential (orientation n) hl (funDx i g hg hp) = -funCoord i g' hg' hp' := by
   subst hgg'
@@ -347,15 +362,15 @@ theorem codifferential_funDx {l : ℕ} (hl : 0 + 1 + l = n) (hgg' : deriv g = g'
     codifferential_smul_euclideanDx _ _ (hg.differentiable (by simp))]
   exact neg_smul _ _
 
-/-- **`g(xᵢ) dxᵢ` is coclosed exactly when `g` is constant**, that is when `g' = 0`. -/
+/-- *$`g(x_i) dx_i` is coclosed exactly when {lean}`g` is constant*, that is when $`g' = 0`. -/
 theorem codifferential_funDx_eq_zero_iff {l : ℕ} (hl : 0 + 1 + l = n) :
     SmoothForm.codifferential (orientation n) hl (funDx i g hg hp) = 0 ↔ ∀ t, deriv g t = 0 := by
   have hp' : ∀ t, deriv g (t + 1) = deriv g t := Function.Periodic.deriv hp
   rw [codifferential_funDx i hg hp (contDiff_infty_iff_deriv.1 hg).2 hp' hl rfl, neg_eq_zero,
     funCoord_eq_zero_iff]
 
-/-- **The Hodge Laplacian of `g(xᵢ)`** on the flat torus, `Δ = d*d` on functions, is
-`-g''(xᵢ)`. -/
+/-- *The Hodge Laplacian of $`g(x_i)`* on the flat torus, $`\Delta = d\cdot d` on functions, is
+$`-g''(x_i)`. -/
 theorem hodgeLaplacian_funCoord {l : ℕ} (hl : 0 + (l + 1) = n) {g'' : ℝ → ℝ}
     (hg'' : ContDiff ℝ ∞ g'') (hp'' : ∀ t, g'' (t + 1) = g'' t) (hgg' : deriv g = g')
     (hg'g'' : deriv g' = g'') :
@@ -367,7 +382,7 @@ theorem hodgeLaplacian_funCoord {l : ℕ} (hl : 0 + (l + 1) = n) {g'' : ℝ → 
     mextDerivₗ_funCoord i hg hp (contDiff_infty_iff_deriv.1 hg).2 hp' rfl,
     codifferential_funDx i _ _ hg'' hp'' _ hg'g'']
 
-/-- **The Hodge Laplacian of `g(xᵢ) dxᵢ`** on the flat torus is `-g''(xᵢ) dxᵢ`. -/
+/-- *The Hodge Laplacian of $`g(x_i) dx_i`* on the flat torus is $`-g''(x_i) dx_i`. -/
 theorem hodgeLaplacian_funDx {l : ℕ} (hl : 1 + l = n) {g'' : ℝ → ℝ} (hg'' : ContDiff ℝ ∞ g'')
     (hp'' : ∀ t, g'' (t + 1) = g'' t) (hgg' : deriv g = g') (hg'g'' : deriv g' = g'') :
     SmoothForm.hodgeLaplacian (orientation n) hl (funDx i g hg hp) = -funDx i g'' hg'' hp'' := by
@@ -386,17 +401,17 @@ end OneCoordinate
 
 /-! ### Forms on the plane -/
 
-/-- The plane `ℝ²` has dimension two. -/
+/-- The plane $`\mathbb{R}^2` has dimension two. -/
 private theorem fact_finrank_two : Fact (finrank ℝ (ℝ^2) = 2) :=
   ⟨by simp⟩
 
 attribute [local instance] fact_finrank_two
 
-/-- The standard orientation of `ℝ²`, in which the standard basis is positive. -/
+/-- The standard orientation of $`\mathbb{R}^2`, in which the standard basis is positive. -/
 private abbrev planeOrientation : Orientation ℝ (ℝ^2) (Fin 2) :=
   (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation
 
-/-- `d(g(x₀) dx₁) = g'(x₀) dx₀ ∧ dx₁` on `ℝ²`. -/
+/-- $`d(g(x_0) dx_1) = g'(x_0) dx_0 \land dx_1` on $`\mathbb{R}^2`. -/
 private theorem extDeriv_smul_euclideanDx_one (hg : Differentiable ℝ g) (x : ℝ^2) :
     extDeriv (fun y : ℝ^2 ↦ g (y 0) • euclideanDx 1) x =
       deriv g (x 0) • planeOrientation.volumeFormL := by
@@ -408,8 +423,9 @@ private theorem extDeriv_smul_euclideanDx_one (hg : Differentiable ℝ g) (x : �
   simp [Fin.removeNth, Fin.tail, euclideanDx_apply]
   ring
 
-/-- `d*(g(x₀) dx₀ ∧ dx₁) = -g'(x₀) dx₁` on `ℝ²`: the codifferential is `-∑ᵢ ι_{eᵢ} ∂ᵢ`, and only
-`∂₀` is nonzero, with `ι_{e₀}(dx₀ ∧ dx₁) = dx₁`. -/
+/-- $`d^*(g(x_0) dx_0 \land dx_1) = -g'(x_0) dx_1` on $`\mathbb{R}^2`: the codifferential is
+$`-\sum_i \iota_{e_i} \partial_i`, and only $`\partial_0` is nonzero, with
+$`\iota_{e_0}(dx_0 \land dx_1) = dx_1`. -/
 private theorem codifferential_smul_volumeFormL (hg : Differentiable ℝ g) (x : ℝ^2) :
     planeOrientation.codifferential (by simp : 1 + 1 + 0 = finrank ℝ (ℝ^2))
       (fun y ↦ g (y 0) • planeOrientation.volumeFormL) x = -deriv g (x 0) • euclideanDx 1 := by
@@ -421,16 +437,17 @@ private theorem codifferential_smul_volumeFormL (hg : Differentiable ℝ g) (x :
 
 variable (g)
 
-/-- The two-form `g(x₀) dx₀ ∧ dx₁` on the flat torus `ℝ² / ℤ²`, for a smooth `1`-periodic function
-`g`: the descent of the `ℤ²`-invariant two-form `g(x₀) dx₀ ∧ dx₁` of `ℝ²`
-(`TauCeti.FlatTorus.mpullback_mk_funVolumeForm_apply`). -/
+/-- The two-form $`g(x_0) dx_0 \land dx_1` on the flat torus $`\mathbb{R}^2 / \mathbb{Z}^2`, for a
+smooth $`1`-periodic function {lean}`g`: the descent of the $`\mathbb{Z}^2`-invariant two-form
+$`g(x_0) dx_0 \land dx_1` of $`\mathbb{R}^2`
+({forward}`TauCeti.FlatTorus.mpullback_mk_funVolumeForm_apply`). -/
 def funVolumeForm (hg : ContDiff ℝ ∞ g) (hp : ∀ t, g (t + 1) = g t) :
     SmoothForm 𝓘(ℝ, ℝ^2) (FlatTorus 2) ℝ 2 :=
   funSmul 0 g hg hp planeOrientation.volumeFormL
 
-/-- The one-form `g(x₀) dx₁` on the flat torus `ℝ² / ℤ²`, for a smooth `1`-periodic function `g`:
-the descent of the `ℤ²`-invariant one-form `g(x₀) dx₁` of `ℝ²`
-(`TauCeti.FlatTorus.mpullback_mk_funDxOne_apply`). -/
+/-- The one-form $`g(x_0) dx_1` on the flat torus $`\mathbb{R}^2 / \mathbb{Z}^2`, for a smooth
+$`1`-periodic function {lean}`g`: the descent of the $`\mathbb{Z}^2`-invariant one-form
+$`g(x_0) dx_1` of $`\mathbb{R}^2` ({forward}`TauCeti.FlatTorus.mpullback_mk_funDxOne_apply`). -/
 def funDxOne (hg : ContDiff ℝ ∞ g) (hp : ∀ t, g (t + 1) = g t) :
     SmoothForm 𝓘(ℝ, ℝ^2) (FlatTorus 2) ℝ 1 :=
   funSmul 0 g hg hp (euclideanDx 1)
@@ -447,8 +464,8 @@ private theorem mpullback_mk_funDxOne :
       euclideanFunSmul 0 g hg (euclideanDx 1) :=
   mpullback_mk_funSmul 0 hg hp _
 
-/-- Read on `ℝ²` along `π`, `g(x₀) dx₀ ∧ dx₁` evaluates on `(v, w)` as
-`g(x₀) (v₀ w₁ - w₀ v₁)`. -/
+/-- Read on $`\mathbb{R}^2` along $`\pi`, $`g(x_0) dx_0 \land dx_1` evaluates on $`(v, w)` as
+$`g(x_0) (v_0 w_1 - w_0 v_1)`. -/
 @[simp]
 theorem mpullback_mk_funVolumeForm_apply (x : ℝ^2) (v : Fin 2 → ℝ^2) :
     mpullback 𝓘(ℝ, ℝ^2) 𝓘(ℝ, ℝ^2) mk (funVolumeForm g hg hp).val x v =
@@ -457,7 +474,7 @@ theorem mpullback_mk_funVolumeForm_apply (x : ℝ^2) (v : Fin 2 → ℝ^2) :
   exact congrArg (g (x 0) * ·) ((Orientation.volumeFormL_apply _ v).trans
     (EuclideanSpace.volumeForm_basisFun_orientation_two v))
 
-/-- Read on `ℝ²` along `π`, `g(x₀) dx₁` evaluates on `v` as `g(x₀) v₁`. -/
+/-- Read on $`\mathbb{R}^2` along $`\pi`, $`g(x_0) dx_1` evaluates on {lean}`v` as $`g(x_0) v_1`. -/
 @[simp]
 theorem mpullback_mk_funDxOne_apply (x : ℝ^2) (v : Fin 1 → ℝ^2) :
     mpullback 𝓘(ℝ, ℝ^2) 𝓘(ℝ, ℝ^2) mk (funDxOne g hg hp).val x v = g (x 0) * v 0 1 := by
@@ -466,14 +483,15 @@ theorem mpullback_mk_funDxOne_apply (x : ℝ^2) (v : Fin 1 → ℝ^2) :
 
 /-! ### Linearity in the coefficient -/
 
-/-- `g(x₀) dx₀ ∧ dx₁` is linear in `g`: if `g = c h`, it is `c` times `h(x₀) dx₀ ∧ dx₁`. -/
+/-- $`g(x_0) dx_0 \land dx_1` is linear in {lean}`g`: if {lean}`g = fun t ↦ c * h t`, it is
+{lean}`c` times $`h(x_0) dx_0 \land dx_1`. -/
 theorem funVolumeForm_eq_smul {h : ℝ → ℝ} (hh : ContDiff ℝ ∞ h) (hph : ∀ t, h (t + 1) = h t)
     (c : ℝ) (hgh : ∀ t, g t = c * h t) :
     funVolumeForm g hg hp = c • funVolumeForm h hh hph := by
   rw [funVolumeForm, funSmul_eq_smul_add_smul 0 hg hp hh hph hh hph _ c 0 (by simpa using hgh),
     zero_smul, add_zero, funVolumeForm]
 
-/-- `g(x₀) dx₀ ∧ dx₁` is additive in `g`. -/
+/-- $`g(x_0) dx_0 \land dx_1` is additive in {lean}`g`. -/
 theorem funVolumeForm_eq_add {g₁ g₂ : ℝ → ℝ} (hg₁ : ContDiff ℝ ∞ g₁)
     (hp₁ : ∀ t, g₁ (t + 1) = g₁ t) (hg₂ : ContDiff ℝ ∞ g₂) (hp₂ : ∀ t, g₂ (t + 1) = g₂ t)
     (hg₁₂ : ∀ t, g t = g₁ t + g₂ t) :
@@ -481,14 +499,15 @@ theorem funVolumeForm_eq_add {g₁ g₂ : ℝ → ℝ} (hg₁ : ContDiff ℝ ∞
   rw [funVolumeForm, funSmul_eq_smul_add_smul 0 hg hp hg₁ hp₁ hg₂ hp₂ _ 1 1 (by simpa using hg₁₂),
     one_smul, one_smul, funVolumeForm, funVolumeForm]
 
-/-- `g(x₀) dx₁` is linear in `g`: if `g = c h`, it is `c` times `h(x₀) dx₁`. -/
+/-- $`g(x_0) dx_1` is linear in {lean}`g`: if {lean}`g = fun t ↦ c * h t`, it is {lean}`c` times
+$`h(x_0) dx_1`. -/
 theorem funDxOne_eq_smul {h : ℝ → ℝ} (hh : ContDiff ℝ ∞ h) (hph : ∀ t, h (t + 1) = h t)
     (c : ℝ) (hgh : ∀ t, g t = c * h t) :
     funDxOne g hg hp = c • funDxOne h hh hph := by
   rw [funDxOne, funSmul_eq_smul_add_smul 0 hg hp hh hph hh hph _ c 0 (by simpa using hgh),
     zero_smul, add_zero, funDxOne]
 
-/-- `g(x₀) dx₁` is additive in `g`. -/
+/-- $`g(x_0) dx_1` is additive in {lean}`g`. -/
 theorem funDxOne_eq_add {g₁ g₂ : ℝ → ℝ} (hg₁ : ContDiff ℝ ∞ g₁) (hp₁ : ∀ t, g₁ (t + 1) = g₁ t)
     (hg₂ : ContDiff ℝ ∞ g₂) (hp₂ : ∀ t, g₂ (t + 1) = g₂ t) (hg₁₂ : ∀ t, g t = g₁ t + g₂ t) :
     funDxOne g hg hp = funDxOne g₁ hg₁ hp₁ + funDxOne g₂ hg₂ hp₂ := by
@@ -499,7 +518,7 @@ theorem funDxOne_eq_add {g₁ g₂ : ℝ → ℝ} (hg₁ : ContDiff ℝ ∞ g₁
 
 variable {g' : ℝ → ℝ} (hg' : ContDiff ℝ ∞ g') (hp' : ∀ t, g' (t + 1) = g' t)
 
-/-- **The exterior derivative of `g(x₀) dx₁`** on the flat torus is `g'(x₀) dx₀ ∧ dx₁`. -/
+/-- *The exterior derivative of $`g(x_0) dx_1`* on the flat torus is $`g'(x_0) dx_0 \land dx_1`. -/
 theorem mextDerivₗ_funDxOne (hgg' : deriv g = g') :
     mextDerivₗ 𝓘(ℝ, ℝ^2) 1 (funDxOne g hg hp) = funVolumeForm g' hg' hp' := by
   subst hgg'
@@ -509,7 +528,7 @@ theorem mextDerivₗ_funDxOne (hgg' : deriv g = g') :
   rw [mextDerivₗ_apply, mextDeriv_eq_extDeriv, coe_euclideanFunSmul, coe_euclideanFunSmul]
   exact extDeriv_smul_euclideanDx_one (hg.differentiable (by simp)) x
 
-/-- **The codifferential of `g(x₀) dx₀ ∧ dx₁`** on the flat torus is `-g'(x₀) dx₁`. -/
+/-- *The codifferential of $`g(x_0) dx_0 \land dx_1`* on the flat torus is $`-g'(x_0) dx_1`. -/
 theorem codifferential_funVolumeForm (hgg' : deriv g = g') :
     SmoothForm.codifferential (orientation 2) (by norm_num : 1 + 1 + 0 = 2)
       (funVolumeForm g hg hp) = -funDxOne g' hg' hp' := by
@@ -524,8 +543,8 @@ theorem codifferential_funVolumeForm (hgg' : deriv g = g') :
   exact neg_smul _ _
 
 include hg' hp' in
-/-- **The Hodge Laplacian of `g(x₀) dx₀ ∧ dx₁`** on the flat torus, `Δ = dd*` in the top degree,
-is `-g''(x₀) dx₀ ∧ dx₁`. -/
+/-- *The Hodge Laplacian of $`g(x_0) dx_0 \land dx_1`* on the flat torus, $`\Delta = dd^*` in the
+top degree, is $`-g''(x_0) dx_0 \land dx_1`. -/
 theorem hodgeLaplacian_funVolumeForm {g'' : ℝ → ℝ} (hg'' : ContDiff ℝ ∞ g'')
     (hp'' : ∀ t, g'' (t + 1) = g'' t) (hgg' : deriv g = g') (hg'g'' : deriv g' = g'') :
     SmoothForm.hodgeLaplacian (orientation 2) (by norm_num : 1 + 1 + 0 = 2)

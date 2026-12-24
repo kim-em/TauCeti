@@ -13,53 +13,57 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate ADM flux
 
-Let `g : ℝⁿ → (Fin n → Fin n → ℝ)` be the coefficients `g_ij` of a Riemannian metric in a
-coordinate system on the exterior of a ball, as for an asymptotically Euclidean end. The ADM
-mass of the end is the limit, as `r → ∞`, of
+Let $`g : \mathbb{R}^n \to (\operatorname{Fin}(n) \to \operatorname{Fin}(n) \to \mathbb{R})` be the
+coefficients $`g_{ij}` of a Riemannian metric in a coordinate system on the exterior of a ball, as
+for an asymptotically Euclidean end. The ADM mass of the end is the limit, as $`r \to \infty`, of
 
-`[2 (n - 1) |Sⁿ⁻¹|]⁻¹ ∫_{|x| = r} Σ_j (Σ_i (∂_i g_ij - ∂_j g_ii)) x_j / r dS`,
+$`[2 (n - 1) |S^{n-1}|]^{-1} \int_{|x| = r} \sum_j \left(\sum_i (\partial_i g_{ij} - \partial_j g_{ii})\right) x_j / r \, dS`,
 
-where `dS` is the Euclidean area of the coordinate sphere and `|Sⁿ⁻¹|` is the area of the unit
-sphere. This file defines the integrand, `TauCeti.coordinateFluxIntegrand`, and the normalized
-flux at radius `r`, `TauCeti.normalizedCoordinateFlux`. The area measure is the normalized
-`(n - 1)`-dimensional Hausdorff measure `μHE[n - 1]`, and `|Sⁿ⁻¹|` is
-`TauCeti.roundSphereVolume (n - 1)`.
+where $`dS` is the Euclidean area of the coordinate sphere and $`|S^{n-1}|` is the area of the unit
+sphere. This file defines the integrand, {forward}`TauCeti.coordinateFluxIntegrand`, and the
+normalized flux at radius $`r`, {forward}`TauCeti.normalizedCoordinateFlux`. The area measure is the
+normalized $`(n - 1)`-dimensional Hausdorff measure $`\mu\mathrm{HE}[n - 1]`, and $`|S^{n-1}|` is
+{forward_lean}`TauCeti.roundSphereVolume (n - 1)`.
 
-The flux at radius `r` only sees the coefficients near the sphere of radius `r`
-(`TauCeti.normalizedCoordinateFlux_congr_of_eqOn`), so the mass of an end only depends on its
-coefficients outside a ball. The flux density is measurable whatever the coefficients
-(`TauCeti.measurable_coordinateFluxIntegrand`), it is `o(|x|⁻¹)` at infinity when the derivatives
-of the coefficients are (`TauCeti.isLittleO_coordinateFluxIntegrand`), and it obeys a product
-rule for coefficients `w g_ij` with a scalar factor `w` (`TauCeti.coordinateFluxIntegrand_mul`).
-The flux is homogeneous in `g`, additive for coefficients differentiable on the sphere with
-integrable flux densities, and unchanged by adding constant coefficients such as `δ_ij`.
-Continuous coefficient derivatives on a sphere suffice for integrability
-(`TauCeti.integrableOn_coordinateFluxIntegrand`).
-Replacing `g` by `g(s ·)` for `s > 0` turns the flux at radius `r` into `s ^ (2 - n)` times the
-flux at radius `s r` (`TauCeti.normalizedCoordinateFlux_comp_smul`): for the metric `λ g` in the
-coordinates `√λ x`, whose coefficients are `g(x / √λ)`, this is the scaling law
-`m(λ g) = λ ^ ((n - 2) / 2) m(g)` of the mass.
+The flux at radius $`r` only sees the coefficients near the sphere of radius $`r`
+({forward}`TauCeti.normalizedCoordinateFlux_congr_of_eqOn`), so the mass of an end only depends on
+its coefficients outside a ball. The flux density is measurable whatever the coefficients
+({forward}`TauCeti.measurable_coordinateFluxIntegrand`), it is $`o(|x|^{-1})` at infinity when the
+derivatives of the coefficients are ({forward}`TauCeti.isLittleO_coordinateFluxIntegrand`), and it
+obeys a product rule for coefficients $`w g_{ij}` with a scalar factor $`w`
+({forward}`TauCeti.coordinateFluxIntegrand_mul`). The flux is homogeneous in $`g`, additive for
+coefficients differentiable on the sphere with integrable flux densities, and unchanged by adding
+constant coefficients such as $`\delta_{ij}`. Continuous coefficient derivatives on a sphere suffice
+for integrability ({forward}`TauCeti.integrableOn_coordinateFluxIntegrand`). Replacing $`g` by
+$`g(s \cdot)` for $`s > 0` turns the flux at radius $`r` into $`s^{2 - n}` times the flux at radius
+$`s r` ({forward}`TauCeti.normalizedCoordinateFlux_comp_smul`): for the metric $`\lambda g` in the
+coordinates $`\sqrt{\lambda} x`, whose coefficients are $`g(x / \sqrt{\lambda})`, this is the
+scaling law $`m(\lambda g) = \lambda^{(n - 2) / 2} m(g)` of the mass.
 
 The remaining results evaluate the flux on the model metrics against which the normalization is
-checked. For conformally flat coefficients `w(|x|) δ_ij` the flux density is
-`(1 - n) w'(|x|)` (`TauCeti.coordinateFluxIntegrand_conformal_radial`), so the normalized flux is
-`-r ^ (n - 1) w'(r) / 2` (`TauCeti.normalizedCoordinateFlux_conformal_radial`). In particular
-the metric `(1 + c |x| ^ (2 - n)) ^ (4 / (n - 2)) δ` has mass `2 c`
-(`TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`), and the spatial
-Schwarzschild metric `(1 + m |x| ^ (2 - n) / 2) ^ (4 / (n - 2)) δ` has mass `m`. The coefficients
-`x_i x_j |x| ^ (-n)` have normalized flux `1 / 2` at every radius
-(`TauCeti.normalizedCoordinateFlux_mul_mul_rpow`), so the metric `δ_ij + ε x_i x_j |x| ^ (-n)`,
-whose coefficients are not of the conformal form `f δ_ij`, has mass `ε / 2`.
+checked. For conformally flat coefficients $`w(|x|) \delta_{ij}` the flux density is
+$`(1 - n) w'(|x|)` ({forward}`TauCeti.coordinateFluxIntegrand_conformal_radial`), so the normalized
+flux is $`-r^{n - 1} w'(r) / 2` ({forward}`TauCeti.normalizedCoordinateFlux_conformal_radial`). In
+particular the metric $`(1 + c |x|^{2 - n})^{4 / (n - 2)} \delta` has mass $`2 c`
+({forward}`TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`), and the spatial
+Schwarzschild metric $`(1 + m |x|^{2 - n} / 2)^{4 / (n - 2)} \delta` has mass $`m`. The coefficients
+$`x_i x_j |x|^{-n}` have normalized flux $`1 / 2` at every radius
+({forward}`TauCeti.normalizedCoordinateFlux_mul_mul_rpow`), so the metric
+$`\delta_{ij} + \varepsilon x_i x_j |x|^{-n}`, whose coefficients are not of the conformal form
+$`f \delta_{ij}`, has mass $`\varepsilon / 2`.
 
 ## References
 
 * S. Cecchini, R. Zeidler, *The positive mass theorem and distance estimates in the spin
   setting*, arXiv:2108.11972, equation (2.1) and Example 2.2.
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Definition 8.2
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Definition 8.2
   and §9.
 -/
 
@@ -74,15 +78,15 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The integrand of the coordinate ADM flux: for metric coefficients `g i j` on `ℝⁿ` it is
-`Σ_j (Σ_i (∂_i g_ij - ∂_j g_ii)) x_j / |x|`, the flux density through the sphere of radius `|x|`
-for its outward Euclidean unit normal `x / |x|`. -/
+/-- The integrand of the coordinate ADM flux: for metric coefficients $`g(i, j)` on $`\mathbb{R}^n`
+it is $`\sum_j \left(\sum_i (\partial_i g_{ij} - \partial_j g_{ii})\right) x_j / |x|`, the flux
+density through the sphere of radius $`|x|` for its outward Euclidean unit normal $`x / |x|`. -/
 def coordinateFluxIntegrand (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ∑ j, (∑ i, (fderiv ℝ (fun y ↦ g y i j) x (EuclideanSpace.single i 1) -
     fderiv ℝ (fun y ↦ g y i i) x (EuclideanSpace.single j 1))) * (x j / ‖x‖)
 
-/-- Unfolding lemma for `TauCeti.coordinateFluxIntegrand`. -/
+/-- Unfolding lemma for {name}`TauCeti.coordinateFluxIntegrand`. -/
 theorem coordinateFluxIntegrand_def (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     coordinateFluxIntegrand g x =
@@ -90,18 +94,18 @@ theorem coordinateFluxIntegrand_def (g : EuclideanSpace ℝ (Fin n) → Fin n �
         fderiv ℝ (fun y ↦ g y i i) x (EuclideanSpace.single j 1))) * (x j / ‖x‖) :=
   (rfl)
 
-/-- The normalized coordinate ADM flux at radius `r`: the integral of
-`TauCeti.coordinateFluxIntegrand g` over the sphere of radius `r`, for normalized
-`(n - 1)`-dimensional Hausdorff measure, divided by `2 (n - 1) |Sⁿ⁻¹|`, where
-`|Sⁿ⁻¹| = TauCeti.roundSphereVolume (n - 1)` is the area of the unit sphere of `ℝⁿ`. On the
-sphere, the factor `x_j / |x|` of the integrand is the `x_j / r` of the classical formula. The
-ADM mass of an asymptotically Euclidean end is the limit of this quantity as `r → ∞`
+/-- The normalized coordinate ADM flux at radius {lean}`r`: the integral of
+{lean}`TauCeti.coordinateFluxIntegrand g` over the sphere of radius {lean}`r`, for normalized
+$`(n - 1)`-dimensional Hausdorff measure, divided by $`2 (n - 1) |S^{n-1}|`, where $`|S^{n-1}|` =
+{lean}`TauCeti.roundSphereVolume (n - 1)` is the area of the unit sphere of $`\mathbb{R}^n`. On the
+sphere, the factor $`x_j / |x|` of the integrand is the $`x_j / r` of the classical formula. The ADM
+mass of an asymptotically Euclidean end is the limit of this quantity as $`r \to \infty`
 (Cecchini–Zeidler, equation (2.1)). -/
 def normalizedCoordinateFlux (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ) (r : ℝ) : ℝ :=
   (∫ x in sphere (0 : EuclideanSpace ℝ (Fin n)) r, coordinateFluxIntegrand g x ∂μHE[n - 1]) /
     (2 * ((n : ℝ) - 1) * roundSphereVolume (n - 1))
 
-/-- Unfolding lemma for `TauCeti.normalizedCoordinateFlux`. -/
+/-- Unfolding lemma for {name}`TauCeti.normalizedCoordinateFlux`. -/
 theorem normalizedCoordinateFlux_def (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ) (r : ℝ) :
     normalizedCoordinateFlux g r =
       (∫ x in sphere (0 : EuclideanSpace ℝ (Fin n)) r, coordinateFluxIntegrand g x ∂μHE[n - 1]) /
@@ -114,7 +118,7 @@ theorem measurable_coordinateFluxIntegrand (g : EuclideanSpace ℝ (Fin n) → F
   rw [funext (coordinateFluxIntegrand_def g)]
   fun_prop
 
-/-- Coefficients with derivatives `o(|x|⁻¹)` at infinity have flux density `o(|x|⁻¹)`. -/
+/-- Coefficients with derivatives $`o(|x|^{-1})` at infinity have flux density $`o(|x|^{-1})`. -/
 theorem isLittleO_coordinateFluxIntegrand {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ}
     (hg : ∀ i j, (fun x ↦ fderiv ℝ (fun y ↦ g y i j) x) =o[Bornology.cobounded _]
       fun x ↦ ‖x‖⁻¹) :
@@ -162,7 +166,7 @@ theorem integrableOn_coordinateFluxIntegrand_of_eqOn_const
   simpa only [finrank_euclideanSpace_fin] using
     (continuousOn_const.congr hc).integrableOn_sphere_euclideanHausdorffMeasure
 
-/-- The flux density vanishes at the origin, where `x_j / |x|` is `0`. -/
+/-- The flux density vanishes at the origin, where $`x_j / |x|` is $`0`. -/
 @[simp]
 theorem coordinateFluxIntegrand_zero_right (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ) :
     coordinateFluxIntegrand g 0 = 0 := by
@@ -180,7 +184,7 @@ theorem normalizedCoordinateFlux_const (a : Fin n → Fin n → ℝ) (r : ℝ) :
     normalizedCoordinateFlux (fun _ ↦ a) r = 0 := by
   simp [normalizedCoordinateFlux_def]
 
-/-- The flux density at `x` only depends on the coefficients near `x`. -/
+/-- The flux density at {lean}`x` only depends on the coefficients near {lean}`x`. -/
 theorem coordinateFluxIntegrand_congr_of_eventuallyEq
     {g g' : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (h : g =ᶠ[𝓝 x] g') :
@@ -189,7 +193,7 @@ theorem coordinateFluxIntegrand_congr_of_eventuallyEq
     (h.fun_comp fun a ↦ a i j).fderiv_eq
   simp only [coordinateFluxIntegrand_def, hd]
 
-/-- The flux at radius `r` only depends on the coefficients outside any smaller ball. -/
+/-- The flux at radius {lean}`r` only depends on the coefficients outside any smaller ball. -/
 theorem normalizedCoordinateFlux_congr_of_eqOn
     {g g' : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {R r : ℝ}
     (h : EqOn g g' {x | R < ‖x‖}) (hR : R < r) :
@@ -207,8 +211,8 @@ theorem normalizedCoordinateFlux_eventuallyEq_of_eqOn
     normalizedCoordinateFlux g =ᶠ[atTop] normalizedCoordinateFlux g' :=
   (eventually_gt_atTop R).mono fun _ hr ↦ normalizedCoordinateFlux_congr_of_eqOn h hr
 
-/-- If the flux density is constant, equal to `c`, on the sphere of radius `r > 0`, then the
-normalized flux at radius `r` is `r ^ (n - 1) c / (2 (n - 1))`. -/
+/-- If the flux density is constant, equal to {lean}`c`, on the sphere of radius $`r > 0`, then the
+normalized flux at radius {lean}`r` is $`r^{n - 1} c / (2 (n - 1))`. -/
 theorem normalizedCoordinateFlux_eq_of_eqOn_sphere
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} (hn : n ≠ 0) {r c : ℝ} (hr : 0 < r)
     (h : EqOn (coordinateFluxIntegrand g) (fun _ ↦ c) (sphere 0 r)) :
@@ -224,8 +228,8 @@ theorem normalizedCoordinateFlux_eq_of_eqOn_sphere
     smul_eq_mul]
   field_simp
 
-/-- If the flux density equals `c |x| ^ (1 - n)` on the sphere of radius `r > 0`, then the
-normalized flux at radius `r` is `c / (2 (n - 1))`, independently of `r`. -/
+/-- If the flux density equals $`c |x|^{1 - n}` on the sphere of radius $`r > 0`, then the
+normalized flux at radius {lean}`r` is {lean}`c / (2 * (n - 1))`, independently of {lean}`r`. -/
 theorem normalizedCoordinateFlux_eq_of_eqOn_sphere_mul_rpow
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} (hn : n ≠ 0) {r c : ℝ} (hr : 0 < r)
     (h : EqOn (coordinateFluxIntegrand g) (fun x ↦ c * ‖x‖ ^ (1 - n : ℝ)) (sphere 0 r)) :
@@ -266,7 +270,7 @@ theorem coordinateFluxIntegrand_const_add (a : Fin n → Fin n → ℝ)
   simp [coordinateFluxIntegrand_def]
 
 /-- Adding constant coefficients, such as those of the Euclidean metric, does not change the
-flux: the mass of `δ + h` is the mass of `h`. -/
+flux: the mass of $`\delta + h` is the mass of $`h`. -/
 @[simp]
 theorem normalizedCoordinateFlux_const_add (a : Fin n → Fin n → ℝ)
     (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ) (r : ℝ) :
@@ -289,9 +293,10 @@ theorem coordinateFluxIntegrand_add {g h : EuclideanSpace ℝ (Fin n) → Fin n 
   congr 1
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **Product rule for the flux density.** For a function `w` and coefficients `g` differentiable
-at `x`, the flux density of `w g_ij` at `x` is `w(x)` times that of `g`, plus
-`Σ_j (Σ_i (∂_i w g_ij - ∂_j w g_ii)) x_j / |x|`. -/
+/-- *Product rule for the flux density.* For a function {lean}`w` and coefficients {lean}`g`
+differentiable at {lean}`x`, the flux density of $`w g_{ij}` at {lean}`x` is $`w(x)` times that of
+{lean}`g`, plus
+$`\sum_j \left(\sum_i (\partial_i w \, g_{ij} - \partial_j w \, g_{ii})\right) x_j / |x|`. -/
 theorem coordinateFluxIntegrand_mul {w : EuclideanSpace ℝ (Fin n) → ℝ}
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (hw : DifferentiableAt ℝ w x) (hg : ∀ i j, DifferentiableAt ℝ (fun y ↦ g y i j) x) :
@@ -326,8 +331,8 @@ theorem normalizedCoordinateFlux_add {g h : EuclideanSpace ℝ (Fin n) → Fin n
 
 /-! ### Rescaling the coordinates -/
 
-/-- Rescaling the coordinates by `s > 0` turns the flux density at `x` into `s` times the flux
-density of `g` at `s • x`. -/
+/-- Rescaling the coordinates by $`s > 0` turns the flux density at {lean}`x` into {lean}`s` times
+the flux density of {lean}`g` at $`s \cdot x`. -/
 theorem coordinateFluxIntegrand_comp_smul (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ)
     {s : ℝ} (hs : 0 < s) (x : EuclideanSpace ℝ (Fin n)) :
     coordinateFluxIntegrand (fun y ↦ g (s • y)) x = s * coordinateFluxIntegrand g (s • x) := by
@@ -340,10 +345,11 @@ theorem coordinateFluxIntegrand_comp_smul (g : EuclideanSpace ℝ (Fin n) → Fi
   simp only [coordinateFluxIntegrand_def, hd, hx, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
     ← mul_sub, ← Finset.mul_sum, mul_assoc]
 
-/-- **Scaling of the flux.** Rescaling the coordinates by `s > 0` turns the normalized flux at
-radius `r` into `s ^ (2 - n)` times the normalized flux of `g` at radius `s r`. For the metric
-`λ g` in the coordinates `√λ x`, whose coefficients are `g (x / √λ)`, this is the scaling law
-`m(λ g) = λ ^ ((n - 2) / 2) m(g)` of the mass. -/
+/-- *Scaling of the flux.* Rescaling the coordinates by $`s > 0` turns the normalized flux at radius
+{lean}`r` into $`s^{2 - n}` times the normalized flux of {lean}`g` at radius $`s r`. For the metric
+$`\lambda g` in the coordinates $`\sqrt{\lambda} x`, whose coefficients are
+$`g(x / \sqrt{\lambda})`, this is the scaling law $`m(\lambda g) = \lambda^{(n - 2) / 2} m(g)` of
+the mass. -/
 theorem normalizedCoordinateFlux_comp_smul (g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ)
     {s : ℝ} (hs : 0 < s) (r : ℝ) :
     normalizedCoordinateFlux (fun y ↦ g (s • y)) r =
@@ -367,8 +373,8 @@ theorem normalizedCoordinateFlux_comp_smul (g : EuclideanSpace ℝ (Fin n) → F
   rw [mul_pow]
   linear_combination (-(r ^ (n - 1) * I / (2 * ((n : ℝ) - 1) * roundSphereVolume (n - 1)))) * hpow
 
-/-- **Scaling of the mass.** If the normalized flux of `g` tends to `m`, then the normalized flux
-of the coefficients rescaled by `s > 0` tends to `s ^ (2 - n) m`. -/
+/-- *Scaling of the mass.* If the normalized flux of {lean}`g` tends to {lean}`m`, then the
+normalized flux of the coefficients rescaled by $`s > 0` tends to $`s^{2 - n} m`. -/
 theorem tendsto_normalizedCoordinateFlux_comp_smul
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {m : ℝ}
     (h : Tendsto (normalizedCoordinateFlux g) atTop (𝓝 m)) {s : ℝ} (hs : 0 < s) :
@@ -378,8 +384,8 @@ theorem tendsto_normalizedCoordinateFlux_comp_smul
 
 /-! ### Conformally flat coefficients -/
 
-/-- The flux density of the conformally flat coefficients `f(x) δ_ij` is `(1 - n)` times the
-radial derivative of `f`. -/
+/-- The flux density of the conformally flat coefficients $`f(x) \delta_{ij}` is $`(1 - n)` times
+the radial derivative of {lean}`f`. -/
 theorem coordinateFluxIntegrand_conformal (f : EuclideanSpace ℝ (Fin n) → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     coordinateFluxIntegrand (fun y i j ↦ if i = j then f y else 0) x =
@@ -396,8 +402,8 @@ theorem coordinateFluxIntegrand_conformal (f : EuclideanSpace ℝ (Fin n) → �
     Finset.sum_div]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The flux density of the radial conformally flat coefficients `w(|x|) δ_ij` at `x ≠ 0` is
-`(1 - n) w'(|x|)`. -/
+/-- The flux density of the radial conformally flat coefficients $`w(|x|) \delta_{ij}` at $`x \ne 0`
+is $`(1 - n) w'(|x|)`. -/
 theorem coordinateFluxIntegrand_conformal_radial (w : ℝ → ℝ) {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ≠ 0) :
     coordinateFluxIntegrand (fun y i j ↦ if i = j then w ‖y‖ else 0) x = (1 - n) * deriv w ‖x‖ := by
@@ -414,7 +420,7 @@ theorem coordinateFluxIntegrand_conformal_radial (w : ℝ → ℝ) {x : Euclidea
   simp
 
 /-- The flux density of radial conformally flat coefficients is constant on each sphere of
-nonzero radius, with value `(1 - n) * deriv w r`. -/
+nonzero radius, with value {lean}`(1 - n) * deriv w r`. -/
 theorem eqOn_coordinateFluxIntegrand_conformal_radial (w : ℝ → ℝ) {r : ℝ} (hr : r ≠ 0) :
     EqOn (coordinateFluxIntegrand (fun y : EuclideanSpace ℝ (Fin n) ↦ fun i j ↦
       if i = j then w ‖y‖ else 0)) (fun _ ↦ (1 - n) * deriv w r) (sphere 0 r) := by
@@ -434,8 +440,8 @@ theorem integrableOn_coordinateFluxIntegrand_conformal_radial (w : ℝ → ℝ) 
   · exact integrableOn_coordinateFluxIntegrand_of_eqOn_const
       (eqOn_coordinateFluxIntegrand_conformal_radial w hr)
 
-/-- **The flux of a radial conformally flat metric.** For `n ≥ 2` and `r > 0`, the normalized
-flux of the coefficients `w(|x|) δ_ij` at radius `r` is `-r ^ (n - 1) w'(r) / 2`. -/
+/-- *The flux of a radial conformally flat metric.* For $`n \ge 2` and $`r > 0`, the normalized
+flux of the coefficients $`w(|x|) \delta_{ij}` at radius {lean}`r` is $`-r^{n - 1} w'(r) / 2`. -/
 theorem normalizedCoordinateFlux_conformal_radial (hn : 2 ≤ n) (w : ℝ → ℝ) {r : ℝ} (hr : 0 < r) :
     normalizedCoordinateFlux (fun y : EuclideanSpace ℝ (Fin n) ↦ fun i j ↦
       if i = j then w ‖y‖ else 0) r = -(r ^ (n - 1) * deriv w r) / 2 := by
@@ -445,9 +451,9 @@ theorem normalizedCoordinateFlux_conformal_radial (hn : 2 ≤ n) (w : ℝ → �
   field_simp
   ring
 
-/-- **The mass of a conformally flat end.** For `n ≥ 3`, the normalized flux of the coefficients
-`(1 + c |x| ^ (2 - n)) ^ (4 / (n - 2)) δ_ij` tends to `2 c`. For `c = m / 2` these are the
-coefficients of the spatial Schwarzschild metric of mass `m` (Cecchini–Zeidler, Example 2.2). -/
+/-- *The mass of a conformally flat end.* For $`n \ge 3`, the normalized flux of the coefficients
+$`(1 + c |x|^{2 - n})^{4 / (n - 2)} \delta_{ij}` tends to $`2 c`. For $`c = m / 2` these are the
+coefficients of the spatial Schwarzschild metric of mass $`m` (Cecchini–Zeidler, Example 2.2). -/
 theorem tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow (hn : 3 ≤ n) (c : ℝ) :
     Tendsto (normalizedCoordinateFlux fun y : EuclideanSpace ℝ (Fin n) ↦ fun i j ↦
       if i = j then (1 + c * ‖y‖ ^ (2 - n : ℝ)) ^ (4 / (n - 2 : ℝ)) else 0) atTop (𝓝 (2 * c)) := by
@@ -484,7 +490,7 @@ theorem tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow (hn : 3 ≤ 
 
 /-! ### A non-conformal perturbation -/
 
-/-- The coefficients `x_i x_j |x| ^ (-n)` have flux density `(n - 1) |x| ^ (1 - n)` away from the
+/-- The coefficients $`x_i x_j |x|^{-n}` have flux density $`(n - 1) |x|^{1 - n}` away from the
 origin. -/
 theorem coordinateFluxIntegrand_mul_mul_rpow {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) :
     coordinateFluxIntegrand (fun y i j ↦ y i * y j * ‖y‖ ^ (-(n : ℝ))) x =
@@ -536,11 +542,12 @@ theorem coordinateFluxIntegrand_mul_mul_rpow {x : EuclideanSpace ℝ (Fin n)} (h
         rw [hN, hpow]
         field_simp
 
-/-- **The mass sees non-conformal terms.** For `n ≥ 2` and `r > 0`, the normalized flux of the
-coefficients `x_i x_j |x| ^ (-n)` at radius `r` is `1 / 2`. So the metric
-`δ_ij + ε x_i x_j |x| ^ (-n)`, whose coefficients are not a multiple of `δ_ij` for `ε ≠ 0`, has
-mass `ε / 2`
-(`TauCeti.normalizedCoordinateFlux_const_add`, `TauCeti.normalizedCoordinateFlux_smul`). -/
+/-- *The mass sees non-conformal terms.* For $`n \ge 2` and $`r > 0`, the normalized flux of the
+coefficients $`x_i x_j |x|^{-n}` at radius {lean}`r` is $`1 / 2`. So the metric
+$`\delta_{ij} + \varepsilon x_i x_j |x|^{-n}`, whose coefficients are not a multiple of
+$`\delta_{ij}` for $`\varepsilon \ne 0`, has mass $`\varepsilon / 2`
+({name}`TauCeti.normalizedCoordinateFlux_const_add`, {name}`TauCeti.normalizedCoordinateFlux_smul`).
+-/
 theorem normalizedCoordinateFlux_mul_mul_rpow (hn : 2 ≤ n) {r : ℝ} (hr : 0 < r) :
     normalizedCoordinateFlux (fun y : EuclideanSpace ℝ (Fin n) ↦ fun i j ↦
       y i * y j * ‖y‖ ^ (-(n : ℝ))) r = 1 / 2 := by

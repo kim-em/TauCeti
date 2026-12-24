@@ -10,18 +10,21 @@ public import TauCeti.Geometry.Manifold.Riemannian.Cone.TangentBasis
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.MeanCurvature
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Mean curvature of a spherical cone
 
-For any supplied link metric `g`, the radial direction contributes zero to the trace of the
-second fundamental form with respect to `g.cone`. The remaining orthonormal directions
-contribute the trace with respect to `g` divided by the radius. The averaged traces therefore
-differ by the factor `m / ((m + 1) * r)`, where `m` is the link dimension.
+For any supplied link metric $`g`, the radial direction contributes zero to the trace of the
+second fundamental form with respect to the cone metric
+{name (full := Bundle.ContMDiffRiemannianMetric.cone)}`cone` of $`g`. The remaining orthonormal
+directions contribute the trace with respect to $`g` divided by the radius. The averaged traces
+therefore differ by the factor $`m / ((m + 1) \cdot r)`, where $`m` is the link dimension.
 
-These traces are geometric mean curvature vectors when `g` is the pullback of the round
-sphere metric along the link immersion. The geometric minimality equivalence is in
-`TauCeti.Geometry.Manifold.Riemannian.Cone.Minimal`. For an arbitrary `g`, vanishing of
-the traces alone does not assert geometric minimality.
+These traces are geometric mean curvature vectors when $`g` is the pullback of the round sphere
+metric along the link immersion. The geometric minimality equivalence is in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Cone.Minimal`. For an arbitrary $`g`,
+vanishing of the traces alone does not assert geometric minimality.
 
 Adapted from Yangyang Li's formalization, ported by Riccardo Brasca.
 -/
@@ -48,9 +51,9 @@ local notation "Icone" => (ModelWithCorners.prod (𝓘(ℝ)) I)
 local notation "∇E" => leviCivitaConnection 𝓘(ℝ, F) F
 local notation "∇S" => leviCivitaConnection (𝓡 n) (sphere (0 : F) 1)
 
-/-- The averaged trace with respect to `g.cone` is the included averaged trace with respect
-to `g`, multiplied by the link dimension over the product of the cone dimension and the
-radius. These are geometric mean curvature vectors when `g` is induced by `f`. -/
+/-- The averaged trace with respect to {lean}`g.cone` is the included averaged trace with respect
+to {lean}`g`, multiplied by the link dimension over the product of the cone dimension and the
+radius. These are geometric mean curvature vectors when {lean}`g` is induced by {lean}`f`. -/
 theorem immersionMeanCurvatureVector_parametrization_sphere
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     (p : D) (hf : ContMDiffAt I (𝓡 n) 2 f p.2) :
@@ -90,9 +93,9 @@ theorem immersionMeanCurvatureVector_parametrization_sphere
     field_simp
     ring
 
-/-- The averaged trace with respect to `g.cone` vanishes at a positive-radius point exactly
-when the averaged trace with respect to `g` vanishes at the link point. This characterizes
-geometric minimality at these points when `g` is induced by the spherical link immersion. -/
+/-- The averaged trace with respect to {lean}`g.cone` vanishes at a positive-radius point exactly
+when the averaged trace with respect to {lean}`g` vanishes at the link point. This characterizes
+geometric minimality at these points when {lean}`g` is induced by the spherical link immersion. -/
 theorem immersionMeanCurvatureVector_parametrization_sphere_eq_zero_iff
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     (p : D) (hf : ContMDiffAt I (𝓡 n) 2 f p.2) :

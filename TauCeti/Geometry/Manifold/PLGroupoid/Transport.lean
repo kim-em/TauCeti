@@ -8,32 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.ProductHalfSpace.Model
 public import TauCeti.Geometry.Manifold.ModelTransport.Homeomorph
 public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the model space of a PL manifold
 
-Let `φ : H ≃ₜ H'` be a homeomorphism between two model spaces which is piecewise linear in both
-directions when read through models with corners `I` on `H` and `I'` on `H'`. Conjugation by `φ`
-carries the PL groupoid of `I` into that of `I'`
-(`Homeomorph.symm_trans_trans_mem_PLGroupoid`). Hence a PL manifold modelled on `H` is a PL
-manifold modelled on `H'` for the atlas of its charts followed by `φ`, the charted space
-`Homeomorph.chartedSpaceComp` (`Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp`).
+Let $`\varphi : H \simeq_{t} H'` be a homeomorphism between two model spaces which is piecewise
+linear in both directions when read through models with corners $`I` on $`H` and $`I'` on $`H'`.
+Conjugation by $`\varphi` carries the PL groupoid of $`I` into that of $`I'`
+({forward}`Homeomorph.symm_trans_trans_mem_PLGroupoid`). Hence a PL manifold modelled on $`H` is a
+PL manifold modelled on $`H'` for the atlas of its charts followed by $`\varphi`, the charted space
+{name}`Homeomorph.chartedSpaceComp` ({forward}`Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp`).
 
 This is how a PL structure built in one coordinate model is read in another. For instance, the
-homeomorphism `TauCeti.halfSpaceHomeomorphEuclideanHalfSpace` of the half-space
-`{q : (Fin n → ℝ) × ℝ | 0 ≤ q.2}` of `TauCeti.modelWithCornersHalfSpace` with Mathlib's
-`EuclideanHalfSpace (n + 1)`, the restriction of the linear isomorphism `(v, t) ↦ (t, v)`, is PL in
-both directions.
+homeomorphism {name}`TauCeti.halfSpaceHomeomorphEuclideanHalfSpace` of the half-space
+{forward_lean}`{q : (Fin n → ℝ) × ℝ | 0 ≤ q.2}` of {name}`TauCeti.modelWithCornersHalfSpace` with
+Mathlib's {forward_lean}`EuclideanHalfSpace (n + 1)`, the restriction of the linear isomorphism
+$`(v, t) \mapsto (t, v)`, is PL in both directions.
 
 ## Main results
 
-* `Homeomorph.symm_trans_trans_mem_PLGroupoid`: conjugating a PL coordinate change by a
+* {forward}`Homeomorph.symm_trans_trans_mem_PLGroupoid`: conjugating a PL coordinate change by a
   homeomorphism of model spaces which is PL in both directions gives a PL coordinate change.
-* `Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp`: a PL atlas followed by such a
+* {forward}`Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp`: a PL atlas followed by such a
   homeomorphism is a PL atlas for the new model.
-* `TauCeti.isPLOn_halfSpaceHomeomorphEuclideanHalfSpace` and
-  `TauCeti.isPLOn_halfSpaceHomeomorphEuclideanHalfSpace_symm`: the homeomorphism of the product
-  half-space with the Euclidean half-space is PL in both directions.
+* {forward}`TauCeti.isPLOn_halfSpaceHomeomorphEuclideanHalfSpace` and
+  {forward}`TauCeti.isPLOn_halfSpaceHomeomorphEuclideanHalfSpace_symm`: the homeomorphism of the
+  product half-space with the Euclidean half-space is PL in both directions.
 -/
 
 public section
@@ -47,8 +50,9 @@ variable {E H E' H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolog
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
 
-/-- Read in the models, the conjugate of a coordinate change `e` by `φ` is the reading of `e`
-between the readings of `φ.symm` and of `φ`, so it is PL when these three are. -/
+/-- Read in the models, the conjugate of a coordinate change {lean}`e` by {lean}`φ` is the reading
+of {lean}`e` between the readings of {lean}`φ.symm` and of {lean}`φ`, so it is PL when these three
+are. -/
 private theorem isPLOn_symm_trans_trans (φ : H ≃ₜ H')
     (hφ : IsPLOn (I' ∘ φ ∘ I.symm) (range I))
     (hφ' : IsPLOn (I ∘ φ.symm ∘ I'.symm) (range I')) {e : OpenPartialHomeomorph H H}
@@ -63,8 +67,9 @@ private theorem isPLOn_symm_trans_trans (φ : H ≃ₜ H')
   · exact fun _ _ => mem_range_self _
   · simp only [mfld_simps]
 
-/-- Conjugating a PL coordinate change of the model `I` by a homeomorphism `φ : H ≃ₜ H'` which is
-PL in both directions, read through `I` and `I'`, gives a PL coordinate change of the model `I'`. -/
+/-- Conjugating a PL coordinate change of the model {lean}`I` by a homeomorphism {lean}`φ : H ≃ₜ H'`
+which is PL in both directions, read through {lean}`I` and {lean}`I'`, gives a PL coordinate change
+of the model {lean}`I'`. -/
 theorem _root_.Homeomorph.symm_trans_trans_mem_PLGroupoid (φ : H ≃ₜ H')
     (hφ : IsPLOn (I' ∘ φ ∘ I.symm) (range I))
     (hφ' : IsPLOn (I ∘ φ.symm ∘ I'.symm) (range I')) {e : OpenPartialHomeomorph H H}
@@ -81,9 +86,10 @@ theorem _root_.Homeomorph.symm_trans_trans_mem_PLGroupoid (φ : H ≃ₜ H')
   rw [← OpenPartialHomeomorph.symm_source, hsymm]
   exact isPLOn_symm_trans_trans φ hφ hφ' he.2
 
-/-- **Changing the model of a PL manifold.** If `φ : H ≃ₜ H'` is PL in both directions, read
-through `I` and `I'`, then a PL manifold modelled on `H` is a PL manifold modelled on `H'`, for the
-composite atlas `φ.chartedSpaceComp M` whose charts are its charts followed by `φ`. -/
+/-- *Changing the model of a PL manifold.* If {lean}`φ : H ≃ₜ H'` is PL in both directions, read
+through {lean}`I` and {lean}`I'`, then a PL manifold modelled on {lean}`H` is a PL manifold modelled
+on {lean}`H'`, for the composite atlas {lean}`φ.chartedSpaceComp M` whose charts are its charts
+followed by {lean}`φ`. -/
 theorem _root_.Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp (φ : H ≃ₜ H')
     (hφ : IsPLOn (I' ∘ φ ∘ I.symm) (range I))
     (hφ' : IsPLOn (I ∘ φ.symm ∘ I'.symm) (range I'))
@@ -98,7 +104,7 @@ theorem _root_.Homeomorph.hasGroupoid_PLGroupoid_chartedSpaceComp (φ : H ≃ₜ
     OpenPartialHomeomorph.trans_assoc, Homeomorph.symm_toOpenPartialHomeomorph] using
     φ.symm_trans_trans_mem_PLGroupoid hφ hφ' (HasGroupoid.compatible hc hc')
 
-/-- Read in the models, `TauCeti.halfSpaceHomeomorphEuclideanHalfSpace` is PL. -/
+/-- Read in the models, {name}`TauCeti.halfSpaceHomeomorphEuclideanHalfSpace` is PL. -/
 theorem isPLOn_halfSpaceHomeomorphEuclideanHalfSpace (n : ℕ) :
     IsPLOn ((𝓡∂ (n + 1)) ∘ halfSpaceHomeomorphEuclideanHalfSpace n ∘
       (modelWithCornersHalfSpace (Fin n → ℝ)).symm) (range (modelWithCornersHalfSpace _)) := by
@@ -108,7 +114,8 @@ theorem isPLOn_halfSpaceHomeomorphEuclideanHalfSpace (n : ℕ) :
   rw [range_modelWithCornersHalfSpace] at hq
   simp [coe_modelWithCornersHalfSpace_symm_apply _ hq]
 
-/-- Read in the models, the inverse of `TauCeti.halfSpaceHomeomorphEuclideanHalfSpace` is PL. -/
+/-- Read in the models, the inverse of {name}`TauCeti.halfSpaceHomeomorphEuclideanHalfSpace` is PL.
+-/
 theorem isPLOn_halfSpaceHomeomorphEuclideanHalfSpace_symm (n : ℕ) :
     IsPLOn (modelWithCornersHalfSpace (Fin n → ℝ) ∘
       (halfSpaceHomeomorphEuclideanHalfSpace n).symm ∘ (𝓡∂ (n + 1)).symm)

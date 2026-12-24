@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.Riemannian.Cone.Immersion
 public import TauCeti.Geometry.Manifold.Riemannian.Cone.MeanCurvature
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Minimal
 
+set_option doc.verso true
+
 /-!
 # Minimality of a spherical cone
 
-For a supplied link metric `g` and its cone metric `g.cone`, the positive-radius cone is a
-minimal isometric immersion exactly when the spherical link is. Either minimality hypothesis
-supplies the induced-metric condition; no injectivity or smoothness premise is needed.
+For a supplied link metric $`g` and its cone metric $`\operatorname{cone}(g)`, the positive-radius
+cone is a minimal isometric immersion exactly when the spherical link is. Either minimality
+hypothesis supplies the induced-metric condition; no injectivity or smoothness premise is needed.
 
 Adapted from Yangyang Li's formalization, ported by Riccardo Brasca.
 -/

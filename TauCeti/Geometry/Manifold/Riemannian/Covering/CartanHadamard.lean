@@ -32,65 +32,72 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Topology.Covering.Clopen
 import TauCeti.Topology.Homotopy.Covering
 import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan–Hadamard theorem
 
-Let `M` be a complete Riemannian manifold of nonpositive sectional curvature and `p ∈ M`. By the
-Hopf–Rinow theorem the exponential map `exp_p` is defined on all of `T_p M`. Nonpositive curvature
-makes its differential nondecreasing on lengths,
-`|w| ≤ |d(exp_p)_v(w)|` (`norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos`), so
-in particular `exp_p` is a local diffeomorphism. The flat space `T_p M` is complete, so the
+Let $`M` be a complete Riemannian manifold of nonpositive sectional curvature and $`p \in M`. By the
+Hopf–Rinow theorem the exponential map $`\exp_p` is defined on all of $`T_p M`. Nonpositive
+curvature makes its differential nondecreasing on lengths, $`|w| \le |d(\exp_p)_v(w)|`
+({name (full := TauCeti.Manifold.norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos)}`norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos`),
+so in particular $`\exp_p` is a local diffeomorphism. The flat space $`T_p M` is complete, so the
 covering criterion for length-nondecreasing local diffeomorphisms
-(`TauCeti.Manifold.isCoveringMap_of_norm_le_norm_mfderiv`) makes `exp_p` a covering map. It is
-surjective when `M` is connected, since `T_p M` is nonempty.
+({name}`TauCeti.Manifold.isCoveringMap_of_norm_le_norm_mfderiv`) makes $`\exp_p` a covering map. It
+is surjective when $`M` is connected, since $`T_p M` is nonempty.
 
-When `M` is moreover simply connected, a covering map from the connected space `T_p M` is
-injective, so `exp_p` is a diffeomorphism `T_p M ≃ M`, and `M` is contractible. Any two points
-`p, q` are then joined by a unique geodesic on `[0, 1]`: a geodesic `γ` from `p` is the radial
-geodesic `t ↦ exp_p (t • v)` for its initial velocity `v`, and `exp_p v = q` determines `v`. Since
-some geodesic from `p` to `q` is minimizing, this unique one is. Every segment of any geodesic is
-then minimizing, after an affine reparametrization to `[0, 1]`.
+When $`M` is moreover simply connected, a covering map from the connected space $`T_p M` is
+injective, so $`\exp_p` is a diffeomorphism $`T_p M \simeq M`, and $`M` is contractible. Any two
+points $`p, q` are then joined by a unique geodesic on $`[0, 1]`: a geodesic $`\gamma` from $`p` is
+the radial geodesic $`t \mapsto \exp_p (t \cdot v)` for its initial velocity $`v`, and
+$`\exp_p v = q` determines $`v`. Since some geodesic from $`p` to $`q` is minimizing, this unique
+one is. Every segment of any geodesic is then minimizing, after an affine reparametrization to
+$`[0, 1]`.
 
-Without simple connectivity, the covering `exp_p : T_p M → M` has simply connected, indeed
-contractible, total space. So it is the universal covering: the universal cover of `M` based at `p`
-is homeomorphic to the Euclidean space `T_p M` over `M`, and is contractible. Its higher homotopy
-groups vanish, and the covering identifies them with those of `M`, so a connected `M` is
+Without simple connectivity, the covering $`\exp_p : T_p M \to M` has simply connected, indeed
+contractible, total space. So it is the universal covering: the universal cover of $`M` based at
+$`p` is homeomorphic to the Euclidean space $`T_p M` over $`M`, and is contractible. Its higher
+homotopy groups vanish, and the covering identifies them with those of $`M`, so a connected $`M` is
 aspherical.
 
 ## Main results
 
-* `TauCeti.Manifold.cartanHadamard_isCoveringMap`: **the Cartan–Hadamard theorem**, `exp_p` is a
-  covering map.
-* `TauCeti.Manifold.isLocalDiffeomorph_riemannianExp_of_sectionalCurvature_nonpos`: `exp_p` is
-  a smooth local diffeomorphism on all of `T_p M`.
-* `TauCeti.Manifold.cartanHadamard_surjective`: `exp_p` is surjective when `M` is connected.
-* `TauCeti.Manifold.cartanHadamard_bijective`: `exp_p` is bijective when `M` is simply connected.
-* `TauCeti.Manifold.cartanHadamardDiffeomorph`: for simply connected `M`, `exp_p` is a smooth
-  diffeomorphism `T_p M ≃ M`.
-* `TauCeti.Manifold.cartanHadamard_contractibleSpace`: a simply connected complete manifold of
-  nonpositive sectional curvature is contractible.
-* `TauCeti.Manifold.cartanHadamard_eqOn_riemannianExp_smul`: for simply connected `M`, every
-  geodesic on `[0, 1]` from `p` to `q` is `t ↦ exp_p (t • v)` with `exp_p v = q`.
-* `TauCeti.Manifold.cartanHadamard_exists_geodesic_unique`: for simply connected `M`, any two
-  points are joined by a geodesic on `[0, 1]`, unique on `[0, 1]`.
-* `TauCeti.Manifold.cartanHadamard_pathELength_eq_edist`,
-  `TauCeti.Manifold.cartanHadamard_pathELength_eq_edist_of_le`: for simply connected `M`, that
-  geodesic is minimizing, and so is every segment `[s, t]` of a geodesic lying in its parameter
-  set.
-* `TauCeti.Manifold.cartanHadamard_exists_homeomorph_universalCover` and
-  `TauCeti.Manifold.cartanHadamardHomeomorphUniversalCover`: the universal cover based at `p` is
-  homeomorphic to `T_p M`, by a homeomorphism under which the projection becomes `exp_p`.
-* `TauCeti.Manifold.cartanHadamard_contractibleSpace_universalCover`: the universal cover is
-  contractible.
-* `TauCeti.Manifold.cartanHadamard_isAspherical`: a connected complete manifold of nonpositive
-  sectional curvature is aspherical.
+* {forward}`TauCeti.Manifold.cartanHadamard_isCoveringMap`: *the Cartan–Hadamard theorem*, $`\exp_p`
+  is a covering map.
+* {forward}`TauCeti.Manifold.isLocalDiffeomorph_riemannianExp_of_sectionalCurvature_nonpos`:
+  $`\exp_p` is a smooth local diffeomorphism on all of $`T_p M`.
+* {forward}`TauCeti.Manifold.cartanHadamard_surjective`: $`\exp_p` is surjective when $`M` is
+  connected.
+* {forward}`TauCeti.Manifold.cartanHadamard_bijective`: $`\exp_p` is bijective when $`M` is simply
+  connected.
+* {forward}`TauCeti.Manifold.cartanHadamardDiffeomorph`: for simply connected $`M`, $`\exp_p` is a
+  smooth diffeomorphism $`T_p M \simeq M`.
+* {forward}`TauCeti.Manifold.cartanHadamard_contractibleSpace`: a simply connected complete manifold
+  of nonpositive sectional curvature is contractible.
+* {forward}`TauCeti.Manifold.cartanHadamard_eqOn_riemannianExp_smul`: for simply connected $`M`,
+  every geodesic on $`[0, 1]` from $`p` to $`q` is $`t \mapsto \exp_p (t \cdot v)` with
+  $`\exp_p v = q`.
+* {forward}`TauCeti.Manifold.cartanHadamard_exists_geodesic_unique`: for simply connected $`M`, any
+  two points are joined by a geodesic on $`[0, 1]`, unique on $`[0, 1]`.
+* {forward}`TauCeti.Manifold.cartanHadamard_pathELength_eq_edist`,
+  {forward}`TauCeti.Manifold.cartanHadamard_pathELength_eq_edist_of_le`: for simply connected $`M`,
+  that geodesic is minimizing, and so is every segment $`[s, t]` of a geodesic lying in its
+  parameter set.
+* {forward}`TauCeti.Manifold.cartanHadamard_exists_homeomorph_universalCover` and
+  {forward}`TauCeti.Manifold.cartanHadamardHomeomorphUniversalCover`: the universal cover based at
+  $`p` is homeomorphic to $`T_p M`, by a homeomorphism under which the projection becomes $`\exp_p`.
+* {forward}`TauCeti.Manifold.cartanHadamard_contractibleSpace_universalCover`: the universal cover
+  is contractible.
+* {forward}`TauCeti.Manifold.cartanHadamard_isAspherical`: a connected complete manifold of
+  nonpositive sectional curvature is aspherical.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific, 2020,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific, 2020,
   Theorem 6.2.6.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §3, Theorem 3.1.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §3, Theorem 3.1.
 -/
 
 public section
@@ -121,7 +128,7 @@ theorem isLocalDiffeomorph_riemannianExp_of_sectionalCurvature_nonpos
   rw [isLocalDiffeomorph_iff_isLocalDiffeomorphOn_univ, ← expDomain_eq_univ_of_completeSpace p]
   exact isLocalDiffeomorphOn_riemannianExp_of_sectionalCurvature_nonpos hK p
 
-/-- **The Cartan–Hadamard theorem.** On a complete Riemannian manifold of nonpositive sectional
+/-- *The Cartan–Hadamard theorem.* On a complete Riemannian manifold of nonpositive sectional
 curvature, the exponential map at any point is a covering map from the tangent space. -/
 theorem cartanHadamard_isCoveringMap
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -152,7 +159,7 @@ theorem cartanHadamard_bijective [SimplyConnectedSpace M]
     Bijective (riemannianExp I M p) :=
   ⟨(cartanHadamard_isCoveringMap hK p).injective, cartanHadamard_surjective hK p⟩
 
-/-- **The Cartan–Hadamard theorem, simply connected form.** On a simply connected complete
+/-- *The Cartan–Hadamard theorem, simply connected form.* On a simply connected complete
 Riemannian manifold of nonpositive sectional curvature, the exponential map at any point is a
 smooth diffeomorphism from the tangent space onto the manifold. -/
 def cartanHadamardDiffeomorph [SimplyConnectedSpace M]
@@ -163,7 +170,7 @@ def cartanHadamardDiffeomorph [SimplyConnectedSpace M]
   (isLocalDiffeomorph_riemannianExp_of_sectionalCurvature_nonpos hK p).diffeomorphOfBijective
     (cartanHadamard_bijective hK p)
 
-/-- The forward map of `cartanHadamardDiffeomorph` is the exponential map. -/
+/-- The forward map of {name}`cartanHadamardDiffeomorph` is the exponential map. -/
 @[simp]
 theorem coe_cartanHadamardDiffeomorph [SimplyConnectedSpace M]
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -172,7 +179,7 @@ theorem coe_cartanHadamardDiffeomorph [SimplyConnectedSpace M]
     ⇑(cartanHadamardDiffeomorph hK p) = riemannianExp I M p :=
   IsLocalDiffeomorph.coe_diffeomorphOfBijective _ _
 
-/-- The exponential map at `p` undoes the inverse of `cartanHadamardDiffeomorph`. -/
+/-- The exponential map at {lean}`p` undoes the inverse of {name}`cartanHadamardDiffeomorph`. -/
 @[simp]
 theorem riemannianExp_cartanHadamardDiffeomorph_symm [SimplyConnectedSpace M]
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -181,7 +188,7 @@ theorem riemannianExp_cartanHadamardDiffeomorph_symm [SimplyConnectedSpace M]
     riemannianExp I M p ((cartanHadamardDiffeomorph hK p).symm q) = q := by
   rw [← coe_cartanHadamardDiffeomorph hK, Diffeomorph.apply_symm_apply]
 
-/-- The inverse of `cartanHadamardDiffeomorph` undoes the exponential map at `p`. -/
+/-- The inverse of {name}`cartanHadamardDiffeomorph` undoes the exponential map at {lean}`p`. -/
 @[simp]
 theorem cartanHadamardDiffeomorph_symm_riemannianExp [SimplyConnectedSpace M]
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -202,10 +209,10 @@ theorem cartanHadamard_contractibleSpace [SimplyConnectedSpace M]
 
 /-! ### Geodesics of a simply connected manifold -/
 
-/-- **Geodesics of a Cartan–Hadamard manifold are radial.** On a simply connected complete
-Riemannian manifold of nonpositive sectional curvature, every geodesic `γ` on `[0, 1]` from `p` to
-`q` agrees on `[0, 1]` with `t ↦ exp_p (t • v)`, where `v` is the unique tangent vector at `p` with
-`exp_p v = q`. -/
+/-- *Geodesics of a Cartan–Hadamard manifold are radial.* On a simply connected complete Riemannian
+manifold of nonpositive sectional curvature, every geodesic {lean}`γ` on $`[0, 1]` from {lean}`p` to
+{lean}`q` agrees on $`[0, 1]` with $`t \mapsto \exp_p (t \cdot v)`, where $`v` is the unique tangent
+vector at {lean}`p` with $`\exp_p v = q`. -/
 theorem cartanHadamard_eqOn_riemannianExp_smul [SimplyConnectedSpace M]
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
       (leviCivitaConnection I M).sectionalCurvature (isMetricCompatible_leviCivitaConnection I)
@@ -225,9 +232,10 @@ theorem cartanHadamard_eqOn_riemannianExp_smul [SimplyConnectedSpace M]
   intro t ht
   simp only [hv, riemannianExp_smul, heq ht]
 
-/-- **Unique geodesics on a Cartan–Hadamard manifold.** On a simply connected complete Riemannian
-manifold of nonpositive sectional curvature, any two points `p` and `q` are joined by a geodesic
-on `[0, 1]`, and any other geodesic on `[0, 1]` from `p` to `q` agrees with it on `[0, 1]`. -/
+/-- *Unique geodesics on a Cartan–Hadamard manifold.* On a simply connected complete Riemannian
+manifold of nonpositive sectional curvature, any two points {lean}`p` and {lean}`q` are joined by a
+geodesic on $`[0, 1]`, and any other geodesic on $`[0, 1]` from {lean}`p` to {lean}`q` agrees with
+it on $`[0, 1]`. -/
 theorem cartanHadamard_exists_geodesic_unique [SimplyConnectedSpace M]
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
       (leviCivitaConnection I M).sectionalCurvature (isMetricCompatible_leviCivitaConnection I)
@@ -243,9 +251,9 @@ theorem cartanHadamard_exists_geodesic_unique [SimplyConnectedSpace M]
     by simp, ?_, fun γ' hγ' h0 h1 ↦ cartanHadamard_eqOn_riemannianExp_smul hK hγ' h0 h1⟩
   simp only [one_smul, v, riemannianExp_cartanHadamardDiffeomorph_symm]
 
-/-- **The geodesic of a Cartan–Hadamard manifold is minimizing.** On a simply connected complete
-Riemannian manifold of nonpositive sectional curvature, every geodesic on `[0, 1]` from `p` to `q`
-has length the distance from `p` to `q`. -/
+/-- *The geodesic of a Cartan–Hadamard manifold is minimizing.* On a simply connected complete
+Riemannian manifold of nonpositive sectional curvature, every geodesic on $`[0, 1]` from {lean}`p`
+to {lean}`q` has length the distance from {lean}`p` to {lean}`q`. -/
 theorem cartanHadamard_pathELength_eq_edist [SimplyConnectedSpace M]
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
       (leviCivitaConnection I M).sectionalCurvature (isMetricCompatible_leviCivitaConnection I)
@@ -265,7 +273,7 @@ theorem cartanHadamard_pathELength_eq_edist [SimplyConnectedSpace M]
     (cartanHadamard_eqOn_riemannianExp_smul hK hγ₀ h00 h01).symm), hlen]
 
 /-- On a simply connected complete Riemannian manifold of nonpositive sectional curvature, every
-segment `[s, t]` of a geodesic lying in its parameter set realizes the distance between its
+segment $`[s, t]` of a geodesic lying in its parameter set realizes the distance between its
 endpoints. -/
 theorem cartanHadamard_pathELength_eq_edist_of_le [SimplyConnectedSpace M]
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -296,10 +304,10 @@ theorem cartanHadamard_pathELength_eq_edist_of_le [SimplyConnectedSpace M]
 
 /-! ### The universal cover and asphericity -/
 
-/-- **The universal cover of a Cartan–Hadamard manifold is Euclidean.** On a complete Riemannian
-manifold of nonpositive sectional curvature, the universal cover based at `p` is
-homeomorphic to the tangent space `T_p M`, by a homeomorphism sending `0` to the base point and
-under which the projection of the universal cover becomes `exp_p`. -/
+/-- *The universal cover of a Cartan–Hadamard manifold is Euclidean.* On a complete Riemannian
+manifold of nonpositive sectional curvature, the universal cover based at {lean}`p` is
+homeomorphic to the tangent space $`T_p M`, by a homeomorphism sending $`0` to the base point and
+under which the projection of the universal cover becomes $`\exp_p`. -/
 theorem cartanHadamard_exists_homeomorph_universalCover
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
       (leviCivitaConnection I M).sectionalCurvature (isMetricCompatible_leviCivitaConnection I)
@@ -312,9 +320,9 @@ theorem cartanHadamard_exists_homeomorph_universalCover
     (TauCeti.UniversalCover.isCoveringMap p) (riemannianExp_zero p)
     (TauCeti.UniversalCover.proj_basepointLift p)
 
-/-- A homeomorphism from `T_p M` onto the universal cover based at `p`, sending `0` to the base
-point and under which the projection of the universal cover becomes `exp_p`
-(`cartanHadamard_exists_homeomorph_universalCover`). -/
+/-- A homeomorphism from $`T_p M` onto the universal cover based at {lean}`p`, sending $`0` to the
+base point and under which the projection of the universal cover becomes $`\exp_p`
+({name}`cartanHadamard_exists_homeomorph_universalCover`). -/
 noncomputable def cartanHadamardHomeomorphUniversalCover
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
       (leviCivitaConnection I M).sectionalCurvature (isMetricCompatible_leviCivitaConnection I)
@@ -322,7 +330,7 @@ noncomputable def cartanHadamardHomeomorphUniversalCover
     TangentSpace I p ≃ₜ UniversalCover p :=
   (cartanHadamard_exists_homeomorph_universalCover hK p).choose
 
-/-- `cartanHadamardHomeomorphUniversalCover` sends `0` to the base point. -/
+/-- {name}`cartanHadamardHomeomorphUniversalCover` sends $`0` to the base point. -/
 @[simp]
 theorem cartanHadamardHomeomorphUniversalCover_zero
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -331,8 +339,8 @@ theorem cartanHadamardHomeomorphUniversalCover_zero
     cartanHadamardHomeomorphUniversalCover hK p 0 = UniversalCover.basepointLift p :=
   (cartanHadamard_exists_homeomorph_universalCover hK p).choose_spec.1
 
-/-- Under `cartanHadamardHomeomorphUniversalCover`, the projection of the universal cover is
-`exp_p`. -/
+/-- Under {name}`cartanHadamardHomeomorphUniversalCover`, the projection of the universal cover is
+$`\exp_p`. -/
 @[simp]
 theorem proj_cartanHadamardHomeomorphUniversalCover
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -341,8 +349,8 @@ theorem proj_cartanHadamardHomeomorphUniversalCover
     UniversalCover.proj (cartanHadamardHomeomorphUniversalCover hK p v) = riemannianExp I M p v :=
   congrFun (cartanHadamard_exists_homeomorph_universalCover hK p).choose_spec.2 v
 
-/-- Under the inverse of `cartanHadamardHomeomorphUniversalCover`, `exp_p` becomes the projection
-of the universal cover. -/
+/-- Under the inverse of {name}`cartanHadamardHomeomorphUniversalCover`, $`\exp_p` becomes the
+projection of the universal cover. -/
 @[simp]
 theorem riemannianExp_cartanHadamardHomeomorphUniversalCover_symm
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -352,8 +360,8 @@ theorem riemannianExp_cartanHadamardHomeomorphUniversalCover_symm
       UniversalCover.proj z := by
   rw [← proj_cartanHadamardHomeomorphUniversalCover hK, Homeomorph.apply_symm_apply]
 
-/-- The inverse of `cartanHadamardHomeomorphUniversalCover` sends the base point, the class of the
-constant path at `p`, to `0`. -/
+/-- The inverse of {name}`cartanHadamardHomeomorphUniversalCover` sends the base point, the class of
+the constant path at {lean}`p`, to $`0`. -/
 @[simp]
 theorem cartanHadamardHomeomorphUniversalCover_symm_mk_refl
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
@@ -374,7 +382,7 @@ theorem cartanHadamard_contractibleSpace_universalCover
   obtain ⟨h, -⟩ := cartanHadamard_exists_homeomorph_universalCover hK p
   exact h.symm.contractibleSpace
 
-/-- **A Cartan–Hadamard manifold is aspherical.** A connected complete Riemannian manifold of
+/-- *A Cartan–Hadamard manifold is aspherical.* A connected complete Riemannian manifold of
 nonpositive sectional curvature is aspherical: it is path-connected, and its homotopy groups in
 every dimension at least two vanish. -/
 theorem cartanHadamard_isAspherical [PreconnectedSpace M]

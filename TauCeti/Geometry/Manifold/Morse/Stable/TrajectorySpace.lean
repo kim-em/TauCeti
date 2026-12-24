@@ -9,34 +9,38 @@ public import TauCeti.Dynamics.Flow.LevelCrossing
 public import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces of unparametrized trajectories on a compact manifold
 
-Let `f` be a smooth function on a compact boundaryless manifold `M`, `X` an adapted pseudo-gradient
-for `f` and `a ≠ b` two critical points. The trajectories of `X` from `a` to `b` are the points of
-`W^u(a) ∩ W^s(b)`, and time translation acts on them; the *unparametrized* trajectories are the
-classes of the orbit relation `Flow.connectingOrbitSetoid`, with the quotient topology.
+Let $`f` be a smooth function on a compact boundaryless manifold $`M`, $`X` an adapted
+pseudo-gradient for $`f` and $`a \ne b` two critical points. The trajectories of $`X` from $`a` to
+$`b` are the points of $`W^u(a) \cap W^s(b)`, and time translation acts on them; the
+_unparametrized_ trajectories are the classes of the orbit relation
+{name}`Flow.connectingOrbitSetoid`, with the quotient topology.
 
-Since `f` strictly decreases along every such trajectory, the general results of
-`TauCeti.Dynamics.Flow.LevelCrossing` apply:
+Since $`f` strictly decreases along every such trajectory, the general results of
+{module}`TauCeti.Dynamics.Flow.LevelCrossing` apply:
 
-* the time translation action on `W^u(a) ∩ W^s(b)` is proper
-  (`TauCeti.IsAdaptedPseudoGradient.isProperMap_restrict_pair`);
+* the time translation action on $`W^u(a) \cap W^s(b)` is proper
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.isProperMap_restrict_pair`);
 * the space of unparametrized trajectories is homeomorphic to every level slice
-  `W^u(a) ∩ W^s(b) ∩ {f = c}` with `f b < c < f a`, independently of `c`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice`);
-* under the Morse–Smale condition it is a smooth manifold of dimension `ind a - ind b - 1`, with
-  charts transported from a level slice
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isManifold_orbitQuotient`).
+  $`W^u(a) \cap W^s(b) \cap \{f = c\}` with $`f(b) < c < f(a)`, independently of $`c`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice`);
+* under the Morse–Smale condition it is a smooth manifold of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b) - 1`, with charts transported from a level slice
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isManifold_orbitQuotient`).
 
-`TauCeti.Geometry.Manifold.Morse.Boundary.Basic` uses the homeomorphism with the middle-level slice
-to identify the mod-two Morse boundary coefficient with the number of unparametrized trajectories
-modulo two.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Basic` uses the homeomorphism with the
+middle-level slice to identify the mod-two Morse boundary coefficient with the number of
+unparametrized trajectories modulo two.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of trajectories, represented on a level).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.2 (the translation quotient and its dimension).
@@ -58,9 +62,9 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **Time translation on trajectories is a proper action.** For distinct points `a` and `b`, the
-action map `(t, y) ↦ (φ_t y, y)` of the flow on `W^u(a) ∩ W^s(b)`, with its subspace topology, is
-proper. -/
+/-- *Time translation on trajectories is a proper action.* For distinct points {lean}`a` and
+{lean}`b`, the action map $`(t, y) \mapsto (\varphi_t y, y)` of the flow on $`W^u(a) \cap W^s(b)`,
+with its subspace topology, is proper. -/
 theorem isProperMap_restrict_pair (hab : a ≠ b) :
     IsProperMap fun ty : ℝ × ↥(hX.flow.unstableSet a ∩ hX.flow.stableSet b) ↦
       ((hX.flow.restrict (hX.flow.isInvariant_unstableSet_inter_stableSet a b)) ty.1 ty.2,
@@ -75,10 +79,10 @@ theorem isProperMap_restrict_pair (hab : a ≠ b) :
     hf.continuous.continuousOn
     (fun _ hy ↦ hX.strictAnti_flow_of_mem_unstableSet_inter_stableSet hab hy) hex
 
-/-- **Unparametrized trajectories are a level slice.** For distinct points `a` and `b`, the space of
-unparametrized trajectories from `a` to `b` is homeomorphic to its level slice at any value `c`
-strictly between `f b` and `f a`, by a homeomorphism sending a point of the slice to its orbit
-class. -/
+/-- *Unparametrized trajectories are a level slice.* For distinct points {lean}`a` and {lean}`b`,
+the space of unparametrized trajectories from {lean}`a` to {lean}`b` is homeomorphic to its level
+slice at any value {lean}`c` strictly between {lean}`f b` and {lean}`f a`, by a homeomorphism
+sending a point of the slice to its orbit class. -/
 theorem exists_orbitQuotient_homeomorph_levelSlice
     (hab : a ≠ b) (hc : f b < c ∧ c < f a) :
     ∃ e : Quotient (Flow.connectingOrbitSetoid hX.flow a b) ≃ₜ
@@ -95,10 +99,11 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 include h hf
 
-/-- **The space of unparametrized trajectories is a manifold.** Under the Morse–Smale condition,
-the unparametrized trajectories between distinct critical points `a` and `b`, if there are any,
-form a smooth manifold of dimension `ind a - ind b - 1`. Its charts are those of a level slice,
-transported along `TauCeti.IsAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice`.
+/-- *The space of unparametrized trajectories is a manifold.* Under the Morse–Smale condition, the
+unparametrized trajectories between distinct critical points {lean}`a` and {lean}`b`, if there are
+any, form a smooth manifold of dimension $`\operatorname{ind}(a) - \operatorname{ind}(b) - 1`. Its
+charts are those of a level slice, transported along
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice`.
 -/
 theorem exists_isManifold_orbitQuotient (hab : a ≠ b)
     (hne : (hX.flow.unstableSet a ∩ hX.flow.stableSet b).Nonempty) :

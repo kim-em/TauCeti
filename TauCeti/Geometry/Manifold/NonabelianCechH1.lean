@@ -6,72 +6,86 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nonabelian Čech `H¹` of a cover with coefficients in a Lie group
+# Nonabelian Čech $`H^1` of a cover with coefficients in a Lie group
 
-Let `G` be a `C^n` Lie group modelled on `IG` and let `U : ι → Set B` be a family of subsets of a
-manifold `B` modelled on `IB`. A family `c i j : B → G` is a `C^n` cocycle on `U`
-(`TauCeti.IsContMDiffGroupCocycle`) when `c j k * c i j = c i k` on the triple overlaps and each
-`c i j` is `C^n` on `U i ∩ U j`; this is the convention of `TauCeti.fiberBundleCoreOfGroupCocycle`,
-in which `c i j` carries fibre coordinates of chart `i` to fibre coordinates of chart `j`. Two
-families are `C^n`-cohomologous (`TauCeti.IsContMDiffCohomologous`) when
-`c' i j = (h j)⁻¹ * c i j * h i` on the overlaps for a `0`-cochain `h` with each `h i` of class
-`C^n` on `U i`. In terms of local sections `s i` of a principal bundle with `s j = s i • g i j`,
-where `g i j = c j i`, this is the change of transition functions under `s i ↦ s i • h i`.
+Let $`G` be a $`C^n` Lie group modelled on $`IG` and let $`U : \iota \to \operatorname{Set}(B)` be a
+family of subsets of a manifold $`B` modelled on $`IB`. A family $`c i j : B \to G` is a $`C^n`
+cocycle on $`U` ({forward}`TauCeti.IsContMDiffGroupCocycle`) when $`c(j, k) \cdot c(i, j) = c(i, k)`
+on the triple overlaps and each $`c(i, j)` is $`C^n` on $`U i \cap U j`; this is the convention of
+{name (scope := "TauCeti.Topology.FiberBundle.GroupCocycle")}`TauCeti.fiberBundleCoreOfGroupCocycle`,
+in which $`c(i, j)` carries fibre coordinates of chart $`i` to fibre coordinates of chart $`j`. Two
+families are $`C^n`-cohomologous ({forward}`TauCeti.IsContMDiffCohomologous`) when
+$`c'(i, j) = h(j)^{-1} \cdot c(i, j) \cdot h(i)` on the overlaps for a $`0`-cochain $`h` with each
+$`h(i)` of class $`C^n` on $`U(i)`. In terms of local sections $`s(i)` of a principal bundle with
+$`s j = s i \cdot g i j`, where $`g(i, j) = c(j, i)`, this is the change of transition functions
+under $`s i \mapsto s i \cdot h i`.
 
-The **nonabelian Čech `H¹`** of the cover, `TauCeti.NonabelianCechH1 IB IG n G U`, is the set of
-`C^n` cocycles modulo this equivalence relation. It is a pointed set, with base point the class of
-the constant cocycle `1`, and a class is the base point exactly when its cocycles are coboundaries
-`(h j)⁻¹ * h i` (`TauCeti.NonabelianCechH1.mk_eq_one_iff`). A refinement `V k ⊆ U (τ k)` induces
-the refinement map `TauCeti.NonabelianCechH1.refine τ`, which restricts cocycles along `τ`. It
-preserves the base point, is functorial for the identity and for composite refinements, and does
-not depend on the choice of `τ` (`TauCeti.NonabelianCechH1.refine_eq_refine`), because two choices
-differ by the coboundary of the transitions `c (τ' k) (τ k)` between the chosen charts.
+The *nonabelian Čech $`H^1`* of the cover, {forward}`TauCeti.NonabelianCechH1` applied to $`IB`,
+$`IG`, $`n`, $`G`, $`U`, is the set of $`C^n` cocycles modulo this equivalence relation. It is a
+pointed set, with base point the class of the constant cocycle $`1`, and a class is the base point
+exactly when its cocycles are coboundaries $`h(j)^{-1} \cdot h(i)`
+({forward}`TauCeti.NonabelianCechH1.mk_eq_one_iff`). A refinement $`V(k) \subseteq U(\tau(k))`
+induces the refinement map $`\operatorname{refine}(\tau)`, which restricts cocycles along $`\tau`.
+It preserves the base point, is functorial for the identity and for composite refinements, and does
+not depend on the choice of $`\tau` ({forward}`TauCeti.NonabelianCechH1.refine_eq_refine`), because
+two choices differ by the coboundary of the transitions $`c (\tau' k) (\tau k)` between the chosen
+charts.
 
-A `C^n` group homomorphism `ρ : G →* H` pushes cocycles and cohomologous pairs forward pointwise,
-inducing the pointed map `TauCeti.NonabelianCechH1.map ρ`, which is functorial under identity and
-composition and commutes with cover refinement. A `C^n` map `f : B' → B` pulls cocycles on `U`
-back to cocycles `c ∘ f` on the inverse-image cover `f⁻¹(U i)`, inducing the pointed map
-`TauCeti.NonabelianCechH1.comap`, which is functorial and commutes with cover refinement and with
-pushforward.
+A $`C^n` group homomorphism $`\rho` from $`G` to $`H` pushes cocycles and cohomologous pairs forward
+pointwise, inducing the pointed map $`\operatorname{map}(\rho)`, which is functorial under identity
+and composition and commutes with cover refinement. A $`C^n` map $`f : B' \to B` pulls cocycles on
+$`U` back to cocycles $`c \circ f` on the inverse-image cover $`f^{-1}(U i)`, inducing the pointed
+map {forward}`TauCeti.NonabelianCechH1.comap`, which is functorial and commutes with cover
+refinement and with pushforward.
 
-For a commutative Lie group `A`, pointwise products and inverses of `C^n` cocycles are `C^n`
-cocycles, compatibly with being cohomologous, so the nonabelian Čech `H¹` is a commutative group
-(`TauCeti.NonabelianCechH1.instCommGroup`) with unit the base point. The product is the class of
-the tensor product of two principal `A`-bundles trivialized over the cover, and the inverse, the
-pushforward along `a ↦ a⁻¹` (`TauCeti.NonabelianCechH1.map_invMonoidHom`), is the class of the dual
-bundle. Refinement maps are group homomorphisms (`TauCeti.NonabelianCechH1.refine_mul`,
-`TauCeti.NonabelianCechH1.refine_inv`), and so are pullbacks along `C^n` maps
-(`TauCeti.NonabelianCechH1.comap_mul`, `TauCeti.NonabelianCechH1.comap_inv`) and pushforwards along
-`C^n` homomorphisms of commutative Lie groups (`TauCeti.NonabelianCechH1.map_mul`,
-`TauCeti.NonabelianCechH1.map_inv`).
+For a commutative Lie group $`A`, pointwise products and inverses of $`C^n` cocycles are $`C^n`
+cocycles, compatibly with being cohomologous, so the nonabelian Čech $`H^1` is a commutative group
+({forward}`TauCeti.NonabelianCechH1.instCommGroup`) with unit the base point. The product is the
+class of the tensor product of two principal $`A`-bundles trivialized over the cover, and the
+inverse, the pushforward along $`a \mapsto a^{-1}`
+({forward}`TauCeti.NonabelianCechH1.map_invMonoidHom`), is the class of the dual bundle. Refinement
+maps are group homomorphisms ({forward}`TauCeti.NonabelianCechH1.refine_mul`,
+{forward}`TauCeti.NonabelianCechH1.refine_inv`), and so are pullbacks along $`C^n` maps
+({forward}`TauCeti.NonabelianCechH1.comap_mul`, {forward}`TauCeti.NonabelianCechH1.comap_inv`) and
+pushforwards along $`C^n` homomorphisms of commutative Lie groups
+({forward}`TauCeti.NonabelianCechH1.map_mul`, {forward}`TauCeti.NonabelianCechH1.map_inv`).
 
-Mathlib's `CategoryTheory.PresheafOfGroups.H1` is the corresponding set for a presheaf of groups on
-a category, whose `1`-cochains are compatible families of sections over every object mapping to
-two members of the cover. Here cochains are functions `B → G` on a cover by arbitrary subsets,
-`C^n` for any `n`, which is the form in which `TauCeti.fiberBundleCoreOfGroupCocycle` and
-`TauCeti.diffeomorphOfCohomologous` consume them.
+Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1")}`CategoryTheory.PresheafOfGroups.H1`
+is the corresponding set for a presheaf of groups on a category, whose $`1`-cochains are compatible
+families of sections over every object mapping to two members of the cover. Here cochains are
+functions $`B \to G` on a cover by arbitrary subsets, $`C^n` for any $`n`, which is the form in
+which
+{name (scope := "TauCeti.Topology.FiberBundle.GroupCocycle")}`TauCeti.fiberBundleCoreOfGroupCocycle`
+and
+{name (scope := "TauCeti.Geometry.Manifold.FiberBundle.GroupCocycle")}`TauCeti.diffeomorphOfCohomologous`
+consume them.
 
 The classification of principal bundles by this set is in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Classification`.
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Classification`.
 
 ## Main definitions
 
-* `TauCeti.IsContMDiffGroupCocycle`: `C^n` group-valued cocycles on a cover.
-* `TauCeti.IsContMDiffCohomologous`: cocycles differing by a `C^n` `0`-cochain.
-* `TauCeti.NonabelianCechH1`: the nonabelian Čech `H¹` of a cover, with
-  `TauCeti.NonabelianCechH1.refine` its refinement maps, `TauCeti.NonabelianCechH1.map` its
-  pushforward along `C^n` group homomorphisms, `TauCeti.NonabelianCechH1.comap` its pullback
-  along `C^n` maps, and `TauCeti.NonabelianCechH1.lift`
-  descending cohomology-invariant functions of cocycles to it.
-* `TauCeti.NonabelianCechH1.instCommGroup`: for a commutative Lie group, the group of classes
-  under the pointwise product of cocycles (`TauCeti.NonabelianCechH1.mk_mul`,
-  `TauCeti.NonabelianCechH1.mk_inv`).
+* {forward}`TauCeti.IsContMDiffGroupCocycle`: $`C^n` group-valued cocycles on a cover.
+* {forward}`TauCeti.IsContMDiffCohomologous`: cocycles differing by a $`C^n` $`0`-cochain.
+* {forward}`TauCeti.NonabelianCechH1`: the nonabelian Čech $`H^1` of a cover, with
+  {forward}`TauCeti.NonabelianCechH1.refine` its refinement maps,
+  {forward}`TauCeti.NonabelianCechH1.map` its pushforward along $`C^n` group homomorphisms,
+  {forward}`TauCeti.NonabelianCechH1.comap` its pullback along $`C^n` maps, and
+  {forward}`TauCeti.NonabelianCechH1.lift` descending cohomology-invariant functions of cocycles to
+  it.
+* {forward}`TauCeti.NonabelianCechH1.instCommGroup`: for a commutative Lie group, the group of
+  classes under the pointwise product of cocycles ({forward}`TauCeti.NonabelianCechH1.mk_mul`,
+  {forward}`TauCeti.NonabelianCechH1.mk_inv`).
 
 ## References
 
-* F. Hirzebruch, *Topological Methods in Algebraic Geometry*, Springer, 1966, §3.1 (the nonabelian
+* F. Hirzebruch, _Topological Methods in Algebraic Geometry_, Springer, 1966, §3.1 (the nonabelian
   first Čech cohomology set of a covering, its refinement maps, and its functoriality under group
   homomorphisms).
 -/
@@ -94,25 +108,27 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 /-! ### Cocycles and cohomologous cocycles -/
 
 variable (IB IG n) in
-/-- A family `c i j : B → G` is a `C^n` cocycle on the cover `U` when it satisfies the cocycle
-condition `c j k b * c i j b = c i k b` on the triple overlaps and each `c i j` is `C^n` on the
-overlap `U i ∩ U j`. This is the composition convention of
-`TauCeti.fiberBundleCoreOfGroupCocycle`: `c i j` carries fibre coordinates of chart `i` to fibre
-coordinates of chart `j`. The values of `c i j` off `U i ∩ U j` are irrelevant. -/
+/-- A family $`c i j : B \to G` is a $`C^n` cocycle on the cover {lean}`U` when it satisfies the
+cocycle condition $`c(j, k, b) \cdot c(i, j, b) = c(i, k, b)` on the triple overlaps and each
+$`c(i, j)` is $`C^n` on the overlap $`U i \cap U j`. This is the composition convention of
+{name (scope := "TauCeti.Topology.FiberBundle.GroupCocycle")}`TauCeti.fiberBundleCoreOfGroupCocycle`:
+$`c(i, j)` carries fibre coordinates of chart $`i` to fibre coordinates of chart $`j`. The values of
+$`c(i, j)` off $`U i \cap U j` are irrelevant. -/
 structure IsContMDiffGroupCocycle (U : ι → Set B) (c : ι → ι → B → G) : Prop where
   mul_eq : ∀ i j k b, b ∈ U i ∩ U j ∩ U k → c j k b * c i j b = c i k b
   contMDiffOn : ∀ i j, ContMDiffOn IB IG n (c i j) (U i ∩ U j)
 
 variable (IB IG n) in
-/-- Two families `c c' : ι → ι → B → G` are `C^n`-cohomologous on the cover `U` when
-`c' i j = (h j)⁻¹ * c i j * h i` on every overlap `U i ∩ U j`, for some `0`-cochain `h` with each
-`h i` of class `C^n` on `U i`. This is how the transition functions change when the local sections
-of chart `i` are multiplied by `h i`. -/
+/-- Two families $`c c' : \iota \to \iota \to B \to G` are $`C^n`-cohomologous on the cover
+{lean}`U` when $`c'(i, j) = h(j)^{-1} \cdot c(i, j) \cdot h(i)` on every overlap $`U i \cap U j`,
+for some $`0`-cochain $`h` with each $`h(i)` of class $`C^n` on $`U(i)`. This is how the transition
+functions change when the local sections of chart $`i` are multiplied by $`h(i)`. -/
 def IsContMDiffCohomologous (U : ι → Set B) (c c' : ι → ι → B → G) : Prop :=
   ∃ h : ι → B → G, (∀ i, ContMDiffOn IB IG n (h i) (U i)) ∧
     ∀ i j b, b ∈ U i ∩ U j → c' i j b = (h j b)⁻¹ * c i j b * h i b
 
-/-- Unfolding `TauCeti.IsContMDiffCohomologous`: the families are related by a `C^n` `0`-cochain. -/
+/-- Unfolding {name}`TauCeti.IsContMDiffCohomologous`: the families are related by a $`C^n`
+$`0`-cochain. -/
 theorem isContMDiffCohomologous_iff {U : ι → Set B} {c c' : ι → ι → B → G} :
     IsContMDiffCohomologous IB IG n U c c' ↔ ∃ h : ι → B → G,
       (∀ i, ContMDiffOn IB IG n (h i) (U i)) ∧
@@ -123,21 +139,23 @@ namespace IsContMDiffGroupCocycle
 
 variable {U : ι → Set B} {c : ι → ι → B → G}
 
-/-- The constant cocycle `1`. -/
+/-- The constant cocycle $`1`. -/
 theorem one : IsContMDiffGroupCocycle IB IG n U fun _ _ _ ↦ (1 : G) :=
   ⟨fun _ _ _ _ _ ↦ mul_one 1, fun _ _ ↦ contMDiffOn_const⟩
 
-/-- The `C^n` cocycle `c` is continuous on the overlaps. -/
+/-- The $`C^n` cocycle {lean}`c` is continuous on the overlaps. -/
 theorem continuousOn (hc : IsContMDiffGroupCocycle IB IG n U c) (i j : ι) :
     ContinuousOn (c i j) (U i ∩ U j) :=
   (hc.contMDiffOn i j).continuousOn
 
-/-- On a triple overlap, `c i j` is the transition from `i` to `j` through a third chart `a`. -/
+/-- On a triple overlap, {lean}`c i j` is the transition from {lean}`i` to {lean}`j` through a third
+chart {lean}`a`. -/
 theorem eq_mul_inv (hc : IsContMDiffGroupCocycle IB IG n U c) {a i j : ι} {b : B}
     (hb : b ∈ U a ∩ U i ∩ U j) : c i j b = c a j b * (c a i b)⁻¹ :=
   eq_mul_inv_of_mul_eq (hc.mul_eq a i j b hb)
 
-/-- Restricting a cocycle along a refinement `V k ⊆ U (τ k)` gives a cocycle on `V`. -/
+/-- Restricting a cocycle along a refinement $`V(k) \subseteq U(\tau(k))` gives a cocycle on
+{lean}`V`. -/
 theorem comp (hc : IsContMDiffGroupCocycle IB IG n U c) {V : κ → Set B} (τ : κ → ι)
     (hτ : ∀ k, V k ⊆ U (τ k)) :
     IsContMDiffGroupCocycle IB IG n V fun k l ↦ c (τ k) (τ l) where
@@ -150,7 +168,7 @@ namespace IsContMDiffCohomologous
 
 variable {U : ι → Set B} {c c' c'' : ι → ι → B → G}
 
-/-- Families that agree on every overlap are cohomologous, through the constant cochain `1`. -/
+/-- Families that agree on every overlap are cohomologous, through the constant cochain $`1`. -/
 theorem of_eqOn (h : ∀ i j, EqOn (c i j) (c' i j) (U i ∩ U j)) :
     IsContMDiffCohomologous IB IG n U c c' :=
   ⟨fun _ _ ↦ 1, fun _ ↦ contMDiffOn_const, fun i j b hb ↦ by simp [h i j hb]⟩
@@ -176,8 +194,8 @@ theorem trans [LieGroup IG n G] (h : IsContMDiffCohomologous IB IG n U c c')
   refine ⟨fun i b ↦ h i b * h' i b, fun i ↦ (hh i).mul (hh' i), fun i j b hb ↦ ?_⟩
   simp [hc'c'' i j b hb, hcc' i j b hb, mul_assoc]
 
-/-- Restricting cohomologous families along a refinement `V k ⊆ U (τ k)` gives cohomologous
-families on `V`, through the restricted cochain `h ∘ τ`. -/
+/-- Restricting cohomologous families along a refinement $`V(k) \subseteq U(\tau(k))` gives
+cohomologous families on {lean}`V`, through the restricted cochain $`h \circ \tau`. -/
 theorem comp (h : IsContMDiffCohomologous IB IG n U c c') {V : κ → Set B} (τ : κ → ι)
     (hτ : ∀ k, V k ⊆ U (τ k)) :
     IsContMDiffCohomologous IB IG n V (fun k l ↦ c (τ k) (τ l)) fun k l ↦ c' (τ k) (τ l) := by
@@ -187,9 +205,9 @@ theorem comp (h : IsContMDiffCohomologous IB IG n U c c') {V : κ → Set B} (τ
 
 end IsContMDiffCohomologous
 
-/-- Two refinement maps `τ τ' : κ → ι` of `V` into `U` restrict a cocycle to cohomologous
-cocycles on `V`, through the cochain `k ↦ c (τ' k) (τ k)` of transitions between the two chosen
-charts. -/
+/-- Two refinement maps $`\tau \tau' : \kappa \to \iota` of {lean}`V` into {lean}`U` restrict a
+cocycle to cohomologous cocycles on {lean}`V`, through the cochain $`k \mapsto c (\tau' k) (\tau k)`
+of transitions between the two chosen charts. -/
 theorem IsContMDiffGroupCocycle.isContMDiffCohomologous_comp {U : ι → Set B} {c : ι → ι → B → G}
     (hc : IsContMDiffGroupCocycle IB IG n U c)
     {V : κ → Set B} (τ τ' : κ → ι) (hτ : ∀ k, V k ⊆ U (τ k)) (hτ' : ∀ k, V k ⊆ U (τ' k)) :
@@ -203,20 +221,20 @@ theorem IsContMDiffGroupCocycle.isContMDiffCohomologous_comp {U : ι → Set B} 
   rw [mul_assoc, hc.mul_eq _ _ _ b ⟨⟨hk', hk⟩, hl⟩]
   exact eq_inv_mul_of_mul_eq (hc.mul_eq _ _ _ b ⟨⟨hk', hl'⟩, hl⟩)
 
-/-! ### Nonabelian Čech `H¹` -/
+/-! ### Nonabelian Čech $`H^1` -/
 
 variable (IB IG n G) in
-/-- The relation of being `C^n`-cohomologous, on the `C^n` cocycles of the cover `U`. -/
+/-- The relation of being $`C^n`-cohomologous, on the $`C^n` cocycles of the cover {lean}`U`. -/
 def contMDiffCohomologousSetoid [LieGroup IG n G] (U : ι → Set B) :
     Setoid {c : ι → ι → B → G // IsContMDiffGroupCocycle IB IG n U c} where
   r c c' := IsContMDiffCohomologous IB IG n U c.val c'.val
   iseqv := ⟨fun c ↦ .refl c.val, .symm, .trans⟩
 
 variable (IB IG n G) in
-/-- The **nonabelian Čech `H¹`** of the cover `U` with coefficients in the `C^n` functions to the
-Lie group `G`: the `C^n` cocycles of `U` modulo the relation of being `C^n`-cohomologous. It is a
-pointed set, with base point the class of the constant cocycle `1`
-(`TauCeti.NonabelianCechH1.instOne`). -/
+/-- The *nonabelian Čech $`H^1`* of the cover {lean}`U` with coefficients in the $`C^n` functions to
+the Lie group {lean}`G`: the $`C^n` cocycles of {lean}`U` modulo the relation of being
+$`C^n`-cohomologous. It is a pointed set, with base point the class of the constant cocycle $`1`
+({forward}`TauCeti.NonabelianCechH1.instOne`). -/
 def NonabelianCechH1 [LieGroup IG n G] (U : ι → Set B) : Type _ :=
   Quotient (contMDiffCohomologousSetoid IB IG n G U)
 
@@ -224,7 +242,7 @@ namespace NonabelianCechH1
 
 variable [LieGroup IG n G] {U : ι → Set B} {V : κ → Set B} {W : ν → Set B}
 
-/-- The class of a `C^n` cocycle in the nonabelian Čech `H¹`. -/
+/-- The class of a $`C^n` cocycle in the nonabelian Čech $`H^1`. -/
 def mk (c : ι → ι → B → G) (hc : IsContMDiffGroupCocycle IB IG n U c) :
     NonabelianCechH1 IB IG n G U :=
   Quotient.mk _ ⟨c, hc⟩
@@ -241,8 +259,8 @@ theorem ind {motive : NonabelianCechH1 IB IG n G U → Prop}
     (mk : ∀ c hc, motive (mk c hc)) (x : NonabelianCechH1 IB IG n G U) : motive x :=
   Quotient.ind (fun c ↦ mk c.val c.property) x
 
-/-- Descend a function of `C^n` cocycles which is invariant under being `C^n`-cohomologous to a
-function on the nonabelian Čech `H¹`. -/
+/-- Descend a function of $`C^n` cocycles which is invariant under being $`C^n`-cohomologous to a
+function on the nonabelian Čech $`H^1`. -/
 def lift {α : Sort*} (f : ∀ c : ι → ι → B → G, IsContMDiffGroupCocycle IB IG n U c → α)
     (hf : ∀ c c' hc hc', IsContMDiffCohomologous IB IG n U c c' → f c hc = f c' hc') :
     NonabelianCechH1 IB IG n G U → α :=
@@ -255,24 +273,24 @@ theorem lift_mk {α : Sort*} (f : ∀ c : ι → ι → B → G, IsContMDiffGrou
     lift f hf (mk c hc) = f c hc :=
   (rfl)
 
-/-- `TauCeti.NonabelianCechH1.lift f hf` is the unique function on classes which is `f` on the
-class of every cocycle. -/
+/-- {lean}`TauCeti.NonabelianCechH1.lift f hf` is the unique function on classes which is {lean}`f`
+on the class of every cocycle. -/
 theorem lift_unique {α : Sort*} (f : ∀ c : ι → ι → B → G, IsContMDiffGroupCocycle IB IG n U c → α)
     (hf : ∀ c c' hc hc', IsContMDiffCohomologous IB IG n U c c' → f c hc = f c' hc')
     (g : NonabelianCechH1 IB IG n G U → α) (hg : ∀ c hc, g (mk c hc) = f c hc) :
     g = lift f hf :=
   funext <| ind hg
 
-/-- The base point of the nonabelian Čech `H¹`: the class of the constant cocycle `1`. -/
+/-- The base point of the nonabelian Čech $`H^1`: the class of the constant cocycle $`1`. -/
 instance instOne : One (NonabelianCechH1 IB IG n G U) :=
   ⟨mk (fun _ _ _ ↦ 1) .one⟩
 
-/-- The base point is the class of the constant cocycle `1`. -/
+/-- The base point is the class of the constant cocycle $`1`. -/
 theorem one_def : (1 : NonabelianCechH1 IB IG n G U) = mk (fun _ _ _ ↦ 1) .one :=
   (rfl)
 
-/-- A cocycle has trivial class exactly when it is a coboundary: `c i j = (h j)⁻¹ * h i` on the
-overlaps for a `C^n` `0`-cochain `h`. -/
+/-- A cocycle has trivial class exactly when it is a coboundary: $`c(i, j) = h(j)^{-1} \cdot h(i)`
+on the overlaps for a $`C^n` $`0`-cochain $`h`. -/
 theorem mk_eq_one_iff {c : ι → ι → B → G} {hc : IsContMDiffGroupCocycle IB IG n U c} :
     mk c hc = 1 ↔ ∃ h : ι → B → G, (∀ i, ContMDiffOn IB IG n (h i) (U i)) ∧
       ∀ i j b, b ∈ U i ∩ U j → c i j b = (h j b)⁻¹ * h i b := by
@@ -284,9 +302,11 @@ theorem mk_eq_one_iff {c : ι → ι → B → G} {hc : IsContMDiffGroupCocycle 
   · rintro ⟨h, hh, hch⟩
     exact IsContMDiffCohomologous.symm ⟨h, hh, fun i j b hb ↦ by simpa using hch i j b hb⟩
 
-/-- The **refinement map** of nonabelian Čech `H¹` along a refinement `V k ⊆ U (τ k)`: it restricts
-a cocycle `c` on `U` to the cocycle `(k, l) ↦ c (τ k) (τ l)` on `V`. By
-`TauCeti.NonabelianCechH1.refine_eq_refine` it does not depend on the choice of `τ`. -/
+/-- The *refinement map* of nonabelian Čech $`H^1` along a refinement $`V(k) \subseteq U(\tau(k))`:
+it restricts a cocycle $`c` on {lean}`U` to the cocycle $`(k, l) \mapsto c(\tau(k), \tau(l))` on
+{lean}`V`. By {forward}`TauCeti.NonabelianCechH1.refine_eq_refine` it does not depend on the choice
+of {lean}`τ`.
+-/
 def refine (τ : κ → ι) (hτ : ∀ k, V k ⊆ U (τ k)) :
     NonabelianCechH1 IB IG n G U → NonabelianCechH1 IB IG n G V :=
   Quotient.map (fun c ↦ ⟨fun k l ↦ c.val (τ k) (τ l), c.property.comp τ hτ⟩) fun _ _ h ↦ h.comp τ hτ
@@ -309,7 +329,8 @@ theorem refine_id (x : NonabelianCechH1 IB IG n G U) :
     refine id (fun _ ↦ subset_rfl) x = x :=
   ind (fun _ _ ↦ rfl) x
 
-/-- Refinement maps compose: refining along `τ` and then along `σ` is refining along `τ ∘ σ`. -/
+/-- Refinement maps compose: refining along {lean}`τ` and then along {lean}`σ` is refining along
+$`\tau \circ \sigma`. -/
 @[simp]
 theorem refine_refine (τ : κ → ι) (hτ : ∀ k, V k ⊆ U (τ k)) (σ : ν → κ)
     (hσ : ∀ m, W m ⊆ V (σ m)) (x : NonabelianCechH1 IB IG n G U) :
@@ -333,14 +354,15 @@ variable {EH HH EK HK : Type*} [NormedAddCommGroup EH] [NormedSpace 𝕜 EH] [To
   [NormedAddCommGroup EK] [NormedSpace 𝕜 EK] [TopologicalSpace HK] {IK : ModelWithCorners 𝕜 EK HK}
   {K : Type*} [Group K] [TopologicalSpace K] [ChartedSpace HK K] {U : ι → Set B} {V : κ → Set B}
 
-/-- Pushing a `C^n` cocycle forward along a `C^n` group homomorphism yields a `C^n` cocycle. -/
+/-- Pushing a $`C^n` cocycle forward along a $`C^n` group homomorphism yields a $`C^n` cocycle. -/
 theorem IsContMDiffGroupCocycle.map {c : ι → ι → B → G} (hc : IsContMDiffGroupCocycle IB IG n U c)
     (ρ : G →* H) (hρ : ContMDiff IG IH n ρ) :
     IsContMDiffGroupCocycle IB IH n U fun i j b ↦ ρ (c i j b) :=
   ⟨fun i j k b hb ↦ by rw [← map_mul, hc.mul_eq i j k b hb],
     fun i j ↦ hρ.comp_contMDiffOn (hc.contMDiffOn i j)⟩
 
-/-- Pushing `C^n`-cohomologous families forward along a `C^n` homomorphism preserves cohomology. -/
+/-- Pushing $`C^n`-cohomologous families forward along a $`C^n` homomorphism preserves cohomology.
+-/
 theorem IsContMDiffCohomologous.map {c c' : ι → ι → B → G}
     (h : IsContMDiffCohomologous IB IG n U c c') (ρ : G →* H) (hρ : ContMDiff IG IH n ρ) :
     IsContMDiffCohomologous IB IH n U (fun i j b ↦ ρ (c i j b)) fun i j b ↦ ρ (c' i j b) := by
@@ -352,27 +374,27 @@ namespace NonabelianCechH1
 
 variable [LieGroup IG n G]
 
-/-- The **pushforward** of nonabelian Čech `H¹` along a `C^n` group homomorphism `ρ : G →* H`,
-sending `[c]` to `[ρ ∘ c]`. -/
+/-- The *pushforward* of nonabelian Čech $`H^1` along a $`C^n` group homomorphism
+{lean}`ρ : G →* H`, sending $`[c]` to $`[\rho \circ c]`. -/
 def map [LieGroup IH n H] (ρ : G →* H) (hρ : ContMDiff IG IH n ρ) :
     NonabelianCechH1 IB IG n G U → NonabelianCechH1 IB IH n H U :=
   Quotient.map (fun c ↦ ⟨fun i j b ↦ ρ (c.val i j b), c.property.map ρ hρ⟩) fun _ _ h ↦ h.map ρ hρ
 
-/-- Pushforward of the class of a cocycle `c` is the class of `ρ ∘ c`. -/
+/-- Pushforward of the class of a cocycle {lean}`c` is the class of $`\rho \circ c`. -/
 @[simp] theorem map_mk [LieGroup IH n H] (ρ : G →* H) (hρ : ContMDiff IG IH n ρ)
     (c : ι → ι → B → G) (hc : IsContMDiffGroupCocycle IB IG n U c) :
     map ρ hρ (mk c hc) = mk (fun i j b ↦ ρ (c i j b)) (hc.map ρ hρ) := (rfl)
 
-/-- Pushforward along a group homomorphism preserves the distinguished trivial class `1`. -/
+/-- Pushforward along a group homomorphism preserves the distinguished trivial class $`1`. -/
 @[simp] theorem map_one [LieGroup IH n H] (ρ : G →* H) (hρ : ContMDiff IG IH n ρ) :
     map ρ hρ (1 : NonabelianCechH1 IB IG n G U) = 1 :=
   mk_eq_mk_iff.2 <| .of_eqOn fun _ _ _ _ ↦ _root_.map_one ρ
 
-/-- Pushforward along the identity homomorphism is the identity on Čech `H¹`. -/
+/-- Pushforward along the identity homomorphism is the identity on Čech $`H^1`. -/
 @[simp] theorem map_id (x : NonabelianCechH1 IB IG n G U) :
     map (MonoidHom.id G) contMDiff_id x = x := ind (fun _ _ ↦ rfl) x
 
-/-- Pushforward on Čech `H¹` is functorial under composition of `C^n` group homomorphisms. -/
+/-- Pushforward on Čech $`H^1` is functorial under composition of $`C^n` group homomorphisms. -/
 @[simp] theorem map_map [LieGroup IH n H] [LieGroup IK n K] (ρ : G →* H) (hρ : ContMDiff IG IH n ρ)
     (σ : H →* K) (hσ : ContMDiff IH IK n σ) (x : NonabelianCechH1 IB IG n G U) :
     map σ hσ (map ρ hρ x) = map (σ.comp ρ) (hσ.comp hρ) x := ind (fun _ _ ↦ rfl) x
@@ -393,10 +415,10 @@ section CommGroup
 variable {A : Type*} [CommGroup A] [TopologicalSpace A] [ChartedSpace HG A]
   {U : ι → Set B} {V : κ → Set B} {c c' d d' : ι → ι → B → A}
 
-/-- **The product of two cocycles.** For a commutative group `A` with `C^n` multiplication, the
-pointwise product of two `C^n` cocycles is a `C^n` cocycle. For a Lie group `A`, these are the
-transition functions of the tensor product of two principal `A`-bundles trivialized over the same
-cover. -/
+/-- *The product of two cocycles.* For a commutative group {lean}`A` with $`C^n` multiplication, the
+pointwise product of two $`C^n` cocycles is a $`C^n` cocycle. For a Lie group {lean}`A`, these are
+the transition functions of the tensor product of two principal {lean}`A`-bundles trivialized over
+the same cover. -/
 theorem IsContMDiffGroupCocycle.mul [ContMDiffMul IG n A]
     (hc : IsContMDiffGroupCocycle IB IG n U c) (hc' : IsContMDiffGroupCocycle IB IG n U c') :
     IsContMDiffGroupCocycle IB IG n U (c * c') where
@@ -405,8 +427,8 @@ theorem IsContMDiffGroupCocycle.mul [ContMDiffMul IG n A]
     rw [mul_mul_mul_comm, hc.mul_eq i j k b hb, hc'.mul_eq i j k b hb]
   contMDiffOn i j := (hc.contMDiffOn i j).mul (hc'.contMDiffOn i j)
 
-/-- For a commutative group `A` with `C^n` multiplication, products of cohomologous families are
-cohomologous, through the product of the cochains. -/
+/-- For a commutative group {lean}`A` with $`C^n` multiplication, products of cohomologous families
+are cohomologous, through the product of the cochains. -/
 theorem IsContMDiffCohomologous.mul [ContMDiffMul IG n A]
     (h : IsContMDiffCohomologous IB IG n U c d) (h' : IsContMDiffCohomologous IB IG n U c' d') :
     IsContMDiffCohomologous IB IG n U (c * c') (d * d') := by
@@ -418,9 +440,9 @@ theorem IsContMDiffCohomologous.mul [ContMDiffMul IG n A]
 
 variable [LieGroup IG n A]
 
-/-- **The inverse of a cocycle.** For a commutative Lie group `A`, the pointwise inverse of a
-`C^n` cocycle is a `C^n` cocycle. These are the transition functions of the principal
-`A`-bundle associated with the character `a ↦ a⁻¹`. -/
+/-- *The inverse of a cocycle.* For a commutative Lie group {lean}`A`, the pointwise inverse of a
+$`C^n` cocycle is a $`C^n` cocycle. These are the transition functions of the principal
+{lean}`A`-bundle associated with the character $`a \mapsto a^{-1}`. -/
 theorem IsContMDiffGroupCocycle.inv (hc : IsContMDiffGroupCocycle IB IG n U c) :
     IsContMDiffGroupCocycle IB IG n U c⁻¹ where
   mul_eq i j k b hb := by
@@ -428,8 +450,8 @@ theorem IsContMDiffGroupCocycle.inv (hc : IsContMDiffGroupCocycle IB IG n U c) :
     rw [← mul_inv, hc.mul_eq i j k b hb]
   contMDiffOn i j := (hc.contMDiffOn i j).inv
 
-/-- For a commutative Lie group `A`, inverses of cohomologous families are cohomologous, through
-the inverse cochain. -/
+/-- For a commutative Lie group {lean}`A`, inverses of cohomologous families are cohomologous,
+through the inverse cochain. -/
 theorem IsContMDiffCohomologous.inv (h : IsContMDiffCohomologous IB IG n U c d) :
     IsContMDiffCohomologous IB IG n U c⁻¹ d⁻¹ := by
   obtain ⟨h, hh, hcd⟩ := h
@@ -464,9 +486,9 @@ theorem mk_mul (hc : IsContMDiffGroupCocycle IB IG n U c)
 theorem mk_inv (hc : IsContMDiffGroupCocycle IB IG n U c) : (mk c hc)⁻¹ = mk c⁻¹ hc.inv :=
   (rfl)
 
-/-- **The group of classes.** For a commutative Lie group `A`, the nonabelian Čech `H¹` is a
-commutative group under the pointwise product of cocycles, with unit the base point `1`. For
-`A` the circle, the product is the tensor product of principal circle bundles trivialized over
+/-- *The group of classes.* For a commutative Lie group {lean}`A`, the nonabelian Čech $`H^1` is a
+commutative group under the pointwise product of cocycles, with unit the base point $`1`. For
+{lean}`A` the circle, the product is the tensor product of principal circle bundles trivialized over
 the cover, and the inverse is the dual bundle. -/
 instance instCommGroup : CommGroup (NonabelianCechH1 IB IG n A U) where
   one := 1
@@ -513,7 +535,7 @@ variable {EH HH : Type*} [NormedAddCommGroup EH] [NormedSpace 𝕜 EH] [Topologi
   {IH : ModelWithCorners 𝕜 EH HH} {A' : Type*} [CommGroup A'] [TopologicalSpace A']
   [ChartedSpace HH A'] [LieGroup IH n A']
 
-/-- Pushforward along a `C^n` homomorphism of commutative Lie groups is multiplicative. -/
+/-- Pushforward along a $`C^n` homomorphism of commutative Lie groups is multiplicative. -/
 @[simp]
 theorem map_mul (ρ : A →* A') (hρ : ContMDiff IG IH n ρ) (x y : NonabelianCechH1 IB IG n A U) :
     map ρ hρ (x * y) = map ρ hρ x * map ρ hρ y := by
@@ -521,7 +543,7 @@ theorem map_mul (ρ : A →* A') (hρ : ContMDiff IG IH n ρ) (x y : NonabelianC
   induction y using ind with | mk c' hc' => ?_
   simp only [mk_mul, map_mk, Pi.mul_def, _root_.map_mul]
 
-/-- Pushforward along a `C^n` homomorphism of commutative Lie groups commutes with inverses. -/
+/-- Pushforward along a $`C^n` homomorphism of commutative Lie groups commutes with inverses. -/
 @[simp]
 theorem map_inv (ρ : A →* A') (hρ : ContMDiff IG IH n ρ) (x : NonabelianCechH1 IB IG n A U) :
     map ρ hρ x⁻¹ = (map ρ hρ x)⁻¹ := by
@@ -530,8 +552,8 @@ theorem map_inv (ρ : A →* A') (hρ : ContMDiff IG IH n ρ) (x : NonabelianCec
 
 end Map
 
-/-- **The inverse is the pushforward along inversion.** For a commutative Lie group `A`, pushing a
-class forward along the homomorphism `a ↦ a⁻¹` gives its inverse. -/
+/-- *The inverse is the pushforward along inversion.* For a commutative Lie group {lean}`A`, pushing
+a class forward along the homomorphism $`a \mapsto a^{-1}` gives its inverse. -/
 @[simp]
 theorem map_invMonoidHom (x : NonabelianCechH1 IB IG n A U) :
     map invMonoidHom (contMDiff_inv IG n) x = x⁻¹ := by
@@ -545,7 +567,7 @@ end NonabelianCechH1
 
 end CommGroup
 
-/-! ### Pullback along `C^n` maps -/
+/-! ### Pullback along $`C^n` maps -/
 
 section Comap
 
@@ -557,15 +579,15 @@ variable {EB' HB' EB'' HB'' : Type*} [NormedAddCommGroup EB'] [NormedSpace 𝕜 
   {IH : ModelWithCorners 𝕜 EH HH} {H : Type*} [Group H] [TopologicalSpace H] [ChartedSpace HH H]
   {U : ι → Set B} {f : B' → B}
 
-/-- Pulling a `C^n` cocycle on `U` back along a `C^n` map `f` yields a `C^n` cocycle on the
-inverse-image cover `f⁻¹(U i)`. -/
+/-- Pulling a $`C^n` cocycle on {lean}`U` back along a $`C^n` map {lean}`f` yields a $`C^n` cocycle
+on the inverse-image cover $`f^{-1}(U i)`. -/
 theorem IsContMDiffGroupCocycle.comap {c : ι → ι → B → G}
     (hc : IsContMDiffGroupCocycle IB IG n U c) (hf : ContMDiff IB' IB n f) :
     IsContMDiffGroupCocycle IB' IG n (fun i ↦ f ⁻¹' U i) fun i j b ↦ c i j (f b) :=
   ⟨fun i j k b hb ↦ hc.mul_eq i j k (f b) hb,
     fun i j ↦ (hc.contMDiffOn i j).comp hf.contMDiffOn fun _ hb ↦ hb⟩
 
-/-- Pulling `C^n`-cohomologous families back along a `C^n` map preserves cohomology. -/
+/-- Pulling $`C^n`-cohomologous families back along a $`C^n` map preserves cohomology. -/
 theorem IsContMDiffCohomologous.comap {c c' : ι → ι → B → G}
     (h : IsContMDiffCohomologous IB IG n U c c') (hf : ContMDiff IB' IB n f) :
     IsContMDiffCohomologous IB' IG n (fun i ↦ f ⁻¹' U i) (fun i j b ↦ c i j (f b))
@@ -578,13 +600,14 @@ namespace NonabelianCechH1
 
 variable [LieGroup IG n G]
 
-/-- The **pullback** of nonabelian Čech `H¹` along a `C^n` map `f : B' → B`, sending the class of a
-cocycle `c` on `U` to the class of `c ∘ f` on the inverse-image cover `f⁻¹(U i)`. -/
+/-- The *pullback* of nonabelian Čech $`H^1` along a $`C^n` map $`f : B' \to B`, sending the class
+of a cocycle $`c` on {lean}`U` to the class of $`c \circ f` on the inverse-image cover
+$`f^{-1}(U i)`. -/
 def comap (hf : ContMDiff IB' IB n f) :
     NonabelianCechH1 IB IG n G U → NonabelianCechH1 IB' IG n G fun i ↦ f ⁻¹' U i :=
   Quotient.map (fun c ↦ ⟨fun i j b ↦ c.val i j (f b), c.property.comap hf⟩) fun _ _ h ↦ h.comap hf
 
-/-- Pullback of the class of a cocycle `c` is the class of `c ∘ f`. -/
+/-- Pullback of the class of a cocycle {lean}`c` is the class of $`c \circ f`. -/
 @[simp] theorem comap_mk (hf : ContMDiff IB' IB n f) (c : ι → ι → B → G)
     (hc : IsContMDiffGroupCocycle IB IG n U c) :
     comap hf (mk c hc) = mk (fun i j b ↦ c i j (f b)) (hc.comap hf) := (rfl)
@@ -597,7 +620,8 @@ def comap (hf : ContMDiff IB' IB n f) :
 @[simp] theorem comap_id (x : NonabelianCechH1 IB IG n G U) :
     comap (contMDiff_id (I := IB)) x = x := ind (fun _ _ ↦ rfl) x
 
-/-- Pullbacks compose: pulling back along `f` and then along `g` is pulling back along `f ∘ g`. -/
+/-- Pullbacks compose: pulling back along {lean}`f` and then along {lean}`g` is pulling back along
+$`f \circ g`. -/
 @[simp] theorem comap_comap (hf : ContMDiff IB' IB n f) {g : B'' → B'}
     (hg : ContMDiff IB'' IB' n g) (x : NonabelianCechH1 IB IG n G U) :
     comap hg (comap hf x) = comap (hf.comp hg) x := ind (fun _ _ ↦ rfl) x
@@ -608,7 +632,7 @@ theorem comap_refine {V : κ → Set B} (τ : κ → ι) (hτ : ∀ k, V k ⊆ U
     comap hf (refine τ hτ x) = refine τ (fun k ↦ Set.preimage_mono (f := f) (hτ k)) (comap hf x) :=
   ind (fun _ _ ↦ rfl) x
 
-/-- Pullback along a `C^n` map commutes with pushforward along a `C^n` group homomorphism. -/
+/-- Pullback along a $`C^n` map commutes with pushforward along a $`C^n` group homomorphism. -/
 theorem comap_map [LieGroup IH n H] (hf : ContMDiff IB' IB n f) (ρ : G →* H)
     (hρ : ContMDiff IG IH n ρ) (x : NonabelianCechH1 IB IG n G U) :
     comap hf (map ρ hρ x) = map ρ hρ (comap hf x) :=

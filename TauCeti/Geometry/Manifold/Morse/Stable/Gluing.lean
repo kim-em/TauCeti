@@ -9,78 +9,91 @@ public import TauCeti.Analysis.Calculus.Morse.Gluing.TransverseDisc
 public import TauCeti.Geometry.Manifold.Morse.Stable.Transversality
 public import TauCeti.Geometry.Manifold.TransverseDisc
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Model-flow gluing of broken pseudo-gradient trajectories in a Morse box
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition, and `p`, `x`, `r` critical points with
-`ind p > ind x > ind r`. In the split coordinates `(u, v)` (contracting and expanding) of a Morse
-chart `φ` at `x`, the model flow is the split hyperbolic flow `(u, v) ↦ (e^{-t} u, e^t v)`. It is
-the flow of `X` only in a Morse chart in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`, such as the
-chart given by the definition of an adapted pseudo-gradient; the results here hold for an arbitrary
-Morse chart and are stated for the model flow. A broken trajectory from `p` to `r` through `x`
-enters the box `‖u‖ ≤ ε, ‖v‖ ≤ ε` along the stable manifold of `x` and leaves it along the
-unstable manifold.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f` satisfying the Morse–Smale condition, and $`p`, $`x`, $`r` critical points with
+$`\operatorname{ind}(p) > \operatorname{ind}(x) > \operatorname{ind}(r)`. In the split coordinates
+$`(u, v)` (contracting and expanding) of a Morse chart $`\varphi` at $`x`, the model flow is the
+split hyperbolic flow $`(u, v) \mapsto (e^{-t} u, e^t v)`. It is the flow of $`X` only in a Morse
+chart in which $`X` is the linear field $`z \mapsto (-w_i z_i)_i`, such as the chart given by the
+definition of an adapted pseudo-gradient; the results here hold for an arbitrary Morse chart and are
+stated for the model flow. A broken trajectory from $`p` to $`r` through $`x` enters the box
+$`\|u\| \le \varepsilon, \|v\| \le \varepsilon` along the stable manifold of $`x` and leaves it
+along the unstable manifold.
 
 The gluing theorems in the split model take as input discs through the entrance and exit points:
-`TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt` a disc whose expanding
-component has invertible derivative and one whose contracting component has invertible derivative,
-and `TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt` families of
+{name}`TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt` a disc whose
+expanding component has invertible derivative and one whose contracting component has invertible
+derivative, and
+{name}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt` families of
 such discs, given as discs with a parameter. This file supplies them:
 
-* the level cut `W^u(p) ∩ {f = c}` through the entrance point is a disc of dimension `ind p - 1`
-  whose expanding component has surjective derivative, because `W^u(p)` and `W^s(x)` are
-  transverse and `X`, tangent to both, is not tangent to the level. The kernel of that derivative
-  has dimension `ind p - ind x - 1`, that of the family of trajectories from `p` to `x`; it is zero
-  when `ind p = ind x + 1`, and the derivative is then invertible;
-* dually, the level cut `W^s(r) ∩ {f = c}` through the exit point is a disc whose contracting
-  component has surjective derivative, with kernel of dimension `ind x - ind r - 1`.
+* the level cut $`W^u(p) \cap \{f = c\}` through the entrance point is a disc of dimension
+  $`\operatorname{ind}(p) - 1` whose expanding component has surjective derivative, because
+  $`W^u(p)` and $`W^s(x)` are transverse and $`X`, tangent to both, is not tangent to the level. The
+  kernel of that derivative has dimension $`\operatorname{ind}(p) - \operatorname{ind}(x) - 1`, that
+  of the family of trajectories from $`p` to $`x`; it is zero when
+  $`\operatorname{ind}(p) = \operatorname{ind}(x) + 1`, and the derivative is then invertible;
+* dually, the level cut $`W^s(r) \cap \{f = c\}` through the exit point is a disc whose contracting
+  component has surjective derivative, with kernel of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`.
 
 These are instances of
-`TauCeti.exists_param_inter_preimage_surjective_of_span_mtangentConeAt_sup_eq_top`. A complement of
-the kernel parametrizes each disc as a family of transverse discs
-(`ContinuousLinearMap.exists_isInvertible_prod_of_surjective`), and the parameter of a point of a
-level cut is determined by the model orbit through it, since in the chart `f - f x` is half of
-`Σᵢ uᵢ² - Σⱼ vⱼ²`, which strictly decreases along the model orbits
-(`TauCeti.MorseChart.eq_of_splitQuadraticFlow_eq`). Feeding both families to the model gluing
-theorem shows that, in the split coordinates, the model-flow orbits from `W^u(p)` to `W^s(r)` near
-the broken one, together with the broken ones, form a product of `[0, r₀]` with a ball of dimension
-`ind p - ind r - 2`, whose face at `0` consists of the broken pairs. This is the local model of a
-collar of the compactified space of trajectories from `p` to `r` along its face of trajectories
-broken once at `x`. When `ind p = ind x + 1 = ind r + 2` the ball is a point, and the orbits form a
-half-open arc whose closure adds exactly the broken trajectory and is homeomorphic to a closed
-interval: the local model at the broken trajectories of the compactified space of index-two
-trajectories. Assembling these local models into a manifold with corners is not done here.
+{name}`TauCeti.exists_param_inter_preimage_surjective_of_span_mtangentConeAt_sup_eq_top`. A
+complement of the kernel parametrizes each disc as a family of transverse discs
+({name}`ContinuousLinearMap.exists_isInvertible_prod_of_surjective`), and the parameter of a point
+of a level cut is determined by the model orbit through it, since in the chart $`f - f(x)` is half
+of $`\Sigma_i u_i^2 - \Sigma_j v_j^2`, which strictly decreases along the model orbits
+({forward}`TauCeti.MorseChart.eq_of_splitQuadraticFlow_eq`). Feeding both families to the model
+gluing theorem shows that, in the split coordinates, the model-flow orbits from $`W^u(p)` to
+$`W^s(r)` near the broken one, together with the broken ones, form a product of $`[0, r_0]` with a
+ball of dimension $`\operatorname{ind}(p) - \operatorname{ind}(r) - 2`, whose face at $`0` consists
+of the broken pairs. This is the local model of a collar of the compactified space of trajectories
+from $`p` to $`r` along its face of trajectories broken once at $`x`. When
+$`\operatorname{ind}(p) = \operatorname{ind}(x) + 1 = \operatorname{ind}(r) + 2` the ball is a
+point, and the orbits form a half-open arc whose closure adds exactly the broken trajectory and is
+homeomorphic to a closed interval: the local model at the broken trajectories of the compactified
+space of index-two trajectories. Assembling these local models into a manifold with corners is not
+done here.
 
 ## Main results
 
-In the namespace `TauCeti.MorseChart`:
+In the namespace {name}`TauCeti.MorseChart`:
 
-* `eq_of_splitQuadraticFlow_eq`: a model orbit meets a level of `f` at most once.
-* `exists_mem_nhds_eq_of_splitQuadraticFlow_eq`: the parameter of a point of a parametrized level
-  cut is determined by the model orbit through it.
-* `continuousAt_splitQuadraticFlow_splitEntryTime`, `continuousAt_splitQuadraticFlow_splitExitTime`:
+* {forward (full := TauCeti.MorseChart.eq_of_splitQuadraticFlow_eq)}`eq_of_splitQuadraticFlow_eq`: a
+  model orbit meets a level of $`f` at most once.
+* {forward (full := TauCeti.MorseChart.exists_mem_nhds_eq_of_splitQuadraticFlow_eq)}`exists_mem_nhds_eq_of_splitQuadraticFlow_eq`:
+  the parameter of a point of a parametrized level cut is determined by the model orbit through it.
+* {forward (full := TauCeti.MorseChart.continuousAt_splitQuadraticFlow_splitEntryTime)}`continuousAt_splitQuadraticFlow_splitEntryTime`,
+  {forward (full := TauCeti.MorseChart.continuousAt_splitQuadraticFlow_splitExitTime)}`continuousAt_splitQuadraticFlow_splitExitTime`:
   the entrance and exit points of the model orbit through a point depend continuously on it.
-* `eq_of_mapClusterPt_of_tendsto_splitQuadraticFlow`: a cluster point on the level of a point `m₀`
-  of points whose model orbits converge to that of `m₀` is `m₀`.
+* {forward (full := TauCeti.MorseChart.eq_of_mapClusterPt_of_tendsto_splitQuadraticFlow)}`eq_of_mapClusterPt_of_tendsto_splitQuadraticFlow`:
+  a cluster point on the level of a point $`m_0` of points whose model orbits converge to that of
+  $`m_0` is $`m_0`.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.exists_unstableSet_level_param_of_ne`,
-  `IsMorseSmale.exists_unstableSet_level_param`: the entrance disc in `W^u(p)`, in any index
-  difference and in index difference one.
-* `IsMorseSmale.exists_stableSet_level_param_of_ne`, `IsMorseSmale.exists_stableSet_level_param`:
-  the exit disc in `W^s(r)`.
-* `IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs`: the chart `[0, r₀] × S` of
-  model-flow glued trajectories near once-broken trajectories, in any index differences, in the
-  split coordinates of a Morse chart.
-* `IsMorseSmale.exists_homeomorph_closure_splitGluingPairs`: the closed interval chart, in index
-  differences one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_unstableSet_level_param_of_ne)}`IsMorseSmale.exists_unstableSet_level_param_of_ne`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_unstableSet_level_param)}`IsMorseSmale.exists_unstableSet_level_param`:
+  the entrance disc in $`W^u(p)`, in any index difference and in index difference one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_stableSet_level_param_of_ne)}`IsMorseSmale.exists_stableSet_level_param_of_ne`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_stableSet_level_param)}`IsMorseSmale.exists_stableSet_level_param`:
+  the exit disc in $`W^s(r)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs)}`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs`:
+  the chart $`[0, r_0] \times S` of model-flow glued trajectories near once-broken trajectories, in
+  any index differences, in the split coordinates of a Morse chart.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_splitGluingPairs)}`IsMorseSmale.exists_homeomorph_closure_splitGluingPairs`:
+  the closed interval chart, in index differences one.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -100,13 +113,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace MorseChart
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **A model orbit meets a level of `f` once.** In a Morse chart `φ` at `x`, let `w` and `w'` be
-points of the chart on a common level of `f`. If their split coordinates lie on a common orbit of
-the split hyperbolic flow `(u, v) ↦ (e^{-t} u, e^t v)`, then `w = w'`. Indeed, in the split
-coordinates `(u, v)` the function `f - f x` is half of `Σᵢ uᵢ² - Σⱼ vⱼ²`
-(`TauCeti.MorseChart.apply_toChart_symm_coord_symm_splitCoord_symm`), and along the orbit of a
+/-- *A model orbit meets a level of {lean}`f` once.* In a Morse chart {lean}`φ` at {lean}`x`, let
+{lean}`w` and {lean}`w'` be points of the chart on a common level of {lean}`f`. If their split
+coordinates lie on a common orbit of the split hyperbolic flow $`(u, v) \mapsto (e^{-t} u, e^t v)`,
+then $`w = w'`. Indeed, in the split coordinates $`(u, v)` the function $`f - f(x)` is half of
+$`\Sigma_i u_i^2 - \Sigma_j v_j^2`
+({name}`TauCeti.MorseChart.apply_toChart_symm_coord_symm_splitCoord_symm`), and along the orbit of a
 point other than the centre this quadratic form is strictly decreasing
-(`TauCeti.strictAnti_sum_sq_sub_sum_sq_splitQuadraticFlow`); the orbit of the centre is the centre.
+({name}`TauCeti.strictAnti_sum_sq_sub_sum_sq_splitQuadraticFlow`); the orbit of the centre is the
+centre.
 -/
 theorem eq_of_splitQuadraticFlow_eq (φ : MorseChart E f x) {w w' : M}
     (hw : w ∈ φ.toChart.source) (hw' : w' ∈ φ.toChart.source) (hf : f w = f w') {t t' : ℝ}
@@ -148,12 +163,12 @@ theorem eq_of_splitQuadraticFlow_eq (φ : MorseChart E f x) {w w' : M}
   exact congrArg (fun z ↦ φ.toChart.symm (φ.coord.symm (φ.splitCoord.symm z))) hab'
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **Model orbits determine the parameters of a level cut.** Let `ι` parametrize, near `0`, a
-subset `S` of a level of `f` through a point `ι 0` of a Morse chart `φ` at `x`, and be injective
-near `0`. Then near `0` the parameters are sent into any prescribed neighbourhood `U`
-of `ι 0`, into `S` and into the level, and a parameter is determined by the orbit of the split
-hyperbolic flow through the split coordinates of its point
-(`TauCeti.MorseChart.eq_of_splitQuadraticFlow_eq`). This is the hypothesis of the gluing of
+/-- *Model orbits determine the parameters of a level cut.* Let {lean}`ι` parametrize, near $`0`, a
+subset {lean}`S` of a level of {lean}`f` through a point {lean}`ι 0` of a Morse chart {lean}`φ` at
+{lean}`x`, and be injective near $`0`. Then near $`0` the parameters are sent into any prescribed
+neighbourhood {lean}`U` of {lean}`ι 0`, into {lean}`S` and into the level, and a parameter is
+determined by the orbit of the split hyperbolic flow through the split coordinates of its point
+({name}`TauCeti.MorseChart.eq_of_splitQuadraticFlow_eq`). This is the hypothesis of the gluing of
 families of transverse discs that the entrance or exit point of an orbit through a disc determines
 its parameter. -/
 theorem exists_mem_nhds_eq_of_splitQuadraticFlow_eq (φ : MorseChart E f x) {F : Type*}
@@ -176,9 +191,9 @@ theorem exists_mem_nhds_eq_of_splitQuadraticFlow_eq (φ : MorseChart E f x) {F :
       hz'.2.2.2 (hz.2.1.2.trans hz'.2.1.2.symm) h)⟩
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The entrance point into the box of radius `ε` of the model orbit through the split coordinates
-of a point of a Morse chart depends continuously on the point, where the contracting coordinate
-does not vanish. -/
+/-- The entrance point into the box of radius {lean}`ε` of the model orbit through the split
+coordinates of a point of a Morse chart depends continuously on the point, where the contracting
+coordinate does not vanish. -/
 theorem continuousAt_splitQuadraticFlow_splitEntryTime (φ : MorseChart E f x) {ε : ℝ}
     (hε : 0 < ε) {w : M} (hw : w ∈ φ.toChart.source)
     (hu : (φ.splitCoord (φ.coord (φ.toChart w))).fst ≠ 0) :
@@ -195,8 +210,8 @@ theorem continuousAt_splitQuadraticFlow_splitEntryTime (φ : MorseChart E f x) {
     splitQuadraticFlow.cont'.continuousAt (ht.prodMk hΦ)
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The exit point from the box of radius `ε` of the model orbit through the split coordinates of
-a point of a Morse chart depends continuously on the point, where the expanding coordinate does
+/-- The exit point from the box of radius {lean}`ε` of the model orbit through the split coordinates
+of a point of a Morse chart depends continuously on the point, where the expanding coordinate does
 not vanish. -/
 theorem continuousAt_splitQuadraticFlow_splitExitTime (φ : MorseChart E f x) {ε : ℝ}
     (hε : 0 < ε) {w : M} (hw : w ∈ φ.toChart.source)
@@ -214,11 +229,12 @@ theorem continuousAt_splitQuadraticFlow_splitExitTime (φ : MorseChart E f x) {�
     splitQuadraticFlow.cont'.continuousAt (ht.prodMk hΦ)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **A cluster point on a level, with the model orbit of a point on that level, is that point.**
-Let points `u a` of a Morse chart `φ` eventually lie in a closed set `U` of the chart, on which the
-point `splitQuadraticFlow (T z) z` of the model orbit through the split coordinates `z` of a point
-depends continuously on it, and let these points of the model orbits through the `u a` converge to
-the one through `m₀`. Then a cluster point of the `u a` on the level of `m₀` is `m₀`. -/
+/-- *A cluster point on a level, with the model orbit of a point on that level, is that point.* Let
+points $`u(a)` of a Morse chart {lean}`φ` eventually lie in a closed set {lean}`U` of the chart, on
+which the point $`\operatorname{splitQuadraticFlow}(T(z), z)` of the model orbit through the split
+coordinates $`z` of a point depends continuously on it, and let these points of the model orbits
+through the $`u(a)` converge to the one through {lean}`m₀`. Then a cluster point of the $`u(a)` on
+the level of {lean}`m₀` is {lean}`m₀`. -/
 theorem eq_of_mapClusterPt_of_tendsto_splitQuadraticFlow (φ : MorseChart E f x) {α : Type*}
     {l : Filter α} {u : α → M} {m m₀ : M} {U : Set M}
     (T : WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ)) → ℝ)
@@ -240,16 +256,17 @@ end MorseChart
 
 namespace IsAdaptedPseudoGradient
 
-/-- **The entrance disc of an unstable manifold, in any index difference.** Let `x` be a critical
-point with Morse chart `φ`, and `p ≠ x` a critical point, for a Morse–Smale adapted
-pseudo-gradient. Let `y` be a point of a trajectory from `p` to `x` in the chart, near which the
-stable manifold of `x` lies in the contracting coordinates of `φ` (the second split coordinate
-vanishes). Then the level cut `W^u(p) ∩ {f = f y}`, of dimension `ind p - 1`, is near `y` a disc
-whose split coordinates have a derivative `ψ'` at `y` with surjective expanding component: there is
-a parametrization `ι` of it with `ι 0 = y`, injective near `0` and reaching every point of the cut
-near `y` from small parameters, whose split coordinates are strictly differentiable at `0` with
-derivative `ψ'`. By rank–nullity the kernel of the expanding component of `ψ'` has dimension
-`ind p - ind x - 1`. -/
+/-- *The entrance disc of an unstable manifold, in any index difference.* Let {lean}`x` be a
+critical point with Morse chart {lean}`φ`, and $`p \ne x` a critical point, for a Morse–Smale
+adapted pseudo-gradient. Let {lean}`y` be a point of a trajectory from {lean}`p` to {lean}`x` in the
+chart, near which the stable manifold of {lean}`x` lies in the contracting coordinates of {lean}`φ`
+(the second split coordinate vanishes). Then the level cut $`W^u(p) \cap \{f = f(y)\}`, of dimension
+$`\operatorname{ind}(p) - 1`, is near {lean}`y` a disc whose split coordinates have a derivative
+$`\psi'` at {lean}`y` with surjective expanding component: there is a parametrization $`\iota` of it
+with $`\iota 0 = y`, injective near $`0` and reaching every point of the cut near {lean}`y` from
+small parameters, whose split coordinates are strictly differentiable at $`0` with derivative
+$`\psi'`. By rank–nullity the kernel of the expanding component of $`\psi'` has dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(x) - 1`. -/
 theorem IsMorseSmale.exists_unstableSet_level_param_of_ne {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p : M} (hpx : p ≠ x)
     (φ : MorseChart E f x) (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet x)
@@ -291,14 +308,15 @@ theorem IsMorseSmale.exists_unstableSet_level_param_of_ne {hX : IsAdaptedPseudoG
   · rwa [← ContinuousLinearMap.comp_assoc]
   · rw [hdim, hX.finrank_span_mtangentConeAt_unstableSet hf hy.1]
 
-/-- **The entrance disc of an unstable manifold.** Let `x` be a critical point with Morse chart
-`φ`, and `p` a critical point of index `ind x + 1`, for a Morse–Smale adapted pseudo-gradient. Let
-`y` be a point of a trajectory from `p` to `x` in the chart, near which the stable manifold of `x`
-lies in the contracting coordinates of `φ` (the second split coordinate vanishes). Then the level
-cut `W^u(p) ∩ {f = f y}` is, near `y`, a disc transverse to the stable set of the model flow: there
-is a parametrization `ι` of it with `ι 0 = y`, reaching every point of the cut near `y` from small
-parameters, whose split coordinates are strictly differentiable at `0` with derivative `ψ'`
-such that the expanding component of `ψ'` is invertible. -/
+/-- *The entrance disc of an unstable manifold.* Let {lean}`x` be a critical point with Morse chart
+{lean}`φ`, and {lean}`p` a critical point of index $`\operatorname{ind}(x) + 1`, for a Morse–Smale
+adapted pseudo-gradient. Let {lean}`y` be a point of a trajectory from {lean}`p` to {lean}`x` in the
+chart, near which the stable manifold of {lean}`x` lies in the contracting coordinates of {lean}`φ`
+(the second split coordinate vanishes). Then the level cut $`W^u(p) \cap \{f = f(y)\}` is, near
+{lean}`y`, a disc transverse to the stable set of the model flow: there is a parametrization
+$`\iota` of it with $`\iota 0 = y`, reaching every point of the cut near {lean}`y` from small
+parameters, whose split coordinates are strictly differentiable at $`0` with derivative $`\psi'`
+such that the expanding component of $`\psi'` is invertible. -/
 theorem IsMorseSmale.exists_unstableSet_level_param {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x + 1)
@@ -323,16 +341,17 @@ theorem IsMorseSmale.exists_unstableSet_level_param {hX : IsAdaptedPseudoGradien
   exact ⟨F, ι, ψ', hι0, hι, hιs, hd,
     (ContinuousLinearMap.isInvertible_iff_surjective_of_finrank_eq hdim').2 hsurj, hexh⟩
 
-/-- **The exit disc of a stable manifold, in any index difference.** Let `x` be a critical point
-with Morse chart `φ`, and `r ≠ x` a critical point, for a Morse–Smale adapted pseudo-gradient. Let
-`y` be a point of a trajectory from `x` to `r` in the chart, near which the unstable manifold of
-`x` lies in the expanding coordinates of `φ` (the first split coordinate vanishes). Then the level
-cut `W^s(r) ∩ {f = f y}`, of dimension `dim M - ind r - 1`, is near `y` a disc whose split
-coordinates have a derivative `ψ'` at `y` with surjective contracting component: there is a
-parametrization `ι` of it with `ι 0 = y`, injective near `0` and reaching every point of the cut
-near `y` from small parameters, whose split coordinates are strictly differentiable at `0` with
-derivative `ψ'`. By rank–nullity the kernel of the contracting component of `ψ'` has dimension
-`ind x - ind r - 1`. -/
+/-- *The exit disc of a stable manifold, in any index difference.* Let {lean}`x` be a critical point
+with Morse chart {lean}`φ`, and $`r \ne x` a critical point, for a Morse–Smale adapted
+pseudo-gradient. Let {lean}`y` be a point of a trajectory from {lean}`x` to {lean}`r` in the chart,
+near which the unstable manifold of {lean}`x` lies in the expanding coordinates of {lean}`φ` (the
+first split coordinate vanishes). Then the level cut $`W^s(r) \cap \{f = f(y)\}`, of dimension
+$`\dim M - \operatorname{ind}(r) - 1`, is near {lean}`y` a disc whose split coordinates have a
+derivative $`\psi'` at {lean}`y` with surjective contracting component: there is a parametrization
+$`\iota` of it with $`\iota 0 = y`, injective near $`0` and reaching every point of the cut near
+{lean}`y` from small parameters, whose split coordinates are strictly differentiable at $`0` with
+derivative $`\psi'`. By rank–nullity the kernel of the contracting component of $`\psi'` has
+dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`. -/
 theorem IsMorseSmale.exists_stableSet_level_param_of_ne {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {r : M} (hxr : x ≠ r)
     (φ : MorseChart E f x) (hy : y ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet r)
@@ -374,14 +393,15 @@ theorem IsMorseSmale.exists_stableSet_level_param_of_ne {hX : IsAdaptedPseudoGra
   · rwa [← ContinuousLinearMap.comp_assoc]
   · rw [hdim, hX.finrank_span_mtangentConeAt_stableSet_add_manifoldMorseIndex hy.2]
 
-/-- **The exit disc of a stable manifold.** Let `x` be a critical point with Morse chart `φ`, and
-`r` a critical point of index `ind x - 1`, for a Morse–Smale adapted pseudo-gradient. Let `y` be a
-point of a trajectory from `x` to `r` in the chart, near which the unstable manifold of `x` lies in
-the expanding coordinates of `φ` (the first split coordinate vanishes). Then the level cut
-`W^s(r) ∩ {f = f y}` is, near `y`, a disc transverse to the unstable set of the model flow: there is
-a parametrization `ι` of it with `ι 0 = y`, reaching every point of the cut near `y` from small
-parameters, whose split coordinates are strictly differentiable at `0` with derivative `ψ'`
-such that the contracting component of `ψ'` is invertible. -/
+/-- *The exit disc of a stable manifold.* Let {lean}`x` be a critical point with Morse chart
+{lean}`φ`, and {lean}`r` a critical point of index $`\operatorname{ind}(x) - 1`, for a Morse–Smale
+adapted pseudo-gradient. Let {lean}`y` be a point of a trajectory from {lean}`x` to {lean}`r` in the
+chart, near which the unstable manifold of {lean}`x` lies in the expanding coordinates of {lean}`φ`
+(the first split coordinate vanishes). Then the level cut $`W^s(r) \cap \{f = f(y)\}` is, near
+{lean}`y`, a disc transverse to the unstable set of the model flow: there is a parametrization
+$`\iota` of it with $`\iota 0 = y`, reaching every point of the cut near {lean}`y` from small
+parameters, whose split coordinates are strictly differentiable at $`0` with derivative $`\psi'`
+such that the contracting component of $`\psi'` is invertible. -/
 theorem IsMorseSmale.exists_stableSet_level_param {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {r : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f r + 1)
@@ -406,41 +426,46 @@ theorem IsMorseSmale.exists_stableSet_level_param {hX : IsAdaptedPseudoGradient 
   exact ⟨F, ι, ψ', hι0, hι, hιs, hd,
     (ContinuousLinearMap.isInvertible_iff_surjective_of_finrank_eq hdim').2 hsurj, hexh⟩
 
-/-- **Gluing once-broken trajectories in a Morse box, in any index difference.** Let `p`, `x`, `r`
-be critical points of a Morse function with `ind p = ind x + m₁ + 1` and `ind x = ind r + m₂ + 1`,
-with a Morse–Smale adapted pseudo-gradient and a Morse chart `φ` at `x`. Consider a broken
-trajectory from `p` to `r` through `x`, entering the box `‖u‖ ≤ ε, ‖v‖ ≤ ε` of the split
-coordinates `(u, v)` of `φ` at a point `y₁` of `W^u(p) ∩ W^s(x)` on the entrance face `‖u‖ = ε`,
-and leaving it at a point `y₂` of `W^u(x) ∩ W^s(r)` on the exit face `‖v‖ = ε`, where the stable
-and unstable manifolds of `x` lie in the corresponding coordinate subspaces.
+/-- *Gluing once-broken trajectories in a Morse box, in any index difference.* Let {lean}`p`,
+{lean}`x`, {lean}`r` be critical points of a Morse function with
+$`\operatorname{ind}(p) = \operatorname{ind}(x) + m_1 + 1` and
+$`\operatorname{ind}(x) = \operatorname{ind}(r) + m_2 + 1`, with a Morse–Smale adapted
+pseudo-gradient and a Morse chart {lean}`φ` at {lean}`x`. Consider a broken trajectory from
+{lean}`p` to {lean}`r` through {lean}`x`, entering the box
+$`\|u\| \le \varepsilon, \|v\| \le \varepsilon` of the split coordinates $`(u, v)` of {lean}`φ` at a
+point {lean}`y₁` of $`W^u(p) \cap W^s(x)` on the entrance face $`\|u\| = \varepsilon`, and leaving
+it at a point {lean}`y₂` of $`W^u(x) \cap W^s(r)` on the exit face $`\|v\| = \varepsilon`, where the
+stable and unstable manifolds of {lean}`x` lie in the corresponding coordinate subspaces.
 
-The parameters `s ∈ ℝ^m₁` and `t ∈ ℝ^m₂` play the role of the trajectories from `p` to `x` and
-from `x` to `r` near the two pieces. The theorem provides maps `g` and `k`, describing in the split
-coordinates the graphs `v ↦ (g (s, v), v)` in the entrance face and `u ↦ (u, k (t, u))` in the
-exit face, with `g 0` and `k 0` the nonzero split coordinates of `y₁` and `y₂`. For a small closed
-ball `S` of parameters `(s, t)`:
+The parameters $`s \in \mathbb{R}^m_1` and $`t \in \mathbb{R}^m_2` play the role of the trajectories
+from {lean}`p` to {lean}`x` and from {lean}`x` to {lean}`r` near the two pieces. The theorem
+provides maps $`g` and $`k`, describing in the split coordinates the graphs
+$`v \mapsto (g (s, v), v)` in the entrance face and $`u \mapsto (u, k (t, u))` in the exit face,
+with $`g(0)` and $`k(0)` the nonzero split coordinates of {lean}`y₁` and {lean}`y₂`. For a small
+closed ball $`S` of parameters $`(s, t)`:
 
-* the closure of the union over `(s, t) ∈ S` of the arcs
-  `splitGluingPairs ε r₀ (g (s, ·)) (k (t, ·))` of entrance and exit points joined by the model
-  passage map is homeomorphic to `[0, r₀] × S`,
-  with the gluing coordinate `‖v‖ / ε` of the entrance point as first inverse coordinate, a pair of
-  the arc of `(s, t)` at positive gluing coordinate, and the broken pair
-  `((g (s, 0), 0), (0, k (t, 0)))` at gluing coordinate `0`;
+* the closure of the union over $`(s, t) \in S` of the arcs
+  $`\operatorname{splitGluingPairs}(\varepsilon, r_0, g(s, \cdot), k(t, \cdot))` of entrance and
+  exit points joined by the model passage map is homeomorphic to $`[0, r_0] \times S`, with the
+  gluing coordinate $`\|v\| / \varepsilon` of the entrance point as first inverse coordinate, a pair
+  of the arc of $`(s, t)` at positive gluing coordinate, and the broken pair
+  $`((g(s, 0), 0), (0, k(t, 0)))` at gluing coordinate $`0`;
 * the closure adds exactly these broken pairs;
 * the broken pairs and the pairs on the arcs consist of the entrance point of the model orbit of a
-  point of the first level cut in a prescribed neighbourhood `U` of `y₁` and the exit point of the
-  model orbit of a point of the second level cut in a prescribed neighbourhood `V` of `y₂`;
+  point of the first level cut in a prescribed neighbourhood {lean}`U` of {lean}`y₁` and the exit
+  point of the model orbit of a point of the second level cut in a prescribed neighbourhood
+  {lean}`V` of {lean}`y₂`;
 * conversely, the entrance and exit points of the model orbits of two points of the level cuts near
-  `y₁` and `y₂`, when the entrance point is off the stable set and the passage map joins them,
-  form a pair on one of the arcs.
+  {lean}`y₁` and {lean}`y₂`, when the entrance point is off the stable set and the passage map joins
+  them, form a pair on one of the arcs.
 
-So, once the broken pairs are added, the model-flow trajectories from `W^u(p)` to `W^s(r)` near
-the broken trajectory form a product of `[0, r₀]` with a ball of dimension `m₁ + m₂`: the local
-model of a collar of the compactified space of trajectories from `p` to `r` along its face of
-trajectories broken at `x`. The parameter of an entrance point is determined by its point on the
-level cut, as a model orbit meets the level once (`TauCeti.MorseChart.eq_of_splitQuadraticFlow_eq`).
-For `m₁ = m₂ = 0` the parameter ball is a point, as in
-`IsMorseSmale.exists_homeomorph_closure_splitGluingPairs`. -/
+So, once the broken pairs are added, the model-flow trajectories from $`W^u(p)` to $`W^s(r)` near
+the broken trajectory form a product of $`[0, r_0]` with a ball of dimension $`m_1 + m_2`: the local
+model of a collar of the compactified space of trajectories from {lean}`p` to {lean}`r` along its
+face of trajectories broken at {lean}`x`. The parameter of an entrance point is determined by its
+point on the level cut, as a model orbit meets the level once
+({name}`TauCeti.MorseChart.eq_of_splitQuadraticFlow_eq`). For $`m_1 = m_2 = 0` the parameter ball is
+a point, as in {forward}`IsMorseSmale.exists_homeomorph_closure_splitGluingPairs`. -/
 theorem IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     {p r y₁ y₂ : M} {m₁ m₂ : ℕ}
@@ -568,29 +593,33 @@ theorem IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs
     rw [← hz₁w, ← hz₂w]
     exact fun hne hpass ↦ ⟨_, hq₁, hq₂ hne hpass⟩
 
-/-- **Gluing a broken trajectory in a Morse box.** Let `p`, `x`, `r` be critical points of
-consecutive indices `ind p = ind x + 1 = ind r + 2` of a Morse function, with a Morse–Smale adapted
-pseudo-gradient and a Morse chart `φ` at `x`. Consider a broken trajectory from `p` to `r` through
-`x`, entering the box `‖u‖ ≤ ε, ‖v‖ ≤ ε` of the split coordinates `(u, v)` of `φ` at a point `y₁`
-of `W^u(p) ∩ W^s(x)` on the entrance face `‖u‖ = ε`, and leaving it at a point `y₂` of
-`W^u(x) ∩ W^s(r)` on the exit face `‖v‖ = ε`, where the stable and unstable manifolds of `x` lie in
-the corresponding coordinate subspaces.
+/-- *Gluing a broken trajectory in a Morse box.* Let {lean}`p`, {lean}`x`, {lean}`r` be critical
+points of consecutive indices
+$`\operatorname{ind}(p) = \operatorname{ind}(x) + 1 = \operatorname{ind}(r) + 2` of a Morse
+function, with a Morse–Smale adapted pseudo-gradient and a Morse chart {lean}`φ` at {lean}`x`.
+Consider a broken trajectory from {lean}`p` to {lean}`r` through {lean}`x`, entering the box
+$`\|u\| \le \varepsilon, \|v\| \le \varepsilon` of the split coordinates $`(u, v)` of {lean}`φ` at a
+point {lean}`y₁` of $`W^u(p) \cap W^s(x)` on the entrance face $`\|u\| = \varepsilon`, and leaving
+it at a point {lean}`y₂` of $`W^u(x) \cap W^s(r)` on the exit face $`\|v\| = \varepsilon`, where the
+stable and unstable manifolds of {lean}`x` lie in the corresponding coordinate subspaces.
 
 Read in the split coordinates, the pairs formed by the entrance point, under the model flow, of the
-orbit of a point of `W^u(p) ∩ {f = f y₁}` near `y₁`, and the exit point of the orbit of a point of
-`W^s(r) ∩ {f = f y₂}` near `y₂`, when the model passage map joins them, form a half-open arc
-`TauCeti.splitGluingPairs`. Its closure is homeomorphic to a closed interval, with the
-broken pair of coordinates of `y₁` and `y₂` as the endpoint `0`, and adds no other point; the
-inverse coordinate is the norm of the expanding entrance coordinate divided by `ε`. Every point of
-the arc comes from points of the two level cuts in prescribed neighbourhoods `U` of `y₁` and `V` of
-`y₂`, and conversely every such pair of points near `(y₁, y₂)` whose model orbits are joined by the
-passage map lies on the arc.
+orbit of a point of $`W^u(p) \cap \{f = f(y_1)\}` near {lean}`y₁`, and the exit point of the orbit
+of a point of $`W^s(r) \cap \{f = f(y_2)\}` near {lean}`y₂`, when the model passage map joins them,
+form a half-open arc {name}`TauCeti.splitGluingPairs`. Its closure is homeomorphic to a closed
+interval, with the broken pair of coordinates of {lean}`y₁` and {lean}`y₂` as the endpoint $`0`, and
+adds no other point; the inverse coordinate is the norm of the expanding entrance coordinate divided
+by {lean}`ε`. Every point of the arc comes from points of the two level cuts in prescribed
+neighbourhoods {lean}`U` of {lean}`y₁` and {lean}`V` of {lean}`y₂`, and conversely every such pair
+of points near $`(y_1, y_2)` whose model orbits are joined by the passage map lies on the arc.
 
-The chart `φ` is arbitrary, so this is a statement about the model flow. When `X` is the linear
-field `z ↦ (-wᵢ zᵢ)ᵢ` in `φ`, model orbits that stay in a box inside the chart are the orbits of the
-pseudo-gradient (`TauCeti.IsAdaptedPseudoGradient.flow_splitExitTime`). This is the case
-`m₁ = m₂ = 0` of `IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs`, whose parameter
-ball is a point. -/
+The chart {lean}`φ` is arbitrary, so this is a statement about the model flow. When {lean}`X` is the
+linear field $`z \mapsto (-w_i z_i)_i` in {lean}`φ`, model orbits that stay in a box inside the
+chart are the orbits of the pseudo-gradient
+({name (scope := "TauCeti.Geometry.Manifold.Morse.PseudoGradient.Passage")}`TauCeti.IsAdaptedPseudoGradient.flow_splitExitTime`).
+This is the case $`m_1 = m_2 = 0` of
+{name}`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs`, whose parameter ball is a
+point. -/
 theorem IsMorseSmale.exists_homeomorph_closure_splitGluingPairs {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p r y₁ y₂ : M}
     (hpx : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x + 1)

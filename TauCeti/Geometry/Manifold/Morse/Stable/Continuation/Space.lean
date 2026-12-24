@@ -7,102 +7,112 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Opposite
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces of broken continuation trajectories along a map
 
-Let `f₀` be a smooth function on a compact boundaryless manifold `M` and `f₁` a Morse function on
-a compact boundaryless manifold `M'`, with adapted pseudo-gradients `X₀` and `X₁`, and let
-`φ : M → M'` be continuous. The continuation trajectories along `φ` from a critical point `p` of
-`f₀` to a critical point `r` of `f₁` are the points of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`: a
-half-trajectory of `X₀` leaving `p`, whose end `φ` sends to the start of a half-trajectory of `X₁`
-arriving at `r`. When `φ` is smooth and its restriction to `W^u_{X₀}(p)` is transverse to
-`W^s_{X₁}(r)`, these are the trajectories counted by the direct map `φ_*` of Morse homology.
-For `M' = M` and `φ` the identity they are the points of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, which for the
-pair `(X₀, X₁)` transported by the transition diffeomorphism of a continuation are the
-continuation trajectories of a change of Morse data
-(`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`). This file
-constructs, in every dimension, spaces of broken continuation trajectories along `φ` whose
-unbroken parts are these intersections, with the composition maps of the spaces of a continuation
-chain system (`TauCeti.ContinuationChainSystem`). They are compact when `f₀` is also Morse, `X₀`
-and `X₁` are Morse–Smale, and the countably many levels contain no critical points.
+Let $`f_0` be a smooth function on a compact boundaryless manifold $`M` and $`f_1` a Morse function
+on a compact boundaryless manifold $`M'`, with adapted pseudo-gradients $`X_0` and $`X_1`, and let
+$`\varphi : M \to M'` be continuous. The continuation trajectories along $`\varphi` from a critical
+point $`p` of $`f_0` to a critical point $`r` of $`f_1` are the points of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`: a half-trajectory of $`X_0` leaving $`p`, whose end
+$`\varphi` sends to the start of a half-trajectory of $`X_1` arriving at $`r`. When $`\varphi` is
+smooth and its restriction to $`W^u_{X_0}(p)` is transverse to $`W^s_{X_1}(r)`, these are the
+trajectories counted by the direct map $`\varphi_*` of Morse homology. For $`M' = M` and $`\varphi`
+the identity they are the points of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, which for the pair
+$`(X_0, X_1)` transported by the transition diffeomorphism of a continuation are the continuation
+trajectories of a change of Morse data
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Transverse")}`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`).
+This file constructs, in every dimension, spaces of broken continuation trajectories along
+$`\varphi` whose unbroken parts are these intersections, with the composition maps of the spaces of
+a continuation chain system
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.ContinuationChainSystem`).
+They are compact when $`f_0` is also Morse, $`X_0` and $`X_1` are Morse–Smale, and the countably
+many levels contain no critical points.
 
-A half-trajectory of `X₁` arriving at `r` is a half-trajectory of `-X₁` leaving `r`, a point of
-the unstable manifold of `r` for `-X₁`, which is adapted to `-f₁`
-(`TauCeti.IsAdaptedPseudoGradient.neg`). Half-trajectories of `X₀` and of `-X₁` are compactified
-by their Latour cells (`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`), the spaces of broken
-half-trajectories. So the **continuation space** along `φ` from `p` to `r`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is the fibre product
+A half-trajectory of $`X_1` arriving at $`r` is a half-trajectory of $`-X_1` leaving $`r`, a point
+of the unstable manifold of $`r` for $`-X_1`, which is adapted to $`-f_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.neg`). Half-trajectories of $`X_0` and of $`-X_1` are
+compactified by their Latour cells ({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`), the
+spaces of broken half-trajectories. So the *continuation space* along $`\varphi` from $`p` to $`r`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is the fibre product
 
-`N(p, r) = Ū_{X₀}(p) ×_{M'} Ū_{-X₁}(r)`
+$`N(p, r) = \bar{U}_{X_0}(p) \times_{M'} \bar{U}_{-X_1}(r)`
 
-of the Latour cell of `p` for `X₀`, recorded on levels `c₀` of `f₀` and mapped to `M'` by `φ`
-applied to its end, and the Latour cell of `r` for `-X₁`, recorded on the levels `-c₁` of `-f₁`
-and mapped to `M'` by its end: a broken half-trajectory of `X₀` leaving `p` and a broken
-half-trajectory of `X₁` arriving at `r`, the image under `φ` of the end of the first being the
-start of the second. Its unbroken part, where neither half-trajectory is broken, is a copy of
-`W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`
-(`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseContinuationSpaceBoundary`). When
-`f₀` is also Morse, `X₀` and `X₁` are Morse–Smale, and the countably many levels `c₀` and `c₁`
-contain no critical points of `f₀` and of `f₁` respectively, it is compact
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseContinuationSpace`).
+of the Latour cell of $`p` for $`X_0`, recorded on levels $`c_0` of $`f_0` and mapped to $`M'` by
+$`\varphi` applied to its end, and the Latour cell of $`r` for $`-X_1`, recorded on the levels
+$`-c_1` of $`-f_1` and mapped to $`M'` by its end: a broken half-trajectory of $`X_0` leaving $`p`
+and a broken half-trajectory of $`X_1` arriving at $`r`, the image under $`\varphi` of the end of
+the first being the start of the second. Its unbroken part, where neither half-trajectory is broken,
+is a copy of $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseContinuationSpaceBoundary`).
+When $`f_0` is also Morse, $`X_0` and $`X_1` are Morse–Smale, and the countably many levels $`c_0`
+and $`c_1` contain no critical points of $`f_0` and of $`f_1` respectively, it is compact
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseContinuationSpace`).
 
-The broken configurations are of two kinds. Breaking at the source, a broken trajectory of `X₀`
-from `p` to a critical point `a` followed by a configuration from `a` to `r` is a configuration
-from `p` to `r`, through the composition maps of the Latour cells of `X₀`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp`). Breaking at the target, a
-configuration from `p` to a critical point `b` of `f₁` followed by a broken trajectory of `X₁`
-from `b` to `r` is a configuration from `p` to `r`: read backwards, the trajectory of `X₁` is a
-broken trajectory of `-X₁` from `r` to `b`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`), which is put in front
-of the half-trajectory of `-X₁` leaving `b` by the composition maps of the Latour cells of `-X₁`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp`). Neither changes the point
-where the two half-trajectories meet, so `φ` plays no role in them. These are the maps `κ` and
-`κ'` of a continuation chain system between the trajectory spaces of `X₀` and of `X₁`:
+The broken configurations are of two kinds. Breaking at the source, a broken trajectory of $`X_0`
+from $`p` to a critical point $`a` followed by a configuration from $`a` to $`r` is a configuration
+from $`p` to $`r`, through the composition maps of the Latour cells of $`X_0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp`). Breaking at the
+target, a configuration from $`p` to a critical point $`b` of $`f_1` followed by a broken trajectory
+of $`X_1` from $`b` to $`r` is a configuration from $`p` to $`r`: read backwards, the trajectory of
+$`X_1` is a broken trajectory of $`-X_1` from $`r` to $`b`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`), which is put in
+front of the half-trajectory of $`-X_1` leaving $`b` by the composition maps of the Latour cells of
+$`-X_1` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp`). Neither
+changes the point where the two half-trajectories meet, so $`\varphi` plays no role in them. These
+are the maps $`\kappa` and $`\kappa'` of a continuation chain system between the trajectory spaces
+of $`X_0` and of $`X_1`:
 
-* `κ (ι (a, b), d) = κ (a, κ (b, d))`
-  (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp_assoc`);
-* `κ' (κ (a, b), d) = κ (a, κ' (b, d))`
-  (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_sourceComp`);
-* `κ' (κ' (a, b), d) = κ' (a, ι' (b, d))`
-  (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_assoc`),
+* $`\kappa (\iota (a, b), d) = \kappa (a, \kappa (b, d))`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp_assoc`);
+* $`\kappa' (\kappa (a, b), d) = \kappa (a, \kappa' (b, d))`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_sourceComp`);
+* $`\kappa' (\kappa' (a, b), d) = \kappa' (a, \iota' (b, d))`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_assoc`),
 
-the associativity hypotheses `hκ`, `hκκ'` and `hκ'` of
-`TauCeti.cubicalChainDifferential_continuationChainSum`. When the levels avoid the critical values
-and are dense between them, the **boundary** of `N(p, r)`, the configurations with a broken
-half-trajectory (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary`), is exactly the
-union of the images of the two kinds of composition maps
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary_eq_iUnion_range`).
+the associativity hypotheses hκ, hκκ' and hκ' of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_continuationChainSum`.
+When the levels avoid the critical values and are dense between them, the *boundary* of $`N(p, r)`,
+the configurations with a broken half-trajectory
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary`), is exactly the union of
+the images of the two kinds of composition maps
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary_eq_iUnion_range`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`: the space of broken continuation
-  trajectories along `φ` from `p` to `r`.
-* `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary`: its broken configurations.
-* `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp`,
-  `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp`: the composition maps,
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`: the space of broken
+  continuation trajectories along $`\varphi` from $`p` to $`r`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary`: its broken
+  configurations.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp`: the composition maps,
   breaking at the source and at the target.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp_assoc`,
-  `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_sourceComp`,
-  `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_assoc`: the composition maps
-  are associative.
-* `TauCeti.IsAdaptedPseudoGradient.exists_morseContinuationSpaceSourceComp_eq`,
-  `TauCeti.IsAdaptedPseudoGradient.exists_morseContinuationSpaceTargetComp_eq`: a broken
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceSourceComp_assoc`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_sourceComp`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceTargetComp_assoc`: the composition
+  maps are associative.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_morseContinuationSpaceSourceComp_eq`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.exists_morseContinuationSpaceTargetComp_eq`: a broken
   configuration is a composite at its first or its last break, with an unbroken trajectory.
-* `TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary_eq_iUnion_range`: the boundary
-  is the union of the images of the composition maps.
-* `TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseContinuationSpaceBoundary`: the
-  unbroken part is a copy of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseContinuationSpace`: for
-  Morse functions `f₀`, `f₁` with Morse–Smale pseudo-gradients, and countably many levels `c₀`,
-  `c₁` containing no critical points of `f₀` and of `f₁`, the continuation spaces are compact.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceBoundary_eq_iUnion_range`: the
+  boundary is the union of the images of the composition maps.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseContinuationSpaceBoundary`:
+  the unbroken part is a copy of $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseContinuationSpace`: for
+  Morse functions $`f_0`, $`f_1` with Morse–Smale pseudo-gradients, and countably many levels
+  $`c_0`, $`c_1` containing no critical points of $`f_0` and of $`f_1`, the continuation spaces are
+  compact.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 6 (the spaces of
@@ -136,18 +146,19 @@ section Space
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (φ : C(M, M'))
   (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (c₀ c₁ : ι → ℝ)
 
-/-- **The space of broken continuation trajectories along `φ` from `p` to `r`**: the pairs of a
-broken half-trajectory of `X₀` leaving `p`, recorded on the levels `c₀` of `f₀` (a point of the
-Latour cell of `p` for `X₀`), and a broken half-trajectory of `-X₁` leaving `r`, recorded on the
-levels `-c₁` of `-f₁` (a point of the Latour cell of `r` for `-X₁`), such that `φ` sends the end of
-the first to the end of the second. Read backwards, the second is a broken half-trajectory of `X₁`
-arriving at `r`. -/
+/-- *The space of broken continuation trajectories along {lean}`φ` from {lean}`p` to {lean}`r`*: the
+pairs of a broken half-trajectory of {lean}`X₀` leaving {lean}`p`, recorded on the levels {lean}`c₀`
+of {lean}`f₀` (a point of the Latour cell of {lean}`p` for {lean}`X₀`), and a broken half-trajectory
+of $`-X_1` leaving {lean}`r`, recorded on the levels $`-c_1` of $`-f_1` (a point of the Latour cell
+of {lean}`r` for $`-X_1`), such that {lean}`φ` sends the end of the first to the end of the second.
+Read backwards, the second is a broken half-trajectory of {lean}`X₁` arriving at {lean}`r`. -/
 def morseContinuationSpace (p : M) (r : M') :
     Set (hX₀.morseLatourCell c₀ p × (hX₁.neg hf₁).morseLatourCell (-c₁) r) :=
   {uv | φ (uv.1 : M × (c₀ ⁻¹' Iio (f₀ p) → M)).1 = (uv.2 : M' × ((-c₁) ⁻¹' Iio ((-f₁) r) → M')).1}
 
-/-- **The boundary of the continuation space from `p` to `r`**: its configurations in which one of
-the two half-trajectories is broken, that is, lies in the boundary of its Latour cell. -/
+/-- *The boundary of the continuation space from {lean}`p` to {lean}`r`*: its configurations in
+which one of the two half-trajectories is broken, that is, lies in the boundary of its Latour cell.
+-/
 def morseContinuationSpaceBoundary (p : M) (r : M') :
     Set (hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r) :=
   {uv | uv.val.1 ∈ hX₀.morseLatourCellBoundary c₀ p ∨
@@ -173,10 +184,10 @@ theorem mem_morseContinuationSpaceBoundary {p : M} {r : M'}
         uv.val.2 ∈ (hX₁.neg hf₁).morseLatourCellBoundary (-c₁) r :=
   Iff.rfl
 
-/-- **The unbroken configurations.** A configuration lies outside the boundary of the continuation
+/-- *The unbroken configurations.* A configuration lies outside the boundary of the continuation
 space exactly when both of its half-trajectories are unbroken: the first records a point of the
-unstable manifold of `p` for `X₀`, and the second a point of the unstable manifold of `r` for
-`-X₁`. -/
+unstable manifold of {lean}`p` for {lean}`X₀`, and the second a point of the unstable manifold of
+{lean}`r` for $`-X_1`. -/
 theorem notMem_morseContinuationSpaceBoundary {p : M} {r : M'}
     {uv : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r} :
     uv ∉ hX₀.morseContinuationSpaceBoundary φ hX₁ hf₁ c₀ c₁ p r ↔
@@ -186,8 +197,9 @@ theorem notMem_morseContinuationSpaceBoundary {p : M} {r : M'}
           (hX₁.neg hf₁).morseUnstableRecords r (((-c₁) ⁻¹' Iio ((-f₁) r)).domRestrict (-c₁)) := by
   simp only [mem_morseContinuationSpaceBoundary, mem_morseLatourCellBoundary, not_or, not_not]
 
-/-- **The end of an unbroken configuration from `p` to `r`** lies in the unstable manifold of `p`
-for `X₀`, and `φ` sends it into the stable manifold of `r` for `X₁`. -/
+/-- *The end of an unbroken configuration from {lean}`p` to {lean}`r`* lies in the unstable manifold
+of {lean}`p` for {lean}`X₀`, and {lean}`φ` sends it into the stable manifold of {lean}`r` for
+{lean}`X₁`. -/
 theorem mem_unstableSet_inter_preimage_stableSet_of_notMem_morseContinuationSpaceBoundary
     {p : M} {r : M'} {uv : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r}
     (huv : uv ∉ hX₀.morseContinuationSpaceBoundary φ hX₁ hf₁ c₀ c₁ p r) :
@@ -198,10 +210,12 @@ theorem mem_unstableSet_inter_preimage_stableSet_of_notMem_morseContinuationSpac
   rw [mem_preimage, hX₁.stableSet_eq_unstableSet_neg hf₁, mem_morseContinuationSpace.1 uv.property]
   exact ((hX₁.neg hf₁).mem_morseUnstableRecords.1 h₁).1
 
-/-- **The unbroken part of a continuation space along `φ` is `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`.**
-Reading off the end of the half-trajectory of `X₀` identifies the unbroken configurations from `p`
-to `r` with the points of the unstable manifold of `p` for `X₀` that `φ` sends into the stable
-manifold of `r` for `X₁`. For `φ` the identity of `M` this is `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`. -/
+/-- *The unbroken part of a continuation space along {lean}`φ` is
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`.* Reading off the end of the half-trajectory of
+{lean}`X₀` identifies the unbroken configurations from {lean}`p` to {lean}`r` with the points of the
+unstable manifold of {lean}`p` for {lean}`X₀` that {lean}`φ` sends into the stable manifold of
+{lean}`r` for {lean}`X₁`. For {lean}`φ` the identity of {lean}`M` this is
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)`. -/
 theorem exists_homeomorph_compl_morseContinuationSpaceBoundary (p : M) (r : M') :
     ∃ Φ : ↥(hX₀.morseContinuationSpaceBoundary φ hX₁ hf₁ c₀ c₁ p r)ᶜ ≃ₜ
         ↥(hX₀.flow.unstableSet p ∩ φ ⁻¹' hX₁.flow.stableSet r),
@@ -268,9 +282,9 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (φ : C(M, M'))
   (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
   (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E') f₁), c₁ i ≠ f₁ x)
 
-/-- **The composition maps breaking at the source**: a broken trajectory of `X₀` from `x` to `y`,
-followed by a configuration from `y` to `r`, concatenated at `y` by the composition maps of the
-Latour cells of `X₀`. -/
+/-- *The composition maps breaking at the source*: a broken trajectory of {lean}`X₀` from {lean}`x`
+to {lean}`y`, followed by a configuration from {lean}`y` to {lean}`r`, concatenated at {lean}`y` by
+the composition maps of the Latour cells of {lean}`X₀`. -/
 noncomputable def morseContinuationSpaceSourceComp
     (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x) (x y : criticalPoints 𝓘(ℝ, E) f₀)
     (r : M') :
@@ -287,7 +301,7 @@ noncomputable def morseContinuationSpaceSourceComp
         (continuous_snd.comp (continuous_subtypeVal.comp continuous_snd))
 
 /-- The configuration underlying a composite breaking at the source: the composite in the Latour
-cell of `X₀`, and the unchanged half-trajectory of `-X₁`. -/
+cell of {lean}`X₀`, and the unchanged half-trajectory of $`-X_1`. -/
 @[simp]
 theorem coe_morseContinuationSpaceSourceComp_apply (x y : criticalPoints 𝓘(ℝ, E) f₀) (r : M')
     (w : hX₀.morseBrokenTrajectorySpace c₀ x y × hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ y r) :
@@ -295,10 +309,11 @@ theorem coe_morseContinuationSpaceSourceComp_apply (x y : criticalPoints 𝓘(�
       (hX₀.morseLatourCellComp hc₀ x y (w.1, w.2.val.1), w.2.val.2) :=
   (rfl)
 
-/-- **The composition maps breaking at the target**: a configuration from `p` to `y`, followed by
-a broken trajectory of `X₁` from `y` to `z`. Read backwards, the trajectory is a broken trajectory
-of `-X₁` from `z` to `y`, put in front of the half-trajectory of `-X₁` leaving `y` by the
-composition maps of the Latour cells of `-X₁`. -/
+/-- *The composition maps breaking at the target*: a configuration from {lean}`p` to {lean}`y`,
+followed by a broken trajectory of {lean}`X₁` from {lean}`y` to {lean}`z`. Read backwards, the
+trajectory is a broken trajectory of $`-X_1` from {lean}`z` to {lean}`y`, put in front of the
+half-trajectory of $`-X_1` leaving {lean}`y` by the composition maps of the Latour cells of $`-X_1`.
+-/
 noncomputable def morseContinuationSpaceTargetComp
     (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E') f₁), c₁ i ≠ f₁ x) (p : M)
     (y z : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -315,10 +330,10 @@ noncomputable def morseContinuationSpaceTargetComp
         (hX₁.morseBrokenTrajectorySpaceNegHomeomorph hf₁ c₁ y z w.2, w.1.val.2))).symm⟩
   continuous_toFun := by fun_prop
 
-/-- The configuration underlying a composite breaking at the target: the unchanged
-half-trajectory of `X₀`, and the composite in the Latour cell of `-X₁` of the backward reading of
-the trajectory of `X₁`. The critical points of `-f₁` are those of `f₁`
-(`TauCeti.criticalPoints_neg`). -/
+/-- The configuration underlying a composite breaking at the target: the unchanged half-trajectory
+of {lean}`X₀`, and the composite in the Latour cell of $`-X_1` of the backward reading of the
+trajectory of {lean}`X₁`. The critical points of $`-f_1` are those of {lean}`f₁`
+({name}`TauCeti.criticalPoints_neg`). -/
 @[simp]
 theorem coe_morseContinuationSpaceTargetComp_apply (p : M) (y z : criticalPoints 𝓘(ℝ, E') f₁)
     (w : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p y × hX₁.morseBrokenTrajectorySpace c₁ y z) :
@@ -328,9 +343,10 @@ theorem coe_morseContinuationSpaceTargetComp_apply (p : M) (y z : criticalPoints
         (hX₁.morseBrokenTrajectorySpaceNegHomeomorph hf₁ c₁ y z w.2, w.1.val.2)) :=
   (rfl)
 
-/-- **The composition maps breaking at the source are associative** with the composition maps of
-the trajectory spaces of `X₀`, in the form of the hypothesis `hκ` of
-`TauCeti.cubicalChainDifferential_continuationChainSum`. -/
+/-- *The composition maps breaking at the source are associative* with the composition maps of the
+trajectory spaces of {lean}`X₀`, in the form of the hypothesis hκ of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_continuationChainSum`.
+-/
 theorem morseContinuationSpaceSourceComp_assoc (x w z : criticalPoints 𝓘(ℝ, E) f₀) (r : M')
     (a : hX₀.morseBrokenTrajectorySpace c₀ x w) (b : hX₀.morseBrokenTrajectorySpace c₀ w z)
     (d : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ z r) :
@@ -340,9 +356,10 @@ theorem morseContinuationSpaceSourceComp_assoc (x w z : criticalPoints 𝓘(ℝ,
         (a, hX₀.morseContinuationSpaceSourceComp φ hX₁ hf₁ hc₀ w z r (b, d)) :=
   Subtype.ext <| Prod.ext (hX₀.morseLatourCellComp_assoc hc₀ x w z a b _) rfl
 
-/-- **The two kinds of composition maps commute**: breaking at the source and then at the target
-is breaking at the target and then at the source, in the form of the hypothesis `hκκ'` of
-`TauCeti.cubicalChainDifferential_continuationChainSum`. -/
+/-- *The two kinds of composition maps commute*: breaking at the source and then at the target is
+breaking at the target and then at the source, in the form of the hypothesis hκκ' of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_continuationChainSum`.
+-/
 theorem morseContinuationSpaceTargetComp_sourceComp (x w : criticalPoints 𝓘(ℝ, E) f₀)
     (z y : criticalPoints 𝓘(ℝ, E') f₁) (a : hX₀.morseBrokenTrajectorySpace c₀ x w)
     (b : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ w z)
@@ -354,11 +371,12 @@ theorem morseContinuationSpaceTargetComp_sourceComp (x w : criticalPoints 𝓘(�
   -- The source composite changes only the first component, the target composite only the second.
   Subtype.ext <| Prod.ext rfl rfl
 
-/-- **The composition maps breaking at the target are associative** with the composition maps of
-the trajectory spaces of `X₁`, in the form of the hypothesis `hκ'` of
-`TauCeti.cubicalChainDifferential_continuationChainSum`. Read backwards, a composite of broken
-trajectories of `X₁` is the composite of the backward readings in the opposite order
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_comp`). -/
+/-- *The composition maps breaking at the target are associative* with the composition maps of the
+trajectory spaces of {lean}`X₁`, in the form of the hypothesis hκ' of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem")}`TauCeti.cubicalChainDifferential_continuationChainSum`.
+Read backwards, a composite of broken trajectories of {lean}`X₁` is the composite of the backward
+readings in the opposite order
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_comp`). -/
 theorem morseContinuationSpaceTargetComp_assoc (p : M) (w z y : criticalPoints 𝓘(ℝ, E') f₁)
     (a : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p w) (b : hX₁.morseBrokenTrajectorySpace c₁ w z)
     (d : hX₁.morseBrokenTrajectorySpace c₁ z y) :
@@ -383,9 +401,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {φ : C(M, M')}
   (hc₀ : ∀ i (x : criticalPoints 𝓘(ℝ, E) f₀), c₀ i ≠ f₀ x)
   (hc₁ : ∀ i (x : criticalPoints 𝓘(ℝ, E') f₁), c₁ i ≠ f₁ x)
 
-/-- **The composites breaking at the source lie in the boundary.** If the levels `c₀` are dense
-between `f₀ y` and `f₀ x`, a configuration broken at the source along a trajectory of `X₀` from `x`
-to `y` is broken. -/
+/-- *The composites breaking at the source lie in the boundary.* If the levels {lean}`c₀` are dense
+between {lean}`f₀ y` and {lean}`f₀ x`, a configuration broken at the source along a trajectory of
+{lean}`X₀` from {lean}`x` to {lean}`y` is broken. -/
 theorem morseContinuationSpaceSourceComp_mem_morseContinuationSpaceBoundary
     {x y : criticalPoints 𝓘(ℝ, E) f₀} {r : M'} (hdense : Ioo (f₀ y) (f₀ x) ⊆ closure (range c₀))
     (w : hX₀.morseBrokenTrajectorySpace c₀ x y × hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ y r) :
@@ -393,9 +411,9 @@ theorem morseContinuationSpaceSourceComp_mem_morseContinuationSpaceBoundary
       hX₀.morseContinuationSpaceBoundary φ hX₁ hf₁ c₀ c₁ x r :=
   Or.inl (hX₀.morseLatourCellComp_mem_morseLatourCellBoundary hc₀ hdense _)
 
-/-- **The composites breaking at the target lie in the boundary.** If the levels `c₁` are dense
-between `f₁ z` and `f₁ y`, a configuration broken at the target along a trajectory of `X₁` from `y`
-to `z` is broken. -/
+/-- *The composites breaking at the target lie in the boundary.* If the levels {lean}`c₁` are dense
+between {lean}`f₁ z` and {lean}`f₁ y`, a configuration broken at the target along a trajectory of
+{lean}`X₁` from {lean}`y` to {lean}`z` is broken. -/
 theorem morseContinuationSpaceTargetComp_mem_morseContinuationSpaceBoundary {p : M}
     {y z : criticalPoints 𝓘(ℝ, E') f₁} (hdense : Ioo (f₁ z) (f₁ y) ⊆ closure (range c₁))
     (w : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p y × hX₁.morseBrokenTrajectorySpace c₁ y z) :
@@ -408,10 +426,11 @@ theorem morseContinuationSpaceTargetComp_mem_morseContinuationSpaceBoundary {p :
     (neg_apply_ne_of_forall_criticalPoints_ne hc₁) (x := Set.equivOfEq criticalPoints_neg.symm z)
     (y := Set.equivOfEq criticalPoints_neg.symm y) (Ioo_neg_neg_subset_closure_range_neg hdense) _
 
-/-- **A configuration broken at the source breaks first at a critical point of `f₀`.** If the
-half-trajectory of `X₀` of a configuration from `x` to `r` is broken, the configuration is the
-composite at the source, at some critical point `z` of `f₀`, of an unbroken trajectory of `X₀` from
-`x` to `z` and a configuration from `z` to `r`. -/
+/-- *A configuration broken at the source breaks first at a critical point of {lean}`f₀`.* If the
+half-trajectory of {lean}`X₀` of a configuration from {lean}`x` to {lean}`r` is broken, the
+configuration is the composite at the source, at some critical point $`z` of {lean}`f₀`, of an
+unbroken trajectory of {lean}`X₀` from {lean}`x` to $`z` and a configuration from $`z` to {lean}`r`.
+-/
 theorem exists_morseContinuationSpaceSourceComp_eq {x : criticalPoints 𝓘(ℝ, E) f₀} {r : M'}
     {uv : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ x r}
     (huv : uv.val.1 ∈ hX₀.morseLatourCellBoundary c₀ x) :
@@ -428,10 +447,11 @@ theorem exists_morseContinuationSpaceSourceComp_eq {x : criticalPoints 𝓘(ℝ,
   · rw [coe_morseContinuationSpaceSourceComp_apply]
     exact Prod.ext hau rfl
 
-/-- **A configuration broken at the target breaks last at a critical point of `f₁`.** If the
-half-trajectory of `X₁` of a configuration from `p` to `r` is broken, the configuration is the
-composite at the target, at some critical point `w` of `f₁`, of a configuration from `p` to `w` and
-an unbroken trajectory of `X₁` from `w` to `r`. -/
+/-- *A configuration broken at the target breaks last at a critical point of {lean}`f₁`.* If the
+half-trajectory of {lean}`X₁` of a configuration from {lean}`p` to {lean}`r` is broken, the
+configuration is the composite at the target, at some critical point $`w` of {lean}`f₁`, of a
+configuration from {lean}`p` to $`w` and an unbroken trajectory of {lean}`X₁` from $`w` to
+{lean}`r`. -/
 theorem exists_morseContinuationSpaceTargetComp_eq {p : M} {r : criticalPoints 𝓘(ℝ, E') f₁}
     {uv : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r}
     (huv : uv.val.2 ∈ (hX₁.neg hf₁).morseLatourCellBoundary (-c₁) r) :
@@ -457,12 +477,12 @@ theorem exists_morseContinuationSpaceTargetComp_eq {p : M} {r : criticalPoints �
     rw [coe_morseContinuationSpaceTargetComp_apply hX₀ φ hX₁ hf₁ hc₁]
     exact Prod.ext rfl hav
 
-/-- **The boundary of a continuation space is the union of the images of the composition maps.**
-If no level of `c₀` is a critical value of `f₀`, no level of `c₁` is a critical value of `f₁`, and
-the levels are dense between the critical values, a configuration from `x` to `r` is broken
-exactly when it is broken at the source, along a trajectory of `X₀` from `x` to some critical
-point `y` of `f₀`, or at the target, along a trajectory of `X₁` from some critical point `y` of
-`f₁` to `r`. -/
+/-- *The boundary of a continuation space is the union of the images of the composition maps.* If no
+level of {lean}`c₀` is a critical value of {lean}`f₀`, no level of {lean}`c₁` is a critical value of
+{lean}`f₁`, and the levels are dense between the critical values, a configuration from {lean}`x` to
+{lean}`r` is broken exactly when it is broken at the source, along a trajectory of {lean}`X₀` from
+{lean}`x` to some critical point $`y` of {lean}`f₀`, or at the target, along a trajectory of
+{lean}`X₁` from some critical point $`y` of {lean}`f₁` to {lean}`r`. -/
 theorem morseContinuationSpaceBoundary_eq_iUnion_range (x : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁)
     (hdense₀ : ∀ y : criticalPoints 𝓘(ℝ, E) f₀, Ioo (f₀ y) (f₀ x) ⊆ closure (range c₀))
@@ -487,10 +507,11 @@ end Boundary
 
 /-! ### Compactness -/
 
-/-- **The continuation spaces of Morse–Smale pseudo-gradients are compact.** If `X₀` and `X₁` are
-Morse–Smale and the countably many levels `c₀` and `c₁` contain no critical point of `f₀` and of
-`f₁` respectively, every continuation space is compact: it is the closed subset of the product of
-two compact Latour cells where `φ` sends the end of the first to the end of the second. -/
+/-- *The continuation spaces of Morse–Smale pseudo-gradients are compact.* If {lean}`X₀` and
+{lean}`X₁` are Morse–Smale and the countably many levels {lean}`c₀` and {lean}`c₁` contain no
+critical point of {lean}`f₀` and of {lean}`f₁` respectively, every continuation space is compact: it
+is the closed subset of the product of two compact Latour cells where {lean}`φ` sends the end of the
+first to the end of the second. -/
 theorem IsMorseSmale.compactSpace_morseContinuationSpace [Countable ι]
     {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁} (φ : C(M, M'))
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)

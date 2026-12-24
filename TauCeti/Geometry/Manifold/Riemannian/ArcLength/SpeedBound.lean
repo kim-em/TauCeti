@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 
+set_option doc.verso true
+
 /-!
 # Bounded-speed reparametrization
 
@@ -33,8 +35,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (TangentSpace I : M → Type _)]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
 
-/-- A curve of length strictly below `C` on `[0, 1]` has a forward `C¹` reparametrization
-on `[0, 1]` with speed at most `C`. The curve may have zero velocity. -/
+/-- A curve of length strictly below {lean}`C` on $`[0, 1]` has a forward $`C^1` reparametrization
+on $`[0, 1]` with speed at most {lean}`C`. The curve may have zero velocity. -/
 theorem exists_reparametrization_norm_curveVelocityWithin_le {γ : ℝ → M} {C : ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ (Icc 0 1))
     (hC : pathELength I γ 0 1 < ENNReal.ofReal C) :

@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Instances.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of quotient manifolds
 
-Let a group `G` act freely and properly discontinuously by `C¹` maps on a manifold `M`, so that the
-orbit space `M ⧸ G` is a manifold and the orbit projection `π : M → M ⧸ G` is a local
-diffeomorphism (`TauCeti.isLocalDiffeomorph_quotientMk`). If every element of `G` preserves an
-orientation `o` of `M`, then `o` descends to an orientation `o.quotient ho` of `M ⧸ G`
-(`TauCeti.Manifold.Orientation.quotient`): its tangent orientation at the orbit of `x` is the image
-of the tangent orientation of `o` at `x` under the derivative of `π`. This does not depend on the
-point `x` of the orbit, because `π ∘ (g • ·) = π` and `g • ·` carries the tangent orientation of `o`
-at `x` to that at `g • x`. The tangent orientations are locally constant since `π` is a local
-diffeomorphism (`IsLocalDiffeomorphAt.eventually_mapOrientation_eq`).
+Let a group $`G` act freely and properly discontinuously by $`C^1` maps on a manifold $`M`, so that
+the orbit space $`M / G` is a manifold and the orbit projection $`\pi : M \to M / G` is a local
+diffeomorphism ({name}`TauCeti.isLocalDiffeomorph_quotientMk`). If every element of $`G` preserves
+an orientation $`o` of $`M`, then $`o` descends to an orientation
+{forward}`TauCeti.Manifold.Orientation.quotient` applied to $`o` and the hypothesis ho (written
+o.quotient ho) of $`M / G` ({forward}`TauCeti.Manifold.Orientation.quotient`): its tangent
+orientation at the orbit of $`x` is the image of the tangent orientation of $`o` at $`x` under the
+derivative of $`\pi`. This does not depend on the point $`x` of the orbit, because
+$`\pi \circ (g \cdot \cdot) = \pi` and $`g \cdot \cdot` carries the tangent orientation of $`o` at
+$`x` to that at $`g \cdot x`. The tangent orientations are locally constant since $`\pi` is a local
+diffeomorphism ({name}`IsLocalDiffeomorphAt.eventually_mapOrientation_eq`).
 
 The descended orientation is characterised by the orbit projection preserving orientation at every
-point (`TauCeti.Manifold.Orientation.eq_quotient_iff`). This is how the mapping torus of an
+point ({forward}`TauCeti.Manifold.Orientation.eq_quotient_iff`). This is how the mapping torus of an
 orientation-preserving diffeomorphism is oriented. The same holds for additive actions
-(`TauCeti.Manifold.Orientation.addQuotient`), such as the translations of a vector space by a
-lattice, which orient the flat torus.
+({forward}`TauCeti.Manifold.Orientation.addQuotient`), such as the translations of a vector space by
+a lattice, which orient the flat torus.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Orientation.quotient o ho`: the orientation of `M ⧸ G` descended from an
-  orientation `o` of `M` preserved by every element of `G`.
-* `TauCeti.Manifold.Orientation.addQuotient o ho`: the same for an additive action.
+* {forward}`TauCeti.Manifold.Orientation.quotient`: the orientation of $`M / G` descended from
+  an orientation $`o` of $`M` preserved by every element of $`G`.
+* {forward}`TauCeti.Manifold.Orientation.addQuotient`: the same for an additive action.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_quotientMk`: the orbit projection
-  preserves orientation from `o` to the descended orientation.
-* `TauCeti.Manifold.Orientation.eq_quotient_iff`: the descended orientation is the only orientation
-  of `M ⧸ G` from which the orbit projection preserves orientation everywhere.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_quotientMk`: the orbit projection
+  preserves orientation from $`o` to the descended orientation.
+* {forward}`TauCeti.Manifold.Orientation.eq_quotient_iff`: the descended orientation is the only
+  orientation of $`M / G` from which the orbit projection preserves orientation everywhere.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15 (orientations and local diffeomorphisms) and
   Chapter 21 (quotients by discrete group actions).
 -/
@@ -64,9 +69,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 local notation "π" => Quotient.mk (MulAction.orbitRel G M)
 
-/-- The derivative of the orbit projection at `x`, as a continuous linear equivalence. -/
-@[to_additive addQuotientMkDerivEquiv /-- The derivative of the additive orbit projection at `x`,
-as a continuous linear equivalence. -/]
+/-- The derivative of the orbit projection at {lean}`x`, as a continuous linear equivalence. -/
+@[to_additive addQuotientMkDerivEquiv /-- The derivative of the additive orbit projection at
+{lean}`x`, as a continuous linear equivalence. -/]
 private def quotientMkDerivEquiv (x : M) :
     TangentSpace I x ≃L[ℝ] TangentSpace I (π x) :=
   (isLocalDiffeomorph_quotientMk (G := G) (I := I) (n := 1) x).mfderivToContinuousLinearEquiv
@@ -83,7 +88,7 @@ variable (o : Orientation I M ι) (ho : ∀ (g : G) x, IsOrientationPreservingAt
 include ho
 
 /-- Over a point of the orbit space, the derivatives of the orbit projection carry the tangent
-orientations of `o` at any two points of the orbit to the same orientation. -/
+orientations of {lean}`o` at any two points of the orbit to the same orientation. -/
 @[to_additive map_addQuotientMkDerivEquiv_eq]
 private theorem map_quotientMkDerivEquiv_eq {x x' : M} (h : π x = π x') :
     _root_.Orientation.map ι (quotientMkDerivEquiv (G := G) (I := I) x).toLinearEquiv
@@ -106,8 +111,8 @@ private theorem map_quotientMkDerivEquiv_eq {x x' : M} (h : π x = π x') :
   rfl
 
 open Classical in
-/-- The tangent orientations of the descended orientation: at an orbit `y`, the image of the
-tangent orientation of `o` at a chosen point of `y` under the derivative of the orbit
+/-- The tangent orientations of the descended orientation: at an orbit {lean}`y`, the image of the
+tangent orientation of {lean}`o` at a chosen point of {lean}`y` under the derivative of the orbit
 projection. -/
 @[to_additive addQuotientOrientationAt]
 private def quotientOrientationAt (y : MulAction.orbitRel.Quotient G M) :
@@ -116,8 +121,8 @@ private def quotientOrientationAt (y : MulAction.orbitRel.Quotient G M) :
   _root_.Orientation.map ι (quotientMkDerivEquiv (G := G) (I := I) y.out).toLinearEquiv
     (o.orientationAt y.out)
 
-/-- The derivative of the orbit projection at `x` carries the tangent orientation of `o` at `x`
-to the descended tangent orientation at the orbit of `x`. -/
+/-- The derivative of the orbit projection at {lean}`x` carries the tangent orientation of {lean}`o`
+at {lean}`x` to the descended tangent orientation at the orbit of {lean}`x`. -/
 @[to_additive map_addQuotientMkDerivEquiv_eq_addQuotientOrientationAt]
 private theorem map_quotientMkDerivEquiv_eq_quotientOrientationAt (x : M) :
     _root_.Orientation.map ι (quotientMkDerivEquiv (G := G) (I := I) x).toLinearEquiv
@@ -125,14 +130,15 @@ private theorem map_quotientMkDerivEquiv_eq_quotientOrientationAt (x : M) :
   map_quotientMkDerivEquiv_eq o ho (Quotient.out_eq _).symm
 
 open Classical in
-/-- The orientation of the orbit space `M ⧸ G` of a free, properly discontinuous action by
-orientation-preserving maps, descended from an orientation `o` of `M`: its tangent orientation at
-the orbit of `x` is the image of that of `o` at `x` under the derivative of the orbit projection,
-which does not depend on the point `x` of the orbit. -/
-@[to_additive addQuotient /-- The orientation of the orbit space `M ⧸ G` of a free, properly
-discontinuous additive action by orientation-preserving maps, descended from an orientation `o` of
-`M`: its tangent orientation at the orbit of `x` is the image of that of `o` at `x` under the
-derivative of the orbit projection, which does not depend on the point `x` of the orbit. -/]
+/-- The orientation of the orbit space $`M / G` of a free, properly discontinuous action by
+orientation-preserving maps, descended from an orientation {lean}`o` of {lean}`M`: its tangent
+orientation at the orbit of $`x` is the image of that of {lean}`o` at $`x` under the derivative of
+the orbit projection, which does not depend on the point $`x` of the orbit. -/
+@[to_additive addQuotient /-- The orientation of the orbit space $`M / G` of a free, properly
+discontinuous additive action by orientation-preserving maps, descended from an orientation
+{lean}`o` of {lean}`M`: its tangent orientation at the orbit of $`x` is the image of that of
+{lean}`o` at $`x` under the derivative of the orbit projection, which does not depend on the point
+$`x` of the orbit. -/]
 def quotient : Orientation I (MulAction.orbitRel.Quotient G M) ι :=
   -- The model orientation only selects a representative lift, which the quotient forgets.
   ofVectorBundleOrientation
@@ -145,9 +151,9 @@ def quotient : Orientation I (MulAction.orbitRel.Quotient G M) ι :=
           ⟨quotientMkDerivEquiv x, coe_quotientMkDerivEquiv x,
             map_quotientMkDerivEquiv_eq_quotientOrientationAt o ho x⟩)⟩
 
-/-- The orbit projection preserves orientation from `o` to the descended orientation. -/
+/-- The orbit projection preserves orientation from {lean}`o` to the descended orientation. -/
 @[to_additive (attr := simp) isOrientationPreservingAt_addQuotientMk /-- The additive orbit
-projection preserves orientation from `o` to the descended orientation. -/]
+projection preserves orientation from {lean}`o` to the descended orientation. -/]
 theorem isOrientationPreservingAt_quotientMk (x : M) :
     IsOrientationPreservingAt o (o.quotient ho) π x := by
   rw [isOrientationPreservingAt_iff_of_coe_eq _ _ _ _ _ (coe_quotientMkDerivEquiv x), quotient,

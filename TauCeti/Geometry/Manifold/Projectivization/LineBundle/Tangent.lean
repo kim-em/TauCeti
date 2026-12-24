@@ -14,79 +14,97 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Pullback
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.LinearAlgebra.FiniteDimensional.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tangent bundle of projective space along a line is `𝒪(2) ⊕ 𝒪(1)ᵐ`
+# The tangent bundle of projective space along a line is $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`
 
-Let `𝕜` be a complete nontrivially normed field and `ℓ : ℙ¹ → ℙᵐ⁺¹` the coordinate line
-`[v₀ : v₁] ↦ [v₀ : v₁ : 0 : ⋯ : 0]` (`Projectivization.coordLine`). This file proves that the
-pullback `ℓ* Tℙᵐ⁺¹` of the tangent bundle is the split bundle `𝒪(2) ⊕ 𝒪(1)ᵐ` on `ℙ¹`
-(`Projectivization.twistSumCore (lineTwist m)`, the summand `0` being `𝒪(2)` and the others
-`𝒪(1)`), as analytic vector bundles (`Projectivization.coordLineTangentDiffeomorph`). For `𝕜 = ℂ`
-this is the holomorphic splitting `ℓ* TℂPⁿ ≅ 𝒪(2) ⊕ 𝒪(1)ⁿ⁻¹`. In every chart, the summand `𝒪(2)`
-is the coordinate along the line and the summands `𝒪(1)` are the coordinates normal to it. For
-`m = 0` the line is the identity of `ℙ¹`, and the statement is `Tℙ¹ ≅ 𝒪(2)`. The same splitting
-then holds along every line of `ℙᵐ⁺¹`.
+Let $`\mathbb{k}` be a complete nontrivially normed field and
+$`\mathcal{l} : \mathbb{P}^1 \to \mathbb{P}^{m+1}` the coordinate line
+$`[v_0 : v_1] \mapsto [v_0 : v_1 : 0 : \cdots : 0]` ({name}`Projectivization.coordLine`). This file
+proves that the pullback $`\mathcal{l}^* T\mathbb{P}^{m+1}` of the tangent bundle is the split
+bundle $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` on $`\mathbb{P}^1`
+({name}`Projectivization.twistSumCore` of {forward}`Projectivization.lineTwist` at $`m`, the summand
+$`0` being $`\mathcal{O}(2)` and the others $`\mathcal{O}(1)`), as analytic vector bundles
+({forward}`Projectivization.coordLineTangentDiffeomorph`). For $`\mathbb{k} = \mathbb{C}` this is
+the holomorphic splitting
+$`\mathcal{l}^* T\mathbb{CP}^n \cong \mathcal{O}(2) \oplus \mathcal{O}(1)^{n-1}`. In every chart,
+the summand $`\mathcal{O}(2)` is the coordinate along the line and the summands $`\mathcal{O}(1)`
+are the coordinates normal to it. For $`m = 0` the line is the identity of $`\mathbb{P}^1`, and the
+statement is $`T\mathbb{P}^1 \cong \mathcal{O}(2)`. The same splitting then holds along every line
+of $`\mathbb{P}^{m+1}`.
 
-**Coordinates along the line.** For `a ∈ {0, 1}`, the standard affine chart `a` of `ℙᵐ⁺¹` has the
-coordinates `vⱼ / vₐ` for `j ≠ a`. On the line its first coordinate is `v_b / vₐ`, for the other
-index `b` of the line, and its normal coordinates vanish
-(`Projectivization.affineChart_castLE_coordLine`). At a point of the line, the derivative of the
-change from the chart `a` to the chart `b ≠ a` is the diagonal matrix `(-t², t, …, t)` with
-`t = vₐ / v_b` (`Projectivization.hasFDerivAt_affineChart_castLE_symm_trans`,
-`Projectivization.tangentCoordChange_coordLineCenter`). Up to the sign `-1` on the tangent
-coordinate, these are the transitions `t²` of `𝒪(2)` and `t` of `𝒪(1)`.
+*Coordinates along the line.* For $`a \in \{0, 1\}`, the standard affine chart $`a` of
+$`\mathbb{P}^{m+1}` has the coordinates $`v_j / v_a` for $`j \ne a`. On the line its first
+coordinate is $`v_b / v_a`, for the other index $`b` of the line, and its normal coordinates vanish
+({name}`Projectivization.affineChart_castLE_coordLine`). At a point of the line, the derivative of
+the change from the chart $`a` to the chart $`b \ne a` is the diagonal matrix
+$`(-t^2, t, \ldots, t)` with $`t = v_a / v_b`
+({name}`Projectivization.hasFDerivAt_affineChart_castLE_symm_trans`,
+{forward}`Projectivization.tangentCoordChange_coordLineCenter`). Up to the sign $`-1` on the tangent
+coordinate, these are the transitions $`t^2` of $`\mathcal{O}(2)` and $`t` of $`\mathcal{O}(1)`.
 
-**The isomorphism.** As for the canonical bundle of `ℙ¹`
-(`Projectivization.twistEquivCanonicalBundle`), the sign is absorbed by the signs `εₐ` of the
-Euler form (`Projectivization.eulerFormSign`): reading a tangent vector of `ℙᵐ⁺¹` at a point of
-the line in the chart `a`, and multiplying its tangent coordinate by `εₐ`, gives a vector of
-`𝒪(2) ⊕ 𝒪(1)ᵐ` in the frame of the chart `a`, and this does not depend on `a`
-(`Projectivization.twistSumCore_coordChange_lineFrameSign_mul`). These fibrewise isomorphisms
-(`Projectivization.coordLineTangentEquiv`) are analytic in the trivializations
-(`Projectivization.contMDiff_coordLineTangentEquiv`), so they form an analytic diffeomorphism of
-total spaces over `ℙ¹`.
+*The isomorphism.* As for the canonical bundle of $`\mathbb{P}^1`
+({name}`Projectivization.twistEquivCanonicalBundle`), the sign is absorbed by the signs
+$`\varepsilon_a` of the Euler form ({name}`Projectivization.eulerFormSign`): reading a tangent
+vector of $`\mathbb{P}^{m+1}` at a point of the line in the chart $`a`, and multiplying its tangent
+coordinate by $`\varepsilon_a`, gives a vector of $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` in the
+frame of the chart $`a`, and this does not depend on $`a`
+({forward}`Projectivization.twistSumCore_coordChange_lineFrameSign_mul`). These fibrewise
+isomorphisms ({forward}`Projectivization.coordLineTangentEquiv`) are analytic in the trivializations
+({forward}`Projectivization.contMDiff_coordLineTangentEquiv`), so they form an analytic
+diffeomorphism of total spaces over $`\mathbb{P}^1`.
 
-**Every line.** A line of `ℙᵐ⁺¹` is a map `ℓ' : [v] ↦ [f v]` for an injective linear map
-`f : 𝕜² → 𝕜ᵐ⁺²`. It is the image `A ∘ ℓ` of the coordinate line under the projective
-transformation of a linear automorphism `A` of `𝕜ᵐ⁺²` with `A ∘ ι = f`, for the inclusion `ι` of
-the first two coordinates (`TauCeti.exists_linearEquiv_comp_eq_of_injective`). The differential
-of that transformation identifies `ℓ* Tℙᵐ⁺¹` with `ℓ'* Tℙᵐ⁺¹`
-(`Diffeomorph.pullbackTangentDiffeomorph`), so `ℓ'* Tℙᵐ⁺¹` is `𝒪(2) ⊕ 𝒪(1)ᵐ` as well
-(`Projectivization.lineTangentDiffeomorph`,
-`Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`).
+*Every line.* A line of $`\mathbb{P}^{m+1}` is a map $`\mathcal{l}' : [v] \mapsto [f v]` for an
+injective linear map $`f : \mathbb{k}^2 \to \mathbb{k}^{m+2}`. It is the image
+$`A \circ \mathcal{l}` of the coordinate line under the projective transformation of a linear
+automorphism $`A` of $`\mathbb{k}^{m+2}` with $`A \circ \iota = f`, for the inclusion $`\iota` of
+the first two coordinates ({name}`TauCeti.exists_linearEquiv_comp_eq_of_injective`). The
+differential of that transformation identifies $`\mathcal{l}^* T\mathbb{P}^{m+1}` with
+$`\mathcal{l}'^* T\mathbb{P}^{m+1}` ({name}`Diffeomorph.pullbackTangentDiffeomorph`), so
+$`\mathcal{l}'^* T\mathbb{P}^{m+1}` is $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` as well
+({forward}`Projectivization.lineTangentDiffeomorph`,
+{forward}`Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`).
 
-Combined with the vanishing `H¹(ℂP¹, 𝒪(k)) = 0` for `k ≥ -1`, the splitting
-`ℓ'* TℂPⁿ ≅ 𝒪(2) ⊕ 𝒪(1)ⁿ⁻¹` gives `H¹(ℂP¹, ℓ'* TℂPⁿ) = 0` along every line `ℓ'`
-(`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`, in
-`TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Tangent`). For the coordinate
-line this is `Projectivization.isZero_holomorphicSectionCechCohomology_one_coordLineTangentSpace`.
-This group is the cokernel of the linearized Cauchy–Riemann operator along `ℓ'`, so its vanishing
-makes every line regular as a holomorphic sphere in `ℂPⁿ`.
+Combined with the vanishing $`H^1(\mathbb{CP}^1, \mathcal{O}(k)) = 0` for $`k \ge -1`, the splitting
+$`\mathcal{l}'^* T\mathbb{CP}^n \cong \mathcal{O}(2) \oplus \mathcal{O}(1)^{n-1}` gives
+$`H^1(\mathbb{CP}^1, \mathcal{l}'^* T\mathbb{CP}^n) = 0` along every line $`\mathcal{l}'`
+({name (scope := "TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Tangent")}`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`,
+in {module -checked}`TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Tangent`). For
+the coordinate line this is
+{name (scope := "TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Tangent")}`Projectivization.isZero_holomorphicSectionCechCohomology_one_coordLineTangentSpace`.
+This group is the cokernel of the linearized Cauchy–Riemann operator along $`\mathcal{l}'`, so its
+vanishing makes every line regular as a holomorphic sphere in $`\mathbb{CP}^n`.
 
 ## Main declarations
 
-* `Projectivization.lineTwist m`: the twists `(2, 1, …, 1)` of `𝒪(2) ⊕ 𝒪(1)ᵐ`.
-* `Projectivization.tangentCoordChange_coordLineCenter`: the tangent coordinate changes of
-  `ℙᵐ⁺¹` between the charts of the line, at the points of the line.
-* `Projectivization.coordLineTangentEquiv`: the fibrewise isomorphisms
-  `T_{ℓ x}ℙᵐ⁺¹ ≃ (𝒪(2) ⊕ 𝒪(1)ᵐ)ₓ`.
-* `Projectivization.coordLineTangentDiffeomorph`: the analytic diffeomorphism of total spaces
-  `ℓ* Tℙᵐ⁺¹ ≃ 𝒪(2) ⊕ 𝒪(1)ᵐ` over `ℙ¹`.
-* `Projectivization.lineTangentDiffeomorph`: the analytic diffeomorphism of total spaces
-  `ℓ'* Tℙᵐ⁺¹ ≃ 𝒪(2) ⊕ 𝒪(1)ᵐ` over `ℙ¹` along the image `ℓ'` of the coordinate line under a
-  projective linear transformation.
-* `Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`:
-  along every line `ℓ'` of `ℙᵐ⁺¹`, the bundles `ℓ'* Tℙᵐ⁺¹` and `𝒪(2) ⊕ 𝒪(1)ᵐ` are isomorphic
+* {forward_lean}`Projectivization.lineTwist m`: the twists $`(2, 1, \ldots, 1)` of
+  $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`.
+* {forward}`Projectivization.tangentCoordChange_coordLineCenter`: the tangent coordinate changes of
+  $`\mathbb{P}^{m+1}` between the charts of the line, at the points of the line.
+* {forward}`Projectivization.coordLineTangentEquiv`: the fibrewise isomorphisms
+  $`T_{\mathcal{l} x}\mathbb{P}^{m+1} \simeq (\mathcal{O}(2) \oplus \mathcal{O}(1)^m)_x`.
+* {forward}`Projectivization.coordLineTangentDiffeomorph`: the analytic diffeomorphism of total
+  spaces $`\mathcal{l}^* T\mathbb{P}^{m+1} \simeq \mathcal{O}(2) \oplus \mathcal{O}(1)^m` over
+  $`\mathbb{P}^1`.
+* {forward}`Projectivization.lineTangentDiffeomorph`: the analytic diffeomorphism of total spaces
+  $`\mathcal{l}'^* T\mathbb{P}^{m+1} \simeq \mathcal{O}(2) \oplus \mathcal{O}(1)^m` over
+  $`\mathbb{P}^1` along the image $`\mathcal{l}'` of the coordinate line under a projective linear
+  transformation.
+* {forward}`Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`:
+  along every line $`\mathcal{l}'` of $`\mathbb{P}^{m+1}`, the bundles
+  $`\mathcal{l}'^* T\mathbb{P}^{m+1}` and $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` are isomorphic
   analytic vector bundles.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §5 and
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §5 and
   Chapter 1, §1 (the tangent bundle of projective space).
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2, AMS, 1997, Lemma 10 (the
-  vanishing of `H¹(C, μ* T_X)` for genus-zero maps to convex targets such as `ℙʳ`).
+  vanishing of $`H^1(C, \mu^* T_X)` for genus-zero maps to convex targets such as $`\mathbb{P}^r`).
 -/
 
 public noncomputable section
@@ -104,9 +122,10 @@ section TangentCoordChange
 
 variable {m}
 
-/-- **The tangent coordinate changes along the line.** At a point `x` of the line in the affine
-opens `a ≠ b` of `ℙ¹`, the derivative of the change from the chart `a` to the chart `b` of `ℙᵐ⁺¹`
-is the diagonal matrix `(-t², t, …, t)`, for the transition `t = xₐ / x_b` of `𝒪(1)`. -/
+/-- *The tangent coordinate changes along the line.* At a point {lean}`x` of the line in the affine
+opens $`a \ne b` of $`\mathbb{P}^1`, the derivative of the change from the chart {lean}`a` to the
+chart {lean}`b` of $`\mathbb{P}^{m+1}` is the diagonal matrix $`(-t^2, t, \ldots, t)`, for the
+transition $`t = x_a / x_b` of $`\mathcal{O}(1)`. -/
 theorem tangentCoordChange_coordLineCenter {a b : Fin 2} (hab : a ≠ b) {x : ℙ 𝕜 (Fin 2 → 𝕜)}
     (ha : x ∈ affineOpen a) (hb : x ∈ affineOpen b) :
     tangentCoordChange 𝓘(𝕜, Fin (m + 1) → 𝕜) (coordLineCenter a) (coordLineCenter b)
@@ -126,14 +145,15 @@ theorem tangentCoordChange_coordLineCenter {a b : Fin 2} (hab : a ≠ b) {x : �
 
 end TangentCoordChange
 
-/-! ### The frames of `𝒪(2) ⊕ 𝒪(1)ᵐ` -/
+/-! ### The frames of $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` -/
 
 section Frame
 
 variable {m}
 
 variable (m) in
-/-- The twists `(2, 1, …, 1)` of the split bundle `𝒪(2) ⊕ 𝒪(1)ᵐ` on `ℙ¹`. -/
+/-- The twists $`(2, 1, \ldots, 1)` of the split bundle $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` on
+$`\mathbb{P}^1`. -/
 def lineTwist : Fin (m + 1) → ℤ :=
   Fin.cons 2 fun _ ↦ 1
 
@@ -145,10 +165,11 @@ theorem lineTwist_zero : lineTwist m 0 = 2 :=
 theorem lineTwist_succ (l : Fin m) : lineTwist m l.succ = 1 :=
   (rfl)
 
-/-- The sign `(εₐ, 1, …, 1)` relating the coordinates of a tangent vector in the chart `a` of
-`ℙᵐ⁺¹` to those of the corresponding vector of `𝒪(2) ⊕ 𝒪(1)ᵐ` in the frame of the chart `a`:
-the tangent coordinate carries the sign `εₐ = eulerFormSign a` of the Euler form, as in the
-isomorphism `𝒪(-2) ≃ K_ℙ¹`. -/
+/-- The sign $`(\varepsilon_a, 1, \ldots, 1)` relating the coordinates of a tangent vector in the
+chart {lean}`a` of $`\mathbb{P}^{m+1}` to those of the corresponding vector of
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` in the frame of the chart {lean}`a`: the tangent
+coordinate carries the sign $`\varepsilon_a = \operatorname{eulerFormSign}(a)` of the Euler form, as
+in the isomorphism $`\mathcal{O}(-2) \simeq K_{\mathbb{P}}^1`. -/
 def lineFrameSign (a : Fin 2) : Fin (m + 1) → 𝕜 :=
   Fin.cons (eulerFormSign a) 1
 
@@ -166,10 +187,11 @@ theorem lineFrameSign_mul_self (a : Fin 2) :
   funext l
   refine Fin.cases ?_ (fun l ↦ ?_) l <;> simp [eulerFormSign_mul_self]
 
-/-- **The frames agree.** At a point `x` of the line in the affine opens `a` and `b` of `ℙ¹`,
-reading a tangent vector of `ℙᵐ⁺¹` in the chart `a` and multiplying it by the sign of the frame `a`
-gives the vector of `𝒪(2) ⊕ 𝒪(1)ᵐ` whose coordinates in the frame `b` are those of the tangent
-vector in the chart `b`, multiplied by the sign of the frame `b`. -/
+/-- *The frames agree.* At a point {lean}`x` of the line in the affine opens {lean}`a` and {lean}`b`
+of $`\mathbb{P}^1`, reading a tangent vector of $`\mathbb{P}^{m+1}` in the chart {lean}`a` and
+multiplying it by the sign of the frame {lean}`a` gives the vector of
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` whose coordinates in the frame {lean}`b` are those of the
+tangent vector in the chart {lean}`b`, multiplied by the sign of the frame {lean}`b`. -/
 theorem twistSumCore_coordChange_lineFrameSign_mul {a b : Fin 2} {x : ℙ 𝕜 (Fin 2 → 𝕜)}
     (ha : x ∈ affineOpen a) (hb : x ∈ affineOpen b) (w : Fin (m + 1) → 𝕜) :
     (twistSumCore (lineTwist m)).coordChange a b x (lineFrameSign a * w) =
@@ -200,8 +222,8 @@ section Equiv
 
 variable {m}
 
-/-- The bundled analytic coordinate line, along which the tangent bundle of `ℙᵐ⁺¹` is pulled
-back. -/
+/-- The bundled analytic coordinate line, along which the tangent bundle of $`\mathbb{P}^{m+1}` is
+pulled back. -/
 def coordLineContMDiffMap :
     C^ω⟮𝓘(𝕜, Fin 1 → 𝕜), ℙ 𝕜 (Fin 2 → 𝕜); 𝓘(𝕜, Fin (m + 1) → 𝕜), ℙ 𝕜 (Fin (m + 2) → 𝕜)⟯ :=
   ⟨coordLine m, contMDiff_coordLine m ω⟩
@@ -212,14 +234,16 @@ theorem coe_coordLineContMDiffMap : ⇑(coordLineContMDiffMap (𝕜 := 𝕜) (m 
   (rfl)
 
 variable (𝕜 m) in
-/-- The pullback `ℓ* Tℙᵐ⁺¹` of the tangent bundle of `ℙᵐ⁺¹` along the coordinate line `ℓ`: its
-fibre at `x ∈ ℙ¹` is the tangent space of `ℙᵐ⁺¹` at `ℓ x`. -/
+/-- The pullback $`\mathcal{l}^* T\mathbb{P}^{m+1}` of the tangent bundle of $`\mathbb{P}^{m+1}`
+along the coordinate line $`\mathcal{l}`: its fibre at $`x \in \mathbb{P}^1` is the tangent space of
+$`\mathbb{P}^{m+1}` at $`\mathcal{l} x`. -/
 abbrev CoordLineTangentSpace : ℙ 𝕜 (Fin 2 → 𝕜) → Type _ :=
   (coordLineContMDiffMap (𝕜 := 𝕜) (m := m) : ℙ 𝕜 (Fin 2 → 𝕜) → ℙ 𝕜 (Fin (m + 2) → 𝕜)) *ᵖ
     (TangentSpace 𝓘(𝕜, Fin (m + 1) → 𝕜))
 
-/-- The tangent vector of `ℙᵐ⁺¹` at `ℓ x` read in the frame of the preferred chart `a` of `x`:
-its coordinates in the chart `a` of `ℙᵐ⁺¹`, with the tangent coordinate multiplied by `εₐ`. -/
+/-- The tangent vector of $`\mathbb{P}^{m+1}` at $`\mathcal{l} x` read in the frame of the preferred
+chart $`a` of {lean}`x`: its coordinates in the chart $`a` of $`\mathbb{P}^{m+1}`, with the tangent
+coordinate multiplied by $`\varepsilon_a`. -/
 private def coordLineTangentMap (x : ℙ 𝕜 (Fin 2 → 𝕜)) :
     (Fin (m + 1) → 𝕜) →L[𝕜] (Fin (m + 1) → 𝕜) :=
   (ContinuousLinearMap.mul 𝕜 (Fin (m + 1) → 𝕜)
@@ -227,7 +251,7 @@ private def coordLineTangentMap (x : ℙ 𝕜 (Fin 2 → 𝕜)) :
     (tangentCoordChange 𝓘(𝕜, Fin (m + 1) → 𝕜) (coordLine m x)
       (coordLineCenter ((twistSumCore (𝕜 := 𝕜) (n := 1) (lineTwist m)).indexAt x)) (coordLine m x))
 
-/-- The inverse of `coordLineTangentMap x`. -/
+/-- The inverse of {lean}`coordLineTangentMap x`. -/
 private def coordLineTangentMapInv (x : ℙ 𝕜 (Fin 2 → 𝕜)) :
     (Fin (m + 1) → 𝕜) →L[𝕜] (Fin (m + 1) → 𝕜) :=
   (tangentCoordChange 𝓘(𝕜, Fin (m + 1) → 𝕜)
@@ -275,10 +299,12 @@ private theorem coordLineTangentMapInv_coordLineTangentMap (x : ℙ 𝕜 (Fin 2 
   rw [extChartAt_source]
   exact mem_chart_source _ _
 
-/-- **The fibres of `ℓ* Tℙᵐ⁺¹ ≅ 𝒪(2) ⊕ 𝒪(1)ᵐ`.** At `x ∈ ℙ¹`, with preferred chart `a`, a tangent
-vector of `ℙᵐ⁺¹` at `ℓ x` goes to the vector of `𝒪(2) ⊕ 𝒪(1)ᵐ` whose coordinates in the frame of
-the chart `a` are its coordinates in the chart `a` of `ℙᵐ⁺¹`, the tangent coordinate multiplied by
-the sign `εₐ` of the Euler form (`Projectivization.coordLineTangentEquiv_apply`). -/
+/-- *The fibres of $`\mathcal{l}^* T\mathbb{P}^{m+1} \cong \mathcal{O}(2) \oplus \mathcal{O}(1)^m`.*
+At $`x \in \mathbb{P}^1`, with preferred chart $`a`, a tangent vector of $`\mathbb{P}^{m+1}` at
+$`\mathcal{l} x` goes to the vector of $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` whose coordinates
+in the frame of the chart $`a` are its coordinates in the chart $`a` of $`\mathbb{P}^{m+1}`, the
+tangent coordinate multiplied by the sign $`\varepsilon_a` of the Euler form
+({forward}`Projectivization.coordLineTangentEquiv_apply`). -/
 def coordLineTangentEquiv (x : ℙ 𝕜 (Fin 2 → 𝕜)) :
     CoordLineTangentSpace 𝕜 m x ≃L[𝕜]
       (twistSumCore (𝕜 := 𝕜) (n := 1) (lineTwist m)).Fiber x :=
@@ -287,8 +313,9 @@ def coordLineTangentEquiv (x : ℙ 𝕜 (Fin 2 → 𝕜)) :
     (ContinuousLinearMap.ext (coordLineTangentMap_coordLineTangentMapInv x))
     (ContinuousLinearMap.ext (coordLineTangentMapInv_coordLineTangentMap x))
 
-/-- At `x`, with preferred chart `a`, the image of a tangent vector `v` of `ℙᵐ⁺¹` at `ℓ x` has the
-coordinates of `v` in the chart `a` of `ℙᵐ⁺¹`, the tangent coordinate multiplied by `εₐ`. -/
+/-- At {lean}`x`, with preferred chart $`a`, the image of a tangent vector {lean}`v` of
+$`\mathbb{P}^{m+1}` at $`\mathcal{l} x` has the coordinates of {lean}`v` in the chart $`a` of
+$`\mathbb{P}^{m+1}`, the tangent coordinate multiplied by $`\varepsilon_a`. -/
 @[simp]
 theorem coordLineTangentEquiv_apply (x : ℙ 𝕜 (Fin 2 → 𝕜))
     (v : CoordLineTangentSpace 𝕜 m x) :
@@ -299,9 +326,10 @@ theorem coordLineTangentEquiv_apply (x : ℙ 𝕜 (Fin 2 → 𝕜))
           (coordLine m x) v :=
   (rfl)
 
-/-- At `x`, with preferred chart `a`, the tangent vector of `ℙᵐ⁺¹` at `ℓ x` corresponding to a
-vector of `𝒪(2) ⊕ 𝒪(1)ᵐ` with coordinates `c` in the frame of the chart `a` has the coordinates `c`
-in the chart `a` of `ℙᵐ⁺¹`, the tangent coordinate multiplied by `εₐ`. -/
+/-- At {lean}`x`, with preferred chart $`a`, the tangent vector of $`\mathbb{P}^{m+1}` at
+$`\mathcal{l} x` corresponding to a vector of $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` with
+coordinates {lean}`c` in the frame of the chart $`a` has the coordinates {lean}`c` in the chart $`a`
+of $`\mathbb{P}^{m+1}`, the tangent coordinate multiplied by $`\varepsilon_a`. -/
 @[simp]
 theorem coordLineTangentEquiv_symm_apply (x : ℙ 𝕜 (Fin 2 → 𝕜)) (c : Fin (m + 1) → 𝕜) :
     ((coordLineTangentEquiv x).symm c : Fin (m + 1) → 𝕜) =
@@ -311,9 +339,10 @@ theorem coordLineTangentEquiv_symm_apply (x : ℙ 𝕜 (Fin 2 → 𝕜)) (c : Fi
         (lineFrameSign ((twistSumCore (𝕜 := 𝕜) (n := 1) (lineTwist m)).indexAt x) * c) :=
   (rfl)
 
-/-- **The isomorphism in the trivializations of a chart.** Read in the trivialization of
-`𝒪(2) ⊕ 𝒪(1)ᵐ` at `x₀`, with preferred chart `a₀`, the image of a tangent vector `v` of `ℙᵐ⁺¹` at
-`ℓ x` is its reading in the chart `a₀` of `ℙᵐ⁺¹`, multiplied by the sign of the frame `a₀`. -/
+/-- *The isomorphism in the trivializations of a chart.* Read in the trivialization of
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` at {lean}`x₀`, with preferred chart $`a_0`, the image of a
+tangent vector {lean}`v` of $`\mathbb{P}^{m+1}` at $`\mathcal{l} x` is its reading in the chart
+$`a_0` of $`\mathbb{P}^{m+1}`, multiplied by the sign of the frame $`a_0`. -/
 theorem trivializationAt_coordLineTangentEquiv (x₀ : ℙ 𝕜 (Fin 2 → 𝕜)) {x : ℙ 𝕜 (Fin 2 → 𝕜)}
     (hx : x ∈ affineOpen ((twistSumCore (𝕜 := 𝕜) (n := 1) (lineTwist m)).indexAt x₀))
     (v : CoordLineTangentSpace 𝕜 m x) :
@@ -339,8 +368,9 @@ theorem trivializationAt_coordLineTangentEquiv (x₀ : ℙ 𝕜 (Fin 2 → 𝕜)
   let v' : Fin (m + 1) → 𝕜 := v
   exact congrArg (lineFrameSign _ * ·) (tangentCoordChange_comp (v := v') hsrc)
 
-/-- The change from the chart of `ℓ x₀` to the chart `a` of `ℙᵐ⁺¹`, read along the line, is
-analytic near `x₀` when `x₀` lies in the affine open `a` of `ℙ¹`. -/
+/-- The change from the chart of $`\mathcal{l} x_0` to the chart {lean}`a` of $`\mathbb{P}^{m+1}`,
+read along the line, is analytic near {lean}`x₀` when {lean}`x₀` lies in the affine open {lean}`a`
+of $`\mathbb{P}^1`. -/
 private theorem contMDiffAt_tangentCoordChange_coordLine {x₀ : ℙ 𝕜 (Fin 2 → 𝕜)} {a : Fin 2}
     (ha : x₀ ∈ affineOpen a) :
     ContMDiffAt 𝓘(𝕜, Fin 1 → 𝕜) 𝓘(𝕜, (Fin (m + 1) → 𝕜) →L[𝕜] Fin (m + 1) → 𝕜) ω
@@ -351,8 +381,10 @@ private theorem contMDiffAt_tangentCoordChange_coordLine {x₀ : ℙ 𝕜 (Fin 2
     rw [extChartAt_source]; exact coordLine_mem_chartAt_coordLineCenter_source ha)).comp x₀
     (contMDiff_coordLine m ω x₀)
 
-/-- **The isomorphism `ℓ* Tℙᵐ⁺¹ ≃ 𝒪(2) ⊕ 𝒪(1)ᵐ` is analytic.** The map of total spaces given by the
-fibrewise isomorphisms `Projectivization.coordLineTangentEquiv` is analytic; for `𝕜 = ℂ` it is
+/-- *The isomorphism
+$`\mathcal{l}^* T\mathbb{P}^{m+1} \simeq \mathcal{O}(2) \oplus \mathcal{O}(1)^m` is analytic.* The
+map of total spaces given by the fibrewise isomorphisms
+{name}`Projectivization.coordLineTangentEquiv` is analytic; for $`\mathbb{k} = \mathbb{C}` it is
 holomorphic. -/
 theorem contMDiff_coordLineTangentEquiv :
     ContMDiff (𝓘(𝕜, Fin 1 → 𝕜).prod 𝓘(𝕜, Fin (m + 1) → 𝕜))
@@ -410,11 +442,13 @@ theorem contMDiff_coordLineTangentEquiv :
 
 variable [CompleteSpace 𝕜]
 
-/-- **The tangent bundle of `ℙᵐ⁺¹` along the coordinate line is `𝒪(2) ⊕ 𝒪(1)ᵐ`.** The fibrewise
-isomorphisms `Projectivization.coordLineTangentEquiv` form a `C^n` diffeomorphism, for every `n` and
-hence analytic at `n = ω`, from the total space of the pullback `ℓ* Tℙᵐ⁺¹` of the tangent bundle
-along the coordinate line `ℓ` to the total space of the split bundle `𝒪(2) ⊕ 𝒪(1)ᵐ`, over the
-identity of `ℙ¹`. For `𝕜 = ℂ` it is a biholomorphism of total spaces. -/
+/-- *The tangent bundle of $`\mathbb{P}^{m+1}` along the coordinate line is
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`.* The fibrewise isomorphisms
+{name}`Projectivization.coordLineTangentEquiv` form a $`C^n` diffeomorphism, for every {lean}`n` and
+hence analytic at $`n = \omega`, from the total space of the pullback
+$`\mathcal{l}^* T\mathbb{P}^{m+1}` of the tangent bundle along the coordinate line $`\mathcal{l}` to
+the total space of the split bundle $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`, over the identity of
+$`\mathbb{P}^1`. For $`\mathbb{k} = \mathbb{C}` it is a biholomorphism of total spaces. -/
 def coordLineTangentDiffeomorph (n : ℕ∞ω) :
     TotalSpace (Fin (m + 1) → 𝕜)
         (CoordLineTangentSpace 𝕜 m) ≃ₘ^n⟮𝓘(𝕜, Fin 1 → 𝕜).prod 𝓘(𝕜, Fin (m + 1) → 𝕜),
@@ -435,7 +469,8 @@ theorem coordLineTangentDiffeomorph_symm_apply (n : ℕ∞ω)
     (coordLineTangentDiffeomorph n).symm q = ⟨q.proj, (coordLineTangentEquiv q.proj).symm q.snd⟩ :=
   TauCeti.bundleDiffeomorph_symm_apply _ _ q
 
-/-- The isomorphism `ℓ* Tℙᵐ⁺¹ ≃ 𝒪(2) ⊕ 𝒪(1)ᵐ` lies over the identity of `ℙ¹`. -/
+/-- The isomorphism $`\mathcal{l}^* T\mathbb{P}^{m+1} \simeq \mathcal{O}(2) \oplus \mathcal{O}(1)^m`
+lies over the identity of $`\mathbb{P}^1`. -/
 theorem proj_coordLineTangentDiffeomorph (n : ℕ∞ω)
     (q : TotalSpace (Fin (m + 1) → 𝕜)
       (CoordLineTangentSpace 𝕜 m)) :
@@ -450,13 +485,15 @@ section Line
 
 variable {m} [CompleteSpace 𝕜]
 
-/-- **The tangent bundle of `ℙᵐ⁺¹` along a translate of the coordinate line.** Let `A` be a linear
-automorphism of `𝕜ᵐ⁺²` and `ℓ'` an analytic map `ℙ¹ → ℙᵐ⁺¹` equal to `A ∘ ℓ`, the image of the
-coordinate line under the projective transformation of `A`. The differential of that
-transformation identifies `ℓ* Tℙᵐ⁺¹` with `ℓ'* Tℙᵐ⁺¹`
-(`Diffeomorph.pullbackTangentDiffeomorph`), so `ℓ'* Tℙᵐ⁺¹` is `𝒪(2) ⊕ 𝒪(1)ᵐ` as well: this is a
-`C^n` diffeomorphism of total spaces over the identity of `ℙ¹`, fibrewise linear, for every `n`
-and hence analytic at `n = ω`. For `𝕜 = ℂ` it is a biholomorphism of total spaces. -/
+/-- *The tangent bundle of $`\mathbb{P}^{m+1}` along a translate of the coordinate line.* Let
+{lean}`A` be a linear automorphism of $`\mathbb{k}^{m+2}` and {lean}`ℓ'` an analytic map
+$`\mathbb{P}^1 \to \mathbb{P}^{m+1}` equal to $`A \circ \mathcal{l}`, the image of the coordinate
+line under the projective transformation of {lean}`A`. The differential of that transformation
+identifies $`\mathcal{l}^* T\mathbb{P}^{m+1}` with $`\mathcal{l}'^* T\mathbb{P}^{m+1}`
+({name}`Diffeomorph.pullbackTangentDiffeomorph`), so $`\mathcal{l}'^* T\mathbb{P}^{m+1}` is
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` as well: this is a $`C^n` diffeomorphism of total spaces
+over the identity of $`\mathbb{P}^1`, fibrewise linear, for every {lean}`n` and hence analytic at
+$`n = \omega`. For $`\mathbb{k} = \mathbb{C}` it is a biholomorphism of total spaces. -/
 noncomputable def lineTangentDiffeomorph (A : (Fin (m + 2) → 𝕜) ≃ₗ[𝕜] Fin (m + 2) → 𝕜)
     (ℓ' : C^ω⟮𝓘(𝕜, Fin 1 → 𝕜), ℙ 𝕜 (Fin 2 → 𝕜); 𝓘(𝕜, Fin (m + 1) → 𝕜),
       ℙ 𝕜 (Fin (m + 2) → 𝕜)⟯)
@@ -470,9 +507,11 @@ noncomputable def lineTangentDiffeomorph (A : (Fin (m + 2) → 𝕜) ≃ₗ[𝕜
     (contMDiff_coordLine m n) ℓ' hℓ').symm.trans
     (coordLineTangentDiffeomorph n)
 
-/-- **The isomorphism `ℓ'* Tℙᵐ⁺¹ ≃ 𝒪(2) ⊕ 𝒪(1)ᵐ`.** A tangent vector of `ℙᵐ⁺¹` at `ℓ' x` goes to
-`Projectivization.coordLineTangentEquiv` of its preimage, under the differential of the projective
-transformation of `A`, at the point `ℓ x` of the coordinate line. -/
+/-- *The isomorphism
+$`\mathcal{l}'^* T\mathbb{P}^{m+1} \simeq \mathcal{O}(2) \oplus \mathcal{O}(1)^m`.* A tangent vector
+of $`\mathbb{P}^{m+1}` at $`\mathcal{l}' x` goes to {name}`Projectivization.coordLineTangentEquiv`
+of its preimage, under the differential of the projective transformation of {lean}`A`, at the point
+$`\mathcal{l} x` of the coordinate line. -/
 @[simp]
 theorem lineTangentDiffeomorph_apply (A : (Fin (m + 2) → 𝕜) ≃ₗ[𝕜] Fin (m + 2) → 𝕜)
     (ℓ' : C^ω⟮𝓘(𝕜, Fin 1 → 𝕜), ℙ 𝕜 (Fin 2 → 𝕜); 𝓘(𝕜, Fin (m + 1) → 𝕜),
@@ -492,7 +531,9 @@ theorem lineTangentDiffeomorph_apply (A : (Fin (m + 2) → 𝕜) ≃ₗ[𝕜] Fi
   -- which is the bundled coordinate line at `q.proj`.
   rw [coe_coordLineContMDiffMap]
 
-/-- The isomorphism `ℓ'* Tℙᵐ⁺¹ ≃ 𝒪(2) ⊕ 𝒪(1)ᵐ` lies over the identity of `ℙ¹`. -/
+/-- The isomorphism
+$`\mathcal{l}'^* T\mathbb{P}^{m+1} \simeq \mathcal{O}(2) \oplus \mathcal{O}(1)^m` lies over the
+identity of $`\mathbb{P}^1`. -/
 theorem proj_lineTangentDiffeomorph (A : (Fin (m + 2) → 𝕜) ≃ₗ[𝕜] Fin (m + 2) → 𝕜)
     (ℓ' : C^ω⟮𝓘(𝕜, Fin 1 → 𝕜), ℙ 𝕜 (Fin 2 → 𝕜); 𝓘(𝕜, Fin (m + 1) → 𝕜),
       ℙ 𝕜 (Fin (m + 2) → 𝕜)⟯)
@@ -503,10 +544,11 @@ theorem proj_lineTangentDiffeomorph (A : (Fin (m + 2) → 𝕜) ≃ₗ[𝕜] Fin
     (lineTangentDiffeomorph A ℓ' hℓ' n q).proj = q.proj := by
   simp
 
-/-- **The inverse isomorphism `𝒪(2) ⊕ 𝒪(1)ᵐ ≃ ℓ'* Tℙᵐ⁺¹`.** A vector of `𝒪(2) ⊕ 𝒪(1)ᵐ` over `x`
-goes to the image, under the differential of the projective transformation of `A`, of the
-corresponding tangent vector of `ℙᵐ⁺¹` along the coordinate line
-(`Projectivization.coordLineTangentEquiv`). -/
+/-- *The inverse isomorphism
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m \simeq \mathcal{l}'^* T\mathbb{P}^{m+1}`.* A vector of
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` over $`x` goes to the image, under the differential of the
+projective transformation of {lean}`A`, of the corresponding tangent vector of $`\mathbb{P}^{m+1}`
+along the coordinate line ({name}`Projectivization.coordLineTangentEquiv`). -/
 @[simp]
 theorem lineTangentDiffeomorph_symm_apply (A : (Fin (m + 2) → 𝕜) ≃ₗ[𝕜] Fin (m + 2) → 𝕜)
     (ℓ' : C^ω⟮𝓘(𝕜, Fin 1 → 𝕜), ℙ 𝕜 (Fin 2 → 𝕜); 𝓘(𝕜, Fin (m + 1) → 𝕜),
@@ -523,15 +565,18 @@ theorem lineTangentDiffeomorph_symm_apply (A : (Fin (m + 2) → 𝕜) ≃ₗ[�
   -- The bundled coordinate line is `coordLine m`.
   rw [coe_coordLineContMDiffMap]
 
-/-- **The tangent bundle of `ℙᵐ⁺¹` along every line is `𝒪(2) ⊕ 𝒪(1)ᵐ`.** Let `ℓ'` be an analytic
-map `ℙ¹ → ℙᵐ⁺¹` sending `[v]` to `[f v]` for an injective linear map `f : 𝕜² → 𝕜ᵐ⁺²`, a line of
-`ℙᵐ⁺¹`. Then `ℓ'* Tℙᵐ⁺¹` and `𝒪(2) ⊕ 𝒪(1)ᵐ` are isomorphic analytic vector bundles over `ℙ¹`: there
-are linear isomorphisms of their fibres which form an analytic map of total spaces, and hence an
-analytic diffeomorphism of total spaces (`TauCeti.bundleDiffeomorph`). For `𝕜 = ℂ` this is the
-holomorphic splitting `ℓ'* TℂPⁿ ≅ 𝒪(2) ⊕ 𝒪(1)ⁿ⁻¹` along every line of `ℂPⁿ`. The line is the image
-of the coordinate line under a projective linear transformation
-(`TauCeti.exists_linearEquiv_comp_eq_of_injective`), and the isomorphism is
-`Projectivization.lineTangentDiffeomorph` for it. -/
+/-- *The tangent bundle of $`\mathbb{P}^{m+1}` along every line is
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`.* Let {lean}`ℓ'` be an analytic map
+$`\mathbb{P}^1 \to \mathbb{P}^{m+1}` sending $`[v]` to $`[f(v)]` for an injective linear map
+$`f : \mathbb{k}^2 \to \mathbb{k}^{m+2}`, a line of $`\mathbb{P}^{m+1}`. Then
+$`\mathcal{l}'^* T\mathbb{P}^{m+1}` and $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` are isomorphic
+analytic vector bundles over $`\mathbb{P}^1`: there are linear isomorphisms of their fibres which
+form an analytic map of total spaces, and hence an analytic diffeomorphism of total spaces
+({name}`TauCeti.bundleDiffeomorph`). For $`\mathbb{k} = \mathbb{C}` this is the holomorphic
+splitting $`\mathcal{l}'^* T\mathbb{CP}^n \cong \mathcal{O}(2) \oplus \mathcal{O}(1)^{n-1}` along
+every line of $`\mathbb{CP}^n`. The line is the image of the coordinate line under a projective
+linear transformation ({name}`TauCeti.exists_linearEquiv_comp_eq_of_injective`), and the isomorphism
+is {name}`Projectivization.lineTangentDiffeomorph` for it. -/
 theorem exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist
     (f : (Fin 2 → 𝕜) →ₗ[𝕜] Fin (m + 2) → 𝕜) (hf : Function.Injective f)
     (ℓ' : C^ω⟮𝓘(𝕜, Fin 1 → 𝕜), ℙ 𝕜 (Fin 2 → 𝕜); 𝓘(𝕜, Fin (m + 1) → 𝕜),

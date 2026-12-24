@@ -12,43 +12,47 @@ import TauCeti.Analysis.Calculus.CoordinateDeriv
 import TauCeti.Analysis.InnerProductSpace.Euclidean.LinearIsometryEquiv
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Normed.Module.Ball.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotating the coordinates of an asymptotically Euclidean end
 
-A change between two asymptotically Euclidean parametrizations of the same end is a linear
-isometry `A` followed by a translation, up to lower order terms
-(`TauCeti.exists_isSymbolAtInfinity_sub_of_pullback`). This file treats the linear isometry: the
-coordinate ADM flux, and hence the mass, of an end does not change when its coordinates are
-rotated by `A`.
+A change between two asymptotically Euclidean parametrizations of the same end is a linear isometry
+$`A` followed by a translation, up to lower order terms
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.ChartChange")}`TauCeti.exists_isSymbolAtInfinity_sub_of_pullback`).
+This file treats the linear isometry: the coordinate ADM flux, and hence the mass, of an end does
+not change when its coordinates are rotated by $`A`.
 
-Write `aₖᵢ = (A eᵢ)ₖ` for the matrix of `A` in the standard basis `eᵢ`, an orthogonal matrix. In
-the coordinates `x ↦ A x` the metric coefficients `g_ij` become
-`g'ᵢⱼ(x) = Σₖₗ aₖᵢ gₖₗ(A x) aₗⱼ`. By the chain rule the vector field
-`Vⱼ = Σᵢ (∂ᵢ gᵢⱼ - ∂ⱼ gᵢᵢ)` of the flux integrand transforms as a vector,
-`V'ⱼ(x) = Σₗ aₗⱼ Vₗ(A x)`, since both its divergence part and its trace part are contractions of the
-derivative of `g` against the orthonormal frame `A eᵢ`. Pairing with the unit normal `x / |x|`,
-the flux density of `g'` at `x` is the flux density of `g` at `A x`
-(`TauCeti.coordinateFluxIntegrand_comp_linearIsometryEquiv`). As `A` preserves the spheres about
-the origin and their area measure, the normalized fluxes of `g'` and `g` agree at every radius
-(`TauCeti.normalizedCoordinateFlux_comp_linearIsometryEquiv`).
+Write $`a_{ki} = (A e_i)_k` for the matrix of $`A` in the standard basis $`e_i`, an orthogonal
+matrix. In the coordinates $`x \mapsto A x` the metric coefficients $`g_{ij}` become
+$`g'_{ij}(x) = \Sigma_{kl} a_{ki} g_{kl}(A x) a_{lj}`. By the chain rule the vector field
+$`V_j = \Sigma_i (\partial_i g_{ij} - \partial_j g_{ii})` of the flux integrand transforms as a
+vector, $`V'_j(x) = \Sigma_l a_{lj} V_l(A x)`, since both its divergence part and its trace part are
+contractions of the derivative of $`g` against the orthonormal frame $`A e_i`. Pairing with the unit
+normal $`x / |x|`, the flux density of $`g'` at $`x` is the flux density of $`g` at $`A x`
+({forward}`TauCeti.coordinateFluxIntegrand_comp_linearIsometryEquiv`). As $`A` preserves the spheres
+about the origin and their area measure, the normalized fluxes of $`g'` and $`g` agree at every
+radius ({forward}`TauCeti.normalizedCoordinateFlux_comp_linearIsometryEquiv`).
 
-On a Riemannian manifold, the coefficients pulled back along `φ ∘ L`, for any continuous linear
-map `L` of `ℝⁿ`, are those of `φ` transformed in this way
-(`TauCeti.pullbackMetricCoeff_comp_continuousLinearMap`). The parametrization
-`φ ∘ A` of an asymptotically Euclidean end `φ` of order `t` is again an end of order `t` on the
-same exterior (`TauCeti.IsAsymptoticallyEuclideanEnd.comp_linearIsometryEquiv`, and conversely
-`TauCeti.isAsymptoticallyEuclideanEnd_comp_linearIsometryEquiv_iff`), with the flux of
-`φ` at every radius beyond the excised ball
-(`TauCeti.IsAsymptoticallyEuclideanEnd.normalizedCoordinateFlux_comp_linearIsometryEquiv`), so
-with the mass of `φ`
-(`IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_comp_linearIsometryEquiv_iff`).
+On a Riemannian manifold, the coefficients pulled back along $`\varphi \circ L`, for any continuous
+linear map $`L` of $`\mathbb{R}^n`, are those of $`\varphi` transformed in this way
+({name}`TauCeti.pullbackMetricCoeff_comp_continuousLinearMap`). The parametrization
+$`\varphi \circ A` of an asymptotically Euclidean end $`\varphi` of order $`t` is again an end of
+order $`t` on the same exterior
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.comp_linearIsometryEquiv`, and conversely
+{forward}`TauCeti.isAsymptoticallyEuclideanEnd_comp_linearIsometryEquiv_iff`), with the flux of
+$`\varphi` at every radius beyond the excised ball
+({forward}`TauCeti.IsAsymptoticallyEuclideanEnd.normalizedCoordinateFlux_comp_linearIsometryEquiv`),
+so with the mass of $`\varphi`
+({forward (full := TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_comp_linearIsometryEquiv_iff)}`IsAsymptoticallyEuclideanEnd.tendsto_normalizedCoordinateFlux_comp_linearIsometryEquiv_iff`).
 
 ## References
 
-* R. Bartnik, *The mass of an asymptotically flat manifold*, Comm. Pure Appl. Math. 39 (1986),
+* R. Bartnik, _The mass of an asymptotically flat manifold_, Comm. Pure Appl. Math. 39 (1986),
   §4.
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Theorem 9.6.
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Theorem 9.6.
 -/
 
 public section
@@ -64,9 +68,10 @@ variable {n : ℕ}
 
 /-! ### The flux in rotated coordinates -/
 
-/-- The vector field `Vⱼ = Σᵢ (∂ᵢ g'ᵢⱼ - ∂ⱼ g'ᵢᵢ)` of the rotated coefficients
-`g'ᵢⱼ(x) = Σₖₗ aₖᵢ gₖₗ(A x) aₗⱼ` at `x`: its divergence part is `Σₗ aₗⱼ Σₖ ∂ₖ gₖₗ(A x)` and its
-trace part is `Σₖ D gₖₖ(A x) (A eⱼ)`. -/
+/-- The vector field $`V_j = \Sigma_i (\partial_i g'_{ij} - \partial_j g'_{ii})` of the rotated
+coefficients $`g'_{ij}(x) = \Sigma_{kl} a_{ki} g_{kl}(A x) a_{lj}` at {lean}`x`: its divergence part
+is $`\Sigma_l a_{lj} \Sigma_k \partial_k g_{kl}(A x)` and its trace part is
+$`\Sigma_k D g_{kk}(A x) (A e_j)`. -/
 private theorem sum_fderiv_sub_fderiv_comp_linearIsometryEquiv
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
@@ -118,9 +123,10 @@ private theorem sum_fderiv_sub_fderiv_comp_linearIsometryEquiv
     simp only [← Finset.sum_mul, A.sum_apply_single_mul_apply_single_transpose, ite_mul, one_mul,
       zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-/-- **The flux density in rotated coordinates.** For a linear isometry `A` of `ℝⁿ` with matrix
-`aₖᵢ = (A eᵢ)ₖ`, the flux density of the coefficients `Σₖₗ aₖᵢ gₖₗ(A x) aₗⱼ` at `x` is the flux
-density of `g` at `A x`, when the coefficients `g` are differentiable at `A x`. -/
+/-- *The flux density in rotated coordinates.* For a linear isometry {lean}`A` of $`\mathbb{R}^n`
+with matrix $`a_{ki} = (A e_i)_k`, the flux density of the coefficients
+$`\Sigma_{kl} a_{ki} g_{kl}(A x) a_{lj}` at {lean}`x` is the flux density of {lean}`g` at
+{lean}`A x`, when the coefficients {lean}`g` are differentiable at {lean}`A x`. -/
 theorem coordinateFluxIntegrand_comp_linearIsometryEquiv
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {x : EuclideanSpace ℝ (Fin n)}
@@ -159,9 +165,10 @@ theorem coordinateFluxIntegrand_comp_linearIsometryEquiv
     conv_rhs => rw [Finset.sum_comm]
     simp only [h3, h4]
 
-/-- **The flux in rotated coordinates.** For a linear isometry `A` of `ℝⁿ` with matrix
-`aₖᵢ = (A eᵢ)ₖ`, the coefficients `Σₖₗ aₖᵢ gₖₗ(A x) aₗⱼ` have the normalized flux of `g` at
-radius `r`, when the coefficients `g` are differentiable on the sphere of radius `r`. -/
+/-- *The flux in rotated coordinates.* For a linear isometry {lean}`A` of $`\mathbb{R}^n` with
+matrix $`a_{ki} = (A e_i)_k`, the coefficients $`\Sigma_{kl} a_{ki} g_{kl}(A x) a_{lj}` have the
+normalized flux of {lean}`g` at radius {lean}`r`, when the coefficients {lean}`g` are differentiable
+on the sphere of radius {lean}`r`. -/
 theorem normalizedCoordinateFlux_comp_linearIsometryEquiv
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
     {g : EuclideanSpace ℝ (Fin n) → Fin n → Fin n → ℝ} {r : ℝ}
@@ -190,8 +197,8 @@ namespace IsAsymptoticallyEuclideanEnd
 
 variable {t R : ℝ} {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- On the exterior, the coefficients of an end precomposed with a linear isometry `A` of `ℝⁿ`
-are `Σₖₗ aₖᵢ gₖₗ(A x) aₗⱼ`. -/
+/-- On the exterior, the coefficients of an end precomposed with a linear isometry {lean}`A` of
+$`\mathbb{R}^n` are $`\Sigma_{kl} a_{ki} g_{kl}(A x) a_{lj}`. -/
 private theorem pullbackMetricCoeff_comp_linearIsometryEquiv
     (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
@@ -204,9 +211,10 @@ private theorem pullbackMetricCoeff_comp_linearIsometryEquiv
   simp only [ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv] at hL
   exact hL (h.mdifferentiableAt (A.toLinearIsometry.mapsTo_compl_closedBall_zero R hx)) i j
 
-/-- The derivatives of order `m ≤ 2` of the coefficients `g'ᵢⱼ - δᵢⱼ` of an end precomposed with
-a linear isometry `A` decay like `‖x‖^(-t-m)`: on the exterior they are
-`Σₖₗ aₖᵢ (gₖₗ - δₖₗ)(A x) aₗⱼ`, as the columns of the matrix `a` of `A` are orthonormal. -/
+/-- The derivatives of order $`m \le 2` of the coefficients $`g'_{ij} - \delta_{ij}` of an end
+precomposed with a linear isometry {lean}`A` decay like $`\|x\|^{-t-m}`: on the exterior they are
+$`\Sigma_{kl} a_{ki} (g_{kl} - \delta_{kl})(A x) a_{lj}`, as the columns of the matrix $`a` of
+{lean}`A` are orthonormal. -/
 private theorem exists_norm_iteratedFDeriv_comp_linearIsometryEquiv_le
     (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
@@ -258,8 +266,9 @@ private theorem exists_norm_iteratedFDeriv_comp_linearIsometryEquiv_le
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- **Rotating an end.** Precomposing an asymptotically Euclidean end of order `t` with a linear
-isometry `A` of `ℝⁿ` gives an end of order `t` on the exterior of the same ball. -/
+/-- *Rotating an end.* Precomposing an asymptotically Euclidean end of order {lean}`t` with a linear
+isometry {lean}`A` of $`\mathbb{R}^n` gives an end of order {lean}`t` on the exterior of the same
+ball. -/
 theorem comp_linearIsometryEquiv (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
     IsAsymptoticallyEuclideanEnd I t R (φ ∘ A) := by
@@ -281,9 +290,9 @@ theorem comp_linearIsometryEquiv (h : IsAsymptoticallyEuclideanEnd I t R φ)
         A.contDiff.contDiffOn hmaps)).mul contDiffOn_const).congr fun y hy ↦
       h.pullbackMetricCoeff_comp_linearIsometryEquiv A hy i j
 
-/-- **The flux of a rotated end.** Precomposing an asymptotically Euclidean end with a linear
-isometry `A` of `ℝⁿ` does not change its coordinate ADM flux at any radius `r` beyond the excised
-ball. -/
+/-- *The flux of a rotated end.* Precomposing an asymptotically Euclidean end with a linear isometry
+{lean}`A` of $`\mathbb{R}^n` does not change its coordinate ADM flux at any radius {lean}`r` beyond
+the excised ball. -/
 theorem normalizedCoordinateFlux_comp_linearIsometryEquiv
     (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) {r : ℝ} (hr : R < r) :
@@ -297,9 +306,9 @@ theorem normalizedCoordinateFlux_comp_linearIsometryEquiv
   exact ((h.contDiffOn_pullbackMetricCoeff i j).differentiableOn (by norm_num) x hx')
     |>.differentiableAt (isClosed_closedBall.isOpen_compl.mem_nhds hx')
 
-/-- **The mass does not change under a rotation of the coordinates.** The coordinate ADM flux of
-an asymptotically Euclidean end precomposed with a linear isometry `A` of `ℝⁿ` tends to `m`
-exactly when that of the end does. -/
+/-- *The mass does not change under a rotation of the coordinates.* The coordinate ADM flux of an
+asymptotically Euclidean end precomposed with a linear isometry {lean}`A` of $`\mathbb{R}^n` tends
+to {lean}`m` exactly when that of the end does. -/
 theorem tendsto_normalizedCoordinateFlux_comp_linearIsometryEquiv_iff
     (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) {m : ℝ} :
@@ -310,8 +319,8 @@ theorem tendsto_normalizedCoordinateFlux_comp_linearIsometryEquiv_iff
 
 end IsAsymptoticallyEuclideanEnd
 
-/-- Precomposing with a linear isometry of `ℝⁿ` neither creates nor destroys asymptotically
-Euclidean ends. -/
+/-- Precomposing with a linear isometry of $`\mathbb{R}^n` neither creates nor destroys
+asymptotically Euclidean ends. -/
 theorem isAsymptoticallyEuclideanEnd_comp_linearIsometryEquiv_iff
     (A : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) {t R : ℝ}
     {φ : EuclideanSpace ℝ (Fin n) → M} :

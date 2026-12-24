@@ -9,49 +9,56 @@ public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Diffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Stable.Pair
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.TangentCone.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Smale conditions under diffeomorphisms
 
-Let `σ : M → M'` be a diffeomorphism between compact boundaryless manifolds, and `X₀`, `X₁`
-pseudo-gradients on `M` adapted to `f₀` and `f₁`, which `σ` intertwines with pseudo-gradients
-`X₀'` and `X₁'` on `M'` adapted to `f₀'` and `f₁'`: `dσ (Xᵢ y) = Xᵢ' (σ y)`. Then `σ` carries the
-unstable and stable manifolds of `X₀` and `X₁` onto those of `X₀'` and `X₁'`
-(`TauCeti.IsAdaptedPseudoGradient.preimage_unstableSet_diffeomorph`,
-`TauCeti.IsAdaptedPseudoGradient.preimage_stableSet_diffeomorph`), and its differential carries
-transverse intersections to transverse intersections
-(`HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`). So the Morse–Smale condition for the pair
-`(X₀', X₁')` pulls back to the Morse–Smale condition for `(X₀, X₁)`, and likewise for a single
-pseudo-gradient.
+Let $`\sigma : M \to M'` be a diffeomorphism between compact boundaryless manifolds, and $`X_0`,
+$`X_1` pseudo-gradients on $`M` adapted to $`f_0` and $`f_1`, which $`\sigma` intertwines with
+pseudo-gradients $`X_0'` and $`X_1'` on $`M'` adapted to $`f_0'` and $`f_1'`:
+$`d\sigma(X_i(y)) = X_i'(\sigma(y))`. Then $`\sigma` carries the unstable and stable manifolds of
+$`X_0` and $`X_1` onto those of $`X_0'` and $`X_1'`
+({name}`TauCeti.IsAdaptedPseudoGradient.preimage_unstableSet_diffeomorph`,
+{name}`TauCeti.IsAdaptedPseudoGradient.preimage_stableSet_diffeomorph`), and its differential
+carries transverse intersections to transverse intersections
+({name}`HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`). So the Morse–Smale condition for the
+pair $`(X_0', X_1')` pulls back to the Morse–Smale condition for $`(X_0, X_1)`, and likewise for a
+single pseudo-gradient.
 
-The intertwining hypothesis holds for the pullbacks `σ^* X₀'` and `σ^* X₁'`
-(`TauCeti.IsAdaptedPseudoGradient.mpullback`, `Diffeomorph.mfderiv_apply_mpullback`), whose
-unstable and stable manifolds are therefore the preimages under `σ` of those of `X₀'` and `X₁'`
-(`TauCeti.IsAdaptedPseudoGradient.unstableSet_mpullback`,
-`TauCeti.IsAdaptedPseudoGradient.stableSet_mpullback`). For instance, the stable manifolds of
-the pullback of a Morse–Smale pseudo-gradient `X₁` along the transition diffeomorphism of a
+The intertwining hypothesis holds for the pullbacks $`\sigma^* X_0'` and $`\sigma^* X_1'`
+({name}`TauCeti.IsAdaptedPseudoGradient.mpullback`, {name}`Diffeomorph.mfderiv_apply_mpullback`),
+whose unstable and stable manifolds are therefore the preimages under $`\sigma` of those of $`X_0'`
+and $`X_1'` ({forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_mpullback`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.stableSet_mpullback`). For instance, the stable manifolds
+of the pullback of a Morse–Smale pseudo-gradient $`X_1` along the transition diffeomorphism of a
 continuation are again those of a Morse–Smale pseudo-gradient, which is what the transversality
-condition for continuations compares with the unstable manifolds of the pseudo-gradient at the
-other end.
+condition for continuations compares with the unstable manifolds of the pseudo-gradient at the other
+end.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmalePair.pullback`: the Morse–Smale condition for a pair pulls back along a
-  diffeomorphism intertwining the fields.
-* `IsMorseSmale.pullback`: the Morse–Smale condition pulls back along a diffeomorphism
-  intertwining the fields.
-* `unstableSet_mpullback`, `stableSet_mpullback`: the unstable and stable manifolds of the pullback
-  `σ^* X'` are the preimages under `σ` of those of `X'`.
-* `isMorseSmalePair_mpullback_iff`: for a diffeomorphism `Φ : M → M'`, the pair `(X₀, Φ^* X₁')`
-  is Morse–Smale exactly when the unstable manifolds of `X₀` meet the preimages under `Φ` of the
-  stable manifolds of `X₁'` transversally.
-* `image_flow_unstableSet_inter_preimage_stableSet`,
-  `isMorseSmalePair_mpullback_iff_of_apply_eq_flow`: for `Ψ = Φ_t^{X₁} ∘ Φ ∘ Φ_s^{X₀}`, the
-  time-`s` map of `X₀` carries `W^u_{X₀}(p) ∩ Ψ⁻¹ (W^s_{X₁}(q))` onto
-  `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))`, and `(X₀, Ψ^* X₁)` is Morse–Smale exactly when
-  `(X₀, Φ^* X₁)` is.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.pullback)}`IsMorseSmalePair.pullback`:
+  the Morse–Smale condition for a pair pulls back along a diffeomorphism intertwining the fields.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.pullback)}`IsMorseSmale.pullback`:
+  the Morse–Smale condition pulls back along a diffeomorphism intertwining the fields.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableSet_mpullback)}`unstableSet_mpullback`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.stableSet_mpullback)}`stableSet_mpullback`: the
+  unstable and stable manifolds of the pullback $`\sigma^* X'` are the preimages under $`\sigma` of
+  those of $`X'`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmalePair_mpullback_iff)}`isMorseSmalePair_mpullback_iff`:
+  for a diffeomorphism $`\Phi : M \to M'`, the pair $`(X_0, \Phi^* X_1')` is Morse–Smale exactly
+  when the unstable manifolds of $`X_0` meet the preimages under $`\Phi` of the stable manifolds of
+  $`X_1'` transversally.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.image_flow_unstableSet_inter_preimage_stableSet)}`image_flow_unstableSet_inter_preimage_stableSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmalePair_mpullback_iff_of_apply_eq_flow)}`isMorseSmalePair_mpullback_iff_of_apply_eq_flow`:
+  for $`\Psi = \Phi_t^{X_1} \circ \Phi \circ \Phi_s^{X_0}`, the time-$`s` map of $`X_0` carries
+  $`W^u_{X_0}(p) \cap \Psi^{-1} (W^s_{X_1}(q))` onto $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))`,
+  and $`(X_0, \Psi^* X_1)` is Morse–Smale exactly when $`(X_0, \Phi^* X_1)` is.
 -/
 
 public section
@@ -76,16 +83,16 @@ section Pullback
 variable {f' : M' → ℝ} {X' : (x : M') → TangentSpace 𝓘(ℝ, E) x}
   (hX' : IsAdaptedPseudoGradient f' X') (σ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M')
 
-/-- The unstable manifolds of the pullback `σ^* X'` are the preimages under `σ` of those of `X'`:
-`W^u_{σ^* X'}(p) = σ⁻¹ (W^u_{X'}(σ p))`. -/
+/-- The unstable manifolds of the pullback $`\sigma^* X'` are the preimages under {lean}`σ` of those
+of {lean}`X'`: $`W^u_{\sigma^* X'}(p) = \sigma^{-1}(W^u_{X'}(\sigma(p)))`. -/
 @[simp]
 theorem unstableSet_mpullback (p : M) :
     (hX'.mpullback σ).flow.unstableSet p = σ ⁻¹' hX'.flow.unstableSet (σ p) :=
   (preimage_unstableSet_diffeomorph (hX'.mpullback σ) hX'
     (σ.mfderiv_apply_mpullback (by simp) X') p).symm
 
-/-- The stable manifolds of the pullback `σ^* X'` are the preimages under `σ` of those of `X'`:
-`W^s_{σ^* X'}(q) = σ⁻¹ (W^s_{X'}(σ q))`. -/
+/-- The stable manifolds of the pullback $`\sigma^* X'` are the preimages under {lean}`σ` of those
+of {lean}`X'`: $`W^s_{\sigma^* X'}(q) = \sigma^{-1}(W^s_{X'}(\sigma(q)))`. -/
 @[simp]
 theorem stableSet_mpullback (q : M) :
     (hX'.mpullback σ).flow.stableSet q = σ ⁻¹' hX'.flow.stableSet (σ q) :=
@@ -94,11 +101,12 @@ theorem stableSet_mpullback (q : M) :
 
 end Pullback
 
-/-- **The Morse–Smale condition for a pair pulls back along a diffeomorphism.** If `σ` intertwines
-`X₀` with `X₀'` and `X₁` with `X₁'`, and `(X₀', X₁')` is a Morse–Smale pair, then so is
-`(X₀, X₁)`: at a point `y` of `W^u_{X₀}(a) ∩ W^s_{X₁}(b)`, the differential of `σ⁻¹` at `σ y`
-carries the transverse intersection `W^u_{X₀'}(σ a) ∩ W^s_{X₁'}(σ b)` there onto
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b)`. -/
+/-- *The Morse–Smale condition for a pair pulls back along a diffeomorphism.* If {lean}`σ`
+intertwines {lean}`X₀` with {lean}`X₀'` and {lean}`X₁` with {lean}`X₁'`, and $`(X_0', X_1')` is a
+Morse–Smale pair, then so is $`(X_0, X_1)`: at a point {lean}`y` of
+$`W^u_{X_0}(a) \cap W^s_{X_1}(b)`, the differential of $`\sigma^{-1}` at {lean}`σ y` carries the
+transverse intersection $`W^u_{X_0'}(\sigma a) \cap W^s_{X_1'}(\sigma b)` there onto
+$`W^u_{X_0}(a) \cap W^s_{X_1}(b)`. -/
 theorem IsMorseSmalePair.pullback {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {hX₀' : IsAdaptedPseudoGradient f₀' X₀'}
     {hX₁' : IsAdaptedPseudoGradient f₁' X₁'} (h : IsMorseSmalePair hX₀' hX₁')
@@ -113,8 +121,8 @@ theorem IsMorseSmalePair.pullback {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
       (σ.symm.isInvertible_mfderiv (by simp)).surjective (h.span_mtangentConeAt_sup_eq_top hy)
   rwa [σ.symm_image_eq_preimage, σ.symm_image_eq_preimage, σ.symm_apply_apply] at htr
 
-/-- **The Morse–Smale condition pulls back along a diffeomorphism.** If `σ` intertwines `X` with
-`X'` and `X'` is Morse–Smale, then so is `X`. -/
+/-- *The Morse–Smale condition pulls back along a diffeomorphism.* If {lean}`σ` intertwines
+{lean}`X` with {lean}`X'` and {lean}`X'` is Morse–Smale, then so is {lean}`X`. -/
 theorem IsMorseSmale.pullback {f : M → ℝ} {f' : M' → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
     {X' : (x : M') → TangentSpace 𝓘(ℝ, E) x} {hX : IsAdaptedPseudoGradient f X}
     {hX' : IsAdaptedPseudoGradient f' X'} (h : hX'.IsMorseSmale)
@@ -122,11 +130,11 @@ theorem IsMorseSmale.pullback {f : M → ℝ} {f' : M' → ℝ} {X : (x : M) →
   (isMorseSmalePair_self_iff hX).1 <|
     ((isMorseSmalePair_self_iff hX').2 h).pullback hσX hσX
 
-/-- **The Morse–Smale condition for a pair pulled back at one end.** For a diffeomorphism
-`Φ : M → M'` and a pseudo-gradient `X₁'` on `M'`, the pair `(X₀, Φ^* X₁')` is Morse–Smale exactly
-when, for all points `a` of `M` and `b` of `M'`, the unstable manifold `W^u_{X₀}(a)` meets the
-preimage `Φ⁻¹ (W^s_{X₁'}(b))` transversally: the stable manifolds of `Φ^* X₁'` are these
-preimages. -/
+/-- *The Morse–Smale condition for a pair pulled back at one end.* For a diffeomorphism
+$`\Phi : M \to M'` and a pseudo-gradient {lean}`X₁'` on {lean}`M'`, the pair $`(X_0, \Phi^* X_1')`
+is Morse–Smale exactly when, for all points $`a` of {lean}`M` and $`b` of {lean}`M'`, the unstable
+manifold $`W^u_{X_0}(a)` meets the preimage $`\Phi^{-1} (W^s_{X_1'}(b))` transversally: the stable
+manifolds of $`\Phi^* X_1'` are these preimages. -/
 theorem isMorseSmalePair_mpullback_iff {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     (hX₁' : IsAdaptedPseudoGradient f₁' X₁') (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M') :
     IsMorseSmalePair hX₀ (hX₁'.mpullback Φ) ↔ ∀ ⦃a : M⦄ ⦃b : M'⦄ ⦃y : M⦄,
@@ -139,9 +147,10 @@ theorem isMorseSmalePair_mpullback_iff {hX₀ : IsAdaptedPseudoGradient f₀ X�
   rw [Φ.apply_symm_apply] at h'
   exact h' hy
 
-/-- The time-`s` map of the flow of `X₀` carries `W^u_{X₀}(p) ∩ Ψ⁻¹ (W^s_{X₁}(q))` onto
-`W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))`, for `Ψ = Φ_t^{X₁} ∘ Φ ∘ Φ_s^{X₀}`: the flow of `X₀` preserves
-its unstable manifolds, and the flow of `X₁` its stable manifolds. -/
+/-- The time-{lean}`s` map of the flow of {lean}`X₀` carries
+$`W^u_{X_0}(p) \cap \Psi^{-1} (W^s_{X_1}(q))` onto $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))`,
+for $`\Psi = \Phi_t^{X_1} \circ \Phi \circ \Phi_s^{X_0}`: the flow of {lean}`X₀` preserves its
+unstable manifolds, and the flow of {lean}`X₁` its stable manifolds. -/
 theorem image_flow_unstableSet_inter_preimage_stableSet (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (Φ : M → M) (s t : ℝ) (p q : M) :
     hX₀.flow s '' (hX₀.flow.unstableSet p ∩
@@ -159,9 +168,10 @@ theorem image_flow_unstableSet_inter_preimage_stableSet (hX₀ : IsAdaptedPseudo
   · rw [hinv z]
     exact ⟨(Flow.apply_mem_unstableSet_iff _ _).2 hz.1, hz.2⟩
 
-/-- **The Morse–Smale condition is invariant under the end flows.** If `Ψ` is the diffeomorphism
-`Φ` preceded by the time-`s` map of the flow of `X₀` and followed by the time-`t` map of the flow of
-`X₁`, then `(X₀, Ψ^* X₁)` is a Morse–Smale pair exactly when `(X₀, Φ^* X₁)` is. -/
+/-- *The Morse–Smale condition is invariant under the end flows.* If {lean}`Ψ` is the diffeomorphism
+{lean}`Φ` preceded by the time-{lean}`s` map of the flow of {lean}`X₀` and followed by the
+time-{lean}`t` map of the flow of {lean}`X₁`, then $`(X_0, \Psi^* X_1)` is a Morse–Smale pair
+exactly when $`(X_0, \Phi^* X_1)` is. -/
 theorem isMorseSmalePair_mpullback_iff_of_apply_eq_flow (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) {Φ Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {s t : ℝ}
     (h : ∀ x, Ψ x = hX₁.flow t (Φ (hX₀.flow s x))) :

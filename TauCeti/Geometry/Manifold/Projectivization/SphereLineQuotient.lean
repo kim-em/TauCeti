@@ -16,19 +16,21 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Fiber
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # The antipodal sphere-line quotient as punctured projective space
 
-Inverse stereographic projection composed with scaled radial coordinates identifies the
-simultaneous antipodal and line-reflection action with the antipodal action on the sphere.
-The sphere-line quotient is therefore diffeomorphic to real projective space minus a point.
-For `n ≥ 2`, a surjective local diffeomorphism out of `Sⁿ × ℝ` whose fibers are the orbits
-of a free isometric involution has target diffeomorphic to `RPⁿ × ℝ` or to the punctured
-`RP^(n+1)`.
+Inverse stereographic projection composed with scaled radial coordinates identifies the simultaneous
+antipodal and line-reflection action with the antipodal action on the sphere. The sphere-line
+quotient is therefore diffeomorphic to real projective space minus a point. For $`n \ge 2`, a
+surjective local diffeomorphism out of $`S^n \times \mathbb{R}` whose fibers are the orbits of a
+free isometric involution has target diffeomorphic to $`\mathbb{RP}^n \times \mathbb{R}` or to the
+punctured $`\mathbb{RP}^{n+1}`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.42.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.42.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -96,8 +98,8 @@ private theorem projectiveCover_eq_iff (v : S') (p q : S × ℝ) :
     Subtype.val_injective.eq_iff.trans (chart v).injective.eq_iff
   exact or_congr (key _ _) (key _ _)
 
-/-- The simultaneous antipodal and reflection quotient of `Sⁿ × ℝ` is diffeomorphic to
-`RP^(n+1)` minus the projective point determined by a chosen pole. -/
+/-- The simultaneous antipodal and reflection quotient of $`S^n \times \mathbb{R}` is diffeomorphic
+to $`\mathbb{RP}^{n+1}` minus the projective point determined by a chosen pole. -/
 def diffeomorphProjectivePuncture (v : S') :
     SphereLineQuotient n ≃ₘ^∞⟮P, 𝓡 (n + 1)⟯ RealProjectiveSpace.puncture (n + 1) v :=
   IsLocalDiffeomorph.diffeomorphOfSameFibers (mk_surjective n) (projectiveCover_eq_iff n v)
@@ -133,8 +135,9 @@ private theorem shift_apply (a : ℝ) (p : S × ℝ) : shift n a p = (p.1, p.2 -
   rw [shift, Diffeomorph.coe_prodCongr, Prod.map_apply, Diffeomorph.smulAdd_apply]
   simp [sub_eq_add_neg]
 
-/-- For `n ≥ 2`, a surjective local diffeomorphism out of `Sⁿ × ℝ` whose fibers are the orbits of a
-free isometric involution has target diffeomorphic to `RPⁿ × ℝ` or to punctured `RP^(n+1)`. -/
+/-- For $`n \ge 2`, a surjective local diffeomorphism out of $`S^n \times \mathbb{R}` whose fibers
+are the orbits of a free isometric involution has target diffeomorphic to
+$`\mathbb{RP}^n \times \mathbb{R}` or to punctured $`\mathbb{RP}^{n+1}`. -/
 theorem nonempty_diffeomorph_prod_or_nonempty_diffeomorph_puncture
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ V H}

@@ -7,49 +7,54 @@ module
 
 public import TauCeti.Geometry.Manifold.Quotient.Isospectral.Spectrum
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Spectrum.H2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sunada's theorem for the `H²` realization of the Laplacian
+# Sunada's theorem for the $`H^2` realization of the Laplacian
 
-Let a finite group `Q` act on a closed manifold `M` modelled on `ℝⁿ`, `n ≠ 0`, by isometries, and
-let `K₁`, `K₂` be almost-conjugate subgroups acting freely, with smooth metrics on the orbit
-spaces making the orbit projections local isometries. **Sunada's theorem** says that the
-Laplacians of `M ⧸ K₁` and `M ⧸ K₂` are isospectral with multiplicities. This file states it for
-the realizations `Δ_{H²}` of the complexified operators `-Δ` on complex `L²(M ⧸ Kᵢ)` with domain
-the Sobolev space `H²(M ⧸ Kᵢ)` of a chart partition (`TauCeti.chartSobolevRealization`), read
-through arbitrary chart partitions of the two quotients:
+Let a finite group $`Q` act on a closed manifold $`M` modelled on $`\mathbb{R}^n`, $`n \ne 0`, by
+isometries, and let $`K_1`, $`K_2` be almost-conjugate subgroups acting freely, with smooth metrics
+on the orbit spaces making the orbit projections local isometries. *Sunada's theorem* says that the
+Laplacians of $`M / K_1` and $`M / K_2` are isospectral with multiplicities. This file states it for
+the realizations $`\Delta_{H^2}` of the complexified operators $`-\Delta` on complex $`L^2(M / K_i)`
+with domain the Sobolev space $`H^2(M / K_i)` of a chart partition
+({name}`TauCeti.chartSobolevRealization`), read through arbitrary chart partitions of the two
+quotients:
 
-* for every `z : ℂ`, their eigenspaces `ker (Δ_{H²} - z)` are linearly equivalent
-  (`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`), so
-  they have the same dimension
-  (`Subgroup.AlmostConjugate.finrank_ker_subScalar_chartSobolevRealization_eq`);
+* for every $`z : \mathbb{C}`, their eigenspaces $`\ker (\Delta_{H^2} - z)` are linearly equivalent
+  ({forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`),
+  so they have the same dimension
+  ({forward}`Subgroup.AlmostConjugate.finrank_ker_subScalar_chartSobolevRealization_eq`);
 * the two operators have the same spectrum
-  (`Subgroup.AlmostConjugate.spectrum_chartSobolevRealization_eq`).
+  ({forward}`Subgroup.AlmostConjugate.spectrum_chartSobolevRealization_eq`).
 
-The `H²` realization is the complexification of the operator `Δ⁺` of the Dirichlet form: for real
-`μ` its eigenspace `ker (Δ_{H²} - μ)` is `ℂ ⊗[ℝ] ker (Δ⁺ - μ)`
-(`TauCeti.Manifold.SobolevH1.kerSubScalarBaseChangeEquiv`), it has no other eigenvalues, and its
-spectrum is that of `Δ⁺`
-(`TauCeti.Manifold.SobolevH1.spectrum_chartSobolevRealization_neg_smoothLaplaceBeltrami`).
-So the statements follow from Sunada's theorem for `Δ⁺`
-(`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`,
-`Subgroup.AlmostConjugate.spectrum_negLaplacian_eq`), the equivalence of the real eigenspaces being
-extended to their complexifications (`LinearEquiv.baseChange`).
+The $`H^2` realization is the complexification of the operator $`\Delta^+` of the Dirichlet form:
+for real $`\mu` its eigenspace $`\ker (\Delta_{H^2} - \mu)` is
+$`\mathbb{C} \otimes_{\mathbb{R}} \ker (\Delta^+ - \mu)`
+({name}`TauCeti.Manifold.SobolevH1.kerSubScalarBaseChangeEquiv`), it has no other eigenvalues, and
+its spectrum is that of $`\Delta^+`
+({name}`TauCeti.Manifold.SobolevH1.spectrum_chartSobolevRealization_neg_smoothLaplaceBeltrami`). So
+the statements follow from Sunada's theorem for $`\Delta^+`
+({name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_negLaplacian`,
+{name}`Subgroup.AlmostConjugate.spectrum_negLaplacian_eq`), the equivalence of the real eigenspaces
+being extended to their complexifications ({name}`LinearEquiv.baseChange`).
 
 ## Main results
 
-* `Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`,
-  `Subgroup.AlmostConjugate.finrank_ker_subScalar_chartSobolevRealization_eq`: the eigenspaces of
-  the `H²` realizations of the Laplacians of the two quotients are linearly equivalent, with the
-  same dimension.
-* `Subgroup.AlmostConjugate.spectrum_chartSobolevRealization_eq`: the `H²` realizations of the
-  Laplacians of the two quotients have the same spectrum.
+* {forward}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`,
+  {forward}`Subgroup.AlmostConjugate.finrank_ker_subScalar_chartSobolevRealization_eq`: the
+  eigenspaces of the $`H^2` realizations of the Laplacians of the two quotients are linearly
+  equivalent, with the same dimension.
+* {forward}`Subgroup.AlmostConjugate.spectrum_chartSobolevRealization_eq`: the $`H^2` realizations
+  of the Laplacians of the two quotients have the same spectrum.
 
 ## References
 
-* T. Sunada, *Riemannian coverings and isospectral manifolds*, Ann. of Math. **121** (1985),
+* T. Sunada, _Riemannian coverings and isospectral manifolds_, Ann. of Math. *121* (1985),
   169–186.
-* P. Bérard, *Transplantation et isospectralité I*, Math. Ann. **292** (1992), §II, Theorem 17.
+* P. Bérard, _Transplantation et isospectralité I_, Math. Ann. *292* (1992), §II, Theorem 17.
 -/
 
 public section
@@ -98,13 +103,14 @@ variable {n : ℕ} [NeZero n] {M : Type} [TopologicalSpace M] [ChartedSpace (Coo
 
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfInfty
 
-/-- **Sunada's theorem** for the eigenspaces of the `H²` realization of the Laplacian. Let a finite
-group `Q` act on a closed manifold `M` modelled on `ℝⁿ` by isometries, and let `K₁`, `K₂` be
-almost-conjugate subgroups of `Q` acting freely on `M`. Give the orbit spaces `M ⧸ K₁` and
-`M ⧸ K₂` smooth metrics for which the orbit projections are local Riemannian isometries. Then for
-every `z : ℂ` the eigenspaces `ker (Δ_{H²} - z)` of the realizations of the complexified
-Laplacians `-Δ` on `L²(M ⧸ K₁)` and on `L²(M ⧸ K₂)` with domains `H²(M ⧸ K₁)` and `H²(M ⧸ K₂)` are
-linearly equivalent. -/
+/-- *Sunada's theorem* for the eigenspaces of the $`H^2` realization of the Laplacian. Let a finite
+group {lean}`Q` act on a closed manifold {lean}`M` modelled on $`\mathbb{R}^n` by isometries, and
+let {lean}`K₁`, {lean}`K₂` be almost-conjugate subgroups of {lean}`Q` acting freely on {lean}`M`.
+Give the orbit spaces $`M / K_1` and $`M / K_2` smooth metrics for which the orbit projections are
+local Riemannian isometries. Then for every $`z : \mathbb{C}` the eigenspaces
+$`\ker (\Delta_{H^2} - z)` of the realizations of the complexified Laplacians $`-\Delta` on
+$`L^2(M / K_1)` and on $`L^2(M / K_2)` with domains $`H^2(M / K_1)` and $`H^2(M / K_2)` are linearly
+equivalent. -/
 theorem nonempty_linearEquiv_ker_subScalar_chartSobolevRealization (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry 𝓘(ℝ, CoordinateSpace n) 𝓘(ℝ, CoordinateSpace n)
       (q • · : M → M))
@@ -132,10 +138,10 @@ theorem nonempty_linearEquiv_ker_subScalar_chartSobolevRealization (h : K₁.Alm
       SobolevH1.ker_subScalar_chartSobolevRealization_eq_bot_of_im_ne_zero hc₂ ψ₂ hψ₂ hz]
     exact ⟨(Submodule.botEquivPUnit : _ ≃ₗ[ℂ] PUnit.{1}) ≪≫ₗ Submodule.botEquivPUnit.symm⟩
 
-/-- **Equal multiplicities.** Under the hypotheses of
-`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`, the
-eigenspaces `ker (Δ_{H²} - z)` of the `H²` realizations of the Laplacians on `L²(M ⧸ K₁)` and on
-`L²(M ⧸ K₂)` have the same `finrank`. -/
+/-- *Equal multiplicities.* Under the hypotheses of
+{name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`, the
+eigenspaces $`\ker (\Delta_{H^2} - z)` of the $`H^2` realizations of the Laplacians on
+$`L^2(M / K_1)` and on $`L^2(M / K_2)` have the same {name}`finrank`. -/
 theorem finrank_ker_subScalar_chartSobolevRealization_eq (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry 𝓘(ℝ, CoordinateSpace n) 𝓘(ℝ, CoordinateSpace n)
       (q • · : M → M))
@@ -155,9 +161,10 @@ theorem finrank_ker_subScalar_chartSobolevRealization_eq (h : K₁.AlmostConjuga
     hQ h₁ h₂ z
   e.finrank_eq
 
-/-- **Isospectrality.** Under the hypotheses of
-`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`, the `H²`
-realizations of the Laplacians on `L²(M ⧸ K₁)` and on `L²(M ⧸ K₂)` have the same spectrum. -/
+/-- *Isospectrality.* Under the hypotheses of
+{name}`Subgroup.AlmostConjugate.nonempty_linearEquiv_ker_subScalar_chartSobolevRealization`, the
+$`H^2` realizations of the Laplacians on $`L^2(M / K_1)` and on $`L^2(M / K_2)` have the same
+spectrum. -/
 theorem spectrum_chartSobolevRealization_eq (h : K₁.AlmostConjugate K₂)
     (hQ : ∀ q : Q, IsLocalRiemannianIsometry 𝓘(ℝ, CoordinateSpace n) 𝓘(ℝ, CoordinateSpace n)
       (q • · : M → M))

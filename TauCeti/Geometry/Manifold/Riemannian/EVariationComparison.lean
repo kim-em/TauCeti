@@ -16,71 +16,82 @@ import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 import TauCeti.Topology.EMetricSpace.VariationOnFromTo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total variation of a curve is its Riemannian path length
 
-The total variation `eVariationOn γ (Set.Icc a b)` of a curve in a Riemannian manifold is the
-supremum of the sums of the ambient distances along finite monotone partitions of `[a, b]`. For a
-`C¹` curve it equals `Manifold.pathELength I γ a b`, the integral of the norm of the velocity.
-Consequently Riemannian path length is lower semicontinuous: under pointwise, and in particular
-uniform, convergence of `C¹` curves to a differentiable curve on a fixed compact interval, the
-length of the limit is at most the `liminf` of the lengths.
+The total variation {name}`eVariationOn` of a curve $`\gamma` in a Riemannian manifold over
+$`[a, b]` is the supremum of the sums of the ambient distances along finite monotone partitions of
+$`[a, b]`. For a $`C^1` curve it equals $`\operatorname{pathELength}(I, \gamma, a, b)`, the
+integral of the norm of the velocity. Consequently Riemannian path length is lower
+semicontinuous: under pointwise, and in particular uniform, convergence of $`C^1` curves to a
+differentiable curve on a fixed compact interval, the length of the limit is at most the
+$`\liminf` of the lengths.
 
-The proof tests the total variation on an arbitrary finite monotone partition: the ambient
-distance between consecutive partition points is at most the path length over that subinterval,
-and `TauCeti.Manifold.sum_pathELength_eq` telescopes the resulting sum. Combined with Mathlib's
-lower semicontinuity of `eVariationOn`, the bound passes to pointwise — hence to uniform — limits
-of curves and gives a lower bound for the `liminf` of their Riemannian lengths. The transfer lemma
-carrying that last step is stated in `TauCeti.Topology.EMetricSpace.BoundedVariation`, since its
-proof uses no manifold structure.
+The proof tests the total variation on an arbitrary finite monotone partition: the ambient distance
+between consecutive partition points is at most the path length over that subinterval, and
+{name}`TauCeti.Manifold.sum_pathELength_eq` telescopes the resulting sum. Combined with Mathlib's
+lower semicontinuity of {name}`eVariationOn`, the bound passes to pointwise — hence to uniform —
+limits of curves and gives a lower bound for the $`\liminf` of their Riemannian lengths. The
+transfer lemma carrying that last step is stated in
+{module}`TauCeti.Topology.EMetricSpace.BoundedVariation`, since its proof uses no manifold
+structure.
 
 The reverse comparison bounds the path length of a differentiable curve by its total variation.
-Together with the forward comparison, it identifies the two quantities for `C¹` curves and
+Together with the forward comparison, it identifies the two quantities for $`C^1` curves and
 transfers lower semicontinuity of total variation to Riemannian path length. The limit curve need
 only be differentiable; its velocity need not be continuous.
 
 Like the corner-smoothing comparison of
-`TauCeti/Geometry/Manifold/Riemannian/EDistComparison.lean`, the piecewise-`C¹` statement here
-only compares the piecewise formulation with Mathlib's `C¹` `Manifold.pathELength`: no piecewise
-notion of length or variation is introduced. The limit results concern arbitrary pointwise or
-uniform limits of families that are eventually `C¹`.
+{module}`TauCeti.Geometry.Manifold.Riemannian.EDistComparison`, the piecewise-$`C^1` statement here
+only compares the piecewise formulation with Mathlib's $`C^1` {name}`Manifold.pathELength`: no
+piecewise notion of length or variation is introduced. The limit results concern arbitrary pointwise
+or uniform limits of families that are eventually $`C^1`.
 
 ## Main results
 
-* `TauCeti.eVariationOn_le_liminf_of_eventually_le`: an eventual bound on the total variations of
-  a family of maps bounds the total variation of a pointwise limit by the `liminf` of the bounds.
-* `TauCeti.Manifold.eVariationOn_le_pathELength`: the total variation of a `C¹` curve on `[a, b]`
-  is at most its Riemannian path length there.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.eVariationOn_le_pathELength`: the same bound for a
-  piecewise-`C¹` curve.
-* `TauCeti.Manifold.eVariationOn_le_liminf_pathELength`: the total variation of a pointwise limit
-  of eventually `C¹` curves is at most the `liminf` of their Riemannian path lengths.
-* `TauCeti.Manifold.eVariationOn_le_liminf_pathELength_of_tendstoUniformlyOn`: the same bound for
-  a uniform limit.
-* `TauCeti.Manifold.pathELength_le_eVariationOn`: the Riemannian path length of a differentiable
-  curve on `[a, b]` is at most its total variation there.
-* `TauCeti.Manifold.eVariationOn_eq_pathELength`: hence the two agree for `C¹` curves.
-* `TauCeti.Manifold.pathELength_le_liminf_pathELength`: **lower semicontinuity of path length**
-  under pointwise convergence of eventually `C¹` curves to a differentiable curve.
-* `TauCeti.Manifold.pathELength_le_liminf_pathELength_of_tendstoUniformlyOn`: the same under
-  uniform convergence.
+* {name}`TauCeti.eVariationOn_le_liminf_of_eventually_le`: an eventual bound on the total variations
+  of a family of maps bounds the total variation of a pointwise limit by the $`\liminf` of the
+  bounds.
+* {forward}`TauCeti.Manifold.eVariationOn_le_pathELength`: the total variation of a $`C^1` curve on
+  $`[a, b]` is at most its Riemannian path length there.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.eVariationOn_le_pathELength`: the same bound for
+  a piecewise-$`C^1` curve.
+* {forward}`TauCeti.Manifold.eVariationOn_le_liminf_pathELength`: the total variation of a pointwise
+  limit of eventually $`C^1` curves is at most the $`\liminf` of their Riemannian path lengths.
+* {forward}`TauCeti.Manifold.eVariationOn_le_liminf_pathELength_of_tendstoUniformlyOn`: the same
+  bound for a uniform limit.
+* {forward}`TauCeti.Manifold.pathELength_le_eVariationOn`: the Riemannian path length of a
+  differentiable curve on $`[a, b]` is at most its total variation there.
+* {forward}`TauCeti.Manifold.eVariationOn_eq_pathELength`: hence the two agree for $`C^1` curves.
+* {forward}`TauCeti.Manifold.pathELength_le_liminf_pathELength`: *lower semicontinuity of path
+  length* under pointwise convergence of eventually $`C^1` curves to a differentiable curve.
+* {forward}`TauCeti.Manifold.pathELength_le_liminf_pathELength_of_tendstoUniformlyOn`: the same
+  under uniform convergence.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 7, Section 2.
-* D. Burago, Y. Burago, and S. Ivanov, *A Course in Metric Geometry*, Section 2.7.1.
-* The finite-partition proof of `TauCeti.Manifold.eVariationOn_le_pathELength` is adapted from
-  `edist_le_pathELength_of_cmdiff` and `eVariationOn_le_pathELength` in the Apache-2.0 file
-  `formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Geodesic/HopfRinow/EVariationLePathELength.lean`
-  of [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture),
-  revision `24f32e4d600878bfaac6bc2f2f9324175571c321`. That file carries no per-file authorship,
-  so the authors above are the contributors credited for the same revision in
-  `TauCeti/Geometry/Manifold/Riemannian/EDistComparison.lean`.
-* The reverse comparison `TauCeti.Manifold.pathELength_le_eVariationOn` is a Tau Ceti proof: it
-  combines Mathlib's sharp trivialization estimate, the chart displacement bound
-  `TauCeti.Manifold.enorm_sub_le_mul_pathELength`, and Mathlib's integral bound for derivatives of
-  monotone functions.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 7, Section 2.
+* D. Burago, Y. Burago, and S. Ivanov, _A Course in Metric Geometry_, Section 2.7.1.
+* The finite-partition proof of {forward}`TauCeti.Manifold.eVariationOn_le_pathELength` is adapted
+  from the source's edist-versus-length lemma for $`C^1` curves and the source's lemma of the same
+  name as {forward}`TauCeti.Manifold.eVariationOn_le_pathELength` in the Apache-2.0 file
+  [EVariationLePathELength.lean][EVariationLePathELength] (under
+  formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Geodesic/HopfRinow/) of
+  [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture), revision
+  [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4]. That file carries no
+  per-file authorship, so the authors above are the contributors credited for the same revision in
+  {module}`TauCeti.Geometry.Manifold.Riemannian.EDistComparison`.
+* The reverse comparison {forward}`TauCeti.Manifold.pathELength_le_eVariationOn` is a Tau Ceti
+  proof: it combines Mathlib's sharp trivialization estimate, the chart displacement bound
+  {name}`TauCeti.Manifold.enorm_sub_le_mul_pathELength`, and Mathlib's integral bound for
+  derivatives of monotone functions.
+
+[EVariationLePathELength]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Geodesic/HopfRinow/EVariationLePathELength.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -102,7 +113,7 @@ variable
   {γ : ℝ → M} {a b : ℝ}
 
 /-- The finite-partition argument underlying the comparison with Riemannian path length. It is
-separated from the regularity assumptions so that both `C¹` and piecewise-`C¹` curves use the
+separated from the regularity assumptions so that both $`C^1` and piecewise-$`C^1` curves use the
 same telescoping proof. -/
 private theorem eVariationOn_le_pathELength_of_edist_le
     (hedist : ∀ {s t : ℝ}, a ≤ s → s ≤ t → t ≤ b →
@@ -126,14 +137,14 @@ private theorem eVariationOn_le_pathELength_of_edist_le
 
 variable [IsRiemannianManifold I M]
 
-/-- **The total variation of a `C¹` curve is bounded by its Riemannian path length.** If `γ` is
-`C¹` on `[a, b]`, then `eVariationOn γ (Icc a b) ≤ Manifold.pathELength I γ a b`. -/
+/-- *The total variation of a $`C^1` curve is bounded by its Riemannian path length.* If {lean}`γ`
+is $`C^1` on $`[a, b]`, then {lean}`eVariationOn γ (Icc a b) ≤ Manifold.pathELength I γ a b`. -/
 theorem eVariationOn_le_pathELength (hγ : CMDiff[Icc a b] 1 γ) :
     eVariationOn γ (Icc a b) ≤ Manifold.pathELength I γ a b :=
   eVariationOn_le_pathELength_of_edist_le fun has hst htb ↦
     IsRiemannianManifold.edist_le_pathELength (hγ.mono (Icc_subset_Icc has htb)) hst
 
-/-- The total variation of a piecewise-`C¹` curve on `[a, b]` is at most its Riemannian path
+/-- The total variation of a piecewise-$`C^1` curve on $`[a, b]` is at most its Riemannian path
 length there. -/
 theorem IsPiecewiseContMDiffOn.eVariationOn_le_pathELength
     (hγ : IsPiecewiseContMDiffOn I 1 γ a b) :
@@ -141,10 +152,10 @@ theorem IsPiecewiseContMDiffOn.eVariationOn_le_pathELength
   eVariationOn_le_pathELength_of_edist_le fun has hst htb ↦
     hγ.edist_le_pathELength_of_subset has hst htb
 
-/-- The total variation of a pointwise limit of eventually `C¹` curves is at most the `liminf` of
-their Riemannian path lengths. No regularity of the limit is needed. For a differentiable limit,
-the total variation bounds its path length; see
-`TauCeti.Manifold.pathELength_le_liminf_pathELength`. -/
+/-- The total variation of a pointwise limit of eventually $`C^1` curves is at most the
+{name}`liminf` of their Riemannian path lengths. No regularity of the limit is needed. For a
+differentiable limit, the total variation bounds its path length; see
+{forward}`TauCeti.Manifold.pathELength_le_liminf_pathELength`. -/
 theorem eVariationOn_le_liminf_pathELength {ι : Type*} {l : Filter ι} {γi : ι → ℝ → M}
     (hγi : ∀ᶠ i in l, CMDiff[Icc a b] 1 (γi i))
     (hγ : ∀ t ∈ Icc a b, Tendsto (fun i ↦ γi i t) l (nhds (γ t))) :
@@ -153,8 +164,8 @@ theorem eVariationOn_le_liminf_pathELength {ι : Type*} {l : Filter ι} {γi : �
   eVariationOn_le_liminf_of_eventually_le
     (hγi.mono fun _ hi ↦ eVariationOn_le_pathELength hi) hγ
 
-/-- The total variation of a uniform limit on `[a, b]` of eventually `C¹` curves is at most the
-`liminf` of their Riemannian path lengths. -/
+/-- The total variation of a uniform limit on $`[a, b]` of eventually $`C^1` curves is at most the
+{name}`liminf` of their Riemannian path lengths. -/
 theorem eVariationOn_le_liminf_pathELength_of_tendstoUniformlyOn
     {ι : Type*} {l : Filter ι} {γi : ι → ℝ → M}
     (hγi : ∀ᶠ i in l, CMDiff[Icc a b] 1 (γi i))
@@ -168,9 +179,9 @@ section Converse
 variable [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 /-- At an interior parameter where the curve and its variation function are differentiable, the
-speed of the curve is at most `r` times the derivative of the variation function, for any `r > 1`.
-The derivative is compared, functional by functional on the tangent space, with the right slopes
-of the curve read in the chart centred at the current point. -/
+speed of the curve is at most {lean}`r` times the derivative of the variation function, for any
+$`r > 1`. The derivative is compared, functional by functional on the tangent space, with the right
+slopes of the curve read in the chart centred at the current point. -/
 private theorem norm_curveVelocityWithin_le_mul_deriv_variationOnFromTo
     {t : ℝ} (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Icc a b) t)
     (hbv : LocallyBoundedVariationOn γ (Icc a b)) (ht : t ∈ Ioo a b)
@@ -243,8 +254,8 @@ private theorem norm_curveVelocityWithin_le_deriv_variationOnFromTo
     (eventually_mem_nhdsWithin.mono fun r hr ↦
       norm_curveVelocityWithin_le_mul_deriv_variationOnFromTo hγ hbv ht hd hr)
 
-/-- **Riemannian path length is bounded by total variation.** For a differentiable curve on
-`[a, b]`, its Riemannian path length is at most its total variation for the Riemannian distance.
+/-- *Riemannian path length is bounded by total variation.* For a differentiable curve on
+$`[a, b]`, its Riemannian path length is at most its total variation for the Riemannian distance.
 Continuity of the velocity is not required. -/
 theorem pathELength_le_eVariationOn (hγ : MDiff[Icc a b] γ) :
     Manifold.pathELength I γ a b ≤ eVariationOn γ (Icc a b) := by
@@ -296,27 +307,28 @@ theorem pathELength_le_eVariationOn (hγ : MDiff[Icc a b] γ) :
         rw [hVdef, variationOnFromTo.self, sub_zero, variationOnFromTo.eq_of_le _ _ hab.le,
           inter_self, ENNReal.ofReal_toReal htop]
 
-/-- **The total variation of a `C¹` curve is its Riemannian path length.**
+/-- *The total variation of a $`C^1` curve is its Riemannian path length.*
 
-Not `@[simp]`: the model with corners `I` occurs only on the right-hand side, so `simp` cannot
-infer `I` (or its model spaces) by matching the left-hand side. -/
+Not {attr}`@[simp]`: the model with corners {lean}`I` occurs only on the right-hand side, so
+{tactic}`simp` cannot infer {lean}`I` (or its model spaces) by matching the left-hand side. -/
 theorem eVariationOn_eq_pathELength (hγ : CMDiff[Icc a b] 1 γ) :
     eVariationOn γ (Icc a b) = Manifold.pathELength I γ a b :=
   (eVariationOn_le_pathELength hγ).antisymm
     (pathELength_le_eVariationOn (hγ.mdifferentiableOn one_ne_zero))
 
-/-- **Lower semicontinuity of Riemannian path length.** Let `γᵢ` be eventually `C¹` on `[a, b]`
-and converge pointwise there to a differentiable curve `γ`. Then the length of `γ` on `[a, b]` is at
-most the `liminf` of the lengths of the `γᵢ`. -/
+/-- *Lower semicontinuity of Riemannian path length.* Let $`\gamma_i` be eventually $`C^1` on
+$`[a, b]` and converge pointwise there to a differentiable curve {lean}`γ`. Then the length of
+{lean}`γ` on $`[a, b]` is at most the {name}`liminf` of the lengths of the $`\gamma_i`. -/
 theorem pathELength_le_liminf_pathELength {ι : Type*} {l : Filter ι} {γi : ι → ℝ → M}
     (hγi : ∀ᶠ i in l, CMDiff[Icc a b] 1 (γi i)) (hγ : MDiff[Icc a b] γ)
     (hconv : ∀ t ∈ Icc a b, Tendsto (fun i ↦ γi i t) l (𝓝 (γ t))) :
     Manifold.pathELength I γ a b ≤ liminf (fun i ↦ Manifold.pathELength I (γi i) a b) l :=
   (pathELength_le_eVariationOn hγ).trans (eVariationOn_le_liminf_pathELength hγi hconv)
 
-/-- **Lower semicontinuity of Riemannian path length under uniform convergence.** If eventually
-`C¹` curves `γᵢ` converge uniformly on `[a, b]` to a differentiable curve `γ`, then
-`pathELength I γ a b ≤ liminf pathELength I γᵢ a b`. -/
+/-- *Lower semicontinuity of Riemannian path length under uniform convergence.* If eventually $`C^1`
+curves $`\gamma_i` converge uniformly on $`[a, b]` to a differentiable curve {lean}`γ`, then
+$`\operatorname{pathELength}(I, \gamma, a, b) \le \liminf \operatorname{pathELength}(I, \gamma_i, a, b)`.
+-/
 theorem pathELength_le_liminf_pathELength_of_tendstoUniformlyOn
     {ι : Type*} {l : Filter ι} {γi : ι → ℝ → M}
     (hγi : ∀ᶠ i in l, CMDiff[Icc a b] 1 (γi i)) (hγ : MDiff[Icc a b] γ)

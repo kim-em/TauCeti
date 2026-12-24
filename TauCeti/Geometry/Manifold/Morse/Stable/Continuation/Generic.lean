@@ -9,61 +9,69 @@ public import TauCeti.Geometry.Manifold.Measure
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Manifold
 import TauCeti.Geometry.Manifold.Morse.Stable.Tangent
 import TauCeti.Geometry.Manifold.Sard.Transversality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost every map in a submersive family is Morse–Smale
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with adapted
-pseudo-gradients `X₀` and `X₁`, and let `Φ : M × S → M'` be a `C^n` family of maps parametrized by
-a finite-dimensional boundaryless manifold `S`, with `n ≥ dim M + 1`. Suppose that the family
-moves every point in all directions: for each `x`, the derivative of `s ↦ Φ (x, s)` is onto.
-Then for all parameters `s` outside a null set of `S` (`TauCeti.IsNullSet`) the map `Φ (·, s)` is
-Morse–Smale for `(X₀, X₁)` (`TauCeti.IsAdaptedPseudoGradient.isNullSet_setOf_not_isMorseSmaleMap`):
-it carries each unstable manifold `W^u_{X₀}(a)` transversally to each stable manifold
-`W^s_{X₁}(b)`. In particular such parameters are dense.
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+adapted pseudo-gradients $`X_0` and $`X_1`, and let $`\Phi : M \times S \to M'` be a $`C^n` family
+of maps parametrized by a finite-dimensional boundaryless manifold $`S`, with $`n \ge \dim M + 1`.
+Suppose that the family moves every point in all directions: for each $`x`, the derivative of
+$`s \mapsto \Phi (x, s)` is onto. Then for all parameters $`s` outside a null set of $`S`
+({name}`TauCeti.IsNullSet`) the map $`\Phi (\cdot, s)` is Morse–Smale for $`(X_0, X_1)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isNullSet_setOf_not_isMorseSmaleMap`): it carries each
+unstable manifold $`W^u_{X_0}(a)` transversally to each stable manifold $`W^s_{X_1}(b)`. In
+particular such parameters are dense.
 
-For a family of diffeomorphisms `Ψ s : M → M'`, being Morse–Smale for `Ψ s` is the Morse–Smale
-condition for the pair `(X₀, (Ψ s)^* X₁)` on `M`
-(`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleMap_diffeomorph_iff`), so for almost every `s` this
-pair is a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.isNullSet_setOf_not_isMorseSmalePair_mpullback`). With
-`M' = M`, `X₁ = X₀` and such a family with `Ψ s₀` the identity, the parameters `s` for which
-`(X₀, (Ψ s)^* X₀)` is a Morse–Smale pair are dense (`TauCeti.IsNullSet.dense_compl`), so they
-come arbitrarily close to `s₀`; this file does not construct such a family. These are the
-transversality hypotheses of the spaces of continuation trajectories along a map and of the pair
-maps between Morse complexes.
+For a family of diffeomorphisms $`\Psi s : M \to M'`, being Morse–Smale for $`\Psi s` is the
+Morse–Smale condition for the pair $`(X_0, (\Psi s)^* X_1)` on $`M`
+({name}`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleMap_diffeomorph_iff`), so for almost every $`s`
+this pair is a Morse–Smale pair
+({forward}`TauCeti.IsAdaptedPseudoGradient.isNullSet_setOf_not_isMorseSmalePair_mpullback`). With
+$`M' = M`, $`X_1 = X_0` and such a family with $`\Psi s_0` the identity, the parameters $`s` for
+which $`(X_0, (\Psi s)^* X_0)` is a Morse–Smale pair are dense
+({name}`TauCeti.IsNullSet.dense_compl`), so they come arbitrarily close to $`s_0`; this file does
+not construct such a family. These are the transversality hypotheses of the spaces of continuation
+trajectories along a map and of the pair maps between Morse complexes.
 
 The proof is the parametric transversality theorem
-(`ContMDiff.isNullSet_setOf_exists_not_transverse`). For critical points `a` of `f₀` and `b` of
-`f₁`, the unstable manifold `W^u_{X₀}(a)` is the image of a smooth embedding `ι_a` of a vector
-space of dimension `ind a`, and the stable manifold `W^s_{X₁}(b)` the image of a smooth embedding
-`ι_b` of a vector space of dimension `dim M' - ind b`
-(`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_unstableSet`,
-`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_stableSet`). The family
-`(u, s) ↦ Φ (ι_a u, s)` is a submersion, since its derivative in `s` is onto, so it is transverse
-to `ι_b`, and its slices are transverse to `ι_b` for almost every `s`; the needed regularity is
-`ind a - ind b + 1 ≤ dim M + 1`. The derivative of a map is tangent to its range
-(`HasMFDerivAt.range_le_span_mtangentConeAt_range`), so transversality of the slice
-`Φ (·, s) ∘ ι_a` to `ι_b` gives the Morse–Smale condition at the points of
-`W^u_{X₀}(a) ∩ Φ (·, s)⁻¹ W^s_{X₁}(b)`. There are finitely many pairs of critical points, and a
-finite union of null sets is null.
+({name}`ContMDiff.isNullSet_setOf_exists_not_transverse`). For critical points $`a` of $`f_0` and
+$`b` of $`f_1`, the unstable manifold $`W^u_{X_0}(a)` is the image of a smooth embedding $`\iota_a`
+of a vector space of dimension $`\operatorname{ind}(a)`, and the stable manifold $`W^s_{X_1}(b)` the
+image of a smooth embedding $`\iota_b` of a vector space of dimension
+$`\dim M' - \operatorname{ind}(b)`
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_unstableSet`,
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_isSmoothEmbedding_stableSet`). The family
+$`(u, s) \mapsto \Phi (\iota_a u, s)` is a submersion, since its derivative in $`s` is onto, so it
+is transverse to $`\iota_b`, and its slices are transverse to $`\iota_b` for almost every $`s`; the
+needed regularity is $`\operatorname{ind}(a) - \operatorname{ind}(b) + 1 \le \dim M + 1`. The
+derivative of a map is tangent to its range
+({name}`HasMFDerivAt.range_le_span_mtangentConeAt_range`), so transversality of the slice
+$`\Phi (\cdot, s) \circ \iota_a` to $`\iota_b` gives the Morse–Smale condition at the points of
+$`W^u_{X_0}(a) \cap \Phi (\cdot, s)^{-1} W^s_{X_1}(b)`. There are finitely many pairs of critical
+points, and a finite union of null sets is null.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isNullSet_setOf_not_isMorseSmaleMap`: for a family of maps whose derivative in the parameter is
-  onto, almost every map of the family is Morse–Smale.
-* `isNullSet_setOf_not_isMorseSmalePair_mpullback`: for such a family of diffeomorphisms `Ψ s`,
-  the pair `(X₀, (Ψ s)^* X₁)` is Morse–Smale for almost every `s`.
-* `isNullSet_setOf_not_isMorseSmaleMap_const`: almost every constant map is Morse–Smale, so for
-  almost every point its inclusion is Morse–Smale.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isNullSet_setOf_not_isMorseSmaleMap)}`isNullSet_setOf_not_isMorseSmaleMap`:
+  for a family of maps whose derivative in the parameter is onto, almost every map of the family is
+  Morse–Smale.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isNullSet_setOf_not_isMorseSmalePair_mpullback)}`isNullSet_setOf_not_isMorseSmalePair_mpullback`:
+  for such a family of diffeomorphisms $`\Psi s`, the pair $`(X_0, (\Psi s)^* X_1)` is Morse–Smale
+  for almost every $`s`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isNullSet_setOf_not_isMorseSmaleMap_const)}`isNullSet_setOf_not_isMorseSmaleMap_const`:
+  almost every constant map is Morse–Smale, so for almost every point its inclusion is Morse–Smale.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 6.35 (the parametric transversality theorem).
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 2, §3 (the
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 2, §3 (the
   transversality theorem, for a family of maps that is a submersion).
 -/
 
@@ -89,9 +97,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsAdaptedPseudoGradient
 
-/-- For critical points `a` of `f₀` and `b` of `f₁`, the parameters `s` for which `Φ (·, s)` fails
-the Morse–Smale condition at some point of `W^u_{X₀}(a) ∩ Φ (·, s)⁻¹ W^s_{X₁}(b)` form a null
-set. -/
+/-- For critical points {lean}`a` of {lean}`f₀` and {lean}`b` of {lean}`f₁`, the parameters $`s` for
+which $`\Phi (\cdot, s)` fails the Morse–Smale condition at some point of
+$`W^u_{X_0}(a) \cap \Phi (\cdot, s)^{-1} W^s_{X_1}(b)` form a null set. -/
 private theorem isNullSet_setOf_exists_sup_ne_top (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {Φ : M × S → M'}
     (hΦ : ContMDiff (𝓘(ℝ, E).prod IS) 𝓘(ℝ, E') n Φ) (hn : finrank ℝ E + 1 ≤ n)
@@ -151,12 +159,12 @@ private theorem isNullSet_setOf_exists_sup_ne_top (hX₀ : IsAdaptedPseudoGradie
     rw [hrb, hz] at h
     exact h
 
-/-- **Almost every map in a submersive family is Morse–Smale.** Let `f₀` and `f₁` be Morse
-functions on compact boundaryless manifolds `M` and `M'`, with adapted pseudo-gradients `X₀` and
-`X₁`, and let `Φ : M × S → M'` be a `C^n` family of maps over a boundaryless finite-dimensional
-manifold `S`, with `n ≥ dim M + 1`, whose derivative in the parameter is onto at every point. Then
-the parameters `s` for which `Φ (·, s)` is not a Morse–Smale map for `(X₀, X₁)` form a null set
-of `S`. -/
+/-- *Almost every map in a submersive family is Morse–Smale.* Let {lean}`f₀` and {lean}`f₁` be Morse
+functions on compact boundaryless manifolds {lean}`M` and {lean}`M'`, with adapted pseudo-gradients
+{lean}`X₀` and {lean}`X₁`, and let $`\Phi : M \times S \to M'` be a $`C^n` family of maps over a
+boundaryless finite-dimensional manifold {lean}`S`, with $`n \ge \dim M + 1`, whose derivative in
+the parameter is onto at every point. Then the parameters $`s` for which $`\Phi (\cdot, s)` is not a
+Morse–Smale map for $`(X_0, X_1)` form a null set of {lean}`S`. -/
 theorem isNullSet_setOf_not_isMorseSmaleMap (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     {Φ : M × S → M'} (hΦ : ContMDiff (𝓘(ℝ, E).prod IS) 𝓘(ℝ, E') n Φ) (hn : finrank ℝ E + 1 ≤ n)
@@ -173,12 +181,13 @@ theorem isNullSet_setOf_not_isMorseSmaleMap (hX₀ : IsAdaptedPseudoGradient f�
     ⟨hX₀.mfderiv_eq_zero_of_mem_unstableSet hy.1, hX₁.mfderiv_eq_zero_of_mem_stableSet hy.2⟩
     ⟨y, hy, hne⟩
 
-/-- **Almost every diffeomorphism in a submersive family gives a Morse–Smale pair.** Let `f₀` and
-`g` be Morse functions on compact boundaryless manifolds `M` and `N` modelled on `E`, with adapted
-pseudo-gradients `X₀` and `Y`, and let `Ψ s : M → N` be a family of diffeomorphisms over a
-boundaryless finite-dimensional manifold `S`, of class `C^n` jointly in `(x, s)` with
-`n ≥ dim M + 1`, whose derivative in the parameter is onto at every point. Then the parameters `s`
-for which `(X₀, (Ψ s)^* Y)` is not a Morse–Smale pair form a null set of `S`. -/
+/-- *Almost every diffeomorphism in a submersive family gives a Morse–Smale pair.* Let {lean}`f₀`
+and {lean}`g` be Morse functions on compact boundaryless manifolds {lean}`M` and {lean}`N` modelled
+on {lean}`E`, with adapted pseudo-gradients {lean}`X₀` and {lean}`Y`, and let $`\Psi s : M \to N` be
+a family of diffeomorphisms over a boundaryless finite-dimensional manifold {lean}`S`, of class
+$`C^n` jointly in $`(x, s)` with $`n \ge \dim M + 1`, whose derivative in the parameter is onto at
+every point. Then the parameters $`s` for which $`(X_0, (\Psi s)^* Y)` is not a Morse–Smale pair
+form a null set of {lean}`S`. -/
 theorem isNullSet_setOf_not_isMorseSmalePair_mpullback {N : Type*} [TopologicalSpace N]
     [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [CompactSpace N] [T2Space N] {g : N → ℝ}
     {Y : (x : N) → TangentSpace 𝓘(ℝ, E) x} (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
@@ -192,11 +201,12 @@ theorem isNullSet_setOf_not_isMorseSmalePair_mpullback {N : Type*} [TopologicalS
   rw [mem_ofPred_eq, ← isMorseSmaleMap_diffeomorph_iff] at hs
   exact hs
 
-/-- **Almost every constant map is Morse–Smale.** Let `f₀` and `f₁` be Morse functions on compact
-boundaryless manifolds `M` and `M'`, with adapted pseudo-gradients `X₀` and `X₁`. Then the points
-`b` of `M'` for which the constant map `M → M'` at `b` is not a Morse–Smale map for `(X₀, X₁)` form
-a null set of `M'`. For `M` a point this is the inclusion of the point `b`, so for almost every
-basepoint its inclusion carries the Morse data of a direct and an Umkehr map. -/
+/-- *Almost every constant map is Morse–Smale.* Let {lean}`f₀` and {lean}`f₁` be Morse functions on
+compact boundaryless manifolds {lean}`M` and {lean}`M'`, with adapted pseudo-gradients {lean}`X₀`
+and {lean}`X₁`. Then the points $`b` of {lean}`M'` for which the constant map $`M \to M'` at $`b` is
+not a Morse–Smale map for $`(X_0, X_1)` form a null set of {lean}`M'`. For {lean}`M` a point this is
+the inclusion of the point $`b`, so for almost every basepoint its inclusion carries the Morse data
+of a direct and an Umkehr map. -/
 theorem isNullSet_setOf_not_isMorseSmaleMap_const [MeasurableSpace E'] [BorelSpace E']
     (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) :

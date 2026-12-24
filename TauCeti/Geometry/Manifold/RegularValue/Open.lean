@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.RegularValue.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular points form an open set
 
 A point is a regular point of a map when its manifold derivative there is surjective
-(`TauCeti.IsRegularPoint`). For a `C¹` map into a manifold modelled on a finite-dimensional space,
-regularity is an open condition: the regular points are the points of maximal rank
-(`TauCeti.isRegularPoint_iff_mfderivRank_eq`), and the rank of a `C¹` map can only go up near a
-point (`TauCeti.eventually_mfderivRank_le_mfderivRank`). So the set of regular points of a `C¹` map
-is open, and a dense set of regular points is a dense open set.
+({name}`TauCeti.IsRegularPoint`). For a $`C^1` map into a manifold modelled on a finite-dimensional
+space, regularity is an open condition: the regular points are the points of maximal rank
+({name}`TauCeti.isRegularPoint_iff_mfderivRank_eq`), and the rank of a $`C^1` map can only go up
+near a point ({name}`TauCeti.eventually_mfderivRank_le_mfderivRank`). So the set of regular points
+of a $`C^1` map is open, and a dense set of regular points is a dense open set.
 
 For a closed map the image of the closed critical-point set is closed, so the regular values
 also form an open set. In particular, this applies to proper maps.
 
 ## Main results
 
-* `TauCeti.IsRegularPoint.eventually_isRegularPoint`: the points near a regular point of a `C¹`
-  map are regular.
-* `TauCeti.isOpen_setOf_isRegularPoint`: the regular points of a `C¹` map form an open set.
-* `TauCeti.isOpen_setOf_isRegularValue_of_isClosedMap`: the regular values of a closed `C¹`
-  map form an open set, in particular for a proper map.
+* {forward}`TauCeti.IsRegularPoint.eventually_isRegularPoint`: the points near a regular point of a
+  $`C^1` map are regular.
+* {forward}`TauCeti.isOpen_setOf_isRegularPoint`: the regular points of a $`C^1` map form an open
+  set.
+* {forward}`TauCeti.isOpen_setOf_isRegularValue_of_isClosedMap`: the regular values of a closed
+  $`C^1` map form an open set, in particular for a proper map.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 4.1 (submersion points form an open set).
 -/
 
@@ -50,7 +54,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
   {f : M → N} {x : M} {n : ℕ∞ω}
 
-/-- **Regularity is an open condition.** Every point near a regular point of a map which is `C¹`
+/-- *Regularity is an open condition.* Every point near a regular point of a map which is $`C^1`
 there is a regular point. -/
 theorem IsRegularPoint.eventually_isRegularPoint (h : IsRegularPoint I J f x)
     (hf : ContMDiffAt I J n f x) (hn : 1 ≤ n) : ∀ᶠ y in 𝓝 x, IsRegularPoint I J f y := by
@@ -58,12 +62,12 @@ theorem IsRegularPoint.eventually_isRegularPoint (h : IsRegularPoint I J f x)
   rw [isRegularPoint_iff_mfderivRank_eq] at h ⊢
   exact mfderivRank_le_finrank_target.antisymm (h ▸ hy)
 
-/-- **The regular points of a `C¹` map form an open set.** -/
+/-- *The regular points of a $`C^1` map form an open set.* -/
 theorem isOpen_setOf_isRegularPoint (hf : ContMDiff I J n f) (hn : 1 ≤ n) :
     IsOpen {x | IsRegularPoint I J f x} :=
   isOpen_iff_mem_nhds.2 fun _ hx ↦ hx.eventually_isRegularPoint (hf _) hn
 
-/-- The regular values of a closed `C¹` map form an open set. This applies in particular to
+/-- The regular values of a closed $`C^1` map form an open set. This applies in particular to
 proper maps, including continuous maps from compact spaces to Hausdorff spaces. -/
 theorem isOpen_setOf_isRegularValue_of_isClosedMap (hf : ContMDiff I J n f) (hn : 1 ≤ n)
     (hclosed : IsClosedMap f) : IsOpen {y | IsRegularValue I J f y} := by

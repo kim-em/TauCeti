@@ -10,43 +10,48 @@ public import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hessian on the closed unit ball
 
-The inclusion of the closed unit ball of a real inner product space `E` of dimension `n`, with its
-Euclidean metric `TauCeti.closedBallEuclideanMetric`, into `E` with its flat metric is a local
-Riemannian isometry (`TauCeti.isLocalRiemannianIsometry_subtypeVal_closedBall`): it is analytic, its
-differential is invertible at every point, including the points of the boundary sphere, and the
-metric of the ball is induced by it. The naturality of the Levi-Civita connection under local
-Riemannian isometries holds at boundary points as well, so the Hessian of the restriction
-`f ∘ ι` of a function `f : E → ℝ`, `C²` at `x`, is the second Fréchet derivative of `f` at every
-point of the closed ball, boundary included:
+The inclusion of the closed unit ball of a real inner product space $`E` of dimension $`n`, with its
+Euclidean metric {name}`TauCeti.closedBallEuclideanMetric`, into $`E` with its flat metric is a
+local Riemannian isometry ({name}`TauCeti.isLocalRiemannianIsometry_subtypeVal_closedBall`): it is
+analytic, its differential is invertible at every point, including the points of the boundary
+sphere, and the metric of the ball is induced by it. The naturality of the Levi-Civita connection
+under local Riemannian isometries holds at boundary points as well, so the Hessian of the
+restriction $`f \circ \iota` of a function $`f : E \to \mathbb{R}`, $`C^2` at $`x`, is the second
+Fréchet derivative of $`f` at every point of the closed ball, boundary included:
 
-`Hess (f ∘ ι)(u, w) = D²f(x)(dι u, dι w)`.
+$`\operatorname{Hess}(f \circ \iota)(u, w) = D^2 f(x)(d\iota\, u, d\iota\, w)`.
 
-In particular `Hess (1 - |x|²) = -2 g` (`TauCeti.hessian_one_sub_norm_sq_closedBall`), and for the
-second boundary defining function `ρ' = (2 + ⟪a, x⟫)(1 - |x|²)`, `Hess ρ' = (2 + ⟪a, x⟫) Hess ρ` on
-vectors `u` with `dι u` orthogonal to `x`; at a boundary point these are exactly the vectors tangent
-to the boundary sphere. For `‖a‖ ≤ 1` both Hessians are negative on every nonzero such vector, so
-the two defining functions `ρ` and `ρ'` give the same sign there.
+In particular $`\operatorname{Hess}(1 - |x|^2) = -2 g`
+({forward}`TauCeti.hessian_one_sub_norm_sq_closedBall`), and for the second boundary defining
+function $`\rho' = (2 + \langle a, x \rangle)(1 - |x|^2)`,
+$`\operatorname{Hess} \rho' = (2 + \langle a, x \rangle) \operatorname{Hess} \rho` on vectors $`u`
+with $`d\iota\, u` orthogonal to $`x`; at a boundary point these are exactly the vectors tangent to
+the boundary sphere. For $`\|a\| \le 1` both Hessians are negative on every nonzero such vector, so
+the two defining functions $`\rho` and $`\rho'` give the same sign there.
 
 ## Main statements
 
-* `TauCeti.hessian_comp_subtypeVal_closedBall`: the Hessian of `f ∘ ι` on the closed unit ball is
-  the second Fréchet derivative of `f`.
-* `TauCeti.hessian_one_sub_norm_sq_closedBall`: the Hessian of `1 - |x|²` is `-2` times the
-  Euclidean metric, so it is negative on every nonzero vector
-  (`TauCeti.hessian_one_sub_norm_sq_closedBall_apply_self_neg`).
-* `TauCeti.hessian_two_add_inner_mul_one_sub_norm_sq_closedBall`: the Hessian of
-  `(2 + ⟪a, x⟫)(1 - |x|²)`, with its restriction to vectors orthogonal to `x`
-  (`TauCeti.hessian_two_add_inner_mul_one_sub_norm_sq_closedBall_of_inner_eq_zero`) and its sign
-  there for `‖a‖ ≤ 1`
-  (`TauCeti.hessian_two_add_inner_mul_one_sub_norm_sq_closedBall_apply_self_neg`).
+* {forward}`TauCeti.hessian_comp_subtypeVal_closedBall`: the Hessian of $`f \circ \iota` on the
+  closed unit ball is the second Fréchet derivative of $`f`.
+* {forward}`TauCeti.hessian_one_sub_norm_sq_closedBall`: the Hessian of $`1 - |x|^2` is $`-2` times
+  the Euclidean metric, so it is negative on every nonzero vector
+  ({forward}`TauCeti.hessian_one_sub_norm_sq_closedBall_apply_self_neg`).
+* {forward}`TauCeti.hessian_two_add_inner_mul_one_sub_norm_sq_closedBall`: the Hessian of
+  $`(2 + \langle a, x \rangle)(1 - |x|^2)`, with its restriction to vectors orthogonal to $`x`
+  ({forward}`TauCeti.hessian_two_add_inner_mul_one_sub_norm_sq_closedBall_of_inner_eq_zero`) and its
+  sign there for $`\|a\| \le 1`
+  ({forward}`TauCeti.hessian_two_add_inner_mul_one_sub_norm_sq_closedBall_apply_self_neg`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (induced metrics on submanifolds).
 -/
 
@@ -62,10 +67,11 @@ namespace TauCeti
 variable {n : ℕ} [NeZero n] {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = n)]
 
-/-- **The Hessian on the closed unit ball.** For a function `f : E → ℝ`, `C²` at a point `x` of
-the closed unit ball, the Hessian of its restriction `f ∘ ι` for the Euclidean metric is the second
-Fréchet derivative of `f` at `x`, evaluated on the images of the tangent vectors under the
-differential of the inclusion. This holds at the points of the boundary sphere as well. -/
+/-- *The Hessian on the closed unit ball.* For a function $`f : E \to \mathbb{R}`, $`C^2` at a point
+{lean}`x` of the closed unit ball, the Hessian of its restriction $`f \circ \iota` for the Euclidean
+metric is the second Fréchet derivative of {lean}`f` at {lean}`x`, evaluated on the images of the
+tangent vectors under the differential of the inclusion. This holds at the points of the boundary
+sphere as well. -/
 theorem hessian_comp_subtypeVal_closedBall {f : E → ℝ} {x : closedBall (0 : E) 1}
     (hf : ContDiffAt ℝ 2 f x) (u w : TangentSpace (𝓡∂ n) x) :
     hessian (𝓡∂ n) (f ∘ Subtype.val) x u w =
@@ -82,7 +88,7 @@ theorem hessian_comp_subtypeVal_closedBall {f : E → ℝ} {x : closedBall (0 : 
   simp only [Matrix.cons_val, NormedSpace.fromTangentSpace_apply,
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply]
 
-/-- On the closed unit ball, the Hessian of `1 - |x|²` is `-2` times the Euclidean metric, at
+/-- On the closed unit ball, the Hessian of $`1 - |x|^2` is $`-2` times the Euclidean metric, at
 every point including the points of the boundary sphere. -/
 theorem hessian_one_sub_norm_sq_closedBall (x : closedBall (0 : E) 1)
     (u w : TangentSpace (𝓡∂ n) x) :
@@ -92,7 +98,7 @@ theorem hessian_one_sub_norm_sq_closedBall (x : closedBall (0 : E) 1)
   rw [Function.comp_def] at h
   rw [h, fderiv_fderiv_one_sub_norm_sq_apply, inner_tangentSpace_closedBall, neg_mul]
 
-/-- On the closed unit ball, the Hessian of `1 - |x|²` is negative on every nonzero tangent
+/-- On the closed unit ball, the Hessian of $`1 - |x|^2` is negative on every nonzero tangent
 vector, at every point including the points of the boundary sphere. -/
 theorem hessian_one_sub_norm_sq_closedBall_apply_self_neg (x : closedBall (0 : E) 1)
     {u : TangentSpace (𝓡∂ n) x} (hu0 : u ≠ 0) :
@@ -101,9 +107,9 @@ theorem hessian_one_sub_norm_sq_closedBall_apply_self_neg (x : closedBall (0 : E
   have := norm_pos_iff.2 hu0
   nlinarith
 
-/-- On the closed unit ball, the Hessian of `(2 + ⟪a, x⟫)(1 - |x|²)` at `x` is
-`-2 (2 + ⟪a, x⟫) g(u, w) - 2 (⟪a, dι u⟫ ⟪x, dι w⟫ + ⟪a, dι w⟫ ⟪x, dι u⟫)`, at every point including
-the points of the boundary sphere. -/
+/-- On the closed unit ball, the Hessian of $`(2 + \langle a, x \rangle)(1 - |x|^2)` at {lean}`x` is
+$`-2 (2 + \langle a, x \rangle) g(u, w) - 2 (\langle a, d\iota\, u \rangle \langle x, d\iota\, w \rangle + \langle a, d\iota\, w \rangle \langle x, d\iota\, u \rangle)`,
+at every point including the points of the boundary sphere. -/
 theorem hessian_two_add_inner_mul_one_sub_norm_sq_closedBall (a : E)
     (x : closedBall (0 : E) 1) (u w : TangentSpace (𝓡∂ n) x) :
     hessian (𝓡∂ n) (fun y : closedBall (0 : E) 1 ↦ (2 + ⟪a, (y : E)⟫) * (1 - ‖(y : E)‖ ^ 2)) x u w =
@@ -133,10 +139,12 @@ theorem hessian_two_add_inner_mul_one_sub_norm_sq_closedBall (a : E)
     nsmul_eq_mul, Nat.cast_ofNat]
   ring
 
-/-- On vectors `u`, `w` with `dι u`, `dι w` orthogonal to `x` (`⟪x, dι u⟫ = ⟪x, dι w⟫ = 0`; at a
-boundary point these are exactly the vectors tangent to the boundary sphere), the Hessian of the
-defining function `ρ' = (2 + ⟪a, x⟫) ρ`, `ρ = 1 - |x|²`, is
-`(2 + ⟪a, x⟫) Hess ρ(u, w) = -2 (2 + ⟪a, x⟫) g(u, w)`. -/
+/-- On vectors {lean}`u`, {lean}`w` with $`d\iota\, u`, $`d\iota\, w` orthogonal to {lean}`x`
+($`\langle x, d\iota\, u \rangle = \langle x, d\iota\, w \rangle = 0`; at a boundary point these are
+exactly the vectors tangent to the boundary sphere), the Hessian of the defining function
+$`\rho' = (2 + \langle a, x \rangle) \rho`, $`\rho = 1 - |x|^2`, is
+$`(2 + \langle a, x \rangle) \operatorname{Hess} \rho(u, w) = -2 (2 + \langle a, x \rangle) g(u, w)`.
+-/
 theorem hessian_two_add_inner_mul_one_sub_norm_sq_closedBall_of_inner_eq_zero (a : E)
     (x : closedBall (0 : E) 1) {u w : TangentSpace (𝓡∂ n) x}
     (hu : ⟪(x : E), mvfderiv (𝓡∂ n) (Subtype.val : closedBall (0 : E) 1 → E) x u⟫ = 0)
@@ -148,11 +156,12 @@ theorem hessian_two_add_inner_mul_one_sub_norm_sq_closedBall_of_inner_eq_zero (a
     hu, hw]
   ring
 
-/-- For `‖a‖ ≤ 1`, the Hessian of the defining function `ρ' = (2 + ⟪a, x⟫)(1 - |x|²)` of the closed
-unit ball is negative on every nonzero vector `u` with `dι u` orthogonal to `x`; at a boundary point
-these are exactly the nonzero vectors tangent to the boundary sphere. Together with
-`TauCeti.hessian_one_sub_norm_sq_closedBall_apply_self_neg`, the Hessians of `ρ'` and of
-`ρ = 1 - |x|²` have the same (negative) sign on these vectors. -/
+/-- For $`\|a\| \le 1`, the Hessian of the defining function
+$`\rho' = (2 + \langle a, x \rangle)(1 - |x|^2)` of the closed unit ball is negative on every
+nonzero vector {lean}`u` with $`d\iota\, u` orthogonal to {lean}`x`; at a boundary point these are
+exactly the nonzero vectors tangent to the boundary sphere. Together with
+{name}`TauCeti.hessian_one_sub_norm_sq_closedBall_apply_self_neg`, the Hessians of $`\rho'` and of
+$`\rho = 1 - |x|^2` have the same (negative) sign on these vectors. -/
 theorem hessian_two_add_inner_mul_one_sub_norm_sq_closedBall_apply_self_neg {a : E}
     (ha : ‖a‖ ≤ 1) (x : closedBall (0 : E) 1) {u : TangentSpace (𝓡∂ n) x} (hu0 : u ≠ 0)
     (hu : ⟪(x : E), mvfderiv (𝓡∂ n) (Subtype.val : closedBall (0 : E) 1 → E) x u⟫ = 0) :

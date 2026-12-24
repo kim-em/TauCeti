@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Analysis.Normed.Operator.Coercive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian metrics on a vector space from coercive bilinear forms
 
-A real normed space `F` is a manifold modelled on itself, and its tangent space at every point is
-`F`. Many Riemannian metrics are written in such global coordinates, as a field
-`g : F → F →L[ℝ] F →L[ℝ] ℝ` of symmetric bilinear forms; examples are the left-invariant metrics
-of the three-dimensional model geometries Nil and Sol on `ℝ³`. This file shows that such a field
-is a `C^n` Riemannian metric as soon as it is `C^n` and each `g x` is coercive
-(`IsCoercive (g x)`: `C ‖v‖² ≤ g x v v` for some `C > 0` depending on `x`). Coercivity makes `g x`
-positive definite and its unit ball bounded, as `ContMDiffRiemannianMetric` requires. Mathlib's
-`riemannianMetricVectorSpace` is the constant field given by the inner product of an inner product
-space.
+A real normed space $`F` is a manifold modelled on itself, and its tangent space at every point is
+$`F`. Many Riemannian metrics are written in such global coordinates, as a field
+$`g \colon F \to F \to_{L[\mathbb{R}]} F \to_{L[\mathbb{R}]} \mathbb{R}` of symmetric continuous
+bilinear forms; examples are the left-invariant metrics of the three-dimensional model geometries
+Nil and Sol on $`\mathbb{R}^3`. This file shows that such a
+field is a $`C^n` Riemannian metric as soon as it is $`C^n` and each $`g(x)` is coercive
+({name}`IsCoercive` of $`g(x)`: $`C \|v\|^2 \le g(x)(v, v)` for some $`C > 0` depending on $`x`).
+Coercivity makes $`g(x)` positive definite and its unit ball bounded, as
+{name (full := Bundle.ContMDiffRiemannianMetric)}`ContMDiffRiemannianMetric` requires. Mathlib's
+{name}`riemannianMetricVectorSpace` is the constant field given by the inner product of an inner
+product space.
 
 ## Main definitions
 
-* `TauCeti.coerciveRiemannianMetric`: the `C^n` Riemannian metric on `F` given by a `C^n` field of
-  symmetric coercive bilinear forms.
+* {forward}`TauCeti.coerciveRiemannianMetric`: the $`C^n` Riemannian metric on $`F` given by a
+  $`C^n` field of symmetric coercive bilinear forms.
 -/
 
 public section
@@ -45,8 +50,8 @@ private theorem trivializationAt_symm_vectorSpace (x y : F) (v : F) :
     TangentBundle.symmL_trivializationAt_eq_core (by simp)]
   exact tangentCoordChange_self (x := y) (I := 𝓘(ℝ, F)) (by simp)
 
-/-- A `C^n` field of symmetric coercive bilinear forms on a real normed space `F` is a `C^n`
-Riemannian metric on `F`, with inner product `g x` on the tangent space at `x`. -/
+/-- A $`C^n` field of symmetric coercive bilinear forms on a real normed space {lean}`F` is a $`C^n`
+Riemannian metric on {lean}`F`, with inner product $`g(x)` on the tangent space at $`x`. -/
 def coerciveRiemannianMetric (g : F → F →L[ℝ] F →L[ℝ] ℝ) (hg : ContDiff ℝ n g)
     (symm : ∀ x v w, g x v w = g x w v) (coercive : ∀ x, IsCoercive (g x)) :
     ContMDiffRiemannianMetric 𝓘(ℝ, F) n F (fun x : F ↦ TangentSpace 𝓘(ℝ, F) x) where
@@ -79,8 +84,8 @@ def coerciveRiemannianMetric (g : F → F →L[ℝ] F →L[ℝ] ℝ) (hg : ContD
     simp [Trivial.fiberBundle_trivializationAt', Trivial.linearMapAt_trivialization,
       trivializationAt_symm_vectorSpace, ContinuousLinearEquiv.arrowCongr_apply]
 
-/-- The metric `coerciveRiemannianMetric g` is `g x` on the tangent space at `x`, read in the
-model space `F`. -/
+/-- The metric {lean}`coerciveRiemannianMetric g` is {lean}`g x` on the tangent space at {lean}`x`,
+read in the model space {lean}`F`. -/
 @[simp]
 theorem coerciveRiemannianMetric_inner (g : F → F →L[ℝ] F →L[ℝ] ℝ) (hg : ContDiff ℝ n g)
     (symm : ∀ x v w, g x v w = g x w v) (coercive : ∀ x, IsCoercive (g x)) (x : F)

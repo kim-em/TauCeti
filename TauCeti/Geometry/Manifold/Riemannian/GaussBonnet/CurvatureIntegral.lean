@@ -12,17 +12,20 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ConnectionForm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Density
 
+set_option doc.verso true
+
 /-!
 # Curvature integrals in surface coordinates
 
-In positively oriented coordinates, the exterior derivative of the connection form of a
-positive orthonormal frame integrates to minus the total Gaussian curvature
-`K(y) = cov.scalarCurvature y / 2` of the chosen metric connection `cov` over the coordinate
-image. For the Levi-Civita connection, this is the Gaussian curvature of the Riemannian surface.
+In positively oriented coordinates, the exterior derivative of the connection form of a positive
+orthonormal frame integrates to minus the total Gaussian curvature
+$`K(y) = \operatorname{scalarCurvature}_{\mathrm{cov}}(y) / 2` of the chosen metric connection
+$`\mathrm{cov}` over the coordinate image. For the Levi-Civita connection, this is the Gaussian
+curvature of the Riemannian surface.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapter 9.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -46,7 +49,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [ContMDiffCovariantDerivative cov ∞]
 
 /-- In positively oriented coordinates on a surface, the exterior derivative of the pulled-back
-connection form is minus the Gaussian curvature `cov.scalarCurvature (f x) / 2` of the chosen
+connection form is minus the Gaussian curvature {lean}`cov.scalarCurvature (f x) / 2` of the chosen
 metric connection times the Riemannian Jacobian. The Levi-Civita case gives the surface
 Gaussian curvature. -/
 theorem extDeriv_mpullback_connectionForm_apply_basis
@@ -75,9 +78,9 @@ theorem extDeriv_mpullback_connectionForm_apply_basis
 variable [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- On a measurable carrier in positively oriented injective surface coordinates, the integral
-of the exterior derivative of the frame connection form is minus the integral of the chosen
-metric connection's Gaussian curvature `cov.scalarCurvature y / 2`. For the Levi-Civita
+/-- On a measurable carrier in positively oriented injective surface coordinates, the integral of
+the exterior derivative of the frame connection form is minus the integral of the chosen metric
+connection's Gaussian curvature {lean}`fun y ↦ cov.scalarCurvature y / 2`. For the Levi-Civita
 connection, the integrand is the Gaussian curvature of the surface. -/
 theorem setIntegral_extDeriv_mpullback_connectionForm
     (o : Manifold.Orientation I M (Fin 2)) (hs : IsLocalFrameOn I E ∞ s u) (hu : IsOpen u)

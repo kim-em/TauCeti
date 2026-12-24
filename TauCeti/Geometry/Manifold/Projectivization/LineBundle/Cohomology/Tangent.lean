@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Sum
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first cohomology of the tangent bundle of `ℂPᵐ⁺¹` along a line vanishes
+# The first cohomology of the tangent bundle of $`\mathbb{C}P^{m+1}` along a line vanishes
 
-Let `ℓ : ℂℙ¹ → ℂℙᵐ⁺¹` be the coordinate line `[v₀ : v₁] ↦ [v₀ : v₁ : 0 : ⋯ : 0]`
-(`Projectivization.coordLine`). The pullback `ℓ* TℂPᵐ⁺¹` of the tangent bundle
-(`Projectivization.CoordLineTangentSpace`) is holomorphically the split bundle `𝒪(2) ⊕ 𝒪(1)ᵐ`
-(`Projectivization.coordLineTangentDiffeomorph`), so the sheaves of holomorphic sections of the two
-bundles are isomorphic (`Projectivization.coordLineTangentSectionIso`), and so are their Čech
-cohomologies in every degree (`Projectivization.coordLineTangentCechCohomologyIso`). All the
-twists `2, 1, …, 1` are at least `-1`, so the first Čech cohomology of the split bundle vanishes
-(`Projectivization.isZero_holomorphicSectionCechCohomology_one_twistSumCore_of_neg_one_le`), and
-hence `H¹(ℂℙ¹, ℓ* TℂPᵐ⁺¹) = 0`
-(`Projectivization.isZero_holomorphicSectionCechCohomology_one_coordLineTangentSpace`).
+Let $`\ell : \mathbb{CP}^1 \to \mathbb{CP}^{m+1}` be the coordinate line
+$`[v_0 : v_1] \mapsto [v_0 : v_1 : 0 : \cdots : 0]` ({name}`Projectivization.coordLine`). The
+pullback $`\ell^* T\mathbb{C}P^{m+1}` of the tangent bundle
+({name}`Projectivization.CoordLineTangentSpace`) is holomorphically the split bundle
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m` ({name}`Projectivization.coordLineTangentDiffeomorph`), so
+the sheaves of holomorphic sections of the two bundles are isomorphic
+({forward}`Projectivization.coordLineTangentSectionIso`), and so are their Čech cohomologies in
+every degree ({forward}`Projectivization.coordLineTangentCechCohomologyIso`). All the twists
+$`2, 1, \ldots, 1` are at least $`-1`, so the first Čech cohomology of the split bundle vanishes
+({name}`Projectivization.isZero_holomorphicSectionCechCohomology_one_twistSumCore_of_neg_one_le`),
+and hence $`H^1(\mathbb{CP}^1, \ell^* T\mathbb{C}P^{m+1}) = 0`
+({forward}`Projectivization.isZero_holomorphicSectionCechCohomology_one_coordLineTangentSpace`).
 
-More generally, let `ℓ' : ℂℙ¹ → ℂPᵐ⁺¹` be any line, `[v] ↦ [f v]` for an injective linear map
-`f : ℂ² → ℂᵐ⁺²`. Its pullback `ℓ'* TℂPᵐ⁺¹` is again `𝒪(2) ⊕ 𝒪(1)ᵐ`
-(`Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`),
-so `H¹(ℂℙ¹, ℓ'* TℂPᵐ⁺¹) = 0` as well
-(`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`). This is
-the vanishing of `H¹(C, u* TℂPⁿ)` on the line component `u` of a genus-zero stable map in the class
-of a line.
+More generally, let $`\ell' : \mathbb{CP}^1 \to \mathbb{C}P^{m+1}` be any line, $`[v] \mapsto [f v]`
+for an injective linear map $`f : \mathbb{C}^2 \to \mathbb{C}^{m+2}`. Its pullback
+$`\ell'^* T\mathbb{C}P^{m+1}` is again $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`
+({name}`Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`),
+so $`H^1(\mathbb{CP}^1, \ell'^* T\mathbb{C}P^{m+1}) = 0` as well
+({forward}`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`).
+This is the vanishing of $`H^1(C, u^* T\mathbb{C}P^n)` on the line component $`u` of a genus-zero
+stable map in the class of a line.
 
-The group `H¹(ℂℙ¹, u* TX)` is the cokernel of the linearized Cauchy–Riemann operator of a
-holomorphic sphere `u` in a complex manifold `X` with its integrable complex structure, so its
-vanishing says that every line is a regular holomorphic sphere in `ℂPᵐ⁺¹`. That
+The group $`H^1(\mathbb{CP}^1, u^* TX)` is the cokernel of the linearized Cauchy–Riemann operator of
+a holomorphic sphere $`u` in a complex manifold $`X` with its integrable complex structure, so its
+vanishing says that every line is a regular holomorphic sphere in $`\mathbb{C}P^{m+1}`. That
 identification of the cokernel is not made here.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
-  arXiv:alg-geom/9608011, Lemma 10 (the vanishing of `H¹(C, μ* T_X)` for genus-zero maps to convex
-  targets such as `ℙʳ`).
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §5.
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
+  arXiv:alg-geom/9608011, Lemma 10 (the vanishing of $`H^1(C, \mu^* T_X)` for genus-zero maps to
+  convex targets such as $`\mathbb{P}^r`).
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §5.
 -/
 
 public noncomputable section
@@ -52,9 +58,10 @@ namespace Projectivization
 
 variable (m : ℕ)
 
-/-- The sheaf of holomorphic sections of the pullback `ℓ* TℂPᵐ⁺¹` of the tangent bundle along the
-coordinate line is isomorphic to the sheaf of holomorphic sections of `𝒪(2) ⊕ 𝒪(1)ᵐ`, by the
-fibrewise isomorphisms `Projectivization.coordLineTangentEquiv`. -/
+/-- The sheaf of holomorphic sections of the pullback $`\ell^* T\mathbb{C}P^{m+1}` of the tangent
+bundle along the coordinate line is isomorphic to the sheaf of holomorphic sections of
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`, by the fibrewise isomorphisms
+{name}`Projectivization.coordLineTangentEquiv`. -/
 def coordLineTangentSectionIso :
     holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) (Fin (m + 1) → ℂ) (CoordLineTangentSpace ℂ m) ≅
       holomorphicSectionSheaf 𝓘(ℂ, Fin 1 → ℂ) (Fin (m + 1) → ℂ)
@@ -84,9 +91,11 @@ theorem coordLineTangentSectionIso_inv_app_apply
 
 variable (m)
 
-/-- **`Hᵖ(ℂℙ¹, ℓ* TℂPᵐ⁺¹) ≅ Hᵖ(ℂℙ¹, 𝒪(2) ⊕ 𝒪(1)ᵐ)`.** The Čech cohomology of the pullback of
-the tangent bundle of `ℂPᵐ⁺¹` along the coordinate line is that of the split bundle
-`𝒪(2) ⊕ 𝒪(1)ᵐ`, in every degree: the image of `Projectivization.coordLineTangentSectionIso`. -/
+/-- *$`H^p(\mathbb{CP}^1, \ell^* T\mathbb{C}P^{m+1}) \cong
+    H^p(\mathbb{CP}^1, \mathcal{O}(2) \oplus \mathcal{O}(1)^m)`.*
+The Čech cohomology of the pullback of the tangent bundle of $`\mathbb{C}P^{m+1}` along the
+coordinate line is that of the split bundle $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`, in every
+degree: the image of {name}`Projectivization.coordLineTangentSectionIso`. -/
 def coordLineTangentCechCohomologyIso (p : ℕ) :
     holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) (Fin (m + 1) → ℂ)
         (CoordLineTangentSpace ℂ m) p ≅
@@ -109,8 +118,9 @@ theorem coordLineTangentCechCohomologyIso_inv (p : ℕ) :
         (coordLineTangentSectionIso m).inv.hom :=
   (rfl)
 
-/-- **`H¹(ℂℙ¹, ℓ* TℂPᵐ⁺¹) = 0`.** The first Čech cohomology of the sheaf of holomorphic sections of
-the pullback of the tangent bundle of `ℂPᵐ⁺¹` along the coordinate line vanishes. -/
+/-- *$`H^1(\mathbb{CP}^1, \ell^* T\mathbb{C}P^{m+1}) = 0`.* The first Čech cohomology of the sheaf
+of holomorphic sections of the pullback of the tangent bundle of $`\mathbb{C}P^{m+1}` along the
+coordinate line vanishes. -/
 theorem isZero_holomorphicSectionCechCohomology_one_coordLineTangentSpace :
     IsZero (holomorphicSectionCechCohomology 𝓘(ℂ, Fin 1 → ℂ) (Fin (m + 1) → ℂ)
       (CoordLineTangentSpace ℂ m) 1) :=
@@ -118,12 +128,14 @@ theorem isZero_holomorphicSectionCechCohomology_one_coordLineTangentSpace :
     (Fin.cases (by simp) fun _ ↦ by simp)).of_iso (coordLineTangentCechCohomologyIso m 1)
 
 variable {m} in
-/-- **`H¹(ℂℙ¹, ℓ'* TℂPᵐ⁺¹) = 0` for every line `ℓ'`.** Let `ℓ'` be an analytic map
-`ℂℙ¹ → ℂPᵐ⁺¹` sending `[v]` to `[f v]` for an injective linear map `f : ℂ² → ℂᵐ⁺²`, a line of
-`ℂPᵐ⁺¹`. The first Čech cohomology of the sheaf of holomorphic sections of the pullback
-`ℓ'* TℂPᵐ⁺¹` of the tangent bundle vanishes: `ℓ'* TℂPᵐ⁺¹ ≅ 𝒪(2) ⊕ 𝒪(1)ᵐ`
-(`Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`),
-and `H¹(ℂℙ¹, 𝒪(k)) = 0` for `k ≥ -1`. -/
+/-- *$`H^1(\mathbb{CP}^1, \ell'^* T\mathbb{C}P^{m+1}) = 0` for every line {lean}`ℓ'`.* Let
+{lean}`ℓ'` be an analytic map $`\mathbb{CP}^1 \to \mathbb{C}P^{m+1}` sending $`[v]` to $`[f(v)]` for
+an injective linear map $`f : \mathbb{C}^2 \to \mathbb{C}^{m+2}`, a line of $`\mathbb{C}P^{m+1}`.
+The first Čech cohomology of the sheaf of holomorphic sections of the pullback
+$`\ell'^* T\mathbb{C}P^{m+1}` of the tangent bundle vanishes:
+$`\ell'^* T\mathbb{C}P^{m+1} \cong \mathcal{O}(2) \oplus \mathcal{O}(1)^m`
+({name}`Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`),
+and $`H^1(\mathbb{CP}^1, \mathcal{O}(k)) = 0` for $`k \ge -1`. -/
 theorem isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace
     (f : (Fin 2 → ℂ) →ₗ[ℂ] Fin (m + 2) → ℂ) (hf : Function.Injective f)
     (ℓ' : C^ω⟮𝓘(ℂ, Fin 1 → ℂ), ℙ ℂ (Fin 2 → ℂ); 𝓘(ℂ, Fin (m + 1) → ℂ),

@@ -13,36 +13,39 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Covering
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.WithMetric
 import TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss–Bonnet theorem for closed surfaces, orientable or not
 
-On a closed Riemannian surface `S`, orientable or not, the integral of the Gaussian curvature
-`K = Scal / 2` is `2π χ(S)`.
+On a closed Riemannian surface $`S`, orientable or not, the integral of the Gaussian curvature
+$`K = \operatorname{Scal} / 2` is $`2\pi \chi(S)`.
 
 For an oriented surface this is the theorem of the same name in the namespace
-`TauCeti.Manifold.Orientation`.
-In general, pass to the orientation double cover `p : S' → S`
-(`TauCeti.Manifold.OrientationCover`), with the pulled-back metric. The cover is a closed
-surface with a canonical orientation, so Gauss–Bonnet holds on it. The projection is a local
-isometry, so it preserves scalar curvature, and it is the quotient map of the free action of
-`ℤˣ` by the deck involution, so it doubles integrals of pulled-back functions
-(`IsQuotientCoveringMap.integral_comp_riemannianVolume`). Its fibres have two points, so it
-doubles the Euler characteristic too (`TauCeti.eulerChar_eq_mul_of_isCoveringMap`). Dividing by
-two gives the formula on `S`.
+{name}`TauCeti.Manifold.Orientation`. In general, pass to the orientation double cover
+$`p : S' \to S` ({name}`TauCeti.Manifold.OrientationCover`), with the pulled-back metric. The cover
+is a closed surface with a canonical orientation, so Gauss–Bonnet holds on it. The projection is a
+local isometry, so it preserves scalar curvature, and it is the quotient map of the free action of
+$`\mathbb{Z}^x` by the deck involution, so it doubles integrals of pulled-back functions
+({name}`IsQuotientCoveringMap.integral_comp_riemannianVolume`). Its fibres have two points, so it
+doubles the Euler characteristic too ({name}`TauCeti.eulerChar_eq_mul_of_isCoveringMap`). Dividing
+by two gives the formula on $`S`.
 
 ## Main results
 
-* `TauCeti.Manifold.integral_scalarCurvature_leviCivitaConnection_div_two_eq_two_pi_mul_eulerChar`:
-  on a closed Riemannian surface, `∫ K dA = 2π χ(S)`, with no orientability hypothesis.
-* `Bundle.ContMDiffRiemannianMetric.integral_scalarCurvature_eq_four_pi_mul_eulerChar`: the same
-  for a smooth metric `g` that is not the installed one, `∫ Scal^g dV_g = 4π χ(S)`, with the volume
-  of `g` read on the metric-indexed copy `TauCeti.WithMetric g` of `S`.
+* {forward}`TauCeti.Manifold.integral_scalarCurvature_leviCivitaConnection_div_two_eq_two_pi_mul_eulerChar`:
+  on a closed Riemannian surface, $`\int K \, dA = 2\pi \chi(S)`, with no orientability hypothesis.
+* {forward}`Bundle.ContMDiffRiemannianMetric.integral_scalarCurvature_eq_four_pi_mul_eulerChar`: the
+  same for a smooth metric $`g` that is not the installed one,
+  $`\int \operatorname{Scal}^g \, dV_g = 4\pi \chi(S)`, with the volume of $`g` read on the
+  metric-indexed copy {name}`TauCeti.WithMetric` $`g` of $`S`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapter 9.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer, 2013, Chapter 15,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapter 9.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer, 2013, Chapter 15,
   The Orientation Covering.
 -/
 
@@ -67,8 +70,9 @@ variable {S : Type} [TopologicalSpace S] [ChartedSpace X S] [T2Space S]
   [RiemannianBundle (fun x : S ↦ TangentSpace 𝓘(ℝ, X) x)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, X) ∞ X (fun x : S ↦ TangentSpace 𝓘(ℝ, X) x)]
 
-/-- **Gauss–Bonnet for closed surfaces.** On a closed Riemannian surface, orientable or not, the
-total Gaussian curvature `∫ K dA`, `K = Scal / 2`, is `2π` times the Euler characteristic. -/
+/-- *Gauss–Bonnet for closed surfaces.* On a closed Riemannian surface, orientable or not, the total
+Gaussian curvature $`\int K \, dA`, $`K = \operatorname{Scal} / 2`, is $`2\pi` times the Euler
+characteristic. -/
 theorem integral_scalarCurvature_leviCivitaConnection_div_two_eq_two_pi_mul_eulerChar
     (hX : finrank ℝ X = 2) :
     haveI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, X)) S
@@ -128,8 +132,9 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
   {S : Type} [TopologicalSpace S] [ChartedSpace X S] [T2Space S]
   [IsManifold 𝓘(ℝ, X) ∞ S] [CompactSpace S]
 
-/-- **Gauss–Bonnet for a smooth metric on a closed surface.** For every smooth Riemannian metric
-`g` on a closed surface, orientable or not, `∫ Scal^g dV_g = 4π χ(S)`. -/
+/-- *Gauss–Bonnet for a smooth metric on a closed surface.* For every smooth Riemannian metric
+{lean}`g` on a closed surface, orientable or not,
+$`\int \operatorname{Scal}^g \, dV_g = 4\pi \chi(S)`. -/
 theorem integral_scalarCurvature_eq_four_pi_mul_eulerChar
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, X) ∞ X (fun x : S ↦ TangentSpace 𝓘(ℝ, X) x))
     (hX : finrank ℝ X = 2) :

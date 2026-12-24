@@ -11,73 +11,82 @@ import TauCeti.Algebra.Ring.Commutator
 import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Symbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The de Rham operator `d + d*`
+# The de Rham operator $`d + d^*`
 
-On an oriented Riemannian manifold `M` of dimension `m`, the **de Rham operator** `d + d*` acts on
-smooth forms of all degrees `0, …, m`, written here as families `α = (α_k)_k` with `α_k` a smooth
-`k`-form. Its degree-`k` component is
+On an oriented Riemannian manifold $`M` of dimension $`m`, the *de Rham operator* $`d + d^*` acts on
+smooth forms of all degrees $`0, \ldots, m`, written here as families $`\alpha = (\alpha_k)_k` with
+$`\alpha_k` a smooth $`k`-form. Its degree-$`k` component is
 
-`((d + d*)α)_k = dα_(k-1) + d*α_(k+1)`,
+$`((d + d^*)\alpha)_k = d\alpha_{k-1} + d^*\alpha_{k+1}`,
 
-where `d*` is the codifferential `TauCeti.SmoothForm.codifferential`, the first term is absent in
-degree `0` and the second in the top degree. It is the basic example of a first-order elliptic
-operator of Dirac type.
+where $`d^*` is the codifferential {name}`TauCeti.SmoothForm.codifferential`, the first term is
+absent in degree $`0` and the second in the top degree. It is the basic example of a first-order
+elliptic operator of Dirac type.
 
-* **Its square is the Hodge Laplacian.** Since `dd = 0` and `d*d* = 0`, the cross terms cancel and
-  `(d + d*)² = d*d + dd* = Δ` in every degree.
-* **It is formally self-adjoint**, for the `L²` pairing summed over all degrees, because `d*` is
-  the formal adjoint of `d`.
-* **Its kernel is the harmonic forms**: a compactly supported family satisfies `(d + d*)α = 0`
-  exactly when every `α_k` is harmonic, hence closed and coclosed.
-* **Its principal symbol.** The commutator `c(f) = [d + d*, f]` with multiplication by a smooth
-  function is built from `[d, f] = df ∧ ·` and `[d*, f] = -ι_(grad f)`, so it is the zeroth-order
-  operator `df ∧ · - ι_(grad f)`; every double commutator `[[d + d*, f], g]` vanishes. In the
-  convention `σ_geom(P)(df) = [P, f]` of first-order principal symbols, the symbol of `d + d*` at
-  `ξ` is `σ(ξ) = ξ ∧ · - ι_ξ`. It satisfies the Clifford relation
-  `c(f) c(g) + c(g) c(f) = -2 ⟪df, dg⟫`, so `σ(ξ)² = -|ξ|²`: the operator is of Dirac type and
-  elliptic, and the Fourier symbol of `(d + d*)² = Δ` is `|ξ|² Id`, consistently with
-  `TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ`.
+* *Its square is the Hodge Laplacian.* Since $`dd = 0` and $`d\cdot d^* = 0`, the cross terms cancel
+  and $`(d + d^*)^2 = d\cdot d + dd^* = \Delta` in every degree.
+* *It is formally self-adjoint*, for the $`L^2` pairing summed over all degrees, because $`d^*` is
+  the formal adjoint of $`d`.
+* *Its kernel is the harmonic forms*: a compactly supported family satisfies $`(d + d^*)\alpha = 0`
+  exactly when every $`\alpha_k` is harmonic, hence closed and coclosed.
+* *Its principal symbol.* The commutator $`c(f) = [d + d^*, f]` with multiplication by a smooth
+  function is built from $`[d, f] = df \land \cdot` and
+  $`[d^*, f] = -\iota_{\operatorname{grad}(f)}`, so it is the zeroth-order operator
+  $`df \land \cdot - \iota_{\operatorname{grad}(f)}`; every double commutator $`[[d + d^*, f], g]`
+  vanishes. In the convention $`\sigma_{\mathrm{geom}}(P)(df) = [P, f]` of first-order principal
+  symbols, the symbol of $`d + d^*` at $`\xi` is $`\sigma(\xi) = \xi \land \cdot - \iota_{\xi}`. It
+  satisfies the Clifford relation $`c(f) c(g) + c(g) c(f) = -2 \langle df, dg \rangle`, so
+  $`\sigma(\xi)^2 = -|\xi|^2`: the operator is of Dirac type and elliptic, and the Fourier symbol of
+  $`(d + d^*)^2 = \Delta` is $`|\xi|^2 \operatorname{Id}`, consistently with
+  {name}`TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ`.
 
-The first three statements use only that `d` and `d*` square to zero, that `d*` is a formal
-adjoint of `d` and that both preserve compact support. They are proved once for the operator
-`D + δ` (`TauCeti.SmoothForm.diffAddCodiff`) of any families of differentials `D` and
-codifferentials `δ` with these properties, in parallel with the Laplacian
-`TauCeti.SmoothForm.laplacian`; the de Rham operator is the case `(d, d*)`.
+The first three statements use only that $`d` and $`d^*` square to zero, that $`d^*` is a formal
+adjoint of $`d` and that both preserve compact support. They are proved once for the operator
+$`D + \delta` ({forward}`TauCeti.SmoothForm.diffAddCodiff`) of any families of differentials $`D`
+and codifferentials $`\delta` with these properties, in parallel with the Laplacian
+{name}`TauCeti.SmoothForm.laplacian`; the de Rham operator is the case $`(d, d^*)`.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.diffAddCodiff`: the operator `D + δ` on forms of all degrees.
-* `TauCeti.SmoothForm.deRhamOperator`: the de Rham operator `d + d*`.
+* {forward}`TauCeti.SmoothForm.diffAddCodiff`: the operator $`D + \delta` on forms of all degrees.
+* {forward}`TauCeti.SmoothForm.deRhamOperator`: the de Rham operator $`d + d^*`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.diffAddCodiff_comp_diffAddCodiff`,
-  `TauCeti.SmoothForm.deRhamOperator_comp_deRhamOperator`: `(D + δ)² = δD + Dδ` when `D` and `δ`
-  square to zero, and `(d + d*)² = Δ`.
-* `TauCeti.SmoothForm.sum_integralTopForm_inner_diffAddCodiff_eq_inner_diffAddCodiff`,
-  `TauCeti.SmoothForm.sum_integralTopForm_inner_deRhamOperator_eq_inner_deRhamOperator`:
-  `D + δ` and `d + d*` are formally self-adjoint.
-* `TauCeti.SmoothForm.diffAddCodiff_eq_zero_iff`, `TauCeti.SmoothForm.deRhamOperator_eq_zero_iff`:
-  the kernel of `d + d*` on compactly supported forms consists of the harmonic forms.
-* `TauCeti.SmoothForm.lie_diffAddCodiff_piMap`,
-  `TauCeti.SmoothForm.lie_deRhamOperator_piMap_funSMulₗ`:
-  the commutator of `D + δ` with a degreewise operator, and the symbol of `d + d*`.
-* `TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_apply_add_one_add_one` and its
-  boundary-degree cases: the symbol `[d + d*, f] = df ∧ · - ι_(grad f)` degree by degree.
-* `TauCeti.SmoothForm.lie_lie_deRhamOperator_piMap_funSMulₗ_eq_zero`: `d + d*` has order one.
-* `TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_mul_add_mul_apply`,
-  `TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_mul_self_apply`: the Clifford
-  relation of the symbol, so `d + d*` is of Dirac type.
-* `TauCeti.SmoothForm.apply_eq_zero_of_lie_deRhamOperator_piMap_funSMulₗ_apply_eq_zero`:
-  `d + d*` is elliptic.
+* {forward}`TauCeti.SmoothForm.diffAddCodiff_comp_diffAddCodiff`,
+  {forward}`TauCeti.SmoothForm.deRhamOperator_comp_deRhamOperator`:
+  $`(D + \delta)^2 = \delta D + D\delta` when $`D` and $`\delta` square to zero, and
+  $`(d + d^*)^2 = \Delta`.
+* {forward}`TauCeti.SmoothForm.sum_integralTopForm_inner_diffAddCodiff_eq_inner_diffAddCodiff`,
+  {forward}`TauCeti.SmoothForm.sum_integralTopForm_inner_deRhamOperator_eq_inner_deRhamOperator`:
+  $`D + \delta` and $`d + d^*` are formally self-adjoint.
+* {forward}`TauCeti.SmoothForm.diffAddCodiff_eq_zero_iff`,
+  {forward}`TauCeti.SmoothForm.deRhamOperator_eq_zero_iff`: the kernel of $`d + d^*` on compactly
+  supported forms consists of the harmonic forms.
+* {forward}`TauCeti.SmoothForm.lie_diffAddCodiff_piMap`,
+  {forward}`TauCeti.SmoothForm.lie_deRhamOperator_piMap_funSMulₗ`:
+  the commutator of $`D + \delta` with a degreewise operator, and the symbol of $`d + d^*`.
+* {forward}`TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_apply_add_one_add_one` and its
+  boundary-degree cases: the symbol
+  $`[d + d^*, f] = df \land \cdot - \iota_{\operatorname{grad}(f)}` degree by degree.
+* {forward}`TauCeti.SmoothForm.lie_lie_deRhamOperator_piMap_funSMulₗ_eq_zero`: $`d + d^*` has order
+  one.
+* {forward}`TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_mul_add_mul_apply`,
+  {forward}`TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_mul_self_apply`: the Clifford
+  relation of the symbol, so $`d + d^*` is of Dirac type.
+* {forward}`TauCeti.SmoothForm.apply_eq_zero_of_lie_deRhamOperator_piMap_funSMulₗ_apply_eq_zero`:
+  $`d + d^*` is elliptic.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989),
   Chapter II, §5.
 -/
 
@@ -99,7 +108,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace SmoothForm
 
-/-! ### The operator `D + δ` on forms of all degrees -/
+/-! ### The operator $`D + \delta` on forms of all degrees -/
 
 section DiffAddCodiff
 
@@ -109,8 +118,8 @@ omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x
 variable (D : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ (k + 1))
   (δ : ∀ {k l : ℕ}, k + 1 + l = m → SmoothForm I M ℝ (k + 1) →ₗ[ℝ] SmoothForm I M ℝ k)
 
-/-- The degree-`k` component `Dα_(k-1) + δα_(k+1)` of `D + δ`, on a manifold of dimension
-`m = k + l`. -/
+/-- The degree-{lean}`k` component $`D\alpha_{k-1} + \delta\alpha_{k+1}` of $`D + \delta`, on a
+manifold of dimension $`m = k + l`. -/
 private def diffAddCodiffComponent : ∀ {k l : ℕ}, k + l = m →
     ((j : Fin (m + 1)) → SmoothForm I M ℝ j) →ₗ[ℝ] SmoothForm I M ℝ k
   | 0, 0, _ => 0
@@ -123,13 +132,14 @@ private def diffAddCodiffComponent : ∀ {k l : ℕ}, k + l = m →
     δ (show k + 1 + 1 + l = m by omega) ∘ₗ
       LinearMap.proj (φ := fun j : Fin (m + 1) ↦ SmoothForm I M ℝ j) ⟨k + 1 + 1, by omega⟩
 
-/-- The operator `D + δ` on smooth forms of all degrees `0, …, m` on a manifold of dimension `m`,
-built from a family of differentials `D : Ω^k → Ω^(k+1)` and a family of codifferentials
-`δ : Ω^(k+1) → Ω^k`. Its degree-`k` component is `Dα_(k-1) + δα_(k+1)`, where the first term is
-absent in degree `0` and the second in the top degree `m`. The de Rham operator
-(`TauCeti.SmoothForm.deRhamOperator`) is the case `D = d`, `δ = d*`. When `D` and `δ` square to
-zero its square is the Laplacian `δD + Dδ` in every degree
-(`TauCeti.SmoothForm.diffAddCodiff_comp_diffAddCodiff`). -/
+/-- The operator $`D + \delta` on smooth forms of all degrees $`0, \ldots, m` on a manifold of
+dimension {lean}`m`, built from a family of differentials $`D : \Omega^k \to \Omega^{k+1}` and a
+family of codifferentials $`\delta : \Omega^{k+1} \to \Omega^k`. Its degree-$`k` component is
+$`D\alpha_{k-1} + \delta\alpha_{k+1}`, where the first term is absent in degree $`0` and the second
+in the top degree {lean}`m`. The de Rham operator ({forward}`TauCeti.SmoothForm.deRhamOperator`) is
+the case $`D = d`, $`\delta = d^*`. When {lean}`D` and {lean}`δ` square to zero its square is the
+Laplacian $`\delta D + D\delta` in every degree
+({forward}`TauCeti.SmoothForm.diffAddCodiff_comp_diffAddCodiff`). -/
 def diffAddCodiff :
     ((k : Fin (m + 1)) → SmoothForm I M ℝ k) →ₗ[ℝ] ((k : Fin (m + 1)) → SmoothForm I M ℝ k) :=
   LinearMap.pi fun k ↦ diffAddCodiffComponent D δ (k := k) (l := m - k) (by omega)
@@ -140,34 +150,34 @@ private theorem diffAddCodiff_apply_eq_component (hkl : k + l = m)
   obtain rfl : l = m - k := by omega
   rfl
 
-/-- On a zero-dimensional manifold `D + δ` is zero. -/
+/-- On a zero-dimensional manifold $`D + \delta` is zero. -/
 @[simp]
 theorem diffAddCodiff_apply_zero_zero (hkl : 0 + 0 = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     diffAddCodiff D δ α 0 = 0 :=
   diffAddCodiff_apply_eq_component D δ hkl α
 
-/-- In positive dimension the degree-`0` component of `D + δ` is `δα₁`. -/
+/-- In positive dimension the degree-$`0` component of $`D + \delta` is $`\delta\alpha_1`. -/
 theorem diffAddCodiff_apply_zero_add_one (hkl : 0 + 1 + l = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     diffAddCodiff D δ α ⟨0, by omega⟩ = δ hkl (α ⟨0 + 1, by omega⟩) :=
   diffAddCodiff_apply_eq_component D δ (show 0 + (l + 1) = m by omega) α
 
-/-- The top-degree component of `D + δ` is `Dα_(m-1)`. -/
+/-- The top-degree component of $`D + \delta` is $`D\alpha_{m-1}`. -/
 theorem diffAddCodiff_apply_add_one_zero (hkl : k + 1 + 0 = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     diffAddCodiff D δ α ⟨k + 1, by omega⟩ = D k (α ⟨k, by omega⟩) :=
   diffAddCodiff_apply_eq_component D δ hkl α
 
-/-- Strictly between degree `0` and the top degree the degree-`(k + 1)` component of `D + δ` is
-`Dα_k + δα_(k+2)`. -/
+/-- Strictly between degree $`0` and the top degree the degree-$`(k + 1)` component of $`D + \delta`
+is $`D\alpha_k + \delta\alpha_{k+2}`. -/
 theorem diffAddCodiff_apply_add_one_add_one (hkl : k + 1 + 1 + l = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     diffAddCodiff D δ α ⟨k + 1, by omega⟩ =
       D k (α ⟨k, by omega⟩) + δ hkl (α ⟨k + 1 + 1, by omega⟩) :=
   diffAddCodiff_apply_eq_component D δ (show k + 1 + (l + 1) = m by omega) α
 
-/-- `D + δ` vanishes when both families vanish. -/
+/-- $`D + \delta` vanishes when both families vanish. -/
 @[simp]
 theorem diffAddCodiff_zero :
     diffAddCodiff (I := I) (M := M) (m := m) (fun _ ↦ 0) (fun _ ↦ 0) = 0 := by
@@ -182,8 +192,8 @@ theorem diffAddCodiff_zero :
 
 variable {D δ}
 
-/-- **The square of `D + δ` is the Laplacian**: if `D` and `δ` square to zero, then the
-degree-`k` component of `(D + δ)²α` is `(δD + Dδ)α_k`. -/
+/-- *The square of $`D + \delta` is the Laplacian*: if {lean}`D` and {lean}`δ` square to zero, then
+the degree-{lean}`k` component of $`(D + \delta)^2\alpha` is $`(\delta D + D\delta)\alpha_k`. -/
 theorem diffAddCodiff_diffAddCodiff_apply (hDD : ∀ k, D (k + 1) ∘ₗ D k = 0)
     (hδδ : ∀ {k l l' : ℕ} (hkl : k + 1 + l = m) (hkl' : k + 1 + 1 + l' = m),
       δ hkl ∘ₗ δ hkl' = 0)
@@ -226,8 +236,8 @@ theorem diffAddCodiff_diffAddCodiff_apply (hDD : ∀ k, D (k + 1) ∘ₗ D k = 0
     rw [hup, hdown]
     exact add_comm _ _
 
-/-- **The square of `D + δ` is the Laplacian**: if `D` and `δ` square to zero, then
-`(D + δ)² = δD + Dδ`, acting degreewise. -/
+/-- *The square of $`D + \delta` is the Laplacian*: if {lean}`D` and {lean}`δ` square to zero, then
+$`(D + \delta)^2 = \delta D + D\delta`, acting degreewise. -/
 theorem diffAddCodiff_comp_diffAddCodiff (hDD : ∀ k, D (k + 1) ∘ₗ D k = 0)
     (hδδ : ∀ {k l l' : ℕ} (hkl : k + 1 + l = m) (hkl' : k + 1 + 1 + l' = m),
       δ hkl ∘ₗ δ hkl' = 0) :
@@ -236,10 +246,11 @@ theorem diffAddCodiff_comp_diffAddCodiff (hDD : ∀ k, D (k + 1) ∘ₗ D k = 0)
   refine LinearMap.ext fun α ↦ funext fun ⟨k, hk⟩ ↦ ?_
   exact diffAddCodiff_diffAddCodiff_apply hDD hδδ (l := m - k) (by omega) α
 
-/-- **Commutators with a degreewise operator**: for operators `F_k` acting in each degree, the
-commutator of `D + δ` with `F` is `D' + δ'` for the commutators `D'_k = D_k F_k - F_(k+1) D_k` and
-`δ' = δ F - F δ`. With `F` multiplication by a smooth function, this says that the symbol of
-`D + δ` is the sum of the symbols of `D` and `δ`. -/
+/-- *Commutators with a degreewise operator*: for operators $`F_k` acting in each degree, the
+commutator of $`D + \delta` with {lean}`F` is $`D' + \delta'` for the commutators
+$`D'_k = D_k F_k - F_{k+1} D_k` and $`\delta' = \delta F - F \delta`. With {lean}`F` multiplication
+by a smooth function, this says that the symbol of $`D + \delta` is the sum of the symbols of
+{lean}`D` and {lean}`δ`. -/
 theorem lie_diffAddCodiff_piMap (F : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ k) :
     ⁅diffAddCodiff D δ, LinearMap.piMap fun j : Fin (m + 1) ↦ F j⁆ =
       diffAddCodiff (fun k ↦ D k ∘ₗ F k - F (k + 1) ∘ₗ D k)
@@ -263,11 +274,12 @@ theorem lie_diffAddCodiff_piMap (F : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] Smo
 
 end DiffAddCodiff
 
-/-! ### The `L²` pairing -/
+/-! ### The $`L^2` pairing -/
 
 section Pairing
 
-/-- The `L²` pairing `∫_M ⟨α, β⟩ vol` of smooth `k`-forms. -/
+/-- The $`L^2` pairing $`\int_M \langle\alpha, \beta\rangle \operatorname{vol}` of smooth
+{lean}`k`-forms. -/
 private def pairing (o : Manifold.Orientation I M (Fin m)) (k : ℕ) (α β : SmoothForm I M ℝ k) :
     ℝ :=
   integralTopForm o (fun x ↦ alternatingFormInner (TangentSpace I x) k (α.val x) (β.val x) •
@@ -282,8 +294,9 @@ variable (o : Manifold.Orientation I M (Fin m))
     β ∈ compactlySupportedForms I M (k + 1) → δ hkl β ∈ compactlySupportedForms I M k)
 
 include hD hδ in
-/-- The pairing of `(D + δ)α` with `β`, summed over all degrees, is the sum over `i < m` of the
-pairings of `Dα_i` with `β_(i+1)` and of `δα_(i+1)` with `β_i`. -/
+/-- The pairing of $`(D + \delta)\alpha` with {lean}`β`, summed over all degrees, is the sum over
+$`i < m` of the pairings of $`D\alpha_i` with $`\beta_{i+1}` and of $`\delta\alpha_{i+1}` with
+$`\beta_i`. -/
 private theorem sum_pairing_diffAddCodiff (α β : (j : Fin (m + 1)) → SmoothForm I M ℝ j)
     (h : (∀ j : Fin (m + 1), α j ∈ compactlySupportedForms I M j) ∨
       ∀ j : Fin (m + 1), β j ∈ compactlySupportedForms I M j) :
@@ -339,10 +352,11 @@ variable (hadj : ∀ {k l : ℕ} (hkl : k + 1 + l = m) (α : SmoothForm I M ℝ 
           (α.val x) ((δ hkl β).val x) • riemannianVolumeForm o x))
 
 include hD hδ hadj in
-/-- **`D + δ` is formally self-adjoint**: if `δ` is a formal adjoint of `D` and both preserve
-compact support, then `∑_k ∫_M ⟨((D + δ)α)_k, β_k⟩ vol = ∑_k ∫_M ⟨α_k, ((D + δ)β)_k⟩ vol` for
-families `α` and `β` of smooth forms of all degrees, one of them compactly supported in every
-degree. -/
+/-- *$`D + \delta` is formally self-adjoint*: if {lean}`δ` is a formal adjoint of {lean}`D` and both
+preserve compact support, then
+$`\sum_k \int_M \langle((D + \delta)\alpha)_k, \beta_k\rangle \operatorname{vol} = \sum_k \int_M \langle\alpha_k, ((D + \delta)\beta)_k\rangle \operatorname{vol}`
+for families {lean}`α` and {lean}`β` of smooth forms of all degrees, one of them compactly supported
+in every degree. -/
 theorem sum_integralTopForm_inner_diffAddCodiff_eq_inner_diffAddCodiff
     (α β : (j : Fin (m + 1)) → SmoothForm I M ℝ j)
     (h : (∀ j : Fin (m + 1), α j ∈ compactlySupportedForms I M j) ∨
@@ -373,9 +387,10 @@ theorem sum_integralTopForm_inner_diffAddCodiff_eq_inner_diffAddCodiff
     exact hcomm _ _ _
 
 include hD hδ hadj in
-/-- **The kernel of `D + δ`**: if `D` and `δ` square to zero, `δ` is a formal adjoint of `D` and
-both preserve compact support, then a family `α` of compactly supported smooth forms satisfies
-`(D + δ)α = 0` exactly when every component `α_k` is harmonic, `(δD + Dδ)α_k = 0`. -/
+/-- *The kernel of $`D + \delta`*: if {lean}`D` and {lean}`δ` square to zero, {lean}`δ` is a formal
+adjoint of {lean}`D` and both preserve compact support, then a family {lean}`α` of compactly
+supported smooth forms satisfies $`(D + \delta)\alpha = 0` exactly when every component $`\alpha_k`
+is harmonic, $`(\delta D + D\delta)\alpha_k = 0`. -/
 theorem diffAddCodiff_eq_zero_iff (hDD : ∀ k, D (k + 1) ∘ₗ D k = 0)
     (hδδ : ∀ {k l l' : ℕ} (hkl : k + 1 + l = m) (hkl' : k + 1 + 1 + l' = m),
       δ hkl ∘ₗ δ hkl' = 0)
@@ -418,15 +433,16 @@ section DeRham
 
 variable (o : Manifold.Orientation I M (Fin m))
 
-/-- The **de Rham operator** `d + d*` on smooth forms of all degrees `0, …, m` on an oriented
-Riemannian manifold of dimension `m`. Its degree-`k` component is `dα_(k-1) + d*α_(k+1)`, where
-the first term is absent in degree `0` and the second in the top degree `m`. It is the operator
-`TauCeti.SmoothForm.diffAddCodiff` of `D = d` and `δ = d*`. -/
+/-- The *de Rham operator* $`d + d^*` on smooth forms of all degrees $`0, \ldots, m` on an oriented
+Riemannian manifold of dimension {lean}`m`. Its degree-$`k` component is
+$`d\alpha_{k-1} + d^*\alpha_{k+1}`, where the first term is absent in degree $`0` and the second in
+the top degree {lean}`m`. It is the operator {name}`TauCeti.SmoothForm.diffAddCodiff` of $`D = d`
+and $`\delta = d^*`. -/
 def deRhamOperator :
     ((k : Fin (m + 1)) → SmoothForm I M ℝ k) →ₗ[ℝ] ((k : Fin (m + 1)) → SmoothForm I M ℝ k) :=
   diffAddCodiff (mextDerivₗ I) fun hkl ↦ codifferential o hkl
 
-/-- The de Rham operator is the operator `D + δ` of the pair `(d, d*)`. -/
+/-- The de Rham operator is the operator $`D + \delta` of the pair $`(d, d^*)`. -/
 theorem deRhamOperator_def :
     deRhamOperator o = diffAddCodiff (mextDerivₗ I) (fun hkl ↦ codifferential o hkl) :=
   (rfl)
@@ -438,20 +454,20 @@ theorem deRhamOperator_apply_zero_zero (hkl : 0 + 0 = m)
     deRhamOperator o α 0 = 0 :=
   diffAddCodiff_apply_zero_zero _ _ hkl α
 
-/-- In positive dimension the degree-`0` component of `(d + d*)α` is `d*α₁`. -/
+/-- In positive dimension the degree-$`0` component of $`(d + d^*)\alpha` is $`d\cdot\alpha_1`. -/
 theorem deRhamOperator_apply_zero_add_one (hkl : 0 + 1 + l = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     deRhamOperator o α ⟨0, by omega⟩ = codifferential o hkl (α ⟨0 + 1, by omega⟩) :=
   diffAddCodiff_apply_zero_add_one _ _ hkl α
 
-/-- The top-degree component of `(d + d*)α` is `dα_(m-1)`. -/
+/-- The top-degree component of $`(d + d^*)\alpha` is $`d\alpha_{m-1}`. -/
 theorem deRhamOperator_apply_add_one_zero (hkl : k + 1 + 0 = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     deRhamOperator o α ⟨k + 1, by omega⟩ = mextDerivₗ I k (α ⟨k, by omega⟩) :=
   diffAddCodiff_apply_add_one_zero _ _ hkl α
 
-/-- Strictly between degree `0` and the top degree the degree-`(k + 1)` component of `(d + d*)α`
-is `dα_k + d*α_(k+2)`. -/
+/-- Strictly between degree $`0` and the top degree the degree-$`(k + 1)` component of
+$`(d + d^*)\alpha` is $`d\alpha_k + d^*\alpha_{k+2}`. -/
 theorem deRhamOperator_apply_add_one_add_one (hkl : k + 1 + 1 + l = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     deRhamOperator o α ⟨k + 1, by omega⟩ =
@@ -463,8 +479,8 @@ theorem deRhamOperator_apply_add_one_add_one (hkl : k + 1 + 1 + l = m)
 theorem deRhamOperator_neg_orientation : deRhamOperator (-o) = deRhamOperator o := by
   simp only [deRhamOperator_def, codifferential_neg_orientation]
 
-/-- **The square of the de Rham operator is the Hodge Laplacian**: the degree-`k` component of
-`(d + d*)²α` is `Δα_k`. -/
+/-- *The square of the de Rham operator is the Hodge Laplacian*: the degree-{lean}`k` component of
+$`(d + d^*)^2\alpha` is $`\Delta\alpha_k`. -/
 theorem deRhamOperator_deRhamOperator_apply (hkl : k + l = m)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     deRhamOperator o (deRhamOperator o α) ⟨k, by omega⟩ = hodgeLaplacian o hkl (α ⟨k, by omega⟩) :=
@@ -472,7 +488,7 @@ theorem deRhamOperator_deRhamOperator_apply (hkl : k + l = m)
     diffAddCodiff_diffAddCodiff_apply (fun k ↦ mextDerivₗ_comp_mextDerivₗ I k)
     (fun hkl hkl' ↦ codifferential_comp_codifferential o hkl hkl') hkl α
 
-/-- **The square of the de Rham operator is the Hodge Laplacian**: `(d + d*)² = Δ`, acting
+/-- *The square of the de Rham operator is the Hodge Laplacian*: $`(d + d^*)^2 = \Delta`, acting
 degreewise. -/
 theorem deRhamOperator_comp_deRhamOperator :
     deRhamOperator o ∘ₗ deRhamOperator o =
@@ -484,9 +500,11 @@ section Boundaryless
 
 variable [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The de Rham operator is formally self-adjoint**: on an oriented boundaryless Riemannian
-manifold, `∑_k ∫_M ⟨((d + d*)α)_k, β_k⟩ vol = ∑_k ∫_M ⟨α_k, ((d + d*)β)_k⟩ vol` for families `α`
-and `β` of smooth forms of all degrees, one of them compactly supported in every degree. -/
+/-- *The de Rham operator is formally self-adjoint*: on an oriented boundaryless Riemannian
+manifold,
+$`\sum_k \int_M \langle((d + d^*)\alpha)_k, \beta_k\rangle \operatorname{vol} = \sum_k \int_M \langle\alpha_k, ((d + d^*)\beta)_k\rangle \operatorname{vol}`
+for families {lean}`α` and {lean}`β` of smooth forms of all degrees, one of them compactly supported
+in every degree. -/
 theorem sum_integralTopForm_inner_deRhamOperator_eq_inner_deRhamOperator
     (α β : (j : Fin (m + 1)) → SmoothForm I M ℝ j)
     (h : (∀ j : Fin (m + 1), α j ∈ compactlySupportedForms I M j) ∨
@@ -499,9 +517,10 @@ theorem sum_integralTopForm_inner_deRhamOperator_eq_inner_deRhamOperator
     (mextDerivₗ_mem_compactlySupportedForms I) (codifferential_mem_compactlySupportedForms o)
     (integralTopForm_inner_mextDeriv_eq_inner_codifferential o) α β h
 
-/-- **The kernel of the de Rham operator consists of the harmonic forms**: on an oriented
-boundaryless Riemannian manifold, a family `α` of compactly supported smooth forms satisfies
-`(d + d*)α = 0` exactly when every component `α_k` is harmonic, `Δα_k = 0`. -/
+/-- *The kernel of the de Rham operator consists of the harmonic forms*: on an oriented boundaryless
+Riemannian manifold, a family {lean}`α` of compactly supported smooth forms satisfies
+$`(d + d^*)\alpha = 0` exactly when every component $`\alpha_k` is harmonic, $`\Delta\alpha_k = 0`.
+-/
 theorem deRhamOperator_eq_zero_iff {α : (j : Fin (m + 1)) → SmoothForm I M ℝ j}
     (hα : ∀ j : Fin (m + 1), α j ∈ compactlySupportedForms I M j) :
     deRhamOperator o α = 0 ↔
@@ -519,18 +538,20 @@ end Boundaryless
 
 section Symbol
 
-/-- **The symbol of the de Rham operator**: the commutator of `d + d*` with multiplication by a
-smooth function `f` is the operator `D + δ` of the commutators `[d, f] = df ∧ ·` and
-`[d*, f] = -ι_(grad f)` (`TauCeti.SmoothForm.mextDerivₗ_funSMulₗ_apply`,
-`TauCeti.SmoothForm.coe_codifferential_funSMulₗ`). Thus `[d + d*, f] = df ∧ · - ι_(grad f)`, the
-geometric principal symbol of `d + d*` at `df`. -/
+/-- *The symbol of the de Rham operator*: the commutator of $`d + d^*` with multiplication by a
+smooth function {lean}`f` is the operator $`D + \delta` of the commutators
+$`[d, f] = df \land \cdot` and $`[d^*, f] = -\iota_{\operatorname{grad}(f)}`
+({name}`TauCeti.SmoothForm.mextDerivₗ_funSMulₗ_apply`,
+{name}`TauCeti.SmoothForm.coe_codifferential_funSMulₗ`). Thus
+$`[d + d^*, f] = df \land \cdot - \iota_{\operatorname{grad}(f)}`, the geometric principal symbol of
+$`d + d^*` at $`df`. -/
 theorem lie_deRhamOperator_piMap_funSMulₗ (f : C^∞⟮I, M; ℝ⟯) :
     ⁅deRhamOperator o, LinearMap.piMap fun j : Fin (m + 1) ↦ funSMulₗ (F := ℝ) (k := j) f⁆ =
       diffAddCodiff (fun k ↦ mextDerivₗ I k ∘ₗ funSMulₗ f - funSMulₗ f ∘ₗ mextDerivₗ I k)
         (fun hkl ↦ codifferential o hkl ∘ₗ funSMulₗ f - funSMulₗ f ∘ₗ codifferential o hkl) :=
   lie_diffAddCodiff_piMap (fun _ ↦ funSMulₗ f)
 
-/-- On a zero-dimensional manifold the symbol `[d + d*, f]` of the de Rham operator is zero. -/
+/-- On a zero-dimensional manifold the symbol $`[d + d^*, f]` of the de Rham operator is zero. -/
 @[simp]
 theorem lie_deRhamOperator_piMap_funSMulₗ_apply_zero_zero (hkl : 0 + 0 = m)
     (f : C^∞⟮I, M; ℝ⟯) (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
@@ -538,8 +559,8 @@ theorem lie_deRhamOperator_piMap_funSMulₗ_apply_zero_zero (hkl : 0 + 0 = m)
       0 := by
   rw [lie_deRhamOperator_piMap_funSMulₗ, diffAddCodiff_apply_zero_zero _ _ hkl]
 
-/-- **The symbol of the de Rham operator in degree `0`**: in positive dimension the degree-`0`
-component of `[d + d*, f]α` is `-ι_(grad f) α₁`. -/
+/-- *The symbol of the de Rham operator in degree $`0`*: in positive dimension the degree-$`0`
+component of $`[d + d^*, f]\alpha` is $`-\iota_{\operatorname{grad}(f)} \alpha_1`. -/
 theorem coe_lie_deRhamOperator_piMap_funSMulₗ_apply_zero_add_one (hkl : 0 + 1 + l = m)
     (f : C^∞⟮I, M; ℝ⟯) (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) :
     (⁅deRhamOperator o, LinearMap.piMap fun j : Fin (m + 1) ↦ funSMulₗ (F := ℝ) (k := j) f⁆ α
@@ -551,8 +572,8 @@ theorem coe_lie_deRhamOperator_piMap_funSMulₗ_apply_zero_add_one (hkl : 0 + 1 
     coe_codifferential_funSMulₗ, coe_funSMulₗ, Pi.neg_apply]
   abel
 
-/-- **The symbol of the de Rham operator in the top degree**: the top-degree component of
-`[d + d*, f]α` is `df ∧ α_(m-1)`. -/
+/-- *The symbol of the de Rham operator in the top degree*: the top-degree component of
+$`[d + d^*, f]\alpha` is $`df \land \alpha_{m-1}`. -/
 theorem coe_lie_deRhamOperator_piMap_funSMulₗ_apply_add_one_zero (hkl : k + 1 + 0 = m)
     (f : C^∞⟮I, M; ℝ⟯) (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) (x : M)
     (v : Fin (k + 1) → TangentSpace I x) :
@@ -565,8 +586,9 @@ theorem coe_lie_deRhamOperator_piMap_funSMulₗ_apply_add_one_zero (hkl : k + 1 
     _root_.sub_apply, mextDerivₗ_funSMulₗ_apply, coe_funSMulₗ,
     _root_.smul_apply, smul_eq_mul, add_sub_cancel_right]
 
-/-- **The symbol of the de Rham operator**: strictly between degree `0` and the top degree, the
-degree-`(k + 1)` component of `[d + d*, f]α` is `df ∧ α_k - ι_(grad f) α_(k+2)`. -/
+/-- *The symbol of the de Rham operator*: strictly between degree $`0` and the top degree, the
+degree-$`(k + 1)` component of $`[d + d^*, f]\alpha` is
+$`df \land \alpha_k - \iota_{\operatorname{grad}(f)} \alpha_{k+2}`. -/
 theorem coe_lie_deRhamOperator_piMap_funSMulₗ_apply_add_one_add_one (hkl : k + 1 + 1 + l = m)
     (f : C^∞⟮I, M; ℝ⟯) (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) (x : M)
     (v : Fin (k + 1) → TangentSpace I x) :
@@ -582,8 +604,8 @@ theorem coe_lie_deRhamOperator_piMap_funSMulₗ_apply_add_one_add_one (hkl : k +
     coe_funSMulₗ, _root_.smul_apply, smul_eq_mul]
   ring
 
-/-- **The de Rham operator has order one**: its double commutator with multiplication by smooth
-functions `f` and `g` vanishes, `[[d + d*, f], g] = 0`. -/
+/-- *The de Rham operator has order one*: its double commutator with multiplication by smooth
+functions {lean}`f` and {lean}`g` vanishes, $`[[d + d^*, f], g] = 0`. -/
 theorem lie_lie_deRhamOperator_piMap_funSMulₗ_eq_zero (f g : C^∞⟮I, M; ℝ⟯) :
     ⁅⁅deRhamOperator o, LinearMap.piMap fun j : Fin (m + 1) ↦ funSMulₗ (F := ℝ) (k := j) f⁆,
       LinearMap.piMap fun j : Fin (m + 1) ↦ funSMulₗ (F := ℝ) (k := j) g⁆ = 0 := by
@@ -592,10 +614,13 @@ theorem lie_lie_deRhamOperator_piMap_funSMulₗ_eq_zero (f g : C^∞⟮I, M; ℝ
   simp only [mextDerivₗ_lie_lie_funSMulₗ_eq_zero, codifferential_lie_lie_funSMulₗ_eq_zero]
   exact diffAddCodiff_zero
 
-/-- **The de Rham operator is of Dirac type**: its symbol `c(f) = [d + d*, f]` satisfies the
-Clifford relation `c(f) c(g) + c(g) c(f) = -2 ⟪df, dg⟫` for smooth functions `f` and `g`. In the
-convention `σ_geom(P)(df) = [P, f]` of first-order principal symbols, the symbol
-`σ(ξ) = ξ ∧ · - ι_ξ` of `d + d*` therefore satisfies `σ(α) σ(β) + σ(β) σ(α) = -2 ⟪α, β⟫`. -/
+/-- *The de Rham operator is of Dirac type*: its symbol $`c(f) = [d + d^*, f]` satisfies the
+Clifford relation $`c(f) c(g) + c(g) c(f) = -2 \langle df, dg \rangle` for smooth functions
+{lean}`f` and {lean}`g`. In the convention $`\sigma_{\mathrm{geom}}(P)(df) = [P, f]` of first-order
+principal symbols, the symbol $`\sigma(\xi) = \xi \land \cdot - \iota_{\xi}` of $`d + d^*` therefore
+satisfies
+$`\sigma(\alpha) \sigma(\beta) + \sigma(\beta) \sigma(\alpha) = -2 \langle \alpha, \beta \rangle`.
+-/
 theorem coe_lie_deRhamOperator_piMap_funSMulₗ_mul_add_mul_apply (f g : C^∞⟮I, M; ℝ⟯)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) (j : Fin (m + 1)) :
     (((⁅deRhamOperator o, LinearMap.piMap fun j : Fin (m + 1) ↦ funSMulₗ (F := ℝ) (k := j) f⁆ *
@@ -616,8 +641,8 @@ theorem coe_lie_deRhamOperator_piMap_funSMulₗ_mul_add_mul_apply (f g : C^∞�
   simpa only [b, c, Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.coe_piMap,
     Pi.map_apply, Pi.sub_apply] using h
 
-/-- **The symbol of the de Rham operator squares to `-|df|²`**: for a smooth function `f`, the
-commutator `c(f) = [d + d*, f]` satisfies `c(f)² = -|grad f|²`. -/
+/-- *The symbol of the de Rham operator squares to $`-|df|^2`*: for a smooth function {lean}`f`, the
+commutator $`c(f) = [d + d^*, f]` satisfies $`c(f)^2 = -|\operatorname{grad}(f)|^2`. -/
 theorem coe_lie_deRhamOperator_piMap_funSMulₗ_mul_self_apply (f : C^∞⟮I, M; ℝ⟯)
     (α : (j : Fin (m + 1)) → SmoothForm I M ℝ j) (j : Fin (m + 1)) :
     (((⁅deRhamOperator o, LinearMap.piMap fun j : Fin (m + 1) ↦ funSMulₗ (F := ℝ) (k := j) f⁆ *
@@ -631,8 +656,8 @@ theorem coe_lie_deRhamOperator_piMap_funSMulₗ_mul_self_apply (f : C^∞⟮I, M
   simp only [Pi.add_apply] at hx
   linear_combination (norm := module) (1 / 2 : ℝ) • hx
 
-/-- **The de Rham operator is elliptic**: if the symbol `[d + d*, f]` annihilates a family `α` of
-smooth forms, then `α` vanishes wherever `df ≠ 0`. -/
+/-- *The de Rham operator is elliptic*: if the symbol $`[d + d^*, f]` annihilates a family {lean}`α`
+of smooth forms, then {lean}`α` vanishes wherever $`df \ne 0`. -/
 theorem apply_eq_zero_of_lie_deRhamOperator_piMap_funSMulₗ_apply_eq_zero (f : C^∞⟮I, M; ℝ⟯)
     {α : (j : Fin (m + 1)) → SmoothForm I M ℝ j}
     (h : ⁅deRhamOperator o, LinearMap.piMap fun j : Fin (m + 1) ↦ funSMulₗ (F := ℝ) (k := j) f⁆ α =

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Circle.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
+set_option doc.verso true
+
 /-!
 # Ramp graphs in a product with a round circle
 
@@ -20,7 +22,7 @@ given metric on the target. These graphs are the ramps in the curve-shortening a
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 19.17.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 19.17.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -91,8 +93,8 @@ theorem curveVelocity_circleRampCurve_ne_zero {t : ℝ}
 
 variable [IsManifold I 1 M]
 
-/-- The product of the smooth circle metric of radius `r` and a supplied spatial metric.
-Its regularity is the minimum of the spatial metric's order and `∞`. -/
+/-- The product of the smooth circle metric of radius {lean}`r` and a supplied spatial metric.
+Its regularity is the minimum of the spatial metric's order and $`\infty`. -/
 def circleRampMetric
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     {r : ℝ} (hr : 0 < r) :

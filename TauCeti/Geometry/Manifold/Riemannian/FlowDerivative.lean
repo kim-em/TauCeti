@@ -10,19 +10,21 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 import Mathlib.Analysis.ODE.Gronwall
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.IntegralCurve
 
+set_option doc.verso true
+
 /-!
 # Derivative of squared length along a complete flow
 
 The differential of a complete flow transports tangent vectors. The time derivative of the
 squared length of a transported vector is twice the Levi-Civita pairing of the covariant
 derivative of the generating field with that transported vector.
-An upper bound on that pairing by `K` times squared length bounds the norm growth by
-`exp (K * T)` at time `T`.
+An upper bound on that pairing by $`K` times squared length bounds the norm growth by
+$`\exp (K \cdot T)` at time $`T`.
 
 ## References
 
-* <https://github.com/frenzymath/lean-eval-submissions>
-* <https://github.com/frenzymath/PoincareConjecture>
+* {url}`https://github.com/frenzymath/lean-eval-submissions`
+* {url}`https://github.com/frenzymath/PoincareConjecture`
 -/
 
 public noncomputable section
@@ -44,7 +46,7 @@ variable {X : (x : M) → TangentSpace I x}
 
 local notation "φ" => globalFlow X (hX.of_le (by simp)) hc
 
-/-- For a complete `C²` field, the derivative of the squared length of a tangent vector
+/-- For a complete $`C^2` field, the derivative of the squared length of a tangent vector
 transported by its flow is twice the Levi-Civita pairing on the transported vector. -/
 theorem hasDerivAt_norm_sq_mfderiv_globalFlow (x : M) (v : TangentSpace I x) (t : ℝ) :
     let u := mfderiv I I (φ t) x v
@@ -77,9 +79,9 @@ theorem hasDerivAt_norm_sq_mfderiv_globalFlow (x : M) (v : TangentSpace I x) (t 
     hcov.hasDerivAt_inner_curveVelocity_self_of_integralCurve htor hF
       (hX.mdifferentiable (by simp) _) hcurve
 
-/-- If the Levi-Civita pairing on the transported vector is at most `K` times its
-squared norm on `[0, T)`, the norm of the image at time `T` grows by at most
-`exp (K * T)`. -/
+/-- If the Levi-Civita pairing on the transported vector is at most {lean}`K` times its
+squared norm on $`[0, T)`, the norm of the image at time {lean}`T` grows by at most
+$`\exp (K \cdot T)`. -/
 theorem norm_mfderiv_globalFlow_le_exp {x : M} {v : TangentSpace I x} {K T : ℝ}
     (hT : 0 ≤ T)
     (hbound : ∀ s ∈ Ico 0 T, let u := mfderiv I I (φ s) x v

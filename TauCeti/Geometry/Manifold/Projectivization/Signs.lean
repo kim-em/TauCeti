@@ -9,23 +9,26 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Geometry.Manifold.Projectivization.Map
 public import TauCeti.LinearAlgebra.Projectivization.Signs
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a sign change of the homogeneous coordinates
 
-A sign change `ε : Fin (n + 1) → ℤˣ` of the homogeneous coordinates acts on the projective space
-`ℙ 𝕜 (Fin (n + 1) → 𝕜)` by a diffeomorphism (`Projectivization.instContMDiffConstSMul`). In the
-affine chart at `k` it is the linear map changing the signs of the affine coordinates by
-`TauCeti.chartSigns ε k` (`TauCeti.affineChart_signs_smul`), so its derivative, read through the
-derivative of that chart, is this linear map
-(`TauCeti.mvfderiv_affineChart_mfderiv_signs_smul`).
+A sign change {forward_lean}`(ε : Fin (n + 1) → ℤˣ)` of the homogeneous coordinates acts on the
+projective space $`\mathbb{P}_{\Bbbk}(\operatorname{Fin}(n + 1) \to \Bbbk)` by a diffeomorphism
+({name}`Projectivization.instContMDiffConstSMul`). In the affine chart at $`k` it is the linear map
+changing the signs of the affine coordinates by {forward_lean}`TauCeti.chartSigns ε k`
+({name}`TauCeti.affineChart_signs_smul`), so its derivative, read through the derivative of that
+chart, is this linear map ({forward}`TauCeti.mvfderiv_affineChart_mfderiv_signs_smul`).
 
-At the coordinate point `[eₖ]`, which the sign changes fix, this determines the derivative of the
+At the coordinate point $`[e_k]`, which the sign changes fix, this determines the derivative of the
 sign change as an endomorphism of the tangent space up to conjugation. For instance the reflection
-negating the `k`-th coordinate acts on the tangent space at `[eₖ]` by `-1`
-(`TauCeti.mfderiv_mulSingle_neg_one_smul_mk_single`). These derivatives are what the symmetries of
-real projective space do to orientations of tangent spaces at its coordinate points, as used in
-the signs of the integral Morse complex of `ℝℙ²`.
+negating the $`k`-th coordinate acts on the tangent space at $`[e_k]` by $`-1`
+({forward}`TauCeti.mfderiv_mulSingle_neg_one_smul_mk_single`). These derivatives are what the
+symmetries of real projective space do to orientations of tangent spaces at its coordinate points,
+as used in the signs of the integral Morse complex of $`\mathbb{R}\mathrm{P}^2`.
 -/
 
 public section
@@ -37,10 +40,10 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
 
-/-- **The derivative of a sign change in an affine chart.** At a point `x` of the affine open at
-`k`, the derivative of the sign change `ε`, followed by the derivative of the affine chart at `k`
-at `ε • x`, is the derivative of that chart at `x` followed by the change of signs
-`chartSigns ε k` of the affine coordinates. -/
+/-- *The derivative of a sign change in an affine chart.* At a point {lean}`x` of the affine open at
+{lean}`k`, the derivative of the sign change {lean}`ε`, followed by the derivative of the affine
+chart at {lean}`k` at $`\varepsilon \cdot x`, is the derivative of that chart at {lean}`x` followed
+by the change of signs {lean}`chartSigns ε k` of the affine coordinates. -/
 theorem mvfderiv_affineChart_mfderiv_signs_smul (ε : Fin (n + 1) → ℤˣ) (k : Fin (n + 1))
     {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)} (hx : x ∈ affineOpen k)
     (v : TangentSpace 𝓘(𝕜, Fin n → 𝕜) x) :
@@ -69,10 +72,10 @@ theorem mvfderiv_affineChart_mfderiv_signs_smul (ε : Fin (n + 1) → ℤˣ) (k 
   rw [← hS, ← coe_affineOpenPartialHomeomorph]
   exact hc.symm.trans (DFunLike.congr_fun h v)
 
-/-- **A reflection acts by `-1` at a coordinate point.** The reflection
-`Pi.mulSingle k (-1)` negating the `k`-th homogeneous coordinate fixes the coordinate point `[eₖ]`
-(`TauCeti.signs_smul_mk_single`) and acts on its tangent space by `-1`, since it changes the sign
-of every affine coordinate of the chart at `k`. -/
+/-- *A reflection acts by $`-1` at a coordinate point.* The reflection
+{lean}`(Pi.mulSingle k (-1) : Fin (n + 1) → ℤˣ)` negating the {lean}`k`-th homogeneous coordinate
+fixes the coordinate point $`[e_k]` ({name}`TauCeti.signs_smul_mk_single`) and acts on its tangent
+space by $`-1`, since it changes the sign of every affine coordinate of the chart at {lean}`k`. -/
 theorem mfderiv_mulSingle_neg_one_smul_mk_single (k : Fin (n + 1))
     (v : TangentSpace 𝓘(𝕜, Fin n → 𝕜) (mk 𝕜 (Pi.single k 1 : Fin (n + 1) → 𝕜) (by simp))) :
     mfderiv 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, Fin n → 𝕜) ((Pi.mulSingle k (-1) : Fin (n + 1) → ℤˣ) • ·)

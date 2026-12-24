@@ -13,42 +13,50 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 import TauCeti.Geometry.Manifold.BumpFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth cutoff functions and finite partitions of unity on compact sets
 
-On a Hausdorff manifold modelled on a finite-dimensional real space, a compact set `K` inside an
-open set `W` has a smooth cutoff function: a smooth `σ : M → [0, 1]`, equal to `1` on a
-neighbourhood of `K`, whose support is a compact subset of `W`
-(`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`), also as a bundled smooth map
-(`IsCompact.exists_contMDiffMap_one_nhds_hasCompactSupport`). Applied twice around a compact subset
-`K` of an open set `O`, it gives nested cutoffs: `f = 1` near `K` and `f₁ = 1` on the support of
-`f`, with `f₁` supported in `O` (`IsCompact.exists_nested_contMDiffMap_cutoffs`).
+On a Hausdorff manifold modelled on a finite-dimensional real space, a compact set $`K` inside an
+open set $`W` has a smooth cutoff function: a smooth $`\sigma : M \to [0, 1]`, equal to $`1` on a
+neighbourhood of $`K`, whose support is a compact subset of $`W`
+({forward}`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`), also as a bundled smooth map
+({forward}`IsCompact.exists_contMDiffMap_one_nhds_hasCompactSupport`). Applied twice around a
+compact subset $`K` of an open set $`O`, it gives nested cutoffs: $`f = 1` near $`K` and $`f_1 = 1`
+on the support of $`f`, with $`f_1` supported in $`O`
+({forward}`IsCompact.exists_nested_contMDiffMap_cutoffs`).
 
-Mathlib's smooth Urysohn lemma `exists_contMDiffMap_one_nhds_of_subset_interior` gives such a
-function for a closed set, but assumes the manifold σ-compact and does not make the support
-compact. Here neither is needed, since finitely many bump functions cover `K`. Cutoffs of this
-form extend a vector field given near a compact set to a compactly supported one, and so a
-complete one. For the same reason a compact set has a smooth bump covering indexed by a finite type
-and subordinate to any given neighbourhoods of its points
-(`IsCompact.exists_smoothBumpCovering_isSubordinate`), the input of Mathlib's Whitney embedding
-`SmoothBumpCovering.embeddingPiTangent`. On a `C^n` manifold (`n ≤ ∞`), a `SmoothBumpCovering`
-yields a continuous `BumpCovering` (`SmoothBumpCovering.toBumpCoveringOfIsManifold`) and hence a
-finite `C^n` partition of unity, which regroups over any cover assignment
-(`PartitionOfUnity.exists_finset_contMDiff_sum_eq_one`). Thus a compact set has a finite `C^n`
-partition of unity subordinate to any open cover (`IsCompact.exists_finset_contMDiff_sum_eq_one`),
-requiring neither σ-compactness nor `C^∞` regularity of the manifold
-(`BumpCovering.contMDiff_toPartitionOfUnity_of_contMDiff`); in the smooth case finitely many
-functions subordinate to the cover sum to one on `K`
-(`IsCompact.exists_finite_smooth_sum_eq_one_subordinate`). Such a family splits a compactly
-supported smooth cutoff `χ` near a fibre of a continuous map `f`, as `∑ ρ i χ` with pieces in given
-neighbourhoods plus a remainder whose support `f` maps away from a given point
-(`HasCompactSupport.exists_tsupport_subset_notMem_image_tsupport_one_sub_sum_mul`). Any
-compactly supported `C^k` vector field decomposes into a finite sum of `C^k` vector fields
-subordinate to a cover of its support (`HasCompactSupport.exists_subordinate_vectorField_sum`).
+Mathlib's smooth Urysohn lemma {name}`exists_contMDiffMap_one_nhds_of_subset_interior` gives such a
+function for a closed set, but assumes the manifold σ-compact and does not make the support compact.
+Here neither is needed, since finitely many bump functions cover $`K`. Cutoffs of this form extend a
+vector field given near a compact set to a compactly supported one, and so a complete one. For the
+same reason a compact set has a smooth bump covering indexed by a finite type and subordinate to any
+given neighbourhoods of its points ({forward}`IsCompact.exists_smoothBumpCovering_isSubordinate`),
+the input of Mathlib's Whitney embedding
+{name (scope := "Mathlib.Geometry.Manifold.WhitneyEmbedding")}`SmoothBumpCovering.embeddingPiTangent`.
+On a $`C^n` manifold ($`n \le \infty`), a {name}`SmoothBumpCovering` yields a continuous
+{name}`BumpCovering` ({forward}`SmoothBumpCovering.toBumpCoveringOfIsManifold`) and hence a finite
+$`C^n` partition of unity, which regroups over any cover assignment
+({forward}`PartitionOfUnity.exists_finset_contMDiff_sum_eq_one`). Thus a compact set has a finite
+$`C^n` partition of unity subordinate to any open cover
+({forward}`IsCompact.exists_finset_contMDiff_sum_eq_one`), requiring neither σ-compactness nor
+$`C^{\infty}` regularity of the manifold
+({name}`BumpCovering.contMDiff_toPartitionOfUnity_of_contMDiff`); in the smooth case finitely many
+functions subordinate to the cover sum to one on $`K`
+({forward}`IsCompact.exists_finite_smooth_sum_eq_one_subordinate`). Such a family splits a compactly
+supported smooth cutoff $`\chi` near a fibre of a continuous map $`f`, as $`\sum_i \rho_i \chi` with
+pieces in given neighbourhoods plus a remainder whose support $`f` maps away from a given point
+({forward}`HasCompactSupport.exists_tsupport_subset_notMem_image_tsupport_one_sub_sum_mul`). Any
+compactly supported $`C^k` vector field decomposes into a finite sum of $`C^k` vector fields
+subordinate to a cover of its support
+({forward}`HasCompactSupport.exists_subordinate_vectorField_sum`).
 
-The cutoff construction, smoothing a finite sum of bump functions by `Real.smoothTransition`,
-follows the bump cover in the proof of `TauCeti.exists_vectorField_mvfderiv_eq_neg_one`.
+The cutoff construction, smoothing a finite sum of bump functions by {name}`Real.smoothTransition`,
+follows the bump cover in the proof of
+{name (scope := "TauCeti.Geometry.Manifold.VectorField.ModelChart")}`TauCeti.exists_vectorField_mvfderiv_eq_neg_one`.
 -/
 
 public section
@@ -67,10 +75,10 @@ section
 variable [IsManifold I ∞ M]
 
 variable (I) in
-/-- **A smooth cutoff around a compact set.** If `K` is a compact subset of an open set `W` of a
-Hausdorff manifold modelled on a finite-dimensional space, there is a smooth function
-`σ : M → [0, 1]` equal to `1` on a neighbourhood of `K` whose topological support is a compact
-subset of `W`. -/
+/-- *A smooth cutoff around a compact set.* If {lean}`K` is a compact subset of an open set
+{lean}`W` of a Hausdorff manifold modelled on a finite-dimensional space, there is a smooth function
+$`\sigma : M \to [0, 1]` equal to $`1` on a neighbourhood of {lean}`K` whose topological support is
+a compact subset of {lean}`W`. -/
 theorem IsCompact.exists_contMDiff_one_nhds_tsupport_subset {K W : Set M} (hK : IsCompact K)
     (hW : IsOpen W) (hKW : K ⊆ W) :
     ∃ σ : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ σ ∧ (∀ᶠ x in 𝓝ˢ K, σ x = 1) ∧ HasCompactSupport σ ∧
@@ -104,9 +112,9 @@ theorem IsCompact.exists_contMDiff_one_nhds_tsupport_subset {K W : Set M} (hK : 
   rwa [(interior_subset hyi : ρ i y = 1)] at this
 
 variable (I) in
-/-- **A bundled smooth cutoff around a compact set.** A compact subset `K` of a Hausdorff manifold
-modelled on a finite-dimensional space has a smooth compactly supported function `χ : C^∞(M, ℝ)`
-equal to `1` on a neighbourhood of `K`. -/
+/-- *A bundled smooth cutoff around a compact set.* A compact subset {lean}`K` of a Hausdorff
+manifold modelled on a finite-dimensional space has a smooth compactly supported function
+$`\chi : C^{\infty}(M, \mathbb{R})` equal to $`1` on a neighbourhood of {lean}`K`. -/
 theorem IsCompact.exists_contMDiffMap_one_nhds_hasCompactSupport {K : Set M} (hK : IsCompact K) :
     ∃ χ : C^∞⟮I, M; ℝ⟯, HasCompactSupport χ ∧ ∀ᶠ x in 𝓝ˢ K, χ x = 1 := by
   obtain ⟨χ, hχ, h1, hc, -, -⟩ :=
@@ -114,10 +122,10 @@ theorem IsCompact.exists_contMDiffMap_one_nhds_hasCompactSupport {K : Set M} (hK
   exact ⟨⟨χ, hχ⟩, hc, h1⟩
 
 variable (I) in
-/-- **Nested smooth cutoffs around a compact set.** Around a compact subset `K` of an open set `O`
-of a Hausdorff manifold modelled on a finite-dimensional space, there are smooth functions `f` and
-`f₁` with `f = 1` on a neighbourhood of `K`, `f₁ = 1` on the topological support of `f`, and the
-topological support of `f₁` contained in `O`. -/
+/-- *Nested smooth cutoffs around a compact set.* Around a compact subset {lean}`K` of an open set
+{lean}`O` of a Hausdorff manifold modelled on a finite-dimensional space, there are smooth functions
+$`f` and $`f_1` with $`f = 1` on a neighbourhood of {lean}`K`, $`f_1 = 1` on the topological support
+of $`f`, and the topological support of $`f_1` contained in {lean}`O`. -/
 theorem IsCompact.exists_nested_contMDiffMap_cutoffs {K O : Set M} (hK : IsCompact K)
     (hO : IsOpen O) (hKO : K ⊆ O) :
     ∃ f f₁ : C^∞⟮I, M; ℝ⟯, (∀ᶠ z in 𝓝ˢ K, f z = 1) ∧ (∀ z ∈ tsupport f, f₁ z = 1) ∧
@@ -130,12 +138,13 @@ theorem IsCompact.exists_nested_contMDiffMap_cutoffs {K O : Set M} (hK : IsCompa
 end
 
 variable (I) in
-/-- **A finite smooth bump covering of a compact set.** If `K` is a compact subset of a Hausdorff
-manifold modelled on a finite-dimensional space and `U x` is a neighbourhood of `x` for every
-`x ∈ K`, there is a smooth bump covering of `K` indexed by a finite type and subordinate to `U`.
+/-- *A finite smooth bump covering of a compact set.* If {lean}`K` is a compact subset of a
+Hausdorff manifold modelled on a finite-dimensional space and $`U(x)` is a neighbourhood of $`x` for
+every $`x \in K`, there is a smooth bump covering of {lean}`K` indexed by a finite type and
+subordinate to {lean}`U`.
 
-Mathlib's `SmoothBumpCovering.exists_isSubordinate` covers a closed set of a σ-compact manifold,
-with an index type which need not be finite. -/
+Mathlib's {name}`SmoothBumpCovering.exists_isSubordinate` covers a closed set of a σ-compact
+manifold, with an index type which need not be finite. -/
 theorem IsCompact.exists_smoothBumpCovering_isSubordinate {K : Set M} (hK : IsCompact K)
     {U : M → Set M} (hU : ∀ x ∈ K, U x ∈ 𝓝 x) :
     ∃ (ι : Type u) (_ : Fintype ι) (f : SmoothBumpCovering ι I M K), f.IsSubordinate U := by
@@ -152,11 +161,11 @@ theorem IsCompact.exists_smoothBumpCovering_isSubordinate {K : Set M} (hK : IsCo
 
 namespace PartitionOfUnity
 
-/-- **Regrouping a finite `C^n` partition of unity by a cover index.** Given a finite `C^n`
-`PartitionOfUnity` on `K` whose supports map via `j₀ : ι → κ` into a family `U : κ → Set M`,
-summing the fibres over `j₀` yields finitely many compactly supported `C^n` functions indexed by
-`κ` that are subordinate to `U`, nonnegative, sum to at most `1` everywhere, and sum to `1` on
-`K`. -/
+/-- *Regrouping a finite $`C^n` partition of unity by a cover index.* Given a finite $`C^n`
+{name}`PartitionOfUnity` on {lean}`K` whose supports map via $`j_0 : \iota \to \kappa` into a family
+{lean}`U : κ → Set M`, summing the fibres over {lean}`j₀` yields finitely many compactly supported
+$`C^n` functions indexed by {lean}`κ` that are subordinate to {lean}`U`, nonnegative, sum to at most
+$`1` everywhere, and sum to $`1` on {lean}`K`. -/
 theorem exists_finset_contMDiff_sum_eq_one {ι E H M : Type*} [Finite ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {K : Set M} {κ : Type*} {U : κ → Set M}
@@ -209,9 +218,9 @@ end PartitionOfUnity
 
 namespace SmoothBumpCovering
 
-/-- Reinterpret a `SmoothBumpCovering` on a `C^n` manifold (`n ≤ ∞`) as a continuous
-`BumpCovering`. Unlike Mathlib's `SmoothBumpCovering.toBumpCovering`, this requires only `C^n`
-regularity of the manifold. -/
+/-- Reinterpret a {name}`SmoothBumpCovering` on a $`C^n` manifold ($`n \le \infty`) as a continuous
+{name}`BumpCovering`. Unlike Mathlib's {name}`SmoothBumpCovering.toBumpCovering`, this requires only
+$`C^n` regularity of the manifold. -/
 noncomputable def toBumpCoveringOfIsManifold {ι : Type*} {K : Set M}
     (f : SmoothBumpCovering ι I M K) (n : ℕ∞ω) [ENat.LEInfty n] [IsManifold I n M] :
     BumpCovering ι M K where
@@ -221,7 +230,8 @@ noncomputable def toBumpCoveringOfIsManifold {ι : Type*} {K : Set M}
   le_one' i _ := (f i).le_one
   eventuallyEq_one' := f.eventuallyEq_one'
 
-/-- Coercing a member of `f.toBumpCoveringOfIsManifold n` to a function recovers `f i`. -/
+/-- Coercing a member of {lean}`f.toBumpCoveringOfIsManifold n` to a function recovers {lean}`f i`.
+-/
 @[simp]
 theorem coe_toBumpCoveringOfIsManifold {ι : Type*} {K : Set M}
     (f : SmoothBumpCovering ι I M K) (n : ℕ∞ω) [ENat.LEInfty n] [IsManifold I n M] (i : ι) :
@@ -232,13 +242,14 @@ theorem coe_toBumpCoveringOfIsManifold {ι : Type*} {K : Set M}
 end SmoothBumpCovering
 
 variable (I) in
-/-- **A finite `C^n` partition of unity on a compact set.** Let `K` be a compact subset of a
-Hausdorff `C^n` manifold (`n ≤ ∞`) modelled on a finite-dimensional real space, covered by open
-sets `U j`. Then finitely many compactly supported `C^n` functions, subordinate to `U` and indexed
-directly by the cover, are nonnegative, sum to at most `1` everywhere, and sum to `1` on `K`.
+/-- *A finite $`C^n` partition of unity on a compact set.* Let {lean}`K` be a compact subset of a
+Hausdorff $`C^n` manifold ($`n \le \infty`) modelled on a finite-dimensional real space, covered by
+open sets $`U(j)`. Then finitely many compactly supported $`C^n` functions, subordinate to {lean}`U`
+and indexed directly by the cover, are nonnegative, sum to at most $`1` everywhere, and sum to $`1`
+on {lean}`K`.
 
-Unlike `SmoothPartitionOfUnity.exists_isSubordinate`, this requires neither σ-compactness of the
-manifold nor `C^∞` regularity of the atlas. -/
+Unlike {name}`SmoothPartitionOfUnity.exists_isSubordinate`, this requires neither σ-compactness of
+the manifold nor $`C^{\infty}` regularity of the atlas. -/
 theorem IsCompact.exists_finset_contMDiff_sum_eq_one
     {n : ℕ∞ω} [IsManifold I n M] (hn : n ≤ ∞)
     {K : Set M} (hK : IsCompact K) {κ : Type*} {U : κ → Set M}
@@ -269,10 +280,10 @@ theorem IsCompact.exists_finset_contMDiff_sum_eq_one
     j₀ hP_sub
 
 variable (I) in
-/-- **Finitely many smooth functions subordinate to an open cover of a compact set.** If a compact
-subset `K` of a Hausdorff manifold modelled on a finite-dimensional space is covered by open sets
-`U i`, there are finitely many smooth functions `χ k`, each supported in some `U (j k)`, whose sum
-is one on `K`. -/
+/-- *Finitely many smooth functions subordinate to an open cover of a compact set.* If a compact
+subset {lean}`K` of a Hausdorff manifold modelled on a finite-dimensional space is covered by open
+sets $`U(i)`, there are finitely many smooth functions $`\chi k`, each supported in some $`U(j(k))`,
+whose sum is one on {lean}`K`. -/
 theorem IsCompact.exists_finite_smooth_sum_eq_one_subordinate [IsManifold I ∞ M] {ι : Type*}
     {K : Set M} (hK : IsCompact K) {U : ι → Set M} (hU : ∀ i, IsOpen (U i))
     (hKU : K ⊆ ⋃ i, U i) :
@@ -287,13 +298,15 @@ theorem IsCompact.exists_finite_smooth_sum_eq_one_subordinate [IsManifold I ∞ 
   rw [← hρ_sum x hx, ← Finset.sum_coe_sort s fun i ↦ ρ i x]
   exact e.symm.sum_comp fun i : s ↦ ρ i.val x
 
-/-- **Splitting a cutoff near a fibre.** Let `χ` be a compactly supported smooth function on a
-Hausdorff manifold `M` modelled on a finite-dimensional space, `f : M → Y` continuous, `y` a point
-of an open set `O ⊆ Y`, and `U x` a neighbourhood of each `x ∈ f⁻¹(O)`. Then there are finitely
-many smooth functions `ρ i`, each supported in `U (c i)` for some `c i ∈ f⁻¹(O)`, such that `f`
-maps the support of the remainder `(1 - ∑ ρ i) χ` away from `y`. The cutoff
-`χ = ∑ ρ i χ + (1 - ∑ ρ i) χ` thus splits into pieces supported in the sets `U (c i)` and a piece
-vanishing near the points of `supp χ` over `y`. -/
+/-- *Splitting a cutoff near a fibre.* Let {lean}`χ` be a compactly supported smooth function on a
+Hausdorff manifold {lean}`M` modelled on a finite-dimensional space, $`f : M \to Y` continuous,
+{lean}`y` a point of an open set $`O \subseteq Y`, and $`U(x)` a neighbourhood of each
+$`x \in f^{-1}(O)`. Then there are finitely many smooth functions $`\rho i`, each supported in
+$`U(c(i))` for some $`c i \in f^{-1}(O)`, such that {lean}`f` maps the support of the remainder
+$`(1 - \sum_i \rho_i) \chi` away from {lean}`y`. The cutoff
+$`\chi = \sum_i \rho_i \chi + (1 - \sum_i \rho_i) \chi` thus splits into pieces supported in the
+sets $`U(c(i))` and a piece vanishing near the points of $`\operatorname{supp}(\chi)` over
+{lean}`y`. -/
 theorem HasCompactSupport.exists_tsupport_subset_notMem_image_tsupport_one_sub_sum_mul
     [IsManifold I ∞ M] {χ : C^∞⟮I, M; ℝ⟯} (hχ : HasCompactSupport χ) {Y : Type*}
     [TopologicalSpace Y] [T1Space Y] {f : M → Y} (hf : Continuous f) {y : Y} {O : Set Y}
@@ -321,9 +334,9 @@ theorem HasCompactSupport.exists_tsupport_subset_notMem_image_tsupport_one_sub_s
   simp [ContMDiffMap.coe_sum, Finset.sum_apply, h1 w (interior_subset hw)]
 
 variable (I) in
-/-- Decompose a compactly supported `C^k` vector field `X` into a finite sum of compactly
-supported `C^k` vector fields `Y i`, each supported in `U (c i)`, for any family of neighbourhoods
-`U x ∈ 𝓝 x` covering `tsupport X`. -/
+/-- Decompose a compactly supported $`C^k` vector field {lean}`X` into a finite sum of compactly
+supported $`C^k` vector fields $`Y_i`, each supported in $`U(c(i))`, for any family of
+neighbourhoods $`U x \in \mathcal{N} x` covering {lean}`tsupport X`. -/
 theorem HasCompactSupport.exists_subordinate_vectorField_sum
     {k : ℕ∞ω} [ENat.LEInfty k] [IsManifold I 1 M] [IsManifold I (k + 1) M]
     {X : (x : M) → TangentSpace I x} (hc : HasCompactSupport (β := E) X)

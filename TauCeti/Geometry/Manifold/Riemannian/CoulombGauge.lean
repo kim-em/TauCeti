@@ -12,54 +12,59 @@ import TauCeti.Geometry.Manifold.DeRham.Harmonic
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Coulomb gauge for one-forms on a closed Riemannian manifold
 
-On an oriented Riemannian manifold `M` of dimension `m ≥ 1`, write `d*` for the codifferential
-(`TauCeti.SmoothForm.codifferential`). This file proves that on a closed connected manifold every
-smooth one-form `a` is, uniquely, an exact form plus a coclosed form:
+On an oriented Riemannian manifold $`M` of dimension $`m \ge 1`, write $`d^*` for the codifferential
+({name}`TauCeti.SmoothForm.codifferential`). This file proves that on a closed connected manifold
+every smooth one-form $`a` is, uniquely, an exact form plus a coclosed form:
 
-`a = df + b`,   `d*b = 0`,
+$`a = df + b`,   $`d\cdot b = 0`,
 
-with `f` smooth and of integral zero. The degree-general facts it rests on, for a `(k + 1)`-form
-`a` and a `k`-form `α` in place of `f` on any boundaryless manifold with compactly supported
-data, are in `TauCeti.Geometry.Manifold.DeRham.Harmonic`: exact forms are `L²`-orthogonal to
-coclosed forms, the coclosed summand of `a = dα + (a - dα)` is unique
-(`TauCeti.SmoothForm.mextDerivₗ_eq_of_codifferential_sub_eq_zero`), both summands have `L²` norm
-at most that of `a`
-(`TauCeti.SmoothForm.integralTopForm_inner_self_eq_add_of_codifferential_sub_eq_zero`), and
-`∫_M d*a vol = 0` for a one-form `a`
-(`TauCeti.SmoothForm.integralTopForm_codifferential_smul_riemannianVolumeForm_eq_zero`).
+with $`f` smooth and of integral zero. The degree-general facts it rests on, for a $`(k + 1)`-form
+$`a` and a $`k`-form $`\alpha` in place of $`f` on any boundaryless manifold with compactly
+supported data, are in {module}`TauCeti.Geometry.Manifold.DeRham.Harmonic`: exact forms are
+$`L^2`-orthogonal to coclosed forms, the coclosed summand of $`a = d\alpha + (a - d\alpha)` is
+unique ({name}`TauCeti.SmoothForm.mextDerivₗ_eq_of_codifferential_sub_eq_zero`), both summands have
+$`L^2` norm at most that of $`a`
+({name}`TauCeti.SmoothForm.integralTopForm_inner_self_eq_add_of_codifferential_sub_eq_zero`), and
+$`\int_M d\cdot a \operatorname{vol} = 0` for a one-form $`a`
+({name}`TauCeti.SmoothForm.integralTopForm_codifferential_smul_riemannianVolumeForm_eq_zero`).
 
-* **The codifferential of a one-form has integral zero** against the Riemannian volume measure
-  (`TauCeti.SmoothForm.integral_codifferential_eq_zero`).
-* **Existence**: on a closed connected manifold, `d*a` is therefore a smooth function of integral
-  zero, so it is `Δf = d*df` for a smooth function `f` of integral zero, by the smooth Poisson
-  equation (`TauCeti.Manifold.SobolevH1.exists_neg_laplaceBeltrami_eq`), and then
-  `d*(a - df) = 0` (`TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero`).
-* **Uniqueness**: if `a - df` and `a - dg` are both coclosed, then `df = dg`, so on a connected
-  manifold `f - g` is constant, hence zero when `f` and `g` both have integral zero
-  (`TauCeti.SmoothForm.existsUnique_codifferential_sub_mextDerivₗ_eq_zero`).
+* *The codifferential of a one-form has integral zero* against the Riemannian volume measure
+  ({forward}`TauCeti.SmoothForm.integral_codifferential_eq_zero`).
+* *Existence*: on a closed connected manifold, $`d\cdot a` is therefore a smooth function of
+  integral zero, so it is $`\Delta f = d\cdot df` for a smooth function $`f` of integral zero, by
+  the smooth Poisson equation ({name}`TauCeti.Manifold.SobolevH1.exists_neg_laplaceBeltrami_eq`),
+  and then $`d\cdot(a - df) = 0`
+  ({forward}`TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero`).
+* *Uniqueness*: if $`a - df` and $`a - dg` are both coclosed, then $`df = dg`, so on a connected
+  manifold $`f - g` is constant, hence zero when $`f` and $`g` both have integral zero
+  ({forward}`TauCeti.SmoothForm.existsUnique_codifferential_sub_mextDerivₗ_eq_zero`).
 
-In abelian gauge theory, for a `U(1)` connection `A₀ + a` with `a = i b` imaginary, a gauge
-transformation `u = exp (i ξ)` acting on the determinant connection by `A ↦ A - 2 u⁻¹ du` changes
-`b` to `b - 2 dξ`. Taking `ξ = f / 2` for the function `f` of `b` above puts the connection in the
-**global Coulomb gauge** `d*(A - A₀) = 0`, the gauge condition of the Seiberg–Witten equations,
-through a gauge transformation in the identity component, unique up to constant phases.
+In abelian gauge theory, for a $`U(1)` connection $`A_0 + a` with $`a = i b` imaginary, a gauge
+transformation $`u = \exp(i(\xi))` acting on the determinant connection by
+$`A \mapsto A - 2 u^{-1} du` changes $`b` to $`b - 2 d\xi`. Taking $`\xi = f / 2` for the function
+$`f` of $`b` above puts the connection in the *global Coulomb gauge* $`d\cdot(A - A_0) = 0`, the
+gauge condition of the Seiberg–Witten equations, through a gauge transformation in the identity
+component, unique up to constant phases.
 
 ## Main results
 
-* `TauCeti.SmoothForm.integral_codifferential_eq_zero`: `∫_M d*a = 0` against the Riemannian
-  measure.
-* `TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero`: every one-form on a closed
-  connected manifold is `df` plus a coclosed form, with `f` of integral zero.
-* `TauCeti.SmoothForm.existsUnique_codifferential_sub_mextDerivₗ_eq_zero`: the function `f` of
-  integral zero is unique.
+* {forward}`TauCeti.SmoothForm.integral_codifferential_eq_zero`: $`\int_M d\cdot a = 0` against the
+  Riemannian measure.
+* {forward}`TauCeti.SmoothForm.exists_codifferential_sub_mextDerivₗ_eq_zero`: every one-form on a
+  closed connected manifold is $`df` plus a coclosed form, with $`f` of integral zero.
+* {forward}`TauCeti.SmoothForm.existsUnique_codifferential_sub_mextDerivₗ_eq_zero`: the function
+  $`f` of integral zero is unique.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), Chapter 6 (the Hodge decomposition).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press (1996) (the global Coulomb
@@ -93,9 +98,9 @@ section Measure
 variable [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [MeasurableSpace M]
   [BorelSpace M] (hkl : 0 + 1 + l = m)
 
-/-- **The codifferential of a one-form has integral zero**: on an oriented boundaryless Riemannian
-manifold, the function `d*a` of a compactly supported smooth one-form `a` has integral zero
-against the Riemannian volume measure. -/
+/-- *The codifferential of a one-form has integral zero*: on an oriented boundaryless Riemannian
+manifold, the function $`d\cdot a` of a compactly supported smooth one-form {lean}`a` has integral
+zero against the Riemannian volume measure. -/
 theorem integral_codifferential_eq_zero {a : SmoothForm I M ℝ 1}
     (ha : a ∈ compactlySupportedForms I M 1) :
     ∫ x, (codifferential o hkl a).val x 0 ∂riemannianVolume I M = 0 := by
@@ -118,10 +123,10 @@ section Closed
 variable [I.Boundaryless] [CompactSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M]
   (hkl : 0 + 1 + l = m)
 
-/-- **The global Coulomb gauge for one-forms**: on a closed connected oriented Riemannian manifold
-of positive dimension, every smooth one-form `a` is `df` plus a coclosed form, `d*(a - df) = 0`,
-for a smooth function `f` of integral zero. The function `f` solves `Δf = d*a`, by the smooth
-Poisson equation. -/
+/-- *The global Coulomb gauge for one-forms*: on a closed connected oriented Riemannian manifold of
+positive dimension, every smooth one-form {lean}`a` is $`df` plus a coclosed form,
+$`d\cdot(a - df) = 0`, for a smooth function $`f` of integral zero. The function $`f` solves
+$`\Delta f = d\cdot a`, by the smooth Poisson equation. -/
 theorem exists_codifferential_sub_mextDerivₗ_eq_zero [PreconnectedSpace M]
     (a : SmoothForm I M ℝ 1) :
     ∃ f : SmoothForm I M ℝ 0, ∫ x, f.val x 0 ∂riemannianVolume I M = 0 ∧
@@ -142,9 +147,9 @@ theorem exists_codifferential_sub_mextDerivₗ_eq_zero [PreconnectedSpace M]
     exact hu x
   rw [map_sub, hΔ, sub_self]
 
-/-- **Uniqueness of the global Coulomb gauge**: on a closed connected oriented Riemannian manifold
-of positive dimension, for every smooth one-form `a` there is exactly one smooth function `f` of
-integral zero with `d*(a - df) = 0`. -/
+/-- *Uniqueness of the global Coulomb gauge*: on a closed connected oriented Riemannian manifold of
+positive dimension, for every smooth one-form {lean}`a` there is exactly one smooth function $`f` of
+integral zero with $`d\cdot(a - df) = 0`. -/
 theorem existsUnique_codifferential_sub_mextDerivₗ_eq_zero [PreconnectedSpace M]
     (a : SmoothForm I M ℝ 1) :
     ∃! f : SmoothForm I M ℝ 0, ∫ x, f.val x 0 ∂riemannianVolume I M = 0 ∧

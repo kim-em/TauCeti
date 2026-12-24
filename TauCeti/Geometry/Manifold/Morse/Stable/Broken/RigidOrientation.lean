@@ -17,14 +17,15 @@ set_option doc.verso true
 # The integral fundamental classes of the spaces of rigid trajectories
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
-to $`f` satisfying the Morse–Smale condition, and `𝔬 : TauCeti.MorseOrientation f X` orientations of
-the unstable manifolds. For critical points $`x` and $`y` with
-$`\operatorname{ind}(x) = \operatorname{ind}(y) + 1`, record the broken trajectories on levels $`c`
-dense between $`f(y)` and $`f(x)`. The space $`L(x, y)` of broken trajectories
-({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is the finite discrete set of
-rigid trajectories, none of them broken, and each carries a sign $`\varepsilon(u) = \pm1` for
-$`\mathfrak{o}` ({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign`, read on the middle-level
-slice through
+to $`f` satisfying the Morse–Smale condition, and $`\mathfrak{o}` orientations of the unstable
+manifolds (a term of {name}`TauCeti.MorseOrientation` for $`f` and $`X`). For critical points
+$`x` and $`y` with $`\operatorname{ind}(x) = \operatorname{ind}(y) + 1`, record the broken
+trajectories on levels $`c` dense between $`f(y)` and $`f(x)`. The space $`L(x, y)` of
+broken trajectories ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is the
+finite discrete set of rigid trajectories, none of them broken, and each carries a
+sign $`\varepsilon(u) = \pm1` for $`\mathfrak{o}`
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign`,
+read on the middle-level slice through
 {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice)}`IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice`).
 These signs are the orientation of the zero-dimensional manifold of unbroken trajectories that
 Barraud, Damian, Humilière and Oancea use in index difference one (§5.2): the homological

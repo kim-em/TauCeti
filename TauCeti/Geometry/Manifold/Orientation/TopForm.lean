@@ -14,43 +14,46 @@ public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 public import TauCeti.Geometry.Manifold.Density.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Continuity
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations from nowhere-vanishing top forms
 
 A nonzero top form on a tangent space selects the orientation on which it is positive
-(`TauCeti.topFormOrientationAt`). For a continuous top form that vanishes nowhere, these tangent
-orientations are locally constant: read in a tangent-bundle trivialization, the form evaluated on
-the trivialization's frame is a continuous nowhere-vanishing function, so its sign is locally
-constant. They therefore form an orientation of the manifold on which the form is positive,
-`TauCeti.Manifold.Orientation.ofTopForm`. This is the first direction of the correspondence
+({forward}`TauCeti.topFormOrientationAt`). For a continuous top form that vanishes nowhere, these
+tangent orientations are locally constant: read in a tangent-bundle trivialization, the form
+evaluated on the trivialization's frame is a continuous nowhere-vanishing function, so its sign is
+locally constant. They therefore form an orientation of the manifold on which the form is positive,
+{forward}`TauCeti.Manifold.Orientation.ofTopForm`. This is the first direction of the correspondence
 between nowhere-vanishing top forms and orientations; it holds at boundary and corner points too.
 
 ## Main declarations
 
-* `TauCeti.topFormOrientationAt`: the orientation of a tangent space on which a top form is
-  positive, characterized by `TauCeti.topFormOrientationAt_spec`.
-* `TauCeti.eventually_mapOrientation_topFormOrientationAt_eq`: near a point where a continuous top
-  form does not vanish, the tangent orientations it selects are locally constant in the
-  trivialization of the tangent bundle at that point.
-* `TauCeti.Manifold.Orientation.ofTopForm`: the orientation of a nowhere-vanishing continuous top
-  form.
-* `TauCeti.Manifold.Orientation.orientation_eq_orientationAt_ofTopForm_iff`: a tangent basis is
-  positive for it exactly when the form is positive on the basis.
-* `TauCeti.Manifold.Orientation.ofTopForm_eq_of_eq_smul`: a pointwise positive multiple of a top
-  form defines the same orientation.
-* `TauCeti.Manifold.Orientation.ofTopForm_eq_neg_of_eq_smul`: a pointwise negative multiple of a
-  top form defines the opposite orientation.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul`,
-  `TauCeti.Manifold.Orientation.isOrientationReversingAt_ofTopForm_of_mpullback_eq_smul`: a map
-  pulling one such top form back at `x` to a positive (negative) multiple of the other preserves
-  (reverses) their orientations at `x`.
-* `TauCeti.RoughForm.toDensity_ofTopForm_apply`: the density of a nowhere-vanishing top form for
-  the orientation it determines is its absolute value.
+* {forward}`TauCeti.topFormOrientationAt`: the orientation of a tangent space on which a top form is
+  positive, characterized by {forward}`TauCeti.topFormOrientationAt_spec`.
+* {forward}`TauCeti.eventually_mapOrientation_topFormOrientationAt_eq`: near a point where a
+  continuous top form does not vanish, the tangent orientations it selects are locally constant in
+  the trivialization of the tangent bundle at that point.
+* {forward}`TauCeti.Manifold.Orientation.ofTopForm`: the orientation of a nowhere-vanishing
+  continuous top form.
+* {forward}`TauCeti.Manifold.Orientation.orientation_eq_orientationAt_ofTopForm_iff`: a tangent
+  basis is positive for it exactly when the form is positive on the basis.
+* {forward}`TauCeti.Manifold.Orientation.ofTopForm_eq_of_eq_smul`: a pointwise positive multiple of
+  a top form defines the same orientation.
+* {forward}`TauCeti.Manifold.Orientation.ofTopForm_eq_neg_of_eq_smul`: a pointwise negative multiple
+  of a top form defines the opposite orientation.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul`,
+  {forward}`TauCeti.Manifold.Orientation.isOrientationReversingAt_ofTopForm_of_mpullback_eq_smul`: a
+  map pulling one such top form back at $`x` to a positive (negative) multiple of the other
+  preserves (reverses) their orientations at $`x`.
+* {forward}`TauCeti.RoughForm.toDensity_ofTopForm_apply`: the density of a nowhere-vanishing top
+  form for the orientation it determines is its absolute value.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Proposition 15.5.
 -/
 
@@ -81,7 +84,8 @@ def topFormOrientationAt [IsManifold I 1 M] (hk : Module.finrank ℝ E = k)
   else
     -(topFormBasis (I := I) hk x).orientation
 
-/-- A basis is positive for `topFormOrientationAt` exactly when the form evaluates positively. -/
+/-- A basis is positive for {name}`topFormOrientationAt` exactly when the form evaluates positively.
+-/
 theorem topFormOrientationAt_spec [IsManifold I 1 M] (hk : Module.finrank ℝ E = k)
     {φ : RoughForm I M ℝ k} (x : M) (h0 : φ x ≠ 0)
     (b : Module.Basis (Fin k) ℝ (TangentSpace I x)) :
@@ -125,7 +129,7 @@ theorem topFormOrientationAt_spec [IsManifold I 1 M] (hk : Module.finrank ℝ E 
       · exact False.elim ((not_lt_of_ge (le_of_lt hφ)) hφneg)
       · exact hdet
 
-/-- A positive multiple at `x` of a top form selects the same orientation of `T_x M`. -/
+/-- A positive multiple at {lean}`x` of a top form selects the same orientation of $`T_x M`. -/
 theorem topFormOrientationAt_eq_of_apply_eq_smul [IsManifold I 1 M]
     (hk : Module.finrank ℝ E = k) {φ φ' : RoughForm I M ℝ k} {x : M} {c : ℝ} (hc : 0 < c)
     (h : φ' x = c • φ x) :
@@ -156,8 +160,8 @@ private theorem mapOrientation_topFormOrientationAt [IsManifold I 1 M]
     · exact absurd h.symm hne
     · rw [h, Trivialization.mapOrientation_neg, hmap]
 
-/-- Near a point `b` where a continuous top form does not vanish, the tangent orientations it
-selects are locally constant in the preferred trivialization of the tangent bundle at `b`. -/
+/-- Near a point {lean}`b` where a continuous top form does not vanish, the tangent orientations it
+selects are locally constant in the preferred trivialization of the tangent bundle at {lean}`b`. -/
 theorem eventually_mapOrientation_topFormOrientationAt_eq [IsManifold I 1 M]
     (hk : Module.finrank ℝ E = k) {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ) {b : M}
     (h0 : ∀ᶠ x in 𝓝 b, φ x ≠ 0) :
@@ -209,7 +213,7 @@ def ofTopForm [IsManifold I 1 M] (hk : Module.finrank ℝ E = k) (φ : RoughForm
     ⟨topFormOrientationAt (I := I) hk φ,
       fun _ ↦ eventually_mapOrientation_topFormOrientationAt_eq hk hφ (.of_forall h0)⟩
 
-/-- The tangent orientations of `ofTopForm` are those selected by the top form. -/
+/-- The tangent orientations of {name}`ofTopForm` are those selected by the top form. -/
 @[simp]
 theorem orientationAt_ofTopForm [IsManifold I 1 M] (hk : Module.finrank ℝ E = k)
     (φ : RoughForm I M ℝ k) (hφ : IsSmoothForm I 0 φ) (h0 : ∀ x, φ x ≠ 0) (x : M) :
@@ -275,9 +279,9 @@ theorem ofTopForm_eq_of_eq_smul [IsManifold I 1 M] (hk : Module.finrank ℝ E = 
 variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
 
-/-- If a map pulls a nonzero top form `φ'` back at `x` to a nonzero multiple of a nonzero top form
-`φ`, its derivative at `x` is invertible, and the image of a basis `b` is a basis on which `φ'` is
-`c` times the value of `φ` on `b`. -/
+/-- If a map pulls a nonzero top form {lean}`φ'` back at {lean}`x` to a nonzero multiple of a
+nonzero top form {lean}`φ`, its derivative at {lean}`x` is invertible, and the image of a basis $`b`
+is a basis on which {lean}`φ'` is {lean}`c` times the value of {lean}`φ` on $`b`. -/
 private theorem exists_equiv_of_mpullback_eq_smul (hk : Module.finrank ℝ E = k)
     (hk' : Module.finrank ℝ E' = k) {φ : RoughForm I M ℝ k} {φ' : RoughForm I' M' ℝ k}
     {f : M → M'} {x : M} (h0 : φ x ≠ 0) {c : ℝ} (hc : c ≠ 0)
@@ -310,9 +314,10 @@ private theorem exists_equiv_of_mpullback_eq_smul (hk : Module.finrank ℝ E = k
   rw [Module.Basis.map_apply, ← he, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- If a map `f` pulls the top form `φ'` back at `x` to a nonzero multiple `c • φ` of the top
-form `φ`, its derivative at `x` is invertible, and it carries the orientation of `φ` at `x` to the
-orientation of `φ'` at `f x` when `0 < c`, and to its negation when `c < 0`. -/
+/-- If a map {lean}`f` pulls the top form {lean}`φ'` back at {lean}`x` to a nonzero multiple
+$`c \cdot \varphi` of the top form {lean}`φ`, its derivative at {lean}`x` is invertible, and it
+carries the orientation of {lean}`φ` at {lean}`x` to the orientation of {lean}`φ'` at {lean}`f x`
+when $`0 < c`, and to its negation when $`c < 0`. -/
 private theorem exists_map_orientationAt_ofTopForm_of_mpullback_eq_smul [IsManifold I 1 M]
     [IsManifold I' 1 M'] (hk : Module.finrank ℝ E = k) (hk' : Module.finrank ℝ E' = k)
     {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ) (h0 : ∀ x, φ x ≠ 0)
@@ -342,9 +347,9 @@ private theorem exists_map_orientationAt_ofTopForm_of_mpullback_eq_smul [IsManif
     simp [mul_pos_iff, hc, hb, hc.not_gt, hb.not_gt,
       neg_neg (G := _root_.Orientation ℝ (TangentSpace I' (f x)) (Fin k))]
 
-/-- **Orientation of a pullback of top forms.** If a map `f` pulls the top form `φ'` back at `x`
-to a positive multiple of the top form `φ`, it preserves the orientations of `φ` and `φ'` at
-`x`. -/
+/-- *Orientation of a pullback of top forms.* If a map {lean}`f` pulls the top form {lean}`φ'` back
+at {lean}`x` to a positive multiple of the top form {lean}`φ`, it preserves the orientations of
+{lean}`φ` and {lean}`φ'` at {lean}`x`. -/
 theorem isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul [IsManifold I 1 M]
     [IsManifold I' 1 M'] (hk : Module.finrank ℝ E = k) (hk' : Module.finrank ℝ E' = k)
     {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ) (h0 : ∀ x, φ x ≠ 0)
@@ -355,9 +360,9 @@ theorem isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul [IsManifold I 1
     exists_map_orientationAt_ofTopForm_of_mpullback_eq_smul hk hk' hφ h0 hφ' h0' hc.ne' hf
   exact (isOrientationPreservingAt_iff_of_coe_eq _ _ f x e he).mpr (h.trans (ite_eq_left hc))
 
-/-- **Orientation of a pullback of top forms.** If a map `f` pulls the top form `φ'` back at `x`
-to a negative multiple of the top form `φ`, it reverses the orientations of `φ` and `φ'` at
-`x`. -/
+/-- *Orientation of a pullback of top forms.* If a map {lean}`f` pulls the top form {lean}`φ'` back
+at {lean}`x` to a negative multiple of the top form {lean}`φ`, it reverses the orientations of
+{lean}`φ` and {lean}`φ'` at {lean}`x`. -/
 theorem isOrientationReversingAt_ofTopForm_of_mpullback_eq_smul [IsManifold I 1 M]
     [IsManifold I' 1 M'] (hk : Module.finrank ℝ E = k) (hk' : Module.finrank ℝ E' = k)
     {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ) (h0 : ∀ x, φ x ≠ 0)
@@ -372,7 +377,7 @@ end Manifold.Orientation
 
 namespace RoughForm
 
-/-- **The density of a top form for the orientation it determines** is the absolute value of the
+/-- *The density of a top form for the orientation it determines* is the absolute value of the
 form. -/
 @[simp]
 theorem toDensity_ofTopForm_apply [IsManifold I 1 M] (hk : Module.finrank ℝ E = k)

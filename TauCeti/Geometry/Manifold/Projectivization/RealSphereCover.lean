@@ -12,6 +12,8 @@ public import TauCeti.Geometry.Manifold.Projectivization.MFDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # The smooth antipodal cover of real projective space
 

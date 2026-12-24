@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Operator
 public import TauCeti.Geometry.Manifold.Riemannian.Scaling
 import TauCeti.LinearAlgebra.ExteriorPower.Square
 
+set_option doc.verso true
+
 /-!
 # Constant rescaling of the curvature operator
 
 On the fixed exterior square of the tangent space, the curvature bilinear form scales by
-`c` under the metric change `g ↦ c g`, whereas the exterior-square inner product scales by
-`c²`. Consequently the lower bound of the curvature operator scales by `c⁻¹`.
+$`c` under the metric change $`g \mapsto c g`, whereas the exterior-square inner product scales by
+$`c^2`. Consequently the lower bound of the curvature operator scales by $`c^{-1}`.
 
 ## References
 
-* J. W. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 4.26.
+* J. W. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 4.26.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

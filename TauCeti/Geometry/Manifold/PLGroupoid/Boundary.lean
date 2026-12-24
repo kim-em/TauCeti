@@ -9,41 +9,45 @@ public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import TauCeti.Geometry.Manifold.Boundary.ProductHalfSpace.Basic
 public import TauCeti.Geometry.Manifold.PLGroupoid.Inverse
 public import TauCeti.Geometry.Manifold.PLGroupoid.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a PL manifold is a PL manifold
 
 PL manifolds with boundary are modelled here on two half-spaces: the Euclidean half-space
-`𝓡∂ (n + 1)`, the model of `TauCeti.boundaryChartedSpace`, and the product half-space
-`{q : E × ℝ | 0 ≤ q.2}` through `TauCeti.modelWithCornersHalfSpace E`, the model of the
-realizations of combinatorial manifolds. In both cases the boundary carries a charted-space
-structure one dimension lower, whose charts read a boundary point through an ambient chart and
-forget the vanishing coordinate. That this is well defined for a PL manifold, which need not carry
-any smooth structure, is the topological invariance of the boundary
-(`ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`).
+$`\mathcal{R}\partial (n + 1)`, the model of {name}`TauCeti.boundaryChartedSpace`, and the product
+half-space {forward_lean}`{q : E × ℝ | 0 ≤ q.2}` through {name}`TauCeti.modelWithCornersHalfSpace`
+applied to $`E`, the model of the realizations of combinatorial manifolds. In both cases the
+boundary carries a charted-space structure one dimension lower, whose charts read a boundary point
+through an ambient chart and forget the vanishing coordinate. That this is well defined for a PL
+manifold, which need not carry any smooth structure, is the topological invariance of the boundary
+({name}`ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`).
 
-This file proves that the boundary is a boundaryless PL manifold of one dimension less, and that
-its inclusion into `M` is a PL map. A boundary transition map is the ambient transition map
-conjugated by the affine inclusion of the boundary hyperplane and the affine projection forgetting
-the vanishing coordinate, and piecewise linearity is preserved by composition with affine maps.
-This is the PL counterpart of `TauCeti.isManifold_boundary`. The structure on the boundary of a
-product half-space model is the one in which a PL homeomorphism between boundaries, along which
-two PL manifolds are glued, is stated.
+This file proves that the boundary is a boundaryless PL manifold of one dimension less, and that its
+inclusion into $`M` is a PL map. A boundary transition map is the ambient transition map conjugated
+by the affine inclusion of the boundary hyperplane and the affine projection forgetting the
+vanishing coordinate, and piecewise linearity is preserved by composition with affine maps. This is
+the PL counterpart of {name}`TauCeti.isManifold_boundary`. The structure on the boundary of a
+product half-space model is the one in which a PL homeomorphism between boundaries, along which two
+PL manifolds are glued, is stated.
 
 ## Main results
 
-* `TauCeti.hasGroupoid_PLGroupoid_boundary`: the boundary of a PL manifold modelled on
-  `𝓡∂ (n + 1)` is a PL manifold, modelled on `EuclideanSpace ℝ (Fin n)`.
-* `TauCeti.isPLMap_subtypeVal_boundary`: its inclusion is a PL map.
-* `TauCeti.hasGroupoid_PLGroupoid_halfSpaceBoundary`: the boundary of a PL manifold modelled on
-  the half-space in `E × ℝ` is a PL manifold, modelled on `E`.
-* `TauCeti.isPLMap_subtypeVal_halfSpaceBoundary`: its inclusion is a PL map.
-* `TauCeti.isPLMap_iff_comp_subtypeVal_halfSpaceBoundary`: a map into that boundary is PL exactly
-  when it is PL as a map into `M`.
+* {forward}`TauCeti.hasGroupoid_PLGroupoid_boundary`: the boundary of a PL manifold modelled on
+  $`\mathcal{R}\partial (n + 1)` is a PL manifold, modelled on
+  {forward_lean}`EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.isPLMap_subtypeVal_boundary`: its inclusion is a PL map.
+* {forward}`TauCeti.hasGroupoid_PLGroupoid_halfSpaceBoundary`: the boundary of a PL manifold
+  modelled on the half-space in $`E \times \mathbb{R}` is a PL manifold, modelled on $`E`.
+* {forward}`TauCeti.isPLMap_subtypeVal_halfSpaceBoundary`: its inclusion is a PL map.
+* {forward}`TauCeti.isPLMap_iff_comp_subtypeVal_halfSpaceBoundary`: a map into that boundary is PL
+  exactly when it is PL as a map into $`M`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapters 1 and 2 (PL manifolds and their boundaries).
 -/
 
@@ -78,7 +82,7 @@ private theorem isPLOn_boundaryChart_symm_trans
     (fun _ _ ↦ mem_univ _)).congr (eqOn_boundaryChartedSpace_chartAt_symm_trans M p q)
 
 variable (M) in
-/-- **The boundary of a PL manifold with boundary is a PL manifold** of dimension one less: the
+/-- *The boundary of a PL manifold with boundary is a PL manifold* of dimension one less: the
 transition maps between the boundary charts are PL. -/
 instance hasGroupoid_PLGroupoid_boundary [HasGroupoid M (PLGroupoid (𝓡∂ (n + 1)))] :
     HasGroupoid ↥((𝓡∂ (n + 1)).boundary M) (PLGroupoid 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) where
@@ -127,9 +131,9 @@ section ProductHalfSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace {q : E × ℝ | 0 ≤ q.2} M]
 
-/-- A transition map between two preferred boundary charts is PL when the transition map between
-the ambient charts is: it is the ambient transition map, read in `E × ℝ`, restricted to `E × {0}`
-and followed by the projection to `E`. -/
+/-- A transition map between two preferred boundary charts is PL when the transition map between the
+ambient charts is: it is the ambient transition map, read in $`E \times \mathbb{R}`, restricted to
+$`E \times \{0\}` and followed by the projection to {lean}`E`. -/
 private theorem halfSpaceBoundaryChartedSpace_chartAt_symm_trans_mem_PLGroupoid
     (p q : (modelWithCornersHalfSpace E).boundary M)
     (he : (chartAt {q : E × ℝ | 0 ≤ q.2} (p : M)).symm ≫ₕ
@@ -162,9 +166,10 @@ private theorem halfSpaceBoundaryChartedSpace_chartAt_symm_trans_mem_PLGroupoid
       coe_halfSpaceBoundaryChartedSpace_chartAt_symm_apply p h.1]
 
 variable (M) in
-/-- **The boundary of a PL manifold is a PL manifold.** If `M` is a PL manifold modelled on the
-half-space in `E × ℝ`, with `E` finite dimensional, then the boundary charts form a PL atlas of
-its boundary, which is therefore a boundaryless PL manifold modelled on `E`. -/
+/-- *The boundary of a PL manifold is a PL manifold.* If {lean}`M` is a PL manifold modelled on the
+half-space in $`E \times \mathbb{R}`, with {lean}`E` finite dimensional, then the boundary charts
+form a PL atlas of its boundary, which is therefore a boundaryless PL manifold modelled on
+{lean}`E`. -/
 instance hasGroupoid_PLGroupoid_halfSpaceBoundary
     [HasGroupoid M (PLGroupoid (modelWithCornersHalfSpace E))] :
     HasGroupoid ((modelWithCornersHalfSpace E).boundary M) (PLGroupoid 𝓘(ℝ, E)) where
@@ -175,9 +180,10 @@ instance hasGroupoid_PLGroupoid_halfSpaceBoundary
       (HasGroupoid.compatible (chart_mem_atlas _ _) (chart_mem_atlas _ _))
 
 variable (M) in
-/-- The inclusion of the boundary of a manifold modelled on the half-space in `E × ℝ`, with `E`
-finite dimensional, is a PL map: in the boundary chart at a point and the chart of `M` there, it
-reads as the affine inclusion `z ↦ (z, 0)` of `E` into `E × ℝ`. -/
+/-- The inclusion of the boundary of a manifold modelled on the half-space in
+$`E \times \mathbb{R}`, with {lean}`E` finite dimensional, is a PL map: in the boundary chart at a
+point and the chart of {lean}`M` there, it reads as the affine inclusion $`z \mapsto (z, 0)` of
+{lean}`E` into $`E \times \mathbb{R}`. -/
 theorem isPLMap_subtypeVal_halfSpaceBoundary :
     IsPLMap 𝓘(ℝ, E) (modelWithCornersHalfSpace E)
       (Subtype.val : (modelWithCornersHalfSpace E).boundary M → M) := by
@@ -201,8 +207,9 @@ theorem isPLMap_subtypeVal_halfSpaceBoundary :
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- A map into the boundary of a manifold modelled on the half-space in `E × ℝ`, with `E` finite
-dimensional, is PL at `x` exactly when it is PL at `x` as a map into `M`. -/
+/-- A map into the boundary of a manifold modelled on the half-space in $`E \times \mathbb{R}`, with
+{lean}`E` finite dimensional, is PL at {lean}`x` exactly when it is PL at {lean}`x` as a map into
+{lean}`M`. -/
 theorem isPLMapAt_iff_comp_subtypeVal_halfSpaceBoundary
     {f : N → (modelWithCornersHalfSpace E).boundary M} {x : N} :
     IsPLMapAt I' 𝓘(ℝ, E) f x ↔ IsPLMapAt I' (modelWithCornersHalfSpace E) (Subtype.val ∘ f) x := by
@@ -214,8 +221,8 @@ theorem isPLMapAt_iff_comp_subtypeVal_halfSpaceBoundary
   refine ((fst.isPLWithinAt univ _).comp h.2 (mapsTo_univ _ _)).congr (fun y _ => ?_) ?_ <;>
     simp [fst, halfSpaceBoundaryChartedSpace_chartAt_apply, modelWithCornersHalfSpace_apply]
 
-/-- A map into the boundary of a manifold modelled on the half-space in `E × ℝ`, with `E` finite
-dimensional, is PL exactly when it is PL as a map into `M`. -/
+/-- A map into the boundary of a manifold modelled on the half-space in $`E \times \mathbb{R}`, with
+{lean}`E` finite dimensional, is PL exactly when it is PL as a map into {lean}`M`. -/
 theorem isPLMap_iff_comp_subtypeVal_halfSpaceBoundary
     {f : N → (modelWithCornersHalfSpace E).boundary M} :
     IsPLMap I' 𝓘(ℝ, E) f ↔ IsPLMap I' (modelWithCornersHalfSpace E) (Subtype.val ∘ f) := by

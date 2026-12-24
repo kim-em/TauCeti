@@ -14,57 +14,68 @@ import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 import TauCeti.Geometry.Manifold.RegularValue.Polynomial
 import TauCeti.Geometry.Manifold.Sard.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Differentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic hyperplanes are transverse to a smooth projective zero locus
 
-Let `X = complexProjectiveZeroLocus p ⊆ ℂℙⁿ` be the zero locus of a finite family `p` of homogeneous
-polynomials whose cone Jacobian `J_p(L)` is onto at every point `L` of `X`, so that `X` is a smooth
-complete intersection (`TauCeti.complexProjectiveZeroLocusChartedSpace`). A linear form
-`ℓ : Fin (n + 1) → ℂ` cuts out the hyperplane `H_ℓ = {ℓ ⬝ᵥ v = 0}`, the zero locus of the linear
-polynomial `(Matrix.replicateRow Unit ℓ).toMvPolynomial ()`, and the hyperplane section `X ∩ H_ℓ`
-is the zero locus of the family `Sum.elim p (Matrix.replicateRow Unit ℓ).toMvPolynomial`.
+Let $`X = \operatorname{complexProjectiveZeroLocus}(p) \subseteq \mathbb{CP}^n` be the zero locus of
+a finite family $`p` of homogeneous polynomials whose cone Jacobian $`J_p(L)` is onto at every point
+$`L` of $`X`, so that $`X` is a smooth complete intersection
+({name (scope := "TauCeti.Geometry.Manifold.Projectivization.ZeroLocus")}`TauCeti.complexProjectiveZeroLocusChartedSpace`).
+A linear form {forward_lean (ns := TauCeti)}`(ℓ : Fin (n + 1) → ℂ)` cuts out the hyperplane
+$`H_{\ell} = \{\ell \cdot v = 0\}`, the zero locus of the linear polynomial
+{forward_lean (ns := TauCeti)}`(Matrix.replicateRow Unit (ℓ : Fin (n + 1) → ℂ)).toMvPolynomial ()`,
+and the hyperplane section $`X \cap H_{\mathcal{l}}` is the zero locus of the family
+{forward_lean (ns := TauCeti)}`Sum.elim (p : ι → MvPolynomial (Fin (n + 1)) ℂ) (Matrix.replicateRow Unit (ℓ : Fin (n + 1) → ℂ)).toMvPolynomial`.
 
-This file proves the hyperplane case of Bertini's theorem in the differential-topological form:
-for almost every `ℓ`, this enlarged family again has onto cone Jacobian at every point of
-`X ∩ H_ℓ`. So a generic hyperplane meets `X` transversally, and `X ∩ H_ℓ` is again a smooth
-complete intersection: `TauCeti.complexProjectiveZeroLocusChartedSpace`, applied to the enlarged
-family, makes it an embedded complex submanifold of `ℂℙⁿ` modelled on
-`Fin (n - Fintype.card (ι ⊕ Unit)) → ℂ`. The exceptional linear forms are null in `ℂⁿ⁺¹` and also
-in every standard affine chart of the dual projective space, and the transverse ones are dense.
+This file proves the hyperplane case of Bertini's theorem in the differential-topological form: for
+almost every $`\mathcal{l}`, this enlarged family again has onto cone Jacobian at every point of
+$`X \cap H_{\mathcal{l}}`. So a generic hyperplane meets $`X` transversally, and
+$`X \cap H_{\mathcal{l}}` is again a smooth complete intersection:
+{name (scope := "TauCeti.Geometry.Manifold.Projectivization.ZeroLocus")}`TauCeti.complexProjectiveZeroLocusChartedSpace`,
+applied to the enlarged family, makes it an embedded complex submanifold of $`\mathbb{CP}^n`
+modelled on $`\operatorname{Fin}(n - |\iota \oplus \mathrm{Unit}|) \to \mathbb{C}`. The exceptional
+linear forms are null in $`\mathbb{C}^{n+1}` and also in every standard affine chart of the dual
+projective space, and the transverse ones are dense.
 
-The proof is a dimension count. At a point `L` of `X ∩ H_ℓ`, the enlarged Jacobian fails to be onto
-exactly when `ℓ` is a combination `c ᵥ* J_p(L)` of the gradients of the equations, that is, when
-`ℓ` vanishes on the kernel of `J_p(L)`, the tangent space of the affine cone over `X`
-(`TauCeti.mulVec_surjective_jacobiMatrixAt_sumElim_toMvPolynomial_iff`). The bad forms therefore
-lie in the union of these spaces of combinations over `L ∈ X`, the cone over the dual variety. In
-the standard affine chart `i`, it is the image of the map `(a, c) ↦ c ᵥ* J_p(insertNth i 1 a)` on
-the product of the affine zero locus of the dehomogenized equations, a complex manifold of
-dimension `n - |ι|`, with `ℂ^ι`. This product has real dimension `2n < 2n + 2`, so its image is
-null by the lower-dimensional case of Sard's theorem
-(`TauCeti.isNullSet_image_of_finrank_lt_finrank`).
-Transversality is invariant under rescaling `ℓ`, so reading the null set of linear forms through
-the scaling map `(t, a) ↦ t • insertNth i 1 a` gives the null exceptional set in each chart.
+The proof is a dimension count. At a point $`L` of $`X \cap H_{\mathcal{l}}`, the enlarged Jacobian
+fails to be onto exactly when $`\mathcal{l}` is a combination $`c \cdot J_p(L)` of the gradients of
+the equations, that is, when $`\mathcal{l}` vanishes on the kernel of $`J_p(L)`, the tangent space
+of the affine cone over $`X`
+({name}`TauCeti.mulVec_surjective_jacobiMatrixAt_sumElim_toMvPolynomial_iff`). The bad forms
+therefore lie in the union of these spaces of combinations over $`L \in X`, the cone over the dual
+variety. In the standard affine chart $`i`, it is the image of the map
+$`(a, c) \mapsto c \cdot J_p(\operatorname{insertNth}(i, 1, a))` on the product of the affine zero
+locus of the dehomogenized equations, a complex manifold of dimension $`n - |\iota|`, with
+$`\mathbb{C}^{\iota}`. This product has real dimension $`2n < 2n + 2`, so its image is null by the
+lower-dimensional case of Sard's theorem ({name}`TauCeti.isNullSet_image_of_finrank_lt_finrank`).
+Transversality is invariant under rescaling $`\mathcal{l}`, so reading the null set of linear forms
+through the scaling map $`(t, a) \mapsto t \cdot \operatorname{insertNth}(i, 1, a)` gives the null
+exceptional set in each chart.
 
 ## Main results
 
-* `TauCeti.forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_iff`: `H_ℓ` is transverse to `X`
-  exactly when `ℓ` is not a combination of the gradients of the equations at any point of
-  `X ∩ H_ℓ`.
-* `TauCeti.volume_setOf_exists_mem_complexProjectiveZeroLocus_mem_range_vecMul_eq_zero`: the
-  linear forms that are combinations of the gradients at some point of `X` form a null set.
-* `TauCeti.ae_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim`:
-  almost every hyperplane is transverse to `X`.
-* `TauCeti.ae_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_insertNth`:
-  the same in every standard affine chart `a ↦ [insertNth i 1 a]` of the dual projective space.
-* `TauCeti.dense_setOf_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim`:
+* {forward}`TauCeti.forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_iff`: $`H_{\mathcal{l}}` is
+  transverse to $`X` exactly when $`\mathcal{l}` is not a combination of the gradients of the
+  equations at any point of $`X \cap H_{\mathcal{l}}`.
+* {forward}`TauCeti.volume_setOf_exists_mem_complexProjectiveZeroLocus_mem_range_vecMul_eq_zero`:
+  the linear forms that are combinations of the gradients at some point of $`X` form a null set.
+* {forward}`TauCeti.ae_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim`:
+  almost every hyperplane is transverse to $`X`.
+* {forward}`TauCeti.ae_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_insertNth`: the same in
+  every standard affine chart $`a \mapsto [\operatorname{insertNth}(i, 1, a)]` of the dual
+  projective space.
+* {forward}`TauCeti.dense_setOf_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim`:
   the transverse linear forms are dense.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1,
   Section 1 (Bertini's theorem).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   Chapter 3, for Sard's theorem when the source has smaller dimension.
 -/
 
@@ -77,8 +88,8 @@ namespace TauCeti
 
 variable {n : ℕ} {ι : Type*} {p : ι → MvPolynomial (Fin (n + 1)) ℂ} {d : ι → ℕ}
 
-/-- The combinations `c ᵥ* J_p(insertNth i 1 a)` of the gradients depend holomorphically on the
-chart coordinate `a` and the coefficients `c`. -/
+/-- The combinations $`c \cdot J_p(\operatorname{insertNth}(i, 1, a))` of the gradients depend
+holomorphically on the chart coordinate $`a` and the coefficients $`c`. -/
 private theorem differentiable_vecMul_jacobiMatrixAt_insertNth [Fintype ι]
     (p : ι → MvPolynomial (Fin (n + 1)) ℂ) (i : Fin (n + 1)) :
     Differentiable ℂ fun x : (Fin n → ℂ) × (ι → ℂ) ↦
@@ -97,9 +108,10 @@ private theorem differentiable_vecMul_jacobiMatrixAt_insertNth [Fintype ι]
   rw [hF]
   fun_prop
 
-/-- In the standard affine chart `i`, the combinations of the gradients of the equations at the
-points of `X` form a null set: they are the image of the product of the affine zero locus, of real
-dimension `2 (n - |ι|)`, with `ℂ^ι`, a manifold of real dimension `2n < 2n + 2`. -/
+/-- In the standard affine chart {lean}`i`, the combinations of the gradients of the equations at
+the points of {name}`X` form a null set: they are the image of the product of the affine zero locus,
+of real dimension $`2 (n - |\iota|)`, with $`\mathbb{C}^{\iota}`, a manifold of real dimension
+$`2n < 2n + 2`. -/
 private theorem volume_setOf_exists_vecMul_jacobiMatrixAt_insertNth_eq_zero [Fintype ι]
     (hp : ∀ k, (p k).IsHomogeneous (d k))
     (hrank : ∀ L ∈ complexProjectiveZeroLocus p, (jacobiMatrixAt p L.rep).mulVec.Surjective)
@@ -141,9 +153,10 @@ private theorem volume_setOf_exists_vecMul_jacobiMatrixAt_insertNth_eq_zero [Fin
   rintro _ ⟨a, ha, c, rfl⟩
   exact ⟨(⟨a, ha⟩, c), mem_univ _, rfl⟩
 
-/-- **Transversality of a hyperplane section.** On a smooth projective zero locus `X`, the
-hyperplane `ℓ = 0` is transverse at every point of `X ∩ {ℓ = 0}` exactly when, at no point of `X`
-on the hyperplane, `ℓ` is a combination of the gradients of the equations of `X`. -/
+/-- *Transversality of a hyperplane section.* On a smooth projective zero locus {name}`X`, the
+hyperplane $`\mathcal{l} = 0` is transverse at every point of $`X \cap \{\ell = 0\}` exactly when,
+at no point of {name}`X` on the hyperplane, {lean}`ℓ` is a combination of the gradients of the
+equations of {name}`X`. -/
 theorem forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_iff [Fintype ι]
     (hrank : ∀ L ∈ complexProjectiveZeroLocus p, (jacobiMatrixAt p L.rep).mulVec.Surjective)
     (ℓ : Fin (n + 1) → ℂ) :
@@ -157,8 +170,8 @@ theorem forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_iff [Fintype ι]
   exact forall₂_congr fun L hL ↦ imp_congr_right fun _ ↦
     mulVec_surjective_jacobiMatrixAt_sumElim_toMvPolynomial_iff (hrank L hL) ℓ
 
-/-- Transversality of the hyperplane `ℓ = 0` to a smooth projective zero locus depends only on
-the hyperplane, not on the nonzero multiple of `ℓ` cutting it out. -/
+/-- Transversality of the hyperplane $`\mathcal{l} = 0` to a smooth projective zero locus depends
+only on the hyperplane, not on the nonzero multiple of {lean}`ℓ` cutting it out. -/
 theorem forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_smul_iff {t : ℂ} (ht : t ≠ 0)
     (ℓ : Fin (n + 1) → ℂ) :
     (∀ L ∈ complexProjectiveZeroLocus
@@ -187,12 +200,13 @@ theorem forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_smul_iff {t : ℂ} (
   · simpa [Matrix.fromRows_mulVec, Matrix.replicateRow_smul, Matrix.smul_mulVec, hs,
       eq_inv_mul_iff_mul_eq₀] using congrFun hv (Sum.inr i)
 
-/-- **The cone over the dual variety is null.** For a smooth projective zero locus `X` of a family
-`p` of homogeneous polynomials, the linear forms `ℓ` that are combinations of the gradients of the
-equations at some point of `X`, that is, that vanish on the tangent space of the affine cone over
-`X` there, form a Lebesgue-null subset of `ℂⁿ⁺¹`.
+/-- *The cone over the dual variety is null.* For a smooth projective zero locus {name}`X` of a
+family {lean}`p` of homogeneous polynomials, the linear forms $`\mathcal{l}` that are combinations
+of the gradients of the equations at some point of {name}`X`, that is, that vanish on the tangent
+space of the affine cone over {name}`X` there, form a Lebesgue-null subset of $`\mathbb{C}^{n+1}`.
 
-Apart from `0`, these are the linear forms whose hyperplane `ℓ = 0` is tangent to `X` somewhere. -/
+Apart from $`0`, these are the linear forms whose hyperplane $`\mathcal{l} = 0` is tangent to
+{name}`X` somewhere. -/
 theorem volume_setOf_exists_mem_complexProjectiveZeroLocus_mem_range_vecMul_eq_zero [Fintype ι]
     (hp : ∀ k, (p k).IsHomogeneous (d k))
     (hrank : ∀ L ∈ complexProjectiveZeroLocus p, (jacobiMatrixAt p L.rep).mulVec.Surjective) :
@@ -214,11 +228,12 @@ theorem volume_setOf_exists_mem_complexProjectiveZeroLocus_mem_range_vecMul_eq_z
     c ᵥ* Matrix.diagonal fun k ↦ t ^ (d k - 1), ?_⟩
   rw [← hc, ← ht, jacobiMatrixAt_smul hp, Matrix.vecMul_vecMul]
 
-/-- **Generic hyperplanes are transverse to a smooth projective zero locus.** Let `X` be the
-projective zero locus of a family `p` of homogeneous polynomials whose cone Jacobian is onto at
-every point of `X`. For almost every linear form `ℓ`, the hyperplane section `X ∩ {ℓ = 0}`, cut out
-by `p` together with `ℓ`, again has onto cone Jacobian at each of its points: the hyperplane meets
-`X` transversally, and the section is a smooth complete intersection of one more equation. -/
+/-- *Generic hyperplanes are transverse to a smooth projective zero locus.* Let {name}`X` be the
+projective zero locus of a family {lean}`p` of homogeneous polynomials whose cone Jacobian is onto
+at every point of {name}`X`. For almost every linear form $`\mathcal{l}`, the hyperplane section
+$`X \cap \{\ell = 0\}`, cut out by {lean}`p` together with $`\mathcal{l}`, again has onto cone
+Jacobian at each of its points: the hyperplane meets {name}`X` transversally, and the section is a
+smooth complete intersection of one more equation. -/
 theorem ae_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim [Finite ι]
     (hp : ∀ k, (p k).IsHomogeneous (d k))
     (hrank : ∀ L ∈ complexProjectiveZeroLocus p, (jacobiMatrixAt p L.rep).mulVec.Surjective) :
@@ -235,9 +250,9 @@ theorem ae_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim [Finite ι]
   obtain ⟨L, hL, -, hmem⟩ := hℓ
   exact ⟨L, hL, hmem⟩
 
-/-- **Generic hyperplanes in a chart of the dual projective space.** In the standard affine chart
-`a ↦ [insertNth i 1 a]` of the dual projective space, the hyperplanes that are not transverse to a
-smooth projective zero locus form a null set of chart coordinates. -/
+/-- *Generic hyperplanes in a chart of the dual projective space.* In the standard affine chart
+$`a \mapsto [\operatorname{insertNth}(i, 1, a)]` of the dual projective space, the hyperplanes that
+are not transverse to a smooth projective zero locus form a null set of chart coordinates. -/
 theorem ae_forall_mem_mulVec_surjective_jacobiMatrixAt_sumElim_insertNth [Finite ι]
     (hp : ∀ k, (p k).IsHomogeneous (d k))
     (hrank : ∀ L ∈ complexProjectiveZeroLocus p, (jacobiMatrixAt p L.rep).mulVec.Surjective)

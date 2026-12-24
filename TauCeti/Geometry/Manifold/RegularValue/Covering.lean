@@ -11,10 +11,12 @@ public import TauCeti.Geometry.Manifold.RegularValue.Open
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Covering
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth sheets over regular values
 
-A proper `C^n` map, `1 ≤ n`, between finite-dimensional manifolds of the same dimension is a
+A proper $`C^n` map, $`1 \le n`, between finite-dimensional manifolds of the same dimension is a
 finite covering over its regular values, provided its source has no boundary. Near an attained
 regular value, one can choose a single trivialization whose inverse branches all have the
 regularity of the map. The sheets are labeled by the finite fibre over that value, and the
@@ -28,8 +30,8 @@ are evenly covered with empty fibre; a nonempty fibre is needed only to totalize
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 17, Degree Theory.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, §1, regular values and inverse
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 17, Degree Theory.
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, §1, regular values and inverse
   branches.
 -/
 
@@ -50,8 +52,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
   {f : M → N} {x : M} {y : N}
 
-/-- At an interior regular point, a `C^n` map between finite-dimensional manifolds of equal
-dimension is a `C^n` local diffeomorphism, provided `1 ≤ n`. -/
+/-- At an interior regular point, a $`C^n` map between finite-dimensional manifolds of equal
+dimension is a $`C^n` local diffeomorphism, provided $`1 \le n`. -/
 theorem IsRegularPoint.isLocalDiffeomorphAt
     (hx : IsRegularPoint I J f x) (hdim : Module.finrank 𝕜 E = Module.finrank 𝕜 E')
     (hf : ContMDiff I J n f) (hn : 1 ≤ n) (hIx : I.IsInteriorPoint x) :
@@ -61,8 +63,9 @@ theorem IsRegularPoint.isLocalDiffeomorphAt
   exact isLocalDiffeomorphAt_of_mfderiv_eq hf.contMDiffOn isOpen_univ (mem_univ _)
     hIx hn he
 
-/-- At a regular value of a `C^n` map between finite-dimensional manifolds of equal dimension, the
-map is a local homeomorphism at every preimage, provided `1 ≤ n` and the source has no boundary. -/
+/-- At a regular value of a $`C^n` map between finite-dimensional manifolds of equal dimension, the
+map is a local homeomorphism at every preimage, provided $`1 \le n` and the source has no boundary.
+-/
 theorem IsRegularValue.isLocalHomeomorphOn_preimage [BoundarylessManifold I M]
     (hy : IsRegularValue I J f y) (hdim : Module.finrank 𝕜 E = Module.finrank 𝕜 E')
     (hf : ContMDiff I J n f) (hn : 1 ≤ n) : IsLocalHomeomorphOn f (f ⁻¹' {y}) :=
@@ -72,7 +75,7 @@ theorem IsRegularValue.isLocalHomeomorphOn_preimage [BoundarylessManifold I M]
 
 variable [T2Space M] [BoundarylessManifold I M]
 
-/-- A proper `C^n` map between finite-dimensional manifolds of equal dimension covers its
+/-- A proper $`C^n` map between finite-dimensional manifolds of equal dimension covers its
 regular values. The covering need not be surjective: values outside the image have empty fibre.
 The source is boundaryless; the target may have boundary or corners. -/
 theorem isCoveringMapOn_setOf_isRegularValue
@@ -85,7 +88,7 @@ theorem isCoveringMapOn_setOf_isRegularValue
       BoundarylessManifold.isInteriorPoint
   exact hloc.isLocalHomeomorphOn
 
-/-- Near an attained regular value of a proper `C^n` map, all sheets are `C^n` on one common
+/-- Near an attained regular value of a proper $`C^n` map, all sheets are $`C^n` on one common
 neighbourhood consisting of regular values. The sheets are labeled by their values in the finite
 fibre at the centre. -/
 theorem IsRegularValue.exists_trivialization_contMDiffOn_symm

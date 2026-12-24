@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.Ramp.Graph
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
+set_option doc.verso true
+
 /-!
 # Length of degree-one ramp graphs
 
-Where the loop is differentiable, the ramp speed in a product with a circle of radius `r` lies
-between the spatial speed and the spatial speed plus `r`. For a differentiable loop, integrating
+Where the loop is differentiable, the ramp speed in a product with a circle of radius $`r` lies
+between the spatial speed and the spatial speed plus $`r`. For a differentiable loop, integrating
 gives the corresponding path length bounds. The length of one angular period is at least the
 circumference of the circle.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 19.17.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 19.17.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

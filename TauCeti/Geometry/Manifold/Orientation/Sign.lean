@@ -10,48 +10,51 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.RegularValue
 public import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation sign of a map at a point
 
-Let `f : M → N` be a map between real manifolds of the same finite dimension, with orientations
-`o` of `M` and `o'` of `N`. The *orientation sign* of `f` at `x` is `1` where `f` preserves the
-orientations, `-1` where it reverses them, and `0` where its manifold derivative is not invertible.
-It is the local contribution of a preimage to the mapping degree [Lee, Ch. 17, Degree Theory;
-Milnor, §5].
+Let $`f : M \to N` be a map between real manifolds of the same finite dimension, with orientations
+$`o` of $`M` and $`o'` of $`N`. The _orientation sign_ of $`f` at $`x` is $`1` where $`f` preserves
+the orientations, $`-1` where it reverses them, and $`0` where its manifold derivative is not
+invertible. It is the local contribution of a preimage to the mapping degree \[Lee, Ch. 17, Degree
+Theory; Milnor, §5\].
 
-The orientation sign vanishes where the derivative is singular rather than being forced to `±1`.
+The orientation sign vanishes where the derivative is singular rather than being forced to $`\pm1`.
 With this convention reversing either orientation negates the sign unconditionally, and the sign of
 a composite of differentiable maps is the product of the signs.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Orientation.orientationSign o o' f x`: the local orientation sign of `f` at
-  `x`.
+* {forward}`TauCeti.Manifold.Orientation.orientationSign` applied to $`o`, $`o'`, $`f` and $`x`: the
+  local orientation sign of $`f` at $`x`.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.orientationSign_eq_one_iff`,
-  `TauCeti.Manifold.Orientation.orientationSign_eq_neg_one_iff`,
-  `TauCeti.Manifold.Orientation.orientationSign_eq_zero_iff`: the sign is `1`, `-1` or `0` exactly
-  where `f` preserves orientations, reverses them, or has singular derivative.
-* `TauCeti.Manifold.Orientation.orientationSign_comp`: the orientation sign of a composite of
-  differentiable maps is the product of the orientation signs.
-* `TauCeti.Manifold.Orientation.orientationSign_self_eq`: the sign of a self-map of a
+* {forward}`TauCeti.Manifold.Orientation.orientationSign_eq_one_iff`,
+  {forward}`TauCeti.Manifold.Orientation.orientationSign_eq_neg_one_iff`,
+  {forward}`TauCeti.Manifold.Orientation.orientationSign_eq_zero_iff`: the sign is $`1`, $`-1` or
+  $`0` exactly where $`f` preserves orientations, reverses them, or has singular derivative.
+* {forward}`TauCeti.Manifold.Orientation.orientationSign_comp`: the orientation sign of a composite
+  of differentiable maps is the product of the orientation signs.
+* {forward}`TauCeti.Manifold.Orientation.orientationSign_self_eq`: the sign of a self-map of a
   preconnected manifold is independent of the common orientation.
-* `IsLocalDiffeomorphAt.orientationSign_comp`, `Diffeomorph.orientationSign_comp_diffeomorph`:
-  precomposing an arbitrary map with a `C^n` local diffeomorphism or diffeomorphism (`n ≠ 0`)
-  multiplies the orientation sign.
-* `TauCeti.Manifold.Orientation.orientationSign_eq_one_or_eq_neg_one_of_isRegularPoint`: at a
-  regular point the orientation sign is `1` or `-1`.
-* `TauCeti.Manifold.Orientation.eventually_orientationSign_eq`: the orientation sign is constant
-  near a point where the map is `C¹` with invertible derivative.
+* {forward}`IsLocalDiffeomorphAt.orientationSign_comp`,
+  {forward}`Diffeomorph.orientationSign_comp_diffeomorph`: precomposing an arbitrary map with a
+  $`C^n` local diffeomorphism or diffeomorphism ($`n \ne 0`) multiplies the orientation sign.
+* {forward}`TauCeti.Manifold.Orientation.orientationSign_eq_one_or_eq_neg_one_of_isRegularPoint`: at
+  a regular point the orientation sign is $`1` or $`-1`.
+* {forward}`TauCeti.Manifold.Orientation.eventually_orientationSign_eq`: the orientation sign is
+  constant near a point where the map is $`C^1` with invertible derivative.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5.
 -/
 
@@ -81,17 +84,18 @@ variable {o : Manifold.Orientation I M ι} {o' : Manifold.Orientation J N ι}
   {o'' : Manifold.Orientation K P ι} {f : M → N} {g : N → P} {x : M}
 
 open scoped Classical in
-/-- The orientation sign of `f` at `x` with respect to orientations `o` of the source and `o'` of
-the target: `1` where `f` preserves orientations, `-1` where it reverses them, and `0` where the
-manifold derivative of `f` at `x` is not invertible. -/
+/-- The orientation sign of {lean}`f` at {lean}`x` with respect to orientations {lean}`o` of the
+source and {lean}`o'` of the target: $`1` where {lean}`f` preserves orientations, $`-1` where it
+reverses them, and $`0` where the manifold derivative of {lean}`f` at {lean}`x` is not invertible.
+-/
 def orientationSign (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation J N ι)
     (f : M → N) (x : M) : ℤ :=
   if IsOrientationPreservingAt o o' f x then 1
   else if IsOrientationReversingAt o o' f x then -1 else 0
 
 open scoped Classical in
-/-- The defining case split of `orientationSign`: `1` where `f` preserves the orientations, `-1`
-where it reverses them, and `0` otherwise. -/
+/-- The defining case split of {name}`orientationSign`: $`1` where {lean}`f` preserves the
+orientations, $`-1` where it reverses them, and $`0` otherwise. -/
 theorem orientationSign_def : orientationSign o o' f x =
     if IsOrientationPreservingAt o o' f x then 1
     else if IsOrientationReversingAt o o' f x then -1 else 0 :=
@@ -113,14 +117,14 @@ theorem orientationSign_of_not_isInvertible (h : ¬(mfderiv I J f x).IsInvertibl
   have hr : ¬IsOrientationReversingAt o o' f x := fun hr ↦ h hr.isInvertible_mfderiv
   simp [orientationSign, hp, hr]
 
-/-- Where the manifold derivative is invertible, the orientation sign is `1` or `-1`. -/
+/-- Where the manifold derivative is invertible, the orientation sign is $`1` or $`-1`. -/
 theorem orientationSign_eq_one_or_eq_neg_one (h : (mfderiv I J f x).IsInvertible) :
     orientationSign o o' f x = 1 ∨ orientationSign o o' f x = -1 := by
   obtain ⟨e, he⟩ := h
   exact (isOrientationPreservingAt_or_isOrientationReversingAt o o' f x e he).imp
     orientationSign_of_isOrientationPreservingAt orientationSign_of_isOrientationReversingAt
 
-/-- The orientation sign is `1` exactly where `f` preserves the orientations. -/
+/-- The orientation sign is $`1` exactly where {lean}`f` preserves the orientations. -/
 @[simp]
 theorem orientationSign_eq_one_iff :
     orientationSign o o' f x = 1 ↔ IsOrientationPreservingAt o o' f x := by
@@ -128,7 +132,7 @@ theorem orientationSign_eq_one_iff :
   unfold orientationSign at h
   split_ifs at h with hp <;> first | exact hp | omega
 
-/-- The orientation sign is `-1` exactly where `f` reverses the orientations. -/
+/-- The orientation sign is $`-1` exactly where {lean}`f` reverses the orientations. -/
 @[simp]
 theorem orientationSign_eq_neg_one_iff :
     orientationSign o o' f x = -1 ↔ IsOrientationReversingAt o o' f x := by
@@ -137,8 +141,8 @@ theorem orientationSign_eq_neg_one_iff :
   split_ifs at h with _ hr
   exact hr
 
-/-- The orientation sign is `0` exactly where the manifold derivative of `f` is singular, that is,
-not invertible. -/
+/-- The orientation sign is $`0` exactly where the manifold derivative of {lean}`f` is singular,
+that is, not invertible. -/
 @[simp]
 theorem orientationSign_eq_zero_iff :
     orientationSign o o' f x = 0 ↔ ¬(mfderiv I J f x).IsInvertible := by
@@ -184,7 +188,7 @@ theorem orientationSign_self_eq [PreconnectedSpace M] (o₁ o₂ : Manifold.Orie
 theorem orientationSign_id : orientationSign (I := I) (J := I) (N := M) o o id x = 1 :=
   orientationSign_of_isOrientationPreservingAt (isOrientationPreservingAt_id o x)
 
-/-- At a regular point the orientation sign is `1` or `-1`. -/
+/-- At a regular point the orientation sign is $`1` or $`-1`. -/
 theorem orientationSign_eq_one_or_eq_neg_one_of_isRegularPoint (h : IsRegularPoint I J f x) :
     orientationSign o o' f x = 1 ∨ orientationSign o o' f x = -1 :=
   -- The two orientations force the source and target models to have the same dimension.
@@ -221,7 +225,7 @@ theorem orientationSign_comp (hg : MDifferentiableAt J K g (f x))
     · rw [orientationSign_of_not_isInvertible h, mul_zero]
     · rw [orientationSign_of_not_isInvertible h, zero_mul]
 
-/-- The orientation sign is locally constant near a point where the map is `C¹` with invertible
+/-- The orientation sign is locally constant near a point where the map is $`C^1` with invertible
 derivative. -/
 theorem eventually_orientationSign_eq (hf : ContMDiffAt I J 1 f x)
     (hd : (mfderiv I J f x).IsInvertible) :
@@ -270,9 +274,10 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Finite
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
   {ι : Type*} [Fintype ι] {n : ℕ∞ω}
 
-/-- Precomposing an arbitrary map `f : M → N` with a `C^n` local diffeomorphism `φ` at `x`
-(`n ≠ 0`) multiplies the orientation sign by that of `φ`. Where `f` is not differentiable at `φ x`,
-neither `f` nor `f ∘ φ` has invertible derivative, so both sides vanish. -/
+/-- Precomposing an arbitrary map $`f : M \to N` with a $`C^n` local diffeomorphism {lean}`φ` at
+{lean}`x` ($`n \ne 0`) multiplies the orientation sign by that of {lean}`φ`. Where {lean}`f` is not
+differentiable at {lean}`φ x`, neither {lean}`f` nor $`f \circ \varphi` has invertible derivative,
+so both sides vanish. -/
 theorem IsLocalDiffeomorphAt.orientationSign_comp {φ : M' → M} {x : M'}
     (hφ : IsLocalDiffeomorphAt I' I n φ x) (hn : n ≠ 0)
     (o' : Manifold.Orientation I' M' ι) (o : Manifold.Orientation I M ι)
@@ -289,9 +294,10 @@ theorem IsLocalDiffeomorphAt.orientationSign_comp {φ : M' → M} {x : M'}
     rw [orientationSign_of_not_isInvertible hncomp, orientationSign_of_not_isInvertible hnf,
       zero_mul]
 
-/-- Precomposing an arbitrary map `f : M → N` with a `C^n` diffeomorphism `Φ` (`n ≠ 0`) multiplies
-the orientation sign by that of `Φ`. Where `f` is not differentiable at `Φ x`, neither `f` nor
-`f ∘ Φ` has invertible derivative, so both sides vanish. -/
+/-- Precomposing an arbitrary map $`f : M \to N` with a $`C^n` diffeomorphism {lean}`Φ` ($`n \ne 0`)
+multiplies the orientation sign by that of {lean}`Φ`. Where {lean}`f` is not differentiable at
+{lean}`Φ x`, neither {lean}`f` nor $`f \circ \Phi` has invertible derivative, so both sides vanish.
+-/
 theorem Diffeomorph.orientationSign_comp_diffeomorph (Φ : M' ≃ₘ^n⟮I', I⟯ M) (hn : n ≠ 0)
     (o' : Manifold.Orientation I' M' ι) (o : Manifold.Orientation I M ι)
     (oN : Manifold.Orientation J N ι) (f : M → N) (x : M') :

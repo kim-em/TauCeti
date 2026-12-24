@@ -8,21 +8,25 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex partitions of unity with cutoffs on σ-compact manifolds
 
 A Hausdorff σ-compact manifold modelled on a finite-dimensional real space has a locally finite
-family of compact sets `Bᵢ`, smooth complex-valued functions `gᵢ` with real values adding up to `1`
-everywhere, and smooth functions `hᵢ` equal to `1` on the supports of the `gᵢ`, with `gᵢ` and `hᵢ`
-supported in `Bᵢ` (`TauCeti.exists_locallyFinite_finsum_complex_eq_one`). Such data split an
-operator `P` on complex-valued sections into the compactly supported pieces `u ↦ gᵢ P (gⱼ u)`,
-whose transposes and formal adjoints are then assembled over the locally finite family `(Bᵢ)`.
+family of compact sets $`B_i`, smooth complex-valued functions $`g_i` with real values adding up to
+$`1` everywhere, and smooth functions $`h_i` equal to $`1` on the supports of the $`g_i`, with
+$`g_i` and $`h_i` supported in $`B_i`
+({forward}`TauCeti.exists_locallyFinite_finsum_complex_eq_one`). Such data split an operator $`P` on
+complex-valued sections into the compactly supported pieces $`u \mapsto g_i P(g_j u)`, whose
+transposes and formal adjoints are then assembled over the locally finite family $`(B_i)`.
 
-The sets `Bᵢ` are the closures of the supports of a smooth bump covering
-(`SmoothBumpCovering.exists_isSubordinate`), the `gᵢ` a smooth partition of unity subordinate to
-these supports, and the `hᵢ` cutoffs around the compact supports of the `gᵢ`
-(`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`).
+The sets $`B_i` are the closures of the supports of a smooth bump covering
+({name}`SmoothBumpCovering.exists_isSubordinate`), the $`g_i` a smooth partition of unity
+subordinate to these supports, and the $`h_i` cutoffs around the compact supports of the $`g_i`
+({name}`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`).
 -/
 
 public section
@@ -39,11 +43,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
 
 variable (I) in
-/-- **Complex partitions of unity with cutoffs, supported in locally finite compact sets.** A
+/-- *Complex partitions of unity with cutoffs, supported in locally finite compact sets.* A
 Hausdorff σ-compact manifold modelled on a finite-dimensional space has smooth complex-valued
-functions `gᵢ` with real values adding up to `1` everywhere, and smooth functions `hᵢ` with
-`gᵢ hᵢ = gᵢ`, such that `gᵢ` and `hᵢ` are supported in compact sets `Bᵢ` forming a locally finite
-family. -/
+functions $`g_i` with real values adding up to $`1` everywhere, and smooth functions $`h_i` with
+$`g_i h_i = g_i`, such that $`g_i` and $`h_i` are supported in compact sets $`B_i` forming a locally
+finite family. -/
 theorem exists_locallyFinite_finsum_complex_eq_one [IsManifold I ∞ M] [SigmaCompactSpace M] :
     ∃ (ι : Type u) (g h : ι → C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (B : ι → Set M),
       (∀ i, IsCompact (B i)) ∧ LocallyFinite B ∧ (∀ i, tsupport (g i) ⊆ B i) ∧

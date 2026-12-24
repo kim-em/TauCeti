@@ -7,63 +7,73 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutators with functions and the principal symbol of `d*` and `Δ`
+# Commutators with functions and the principal symbol of $`d^*` and $`\Delta`
 
-Multiplication by a smooth function `f` commutes with the exterior derivative `d` and the
-codifferential `d*` up to zeroth-order terms:
+Multiplication by a smooth function $`f` commutes with the exterior derivative $`d` and the
+codifferential $`d^*` up to zeroth-order terms:
 
-`d (f α) = f dα + df ∧ α` and `d*(f β) = f d*β - ι_(grad f) β`
+$`d(f\alpha) = f\,d\alpha + df \land \alpha` and
+$`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)`
 
-(`TauCeti.SmoothForm.codifferential_funSMulₗ`). Hence `d*` has order one (`[[d*, f], g] = 0`), and
-the double commutator of the Hodge Laplacian `Δ = d*d + dd*` with `f` and `g` is
-`[[Δ, f], g] = -2 ⟪df, dg⟫`, in particular `[[Δ, f], f] = -2 |df|²`. With the normalization
-`σ(P)(df) = ½ [[P, f], f]` of the principal symbol of a second-order operator, this says that the
-principal symbol of `Δ` at `df_x` is `-|df_x|² Id`, that is `|ξ|² Id` at `ξ = df_x` in the Fourier
-convention `σ(∂ⱼ) = i ξⱼ`.
+({forward}`TauCeti.SmoothForm.codifferential_funSMulₗ`). Hence $`d^*` has order one
+($`[[d^*, f], g] = 0`), and the double commutator of the Hodge Laplacian $`\Delta = d\cdot d + dd^*`
+with $`f` and $`g` is $`[[\Delta, f], g] = -2 \langle df, dg \rangle`, in particular
+$`[[\Delta, f], f] = -2 |df|^2`. With the normalization $`\sigma(P)(df) = \frac{1}{2} [[P, f], f]`
+of the principal symbol of a second-order operator, this says that the principal symbol of $`\Delta`
+at $`df_x` is $`-|df_x|^2 \operatorname{Id}`, that is $`|\xi|^2 \operatorname{Id}` at $`\xi = df_x`
+in the Fourier convention $`\sigma(\partial_j) = i \xi_j`.
 
-The zeroth-order operators in these commutators are the contraction `ι_(grad f)` with the gradient
-(`TauCeti.SmoothForm.gradInteriorₗ`) and exterior multiplication `ε_(df) = df ∧ ·`
-(`TauCeti.SmoothForm.extDerivWedgeₗ`). Both are linear over smooth functions, and they satisfy the
-Koszul identity `df ∧ ι_(grad g) α + ι_(grad g) (df ∧ α) = ⟪grad g, grad f⟫ α`
-(`TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_add_apply`). In particular the Laplacian of the
-pair `(df ∧ ·, ι_(grad f))` is multiplication by `|df|²`
-(`TauCeti.SmoothForm.laplacian_extDerivWedgeₗ_gradInteriorₗ_apply`), which supplies the potential
-term of the Witten Laplacian.
+The zeroth-order operators in these commutators are the contraction
+$`\iota_{\operatorname{grad}(f)}` with the gradient ({forward}`TauCeti.SmoothForm.gradInteriorₗ`)
+and exterior multiplication $`\varepsilon_{df} = df \land \cdot`
+({name}`TauCeti.SmoothForm.extDerivWedgeₗ`). Both are linear over smooth functions, and they satisfy
+the Koszul identity
+$`df \land \iota_{\operatorname{grad}(g)}(\alpha) + \iota_{\operatorname{grad}(g)}(df \land \alpha) = \langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle \alpha`
+({forward}`TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_add_apply`). In particular the Laplacian
+of the pair $`(df \land \cdot, \iota_{\operatorname{grad}(f)})` is multiplication by $`|df|^2`
+({forward}`TauCeti.SmoothForm.laplacian_extDerivWedgeₗ_gradInteriorₗ_apply`), which supplies the
+potential term of the Witten Laplacian.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.gradInteriorₗ`: the contraction `ι_(grad f)` of smooth forms with the
-  gradient of a smooth function.
+* {forward}`TauCeti.SmoothForm.gradInteriorₗ`: the contraction $`\iota_{\operatorname{grad}(f)}` of
+  smooth forms with the gradient of a smooth function.
 
 ## Main results
 
-* `TauCeti.SmoothForm.coe_codifferential_funSMulₗ`, `TauCeti.SmoothForm.codifferential_funSMulₗ`:
-  the Leibniz rule `d*(f β) = f d*β - ι_(grad f) β`.
-* `TauCeti.SmoothForm.gradInteriorₗ_apply`: at a point, `ι_(grad f)` is the contraction with the
-  gradient of `f` there.
-* `TauCeti.SmoothForm.codifferential_gradInteriorₗ`: the codifferential anticommutes with the
-  contraction by a gradient, `d*(ι_(grad f) β) = -ι_(grad f) d*β`.
-* `TauCeti.SmoothForm.extDerivWedgeₗ_apply_eq_wedgeCovector`: exterior multiplication by `df` is
-  pointwise exterior multiplication `TauCeti.wedgeCovector` by the gradient of `f`, evaluated on
-  functions and one-forms in `TauCeti.SmoothForm.extDerivWedgeₗ_zero_apply` and
-  `TauCeti.SmoothForm.extDerivWedgeₗ_one_apply`.
-* `TauCeti.SmoothForm.codifferential_lie_lie_funSMulₗ_eq_zero`: `d*` has order one,
-  `[[d*, f], g] = 0`.
-* `TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_add_apply`,
-  `TauCeti.SmoothForm.gradInteriorₗ_extDerivWedgeₗ_zero_apply`,
-  `TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_apply_top`: the Koszul identity
-  `df ∧ ι_(grad g) + ι_(grad g) (df ∧ ·) = ⟪grad g, grad f⟫`.
-* `TauCeti.SmoothForm.laplacian_extDerivWedgeₗ_gradInteriorₗ_apply`: the Laplacian of the pair
-  `(df ∧ ·, ι_(grad f))` is multiplication by `|df|²`.
-* `TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ`,
-  `TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ_self`: the principal symbol of the Hodge
-  Laplacian, `[[Δ, f], g] = -2 ⟪df, dg⟫` and `[[Δ, f], f] = -2 |df|²`.
+* {forward}`TauCeti.SmoothForm.coe_codifferential_funSMulₗ`,
+  {forward}`TauCeti.SmoothForm.codifferential_funSMulₗ`: the Leibniz rule
+  $`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)`.
+* {forward}`TauCeti.SmoothForm.gradInteriorₗ_apply`: at a point, $`\iota_{\operatorname{grad}(f)}`
+  is the contraction with the gradient of $`f` there.
+* {forward}`TauCeti.SmoothForm.codifferential_gradInteriorₗ`: the codifferential anticommutes with
+  the contraction by a gradient,
+  $`d\cdot(\iota_{\operatorname{grad}(f)}(\beta)) = -\iota_{\operatorname{grad}(f)}(d)\cdot\beta`.
+* {forward}`TauCeti.SmoothForm.extDerivWedgeₗ_apply_eq_wedgeCovector`: exterior multiplication by
+  $`df` is pointwise exterior multiplication {name}`TauCeti.wedgeCovector` by the gradient of $`f`,
+  evaluated on functions and one-forms in {forward}`TauCeti.SmoothForm.extDerivWedgeₗ_zero_apply`
+  and {forward}`TauCeti.SmoothForm.extDerivWedgeₗ_one_apply`.
+* {forward}`TauCeti.SmoothForm.codifferential_lie_lie_funSMulₗ_eq_zero`: $`d^*` has order one,
+  $`[[d^*, f], g] = 0`.
+* {forward}`TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_add_apply`,
+  {forward}`TauCeti.SmoothForm.gradInteriorₗ_extDerivWedgeₗ_zero_apply`,
+  {forward}`TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_apply_top`: the Koszul identity
+  $`df \land \iota_{\operatorname{grad}(g)} + \iota_{\operatorname{grad}(g)}(df \land \cdot) = \langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle`.
+* {forward}`TauCeti.SmoothForm.laplacian_extDerivWedgeₗ_gradInteriorₗ_apply`: the Laplacian of the
+  pair $`(df \land \cdot, \iota_{\operatorname{grad}(f)})` is multiplication by $`|df|^2`.
+* {forward}`TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ`,
+  {forward}`TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ_self`: the principal symbol of
+  the Hodge Laplacian, $`[[\Delta, f], g] = -2 \langle df, dg \rangle` and
+  $`[[\Delta, f], f] = -2 |df|^2`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2.
 -/
 
@@ -85,9 +95,9 @@ section Commutator
 
 variable [IsManifold I ∞ M] {k : ℕ}
 
-/-- The double commutator `[[Q P, f], g]` of a composite of two operators whose commutators
-`[P, h] = A h` and `[Q, h] = B h` with every smooth function `h` are fibrewise is
-`(B g) (A f) + (B f) (A g)`. -/
+/-- The double commutator $`[[Q P, f], g]` of a composite of two operators whose commutators
+$`[P, h] = A(h)` and $`[Q, h] = B(h)` with every smooth function $`h` are fibrewise is
+$`B(g)(A(f)) + B(f)(A(g))`. -/
 private theorem lie_lie_comp_funSMulₗ_apply {j : ℕ}
     (P : SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ j)
     (Q : SmoothForm I M ℝ j →ₗ[ℝ] SmoothForm I M ℝ k)
@@ -122,14 +132,15 @@ section GradOperators
 
 variable {k : ℕ}
 
-/-- Exterior multiplication `ε_u` by the gradient `u = grad f x` of `f` at `x` on alternating
-forms of the tangent space, `TauCeti.wedgeCovector`. -/
+/-- Exterior multiplication $`\varepsilon_u` by the gradient $`u = \operatorname{grad}(f, x)` of
+{lean}`f` at {lean}`x` on alternating forms of the tangent space, {name}`TauCeti.wedgeCovector`. -/
 private def gradWedge (f : M → ℝ) (j : ℕ) (x : M) :
     (TangentSpace I x [⋀^Fin j]→L[ℝ] ℝ) →ₗ[ℝ] TangentSpace I x [⋀^Fin (j + 1)]→L[ℝ] ℝ :=
   wedgeCovector (Manifold.mgradient I f x) j
 
-/-- The contraction `ι_u` by the gradient `u = grad f x` of `f` at `x` on alternating forms of the
-tangent space, the interior product `ContinuousAlternatingMap.curryLeftFlipL`. -/
+/-- The contraction $`\iota_u` by the gradient $`u = \operatorname{grad}(f, x)` of {lean}`f` at
+{lean}`x` on alternating forms of the tangent space, the interior product
+{name}`ContinuousAlternatingMap.curryLeftFlipL`. -/
 private def gradContr (f : M → ℝ) (j : ℕ) (x : M) :
     (TangentSpace I x [⋀^Fin (j + 1)]→L[ℝ] ℝ) →ₗ[ℝ] TangentSpace I x [⋀^Fin j]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.curryLeftFlipL (𝕜 := ℝ) (F := ℝ) (n := j) (Manifold.mgradient I f x)
@@ -140,23 +151,26 @@ private theorem gradContr_apply (f : M → ℝ) (j : ℕ) (β : RoughForm I M �
   ext v
   simp [gradContr]
 
-/-- `ι_v ε_u = ⟪v, u⟫` on functions, for the gradients `u` of `f` and `v` of `g`. -/
+/-- $`\iota_v \varepsilon_u = \langle v, u \rangle` on functions, for the gradients $`u` of
+{lean}`f` and $`v` of {lean}`g`. -/
 private theorem gradContr_gradWedge_zero (f g : M → ℝ) (x : M)
     (w : TangentSpace I x [⋀^Fin 0]→L[ℝ] ℝ) :
     gradContr g 0 x (gradWedge f 0 x w) =
       ⟪Manifold.mgradient I g x, Manifold.mgradient I f x⟫ • w :=
   curryLeftFlipL_wedgeCovector_zero _ _ w
 
-/-- The Koszul homotopy identity `ε_u ι_v + ι_v ε_u = ⟪v, u⟫` in positive degrees, for the
-gradients `u` of `f` and `v` of `g`. -/
+/-- The Koszul homotopy identity
+$`\varepsilon_u \iota_v + \iota_v \varepsilon_u = \langle v, u \rangle` in positive degrees, for the
+gradients $`u` of {lean}`f` and $`v` of {lean}`g`. -/
 private theorem gradWedge_gradContr_add (f g : M → ℝ) (j : ℕ) (x : M)
     (w : TangentSpace I x [⋀^Fin (j + 1)]→L[ℝ] ℝ) :
     gradWedge f j x (gradContr g j x w) + gradContr g (j + 1) x (gradWedge f (j + 1) x w) =
       ⟪Manifold.mgradient I g x, Manifold.mgradient I f x⟫ • w :=
   (add_comm _ _).trans (curryLeftFlipL_wedgeCovector_add _ _ j w)
 
-/-- Exterior multiplication by `df` is exterior multiplication by the gradient of `f`, read through
-the identification of forms with the exterior algebra: `(df ∧ α)(x) = ε_(grad f x) (α(x))`. -/
+/-- Exterior multiplication by $`df` is exterior multiplication by the gradient of {lean}`f`, read
+through the identification of forms with the exterior algebra:
+$`(df \land \alpha)(x) = \varepsilon_{\operatorname{grad}(f, x)}(\alpha(x))`. -/
 theorem extDerivWedgeₗ_apply_eq_wedgeCovector (f : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k)
     (x : M) :
     (extDerivWedgeₗ f k α).val x = wedgeCovector (Manifold.mgradient I f x) k (α.val x) := by
@@ -169,14 +183,16 @@ theorem extDerivWedgeₗ_apply_eq_wedgeCovector (f : C^∞⟮I, M; ℝ⟯) (α :
   simp only [wedgeCovector_apply, alternatingFormEquiv_wedgeLeft_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- `(df ∧ c)(v) = c ⟪grad f, v⟫` for a smooth function `c`. -/
+/-- $`(df \land c)(v) = c \langle \operatorname{grad}(f), v \rangle` for a smooth function
+{lean}`c`. -/
 theorem extDerivWedgeₗ_zero_apply (f : C^∞⟮I, M; ℝ⟯) (c : SmoothForm I M ℝ 0) (x : M)
     (v : TangentSpace I x) :
     (extDerivWedgeₗ f 0 c).val x ![v] = c.val x 0 * ⟪Manifold.mgradient I f x, v⟫ := by
   rw [extDerivWedgeₗ_apply_eq_wedgeCovector, wedgeCovector_zero_apply, Subsingleton.elim ![] 0,
     real_inner_comm, mul_comm]
 
-/-- `(df ∧ σ)(a, b) = ⟪a, grad f⟫ σ(b) - ⟪b, grad f⟫ σ(a)` for a smooth one-form `σ`. -/
+/-- $`(df \land \sigma)(a, b) = \langle a, \operatorname{grad}(f) \rangle \sigma(b) -
+\langle b, \operatorname{grad}(f) \rangle \sigma(a)` for a smooth one-form {lean}`σ`. -/
 theorem extDerivWedgeₗ_one_apply (f : C^∞⟮I, M; ℝ⟯) (σ : SmoothForm I M ℝ 1) (x : M)
     (a b : TangentSpace I x) :
     (extDerivWedgeₗ f 1 σ).val x ![a, b] =
@@ -184,8 +200,8 @@ theorem extDerivWedgeₗ_one_apply (f : C^∞⟮I, M; ℝ⟯) (σ : SmoothForm I
         ⟪b, Manifold.mgradient I f x⟫ * σ.val x ![a] := by
   rw [extDerivWedgeₗ_apply_eq_wedgeCovector, wedgeCovector_one_apply]
 
-/-- The Leibniz rule `d (f α) = f dα + df ∧ α` for smooth forms, with `df ∧ ·` written as exterior
-multiplication by the gradient. -/
+/-- The Leibniz rule $`d(f\alpha) = f\,d\alpha + df \land \alpha` for smooth forms, with
+$`df \land \cdot` written as exterior multiplication by the gradient. -/
 private theorem mextDerivₗ_funSMulₗ_eq_gradWedge (f : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k)
     (x : M) :
     (mextDerivₗ I k (funSMulₗ f α)).val x =
@@ -201,9 +217,11 @@ section PrincipalSymbol
 
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {m k l : ℕ}
 
-/-- **The Leibniz rule for the codifferential**: `d*(f β) = f d*β - ι_(grad f) β` for a smooth
-function `f` and a smooth `(k + 1)`-form `β`. The commutator `[d*, f] = -ι_(grad f)` is a
-zeroth-order operator, the principal symbol of `d*` at `df` up to the factor `i`. -/
+/-- *The Leibniz rule for the codifferential*:
+$`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)` for a smooth function
+{lean}`f` and a smooth $`(k + 1)`-form {lean}`β`. The commutator
+$`[d^*, f] = -\iota_{\operatorname{grad}(f)}` is a zeroth-order operator, the principal symbol of
+$`d^*` at $`df` up to the factor $`i`. -/
 theorem coe_codifferential_funSMulₗ (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (f : C^∞⟮I, M; ℝ⟯) (β : SmoothForm I M ℝ (k + 1)) :
     (codifferential o hkl (funSMulₗ f β) : RoughForm I M ℝ k) =
@@ -221,10 +239,11 @@ theorem coe_codifferential_funSMulₗ (o : Manifold.Orientation I M (Fin m))
   exact (o.orientationAt x).neg_one_pow_smul_formHodgeStar_wedgeCovector_formHodgeStar _
     (hkl.trans hfin.out.symm) (hlk.trans hfin.out.symm) _
 
-/-- **The codifferential has order one**: its double commutator with multiplication by smooth
-functions `f` and `g` vanishes, `[[d*, f], g] = 0`, since `[d*, f] = -ι_(grad f)` is fibrewise
-(`TauCeti.SmoothForm.coe_codifferential_funSMulₗ`). Since `d*` changes the degree, the commutators
-are written out as differences of composites. -/
+/-- *The codifferential has order one*: its double commutator with multiplication by smooth
+functions {lean}`f` and {lean}`g` vanishes, $`[[d^*, f], g] = 0`, since
+$`[d^*, f] = -\iota_{\operatorname{grad}(f)}` is fibrewise
+({name}`TauCeti.SmoothForm.coe_codifferential_funSMulₗ`). Since $`d^*` changes the degree, the
+commutators are written out as differences of composites. -/
 theorem codifferential_lie_lie_funSMulₗ_eq_zero (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (f g : C^∞⟮I, M; ℝ⟯) :
     (codifferential o hkl ∘ₗ funSMulₗ f - funSMulₗ f ∘ₗ codifferential o hkl) ∘ₗ funSMulₗ g -
@@ -238,7 +257,8 @@ theorem codifferential_lie_lie_funSMulₗ_eq_zero (o : Manifold.Orientation I M 
     _root_.smul_apply, smul_eq_mul, RoughForm.interior_apply]
   ring
 
-/-- `[d*, f] = -ι_(grad f)`, in the form consumed by the double commutator computation. -/
+/-- $`[d^*, f] = -\iota_{\operatorname{grad}(f)}`, in the form consumed by the double commutator
+computation. -/
 private theorem codifferential_funSMulₗ_apply (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (f : C^∞⟮I, M; ℝ⟯) (β : SmoothForm I M ℝ (k + 1)) (x : M) :
     (codifferential o hkl (funSMulₗ f β)).val x =
@@ -246,14 +266,15 @@ private theorem codifferential_funSMulₗ_apply (o : Manifold.Orientation I M (F
   rw [congrFun (coe_codifferential_funSMulₗ o hkl f β) x, Pi.sub_apply, sub_eq_add_neg,
     LinearMap.neg_apply, gradContr_apply]
 
-/-! ### Exterior multiplication by `df` and contraction with `grad f` -/
+/-! ### Exterior multiplication by $`df` and contraction with $`\operatorname{grad}(f)` -/
 
-/-- **The contraction `ι_(grad f)`** of smooth `(k + 1)`-forms with the gradient of a smooth
-function `f`, as a linear map to smooth `k`-forms. It is the commutator `-[d*, f]` of the
-codifferential with multiplication by `f` (`TauCeti.SmoothForm.codifferential_funSMulₗ`). With
-exterior multiplication by `df` (`TauCeti.SmoothForm.extDerivWedgeₗ`) it satisfies the Koszul
-identity `df ∧ ι_(grad g) α + ι_(grad g) (df ∧ α) = ⟪grad g, grad f⟫ α`
-(`TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_add_apply`). -/
+/-- *The contraction $`\iota_{\operatorname{grad}(f)}`* of smooth $`(k + 1)`-forms with the gradient
+of a smooth function {lean}`f`, as a linear map to smooth {lean}`k`-forms. It is the commutator
+$`-[d^*, f]` of the codifferential with multiplication by {lean}`f`
+({forward}`TauCeti.SmoothForm.codifferential_funSMulₗ`). With exterior multiplication by $`df`
+({name}`TauCeti.SmoothForm.extDerivWedgeₗ`) it satisfies the Koszul identity
+$`df \land \iota_{\operatorname{grad}(g)}(\alpha) + \iota_{\operatorname{grad}(g)}(df \land \alpha) = \langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle \alpha`
+({forward}`TauCeti.SmoothForm.extDerivWedgeₗ_gradInteriorₗ_add_apply`). -/
 def gradInteriorₗ (f : C^∞⟮I, M; ℝ⟯) (k : ℕ) :
     SmoothForm I M ℝ (k + 1) →ₗ[ℝ] SmoothForm I M ℝ k where
   toFun β := ⟨RoughForm.interior (Manifold.mgradient I f) β.val,
@@ -262,20 +283,23 @@ def gradInteriorₗ (f : C^∞⟮I, M; ℝ⟯) (k : ℕ) :
   map_add' β γ := Subtype.ext (RoughForm.interior_add _ β.val γ.val)
   map_smul' c β := Subtype.ext (RoughForm.interior_smul c _ β.val)
 
-/-- The rough form underlying `ι_(grad f) β` is the interior product with the gradient. -/
+/-- The rough form underlying $`\iota_{\operatorname{grad}(f)}(\beta)` is the interior product with
+the gradient. -/
 @[simp]
 theorem coe_gradInteriorₗ (f : C^∞⟮I, M; ℝ⟯) (β : SmoothForm I M ℝ (k + 1)) :
     (gradInteriorₗ f k β : RoughForm I M ℝ k) =
       RoughForm.interior (Manifold.mgradient I f) β.val :=
   (rfl)
 
-/-- At a point, `ι_(grad f) β` is the contraction of `β` with the gradient of `f` there. -/
+/-- At a point, $`\iota_{\operatorname{grad}(f)}(\beta)` is the contraction of {lean}`β` with the
+gradient of {lean}`f` there.
+-/
 theorem gradInteriorₗ_apply (f : C^∞⟮I, M; ℝ⟯) (β : SmoothForm I M ℝ (k + 1)) (x : M) :
     (gradInteriorₗ f k β).val x = (β.val x).curryLeft (Manifold.mgradient I f x) :=
   RoughForm.interior_apply_eq_curryLeft _ β.val x
 
-/-- **The Leibniz rule for the codifferential** as an identity of smooth forms:
-`d*(f β) = f d*β - ι_(grad f) β`. -/
+/-- *The Leibniz rule for the codifferential* as an identity of smooth forms:
+$`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)`. -/
 theorem codifferential_funSMulₗ (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     (f : C^∞⟮I, M; ℝ⟯) (β : SmoothForm I M ℝ (k + 1)) :
     codifferential o hkl (funSMulₗ f β) =
@@ -283,9 +307,11 @@ theorem codifferential_funSMulₗ (o : Manifold.Orientation I M (Fin m)) (hkl : 
   apply Subtype.ext
   rw [coe_codifferential_funSMulₗ, Submodule.coe_sub, coe_funSMulₗ, coe_gradInteriorₗ]
 
-/-- **The codifferential anticommutes with the contraction by a gradient**:
-`d*(ι_(grad f) β) = -ι_(grad f) d*β`. Apply `d* d* = 0` to the Leibniz rule
-`d*(f β) = f d*β - ι_(grad f) β` (`TauCeti.SmoothForm.codifferential_funSMulₗ`). -/
+/-- *The codifferential anticommutes with the contraction by a gradient*:
+$`d\cdot(\iota_{\operatorname{grad}(f)}(\beta)) = -\iota_{\operatorname{grad}(f)}(d)\cdot\beta`.
+Apply $`d^* d^* = 0` to the Leibniz rule
+$`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)`
+({name}`TauCeti.SmoothForm.codifferential_funSMulₗ`). -/
 theorem codifferential_gradInteriorₗ {l' : ℕ} (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 1 + l' = m) (hkl' : k + 1 + l = m) (f : C^∞⟮I, M; ℝ⟯)
     (β : SmoothForm I M ℝ (k + 1 + 1)) :
@@ -297,7 +323,7 @@ theorem codifferential_gradInteriorₗ {l' : ℕ} (o : Manifold.Orientation I M 
   exact h.symm
 
 /-- The contraction with a gradient is linear over smooth functions:
-`ι_(grad f) (g β) = g ι_(grad f) β`. -/
+$`\iota_{\operatorname{grad}(f)}(g \beta) = g\, \iota_{\operatorname{grad}(f)}(\beta)`. -/
 @[simp]
 theorem gradInteriorₗ_funSMulₗ (f g : C^∞⟮I, M; ℝ⟯) (β : SmoothForm I M ℝ (k + 1)) :
     gradInteriorₗ f k (funSMulₗ g β) = funSMulₗ g (gradInteriorₗ f k β) := by
@@ -305,8 +331,10 @@ theorem gradInteriorₗ_funSMulₗ (f g : C^∞⟮I, M; ℝ⟯) (β : SmoothForm
   rw [coe_gradInteriorₗ, coe_funSMulₗ, coe_funSMulₗ, coe_gradInteriorₗ]
   exact RoughForm.interior_smul_pointwise _ _ β.val
 
-/-- **The Koszul identity** for exterior multiplication by `df` and contraction with `grad g` on
-forms of positive degree: `df ∧ ι_(grad g) α + ι_(grad g) (df ∧ α) = ⟪grad g, grad f⟫ α`. -/
+/-- *The Koszul identity* for exterior multiplication by $`df` and contraction with
+$`\operatorname{grad}(g)` on forms of positive degree:
+$`df \land \iota_{\operatorname{grad}(g)}(\alpha) + \iota_{\operatorname{grad}(g)}(df \land \alpha) = \langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle \alpha`.
+-/
 theorem extDerivWedgeₗ_gradInteriorₗ_add_apply (f g : C^∞⟮I, M; ℝ⟯)
     (α : SmoothForm I M ℝ (k + 1)) (x : M) :
     (extDerivWedgeₗ f k (gradInteriorₗ g k α)).val x +
@@ -316,8 +344,9 @@ theorem extDerivWedgeₗ_gradInteriorₗ_add_apply (f g : C^∞⟮I, M; ℝ⟯)
     ← gradContr_apply, ← gradContr_apply, extDerivWedgeₗ_apply_eq_wedgeCovector]
   exact gradWedge_gradContr_add f g k x (α.val x)
 
-/-- **The Koszul identity in the top degree**: on a manifold of dimension `k + 1`,
-`df ∧ ι_(grad g) α = ⟪grad g, grad f⟫ α` for a top-degree form `α`, since `df ∧ α` vanishes. -/
+/-- *The Koszul identity in the top degree*: on a manifold of dimension $`k + 1`,
+$`df \land \iota_{\operatorname{grad}(g)}(\alpha) = \langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle \alpha`
+for a top-degree form {lean}`α`, since $`df \land \alpha` vanishes. -/
 theorem extDerivWedgeₗ_gradInteriorₗ_apply_top (hm : Module.finrank ℝ E = k + 1)
     (f g : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ (k + 1)) (x : M) :
     (extDerivWedgeₗ f k (gradInteriorₗ g k α)).val x =
@@ -326,8 +355,9 @@ theorem extDerivWedgeₗ_gradInteriorₗ_apply_top (hm : Module.finrank ℝ E = 
   rwa [eq_zero_of_finrank_lt (by omega) (extDerivWedgeₗ f (k + 1) α), map_zero,
     ZeroMemClass.coe_zero, Pi.zero_apply, add_zero] at h
 
-/-- **The Koszul identity on functions**: `ι_(grad g) (df ∧ φ) = ⟪grad g, grad f⟫ φ` for a smooth
-`0`-form `φ`. -/
+/-- *The Koszul identity on functions*:
+$`\iota_{\operatorname{grad}(g)}(df \land \varphi) = \langle \operatorname{grad}(g), \operatorname{grad}(f) \rangle \varphi`
+for a smooth $`0`-form {lean}`φ`. -/
 theorem gradInteriorₗ_extDerivWedgeₗ_zero_apply (f g : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M ℝ 0)
     (x : M) :
     (gradInteriorₗ g 0 (extDerivWedgeₗ f 0 φ)).val x =
@@ -335,9 +365,11 @@ theorem gradInteriorₗ_extDerivWedgeₗ_zero_apply (f g : C^∞⟮I, M; ℝ⟯)
   rw [coe_gradInteriorₗ, ← gradContr_apply, extDerivWedgeₗ_apply_eq_wedgeCovector]
   exact gradContr_gradWedge_zero f g x (φ.val x)
 
-/-- **The Laplacian of the pair `(df ∧ ·, ι_(grad f))` is multiplication by `|grad f|²`**:
-`ι_(grad f) (df ∧ α) + df ∧ ι_(grad f) α = |grad f|² α` on a manifold of dimension `m`, with only
-the first term in degree `0` and only the second in the top degree. -/
+/-- *The Laplacian of the pair $`(df \land \cdot, \iota_{\operatorname{grad}(f)})` is multiplication
+by $`|\operatorname{grad}(f)|^2`*:
+$`\iota_{\operatorname{grad}(f)}(df \land \alpha) + df \land \iota_{\operatorname{grad}(f)}(\alpha) = |\operatorname{grad}(f)|^2 \alpha`
+on a manifold of dimension {lean}`m`, with only the first term in degree $`0` and only the second in
+the top degree. -/
 theorem laplacian_extDerivWedgeₗ_gradInteriorₗ_apply (hm : Module.finrank ℝ E = m)
     (f : C^∞⟮I, M; ℝ⟯) (hkl : k + l = m) (α : SmoothForm I M ℝ k) (x : M) :
     (laplacian (extDerivWedgeₗ f) (fun {k _} _ ↦ gradInteriorₗ f k) hkl α).val x =
@@ -357,9 +389,10 @@ theorem laplacian_extDerivWedgeₗ_gradInteriorₗ_apply (hm : Module.finrank �
       ← real_inner_self_eq_norm_sq]
     exact (add_comm _ _).trans (extDerivWedgeₗ_gradInteriorₗ_add_apply f f α x)
 
-/-- **The principal symbol of the Hodge Laplacian**, polarized: for smooth functions `f` and `g`,
-the double commutator of `Δ = d*d + dd*` with multiplication by `f` and `g` is multiplication by
-`-2 ⟪grad f, grad g⟫`, `[[Δ, f], g] α = -2 ⟪df, dg⟫ α`. -/
+/-- *The principal symbol of the Hodge Laplacian*, polarized: for smooth functions {lean}`f` and
+{lean}`g`, the double commutator of $`\Delta = d\cdot d + dd^*` with multiplication by {lean}`f` and
+{lean}`g` is multiplication by $`-2 \langle \operatorname{grad}(f), \operatorname{grad}(g) \rangle`,
+$`[[\Delta, f], g] \alpha = -2 \langle df, dg \rangle \alpha`. -/
 theorem coe_lie_lie_hodgeLaplacian_funSMulₗ (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (f g : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k) :
     (⁅⁅hodgeLaplacian o hkl, funSMulₗ (F := ℝ) (k := k) f⁆, funSMulₗ g⁆ α : RoughForm I M ℝ k) =
@@ -411,11 +444,12 @@ theorem coe_lie_lie_hodgeLaplacian_funSMulₗ (o : Manifold.Orientation I M (Fin
     linear_combination (norm := module) -gradWedge_gradContr_add f g k x (α.val x) -
       gradWedge_gradContr_add g f k x (α.val x) - hgf • α.val x
 
-/-- **The principal symbol of the Hodge Laplacian**: for a smooth function `f`, the double
-commutator of `Δ = d*d + dd*` with multiplication by `f` is multiplication by `-2 |grad f|²`,
-`[[Δ, f], f] α = -2 |df|² α`. With the normalization `σ(P)(df) = ½ [[P, f], f]` of second-order
-principal symbols, the symbol of `Δ` at `df_x` is `-|df_x|² Id`, or `|ξ|² Id` at `ξ = df_x` in the
-Fourier convention `σ(∂ⱼ) = i ξⱼ`. -/
+/-- *The principal symbol of the Hodge Laplacian*: for a smooth function {lean}`f`, the double
+commutator of $`\Delta = d\cdot d + dd^*` with multiplication by {lean}`f` is multiplication by
+$`-2 |\operatorname{grad}(f)|^2`, $`[[\Delta, f], f] \alpha = -2 |df|^2 \alpha`. With the
+normalization $`\sigma(P)(df) = \frac{1}{2} [[P, f], f]` of second-order principal symbols, the
+symbol of $`\Delta` at $`df_x` is $`-|df_x|^2 \operatorname{Id}`, or $`|\xi|^2 \operatorname{Id}` at
+$`\xi = df_x` in the Fourier convention $`\sigma(\partial_j) = i \xi_j`. -/
 theorem coe_lie_lie_hodgeLaplacian_funSMulₗ_self (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (f : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k) :
     (⁅⁅hodgeLaplacian o hkl, funSMulₗ (F := ℝ) (k := k) f⁆, funSMulₗ f⁆ α : RoughForm I M ℝ k) =

@@ -11,59 +11,71 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the projection onto projective space
 
-The projection `w ↦ [w]` from the nonzero vectors of `𝕜ⁿ⁺¹` onto projective space
-`ℙⁿ = ℙ 𝕜 (Fin (n + 1) → 𝕜)`, with its manifold structure of standard affine charts, has at
-every `v ≠ 0` a derivative `Projectivization.mfderivMk v : 𝕜ⁿ⁺¹ → T_[v] ℙⁿ`. It is onto
-(`Projectivization.surjective_mfderivMk`), and its kernel is the line `𝕜 v`
-(`Projectivization.ker_mfderivMk`), the direction in which `[w]` does not move. So it identifies
-the tangent space of `ℙⁿ` at `[v]` with the quotient `𝕜ⁿ⁺¹ / 𝕜 v`: this is the Euler sequence
-`0 → 𝕜 v → 𝕜ⁿ⁺¹ → T_[v] ℙⁿ → 0` at the point `[v]`.
-Since `[c • w] = [w]`, the derivative is homogeneous of degree zero: at `c • v` along `c • w` it is
-the derivative at `v` along `w` (`Projectivization.mfderivMk_smul_smul`), so the image of a subspace
-under it depends only on the point `[v]` (`Projectivization.map_mfderivMk_smul`).
+The projection $`w \mapsto [w]` from the nonzero vectors of $`\mathbb{k}^{n+1}` onto projective
+space $`\mathbb{P}^n = \mathbb{P}(\mathbb{k}, \operatorname{Fin}(n + 1) \to \mathbb{k})`, with its
+manifold structure of standard affine charts, has at every $`v \ne 0` a derivative
+$`\operatorname{mfderivMk}(v) : \mathbb{k}^{n+1} \to T_{[v]} \mathbb{P}^n`. It is onto
+({forward}`Projectivization.surjective_mfderivMk`), and its kernel is the line $`\mathbb{k} v`
+({forward}`Projectivization.ker_mfderivMk`), the direction in which $`[w]` does not move. So it
+identifies the tangent space of $`\mathbb{P}^n` at $`[v]` with the quotient
+$`\mathbb{k}^{n+1} / \mathbb{k} v`: this is the Euler sequence
+$`0 \to \mathbb{k} v \to \mathbb{k}^{n+1} \to T_v \mathbb{P}^n \to 0` at the point $`[v]`. Since
+$`[c \cdot w] = [w]`, the derivative is homogeneous of degree zero: at $`c \cdot v` along
+$`c \cdot w` it is the derivative at $`v` along $`w`
+({forward}`Projectivization.mfderivMk_smul_smul`), so the image of a subspace under it depends only
+on the point $`[v]` ({forward}`Projectivization.map_mfderivMk_smul`).
 
-A map `f` to projective space that near a point `x` sends `y` to `[F y]`, for homogeneous
-coordinates `F` differentiable at `x`, therefore has the derivative
-`mfderivMk (F x) ∘ dF` at `x` (`Projectivization.hasMFDerivAt_of_eventually_eq_mk`,
-`Projectivization.mfderiv_eq_mfderivMk_comp`). Its kernel consists
-of the tangent vectors that `dF` sends into the line `𝕜 (F x)`
-(`Projectivization.ker_mfderiv_of_eventually_eq_mk`), and it is onto exactly when the range of
-`dF` and the line `𝕜 (F x)` together span `𝕜ⁿ⁺¹`
-(`Projectivization.surjective_mfderiv_iff_of_eventually_eq_mk`). This reduces derivatives of maps
-to projective space given in homogeneous coordinates, such as the evaluation maps of lines and the
-maps induced by linear maps, to linear algebra in `𝕜ⁿ⁺¹`. In the same way, a function `g` on
-projective space with `g [w] = F w` near `v` has derivative at `[v]` sending `mfderivMk v w` to
-the derivative of `F` at `v` along `w` (`Projectivization.mfderiv_mfderivMk_of_eventually_eq`).
+A map $`f` to projective space that near a point $`x` sends $`y` to $`[F(y)]`, for homogeneous
+coordinates $`F` differentiable at $`x`, therefore has the derivative
+$`\operatorname{mfderivMk}(F(x)) \circ dF` at $`x`
+({forward}`Projectivization.hasMFDerivAt_of_eventually_eq_mk`,
+{forward}`Projectivization.mfderiv_eq_mfderivMk_comp`). Its kernel consists of the tangent vectors
+that $`dF` sends into the line $`\mathbb{k} \, F(x)`
+({forward}`Projectivization.ker_mfderiv_of_eventually_eq_mk`), and it is onto exactly when the range
+of $`dF` and the line $`\mathbb{k} \, F(x)` together span $`\mathbb{k}^{n+1}`
+({forward}`Projectivization.surjective_mfderiv_iff_of_eventually_eq_mk`). This reduces derivatives
+of maps to projective space given in homogeneous coordinates, such as the evaluation maps of lines
+and the maps induced by linear maps, to linear algebra in $`\mathbb{k}^{n+1}`. In the same way, a
+function $`g` on projective space with $`g([w]) = F(w)` near $`v` has derivative at $`[v]` sending
+$`\operatorname{mfderivMk}(v)(w)` to the derivative of $`F` at $`v` along $`w`
+({forward}`Projectivization.mfderiv_mfderivMk_of_eventually_eq`).
 
-In the standard affine chart at a coordinate `i` with `v i ≠ 0` the projection reads
-`w ↦ (w (i.succAbove k) / w i)_k`, whose derivative at `v` sends `h` to
-`(h (i.succAbove k) / v i - v (i.succAbove k) h i / (v i)²)_k`; the kernel and the surjectivity
-are read off from this formula, the inverse chart having an invertible derivative.
+In the standard affine chart at a coordinate $`i` with $`v i \ne 0` the projection reads
+$`w \mapsto (w(\operatorname{succAbove}(i, k)) / w(i))_k`, whose derivative at $`v` sends $`h` to
+$`\left(h(\operatorname{succAbove}(i, k)) / v(i) - v(\operatorname{succAbove}(i, k)) \, h(i) / v(i)^2\right)_k`;
+the kernel and the surjectivity are read off from this formula, the inverse chart having an
+invertible derivative.
 
 ## Main declarations
 
-* `Projectivization.mfderivMk`: the derivative of the projection `w ↦ [w]` at a vector `v`.
-* `Projectivization.hasMFDerivAt_mk`: it is the derivative of the projection at `v ≠ 0`.
-* `Projectivization.ker_mfderivMk`, `Projectivization.surjective_mfderivMk`: at `v ≠ 0` it is onto
-  with kernel `𝕜 v`; it always kills `v` (`Projectivization.mfderivMk_self`).
-* `Projectivization.mfderivMk_smul_smul`, `Projectivization.map_mfderivMk_smul`: it does not
-  depend on the representative of `[v]`, up to the matching rescaling.
-* `Projectivization.hasMFDerivAt_of_eventually_eq_mk`, `Projectivization.mfderiv_eq_mfderivMk_comp`:
-  the chain rule for maps given in homogeneous coordinates.
-* `Projectivization.mfderiv_mfderivMk_of_eventually_eq`: the derivative of a function given in
-  homogeneous coordinates `F`, read through the derivative of the projection, is that of `F`.
-* `Projectivization.isInvertible_mfderiv_affineChart_symm`: the inverse of each standard affine
-  chart has an invertible derivative.
-* `Projectivization.injective_mfderiv_affineChart_comp`: reading a map to projective space in a
-  standard affine chart preserves injectivity of its derivative.
+* {forward}`Projectivization.mfderivMk`: the derivative of the projection $`w \mapsto [w]` at a
+  vector $`v`.
+* {forward}`Projectivization.hasMFDerivAt_mk`: it is the derivative of the projection at $`v \ne 0`.
+* {forward}`Projectivization.ker_mfderivMk`, {forward}`Projectivization.surjective_mfderivMk`: at
+  $`v \ne 0` it is onto with kernel $`\mathbb{k} v`; it always kills $`v`
+  ({forward}`Projectivization.mfderivMk_self`).
+* {forward}`Projectivization.mfderivMk_smul_smul`, {forward}`Projectivization.map_mfderivMk_smul`:
+  it does not depend on the representative of $`[v]`, up to the matching rescaling.
+* {forward}`Projectivization.hasMFDerivAt_of_eventually_eq_mk`,
+  {forward}`Projectivization.mfderiv_eq_mfderivMk_comp`: the chain rule for maps given in
+  homogeneous coordinates.
+* {forward}`Projectivization.mfderiv_mfderivMk_of_eventually_eq`: the derivative of a function given
+  in homogeneous coordinates $`F`, read through the derivative of the projection, is that of $`F`.
+* {forward}`Projectivization.isInvertible_mfderiv_affineChart_symm`: the inverse of each standard
+  affine chart has an invertible derivative.
+* {forward}`Projectivization.injective_mfderiv_affineChart_comp`: reading a map to projective space
+  in a standard affine chart preserves injectivity of its derivative.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 1 (projective space, its affine charts and the tangent spaces of its points) and
   Section 2 (the Euler sequence).
 -/
@@ -78,17 +90,18 @@ namespace Projectivization
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
 
 open scoped Classical in
-/-- **The derivative of the projection onto projective space** at a vector `v` of `𝕜ⁿ⁺¹`: the
-derivative at `v` of the map `w ↦ [w]` to `ℙⁿ`, with values in the tangent space of `ℙⁿ` at
-`[v]`. The map is given the value `[e₀]` at `w = 0`, where `[w]` is undefined; this does not affect
-its derivative at `v ≠ 0`, which is onto with kernel `𝕜 v` (`Projectivization.surjective_mfderivMk`,
-`Projectivization.ker_mfderivMk`). -/
+/-- *The derivative of the projection onto projective space* at a vector {lean}`v` of
+$`\mathbb{k}^{n+1}`: the derivative at {lean}`v` of the map $`w \mapsto [w]` to $`\mathbb{P}^n`,
+with values in the tangent space of $`\mathbb{P}^n` at $`[v]`. The map is given the value $`[e_0]`
+at $`w = 0`, where $`[w]` is undefined; this does not affect its derivative at $`v \ne 0`, which is
+onto with kernel $`\mathbb{k} v` ({forward}`Projectivization.surjective_mfderivMk`,
+{forward}`Projectivization.ker_mfderivMk`). -/
 noncomputable def mfderivMk (v : Fin (n + 1) → 𝕜) : (Fin (n + 1) → 𝕜) →L[𝕜] Fin n → 𝕜 :=
   mfderiv 𝓘(𝕜, Fin (n + 1) → 𝕜) 𝓘(𝕜, Fin n → 𝕜)
     (fun w ↦ if hw : w = 0 then mk 𝕜 (Pi.single 0 1) (by simp) else mk 𝕜 w hw) v
 
 open scoped Classical in
-/-- The projection with the value `[e₀]` at `0` is `[w]` near every nonzero `v`. -/
+/-- The projection with the value $`[e_0]` at $`0` is $`[w]` near every nonzero {lean}`v`. -/
 private theorem eventually_dite_eq_mk {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
     ∀ᶠ w in 𝓝 v, ∃ hw : w ≠ 0,
       (if hw : w = 0 then mk 𝕜 (Pi.single 0 1) (by simp) else mk 𝕜 w hw) = mk 𝕜 w hw := by
@@ -96,8 +109,8 @@ private theorem eventually_dite_eq_mk {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) 
   exact ⟨hw, by simp [hw]⟩
 
 open scoped Classical in
-/-- **The derivative of the projection.** At `v ≠ 0` the projection `w ↦ [w]`, given the value
-`[e₀]` at `0`, has derivative `Projectivization.mfderivMk v`. -/
+/-- *The derivative of the projection.* At $`v \ne 0` the projection $`w \mapsto [w]`, given the
+value $`[e_0]` at $`0`, has derivative {lean}`Projectivization.mfderivMk v`. -/
 theorem hasMFDerivAt_mk {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
     HasMFDerivAt 𝓘(𝕜, Fin (n + 1) → 𝕜) 𝓘(𝕜, Fin n → 𝕜)
       (fun w ↦ if hw : w = 0 then mk 𝕜 (Pi.single 0 1) (by simp) else mk 𝕜 w hw) v
@@ -112,9 +125,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Topologica
   {f : M → ℙ 𝕜 (Fin (n + 1) → 𝕜)} {F : M → Fin (n + 1) → 𝕜} {x : M}
 
 open scoped Classical in
-/-- **The chain rule for maps given in homogeneous coordinates.** If a map `f` to projective space
-sends `y` to `[F y]` near `x`, for homogeneous coordinates `F` with derivative `F'` at `x`, then `f`
-has at `x` the derivative `F'` followed by the derivative of the projection at `F x`. -/
+/-- *The chain rule for maps given in homogeneous coordinates.* If a map {lean}`f` to projective
+space sends $`y` to $`[F(y)]` near {lean}`x`, for homogeneous coordinates {lean}`F` with derivative
+{lean}`F'` at {lean}`x`, then {lean}`f` has at {lean}`x` the derivative {lean}`F'` followed by the
+derivative of the projection at {lean}`F x`. -/
 theorem hasMFDerivAt_of_eventually_eq_mk
     {F' : TangentSpace I x →L[𝕜] Fin (n + 1) → 𝕜}
     (hF : HasMFDerivAt I 𝓘(𝕜, Fin (n + 1) → 𝕜) F x F')
@@ -126,18 +140,18 @@ theorem hasMFDerivAt_of_eventually_eq_mk
   have hfg : f =ᶠ[𝓝 x] g ∘ F := hf.mono fun y ⟨hy, hfy⟩ ↦ by simp [g, hy, hfy]
   exact ((hasMFDerivAt_mk hx).comp x hF).congr_of_eventuallyEq hfg
 
-/-- A map to projective space given near `x` by homogeneous coordinates differentiable at `x` is
-differentiable at `x`. -/
+/-- A map to projective space given near {lean}`x` by homogeneous coordinates differentiable at
+{lean}`x` is differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_of_eventually_eq_mk
     (hF : MDifferentiableAt I 𝓘(𝕜, Fin (n + 1) → 𝕜) F x)
     (hf : ∀ᶠ y in 𝓝 x, ∃ hy : F y ≠ 0, f y = mk 𝕜 (F y) hy) :
     MDifferentiableAt I 𝓘(𝕜, Fin n → 𝕜) f x :=
   (hasMFDerivAt_of_eventually_eq_mk hF.hasMFDerivAt hf).mdifferentiableAt
 
-/-- **The chain rule for maps given in homogeneous coordinates**, for `mfderiv`. If a map `f` to
-projective space sends `y` to `[F y]` near `x`, for homogeneous coordinates `F` differentiable at
-`x`, then its derivative at `x` is the derivative `dF` followed by the derivative of the projection
-at `F x`. -/
+/-- *The chain rule for maps given in homogeneous coordinates*, for {name}`mfderiv`. If a map
+{lean}`f` to projective space sends $`y` to $`[F(y)]` near {lean}`x`, for homogeneous coordinates
+{lean}`F` differentiable at {lean}`x`, then its derivative at {lean}`x` is the derivative $`dF`
+followed by the derivative of the projection at {lean}`F x`. -/
 theorem mfderiv_eq_mfderivMk_comp (hF : MDifferentiableAt I 𝓘(𝕜, Fin (n + 1) → 𝕜) F x)
     (hf : ∀ᶠ y in 𝓝 x, ∃ hy : F y ≠ 0, f y = mk 𝕜 (F y) hy) :
     mfderiv I 𝓘(𝕜, Fin n → 𝕜) f x =
@@ -148,8 +162,11 @@ end ChainRule
 
 /-! ### The projection in an affine chart -/
 
-/-- The derivative at `v` of the affine coordinates `w ↦ (w (i.succAbove k) / w i)_k` of the
-chart at `i`: it sends `h` to `(h (i.succAbove k) / v i - v (i.succAbove k) h i / (v i)²)_k`. -/
+/-- The derivative at {lean}`v` of the affine coordinates
+$`w \mapsto (w(\operatorname{succAbove}(i, k)) / w(i))_k` of the chart at {lean}`i`: it sends $`h`
+to
+$`\left(h(\operatorname{succAbove}(i, k)) / v(i) - v(\operatorname{succAbove}(i, k)) \, h(i) / v(i)^2\right)_k`.
+-/
 private noncomputable def ratioFDeriv (i : Fin (n + 1)) (v : Fin (n + 1) → 𝕜) :
     (Fin (n + 1) → 𝕜) →L[𝕜] Fin n → 𝕜 :=
   ContinuousLinearMap.pi fun k ↦ (v i)⁻¹ • ContinuousLinearMap.proj (i.succAbove k) -
@@ -170,8 +187,8 @@ private theorem hasFDerivAt_ratio {i : Fin (n + 1)} {v : Fin (n + 1) → 𝕜} (
   simp
   ring
 
-/-- At a vector `v` with `v i ≠ 0` the kernel of the derivative of the affine coordinates of the
-chart at `i` is the line `𝕜 v`. -/
+/-- At a vector {lean}`v` with {lean}`v i ≠ 0` the kernel of the derivative of the affine
+coordinates of the chart at {lean}`i` is the line $`\mathbb{k} v`. -/
 private theorem ker_ratioFDeriv {i : Fin (n + 1)} {v : Fin (n + 1) → 𝕜} (hvi : v i ≠ 0) :
     (ratioFDeriv i v).ker = 𝕜 ∙ v := by
   refine le_antisymm (fun h hh ↦ ?_) ((span_singleton_le_iff_mem _ _).2 ?_)
@@ -191,16 +208,16 @@ private theorem ker_ratioFDeriv {i : Fin (n + 1)} {v : Fin (n + 1) → 𝕜} (hv
     field_simp
     ring
 
-/-- At a vector `v` with `v i ≠ 0` the derivative of the affine coordinates of the chart at `i`
-is onto: `h = v i • (0 at i, z elsewhere)` is sent to `z`. -/
+/-- At a vector {lean}`v` with {lean}`v i ≠ 0` the derivative of the affine coordinates of the chart
+at {lean}`i` is onto: $`h = v(i) \cdot (0 \text{ at } i,\ z \text{ elsewhere})` is sent to $`z`. -/
 private theorem surjective_ratioFDeriv {i : Fin (n + 1)} {v : Fin (n + 1) → 𝕜} (hvi : v i ≠ 0) :
     Surjective (ratioFDeriv i v) := fun z ↦
   ⟨Fin.insertNth (α := fun _ ↦ 𝕜) i 0 (v i • z), funext fun k ↦ by
     rw [ratioFDeriv_apply]
     simp [hvi]⟩
 
-/-- At a vector `v` with `v i ≠ 0` the derivative of the projection is the derivative of the
-affine coordinates of the chart at `i` followed by the derivative of the inverse chart. -/
+/-- At a vector {lean}`v` with {lean}`v i ≠ 0` the derivative of the projection is the derivative of
+the affine coordinates of the chart at {lean}`i` followed by the derivative of the inverse chart. -/
 private theorem mfderivMk_eq_comp {i : Fin (n + 1)} {v : Fin (n + 1) → 𝕜} (hvi : v i ≠ 0) :
     mfderivMk v = (mfderiv 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, Fin n → 𝕜) (affineChart (K := 𝕜) i).symm
       (fun k ↦ v (i.succAbove k) / v i) : (Fin n → 𝕜) →L[𝕜] Fin n → 𝕜).comp
@@ -214,16 +231,17 @@ private theorem mfderivMk_eq_comp {i : Fin (n + 1)} {v : Fin (n + 1) → 𝕜} (
   rw [hgw, comp_apply, affineChart_symm_apply, eq_comm, mk_eq_mk_iff']
   exact ⟨(w i)⁻¹, (Fin.insertNth_one_div_eq_inv_smul i w hwi).symm⟩
 
-/-- The inverse `z ↦ [Fin.insertNth i 1 z]` of the standard affine chart at `i` of projective
-space has an invertible derivative at every point. -/
+/-- The inverse of the standard affine chart at {lean}`i` of projective space, which sends
+{lean}`z` to the line through {lean}`(Fin.insertNth i 1 z : Fin (n + 1) → 𝕜)`, has an invertible
+derivative at every point. -/
 theorem isInvertible_mfderiv_affineChart_symm (i : Fin (n + 1)) (z : Fin n → 𝕜) :
     (mfderiv 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, Fin n → 𝕜) (affineChart (K := 𝕜) i).symm z).IsInvertible := by
   rw [← coe_affineOpenPartialHomeomorph_symm]
   exact TauCeti.isInvertible_mfderiv_chart_symm
     (affineOpenPartialHomeomorph_mem_maximalAtlas (I := 𝓘(𝕜, Fin n → 𝕜)) (r := 1) i) (by simp)
 
-/-- **The kernel of the derivative of the projection.** At `v ≠ 0` the derivative of `w ↦ [w]`
-vanishes exactly on the line `𝕜 v`. -/
+/-- *The kernel of the derivative of the projection.* At $`v \ne 0` the derivative of
+$`w \mapsto [w]` vanishes exactly on the line $`\mathbb{k} v`. -/
 theorem ker_mfderivMk {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
     (mfderivMk v).ker = 𝕜 ∙ v := by
   obtain ⟨i, hvi⟩ := Function.ne_iff.1 hv
@@ -232,16 +250,16 @@ theorem ker_mfderivMk {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
   exact (LinearMap.ker_comp_of_ker_eq_bot _ (LinearMap.ker_eq_bot.2 hJ.injective)).trans
     (ker_ratioFDeriv hvi)
 
-/-- **The derivative of the projection is onto.** At `v ≠ 0` every tangent vector of
-projective space at `[v]` is the derivative of `w ↦ [w]` along some vector of `𝕜ⁿ⁺¹`. -/
+/-- *The derivative of the projection is onto.* At $`v \ne 0` every tangent vector of projective
+space at $`[v]` is the derivative of $`w \mapsto [w]` along some vector of $`\mathbb{k}^{n+1}`. -/
 theorem surjective_mfderivMk {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) : Surjective (mfderivMk v) := by
   obtain ⟨i, hvi⟩ := Function.ne_iff.1 hv
   have hJ := isInvertible_mfderiv_affineChart_symm (𝕜 := 𝕜) i fun k ↦ v (i.succAbove k) / v i
   rw [mfderivMk_eq_comp hvi]
   exact hJ.surjective.comp (surjective_ratioFDeriv hvi)
 
-/-- The derivative of the projection `w ↦ [w]` at `v` kills `v` itself: moving `v` along the line
-`𝕜 v` does not move `[v]`. -/
+/-- The derivative of the projection $`w \mapsto [w]` at {lean}`v` kills {lean}`v` itself: moving
+{lean}`v` along the line $`\mathbb{k} v` does not move $`[v]`. -/
 @[simp]
 theorem mfderivMk_self (v : Fin (n + 1) → 𝕜) : mfderivMk v v = 0 := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -249,9 +267,9 @@ theorem mfderivMk_self (v : Fin (n + 1) → 𝕜) : mfderivMk v v = 0 := by
   · rw [← ContinuousLinearMap.coe_coe, ← LinearMap.mem_ker, ker_mfderivMk hv]
     exact mem_span_singleton_self v
 
-/-- **The derivative of the projection is homogeneous of degree zero.** Rescaling `v ≠ 0` by
-`c ≠ 0` does not move `[v]`, and the derivative of `w ↦ [w]` at `c • v` along `c • w` is its
-derivative at `v` along `w`. -/
+/-- *The derivative of the projection is homogeneous of degree zero.* Rescaling $`v \ne 0` by
+$`c \ne 0` does not move $`[v]`, and the derivative of $`w \mapsto [w]` at $`c \cdot v` along
+$`c \cdot w` is its derivative at {lean}`v` along {lean}`w`. -/
 theorem mfderivMk_smul_smul {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) {c : 𝕜} (hc : c ≠ 0)
     (w : Fin (n + 1) → 𝕜) : mfderivMk (c • v) (c • w) = mfderivMk v w := by
   classical
@@ -277,8 +295,8 @@ theorem mfderivMk_smul_smul {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) {c : 𝕜}
   -- structure is that of `𝕜ⁿ⁺¹` only definitionally.
   exact DFunLike.congr_fun (h.mfderiv.symm.trans (hasMFDerivAt_mk hv).mfderiv) w
 
-/-- Rescaling `v ≠ 0` by `c ≠ 0` does not change the image of a subspace under the derivative of
-the projection `w ↦ [w]` at `v`. -/
+/-- Rescaling $`v \ne 0` by $`c \ne 0` does not change the image of a subspace under the derivative
+of the projection $`w \mapsto [w]` at {lean}`v`. -/
 theorem map_mfderivMk_smul {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) {c : 𝕜} (hc : c ≠ 0)
     (s : Submodule 𝕜 (Fin (n + 1) → 𝕜)) :
     s.map (mfderivMk (c • v)).toLinearMap = s.map (mfderivMk v).toLinearMap := by
@@ -296,9 +314,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Topologica
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
   {f : M → ℙ 𝕜 (Fin (n + 1) → 𝕜)} {F : M → Fin (n + 1) → 𝕜} {x : M}
 
-/-- **The kernel of the derivative of a map given in homogeneous coordinates.** If `f` sends `y`
-to `[F y]` near `x`, for `F` differentiable at `x`, a tangent vector at `x` is killed by the
-derivative of `f` exactly when `dF` sends it into the line `𝕜 (F x)`. -/
+/-- *The kernel of the derivative of a map given in homogeneous coordinates.* If {lean}`f` sends
+$`y` to $`[F(y)]` near {lean}`x`, for {lean}`F` differentiable at {lean}`x`, a tangent vector at
+{lean}`x` is killed by the derivative of {lean}`f` exactly when $`dF` sends it into the line
+$`\mathbb{k} \, F(x)`. -/
 theorem ker_mfderiv_of_eventually_eq_mk (hF : MDifferentiableAt I 𝓘(𝕜, Fin (n + 1) → 𝕜) F x)
     (hf : ∀ᶠ y in 𝓝 x, ∃ hy : F y ≠ 0, f y = mk 𝕜 (F y) hy) :
     (mfderiv I 𝓘(𝕜, Fin n → 𝕜) f x).ker =
@@ -306,9 +325,9 @@ theorem ker_mfderiv_of_eventually_eq_mk (hF : MDifferentiableAt I 𝓘(𝕜, Fin
   rw [mfderiv_eq_mfderivMk_comp hF hf, ← ker_mfderivMk hf.self_of_nhds.1]
   exact LinearMap.ker_comp _ _
 
-/-- **A map given in homogeneous coordinates is a submersion at `x`** exactly when the range of
-the derivative of its homogeneous coordinates `F` and the line `𝕜 (F x)` together span
-`𝕜ⁿ⁺¹`. -/
+/-- *A map given in homogeneous coordinates is a submersion at {lean}`x`* exactly when the range of
+the derivative of its homogeneous coordinates {lean}`F` and the line $`\mathbb{k} \, F(x)` together
+span $`\mathbb{k}^{n+1}`. -/
 theorem surjective_mfderiv_iff_of_eventually_eq_mk
     (hF : MDifferentiableAt I 𝓘(𝕜, Fin (n + 1) → 𝕜) F x)
     (hf : ∀ᶠ y in 𝓝 x, ∃ hy : F y ≠ 0, f y = mk 𝕜 (F y) hy) :
@@ -332,10 +351,11 @@ section Functions
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {g : ℙ 𝕜 (Fin (n + 1) → 𝕜) → E} {F : (Fin (n + 1) → 𝕜) → E}
 
-/-- **The derivative of a function given in homogeneous coordinates.** If `g [w] = F w` for all
-`w ≠ 0` near `v ≠ 0`, with `g` differentiable at `[v]` and `F` differentiable at `v`, then the
-derivative of `g` at `[v]`, applied to the derivative `Projectivization.mfderivMk v w` of the
-projection along `w`, is the derivative of `F` at `v` along `w`. -/
+/-- *The derivative of a function given in homogeneous coordinates.* If $`g([w]) = F(w)` for all
+$`w \ne 0` near $`v \ne 0`, with {lean}`g` differentiable at $`[v]` and {lean}`F` differentiable at
+{lean}`v`, then the derivative of {lean}`g` at $`[v]`, applied to the derivative
+{lean}`Projectivization.mfderivMk v w` of the projection along {lean}`w`, is the derivative of
+{lean}`F` at {lean}`v` along {lean}`w`. -/
 theorem mfderiv_mfderivMk_of_eventually_eq {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0)
     (hgv : MDifferentiableAt 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, E) g (mk 𝕜 v hv))
     (hFv : DifferentiableAt 𝕜 F v)
@@ -370,10 +390,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Topologica
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
   {f : M → ℙ 𝕜 (Fin (n + 1) → 𝕜)} {x : M} {i : Fin (n + 1)}
 
-/-- **Reading a map in an affine chart preserves injectivity of its derivative.** If a map `f`
-to projective space is differentiable at `x`, with `f x` in the standard affine open at `i`, and
-its derivative at `x` is injective, then so is the derivative of its affine coordinates
-`affineChart i ∘ f` at `x`. -/
+/-- *Reading a map in an affine chart preserves injectivity of its derivative.* If a map {lean}`f`
+to projective space is differentiable at {lean}`x`, with {lean}`f x` in the standard affine open at
+{lean}`i`, and its derivative at {lean}`x` is injective, then so is the derivative of its affine
+coordinates {lean}`affineChart i ∘ f` at {lean}`x`. -/
 theorem injective_mfderiv_affineChart_comp (hf : MDifferentiableAt I 𝓘(𝕜, Fin n → 𝕜) f x)
     (hx : f x ∈ affineOpen i) (hinj : Injective (mfderiv I 𝓘(𝕜, Fin n → 𝕜) f x)) :
     Injective (mfderiv I 𝓘(𝕜, Fin n → 𝕜) (affineChart i ∘ f) x) := by

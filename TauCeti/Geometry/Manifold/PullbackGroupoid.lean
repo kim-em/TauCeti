@@ -7,66 +7,71 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back charted-space and groupoid structures along a homeomorphism
 
-Given a charted space `M` modelled on `H` and a homeomorphism `e : N ≃ₜ M`, the space `N`
-receives the pulled-back charted-space structure `Homeomorph.pullbackChartedSpace e`, whose
-atlas is `{e.transOpenPartialHomeomorph c | c ∈ atlas H M}` and whose chart at `x` is the chart of
-`M` at `e x` precomposed with `e`.
+Given a charted space $`M` modelled on $`H` and a homeomorphism $`e \colon N \simeq_{t} M`, the
+space $`N` receives the pulled-back charted-space structure
+{forward}`Homeomorph.pullbackChartedSpace` $`e`, whose atlas is
+$`\{\operatorname{transOpenPartialHomeomorph}(e, c) \mid c \in \operatorname{atlas}(H, M)\}` and
+whose chart at $`x` is the chart of $`M` at $`e(x)` precomposed with $`e`.
 
-The coordinate changes of the pulled-back atlas are *equal* to the coordinate changes of the
-original atlas (Mathlib's `Homeomorph.transOpenPartialHomeomorph_symm_trans`): for a global
+The coordinate changes of the pulled-back atlas are _equal_ to the coordinate changes of the
+original atlas (Mathlib's {name}`Homeomorph.transOpenPartialHomeomorph_symm_trans`): for a global
 homeomorphism nothing of the transport survives in the overlaps. Consequently the pulled-back
-structure satisfies every structure groupoid that `M` satisfies, with no
-`ClosedUnderRestriction` assumption, and `e` itself is a structomorphism. For the `C^n` groupoid
-of a model `I` this makes `N` a `C^n` manifold, and `e` a `C^n` diffeomorphism whose underlying map
-is `e`.
+structure satisfies every structure groupoid that $`M` satisfies, with no
+{name}`ClosedUnderRestriction` assumption, and $`e` itself is a structomorphism. For the $`C^n`
+groupoid of a model $`I` this makes $`N` a $`C^n` manifold, and $`e` a $`C^n` diffeomorphism whose
+underlying map is $`e`.
 
-This complements Mathlib's `Homeomorph.chartedSpace`, which pushes charts forward through local
-inverses chosen by the `IsLocalHomeomorph` machinery, and Tau Ceti's
-`IsLocalHomeomorph.chartedSpaceComap`, which pulls charts back along local inverses of a local
-homeomorphism. Composing with the global homeomorphism instead keeps the charts explicit, and makes
-the transport strictly functorial: pulling back along `Homeomorph.refl` returns the original
-structure, pulling back along a composite is pulling back twice, and pulling back along `e` and then
-along `e.symm` returns the original structure.
+This complements Mathlib's {name}`Homeomorph.chartedSpace`, which pushes charts forward through
+local inverses chosen by the {name}`IsLocalHomeomorph` machinery, and Tau Ceti's
+{name (scope := "TauCeti.Geometry.Manifold.Instances.Comap.Basic")}`IsLocalHomeomorph.chartedSpaceComap`,
+which pulls charts back along local inverses of a local homeomorphism. Composing with the global
+homeomorphism instead keeps the charts explicit, and makes the transport strictly functorial:
+pulling back along {name}`Homeomorph.refl` returns the original structure, pulling back along a
+composite is pulling back twice, and pulling back along $`e` and then along {name}`Homeomorph.symm`
+of $`e` returns the original structure.
 
-The construction does not by itself compare the pulled-back structure with a structure that `N`
-already carries. When `N` is a `C^n` manifold and `e` is a `C^n` diffeomorphism, the pulled-back
-charts belong to the maximal atlas of `N`, so the two structures are compatible.
+The construction does not by itself compare the pulled-back structure with a structure that $`N`
+already carries. When $`N` is a $`C^n` manifold and $`e` is a $`C^n` diffeomorphism, the pulled-back
+charts belong to the maximal atlas of $`N`, so the two structures are compatible.
 
 ## Main definitions
 
-* `Homeomorph.pullbackChartedSpace e`: the charted-space structure on `N` pulled back along
-  `e : N ≃ₜ M`.
-* `Homeomorph.pullbackStructomorph e G`: `e` as a `G`-structomorphism for the pulled-back
-  structure.
-* `Homeomorph.pullbackDiffeomorph e I n`: `e` as a `C^n` diffeomorphism for the pulled-back
-  structure.
+* {forward}`Homeomorph.pullbackChartedSpace` $`e`: the charted-space structure on $`N` pulled back
+  along $`e \colon N \simeq_{t} M`.
+* {forward}`Homeomorph.pullbackStructomorph` $`e` $`G`: $`e` as a $`G`-structomorphism for the
+  pulled-back structure.
+* {forward}`Homeomorph.pullbackDiffeomorph` $`e` $`I` $`n`: $`e` as a $`C^n` diffeomorphism for the
+  pulled-back structure.
 
 ## Main results
 
-* `Homeomorph.pullback_hasGroupoid`: the pulled-back structure satisfies every structure groupoid
-  that the original structure satisfies.
-* `Homeomorph.pullback_isManifold`: the pulled-back structure of a `C^n` manifold is a `C^n`
-  manifold.
-* `Homeomorph.pullbackChartedSpace_refl`, `Homeomorph.pullbackChartedSpace_trans` and
-  `Homeomorph.pullbackChartedSpace_symm_pullbackChartedSpace`: the identity, composition and
-  inverse laws of the transport.
-* `Diffeomorph.transOpenPartialHomeomorph_mem_maximalAtlas`: a `C^n` diffeomorphism pulls a chart
-  of the maximal `C^m` atlas of its target, for `m ≤ n`, back to a chart of the maximal `C^m` atlas
-  of its source.
-* `Diffeomorph.atlas_pullbackChartedSpace_subset_maximalAtlas`: the charts pulled back along a
-  `C^n` diffeomorphism belong to the maximal atlas of its source.
+* {forward}`Homeomorph.pullback_hasGroupoid`: the pulled-back structure satisfies every structure
+  groupoid that the original structure satisfies.
+* {forward}`Homeomorph.pullback_isManifold`: the pulled-back structure of a $`C^n` manifold is a
+  $`C^n` manifold.
+* {forward}`Homeomorph.pullbackChartedSpace_refl`, {forward}`Homeomorph.pullbackChartedSpace_trans`
+  and {forward}`Homeomorph.pullbackChartedSpace_symm_pullbackChartedSpace`: the identity,
+  composition and inverse laws of the transport.
+* {forward}`Diffeomorph.transOpenPartialHomeomorph_mem_maximalAtlas`: a $`C^n` diffeomorphism pulls
+  a chart of the maximal $`C^m` atlas of its target, for $`m \le n`, back to a chart of the maximal
+  $`C^m` atlas of its source.
+* {forward}`Diffeomorph.atlas_pullbackChartedSpace_subset_maximalAtlas`: the charts pulled back
+  along a $`C^n` diffeomorphism belong to the maximal atlas of its source.
 
 The definitions and the first lemmas follow the Mathlib pull request
 [mathlib4#42847](https://github.com/leanprover-community/mathlib4/pull/42847) by Ryan Shin, which
-adds `Mathlib.Geometry.Manifold.PullbackGroupoid`.
+adds a Mathlib file on pullback groupoids.
 
 ## References
 
-* Shoshichi Kobayashi and Katsumi Nomizu, *Foundations of Differential Geometry*, Volume I,
+* Shoshichi Kobayashi and Katsumi Nomizu, _Foundations of Differential Geometry_, Volume I,
   Chapter I, Section 1, for atlases compatible with a pseudogroup.
 -/
 
@@ -80,9 +85,9 @@ variable {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [cM :
 
 namespace Homeomorph
 
-/-- The charted-space structure on `N` pulled back along a homeomorphism `e : N ≃ₜ M`: the atlas
-is `{e.transOpenPartialHomeomorph c | c ∈ atlas H M}` and the chart at `x` is the chart of `M` at
-`e x` precomposed with `e`. -/
+/-- The charted-space structure on {lean}`N` pulled back along a homeomorphism {lean}`e : N ≃ₜ M`:
+the atlas is {lean}`{e.transOpenPartialHomeomorph c | c ∈ atlas H M}` and the chart at $`x` is the
+chart of {lean}`M` at $`e(x)` precomposed with {lean}`e`. -/
 @[expose, instance_reducible]
 def pullbackChartedSpace (e : N ≃ₜ M) : ChartedSpace H N where
   atlas := (e.transOpenPartialHomeomorph ·) '' atlas H M
@@ -90,21 +95,22 @@ def pullbackChartedSpace (e : N ≃ₜ M) : ChartedSpace H N where
   mem_chart_source x := mem_chart_source H (e x)
   chart_mem_atlas x := ⟨_, chart_mem_atlas _ (e x), rfl⟩
 
-/-- The pulled-back chart at `x` is the chart of `M` at `e x` precomposed with `e`. -/
+/-- The pulled-back chart at {lean}`x` is the chart of {lean}`M` at {lean}`e x` precomposed with
+{lean}`e`. -/
 @[simp, mfld_simps]
 theorem pullbackChartedSpace_chartAt (e : N ≃ₜ M) (x : N) :
     letI := e.pullbackChartedSpace (H := H)
     chartAt H x = e.transOpenPartialHomeomorph (chartAt H (e x)) :=
   (rfl)
 
-/-- The pulled-back atlas consists of the charts of `M` precomposed with `e`. -/
+/-- The pulled-back atlas consists of the charts of {lean}`M` precomposed with {lean}`e`. -/
 @[simp, mfld_simps]
 theorem pullbackChartedSpace_atlas (e : N ≃ₜ M) :
     letI := e.pullbackChartedSpace (H := H)
     atlas H N = (e.transOpenPartialHomeomorph ·) '' atlas H M :=
   (rfl)
 
-/-- A chart of `M` precomposed with `e` is a chart of the pulled-back atlas. -/
+/-- A chart of {lean}`M` precomposed with {lean}`e` is a chart of the pulled-back atlas. -/
 theorem transOpenPartialHomeomorph_mem_pullbackChartedSpace_atlas (e : N ≃ₜ M)
     {c : OpenPartialHomeomorph M H} (hc : c ∈ atlas H M) :
     letI := e.pullbackChartedSpace (H := H)
@@ -129,14 +135,14 @@ theorem pullbackChartedSpace_trans (e₁ : P ≃ₜ N) (e₂ : N ≃ₜ M) :
   · funext x
     exact trans_transOpenPartialHomeomorph e₁ e₂ _
 
-/-- Pulling back along `e` and then along `e.symm` returns the original structure. -/
+/-- Pulling back along {lean}`e` and then along {lean}`e.symm` returns the original structure. -/
 theorem pullbackChartedSpace_symm_pullbackChartedSpace (e : N ≃ₜ M) :
     (letI := e.pullbackChartedSpace (H := H); e.symm.pullbackChartedSpace) =
       ‹ChartedSpace H M› := by
   rw [← pullbackChartedSpace_trans, symm_trans_self, pullbackChartedSpace_refl]
 
 /-- The pulled-back structure satisfies every structure groupoid that the original structure
-satisfies, since its coordinate changes are coordinate changes of `M`. -/
+satisfies, since its coordinate changes are coordinate changes of {lean}`M`. -/
 theorem pullback_hasGroupoid (e : N ≃ₜ M) (G : StructureGroupoid H) [HasGroupoid M G] :
     letI := e.pullbackChartedSpace (H := H)
     HasGroupoid N G := by
@@ -146,8 +152,8 @@ theorem pullback_hasGroupoid (e : N ≃ₜ M) (G : StructureGroupoid H) [HasGrou
   rw [transOpenPartialHomeomorph_symm_trans]
   exact StructureGroupoid.compatible _ hc hc'
 
-/-- A homeomorphism onto a `G`-structured space is a `G`-structomorphism for the pulled-back
-structure. -/
+/-- A homeomorphism onto a {lean}`G`-structured space is a {lean}`G`-structomorphism for the
+pulled-back structure. -/
 def pullbackStructomorph (e : N ≃ₜ M) (G : StructureGroupoid H) [HasGroupoid M G] :
     letI := e.pullbackChartedSpace (H := H)
     Structomorph G N M :=
@@ -158,7 +164,7 @@ def pullbackStructomorph (e : N ≃ₜ M) (G : StructureGroupoid H) [HasGroupoid
       rw [← transOpenPartialHomeomorph_eq_trans, transOpenPartialHomeomorph_symm_trans]
       exact StructureGroupoid.compatible _ hc hc' }
 
-/-- The underlying homeomorphism of the pulled-back structomorphism is `e`. -/
+/-- The underlying homeomorphism of the pulled-back structomorphism is {lean}`e`. -/
 @[simp]
 theorem pullbackStructomorph_toHomeomorph (e : N ≃ₜ M) (G : StructureGroupoid H)
     [HasGroupoid M G] :
@@ -171,7 +177,8 @@ section Manifold
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
 
-/-- The pulled-back extended chart at `x` is `e` followed by the extended chart of `M` at `e x`. -/
+/-- The pulled-back extended chart at {lean}`x` is {lean}`e` followed by the extended chart of
+{lean}`M` at {lean}`e x`. -/
 theorem pullbackChartedSpace_extChartAt (e : N ≃ₜ M) (x : N) :
     letI := e.pullbackChartedSpace (H := H)
     extChartAt I x = e.toEquiv.transPartialEquiv (extChartAt I (e x)) := by
@@ -182,7 +189,7 @@ theorem pullbackChartedSpace_extChartAt (e : N ≃ₜ M) (x : N) :
   -- `e.toEquiv.transPartialEquiv c.toPartialEquiv`.
   exact e.toEquiv.transPartialEquiv_trans _ _
 
-/-- The structure pulled back from a `C^n` manifold along a homeomorphism is a `C^n` manifold. -/
+/-- The structure pulled back from a $`C^n` manifold along a homeomorphism is a $`C^n` manifold. -/
 theorem pullback_isManifold (e : N ≃ₜ M) [manifoldM : IsManifold I n M] :
     letI := e.pullbackChartedSpace (H := H)
     IsManifold I n N :=
@@ -191,9 +198,9 @@ theorem pullback_isManifold (e : N ≃ₜ M) [manifoldM : IsManifold I n M] :
   haveI := e.pullback_hasGroupoid (contDiffGroupoid n I)
   { }
 
-/-- A homeomorphism onto a charted space is a `C^n` diffeomorphism for the pulled-back structure:
-read in a pulled-back chart and in the corresponding chart of `M`, both it and its inverse are the
-identity. -/
+/-- A homeomorphism onto a charted space is a $`C^n` diffeomorphism for the pulled-back structure:
+read in a pulled-back chart and in the corresponding chart of {lean}`M`, both it and its inverse are
+the identity. -/
 def pullbackDiffeomorph (e : N ≃ₜ M) :
     letI := e.pullbackChartedSpace (H := H)
     N ≃ₘ^n⟮I, I⟯ M :=
@@ -214,21 +221,21 @@ def pullbackDiffeomorph (e : N ≃ₜ M) :
       convert h.2 using 1
       simp [Function.comp_def] }
 
-/-- The underlying map of the pulled-back diffeomorphism is `e`. -/
+/-- The underlying map of the pulled-back diffeomorphism is {lean}`e`. -/
 @[simp]
 theorem coe_pullbackDiffeomorph (e : N ≃ₜ M) :
     letI := e.pullbackChartedSpace (H := H)
     ⇑(e.pullbackDiffeomorph I n) = e :=
   (rfl)
 
-/-- The underlying map of the inverse of the pulled-back diffeomorphism is `e.symm`. -/
+/-- The underlying map of the inverse of the pulled-back diffeomorphism is {lean}`e.symm`. -/
 @[simp]
 theorem coe_pullbackDiffeomorph_symm (e : N ≃ₜ M) :
     letI := e.pullbackChartedSpace (H := H)
     ⇑(e.pullbackDiffeomorph I n).symm = e.symm :=
   (rfl)
 
-/-- The underlying homeomorphism of the pulled-back diffeomorphism is `e`. -/
+/-- The underlying homeomorphism of the pulled-back diffeomorphism is {lean}`e`. -/
 @[simp]
 theorem pullbackDiffeomorph_toHomeomorph (e : N ≃ₜ M) :
     letI := e.pullbackChartedSpace (H := H)
@@ -245,10 +252,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} [ChartedSpace H N] [IsManifold I n N]
 
 omit [IsManifold I n N] in
-/-- A `C^n` diffeomorphism `h : N ≃ₘ^n⟮I, I⟯ M` pulls a chart `φ` of the maximal `C^m` atlas of
-`M`, for `m ≤ n`, back to the chart `φ ∘ h` of the maximal `C^m` atlas of `N`. For a mere
-homeomorphism the pulled-back chart lies in the topological atlas, but not in general in the
-maximal `C^m` atlas. -/
+/-- A $`C^n` diffeomorphism {lean}`h : N ≃ₘ^n⟮I, I⟯ M` pulls a chart {lean}`φ` of the maximal $`C^m`
+atlas of {lean}`M`, for $`m \le n`, back to the chart $`\varphi \circ h` of the maximal $`C^m` atlas
+of {lean}`N`. For a mere homeomorphism the pulled-back chart lies in the topological atlas, but not
+in general in the maximal $`C^m` atlas. -/
 theorem transOpenPartialHomeomorph_mem_maximalAtlas {m : ℕ∞ω} [IsManifold I m N]
     (h : N ≃ₘ^n⟮I, I⟯ M) (hmn : m ≤ n) {φ : OpenPartialHomeomorph M H}
     (hφ : φ ∈ IsManifold.maximalAtlas I m M) :
@@ -258,9 +265,9 @@ theorem transOpenPartialHomeomorph_mem_maximalAtlas {m : ℕ∞ω} [IsManifold I
       fun _ hx ↦ hx,
     (h.symm.contMDiff.of_le hmn).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hφ)⟩
 
-/-- The charts pulled back along a `C^n` diffeomorphism `h : N ≃ₘ^n⟮I, I⟯ M` belong to the maximal
-`C^n` atlas of `N`. So the pulled-back structure is compatible with the structure that `N` already
-carries. -/
+/-- The charts pulled back along a $`C^n` diffeomorphism {lean}`h : N ≃ₘ^n⟮I, I⟯ M` belong to the
+maximal $`C^n` atlas of {lean}`N`. So the pulled-back structure is compatible with the structure
+that {lean}`N` already carries. -/
 theorem atlas_pullbackChartedSpace_subset_maximalAtlas [IsManifold I n M]
     (h : N ≃ₘ^n⟮I, I⟯ M) :
     (h.toHomeomorph.pullbackChartedSpace (H := H)).atlas ⊆ IsManifold.maximalAtlas I n N := by

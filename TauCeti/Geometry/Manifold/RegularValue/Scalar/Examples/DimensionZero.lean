@@ -10,28 +10,33 @@ public import TauCeti.Geometry.Manifold.ChartedSpace
 public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.ModelWithCorners.Boundaryless
 public import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular levels and sublevels in dimension zero
 
-Let `M` be a manifold modelled on a zero-dimensional space `E`, and `f : M → ℝ` any function. This
-file reads off what the regular-level and boundary-face API of
-`TauCeti.Geometry.Manifold.RegularValue` says in this edge case.
+Let $`M` be a manifold modelled on a zero-dimensional space $`E`, and $`f : M \to \mathbb{R}` any
+function. This file reads off what the regular-level and boundary-face API of
+{module}`TauCeti.Geometry.Manifold.RegularValue` says in this edge case.
 
-* **Every attained value is critical.** The derivative of `f` at a point is a linear map from the
-  zero space, which is not onto `ℝ`. So a value is regular exactly when it is not attained
-  (`TauCeti.isRegularValue_iff_notMem_range_of_subsingleton`), and a regular level is empty.
-* **The levels have dimension `0`.** The level atlas `TauCeti.regularLevelChartedSpace` is modelled
-  on `Fin n → ℝ` with `n = dim E - 1`. This truncated subtraction is `0 - 1 = 0` here, so the
-  (empty) regular levels carry atlases modelled on `Fin 0 → ℝ`, as the second example below shows.
-* **Sublevels are clopen and have no half-space model.** The manifold `M` is discrete
-  (`ModelWithCorners.discreteTopology`), so every sublevel `{f ≤ a}` and every band `f⁻¹[a, b]` is
-  clopen. The half-space atlas of a regular sublevel (`TauCeti.scalarRegularSublevelChartedSpace`)
-  is modelled on `EuclideanHalfSpace (n + 1)` with `dim E = n + 1`, which fails here. In fact a
-  nonempty sublevel has no atlas modelled on a half-space of any positive dimension: a charted space
-  over a space without isolated points has no isolated points
-  (`ChartedSpace.isEmpty_of_discreteTopology`), and such a half-space has none
-  (`EuclideanHalfSpace.instPerfectSpace`).
+* *Every attained value is critical.* The derivative of $`f` at a point is a linear map from the
+  zero space, which is not onto $`\mathbb{R}`. So a value is regular exactly when it is not attained
+  ({name}`TauCeti.isRegularValue_iff_notMem_range_of_subsingleton`), and a regular level is empty.
+* *The levels have dimension $`0`.* The level atlas {name}`TauCeti.regularLevelChartedSpace` is
+  modelled on {forward_lean}`Fin n → ℝ` with $`n = \dim E - 1`. This truncated subtraction is
+  $`0 - 1 = 0` here, so the (empty) regular levels carry atlases modelled on {lean}`Fin 0 → ℝ`, as
+  the second example below shows.
+* *Sublevels are clopen and have no half-space model.* The manifold $`M` is discrete
+  ({name}`ModelWithCorners.discreteTopology`), so every sublevel $`\{f \le a\}` and every band
+  $`f^{-1}[a, b]` is clopen. The half-space atlas of a regular sublevel
+  ({name (scope := "TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Basic")}`TauCeti.scalarRegularSublevelChartedSpace`)
+  is modelled on {forward_lean}`EuclideanHalfSpace (n + 1)` with $`\dim E = n + 1`, which fails
+  here. In fact a nonempty sublevel has no atlas modelled on a half-space of any positive dimension:
+  a charted space over a space without isolated points has no isolated points
+  ({name}`ChartedSpace.isEmpty_of_discreteTopology`), and such a half-space has none
+  ({name}`EuclideanHalfSpace.instPerfectSpace`).
 -/
 
 public section

@@ -6,54 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.PontryaginThom.DivisorLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor line of a family of framed tubes
 
-Let `τ i : S i × ℂ → B` be finitely many framed tubes with pairwise disjoint images and compact
-cores `Cᵢ`, and `𝒪(D)` the line bundle of the cycle `D = Σ mᵢ Cᵢ`
-(`TauCeti.tubeDivisorCore`). Its first Chern class is the weighted sum of the Thom classes of the
-tubes (`TauCeti.lineFirstChernClass_tubeDivisorCore`), and it is natural under maps pulling tubes
-back to tubes (`TauCeti.singularCohomologyMap_lineFirstChernClass_tubeDivisorCore`). This file
-applies this to families of cycles over a parameter space, as in the universal divisor line of
-Taubes's comparison of Seiberg–Witten and Gromov invariants.
+Let $`\tau i : S i \times \mathbb{C} \to B` be finitely many framed tubes with pairwise disjoint
+images and compact cores $`C_i`, and $`\mathcal{O}(D)` the line bundle of the cycle
+$`D = \Sigma m_i C_i` ({name}`TauCeti.tubeDivisorCore`). Its first Chern class is the weighted sum
+of the Thom classes of the tubes ({name}`TauCeti.lineFirstChernClass_tubeDivisorCore`), and it is
+natural under maps pulling tubes back to tubes
+({name}`TauCeti.singularCohomologyMap_lineFirstChernClass_tubeDivisorCore`). This file applies this
+to families of cycles over a parameter space, as in the universal divisor line of Taubes's
+comparison of Seiberg–Witten and Gromov invariants.
 
-Let `P` be a parameter space and `T i : (S i × P) × ℂ → X × P` framed tubes of `X × P` over `P`,
-that is, preserving the parameter: `(T i ((x, p), v)).2 = p`. They describe a family of cycles
-`D_p = Σ mᵢ Cᵢ(p)` of `X`, parametrized by `p ∈ P`, and the line `𝒪(D)` of the cores of the `T i`
-is the universal divisor line over `X × P`, whose class is pinned by the Thom classes of the
+Let $`P` be a parameter space and $`T i : (S i \times P) \times \mathbb{C} \to X \times P` framed
+tubes of $`X \times P` over $`P`, that is, preserving the parameter: the second component of
+$`T(i)((x, p), v)` is $`p`. They describe a family of cycles $`D_p = \Sigma m_i C_i(p)` of $`X`,
+parametrized by $`p \in P`, and the line $`\mathcal{O}(D)` of the cores of the $`T(i)` is the
+universal divisor line over $`X \times P`, whose class is pinned by the Thom classes of the
 universal cycle, not only by its fibres.
 
-* At each parameter `p`, the slices `tubeSlice (T i) p : (x, v) ↦ (T i ((x, p), v)).1` are framed
-  tubes of `X` around the cores of `D_p` (`TauCeti.IsFramedTube.tubeSlice`), and the restriction
-  of the universal divisor line to `X × {p}` has the class of the line of `D_p` when `P` is
-  compact and Hausdorff:
-  `c₁(𝒪(D))|_(X × {p}) = c₁(𝒪(D_p))`
-  (`TauCeti.singularCohomologyMap_prodMk_lineFirstChernClass_tubeDivisorCore`).
-* Consequently the class `c₁(𝒪(D_p))` is the same for all parameters in one path component of `P`
-  (`TauCeti.lineFirstChernClass_tubeDivisorCore_tubeSlice_eq_of_joined`), with no compactness of
-  `P`: pulled back along a path, the family lives over the compact interval. A continuously moving
-  cycle keeps the class of its line.
-* Along a continuous map `r : P' → P` of compact parameter spaces, such as the inclusion of a
-  refinement, the family pulls back to the framed tubes `tubeBaseChange (T i) r` of `X × P'`
-  (`TauCeti.IsFramedTube.tubeBaseChange`), whose universal divisor line has the class pulled back
-  along `X × P' → X × P`
-  (`TauCeti.singularCohomologyMap_prodMap_lineFirstChernClass_tubeDivisorCore`).
+* At each parameter $`p`, the slices $`\operatorname{tubeSlice}(T(i), p)`, sending $`(x, v)` to the
+  first component of $`T(i)((x, p), v)`, are framed tubes of $`X` around the cores of $`D_p`
+  ({name}`TauCeti.IsFramedTube.tubeSlice`), and the restriction of the universal divisor line to
+  $`X \times \{p\}` has the class of the line of $`D_p` when $`P` is compact and Hausdorff:
+  $`c_1(\mathcal{O}(D))|_{X \times \{p\}} = c_1(\mathcal{O}(D_p))`
+  ({forward}`TauCeti.singularCohomologyMap_prodMk_lineFirstChernClass_tubeDivisorCore`).
+* Consequently the class $`c_1(\mathcal{O}(D_p))` is the same for all parameters in one path
+  component of $`P` ({forward}`TauCeti.lineFirstChernClass_tubeDivisorCore_tubeSlice_eq_of_joined`),
+  with no compactness of $`P`: pulled back along a path, the family lives over the compact interval.
+  A continuously moving cycle keeps the class of its line.
+* Along a continuous map $`r : P' \to P` of compact parameter spaces, such as the inclusion of a
+  refinement, the family pulls back to the framed tubes $`\operatorname{tubeBaseChange}(T(i), r)` of
+  $`X \times P'` ({name}`TauCeti.IsFramedTube.tubeBaseChange`), whose universal divisor line has the
+  class pulled back along $`X \times P' \to X \times P`
+  ({forward}`TauCeti.singularCohomologyMap_prodMap_lineFirstChernClass_tubeDivisorCore`).
 
 ## Main results
 
-* `TauCeti.singularCohomologyMap_prodMk_lineFirstChernClass_tubeDivisorCore`: the universal divisor
-  line restricts on `X × {p}` to the class of the line of `D_p`.
-* `TauCeti.lineFirstChernClass_tubeDivisorCore_tubeSlice_eq_of_joined`: the class of the line of
-  `D_p` is constant along paths in `P`.
-* `TauCeti.singularCohomologyMap_prodMap_lineFirstChernClass_tubeDivisorCore`: the universal divisor
-  line is compatible with pullback of parameters.
+* {forward}`TauCeti.singularCohomologyMap_prodMk_lineFirstChernClass_tubeDivisorCore`: the universal
+  divisor line restricts on $`X \times \{p\}` to the class of the line of $`D_p`.
+* {forward}`TauCeti.lineFirstChernClass_tubeDivisorCore_tubeSlice_eq_of_joined`: the class of the
+  line of $`D_p` is constant along paths in $`P`.
+* {forward}`TauCeti.singularCohomologyMap_prodMap_lineFirstChernClass_tubeDivisorCore`: the
+  universal divisor line is compatible with pullback of parameters.
 
 ## References
 
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609 (the universal divisor line over the configuration spaces).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §6 and §12 (the Thom class of a tube and the Poincaré dual of a zero set).
 -/
 
@@ -75,11 +80,12 @@ variable {X P P' : Type} [TopologicalSpace X] [T2Space X] [TopologicalSpace P] {
   (h : ∀ i, IsFramedTube (F i) (T i)) (hT : ∀ i q, (T i q).2 = q.1.2)
   (hd : Pairwise (Disjoint on fun i ↦ range (T i))) (m : ι → ℕ)
 
-/-- **The universal divisor line restricts on fibres to the divisor lines of the slices.** Let
-`T i` be framed tubes of `X × P` preserving the parameter, with pairwise disjoint images, and
-`𝒪(D)` the line of their cores, weighted by `m i`. At each parameter `p`, the restriction of
-`c₁(𝒪(D))` to `X × {p}` is the class of the line `𝒪(D_p)` of the cores of the slices of the
-`T i` at `p`, with the same weights. -/
+/-- *The universal divisor line restricts on fibres to the divisor lines of the slices.* Let $`T(i)`
+be framed tubes of $`X \times P` preserving the parameter, with pairwise disjoint images, and
+$`\mathcal{O}(D)` the line of their cores, weighted by $`m(i)`. At each parameter {lean}`p`, the
+restriction of $`c_1(\mathcal{O}(D))` to $`X \times \{p\}` is the class of the line
+$`\mathcal{O}(D_p)` of the cores of the slices of the $`T(i)` at {lean}`p`, with the same weights.
+-/
 theorem singularCohomologyMap_prodMk_lineFirstChernClass_tubeDivisorCore [T2Space P]
     [CompactSpace P] (p : P) :
     TopCat.singularCohomologyMap (TopCat.ofHom ⟨fun x : X ↦ (x, p), by fun_prop⟩) 2
@@ -97,10 +103,10 @@ theorem singularCohomologyMap_prodMk_lineFirstChernClass_tubeDivisorCore [T2Spac
     fun i ↦ (range_tubeSlice (hT i) p).superset
 
 include hd in
-/-- **The class of the divisor line is constant along paths of parameters.** For framed tubes
-`T i` of `X × P` preserving the parameter, with pairwise disjoint images, the lines of the cycles
-`D_p` and `D_q` of the slices at two parameters joined by a path have the same first Chern
-class. -/
+/-- *The class of the divisor line is constant along paths of parameters.* For framed tubes $`T(i)`
+of $`X \times P` preserving the parameter, with pairwise disjoint images, the lines of the cycles
+$`D_p` and $`D_q` of the slices at two parameters joined by a path have the same first Chern class.
+-/
 theorem lineFirstChernClass_tubeDivisorCore_tubeSlice_eq_of_joined {p q : P} (hpq : Joined p q) :
     lineFirstChernClass ℂ
         (tubeDivisorCore (fun i ↦ (h i).tubeSlice (hT i) p)
@@ -148,11 +154,11 @@ theorem lineFirstChernClass_tubeDivisorCore_tubeSlice_eq_of_joined {p q : P} (hp
       map_one_left := fun x ↦ by simp }
   rw [TopCat.Homotopy.congr_singularCohomologyMap H]
 
-/-- **The universal divisor line is compatible with pullback of parameters.** Let `T i` be framed
-tubes of `X × P` preserving the parameter, with pairwise disjoint images, and `r : P' → P` a
-continuous map of compact parameter spaces. Then `X × P' → X × P` pulls the class of the line of
-the cores of the `T i` back to the class of the line of the cores of their pullbacks along `r`,
-with the same weights. -/
+/-- *The universal divisor line is compatible with pullback of parameters.* Let $`T(i)` be framed
+tubes of $`X \times P` preserving the parameter, with pairwise disjoint images, and $`r : P' \to P`
+a continuous map of compact parameter spaces. Then $`X \times P' \to X \times P` pulls the class of
+the line of the cores of the $`T(i)` back to the class of the line of the cores of their pullbacks
+along {lean}`r`, with the same weights. -/
 theorem singularCohomologyMap_prodMap_lineFirstChernClass_tubeDivisorCore [T2Space P]
     [CompactSpace P] [TopologicalSpace P'] [T2Space P'] [CompactSpace P'] (r : C(P', P)) :
     TopCat.singularCohomologyMap (TopCat.ofHom ((ContinuousMap.id X).prodMap r)) 2

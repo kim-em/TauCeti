@@ -7,47 +7,55 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The codifferential of complex-valued forms
 
-On an oriented Riemannian manifold `M` of dimension `m = k + 1 + l` with a smooth metric, the
-codifferential of real-valued smooth forms `d* = (-1) ^ (m (k + 2) + 1) ⋆ d ⋆`
-(`TauCeti.SmoothForm.codifferential`) extends complex-linearly to complex-valued smooth forms,
-acting on real and imaginary parts: `d*(α + i β) = d*α + i d*β`
-(`TauCeti.SmoothForm.complexCodifferential`). It is given by the same formula
-`(-1) ^ (m (k + 2) + 1) ⋆ d ⋆` with the complex-linear Hodge star
-(`TauCeti.SmoothForm.complexHodgeStar`) and the exterior derivative of complex-valued forms
-(`TauCeti.SmoothForm.complexCodifferential_apply`). It squares to zero, does not depend on the
-orientation, commutes with conjugation of the coefficients, and satisfies the sign identities
-`⋆d*β = (-1) ^ (k + 1) d⋆β` and `⋆dα = (-1) ^ (k + 1) d*⋆α` of the real codifferential.
+On an oriented Riemannian manifold $`M` of dimension $`m = k + 1 + l` with a smooth metric, the
+codifferential of real-valued smooth forms $`d^* = (-1)^{m(k + 2) + 1} \star d \star`
+({name}`TauCeti.SmoothForm.codifferential`) extends complex-linearly to complex-valued smooth forms,
+acting on real and imaginary parts: $`d\cdot(\alpha + i(\beta)) = d\cdot\alpha + i(d)\cdot\beta`
+({forward}`TauCeti.SmoothForm.complexCodifferential`). It is given by the same formula
+$`(-1)^{m(k + 2) + 1} \star d \star` with the complex-linear Hodge star
+({name}`TauCeti.SmoothForm.complexHodgeStar`) and the exterior derivative of complex-valued forms
+({forward}`TauCeti.SmoothForm.complexCodifferential_apply`). It squares to zero, does not depend on
+the orientation, commutes with conjugation of the coefficients, and satisfies the sign identities
+$`\star d^* \beta = (-1)^{k + 1} d \star \beta` and
+$`\star d \alpha = (-1)^{k + 1} d^* \star \alpha` of the real codifferential.
 
-On a complex manifold with a Hermitian metric, `d = ∂ + ∂bar` splits by bidegree, and the formal
-adjoint `∂bar* = -⋆ ∂ ⋆` of `∂bar` is the component of `d*` of type `(p, q - 1)` on forms of type
-`(p, q)` (Demailly, Chapter VI, §5); the operators `d*` and `⋆` of that formula are the ones
-defined here.
+On a complex manifold with a Hermitian metric, $`d = \partial + \bar\partial` splits by bidegree,
+and the formal adjoint $`\bar\partial^* = -\star \partial \star` of $`\bar\partial` is the component
+of $`d^*` of type $`(p, q - 1)` on forms of type $`(p, q)` (Demailly, Chapter VI, §5); the operators
+$`d^*` and $`\star` of that formula are the ones defined here.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.complexCodifferential o hkl`: the codifferential of complex-valued smooth
-  `(k + 1)`-forms.
+* {forward}`TauCeti.SmoothForm.complexCodifferential` applied to $`o` and $`hkl`: the codifferential
+  of complex-valued smooth $`(k + 1)`-forms.
 
 ## Main results
 
-* `TauCeti.SmoothForm.complexCodifferential_mapCoeff_ofRealCLM`,
-  `TauCeti.SmoothForm.mapCoeff_reCLM_complexCodifferential`,
-  `TauCeti.SmoothForm.mapCoeff_imCLM_complexCodifferential`: it extends the real codifferential and
-  acts on real and imaginary parts.
-* `TauCeti.SmoothForm.complexCodifferential_apply`: `d* = (-1) ^ (m (k + 2) + 1) ⋆ d ⋆`.
-* `TauCeti.SmoothForm.complexHodgeStar_complexCodifferential`: `⋆d*β = (-1) ^ (k + 1) d⋆β`.
-* `TauCeti.SmoothForm.complexHodgeStar_mextDeriv`: `⋆dα = (-1) ^ (k + 1) d*⋆α`.
-* `TauCeti.SmoothForm.complexCodifferential_complexCodifferential`: `d* d* = 0`.
+* {forward}`TauCeti.SmoothForm.complexCodifferential_mapCoeff_ofRealCLM`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_reCLM_complexCodifferential`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_imCLM_complexCodifferential`: it extends the real
+  codifferential and acts on real and imaginary parts.
+* {forward}`TauCeti.SmoothForm.complexCodifferential_apply`:
+  $`d^* = (-1)^{m(k + 2) + 1} \star d \star`.
+* {forward}`TauCeti.SmoothForm.complexHodgeStar_complexCodifferential`:
+  $`\star d^* \beta = (-1)^{k + 1} d \star \beta`.
+* {forward}`TauCeti.SmoothForm.complexHodgeStar_mextDeriv`:
+  $`\star d \alpha = (-1)^{k + 1} d^* \star \alpha`.
+* {forward}`TauCeti.SmoothForm.complexCodifferential_complexCodifferential`: $`d^* d^* = 0`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, §5 and §7 (the
-  codifferential of complex-valued forms and the formal adjoints of `∂` and `∂bar`).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, §5 and §7 (the
+  codifferential of complex-valued forms and the formal adjoints of $`\partial` and
+  $`\bar\partial`).
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2.
 -/
 
@@ -65,9 +73,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {m k l : ℕ}
 
-/-- The **codifferential of complex-valued smooth `(k + 1)`-forms** on an oriented Riemannian
-manifold of dimension `m = k + 1 + l`: the complexification `d*(α + i β) = d*α + i d*β` of the
-codifferential of real-valued forms. -/
+/-- The *codifferential of complex-valued smooth $`(k + 1)`-forms* on an oriented Riemannian
+manifold of dimension $`m = k + 1 + l`: the complexification
+$`d\cdot(\alpha + i(\beta)) = d\cdot\alpha + i(d)\cdot\beta` of the codifferential of real-valued
+forms. -/
 def complexCodifferential (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) :
     SmoothForm I M ℂ (k + 1) →ₗ[ℂ] SmoothForm I M ℂ k :=
   complexifyLinearMap (codifferential o hkl)
@@ -86,7 +95,7 @@ theorem complexCodifferential_mapCoeff_ofRealCLM (o : Manifold.Orientation I M (
       mapCoeff Complex.ofRealCLM (codifferential o hkl α) :=
   complexifyLinearMap_mapCoeff_ofRealCLM _ α
 
-/-- The real part of `d*β` is the codifferential of the real part of `β`. -/
+/-- The real part of $`d\cdot\beta` is the codifferential of the real part of {lean}`β`. -/
 @[simp]
 theorem mapCoeff_reCLM_complexCodifferential (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (β : SmoothForm I M ℂ (k + 1)) :
@@ -94,7 +103,8 @@ theorem mapCoeff_reCLM_complexCodifferential (o : Manifold.Orientation I M (Fin 
       codifferential o hkl (mapCoeff Complex.reCLM β) :=
   mapCoeff_reCLM_complexifyLinearMap _ β
 
-/-- The imaginary part of `d*β` is the codifferential of the imaginary part of `β`. -/
+/-- The imaginary part of $`d\cdot\beta` is the codifferential of the imaginary part of {lean}`β`.
+-/
 @[simp]
 theorem mapCoeff_imCLM_complexCodifferential (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (β : SmoothForm I M ℂ (k + 1)) :
@@ -109,7 +119,7 @@ theorem mapCoeff_conj_complexCodifferential (o : Manifold.Orientation I M (Fin m
       complexCodifferential o hkl (mapCoeff (Complex.conjCLE : ℂ →L[ℝ] ℂ) β) :=
   mapCoeff_conj_complexifyLinearMap _ β
 
-/-- The codifferential of complex-valued forms is `(-1) ^ (m (k + 2) + 1) ⋆ d ⋆`, for the
+/-- The codifferential of complex-valued forms is $`(-1)^{m(k + 2) + 1} \star d \star`, for the
 complex-linear Hodge star. -/
 theorem complexCodifferential_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     (hlk : l + 1 + k = m) (β : SmoothForm I M ℂ (k + 1)) :
@@ -125,8 +135,8 @@ theorem complexCodifferential_neg_orientation (o : Manifold.Orientation I M (Fin
     (hkl : k + 1 + l = m) : complexCodifferential (-o) hkl = complexCodifferential o hkl := by
   rw [complexCodifferential_def, complexCodifferential_def, codifferential_neg_orientation]
 
-/-- **The Hodge star of the codifferential**: `⋆d*β = (-1) ^ (k + 1) d⋆β` for a complex-valued
-`(k + 1)`-form `β`. -/
+/-- *The Hodge star of the codifferential*: $`\star d^* \beta = (-1)^{k + 1} d \star \beta` for a
+complex-valued $`(k + 1)`-form {lean}`β`. -/
 theorem complexHodgeStar_complexCodifferential (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (hkl' : k + (l + 1) = m) (β : SmoothForm I M ℂ (k + 1)) :
     complexHodgeStar o hkl' (complexCodifferential o hkl β) =
@@ -135,8 +145,8 @@ theorem complexHodgeStar_complexCodifferential (o : Manifold.Orientation I M (Fi
     (by simp [hodgeStar_codifferential o hkl hkl', ← mextDerivₗ_mapCoeff])
     (by simp [hodgeStar_codifferential o hkl hkl', ← mextDerivₗ_mapCoeff])
 
-/-- **The Hodge star of the exterior derivative**: `⋆dα = (-1) ^ (k + 1) d*⋆α` for a
-complex-valued `k`-form `α`. -/
+/-- *The Hodge star of the exterior derivative*: $`\star d \alpha = (-1)^{k + 1} d^* \star \alpha`
+for a complex-valued {lean}`k`-form {lean}`α`. -/
 theorem complexHodgeStar_mextDeriv (o : Manifold.Orientation I M (Fin m)) (hkl : k + (l + 1) = m)
     (hlk : l + 1 + k = m) (hkl' : k + 1 + l = m) (α : SmoothForm I M ℂ k) :
     complexHodgeStar o hkl' (mextDerivₗ I k α) =
@@ -145,7 +155,7 @@ theorem complexHodgeStar_mextDeriv (o : Manifold.Orientation I M (Fin m)) (hkl :
     (by simp [← mextDerivₗ_mapCoeff, hodgeStar_mextDeriv o hkl hlk hkl'])
     (by simp [← mextDerivₗ_mapCoeff, hodgeStar_mextDeriv o hkl hlk hkl'])
 
-/-- **The codifferential of complex-valued forms squares to zero.** -/
+/-- *The codifferential of complex-valued forms squares to zero.* -/
 @[simp]
 theorem complexCodifferential_complexCodifferential {l' : ℕ}
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) (hkl' : k + 1 + 1 + l' = m)

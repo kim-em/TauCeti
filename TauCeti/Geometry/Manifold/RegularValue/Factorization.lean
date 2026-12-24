@@ -11,44 +11,47 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions of a map near its regular points
 
-Let `F : M → V` be a map from a boundaryless manifold to a finite-dimensional space, `C^n` with
-`n ≠ 0`, and let `x` be a regular point of `F`, so that `dF_x` is surjective. Read in a chart at
-`x`, the implicit function theorem straightens `F` into a linear projection. Two consequences are
-recorded here.
+Let $`F : M \to V` be a map from a boundaryless manifold to a finite-dimensional space, $`C^n` with
+$`n \ne 0`, and let $`x` be a regular point of $`F`, so that $`dF_x` is surjective. Read in a chart
+at $`x`, the implicit function theorem straightens $`F` into a linear projection. Two consequences
+are recorded here.
 
-* `F` is open at `x`: it maps the neighbourhoods of `x` onto the neighbourhoods of `F x`.
+* $`F` is open at $`x`: it maps the neighbourhoods of $`x` onto the neighbourhoods of $`F(x)`.
   Consequently the regular values in the image of a closed map, such as a proper map, form an
   open set.
-* A `C^n` function `g` on `M` whose differential vanishes on the kernel of `dF` at every point near
-  `x` is, near `x`, a function `h ∘ F` of `F`, with `h` of class `C^n` at `F x`. The kernel of `dF`
-  is the tangent space of the level sets of `F`, so this says that a function which is stationary
-  along the level sets of `F` is locally a function of `F`.
+* A $`C^n` function $`g` on $`M` whose differential vanishes on the kernel of $`dF` at every point
+  near $`x` is, near $`x`, a function $`h \circ F` of $`F`, with $`h` of class $`C^n` at $`F(x)`.
+  The kernel of $`dF` is the tangent space of the level sets of $`F`, so this says that a function
+  which is stationary along the level sets of $`F` is locally a function of $`F`.
 
-Globally such a `g` is only constant on the connected components of the level sets. On an open set
-of regular points whose fibres are connected, the local factors glue to a single function of `F`,
-which is `C^n` at every value of `F` there.
+Globally such a $`g` is only constant on the connected components of the level sets. On an open set
+of regular points whose fibres are connected, the local factors glue to a single function of $`F`,
+which is $`C^n` at every value of $`F` there.
 
-For a completely integrable system `F` on a symplectic manifold, the functions whose differentials
-vanish on `ker dF` at regular points are those in involution with every component of `F`, and the
+For a completely integrable system $`F` on a symplectic manifold, the functions whose differentials
+vanish on $`\ker dF` at regular points are those in involution with every component of $`F`, and the
 results below say that such a function is a function of the integrals.
 
 ## Main results
 
-* `TauCeti.IsRegularPoint.map_nhds_eq`: a map is open at its regular points.
-* `TauCeti.isOpen_range_inter_setOf_isRegularValue`: the regular values in the image of a closed
-  map form an open set.
-* `TauCeti.IsRegularPoint.exists_eventuallyEq_comp_of_ker_mfderiv_le`: near a regular point of `F`,
-  a function whose differential vanishes on `ker dF` is a `C^n` function of `F`.
-* `TauCeti.exists_eqOn_comp_of_ker_mfderiv_le`: on an open set of regular points with
-  preconnected fibres, such a function is a single function of `F`.
+* {forward}`TauCeti.IsRegularPoint.map_nhds_eq`: a map is open at its regular points.
+* {forward}`TauCeti.isOpen_range_inter_setOf_isRegularValue`: the regular values in the image of a
+  closed map form an open set.
+* {forward}`TauCeti.IsRegularPoint.exists_eventuallyEq_comp_of_ker_mfderiv_le`: near a regular point
+  of $`F`, a function whose differential vanishes on $`\ker dF` is a $`C^n` function of $`F`.
+* {forward}`TauCeti.exists_eqOn_comp_of_ker_mfderiv_le`: on an open set of regular points with
+  preconnected fibres, such a function is a single function of $`F`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 4 (the rank theorem and the local structure of submersions).
 -/
 
@@ -68,9 +71,9 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {F : M → V} {g : M → W} {x : M} {n : ℕ∞ω}
 
 omit [IsManifold I 1 M] in
-/-- **A map is open at a regular point.** On a boundaryless manifold, a map into a
-finite-dimensional space which is `C^n`, `n ≠ 0`, at a regular point `x` sends the neighbourhoods
-of `x` onto the neighbourhoods of its value. -/
+/-- *A map is open at a regular point.* On a boundaryless manifold, a map into a finite-dimensional
+space which is $`C^n`, $`n \ne 0`, at a regular point {lean}`x` sends the neighbourhoods of
+{lean}`x` onto the neighbourhoods of its value. -/
 theorem IsRegularPoint.map_nhds_eq (hreg : IsRegularPoint I 𝓘(𝕜, V) F x)
     (hF : ContMDiffAt I 𝓘(𝕜, V) n F x) (hn : n ≠ 0) : map F (𝓝 x) = 𝓝 (F x) := by
   have : CompleteSpace V := FiniteDimensional.completeSpace 𝕜 V
@@ -84,10 +87,10 @@ theorem IsRegularPoint.map_nhds_eq (hreg : IsRegularPoint I 𝓘(𝕜, V) F x)
   rw [map_congr hFe, ← map_map, map_extChartAt_nhds_of_boundaryless, hmap, comp_apply,
     extChartAt_to_inv]
 
-/-- **The regular values in the image of a closed map form an open set.** On a boundaryless
-manifold, for a `C^n` map `F` into a finite-dimensional space, `1 ≤ n`, which is a closed map, for
-instance a proper map, the values of `F` which are regular values form an open set: the regular
-values form an open set, and `F` is open at the points over them. -/
+/-- *The regular values in the image of a closed map form an open set.* On a boundaryless manifold,
+for a $`C^n` map {lean}`F` into a finite-dimensional space, $`1 \le n`, which is a closed map, for
+instance a proper map, the values of {lean}`F` which are regular values form an open set: the
+regular values form an open set, and {lean}`F` is open at the points over them. -/
 theorem isOpen_range_inter_setOf_isRegularValue (hF : ContMDiff I 𝓘(𝕜, V) n F) (hn : 1 ≤ n)
     (hcl : IsClosedMap F) : IsOpen (range F ∩ {c | IsRegularValue I 𝓘(𝕜, V) F c}) := by
   refine isOpen_iff_mem_nhds.2 fun c ⟨⟨x, hx⟩, hc⟩ ↦ ?_
@@ -98,11 +101,12 @@ theorem isOpen_range_inter_setOf_isRegularValue (hF : ContMDiff I 𝓘(𝕜, V) 
   exact Filter.inter_mem hrange
     ((isOpen_setOf_isRegularValue_of_isClosedMap hF hn hcl).mem_nhds hc)
 
-/-- **A function whose differential kills the kernel of `dF` is locally a function of `F`.** Let
-`F` be a map from a boundaryless manifold to a finite-dimensional space, `C^n` (`n ≠ 0`) at a
-regular point `x`, and let `g` be `C^n` at `x`. If at every point near `x` the differential of `g`
-vanishes on the kernel of the differential of `F`, then near `x` the function `g` is `h ∘ F` for a
-function `h` which is `C^n` at `F x`. -/
+/-- *A function whose differential kills the kernel of $`dF` is locally a function of {lean}`F`.*
+Let {lean}`F` be a map from a boundaryless manifold to a finite-dimensional space, $`C^n`
+($`n \ne 0`) at a regular point {lean}`x`, and let {lean}`g` be $`C^n` at {lean}`x`. If at every
+point near {lean}`x` the differential of {lean}`g` vanishes on the kernel of the differential of
+{lean}`F`, then near {lean}`x` the function {lean}`g` is $`h \circ F` for a function $`h` which is
+$`C^n` at {lean}`F x`. -/
 theorem IsRegularPoint.exists_eventuallyEq_comp_of_ker_mfderiv_le
     (hreg : IsRegularPoint I 𝓘(𝕜, V) F x) (hF : ContMDiffAt I 𝓘(𝕜, V) n F x)
     (hg : ContMDiffAt I 𝓘(𝕜, W) n g x) (hn : n ≠ 0)
@@ -145,15 +149,16 @@ theorem IsRegularPoint.exists_eventuallyEq_comp_of_ker_mfderiv_le
   have hyy : (extChartAt I x).symm (extChartAt I x y) = y := (extChartAt I x).left_inv hy
   simpa only [comp_apply, hyy] using hyh
 
-/-- **A function whose differential kills the kernel of `dF` is a function of `F` on a set with
-connected fibres.** Let `U` be an open set of regular points of a map `F` from a boundaryless
-manifold to a finite-dimensional space, and let `F` and `g` be `C^n` (`n ≠ 0`) on `U`. If at each
-point of `U` the differential of `g` vanishes on the kernel of the differential of `F`, and every
-fibre `U ∩ F ⁻¹' {c}` of `F` in `U` is preconnected, then on `U` the function `g` is `h ∘ F` for a
-single function `h` which is `C^n` at every value of `F` on `U`.
+/-- *A function whose differential kills the kernel of $`dF` is a function of {lean}`F` on a set
+with connected fibres.* Let {lean}`U` be an open set of regular points of a map {lean}`F` from a
+boundaryless manifold to a finite-dimensional space, and let {lean}`F` and {lean}`g` be $`C^n`
+($`n \ne 0`) on {lean}`U`. If at each point of {lean}`U` the differential of {lean}`g` vanishes on
+the kernel of the differential of {lean}`F`, and every fibre {forward_lean}`U ∩ F ⁻¹' {c}` of
+{lean}`F` in {lean}`U` is preconnected, then on {lean}`U` the function {lean}`g` is $`h \circ F` for
+a single function $`h` which is $`C^n` at every value of {lean}`F` on {lean}`U`.
 
-Connectedness of the fibres is needed: on a disconnected fibre `g` may take a different constant
-value on each component. -/
+Connectedness of the fibres is needed: on a disconnected fibre {lean}`g` may take a different
+constant value on each component. -/
 theorem exists_eqOn_comp_of_ker_mfderiv_le {U : Set M} (hU : IsOpen U)
     (hreg : ∀ y ∈ U, IsRegularPoint I 𝓘(𝕜, V) F y) (hF : ContMDiffOn I 𝓘(𝕜, V) n F U)
     (hg : ContMDiffOn I 𝓘(𝕜, W) n g U) (hn : n ≠ 0)

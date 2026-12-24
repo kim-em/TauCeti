@@ -9,20 +9,22 @@ public import TauCeti.Geometry.Manifold.Orientation.Cover.Basic
 public import TauCeti.Geometry.Manifold.Topology
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.FundamentalGroup
 
+set_option doc.verso true
+
 /-!
 # Orientability from the fundamental group
 
 A connected manifold is orientable if its fundamental group has no subgroup of index two.
 This is the tangent-bundle case of
-`TauCeti.VectorBundleOrientation.nonempty_of_forall_index_ne_two`.
+{name}`TauCeti.VectorBundleOrientation.nonempty_of_forall_index_ne_two`.
 In particular, simply connected manifolds are orientable, including manifolds with boundary or
 corners. No separation assumption on the manifold is needed.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, GTM 218, Springer, 2013,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, GTM 218, Springer, 2013,
   Chapter 15, The Orientation Covering.
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.32
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.32
   (the number of sheets is the index of the induced subgroup).
 -/
 

@@ -8,21 +8,25 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of a partition-of-unity sum at a common zero
 
-Let `φ` be a smooth partition of unity on a set `s`, subordinate to sets `U i`, and let `ρ i` be
-real functions which vanish at a point `q ∈ s` whenever `q ∈ U i`. Near `q` the sum
-`∑ᶠ i, φ i • ρ i` is the finite sum over the indices `i` with `q` in the topological support of
-`φ i`, and since every such `ρ i` vanishes at `q`, its differential at `q` is
-`∑ φ i q • dρ_i`. So if every `dρ_i` with `q ∈ U i` is positive on a tangent vector `v`, so is the
-differential of the sum (`SmoothPartitionOfUnity.mvfderiv_finsum_smul_pos`). This is how local
-defining functions of a hypersurface glue to a global one.
+Let $`\varphi` be a smooth partition of unity on a set $`s`, subordinate to sets $`U i`, and let
+$`\rho i` be real functions which vanish at a point $`q \in s` whenever $`q \in U i`. Near $`q` the
+sum $`\sum_i \varphi i \cdot \rho i` is the finite sum over the indices $`i` with $`q` in the
+topological support of $`\varphi i`, and since every such $`\rho i` vanishes at $`q`, its
+differential at $`q` is $`\sum \varphi i(q) \cdot d\rho_i`. So if every $`d\rho_i` with $`q \in U i`
+is positive on a tangent vector $`v`, so is the differential of the sum
+({forward}`SmoothPartitionOfUnity.mvfderiv_finsum_smul_pos`). This is how local defining functions
+of a hypersurface glue to a global one.
 
 ## Main results
 
-* `SmoothPartitionOfUnity.mvfderiv_finsum_smul_pos`: positivity of the glued differential.
+* {forward}`SmoothPartitionOfUnity.mvfderiv_finsum_smul_pos`: positivity of the glued differential.
 -/
 
 public section
@@ -35,10 +39,10 @@ namespace SmoothPartitionOfUnity
 variable {ι E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The glued differential at a common zero.** Let `φ` be a smooth partition of unity on a set
-`s` subordinate to `U`, let `q ∈ s`, and let `ρ i` be differentiable at `q` and vanish there
-whenever `q ∈ U i`. If `dρ_i (v) > 0` for every such `i`, then the differential of
-`∑ᶠ i, φ i • ρ i` at `q` is positive on `v`. -/
+/-- *The glued differential at a common zero.* Let {lean}`φ` be a smooth partition of unity on a set
+{lean}`s` subordinate to {lean}`U`, let $`q \in s`, and let $`\rho i` be differentiable at {lean}`q`
+and vanish there whenever $`q \in U i`. If $`d\rho_i(v) > 0` for every such $`i`, then the
+differential of $`\sum_i \varphi i \cdot \rho i` at {lean}`q` is positive on {lean}`v`. -/
 theorem mvfderiv_finsum_smul_pos {s : Set M} {φ : SmoothPartitionOfUnity ι I M s}
     {U : ι → Set M} (hφ : φ.IsSubordinate U) {q : M} (hq : q ∈ s) {ρ : ι → M → ℝ}
     {v : TangentSpace I q}

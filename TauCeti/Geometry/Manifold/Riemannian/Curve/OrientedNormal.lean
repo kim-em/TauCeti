@@ -11,32 +11,37 @@ public import Mathlib.Analysis.InnerProductSpace.TwoDim
 public import Mathlib.Analysis.Normed.Module.Normalize
 import TauCeti.Geometry.Manifold.Riemannian.Orientation.Preserving
 import TauCeti.Geometry.Manifold.Riemannian.Orientation.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented unit normal of a curve on a surface
 
-On an oriented Riemannian surface, the oriented unit normal of a curve `γ` is its velocity rotated
-by `+π/2` in the oriented tangent plane and divided by its speed, `ν = J γ' / ‖γ'‖`. At regular
-points it is a unit vector orthogonal to the velocity, and the oriented area of the pair
-`(γ', ν)` is the speed, so `ν` points to the left of `γ` with respect to the orientation. Along a
-positively oriented boundary curve of a domain it is the inward normal. It vanishes where the
-velocity does, and reversing the curve reverses it.
+On an oriented Riemannian surface, the oriented unit normal of a curve $`\gamma` is its velocity
+rotated by $`+\pi/2` in the oriented tangent plane and divided by its speed,
+$`\nu = J \gamma' / \|\gamma'\|`. At regular points it is a unit vector orthogonal to the velocity,
+and the oriented area of the pair $`(\gamma', \nu)` is the speed, so $`\nu` points to the left of
+$`\gamma` with respect to the orientation. Along a positively oriented boundary curve of a domain it
+is the inward normal. It vanishes where the velocity does, and reversing the curve reverses it.
 
 ## Main results
 
-* `TauCeti.Manifold.orientedUnitNormal`: the oriented unit normal `J γ' / ‖γ'‖`.
-* `TauCeti.Manifold.norm_orientedUnitNormal` and
-  `TauCeti.Manifold.inner_orientedUnitNormal_curveVelocity`: at a regular point it is a unit
-  vector orthogonal to the velocity.
-* `TauCeti.Manifold.riemannianVolumeForm_curveVelocity_orientedUnitNormal`: the oriented area of
-  the velocity and the normal is the speed.
-* `TauCeti.Manifold.orientedUnitNormal_comp`: reparametrization multiplies the normal by the
-  sign of the derivative.
-* `TauCeti.Manifold.orientedUnitNormal_comp_const_sub`: reversing the curve reverses the normal.
+* {forward}`TauCeti.Manifold.orientedUnitNormal`: the oriented unit normal
+  $`J \gamma' / \|\gamma'\|`.
+* {forward}`TauCeti.Manifold.norm_orientedUnitNormal` and
+  {forward}`TauCeti.Manifold.inner_orientedUnitNormal_curveVelocity`: at a regular point it is a
+  unit vector orthogonal to the velocity.
+* {forward}`TauCeti.Manifold.riemannianVolumeForm_curveVelocity_orientedUnitNormal`: the oriented
+  area of the velocity and the normal is the speed.
+* {forward}`TauCeti.Manifold.orientedUnitNormal_comp`: reparametrization multiplies the normal by
+  the sign of the derivative.
+* {forward}`TauCeti.Manifold.orientedUnitNormal_comp_const_sub`: reversing the curve reverses the
+  normal.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 9 (Gauss–Bonnet).
 -/
 
@@ -53,15 +58,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (TangentSpace I : M → Type _)]
 
-/-- The **oriented unit normal** `J γ' / ‖γ'‖` of a curve `γ` on an oriented surface: its
-normalized velocity rotated by `+π/2` in the oriented tangent plane. It is the zero vector where
-the velocity vanishes. -/
+/-- The *oriented unit normal* $`J \gamma' / \|\gamma'\|` of a curve {lean}`γ` on an oriented
+surface: its normalized velocity rotated by $`+\pi/2` in the oriented tangent plane. It is the zero
+vector where the velocity vanishes. -/
 def orientedUnitNormal (o : Orientation I M (Fin 2)) (γ : ℝ → M) (t : ℝ) :
     TangentSpace I (γ t) :=
   letI := o.fact_finrank_tangentSpace (γ t)
   (o.orientationAt (γ t)).rightAngleRotation (NormedSpace.normalize (curveVelocity I γ t))
 
-/-- The defining formula for `orientedUnitNormal`. -/
+/-- The defining formula for {name}`orientedUnitNormal`. -/
 theorem orientedUnitNormal_apply (o : Orientation I M (Fin 2)) (γ : ℝ → M) (t : ℝ) :
     orientedUnitNormal o γ t =
       (letI := o.fact_finrank_tangentSpace (γ t);
@@ -92,7 +97,7 @@ theorem orientedUnitNormal_eq_zero_iff (o : Orientation I M (Fin 2))
     NormedSpace.normalize_eq_zero_iff]
 
 /-- The oriented area of the velocity followed by the oriented unit normal is the speed. Thus at
-a regular point the pair `(γ', ν)` is a positively oriented basis of the tangent plane. -/
+a regular point the pair $`(\gamma', \nu)` is a positively oriented basis of the tangent plane. -/
 theorem riemannianVolumeForm_curveVelocity_orientedUnitNormal
     (o : Orientation I M (Fin 2)) (γ : ℝ → M) (t : ℝ) :
     riemannianVolumeForm o (γ t) ![curveVelocity I γ t, orientedUnitNormal o γ t] =
@@ -141,8 +146,8 @@ theorem _root_.Function.Periodic.orientedUnitNormal
   exact o.rightAngleRotation_tangentSpace_congr (hper t)
     (TauCeti.normalize_tangentSpace_congr (hper t) hper.curveVelocity_add)
 
-/-- A reparametrization with positive derivative at `t` does not change the oriented unit normal
-at `t`. -/
+/-- A reparametrization with positive derivative at {lean}`t` does not change the oriented unit
+normal at {lean}`t`. -/
 theorem orientedUnitNormal_comp_of_deriv_pos (o : Orientation I M (Fin 2)) {γ : ℝ → M} {φ : ℝ → ℝ}
     {t : ℝ} (hγ : MDifferentiableAt 𝓘(ℝ) I γ (φ t)) (hφ₀ : 0 < deriv φ t) :
     orientedUnitNormal o (γ ∘ φ) t = orientedUnitNormal o γ (φ t) := by

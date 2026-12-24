@@ -16,21 +16,21 @@ set_option doc.verso true
 
 Let $`f` be a smooth function on a compact boundaryless manifold $`M` and $`X` a pseudo-gradient
 field adapted to $`f`. Fix a family $`c : \iota \to \mathbb{R}` of levels of $`f`. The trajectories
-from $`p` to $`r` are recorded on the levels of $`c` strictly between `f r` and `f p`, as families
-of points `w : c ⁻¹' (f r, f p) → M`
+from $`p` to $`r` are recorded on the levels of $`c` strictly between $`f(r)` and $`f(p)`, as
+families of points $`w : c^{-1}((f(r), f(p))) \to M`
 ({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`), and so are the broken trajectories
 ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`). When $`f` is a Morse
 function, $`X` satisfies the Morse–Smale condition, $`c` is a countable family of regular values and
 $`p \ne r`, the records of broken trajectories form the compactified space of trajectories
 $`\mathcal{M}(p, r)`, the closure of the records of unbroken ones
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`).
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.Compactification")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`).
 
 This file equips these spaces with their composition maps. A record $`w_1` from $`p` to $`q` and a
 record $`w_2` from $`q` to $`r` are *concatenated* at $`q` ({forward}`TauCeti.concatLevelRecords`):
-on a level above `f q` the concatenation is $`w_1`, on a level below `f q` it is $`w_2`. A single
-family $`c` of levels serves all pairs of points, so that the levels on the two sides of `f q` are
-the levels from $`p` to $`r`. Concatenation needs that no level of $`c` is the level of $`q`, as
-when $`q` is a critical point and the levels are regular values. Then:
+on a level above $`f(q)` the concatenation is $`w_1`, on a level below $`f(q)` it is $`w_2`. A
+single family $`c` of levels serves all pairs of points, so that the levels on the two sides of
+$`f(q)` are the levels from $`p` to $`r`. Concatenation needs that no level of $`c` is the level of
+$`q`, as when $`q` is a critical point and the levels are regular values. Then:
 
 * concatenation is continuous ({forward}`TauCeti.continuous_concatLevelRecords`), strictly
   associative ({forward}`TauCeti.concatLevelRecords_assoc`), and the records from $`p` to $`p`, on
@@ -43,7 +43,8 @@ when $`q` is a critical point and the levels are regular values. Then:
 * every broken trajectory from $`p` to $`r \ne p` is either unbroken or the concatenation at its
   first breaking point $`q` of an unbroken trajectory from $`p` to $`q` and a broken trajectory from
   $`q` to $`r` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_union`);
-* if $`c` has a level strictly between `f q` and `f p`, no concatenation at $`q \ne r` is unbroken
+* if $`c` has a level strictly between $`f(q)` and $`f(p)`, no concatenation at $`q \ne r` is
+  unbroken
   ({forward}`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_notMem_morseTrajectoryRecords`).
 
 So when $`c` has a level between any two critical values, the broken trajectories from $`p` to
@@ -54,7 +55,9 @@ between the spaces of broken trajectories
 ({forward}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`), associative as well
 ({forward}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat_assoc`), these are the maps from which
 the composition maps of the compactified trajectory spaces of Barraud and Cornea are built, on which
-twisting chain systems (`TauCeti.TwistingChainSystem`) live.
+twisting chain systems
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.TwistingChainSystem")}`TauCeti.TwistingChainSystem`)
+live.
 
 ## Main definitions
 
@@ -73,8 +76,8 @@ twisting chain systems (`TauCeti.TwistingChainSystem`) live.
 * {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_union`: a broken
   trajectory is unbroken or a concatenation at its first breaking point.
 * {forward}`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_notMem_morseTrajectoryRecords`: if
-  $`q \ne r` and $`c` has a level strictly between `f q` and `f p`, concatenations at $`q` are not
-  unbroken.
+  $`q \ne r` and $`c` has a level strictly between $`f(q)` and $`f(p)`, concatenations at $`q` are
+  not unbroken.
 
 ## References
 
@@ -354,7 +357,7 @@ variable {p r : M} {c : ι → ℝ}
 /-- *Splitting a broken trajectory at its first breaking point.* Let no level of {lean}`c` be a
 critical value of {lean}`f`. A broken trajectory from {lean}`p` to {lean}`r` with at least two
 components, through the chain $`x 0 = p, x 1, \ldots, x (k + 2) = r`, is the concatenation at
-`q = x 1` of the unbroken trajectory from {lean}`p` to $`q` formed by its first component and the
+$`q = x(1)` of the unbroken trajectory from {lean}`p` to $`q` formed by its first component and the
 broken trajectory from $`q` to {lean}`r` formed by the others. -/
 private theorem mem_iUnion_image2_concatLevelRecords_of_chain {k : ℕ} {x : Fin (k + 2 + 1) → M}
     {z : Fin (k + 2) → M} {w : c ⁻¹' Ioo (f r) (f p) → M} (hx0 : x 0 = p)

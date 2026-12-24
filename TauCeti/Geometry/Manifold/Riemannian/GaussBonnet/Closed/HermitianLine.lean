@@ -10,28 +10,33 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 import TauCeti.Geometry.Manifold.Riemannian.Orientation.Preserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent bundle of an oriented Riemannian surface as a Hermitian line
 
-Let `V` be a smooth real vector bundle of rank two with fibre inner products and `J` a smooth
-field of skew-adjoint complex structures on it. Every metric connection `∇` on `V` is unitary: `J`
-is parallel. Indeed, for a local section `u` of unit length, `(u, J u)` is an orthonormal frame,
-and differentiating `⟪u, u⟫ = 1`, `⟪J u, J u⟫ = 1` and `⟪u, J u⟫ = 0` gives
-`∇ (J u) = -⟪∇ u, J u⟫ u = J (∇ u)`; the same holds for the unit section `J u`.
+Let $`V` be a smooth real vector bundle of rank two with fibre inner products and $`J` a smooth
+field of skew-adjoint complex structures on it. Every metric connection $`\nabla` on $`V` is
+unitary: $`J` is parallel. Indeed, for a local section $`u` of unit length, $`(u, J u)` is an
+orthonormal frame, and differentiating $`\langle u, u\rangle = 1`, $`\langle J u, J u\rangle = 1`
+and $`\langle u, J u\rangle = 0` gives
+$`\nabla (J u) = -\langle \nabla u, J u\rangle u = J (\nabla u)`; the same holds for the unit
+section $`J u`.
 
-On an oriented Riemannian surface the rotation by a right angle in the positive direction is such
-a field on the tangent bundle. So the tangent bundle with any metric connection, in particular the
-Levi-Civita connection, is a Hermitian line, and its curvature form is `-K dA`, where `K` is the
-Gaussian curvature, half the scalar curvature, and `dA` is the Riemannian area form. This is the
-starting point of Chern's proof of the Gauss–Bonnet theorem.
+On an oriented Riemannian surface the rotation by a right angle in the positive direction is such a
+field on the tangent bundle. So the tangent bundle with any metric connection, in particular the
+Levi-Civita connection, is a Hermitian line, and its curvature form is $`-K \, dA`, where $`K` is
+the Gaussian curvature, half the scalar curvature, and $`dA` is the Riemannian area form. This is
+the starting point of Chern's proof of the Gauss–Bonnet theorem.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.isHermitianLine_rightAngleAlmostComplexStructure`:
+* {forward}`TauCeti.Manifold.Orientation.isHermitianLine_rightAngleAlmostComplexStructure`:
   the tangent bundle of an oriented Riemannian surface with a metric connection is a Hermitian line.
-* `TauCeti.Manifold.Orientation.lineCurvatureForm_rightAngleAlmostComplexStructure`:
-  its curvature form is `-(Scal / 2) dA`.
+* {forward}`TauCeti.Manifold.Orientation.lineCurvatureForm_rightAngleAlmostComplexStructure`:
+  its curvature form is $`-(\operatorname{Scal} / 2) \, dA`.
 
 ## References
 
@@ -56,7 +61,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
 
-/-- **The tangent bundle of an oriented Riemannian surface is a Hermitian line.** With the
+/-- *The tangent bundle of an oriented Riemannian surface is a Hermitian line.* With the
 rotation by a right angle in the positive direction as complex structure, every metric connection
 on the tangent bundle of an oriented Riemannian surface is unitary. -/
 theorem isHermitianLine_rightAngleAlmostComplexStructure (o : Manifold.Orientation I M (Fin 2))
@@ -67,10 +72,10 @@ theorem isHermitianLine_rightAngleAlmostComplexStructure (o : Manifold.Orientati
 
 variable [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The curvature form of an oriented Riemannian surface.** The curvature form of a metric
+/-- *The curvature form of an oriented Riemannian surface.* The curvature form of a metric
 connection on the tangent bundle of an oriented Riemannian surface, for the complex structure given
-by the rotation by a right angle, is `-(Scal / 2) dA`: minus the Gaussian curvature times the area
-form. -/
+by the rotation by a right angle, is $`-(\operatorname{Scal} / 2) \, dA`: minus the Gaussian
+curvature times the area form. -/
 theorem lineCurvatureForm_rightAngleAlmostComplexStructure (o : Manifold.Orientation I M (Fin 2))
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov) :
     cov.lineCurvatureForm o.rightAngleAlmostComplexStructure.toEndomorphism =

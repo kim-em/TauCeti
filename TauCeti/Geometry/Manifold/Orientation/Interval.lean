@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Boundary.InducedOrientation
 public import TauCeti.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.Instances.Icc.Boundary
 
+set_option doc.verso true
+
 /-!
 # The increasing orientation of a closed interval
 

@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram.NondegenerateMetric
 
+set_option doc.verso true
+
 /-!
 # Full curvature norms from metric jets
 
@@ -23,7 +25,7 @@ whenever the coordinate metric jets vary continuously.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 5.11 and 5.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 5.11 and 5.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

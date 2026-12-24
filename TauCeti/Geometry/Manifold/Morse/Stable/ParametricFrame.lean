@@ -9,29 +9,34 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Frame
 import TauCeti.Geometry.Manifold.IsManifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unstable frame along families of points
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold `M`, linear in a
-Morse chart `φ` at a critical point `x`. The unstable frame `F_y` of `W^u(x)`
-(`TauCeti.IsAdaptedPseudoGradient.unstableFrame`) maps the fixed space `V` of coordinates of
-negative weight of `φ` onto the tangent space of `W^u(x)` at `y`, and the derivative of a `C¹`
-function `g` along it, `y ↦ dg_y ∘ F_y`, is continuous along `W^u(x)`
-(`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`).
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold $`M`, linear in
+a Morse chart $`\varphi` at a critical point $`x`. The unstable frame $`F_y` of $`W^u(x)`
+({name}`TauCeti.IsAdaptedPseudoGradient.unstableFrame`) maps the fixed space $`V` of coordinates of
+negative weight of $`\varphi` onto the tangent space of $`W^u(x)` at $`y`, and the derivative of a
+$`C^1` function $`g` along it, $`y \mapsto dg_y \circ F_y`, is continuous along $`W^u(x)`
+({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`).
 
-This file proves the same for a function `G` on `ℝ × M`, a family of functions of the point
-depending on a real parameter, as for the families of maps `(λ, y) ↦ Φ λ y` whose parametrized
-intersections are oriented in
-`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.Orientation`. The derivative of `G` at
-`z = (λ, y)` on a parameter velocity and a vector of the unstable frame,
-`(μ, v) ↦ dG_z (μ, F_y v)`, is a map from the fixed space `ℝ × V`, and
+This file proves the same for a function $`G` on $`\mathbb{R} \times M`, a family of functions of
+the point depending on a real parameter, as for the families of maps
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` whose parametrized intersections are oriented in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.Orientation`. The
+derivative of $`G` at $`z = (\lambda, y)` on a parameter velocity and a vector of the unstable
+frame, $`(\mu, v) \mapsto dG_z(\mu, F_y v)`, is a map from the fixed space $`\mathbb{R} \times V`,
+and
 
-* read in the chart `(λ, y) ↦ (λ, φ (Φ_{-T} y))` of `ℝ × M`, for a time `T` of linear backward
-  flow of `y`, it is the derivative of `G` read in that chart applied to `(μ, e^{-T} v)`
-  (`TauCeti.IsAdaptedPseudoGradient.mvfderiv_comp_prodMap_unstableFrame_eq`);
-* it is continuous in `z` along `ℝ × W^u(x)` where `G` is `C¹`
-  (`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_prodMap_unstableFrame`).
+* read in the chart $`(\lambda, y) \mapsto (\lambda, \varphi(\Phi_{-T}(y)))` of
+  $`\mathbb{R} \times M`, for a time $`T` of linear backward flow of $`y`, it is the derivative of
+  $`G` read in that chart applied to $`(\mu, e^{-T} v)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.mvfderiv_comp_prodMap_unstableFrame_eq`);
+* it is continuous in $`z` along $`\mathbb{R} \times W^u(x)` where $`G` is $`C^1`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_prodMap_unstableFrame`).
 
 ## References
 
@@ -60,8 +65,9 @@ variable {hX : IsAdaptedPseudoGradient f X} {φ : MorseChart E f x}
 include hφ
 
 omit hφ in
-/-- For a time `T` of linear backward flow of `y`, the chart `e = φ ∘ Φ_{-T}` is defined at `y` and
-belongs to the `C¹` maximal atlas of `M`. -/
+/-- For a time {lean}`T` of linear backward flow of {lean}`y`, the chart
+$`e = \varphi \circ \Phi_{-T}` is defined at {lean}`y` and belongs to the $`C^1` maximal atlas of
+{lean}`M`. -/
 private theorem mem_source_and_mem_maximalAtlas {y : M} {T : ℝ}
     (hT : T ∈ hX.linearBackwardTimes φ y) :
     y ∈ ((hX.flowDiffeomorph (-T)).toHomeomorph.transOpenPartialHomeomorph φ.toChart).source ∧
@@ -73,10 +79,11 @@ private theorem mem_source_and_mem_maximalAtlas {y : M} {T : ℝ}
         φ.mem_maximalAtlas)⟩
 
 omit hφ in
-/-- A function `G` on `ℝ × M` which, read in the product chart `(λ, u) ↦ (λ, e u)` with
-`e = φ ∘ Φ_{-T}`, is differentiable at `(λ, e y)`, is differentiable at `(λ, y)`. This is
-`TauCeti.mdifferentiableAt_of_differentiableAt_comp_symm` for that chart, with `ℝ × M` read as a
-manifold modelled on the vector space `ℝ × E`. -/
+/-- A function {lean}`G` on $`\mathbb{R} \times M` which, read in the product chart
+$`(\lambda, u) \mapsto (\lambda, e(u))` with $`e = \varphi \circ \Phi_{-T}`, is differentiable at
+$`(\lambda, e(y))`, is differentiable at $`(\lambda, y)`. This is
+{name}`TauCeti.mdifferentiableAt_of_differentiableAt_comp_symm` for that chart, with
+$`\mathbb{R} \times M` read as a manifold modelled on the vector space $`\mathbb{R} \times E`. -/
 private theorem mdifferentiableAt_of_differentiableAt_comp_prodMap_symm {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {G : ℝ × M → F} {l : ℝ} {y : M} {T : ℝ}
     (hT : T ∈ hX.linearBackwardTimes φ y)
@@ -96,12 +103,14 @@ private theorem mdifferentiableAt_of_differentiableAt_comp_prodMap_symm {F : Typ
   rwa [modelWithCornersSelf_prod, show ((OpenPartialHomeomorph.refl ℝ).prod e).symm (l, e y) =
     (l, y) from Prod.ext rfl (e.left_inv hye)] at h
 
-/-- **The unstable frame along a family, read in a chart.** Let `z = (λ, y)` be a point of
-`ℝ × M` and `T` a time of linear backward flow of `y`, so that `e = φ ∘ Φ_{-T}` is a chart at `y`,
-and let `G` be a function on `ℝ × M` whose reading `G'` in the chart `(λ, u) ↦ (λ, e⁻¹ u)` is
-differentiable at `(λ, e y)`. The derivative of `G` at `z` on a parameter velocity `μ` and the
-vector `F_y v` of the unstable frame is the derivative of `G'` at `(λ, e y)` applied to
-`(μ, e^{-T} v)`, `v` extended by zero in the directions of positive weight. -/
+/-- *The unstable frame along a family, read in a chart.* Let $`z = (\lambda, y)` be a point of
+$`\mathbb{R} \times M` and {lean}`T` a time of linear backward flow of $`y`, so that
+$`e = \varphi \circ \Phi_{-T}` is a chart at $`y`, and let {lean}`G` be a function on
+$`\mathbb{R} \times M` whose reading $`G'` in the chart $`(\lambda, u) \mapsto (\lambda, e^{-1}(u))`
+is differentiable at $`(\lambda, e(y))`. The derivative of {lean}`G` at {lean}`z` on a parameter
+velocity $`\mu` and the vector $`F_y v` of the unstable frame is the derivative of $`G'` at
+$`(\lambda, e(y))` applied to $`(\mu, e^{-T} v)`, $`v` extended by zero in the directions of
+positive weight. -/
 theorem mvfderiv_comp_prodMap_unstableFrame_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {G : ℝ × M → F} {z : ℝ × M} {T : ℝ}
     (hT : T ∈ hX.linearBackwardTimes φ z.2)
@@ -165,12 +174,13 @@ theorem mvfderiv_comp_prodMap_unstableFrame_eq {F : Type*} [NormedAddCommGroup F
   subst hv
   exact key
 
-/-- **The unstable frame is continuous along families.** For a function `G` on `ℝ × M` which is
-`C¹` at a point `z₀ = (λ₀, y₀)` with `y₀ ∈ W^u(x)`, the derivative of `G` on parameter velocities
-and on the unstable frame, `z ↦ dG_z ∘ (id × F_{z.2})`, is continuous at `z₀` within `ℝ × W^u(x)`,
-as a function with values in the fixed space of linear maps from `ℝ × V` to the target. This is
-the parametrized form of
-`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`. -/
+/-- *The unstable frame is continuous along families.* For a function {lean}`G` on
+$`\mathbb{R} \times M` which is $`C^1` at a point $`z_0 = (\lambda_0, y_0)` with $`y_0 \in W^u(x)`,
+the derivative of {lean}`G` on parameter velocities and on the unstable frame,
+$`z \mapsto dG_z \circ (\operatorname{id} \times F_{z_2})`, is continuous at {lean}`z₀` within
+$`\mathbb{R} \times W^u(x)`, as a function with values in the fixed space of linear maps from
+$`\mathbb{R} \times V` to the target. This is the parametrized form of
+{name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`. -/
 theorem continuousWithinAt_mvfderiv_comp_prodMap_unstableFrame (hf : IsMorse 𝓘(ℝ, E) f)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {G : ℝ × M → F} {z₀ : ℝ × M}
     (hG : ContMDiffAt (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, F) 1 G z₀)

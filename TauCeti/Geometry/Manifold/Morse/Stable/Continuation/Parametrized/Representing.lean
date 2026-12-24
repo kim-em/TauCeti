@@ -13,85 +13,100 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical.Prod
 import TauCeti.Data.Set.Image
 import TauCeti.Data.Set.Prod
 import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Rigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing parametrized chain systems of the Morse parametrized spaces
 
-Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` on `M` and `f₁`
-on `M'`, compact boundaryless manifolds, and let `Φ : [0, 1] × M → M'` be a homotopy agreeing on
-`[0, 1] × M` with a smooth family `Ψ : ℝ → M → M'` which is Morse–Smale as a homotopy
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`) and whose ends `Ψ 0` and `Ψ 1` are
-Morse–Smale maps. Record broken half-trajectories on countably many levels `c₀` of `f₀` and `c₁` of
-`f₁` that avoid the critical values and are dense between them. For a critical point `x` of `f₀`
-and a critical point `r` of `f₁`, the parametrized space `H(x, r)` along `Φ`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) is compact, its unbroken configurations
-form a manifold of dimension `ind x - ind r + 1`, and its boundary `∂H(x, r)` is assembled from four
-kinds of faces: the continuation spaces `N₀(x, r)` and `N₁(x, r)` along `Φ 0` and `Φ 1` placed at
-the two ends of the homotopy, the faces `L₀(x, z) × H(z, r)` at the source and the faces
-`H(x, w) × L₁(w, r)` at the target.
+Let $`X_0` and $`X_1` be Morse–Smale pseudo-gradients adapted to Morse functions $`f_0` on $`M` and
+$`f_1` on $`M'`, compact boundaryless manifolds, and let $`\Phi : [0, 1] \times M \to M'` be a
+homotopy agreeing on $`[0, 1] \times M` with a smooth family $`\Psi : \mathbb{R} \to M \to M'` which
+is Morse–Smale as a homotopy ({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`)
+and whose ends $`\Psi 0` and $`\Psi 1` are Morse–Smale maps. Record broken half-trajectories on
+countably many levels $`c_0` of $`f_0` and $`c_1` of $`f_1` that avoid the critical values and are
+dense between them. For a critical point $`x` of $`f_0` and a critical point $`r` of $`f_1`, the
+parametrized space $`H(x, r)` along $`\Phi`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) is compact, its unbroken
+configurations form a manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) + 1`,
+and its boundary $`\partial H(x, r)` is assembled from four kinds of faces: the continuation spaces
+$`N_0(x, r)` and $`N_1(x, r)` along $`\Phi 0` and $`\Phi 1` placed at the two ends of the homotopy,
+the faces $`L_0(x, z) \times H(z, r)` at the source and the faces $`H(x, w) \times L_1(w, r)` at the
+target.
 
 This file assembles these facts into the hypotheses of the existence theorem for representing
 parametrized chain systems of fundamental classes
-(`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`). With coefficients
-in a commutative ring `k` whose only unit is `1`, such as `ZMod 2`, let `S₀` and `S₁` be twisting
-chain systems on the trajectory spaces of `X₀` and of `X₁`, and `T₀` and `T₁` continuation chain
-systems from `S₀` to `S₁` along `Φ 0` and along `Φ 1`, all representing fundamental classes relative
-to the boundaries. If every boundary `∂H(x, r)` of a parametrized space of positive dimension is a
-collared manifold of dimension `ind x - ind r`, then the parametrized spaces carry fundamental
-classes relative to their boundaries, and some parametrized chain system between `T₀` and `T₁`
+({name}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`). With
+coefficients in a commutative ring $`k` whose only unit is $`1`, such as {lean}`ZMod 2`, let $`S_0`
+and $`S_1` be twisting chain systems on the trajectory spaces of $`X_0` and of $`X_1`, and $`T_0`
+and $`T_1` continuation chain systems from $`S_0` to $`S_1` along $`\Phi 0` and along $`\Phi 1`, all
+representing fundamental classes relative to the boundaries. If every boundary $`\partial H(x, r)`
+of a parametrized space of positive dimension is a collared manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r)`, then the parametrized spaces carry fundamental
+classes relative to their boundaries, and some parametrized chain system between $`T_0` and $`T_1`
 represents them
-(`IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared`). Its
-push-forward along the evaluation into Moore loops is the parametrized cocycle
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`), whose homotopy is a chain homotopy
-between the continuation maps of DG Morse complexes along `Φ 0` and along `Φ 1`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy`): the comparison of
-Barraud, Damian, Humilière and Oancea, Chapter 6, which makes DG Morse homology independent of the
-choices up to the continuation maps.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared)}`IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared`).
+Its push-forward along the evaluation into Moore loops is the parametrized cocycle
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Parametrized")}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`),
+whose homotopy is a chain homotopy between the continuation maps of DG Morse complexes along
+$`\Phi 0` and along $`\Phi 1`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Parametrized")}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy`):
+the comparison of Barraud, Damian, Humilière and Oancea, Chapter 6, which makes DG Morse homology
+independent of the choices up to the continuation maps.
 
 Every hypothesis of the existence theorem except the charts and collars of the boundaries holds in
 every dimension:
 
-* the unbroken configurations form a manifold of dimension `ind x - ind r + 1`
-  (`IsParametrizedMorseSmaleMap.nonempty_chartedSpace_compl_morseParametrizedSpaceBoundary`), and
-  the parametrized spaces of dimension at most zero have empty boundary
-  (`IsParametrizedMorseSmaleMap.morseParametrizedSpaceBoundary_eq_empty`);
+* the unbroken configurations form a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(r) + 1`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.nonempty_chartedSpace_compl_morseParametrizedSpaceBoundary)}`IsParametrizedMorseSmaleMap.nonempty_chartedSpace_compl_morseParametrizedSpaceBoundary`),
+  and the parametrized spaces of dimension at most zero have empty boundary
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.morseParametrizedSpaceBoundary_eq_empty)}`IsParametrizedMorseSmaleMap.morseParametrizedSpaceBoundary_eq_empty`);
 * the boundary is closed, and the ends and the faces are open embeddings of their unbroken parts
-  into it (`IsMorseSmale.isOpenEmbedding_morseParametrizedSpaceIncl_compl` and its companions);
+  into it
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpenEmbedding_morseParametrizedSpaceIncl_compl)}`IsMorseSmale.isOpenEmbedding_morseParametrizedSpaceIncl_compl`
+  and its companions);
 * these interiors are dense in the boundary
-  (`IsParametrizedMorseSmaleMap.dense_morseParametrizedSpaceFaceInterior`), and each face misses
-  the interior of every other face
-  (`TauCeti.IsAdaptedPseudoGradient.disjoint_range_morseParametrizedSpaceSourceComp_image` and its
-  companions);
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.dense_morseParametrizedSpaceFaceInterior)}`IsParametrizedMorseSmaleMap.dense_morseParametrizedSpaceFaceInterior`),
+  and each face misses the interior of every other face
+  ({name}`TauCeti.IsAdaptedPseudoGradient.disjoint_range_morseParametrizedSpaceSourceComp_image` and
+  its companions);
 * each face map carries the boundary of its source off the interior of its face
-  (`TauCeti.IsAdaptedPseudoGradient.mapsTo_codRestrict_morseParametrizedSpaceSourceComp` and its
-  companions).
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.mapsTo_codRestrict_morseParametrizedSpaceSourceComp`
+  and its companions).
 
-Along a smooth Morse–Smale family `F` of diffeomorphisms of `M` whose edges are transverse, so that
-`F 0` and `F 1` are Morse–Smale maps (`HasTransverseEdges.isMorseSmaleMap`), the boundaries of the
-one-dimensional parametrized spaces are finite and collared
-(`IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary`), and only the boundaries
-of the parametrized spaces of dimension at least two remain as hypotheses
-(`IsParametrizedMorseSmalePair.exists_parametrizedChainSystem_isRepresenting_of_isCollared`).
+Along a smooth Morse–Smale family $`F` of diffeomorphisms of $`M` whose edges are transverse, so
+that $`F(0)` and $`F(1)` are Morse–Smale maps
+({name (full := TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges.isMorseSmaleMap)}`HasTransverseEdges.isMorseSmaleMap`),
+the boundaries of the one-dimensional parametrized spaces are finite and collared
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary)}`IsParametrizedMorseSmalePair.isCollared_morseParametrizedSpaceBoundary`),
+and only the boundaries of the parametrized spaces of dimension at least two remain as hypotheses
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_parametrizedChainSystem_isRepresenting_of_isCollared)}`IsParametrizedMorseSmalePair.exists_parametrizedChainSystem_isRepresenting_of_isCollared`).
 
-The statements in the namespaces `IsMorseSmale`, `IsParametrizedMorseSmaleMap`,
-`IsParametrizedMorseSmalePair` and `HasTransverseEdges` are in
-`TauCeti.IsAdaptedPseudoGradient`.
+The statements in the namespaces
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale)}`IsMorseSmale`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap)}`IsParametrizedMorseSmaleMap`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair)}`IsParametrizedMorseSmalePair`
+and {name (full := TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges)}`HasTransverseEdges` are in
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main results
 
-* `IsParametrizedMorseSmaleMap.existsUnique_isFundamentalClassRel_of_isCollared`: the fundamental
-  class of a parametrized space relative to a collared boundary is unique, in every dimension.
-* `IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.existsUnique_isFundamentalClassRel_of_isCollared)}`IsParametrizedMorseSmaleMap.existsUnique_isFundamentalClassRel_of_isCollared`:
+  the fundamental class of a parametrized space relative to a collared boundary is unique, in every
+  dimension.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared)}`IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared`:
   fundamental classes of the parametrized spaces relative to their boundaries exist and are
   represented by a parametrized chain system between two representing continuation chain systems,
   when the boundaries in positive dimension are collared manifolds.
-* `IsParametrizedMorseSmalePair.exists_parametrizedChainSystem_isRepresenting_of_isCollared`: the
-  same along a Morse–Smale family of diffeomorphisms with transverse edges, with hypotheses on the
-  boundaries in dimension at least two only.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_parametrizedChainSystem_isRepresenting_of_isCollared)}`IsParametrizedMorseSmalePair.exists_parametrizedChainSystem_isRepresenting_of_isCollared`:
+  the same along a Morse–Smale family of diffeomorphisms with transverse edges, with hypotheses on
+  the boundaries in dimension at least two only.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Lemma 2.2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6 and Chapter 6
@@ -125,8 +140,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {Φ : C(I × M, M')}
   {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {hf₁ : IsMorse 𝓘(ℝ, E') f₁} {c₀ c₁ : ι → ℝ}
 
-/-- The inclusion of the continuation space along `Φ t` at the parameter `t` carries its broken
-configurations off the unbroken ones placed at `t`. -/
+/-- The inclusion of the continuation space along $`\Phi t` at the parameter {lean}`t` carries its
+broken configurations off the unbroken ones placed at {lean}`t`. -/
 theorem mapsTo_codRestrict_morseParametrizedSpaceIncl (t : I) (p : M) (r : M')
     (hB : ∀ q, hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ t p r q ∈
       (range (Subtype.val : ↥(hX₀.morseParametrizedSpaceBoundary Φ hX₁ hf₁ c₀ c₁ p r)ᶜ →
@@ -239,9 +254,9 @@ variable [Countable ι] (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) 
   (hdense₁ : ∀ x y : criticalPoints 𝓘(ℝ, E') f₁, Ioo (f₁ y) (f₁ x) ⊆ closure (range c₁))
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- For `{t, s} = {0, 1}`, the inclusion of the unbroken continuation configurations along `Φ t` at
-the parameter `t` is an open embedding into the boundary, written as the complement of the
-unbroken configurations. -/
+/-- For $`\{t, s\} = \{0, 1\}`, the inclusion of the unbroken continuation configurations along
+$`\Phi t` at the parameter {lean}`t` is an open embedding into the boundary, written as the
+complement of the unbroken configurations. -/
 theorem isOpenEmbedding_codRestrict_morseParametrizedSpaceIncl {t s : I} (ht : t = 0 ∨ t = 1)
     (hs : s = 0 ∨ s = 1) (hts : t ≠ s) (x : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁)
@@ -319,8 +334,8 @@ variable [Countable ι] (h : IsParametrizedMorseSmaleMap hX₀ hX₁ Ψ)
   (hdense₁ : ∀ x y : criticalPoints 𝓘(ℝ, E') f₁, Ioo (f₁ y) (f₁ x) ⊆ closure (range c₁))
 
 include h hΨΦ h₀ h₁ hf₀ hc₀ hc₁ in
-/-- **Fundamental classes of the parametrized spaces relative to a closed collared boundary**,
-relative to any subset `A` equal to the boundary written as the complement of the unbroken
+/-- *Fundamental classes of the parametrized spaces relative to a closed collared boundary*,
+relative to any subset {lean}`A` equal to the boundary written as the complement of the unbroken
 configurations. -/
 private theorem existsUnique_isFundamentalClassRel_of_compl_range_eq
     (hΨ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') 1 (uncurry Ψ)) (k : Type) [CommRing k]
@@ -346,12 +361,13 @@ private theorem existsUnique_isFundamentalClassRel_of_compl_range_eq
     (by rwa [compl_range_subtypeVal_compl])
 
 include h hΨΦ h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Fundamental classes of the parametrized spaces with collared boundary.** Along a homotopy
-`Φ` agreeing on `[0, 1] × M` with a Morse–Smale homotopy `Ψ` of class `C¹`, with levels dense
-between the critical values, if the boundary of the parametrized space `H(x, r)` is collared, then
-with coefficients in a commutative ring `k` whose only unit is `1`, such as `ZMod 2`, exactly one
-class of `H_{ind x - ind r + 1}(H(x, r), ∂H(x, r); k)` generates the local homology at every
-unbroken configuration, in every dimension. -/
+/-- *Fundamental classes of the parametrized spaces with collared boundary.* Along a homotopy
+{lean}`Φ` agreeing on $`[0, 1] \times M` with a Morse–Smale homotopy {lean}`Ψ` of class $`C^1`, with
+levels dense between the critical values, if the boundary of the parametrized space $`H(x, r)` is
+collared, then with coefficients in a commutative ring {lean}`k` whose only unit is $`1`, such as
+{lean}`ZMod 2`, exactly one class of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(r) + 1}(H(x, r), \partial H(x, r); k)` generates the
+local homology at every unbroken configuration, in every dimension. -/
 theorem existsUnique_isFundamentalClassRel_of_isCollared
     (hΨ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') 1 (uncurry Ψ)) (k : Type) [CommRing k]
     [Subsingleton kˣ] {x : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E') f₁}
@@ -368,9 +384,9 @@ theorem existsUnique_isFundamentalClassRel_of_isCollared
 
 omit [Countable ι] in
 include h hΨΦ h0 h1 h₀ h₁ hf₀ in
-/-- The boundary of a parametrized space, written as the complement of the unbroken
-configurations, is a manifold of dimension `ind x - ind r`, written as a natural number, given its
-charts in positive dimension: in dimension at most zero it is empty. -/
+/-- The boundary of a parametrized space, written as the complement of the unbroken configurations,
+is a manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)`, written as a natural
+number, given its charts in positive dimension: in dimension at most zero it is empty. -/
 private theorem nonempty_chartedSpace_compl_range_subtypeVal_compl
     (hchart : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁),
       manifoldMorseIndex 𝓘(ℝ, E') f₁ r ≤ manifoldMorseIndex 𝓘(ℝ, E) f₀ x →
@@ -415,9 +431,9 @@ omit [Countable ι] in
 include h hΨΦ h0 h1 h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- The interiors of the faces, the unbroken continuation configurations at the two ends and the
 configurations broken exactly once, are dense in the boundary of a parametrized space, written as
-the complement of the unbroken configurations, in the form of the hypothesis `hU` of
-`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`, with the indices of
-the critical points at which the faces break. -/
+the complement of the unbroken configurations, in the form of the density hypothesis of
+{name}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`, with the
+indices of the critical points at which the faces break. -/
 private theorem dense_setOf_mem_range
     (hΨ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') ∞ (uncurry Ψ))
     (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -575,10 +591,10 @@ variable {B₀ : ∀ x y : criticalPoints 𝓘(ℝ, E) f₀,
 include h hΨΦ h0 h1 h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ hΨ hcol hB₀ hμ₀ hS₀ hB₁ hμ₁ hS₁ hC₀ hν₀ hT₀
   hC₁ hν₁ hT₁ hA in
 /-- Given fundamental classes of the parametrized spaces relative to their boundaries and the charts
-of the spaces of the system, some parametrized chain system represents these classes: the
-hypotheses of `TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units` on the
-faces, discharged one at a time, for families of subsets equal to the boundaries written as the
-complements of the ranges of the inclusions of their unbroken parts. -/
+of the spaces of the system, some parametrized chain system represents these classes: the hypotheses
+of {name}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units` on the faces,
+discharged one at a time, for families of subsets equal to the boundaries written as the complements
+of the ranges of the inclusions of their unbroken parts. -/
 private theorem exists_isRepresenting_of_isFundamentalClassRel
     [∀ x y : criticalPoints 𝓘(ℝ, E) f₀, ChartedSpace (EuclideanSpace ℝ
       (Fin ((manifoldMorseIndex 𝓘(ℝ, E) f₀ x : ℤ) - manifoldMorseIndex 𝓘(ℝ, E) f₀ y - 1).toNat))
@@ -816,12 +832,13 @@ private theorem exists_isRepresenting_of_isFundamentalClassRel
 
 include h hΨΦ h0 h1 h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ hΨ hchart hcol hB₀ hμ₀ hS₀ hB₁ hμ₁ hS₁ hC₀ hν₀
   hT₀ hC₁ hν₁ hT₁ hA in
-/-- The existence of representing parametrized chain systems, for families of subsets `B₀`, `B₁`,
-`C₀`, `C₁` and `A` equal to the boundaries of the trajectory spaces of `X₀` and of `X₁`, of the
-continuation spaces along `Φ 0` and `Φ 1` and of the parametrized spaces, written as the
-complements of the ranges of the inclusions of their unbroken parts: the form in which
-`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units` consumes and produces
-them. -/
+/-- The existence of representing parametrized chain systems, for families of subsets {lean}`B₀`,
+{lean}`B₁`, {lean}`C₀`, {lean}`C₁` and {lean}`A` equal to the boundaries of the trajectory spaces of
+{lean}`X₀` and of {lean}`X₁`, of the continuation spaces along $`\Phi 0` and $`\Phi 1` and of the
+parametrized spaces, written as the complements of the ranges of the inclusions of their unbroken
+parts: the form in which
+{name}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units` consumes and
+produces them. -/
 private theorem exists_isRepresenting_compl_range :
     ∃ θ : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁),
         ((TopPair.ofSubset (A x r)).cubicalChainComplex k).homology
@@ -942,23 +959,26 @@ variable {μ₀ : ∀ x y : criticalPoints 𝓘(ℝ, E) f₀,
 
 include h hΨΦ h0 h1 h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ hΨ hchart hcol hμ₀ hS₀ hμ₁ hS₁ hν₀ hT₀ hν₁
   hT₁ in
-/-- **Representing parametrized chain systems of the Morse parametrized spaces.** Let `X₀` and `X₁`
-be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` on `M` and `f₁` on `M'`, and let
-`Φ : [0, 1] × M → M'` agree on `[0, 1] × M` with a smooth Morse–Smale homotopy `Ψ` whose ends
-`Ψ 0` and `Ψ 1` are Morse–Smale maps. Record broken half-trajectories on countably many levels
-`c₀` and `c₁` that avoid the critical values and are dense between them. Suppose that the boundary
-`∂H(x, r)` of every parametrized space of positive dimension, `ind r ≤ ind x`, is a collared
-manifold of dimension `ind x - ind r`. Let `k` be a commutative ring whose only unit is `1`, such
-as `ZMod 2`, let `S₀` and `S₁` be twisting chain systems on the trajectory spaces of `X₀` and of
-`X₁`, and `T₀` and `T₁` continuation chain systems from `S₀` to `S₁` along `Φ 0` and along `Φ 1`,
-all representing fundamental classes relative to the boundaries.
+/-- *Representing parametrized chain systems of the Morse parametrized spaces.* Let {lean}`X₀` and
+{lean}`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` on {lean}`M` and
+{lean}`f₁` on {lean}`M'`, and let $`\Phi : [0, 1] \times M \to M'` agree on $`[0, 1] \times M` with
+a smooth Morse–Smale homotopy {lean}`Ψ` whose ends {lean}`Ψ 0` and {lean}`Ψ 1` are Morse–Smale maps.
+Record broken half-trajectories on countably many levels {lean}`c₀` and {lean}`c₁` that avoid the
+critical values and are dense between them. Suppose that the boundary $`\partial H(x, r)` of every
+parametrized space of positive dimension, $`\operatorname{ind}(r) \le \operatorname{ind}(x)`, is a
+collared manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)`. Let {lean}`k` be a
+commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`, let {lean}`S₀` and {lean}`S₁` be
+twisting chain systems on the trajectory spaces of {lean}`X₀` and of {lean}`X₁`, and {lean}`T₀` and
+{lean}`T₁` continuation chain systems from {lean}`S₀` to {lean}`S₁` along $`\Phi 0` and along
+$`\Phi 1`, all representing fundamental classes relative to the boundaries.
 
-Then every parametrized space `H(x, r)` has a class `θ x r` of
-`H_{ind x - ind r + 1}(H(x, r), ∂H(x, r); k)` whose image in the local homology at every unbroken
-configuration generates it, the fundamental class relative to the boundary with coefficients in
-`k`, and some parametrized chain system between `T₀` and `T₁` represents these classes. Its
-parametrized cocycle (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`) is a chain
-homotopy between the continuation maps along `Φ 0` and along `Φ 1`. -/
+Then every parametrized space $`H(x, r)` has a class $`\theta x r` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(r) + 1}(H(x, r), \partial H(x, r); k)` whose image
+in the local homology at every unbroken configuration generates it, the fundamental class relative
+to the boundary with coefficients in {lean}`k`, and some parametrized chain system between
+{lean}`T₀` and {lean}`T₁` represents these classes. Its parametrized cocycle
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Parametrized")}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`)
+is a chain homotopy between the continuation maps along $`\Phi 0` and along $`\Phi 1`. -/
 theorem exists_parametrizedChainSystem_isRepresenting_of_isCollared :
     ∃ θ : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁),
         ((TopPair.ofSubset (X := TopCat.of (hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ x r))
@@ -1011,17 +1031,18 @@ variable [Countable ι] (h : IsParametrizedMorseSmalePair hX₀ hX₁ F) (h₀ :
   (hdense₁ : ∀ y : criticalPoints 𝓘(ℝ, E) f₁, Ioi (f₁ y) ⊆ closure (range c₁))
 
 include h h₀ h₁ hf₀ hΦF hF hG hGF hFG hedge hc₀ hc₁ hdense₀ hdense₁ in
-/-- **Representing parametrized chain systems along a Morse–Smale family of diffeomorphisms.** Let
-`X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless
-manifold `M`, and let `Φ : [0, 1] × M → M` agree on `[0, 1] × M` with a smooth Morse–Smale family
-`F` of diffeomorphisms of `M`, with a smooth family of inverses, whose edges are transverse. Record
-broken half-trajectories on countably many levels `c₀` and `c₁` that avoid the critical values,
-with `c₀` dense below every critical value of `f₀` and `c₁` dense above every critical value of
-`f₁`. Then the boundaries of the one-dimensional parametrized spaces are finite and collared, and
-the conclusion of
-`IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared` holds as
-soon as the boundary `∂H(x, r)` of every parametrized space of dimension at least two,
-`ind r < ind x`, is a collared manifold of dimension `ind x - ind r`. -/
+/-- *Representing parametrized chain systems along a Morse–Smale family of diffeomorphisms.* Let
+{lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions on a compact
+boundaryless manifold {lean}`M`, and let $`\Phi : [0, 1] \times M \to M` agree on $`[0, 1] \times M`
+with a smooth Morse–Smale family {lean}`F` of diffeomorphisms of {lean}`M`, with a smooth family of
+inverses, whose edges are transverse. Record broken half-trajectories on countably many levels
+{lean}`c₀` and {lean}`c₁` that avoid the critical values, with {lean}`c₀` dense below every critical
+value of {lean}`f₀` and {lean}`c₁` dense above every critical value of {lean}`f₁`. Then the
+boundaries of the one-dimensional parametrized spaces are finite and collared, and the conclusion of
+{name}`IsParametrizedMorseSmaleMap.exists_parametrizedChainSystem_isRepresenting_of_isCollared`
+holds as soon as the boundary $`\partial H(x, r)` of every parametrized space of dimension at least
+two, $`\operatorname{ind}(r) < \operatorname{ind}(x)`, is a collared manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r)`. -/
 theorem exists_parametrizedChainSystem_isRepresenting_of_isCollared
     [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] (k : Type)
     [CommRing k] [Subsingleton kˣ]

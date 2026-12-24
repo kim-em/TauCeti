@@ -13,64 +13,73 @@ public import TauCeti.Geometry.Manifold.Orientation.TopForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting an orientation to an open subset
 
-An open subset `U` of a manifold `M`, charted by the restrictions of the charts of `M`, includes
-into `M` by a local diffeomorphism (`TauCeti.isLocalDiffeomorph_subtype_val`). So every orientation
-of `M` pulls back to an orientation of `U` (`TauCeti.Manifold.Orientation.restrict`), the unique
-one for which the inclusion preserves orientation. Its tangent orientation at a point is that of
-`M`, read through the canonical identification `TauCeti.Manifold.tangentSpaceOpenEquiv` of the
-tangent spaces (`TauCeti.Manifold.Orientation.map_orientationAt_restrict`).
+An open subset $`U` of a manifold $`M`, charted by the restrictions of the charts of $`M`, includes
+into $`M` by a local diffeomorphism ({name}`TauCeti.isLocalDiffeomorph_subtype_val`). So every
+orientation of $`M` pulls back to an orientation of $`U`
+({forward}`TauCeti.Manifold.Orientation.restrict`), the unique one for which the inclusion preserves
+orientation. Its tangent orientation at a point is that of $`M`, read through the canonical
+identification {name}`TauCeti.Manifold.tangentSpaceOpenEquiv` of the tangent spaces
+({forward}`TauCeti.Manifold.Orientation.map_orientationAt_restrict`).
 
 Restriction is compatible with the usual sources of orientations and with maps.
 
-* **Successive restrictions.** For open subsets `U ≤ W`, the inclusion of `U` into `W` preserves
-  the orientations restricted from `M`.
-* **Restricted maps.** Let `f : U → V` be the restriction of a map `A : M → M'` to open subsets,
-  that is `Subtype.val ∘ f = A ∘ Subtype.val`. Then `f` preserves (reverses) the restricted
-  orientations at `x` exactly when `A` preserves (reverses) orientation at `x`
-  (`TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_iff_of_comp_eq`), so it has
-  the orientation sign of `A` (`TauCeti.Manifold.Orientation.orientationSign_restrict_of_comp_eq`).
-  No open subset needs to be a product or a preimage: any `U` with `A(U) ⊆ V` gives such an `f`.
-* **Products.** The inclusion of `U × V` into an open subset of `M × M'` preserves orientation
-  from the product of the restricted orientations to the restriction of the product orientation
-  (`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prod_restrict_of_comp_eq`).
-* **Top forms.** The restriction of the orientation of a nowhere-vanishing top form is the
-  orientation of its restriction (`TauCeti.Manifold.Orientation.restrict_ofTopForm`).
-* **Oriented atlases.** When the coordinate changes of `M` preserve orientation, so do those of
-  the open submanifold `U`, whose charts are the restrictions of the charts of `M`; the
-  restriction of the orientation of the atlas of `M` is the orientation of the atlas of `U`
-  (`TauCeti.Manifold.Orientation.restrict_isOrientedAtlas_orientation`).
+* *Successive restrictions.* For open subsets $`U \le W`, the inclusion of $`U` into $`W` preserves
+  the orientations restricted from $`M`.
+* *Restricted maps.* Let $`f : U \to V` be the restriction of a map $`A : M \to M'` to open subsets,
+  that is {forward_lean}`Subtype.val ∘ f = A ∘ Subtype.val`. Then $`f` preserves (reverses) the
+  restricted orientations at $`x` exactly when $`A` preserves (reverses) orientation at $`x`
+  ({forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_iff_of_comp_eq`), so it
+  has the orientation sign of $`A`
+  ({forward}`TauCeti.Manifold.Orientation.orientationSign_restrict_of_comp_eq`). No open subset
+  needs to be a product or a preimage: any $`U` with $`A(U) \subseteq V` gives such an $`f`.
+* *Products.* The inclusion of $`U \times V` into an open subset of $`M \times M'` preserves
+  orientation from the product of the restricted orientations to the restriction of the product
+  orientation
+  ({forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prod_restrict_of_comp_eq`).
+* *Top forms.* The restriction of the orientation of a nowhere-vanishing top form is the
+  orientation of its restriction ({forward}`TauCeti.Manifold.Orientation.restrict_ofTopForm`).
+* *Oriented atlases.* When the coordinate changes of $`M` preserve orientation, so do those of
+  the open submanifold $`U`, whose charts are the restrictions of the charts of $`M`; the
+  restriction of the orientation of the atlas of $`M` is the orientation of the atlas of $`U`
+  ({forward}`TauCeti.Manifold.Orientation.restrict_isOrientedAtlas_orientation`).
 
 ## Main definitions
 
-* `TauCeti.Manifold.Orientation.restrict`: the restriction of an orientation to an open subset.
+* {forward}`TauCeti.Manifold.Orientation.restrict`: the restriction of an orientation to an open
+  subset.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict`: the inclusion of the open
-  subset preserves orientation from the restriction.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_inclusion`: for open subsets
-  `U ≤ W`, the inclusion of `U` into `W` preserves the restricted orientations.
-* `TauCeti.Manifold.Orientation.eq_restrict_iff`: this property characterizes the restriction.
-* `TauCeti.Manifold.Orientation.restrict_neg`: restriction commutes with taking the opposite
-  orientation.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_comp_subtype_val_iff`,
-  `TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_iff_subtype_val_comp`: a map
-  preserves orientation on an open source, or into an open target, exactly as it does on the
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict`: the inclusion of the
+  open subset preserves orientation from the restriction.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_inclusion`: for open
+  subsets $`U \le W`, the inclusion of $`U` into $`W` preserves the restricted orientations.
+* {forward}`TauCeti.Manifold.Orientation.eq_restrict_iff`: this property characterizes the
+  restriction.
+* {forward}`TauCeti.Manifold.Orientation.restrict_neg`: restriction commutes with taking the
+  opposite orientation.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_comp_subtype_val_iff`,
+  {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_iff_subtype_val_comp`: a
+  map preserves orientation on an open source, or into an open target, exactly as it does on the
   ambient manifolds.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_iff_of_comp_eq`,
-  `TauCeti.Manifold.Orientation.isOrientationReversingAt_restrict_iff_of_comp_eq`,
-  `TauCeti.Manifold.Orientation.orientationSign_restrict_of_comp_eq`: restricted maps.
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_prod_restrict_of_comp_eq`: restriction
-  commutes with products.
-* `TauCeti.Manifold.Orientation.restrict_ofTopForm`: restriction of the orientation of a top form.
-* `TauCeti.Manifold.Orientation.restrict_isOrientedAtlas_orientation`: restriction of the
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_restrict_iff_of_comp_eq`,
+  {forward}`TauCeti.Manifold.Orientation.isOrientationReversingAt_restrict_iff_of_comp_eq`,
+  {forward}`TauCeti.Manifold.Orientation.orientationSign_restrict_of_comp_eq`: restricted maps.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_prod_restrict_of_comp_eq`:
+  restriction commutes with products.
+* {forward}`TauCeti.Manifold.Orientation.restrict_ofTopForm`: restriction of the orientation of a
+  top form.
+* {forward}`TauCeti.Manifold.Orientation.restrict_isOrientedAtlas_orientation`: restriction of the
   orientation of an oriented atlas.
-* `TauCeti.Manifold.Orientation.map_orientationAt_restrict`,
-  `TauCeti.Manifold.Orientation.orientationAt_restrict`: the tangent orientations of the
+* {forward}`TauCeti.Manifold.Orientation.map_orientationAt_restrict`,
+  {forward}`TauCeti.Manifold.Orientation.orientationAt_restrict`: the tangent orientations of the
   restriction.
 -/
 
@@ -90,8 +99,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
   [ChartedSpace H' M'] [IsManifold I' 1 M']
 
-/-- The restriction of an orientation of `M` to the open subset `U`: its pullback along the
-inclusion `U → M`. -/
+/-- The restriction of an orientation of {lean}`M` to the open subset {lean}`U`: its pullback along
+the inclusion $`U \to M`. -/
 def restrict (o : Orientation I M ι) (U : Opens M) : Orientation I U ι :=
   o.pullback contMDiff_subtypeVal
     (fun x ↦ (isLocalDiffeomorph_subtype_val (n := 1) x).isInvertible_mfderiv one_ne_zero)
@@ -103,15 +112,16 @@ theorem isOrientationPreservingAt_restrict (o : Orientation I M ι) (U : Opens M
     IsOrientationPreservingAt (o.restrict U) o Subtype.val x :=
   isOrientationPreservingAt_pullback _ _ _ _ x
 
-/-- The tangent orientation of the restriction of `o` to `U` at `x` is the tangent orientation of
-`o` at `x`, through the canonical identification of the tangent spaces of `U` and `M`. -/
+/-- The tangent orientation of the restriction of {lean}`o` to {lean}`U` at {lean}`x` is the tangent
+orientation of {lean}`o` at {lean}`x`, through the canonical identification of the tangent spaces of
+{lean}`U` and {lean}`M`. -/
 theorem map_orientationAt_restrict (o : Orientation I M ι) (U : Opens M) (x : U) :
     _root_.Orientation.map ι (tangentSpaceOpenEquiv (I := I) x).toLinearEquiv
       ((o.restrict U).orientationAt x) = o.orientationAt x :=
   map_orientationAt_pullback _ _ _ _ x _ (mfderiv_subtype_val x).symm
 
-/-- The tangent orientation of the restriction of `o` to `U` at `x` is the tangent orientation of
-`o` at `x`, both tangent spaces being read as `E`. -/
+/-- The tangent orientation of the restriction of {lean}`o` to {lean}`U` at {lean}`x` is the tangent
+orientation of {lean}`o` at {lean}`x`, both tangent spaces being read as {lean}`E`. -/
 @[simp]
 theorem orientationAt_restrict (o : Orientation I M ι) (U : Opens M) (x : U) :
     (o.restrict U).orientationAt x = o.orientationAt x := by
@@ -122,8 +132,8 @@ theorem orientationAt_restrict (o : Orientation I M ι) (U : Opens M) (x : U) :
   rw [hrefl]
   exact (Equiv.ext_iff.mp (_root_.Orientation.map_refl (R := ℝ) (M := E) ι) _).symm
 
-/-- For open subsets `U ≤ W`, the inclusion of `U` into `W` preserves the orientations restricted
-from `M`. -/
+/-- For open subsets $`U \le W`, the inclusion of {lean}`U` into {lean}`W` preserves the
+orientations restricted from {lean}`M`. -/
 @[simp]
 theorem isOrientationPreservingAt_restrict_inclusion (o : Orientation I M ι) {U W : Opens M}
     (h : U ≤ W) (x : U) :
@@ -137,15 +147,15 @@ theorem isOrientationPreservingAt_restrict_inclusion (o : Orientation I M ι) {U
 theorem restrict_neg (o : Orientation I M ι) (U : Opens M) : (-o).restrict U = -o.restrict U :=
   pullback_neg ..
 
-/-- The restriction is the only orientation of `U` from which the inclusion into `M` preserves
-orientation at every point. -/
+/-- The restriction is the only orientation of {lean}`U` from which the inclusion into {lean}`M`
+preserves orientation at every point. -/
 theorem eq_restrict_iff {o : Orientation I M ι} {U : Opens M} {o' : Orientation I U ι} :
     o' = o.restrict U ↔ ∀ x, IsOrientationPreservingAt o' o Subtype.val x :=
   eq_pullback_iff _ _ _ _
 
 /-! ### Maps on open subsets -/
 
-/-- A map preserves orientation at a point of an open subset `U` of its source, from the
+/-- A map preserves orientation at a point of an open subset {lean}`U` of its source, from the
 restricted orientation, exactly when it preserves orientation there on all of its source. -/
 @[simp]
 theorem isOrientationPreservingAt_restrict_comp_subtype_val_iff (o : Orientation I M ι)
@@ -164,8 +174,9 @@ theorem isOrientationPreservingAt_restrict_comp_subtype_val_iff (o : Orientation
   · simpa [_root_.Orientation.map_trans, ← map_orientationAt_restrict o U x,
       -orientationAt_restrict] using hmap
 
-/-- A map into an open subset `V` of a manifold preserves orientation at a point, for the
-restricted orientation of `V`, exactly when its composition with the inclusion of `V` does. -/
+/-- A map into an open subset {lean}`V` of a manifold preserves orientation at a point, for the
+restricted orientation of {lean}`V`, exactly when its composition with the inclusion of {lean}`V`
+does. -/
 theorem isOrientationPreservingAt_restrict_iff_subtype_val_comp (o : Orientation I M ι)
     {V : Opens M'} (o' : Orientation I' M' ι) (f : M → V) (x : M) :
     IsOrientationPreservingAt o (o'.restrict V) f x ↔
@@ -175,10 +186,10 @@ theorem isOrientationPreservingAt_restrict_iff_subtype_val_comp (o : Orientation
       (mdifferentiableAt_subtype_val_comp_iff.mp
         (mdifferentiableAt_of_isInvertible_mfderiv h.isInvertible_mfderiv))⟩
 
-/-- **Restricted maps preserve the restricted orientations.** Let `f : U → V` be the restriction
-of a map `A : M → M'` to open subsets `U` and `V`, that is `Subtype.val ∘ f = A ∘ Subtype.val`.
-Then `f` preserves the restricted orientations at `x` exactly when `A` preserves orientation at
-`x`. -/
+/-- *Restricted maps preserve the restricted orientations.* Let $`f : U \to V` be the restriction of
+a map $`A : M \to M'` to open subsets {lean}`U` and {lean}`V`, that is
+{lean}`Subtype.val ∘ f = A ∘ Subtype.val`. Then {lean}`f` preserves the restricted orientations at
+{lean}`x` exactly when {lean}`A` preserves orientation at {lean}`x`. -/
 theorem isOrientationPreservingAt_restrict_iff_of_comp_eq {U : Opens M} {V : Opens M'}
     {f : U → V} {A : M → M'} (hcomp : Subtype.val ∘ f = A ∘ Subtype.val)
     (o : Orientation I M ι) (o' : Orientation I' M' ι) (x : U) :
@@ -187,9 +198,9 @@ theorem isOrientationPreservingAt_restrict_iff_of_comp_eq {U : Opens M} {V : Ope
   rw [isOrientationPreservingAt_restrict_iff_subtype_val_comp, hcomp,
     isOrientationPreservingAt_restrict_comp_subtype_val_iff]
 
-/-- **Restricted maps reverse the restricted orientations.** Let `f : U → V` be the restriction
-of a map `A : M → M'` to open subsets `U` and `V`. Then `f` reverses the restricted orientations at
-`x` exactly when `A` reverses orientation at `x`. -/
+/-- *Restricted maps reverse the restricted orientations.* Let $`f : U \to V` be the restriction of
+a map $`A : M \to M'` to open subsets {lean}`U` and {lean}`V`. Then {lean}`f` reverses the
+restricted orientations at {lean}`x` exactly when {lean}`A` reverses orientation at {lean}`x`. -/
 theorem isOrientationReversingAt_restrict_iff_of_comp_eq {U : Opens M} {V : Opens M'}
     {f : U → V} {A : M → M'} (hcomp : Subtype.val ∘ f = A ∘ Subtype.val)
     (o : Orientation I M ι) (o' : Orientation I' M' ι) (x : U) :
@@ -198,8 +209,8 @@ theorem isOrientationReversingAt_restrict_iff_of_comp_eq {U : Opens M} {V : Open
   rw [← isOrientationPreservingAt_neg_right, ← restrict_neg,
     isOrientationPreservingAt_restrict_iff_of_comp_eq hcomp, isOrientationPreservingAt_neg_right]
 
-/-- A restriction `f : U → V` of a map `A : M → M'` to open subsets has, for the restricted
-orientations, the orientation sign of `A` at every point. -/
+/-- A restriction $`f : U \to V` of a map $`A : M \to M'` to open subsets has, for the restricted
+orientations, the orientation sign of {lean}`A` at every point. -/
 theorem orientationSign_restrict_of_comp_eq {U : Opens M} {V : Opens M'} {f : U → V}
     {A : M → M'} (hcomp : Subtype.val ∘ f = A ∘ Subtype.val) (o : Orientation I M ι)
     (o' : Orientation I' M' ι) (x : U) :
@@ -210,10 +221,11 @@ theorem orientationSign_restrict_of_comp_eq {U : Opens M} {V : Opens M'} {f : U 
   rw [orientationSign_def, orientationSign_def]
   exact if_congr hp rfl (if_congr hr rfl rfl)
 
-/-- **Restriction commutes with products.** Let `U` and `V` be open subsets of `M` and `M'`, and let
-`g : U × V → W` be the inclusion of `U × V` into an open subset `W` of `M × M'`, that is
-`Subtype.val ∘ g = Prod.map Subtype.val Subtype.val`. Then `g` preserves orientation from the
-product of the restricted orientations to the restriction of the product orientation. -/
+/-- *Restriction commutes with products.* Let {lean}`U` and {lean}`V` be open subsets of {lean}`M`
+and {lean}`M'`, and let $`g : U \times V \to W` be the inclusion of $`U \times V` into an open
+subset {lean}`W` of $`M \times M'`, that is
+{lean}`Subtype.val ∘ g = Prod.map Subtype.val Subtype.val`. Then {lean}`g` preserves orientation
+from the product of the restricted orientations to the restriction of the product orientation. -/
 theorem isOrientationPreservingAt_prod_restrict_of_comp_eq {m n : ℕ} {U : Opens M}
     {V : Opens M'} {W : Opens (M × M')} {g : U × V → W}
     (hg : Subtype.val ∘ g = Prod.map Subtype.val Subtype.val) (o : Orientation I M (Fin m))
@@ -226,8 +238,8 @@ theorem isOrientationPreservingAt_prod_restrict_of_comp_eq {m n : ℕ} {U : Open
 
 /-! ### Orientations of top forms and of oriented atlases -/
 
-/-- The restriction to an open subset `U` of the orientation of a nowhere-vanishing top form `φ`
-is the orientation of the restriction of `φ` to `U`. -/
+/-- The restriction to an open subset {lean}`U` of the orientation of a nowhere-vanishing top form
+{lean}`φ` is the orientation of the restriction of {lean}`φ` to {lean}`U`. -/
 @[simp]
 theorem restrict_ofTopForm {k : ℕ} (hk : Module.finrank ℝ E = k) (φ : RoughForm I M ℝ k)
     (hφ : IsSmoothForm I 0 φ) (h0 : ∀ x, φ x ≠ 0) (U : Opens M) :
@@ -238,10 +250,10 @@ theorem restrict_ofTopForm {k : ℕ} (hk : Module.finrank ℝ E = k) (φ : Rough
     isOrientationPreservingAt_ofTopForm_of_mpullback_eq_smul hk hk _ _ _ _ one_pos
       (one_smul ℝ _).symm).symm
 
-/-- **Oriented atlases of open subsets.** If the coordinate changes of `M` preserve orientation,
-so do those of an open subset `U`, whose charts are the restrictions of the charts of `M`. For
-every model orientation, the restriction to `U` of the orientation of the atlas of `M` is then the
-orientation of the atlas of `U`. -/
+/-- *Oriented atlases of open subsets.* If the coordinate changes of {lean}`M` preserve orientation,
+so do those of an open subset {lean}`U`, whose charts are the restrictions of the charts of
+{lean}`M`. For every model orientation, the restriction to {lean}`U` of the orientation of the atlas
+of {lean}`M` is then the orientation of the atlas of {lean}`U`. -/
 @[simp]
 theorem restrict_isOrientedAtlas_orientation {n : ℕ∞ω} [NeZero n] [IsManifold I n M]
     [HasGroupoid M (orientationPreservingGroupoid I)] (U : Opens M)

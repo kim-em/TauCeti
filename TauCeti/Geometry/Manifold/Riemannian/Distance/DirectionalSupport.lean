@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ParallelFrame
 public import TauCeti.Geometry.Manifold.Riemannian.IndexForm.ParallelTrace
 
+set_option doc.verso true
+
 /-!
 # Directional upper supports for squared distance
 
@@ -41,8 +43,8 @@ variable {E H M : Type*}
   {γ : ℝ → M} {s : Set ℝ}
 
 variable (I) in
-/-- An upper support for squared distance from `p` along the exponential curve at `x`
-in direction `w`, with first and second derivatives `d` and `B` at zero. -/
+/-- An upper support for squared distance from {lean}`p` along the exponential curve at {lean}`x`
+in direction {lean}`w`, with first and second derivatives {lean}`d` and {lean}`B` at zero. -/
 structure IsSqDistUpperSupport (p x : M) (w : TangentSpace I x) (q : ℝ → ℝ)
     (d B : ℝ) : Prop where
   /-- The support touches squared distance at the starting point. -/
@@ -137,9 +139,10 @@ theorem exists_sq_dist_upper_support (hγ : IsGeodesicCurveOn I γ s) (hs : IsOp
     rw [hEq]
     exact hd'.const_mul _
 
-/-- A basis of terminal directions has squared-distance upper supports with a common velocity.
-The trace of their second derivatives is `2 * (b - a)` times the integral of
-`card ι * (φ′)² - φ² * Ric(γ′, γ′)`. -/
+/-- A basis of terminal directions has squared-distance upper supports with a common velocity. The
+trace of their second derivatives is $`2 \cdot (b - a)` times the integral of
+$`\operatorname{card}(\iota) \cdot (\varphi')^2 - \varphi^2 \cdot \operatorname{Ric}(\gamma', \gamma')`.
+-/
 theorem exists_sq_dist_upper_support_basis {ι : Type*} [Fintype ι]
     (hγ : IsGeodesicCurveOn I γ s) (hs : IsOpen s) {a b : ℝ} (hab : a < b)
     (hsub : Icc a b ⊆ s) (hspeed : ∀ t ∈ Icc a b, ‖curveVelocity I γ t‖ = 1)

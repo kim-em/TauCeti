@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Cone.SphericalCurvature
 public import TauCeti.Geometry.Manifold.Riemannian.Cone.TangentBasis
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Squared norm of the second fundamental form of a cone
 

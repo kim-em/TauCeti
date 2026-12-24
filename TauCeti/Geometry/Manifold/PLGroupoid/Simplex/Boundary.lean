@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.PL.Simplex
 public import TauCeti.Geometry.Manifold.PLGroupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A PL atlas on the boundary of a simplex
@@ -18,9 +21,11 @@ The sources cover the boundary and every transition is piecewise affine. This gi
 standard polyhedral sphere a PL structure, including the two-point zero-dimensional sphere.
 These standard sphere charts are local models for triangulated manifolds.
 
-Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
-Springer (1972), Chapters 1–2. The origin chart `coordinateSimplexBoundaryChart none`
-builds on the existing `coordinateSimplexBoundaryProjection` and `coordinateSimplexBoundaryLift`.
+Reference: C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
+(1972), Chapters 1–2. The origin chart {forward}`TauCeti.coordinateSimplexBoundaryChart` applied to
+{lean}`(none : Option Nat)` builds on the existing
+{forward_lean (ns := TauCeti)}`coordinateSimplexBoundaryProjection` and
+{forward}`TauCeti.coordinateSimplexBoundaryLift`.
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Ambient affine coordinates in the simplex boundary chart at vertex `v`. The index `none`
-means the origin; `some j` means the coordinate vertex `j`. -/
+/-- Ambient affine coordinates in the simplex boundary chart at vertex {lean}`v`. The index
+{name}`none` means the origin; {forward_lean}`some j` means the coordinate vertex $`j`. -/
 def coordinateSimplexBoundaryChartProjection (v : Option (Option ι)) :
     (Option ι → ℝ) →ᴬ[ℝ] (ι → ℝ) :=
   (coordinateSimplexBoundaryProjection (ι := ι)).toContinuousAffineMap.comp
@@ -55,7 +60,7 @@ def coordinateSimplexBoundaryChartProjection (v : Option (Option ι)) :
   simp only [coordinateSimplexBoundaryChartProjection, ContinuousAffineMap.comp_apply,
     ContinuousLinearMap.coe_toContinuousAffineMap, coordinateSimplexChartSwap_some]
 
-/-- Ambient inverse coordinates in the simplex boundary chart at vertex `v`. -/
+/-- Ambient inverse coordinates in the simplex boundary chart at vertex {lean}`v`. -/
 def coordinateSimplexBoundaryChartLift (v : Option (Option ι)) (y : ι → ℝ) : Option ι → ℝ :=
   coordinateSimplexChartSwap v (coordinateSimplexBoundaryLift y)
 
@@ -121,8 +126,8 @@ theorem coordinateSimplexBoundaryChartLift_projection (v : Option (Option ι))
     ((coordinateSimplexChartSwap_mem_frontier_iff v x.val).2 x.property)
     ((mem_chartSource_iff v x).1 hx), coordinateSimplexChartSwap_coordinateSimplexChartSwap]
 
-/-- If the minimum-subtraction lift of `y` has mass less than one (the common chart target
-condition), then every chart lift of `y` lies on the geometric simplex boundary. -/
+/-- If the minimum-subtraction lift of {lean}`y` has mass less than one (the common chart target
+condition), then every chart lift of {lean}`y` lies on the geometric simplex boundary. -/
 theorem coordinateSimplexBoundaryChartLift_mem_frontier (v : Option (Option ι)) {y : ι → ℝ}
     (hy : ∑ i, coordinateSimplexBoundaryLift y i < 1) :
     coordinateSimplexBoundaryChartLift v y ∈ frontier (coordinateSimplex (Option ι)) :=

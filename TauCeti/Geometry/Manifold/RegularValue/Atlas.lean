@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 import TauCeti.Geometry.Manifold.Immersion.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of regular-fibre atlases
 
 The regular-fibre atlas is constructed by choosing a target chart containing the regular value.
-`TauCeti.RegularFiber.exists_diffeomorph_apply_eq_self` identifies the atlases from any two such
-charts by the identity on the actual fibre. Thus its smooth structure does not depend on target
+{forward}`TauCeti.RegularFiber.exists_diffeomorph_apply_eq_self` identifies the atlases from any two
+such charts by the identity on the actual fibre. Thus its smooth structure does not depend on target
 coordinates.
 
 For a vector-space target,
-`TauCeti.exists_diffeomorph_regularFiber_regularLevel_apply_eq_self` identifies the preferred
-manifold-valued regular-fibre atlas with the regular-level atlas. Both comparisons preserve the
-ambient point and its subspace topology, including for empty fibres. The two charted-space
-arguments are explicit in the statements to keep both atlases on the same subtype, without a
-type copy or a competing global instance.
+{forward}`TauCeti.exists_diffeomorph_regularFiber_regularLevel_apply_eq_self` identifies the
+preferred manifold-valued regular-fibre atlas with the regular-level atlas. Both comparisons
+preserve the ambient point and its subspace topology, including for empty fibres. The two
+charted-space arguments are explicit in the statements to keep both atlases on the same subtype,
+without a type copy or a competing global instance.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013,
   Theorem 5.31 (uniqueness of the smooth structure on an embedded submanifold), with
   Corollary 5.14 (regular level sets) as background.
 -/
@@ -47,7 +50,7 @@ variable {E H M F G N : Type*}
 
 namespace RegularFiber
 
-/-- The identity of a regular fibre is a `C^m` diffeomorphism between the atlases constructed
+/-- The identity of a regular fibre is a $`C^m` diffeomorphism between the atlases constructed
 using any two target charts containing the value. Neither separation nor nonemptiness is needed.
 The two charted-space arguments are explicit because the underlying subtype is the same. -/
 theorem exists_diffeomorph_apply_eq_self (hm : 1 ≤ m) (hf : ContMDiff I J m f)
@@ -67,7 +70,7 @@ theorem exists_diffeomorph_apply_eq_self (hm : 1 ≤ m) (hf : ContMDiff I J m f)
 end RegularFiber
 
 /-- For a vector-space target, the preferred regular-fibre atlas and the regular-level atlas
-are `C^m` diffeomorphic by the identity. The atlases are passed explicitly to retain both smooth
+are $`C^m` diffeomorphic by the identity. The atlases are passed explicitly to retain both smooth
 structures on the same subtype without installing a competing global instance. -/
 theorem exists_diffeomorph_regularFiber_regularLevel_apply_eq_self (hm : 1 ≤ m)
     {f : M → F} {c : F} (hf : ContMDiff I 𝓘(ℝ, F) m f)

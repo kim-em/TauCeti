@@ -14,18 +14,21 @@ public import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 public import TauCeti.Analysis.Calculus.ParametricFDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First variation of an intrinsic action for a moving metric
 
-For `A(γ) = ∫ (g_t(γ', γ') / 2 + U(t, γ)) dt`, integration by parts gives both endpoint
-momenta and the interior pairing with the covariant acceleration, the metric time derivative,
-and the spatial differential of the potential. Each covariant derivative uses the native
-Levi-Civita connection of the metric frozen at that time.
+For $`A(\gamma) = \int \left(\frac{g_t(\gamma', \gamma')}{2} + U(t, \gamma)\right) dt`, integration
+by parts gives both endpoint momenta and the interior pairing with the covariant acceleration, the
+metric time derivative, and the spatial differential of the potential. Each covariant derivative
+uses the native Levi-Civita connection of the metric frozen at that time.
 
-The metric time derivative is specified by an actual `HasDerivAt` of its pairing with the
-variation field and velocity. Joint `C¹` metric and potential regularity is required only
-along the central path; the variation is `C²` along the compact parameter segment. Endpoints
+The metric time derivative is specified by an actual {name}`HasDerivAt` of its pairing with the
+variation field and velocity. Joint $`C^1` metric and potential regularity is required only
+along the central path; the variation is $`C^2` along the compact parameter segment. Endpoints
 are unrestricted and either orientation of the interval is allowed.
 
 This intrinsic adapter reuses the native fixed-metric variation formulas and parametric
@@ -35,20 +38,23 @@ kinetic energy.
 
 ## Main declarations
 
-* `TauCeti.Manifold.movingMetricAction`: kinetic action with a scalar potential.
-* `ContMDiffAt.contDiffAt_movingMetricAction_density`: local regularity of the density.
-* `TauCeti.Manifold.hasDerivAt_movingMetric_boundaryPairing`: the moving-metric product rule.
-* `TauCeti.Manifold.continuousOn_movingMetricAction_eulerPairing`: continuity of the interior
-  pairing, deduced from the density and boundary derivatives.
-* `TauCeti.Manifold.hasDerivAt_movingMetricAction`: the first variation with both endpoints.
-* `HasDerivAt.hasDerivAt_movingMetricAction_movingEndpoint_terminalVelocity`: the first
+* {forward}`TauCeti.Manifold.movingMetricAction`: kinetic action with a scalar potential.
+* {forward}`ContMDiffAt.contDiffAt_movingMetricAction_density`: local regularity of the density.
+* {forward}`TauCeti.Manifold.hasDerivAt_movingMetric_boundaryPairing`: the moving-metric product
+  rule.
+* {forward}`TauCeti.Manifold.continuousOn_movingMetricAction_eulerPairing`: continuity of the
+  interior pairing, deduced from the density and boundary derivatives.
+* {forward}`TauCeti.Manifold.hasDerivAt_movingMetricAction`: the first variation with both
+  endpoints.
+* {forward}`HasDerivAt.hasDerivAt_movingMetricAction_movingEndpoint_terminalVelocity`: the first
   variation with a moving terminal parameter and a supplied fixed-interval derivative.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 6.
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 6.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -71,7 +77,7 @@ variable [IsManifold I 1 M]
 
 variable (I) in
 /-- The action of a path for a time-dependent Riemannian metric and scalar potential,
-with kinetic energy normalized by `1 / 2`. -/
+with kinetic energy normalized by $`1 / 2`. -/
 def movingMetricAction {n : ℕ∞ω} (g : ℝ → ContMDiffRiemannianMetric I n E
     (fun x : M ↦ TangentSpace I x)) (U : ℝ → M → ℝ) (γ : ℝ → M) (a b : ℝ) : ℝ :=
   ∫ t in a..b, (g t).inner (γ t) (curveVelocity I γ t) (curveVelocity I γ t) / 2 + U t (γ t)
@@ -129,8 +135,8 @@ end C1
 
 variable [IsManifold I 2 M]
 
-/-- The kinetic-plus-potential density is jointly `C¹` at a variation point. The family
-of metrics has joint `C¹` regularity there, regardless of its bundled regularity index. -/
+/-- The kinetic-plus-potential density is jointly $`C^1` at a variation point. The family
+of metrics has joint $`C^1` regularity there, regardless of its bundled regularity index. -/
 theorem _root_.ContMDiffAt.contDiffAt_movingMetricAction_density {n : ℕ∞ω}
     {g : ℝ → ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
     {u t : ℝ} {U : ℝ → M → ℝ}
@@ -194,8 +200,8 @@ theorem differentiableAt_movingMetric_timePairing {t : ℝ}
   ((contDiffAt_moving_boundary hg hF).comp t (f := fun r : ℝ ↦ (r, t))
     (contDiff_prodMk_left t).contDiffAt).differentiableAt one_ne_zero
 
-/-- The derivative of `g_t(V(t), γ'(t))` contains the metric time derivative and the two
-native covariant product-rule terms, for the Levi-Civita connection of `g_t`. -/
+/-- The derivative of $`g_t(V(t), \gamma'(t))` contains the metric time derivative and the two
+native covariant product-rule terms, for the Levi-Civita connection of $`g_t`. -/
 theorem hasDerivAt_movingMetric_boundaryPairing {t h : ℝ}
     (hg : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)

@@ -7,67 +7,78 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Collar
 import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Centre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortening the half-trajectories of a Latour cell
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale adapted
-pseudo-gradient, and record broken half-trajectories on countably many levels `c i` that avoid the
-critical values. A broken half-trajectory leaving `x` is recorded by its end `y` and its points
-on the levels `max (f y) (c i)`, and the Latour cell `Ū(x)` of a critical point `x`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is the compact space of these records.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale adapted
+pseudo-gradient, and record broken half-trajectories on countably many levels $`c(i)` that avoid the
+critical values. A broken half-trajectory leaving $`x` is recorded by its end $`y` and its points
+on the levels $`\max(f(y), c(i))`, and the Latour cell $`\bar{U}(x)` of a critical point $`x`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is the compact space of these records.
 
-**Shortening.** Moving the end `y` of a broken half-trajectory back along the flow, to `φ₋ₜ(y)`
-for a time `t ≥ 0`, shortens it: it runs along the same broken trajectory and stops earlier
-(`TauCeti.IsAdaptedPseudoGradient.morseShortenRecord`). Its points on the levels at or below
-`f (φ₋ₜ(y))` become the new end, and those on the higher levels do not change. Shortening is a
-continuous self-map of `Ū(x)` (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellShorten`), and it is
-bijective (`TauCeti.IsAdaptedPseudoGradient.bijective_morseLatourCellShorten`): a record is
-recovered from its shortening because its points on the levels between `f y` and `f (φ₋ₜ(y))` lie
-on the orbit of `y`, and every record is the shortening of the record prolonged along the orbit of
-its end. So it is a homeomorphism of the compact Hausdorff space `Ū(x)`
-(`IsMorseSmale.isHomeomorph_morseLatourCellShorten`). It keeps the boundary
-`∂Ū(x)` of the half-trajectories that break
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellShorten_mem_morseLatourCellBoundary_iff`), since
-shortening neither creates nor removes a break.
+*Shortening.* Moving the end $`y` of a broken half-trajectory back along the flow, to
+$`\varphi_{-t}(y)` for a time $`t \ge 0`, shortens it: it runs along the same broken trajectory and
+stops earlier ({forward}`TauCeti.IsAdaptedPseudoGradient.morseShortenRecord`). Its points on the
+levels at or below $`f (\varphi_{-t}(y))` become the new end, and those on the higher levels do not
+change. Shortening is a continuous self-map of $`\bar{U}(x)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellShorten`), and it is bijective
+({forward}`TauCeti.IsAdaptedPseudoGradient.bijective_morseLatourCellShorten`): a record is recovered
+from its shortening because its points on the levels between $`f(y)` and $`f (\varphi_{-t}(y))` lie
+on the orbit of $`y`, and every record is the shortening of the record prolonged along the orbit of
+its end. So it is a homeomorphism of the compact Hausdorff space $`\bar{U}(x)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isHomeomorph_morseLatourCellShorten)}`IsMorseSmale.isHomeomorph_morseLatourCellShorten`).
+It keeps the boundary $`\partial \bar{U}(x)` of the half-trajectories that break
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellShorten_mem_morseLatourCellBoundary_iff`),
+since shortening neither creates nor removes a break.
 
-**Local collars on the faces.** Let `a` be a trajectory from `x` to a critical point `z`, and `b`
-an unbroken half-trajectory leaving `z`, ending at a point of the unstable manifold of `z`. The
-point `a ⋆ b` of `∂Ū(x)` lies in the interior of the face at `z`. Shortening `a ⋆ b` for longer
-and longer times moves its end back to `z` along the orbit of the end of `b`, so it converges to
-`a ⋆ t`, the half-trajectory that follows `a` and stops at `z`
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_morseLatourCellShorten_morseLatourCellComp`). A local
-collar of `∂Ū(x)` at `a ⋆ t`, in the sense of Brown's collaring theorem
-(`TauCeti.IsLocallyCollaredAt`), has an open domain, which contains some shortening of `a ⋆ b`,
-and shortening carries it back to a local collar at `a ⋆ b`
-(`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt`). Where `a` is
-unbroken the local collar at `a ⋆ t` exists
-(`IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase`), so `∂Ū(x)` is locally
-collared at every point `a ⋆ b` of the interior of the face at `z`, in every index
-(`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp`).
+*Local collars on the faces.* Let $`a` be a trajectory from $`x` to a critical point $`z`, and $`b`
+an unbroken half-trajectory leaving $`z`, ending at a point of the unstable manifold of $`z`. The
+point $`a \star b` of $`\partial \bar{U}(x)` lies in the interior of the face at $`z`. Shortening
+$`a \star b` for longer and longer times moves its end back to $`z` along the orbit of the end of
+$`b`, so it converges to $`a \star t`, the half-trajectory that follows $`a` and stops at $`z`
+({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_morseLatourCellShorten_morseLatourCellComp`). A
+local collar of $`\partial \bar{U}(x)` at $`a \star t`, in the sense of Brown's collaring theorem
+({name}`TauCeti.IsLocallyCollaredAt`), has an open domain, which contains some shortening of
+$`a \star b`, and shortening carries it back to a local collar at $`a \star b`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt)}`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt`).
+Where $`a` is unbroken the local collar at $`a \star t` exists
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase)}`IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase`),
+so $`\partial \bar{U}(x)` is locally collared at every point $`a \star b` of the interior of the
+face at $`z`, in every index
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp)}`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseShortenRecord`: a record with its end moved back along the flow.
-* `morseLatourCellShorten`: shortening the half-trajectories of a Latour cell, as a self-map.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseShortenRecord)}`morseShortenRecord`: a
+  record with its end moved back along the flow.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourCellShorten)}`morseLatourCellShorten`:
+  shortening the half-trajectories of a Latour cell, as a self-map.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `bijective_morseLatourCellShorten`, `IsMorseSmale.isHomeomorph_morseLatourCellShorten`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.bijective_morseLatourCellShorten)}`bijective_morseLatourCellShorten`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isHomeomorph_morseLatourCellShorten)}`IsMorseSmale.isHomeomorph_morseLatourCellShorten`:
   shortening is a bijection, and a homeomorphism, of the Latour cell.
-* `morseLatourCellShorten_mem_morseLatourCellBoundary_iff`: it keeps the boundary.
-* `tendsto_morseLatourCellShorten_morseLatourCellComp`: the shortenings of a point of a face
-  converge to the half-trajectory stopping at the critical point of the face.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourCellShorten_mem_morseLatourCellBoundary_iff)}`morseLatourCellShorten_mem_morseLatourCellBoundary_iff`:
+  it keeps the boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_morseLatourCellShorten_morseLatourCellComp)}`tendsto_morseLatourCellShorten_morseLatourCellComp`:
+  the shortenings of a point of a face converge to the half-trajectory stopping at the critical
+  point of the face.
 * The reduction theorem
-  `IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt`: a local collar
-  at the half-trajectory stopping at the critical point of a face gives local collars on the
-  interior of the face.
-* `IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp`: the boundary of a Latour cell is
-  locally collared at the half-trajectories that break exactly once.
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt)}`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt`:
+  a local collar at the half-trajectory stopping at the critical point of a face gives local collars
+  on the interior of the face.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp)}`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp`:
+  the boundary of a Latour cell is locally collared at the half-trajectories that break exactly
+  once.
 
 ## References
 
@@ -75,8 +86,8 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient`:
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7 (the Latour cells
   are manifolds with corners, and their fundamental chains).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Ann. of Math. (2) **75** (1962),
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Ann. of Math. (2) *75* (1962),
   331–341 (the collaring theorem).
 -/
 
@@ -100,12 +111,12 @@ section Record
 
 variable (hX : IsAdaptedPseudoGradient f X) (c : ι → ℝ)
 
-/-- **A record shortened by the time `t`.** The record `(y, w)` of a broken half-trajectory, with
-its end moved back along the flow to `φ₋ₜ(y)`: the end becomes `φ₋ₜ(y)`, the points on the levels
-at or below `f (φ₋ₜ(y))` become `φ₋ₜ(y)`, and the points on the higher levels stay those of `w`.
-For `t ≥ 0` it records the broken half-trajectory that runs along the same broken trajectory and
-stops at `φ₋ₜ(y)`
-(`TauCeti.IsAdaptedPseudoGradient.morseShortenRecord_mem_morseBrokenUnstableRecords`). -/
+/-- *A record shortened by the time {lean}`t`.* The record $`(y, w)` of a broken half-trajectory,
+with its end moved back along the flow to $`\varphi_{-t}(y)`: the end becomes $`\varphi_{-t}(y)`,
+the points on the levels at or below $`f (\varphi_{-t}(y))` become $`\varphi_{-t}(y)`, and the
+points on the higher levels stay those of $`w`. For $`t \ge 0` it records the broken half-trajectory
+that runs along the same broken trajectory and stops at $`\varphi_{-t}(y)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseShortenRecord_mem_morseBrokenUnstableRecords`). -/
 noncomputable def morseShortenRecord (t : ℝ) (yw : M × (ι → M)) : M × (ι → M) :=
   (hX.flow (-t) yw.1,
     fun i ↦ if c i ≤ f (hX.flow (-t) yw.1) then hX.flow (-t) yw.1 else yw.2 i)
@@ -129,9 +140,9 @@ theorem morseShortenRecord_snd_of_lt {t : ℝ} {yw : M × (ι → M)} {i : ι}
     (hi : f (hX.flow (-t) yw.1) < c i) : (hX.morseShortenRecord c t yw).2 i = yw.2 i := by
   simp [morseShortenRecord, hi.not_ge]
 
-/-- **A shortened record records a broken half-trajectory.** For `t ≥ 0`, shortening the record of
-a broken half-trajectory leaving `p` by the time `t` gives the record of a broken half-trajectory
-leaving `p`, with the same chain of critical points. -/
+/-- *A shortened record records a broken half-trajectory.* For $`t \ge 0`, shortening the record of
+a broken half-trajectory leaving {lean}`p` by the time {lean}`t` gives the record of a broken
+half-trajectory leaving {lean}`p`, with the same chain of critical points. -/
 theorem morseShortenRecord_mem_morseBrokenUnstableRecords {p : M} {t : ℝ} (ht : 0 ≤ t)
     {yw : M × (ι → M)} (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) :
     hX.morseShortenRecord c t yw ∈ hX.morseBrokenUnstableRecords p c := by
@@ -147,8 +158,8 @@ theorem morseShortenRecord_mem_morseBrokenUnstableRecords {p : M} {t : ℝ} (ht 
     refine ⟨rfl, (hrec i).2.imp id fun ⟨s, hs⟩ ↦ ⟨s + t, ?_⟩⟩
     rw [Flow.map_add, ← Flow.map_add _ t, add_neg_cancel, Flow.map_zero_apply, hs]
 
-/-- **Shortening keeps a half-trajectory unbroken, and only then.** For `t ≥ 0` and levels below
-`f p`, the shortened record of a broken half-trajectory leaving `p` records an unbroken
+/-- *Shortening keeps a half-trajectory unbroken, and only then.* For $`t \ge 0` and levels below
+{lean}`f p`, the shortened record of a broken half-trajectory leaving {lean}`p` records an unbroken
 half-trajectory exactly when the original record does. -/
 theorem morseShortenRecord_mem_morseUnstableRecords_iff {p : M} (hcp : ∀ i, c i < f p) {t : ℝ}
     (ht : 0 ≤ t) {yw : M × (ι → M)} (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) :
@@ -168,8 +179,8 @@ theorem morseShortenRecord_mem_morseUnstableRecords_iff {p : M} (hcp : ∀ i, c 
   · rw [morseShortenRecord_snd_of_lt hi,
       hX.upperLevelPoint_flow hy (hcp i) (hyt.trans hi.le) hi.le]
 
-/-- **Shortening is injective on the broken half-trajectories.** For `t ≥ 0`, two records of
-broken half-trajectories leaving `p` with the same shortened record are equal. -/
+/-- *Shortening is injective on the broken half-trajectories.* For $`t \ge 0`, two records of
+broken half-trajectories leaving {lean}`p` with the same shortened record are equal. -/
 theorem injOn_morseShortenRecord {p : M} {t : ℝ} (ht : 0 ≤ t) :
     InjOn (hX.morseShortenRecord c t) (hX.morseBrokenUnstableRecords p c) := by
   intro yw hyw yw' hyw' h
@@ -190,9 +201,9 @@ theorem injOn_morseShortenRecord {p : M} {t : ℝ} (ht : 0 ≤ t) :
   · have := congrFun (congrArg Prod.snd h) i
     rwa [morseShortenRecord_snd_of_lt hi, morseShortenRecord_snd_of_lt (h₁ ▸ hi)] at this
 
-/-- **Every broken half-trajectory is a shortened one.** For `t ≥ 0`, every record of a broken
-half-trajectory leaving `p` is the shortened record of a broken half-trajectory leaving `p`: the
-one prolonged along the orbit of its end for the time `t`. -/
+/-- *Every broken half-trajectory is a shortened one.* For $`t \ge 0`, every record of a broken
+half-trajectory leaving {lean}`p` is the shortened record of a broken half-trajectory leaving
+{lean}`p`: the one prolonged along the orbit of its end for the time {lean}`t`. -/
 theorem surjOn_morseShortenRecord {p : M} {t : ℝ} (ht : 0 ≤ t) :
     SurjOn (hX.morseShortenRecord c t) (hX.morseBrokenUnstableRecords p c)
       (hX.morseBrokenUnstableRecords p c) := by
@@ -242,9 +253,9 @@ section Cell
 variable {hX : IsAdaptedPseudoGradient f X} {c : ι → ℝ}
 
 variable (hX c) in
-/-- **Shortening the half-trajectories of a Latour cell.** For a time `t ≥ 0`, the self-map of the
-Latour cell `Ū(x)` that moves the end of every broken half-trajectory back along the flow for the
-time `t` (`TauCeti.IsAdaptedPseudoGradient.morseShortenRecord`). -/
+/-- *Shortening the half-trajectories of a Latour cell.* For a time $`t \ge 0`, the self-map of the
+Latour cell $`\bar{U}(x)` that moves the end of every broken half-trajectory back along the flow for
+the time {lean}`t` ({name}`TauCeti.IsAdaptedPseudoGradient.morseShortenRecord`). -/
 noncomputable def morseLatourCellShorten (x : M) (t : ℝ≥0) :
     C(hX.morseLatourCell c x, hX.morseLatourCell c x) where
   toFun w := ⟨hX.morseShortenRecord ((c ⁻¹' Iio (f x)).domRestrict c) t w,
@@ -272,7 +283,7 @@ theorem coe_morseLatourCellShorten_apply (x : M) (t : ℝ≥0) (w : hX.morseLato
       hX.morseShortenRecord ((c ⁻¹' Iio (f x)).domRestrict c) t w :=
   (rfl)
 
-/-- **Shortening is a bijection of the Latour cell.** -/
+/-- *Shortening is a bijection of the Latour cell.* -/
 theorem bijective_morseLatourCellShorten (x : M) (t : ℝ≥0) :
     Bijective (hX.morseLatourCellShorten c x t) :=
   ⟨fun w w' h ↦ Subtype.ext (injOn_morseShortenRecord t.coe_nonneg
@@ -283,7 +294,7 @@ theorem bijective_morseLatourCellShorten (x : M) (t : ℝ≥0) :
         (mem_morseLatourCell.1 w.property)
       ⟨⟨v, mem_morseLatourCell.2 hv⟩, Subtype.ext hvw⟩⟩
 
-/-- **Shortening is a homeomorphism of the Latour cell.** For a Morse function, a Morse–Smale
+/-- *Shortening is a homeomorphism of the Latour cell.* For a Morse function, a Morse–Smale
 pseudo-gradient and countably many levels avoiding the critical values, the Latour cell is compact,
 and shortening is a continuous bijection of it. -/
 theorem IsMorseSmale.isHomeomorph_morseLatourCellShorten [Countable ι] (h : hX.IsMorseSmale)
@@ -292,7 +303,7 @@ theorem IsMorseSmale.isHomeomorph_morseLatourCellShorten [Countable ι] (h : hX.
   have := h.compactSpace_morseLatourCell hf (mfderiv_ne_zero_of_apply_eq hc) x
   isHomeomorph_iff_continuous_bijective.2 ⟨map_continuous _, bijective_morseLatourCellShorten x t⟩
 
-/-- **Shortening keeps the boundary of the Latour cell**: a shortened half-trajectory breaks
+/-- *Shortening keeps the boundary of the Latour cell*: a shortened half-trajectory breaks
 exactly when the original one does. -/
 theorem morseLatourCellShorten_mem_morseLatourCellBoundary_iff {x : M} {t : ℝ≥0}
     {w : hX.morseLatourCell c x} :
@@ -302,10 +313,11 @@ theorem morseLatourCellShorten_mem_morseLatourCellBoundary_iff {x : M} {t : ℝ�
   exact not_congr (morseShortenRecord_mem_morseUnstableRecords_iff (fun i ↦ i.property) t.coe_nonneg
     (mem_morseLatourCell.1 w.property))
 
-/-- **Shortening a point of a face back to the critical point of the face.** Let `a` be a broken
-trajectory from `x` to a critical point `z` and `b` an unbroken half-trajectory leaving `z`. As
-`t → ∞`, shortening `a ⋆ b` by the time `t` converges to `a` followed by the trivial
-half-trajectory at `z`: the end of `b` runs back to `z` along its orbit. -/
+/-- *Shortening a point of a face back to the critical point of the face.* Let {lean}`a` be a broken
+trajectory from {lean}`x` to a critical point {lean}`z` and {lean}`b` an unbroken half-trajectory
+leaving {lean}`z`. As $`t \to \infty`, shortening $`a \star b` by the time $`t` converges to
+{lean}`a` followed by the trivial half-trajectory at {lean}`z`: the end of {lean}`b` runs back to
+{lean}`z` along its orbit. -/
 theorem tendsto_morseLatourCellShorten_morseLatourCellComp
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x) {x z : criticalPoints 𝓘(ℝ, E) f}
     (a : hX.morseBrokenTrajectorySpace c x z) {b : hX.morseLatourCell c z}
@@ -338,14 +350,15 @@ theorem tendsto_morseLatourCellShorten_morseLatourCellComp
 
 namespace IsMorseSmale
 
-/-- **Local collars on a face from the local collar at its critical point.** Let `a` be a broken
-trajectory from `x` to a critical point `z`, and `b` an unbroken half-trajectory leaving `z`. If
-the boundary `∂Ū(x)` of the Latour cell of `x` has a local collar, in the sense of Brown's
-collaring theorem (`TauCeti.IsLocallyCollaredAt`), at the half-trajectory `a ⋆ t` that follows `a`
-and stops at `z`, then it has one at `a ⋆ b`: an open neighbourhood `U` of `a ⋆ b` in `∂Ū(x)`
-with a collar, an open embedding `U × [0, 1) → Ū(x)` which is the inclusion at depth `0` and meets
-the boundary only at depth `0`. For a Morse function, a Morse–Smale pseudo-gradient and countably
-many levels avoiding the critical values and dense between `f z` and `f x`. -/
+/-- *Local collars on a face from the local collar at its critical point.* Let {lean}`a` be a broken
+trajectory from {lean}`x` to a critical point {lean}`z`, and {lean}`b` an unbroken half-trajectory
+leaving {lean}`z`. If the boundary $`\partial \bar{U}(x)` of the Latour cell of {lean}`x` has a
+local collar, in the sense of Brown's collaring theorem ({name}`TauCeti.IsLocallyCollaredAt`), at
+the half-trajectory $`a \star t` that follows {lean}`a` and stops at {lean}`z`, then it has one at
+$`a \star b`: an open neighbourhood $`U` of $`a \star b` in $`\partial \bar{U}(x)` with a collar, an
+open embedding $`U \times [0, 1) \to \bar{U}(x)` which is the inclusion at depth $`0` and meets the
+boundary only at depth $`0`. For a Morse function, a Morse–Smale pseudo-gradient and countably many
+levels avoiding the critical values and dense between {lean}`f z` and {lean}`f x`. -/
 theorem isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt [Countable ι]
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x) {x z : criticalPoints 𝓘(ℝ, E) f}
@@ -379,18 +392,19 @@ theorem isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt [Countabl
 
 end IsMorseSmale
 
-/-- **The boundary of a Latour cell is locally collared on the interiors of the faces.** Let `a`
-be an unbroken trajectory from `x` to a critical point `z`, and `b` an unbroken half-trajectory
-leaving `z`. Under the Morse–Smale condition, if no level `c i` is a critical value and the levels
-are dense between the critical values, then the boundary `∂Ū(x)` of the Latour cell of `x` has a
-local collar at `a ⋆ b`, in the sense of Brown's collaring theorem (`TauCeti.IsLocallyCollaredAt`):
-an open neighbourhood `U` of `a ⋆ b` in `∂Ū(x)` with a collar, an open embedding `U × [0, 1) → Ū(x)`
-which is the inclusion at depth `0` and meets the boundary only at depth `0`. This holds for the
-trivial half-trajectory `b` at `z`
-(`IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase`), and so for every `b`
-(`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt`). In particular
-this covers every point of the interior of the face at `z` when `ind x = ind z + 1`, where `a`
-cannot break. -/
+/-- *The boundary of a Latour cell is locally collared on the interiors of the faces.* Let {lean}`a`
+be an unbroken trajectory from {lean}`x` to a critical point {lean}`z`, and {lean}`b` an unbroken
+half-trajectory leaving {lean}`z`. Under the Morse–Smale condition, if no level $`c(i)` is a
+critical value and the levels are dense between the critical values, then the boundary
+$`\partial \bar{U}(x)` of the Latour cell of {lean}`x` has a local collar at $`a \star b`, in the
+sense of Brown's collaring theorem ({name}`TauCeti.IsLocallyCollaredAt`): an open neighbourhood $`U`
+of $`a \star b` in $`\partial \bar{U}(x)` with a collar, an open embedding
+$`U \times [0, 1) \to \bar{U}(x)` which is the inclusion at depth $`0` and meets the boundary only
+at depth $`0`. This holds for the trivial half-trajectory {lean}`b` at {lean}`z`
+({name}`IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase`), and so for every
+{lean}`b` ({name}`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp_of_isLocallyCollaredAt`). In
+particular this covers every point of the interior of the face at {lean}`z` when
+$`\operatorname{ind}(x) = \operatorname{ind}(z) + 1`, where {lean}`a` cannot break. -/
 theorem IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp
     [Countable ι] (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)

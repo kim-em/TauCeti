@@ -12,18 +12,22 @@ public import TauCeti.MeasureTheory.Group.Circle
 import TauCeti.Geometry.Manifold.Instances.AddCircle.Circle
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.OneDimensional
 import TauCeti.MeasureTheory.Function.Lp.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume of the round circle
 
-`TauCeti.riemannianVolume_circle_eq_circleArcLength` rewrites round-circle volume integrals
+{forward}`TauCeti.riemannianVolume_circle_eq_circleArcLength` rewrites round-circle volume integrals
 as arclength integrals, so the existing arclength API applies directly.
-`TauCeti.riemannianVolume_circle_univ` gives the total mass `2 * π`, and
-`TauCeti.norm_const_one_circle_sq` the squared `L²` norm `2 * π` of the constant function `1`.
+{forward}`TauCeti.riemannianVolume_circle_univ` gives the total mass $`2 \cdot \pi`, and
+{forward}`TauCeti.norm_const_one_circle_sq` the squared $`L^2` norm $`2 \cdot \pi` of the constant
+function $`1`.
 
-The comparison uses `Diffeomorph.map_withDensity_enorm_curveVelocity_addCircle` for Riemannian
-volume and `TauCeti.measurePreserving_circleExp_restrict_Ioc` for arclength. The latter uses
-Mathlib's `AddCircle.measurePreserving_mk` to push Lebesgue measure from one period onto the
+The comparison uses {name}`Diffeomorph.map_withDensity_enorm_curveVelocity_addCircle` for Riemannian
+volume and {name}`TauCeti.measurePreserving_circleExp_restrict_Ioc` for arclength. The latter uses
+Mathlib's {name}`AddCircle.measurePreserving_mk` to push Lebesgue measure from one period onto the
 additive circle.
 -/
 
@@ -51,18 +55,18 @@ theorem riemannianVolume_circle_eq_circleArcLength :
   rw [hspeed, withDensity_one, he] at hvol
   exact hvol.symm.trans (measurePreserving_circleExp_restrict_Ioc 0).map_eq
 
-/-- The Riemannian volume measure of the round unit circle has total mass `2 * π`. -/
+/-- The Riemannian volume measure of the round unit circle has total mass $`2 \cdot \pi`. -/
 @[simp]
 theorem riemannianVolume_circle_univ :
     riemannianVolume (𝓡 1) Circle univ = ENNReal.ofReal (2 * π) := by
   rw [riemannianVolume_circle_eq_circleArcLength, circleArcLength_univ]
 
-/-- The real volume of the round unit circle is `2 * π`. -/
+/-- The real volume of the round unit circle is $`2 \cdot \pi`. -/
 @[simp]
 theorem measureReal_circle_univ : (riemannianVolume (𝓡 1) Circle).real univ = 2 * π := by
   rw [measureReal_def, riemannianVolume_circle_univ, ENNReal.toReal_ofReal two_pi_pos.le]
 
-/-- The constant function `1` on the round unit circle has squared `L²` norm `2π`. -/
+/-- The constant function $`1` on the round unit circle has squared $`L^2` norm $`2\pi`. -/
 theorem norm_const_one_circle_sq :
     ‖Lp.const 2 (riemannianVolume (𝓡 1) Circle) (1 : ℂ)‖ ^ 2 = 2 * π := by
   rw [Lp.norm_const_two_sq, measureReal_circle_univ, norm_one, one_pow, one_mul]

@@ -11,55 +11,61 @@ import Mathlib.Topology.Compactification.OnePoint.Sphere
 import TauCeti.Geometry.Manifold.ContMDiff.Parametrization
 import TauCeti.Geometry.Manifold.Morse.Deformation
 import TauCeti.Topology.CellularSet.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Manifolds with two critical points are spheres
 
-Let `f` be a smooth function on a compact boundaryless manifold `M` of dimension `m`, with
-exactly two critical points. Then `M` is the union of two open sets, each homeomorphic to `ℝᵐ`
-(`TauCeti.exists_twoEuclideanOpenCover_of_two_criticalPoints`). The critical points may be
-degenerate: no Hessian condition is assumed, so the Morse lemma is not available and the proof
-uses only the descending flow of `f`.
+Let $`f` be a smooth function on a compact boundaryless manifold $`M` of dimension $`m`, with
+exactly two critical points. Then $`M` is the union of two open sets, each homeomorphic to
+$`\mathbb{R}^m` ({forward}`TauCeti.exists_twoEuclideanOpenCover_of_two_criticalPoints`). The
+critical points may be degenerate: no Hessian condition is assumed, so the Morse lemma is not
+available and the proof uses only the descending flow of $`f`.
 
-When `f` is not constant, its two critical points are its unique minimum `x₀` and its unique
-maximum `x₁`, and every value strictly between `f x₀` and `f x₁` is regular. Choose open
-neighbourhoods `B` of `x₀` and `V` of `x₁`, each homeomorphic to `ℝᵐ`. Since `x₀` is the unique
-minimum, a whole sublevel `{f ≤ a}` with `a > f x₀` lies in `B`; since `x₁` is the unique maximum,
-the compact set `M \ V` lies in a sublevel `{f ≤ b}` with `b < f x₁`. The band `f⁻¹[a, b]` is
-compact and free of critical points, so a diffeomorphism `Φ` of `M` carries `{f ≤ b}` onto
-`{f ≤ a}` (`TauCeti.exists_diffeomorph_sublevel`). Hence `Φ` maps `M \ V` into `B`, and the open
-sets `Φ⁻¹(B) ≃ₜ B` and `V` cover `M`. When `f` is constant, every point is critical, so `M`
-consists of the two critical points, and their coordinate neighbourhoods cover it.
+When $`f` is not constant, its two critical points are its unique minimum $`x_0` and its unique
+maximum $`x_1`, and every value strictly between $`f x_0` and $`f x_1` is regular. Choose open
+neighbourhoods $`B` of $`x_0` and $`V` of $`x_1`, each homeomorphic to $`\mathbb{R}^m`. Since $`x_0`
+is the unique minimum, a whole sublevel $`\{f \le a\}` with $`a > f x_0` lies in $`B`; since $`x_1`
+is the unique maximum, the compact set $`M \setminus V` lies in a sublevel $`\{f \le b\}` with
+$`b < f x_1`. The band $`f^{-1}[a, b]` is compact and free of critical points, so a diffeomorphism
+$`\Phi` of $`M` carries $`\{f \le b\}` onto $`\{f \le a\}`
+({name}`TauCeti.exists_diffeomorph_sublevel`). Hence $`\Phi` maps $`M \setminus V` into $`B`, and
+the open sets $`\Phi^{-1}(B)`, homeomorphic to $`B`, and $`V` cover $`M`. When $`f` is constant,
+every point is critical, so $`M` consists of the two critical points, and their coordinate
+neighbourhoods cover it.
 
-A compact Hausdorff space covered by two open sets homeomorphic to `ℝᵐ`, `m > 0`, is homeomorphic
-to the sphere `Sᵐ` (Milnor 1959, Corollary 1; Rosen 1960, Lemma 1;
-`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`). With this cover it gives Reeb's
+A compact Hausdorff space covered by two open sets homeomorphic to $`\mathbb{R}^m`, $`m > 0`, is
+homeomorphic to the sphere $`S^m` (Milnor 1959, Corollary 1; Rosen 1960, Lemma 1;
+{name}`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`). With this cover it gives Reeb's
 sphere theorem for functions with two possibly degenerate critical points
-(`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`): `M` is homeomorphic to `Sᵐ`. In
-dimension `0` the two coordinate neighbourhoods are distinct points, so collapsing the complement
-of the first one is a homeomorphism onto the one-point compactification of a point, which is `S⁰`.
-For Morse functions that theorem is
-`TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`, proved by gluing two
-discs. Neither theorem identifies `M` with the standard sphere up to diffeomorphism.
+({forward}`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`): $`M` is homeomorphic to
+$`S^m`. In dimension $`0` the two coordinate neighbourhoods are distinct points, so collapsing the
+complement of the first one is a homeomorphism onto the one-point compactification of a point, which
+is $`S^0`. For Morse functions that theorem is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Reeb")}`TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`,
+proved by gluing two discs. Neither theorem identifies $`M` with the standard sphere up to
+diffeomorphism.
 
 ## Main results
 
-* `TauCeti.exists_diffeomorph_mem_of_two_criticalPoints`: a diffeomorphism of `M` carrying the
-  complement of a neighbourhood of the maximum into a neighbourhood of the minimum.
-* `TauCeti.exists_twoEuclideanOpenCover_of_two_criticalPoints`: the cover of `M` by two open sets
-  homeomorphic to `ℝᵐ`.
-* `TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`: **Reeb's theorem for degenerate
-  critical points**, `M` is homeomorphic to `Sᵐ`.
+* {forward}`TauCeti.exists_diffeomorph_mem_of_two_criticalPoints`: a diffeomorphism of $`M` carrying
+  the complement of a neighbourhood of the maximum into a neighbourhood of the minimum.
+* {forward}`TauCeti.exists_twoEuclideanOpenCover_of_two_criticalPoints`: the cover of $`M` by two
+  open sets homeomorphic to $`\mathbb{R}^m`.
+* {forward}`TauCeti.nonempty_homeomorph_sphere_of_two_criticalPoints`: *Reeb's theorem for
+  degenerate critical points*, $`M` is homeomorphic to $`S^m`.
 
 ## References
 
-* J. Milnor, *Sommes de variétés différentiables et structures différentiables des sphères*,
+* J. Milnor, _Sommes de variétés différentiables et structures différentiables des sphères_,
   Bull. Soc. Math. France 87 (1959), 439–444, Theorem 1 and Corollary 1.
-* R. H. Rosen, *A weak form of the star conjecture for manifolds*, Notices Amer. Math. Soc. 7
+* R. H. Rosen, _A weak form of the star conjecture for manifolds_, Notices Amer. Math. Soc. 7
   (1960), abstract 570-28, p. 380, Lemma 1.
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.1 and Remark 1 after Theorem 4.1.
 -/
 
@@ -75,10 +81,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   {f : M → ℝ}
 
-/-- **Pushing a manifold into a neighbourhood of the minimum.** Let `f` be a smooth function on a
-compact manifold with minimum `x₀` and maximum `x₁`, where `f x₀ < f x₁`, and whose only critical
-points are `x₀` and `x₁`. For any open neighbourhoods `B` of `x₀` and `V` of `x₁`, there is a
-diffeomorphism of `M` carrying every point outside `V` into `B`. -/
+/-- *Pushing a manifold into a neighbourhood of the minimum.* Let {lean}`f` be a smooth function on
+a compact manifold with minimum {lean}`x₀` and maximum {lean}`x₁`, where {lean}`f x₀ < f x₁`, and
+whose only critical points are {lean}`x₀` and {lean}`x₁`. For any open neighbourhoods {lean}`B` of
+{lean}`x₀` and {lean}`V` of {lean}`x₁`, there is a diffeomorphism of {lean}`M` carrying every point
+outside {lean}`V` into {lean}`B`. -/
 theorem exists_diffeomorph_mem_of_two_criticalPoints (hf : ContMDiff I 𝓘(ℝ) ∞ f) {x₀ x₁ : M}
     (hx₀ : IsMinOn f univ x₀) (hx₁ : IsMaxOn f univ x₁) (hlt : f x₀ < f x₁)
     (hcrit : ∀ x ∈ criticalPoints I f, x = x₀ ∨ x = x₁) {B V : Set M} (hB : IsOpen B)
@@ -112,11 +119,11 @@ theorem exists_diffeomorph_mem_of_two_criticalPoints (hf : ContMDiff I 𝓘(ℝ)
   have h₂ : f (Φ x) ≤ a := (hΦ x).1.2 ((le_neg.1 (hb'V x hx)).trans (le_max_left _ _))
   linarith
 
-/-- **Two Euclidean open sets covering a manifold with two critical points.** If a smooth function
-on a compact boundaryless manifold `M` modelled on a real vector space of dimension `m` has exactly
-two critical points, then `M` is the union of two open sets, each homeomorphic to `ℝᵐ`. The
-critical points may be degenerate. No dimension or connectedness hypothesis is needed; in
-dimension `0` the manifold consists of the two critical points. -/
+/-- *Two Euclidean open sets covering a manifold with two critical points.* If a smooth function on
+a compact boundaryless manifold {lean}`M` modelled on a real vector space of dimension $`m` has
+exactly two critical points, then {lean}`M` is the union of two open sets, each homeomorphic to
+$`\mathbb{R}^m`. The critical points may be degenerate. No dimension or connectedness hypothesis is
+needed; in dimension $`0` the manifold consists of the two critical points. -/
 theorem exists_twoEuclideanOpenCover_of_two_criticalPoints (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (h2 : totalCriticalCount I f = 2) :
     ∃ U V : Set M, IsOpen U ∧ IsOpen V ∧ U ∪ V = univ ∧
@@ -141,12 +148,12 @@ theorem exists_twoEuclideanOpenCover_of_two_criticalPoints (hf : ContMDiff I �
   rcases hx with rfl | rfl
   exacts [Or.inl hx₀U, Or.inr hx₁V]
 
-/-- **Reeb's sphere theorem for degenerate critical points.** If a smooth function on a compact
-boundaryless manifold `M` modelled on a real vector space of dimension `m` has exactly two critical
-points, then `M` is homeomorphic to the sphere `Sᵐ`. The critical points may be degenerate, for
-instance with vanishing Hessian. In dimension `0` every point is critical, so `M` consists of two
-points, as does `S⁰`. The conclusion is a homeomorphism only: `M` need not be diffeomorphic to the
-standard sphere. -/
+/-- *Reeb's sphere theorem for degenerate critical points.* If a smooth function on a compact
+boundaryless manifold {lean}`M` modelled on a real vector space of dimension $`m` has exactly two
+critical points, then {lean}`M` is homeomorphic to the sphere $`S^m`. The critical points may be
+degenerate, for instance with vanishing Hessian. In dimension $`0` every point is critical, so
+{lean}`M` consists of two points, as does $`S^0`. The conclusion is a homeomorphism only: {lean}`M`
+need not be diffeomorphic to the standard sphere. -/
 theorem nonempty_homeomorph_sphere_of_two_criticalPoints (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (h2 : totalCriticalCount I f = 2) :
     Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (finrank ℝ E + 1))) 1) := by

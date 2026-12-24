@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Inclusion
 
+set_option doc.verso true
+
 /-!
 # Orientations of closed unit balls
 

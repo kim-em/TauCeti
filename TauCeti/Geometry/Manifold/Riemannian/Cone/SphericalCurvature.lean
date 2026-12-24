@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Gauss
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 
+set_option doc.verso true
+
 /-!
 # Spherical link curvature of cones
 
@@ -117,7 +119,7 @@ theorem starProjection_orthogonalNormalSpace_parametrization_mvfderiv_sphere
 variable [FiniteDimensional ℝ E] [IsManifold I 2 M]
 
 /-- On link tangent vectors rescaled to preserve their lengths, the cone second fundamental
-form is `r⁻¹` times the ambient image of the spherical second fundamental form. -/
+form is $`r^{-1}` times the ambient image of the spherical second fundamental form. -/
 theorem immersionSecondFundamentalFormAt_parametrization_sphere_inv_smul_link
     (hf : ContMDiffAt I (𝓡 n) 2 f p.2) (u v : TangentSpace I p.2) :
     immersionSecondFundamentalFormAt (leviCivitaConnection 𝓘(ℝ, F) F) (parametrization (incl ∘ f)) p

@@ -10,98 +10,123 @@ public import TauCeti.Geometry.Manifold.TangentCone.Prod
 public import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.LinearAlgebra.Submodule.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Smale condition for a one-parameter family of pairs
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with
-pseudo-gradients `X₀` and `X₁` adapted to them, and let `Φ : ℝ → M → M'` be a family of maps. For
-points `a` of `M` and `b` of `M'`, the **parametrized intersection**
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is the set of pairs `(λ, y)` with
-`λ ∈ [0, 1]`, `y ∈ W^u_{X₀}(a)` and `Φ λ y ∈ W^s_{X₁}(b)`. Its points with `0 < λ < 1` are the
-unbroken configurations of the spaces of continuation trajectories along the homotopy `Φ`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`), whose chains compare the continuation
-maps along `Φ 0` and `Φ 1`. When `M' = M` and each `Φ λ` is a diffeomorphism,
-`(Φ λ)⁻¹ (W^s_{X₁}(b))` is the stable manifold of `(Φ λ)⁻¹ b` for the pullback `(Φ λ)^* X₁`, so
-its slice at `λ` is an intersection for the pair `(X₀, (Φ λ)^* X₁)`, as for a single continuation;
-for the transition maps of a
-one-parameter family of continuations, the parametrized intersections record the trajectories that
-the digon homotopy between the two continuations counts
-(`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`).
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and let $`\Phi : \mathbb{R} \to M \to M'` be a
+family of maps. For points $`a` of $`M` and $`b` of $`M'`, the *parametrized intersection*
+({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is the set of pairs
+$`(\lambda, y)` with $`\lambda \in [0, 1]`, $`y \in W^u_{X_0}(a)` and
+$`\Phi(\lambda, y) \in W^s_{X_1}(b)`. Its points with $`0 < \lambda < 1` are the unbroken
+configurations of the spaces of continuation trajectories along the homotopy $`\Phi`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Parametrized")}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`),
+whose chains compare the continuation maps along $`\Phi 0` and $`\Phi 1`. When $`M' = M` and each
+$`\Phi(\lambda)` is a diffeomorphism, $`\Phi(\lambda)^{-1}(W^s_{X_1}(b))` is the stable manifold of
+$`\Phi(\lambda)^{-1}(b)` for the pullback $`\Phi(\lambda)^* X_1`, so its slice at $`\lambda` is an
+intersection for the pair $`(X_0, \Phi(\lambda)^* X_1)`, as for a single continuation; for the
+transition maps of a one-parameter family of continuations, the parametrized intersections record
+the trajectories that the digon homotopy between the two continuations counts
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Digon.Basic")}`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`).
 
-The family is **Morse–Smale** (`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`)
-when the map `(λ, y) ↦ Φ λ y`, restricted to `ℝ × W^u_{X₀}(a)`, is transverse to `W^s_{X₁}(b)` at
-every point of the parametrized intersection: the image of `ℝ × T_y W^u_{X₀}(a)` under its
-derivative and the tangent space of `W^s_{X₁}(b)` span the tangent space of `M'`. This is the
-transversality condition of a one-parameter family. The pairs `(X₀, (Φ λ)^* X₁)` need not be
-Morse–Smale, since the derivative in the parameter direction contributes, and the parametrized
-intersection has expected dimension `ind a - ind b + 1`, one more than for a single pair. For a
-Morse–Smale family, with `(λ, y) ↦ Φ λ y` continuous and differentiable at the points of the
-parametrized intersections, and Morse–Smale pseudo-gradients `X₀` and `X₁`:
+The family is *Morse–Smale*
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`) when the map
+$`(\lambda, y) \mapsto \Phi(\lambda, y)`, restricted to $`\mathbb{R} \times W^u_{X_0}(a)`, is
+transverse to $`W^s_{X_1}(b)` at every point of the parametrized intersection: the image of
+$`\mathbb{R} \times T_y W^u_{X_0}(a)` under its derivative and the tangent space of $`W^s_{X_1}(b)`
+span the tangent space of $`M'`. This is the transversality condition of a one-parameter family. The
+pairs $`(X_0, \Phi(\lambda)^* X_1)` need not be Morse–Smale, since the derivative in the parameter
+direction contributes, and the parametrized intersection has expected dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b) + 1`, one more than for a single pair. For a
+Morse–Smale family, with $`(\lambda, y) \mapsto \Phi(\lambda, y)` continuous and differentiable at
+the points of the parametrized intersections, and Morse–Smale pseudo-gradients $`X_0` and $`X_1`:
 
-* **Index bound.** The parametrized intersection is empty unless `ind b ≤ ind a + 1`
-  (`IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one`,
-  `IsParametrizedMorseSmalePair.parametrizedPairSlice_eq_empty`).
-* **Rigidity.** When `ind b = ind a + 1` it is discrete
-  (`IsParametrizedMorseSmalePair.isDiscrete_parametrizedPairSlice`). At an accumulation point the
-  set would have a nonzero tangent vector (`TauCeti.mtangentConeAt_nonempty_of_properSpace`),
-  lying in `ℝ × T_y W^u_{X₀}(a)` and carried by the derivative into `T W^s_{X₁}(b)`. But
-  transversality makes the derivative followed by the quotient by `T W^s_{X₁}(b)` onto, from a
-  space of dimension `1 + ind a` to one of dimension `ind b`, hence injective when the two agree.
-* **Breaking.** A limit of points of the parametrized intersection from `p` to `q` lies in the
-  parametrized intersection from `a` to `b`, where `a = p` or `ind a < ind p`, and `b = q` or
-  `ind q < ind b` (`exists_mem_parametrizedPairSlice_of_mem_closure`).
-* **Finiteness.** Hence when `ind q = ind p + 1` the parametrized intersection is closed in the
-  compact space `[0, 1] × M`, and finite
-  (`IsParametrizedMorseSmalePair.finite_parametrizedPairSlice`).
-* **One-dimensional ends.** When `ind q = ind p`, the closure of the parametrized intersection adds
-  only once-broken configurations: a trajectory of `X₀` from `p` to a critical point `a` with
-  `ind a + 1 = ind q`, followed by a point of the parametrized intersection from `a` to `q`, or a
-  point of the parametrized intersection from `p` to a critical point `b` with `ind b = ind p + 1`,
-  followed by a trajectory of `X₁` from `b` to `q`
-  (`IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset`).
+* *Index bound.* The parametrized intersection is empty unless
+  $`\operatorname{ind}(b) \le \operatorname{ind}(a) + 1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one)}`IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.parametrizedPairSlice_eq_empty)}`IsParametrizedMorseSmalePair.parametrizedPairSlice_eq_empty`).
+* *Rigidity.* When $`\operatorname{ind}(b) = \operatorname{ind}(a) + 1` it is discrete
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isDiscrete_parametrizedPairSlice)}`IsParametrizedMorseSmalePair.isDiscrete_parametrizedPairSlice`).
+  At an accumulation point the set would have a nonzero tangent vector
+  ({name}`TauCeti.mtangentConeAt_nonempty_of_properSpace`), lying in
+  $`\mathbb{R} \times T_y W^u_{X_0}(a)` and carried by the derivative into $`T W^s_{X_1}(b)`. But
+  transversality makes the derivative followed by the quotient by $`T W^s_{X_1}(b)` onto, from a
+  space of dimension $`1 + \operatorname{ind}(a)` to one of dimension $`\operatorname{ind}(b)`,
+  hence injective when the two agree.
+* *Breaking.* A limit of points of the parametrized intersection from $`p` to $`q` lies in the
+  parametrized intersection from $`a` to $`b`, where $`a = p` or
+  $`\operatorname{ind}(a) < \operatorname{ind}(p)`, and $`b = q` or
+  $`\operatorname{ind}(q) < \operatorname{ind}(b)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_parametrizedPairSlice_of_mem_closure)}`exists_mem_parametrizedPairSlice_of_mem_closure`).
+* *Finiteness.* Hence when $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1` the parametrized
+  intersection is closed in the compact space $`[0, 1] \times M`, and finite
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finite_parametrizedPairSlice)}`IsParametrizedMorseSmalePair.finite_parametrizedPairSlice`).
+* *One-dimensional ends.* When $`\operatorname{ind}(q) = \operatorname{ind}(p)`, the closure of the
+  parametrized intersection adds only once-broken configurations: a trajectory of $`X_0` from $`p`
+  to a critical point $`a` with $`\operatorname{ind}(a) + 1 = \operatorname{ind}(q)`, followed by a
+  point of the parametrized intersection from $`a` to $`q`, or a point of the parametrized
+  intersection from $`p` to a critical point $`b` with
+  $`\operatorname{ind}(b) = \operatorname{ind}(p) + 1`, followed by a trajectory of $`X_1` from $`b`
+  to $`q`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset)}`IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset`).
 
 For the transition maps of a family of continuations, the finiteness is that of the rigid digon
 trajectories, so that the coefficients of the mod-two digon homotopy count finite sets.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `parametrizedPairSlice`: the parametrized intersection of `W^u_{X₀}(a)` with the preimages of
-  `W^s_{X₁}(b)` under `Φ λ`, `λ ∈ [0, 1]`.
-* `IsParametrizedMorseSmalePair`: the Morse–Smale condition for the family.
-* `HasTransverseEdges`: the pairs on the edges `λ = 0` and `λ = 1` are transverse.
-* `hasTransverseEdges_of_span_mtangentConeAt_sup_eq_top`: a family of maps with onto derivatives
-  has transverse edges when the unstable manifolds of `X₀` meet the preimages of the stable
-  manifolds of `X₁` transversely at `λ = 0` and `λ = 1`.
-* `mem_parametrizedPairSlice_neg_iff` and `IsParametrizedMorseSmalePair.neg`: reversing both fields
-  and inverting the family, `(λ, y) ↦ (λ, Φ λ y)` carries the parametrized intersections from `a`
-  to `b` onto the reversed ones from `b` to `a`, and the reversed family is again Morse–Smale.
-* `mk_apply_mem_parametrizedPairSlice_neg_iff`: the same reversal of parametrized intersections
-  for a family `Ψ` of left inverses of `Φ`.
-* `IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one` and
-  `IsParametrizedMorseSmalePair.parametrizedPairSlice_eq_empty`: the index rises by at most one.
-* `manifoldMorseIndex_le_add_one_of_map_sup_eq_top`: the same bound at a single transverse point
-  of the cut of `ℝ × W^u_{X₀}(a)` by the preimage of `W^s_{X₁}(b)` under any map
-  `F : ℝ × M → M'`, such as a homotopy.
-* `IsParametrizedMorseSmalePair.isDiscrete_parametrizedPairSlice`: rigid parametrized intersections
-  are discrete.
-* `fst_mem_Ioo_of_manifoldMorseIndex_eq_add_one`: rigid points lie off transverse edges.
-* `exists_mem_parametrizedPairSlice_of_mem_closure`: limits of points of a parametrized
-  intersection break.
-* `IsParametrizedMorseSmalePair.isClosed_parametrizedPairSlice` and
-  `IsParametrizedMorseSmalePair.finite_parametrizedPairSlice`: rigid parametrized intersections are
-  closed and finite.
-* `IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset`: the limits of points of a
-  one-dimensional parametrized intersection break at most once.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice)}`parametrizedPairSlice`:
+  the parametrized intersection of $`W^u_{X_0}(a)` with the preimages of $`W^s_{X_1}(b)` under
+  $`\Phi(\lambda)`, $`\lambda \in [0, 1]`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair)}`IsParametrizedMorseSmalePair`:
+  the Morse–Smale condition for the family.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges)}`HasTransverseEdges`: the
+  pairs on the edges $`\lambda = 0` and $`\lambda = 1` are transverse.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.hasTransverseEdges_of_span_mtangentConeAt_sup_eq_top)}`hasTransverseEdges_of_span_mtangentConeAt_sup_eq_top`:
+  a family of maps with onto derivatives has transverse edges when the unstable manifolds of $`X_0`
+  meet the preimages of the stable manifolds of $`X_1` transversely at $`\lambda = 0` and
+  $`\lambda = 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_parametrizedPairSlice_neg_iff)}`mem_parametrizedPairSlice_neg_iff`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.neg)}`IsParametrizedMorseSmalePair.neg`:
+  reversing both fields and inverting the family,
+  $`(\lambda, y) \mapsto (\lambda, \Phi(\lambda, y))` carries the parametrized intersections from
+  $`a` to $`b` onto the reversed ones from $`b` to $`a`, and the reversed family is again
+  Morse–Smale.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mk_apply_mem_parametrizedPairSlice_neg_iff)}`mk_apply_mem_parametrizedPairSlice_neg_iff`:
+  the same reversal of parametrized intersections for a family $`\Psi` of left inverses of $`\Phi`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one)}`IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.parametrizedPairSlice_eq_empty)}`IsParametrizedMorseSmalePair.parametrizedPairSlice_eq_empty`:
+  the index rises by at most one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_le_add_one_of_map_sup_eq_top)}`manifoldMorseIndex_le_add_one_of_map_sup_eq_top`:
+  the same bound at a single transverse point of the cut of $`\mathbb{R} \times W^u_{X_0}(a)` by the
+  preimage of $`W^s_{X_1}(b)` under any map $`F : \mathbb{R} \times M \to M'`, such as a homotopy.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isDiscrete_parametrizedPairSlice)}`IsParametrizedMorseSmalePair.isDiscrete_parametrizedPairSlice`:
+  rigid parametrized intersections are discrete.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.fst_mem_Ioo_of_manifoldMorseIndex_eq_add_one)}`fst_mem_Ioo_of_manifoldMorseIndex_eq_add_one`:
+  rigid points lie off transverse edges.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_parametrizedPairSlice_of_mem_closure)}`exists_mem_parametrizedPairSlice_of_mem_closure`:
+  limits of points of a parametrized intersection break.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isClosed_parametrizedPairSlice)}`IsParametrizedMorseSmalePair.isClosed_parametrizedPairSlice`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finite_parametrizedPairSlice)}`IsParametrizedMorseSmalePair.finite_parametrizedPairSlice`:
+  rigid parametrized intersections are closed and finite.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset)}`IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset`:
+  the limits of points of a one-dimensional parametrized intersection break at most once.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (homotopic continuations, and the transversality of the
-  one-parameter family, under which the trajectories of index `-1` appear at isolated parameters).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  one-parameter family, under which the trajectories of index $`-1` appear at isolated parameters).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -124,9 +149,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsAdaptedPseudoGradient
 
-/-- **The parametrized intersection** of the unstable manifold of `a` for `X₀` with the preimages
-of the stable manifold of `b` for `X₁` under a family of maps `Φ λ`: the pairs `(λ, y)` with
-`λ ∈ [0, 1]`, `y ∈ W^u_{X₀}(a)` and `Φ λ y ∈ W^s_{X₁}(b)`. -/
+/-- *The parametrized intersection* of the unstable manifold of {lean}`a` for {lean}`X₀` with the
+preimages of the stable manifold of {lean}`b` for {lean}`X₁` under a family of maps
+$`\Phi(\lambda)`: the pairs $`(\lambda, y)` with $`\lambda \in [0, 1]`, $`y \in W^u_{X_0}(a)` and
+$`\Phi(\lambda, y) \in W^s_{X_1}(b)`. -/
 def parametrizedPairSlice (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (Φ : ℝ → M → M') (a : M) (b : M') : Set (ℝ × M) :=
   {z | z.1 ∈ Icc 0 1 ∧ z.2 ∈ hX₀.flow.unstableSet a ∧ Φ z.1 z.2 ∈ hX₁.flow.stableSet b}
@@ -139,26 +165,28 @@ theorem mem_parametrizedPairSlice {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
       z.1 ∈ Icc 0 1 ∧ z.2 ∈ hX₀.flow.unstableSet a ∧ Φ z.1 z.2 ∈ hX₁.flow.stableSet b :=
   Iff.rfl
 
-/-- A parametrized intersection lies in the set of pairs `(λ, y)` with `y ∈ W^u_{X₀}(a)` and
-`Φ λ y ∈ W^s_{X₁}(b)`. -/
+/-- A parametrized intersection lies in the set of pairs $`(\lambda, y)` with $`y \in W^u_{X_0}(a)`
+and $`\Phi(\lambda, y) \in W^s_{X_1}(b)`. -/
 theorem parametrizedPairSlice_subset_prod_inter_preimage {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} :
     hX₀.parametrizedPairSlice hX₁ Φ a b ⊆
       univ ×ˢ hX₀.flow.unstableSet a ∩ uncurry Φ ⁻¹' hX₁.flow.stableSet b :=
   fun _ hz ↦ ⟨⟨mem_univ _, hz.2.1⟩, hz.2.2⟩
 
-/-- A point `y` of `W^u_{X₀}(a)` with `Φ l y ∈ W^s_{X₁}(b)`, for `l = 0` or `l = 1`, gives the
-point `(l, y)` of the parametrized intersection over the edge `λ = l`. -/
+/-- A point {lean}`y` of $`W^u_{X_0}(a)` with $`\Phi l y \in W^s_{X_1}(b)`, for $`l = 0` or
+$`l = 1`, gives the point $`(l, y)` of the parametrized intersection over the edge $`\lambda = l`.
+-/
 theorem mem_parametrizedPairSlice_of_edge {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {l : ℝ} (hl : l = 0 ∨ l = 1) {y : M}
     (hy : y ∈ hX₀.flow.unstableSet a ∩ Φ l ⁻¹' hX₁.flow.stableSet b) :
     (l, y) ∈ hX₀.parametrizedPairSlice hX₁ Φ a b :=
   ⟨by rcases hl with rfl | rfl <;> simp, hy.1, hy.2⟩
 
-/-- **The Morse–Smale condition for a one-parameter family of pairs.** At every point `z = (λ, y)`
-of every parametrized intersection `hX₀.parametrizedPairSlice hX₁ Φ a b`, the derivative of
-`(λ, y) ↦ Φ λ y` carries `ℝ × T_y W^u_{X₀}(a)` onto a subspace which, together with the tangent
-space of `W^s_{X₁}(b)` at `Φ λ y`, spans the tangent space of `M'`. -/
+/-- *The Morse–Smale condition for a one-parameter family of pairs.* At every point
+$`z = (\lambda, y)` of every parametrized intersection {name}`parametrizedPairSlice` of {lean}`hX₀`,
+{lean}`hX₁`, {lean}`Φ`, $`a` and $`b`, the derivative of $`(\lambda, y) \mapsto \Phi(\lambda, y)`
+carries $`\mathbb{R} \times T_y W^u_{X_0}(a)` onto a subspace which, together with the tangent space
+of $`W^s_{X_1}(b)` at $`\Phi(\lambda, y)`, spans the tangent space of {lean}`M'`. -/
 def IsParametrizedMorseSmalePair (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (Φ : ℝ → M → M') : Prop :=
   ∀ ⦃a : M⦄ ⦃b : M'⦄ ⦃z : ℝ × M⦄, z ∈ hX₀.parametrizedPairSlice hX₁ Φ a b →
@@ -167,7 +195,7 @@ def IsParametrizedMorseSmalePair (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
           (mfderiv (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') (uncurry Φ) z).toLinearMap : Submodule ℝ E') ⊔
       Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) (Φ z.1 z.2)) = ⊤
 
-/-- The unfolding of `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`. -/
+/-- The unfolding of {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`. -/
 theorem isParametrizedMorseSmalePair_iff {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} :
     IsParametrizedMorseSmalePair hX₀ hX₁ Φ ↔
@@ -178,11 +206,12 @@ theorem isParametrizedMorseSmalePair_iff {hX₀ : IsAdaptedPseudoGradient f₀ X
           Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) (Φ z.1 z.2)) = ⊤ :=
   Iff.rfl
 
-/-- **Transverse edges of a family of pairs.** At every point `z = (λ, y)` with `λ = 0` or `λ = 1`
-of every parametrized intersection `hX₀.parametrizedPairSlice hX₁ Φ a b`, the derivative of
-`y ↦ Φ λ y` carries `T_y W^u_{X₀}(a)` onto a subspace which, together with the tangent space of
-`W^s_{X₁}(b)` at `Φ λ y`, spans the tangent space of `M'`: the pairs along `Φ 0` and `Φ 1` are
-transverse. -/
+/-- *Transverse edges of a family of pairs.* At every point $`z = (\lambda, y)` with $`\lambda = 0`
+or $`\lambda = 1` of every parametrized intersection {name}`parametrizedPairSlice` of {lean}`hX₀`,
+{lean}`hX₁`, {lean}`Φ`, $`a` and $`b`, the derivative of $`y \mapsto \Phi(\lambda, y)` carries
+$`T_y W^u_{X_0}(a)` onto a subspace which, together with the tangent space of $`W^s_{X_1}(b)` at
+$`\Phi(\lambda, y)`, spans the tangent space of {lean}`M'`: the pairs along {lean}`Φ 0` and
+{lean}`Φ 1` are transverse. -/
 def HasTransverseEdges (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (Φ : ℝ → M → M') : Prop :=
   ∀ ⦃a : M⦄ ⦃b : M'⦄ ⦃z : ℝ × M⦄, z ∈ hX₀.parametrizedPairSlice hX₁ Φ a b → z.1 = 0 ∨ z.1 = 1 →
@@ -191,7 +220,7 @@ def HasTransverseEdges (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
           (mfderiv (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') (uncurry Φ) z).toLinearMap : Submodule ℝ E') ⊔
       Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) (Φ z.1 z.2)) = ⊤
 
-/-- The unfolding of `TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`. -/
+/-- The unfolding of {name}`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`. -/
 theorem hasTransverseEdges_iff {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} :
     HasTransverseEdges hX₀ hX₁ Φ ↔
@@ -202,10 +231,10 @@ theorem hasTransverseEdges_iff {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
           Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) (Φ z.1 z.2)) = ⊤ :=
   Iff.rfl
 
-/-- **The pointwise elimination rule for `HasTransverseEdges`.** At a point `z` of a parametrized
-intersection from `a` to `b` on an edge `λ = 0` or `λ = 1`, the derivative of `y ↦ Φ λ y` carries
-`T W^u_{X₀}(a)` onto a subspace which, with the tangent space of `W^s_{X₁}(b)`, spans the tangent
-space of `M'`. -/
+/-- *The pointwise elimination rule for {name}`HasTransverseEdges`.* At a point {lean}`z` of a
+parametrized intersection from {lean}`a` to {lean}`b` on an edge $`\lambda = 0` or $`\lambda = 1`,
+the derivative of $`y \mapsto \Phi(\lambda, y)` carries $`T W^u_{X_0}(a)` onto a subspace which,
+with the tangent space of $`W^s_{X_1}(b)`, spans the tangent space of {lean}`M'`. -/
 theorem HasTransverseEdges.map_sup_span_mtangentConeAt_eq_top
     {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
     (h : HasTransverseEdges hX₀ hX₁ Φ) (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ a b)
@@ -216,12 +245,13 @@ theorem HasTransverseEdges.map_sup_span_mtangentConeAt_eq_top
       Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) (Φ z.1 z.2)) = ⊤ :=
   h hz he
 
-/-- **Transverse pairs at the edges give transverse edges.** Suppose that `(λ, y) ↦ Φ λ y` is
-differentiable on the edges `λ = 0` and `λ = 1`, with surjective derivative in `y` there, as for a
-family of diffeomorphisms. If at `λ = 0` and `λ = 1` the unstable manifolds of `X₀` meet the
-preimages under `Φ λ` of the stable manifolds of `X₁` transversely, then the family has transverse
-edges: the derivative of `Φ λ` carries the tangent spaces of these preimages into those of the
-stable manifolds, and is onto. -/
+/-- *Transverse pairs at the edges give transverse edges.* Suppose that
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` is differentiable on the edges $`\lambda = 0` and
+$`\lambda = 1`, with surjective derivative in $`y` there, as for a family of diffeomorphisms. If at
+$`\lambda = 0` and $`\lambda = 1` the unstable manifolds of {lean}`X₀` meet the preimages under
+$`\Phi(\lambda)` of the stable manifolds of {lean}`X₁` transversely, then the family has transverse
+edges: the derivative of $`\Phi(\lambda)` carries the tangent spaces of these preimages into those
+of the stable manifolds, and is onto. -/
 theorem hasTransverseEdges_of_span_mtangentConeAt_sup_eq_top
     {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
     (hΦ : ∀ ⦃z : ℝ × M⦄, z.1 = 0 ∨ z.1 = 1 →
@@ -259,11 +289,13 @@ theorem hasTransverseEdges_of_span_mtangentConeAt_sup_eq_top
   rw [← Submodule.map_inr, ← Submodule.map_comp, hFD, ← hD, ← h he ⟨hya, hyb⟩, Submodule.map_sup]
   exact sup_le_sup_left hpre _
 
-/-- **Reversing a parametrized intersection.** Let `Ψ λ` be a right inverse of `Φ λ` for every
-`λ`. Reversing both fields, a pair `(λ, w)` lies in the parametrized intersection from `b` to `a`
-of `(-X₁, -X₀)` along `Ψ` exactly when `(λ, Ψ λ w)` lies in the parametrized intersection from `a`
-to `b` of `(X₀, X₁)` along `Φ`: the conditions `w ∈ W^u_{-X₁}(b) = W^s_{X₁}(b)` and
-`Ψ λ w ∈ W^s_{-X₀}(a) = W^u_{X₀}(a)` are those on `(λ, Ψ λ w)`, since `Φ λ (Ψ λ w) = w`. -/
+/-- *Reversing a parametrized intersection.* Let $`\Psi(\lambda)` be a right inverse of
+$`\Phi(\lambda)` for every $`\lambda`. Reversing both fields, a pair $`(\lambda, w)` lies in the
+parametrized intersection from {lean}`b` to {lean}`a` of $`(-X_1, -X_0)` along {lean}`Ψ` exactly
+when $`(\lambda, \Psi(\lambda, w))` lies in the parametrized intersection from {lean}`a` to
+{lean}`b` of $`(X_0, X_1)` along {lean}`Φ`: the conditions $`w \in W^u_{-X_1}(b) = W^s_{X_1}(b)` and
+$`\Psi(\lambda, w) \in W^s_{-X_0}(a) = W^u_{X_0}(a)` are those on $`(\lambda, \Psi(\lambda, w))`,
+since $`\Phi(\lambda, \Psi(\lambda, w)) = w`. -/
 theorem mem_parametrizedPairSlice_neg_iff (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     {Ψ : ℝ → M' → M} (hΦΨ : ∀ s w, Φ s (Ψ s w) = w) {z : ℝ × M'} :
@@ -273,11 +305,12 @@ theorem mem_parametrizedPairSlice_neg_iff (hX₀ : IsAdaptedPseudoGradient f₀ 
     ← hX₁.stableSet_eq_unstableSet_neg hf₁, ← hX₀.unstableSet_eq_stableSet_neg hf₀]
   exact and_congr_right fun _ ↦ and_comm
 
-/-- **Reversing a parametrized intersection, along a left inverse.** Let `Ψ λ` be a left inverse
-of `Φ λ` for every `λ`. Reversing both fields, `(λ, y)` lies in the parametrized intersection from
-`a` to `b` of `(X₀, X₁)` along `Φ` exactly when `(λ, Φ λ y)` lies in the one from `b` to `a` of
-`(-X₁, -X₀)` along `Ψ`. Unlike `mem_parametrizedPairSlice_neg_iff`, only `Ψ λ ∘ Φ λ = id` is
-needed. -/
+/-- *Reversing a parametrized intersection, along a left inverse.* Let $`\Psi(\lambda)` be a left
+inverse of $`\Phi(\lambda)` for every $`\lambda`. Reversing both fields, $`(\lambda, y)` lies in the
+parametrized intersection from {lean}`a` to {lean}`b` of $`(X_0, X_1)` along {lean}`Φ` exactly when
+$`(\lambda, \Phi(\lambda, y))` lies in the one from {lean}`b` to {lean}`a` of $`(-X_1, -X_0)` along
+{lean}`Ψ`. Unlike {name}`mem_parametrizedPairSlice_neg_iff`, only
+$`\Psi(\lambda) \circ \Phi(\lambda) = \operatorname{id}` is needed. -/
 theorem mk_apply_mem_parametrizedPairSlice_neg_iff (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     {Ψ : ℝ → M' → M} (hΨΦ : ∀ s y, Ψ s (Φ s y) = y) {s : ℝ} {y : M} :
@@ -287,8 +320,9 @@ theorem mk_apply_mem_parametrizedPairSlice_neg_iff (hX₀ : IsAdaptedPseudoGradi
     ← hX₀.unstableSet_eq_stableSet_neg hf₀]
   tauto
 
-/-- A limit `z` of points of the parametrized intersection from `p` to `q` has its point in the
-closure of `W^u_{X₀}(p)` and its image under `(λ, y) ↦ Φ λ y` in the closure of `W^s_{X₁}(q)`. -/
+/-- A limit {lean}`z` of points of the parametrized intersection from {lean}`p` to {lean}`q` has its
+point in the closure of $`W^u_{X_0}(p)` and its image under $`(\lambda, y) \mapsto \Phi(\lambda, y)`
+in the closure of $`W^s_{X_1}(q)`. -/
 private theorem mem_closure_of_mem_closure_parametrizedPairSlice
     {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
     (hΦ : Continuous (uncurry Φ)) (hz : z ∈ closure (hX₀.parametrizedPairSlice hX₁ Φ p q)) :
@@ -297,11 +331,13 @@ private theorem mem_closure_of_mem_closure_parametrizedPairSlice
       hw.2.1,
     map_mem_closure hΦ hz fun w (hw : w ∈ hX₀.parametrizedPairSlice hX₁ Φ p q) ↦ hw.2.2⟩
 
-/-- **Limits of points of a parametrized intersection break.** Let `X₀` and `X₁` be Morse–Smale,
-and `(λ, y) ↦ Φ λ y` continuous. A limit `z` of points of the parametrized intersection from `p` to
-`q` lies in the parametrized intersection from `a` to `b` for points `a` and `b` with `a = p` or
-`ind a < ind p`, and `b = q` or `ind q < ind b`, the indices being taken for `f₀` at `a`, `p` and
-for `f₁` at `b`, `q`. -/
+/-- *Limits of points of a parametrized intersection break.* Let {lean}`X₀` and {lean}`X₁` be
+Morse–Smale, and $`(\lambda, y) \mapsto \Phi(\lambda, y)` continuous. A limit {lean}`z` of points of
+the parametrized intersection from {lean}`p` to {lean}`q` lies in the parametrized intersection from
+$`a` to $`b` for points $`a` and $`b` with $`a = p` or
+$`\operatorname{ind}(a) < \operatorname{ind}(p)`, and $`b = q` or
+$`\operatorname{ind}(q) < \operatorname{ind}(b)`, the indices being taken for {lean}`f₀` at $`a`,
+{lean}`p` and for {lean}`f₁` at $`b`, {lean}`q`. -/
 theorem exists_mem_parametrizedPairSlice_of_mem_closure {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (hΦ : Continuous (uncurry Φ))
@@ -328,7 +364,7 @@ theorem exists_mem_parametrizedPairSlice_of_mem_closure {hX₀ : IsAdaptedPseudo
   · exact h₁.manifoldMorseIndex_lt_of_mem_closure_stableSet_inter_stableSet hf₁ hbq
       ⟨_, hzs, hyb⟩
 
-/-- The space `ℝ × T_y W^u(a)` has dimension `1 + ind a`. -/
+/-- The space $`\mathbb{R} \times T_y W^u(a)` has dimension $`1 + \operatorname{ind}(a)`. -/
 theorem finrank_prod_span_mtangentConeAt_unstableSet (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {y : M} (hy : y ∈ hX₀.flow.unstableSet a) :
     Module.finrank ℝ ((⊤ : Submodule ℝ ℝ).prod
@@ -337,7 +373,7 @@ theorem finrank_prod_span_mtangentConeAt_unstableSet (hX₀ : IsAdaptedPseudoGra
   rw [(Submodule.prodEquiv _ _).finrank_eq, Module.finrank_prod, finrank_top,
     Module.finrank_self, hX₀.finrank_span_mtangentConeAt_unstableSet hf₀ hy]
 
-/-- The quotient of `E'` by `T_y W^s(b)` has dimension `ind b`. -/
+/-- The quotient of {lean}`E'` by $`T_y W^s(b)` has dimension $`\operatorname{ind}(b)`. -/
 theorem finrank_quotient_span_mtangentConeAt_stableSet (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     {y : M'} (hy : y ∈ hX₁.flow.stableSet b) :
     Module.finrank ℝ (E' ⧸ Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) y)) =
@@ -347,13 +383,16 @@ theorem finrank_quotient_span_mtangentConeAt_stableSet (hX₁ : IsAdaptedPseudoG
     (Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) y))
   omega
 
-/-- **The index rises by at most one across a transverse parametrized cut.** Let `F : ℝ × M → M'`
-and `z = (λ, y)` with `y ∈ W^u_{X₀}(a)` and `F z ∈ W^s_{X₁}(b)`, at which the derivative of `F`
-carries `ℝ × T_y W^u_{X₀}(a)` onto a subspace which, with the tangent space of `W^s_{X₁}(b)`, spans
-the tangent space of `M'`. Then the index of `b` for `f₁` is at most the index of `a` for `f₀` plus
-one: the quotient of `E'` by `T W^s_{X₁}(b)`, of dimension `ind b`, is the image of
-`ℝ × T W^u_{X₀}(a)`, of dimension `1 + ind a`. For `F` the map `(λ, y) ↦ Φ λ y` of a family of
-maps, this is `IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one`. -/
+/-- *The index rises by at most one across a transverse parametrized cut.* Let
+$`F : \mathbb{R} \times M \to M'` and $`z = (\lambda, y)` with $`y \in W^u_{X_0}(a)` and
+$`F z \in W^s_{X_1}(b)`, at which the derivative of {lean}`F` carries
+$`\mathbb{R} \times T_y W^u_{X_0}(a)` onto a subspace which, with the tangent space of
+$`W^s_{X_1}(b)`, spans the tangent space of {lean}`M'`. Then the index of {lean}`b` for {lean}`f₁`
+is at most the index of {lean}`a` for {lean}`f₀` plus one: the quotient of {lean}`E'` by
+$`T W^s_{X_1}(b)`, of dimension $`\operatorname{ind}(b)`, is the image of
+$`\mathbb{R} \times T W^u_{X_0}(a)`, of dimension $`1 + \operatorname{ind}(a)`. For {lean}`F` the
+map $`(\lambda, y) \mapsto \Phi(\lambda, y)` of a family of maps, this is
+{forward}`IsParametrizedMorseSmalePair.manifoldMorseIndex_le_add_one`. -/
 theorem manifoldMorseIndex_le_add_one_of_map_sup_eq_top (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {F : ℝ × M → M'} (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hzu : z.2 ∈ hX₀.flow.unstableSet a) (hzs : F z ∈ hX₁.flow.stableSet b)
@@ -374,11 +413,13 @@ theorem manifoldMorseIndex_le_add_one_of_map_sup_eq_top (hX₀ : IsAdaptedPseudo
     hX₀.finrank_prod_span_mtangentConeAt_unstableSet hf₀ hzu] at hle
   omega
 
-/-- **Rigid points lie off transverse edges.** Let `z = (λ, y)` be a point of the parametrized
-intersection from `a` to `b`, where `ind b = ind a + 1`. If at `λ = 0` and at `λ = 1` the
-derivative of `y ↦ Φ λ y` carries `T_y W^u_{X₀}(a)` onto a subspace which, with the tangent space
-of `W^s_{X₁}(b)`, spans the tangent space of `M'`, then `0 < λ < 1`: on an edge, a space of
-dimension `ind a` would map onto the quotient by `T W^s_{X₁}(b)`, of dimension `ind b`. -/
+/-- *Rigid points lie off transverse edges.* Let $`z = (\lambda, y)` be a point of the parametrized
+intersection from {lean}`a` to {lean}`b`, where
+$`\operatorname{ind}(b) = \operatorname{ind}(a) + 1`. If at $`\lambda = 0` and at $`\lambda = 1` the
+derivative of $`y \mapsto \Phi(\lambda, y)` carries $`T_y W^u_{X_0}(a)` onto a subspace which, with
+the tangent space of $`W^s_{X_1}(b)`, spans the tangent space of {lean}`M'`, then
+$`0 < \lambda < 1`: on an edge, a space of dimension $`\operatorname{ind}(a)` would map onto the
+quotient by $`T W^s_{X_1}(b)`, of dimension $`\operatorname{ind}(b)`. -/
 theorem fst_mem_Ioo_of_manifoldMorseIndex_eq_add_one (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hab : manifoldMorseIndex 𝓘(ℝ, E') f₁ b = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
@@ -409,10 +450,10 @@ namespace IsParametrizedMorseSmalePair
 
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
 
-/-- **The pointwise elimination rule for `IsParametrizedMorseSmalePair`.** At a point `z` of a
-parametrized intersection from `a` to `b`, the derivative of `(λ, y) ↦ Φ λ y` carries
-`ℝ × T W^u_{X₀}(a)` onto a subspace which, with the tangent space of `W^s_{X₁}(b)`, spans the
-tangent space of `M'`. -/
+/-- *The pointwise elimination rule for {name}`IsParametrizedMorseSmalePair`.* At a point {lean}`z`
+of a parametrized intersection from {lean}`a` to {lean}`b`, the derivative of
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` carries $`\mathbb{R} \times T W^u_{X_0}(a)` onto a subspace
+which, with the tangent space of $`W^s_{X_1}(b)`, spans the tangent space of {lean}`M'`. -/
 theorem map_sup_span_mtangentConeAt_eq_top (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ a b) :
     (((⊤ : Submodule ℝ ℝ).prod
@@ -421,10 +462,12 @@ theorem map_sup_span_mtangentConeAt_eq_top (h : IsParametrizedMorseSmalePair hX�
       Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E') (hX₁.flow.stableSet b) (Φ z.1 z.2)) = ⊤ :=
   h hz
 
-/-- **Reversing a Morse–Smale family.** Let `Ψ λ` be inverse to `Φ λ` for every `λ`, with
-`(λ, y) ↦ Φ λ y` and `(λ, w) ↦ Ψ λ w` differentiable. If the family `Φ` is Morse–Smale for the
-pair `(X₀, X₁)` of pseudo-gradients adapted to Morse functions `f₀` and `f₁`, then the family `Ψ`
-is Morse–Smale for the reversed pair `(-X₁, -X₀)`, adapted to `(-f₁, -f₀)`. -/
+/-- *Reversing a Morse–Smale family.* Let $`\Psi(\lambda)` be inverse to $`\Phi(\lambda)` for every
+$`\lambda`, with $`(\lambda, y) \mapsto \Phi(\lambda, y)` and
+$`(\lambda, w) \mapsto \Psi(\lambda, w)` differentiable. If the family {lean}`Φ` is Morse–Smale for
+the pair $`(X_0, X_1)` of pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁`,
+then the family {lean}`Ψ` is Morse–Smale for the reversed pair $`(-X_1, -X_0)`, adapted to
+$`(-f_1, -f_0)`. -/
 theorem neg (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E') f₁) {Ψ : ℝ → M' → M} (hΨΦ : ∀ s y, Ψ s (Φ s y) = y)
     (hΦΨ : ∀ s w, Φ s (Ψ s w) = w)
@@ -441,25 +484,26 @@ theorem neg (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (hf₀ : IsMorse �
   refine Submodule.map_top_prod_sup_eq_top_of_map_top_prod_sup_eq_top (fun μ v ↦ ?_) htr
   exact (hΨ z).mfderiv_uncurry_apply_mfderiv_uncurry_apply (hΦ _) hΨΦ (hΦΨ z.1 z.2) μ v
 
-/-- **The index rises by at most one along a Morse–Smale family.** If the parametrized
-intersection from `a` to `b` is nonempty, then the index of `b` for `f₁` is at most the index of
-`a` for `f₀` plus one. -/
+/-- *The index rises by at most one along a Morse–Smale family.* If the parametrized intersection
+from {lean}`a` to {lean}`b` is nonempty, then the index of {lean}`b` for {lean}`f₁` is at most the
+index of {lean}`a` for {lean}`f₀` plus one. -/
 theorem manifoldMorseIndex_le_add_one (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ a b) :
     manifoldMorseIndex 𝓘(ℝ, E') f₁ b ≤ manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 :=
   hX₀.manifoldMorseIndex_le_add_one_of_map_sup_eq_top hf₀ (F := uncurry Φ) hz.2.1 hz.2.2
     (h.map_sup_span_mtangentConeAt_eq_top hz)
 
-/-- **The parametrized intersection is empty when the index rises by more than one.** -/
+/-- *The parametrized intersection is empty when the index rises by more than one.* -/
 theorem parametrizedPairSlice_eq_empty (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hab : manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 < manifoldMorseIndex 𝓘(ℝ, E') f₁ b) :
     hX₀.parametrizedPairSlice hX₁ Φ a b = ∅ :=
   eq_empty_iff_forall_notMem.2 fun _ hz ↦ (h.manifoldMorseIndex_le_add_one hf₀ hz).not_gt hab
 
-/-- **Rigid points of a Morse–Smale family are isolated.** If the index of `b` for `f₁` is at least
-the index of `a` for `f₀` plus one, and `(λ, y) ↦ Φ λ y` is differentiable at a point `z` of the
-parametrized intersection from `a` to `b`, then `z` is not an accumulation point of that
+/-- *Rigid points of a Morse–Smale family are isolated.* If the index of {lean}`b` for {lean}`f₁` is
+at least the index of {lean}`a` for {lean}`f₀` plus one, and
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` is differentiable at a point {lean}`z` of the parametrized
+intersection from {lean}`a` to {lean}`b`, then {lean}`z` is not an accumulation point of that
 intersection. -/
 theorem not_accPt_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
@@ -496,11 +540,11 @@ theorem not_accPt_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ 
   exact hv0 (Submodule.eq_zero_of_map_sup_eq_top_of_finrank_eq (d := d)
     (h.map_sup_span_mtangentConeAt_eq_top hz) hdim hvW hvS)
 
-/-- **Rigid parametrized intersections are discrete.** For a Morse–Smale family with
-`(λ, y) ↦ Φ λ y` differentiable at the points of the parametrized intersection from `a` to `b`, if
-the index of `b` for `f₁` is at least the index of `a` for `f₀` plus one, then this parametrized
-intersection is discrete. By `parametrizedPairSlice_eq_empty` it is empty unless the index rises by
-exactly one. -/
+/-- *Rigid parametrized intersections are discrete.* For a Morse–Smale family with
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` differentiable at the points of the parametrized
+intersection from {lean}`a` to {lean}`b`, if the index of {lean}`b` for {lean}`f₁` is at least the
+index of {lean}`a` for {lean}`f₀` plus one, then this parametrized intersection is discrete. By
+{name}`parametrizedPairSlice_eq_empty` it is empty unless the index rises by exactly one. -/
 theorem isDiscrete_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hΦ : ∀ z ∈ hX₀.parametrizedPairSlice hX₁ Φ a b,
@@ -510,9 +554,10 @@ theorem isDiscrete_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀
   isDiscrete_iff_discreteTopology.2 <| discreteTopology_of_noAccPts fun z hz ↦
     h.not_accPt_parametrizedPairSlice hf₀ hind hz (hΦ z hz)
 
-/-- **Rigid parametrized intersections are closed.** For a Morse–Smale family of Morse–Smale
-pseudo-gradients, with `(λ, y) ↦ Φ λ y` continuous, if the index of `q` for `f₁` is at least the
-index of `p` for `f₀` plus one, then the parametrized intersection from `p` to `q` is closed. -/
+/-- *Rigid parametrized intersections are closed.* For a Morse–Smale family of Morse–Smale
+pseudo-gradients, with $`(\lambda, y) \mapsto \Phi(\lambda, y)` continuous, if the index of
+{lean}`q` for {lean}`f₁` is at least the index of {lean}`p` for {lean}`f₀` plus one, then the
+parametrized intersection from {lean}`p` to {lean}`q` is closed. -/
 theorem isClosed_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (hΦ : Continuous (uncurry Φ))
@@ -528,12 +573,12 @@ theorem isClosed_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ h
   obtain rfl : b = q := hbq.resolve_right fun hlt ↦ by omega
   exact hz'
 
-/-- **Rigid parametrized intersections are finite.** For a Morse–Smale family of Morse–Smale
-pseudo-gradients, with `(λ, y) ↦ Φ λ y` continuous and differentiable at the points of the
-parametrized intersection from `p` to `q`, if the index of `q` for `f₁` is at least the index of
-`p` for `f₀` plus one, then this parametrized intersection is finite.
-For the transition maps of a family of continuations, these are the trajectories of index `-1`
-counted by the digon homotopy. -/
+/-- *Rigid parametrized intersections are finite.* For a Morse–Smale family of Morse–Smale
+pseudo-gradients, with $`(\lambda, y) \mapsto \Phi(\lambda, y)` continuous and differentiable at the
+points of the parametrized intersection from {lean}`p` to {lean}`q`, if the index of {lean}`q` for
+{lean}`f₁` is at least the index of {lean}`p` for {lean}`f₀` plus one, then this parametrized
+intersection is finite. For the transition maps of a family of continuations, these are the
+trajectories of index $`-1` counted by the digon homotopy. -/
 theorem finite_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (hΦc : Continuous (uncurry Φ))
@@ -545,15 +590,18 @@ theorem finite_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ hX�
     (h.isClosed_parametrizedPairSlice h₀ h₁ hf₀ hf₁ hΦc hind)
     fun _ hz ↦ ⟨hz.1, trivial⟩).finite (h.isDiscrete_parametrizedPairSlice hf₀ hΦ hind)
 
-/-- **The ends of one-dimensional parametrized intersections are once broken.** Let the family be
-Morse–Smale, `X₀` and `X₁` Morse–Smale, `(λ, y) ↦ Φ λ y` continuous, and `ind p = ind q`, for `f₀`
-at `p` and `f₁` at `q`. Besides the parametrized intersection from `p` to `q` itself, whose points
-with `λ = 0` or `λ = 1` lie on its edges, its closure meets only
+/-- *The ends of one-dimensional parametrized intersections are once broken.* Let the family be
+Morse–Smale, {lean}`X₀` and {lean}`X₁` Morse–Smale, $`(\lambda, y) \mapsto \Phi(\lambda, y)`
+continuous, and $`\operatorname{ind}(p) = \operatorname{ind}(q)`, for {lean}`f₀` at {lean}`p` and
+{lean}`f₁` at {lean}`q`. Besides the parametrized intersection from {lean}`p` to {lean}`q` itself,
+whose points with $`\lambda = 0` or $`\lambda = 1` lie on its edges, its closure meets only
 
-* the parametrized intersections from `a` to `q`, for the points `a` with `ind a + 1 = ind q`
-  reached by a trajectory of `X₀` from `p`, and
-* the parametrized intersections from `p` to `b`, for the points `b` with `ind b = ind p + 1` from
-  which a trajectory of `X₁` runs to `q`.
+* the parametrized intersections from {lean}`a` to {lean}`q`, for the points {lean}`a` with
+  $`\operatorname{ind}(a) + 1 = \operatorname{ind}(q)` reached by a trajectory of {lean}`X₀` from
+  {lean}`p`, and
+* the parametrized intersections from {lean}`p` to $`b`, for the points $`b` with
+  $`\operatorname{ind}(b) = \operatorname{ind}(p) + 1` from which a trajectory of {lean}`X₁` runs to
+  {lean}`q`.
 
 For the transition maps of a family of continuations, these are the digon trajectories broken at
 the source and at the target. -/

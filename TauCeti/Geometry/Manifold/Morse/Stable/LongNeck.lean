@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Breaking
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of long orbit segments of an adapted pseudo-gradient
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, and `X` a pseudo-gradient field
-adapted to `f`, with flow `φ`. This file describes the limits of orbit segments of `φ` whose
-lengths tend to `+∞`: if `yₙ → y₀`, `Tₙ → +∞` and the endpoints `φ_{Tₙ}(yₙ) → z₀`, then a chain of
-trajectories of `X` runs from the forward limit `a` of `y₀` to the backward limit `b` of `z₀`
-(`TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_tendsto_flow`). This locates the critical points
-at which the segments break in the limit; the convergence of the segments themselves to a broken
-configuration along such a chain is not proved here.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, and $`X` a pseudo-gradient
+field adapted to $`f`, with flow $`\varphi`. This file describes the limits of orbit segments of
+$`\varphi` whose lengths tend to $`+\infty`: if $`y_n \to y_0`, $`T_n \to +\infty` and the endpoints
+$`\varphi_{T_n}(y_n) \to z_0`, then a chain of trajectories of $`X` runs from the forward limit $`a`
+of $`y_0` to the backward limit $`b` of $`z_0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_tendsto_flow`). This locates the critical
+points at which the segments break in the limit; the convergence of the segments themselves to a
+broken configuration along such a chain is not proved here.
 
 Such segments are the long necks of the composition of continuations. The composite of two
-continuations along diffeomorphisms `Φ` and `Ψ` of `M` is compared with the continuation along
-`Ψ ∘ φ_T ∘ Φ` for a large time `T`, whose solutions are points `y = Φ x` with `x` on an unstable
-manifold of the first end and `Ψ (φ_T y)` on a stable manifold of the last one. For solutions at
-times `Tₙ → +∞` whose points `yₙ` and `φ_{Tₙ}(yₙ)` converge, the forward limit of `y₀ = lim yₙ`
-and the backward limit of `z₀ = lim φ_{Tₙ}(yₙ)` are joined by a chain of trajectories. Under the
-Morse–Smale condition the Morse index strictly decreases along every nonconstant chain
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_lt_of_reflTransGen`), so the
-index of `b` is at most that of `a`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow`), and when the
-index of `a` is at most that of `b`, the chain is constant: `a = b`, with `y₀ ∈ W^s(a)` and
-`z₀ ∈ W^u(a)`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_of_tendsto_flow_of_manifoldMorseIndex_le`).
+continuations along diffeomorphisms $`\Phi` and $`\Psi` of $`M` is compared with the continuation
+along $`\Psi \circ \varphi_T \circ \Phi` for a large time $`T`, whose solutions are points
+$`y = \Phi x` with $`x` on an unstable manifold of the first end and $`\Psi(\varphi_T(y))` on a
+stable manifold of the last one. For solutions at times $`T_n \to +\infty` whose points $`y_n` and
+$`\varphi_{T_n}(y_n)` converge, the forward limit of $`y_0 = \lim y_n` and the backward limit of
+$`z_0 = \lim \varphi_{T_n}(y_n)` are joined by a chain of trajectories. Under the Morse–Smale
+condition the Morse index strictly decreases along every nonconstant chain
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_lt_of_reflTransGen`), so the
+index of $`b` is at most that of $`a`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow`), and
+when the index of $`a` is at most that of $`b`, the chain is constant: $`a = b`, with
+$`y_0 \in W^s(a)` and $`z_0 \in W^u(a)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_of_tendsto_flow_of_manifoldMorseIndex_le`).
 
-The proof breaks the segments at `a` (`Flow.frequently_dist_le_or_exists_tendsto_mem_unstableSet`):
-either their ends frequently stay near `a`, which forces `z₀ = a`, or they leave a small ball about
-`a` before their ends, at exit points converging to a point `w ≠ a` of `W^u(a)`. In the second case
-the remaining lengths either stay bounded along a subsequence, so that `z₀` lies on the orbit of `w`
-and `b = a`, or tend to `+∞`, and the argument repeats from `w`, whose forward limit lies strictly
-below `a`.
+The proof breaks the segments at $`a`
+({name (scope := "TauCeti.Dynamics.Flow.Breaking")}`Flow.frequently_dist_le_or_exists_tendsto_mem_unstableSet`):
+either their ends frequently stay near $`a`, which forces $`z_0 = a`, or they leave a small ball
+about $`a` before their ends, at exit points converging to a point $`w \ne a` of $`W^u(a)`. In the
+second case the remaining lengths either stay bounded along a subsequence, so that $`z_0` lies on
+the orbit of $`w` and $`b = a`, or tend to $`+\infty`, and the argument repeats from $`w`, whose
+forward limit lies strictly below $`a`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `reflTransGen_of_tendsto_flow`: the limits of the starting points and of the endpoints of such
-  segments are joined, through their forward and backward limits, by a chain of trajectories.
-* `IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow`: under the Morse–Smale condition the Morse
-  index of the backward limit of the endpoints is at most that of the forward limit of the starting
-  points.
-* `IsMorseSmale.eq_of_tendsto_flow_of_manifoldMorseIndex_le`: if moreover the index of the forward
-  limit is at most that of the backward limit, the two coincide.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_tendsto_flow)}`reflTransGen_of_tendsto_flow`:
+  the limits of the starting points and of the endpoints of such segments are joined, through their
+  forward and backward limits, by a chain of trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow)}`IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow`:
+  under the Morse–Smale condition the Morse index of the backward limit of the endpoints is at most
+  that of the forward limit of the starting points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_of_tendsto_flow_of_manifoldMorseIndex_le)}`IsMorseSmale.eq_of_tendsto_flow_of_manifoldMorseIndex_le`:
+  if moreover the index of the forward limit is at most that of the backward limit, the two
+  coincide.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (composition of continuation maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness of spaces of trajectories).
 -/
 
@@ -74,10 +82,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsAdaptedPseudoGradient
 
-/-- **Long orbit segments join their limits by a chain of trajectories.** Let `y n` converge to a
-point `y₀` of the stable manifold `W^s(a)`, let times `T n` tend to `+∞`, and let the endpoints
-`flow (T n) (y n)` converge to a point `z₀` of the unstable manifold `W^u(b)`. Then a chain of
-trajectories runs from `a` to `b`. -/
+/-- *Long orbit segments join their limits by a chain of trajectories.* Let $`y(n)` converge to a
+point {lean}`y₀` of the stable manifold $`W^s(a)`, let times $`T(n)` tend to $`+\infty`, and let the
+endpoints $`\operatorname{flow}(T(n), y(n))` converge to a point {lean}`z₀` of the unstable manifold
+$`W^u(b)`. Then a chain of trajectories runs from {lean}`a` to {lean}`b`. -/
 theorem reflTransGen_of_tendsto_flow {hX : IsAdaptedPseudoGradient f X}
     (hf : IsMorse 𝓘(ℝ, E) f) {a b y₀ z₀ : M} (hy₀ : y₀ ∈ hX.flow.stableSet a)
     (hz₀ : z₀ ∈ hX.flow.unstableSet b) {y : ℕ → M} {T : ℕ → ℝ} (hy : Tendsto y atTop (𝓝 y₀))
@@ -121,9 +129,10 @@ theorem reflTransGen_of_tendsto_flow {hX : IsAdaptedPseudoGradient f X}
       (hwIoo.1.trans hwIoo.2) (hf.finite_criticalPoints.subset (sep_subset _ _))
     exact .head (flowsTo_iff.2 ⟨w, hwa, hwc⟩) (ih _ (hm ▸ hlt) hwc hw hd hzk rfl)
 
-/-- **The Morse index does not increase along long orbit segments.** Under the Morse–Smale
-condition, let `y n` converge to a point of `W^s(a)`, let `T n → +∞`, and let `flow (T n) (y n)`
-converge to a point of `W^u(b)`. Then `ind b ≤ ind a`. -/
+/-- *The Morse index does not increase along long orbit segments.* Under the Morse–Smale condition,
+let $`y(n)` converge to a point of $`W^s(a)`, let $`T n \to +\infty`, and let
+$`\operatorname{flow}(T(n), y(n))` converge to a point of $`W^u(b)`. Then
+$`\operatorname{ind}(b) \le \operatorname{ind}(a)`. -/
 theorem IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {a b y₀ z₀ : M}
     (hy₀ : y₀ ∈ hX.flow.stableSet a) (hz₀ : z₀ ∈ hX.flow.unstableSet b) {y : ℕ → M}
@@ -135,10 +144,11 @@ theorem IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow {hX : IsAdaptedPseudo
   · exact (h.manifoldMorseIndex_lt_of_reflTransGen hf
       (reflTransGen_of_tendsto_flow hf hy₀ hz₀ hy hT hz) hba).le
 
-/-- **The limit critical points coincide when the index does not drop.** Under the
-Morse–Smale condition, let `y n` converge to a point of `W^s(a)`, let `T n → +∞`, and let
-`flow (T n) (y n)` converge to a point of `W^u(b)`. If `ind a ≤ ind b`, then `a = b`, so the limit
-of the starting points lies in `W^s(a)` and the limit of the endpoints in `W^u(a)`. -/
+/-- *The limit critical points coincide when the index does not drop.* Under the Morse–Smale
+condition, let $`y(n)` converge to a point of $`W^s(a)`, let $`T n \to +\infty`, and let
+$`\operatorname{flow}(T(n), y(n))` converge to a point of $`W^u(b)`. If
+$`\operatorname{ind}(a) \le \operatorname{ind}(b)`, then $`a = b`, so the limit of the starting
+points lies in $`W^s(a)` and the limit of the endpoints in $`W^u(a)`. -/
 theorem IsMorseSmale.eq_of_tendsto_flow_of_manifoldMorseIndex_le
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     {a b y₀ z₀ : M} (hy₀ : y₀ ∈ hX.flow.stableSet a) (hz₀ : z₀ ∈ hX.flow.unstableSet b)

@@ -8,23 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.FrameCoordinates.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.LocalFrame
 import Mathlib.Analysis.Complex.RealDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating frame coordinates with a metric connection
 
-Let `z = ⟪e₀, γ'⟫ + i ⟪e₁, γ'⟫` be the velocity coordinates of a curve in an orthonormal local
-frame of a surface, and let `ω(X) = ⟪e₁, ∇_X e₀⟫` be the connection one-form of a metric
-connection `∇`. Differentiating the coordinates gives
-`z' = (∇_t γ')₀ + i (∇_t γ')₁ - i ω(γ') z`
-(`IsLocalFrameOn.hasDerivAt_frameVelocityCoordinates`). The computation uses that the
+Let $`z = \langle e_0, \gamma' \rangle + i \langle e_1, \gamma' \rangle` be the velocity coordinates
+of a curve in an orthonormal local frame of a surface, and let
+$`\omega(X) = \langle e_1, \nabla_X e_0 \rangle` be the connection one-form of a metric connection
+$`\nabla`. Differentiating the coordinates gives
+$`z' = (\nabla_t \gamma')_0 + i (\nabla_t \gamma')_1 - i \omega(\gamma') z`
+({forward}`IsLocalFrameOn.hasDerivAt_frameVelocityCoordinates`). The computation uses that the
 connection coefficients of a frame orthonormal along the curve are skew-symmetric
-(`IsLocalFrameOn.coeff_covariantDerivative_curveVelocity_add_eq_zero`). The curve only needs to
-be differentiable at `t`, with its velocity differentiable in the tangent-bundle trivialization
-centered at `γ t`, and the frame only needs to be differentiable at `γ t`.
+({name}`IsLocalFrameOn.coeff_covariantDerivative_curveVelocity_add_eq_zero`). The curve only needs
+to be differentiable at $`t`, with its velocity differentiable in the tangent-bundle trivialization
+centered at $`\gamma t`, and the frame only needs to be differentiable at $`\gamma t`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018,
   Chapter 9 (geodesic curvature and Gauss–Bonnet).
 -/
 
@@ -46,10 +50,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {s : Fin 2 → Π x : M, TangentSpace I x}
 
 /-- The derivative of the complex velocity coordinates in an orthonormal local frame is the
-coordinate covariant acceleration minus `i ω(γ') z`. This holds for any metric connection, and
-only needs `γ` differentiable at `t`, with its velocity differentiable in the tangent-bundle
-trivialization centered at `γ t`. The frame sections need only be differentiable at `γ t`, and
-orthonormality is only required along `γ` near `t`. -/
+coordinate covariant acceleration minus $`i \omega(\gamma') z`. This holds for any metric
+connection, and only needs {lean}`γ` differentiable at {lean}`t`, with its velocity differentiable
+in the tangent-bundle trivialization centered at {lean}`γ t`. The frame sections need only be
+differentiable at {lean}`γ t`, and orthonormality is only required along {lean}`γ` near {lean}`t`.
+-/
 theorem hasDerivAt_frameVelocityCoordinates (hs : IsLocalFrameOn I E n s u)
     (hu : γ t ∈ u) (hsd : ∀ i, MDiffAt (T% (s i)) (γ t))
     (ho : ∀ᶠ r in 𝓝 t, Orthonormal ℝ (fun i ↦ s i (γ r)))

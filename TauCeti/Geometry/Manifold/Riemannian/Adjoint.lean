@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 public import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 
+set_option doc.verso true
+
 /-!
 # Regularity of the metric adjoint of a differential
 
@@ -21,7 +23,7 @@ identifying the bundle adjoint with the adjoint for a fixed model-space inner pr
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 2.
 -/
 
 public section
@@ -46,8 +48,9 @@ variable
   [IsContMDiffRiemannianBundle J n F (fun y : N ↦ TangentSpace J y)]
   {f : M → N} {W : (x : M) → TangentSpace J (f x)} {x : M}
 
-/-- If `f` is `C^(n+1)` at `x` and `W` is a `C^n` tangent field along `f` at `x`, then
-`y ↦ (mfderiv I J f y).adjoint (W y)` is `C^n` at `x`, for `C^n` Riemannian metrics. -/
+/-- If {lean}`f` is $`C^{n+1}` at {lean}`x` and {lean}`W` is a $`C^n` tangent field along {lean}`f`
+at {lean}`x`, then {lean}`fun y ↦ (mfderiv I J f y).adjoint (W y)` is $`C^n` at {lean}`x`, for
+$`C^n` Riemannian metrics. -/
 theorem ContMDiffAt.mfderiv_adjoint_apply (hf : ContMDiffAt I J (n + 1) f x)
     (hW : ContMDiffAt I (J.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F (f y) (W y)) x) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E)) n
@@ -69,8 +72,8 @@ theorem ContMDiffAt.mfderiv_adjoint_apply (hf : ContMDiffAt I J (n + 1) f x)
   simp_rw [heq]
   exact Riemannian.Tensor.contMDiffAt_rieszDual x (mem_chart_source H x) hΦ
 
-/-- The metric adjoint differential preserves `C^n` regularity of tangent fields along a
-`C^(n+1)` map, for `C^n` metrics. -/
+/-- The metric adjoint differential preserves $`C^n` regularity of tangent fields along a
+$`C^{n+1}` map, for $`C^n` metrics. -/
 theorem ContMDiff.mfderiv_adjoint_apply (hf : ContMDiff I J (n + 1) f)
     (hW : ContMDiff I (J.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F (f y) (W y))) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) n

@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import TauCeti.Geometry.Manifold.Orientation.Atlas
 import TauCeti.Geometry.Manifold.Orientation.Interval
 import TauCeti.LinearAlgebra.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented atlases on half-spaces and quadrants
@@ -16,21 +19,21 @@ import TauCeti.LinearAlgebra.Reflection
 On a manifold modelled on the Euclidean half-space or quadrant of dimension at least two,
 the charts carrying a given manifold orientation to a fixed model orientation form an
 oriented atlas of the original regularity. The atlas recovers the given orientation by
-`TauCeti.IsOrientedAtlas.orientation_setOf_isOrientationPreservingAt`.
+{name}`TauCeti.IsOrientedAtlas.orientation_setOf_isOrientationPreservingAt`.
 
-The local argument for boundaryless manifolds in `TauCeti.Geometry.Manifold.Orientation.Atlas`
-uses reflections centred at interior points. At a corner an arbitrary reflection can leave
-the model range. Here a single linear symmetry of negative determinant works throughout
-the model. Reflect a tangential coordinate in the half-space and interchange two coordinates
-in the quadrant.
+The local argument for boundaryless manifolds in
+{module}`TauCeti.Geometry.Manifold.Orientation.Atlas` uses reflections centred at interior points.
+At a corner an arbitrary reflection can leave the model range. Here a single linear symmetry of
+negative determinant works throughout the model. Reflect a tangential coordinate in the half-space
+and interchange two coordinates in the quadrant.
 
 The dimension restriction matters. Every half-line chart preserves the inward direction at
 a boundary point. Thus an oriented atlas would give the same sign in the preferred charts
-at both endpoints of an interval, which `TauCeti.not_isOrientedAtlas_Icc` rules out.
+at both endpoints of an interval, which {forward}`TauCeti.not_isOrientedAtlas_Icc` rules out.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition, Proposition 15.6, for the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition, Proposition 15.6, for the
   oriented-atlas criterion without boundary.
 -/
 
@@ -50,7 +53,7 @@ section HalfSpace
 variable {d : ℕ} [NeZero d] [ChartedSpace (EuclideanHalfSpace d) M]
   [IsManifold (𝓡∂ d) 1 M] (n : ℕ∞ω) [NeZero n] [IsManifold (𝓡∂ d) n M]
 
-/-- On a half-space manifold of dimension at least two the charts carrying `o` to `μ`
+/-- On a half-space manifold of dimension at least two the charts carrying {lean}`o` to {lean}`μ`
 form an oriented atlas, with no restriction on the boundary of the manifold. -/
 theorem isOrientedAtlas_setOf_isOrientationPreservingAt_halfSpace
     (o : Manifold.Orientation (𝓡∂ d) M ι) (μ : Orientation ℝ (EuclideanSpace ℝ (Fin d)) ι)
@@ -88,7 +91,7 @@ section Quadrant
 variable {d : ℕ} [ChartedSpace (EuclideanQuadrant d) M]
   [IsManifold (𝓡c d) 1 M] (n : ℕ∞ω) [NeZero n] [IsManifold (𝓡c d) n M]
 
-/-- On a quadrant manifold of dimension at least two the charts carrying `o` to `μ`
+/-- On a quadrant manifold of dimension at least two the charts carrying {lean}`o` to {lean}`μ`
 form an oriented atlas at all depths. -/
 theorem isOrientedAtlas_setOf_isOrientationPreservingAt_quadrant
     (o : Manifold.Orientation (𝓡c d) M ι) (μ : Orientation ℝ (EuclideanSpace ℝ (Fin d)) ι)

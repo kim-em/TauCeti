@@ -14,6 +14,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Hom
 
+set_option doc.verso true
+
 /-!
 # The curvature identity for Codazzi endomorphisms
 
@@ -26,12 +28,12 @@ tensor inputs; its two derivative slots are commuted only through the Ricci iden
 ## References
 
 * The Codazzi commutator follows Otis Chodosh's Simons formalization in
-  ColdingMinicozziTheory at commit `201b2155b739`.
+  ColdingMinicozziTheory at commit 201b2155b739.
   https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/201b2155b739
 * The evaluated second-derivative formula used here follows Giada Franz's formula in
-  ColdingMinicozziTheory at commit `2452523ae507`.
+  ColdingMinicozziTheory at commit 2452523ae507.
   https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/2452523ae507
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4 and 7.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4 and 7.
 -/
 
 public noncomputable section
@@ -52,10 +54,10 @@ local notation "∇" => leviCivitaConnection I M
 local notation "D" => CovariantDerivative.hom (leviCivitaConnection I M)
   (leviCivitaConnection I M)
 
-/-- For a symmetric Codazzi endomorphism `A` and a fixed first derivative direction `u`,
-contracting the second derivative slot with the vector input of `∇²A(u, ·)` gives, when paired
-with `w`, the Hessian of `tr A` at `(u, w)`. The two derivative slots are not contracted with
-each other, so no curvature term appears. -/
+/-- For a symmetric Codazzi endomorphism {lean}`A` and a fixed first derivative direction {lean}`u`,
+contracting the second derivative slot with the vector input of $`\nabla^2 A(u, \cdot)` gives, when
+paired with {lean}`w`, the Hessian of $`\operatorname{tr} A` at $`(u, w)`. The two derivative slots
+are not contracted with each other, so no curvature term appears. -/
 theorem inner_sum_secondCovariantDerivative_apply_self_eq_hessian_trace_of_codazzi
     (hA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] E) y (A y)))
@@ -76,9 +78,9 @@ theorem inner_sum_secondCovariantDerivative_apply_self_eq_hessian_trace_of_codaz
   rw [(∇).hessian_trace_endomorphism hA x u w, LinearMap.trace_eq_sum_inner _ b]
   simp only [ContinuousLinearMap.coe_coe]
 
-/-- For a symmetric Codazzi endomorphism `A`, contracting the two derivative slots of `∇²A` with
-each other and evaluating at `v` gives, when paired with `w`, the Hessian of `tr A` at `(v, w)`
-plus the curvature commutator. -/
+/-- For a symmetric Codazzi endomorphism {lean}`A`, contracting the two derivative slots of
+$`\nabla^2 A` with each other and evaluating at {lean}`v` gives, when paired with {lean}`w`, the
+Hessian of $`\operatorname{tr} A` at $`(v, w)` plus the curvature commutator. -/
 theorem inner_sum_secondCovariantDerivative_eq_hessian_trace_add_sum_curvatureTensor_of_codazzi
     (hA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] E) y (A y)))

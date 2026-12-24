@@ -9,25 +9,30 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 public import TauCeti.Geometry.Manifold.Instances.Projectivization
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine coordinates of the complex projective line
 
-The complex projective line `ℂℙ¹ = ℙ ℂ (Fin 2 → ℂ)` is covered by the two affine coordinates
-`t ↦ [t : 1]` and `s ↦ [1 : s]` (`TauCeti.ProjectiveLine.affineParam`), related on their overlap
-by `s = 1 / t` (`TauCeti.ProjectiveLine.affineParam_inv`). Each coordinate is a holomorphic
-inverse of the corresponding affine chart and misses exactly one point
-(`TauCeti.ProjectiveLine.affineParam_zero_notMem_affineOpen`). Its derivative is bijective
-(`TauCeti.ProjectiveLine.injective_mfderiv_affineParam` and
-`TauCeti.ProjectiveLine.surjective_mfderiv_affineParam`), and together the two coordinates detect
-smoothness of functions (`TauCeti.ProjectiveLine.contMDiff_of_contDiff_comp_affineParam`).
-A `C^n` function `u` on `ℂ` with `s ↦ u (1 / s)` of class `C^n` across `s = 0` after setting it
-to `0` there, read in one affine chart and extended by `0` at the remaining point, is `C^n` on the
-projective line (`TauCeti.ProjectiveLine.contMDiff_indicator_affineOpen`).
+The complex projective line $`\mathbb{CP}^1` $`=` {lean}`Projectivization ℂ (Fin 2 → ℂ)` is covered
+by the two affine coordinates $`t \mapsto [t : 1]` and $`s \mapsto [1 : s]`
+({forward}`TauCeti.ProjectiveLine.affineParam`), related on their overlap by $`s = 1 / t`
+({forward}`TauCeti.ProjectiveLine.affineParam_inv`). Each coordinate is a holomorphic inverse of the
+corresponding affine chart and misses exactly one point
+({forward}`TauCeti.ProjectiveLine.affineParam_zero_notMem_affineOpen`). Its derivative is bijective
+({forward}`TauCeti.ProjectiveLine.injective_mfderiv_affineParam` and
+{forward}`TauCeti.ProjectiveLine.surjective_mfderiv_affineParam`), and together the two coordinates
+detect smoothness of functions
+({forward}`TauCeti.ProjectiveLine.contMDiff_of_contDiff_comp_affineParam`). A $`C^n` function $`u`
+on $`\mathbb{C}` with $`s \mapsto u (1 / s)` of class $`C^n` across $`s = 0` after setting it to
+$`0` there, read in one affine chart and extended by $`0` at the remaining point, is $`C^n` on the
+projective line ({forward}`TauCeti.ProjectiveLine.contMDiff_indicator_affineOpen`).
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 1 (projective space and its affine charts).
 -/
 
@@ -40,19 +45,20 @@ namespace TauCeti
 
 namespace ProjectiveLine
 
-/-- The affine coordinate of the projective line on the open set where the `i`-th homogeneous
-coordinate does not vanish: `t ↦ [t : 1]` for `i = 1` and `s ↦ [1 : s]` for `i = 0`. -/
+/-- The affine coordinate of the projective line on the open set where the {lean}`i`-th homogeneous
+coordinate does not vanish: $`t \mapsto [t : 1]` for $`i = 1` and $`s \mapsto [1 : s]` for $`i = 0`.
+-/
 noncomputable def affineParam (i : Fin 2) (t : ℂ) : ℙ ℂ (Fin 2 → ℂ) :=
   (affineChart (K := ℂ) (n := 1) i).symm fun _ ↦ t
 
-/-- The affine coordinate `i` in homogeneous coordinates: `[t : 1]` for `i = 1` and `[1 : t]` for
-`i = 0`. -/
+/-- The affine coordinate {lean}`i` in homogeneous coordinates: $`[t : 1]` for $`i = 1` and
+$`[1 : t]` for $`i = 0`. -/
 theorem affineParam_eq (i : Fin 2) (t : ℂ) :
     affineParam i t = mk ℂ (Fin.insertNth (α := fun _ ↦ ℂ) i 1 fun _ ↦ t)
       (Fin.insertNth_one_ne_zero i _) :=
   affineChart_symm_apply i _
 
-/-- The two affine coordinates are related by `s = 1 / t` on their overlap. -/
+/-- The two affine coordinates are related by $`s = 1 / t` on their overlap. -/
 theorem affineParam_inv {i j : Fin 2} (hij : i ≠ j) {t : ℂ} (ht : t ≠ 0) :
     affineParam i t = affineParam j t⁻¹ := by
   rw [affineParam_eq, affineParam_eq, mk_eq_mk_iff]
@@ -60,8 +66,8 @@ theorem affineParam_inv {i j : Fin 2} (hij : i ≠ j) {t : ℂ} (ht : t ≠ 0) :
   ext k
   fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
 
-/-- The affine coordinate `i` takes values in the affine open where the `i`-th homogeneous
-coordinate does not vanish. -/
+/-- The affine coordinate {lean}`i` takes values in the affine open where the {lean}`i`-th
+homogeneous coordinate does not vanish. -/
 @[simp]
 theorem affineParam_mem_affineOpen (i : Fin 2) (t : ℂ) :
     affineParam i t ∈ affineOpen (K := ℂ) i := by
@@ -85,13 +91,14 @@ theorem affineParam_affineChart {i : Fin 2} {x : ℙ ℂ (Fin 2 → ℂ)}
   rw [affineParam, h']
   exact (affineChart i).left_inv (by rwa [affineChart_source])
 
-/-- The affine coordinates of the projective line are holomorphic, hence `C^n` for every `n`. -/
+/-- The affine coordinates of the projective line are holomorphic, hence $`C^n` for every {lean}`n`.
+-/
 theorem contMDiff_affineParam {n : WithTop ℕ∞} (i : Fin 2) :
     ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, Fin 1 → ℂ) n (affineParam i) :=
   (contMDiff_affineChart_symm i n).comp (contDiff_pi.2 fun _ ↦ contDiff_id).contMDiff
 
-/-- The affine coordinates of the projective line are `C^n` maps of the underlying real
-manifolds, for every `n`. -/
+/-- The affine coordinates of the projective line are $`C^n` maps of the underlying real
+manifolds, for every {lean}`n`. -/
 theorem contMDiff_affineParam_real {n : WithTop ℕ∞} (i : Fin 2) :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin 1 → ℂ) n (affineParam i) := by
   simpa only [modelWithCornersSelf_restrictScalars] using
@@ -120,15 +127,16 @@ theorem injective_mfderiv_affineParam (i : Fin 2) (t : ℂ) :
   exact (NormedSpace.fromTangentSpace _).symm.injective.comp
     (he.comp (NormedSpace.fromTangentSpace t).injective)
 
-/-- For `i ≠ j`, the point `0` of the affine coordinate `j` lies outside the affine open `i`: it is
-the one point of the projective line that the affine coordinate `i` misses. -/
+/-- For $`i \ne j`, the point $`0` of the affine coordinate {lean}`j` lies outside the affine open
+{lean}`i`: it is the one point of the projective line that the affine coordinate {lean}`i` misses.
+-/
 theorem affineParam_zero_notMem_affineOpen {i j : Fin 2} (hij : i ≠ j) :
     affineParam j 0 ∉ affineOpen (K := ℂ) i := by
   rw [affineParam_eq, mk_mem_affineOpen_iff, not_not]
   fin_cases i <;> fin_cases j <;> simp_all
 
-/-- A function on the projective line whose compositions with both affine coordinates are `C^n`
-is `C^n`. -/
+/-- A function on the projective line whose compositions with both affine coordinates are $`C^n`
+is $`C^n`. -/
 theorem contMDiff_of_contDiff_comp_affineParam {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {n : WithTop ℕ∞} {f : ℙ ℂ (Fin 2 → ℂ) → G}
     (hf : ∀ i, ContDiff ℝ n (f ∘ affineParam i)) :
@@ -161,16 +169,16 @@ section ExtendByZero
 
 variable {G : Type*}
 
-/-- A function `u` on `ℂ`, read in the affine chart `i` and extended by `0` off the affine open
-`i`, is `u` again in the affine coordinate `i`. -/
+/-- A function {lean}`u` on $`\mathbb{C}`, read in the affine chart {lean}`i` and extended by $`0`
+off the affine open {lean}`i`, is {lean}`u` again in the affine coordinate {lean}`i`. -/
 theorem indicator_affineOpen_comp_affineParam [Zero G] (i : Fin 2) (u : ℂ → G) :
     (affineOpen (K := ℂ) i).indicator (fun x ↦ u (affineChart (K := ℂ) (n := 1) i x 0)) ∘
       affineParam i = u :=
   funext fun t ↦ by simp
 
-/-- For `i ≠ j`, a function `u` on `ℂ`, read in the affine chart `i` and extended by `0` off the
-affine open `i`, is `s ↦ u (1 / s)` in the affine coordinate `j`, with value `0` at the point
-`s = 0` that the affine coordinate `i` misses. -/
+/-- For $`i \ne j`, a function {lean}`u` on $`\mathbb{C}`, read in the affine chart {lean}`i` and
+extended by $`0` off the affine open {lean}`i`, is $`s \mapsto u (1 / s)` in the affine coordinate
+{lean}`j`, with value $`0` at the point $`s = 0` that the affine coordinate {lean}`i` misses. -/
 theorem indicator_affineOpen_comp_affineParam_of_ne [Zero G] {i j : Fin 2} (hij : i ≠ j)
     (u : ℂ → G) :
     (affineOpen (K := ℂ) i).indicator (fun x ↦ u (affineChart (K := ℂ) (n := 1) i x 0)) ∘
@@ -181,9 +189,10 @@ theorem indicator_affineOpen_comp_affineParam_of_ne [Zero G] {i j : Fin 2} (hij 
     · rw [comp_apply, affineParam_inv hij.symm hs, update_of_ne hs]
       simp
 
-/-- **Extension by zero from an affine chart.** If `u` is `C^n` on `ℂ` and `s ↦ u (1 / s)`,
-extended by `0` at `s = 0`, is `C^n`, then `u` read in the affine chart `i` and extended by `0`
-off the affine open `i` is a `C^n` function on the projective line. -/
+/-- *Extension by zero from an affine chart.* If {lean}`u` is $`C^n` on $`\mathbb{C}` and
+$`s \mapsto u (1 / s)`, extended by $`0` at $`s = 0`, is $`C^n`, then {lean}`u` read in the affine
+chart {lean}`i` and extended by $`0` off the affine open {lean}`i` is a $`C^n` function on the
+projective line. -/
 theorem contMDiff_indicator_affineOpen [NormedAddCommGroup G] [NormedSpace ℝ G]
     {n : WithTop ℕ∞} (i : Fin 2) {u : ℂ → G} (hu : ContDiff ℝ n u)
     (hinv : ContDiff ℝ n (update (fun s ↦ u s⁻¹) 0 0)) :

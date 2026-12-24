@@ -11,77 +11,85 @@ public import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance cuts of the flat circle and their winding numbers
 
-The free loop space of a compact Riemannian manifold `Q` is approximated by Abouzaid's distance
-cuts `𝓛ⁿQ = {q ∈ Qⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ}` (`TauCeti.cyclicDistanceCut`), the vertices of closed
-broken geodesics. This file determines the path components of these cuts for the flat circle
-`S¹ = ℝ / ℤ` (`TauCeti.FlatTorus 1`), when every cut-off is nonnegative and less than
-`1 / 2`.
+The free loop space of a compact Riemannian manifold $`Q` is approximated by Abouzaid's distance
+cuts $`\mathcal{L}^nQ = \{q \in Q^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i\}`
+({name}`TauCeti.cyclicDistanceCut`), the vertices of closed broken geodesics. This file determines
+the path components of these cuts for the flat circle $`S^1 = \mathbb{R} / \mathbb{Z}`
+({lean}`TauCeti.FlatTorus 1`), when every cut-off is nonnegative and less than $`1 / 2`.
 
-Write `π : ℝ → S¹` for the projection (`TauCeti.FlatTorus.circleMk`). Since the distance of `S¹`
-is the distance of `ℝ` up to translations by integers
-(`TauCeti.FlatTorus.exists_circleMk_eq_and_abs_sub_eq`), a tuple `q` of the cut lifts to a tuple
-`y` of reals with `π ∘ y = q`, each `yᵢ` within `δᵢ` of the preceding `yᵢ₋₁` for `i ≠ 0`, and
-`y₀ + k` within `δ₀` of the last `yₙ` for some integer `k`: the lifts of winding number `k`
-(`TauCeti.FlatTorus.cyclicDistanceCutLifts`). The integer `k` is the total displacement of the
-closed polygon through `q`, its **winding number**
-(`TauCeti.FlatTorus.cyclicDistanceCutWinding`). When every `δᵢ < 1 / 2` it does not depend on the
-lift, since two lifts of one point differ by an integer, and the displacements `yᵢ - yᵢ₋₁` of two
-lifts of `q` differ by an integer of absolute value less than `1`
-(`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_iff`).
+Write $`\pi : \mathbb{R} \to S^1` for the projection ({name}`TauCeti.FlatTorus.circleMk`). Since the
+distance of $`S^1` is the distance of $`\mathbb{R}` up to translations by integers
+({name}`TauCeti.FlatTorus.exists_circleMk_eq_and_abs_sub_eq`), a tuple $`q` of the cut lifts to a
+tuple $`y` of reals with $`\pi \circ y = q`, each $`y_i` within $`\delta_i` of the preceding
+$`y_{i-1}` for $`i \ne 0`, and $`y_0 + k` within $`\delta_0` of the last $`y_n` for some integer
+$`k`: the lifts of winding number $`k` ({forward}`TauCeti.FlatTorus.cyclicDistanceCutLifts`). The
+integer $`k` is the total displacement of the closed polygon through $`q`, its *winding number*
+({forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding`). When every $`\delta_i < 1 / 2` it does not
+depend on the lift, since two lifts of one point differ by an integer, and the displacements
+$`y_i - y_{i-1}` of two lifts of $`q` differ by an integer of absolute value less than $`1`
+({forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_iff`).
 
-The lifts of winding number `k` form a convex set, so the tuples of winding number `k` are joined
-in the cut. Conversely, the tuples of winding number `k` form the image of a compact set of lifts,
-normalized by `y₀ ∈ [0, 1]`, so the winding number is continuous on the cut. When every `δᵢ` is
-moreover nonnegative, the winding number `k` occurs exactly when `|k| ≤ ∑ᵢ δᵢ`, the integers
-reachable by `n + 1` steps of lengths `δᵢ`. Hence, when `0 ≤ δᵢ < 1 / 2` for every `i`:
+The lifts of winding number $`k` form a convex set, so the tuples of winding number $`k` are joined
+in the cut. Conversely, the tuples of winding number $`k` form the image of a compact set of lifts,
+normalized by $`y_0 \in [0, 1]`, so the winding number is continuous on the cut. When every
+$`\delta_i` is moreover nonnegative, the winding number $`k` occurs exactly when
+$`|k| \le \sum_i \delta_i`, the integers reachable by $`n + 1` steps of lengths $`\delta_i`. Hence,
+when $`0 \le \delta_i < 1 / 2` for every $`i`:
 
 * two tuples of the cut are joined in the cut exactly when they have the same winding number
-  (`TauCeti.FlatTorus.joinedIn_cyclicDistanceCut_iff`, which needs only `δᵢ < 1 / 2`);
-* the path components of the cut correspond to the integers `k` with `|k| ≤ ∑ᵢ δᵢ`
-  (`TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`).
+  ({forward}`TauCeti.FlatTorus.joinedIn_cyclicDistanceCut_iff`, which needs only
+  $`\delta_i < 1 / 2`);
+* the path components of the cut correspond to the integers $`k` with $`|k| \le \sum_i \delta_i`
+  ({forward}`TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`).
 
-So when moreover `∑ᵢ δᵢ < 1`, for instance with a single vertex, the only winding number is `0`
-and the cut has a single path component. Repeating the first vertex of a tuple keeps its winding
-number (`TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutRepeatFirst`), so the
-components of winding number `k` of the successive cuts of the approximation map to each other
-(`TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutFunctor_map`).
+So when moreover $`\sum_i \delta_i < 1`, for instance with a single vertex, the only winding number
+is $`0` and the cut has a single path component. Repeating the first vertex of a tuple keeps its
+winding number ({forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutRepeatFirst`),
+so the components of winding number $`k` of the successive cuts of the approximation map to each
+other ({forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutFunctor_map`).
 
 ## Main definitions
 
-* `TauCeti.FlatTorus.cyclicDistanceCutLifts δ k`: the tuples of reals lifting tuples of the cut,
-  with winding number `k`.
-* `TauCeti.FlatTorus.cyclicDistanceCutWinding δ`: the winding number of a tuple of the cut.
+* {forward_lean}`TauCeti.FlatTorus.cyclicDistanceCutLifts δ k`: the tuples of reals lifting tuples
+  of the cut, with winding number $`k`.
+* {forward_lean}`TauCeti.FlatTorus.cyclicDistanceCutWinding δ`: the winding number of a tuple of the
+  cut.
 
 ## Main results
 
-* `TauCeti.FlatTorus.exists_eq_add_intCast_of_mem_cyclicDistanceCutLifts`: when every
-  `δᵢ < 1 / 2`, two lifts of one tuple differ by a constant integer.
-* `TauCeti.FlatTorus.isCompact_cyclicDistanceCutLifts_inter`,
-  `TauCeti.FlatTorus.image_cyclicDistanceCutLifts_inter`: the lifts of winding number `k` with
-  first vertex in `[0, 1]` form a compact set, with the same image in the cut as all lifts of
-  winding number `k`.
-* `TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_iff`: when every `δᵢ < 1 / 2`, the winding
-  number is the integer `k` of any lift.
-* `TauCeti.FlatTorus.continuous_cyclicDistanceCutWinding`: when every `δᵢ < 1 / 2`, it is
-  continuous on the cut.
-* `TauCeti.FlatTorus.joinedIn_cyclicDistanceCut_iff`: when every `δᵢ < 1 / 2`, two tuples of the
-  cut are joined in the cut exactly when they have the same winding number.
-* `TauCeti.FlatTorus.mem_pathComponent_iff_cyclicDistanceCutWinding_eq`: the same, for the path
-  components of the cut as a space.
-* `TauCeti.FlatTorus.exists_cyclicDistanceCutWinding_eq_iff`: when `0 ≤ δᵢ < 1 / 2` for every
-  `i`, the winding number `k` occurs exactly when `|k| ≤ ∑ᵢ δᵢ`.
-* `TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`: when `0 ≤ δᵢ < 1 / 2` for every `i`,
-  the path components of the cut are indexed by these integers.
-* `TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutFunctor_map`: the maps of the
-  sequence of cuts `𝓛ⁿS¹ → 𝓛ⁿ⁺ᵏS¹`, which repeat the first vertex, keep the winding number.
+* {forward}`TauCeti.FlatTorus.exists_eq_add_intCast_of_mem_cyclicDistanceCutLifts`: when every
+  $`\delta_i < 1 / 2`, two lifts of one tuple differ by a constant integer.
+* {forward}`TauCeti.FlatTorus.isCompact_cyclicDistanceCutLifts_inter`,
+  {forward}`TauCeti.FlatTorus.image_cyclicDistanceCutLifts_inter`: the lifts of winding number $`k`
+  with first vertex in $`[0, 1]` form a compact set, with the same image in the cut as all lifts of
+  winding number $`k`.
+* {forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_iff`: when every $`\delta_i < 1 / 2`, the
+  winding number is the integer $`k` of any lift.
+* {forward}`TauCeti.FlatTorus.continuous_cyclicDistanceCutWinding`: when every $`\delta_i < 1 / 2`,
+  it is continuous on the cut.
+* {forward}`TauCeti.FlatTorus.joinedIn_cyclicDistanceCut_iff`: when every $`\delta_i < 1 / 2`, two
+  tuples of the cut are joined in the cut exactly when they have the same winding number.
+* {forward}`TauCeti.FlatTorus.mem_pathComponent_iff_cyclicDistanceCutWinding_eq`: the same, for the
+  path components of the cut as a space.
+* {forward}`TauCeti.FlatTorus.exists_cyclicDistanceCutWinding_eq_iff`: when
+  $`0 \le \delta_i < 1 / 2` for every $`i`, the winding number $`k` occurs exactly when
+  $`|k| \le \sum_i \delta_i`.
+* {forward}`TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`: when $`0 \le \delta_i < 1 / 2`
+  for every $`i`, the path components of the cut are indexed by these integers.
+* {forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutFunctor_map`: the maps of
+  the sequence of cuts $`\mathcal{L}^nS^1 \to \mathcal{L}^{n+k}S^1`, which repeat the first vertex,
+  keep the winding number.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -99,9 +107,10 @@ namespace TauCeti.FlatTorus
 
 variable {m : ℕ} (δ : Fin (m + 1) → ℝ)
 
-/-- **The lifts of winding number `k`** of tuples of the distance cut of the flat circle: the
-tuples `y` of reals with `|yᵢ - yᵢ₋₁| ≤ δᵢ` for every `i ≠ 0`, and `|y₀ + k - yₙ| ≤ δ₀` for the
-closing step from the last vertex `yₙ = y₀₋₁` back to `y₀ + k`. -/
+/-- *The lifts of winding number {lean}`k`* of tuples of the distance cut of the flat circle: the
+tuples $`y` of reals with $`|y_i - y_{i-1}| \le \delta_i` for every $`i \ne 0`, and
+$`|y_0 + k - y_n| \le \delta_0` for the closing step from the last vertex $`y_n = y_{0-1}` back to
+$`y_0 + k`. -/
 def cyclicDistanceCutLifts (k : ℤ) : Set (Fin (m + 1) → ℝ) :=
   {y | ∀ i, |y i - y (i - 1) + if i = 0 then (k : ℝ) else 0| ≤ δ i}
 
@@ -113,16 +122,17 @@ theorem mem_cyclicDistanceCutLifts {k : ℤ} {y : Fin (m + 1) → ℝ} :
       ∀ i, |y i - y (i - 1) + if i = 0 then (k : ℝ) else 0| ≤ δ i :=
   Iff.rfl
 
-/-- Membership in the lifts of winding number `k`, step by step: the closing step
-`|y₀ - yₙ + k| ≤ δ₀` and the steps `|y_{j+1} - y_j| ≤ δ_{j+1}`. -/
+/-- Membership in the lifts of winding number {lean}`k`, step by step: the closing step
+$`|y_0 - y_n + k| \le \delta_0` and the steps $`|y_{j+1} - y_j| \le \delta_{j+1}`. -/
 theorem mem_cyclicDistanceCutLifts_iff_zero_and_succ {k : ℤ} {y : Fin (m + 1) → ℝ} :
     y ∈ cyclicDistanceCutLifts δ k ↔
       |y 0 - y (Fin.last m) + k| ≤ δ 0 ∧ ∀ j : Fin m, |y j.succ - y j.castSucc| ≤ δ j.succ := by
   simp only [mem_cyclicDistanceCutLifts, Fin.forall_fin_succ, ↓reduceIte, Fin.zero_sub_one_eq_last,
     Fin.succ_ne_zero, add_zero, Fin.succ_sub_one_eq_castSucc]
 
-/-- The difference of a lift of winding number `k` with cut-offs `δ` from a lift of winding number
-`k'` with cut-offs `δ'` is a lift of winding number `k' - k` with cut-offs `δ' + δ`. -/
+/-- The difference of a lift of winding number {lean}`k` with cut-offs {lean}`δ` from a lift of
+winding number {lean}`k'` with cut-offs {lean}`δ'` is a lift of winding number $`k' - k` with
+cut-offs $`\delta' + \delta`. -/
 theorem sub_mem_cyclicDistanceCutLifts {δ' : Fin (m + 1) → ℝ} {k k' : ℤ}
     {y y' : Fin (m + 1) → ℝ} (hy : y ∈ cyclicDistanceCutLifts δ k)
     (hy' : y' ∈ cyclicDistanceCutLifts δ' k') :
@@ -163,7 +173,7 @@ theorem add_const_mem_cyclicDistanceCutLifts {k : ℤ} {y : Fin (m + 1) → ℝ}
     (fun i ↦ y i + c) ∈ cyclicDistanceCutLifts δ k := fun i ↦ by
   simpa only [add_sub_add_right_eq_sub] using hy i
 
-/-- **Lifts project into the cut.** -/
+/-- *Lifts project into the cut.* -/
 theorem circleMk_comp_mem_cyclicDistanceCut {k : ℤ} {y : Fin (m + 1) → ℝ}
     (hy : y ∈ cyclicDistanceCutLifts δ k) : circleMk ∘ y ∈ cyclicDistanceCut δ :=
     mem_cyclicDistanceCut.2 fun i ↦ by
@@ -176,7 +186,7 @@ theorem circleMk_comp_mem_cyclicDistanceCut {k : ℤ} {y : Fin (m + 1) → ℝ}
   refine (dist_circleMk_circleMk_le _ _).trans (le_of_eq_of_le ?_ (hy i))
   rw [sub_sub_eq_add_sub, add_sub_right_comm]
 
-/-- **Every tuple of the cut lifts**, with some winding number. -/
+/-- *Every tuple of the cut lifts*, with some winding number. -/
 theorem exists_mem_cyclicDistanceCutLifts {q : Fin (m + 1) → FlatTorus 1}
     (hq : q ∈ cyclicDistanceCut δ) :
     ∃ k : ℤ, ∃ y ∈ cyclicDistanceCutLifts δ k, circleMk ∘ y = q := by
@@ -202,9 +212,9 @@ theorem exists_mem_cyclicDistanceCutLifts {q : Fin (m + 1) → FlatTorus 1}
     rw [Fin.succ_sub_one_eq_castSucc, dist_comm, ← congrFun hyq j.castSucc, comp_apply] at h
     rwa [hysucc, hgd]
 
-/-- **Two lifts of one tuple differ by a constant integer**, when every cut-off is less than
-`1 / 2`: if `y` and `y'` are lifts of the same tuple of the cut, of any winding numbers, then
-`y' = y + n` for a single integer `n`. -/
+/-- *Two lifts of one tuple differ by a constant integer*, when every cut-off is less than $`1 / 2`:
+if {lean}`y` and {lean}`y'` are lifts of the same tuple of the cut, of any winding numbers, then
+$`y' = y + n` for a single integer $`n`. -/
 theorem exists_eq_add_intCast_of_mem_cyclicDistanceCutLifts (hδ : ∀ i, δ i < 1 / 2)
     {k k' : ℤ} {y y' : Fin (m + 1) → ℝ} (hy : y ∈ cyclicDistanceCutLifts δ k)
     (hy' : y' ∈ cyclicDistanceCutLifts δ k') (h : circleMk ∘ y = circleMk ∘ y') :
@@ -229,8 +239,8 @@ theorem exists_eq_add_intCast_of_mem_cyclicDistanceCutLifts (hδ : ∀ i, δ i <
       omega
   exact ⟨n 0, fun i ↦ by rw [hn i, hn0 i]⟩
 
-/-- **The winding number of a lift is determined by the tuple it lifts**, when every cut-off is
-less than `1 / 2`. -/
+/-- *The winding number of a lift is determined by the tuple it lifts*, when every cut-off is
+less than $`1 / 2`. -/
 theorem eq_of_mem_cyclicDistanceCutLifts_of_circleMk_comp_eq (hδ : ∀ i, δ i < 1 / 2)
     {k k' : ℤ} {y y' : Fin (m + 1) → ℝ} (hy : y ∈ cyclicDistanceCutLifts δ k)
     (hy' : y' ∈ cyclicDistanceCutLifts δ k') (h : circleMk ∘ y = circleMk ∘ y') : k = k' := by
@@ -245,7 +255,7 @@ theorem eq_of_mem_cyclicDistanceCutLifts_of_circleMk_comp_eq (hδ : ∀ i, δ i 
   omega
 
 /-- The winding number of a lift is bounded by the sum of the cut-offs: it is the sum of the
-displacements `yᵢ - yᵢ₋₁ (+ k)`, of absolute values at most `δᵢ`. -/
+displacements $`y_i - y_{i-1} (+ k)`, of absolute values at most $`\delta_i`. -/
 theorem abs_le_sum_of_mem_cyclicDistanceCutLifts {k : ℤ} {y : Fin (m + 1) → ℝ}
     (hy : y ∈ cyclicDistanceCutLifts δ k) : |(k : ℝ)| ≤ ∑ i, δ i := by
   have hshift : ∑ i, y (i - 1) = ∑ i, y i := Equiv.sum_comp (Equiv.subRight (1 : Fin (m + 1))) y
@@ -255,7 +265,7 @@ theorem abs_le_sum_of_mem_cyclicDistanceCutLifts {k : ℤ} {y : Fin (m + 1) → 
   rw [← hsum]
   exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ ↦ hy i)
 
-/-- The vertices of a lift stay within `m ∑ᵢ |δᵢ|` of the first one. -/
+/-- The vertices of a lift stay within $`m \sum_i |\delta_i|` of the first one. -/
 private theorem abs_sub_zero_le_of_mem_cyclicDistanceCutLifts {k : ℤ} {y : Fin (m + 1) → ℝ}
     (hy : y ∈ cyclicDistanceCutLifts δ k) (i : Fin (m + 1)) :
     |y i - y 0| ≤ m * ∑ j, |δ j| := by
@@ -277,8 +287,8 @@ private theorem abs_sub_zero_le_of_mem_cyclicDistanceCutLifts {k : ℤ} {y : Fin
         ring
 
 variable (δ) in
-/-- The lifts of winding number `k` whose first vertex lies in `[0, 1]` form a compact set: the
-other vertices stay within `m ∑ᵢ |δᵢ|` of the first. -/
+/-- The lifts of winding number {lean}`k` whose first vertex lies in $`[0, 1]` form a compact set:
+the other vertices stay within $`m \sum_i |\delta_i|` of the first. -/
 theorem isCompact_cyclicDistanceCutLifts_inter (k : ℤ) :
     IsCompact (cyclicDistanceCutLifts δ k ∩ {y | y 0 ∈ Icc (0 : ℝ) 1}) := by
   refine Metric.isCompact_of_isClosed_isBounded
@@ -294,8 +304,9 @@ theorem isCompact_cyclicDistanceCutLifts_inter (k : ℤ) :
     abs_sub_zero_le_of_mem_cyclicDistanceCutLifts hy.1 i]
 
 variable (δ) in
-/-- **Every tuple with a lift of winding number `k` has one whose first vertex lies in
-`[0, 1]`**: translating a lift by the integer `-⌊y₀⌋` keeps its winding number and its image. -/
+/-- *Every tuple with a lift of winding number {lean}`k` has one whose first vertex lies in
+$`[0, 1]`*: translating a lift by the integer $`-\lfloor y_0\rfloor` keeps its winding number and
+its image. -/
 theorem image_cyclicDistanceCutLifts_inter (k : ℤ) :
     (circleMk ∘ ·) '' (cyclicDistanceCutLifts δ k ∩ {y | y 0 ∈ Icc (0 : ℝ) 1}) =
       (circleMk ∘ ·) '' cyclicDistanceCutLifts δ k := by
@@ -307,8 +318,8 @@ theorem image_cyclicDistanceCutLifts_inter (k : ℤ) :
   · funext i
     simp only [comp_apply, circleMk_add_intCast]
 
-/-- The tuples of the cut with a lift of winding number `k` form a closed set: they are the images
-of the compact set of lifts with `y₀ ∈ [0, 1]`. -/
+/-- The tuples of the cut with a lift of winding number {lean}`k` form a closed set: they are the
+images of the compact set of lifts with $`y_0 \in [0, 1]`. -/
 private theorem isClosed_image_cyclicDistanceCutLifts (k : ℤ) :
     IsClosed ((circleMk ∘ ·) '' cyclicDistanceCutLifts δ k) := by
   rw [← image_cyclicDistanceCutLifts_inter δ k]
@@ -316,10 +327,10 @@ private theorem isClosed_image_cyclicDistanceCutLifts (k : ℤ) :
 
 /-! ### The winding number -/
 
-/-- **The winding number of a tuple of the distance cut** of the flat circle: the integer `k` of
-a lift of winding number `k` (`TauCeti.FlatTorus.cyclicDistanceCutLifts`), the total displacement
-of the closed polygon through the tuple. It is well defined when every cut-off is less than
-`1 / 2` (`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_iff`). -/
+/-- *The winding number of a tuple of the distance cut* of the flat circle: the integer $`k` of a
+lift of winding number $`k` ({name}`TauCeti.FlatTorus.cyclicDistanceCutLifts`), the total
+displacement of the closed polygon through the tuple. It is well defined when every cut-off is less
+than $`1 / 2` ({forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_iff`). -/
 def cyclicDistanceCutWinding (q : cyclicDistanceCut (X := FlatTorus 1) δ) : ℤ :=
   (exists_mem_cyclicDistanceCutLifts q.property).choose
 
@@ -328,7 +339,7 @@ theorem exists_mem_cyclicDistanceCutLifts_cyclicDistanceCutWinding
     ∃ y ∈ cyclicDistanceCutLifts δ (cyclicDistanceCutWinding q), circleMk ∘ y = q :=
   (exists_mem_cyclicDistanceCutLifts q.property).choose_spec
 
-/-- **The winding number is the integer of any lift**, when every cut-off is less than `1 / 2`. -/
+/-- *The winding number is the integer of any lift*, when every cut-off is less than $`1 / 2`. -/
 theorem cyclicDistanceCutWinding_eq_iff (hδ : ∀ i, δ i < 1 / 2)
     {q : cyclicDistanceCut (X := FlatTorus 1) δ} {k : ℤ} :
     cyclicDistanceCutWinding q = k ↔ ∃ y ∈ cyclicDistanceCutLifts δ k, circleMk ∘ y = q := by
@@ -342,7 +353,7 @@ theorem abs_cyclicDistanceCutWinding_le (q : cyclicDistanceCut (X := FlatTorus 1
   let ⟨_, hy, _⟩ := exists_mem_cyclicDistanceCutLifts_cyclicDistanceCutWinding q
   abs_le_sum_of_mem_cyclicDistanceCutLifts hy
 
-/-- **The winding number is continuous on the cut**, when every cut-off is less than `1 / 2`: the
+/-- *The winding number is continuous on the cut*, when every cut-off is less than $`1 / 2`: the
 tuples of any other winding number form finitely many closed sets. -/
 theorem continuous_cyclicDistanceCutWinding (hδ : ∀ i, δ i < 1 / 2) :
     Continuous (cyclicDistanceCutWinding (δ := δ)) := by
@@ -371,8 +382,8 @@ theorem continuous_cyclicDistanceCutWinding (hδ : ∀ i, δ i < 1 / 2) :
   exact hfin.isClosed_biUnion fun k' _ ↦
     (isClosed_image_cyclicDistanceCutLifts k').preimage continuous_subtypeVal
 
-/-- **Two tuples of the cut are joined in the cut exactly when they have the same winding
-number**, when every cut-off is less than `1 / 2`. -/
+/-- *Two tuples of the cut are joined in the cut exactly when they have the same winding
+number*, when every cut-off is less than $`1 / 2`. -/
 theorem joinedIn_cyclicDistanceCut_iff (hδ : ∀ i, δ i < 1 / 2) {q q' : Fin (m + 1) → FlatTorus 1}
     (hq : q ∈ cyclicDistanceCut δ) (hq' : q' ∈ cyclicDistanceCut δ) :
     JoinedIn (cyclicDistanceCut δ) q q' ↔
@@ -396,8 +407,8 @@ theorem joinedIn_cyclicDistanceCut_iff (hδ : ∀ i, δ i < 1 / 2) {q q' : Fin (
     rintro _ ⟨z, hz, rfl⟩
     exact circleMk_comp_mem_cyclicDistanceCut hz
 
-/-- **The path component of a tuple of the cut consists of the tuples of the same winding
-number**, when every cut-off is less than `1 / 2`. -/
+/-- *The path component of a tuple of the cut consists of the tuples of the same winding
+number*, when every cut-off is less than $`1 / 2`. -/
 theorem mem_pathComponent_iff_cyclicDistanceCutWinding_eq (hδ : ∀ i, δ i < 1 / 2)
     {q x : cyclicDistanceCut (X := FlatTorus 1) δ} :
     x ∈ pathComponent q ↔ cyclicDistanceCutWinding x = cyclicDistanceCutWinding q :=
@@ -406,8 +417,8 @@ theorem mem_pathComponent_iff_cyclicDistanceCutWinding_eq (hδ : ∀ i, δ i < 1
 
 /-! ### The winding numbers that occur -/
 
-/-- **The winding numbers that occur** are the integers `k` with `|k| ≤ ∑ᵢ δᵢ`, when the cut-offs
-are nonnegative and less than `1 / 2`. -/
+/-- *The winding numbers that occur* are the integers {lean}`k` with $`|k| \le \sum_i \delta_i`,
+when the cut-offs are nonnegative and less than $`1 / 2`. -/
 theorem exists_cyclicDistanceCutWinding_eq_iff (hδ0 : ∀ i, 0 ≤ δ i) (hδ : ∀ i, δ i < 1 / 2)
     (k : ℤ) :
     (∃ q : cyclicDistanceCut (X := FlatTorus 1) δ, cyclicDistanceCutWinding q = k) ↔
@@ -460,8 +471,8 @@ private theorem bijective_zerothHomotopyWinding (hδ0 : ∀ i, 0 ≤ δ i) (hδ 
   · obtain ⟨q, hq⟩ := (exists_cyclicDistanceCutWinding_eq_iff hδ0 hδ k).2 hk
     exact ⟨ZerothHomotopy.mk q, Subtype.ext hq⟩
 
-/-- **The path components of the distance cut of the flat circle** are indexed by the winding
-numbers `k` with `|k| ≤ ∑ᵢ δᵢ`, when the cut-offs are nonnegative and less than `1 / 2`. -/
+/-- *The path components of the distance cut of the flat circle* are indexed by the winding numbers
+$`k` with $`|k| \le \sum_i \delta_i`, when the cut-offs are nonnegative and less than $`1 / 2`. -/
 def cyclicDistanceCutZerothHomotopyEquiv (hδ0 : ∀ i, 0 ≤ δ i) (hδ : ∀ i, δ i < 1 / 2) :
     ZerothHomotopy (cyclicDistanceCut (X := FlatTorus 1) δ) ≃
       {k : ℤ // |(k : ℝ)| ≤ ∑ i, δ i} :=
@@ -481,8 +492,9 @@ section RepeatFirst
 
 variable {δ' : Fin (m + 2) → ℝ}
 
-/-- Repeating the first vertex of a lift of winding number `k` gives a lift of winding number `k`,
-for cut-offs with `δ 0 ≤ δ' 0`, `0 ≤ δ' 1` and `δ i ≤ δ' (i + 1)` for every `i ≠ 0`. -/
+/-- Repeating the first vertex of a lift of winding number {lean}`k` gives a lift of winding number
+{lean}`k`, for cut-offs with {lean}`δ 0 ≤ δ' 0`, {lean}`0 ≤ δ' 1` and
+$`\delta i \le \delta' (i + 1)` for every $`i \ne 0`. -/
 theorem cons_mem_cyclicDistanceCutLifts (h₀ : δ 0 ≤ δ' 0) (h₁ : 0 ≤ δ' 1)
     (h : ∀ i : Fin m, δ i.succ ≤ δ' i.succ.succ) {k : ℤ} {y : Fin (m + 1) → ℝ}
     (hy : y ∈ cyclicDistanceCutLifts δ k) :
@@ -497,8 +509,8 @@ theorem cons_mem_cyclicDistanceCutLifts (h₀ : δ 0 ≤ δ' 0) (h₁ : 0 ≤ δ
   · rw [Fin.cons_succ, ← Fin.succ_castSucc, Fin.cons_succ]
     exact (hy.2 i).trans (h i)
 
-/-- **Repeating the first vertex keeps the winding number**, when every new cut-off is less than
-`1 / 2`. -/
+/-- *Repeating the first vertex keeps the winding number*, when every new cut-off is less than
+$`1 / 2`. -/
 theorem cyclicDistanceCutWinding_cyclicDistanceCutRepeatFirst (hδ' : ∀ i, δ' i < 1 / 2)
     (h₀ : δ 0 ≤ δ' 0) (h₁ : 0 ≤ δ' 1) (h : ∀ i : Fin m, δ i.succ ≤ δ' i.succ.succ)
     (q : cyclicDistanceCut (X := FlatTorus 1) δ) :
@@ -513,8 +525,8 @@ theorem cyclicDistanceCutWinding_cyclicDistanceCutRepeatFirst (hδ' : ∀ i, δ'
 end RepeatFirst
 
 open CategoryTheory in
-/-- **The maps of the sequence of distance cuts keep the winding number**, when every cut-off is
-less than `1 / 2`: they repeat the first vertex. -/
+/-- *The maps of the sequence of distance cuts keep the winding number*, when every cut-off is
+less than $`1 / 2`: they repeat the first vertex. -/
 theorem cyclicDistanceCutWinding_cyclicDistanceCutFunctor_map {δ : (n : ℕ) → Fin (n + 1) → ℝ}
     (h0 : 0 ≤ δ 0 0) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) (hhalf : ∀ n i, δ n i < 1 / 2)
     {n m : ℕ} (f : n ⟶ m)

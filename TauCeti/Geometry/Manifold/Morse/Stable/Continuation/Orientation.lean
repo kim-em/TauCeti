@@ -12,85 +12,94 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Slice
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Collar
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Face
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Rigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the continuation spaces in dimensions zero and one
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them forming a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let `𝔬₀ : TauCeti.MorseOrientation f₀ X₀`
-and `𝔬₁ : TauCeti.MorseOrientation f₁ X₁` orient their unstable manifolds. For critical points `p`
-of `f₀` and `r` of `f₁`, the continuation space `N(p, r)` along the identity
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) has unbroken part
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, read off the end of a configuration
-(`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseContinuationSpaceBoundary`), a
-manifold of dimension `ind p - ind r`. With integral coefficients, the fundamental chains of these
-spaces that make up a representing continuation chain system
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`) need orientations
-of them whose boundary orientations compare with the product orientations of the faces as in
-Barraud, Damian, Humilière and Oancea, Chapter 6. This file provides them in the dimensions where
-the continuation spaces have no corners, zero and one.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them forming a Morse–Smale pair
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let Morse orientations
+$`\mathfrak{o}_0` of $`(f_0, X_0)` and $`\mathfrak{o}_1` of $`(f_1, X_1)`
+({name}`TauCeti.MorseOrientation`) orient their unstable manifolds. For critical points $`p` of
+$`f_0` and $`r` of $`f_1`, the continuation space $`N(p, r)` along the identity
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) has unbroken part
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, read off the end of a configuration
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_compl_morseContinuationSpaceBoundary`), a
+manifold of dimension $`\operatorname{ind}(p) - \operatorname{ind}(r)`. With integral coefficients,
+the fundamental chains of these spaces that make up a representing continuation chain system
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.OrientedChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`)
+need orientations of them whose boundary orientations compare with the product orientations of the
+faces as in Barraud, Damian, Humilière and Oancea, Chapter 6. This file provides them in the
+dimensions where the continuation spaces have no corners, zero and one.
 
-* **Dimension zero.** If `ind p = ind r`, no configuration breaks, and `N(p, r)` is the finite set
-  of rigid continuation trajectories. Each carries the sign `ε(y) = ±1` of its end `y` for `𝔬₀` and
-  `𝔬₁` (`TauCeti.IsAdaptedPseudoGradient.pairSign`), and these signs orient it
-  (`IsMorseSmalePair.rigidContinuationOrientation`): its local orientation at a configuration is the
-  sign times the class of the point. A `0`-chain represents the resulting fundamental class exactly
-  when it is the signed sum of the rigid configurations
-  (`isCubicalRepresentative_cubicalFundamentalClassRel_rigidContinuationOrientation_iff`),
+* *Dimension zero.* If $`\operatorname{ind}(p) = \operatorname{ind}(r)`, no configuration breaks,
+  and $`N(p, r)` is the finite set of rigid continuation trajectories. Each carries the sign
+  $`\varepsilon(y) = \pm1` of its end $`y` for $`\mathfrak{o}_0` and $`\mathfrak{o}_1`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.pairSign`), and these signs orient it
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.rigidContinuationOrientation)}`IsMorseSmalePair.rigidContinuationOrientation`):
+  its local orientation at a configuration is the sign times the class of the point. A $`0`-chain
+  represents the resulting fundamental class exactly when it is the signed sum of the rigid
+  configurations
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCubicalRepresentative_cubicalFundamentalClassRel_rigidContinuationOrientation_iff)}`isCubicalRepresentative_cubicalFundamentalClassRel_rigidContinuationOrientation_iff`),
   the coefficients of the integral continuation map
-  (`TauCeti.IsAdaptedPseudoGradient.signedPairMap`).
-* **Dimension one.** If `ind p = ind r + 1`, the unbroken configurations form a one-manifold, and
-  the boundary of `N(p, r)` consists of the configurations broken once: at the source, the
-  composite `u · v` of a rigid trajectory `u` of `X₀` from `p` to `a` and a rigid configuration `v`
-  from `a` to `r`, and at the target, the composite `v · w` of a rigid configuration `v` from `p` to
-  `b` and a rigid trajectory `w` of `X₁` from `b` to `r`. The unbroken configurations carry an
-  orientation whose boundary orientation (`TauCeti.HomologicalOrientation.boundary`) is the sign
-  `ε(u) ε(v)` of the configuration broken at the source times the class of the point at `u · v`, and
-  minus the sign `ε(v) ε(w)` of the configuration broken at the target times that class at `v · w`
-  (`IsMorseSmalePair.exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul`).
+  ({name}`TauCeti.IsAdaptedPseudoGradient.signedPairMap`).
+* *Dimension one.* If $`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, the unbroken
+  configurations form a one-manifold, and the boundary of $`N(p, r)` consists of the configurations
+  broken once: at the source, the composite $`u \cdot v` of a rigid trajectory $`u` of $`X_0` from
+  $`p` to $`a` and a rigid configuration $`v` from $`a` to $`r`, and at the target, the composite
+  $`v \cdot w` of a rigid configuration $`v` from $`p` to $`b` and a rigid trajectory $`w` of $`X_1`
+  from $`b` to $`r`. The unbroken configurations carry an orientation whose boundary orientation
+  ({name}`TauCeti.HomologicalOrientation.boundary`) is the sign $`\varepsilon(u) \varepsilon(v)` of
+  the configuration broken at the source times the class of the point at $`u \cdot v`, and minus the
+  sign $`\varepsilon(v) \varepsilon(w)` of the configuration broken at the target times that class
+  at $`v \cdot w`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul)}`IsMorseSmalePair.exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul`).
   Against the products of the orientations of the rigid pieces, this is relation (5.11) of the
   source in the form the existence theorem asks: no sign on the faces at the source, and the sign
-  `(-1) ^ (ind p - ind b - 1) = -1` on the faces at the target.
+  $`(-1)^{\operatorname{ind}(p) - \operatorname{ind}(b) - 1} = -1` on the faces at the target.
 
 ## Proof in dimension one
 
-Reading a configuration on a level of `f₀` just below `f₀ p`, at its end, and on a level of `f₁`
-just above `f₁ r` identifies `N(p, r)` with the compactified intersection
-(`IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords`). That space is
-oriented by coordinates extending the orientation of the intersection given by `𝔬₀` and `𝔬₁`, with a
-local minimum at the configurations broken at the source of sign `1` and at the target of sign
-`-1`, and a local maximum at the others
-(`IsMorseSmalePair.exists_isOrientingCoordinates_closure_pairRecords`, by which the integral
-continuation map is a chain map). Pulled back to `N(p, r)` and then to its unbroken
-configurations, the coordinates give a homological orientation
-(`TauCeti.IsOrientingCoordinates.homologicalOrientation`), whose boundary orientation is the class
-of the point at an incoming end and minus that class at an outgoing end. It remains to compute the
-reading of the composites `u · v` and `v · w`.
+Reading a configuration on a level of $`f_0` just below $`f_0 p`, at its end, and on a level of
+$`f_1` just above $`f_1 r` identifies $`N(p, r)` with the compactified intersection
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords)}`IsMorseSmalePair.exists_homeomorph_morseContinuationSpace_closure_pairRecords`).
+That space is oriented by coordinates extending the orientation of the intersection given by
+$`\mathfrak{o}_0` and $`\mathfrak{o}_1`, with a local minimum at the configurations broken at the
+source of sign $`1` and at the target of sign $`-1`, and a local maximum at the others
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_isOrientingCoordinates_closure_pairRecords)}`IsMorseSmalePair.exists_isOrientingCoordinates_closure_pairRecords`,
+by which the integral continuation map is a chain map). Pulled back to $`N(p, r)` and then to its
+unbroken configurations, the coordinates give a homological orientation
+({name}`TauCeti.IsOrientingCoordinates.homologicalOrientation`), whose boundary orientation is the
+class of the point at an incoming end and minus that class at an outgoing end. It remains to compute
+the reading of the composites $`u \cdot v` and $`v \cdot w`.
 
 Both constructions adapt their counterparts for the trajectory spaces of a single Morse–Smale
-pseudo-gradient, in the namespace `TauCeti.IsAdaptedPseudoGradient`: the orientation of the rigid
-trajectories by their signs (`IsMorseSmale.rigidTrajectoryOrientation`), and the orientation of
-the one-dimensional trajectory spaces with its boundary orientation
-(`IsMorseSmale.exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul`).
+pseudo-gradient, in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the orientation of the
+rigid trajectories by their signs
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.RigidOrientation")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.rigidTrajectoryOrientation`),
+and the orientation of the one-dimensional trajectory spaces with its boundary orientation
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.Boundary.Orientation")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul`).
 
-The statements are in the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`.
+The statements are in the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`.
 
 ## Main definitions
 
-* `rigidContinuationOrientation`: the orientation of the rigid continuation trajectories by their
-  signs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.rigidContinuationOrientation)}`rigidContinuationOrientation`:
+  the orientation of the rigid continuation trajectories by their signs.
 
 ## Main results
 
-* `coe_rigidContinuationOrientation_apply`: its local orientation at a configuration is the sign
-  of its end times the class of the point.
-* `isCubicalRepresentative_cubicalFundamentalClassRel_rigidContinuationOrientation_iff`: a
-  `0`-chain represents its relative fundamental class exactly when it gives every rigid
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.coe_rigidContinuationOrientation_apply)}`coe_rigidContinuationOrientation_apply`:
+  its local orientation at a configuration is the sign of its end times the class of the point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCubicalRepresentative_cubicalFundamentalClassRel_rigidContinuationOrientation_iff)}`isCubicalRepresentative_cubicalFundamentalClassRel_rigidContinuationOrientation_iff`:
+  a $`0`-chain represents its relative fundamental class exactly when it gives every rigid
   configuration its sign.
-* `exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul`: in dimension one, the
-  unbroken configurations carry an orientation whose boundary orientation at a broken
-  configuration is plus or minus its sign times the class of the point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul)}`exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul`:
+  in dimension one, the unbroken configurations carry an orientation whose boundary orientation at a
+  broken configuration is plus or minus its sign times the class of the point.
 
 ## References
 
@@ -122,8 +131,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (h : hX₀.IsMorseSmalePair hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 
-/-- The end of an unbroken configuration from `p` to `r` along the identity lies in
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)`. -/
+/-- The end of an unbroken configuration from {lean}`p` to {lean}`r` along the identity lies in
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)`. -/
 private lemma end_mem_unstableSet_inter_stableSet
     {uv : hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r}
     (huv : uv ∉ hX₀.morseContinuationSpaceBoundary (.id M) hX₁ hf₁ c₀ c₁ p r) :
@@ -140,11 +149,13 @@ variable (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘
   [ChartedSpace F ↥(hX₀.morseContinuationSpaceBoundary (.id M) hX₁ hf₁ c₀ c₁ p r)ᶜ]
   (hF : finrank ℝ F = 0)
 
-/-- **The orientation of the rigid continuation trajectories by their signs.** For critical points
-`p` of `f₀` and `r` of `f₁` with `ind p = ind r`, the unbroken configurations from `p` to `r`, a
-space modelled on the zero-dimensional space `F`, are oriented by giving the configuration `u` the
-local orientation `ε(y)` times the class of `u`, where `y` is the end of `u` and `ε(y) = ±1` is the
-sign of the point `y` of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` for the orientations `𝔬₀` and `𝔬₁`. -/
+/-- *The orientation of the rigid continuation trajectories by their signs.* For critical points
+{lean}`p` of {lean}`f₀` and {lean}`r` of {lean}`f₁` with
+$`\operatorname{ind}(p) = \operatorname{ind}(r)`, the unbroken configurations from {lean}`p` to
+{lean}`r`, a space modelled on the zero-dimensional space {lean}`F`, are oriented by giving the
+configuration $`u` the local orientation $`\varepsilon(y)` times the class of $`u`, where $`y` is
+the end of $`u` and $`\varepsilon(y) = \pm1` is the sign of the point $`y` of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` for the orientations {lean}`𝔬₀` and {lean}`𝔬₁`. -/
 def rigidContinuationOrientation :
     HomologicalOrientation ↥(hX₀.morseContinuationSpaceBoundary (.id M) hX₁ hf₁ c₀ c₁ p r)ᶜ F 0 :=
   HomologicalOrientation.ofUnits hF fun u ↦ (Int.isUnit_iff.2 <|
@@ -152,8 +163,8 @@ def rigidContinuationOrientation :
       (op := 𝔬₀.orientation p) (oq := 𝔬₁.orientation r) (hpq := hpr)
       (end_mem_unstableSet_inter_stableSet u.property)).unit
 
-/-- The local orientation of the rigid continuation space at a configuration `u` is the sign of
-the end of `u` times the class of `u`. -/
+/-- The local orientation of the rigid continuation space at a configuration {lean}`u` is the sign
+of the end of {lean}`u` times the class of {lean}`u`. -/
 @[simp]
 theorem coe_rigidContinuationOrientation_apply
     (u : ↥(hX₀.morseContinuationSpaceBoundary (.id M) hX₁ hf₁ c₀ c₁ p r)ᶜ) :
@@ -166,14 +177,14 @@ theorem coe_rigidContinuationOrientation_apply
 variable (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
 
 include h₀ h₁ in
-/-- **The fundamental chain of the rigid continuation trajectories is their signed sum.** For a
-Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions, let `p` and `r` be
-critical points with `ind p = ind r`, so that the continuation space `N(p, r)` along the identity
-is the finite discrete set of rigid continuation trajectories, none of them broken. A `0`-chain of
-`N(p, r)` represents the fundamental class of `N(p, r)` relative to its boundary for the
-orientation by the signs of the configurations, in normalized cubical homology, exactly when it
-gives every configuration the sign `ε(y)` of its end `y` for `𝔬₀` and `𝔬₁`: the coefficient of the
-integral continuation map. -/
+/-- *The fundamental chain of the rigid continuation trajectories is their signed sum.* For a
+Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions, let {lean}`p` and
+{lean}`r` be critical points with $`\operatorname{ind}(p) = \operatorname{ind}(r)`, so that the
+continuation space $`N(p, r)` along the identity is the finite discrete set of rigid continuation
+trajectories, none of them broken. A $`0`-chain of $`N(p, r)` represents the fundamental class of
+$`N(p, r)` relative to its boundary for the orientation by the signs of the configurations, in
+normalized cubical homology, exactly when it gives every configuration the sign $`\varepsilon(y)` of
+its end $`y` for {lean}`𝔬₀` and {lean}`𝔬₁`: the coefficient of the integral continuation map. -/
 theorem isCubicalRepresentative_cubicalFundamentalClassRel_rigidContinuationOrientation_iff
     (a : NormalizedCubicalChain (TopCat.of (hX₀.morseContinuationSpace (.id M) hX₁ hf₁ c₀ c₁ p r))
       ℤ 0) :
@@ -220,12 +231,14 @@ variable (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
   {j₀ : c₀ ⁻¹' Iio (f₀ p)} {j₁ : (-c₁) ⁻¹' Iio ((-f₁) r)}
 
 include h h₀ h₁ hf₀ in
-/-- **The reading of a configuration broken at the source.** Let `ind p = ind a + 1` and
-`ind a = ind r`. Read on a level `c₀ j₀` of `f₀` between `f₀ a` and `f₀ p`, at its end, and on a
-level `c₁ j₁` of `f₁` above `f₁ r`, the composite `u · v` of a trajectory `u` of `X₀` from `p` to
-`a` and a configuration `v` from `a` to `r` is the record of the configuration broken at the
-source through the point of `u` on the middle level and the end of `v`, which does not lie in
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)`. -/
+/-- *The reading of a configuration broken at the source.* Let
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(r)`. Read on a level {lean}`c₀ j₀` of {lean}`f₀`
+between {lean}`f₀ a` and {lean}`f₀ p`, at its end, and on a level {lean}`c₁ j₁` of {lean}`f₁` above
+{lean}`f₁ r`, the composite $`u \cdot v` of a trajectory {lean}`u` of {lean}`X₀` from {lean}`p` to
+{lean}`a` and a configuration {lean}`v` from {lean}`a` to {lean}`r` is the record of the
+configuration broken at the source through the point of {lean}`u` on the middle level and the end of
+{lean}`v`, which does not lie in $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`. -/
 private lemma reading_morseContinuationSpaceSourceComp {a : criticalPoints 𝓘(ℝ, E) f₀}
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
     (har : manifoldMorseIndex 𝓘(ℝ, E) f₀ a = manifoldMorseIndex 𝓘(ℝ, E) f₁ r)
@@ -265,12 +278,14 @@ private lemma reading_morseContinuationSpaceSourceComp {a : criticalPoints 𝓘(
     lowerLevelPoint_eq_apply_of_mem_morseUnstableRecords_neg hX₁ hf₁ hv₁]
 
 include h h₀ h₁ hf₀ in
-/-- **The reading of a configuration broken at the target.** Let `ind p = ind b` and
-`ind b = ind r + 1`. Read on a level `c₀ j₀` of `f₀` below `f₀ p`, at its end, and on a level
-`c₁ j₁` of `f₁` between `f₁ r` and `f₁ b`, the composite `v · w` of a configuration `v` from `p` to
-`b` and a trajectory `w` of `X₁` from `b` to `r` is the record of the configuration broken at the
-target through the end of `v` and the point of `w` on the middle level, which does not lie in
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)`. -/
+/-- *The reading of a configuration broken at the target.* Let
+$`\operatorname{ind}(p) = \operatorname{ind}(b)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`. Read on a level {lean}`c₀ j₀` of {lean}`f₀`
+below {lean}`f₀ p`, at its end, and on a level {lean}`c₁ j₁` of {lean}`f₁` between {lean}`f₁ r` and
+{lean}`f₁ b`, the composite $`v \cdot w` of a configuration {lean}`v` from {lean}`p` to {lean}`b`
+and a trajectory {lean}`w` of {lean}`X₁` from {lean}`b` to {lean}`r` is the record of the
+configuration broken at the target through the end of {lean}`v` and the point of {lean}`w` on the
+middle level, which does not lie in $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`. -/
 private lemma reading_morseContinuationSpaceTargetComp {b : criticalPoints 𝓘(ℝ, E) f₁}
     (hpb : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ b)
     (hbr : manifoldMorseIndex 𝓘(ℝ, E) f₁ b = manifoldMorseIndex 𝓘(ℝ, E) f₁ r + 1)
@@ -316,21 +331,24 @@ private lemma reading_morseContinuationSpaceTargetComp {b : criticalPoints 𝓘(
     rfl
 
 include h h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The boundary orientation of a one-dimensional continuation space is given by the signs of
-the broken configurations.** For a Morse–Smale pair of Morse–Smale pseudo-gradients adapted to
-Morse functions, let `p` and `r` be critical points with `ind p = ind r + 1`, and `N(p, r)` the
-continuation space along the identity, recorded on countably many levels avoiding the critical
-values, dense below `f₀ p` and above `f₁ r`. Its unbroken configurations, a one-manifold, carry an
+/-- *The boundary orientation of a one-dimensional continuation space is given by the signs of the
+broken configurations.* For a Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse
+functions, let {lean}`p` and {lean}`r` be critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, and $`N(p, r)` the continuation space along
+the identity, recorded on countably many levels avoiding the critical values, dense below
+{lean}`f₀ p` and above {lean}`f₁ r`. Its unbroken configurations, a one-manifold, carry an
 orientation whose boundary orientation is:
 
-* at the composite `u · v` of a rigid trajectory `u` of `X₀` from `p` to `a` and a rigid
-  configuration `v` from `a` to `r`, the sign `ε(u) ε(v)` of the configuration broken at the source
-  through the point of `u` on the middle level and the end of `v`, times the class of the point;
-* at the composite `v · w` of a rigid configuration `v` from `p` to `b` and a rigid trajectory `w`
-  of `X₁` from `b` to `r`, minus the sign `ε(v) ε(w)` of the configuration broken at the target
-  through the end of `v` and the point of `w` on the middle level, times the class of the point.
+* at the composite $`u \cdot v` of a rigid trajectory $`u` of {lean}`X₀` from {lean}`p` to $`a` and
+  a rigid configuration $`v` from $`a` to {lean}`r`, the sign $`\varepsilon(u) \varepsilon(v)` of
+  the configuration broken at the source through the point of $`u` on the middle level and the end
+  of $`v`, times the class of the point;
+* at the composite $`v \cdot w` of a rigid configuration $`v` from {lean}`p` to $`b` and a rigid
+  trajectory $`w` of {lean}`X₁` from $`b` to {lean}`r`, minus the sign
+  $`\varepsilon(v) \varepsilon(w)` of the configuration broken at the target through the end of $`v`
+  and the point of $`w` on the middle level, times the class of the point.
 
-The signs are those for the orientations `𝔬₀` and `𝔬₁` of the unstable manifolds. -/
+The signs are those for the orientations {lean}`𝔬₀` and {lean}`𝔬₁` of the unstable manifolds. -/
 theorem exists_homologicalOrientation_coe_boundary_apply_eq_brokenPairSign_smul [Countable ι]
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ r + 1)
     {E₁ : Type} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]

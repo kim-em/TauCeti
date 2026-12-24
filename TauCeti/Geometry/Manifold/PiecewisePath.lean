@@ -8,53 +8,58 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import TauCeti.Geometry.Manifold.ContMDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise smooth paths in a manifold
 
-This file defines piecewise `C^n` regularity for a path on a compact real interval using a finite
+This file defines piecewise $`C^n` regularity for a path on a compact real interval using a finite
 strict partition. The predicate retains the partition only existentially. Thus two proofs using
 different partitions are proofs of the same property of the underlying path, rather than distinct
 bundled paths carrying irrelevant partition data.
 
 ## Main definitions
 
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn`: a path is `C^n` on the pieces of some finite strict
-  partition of `[a, b]`.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn`: a path is $`C^n` on the pieces of some finite
+  strict partition of $`[a, b]`.
 
 ## Main results
 
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_partition`: extract a witnessing strict
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_partition`: extract a witnessing strict
   partition and the piecewise regularity facts.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.of_partition`: construct piecewise regularity from a
-  strict partition and regularity on each piece.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.induction_on`: prove an interval-indexed property by
-  checking it on `C^n` pieces and gluing it across adjacent intervals.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.continuousOn`: piecewise `C^n` regularity implies
-  continuity on the whole interval.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.trans_contMDiffOn` and
-  `TauCeti.Manifold.IsPiecewiseContMDiffOn.mono`: appending a `C^n` piece and restricting to a
-  nondegenerate subinterval preserve piecewise `C^n` regularity.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.trans`: glue adjacent piecewise restrictions.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.congr`: piecewise `C^n` regularity on `[a, b]` only
-  depends on the values of the path on `[a, b]`.
-* `TauCeti.Manifold.eventually_isPiecewiseContMDiffOn_of_two_pieces`: the nearby curves of a
-  family of curves broken at one parameter, whose two pieces are jointly `C^k` along the central
-  curve for a natural number `k`, are piecewise `C^k`.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.prodMk`: pair curves with possibly different
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.of_partition`: construct piecewise regularity
+  from a strict partition and regularity on each piece.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.induction_on`: prove an interval-indexed
+  property by checking it on $`C^n` pieces and gluing it across adjacent intervals.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.continuousOn`: piecewise $`C^n` regularity
+  implies continuity on the whole interval.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.trans_contMDiffOn` and
+  {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.mono`: appending a $`C^n` piece and restricting
+  to a nondegenerate subinterval preserve piecewise $`C^n` regularity.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.trans`: glue adjacent piecewise restrictions.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.congr`: piecewise $`C^n` regularity on $`[a, b]`
+  only depends on the values of the path on $`[a, b]`.
+* {forward}`TauCeti.Manifold.eventually_isPiecewiseContMDiffOn_of_two_pieces`: the nearby curves of
+  a family of curves broken at one parameter, whose two pieces are jointly $`C^k` along the central
+  curve for a natural number $`k`, are piecewise $`C^k`.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.prodMk`: pair curves with possibly different
   witnessing partitions, obtaining a common smooth partition for both.
 
 This is a metric-independent finite-partition regularity API for curves in a manifold: it only
 involves the differentiable structure, so that Riemannian length and distance comparisons can be
-built on top of it by integrating along the pieces. The induction over an explicit partition
-follows the pattern of the Apache-2.0
-[`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-formalization, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`, as used in
-`TauCeti/Geometry/Manifold/Riemannian/EDistComparison.lean`.
+built on top of it by integrating along the pieces. The induction over an explicit partition follows
+the pattern of the Apache-2.0
+[frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) formalization,
+revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4], as used in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.EDistComparison`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 1, Definition 2.9 and Chapter 7, Section 2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 1, Definition 2.9 and Chapter 7, Section 2.
+
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -73,13 +78,13 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω} {γ : ℝ → M} {a b : ℝ}
 
-/-- A path is piecewise `C^n` on `[a, b]` if there is a nonempty finite strict partition from
-`a` to `b` such that the path is `C^n` on every closed piece. The partition has `k + 1` pieces
-and `k + 2` vertices, so the definition includes the one-piece case but excludes a vacuous
-zero-piece witness.
+/-- A path is piecewise $`C^n` on $`[a, b]` if there is a nonempty finite strict partition from
+{lean}`a` to {lean}`b` such that the path is $`C^n` on every closed piece. The partition has
+$`k + 1` pieces and $`k + 2` vertices, so the definition includes the one-piece case but excludes a
+vacuous zero-piece witness.
 
-The partition is existential data because it witnesses a property of `γ`; it is not part of the
-identity of a path. In particular, refining a partition does not create a different object. -/
+The partition is existential data because it witnesses a property of {lean}`γ`; it is not part of
+the identity of a path. In particular, refining a partition does not create a different object. -/
 def IsPiecewiseContMDiffOn (I : ModelWithCorners ℝ E H) (n : ℕ∞ω)
     (γ : ℝ → M) (a b : ℝ) : Prop :=
   ∃ (k : ℕ) (τ : Fin (k + 2) → ℝ),
@@ -89,8 +94,8 @@ def IsPiecewiseContMDiffOn (I : ModelWithCorners ℝ E H) (n : ℕ∞ω)
       ∀ i : Fin (k + 1),
         ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc (τ i.castSucc) (τ i.succ))
 
-/-- Extract a strict partition witnessing piecewise `C^n` regularity, together with the
-`C^n` restriction on each closed piece. -/
+/-- Extract a strict partition witnessing piecewise $`C^n` regularity, together with the
+$`C^n` restriction on each closed piece. -/
 theorem IsPiecewiseContMDiffOn.exists_partition (h : IsPiecewiseContMDiffOn I n γ a b) :
     ∃ (k : ℕ) (τ : Fin (k + 2) → ℝ),
       τ 0 = a ∧
@@ -100,7 +105,7 @@ theorem IsPiecewiseContMDiffOn.exists_partition (h : IsPiecewiseContMDiffOn I n 
           ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc (τ i.castSucc) (τ i.succ)) :=
   h
 
-/-- A strict finite partition on whose pieces a path is `C^n` witnesses piecewise `C^n`
+/-- A strict finite partition on whose pieces a path is $`C^n` witnesses piecewise $`C^n`
 regularity. -/
 theorem IsPiecewiseContMDiffOn.of_partition {k : ℕ} (τ : Fin (k + 2) → ℝ)
     (hτa : τ 0 = a) (hτb : τ (Fin.last (k + 1)) = b)
@@ -110,7 +115,7 @@ theorem IsPiecewiseContMDiffOn.of_partition {k : ℕ} (τ : Fin (k + 2) → ℝ)
     IsPiecewiseContMDiffOn I n γ a b :=
   ⟨k, τ, hτa, hτb, hτ, hγ⟩
 
-/-- A `C^n` path on a nondegenerate interval is piecewise `C^n`, witnessed by the partition
+/-- A $`C^n` path on a nondegenerate interval is piecewise $`C^n`, witnessed by the partition
 consisting only of its two endpoints. -/
 theorem IsPiecewiseContMDiffOn.of_contMDiffOn (hab : a < b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc a b)) :
@@ -123,7 +128,7 @@ theorem IsPiecewiseContMDiffOn.of_le {m : ℕ∞ω} (h : IsPiecewiseContMDiffOn 
   obtain ⟨k, τ, hτa, hτb, hτ, hγ⟩ := h
   exact ⟨k, τ, hτa, hτb, hτ, fun i ↦ (hγ i).of_le hmn⟩
 
-/-- Induction over the smooth pieces of a piecewise `C^n` curve. The property may depend
+/-- Induction over the smooth pieces of a piecewise $`C^n` curve. The property may depend
 on the interval, and the gluing step has strictly ordered endpoints. -/
 @[elab_as_elim]
 theorem IsPiecewiseContMDiffOn.induction_on {P : ℝ → ℝ → Prop}
@@ -147,13 +152,13 @@ theorem IsPiecewiseContMDiffOn.induction_on {P : ℝ → ℝ → Prop}
 theorem IsPiecewiseContMDiffOn.lt (h : IsPiecewiseContMDiffOn I n γ a b) : a < b :=
   h.induction_on (fun _ _ huv _ ↦ huv) fun _ _ _ huv hvw _ _ ↦ huv.trans hvw
 
-/-- Piecewise `C^n` regularity implies continuity on the whole interval. -/
+/-- Piecewise $`C^n` regularity implies continuity on the whole interval. -/
 theorem IsPiecewiseContMDiffOn.continuousOn (h : IsPiecewiseContMDiffOn I n γ a b) :
     ContinuousOn γ (Icc a b) :=
   h.induction_on (fun _ _ _ hγ ↦ hγ.continuousOn) fun _ _ _ huv hvw h₁ h₂ ↦
     Icc_union_Icc_eq_Icc huv.le hvw.le ▸ h₁.union_of_isClosed h₂ isClosed_Icc isClosed_Icc
 
-/-- Appending a `C^n` piece to a piecewise `C^n` path gives a piecewise `C^n` path: the new
+/-- Appending a $`C^n` piece to a piecewise $`C^n` path gives a piecewise $`C^n` path: the new
 vertex is added at the end of a witnessing partition. -/
 theorem IsPiecewiseContMDiffOn.trans_contMDiffOn (h : IsPiecewiseContMDiffOn I n γ a b) {c : ℝ}
     (hbc : b < c) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc b c)) :
@@ -169,8 +174,8 @@ theorem IsPiecewiseContMDiffOn.trans_contMDiffOn (h : IsPiecewiseContMDiffOn I n
     · simpa only [Fin.succ_last, Fin.snoc_castSucc, Fin.snoc_last, hτb] using hγ
     · simpa only [Fin.succ_castSucc, Fin.snoc_castSucc] using hpieces j
 
-/-- Concatenating adjacent piecewise `C^n` restrictions of the same curve preserves
-piecewise `C^n` regularity. The witnessing partitions may be different. -/
+/-- Concatenating adjacent piecewise $`C^n` restrictions of the same curve preserves
+piecewise $`C^n` regularity. The witnessing partitions may be different. -/
 theorem IsPiecewiseContMDiffOn.trans {c : ℝ} (h : IsPiecewiseContMDiffOn I n γ a b)
     (h' : IsPiecewiseContMDiffOn I n γ b c) : IsPiecewiseContMDiffOn I n γ a c :=
   h'.induction_on
@@ -178,7 +183,7 @@ theorem IsPiecewiseContMDiffOn.trans {c : ℝ} (h : IsPiecewiseContMDiffOn I n �
     (fun _ _ huv hγ h ↦ h.trans_contMDiffOn huv hγ)
     (fun _ _ _ _ _ ih₁ ih₂ h ↦ ih₂ (ih₁ h)) h
 
-/-- A piecewise `C^n` path is piecewise `C^n` on every nondegenerate subinterval of its parameter
+/-- A piecewise $`C^n` path is piecewise $`C^n` on every nondegenerate subinterval of its parameter
 interval. -/
 theorem IsPiecewiseContMDiffOn.mono (h : IsPiecewiseContMDiffOn I n γ a b) {s t : ℝ}
     (has : a ≤ s) (hst : s < t) (htb : t ≤ b) : IsPiecewiseContMDiffOn I n γ s t :=
@@ -193,7 +198,7 @@ theorem IsPiecewiseContMDiffOn.mono (h : IsPiecewiseContMDiffOn I n γ a b) {s t
       · exact (ih₁ s v hus hsv le_rfl).trans (ih₂ v t le_rfl hvt htw))
     s t has hst htb
 
-/-- Piecewise `C^n` regularity on `[a, b]` only depends on the values of the path on `[a, b]`. -/
+/-- Piecewise $`C^n` regularity on $`[a, b]` only depends on the values of the path on $`[a, b]`. -/
 theorem IsPiecewiseContMDiffOn.congr {δ : ℝ → M} (h : IsPiecewiseContMDiffOn I n γ a b)
     (he : EqOn δ γ (Icc a b)) : IsPiecewiseContMDiffOn I n δ a b :=
   h.induction_on (P := fun u v ↦ EqOn δ γ (Icc u v) → IsPiecewiseContMDiffOn I n δ u v)
@@ -201,10 +206,11 @@ theorem IsPiecewiseContMDiffOn.congr {δ : ℝ → M} (h : IsPiecewiseContMDiffO
     (fun _ _ _ huv hvw ih₁ ih₂ he ↦ (ih₁ (he.mono (Icc_subset_Icc le_rfl hvw.le))).trans
       (ih₂ (he.mono (Icc_subset_Icc huv.le le_rfl)))) he
 
-/-- Let `G₁` and `G₂` be two-parameter families of curves which are jointly `C^k`, for a natural
-number `k`, along their central curves on `[a, c]` and on `[c, b]` respectively, where
-`a < c < b`. If for parameters `q` near `0` the curve `F q` agrees with `G₁ q` on `[a, c]` and
-with `G₂ q` on `[c, b]`, then `F q` is piecewise `C^k` on `[a, b]` for `q` near `0`. -/
+/-- Let {lean}`G₁` and {lean}`G₂` be two-parameter families of curves which are jointly $`C^k`, for
+a natural number {lean}`k`, along their central curves on $`[a, c]` and on $`[c, b]` respectively,
+where $`a < c < b`. If for parameters $`q` near $`0` the curve $`F(q)` agrees with $`G_1 q` on
+$`[a, c]` and with $`G_2 q` on $`[c, b]`, then $`F(q)` is piecewise $`C^k` on $`[a, b]` for $`q`
+near $`0`. -/
 theorem eventually_isPiecewiseContMDiffOn_of_two_pieces {k : ℕ} [IsManifold I k M]
     {F G₁ G₂ : ℝ → ℝ → M} {c : ℝ} (hac : a < c) (hcb : c < b)
     (hG₁ : ∀ t ∈ uIcc a c,
@@ -233,7 +239,7 @@ variable
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {η : ℝ → N}
 
-/-- Pairing a `C^n` curve with a piecewise `C^n` curve gives a piecewise `C^n` curve. -/
+/-- Pairing a $`C^n` curve with a piecewise $`C^n` curve gives a piecewise $`C^n` curve. -/
 private theorem IsPiecewiseContMDiffOn.prodMk_of_contMDiffOn
     (hη : IsPiecewiseContMDiffOn J n η a b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc a b)) :
@@ -244,7 +250,7 @@ private theorem IsPiecewiseContMDiffOn.prodMk_of_contMDiffOn
     (fun _ _ _ huv hvw ih₁ ih₂ hγ ↦ (ih₁ (hγ.mono (Icc_subset_Icc le_rfl hvw.le))).trans
       (ih₂ (hγ.mono (Icc_subset_Icc huv.le le_rfl)))) hγ
 
-/-- Pairing piecewise `C^n` curves preserves piecewise regularity, without requiring their
+/-- Pairing piecewise $`C^n` curves preserves piecewise regularity, without requiring their
 original partitions to agree. The paired curve supplies a common smooth partition. -/
 theorem IsPiecewiseContMDiffOn.prodMk (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hη : IsPiecewiseContMDiffOn J n η a b) :

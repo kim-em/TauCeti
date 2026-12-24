@@ -13,17 +13,19 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.Riemannian.Curve.MetricVariation
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Speed and length variation of moving curves in a moving metric
 
-For a family of curves `c` in a family of metrics `g`, the derivative of the squared
+For a family of curves $`c` in a family of metrics $`g`, the derivative of the squared
 speed is the metric derivative on the velocity pair plus the covariant variation term.
 At a regular slice it gives the derivative of the arc length.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §19.2.
-* J. Morgan and G. Tian, *Correction to Section 19.2 of Ricci Flow and the Poincare Conjecture*,
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §19.2.
+* J. Morgan and G. Tian, _Correction to Section 19.2 of Ricci Flow and the Poincare Conjecture_,
   [arXiv:1512.00699](https://arxiv.org/abs/1512.00699).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)

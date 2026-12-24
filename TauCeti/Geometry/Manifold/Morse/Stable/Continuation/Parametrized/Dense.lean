@@ -8,60 +8,65 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Gluing.Homotopy
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Parametrized.Face
 import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unbroken configurations along a homotopy are dense
 
-Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` on `M` and `f₁`
-on `M'`, compact boundaryless manifolds, and let `Φ : [0, 1] × M → M'` be a homotopy which agrees
-on `[0, 1] × M` with a smooth family `Ψ : ℝ → M → M'`, Morse–Smale as a homotopy
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`) and with Morse–Smale ends `Ψ 0` and
-`Ψ 1` (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`). The parametrized space `H(p, r)` along
-`Φ` (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) is made of the triples of a parameter
-`λ ∈ [0, 1]`, a broken half-trajectory of `X₀` leaving `p` and a broken half-trajectory of `-X₁`
-leaving `r`, the end of the second being the image under `Φ λ` of the end of the first. Its
-unbroken interior, the configurations with `0 < λ < 1` and neither half-trajectory broken, is a
-copy of the parametrized intersection
-`{(λ, y) | 0 < λ < 1, y ∈ W^u_{X₀}(p), Φ λ y ∈ W^s_{X₁}(r)}`.
+Let $`X_0` and $`X_1` be Morse–Smale pseudo-gradients adapted to Morse functions $`f_0` on $`M` and
+$`f_1` on $`M'`, compact boundaryless manifolds, and let $`\Phi : [0, 1] \times M \to M'` be a
+homotopy which agrees on $`[0, 1] \times M` with a smooth family $`\Psi : \mathbb{R} \to M \to M'`,
+Morse–Smale as a homotopy ({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`) and
+with Morse–Smale ends $`\Psi 0` and $`\Psi 1`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`). The parametrized space $`H(p, r)` along
+$`\Phi` ({name}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) is made of the triples of a
+parameter $`\lambda \in [0, 1]`, a broken half-trajectory of $`X_0` leaving $`p` and a broken
+half-trajectory of $`-X_1` leaving $`r`, the end of the second being the image under
+$`\Phi(\lambda)` of the end of the first. Its unbroken interior, the configurations with
+$`0 < \lambda < 1` and neither half-trajectory broken, is a copy of the parametrized intersection
+$`\{(\lambda, y) \mid 0 < \lambda < 1,\ y \in W^u_{X_0}(p),\ \Phi(\lambda, y) \in W^s_{X_1}(r)\}`.
 
-This file proves that the unbroken interior is dense in `H(p, r)`, in every dimension, when the
+This file proves that the unbroken interior is dense in $`H(p, r)`, in every dimension, when the
 configurations are recorded on levels containing no critical point
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.dense_compl_morseParametrizedSpaceBoundary`):
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.dense_compl_morseParametrizedSpaceBoundary`):
 every configuration, broken or not, at an end of the homotopy or not, is a limit of unbroken
-configurations with parameters in `(0, 1)`. Its parameter and the chains of its two
+configurations with parameters in $`(0, 1)`. Its parameter and the chains of its two
 half-trajectories are glued by the gluing theorem along a Morse–Smale homotopy
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_seq_tendsto_broken`), which
-produces points `(λ n, w n)` of the parametrized intersection tending to the parameter and the end
-of the configuration, whose orbits under `X₀`, and those of their images `Φ (λ n) (w n)` under
-`X₁`, pass near the components of the chains. Along these points the records on the levels
-converge (`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`), so the
-unbroken configurations they define converge to the given one. This is the counterpart along a
-homotopy of the density of the unbroken configurations of the continuation spaces along a
-Morse–Smale map
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`).
+({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_seq_tendsto_broken`),
+which produces points $`(\lambda(n), w(n))` of the parametrized intersection tending to the
+parameter and the end of the configuration, whose orbits under $`X_0`, and those of their images
+$`\Phi(\lambda(n), w(n))` under $`X_1`, pass near the components of the chains. Along these points
+the records on the levels converge
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`), so the unbroken
+configurations they define converge to the given one. This is the counterpart along a homotopy of
+the density of the unbroken configurations of the continuation spaces along a Morse–Smale map
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`).
 
 Applied to the parametrized spaces of the faces at the source and at the target, it makes the
-interiors of the faces dense in the boundary of `H(x, r)`
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.dense_morseParametrizedSpaceFaceInterior`),
-which `TauCeti.IsAdaptedPseudoGradient.dense_morseParametrizedSpaceFaceInterior` reduces to this
-density. That is the density hypothesis `hU` of the existence theorem for representing
+interiors of the faces dense in the boundary of $`H(x, r)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.dense_morseParametrizedSpaceFaceInterior`),
+which {name}`TauCeti.IsAdaptedPseudoGradient.dense_morseParametrizedSpaceFaceInterior` reduces to
+this density. That is the density hypothesis of the existence theorem for representing
 parametrized chain systems
-(`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`) for the
-parametrized spaces, whose parametrized cocycles are the chain homotopies between the continuation
-maps of DG Morse complexes along `Φ 0` and along `Φ 1`.
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`)
+for the parametrized spaces, whose parametrized cocycles are the chain homotopies between the
+continuation maps of DG Morse complexes along $`\Phi 0` and along $`\Phi 1`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`:
 
-* `dense_compl_morseParametrizedSpaceBoundary`: the unbroken configurations are dense in the
-  parametrized spaces along a smooth Morse–Smale homotopy with Morse–Smale ends.
-* `dense_morseParametrizedSpaceFaceInterior`: the interiors of the faces are dense in the boundary
-  of each parametrized space.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.dense_compl_morseParametrizedSpaceBoundary)}`dense_compl_morseParametrizedSpaceBoundary`:
+  the unbroken configurations are dense in the parametrized spaces along a smooth Morse–Smale
+  homotopy with Morse–Smale ends.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.dense_morseParametrizedSpaceFaceInterior)}`dense_morseParametrizedSpaceFaceInterior`:
+  the interiors of the faces are dense in the boundary of each parametrized space.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 6 (the parametrized spaces
@@ -90,13 +95,14 @@ variable {f₀ : M → ℝ} {f₁ : M' → ℝ} {X₀ : (x : M) → TangentSpace
   {X₁ : (x : M') → TangentSpace 𝓘(ℝ, E') x} {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
   {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {Ψ : ℝ → M → M'} {Φ : C(I × M, M')}
 
-/-- **The unbroken configurations along a Morse–Smale homotopy are dense.** Let `X₀` and `X₁` be
-Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁`, `Φ` a homotopy agreeing on
-`[0, 1] × M` with a smooth family `Ψ` which is a Morse–Smale homotopy whose ends `Ψ 0` and `Ψ 1`
-are Morse–Smale maps, and record the configurations on levels `c₀` and `c₁` containing no critical
-point of `f₀` and of `f₁` respectively. Then the unbroken configurations with parameters in
-`(0, 1)`, a copy of the parametrized intersection from `p` to `r`, are dense in the parametrized
-space `H(p, r)` along `Φ`, in every dimension: every configuration, broken or at an end of the
+/-- *The unbroken configurations along a Morse–Smale homotopy are dense.* Let {lean}`X₀` and
+{lean}`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁`,
+{lean}`Φ` a homotopy agreeing on $`[0, 1] \times M` with a smooth family {lean}`Ψ` which is a
+Morse–Smale homotopy whose ends {lean}`Ψ 0` and {lean}`Ψ 1` are Morse–Smale maps, and record the
+configurations on levels {lean}`c₀` and {lean}`c₁` containing no critical point of {lean}`f₀` and of
+{lean}`f₁` respectively. Then the unbroken configurations with parameters in $`(0, 1)`, a copy of
+the parametrized intersection from {lean}`p` to {lean}`r`, are dense in the parametrized space
+$`H(p, r)` along {lean}`Φ`, in every dimension: every configuration, broken or at an end of the
 homotopy, is a limit of them. -/
 theorem dense_compl_morseParametrizedSpaceBoundary (h : IsParametrizedMorseSmaleMap hX₀ hX₁ Ψ)
     (hΨΦ : ∀ (t : I) (y : M), Ψ t y = Φ (t, y)) (h0 : IsMorseSmaleMap hX₀ hX₁ (Ψ 0))
@@ -151,10 +157,10 @@ theorem dense_compl_morseParametrizedSpaceBoundary (h : IsParametrizedMorseSmale
       hxne' hz' hy' hw₁ hv (fun n ↦ (hq n).1.2) hw₁' hwy hΦwy hs fun j ↦
         by simpa only [hΦq] using hs' j))
 
-/-- **The interiors of the faces along a Morse–Smale homotopy are dense in the boundary.** Under
-the hypotheses of `IsParametrizedMorseSmaleMap.dense_compl_morseParametrizedSpaceBoundary`, for
+/-- *The interiors of the faces along a Morse–Smale homotopy are dense in the boundary.* Under the
+hypotheses of {name}`IsParametrizedMorseSmaleMap.dense_compl_morseParametrizedSpaceBoundary`, for
 levels containing no critical value and dense between the critical values, the interiors of the
-faces of the boundary of the parametrized space `H(x, r)` along `Φ` are dense in it: the
+faces of the boundary of the parametrized space $`H(x, r)` along {lean}`Φ` are dense in it: the
 parametrized spaces of the faces are the closures of their unbroken configurations. -/
 theorem dense_morseParametrizedSpaceFaceInterior (h : IsParametrizedMorseSmaleMap hX₀ hX₁ Ψ)
     (hΨΦ : ∀ (t : I) (y : M), Ψ t y = Φ (t, y)) (h0 : IsMorseSmaleMap hX₀ hX₁ (Ψ 0))

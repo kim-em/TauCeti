@@ -13,12 +13,14 @@ import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 
+set_option doc.verso true
+
 /-!
 # The induced Riemannian metric of a spherical cone
 
 The cone over a unit-length immersion in a real inner product space has
 orthogonal radial and link directions. Its parametrization induces the
-metric `dr² + r²g`, where `g` is the metric induced on the spherical link.
+metric $`dr^2 + r^2g`, where $`g` is the metric induced on the spherical link.
 For the unit sphere, the cone differential is invertible at every positive radius.
 -/
 

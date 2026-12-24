@@ -8,36 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue
 import Mathlib.Topology.DiscreteSubset
 import TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres over regular values of equidimensional maps
 
-Let `f : M → N` be a map between manifolds over `ℝ` or `ℂ` (more generally, over a field `𝕜` with
-`IsRCLikeNormedField 𝕜`) modelled on finite-dimensional spaces of the same dimension. At a regular
-point the manifold derivative of `f` is bijective, so the point is isolated in its fibre. Hence the
-fibre of `f` over a regular value is a discrete subset of `M`, and it is finite when it is compact:
-when `M` is compact and `f` continuous, or when `f` is proper. These finite fibres are what the
-mapping degree of a map between oriented manifolds counts with signs.
+Let $`f : M \to N` be a map between manifolds over $`\mathbb{R}` or $`\mathbb{C}` (more generally,
+over a field $`\mathbb{k}` with {name}`IsRCLikeNormedField` 𝕜) modelled on finite-dimensional spaces
+of the same dimension. At a regular point the manifold derivative of $`f` is bijective, so the point
+is isolated in its fibre. Hence the fibre of $`f` over a regular value is a discrete subset of $`M`,
+and it is finite when it is compact: when $`M` is compact and $`f` continuous, or when $`f` is
+proper. These finite fibres are what the mapping degree of a map between oriented manifolds counts
+with signs.
 
-No smoothness of `f` is needed beyond the differentiability at each point of the fibre that
+No smoothness of $`f` is needed beyond the differentiability at each point of the fibre that
 regularity provides. The manifolds may have boundary or corners: isolation at a regular point is
 proved in charts, within the range of the model with corners, rather than through the inverse
 function theorem.
 
 ## Main results
 
-* `TauCeti.IsRegularValue.isDiscrete_preimage`: the fibre over a regular value is discrete.
-* `TauCeti.IsRegularValue.finite_preimage`: for a continuous map on a compact manifold, the fibre
-  over a regular value is finite.
-* `TauCeti.IsRegularValue.finite_preimage_of_isProperMap`: for a proper map, the fibre over a
-  regular value is finite.
+* {forward}`TauCeti.IsRegularValue.isDiscrete_preimage`: the fibre over a regular value is discrete.
+* {forward}`TauCeti.IsRegularValue.finite_preimage`: for a continuous map on a compact manifold, the
+  fibre over a regular value is finite.
+* {forward}`TauCeti.IsRegularValue.finite_preimage_of_isProperMap`: for a proper map, the fibre over
+  a regular value is finite.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory, the finiteness of fibres over regular values
   used to define the degree.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §1, where the number of preimages of a regular value is shown to be finite.
 -/
 

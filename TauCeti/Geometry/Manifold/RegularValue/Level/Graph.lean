@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.Family
 import TauCeti.Analysis.Calculus.Deriv.LevelCrossing
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 
+set_option doc.verso true
+
 /-!
 # Smooth graphs of transverse scalar levels
 
@@ -18,7 +20,7 @@ to the scalar function then shows that the height is smooth.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -35,9 +37,9 @@ variable {E H P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [TopologicalSpace P] [ChartedSpace H P] {n : ℕ∞ω} [IsManifold I n P]
   [BoundarylessManifold I P]
 
-/-- Suppose `φ` is `C^n` on the open slab, with `1 ≤ n`. If `h q` is the unique root of
-`φ (q, ·) = c` in `Ioo a b` for every `q`, and the axial derivative at `h q` is nonzero,
-then `h` is `C^n`. -/
+/-- Suppose {lean}`φ` is $`C^n` on the open slab, with $`1 \le n`. If $`h(q)` is the unique root of
+$`\varphi (q, \cdot) = c` in {lean}`Ioo a b` for every $`q`, and the axial derivative at $`h(q)` is
+nonzero, then {lean}`h` is $`C^n`. -/
 theorem contMDiff_of_unique_axial_level {φ : P × ℝ → ℝ}
     {a b c : ℝ} {h : P → ℝ}
     (hf : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ) n φ (univ ×ˢ Ioo a b)) (hn : 1 ≤ n)

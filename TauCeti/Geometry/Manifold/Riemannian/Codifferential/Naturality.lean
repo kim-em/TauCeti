@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Laplacian of a differential and a codifferential
 
-The Laplacian `δ D + D δ` of a pair of operator families (`TauCeti.SmoothForm.laplacian`)
-commutes with pullback along a smooth map `φ` as soon as each of the two families does
-(`TauCeti.SmoothForm.laplacian_mpullback`). No metric is involved: the statement only uses how
-the Laplacian is assembled from `D` and `δ` in each degree. It is applied to the Hodge Laplacian
-and the Witten Laplacian under local Riemannian isometries.
+The Laplacian $`\delta D + D \delta` of a pair of operator families
+({name}`TauCeti.SmoothForm.laplacian`) commutes with pullback along a smooth map $`\varphi` as soon
+as each of the two families does ({forward}`TauCeti.SmoothForm.laplacian_mpullback`). No metric is
+involved: the statement only uses how the Laplacian is assembled from $`D` and $`\delta` in each
+degree. It is applied to the Hodge Laplacian and the Witten Laplacian under local Riemannian
+isometries.
 
 ## Main results
 
-* `TauCeti.SmoothForm.laplacian_mpullback`: if pullback intertwines the differentials and the
-  codifferentials, it intertwines their Laplacians.
+* {forward}`TauCeti.SmoothForm.laplacian_mpullback`: if pullback intertwines the differentials and
+  the codifferentials, it intertwines their Laplacians.
 -/
 
 public section
@@ -36,9 +40,10 @@ variable {E H M F H' N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topo
   {J : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   {m : ℕ} {φ : M → N}
 
-/-- **The Laplacian commutes with pullback when its two operator families do.** If smooth pullback
-along `φ` intertwines the differentials `D'` on `N` with `D` on `M` and the codifferentials `δ'`
-with `δ`, it intertwines the Laplacians `δ' D' + D' δ'` and `δ D + D δ`. -/
+/-- *The Laplacian commutes with pullback when its two operator families do.* If smooth pullback
+along {lean}`φ` intertwines the differentials {lean}`D'` on {lean}`N` with {lean}`D` on {lean}`M`
+and the codifferentials {lean}`δ'` with {lean}`δ`, it intertwines the Laplacians
+$`\delta' D' + D' \delta'` and $`\delta D + D \delta`. -/
 theorem laplacian_mpullback (hφ : ContMDiff I J ∞ φ)
     {D : ∀ k, SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ (k + 1)}
     {δ : ∀ {k l : ℕ}, k + 1 + l = m → SmoothForm I M ℝ (k + 1) →ₗ[ℝ] SmoothForm I M ℝ k}

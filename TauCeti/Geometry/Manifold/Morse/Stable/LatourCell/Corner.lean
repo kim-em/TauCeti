@@ -12,54 +12,62 @@ import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Slide.Basic
 import TauCeti.Order.Interval.Set.Basic
 import TauCeti.Topology.Closure
 import TauCeti.Topology.Maps.IsInducing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local collars at the corners of the index-two Latour cells
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale adapted
-pseudo-gradient, and record broken half-trajectories on countably many levels `c i` that avoid the
-critical values and are dense between them. Let `x` be a critical point of index `2`. A
-**corner** of the boundary `∂Ū(x)` of its Latour cell
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is a half-trajectory that breaks twice: it runs
-along a trajectory `a` from `x` to a critical point `z` of index `1`, then along a trajectory `b`
-from `z` to a critical point `r` of index `0`, and stops at `r`. It is the composite
-`a ⋆ (b ⋆ u)` of the composition maps (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`),
-with `u` the single point of the Latour cell of `r`, and it lies on two faces of `∂Ū(x)`: the face
-`L(x, z) × Ū(z)` and the face `L(x, r) × Ū(r)`. This file shows that `∂Ū(x)` has a local collar
-there: an open neighbourhood `U` of the corner in `∂Ū(x)` and an
-open embedding `U × [0, 1) → Ū(x)` that is the inclusion at depth `0` and meets the boundary only
-at depth `0`. This is the local condition of Brown's collaring theorem
-(`TauCeti.IsLocallyCollared`) at the corners, one of the local collars from which the collar of
-`∂Ū(x)` is assembled, and which the representing cell chain systems of the Latour cells ask for.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale adapted
+pseudo-gradient, and record broken half-trajectories on countably many levels $`c(i)` that avoid the
+critical values and are dense between them. Let $`x` be a critical point of index $`2`. A *corner*
+of the boundary $`\partial \bar{U}(x)` of its Latour cell
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) is a half-trajectory that breaks twice: it
+runs along a trajectory $`a` from $`x` to a critical point $`z` of index $`1`, then along a
+trajectory $`b` from $`z` to a critical point $`r` of index $`0`, and stops at $`r`. It is the
+composite $`a \star (b \star u)` of the composition maps
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`), with $`u` the single point of the
+Latour cell of $`r`, and it lies on two faces of $`\partial \bar{U}(x)`: the face
+$`L(x, z) \times \bar{U}(z)` and the face $`L(x, r) \times \bar{U}(r)`. This file shows that
+$`\partial \bar{U}(x)` has a local collar there: an open neighbourhood $`U` of the corner in
+$`\partial \bar{U}(x)` and an open embedding $`U \times [0, 1) \to \bar{U}(x)` that is the inclusion
+at depth $`0` and meets the boundary only at depth $`0`. This is the local condition of Brown's
+collaring theorem ({name}`TauCeti.IsLocallyCollared`) at the corners, one of the local collars from
+which the collar of $`\partial \bar{U}(x)` is assembled, and which the representing cell chain
+systems of the Latour cells ask for.
 
-Near the corner, `Ū(x)` is a quadrant whose two faces are the two faces of `∂Ū(x)` through it.
+Near the corner, $`\bar{U}(x)` is a quadrant whose two faces are the two faces of
+$`\partial \bar{U}(x)` through it.
 
-* **Stopping broken trajectories.** A broken trajectory `ρ` from `x` to `r` stopped at a level `τ`
-  (`TauCeti.IsAdaptedPseudoGradient.morseStopRecord`) is the broken half-trajectory that runs along
-  `ρ` down to its point on the level `τ` and stops there. It depends continuously on `ρ` and `τ`
-  together. The corner is `a ⋆ b` stopped at the level of `r`.
-* **Every point near the corner is a stopped trajectory.** Choose levels `c j₂ < c j₁` separating
-  the critical values strictly between `f r` and `f x` from `f r` and `f x`. A point of `Ū(x)`
-  near the corner ends below `c j₂`, reads on `c j₁` no point of a half-trajectory breaking above
-  `c j₁`, and reads on `c j₂` a point of the open stable manifold of `r`. Following its first
-  breaks shows that it is a broken trajectory from `x` to `r` stopped at the level of its end.
-* **The arc of `a ⋆ b`.** The trajectory space `L(x, r)` has index difference two, so near
-  `a ⋆ b` it is a half-open arc, the collar of its boundary
-  (`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`), and reading the two levels is a
-  homeomorphism onto the compactified trajectory pairs
-  (`IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs`). So the trajectories of the
-  points near the corner lie on the arc.
-* **The quadrant chart.** A point near the corner is read by the parameter on the arc of its
-  trajectory, which vanishes exactly on the face of `z`, and by the height of its end above `f r`,
-  which vanishes exactly on the face of `r`. This reading is continuous and injective, and the arc
-  stopped at small heights fills the open quadrant, so the quadrant criterion
-  `TauCeti.exists_isCollar_of_injOn_quadrant` gives the local collar.
+* *Stopping broken trajectories.* A broken trajectory $`\rho` from $`x` to $`r` stopped at a level
+  $`\tau` ({name}`TauCeti.IsAdaptedPseudoGradient.morseStopRecord`) is the broken half-trajectory
+  that runs along $`\rho` down to its point on the level $`\tau` and stops there. It depends
+  continuously on $`\rho` and $`\tau` together. The corner is $`a \star b` stopped at the level of
+  $`r`.
+* *Every point near the corner is a stopped trajectory.* Choose levels $`c j_2 < c j_1` separating
+  the critical values strictly between $`f(r)` and $`f(x)` from $`f(r)` and $`f(x)`. A point of
+  $`\bar{U}(x)` near the corner ends below $`c j_2`, reads on $`c j_1` no point of a half-trajectory
+  breaking above $`c j_1`, and reads on $`c j_2` a point of the open stable manifold of $`r`.
+  Following its first breaks shows that it is a broken trajectory from $`x` to $`r` stopped at the
+  level of its end.
+* *The arc of $`a \star b`.* The trajectory space $`L(x, r)` has index difference two, so near
+  $`a \star b` it is a half-open arc, the collar of its boundary
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`),
+  and reading the two levels is a homeomorphism onto the compactified trajectory pairs
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs)}`IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs`).
+  So the trajectories of the points near the corner lie on the arc.
+* *The quadrant chart.* A point near the corner is read by the parameter on the arc of its
+  trajectory, which vanishes exactly on the face of $`z`, and by the height of its end above
+  $`f(r)`, which vanishes exactly on the face of $`r`. This reading is continuous and injective, and
+  the arc stopped at small heights fills the open quadrant, so the quadrant criterion
+  {name}`TauCeti.exists_isCollar_of_injOn_quadrant` gives the local collar.
 
 ## Main results
 
-* `exists_isCollar_morseLatourCellComp_morseLatourCellComp_of_manifoldMorseIndex_eq_two` in
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`: the boundary of an index-two Latour cell is
-  locally collared at its corners.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellComp_of_manifoldMorseIndex_eq_two)}`exists_isCollar_morseLatourCellComp_morseLatourCellComp_of_manifoldMorseIndex_eq_two`
+  in {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`: the boundary of an index-two Latour cell
+  is locally collared at its corners.
 
 ## References
 
@@ -67,8 +75,8 @@ Near the corner, `Ū(x)` is a quadrant whose two faces are the two faces of `∂
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7 (the Latour cells
   and their fundamental chains).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Ann. of Math. (2) **75** (1962),
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Ann. of Math. (2) *75* (1962),
   331–341 (the collaring theorem).
 -/
 
@@ -91,9 +99,10 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ}
 /-! ### The reading of the corner chart -/
 
 variable (c) in
-/-- **The reading of the corner chart.** For a family `g` of broken trajectories from `x` to `r`
-parametrized by `[0, 1)`, a record `v` is read by the parameter of a member of `g` with the same
-points as `v` on the levels `c j₁` and `c j₂`, and by the height of its end above `f r`. -/
+/-- *The reading of the corner chart.* For a family {lean}`g` of broken trajectories from {lean}`x`
+to {lean}`r` parametrized by $`[0, 1)`, a record {lean}`v` is read by the parameter of a member of
+{lean}`g` with the same points as {lean}`v` on the levels {lean}`c j₁` and {lean}`c j₂`, and by the
+height of its end above {lean}`f r`. -/
 private noncomputable def cornerReading {x r : M} (j₁ j₂ : c ⁻¹' Ioo (f r) (f x))
     (g : Ico (0 : ℝ) 1 → c ⁻¹' Ioo (f r) (f x) → M) (v : M × (c ⁻¹' Iio (f x) → M)) :
     ℝ × (ℝ × (Fin 0 → ℝ)) :=
@@ -113,8 +122,8 @@ private theorem cornerReading_fst_nonneg (v : M × (c ⁻¹' Iio (f x) → M)) :
   exact (fun s : Ico (0 : ℝ) 1 ↦ s.property.1) _
 
 omit [TopologicalSpace M] [CompactSpace M] [T2Space M] in
-/-- **On a record with the readings of a member of the family, the corner chart reads its
-parameter**, when the readings of the family are injective. -/
+/-- *On a record with the readings of a member of the family, the corner chart reads its
+parameter*, when the readings of the family are injective. -/
 private theorem cornerReading_eq (hg : Injective fun s ↦ (g s j₁, g s j₂))
     {v : M × (c ⁻¹' Iio (f x) → M)} {s : Ico (0 : ℝ) 1}
     (hv : (v.2 ⟨j₁, j₁.property.2⟩, v.2 ⟨j₂, j₂.property.2⟩) = (g s j₁, g s j₂)) :
@@ -123,7 +132,7 @@ private theorem cornerReading_eq (hg : Injective fun s ↦ (g s j₁, g s j₂))
   rw [hv, hg.injOn.leftInvOn_invFunOn (mem_univ s)]
 
 omit [CompactSpace M] [T2Space M] in
-/-- **The corner chart is continuous where the readings are those of the family**, when the
+/-- *The corner chart is continuous where the readings are those of the family*, when the
 readings of the family are inducing. -/
 private theorem continuousOn_cornerReading (hfc : Continuous f)
     (hg : IsInducing fun s ↦ (g s j₁, g s j₂)) {O : Set (M × (c ⁻¹' Iio (f x) → M))}
@@ -150,7 +159,7 @@ variable {hX} (hf : IsMorse 𝓘(ℝ, E) f) {x r : M} (hdense : Ioo (f r) (f x) 
   (hρ : ρ ∈ hX.morseBrokenTrajectoryRecords x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c))
 
 include hf hdense hρ in
-/-- **A broken trajectory contains the orbits of its recorded points.** -/
+/-- *A broken trajectory contains the orbits of its recorded points.* -/
 private theorem morseLevelPoint_flow_apply (hc : ∀ i (y : criticalPoints 𝓘(ℝ, E) f), c i ≠ f y)
     (j : c ⁻¹' Ioo (f r) (f x)) (t : ℝ) :
     hX.morseLevelPoint x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ρ (f (hX.flow t (ρ j))) =
@@ -166,9 +175,9 @@ private theorem morseLevelPoint_flow_apply (hc : ∀ i (y : criticalPoints 𝓘(
   have h := hX.morseLevelPoint_apply_flow hf hd hρ (Ioo_subset_Icc_self j.property) hreg t
   rwa [hj] at h
 
-/-- **A point of a Latour cell lying on a broken trajectory is a stopped record.** If the end of
-`w` and all its recorded points are points of the broken trajectory recorded by `ρ`, then `w` is
-`ρ` stopped at the level of its end. -/
+/-- *A point of a Latour cell lying on a broken trajectory is a stopped record.* If the end of
+{lean}`w` and all its recorded points are points of the broken trajectory recorded by {lean}`ρ`,
+then {lean}`w` is {lean}`ρ` stopped at the level of its end. -/
 private theorem morseStopRecord_eq {w : M × (c ⁻¹' Iio (f x) → M)} (hw : w ∈ hX.morseLatourCell c x)
     (h₁ : hX.morseLevelPoint x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ρ (f w.1) = w.1)
     (h₂ : ∀ i, hX.morseLevelPoint x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ρ (f (w.2 i)) =
@@ -182,7 +191,7 @@ private theorem morseStopRecord_eq {w : M × (c ⁻¹' Iio (f x) → M)} (hw : w
   exact h₂ i
 
 include hf hdense in
-/-- **An unbroken trajectory stopped above `r` is an unbroken half-trajectory.** -/
+/-- *An unbroken trajectory stopped above {lean}`r` is an unbroken half-trajectory.* -/
 private theorem morseStopRecord_mem_morseUnstableRecords (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0)
     (hr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0) (hxr : x ≠ r)
     (hρ : ρ ∈ hX.morseTrajectoryRecords x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c)) {τ : ℝ}
@@ -208,8 +217,8 @@ private theorem morseStopRecord_mem_morseUnstableRecords (hx : mfderiv 𝓘(ℝ,
   rw [morseStopRecord_snd_apply, Set.domRestrict_apply, ← hv, hs, horb]
 
 include hf hdense hρ in
-/-- **A broken trajectory contains the upper level points of the orbits of its recorded
-points.** -/
+/-- *A broken trajectory contains the upper level points of the orbits of its recorded
+points.* -/
 private theorem morseLevelPoint_upperLevelPoint_flow_apply
     (hc : ∀ i (y : criticalPoints 𝓘(ℝ, E) f), c i ≠ f y) (j : c ⁻¹' Ioo (f r) (f x)) (t a : ℝ) :
     hX.morseLevelPoint x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ρ
@@ -220,9 +229,9 @@ private theorem morseLevelPoint_upperLevelPoint_flow_apply
 
 end Stop
 
-/-- **A point of a trajectory on a level of the family is the reading of its record.** A point `q`
-of a trajectory from `p` to `r` on the level `c j` is the point on `c j` of the record of that
-trajectory in the trajectory space `L(p, r)`. -/
+/-- *A point of a trajectory on a level of the family is the reading of its record.* A point
+{lean}`q` of a trajectory from {lean}`p` to {lean}`r` on the level {lean}`c j` is the point on
+{lean}`c j` of the record of that trajectory in the trajectory space $`L(p, r)`. -/
 private theorem exists_mem_morseTrajectoryRecords_apply_eq {p r : criticalPoints 𝓘(ℝ, E) f}
     {j : c ⁻¹' Ioo (f r) (f p)} {q : M} (hq : q ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r)
     (hqj : f q = c j) :
@@ -244,16 +253,16 @@ private theorem exists_mem_morseTrajectoryRecords_apply_eq {p r : criticalPoints
 variable {hX} (hf : IsMorse 𝓘(ℝ, E) f) (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
 include hf in
-/-- **The Latour cell of a critical point of index `0` is its trivial half-trajectory.** -/
+/-- *The Latour cell of a critical point of index $`0` is its trivial half-trajectory.* -/
 private theorem coe_eq_of_manifoldMorseIndex_eq_zero {r : criticalPoints 𝓘(ℝ, E) f}
     (hr : manifoldMorseIndex 𝓘(ℝ, E) f r = 0) (u : hX.morseLatourCell c r) :
     (u : M × (c ⁻¹' Iio (f r) → M)) = ((r : M), fun _ ↦ (r : M)) :=
   (hX.morseLatourCell_eq_singleton_of_manifoldMorseIndex_eq_zero hf
     (mem_criticalPoints_iff_mfderiv_eq_zero.1 r.property) hr).subset u.property
 
-/-- **An unbroken trajectory into `z` meets the stable set of no other critical point.** If a
-recorded point of an unbroken trajectory from `p` to `z` lies in the stable set of `r`, then
-`r = z`. -/
+/-- *An unbroken trajectory into {lean}`z` meets the stable set of no other critical point.* If a
+recorded point of an unbroken trajectory from {lean}`p` to {lean}`z` lies in the stable set of
+{lean}`r`, then $`r = z`. -/
 private theorem eq_of_apply_mem_stableSet {p z r : criticalPoints 𝓘(ℝ, E) f}
     {a : hX.morseBrokenTrajectorySpace c p z} (ha : a ∉ hX.morseBrokenTrajectorySpaceBoundary c p z)
     (j : c ⁻¹' Ioo (f z) (f p)) (hS : (a : c ⁻¹' Ioo (f z) (f p) → M) j ∈ hX.flow.stableSet r) :
@@ -267,9 +276,10 @@ private theorem eq_of_apply_mem_stableSet {p z r : criticalPoints 𝓘(ℝ, E) f
     ((Flow.apply_mem_stableSet_iff _ t).2 hy₀.2)
 
 include hf hc in
-/-- **Following a broken trajectory into a sink and staying there is stopping it at the sink.** If
-`r` has index `0`, its Latour cell is a single point, and the composite of a broken trajectory `ρ`
-from `x` to `r` with it is `ρ` stopped at the level of `r`. -/
+/-- *Following a broken trajectory into a sink and staying there is stopping it at the sink.* If
+{lean}`r` has index $`0`, its Latour cell is a single point, and the composite of a broken
+trajectory {lean}`ρ` from {lean}`x` to {lean}`r` with it is {lean}`ρ` stopped at the level of
+{lean}`r`. -/
 private theorem coe_morseLatourCellComp_eq_morseStopRecord {x r : criticalPoints 𝓘(ℝ, E) f}
     (hr : manifoldMorseIndex 𝓘(ℝ, E) f r = 0) (hdense : Ioo (f r) (f x) ⊆ closure (range c))
     (ρ : hX.morseBrokenTrajectorySpace c x r) (u : hX.morseLatourCell c r) :
@@ -281,10 +291,10 @@ private theorem coe_morseLatourCellComp_eq_morseStopRecord {x r : criticalPoints
   exact hX.coe_morseLatourCellComp_morseLatourCellBase hc hf hdense ρ
 
 include hf hc in
-/-- **An unbroken half-trajectory into `r` is an unbroken trajectory stopped above `r`.** If the
-end of an unbroken half-trajectory `w` leaving `x` lies below a level `c j₂` of the family, and its
-reading on `c j₂` lies in the stable set of `r`, then `w` is the trajectory from `x` to `r` through
-its end, stopped at its end. -/
+/-- *An unbroken half-trajectory into {lean}`r` is an unbroken trajectory stopped above {lean}`r`.*
+If the end of an unbroken half-trajectory {lean}`w` leaving {lean}`x` lies below a level
+{lean}`c j₂` of the family, and its reading on {lean}`c j₂` lies in the stable set of {lean}`r`,
+then {lean}`w` is the trajectory from {lean}`x` to {lean}`r` through its end, stopped at its end. -/
 private theorem exists_morseStopRecord_eq_of_mem_morseUnstableRecords
     {x r : criticalPoints 𝓘(ℝ, E) f}
     (hdense : Ioo (f r) (f x) ⊆ closure (range c)) {j₁ j₂ : c ⁻¹' Ioo (f r) (f x)}
@@ -315,11 +325,13 @@ private theorem exists_morseStopRecord_eq_of_mem_morseUnstableRecords
     exact hX.morseLevelPoint_upperLevelPoint_flow_apply hf hdense hρB hc j₁ s₁ _
 
 include hf hc in
-/-- **A trajectory into a critical point `z` of the gap followed by an unbroken half-trajectory
-into `r` is a broken trajectory stopped above `r`.** Let `c j₂ < f z < c j₁`, let `a` be an unbroken
-trajectory from `x` to `z`, and `b` an unbroken half-trajectory leaving `z` whose end lies below
-`c j₂` and whose reading on `c j₂` lies in the stable set of `r`. Then `a` followed by `b` is the
-broken trajectory from `x` through `z` to `r` that continues `b`, stopped at the end of `b`. -/
+/-- *A trajectory into a critical point {lean}`z` of the gap followed by an unbroken half-trajectory
+into {lean}`r` is a broken trajectory stopped above {lean}`r`.* Let $`c j_2 < f z < c j_1`, let
+{lean}`a` be an unbroken trajectory from {lean}`x` to {lean}`z`, and {lean}`b` an unbroken
+half-trajectory leaving {lean}`z` whose end lies below {lean}`c j₂` and whose reading on
+{lean}`c j₂` lies in the stable set of {lean}`r`. Then {lean}`a` followed by {lean}`b` is the broken
+trajectory from {lean}`x` through {lean}`z` to {lean}`r` that continues {lean}`b`, stopped at the
+end of {lean}`b`. -/
 private theorem exists_morseStopRecord_eq_morseLatourCellComp {x z r : criticalPoints 𝓘(ℝ, E) f}
     (hdense : Ioo (f r) (f x) ⊆ closure (range c)) {j₁ j₂ : c ⁻¹' Ioo (f r) (f x)}
     (h₁ : f z < c j₁) (h₂ : c j₂ < f z) {a : hX.morseBrokenTrajectorySpace c x z}
@@ -377,10 +389,10 @@ private theorem exists_morseStopRecord_eq_morseLatourCellComp {x z r : criticalP
     exact hX.morseLevelPoint_flow_apply hf hdense hρB hc j₁ _
 
 include hf hc in
-/-- **A trajectory into `r` followed by the stay at `r`.** If the first break of a point of the
-Latour cell of `x` lies at a critical point `z` below a level `c j₂` and its reading on `c j₂` lies
-in the stable set of `r`, a critical point of index `0`, then `z = r`, and the point is its
-trajectory stopped at `r`. -/
+/-- *A trajectory into {lean}`r` followed by the stay at {lean}`r`.* If the first break of a point
+of the Latour cell of {lean}`x` lies at a critical point {lean}`z` below a level {lean}`c j₂` and
+its reading on {lean}`c j₂` lies in the stable set of {lean}`r`, a critical point of index $`0`,
+then $`z = r`, and the point is its trajectory stopped at {lean}`r`. -/
 private theorem exists_morseStopRecord_eq_of_lt {x z r : criticalPoints 𝓘(ℝ, E) f}
     (hr : manifoldMorseIndex 𝓘(ℝ, E) f r = 0) (hdense : Ioo (f r) (f x) ⊆ closure (range c))
     {j₂ : c ⁻¹' Ioo (f r) (f x)} (h₂ : f z < c j₂) {a : hX.morseBrokenTrajectorySpace c x z}
@@ -410,11 +422,12 @@ namespace IsMorseSmale
 variable (h : hX.IsMorseSmale)
 
 include h hf in
-/-- **A broken trajectory stopped below its break is broken.** Let `ind x = ind r + 2` and let the
-levels `c j₂ < c j₁` separate the critical values strictly between `f r` and `f x` from `f r` and
-`f x`. Stopped at a level below `c j₂`, a broken trajectory from `x` to `r` that is not unbroken is
-not an unbroken half-trajectory: its point on `c j₁` runs into the critical point at which it
-breaks, above `c j₂`. -/
+/-- *A broken trajectory stopped below its break is broken.* Let
+$`\operatorname{ind}(x) = \operatorname{ind}(r) + 2` and let the levels {lean}`c j₂ < c j₁` separate
+the critical values strictly between {lean}`f r` and {lean}`f x` from {lean}`f r` and {lean}`f x`.
+Stopped at a level below {lean}`c j₂`, a broken trajectory from {lean}`x` to {lean}`r` that is not
+unbroken is not an unbroken half-trajectory: its point on {lean}`c j₁` runs into the critical point
+at which it breaks, above {lean}`c j₂`. -/
 private theorem morseStopRecord_notMem_morseUnstableRecords {x r : criticalPoints 𝓘(ℝ, E) f}
     (hdense : Ioo (f r) (f x) ⊆ closure (range c))
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f r + 2)
@@ -443,10 +456,12 @@ private theorem morseStopRecord_notMem_morseUnstableRecords {x r : criticalPoint
 
 
 include h hf hc in
-/-- **A trajectory into a critical point `z` of the gap followed by a half-trajectory into `r`.**
-Let `ind x = 2`, let `r` have index `0`, and let `c j₂ < f z < c j₁`. If a trajectory from `x` to
-`z` followed by a half-trajectory leaving `z` ends below `c j₂` and reads a point of the stable set
-of `r` on `c j₂`, it is a broken trajectory from `x` to `r` stopped at the level of its end. -/
+/-- *A trajectory into a critical point {lean}`z` of the gap followed by a half-trajectory into
+{lean}`r`.* Let $`\operatorname{ind}(x) = 2`, let {lean}`r` have index $`0`, and let
+$`c j_2 < f z < c j_1`. If a trajectory from {lean}`x` to {lean}`z` followed by a half-trajectory
+leaving {lean}`z` ends below {lean}`c j₂` and reads a point of the stable set of {lean}`r` on
+{lean}`c j₂`, it is a broken trajectory from {lean}`x` to {lean}`r` stopped at the level of its end.
+-/
 private theorem exists_morseStopRecord_eq_of_gt {x z r : criticalPoints 𝓘(ℝ, E) f}
     (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 2) (hr : manifoldMorseIndex 𝓘(ℝ, E) f r = 0)
     (hdense : Ioo (f r) (f x) ⊆ closure (range c)) {j₁ j₂ : c ⁻¹' Ioo (f r) (f x)}
@@ -493,12 +508,13 @@ private theorem exists_morseStopRecord_eq_of_gt {x z r : criticalPoints 𝓘(ℝ
   exact he.symm
 
 include h hf hc in
-/-- **Near the corner, every point of an index-two Latour cell is a broken trajectory into `r`
-stopped at its end.** Let `ind x = 2`, let `r` have index `0`, and let `c j₂ < c j₁` be levels
-between `f r` and `f x`. A point `w` of the Latour cell of `x` whose end lies below `c j₂`, whose
-reading on `c j₁` is not that of a half-trajectory breaking above `c j₁`, and whose reading on
-`c j₂` lies in the stable set of `r`, is some broken trajectory `ρ` from `x` to `r` stopped at the
-level of its end. -/
+/-- *Near the corner, every point of an index-two Latour cell is a broken trajectory into {lean}`r`
+stopped at its end.* Let $`\operatorname{ind}(x) = 2`, let {lean}`r` have index $`0`, and let
+{lean}`c j₂ < c j₁` be levels between {lean}`f r` and {lean}`f x`. A point {lean}`w` of the Latour
+cell of {lean}`x` whose end lies below {lean}`c j₂`, whose reading on {lean}`c j₁` is not that of a
+half-trajectory breaking above {lean}`c j₁`, and whose reading on {lean}`c j₂` lies in the stable
+set of {lean}`r`, is some broken trajectory $`\rho` from {lean}`x` to {lean}`r` stopped at the level
+of its end. -/
 private theorem exists_morseStopRecord_eq {x r : criticalPoints 𝓘(ℝ, E) f}
     (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 2) (hr : manifoldMorseIndex 𝓘(ℝ, E) f r = 0)
     (hdense : Ioo (f r) (f x) ⊆ closure (range c)) {j₁ j₂ : c ⁻¹' Ioo (f r) (f x)}
@@ -524,8 +540,8 @@ private theorem exists_morseStopRecord_eq {x r : criticalPoints 𝓘(ℝ, E) f}
   · exact hX.exists_morseStopRecord_eq_of_lt hf hc hr hdense h2 ha b hwS
 
 include h hf hc in
-/-- **Near a broken trajectory, an index-two trajectory space is a half-open arc**, the collar of
-its boundary at that trajectory: an open embedding `g : [0, 1) → L(x, r)` with `g 0 = β`, whose
+/-- *Near a broken trajectory, an index-two trajectory space is a half-open arc*, the collar of its
+boundary at that trajectory: an open embedding $`g : [0, 1) \to L(x, r)` with $`g 0 = \beta`, whose
 points of positive parameter are unbroken. -/
 private theorem exists_isOpenEmbedding_arc [Countable ι]
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
@@ -551,12 +567,13 @@ private theorem exists_isOpenEmbedding_arc [Countable ι]
   exact hcol.apply_mem_range_iff.1 ⟨⟨_, hs⟩, rfl⟩
 
 include h hf hc in
-/-- **Near the corner, a Latour cell is cut out by readings on three levels.** Let `ind x = 2`, let
-`r` have index `0`, and let `β` be a broken trajectory from `x` to `r` whose points on the levels
-`c j₂ < c j₁` lie in `W^u(x)` and in `W^s(r)`. Let `V` be a set of trajectories from `x` to `r`
-containing every trajectory whose readings on the two levels lie in an open set `P` containing the
-readings of `β`. Then the points of the Latour cell of `x` near `β` stopped at `r` are the
-trajectories of `V` stopped at their ends. -/
+/-- *Near the corner, a Latour cell is cut out by readings on three levels.* Let
+$`\operatorname{ind}(x) = 2`, let {lean}`r` have index $`0`, and let {lean}`β` be a broken
+trajectory from {lean}`x` to {lean}`r` whose points on the levels {lean}`c j₂ < c j₁` lie in
+$`W^u(x)` and in $`W^s(r)`. Let {lean}`V` be a set of trajectories from {lean}`x` to {lean}`r`
+containing every trajectory whose readings on the two levels lie in an open set {lean}`P` containing
+the readings of {lean}`β`. Then the points of the Latour cell of {lean}`x` near {lean}`β` stopped at
+{lean}`r` are the trajectories of {lean}`V` stopped at their ends. -/
 private theorem exists_isOpen_forall_exists_morseStopRecord_eq [Countable ι]
     {x r : criticalPoints 𝓘(ℝ, E) f} (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 2)
     (hr : manifoldMorseIndex 𝓘(ℝ, E) f r = 0) (hdense : Ioo (f r) (f x) ⊆ closure (range c))
@@ -620,10 +637,11 @@ private theorem exists_isOpen_forall_exists_morseStopRecord_eq [Countable ι]
 
 
 include h hf in
-/-- **Along an arc out of a broken trajectory, a stopped record is unbroken exactly off the two
-faces.** Let `g` be a half-open arc of trajectories from `x` to `r` starting at a broken one, with
-its other points unbroken. Stopped at a level `τ` below `c j₂`, the trajectory `g s` is an unbroken
-half-trajectory exactly when `s ≠ 0` and `τ ≠ f r`. -/
+/-- *Along an arc out of a broken trajectory, a stopped record is unbroken exactly off the two
+faces.* Let {lean}`g` be a half-open arc of trajectories from {lean}`x` to {lean}`r` starting at a
+broken one, with its other points unbroken. Stopped at a level {lean}`τ` below {lean}`c j₂`, the
+trajectory {lean}`g s` is an unbroken half-trajectory exactly when $`s \ne 0` and {lean}`τ ≠ f r`.
+-/
 private theorem morseStopRecord_mem_morseUnstableRecords_iff {x r : criticalPoints 𝓘(ℝ, E) f}
     (hdense : Ioo (f r) (f x) ⊆ closure (range c))
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f r + 2)
@@ -654,12 +672,14 @@ private theorem morseStopRecord_mem_morseUnstableRecords_iff {x r : criticalPoin
 
 
 include h hf hc in
-/-- **The arc out of a broken trajectory, read on two levels.** Let `ind x = ind r + 2` and let `β`
-be a broken trajectory from `x` to `r`. There are levels `c j₂ < c j₁` separating the critical
-values strictly between `f r` and `f x` from `f r` and `f x`, on which `β` reads points of `W^u(x)`
-and of `W^s(r)`; a half-open arc `g` out of `β` in `L(x, r)` whose other points are unbroken and
-whose readings on the two levels form an embedding; and an open set `P` of pairs containing the
-readings of `β` such that every trajectory from `x` to `r` with readings in `P` lies on the arc. -/
+/-- *The arc out of a broken trajectory, read on two levels.* Let
+$`\operatorname{ind}(x) = \operatorname{ind}(r) + 2` and let {lean}`β` be a broken trajectory from
+{lean}`x` to {lean}`r`. There are levels $`c j_2 < c j_1` separating the critical values strictly
+between {lean}`f r` and {lean}`f x` from {lean}`f r` and {lean}`f x`, on which {lean}`β` reads
+points of $`W^u(x)` and of $`W^s(r)`; a half-open arc $`g` out of {lean}`β` in $`L(x, r)` whose
+other points are unbroken and whose readings on the two levels form an embedding; and an open set
+$`P` of pairs containing the readings of {lean}`β` such that every trajectory from {lean}`x` to
+{lean}`r` with readings in $`P` lies on the arc. -/
 private theorem exists_arc_readings [Countable ι]
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
     {x r : criticalPoints 𝓘(ℝ, E) f}
@@ -714,12 +734,13 @@ private theorem exists_arc_readings [Countable ι]
     rwa [← Ψ.injective he]
 
 include h hf in
-/-- **The corner chart near the corner.** Let `g` be a half-open arc of trajectories from `x` to `r`
-out of a broken one, with its other points unbroken and injective readings on the levels
-`c j₂ < c j₁`, and let every point of a set `O` of the Latour cell of `x` be a point of the arc
-stopped at a level in `[f r, c j₂)`. Then the corner chart reads a point of the arc stopped at `τ`
-as its parameter and `τ - f r`, and on `O` it is continuous and injective, with nonnegative
-coordinates, the boundary of the Latour cell being where one of them vanishes. -/
+/-- *The corner chart near the corner.* Let {lean}`g` be a half-open arc of trajectories from
+{lean}`x` to {lean}`r` out of a broken one, with its other points unbroken and injective readings on
+the levels {lean}`c j₂ < c j₁`, and let every point of a set {lean}`O` of the Latour cell of
+{lean}`x` be a point of the arc stopped at a level in $`[f r, c j_2)`. Then the corner chart reads a
+point of the arc stopped at $`\tau` as its parameter and $`\tau - f r`, and on {lean}`O` it is
+continuous and injective, with nonnegative coordinates, the boundary of the Latour cell being where
+one of them vanishes. -/
 private theorem cornerReading_quadrant {x r : criticalPoints 𝓘(ℝ, E) f}
     (hdense : Ioo (f r) (f x) ⊆ closure (range c))
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f r + 2)
@@ -782,11 +803,12 @@ private theorem cornerReading_quadrant {x r : criticalPoints 𝓘(ℝ, E) f}
     simp only [ne_eq, not_and_or, not_not, sub_eq_zero]
 
 include hf in
-/-- **The arc stopped at levels just above `f r` approaches the corner.** For an arc `g` of broken
-trajectories from `x` to `r`, whose members of positive parameter stopped strictly between `f r` and
-`τ₀` are points of the Latour cell, there is a family `Λ` of points of the Latour cell tending to
-the first member stopped at `r` from the open quadrant, which near `0` is the member of parameter
-`p.1` stopped at the height `p.2.1` above `f r`. -/
+/-- *The arc stopped at levels just above {lean}`f r` approaches the corner.* For an arc {lean}`g`
+of broken trajectories from {lean}`x` to {lean}`r`, whose members of positive parameter stopped
+strictly between {lean}`f r` and {lean}`τ₀` are points of the Latour cell, there is a family
+$`\Lambda` of points of the Latour cell tending to the first member stopped at {lean}`r` from the
+open quadrant, which near $`0` is the member of parameter $`p_1` stopped at the height $`p_{2,1}`
+above {lean}`f r`. -/
 private theorem exists_tendsto_morseStopRecord {x r : M}
     (hdense : Ioo (f r) (f x) ⊆ closure (range c))
     {τ₀ : ℝ} (hτ₀ : f r < τ₀) {g : Ico (0 : ℝ) 1 → c ⁻¹' Ioo (f r) (f x) → M} (hg : Continuous g)
@@ -840,19 +862,20 @@ private theorem exists_tendsto_morseStopRecord {x r : M}
       simp only [clamp]; rw [min_eq_right hp.2.2.le, max_eq_right hp.1.1.le])]
 
 include h hf hc in
-/-- **The boundary of an index-two Latour cell is locally collared at its corners.** Let `x` be a
-critical point of index `2`, `a` a trajectory from `x` to a critical point `z`, `b` a trajectory
-from `z` to a critical point `r` (so `z` has index `1` and `r` index `0`), and `u` the point of the
-Latour cell of `r`. The corner `a ⋆ (b ⋆ u)` of the boundary `∂Ū(x)`, the half-trajectory that
-breaks at `z`, follows `b` and stops at `r`, has an open neighbourhood `U` in `∂Ū(x)` with a
-collar, an open embedding `U × [0, 1) → Ū(x)` which is the inclusion at depth `0` and meets the
-boundary only at depth `0`. This is the local collar of Brown's collaring theorem
-(`TauCeti.IsLocallyCollared`) at the corners.
+/-- *The boundary of an index-two Latour cell is locally collared at its corners.* Let {lean}`x` be
+a critical point of index $`2`, {lean}`a` a trajectory from {lean}`x` to a critical point {lean}`z`,
+{lean}`b` a trajectory from {lean}`z` to a critical point {lean}`r` (so {lean}`z` has index $`1` and
+{lean}`r` index $`0`), and {lean}`u` the point of the Latour cell of {lean}`r`. The corner
+$`a \star (b \star u)` of the boundary $`\partial \bar{U}(x)`, the half-trajectory that breaks at
+{lean}`z`, follows {lean}`b` and stops at {lean}`r`, has an open neighbourhood $`U` in
+$`\partial \bar{U}(x)` with a collar, an open embedding $`U \times [0, 1) \to \bar{U}(x)` which is
+the inclusion at depth $`0` and meets the boundary only at depth $`0`. This is the local collar of
+Brown's collaring theorem ({name}`TauCeti.IsLocallyCollared`) at the corners.
 
-Near the corner, `Ū(x)` is a quadrant. A point is read by the depth of its trajectory along the
-collar of `a ⋆ b` in the trajectory space `L(x, r)`, which vanishes on the face of `z`, and by the
-height of its end above `f r`, which vanishes on the face of `r`
-(`TauCeti.exists_isCollar_of_injOn_quadrant`). -/
+Near the corner, $`\bar{U}(x)` is a quadrant. A point is read by the depth of its trajectory along
+the collar of $`a \star b` in the trajectory space $`L(x, r)`, which vanishes on the face of
+{lean}`z`, and by the height of its end above {lean}`f r`, which vanishes on the face of {lean}`r`
+({name}`TauCeti.exists_isCollar_of_injOn_quadrant`). -/
 theorem exists_isCollar_morseLatourCellComp_morseLatourCellComp_of_manifoldMorseIndex_eq_two
     [Countable ι]
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))

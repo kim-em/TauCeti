@@ -8,53 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Distance
 import Mathlib.Algebra.Order.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian distance on an asymptotically Euclidean end
 
-Let `φ` be an asymptotically Euclidean end of order `t > 0` of a Riemannian manifold `M`. Its
-pulled-back metric coefficients `g_ij` tend to `δ_ij`, so the differential of `φ` is asymptotically
-an isometry: `‖dφ_x v‖` and `‖v‖` differ by at most `C ‖x‖ ^ (-t) ‖v‖`. Integrating this along
-paths shows that the Riemannian distance from any fixed point `p` of `M` to `φ x` is
-`‖x‖ (1 + o(1))` as `‖x‖ → ∞`.
+Let $`\varphi` be an asymptotically Euclidean end of order $`t > 0` of a Riemannian manifold $`M`.
+Its pulled-back metric coefficients $`g_{ij}` tend to $`\delta_{ij}`, so the differential of
+$`\varphi` is asymptotically an isometry: $`\|d\varphi_x v\|` and $`\|v\|` differ by at most
+$`C \|x\|^{-t} \|v\|`. Integrating this along paths shows that the Riemannian distance from any
+fixed point $`p` of $`M` to $`\varphi x` is $`\|x\| (1 + o(1))` as $`\|x\| \to \infty`.
 
-The upper bound comes from the radial segment of the end from a large sphere to `x`. The lower
-bound needs more care, since a path from `φ x` to `p` may leave the end and come back, and the
-image of the end is not known a priori to be closed in `M`. We follow such a path from `φ x` for as
-long as it stays in the image of the closed annulus `{b ≤ ‖y‖ ≤ 2 ‖x‖ - b}`, which is compact.
-While it does, it is the image of a curve in the annulus. If the differential of `φ` stretches
-vectors by at least `c > 0` there, the Euclidean displacement of that curve is at most `1 / c`
-times the Riemannian length, so a path shorter than `c (‖x‖ - b)` reaches neither boundary sphere
-of the annulus, and hence never leaves it. This continuity argument is the one Mathlib uses to
-show that the Riemannian distance induces the manifold topology.
+The upper bound comes from the radial segment of the end from a large sphere to $`x`. The lower
+bound needs more care, since a path from $`\varphi x` to $`p` may leave the end and come back, and
+the image of the end is not known a priori to be closed in $`M`. We follow such a path from
+$`\varphi x` for as long as it stays in the image of the closed annulus
+$`\{b \le \|y\| \le 2 \|x\| - b\}`, which is compact. While it does, it is the image of a curve in
+the annulus. If the differential of $`\varphi` stretches vectors by at least $`c > 0` there, the
+Euclidean displacement of that curve is at most $`1 / c` times the Riemannian length, so a path
+shorter than $`c (\|x\| - b)` reaches neither boundary sphere of the annulus, and hence never leaves
+it. This continuity argument is the one Mathlib uses to show that the Riemannian distance induces
+the manifold topology.
 
-In particular the end goes off to infinity in `M`: on a Riemannian manifold whose distance is a
-metric, `φ` tends to infinity along the cobounded filter of `ℝⁿ`.
+In particular the end goes off to infinity in $`M`: on a Riemannian manifold whose distance is a
+metric, $`\varphi` tends to infinity along the cobounded filter of $`\mathbb{R}^n`.
 
 ## Main results
 
-* `TauCeti.IsAsymptoticallyEuclideanEnd.exists_abs_norm_mfderiv_sub_norm_le`: the differential of
-  an end of order `t` distorts lengths by at most `C ‖x‖ ^ (-t)`;
-  `TauCeti.IsAsymptoticallyEuclideanEnd.eventually_abs_norm_mfderiv_sub_norm_le` is its
-  consequence for `t > 0`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.ofReal_mul_sub_le_riemannianEDist`: if the differential
-  stretches vectors by at least `c ≥ 0` outside the ball of radius `a`, then the Riemannian
-  distance from `φ x` to a point outside the image of that exterior is at least `c (‖x‖ - a)`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.dist_le_of_norm_mfderiv_le`: the distance between the
-  images of the endpoints of a segment in the exterior is at most the maximal length of the
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.exists_abs_norm_mfderiv_sub_norm_le`: the
+  differential of an end of order $`t` distorts lengths by at most $`C \|x\|^{-t}`;
+  {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.eventually_abs_norm_mfderiv_sub_norm_le` is its
+  consequence for $`t > 0`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.ofReal_mul_sub_le_riemannianEDist`: if the
+  differential stretches vectors by at least $`c \ge 0` outside the ball of radius $`a`, then the
+  Riemannian distance from $`\varphi x` to a point outside the image of that exterior is at least
+  $`c (\|x\| - a)`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.dist_le_of_norm_mfderiv_le`: the distance between
+  the images of the endpoints of a segment in the exterior is at most the maximal length of the
   differential applied to the segment's direction.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.isLittleO_dist_sub_norm`: for `t > 0` and every point `p`,
-  `d(p, φ x) = ‖x‖ + o(‖x‖)` as `‖x‖ → ∞`, and
-  `TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_dist_div_norm`: `d(p, φ x) / ‖x‖ → 1`.
-* `TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_cobounded`: for `t > 0`, `φ x` tends to infinity
-  in `M` as `‖x‖ → ∞`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.isLittleO_dist_sub_norm`: for $`t > 0` and every
+  point $`p`, $`d(p, \varphi x) = \|x\| + o(\|x\|)` as $`\|x\| \to \infty`, and
+  {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_dist_div_norm`:
+  $`d(p, \varphi x) / \|x\| \to 1`.
+* {forward}`TauCeti.IsAsymptoticallyEuclideanEnd.tendsto_cobounded`: for $`t > 0`, $`\varphi x`
+  tends to infinity in $`M` as $`\|x\| \to \infty`.
 
 ## References
 
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
-* `Mathlib/Geometry/Manifold/Riemannian/Basic.lean` (S. Gouëzel),
-  `setOfPred_riemannianEDist_lt_subset_nhds`: the continuity argument showing that a short path
-  cannot leave a coordinate neighbourhood, adapted here to annuli of an end.
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §8 and §9.
+* {module}`Mathlib.Geometry.Manifold.Riemannian.Basic` (S. Gouëzel),
+  {name}`setOfPred_riemannianEDist_lt_subset_nhds`: the continuity argument showing that a short
+  path cannot leave a coordinate neighbourhood, adapted here to annuli of an end.
 -/
 
 public section
@@ -78,9 +84,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 /-! ### The differential of an end is asymptotically isometric -/
 
-/-- The differential of an asymptotically Euclidean end of order `t` changes the length of a
-vector `v` at `x` by at most `C ‖x‖ ^ (-t) ‖v‖`: the squared lengths differ by the quadratic form
-of `g_ij - δ_ij`, whose entries are `O(‖x‖ ^ (-t))`. -/
+/-- The differential of an asymptotically Euclidean end of order {lean}`t` changes the length of a
+vector $`v` at $`x` by at most $`C \|x\|^{-t} \|v\|`: the squared lengths differ by the quadratic
+form of $`g_{ij} - \delta_{ij}`, whose entries are $`O(\|x\|^{-t})`. -/
 theorem exists_abs_norm_mfderiv_sub_norm_le (h : IsAsymptoticallyEuclideanEnd I t R φ) :
     ∃ C, ∀ x ∈ (closedBall (0 : EuclideanSpace ℝ (Fin n)) R)ᶜ, ∀ v : EuclideanSpace ℝ (Fin n),
       |‖mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I φ x v‖ - ‖v‖| ≤ C * ‖x‖ ^ (-t) * ‖v‖ := by
@@ -131,7 +137,7 @@ theorem exists_abs_norm_mfderiv_sub_norm_le (h : IsAsymptoticallyEuclideanEnd I 
   · nlinarith [abs_nonneg (‖L v‖ - ‖v‖)]
 
 /-- On an asymptotically Euclidean end of positive order, the differential changes lengths by at
-most any prescribed proportion `ε > 0` far enough out. -/
+most any prescribed proportion $`\varepsilon > 0` far enough out. -/
 theorem eventually_abs_norm_mfderiv_sub_norm_le (h : IsAsymptoticallyEuclideanEnd I t R φ)
     (ht : 0 < t) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x in cobounded (EuclideanSpace ℝ (Fin n)), ∀ v : EuclideanSpace ℝ (Fin n),
@@ -149,10 +155,10 @@ theorem eventually_abs_norm_mfderiv_sub_norm_le (h : IsAsymptoticallyEuclideanEn
 
 variable [IsManifold I ∞ M]
 
-/-- A path from `φ x` that stays in the image of the closed annulus `b ≤ ‖y‖ ≤ 2 ‖x‖ - b`, on which
-the differential of `φ` stretches vectors by at least `c > 0`, and that is shorter than
-`c (‖x‖ - b)`, ends in the image of the open annulus: its coordinates have moved by less than
-`‖x‖ - b`. -/
+/-- A path from {lean}`φ x` that stays in the image of the closed annulus
+$`b \le \|y\| \le 2 \|x\| - b`, on which the differential of {lean}`φ` stretches vectors by at least
+$`c > 0`, and that is shorter than $`c (\|x\| - b)`, ends in the image of the open annulus: its
+coordinates have moved by less than $`\|x\| - b`. -/
 private theorem mem_image_annulus_of_pathELength_lt (h : IsAsymptoticallyEuclideanEnd I t R φ)
     {b c : ℝ} {x : EuclideanSpace ℝ (Fin n)} (hb : R < b) (hbx : b < ‖x‖) (hc0 : 0 < c)
     (hc : ∀ y ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (2 * ‖x‖ - b) \ ball 0 b,
@@ -197,9 +203,9 @@ private theorem mem_image_annulus_of_pathELength_lt (h : IsAsymptoticallyEuclide
   · rw [mem_closedBall_zero_iff, not_le]
     linarith [norm_sub_norm_le x (ψ (γ s)), norm_sub_rev (ψ (γ s)) x]
 
-/-- The lower bound for one annulus `b ≤ ‖y‖ ≤ 2 ‖x‖ - b`, `a < b < ‖x‖`: a path from `φ x` that
-is shorter than `c (‖x‖ - b)` stays in the image of the annulus, so it cannot reach a point
-outside the image of the exterior of the ball of radius `a`. -/
+/-- The lower bound for one annulus $`b \le \|y\| \le 2 \|x\| - b`, $`a < b < \|x\|`: a path from
+{lean}`φ x` that is shorter than $`c (\|x\| - b)` stays in the image of the annulus, so it cannot
+reach a point outside the image of the exterior of the ball of radius {lean}`a`. -/
 private theorem ofReal_mul_sub_le_riemannianEDist_of_lt [T2Space M]
     (h : IsAsymptoticallyEuclideanEnd I t R φ) {a b c : ℝ} (ha : R ≤ a) (hab : a < b)
     (hc : ∀ y ∈ (closedBall (0 : EuclideanSpace ℝ (Fin n)) a)ᶜ, ∀ v : EuclideanSpace ℝ (Fin n),
@@ -245,12 +251,12 @@ private theorem ofReal_mul_sub_le_riemannianEDist_of_lt [T2Space M]
     ((hγ.continuousOn s ⟨hs.1, hs.2.le⟩).preimage_mem_nhdsWithin (hVo.mem_nhds hsU)))
     (preimage_mono (image_mono hUS))
 
-/-- **The Riemannian distance grows at least linearly along an end.** If the differential of an
-asymptotically Euclidean end stretches vectors by at least the factor `c ≥ 0` outside the ball
-of radius `a ≥ R`, then the Riemannian distance from `φ x` to any point `p` outside the image of
-that exterior is at least `c (‖x‖ - a)`. The point `p` may lie outside the end altogether, and
-the paths from `φ x` to `p` may leave the end. Every `p` satisfies the hypothesis for all large
-`a`, by `eventually_notMem_image_compl_closedBall`. -/
+/-- *The Riemannian distance grows at least linearly along an end.* If the differential of an
+asymptotically Euclidean end stretches vectors by at least the factor $`c \ge 0` outside the ball of
+radius $`a \ge R`, then the Riemannian distance from {lean}`φ x` to any point {lean}`p` outside the
+image of that exterior is at least $`c (\|x\| - a)`. The point {lean}`p` may lie outside the end
+altogether, and the paths from {lean}`φ x` to {lean}`p` may leave the end. Every {lean}`p` satisfies
+the hypothesis for all large {lean}`a`, by {name}`eventually_notMem_image_compl_closedBall`. -/
 theorem ofReal_mul_sub_le_riemannianEDist [T2Space M] (h : IsAsymptoticallyEuclideanEnd I t R φ)
     {a c : ℝ} (ha : R ≤ a) (hc0 : 0 ≤ c)
     (hc : ∀ y ∈ (closedBall (0 : EuclideanSpace ℝ (Fin n)) a)ᶜ, ∀ v : EuclideanSpace ℝ (Fin n),
@@ -277,8 +283,8 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M] [IsManifold I ∞ M]
   {φ : EuclideanSpace ℝ (Fin n) → M}
 
-/-- The lower half of the asymptotics: for `0 < ε ≤ 1`, the distance from a fixed point is at
-least `(1 - ε) ‖x‖` up to an additive constant. -/
+/-- The lower half of the asymptotics: for $`0 < \varepsilon \le 1`, the distance from a fixed point
+is at least $`(1 - \varepsilon) \|x\|` up to an additive constant. -/
 private theorem exists_sub_le_dist (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t)
     (p : M) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∃ K, ∀ x, (1 - ε) * ‖x‖ - K ≤ dist p (φ x) := by
@@ -300,9 +306,10 @@ private theorem exists_sub_le_dist (h : IsAsymptoticallyEuclideanEnd I t R φ) (
   linarith [mul_sub (1 - ε) ‖x‖ a]
 
 omit [IsManifold I ∞ M] in
-/-- **Distance along a segment of an end.** If the segment from `x` to `y` lies in the exterior
-`{z : R < ‖z‖}` of an end, and at each of its points the differential of the end maps `y - x` to a
-vector of length at most `K`, then `φ x` and `φ y` are at distance at most `K` in `M`. -/
+/-- *Distance along a segment of an end.* If the segment from {lean}`x` to {lean}`y` lies in the
+exterior {lean}`{z : EuclideanSpace ℝ (Fin n) | R < ‖z‖}` of an end, and at each of its points the
+differential of the end maps $`y - x` to a vector of length at most {lean}`K`, then {lean}`φ x` and
+{lean}`φ y` are at distance at most {lean}`K` in {lean}`M`. -/
 theorem dist_le_of_norm_mfderiv_le (h : IsAsymptoticallyEuclideanEnd I t R φ)
     {x y : EuclideanSpace ℝ (Fin n)} {K : ℝ} (hseg : segment ℝ x y ⊆ (closedBall 0 R)ᶜ)
     (hK : ∀ z ∈ segment ℝ x y, ‖mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I φ z (y - x)‖ ≤ K) :
@@ -313,8 +320,8 @@ theorem dist_le_of_norm_mfderiv_le (h : IsAsymptoticallyEuclideanEnd I t R φ)
         (hseg hz))).of_le (by simp)) hK)
 
 omit [IsManifold I ∞ M] in
-/-- The upper half of the asymptotics: for `ε > 0`, the distance from a fixed point is at most
-`(1 + ε) ‖x‖` up to an additive constant, outside a large ball. -/
+/-- The upper half of the asymptotics: for $`\varepsilon > 0`, the distance from a fixed point is at
+most $`(1 + \varepsilon) \|x\|` up to an additive constant, outside a large ball. -/
 private theorem exists_dist_le (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) (p : M)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ a K, ∀ x, a < ‖x‖ → dist p (φ x) ≤ (1 + ε) * ‖x‖ + K := by
@@ -361,8 +368,9 @@ private theorem exists_dist_le (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht :
   have hKx : dist p (φ x₀) ≤ K := (Real.le_norm_self _).trans (hK x₀ (by simp [hx₀]))
   linarith [dist_triangle p (φ x₀) (φ x), mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + ε) ha0.le]
 
-/-- **The Riemannian distance along an end.** On an asymptotically Euclidean end of positive
-order, the distance from any fixed point `p` to `φ x` is `‖x‖ + o(‖x‖)` as `‖x‖ → ∞`. -/
+/-- *The Riemannian distance along an end.* On an asymptotically Euclidean end of positive order,
+the distance from any fixed point {lean}`p` to $`\varphi x` is $`\|x\| + o(\|x\|)` as
+$`\|x\| \to \infty`. -/
 theorem isLittleO_dist_sub_norm (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) (p : M) :
     (fun x ↦ dist p (φ x) - ‖x‖) =o[cobounded (EuclideanSpace ℝ (Fin n))] (fun x ↦ ‖x‖) := by
   refine Asymptotics.IsLittleO.of_bound fun δ hδ ↦ ?_
@@ -381,7 +389,7 @@ theorem isLittleO_dist_sub_norm (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht 
   constructor <;> nlinarith [le_max_left K₁ K₂, le_max_right K₁ K₂]
 
 /-- On an asymptotically Euclidean end of positive order, the ratio of the distance from any fixed
-point `p` to `φ x` and of `‖x‖` tends to `1` as `‖x‖ → ∞`. -/
+point {lean}`p` to $`\varphi x` and of $`\|x\|` tends to $`1` as $`\|x\| \to \infty`. -/
 theorem tendsto_dist_div_norm (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) (p : M) :
     Tendsto (fun x ↦ dist p (φ x) / ‖x‖) (cobounded (EuclideanSpace ℝ (Fin n))) (𝓝 1) := by
   have := ((h.isLittleO_dist_sub_norm ht p).tendsto_div_nhds_zero).const_add 1
@@ -391,8 +399,8 @@ theorem tendsto_dist_div_norm (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 
   rw [sub_div, div_self (by linarith : ‖x‖ ≠ 0)]
   ring
 
-/-- An asymptotically Euclidean end of positive order goes off to infinity in `M`: `φ x` leaves
-every bounded subset of `M` as `‖x‖ → ∞`. -/
+/-- An asymptotically Euclidean end of positive order goes off to infinity in {lean}`M`:
+$`\varphi x` leaves every bounded subset of {lean}`M` as $`\|x\| \to \infty`. -/
 theorem tendsto_cobounded (h : IsAsymptoticallyEuclideanEnd I t R φ) (ht : 0 < t) :
     Tendsto φ (cobounded (EuclideanSpace ℝ (Fin n))) (cobounded M) := by
   refine (tendsto_dist_left_atTop_iff (φ 0)).1 (tendsto_atTop_mono' _ ?_

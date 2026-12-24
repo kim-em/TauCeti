@@ -9,68 +9,75 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Manifold
 import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Existence
 import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic
 import TauCeti.Geometry.Manifold.Morse.Stable.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trajectories into a critical point of index `n - 1` from every critical point of index `n`
+# Trajectories into a critical point of index $`n - 1` from every critical point of index $`n`
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, and `X` a
-pseudo-gradient adapted to `f`. The unstable manifold `W^u(m)` of a critical point `m` of index
-`n` is an open subset of `M`
-(`TauCeti.IsAdaptedPseudoGradient.isOpen_unstableSet_of_manifoldMorseIndex_eq_finrank`), and
-that of a critical point of index `0` is the point itself
-(`TauCeti.IsAdaptedPseudoGradient.unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, and $`X` a
+pseudo-gradient adapted to $`f`. The unstable manifold $`W^u(m)` of a critical point $`m` of index
+$`n` is an open subset of $`M`
+({name}`TauCeti.IsAdaptedPseudoGradient.isOpen_unstableSet_of_manifoldMorseIndex_eq_finrank`), and
+that of a critical point of index $`0` is the point itself
+({name}`TauCeti.IsAdaptedPseudoGradient.unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero`).
 
-This file studies a critical point `q` of index `n - 1` when every other critical point has
-index `0` or `n`, as for the function `hᵤ² + t hᵥ` on the sphere, with two maxima, a saddle and a
-minimum. The question is which critical points of index `n` send a trajectory to `q`. The local
-theory does not decide it: the stable manifold `W^s(q)` is `q` together with two trajectories,
-and these may come from the same critical point of index `n`, as on the torus with one maximum.
-The answer here is global.
+This file studies a critical point $`q` of index $`n - 1` when every other critical point has index
+$`0` or $`n`, as for the function $`h_u^2 + t h_v` on the sphere, with two maxima, a saddle and a
+minimum. The question is which critical points of index $`n` send a trajectory to $`q`. The local
+theory does not decide it: the stable manifold $`W^s(q)` is $`q` together with two trajectories, and
+these may come from the same critical point of index $`n`, as on the torus with one maximum. The
+answer here is global.
 
-* **Near `q`**
-  (`TauCeti.IsAdaptedPseudoGradient.exists_mem_unstableSet_inter_stableSet_ne_of_mem_closure`). In a
-  Morse chart at `q` in which `X` is linear, there is a single coordinate `x` of positive weight,
-  and near `q` the unstable manifold `W^u(q)` is the hyperplane `x = 0`. Each of the two half-balls
-  `x > 0` and `x < 0` is connected and avoids `W^u(q)` and the other critical points, so it lies in
-  the union of the open unstable manifolds of the critical points of index `n`, and hence in a
-  single one of them
-  (`TauCeti.IsAdaptedPseudoGradient.subset_unstableSet_of_isPreconnected`). Its points on the
-  axis of `x` are points of `W^s(q)`. So if `q` lies in the closure of `W^u(m)`, then some
-  trajectory runs from `m` to `q`.
-* **Globally**
-  (`TauCeti.IsAdaptedPseudoGradient.exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected`).
-  Suppose that no trajectory runs from a critical point `m` of index `n` to `q`. Then `q` is not in
-  the closure of `W^u(m)`, and neither is any point of `W^u(q)`, since that closure is closed and
-  invariant under the flow. The unstable manifolds of the other critical points of index `n` are
-  open and disjoint from `W^u(m)`, and those of index `0` are points. So, away from the critical
-  points of index `0`, the closure of `W^u(m)` is `W^u(m)` itself: removing the critical points of
-  index `0` from `M` leaves the disjoint union of the open sets `W^u(m)` and the complement of its
-  closure. Both are nonempty, the second containing the points of `W^s(q)` other than `q`. So if
-  `M` minus its critical points of index `0` is connected, as it is for a sphere of dimension at
-  least two with a unique minimum, every critical point of index `n` sends a trajectory to `q`.
+* *Near $`q`*
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_unstableSet_inter_stableSet_ne_of_mem_closure`).
+  In a Morse chart at $`q` in which $`X` is linear, there is a single coordinate $`x` of positive
+  weight, and near $`q` the unstable manifold $`W^u(q)` is the hyperplane $`x = 0`. Each of the two
+  half-balls $`x > 0` and $`x < 0` is connected and avoids $`W^u(q)` and the other critical points,
+  so it lies in the union of the open unstable manifolds of the critical points of index $`n`, and
+  hence in a single one of them
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.subset_unstableSet_of_isPreconnected`). Its points on
+  the axis of $`x` are points of $`W^s(q)`. So if $`q` lies in the closure of $`W^u(m)`, then some
+  trajectory runs from $`m` to $`q`.
+* *Globally*
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected`).
+  Suppose that no trajectory runs from a critical point $`m` of index $`n` to $`q`. Then $`q` is not
+  in the closure of $`W^u(m)`, and neither is any point of $`W^u(q)`, since that closure is closed
+  and invariant under the flow. The unstable manifolds of the other critical points of index $`n`
+  are open and disjoint from $`W^u(m)`, and those of index $`0` are points. So, away from the
+  critical points of index $`0`, the closure of $`W^u(m)` is $`W^u(m)` itself: removing the critical
+  points of index $`0` from $`M` leaves the disjoint union of the open sets $`W^u(m)` and the
+  complement of its closure. Both are nonempty, the second containing the points of $`W^s(q)` other
+  than $`q`. So if $`M` minus its critical points of index $`0` is connected, as it is for a sphere
+  of dimension at least two with a unique minimum, every critical point of index $`n` sends a
+  trajectory to $`q`.
 
-When there are exactly two critical points of index `n`, the two trajectories into `q` therefore
-come one from each of them (`TauCeti.Geometry.Manifold.Morse.Boundary.OneTrajectory`). This is the
-trajectory count behind the Morse complex of the sphere with two maxima, where each maximum has
-boundary `±` the saddle.
+When there are exactly two critical points of index $`n`, the two trajectories into $`q` therefore
+come one from each of them
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.OneTrajectory`). This is the trajectory
+count behind the Morse complex of the sphere with two maxima, where each maximum has boundary $`\pm`
+the saddle.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `subset_unstableSet_of_isPreconnected`: a connected set covered by the unstable manifolds of
-  critical points of index `n` lies in one of them.
-* `exists_mem_unstableSet_inter_stableSet_ne_of_mem_closure`: if `q` lies in the closure of
-  `W^u(m)`, a trajectory runs from `m` to `q`.
-* `exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected`: every critical point of index `n`
-  sends a trajectory to `q` when `M` minus its critical points of index `0` is connected.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.subset_unstableSet_of_isPreconnected)}`subset_unstableSet_of_isPreconnected`:
+  a connected set covered by the unstable manifolds of critical points of index $`n` lies in one of
+  them.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_unstableSet_inter_stableSet_ne_of_mem_closure)}`exists_mem_unstableSet_inter_stableSet_ne_of_mem_closure`:
+  if $`q` lies in the closure of $`W^u(m)`, a trajectory runs from $`m` to $`q`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected)}`exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected`:
+  every critical point of index $`n` sends a trajectory to $`q` when $`M` minus its critical points
+  of index $`0` is connected.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (the Morse complex of the sphere with two maxima, a saddle
   and a minimum).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1 (stable and unstable manifolds) and Chapter 4 (the Morse complex).
 -/
 
@@ -90,9 +97,9 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **A connected set covered by unstable manifolds of top index lies in one of them.** If every
-point of a preconnected set `S` lies on the unstable manifold of a critical point of index `n`,
-then `S` lies on the unstable manifold of a single one: these unstable manifolds are open and
+/-- *A connected set covered by unstable manifolds of top index lies in one of them.* If every point
+of a preconnected set {lean}`S` lies on the unstable manifold of a critical point of index $`n`,
+then {lean}`S` lies on the unstable manifold of a single one: these unstable manifolds are open and
 pairwise disjoint. -/
 theorem subset_unstableSet_of_isPreconnected (hf : IsMorse 𝓘(ℝ, E) f) {S : Set M}
     (hS : IsPreconnected S)
@@ -117,9 +124,9 @@ theorem subset_unstableSet_of_isPreconnected (hf : IsMorse 𝓘(ℝ, E) f) {S : 
   · exact Or.inl (hcc ▸ hzc')
   · exact Or.inr (mem_iUnion₂.2 ⟨c', ⟨hc', hc'ind, hcc⟩, hzc'⟩)
 
-/-- If every critical point other than `q` has index `0` or `n`, then a point which lies neither on
-`W^u(q)` nor at a critical point other than `q` lies on the unstable manifold of a critical point
-of index `n`. -/
+/-- If every critical point other than {lean}`q` has index $`0` or $`n`, then a point which lies
+neither on $`W^u(q)` nor at a critical point other than {lean}`q` lies on the unstable manifold of a
+critical point of index $`n`. -/
 private theorem exists_mem_unstableSet_of_notMem (hf : IsMorse 𝓘(ℝ, E) f) {q y : M}
     (hcrit : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → y ≠ q →
       manifoldMorseIndex 𝓘(ℝ, E) f y = 0 ∨ manifoldMorseIndex 𝓘(ℝ, E) f y = finrank ℝ E)
@@ -135,11 +142,11 @@ private theorem exists_mem_unstableSet_of_notMem (hf : IsMorse 𝓘(ℝ, E) f) {
   subst hyc
   exact hcq (hy hc)
 
-/-- The coordinate ball of a Morse chart at a critical point `q` of index `n - 1` in which `X` is
-linear, with `j` the coordinate of positive weight. On a small ball of coordinates `z`, the point
-`g z` of the chart with coordinates `z` depends continuously on `z`, lies on `W^u(q)` exactly when
-`z j = 0`, lies on `W^s(q)` when its coordinates of negative weight vanish, and is not a critical
-point other than `q`. -/
+/-- The coordinate ball of a Morse chart at a critical point {lean}`q` of index $`n - 1` in which
+{lean}`X` is linear, with {lean}`j` the coordinate of positive weight. On a small ball of
+coordinates $`z`, the point $`g(z)` of the chart with coordinates $`z` depends continuously on $`z`,
+lies on $`W^u(q)` exactly when $`z_j = 0`, lies on $`W^s(q)` when its coordinates of negative weight
+vanish, and is not a critical point other than {lean}`q`. -/
 private theorem exists_pos_forall_norm_lt (hf : IsMorse 𝓘(ℝ, E) f) {q : M}
     (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0) {φ : MorseChart E f q}
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -195,10 +202,10 @@ private theorem exists_pos_forall_norm_lt (hf : IsMorse 𝓘(ℝ, E) f) {q : M}
       linarith
     simpa [hij, hcoord] using h
 
-/-- **A trajectory from the closure.** Let `q` be a critical point of index `n - 1` such that every
-other critical point has index `0` or `n`. If `q` lies in the closure of the unstable manifold of a
-point `m ≠ q`, then some trajectory runs from `m` to `q`: a point of `W^u(m) ∩ W^s(q)` other than
-`q`. -/
+/-- *A trajectory from the closure.* Let {lean}`q` be a critical point of index $`n - 1` such that
+every other critical point has index $`0` or $`n`. If {lean}`q` lies in the closure of the unstable
+manifold of a point $`m \ne q`, then some trajectory runs from {lean}`m` to {lean}`q`: a point of
+$`W^u(m) \cap W^s(q)` other than {lean}`q`. -/
 theorem exists_mem_unstableSet_inter_stableSet_ne_of_mem_closure (hf : IsMorse 𝓘(ℝ, E) f)
     {q m : M} (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hqind : manifoldMorseIndex 𝓘(ℝ, E) f q + 1 = finrank ℝ E)
@@ -251,10 +258,11 @@ theorem exists_mem_unstableSet_inter_stableSet_ne_of_mem_closure (hf : IsMorse �
     rw [h, φ.apply_self, map_zero] at h0
     simpa [hw₀] using congr_fun h0.symm j
 
-/-- **Every critical point of top index sends a trajectory to `q`.** Let `q` be a critical point
-of index `n - 1` such that every other critical point has index `0` or `n`, and suppose that `M`
-minus its critical points of index `0` is connected. Then for every critical point `m` of index
-`n` some trajectory runs from `m` to `q`: a point of `W^u(m) ∩ W^s(q)` other than `q`. -/
+/-- *Every critical point of top index sends a trajectory to {lean}`q`.* Let {lean}`q` be a critical
+point of index $`n - 1` such that every other critical point has index $`0` or $`n`, and suppose
+that {lean}`M` minus its critical points of index $`0` is connected. Then for every critical point
+{lean}`m` of index $`n` some trajectory runs from {lean}`m` to {lean}`q`: a point of
+$`W^u(m) \cap W^s(q)` other than {lean}`q`. -/
 theorem exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected (hf : IsMorse 𝓘(ℝ, E) f)
     {q m : M} (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hqind : manifoldMorseIndex 𝓘(ℝ, E) f q + 1 = finrank ℝ E)

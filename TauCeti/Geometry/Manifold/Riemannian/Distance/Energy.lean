@@ -12,38 +12,42 @@ public import TauCeti.Geometry.Manifold.Riemannian.EDistComparison
 import TauCeti.Geometry.Manifold.Riemannian.Distance.Length
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.CauchySchwarz
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance controlled by curve energy
 
-The distance between the endpoints of a `C¹` curve is at most the square root of twice its
+The distance between the endpoints of a $`C^1` curve is at most the square root of twice its
 energy times the length of the parameter interval. This combines the distance–length comparison
 with the Cauchy–Schwarz bound for length and energy, and applies on every compact interval
-contained in the curve's smoothness domain, and to piecewise `C¹` curves. A continuous curve on
-a closed interval which is `C¹` only in its interior also has a square-root modulus controlled by
+contained in the curve's smoothness domain, and to piecewise $`C^1` curves. A continuous curve on
+a closed interval which is $`C^1` only in its interior also has a square-root modulus controlled by
 its total kinetic energy.
-For a weight `w` positive almost everywhere, if the weighted squared speed and `w⁻¹`
+For a weight $`w` positive almost everywhere, if the weighted squared speed and $`w^{-1}`
 are interval integrable, the squared distance is bounded by the product of their integrals.
 
 ## Main results
 
-* `TauCeti.IsRiemannianManifold.edist_le_ofReal_sqrt_two_mul_energy`: the endpoint
-  distance is bounded by `√(2 * (b - a) * energy I γ a b)` when `a ≤ b`.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.dist_le_sqrt_two_mul_energy`: the distance bound for a
-  piecewise `C¹` curve on `[a, b]`.
-* `TauCeti.IsRiemannianManifold.holderOnWith_of_two_mul_energy_le`: a
-  square-root modulus on the closed interval for curves continuous there and `C¹` in its interior.
-* `edist_toReal_sq_le_integral_mul_sq_norm_curveVelocity_mul_integral_inv`: for a weight
-  positive almost everywhere, if `w * ‖γ'‖²` and `w⁻¹` are interval integrable, then the squared
-  real distance is at most `(∫ w * ‖γ'‖²) * (∫ w⁻¹)`.
-* `TauCeti.Manifold.energy_eq_of_norm_curveVelocity_eq_one`: a unit-speed curve has energy
+* {forward}`TauCeti.IsRiemannianManifold.edist_le_ofReal_sqrt_two_mul_energy`: the endpoint
+  distance is bounded by $`\sqrt{2 (b - a) \operatorname{energy}(I, \gamma, a, b)}` when $`a \le b`.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.dist_le_sqrt_two_mul_energy`: the distance bound
+  for a piecewise $`C^1` curve on $`[a, b]`.
+* {forward}`TauCeti.IsRiemannianManifold.holderOnWith_of_two_mul_energy_le`: a
+  square-root modulus on the closed interval for curves continuous there and $`C^1` in its interior.
+* {forward (full := TauCeti.IsRiemannianManifold.edist_toReal_sq_le_integral_mul_sq_norm_curveVelocity_mul_integral_inv)}`edist_toReal_sq_le_integral_mul_sq_norm_curveVelocity_mul_integral_inv`:
+  for a weight positive almost everywhere, if $`w \cdot \|\gamma'\|^2` and $`w^{-1}` are interval
+  integrable, then the squared real distance is at most
+  $`\left(\int w \cdot \|\gamma'\|^2\right) \cdot \left(\int w^{-1}\right)`.
+* {forward}`TauCeti.Manifold.energy_eq_of_norm_curveVelocity_eq_one`: a unit-speed curve has energy
   equal to half the parameter interval length.
-* `TauCeti.IsRiemannianManifold.dist_le_of_norm_curveVelocity_eq_one`: its endpoint distance
-  is at most the parameter interval length.
+* {forward}`TauCeti.IsRiemannianManifold.dist_le_of_norm_curveVelocity_eq_one`: its endpoint
+  distance is at most the parameter interval length.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §12.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §12.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -81,7 +85,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- The endpoint distance of a `C¹` curve is at most the square root of twice its energy
+/-- The endpoint distance of a $`C^1` curve is at most the square root of twice its energy
 times the length of the parameter interval. -/
 theorem edist_le_ofReal_sqrt_two_mul_energy {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ s) :
@@ -119,13 +123,13 @@ variable {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- The real endpoint distance of a `C¹` curve is controlled by its energy. -/
+/-- The real endpoint distance of a $`C^1` curve is controlled by its energy. -/
 theorem dist_le_sqrt_two_mul_energy {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ s) :
     dist (γ a) (γ b) ≤ Real.sqrt (2 * (b - a) * Manifold.energy I γ a b) :=
   (edist_le_ofReal (Real.sqrt_nonneg _)).mp (edist_le_ofReal_sqrt_two_mul_energy hγ hab hsub)
 
-/-- The distance between the endpoints of a unit-speed `C¹` curve is at most the
+/-- The distance between the endpoints of a unit-speed $`C^1` curve is at most the
 parameter interval length. -/
 theorem dist_le_of_norm_curveVelocity_eq_one {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ s)
@@ -139,7 +143,7 @@ theorem dist_le_of_norm_curveVelocity_eq_one {γ : ℝ → M} {s : Set ℝ}
 
 end Metric
 
-/-- Finite kinetic energy controls every increment of a continuous curve which is `C¹` only in
+/-- Finite kinetic energy controls every increment of a continuous curve which is $`C^1` only in
 its open parameter interval. Endpoint derivatives are unnecessary. -/
 theorem holderOnWith_of_two_mul_energy_le {γ : ℝ → M} {a b C : ℝ}
     (hγ : ContinuousOn γ (Icc a b))
@@ -191,8 +195,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- The endpoint distance of a piecewise `C¹` curve on `[a, b]` is at most the square root of
-twice its energy times `b - a`. -/
+/-- The endpoint distance of a piecewise $`C^1` curve on $`[a, b]` is at most the square root of
+twice its energy times $`b - a`. -/
 theorem dist_le_sqrt_two_mul_energy {γ : ℝ → M} {a b : ℝ}
     (hγ : IsPiecewiseContMDiffOn I 1 γ a b) :
     dist (γ a) (γ b) ≤ Real.sqrt (2 * (b - a) * Manifold.energy I γ a b) := by

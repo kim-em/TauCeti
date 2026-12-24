@@ -10,64 +10,76 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Parametrized.F
 import TauCeti.Geometry.Manifold.Instances.EuclideanProd
 import TauCeti.Geometry.Manifold.Instances.Sigma
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Boundary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts on the interiors of the faces of the parametrized spaces
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with
-Morse–Smale pseudo-gradients `X₀` and `X₁`, and let `Φ : [0, 1] × M → M'` be a homotopy. The
-parametrized space `H(x, r)` along `Φ` from a critical point `x` of `f₀` to a critical point `r` of
-`f₁` (`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) carries the chain homotopies between
-the continuation maps along `Φ 0` and along `Φ 1`. It is compact, and when `Φ` agrees on
-`[0, 1] × M` with a Morse–Smale homotopy `Ψ : ℝ → M → M'` of class `C¹`, its unbroken
-configurations form a manifold of dimension `ind x - ind r + 1`
-(`IsParametrizedMorseSmaleMap.nonempty_chartedSpace_compl_morseParametrizedSpaceBoundary`, in the
-namespace `TauCeti.IsAdaptedPseudoGradient`).
-The existence theorem for representing parametrized chain systems of fundamental classes
-(`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`), whose
-push-forwards are these chain homotopies, asks for the whole boundary `∂H(x, r)` to be a manifold
-of dimension `ind x - ind r`. This file supplies the charts away from the corners, as
-`TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Chart` does for the continuation spaces.
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+Morse–Smale pseudo-gradients $`X_0` and $`X_1`, and let $`\Phi : [0, 1] \times M \to M'` be a
+homotopy. The parametrized space $`H(x, r)` along $`\Phi` from a critical point $`x` of $`f_0` to a
+critical point $`r` of $`f_1` ({name}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`)
+carries the chain homotopies between the continuation maps along $`\Phi 0` and along $`\Phi 1`. It
+is compact, and when $`\Phi` agrees on $`[0, 1] \times M` with a Morse–Smale homotopy
+$`\Psi : \mathbb{R} \to M \to M'` of class $`C^1`, its unbroken configurations form a manifold of
+dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) + 1`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.nonempty_chartedSpace_compl_morseParametrizedSpaceBoundary)}`IsParametrizedMorseSmaleMap.nonempty_chartedSpace_compl_morseParametrizedSpaceBoundary`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The existence theorem for representing
+parametrized chain systems of fundamental classes
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`),
+whose push-forwards are these chain homotopies, asks for the whole boundary $`\partial H(x, r)` to
+be a manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)`. This file supplies the
+charts away from the corners, as
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Chart` does for the
+continuation spaces.
 
-The boundary is the union of four kinds of faces: the continuation spaces `N₀(x, r)` and `N₁(x, r)`
-along `Φ 0` and `Φ 1` placed at the two ends of the homotopy, the faces `L₀(x, z) × H(z, r)` at the
-source and the faces `H(x, w) × L₁(w, r)` at the target. In every dimension, under the Morse–Smale
-condition, the interiors of these faces
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceFaceInterior`):
+The boundary is the union of four kinds of faces: the continuation spaces $`N_0(x, r)` and
+$`N_1(x, r)` along $`\Phi 0` and $`\Phi 1` placed at the two ends of the homotopy, the faces
+$`L_0(x, z) \times H(z, r)` at the source and the faces $`H(x, w) \times L_1(w, r)` at the target.
+In every dimension, under the Morse–Smale condition, the interiors of these faces
+({name}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpaceFaceInterior`):
 
-* are open in the boundary (`IsMorseSmale.isOpen_morseParametrizedSpaceFaceInterior`);
-* form the disjoint union of `N₀(x, r)°`, `N₁(x, r)°`, the products `L₀(x, z)° × H(z, r)°` over
-  the critical points `z` of `f₀` and the products `H(x, w)° × L₁(w, r)°` over the critical points
-  `w` of `f₁`, where `°` marks the unbroken part
-  (`IsMorseSmale.exists_homeomorph_sum_sigma_morseParametrizedSpaceFaceInterior`), since the
-  interior of each face misses every other face.
+* are open in the boundary
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpen_morseParametrizedSpaceFaceInterior)}`IsMorseSmale.isOpen_morseParametrizedSpaceFaceInterior`);
+* form the disjoint union of $`N_0(x, r)^\circ`, $`N_1(x, r)^\circ`, the products
+  $`L_0(x, z)^\circ \times H(z, r)^\circ` over the critical points $`z` of $`f_0` and the products
+  $`H(x, w)^\circ \times L_1(w, r)^\circ` over the critical points $`w` of $`f_1`, where $`{}^\circ`
+  marks the unbroken part
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_sum_sigma_morseParametrizedSpaceFaceInterior)}`IsMorseSmale.exists_homeomorph_sum_sigma_morseParametrizedSpaceFaceInterior`),
+  since the interior of each face misses every other face.
 
-When `Φ` agrees on `[0, 1] × M` with a Morse–Smale homotopy `Ψ` of class `C¹` whose ends `Ψ 0` and
-`Ψ 1` are Morse–Smale maps, each of these pieces is a manifold of dimension `ind x - ind r`: the
-unbroken continuation configurations along the ends have dimension `ind x - ind r`, and the
-products have dimensions `(ind x - ind z - 1) + (ind z - ind r + 1)` at the source and
-`(ind x - ind w + 1) + (ind w - ind r - 1)` at the target. Hence the interiors of the faces form a
-topological manifold of dimension `ind x - ind r`
-(`IsParametrizedMorseSmaleMap.nonempty_chartedSpace_morseParametrizedSpaceFaceInterior`).
+When $`\Phi` agrees on $`[0, 1] \times M` with a Morse–Smale homotopy $`\Psi` of class $`C^1` whose
+ends $`\Psi 0` and $`\Psi 1` are Morse–Smale maps, each of these pieces is a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r)`: the unbroken continuation configurations along the
+ends have dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)`, and the products have
+dimensions
+$`(\operatorname{ind}(x) - \operatorname{ind}(z) - 1) + (\operatorname{ind}(z) - \operatorname{ind}(r) + 1)`
+at the source and
+$`(\operatorname{ind}(x) - \operatorname{ind}(w) + 1) + (\operatorname{ind}(w) - \operatorname{ind}(r) - 1)`
+at the target. Hence the interiors of the faces form a topological manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.nonempty_chartedSpace_morseParametrizedSpaceFaceInterior)}`IsParametrizedMorseSmaleMap.nonempty_chartedSpace_morseParametrizedSpaceFaceInterior`).
 
 The corners of the boundary, the configurations at an end that are also broken and the
 configurations broken more than once, are not charted here.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.isOpen_morseParametrizedSpaceFaceInterior`: the interiors of the faces are open in
-  the boundary.
-* `IsMorseSmale.exists_homeomorph_sum_sigma_morseParametrizedSpaceFaceInterior`: they form a
-  disjoint union of unbroken continuation spaces and of products of unbroken spaces.
-* `IsParametrizedMorseSmaleMap.nonempty_chartedSpace_morseParametrizedSpaceFaceInterior`: along a
-  Morse–Smale homotopy of class `C¹` with Morse–Smale ends they form a manifold of dimension
-  `ind x - ind r`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpen_morseParametrizedSpaceFaceInterior)}`IsMorseSmale.isOpen_morseParametrizedSpaceFaceInterior`:
+  the interiors of the faces are open in the boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_sum_sigma_morseParametrizedSpaceFaceInterior)}`IsMorseSmale.exists_homeomorph_sum_sigma_morseParametrizedSpaceFaceInterior`:
+  they form a disjoint union of unbroken continuation spaces and of products of unbroken spaces.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.nonempty_chartedSpace_morseParametrizedSpaceFaceInterior)}`IsParametrizedMorseSmaleMap.nonempty_chartedSpace_morseParametrizedSpaceFaceInterior`:
+  along a Morse–Smale homotopy of class $`C^1` with Morse–Smale ends they form a manifold of
+  dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)`.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, §2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 6 (the parametrized spaces
@@ -107,7 +119,7 @@ variable (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMors
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- The composition maps at the source, all together, are injective on the products of unbroken
-trajectories and unbroken configurations: the interior of the face at `z` misses the face at any
+trajectories and unbroken configurations: the interior of the face at $`z` misses the face at any
 other critical point. -/
 private theorem injective_sigma_sourceComp [Countable ι] (x : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -127,7 +139,7 @@ private theorem injective_sigma_sourceComp [Countable ι] (x : criticalPoints �
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- The composition maps at the target, all together, are injective on the products of unbroken
-configurations and unbroken trajectories: the interior of the face at `w` misses the face at any
+configurations and unbroken trajectories: the interior of the face at $`w` misses the face at any
 other critical point. -/
 private theorem injective_sigma_targetComp [Countable ι] (x : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -147,7 +159,7 @@ private theorem injective_sigma_targetComp [Countable ι] (x : criticalPoints �
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- The two kinds of composition maps together are an open embedding, into the boundary of
-`H(x, r)`, of the disjoint union of the products of unbroken trajectories and unbroken
+$`H(x, r)`, of the disjoint union of the products of unbroken trajectories and unbroken
 configurations. -/
 private theorem exists_isOpenEmbedding_sum_sigma_comp [Countable ι]
     (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -189,7 +201,7 @@ private theorem exists_isOpenEmbedding_sum_sigma_comp [Countable ι]
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- The end inclusions and the two kinds of composition maps together are an open embedding, into
-the boundary of `H(x, r)`, of the disjoint union of the unbroken continuation configurations along
+the boundary of $`H(x, r)`, of the disjoint union of the unbroken continuation configurations along
 the two ends and of the products of unbroken trajectories and unbroken configurations, with range
 the interiors of the faces. -/
 private theorem exists_isOpenEmbedding_sum_sigma [Countable ι] (x : criticalPoints 𝓘(ℝ, E) f₀)
@@ -259,8 +271,8 @@ private theorem exists_isOpenEmbedding_sum_sigma [Countable ι] (x : criticalPoi
       · exact ⟨.inr (.inr ⟨w, ⟨e, he⟩, ⟨b, hb⟩⟩), Subtype.ext ((hFt _).trans hq)⟩
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The interiors of the faces are open in the boundary.** In the boundary of the parametrized
-space `H(x, r)`, the unbroken continuation configurations placed at the two ends, the composites at
+/-- *The interiors of the faces are open in the boundary.* In the boundary of the parametrized
+space $`H(x, r)`, the unbroken continuation configurations placed at the two ends, the composites at
 the source of an unbroken trajectory and an unbroken configuration, and the composites at the
 target of an unbroken configuration and an unbroken trajectory, form an open subset: the union of
 the open interiors of the faces. -/
@@ -272,11 +284,12 @@ theorem isOpen_morseParametrizedSpaceFaceInterior [Countable ι] (x : criticalPo
   exact hrange ▸ hF.isOpen_range
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The interiors of the faces form a disjoint union.** The interiors of the faces of `∂H(x, r)`
-are homeomorphic, through the end inclusions and the composition maps, to the disjoint union of
-the unbroken continuation configurations `N₀(x, r)°` along `Φ 0` and `N₁(x, r)°` along `Φ 1`, of
-the products `L₀(x, z)° × H(z, r)°` over the critical points `z` of `f₀`, and of the products
-`H(x, w)° × L₁(w, r)°` over the critical points `w` of `f₁`, where `°` marks the unbroken part. -/
+/-- *The interiors of the faces form a disjoint union.* The interiors of the faces of
+$`\partial H(x, r)` are homeomorphic, through the end inclusions and the composition maps, to the
+disjoint union of the unbroken continuation configurations $`N_0(x, r)^\circ` along $`\Phi 0` and
+$`N_1(x, r)^\circ` along $`\Phi 1`, of the products $`L_0(x, z)^\circ \times H(z, r)^\circ` over the
+critical points $`z` of {lean}`f₀`, and of the products $`H(x, w)^\circ \times L_1(w, r)^\circ` over
+the critical points $`w` of {lean}`f₁`, where $`{}^\circ` marks the unbroken part. -/
 theorem exists_homeomorph_sum_sigma_morseParametrizedSpaceFaceInterior [Countable ι]
     (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁) :
     ∃ Θ : (↥(hX₀.morseContinuationSpaceBoundary (Φ.curry 0) hX₁ hf₁ c₀ c₁ x r)ᶜ ⊕
@@ -315,9 +328,9 @@ variable {Ψ : ℝ → M → M'} (h : IsParametrizedMorseSmaleMap hX₀ hX₁ Ψ
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
 
 include hΨΦ hΨ hf₀ in
-/-- The unbroken continuation configurations along an end `Φ t` of the homotopy, `t = 0` or
-`t = 1`, form a manifold of dimension `ind x - ind r`, when the end `Ψ t` is a Morse–Smale map. When
-they are empty every dimension serves. -/
+/-- The unbroken continuation configurations along an end $`\Phi t` of the homotopy, $`t = 0` or
+$`t = 1`, form a manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)`, when the
+end {lean}`Ψ t` is a Morse–Smale map. When they are empty every dimension serves. -/
 private theorem nonempty_chartedSpace_compl_end {t : I} (ht : IsMorseSmaleMap hX₀ hX₁ (Ψ t))
     {x : M} {r : M'} {d : ℕ}
     (hd : manifoldMorseIndex 𝓘(ℝ, E') f₁ r ≤ manifoldMorseIndex 𝓘(ℝ, E) f₀ x →
@@ -333,9 +346,9 @@ private theorem nonempty_chartedSpace_compl_end {t : I} (ht : IsMorseSmaleMap hX
   exact ht'.nonempty_chartedSpace_compl_morseContinuationSpaceBoundary hf₀ hΨt hf₁ c₀ c₁ hd
 
 include h hΨΦ hΨ h₀ hf₀ hc₀ in
-/-- The product of the unbroken trajectories of `X₀` from `x` to `z` and the unbroken parametrized
-configurations from `z` to `r` is a manifold of dimension `ind x - ind r`. When it is empty every
-dimension serves. -/
+/-- The product of the unbroken trajectories of {lean}`X₀` from {lean}`x` to {lean}`z` and the
+unbroken parametrized configurations from {lean}`z` to {lean}`r` is a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r)`. When it is empty every dimension serves. -/
 private theorem nonempty_chartedSpace_compl_prod_compl_source [Countable ι]
     {x z : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E') f₁} {d : ℕ}
     (hdense₀ : ∀ x y : criticalPoints 𝓘(ℝ, E) f₀, Ioo (f₀ y) (f₀ x) ⊆ closure (range c₀))
@@ -365,9 +378,9 @@ private theorem nonempty_chartedSpace_compl_prod_compl_source [Countable ι]
   exact nonempty_chartedSpace_prod (n := d₁) (m := d₂) (by omega)
 
 include h hΨΦ hΨ h₁ hf₀ hc₁ in
-/-- The product of the unbroken parametrized configurations from `x` to `w` and the unbroken
-trajectories of `X₁` from `w` to `r` is a manifold of dimension `ind x - ind r`. When it is empty
-every dimension serves. -/
+/-- The product of the unbroken parametrized configurations from {lean}`x` to {lean}`w` and the
+unbroken trajectories of {lean}`X₁` from {lean}`w` to {lean}`r` is a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r)`. When it is empty every dimension serves. -/
 private theorem nonempty_chartedSpace_compl_prod_compl_target [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {w r : criticalPoints 𝓘(ℝ, E') f₁} {d : ℕ}
     (hdense₁ : ∀ x y : criticalPoints 𝓘(ℝ, E') f₁, Ioo (f₁ y) (f₁ x) ⊆ closure (range c₁))
@@ -397,17 +410,22 @@ private theorem nonempty_chartedSpace_compl_prod_compl_target [Countable ι]
   exact nonempty_chartedSpace_prod (n := d₁) (m := d₂) (by omega)
 
 include h hΨΦ hΨ h₀ h₁ hf₀ hc₀ hc₁ in
-/-- **The interiors of the faces of a parametrized space form a manifold of dimension
-`ind x - ind r`.** Let `Φ : [0, 1] × M → M'` agree on `[0, 1] × M` with a Morse–Smale homotopy
-`Ψ : ℝ → M → M'` of class `C¹` whose ends `Ψ 0` and `Ψ 1` are Morse–Smale maps, for Morse–Smale
-pseudo-gradients `X₀` and `X₁` of Morse functions, and record configurations on countably many
-levels, dense between the critical values and none of which is a critical value. Then the interiors
-of the faces of the boundary of the parametrized space `H(x, r)` along `Φ` form a topological
-manifold modelled on `ℝᵈ`, `d + ind r = ind x`. It is the disjoint union of the unbroken
-continuation configurations along `Φ 0` and along `Φ 1`, of dimension `ind x - ind r`, and of the
-products of unbroken trajectories and unbroken parametrized configurations, of dimensions
-`ind x - ind z - 1` and `ind z - ind r + 1` at the source and `ind x - ind w + 1` and
-`ind w - ind r - 1` at the target. When `ind x < ind r` it is empty, and every `d` serves. -/
+/-- *The interiors of the faces of a parametrized space form a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r)`.* Let $`\Phi : [0, 1] \times M \to M'` agree on
+$`[0, 1] \times M` with a Morse–Smale homotopy $`\Psi : \mathbb{R} \to M \to M'` of class $`C^1`
+whose ends {lean}`Ψ 0` and {lean}`Ψ 1` are Morse–Smale maps, for Morse–Smale pseudo-gradients
+{lean}`X₀` and {lean}`X₁` of Morse functions, and record configurations on countably many levels,
+dense between the critical values and none of which is a critical value. Then the interiors of the
+faces of the boundary of the parametrized space $`H(x, r)` along {lean}`Φ` form a topological
+manifold modelled on $`\mathbb{R}^d`, $`d + \operatorname{ind}(r) = \operatorname{ind}(x)`. It is
+the disjoint union of the unbroken continuation configurations along $`\Phi 0` and along $`\Phi 1`,
+of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)`, and of the products of unbroken
+trajectories and unbroken parametrized configurations, of dimensions
+$`\operatorname{ind}(x) - \operatorname{ind}(z) - 1` and
+$`\operatorname{ind}(z) - \operatorname{ind}(r) + 1` at the source and
+$`\operatorname{ind}(x) - \operatorname{ind}(w) + 1` and
+$`\operatorname{ind}(w) - \operatorname{ind}(r) - 1` at the target. When
+$`\operatorname{ind}(x) < \operatorname{ind}(r)` it is empty, and every {lean}`d` serves. -/
 theorem nonempty_chartedSpace_morseParametrizedSpaceFaceInterior [Countable ι]
     (h0 : IsMorseSmaleMap hX₀ hX₁ (Ψ 0)) (h1 : IsMorseSmaleMap hX₀ hX₁ (Ψ 1))
     (hdense₀ : ∀ x y : criticalPoints 𝓘(ℝ, E) f₀, Ioo (f₀ y) (f₀ x) ⊆ closure (range c₀))

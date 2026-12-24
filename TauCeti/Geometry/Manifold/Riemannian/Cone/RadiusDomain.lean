@@ -15,6 +15,8 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.InnerProductSpace
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.InnerProductSpace
 
+set_option doc.verso true
+
 /-!
 # Distance and volume on the positive radius domain
 

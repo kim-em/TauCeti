@@ -8,42 +8,47 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of length
 
-Let `F : ℝ → ℝ → M` be a variation of the curve `γ = F 0` in a Riemannian manifold, with
-variation field `V = TauCeti.Manifold.variationField I F`. At a parameter where `γ` is regular,
-the transverse derivative of the speed is `⟪D_t V, γ'⟫ / ‖γ'‖`. When `γ` is regular on `[a, b]`,
-differentiating under the integral sign shows that the derivative at `s = 0` of the length of the
-curves `F s` between `a` and `b` is the integral of this transverse derivative. When `γ` moreover
-has constant speed `C > 0`, integrating by parts gives
+Let $`F : \mathbb{R} \to \mathbb{R} \to M` be a variation of the curve $`\gamma = F 0` in a
+Riemannian manifold, with variation field $`V` given by {name}`TauCeti.Manifold.variationField`
+applied to $`I` and $`F`. At a parameter where $`\gamma` is regular, the transverse derivative of
+the speed is $`\langle D_t V, \gamma' \rangle / \|\gamma'\|`. When $`\gamma` is regular on
+$`[a, b]`, differentiating under the integral sign shows that the derivative at $`s = 0` of the
+length of the curves $`F(s)` between $`a` and $`b` is the integral of this transverse derivative.
+When $`\gamma` moreover has constant speed $`C > 0`, integrating by parts gives
 
-`d/ds L(F s) |₀ = (⟪V(b), γ'(b)⟫ - ⟪V(a), γ'(a)⟫ - ∫_a^b ⟪V(t), D_t γ'(t)⟫ dt) / C`.
+$`\frac{d}{ds} L(F(s)) \big|_{0} = (\langle V(b), \gamma'(b) \rangle - \langle V(a), \gamma'(a) \rangle - \int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt) / C`.
 
-The endpoints `F s a` and `F s b` are allowed to move, so the boundary terms are kept. Up to the
-factor `1 / C`, this is the first variation of energy `TauCeti.Manifold.hasDerivAt_energy`.
+The endpoints $`F(s, a)` and $`F(s, b)` are allowed to move, so the boundary terms are kept. Up to
+the factor $`1 / C`, this is the first variation of energy
+{name}`TauCeti.Manifold.hasDerivAt_energy`.
 
 ## Main results
 
-* `TauCeti.Manifold.eventually_pathELength_ne_top`: curves in a `C¹` family have finite length
-  near `s = 0`.
-* `TauCeti.Manifold.hasDerivAt_norm_curveVelocity`: the transverse derivative of the speed at a
-  regular parameter.
-* `TauCeti.Manifold.exists_isOpen_contDiffOn_norm_curveVelocity`: near a regular segment the speed
-  of a `C^n` family is jointly `C^(n-1)`, and the length is the integral of the speed.
-* `TauCeti.Manifold.hasDerivAt_toReal_pathELength_of_curveVelocity_ne_zero`: the derivative of the
-  length of a regular curve is the integral of the transverse derivative of its speed.
-* `TauCeti.Manifold.hasDerivAt_toReal_pathELength`: **the first variation formula** for the
+* {forward}`TauCeti.Manifold.eventually_pathELength_ne_top`: curves in a $`C^1` family have finite
+  length near $`s = 0`.
+* {forward}`TauCeti.Manifold.hasDerivAt_norm_curveVelocity`: the transverse derivative of the speed
+  at a regular parameter.
+* {forward}`TauCeti.Manifold.exists_isOpen_contDiffOn_norm_curveVelocity`: near a regular segment
+  the speed of a $`C^n` family is jointly $`C^{n-1}`, and the length is the integral of the speed.
+* {forward}`TauCeti.Manifold.hasDerivAt_toReal_pathELength_of_curveVelocity_ne_zero`: the derivative
+  of the length of a regular curve is the integral of the transverse derivative of its speed.
+* {forward}`TauCeti.Manifold.hasDerivAt_toReal_pathELength`: *the first variation formula* for the
   length of a constant-speed curve, with boundary terms.
-* `TauCeti.Manifold.hasDerivAt_toReal_pathELength_of_norm_curveVelocity_eq_one`: the same for a
-  unit-speed curve.
+* {forward}`TauCeti.Manifold.hasDerivAt_toReal_pathELength_of_norm_curveVelocity_eq_one`: the same
+  for a unit-speed curve.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 6, the first
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 6, the first
   variation formula for length.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 9, §2, for the corresponding
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 9, §2, for the corresponding
   formula for energy.
 -/
 
@@ -63,8 +68,10 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {F : ℝ → ℝ → M}
 
-/-- If a two-parameter family `F` is `C¹` at every point of `{0} × uIcc a b`, then the curves
-`F s` have finite Riemannian length between `a` and `b` for all `s` near `0`. -/
+/-- If a two-parameter family {lean}`F` is $`C^1` at every point of
+$`\{0\} \times \operatorname{uIcc}(a, b)`, then the curves $`F(s)` have finite Riemannian length
+between {lean}`a` and {lean}`b` for all $`s` near $`0`.
+-/
 theorem eventually_pathELength_ne_top [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] {a b : ℝ}
     (hF : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 1 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t)) :
@@ -88,9 +95,11 @@ variable
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {F : ℝ → ℝ → M}
 
-/-- **The transverse derivative of the speed.** At a parameter `t` where the family is `C²` and
-the central curve `γ = F 0` has nonzero velocity, the function `s ↦ ‖∂_t F (s, t)‖` has
-derivative `⟪D_t V(t), γ'(t)⟫ / ‖γ'(t)‖` at `s = 0`, where `V` is the variation field. -/
+/-- *The transverse derivative of the speed.* At a parameter {lean}`t` where the family is $`C^2`
+and the central curve $`\gamma = F 0` has nonzero velocity, the function
+$`s \mapsto \|\partial_t F(s, t)\|` has derivative
+$`\langle D_t V(t), \gamma'(t) \rangle / \|\gamma'(t)\|` at $`s = 0`, where $`V` is the variation
+field. -/
 theorem hasDerivAt_norm_curveVelocity {t : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
     (hγ : curveVelocity I (F 0) t ≠ 0) :
@@ -103,7 +112,7 @@ theorem hasDerivAt_norm_curveVelocity {t : ℝ}
   field_simp
 
 /-- The transverse derivative of the speed at a parameter where the central curve has unit
-speed is `⟪D_t V(t), γ'(t)⟫`. -/
+speed is $`\langle D_t V(t), \gamma'(t) \rangle`. -/
 theorem hasDerivAt_norm_curveVelocity_of_norm_eq_one {t : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
     (hγ : ‖curveVelocity I (F 0) t‖ = 1) :
@@ -113,9 +122,9 @@ theorem hasDerivAt_norm_curveVelocity_of_norm_eq_one {t : ℝ}
   simpa only [hγ, div_one] using
     hasDerivAt_norm_curveVelocity hf (norm_ne_zero_iff.1 (by rw [hγ]; exact one_ne_zero))
 
-/-- **Continuity of the transverse speed derivative.** At a parameter `t` where the family is
-`C²`, the function `r ↦ ⟪D_t V(r), γ'(r)⟫` is continuous, where `V` is the variation field and
-`γ = F 0` is the central curve. -/
+/-- *Continuity of the transverse speed derivative.* At a parameter {lean}`t` where the family is
+$`C^2`, the function $`r \mapsto \langle D_t V(r), \gamma'(r) \rangle` is continuous, where $`V` is
+the variation field and $`\gamma = F 0` is the central curve. -/
 theorem continuousAt_inner_alongCurve_variationField_curveVelocity {t : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t)) :
     ContinuousAt (fun r ↦ ⟪alongCurve (leviCivitaConnection I M) (F 0) (variationField I F) r,
@@ -157,12 +166,12 @@ theorem continuousAt_inner_alongCurve_variationField_curveVelocity {t : ℝ}
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- **The speed is jointly smooth near a regular segment.** If the family is `C^n` at every point
-of `{w₀} × [a, b]`, for an order `n ≠ ∞` with `m + 1 ≤ n`, the metric is `C^m`
-and the central curve
-`γ = F w₀` has nonzero velocity on `[a, b]`, then the speed `(w, t) ↦ ‖∂_t F (w, t)‖` is `C^m` on an
-open neighbourhood of `{w₀} × [a, b]`, and for `s` near `w₀` the length of `F s` between `a` and `b`
-is the integral of its speed. -/
+/-- *The speed is jointly smooth near a regular segment.* If the family is $`C^n` at every point of
+$`\{w_0\} \times [a, b]`, for an order $`n \ne \infty` with $`m + 1 \le n`, the metric is $`C^m` and
+the central curve $`\gamma = F w_0` has nonzero velocity on $`[a, b]`, then the speed
+$`(w, t) \mapsto \|\partial_t F(w, t)\|` is $`C^m` on an open neighbourhood of
+$`\{w_0\} \times [a, b]`, and for $`s` near {lean}`w₀` the length of $`F(s)` between {lean}`a` and
+{lean}`b` is the integral of its speed. -/
 theorem exists_isOpen_contDiffOn_norm_curveVelocity
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {F : P → ℝ → M} {w₀ : P}
     {m n : ℕ∞ω} [IsManifold I 1 M] [IsManifold I n M]
@@ -195,12 +204,13 @@ theorem exists_isOpen_contDiffOn_norm_curveVelocity
   rw [hγs.pathELength_eq_ofReal_integral_norm_curveVelocity hVo hV,
     ENNReal.toReal_ofReal (intervalIntegral.integral_nonneg hab (fun _ _ ↦ norm_nonneg _))]
 
-/-- **The first variation of length of a regular curve.** Let `F` be a two-parameter family which
-is `C²` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has nonzero velocity on
-`[a, b]`. Then the length of `F s` between `a` and `b` is differentiable at `s = 0`, with
-derivative `∫_a^b ⟪D_t V(t), γ'(t)⟫ / ‖γ'(t)‖ dt`, the integral of the transverse derivative of
-the speed `hasDerivAt_norm_curveVelocity`. The endpoints of the curves `F s` are not required to
-be fixed. -/
+/-- *The first variation of length of a regular curve.* Let {lean}`F` be a two-parameter family
+which is $`C^2` at every point of $`\{0\} \times [a, b]`, whose central curve $`\gamma = F 0` has
+nonzero velocity on $`[a, b]`. Then the length of $`F(s)` between {lean}`a` and {lean}`b` is
+differentiable at $`s = 0`, with derivative
+$`\int_a^b \langle D_t V(t), \gamma'(t) \rangle / \|\gamma'(t)\| \, dt`, the integral of the
+transverse derivative of the speed {name}`hasDerivAt_norm_curveVelocity`. The endpoints of the
+curves $`F(s)` are not required to be fixed. -/
 theorem hasDerivAt_toReal_pathELength_of_curveVelocity_ne_zero {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b,
       ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -216,14 +226,15 @@ theorem hasDerivAt_toReal_pathELength_of_curveVelocity_ne_zero {a b : ℝ} (hab 
   rw [uIcc_of_le hab] at ht
   exact hasDerivAt_norm_curveVelocity (hF t ht) (hγ t ht)
 
-/-- **The first variation of length.** Let `F` be a two-parameter family which is `C²` at every
-point of `{0} × [a, b]`, whose central curve `γ = F 0` has constant speed `C > 0` on `[a, b]`.
-Then the length of `F s` between `a` and `b` is differentiable at `s = 0`, with derivative
+/-- *The first variation of length.* Let {lean}`F` be a two-parameter family which is $`C^2` at
+every point of $`\{0\} \times [a, b]`, whose central curve $`\gamma = F 0` has constant speed
+$`C > 0` on $`[a, b]`. Then the length of $`F(s)` between {lean}`a` and {lean}`b` is differentiable
+at $`s = 0`, with derivative
 
-`(⟪V(b), γ'(b)⟫ - ⟪V(a), γ'(a)⟫ - ∫_a^b ⟪V(t), D_t γ'(t)⟫ dt) / C`,
+$`(\langle V(b), \gamma'(b) \rangle - \langle V(a), \gamma'(a) \rangle - \int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt) / C`,
 
-where `V` is the variation field and `D_t γ'` is the covariant acceleration of `γ` for the
-Levi-Civita connection. The endpoints of the curves `F s` are not required to be fixed. -/
+where $`V` is the variation field and $`D_t \gamma'` is the covariant acceleration of $`\gamma` for
+the Levi-Civita connection. The endpoints of the curves $`F(s)` are not required to be fixed. -/
 theorem hasDerivAt_toReal_pathELength {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b,
       ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -251,10 +262,12 @@ theorem hasDerivAt_toReal_pathELength {a b : ℝ} (hab : a ≤ b)
   rw [intervalIntegral.integral_congr fun t ht ↦ by rw [hγ t ht],
     intervalIntegral.integral_div, eq_sub_of_add_eq hFTC]
 
-/-- **The first variation of length of a unit-speed curve.** For a two-parameter family `F` which
-is `C²` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has unit speed on
-`[a, b]`, the derivative at `s = 0` of the length of `F s` between `a` and `b` is
-`⟪V(b), γ'(b)⟫ - ⟪V(a), γ'(a)⟫ - ∫_a^b ⟪V(t), D_t γ'(t)⟫ dt`. -/
+/-- *The first variation of length of a unit-speed curve.* For a two-parameter family {lean}`F`
+which is $`C^2` at every point of $`\{0\} \times [a, b]`, whose central curve $`\gamma = F 0` has
+unit speed on $`[a, b]`, the derivative at $`s = 0` of the length of $`F(s)` between {lean}`a` and
+{lean}`b` is
+$`\langle V(b), \gamma'(b) \rangle - \langle V(a), \gamma'(a) \rangle - \int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt`.
+-/
 theorem hasDerivAt_toReal_pathELength_of_norm_curveVelocity_eq_one {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b,
       ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))

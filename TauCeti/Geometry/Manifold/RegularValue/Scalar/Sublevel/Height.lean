@@ -9,13 +9,16 @@ public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Basic
 public import TauCeti.LinearAlgebra.Dimension.Prod
 import Mathlib.Geometry.Manifold.Algebra.Structures
 
+set_option doc.verso true
+
 /-!
 # Preferred charts of a height band
 
-On the band of the height projection `M × ℝ → ℝ`, the ambient preferred chart and the
-preferred band chart differ by an affine isomorphism, even on the two faces. Thus the
-smoothness test by ambient inclusion of `TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularBand_iff`
-extends to every order and requires no compatibility between different charts of `M`.
+On the band of the height projection $`M \times \mathbb{R} \to \mathbb{R}`, the ambient preferred
+chart and the preferred band chart differ by an affine isomorphism, even on the two faces. Thus the
+smoothness test by ambient inclusion of
+{name}`TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularBand_iff` extends to every order and
+requires no compatibility between different charts of $`M`.
 -/
 
 public section

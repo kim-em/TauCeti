@@ -9,19 +9,24 @@ public import TauCeti.Geometry.Manifold.Degree.Quotient
 public import TauCeti.Geometry.Manifold.Orientation.Sphere.FixedPointFree
 import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # Orientations of free sphere quotients
 
-Every element of a free `C¹` action on an odd-dimensional sphere preserves
-each orientation. For a properly discontinuous action the orientation descends via
-`Orientation.quotient`. For a smooth action the generic result `Orientation.degree_quotientMk`
-computes the projection degree for that descended orientation. In positive even dimension,
-a nontrivial free, properly discontinuous action gives a nonorientable quotient by the criterion
-`Orientation.orientable_quotient_iff`, which pulls an orientation back by the orbit projection.
+Every element of a free $`C^1` action on an odd-dimensional sphere preserves each orientation. For a
+properly discontinuous action the orientation descends via
+{name (full := TauCeti.Manifold.Orientation.quotient)}`Orientation.quotient`. For a smooth action
+the generic result
+{name (full := TauCeti.Manifold.Orientation.degree_quotientMk)}`Orientation.degree_quotientMk`
+computes the projection degree for that descended orientation. In positive even dimension, a
+nontrivial free, properly discontinuous action gives a nonorientable quotient by the criterion
+{name (full := TauCeti.Manifold.Orientation.orientable_quotient_iff)}`Orientation.orientable_quotient_iff`,
+which pulls an orientation back by the orbit projection.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 1.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -45,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 local notation "S" => sphere (0 : E) 1
 local notation "Q" => MulAction.orbitRel.Quotient G S
 
-/-- Every free, properly discontinuous `C¹` quotient of an odd-dimensional sphere is
+/-- Every free, properly discontinuous $`C^1` quotient of an odd-dimensional sphere is
 orientable. -/
 theorem orientable_orbitRelQuotient_sphere_of_odd (hn : Odd n) :
     letI := FiniteDimensional.of_fact_finrank_eq_succ (K := ℝ) (V := E) n
@@ -58,7 +63,7 @@ theorem orientable_orbitRelQuotient_sphere_of_odd (hn : Odd n) :
   obtain ⟨o⟩ := h
   exact ⟨o, isOrientationPreservingAt_smul_sphere hn o⟩
 
-/-- A nontrivial free, properly discontinuous `C¹` quotient of a positive even-dimensional
+/-- A nontrivial free, properly discontinuous $`C^1` quotient of a positive even-dimensional
 sphere is nonorientable. -/
 theorem not_orientable_orbitRelQuotient_sphere_of_even [NeZero n] [Nontrivial G] (hn : Even n) :
     letI := FiniteDimensional.of_fact_finrank_eq_succ (K := ℝ) (V := E) n

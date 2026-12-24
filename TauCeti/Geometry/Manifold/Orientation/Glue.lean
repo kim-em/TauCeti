@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing orientations along local diffeomorphisms
 
-Let `f : M → X` and `g : N → X` be injective `C^n` local diffeomorphisms, `n ≠ 0`, whose ranges
-cover `X`, and let `o₁` and `o₂` be orientations of `M` and `N`. If, at every pair of points
-`x : M` and `y : N` with `f x = g y`, the derivatives of `f` and `g` carry the tangent orientations
-of `o₁` and `o₂` to the same orientation of the tangent space of `X`, then `X` carries an
-orientation such that `f` and `g` preserve orientation everywhere, from `o₁` and `o₂` to it
-(`TauCeti.Manifold.Orientation.glue`).
+Let $`f : M \to X` and $`g : N \to X` be injective $`C^n` local diffeomorphisms, $`n \ne 0`, whose
+ranges cover $`X`, and let $`o_1` and $`o_2` be orientations of $`M` and $`N`. If, at every pair of
+points $`x : M` and $`y : N` with $`f(x) = g(y)`, the derivatives of $`f` and $`g` carry the tangent
+orientations of $`o_1` and $`o_2` to the same orientation of the tangent space of $`X`, then $`X`
+carries an orientation such that $`f` and $`g` preserve orientation everywhere, from $`o_1` and
+$`o_2` to it ({forward}`TauCeti.Manifold.Orientation.glue`).
 
-Its tangent orientation at a point of `X` is carried from `o₁` or `o₂` through a preimage under
-`f` or `g`; the hypothesis makes this independent of the preimage, and the tangent orientations are
-locally constant because near the image of a point they are carried from an orientation by a local
-diffeomorphism (`IsLocalDiffeomorphAt.eventually_mapOrientation_eq`).
+Its tangent orientation at a point of $`X` is carried from $`o_1` or $`o_2` through a preimage under
+$`f` or $`g`; the hypothesis makes this independent of the preimage, and the tangent orientations
+are locally constant because near the image of a point they are carried from an orientation by a
+local diffeomorphism ({name}`IsLocalDiffeomorphAt.eventually_mapOrientation_eq`).
 
-The piece `M` is modelled on the same space as `X`, while `N` may be modelled on another space of
-the same dimension. For instance, the cylinder `∂M × (-1, 1)` around the seam of a manifold glued
-along its boundary is modelled on a product.
+The piece $`M` is modelled on the same space as $`X`, while $`N` may be modelled on another space of
+the same dimension. For instance, the cylinder $`\partial M \times (-1, 1)` around the seam of a
+manifold glued along its boundary is modelled on a product.
 
 This is how manifolds glued from two oriented pieces, such as connected sums and composites of
 cobordisms, are oriented.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Orientation.glue`: the orientation glued from orientations of the two pieces.
+* {forward}`TauCeti.Manifold.Orientation.glue`: the orientation glued from orientations of the two
+  pieces.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_left`,
-  `TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_right`: the two local
-  diffeomorphisms preserve orientation from `o₁` and `o₂` to the glued orientation.
-* `TauCeti.Manifold.Orientation.eq_glue_iff`: this property characterizes the glued orientation.
-* `TauCeti.Manifold.Orientation.map_orientationAt_eq_of_comp_eventuallyEq`: the hypothesis of
-  `glue` at a point of the overlap, when both pieces are read off a common oriented source by
-  orientation-preserving maps.
+* {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_left`,
+  {forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_right`: the two local
+  diffeomorphisms preserve orientation from $`o_1` and $`o_2` to the glued orientation.
+* {forward}`TauCeti.Manifold.Orientation.eq_glue_iff`: this property characterizes the glued
+  orientation.
+* {forward}`TauCeti.Manifold.Orientation.map_orientationAt_eq_of_comp_eventuallyEq`: the hypothesis
+  of {forward (full := TauCeti.Manifold.Orientation.glue)}`glue` at a point of the overlap, when
+  both pieces are read off a common oriented source by orientation-preserving maps.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in Mathematics
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in Mathematics
   218, Springer (2013), Chapter 15 (orientations, and their pullbacks along local
   diffeomorphisms).
 -/
@@ -71,7 +76,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (hf' : Injective f) (hg' : Injective g) (hfg : range f ∪ range g = univ)
   (o₁ : Orientation I M ι) (o₂ : Orientation I' N ι)
 
-/-- The tangent orientation of `X` at `h y`, carried from `o` by the derivative of `h` at `y`. -/
+/-- The tangent orientation of {lean}`X` at {lean}`h y`, carried from {lean}`o` by the derivative of
+{lean}`h` at {lean}`y`. -/
 private def carry {EY HY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY]
     [FiniteDimensional ℝ EY] [TopologicalSpace HY] {IY : ModelWithCorners ℝ EY HY} {Y : Type*}
     [TopologicalSpace Y] [ChartedSpace HY Y] [IsManifold IY 1 Y]
@@ -92,8 +98,9 @@ private theorem carry_eq_of_eq {EY HY : Type*} [NormedAddCommGroup EY] [NormedSp
   rfl
 
 open Classical in
-/-- The tangent orientation of `X` at `p`, carried from `o₁` through a preimage under `f` if there
-is one, and from `o₂` through a preimage under `g` otherwise. -/
+/-- The tangent orientation of {lean}`X` at {lean}`p`, carried from {lean}`o₁` through a preimage
+under {lean}`f` if there is one, and from {lean}`o₂` through a preimage under {lean}`g` otherwise.
+-/
 private def glueAt (p : X) : _root_.Orientation ℝ (TangentSpace I p) ι :=
   if hp : p ∈ range f then carry hf o₁ hp.choose
   else if hq : p ∈ range g then carry hg o₂ hq.choose
@@ -125,13 +132,14 @@ private theorem glueAt_right (y : N) : glueAt hf hg o₁ o₂ (g y) = carry hg o
     exact carry_eq_of_eq hg hg' o₂ hq.choose_spec
 
 open Classical in
-/-- **Gluing orientations.** Let `f : M → X` and `g : N → X` be injective `C^n` local
-diffeomorphisms, `n ≠ 0`, whose ranges cover `X`, and let `o₁` and `o₂` orient `M` and `N`. If at
-any `x` and `y` with `f x = g y` the derivatives of `f` and `g` carry the tangent orientations of
-`o₁` and `o₂` to the same orientation, then `X` carries the orientation whose tangent orientation is
-carried from `o₁` along `f` and from `o₂` along `g`
-(`TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_left`,
-`TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_right`). -/
+/-- *Gluing orientations.* Let $`f : M \to X` and $`g : N \to X` be injective $`C^n` local
+diffeomorphisms, $`n \ne 0`, whose ranges cover {lean}`X`, and let {lean}`o₁` and {lean}`o₂` orient
+{lean}`M` and {lean}`N`. If at any $`x` and $`y` with $`f(x) = g(y)` the derivatives of {lean}`f`
+and {lean}`g` carry the tangent orientations of {lean}`o₁` and {lean}`o₂` to the same orientation,
+then {lean}`X` carries the orientation whose tangent orientation is carried from {lean}`o₁` along
+{lean}`f` and from {lean}`o₂` along {lean}`g`
+({forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_left`,
+{forward}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_glue_right`). -/
 def glue : Orientation I X ι :=
   -- The model orientation only selects a representative lift, which the quotient forgets.
   ofVectorBundleOrientation
@@ -148,7 +156,7 @@ def glue : Orientation I X ι :=
           (.of_forall fun y' ↦ ⟨(hg y').mfderivToContinuousLinearEquiv (NeZero.ne n), rfl,
             (glueAt_right hf hg hg' h y').symm⟩)⟩
 
-/-- `f` preserves orientation from `o₁` to the glued orientation. -/
+/-- {lean}`f` preserves orientation from {lean}`o₁` to the glued orientation. -/
 theorem isOrientationPreservingAt_glue_left (x : M) :
     IsOrientationPreservingAt o₁ (glue hf hg hf' hg' hfg h) f x := by
   refine (isOrientationPreservingAt_iff_of_coe_eq _ _ _ x
@@ -156,7 +164,7 @@ theorem isOrientationPreservingAt_glue_left (x : M) :
   rw [glue, orientationAt_ofVectorBundleOrientation]
   exact (glueAt_left hf hg hf' x).symm
 
-/-- `g` preserves orientation from `o₂` to the glued orientation. -/
+/-- {lean}`g` preserves orientation from {lean}`o₂` to the glued orientation. -/
 theorem isOrientationPreservingAt_glue_right (y : N) :
     IsOrientationPreservingAt o₂ (glue hf hg hf' hg' hfg h) g y := by
   refine (isOrientationPreservingAt_iff_of_coe_eq _ _ _ y
@@ -164,8 +172,9 @@ theorem isOrientationPreservingAt_glue_right (y : N) :
   rw [glue, orientationAt_ofVectorBundleOrientation]
   exact (glueAt_right hf hg hg' h y).symm
 
-/-- **The glued orientation is characterized by the pieces.** An orientation of `X` is the glued
-orientation exactly when `f` and `g` preserve orientation from `o₁` and `o₂` to it. -/
+/-- *The glued orientation is characterized by the pieces.* An orientation of {lean}`X` is the glued
+orientation exactly when {lean}`f` and {lean}`g` preserve orientation from {lean}`o₁` and {lean}`o₂`
+to it. -/
 theorem eq_glue_iff {o : Orientation I X ι} :
     o = glue hf hg hf' hg' hfg h ↔
       (∀ x, IsOrientationPreservingAt o₁ o f x) ∧ ∀ y, IsOrientationPreservingAt o₂ o g y := by
@@ -179,11 +188,12 @@ theorem eq_glue_iff {o : Orientation I X ι} :
   · exact (hr y).orientationAt_eq (isOrientationPreservingAt_glue_right hf hg hf' hg' hfg h y)
 
 omit [IsManifold I 1 X] in
-/-- **Agreement through a common source.** Let `ρ₁ : P → M` and `ρ₂ : P → N` preserve orientation
-at `w` from an orientation `oP` of `P` to `o₁` and `o₂`; `P` may have its own model. If
-`f ∘ ρ₁ = g ∘ ρ₂` near `w`, then the derivatives of `f` and `g` carry `o₁` and `o₂` to the same
-tangent orientation at `f (ρ₁ w) = g (ρ₂ w)`. This is how the hypothesis of
-`TauCeti.Manifold.Orientation.glue` is checked on an overlap read off a common source. -/
+/-- *Agreement through a common source.* Let $`\rho_1 : P \to M` and $`\rho_2 : P \to N` preserve
+orientation at {lean}`w` from an orientation {lean}`oP` of {lean}`P` to {lean}`o₁` and {lean}`o₂`;
+{lean}`P` may have its own model. If $`f \circ \rho_1 = g \circ \rho_2` near {lean}`w`, then the
+derivatives of {lean}`f` and {lean}`g` carry {lean}`o₁` and {lean}`o₂` to the same tangent
+orientation at {lean}`f (ρ₁ w) = g (ρ₂ w)`. This is how the hypothesis of
+{name}`TauCeti.Manifold.Orientation.glue` is checked on an overlap read off a common source. -/
 theorem map_orientationAt_eq_of_comp_eventuallyEq {E'' H'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [FiniteDimensional ℝ E''] [TopologicalSpace H'']
     {I'' : ModelWithCorners ℝ E'' H''} {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]

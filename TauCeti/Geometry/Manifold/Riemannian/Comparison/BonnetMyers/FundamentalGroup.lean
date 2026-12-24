@@ -11,17 +11,19 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Compact
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 import TauCeti.Geometry.Manifold.Topology
 
+set_option doc.verso true
+
 /-!
 # Compact universal cover and finite fundamental group under the Bonnet–Myers bound
 
-The complete pullback metric on the universal cover inherits the Ricci lower bound.
-The Bonnet–Myers theorem gives compactness of the cover, and its discrete basepoint fibre is finite.
-Both the normalized bound `Ric ≥ (n - 1) κ g` and the lower bound `Ric ≥ λ g`
-give compactness and finiteness at any chosen basepoint.
+The complete pullback metric on the universal cover inherits the Ricci lower bound. The Bonnet–Myers
+theorem gives compactness of the cover, and its discrete basepoint fibre is finite. Both the
+normalized bound $`\operatorname{Ric} \ge (n - 1) \kappa g` and the lower bound
+$`\operatorname{Ric} \ge \lambda g` give compactness and finiteness at any chosen basepoint.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, Example 6.2.29.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, Example 6.2.29.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -65,7 +67,7 @@ theorem compactSpace_universalCover_of_le_ricciTensor
   exact compactSpace_of_le_ricciTensor (I := I) hκ hdim hRicU
 
 /-- The universal Riemannian cover of a complete manifold of dimension at least two
-with `Ric ≥ λ g` for a positive `λ` is compact. -/
+with $`\operatorname{Ric} \ge \lambda g` for a positive $`\lambda` is compact. -/
 theorem compactSpace_universalCover_of_pos_mul_norm_sq_le_ricciTensor
     (p : M) {ricciBound : ℝ} (hbound : 0 < ricciBound) (hdim : 1 < Module.finrank ℝ E)
     (hRic : ∀ x (v : TangentSpace I x), ricciBound * ‖v‖ ^ 2 ≤
@@ -87,8 +89,9 @@ theorem finite_fundamentalGroup_of_le_ricciTensor
     compactSpace_universalCover_of_le_ricciTensor p hκ hdim hRic
   exact finite_fundamentalGroup_of_compactSpace p
 
-/-- A complete Riemannian manifold of dimension at least two with `Ric ≥ λ g`
-for a positive `λ` has a finite fundamental group at the chosen basepoint. -/
+/-- A complete Riemannian manifold of dimension at least two with
+$`\operatorname{Ric} \ge \lambda g` for a positive $`\lambda` has a finite fundamental group at the
+chosen basepoint. -/
 theorem finite_fundamentalGroup_of_pos_mul_norm_sq_le_ricciTensor
     (p : M) {ricciBound : ℝ} (hbound : 0 < ricciBound) (hdim : 1 < Module.finrank ℝ E)
     (hRic : ∀ x (v : TangentSpace I x), ricciBound * ‖v‖ ^ 2 ≤

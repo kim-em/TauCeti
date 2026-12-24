@@ -9,10 +9,12 @@ public import TauCeti.Geometry.Manifold.Orientation.Preserving
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Orientation behavior in smooth families
 
-In a jointly `C¹` family of maps between oriented manifolds, if every slice has an invertible
+In a jointly $`C^1` family of maps between oriented manifolds, if every slice has an invertible
 derivative at a fixed source point, its orientation behavior there is locally constant in the
 parameter. On a preconnected parameter manifold it is therefore independent of the parameter.
 No compactness, global injectivity, or boundarylessness is required.
@@ -22,13 +24,13 @@ the identity preserves orientation throughout, so moving the centre does not cha
 orientation class of the disc.
 
 The coordinate argument follows the relative-determinant method of
-`TauCeti.Manifold.Orientation.eventually_mapOrientation_map_symm_eq` in the pullback-orientation
-construction, applied to the derivatives of the slices of a family.
+{name (scope := "TauCeti.Geometry.Manifold.Orientation.Pullback")}`TauCeti.Manifold.Orientation.eventually_mapOrientation_map_symm_eq`
+in the pullback-orientation construction, applied to the derivatives of the slices of a family.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, §6 (the disc theorem).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 15 (orientations).
+* M. W. Hirsch, _Differential Topology_, Chapter 4, §6 (the disc theorem).
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 15 (orientations).
 -/
 
 public noncomputable section
@@ -50,7 +52,7 @@ variable {E H M E' H' N V G P : Type*}
   [TopologicalSpace P] [ChartedSpace G P] [IsManifold L 1 P]
   {ι : Type*} [Fintype ι]
 
-/-- The orientation behavior of a jointly `C¹` family is locally constant in the parameter,
+/-- The orientation behavior of a jointly $`C^1` family is locally constant in the parameter,
 provided the derivatives of all slices are invertible at the chosen source point. -/
 theorem isLocallyConstant_isOrientationPreservingAt
     (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation J N ι)
@@ -112,8 +114,8 @@ theorem isLocallyConstant_isOrientationPreservingAt
   apply propext
   rw [hread p hp, hread a ha, hmaps, hop hp]
 
-/-- In a preconnected smooth family with invertible slice derivatives at `x`, one slice
-preserves orientation at `x` exactly when every other slice does. -/
+/-- In a preconnected smooth family with invertible slice derivatives at {lean}`x`, one slice
+preserves orientation at {lean}`x` exactly when every other slice does. -/
 theorem isOrientationPreservingAt_family_iff [PreconnectedSpace P]
     (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation J N ι)
     {F : P × M → N} (hF : ContMDiff (L.prod I) J 1 F) (x : M)
@@ -123,8 +125,8 @@ theorem isOrientationPreservingAt_family_iff [PreconnectedSpace P]
   ((isLocallyConstant_isOrientationPreservingAt o o' hF x hD).apply_eq_of_preconnectedSpace
     p q).to_iff
 
-/-- In a preconnected smooth family of self-maps with invertible slice derivatives at `x`, if one
-slice is the identity then every slice preserves every orientation at `x`. -/
+/-- In a preconnected smooth family of self-maps with invertible slice derivatives at {lean}`x`, if
+one slice is the identity then every slice preserves every orientation at {lean}`x`. -/
 theorem isOrientationPreservingAt_of_family_eq_id [PreconnectedSpace P]
     (o : Manifold.Orientation I M ι) {F : P × M → M} (hF : ContMDiff (L.prod I) I 1 F) (x : M)
     (hD : ∀ p, (mfderiv I I (fun y => F (p, y)) x).IsInvertible) {p₀ : P}

@@ -13,20 +13,22 @@ import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.LocalInverse
 
+set_option doc.verso true
+
 /-!
 # Smooth automorphy bundles on quotient coverings
 
-On a quotient covering that is a `C^n` local diffeomorphism, a `C^n` automorphy factor gives
-a bundle with `C^n` transitions. The finite-rank presentation is an object of
-`ContMDiffFiniteRankBundleCore`. Over complex manifolds at regularity `ω` (or `∞`), this
-constructs holomorphic vector bundles from holomorphic automorphy factors.
+On a quotient covering that is a $`C^n` local diffeomorphism, a $`C^n` automorphy factor gives a
+bundle with $`C^n` transitions. The finite-rank presentation is an object of
+{name}`TauCeti.ContMDiffFiniteRankBundleCore`. Over complex manifolds at regularity $`\omega` (or
+$`\infty`), this constructs holomorphic vector bundles from holomorphic automorphy factors.
 
 The regularity of a set-theoretic section can be checked upstairs on its corresponding
-equivariant function. Morphisms of `C^n` automorphy bundles correspond to `C^n`
-equivariant operator families. Their isomorphisms correspond to `C^n` invertible frame changes.
+equivariant function. Morphisms of $`C^n` automorphy bundles correspond to $`C^n`
+equivariant operator families. Their isomorphisms correspond to $`C^n` invertible frame changes.
 
-See Huybrechts, *Complex Geometry*, §2.2, for the construction from transition functions, and
-Sauloy, *Galois theory of fuchsian q-difference equations* (2003), §§2.3.1–2.3.2, for the quotient
+See Huybrechts, _Complex Geometry_, §2.2, for the construction from transition functions, and
+Sauloy, _Galois theory of fuchsian q-difference equations_ (2003), §§2.3.1–2.3.2, for the quotient
 bundle, sections and equivariant morphisms of q-difference equations.
 -/
 
@@ -49,7 +51,7 @@ variable {EE : Type*} [NormedAddCommGroup EE] [NormedSpace 𝕜 EE] {HE : Type*}
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [ChartedSpace HE E] [ChartedSpace HB X] {n : ℕ∞ω}
 
-/-- The finite-rank presentation of a `C^n` automorphy bundle has `C^n` transitions. -/
+/-- The finite-rank presentation of a $`C^n` automorphy bundle has $`C^n` transitions. -/
 theorem isContMDiff_automorphyFiniteRankCore {r : ℕ}
     (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
     (hp_diff : IsLocalDiffeomorph IE IB n p)
@@ -69,8 +71,8 @@ theorem isContMDiff_automorphyFiniteRankCore {r : ℕ}
   rw [heq, hbase, hbase]
   exact Z.contMDiffOn_coordChange IB (e i) (e j)
 
-/-- The `C^n` finite-rank vector-bundle core over `X` attached to a `C^n` automorphy factor `J`
-along a `C^n` local diffeomorphism quotient covering `p`. -/
+/-- The $`C^n` finite-rank vector-bundle core over {lean}`X` attached to a $`C^n` automorphy factor
+{lean}`J` along a $`C^n` local diffeomorphism quotient covering {lean}`p`. -/
 @[expose, implicit_reducible]
 noncomputable def automorphyContMDiffCore (IB : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω)
     {r : ℕ} (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
@@ -96,9 +98,9 @@ section Diffeomorph
 variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   (IB : ModelWithCorners 𝕜 EB HB) [ChartedSpace HB X] (n : ℕ∞ω)
 
-/-- Total-space `C^n` diffeomorphism identifying
-`(hp.automorphyFiniteRankCore J hJ).core.TotalSpace` with `(hp.automorphyCore J hJ).TotalSpace` over
-`X`. -/
+/-- Total-space $`C^n` diffeomorphism identifying
+{lean}`(hp.automorphyFiniteRankCore J hJ).core.TotalSpace` with
+{lean}`(hp.automorphyCore J hJ).TotalSpace` over {lean}`X`. -/
 noncomputable def automorphyFiniteRankCoreDiffeomorph
     {r : ℕ} (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
     (hJ : ∀ g, Continuous fun y ↦ (J g y).val) :
@@ -149,9 +151,9 @@ variable {EE : Type*} [NormedAddCommGroup EE] [NormedSpace 𝕜 EE] {HE : Type*}
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [ChartedSpace HE E] [ChartedSpace HB X]
 
-/-- If `p` is a `C^n` local diffeomorphism at `y` and `m ≤ n`, a section of the point-indexed
-finite-rank automorphy bundle is `C^m` at `p y` exactly when the corresponding equivariant
-function is `C^m` at `y`. -/
+/-- If {lean}`p` is a $`C^n` local diffeomorphism at {lean}`y` and $`m \le n`, a section of the
+point-indexed finite-rank automorphy bundle is $`C^m` at {lean}`p y` exactly when the corresponding
+equivariant function is $`C^m` at {lean}`y`. -/
 theorem contMDiffAt_section_automorphyFiniteRankCore_iff {r : ℕ}
     (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
     (hJ : ∀ g, Continuous fun y ↦ (J g y).val)
@@ -166,9 +168,9 @@ theorem contMDiffAt_section_automorphyFiniteRankCore_iff {r : ℕ}
     ← (hp.automorphyFiniteRankCoreDiffeomorph IB m J hJ).contMDiffAt_diffeomorph_comp_iff le_rfl]
   simp only [Function.comp_def, TotalSpace.mk', automorphyFiniteRankCoreDiffeomorph_apply]
 
-/-- If `p` is a `C^n` local diffeomorphism and `m ≤ n`, a section of the point-indexed
-finite-rank automorphy bundle is `C^m` exactly when the corresponding equivariant function is
-`C^m`. -/
+/-- If {lean}`p` is a $`C^n` local diffeomorphism and $`m \le n`, a section of the point-indexed
+finite-rank automorphy bundle is $`C^m` exactly when the corresponding equivariant function is
+$`C^m`. -/
 theorem contMDiff_section_automorphyFiniteRankCore_iff {r : ℕ}
     (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
     (hJ : ∀ g, Continuous fun y ↦ (J g y).val)
@@ -191,8 +193,8 @@ variable {EE : Type*} [NormedAddCommGroup EE] [NormedSpace 𝕜 EE] {HE : Type*}
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners 𝕜 EB HB} [ChartedSpace HE E] [ChartedSpace HB X] {m n : ℕ∞ω}
 
-/-- A morphism of automorphy bundles has a `C^m` map of total spaces (`m ≤ n`) exactly when its
-equivariant operator family is `C^m`. -/
+/-- A morphism of automorphy bundles has a $`C^m` map of total spaces ($`m \le n`) exactly when its
+equivariant operator family is $`C^m`. -/
 theorem contMDiff_totalSpaceMap_automorphyHomEquiv_iff {r s : ℕ}
     (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
     {hJ : ∀ g, Continuous fun y ↦ (J g y).val}
@@ -243,8 +245,8 @@ theorem contMDiff_totalSpaceMap_automorphyHomEquiv_iff {r s : ℕ}
     exact (hKcc.clm_comp ((ha.comp_contMDiffOn hinv).mono hsub)).congr
       fun x hx ↦ hp.inChartCoordinates_automorphyHomEquiv J hJ K hK a (hbase ▸ hx.1) hx.2
 
-/-- Morphisms in `ContMDiffFiniteRankBundleCore IB n X` between `C^n` automorphy bundles correspond
-bijectively to `C^n` equivariant operator families on `E`. -/
+/-- Morphisms in {lean}`ContMDiffFiniteRankBundleCore IB n X` between $`C^n` automorphy bundles
+correspond bijectively to $`C^n` equivariant operator families on {lean}`E`. -/
 noncomputable def automorphyContMDiffHomEquiv {r s : ℕ}
     (IB : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω)
     (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
@@ -355,7 +357,7 @@ private theorem changeFrame_inverse_operator_intertwines {r : ℕ}
   simp [AutomorphyFactor.changeFrame_apply, ← ContinuousLinearMap.mul_def, ← Units.val_mul,
     ← mul_assoc]
 
-/-- A `C^n` frame change induces a `C^n` bundle isomorphism. -/
+/-- A $`C^n` frame change induces a $`C^n` bundle isomorphism. -/
 noncomputable def automorphyChangeFrameIso
     {r : ℕ} (J : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
     (hp_diff : IsLocalDiffeomorph IE IB n p)
@@ -419,8 +421,8 @@ noncomputable def automorphyChangeFrameIso
   dsimp only [automorphyChangeFrameIso]
   rw [Equiv.apply_symm_apply]
 
-/-- Two rank-`r` `C^n` automorphy bundles are isomorphic precisely
-when their factors differ by a `C^n` frame change. -/
+/-- Two rank-{lean}`r` $`C^n` automorphy bundles are isomorphic precisely
+when their factors differ by a $`C^n` frame change. -/
 theorem nonempty_automorphyContMDiffCore_iso_iff
     {r : ℕ} (J K : AutomorphyFactor G E ((Fin r → 𝕜) →L[𝕜] Fin r → 𝕜)ˣ)
     (hp_diff : IsLocalDiffeomorph IE IB n p)

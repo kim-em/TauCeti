@@ -10,49 +10,56 @@ public import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.DifferentialForm
 public import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.Translation
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.HodgeStar
 import TauCeti.Analysis.Calculus.DifferentialForm.HodgeLaplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation-invariant forms on the flat torus
 
-On the flat torus `ℝⁿ / ℤⁿ` (`TauCeti.FlatTorus n`) the tangent space at every point is `ℝⁿ`, read
-in the charts of the torus. So a continuous alternating `k`-form `α` on `ℝⁿ` defines a `k`-form
-on the torus with the value `α` at every point, the **constant form**
-`TauCeti.FlatTorus.constForm α`: the descent of the constant form `SmoothForm.const α` of `ℝⁿ`,
-which is invariant under the translations by `ℤⁿ` (`TauCeti.FlatTorus.mpullback_mk_constForm`,
-`TauCeti.FlatTorus.constForm_apply`).
+On the flat torus $`\mathbb{R}^n / \mathbb{Z}^n` ({forward_lean}`TauCeti.FlatTorus n`) the tangent
+space at every point is $`\mathbb{R}^n`, read in the charts of the torus. So a continuous
+alternating $`k`-form $`\alpha` on $`\mathbb{R}^n` defines a $`k`-form on the torus with the value
+$`\alpha` at every point, the *constant form* {forward}`TauCeti.FlatTorus.constForm` $`\alpha`: the descent of the
+constant form {name}`TauCeti.SmoothForm.const` $`\alpha` of $`\mathbb{R}^n`, which is invariant under the translations by
+$`\mathbb{Z}^n` ({forward}`TauCeti.FlatTorus.mpullback_mk_constForm`,
+{forward}`TauCeti.FlatTorus.constForm_apply`).
 
-* **Invariance.** The translations `τ_v` of the torus (`TauCeti.FlatTorus.translate`) have
+* *Invariance.* The translations $`\tau_v` of the torus ({name}`TauCeti.FlatTorus.translate`) have
   derivative the identity, so they fix every constant form
-  (`TauCeti.FlatTorus.mpullback_translate_constForm`). Conversely, a form `φ` fixed by every
-  translation is constant, with value its value at the origin: since `τ_x` carries the origin to
-  `π x`, the value of `φ` at `π x` is its value at the origin. So the constant forms are exactly
-  the translation-invariant forms (`TauCeti.FlatTorus.mem_range_constForm_iff`), and they form a
-  copy of the space of alternating `k`-forms on `ℝⁿ` (`TauCeti.FlatTorus.constForm_injective`).
-* **Closed and coclosed.** The constant forms are closed
-  (`TauCeti.FlatTorus.mextDerivₗ_constForm`) and coclosed
-  (`TauCeti.FlatTorus.codifferential_constForm`). Along the projection `π : ℝⁿ → ℝⁿ / ℤⁿ`, which is
-  an orientation-preserving local isometry, `d` and `d*` become the exterior derivative and the
-  codifferential `-∑ᵢ ι_{eᵢ} ∂ᵢ` of `ℝⁿ`, which vanish on constant forms.
+  ({forward}`TauCeti.FlatTorus.mpullback_translate_constForm`). Conversely, a form $`\varphi` fixed
+  by every translation is constant, with value its value at the origin: since $`\tau_x` carries the
+  origin to $`\pi x`, the value of $`\varphi` at $`\pi x` is its value at the origin. So the
+  constant forms are exactly the translation-invariant forms
+  ({forward}`TauCeti.FlatTorus.mem_range_constForm_iff`), and they form a copy of the space of
+  alternating $`k`-forms on $`\mathbb{R}^n` ({forward}`TauCeti.FlatTorus.constForm_injective`).
+* *Closed and coclosed.* The constant forms are closed
+  ({forward}`TauCeti.FlatTorus.mextDerivₗ_constForm`) and coclosed
+  ({forward}`TauCeti.FlatTorus.codifferential_constForm`). Along the projection
+  $`\pi : \mathbb{R}^n \to \mathbb{R}^n / \mathbb{Z}^n`, which is an orientation-preserving local
+  isometry, $`d` and $`d^*` become the exterior derivative and the codifferential
+  $`-\sum_i \iota_{e_i} \partial_i` of $`\mathbb{R}^n`, which vanish on constant forms.
 
 On the compact oriented flat torus the constant forms are therefore harmonic, and they are all the
-harmonic forms (`TauCeti.Geometry.Manifold.DeRham.Harmonic.FlatTorus`).
+harmonic forms ({module -checked}`TauCeti.Geometry.Manifold.DeRham.Harmonic.FlatTorus`).
 
 ## Main definitions
 
-* `TauCeti.FlatTorus.constForm`: the constant forms on the flat torus, as a linear map from the
-  alternating forms on `ℝⁿ`.
+* {forward}`TauCeti.FlatTorus.constForm`: the constant forms on the flat torus, as a linear map from
+  the alternating forms on $`\mathbb{R}^n`.
 
 ## Main results
 
-* `TauCeti.FlatTorus.constForm_apply`: the value of `constForm α` at every point is `α`.
-* `TauCeti.FlatTorus.mem_range_constForm_iff`: the constant forms are the translation-invariant
-  forms.
-* `TauCeti.FlatTorus.mextDerivₗ_constForm`, `TauCeti.FlatTorus.codifferential_constForm`: the
-  constant forms are closed and coclosed.
+* {forward}`TauCeti.FlatTorus.constForm_apply`: the value of {forward}`TauCeti.FlatTorus.constForm` $`\alpha` at every point is
+  $`\alpha`.
+* {forward}`TauCeti.FlatTorus.mem_range_constForm_iff`: the constant forms are the
+  translation-invariant forms.
+* {forward}`TauCeti.FlatTorus.mextDerivₗ_constForm`,
+  {forward}`TauCeti.FlatTorus.codifferential_constForm`: the constant forms are closed and coclosed.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), Chapter 6 (the Hodge theorem, with the flat torus as an
   example).
 -/
@@ -74,8 +81,8 @@ variable {n k : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-! ### Constant forms -/
 
-/-- A constant form of `ℝⁿ` is invariant under the translations by `ℤⁿ`, which have derivative
-the identity. -/
+/-- A constant form of $`\mathbb{R}^n` is invariant under the translations by $`\mathbb{Z}^n`, which
+have derivative the identity. -/
 private theorem mpullback_vadd_const (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) (l : lattice n) :
     SmoothForm.mpullback (l +ᵥ ·) (contMDiff_const_vadd l) (SmoothForm.const α) =
       SmoothForm.const α :=
@@ -84,7 +91,8 @@ private theorem mpullback_vadd_const (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) (l : 
     -- Both sides evaluate `α` on `w`, the tangent spaces of `ℝⁿ` being `ℝⁿ`.
     rfl
 
-/-- The descent of the constant form `SmoothForm.const α` of `ℝⁿ` to the flat torus. -/
+/-- The descent of the constant form {lean}`SmoothForm.const α` of $`\mathbb{R}^n` to the flat
+torus. -/
 private def constFormFun (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) :
     SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) F k :=
   SmoothForm.addDescend (SmoothForm.const α) (mpullback_vadd_const α)
@@ -93,9 +101,10 @@ private theorem mpullback_mk_constFormFun (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) 
     SmoothForm.mpullback mk contMDiff_mk (constFormFun α) = SmoothForm.const α :=
   mpullback_mk_addDescend _
 
-/-- The **constant form** with value `α` on the flat torus `ℝⁿ / ℤⁿ`, whose tangent spaces are
-`ℝⁿ`: the form taking the value `α` at every point (`TauCeti.FlatTorus.constForm_apply`), the
-descent of the constant form `SmoothForm.const α` of `ℝⁿ`. -/
+/-- The *constant form* with value $`\alpha` on the flat torus $`\mathbb{R}^n / \mathbb{Z}^n`, whose
+tangent spaces are $`\mathbb{R}^n`: the form taking the value $`\alpha` at every point
+({forward}`TauCeti.FlatTorus.constForm_apply`), the descent of the constant form
+{name}`SmoothForm.const` $`\alpha` of $`\mathbb{R}^n`. -/
 def constForm : ((ℝ^n) [⋀^Fin k]→L[ℝ] F) →ₗ[ℝ] SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) F k where
   toFun := constFormFun
   map_add' α β := mpullback_mk_injective <| by
@@ -107,14 +116,14 @@ def constForm : ((ℝ^n) [⋀^Fin k]→L[ℝ] F) →ₗ[ℝ] SmoothForm 𝓘(ℝ
     exact Subtype.ext <| funext fun x ↦ ContinuousAlternatingMap.ext fun w ↦ by
       simp [SmoothForm.const_apply]
 
-/-- Read on `ℝⁿ` along the projection `π`, the constant form `constForm α` of the torus is the
-constant form `α` of `ℝⁿ`. -/
+/-- Read on $`\mathbb{R}^n` along the projection $`\pi`, the constant form {lean}`constForm α` of
+the torus is the constant form {lean}`α` of $`\mathbb{R}^n`. -/
 @[simp]
 theorem mpullback_mk_constForm (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) :
     SmoothForm.mpullback mk contMDiff_mk (constForm α) = SmoothForm.const α :=
   mpullback_mk_constFormFun α
 
-/-- **The value of a constant form** at every point of the flat torus is `α`. -/
+/-- *The value of a constant form* at every point of the flat torus is {lean}`α`. -/
 @[simp]
 theorem constForm_apply (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) (p : FlatTorus n)
     (w : Fin k → TangentSpace 𝓘(ℝ, ℝ^n) p) : (constForm α).val p w = α w := by
@@ -134,7 +143,7 @@ theorem constForm_injective : Function.Injective (constForm (n := n) (k := k) (F
 
 /-! ### Constant forms are the translation-invariant forms -/
 
-/-- **The constant forms are invariant under the translations** of the flat torus. -/
+/-- *The constant forms are invariant under the translations* of the flat torus. -/
 @[simp]
 theorem mpullback_translate_constForm (v : ℝ^n) (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) :
     SmoothForm.mpullback (translate v) (contMDiff_translate v) (constForm α) = constForm α := by
@@ -142,8 +151,8 @@ theorem mpullback_translate_constForm (v : ℝ^n) (α : (ℝ^n) [⋀^Fin k]→L[
   rw [mpullback_translate_apply]
   exact (constForm_apply α (translate v p) w).trans (constForm_apply α p w).symm
 
-/-- **The constant forms are exactly the translation-invariant forms** on the flat torus: a form
-is constant if and only if its pullback along every translation `τ_v` is the form itself. -/
+/-- *The constant forms are exactly the translation-invariant forms* on the flat torus: a form
+is constant if and only if its pullback along every translation $`\tau_v` is the form itself. -/
 theorem mem_range_constForm_iff {φ : SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) F k} :
     φ ∈ LinearMap.range constForm ↔
       ∀ v, SmoothForm.mpullback (translate v) (contMDiff_translate v) φ = φ := by
@@ -159,7 +168,7 @@ theorem mem_range_constForm_iff {φ : SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) 
 
 /-! ### Constant forms are closed and coclosed -/
 
-/-- **The constant forms on the flat torus are closed.** -/
+/-- *The constant forms on the flat torus are closed.* -/
 @[simp]
 theorem mextDerivₗ_constForm (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) :
     mextDerivₗ 𝓘(ℝ, ℝ^n) k (constForm α) = 0 := by
@@ -170,7 +179,7 @@ theorem mextDerivₗ_constForm (α : (ℝ^n) [⋀^Fin k]→L[ℝ] F) :
   -- The zero rough form is the coercion of the zero smooth form.
   rfl
 
-/-- **The constant forms on the flat torus are coclosed**, for its standard orientation and flat
+/-- *The constant forms on the flat torus are coclosed*, for its standard orientation and flat
 metric. -/
 @[simp]
 theorem codifferential_constForm {l : ℕ} (hkl : k + 1 + l = n)

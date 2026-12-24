@@ -12,48 +12,52 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart cutoffs on a Riemannian manifold
 
 To localize an integral estimate from the model space to a manifold with a continuous Riemannian
-metric, one reads a function `u` in a chart around a point `c` and cuts it off with a bump function
-`b` centred at the chart image of `c`. This file supplies the comparisons that such a localization
-needs:
+metric, one reads a function $`u` in a chart around a point $`c` and cuts it off with a bump
+function $`b` centred at the chart image of $`c`. This file supplies the comparisons that such a
+localization needs:
 
-* near the chart image of `c` there is a coordinate ball on which the coordinate derivative of
+* near the chart image of $`c` there is a coordinate ball on which the coordinate derivative of
   every function is bounded by a fixed multiple of the length of its gradient, and the chart volume
-  density is comparable to its value at `c`
-  (`TauCeti.Manifold.exists_ball_norm_fderiv_le_and_chartVolumeDensity_mem_Ioo`);
-* on such a ball, `∫ ‖D(b · u)‖ ^ p` with respect to Lebesgue measure on the model space is bounded
-  by a constant multiple of `C₁ ^ p ∫ |∇u| ^ p dV + G ^ p ∫ |u| ^ p dV`, where `C₁` is the
-  derivative comparison constant and `G` bounds the derivative of the bump
-  (`ContDiffBump.lintegral_enorm_fderiv_mul_comp_extChartAt_symm_rpow_le`), so its `Lᵖ` norm
-  is at most a constant times `‖∇u‖_{Lᵖ} + ‖u‖_{Lᵖ}`
-  (`ContDiffBump.eLpNorm_fderiv_mul_comp_extChartAt_symm_le`);
-* where the bump is `1` and the chart density is at most `m`, an integral of `F ∘ u` over the
-  chart preimage of a ball is bounded by `m` times the integral of `F (b · u)` over the ball
-  (`ContDiffBump.setLIntegral_inter_preimage_le_mul_setLIntegral_mul_comp_extChartAt_symm`), so
-  the `L^{p'}` norm of `u` over that chart preimage is at most `m ^ (1 / p')` times the flat
-  `L^{p'}` norm of `b · u ∘ φ.symm`
-  (`ContDiffBump.eLpNorm_restrict_inter_preimage_ball_le_mul_eLpNorm_mul_comp_extChartAt_symm`).
+  density is comparable to its value at $`c`
+  ({forward}`TauCeti.Manifold.exists_ball_norm_fderiv_le_and_chartVolumeDensity_mem_Ioo`);
+* on such a ball, $`\int \|D(b \cdot u)\|^p` with respect to Lebesgue measure on the model space is
+  bounded by a constant multiple of $`C_1^p \int |\nabla u|^p \, dV + G^p \int |u|^p \, dV`, where
+  $`C_1` is the derivative comparison constant and $`G` bounds the derivative of the bump
+  ({forward}`ContDiffBump.lintegral_enorm_fderiv_mul_comp_extChartAt_symm_rpow_le`), so its $`L^p`
+  norm is at most a constant times $`\|\nabla u\|_{L^p} + \|u\|_{L^p}`
+  ({forward}`ContDiffBump.eLpNorm_fderiv_mul_comp_extChartAt_symm_le`);
+* where the bump is $`1` and the chart density is at most $`m`, an integral of $`F \circ u` over the
+  chart preimage of a ball is bounded by $`m` times the integral of $`F (b \cdot u)` over the ball
+  ({forward}`ContDiffBump.setLIntegral_inter_preimage_le_mul_setLIntegral_mul_comp_extChartAt_symm`),
+  so the $`L^{p'}` norm of $`u` over that chart preimage is at most $`m^{1 / p'}` times the flat
+  $`L^{p'}` norm of $`b \cdot u \circ \varphi^{-1}`
+  ({forward}`ContDiffBump.eLpNorm_restrict_inter_preimage_ball_le_mul_eLpNorm_mul_comp_extChartAt_symm`).
 
-When `L` carries the coordinate measure at `c` to `(ρ c)⁻¹` times the volume of a Euclidean space,
-where `ρ` is the chart density (as coordinates orthonormal for the metric at `c` do), a function
-`w` supported in a coordinate ball can be compared with its Euclidean transplant `v`, given by
-`v (L (y - φ c)) = w (φ⁻¹ y)`:
+When $`L` carries the coordinate measure at $`c` to $`(\rho c)^{-1}` times the volume of a Euclidean
+space, where $`\rho` is the chart density (as coordinates orthonormal for the metric at $`c` do), a
+function $`w` supported in a coordinate ball can be compared with its Euclidean transplant $`v`,
+given by $`v(L(y - \varphi(c))) = w(\varphi^{-1}(y))`:
 
-* where the chart density is at most `(1 + δ) ρ c`, the integral `∫ |w| ^ q dV` is at most
-  `1 + δ` times `∫ |v| ^ q`
-  (`TauCeti.Manifold.integral_abs_rpow_le_mul_integral_abs_rpow_of_eq_comp_extChartAt_symm`);
-* where the chart density is at least `(1 - δ) ρ c` and coordinate differentials are at most
-  `1 + δ` times gradients, `(1 - δ) ∫ |dv|²` is at most `(1 + δ)² ∫ |∇w|² dV`
-  (`TauCeti.Manifold.mul_integral_norm_fderiv_sq_le_mul_integral_norm_mgradient_sq`), using that
-  the operator norm of a functional read through `L` is its norm in the metric at `c`
-  (`TauCeti.Manifold.norm_comp_symm_eq_norm_comp_continuousLinearMapAt`).
+* where the chart density is at most $`(1 + \delta) \rho c`, the integral $`\int |w|^q \, dV` is at
+  most $`1 + \delta` times $`\int |v|^q`
+  ({forward}`TauCeti.Manifold.integral_abs_rpow_le_mul_integral_abs_rpow_of_eq_comp_extChartAt_symm`);
+* where the chart density is at least $`(1 - \delta) \rho c` and coordinate differentials are at
+  most $`1 + \delta` times gradients, $`(1 - \delta) \int |dv|^2` is at most
+  $`(1 + \delta)^2 \int |\nabla w|^2 \, dV`
+  ({forward}`TauCeti.Manifold.mul_integral_norm_fderiv_sq_le_mul_integral_norm_mgradient_sq`), using
+  that the operator norm of a functional read through $`L` is its norm in the metric at $`c`
+  ({forward}`TauCeti.Manifold.norm_comp_symm_eq_norm_comp_continuousLinearMapAt`).
 
 They are used for the Trudinger and Sobolev inequalities on a closed Riemannian manifold, and for
-the sharp Sobolev inequality up to `ε` of the Yamabe problem.
+the sharp Sobolev inequality up to $`\varepsilon` of the Yamabe problem.
 -/
 
 public section
@@ -72,9 +76,9 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 namespace TauCeti.Manifold
 
-/-- Around the chart image of `c` there is a coordinate ball inside the chart target on which the
-coordinate derivative of every function is bounded by a fixed multiple of the length of its
-gradient, and the chart density lies between half and twice its value at `c`. -/
+/-- Around the chart image of {lean}`c` there is a coordinate ball inside the chart target on which
+the coordinate derivative of every function is bounded by a fixed multiple of the length of its
+gradient, and the chart density lies between half and twice its value at {lean}`c`. -/
 theorem exists_ball_norm_fderiv_le_and_chartVolumeDensity_mem_Ioo (c : M) :
     ∃ C₁ > 0, ∃ r > 0, ball (extChartAt I c c) r ⊆ (extChartAt I c).target ∧
       ∀ y ∈ ball (extChartAt I c c) r, (∀ f : M → ℝ,
@@ -114,11 +118,12 @@ variable [MeasurableSpace M] [BorelSpace M]
 
 attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
-/-- **The derivative of a chart cutoff in `Lᵖ`.** Let `1 ≤ p`. On a coordinate ball where the
-chart derivative is bounded by `C₁` times the gradient and the chart density is at least `m`, the
-cut-off coordinate expression of a `C¹` function `u` has `∫ ‖D(b · u)‖ ^ p` bounded by
-`2 ^ (p - 1) m⁻¹ (C₁ ^ p ∫ |∇u| ^ p dV + G ^ p ∫ |u| ^ p dV)`, where `G` bounds the derivative of
-the bump `b`. -/
+/-- *The derivative of a chart cutoff in $`L^p`.* Let $`1 \le p`. On a coordinate ball where the
+chart derivative is bounded by {lean}`C₁` times the gradient and the chart density is at least
+{lean}`m`, the cut-off coordinate expression of a $`C^1` function {lean}`u` has
+$`\int \|D(b \cdot u)\|^p` bounded by
+$`2^{p - 1} m^{-1} \left(C_1^p \int |\nabla u|^p \, dV + G^p \int |u|^p \, dV\right)`, where
+{lean}`G` bounds the derivative of the bump {lean}`b`. -/
 theorem lintegral_enorm_fderiv_mul_comp_extChartAt_symm_rpow_le [LindelofSpace M] {c : M}
     (b : ContDiffBump (extChartAt I c c)) {r : ℝ}
     (hbr : closedBall (extChartAt I c c) b.rOut ⊆ ball (extChartAt I c c) r)
@@ -185,11 +190,11 @@ theorem lintegral_enorm_fderiv_mul_comp_extChartAt_symm_rpow_le [LindelofSpace M
             fun x ↦ ‖u x‖ₑ ^ p
     _ = _ := by ring
 
-/-- **The derivative of a chart cutoff in `Lᵖ`, in norm form.** Let `1 ≤ p`. On a coordinate ball
-where the chart derivative is bounded by `C₁` times the gradient and the chart density is at least
-`m`, the cut-off coordinate expression of a `C¹` function `u` has
-`‖D(b · u)‖_{Lᵖ} ≤ 2 (C₁ + G) m^{-1/p} (‖∇u‖_{Lᵖ} + ‖u‖_{Lᵖ})`, where `G` bounds the derivative of
-the bump `b`. -/
+/-- *The derivative of a chart cutoff in $`L^p`, in norm form.* Let $`1 \le p`. On a coordinate ball
+where the chart derivative is bounded by {lean}`C₁` times the gradient and the chart density is at
+least {lean}`m`, the cut-off coordinate expression of a $`C^1` function {lean}`u` has
+$`\|D(b \cdot u)\|_{L^p} \le 2 (C_1 + G) m^{-1/p} (\|\nabla u\|_{L^p} + \|u\|_{L^p})`, where
+{lean}`G` bounds the derivative of the bump {lean}`b`. -/
 theorem eLpNorm_fderiv_mul_comp_extChartAt_symm_le [LindelofSpace M] {c : M}
     (b : ContDiffBump (extChartAt I c c)) {r : ℝ}
     (hbr : closedBall (extChartAt I c c) b.rOut ⊆ ball (extChartAt I c c) r)
@@ -240,10 +245,11 @@ theorem eLpNorm_fderiv_mul_comp_extChartAt_symm_le [LindelofSpace M] {c : M}
         ring
 
 omit [I.Boundaryless] in
-/-- **Reading a chart cutoff back on `M`.** If the chart density is at most `m` on the ball of
-radius `b.rIn`, where the bump is `1`, then for every `F : ℝ → ℝ≥0∞` the integral of `F ∘ u` over
-the chart preimage of that ball is at most `m` times the integral of `F (b · u)` over the ball, with
-respect to Lebesgue measure on the model space. -/
+/-- *Reading a chart cutoff back on {lean}`M`.* If the chart density is at most {lean}`m` on the
+ball of radius {lean}`b.rIn`, where the bump is $`1`, then for every
+$`F : \mathbb{R} \to \mathbb{R}\ge0\infty` the integral of $`F \circ u` over the chart preimage of
+that ball is at most {lean}`m` times the integral of $`F (b \cdot u)` over the ball, with respect to
+Lebesgue measure on the model space. -/
 theorem setLIntegral_inter_preimage_le_mul_setLIntegral_mul_comp_extChartAt_symm [LindelofSpace M]
     {c : M}
     (b : ContDiffBump (extChartAt I c c))
@@ -262,9 +268,9 @@ theorem setLIntegral_inter_preimage_le_mul_setLIntegral_mul_comp_extChartAt_symm
   rw [Function.comp_apply, b.one_of_mem_closedBall (ball_subset_closedBall hy), one_mul]
 
 omit [I.Boundaryless] in
-/-- The `L^{p'}` norm of `u` over the chart preimage of the ball of radius `b.rIn` is at most
-`m ^ (1 / p')` times the flat `L^{p'}` norm of the cut-off function `b * (u ∘ φ.symm)`, where `m`
-bounds the chart volume density on that ball. -/
+/-- The $`L^{p'}` norm of {lean}`u` over the chart preimage of the ball of radius {lean}`b.rIn` is
+at most $`m^{1 / p'}` times the flat $`L^{p'}` norm of the cut-off function
+$`b \cdot (u \circ \varphi^{-1})`, where {lean}`m` bounds the chart volume density on that ball. -/
 theorem eLpNorm_restrict_inter_preimage_ball_le_mul_eLpNorm_mul_comp_extChartAt_symm
     [LindelofSpace M] {c : M} (b : ContDiffBump (extChartAt I c c))
     (hbt : ball (extChartAt I c c) b.rIn ⊆ (extChartAt I c).target) {m : ℝ}
@@ -293,13 +299,13 @@ end ContDiffBump
 
 namespace TauCeti.Manifold
 
-/-! ### Comparisons with a Euclidean transplant -/
+/-! ## Comparisons with a Euclidean transplant -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- If `L` carries the tangent chart at `p` to an isometry `O`, then precomposing a functional on
-the model space with `L⁻¹` or with the tangent chart at `p` gives the same operator norm, the
-latter measured with the metric at `p`. -/
+/-- If {lean}`L` carries the tangent chart at {lean}`p` to an isometry {lean}`O`, then precomposing
+a functional on the model space with $`L^{-1}` or with the tangent chart at {lean}`p` gives the same
+operator norm, the latter measured with the metric at {lean}`p`. -/
 theorem norm_comp_symm_eq_norm_comp_continuousLinearMapAt (p : M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E)))
     (O : TangentSpace I p ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E)))
@@ -327,11 +333,12 @@ variable [MeasurableSpace M] [BorelSpace M]
 attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
 omit [I.Boundaryless] in
-/-- **Comparing integrals with a Euclidean transplant from above.** Let `L` carry the coordinate
-measure at `p` to `(ρ p)⁻¹` times the volume of a Euclidean space, where `ρ` is the chart density.
-If a continuous compactly supported `w` lives in the chart preimage of a coordinate ball where
-`ρ ≤ (1 + δ) ρ p`, and `v (L (y - φ p)) = w (φ⁻¹ y)` on that ball, then
-`∫ |w| ^ q dV ≤ (1 + δ) ∫ |v| ^ q`. -/
+/-- *Comparing integrals with a Euclidean transplant from above.* Let {lean}`L` carry the coordinate
+measure at {lean}`p` to $`(\rho p)^{-1}` times the volume of a Euclidean space, where $`\rho` is the
+chart density. If a continuous compactly supported {lean}`w` lives in the chart preimage of a
+coordinate ball where $`\rho \le (1 + \delta) \rho p`, and
+$`v(L(y - \varphi(p))) = w(\varphi^{-1}(y))` on that ball, then
+$`\int |w|^q \, dV \le (1 + \delta) \int |v|^q`. -/
 theorem integral_abs_rpow_le_mul_integral_abs_rpow_of_eq_comp_extChartAt_symm [LindelofSpace M]
     (p : M) {R δ q : ℝ}
     (hδ : 0 ≤ 1 + δ) (hq : 0 < q)
@@ -375,13 +382,14 @@ theorem integral_abs_rpow_le_mul_integral_abs_rpow_of_eq_comp_extChartAt_symm [L
   field_simp
 
 omit [I.Boundaryless] in
-/-- **Comparing Dirichlet energies with a Euclidean transplant from below.** In the setting of
-`TauCeti.Manifold.integral_abs_rpow_le_mul_integral_abs_rpow_of_eq_comp_extChartAt_symm`, let
-`L` be orthonormal for the metric at `p`, and suppose that on the coordinate ball the chart density
-is at least `(1 - δ) ρ p` and coordinate differentials, measured with the metric at `p`, are at
-most `1 + δ` times gradients. If `W` is supported in the ball and agrees there with the coordinate
-expression of a `C¹` compactly supported `w`, then its Euclidean transplant
-`v z = W (φ p + L⁻¹ z)` has `(1 - δ) ∫ |dv|² ≤ (1 + δ)² ∫ |∇w|² dV`. -/
+/-- *Comparing Dirichlet energies with a Euclidean transplant from below.* In the setting of
+{name}`TauCeti.Manifold.integral_abs_rpow_le_mul_integral_abs_rpow_of_eq_comp_extChartAt_symm`, let
+{lean}`L` be orthonormal for the metric at {lean}`p`, and suppose that on the coordinate ball the
+chart density is at least $`(1 - \delta) \rho p` and coordinate differentials, measured with the
+metric at {lean}`p`, are at most $`1 + \delta` times gradients. If {lean}`W` is supported in the
+ball and agrees there with the coordinate expression of a $`C^1` compactly supported {lean}`w`, then
+its Euclidean transplant $`v(z) = W(\varphi(p) + L^{-1}(z))` has
+$`(1 - \delta) \int |dv|^2 \le (1 + \delta)^2 \int |\nabla w|^2 \, dV`. -/
 theorem mul_integral_norm_fderiv_sq_le_mul_integral_norm_mgradient_sq [LindelofSpace M] (p : M)
     {R δ : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ < 1)
     (hRt : ball (extChartAt I p p) R ⊆ (extChartAt I p).target)

@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Orientation.Pullback
 import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
 import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # The orientation obstruction for projective collars
 
@@ -23,7 +25,7 @@ excludes a smooth two-sided collar of a real projective plane.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 0.3, footnote 2.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 0.3, footnote 2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

@@ -8,40 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.InducedOrientation
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Outward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary orientations of regular sublevels and bands
 
-Let `f : M → ℝ` be a `C¹` function on an oriented boundaryless manifold `M` modelled on a real space
-of dimension `n + 1`. At a regular value `a`, the sublevel `{f ≤ a}` is a manifold with boundary
-(`TauCeti.isManifold_scalarRegularSublevel`) whose inclusion into `M` has invertible derivative at
-every point, also on the level `f⁻¹(a)`
-(`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularSublevel`). So the orientation `o` of `M`
-pulls back to an orientation of the sublevel (`TauCeti.Manifold.Orientation.scalarRegularSublevel`),
-the unique one for which the inclusion preserves orientation. Its boundary carries the induced
-orientation `TauCeti.boundaryOrientation`, with the outward vector first.
+Let $`f : M \to \mathbb{R}` be a $`C^1` function on an oriented boundaryless manifold $`M` modelled
+on a real space of dimension $`n + 1`. At a regular value $`a`, the sublevel $`\{f \le a\}` is a
+manifold with boundary ({name}`TauCeti.isManifold_scalarRegularSublevel`) whose inclusion into $`M`
+has invertible derivative at every point, also on the level $`f^{-1}(a)`
+({name}`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularSublevel`). So the orientation $`o` of
+$`M` pulls back to an orientation of the sublevel
+({forward}`TauCeti.Manifold.Orientation.scalarRegularSublevel`), the unique one for which the
+inclusion preserves orientation. Its boundary carries the induced orientation
+{name}`TauCeti.boundaryOrientation`, with the outward vector first.
 
 This file computes that boundary orientation without any metric. The outward vectors of the sublevel
-are those on which `df > 0` (`TauCeti.isOutwardPointing_scalarRegularSublevel_iff`), so a basis
-`e` of the tangent space of the boundary at `x` is positively oriented exactly when `(v, e)`, read
-in `M`, is positively oriented for `o`, where `v` is any tangent vector of `M` at `x` with
-`df(v) > 0` (`TauCeti.boundaryOrientation_scalarRegularSublevel_spec`). This is the usual
-co-orientation of a regular level `f⁻¹(a)` as the boundary of `{f ≤ a}`: a gradient of `f` for any
-metric is such a vector `v`.
+are those on which $`\operatorname{df} > 0`
+({name}`TauCeti.isOutwardPointing_scalarRegularSublevel_iff`), so a basis $`e` of the tangent space
+of the boundary at $`x` is positively oriented exactly when $`(v, e)`, read in $`M`, is positively
+oriented for $`o`, where $`v` is any tangent vector of $`M` at $`x` with $`\operatorname{df}(v) > 0`
+({forward}`TauCeti.boundaryOrientation_scalarRegularSublevel_spec`). This is the usual
+co-orientation of a regular level $`f^{-1}(a)` as the boundary of $`\{f \le a\}`: a gradient of $`f`
+for any metric is such a vector $`v`.
 
-The same holds for the band `f⁻¹([a, b])` between regular values `a < b`
-(`TauCeti.Manifold.Orientation.scalarRegularBand`), with the vector `v` chosen with `df(v) < 0` on
-the lower level `f⁻¹(a)` (`TauCeti.boundaryOrientation_scalarRegularBand_spec_of_eq_left`) and
-with `df(v) > 0` on the upper level `f⁻¹(b)`
-(`TauCeti.boundaryOrientation_scalarRegularBand_spec_of_eq_right`). So, as oriented boundaries, the
-two levels of a band appear with opposite co-orientations.
+The same holds for the band $`f^{-1}([a, b])` between regular values $`a < b`
+({forward}`TauCeti.Manifold.Orientation.scalarRegularBand`), with the vector $`v` chosen with
+$`\operatorname{df}(v) < 0` on the lower level $`f^{-1}(a)`
+({forward}`TauCeti.boundaryOrientation_scalarRegularBand_spec_of_eq_left`) and with
+$`\operatorname{df}(v) > 0` on the upper level $`f^{-1}(b)`
+({forward}`TauCeti.boundaryOrientation_scalarRegularBand_spec_of_eq_right`). So, as oriented
+boundaries, the two levels of a band appear with opposite co-orientations.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 15.24 (the induced orientation on the boundary, with an outward vector
   first) and Proposition 5.47 (regular sublevel sets are regular domains).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965, §5
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965, §5
   (the boundary orientation, with an outward vector first).
 -/
 
@@ -65,10 +71,11 @@ section Sublevel
 variable (o : Orientation I M (Fin (n + 1))) (hf : ContMDiff I 𝓘(ℝ) 1 f)
   (hreg : IsRegularValue I 𝓘(ℝ) f a) (hn : finrank ℝ E = n + 1)
 
-/-- The orientation of the sublevel `{f ≤ a}` at a regular value `a` of a `C¹` function, for its
-preferred atlas, induced by an orientation `o` of `M`: the unique orientation for which the
-inclusion into `M` preserves orientation at every point, including the points of the level
-`f⁻¹(a)` (`TauCeti.Manifold.Orientation.eq_scalarRegularSublevel_iff`). -/
+/-- The orientation of the sublevel $`\{f \le a\}` at a regular value {lean}`a` of a $`C^1`
+function, for its preferred atlas, induced by an orientation {lean}`o` of {lean}`M`: the unique
+orientation for which the inclusion into {lean}`M` preserves orientation at every point, including
+the points of the level $`f^{-1}(a)`
+({forward}`TauCeti.Manifold.Orientation.eq_scalarRegularSublevel_iff`). -/
 def scalarRegularSublevel :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
     Orientation (𝓡∂ (n + 1)) {x | f x ≤ a} (Fin (n + 1)) :=
@@ -78,7 +85,7 @@ def scalarRegularSublevel :
     (isInvertible_mfderiv_subtypeVal_scalarRegularSublevel hf hreg hn) (by simp)
 
 /-- The inclusion of the sublevel preserves orientation from
-`TauCeti.Manifold.Orientation.scalarRegularSublevel` at every point. -/
+{name}`TauCeti.Manifold.Orientation.scalarRegularSublevel` at every point. -/
 theorem isOrientationPreservingAt_scalarRegularSublevel (x : {x | f x ≤ a}) :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
     letI := isManifold_scalarRegularSublevel hreg hn le_rfl hf
@@ -87,8 +94,8 @@ theorem isOrientationPreservingAt_scalarRegularSublevel (x : {x | f x ≤ a}) :
   letI := isManifold_scalarRegularSublevel hreg hn le_rfl hf
   isOrientationPreservingAt_pullback o _ _ _ x
 
-/-- `TauCeti.Manifold.Orientation.scalarRegularSublevel` is the only orientation of the sublevel
-for which the inclusion into `M` preserves orientation at every point. -/
+/-- {name}`TauCeti.Manifold.Orientation.scalarRegularSublevel` is the only orientation of the
+sublevel for which the inclusion into {lean}`M` preserves orientation at every point. -/
 theorem eq_scalarRegularSublevel_iff
     (o' : letI := scalarRegularSublevelChartedSpace hf hreg hn
       Orientation (𝓡∂ (n + 1)) {x | f x ≤ a} (Fin (n + 1))) :
@@ -100,7 +107,7 @@ theorem eq_scalarRegularSublevel_iff
   letI := isManifold_scalarRegularSublevel hreg hn le_rfl hf
   eq_pullback_iff o _ _ _
 
-/-- The opposite orientation of `M` induces the opposite orientation of the sublevel. -/
+/-- The opposite orientation of {lean}`M` induces the opposite orientation of the sublevel. -/
 @[simp]
 theorem scalarRegularSublevel_neg :
     (-o).scalarRegularSublevel hf hreg hn = -o.scalarRegularSublevel hf hreg hn :=
@@ -116,10 +123,10 @@ variable (o : Orientation I M (Fin (n + 1))) (hf : ContMDiff I 𝓘(ℝ) 1 f)
   (hn : finrank ℝ E = n + 1) (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
   (hab : a < b)
 
-/-- The orientation of the band `f⁻¹([a, b])` between regular values `a < b` of a `C¹` function,
-for its preferred atlas, induced by an orientation `o` of `M`: the unique orientation for which the
-inclusion into `M` preserves orientation at every point, including the points of the two levels
-(`TauCeti.Manifold.Orientation.eq_scalarRegularBand_iff`). -/
+/-- The orientation of the band $`f^{-1}([a, b])` between regular values $`a < b` of a $`C^1`
+function, for its preferred atlas, induced by an orientation {lean}`o` of {lean}`M`: the unique
+orientation for which the inclusion into {lean}`M` preserves orientation at every point, including
+the points of the two levels ({forward}`TauCeti.Manifold.Orientation.eq_scalarRegularBand_iff`). -/
 def scalarRegularBand :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab
     Orientation (𝓡∂ (n + 1)) (f ⁻¹' Icc a b) (Fin (n + 1)) :=
@@ -129,7 +136,7 @@ def scalarRegularBand :
     (isInvertible_mfderiv_subtypeVal_scalarRegularBand hn ha hb hf hab) (by simp)
 
 /-- The inclusion of the band preserves orientation from
-`TauCeti.Manifold.Orientation.scalarRegularBand` at every point. -/
+{name}`TauCeti.Manifold.Orientation.scalarRegularBand` at every point. -/
 @[simp]
 theorem isOrientationPreservingAt_scalarRegularBand (x : f ⁻¹' Icc a b) :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab
@@ -139,8 +146,8 @@ theorem isOrientationPreservingAt_scalarRegularBand (x : f ⁻¹' Icc a b) :
   letI := isManifold_scalarRegularBand hn ha hb le_rfl hf hab
   isOrientationPreservingAt_pullback o _ _ _ x
 
-/-- `TauCeti.Manifold.Orientation.scalarRegularBand` is the only orientation of the band for which
-the inclusion into `M` preserves orientation at every point. -/
+/-- {name}`TauCeti.Manifold.Orientation.scalarRegularBand` is the only orientation of the band for
+which the inclusion into {lean}`M` preserves orientation at every point. -/
 theorem eq_scalarRegularBand_iff
     (o' : letI := scalarRegularBandChartedSpace hf hn ha hb hab
       Orientation (𝓡∂ (n + 1)) (f ⁻¹' Icc a b) (Fin (n + 1))) :
@@ -152,7 +159,7 @@ theorem eq_scalarRegularBand_iff
   letI := isManifold_scalarRegularBand hn ha hb le_rfl hf hab
   eq_pullback_iff o _ _ _
 
-/-- The opposite orientation of `M` induces the opposite orientation of the band. -/
+/-- The opposite orientation of {lean}`M` induces the opposite orientation of the band. -/
 @[simp]
 theorem scalarRegularBand_neg :
     (-o).scalarRegularBand hf hn ha hb hab = -o.scalarRegularBand hf hn ha hb hab :=
@@ -165,8 +172,8 @@ end Band
 end Manifold.Orientation
 
 omit [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I 1 M] in
-/-- The vector of a subset `s` of `M` over a tangent vector `v` of `M` at a point of `s`, when the
-derivative of the inclusion is invertible there. -/
+/-- The vector of a subset {lean}`s` of {lean}`M` over a tangent vector {lean}`v` of {lean}`M` at a
+point of {lean}`s`, when the derivative of the inclusion is invertible there. -/
 private theorem exists_mfderiv_subtypeVal_eq {s : Set M}
     [ChartedSpace (EuclideanHalfSpace (n + 1)) s] (hf : ContMDiff I 𝓘(ℝ) 1 f) {x : s}
     (hx : (mfderiv (𝓡∂ (n + 1)) I (Subtype.val : s → M) x).IsInvertible)
@@ -188,11 +195,12 @@ section Sublevel
 variable (o : Manifold.Orientation I M (Fin (n + 1))) (hf : ContMDiff I 𝓘(ℝ) 1 f)
   (hreg : IsRegularValue I 𝓘(ℝ) f a) (hn : finrank ℝ E = n + 1)
 
-/-- **The boundary orientation of a regular sublevel.** Orient the sublevel `{f ≤ a}` by an
-orientation `o` of `M` and its boundary, the level `f⁻¹(a)`, by the induced outward-first
-orientation. A basis `e` of the tangent space of the boundary at `x` is positively oriented exactly
-when `v` followed by `e`, read in `M`, is positively oriented for `o`, where `v` is any tangent
-vector of `M` at `x` on which `df` is positive. -/
+/-- *The boundary orientation of a regular sublevel.* Orient the sublevel $`\{f \le a\}` by an
+orientation {lean}`o` of {lean}`M` and its boundary, the level $`f^{-1}(a)`, by the induced
+outward-first orientation. A basis {lean}`e` of the tangent space of the boundary at {lean}`x` is
+positively oriented exactly when {lean}`v` followed by {lean}`e`, read in {lean}`M`, is positively
+oriented for {lean}`o`, where {lean}`v` is any tangent vector of {lean}`M` at {lean}`x` on which
+$`df` is positive. -/
 theorem boundaryOrientation_scalarRegularSublevel_spec :
     letI := scalarRegularSublevelChartedSpace hf hreg hn
     letI := isManifold_scalarRegularSublevel hreg hn le_rfl hf
@@ -226,11 +234,12 @@ variable (o : Manifold.Orientation I M (Fin (n + 1))) (hf : ContMDiff I 𝓘(ℝ
   (hn : finrank ℝ E = n + 1) (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
   (hab : a < b)
 
-/-- **The boundary orientation of a band at its lower level.** Orient the band `f⁻¹([a, b])` by an
-orientation `o` of `M` and its boundary by the induced outward-first orientation. At a point `x` of
-the lower level `f⁻¹(a)`, a basis `e` of the tangent space of the boundary is positively oriented
-exactly when `v` followed by `e`, read in `M`, is positively oriented for `o`, where `v` is any
-tangent vector of `M` at `x` on which `df` is negative. -/
+/-- *The boundary orientation of a band at its lower level.* Orient the band $`f^{-1}([a, b])` by an
+orientation {lean}`o` of {lean}`M` and its boundary by the induced outward-first orientation. At a
+point {lean}`x` of the lower level $`f^{-1}(a)`, a basis {lean}`e` of the tangent space of the
+boundary is positively oriented exactly when {lean}`v` followed by {lean}`e`, read in {lean}`M`, is
+positively oriented for {lean}`o`, where {lean}`v` is any tangent vector of {lean}`M` at {lean}`x`
+on which $`df` is negative. -/
 theorem boundaryOrientation_scalarRegularBand_spec_of_eq_left :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab
     letI := isManifold_scalarRegularBand hn ha hb le_rfl hf hab
@@ -256,11 +265,12 @@ theorem boundaryOrientation_scalarRegularBand_spec_of_eq_left :
   rw [isOutwardPointing_scalarRegularBand_iff_of_eq_left hf hn ha hb hab hx, hfu]
   exact hv
 
-/-- **The boundary orientation of a band at its upper level.** Orient the band `f⁻¹([a, b])` by an
-orientation `o` of `M` and its boundary by the induced outward-first orientation. At a point `x` of
-the upper level `f⁻¹(b)`, a basis `e` of the tangent space of the boundary is positively oriented
-exactly when `v` followed by `e`, read in `M`, is positively oriented for `o`, where `v` is any
-tangent vector of `M` at `x` on which `df` is positive. -/
+/-- *The boundary orientation of a band at its upper level.* Orient the band $`f^{-1}([a, b])` by an
+orientation {lean}`o` of {lean}`M` and its boundary by the induced outward-first orientation. At a
+point {lean}`x` of the upper level $`f^{-1}(b)`, a basis {lean}`e` of the tangent space of the
+boundary is positively oriented exactly when {lean}`v` followed by {lean}`e`, read in {lean}`M`, is
+positively oriented for {lean}`o`, where {lean}`v` is any tangent vector of {lean}`M` at {lean}`x`
+on which $`df` is positive. -/
 theorem boundaryOrientation_scalarRegularBand_spec_of_eq_right :
     letI := scalarRegularBandChartedSpace hf hn ha hb hab
     letI := isManifold_scalarRegularBand hn ha hb le_rfl hf hab

@@ -10,55 +10,58 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Maximal
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Parallel
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ParallelFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel curvature and parallel transport
 
-The Levi-Civita curvature tensor of a Riemannian manifold is parallel, `∇R = 0`, exactly when
+The Levi-Civita curvature tensor of a Riemannian manifold is parallel, $`\nabla R = 0`, exactly when
 parallel transport preserves it. This file proves the two converse statements, and so the two
 characterizations, in which the transports are taken along geodesics only:
 
-* `R(U, V) W` is parallel along every geodesic whenever `U`, `V` and `W` are;
-* the curvature pairing `⟪R(U, V) W, Z⟫` of four parallel fields is constant along every
-  geodesic on a preconnected parameter set.
+* $`R(U, V) W` is parallel along every geodesic whenever $`U`, $`V` and $`W` are;
+* the curvature pairing $`\langle R(U, V) W, Z \rangle` of four parallel fields is constant along
+  every geodesic on a preconnected parameter set.
 
-The forward implications hold along arbitrary differentiable curves and for an arbitrary
-connection (`CovariantDerivative.HasParallelCurvature.alongCurveWithin_curvatureTensor_eq_zero`
-and its metric consequence
-`CovariantDerivative.HasParallelCurvature.inner_curvatureTensor_eq_of_alongCurveWithin_eq_zero`).
-Hence a hypothesis about all differentiable curves implies the geodesic one, and the converse
-proved here is the stronger one.
+The forward implications hold along arbitrary differentiable curves and for an arbitrary connection
+({name}`CovariantDerivative.HasParallelCurvature.alongCurveWithin_curvatureTensor_eq_zero` and its
+metric consequence
+{name}`CovariantDerivative.HasParallelCurvature.inner_curvatureTensor_eq_of_alongCurveWithin_eq_zero`).
+Hence a hypothesis about all differentiable curves implies the geodesic one, and the converse proved
+here is the stronger one.
 
 A third characterization compares endpoints along arbitrary differentiable paths: parallel
 transport, expressed by parallel fields, carries the curvature of the transported vectors at
 one endpoint to their curvature at the other. Its converse uses radial parallel transport on
 normal balls.
 
-For the converse, the derivative of `R(U, V) W` along a curve is
-`(∇_γ' R)(U, V) W` plus the terms with a covariant derivative of `U`, `V` or `W`.
-Given a point `x`, a direction `v` and three vectors at `x`, take the geodesic leaving `x` with
-velocity `v` and extend the vectors to parallel fields along it; then the remaining term is
-`(∇_v R)` evaluated on the three vectors. In the scalar form the pairing with a fourth parallel
-field is constant, so by metric compatibility its derivative `⟪(∇_v R)(u₁, u₂) u₃, u₄⟫`
-vanishes for every `u₄`.
+For the converse, the derivative of $`R(U, V) W` along a curve is $`(\nabla_{\gamma'} R)(U, V) W`
+plus the terms with a covariant derivative of $`U`, $`V` or $`W`. Given a point $`x`, a direction
+$`v` and three vectors at $`x`, take the geodesic leaving $`x` with velocity $`v` and extend the
+vectors to parallel fields along it; then the remaining term is $`(\nabla_v R)` evaluated on the
+three vectors. In the scalar form the pairing with a fourth parallel field is constant, so by metric
+compatibility its derivative $`\langle (\nabla_v R)(u_1, u_2) u_3, u_4 \rangle` vanishes for every
+$`u_4`.
 
 ## Main results
 
-* `TauCeti.Manifold.hasParallelCurvature_iff_forall_isGeodesicCurveOn_alongCurveWithin_eq_zero`:
-  `∇R = 0` exactly when curvature applied to three parallel fields along any geodesic is
+* {forward}`TauCeti.Manifold.hasParallelCurvature_iff_forall_isGeodesicCurveOn_alongCurveWithin_eq_zero`:
+  $`\nabla R = 0` exactly when curvature applied to three parallel fields along any geodesic is
   parallel.
-* `TauCeti.Manifold.hasParallelCurvature_iff_forall_isGeodesicCurveOn_inner_curvatureTensor_eq`:
-  `∇R = 0` exactly when parallel transport along geodesics preserves the curvature pairing.
-* `CovariantDerivative.hasParallelCurvature_iff_forall_curvatureTensor_eq_of_alongCurve_eq_zero`:
-  `∇R = 0` exactly when parallel transport intertwines curvature at the endpoints of every
+* {forward}`TauCeti.Manifold.hasParallelCurvature_iff_forall_isGeodesicCurveOn_inner_curvatureTensor_eq`:
+  $`\nabla R = 0` exactly when parallel transport along geodesics preserves the curvature pairing.
+* {forward}`CovariantDerivative.hasParallelCurvature_iff_forall_curvatureTensor_eq_of_alongCurve_eq_zero`:
+  $`\nabla R = 0` exactly when parallel transport intertwines curvature at the endpoints of every
   differentiable path.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, third edition, §3.3.2,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, third edition, §3.3.2,
   equation (3.3.7), pp. 103–104 (parallel transport as the unique solution of the
   parallel-field equation).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4 and 7.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4 and 7.
 -/
 
 public section
@@ -76,8 +79,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace TauCeti.Manifold
 
-/-- Through every tangent vector `(x, v)` passes a geodesic on an open interval around `0`
-along which every tangent vector at `x` extends to a parallel field. -/
+/-- Through every tangent vector $`(x, v)` passes a geodesic on an open interval around $`0`
+along which every tangent vector at {lean}`x` extends to a parallel field. -/
 private theorem exists_isGeodesicCurveOn_forall_exists_parallel (x : M)
     (v : TangentSpace I x) :
     ∃ (γ : ℝ → M) (c d : ℝ), (0 : ℝ) ∈ Ioo c d ∧ IsGeodesicCurveOnFrom I γ (Ioo c d) x v ∧
@@ -101,10 +104,11 @@ private theorem exists_isGeodesicCurveOn_forall_exists_parallel (x : M)
   · rw [alongCurveWithin_of_mem_nhds _ _ _ (Ioo_mem_nhds ht.1 ht.2)]
     exact (hP t (hIoo ht)).2
 
-/-- A value `(∇_v R)(u₁, u₂) u₃` of the covariant derivative of the curvature vanishes exactly
-when `R(U, V) W` is parallel at `0` along a geodesic leaving the base point with velocity `v`,
-where `U`, `V` and `W` are parallel fields extending `u₁`, `u₂` and `u₃` on an open interval
-along which every tangent vector at `γ 0` extends to a parallel field. -/
+/-- A value $`(\nabla_v R)(u_1, u_2) u_3` of the covariant derivative of the curvature vanishes
+exactly when $`R(U, V) W` is parallel at $`0` along a geodesic leaving the base point with velocity
+{lean}`v`, where $`U`, $`V` and $`W` are parallel fields extending {lean}`u₁`, {lean}`u₂` and
+{lean}`u₃` on an open interval along which every tangent vector at $`\gamma 0` extends to a parallel
+field. -/
 private theorem exists_parallel_derivCurvatureTensor_eq_zero_iff (x : M)
     (v u₁ u₂ u₃ : TangentSpace I x) :
     ∃ (γ : ℝ → M) (c d : ℝ) (U V W : ∀ t, TangentSpace I (γ t)), (0 : ℝ) ∈ Ioo c d ∧
@@ -140,9 +144,9 @@ private theorem exists_parallel_derivCurvatureTensor_eq_zero_iff (x : M)
     (hU 0 h0).2, (hV 0 h0).2, (hW 0 h0).2, hv, hU0, hV0, hW0]
   simp
 
-/-- **Parallel curvature through geodesic transport.** The Levi-Civita curvature is parallel,
-`∇R = 0`, exactly when along every geodesic `R(U, V) W` is parallel for all parallel fields
-`U`, `V` and `W`. -/
+/-- *Parallel curvature through geodesic transport.* The Levi-Civita curvature is parallel,
+$`\nabla R = 0`, exactly when along every geodesic $`R(U, V) W` is parallel for all parallel fields
+$`U`, $`V` and $`W`. -/
 theorem hasParallelCurvature_iff_forall_isGeodesicCurveOn_alongCurveWithin_eq_zero :
     (leviCivitaConnection I M).HasParallelCurvature ↔
       ∀ ⦃γ : ℝ → M⦄ ⦃s : Set ℝ⦄, IsGeodesicCurveOn I γ s →
@@ -169,10 +173,10 @@ theorem hasParallelCurvature_iff_forall_isGeodesicCurveOn_alongCurveWithin_eq_ze
     (fun t ht ↦ (hW t ht).1) (fun t ht ↦ (hU t ht).2) (fun t ht ↦ (hV t ht).2)
     (fun t ht ↦ (hW t ht).2) 0 h0)
 
-/-- **Parallel curvature as invariance under geodesic transport.** The Levi-Civita curvature is
-parallel, `∇R = 0`, exactly when parallel transport along geodesics preserves it: for every
-geodesic on a preconnected parameter set and parallel fields `U`, `V`, `W` and `Z` along it,
-the pairing `⟪R(U, V) W, Z⟫` takes the same value at any two parameters. -/
+/-- *Parallel curvature as invariance under geodesic transport.* The Levi-Civita curvature is
+parallel, $`\nabla R = 0`, exactly when parallel transport along geodesics preserves it: for every
+geodesic on a preconnected parameter set and parallel fields $`U`, $`V`, $`W` and $`Z` along it,
+the pairing $`\langle R(U, V) W, Z \rangle` takes the same value at any two parameters. -/
 theorem hasParallelCurvature_iff_forall_isGeodesicCurveOn_inner_curvatureTensor_eq :
     (leviCivitaConnection I M).HasParallelCurvature ↔
       ∀ ⦃γ : ℝ → M⦄ ⦃s : Set ℝ⦄, IsGeodesicCurveOn I γ s → IsPreconnected s →
@@ -229,7 +233,7 @@ local notation "R" => curvatureTensor (leviCivitaConnection I M)
 
 /-- The Levi-Civita connection has parallel curvature exactly when parallel transport
 intertwines curvature at the endpoints of every differentiable path. Transport is expressed
-by parallel fields: if `Z` starts with the curvature of `U`, `V` and `W`, it ends with
+by parallel fields: if $`Z` starts with the curvature of $`U`, $`V` and $`W`, it ends with
 their curvature as well. -/
 theorem hasParallelCurvature_iff_forall_curvatureTensor_eq_of_alongCurve_eq_zero :
     ∇.HasParallelCurvature ↔

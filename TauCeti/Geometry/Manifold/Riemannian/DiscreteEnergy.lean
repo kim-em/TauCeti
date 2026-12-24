@@ -8,45 +8,51 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Distance.Energy
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.MetricSegment
 public import TauCeti.Topology.MetricSpace.DiscreteEnergy.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete energy of sampled curves
 
-The discrete energy `TauCeti.discreteEnergy t x = ½ ∑ dist(xᵢ, xᵢ₊₁)² / (tᵢ₊₁ - tᵢ)` of a tuple of
-points at increasing times, and its closed-loop form `TauCeti.cyclicDiscreteEnergy`, are defined on
-a metric space before any interpolating curve is chosen. On a Riemannian manifold they compare
-with the energy `TauCeti.Manifold.energy I γ a b = ½ ∫ₐᵇ ‖γ'‖²` of curves, as in Milnor's
-finite-dimensional approximation of path spaces by broken geodesics.
+The discrete energy
+$`\operatorname{discreteEnergy}(t, x) = \frac{1}{2} \sum_i \operatorname{dist}(x_i, x_{i+1})^2 / (t_{i+1} - t_i)`
+of a tuple of points at increasing times, and its closed-loop form
+{name}`TauCeti.cyclicDiscreteEnergy`, are defined on a metric space before any interpolating curve
+is chosen. On a Riemannian manifold they compare with the energy
+$`\operatorname{energy}(I, \gamma, a, b) = \frac{1}{2} \int_a^b \|\gamma'\|^2` of curves, as in
+Milnor's finite-dimensional approximation of path spaces by broken geodesics.
 
-* **Sampling lowers energy.** Let `γ` be a piecewise `C¹` curve and `t₀ < ⋯ < tₙ` times. On each
-  piece, Cauchy–Schwarz and the comparison of distance with length give
-  `dist(γ tᵢ, γ tᵢ₊₁)² ≤ 2 (tᵢ₊₁ - tᵢ) E(γ|[tᵢ, tᵢ₊₁])`. Summing, the discrete energy of the
-  samples `γ ∘ t` is at most the energy of `γ` on `[t₀, tₙ]`
-  (`TauCeti.Manifold.discreteEnergy_comp_le_energy`). For a closed curve, the cyclic discrete
-  energy of the samples is at most the energy over one period
-  (`TauCeti.Manifold.cyclicDiscreteEnergy_comp_le_energy`).
-* **Equality along broken minimizing geodesics.** A curve with
-  `dist (γ s) (γ s') = |s - s'| * c` on `[a, b]` is a minimizing geodesic run at speed `c`, and its
-  energy there is `(b - a) c² / 2` (`TauCeti.Manifold.energy_eq_of_dist_eq_mul_abs`), which is the
-  edge `dist(γ a, γ b)² / (2 (b - a))` of the discrete energy
-  (`TauCeti.Manifold.energy_eq_dist_sq_div_of_dist_eq_mul_abs`). So if `γ` is such a
+* *Sampling lowers energy.* Let $`\gamma` be a piecewise $`C^1` curve and $`t_0 < \cdots < t_n`
+  times. On each piece, Cauchy–Schwarz and the comparison of distance with length give
+  $`\operatorname{dist}(\gamma t_i, \gamma t_{i+1})^2 \le 2 (t_{i+1} - t_i) E(\gamma|[t_i, t_{i+1}])`.
+  Summing, the discrete energy of the samples $`\gamma \circ t` is at most the energy of $`\gamma`
+  on $`[t_0, t_n]` ({forward}`TauCeti.Manifold.discreteEnergy_comp_le_energy`). For a closed curve,
+  the cyclic discrete energy of the samples is at most the energy over one period
+  ({forward}`TauCeti.Manifold.cyclicDiscreteEnergy_comp_le_energy`).
+* *Equality along broken minimizing geodesics.* A curve with
+  $`\operatorname{dist}(\gamma(s), \gamma(s')) = |s - s'| \cdot c` on $`[a, b]` is a minimizing
+  geodesic run at speed $`c`, and its energy there is $`(b - a) c^2 / 2`
+  ({name}`TauCeti.Manifold.energy_eq_of_dist_eq_mul_abs`), which is the edge
+  $`\operatorname{dist}(\gamma a, \gamma b)^2 / (2 (b - a))` of the discrete energy
+  ({forward}`TauCeti.Manifold.energy_eq_dist_sq_div_of_dist_eq_mul_abs`). So if $`\gamma` is such a
   constant-speed minimizing segment between consecutive sample times, the discrete energy of its
-  samples equals its energy (`TauCeti.Manifold.discreteEnergy_comp_eq_energy`), and the same
-  holds cyclically (`TauCeti.Manifold.cyclicDiscreteEnergy_comp_eq_energy`).
-* **Broken geodesics minimize energy.** Together, among the piecewise `C¹` curves through given
+  samples equals its energy ({forward}`TauCeti.Manifold.discreteEnergy_comp_eq_energy`), and the
+  same holds cyclically ({forward}`TauCeti.Manifold.cyclicDiscreteEnergy_comp_eq_energy`).
+* *Broken geodesics minimize energy.* Together, among the piecewise $`C^1` curves through given
   points at given times, a broken minimizing geodesic through them has the least energy
-  (`TauCeti.Manifold.energy_le_energy_of_dist_eq_mul_abs`).
+  ({forward}`TauCeti.Manifold.energy_le_energy_of_dist_eq_mul_abs`).
 
-So the samples of a curve of energy below `c` lie in the strict discrete energy sublevel below
-`c`, and a broken minimizing geodesic through the points of such a sublevel has energy below `c`:
+So the samples of a curve of energy below $`c` lie in the strict discrete energy sublevel below
+$`c`, and a broken minimizing geodesic through the points of such a sublevel has energy below $`c`:
 these are the two comparisons between the finite-dimensional energy carriers
-`TauCeti.discreteEnergyStrictSublevel` and `TauCeti.cyclicDiscreteEnergyStrictSublevel` and the
-energy sublevels of paths and loops.
+{name}`TauCeti.discreteEnergyStrictSublevel` and {name}`TauCeti.cyclicDiscreteEnergyStrictSublevel`
+and the energy sublevels of paths and loops.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §16.
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §16.
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), §11.2.
 -/
 
@@ -70,8 +76,9 @@ variable {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [IsRiemannianManifold I M]
   {n : ℕ} {γ : ℝ → M}
 
-/-- One edge of the discrete energy of a piecewise `C¹` curve is at most its energy on the
-corresponding piece: `dist(γ a, γ b)² / (b - a) ≤ 2 E(γ|[a, b])`. -/
+/-- One edge of the discrete energy of a piecewise $`C^1` curve is at most its energy on the
+corresponding piece: $`\operatorname{dist}(\gamma a, \gamma b)^2 / (b - a) \le 2 E(\gamma|[a, b])`.
+-/
 theorem IsPiecewiseContMDiffOn.dist_sq_div_le_two_mul_energy {a b : ℝ}
     (hγ : IsPiecewiseContMDiffOn I 1 γ a b) :
     dist (γ a) (γ b) ^ 2 / (b - a) ≤ 2 * energy I γ a b := by
@@ -83,9 +90,9 @@ theorem IsPiecewiseContMDiffOn.dist_sq_div_le_two_mul_energy {a b : ℝ}
         pow_le_pow_left₀ dist_nonneg hγ.dist_le_sqrt_two_mul_energy 2
     _ = 2 * energy I γ a b * (b - a) := by rw [Real.sq_sqrt hE]; ring
 
-/-- **Sampling a curve lowers its energy.** For increasing times `t₀ < ⋯ < tₙ` and a piecewise
-`C¹` curve `γ` on `[t₀, tₙ]`, the discrete energy of the samples `γ tᵢ` is at most the energy of
-`γ` on `[t₀, tₙ]`. -/
+/-- *Sampling a curve lowers its energy.* For increasing times $`t_0 < \cdots < t_n` and a piecewise
+$`C^1` curve {lean}`γ` on $`[t_0, t_n]`, the discrete energy of the samples $`\gamma t_i` is at most
+the energy of {lean}`γ` on $`[t_0, t_n]`. -/
 theorem discreteEnergy_comp_le_energy {t : Fin (n + 1) → ℝ} (ht : StrictMono t)
     (hγ : IsPiecewiseContMDiffOn I 1 γ (t 0) (t (Fin.last n))) :
     discreteEnergy t (γ ∘ t) ≤ energy I γ (t 0) (t (Fin.last n)) := by
@@ -99,10 +106,11 @@ theorem discreteEnergy_comp_le_energy {t : Fin (n + 1) → ℝ} (ht : StrictMono
   simp only [Function.comp_apply]
   linarith
 
-/-- **Sampling a closed curve lowers its energy.** Let `t₀ < ⋯ < tₙ₊₁` be times and `γ` a
-piecewise `C¹` curve on `[t₀, tₙ₊₁]` with `γ tₙ₊₁ = γ t₀`. The cyclic discrete energy of the
-samples `γ t₀, …, γ tₙ`, with the steps `τ (k + 1) = tₖ₊₁ - tₖ` and the closing step
-`τ 0 = tₙ₊₁ - tₙ`, is at most the energy of `γ` on `[t₀, tₙ₊₁]`. -/
+/-- *Sampling a closed curve lowers its energy.* Let $`t_0 < \cdots < t_{n+1}` be times and
+{lean}`γ` a piecewise $`C^1` curve on $`[t_0, t_{n+1}]` with $`\gamma t_{n+1} = \gamma t_0`. The
+cyclic discrete energy of the samples $`\gamma t_0, \ldots, \gamma t_n`, with the steps
+$`\tau (k + 1) = t_{k+1} - t_k` and the closing step $`\tau 0 = t_{n+1} - t_n`, is at most the
+energy of {lean}`γ` on $`[t_0, t_{n+1}]`. -/
 theorem cyclicDiscreteEnergy_comp_le_energy {t : Fin (n + 2) → ℝ} (ht : StrictMono t)
     {τ : Fin (n + 1) → ℝ} (hτ : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     (hγ : IsPiecewiseContMDiffOn I 1 γ (t 0) (t (Fin.last (n + 1))))
@@ -125,8 +133,8 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsRiemannianManifold I M]
   {n : ℕ} {γ : ℝ → M}
 
-/-- The energy of a constant-speed minimizing segment on `[a, b]`, with `a < b`, is the edge
-`dist(γ a, γ b)² / (2 (b - a))` of the discrete energy. -/
+/-- The energy of a constant-speed minimizing segment on $`[a, b]`, with $`a < b`, is the edge
+$`\operatorname{dist}(\gamma a, \gamma b)^2 / (2 (b - a))` of the discrete energy. -/
 theorem energy_eq_dist_sq_div_of_dist_eq_mul_abs {a b c : ℝ} (hab : a < b)
     (hdist : ∀ s ∈ Icc a b, ∀ s' ∈ Icc a b, dist (γ s) (γ s') = |s - s'| * c) :
     energy I γ a b = dist (γ a) (γ b) ^ 2 / (b - a) / 2 := by
@@ -137,10 +145,11 @@ theorem energy_eq_dist_sq_div_of_dist_eq_mul_abs {a b c : ℝ} (hab : a < b)
   rw [energy_eq_of_dist_eq_mul_abs hab.le hdist, hd]
   field_simp
 
-/-- **Broken minimizing geodesics realize the discrete energy.** For increasing times
-`t₀ < ⋯ < tₙ`, if `γ` runs at constant speed along a minimizing segment on each `[tᵢ, tᵢ₊₁]`, in
-the sense that `dist (γ s) (γ s') = |s - s'| * cᵢ` there, then the discrete energy of its samples
-`γ tᵢ` is its energy on `[t₀, tₙ]`. -/
+/-- *Broken minimizing geodesics realize the discrete energy.* For increasing times
+$`t_0 < \cdots < t_n`, if {lean}`γ` runs at constant speed along a minimizing segment on each
+$`[t_i, t_{i+1}]`, in the sense that
+$`\operatorname{dist}(\gamma(s), \gamma(s')) = |s - s'| \cdot c_i` there, then the discrete energy
+of its samples $`\gamma t_i` is its energy on $`[t_0, t_n]`. -/
 theorem discreteEnergy_comp_eq_energy {t : Fin (n + 1) → ℝ} (ht : StrictMono t)
     (hγ : ∀ i : Fin n, ∃ c : ℝ, ∀ s ∈ Icc (t i.castSucc) (t i.succ),
       ∀ s' ∈ Icc (t i.castSucc) (t i.succ), dist (γ s) (γ s') = |s - s'| * c) :
@@ -158,11 +167,11 @@ theorem discreteEnergy_comp_eq_energy {t : Fin (n + 1) → ℝ} (ht : StrictMono
   simp only [Function.comp_apply]
   ring
 
-/-- **Closed broken minimizing geodesics realize the cyclic discrete energy.** Let
-`t₀ < ⋯ < tₙ₊₁` be times and `γ` a curve with `γ tₙ₊₁ = γ t₀` running at constant speed along a
-minimizing segment on each `[tₖ, tₖ₊₁]`. The cyclic discrete energy of the samples
-`γ t₀, …, γ tₙ`, with the steps `τ (k + 1) = tₖ₊₁ - tₖ` and the closing step `τ 0 = tₙ₊₁ - tₙ`, is
-the energy of `γ` on `[t₀, tₙ₊₁]`. -/
+/-- *Closed broken minimizing geodesics realize the cyclic discrete energy.* Let
+$`t_0 < \cdots < t_{n+1}` be times and {lean}`γ` a curve with $`\gamma t_{n+1} = \gamma t_0` running
+at constant speed along a minimizing segment on each $`[t_k, t_{k+1}]`. The cyclic discrete energy
+of the samples $`\gamma t_0, \ldots, \gamma t_n`, with the steps $`\tau (k + 1) = t_{k+1} - t_k` and
+the closing step $`\tau 0 = t_{n+1} - t_n`, is the energy of {lean}`γ` on $`[t_0, t_{n+1}]`. -/
 theorem cyclicDiscreteEnergy_comp_eq_energy {t : Fin (n + 2) → ℝ} (ht : StrictMono t)
     {τ : Fin (n + 1) → ℝ} (hτ : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     (hγ : ∀ k : Fin (n + 1), ∃ c : ℝ, ∀ s ∈ Icc (t k.castSucc) (t k.succ),
@@ -173,10 +182,10 @@ theorem cyclicDiscreteEnergy_comp_eq_energy {t : Fin (n + 2) → ℝ} (ht : Stri
   rw [cyclicDiscreteEnergy_init_eq_discreteEnergy hτ hloop]
   exact discreteEnergy_comp_eq_energy ht hγ
 
-/-- **Broken minimizing geodesics minimize energy.** For increasing times `t₀ < ⋯ < tₙ`, let `δ`
-run at constant speed along a minimizing segment on each `[tᵢ, tᵢ₊₁]`. Every piecewise `C¹` curve
-`γ` on `[t₀, tₙ]` through the same points at the same times, `γ tᵢ = δ tᵢ`, has at least the
-energy of `δ` on `[t₀, tₙ]`. -/
+/-- *Broken minimizing geodesics minimize energy.* For increasing times $`t_0 < \cdots < t_n`, let
+{lean}`δ` run at constant speed along a minimizing segment on each $`[t_i, t_{i+1}]`. Every
+piecewise $`C^1` curve {lean}`γ` on $`[t_0, t_n]` through the same points at the same times,
+$`\gamma t_i = \delta t_i`, has at least the energy of {lean}`δ` on $`[t_0, t_n]`. -/
 theorem energy_le_energy_of_dist_eq_mul_abs {t : Fin (n + 1) → ℝ} (ht : StrictMono t)
     {δ : ℝ → M} (hδ : ∀ i : Fin n, ∃ c : ℝ, ∀ s ∈ Icc (t i.castSucc) (t i.succ),
       ∀ s' ∈ Icc (t i.castSucc) (t i.succ), dist (δ s) (δ s') = |s - s'| * c)

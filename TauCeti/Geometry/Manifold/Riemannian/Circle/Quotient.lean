@@ -17,53 +17,58 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Circle
 import TauCeti.MeasureTheory.Function.Lp.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of the round circle by a cyclic group of rotations
 
-Let `d ≥ 1`. The `d`-th roots of unity form the kernel of `z ↦ z ^ d` on the unit circle `S¹`,
-a group of order `d` (`TauCeti.natCard_powMonoidHom_ker`) acting freely on `S¹` by
-rotations. Rotations are isometries of the round metric, being restrictions of linear isometries
-of `ℂ` (`TauCeti.roundMetricCircleSmooth_inner_mfderiv_mul_left`), so the round metric
-(`TauCeti.roundMetricCircleSmooth`) descends to the orbit space; the quotient
-`TauCeti.CircleQuotient d` is this orbit space with the descended metric. The projection
-`TauCeti.CircleQuotient.mk d` from `S¹` to the quotient is a quotient covering map for the
-rotation group (`TauCeti.CircleQuotient.isQuotientCoveringMap_mk`) and a local Riemannian
-isometry (`TauCeti.CircleQuotient.isLocalRiemannianIsometry_mk`).
+Let $`d \ge 1`. The $`d`-th roots of unity form the kernel of $`z \mapsto z^d` on the unit circle
+$`S^1`, a group of order $`d` ({name}`TauCeti.natCard_powMonoidHom_ker`) acting freely on $`S^1` by
+rotations. Rotations are isometries of the round metric, being restrictions of linear isometries of
+$`\mathbb{C}` ({name}`TauCeti.roundMetricCircleSmooth_inner_mfderiv_mul_left`), so the round metric
+({name}`TauCeti.roundMetricCircleSmooth`) descends to the orbit space; the quotient
+{forward}`TauCeti.CircleQuotient` of $`d` is this orbit space with the descended metric. The
+projection {forward}`TauCeti.CircleQuotient.mk` of $`d` from $`S^1` to the quotient is a quotient
+covering map for the rotation group ({forward}`TauCeti.CircleQuotient.isQuotientCoveringMap_mk`) and
+a local Riemannian isometry ({forward}`TauCeti.CircleQuotient.isLocalRiemannianIsometry_mk`).
 
-This is the simplest instance of the finite Riemannian coverings `X → X / H` along which
+This is the simplest instance of the finite Riemannian coverings $`X \to X / H` along which
 eigenfunctions of the Laplacian are transplanted, and it calibrates the normalizations used
 there:
 
-* the projection pushes the volume of `S¹` forward to `d` times the volume of the quotient
-  (`TauCeti.CircleQuotient.map_riemannianVolume_mk`), so the quotient has length `2π / d`
-  (`TauCeti.CircleQuotient.riemannianVolume_univ`); for `d = 1` the projection preserves the
-  volume (`TauCeti.CircleQuotient.map_riemannianVolume_mk_one`);
-* the constant function `1` has squared `L²` norm `2π` on `S¹`
-  (`TauCeti.norm_const_one_circle_sq`) and `2π / d` on the quotient
-  (`TauCeti.CircleQuotient.norm_const_one_sq`);
-* the normalized pullback `d ^ (-1/2) q^*`, the unitary map from `L²` of the quotient onto the
-  rotation-invariant part of `L²(S¹)`, sends `1` to the constant `d ^ (-1/2)`
-  (`TauCeti.CircleQuotient.normalizedPullbackLp_const_one`), of squared norm
-  `d⁻¹ · 2π = 2π / d` (`TauCeti.CircleQuotient.norm_normalizedPullbackLp_const_one_sq`); for
-  `d = 4` the factor is `1 / 2`, not `1 / 4`
-  (`TauCeti.CircleQuotient.normalizedPullbackLp_const_one_four`);
-* the Fourier mode `z ↦ z ^ k`, that is `x ↦ e^(ikx)` at `z = e^(ix)`, is invariant under the
-  rotations by `d`-th roots of unity exactly when `d ∣ k`
-  (`TauCeti.CircleQuotient.forall_coe_smul_zpow_eq_iff`), and exactly then it is the pullback of
-  a function on the quotient (`TauCeti.CircleQuotient.exists_comp_mk_eq_zpow_iff`); for `d > 1`
-  the mode `z ↦ z` is not (`TauCeti.CircleQuotient.not_exists_comp_mk_eq_coe`);
-* an invariant mode has frequency `k = d j`, and the function it descends to is an eigenfunction
-  of the Laplacian of the quotient with the eigenvalue `-d² j²` of the mode on `S¹`
-  (`TauCeti.CircleQuotient.laplaceBeltrami_eq_of_comp_mk_eq`,
-  `TauCeti.CircleQuotient.exists_comp_mk_eq_and_laplaceBeltrami_eq`), because the projection is a
-  local Riemannian isometry and so intertwines the two Laplacians.
+* the projection pushes the volume of $`S^1` forward to $`d` times the volume of the quotient
+  ({forward}`TauCeti.CircleQuotient.map_riemannianVolume_mk`), so the quotient has length
+  $`2\pi / d` ({forward}`TauCeti.CircleQuotient.riemannianVolume_univ`); for $`d = 1` the projection
+  preserves the volume ({forward}`TauCeti.CircleQuotient.map_riemannianVolume_mk_one`);
+* the constant function $`1` has squared $`L^2` norm $`2\pi` on $`S^1`
+  ({name}`TauCeti.norm_const_one_circle_sq`) and $`2\pi / d` on the quotient
+  ({forward}`TauCeti.CircleQuotient.norm_const_one_sq`);
+* the normalized pullback $`d^{-1/2} q^*`, the unitary map from $`L^2` of the quotient onto the
+  rotation-invariant part of $`L^2(S^1)`, sends $`1` to the constant $`d^{-1/2}`
+  ({forward}`TauCeti.CircleQuotient.normalizedPullbackLp_const_one`), of squared norm
+  $`d^{-1} \cdot 2\pi = 2\pi / d`
+  ({forward}`TauCeti.CircleQuotient.norm_normalizedPullbackLp_const_one_sq`); for $`d = 4` the
+  factor is $`1 / 2`, not $`1 / 4`
+  ({forward}`TauCeti.CircleQuotient.normalizedPullbackLp_const_one_four`);
+* the Fourier mode $`z \mapsto z^k`, that is $`x \mapsto e^{ikx}` at $`z = e^{ix}`, is invariant
+  under the rotations by $`d`-th roots of unity exactly when $`d \mid k`
+  ({forward}`TauCeti.CircleQuotient.forall_coe_smul_zpow_eq_iff`), and exactly then it is the
+  pullback of a function on the quotient
+  ({forward}`TauCeti.CircleQuotient.exists_comp_mk_eq_zpow_iff`); for $`d > 1` the mode
+  $`z \mapsto z` is not ({forward}`TauCeti.CircleQuotient.not_exists_comp_mk_eq_coe`);
+* an invariant mode has frequency $`k = d j`, and the function it descends to is an eigenfunction of
+  the Laplacian of the quotient with the eigenvalue $`-d^2 j^2` of the mode on $`S^1`
+  ({forward}`TauCeti.CircleQuotient.laplaceBeltrami_eq_of_comp_mk_eq`,
+  {forward}`TauCeti.CircleQuotient.exists_comp_mk_eq_and_laplaceBeltrami_eq`), because the
+  projection is a local Riemannian isometry and so intertwines the two Laplacians.
 
 ## References
 
-* P. Bérard, *Transplantation et isospectralité I*, Séminaire de Théorie spectrale et
-  géométrie **9** (1990–1991), §II.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* P. Bérard, _Transplantation et isospectralité I_, Séminaire de Théorie spectrale et
+  géométrie *9* (1990–1991), §II.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (Riemannian coverings).
 -/
 
@@ -80,7 +85,7 @@ variable (d : ℕ) [NeZero d]
 
 namespace CircleQuotient
 
-/-- The round metric descended to the orbit space of the rotations by the `d`-th roots of
+/-- The round metric descended to the orbit space of the rotations by the {lean}`d`-th roots of
 unity. -/
 def metric : ContMDiffRiemannianMetric (𝓡 1) ∞ (EuclideanSpace ℝ (Fin 1))
     (fun x : MulAction.orbitRel.Quotient (powMonoidHom (α := Circle) d).ker Circle ↦
@@ -102,16 +107,16 @@ theorem metric_inner_mfderiv (x : Circle) (v w : TangentSpace (𝓡 1) x) :
 
 end CircleQuotient
 
-/-- The **quotient of the round circle by the rotations by `d`-th roots of unity**: the orbit
-space of the action of the `d`-th roots of unity on the unit circle by multiplication, with the
-round metric descended to it. It is a circle of length `2π / d`
-(`TauCeti.CircleQuotient.riemannianVolume_univ`). -/
+/-- The *quotient of the round circle by the rotations by {lean}`d`-th roots of unity*: the orbit
+space of the action of the {lean}`d`-th roots of unity on the unit circle by multiplication, with
+the round metric descended to it. It is a circle of length $`2\pi / d`
+({forward}`TauCeti.CircleQuotient.riemannianVolume_univ`). -/
 abbrev CircleQuotient : Type :=
   WithMetric (CircleQuotient.metric d)
 
 namespace CircleQuotient
 
-/-- The projection from the unit circle to its quotient by the rotations by `d`-th roots of
+/-- The projection from the unit circle to its quotient by the rotations by {lean}`d`-th roots of
 unity. -/
 def mk (z : Circle) : CircleQuotient d :=
   WithMetric.toWithMetric _ (Quotient.mk _ z)
@@ -135,20 +140,20 @@ theorem mk_surjective : Surjective (mk d) := by
   exact ⟨z, rfl⟩
 
 /-- Two points of the circle have the same image exactly when they differ by a rotation by a
-`d`-th root of unity. -/
+{lean}`d`-th root of unity. -/
 @[simp]
 theorem mk_eq_mk_iff {z w : Circle} :
     mk d z = mk d w ↔ ∃ a : (powMonoidHom (α := Circle) d).ker, a • w = z := by
   rw [mk, mk, WithMetric.toWithMetric_inj, Quotient.eq, MulAction.orbitRel_apply,
     MulAction.mem_orbit_iff]
 
-/-- The projection is invariant under the rotations by `d`-th roots of unity. -/
+/-- The projection is invariant under the rotations by {lean}`d`-th roots of unity. -/
 @[simp]
 theorem mk_smul (a : (powMonoidHom (α := Circle) d).ker) (z : Circle) :
     mk d (a • z) = mk d z :=
   (mk_eq_mk_iff d).2 ⟨a, rfl⟩
 
-/-- The projection is a quotient covering map for the rotations by `d`-th roots of unity. -/
+/-- The projection is a quotient covering map for the rotations by {lean}`d`-th roots of unity. -/
 theorem isQuotientCoveringMap_mk :
     IsQuotientCoveringMap (mk d) (powMonoidHom (α := Circle) d).ker := by
   rw [mk_eq_comp, ← WithMetric.coe_homeomorph_symm]
@@ -193,24 +198,24 @@ theorem isLocalRiemannianIsometry_mk : IsLocalRiemannianIsometry (𝓡 1) (𝓡 
       WithMetric.mfderiv_ofWithMetric_apply, mfderiv_mk_apply, mfderiv_mk_apply]
     exact metric_inner_mfderiv d x v w
 
-/-! ### Volume and `L²` normalizations -/
+/-! ### Volume and $`L^2` normalizations -/
 
-/-- **The volume descends with the covering degree**: the projection pushes the volume of the round
-circle forward to `d` times the volume of the quotient. -/
+/-- *The volume descends with the covering degree*: the projection pushes the volume of the round
+circle forward to {lean}`d` times the volume of the quotient. -/
 theorem map_riemannianVolume_mk :
     (riemannianVolume (𝓡 1) Circle).map (mk d) =
       (d : ℝ≥0∞) • riemannianVolume (𝓡 1) (CircleQuotient d) := by
   rw [(isQuotientCoveringMap_mk d).map_riemannianVolume
     (isLocalRiemannianIsometry_mk d).inner_mfderiv rfl, natCard_powMonoidHom_ker]
 
-/-- For the trivial group of rotations, `d = 1`, the projection preserves the volume. -/
+/-- For the trivial group of rotations, $`d = 1`, the projection preserves the volume. -/
 theorem map_riemannianVolume_mk_one :
     (riemannianVolume (𝓡 1) Circle).map (mk 1) =
       riemannianVolume (𝓡 1) (CircleQuotient 1) := by
   rw [map_riemannianVolume_mk, Nat.cast_one, one_smul]
 
-/-- **The quotient of the circle of length `2π` by the rotations by `d`-th roots of unity has
-length `2π / d`.** -/
+/-- *The quotient of the circle of length $`2\pi` by the rotations by {lean}`d`-th roots of unity
+has length $`2\pi / d`.* -/
 @[simp]
 theorem riemannianVolume_univ :
     riemannianVolume (𝓡 1) (CircleQuotient d) univ = ENNReal.ofReal (2 * π / d) := by
@@ -220,22 +225,22 @@ theorem riemannianVolume_univ :
   rw [ENNReal.ofReal_div_of_pos (Nat.cast_pos.2 (Nat.pos_of_neZero d)), ENNReal.ofReal_natCast,
     ENNReal.eq_div_iff (Nat.cast_ne_zero.2 (NeZero.ne d)) (ENNReal.natCast_ne_top d), h]
 
-/-- The real volume of the quotient is `2π / d`. -/
+/-- The real volume of the quotient is $`2\pi / d`. -/
 @[simp]
 theorem measureReal_univ :
     (riemannianVolume (𝓡 1) (CircleQuotient d)).real univ = 2 * π / d := by
   rw [measureReal_def, riemannianVolume_univ, ENNReal.toReal_ofReal (by positivity)]
 
-/-- The constant function `1` on the quotient has squared `L²` norm `2π / d`. -/
+/-- The constant function $`1` on the quotient has squared $`L^2` norm $`2\pi / d`. -/
 theorem norm_const_one_sq :
     ‖Lp.const 2 (riemannianVolume (𝓡 1) (CircleQuotient d)) (1 : ℂ)‖ ^ 2 = 2 * π / d := by
   rw [Lp.norm_const_two_sq, measureReal_univ, norm_one, one_pow, one_mul]
 
-/-- **The normalized pullback of the constant function.** The normalized pullback
-`d ^ (-1/2) q^*`, the unitary map from `L²` of the quotient onto the rotation-invariant part of
-`L²` of the circle, sends the constant `1` to the constant `d ^ (-1/2)`. Its squared norm is
-`d⁻¹ · 2π = 2π / d`, the squared norm of `1` on the quotient
-(`TauCeti.CircleQuotient.norm_normalizedPullbackLp_const_one_sq`). -/
+/-- *The normalized pullback of the constant function.* The normalized pullback
+$`d^{-1/2} q^*`, the unitary map from $`L^2` of the quotient onto the rotation-invariant part of
+$`L^2` of the circle, sends the constant $`1` to the constant $`d^{-1/2}`. Its squared norm is
+$`d^{-1} \cdot 2\pi = 2\pi / d`, the squared norm of $`1` on the quotient
+({forward}`TauCeti.CircleQuotient.norm_normalizedPullbackLp_const_one_sq`). -/
 theorem normalizedPullbackLp_const_one :
     (isQuotientCoveringMap_mk d).normalizedPullbackLp ℂ 2
         (isLocalRiemannianIsometry_mk d).inner_mfderiv (Lp.const 2 _ (1 : ℂ)) =
@@ -244,8 +249,8 @@ theorem normalizedPullbackLp_const_one :
   rw [IsQuotientCoveringMap.normalizedPullbackLp_const, natCard_powMonoidHom_ker, algebraMap_smul]
   norm_num
 
-/-- The normalized pullback of the constant function `1` has squared `L²` norm `2π / d`, the
-squared norm of `1` on the quotient. -/
+/-- The normalized pullback of the constant function $`1` has squared $`L^2` norm $`2\pi / d`, the
+squared norm of $`1` on the quotient. -/
 theorem norm_normalizedPullbackLp_const_one_sq :
     ‖(isQuotientCoveringMap_mk d).normalizedPullbackLp ℂ 2
         (isLocalRiemannianIsometry_mk d).inner_mfderiv (Lp.const 2 _ (1 : ℂ))‖ ^ 2 =
@@ -253,7 +258,7 @@ theorem norm_normalizedPullbackLp_const_one_sq :
   rw [LinearIsometry.norm_map, norm_const_one_sq]
 
 /-- For the rotations by fourth roots of unity, the normalized pullback multiplies the pullback of
-the constant function by `4 ^ (-1/2) = 1 / 2`, not by `1 / 4`. -/
+the constant function by $`4^{-1/2} = 1 / 2`, not by $`1 / 4`. -/
 theorem normalizedPullbackLp_const_one_four :
     (isQuotientCoveringMap_mk 4).normalizedPullbackLp ℂ 2
         (isLocalRiemannianIsometry_mk 4).inner_mfderiv (Lp.const 2 _ (1 : ℂ)) =
@@ -265,9 +270,9 @@ theorem normalizedPullbackLp_const_one_four :
 
 /-! ### Invariant Fourier modes -/
 
-/-- **The invariant Fourier modes.** The mode `z ↦ z ^ k` on the unit circle, that is
-`x ↦ e^(ikx)` at `z = e^(ix)`, is invariant under the rotations by `d`-th roots of unity exactly
-when `d` divides `k`. -/
+/-- *The invariant Fourier modes.* The mode $`z \mapsto z^k` on the unit circle, that is
+$`x \mapsto e^{ikx}` at $`z = e^{ix}`, is invariant under the rotations by {lean}`d`-th roots of
+unity exactly when {lean}`d` divides {lean}`k`. -/
 theorem forall_coe_smul_zpow_eq_iff (k : ℤ) :
     (∀ (a : (powMonoidHom (α := Circle) d).ker) (z : Circle),
         ((a • z : Circle) : ℂ) ^ k = (z : ℂ) ^ k) ↔ (d : ℤ) ∣ k := by
@@ -281,8 +286,9 @@ theorem forall_coe_smul_zpow_eq_iff (k : ℤ) :
   simp only [hinv, ← forall_powMonoidHom_ker_zpow_eq_one_iff Circle d k, ← Circle.coe_inj,
     Circle.coe_zpow, Circle.coe_one]
 
-/-- **The invariant Fourier modes descend.** The mode `z ↦ z ^ k` is the pullback of a function on
-the quotient by the rotations by `d`-th roots of unity exactly when `d` divides `k`. -/
+/-- *The invariant Fourier modes descend.* The mode $`z \mapsto z^k` is the pullback of a function
+on the quotient by the rotations by {lean}`d`-th roots of unity exactly when {lean}`d` divides
+{lean}`k`. -/
 theorem exists_comp_mk_eq_zpow_iff (k : ℤ) :
     (∃ f : CircleQuotient d → ℂ, ∀ z, f (mk d z) = (z : ℂ) ^ k) ↔ (d : ℤ) ∣ k := by
   rw [← forall_coe_smul_zpow_eq_iff]
@@ -291,8 +297,8 @@ theorem exists_comp_mk_eq_zpow_iff (k : ℤ) :
   obtain ⟨a, ha⟩ := (mk_eq_mk_iff d).1 (surjInv_eq (mk_surjective d) (mk d z))
   simp only [← ha, h]
 
-/-- For `d > 1` the first Fourier mode `z ↦ z` is not invariant under the rotations by `d`-th roots
-of unity, so it does not descend to the quotient. -/
+/-- For $`d > 1` the first Fourier mode $`z \mapsto z` is not invariant under the rotations by
+{lean}`d`-th roots of unity, so it does not descend to the quotient. -/
 theorem not_exists_comp_mk_eq_coe (hd : 1 < d) :
     ¬∃ f : CircleQuotient d → ℂ, ∀ z, f (mk d z) = (z : ℂ) := by
   have h := exists_comp_mk_eq_zpow_iff d 1
@@ -302,11 +308,11 @@ theorem not_exists_comp_mk_eq_coe (hd : 1 < d) :
 
 /-! ### Eigenvalues of the descended modes -/
 
-/-- **The descended Fourier modes are eigenfunctions of the Laplacian of the quotient.** If a
-function `f` on the quotient by the rotations by `d`-th roots of unity pulls back to the invariant
-mode `z ↦ L (z ^ (d j))`, read through a real-linear form `L` on `ℂ`, then
-`Δ f = -d² j² f`: the eigenvalue of the mode `e^(i d j x)` on the circle
-(`TauCeti.laplaceBeltrami_clm_zpow_coe_circle`). -/
+/-- *The descended Fourier modes are eigenfunctions of the Laplacian of the quotient.* If a function
+{lean}`f` on the quotient by the rotations by {lean}`d`-th roots of unity pulls back to the
+invariant mode $`z \mapsto L (z^{d j})`, read through a real-linear form {lean}`L` on $`\mathbb{C}`,
+then $`\Delta f = -d^2 j^2 f`: the eigenvalue of the mode $`e^{i d j x}` on the circle
+({name}`TauCeti.laplaceBeltrami_clm_zpow_coe_circle`). -/
 theorem laplaceBeltrami_eq_of_comp_mk_eq (L : ℂ →L[ℝ] ℝ) (j : ℤ) {f : CircleQuotient d → ℝ}
     (hf : ∀ z, f (mk d z) = L ((z : ℂ) ^ (d * j))) (y : CircleQuotient d) :
     laplaceBeltrami (𝓡 1) f y = -((d : ℝ) ^ 2 * j ^ 2) * f y := by
@@ -325,10 +331,10 @@ theorem laplaceBeltrami_eq_of_comp_mk_eq (L : ℂ →L[ℝ] ℝ) (j : ℤ) {f : 
   push_cast
   ring
 
-/-- **The invariant modes descend to eigenfunctions.** For every `j : ℤ` and real-linear form `L`
-on `ℂ`, the invariant mode `z ↦ L (z ^ (d j))` on the circle is the pullback of a function on the
-quotient by the rotations by `d`-th roots of unity, and that function satisfies `Δ f = -d² j² f`,
-with the same eigenvalue as the mode on the circle. -/
+/-- *The invariant modes descend to eigenfunctions.* For every $`j : \mathbb{Z}` and real-linear
+form {lean}`L` on $`\mathbb{C}`, the invariant mode $`z \mapsto L (z^{d j})` on the circle is the
+pullback of a function on the quotient by the rotations by {lean}`d`-th roots of unity, and that
+function satisfies $`\Delta f = -d^2 j^2 f`, with the same eigenvalue as the mode on the circle. -/
 theorem exists_comp_mk_eq_and_laplaceBeltrami_eq (L : ℂ →L[ℝ] ℝ) (j : ℤ) :
     ∃ f : CircleQuotient d → ℝ, (∀ z, f (mk d z) = L ((z : ℂ) ^ (d * j))) ∧
       ∀ y, laplaceBeltrami (𝓡 1) f y = -((d : ℝ) ^ 2 * j ^ 2) * f y := by

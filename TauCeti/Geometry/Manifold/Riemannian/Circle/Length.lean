@@ -12,16 +12,18 @@ import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.Riemannian.Distance
 
+set_option doc.verso true
+
 /-!
 # Winding and length in the round circle
 
-In a round circle of radius `r`, the length of a continuously differentiable loop is at least
-`2πr` times the absolute value of its degree. A real angle lift measures the total
-change of angle, and the differential of the circle exponential stretches by `r`.
+In a round circle of radius $`r`, the length of a continuously differentiable loop is at least
+$`2\pi r` times the absolute value of its degree. A real angle lift measures the total
+change of angle, and the differential of the circle exponential stretches by $`r`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 19.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 19.7.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -33,7 +35,8 @@ open scoped ContDiff ENNReal Manifold TauCeti.RoundCircle
 
 namespace TauCeti
 
-/-- In the round metric of radius `r`, the circle exponential scales tangent norms by `r`. -/
+/-- In the round metric of radius {lean}`r`, the circle exponential scales tangent norms by
+{lean}`r`. -/
 theorem norm_mfderiv_circleExp_of_radius {r : ℝ} (hr : 0 < r) (t v : ℝ) :
     letI : RiemannianBundle (TangentSpace (𝓡 1) : Circle → Type _) :=
       ⟨(sphereRoundMetricOfRadius (E := ℂ) (n := 1) r hr).toRiemannianMetric⟩
@@ -55,7 +58,7 @@ theorem norm_mfderiv_circleExp_of_radius {r : ℝ} (hr : 0 < r) (t v : ℝ) :
     _ = ‖D (v • (1 : ℝ))‖ := by rw [smul_eq_mul, mul_one]
     _ = r * ‖v‖ := by rw [map_smul, norm_smul, hD, mul_comm]
 
-/-- The length of one circuit, in the round metric of radius `r`, is at least the
+/-- The length of one circuit, in the round metric of radius {lean}`r`, is at least the
 circumference times the absolute degree of the circle map. -/
 theorem ofReal_mul_abs_circleDegree_le_pathELength {r : ℝ} (hr : 0 < r)
     (f : C(Circle, Circle)) (hf : ContMDiff (𝓡 1) (𝓡 1) 1 f) (a : ℝ) :

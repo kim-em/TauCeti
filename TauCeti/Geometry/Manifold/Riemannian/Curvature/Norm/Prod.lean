@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Norm.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Full curvature norm of a Riemannian product
 

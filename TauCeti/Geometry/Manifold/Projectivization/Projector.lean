@@ -9,46 +9,53 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import TauCeti.Geometry.Manifold.Instances.Projectivization
 public import TauCeti.LinearAlgebra.Projectivization.Projector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projector embedding of real projective space is a closed analytic embedding
 
-The projector map `Projectivization.projector` sends a line `[x]` of `ℝⁿ⁺¹` to the matrix
-`x xᵀ / (xᵀ x)`, and is a homeomorphism from real projective space onto the compact real algebraic
-set of symmetric idempotent matrices of trace one (`Projectivization.isClosedEmbedding_projector`).
-Here we read it in the matrix entries, as the map `p ↦ (projector p a b)_(a, b)` into
-`Fin (n + 1) × Fin (n + 1) → ℝ`, and show that it is a closed analytic embedding for the standard
-analytic manifold structure of real projective space.
+The projector map {name}`Projectivization.projector` sends a line $`[x]` of $`\mathbb{R}^{n+1}` to
+the matrix $`x x^T / (x^T x)`, and is a homeomorphism from real projective space onto the compact
+real algebraic set of symmetric idempotent matrices of trace one
+({name (scope := "TauCeti.Topology.Algebra.Projectivization.Projector")}`Projectivization.isClosedEmbedding_projector`).
+Here we read it in the matrix entries, as the map
+$`p \mapsto (\operatorname{projector}(p, a, b))_{(a, b)}` into
+{forward_lean}`Fin (n + 1) × Fin (n + 1) → ℝ`, and show that it is a closed analytic embedding for
+the standard analytic manifold structure of real projective space.
 
-In homogeneous coordinates the entries `x a * x b / (xᵀ x)` are rational functions with a
+In homogeneous coordinates the entries $`x(a) \cdot x(b) / (x^T(x))` are rational functions with a
 denominator which does not vanish on the nonzero vectors, so the map is analytic
-(`Projectivization.contMDiff_projector`). On the standard affine open `{x_i ≠ 0}` it has an analytic
-left inverse: the `i`-th diagonal entry `A i i` of its value `A` is nonzero, and the inverse chart
-at `i` applied to the ratios `A (i.succAbove k) i / A i i` recovers the line
-(`Projectivization.affineChart_eq_projector_div`). So its differential is injective
-(`Projectivization.isImmersion_projector`), and since projective space is compact it is a closed
-analytic embedding (`Projectivization.isSmoothEmbedding_projector`). Together with the
-semialgebraicity of the same chart maps in
-`TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`, this exhibits the projector map as a Nash
-embedding: analytic and semialgebraic in both directions on every standard affine chart.
+({forward}`Projectivization.contMDiff_projector`). On the standard affine open $`\{x_i \ne 0\}` it
+has an analytic left inverse: the $`i`-th diagonal entry $`A(i, i)` of its value $`A` is nonzero,
+and the inverse chart at $`i` applied to the ratios
+$`A(\operatorname{succAbove}(i, k), i) / A(i, i)` recovers the line
+({name}`Projectivization.affineChart_eq_projector_div`). So its differential is injective
+({forward}`Projectivization.isImmersion_projector`), and since projective space is compact it is a
+closed analytic embedding ({forward}`Projectivization.isSmoothEmbedding_projector`). Together with
+the semialgebraicity of the same chart maps in
+{module -checked}`TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`, this exhibits the projector
+map as a Nash embedding: analytic and semialgebraic in both directions on every standard affine
+chart.
 
 ## Main results
 
-* `Projectivization.contMDiff_projector`: the projector map is `C^r` for every `r`, including the
-  analytic order `ω`.
-* `Projectivization.isImmersion_projector`: it is a `C^r` immersion for every `r ≥ 1`.
-* `Projectivization.isSmoothEmbedding_projector`: it is a closed `C^r` embedding for every `r ≥ 1`,
-  in particular a closed analytic embedding.
+* {forward}`Projectivization.contMDiff_projector`: the projector map is $`C^r` for every $`r`,
+  including the analytic order $`\omega`.
+* {forward}`Projectivization.isImmersion_projector`: it is a $`C^r` immersion for every $`r \ge 1`.
+* {forward}`Projectivization.isSmoothEmbedding_projector`: it is a closed $`C^r` embedding for every
+  $`r \ge 1`, in particular a closed analytic embedding.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di Pisa
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di Pisa
 (3) 18 (1964), 449–474, §3, p. 464, for the use of this embedding to reduce triangulation of real
 projective spaces to the affine case.
 
 The immersion and closed-embedding proofs are adapted from those for the Veronese map in
-`TauCeti.Geometry.Manifold.Projectivization.Veronese`, which likewise use an analytic left inverse
-on each standard affine open.
+{module -checked}`TauCeti.Geometry.Manifold.Projectivization.Veronese`, which likewise use an
+analytic left inverse on each standard affine open.
 -/
 
 public section
@@ -62,9 +69,9 @@ open TauCeti
 
 variable {n : ℕ}
 
-/-- The projector map of real projective space, read in the matrix entries, is `C^r` for every
-`r`; for `r = ω` it is analytic. In homogeneous coordinates its entries are the rational functions
-`x a * x b / (xᵀ x)`. -/
+/-- The projector map of real projective space, read in the matrix entries, is $`C^r` for every
+{lean}`r`; for $`r = \omega` it is analytic. In homogeneous coordinates its entries are the rational
+functions $`x(a) \cdot x(b) / (x^T(x))`. -/
 theorem contMDiff_projector (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin (n + 1) × Fin (n + 1) → ℝ) r
       fun p : ℙ ℝ (Fin (n + 1) → ℝ) ↦ fun q : Fin (n + 1) × Fin (n + 1) ↦ projector p q.1 q.2 := by
@@ -78,10 +85,10 @@ theorem contMDiff_projector (r : ℕ∞ω) :
   · funext q
     rw [projector_mk, rankOneProjector_apply]
 
-/-- **The projector map is an immersion.** The projector map of real projective space, read in
-the matrix entries, is a `C^r` immersion for every `r ≥ 1`. Near a point of the affine open
-`{x_i ≠ 0}` it has the analytic left inverse sending a matrix `A` with `A i i ≠ 0` to the line with
-chart coordinates `A (i.succAbove k) i / A i i` at `i`. -/
+/-- *The projector map is an immersion.* The projector map of real projective space, read in the
+matrix entries, is a $`C^r` immersion for every $`r \ge 1`. Near a point of the affine open
+$`\{x_i \ne 0\}` it has the analytic left inverse sending a matrix $`A` with $`A i i \ne 0` to the
+line with chart coordinates $`A(\operatorname{succAbove}(i, k), i) / A(i, i)` at $`i`. -/
 theorem isImmersion_projector {r : ℕ∞ω} (hr : 1 ≤ r) :
     IsImmersion 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin (n + 1) × Fin (n + 1) → ℝ) r
       fun p : ℙ ℝ (Fin (n + 1) → ℝ) ↦ fun q : Fin (n + 1) × Fin (n + 1) ↦ projector p q.1 q.2 := by
@@ -102,9 +109,9 @@ theorem isImmersion_projector {r : ℕ∞ω} (hr : 1 ≤ r) :
       have h := (affineChart i).left_inv (x := p) (by simpa using hp)
       rwa [affineChart_eq_projector_div] at h)
 
-/-- **The projector embedding is a closed analytic embedding.** The projector map of real
-projective space, read in the matrix entries, is a `C^r` embedding for every `r ≥ 1`, including the
-analytic order `ω`. Its image, the projector locus, is closed, since projective space is
+/-- *The projector embedding is a closed analytic embedding.* The projector map of real projective
+space, read in the matrix entries, is a $`C^r` embedding for every $`r \ge 1`, including the
+analytic order $`\omega`. Its image, the projector locus, is closed, since projective space is
 compact. -/
 theorem isSmoothEmbedding_projector {r : ℕ∞ω} (hr : 1 ≤ r) :
     IsSmoothEmbedding 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin (n + 1) × Fin (n + 1) → ℝ) r

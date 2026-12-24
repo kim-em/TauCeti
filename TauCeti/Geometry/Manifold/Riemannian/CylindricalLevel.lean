@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Quantitative metric bounds on transverse cylindrical levels
 
@@ -20,7 +22,7 @@ bound for the embedded level.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

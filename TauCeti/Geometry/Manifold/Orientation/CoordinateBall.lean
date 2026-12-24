@@ -15,27 +15,31 @@ import Mathlib.Geometry.Manifold.Diffeomorph
 import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Geometry.Manifold.ContMDiff.Parametrization
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented coordinate balls
 
-Every point of a smooth manifold `M` without boundary modelled on a finite-dimensional real inner
-product space `E` is the centre of a coordinate ball, an open embedding `E → M` which is a smooth
-local diffeomorphism (`TauCeti.exists_isOpenEmbedding_isLocalDiffeomorph`). When `E` is
-nontrivial, the ball can be chosen to preserve any given orientations of `E` and of `M` at
-every point (`exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt`): on the
-connected space `E`, its orientation is the pullback orientation or its opposite. In the latter
-case, precomposing with a reflection of `E` makes the ball preserve orientations everywhere.
+Every point of a smooth manifold $`M` without boundary modelled on a finite-dimensional real inner
+product space $`E` is the centre of a coordinate ball, an open embedding $`E \to M` which is a
+smooth local diffeomorphism ({name}`TauCeti.exists_isOpenEmbedding_isLocalDiffeomorph`). When $`E`
+is nontrivial, the ball can be chosen to preserve any given orientations of $`E` and of $`M` at
+every point
+({forward (full := TauCeti.Manifold.Orientation.exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt)}`exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt`):
+on the connected space $`E`, its orientation is the pullback orientation or its opposite. In the
+latter case, precomposing with a reflection of $`E` makes the ball preserve orientations everywhere.
 
-Composing with a linear equivalence `ℝⁿ ≃ E` gives the same balls parametrized by Euclidean space
-`EuclideanSpace ℝ (Fin n)` with its standard orientation
-(`exists_isOpenEmbedding_contMDiff_isOrientationPreservingAt_euclideanSpace`), the form of local
-parametrization in which planar computations, such as winding numbers about a point of a surface,
-are transported to `M`.
+Composing with a linear equivalence $`\mathbb{R}^n \simeq E` gives the same balls parametrized by
+Euclidean space {forward_lean}`EuclideanSpace ℝ (Fin n)` with its standard orientation
+({forward (full := TauCeti.Manifold.Orientation.exists_isOpenEmbedding_contMDiff_isOrientationPreservingAt_euclideanSpace)}`exists_isOpenEmbedding_contMDiff_isOrientationPreservingAt_euclideanSpace`),
+the form of local parametrization in which planar computations, such as winding numbers about a
+point of a surface, are transported to $`M`.
 
-A smooth embedding `E → M` precomposed with a suitable linear isometry of `E` preserves the
+A smooth embedding $`E \to M` precomposed with a suitable linear isometry of $`E` preserves the
 given orientations at the origin
-(`SmoothEmbedding.exists_linearIsometryEquiv_isOrientationPreservingAt_zero`).
+({forward (full := TauCeti.SmoothEmbedding.exists_linearIsometryEquiv_isOrientationPreservingAt_zero)}`SmoothEmbedding.exists_linearIsometryEquiv_isOrientationPreservingAt_zero`).
 -/
 
 public section
@@ -49,9 +53,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [Nontrivial E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   {ι : Type*} [Fintype ι]
 
-/-- **Oriented coordinate balls exist.** If `E` is nontrivial, every point `x` of a smooth manifold
-without boundary modelled on `E` is the centre `e 0` of an open embedding `e : E → M`, a smooth
-local diffeomorphism, which preserves given orientations of `E` and of `M` everywhere. -/
+/-- *Oriented coordinate balls exist.* If {lean}`E` is nontrivial, every point {lean}`x` of a smooth
+manifold without boundary modelled on {lean}`E` is the centre $`e(0)` of an open embedding
+$`e : E \to M`, a smooth local diffeomorphism, which preserves given orientations of {lean}`E` and
+of {lean}`M` everywhere. -/
 theorem exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt
     (oE : Manifold.Orientation 𝓘(ℝ, E) E ι) (oM : Manifold.Orientation 𝓘(ℝ, E) M ι) (x : M) :
     ∃ e : E → M, e 0 = x ∧ IsOpenEmbedding e ∧ IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ e ∧
@@ -69,10 +74,11 @@ theorem exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt
       de.comp_linearIsometryEquiv R,
       fun v ↦ isOrientationPreservingAt_comp_of_det_neg (hrev (R v)) hR⟩
 
-/-- **Oriented coordinate balls parametrized by Euclidean space.** If `E` is nontrivial, every
-point `x` of a smooth manifold without boundary modelled on `E`, oriented by `oM`, is the centre
-`e 0` of a smooth open embedding `e : ℝⁿ → M` which preserves orientations everywhere, from the
-standard orientation of `ℝⁿ = EuclideanSpace ℝ (Fin n)` to `oM`. -/
+/-- *Oriented coordinate balls parametrized by Euclidean space.* If {lean}`E` is nontrivial, every
+point {lean}`x` of a smooth manifold without boundary modelled on {lean}`E`, oriented by {lean}`oM`,
+is the centre $`e(0)` of a smooth open embedding $`e : \mathbb{R}^n \to M` which preserves
+orientations everywhere, from the standard orientation of $`\mathbb{R}^n` =
+{lean}`EuclideanSpace ℝ (Fin n)` to {lean}`oM`. -/
 theorem exists_isOpenEmbedding_contMDiff_isOrientationPreservingAt_euclideanSpace {n : ℕ}
     (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin n)) (x : M) :
     ∃ e : EuclideanSpace ℝ (Fin n) → M, e 0 = x ∧ IsOpenEmbedding e ∧

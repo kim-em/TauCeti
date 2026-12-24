@@ -8,10 +8,12 @@ module
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 
+set_option doc.verso true
+
 /-!
 # Riemannian curve reparametrization
 
-The squared speed of a curve reparametrized by division by `c` is scaled by `(c⁻¹)²`.
+The squared speed of a curve reparametrized by division by $`c` is scaled by $`(c^{-1})^2`.
 -/
 
 public section
@@ -23,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Dividing the curve parameter by `c` scales its squared speed by `(c⁻¹)²`.
-This also holds at nondifferentiable points and when `c = 0`. -/
+/-- Dividing the curve parameter by {lean}`c` scales its squared speed by $`(c^{-1})^2`.
+This also holds at nondifferentiable points and when $`c = 0`. -/
 theorem Bundle.RiemannianMetric.inner_curveVelocity_comp_div
     (g : RiemannianMetric (fun x : M ↦ TangentSpace I x)) (γ : ℝ → M) (c t : ℝ) :
     g.inner (γ (t / c)) (curveVelocity I (fun s ↦ γ (s / c)) t)

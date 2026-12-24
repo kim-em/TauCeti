@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Quotient
 public import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential forms on the flat torus
 
-The smooth forms on the flat torus `ℝⁿ / ℤⁿ` are the descents (`TauCeti.SmoothForm.addDescend`) of
-the smooth forms on `ℝⁿ` invariant under the translations by `ℤⁿ`. This file reads them along the
-projection `π : ℝⁿ → ℝⁿ / ℤⁿ` (`TauCeti.FlatTorus.mk`) rather than the bare orbit map: pulling back
-a descended form along `π` returns it (`TauCeti.FlatTorus.mpullback_mk_addDescend`), and pullback
-along `π` is injective (`TauCeti.FlatTorus.mpullback_mk_injective`), so a form on the torus is
-determined by its pullback to `ℝⁿ`.
+The smooth forms on the flat torus $`\mathbb{R}^n / \mathbb{Z}^n` are the descents
+({name}`TauCeti.SmoothForm.addDescend`) of the smooth forms on $`\mathbb{R}^n` invariant under the
+translations by $`\mathbb{Z}^n`. This file reads them along the projection
+$`\pi : \mathbb{R}^n \to \mathbb{R}^n / \mathbb{Z}^n` ({name}`TauCeti.FlatTorus.mk`) rather than the
+bare orbit map: pulling back a descended form along $`\pi` returns it
+({forward}`TauCeti.FlatTorus.mpullback_mk_addDescend`), and pullback along $`\pi` is injective
+({forward}`TauCeti.FlatTorus.mpullback_mk_injective`), so a form on the torus is determined by its
+pullback to $`\mathbb{R}^n`.
 
 ## Main results
 
-* `TauCeti.FlatTorus.mpullback_mk_addDescend`: the pullback along `π` of a descended form.
-* `TauCeti.FlatTorus.mpullback_mk_injective`: pullback along `π` is injective.
-* `TauCeti.FlatTorus.mpullback_mk_apply`: the pullback of a form along `π` takes at `x` the value
-  of the form at `π x`.
+* {forward}`TauCeti.FlatTorus.mpullback_mk_addDescend`: the pullback along $`\pi` of a descended
+  form.
+* {forward}`TauCeti.FlatTorus.mpullback_mk_injective`: pullback along $`\pi` is injective.
+* {forward}`TauCeti.FlatTorus.mpullback_mk_apply`: the pullback of a form along $`\pi` takes at $`x`
+  the value of the form at $`\pi x`.
 -/
 
 public section
@@ -38,8 +44,8 @@ namespace FlatTorus
 
 variable {n k : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The pullback along `π : ℝⁿ → ℝⁿ / ℤⁿ` of the descent of a translation-invariant form is that
-form. -/
+/-- The pullback along $`\pi : \mathbb{R}^n \to \mathbb{R}^n / \mathbb{Z}^n` of the descent of a
+translation-invariant form is that form. -/
 @[simp]
 theorem mpullback_mk_addDescend {α : SmoothForm 𝓘(ℝ, ℝ^n) (ℝ^n) F k}
     (hα : ∀ l : lattice n, SmoothForm.mpullback (l +ᵥ ·) (contMDiff_const_vadd l) α = α) :
@@ -54,7 +60,8 @@ theorem mpullback_mk_addDescend {α : SmoothForm 𝓘(ℝ, ℝ^n) (ℝ^n) F k}
     exact SmoothForm.mpullback_addQuotientMk_addDescend
   exact key mk contMDiff_mk (funext mk_def)
 
-/-- Pullback of smooth forms along `π : ℝⁿ → ℝⁿ / ℤⁿ` is injective. -/
+/-- Pullback of smooth forms along $`\pi : \mathbb{R}^n \to \mathbb{R}^n / \mathbb{Z}^n` is
+injective. -/
 theorem mpullback_mk_injective :
     Function.Injective (SmoothForm.mpullback (F := F) (k := k) (mk : (ℝ^n) → FlatTorus n)
       contMDiff_mk) := by
@@ -65,8 +72,9 @@ theorem mpullback_mk_injective :
     exact SmoothForm.mpullback_addQuotientMk_injective
   exact key mk contMDiff_mk (funext mk_def)
 
-/-- Since the projection `π : ℝⁿ → ℝⁿ / ℤⁿ` has derivative the identity, the pullback of a form
-`φ` along `π` takes at `x` the value of `φ` at `π x`. -/
+/-- Since the projection $`\pi : \mathbb{R}^n \to \mathbb{R}^n / \mathbb{Z}^n` has derivative the
+identity, the pullback of a form {lean}`φ` along $`\pi` takes at {lean}`x` the value of {lean}`φ` at
+$`\pi x`. -/
 theorem mpullback_mk_apply (φ : SmoothForm 𝓘(ℝ, ℝ^n) (FlatTorus n) F k) (x : ℝ^n)
     (w : Fin k → TangentSpace 𝓘(ℝ, ℝ^n) x) :
     (SmoothForm.mpullback mk contMDiff_mk φ).val x w = φ.val (mk x) w := by

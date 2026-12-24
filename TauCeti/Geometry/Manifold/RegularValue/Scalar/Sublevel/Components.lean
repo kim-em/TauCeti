@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.RegularValue.Scalar.DefiningFunction
 import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Topology
 import TauCeti.Topology.ConnectedComponents
 
+set_option doc.verso true
+
 /-!
 # Defining functions for components of regular sublevels
 
 A component of a regular sublevel is relatively clopen. Removing the other components leaves
 an open neighbourhood on which the original function defines precisely the chosen component.
-`TauCeti.exists_contMDiffMap_regular_definingFunction` globalizes this local defining function
+{name}`TauCeti.exists_contMDiffMap_regular_definingFunction` globalizes this local defining function
 without changing its nonpositive or strict negative locus.
 -/
 
@@ -30,9 +32,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {f : M → ℝ} {a : ℝ}
 
-/-- Every component of a regular sublevel of a `C^n` function, `1 ≤ n`, on a Hausdorff,
-sigma-compact, finite-dimensional smooth manifold without boundary has a global regular `C^n`
-defining function. Its strict negative locus is the component intersected with `{f < a}`. -/
+/-- Every component of a regular sublevel of a $`C^n` function, $`1 \le n`, on a Hausdorff,
+sigma-compact, finite-dimensional smooth manifold without boundary has a global regular $`C^n`
+defining function. Its strict negative locus is the component intersected with
+{lean}`{x | f x < a}`. -/
 theorem IsRegularValue.exists_contMDiffMap_regular_definingFunction_connectedComponentIn
     [T2Space M] [SigmaCompactSpace M] {n : ℕ∞} (hreg : IsRegularValue I 𝓘(ℝ) f a)
     (hf : ContMDiff I 𝓘(ℝ) n f) (hn : (1 : ℕ∞ω) ≤ n) (p : M) :

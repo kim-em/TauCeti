@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiff.Defs
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.LinearAlgebra.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation-preserving coordinate changes and oriented atlases
@@ -18,18 +21,26 @@ the interval is orientable although its half-line charts have opposite transitio
 
 ## Main declarations
 
-* `orientationPreservingGroupoid` and `IsOrientedAtlas`: positive transitions and oriented atlases.
-* `isOrientedAtlas_atlas`: an atlas with orientation-preserving coordinate changes is oriented.
-* `isOrientedAtlas_maximalAtlas_of_subsingleton`: in dimension zero the maximal atlas is oriented.
-* `IsOrientedAtlas.det_fderivWithin_pos` and `IsOrientedAtlas.prod`: determinants and products.
-* `symm_trans_mem_orientationPreservingGroupoid_of_mem_image2_prod`,
-  `instHasGroupoidProdOrientationPreservingGroupoid`: products of charts, or of manifolds, with
-  orientation-preserving coordinate changes have orientation-preserving coordinate changes.
-* `not_contDiffGroupoid_le_orientationPreservingGroupoid`: smooth changes can reverse orientation.
+* {forward (full := TauCeti.orientationPreservingGroupoid)}`orientationPreservingGroupoid` and
+  {forward (full := TauCeti.IsOrientedAtlas)}`IsOrientedAtlas`: positive transitions and oriented
+  atlases.
+* {forward (full := TauCeti.isOrientedAtlas_atlas)}`isOrientedAtlas_atlas`: an atlas with
+  orientation-preserving coordinate changes is oriented.
+* {forward (full := TauCeti.isOrientedAtlas_maximalAtlas_of_subsingleton)}`isOrientedAtlas_maximalAtlas_of_subsingleton`:
+  in dimension zero the maximal atlas is oriented.
+* {forward (full := TauCeti.IsOrientedAtlas.det_fderivWithin_pos)}`IsOrientedAtlas.det_fderivWithin_pos`
+  and {forward (full := TauCeti.IsOrientedAtlas.prod)}`IsOrientedAtlas.prod`: determinants and
+  products.
+* {forward (full := TauCeti.symm_trans_mem_orientationPreservingGroupoid_of_mem_image2_prod)}`symm_trans_mem_orientationPreservingGroupoid_of_mem_image2_prod`,
+  {forward (full := TauCeti.instHasGroupoidProdOrientationPreservingGroupoid)}`instHasGroupoidProdOrientationPreservingGroupoid`:
+  products of charts, or of manifolds, with orientation-preserving coordinate changes have
+  orientation-preserving coordinate changes.
+* {forward (full := TauCeti.not_contDiffGroupoid_le_orientationPreservingGroupoid)}`not_contDiffGroupoid_le_orientationPreservingGroupoid`:
+  smooth changes can reverse orientation.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition, Chapter 15.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition, Chapter 15.
 -/
 
 public section
@@ -45,12 +56,12 @@ section Groupoid
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H)
 
-/-- A map `f : H → H` preserves orientation on `s`, read in the model through `I`: at the image
-`I x` of each point `x ∈ s`, the coordinate expression `I ∘ f ∘ I.symm` is differentiable within
-`range I`, with derivative of positive determinant. The model vector space `E` is
-finite-dimensional, as determinants are only meaningful there; the determinant is that of the
-matrix of the derivative in the basis `Module.finBasis ℝ E`, which is `LinearMap.det` of the
-derivative (`TauCeti.orientationPreservingOn_iff`). -/
+/-- A map $`f : H \to H` preserves orientation on {lean}`s`, read in the model through {lean}`I`: at
+the image $`I(x)` of each point $`x \in s`, the coordinate expression {lean}`I ∘ f ∘ I.symm` is
+differentiable within {lean}`range I`, with derivative of positive determinant. The model vector
+space {lean}`E` is finite-dimensional, as determinants are only meaningful there; the determinant is
+that of the matrix of the derivative in the basis {lean}`Module.finBasis ℝ E`, which is
+{name}`LinearMap.det` of the derivative ({forward}`TauCeti.orientationPreservingOn_iff`). -/
 def OrientationPreservingOn [FiniteDimensional ℝ E] (f : H → H) (s : Set H) : Prop :=
   ∀ x ∈ s, DifferentiableWithinAt ℝ (I ∘ f ∘ I.symm) (range I) (I x) ∧
     0 < (LinearMap.toMatrix (Module.finBasis ℝ E) (Module.finBasis ℝ E)
@@ -58,8 +69,8 @@ def OrientationPreservingOn [FiniteDimensional ℝ E] (f : H → H) (s : Set H) 
 
 variable [FiniteDimensional ℝ E] {I}
 
-/-- Unfold `TauCeti.OrientationPreservingOn`, with the determinant of the derivative stated
-basis-free as `LinearMap.det`. -/
+/-- Unfold {name}`TauCeti.OrientationPreservingOn`, with the determinant of the derivative stated
+basis-free as {name}`LinearMap.det`. -/
 theorem orientationPreservingOn_iff {f : H → H} {s : Set H} :
     OrientationPreservingOn I f s ↔
       ∀ x ∈ s, DifferentiableWithinAt ℝ (I ∘ f ∘ I.symm) (range I) (I x) ∧
@@ -115,7 +126,7 @@ theorem OrientationPreservingOn.congr {f g : H → H} {s : Set H} (hs : IsOpen s
   exact ⟨hd.congr_of_eventuallyEq heq hx', by rwa [heq.fderivWithin_eq hx']⟩
 
 /-- In dimension zero every map preserves orientation: its coordinate expression takes values in
-the zero space, so it is differentiable, and its derivative has determinant `1`. -/
+the zero space, so it is differentiable, and its derivative has determinant $`1`. -/
 theorem orientationPreservingOn_of_subsingleton [Subsingleton E] (f : H → H) (s : Set H) :
     OrientationPreservingOn I f s := by
   rw [orientationPreservingOn_iff]
@@ -126,8 +137,8 @@ theorem orientationPreservingOn_of_subsingleton [Subsingleton E] (f : H → H) (
   exact one_pos
 
 variable (I) in
-/-- Given a model with corners `(E, H)`, the pregroupoid of orientation-preserving maps of `H`:
-those whose coordinate expression in `E` has derivative of positive determinant. -/
+/-- Given a model with corners $`(E, H)`, the pregroupoid of orientation-preserving maps of
+{lean}`H`: those whose coordinate expression in {lean}`E` has derivative of positive determinant. -/
 def orientationPreservingPregroupoid : Pregroupoid H where
   property := OrientationPreservingOn I
   comp hf hg _ _ _ := hg.comp (hf.mono inter_subset_left) fun _ hx => hx.2
@@ -138,14 +149,14 @@ def orientationPreservingPregroupoid : Pregroupoid H where
   congr hu hfg hf := hf.congr hu fun x hx => hfg x hx
 
 variable (I) in
-/-- Given a model with corners `(E, H)`, the groupoid of orientation-preserving open partial
-homeomorphisms of `H`: both the map and its inverse have derivatives of positive determinant when
-read in `E` through `I`. -/
+/-- Given a model with corners $`(E, H)`, the groupoid of orientation-preserving open partial
+homeomorphisms of {lean}`H`: both the map and its inverse have derivatives of positive determinant
+when read in {lean}`E` through {lean}`I`. -/
 def orientationPreservingGroupoid : StructureGroupoid H :=
   (orientationPreservingPregroupoid I).groupoid
 
-/-- Membership in `TauCeti.orientationPreservingGroupoid`, unfolded: the map preserves orientation
-on its source and its inverse preserves orientation on its target. -/
+/-- Membership in {name}`TauCeti.orientationPreservingGroupoid`, unfolded: the map preserves
+orientation on its source and its inverse preserves orientation on its target. -/
 theorem mem_orientationPreservingGroupoid_iff {e : OpenPartialHomeomorph H H} :
     e ∈ orientationPreservingGroupoid I ↔
       OrientationPreservingOn I e e.source ∧ OrientationPreservingOn I e.symm e.target :=
@@ -221,8 +232,8 @@ end TauCeti
 /-! ### Linear coordinate changes
 
 On the model vector space itself, a linear automorphism preserves orientation exactly when its
-determinant is positive. In particular the reflection of `ℝ` is a smooth coordinate change that
-reverses orientation, so some smooth coordinate changes are excluded from the
+determinant is positive. In particular the reflection of $`\mathbb{R}` is a smooth coordinate change
+that reverses orientation, so some smooth coordinate changes are excluded from the
 orientation-preserving groupoid and an oriented atlas is a genuine constraint. -/
 
 namespace ContinuousLinearMap
@@ -269,8 +280,9 @@ end ContinuousLinearEquiv
 
 namespace TauCeti
 
-/-- The reflection `x ↦ -x` of `ℝ` is a smooth coordinate change that reverses orientation: the
-`C^n` groupoid of `ℝ` is not contained in the orientation-preserving groupoid. -/
+/-- The reflection $`x \mapsto -x` of $`\mathbb{R}` is a smooth coordinate change that reverses
+orientation: the $`C^n` groupoid of $`\mathbb{R}` is not contained in the orientation-preserving
+groupoid. -/
 theorem not_contDiffGroupoid_le_orientationPreservingGroupoid (n : ℕ∞ω) :
     ¬ contDiffGroupoid n 𝓘(ℝ, ℝ) ≤ orientationPreservingGroupoid 𝓘(ℝ, ℝ) := by
   intro hle
@@ -293,12 +305,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (n : ℕ∞ω) [NeZero n]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- An *oriented atlas* of the `C^n` manifold `M`, for `n ≠ 0`: a family of charts from its maximal
-`C^n` atlas which covers `M` and whose coordinate changes all preserve orientation. -/
+/-- An _oriented atlas_ of the $`C^n` manifold {lean}`M`, for $`n \ne 0`: a family of charts from
+its maximal $`C^n` atlas which covers {lean}`M` and whose coordinate changes all preserve
+orientation. -/
 structure IsOrientedAtlas [NeZero n] (A : Set (OpenPartialHomeomorph M H)) : Prop where
-  /-- Every chart of an oriented atlas is compatible with the `C^n` structure of `M`. -/
+  /-- Every chart of an oriented atlas is compatible with the $`C^n` structure of {lean}`M`. -/
   subset_maximalAtlas : A ⊆ IsManifold.maximalAtlas I n M
-  /-- The charts of an oriented atlas cover `M`. -/
+  /-- The charts of an oriented atlas cover {lean}`M`. -/
   exists_mem_source (x : M) : ∃ e ∈ A, x ∈ e.source
   /-- The coordinate changes of an oriented atlas preserve orientation. -/
   symm_trans_mem {e e' : OpenPartialHomeomorph M H} :
@@ -315,7 +328,7 @@ theorem isOrientedAtlas_atlas [IsManifold I n M] [HasGroupoid M (orientationPres
 
 variable (M) in
 /-- In dimension zero the maximal atlas of a manifold is oriented, since every coordinate change
-preserves orientation (`TauCeti.orientationPreservingOn_of_subsingleton`). -/
+preserves orientation ({name}`TauCeti.orientationPreservingOn_of_subsingleton`). -/
 theorem isOrientedAtlas_maximalAtlas_of_subsingleton [Subsingleton E] [IsManifold I n M] :
     IsOrientedAtlas I n (IsManifold.maximalAtlas I n M) where
   subset_maximalAtlas := subset_rfl
@@ -348,8 +361,8 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   [ChartedSpace H' M'] [IsManifold I n M] [IsManifold I' n M']
 
 omit [ChartedSpace H M] [ChartedSpace H' M'] in
-/-- If the coordinate changes between charts of `A` and between charts of `A'` preserve
-orientation, so do those between products of a chart of `A` and a chart of `A'`. -/
+/-- If the coordinate changes between charts of {lean}`A` and between charts of {lean}`A'` preserve
+orientation, so do those between products of a chart of {lean}`A` and a chart of {lean}`A'`. -/
 theorem symm_trans_mem_orientationPreservingGroupoid_of_mem_image2_prod
     {A : Set (OpenPartialHomeomorph M H)} {A' : Set (OpenPartialHomeomorph M' H')}
     (hA : ∀ {e e'}, e ∈ A → e' ∈ A → e.symm ≫ₕ e' ∈ orientationPreservingGroupoid I)
@@ -393,8 +406,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [FiniteDimensional ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {M' : Type*}
   [TopologicalSpace M'] [ChartedSpace H' M']
 
-/-- If the coordinate changes of `M` and of `M'` preserve orientation, so do those of `M × M'`,
-whose charts are the products of charts. -/
+/-- If the coordinate changes of {lean}`M` and of {lean}`M'` preserve orientation, so do those of
+$`M \times M'`, whose charts are the products of charts. -/
 instance instHasGroupoidProdOrientationPreservingGroupoid
     [HasGroupoid M (orientationPreservingGroupoid I)]
     [HasGroupoid M' (orientationPreservingGroupoid I')] :

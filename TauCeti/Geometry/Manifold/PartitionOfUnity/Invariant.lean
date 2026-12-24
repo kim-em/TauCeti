@@ -11,58 +11,63 @@ public import TauCeti.Topology.Algebra.GroupAction.Cutoff
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Manifold.GroupAction.Cutoff
 import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant smooth partitions of unity
 
-Let a group `G` act on a manifold `M` by smooth maps (`ContMDiffConstSMul I ∞ G M`). A smooth
-partition of unity `f` of a `G`-stable set `s` can be averaged over the action in two ways.
+Let a group $`G` act on a manifold $`M` by smooth maps ({name}`ContMDiffConstSMul` with model $`I`,
+smoothness $`\infty`, group $`G` and manifold $`M`). A smooth partition of unity $`f` of a
+$`G`-stable set $`s` can be averaged over the action in two ways.
 
-* If `G` is finite, `(f.average G hs) i x = |G|⁻¹ * ∑ g, f i (g • x)`.
-* If `c` is a smooth cutoff function for the action (`TauCeti.MulAction.IsCutoff`: `c ≥ 0`,
-  `∑ᶠ g, c (g • x) = 1`, and the support of `c` meets only finitely many translates of each compact
-  set), `(f.cutoffAverage hc hcs hs) i x = ∑ᶠ g, c (g • x) * f i (g • x)`. Here `G` may be
-  infinite, and `M` must be weakly locally compact.
+* If $`G` is finite, $`\operatorname{average}(f, G, hs)_i(x) = |G|^{-1} \sum_{g} f_i(g \cdot x)`.
+* If $`c` is a smooth cutoff function for the action ({name}`TauCeti.MulAction.IsCutoff`:
+  $`c \ge 0`, $`\sum_{g} c(g \cdot x) = 1` (a finite sum), and the support of $`c` meets only
+  finitely many translates of each compact set),
+  $`\operatorname{cutoffAverage}(f, hc, hcs, hs)_i(x) = \sum_{g} c(g \cdot x) \, f_i(g \cdot x)` (a
+  finite sum). Here $`G` may be infinite, and $`M` must be weakly locally compact.
 
-In both cases the result is again a smooth partition of unity of `s`, every function of which is
-`G`-invariant, and it is subordinate to every `G`-invariant cover to which `f` is subordinate.
-Every group element is counted, including those acting trivially on `M`, so the action may be
+In both cases the result is again a smooth partition of unity of $`s`, every function of which is
+$`G`-invariant, and it is subordinate to every $`G`-invariant cover to which $`f` is subordinate.
+Every group element is counted, including those acting trivially on $`M`, so the action may be
 ineffective. Proper discontinuous actions on finite-dimensional σ-compact Hausdorff manifolds have
-smooth cutoff functions (`TauCeti.MulAction.exists_isCutoff_contMDiff`). Combined with Mathlib's
-existence theorem `SmoothPartitionOfUnity.exists_isSubordinate`, this gives `G`-invariant smooth
-partitions of unity subordinate to any `G`-invariant open cover of a closed `G`-stable set, for
-every proper discontinuous action and in particular every finite group action.
+smooth cutoff functions ({name}`TauCeti.MulAction.exists_isCutoff_contMDiff`). Combined with
+Mathlib's existence theorem {name}`SmoothPartitionOfUnity.exists_isSubordinate`, this gives
+$`G`-invariant smooth partitions of unity subordinate to any $`G`-invariant open cover of a closed
+$`G`-stable set, for every proper discontinuous action and in particular every finite group action.
 
-Such partitions glue `G`-invariant local data (sections, connections, metrics) on a manifold with a
-group action without leaving the invariant world: on finite quotient charts `U/G`, and globally on
-the action presentation `G ⋉ M` of a proper action of a discrete group, whose orbit space need not
-be compact.
+Such partitions glue $`G`-invariant local data (sections, connections, metrics) on a manifold with a
+group action without leaving the invariant world: on finite quotient charts $`U/G`, and globally on
+the action presentation $`G \ltimes M` of a proper action of a discrete group, whose orbit space
+need not be compact.
 
 ## Main definitions and results
 
-* `SmoothPartitionOfUnity.average`: the average of a smooth partition of unity of `s` over a finite
-  group (or any finite nonempty type) acting by smooth maps that preserve `s`.
-* `SmoothPartitionOfUnity.average_apply_smul`: for a group action, the averaged functions are
-  invariant.
-* `SmoothPartitionOfUnity.average_eq_self`: averaging does not change a partition of unity whose
-  functions are already invariant.
-* `SmoothPartitionOfUnity.IsSubordinate.average`: averaging preserves subordination to a
-  `G`-invariant cover.
-* `SmoothPartitionOfUnity.cutoffAverage`: the average of a smooth partition of unity of `s`
-  weighted by a smooth cutoff function of an action by smooth maps that preserve `s`, with the
-  same three properties `SmoothPartitionOfUnity.cutoffAverage_apply_smul`,
-  `SmoothPartitionOfUnity.cutoffAverage_eq_self` and
-  `SmoothPartitionOfUnity.IsSubordinate.cutoffAverage`.
-* `SmoothPartitionOfUnity.exists_isSubordinate_smul_invariant`: for a proper discontinuous action,
-  a closed `G`-stable set covered by `G`-invariant open sets has a `G`-invariant smooth partition of
-  unity subordinate to the cover.
+* {forward}`SmoothPartitionOfUnity.average`: the average of a smooth partition of unity of $`s` over
+  a finite group (or any finite nonempty type) acting by smooth maps that preserve $`s`.
+* {forward}`SmoothPartitionOfUnity.average_apply_smul`: for a group action, the averaged functions
+  are invariant.
+* {forward}`SmoothPartitionOfUnity.average_eq_self`: averaging does not change a partition of unity
+  whose functions are already invariant.
+* {forward}`SmoothPartitionOfUnity.IsSubordinate.average`: averaging preserves subordination to a
+  $`G`-invariant cover.
+* {forward}`SmoothPartitionOfUnity.cutoffAverage`: the average of a smooth partition of unity of
+  $`s` weighted by a smooth cutoff function of an action by smooth maps that preserve $`s`, with the
+  same three properties {forward}`SmoothPartitionOfUnity.cutoffAverage_apply_smul`,
+  {forward}`SmoothPartitionOfUnity.cutoffAverage_eq_self` and
+  {forward}`SmoothPartitionOfUnity.IsSubordinate.cutoffAverage`.
+* {forward}`SmoothPartitionOfUnity.exists_isSubordinate_smul_invariant`: for a proper discontinuous
+  action, a closed $`G`-stable set covered by $`G`-invariant open sets has a $`G`-invariant smooth
+  partition of unity subordinate to the cover.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge University Press,
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge University Press,
   2007, Chapter 1.
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2, for averaging with cutoff functions on
+  classes*, Comment. Math. Helv. *78* (2003), Section 2, for averaging with cutoff functions on
   proper groupoids.
 -/
 
@@ -82,14 +87,15 @@ section SMul
 
 variable (G : Type*) [Fintype G] [SMul G M] (f : SmoothPartitionOfUnity ι I M s)
 
-/-- An averaged function vanishes at `x` unless some `f i` is nonzero at a translate of `x`. -/
+/-- An averaged function vanishes at $`x` unless some {lean}`f i` is nonzero at a translate of $`x`.
+-/
 private theorem support_inv_card_mul_sum_subset (i : ι) :
     support (fun x ↦ (Fintype.card G : ℝ)⁻¹ * ∑ g : G, f i (g • x)) ⊆
       ⋃ g : G, (g • ·) ⁻¹' support (f i) := fun x hx ↦ by
   obtain ⟨g, -, hg⟩ := Finset.exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul hx)
   exact mem_iUnion.2 ⟨g, hg⟩
 
-/-- Summing the averaged functions over the index set commutes with the average over `G`. -/
+/-- Summing the averaged functions over the index set commutes with the average over {lean}`G`. -/
 private theorem finsum_inv_card_mul_sum (x : M) :
     ∑ᶠ i, (Fintype.card G : ℝ)⁻¹ * ∑ g : G, f i (g • x) =
       (Fintype.card G : ℝ)⁻¹ * ∑ g : G, ∑ᶠ i, f i (g • x) := by
@@ -97,10 +103,10 @@ private theorem finsum_inv_card_mul_sum (x : M) :
 
 variable [Nonempty G] [ContMDiffConstSMul I ∞ G M] (hs : ∀ g : G, ∀ x ∈ s, g • x ∈ s)
 
-/-- The average of a smooth partition of unity of a `G`-stable set `s` over a finite nonempty type
-`G` acting by smooth maps, typically a finite group: its `i`-th function is
-`x ↦ |G|⁻¹ * ∑ g, f i (g • x)`. For a group action its functions are `G`-invariant
-(`SmoothPartitionOfUnity.average_apply_smul`). -/
+/-- The average of a smooth partition of unity of a {lean}`G`-stable set {lean}`s` over a finite
+nonempty type {lean}`G` acting by smooth maps, typically a finite group: its $`i`-th function is
+$`x \mapsto |G|^{-1} \sum_{g} f_i(g \cdot x)`. For a group action its functions are
+{lean}`G`-invariant ({forward}`SmoothPartitionOfUnity.average_apply_smul`). -/
 def average : SmoothPartitionOfUnity ι I M s where
   toFun i := ⟨fun x ↦ (Fintype.card G : ℝ)⁻¹ * ∑ g : G, f i (g • x),
     contMDiff_const.mul <| ContMDiff.sum fun g _ ↦ (f i).contMDiff.comp (contMDiff_const_smul g)⟩
@@ -121,7 +127,8 @@ def average : SmoothPartitionOfUnity ι I M s where
 
 variable {G f hs}
 
-/-- The `i`-th averaged function at `x` is the mean of `f i` over the translates `g • x`. -/
+/-- The {lean}`i`-th averaged function at {lean}`x` is the mean of {lean}`f i` over the translates
+$`g \cdot x`. -/
 @[simp]
 theorem average_apply (i : ι) (x : M) :
     f.average G hs i x = (Fintype.card G : ℝ)⁻¹ * ∑ g : G, f i (g • x) :=
@@ -141,8 +148,8 @@ theorem tsupport_average_subset (i : ι) :
     (isClosed_iUnion_of_finite fun g ↦
       (isClosed_tsupport _).preimage (contMDiff_const_smul (I := I) (n := ∞) g).continuous)
 
-/-- **Averaging fixes invariant partitions of unity.** If every function of `f` is invariant under
-`G`, then averaging over `G` returns `f`. -/
+/-- *Averaging fixes invariant partitions of unity.* If every function of {lean}`f` is invariant
+under {lean}`G`, then averaging over {lean}`G` returns {lean}`f`. -/
 theorem average_eq_self (hf : ∀ i (g : G) x, f i (g • x) = f i x) : f.average G hs = f :=
   DFunLike.ext _ _ fun i ↦ ContMDiffMap.ext fun x ↦ by
     simp [hf, Fintype.card_ne_zero]
@@ -154,8 +161,8 @@ section Group
 variable {G : Type*} [Group G] [Fintype G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
   {f : SmoothPartitionOfUnity ι I M s} {hs : ∀ g : G, ∀ x ∈ s, g • x ∈ s}
 
-/-- **Averaged partitions of unity are invariant.** For a finite group acting by smooth maps, every
-function of the averaged partition of unity is `G`-invariant. -/
+/-- *Averaged partitions of unity are invariant.* For a finite group acting by smooth maps, every
+function of the averaged partition of unity is {lean}`G`-invariant. -/
 @[simp high]
 theorem average_apply_smul (i : ι) (h : G) (x : M) :
     f.average G hs i (h • x) = f.average G hs i x := by
@@ -163,8 +170,9 @@ theorem average_apply_smul (i : ι) (h : G) (x : M) :
   congr 1
   exact Fintype.sum_equiv (Equiv.mulRight h) _ _ fun _ ↦ rfl
 
-/-- **Averaging preserves subordination to an invariant cover.** If `f` is subordinate to a cover
-`U` each of whose members is `G`-invariant, then so is its average over `G`. -/
+/-- *Averaging preserves subordination to an invariant cover.* If {lean}`f` is subordinate to a
+cover {lean}`U` each of whose members is {lean}`G`-invariant, then so is its average over {lean}`G`.
+-/
 theorem IsSubordinate.average {U : ι → Set M} (hf : f.IsSubordinate U)
     (hU : ∀ (g : G) i, ∀ x ∈ U i, g • x ∈ U i) : (f.average G hs).IsSubordinate U := fun i ↦
   (tsupport_average_subset i).trans <| iUnion_subset fun g x hx ↦ by
@@ -199,11 +207,13 @@ variable [ContMDiffConstSMul I ∞ G M] [WeaklyLocallyCompactSpace M]
   (hc : TauCeti.MulAction.IsCutoff G c) (hcs : CMDiff ∞ c) (hs : ∀ g : G, ∀ x ∈ s, g • x ∈ s)
   (f : SmoothPartitionOfUnity ι I M s)
 
-/-- The cutoff average of a smooth partition of unity of a `G`-stable set `s`, for a smooth cutoff
-function `c` of an action of `G` by smooth maps (`TauCeti.MulAction.IsCutoff`): its `i`-th function
-is `x ↦ ∑ᶠ g, c (g • x) * f i (g • x)`. The group `G` may be infinite, as for a proper action of a
-discrete group, and every element is counted, including those acting trivially. For a group action
-its functions are `G`-invariant (`SmoothPartitionOfUnity.cutoffAverage_apply_smul`). -/
+/-- The cutoff average of a smooth partition of unity of a {lean}`G`-stable set {lean}`s`, for a
+smooth cutoff function {lean}`c` of an action of {lean}`G` by smooth maps
+({name}`TauCeti.MulAction.IsCutoff`): its $`i`-th function is
+$`x \mapsto \sum_{g} c(g \cdot x) \, f_i(g \cdot x)` (a finite sum). The group {lean}`G` may be
+infinite, as for a proper action of a discrete group, and every element is counted, including those
+acting trivially. For a group action its functions are {lean}`G`-invariant
+({forward}`SmoothPartitionOfUnity.cutoffAverage_apply_smul`). -/
 def cutoffAverage : SmoothPartitionOfUnity ι I M s where
   toFun i := ⟨fun x ↦ ∑ᶠ g : G, c (g • x) * f i (g • x),
     contMDiff_finsum (fun g ↦ (hcs.comp (contMDiff_const_smul g)).mul
@@ -236,8 +246,8 @@ def cutoffAverage : SmoothPartitionOfUnity ι I M s where
 
 variable {hc hcs hs f}
 
-/-- The `i`-th function of a cutoff average at `x` is the sum of `f i` over the translates
-`g • x`, weighted by the cutoff function. -/
+/-- The {lean}`i`-th function of a cutoff average at {lean}`x` is the sum of {lean}`f i` over the
+translates $`g \cdot x`, weighted by the cutoff function. -/
 @[simp]
 theorem cutoffAverage_apply (i : ι) (x : M) :
     f.cutoffAverage hc hcs hs i x = ∑ᶠ g : G, c (g • x) * f i (g • x) :=
@@ -267,8 +277,8 @@ theorem tsupport_cutoffAverage_subset (i : ι) :
   exact hlf.isClosed_iUnion fun g ↦ ((isClosed_tsupport c).inter (isClosed_tsupport _)).preimage
     (contMDiff_const_smul (I := I) (n := ∞) g).continuous
 
-/-- **Cutoff averaging fixes invariant partitions of unity.** If every function of `f` is invariant
-under `G`, then its cutoff average is `f`. -/
+/-- *Cutoff averaging fixes invariant partitions of unity.* If every function of {lean}`f` is
+invariant under {lean}`G`, then its cutoff average is {lean}`f`. -/
 theorem cutoffAverage_eq_self (hf : ∀ i (g : G) x, f i (g • x) = f i x) :
     f.cutoffAverage hc hcs hs = f :=
   DFunLike.ext _ _ fun i ↦ ContMDiffMap.ext fun x ↦ by
@@ -282,16 +292,16 @@ variable {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
   [WeaklyLocallyCompactSpace M] {c : M → ℝ} {hc : TauCeti.MulAction.IsCutoff G c}
   {hcs : CMDiff ∞ c} {f : SmoothPartitionOfUnity ι I M s} {hs : ∀ g : G, ∀ x ∈ s, g • x ∈ s}
 
-/-- **Cutoff averages are invariant.** For a group acting by smooth maps, every function of a
-cutoff average of a partition of unity is `G`-invariant. -/
+/-- *Cutoff averages are invariant.* For a group acting by smooth maps, every function of a
+cutoff average of a partition of unity is {lean}`G`-invariant. -/
 @[simp high]
 theorem cutoffAverage_apply_smul (i : ι) (h : G) (x : M) :
     f.cutoffAverage hc hcs hs i (h • x) = f.cutoffAverage hc hcs hs i x := by
   simpa only [cutoffAverage_apply, Equiv.coe_mulRight, mul_smul] using
     finsum_comp_equiv (Equiv.mulRight h) (f := fun g ↦ c (g • x) * f i (g • x))
 
-/-- **Cutoff averaging preserves subordination to an invariant cover.** If `f` is subordinate to a
-cover `U` each of whose members is `G`-invariant, then so is its cutoff average. -/
+/-- *Cutoff averaging preserves subordination to an invariant cover.* If {lean}`f` is subordinate to
+a cover {lean}`U` each of whose members is {lean}`G`-invariant, then so is its cutoff average. -/
 theorem IsSubordinate.cutoffAverage {U : ι → Set M} (hf : f.IsSubordinate U)
     (hU : ∀ (g : G) i, ∀ x ∈ U i, g • x ∈ U i) :
     (f.cutoffAverage hc hcs hs).IsSubordinate U := fun i ↦
@@ -300,10 +310,11 @@ theorem IsSubordinate.cutoffAverage {U : ι → Set M} (hf : f.IsSubordinate U)
 
 end Group
 
-/-- **Invariant smooth partitions of unity exist.** Let a group `G` act properly discontinuously by
-smooth maps on a finite-dimensional σ-compact Hausdorff manifold `M`; for instance `G` may be
-finite. If a closed `G`-stable set `s` is covered by open `G`-invariant sets `U i`, then there is a
-smooth partition of unity of `s` subordinate to `U` whose functions are all `G`-invariant. -/
+/-- *Invariant smooth partitions of unity exist.* Let a group {lean}`G` act properly discontinuously
+by smooth maps on a finite-dimensional σ-compact Hausdorff manifold {lean}`M`; for instance
+{lean}`G` may be finite. If a closed {lean}`G`-stable set {lean}`s` is covered by open
+{lean}`G`-invariant sets $`U(i)`, then there is a smooth partition of unity of {lean}`s` subordinate
+to {lean}`U` whose functions are all {lean}`G`-invariant. -/
 theorem exists_isSubordinate_smul_invariant [FiniteDimensional ℝ E] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M] {G : Type*} [Group G] [MulAction G M]
     [ContMDiffConstSMul I ∞ G M] [ProperlyDiscontinuousSMul G M] (hs : IsClosed s)

@@ -12,67 +12,70 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.LevelTrivialization
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Framed tubes from defining functions
 
-Let `f : M → N` be a smooth embedding of a compact boundaryless manifold, and let `g : N → P` be a
-smooth map, constant on the image of `f` near each point and regular there, with `dim P` the
-codimension of `f`: the image of `f` is locally a regular level of `g`, as a component of the zero
-set of a section is a regular zero set of a transverse defining function. The differential of `g`
-identifies the normal space of `f` at each point with `P`, and these identifications trivialize
-the normal bundle (`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfLevel`). Every smooth framing
-of the normal bundle is induced by a smooth tube
-(`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq`), so there is a framed tube
-`τ : M × P → N` around `f`, a smooth local diffeomorphism inside any prescribed neighbourhood of
-the image, whose fibre directions are framed by `dg`
-(`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq_normalSpaceEquivOfLevel_symm`):
-the derivative of `v ↦ g (τ (x, v))` at `v = 0` is the identity of `P`
-(`TauCeti.SmoothEmbedding.exists_isFramedTube_hasFDerivAt`).
+Let $`f : M \to N` be a smooth embedding of a compact boundaryless manifold, and let $`g : N \to P`
+be a smooth map, constant on the image of $`f` near each point and regular there, with $`\dim P` the
+codimension of $`f`: the image of $`f` is locally a regular level of $`g`, as a component of the
+zero set of a section is a regular zero set of a transverse defining function. The differential of
+$`g` identifies the normal space of $`f` at each point with $`P`, and these identifications
+trivialize the normal bundle ({name}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfLevel`). Every
+smooth framing of the normal bundle is induced by a smooth tube
+({name}`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq`), so there is a framed tube
+$`\tau : M \times P \to N` around $`f`, a smooth local diffeomorphism inside any prescribed
+neighbourhood of the image, whose fibre directions are framed by $`dg`
+({forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq_normalSpaceEquivOfLevel_symm`):
+the derivative of $`v \mapsto g (\tau (x, v))` at $`v = 0` is the identity of $`P`
+({forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_hasFDerivAt`).
 
-If `g` is smooth on a neighbourhood of the image and vanishes on it, the derivatives of
-`v ↦ g (τ (x, v))` depend continuously on `(x, v)`, so `g` is close to the normal coordinate of the
-tube near the zero section: `‖g (τ (x, v)) - v‖ < ‖v‖` for `v ≠ 0`
-(`TauCeti.SmoothEmbedding.exists_isFramedTube_eventually_norm_sub_lt`). This is the hypothesis
-under which the zero class of `g` is the class pulled back by the Pontryagin–Thom collapse of the
-tube (`TauCeti.IsFramedTube.zeroClass_eq_singularCohomologyMap_pontryaginThomCollapsePairMap`).
+If $`g` is smooth on a neighbourhood of the image and vanishes on it, the derivatives of
+$`v \mapsto g (\tau (x, v))` depend continuously on $`(x, v)`, so $`g` is close to the normal
+coordinate of the tube near the zero section: $`\|g (\tau (x, v)) - v\| < \|v\|` for $`v \ne 0`
+({forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_eventually_norm_sub_lt`). This is the
+hypothesis under which the zero class of $`g` is the class pulled back by the Pontryagin–Thom
+collapse of the tube
+({name}`TauCeti.IsFramedTube.zeroClass_eq_singularCohomologyMap_pontryaginThomCollapsePairMap`).
 
 Consequently the formula writing the Euler class of an oriented plane bundle as the sum of the
 collapse classes of framed tubes around the components of the zero set of a section
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`) needs no tubes
-as input. If near each compact embedded component `f i (M i)` the section reads `u i * g i ^ m i`
-in a trivialization, with `u i` vanishing nowhere and `g i` a smooth regular defining function of
-the component, the tubes framed by the `d(g i)` exist and
+({name}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`) needs no
+tubes as input. If near each compact embedded component $`f_i(M_i)` the section reads
+$`u_i \cdot g_i^{m_i}` in a trivialization, with $`u_i` vanishing nowhere and $`g_i` a smooth
+regular defining function of the component, the tubes framed by the $`d(g_i)` exist and
 
-`e(E) = ∑ i, m i • c i^* θ`
+$`e(E) = \sum_i m_i \cdot c_i^* \theta`
 
-for their collapses `c i`
-(`TauCeti.VectorBundleOrientation.`
-`exists_isFramedTube_eulerClass_eq_sum_nsmul_pontryaginThomCollapse`).
-For a complex line bundle this is `c₁(E)` written through the Thom classes of the zero cycle
-`∑ i, m i • f i (M i)` of the section.
+for their collapses $`c_i` (namespace TauCeti.VectorBundleOrientation:
+{forward (full := TauCeti.VectorBundleOrientation.exists_isFramedTube_eulerClass_eq_sum_nsmul_pontryaginThomCollapse)}`exists_isFramedTube_eulerClass_eq_sum_nsmul_pontryaginThomCollapse`).
+For a complex line bundle this is $`c_1(E)` written through the Thom classes of the zero cycle
+$`\sum_i m_i \cdot f_i(M_i)` of the section.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq_normalSpaceEquivOfLevel_symm`: a
-  framed tube whose normal framing is the inverse of the one given by the defining map.
-* `TauCeti.SmoothEmbedding.exists_isFramedTube_hasFDerivAt`: a framed tube whose fibre derivative
-  of the defining map is the identity along the core.
-* `TauCeti.SmoothEmbedding.exists_isFramedTube_eventually_norm_sub_lt`: a framed tube on which the
-  defining map is close to the normal coordinate near the zero section.
-* `TauCeti.VectorBundleOrientation.`
-  `exists_isFramedTube_eulerClass_eq_sum_nsmul_pontryaginThomCollapse`: the Euler class of a
-  plane bundle as the sum of the collapse classes of tubes framed by the defining functions of the
-  components of the zero set of a section.
+* {forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_tubeNormalMap_eq_normalSpaceEquivOfLevel_symm`:
+  a framed tube whose normal framing is the inverse of the one given by the defining map.
+* {forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_hasFDerivAt`: a framed tube whose fibre
+  derivative of the defining map is the identity along the core.
+* {forward}`TauCeti.SmoothEmbedding.exists_isFramedTube_eventually_norm_sub_lt`: a framed tube on
+  which the defining map is close to the normal coordinate near the zero section.
+* namespace TauCeti.VectorBundleOrientation:
+  {forward (full := TauCeti.VectorBundleOrientation.exists_isFramedTube_eulerClass_eq_sum_nsmul_pontryaginThomCollapse)}`exists_isFramedTube_eulerClass_eq_sum_nsmul_pontryaginThomCollapse`:
+  the Euler class of a plane bundle as the sum of the collapse classes of tubes framed by the
+  defining functions of the components of the zero set of a section.
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §6 (the Thom class of a tubular neighbourhood) and §12 (the Euler class and the
   zeros of a section).
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 4, §5 (tubular neighbourhoods).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 5.
 -/
 
@@ -95,13 +98,14 @@ variable {E V P H G M N : Type*}
   [T2Space N] [SecondCountableTopology N]
   (f : SmoothEmbedding I J ∞ M N) {g : N → P}
 
-/-- **The tube framed by a regular defining map.** Let `f : M → N` be a smooth embedding of a
+/-- *The tube framed by a regular defining map.* Let $`f : M \to N` be a smooth embedding of a
 compact boundaryless manifold into a Hausdorff second countable boundaryless manifold, and let
-`g : N → P` be smooth at the points of the image of `f`, locally constant along `f` and regular
-there, with `dim M + dim P = dim N`, so that `dg` identifies each normal space of `f` with `P`
-(`TauCeti.SmoothEmbedding.normalSpaceEquivOfLevel`). Then inside any open neighbourhood `O` of the
-image there is a framed tube `τ : M × P → N` around `f`, a smooth local diffeomorphism, whose
-normal framing at each core point is the inverse of that identification. -/
+$`g : N \to P` be smooth at the points of the image of {lean}`f`, locally constant along {lean}`f`
+and regular there, with $`\dim M + \dim P = \dim N`, so that $`dg` identifies each normal space of
+{lean}`f` with {lean}`P` ({name}`TauCeti.SmoothEmbedding.normalSpaceEquivOfLevel`). Then inside any
+open neighbourhood {lean}`O` of the image there is a framed tube $`\tau : M \times P \to N` around
+{lean}`f`, a smooth local diffeomorphism, whose normal framing at each core point is the inverse of
+that identification. -/
 theorem exists_isFramedTube_tubeNormalMap_eq_normalSpaceEquivOfLevel_symm
     (hn : (∞ : ℕ∞ω) ≠ 0) (hg : ∀ x, ContMDiffAt J 𝓘(ℝ, P) ∞ g (f x))
     (hlevel : ∀ x, ∀ᶠ y in 𝓝 x, g (f y) = g (f x))
@@ -145,13 +149,14 @@ theorem exists_isFramedTube_tubeNormalMap_eq_normalSpaceEquivOfLevel_symm
   rw [hφs, hΦs] at h
   exact (TotalSpace.mk_inj (b := x)).1 h
 
-/-- **A tube framed by the differential of a defining map.** Let `f : M → N` be a smooth embedding
+/-- *A tube framed by the differential of a defining map.* Let $`f : M \to N` be a smooth embedding
 of a compact boundaryless manifold into a Hausdorff second countable boundaryless manifold, and let
-`g : N → P` be smooth at the points of the image of `f`, locally constant along `f` and regular
-there, with `dim M + dim P = dim N`. Then inside any open neighbourhood `O` of the image there is a
-framed tube `τ : M × P → N` around `f`, a smooth local diffeomorphism, along whose fibres `g` has
-derivative the identity at the core: `v ↦ g (τ (x, v))` has derivative `id` at `v = 0`. Its normal
-framing is the inverse of the identification of the normal spaces with `P` induced by `dg`. -/
+$`g : N \to P` be smooth at the points of the image of {lean}`f`, locally constant along {lean}`f`
+and regular there, with $`\dim M + \dim P = \dim N`. Then inside any open neighbourhood {lean}`O` of
+the image there is a framed tube $`\tau : M \times P \to N` around {lean}`f`, a smooth local
+diffeomorphism, along whose fibres {lean}`g` has derivative the identity at the core:
+$`v \mapsto g (\tau (x, v))` has derivative {name}`id` at $`v = 0`. Its normal framing is the
+inverse of the identification of the normal spaces with {lean}`P` induced by $`dg`. -/
 theorem exists_isFramedTube_hasFDerivAt (hg : ∀ x, ContMDiffAt J 𝓘(ℝ, P) ∞ g (f x))
     (hlevel : ∀ x, ∀ᶠ y in 𝓝 x, g (f y) = g (f x))
     (hreg : ∀ x, IsRegularPoint J 𝓘(ℝ, P) g (f x))
@@ -195,13 +200,13 @@ theorem exists_isFramedTube_hasFDerivAt (hg : ∀ x, ContMDiffAt J 𝓘(ℝ, P) 
     rfl
   exact (key _ (hτ.apply_zero x) _).trans h.symm
 
-/-- **A defining function is close to the normal coordinate of the tube it frames.** Let `f` be a
-smooth embedding of a compact boundaryless manifold into a Hausdorff second countable boundaryless
-manifold, and let `g : N → P` be smooth on an open neighbourhood `U` of the image of `f`, vanish on
-it and be regular there, with `dim M + dim P = dim N`. Then inside any open neighbourhood `O` of the
-image there is a framed tube `τ : M × P → N` around `f`, a smooth local diffeomorphism, along
-whose fibres `g` has derivative the identity at the core, with `‖g (τ (x, v)) - v‖ < ‖v‖` for
-`v ≠ 0` near the zero section. -/
+/-- *A defining function is close to the normal coordinate of the tube it frames.* Let {lean}`f` be
+a smooth embedding of a compact boundaryless manifold into a Hausdorff second countable boundaryless
+manifold, and let $`g : N \to P` be smooth on an open neighbourhood {lean}`U` of the image of
+{lean}`f`, vanish on it and be regular there, with $`\dim M + \dim P = \dim N`. Then inside any open
+neighbourhood {lean}`O` of the image there is a framed tube $`\tau : M \times P \to N` around
+{lean}`f`, a smooth local diffeomorphism, along whose fibres {lean}`g` has derivative the identity
+at the core, with $`\|g (\tau (x, v)) - v\| < \|v\|` for $`v \ne 0` near the zero section. -/
 theorem exists_isFramedTube_eventually_norm_sub_lt {U : Set N} (hU : IsOpen U)
     (hfU : range f ⊆ U) (hg : ContMDiffOn J 𝓘(ℝ, P) ∞ g U) (hgf : ∀ x, g (f x) = 0)
     (hreg : ∀ x, IsRegularPoint J 𝓘(ℝ, P) g (f x))
@@ -250,18 +255,20 @@ variable {F F' H G : Type*}
   {f : ∀ i, SmoothEmbedding I J ∞ (M i) N}
 
 include hs in
-/-- **The Euler class of a plane bundle from defining functions of the zeros of a section.** Let
-`s` be a continuous section of the oriented plane bundle `E → N`, nonzero off the union of the
-pairwise disjoint images of smooth embeddings `f i : M i → N` of compact boundaryless manifolds of
-codimension two. Suppose that each image has an open neighbourhood `W i` meeting the union of the
-images only in it, with a linear trivialization `e i` over `W i` reading the orientation as the
-complex one, in which the fibre coordinate of `s` is `u i * g i ^ m i`, for `u i` vanishing nowhere
-and `g i : N → ℂ` smooth on `W i`, vanishing on `W i` exactly on the image of `f i`, and regular
-there. Let `θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)`
-selected by the complex orientation. Then there are framed tubes `τ i : M i × ℂ → W i` around the
-`f i`, smooth local diffeomorphisms framed by the differentials of the `g i`
-(`v ↦ g i (τ i (x, v))` has derivative the identity at `v = 0`), whose Pontryagin–Thom collapses
-`c i : N → ℂ⁺` give `e(E) = ∑ i, m i • c i^* θ`. -/
+/-- *The Euler class of a plane bundle from defining functions of the zeros of a section.* Let
+{lean}`s` be a continuous section of the oriented plane bundle $`E \to N`, nonzero off the union of
+the pairwise disjoint images of smooth embeddings $`f i : M i \to N` of compact boundaryless
+manifolds of codimension two. Suppose that each image has an open neighbourhood $`W_i` meeting the
+union of the images only in it, with a linear trivialization $`e_i` over $`W_i` reading the
+orientation as the complex one, in which the fibre coordinate of {lean}`s` is
+$`u_i \cdot g_i^{m_i}`, for $`u_i` vanishing nowhere and $`g i : N \to \mathbb{C}` smooth on $`W_i`,
+vanishing on $`W_i` exactly on the image of $`f_i`, and regular there. Let {lean}`θ` be a
+class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. Then
+there are framed tubes $`\tau i : M i \times \mathbb{C} \to W i` around the $`f_i`, smooth
+local diffeomorphisms framed by the differentials of the $`g_i` ($`v \mapsto g i (\tau i (x, v))`
+has derivative the identity at $`v = 0`), whose Pontryagin–Thom collapses
+$`c i : N \to \mathbb{C}^+` give $`e(E) = \sum_i m_i \cdot c_i^* \theta`. -/
 theorem exists_isFramedTube_eulerClass_eq_sum_nsmul_pontryaginThomCollapse
     (hZd : Pairwise (Disjoint on fun i ↦ range (f i)))
     (hZ : ∀ b ∉ ⋃ i, range (f i), s b ≠ 0) {W : ι → Set N} (hW : ∀ i, IsOpen (W i))

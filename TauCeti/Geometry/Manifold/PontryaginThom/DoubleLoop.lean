@@ -9,45 +9,51 @@ public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Retract
 public import TauCeti.Geometry.Manifold.PontryaginThom.Existence
 public import TauCeti.Geometry.Manifold.PontryaginThom.Transverse
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double loops of a sphere meeting a framed submanifold once
 
-Let `τ : S × ℝᵏ → Q` be a framed tube around a compact submanifold `f : S → Q` of codimension
-`k ≥ 2`, and let `σ : Sᵏ → Q` be a sphere meeting the core `f(S)` in exactly one point `x`, at
-which the composite of `σ` with the Pontryagin–Thom collapse `c : Q → Sᵏ` is a local
-homeomorphism (for a smooth sphere transverse to the core, by the inverse function theorem in the
-normal coordinate of the tube). Then `c ∘ σ` has degree `±1`
-(`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp_sphere`), so up
-to rotations of the sphere `c` is a left homotopy inverse of `σ`, and the map of Moore double loop
-spaces `Ω²σ : Ω²Sᵏ → Ω²Q` is injective on singular homology, in every degree, with any
-coefficients and at every base point (`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map`).
+Let $`\tau : S \times \mathbb{R}^k \to Q` be a framed tube around a compact submanifold
+$`f : S \to Q` of codimension $`k \ge 2`, and let $`\sigma : S^k \to Q` be a sphere meeting the core
+$`f(S)` in exactly one point $`x`, at which the composite of $`\sigma` with the Pontryagin–Thom
+collapse $`c : Q \to S^k` is a local homeomorphism (for a smooth sphere transverse to the core, by
+the inverse function theorem in the normal coordinate of the tube). Then $`c \circ \sigma` has
+degree $`\pm1`
+({name}`TauCeti.IsFramedTube.bijective_singularHomologyMap_pontryaginThomSphereMap_comp_sphere`), so
+up to rotations of the sphere $`c` is a left homotopy inverse of $`\sigma`, and the map of Moore
+double loop spaces $`\Omega^2\sigma : \Omega^2S^k \to \Omega^2Q` is injective on singular homology,
+in every degree, with any coefficients and at every base point
+({forward}`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map`).
 
 This is Lemma 7.6 of Barraud, Damian, Humilière and Oancea, in the proof of their Theorem G on
-hypersurfaces knotted with spheres. There `σ` embeds `Sᵏ` in a closed manifold `Q`, meeting
-transversely and in a single point a closed submanifold `Y` with trivial normal bundle, and the
-lemma asserts that a class `j_!β = (Ω²σ)_* j_!α₀ ∈ H_*(Ω²Q; ℤ)` is not torsion whenever
-`j_!α₀ ∈ H_*(Ω²Sᵏ; ℤ)` is not. With integer coefficients this follows from the injectivity proved
-here, by `Function.Injective.isOfFinAddOrder_iff`.
+hypersurfaces knotted with spheres. There $`\sigma` embeds $`S^k` in a closed manifold $`Q`, meeting
+transversely and in a single point a closed submanifold $`Y` with trivial normal bundle, and the
+lemma asserts that a class
+$`j_!\beta = (\Omega^2\sigma)_* j_!\alpha_0 \in H_*(\Omega^2 Q; \mathbb{Z})` is not torsion whenever
+$`j_!\alpha_0 \in H_*(\Omega^2 S^k; \mathbb{Z})` is not. With integer coefficients this follows from
+the injectivity proved here, by {name}`Function.Injective.isOfFinAddOrder_iff`.
 
-The paper's hypotheses are smooth, and so is the second form of the lemma. If the tube is a
-smooth local diffeomorphism at the point of the core where a smooth sphere meets it, transversely,
-the local homeomorphism hypothesis holds by
-`TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomSphereMap_comp_of_transverse`
-(`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map_of_transverse`). A smooth framing,
-with smooth inverse, of the normal bundle of an embedded compact submanifold provides such a tube
-(`TauCeti.SmoothEmbedding.exists_isFramedTube_isLocalDiffeomorph`), which gives the lemma for a
-smooth sphere meeting a submanifold with trivial normal bundle transversely in one point
-(`TauCeti.SmoothEmbedding.injective_singularHomologyMap_map_map_of_transverse`).
+The paper's hypotheses are smooth, and so is the second form of the lemma. If the tube is a smooth
+local diffeomorphism at the point of the core where a smooth sphere meets it, transversely, the
+local homeomorphism hypothesis holds by
+{name}`TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomSphereMap_comp_of_transverse`
+({forward}`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map_of_transverse`). A smooth
+framing, with smooth inverse, of the normal bundle of an embedded compact submanifold provides such
+a tube ({name}`TauCeti.SmoothEmbedding.exists_isFramedTube_isLocalDiffeomorph`), which gives the
+lemma for a smooth sphere meeting a submanifold with trivial normal bundle transversely in one point
+({forward}`TauCeti.SmoothEmbedding.injective_singularHomologyMap_map_map_of_transverse`).
 
 ## Main results
 
-* `TauCeti.IsFramedTube.injective_singularHomologyMap_map_map`: the double loops of a sphere
-  meeting the core of a framed tube once are injective on singular homology.
-* `TauCeti.IsFramedTube.injective_singularHomologyMap_map_map_of_transverse`: the same for a
-  smooth sphere meeting the core of a smooth tube once, transversely.
-* `TauCeti.SmoothEmbedding.injective_singularHomologyMap_map_map_of_transverse`: the same for a
-  smooth sphere meeting a smoothly framed compact submanifold once, transversely.
+* {forward}`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map`: the double loops of a
+  sphere meeting the core of a framed tube once are injective on singular homology.
+* {forward}`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map_of_transverse`: the same for
+  a smooth sphere meeting the core of a smooth tube once, transversely.
+* {forward}`TauCeti.SmoothEmbedding.injective_singularHomologyMap_map_map_of_transverse`: the same
+  for a smooth sphere meeting a smoothly framed compact submanifold once, transversely.
 
 ## References
 
@@ -65,11 +71,12 @@ namespace TauCeti.IsFramedTube
 variable {S Q : Type} [TopologicalSpace S] [CompactSpace S] [TopologicalSpace Q] [T2Space Q]
   {n : ℕ} {f : S → Q} {τ : S × (Fin (n + 2) → ℝ) → Q}
 
-/-- **Lemma 7.6 of Barraud–Damian–Humilière–Oancea.** Let `σ : Sⁿ⁺² → Q` meet the core of a framed
-tube with fibre `ℝⁿ⁺²` in the single point `x`, at which the composite of `σ` with the
-Pontryagin–Thom collapse onto `Sⁿ⁺²` is a local homeomorphism. Then, at every base point `y` of the
-sphere, the map `Ω²σ : Ω²Sⁿ⁺² → Ω²Q` of Moore double loop spaces is injective on singular homology
-in every degree and with any coefficients. -/
+/-- *Lemma 7.6 of Barraud–Damian–Humilière–Oancea.* Let $`\sigma : S^{n+2} \to Q` meet the core of a
+framed tube with fibre $`\mathbb{R}^{n+2}` in the single point {lean}`x`, at which the composite of
+{lean}`σ` with the Pontryagin–Thom collapse onto $`S^{n+2}` is a local homeomorphism. Then, at every
+base point {lean}`y` of the sphere, the map $`\Omega^2\sigma : \Omega^2S^{n+2} \to \Omega^2Q` of
+Moore double loop spaces is injective on singular homology in every degree and with any
+coefficients. -/
 theorem injective_singularHomologyMap_map_map (h : IsFramedTube f τ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1)
     (σ : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1, Q)) {x : sphere (0 : EuclideanSpace ℝ
@@ -92,13 +99,14 @@ variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] {HS : Type*}
   {EQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] {HQ : Type*} [TopologicalSpace HQ]
   {IQ : ModelWithCorners ℝ EQ HQ} [ChartedSpace HQ Q] {r : WithTop ℕ∞}
 
-/-- **Lemma 7.6 of Barraud–Damian–Humilière–Oancea for a sphere transverse to the core.** Let
-`τ` be a framed tube with fibre `ℝⁿ⁺²` around `f` which is a `C^r` local diffeomorphism at
-`(y, 0)`, `1 ≤ r`, and let `σ : Sⁿ⁺² → Q` meet the core in the single point `x`, with
-`σ x = f y`. If `σ` is `C^r` near `x` and transverse to `f` there,
-`im dσ_x + im df_y = T_{σ x} Q`, then at every base point `z` of the sphere the map
-`Ω²σ : Ω²Sⁿ⁺² → Ω²Q` of Moore double loop spaces is injective on singular homology in every
-degree and with any coefficients. -/
+/-- *Lemma 7.6 of Barraud–Damian–Humilière–Oancea for a sphere transverse to the core.* Let
+{lean}`τ` be a framed tube with fibre $`\mathbb{R}^{n+2}` around {lean}`f` which is a $`C^r` local
+diffeomorphism at $`(y, 0)`, $`1 \le r`, and let $`\sigma : S^{n+2} \to Q` meet the core in the
+single point {lean}`x`, with {lean}`σ x = f y`. If {lean}`σ` is $`C^r` near {lean}`x` and transverse
+to {lean}`f` there, $`\operatorname{im} d\sigma_x + \operatorname{im} df_y = T_{\sigma(x)} Q`, then
+at every base point {lean}`z` of the sphere the map
+$`\Omega^2\sigma : \Omega^2S^{n+2} \to \Omega^2Q` of Moore double loop spaces is injective on
+singular homology in every degree and with any coefficients. -/
 theorem injective_singularHomologyMap_map_map_of_transverse (h : IsFramedTube f τ) {y : S}
     (hτ : IsLocalDiffeomorphAt (IS.prod 𝓘(ℝ, Fin (n + 2) → ℝ)) IQ r τ (y, 0))
     (σ : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1, Q))
@@ -133,13 +141,14 @@ variable {E V H G : Type*} {S Q : Type} [NormedAddCommGroup E] [NormedSpace ℝ 
   [TopologicalSpace Q] [ChartedSpace G Q] [IsManifold J ∞ Q] [T2Space Q]
   [SecondCountableTopology Q] {n : ℕ}
 
-/-- **Lemma 7.6 of Barraud–Damian–Humilière–Oancea.** Let `f : S → Q` embed a compact manifold
-with trivial normal bundle, framed by a smooth global trivialization `φ` with smooth inverse of
-its normal bundle with fibre `ℝⁿ⁺²`, and let `σ : Sⁿ⁺² → Q` be a sphere meeting `f(S)` in the
-single point `σ x = f y`, `C^r` near `x` for some `1 ≤ r` and transverse there:
-`im dσ_x + im df_y = T_{σ x} Q`. Then at every base point `z` of the sphere the map
-`Ω²σ : Ω²Sⁿ⁺² → Ω²Q` of Moore double loop spaces is injective on singular homology in every
-degree and with any coefficients. -/
+/-- *Lemma 7.6 of Barraud–Damian–Humilière–Oancea.* Let $`f : S \to Q` embed a compact manifold with
+trivial normal bundle, framed by a smooth global trivialization {lean}`φ` with smooth inverse of its
+normal bundle with fibre $`\mathbb{R}^{n+2}`, and let $`\sigma : S^{n+2} \to Q` be a sphere meeting
+$`f(S)` in the single point {lean}`σ x = f y`, $`C^r` near {lean}`x` for some $`1 \le r` and
+transverse there: $`\operatorname{im} d\sigma_x + \operatorname{im} df_y = T_{\sigma(x)} Q`. Then at
+every base point {lean}`z` of the sphere the map $`\Omega^2\sigma : \Omega^2S^{n+2} \to \Omega^2Q`
+of Moore double loop spaces is injective on singular homology in every degree and with any
+coefficients. -/
 theorem injective_singularHomologyMap_map_map_of_transverse (f : SmoothEmbedding I J ∞ S Q)
     (hn : (∞ : ℕ∞ω) ≠ 0)
     (hdim : Module.finrank ℝ (Fin (n + 2) → ℝ) = Module.finrank ℝ V - Module.finrank ℝ E)

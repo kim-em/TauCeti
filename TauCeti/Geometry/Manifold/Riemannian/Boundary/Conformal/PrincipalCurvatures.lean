@@ -6,35 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Conformal.Weingarten
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal curvatures of the boundary under a conformal change
 
-Let `M` be a manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, `g` a `C¹`
-Riemannian metric on `M` and `ĝ = f g` its rescaling by a positive `C¹` function `f`. At a
-boundary point `q`, write `c = (2 f q)⁻¹ df_q(ν_in)`, with `ν_in` the inward unit normal of `g`.
-The Weingarten map changes by `S^ĝ_q = (√(f q))⁻¹ (S_q - c)`
-(`Bundle.ContMDiffRiemannianMetric.boundaryWeingarten_rescale`). Since `x ↦ (√(f q))⁻¹ (x - c)`
-is increasing, the principal curvatures of `ĝ`, listed in decreasing order, are
-`κ^ĝᵢ = (√(f q))⁻¹ (κᵢ - c)` for the principal curvatures `κ₁ ≥ ⋯ ≥ κₙ` of `g`, with the same index
-(`Bundle.ContMDiffRiemannianMetric.boundaryPrincipalCurvatures_rescale`). For `f = e^{2φ}` this is
-`κ^ĝ = e^{-φ} (κ - dφ(ν_in))`.
+Let $`M` be a manifold with boundary modelled on the half-space $`\mathcal{R}\partial (n + 1)`, $`g`
+a $`C^1` Riemannian metric on $`M` and $`\hat{g} = f g` its rescaling by a positive $`C^1` function
+$`f`. At a boundary point $`q`, write $`c = (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}})`, with
+$`\nu_{\mathrm{in}}` the inward unit normal of $`g`. The Weingarten map changes by
+$`S^{\hat{g}}_q = (\sqrt{f(q)})^{-1} (S_q - c)`
+({name}`Bundle.ContMDiffRiemannianMetric.boundaryWeingarten_rescale`). Since
+$`x \mapsto (\sqrt{f q})^{-1} (x - c)` is increasing, the principal curvatures of {forward_lean}`ĝ`,
+listed in decreasing order, are $`\kappa^{\hat{g}}_i = (\sqrt{f(q)})^{-1} (\kappa_i - c)` for the
+principal curvatures $`\kappa_1 \ge \cdots \ge \kappa_n` of $`g`, with the same index
+({forward}`Bundle.ContMDiffRiemannianMetric.boundaryPrincipalCurvatures_rescale`). For
+$`f = e^{2\varphi}` this is
+$`\kappa^{\hat{g}} = e^{-\varphi} (\kappa - d\varphi(\nu_{\mathrm{in}}))`.
 
 The comparison rests on a characterisation of the principal curvatures that does not mention the
-metric: they are the unique decreasing family `μ` for which some basis `(bᵢ)` of `T_q∂M` satisfies
-`S_q bᵢ = μᵢ bᵢ` (`TauCeti.boundaryPrincipalCurvatures_eq_of_eigenbasis`). The principal basis of
-`g` is such a basis for `S^ĝ_q`, although it is not orthonormal for `ĝ` unless `f q = 1`.
+metric: they are the unique decreasing family $`\mu` for which some basis $`(b_i)` of
+$`T_q\partial M` satisfies $`S_q b_i = \mu_i b_i`
+({name}`TauCeti.boundaryPrincipalCurvatures_eq_of_eigenbasis`). The principal basis of $`g` is such
+a basis for $`S^{\hat{g}}_q`, although it is not orthonormal for {forward_lean}`ĝ` unless
+$`f(q) = 1`.
 
 ## Main statements
 
-* `Bundle.ContMDiffRiemannianMetric.boundaryPrincipalCurvatures_rescale`:
-  `κ^ĝᵢ = (√(f q))⁻¹ (κᵢ - (2 f q)⁻¹ df_q(ν_in))`.
-* `Bundle.ContMDiffRiemannianMetric.boundaryPrincipalCurvatures_rescale_const`: for a constant
-  `c > 0`, the principal curvatures of `c² g` are `κᵢ / c`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.boundaryPrincipalCurvatures_rescale`:
+  $`\kappa^{\hat{g}}_i = (\sqrt{f(q)})^{-1} (\kappa_i - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}))`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.boundaryPrincipalCurvatures_rescale_const`: for a
+  constant $`c > 0`, the principal curvatures of $`c^2 g` are $`\kappa_i / c`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 7 and 8.
 -/
 
@@ -57,11 +65,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x))
   {f : M → ℝ} (hf : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x)
 
-/-- **The principal curvatures of the boundary under a rescaling.** For `ĝ = f g` with `f`
-positive and `C¹` and a `C¹` metric `g`, at `q ∈ ∂M`, the principal curvatures of `ĝ`, in
-decreasing order, are `κ^ĝᵢ = (√(f q))⁻¹ (κᵢ - (2 f q)⁻¹ df_q(ν_in))`, where `κ₁ ≥ ⋯ ≥ κₙ` are those
-of `g` and `ν_in` is the inward unit normal of `g`. For `f = e^{2φ}` this is
-`κ^ĝᵢ = e^{-φ(q)} (κᵢ - dφ_q(ν_in))`. -/
+/-- *The principal curvatures of the boundary under a rescaling.* For $`\hat{g} = f g` with
+{lean}`f` positive and $`C^1` and a $`C^1` metric {lean}`g`, at $`q \in \partial M`, the principal
+curvatures of {forward_lean}`ĝ`, in decreasing order, are
+$`\kappa^{\hat{g}}_i = (\sqrt{f(q)})^{-1} (\kappa_i - (2 f(q))^{-1} \, df_q(\nu_{\mathrm{in}}))`,
+where $`\kappa_1 \ge \cdots \ge \kappa_n` are those of {lean}`g` and $`\nu_{\mathrm{in}}` is the
+inward unit normal of {lean}`g`. For $`f = e^{2\varphi}` this is
+$`\kappa^{\hat{g}}_i = e^{-\varphi(q)} (\kappa_i - d\varphi_q(\nu_{\mathrm{in}}))`. -/
 theorem boundaryPrincipalCurvatures_rescale (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M)
     (i : Fin n) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -118,8 +128,8 @@ theorem boundaryPrincipalCurvatures_rescale (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) := IsContMDiffRiemannianBundle.of_le hk
   exact congrFun (boundaryPrincipalCurvatures_eq_of_eigenbasis q b hanti hb) i
 
-/-- **Principal curvatures under a constant rescaling**: for a constant `c > 0`, the principal
-curvatures of `c² g` are `κᵢ / c`. -/
+/-- *Principal curvatures under a constant rescaling*: for a constant $`c > 0`, the principal
+curvatures of $`c^2 g` are $`\kappa_i / c`. -/
 theorem boundaryPrincipalCurvatures_rescale_const (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c)
     (q : (𝓡∂ (n + 1)).boundary M) (i : Fin n) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=

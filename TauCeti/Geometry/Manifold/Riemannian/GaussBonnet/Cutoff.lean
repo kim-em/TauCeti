@@ -15,39 +15,45 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ConnectionForm
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total curvature against a cutoff in an orthonormal frame
 
-Let `(e₀, e₁)` be a smooth positively oriented orthonormal frame on an open subset `U` of an
-oriented boundaryless surface, and let `ω = A¹₀`, `ω(X) = ⟪e₁, ∇_X e₀⟫`, be its connection
-one-form for a metric connection `∇`. For a compactly supported `C¹` function `φ` with
-`tsupport φ ⊆ U`, the form `φ ω` is a compactly supported `C¹` one-form on the whole surface, so
-Stokes's theorem gives `∫ d(φ ω) = 0`. With the Leibniz rule `d(φ ω) = dφ ∧ ω + φ dω` and the
-structure equation `dω = -K vol` this is
+Let $`(e_0, e_1)` be a smooth positively oriented orthonormal frame on an open subset $`U` of an
+oriented boundaryless surface, and let $`\omega = A^1_0`,
+$`\omega(X) = \langle e_1, \nabla_X e_0 \rangle`, be its connection one-form for a metric connection
+$`\nabla`. For a compactly supported $`C^1` function $`\varphi` with
+$`\operatorname{tsupport}(\varphi) \subseteq U`, the form $`\varphi \omega` is a compactly supported
+$`C^1` one-form on the whole surface, so Stokes's theorem gives $`\int d(\varphi \omega) = 0`. With
+the Leibniz rule $`d(\varphi \omega) = d\varphi \wedge \omega + \varphi \, d\omega` and the
+structure equation $`d\omega = -K \operatorname{vol}` this is
 
-`∫ dφ ∧ ω = ∫ φ K dV`,
+$`\int d\varphi \wedge \omega = \int \varphi K \, dV`,
 
-where `K = Scal / 2` is the Gaussian curvature of `∇`
-(`IsLocalFrameOn.integralTopForm_mextDeriv_ofFunction_wedge_connectionForm`).
+where $`K = \operatorname{Scal} / 2` is the Gaussian curvature of $`\nabla`
+({forward}`IsLocalFrameOn.integralTopForm_mextDeriv_ofFunction_wedge_connectionForm`).
 
-This is the Stokes step of Chern's proof of the Gauss–Bonnet theorem: with `e₀ = X / ‖X‖` for a
-vector field `X` with finitely many zeros, and `φ = 1` away from small discs around the zeros, it
-reduces the total curvature to integrals over those discs, which see only the local behaviour of
-`X` at its zeros.
+This is the Stokes step of Chern's proof of the Gauss–Bonnet theorem: with $`e_0 = X / \|X\|` for a
+vector field $`X` with finitely many zeros, and $`\varphi = 1` away from small discs around the
+zeros, it reduces the total curvature to integrals over those discs, which see only the local
+behaviour of $`X` at its zeros.
 
 ## Main results
 
-* `IsLocalFrameOn.mextDeriv_connectionForm_eq_neg_smul_riemannianVolumeForm`: the structure
-  equation `dω = -K vol` as an equality of two-forms on the frame domain.
-* `IsLocalFrameOn.integralTopForm_mextDeriv_ofFunction_wedge_connectionForm`:
-  `∫ dφ ∧ ω = ∫ φ K dV` for a compactly supported `C¹` function `φ` supported in the frame domain.
+* {forward}`IsLocalFrameOn.mextDeriv_connectionForm_eq_neg_smul_riemannianVolumeForm`: the structure
+  equation $`d\omega = -K \operatorname{vol}` as an equality of two-forms on the frame domain.
+* {forward}`IsLocalFrameOn.integralTopForm_mextDeriv_ofFunction_wedge_connectionForm`:
+  $`\int d\varphi \wedge \omega = \int \varphi K \, dV` for a compactly supported $`C^1` function
+  $`\varphi` supported in the frame domain.
 
 ## References
 
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapter 9.
 -/
 
 public section
@@ -77,8 +83,8 @@ private theorem linearIndependent_vecCons (hs : IsLocalFrameOn I E ∞ s u) {x :
   convert hs.linearIndependent hx using 1
   exact FinVec.etaExpand_eq fun i ↦ s i x
 
-/-- On the domain of a local frame of a surface, the Gaussian curvature `Scal / 2` of a metric
-connection is the sectional curvature of the frame. -/
+/-- On the domain of a local frame of a surface, the Gaussian curvature $`\operatorname{Scal} / 2`
+of a metric connection is the sectional curvature of the frame. -/
 private theorem sectionalCurvature_eq_scalarCurvature_div_two
     (o : Manifold.Orientation I M (Fin 2)) (hs : IsLocalFrameOn I E ∞ s u)
     (hcov : IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov) {x : M} (hx : x ∈ u) :
@@ -87,8 +93,8 @@ private theorem sectionalCurvature_eq_scalarCurvature_div_two
     (by simpa using o.finrank_tangentSpace_eq x)).sectionalCurvature_eq _ _
       (linearIndependent_vecCons hs hx)
 
-/-- A continuous function supported in the domain of a local frame of a surface, times the
-Gaussian curvature `Scal / 2` of a metric connection, is continuous: on the frame domain the
+/-- A continuous function supported in the domain of a local frame of a surface, times the Gaussian
+curvature $`\operatorname{Scal} / 2` of a metric connection, is continuous: on the frame domain the
 curvature is the sectional curvature of the frame. -/
 private theorem continuous_mul_scalarCurvature_div_two (o : Manifold.Orientation I M (Fin 2))
     (hs : IsLocalFrameOn I E ∞ s u) (hu : IsOpen u)
@@ -106,12 +112,14 @@ private theorem continuous_mul_scalarCurvature_div_two (o : Manifold.Orientation
     filter_upwards [notMem_tsupport_iff_eventuallyEq.mp (fun h ↦ hx (hφu h))] with y hy
     simp [hy]
 
-/-- **The structure equation of an oriented surface.** For a metric connection and a smooth local
-frame `(e₀, e₁)`, orthonormal and positively oriented on its open domain, the connection one-form
-`ω = A¹₀`, `ω(X) = ⟪e₁, ∇_X e₀⟫`, satisfies `dω = -K vol` on the frame domain, where
-`K = Scal / 2` is the Gaussian curvature of the connection. Positive orientation is stated as
-`vol(e₀, e₁) = 1`; for unit vectors this is `e₁ = J e₀`
-(`TauCeti.Manifold.Orientation.eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one`). -/
+/-- *The structure equation of an oriented surface.* For a metric connection and a smooth local
+frame $`(e_0, e_1)`, orthonormal and positively oriented on its open domain, the connection one-form
+$`\omega = A^1_0`, $`\omega(X) = \langle e_1, \nabla_X e_0 \rangle`, satisfies
+$`d\omega = -K \operatorname{vol}` on the frame domain, where $`K = \operatorname{Scal} / 2` is the
+Gaussian curvature of the connection. Positive orientation is stated as
+$`\operatorname{vol}(e_0, e_1) = 1`; for unit vectors this is $`e_1 = J e_0`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Orientation.Rotation")}`TauCeti.Manifold.Orientation.eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one`).
+-/
 theorem mextDeriv_connectionForm_eq_neg_smul_riemannianVolumeForm
     (o : Manifold.Orientation I M (Fin 2)) (hs : IsLocalFrameOn I E ∞ s u) (hu : IsOpen u)
     (ho : ∀ y ∈ u, Orthonormal ℝ (fun i ↦ s i y))
@@ -137,12 +145,15 @@ theorem mextDeriv_connectionForm_eq_neg_smul_riemannianVolumeForm
 variable [SigmaCompactSpace M] [BoundarylessManifold I M] [MeasurableSpace M] [BorelSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Total curvature against a cutoff.** Let `(e₀, e₁)` be a smooth orthonormal local frame of an
-oriented boundaryless surface, positively oriented on its open domain `U`, and `ω = A¹₀`,
-`ω(X) = ⟪e₁, ∇_X e₀⟫`, its connection one-form for a metric connection `∇`. Then every compactly
-supported `C¹` function `φ` with `tsupport φ ⊆ U` satisfies `∫ dφ ∧ ω = ∫ φ K dV`, where
-`K = Scal / 2` is the Gaussian curvature of `∇`. Positive orientation is stated as
-`vol(e₀, e₁) = 1`, as in `IsLocalFrameOn.mextDeriv_connectionForm_eq_neg_smul_riemannianVolumeForm`.
+/-- *Total curvature against a cutoff.* Let $`(e_0, e_1)` be a smooth orthonormal local frame of an
+oriented boundaryless surface, positively oriented on its open domain $`U`, and $`\omega = A^1_0`,
+$`\omega(X) = \langle e_1, \nabla_X e_0 \rangle`, its connection one-form for a metric connection
+$`\nabla`. Then every compactly supported $`C^1` function {lean}`φ` with
+$`\operatorname{tsupport}(\varphi) \subseteq U` satisfies
+$`\int d\varphi \wedge \omega = \int \varphi K \, dV`, where $`K = \operatorname{Scal} / 2` is the
+Gaussian curvature of $`\nabla`. Positive orientation is stated as
+$`\operatorname{vol}(e_0, e_1) = 1`, as in
+{name}`IsLocalFrameOn.mextDeriv_connectionForm_eq_neg_smul_riemannianVolumeForm`.
 -/
 theorem integralTopForm_mextDeriv_ofFunction_wedge_connectionForm
     (o : Manifold.Orientation I M (Fin 2)) (hs : IsLocalFrameOn I E ∞ s u) (hu : IsOpen u)

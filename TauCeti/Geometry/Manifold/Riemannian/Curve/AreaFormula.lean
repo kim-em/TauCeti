@@ -17,60 +17,68 @@ import TauCeti.MeasureTheory.Covering.DisjointCover
 import TauCeti.MeasureTheory.Measure.ChangeOfVariables
 import TauCeti.MeasureTheory.Measure.Stieltjes
 import TauCeti.Topology.EMetricSpace.CurveLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area formula for curves in a Riemannian manifold
 
-Let `γ : ℝ → M` be a `C¹` curve on an open parameter set `O` in a Riemannian manifold, and let
-`μH[1]` be the one-dimensional Hausdorff measure of the Riemannian extended distance. For a
-measurable `B ⊆ O`, the trace measure of `γ '' B` is at most the integral of the speed `‖γ'‖` over
-`B`; when `γ` is injective on `B` the two are equal. Equivalently, pushing forward the
-speed-weighted Lebesgue measure on an injective parameter set gives the Hausdorff measure of its
-image, so that `∫⁻ y in γ '' A, g y ∂μH[1] = ∫⁻ s in A, ‖γ' s‖ g (γ s)` for every weight `g`.
+Let $`\gamma : \mathbb{R} \to M` be a $`C^1` curve on an open parameter set $`O` in a Riemannian
+manifold, and let $`\mu_H[1]` be the one-dimensional Hausdorff measure of the Riemannian extended
+distance. For a measurable $`B \subseteq O`, the trace measure of $`\gamma '' B` is at most the
+integral of the speed $`\|\gamma'\|` over $`B`; when $`\gamma` is injective on $`B` the two are
+equal. Equivalently, pushing forward the speed-weighted Lebesgue measure on an injective parameter
+set gives the Hausdorff measure of its image, so that
+$`\int^{-}_{\gamma '' A} g(y)\, d\mu_H[1](y) = \int^{-}_{A} \|\gamma'(s)\|\, g(\gamma(s))\, ds` for
+every weight $`g`.
 
 ## The argument
 
-On a compact interval `[p, q] ⊆ O` the trace measure is at most the total variation, which is the
-Riemannian length `∫_[p, q] ‖γ'‖` (`TauCeti.Manifold.eVariationOn_eq_pathELength`). On a compact
-interval `K ⊆ O`, the set function `B ↦ μH[1] (γ '' (B ∩ K))` is an outer measure bounded on every
-interval `(a, b]` by the finite measure `ν` with density `‖γ'‖` on `K`. Writing `ν` as the measure
-of its cumulative Stieltjes function, whose outer measure is the largest outer measure with these
-interval values, the bound extends to every measurable set
-(`MeasureTheory.OuterMeasure.le_measure_of_Ioc_le`). Countably many disjoint measurable pieces of
-compact intervals cover `B` (`TauCeti.exists_disjoint_measurableSet_cover_of_mem_nhds`), which
-gives the upper bound.
+On a compact interval $`[p, q] \subseteq O` the trace measure is at most the total variation, which
+is the Riemannian length $`\int_{[p, q]} \|\gamma'\|`
+({name}`TauCeti.Manifold.eVariationOn_eq_pathELength`). On a compact interval $`K \subseteq O`, the
+set function $`B \mapsto \mu_H[1](\gamma '' (B \cap K))` is an outer measure bounded on every
+interval $`(a, b]` by the finite measure $`\nu` with density $`\|\gamma'\|` on $`K`. Writing $`\nu`
+as the measure of its cumulative Stieltjes function, whose outer measure is the largest outer
+measure with these interval values, the bound extends to every measurable set
+({name}`MeasureTheory.OuterMeasure.le_measure_of_Ioc_le`). Countably many disjoint measurable pieces
+of compact intervals cover $`B` ({name}`TauCeti.exists_disjoint_measurableSet_cover_of_mem_nhds`),
+which gives the upper bound.
 
-For the equality, the points where the velocity vanishes contribute nothing to either side. Near
-a point with nonzero velocity `γ` is injective on a compact interval `J` around that point
-(`ContMDiffAt.exists_mem_nhds_injOn_of_curveVelocity_ne_zero`). There the trace measure of
-`γ '' J` is again the length (`ContinuousOn.eVariationOn_eq_hausdorffMeasure_image`), which is
-finite, and the upper bound on the complement turns into the lower bound on every measurable
-subset of `J`. The images of disjoint measurable subsets of an injective parameter set are disjoint
-and measurable by the Lusin–Souslin theorem, so the local equalities add up.
+For the equality, the points where the velocity vanishes contribute nothing to either side. Near a
+point with nonzero velocity $`\gamma` is injective on a compact interval $`J` around that point
+({name}`ContMDiffAt.exists_mem_nhds_injOn_of_curveVelocity_ne_zero`). There the trace measure of
+$`\gamma '' J` is again the length ({name}`ContinuousOn.eVariationOn_eq_hausdorffMeasure_image`),
+which is finite, and the upper bound on the complement turns into the lower bound on every
+measurable subset of $`J`. The images of disjoint measurable subsets of an injective parameter set
+are disjoint and measurable by the Lusin–Souslin theorem, so the local equalities add up.
 
 ## Main statements
 
-* `TauCeti.Manifold.hausdorffMeasure_image_le_setLIntegral`: the trace measure of `γ '' B` is at
-  most the integral of the speed over `B`.
-* `TauCeti.Manifold.hausdorffMeasure_image_eq_setLIntegral`: equality on a measurable set on which
-  `γ` is injective.
-* `TauCeti.Manifold.restrict_map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure` and
-  `TauCeti.Manifold.map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure`: the speed-weighted
-  Lebesgue measure on an injective parameter set is carried by the curve to the trace measure.
-* `TauCeti.Manifold.lintegral_image_eq_lintegral_enorm_curveVelocity_mul`: the weighted area
-  formula.
+* {forward}`TauCeti.Manifold.hausdorffMeasure_image_le_setLIntegral`: the trace measure of
+  $`\gamma '' B` is at most the integral of the speed over $`B`.
+* {forward}`TauCeti.Manifold.hausdorffMeasure_image_eq_setLIntegral`: equality on a measurable set
+  on which $`\gamma` is injective.
+* {forward}`TauCeti.Manifold.restrict_map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure` and
+  {forward}`TauCeti.Manifold.map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure`: the
+  speed-weighted Lebesgue measure on an injective parameter set is carried by the curve to the trace
+  measure.
+* {forward}`TauCeti.Manifold.lintegral_image_eq_lintegral_enorm_curveVelocity_mul`: the weighted
+  area formula.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, Theorem 2.10.13 and Section 3.2.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* H. Federer, _Geometric Measure Theory_, Theorem 2.10.13 and Section 3.2.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   Section 3.3.
 * The measure-theoretic statements, and the passage from the identity of measures to the weighted
   formula, follow the Euclidean area formula for injective parametrizations in
-  `TauCeti.MeasureTheory.Function.AreaFormula.Integral`, namely
-  `TauCeti.restrict_map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure` and
-  `TauCeti.lintegral_image_eq_lintegral_normDet_fderiv_mul`, with the speed of the curve in place
-  of the Jacobian.
+  {module -checked}`TauCeti.MeasureTheory.Function.AreaFormula.Integral`, namely
+  {name (scope := "TauCeti.MeasureTheory.Function.AreaFormula.Integral")}`TauCeti.restrict_map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure`
+  and
+  {name (scope := "TauCeti.MeasureTheory.Function.AreaFormula.Integral")}`TauCeti.lintegral_image_eq_lintegral_normDet_fderiv_mul`,
+  with the speed of the curve in place of the Jacobian.
 -/
 
 public section
@@ -129,9 +137,10 @@ private theorem hausdorffMeasure_image_inter_Icc_le (hO : IsOpen O)
           ⟨⟨(le_max_left _ _).trans_lt ht.1, ht.2.le.trans (min_le_left _ _)⟩,
             (le_max_right _ _).trans ht.1.le, ht.2.le.trans (min_le_right _ _)⟩
 
-/-- **The area formula for curves, upper bound.** For a `C¹` curve `γ` on an open parameter set
-`O` and a measurable `B ⊆ O`, the one-dimensional Hausdorff measure of `γ '' B` is at most the
-integral of the speed of `γ` over `B`. No injectivity is needed. -/
+/-- *The area formula for curves, upper bound.* For a $`C^1` curve {lean}`γ` on an open parameter
+set {lean}`O` and a measurable $`B \subseteq O`, the one-dimensional Hausdorff measure of
+$`\gamma '' B` is at most the integral of the speed of {lean}`γ` over {lean}`B`. No injectivity is
+needed. -/
 theorem hausdorffMeasure_image_le_setLIntegral (hO : IsOpen O) (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ O)
     {B : Set ℝ} (hB : MeasurableSet B) (hBO : B ⊆ O) :
     μH[1] (γ '' B) ≤ ∫⁻ s in B, ‖curveVelocity I γ s‖ₑ := by
@@ -179,9 +188,9 @@ private theorem setLIntegral_le_hausdorffMeasure_image (hO : IsOpen O)
           exact hausdorffMeasure_image_le_setLIntegral hO hγ (measurableSet_Icc.diff hB)
             (sdiff_subset.trans huv)
 
-/-- **The area formula for injective curves.** For a `C¹` curve `γ` on an open parameter set `O`
-and a measurable `A ⊆ O` on which `γ` is injective, the one-dimensional Hausdorff measure of
-`γ '' A` is the integral of the speed of `γ` over `A`. -/
+/-- *The area formula for injective curves.* For a $`C^1` curve {lean}`γ` on an open parameter set
+{lean}`O` and a measurable $`A \subseteq O` on which {lean}`γ` is injective, the one-dimensional
+Hausdorff measure of $`\gamma '' A` is the integral of the speed of {lean}`γ` over {lean}`A`. -/
 theorem hausdorffMeasure_image_eq_setLIntegral (hO : IsOpen O) (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ O)
     {A : Set ℝ} (hA : MeasurableSet A) (hAO : A ⊆ O) (hinj : InjOn γ A) :
     μH[1] (γ '' A) = ∫⁻ s in A, ‖curveVelocity I γ s‖ₑ := by
@@ -227,10 +236,11 @@ theorem hausdorffMeasure_image_eq_setLIntegral (hO : IsOpen O) (hγ : ContMDiffO
               (hγ.continuousOn.mono (inter_subset_left.trans hAO)) (hDinj n)
     _ ≤ μH[1] (γ '' A) := measure_mono (iUnion_subset fun n ↦ image_mono inter_subset_left)
 
-/-- **The area formula for injective curves, as a pushforward.** For a `C¹` curve `γ` on an open
-parameter set `O` and a measurable `A ⊆ O` on which `γ` is injective, the pushforward along `γ` of
-Lebesgue measure on `A`, weighted by the speed of `γ`, is the one-dimensional Hausdorff measure
-restricted to `γ '' A`. The curve need not be measurable outside `O`. -/
+/-- *The area formula for injective curves, as a pushforward.* For a $`C^1` curve {lean}`γ` on an
+open parameter set {lean}`O` and a measurable $`A \subseteq O` on which {lean}`γ` is injective, the
+pushforward along {lean}`γ` of Lebesgue measure on {lean}`A`, weighted by the speed of {lean}`γ`, is
+the one-dimensional Hausdorff measure restricted to $`\gamma '' A`. The curve need not be measurable
+outside {lean}`O`. -/
 theorem map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure (hO : IsOpen O)
     (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ O) {A : Set ℝ} (hA : MeasurableSet A) (hAO : A ⊆ O)
     (hinj : InjOn γ A) :
@@ -240,10 +250,10 @@ theorem map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure (hO : IsOpen O)
     (hγ.continuousOn.mono hAO).domRestrict.measurable fun t ht htA ↦ ?_
   exact hausdorffMeasure_image_eq_setLIntegral hO hγ ht (htA.trans hAO) (hinj.mono htA)
 
-/-- **The area formula for injective curves, as an identity of measures.** For a `C¹` curve `γ`
-on an open parameter set `O` and a measurable `A ⊆ O` on which `γ` is injective, the restriction
-of `γ` to `A` carries Lebesgue measure on `A`, weighted by the speed of `γ`, to the
-one-dimensional Hausdorff measure restricted to `γ '' A`. -/
+/-- *The area formula for injective curves, as an identity of measures.* For a $`C^1` curve
+{lean}`γ` on an open parameter set {lean}`O` and a measurable $`A \subseteq O` on which {lean}`γ` is
+injective, the restriction of {lean}`γ` to {lean}`A` carries Lebesgue measure on {lean}`A`, weighted
+by the speed of {lean}`γ`, to the one-dimensional Hausdorff measure restricted to $`\gamma '' A`. -/
 theorem restrict_map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure (hO : IsOpen O)
     (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ O) {A : Set ℝ} (hA : MeasurableSet A) (hAO : A ⊆ O)
     (hinj : InjOn γ A) :
@@ -254,10 +264,11 @@ theorem restrict_map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure (hO : I
     (hγ.continuousOn.mono hAO).domRestrict.measurable,
     map_withDensity_enorm_curveVelocity_eq_hausdorffMeasure hO hγ hA hAO hinj]
 
-/-- **The weighted area formula for injective curves.** For a `C¹` curve `γ` on an open parameter
-set `O`, a measurable `A ⊆ O` on which `γ` is injective, and any weight `g`, the integral of `g`
-over `γ '' A` against the one-dimensional Hausdorff measure is the integral over `A` of
-`g ∘ γ` weighted by the speed of `γ`. The weight need not be measurable. -/
+/-- *The weighted area formula for injective curves.* For a $`C^1` curve {lean}`γ` on an open
+parameter set {lean}`O`, a measurable $`A \subseteq O` on which {lean}`γ` is injective, and any
+weight {lean}`g`, the integral of {lean}`g` over $`\gamma '' A` against the one-dimensional
+Hausdorff measure is the integral over {lean}`A` of $`g \circ \gamma` weighted by the speed of
+{lean}`γ`. The weight need not be measurable. -/
 theorem lintegral_image_eq_lintegral_enorm_curveVelocity_mul (hO : IsOpen O)
     (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ O) {A : Set ℝ} (hA : MeasurableSet A) (hAO : A ⊆ O)
     (hinj : InjOn γ A) (g : M → ℝ≥0∞) :

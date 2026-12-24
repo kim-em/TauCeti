@@ -12,57 +12,68 @@ public import TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.Geometry.Manifold.MFDeriv.Slice
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second fundamental form of the boundary
 
-Let `M` be a Riemannian manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, with a
-`C¹` metric on a `C²` manifold, and let `q ∈ ∂M`. The second fundamental form of the boundary at
-`q` is the symmetric bilinear form on the tangent space `T_q∂M` of the boundary manifold
+Let $`M` be a Riemannian manifold with boundary modelled on the half-space
+$`\mathcal{R}\partial (n + 1)`, with a $`C^1` metric on a $`C^2` manifold, and let
+$`q \in \partial M`. The second fundamental form of the boundary at $`q` is the symmetric bilinear
+form on the tangent space $`T_q\partial M` of the boundary manifold
 
-`II_q(u, w) = -Hess x⁰(dι u, dι w) / |dx⁰_q|`,
+$`\mathrm{II}_q(u, w) = -\operatorname{Hess} x^0(d\iota(u), d\iota(w)) / |dx^0_q|`,
 
-where `ι : ∂M → M` is the inclusion, `x⁰` is the normal coordinate of the preferred half-space
-chart at `q` (positive inside, zero on `∂M`), and `Hess` is the Riemannian Hessian
-`TauCeti.Manifold.hessian` of `M` at the boundary point `q`. It is written with `φ = -x⁰`, whose
-unit gradient at `q` is the outward unit normal `ν_out(q)` (`TauCeti.outwardUnitNormal`):
-`II_q(u, w) = Hess φ(dι u, dι w) / |grad φ(q)|`. The same formula holds with the normal coordinate
-of every preferred chart whose source contains `q`.
+where $`\iota : \partial M \to M` is the inclusion, $`x^0` is the normal coordinate of the preferred
+half-space chart at $`q` (positive inside, zero on $`\partial M`), and $`\operatorname{Hess}` is the
+Riemannian Hessian {name}`TauCeti.Manifold.hessian` of $`M` at the boundary point $`q`. It is
+written with $`\varphi = -x^0`, whose unit gradient at $`q` is the outward unit normal
+$`\nu_{\mathrm{out}}(q)` ({name}`TauCeti.outwardUnitNormal`):
+$`\mathrm{II}_q(u, w) = \operatorname{Hess} \varphi(d\iota(u), d\iota(w)) / |\operatorname{grad} \varphi(q)|`.
+The same formula holds with the normal coordinate of every preferred chart whose source contains
+$`q`.
 
-With this sign the closed unit ball has `II = h`, the induced metric. The boundary is convex when
-`II` is positive semidefinite, and strictly convex when `II` is positive definite.
+With this sign the closed unit ball has $`\mathrm{II} = h`, the induced metric. The boundary is
+convex when $`\mathrm{II}` is positive semidefinite, and strictly convex when $`\mathrm{II}` is
+positive definite.
 
 ## Main declarations
 
-* `TauCeti.boundaryInducedForm`: the induced metric `h_q(u, w) = ⟨dι u, dι w⟩` on the tangent
-  space `T_q∂M` of the boundary manifold, as a bilinear form; it is symmetric and nondegenerate,
-  and positive on nonzero vectors (`TauCeti.boundaryInducedForm_self_pos`).
-* `TauCeti.boundarySecondFundamentalForm`: the second fundamental form `II_q` as a bilinear form on
-  the tangent space of the boundary manifold at `q`.
-* `TauCeti.boundarySecondFundamentalForm_isSymm`: it is symmetric.
-* `TauCeti.boundarySecondFundamentalForm_apply_eq_neg_inner_outwardUnitNormal`: for every vector
-  field `W` differentiable at `q` and tangent to `∂M` along `∂M` near `q`, with `W(q) = dι w`,
-  `II_q(u, w) = -⟨∇_{dι u} W, ν_out(q)⟩ = ⟨∇_{dι u} W, ν_in(q)⟩`.
-* `TauCeti.boundarySecondFundamentalForm_apply_of_mem_chart_source`: the Hessian formula in every
-  preferred chart whose source contains `q`. In particular `II_q` does not depend on the chart used
-  to define it.
-* `TauCeti.IsBoundaryDefiningFunctionOn.boundarySecondFundamentalForm_apply`: for every boundary
-  defining function `ρ` on a neighbourhood of `q`, `II_q(u, w) = -Hess ρ(dι u, dι w) / |dρ_q|`.
-* `TauCeti.boundarySecondFundamentalForm_apply_eq_inner_of_eq_outwardUnitNormal`: for every vector
-  field `N` differentiable at `q` and equal to `ν_out` along `∂M` near `q`,
-  `II_q(u, w) = ⟨∇_{dι u} N, dι w⟩`.
-* `TauCeti.inner_leviCivitaConnection_of_eq_inwardUnitNormal`: for every vector field `N`
-  differentiable at `q` and equal to `ν_in` along `∂M` near `q`,
-  `⟨∇_{dι u} N, dι w⟩ = -II_q(u, w)`; the inward normal reverses the sign of `II`.
-* `TauCeti.boundarySecondFundamentalForm_eq_zero_of_dim_one`: in dimension one the tangent space
-  of the boundary is zero, so `II_q = 0`.
+* {forward}`TauCeti.boundaryInducedForm`: the induced metric
+  $`h_q(u, w) = \langle d\iota(u), d\iota(w) \rangle` on the tangent space $`T_q\partial M` of the
+  boundary manifold, as a bilinear form; it is symmetric and nondegenerate, and positive on nonzero
+  vectors ({forward}`TauCeti.boundaryInducedForm_self_pos`).
+* {forward}`TauCeti.boundarySecondFundamentalForm`: the second fundamental form $`\mathrm{II}_q` as
+  a bilinear form on the tangent space of the boundary manifold at $`q`.
+* {forward}`TauCeti.boundarySecondFundamentalForm_isSymm`: it is symmetric.
+* {forward}`TauCeti.boundarySecondFundamentalForm_apply_eq_neg_inner_outwardUnitNormal`: for every
+  vector field $`W` differentiable at $`q` and tangent to $`\partial M` along $`\partial M` near
+  $`q`, with $`W(q) = d\iota(w)`,
+  $`\mathrm{II}_q(u, w) = -\langle \nabla_{d\iota(u)} W, \nu_{\mathrm{out}}(q) \rangle = \langle \nabla_{d\iota(u)} W, \nu_{\mathrm{in}}(q) \rangle`.
+* {forward}`TauCeti.boundarySecondFundamentalForm_apply_of_mem_chart_source`: the Hessian formula in
+  every preferred chart whose source contains $`q`. In particular $`\mathrm{II}_q` does not depend
+  on the chart used to define it.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.boundarySecondFundamentalForm_apply`: for every
+  boundary defining function $`\rho` on a neighbourhood of $`q`,
+  $`\mathrm{II}_q(u, w) = -\operatorname{Hess} \rho(d\iota(u), d\iota(w)) / |d\rho_q|`.
+* {forward}`TauCeti.boundarySecondFundamentalForm_apply_eq_inner_of_eq_outwardUnitNormal`: for every
+  vector field $`N` differentiable at $`q` and equal to $`\nu_{\mathrm{out}}` along $`\partial M`
+  near $`q`, $`\mathrm{II}_q(u, w) = \langle \nabla_{d\iota(u)} N, d\iota(w) \rangle`.
+* {forward}`TauCeti.inner_leviCivitaConnection_of_eq_inwardUnitNormal`: for every vector field $`N`
+  differentiable at $`q` and equal to $`\nu_{\mathrm{in}}` along $`\partial M` near $`q`,
+  $`\langle \nabla_{d\iota(u)} N, d\iota(w) \rangle = -\mathrm{II}_q(u, w)`; the inward normal
+  reverses the sign of $`\mathrm{II}`.
+* {forward}`TauCeti.boundarySecondFundamentalForm_eq_zero_of_dim_one`: in dimension one the tangent
+  space of the boundary is zero, so $`\mathrm{II}_q = 0`.
 
 ## References
 
 * G. P. Paternain, M. Salo, G. Uhlmann, *Geometric Inverse Problems, with Emphasis on Two
   Dimensions*, Cambridge University Press (2023), §3.1 (the second fundamental form of the
   boundary and Lemma 3.1.12).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -80,11 +91,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- The **second fundamental form of the boundary** at `q ∈ ∂M`: the bilinear form
-`II_q(u, w) = -Hess x⁰(dι u, dι w) / |dx⁰_q|` on the tangent space of the boundary manifold at `q`,
-where `ι : ∂M → M` is the inclusion and `x⁰` is the normal coordinate of the preferred chart at `q`.
-It is written with `φ = -x⁰`, as `Hess φ(dι u, dι w) / |grad φ(q)|`. The unit sphere bounding the
-closed unit ball has `II = h`. -/
+/-- The *second fundamental form of the boundary* at $`q \in \partial M`: the bilinear form
+$`\mathrm{II}_q(u, w) = -\operatorname{Hess} x^0(d\iota(u), d\iota(w)) / |dx^0_q|` on the tangent
+space of the boundary manifold at {lean}`q`, where $`\iota : \partial M \to M` is the inclusion and
+$`x^0` is the normal coordinate of the preferred chart at {lean}`q`. It is written with
+$`\varphi = -x^0`, as
+$`\operatorname{Hess} \varphi(d\iota(u), d\iota(w)) / |\operatorname{grad} \varphi(q)|`. The unit
+sphere bounding the closed unit ball has $`\mathrm{II} = h`. -/
 def boundarySecondFundamentalForm (q : (𝓡∂ (n + 1)).boundary M) :
     LinearMap.BilinForm ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :=
   ‖Manifold.mgradient (𝓡∂ (n + 1))
@@ -97,7 +110,7 @@ def boundarySecondFundamentalForm (q : (𝓡∂ (n + 1)).boundary M) :
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ (n + 1))
         (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) q).toLinearMap
 
-/-- The defining formula of `TauCeti.boundarySecondFundamentalForm`. -/
+/-- The defining formula of {name}`TauCeti.boundarySecondFundamentalForm`. -/
 theorem boundarySecondFundamentalForm_apply (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     boundarySecondFundamentalForm q u w =
@@ -121,8 +134,9 @@ theorem boundarySecondFundamentalForm_isSymm (q : (𝓡∂ (n + 1)).boundary M) 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] in
-/-- The vector `dι u` at `q ∈ ∂M` extends to a vector field `V` on `M`, and every function on `M`
-vanishing on the boundary near `q` has zero derivative along `V(q) = dι u`. -/
+/-- The vector $`d\iota(u)` at $`q \in \partial M` extends to a vector field $`V` on {lean}`M`, and
+every function on {lean}`M` vanishing on the boundary near {lean}`q` has zero derivative along
+$`V(q) = d\iota(u)`. -/
 private theorem exists_extension_mvfderiv_eq_zero (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     ∃ V : (y : M) → TangentSpace (𝓡∂ (n + 1)) y,
@@ -135,9 +149,10 @@ private theorem exists_extension_mvfderiv_eq_zero (q : (𝓡∂ (n + 1)).boundar
   rw [FiberBundle.extend_apply_self]
   exact mvfderiv_mfderiv_apply_eq_zero_of_comp_eventuallyEq_zero hg u
 
-/-- Let `f` be `C²` at `q ∈ ∂M` and let `W` be a vector field differentiable at `q`, with
-`W(q) = dι w`, such that `df(W)` vanishes at the boundary points near `q`. Then
-`Hess f(dι u, dι w) = -df_q(∇_{dι u} W)`. -/
+/-- Let {lean}`f` be $`C^2` at $`q \in \partial M` and let {lean}`W` be a vector field
+differentiable at {lean}`q`, with $`W(q) = d\iota(w)`, such that $`\operatorname{df}(W)` vanishes at
+the boundary points near {lean}`q`. Then
+$`\operatorname{Hess} f(d\iota(u), d\iota(w)) = -df_q(\nabla_{d\iota(u)} W)`. -/
 private theorem hessian_eq_neg_mvfderiv_of_eventually_mvfderiv_eq_zero {f : M → ℝ}
     {q : (𝓡∂ (n + 1)).boundary M} (hf : ContMDiffAt (𝓡∂ (n + 1)) 𝓘(ℝ) 2 f q)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
@@ -160,9 +175,11 @@ private theorem hessian_eq_neg_mvfderiv_of_eventually_mvfderiv_eq_zero {f : M �
   rw [hV0 (fun y ↦ mvfderiv (𝓡∂ (n + 1)) f y (W y)) hfW, zero_sub, hV, hWq] at hH
   exact hH
 
-/-- The Hessian formula of `TauCeti.boundarySecondFundamentalForm`, written in a preferred chart
-whose source contains `q`, is `-⟨∇_{dι u} W, ν_out(q)⟩` for every vector field `W` differentiable
-at `q`, tangent to the boundary at the boundary points near `q`, with `W(q) = dι w`. -/
+/-- The Hessian formula of {name}`TauCeti.boundarySecondFundamentalForm`, written in a preferred
+chart whose source contains {lean}`q`, is
+$`-\langle \nabla_{d\iota(u)} W, \nu_{\mathrm{out}}(q) \rangle` for every vector field {lean}`W`
+differentiable at {lean}`q`, tangent to the boundary at the boundary points near {lean}`q`, with
+$`W(q) = d\iota(w)`. -/
 private theorem inv_norm_mul_hessian_eq_neg_inner_outwardUnitNormal {α : M}
     {q : (𝓡∂ (n + 1)).boundary M} (hq : (q : M) ∈ (chartAt (EuclideanHalfSpace (n + 1)) α).source)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
@@ -194,10 +211,12 @@ private theorem inv_norm_mul_hessian_eq_neg_inner_outwardUnitNormal {α : M}
     outwardUnitNormal_eq_normalize_mgradient (IsManifold.chart_mem_maximalAtlas _) hq,
     real_inner_comm, Manifold.inner_normalize_mgradient, mul_neg]
 
-/-- **The second fundamental form through the connection.** Let `W` be a vector field on `M`,
-differentiable at `q ∈ ∂M`, tangent to the boundary at the boundary points near `q`, with
-`W(q) = dι w`. Then `II_q(u, w) = -⟨∇_{dι u} W, ν_out(q)⟩`, that is `⟨∇_{dι u} W, ν_in(q)⟩` for the
-inward unit normal `ν_in = -ν_out`. -/
+/-- *The second fundamental form through the connection.* Let {lean}`W` be a vector field on
+{lean}`M`, differentiable at $`q \in \partial M`, tangent to the boundary at the boundary points
+near {lean}`q`, with $`W(q) = d\iota(w)`. Then
+$`\mathrm{II}_q(u, w) = -\langle \nabla_{d\iota(u)} W, \nu_{\mathrm{out}}(q) \rangle`, that is
+$`\langle \nabla_{d\iota(u)} W, \nu_{\mathrm{in}}(q) \rangle` for the inward unit normal
+$`\nu_{\mathrm{in}} = -\nu_{\mathrm{out}}`. -/
 theorem boundarySecondFundamentalForm_apply_eq_neg_inner_outwardUnitNormal
     (q : (𝓡∂ (n + 1)).boundary M) (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
     {W : (y : M) → TangentSpace (𝓡∂ (n + 1)) y} (hW : MDiffAt (T% W) (q : M))
@@ -211,9 +230,10 @@ theorem boundarySecondFundamentalForm_apply_eq_neg_inner_outwardUnitNormal
   rw [boundarySecondFundamentalForm_apply]
   exact inv_norm_mul_hessian_eq_neg_inner_outwardUnitNormal (mem_chart_source _ _) u w hW hWq hWt
 
-/-- **The second fundamental form in a chart.** For every preferred chart whose source contains
-`q`, with normal coordinate `x⁰`,
-`II_q(u, w) = -Hess x⁰(dι u, dι w) / |dx⁰_q| = Hess φ(dι u, dι w) / |grad φ(q)|` for `φ = -x⁰`. -/
+/-- *The second fundamental form in a chart.* For every preferred chart whose source contains
+{lean}`q`, with normal coordinate $`x^0`,
+$`\mathrm{II}_q(u, w) = -\operatorname{Hess} x^0(d\iota(u), d\iota(w)) / |dx^0_q| = \operatorname{Hess} \varphi(d\iota(u), d\iota(w)) / |\operatorname{grad} \varphi(q)|`
+for $`\varphi = -x^0`. -/
 theorem boundarySecondFundamentalForm_apply_of_mem_chart_source {α : M}
     {q : (𝓡∂ (n + 1)).boundary M} (hq : (q : M) ∈ (chartAt (EuclideanHalfSpace (n + 1)) α).source)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -230,8 +250,9 @@ theorem boundarySecondFundamentalForm_apply_of_mem_chart_source {α : M}
     inv_norm_mul_hessian_eq_neg_inner_outwardUnitNormal hq u w hW hWq hWt]
 
 
-/-- **The second fundamental form through a boundary defining function.** For a boundary defining
-function `ρ` on an open set containing `q ∈ ∂M`, `II_q(u, w) = -Hess ρ(dι u, dι w) / |dρ_q|`. -/
+/-- *The second fundamental form through a boundary defining function.* For a boundary defining
+function {lean}`ρ` on an open set containing $`q \in \partial M`,
+$`\mathrm{II}_q(u, w) = -\operatorname{Hess} \rho(d\iota(u), d\iota(w)) / |d\rho_q|`. -/
 theorem IsBoundaryDefiningFunctionOn.boundarySecondFundamentalForm_apply {ρ : M → ℝ} {U : Set M}
     (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : (𝓡∂ (n + 1)).boundary M} (hqU : (q : M) ∈ U)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -259,10 +280,12 @@ theorem IsBoundaryDefiningFunctionOn.boundarySecondFundamentalForm_apply {ρ : M
   ring
 
 
-/-- **The second fundamental form through an extension of the outward normal.** Let `N` be a
-vector field on `M`, differentiable at `q ∈ ∂M`, equal to the outward unit normal at the boundary
-points near `q`. Then `II_q(u, w) = ⟨∇_{dι u} N, dι w⟩`; with the inward normal `ν_in = -N` this
-is `-⟨∇_{dι u} ν_in, dι w⟩`. -/
+/-- *The second fundamental form through an extension of the outward normal.* Let {lean}`N` be a
+vector field on {lean}`M`, differentiable at $`q \in \partial M`, equal to the outward unit normal
+at the boundary points near {lean}`q`. Then
+$`\mathrm{II}_q(u, w) = \langle \nabla_{d\iota(u)} N, d\iota(w) \rangle`; with the inward normal
+$`\nu_{\mathrm{in}} = -N` this is
+$`-\langle \nabla_{d\iota(u)} \nu_{\mathrm{in}}, d\iota(w) \rangle`. -/
 theorem boundarySecondFundamentalForm_apply_eq_inner_of_eq_outwardUnitNormal
     (q : (𝓡∂ (n + 1)).boundary M) (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
     {N : (y : M) → TangentSpace (𝓡∂ (n + 1)) y} (hN : MDiffAt (T% N) (q : M))
@@ -290,9 +313,10 @@ theorem boundarySecondFundamentalForm_apply_eq_inner_of_eq_outwardUnitNormal
     ← hWq, ← hNν.self_of_nhds, real_inner_comm (N q)]
   linarith
 
-/-- **The inward normal reverses the sign of the second fundamental form.** For every vector
-field `N` on `M`, differentiable at `q ∈ ∂M` and equal to the inward unit normal at the boundary
-points near `q`, `⟨∇_{dι u} N, dι w⟩ = -II_q(u, w)`. -/
+/-- *The inward normal reverses the sign of the second fundamental form.* For every vector field
+{lean}`N` on {lean}`M`, differentiable at $`q \in \partial M` and equal to the inward unit normal at
+the boundary points near {lean}`q`,
+$`\langle \nabla_{d\iota(u)} N, d\iota(w) \rangle = -\mathrm{II}_q(u, w)`. -/
 theorem inner_leviCivitaConnection_of_eq_inwardUnitNormal
     (q : (𝓡∂ (n + 1)).boundary M) (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
     {N : (y : M) → TangentSpace (𝓡∂ (n + 1)) y} (hN : MDiffAt (T% N) (q : M))
@@ -322,8 +346,9 @@ omit [IsManifold (𝓡∂ (n + 1)) 2 M]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- The **induced metric** `h_q(u, w) = ⟨dι u, dι w⟩` on the tangent space of the boundary at
-`q ∈ ∂M`, as a bilinear form, where `ι : ∂M → M` is the inclusion. -/
+/-- The *induced metric* $`h_q(u, w) = \langle d\iota(u), d\iota(w) \rangle` on the tangent space of
+the boundary at $`q \in \partial M`, as a bilinear form, where $`\iota : \partial M \to M` is the
+inclusion. -/
 def boundaryInducedForm (q : (𝓡∂ (n + 1)).boundary M) :
     LinearMap.BilinForm ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :=
   (innerₗ (TangentSpace (𝓡∂ (n + 1)) (q : M))).compl₁₂
@@ -332,7 +357,7 @@ def boundaryInducedForm (q : (𝓡∂ (n + 1)).boundary M) :
     (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ (n + 1))
       (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) q).toLinearMap
 
-/-- The defining formula of `TauCeti.boundaryInducedForm`. -/
+/-- The defining formula of {name}`TauCeti.boundaryInducedForm`. -/
 theorem boundaryInducedForm_apply (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     boundaryInducedForm q u w =
@@ -352,14 +377,14 @@ theorem boundaryInducedForm_nondegenerate (q : (𝓡∂ (n + 1)).boundary M) :
     (boundaryInducedForm q).Nondegenerate :=
   nondegenerate_inner_comp (injective_mfderiv_subtypeVal_boundary q)
 
-/-- The induced metric is nonnegative on the diagonal: `h_q(u, u) ≥ 0`. -/
+/-- The induced metric is nonnegative on the diagonal: $`h_q(u, u) \ge 0`. -/
 theorem boundaryInducedForm_self_nonneg (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     0 ≤ boundaryInducedForm q u u := by
   rw [boundaryInducedForm_apply]
   exact real_inner_self_nonneg
 
-/-- The induced metric is positive on nonzero vectors: `h_q(u, u) > 0` for `u ≠ 0`, since the
+/-- The induced metric is positive on nonzero vectors: $`h_q(u, u) > 0` for $`u \ne 0`, since the
 differential of the inclusion is injective. -/
 theorem boundaryInducedForm_self_pos (q : (𝓡∂ (n + 1)).boundary M)
     {u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q} (hu : u ≠ 0) :
@@ -368,8 +393,8 @@ theorem boundaryInducedForm_self_pos (q : (𝓡∂ (n + 1)).boundary M)
   exact real_inner_self_pos.2 fun h ↦
     hu ((map_eq_zero_iff _ (injective_mfderiv_subtypeVal_boundary q)).1 h)
 
-/-- The induced metric is the inner product of `T_q∂M ⊆ T_qM`, transported along
-`TauCeti.boundaryTangentEquiv`. -/
+/-- The induced metric is the inner product of $`T_q\partial M \subseteq T_qM`, transported along
+{name}`TauCeti.boundaryTangentEquiv`. -/
 theorem boundaryInducedForm_eq_inner_boundaryTangentEquiv (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     boundaryInducedForm q u w = ⟪boundaryTangentEquiv q u, boundaryTangentEquiv q w⟫_ℝ := by

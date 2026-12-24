@@ -7,67 +7,76 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Gluing.Map
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unbroken continuation trajectories are dense
 
-Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁` on
-compact boundaryless manifolds `M` and `M'`, and `φ : M → M'` a smooth map which is Morse–Smale
-for `(X₀, X₁)` (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`). The continuation space
-`N(p, r)` along `φ` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is made of the pairs
-of a broken half-trajectory of `X₀` leaving `p` and a broken half-trajectory of `X₁` arriving at
-`r`, the end of the second being the image under `φ` of the end of the first. Its unbroken part is
-a copy of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`.
+Let $`X_0` and $`X_1` be Morse–Smale pseudo-gradients adapted to Morse functions $`f_0` and $`f_1`
+on compact boundaryless manifolds $`M` and $`M'`, and $`\varphi : M \to M'` a smooth map which is
+Morse–Smale for $`(X_0, X_1)` ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`). The
+continuation space $`N(p, r)` along $`\varphi`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is made of the pairs of a broken
+half-trajectory of $`X_0` leaving $`p` and a broken half-trajectory of $`X_1` arriving at $`r`, the
+end of the second being the image under $`\varphi` of the end of the first. Its unbroken part is a
+copy of $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`.
 
 This file proves that the unbroken part is dense, in every dimension, when the configurations are
 recorded on levels containing no critical point
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`):
-every broken configuration is a limit of unbroken ones. Along the identity of `M`, for a
-Morse–Smale pair `(X₀, X₁)` (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), this is
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.dense_compl_morseContinuationSpaceBoundary`.
-For countably many levels `N(p, r)` is also compact
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseContinuationSpace`), so it is
-then a compactification of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` by the broken configurations. This
-density is one ingredient of the hypothesis `hU`, that the interiors of the faces are dense in the
-boundary, of the existence theorem for representing continuation chain systems
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`), through which
-the continuation maps of DG Morse complexes
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`) are built from fundamental
-chains. The description of the faces as images of products of trajectory spaces and continuation
-spaces of lower dimension, and its combination with the density of the unbroken trajectories
-(`IsMorseSmale.closure_morseTrajectoryRecords`) that would give `hU`, are not proved here.
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`):
+every broken configuration is a limit of unbroken ones. Along the identity of $`M`, for a
+Morse–Smale pair $`(X_0, X_1)` ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), this is
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.dense_compl_morseContinuationSpaceBoundary`.
+For countably many levels $`N(p, r)` is also compact
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseContinuationSpace`), so it is
+then a compactification of $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` by the broken
+configurations. This density is one ingredient of the hypothesis hU, that the interiors of the faces
+are dense in the boundary, of the existence theorem for representing continuation chain systems
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`),
+through which the continuation maps of DG Morse complexes
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Continuation")}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`)
+are built from fundamental chains. The description of the faces as images of products of trajectory
+spaces and continuation spaces of lower dimension, and its combination with the density of the
+unbroken trajectories
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords)}`IsMorseSmale.closure_morseTrajectoryRecords`)
+that would give hU, are not proved here.
 
-A broken configuration consists of a chain `p = x 0, …, x k` of critical points of `f₀` joined by
-trajectories of `X₀`, a point `y` of `W^u_{X₀}(x k) ∩ φ⁻¹ W^s_{X₁}(x' l)`, and a chain
-`x' l, …, x' 0 = r` of critical points of `f₁` joined by trajectories of `X₁`. Its breaks are glued
-one at a time by the gluing theorems along `φ` at the source and at the target
-(`IsMorseSmaleMap.exists_seq_tendsto_broken`, in `TauCeti.Geometry.Manifold.Morse.Gluing.Map`),
-which produce points `w` of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` tending to `y` whose orbits under
-`X₀`, and those of their images `φ w` under `X₁`, pass near the components of the chains. Along
-these points the records on the levels converge
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`, applied to `X₀` at
-`w` and to `-X₁` at `φ w`), so the unbroken configurations they define converge to the broken
-one (`TauCeti.IsAdaptedPseudoGradient.tendsto_morseLatourCellOfMemUnstableSet_of_tendsto_broken`,
+A broken configuration consists of a chain $`p = x 0, \ldots, x k` of critical points of $`f_0`
+joined by trajectories of $`X_0`, a point $`y` of
+$`W^u_{X_0}(x k) \cap \varphi^{-1} W^s_{X_1}(x' l)`, and a chain $`x' l, \ldots, x' 0 = r` of
+critical points of $`f_1` joined by trajectories of $`X_1`. Its breaks are glued one at a time by
+the gluing theorems along $`\varphi` at the source and at the target
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_seq_tendsto_broken)}`IsMorseSmaleMap.exists_seq_tendsto_broken`,
+in {module}`TauCeti.Geometry.Manifold.Morse.Gluing.Map`), which produce points $`w` of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` tending to $`y` whose orbits under $`X_0`, and those
+of their images $`\varphi w` under $`X_1`, pass near the components of the chains. Along these
+points the records on the levels converge
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`, applied to
+$`X_0` at $`w` and to $`-X_1` at $`\varphi w`), so the unbroken configurations they define converge
+to the broken one
+({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_morseLatourCellOfMemUnstableSet_of_tendsto_broken`,
 shared with the density along a homotopy).
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.tendsto_morseLatourCellOfMemUnstableSet_of_tendsto_broken`:
-  along points tending to a pair of broken half-trajectories, the unbroken half-trajectories
-  ending at them converge to it.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_morseLatourCellOfMemUnstableSet_of_tendsto_broken`:
+  along points tending to a pair of broken half-trajectories, the unbroken half-trajectories ending
+  at them converge to it.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`:
   the unbroken configurations are dense in the continuation space along a smooth Morse–Smale map.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.dense_compl_morseContinuationSpaceBoundary`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.dense_compl_morseContinuationSpaceBoundary`:
   the same along the identity, for a Morse–Smale pair.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 6 (the spaces of
   continuation trajectories and their fundamental chains).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories) and Chapter 6 (invariance of Morse homology by
   continuation).
 -/
@@ -94,16 +103,17 @@ variable {f₀ : M → ℝ} {f₁ : M' → ℝ} {X₀ : (x : M) → TangentSpace
   {X₁ : (x : M') → TangentSpace 𝓘(ℝ, E') x} {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
   {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
 
-/-- **Broken convergence of pairs of half-trajectories.** Let `(y, w₀)` record a broken
-half-trajectory of `X₀` leaving `x 0`, with chain `x` and components `z j`, and `(y', w₁)` a broken
-half-trajectory of `-X₁` leaving `x' 0`, with chain `x'` and components `z' j`, on levels `c₀` and
-`c₁` containing no critical point of `f₀` and of `f₁`. Let `u a` be points of `W^u_{X₀}(x 0)`
-tending to `y` and `v a` points of `W^u_{-X₁}(x' 0)` tending to `y'`, such that the points of the
-orbits of the `u a` under `X₀` at the times `s j a` tend to the `z j`, and those of the orbits of
-the `v a` under `X₁` at the times `s' j a` tend to the `z' j`. Then the unbroken half-trajectories
-ending at `u a` and at `v a` converge to `(y, w₀)` and to `(y', w₁)` in the Latour cells. This is
-the convergence step of the density of the unbroken configurations, along a Morse–Smale map and
-along a Morse–Smale homotopy. -/
+/-- *Broken convergence of pairs of half-trajectories.* Let $`(y, w_0)` record a broken
+half-trajectory of {lean}`X₀` leaving {lean}`x 0`, with chain {lean}`x` and components $`z(j)`, and
+$`(y', w_1)` a broken half-trajectory of $`-X_1` leaving {lean}`x' 0`, with chain {lean}`x'` and
+components $`z'(j)`, on levels {lean}`c₀` and {lean}`c₁` containing no critical point of {lean}`f₀`
+and of {lean}`f₁`. Let $`u(a)` be points of $`W^u_{X_0}(x 0)` tending to {lean}`y` and $`v(a)`
+points of $`W^u_{-X_1}(x' 0)` tending to {lean}`y'`, such that the points of the orbits of the
+$`u(a)` under {lean}`X₀` at the times $`s(j, a)` tend to the $`z(j)`, and those of the orbits of the
+$`v(a)` under {lean}`X₁` at the times $`s'(j, a)` tend to the $`z'(j)`. Then the unbroken
+half-trajectories ending at $`u(a)` and at $`v(a)` converge to $`(y, w_0)` and to $`(y', w_1)` in
+the Latour cells. This is the convergence step of the density of the unbroken configurations, along
+a Morse–Smale map and along a Morse–Smale homotopy. -/
 theorem tendsto_morseLatourCellOfMemUnstableSet_of_tendsto_broken (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     {c₀ c₁ : ι → ℝ} (hreg₀ : ∀ i y, f₀ y = c₀ i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f₀ y ≠ 0)
     (hreg₁ : ∀ i y, f₁ y = c₁ i → mfderiv 𝓘(ℝ, E') 𝓘(ℝ) f₁ y ≠ 0)
@@ -152,12 +162,13 @@ variable {f₀ : M → ℝ} {f₁ : M' → ℝ} {X₀ : (x : M) → TangentSpace
   {X₁ : (x : M') → TangentSpace 𝓘(ℝ, E') x} {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
   {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {φ : C(M, M')}
 
-/-- **The unbroken continuation trajectories along a Morse–Smale map are dense.** Let `X₀` and
-`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁`, `φ` a smooth map
-which is Morse–Smale for `(X₀, X₁)`, and record the configurations on levels `c₀` and `c₁`
-containing no critical point of `f₀` and of `f₁` respectively. Then the unbroken configurations, a
-copy of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`, are dense in the continuation space `N(p, r)` along `φ`,
-in every dimension: every broken configuration is a limit of unbroken ones. -/
+/-- *The unbroken continuation trajectories along a Morse–Smale map are dense.* Let {lean}`X₀` and
+{lean}`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁`,
+{lean}`φ` a smooth map which is Morse–Smale for $`(X_0, X_1)`, and record the configurations on
+levels {lean}`c₀` and {lean}`c₁` containing no critical point of {lean}`f₀` and of {lean}`f₁`
+respectively. Then the unbroken configurations, a copy of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`, are dense in the continuation space $`N(p, r)` along
+{lean}`φ`, in every dimension: every broken configuration is a limit of unbroken ones. -/
 theorem dense_compl_morseContinuationSpaceBoundary (h : IsMorseSmaleMap hX₀ hX₁ φ)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ φ) {c₀ c₁ : ι → ℝ}
@@ -205,13 +216,15 @@ namespace IsMorseSmalePair
 variable {f₀ f₁ : M → ℝ} {X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
 
-/-- **The unbroken continuation trajectories are dense.** Let `(X₀, X₁)` be a Morse–Smale pair of
-Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁`, and record the
-configurations on levels `c₀` and `c₁` containing no critical point of `f₀` and of `f₁`
-respectively. Then the unbroken configurations, a copy of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, are dense in
-the continuation space `N(p, r)` along the identity, in every dimension: every broken configuration
-is a limit of unbroken ones. This is the case of the identity of
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`. -/
+/-- *The unbroken continuation trajectories are dense.* Let $`(X_0, X_1)` be a Morse–Smale pair of
+Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁`, and record the
+configurations on levels {lean}`c₀` and {lean}`c₁` containing no critical point of {lean}`f₀` and of
+{lean}`f₁` respectively. Then the unbroken configurations, a copy of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, are dense in the continuation space $`N(p, r)` along the
+identity, in every dimension: every broken configuration is a limit of unbroken ones. This is the
+case of the identity of
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.dense_compl_morseContinuationSpaceBoundary`.
+-/
 theorem dense_compl_morseContinuationSpaceBoundary (h : IsMorseSmalePair hX₀ hX₁)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {c₀ c₁ : ι → ℝ}

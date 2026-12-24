@@ -11,6 +11,8 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
 import TauCeti.Analysis.Calculus.IteratedFDeriv.PointwiseConvergence
 import TauCeti.Geometry.Manifold.ExtChartAt
 
+set_option doc.verso true
+
 /-!
 # Curvature convergence of metrics on a common coordinate domain
 
@@ -24,7 +26,7 @@ positive lower bound there, give a subsequence with this curvature convergence.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.6.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

@@ -7,38 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.UniversalCover
 public import TauCeti.Geometry.Manifold.Riemannian.Covering.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian universal cover
 
-Let `g` be a `C^n` Riemannian metric on a `C¹` manifold `M`, which is locally path-connected
-and semilocally simply connected (as every manifold is), and let `x₀ ∈ M`. The projection
-`p : UniversalCover x₀ → M` of the based-path universal cover, with the atlas pulled back along
-`p`, is a local diffeomorphism with invertible differential at every point. Hence
-the pullback `p^* g`, given by `(p^* g)(v, w) = g(dp v, dp w)`, is a `C^n` Riemannian metric on
-the universal cover (`Bundle.ContMDiffRiemannianMetric.universalCover`), and `p` is a local
-Riemannian isometry from `p^* g` to `g`
-(`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_universalCoverProj`).
-For a smooth metric on a smooth Hausdorff manifold, `p` also preserves scalar and sectional
-curvature
-(`Bundle.ContMDiffRiemannianMetric.scalarCurvature_universalCover`,
-`Bundle.ContMDiffRiemannianMetric.sectionalCurvature_universalCover`).
-For a smooth metric on a boundaryless manifold, geodesic completeness is equivalent at
-corresponding points
-(`Bundle.ContMDiffRiemannianMetric.isGeodesicallyCompleteAt_universalCover_iff`).
-If the model is boundaryless and the base is Hausdorff, geodesic completeness at the basepoint
-makes the induced Riemannian distance upstairs complete
-(`Bundle.ContMDiffRiemannianMetric.completeSpace_universalCover`).
+Let $`g` be a $`C^n` Riemannian metric on a $`C^1` manifold $`M`, which is locally path-connected
+and semilocally simply connected (as every manifold is), and let $`x_0 \in M`. The projection
+$`p \colon \operatorname{UniversalCover}(x_0) \to M` of the based-path universal cover, with the
+atlas pulled back along $`p`, is a local diffeomorphism with invertible differential at every point.
+Hence the pullback $`p^* g`, given by $`(p^* g)(v, w) = g(dp(v), dp(w))`, is a $`C^n` Riemannian
+metric on the universal cover ({forward}`Bundle.ContMDiffRiemannianMetric.universalCover`), and $`p`
+is a local Riemannian isometry from $`p^* g` to $`g`
+({forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_universalCoverProj`). For a
+smooth metric on a smooth Hausdorff manifold, $`p` also preserves scalar and sectional curvature
+({forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_universalCover`,
+{forward}`Bundle.ContMDiffRiemannianMetric.sectionalCurvature_universalCover`). For a smooth metric
+on a boundaryless manifold, geodesic completeness is equivalent at corresponding points
+({forward}`Bundle.ContMDiffRiemannianMetric.isGeodesicallyCompleteAt_universalCover_iff`). If the
+model is boundaryless and the base is Hausdorff, geodesic completeness at the basepoint makes the
+induced Riemannian distance upstairs complete
+({forward}`Bundle.ContMDiffRiemannianMetric.completeSpace_universalCover`).
 
-For a base metric supplied by `RiemannianBundle`, `open scoped TauCeti` installs the
-pullback bundle on `UniversalCover x₀`, together with its inherited continuity and `C^n`
-regularity. `TauCeti.UniversalCover.inner_tangentSpace` characterizes its inner product, and
-`TauCeti.UniversalCover.isLocalRiemannianIsometry_proj` gives the projection's local-isometry
-property with the base's original metric instance.
+For a base metric supplied by
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle`,
+{syntax command}`open scoped TauCeti` installs the pullback bundle on
+$`\operatorname{UniversalCover}(x_0)`, together with its inherited continuity and $`C^n` regularity.
+{forward}`TauCeti.UniversalCover.inner_tangentSpace` characterizes
+its inner product, and {forward}`TauCeti.UniversalCover.isLocalRiemannianIsometry_proj` gives the
+projection's local-isometry property with the base's original metric instance.
 
 ## References
 
-* John M. Lee, *Introduction to Riemannian Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Riemannian Manifolds_, second edition, Graduate Texts in
   Mathematics 176, Springer, 2018, Chapter 2 (Riemannian coverings), Chapter 6 (completeness)
   and Proposition 7.6.
 -/
@@ -62,8 +65,8 @@ section Metric
 
 variable [IsManifold I 1 M] {n : ℕ∞ω}
 
-/-- The pullback `p^* g` of a `C^n` Riemannian metric `g` on the base along the projection `p` of
-the universal cover: `(p^* g)(v, w) = g(dp v, dp w)`. -/
+/-- The pullback $`p^* g` of a $`C^n` Riemannian metric {lean}`g` on the base along the projection
+$`p` of the universal cover: $`(p^* g)(v, w) = g(dp(v), dp(w))`. -/
 noncomputable def universalCover
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (x₀ : M) :
     ContMDiffRiemannianMetric I n E (fun z : UniversalCover x₀ ↦ TangentSpace I z) :=
@@ -89,7 +92,7 @@ theorem universalCover_inner (g : ContMDiffRiemannianMetric I n E (fun x : M ↦
   exact g.pullback_inner _ _ _ z v w
 
 /-- The projection of the universal cover is a local Riemannian isometry from the pullback metric
-`p^* g` to `g`. -/
+$`p^* g` to {lean}`g`. -/
 theorem isLocalRiemannianIsometry_universalCoverProj
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (x₀ : M) :
     letI : RiemannianBundle (fun z : UniversalCover x₀ ↦ TangentSpace I z) :=
@@ -156,8 +159,8 @@ end Completeness
 
 variable [T2Space M] [IsManifold I ∞ M]
 
-/-- The scalar curvature of the pullback metric on the universal cover at `z` is the scalar
-curvature of the base metric at the projection of `z`. -/
+/-- The scalar curvature of the pullback metric on the universal cover at {lean}`z` is the scalar
+curvature of the base metric at the projection of {lean}`z`. -/
 @[simp]
 theorem scalarCurvature_universalCover
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -167,8 +170,8 @@ theorem scalarCurvature_universalCover
   exact g.scalarCurvature_pullback_of_isInvertible _ (isInvertible_mfderiv_proj (I := I)) z
 
 /-- The sectional curvature of the pullback metric on the universal cover on the plane spanned by
-`u, v` at `z` is the sectional curvature of the base metric on the plane spanned by their images
-under the differential of the projection. -/
+$`u, v` at {lean}`z` is the sectional curvature of the base metric on the plane spanned by their
+images under the differential of the projection. -/
 theorem sectionalCurvature_universalCover
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (z : UniversalCover x₀) (u v : TangentSpace I z) :
@@ -195,7 +198,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 /-- The universal cover inherits the base metric by pullback along the projection differential.
-Use `open scoped TauCeti` to install this Riemannian bundle. -/
+Use {syntax command}`open scoped TauCeti` to install this Riemannian bundle. -/
 @[instance_reducible]
 noncomputable def instRiemannianBundle (x₀ : M) :
     RiemannianBundle (fun z : UniversalCover x₀ ↦ TangentSpace I z) :=
@@ -226,7 +229,7 @@ theorem inner_tangentSpace (x₀ : M) (z : UniversalCover x₀) (v w : TangentSp
 
 variable [FiniteDimensional ℝ E] [IsManifold I 1 M]
 
-/-- The inherited Riemannian bundle is as `C^n` as the base bundle. -/
+/-- The inherited Riemannian bundle is as $`C^n` as the base bundle. -/
 theorem instIsContMDiffRiemannianBundle {n : ℕ∞ω}
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] (x₀ : M) :
     IsContMDiffRiemannianBundle I n E (fun z : UniversalCover x₀ ↦ TangentSpace I z) := by

@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curve.Ramp.Length
 import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 
+set_option doc.verso true
+
 /-!
 # Positive slope of degree-one ramp graphs
 
 The slope of a ramp is the radius divided by its speed in the ramp metric. At a
 differentiability point of the loop, this equals the circle speed divided by the product speed.
-For the canonical graph of a `C¹` loop, the slope is positive and continuous. Its angular
+For the canonical graph of a $`C^1` loop, the slope is positive and continuous. Its angular
 periodicity gives a positive lower bound on the whole real line.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definition 19.12
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definition 19.12
   and Lemma 19.17.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -73,7 +75,7 @@ theorem circleRampSlope_pos_le_one
   rw [circleRampSlope_def]
   exact ⟨div_pos hr hpos, (div_le_one hpos).2 h⟩
 
-/-- The slope of a `C¹` ramp graph is continuous. -/
+/-- The slope of a $`C^1` ramp graph is continuous. -/
 theorem continuous_circleRampSlope
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hr : 0 < r) (hγ : ContMDiff (𝓡 1) I 1 γ) :
@@ -101,7 +103,7 @@ theorem periodic_circleRampSlope
   exact congrArg (fun v ↦ r / v) (norm_tangentSpace_congr (I := (𝓡 1).prod I)
     (h t) h.curveVelocity_add)
 
-/-- The slope of the ramp graph of a `C¹` loop has a uniform positive lower bound. -/
+/-- The slope of the ramp graph of a $`C^1` loop has a uniform positive lower bound. -/
 theorem exists_pos_le_circleRampSlope
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hr : 0 < r) (hγ : ContMDiff (𝓡 1) I 1 γ) :

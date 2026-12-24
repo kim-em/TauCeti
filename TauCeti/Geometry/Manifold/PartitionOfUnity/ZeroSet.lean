@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions with a prescribed zero set below a positive function
 
 On a Hausdorff σ-compact manifold over a finite-dimensional real model with corners, every closed
-set `C` is the zero set of a smooth nonnegative function lying strictly below any prescribed
-continuous positive function `ε` (`IsClosed.exists_contMDiff_nonneg_lt_and_eq_zero_iff`). It is
-Mathlib's cutoff `exists_contMDiff_zero_iff_one_iff_of_isClosed`, with values in `[0, 1]` and
-zero set `C`, multiplied by a smooth function with values in `(0, ε)`, which exists by
-`exists_contMDiffMap_forall_mem_convex_of_local_const`.
+set $`C` is the zero set of a smooth nonnegative function lying strictly below any prescribed
+continuous positive function $`\varepsilon`
+({forward}`IsClosed.exists_contMDiff_nonneg_lt_and_eq_zero_iff`). It is Mathlib's cutoff
+{name}`exists_contMDiff_zero_iff_one_iff_of_isClosed`, with values in $`[0, 1]` and zero set $`C`,
+multiplied by a smooth function with values in $`(0, \varepsilon)`, which exists by
+{name}`exists_contMDiffMap_forall_mem_convex_of_local_const`.
 
-Such a cutoff `β` keeps a relative perturbation `x ↦ f x + β x • p` of a map `f` into a normed
-space within `ε` of `f` for every `‖p‖ ≤ 1`, also when the manifold is not compact, while leaving
-`f` unchanged exactly on `C`.
+Such a cutoff $`\beta` keeps a relative perturbation $`x \mapsto f x + \beta x \cdot p` of a map
+$`f` into a normed space within $`\varepsilon` of $`f` for every $`\|p\| \le 1`, also when the
+manifold is not compact, while leaving $`f` unchanged exactly on $`C`.
 -/
 
 public section
@@ -32,10 +36,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-/-- **A smooth function with prescribed zero set below a positive function.** On a Hausdorff
-σ-compact manifold over a finite-dimensional real model with corners, for a closed set `C` and a
-continuous function `ε > 0`, there is a `C^n` function `β` with `0 ≤ β x < ε x` for every `x`,
-vanishing exactly on `C`. -/
+/-- *A smooth function with prescribed zero set below a positive function.* On a Hausdorff σ-compact
+manifold over a finite-dimensional real model with corners, for a closed set {lean}`C` and a
+continuous function $`\varepsilon > 0`, there is a $`C^n` function $`\beta` with
+$`0 \le \beta x < \varepsilon x` for every $`x`, vanishing exactly on {lean}`C`. -/
 theorem IsClosed.exists_contMDiff_nonneg_lt_and_eq_zero_iff (n : ℕ∞) {C : Set M} (hC : IsClosed C)
     {ε : M → ℝ} (hε : Continuous ε) (hε_pos : ∀ x, 0 < ε x) :
     ∃ β : M → ℝ, CMDiff n β ∧ (∀ x, 0 ≤ β x) ∧ (∀ x, β x < ε x) ∧ ∀ x, β x = 0 ↔ x ∈ C := by

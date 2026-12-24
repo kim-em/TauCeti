@@ -10,35 +10,41 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curve.OrientedNormal
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import Mathlib.Basic.Sign.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrization of signed geodesic curvature
 
 The geodesic curvature relative to a chosen normal field is invariant under regular
 reparametrization. The chain rule for the covariant acceleration gives
-`D_t (γ ∘ φ)' = φ'' γ' + (φ')² D_t γ'`. The first term is orthogonal to the chosen normal,
-and the factor `(φ')²` in the second term cancels the same factor in the squared speed.
-This statement holds in any dimension and also at points where the velocity of `γ` vanishes.
+$`D_t (\gamma \circ \varphi)' = \varphi'' \gamma' + (\varphi')^2 D_t \gamma'`. The first term is
+orthogonal to the chosen normal, and the factor $`(\varphi')^2` in the second term cancels the same
+factor in the squared speed. This statement holds in any dimension and also at points where the
+velocity of $`\gamma` vanishes.
 
 On an oriented surface, an orientation-preserving regular reparametrization preserves signed
-geodesic curvature relative to the oriented unit normal, while an orientation-reversing one
-negates it. In particular, the affine parameter reflection `r ↦ γ (d - r)` negates this curvature
-without any regularity assumption on the original curve.
+geodesic curvature relative to the oriented unit normal, while an orientation-reversing one negates
+it. In particular, the affine parameter reflection $`r \mapsto \gamma (d - r)` negates this
+curvature without any regularity assumption on the original curve.
 
 ## Main results
 
-* `TauCeti.Manifold.geodesicCurvature_comp`: invariance relative to a transported normal field.
-* `TauCeti.Manifold.geodesicCurvature_orientedUnitNormal_comp`: the sign law for a general
+* {forward}`TauCeti.Manifold.geodesicCurvature_comp`: invariance relative to a transported normal
+  field.
+* {forward}`TauCeti.Manifold.geodesicCurvature_orientedUnitNormal_comp`: the sign law for a general
   reparametrization, including at zero derivative.
-* `TauCeti.Manifold.geodesicCurvature_orientedUnitNormal_mul_norm_curveVelocity_comp`:
+* {forward}`TauCeti.Manifold.geodesicCurvature_orientedUnitNormal_mul_norm_curveVelocity_comp`:
   the corresponding transformation of signed curvature multiplied by speed.
-* `Filter.EventuallyEq.geodesicCurvature_orientedUnitNormal_eq`: locality of signed curvature.
-* `TauCeti.Manifold.geodesicCurvature_orientedUnitNormal_comp_const_sub`: reflecting a curve
-  changes the sign of its curvature relative to the oriented unit normal.
+* {forward}`Filter.EventuallyEq.geodesicCurvature_orientedUnitNormal_eq`: locality of signed
+  curvature.
+* {forward}`TauCeti.Manifold.geodesicCurvature_orientedUnitNormal_comp_const_sub`: reflecting a
+  curve changes the sign of its curvature relative to the oriented unit normal.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 9.
 -/
 
@@ -151,8 +157,8 @@ theorem geodesicCurvature_orientedUnitNormal_comp_of_deriv_neg (o : Orientation 
   rw [geodesicCurvature_orientedUnitNormal_comp o hγ hφ]
   simp [hφ₀]
 
-/-- Reflecting the parameter via `r ↦ γ (d - r)` negates signed geodesic curvature relative to
-the oriented unit normal, without any regularity assumption on the original curve. -/
+/-- Reflecting the parameter via $`r \mapsto \gamma (d - r)` negates signed geodesic curvature
+relative to the oriented unit normal, without any regularity assumption on the original curve. -/
 theorem geodesicCurvature_orientedUnitNormal_comp_const_sub
     (o : Orientation I M (Fin 2)) (γ : ℝ → M) (d t : ℝ) :
     geodesicCurvature (fun r ↦ γ (d - r))

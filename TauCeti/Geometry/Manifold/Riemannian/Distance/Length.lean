@@ -8,21 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Riemannian distance and length
 
 The real intrinsic distance between the endpoints of a continuously differentiable curve is
-bounded by its real length. For curves continuous on the closed interval and `C¹` in its
+bounded by its real length. For curves continuous on the closed interval and $`C^1` in its
 interior, the extended distance is bounded by the integral of the speed when it is integrable.
 
 ## Main results
 
-* `TauCeti.Manifold.toReal_riemannianEDist_le_toReal_pathELength`: the real distance between
-  the endpoints of a `C¹` curve is bounded by its real length.
-* `TauCeti.IsRiemannianManifold.edist_le_ofReal_integral_norm_curveVelocity`: the endpoint distance
-  is bounded by the speed integral for a continuous curve that is `C¹` in the interval interior.
-* `TauCeti.Manifold.dist_eq_sub_of_norm_curveVelocity_eq_one`: every ordered subinterval of
+* {forward}`TauCeti.Manifold.toReal_riemannianEDist_le_toReal_pathELength`: the real distance
+  between the endpoints of a $`C^1` curve is bounded by its real length.
+* {forward}`TauCeti.IsRiemannianManifold.edist_le_ofReal_integral_norm_curveVelocity`: the endpoint
+  distance is bounded by the speed integral for a continuous curve that is $`C^1` in the interval
+  interior.
+* {forward}`TauCeti.Manifold.dist_eq_sub_of_norm_curveVelocity_eq_one`: every ordered subinterval of
   a distance-realizing unit-speed segment realizes distance.
 
 ## References
@@ -43,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The real intrinsic distance between the endpoints of a `C¹` curve is at most
+/-- The real intrinsic distance between the endpoints of a $`C^1` curve is at most
 its real length on an ordered closed interval. -/
 theorem toReal_riemannianEDist_le_toReal_pathELength [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -100,7 +104,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- A continuous curve that is `C¹` on the open interval and has integrable speed has endpoint
+/-- A continuous curve that is $`C^1` on the open interval and has integrable speed has endpoint
 distance at most the speed integral. -/
 theorem edist_le_ofReal_integral_norm_curveVelocity {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContinuousOn γ (Icc a b)) (hreg : ContMDiffOn 𝓘(ℝ) I 1 γ (Ioo a b))

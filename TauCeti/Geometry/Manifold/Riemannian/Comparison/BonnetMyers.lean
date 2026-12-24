@@ -13,30 +13,37 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Squares
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.Variation
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ParallelFrame
 import TauCeti.Geometry.Manifold.Riemannian.SecondVariation.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bonnet–Myers comparison theorem
 
-On a complete Riemannian manifold of dimension `n ≥ 2`, the lower bound
-`Ric ≥ (n - 1) κ g` with `κ > 0` implies that the distance between any two
-points and the diameter of the manifold are at most `π / √κ`, and that the
+On a complete Riemannian manifold of dimension $`n \ge 2`, the lower bound
+$`\operatorname{Ric} \ge (n - 1) \kappa g` with $`\kappa > 0` implies that the distance between any
+two points and the diameter of the manifold are at most $`\pi / \sqrt{\kappa}`, and that the
 manifold is compact. The proof uses sine test fields in the second variation of length.
 
 ## Main results
 
-* `IsGeodesicCurve.le_finrank_sub_one_of_le_ricciTensor`: a uniform lower bound of
-  Ricci curvature on the velocity of a positive-speed minimizing geodesic on
-  `[0, π]` is at most `n - 1`.
-* `div_pos_and_le_ricciTensor_of_pos_mul_norm_sq_le_ricciTensor`: positivity of
-  `λ / (n - 1)` and the Ricci bound with that normalized constant.
-* `dist_le_pi_div_sqrt_of_le_ricciTensor`: the sharp pairwise distance bound.
-* `dist_le_pi_mul_sqrt_of_pos_mul_norm_sq_le_ricciTensor`: the distance bound from `Ric ≥ λ g`.
-* `diam_le_pi_div_sqrt_of_le_ricciTensor`: the sharp diameter bound.
-* `compactSpace_of_le_ricciTensor`: compactness under the Bonnet–Myers hypotheses.
+* {forward (full := TauCeti.Manifold.IsGeodesicCurve.le_finrank_sub_one_of_le_ricciTensor)}`IsGeodesicCurve.le_finrank_sub_one_of_le_ricciTensor`:
+  a uniform lower bound of Ricci curvature on the velocity of a positive-speed minimizing geodesic
+  on $`[0, \pi]` is at most $`n - 1`.
+* {forward (full := TauCeti.Manifold.div_pos_and_le_ricciTensor_of_pos_mul_norm_sq_le_ricciTensor)}`div_pos_and_le_ricciTensor_of_pos_mul_norm_sq_le_ricciTensor`:
+  positivity of $`\lambda / (n - 1)` and the Ricci bound with that normalized constant.
+* {forward (full := TauCeti.Manifold.dist_le_pi_div_sqrt_of_le_ricciTensor)}`dist_le_pi_div_sqrt_of_le_ricciTensor`:
+  the sharp pairwise distance bound.
+* {forward (full := TauCeti.Manifold.dist_le_pi_mul_sqrt_of_pos_mul_norm_sq_le_ricciTensor)}`dist_le_pi_mul_sqrt_of_pos_mul_norm_sq_le_ricciTensor`:
+  the distance bound from $`\operatorname{Ric} \ge \lambda g`.
+* {forward (full := TauCeti.Manifold.diam_le_pi_div_sqrt_of_le_ricciTensor)}`diam_le_pi_div_sqrt_of_le_ricciTensor`:
+  the sharp diameter bound.
+* {forward (full := TauCeti.Manifold.compactSpace_of_le_ricciTensor)}`compactSpace_of_le_ricciTensor`:
+  compactness under the Bonnet–Myers hypotheses.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, Theorem 6.2.22.
+* P. Petersen, _Riemannian Geometry_, Theorem 6.2.22.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -54,8 +61,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- In dimension at least two, a positive lower bound `Ric ≥ λ g` gives the
-normalized bound `Ric ≥ (n - 1) κ g` with positive `κ = λ / (n - 1)`. -/
+/-- In dimension at least two, a positive lower bound $`\operatorname{Ric} \ge \lambda g` gives the
+normalized bound $`\operatorname{Ric} \ge (n - 1) \kappa g` with positive
+$`\kappa = \lambda / (n - 1)`. -/
 theorem div_pos_and_le_ricciTensor_of_pos_mul_norm_sq_le_ricciTensor {ricciBound : ℝ}
     (hbound : 0 < ricciBound) (hdim : 1 < Module.finrank ℝ E)
     (hRic : ∀ p (v : TangentSpace I p), ricciBound * ‖v‖ ^ 2 ≤
@@ -136,7 +144,7 @@ private theorem sum_sin_normal_indexFormIntegrand {ι : Type*} [Fintype ι]
 
 variable [I.Boundaryless] [IsRiemannianManifold I M]
 
-/-- A geodesic of constant positive speed minimizing on `[0, π]` bounds the
+/-- A geodesic of constant positive speed minimizing on $`[0, \pi]` bounds the
 Ricci curvature on its velocity by the number of normal directions, in the sense
 that every uniform lower bound along the segment is at most this number. -/
 theorem IsGeodesicCurve.le_finrank_sub_one_of_le_ricciTensor (hγ : IsGeodesicCurve I γ)
@@ -223,8 +231,9 @@ theorem dist_le_pi_div_sqrt_of_le_ricciTensor {κ : ℝ} (hκ : 0 < κ)
       field_simp
     _ ≤ Real.pi := by linarith [mul_le_mul_of_nonneg_right hCsqrt Real.pi_pos.le]
 
-/-- If `Ric ≥ λ g` for a positive `λ`, the distance between any two points of a
-complete Riemannian manifold of dimension `n ≥ 2` is at most `π * √((n - 1) / λ)`. -/
+/-- If $`\operatorname{Ric} \ge \lambda g` for a positive $`\lambda`, the distance between any two
+points of a complete Riemannian manifold of dimension $`n \ge 2` is at most
+$`\pi \sqrt{(n - 1) / \lambda}`. -/
 theorem dist_le_pi_mul_sqrt_of_pos_mul_norm_sq_le_ricciTensor {ricciBound : ℝ}
     (hbound : 0 < ricciBound) (hdim : 1 < Module.finrank ℝ E)
     (hRic : ∀ p (v : TangentSpace I p), ricciBound * ‖v‖ ^ 2 ≤
@@ -265,8 +274,8 @@ theorem compactSpace_of_pos_mul_norm_sq_le_ricciTensor {ricciBound : ℝ}
     div_pos_and_le_ricciTensor_of_pos_mul_norm_sq_le_ricciTensor hbound hdim hRic
   exact compactSpace_of_le_ricciTensor (I := I) hκ hdim hRic'
 
-/-- A complete manifold of dimension `n ≥ 2` with `Ric ≥ (n - 1) κ g` and `κ > 0`
-has diameter at most `π / √κ`. -/
+/-- A complete manifold of dimension $`n \ge 2` with $`\operatorname{Ric} \ge (n - 1) \kappa g` and
+$`\kappa > 0` has diameter at most $`\pi / \sqrt{\kappa}`. -/
 theorem diam_le_pi_div_sqrt_of_le_ricciTensor {κ : ℝ} (hκ : 0 < κ)
     (hdim : 1 < Module.finrank ℝ E)
     (hRic : ∀ p (v : TangentSpace I p), ((Module.finrank ℝ E : ℝ) - 1) * κ * ‖v‖ ^ 2 ≤
@@ -275,8 +284,8 @@ theorem diam_le_pi_div_sqrt_of_le_ricciTensor {κ : ℝ} (hκ : 0 < κ)
   Metric.diam_le_of_forall_dist_le (by positivity) fun p _ q _ ↦
     dist_le_pi_div_sqrt_of_le_ricciTensor (I := I) hκ hdim hRic p q
 
-/-- A complete Riemannian manifold of dimension `n ≥ 2` with `Ric ≥ λ g`
-and `λ > 0` has diameter at most `π * √((n - 1) / λ)`. -/
+/-- A complete Riemannian manifold of dimension $`n \ge 2` with $`\operatorname{Ric} \ge \lambda g`
+and $`\lambda > 0` has diameter at most $`\pi \sqrt{(n - 1) / \lambda}`. -/
 theorem diam_le_pi_mul_sqrt_of_pos_mul_norm_sq_le_ricciTensor {ricciBound : ℝ}
     (hbound : 0 < ricciBound) (hdim : 1 < Module.finrank ℝ E)
     (hRic : ∀ p (v : TangentSpace I p), ricciBound * ‖v‖ ^ 2 ≤

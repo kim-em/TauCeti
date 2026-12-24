@@ -11,82 +11,93 @@ public import TauCeti.Topology.PathSpace.Moore.Comparison.FreeLoop
 import TauCeti.AlgebraicTopology.UniversalCover.Torus.LoopSpace
 import TauCeti.Topology.Covering.Convex
 import TauCeti.Topology.PathSpace.Moore.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free loop space of the flat circle from its broken-geodesic approximation
 
-The free loop space `𝓛S¹` of the flat circle `S¹ = ℝ / ℤ` (`TauCeti.FlatTorus 1`) is approximated
-by the closed broken geodesics `geoⁿ : 𝓛ⁿS¹ → 𝓛S¹` through the tuples of Abouzaid's distance cuts
-`𝓛ⁿS¹ = {q ∈ (S¹)ⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ}` (`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`).
-The path components of the cuts are indexed by the winding numbers of their tuples
-(`TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`). This file identifies these winding
-numbers on the free loops, and shows that they index the path components of `𝓛S¹`, compatibly
-with the broken geodesics and the maps of the sequence of cuts.
+The free loop space $`\mathcal{L}S^1` of the flat circle $`S^1 = \mathbb{R} / \mathbb{Z}`
+({lean}`TauCeti.FlatTorus 1`) is approximated by the closed broken geodesics
+$`\operatorname{geo}^n : \mathcal{L}^nS^1 \to \mathcal{L}S^1` through the tuples of Abouzaid's
+distance cuts $`\mathcal{L}^nS^1 = \{q \in (S^1)^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i\}`
+({name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`). The path components of the cuts are
+indexed by the winding numbers of their tuples
+({name}`TauCeti.FlatTorus.cyclicDistanceCutZerothHomotopyEquiv`). This file identifies these winding
+numbers on the free loops, and shows that they index the path components of $`\mathcal{L}S^1`,
+compatibly with the broken geodesics and the maps of the sequence of cuts.
 
-* **The winding number of a tuple is that of its broken geodesic.** Let `π : ℝ → S¹` be the
-  projection (`TauCeti.FlatTorus.circleMk`). Every Moore path of `S¹` lifts through `π`
-  (`IsCoveringMap.mooreLiftingFunction`), and when every cut-off is below `1 / 2` every
-  lift `Γ` of the closed broken geodesic `geoⁿ(q)`, a loop of duration `L`, has displacement
-  `Γ(L) - Γ(0)` equal to the winding number `k` of `q`
-  (`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq`). Indeed on each arc
-  the loop stays within `1 / 2` of the vertex it leaves, where `π` is isometric, so the lift runs
-  through the vertices of a lift of `q` of winding number `k`.
-* **The winding number is compatible with the sequence of cuts**: repeating the first vertex,
-  the map `𝓛ⁿS¹ → 𝓛ⁿ⁺¹S¹` of the approximation, keeps it
-  (`TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutFunctor_map`).
-* **The path components of `𝓛S¹` are indexed by the winding numbers**
-  (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv`). Every free loop is joined to a broken
-  geodesic, and two broken geodesics joined in `𝓛S¹` come from tuples joined in a later cut
-  (`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic_of_compactSpace`,
-  `TauCeti.Manifold.exists_cyclicDistanceCutFunctor_map_comp_homotopic`, applied to maps out of a
-  point, as `TauCeti.Manifold.exists_joined_cyclicDistanceCutBrokenGeodesic` and
-  `TauCeti.Manifold.exists_joined_cyclicDistanceCutFunctor_map`). So the component of `geoⁿ(q)` is
-  determined by the winding number of `q`, and every integer occurs once the cut-offs add up to
-  more than its absolute value. Read informally, this is the colimit of the components of the
-  cuts, in which the component of winding number `k` of `𝓛ⁿS¹` maps to the component of winding
-  number `k` of `𝓛ⁿ⁺¹S¹`; no colimit over the cuts is formalized here.
-* **The index of a component is the winding number of each of its loops.** The loops along a path
-  in `𝓛S¹` lift together to `ℝ`, so joined free loops have lifts with the same displacement
-  (`TauCeti.FlatTorus.sub_eq_sub_of_joined`). Hence the component of every free loop `γ` is
-  indexed by the displacement of its lifts
-  (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk_eq_sub`), and the equivalence does not
-  depend on the cut-offs
-  (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_eq_mooreFreeLoopZerothHomotopyEquiv`).
-* **Each path component is homotopy equivalent to the circle**
-  (`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`), through evaluation at the base
-  point. The flat circle is homeomorphic to the unit circle `Circle`
-  (`TauCeti.FlatTorus.homeomorphCircle`), a topological group whose contractible loops at `1` form
-  a contractible space, and every path component of the free loop space of such a group is
-  homotopy equivalent to the group (`TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`).
-  So `𝓛S¹` has one path component for each winding number, each homotopy equivalent to `S¹`.
+* *The winding number of a tuple is that of its broken geodesic.* Let $`\pi : \mathbb{R} \to S^1` be
+  the projection ({name}`TauCeti.FlatTorus.circleMk`). Every Moore path of $`S^1` lifts through
+  $`\pi` ({name}`IsCoveringMap.mooreLiftingFunction`), and when every cut-off is below $`1 / 2`
+  every lift $`\Gamma` of the closed broken geodesic $`\operatorname{geo}^n(q)`, a loop of duration
+  $`L`, has displacement $`\Gamma(L) - \Gamma(0)` equal to the winding number $`k` of $`q`
+  ({forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq`). Indeed on each
+  arc the loop stays within $`1 / 2` of the vertex it leaves, where $`\pi` is isometric, so the lift
+  runs through the vertices of a lift of $`q` of winding number $`k`.
+* *The winding number is compatible with the sequence of cuts*: repeating the first vertex,
+  the map $`\mathcal{L}^nS^1 \to \mathcal{L}^{n+1}S^1` of the approximation, keeps it
+  ({name}`TauCeti.FlatTorus.cyclicDistanceCutWinding_cyclicDistanceCutFunctor_map`).
+* *The path components of $`\mathcal{L}S^1` are indexed by the winding numbers*
+  ({forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv`). Every free loop is joined to a
+  broken geodesic, and two broken geodesics joined in $`\mathcal{L}S^1` come from tuples joined in a
+  later cut
+  ({name}`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic_of_compactSpace`,
+  {name}`TauCeti.Manifold.exists_cyclicDistanceCutFunctor_map_comp_homotopic`, applied to maps out
+  of a point, as {name}`TauCeti.Manifold.exists_joined_cyclicDistanceCutBrokenGeodesic` and
+  {name}`TauCeti.Manifold.exists_joined_cyclicDistanceCutFunctor_map`). So the component of
+  $`\operatorname{geo}^n(q)` is determined by the winding number of $`q`, and every integer occurs
+  once the cut-offs add up to more than its absolute value. Read informally, this is the colimit of
+  the components of the cuts, in which the component of winding number $`k` of $`\mathcal{L}^nS^1`
+  maps to the component of winding number $`k` of $`\mathcal{L}^{n+1}S^1`; no colimit over the cuts
+  is formalized here.
+* *The index of a component is the winding number of each of its loops.* The loops along a path in
+  $`\mathcal{L}S^1` lift together to $`\mathbb{R}`, so joined free loops have lifts with the same
+  displacement ({forward}`TauCeti.FlatTorus.sub_eq_sub_of_joined`). Hence the component of every
+  free loop $`\gamma` is indexed by the displacement of its lifts
+  ({forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk_eq_sub`), and the equivalence
+  does not depend on the cut-offs
+  ({forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_eq_mooreFreeLoopZerothHomotopyEquiv`).
+* *Each path component is homotopy equivalent to the circle*
+  ({forward}`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`), through evaluation at the
+  base point. The flat circle is homeomorphic to the unit circle {name}`Circle`
+  ({name}`TauCeti.FlatTorus.homeomorphCircle`), a topological group whose contractible loops at $`1`
+  form a contractible space, and every path component of the free loop space of such a group is
+  homotopy equivalent to the group
+  ({name}`TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`). So $`\mathcal{L}S^1` has one
+  path component for each winding number, each homotopy equivalent to $`S^1`.
 
-For the unit circle `Circle` of `ℂ` the same components are read off from the degree of a loop
-(`Circle.mooreFreeLoopComponentsEquivInt`); here they come from the finite-dimensional
-approximation through which Morse homology of the free loop space is defined.
+For the unit circle {name}`Circle` of $`\mathbb{C}` the same components are read off from the degree
+of a loop
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Circle.FreeLoop.Basic")}`Circle.mooreFreeLoopComponentsEquivInt`);
+here they come from the finite-dimensional approximation through which Morse homology of the free
+loop space is defined.
 
 ## Main results
 
-* `TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq`: the winding number of a
-  tuple of the cut is the displacement of every lift of its broken geodesic.
-* `TauCeti.FlatTorus.sub_eq_sub_of_joined`: joined free loops have lifts with the same
+* {forward}`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq`: the winding
+  number of a tuple of the cut is the displacement of every lift of its broken geodesic.
+* {forward}`TauCeti.FlatTorus.sub_eq_sub_of_joined`: joined free loops have lifts with the same
   displacement.
-* `TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv`: the path components of the free loop
-  space of the flat circle are indexed by the integers, the component of `geoⁿ(q)` by the winding
-  number of `q` (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk`), and the component of
-  every free loop by the displacement of its lifts
-  (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk_eq_sub`), whatever the cut-offs
-  (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_eq_mooreFreeLoopZerothHomotopyEquiv`).
-* `TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`: every path component of the free
-  loop space of the flat circle is homotopy equivalent to the circle, through evaluation at the
+* {forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv`: the path components of the free
+  loop space of the flat circle are indexed by the integers, the component of
+  $`\operatorname{geo}^n(q)` by the winding number of $`q`
+  ({forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk`), and the component of every
+  free loop by the displacement of its lifts
+  ({forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk_eq_sub`), whatever the cut-offs
+  ({forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_eq_mooreFreeLoopZerothHomotopyEquiv`).
+* {forward}`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv`: every path component of the
+  free loop space of the flat circle is homotopy equivalent to the circle, through evaluation at the
   base point.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.1 (lifts of paths in the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.1 (lifts of paths in the
   circle).
 -/
 
@@ -103,8 +114,9 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
 /-! ### The winding number of a free loop -/
 
-/-- A path `p` of free loops of the flat circle lifts to `ℝ` as a whole: there is a continuous
-`Λ` on `[0, 1] × ℝ≥0` with `Λ (u, ·)` a lift of the loop `p u`. -/
+/-- A path {lean}`p` of free loops of the flat circle lifts to $`\mathbb{R}` as a whole: there is a
+continuous $`\Lambda` on $`[0, 1] \times \mathbb{R}\ge0` with $`\Lambda (u, \cdot)` a lift of the
+loop $`p(u)`. -/
 private theorem exists_lift_path {γ γ' : MooreFreeLoopSpace (FlatTorus 1)} (p : Path γ γ') :
     ∃ Λ : C(unitInterval × ℝ≥0, ℝ), ∀ u t, circleMk (Λ (u, t)) = (p u).toMoorePath t := by
   have hg : Continuous fun x : ℝ × ℝ ↦ (p.extend x.1).toMoorePath x.2.toNNReal :=
@@ -123,8 +135,8 @@ private theorem exists_lift_path {γ γ' : MooreFreeLoopSpace (FlatTorus 1)} (p 
   simp only [Function.comp_apply, Real.toNNReal_coe, Path.extend_extends'] at h
   exact h
 
-/-- A Moore path of the flat circle lifts to `ℝ`, by the lifting function of the covering
-`π : ℝ → S¹` on Moore paths. -/
+/-- A Moore path of the flat circle lifts to $`\mathbb{R}`, by the lifting function of the covering
+$`\pi : \mathbb{R} \to S^1` on Moore paths. -/
 private theorem exists_circleMk_comp_eq_toMoorePath (γ : MoorePath (FlatTorus 1)) :
     ∃ Γ : C(ℝ≥0, ℝ), circleMk ∘ Γ = γ := by
   obtain ⟨s, hs⟩ := circleMk_surjective γ.source
@@ -132,9 +144,9 @@ private theorem exists_circleMk_comp_eq_toMoorePath (γ : MoorePath (FlatTorus 1
   exact ⟨(isCoveringMap_circleMkMap.mooreLiftingFunction.lift s γ hs.symm).toContinuousMap,
     funext fun t ↦ MooreLiftingFunction.apply_lift _ _ _ _ t⟩
 
-/-- **Joined free loops of the flat circle have the same winding number**: lifts to `ℝ` of two free
-loops joined by a path in the free loop space have the same displacement over the duration of the
-loop. The loops along the path lift together, and the displacements of the lifts are integers
+/-- *Joined free loops of the flat circle have the same winding number*: lifts to $`\mathbb{R}` of
+two free loops joined by a path in the free loop space have the same displacement over the duration
+of the loop. The loops along the path lift together, and the displacements of the lifts are integers
 depending continuously on the parameter. -/
 theorem sub_eq_sub_of_joined {γ γ' : MooreFreeLoopSpace (FlatTorus 1)} (hj : Joined γ γ')
     {Γ Γ' : C(ℝ≥0, ℝ)} (hΓ : circleMk ∘ Γ = γ.toMoorePath)
@@ -176,9 +188,10 @@ section Lift
 variable {r : ℝ} (hr : ∀ q : FlatTorus 1, IsNormalDomain 𝓘(ℝ, ℝ¹) (FlatTorus 1) q (ball 0 r))
 
 include hr in
-/-- Along the arc of a closed broken geodesic from `q i` to `q (i + 1)`, a lift of the loop ends at
-the lift `b` of `q (i + 1)` when `b` is within `1 / 2` of the starting point of the lift of the
-arc: the arc stays within its length `< 1 / 2` of `q i`, where the projection is isometric. -/
+/-- Along the arc of a closed broken geodesic from {lean}`q i` to {lean}`q (i + 1)`, a lift of the
+loop ends at the lift {lean}`b` of {lean}`q (i + 1)` when {lean}`b` is within $`1 / 2` of the
+starting point of the lift of the arc: the arc stays within its length $`< 1 / 2` of {lean}`q i`,
+where the projection is isometric. -/
 private theorem lift_apply_partialSum_succ {n : ℕ} (q : Fin (n + 1) → FlatTorus 1)
     (h : ∀ i, dist (q i) (q (i - 1)) < r) {Γ : C(ℝ≥0, ℝ)}
     (hΓ : circleMk ∘ Γ = (brokenGeodesicLoop hr n q h).toMoorePath) (i : Fin (n + 1)) {b : ℝ}
@@ -231,11 +244,11 @@ private theorem lift_apply_partialSum_succ {n : ℕ} (q : Fin (n + 1) → FlatTo
     _ = 1 := by norm_num
 
 include hr in
-/-- **The winding number of a tuple of the cut is the winding number of its broken geodesic**:
-when every cut-off is less than `1 / 2`, every lift `Γ` to `ℝ` of the closed broken geodesic
-`geoⁿ(q)` through a tuple `q` of the distance cut of the flat circle, a loop of duration `L`, has
-displacement `Γ(L) - Γ(0)` the winding number of `q`. Such lifts exist
-(`IsCoveringMap.mooreLiftingFunction`). -/
+/-- *The winding number of a tuple of the cut is the winding number of its broken geodesic*: when
+every cut-off is less than $`1 / 2`, every lift {lean}`Γ` to $`\mathbb{R}` of the closed broken
+geodesic $`\operatorname{geo}^n(q)` through a tuple {lean}`q` of the distance cut of the flat
+circle, a loop of duration $`L`, has displacement $`\Gamma(L) - \Gamma(0)` the winding number of
+{lean}`q`. Such lifts exist ({name}`IsCoveringMap.mooreLiftingFunction`). -/
 theorem cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq {n : ℕ} {δ : Fin (n + 1) → ℝ}
     (hδr : ∀ i, δ i < r) (hδ : ∀ i, δ i < 1 / 2) (q : cyclicDistanceCut (X := FlatTorus 1) δ)
     {Γ : C(ℝ≥0, ℝ)} (hΓ : circleMk ∘ Γ = (cyclicDistanceCutBrokenGeodesic hr hδr q).toMoorePath) :
@@ -290,7 +303,7 @@ variable {r : ℝ} (hr : ∀ q : FlatTorus 1, IsNormalDomain 𝓘(ℝ, ℝ¹) (F
 
 include hpos hhalf hδ in
 /-- Every integer is the winding number of a tuple of some distance cut, since the sum of the
-cut-offs of `𝓛ⁿS¹` is at least `(n + 1) δ₀₀`. -/
+cut-offs of $`\mathcal{L}^nS^1` is at least $`(n + 1) \delta_{00}`. -/
 private theorem exists_cyclicDistanceCutWinding_eq (k : ℤ) :
     ∃ n, ∃ q : cyclicDistanceCut (X := FlatTorus 1) (δ n), cyclicDistanceCutWinding q = k := by
   obtain ⟨N, hN⟩ := exists_nat_ge (|(k : ℝ)| / δ 0 0)
@@ -305,7 +318,7 @@ private theorem exists_cyclicDistanceCutWinding_eq (k : ℤ) :
     _ ≤ ∑ i, δ (N + 1) i := Finset.sum_le_sum fun i _ ↦ hge i
 
 /-- The path component of the free loop space containing the broken geodesics of winding
-number `k`. -/
+number {lean}`k`. -/
 private def windingComponent (k : ℤ) : ZerothHomotopy (MooreFreeLoopSpace (FlatTorus 1)) :=
   ZerothHomotopy.mk (cyclicDistanceCutBrokenGeodesic hr
     (hlt (exists_cyclicDistanceCutWinding_eq hpos hhalf hδ k).choose)
@@ -372,18 +385,19 @@ private theorem bijective_windingComponent :
     exact ⟨_, (windingComponent_cyclicDistanceCutWinding hr hpos hlt hhalf hδ q).trans
       (ZerothHomotopy.sound hq.somePath)⟩
 
-/-- **The path components of the free loop space of the flat circle are indexed by the
-integers**, recovered from the distance cuts: the component of the closed broken geodesic through
-a tuple `q` of a cut is indexed by the winding number of `q`
-(`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk`), which is the displacement of its lifts
-to `ℝ` (`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq`). Here the
-cut-offs `δ n i` start positive, grow from each stage to the next, and are less than `1 / 2` and
-than a radius `r` at which every tangent ball is a normal domain. -/
+/-- *The path components of the free loop space of the flat circle are indexed by the integers*,
+recovered from the distance cuts: the component of the closed broken geodesic through a tuple $`q`
+of a cut is indexed by the winding number of $`q`
+({forward}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv_mk`), which is the displacement of its
+lifts to $`\mathbb{R}`
+({name}`TauCeti.FlatTorus.cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq`). Here the cut-offs
+$`\delta n i` start positive, grow from each stage to the next, and are less than $`1 / 2` and than
+a radius {lean}`r` at which every tangent ball is a normal domain. -/
 def mooreFreeLoopZerothHomotopyEquiv : ZerothHomotopy (MooreFreeLoopSpace (FlatTorus 1)) ≃ ℤ :=
   (Equiv.ofBijective _ (bijective_windingComponent hr hpos hlt hhalf hδ)).symm
 
-/-- The component of the closed broken geodesic `geoⁿ(q)` through a tuple `q` of a distance cut is
-indexed by the winding number of `q`. -/
+/-- The component of the closed broken geodesic $`\operatorname{geo}^n(q)` through a tuple {lean}`q`
+of a distance cut is indexed by the winding number of {lean}`q`. -/
 theorem mooreFreeLoopZerothHomotopyEquiv_mk {n : ℕ}
     (q : cyclicDistanceCut (X := FlatTorus 1) (δ n)) :
     mooreFreeLoopZerothHomotopyEquiv hr hpos hlt hhalf hδ
@@ -392,9 +406,10 @@ theorem mooreFreeLoopZerothHomotopyEquiv_mk {n : ℕ}
   rw [mooreFreeLoopZerothHomotopyEquiv, Equiv.symm_apply_eq, Equiv.ofBijective_apply,
     windingComponent_cyclicDistanceCutWinding]
 
-/-- **The component of a free loop of the flat circle is indexed by its winding number**: for
-every lift `Γ` to `ℝ` of a free loop `γ` of duration `L`, the index of the component of `γ` is the
-displacement `Γ(L) - Γ(0)`. Such lifts exist (`IsCoveringMap.mooreLiftingFunction`). -/
+/-- *The component of a free loop of the flat circle is indexed by its winding number*: for every
+lift {lean}`Γ` to $`\mathbb{R}` of a free loop {lean}`γ` of duration $`L`, the index of the
+component of {lean}`γ` is the displacement $`\Gamma(L) - \Gamma(0)`. Such lifts exist
+({name}`IsCoveringMap.mooreLiftingFunction`). -/
 theorem mooreFreeLoopZerothHomotopyEquiv_mk_eq_sub (γ : MooreFreeLoopSpace (FlatTorus 1))
     {Γ : C(ℝ≥0, ℝ)} (hΓ : circleMk ∘ Γ = γ.toMoorePath) :
     (mooreFreeLoopZerothHomotopyEquiv hr hpos hlt hhalf hδ (ZerothHomotopy.mk γ) : ℝ) =
@@ -407,7 +422,7 @@ theorem mooreFreeLoopZerothHomotopyEquiv_mk_eq_sub (γ : MooreFreeLoopSpace (Fla
     cyclicDistanceCutWinding_eq_sub_of_circleMk_comp_eq hr (hlt n) (hhalf n) q hΛ]
   exact sub_eq_sub_of_joined hq hΛ hΓ
 
-/-- **The index of the components of the free loop space does not depend on the cut-offs**: the
+/-- *The index of the components of the free loop space does not depend on the cut-offs*: the
 equivalences built from any two admissible choices of normal radius and cut-offs agree, since both
 send the component of a free loop to the displacement of its lifts. -/
 theorem mooreFreeLoopZerothHomotopyEquiv_eq_mooreFreeLoopZerothHomotopyEquiv {r' : ℝ}
@@ -426,20 +441,21 @@ end Components
 
 /-! ### The homotopy type of the path components -/
 
-/-- **Every path component of the free loop space of the flat circle is homotopy equivalent to the
-circle**: on the path component of a free Moore loop `γ` of `S¹ = ℝ / ℤ`, evaluation at the base
-point is a homotopy equivalence onto `S¹`. With the indexing of the path components by the
-integers (`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv`), `𝓛S¹` has one path component
-for each winding number, each homotopy equivalent to `S¹`. Through the homeomorphism of `S¹` with
-the unit circle (`TauCeti.FlatTorus.homeomorphCircle`) this is the statement for the topological
-group `Circle` (`TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`). -/
+/-- *Every path component of the free loop space of the flat circle is homotopy equivalent to the
+circle*: on the path component of a free Moore loop {lean}`γ` of $`S^1 = \mathbb{R} / \mathbb{Z}`,
+evaluation at the base point is a homotopy equivalence onto $`S^1`. With the indexing of the path
+components by the integers ({name}`TauCeti.FlatTorus.mooreFreeLoopZerothHomotopyEquiv`),
+$`\mathcal{L}S^1` has one path component for each winding number, each homotopy equivalent to
+$`S^1`. Through the homeomorphism of $`S^1` with the unit circle
+({name}`TauCeti.FlatTorus.homeomorphCircle`) this is the statement for the topological group
+{name}`Circle` ({name}`TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`). -/
 def mooreFreeLoopPathComponentHomotopyEquiv (γ : MooreFreeLoopSpace (FlatTorus 1)) :
     pathComponent γ ≃ₕ FlatTorus 1 :=
   ((MooreFreeLoopSpace.mapHomeomorph homeomorphCircle).pathComponent rfl).toHomotopyEquiv.trans <|
     (MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv _).trans
       homeomorphCircle.symm.toHomotopyEquiv
 
-/-- `TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv` is evaluation at the base
+/-- {name}`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv` is evaluation at the base
 point. -/
 @[simp]
 theorem mooreFreeLoopPathComponentHomotopyEquiv_apply (γ : MooreFreeLoopSpace (FlatTorus 1))
@@ -448,9 +464,9 @@ theorem mooreFreeLoopPathComponentHomotopyEquiv_apply (γ : MooreFreeLoopSpace (
       (δ : MooreFreeLoopSpace (FlatTorus 1)).basepoint := by
   simp [mooreFreeLoopPathComponentHomotopyEquiv, -Homeomorph.symm_toHomotopyEquiv]
 
-/-- The homotopy inverse of `TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv γ` sends `x`
-to the free loop `t ↦ γ(t) x` of duration one, the product being taken in the unit circle `Circle`
-through `TauCeti.FlatTorus.homeomorphCircle`. -/
+/-- The homotopy inverse of {lean}`TauCeti.FlatTorus.mooreFreeLoopPathComponentHomotopyEquiv γ`
+sends {lean}`x` to the free loop $`t \mapsto \gamma(t) x` of duration one, the product being taken
+in the unit circle {name}`Circle` through {name}`TauCeti.FlatTorus.homeomorphCircle`. -/
 @[simp]
 theorem coe_mooreFreeLoopPathComponentHomotopyEquiv_symm_apply
     (γ : MooreFreeLoopSpace (FlatTorus 1)) (x : FlatTorus 1) :

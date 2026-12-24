@@ -11,75 +11,84 @@ public import TauCeti.Geometry.Manifold.Morse.Gluing.EntranceGraph
 import TauCeti.Data.Set.Function
 import TauCeti.Topology.Order.OrderClosed
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local collars of the Latour cells at half-trajectories stopping at a critical point
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale adapted
-pseudo-gradient, and record broken half-trajectories on countably many levels `c i` that avoid the
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale adapted
+pseudo-gradient, and record broken half-trajectories on countably many levels $`c(i)` that avoid the
 critical values and are dense between them. Representing cell chain systems of the Latour cells
-(`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`) ask for the boundary
-`∂Ū(x)` of each Latour cell (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`) to be
-collared in `Ū(x)`, and by Brown's collaring theorem (`TauCeti.IsLocallyCollared.isCollared`) it
-suffices to collar it near each of its points. This file treats the points that run along an
-unbroken trajectory `a` from `x` to a critical point `z` and stop at `z`, in every index difference
-`ind x - ind z = m + 1`: the concatenations `w = a ⋆ t` with the trivial half-trajectory `t` at `z`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`). Near `w` the boundary consists of the
-concatenations `a' ⋆ b` with `a'` an unbroken trajectory from `x` to `z` near `a` and `b` an
-unbroken half-trajectory leaving `z` and ending on the unstable manifold of `z` near `z`, and the
-main theorem (`exists_isCollar_morseLatourCellComp_morseLatourCellBase` in `IsMorseSmale`) collars
-it there.
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`)
+ask for the boundary $`\partial \bar{U}(x)` of each Latour cell
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBoundary`) to be collared in $`\bar{U}(x)`,
+and by Brown's collaring theorem ({name}`TauCeti.IsLocallyCollared.isCollared`) it suffices to
+collar it near each of its points. This file treats the points that run along an unbroken trajectory
+$`a` from $`x` to a critical point $`z` and stop at $`z`, in every index difference
+$`\operatorname{ind}(x) - \operatorname{ind}(z) = m + 1`: the concatenations $`w = a \star t` with
+the trivial half-trajectory $`t` at $`z`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`). Near $`w` the boundary consists of
+the concatenations $`a' \star b` with $`a'` an unbroken trajectory from $`x` to $`z` near $`a` and
+$`b` an unbroken half-trajectory leaving $`z` and ending on the unstable manifold of $`z` near $`z`,
+and the main theorem
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase)}`exists_isCollar_morseLatourCellComp_morseLatourCellBase`
+in {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`) collars it there.
 
-The collar is read off a Morse box at `z`, in the split coordinates `(u, v)` of a Morse chart in
-which `X` is linear, `u` contracting and `v` expanding. A point of `Ū(x)` near `w` is determined by
-its end and by a parameter `s ∈ ℝ^m` of the trajectories from `x` to `z` near `a`, and the reading
-`(‖u‖ / ε, s, v)` is a half-ball chart in which the boundary is the face of depth `0`.
+The collar is read off a Morse box at $`z`, in the split coordinates $`(u, v)` of a Morse chart in
+which $`X` is linear, $`u` contracting and $`v` expanding. A point of $`\bar{U}(x)` near $`w` is
+determined by its end and by a parameter $`s \in \mathbb{R}^m` of the trajectories from $`x` to $`z`
+near $`a`, and the reading $`(\|u\| / \varepsilon, s, v)` is a half-ball chart in which the boundary
+is the face of depth $`0`.
 
-* The boundary points near `w` are the concatenations `a' ⋆ b` with `a'` and `b` unbroken: the
-  faces of the other critical points form a closed set missing `w`. Their ends lie on the unstable
-  manifold of `z`, which in the box is the plane `u = 0`.
-* The orbits of `W^u(x)` near `a` enter the box along the graphs `v ↦ (g (s, v), v)` of the
-  entrance face `‖u‖ = ε`, by the transversality of `W^u(x)` and `W^s(z)`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_entranceFace_graph_prod`), and the point
-  `(g (s, v), v)` determines `(s, v)`. The map `(s, v) ↦ (g (s, v), v)` is injective on a compact
-  ball, so its inverse is continuous on its image
-  (`ContinuousOn.continuousOn_invFunOn_image_of_isCompact`). The parameter of a point of `Ū(x)` near
-  `w` is read from its record on a level `c j` just above `f z`: moved up the orbit to the level
-  of the point `y₁` where `a` enters the box, and on to the entrance face, it is a point
-  `(g (s, v), v)` of the trace, with `v = 0` for the boundary points, whose records follow `a'`.
-* An unbroken half-trajectory near `w` ends at a point `(u, v)` with `u ≠ 0`, and its orbit enters
-  the box where its point on the level of `y₁` does
-  (`TauCeti.IsAdaptedPseudoGradient.fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint`), at the
-  point `(g (s, σ v), σ v)`, `σ = ‖u‖ / ε`. So the reading `(σ, s, v)` determines the entry point
-  and the end (`TauCeti.MorseChart.eq_of_splitEntryTime_eq`). On the boundary, the parameter
-  determines the first factor `a'`, which crosses each level once, and `v` determines the end of
-  `b`. So the reading is injective near `w`.
-* Conversely, flowing the point of the graph of `s` over `σ v` for the time `-log σ` gives, for
-  every small `σ > 0`, `s` and `v`, an unbroken half-trajectory with reading `(σ, s, v)`, and these
-  converge to `w` as `(σ, s, v)` tends to `0`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_toChart_symm_graph_prod`).
+* The boundary points near $`w` are the concatenations $`a' \star b` with $`a'` and $`b` unbroken:
+  the faces of the other critical points form a closed set missing $`w`. Their ends lie on the
+  unstable manifold of $`z`, which in the box is the plane $`u = 0`.
+* The orbits of $`W^u(x)` near $`a` enter the box along the graphs $`v \mapsto (g (s, v), v)` of the
+  entrance face $`\|u\| = \varepsilon`, by the transversality of $`W^u(x)` and $`W^s(z)`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_entranceFace_graph_prod`), and the
+  point $`(g(s, v), v)` determines $`(s, v)`. The map $`(s, v) \mapsto (g (s, v), v)` is injective
+  on a compact ball, so its inverse is continuous on its image
+  ({name}`ContinuousOn.continuousOn_invFunOn_image_of_isCompact`). The parameter of a point of
+  $`\bar{U}(x)` near $`w` is read from its record on a level $`c(j)` just above $`f(z)`: moved up
+  the orbit to the level of the point $`y_1` where $`a` enters the box, and on to the entrance face,
+  it is a point $`(g(s, v), v)` of the trace, with $`v = 0` for the boundary points, whose records
+  follow $`a'`.
+* An unbroken half-trajectory near $`w` ends at a point $`(u, v)` with $`u \ne 0`, and its orbit
+  enters the box where its point on the level of $`y_1` does
+  ({name}`TauCeti.IsAdaptedPseudoGradient.fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint`), at
+  the point $`(g(s, \sigma v), \sigma v)`, $`\sigma = \|u\| / \varepsilon`. So the reading
+  $`(\sigma, s, v)` determines the entry point and the end
+  ({name}`TauCeti.MorseChart.eq_of_splitEntryTime_eq`). On the boundary, the parameter determines
+  the first factor $`a'`, which crosses each level once, and $`v` determines the end of $`b`. So the
+  reading is injective near $`w`.
+* Conversely, flowing the point of the graph of $`s` over $`\sigma v` for the time $`-\log \sigma`
+  gives, for every small $`\sigma > 0`, $`s` and $`v`, an unbroken half-trajectory with reading
+  $`(\sigma, s, v)`, and these converge to $`w` as $`(\sigma, s, v)` tends to $`0`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_toChart_symm_graph_prod`).
 
-Since `Ū(x)` is compact, an injective continuous reading whose image fills the half-ball near `0`
-is a half-ball chart, and pushing the face of depth `0` into the half-ball is the collar
-(`TauCeti.exists_isCollar_of_injOn`).
+Since $`\bar{U}(x)` is compact, an injective continuous reading whose image fills the half-ball near
+$`0` is a half-ball chart, and pushing the face of depth $`0` into the half-ball is the collar
+({name}`TauCeti.exists_isCollar_of_injOn`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase`: the boundary of the
-  Latour cell of `x` is locally collared at the half-trajectories that run along an unbroken
-  trajectory to a critical point `z` and stop at `z`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase)}`IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase`:
+  the boundary of the Latour cell of $`x` is locally collared at the half-trajectories that run
+  along an unbroken trajectory to a critical point $`z` and stop at $`z`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7 (the Latour cells
   and their fundamental chains).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Ann. of Math. (2) **75** (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Ann. of Math. (2) *75* (1962),
   331–341 (the collaring theorem).
 -/
 
@@ -104,12 +113,12 @@ section Cells
 variable {ι : Type*} {c : ι → ℝ} (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
 include hc in
-/-- **Near the trivial half-trajectory at `z`, the face of `z` is cut out by a closed set.** Let
-`a` be an unbroken trajectory from `x` to `z`, for levels dense between the critical values. The
-union `B` of the faces of the critical points other than `z`, finitely many, is closed and misses
-`a ⋆ t`, for the trivial half-trajectory `t` at `z`, and the boundary points of `Ū(x)` outside `B`
-are the concatenations `a' ⋆ b` of an unbroken trajectory `a'` from `x` to `z` and an unbroken
-half-trajectory `b`. -/
+/-- *Near the trivial half-trajectory at {lean}`z`, the face of {lean}`z` is cut out by a closed
+set.* Let {lean}`a` be an unbroken trajectory from {lean}`x` to {lean}`z`, for levels dense between
+the critical values. The union $`B` of the faces of the critical points other than {lean}`z`,
+finitely many, is closed and misses $`a \star t`, for the trivial half-trajectory $`t` at {lean}`z`,
+and the boundary points of $`\bar{U}(x)` outside $`B` are the concatenations $`a' \star b` of an
+unbroken trajectory $`a'` from {lean}`x` to {lean}`z` and an unbroken half-trajectory $`b`. -/
 private theorem IsMorseSmale.exists_isClosed_notMem_morseLatourCellComp_base [Countable ι]
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
@@ -143,9 +152,10 @@ private theorem IsMorseSmale.exists_isClosed_notMem_morseLatourCellComp_base [Co
     exact ⟨a', ha', b, hb, rfl⟩
 
 include hc in
-/-- **The records above `f z` of the points near `a ⋆ t` lie on `W^u(x)`.** On a level `c j`
-between `f z` and `f x`, the record of an unbroken half-trajectory from `x`, and that of a
-concatenation `a' ⋆ b` at `z` with `a'` unbroken, lie on the unstable manifold of `x`. -/
+/-- *The records above {lean}`f z` of the points near $`a \star t` lie on $`W^u(x)`.* On a level
+{lean}`c j` between {lean}`f z` and {lean}`f x`, the record of an unbroken half-trajectory from
+{lean}`x`, and that of a concatenation $`a' \star b` at {lean}`z` with $`a'` unbroken, lie on the
+unstable manifold of {lean}`x`. -/
 private theorem snd_mem_unstableSet_of_morseLatourCellComp {x z : criticalPoints 𝓘(ℝ, E) f}
     {j : c ⁻¹' Iio (f x)} (hj : f z < c j) {ρ : hX.morseLatourCell c x}
     (hρ : ρ ∉ hX.morseLatourCellBoundary c x ∨
@@ -162,11 +172,12 @@ private theorem snd_mem_unstableSet_of_morseLatourCellComp {x z : criticalPoints
       (notMem_morseBrokenTrajectorySpaceBoundary.1 ha') ⟨j, hj, j.property⟩).1
 
 include hc in
-/-- **Unbroken half-trajectories converging to the trivial half-trajectory at `z`.** Let `a` be a
-trajectory from `x` to `z` through `p₁`, and `e` a family of points of `W^u(x)` tending to `z`
-whose orbits pass through points tending to the point `y₁ = φ_{T₁}(p₁)` of `a`. Then the records
-of the unbroken half-trajectories ending at `e` tend to the record of `a ⋆ t`, for the trivial
-half-trajectory `t` at `z`: above `f z` their points follow `a`, below it they are their ends. -/
+/-- *Unbroken half-trajectories converging to the trivial half-trajectory at {lean}`z`.* Let
+{lean}`a` be a trajectory from {lean}`x` to {lean}`z` through {lean}`p₁`, and {lean}`e` a family of
+points of $`W^u(x)` tending to {lean}`z` whose orbits pass through points tending to the point
+$`y_1 = \varphi_{T_1}(p_1)` of {lean}`a`. Then the records of the unbroken half-trajectories ending
+at {lean}`e` tend to the record of $`a \star t`, for the trivial half-trajectory $`t` at {lean}`z`:
+above {lean}`f z` their points follow {lean}`a`, below it they are their ends. -/
 private theorem tendsto_morseUnstableRecords_morseLatourCellComp_base
     {x z : criticalPoints 𝓘(ℝ, E) f} (a : hX.morseBrokenTrajectorySpace c x z) {p₁ : M}
     (hp₁ : p₁ ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z)
@@ -196,14 +207,15 @@ private theorem tendsto_morseUnstableRecords_morseLatourCellComp_base
     rw [← ht, ← Flow.map_add, sub_add_cancel]
 
 variable (hX) in
-/-- **An unbroken trajectory near `a` is determined by where it enters a Morse box.** Let `φ` be a
-Morse chart at `z` in which `X` is linear, and `a'`, `a''` unbroken trajectories from `x` to `z`
-whose points `q'`, `q''` on a level `ℓ`, moved up from their points on a lower level `c j`, lie near
-the entrance face of the box of radius `ε`, with the stable set of `z` the plane `v = 0` there. If
-the model entry points of `q'` and `q''` lie on the image of `G (s, v) = (g (s, v), v)` on a set
-`K`, and their preimages under `invFunOn G K` have the same first component `s`, then `a' = a''`:
-the entry points lie on `v = 0`, so they agree, and so do `q'` and `q''`, whose orbit crosses the
-level `c j` once. -/
+/-- *An unbroken trajectory near $`a` is determined by where it enters a Morse box.* Let {lean}`φ`
+be a Morse chart at {lean}`z` in which {lean}`X` is linear, and {lean}`a'`, {lean}`a''` unbroken
+trajectories from {lean}`x` to {lean}`z` whose points $`q'`, $`q''` on a level {lean}`ℓ`, moved up
+from their points on a lower level {lean}`c j`, lie near the entrance face of the box of radius
+{lean}`ε`, with the stable set of {lean}`z` the plane $`v = 0` there. If the model entry points of
+$`q'` and $`q''` lie on the image of $`G(s, v) = (g(s, v), v)` on a set {lean}`K`, and their
+preimages under $`\operatorname{invFunOn}(G, K)` have the same first component $`s`, then
+$`a' = a''`: the entry points lie on $`v = 0`, so they agree, and so do $`q'` and $`q''`, whose
+orbit crosses the level {lean}`c j` once. -/
 private theorem eq_of_fst_invFunOn_splitEntryTime_upperLevelPoint_eq
     {x z : criticalPoints 𝓘(ℝ, E) f} (φ : MorseChart E f z)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -264,12 +276,14 @@ private theorem eq_of_fst_invFunOn_splitEntryTime_upperLevelPoint_eq
     ((hX.flow_eq_self_of_apply_flow_eq (by rw [hflow, (hap'' j).1, (hap' j).1])).symm.trans hflow)
 
 include hc in
-/-- **The points of `Ū(x)` near the half-trajectory `a ⋆ t` stopping at `z`.** Let `a` be an
-unbroken trajectory from `x` to `z` through `p₁`, `y₁ = φ_{T₁}(p₁)` a point of it, and `c j` a level
-between `f z` and `f y₁`, for levels dense between the critical values. Near `a ⋆ t`, every point
-`ρ` of `Ū(x)` ends in a given neighbourhood `W` of `z`, below `y₁`; if it lies on the boundary, it
-is a concatenation `a' ⋆ b` at `z` of unbroken factors; and its record on `c j` lies on `W^u(x)`
-below `y₁`, with upper level point on the level of `y₁` in a given neighbourhood `V` of `y₁`. -/
+/-- *The points of $`\bar{U}(x)` near the half-trajectory $`a \star t` stopping at {lean}`z`.* Let
+{lean}`a` be an unbroken trajectory from {lean}`x` to {lean}`z` through {lean}`p₁`,
+$`y_1 = \varphi_{T_1}(p_1)` a point of it, and {lean}`c j` a level between {lean}`f z` and $`f y_1`,
+for levels dense between the critical values. Near $`a \star t`, every point $`\rho` of
+$`\bar{U}(x)` ends in a given neighbourhood {lean}`W` of {lean}`z`, below $`y_1`; if it lies on the
+boundary, it is a concatenation $`a' \star b` at {lean}`z` of unbroken factors; and its record on
+{lean}`c j` lies on $`W^u(x)` below $`y_1`, with upper level point on the level of $`y_1` in a given
+neighbourhood {lean}`V` of $`y_1`. -/
 private theorem IsMorseSmale.eventually_nhds_morseLatourCellComp_base [Countable ι]
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
@@ -336,14 +350,15 @@ private theorem IsMorseSmale.eventually_nhds_morseLatourCellComp_base [Countable
   exact ⟨h₁, h₂, fun hb ↦ hBρ ρ hb h₃, hrec ρ h₃, h₄, h₅⟩
 
 include hc in
-/-- **The reading of a Latour cell by the end in a Morse box and a trajectory parameter is
-injective near `a ⋆ t`.** On a set `O₁` of points of `Ū(x)` ending in a Morse chart at `z`, let the
-boundary points be concatenations `a' ⋆ b` with `a'` and `b` unbroken, ending on the unstable set
-`u = 0` of `z`, and let the unbroken points end off it. Let `S` be a parameter on `O₁` that
-determines the first factor `a'` of a boundary point, and such that the model entry point of the
-end of an unbroken point lies on the image of `G (s, v) = (g (s, v), v)` on a set `K`, with `S`
-the first component of its preimage under `invFunOn G K`. Then the reading
-`(‖u‖ / ε, S, v)` of the end in the split coordinates is injective on `O₁`. -/
+/-- *The reading of a Latour cell by the end in a Morse box and a trajectory parameter is injective
+near $`a \star t`.* On a set {lean}`O₁` of points of $`\bar{U}(x)` ending in a Morse chart at
+{lean}`z`, let the boundary points be concatenations $`a' \star b` with $`a'` and $`b` unbroken,
+ending on the unstable set $`u = 0` of {lean}`z`, and let the unbroken points end off it. Let
+{lean}`S` be a parameter on {lean}`O₁` that determines the first factor $`a'` of a boundary point,
+and such that the model entry point of the end of an unbroken point lies on the image of
+$`G(s, v) = (g(s, v), v)` on a set {lean}`K`, with {lean}`S` the first component of its preimage
+under $`\operatorname{invFunOn}(G, K)`. Then the reading $`(\|u\| / \varepsilon, S, v)` of the end
+in the split coordinates is injective on {lean}`O₁`. -/
 private theorem injOn_reading {x z : criticalPoints 𝓘(ℝ, E) f} (φ : MorseChart E f z) {ε : ℝ}
     (hε : 0 < ε) {F : Type*} {S : hX.morseLatourCell c x → F} {O₁ : Set (hX.morseLatourCell c x)}
     (hsrc : ∀ ρ ∈ O₁, (ρ : M × (c ⁻¹' Iio (f x) → M)).1 ∈ φ.toChart.source)
@@ -417,10 +432,11 @@ private theorem injOn_reading {x z : criticalPoints 𝓘(ℝ, E) f} (φ : MorseC
         (hsrc _ hρ') hE h₁))
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **The parameter read off the entry points is continuous.** Let `P` be continuous on `O`, with
-values in a Morse chart at `z` off the plane `u = 0`, whose model entry points lie on the image of
-a map `G` on a set `K` on which the inverse `invFunOn G K` is continuous. Then the first component
-of that inverse at the entry point of `P ρ` is continuous on `O`. -/
+/-- *The parameter read off the entry points is continuous.* Let {lean}`P` be continuous on
+{lean}`O`, with values in a Morse chart at {lean}`z` off the plane $`u = 0`, whose model entry
+points lie on the image of a map {lean}`G` on a set {lean}`K` on which the inverse
+{lean}`invFunOn G K` is continuous. Then the first component of that inverse at the entry point of
+$`P \rho` is continuous on {lean}`O`. -/
 private theorem continuousOn_fst_invFunOn_splitEntryTime {α A : Type*} [TopologicalSpace α]
     [TopologicalSpace A] {z : M} (φ : MorseChart E f z) {ε : ℝ} (hε : 0 < ε)
     [Nonempty (A × ({i // ¬φ.weight i = 1} → ℝ))]
@@ -444,14 +460,15 @@ private theorem continuousOn_fst_invFunOn_splitEntryTime {α A : Type*} [Topolog
     (ContinuousWithinAt.comp (g := invFunOn G K) (hGinv _ (hPG ρ hρ)) h₂ fun ρ' hρ' ↦ hPG ρ' hρ')
 
 include hc in
-/-- **Unbroken points with a prescribed reading near `a ⋆ t`.** Let `a` be a trajectory from `x`
-to `z` through `p₁`, entering a Morse box at `z` at the point `y₁ = φ_{T₁}(p₁)` of the graph of `g`
-over `0`, where the orbits of `W^u(x)` enter along the graphs `v ↦ (g (s, v), v)`. Let `S` be a
-parameter of the unbroken points near `a ⋆ t`, read off their model entry points through
-`invFunOn G K`, `G (s, v) = (g (s, v), v)`. Then there are unbroken points `Λ (σ, s, v)` of `Ū(x)`,
-converging to `a ⋆ t` as `(σ, s, v)` tends to `0` with `σ > 0`, whose reading
-`(‖u‖ / ε, S, v)` is `(σ, s, v)`: they end at the points with split coordinates
-`(σ g (s, σ v), v)`. -/
+/-- *Unbroken points with a prescribed reading near $`a \star t`.* Let {lean}`a` be a trajectory
+from {lean}`x` to {lean}`z` through {lean}`p₁`, entering a Morse box at {lean}`z` at the point
+$`y_1 = \varphi_{T_1}(p_1)` of the graph of {lean}`g` over $`0`, where the orbits of $`W^u(x)` enter
+along the graphs $`v \mapsto (g (s, v), v)`. Let {lean}`S` be a parameter of the unbroken points
+near $`a \star t`, read off their model entry points through $`\operatorname{invFunOn}(G, K)`,
+$`G(s, v) = (g(s, v), v)`. Then there are unbroken points $`\Lambda (\sigma, s, v)` of
+$`\bar{U}(x)`, converging to $`a \star t` as $`(\sigma, s, v)` tends to $`0` with $`\sigma > 0`,
+whose reading $`(\|u\| / \varepsilon, S, v)` is $`(\sigma, s, v)`: they end at the points with split
+coordinates $`(\sigma g(s, \sigma v), v)`. -/
 private theorem exists_tendsto_reading_eq {x z : criticalPoints 𝓘(ℝ, E) f}
     (a : hX.morseBrokenTrajectorySpace c x z) {p₁ : M}
     (hp₁ : p₁ ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z)
@@ -514,14 +531,15 @@ private theorem exists_tendsto_reading_eq {x z : criticalPoints 𝓘(ℝ, E) f}
   simp [norm_smul, abs_of_pos hσ, hgε, hε.ne']
 
 include hc in
-/-- **The boundary of a Latour cell is locally collared at the half-trajectories stopping at a
-critical point.** Let `a` be an unbroken trajectory from `x` to a critical point `z`, and let
-`w = a ⋆ t` be the point of `∂Ū(x)` that runs along `a` and stops at `z`, for the trivial
-half-trajectory `t` at `z`. If the levels `c i` are dense between the critical values, the
-inclusion of the boundary is collared near `w`: there is an open neighbourhood `U` of `w` in
-`∂Ū(x)` with a collar, an open embedding `U × [0, 1) → Ū(x)` which is the inclusion at depth `0`
-and meets the boundary only at depth `0`. This is the local collar of Brown's collaring theorem
-(`TauCeti.IsLocallyCollared`) at these points. -/
+/-- *The boundary of a Latour cell is locally collared at the half-trajectories stopping at a
+critical point.* Let {lean}`a` be an unbroken trajectory from {lean}`x` to a critical point
+{lean}`z`, and let $`w = a \star t` be the point of $`\partial \bar{U}(x)` that runs along {lean}`a`
+and stops at {lean}`z`, for the trivial half-trajectory $`t` at {lean}`z`. If the levels $`c(i)` are
+dense between the critical values, the inclusion of the boundary is collared near $`w`: there is an
+open neighbourhood $`U` of $`w` in $`\partial \bar{U}(x)` with a collar, an open embedding
+$`U \times [0, 1) \to \bar{U}(x)` which is the inclusion at depth $`0` and meets the boundary only
+at depth $`0`. This is the local collar of Brown's collaring theorem
+({name}`TauCeti.IsLocallyCollared`) at these points. -/
 theorem IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellBase [Countable ι]
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))

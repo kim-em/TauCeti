@@ -13,67 +13,83 @@ public import TauCeti.Geometry.Manifold.Projectivization.MFDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.Immersion.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of projective spaces given in homogeneous coordinates are analytic
 
-A map `f` from `ℙ 𝕜 (Fin (m + 1) → 𝕜)` to `ℙ 𝕜 (Fin (n + 1) → 𝕜)` which sends `[v]` to `[F v]`
-for a map `F` of homogeneous coordinates is, read in the standard affine charts at the coordinates
-`i` and `j`, the map sending `z` to the homogeneous ratios `(F w (j.succAbove k) / F w j)_k` of
-the vector `F w`, where `w = Fin.insertNth i 1 z`. These ratios are `C^r` where the denominator
-does not vanish whenever `F` is `C^r` on the nonzero vectors, so `f` is `C^r` for the atlases of
-`Projectivization.instChartedSpace` (`Projectivization.contMDiff_of_contDiffOn`), and likewise on
-an open set where it is given by such an `F` (`Projectivization.contMDiffOn_of_contDiffOn`). This
-includes the analytic order `ω`. Over `ℂ`, with `F` given by homogeneous polynomials of a common
-degree without common nonzero zero, these are holomorphic maps of complex projective spaces.
+A map $`f` from $`\mathbb{P}(\operatorname{Fin}(m + 1) \to \mathbb{k})` to
+$`\mathbb{P}(\operatorname{Fin}(n + 1) \to \mathbb{k})` which sends $`[v]` to $`[F(v)]` for a map
+$`F` of homogeneous coordinates is, read in the standard affine charts at the coordinates $`i` and
+$`j`, the map sending $`z` to the homogeneous ratios
+$`\bigl(F(w)(\operatorname{succAbove}(j, k)) / F(w)(j)\bigr)_k` of the vector $`F(w)`, where
+{forward_lean}`w = Fin.insertNth i 1 z`. These ratios are $`C^r` where the denominator does not
+vanish whenever $`F` is $`C^r` on the nonzero vectors, so $`f` is $`C^r` for the atlases of
+{name}`Projectivization.instChartedSpace` ({forward}`Projectivization.contMDiff_of_contDiffOn`), and
+likewise on an open set where it is given by such an $`F`
+({forward}`Projectivization.contMDiffOn_of_contDiffOn`). This includes the analytic order $`\omega`.
+Over $`\mathbb{C}`, with $`F` given by homogeneous polynomials of a common degree without common
+nonzero zero, these are holomorphic maps of complex projective spaces.
 
-In particular, an injective linear map `f : 𝕜ᵐ⁺¹ → 𝕜ⁿ⁺¹` induces a `C^r` map
-`Projectivization.map f`, sending the line `[v]` to `[f v]` (`Projectivization.contMDiff_map`).
-This covers the linear inclusions `ℙᵐ → ℙⁿ`, the coordinate permutations and, more generally,
-the projective linear transformations. A linear equivalence induces a `C^r` diffeomorphism
-(`Projectivization.mapDiffeomorph`), and every group acting linearly on `𝕜ⁿ⁺¹`, such as the
-general linear group, acts on `ℙ 𝕜 (Fin (n + 1) → 𝕜)` by analytic maps
-(`Projectivization.instContMDiffConstSMul`); so does the projective general linear group
-`PGL(Fin (n + 1), 𝕜)` (`Projectivization.instContMDiffConstSMulPGL`). Over `ℂ` these are the
+In particular, an injective linear map $`f : \mathbb{k}^{m+1} \to \mathbb{k}^{n+1}` induces a $`C^r`
+map {name}`Projectivization.map` applied to $`f`, sending the line $`[v]` to $`[f(v)]`
+({forward}`Projectivization.contMDiff_map`). This covers the linear inclusions
+$`\mathbb{P}^m \to \mathbb{P}^n`, the coordinate permutations and, more generally, the projective
+linear transformations. A linear equivalence induces a $`C^r` diffeomorphism
+({forward}`Projectivization.mapDiffeomorph`), and every group acting linearly on
+$`\mathbb{k}^{n+1}`, such as the general linear group, acts on
+$`\mathbb{P}(\operatorname{Fin}(n + 1) \to \mathbb{k})` by analytic maps
+({forward}`Projectivization.instContMDiffConstSMul`); so does the projective general linear group
+$`\operatorname{PGL}(\operatorname{Fin}(n + 1), \mathbb{k})`
+({forward}`Projectivization.instContMDiffConstSMulPGL`). Over $`\mathbb{C}` these are the
 holomorphic maps of complex projective spaces induced by linear maps, and the projective linear
-transformations act on `ℂℙⁿ` by biholomorphisms.
+transformations act on $`\mathbb{C}\mathbb{P}^n` by biholomorphisms.
 
-Over `ℝ` and `ℂ` the map induced by an injective linear map is moreover a closed embedding, since
-projective space is compact (`Projectivization.isClosedEmbedding_map`), and a `C^r` embedding for
-every `r ≥ 1`, also for the underlying real structures (`Projectivization.isSmoothEmbedding_map`): a
-linear left inverse induces a `C^r` left inverse near its image.
+Over $`\mathbb{R}` and $`\mathbb{C}` the map induced by an injective linear map is moreover a closed
+embedding, since projective space is compact ({name}`Projectivization.isClosedEmbedding_map`), and a
+$`C^r` embedding for every $`r \ge 1`, also for the underlying real structures
+({forward}`Projectivization.isSmoothEmbedding_map`): a linear left inverse induces a $`C^r` left
+inverse near its image.
 
-A linear map `G : 𝕜ᵐ⁺¹ → 𝕜ⁿ⁺¹` which is not injective still induces the map `[v] ↦ [G v]` on the
-open set where `G` does not vanish, and it is `C^r` there
-(`Projectivization.contMDiffOn_linearProjection`). Read through the derivative of the projection
-`𝕜ᵐ⁺¹ ∖ 0 → ℙᵐ`, its derivative at `[v]` sends `mfderivMk v w` to `mfderivMk (G v) (G w)`
-(`Projectivization.mfderiv_linearProjection_mfderivMk`). For injective `G` this is the derivative
-of `Projectivization.map G` (`Projectivization.mfderiv_map_mfderivMk`), and the range of the
-derivative of `Projectivization.map G` at a point `[u]` of its image is the image of `range G` under
-the derivative of the projection at `u` (`Projectivization.range_mfderiv_map`): this is the
-tangent space at `[u]` of the linearly embedded projective space `ℙ(range G)`.
+A linear map $`G : \mathbb{k}^{m+1} \to \mathbb{k}^{n+1}` which is not injective still induces the
+map $`[v] \mapsto [G v]` on the open set where $`G` does not vanish, and it is $`C^r` there
+({forward}`Projectivization.contMDiffOn_linearProjection`). Read through the derivative of the
+projection $`\mathbb{k}^{m+1} \setminus 0 \to \mathbb{P}^m`, its derivative at $`[v]` sends
+$`\operatorname{mfderivMk}(v, w)` to $`\operatorname{mfderivMk}(G(v), G(w))`
+({forward}`Projectivization.mfderiv_linearProjection_mfderivMk`). For injective $`G` this is the
+derivative of {name}`Projectivization.map` applied to $`G`
+({forward}`Projectivization.mfderiv_map_mfderivMk`), and the range of the derivative of
+{name}`Projectivization.map` applied to $`G` at a point $`[u]` of its image is the image of
+$`\operatorname{range}(G)` under the derivative of the projection at $`u`
+({forward}`Projectivization.range_mfderiv_map`): this is the tangent space at $`[u]` of the linearly
+embedded projective space $`\mathbb{P}(\operatorname{range}(G))`.
 
 ## Main declarations
 
-* `Projectivization.contMDiffOn_of_contDiffOn`, `Projectivization.contMDiff_of_contDiffOn`: a map
-  of projective spaces given by a `C^r` map of homogeneous coordinates is `C^r`.
-* `Projectivization.contMDiff_map`: the map induced by an injective linear map is `C^r` for every
-  `r`.
-* `Projectivization.contMDiffOn_linearProjection`: the map induced by a linear map is `C^r` where
-  the linear map does not vanish.
-* `Projectivization.mfderiv_linearProjection_mfderivMk`: the derivative of the map
-  `[w] ↦ [G w]` induced by a linear map `G`, read through the projection.
-* `Projectivization.mfderiv_map_mfderivMk`, `Projectivization.range_mfderiv_map`: the derivative
-  of the map induced by an injective linear map, and its range.
-* `Projectivization.isSmoothEmbedding_map`: over `ℝ` or `ℂ`, the map induced by an injective
-  linear map is a `C^r` embedding for every `r ≥ 1`.
-* `Projectivization.mapDiffeomorph`: the `C^r` diffeomorphism induced by a linear equivalence.
-* `Projectivization.instContMDiffConstSMul`, `Projectivization.instContMDiffConstSMulPGL`: linear
-  group actions on projective space are by analytic maps.
+* {forward}`Projectivization.contMDiffOn_of_contDiffOn`,
+  {forward}`Projectivization.contMDiff_of_contDiffOn`: a map of projective spaces given by a $`C^r`
+  map of homogeneous coordinates is $`C^r`.
+* {forward}`Projectivization.contMDiff_map`: the map induced by an injective linear map is $`C^r`
+  for every $`r`.
+* {forward}`Projectivization.contMDiffOn_linearProjection`: the map induced by a linear map is
+  $`C^r` where the linear map does not vanish.
+* {forward}`Projectivization.mfderiv_linearProjection_mfderivMk`: the derivative of the map
+  $`[w] \mapsto [G w]` induced by a linear map $`G`, read through the projection.
+* {forward}`Projectivization.mfderiv_map_mfderivMk`, {forward}`Projectivization.range_mfderiv_map`:
+  the derivative of the map induced by an injective linear map, and its range.
+* {forward}`Projectivization.isSmoothEmbedding_map`: over $`\mathbb{R}` or $`\mathbb{C}`, the map
+  induced by an injective linear map is a $`C^r` embedding for every $`r \ge 1`.
+* {forward}`Projectivization.mapDiffeomorph`: the $`C^r` diffeomorphism induced by a linear
+  equivalence.
+* {forward}`Projectivization.instContMDiffConstSMul`,
+  {forward}`Projectivization.instContMDiffConstSMulPGL`: linear group actions on projective space
+  are by analytic maps.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1.
 -/
 
 public section
@@ -87,9 +103,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {m n : ℕ}
 
 /-! ### Analyticity -/
 
-/-- A map of projective spaces sending `[v]` to `[F v]` on an open set `s`, for a map `F` of
-homogeneous coordinates which is `C^r` on the nonzero vectors spanning points of `s` and does not
-vanish there, is `C^r` on `s`; for `r = ω` it is analytic there. -/
+/-- A map of projective spaces sending $`[v]` to $`[F(v)]` on an open set {lean}`s`, for a map
+{lean}`F` of homogeneous coordinates which is $`C^r` on the nonzero vectors spanning points of
+{lean}`s` and does not vanish there, is $`C^r` on {lean}`s`; for $`r = \omega` it is analytic there.
+-/
 theorem contMDiffOn_of_contDiffOn {f : ℙ 𝕜 (Fin (m + 1) → 𝕜) → ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     {F : (Fin (m + 1) → 𝕜) → Fin (n + 1) → 𝕜} {s : Set (ℙ 𝕜 (Fin (m + 1) → 𝕜))} {r : ℕ∞ω}
     (hs : IsOpen s) (hF : ContDiffOn 𝕜 r F {v | ∃ hv : v ≠ 0, mk 𝕜 v hv ∈ s})
@@ -135,10 +152,11 @@ theorem contMDiffOn_of_contDiffOn {f : ℙ 𝕜 (Fin (m + 1) → 𝕜) → ℙ �
     ← affineChart_apply_affineChart_symm i j _ _ (hf _ _ hys),
     (affineChart j).left_inv (by rwa [affineChart_source])]
 
-/-- A map of projective spaces sending `[v]` to `[F v]`, for a map `F` of homogeneous coordinates
-which is `C^r` on the nonzero vectors and does not vanish there, is `C^r`; for `r = ω` it is
-analytic. Over `ℂ` and for polynomial `F` this is the holomorphy of maps of projective spaces given
-by homogeneous polynomials of a common degree without common nonzero zero. -/
+/-- A map of projective spaces sending $`[v]` to $`[F(v)]`, for a map {lean}`F` of homogeneous
+coordinates which is $`C^r` on the nonzero vectors and does not vanish there, is $`C^r`; for
+$`r = \omega` it is analytic. Over $`\mathbb{C}` and for polynomial {lean}`F` this is the holomorphy
+of maps of projective spaces given by homogeneous polynomials of a common degree without common
+nonzero zero. -/
 theorem contMDiff_of_contDiffOn {f : ℙ 𝕜 (Fin (m + 1) → 𝕜) → ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     {F : (Fin (m + 1) → 𝕜) → Fin (n + 1) → 𝕜} {r : ℕ∞ω} (hF : ContDiffOn 𝕜 r F {v | v ≠ 0})
     (hF₀ : ∀ v, v ≠ 0 → F v ≠ 0) (hf : ∀ v (hv : v ≠ 0), f (mk 𝕜 v hv) = mk 𝕜 (F v) (hF₀ v hv)) :
@@ -147,8 +165,8 @@ theorem contMDiff_of_contDiffOn {f : ℙ 𝕜 (Fin (m + 1) → 𝕜) → ℙ �
   exact contMDiffOn_of_contDiffOn isOpen_univ (hF.mono fun v ⟨hv, _⟩ ↦ hv)
     (fun v hv _ ↦ hF₀ v hv) fun v hv _ ↦ hf v hv
 
-/-- The map of projective spaces induced by an injective linear map is `C^r` for every `r`; for
-`r = ω` it is analytic. Over `ℂ` it is holomorphic. -/
+/-- The map of projective spaces induced by an injective linear map is $`C^r` for every {lean}`r`;
+for $`r = \omega` it is analytic. Over $`\mathbb{C}` it is holomorphic. -/
 theorem contMDiff_map (f : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜)
     (hf : Function.Injective f) (r : ℕ∞ω) :
     ContMDiff 𝓘(𝕜, Fin m → 𝕜) 𝓘(𝕜, Fin n → 𝕜) r (map f hf) :=
@@ -157,9 +175,9 @@ theorem contMDiff_map (f : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → �
       Fin (n + 1) → 𝕜).contDiff.contDiffOn
     (fun _ hv ↦ (map_ne_zero_iff f hf).2 hv) fun _ _ ↦ map_mk _ _ _ _
 
-/-- The map `[w] ↦ [G w]` induced by a linear map `G` is `C^r` for every `r` on the open set
-`Projectivization.linearProjectionDomain G` where `G` does not vanish; for `r = ω` it is analytic
-there. -/
+/-- The map $`[w] \mapsto [G w]` induced by a linear map {lean}`G` is $`C^r` for every {lean}`r` on
+the open set {lean}`Projectivization.linearProjectionDomain G` where {lean}`G` does not vanish; for
+$`r = \omega` it is analytic there. -/
 theorem contMDiffOn_linearProjection (G : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜) (r : ℕ∞ω) :
     ContMDiffOn 𝓘(𝕜, Fin m → 𝕜) 𝓘(𝕜, Fin n → 𝕜) r (linearProjection G)
       (linearProjectionDomain G) :=
@@ -169,8 +187,8 @@ theorem contMDiffOn_linearProjection (G : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fi
     (fun _ hv h ↦ (mk_mem_linearProjectionDomain_iff G hv).1 h)
     fun _ hv _ ↦ linearProjection_mk G hv _
 
-/-- The map `[w] ↦ [G w]` induced by a linear map `G` is differentiable at every point where `G`
-does not vanish. -/
+/-- The map $`[w] \mapsto [G w]` induced by a linear map {lean}`G` is differentiable at every point
+where {lean}`G` does not vanish. -/
 theorem mdifferentiableAt_linearProjection (G : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜)
     {x : ℙ 𝕜 (Fin (m + 1) → 𝕜)} (hx : x ∈ linearProjectionDomain G) :
     MDifferentiableAt 𝓘(𝕜, Fin m → 𝕜) 𝓘(𝕜, Fin n → 𝕜) (linearProjection G) x :=
@@ -178,10 +196,10 @@ theorem mdifferentiableAt_linearProjection (G : (Fin (m + 1) → 𝕜) →ₗ[�
     ((isOpen_linearProjectionDomain (LinearMap.continuous_on_pi G)).mem_nhds hx)).mdifferentiableAt
       one_ne_zero
 
-/-- **The derivative of a linear projection.** For a linear map `G` and `v ≠ 0` with `G v ≠ 0`,
-the derivative at `[v]` of the map `[w] ↦ [G w]` induced by `G`, applied to the image of a vector
-`w` under the derivative of the projection at `v`, is the image of `G w` under the derivative of the
-projection at `G v`. -/
+/-- *The derivative of a linear projection.* For a linear map {lean}`G` and $`v \ne 0` with
+{lean}`G v ≠ 0`, the derivative at $`[v]` of the map $`[w] \mapsto [G w]` induced by {lean}`G`,
+applied to the image of a vector {lean}`w` under the derivative of the projection at {lean}`v`, is
+the image of {lean}`G w` under the derivative of the projection at {lean}`G v`. -/
 theorem mfderiv_linearProjection_mfderivMk (G : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜)
     {v : Fin (m + 1) → 𝕜} (hv : v ≠ 0) (hGv : G v ≠ 0) (w : Fin (m + 1) → 𝕜) :
     mfderiv 𝓘(𝕜, Fin m → 𝕜) 𝓘(𝕜, Fin n → 𝕜) (linearProjection G) (mk 𝕜 v hv)
@@ -215,10 +233,10 @@ theorem mfderiv_linearProjection_mfderivMk (G : (Fin (m + 1) → 𝕜) →ₗ[�
   -- definitionally.
   exact DFunLike.congr_fun h w
 
-/-- **The derivative of the map induced by an injective linear map.** For injective `f` and
-`v ≠ 0`, the derivative at `[v]` of `Projectivization.map f`, applied to the image of a vector `w`
-under the derivative of the projection at `v`, is the image of `f w` under the derivative of the
-projection at `f v`. -/
+/-- *The derivative of the map induced by an injective linear map.* For injective {lean}`f` and
+$`v \ne 0`, the derivative at $`[v]` of {lean}`Projectivization.map f`, applied to the image of a
+vector {lean}`w` under the derivative of the projection at {lean}`v`, is the image of {lean}`f w`
+under the derivative of the projection at {lean}`f v`. -/
 theorem mfderiv_map_mfderivMk (f : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜)
     (hf : Function.Injective f) {v : Fin (m + 1) → 𝕜} (hv : v ≠ 0) (w : Fin (m + 1) → 𝕜) :
     mfderiv 𝓘(𝕜, Fin m → 𝕜) 𝓘(𝕜, Fin n → 𝕜) (map f hf) (mk 𝕜 v hv) (mfderivMk v w) =
@@ -226,11 +244,12 @@ theorem mfderiv_map_mfderivMk (f : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 
   rw [← linearProjection_eq_map f hf]
   exact mfderiv_linearProjection_mfderivMk f hv ((map_ne_zero_iff f hf).2 hv) w
 
-/-- **The tangent spaces of a linearly embedded projective space.** For injective `f`, the range
-of the derivative of `Projectivization.map f` at a point `x` with image `[u]` is the image of the
-range of `f` under the derivative of the projection at `u`. So the image `ℙ(range f)` of
-`Projectivization.map f`, a submanifold over `ℝ` or `ℂ` by `Projectivization.isSmoothEmbedding_map`,
-has tangent space at `[u]` the image of `range f` under the derivative of `w ↦ [w]` at `u`. -/
+/-- *The tangent spaces of a linearly embedded projective space.* For injective {lean}`f`, the range
+of the derivative of {lean}`Projectivization.map f` at a point {lean}`x` with image $`[u]` is the
+image of the range of {lean}`f` under the derivative of the projection at {lean}`u`. So the image
+{lean}`ℙ 𝕜 (LinearMap.range f)` of {lean}`Projectivization.map f`, a submanifold over $`\mathbb{R}`
+or $`\mathbb{C}` by {forward}`Projectivization.isSmoothEmbedding_map`, has tangent space at $`[u]`
+the image of {lean}`range f` under the derivative of $`w \mapsto [w]` at {lean}`u`. -/
 theorem range_mfderiv_map (f : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜)
     (hf : Function.Injective f) {x : ℙ 𝕜 (Fin (m + 1) → 𝕜)} {u : Fin (n + 1) → 𝕜} (hu : u ≠ 0)
     (hx : map f hf x = mk 𝕜 u hu) :
@@ -255,8 +274,9 @@ theorem range_mfderiv_map (f : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) �
 
 /-! ### Diffeomorphisms induced by linear equivalences -/
 
-/-- A linear equivalence `e : 𝕜ᵐ⁺¹ ≃ 𝕜ⁿ⁺¹` induces a `C^r` diffeomorphism of projective spaces,
-for every `r`, sending `[v]` to `[e v]`. Over `ℂ` and for `r = ω` it is a biholomorphism. -/
+/-- A linear equivalence $`e : \mathbb{k}^{m+1} \simeq \mathbb{k}^{n+1}` induces a $`C^r`
+diffeomorphism of projective spaces, for every {lean}`r`, sending $`[v]` to $`[e(v)]`. Over
+$`\mathbb{C}` and for $`r = \omega` it is a biholomorphism. -/
 def mapDiffeomorph (e : (Fin (m + 1) → 𝕜) ≃ₗ[𝕜] Fin (n + 1) → 𝕜) (r : ℕ∞ω) :
     ℙ 𝕜 (Fin (m + 1) → 𝕜) ≃ₘ^r⟮𝓘(𝕜, Fin m → 𝕜), 𝓘(𝕜, Fin n → 𝕜)⟯ ℙ 𝕜 (Fin (n + 1) → 𝕜) where
   toFun := map (e : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜) e.injective
@@ -278,9 +298,10 @@ theorem mapDiffeomorph_symm (e : (Fin (m + 1) → 𝕜) ≃ₗ[𝕜] Fin (n + 1)
 
 /-! ### Linear group actions -/
 
-/-- A group acting linearly on `𝕜ⁿ⁺¹`, such as the general linear group, its matrix form or the
-special linear group, acts on `ℙ 𝕜 (Fin (n + 1) → 𝕜)` by `C^r` maps for every `r`; each element
-therefore acts by a diffeomorphism, `Diffeomorph.constSmul`. -/
+/-- A group acting linearly on $`\mathbb{k}^{n+1}`, such as the general linear group, its matrix
+form or the special linear group, acts on {lean}`ℙ 𝕜 (Fin (n + 1) → 𝕜)` by $`C^r` maps for every
+{lean}`r`; each element therefore acts by a diffeomorphism,
+{name (scope := "TauCeti.Geometry.Manifold.Algebra.SMul.Basic")}`Diffeomorph.constSmul`. -/
 instance instContMDiffConstSMul {G : Type*} [Group G] [DistribMulAction G (Fin (n + 1) → 𝕜)]
     [SMulCommClass G 𝕜 (Fin (n + 1) → 𝕜)] (r : ℕ∞ω) :
     ContMDiffConstSMul 𝓘(𝕜, Fin n → 𝕜) r G (ℙ 𝕜 (Fin (n + 1) → 𝕜)) where
@@ -293,9 +314,9 @@ instance instContMDiffConstSMul {G : Type*} [Group G] [DistribMulAction G (Fin (
     rw [h]
     exact contMDiff_map _ e.injective r
 
-/-- The projective general linear group `PGL(Fin (n + 1), 𝕜)` acts on `ℙ 𝕜 (Fin (n + 1) → 𝕜)` by
-`C^r` maps for every `r`. Over `ℂ` the projective linear transformations are biholomorphisms of
-`ℂℙⁿ`. -/
+/-- The projective general linear group {lean}`PGL(Fin (n + 1), 𝕜)` acts on
+{lean}`ℙ 𝕜 (Fin (n + 1) → 𝕜)` by $`C^r` maps for every {lean}`r`. Over $`\mathbb{C}` the projective
+linear transformations are biholomorphisms of $`\mathbb{C}\mathbb{P}^n`. -/
 instance instContMDiffConstSMulPGL (r : ℕ∞ω) :
     ContMDiffConstSMul 𝓘(𝕜, Fin n → 𝕜) r PGL(Fin (n + 1), 𝕜) (ℙ 𝕜 (Fin (n + 1) → 𝕜)) where
   contMDiff_const_smul g := by
@@ -312,10 +333,11 @@ namespace Projectivization
 variable {𝕜 𝕜' : Type*} [RCLike 𝕜] [RCLike 𝕜'] [NormedAlgebra 𝕜' 𝕜] [FiniteDimensional 𝕜' 𝕜]
   {m n : ℕ}
 
-/-- **Linear embeddings of projective spaces.** Over `ℝ` or `ℂ`, the map `ℙᵐ → ℙⁿ` induced by an
-injective linear map `𝕜ᵐ⁺¹ → 𝕜ⁿ⁺¹` is a `C^r` embedding for every `r ≥ 1`, for the manifold
-structures over `𝕜` as well as for the underlying ones over a subfield `𝕜'` such as `ℝ`. Its image
-is closed by `Projectivization.isClosedEmbedding_map`. -/
+/-- *Linear embeddings of projective spaces.* Over $`\mathbb{R}` or $`\mathbb{C}`, the map
+$`\mathbb{P}^m \to \mathbb{P}^n` induced by an injective linear map
+$`\mathbb{k}^{m+1} \to \mathbb{k}^{n+1}` is a $`C^r` embedding for every $`r \ge 1`, for the
+manifold structures over {lean}`𝕜` as well as for the underlying ones over a subfield {lean}`𝕜'`
+such as $`\mathbb{R}`. Its image is closed by {name}`Projectivization.isClosedEmbedding_map`. -/
 theorem isSmoothEmbedding_map (f : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜)
     (hf : Function.Injective f) {r : ℕ∞ω} (hr : 1 ≤ r) :
     Manifold.IsSmoothEmbedding 𝓘(𝕜', Fin m → 𝕜) 𝓘(𝕜', Fin n → 𝕜) r (map f hf) := by

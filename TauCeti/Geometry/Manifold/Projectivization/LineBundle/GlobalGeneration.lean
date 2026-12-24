@@ -9,64 +9,74 @@ public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.S
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Constant
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Tangent
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Global generation of `𝒪(k)`, `k ≥ 0`, and of the tangent bundle of `ℂPᵐ⁺¹` along lines
+# Global generation of $`\mathcal{O}(k)`, $`k \ge 0`, and of the tangent bundle of
+$`\mathbb{C}P^{m+1}` along lines
 
-A holomorphic vector bundle `V` over a complex manifold `X` is globally generated at a point `x`
-when every vector of the fibre `V x` is the value at `x` of a global holomorphic section: the
-evaluation `H⁰(X, V) → V x` (`TauCeti.holomorphicSectionSheaf.sectionEval` over the open set `⊤`)
-is onto. This file proves global generation at every point for the bundles that occur on the
-components of a genus-zero stable map in the class of a line of `ℂPᵐ⁺¹`.
+A holomorphic vector bundle $`V` over a complex manifold $`X` is globally generated at a point $`x`
+when every vector of the fibre $`V(x)` is the value at $`x` of a global holomorphic section: the
+evaluation $`H^0(X, V) \to V x` ({name}`TauCeti.holomorphicSectionSheaf.sectionEval` over the open
+set $`\top`) is onto. This file proves global generation at every point for the bundles that occur
+on the components of a genus-zero stable map in the class of a line of $`\mathbb{C}P^{m+1}`.
 
-* **`𝒪(k)` for `k ≥ 0`.** At a point `x` of `ℂℙⁿ`, let `a` be the index of the preferred affine
-  chart at `x`, so that the representative of `x` has `x a ≠ 0`. The homogeneous polynomial
-  `c X_a ^ k` defines a holomorphic section of `𝒪(k)` (`Projectivization.homogeneousSection`) whose
-  coordinate at `x` in the frame of the chart `a` is `c`
-  (`Projectivization.sectionEval_twistCore_surjective`).
-* **Split bundles.** If every twist `k l` is nonnegative, a vector of the fibre of
-  `⨁ₗ 𝒪(k l)` at `x` is the value of the sum of the sections of its components placed in the
-  summands (`Projectivization.sectionEval_twistSumCore_surjective`).
-* **Lines.** Along a line `ℓ' : ℂℙ¹ → ℂPᵐ⁺¹`, the pullback `ℓ'* TℂPᵐ⁺¹` is holomorphically
-  `𝒪(2) ⊕ 𝒪(1)ᵐ`
-  (`exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist` in the
-  namespace `Projectivization`), and global generation passes along isomorphisms of holomorphic
-  bundles (`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_iff_of_linearEquiv`), so
-  `ℓ'* TℂPᵐ⁺¹` is globally generated
-  (`Projectivization.sectionEval_pullback_map_tangentSpace_surjective`).
-* **Constant maps.** Along a constant map `u : ℂℙⁿ → X`, the pullback `u* V` of a bundle with
-  finite-dimensional model fibre is the trivial bundle `⨁ₗ 𝒪(0)`
-  (`Projectivization.exists_continuousLinearEquiv_pullback_twistSumCore_zero_of_forall_eq`), hence
-  globally generated (`Projectivization.sectionEval_pullback_surjective_of_forall_eq`); for the
-  tangent bundle, `Projectivization.sectionEval_pullback_tangentSpace_surjective_of_forall_eq`.
+* *$`\mathcal{O}(k)` for $`k \ge 0`.* At a point $`x` of $`\mathbb{C}\mathbb{P}^n`, let $`a` be the
+  index of the preferred affine chart at $`x`, so that the representative of $`x` has $`x a \ne 0`.
+  The homogeneous polynomial $`c X_a^k` defines a holomorphic section of $`\mathcal{O}(k)`
+  ({name}`Projectivization.homogeneousSection`) whose coordinate at $`x` in the frame of the chart
+  $`a` is $`c` ({forward}`Projectivization.sectionEval_twistCore_surjective`).
+* *Split bundles.* If every twist $`k l` is nonnegative, a vector of the fibre of
+  $`\bigoplus_l \mathcal{O}(k l)` at $`x` is the value of the sum of the sections of its components
+  placed in the summands ({forward}`Projectivization.sectionEval_twistSumCore_surjective`).
+* *Lines.* Along a line $`\ell' : \mathbb{C}\mathbb{P}^1 \to \mathbb{C}P^{m+1}`, the pullback
+  $`\ell'^* T\mathbb{C}P^{m+1}` is holomorphically $`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`
+  ({name (full := Projectivization.exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist)}`exists_continuousLinearEquiv_pullback_map_tangentSpace_twistSumCore_lineTwist`
+  in the namespace {name}`Projectivization`), and global generation passes along isomorphisms of
+  holomorphic bundles
+  ({name}`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_iff_of_linearEquiv`), so
+  $`\ell'^* T\mathbb{C}P^{m+1}` is globally generated
+  ({forward}`Projectivization.sectionEval_pullback_map_tangentSpace_surjective`).
+* *Constant maps.* Along a constant map $`u : \mathbb{C}\mathbb{P}^n \to X`, the pullback $`u^* V`
+  of a bundle with finite-dimensional model fibre is the trivial bundle
+  $`\bigoplus_l \mathcal{O}(0)`
+  ({name}`Projectivization.exists_continuousLinearEquiv_pullback_twistSumCore_zero_of_forall_eq`),
+  hence globally generated
+  ({forward}`Projectivization.sectionEval_pullback_surjective_of_forall_eq`); for the tangent
+  bundle, {forward}`Projectivization.sectionEval_pullback_tangentSpace_surjective_of_forall_eq`.
 
-On a nodal curve `C` of arithmetic genus zero, with a map `u` that is a line on one component and
-constant on the others, the sheaf `u* TℂPᵐ⁺¹` has `H¹ = 0` on every component
-(`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`,
-`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_forall_eq`).
-In the normalization sequence of `C`, the first cohomology of `u* TℂPᵐ⁺¹` on `C` is then the
-cokernel of the map from the sections on the components to the fibres at the nodes, the difference
-of the evaluations at the two branches of each node
-(`TauCeti.DualGraph.twistedCoboundary`). That map is onto as soon as every evaluation is onto
-(`TauCeti.DualGraph.twistedCoboundary_surjective_of_firstBetti_eq_zero`), and the results of this
-file are those evaluations.
+On a nodal curve $`C` of arithmetic genus zero, with a map $`u` that is a line on one component and
+constant on the others, the sheaf $`u^* T\mathbb{C}P^{m+1}` has $`H^1 = 0` on every component
+({name (scope := "TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Tangent")}`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`,
+{name (scope := "TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Constant")}`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_forall_eq`).
+In the normalization sequence of $`C`, the first cohomology of $`u^* T\mathbb{C}P^{m+1}` on $`C` is
+then the cokernel of the map from the sections on the components to the fibres at the nodes, the
+difference of the evaluations at the two branches of each node
+({name (scope := "TauCeti.AlgebraicGeometry.Curves.DualGraph.Coboundary")}`TauCeti.DualGraph.twistedCoboundary`).
+That map is onto as soon as every evaluation is onto
+({name (scope := "TauCeti.AlgebraicGeometry.Curves.DualGraph.Coboundary")}`TauCeti.DualGraph.twistedCoboundary_surjective_of_firstBetti_eq_zero`),
+and the results of this file are those evaluations.
 
 ## Main results
 
-* `Projectivization.sectionEval_twistCore_surjective`: `𝒪(k)` is globally generated for `k ≥ 0`.
-* `Projectivization.sectionEval_twistSumCore_surjective`: so is `⨁ₗ 𝒪(k l)` when all `k l ≥ 0`.
-* `Projectivization.sectionEval_pullback_map_tangentSpace_surjective`: the pullback of the tangent
-  bundle of `ℂPᵐ⁺¹` along a line is globally generated.
-* `Projectivization.sectionEval_pullback_surjective_of_forall_eq`,
-  `Projectivization.sectionEval_pullback_tangentSpace_surjective_of_forall_eq`: pullbacks along
-  constant maps are globally generated.
+* {forward}`Projectivization.sectionEval_twistCore_surjective`: $`\mathcal{O}(k)` is globally
+  generated for $`k \ge 0`.
+* {forward}`Projectivization.sectionEval_twistSumCore_surjective`: so is
+  $`\bigoplus_l \mathcal{O}(k l)` when all $`k l \ge 0`.
+* {forward}`Projectivization.sectionEval_pullback_map_tangentSpace_surjective`: the pullback of the
+  tangent bundle of $`\mathbb{C}P^{m+1}` along a line is globally generated.
+* {forward}`Projectivization.sectionEval_pullback_surjective_of_forall_eq`,
+  {forward}`Projectivization.sectionEval_pullback_tangentSpace_surjective_of_forall_eq`: pullbacks
+  along constant maps are globally generated.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   arXiv:alg-geom/9608011, proof of Lemma 10 (the normalization sequence on a tree of rational
-  curves, with `μ* T_X` generated by global sections).
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §1
+  curves, with $`\mu^* T_X` generated by global sections).
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §1
   (sections of the hyperplane bundle and its powers).
 -/
 
@@ -79,9 +89,10 @@ namespace Projectivization
 
 variable {n : ℕ}
 
-/-- **`𝒪(k)` is globally generated for `k ≥ 0`.** At every point `x` of `ℂℙⁿ`, every value of
-the fibre of `𝒪(k)` is taken at `x` by a global holomorphic section: the section of the
-homogeneous polynomial `c X_a ^ k`, for `a` the preferred chart at `x`. -/
+/-- *$`\mathcal{O}(k)` is globally generated for $`k \ge 0`.* At every point {lean}`x` of
+$`\mathbb{C}\mathbb{P}^n`, every value of the fibre of $`\mathcal{O}(k)` is taken at {lean}`x` by a
+global holomorphic section: the section of the homogeneous polynomial $`c X_a^k`, for $`a` the
+preferred chart at {lean}`x`. -/
 theorem sectionEval_twistCore_surjective {k : ℤ} (hk : 0 ≤ k) (x : ℙ ℂ (Fin (n + 1) → ℂ)) :
     Function.Surjective (holomorphicSectionSheaf.sectionEval 𝓘(ℂ, Fin n → ℂ) ℂ
       (twistCore (𝕜 := ℂ) (n := n) k).Fiber ⊤ x (Opens.mem_top x)) := by
@@ -106,9 +117,9 @@ theorem sectionEval_twistCore_surjective {k : ℤ} (hk : 0 ≤ k) (x : ℙ ℂ (
   -- `hval` is an equation in `ℂ`, which is the fibre `(twistCore d).Fiber x` by definition.
   exact (holomorphicSectionSheaf.ofContMDiff_apply _ _ _).trans hval
 
-/-- **Split bundles with nonnegative twists are globally generated.** If `k l ≥ 0` for every `l`,
-then at every point `x` of `ℂℙⁿ` every vector of the fibre of `⨁ₗ 𝒪(k l)` is the value at `x` of
-a global holomorphic section. -/
+/-- *Split bundles with nonnegative twists are globally generated.* If $`k l \ge 0` for every $`l`,
+then at every point {lean}`x` of $`\mathbb{C}\mathbb{P}^n` every vector of the fibre of
+$`\bigoplus_l \mathcal{O}(k l)` is the value at {lean}`x` of a global holomorphic section. -/
 theorem sectionEval_twistSumCore_surjective {κ : Type} [Fintype κ] {k : κ → ℤ}
     (hk : ∀ l, 0 ≤ k l) (x : ℙ ℂ (Fin (n + 1) → ℂ)) :
     Function.Surjective (holomorphicSectionSheaf.sectionEval 𝓘(ℂ, Fin n → ℂ) (κ → ℂ)
@@ -123,10 +134,12 @@ theorem sectionEval_twistSumCore_surjective {κ : Type} [Fintype κ] {k : κ →
   rw [← hs l, holomorphicSectionSheaf.sectionEval_apply, holomorphicSectionSheaf.sectionEval_apply]
   exact twistSumSectionSingle_app_apply k l (s l) ⟨x, Opens.mem_top x⟩
 
-/-- **The tangent bundle of `ℂPᵐ⁺¹` along a line is globally generated.** Let `ℓ'` be an analytic
-map `ℂℙ¹ → ℂPᵐ⁺¹` sending `[v]` to `[f v]` for an injective linear map `f : ℂ² → ℂᵐ⁺²`. At every
-point `x` of `ℂℙ¹`, every tangent vector of `ℂPᵐ⁺¹` at `ℓ' x` is the value at `x` of a global
-holomorphic section of the pullback `ℓ'* TℂPᵐ⁺¹`, which is `𝒪(2) ⊕ 𝒪(1)ᵐ`. -/
+/-- *The tangent bundle of $`\mathbb{C}P^{m+1}` along a line is globally generated.* Let {lean}`ℓ'`
+be an analytic map $`\mathbb{C}\mathbb{P}^1 \to \mathbb{C}P^{m+1}` sending $`[v]` to $`[f(v)]` for
+an injective linear map $`f : \mathbb{C}^2 \to \mathbb{C}^{m+2}`. At every point {lean}`x` of
+$`\mathbb{C}\mathbb{P}^1`, every tangent vector of $`\mathbb{C}P^{m+1}` at {lean}`ℓ' x` is the value
+at {lean}`x` of a global holomorphic section of the pullback $`\ell'^* T\mathbb{C}P^{m+1}`, which is
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^m`. -/
 theorem sectionEval_pullback_map_tangentSpace_surjective {m : ℕ}
     (f : (Fin 2 → ℂ) →ₗ[ℂ] Fin (m + 2) → ℂ) (hf : Function.Injective f)
     (ℓ' : C^ω⟮𝓘(ℂ, Fin 1 → ℂ), ℙ ℂ (Fin 2 → ℂ); 𝓘(ℂ, Fin (m + 1) → ℂ),
@@ -148,10 +161,11 @@ theorem sectionEval_pullback_map_tangentSpace_surjective {m : ℕ}
 
 variable {H : Type*} [TopologicalSpace H] {X : Type} [TopologicalSpace X] [ChartedSpace H X]
 
-/-- **Pullbacks along constant maps are globally generated.** Let `V` be a vector bundle with
-finite-dimensional complex model fibre over a complex manifold `X`, and `u : ℂℙⁿ → X` a
-holomorphic map with constant value `c`. At every point `x` of `ℂℙⁿ`, every vector of `V c` is the
-value at `x` of a global holomorphic section of the pullback `u* V`, which is trivial. -/
+/-- *Pullbacks along constant maps are globally generated.* Let {lean}`V` be a vector bundle with
+finite-dimensional complex model fibre over a complex manifold {name}`X`, and
+$`u : \mathbb{C}\mathbb{P}^n \to X` a holomorphic map with constant value {lean}`c`. At every point
+{lean}`x` of $`\mathbb{C}\mathbb{P}^n`, every vector of {lean}`V c` is the value at {lean}`x` of a
+global holomorphic section of the pullback $`u^* V`, which is trivial. -/
 theorem sectionEval_pullback_surjective_of_forall_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {I : ModelWithCorners ℂ E H}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
@@ -167,10 +181,11 @@ theorem sectionEval_pullback_surjective_of_forall_eq
     (fun x ↦ (e x).toLinearEquiv) he (contMDiff_bundle_symm e he) (Opens.mem_top x)).2
     (sectionEval_twistSumCore_surjective (fun _ ↦ le_rfl) x)
 
-/-- **The tangent bundle along a constant map is globally generated.** For a holomorphic map
-`u : ℂℙⁿ → X` with constant value `c` into a complex manifold with finite-dimensional model, at
-every point `x` of `ℂℙⁿ` every tangent vector of `X` at `c` is the value at `x` of a global
-holomorphic section of the pullback `u* TX`. -/
+/-- *The tangent bundle along a constant map is globally generated.* For a holomorphic map
+$`u : \mathbb{C}\mathbb{P}^n \to X` with constant value {lean}`c` into a complex manifold with
+finite-dimensional model, at every point {lean}`x` of $`\mathbb{C}\mathbb{P}^n` every tangent vector
+of {name}`X` at {lean}`c` is the value at {lean}`x` of a global holomorphic section of the pullback
+$`u^* TX`. -/
 theorem sectionEval_pullback_tangentSpace_surjective_of_forall_eq
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {I : ModelWithCorners ℂ E H} [IsManifold I 1 X]

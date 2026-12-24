@@ -18,16 +18,18 @@ import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 
+set_option doc.verso true
+
 /-!
 # Gauss–Bonnet on a coordinate triangle
 
 On a positively oriented surface parametrization, the image of the triangle with
-vertices `0`, `1`, and `Complex.I` has total Gaussian curvature plus oriented
-boundary geodesic curvature and exterior corner angles equal to `2π`.
+vertices $`0`, $`1`, and {name}`Complex.I` has total Gaussian curvature plus oriented
+boundary geodesic curvature and exterior corner angles equal to $`2\pi`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 9.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -293,10 +295,10 @@ private theorem triangle_turning
 variable [T2Space M] [LindelofSpace M] [MeasurableSpace M] [BorelSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace J : M → Type _)]
 
-/-- **Gauss–Bonnet for a coordinate triangle.** The integral of Gaussian curvature over the
+/-- *Gauss–Bonnet for a coordinate triangle.* The integral of Gaussian curvature over the
 triangle, the signed geodesic curvature integrals along its three sides, and the supplements of
-its interior angles sum to `2π`. The side from `0` to `I` is subtracted, so the boundary
-orientation follows `0`, `1`, `I`, `0`. -/
+its interior angles sum to $`2\pi`. The side from $`0` to {name}`I` is subtracted, so the boundary
+orientation follows $`0`, $`1`, {name}`I`, $`0`. -/
 theorem
  integral_curvature_add_integral_geodesicCurvature_add_exteriorAngle_eq_two_pi_of_coordinateTriangle
     (htriangle : convexHull ℝ ({0, 1, Complex.I} : Set ℂ) ⊆ e.source)

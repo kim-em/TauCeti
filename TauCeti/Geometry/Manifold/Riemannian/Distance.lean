@@ -12,91 +12,101 @@ import TauCeti.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison and finiteness of the Riemannian distance, and the induced metric space
 
-`Manifold.riemannianEDist I x y` is the infimum of the lengths of `C¹` paths from `x` to `y`, an
-*extended* distance: it is `∞` as soon as no such path exists. This file identifies exactly when it
-is finite, and uses that to promote the extended metric space structure
-`EMetricSpace.ofRiemannianMetric` of a preconnected Riemannian manifold to an ordinary metric space
-structure, which is what statements about `dist`, `ProperSpace` and `CompleteSpace` need.
+$`\operatorname{riemannianEDist}(I, x, y)` is the infimum of the lengths of $`C^1` paths from $`x`
+to $`y`, an _extended_ distance: it is $`\infty` as soon as no such path exists. This file
+identifies exactly when it is finite, and uses that to promote the extended metric space structure
+{name}`EMetricSpace.ofRiemannianMetric` of a preconnected Riemannian manifold to an ordinary metric
+space structure, which is what statements about {name}`dist`, {name}`ProperSpace` and
+{name}`CompleteSpace` need.
 
-The key point is that `{y | riemannianEDist I x y < ∞}` is clopen: it is open because nearby points
-are at small Riemannian distance (`eventually_riemannianEDist_lt`), and its complement is open for
-the same reason. Hence it contains the connected component of `x`. Conversely a `C¹` path is in
-particular continuous, so a point at finite Riemannian distance from `x` lies in the connected
-component of `x`. Together these give
-`riemannianEDist_lt_top_iff_mem_connectedComponent`, of which finiteness on a preconnected manifold
-is the special case that matters downstream.
+The key point is that $`\{y \mid \operatorname{riemannianEDist}(I, x, y) < \infty\}` is clopen: it
+is open because nearby points are at small Riemannian distance
+({name}`eventually_riemannianEDist_lt`), and its complement is open for the same reason. Hence it
+contains the connected component of $`x`. Conversely a $`C^1` path is in particular continuous, so a
+point at finite Riemannian distance from $`x` lies in the connected component of $`x`. Together
+these give
+{forward (full := TauCeti.Manifold.riemannianEDist_lt_top_iff_mem_connectedComponent)}`riemannianEDist_lt_top_iff_mem_connectedComponent`,
+of which finiteness on a preconnected manifold is the special case that matters downstream.
 
 ## Main results
 
-* `TauCeti.Manifold.riemannianEDist_le_mul_of_norm_mfderiv_le_on_ball`: a differential bound
-  controls distances when an intrinsic ball has room for an almost minimizing path.
-* `TauCeti.Manifold.riemannianEDist_le_mul_of_ne_zero_or_lt_top`,
-  `TauCeti.Manifold.riemannianEDist_le_mul`: a `C¹` map with differential uniformly bounded by
-  a constant increases Riemannian extended distances by at most that factor. A zero factor is
-  allowed for finite source distance.
-* `TauCeti.Manifold.ofReal_mul_eNorm_sub_le_pathELength_comp`: conversely, a map from a normed
-  space whose differential stretches vectors by at least `c` along a `C¹` curve sends it to a curve
-  of length at least `c` times the displacement of the curve.
-* `TauCeti.IsRiemannianManifold.lipschitzWith_of_norm_mfderiv_le`: the corresponding global
+* {forward}`TauCeti.Manifold.riemannianEDist_le_mul_of_norm_mfderiv_le_on_ball`: a differential
+  bound controls distances when an intrinsic ball has room for an almost minimizing path.
+* {forward}`TauCeti.Manifold.riemannianEDist_le_mul_of_ne_zero_or_lt_top`,
+  {forward}`TauCeti.Manifold.riemannianEDist_le_mul`: a $`C^1` map with differential uniformly
+  bounded by a constant increases Riemannian extended distances by at most that factor. A zero
+  factor is allowed for finite source distance.
+* {forward}`TauCeti.Manifold.ofReal_mul_eNorm_sub_le_pathELength_comp`: conversely, a map from a
+  normed space whose differential stretches vectors by at least $`c` along a $`C^1` curve sends it
+  to a curve of length at least $`c` times the displacement of the curve.
+* {forward}`TauCeti.IsRiemannianManifold.lipschitzWith_of_norm_mfderiv_le`: the corresponding global
   Lipschitz estimate when both ambient extended distances are Riemannian;
-  `lipschitzWith_of_norm_mfderiv_le_of_pseudoMetricSpace` allows a zero factor when the source
-  has finite distances.
-* `ContMDiffOn.image_eball_subset_of_norm_mfderiv_le`: a differential bound on an open extended
-  ball gives the corresponding bound on its image radius.
-* `TauCeti.Manifold.riemannianEDist_lt_top_iff_mem_connectedComponent`: the Riemannian distance from
-  `x` to `y` is finite if and only if `y` lies in the connected component of `x`.
-* `TauCeti.Manifold.riemannianEDist_ne_top`: on a preconnected manifold the Riemannian distance is
-  never `∞`.
-* `TauCeti.PseudoMetricSpace.ofRiemannianMetric` and `TauCeti.MetricSpace.ofRiemannianMetric`: the
-  (pseudo)metric space structures of a preconnected Riemannian manifold, refining
-  `PseudoEMetricSpace.ofRiemannianMetric` and `EMetricSpace.ofRiemannianMetric`; both satisfy
-  `IsRiemannianManifold I M`, and `PseudoMetricSpace.ofRiemannianMetric_eq`,
-  `MetricSpace.ofRiemannianMetric_eq`, and `MetricSpace.completeSpace_ofRiemannianMetric` compare
-  them with an existing ambient `(Pseudo)MetricSpace` satisfying `IsRiemannianManifold I M`.
-* `TauCeti.MetricSpace.ofTruncatedRiemannianMetric`: on a manifold that need not be preconnected,
-  the metric space structure whose distance is the Riemannian distance truncated at `1`, which
-  still induces the topology of the manifold, with
-  `TauCeti.MetricSpace.ofTruncatedRiemannianMetric_dist` and
-  `TauCeti.Manifold.riemannianEDist_lt_ofReal_of_ofTruncatedRiemannianMetric_dist_lt`.
-* `TauCeti.IsRiemannianManifold.edist_le_pathELength` and
-  `TauCeti.IsRiemannianManifold.dist_le_toReal_pathELength`: the ambient (extended) distance of a
-  Riemannian manifold, read through `IsRiemannianManifold.out`, is bounded by the length of any
-  `C¹` path.
-* `TauCeti.IsRiemannianManifold.edist_le_of_norm_mfderiv_le`: the mean-value inequality for a
-  `C¹` map from a normed space into a Riemannian manifold along a segment.
-* `TauCeti.IsRiemannianManifold.lipschitzOnWith_of_norm_curveVelocity_le`: a `C¹` curve whose speed
-  is bounded by `K` on an interval is `K`-Lipschitz there.
-* `TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_of_contMDiffAt`: a map from a
+  {forward (full := TauCeti.IsRiemannianManifold.lipschitzWith_of_norm_mfderiv_le_of_pseudoMetricSpace)}`lipschitzWith_of_norm_mfderiv_le_of_pseudoMetricSpace`
+  allows a zero factor when the source has finite distances.
+* {forward}`ContMDiffOn.image_eball_subset_of_norm_mfderiv_le`: a differential bound on an open
+  extended ball gives the corresponding bound on its image radius.
+* {forward}`TauCeti.Manifold.riemannianEDist_lt_top_iff_mem_connectedComponent`: the Riemannian
+  distance from $`x` to $`y` is finite if and only if $`y` lies in the connected component of $`x`.
+* {forward}`TauCeti.Manifold.riemannianEDist_ne_top`: on a preconnected manifold the Riemannian
+  distance is never $`\infty`.
+* {forward}`TauCeti.PseudoMetricSpace.ofRiemannianMetric` and
+  {forward}`TauCeti.MetricSpace.ofRiemannianMetric`: the (pseudo)metric space structures of a
+  preconnected Riemannian manifold, refining {name}`PseudoEMetricSpace.ofRiemannianMetric` and
+  {name}`EMetricSpace.ofRiemannianMetric`; both satisfy
+  {name}`IsRiemannianManifold` for $`I` and $`M`, and
+  {forward (full := TauCeti.PseudoMetricSpace.ofRiemannianMetric_eq)}`PseudoMetricSpace.ofRiemannianMetric_eq`,
+  {forward (full := TauCeti.MetricSpace.ofRiemannianMetric_eq)}`MetricSpace.ofRiemannianMetric_eq`,
+  and
+  {forward (full := TauCeti.MetricSpace.completeSpace_ofRiemannianMetric)}`MetricSpace.completeSpace_ofRiemannianMetric`
+  compare them with an existing ambient {name}`PseudoMetricSpace` or {name}`MetricSpace` satisfying
+  {name}`IsRiemannianManifold` for $`I` and $`M`.
+* {forward}`TauCeti.MetricSpace.ofTruncatedRiemannianMetric`: on a manifold that need not be
+  preconnected, the metric space structure whose distance is the Riemannian distance truncated at
+  $`1`, which still induces the topology of the manifold, with
+  {forward}`TauCeti.MetricSpace.ofTruncatedRiemannianMetric_dist` and
+  {forward}`TauCeti.Manifold.riemannianEDist_lt_ofReal_of_ofTruncatedRiemannianMetric_dist_lt`.
+* {forward}`TauCeti.IsRiemannianManifold.edist_le_pathELength` and
+  {forward}`TauCeti.IsRiemannianManifold.dist_le_toReal_pathELength`: the ambient (extended)
+  distance of a Riemannian manifold, read through {name}`IsRiemannianManifold.out`, is bounded by
+  the length of any $`C^1` path.
+* {forward}`TauCeti.IsRiemannianManifold.edist_le_of_norm_mfderiv_le`: the mean-value inequality for
+  a $`C^1` map from a normed space into a Riemannian manifold along a segment.
+* {forward}`TauCeti.IsRiemannianManifold.lipschitzOnWith_of_norm_curveVelocity_le`: a $`C^1` curve
+  whose speed is bounded by $`K` on an interval is $`K`-Lipschitz there.
+* {forward}`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_of_contMDiffAt`: a map from a
   real normed space into a manifold with continuous Riemannian metric is Lipschitz
-  on a ball around each point where it is `C¹`.
-* `TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_extChartAt_symm_of_isCompact`: on a
+  on a ball around each point where it is $`C^1`.
+* {forward}`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_extChartAt_symm_of_isCompact`: on a
   boundaryless manifold, the inverse of an extended chart is Lipschitz, for the ambient distance,
   on each compact subset of the chart target.
-* `TauCeti.Manifold.le_riemannianEDist_of_forall_le_pathELength`: the extended distance is bounded
-  below by any bound valid for the lengths of *all* `C¹` curves joining two points, since it is the
-  infimum of those lengths.
-* `TauCeti.Manifold.le_mul_riemannianEDist_of_forall_short_paths`: a scaled lower bound can be
-  checked on curves shorter than any strict upper bound for the extended distance.
-* `TauCeti.Manifold.riemannianEDist_le_of_tendsto_of_forall_pathELength_le` and
-  `TauCeti.Manifold.tendsto_of_mapClusterPt_of_forall_pathELength_le`: a convergent `C¹` curve is
-  within its tail length of its limit, and a curve whose tail lengths tend to zero converges to each
-  of its cluster points.
+* {forward}`TauCeti.Manifold.le_riemannianEDist_of_forall_le_pathELength`: the extended distance is
+  bounded below by any bound valid for the lengths of _all_ $`C^1` curves joining two points, since
+  it is the infimum of those lengths.
+* {forward}`TauCeti.Manifold.le_mul_riemannianEDist_of_forall_short_paths`: a scaled lower bound can
+  be checked on curves shorter than any strict upper bound for the extended distance.
+* {forward}`TauCeti.Manifold.riemannianEDist_le_of_tendsto_of_forall_pathELength_le` and
+  {forward}`TauCeti.Manifold.tendsto_of_mapClusterPt_of_forall_pathELength_le`: a convergent $`C^1`
+  curve is within its tail length of its limit, and a curve whose tail lengths tend to zero
+  converges to each of its cluster points.
 
-The path-containment lemma `TauCeti.Manifold.mem_ball_of_pathELength_lt` is adapted from
-Giada Franz’s verified `ForTauCeti` formalization.
+The path-containment lemma {forward}`TauCeti.Manifold.mem_ball_of_pathELength_lt` is adapted from
+Giada Franz’s verified ForTauCeti formalization.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7 §2, Def. 2.4.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 3.15, for local
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7 §2, Def. 2.4.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 3.15, for local
   metric comparison.
-* `Mathlib/Geometry/Manifold/Riemannian/Basic.lean` (S. Gouëzel):
-  `PseudoEMetricSpace.ofRiemannianMetric`, `EMetricSpace.ofRiemannianMetric`, and their
-  `IsRiemannianManifold` instances, which the (pseudo)metric constructions here adapt.
+* {module}`Mathlib.Geometry.Manifold.Riemannian.Basic` (S. Gouëzel):
+  {name}`PseudoEMetricSpace.ofRiemannianMetric`, {name}`EMetricSpace.ofRiemannianMetric`, and their
+  {name}`IsRiemannianManifold` instances, which the (pseudo)metric constructions here adapt.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -121,7 +131,7 @@ section Finiteness
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- Two points at finite Riemannian distance are joined by a path: a `C¹` path witnessing any
+/-- Two points at finite Riemannian distance are joined by a path: a $`C^1` path witnessing any
 strict upper bound on the distance is in particular continuous. -/
 theorem joined_of_riemannianEDist_lt_top {x y : M} (h : riemannianEDist I x y < ⊤) :
     Joined x y := by
@@ -129,7 +139,7 @@ theorem joined_of_riemannianEDist_lt_top {x y : M} (h : riemannianEDist I x y < 
   exact (JoinedIn.ofLine (F := univ) hγ.continuousOn hγ0 hγ1 (subset_univ _)).joined
 
 /-- The Riemannian extended distance is bounded below by any bound that is valid for the lengths
-of *all* `C¹` curves joining the two points: it is the infimum of those lengths. -/
+of _all_ $`C^1` curves joining the two points: it is the infimum of those lengths. -/
 theorem le_riemannianEDist_of_forall_le_pathELength {x y : M} {c : ℝ≥0∞}
     (h : ∀ γ : ℝ → M, γ 0 = x → γ 1 = y → CMDiff[Icc 0 1] 1 γ →
       c ≤ pathELength I γ 0 1) :
@@ -140,8 +150,8 @@ theorem le_riemannianEDist_of_forall_le_pathELength {x y : M} {c : ℝ≥0∞}
   obtain ⟨γ, h0, h1, hγ, hl⟩ := exists_lt_of_riemannianEDist_lt hr1
   exact absurd ((h γ h0 h1 hγ).trans hl.le) (not_le.2 hr2)
 
-/-- A lower bound for the scaled lengths of paths shorter than `B` also bounds the scaled
-Riemannian extended distance from below, provided the distance is strictly less than `B`. -/
+/-- A lower bound for the scaled lengths of paths shorter than {lean}`B` also bounds the scaled
+Riemannian extended distance from below, provided the distance is strictly less than {lean}`B`. -/
 theorem le_mul_riemannianEDist_of_forall_short_paths {x y : M} {B D : ℝ≥0∞}
     {C : ℝ≥0} (hroom : riemannianEDist I x y < B)
     (hpath : ∀ γ : ℝ → M, γ 0 = x → γ 1 = y → CMDiff[Icc 0 1] 1 γ →
@@ -167,8 +177,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 /-- A map from a normed space whose differential stretches every vector by at least the factor
-`c` at the points of a `C¹` curve `y` maps it to a curve whose Riemannian length is at least `c`
-times the displacement of `y`. -/
+{lean}`c` at the points of a $`C^1` curve {lean}`y` maps it to a curve whose Riemannian length is at
+least {lean}`c` times the displacement of {lean}`y`. -/
 theorem ofReal_mul_eNorm_sub_le_pathELength_comp {φ : F → M} {y : ℝ → F} {a b c : ℝ}
     (hab : a ≤ b) (hy : ContDiffOn ℝ 1 y (Icc a b))
     (hφ : ∀ s ∈ Icc a b, MDifferentiableAt 𝓘(ℝ, F) I φ (y s))
@@ -193,16 +203,16 @@ theorem ofReal_mul_eNorm_sub_le_pathELength_comp {φ : F → M} {y : ℝ → F} 
 
 end LowerComparison
 
-/-- The closed ball about `x` lies in the open ball about `p` if the displacement and the
-closed-ball radius sum to less than the open-ball radius. -/
+/-- The closed ball about {lean}`x` lies in the open ball about {lean}`p` if the displacement and
+the closed-ball radius sum to less than the open-ball radius. -/
 theorem setOfPred_riemannianEDist_le_subset_setOfPred_riemannianEDist_lt
     {p x : M} {r R : ℝ≥0∞} (hbudget : riemannianEDist I p x + R < r) :
     {y | riemannianEDist I x y ≤ R} ⊆ {y | riemannianEDist I p y < r} :=
   fun _ hy ↦ (riemannianEDist_triangle (y := x)).trans_lt
     ((add_le_add_right hy _).trans_lt hbudget)
 
-/-- A curve beginning at `x` stays in the ball about `p` when the sum of its length and
-the distance from `p` to `x` is smaller than the radius. -/
+/-- A curve beginning at {lean}`x` stays in the ball about {lean}`p` when the sum of its length and
+the distance from {lean}`p` to {lean}`x` is smaller than the radius. -/
 theorem riemannianEDist_lt_of_add_pathELength_lt {γ : ℝ → M} {p x : M} {r : ℝ≥0∞}
     (hγ : CMDiff[Icc 0 1] 1 γ) (hγ0 : γ 0 = x)
     (hlen : riemannianEDist I p x + pathELength I γ 0 1 < r)
@@ -246,7 +256,7 @@ theorem riemannianEDist_le_mul_of_norm_mfderiv_le_on_ball {f : M → N}
     exact himage.trans hline
   exact le_mul_riemannianEDist_of_forall_short_paths hroom fun _ ↦ hpath
 
-/-- A `C¹` map with its differential bounded by `C` increases Riemannian extended distances
+/-- A $`C^1` map with its differential bounded by {lean}`C` increases Riemannian extended distances
 by at most that factor. The factor may be zero when the source distance is finite. -/
 theorem riemannianEDist_le_mul_of_ne_zero_or_lt_top {f : M → N}
     (hf : ContMDiff I J 1 f) {C : ℝ≥0} (hC : ∀ x (v : TangentSpace I x),
@@ -260,7 +270,7 @@ theorem riemannianEDist_le_mul_of_ne_zero_or_lt_top {f : M → N}
   · rw [not_lt_top_iff.mp hxy, ENNReal.mul_top (ENNReal.coe_ne_zero.2 (h.resolve_right hxy))]
     exact le_top
 
-/-- A `C¹` map whose differential is bounded by a positive constant increases Riemannian
+/-- A $`C^1` map whose differential is bounded by a positive constant increases Riemannian
 extended distances by at most that factor. Positivity allows infinitely distant components. -/
 theorem riemannianEDist_le_mul {f : M → N} (hf : ContMDiff I J 1 f) {C : ℝ≥0}
     (hC0 : C ≠ 0) (hC : ∀ x (v : TangentSpace I x), ‖mfderiv I J f x v‖ ≤ C * ‖v‖)
@@ -272,9 +282,10 @@ end Comparison
 variable [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- Open Riemannian balls are open: any point close enough to a point `y` at Riemannian distance
-less than `r` from `x` is again at distance less than `r` from `x`, by the triangle inequality. In
-particular, with `r = ⊤`, the set of points at finite Riemannian distance from `x` is open. -/
+/-- Open Riemannian balls are open: any point close enough to a point $`y` at Riemannian distance
+less than {lean}`r` from {lean}`x` is again at distance less than {lean}`r` from {lean}`x`, by the
+triangle inequality. In particular, with $`r = \top`, the set of points at finite Riemannian
+distance from {lean}`x` is open. -/
 theorem isOpen_setOfPred_riemannianEDist_lt (x : M) (r : ℝ≥0∞) :
     IsOpen {y | riemannianEDist I x y < r} := by
   rw [isOpen_iff_mem_nhds]
@@ -308,8 +319,8 @@ theorem isCompact_setOfPred_riemannianEDist_le_of_isCompact_closure
       subset_closure)
 
 variable (I) in
-/-- The set of points at finite Riemannian distance from `x` is closed: if `y` is at infinite
-Riemannian distance from `x`, then so is any point close enough to `y`, again by the triangle
+/-- The set of points at finite Riemannian distance from {lean}`x` is closed: if $`y` is at infinite
+Riemannian distance from {lean}`x`, then so is any point close enough to $`y`, again by the triangle
 inequality. -/
 theorem isClosed_setOfPred_riemannianEDist_lt_top (x : M) :
     IsClosed {y | riemannianEDist I x y < ⊤} := by
@@ -321,7 +332,7 @@ theorem isClosed_setOfPred_riemannianEDist_lt_top (x : M) :
   exact hz.trans_le le_top
 
 variable (I) in
-/-- The set of points at finite Riemannian distance from `x` is clopen. -/
+/-- The set of points at finite Riemannian distance from {lean}`x` is clopen. -/
 theorem isClopen_setOfPred_riemannianEDist_lt_top (x : M) :
     IsClopen {y | riemannianEDist I x y < ⊤} :=
   ⟨isClosed_setOfPred_riemannianEDist_lt_top I x, isOpen_setOfPred_riemannianEDist_lt I x ⊤⟩
@@ -334,8 +345,8 @@ theorem riemannianEDist_lt_top_of_isPreconnected {s : Set M} (hs : IsPreconnecte
     ⟨x, hx, by simp [riemannianEDist_self]⟩ hy
 
 variable (I) in
-/-- The Riemannian distance from `x` to `y` is finite exactly when `y` lies in the connected
-component of `x`. -/
+/-- The Riemannian distance from {lean}`x` to {lean}`y` is finite exactly when {lean}`y` lies in the
+connected component of {lean}`x`. -/
 theorem riemannianEDist_lt_top_iff_mem_connectedComponent {x y : M} :
     riemannianEDist I x y < ⊤ ↔ y ∈ connectedComponent x :=
   ⟨fun h ↦ pathComponent_subset_component x (joined_of_riemannianEDist_lt_top h),
@@ -349,20 +360,21 @@ theorem riemannianEDist_lt_top [PreconnectedSpace M] (x y : M) : riemannianEDist
 
 variable (I) in
 /-- On a preconnected manifold, the Riemannian distance between any two points is finite. This is
-the hypothesis needed to turn `EMetricSpace.ofRiemannianMetric` into a genuine metric space. -/
+the hypothesis needed to turn {name}`EMetricSpace.ofRiemannianMetric` into a genuine metric space.
+-/
 @[aesop (rule_sets := [finiteness]) safe apply, simp]
 theorem riemannianEDist_ne_top [PreconnectedSpace M] (x y : M) : riemannianEDist I x y ≠ ⊤ :=
   (riemannianEDist_lt_top I x y).ne
 
-/-- On a regular `T₀` manifold, the Riemannian distance between two points vanishes exactly when
-they are equal: it is the distance of the emetric space `EMetricSpace.ofRiemannianMetric`. -/
+/-- On a regular $`T_0` manifold, the Riemannian distance between two points vanishes exactly when
+they are equal: it is the distance of the emetric space {name}`EMetricSpace.ofRiemannianMetric`. -/
 @[simp]
 theorem riemannianEDist_eq_zero [T3Space M] {x y : M} :
     riemannianEDist I x y = 0 ↔ x = y := by
   let : EMetricSpace M := .ofRiemannianMetric I M
   rw [← IsRiemannianManifold.out (I := I), edist_eq_zero]
 
-/-- On a regular `T₀` manifold, the Riemannian distance between two points is positive exactly
+/-- On a regular $`T_0` manifold, the Riemannian distance between two points is positive exactly
 when they are distinct. -/
 @[simp]
 theorem riemannianEDist_pos [T3Space M] {x y : M} : 0 < riemannianEDist I x y ↔ x ≠ y :=
@@ -379,10 +391,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 open Filter
 
-/-- **The distance from a point of a convergent curve to its limit is at most the length of the
-rest of the curve.** If `γ` is `C¹` on `[t, ∞)` and converges to `p`, and every piece of `γ`
-starting at time `t` has Riemannian length at most `L`, then `γ t` is at Riemannian distance at
-most `L` from `p`. -/
+/-- *The distance from a point of a convergent curve to its limit is at most the length of the rest
+of the curve.* If {lean}`γ` is $`C^1` on $`[t, \infty)` and converges to {lean}`p`, and every piece
+of {lean}`γ` starting at time {lean}`t` has Riemannian length at most {lean}`L`, then {lean}`γ t` is
+at Riemannian distance at most {lean}`L` from {lean}`p`. -/
 theorem riemannianEDist_le_of_tendsto_of_forall_pathELength_le {t : ℝ} {L : ℝ≥0∞}
     (hγ : CMDiff[Ici t] 1 γ) (hp : Tendsto γ atTop (𝓝 p))
     (hL : ∀ s, pathELength I γ t s ≤ L) : riemannianEDist I (γ t) p ≤ L := by
@@ -399,10 +411,11 @@ theorem riemannianEDist_le_of_tendsto_of_forall_pathELength_le {t : ℝ} {L : �
           exact hs.le
     _ ≤ L + ε := by gcongr; exact hL s
 
-/-- **A curve whose tail lengths tend to zero converges to each of its cluster points.** If `γ`
-is `C¹` on `[a, ∞)`, the Riemannian lengths of its pieces starting at time `t` tend to zero as
-`t → ∞`, and `p` is a cluster point of `γ t` as `t → ∞`, then `γ` converges to `p`. In particular
-a curve of finite length on `[a, ∞)` in a compact manifold converges. -/
+/-- *A curve whose tail lengths tend to zero converges to each of its cluster points.* If {lean}`γ`
+is $`C^1` on $`[a, \infty)`, the Riemannian lengths of its pieces starting at time $`t` tend to zero
+as $`t \to \infty`, and {lean}`p` is a cluster point of $`\gamma t` as $`t \to \infty`, then
+{lean}`γ` converges to {lean}`p`. In particular a curve of finite length on $`[a, \infty)` in a
+compact manifold converges. -/
 theorem tendsto_of_mapClusterPt_of_forall_pathELength_le [RegularSpace M] {a : ℝ}
     (hγ : CMDiff[Ici a] 1 γ) (hp : MapClusterPt p atTop γ)
     (hlen : ∀ ε > 0, ∀ᶠ t in atTop, ∀ s, pathELength I γ t s ≤ ε) :
@@ -441,18 +454,18 @@ section PseudoEMetric
 variable {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- In a Riemannian manifold, the ambient extended distance between the endpoints of a `C¹` path
-is at most the length of that path. This is `Manifold.riemannianEDist_le_pathELength` read through
-`IsRiemannianManifold.out`. -/
+/-- In a Riemannian manifold, the ambient extended distance between the endpoints of a $`C^1` path
+is at most the length of that path. This is {name}`Manifold.riemannianEDist_le_pathELength` read
+through {name}`IsRiemannianManifold.out`. -/
 theorem edist_le_pathELength {γ : ℝ → M} {a b : ℝ} (hγ : CMDiff[Icc a b] 1 γ) (hab : a ≤ b) :
     edist (γ a) (γ b) ≤ pathELength I γ a b := by
   rw [IsRiemannianManifold.out (I := I) (γ a) (γ b)]
   exact riemannianEDist_le_pathELength hγ rfl rfl hab
 
-/-- **The mean-value inequality for maps into a Riemannian manifold.** Let `f` be a map from a real
-normed space to a Riemannian manifold which is `C¹` at every point of the segment from `a` to `b`.
-If its differential along that segment sends `b - a` to vectors of norm at most `C`, then `f a` and
-`f b` are at extended distance at most `C`. -/
+/-- *The mean-value inequality for maps into a Riemannian manifold.* Let {lean}`f` be a map from a
+real normed space to a Riemannian manifold which is $`C^1` at every point of the segment from
+{lean}`a` to {lean}`b`. If its differential along that segment sends $`b - a` to vectors of norm at
+most {lean}`C`, then {lean}`f a` and {lean}`f b` are at extended distance at most {lean}`C`. -/
 theorem edist_le_of_norm_mfderiv_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : F → M} {a b : F} {C : ℝ}
     (hf : ∀ z ∈ segment ℝ a b, ContMDiffAt 𝓘(ℝ, F) I 1 f z)
@@ -486,8 +499,9 @@ theorem edist_le_of_norm_mfderiv_le {F : Type*} [NormedAddCommGroup F] [NormedSp
       exact ENNReal.ofReal_le_ofReal (hC _ hτ')
     _ = ENNReal.ofReal C := by simp
 
-/-- A curve that is `C¹` at every point of an interval `s` and whose Riemannian speed is at most
-`K` on `s` is `K`-Lipschitz on `s` for the ambient extended distance. -/
+/-- A curve that is $`C^1` at every point of an interval {lean}`s` and whose Riemannian speed is at
+most {lean}`K` on {lean}`s` is {lean}`K`-Lipschitz on {lean}`s` for the ambient extended distance.
+-/
 theorem lipschitzOnWith_of_norm_curveVelocity_le {γ : ℝ → M} {s : Set ℝ} {K : ℝ≥0}
     (hs : OrdConnected s) (hγ : ∀ t ∈ s, ContMDiffAt 𝓘(ℝ) I 1 γ t)
     (hK : ∀ t ∈ s, ‖Manifold.curveVelocity I γ t‖ ≤ K) :
@@ -512,7 +526,7 @@ theorem lipschitzOnWith_of_norm_curveVelocity_le {γ : ℝ → M} {s : Set ℝ} 
     _ = K * edist u v := by
         rw [ENNReal.ofReal_mul K.coe_nonneg, ENNReal.ofReal_coe_nnreal, edist_dist]
 
-/-- A `C¹` map between Riemannian manifolds with differential bounded by a positive constant
+/-- A $`C^1` map between Riemannian manifolds with differential bounded by a positive constant
 is Lipschitz with that constant. -/
 theorem lipschitzWith_of_norm_mfderiv_le
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -533,7 +547,7 @@ variable [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ Tange
 
 /-- A map from a real normed space into a manifold with a continuous Riemannian
 metric is Lipschitz, for the ambient extended distance, on a ball around each point at which it is
-`C¹`. -/
+$`C^1`. -/
 theorem exists_lipschitzOnWith_of_contMDiffAt {f : F → M} {x : F}
     (hf : ContMDiffAt 𝓘(ℝ, F) I 1 f x) :
     ∃ r > 0, ∃ C : ℝ≥0, LipschitzOnWith C f (Metric.ball x r) := by
@@ -578,8 +592,8 @@ end LocalLipschitz
 
 end PseudoEMetric
 
-/-- A `C¹` map with differential bounded by `C` is `C`-Lipschitz for the ambient Riemannian
-distances. The factor may vanish when the source has an ordinary pseudometric. -/
+/-- A $`C^1` map with differential bounded by {lean}`C` is {lean}`C`-Lipschitz for the ambient
+Riemannian distances. The factor may vanish when the source has an ordinary pseudometric. -/
 theorem lipschitzWith_of_norm_mfderiv_le_of_pseudoMetricSpace
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoMetricSpace M]
@@ -612,7 +626,7 @@ theorem dist_eq_toReal_riemannianEDist (x y : M) : dist x y = (riemannianEDist I
 
 variable (I) in
 /-- In a Riemannian manifold whose ambient distance is an ordinary one, the distance is bounded
-above by the length of any `C¹` path of finite length between the two points. -/
+above by the length of any $`C^1` path of finite length between the two points. -/
 theorem dist_le_toReal_pathELength {γ : ℝ → M} {a b : ℝ} {x y : M} (hγ : CMDiff[Icc a b] 1 γ)
     (ha : γ a = x) (hb : γ b = y) (hab : a ≤ b) (h : pathELength I γ a b ≠ ⊤) :
     dist x y ≤ (pathELength I γ a b).toReal := by
@@ -621,8 +635,9 @@ theorem dist_le_toReal_pathELength {γ : ℝ → M} {a b : ℝ} {x y : M} (hγ :
   exact ENNReal.toReal_mono h (edist_le_pathELength hγ hab)
 
 variable (I) in
-/-- In a Riemannian manifold whose ambient distance is an ordinary one, any bound `r` on the
-distance from `x` to `y` is witnessed by a `C¹` path on `[0, 1]` of length `< ENNReal.ofReal r`. -/
+/-- In a Riemannian manifold whose ambient distance is an ordinary one, any bound {lean}`r` on the
+distance from {lean}`x` to {lean}`y` is witnessed by a $`C^1` path on $`[0, 1]` of length
+less than {lean}`ENNReal.ofReal r`. -/
 theorem exists_pathELength_lt_of_dist_lt {x y : M} {r : ℝ} (hr : dist x y < r) :
     ∃ γ : ℝ → M, γ 0 = x ∧ γ 1 = y ∧ CMDiff[Icc 0 1] 1 γ ∧
       pathELength I γ 0 1 < ENNReal.ofReal r := by
@@ -635,10 +650,9 @@ section LocalLipschitz
 variable [I.Boundaryless] [IsManifold I 1 M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The inverse chart is Lipschitz on compact sets.** On a boundaryless manifold with a
-continuous Riemannian metric, the inverse of the extended chart at `x` is Lipschitz, from the norm
-distance of the model space to the ambient distance, on every compact subset of the chart
-target. -/
+/-- *The inverse chart is Lipschitz on compact sets.* On a boundaryless manifold with a continuous
+Riemannian metric, the inverse of the extended chart at {lean}`x` is Lipschitz, from the norm
+distance of the model space to the ambient distance, on every compact subset of the chart target. -/
 theorem exists_lipschitzOnWith_extChartAt_symm_of_isCompact (x : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I x).target) :
     ∃ C : ℝ≥0, LipschitzOnWith C (extChartAt I x).symm K := by
@@ -662,8 +676,8 @@ section BallContainment
 variable {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- A `C¹` path starting at `p` whose length is less than `r` stays in the open extended
-ball of radius `r` centered at `p`. -/
+/-- A $`C^1` path starting at {lean}`p` whose length is less than {lean}`r` stays in the open
+extended ball of radius {lean}`r` centered at {lean}`p`. -/
 theorem mem_eball_of_pathELength_lt {γ : ℝ → M} {p : M} {r : ℝ≥0∞}
     (hγ : CMDiff[Icc 0 1] 1 γ) (hγ0 : γ 0 = p) (hlen : pathELength I γ 0 1 < r)
     {t : ℝ} (ht : t ∈ Icc 0 1) : γ t ∈ Metric.eball p r := by
@@ -679,7 +693,8 @@ section MetricBallContainment
 variable {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- A `C¹` path starting at `p` whose length is less than `s` stays in the open ball `B(p, s)`. -/
+/-- A $`C^1` path starting at {lean}`p` whose length is less than {lean}`s` stays in the open ball
+$`B(p, s)`. -/
 theorem mem_ball_of_pathELength_lt {γ : ℝ → M} {p : M} {s : ℝ} (hγ : CMDiff[Icc 0 1] 1 γ)
     (hγ0 : γ 0 = p) (hlen : pathELength I γ 0 1 < ENNReal.ofReal s) {t : ℝ} (ht : t ∈ Icc 0 1) :
     γ t ∈ Metric.ball p s := by
@@ -699,8 +714,8 @@ variable {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M]
   {N : Type*} [PseudoEMetricSpace N] [ChartedSpace G N]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)] [IsRiemannianManifold J N]
 
-/-- A `C¹` map on the open source ball of radius `R` whose differential has positive
-norm bound `C` there sends that ball into the open ball of radius `C * R` centered at
+/-- A $`C^1` map on the open source ball of radius {lean}`R` whose differential has positive
+norm bound {lean}`C` there sends that ball into the open ball of radius $`C \cdot R` centered at
 the image of the source center. -/
 theorem _root_.ContMDiffOn.image_eball_subset_of_norm_mfderiv_le
     {f : M → N} {p : M} {R : ℝ≥0∞} {C : ℝ≥0}
@@ -734,19 +749,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (I M) in
 /-- The pseudometric space structure associated to a Riemannian metric on a preconnected manifold,
-obtained from `PseudoEMetricSpace.ofRiemannianMetric` now that the extended distance is known to be
-finite. As for the extended version, the topology is defeq to the original one.
+obtained from {name}`PseudoEMetricSpace.ofRiemannianMetric` now that the extended distance is known
+to be finite. As for the extended version, the topology is defeq to the original one.
 
 This should only be used when constructing data in specific situations. To develop the theory, one
 should rather assume that there is an already existing pseudometric space structure, satisfying
-additionally the predicate `IsRiemannianManifold I M`. -/
+additionally the predicate {name}`IsRiemannianManifold` for $`I` and $`M`. -/
 @[reducible] def PseudoMetricSpace.ofRiemannianMetric [RegularSpace M] [PreconnectedSpace M] :
     PseudoMetricSpace M :=
   letI : PseudoEMetricSpace M := .ofRiemannianMetric I M
   PseudoEMetricSpace.toPseudoMetricSpace (fun x y ↦ Manifold.riemannianEDist_ne_top I x y)
 
-/-- The distance of `PseudoMetricSpace.ofRiemannianMetric` is the infimum of the lengths of `C¹`
-paths, i.e. the resulting pseudometric space satisfies the `IsRiemannianManifold I M` predicate. -/
+/-- The distance of {name}`PseudoMetricSpace.ofRiemannianMetric` is the infimum of the lengths of
+$`C^1` paths, i.e. the resulting pseudometric space satisfies the predicate
+{name}`IsRiemannianManifold` for $`I` and $`M`. -/
 instance [RegularSpace M] [PreconnectedSpace M] :
     letI : PseudoMetricSpace M := PseudoMetricSpace.ofRiemannianMetric I M
     IsRiemannianManifold I M := by
@@ -759,12 +775,12 @@ instance [RegularSpace M] [PreconnectedSpace M] :
 
 variable (I M) in
 /-- The metric space structure associated to a Riemannian metric on a preconnected manifold,
-obtained from `EMetricSpace.ofRiemannianMetric` now that the extended distance is known to be
+obtained from {name}`EMetricSpace.ofRiemannianMetric` now that the extended distance is known to be
 finite. As for the extended version, the topology is defeq to the original one.
 
 This should only be used when constructing data in specific situations. To develop the theory, one
 should rather assume that there is an already existing metric space structure, satisfying
-additionally the predicate `IsRiemannianManifold I M`. -/
+additionally the predicate {name}`IsRiemannianManifold` for $`I` and $`M`. -/
 -- The body is exposed because the characteristic property of the construction, that the topology
 -- it induces is the manifold topology, is a definitional equality: a consumer installing this
 -- structure on a manifold must unfold it to keep the charted-space instances of that topology.
@@ -773,8 +789,9 @@ additionally the predicate `IsRiemannianManifold I M`. -/
   letI : EMetricSpace M := .ofRiemannianMetric I M
   EMetricSpace.toMetricSpace (fun x y ↦ Manifold.riemannianEDist_ne_top I x y)
 
-/-- The distance of `MetricSpace.ofRiemannianMetric` is the infimum of the lengths of `C¹` paths,
-i.e. the resulting metric space satisfies the `IsRiemannianManifold I M` predicate. -/
+/-- The distance of {name}`MetricSpace.ofRiemannianMetric` is the infimum of the lengths of $`C^1`
+paths, i.e. the resulting metric space satisfies the predicate {name}`IsRiemannianManifold` for
+$`I` and $`M`. -/
 instance [T3Space M] [PreconnectedSpace M] :
     letI : MetricSpace M := MetricSpace.ofRiemannianMetric I M
     IsRiemannianManifold I M := by
@@ -784,12 +801,13 @@ instance [T3Space M] [PreconnectedSpace M] :
   exact ⟨fun _ _ ↦ rfl⟩
 
 variable (I M) in
-/-- The metric space structure whose distance is the Riemannian distance truncated at `1`,
-`(min (riemannianEDist I x y) 1).toReal`, obtained from `PseudoEMetricSpace.ofRiemannianMetric` by
-`TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace`. As for the extended version, the topology
-is defeq to the original one. Unlike `TauCeti.MetricSpace.ofRiemannianMetric`, it does not need `M`
-to be preconnected, but its distance is not the Riemannian distance, so it does not satisfy
-`IsRiemannianManifold I M`.
+/-- The metric space structure whose distance is the Riemannian distance truncated at $`1`,
+$`\operatorname{toReal}(\min(\operatorname{riemannianEDist}(I, x, y), 1))`, obtained from
+{name}`PseudoEMetricSpace.ofRiemannianMetric` by
+{name}`TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace`. As for the extended version, the
+topology is defeq to the original one. Unlike {name}`TauCeti.MetricSpace.ofRiemannianMetric`, it
+does not need {lean}`M` to be preconnected, but its distance is not the Riemannian distance, so it
+does not satisfy {name}`IsRiemannianManifold` for $`I` and $`M`.
 
 This should only be used when constructing data in specific situations, for instance to apply a
 result stated for metric spaces to a manifold, through a metric inducing its topology. -/
@@ -801,8 +819,8 @@ result stated for metric spaces to a manifold, through a metric inducing its top
   MetricSpace.ofT0PseudoMetricSpace M
 
 variable (I) in
-/-- The distance of `MetricSpace.ofTruncatedRiemannianMetric I M` is the Riemannian distance
-truncated at `1`. -/
+/-- The distance of {lean}`MetricSpace.ofTruncatedRiemannianMetric I M` is the Riemannian distance
+truncated at $`1`. -/
 theorem MetricSpace.ofTruncatedRiemannianMetric_dist [T3Space M] (x y : M) :
     @dist M (MetricSpace.ofTruncatedRiemannianMetric I M).toDist x y =
       (min (Manifold.riemannianEDist I x y) 1).toReal := by
@@ -811,8 +829,8 @@ theorem MetricSpace.ofTruncatedRiemannianMetric_dist [T3Space M] (x y : M) :
   -- `MetricSpace.ofT0PseudoMetricSpace` keeps the distance of the pseudometric space it refines.
   exact PseudoEMetricSpace.truncatedPseudoMetricSpace_dist x y
 
-/-- Points within distance `ε ≤ 1` for `MetricSpace.ofTruncatedRiemannianMetric I M` are within
-Riemannian distance `ε`. -/
+/-- Points within distance $`\varepsilon \le 1` for
+{lean}`MetricSpace.ofTruncatedRiemannianMetric I M` are within Riemannian distance {lean}`ε`. -/
 theorem Manifold.riemannianEDist_lt_ofReal_of_ofTruncatedRiemannianMetric_dist_lt [T3Space M]
     {x y : M} {ε : ℝ} (hε : ε ≤ 1)
     (h : @dist M (MetricSpace.ofTruncatedRiemannianMetric I M).toDist x y < ε) :
@@ -827,8 +845,8 @@ section OfRiemannianMetricEq
 
 variable (I) in
 /-- When the ambient pseudometric space on a preconnected Riemannian manifold already has distance
-given by `riemannianEDist`, `PseudoMetricSpace.ofRiemannianMetric` recovers that ambient
-`PseudoMetricSpace` structure. -/
+given by {name}`riemannianEDist`, {name}`PseudoMetricSpace.ofRiemannianMetric` recovers that ambient
+{name}`PseudoMetricSpace` structure. -/
 theorem PseudoMetricSpace.ofRiemannianMetric_eq (M : Type*) [hM : PseudoMetricSpace M]
     [ChartedSpace H M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [PreconnectedSpace M]
@@ -839,8 +857,8 @@ theorem PseudoMetricSpace.ofRiemannianMetric_eq (M : Type*) [hM : PseudoMetricSp
 
 variable (I) in
 /-- When the ambient metric space on a preconnected Riemannian manifold already has distance given
-by `riemannianEDist`, `MetricSpace.ofRiemannianMetric` recovers that ambient `MetricSpace`
-structure. -/
+by {name}`riemannianEDist`, {name}`MetricSpace.ofRiemannianMetric` recovers that ambient
+{name}`MetricSpace` structure. -/
 theorem MetricSpace.ofRiemannianMetric_eq (M : Type*) [hM : MetricSpace M]
     [ChartedSpace H M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [PreconnectedSpace M]
@@ -851,7 +869,8 @@ theorem MetricSpace.ofRiemannianMetric_eq (M : Type*) [hM : MetricSpace M]
 
 variable (I) in
 /-- When a complete metric space on a preconnected Riemannian manifold has distance given by
-`riemannianEDist`, the metric space `MetricSpace.ofRiemannianMetric I M` is also complete. -/
+{name}`riemannianEDist`, the metric space {lean}`MetricSpace.ofRiemannianMetric I M` is also
+complete. -/
 theorem MetricSpace.completeSpace_ofRiemannianMetric (M : Type*) [MetricSpace M]
     [ChartedSpace H M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [PreconnectedSpace M]

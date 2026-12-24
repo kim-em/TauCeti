@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Cone
 public import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Orthonormal coordinates on the cone tangent space
 

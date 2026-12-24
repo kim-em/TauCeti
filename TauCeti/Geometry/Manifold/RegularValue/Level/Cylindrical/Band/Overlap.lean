@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue.Level.Cylindrical.Band.Basic
 import TauCeti.Topology.Connected.Level.Band
 
+set_option doc.verso true
+
 /-!
 # Coordinate changes between cylindrical bands
 
@@ -19,7 +21,7 @@ construction uses the identification of the bands with a connected component of 
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -42,10 +44,10 @@ variable {E H P E' H' Q F G M L H'' X : Type*}
   {K : ModelWithCorners ℝ L H''} [TopologicalSpace X] [ChartedSpace H'' X]
   {n : ℕ∞ω} {U W : Opens M} {V : Opens X} {f : M → X}
 
-/-- For two level-preserving product coordinates on open subsets of a Hausdorff `M` over a
-connected `V`, with compact connected cross-sections and a common point, there is a `C^n`
-diffeomorphism `T` from `P × V` to `Q × V` preserving the value coordinate and satisfying
-`e'.symm (T z) = e.symm z` in `M` for every `z`. -/
+/-- For two level-preserving product coordinates on open subsets of a Hausdorff {lean}`M` over a
+connected {lean}`V`, with compact connected cross-sections and a common point, there is a $`C^n`
+diffeomorphism $`T` from $`P \times V` to $`Q \times V` preserving the value coordinate and
+satisfying $`e'^{-1}(T(z)) = e^{-1}(z)` in {lean}`M` for every $`z`. -/
 theorem exists_transition_of_levelBand [CompactSpace P] [PreconnectedSpace P] [CompactSpace Q]
     [PreconnectedSpace Q] [PreconnectedSpace V] [T2Space M]
     (e : U ≃ₘ^n⟮J, I.prod K⟯ P × V) (e' : W ≃ₘ^n⟮J, I'.prod K⟯ Q × V)

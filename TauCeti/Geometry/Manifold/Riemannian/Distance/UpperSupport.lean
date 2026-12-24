@@ -12,15 +12,17 @@ public import TauCeti.Geometry.Manifold.Riemannian.Distance.Energy
 import TauCeti.Analysis.InnerProductSpace.Laplacian.UpperSupport.Sqrt
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Intrinsic distance upper supports from approximate curve energies
 
-Families of `C¹` curves from `q` to `exp_p v` majorize the distance by the square root of twice
-their energy. Uniform one-sided quadratic energy expansions whose scales tend to `dist q p`
-therefore give a smooth touching upper support on an open neighbourhood of `p`. The normalized
-linear and trace bounds become bounds for the intrinsic gradient and Laplace–Beltrami operator
-at `p`, using normal-coordinate transport. No smooth dependence of the curves on `v` or on the
-approximation index is needed.
+Families of $`C^1` curves from $`q` to $`\exp_p v` majorize the distance by the square root of twice
+their energy. Uniform one-sided quadratic energy expansions whose scales tend to
+$`\operatorname{dist}(q, p)` therefore give a smooth touching upper support on an open neighbourhood
+of $`p`. The normalized linear and trace bounds become bounds for the intrinsic gradient and
+Laplace–Beltrami operator at $`p`, using normal-coordinate transport. No smooth dependence of the
+curves on $`v` or on the approximation index is needed.
 
 This constructs the barrier from approximate energy data even when no one comparison curve
 attains the distance. It supplies the chart-transport step in the cut-locus support arguments for
@@ -28,7 +30,7 @@ localized Shi estimates.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 3.27–3.29.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 3.27–3.29.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -102,9 +104,10 @@ local instance : NormedAddCommGroup (TangentSpace I p →L[ℝ] ℝ) :=
 local instance : NormedSpace ℝ (TangentSpace I p →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- Approximate energies of curves from `q` to `exp_p v` give a smooth touching upper support
-for `dist q` on an open neighbourhood of `p`. Its intrinsic gradient norm at `p` is at most `K`
-and its Laplace–Beltrami operator there is at most `Λ + ε`. -/
+/-- Approximate energies of curves from {lean}`q` to $`\exp_p v` give a smooth touching upper
+support for {lean}`dist q` on an open neighbourhood of {lean}`p`. Its intrinsic gradient norm at
+{lean}`p` is at most {lean}`K` and its Laplace–Beltrami operator there is at most
+$`\Lambda + \varepsilon`. -/
 theorem exists_contMDiffOn_apply_eq_ge_norm_mgradient_le_laplaceBeltrami_le_of_energy
     [IsRiemannianManifold I M] (h : IsNormalDomain I M p U) (q : M)
     {κ : Type*} {l : Filter κ} [l.NeBot]

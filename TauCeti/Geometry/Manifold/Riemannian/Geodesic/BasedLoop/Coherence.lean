@@ -7,44 +7,49 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.BasedLoop.Homology
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Coherence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of the broken-geodesic approximation of the based loop space
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, and let `r` be a radius
-such that the tangent ball of radius `r` at every point is a normal domain. The closed broken
-geodesics through the tuples of the based distance cuts `𝓛ⁿ_x M = {q ∈ 𝓛ⁿM | q₀ = x}` form a
-cocone `geoⁿ : 𝓛ⁿ_x M → Ω_x M` with apex the Moore loops based at `x`
-(`TauCeti.Manifold.basedCyclicDistanceCutCocone`). This file proves that it approximates the
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r` be a
+radius such that the tangent ball of radius $`r` at every point is a normal domain. The closed
+broken geodesics through the tuples of the based distance cuts
+$`\mathcal{L}^n_x M = \{q \in \mathcal{L}^n M \mid q_0 = x\}` form a cocone
+$`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` with apex the Moore loops based at $`x`
+({name}`TauCeti.Manifold.basedCyclicDistanceCutCocone`). This file proves that it approximates the
 based loop space coherently on compact sets
-(`TauCeti.Manifold.isCoherentCompactApprox_basedCyclicDistanceCutCocone`), in the sense of
-`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`. This is the based form of
-`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`, and it controls base points
-in the based loop space: it gives its homotopy groups
-(`TauCeti.Geometry.Manifold.Riemannian.Geodesic.BasedLoop.HomotopyClass`).
+({forward}`TauCeti.Manifold.isCoherentCompactApprox_basedCyclicDistanceCutCocone`), in the sense of
+{name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`. This is the based form of
+{name}`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`, and it controls base
+points in the based loop space: it gives its homotopy groups
+({module -checked}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.BasedLoop.HomotopyClass`).
 
-The two homotopies of the approximation are those of the free loop space, which keep the base
-point. At a late stage `𝓛ᵐ_x M`, the homotopy `G` straightens a compact family of loops based at
-`x` into the broken geodesics through their samples, and the homotopy `H` slides the vertices of a
-tuple `q` of `𝓛ᵐ_x M` along its broken geodesic `γ` to the samples of `γ`. Read as homotopies of
-based loops (`TauCeti.MooreLoopSpace.codRestrictFreeLoopHomotopy`) and of based distance cuts
-(`TauCeti.basedCyclicDistanceCutRestrictHomotopy`), their traces at `γ` agree up to homotopy
-through loops based at `x`
-(`TauCeti.Manifold.homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy`).
-That they agree as paths of free loops would not suffice: a homotopy of free loops between two
-paths of based loops moves the base point along a map of a square into `M`, and need not be
-deformable into one that keeps it.
+The two homotopies of the approximation are those of the free loop space, which keep the base point.
+At a late stage $`\mathcal{L}^m_x M`, the homotopy $`G` straightens a compact family of loops based
+at $`x` into the broken geodesics through their samples, and the homotopy $`H` slides the vertices
+of a tuple $`q` of $`\mathcal{L}^m_x M` along its broken geodesic $`\gamma` to the samples of
+$`\gamma`. Read as homotopies of based loops
+({name}`TauCeti.MooreLoopSpace.codRestrictFreeLoopHomotopy`) and of based distance cuts
+({name}`TauCeti.basedCyclicDistanceCutRestrictHomotopy`), their traces at $`\gamma` agree up to
+homotopy through loops based at $`x`
+({name}`TauCeti.Manifold.homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy`).
+That they agree as paths of free loops would not suffice: a homotopy of free loops between two paths
+of based loops moves the base point along a map of a square into $`M`, and need not be deformable
+into one that keeps it.
 
 ## Main results
 
-* `TauCeti.Manifold.isCoherentCompactApprox_basedCyclicDistanceCutCocone`: the based broken
+* {forward}`TauCeti.Manifold.isCoherentCompactApprox_basedCyclicDistanceCutCocone`: the based broken
   geodesics approximate the based loop space coherently on compact sets.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
-* J. Milnor, *Morse theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §16 (the approximation of the based path space by broken geodesics).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -72,8 +77,8 @@ variable
 
 include hr in
 /-- The coherence of the approximation of the based loop space by broken geodesics, stated on the
-Moore loops based at `x` and the based distance cuts rather than on the objects of the cocone, which
-are the same spaces read through `TopCat`. -/
+Moore loops based at {lean}`x` and the based distance cuts rather than on the objects of the cocone,
+which are the same spaces read through {name}`TopCat`. -/
 private theorem exists_homotopies_basedCyclicDistanceCutBrokenGeodesic (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) {x : M} (j : ℕ)
     (K : Set (basedCyclicDistanceCut (X := M) (δ j) x)) (K' : Set (MooreLoopSpace M x))
@@ -191,13 +196,13 @@ private theorem exists_homotopies_basedCyclicDistanceCutBrokenGeodesic (hpos : 0
           (Prod.ext (unitInterval.symm_symm t) (Subtype.ext (hgeo z).symm)))
 
 include hr in
-/-- **The two homotopies of the approximation of the based loop space by broken geodesics are
-coherent.** For a compact family `K` of tuples of the based distance cut `𝓛ʲ_x M` and a compact
-family `K'` of Moore loops based at `x` containing their broken geodesics, at a late enough stage
-`𝓛ᵐ_x M`: the samples `e` of the loops of `K'`, the homotopy `G` straightening the loops of `K'`
-into the broken geodesics through their samples, and the homotopy `H` sliding the vertices of the
-repeated tuples of `K` to the samples of their broken geodesics agree over the based loop space up
-to homotopy with fixed end points. -/
+/-- *The two homotopies of the approximation of the based loop space by broken geodesics are
+coherent.* For a compact family $`K` of tuples of the based distance cut $`\mathcal{L}^j_x M` and a
+compact family $`K'` of Moore loops based at {lean}`x` containing their broken geodesics, at a late
+enough stage $`\mathcal{L}^m_x M`: the samples $`e` of the loops of $`K'`, the homotopy $`G`
+straightening the loops of $`K'` into the broken geodesics through their samples, and the homotopy
+{lean}`H` sliding the vertices of the repeated tuples of $`K` to the samples of their broken
+geodesics agree over the based loop space up to homotopy with fixed end points. -/
 theorem isCoherentCompactApprox_basedCyclicDistanceCutCocone (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) (x : M) :
     (basedCyclicDistanceCutCocone hr hlt hpos.le hδ x).IsCoherentCompactApprox :=

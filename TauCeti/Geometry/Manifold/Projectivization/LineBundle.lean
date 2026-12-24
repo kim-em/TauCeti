@@ -16,60 +16,72 @@ public import TauCeti.RingTheory.MvPolynomial.Dehomogenization
 import Mathlib.Analysis.Analytic.Polynomial
 import TauCeti.Analysis.Calculus.ContDiffZPow
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The line bundles `𝒪(k)` on projective space
+# The line bundles $`\mathcal{O}(k)` on projective space
 
-For an integer `k`, the line bundle `𝒪(k)` on projective space `ℙ 𝕜 (Fin (n + 1) → 𝕜)` is glued
-from the trivial lines over the standard affine opens `U_i = {[v] | v i ≠ 0}` along the transition
-functions `[v] ↦ (v i / v j) ^ k` on `U_i ∩ U_j`. It is the Mathlib vector-bundle core
-`Projectivization.twistCore k`, with model fibre `𝕜` and charts indexed by the homogeneous
-coordinates; there is no separate line-bundle carrier. Its transitions are analytic on the
-overlaps, so it is an analytic vector bundle (`Projectivization.isContMDiff_twistCore`); for
-`𝕜 = ℂ` it is a holomorphic line bundle on `ℂℙⁿ`.
+For an integer $`k`, the line bundle $`\mathcal{O}(k)` on projective space
+$`\mathbb{P}(\operatorname{Fin}(n + 1) \to \mathbb{k})` is glued from the trivial lines over the
+standard affine opens $`U_i = \{[v] \mid v(i) \ne 0\}` along the transition functions
+$`[v] \mapsto (v i / v j)^k` on $`U_i \cap U_j`. It is the Mathlib vector-bundle core
+{forward}`Projectivization.twistCore` $`k`, with model fibre $`\mathbb{k}` and charts indexed by the
+homogeneous coordinates; there is no separate line-bundle carrier. Its transitions are analytic on
+the overlaps, so it is an analytic vector bundle
+({forward}`Projectivization.isContMDiff_twistCore`); for $`\mathbb{k} = \mathbb{C}` it is a
+holomorphic line bundle on $`\mathbb{CP}^n`.
 
 ## Conventions
 
-In the frame of the chart `i`, the coordinate of a section of `𝒪(k)` given by a homogeneous
-function `F` of degree `k` is `F v / v i ^ k` at `[v]`. The coordinate change from the chart `i`
-to the chart `j` is therefore multiplication by `(v i / v j) ^ k`
-(`Projectivization.twistTransition`). For `k = -1` this is the tautological line bundle: a vector
-`w` of the line `[v]` has coordinate `w i` in the frame of the chart `i`, and these coordinates
-transform by `twistTransition (-1)` (`Projectivization.twistTransition_neg_one_mul`). The value of
-a section `s` of the core at `x` is its coordinate in the frame of the preferred chart
-`(twistCore k).indexAt x`, which is the chart used by `chartAt` for the manifold structure.
+In the frame of the chart $`i`, the coordinate of a section of $`\mathcal{O}(k)` given by a
+homogeneous function $`F` of degree $`k` is $`F v / v i^k` at $`[v]`. The coordinate change from the
+chart $`i` to the chart $`j` is therefore multiplication by $`(v i / v j)^k`
+({forward}`Projectivization.twistTransition`). For $`k = -1` this is the tautological line bundle: a
+vector $`w` of the line $`[v]` has coordinate $`w(i)` in the frame of the chart $`i`, and these
+coordinates transform by {forward}`Projectivization.twistTransition` $`(-1)`
+({forward}`Projectivization.twistTransition_neg_one_mul`). The value of a section $`s` of the core
+at $`x` is its coordinate in the frame of the preferred chart {name}`VectorBundleCore.indexAt` of
+{forward}`Projectivization.twistCore` $`k` at $`x`, which is the chart used by {name}`chartAt` for
+the manifold structure.
 
-The transition functions of `𝒪(k + l)` and `𝒪(-k)` are the products and inverses of those of
-`𝒪(k)` and `𝒪(l)` (`Projectivization.twistTransition_add` and
-`Projectivization.twistTransition_neg`), and `𝒪(0)` has trivial transitions.
+The transition functions of $`\mathcal{O}(k + l)` and $`\mathcal{O}(-k)` are the products and
+inverses of those of $`\mathcal{O}(k)` and $`\mathcal{O}(l)`
+({forward}`Projectivization.twistTransition_add` and
+{forward}`Projectivization.twistTransition_neg`), and $`\mathcal{O}(0)` has trivial transitions.
 
-A homogeneous polynomial `P` of degree `d` defines the section `homogeneousSection P` of `𝒪(d)`,
-whose coordinate in the chart `j` is its dehomogenization `dehomogenize j P` read in the affine
-chart (`Projectivization.homogeneousSection_coord`). It is analytic
-(`Projectivization.contMDiff_homogeneousSection`), and the assignment `P ↦ homogeneousSection P`
-is injective on homogeneous polynomials of degree `d`
-(`Projectivization.homogeneousSection_eq_zero_iff`).
+A homogeneous polynomial $`P` of degree $`d` defines the section
+{forward}`Projectivization.homogeneousSection` $`P` of $`\mathcal{O}(d)`, whose coordinate in the
+chart $`j` is its dehomogenization $`\operatorname{dehomogenize}(j, P)` read in the affine chart
+({forward}`Projectivization.homogeneousSection_coord`). It is analytic
+({forward}`Projectivization.contMDiff_homogeneousSection`), and the assignment
+$`P \mapsto \operatorname{homogeneousSection}(P)` is injective on homogeneous polynomials of degree
+$`d` ({forward}`Projectivization.homogeneousSection_eq_zero_iff`).
 
 ## Main declarations
 
-* `Projectivization.twistTransition k i j`: the transition function of `𝒪(k)`.
-* `Projectivization.twistCore k`: the vector-bundle core of `𝒪(k)`.
-* `Projectivization.isContMDiff_twistCore`: `𝒪(k)` is an analytic line bundle.
-* `Projectivization.contMDiff_section_twistCore_iff`: a section of `𝒪(k)` is `C^r` exactly when
-  its coordinate in every standard chart is `C^r` on that chart, and
-  `Projectivization.contMDiffOn_section_twistCore_iff` is the version on an open set;
-  `Projectivization.mdifferentiable_section_twistCore_iff` is the differentiable version.
-* `Projectivization.homogeneousSection`: the section of `𝒪(d)` defined by a homogeneous
-  polynomial of degree `d`, analytic by `Projectivization.contMDiff_homogeneousSection`.
-* `Projectivization.twistTransition_one_zero_equivProjectivization` and
-  `Projectivization.twistTransition_zero_one_equivProjectivization`: on the projective line, the
-  transitions of `𝒪(k)` between the two charts are the powers `t⁻ᵏ` and `tᵏ` at `[t : 1]`.
+* {forward}`Projectivization.twistTransition` $`k`, $`i`, $`j`: the transition function of
+  $`\mathcal{O}(k)`.
+* {forward}`Projectivization.twistCore` $`k`: the vector-bundle core of $`\mathcal{O}(k)`.
+* {forward}`Projectivization.isContMDiff_twistCore`: $`\mathcal{O}(k)` is an analytic line bundle.
+* {forward}`Projectivization.contMDiff_section_twistCore_iff`: a section of $`\mathcal{O}(k)` is
+  $`C^r` exactly when its coordinate in every standard chart is $`C^r` on that chart, and
+  {forward}`Projectivization.contMDiffOn_section_twistCore_iff` is the version on an open set;
+  {forward}`Projectivization.mdifferentiable_section_twistCore_iff` is the differentiable version.
+* {forward}`Projectivization.homogeneousSection`: the section of $`\mathcal{O}(d)` defined by a
+  homogeneous polynomial of degree $`d`, analytic by
+  {forward}`Projectivization.contMDiff_homogeneousSection`.
+* {forward}`Projectivization.twistTransition_one_zero_equivProjectivization` and
+  {forward}`Projectivization.twistTransition_zero_one_equivProjectivization`: on the projective
+  line, the transitions of $`\mathcal{O}(k)` between the two charts are the powers $`t^{-k}` and
+  $`t^k` at $`[t : 1]`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1 (line bundles
-  `H` and their powers on projective space) and §2.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1 (line bundles
+  $`H` and their powers on projective space) and §2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2.
 -/
 
 public noncomputable section
@@ -85,55 +97,55 @@ section Transition
 
 variable {𝕜 ι : Type*} [Field 𝕜]
 
-/-- The transition function of `𝒪(k)` from the chart `i` to the chart `j` of projective space:
-`[v] ↦ (v i / v j) ^ k`, computed on the chosen representative
-(`Projectivization.twistTransition_mk` for arbitrary homogeneous coordinates). -/
+/-- The transition function of $`\mathcal{O}(k)` from the chart {lean}`i` to the chart {lean}`j` of
+projective space: $`[v] \mapsto (v i / v j)^k`, computed on the chosen representative
+({forward}`Projectivization.twistTransition_mk` for arbitrary homogeneous coordinates). -/
 def twistTransition (k : ℤ) (i j : ι) (x : ℙ 𝕜 (ι → 𝕜)) : 𝕜 :=
   (x.rep i / x.rep j) ^ k
 
-/-- The transition function of `𝒪(k)` on the chosen representative. -/
+/-- The transition function of $`\mathcal{O}(k)` on the chosen representative. -/
 theorem twistTransition_def (k : ℤ) (i j : ι) (x : ℙ 𝕜 (ι → 𝕜)) :
     twistTransition k i j x = (x.rep i / x.rep j) ^ k :=
   (rfl)
 
-/-- The transition function of `𝒪(k)` in arbitrary homogeneous coordinates. -/
+/-- The transition function of $`\mathcal{O}(k)` in arbitrary homogeneous coordinates. -/
 @[simp]
 theorem twistTransition_mk (k : ℤ) (i j : ι) (v : ι → 𝕜) (hv : v ≠ 0) :
     twistTransition k i j (mk 𝕜 v hv) = (v i / v j) ^ k := by
   simp only [twistTransition, rep_div_rep_mk]
 
-/-- On the chart `i`, the transition from a chart to itself is the identity. -/
+/-- On the chart {lean}`i`, the transition from a chart to itself is the identity. -/
 @[simp]
 theorem twistTransition_self (k : ℤ) {i : ι} {x : ℙ 𝕜 (ι → 𝕜)}
     (hx : x ∈ affineOpen i) : twistTransition k i i x = 1 := by
   simp [twistTransition, div_self ((mem_affineOpen_iff i x).1 hx)]
 
-/-- `𝒪(0)` has trivial transition functions. -/
+/-- $`\mathcal{O}(0)` has trivial transition functions. -/
 @[simp]
 theorem twistTransition_zero (i j : ι) (x : ℙ 𝕜 (ι → 𝕜)) :
     twistTransition 0 i j x = 1 := by
   simp [twistTransition]
 
-/-- The transition of `𝒪(-k)` is the inverse of the transition of `𝒪(k)`. -/
+/-- The transition of $`\mathcal{O}(-k)` is the inverse of the transition of $`\mathcal{O}(k)`. -/
 theorem twistTransition_neg (k : ℤ) (i j : ι) (x : ℙ 𝕜 (ι → 𝕜)) :
     twistTransition (-k) i j x = (twistTransition k i j x)⁻¹ := by
   simp [twistTransition, zpow_neg]
 
-/-- The transition of `𝒪(-k)` from the chart `i` to the chart `j` is the transition of `𝒪(k)` from
-the chart `j` to the chart `i`. -/
+/-- The transition of $`\mathcal{O}(-k)` from the chart {lean}`i` to the chart {lean}`j` is the
+transition of $`\mathcal{O}(k)` from the chart {lean}`j` to the chart {lean}`i`. -/
 theorem twistTransition_neg_swap (k : ℤ) (i j : ι) (x : ℙ 𝕜 (ι → 𝕜)) :
     twistTransition (-k) i j x = twistTransition k j i x := by
   simp only [twistTransition_def, zpow_neg, ← inv_zpow, inv_div]
 
-/-- The transition of `𝒪(k + l)` is the product of the transitions of `𝒪(k)` and `𝒪(l)` on the
-overlap of the two charts. -/
+/-- The transition of $`\mathcal{O}(k + l)` is the product of the transitions of $`\mathcal{O}(k)`
+and $`\mathcal{O}(l)` on the overlap of the two charts. -/
 theorem twistTransition_add (k l : ℤ) {i j : ι} {x : ℙ 𝕜 (ι → 𝕜)}
     (hi : x ∈ affineOpen i) (hj : x ∈ affineOpen j) :
     twistTransition (k + l) i j x = twistTransition k i j x * twistTransition l i j x :=
   zpow_add₀ (div_ne_zero ((mem_affineOpen_iff i x).1 hi) ((mem_affineOpen_iff j x).1 hj)) k l
 
-/-- The transition functions of `𝒪(k)` satisfy the cocycle identity wherever the middle chart is
-defined. -/
+/-- The transition functions of $`\mathcal{O}(k)` satisfy the cocycle identity wherever the middle
+chart is defined. -/
 theorem twistTransition_mul_twistTransition (k : ℤ) (i : ι) {j : ι}
     (l : ι) {x : ℙ 𝕜 (ι → 𝕜)} (hj : x ∈ affineOpen j) :
     twistTransition k j l x * twistTransition k i j x = twistTransition k i l x := by
@@ -141,9 +153,9 @@ theorem twistTransition_mul_twistTransition (k : ℤ) (i : ι) {j : ι}
   simp only [twistTransition]
   rw [← mul_zpow, mul_comm, div_mul_div_cancel₀ hj']
 
-/-- **`𝒪(-1)` is the tautological line bundle.** A vector `w` of the line `x` has coordinate
-`w i` in the frame of the chart `i`, and these coordinates transform by the transition functions
-of `𝒪(-1)`. -/
+/-- *$`\mathcal{O}(-1)` is the tautological line bundle.* A vector {lean}`w` of the line {lean}`x`
+has coordinate {lean}`w i` in the frame of the chart {lean}`i`, and these coordinates transform by
+the transition functions of $`\mathcal{O}(-1)`. -/
 theorem twistTransition_neg_one_mul {i : ι} (j : ι)
     {x : ℙ 𝕜 (ι → 𝕜)} (hi : x ∈ affineOpen i) {w : ι → 𝕜}
     (hw : w ∈ x.submodule) : twistTransition (-1) i j x * w i = w j := by
@@ -156,8 +168,8 @@ end Transition
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
 
-/-- The transition functions of `𝒪(k)` are `C^r`, for every `r` including the analytic order
-`ω`, on the overlaps of the standard charts. -/
+/-- The transition functions of $`\mathcal{O}(k)` are $`C^r`, for every {lean}`r` including the
+analytic order $`\omega`, on the overlaps of the standard charts. -/
 theorem contMDiffOn_twistTransition (k : ℤ) (i j : Fin (n + 1)) (r : ℕ∞ω) :
     ContMDiffOn 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜) r (twistTransition k i j)
       (affineOpen (K := 𝕜) i ∩ affineOpen j) := by
@@ -177,10 +189,11 @@ theorem contMDiffOn_twistTransition (k : ℤ) (i j : Fin (n + 1)) (r : ℕ∞ω)
 
 /-! ### The line bundle -/
 
-/-- The line bundle `𝒪(k)` on projective space `ℙ 𝕜 (Fin (n + 1) → 𝕜)`, as a Mathlib
-vector-bundle core with model fibre `𝕜`. The chart `i` is trivial over the standard affine open
-`U_i`, the coordinate change from the chart `i` to the chart `j` is multiplication by
-`twistTransition k i j`, and the preferred chart at `x` is the one used by `chartAt`. -/
+/-- The line bundle $`\mathcal{O}(k)` on projective space {lean}`ℙ 𝕜 (Fin (n + 1) → 𝕜)`, as a
+Mathlib vector-bundle core with model fibre {lean}`𝕜`. The chart $`i` is trivial over the standard
+affine open $`U_i`, the coordinate change from the chart $`i` to the chart $`j` is multiplication by
+$`\operatorname{twistTransition}(k, i, j)`, and the preferred chart at $`x` is the one used by
+{name}`chartAt`. -/
 def twistCore (k : ℤ) :
     VectorBundleCore 𝕜 (ℙ 𝕜 (Fin (n + 1) → 𝕜)) 𝕜 (Fin (n + 1)) where
   baseSet i := affineOpen i
@@ -196,52 +209,55 @@ def twistCore (k : ℤ) :
     simp only [ContinuousLinearMap.lsmul_apply, smul_eq_mul, ← mul_assoc]
     rw [twistTransition_mul_twistTransition k i l hx.1.2]
 
-/-- The chart `i` of `𝒪(k)` is defined over the standard affine open `U_i`. It is not a
-simp lemma, since `VectorBundleCore.baseSet_at` already rewrites its left side into the left side
-of `twistCore_localTriv_baseSet`. -/
+/-- The chart {lean}`i` of $`\mathcal{O}(k)` is defined over the standard affine open $`U_i`. It is
+not a simp lemma, since {name}`VectorBundleCore.baseSet_at` already rewrites its left side into the
+left side of {forward}`twistCore_localTriv_baseSet`. -/
 theorem twistCore_baseSet (k : ℤ) (i : Fin (n + 1)) :
     (twistCore (𝕜 := 𝕜) k).baseSet i = affineOpen i :=
   (rfl)
 
-/-- The chart `i` of `𝒪(k)` is trivial over the standard affine open `U_i`. -/
+/-- The chart {lean}`i` of $`\mathcal{O}(k)` is trivial over the standard affine open $`U_i`. -/
 @[simp]
 theorem twistCore_localTriv_baseSet (k : ℤ) (i : Fin (n + 1)) :
     ((twistCore (𝕜 := 𝕜) k).localTriv i).baseSet = affineOpen i :=
   (rfl)
 
-/-- The trivialization of `𝒪(k)` at `x₀` is defined over the standard affine open of the preferred
-chart at `x₀`. -/
+/-- The trivialization of $`\mathcal{O}(k)` at {lean}`x₀` is defined over the standard affine open
+of the preferred chart at {lean}`x₀`. -/
 @[simp]
 theorem twistCore_trivializationAt_baseSet (k : ℤ) (x₀ : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     (trivializationAt 𝕜 (twistCore k).Fiber x₀).baseSet = affineOpen ((twistCore k).indexAt x₀) :=
   (rfl)
 
-/-- The trivializations of `𝒪(k)` and `𝒪(l)` at `x₀` are defined over the same set, since the
-preferred chart at `x₀` does not depend on the twist. -/
+/-- The trivializations of $`\mathcal{O}(k)` and $`\mathcal{O}(l)` at {lean}`x₀` are defined over
+the same set, since the preferred chart at {lean}`x₀` does not depend on the twist. -/
 theorem twistCore_trivializationAt_baseSet_eq (k l : ℤ) (x₀ : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     (trivializationAt 𝕜 (twistCore k).Fiber x₀).baseSet =
       (trivializationAt 𝕜 (twistCore l).Fiber x₀).baseSet :=
   (rfl)
 
-/-- The preferred chart of `𝒪(k)` at `x` is the affine open chosen by `exists_mem_affineOpen x`. -/
+/-- The preferred chart of $`\mathcal{O}(k)` at {lean}`x` is the affine open chosen by
+{lean}`exists_mem_affineOpen x`. -/
 theorem twistCore_indexAt (k : ℤ) (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     (twistCore k).indexAt x = (exists_mem_affineOpen x).choose :=
   (rfl)
 
-/-- The preferred chart of `𝒪(k)` at `x` is the chart of the manifold structure at `x`. -/
+/-- The preferred chart of $`\mathcal{O}(k)` at {lean}`x` is the chart of the manifold structure at
+{lean}`x`. -/
 theorem chartAt_eq_affineOpenPartialHomeomorph_twistCore_indexAt (k : ℤ)
     (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     chartAt (Fin n → 𝕜) x = affineOpenPartialHomeomorph ((twistCore k).indexAt x) :=
   (rfl)
 
-/-- Every point lies in the standard affine open of the preferred chart of `𝒪(k)` at it. -/
+/-- Every point lies in the standard affine open of the preferred chart of $`\mathcal{O}(k)` at it.
+-/
 @[simp]
 theorem mem_affineOpen_twistCore_indexAt (k : ℤ) (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     x ∈ affineOpen ((twistCore (𝕜 := 𝕜) k).indexAt x) :=
   (twistCore (𝕜 := 𝕜) (n := n) k).mem_baseSet_at x
 
-/-- On the projective line, the preferred chart of `𝒪(k)` at a point outside the standard affine
-open of the coordinate `1` is the chart `0`. -/
+/-- On the projective line, the preferred chart of $`\mathcal{O}(k)` at a point outside the standard
+affine open of the coordinate $`1` is the chart $`0`. -/
 theorem indexAt_twistCore_eq_zero_of_notMem (k : ℤ) {x : ℙ 𝕜 (Fin 2 → 𝕜)}
     (hx : x ∉ affineOpen 1) : (twistCore (𝕜 := 𝕜) (n := 1) k).indexAt x = 0 := by
   have h := mem_affineOpen_twistCore_indexAt (n := 1) k x
@@ -250,15 +266,15 @@ theorem indexAt_twistCore_eq_zero_of_notMem (k : ℤ) {x : ℙ 𝕜 (Fin 2 → �
   · rfl
   · exact absurd h hx
 
-/-- The homogeneous coordinate of the preferred chart of `𝒪(k)` at `[v]` does not vanish
-on `v`. -/
+/-- The homogeneous coordinate of the preferred chart of $`\mathcal{O}(k)` at $`[v]` does not vanish
+on {lean}`v`. -/
 theorem apply_indexAt_twistCore_mk_ne_zero (k : ℤ) {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
     v ((twistCore (𝕜 := 𝕜) k).indexAt (mk 𝕜 v hv)) ≠ 0 := by
   have hx := (twistCore (𝕜 := 𝕜) (n := n) k).mem_baseSet_at (mk 𝕜 v hv)
   rwa [twistCore_baseSet, mk_mem_affineOpen_iff] at hx
 
-/-- The homogeneous coordinate of the preferred chart of `𝒪(k)` at `x` does not vanish on the
-chosen representative. -/
+/-- The homogeneous coordinate of the preferred chart of $`\mathcal{O}(k)` at {lean}`x` does not
+vanish on the chosen representative. -/
 theorem rep_indexAt_twistCore_ne_zero (k : ℤ) (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     x.rep ((twistCore (𝕜 := 𝕜) k).indexAt x) ≠ 0 := by
   simpa only [mk_rep] using apply_indexAt_twistCore_mk_ne_zero k x.rep_ne_zero
@@ -268,8 +284,8 @@ theorem twistCore_coordChange_apply (k : ℤ) (i j : Fin (n + 1)) (x : ℙ 𝕜 
     (v : 𝕜) : (twistCore k).coordChange i j x v = twistTransition k i j x * v :=
   (rfl)
 
-/-- **`𝒪(k)` is an analytic line bundle.** Its transition functions are analytic, so for
-`𝕜 = ℂ` it is a holomorphic line bundle on `ℂℙⁿ`. -/
+/-- *$`\mathcal{O}(k)` is an analytic line bundle.* Its transition functions are analytic, so for
+$`\mathbb{k} = \mathbb{C}` it is a holomorphic line bundle on $`\mathbb{CP}^n`. -/
 instance isContMDiff_twistCore (k : ℤ) :
     (twistCore (𝕜 := 𝕜) (n := n) k).IsContMDiff 𝓘(𝕜, Fin n → 𝕜) ω where
   contMDiffOn_coordChange i j :=
@@ -278,26 +294,26 @@ instance isContMDiff_twistCore (k : ℤ) :
 
 /-! ### Sections -/
 
-/-- In the frame of the chart `j`, a section `s` of `𝒪(k)` has the coordinate
-`twistTransition k ((twistCore k).indexAt x) j x * s x` at `x`. -/
+/-- In the frame of the chart {lean}`j`, a section {lean}`s` of $`\mathcal{O}(k)` has the coordinate
+{lean}`twistTransition k ((twistCore k).indexAt x) j x * s x` at {lean}`x`. -/
 theorem twistCore_localTriv_apply (k : ℤ) (j : Fin (n + 1)) (s : ℙ 𝕜 (Fin (n + 1) → 𝕜) → 𝕜)
     (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     ((twistCore k).localTriv j ⟨x, s x⟩).2 =
       twistTransition k ((twistCore k).indexAt x) j x * s x :=
   (rfl)
 
-/-- In the trivialization of `𝒪(k)` at `x₀`, a vector at `x` with coordinate `c` in the frame of the
-preferred chart at `x` has the coordinate
-`twistTransition k ((twistCore k).indexAt x) ((twistCore k).indexAt x₀) x * c`. -/
+/-- In the trivialization of $`\mathcal{O}(k)` at {lean}`x₀`, a vector at {lean}`x` with coordinate
+{lean}`c` in the frame of the preferred chart at {lean}`x` has the coordinate
+{lean}`twistTransition k ((twistCore k).indexAt x) ((twistCore k).indexAt x₀) x * c`. -/
 theorem twistCore_trivializationAt_apply_snd (k : ℤ) (x₀ x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) (c : 𝕜) :
     (trivializationAt 𝕜 (twistCore k).Fiber x₀ ⟨x, c⟩).2 =
       twistTransition k ((twistCore k).indexAt x) ((twistCore k).indexAt x₀) x * c :=
   (rfl)
 
-/-- **Sections of `𝒪(k)` over an open set, in the standard charts.** A section `s` of `𝒪(k)` is
-`C^r` on an open set `W` exactly when, for every `j`, its coordinate
-`x ↦ twistTransition k ((twistCore k).indexAt x) j x * s x` in the frame of the chart `j` is `C^r`
-on `W ∩ U_j`. -/
+/-- *Sections of $`\mathcal{O}(k)` over an open set, in the standard charts.* A section {lean}`s` of
+$`\mathcal{O}(k)` is $`C^r` on an open set {lean}`W` exactly when, for every $`j`, its coordinate
+$`x \mapsto \operatorname{twistTransition}(k, \operatorname{indexAt}(x), j, x) \cdot s(x)` in the
+frame of the chart $`j` is $`C^r` on $`W \cap U_j`. -/
 theorem contMDiffOn_section_twistCore_iff (k : ℤ) {r : ℕ∞ω} (s : ℙ 𝕜 (Fin (n + 1) → 𝕜) → 𝕜)
     {W : Set (ℙ 𝕜 (Fin (n + 1) → 𝕜))} (hW : IsOpen W) :
     ContMDiffOn 𝓘(𝕜, Fin n → 𝕜) (𝓘(𝕜, Fin n → 𝕜).prod 𝓘(𝕜)) r
@@ -314,9 +330,10 @@ theorem contMDiffOn_section_twistCore_iff (k : ℤ) {r : ℕ∞ω} (s : ℙ 𝕜
   rw [contMDiffOn_iUnion_iff_of_isOpen fun j ↦ hW.inter (isOpen_affineOpen j)]
   exact forall_congr' key
 
-/-- **Sections of `𝒪(k)` in the standard charts.** A section `s` of `𝒪(k)` is `C^r` exactly when,
-for every `j`, its coordinate `x ↦ twistTransition k ((twistCore k).indexAt x) j x * s x` in the
-frame of the chart `j` is `C^r` on the standard affine open `U_j`. -/
+/-- *Sections of $`\mathcal{O}(k)` in the standard charts.* A section {lean}`s` of $`\mathcal{O}(k)`
+is $`C^r` exactly when, for every $`j`, its coordinate
+$`x \mapsto \operatorname{twistTransition}(k, \operatorname{indexAt}(x), j, x) \cdot s(x)` in the
+frame of the chart $`j` is $`C^r` on the standard affine open $`U_j`. -/
 theorem contMDiff_section_twistCore_iff (k : ℤ) {r : ℕ∞ω} (s : ℙ 𝕜 (Fin (n + 1) → 𝕜) → 𝕜) :
     ContMDiff 𝓘(𝕜, Fin n → 𝕜) (𝓘(𝕜, Fin n → 𝕜).prod 𝓘(𝕜)) r
         (fun x ↦ TotalSpace.mk' 𝕜 (E := (twistCore k).Fiber) x (s x)) ↔
@@ -325,10 +342,10 @@ theorem contMDiff_section_twistCore_iff (k : ℤ) {r : ℕ∞ω} (s : ℙ 𝕜 (
   simpa only [univ_inter] using
     contMDiffOn_univ.symm.trans (contMDiffOn_section_twistCore_iff k s isOpen_univ)
 
-/-- **Differentiable sections of `𝒪(k)` in the standard charts.** A section `s` of `𝒪(k)` is
-differentiable exactly when, for every `j`, its coordinate
-`x ↦ twistTransition k ((twistCore k).indexAt x) j x * s x` in the frame of the chart `j` is
-differentiable on the standard affine open `U_j`. -/
+/-- *Differentiable sections of $`\mathcal{O}(k)` in the standard charts.* A section {lean}`s` of
+$`\mathcal{O}(k)` is differentiable exactly when, for every $`j`, its coordinate
+$`x \mapsto \operatorname{twistTransition}(k, \operatorname{indexAt}(x), j, x) \cdot s(x)` in the
+frame of the chart $`j` is differentiable on the standard affine open $`U_j`. -/
 theorem mdifferentiable_section_twistCore_iff (k : ℤ) (s : ℙ 𝕜 (Fin (n + 1) → 𝕜) → 𝕜) :
     MDifferentiable 𝓘(𝕜, Fin n → 𝕜) (𝓘(𝕜, Fin n → 𝕜).prod 𝓘(𝕜))
         (fun x ↦ TotalSpace.mk' 𝕜 (E := (twistCore k).Fiber) x (s x)) ↔
@@ -346,13 +363,13 @@ theorem mdifferentiable_section_twistCore_iff (k : ℤ) (s : ℙ 𝕜 (Fin (n + 
 
 /-! ### Sections from homogeneous polynomials -/
 
-/-- The section of `𝒪(d)` defined by a polynomial `P`, homogeneous of degree `d`: its coordinate in
-the frame of the chart `i` at `[v]` is `P v / v i ^ d`. -/
+/-- The section of $`\mathcal{O}(d)` defined by a polynomial {lean}`P`, homogeneous of degree
+{lean}`d`: its coordinate in the frame of the chart $`i` at $`[v]` is $`P v / v i^d`. -/
 def homogeneousSection (d : ℕ) (P : MvPolynomial (Fin (n + 1)) 𝕜)
     (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) : 𝕜 :=
   eval x.rep P / x.rep ((twistCore (𝕜 := 𝕜) (d : ℤ)).indexAt x) ^ d
 
-/-- The section `homogeneousSection d P` on the chosen representative, in the frame of the
+/-- The section {lean}`homogeneousSection d P` on the chosen representative, in the frame of the
 preferred chart. -/
 theorem homogeneousSection_def (d : ℕ) (P : MvPolynomial (Fin (n + 1)) 𝕜)
     (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
@@ -382,8 +399,8 @@ theorem homogeneousSection_smul (d : ℕ) (c : 𝕜) (P : MvPolynomial (Fin (n +
   funext x
   simp [homogeneousSection, smul_eq_C_mul, mul_div_assoc]
 
-/-- The coordinate of `homogeneousSection d P` in the frame of the chart `j` is
-`P v / v j ^ d`, computed on the chosen representative `v` of `x`. -/
+/-- The coordinate of {lean}`homogeneousSection d P` in the frame of the chart {lean}`j` is
+$`P v / v j^d`, computed on the chosen representative $`v` of {lean}`x`. -/
 theorem twistTransition_mul_homogeneousSection (d : ℕ) (P : MvPolynomial (Fin (n + 1)) 𝕜)
     (j : Fin (n + 1)) (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     twistTransition (d : ℤ) ((twistCore (d : ℤ)).indexAt x) j x * homogeneousSection d P x =
@@ -393,8 +410,8 @@ theorem twistTransition_mul_homogeneousSection (d : ℕ) (P : MvPolynomial (Fin 
   rw [div_pow]
   field_simp
 
-/-- On the chart `j`, the coordinate of `homogeneousSection d P` in the frame of the chart `j` is
-the dehomogenization of `P` at the affine coordinates. -/
+/-- On the chart {lean}`j`, the coordinate of {lean}`homogeneousSection d P` in the frame of the
+chart {lean}`j` is the dehomogenization of {lean}`P` at the affine coordinates. -/
 theorem homogeneousSection_coord {d : ℕ} {P : MvPolynomial (Fin (n + 1)) 𝕜}
     (hP : P.IsHomogeneous d) {j : Fin (n + 1)} {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hj : x ∈ affineOpen j) :
@@ -406,9 +423,10 @@ theorem homogeneousSection_coord {d : ℕ} {P : MvPolynomial (Fin (n + 1)) 𝕜}
   rw [TauCeti.eval_dehomogenize_div j hP _ ((mem_affineOpen_iff j x).1 hj), inv_pow,
     div_eq_inv_mul]
 
-/-- **Homogeneous polynomials are global sections.** For `P` homogeneous of degree `d`, the
-section `homogeneousSection d P` of `𝒪(d)` is `C^r` for every `r`, including the analytic order
-`ω`; for `𝕜 = ℂ` it is a global holomorphic section. -/
+/-- *Homogeneous polynomials are global sections.* For {lean}`P` homogeneous of degree {lean}`d`,
+the section {lean}`homogeneousSection d P` of $`\mathcal{O}(d)` is $`C^r` for every {lean}`r`,
+including the analytic order $`\omega`; for $`\mathbb{k} = \mathbb{C}` it is a global holomorphic
+section. -/
 theorem contMDiff_homogeneousSection {d : ℕ} {P : MvPolynomial (Fin (n + 1)) 𝕜}
     (hP : P.IsHomogeneous d) (r : ℕ∞ω) :
     ContMDiff 𝓘(𝕜, Fin n → 𝕜) (𝓘(𝕜, Fin n → 𝕜).prod 𝓘(𝕜)) r
@@ -420,7 +438,8 @@ theorem contMDiff_homogeneousSection {d : ℕ} {P : MvPolynomial (Fin (n + 1)) �
     (TauCeti.dehomogenize j P)).contDiff.contMDiff.comp_contMDiffOn
     (contMDiffOn_affineChart j r)).congr fun x hx ↦ homogeneousSection_coord hP hx
 
-/-- The section `homogeneousSection d P` vanishes at `[v]` exactly when `P` vanishes at `v`. -/
+/-- The section {lean}`homogeneousSection d P` vanishes at $`[v]` exactly when {lean}`P` vanishes at
+{lean}`v`. -/
 @[simp]
 theorem homogeneousSection_mk_eq_zero_iff {d : ℕ} {P : MvPolynomial (Fin (n + 1)) 𝕜}
     (hP : P.IsHomogeneous d) (v : Fin (n + 1) → 𝕜) (hv : v ≠ 0) :
@@ -431,8 +450,8 @@ theorem homogeneousSection_mk_eq_zero_iff {d : ℕ} {P : MvPolynomial (Fin (n + 
     rw [← ha, Units.smul_def, hP.eval_smul]
   simp [homogeneousSection, hrep, hi]
 
-/-- **Distinct homogeneous polynomials give distinct sections.** A homogeneous polynomial of
-degree `d` whose section of `𝒪(d)` vanishes identically is zero. -/
+/-- *Distinct homogeneous polynomials give distinct sections.* A homogeneous polynomial of
+degree {lean}`d` whose section of $`\mathcal{O}(d)` vanishes identically is zero. -/
 @[simp]
 theorem homogeneousSection_eq_zero_iff {d : ℕ} {P : MvPolynomial (Fin (n + 1)) 𝕜}
     (hP : P.IsHomogeneous d) : homogeneousSection d P = 0 ↔ P = 0 := by
@@ -453,8 +472,9 @@ section ProjectiveLine
 
 variable [ProperSpace 𝕜] [DecidableEq 𝕜]
 
-/-- On the projective line, the transition from the chart `1` to the chart `0` of `𝒪(k)` at the
-point `[t : 1]` is the `k`-th power of the inverted coordinate `t⁻¹`. -/
+/-- On the projective line, the transition from the chart $`1` to the chart $`0` of
+$`\mathcal{O}(k)` at the point $`[t : 1]` is the {lean}`k`-th power of the inverted coordinate
+$`t^{-1}`. -/
 theorem twistTransition_one_zero_equivProjectivization (k : ℤ) (y : OnePoint 𝕜)
     (hy : y ≠ (OnePoint.infty : OnePoint 𝕜)) :
     twistTransition k 1 0 (OnePoint.equivProjectivization 𝕜 y) = OnePoint.invChart y ^ k := by
@@ -462,8 +482,9 @@ theorem twistTransition_one_zero_equivProjectivization (k : ℤ) (y : OnePoint �
   | infty => exact absurd rfl hy
   | coe t => simp [one_div]
 
-/-- On the projective line, the transition from the chart `0` to the chart `1` of `𝒪(k)` at the
-point `[t : 1]` is the `(-k)`-th power of the inverted coordinate `t⁻¹`. -/
+/-- On the projective line, the transition from the chart $`0` to the chart $`1` of
+$`\mathcal{O}(k)` at the point $`[t : 1]` is the $`(-k)`-th power of the inverted coordinate
+$`t^{-1}`. -/
 theorem twistTransition_zero_one_equivProjectivization (k : ℤ) (y : OnePoint 𝕜)
     (hy : y ≠ (OnePoint.infty : OnePoint 𝕜)) :
     twistTransition k 0 1 (OnePoint.equivProjectivization 𝕜 y) = OnePoint.invChart y ^ (-k) := by

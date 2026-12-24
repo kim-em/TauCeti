@@ -13,43 +13,50 @@ import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the second fundamental form of the boundary
 
-Let `M` be a Riemannian manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`. The
-second fundamental form `II_q` of the boundary (`TauCeti.boundarySecondFundamentalForm`) is a
-bilinear form on the tangent space `T_q∂M` of the boundary manifold at each `q ∈ ∂M`. This file
-shows that `q ↦ II_q` is a `C^k` section of the bundle of bilinear forms on `T∂M`, on a
-`C^(k + 2)` manifold with a `C^(k + 1)` metric: it pairs two `C^k` tangent fields `U`, `W` of the
-boundary manifold to the `C^k` function `q ↦ II_q(U q, W q)`
-(`TauCeti.contMDiffAt_boundarySecondFundamentalForm_apply`).
+Let $`M` be a Riemannian manifold with boundary modelled on the half-space
+$`\mathcal{R}\partial (n + 1)`. The second fundamental form $`\mathrm{II}_q` of the boundary
+({name}`TauCeti.boundarySecondFundamentalForm`) is a bilinear form on the tangent space
+$`T_q\partial M` of the boundary manifold at each $`q \in \partial M`. This file shows that
+$`q \mapsto \mathrm{II}_q` is a $`C^k` section of the bundle of bilinear forms on $`T\partial M`, on
+a $`C^{k + 2}` manifold with a $`C^{k + 1}` metric: it pairs two $`C^k` tangent fields $`U`, $`W` of
+the boundary manifold to the $`C^k` function $`q \mapsto \mathrm{II}_q(U(q), W(q))`
+({forward}`TauCeti.contMDiffAt_boundarySecondFundamentalForm_apply`).
 
-The proof fixes the preferred chart at a point `q₀`. On the boundary points of its source, `II`
-is given by the Hessian formula in that one chart
-(`TauCeti.boundarySecondFundamentalForm_apply_of_mem_chart_source`), whose ingredients are
-regular: the normal coordinate is as smooth as the manifold, its Riemannian Hessian pairs `C^k`
-fields along a `C^k` map to a `C^k` function (`TauCeti.Manifold.contMDiffAt_hessian_pair`), the
-differential of the boundary inclusion carries `C^k` fields of `T∂M` to `C^k` fields of `TM`
-along the inclusion (`ContMDiffAt.mfderiv_apply_sectionAlong`), and the norm of
-the gradient is positive at boundary points (`TauCeti.mgradient_neg_chartAt_normal_ne_zero`), hence
-`C^(k + 1)` there (`TauCeti.Manifold.contMDiffAt_norm_mgradient`).
-In particular the coefficients of `II` in Tau Ceti's boundary charts are `C^k`.
+The proof fixes the preferred chart at a point $`q_0`. On the boundary points of its source,
+$`\mathrm{II}` is given by the Hessian formula in that one chart
+({name}`TauCeti.boundarySecondFundamentalForm_apply_of_mem_chart_source`), whose ingredients are
+regular: the normal coordinate is as smooth as the manifold, its Riemannian Hessian pairs $`C^k`
+fields along a $`C^k` map to a $`C^k` function ({name}`TauCeti.Manifold.contMDiffAt_hessian_pair`),
+the differential of the boundary inclusion carries $`C^k` fields of $`T\partial M` to $`C^k` fields
+of $`TM` along the inclusion ({name}`ContMDiffAt.mfderiv_apply_sectionAlong`), and the norm of the
+gradient is positive at boundary points ({name}`TauCeti.mgradient_neg_chartAt_normal_ne_zero`),
+hence $`C^{k + 1}` there ({name}`TauCeti.Manifold.contMDiffAt_norm_mgradient`). In particular the
+coefficients of $`\mathrm{II}` in Tau Ceti's boundary charts are $`C^k`.
 
-Pairing `II` with a local frame of `T∂M` at `k = 0` shows that `II` is a continuous section of the
-bundle of bilinear forms on `T∂M` (`TauCeti.continuousAt_boundarySecondFundamentalForm`,
-`TauCeti.continuous_boundarySecondFundamentalForm`). The induced metric `h` is the pullback of the
-metric along the inclusion `ι : ∂M → M`, hence a `C^k` section on a `C^(k + 1)` manifold with a
-`C^k` metric (`TauCeti.contMDiffAt_boundaryInducedForm`, by
-`Bundle.contMDiffAt_bilinearForm_pullback`), and in particular continuous
-(`TauCeti.continuousAt_boundaryInducedForm`, `TauCeti.continuous_boundaryInducedForm`).
+Pairing $`\mathrm{II}` with a local frame of $`T\partial M` at $`k = 0` shows that $`\mathrm{II}` is
+a continuous section of the bundle of bilinear forms on $`T\partial M`
+({forward}`TauCeti.continuousAt_boundarySecondFundamentalForm`,
+{forward}`TauCeti.continuous_boundarySecondFundamentalForm`). The induced metric $`h` is the
+pullback of the metric along the inclusion $`\iota : \partial M \to M`, hence a $`C^k` section on a
+$`C^{k + 1}` manifold with a $`C^k` metric ({forward}`TauCeti.contMDiffAt_boundaryInducedForm`, by
+{name}`Bundle.contMDiffAt_bilinearForm_pullback`), and in particular continuous
+({forward}`TauCeti.continuousAt_boundaryInducedForm`,
+{forward}`TauCeti.continuous_boundaryInducedForm`).
 
-Near every point the boundary also carries tangent fields `e₁, …, eₙ` that are `C^k` and
-orthonormal for the induced metric `h`
-(`TauCeti.exists_contMDiffAt_boundaryInducedForm_orthonormal`). They are obtained by applying
-Gram–Schmidt to the images under `dι` of a local frame of `T∂M`, as vector fields of `M` along the
-inclusion `ι : ∂M → M` (`ContMDiffAt.gramSchmidtNormed_bundle`), and reading the result back in
-`T∂M` (`TauCeti.contMDiffAt_of_mfderiv_subtypeVal_boundary`).
+Near every point the boundary also carries tangent fields $`e_1, \ldots, e_n` that are $`C^k` and
+orthonormal for the induced metric $`h`
+({forward}`TauCeti.exists_contMDiffAt_boundaryInducedForm_orthonormal`). They are obtained by
+applying Gram–Schmidt to the images under $`d\iota` of a local frame of $`T\partial M`, as vector
+fields of $`M` along the inclusion $`\iota : \partial M \to M`
+({name}`ContMDiffAt.gramSchmidtNormed_bundle`), and reading the result back in $`T\partial M`
+({name}`TauCeti.contMDiffAt_of_mfderiv_subtypeVal_boundary`).
 -/
 
 public section
@@ -75,7 +82,7 @@ omit [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 ((𝓡∂ (n + 1)).boundary M)] in
 /-- The inverse norm of the gradient of minus the normal coordinate of a preferred chart is
-`C^k` at the boundary points of the chart source, on a `C^(k + 1)` manifold with a `C^k`
+$`C^k` at the boundary points of the chart source, on a $`C^{k + 1}` manifold with a $`C^k`
 metric. -/
 private theorem contMDiffAt_inv_norm_mgradient_neg_chartAt_normal (hm : k + 1 ≤ m) (hl : k ≤ l)
     {α : M} {q : (𝓡∂ (n + 1)).boundary M}
@@ -90,10 +97,10 @@ private theorem contMDiffAt_inv_norm_mgradient_neg_chartAt_normal (hm : k + 1 �
   exact (Manifold.contMDiffAt_norm_mgradient (contMDiffAt_neg_chartAt_normal (k := k + 1) hq)
     hne).inv₀ (norm_ne_zero_iff.mpr hne)
 
-/-- **The second fundamental form of the boundary is a `C^k` section** of the bundle of
-bilinear forms on `T∂M`, on a `C^(k + 2)` manifold with a `C^(k + 1)` metric: it pairs two
-tangent fields `U`, `W` of the boundary manifold that are `C^k` at `q₀` to a function
-`q ↦ II_q(U q, W q)` that is `C^k` at `q₀`. -/
+/-- *The second fundamental form of the boundary is a $`C^k` section* of the bundle of bilinear
+forms on $`T\partial M`, on a $`C^{k + 2}` manifold with a $`C^{k + 1}` metric: it pairs two tangent
+fields {lean}`U`, {lean}`W` of the boundary manifold that are $`C^k` at {lean}`q₀` to a function
+$`q \mapsto \mathrm{II}_q(U(q), W(q))` that is $`C^k` at {lean}`q₀`. -/
 theorem contMDiffAt_boundarySecondFundamentalForm_apply (hm : k + 2 ≤ m) (hl : k + 1 ≤ l)
     {U W : (q : (𝓡∂ (n + 1)).boundary M) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q}
     {q₀ : (𝓡∂ (n + 1)).boundary M}
@@ -123,9 +130,9 @@ theorem contMDiffAt_boundarySecondFundamentalForm_apply (hm : k + 2 ≤ m) (hl :
     (c.open_source.mem_nhds (mem_chart_source _ (q₀ : M)))] with q hq
   exact boundarySecondFundamentalForm_apply_of_mem_chart_source hq (U q) (W q)
 
-/-- **The second fundamental form of the boundary is a `C^k` section**: for `C^k` tangent fields
-`U`, `W` of the boundary manifold, `q ↦ II_q(U q, W q)` is `C^k`, on a `C^(k + 2)` manifold with a
-`C^(k + 1)` metric. -/
+/-- *The second fundamental form of the boundary is a $`C^k` section*: for $`C^k` tangent fields
+{lean}`U`, {lean}`W` of the boundary manifold, $`q \mapsto \mathrm{II}_q(U(q), W(q))` is $`C^k`, on
+a $`C^{k + 2}` manifold with a $`C^{k + 1}` metric. -/
 theorem contMDiff_boundarySecondFundamentalForm_apply (hm : k + 2 ≤ m) (hl : k + 1 ≤ l)
     {U W : (q : (𝓡∂ (n + 1)).boundary M) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q}
     (hU : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)).tangent k
@@ -136,10 +143,10 @@ theorem contMDiff_boundarySecondFundamentalForm_apply (hm : k + 2 ≤ m) (hl : k
       (fun q ↦ boundarySecondFundamentalForm q (U q) (W q)) := fun q₀ ↦
   contMDiffAt_boundarySecondFundamentalForm_apply hm hl (hU q₀) (hW q₀)
 
-/-- **Continuity of the second fundamental form**: `q ↦ II_q` is a section of the bundle of bilinear
-forms on `T∂M` that is continuous at every point. Its pairings with a local frame of `T∂M` at `q₀`
-are continuous on the base set of the frame, by
-`TauCeti.contMDiffAt_boundarySecondFundamentalForm_apply` at `k = 0`. -/
+/-- *Continuity of the second fundamental form*: $`q \mapsto \mathrm{II}_q` is a section of the
+bundle of bilinear forms on $`T\partial M` that is continuous at every point. Its pairings with a
+local frame of $`T\partial M` at {lean}`q₀` are continuous on the base set of the frame, by
+{name}`TauCeti.contMDiffAt_boundarySecondFundamentalForm_apply` at $`k = 0`. -/
 theorem continuousAt_boundarySecondFundamentalForm (q₀ : (𝓡∂ (n + 1)).boundary M) :
     ContinuousAt (fun q ↦ TotalSpace.mk'
       (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)
@@ -159,8 +166,8 @@ theorem continuousAt_boundarySecondFundamentalForm (q₀ : (𝓡∂ (n + 1)).bou
     (e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' q₀))).continuousAt
 
 variable (n M) in
-/-- **Continuity of the second fundamental form**: `q ↦ II_q` is a continuous section of the
-bundle of bilinear forms on `T∂M`. -/
+/-- *Continuity of the second fundamental form*: $`q \mapsto \mathrm{II}_q` is a continuous section
+of the bundle of bilinear forms on $`T\partial M`. -/
 theorem continuous_boundarySecondFundamentalForm :
     Continuous (fun q ↦ TotalSpace.mk'
       (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)
@@ -171,9 +178,10 @@ theorem continuous_boundarySecondFundamentalForm :
 
 omit [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] in
-/-- **Local orthonormal frames of the boundary.** Near every point `q₀` of the boundary there are
-tangent fields `e₁, …, eₙ` of the boundary manifold, `C^k` at `q₀` and orthonormal for the induced
-metric at every point near `q₀`, on a `C^(k + 1)` manifold with a `C^k` metric. -/
+/-- *Local orthonormal frames of the boundary.* Near every point {lean}`q₀` of the boundary there
+are tangent fields $`e_1, \ldots, e_n` of the boundary manifold, $`C^k` at {lean}`q₀` and
+orthonormal for the induced metric at every point near {lean}`q₀`, on a $`C^{k + 1}` manifold with a
+$`C^k` metric. -/
 theorem exists_contMDiffAt_boundaryInducedForm_orthonormal (hm : k + 1 ≤ m) (hl : k ≤ l)
     (q₀ : (𝓡∂ (n + 1)).boundary M) :
     ∃ e : Fin n → (q : (𝓡∂ (n + 1)).boundary M) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q,
@@ -233,9 +241,9 @@ theorem exists_contMDiffAt_boundaryInducedForm_orthonormal (hm : k + 1 ≤ m) (h
 omit [IsManifold (𝓡∂ (n + 1)) 2 M]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] in
-/-- **The induced metric of the boundary is a `C^k` section** of the bundle of bilinear forms on
-`T∂M`, on a `C^(k + 1)` manifold with a `C^k` metric: it is the pullback of the metric of `M` along
-the inclusion `ι : ∂M → M`. -/
+/-- *The induced metric of the boundary is a $`C^k` section* of the bundle of bilinear forms on
+$`T\partial M`, on a $`C^{k + 1}` manifold with a $`C^k` metric: it is the pullback of the metric of
+{lean}`M` along the inclusion $`\iota : \partial M \to M`. -/
 theorem contMDiffAt_boundaryInducedForm [IsManifold (𝓡∂ (n + 1)) 1 M]
     [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) l (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
@@ -262,8 +270,9 @@ theorem contMDiffAt_boundaryInducedForm [IsManifold (𝓡∂ (n + 1)) 1 M]
 omit [IsManifold (𝓡∂ (n + 1)) 2 M]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] in
-/-- **Continuity of the induced metric**: on a `C^1` manifold with a continuous metric, `q ↦ h_q`
-is a section of the bundle of bilinear forms on `T∂M` that is continuous at every point. -/
+/-- *Continuity of the induced metric*: on a $`C^1` manifold with a continuous metric,
+$`q \mapsto h_q` is a section of the bundle of bilinear forms on $`T\partial M` that is continuous
+at every point. -/
 theorem continuousAt_boundaryInducedForm [IsManifold (𝓡∂ (n + 1)) 1 M]
     [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 0 (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
@@ -280,8 +289,8 @@ omit [IsManifold (𝓡∂ (n + 1)) 2 M]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] in
 variable (n M) in
-/-- **Continuity of the induced metric**: on a `C^1` manifold with a continuous metric, `q ↦ h_q`
-is a continuous section of the bundle of bilinear forms on `T∂M`. -/
+/-- *Continuity of the induced metric*: on a $`C^1` manifold with a continuous metric,
+$`q \mapsto h_q` is a continuous section of the bundle of bilinear forms on $`T\partial M`. -/
 theorem continuous_boundaryInducedForm [IsManifold (𝓡∂ (n + 1)) 1 M]
     [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 0 (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] :

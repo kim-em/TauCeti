@@ -22,75 +22,85 @@ import TauCeti.LinearAlgebra.Projectivization.Basic
 import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.Topology.Compactification.OnePoint.Nhds
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic maps from the Riemann sphere to projective space are polynomial
 
-Every holomorphic map `u : ℂℙ¹ → ℂℙⁿ` is given by polynomials: there are polynomials
-`P₀, …, Pₙ` of degree at most `d`, without common zero in `ℂ` and with coefficient vector of `X^d`
-nonzero, such that `u z = [P₀(z) : ⋯ : Pₙ(z)]` at every finite point `z` of the Riemann sphere
-`OnePoint ℂ`, and `u ∞` is the point `[c₀ : ⋯ : cₙ]` of the coefficients of `X^d`
-(`TauCeti.RiemannSurface.exists_polynomial_eq_mk`). Equivalently, `u` is the map
-`[x₀ : x₁] ↦ [F₀(x₀, x₁) : ⋯ : Fₙ(x₀, x₁)]` of the homogeneous polynomials
-`Fⱼ = x₁^d Pⱼ(x₀ / x₁)` of degree `d`, which have no common zero on `ℂ² ∖ 0`. This is the
-classical description of the rational curves of projective space by their parametrizations, the
-first step in identifying the holomorphic spheres of `ℂℙⁿ` of low degree; for instance a map of
-degree `d = 1` is the line `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺¹`.
+Every holomorphic map $`u : \mathbb{CP}^1 \to \mathbb{CP}^n` is given by polynomials: there are
+polynomials $`P_0, \ldots, P_n` of degree at most $`d`, without common zero in $`\mathbb{C}` and
+with coefficient vector of $`X^d` nonzero, such that $`u z = [P_0(z) : \cdots : P_n(z)]` at every
+finite point $`z` of the Riemann sphere {lean}`OnePoint ℂ`, and $`u \infty` is the point
+$`[c_0 : \cdots : c_n]` of the coefficients of $`X^d`
+({forward}`TauCeti.RiemannSurface.exists_polynomial_eq_mk`). Equivalently, $`u` is the map
+$`[x_0 : x_1] \mapsto [F_0(x_0, x_1) : \cdots : F_n(x_0, x_1)]` of the homogeneous polynomials
+$`F_j = x_1^d P_j(x_0 / x_1)` of degree $`d`, which have no common zero on
+$`\mathbb{C}^2 \setminus 0`. This is the classical description of the rational curves of projective
+space by their parametrizations, the first step in identifying the holomorphic spheres of
+$`\mathbb{CP}^n` of low degree; for instance a map of degree $`d = 1` is the line
+$`[x] \mapsto [A x]` of an injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+1}`.
 
 The proof goes through the field of meromorphic functions on the sphere.
 
-* **Ratios are meromorphic.** For a map `u : X → ℂℙⁿ` from any Riemann surface, the ratio
-  `x ↦ uⱼ(x) / uᵢ(x)` of two homogeneous coordinates is meromorphic at every point near which `u`
-  is holomorphic (`TauCeti.RiemannSurface.meromorphicAt_rep_div_rep`): near such a point `u` has
-  holomorphic homogeneous coordinates `F` (`Projectivization.exists_contMDiffAt_eventually_eq_mk`),
-  and the ratio is `Fⱼ / Fᵢ`, a quotient of holomorphic functions.
-* **The identity theorem.** On a connected `X`, if the coordinate `uᵢ` is nonzero at one point,
-  it is nonzero on a punctured neighbourhood of every point
-  (`TauCeti.RiemannSurface.eventually_rep_ne_zero`). The meromorphic function `m` of the ratio
-  `uᵢ / uᵢ` is `1` near the point where `uᵢ` does not vanish, so `m ≠ 0`; its zeros are therefore
-  isolated (`TauCeti.RiemannSurface.MeromorphicFunction.eventually_finitePart_ne_zero`), and `m`
-  vanishes wherever `uᵢ` does.
-* **Rationality.** On the Riemann sphere every meromorphic function is rational
-  (`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`), so the ratios `uⱼ / uᵢ` are
-  rational functions `rⱼ`. Clearing their denominators gives polynomials `Qⱼ` with
-  `u z = [Q₀(z) : ⋯ : Qₙ(z)]` on a punctured neighbourhood of every finite point. Dividing by the
-  greatest common divisor of the `Qⱼ` removes their common zeros, and continuity of `u` extends
-  the formula to every finite point. At `∞` the formula becomes `u (1 / w) = [R(w)]` for the
-  reflected polynomials `Rⱼ(w) = w^d Pⱼ(1 / w)`, whose value at `w = 0` is the coefficient vector
-  of `X^d`.
+* *Ratios are meromorphic.* For a map $`u : X \to \mathbb{CP}^n` from any Riemann surface, the ratio
+  $`x \mapsto u_j(x) / u_i(x)` of two homogeneous coordinates is meromorphic at every point near
+  which $`u` is holomorphic ({forward}`TauCeti.RiemannSurface.meromorphicAt_rep_div_rep`): near such
+  a point $`u` has holomorphic homogeneous coordinates $`F`
+  ({name}`Projectivization.exists_contMDiffAt_eventually_eq_mk`), and the ratio is $`F_j / F_i`, a
+  quotient of holomorphic functions.
+* *The identity theorem.* On a connected $`X`, if the coordinate $`u_i` is nonzero at one point, it
+  is nonzero on a punctured neighbourhood of every point
+  ({forward}`TauCeti.RiemannSurface.eventually_rep_ne_zero`). The meromorphic function $`m` of the
+  ratio $`u_i / u_i` is $`1` near the point where $`u_i` does not vanish, so $`m \ne 0`; its zeros
+  are therefore isolated
+  ({name}`TauCeti.RiemannSurface.MeromorphicFunction.eventually_finitePart_ne_zero`), and $`m`
+  vanishes wherever $`u_i` does.
+* *Rationality.* On the Riemann sphere every meromorphic function is rational
+  ({name}`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`), so the ratios $`u_j / u_i` are
+  rational functions $`r_j`. Clearing their denominators gives polynomials $`Q_j` with
+  $`u z = [Q_0(z) : \cdots : Q_n(z)]` on a punctured neighbourhood of every finite point. Dividing
+  by the greatest common divisor of the $`Q_j` removes their common zeros, and continuity of $`u`
+  extends the formula to every finite point. At $`\infty` the formula becomes $`u(1 / w) = [R(w)]`
+  for the reflected polynomials $`R_j(w) = w^d P_j(1 / w)`, whose value at $`w = 0` is the
+  coefficient vector of $`X^d`.
 
-Conversely, polynomials `P₀, …, Pₙ` without common zero in `ℂ` whose coefficient vector of `X^d`
-is nonzero define the map `z ↦ [P₀(z) : ⋯ : Pₙ(z)]`, `∞ ↦ [P₀.coeff d : ⋯ : Pₙ.coeff d]`
-(`TauCeti.RiemannSurface.polynomialSphere`), and when the `Pⱼ` have degree at most `d` it is
-holomorphic (`TauCeti.RiemannSurface.contMDiff_polynomialSphere`): read through
-`OnePoint.equivProjectivization`, it is the map `[x₀ : x₁] ↦ [F₀(x₀, x₁) : ⋯ : Fₙ(x₀, x₁)]` of
-the homogenizations `Fⱼ = x₁^d Pⱼ(x₀ / x₁)`, which are polynomial in `(x₀, x₁)`, homogeneous of
-degree `d` and without common zero on `ℂ² ∖ 0`. This produces the explicit holomorphic spheres
+Conversely, polynomials $`P_0, \ldots, P_n` without common zero in $`\mathbb{C}` whose coefficient
+vector of $`X^d` is nonzero define the map $`z \mapsto [P_0(z) : \cdots : P_n(z)]`,
+$`\infty \mapsto [\operatorname{coeff}(P_0, d) : \cdots : \operatorname{coeff}(P_n, d)]`
+({forward}`TauCeti.RiemannSurface.polynomialSphere`), and when the $`P_j` have degree at most $`d`
+it is holomorphic ({forward}`TauCeti.RiemannSurface.contMDiff_polynomialSphere`): read through
+{name}`OnePoint.equivProjectivization`, it is the map
+$`[x_0 : x_1] \mapsto [F_0(x_0, x_1) : \cdots : F_n(x_0, x_1)]` of the homogenizations
+$`F_j = x_1^d P_j(x_0 / x_1)`, which are polynomial in $`(x_0, x_1)`, homogeneous of degree $`d` and
+without common zero on $`\mathbb{C}^2 \setminus 0`. This produces the explicit holomorphic spheres
 of projective space, such as a parametrized nodal cubic.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.meromorphicAt_rep_div_rep`: the ratios of the homogeneous coordinates
-  of a holomorphic map to projective space are meromorphic.
-* `TauCeti.RiemannSurface.eventually_rep_ne_zero`: a homogeneous coordinate of a holomorphic map
-  on a connected Riemann surface that is nonzero somewhere has isolated zeros.
-* `TauCeti.RiemannSurface.apply_infty_eq_mk_coeff`: a map from the Riemann sphere to projective
-  space that is continuous at `∞` and given at the finite points by polynomials of degree at most
-  `d` takes at `∞` the value of their coefficient vector of `X^d`.
-* `TauCeti.RiemannSurface.exists_polynomial_eq_mk`: a holomorphic map from the Riemann sphere to
-  projective space is given by polynomials.
-* `TauCeti.RiemannSurface.exists_injective_eq_map_of_natDegree_le_one`: when these polynomials
-  have degree at most one, the map is a line `[x] ↦ [A x]`.
-* `TauCeti.RiemannSurface.polynomialSphere`, `TauCeti.RiemannSurface.contMDiff_polynomialSphere`:
-  conversely, polynomials without common zero and of degree at most `d`, with nonzero coefficient
-  vector of `X^d`, define a holomorphic map from the Riemann sphere to projective space.
+* {forward}`TauCeti.RiemannSurface.meromorphicAt_rep_div_rep`: the ratios of the homogeneous
+  coordinates of a holomorphic map to projective space are meromorphic.
+* {forward}`TauCeti.RiemannSurface.eventually_rep_ne_zero`: a homogeneous coordinate of a
+  holomorphic map on a connected Riemann surface that is nonzero somewhere has isolated zeros.
+* {forward}`TauCeti.RiemannSurface.apply_infty_eq_mk_coeff`: a map from the Riemann sphere to
+  projective space that is continuous at $`\infty` and given at the finite points by polynomials of
+  degree at most $`d` takes at $`\infty` the value of their coefficient vector of $`X^d`.
+* {forward}`TauCeti.RiemannSurface.exists_polynomial_eq_mk`: a holomorphic map from the Riemann
+  sphere to projective space is given by polynomials.
+* {forward}`TauCeti.RiemannSurface.exists_injective_eq_map_of_natDegree_le_one`: when these
+  polynomials have degree at most one, the map is a line $`[x] \mapsto [A x]`.
+* {forward}`TauCeti.RiemannSurface.polynomialSphere`,
+  {forward}`TauCeti.RiemannSurface.contMDiff_polynomialSphere`: conversely, polynomials without
+  common zero and of degree at most $`d`, with nonzero coefficient vector of $`X^d`, define a
+  holomorphic map from the Riemann sphere to projective space.
 
 ## References
 
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter V (holomorphic maps of a Riemann surface to
   projective space are given by meromorphic functions).
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2, Theorem 2.9 (the meromorphic functions on the Riemann sphere are the rational functions).
 -/
 
@@ -108,10 +118,11 @@ section RiemannSurface
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   {u : X → ℙ ℂ (Fin (n + 1) → ℂ)}
 
-/-- **The ratios of homogeneous coordinates are meromorphic.** For a map `u` from a Riemann surface
-to projective space that is holomorphic near a point `x` (of class `C¹` at `x`), the ratio
-`y ↦ uⱼ(y) / uᵢ(y)` of two homogeneous coordinates of `u y` is meromorphic at `x`; it does not
-depend on the representatives chosen, and is `0` where `uᵢ` vanishes. -/
+/-- *The ratios of homogeneous coordinates are meromorphic.* For a map {lean}`u` from a Riemann
+surface to projective space that is holomorphic near a point {lean}`x` (of class $`C^1` at
+{lean}`x`), the ratio $`y \mapsto u_j(y) / u_i(y)` of two homogeneous coordinates of $`u(y)` is
+meromorphic at {lean}`x`; it does not depend on the representatives chosen, and is $`0` where $`u_i`
+vanishes. -/
 theorem meromorphicAt_rep_div_rep {x : X} (hu : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, Fin n → ℂ) 1 u x)
     (i j : Fin (n + 1)) :
     MeromorphicAt (fun y ↦ (u y).rep j / (u y).rep i) x := by
@@ -125,10 +136,10 @@ theorem meromorphicAt_rep_div_rep {x : X} (hu : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, 
   simp only [Pi.mul_apply, Pi.inv_apply]
   rw [hyu, rep_div_rep_mk, div_eq_mul_inv]
 
-/-- **Isolated zeros of a homogeneous coordinate.** If the `i`-th homogeneous coordinate of a
-holomorphic map `u` from a connected Riemann surface to projective space is nonzero at one point,
-then it is nonzero on a punctured neighbourhood of every point: `u` meets the hyperplane `xᵢ = 0`
-in a discrete set. -/
+/-- *Isolated zeros of a homogeneous coordinate.* If the {lean}`i`-th homogeneous coordinate of a
+holomorphic map {lean}`u` from a connected Riemann surface to projective space is nonzero at one
+point, then it is nonzero on a punctured neighbourhood of every point: {lean}`u` meets the
+hyperplane $`x_i = 0` in a discrete set. -/
 theorem eventually_rep_ne_zero [ConnectedSpace X] (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ, Fin n → ℂ) u)
     {i : Fin (n + 1)} {x₀ : X} (hx₀ : (u x₀).rep i ≠ 0) (x : X) :
     ∀ᶠ y in 𝓝[≠] x, (u y).rep i ≠ 0 := by
@@ -207,10 +218,11 @@ private theorem exists_polynomial_eventually_eq_mk
   simp only [Pi.smul_apply, smul_eq_mul, key]
   field_simp
 
-/-- A map from the Riemann sphere to projective space that is continuous at `∞` and given at every
-finite point by polynomials of degree at most `d` takes at `∞` the value of their coefficient
-vector of `X^d`, when it is nonzero: near `∞`, in the coordinate `w = 1 / z`, the map is given by
-the reflected polynomials `w ^ d Pⱼ(1 / w)`, whose value at `w = 0` is that coefficient vector. -/
+/-- A map from the Riemann sphere to projective space that is continuous at $`\infty` and given at
+every finite point by polynomials of degree at most {lean}`d` takes at $`\infty` the value of their
+coefficient vector of $`X^d`, when it is nonzero: near $`\infty`, in the coordinate $`w = 1 / z`,
+the map is given by the reflected polynomials $`w^d P_j(1 / w)`, whose value at $`w = 0` is that
+coefficient vector. -/
 theorem apply_infty_eq_mk_coeff (hu : ContinuousAt u ∞) {P : Fin (n + 1) → ℂ[X]} {d : ℕ}
     (hdeg : ∀ j, (P j).natDegree ≤ d) (hc : (fun j ↦ (P j).coeff d) ≠ 0)
     (hPz : ∀ z : ℂ, (fun j ↦ (P j).eval z) ≠ 0) (hfin : ∀ z : ℂ, u z = mk ℂ _ (hPz z)) :
@@ -241,13 +253,14 @@ theorem apply_infty_eq_mk_coeff (hu : ContinuousAt u ∞) {P : Fin (n + 1) → �
   rw [comp_apply, hfin, eq_comm, mk_eq_mk_iff']
   exact ⟨(w⁻¹) ^ d, (hRinv w hw).symm⟩
 
-/-- **Holomorphic maps from the Riemann sphere to projective space are polynomial.** A
-holomorphic map `u : ℂℙ¹ → ℂℙⁿ`, with `ℂℙ¹` the Riemann sphere `OnePoint ℂ`, is given by
-polynomials `P₀, …, Pₙ` of degree at most `d` whose coefficient vector of `X^d` is nonzero and
-which have no common zero in `ℂ`: `u z = [P₀(z) : ⋯ : Pₙ(z)]` at every finite point `z`, and
-`u ∞ = [P₀.coeff d : ⋯ : Pₙ.coeff d]`. In homogeneous coordinates, `u` is the map of the
-homogeneous polynomials `x₁^d Pⱼ(x₀ / x₁)` of degree `d`, which have no common zero on
-`ℂ² ∖ 0`. -/
+/-- *Holomorphic maps from the Riemann sphere to projective space are polynomial.* A holomorphic map
+$`u : \mathbb{CP}^1 \to \mathbb{CP}^n`, with $`\mathbb{CP}^1` the Riemann sphere {lean}`OnePoint ℂ`,
+is given by polynomials $`P_0, \ldots, P_n` of degree at most $`d` whose coefficient vector of
+$`X^d` is nonzero and which have no common zero in $`\mathbb{C}`:
+$`u z = [P_0(z) : \cdots : P_n(z)]` at every finite point $`z`, and
+$`u(\infty) = [\operatorname{coeff}(P_0, d) : \cdots : \operatorname{coeff}(P_n, d)]`. In
+homogeneous coordinates, {lean}`u` is the map of the homogeneous polynomials $`x_1^d P_j(x_0 / x_1)`
+of degree $`d`, which have no common zero on $`\mathbb{C}^2 \setminus 0`. -/
 theorem exists_polynomial_eq_mk (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ, Fin n → ℂ) u) :
     ∃ (d : ℕ) (P : Fin (n + 1) → ℂ[X]), (∀ j, (P j).natDegree ≤ d) ∧
       (∃ h : (fun j ↦ (P j).coeff d) ≠ 0, u ∞ = mk ℂ _ h) ∧
@@ -288,12 +301,13 @@ theorem exists_polynomial_eq_mk (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ, Fin n 
     ⟨hcoeff, apply_infty_eq_mk_coeff hu.continuous.continuousAt hdeg hcoeff hPz hfin⟩,
     fun z ↦ ⟨hPz z, hfin z⟩⟩
 
-/-- **Maps of degree one are lines.** If a map `u` from the Riemann sphere to projective space is
-given, as in `TauCeti.RiemannSurface.exists_polynomial_eq_mk`, by polynomials `P₀, …, Pₙ` of
-degree at most `1` with nonzero coefficient vector of `X`, then it is the line `[x] ↦ [A x]` of the
-injective linear map `A : ℂ² → ℂⁿ⁺¹` sending `(x₀, x₁)` to `x₀ b + x₁ a`, where `a` and `b` are
-the coefficient vectors of `1` and of `X`, read through the identification
-`OnePoint.equivProjectivization` of the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)`. -/
+/-- *Maps of degree one are lines.* If a map {lean}`u` from the Riemann sphere to projective space
+is given, as in {name}`TauCeti.RiemannSurface.exists_polynomial_eq_mk`, by polynomials
+$`P_0, \ldots, P_n` of degree at most $`1` with nonzero coefficient vector of {name}`X`, then it is
+the line $`[x] \mapsto [A x]` of the injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+1}`
+sending $`(x_0, x_1)` to $`x_0 b + x_1 a`, where $`a` and $`b` are the coefficient vectors of $`1`
+and of {name}`X`, read through the identification {name}`OnePoint.equivProjectivization` of the
+Riemann sphere with {lean}`ℙ ℂ (Fin 2 → ℂ)`. -/
 theorem exists_injective_eq_map_of_natDegree_le_one {P : Fin (n + 1) → ℂ[X]}
     (hdeg : ∀ j, (P j).natDegree ≤ 1) (hc : (fun j ↦ (P j).coeff 1) ≠ 0)
     (hinf : u ∞ = mk ℂ _ hc)
@@ -353,12 +367,14 @@ section Polynomial
 
 open scoped ContDiff
 
-/-- The **polynomial sphere** of polynomials `P₀, …, Pₙ` without common zero in `ℂ` and with
-nonzero coefficient vector of `X^d`: the map from the Riemann sphere to projective space sending a
-finite point `z` to `[P₀(z) : ⋯ : Pₙ(z)]` and `∞` to `[P₀.coeff d : ⋯ : Pₙ.coeff d]`. When the
-`Pⱼ` have degree at most `d` it is holomorphic
-(`TauCeti.RiemannSurface.contMDiff_polynomialSphere`). Conversely, every holomorphic map is given
-at `∞` and at the finite points in this way (`TauCeti.RiemannSurface.exists_polynomial_eq_mk`). -/
+/-- The *polynomial sphere* of polynomials $`P_0, \ldots, P_n` without common zero in $`\mathbb{C}`
+and with nonzero coefficient vector of $`X^d`: the map from the Riemann sphere to projective space
+sending a finite point $`z` to $`[P_0(z) : \cdots : P_n(z)]` and $`\infty` to
+$`[\operatorname{coeff}(P_0, d) : \cdots : \operatorname{coeff}(P_n, d)]`. When the $`P_j` have
+degree at most {lean}`d` it is holomorphic
+({forward}`TauCeti.RiemannSurface.contMDiff_polynomialSphere`). Conversely, every holomorphic map is
+given at $`\infty` and at the finite points in this way
+({name}`TauCeti.RiemannSurface.exists_polynomial_eq_mk`). -/
 noncomputable def polynomialSphere (P : Fin (n + 1) → ℂ[X]) (d : ℕ)
     (hc : (fun j ↦ (P j).coeff d) ≠ 0) (hP : ∀ z : ℂ, (fun j ↦ (P j).eval z) ≠ 0) :
     OnePoint ℂ → ℙ ℂ (Fin (n + 1) → ℂ) :=
@@ -375,15 +391,17 @@ theorem polynomialSphere_infty : polynomialSphere P d hc hP ∞ = mk ℂ _ hc :=
 theorem polynomialSphere_coe (z : ℂ) : polynomialSphere P d hc hP z = mk ℂ _ (hP z) :=
   (rfl)
 
-/-- At a vector `v` with `v 1 = 0`, the homogenizations `x₁^d Pⱼ(x₀ / x₁)` take the values
-`v 0 ^ d` times the coefficient vector of `X^d` (`Polynomial.aeval_homogenize_of_eq_zero`). -/
+/-- At a vector {lean}`v` with {lean}`v 1 = 0`, the homogenizations $`x_1^d P_j(x_0 / x_1)` take the
+values {lean}`v 0 ^ d` times the coefficient vector of $`X^d`
+({name}`Polynomial.aeval_homogenize_of_eq_zero`). -/
 private theorem eval_homogenize_eq_smul_coeff {v : Fin 2 → ℂ} (h1 : v 1 = 0) :
     (fun j ↦ MvPolynomial.eval v ((P j).homogenize d)) = v 0 ^ d • fun j ↦ (P j).coeff d :=
   funext fun j ↦ by
     simpa [mul_comm] using aeval_homogenize_of_eq_zero (P j) d v h1
 
-/-- At a vector `v` with `v 1 ≠ 0`, the homogenizations `x₁^d Pⱼ(x₀ / x₁)` of polynomials of
-degree at most `d` take the values `v 1 ^ d` times the values `Pⱼ((v 1)⁻¹ * v 0)`. -/
+/-- At a vector {lean}`v` with {lean}`v 1 ≠ 0`, the homogenizations $`x_1^d P_j(x_0 / x_1)` of
+polynomials of degree at most {lean}`d` take the values {lean}`v 1 ^ d` times the values
+$`P_j(v(1)^{-1} \cdot v(0))`. -/
 private theorem eval_homogenize_eq_smul_eval (hdeg : ∀ j, (P j).natDegree ≤ d) {v : Fin 2 → ℂ}
     (h1 : v 1 ≠ 0) :
     (fun j ↦ MvPolynomial.eval v ((P j).homogenize d)) =
@@ -391,9 +409,9 @@ private theorem eval_homogenize_eq_smul_eval (hdeg : ∀ j, (P j).natDegree ≤ 
   funext j
   rw [eval_homogenize (hdeg j) v h1, Pi.smul_apply, smul_eq_mul, mul_comm, div_eq_inv_mul]
 
-/-- A nonzero vector `v` has `v 1 ≠ 0`, where the homogenizations are a nonzero multiple of the
-values `Pⱼ((v 1)⁻¹ * v 0)`, or `v 0 ≠ 0 = v 1`, where they are a nonzero multiple of the
-coefficient vector of `X^d`; so they have no common zero on `ℂ² ∖ 0`. -/
+/-- A nonzero vector {lean}`v` has {lean}`v 1 ≠ 0`, where the homogenizations are a nonzero multiple
+of the values $`P_j(v(1)^{-1} \cdot v(0))`, or $`v 0 \ne 0 = v 1`, where they are a nonzero multiple
+of the coefficient vector of $`X^d`; so they have no common zero on $`\mathbb{C}^2 \setminus 0`. -/
 private theorem eval_homogenize_ne_zero (hdeg : ∀ j, (P j).natDegree ≤ d)
     (hc : (fun j ↦ (P j).coeff d) ≠ 0) (hP : ∀ z : ℂ, (fun j ↦ (P j).eval z) ≠ 0)
     {v : Fin 2 → ℂ} (hv : v ≠ 0) : (fun j ↦ MvPolynomial.eval v ((P j).homogenize d)) ≠ 0 := by
@@ -404,10 +422,11 @@ private theorem eval_homogenize_ne_zero (hdeg : ∀ j, (P j).natDegree ≤ d)
   · rw [eval_homogenize_eq_smul_eval hdeg h1]
     exact smul_ne_zero (pow_ne_zero _ h1) (hP _)
 
-/-- **Polynomial spheres are holomorphic.** If the polynomials `P₀, …, Pₙ` have degree at most
-`d`, no common zero in `ℂ` and nonzero coefficient vector of `X^d`, then the map
-`z ↦ [P₀(z) : ⋯ : Pₙ(z)]`, `∞ ↦ [P₀.coeff d : ⋯ : Pₙ.coeff d]` from the Riemann sphere to
-projective space is analytic, that is holomorphic. -/
+/-- *Polynomial spheres are holomorphic.* If the polynomials $`P_0, \ldots, P_n` have degree at most
+{lean}`d`, no common zero in $`\mathbb{C}` and nonzero coefficient vector of $`X^d`, then the map
+$`z \mapsto [P_0(z) : \cdots : P_n(z)]`,
+$`\infty \mapsto [\operatorname{coeff}(P_0, d) : \cdots : \operatorname{coeff}(P_n, d)]` from the
+Riemann sphere to projective space is analytic, that is holomorphic. -/
 theorem contMDiff_polynomialSphere (hdeg : ∀ j, (P j).natDegree ≤ d) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin n → ℂ) ω (polynomialSphere P d hc hP) := by
   -- Read through `OnePoint.equivProjectivization`, the sphere is the map of the homogenizations.

@@ -9,46 +9,51 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Manifold.PontryaginThom.Degree
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pontryagin–Thom collapse along a transverse map
 
-Let `τ : S × V → Q` be a framed tube around `f : S → Q` (`TauCeti.IsFramedTube`) and let
-`c : Q → OnePoint V` be its Pontryagin–Thom collapse. Near a point `x` at which a map
-`σ : M → Q` enters the tube, `σ` reads in the tube as `τ ∘ g`, and `c ∘ σ` is the
-**normal coordinate** `Prod.snd ∘ g` followed by the inclusion `V → OnePoint V`. So `c ∘ σ` is a
-local homeomorphism at `x` as soon as the normal coordinate is
-(`TauCeti.isLocalHomeomorphOn_pontryaginThomCollapse_comp`).
+Let $`\tau : S \times V \to Q` be a framed tube around $`f : S \to Q` ({name}`TauCeti.IsFramedTube`)
+and let $`c : Q \to \operatorname{OnePoint}(V)` be its Pontryagin–Thom collapse. Near a point $`x`
+at which a map $`\sigma : M \to Q` enters the tube, $`\sigma` reads in the tube as $`\tau \circ g`,
+and $`c \circ \sigma` is the *normal coordinate* {forward_lean}`Prod.snd ∘ g` followed by the
+inclusion {forward_lean}`V → OnePoint V`. So $`c \circ \sigma` is a local homeomorphism at $`x` as
+soon as the normal coordinate is ({name}`TauCeti.isLocalHomeomorphOn_pontryaginThomCollapse_comp`).
 
-Let the tube be a smooth local diffeomorphism at `(y, 0)` and let `σ` read in the tube as `τ ∘ g`
-near `x`, with `g x = (y, 0)`. If `σ` is transverse to `f` there, `im dσ_x + im df_y = T_{σ x} Q`,
-then the normal coordinate has a surjective differential at `x`
-(`TauCeti.IsFramedTube.surjective_mfderiv_snd_comp_of_transverse`). If moreover `σ` is smooth
-near `x` and `dim M = dim V`, this differential is bijective. The inverse function theorem then
-makes the normal coordinate a local diffeomorphism, and `c ∘ σ` a local homeomorphism at `x`
-(`TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomCollapse_comp_of_transverse`). This is
-the transversality input of the degree computation for a map meeting the core of a framed tube in
-one point: such a map, transverse to the core there, has collapse of degree `±1`
-(`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one_of_transverse`).
+Let the tube be a smooth local diffeomorphism at $`(y, 0)` and let $`\sigma` read in the tube as
+$`\tau \circ g` near $`x`, with $`g(x) = (y, 0)`. If $`\sigma` is transverse to $`f` there,
+$`\operatorname{im} d\sigma_x + \operatorname{im} df_y = T_{\sigma(x)} Q`, then the normal
+coordinate has a surjective differential at $`x`
+({forward}`TauCeti.IsFramedTube.surjective_mfderiv_snd_comp_of_transverse`). If moreover $`\sigma`
+is smooth near $`x` and $`\dim M = \dim V`, this differential is bijective. The inverse function
+theorem then makes the normal coordinate a local diffeomorphism, and $`c \circ \sigma` a local
+homeomorphism at $`x`
+({forward}`TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomCollapse_comp_of_transverse`).
+This is the transversality input of the degree computation for a map meeting the core of a framed
+tube in one point: such a map, transverse to the core there, has collapse of degree $`\pm1`
+({forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one_of_transverse`).
 
 ## Main results
 
-* `TauCeti.IsFramedTube.surjective_mfderiv_snd_comp_of_transverse`: the normal coordinate of a map
-  transverse to the core of a smooth tube is a submersion at the meeting point.
-* `TauCeti.IsFramedTube.exists_isLocalDiffeomorphAt_snd_comp_of_transverse`: the normal coordinate
-  of a smooth map transverse to the core of a smooth tube, from a manifold of the dimension of the
-  fibre, is a local diffeomorphism at the meeting point.
-* `TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomCollapse_comp_of_transverse`,
-  `TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomSphereMap_comp_of_transverse`: a smooth
-  map transverse to the core of a smooth tube, from a manifold of the dimension of the fibre, has
-  collapse a local homeomorphism at the meeting point.
-* `TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one_of_transverse`:
-  a smooth map from a compact oriented `k`-manifold meeting the core once, transversely, has
-  collapse onto `Sᵏ` of degree `±1`.
+* {forward}`TauCeti.IsFramedTube.surjective_mfderiv_snd_comp_of_transverse`: the normal coordinate
+  of a map transverse to the core of a smooth tube is a submersion at the meeting point.
+* {forward}`TauCeti.IsFramedTube.exists_isLocalDiffeomorphAt_snd_comp_of_transverse`: the normal
+  coordinate of a smooth map transverse to the core of a smooth tube, from a manifold of the
+  dimension of the fibre, is a local diffeomorphism at the meeting point.
+* {forward}`TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomCollapse_comp_of_transverse`,
+  {forward}`TauCeti.IsFramedTube.isLocalHomeomorphOn_pontryaginThomSphereMap_comp_of_transverse`: a
+  smooth map transverse to the core of a smooth tube, from a manifold of the dimension of the fibre,
+  has collapse a local homeomorphism at the meeting point.
+* {forward}`TauCeti.IsFramedTube.degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one_of_transverse`:
+  a smooth map from a compact oriented $`k`-manifold meeting the core once, transversely, has
+  collapse onto $`S^k` of degree $`\pm1`.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia,
   1965, §7.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §7, proof of Lemma 7.6.
@@ -75,11 +80,12 @@ variable {𝕂 : Type*} [RCLike 𝕂]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕂 V]
   {n : WithTop ℕ∞} {f : S → Q} {τ : S × V → Q}
 
-/-- **The normal coordinate of a transverse map is a submersion.** Let `τ : S × V → Q` be a framed
-tube around `f` which is a `C^n` local diffeomorphism at `(y, 0)`, `n ≠ 0`, and let `σ : M → Q`
-read in the tube as `τ ∘ g` near `x`, for a map `g` differentiable at `x` with `g x = (y, 0)`. If
-`σ` is transverse to `f` there, `im dσ_x + im df_y = T_{σ x} Q`, then the normal coordinate
-`Prod.snd ∘ g` has surjective differential at `x`. -/
+/-- *The normal coordinate of a transverse map is a submersion.* Let $`\tau : S \times V \to Q` be a
+framed tube around {lean}`f` which is a $`C^n` local diffeomorphism at $`(y, 0)`, $`n \ne 0`, and
+let $`\sigma : M \to Q` read in the tube as $`\tau \circ g` near {lean}`x`, for a map {lean}`g`
+differentiable at {lean}`x` with {lean}`g x = (y, 0)`. If {lean}`σ` is transverse to {lean}`f`
+there, $`\operatorname{im} d\sigma_x + \operatorname{im} df_y = T_{\sigma(x)} Q`, then the normal
+coordinate {lean}`Prod.snd ∘ g` has surjective differential at {lean}`x`. -/
 theorem surjective_mfderiv_snd_comp_of_transverse (h : IsFramedTube f τ) {y : S}
     (hτ : IsLocalDiffeomorphAt (IS.prod 𝓘(𝕂, V)) IQ n τ (y, 0)) (hn : n ≠ 0) {σ : M → Q}
     {x : M} {g : M → S × V} (hg : τ ∘ g =ᶠ[𝓝 x] σ) (hgx : g x = (y, 0))
@@ -123,12 +129,13 @@ theorem surjective_mfderiv_snd_comp_of_transverse (h : IsFramedTube f τ) {y : S
   have hw : (dg u).2 = w := by simpa using congrArg Prod.snd hdg
   exact ⟨u, (hνd u).trans hw⟩
 
-/-- **The normal coordinate of a transverse map is a local diffeomorphism.** Let `τ : S × V → Q`
-be a framed tube around `f` which is a `C^n` local diffeomorphism at `(y, 0)`, `1 ≤ n`, and let
-`σ : M → Q` be `C^n` near an interior point `x` of a manifold of the dimension of `V`, with
-`σ x = f y`. If `σ` is transverse to `f` there, `im dσ_x + im df_y = T_{σ x} Q`, then near `x` the
-map `σ` reads in the tube as `τ ∘ g` with normal coordinate `Prod.snd ∘ g` a `C^n` local
-diffeomorphism at `x`. -/
+/-- *The normal coordinate of a transverse map is a local diffeomorphism.* Let
+$`\tau : S \times V \to Q` be a framed tube around {lean}`f` which is a $`C^n` local diffeomorphism
+at $`(y, 0)`, $`1 \le n`, and let $`\sigma : M \to Q` be $`C^n` near an interior point {lean}`x` of
+a manifold of the dimension of {lean}`V`, with {lean}`σ x = f y`. If {lean}`σ` is transverse to
+{lean}`f` there, $`\operatorname{im} d\sigma_x + \operatorname{im} df_y = T_{\sigma(x)} Q`, then
+near {lean}`x` the map {lean}`σ` reads in the tube as $`\tau \circ g` with normal coordinate
+{forward_lean}`Prod.snd ∘ g` a $`C^n` local diffeomorphism at {lean}`x`. -/
 theorem exists_isLocalDiffeomorphAt_snd_comp_of_transverse [FiniteDimensional 𝕂 EM]
     [FiniteDimensional 𝕂 V] [IsManifold IM n M] (h : IsFramedTube f τ)
     {y : S} (hτ : IsLocalDiffeomorphAt (IS.prod 𝓘(𝕂, V)) IQ n τ (y, 0)) {σ : M → Q} {x : M}
@@ -168,11 +175,12 @@ theorem exists_isLocalDiffeomorphAt_snd_comp_of_transverse [FiniteDimensional �
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).2 hsurj
   exact ⟨L ∘ σ, hg, isLocalDiffeomorphAt_of_injective_mfderiv hνsmooth hUopen hxU hIx hn hinj hdim⟩
 
-/-- **The collapse along a transverse map is a local homeomorphism.** Let `τ : S × V → Q` be a
-framed tube around `f` which is a `C^n` local diffeomorphism at `(y, 0)`, `1 ≤ n`, and let
-`σ : M → Q` be `C^n` near an interior point `x` of a manifold of the dimension of `V`, with
-`σ x = f y`. If `σ` is transverse to `f` there, `im dσ_x + im df_y = T_{σ x} Q`, then the
-composite of `σ` with the Pontryagin–Thom collapse is a local homeomorphism at `x`. -/
+/-- *The collapse along a transverse map is a local homeomorphism.* Let $`\tau : S \times V \to Q`
+be a framed tube around {lean}`f` which is a $`C^n` local diffeomorphism at $`(y, 0)`, $`1 \le n`,
+and let $`\sigma : M \to Q` be $`C^n` near an interior point {lean}`x` of a manifold of the
+dimension of {lean}`V`, with {lean}`σ x = f y`. If {lean}`σ` is transverse to {lean}`f` there,
+$`\operatorname{im} d\sigma_x + \operatorname{im} df_y = T_{\sigma(x)} Q`, then the composite of
+{lean}`σ` with the Pontryagin–Thom collapse is a local homeomorphism at {lean}`x`. -/
 theorem isLocalHomeomorphOn_pontryaginThomCollapse_comp_of_transverse [FiniteDimensional 𝕂 EM]
     [FiniteDimensional 𝕂 V] [IsManifold IM n M] (h : IsFramedTube f τ) {y : S}
     (hτ : IsLocalDiffeomorphAt (IS.prod 𝓘(𝕂, V)) IQ n τ (y, 0)) {σ : M → Q} {x : M}
@@ -200,11 +208,11 @@ variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] {HS : Type*}
   {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*} [TopologicalSpace Q] [ChartedSpace HQ Q] [T2Space Q]
   {n : WithTop ℕ∞} {k : ℕ} {f : S → Q} {τ : S × (Fin k → ℝ) → Q}
 
-/-- **The collapse onto the sphere along a transverse map is a local homeomorphism.** For a framed
-tube with fibre `ℝᵏ` which is a `C^n` local diffeomorphism at `(y, 0)`, `1 ≤ n`, and a map `σ`
-from a `k`-manifold, `C^n` near an interior point `x` with `σ x = f y` and transverse to `f`
-there, the composite of `σ` with the Pontryagin–Thom collapse onto `Sᵏ` is a local
-homeomorphism at `x`. -/
+/-- *The collapse onto the sphere along a transverse map is a local homeomorphism.* For a framed
+tube with fibre $`\mathbb{R}^k` which is a $`C^n` local diffeomorphism at $`(y, 0)`, $`1 \le n`, and
+a map {lean}`σ` from a {lean}`k`-manifold, $`C^n` near an interior point {lean}`x` with
+{lean}`σ x = f y` and transverse to {lean}`f` there, the composite of {lean}`σ` with the
+Pontryagin–Thom collapse onto $`S^k` is a local homeomorphism at {lean}`x`. -/
 theorem isLocalHomeomorphOn_pontryaginThomSphereMap_comp_of_transverse
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDimensional ℝ EM]
     {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
@@ -236,12 +244,12 @@ variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] {HS : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) n M]
 
-/-- **A smooth map meeting the core once, transversely, has collapse of degree `±1`.** Let
-`σ : M → Q` be a map from a compact oriented `k`-manifold, `k ≥ 1`, which meets the core of a
-framed tube with fibre `ℝᵏ` in the single point `x`, with `σ x = f y`. If the tube is a `C^n`
-local diffeomorphism at `(y, 0)`, `1 ≤ n`, and `σ` is `C^n` near `x` and transverse to `f`
-there, then the composite of `σ` with the Pontryagin–Thom collapse onto `Sᵏ` has degree `1` or
-`-1`. -/
+/-- *A smooth map meeting the core once, transversely, has collapse of degree $`\pm1`.* Let
+$`\sigma : M \to Q` be a map from a compact oriented {lean}`k`-manifold, $`k \ge 1`, which meets the
+core of a framed tube with fibre $`\mathbb{R}^k` in the single point {lean}`x`, with
+{lean}`σ x = f y`. If the tube is a $`C^n` local diffeomorphism at $`(y, 0)`, $`1 \le n`, and
+{lean}`σ` is $`C^n` near {lean}`x` and transverse to {lean}`f` there, then the composite of
+{lean}`σ` with the Pontryagin–Thom collapse onto $`S^k` has degree $`1` or $`-1`. -/
 theorem degree_pontryaginThomSphereMap_comp_eq_one_or_eq_neg_one_of_transverse
     (o : HomologicalOrientation M E k)
     (o' : HomologicalOrientation (Metric.sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1)

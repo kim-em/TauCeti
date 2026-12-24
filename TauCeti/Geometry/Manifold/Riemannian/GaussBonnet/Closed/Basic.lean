@@ -14,12 +14,14 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.EulerNumber
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.EulerClass
 
+set_option doc.verso true
+
 /-!
 # The Gauss–Bonnet theorem for closed oriented surfaces
 
-On a closed oriented Riemannian surface the integral of the Gaussian curvature is `2π χ(M)`.
+On a closed oriented Riemannian surface the integral of the Gaussian curvature is $`2\pi \chi(M)`.
 The tangent bundle, with its positive right-angle rotation and any metric connection, is a
-Hermitian line. Its curvature form is `-K dA`. The rank-one Chern–Weil formula identifies the
+Hermitian line. Its curvature form is $`-K \, dA`. The rank-one Chern–Weil formula identifies the
 integral of that form with the Euler number of the tangent bundle, which is the Euler
 characteristic of the surface.
 
@@ -57,8 +59,8 @@ variable {S : Type} [TopologicalSpace S] [ChartedSpace X S] [T2Space S]
   [RiemannianBundle (fun x : S ↦ TangentSpace 𝓘(ℝ, X) x)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, X) ∞ X (fun x : S ↦ TangentSpace 𝓘(ℝ, X) x)]
 
-/-- **Gauss–Bonnet for a metric connection.** On a closed oriented Riemannian surface, the
-integral of half the scalar curvature of any smooth metric connection is `2π` times the Euler
+/-- *Gauss–Bonnet for a metric connection.* On a closed oriented Riemannian surface, the
+integral of half the scalar curvature of any smooth metric connection is $`2\pi` times the Euler
 characteristic. -/
 theorem integral_scalarCurvature_div_two_eq_two_pi_mul_eulerChar
     (o : Manifold.Orientation 𝓘(ℝ, X) S (Fin 2))
@@ -80,8 +82,8 @@ theorem integral_scalarCurvature_div_two_eq_two_pi_mul_eulerChar
     integral_neg, neg_inj, o.evalFundamentalClass_eulerClass_eq_eulerChar hX] at key
   exact key
 
-/-- **Gauss–Bonnet.** The total Gaussian curvature of a closed oriented Riemannian surface is
-`2π` times its Euler characteristic. -/
+/-- *Gauss–Bonnet.* The total Gaussian curvature of a closed oriented Riemannian surface is
+$`2\pi` times its Euler characteristic. -/
 theorem integral_scalarCurvature_leviCivitaConnection_div_two_eq_two_pi_mul_eulerChar
     (o : Manifold.Orientation 𝓘(ℝ, X) S (Fin 2)) :
     haveI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, X)) S

@@ -11,80 +11,91 @@ public import TauCeti.Geometry.Manifold.Orientation.AddCircle
 public import TauCeti.Geometry.Manifold.Orientation.Sign
 public import TauCeti.Geometry.Manifold.Orientation.TopForm
 import TauCeti.LinearAlgebra.Basis.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation of a torus
 
-For positive periods `p 0, …, p (n - 1)`, the volume form `dt_0 ∧ ⋯ ∧ dt_(n-1)` of the torus
-`Tⁿ = ∀ i : Fin n, AddCircle (p i)` (`TauCeti.torusVolumeForm p`), the ordered wedge product of its
-coordinate time forms, vanishes nowhere. It therefore determines an orientation of the torus
-(`TauCeti.torusOrientation p`): a tangent basis, a family of vectors in `Fin n → ℝ`, is positive
-exactly when the determinant of its coordinate matrix is positive. In particular the coordinate
-basis is positive at every point (`TauCeti.orientationAt_torusOrientation`). Its `i`-th vector is
-the positive time direction of the `i`-th coordinate circle, positive for `AddCircle.orientation`.
+For positive periods $`p 0, \ldots, p (n - 1)`, the volume form $`dt_0 \land \cdots \land dt_{n-1}`
+of the torus $`T^n` = {forward_lean}`∀ i : Fin n, AddCircle (p i)`
+({forward}`TauCeti.torusVolumeForm` applied to $`p`), the ordered wedge product of its coordinate
+time forms, vanishes nowhere. It therefore determines an orientation of the torus
+({forward}`TauCeti.torusOrientation` applied to $`p`): a tangent basis, a family of vectors in
+{forward_lean}`Fin n → ℝ`, is positive exactly when the determinant of its coordinate matrix is
+positive. In particular the coordinate basis is positive at every point
+({forward}`TauCeti.orientationAt_torusOrientation`). Its $`i`-th vector is the positive time
+direction of the $`i`-th coordinate circle, positive for {name}`AddCircle.orientation`.
 
-This orientation is the product orientation of the oriented circles, taken in the order of `Fin n`.
-Splitting the factors into the first `m` and the last `k`, the concatenation diffeomorphism
-`T^m × T^k → T^(m + k)`, `(x, y) ↦ Fin.addCases x y` (`Diffeomorph.piAddCases`), preserves
-orientation from the product of the two torus orientations to the torus orientation
-(`TauCeti.isOrientationPreservingAt_piAddCases_torusOrientation`). Informally, applying this
-twice relates the two ways of grouping three tori; no declaration states that comparison.
-Appending one circle, `(x, t) ↦ Fin.snoc x t` from `T^m × AddCircle (p m)` (`Diffeomorph.piSnoc`),
-preserves orientation from the product of the torus orientation with the
-positive orientation of the circle (`AddCircle.orientation`)
-(`TauCeti.isOrientationPreservingAt_piSnoc_torusOrientation`), and the one-factor torus is its
-circle (`TauCeti.isOrientationPreservingAt_piUnique_torusOrientation`). So, by induction on `n`,
-`torusOrientation p` is the iterated product orientation
-`((S¹_(p 0) × S¹_(p 1)) × ⋯) × S¹_(p (n - 1))`. Grouping the other way, the association map
-`x ↦ (x 0, Fin.tail x)` from `T^(m + 1)` to `AddCircle (p 0) × T^m` (the inverse of
-`Diffeomorph.piCons`) preserves orientation from the torus orientation to the product of the
-positive orientation of the first circle with the torus orientation of the remaining factors
-(`TauCeti.isOrientationPreservingAt_piCons_symm_torusOrientation`). The product orientation has
-degree `1 + m`, and is read in degree `m + 1` through `TauCeti.Manifold.Orientation.reindex`. By
-induction, `torusOrientation p` is also the iterated product orientation
-`S¹_(p 0) × (S¹_(p 1) × ⋯ × (S¹_(p (n - 1)) × T^0))`, ending in the point factor. The empty
-torus is a point, whose orientation is the positive orientation of the zero-dimensional tangent
-space
-(`TauCeti.orientationAt_torusOrientation_fin_zero`); with `k = 0` or `m = 0` the concatenation
-theorem says that inserting or deleting this point factor does not change the orientation.
+This orientation is the product orientation of the oriented circles, taken in the order of
+{forward_lean}`Fin n`. Splitting the factors into the first $`m` and the last $`k`, the
+concatenation diffeomorphism $`T^m \times T^k \to T^{m + k}`, $`(x, y) \mapsto` {name}`Fin.addCases`
+applied to $`x` and $`y` ({name}`Diffeomorph.piAddCases`), preserves orientation from the product of
+the two torus orientations to the torus orientation
+({forward}`TauCeti.isOrientationPreservingAt_piAddCases_torusOrientation`). Informally, applying
+this twice relates the two ways of grouping three tori; no declaration states that comparison.
+Appending one circle, $`(x, t) \mapsto` {name}`Fin.snoc` applied to $`x` and $`t` from
+$`T^m \times \operatorname{AddCircle}(p(m))` ({name}`Diffeomorph.piSnoc`), preserves orientation
+from the product of the torus orientation with the positive orientation of the circle
+({name}`AddCircle.orientation`)
+({forward}`TauCeti.isOrientationPreservingAt_piSnoc_torusOrientation`), and the one-factor torus is
+its circle ({forward}`TauCeti.isOrientationPreservingAt_piUnique_torusOrientation`). So, by
+induction on $`n`, {forward}`TauCeti.torusOrientation` applied to $`p` is the iterated product
+orientation $`((S^1_{p 0} \times S^1_{p 1}) \times \cdots) \times S^1_{p (n - 1)}`. Grouping the
+other way, the association map $`x \mapsto (x(0), \operatorname{Fin.tail}(x))` from
+$`T^{m + 1}` to $`\operatorname{AddCircle}(p(0)) \times T^m` (the inverse of
+{name}`Diffeomorph.piCons`) preserves orientation from the torus orientation to the product of
+the positive orientation of the first circle with the torus orientation of the remaining factors
+({forward}`TauCeti.isOrientationPreservingAt_piCons_symm_torusOrientation`). The product orientation
+has degree $`1 + m`, and is read in degree $`m + 1` through
+{name}`TauCeti.Manifold.Orientation.reindex`. By induction, {forward}`TauCeti.torusOrientation`
+applied to $`p` is also the iterated product orientation
+$`S^1_{p 0} \times (S^1_{p 1} \times \cdots \times (S^1_{p (n - 1)} \times T^0))`, ending in the
+point factor. The empty torus is a point, whose orientation is the positive orientation of the
+zero-dimensional tangent space ({forward}`TauCeti.orientationAt_torusOrientation_fin_zero`); with
+$`k = 0` or $`m = 0` the concatenation theorem says that inserting or deleting this point factor
+does not change the orientation.
 
-The orientation depends on that order. Reordering the factors by a permutation `σ`, through
-`x ↦ (j ↦ x (σ j))`, pulls the volume form back to `sign σ` times itself, so it has orientation sign
-`sign σ` at every point (`TauCeti.orientationSign_torusOrientation_reindex`). The diagonal
-rescaling of the periods by the rescaling diffeomorphisms `AddCircle (p i) ≃ AddCircle (q i)`
-pulls the volume form back to a positive multiple of itself, so it preserves the orientations
-(`TauCeti.isOrientationPreservingAt_piMap_diffeomorphAddCircle`).
+The orientation depends on that order. Reordering the factors by a permutation $`\sigma`, through
+$`x \mapsto (j \mapsto x(\sigma(j)))`, pulls the volume form back to $`\operatorname{sign}(\sigma)`
+times itself, so it has orientation sign $`\operatorname{sign}(\sigma)` at every point
+({forward}`TauCeti.orientationSign_torusOrientation_reindex`). The diagonal rescaling of the periods
+by the rescaling diffeomorphisms
+$`\operatorname{AddCircle}(p(i)) \simeq \operatorname{AddCircle}(q(i))` pulls the volume form back
+to a positive multiple of itself, so it preserves the orientations
+({forward}`TauCeti.isOrientationPreservingAt_piMap_diffeomorphAddCircle`).
 
 ## Main definitions
 
-* `TauCeti.torusOrientation p`: the orientation of the torus on which the volume form is
-  positive.
+* {forward}`TauCeti.torusOrientation` applied to $`p`: the orientation of the torus on which the
+  volume form is positive.
 
 ## Main results
 
-* `TauCeti.orientation_eq_orientationAt_torusOrientation_iff`,
-  `TauCeti.orientationAt_torusOrientation`: the tangent orientations of the torus.
-* `TauCeti.orientationSign_torusOrientation_reindex`: the permutation sign law.
-* `TauCeti.isOrientationPreservingAt_piMap_diffeomorphAddCircle`: the diagonal rescaling of the
-  periods preserves orientation.
-* `TauCeti.isOrientationPreservingAt_piAddCases_torusOrientation`: concatenating two tori
+* {forward}`TauCeti.orientation_eq_orientationAt_torusOrientation_iff`,
+  {forward}`TauCeti.orientationAt_torusOrientation`: the tangent orientations of the torus.
+* {forward}`TauCeti.orientationSign_torusOrientation_reindex`: the permutation sign law.
+* {forward}`TauCeti.isOrientationPreservingAt_piMap_diffeomorphAddCircle`: the diagonal rescaling of
+  the periods preserves orientation.
+* {forward}`TauCeti.isOrientationPreservingAt_piAddCases_torusOrientation`: concatenating two tori
   preserves orientation from the product orientation.
-* `TauCeti.isOrientationPreservingAt_piSnoc_torusOrientation`: appending a circle preserves
-  orientation from the product of the torus orientation with `AddCircle.orientation`.
-* `TauCeti.isOrientationPreservingAt_piCons_torusOrientation`: prepending a circle preserves
-  orientation from the product of `AddCircle.orientation` with the torus orientation, read in
-  degree `m + 1`, to the torus orientation.
-* `TauCeti.isOrientationPreservingAt_piCons_symm_torusOrientation`: the association map
+* {forward}`TauCeti.isOrientationPreservingAt_piSnoc_torusOrientation`: appending a circle preserves
+  orientation from the product of the torus orientation with {name}`AddCircle.orientation`.
+* {forward}`TauCeti.isOrientationPreservingAt_piCons_torusOrientation`: prepending a circle
+  preserves orientation from the product of {name}`AddCircle.orientation` with the torus
+  orientation, read in degree $`m + 1`, to the torus orientation.
+* {forward}`TauCeti.isOrientationPreservingAt_piCons_symm_torusOrientation`: the association map
   splitting off the first circle preserves orientation from the torus orientation to that
   product.
-* `TauCeti.isOrientationPreservingAt_piUnique_torusOrientation`: the one-factor torus is its
-  circle.
-* `TauCeti.orientationAt_torusOrientation_fin_zero`: the empty torus carries the positive
+* {forward}`TauCeti.isOrientationPreservingAt_piUnique_torusOrientation`: the one-factor torus is
+  its circle.
+* {forward}`TauCeti.orientationAt_torusOrientation_fin_zero`: the empty torus carries the positive
   orientation of a point.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15 (orientations from nonvanishing top forms, product
   orientations).
 -/
@@ -102,23 +113,23 @@ variable {n : ℕ} (p : Fin n → ℝ) [∀ i, Fact (0 < p i)]
 
 /-! ### The orientation -/
 
-/-- The **orientation of the torus** `∀ i : Fin n, AddCircle (p i)`: the orientation on which the
-nowhere-vanishing volume form `dt_0 ∧ ⋯ ∧ dt_(n-1)` is positive. -/
+/-- The *orientation of the torus* {lean}`∀ i : Fin n, AddCircle (p i)`: the orientation on which
+the nowhere-vanishing volume form $`dt_0 \land \cdots \land dt_{n-1}` is positive. -/
 def torusOrientation :
     Manifold.Orientation (ModelWithCorners.pi fun _ : Fin n ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i))
       (Fin n) :=
   ofTopForm (Module.finrank_fin_fun ℝ) (torusVolumeForm p).val
     ((torusVolumeForm p).isSmoothForm.of_le zero_le) (torusVolumeForm_apply_ne_zero p)
 
-/-- A tangent basis `b` of the torus is positive exactly when the determinant of the matrix
-`(b j i)` of the coordinates of its vectors is positive. -/
+/-- A tangent basis {lean}`b` of the torus is positive exactly when the determinant of the matrix
+{lean}`Matrix.of fun i j ↦ b j i` of the coordinates of its vectors is positive. -/
 theorem orientation_eq_orientationAt_torusOrientation_iff {x : ∀ i, AddCircle (p i)}
     (b : Module.Basis (Fin n) ℝ (TangentSpace (ModelWithCorners.pi fun _ : Fin n ↦ 𝓘(ℝ)) x)) :
     b.orientation = (torusOrientation p).orientationAt x ↔
       0 < (Matrix.of fun i j ↦ b j i).det := by
   rw [torusOrientation, orientation_eq_orientationAt_ofTopForm_iff, torusVolumeForm_apply]
 
-/-- At every point of the torus, whose tangent spaces are `Fin n → ℝ`, the coordinate basis is
+/-- At every point of the torus, whose tangent spaces are {lean}`Fin n → ℝ`, the coordinate basis is
 positive: the positive time directions of the coordinate circles, in order, form a positive
 basis. -/
 @[simp]
@@ -129,9 +140,9 @@ theorem orientationAt_torusOrientation (x : ∀ i, AddCircle (p i)) :
 
 /-! ### Reordering the factors -/
 
-/-- **The permutation sign law for orientations.** Reordering the factors of the torus by a
-permutation `σ` has orientation sign `sign σ` at every point: it preserves the orientations when
-`σ` is even and reverses them when `σ` is odd. -/
+/-- *The permutation sign law for orientations.* Reordering the factors of the torus by a
+permutation {lean}`σ` has orientation sign $`\operatorname{sign}(\sigma)` at every point: it
+preserves the orientations when {lean}`σ` is even and reverses them when {lean}`σ` is odd. -/
 theorem orientationSign_torusOrientation_reindex (σ : Equiv.Perm (Fin n))
     (x : ∀ i, AddCircle (p i)) :
     orientationSign (torusOrientation p) (torusOrientation fun j ↦ p (σ j))
@@ -152,7 +163,8 @@ theorem orientationSign_torusOrientation_reindex (σ : Equiv.Perm (Fin n))
 /-! ### Rescaling the periods -/
 
 /-- The diagonal rescaling of the periods, by the rescaling diffeomorphisms
-`AddCircle (p i) ≃ AddCircle (q i)` of all coordinates, preserves the orientations of the tori. -/
+$`\operatorname{AddCircle}(p(i)) \simeq \operatorname{AddCircle}(q(i))` of all coordinates,
+preserves the orientations of the tori. -/
 theorem isOrientationPreservingAt_piMap_diffeomorphAddCircle (q : Fin n → ℝ)
     [∀ i, Fact (0 < q i)] (x : ∀ i, AddCircle (p i)) :
     IsOrientationPreservingAt (torusOrientation p) (torusOrientation q)
@@ -165,7 +177,7 @@ theorem isOrientationPreservingAt_piMap_diffeomorphAddCircle (q : Fin n → ℝ)
 
 /-! ### Products of tori -/
 
-/-- **The empty torus is a point with its positive orientation.** For `n = 0` the torus is a
+/-- *The empty torus is a point with its positive orientation.* For $`n = 0` the torus is a
 point, and its orientation is the positive orientation of the zero-dimensional tangent space. -/
 theorem orientationAt_torusOrientation_fin_zero (p : Fin 0 → ℝ) [∀ i, Fact (0 < p i)]
     (x : ∀ i, AddCircle (p i)) :
@@ -175,9 +187,10 @@ theorem orientationAt_torusOrientation_fin_zero (p : Fin 0 → ℝ) [∀ i, Fact
 
 variable {m k : ℕ}
 
-/-- **Concatenating tori preserves orientation.** Concatenating the factors,
-`(x, y) ↦ Fin.addCases x y` from `T^m × T^k` to `T^(m + k)`, preserves orientation from the
-product of the orientations of the two tori to the orientation of the concatenated torus. -/
+/-- *Concatenating tori preserves orientation.* Concatenating the factors, $`(x, y) \mapsto`
+{name}`Fin.addCases` applied to $`x` and $`y` from $`T^m \times T^k` to $`T^{m + k}`, preserves
+orientation from the product of the orientations of the two tori to the orientation of the
+concatenated torus. -/
 theorem isOrientationPreservingAt_piAddCases_torusOrientation (p : Fin (m + k) → ℝ)
     [∀ i, Fact (0 < p i)] (n : ℕ∞ω)
     (x : (∀ i : Fin m, AddCircle (p (Fin.castAdd k i))) ×
@@ -200,9 +213,9 @@ theorem isOrientationPreservingAt_piAddCases_torusOrientation (p : Fin (m + k) �
       (Pi.basisFun ℝ (Fin k))).2 (iff_of_true (orientationAt_torusOrientation _ _).symm
         (orientationAt_torusOrientation _ _).symm)) (orientationAt_torusOrientation p _).symm)
 
-/-- **Appending a circle.** The map `(x, t) ↦ Fin.snoc x t` from `T^m × AddCircle (p m)` to
-`T^(m + 1)` preserves orientation from the product of the torus orientation with the positive
-orientation of the circle to the torus orientation. -/
+/-- *Appending a circle.* The map $`(x, t) \mapsto` {name}`Fin.snoc` applied to $`x` and $`t` from
+$`T^m \times \operatorname{AddCircle}(p(m))` to $`T^{m + 1}` preserves orientation from the product
+of the torus orientation with the positive orientation of the circle to the torus orientation. -/
 theorem isOrientationPreservingAt_piSnoc_torusOrientation (p : Fin (m + 1) → ℝ)
     [∀ i, Fact (0 < p i)] (n : ℕ∞ω)
     (x : (∀ i : Fin m, AddCircle (p i.castSucc)) × AddCircle (p (Fin.last m))) :
@@ -234,10 +247,11 @@ theorem isOrientationPreservingAt_piSnoc_torusOrientation (p : Fin (m + 1) → �
       (Module.Basis.singleton (Fin 1) ℝ)).2 (iff_of_true (orientationAt_torusOrientation _ _).symm
         (AddCircle.orientationAt_orientation _ _).symm)) (orientationAt_torusOrientation p _).symm)
 
-/-- **Splitting off the first circle.** The map `(t, x) ↦ Fin.cons t x` from
-`AddCircle (p 0) × T^m` to `T^(m + 1)`, inverse to the association map splitting off the first
-circle, preserves orientation from the product of the positive orientation of the circle with the
-torus orientation, read in degree `m + 1`, to the torus orientation. -/
+/-- *Splitting off the first circle.* The map $`(t, x) \mapsto` {name}`Fin.cons` applied to $`t` and
+$`x` from $`\operatorname{AddCircle}(p(0)) \times T^m` to $`T^{m + 1}`, inverse to the association
+map splitting off the first circle, preserves orientation from the product of the positive
+orientation of the circle with the torus orientation, read in degree $`m + 1`, to the torus
+orientation. -/
 theorem isOrientationPreservingAt_piCons_torusOrientation (p : Fin (m + 1) → ℝ)
     [∀ i, Fact (0 < p i)] (n : ℕ∞ω) (x : AddCircle (p 0) × ∀ i : Fin m, AddCircle (p i.succ)) :
     IsOrientationPreservingAt
@@ -269,10 +283,11 @@ theorem isOrientationPreservingAt_piCons_torusOrientation (p : Fin (m + 1) → �
     (iff_of_true (AddCircle.orientationAt_orientation _ _).symm
       (orientationAt_torusOrientation _ _).symm))
 
-/-- **The association map preserves orientation.** The association map
-`x ↦ (x 0, Fin.tail x)` from `T^(m + 1)` to `AddCircle (p 0) × T^m`, splitting off the first
-circle, preserves orientation from the torus orientation to the product of the positive orientation
-of the circle with the torus orientation of the remaining factors, read in degree `m + 1`. -/
+/-- *The association map preserves orientation.* The association map
+$`x \mapsto (x(0), \operatorname{Fin.tail}(x))` from $`T^{m + 1}` to
+$`\operatorname{AddCircle}(p(0)) \times T^m`, splitting off the first circle, preserves orientation
+from the torus orientation to the product of the positive orientation of the circle with the torus
+orientation of the remaining factors, read in degree $`m + 1`. -/
 theorem isOrientationPreservingAt_piCons_symm_torusOrientation (p : Fin (m + 1) → ℝ)
     [∀ i, Fact (0 < p i)] {n : ℕ∞ω} (hn : n ≠ 0) (x : ∀ i, AddCircle (p i)) :
     IsOrientationPreservingAt (torusOrientation p)
@@ -281,9 +296,9 @@ theorem isOrientationPreservingAt_piCons_symm_torusOrientation (p : Fin (m + 1) 
       (Diffeomorph.piCons (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) n).symm x :=
   (isOrientationPreservingAt_piCons_torusOrientation p n _).diffeomorph_symm hn
 
-/-- **The one-factor torus is its circle.** Evaluation at the single index, from the torus
-`∀ i : Fin 1, AddCircle (p i)` to the circle `AddCircle (p 0)`, preserves orientation from the
-torus orientation to the positive orientation of the circle. -/
+/-- *The one-factor torus is its circle.* Evaluation at the single index, from the torus
+{lean}`∀ i : Fin 1, AddCircle (p i)` to the circle {lean}`AddCircle (p 0)`, preserves orientation
+from the torus orientation to the positive orientation of the circle. -/
 theorem isOrientationPreservingAt_piUnique_torusOrientation (p : Fin 1 → ℝ) [∀ i, Fact (0 < p i)]
     (n : ℕ∞ω) (x : ∀ i, AddCircle (p i)) :
     IsOrientationPreservingAt (torusOrientation p) (AddCircle.orientation (p 0))

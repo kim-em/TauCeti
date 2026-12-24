@@ -13,62 +13,73 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Asymptotics
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of one-forms along the orbits of a pseudo-gradient
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold. Every orbit
-`s ↦ Φ_s y` of `X` converges to a critical point `q` as `s → ∞` and to a critical point `p` as
-`s → -∞`, so it is a trajectory from `p` to `q`. This file integrates a smooth `1`-form `φ` along
-it: the **orbit integral** (`TauCeti.IsAdaptedPseudoGradient.orbitIntegral`) is
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold. Every orbit
+$`s \mapsto \Phi_s y` of $`X` converges to a critical point $`q` as $`s \to \infty` and to a
+critical point $`p` as $`s \to -\infty`, so it is a trajectory from $`p` to $`q`. This file
+integrates a smooth $`1`-form $`\varphi` along it: the *orbit integral*
+({forward}`TauCeti.IsAdaptedPseudoGradient.orbitIntegral`) is
 
-`∫_{-∞}^{∞} φ(Φ_s y)(X(Φ_s y)) ds`,
+$`\int_{-\infty}^{\infty} \varphi(\Phi_s y)(X(\Phi_s y)) ds`,
 
-the integral of `φ` over the trajectory through `y`, oriented in the direction of `X`. These are
-the integrals over the unstable manifolds of the critical points of index `1` that enter the
-Witten integration map of Helffer and Sjöstrand.
+the integral of $`\varphi` over the trajectory through $`y`, oriented in the direction of $`X`.
+These are the integrals over the unstable manifolds of the critical points of index $`1` that enter
+the Witten integration map of Helffer and Sjöstrand.
 
-**Exponential decay.** The integrand converges, since it decays exponentially at both ends. Near
-`q`, in a Morse chart in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` with weights `wᵢ = ±1`, the
-orbit eventually follows the linear flow, and its coordinates of negative weight vanish since it
-tends to `q`; so its coordinates are `e^{-s} z` for a fixed `z`. A function `G` differentiable at
-`q` with `G q = 0` is `O(‖z‖)` near `q` in these coordinates, so `G (Φ_s y) = O(e^{-s})` as
-`s → ∞` (`TauCeti.IsAdaptedPseudoGradient.isBigO_comp_flow_atTop`). Reversing the flow gives
-`G (Φ_s y) = O(e^{s})` as `s → -∞` when `y` lies on the unstable manifold of a critical point
-(`TauCeti.IsAdaptedPseudoGradient.isBigO_comp_flow_atBot`). The integrand is such a function
-`G = φ(·)(X ·)`, which vanishes at the critical points, where `X` does. Hence it is integrable
-(`TauCeti.IsAdaptedPseudoGradient.integrable_orbitIntegrand`), and the orbit integral is linear
-in `φ` (`TauCeti.IsAdaptedPseudoGradient.orbitIntegralₗ`).
+*Exponential decay.* The integrand converges, since it decays exponentially at both ends. Near $`q`,
+in a Morse chart in which $`X` is the linear field $`z \mapsto (-w_i z_i)_i` with weights
+$`w_i = \pm1`, the orbit eventually follows the linear flow, and its coordinates of negative weight
+vanish since it tends to $`q`; so its coordinates are $`e^{-s} z` for a fixed $`z`. A function $`G`
+differentiable at $`q` with $`G(q) = 0` is $`O(\|z\|)` near $`q` in these coordinates, so
+$`G(\Phi_s y) = O(e^{-s})` as $`s \to \infty`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isBigO_comp_flow_atTop`). Reversing the flow gives
+$`G(\Phi_s y) = O(e^{s})` as $`s \to -\infty` when $`y` lies on the unstable manifold of a critical
+point ({forward}`TauCeti.IsAdaptedPseudoGradient.isBigO_comp_flow_atBot`). The integrand is such a
+function $`G = \varphi(\cdot)(X \cdot)`, which vanishes at the critical points, where $`X` does.
+Hence it is integrable ({forward}`TauCeti.IsAdaptedPseudoGradient.integrable_orbitIntegrand`), and
+the orbit integral is linear in $`\varphi`
+({forward}`TauCeti.IsAdaptedPseudoGradient.orbitIntegralₗ`).
 
-**The fundamental theorem of calculus.** For the differential of a function `ψ`, the integrand is
-the derivative of `s ↦ ψ(Φ_s y)`, and the orbit integral is the difference `ψ(q) - ψ(p)` of the
-values at the ends of the trajectory
-(`TauCeti.IsAdaptedPseudoGradient.orbitIntegral_mextDerivₗ`).
+*The fundamental theorem of calculus.* For the differential of a function $`\psi`, the integrand is
+the derivative of $`s \mapsto \psi(\Phi_s y)`, and the orbit integral is the difference
+$`\psi(q) - \psi(p)` of the values at the ends of the trajectory
+({forward}`TauCeti.IsAdaptedPseudoGradient.orbitIntegral_mextDerivₗ`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `orbitIntegral`: the integral of a `1`-form along the orbit of a point.
-* `orbitIntegralₗ`: the same, as a linear map on smooth `1`-forms.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.orbitIntegral)}`orbitIntegral`: the integral of
+  a $`1`-form along the orbit of a point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.orbitIntegralₗ)}`orbitIntegralₗ`: the same, as a
+  linear map on smooth $`1`-forms.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isBigO_comp_flow_atTop`, `isBigO_comp_flow_atBot`: a function differentiable at a critical
-  point and vanishing there decays exponentially along the orbits converging to it.
-* `integrable_orbitIntegrand`: a smooth `1`-form evaluated on the velocity of an orbit is
-  integrable over the line.
-* `orbitIntegral_mextDerivₗ`: the orbit integral of an exact form `dψ` along a trajectory from `p`
-  to `q` is `ψ(q) - ψ(p)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isBigO_comp_flow_atTop)}`isBigO_comp_flow_atTop`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.isBigO_comp_flow_atBot)}`isBigO_comp_flow_atBot`:
+  a function differentiable at a critical point and vanishing there decays exponentially along the
+  orbits converging to it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.integrable_orbitIntegrand)}`integrable_orbitIntegrand`:
+  a smooth $`1`-form evaluated on the velocity of an orbit is integrable over the line.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.orbitIntegral_mextDerivₗ)}`orbitIntegral_mextDerivₗ`:
+  the orbit integral of an exact form $`d\psi` along a trajectory from $`p` to $`q` is
+  $`\psi(q) - \psi(p)`.
 
 ## References
 
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340 (integration
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340 (integration
   over the unstable manifolds).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1 (the flow near a critical point).
 -/
 
@@ -94,8 +105,9 @@ section Decay
 
 variable {hX : IsAdaptedPseudoGradient f X} {c y : M} {G : M → ℝ}
 
-/-- **Exponential decay near the end of an orbit.** If `y` lies on the stable manifold of `c` and
-`G` is differentiable at `c` with `G c = 0`, then `G (Φ_s y) = O(e^{-s})` as `s → ∞`. -/
+/-- *Exponential decay near the end of an orbit.* If {lean}`y` lies on the stable manifold of
+{lean}`c` and {lean}`G` is differentiable at {lean}`c` with {lean}`G c = 0`, then
+$`G(\Phi_s y) = O(e^{-s})` as $`s \to \infty`. -/
 theorem isBigO_comp_flow_atTop (hy : y ∈ hX.flow.stableSet c)
     (hG : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) G c) (hGc : G c = 0) :
     (fun s ↦ G (hX.flow s y)) =O[atTop] fun s ↦ Real.exp (-s) := by
@@ -140,8 +152,9 @@ theorem isBigO_comp_flow_atTop (hy : y ∈ hX.flow.stableSet c)
   · simp only [Function.comp_apply, id_eq, neg_add_rev, neg_neg, Real.exp_add]
     rw [Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity), mul_comm]
 
-/-- **Exponential decay near the start of an orbit.** If `y` lies on the unstable manifold of `c`
-and `G` is differentiable at `c` with `G c = 0`, then `G (Φ_s y) = O(e^{s})` as `s → -∞`. -/
+/-- *Exponential decay near the start of an orbit.* If {lean}`y` lies on the unstable manifold of
+{lean}`c` and {lean}`G` is differentiable at {lean}`c` with {lean}`G c = 0`, then
+$`G(\Phi_s y) = O(e^{s})` as $`s \to -\infty`. -/
 theorem isBigO_comp_flow_atBot (hf : IsMorse 𝓘(ℝ, E) f) (hy : y ∈ hX.flow.unstableSet c)
     (hG : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) G c) (hGc : G c = 0) :
     (fun s ↦ G (hX.flow s y)) =O[atBot] fun s ↦ Real.exp s := by
@@ -156,21 +169,22 @@ end Decay
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- The **integrand of the orbit integral**: the `1`-form `φ` evaluated, at the point `Φ_s y` of the
-orbit of `y`, on the velocity `X (Φ_s y)` of the orbit. -/
+/-- The *integrand of the orbit integral*: the $`1`-form {lean}`φ` evaluated, at the point
+$`\Phi_s y` of the orbit of {lean}`y`, on the velocity $`X(\Phi_s y)` of the orbit. -/
 def orbitIntegrand (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) (y : M) (s : ℝ) : ℝ :=
   φ.val (hX.flow s y) fun _ ↦ X (hX.flow s y)
 
-/-- The **orbit integral** of a `1`-form `φ` through `y`: the integral of `φ` over the trajectory
-of `X` through `y`, oriented in the direction of `X`,
-`∫_{-∞}^{∞} φ(Φ_s y)(X(Φ_s y)) ds`. For a Morse function the integrand is integrable
-(`TauCeti.IsAdaptedPseudoGradient.integrable_orbitIntegrand`). -/
+/-- The *orbit integral* of a $`1`-form {lean}`φ` through {lean}`y`: the integral of {lean}`φ` over
+the trajectory of {lean}`X` through {lean}`y`, oriented in the direction of {lean}`X`,
+$`\int_{-\infty}^{\infty} \varphi(\Phi_s y)(X(\Phi_s y)) ds`. For a Morse function the integrand is
+integrable ({forward}`TauCeti.IsAdaptedPseudoGradient.integrable_orbitIntegrand`). -/
 def orbitIntegral (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) (y : M) : ℝ :=
   ∫ s, hX.orbitIntegrand φ y s
 
 variable {hX}
 
-/-- The orbit integrand at time `s` is `φ` evaluated, at `Φ_s y`, on `X (Φ_s y)`. -/
+/-- The orbit integrand at time {lean}`s` is {lean}`φ` evaluated, at $`\Phi_s y`, on $`X(\Phi_s y)`.
+-/
 @[simp]
 theorem orbitIntegrand_apply (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) (y : M) (s : ℝ) :
     hX.orbitIntegrand φ y s = φ.val (hX.flow s y) fun _ ↦ X (hX.flow s y) :=
@@ -182,14 +196,15 @@ theorem orbitIntegral_def (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) (y : M) :
   (rfl)
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] in
-/-- Evaluated on the vector field `X`, a smooth `1`-form is a function differentiable everywhere. -/
+/-- Evaluated on the vector field {lean}`X`, a smooth $`1`-form is a function differentiable
+everywhere. -/
 private theorem mdifferentiableAt_apply (hX : IsAdaptedPseudoGradient f X)
     (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) (z : M) :
     MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) (fun x ↦ φ.val x fun _ ↦ X x) z :=
   φ.mdifferentiableAt_apply_vectorField fun _ ↦ (hX.contMDiff z).mdifferentiableAt (by simp)
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] in
-/-- A `1`-form evaluated on `X` vanishes at the critical points, where `X` does. -/
+/-- A $`1`-form evaluated on {lean}`X` vanishes at the critical points, where {lean}`X` does. -/
 private theorem apply_eq_zero_of_mfderiv_eq_zero (hX : IsAdaptedPseudoGradient f X)
     (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) {z : M} (hz : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f z = 0) :
     (φ.val z fun _ ↦ X z) = 0 := by
@@ -203,7 +218,7 @@ theorem continuous_orbitIntegrand (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) (y : M)
     (mdifferentiableAt_apply hX φ _).continuousAt.comp
       (hX.isMIntegralCurve_flow y s).continuousAt
 
-/-- **The orbit integrand is integrable.** For a Morse function, a smooth `1`-form evaluated on
+/-- *The orbit integrand is integrable.* For a Morse function, a smooth $`1`-form evaluated on
 the velocity of an orbit is integrable over the line. -/
 theorem integrable_orbitIntegrand (hf : IsMorse 𝓘(ℝ, E) f) (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1)
     (y : M) : Integrable (hX.orbitIntegrand φ y) := by
@@ -218,8 +233,8 @@ theorem integrable_orbitIntegrand (hf : IsMorse 𝓘(ℝ, E) f) (φ : SmoothForm
     ⟨Ioi 0, Ioi_mem_atTop 0, by simpa using exp_neg_integrableOn_Ioi 0 one_pos⟩
 
 variable (hX) in
-/-- The **orbit integral as a linear map** on smooth `1`-forms, for a Morse function, where the
-integrands are integrable (`TauCeti.IsAdaptedPseudoGradient.integrable_orbitIntegrand`). -/
+/-- The *orbit integral as a linear map* on smooth $`1`-forms, for a Morse function, where the
+integrands are integrable ({name}`TauCeti.IsAdaptedPseudoGradient.integrable_orbitIntegrand`). -/
 def orbitIntegralₗ (hf : IsMorse 𝓘(ℝ, E) f) (y : M) : SmoothForm 𝓘(ℝ, E) M ℝ 1 →ₗ[ℝ] ℝ where
   toFun φ := hX.orbitIntegral φ y
   map_add' φ ψ := by
@@ -232,15 +247,16 @@ def orbitIntegralₗ (hf : IsMorse 𝓘(ℝ, E) f) (y : M) : SmoothForm 𝓘(ℝ
     simp only [orbitIntegrand_apply, Submodule.coe_smul, Pi.smul_apply,
       smul_apply, smul_eq_mul]
 
-/-- The linear map `TauCeti.IsAdaptedPseudoGradient.orbitIntegralₗ` is the orbit integral. -/
+/-- The linear map {name}`TauCeti.IsAdaptedPseudoGradient.orbitIntegralₗ` is the orbit integral. -/
 @[simp]
 theorem orbitIntegralₗ_apply (hf : IsMorse 𝓘(ℝ, E) f) (y : M) (φ : SmoothForm 𝓘(ℝ, E) M ℝ 1) :
     hX.orbitIntegralₗ hf y φ = hX.orbitIntegral φ y :=
   (rfl)
 
-/-- **The fundamental theorem of calculus along a trajectory.** For a Morse function and a point
-`y` on a trajectory from `p` to `q`, the orbit integral of the differential `dψ` of a function `ψ`
-is the difference `ψ(q) - ψ(p)` of its values at the ends of the trajectory. -/
+/-- *The fundamental theorem of calculus along a trajectory.* For a Morse function and a point
+{lean}`y` on a trajectory from {lean}`p` to {lean}`q`, the orbit integral of the differential
+$`d\psi` of a function {lean}`ψ` is the difference $`\psi(q) - \psi(p)` of its values at the ends of
+the trajectory. -/
 theorem orbitIntegral_mextDerivₗ (hf : IsMorse 𝓘(ℝ, E) f) (ψ : SmoothForm 𝓘(ℝ, E) M ℝ 0)
     {p q y : M} (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q) :
     hX.orbitIntegral (mextDerivₗ 𝓘(ℝ, E) 0 ψ) y = ψ.val q 0 - ψ.val p 0 := by

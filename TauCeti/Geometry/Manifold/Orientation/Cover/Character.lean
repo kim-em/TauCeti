@@ -10,81 +10,90 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Sign
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.LocalHomeomorph
 public import TauCeti.Geometry.Manifold.Orientation.Cover.FundamentalClass
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Character.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homological orientation character is the orientation character of the tangent bundle
 
-A smooth manifold `M` of dimension `d` has two orientation characters `π₁(M, x) →* ℤˣ`, which
-record whether a loop preserves or reverses orientations:
+A smooth manifold $`M` of dimension $`d` has two orientation characters
+$`\pi_1(M, x) \to \mathbb{Z}^\times` (monoid homomorphisms), which record whether a loop preserves
+or reverses orientations:
 
-* the **homological** one, `TauCeti.orientationCharacter`, by transport of the local orientations,
-  the generators of the integral local homology `H_d(M, M ∖ {x}; ℤ)`;
-* the one of the **tangent bundle**, `TauCeti.VectorBundleOrientationCover.orientationCharacter`,
-  by transport of the orientations of the tangent space `TₓM` along the loop, that is, by path
-  lifting in the orientation double cover `M'` of `M`.
+* the *homological* one, {name}`TauCeti.orientationCharacter`, by transport of the local
+  orientations, the generators of the integral local homology
+  $`H_d(M, M \setminus \{x\}; \mathbb{Z})`;
+* the one of the *tangent bundle*,
+  {name}`TauCeti.VectorBundleOrientationCover.orientationCharacter`, by transport of the
+  orientations of the tangent space $`T_xM` along the loop, that is, by path lifting in the
+  orientation double cover $`M'` of $`M`.
 
 They agree
-(`TauCeti.Manifold.OrientationCover.orientationCharacter_eq_orientationCharacter_tangentSpace`):
-for a smooth manifold, the first Stiefel–Whitney class of the tangent bundle, read on loops, is
-the obstruction to orienting `M` homologically. Consequently the orientation local system of `M`
-built from local homology is the sign local system of the orientation double cover, with
-coefficients in any commutative ring
-(`TauCeti.Manifold.OrientationCover.rankOneLocalSystem_orientation_eq_signRankOneLocalSystem`).
+({forward}`TauCeti.Manifold.OrientationCover.orientationCharacter_eq_orientationCharacter_tangentSpace`):
+for a smooth manifold, the first Stiefel–Whitney class of the tangent bundle, read on loops, is the
+obstruction to orienting $`M` homologically. Consequently the orientation local system of $`M` built
+from local homology is the sign local system of the orientation double cover, with coefficients in
+any commutative ring
+({forward}`TauCeti.Manifold.OrientationCover.rankOneLocalSystem_orientation_eq_signRankOneLocalSystem`).
 
-In positive dimension the proof reads the canonical homological orientation of the cover `M'`
-(`TauCeti.Manifold.OrientationCover.homologicalOrientation`) in `M` through the covering map,
-a local homeomorphism (`IsLocalHomeomorph.localOrientationEquiv`). At a point `p = (x, ω)` of
-the cover, with `ω` an orientation of `TₓM`, this gives a local orientation `ℓ(p)` of `M` at `x`
-(`TauCeti.Manifold.OrientationCover.coverLocalOrientation`).
+In positive dimension the proof reads the canonical homological orientation of the cover $`M'`
+({name}`TauCeti.Manifold.OrientationCover.homologicalOrientation`) in $`M` through the covering map,
+a local homeomorphism ({name}`IsLocalHomeomorph.localOrientationEquiv`). At a point
+$`p = (x, \omega)` of the cover, with $`\omega` an orientation of $`T_xM`, this gives a local
+orientation $`\mathcal{l}(p)` of $`M` at $`x`
+({forward}`TauCeti.Manifold.OrientationCover.coverLocalOrientation`).
 
-* The deck involution `(x, ω) ↦ (x, -ω)` has local index `-1` for the canonical orientation
-  (`TauCeti.Manifold.OrientationCover.localIndex_deck`), and lies over the identity of `M`, so
-  `ℓ(x, -ω) = -ℓ(x, ω)` (`TauCeti.Manifold.OrientationCover.coverLocalOrientation_neg`).
+* The deck involution $`(x, \omega) \mapsto (x, -\omega)` has local index $`-1` for the canonical
+  orientation ({name}`TauCeti.Manifold.OrientationCover.localIndex_deck`), and lies over the
+  identity of $`M`, so $`\mathcal{l}(x, -\omega) = -\mathcal{l}(x, \omega)`
+  ({forward}`TauCeti.Manifold.OrientationCover.coverLocalOrientation_neg`).
 * The covering map intertwines the transport of local orientations
-  (`IsLocalHomeomorph.localOrientationEquiv_localOrientationTransport`), and the canonical
-  orientation of `M'` is invariant under transport. So along a path `δ` in `M'`, transport in
-  `M` along the projection of `δ` carries `ℓ` at the start of `δ` to `ℓ` at its end
-  (`TauCeti.Manifold.OrientationCover.localOrientationTransport_coverLocalOrientation`).
+  ({name}`IsLocalHomeomorph.localOrientationEquiv_localOrientationTransport`), and the canonical
+  orientation of $`M'` is invariant under transport. So along a path $`\delta` in $`M'`, transport
+  in $`M` along the projection of $`\delta` carries $`\mathcal{l}` at the start of $`\delta` to
+  $`\mathcal{l}` at its end
+  ({forward}`TauCeti.Manifold.OrientationCover.localOrientationTransport_coverLocalOrientation`).
 
-Lift a loop `γ` at `x` to `M'` from `(x, ω)`. It ends at `(x, ω)` exactly when the tangent
-character of `γ` is `1`, and at `(x, -ω)` exactly when it is `-1`. Transport along `γ` then fixes,
-respectively reverses, the local orientation `ℓ(x, ω)`, which is what the homological character
-records.
+Lift a loop $`\gamma` at $`x` to $`M'` from $`(x, \omega)`. It ends at $`(x, \omega)` exactly when
+the tangent character of $`\gamma` is $`1`, and at $`(x, -\omega)` exactly when it is $`-1`.
+Transport along $`\gamma` then fixes, respectively reverses, the local orientation
+$`\mathcal{l}(x, \omega)`, which is what the homological character records.
 
-In dimension `0` the manifold is discrete, so its fundamental groups are trivial and so are both
+In dimension $`0` the manifold is discrete, so its fundamental groups are trivial and so are both
 characters.
 
 The same two facts identify the local systems themselves, with integer coefficients and not only
-their monodromy. The orientation local system `o(TM)` of the tangent bundle
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`), whose fibre over `x` is the integer
-functions on the two orientations of `TₓM` that change sign under reversal, is isomorphic to the
-local homology system `x ↦ H_d(M, M ∖ {x}; ℤ)` (`TauCeti.localHomologySystem`) when `d > 0`
-(`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem`): a sign function `f`
-goes to `f ω • ℓ(x, ω)`, which does not depend on the choice of `ω`, since both factors change sign
-with it, and which commutes with transport, since the lift of a path from `(x, ω)` carries the
-value of `f` at `ω` and the local orientation `ℓ(x, ω)` to the corresponding data at its end. No
-connectedness of `M` is needed. So homology twisted by `o(TM)` is homology with coefficients in the
-homological orientation system of `M`, the coefficients of Poincaré duality for nonorientable
-manifolds.
+their monodromy. The orientation local system $`o(TM)` of the tangent bundle
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), whose fibre over $`x` is the integer
+functions on the two orientations of $`T_xM` that change sign under reversal, is isomorphic to the
+local homology system $`x \mapsto H_d(M, M \setminus \{x\}; \mathbb{Z})`
+({name}`TauCeti.localHomologySystem`) when $`d > 0`
+({forward}`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem`): a sign
+function $`f` goes to $`f \omega \cdot \mathcal{l}(x, \omega)`, which does not depend on the choice
+of $`\omega`, since both factors change sign with it, and which commutes with transport, since the
+lift of a path from $`(x, \omega)` carries the value of $`f` at $`\omega` and the local orientation
+$`\mathcal{l}(x, \omega)` to the corresponding data at its end. No connectedness of $`M` is needed.
+So homology twisted by $`o(TM)` is homology with coefficients in the homological orientation system
+of $`M`, the coefficients of Poincaré duality for nonorientable manifolds.
 
 ## Main results
 
-* `TauCeti.Manifold.OrientationCover.orientationCharacter_eq_orientationCharacter_tangentSpace`:
-  the homological orientation character of `M` is the orientation character of its tangent
-  bundle.
-* `TauCeti.Manifold.OrientationCover.rankOneLocalSystem_orientation_eq_signRankOneLocalSystem`:
-  the orientation local system of `M` is the sign local system of its orientation double cover.
-* `TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem`: the orientation local
-  system of the tangent bundle is isomorphic to the local homology system of `M` in its dimension,
-  computed on fibres by
-  `TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem_hom_app_apply`.
+* {forward}`TauCeti.Manifold.OrientationCover.orientationCharacter_eq_orientationCharacter_tangentSpace`:
+  the homological orientation character of $`M` is the orientation character of its tangent bundle.
+* {forward}`TauCeti.Manifold.OrientationCover.rankOneLocalSystem_orientation_eq_signRankOneLocalSystem`:
+  the orientation local system of $`M` is the sign local system of its orientation double cover.
+* {forward}`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem`: the
+  orientation local system of the tangent bundle is isomorphic to the local homology system of $`M`
+  in its dimension, computed on fibres by
+  {forward}`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem_hom_app_apply`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3 (local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3 (local
   orientations and the orientation double cover).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton University Press, 1974, §12 (the orientation double cover and `w₁`).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton University Press, 1974, §12 (the orientation double cover and $`w_1`).
 -/
 
 public section
@@ -100,25 +109,26 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [TopologicalSpace M] [T2Space M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] {n : ℕ}
   (hE : finrank ℝ E = n + 1)
 
-/-- **The local orientation of `M` read from a point of its orientation cover.** At a point
-`p = (x, ω)` of the cover, with `ω` an orientation of `TₓM`, the canonical homological orientation
-of the cover at `p`, read in `M` through the covering map, a local homeomorphism, is a local
-orientation of `M` at `x`, a generator of `H_d(M, M ∖ {x}; ℤ)`. -/
+/-- *The local orientation of {lean}`M` read from a point of its orientation cover.* At a point
+$`p = (x, \omega)` of the cover, with $`\omega` an orientation of $`T_xM`, the canonical homological
+orientation of the cover at {lean}`p`, read in {lean}`M` through the covering map, a local
+homeomorphism, is a local orientation of {lean}`M` at $`x`, a generator of
+$`H_d(M, M \setminus \{x\}; \mathbb{Z})`. -/
 def coverLocalOrientation (p : OrientationCover 𝓘(ℝ, E) M) :
     LocalOrientation M p.proj (n + 1) :=
   (isCoveringMap_proj 𝓘(ℝ, E) M).isLocalHomeomorph.localOrientationEquiv p (n + 1)
     (homologicalOrientation hE p)
 
-/-- The local orientation read from a point `p` of the orientation cover is the canonical
-homological orientation of the cover at `p`, read in `M` through the covering map. -/
+/-- The local orientation read from a point {lean}`p` of the orientation cover is the canonical
+homological orientation of the cover at {lean}`p`, read in {lean}`M` through the covering map. -/
 theorem coverLocalOrientation_def (p : OrientationCover 𝓘(ℝ, E) M) :
     coverLocalOrientation hE p =
       (isCoveringMap_proj 𝓘(ℝ, E) M).isLocalHomeomorph.localOrientationEquiv p (n + 1)
         (homologicalOrientation hE p) :=
   (rfl)
 
-/-- **The local orientations read from the two points of a fibre are opposite**: reversing the
-orientation of `TₓM` reverses the local orientation of `M` at `x` read from the cover. -/
+/-- *The local orientations read from the two points of a fibre are opposite*: reversing the
+orientation of $`T_xM` reverses the local orientation of {lean}`M` at $`x` read from the cover. -/
 theorem coverLocalOrientation_neg (p : OrientationCover 𝓘(ℝ, E) M) :
     coverLocalOrientation hE ⟨p.proj, -p.orientation⟩ = -coverLocalOrientation hE p := by
   have hπ := (isCoveringMap_proj 𝓘(ℝ, E) M).isLocalHomeomorph
@@ -173,9 +183,9 @@ theorem coverLocalOrientation_neg (p : OrientationCover 𝓘(ℝ, E) M) :
   -- two correspondences agree by definition.
   rw [h₁, h₂]
 
-/-- **Transport of the local orientations read from the cover.** Along a path `δ` in the
-orientation cover, transport in `M` along the projection of `δ` carries the local orientation read
-at the start of `δ` to the one read at its end. -/
+/-- *Transport of the local orientations read from the cover.* Along a path {lean}`δ` in the
+orientation cover, transport in {lean}`M` along the projection of {lean}`δ` carries the local
+orientation read at the start of {lean}`δ` to the one read at its end. -/
 theorem localOrientationTransport_coverLocalOrientation
     {p q : OrientationCover 𝓘(ℝ, E) M} (δ : Path p q) :
     localOrientationTransport M E (n + 1)
@@ -241,10 +251,11 @@ private theorem orientationCharacter_eq_of_finrank_eq_succ (x : M) :
       (VectorBundleOrientationCover.orientationCharacter_eq_neg_one_iff _ γ ⟨p, rfl⟩).2
         (hmono.trans h1)]
 
-/-- **The homological orientation character is the orientation character of the tangent
-bundle.** For a smooth manifold `M` of dimension `d` and a loop at `x`, transport along the loop
-preserves the local orientations of `M` at `x`, the generators of `H_d(M, M ∖ {x}; ℤ)`, exactly
-when it preserves the orientations of the tangent space `TₓM`. -/
+/-- *The homological orientation character is the orientation character of the tangent bundle.* For
+a smooth manifold {lean}`M` of dimension {lean}`d` and a loop at {lean}`x`, transport along the loop
+preserves the local orientations of {lean}`M` at {lean}`x`, the generators of
+$`H_d(M, M \setminus \{x\}; \mathbb{Z})`, exactly when it preserves the orientations of the tangent
+space $`T_xM`. -/
 theorem orientationCharacter_eq_orientationCharacter_tangentSpace {d : ℕ}
     (hd : finrank ℝ E = d) (x : M) :
     TauCeti.orientationCharacter hd x =
@@ -268,10 +279,10 @@ theorem orientationCharacter_eq_orientationCharacter_tangentSpace {d : ℕ}
       exact (congrArg CategoryTheory.End.of hg).symm
     rw [hγ, map_one, map_one]
 
-/-- **The orientation local system of a manifold is the sign local system of its orientation
-double cover.** With coefficients in a commutative ring `R`, the rank-one local system of local
-orientations of `M` (`TauCeti.RankOneLocalSystem.orientation`) is the sign local system of the
-orientation double cover of the tangent bundle. -/
+/-- *The orientation local system of a manifold is the sign local system of its orientation double
+cover.* With coefficients in a commutative ring {lean}`R`, the rank-one local system of local
+orientations of {lean}`M` ({name}`TauCeti.RankOneLocalSystem.orientation`) is the sign local system
+of the orientation double cover of the tangent bundle. -/
 theorem rankOneLocalSystem_orientation_eq_signRankOneLocalSystem (R : Type*) [CommRing R]
     {d : ℕ} (hd : finrank ℝ E = d) (x : M) :
     RankOneLocalSystem.orientation R hd x =
@@ -289,15 +300,16 @@ section LocalSystem
 
 open VectorBundleOrientationCover
 
-/-- The orientation of `TₓM` given by a basis of the model space. It selects the components of
-`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem`, which do not depend on
-it. -/
+/-- The orientation of $`T_xM` given by a basis of the model space. It selects the components of
+{forward}`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem`, which do not
+depend on it. -/
 private def baseOrientation (x : M) :
     _root_.Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin (finrank ℝ E)) :=
   (Module.finBasis ℝ E).orientation
 
-/-- On the fibre over `x`, read at an orientation `ω` of `TₓM`: a sign function `f` goes to
-`f ω • ℓ(x, ω)`, with `ℓ(x, ω)` the local orientation read from the cover. -/
+/-- On the fibre over {lean}`x`, read at an orientation {lean}`ω` of $`T_xM`: a sign function $`f`
+goes to $`f \omega \cdot \mathcal{l}(x, \omega)`, with $`\mathcal{l}(x, \omega)` the local
+orientation read from the cover. -/
 private def fiberLinearEquiv (x : M)
     (ω : _root_.Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin (finrank ℝ E))) :
     (signLocalSystem E (TangentSpace 𝓘(ℝ, E) : M → Type) ℤ (Fintype.card_fin _)).obj
@@ -317,8 +329,9 @@ private theorem fiberLinearEquiv_apply (x : M)
       signLocalSystemFiberEquiv (Fintype.card_fin _) ω f • (coverLocalOrientation hE ⟨x, ω⟩).val :=
   IsLocalOrientation.linearEquiv_apply _ _ _
 
-/-- Read at a point `p` of the cover over `x`, the fibre map is evaluation at `p` times the local
-orientation read from `p`, whichever orientation `ω` of `TₓM` it was defined with. -/
+/-- Read at a point {lean}`p` of the cover over $`x`, the fibre map is evaluation at {lean}`p` times
+the local orientation read from {lean}`p`, whichever orientation {lean}`ω` of $`T_xM` it was defined
+with. -/
 private theorem fiberLinearEquiv_eq (p : OrientationCover 𝓘(ℝ, E) M)
     (ω : _root_.Orientation ℝ (TangentSpace 𝓘(ℝ, E) p.proj) (Fin (finrank ℝ E)))
     (f : (signLocalSystem E (TangentSpace 𝓘(ℝ, E) : M → Type) ℤ (Fintype.card_fin _)).obj
@@ -336,11 +349,11 @@ private theorem fiberLinearEquiv_eq (p : OrientationCover 𝓘(ℝ, E) M)
     -- The two signs cancel: `(-a) • -v = a • v`.
     rw [zsmul_neg', neg_neg]
 
-/-- **Naturality of the fibre maps.** Transport along a path class `γ` from `x` to `y` in the
-orientation local system of the tangent bundle and in the local homology system is intertwined by
-the fibre maps: the lift of `γ` to the cover from `(x, ω)` carries both the value of a sign
-function at `ω` and the local orientation read from `(x, ω)` to the corresponding data at its
-end. -/
+/-- *Naturality of the fibre maps.* Transport along a path class {lean}`γ` from {lean}`x` to
+{lean}`y` in the orientation local system of the tangent bundle and in the local homology system is
+intertwined by the fibre maps: the lift of {lean}`γ` to the cover from $`(x, \omega)` carries both
+the value of a sign function at $`\omega` and the local orientation read from $`(x, \omega)` to the
+corresponding data at its end. -/
 private theorem fiberLinearEquiv_naturality {x y : M}
     (γ : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y)
     (f : (signLocalSystem E (TangentSpace 𝓘(ℝ, E) : M → Type) ℤ (Fintype.card_fin _)).obj
@@ -385,15 +398,18 @@ private theorem fiberLinearEquiv_naturality {x y : M}
   rw [fiberLinearEquiv_eq hE (Γ 1), fiberLinearEquiv_apply, htr', liftFiberEquiv_apply, hval,
     signLocalSystemFiberEquiv_apply]
 
-/-- **The orientation local system of the tangent bundle is the homological orientation system.**
-For a manifold `M` of dimension `n + 1`, the integral orientation local system `o(TM)` of its
-tangent bundle, whose fibre over `x` is the functions on the two orientations of `TₓM` that change
-sign under reversal (`TauCeti.VectorBundleOrientationCover.signLocalSystem`), is isomorphic to the
-local homology system `x ↦ Hₙ₊₁(M, M ∖ {x}; ℤ)` (`TauCeti.localHomologySystem`), the orientation
-local system of `M` built from local homology. On the fibre over `x` the isomorphism sends a sign
-function `f` to `f ω • ℓ(x, ω)` for either orientation `ω` of `TₓM`, where `ℓ(x, ω)` is the local
-orientation read from the point `(x, ω)` of the orientation cover
-(`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem_hom_app_apply`). -/
+/-- *The orientation local system of the tangent bundle is the homological orientation system.* For
+a manifold {lean}`M` of dimension $`n + 1`, the integral orientation local system $`o(TM)` of its
+tangent bundle, whose fibre over $`x` is the functions on the two orientations of $`T_xM` that
+change sign under reversal ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), is
+isomorphic to the local homology system $`x \mapsto H_{n+1}(M, M \setminus \{x\}; \mathbb{Z})`
+({name}`TauCeti.localHomologySystem`), the orientation local system of {lean}`M` built from local
+homology. On the fibre over $`x` the isomorphism sends a sign function $`f` to
+$`f \omega \cdot \mathcal{l}(x, \omega)` for either orientation $`\omega` of $`T_xM`, where
+$`\mathcal{l}(x, \omega)` is the local orientation read from the point $`(x, \omega)` of the
+orientation cover
+({forward}`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem_hom_app_apply`).
+-/
 def signLocalSystemIsoLocalHomologySystem :
     signLocalSystem E (TangentSpace 𝓘(ℝ, E) : M → Type) ℤ (Fintype.card_fin _) ≅
       localHomologySystem (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) M E (n + 1) :=
@@ -401,10 +417,11 @@ def signLocalSystemIsoLocalHomologySystem :
     fun {X Y} γ ↦ ModuleCat.hom_ext (LinearMap.ext (fiberLinearEquiv_naturality hE (x := X.as)
       (y := Y.as) γ))
 
-/-- **The isomorphism of orientation local systems on a fibre.** For either orientation `ω` of
-`TₓM`, `TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem` sends a sign
-function `f` on the orientations of `TₓM` to its value at `ω` times the local orientation of `M` at
-`x` read from the point `(x, ω)` of the orientation cover. -/
+/-- *The isomorphism of orientation local systems on a fibre.* For either orientation {lean}`ω` of
+$`T_xM`, {name}`TauCeti.Manifold.OrientationCover.signLocalSystemIsoLocalHomologySystem` sends a
+sign function {lean}`f` on the orientations of $`T_xM` to its value at {lean}`ω` times the local
+orientation of {lean}`M` at {lean}`x` read from the point $`(x, \omega)` of the orientation cover.
+-/
 theorem signLocalSystemIsoLocalHomologySystem_hom_app_apply (x : M)
     (ω : _root_.Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin (finrank ℝ E)))
     (f : (signLocalSystem E (TangentSpace 𝓘(ℝ, E) : M → Type) ℤ (Fintype.card_fin _)).obj

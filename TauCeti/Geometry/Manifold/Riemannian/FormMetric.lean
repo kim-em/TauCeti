@@ -13,6 +13,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Analysis.InnerProductSpace.Comass
 import TauCeti.Analysis.InnerProductSpace.Covector
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Wedge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the pointwise metric on differential forms
@@ -22,31 +25,33 @@ Riemannian metric. This is a scalar function on the manifold, without an orienta
 hypothesis. In particular, smooth forms have smooth pointwise squared lengths, as needed
 for their geometric integral pairing.
 
-The pairing is `TauCeti.alternatingFormInner` on the existing alternating tangent fibres.
-On a manifold with a continuous Riemannian metric it is a continuous fibre metric on the bundle
-of forms, `TauCeti.formMetric`; this is data, not an instance, so no new norm is installed on
-those fibres.
+The pairing is {name}`TauCeti.alternatingFormInner` on the existing alternating tangent fibres. On a
+manifold with a continuous Riemannian metric it is a continuous fibre metric on the bundle of forms,
+{forward}`TauCeti.formMetric`; this is data, not an instance, so no new norm is installed on those
+fibres.
 
 ## Main definitions
 
-* `TauCeti.formMetric I M k`: the Gram inner product of `k`-forms as a continuous fibre metric.
+* {forward_lean (ns := TauCeti)}`formMetric I M k`: the Gram inner product of $`k`-forms as a
+  continuous fibre metric.
 
 ## Main results
 
-* `TauCeti.IsSmoothForm.contMDiff_alternatingFormInner`,
-  `TauCeti.IsSmoothForm.continuous_alternatingFormInner`: the Gram pairing of `C^n` forms is `C^n`,
-  and that of continuous forms is continuous for a continuous metric.
-* `TauCeti.continuous_alternatingFormInner_of_continuous`: for a continuous metric, the Gram
-  pairing of continuous families of forms over a parameter space is continuous.
-* `TauCeti.formMetric_eq_toContinuousRiemannianMetric`: for a `C^n` metric, `TauCeti.formMetric`
-  is the `C^n` Riemannian metric `TauCeti.alternatingFormRiemannianMetric` on the bundle of forms.
-* `TauCeti.IsSmoothForm.exists_bound_norm_of_isCompact`: for a continuous metric, the comass of a
-  continuous form is bounded on compact sets.
-* `TauCeti.RoughForm.norm_wedge_apply_le`: pointwise, the comass of `φ ∧ ψ` for a one-form `φ` is
-  at most the product of the comasses.
-* `TauCeti.RoughForm.norm_cast_apply`: transporting a form along an equality of degrees does not
-  change its comass.
-* `TauCeti.alternatingFormInner_tangentSpace_model`: on a real inner product space with its
+* {forward}`TauCeti.IsSmoothForm.contMDiff_alternatingFormInner`,
+  {forward}`TauCeti.IsSmoothForm.continuous_alternatingFormInner`: the Gram pairing of $`C^n` forms
+  is $`C^n`, and that of continuous forms is continuous for a continuous metric.
+* {forward}`TauCeti.continuous_alternatingFormInner_of_continuous`: for a continuous metric, the
+  Gram pairing of continuous families of forms over a parameter space is continuous.
+* {forward}`TauCeti.formMetric_eq_toContinuousRiemannianMetric`: for a $`C^n` metric,
+  {forward}`TauCeti.formMetric` is the $`C^n` Riemannian metric
+  {name}`TauCeti.alternatingFormRiemannianMetric` on the bundle of forms.
+* {forward}`TauCeti.IsSmoothForm.exists_bound_norm_of_isCompact`: for a continuous metric, the
+  comass of a continuous form is bounded on compact sets.
+* {forward}`TauCeti.RoughForm.norm_wedge_apply_le`: pointwise, the comass of $`\varphi \land \psi`
+  for a one-form $`\varphi` is at most the product of the comasses.
+* {forward}`TauCeti.RoughForm.norm_cast_apply`: transporting a form along an equality of degrees
+  does not change its comass.
+* {forward}`TauCeti.alternatingFormInner_tangentSpace_model`: on a real inner product space with its
   standard Riemannian metric, the Gram pairing of forms on a tangent space is that of forms on the
   space itself.
 -/
@@ -64,8 +69,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {k : ℕ}
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
-/-- Pointwise, the comass of the wedge of a one-form `φ` with a real form `ψ` is at most the
-product of their comasses. -/
+/-- Pointwise, the comass of the wedge of a one-form {lean}`φ` with a real form {lean}`ψ` is at most
+the product of their comasses. -/
 theorem RoughForm.norm_wedge_apply_le (φ : RoughForm I M ℝ 1) (ψ : RoughForm I M ℝ k) (x : M) :
     ‖φ.wedge ψ x‖ ≤ ‖φ x‖ * ‖ψ x‖ := by
   rw [RoughForm.wedge_def, RoughForm.wedgeWith_apply', ← ContinuousAlternatingMap.wedge_def]
@@ -84,8 +89,9 @@ section Continuous
 variable [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M k) in
-/-- The Gram inner product `TauCeti.alternatingFormInner` of real `k`-forms on a manifold with a
-continuous Riemannian metric, as a continuous fibre metric on the bundle of `k`-forms. -/
+/-- The Gram inner product {name}`TauCeti.alternatingFormInner` of real {lean}`k`-forms on a
+manifold with a continuous Riemannian metric, as a continuous fibre metric on the bundle of
+{lean}`k`-forms. -/
 noncomputable def formMetric : ContinuousRiemannianMetric (E [⋀^Fin k]→L[ℝ] ℝ)
     (fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :=
   haveI : IsManifold I (0 + 1) M := by simpa using (inferInstance : IsManifold I 1 M)
@@ -96,7 +102,7 @@ noncomputable def formMetric : ContinuousRiemannianMetric (E [⋀^Fin k]→L[ℝ
   (alternatingFormRiemannianMetric E I (TangentSpace I : M → Type _) 0
     k).toContinuousRiemannianMetric
 
-/-- The metric `TauCeti.formMetric` is the Gram inner product of forms. -/
+/-- The metric {name}`TauCeti.formMetric` is the Gram inner product of forms. -/
 @[simp]
 theorem formMetric_inner (x : M) (v w : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     (formMetric I M k).inner x v w = alternatingFormInner (TangentSpace I x) k v w := by
@@ -108,9 +114,9 @@ theorem formMetric_inner (x : M) (v w : TangentSpace I x [⋀^Fin k]→L[ℝ] �
   exact alternatingFormRiemannianMetric_inner (I := I) (V := (TangentSpace I : M → Type _)) x v w
 
 /-- The Gram pairing of two families of forms over the same base points, continuous as maps to the
-total space of the bundle of `k`-forms, is continuous when the Riemannian metric is continuous. The
-parameter space `X` is any topological space, so the families may depend jointly on a point of `M`
-and on further parameters. -/
+total space of the bundle of {lean}`k`-forms, is continuous when the Riemannian metric is
+continuous. The parameter space {lean}`X` is any topological space, so the families may depend
+jointly on a point of {lean}`M` and on further parameters. -/
 theorem continuous_alternatingFormInner_of_continuous {X : Type*} [TopologicalSpace X]
     {b : X → M} {α β : ∀ p, TangentSpace I (b p) [⋀^Fin k]→L[ℝ] ℝ}
     (hα : Continuous fun p ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] ℝ)
@@ -131,8 +137,8 @@ end Continuous
 variable {n : ℕ∞ω} [IsManifold I (n + 1) M]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
 
-/-- The Gram pairing of `C^n` real forms on a manifold with a `C^n` Riemannian metric
-is `C^n`, without requiring orientability. -/
+/-- The Gram pairing of $`C^n` real forms on a manifold with a $`C^n` Riemannian metric
+is $`C^n`, without requiring orientability. -/
 theorem IsSmoothForm.contMDiff_alternatingFormInner {α β : RoughForm I M ℝ k}
     (hα : IsSmoothForm I n α) (hβ : IsSmoothForm I n β) :
     ContMDiff I 𝓘(ℝ) n
@@ -141,10 +147,10 @@ theorem IsSmoothForm.contMDiff_alternatingFormInner {α β : RoughForm I M ℝ k
     TangentBundle.contMDiffVectorBundle
   exact hα.contMDiff.alternatingFormInner_bundle hβ.contMDiff
 
-/-- For a `C^n` Riemannian metric, the continuous fibre metric `TauCeti.formMetric` on `k`-forms is
-the underlying continuous metric of the `C^n` Riemannian metric
-`TauCeti.alternatingFormRiemannianMetric` of the bundle of `k`-forms: both are the Gram inner
-product. -/
+/-- For a $`C^n` Riemannian metric, the continuous fibre metric {name}`TauCeti.formMetric` on
+{lean}`k`-forms is the underlying continuous metric of the $`C^n` Riemannian metric
+{name}`TauCeti.alternatingFormRiemannianMetric` of the bundle of {lean}`k`-forms: both are the Gram
+inner product. -/
 theorem formMetric_eq_toContinuousRiemannianMetric
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] :
     letI : ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I :=
@@ -185,8 +191,8 @@ section ModelSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Pulling a continuous alternating map on `F` back along `TauCeti.fromTangentSpaceₗᵢ x` gives the
-same map, read on the tangent space at `x`. -/
+/-- Pulling a continuous alternating map on {lean}`F` back along
+{lean}`TauCeti.fromTangentSpaceₗᵢ x` gives the same map, read on the tangent space at {lean}`x`. -/
 @[simp]
 theorem compContinuousLinearMap_fromTangentSpaceₗᵢ {ι G : Type*} [AddCommMonoid G]
     [Module ℝ G] [TopologicalSpace G] (x : F) (a : F [⋀^ι]→L[ℝ] G) :
@@ -198,8 +204,8 @@ theorem compContinuousLinearMap_fromTangentSpaceₗᵢ {ι G : Type*} [AddCommMo
     -- `NormedSpace.fromTangentSpace x` is the identity of the type synonym `TangentSpace`.
     rfl
 
-/-- Pulling a continuous alternating map on a tangent space of `F` back along the inverse of
-`TauCeti.fromTangentSpaceₗᵢ x` gives the same map, read on `F`. -/
+/-- Pulling a continuous alternating map on a tangent space of {lean}`F` back along the inverse of
+{lean}`TauCeti.fromTangentSpaceₗᵢ x` gives the same map, read on {lean}`F`. -/
 @[simp]
 theorem compContinuousLinearMap_fromTangentSpaceₗᵢ_symm {ι G : Type*} [AddCommMonoid G]
     [Module ℝ G] [TopologicalSpace G] (x : F) (a : TangentSpace 𝓘(ℝ, F) x [⋀^ι]→L[ℝ] G) :
@@ -212,9 +218,9 @@ theorem compContinuousLinearMap_fromTangentSpaceₗᵢ_symm {ι G : Type*} [AddC
     -- `NormedSpace.fromTangentSpace x` is the identity of the type synonym `TangentSpace`.
     rfl
 
-/-- The Gram pairing of alternating forms on a tangent space of a real inner product space `F`,
-for its standard Riemannian metric, is the Gram pairing `TauCeti.alternatingFormInner` of forms on
-`F`. -/
+/-- The Gram pairing of alternating forms on a tangent space of a real inner product space
+{lean}`F`, for its standard Riemannian metric, is the Gram pairing
+{name}`TauCeti.alternatingFormInner` of forms on {lean}`F`. -/
 @[simp]
 theorem alternatingFormInner_tangentSpace_model [FiniteDimensional ℝ F] (x : F)
     (a c : TangentSpace 𝓘(ℝ, F) x [⋀^Fin k]→L[ℝ] ℝ) :

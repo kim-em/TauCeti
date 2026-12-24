@@ -11,6 +11,8 @@ public import TauCeti.Analysis.MvPolynomial.Homogeneous.Submodule
 public import TauCeti.Geometry.Manifold.Projectivization.Polynomial
 public import TauCeti.Topology.Algebra.Projectivization.ZeroLocus
 
+set_option doc.verso true
+
 /-!
 # Linearization of projective incidence equations
 
@@ -31,9 +33,9 @@ and supplies the local input for constructing its submersion charts.
 
 ## References
 
-* J. Harris, *Algebraic Geometry: A First Course*, Lecture 14, for incidence correspondences.
+* J. Harris, _Algebraic Geometry: A First Course_, Lecture 14, for incidence correspondences.
 * Adapted from Xuanji Li's unmerged Tau Ceti PR #22292,
-  <https://github.com/TauCetiProject/TauCeti/pull/22292>.
+  {url}`https://github.com/TauCetiProject/TauCeti/pull/22292`.
 -/
 
 public section
@@ -48,8 +50,9 @@ section Equations
 
 variable [CommSemiring 𝕜] [TopologicalSpace 𝕜] [IsTopologicalSemiring 𝕜]
 
-/-- The equations in the `i`-th projective ratio chart, viewed as a continuous linear map in
-the homogeneous coefficients. The affine coordinate `a` represents `i.insertNth 1 a`. -/
+/-- The equations in the {lean}`i`-th projective ratio chart, viewed as a continuous linear map in
+the homogeneous coefficients. The affine coordinate {lean}`a` represents
+{lean}`(i.insertNth 1 a : Fin (n + 1) → 𝕜)`. -/
 noncomputable def projectiveIncidenceChartEquations (i : Fin (n + 1)) (a : Fin n → 𝕜) :
     (∀ k, homogeneousSubmodule (Fin (n + 1)) 𝕜 (d k)) →L[𝕜] (ι → 𝕜) :=
   ContinuousLinearMap.pi fun k ↦

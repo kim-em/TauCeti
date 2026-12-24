@@ -9,38 +9,44 @@ public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import TauCeti.Geometry.Manifold.Boundary.TangentSpace
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced Riemannian metric on a manifold boundary
 
-Let `M` be a manifold with boundary modeled on `EuclideanHalfSpace (n + 1)` (`𝓡∂ (n + 1)`), `n ≥ 0`.
-Pulling an ambient Riemannian metric back along `Subtype.val : (𝓡∂ (n + 1)).boundary M → M` equips
-the intrinsic boundary manifold with its induced Riemannian metric and regularity instances: a `C^k`
-Riemannian metric on a `C^(k + 1)` manifold with boundary pulls back to a `C^k` Riemannian metric on
-the intrinsic boundary manifold, for every `k : ℕ∞ω`.
+Let $`M` be a manifold with boundary modeled on {forward_lean}`EuclideanHalfSpace (n + 1)`
+($`\mathcal{R}\partial (n + 1)`), $`n \ge 0`. Pulling an ambient Riemannian metric back along
+the inclusion {name}`Subtype.val` $`(\mathcal{R}\partial (n + 1)).\mathrm{boundary}\, M \to M` of
+the boundary ({name}`ModelWithCorners.boundary`) equips the intrinsic boundary manifold with its
+induced Riemannian metric and regularity instances: a $`C^k` Riemannian metric on a $`C^{k + 1}`
+manifold with boundary pulls back to a $`C^k` Riemannian metric on the intrinsic boundary manifold,
+for every $`k \in \mathbb{N} \cup \{\infty, \omega\}`.
 
 ## Main definitions
 
-* `Bundle.RiemannianMetric.restrictBoundaryTangentSpace` and
-  `Bundle.ContMDiffRiemannianMetric.restrictBoundaryTangentSpace`: induced boundary metric (bare
-  and `C^k`).
-* `TauCeti.halfSpaceBoundaryMetric`: induced `RiemannianBundle` instance on the boundary, with
-  `C^k` (`TauCeti.halfSpaceBoundaryMetric_isContMDiff`) and continuous
-  (`TauCeti.halfSpaceBoundaryMetric_continuous`) regularity instances.
+* {forward}`Bundle.RiemannianMetric.restrictBoundaryTangentSpace` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.restrictBoundaryTangentSpace`: induced boundary metric
+  (bare and $`C^k`).
+* {forward}`TauCeti.halfSpaceBoundaryMetric`: induced
+  {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance on the
+  boundary, with $`C^k` ({forward}`TauCeti.halfSpaceBoundaryMetric_isContMDiff`) and continuous
+  ({forward}`TauCeti.halfSpaceBoundaryMetric_continuous`) regularity instances.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.restrictBoundaryTangentSpace_inner`: the induced metric
+* {forward}`Bundle.ContMDiffRiemannianMetric.restrictBoundaryTangentSpace_inner`: the induced metric
   evaluates tangent vectors by applying the ambient metric to their derivatives under the boundary
   inclusion.
-* `TauCeti.inner_tangentSpace_boundary`, `TauCeti.norm_tangentSpace_boundary`: boundary inner
-  product and norm evaluated via `mfderiv Subtype.val`.
+* {forward}`TauCeti.inner_tangentSpace_boundary`, {forward}`TauCeti.norm_tangentSpace_boundary`:
+  boundary inner product and norm evaluated via {name}`mfderiv` of {name}`Subtype.val`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Proposition
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Proposition
   15.33.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (induced metrics on submanifolds and boundaries).
 -/
 
@@ -56,8 +62,8 @@ namespace Bundle.RiemannianMetric
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
 
-/-- Pull a bundled `RiemannianMetric` on `M` back along the boundary inclusion to a bundled
-`RiemannianMetric` on the intrinsic boundary manifold. -/
+/-- Pull a bundled {name}`RiemannianMetric` on {lean}`M` back along the boundary inclusion to a
+bundled {name}`RiemannianMetric` on the intrinsic boundary manifold. -/
 noncomputable def restrictBoundaryTangentSpace
     (g : RiemannianMetric (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)) :
     RiemannianMetric (fun x : (𝓡∂ (n + 1)).boundary M ↦
@@ -104,7 +110,7 @@ private abbrev boundaryOne (n : ℕ) (k : ℕ∞ω) (M : Type*) [TopologicalSpac
       ((𝓡∂ (n + 1)).boundary M) := boundaryManifold n k M
   exact IsManifold.of_le (n := k + 1) (ENat.one_le_iff_ne_zero_withTop.2 (by simp))
 
-/-- The `C^k` Riemannian metric induced on the boundary by an ambient `C^k` metric. -/
+/-- The $`C^k` Riemannian metric induced on the boundary by an ambient $`C^k` metric. -/
 noncomputable def restrictBoundaryTangentSpace
     (g : let _ : IsManifold (𝓡∂ (n + 1)) 1 M :=
       IsManifold.of_le (n := k + 1) (ENat.one_le_iff_ne_zero_withTop.2 (by simp))
@@ -134,8 +140,8 @@ noncomputable def restrictBoundaryTangentSpace
     g.pullback Subtype.val (TauCeti.contMDiff_subtypeVal_boundary (n := n) (k := k + 1))
       TauCeti.injective_mfderiv_subtypeVal_boundary
 
-/-- Restricting a `C^k` metric to the boundary commutes with forgetting regularity via
-`toRiemannianMetric`. -/
+/-- Restricting a $`C^k` metric to the boundary commutes with forgetting regularity via
+{name}`toRiemannianMetric`. -/
 @[simp]
 theorem toRiemannianMetric_restrictBoundaryTangentSpace
     (g : let _ : IsManifold (𝓡∂ (n + 1)) 1 M :=
@@ -214,15 +220,16 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- The induced `RiemannianBundle` on the boundary of a manifold modeled on `𝓡∂ (n + 1)`,
-obtained by pulling back the ambient metric along the boundary inclusion `Subtype.val`. -/
+/-- The induced {name}`RiemannianBundle` on the boundary of a manifold modeled on
+$`\mathcal{R}\partial (n + 1)`, obtained by pulling back the ambient metric along the boundary
+inclusion {name}`Subtype.val`. -/
 noncomputable instance halfSpaceBoundaryMetric :
     RiemannianBundle (fun x : (𝓡∂ (n + 1)).boundary M ↦
       TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :=
   ⟨(RiemannianBundle.g (E := fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)).restrictBoundaryTangentSpace⟩
 
 /-- The induced boundary inner product evaluates the ambient inner product on the images of
-boundary tangent vectors under `mfderiv Subtype.val`. -/
+boundary tangent vectors under {name}`mfderiv` of {name}`Subtype.val`. -/
 @[simp]
 theorem inner_tangentSpace_boundary (x : (𝓡∂ (n + 1)).boundary M)
     (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :
@@ -233,7 +240,8 @@ theorem inner_tangentSpace_boundary (x : (𝓡∂ (n + 1)).boundary M)
         (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) x w) :=
   RiemannianMetric.restrictBoundaryTangentSpace_inner _ x v w
 
-/-- The induced boundary norm is the ambient norm of the image under `mfderiv Subtype.val`. -/
+/-- The induced boundary norm is the ambient norm of the image under {name}`mfderiv` of
+{name}`Subtype.val`. -/
 @[simp]
 theorem norm_tangentSpace_boundary (x : (𝓡∂ (n + 1)).boundary M)
     (v : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :
@@ -243,8 +251,8 @@ theorem norm_tangentSpace_boundary (x : (𝓡∂ (n + 1)).boundary M)
 
 variable [IsManifold (𝓡∂ (n + 1)) 1 M]
 
-/-- If `M` is `C^(k + 1)` and its ambient Riemannian metric is `C^k`, then the induced boundary
-metric is `C^k`. -/
+/-- If {lean}`M` is $`C^{k + 1}` and its ambient Riemannian metric is $`C^k`, then the induced
+boundary metric is $`C^k`. -/
 instance halfSpaceBoundaryMetric_isContMDiff {k : ℕ∞ω} [IsManifold (𝓡∂ (n + 1)) (k + 1) M]
     [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) k (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
@@ -259,7 +267,7 @@ instance halfSpaceBoundaryMetric_isContMDiff {k : ℕ∞ω} [IsManifold (𝓡∂
       ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle_inner,
       RiemannianMetric.inner_riemannianBundle]⟩
 
-/-- If the ambient Riemannian metric is continuous on a `C¹` manifold with boundary, then the
+/-- If the ambient Riemannian metric is continuous on a $`C^1` manifold with boundary, then the
 induced boundary metric is continuous. -/
 instance halfSpaceBoundaryMetric_continuous
     [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin (n + 1)))

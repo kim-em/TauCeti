@@ -9,57 +9,61 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Chart
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Representing
 import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Corner
 import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Shorten
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collar of the boundary of an index-two Latour cell
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale adapted
-pseudo-gradient, and record broken half-trajectories on countably many levels `c i` that avoid the
-critical values and are dense between them. This file shows that the boundary `∂Ū(x)` of the Latour
-cell of a critical point `x` of index `2` is collared in `Ū(x)`
-(`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two`), and deduces that
-representing twisting and cell chain systems exist for every Morse function whose critical points
-all have index at most two, as on a surface
-(`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale adapted
+pseudo-gradient, and record broken half-trajectories on countably many levels $`c_i` that avoid the
+critical values and are dense between them. This file shows that the boundary $`\partial \bar{U}(x)`
+of the Latour cell of a critical point $`x` of index $`2` is collared in $`\bar{U}(x)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two)}`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two`),
+and deduces that representing twisting and cell chain systems exist for every Morse function whose
+critical points all have index at most two, as on a surface
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two)}`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two`).
 
-By Brown's collaring theorem (`TauCeti.IsLocallyCollared.isCollared`) it suffices to collar the
-compact boundary near each of its points. A point `w` of `∂Ū(x)` first breaks at some critical point
-`z`: it is `a ⋆ b` for an unbroken trajectory `a` from `x` to `z` and a point `b` of the Latour cell
-of `z` (`exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
-The index of `z` is `0` or `1`, and there are three kinds of point, each with its local collar.
+By Brown's collaring theorem ({name}`TauCeti.IsLocallyCollared.isCollared`) it suffices to collar
+the compact boundary near each of its points. A point $`w` of $`\partial \bar{U}(x)` first breaks at
+some critical point $`z`: it is $`a \star b` for an unbroken trajectory $`a` from $`x` to $`z` and a
+point $`b` of the Latour cell of $`z`
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary)}`exists_morseLatourCellComp_eq_of_mem_morseLatourCellBoundary`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The index of $`z` is $`0` or $`1`, and
+there are three kinds of point, each with its local collar.
 
-* If `z` has index `0`, then `w` follows `a` and stops at `z`
-  (`IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero`).
-* If `z` has index `1` and `b` is unbroken, then `w` lies in the interior of the face at `z`
-  (`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp`).
-* If `z` has index `1` and `b` is broken, then `b` breaks at a critical point `r` of index `0`
-  and stops there, and `w` is a corner
-  (`exists_isCollar_morseLatourCellComp_morseLatourCellComp_of_manifoldMorseIndex_eq_two` in
-  `IsMorseSmale`).
+* If $`z` has index $`0`, then $`w` follows $`a` and stops at $`z`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero)}`IsMorseSmale.exists_isCollar_morseLatourCellComp_of_manifoldMorseIndex_eq_zero`).
+* If $`z` has index $`1` and $`b` is unbroken, then $`w` lies in the interior of the face at $`z`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp)}`IsMorseSmale.isLocallyCollaredAt_morseLatourCellComp`).
+* If $`z` has index $`1` and $`b` is broken, then $`b` breaks at a critical point $`r` of index $`0`
+  and stops there, and $`w` is a corner
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_morseLatourCellComp_morseLatourCellComp_of_manifoldMorseIndex_eq_two)}`exists_isCollar_morseLatourCellComp_morseLatourCellComp_of_manifoldMorseIndex_eq_two`
+  in {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`).
 
-The boundaries of the Latour cells of index `1` are collared already
-(`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`), so for a Morse
-function with all indices at most two every boundary is collared, and the existence theorem for
-representing chain systems over a ring whose only unit is `1`
-(`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting`) applies with no
-further hypothesis.
+The boundaries of the Latour cells of index $`1` are collared already
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one)}`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`),
+so for a Morse function with all indices at most two every boundary is collared, and the existence
+theorem for representing chain systems over a ring whose only unit is $`1`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting)}`IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting`)
+applies with no further hypothesis.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two`: the boundary of an index-two
-  Latour cell is collared.
-* `exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two`: representing twisting
-  and cell chain systems exist when every index is at most two.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two)}`isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two`:
+  the boundary of an index-two Latour cell is collared.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two)}`exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two`:
+  representing twisting and cell chain systems exist when every index is at most two.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7 (the Latour cells
   are manifolds with corners, and their fundamental chains).
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Ann. of Math. (2) **75** (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Ann. of Math. (2) *75* (1962),
   331–341 (the collaring theorem).
 -/
 
@@ -85,12 +89,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
 
 include h hf hc hdense in
-/-- **The boundary of an index-two Latour cell is collared.** Under the Morse–Smale condition, for
-levels avoiding the critical values and dense between them, the boundary `∂Ū(x)` of the Latour cell
-of a critical point `x` of index `2` has a collar: an open embedding `∂Ū(x) × [0, 1) → Ū(x)` which
-is the inclusion at depth `0`. This is the collar hypothesis of
-`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units` for the critical points of
-index `2`. -/
+/-- *The boundary of an index-two Latour cell is collared.* Under the Morse–Smale condition, for
+levels avoiding the critical values and dense between them, the boundary $`\partial \bar{U}(x)` of
+the Latour cell of a critical point {lean}`x` of index $`2` has a collar: an open embedding
+$`\partial \bar{U}(x) \times [0, 1) \to \bar{U}(x)` which is the inclusion at depth $`0`. This is
+the collar hypothesis of {name}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`
+for the critical points of index $`2`. -/
 theorem isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f} (hx : manifoldMorseIndex 𝓘(ℝ, E) f x = 2) :
     IsCollared (Subtype.val : hX.morseLatourCellBoundary c x → hX.morseLatourCell c x) := by
@@ -137,15 +141,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
 
 include h hf hc hdense in
-/-- **Representing twisting and cell chain systems in index at most two.** Suppose that every
-critical point has Morse index at most two, as for every Morse function on a surface, and let `k`
-be a commutative ring whose only unit is `1`, such as `ZMod 2`. Then some twisting chain system on
+/-- *Representing twisting and cell chain systems in index at most two.* Suppose that every critical
+point has Morse index at most two, as for every Morse function on a surface, and let {lean}`k` be a
+commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`. Then some twisting chain system on
 the trajectory spaces represents their fundamental classes relative to the boundaries, and some cell
 chain system over it represents the fundamental classes of the Latour cells relative to their
-boundaries: the boundaries are manifolds of dimension `ind x - 1`
-(`IsMorseSmale.nonempty_chartedSpace_morseLatourCellBoundary`), collared in index one
-(`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`) and in index two
-(`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two`). -/
+boundaries: the boundaries are manifolds of dimension $`\operatorname{ind}(x) - 1`
+({name}`IsMorseSmale.nonempty_chartedSpace_morseLatourCellBoundary`), collared in index one
+({name}`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_one`) and in index
+two ({name}`IsMorseSmale.isCollared_morseLatourCellBoundary_of_manifoldMorseIndex_eq_two`). -/
 theorem exists_isRepresenting_and_exists_cellChainSystem_isRepresenting_of_le_two [Countable ι]
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] (k : Type) [CommRing k] [Subsingleton kˣ]
     (hind : ∀ x : criticalPoints 𝓘(ℝ, E) f, manifoldMorseIndex 𝓘(ℝ, E) f x ≤ 2) :

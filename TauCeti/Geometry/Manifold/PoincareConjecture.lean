@@ -15,85 +15,93 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.Noncompact
 import TauCeti.AlgebraicTopology.Singular.Sphere
 import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological properties forced by homotopy equivalence to a sphere
 
-In `Mathlib.Geometry.Manifold.PoincareConjecture`, the smooth `n`-dimensional Poincaré statement
-`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` asks whether every Hausdorff smooth
-`n`-manifold `M` without boundary equipped with a homotopy equivalence `M ≃ₕ 𝕊ⁿ` is diffeomorphic
-to `𝕊ⁿ`; neither compactness, second countability, nor simple connectedness of `M` is assumed a
-priori.
+In {module}`Mathlib.Geometry.Manifold.PoincareConjecture`, the smooth $`n`-dimensional Poincaré
+statement {name}`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere` for $`M` and $`n` asks
+whether every Hausdorff smooth $`n`-manifold $`M` without boundary equipped with a homotopy
+equivalence $`M \simeq_{h} \mathbb{S}^n` is diffeomorphic to $`\mathbb{S}^n`; neither compactness,
+second countability, nor simple connectedness of $`M` is assumed a priori.
 
 Combined with the sphere homotopy-equivalence connectivity results in
-`TauCeti.AlgebraicTopology.Sphere.SimplyConnected`, this file proves that a homotopy equivalence
-`e : M ≃ₕ S` from a Hausdorff topological `n`-manifold `M` without boundary to the unit sphere `S`
-of an `(n + 1)`-dimensional real normed space automatically forces the closed-manifold hypotheses:
+{module}`TauCeti.AlgebraicTopology.Sphere.SimplyConnected`, this file proves that a homotopy
+equivalence $`e \colon M \simeq_{h} S` from a Hausdorff topological $`n`-manifold $`M` without
+boundary to the unit sphere $`S` of an $`(n + 1)`-dimensional real normed space automatically forces
+the closed-manifold hypotheses:
 
-* **Dimension zero:** both `M` and `S⁰` are discrete, so `e` upgrades to a homeomorphism onto the
-  two-point sphere (`ContinuousMap.HomotopyEquiv.toHomeomorphOfSphereZero`), which supplies the
-  `n = 0` case of compactness.
-* **Compactness and second countability (all `n : ℕ`):** for `n = d + 1`, `M` is path connected and
-  `H_{d+1}(M; ℤ) ≅ H_{d+1}(S^{d+1}; ℤ) ≅ ℤ` is nontrivial, whereas Hatcher's Proposition 3.29
-  (`TauCeti.compactSpace_of_nontrivial_singularHomology`) forces any preconnected Hausdorff
-  `(d + 1)`-manifold with nontrivial top singular homology to be compact; hence `M` is compact
-  (`ContinuousMap.HomotopyEquiv.compactSpace_of_sphere`) and second countable
-  (`ContinuousMap.HomotopyEquiv.secondCountableTopology_of_sphere`).
+* *Dimension zero:* both $`M` and $`S^0` are discrete, so $`e` upgrades to a homeomorphism onto the
+  two-point sphere ({forward}`ContinuousMap.HomotopyEquiv.toHomeomorphOfSphereZero`), which supplies
+  the $`n = 0` case of compactness.
+* *Compactness and second countability (all $`n : \mathbb{N}`):* for $`n = d + 1`, $`M` is path
+  connected and $`H_{d+1}(M; \mathbb{Z}) \cong H_{d+1}(S^{d+1}; \mathbb{Z}) \cong \mathbb{Z}` is
+  nontrivial, whereas Hatcher's Proposition 3.29
+  ({name}`TauCeti.compactSpace_of_nontrivial_singularHomology`) forces any preconnected Hausdorff
+  $`(d + 1)`-manifold with nontrivial top singular homology to be compact; hence $`M` is compact
+  ({forward}`ContinuousMap.HomotopyEquiv.compactSpace_of_sphere`) and second countable
+  ({forward}`ContinuousMap.HomotopyEquiv.secondCountableTopology_of_sphere`).
 
-Consequently, for `2 ≤ n`, proving `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` (or
-its topological counterpart `M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₜ 𝕊ⁿ)`) reduces to the closed simply connected
-case where `[CompactSpace M]`, `[SecondCountableTopology M]`, and `[SimplyConnectedSpace M]` are
-already available
-(`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_of_compactSpace_simplyConnectedSpace_imp`
+Consequently, for $`2 \le n`, proving {name}`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`
+for $`M` and $`n` (or its topological counterpart
+$`M \simeq_{h} \mathbb{S}^n \to \operatorname{Nonempty}(M \simeq_{t} \mathbb{S}^n)`) reduces to the
+closed simply connected case where {name}`CompactSpace` $`M`, {name}`SecondCountableTopology` $`M`,
+and {name}`SimplyConnectedSpace` $`M` are already available
+({forward}`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_of_compactSpace_simplyConnectedSpace_imp`
 and
-`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_compactSpace_simplyConnectedSpace_imp`).
+{forward}`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_compactSpace_simplyConnectedSpace_imp`).
 
-The final section records non-vacuity and sharpness: no noncompact Hausdorff `n`-manifold is
-homotopy equivalent to `Sⁿ` (`TauCeti.isEmpty_homotopyEquiv_sphere_of_noncompactSpace`), and in
-particular `ℝⁿ⁺¹` is not homotopy equivalent to `Sⁿ⁺¹`
-(`TauCeti.isEmpty_homotopyEquiv_normedSpace_sphere`). By contrast, for a nontrivial real normed
-space `F`, the cylinder `sphere (0 : F) 1 × ℝ` is homotopy equivalent to `sphere (0 : F) 1` yet
-noncompact: when `dim F = n + 1`, its manifold dimension is `n + 1` rather than `n`, so
-`ContinuousMap.HomotopyEquiv.compactSpace_of_sphere` does not apply without matching the manifold
-and sphere dimensions.
+The final section records non-vacuity and sharpness: no noncompact Hausdorff $`n`-manifold is
+homotopy equivalent to $`S^n` ({forward}`TauCeti.isEmpty_homotopyEquiv_sphere_of_noncompactSpace`),
+and in particular $`\mathbb{R}^{n+1}` is not homotopy equivalent to $`S^{n+1}`
+({forward}`TauCeti.isEmpty_homotopyEquiv_normedSpace_sphere`). By contrast, for a nontrivial real
+normed space $`F`, the cylinder $`\operatorname{sphere}(0 : F, 1) \times \mathbb{R}` is homotopy
+equivalent to $`\operatorname{sphere}(0 : F, 1)` yet noncompact: when $`\dim F = n + 1`, its
+manifold dimension is $`n + 1` rather than $`n`, so
+{forward}`ContinuousMap.HomotopyEquiv.compactSpace_of_sphere` does not apply without matching the
+manifold and sphere dimensions.
 
-For `1 ≤ n`, both statements are moreover equivalent to their restrictions to compact, path
+For $`1 \le n`, both statements are moreover equivalent to their restrictions to compact, path
 connected, second countable manifolds
-(`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_one_le` and
-`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_one_le`), and for
-`2 ≤ n` to their restrictions to compact, simply connected, second countable manifolds
-(`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_two_le` and
-`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_two_le`).
+({forward}`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_one_le` and
+{forward}`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_one_le`),
+and for $`2 \le n` to their restrictions to compact, simply connected, second countable manifolds
+({forward}`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_two_le` and
+{forward}`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_two_le`).
 
 ## Main definitions and results
 
-* `ContinuousMap.HomotopyEquiv.toHomeomorphOfSphereZero`: upgrades a homotopy equivalence from a
-  `0`-manifold to `S⁰` to a homeomorphism.
-* `ContinuousMap.HomotopyEquiv.compactSpace_of_topCatSphere`,
-  `ContinuousMap.HomotopyEquiv.compactSpace_of_sphere`, and
-  `ContinuousMap.HomotopyEquiv.secondCountableTopology_of_sphere`: compactness and second
-  countability of a Hausdorff `n`-manifold without boundary homotopy equivalent to `Sⁿ`.
-* `ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_of_compactSpace_simplyConnectedSpace_imp`
+* {forward}`ContinuousMap.HomotopyEquiv.toHomeomorphOfSphereZero`: upgrades a homotopy equivalence
+  from a $`0`-manifold to $`S^0` to a homeomorphism.
+* {forward}`ContinuousMap.HomotopyEquiv.compactSpace_of_topCatSphere`,
+  {forward}`ContinuousMap.HomotopyEquiv.compactSpace_of_sphere`, and
+  {forward}`ContinuousMap.HomotopyEquiv.secondCountableTopology_of_sphere`: compactness and second
+  countability of a Hausdorff $`n`-manifold without boundary homotopy equivalent to $`S^n`.
+* {forward}`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_of_compactSpace_simplyConnectedSpace_imp`
   and
-  `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_compactSpace_simplyConnectedSpace_imp`:
-  reduction of the smooth and topological Poincaré statements for `2 ≤ n` to compact, second
+  {forward}`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_compactSpace_simplyConnectedSpace_imp`:
+  reduction of the smooth and topological Poincaré statements for $`2 \le n` to compact, second
   countable, simply connected manifolds.
-* `ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_one_le`,
-  `ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_two_le`,
-  `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_one_le`, and
-  `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_two_le`: the
-  corresponding equivalences with the restricted statements.
-* `TauCeti.isEmpty_homotopyEquiv_sphere_of_noncompactSpace`,
-  `TauCeti.isEmpty_homotopyEquiv_normedSpace_sphere`, and
-  `TauCeti.isEmpty_homotopyEquiv_euclideanSpace_sphere`: nonexistence of homotopy equivalences from
-  noncompact `n`-manifolds (and `(n + 1)`-dimensional normed/Euclidean spaces) to spheres of the
-  same dimension.
-* `TauCeti.isEmpty_homotopyEquiv_sphere_of_isOpen_ne_univ`: no proper open subset of a
-  preconnected Hausdorff `n`-manifold is homotopy equivalent to `Sⁿ`.
+* {forward}`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_one_le`,
+  {forward}`ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_two_le`,
+  {forward}`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_one_le`,
+  and
+  {forward}`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_two_le`:
+  the corresponding equivalences with the restricted statements.
+* {forward}`TauCeti.isEmpty_homotopyEquiv_sphere_of_noncompactSpace`,
+  {forward}`TauCeti.isEmpty_homotopyEquiv_normedSpace_sphere`, and
+  {forward}`TauCeti.isEmpty_homotopyEquiv_euclideanSpace_sphere`: nonexistence of homotopy
+  equivalences from noncompact $`n`-manifolds (and $`(n + 1)`-dimensional normed/Euclidean spaces)
+  to spheres of the same dimension.
+* {forward}`TauCeti.isEmpty_homotopyEquiv_sphere_of_isOpen_ne_univ`: no proper open subset of a
+  preconnected Hausdorff $`n`-manifold is homotopy equivalent to $`S^n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Proposition 3.29, p. 239.
 -/
 
@@ -112,10 +120,10 @@ variable {M : Type*} [TopologicalSpace M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Zero-dimensional topological Poincaré theorem.** Upgrade a homotopy equivalence
-`e : M ≃ₕ sphere (0 : F) 1` from a `0`-dimensional manifold `M` to the unit sphere `S⁰` of a
-`1`-dimensional real normed space to a homeomorphism with the same underlying forward and inverse
-maps. -/
+/-- *Zero-dimensional topological Poincaré theorem.* Upgrade a homotopy equivalence
+{lean}`e : M ≃ₕ sphere (0 : F) 1` from a $`0`-dimensional manifold {lean}`M` to the unit sphere
+$`S^0` of a $`1`-dimensional real normed space to a homeomorphism with the same underlying forward
+and inverse maps. -/
 def toHomeomorphOfSphereZero (e : M ≃ₕ sphere (0 : F) 1) (hE : finrank ℝ E = 0)
     (hF : finrank ℝ F = 1) : M ≃ₜ sphere (0 : F) 1 :=
   have : Subsingleton E := (Module.finrank_eq_zero_iff_of_free ℝ E).1 hE
@@ -154,9 +162,9 @@ section Compactness
 variable {M : Type u} [TopologicalSpace M] [T2Space M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- **A Hausdorff `n`-manifold homotopy equivalent to `TopCat.sphere n` is compact.** If `M` is a
-Hausdorff space modelled on an `n`-dimensional real normed space, any homotopy equivalence
-`M ≃ₕ TopCat.sphere n` forces `CompactSpace M`. -/
+/-- *A Hausdorff {lean}`n`-manifold homotopy equivalent to {lean}`TopCat.sphere n` is compact.* If
+{lean}`M` is a Hausdorff space modelled on an {lean}`n`-dimensional real normed space, any homotopy
+equivalence {lean}`M ≃ₕ TopCat.sphere n` forces {lean}`CompactSpace M`. -/
 theorem compactSpace_of_topCatSphere {n : ℕ} (e : M ≃ₕ TopCat.sphere.{u} n)
     (hE : finrank ℝ E = n) : CompactSpace M := by
   cases n with
@@ -178,21 +186,24 @@ theorem compactSpace_of_topCatSphere {n : ℕ} (e : M ≃ₕ TopCat.sphere.{u} n
     have := iso.toLinearEquiv.toEquiv.nontrivial
     exact TauCeti.compactSpace_of_nontrivial_singularHomology Z hE le_rfl
 
-/-- **A Hausdorff `n`-manifold homotopy equivalent to an `n`-sphere is compact.** If `M` is a
-Hausdorff space modelled on an `n`-dimensional real normed space and `F` has dimension `n + 1`,
-any homotopy equivalence `M ≃ₕ sphere (0 : F) 1` forces `CompactSpace M`. -/
+/-- *A Hausdorff {lean}`n`-manifold homotopy equivalent to an {lean}`n`-sphere is compact.* If
+{lean}`M` is a Hausdorff space modelled on an {lean}`n`-dimensional real normed space and {lean}`F`
+has dimension $`n + 1`, any homotopy equivalence {lean}`M ≃ₕ sphere (0 : F) 1` forces
+{lean}`CompactSpace M`. -/
 theorem compactSpace_of_sphere {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
     (e : M ≃ₕ sphere (0 : F) 1) (hE : finrank ℝ E = n) (hF : finrank ℝ F = n + 1) :
     CompactSpace M :=
   (e.topCatSphere hF).compactSpace_of_topCatSphere hE
 
-/-- A Hausdorff `n`-manifold homotopy equivalent to the Euclidean `n`-sphere is compact. -/
+/-- A Hausdorff {lean}`n`-manifold homotopy equivalent to the Euclidean {lean}`n`-sphere is compact.
+-/
 theorem compactSpace_of_sphere_euclideanSpace {n : ℕ}
     (e : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (hE : finrank ℝ E = n) :
     CompactSpace M :=
   e.compactSpace_of_sphere hE finrank_euclideanSpace_fin
 
-/-- **A Hausdorff `n`-manifold homotopy equivalent to an `n`-sphere is second countable.** -/
+/-- *A Hausdorff {lean}`n`-manifold homotopy equivalent to an {lean}`n`-sphere is second countable.*
+-/
 theorem secondCountableTopology_of_sphere {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {n : ℕ} (e : M ≃ₕ sphere (0 : F) 1) (hE : finrank ℝ E = n) (hF : finrank ℝ F = n + 1) :
     SecondCountableTopology M := by
@@ -203,10 +214,10 @@ end Compactness
 
 section Reduction
 
-/-- **Reduction of the smooth Poincaré statement to closed simply connected manifolds (`2 ≤ n`).**
-For `2 ≤ n`, `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` holds once the
-diffeomorphism exists under the additional assumptions `[CompactSpace M]`,
-`[SecondCountableTopology M]`, and `[SimplyConnectedSpace M]`. -/
+/-- *Reduction of the smooth Poincaré statement to closed simply connected manifolds ($`2 \le n`).*
+For $`2 \le n`, {lean}`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` holds once the
+diffeomorphism exists under the additional assumptions {lean}`[CompactSpace M]`,
+{lean}`[SecondCountableTopology M]`, and {lean}`[SimplyConnectedSpace M]`. -/
 theorem nonemptyDiffeomorphSphere_of_compactSpace_simplyConnectedSpace_imp
     {M : Type*} [TopologicalSpace M] [T2Space M] {n : ℕ} (hn : 2 ≤ n)
     (h : ∀ [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]
@@ -220,10 +231,11 @@ theorem nonemptyDiffeomorphSphere_of_compactSpace_simplyConnectedSpace_imp
   have := e.simplyConnectedSpace_of_sphere_euclideanSpace hn
   exact h e
 
-/-- **Reduction of the topological Poincaré statement to closed simply connected manifolds
-(`2 ≤ n`).** If a Hausdorff `n`-manifold `M` with `2 ≤ n` is homotopy equivalent to the unit sphere
-`S` of an `(n + 1)`-dimensional real normed space, `Nonempty (M ≃ₜ S)` holds once it holds under
-`[CompactSpace M]`, `[SecondCountableTopology M]`, and `[SimplyConnectedSpace M]`. -/
+/-- *Reduction of the topological Poincaré statement to closed simply connected manifolds
+($`2 \le n`).* If a Hausdorff {lean}`n`-manifold {lean}`M` with $`2 \le n` is homotopy equivalent to
+the unit sphere $`S` of an $`(n + 1)`-dimensional real normed space,
+$`\operatorname{Nonempty}(M \simeq_{t} S)` holds once it holds under {lean}`[CompactSpace M]`,
+{lean}`[SecondCountableTopology M]`, and {lean}`[SimplyConnectedSpace M]`. -/
 theorem nonempty_homeomorph_sphere_of_compactSpace_simplyConnectedSpace_imp
     {M : Type*} [TopologicalSpace M] [T2Space M] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {F : Type*}
@@ -238,9 +250,9 @@ theorem nonempty_homeomorph_sphere_of_compactSpace_simplyConnectedSpace_imp
     (by exact_mod_cast (lt_rank_of_lt_finrank (n := 2) (by lia))) zero_le_one
   exact h
 
-/-- For `1 ≤ n`, Mathlib's smooth Poincaré statement
-`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` is equivalent to the same statement
-restricted to compact path-connected second-countable smooth `n`-manifolds. -/
+/-- For $`1 \le n`, Mathlib's smooth Poincaré statement
+{lean}`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` is equivalent to the same
+statement restricted to compact path-connected second-countable smooth {lean}`n`-manifolds. -/
 theorem nonemptyDiffeomorphSphere_iff_of_one_le (M : Type*) [TopologicalSpace M] [T2Space M]
     {n : ℕ} (hn : 1 ≤ n) :
     NonemptyDiffeomorphSphere M n ↔
@@ -259,9 +271,9 @@ theorem nonemptyDiffeomorphSphere_iff_of_one_le (M : Type*) [TopologicalSpace M]
       finrank_euclideanSpace_fin
     exact h c hm e
 
-/-- For `2 ≤ n`, Mathlib's smooth Poincaré statement
-`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` is equivalent to the same statement
-restricted to compact simply connected second-countable smooth `n`-manifolds. -/
+/-- For $`2 \le n`, Mathlib's smooth Poincaré statement
+{lean}`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n` is equivalent to the same
+statement restricted to compact simply connected second-countable smooth {lean}`n`-manifolds. -/
 theorem nonemptyDiffeomorphSphere_iff_of_two_le (M : Type*) [TopologicalSpace M] [T2Space M]
     {n : ℕ} (hn : 2 ≤ n) :
     NonemptyDiffeomorphSphere M n ↔
@@ -273,9 +285,9 @@ theorem nonemptyDiffeomorphSphere_iff_of_two_le (M : Type*) [TopologicalSpace M]
     nonemptyDiffeomorphSphere_of_compactSpace_simplyConnectedSpace_imp hn fun e ↦
       h inferInstance inferInstance e⟩
 
-/-- For `1 ≤ n`, the topological generalized Poincaré statement on a Hausdorff `n`-manifold `M`
-(homotopy equivalence to `Sⁿ` implies homeomorphism to `Sⁿ`) is equivalent to the same statement
-assuming `M` is compact, path-connected, and second countable. -/
+/-- For $`1 \le n`, the topological generalized Poincaré statement on a Hausdorff {lean}`n`-manifold
+{lean}`M` (homotopy equivalence to $`S^n` implies homeomorphism to $`S^n`) is equivalent to the same
+statement assuming {lean}`M` is compact, path-connected, and second countable. -/
 theorem nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_one_le (M : Type*)
     [TopologicalSpace M] [T2Space M] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [ChartedSpace E M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
@@ -293,9 +305,9 @@ theorem nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_one_le (M : Type*)
     have := e.secondCountableTopology_of_sphere hE hF
     exact h e
 
-/-- For `2 ≤ n`, the topological generalized Poincaré statement on a Hausdorff `n`-manifold `M`
-(homotopy equivalence to `Sⁿ` implies homeomorphism to `Sⁿ`) is equivalent to the same statement
-assuming `M` is compact, second countable, and simply connected. -/
+/-- For $`2 \le n`, the topological generalized Poincaré statement on a Hausdorff {lean}`n`-manifold
+{lean}`M` (homotopy equivalence to $`S^n` implies homeomorphism to $`S^n`) is equivalent to the same
+statement assuming {lean}`M` is compact, second countable, and simply connected. -/
 theorem nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_two_le (M : Type*)
     [TopologicalSpace M] [T2Space M] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [ChartedSpace E M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
@@ -313,7 +325,7 @@ end ContinuousMap.HomotopyEquiv
 
 namespace TauCeti
 
-/-- **No noncompact Hausdorff `n`-manifold is homotopy equivalent to `Sⁿ`.** -/
+/-- *No noncompact Hausdorff {lean}`n`-manifold is homotopy equivalent to $`S^n`.* -/
 theorem isEmpty_homotopyEquiv_sphere_of_noncompactSpace {M : Type*} [TopologicalSpace M]
     [T2Space M] [NoncompactSpace M] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -321,9 +333,9 @@ theorem isEmpty_homotopyEquiv_sphere_of_noncompactSpace {M : Type*} [Topological
     IsEmpty (M ≃ₕ sphere (0 : F) 1) :=
   ⟨fun e ↦ not_compactSpace_iff.2 ‹_› (e.compactSpace_of_sphere hE hF)⟩
 
-/-- **A positive-dimensional real normed space is not homotopy equivalent to the sphere of the same
-dimension.** When `finrank ℝ E = n + 1` and `finrank ℝ F = n + 2`, no homotopy equivalence
-`E ≃ₕ sphere (0 : F) 1` exists. -/
+/-- *A positive-dimensional real normed space is not homotopy equivalent to the sphere of the same
+dimension.* When {lean}`finrank ℝ E = n + 1` and {lean}`finrank ℝ F = n + 2`, no homotopy
+equivalence {lean}`E ≃ₕ sphere (0 : F) 1` exists. -/
 theorem isEmpty_homotopyEquiv_normedSpace_sphere {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
     (hE : finrank ℝ E = n + 1) (hF : finrank ℝ F = n + 2) :
@@ -332,14 +344,14 @@ theorem isEmpty_homotopyEquiv_normedSpace_sphere {E : Type*} [NormedAddCommGroup
   have : Nontrivial E := Module.nontrivial_of_finrank_eq_succ hE
   exact isEmpty_homotopyEquiv_sphere_of_noncompactSpace hE hF
 
-/-- Euclidean space `ℝⁿ⁺¹` is not homotopy equivalent to `Sⁿ⁺¹`. -/
+/-- Euclidean space $`\mathbb{R}^{n+1}` is not homotopy equivalent to $`S^{n+1}`. -/
 theorem isEmpty_homotopyEquiv_euclideanSpace_sphere (n : ℕ) :
     IsEmpty (EuclideanSpace ℝ (Fin (n + 1)) ≃ₕ
       sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) :=
   isEmpty_homotopyEquiv_normedSpace_sphere finrank_euclideanSpace_fin finrank_euclideanSpace_fin
 
-/-- **No proper open subset of a preconnected Hausdorff `n`-manifold is homotopy equivalent to
-`Sⁿ`.** -/
+/-- *No proper open subset of a preconnected Hausdorff {lean}`n`-manifold is homotopy equivalent to
+$`S^n`.* -/
 theorem isEmpty_homotopyEquiv_sphere_of_isOpen_ne_univ {M : Type*} [TopologicalSpace M] [T2Space M]
     [PreconnectedSpace M] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E M] {F : Type*} [NormedAddCommGroup F]

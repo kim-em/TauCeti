@@ -8,53 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 public import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 public import Mathlib.Geometry.Manifold.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The submersion normal form of a scalar function at a regular point
 
-Let `f : M → ℝ` be a function on a boundaryless manifold modelled on a finite-dimensional real
-space `E`, and let `x` be a regular point of `f`. Write
+Let $`f : M \to \mathbb{R}` be a function on a boundaryless manifold modelled on a
+finite-dimensional real space $`E`, and let $`x` be a regular point of $`f`. Write
 
-`D = fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)`
+$`D = \operatorname{fderiv}(\mathbb{R}, f \circ (\operatorname{extChartAt}(I, x))^{-1}, \operatorname{extChartAt}(I, x, x))`
 
-for the derivative of `f` in the preferred extended chart at `x`, `P` for the chosen projection of
-`E` onto `ker D`, and `L = D.implicitCoordEquiv : E ≃L[ℝ] ℝ × ker D`, `L v = (D v, P v)`.
-The implicit-function chart `Φ y = (f ((extChartAt I x).symm y) - f x, P (y - extChartAt I x x))`
-of `f - f x`, restricted to the preferred chart target and to the neighbourhood where its
-derivative stays invertible, and followed by `L⁻¹`, gives the chart
-`TauCeti.scalarSubmersionChartAt` of `M` around `x`. Its extended coordinates are
+for the derivative of $`f` in the preferred extended chart at $`x`, $`P` for the chosen projection
+of $`E` onto $`\ker D`, and $`L` = {name}`ContinuousLinearMap.implicitCoordEquiv` of $`D`, a
+continuous $`\mathbb{R}`-linear equivalence from $`E` to $`\mathbb{R} \times \ker D`,
+$`L(v) = (D(v), P(v))`. The implicit-function chart
+$`\Phi(y) = (f((\operatorname{extChartAt}(I, x))^{-1}(y)) - f(x), P(y - \operatorname{extChartAt}(I, x, x)))`
+of $`f - f(x)`, restricted to the preferred chart target and to the neighbourhood where its
+derivative stays invertible, and followed by $`L^{-1}`, gives the chart
+{forward}`TauCeti.scalarSubmersionChartAt` of $`M` around $`x`. Its extended coordinates are
 
-`w ↦ L⁻¹ (f w - f x, P (extChartAt I x w - extChartAt I x x))`
+$`w \mapsto L^{-1}(f(w) - f(x), P(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)))`
 
-(`TauCeti.scalarSubmersionChartAt_extend_apply`), so that `f` reads as `v ↦ D v + f x` in these
-coordinates (`TauCeti.apply_scalarSubmersionChartAt_extend_symm`). With the chart `t ↦ t - f x` of
-`ℝ`, this is the projection `Prod.fst ∘ L`: if `f` is `C^n` near `x`, `1 ≤ n`, then `f` is a `C^n`
-submersion at `x` with complement `ker D` (`TauCeti.IsRegularPoint.isSubmersionAtOfComplement`).
+({forward}`TauCeti.scalarSubmersionChartAt_extend_apply`), so that $`f` reads as
+$`v \mapsto D v + f x` in these coordinates
+({forward}`TauCeti.apply_scalarSubmersionChartAt_extend_symm`). With the chart $`t \mapsto t - f x`
+of $`\mathbb{R}`, this is the projection {forward_lean}`Prod.fst ∘ L`: if $`f` is $`C^n` near $`x`,
+$`1 \le n`, then $`f` is a $`C^n` submersion at $`x` with complement $`\ker D`
+({forward}`TauCeti.IsRegularPoint.isSubmersionAtOfComplement`).
 
-On a regular level `f⁻¹(c)` the second coordinate is all that remains: the chart restricts on the
-level to the preferred level chart `TauCeti.regularLevelChartAt`, built from the same `D`,
-`P` and implicit-function chart, followed by the inverse of the same identification
-`K : ker D ≃ (Fin (dim E - 1) → ℝ)` (`TauCeti.scalarSubmersionChartAt_extend_coe`), and the two
-charts have the same domain on the level (`TauCeti.preimage_coe_scalarSubmersionChartAt_source`).
-Charts of the sublevels `{f ≤ c}` adapted to their boundary level `f⁻¹(c)` are read off from this
-comparison.
+On a regular level $`f^{-1}(c)` the second coordinate is all that remains: the chart restricts on
+the level to the preferred level chart {name}`TauCeti.regularLevelChartAt`, built from the same
+$`D`, $`P` and implicit-function chart, followed by the inverse of the same identification
+$`K : \ker D \simeq (\operatorname{Fin}(\dim E - 1) \to \mathbb{R})`
+({forward}`TauCeti.scalarSubmersionChartAt_extend_coe`), and the two charts have the same domain on
+the level ({forward}`TauCeti.preimage_coe_scalarSubmersionChartAt_source`). Charts of the sublevels
+$`\{f \le c\}` adapted to their boundary level $`f^{-1}(c)` are read off from this comparison.
 
 ## Main declarations
 
-* `TauCeti.scalarSubmersionChartAt`: the submersion chart of `f` at a regular point.
-* `TauCeti.scalarSubmersionChartAt_source`, `TauCeti.scalarSubmersionChartAt_extend_apply`,
-  `TauCeti.scalarSubmersionChartAt_extend_symm_apply` and
-  `TauCeti.mem_scalarSubmersionChartAt_extend_target_iff`: the chart formulas.
-* `TauCeti.scalarSubmersionChartAt_mem_maximalAtlas`: the chart is a `C^n` chart of `M`.
-* `TauCeti.IsRegularPoint.isSubmersionAtOfComplement`: `f` is a `C^n` submersion at `x` with
-  complement `ker D`.
-* `TauCeti.scalarSubmersionChartAt_extend_coe` and
-  `TauCeti.preimage_coe_scalarSubmersionChartAt_source`: on a regular level, the chart is the
-  preferred level chart.
+* {forward}`TauCeti.scalarSubmersionChartAt`: the submersion chart of $`f` at a regular point.
+* {forward}`TauCeti.scalarSubmersionChartAt_source`,
+  {forward}`TauCeti.scalarSubmersionChartAt_extend_apply`,
+  {forward}`TauCeti.scalarSubmersionChartAt_extend_symm_apply` and
+  {forward}`TauCeti.mem_scalarSubmersionChartAt_extend_target_iff`: the chart formulas.
+* {forward}`TauCeti.scalarSubmersionChartAt_mem_maximalAtlas`: the chart is a $`C^n` chart of $`M`.
+* {forward}`TauCeti.IsRegularPoint.isSubmersionAtOfComplement`: $`f` is a $`C^n` submersion at $`x`
+  with complement $`\ker D`.
+* {forward}`TauCeti.scalarSubmersionChartAt_extend_coe` and
+  {forward}`TauCeti.preimage_coe_scalarSubmersionChartAt_source`: on a regular level, the chart is
+  the preferred level chart.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 4 (the rank theorem for submersions) and Corollary 5.14.
 -/
 
@@ -76,8 +84,8 @@ private theorem closedComplemented_ker [FiniteDimensional ℝ E] (x : M) :
 
 variable [I.Boundaryless]
 
-/-- The equation `f - f x` read in the preferred extended chart at `x` has strict derivative the
-preferred-chart derivative of `f`. -/
+/-- The equation $`f - f(x)` read in the preferred extended chart at {lean}`x` has strict derivative
+the preferred-chart derivative of {lean}`f`. -/
 private theorem hasStrictFDerivAt_coord (hf : ContMDiffAt I 𝓘(ℝ) 1 f x) :
     HasStrictFDerivAt (fun y ↦ f ((extChartAt I x).symm y) - f x)
       (fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)) (extChartAt I x x) :=
@@ -89,8 +97,9 @@ private theorem range_eq_top (hx : IsRegularPoint I 𝓘(ℝ) f x) :
 
 variable [FiniteDimensional ℝ E] (hf : ContMDiffAt I 𝓘(ℝ) 1 f x) (hx : IsRegularPoint I 𝓘(ℝ) f x)
 
-/-- The implicit-function chart `y ↦ (f ((extChartAt I x).symm y) - f x, P (y - extChartAt I x x))`
-of `f - f x` in the preferred extended chart at `x`. -/
+/-- The implicit-function chart
+$`y \mapsto (f((\operatorname{extChartAt}(I, x))^{-1}(y)) - f(x), P(y - \operatorname{extChartAt}(I, x, x)))`
+of $`f - f(x)` in the preferred extended chart at {lean}`x`. -/
 private noncomputable abbrev implicitChart :
     OpenPartialHomeomorph E
       (ℝ × (fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)).ker) :=
@@ -112,18 +121,18 @@ target. -/
 private theorem domain_subset : domain hf hx ⊆ I.symm ⁻¹' (chartAt H x).target :=
   fun _ hp ↦ ((extChartAt_target (I := I) x).subset hp.1.2).1
 
-/-- The derivative `L v = (D v, P v)` of the implicit-function chart at the base point. -/
+/-- The derivative $`L(v) = (D(v), P(v))` of the implicit-function chart at the base point. -/
 private noncomputable abbrev coordEquiv :
     E ≃L[ℝ] ℝ × (fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)).ker :=
   (fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)).implicitCoordEquiv (range_eq_top hx)
     (closedComplemented_ker x)
 
-/-- The implicit-function chart on its domain, followed by `L⁻¹`, as a chart of `E`. -/
+/-- The implicit-function chart on its domain, followed by $`L^{-1}`, as a chart of {lean}`E`. -/
 private noncomputable abbrev coordChart : OpenPartialHomeomorph E E :=
   ((implicitChart hf hx).restrOpen (domain hf hx) (isOpen_domain hf hx)).transHomeomorph
     (coordEquiv hx).symm.toHomeomorph
 
-/-- The submersion chart on the self-modelled copy of `M`. -/
+/-- The submersion chart on the self-modelled copy of {lean}`M`. -/
 private noncomputable abbrev modelChart : OpenPartialHomeomorph (BoundarylessModel I M) E :=
   (chartAt E (BoundarylessModel.homeomorph I M x)).trans (coordChart hf hx)
 
@@ -176,7 +185,7 @@ private theorem mem_modelChart_target_iff (v : E) :
   -- the preferred chart target.
   exact and_iff_left_of_imp fun h ↦ domain_subset hf hx h.2
 
-/-- In the submersion chart, `f - f x` is the first coordinate of `L`. -/
+/-- In the submersion chart, $`f - f(x)` is the first coordinate of $`L`. -/
 private theorem apply_modelChart_symm {v : E} (hv : v ∈ (modelChart hf hx).target) :
     f ((BoundarylessModel.homeomorph I M).symm ((modelChart hf hx).symm v)) - f x =
       (coordEquiv hx v).1 := by
@@ -185,7 +194,7 @@ private theorem apply_modelChart_symm {v : E} (hv : v ∈ (modelChart hf hx).tar
     ((implicitChart hf hx).right_inv ((mem_modelChart_target_iff hf hx v).1 hv).1)
   rwa [(hasStrictFDerivAt_coord hf).implicitToOpenPartialHomeomorphOfComplemented_fst] at h
 
-/-- The submersion chart is `C^n` wherever `f` is. -/
+/-- The submersion chart is $`C^n` wherever {lean}`f` is. -/
 private theorem contMDiffAt_modelChart {n : ℕ∞ω} [IsManifold I n M] {y : BoundarylessModel I M}
     (hy : y ∈ (modelChart hf hx).source)
     (hfy : ContMDiffAt I 𝓘(ℝ) n f ((BoundarylessModel.homeomorph I M).symm y)) :
@@ -206,7 +215,7 @@ private theorem contMDiffAt_modelChart {n : ℕ∞ω} [IsManifold I n M] {y : Bo
   rw [OpenPartialHomeomorph.coe_trans]
   exact hcoord.comp y hchart
 
-/-- The inverse of the submersion chart is `C^n` wherever `f` is. -/
+/-- The inverse of the submersion chart is $`C^n` wherever {lean}`f` is. -/
 private theorem contMDiffAt_modelChart_symm {n : ℕ∞ω} [IsManifold I n M] {v : E}
     (hv : v ∈ (modelChart hf hx).target)
     (hfv : ContMDiffAt I 𝓘(ℝ) n f
@@ -235,8 +244,8 @@ private theorem contMDiffAt_modelChart_symm {n : ℕ∞ω} [IsManifold I n M] {v
   rw [OpenPartialHomeomorph.coe_trans_symm]
   exact hchart.comp v hcoord
 
-/-- The submersion chart, restricted to an open set on which `f` is `C^n`, is a chart of the `C^n`
-maximal atlas of the self-modelled copy of `M`. -/
+/-- The submersion chart, restricted to an open set on which {lean}`f` is $`C^n`, is a chart of the
+$`C^n` maximal atlas of the self-modelled copy of {lean}`M`. -/
 private theorem restrOpen_modelChart_mem_maximalAtlas {n : ℕ∞ω} [IsManifold I n M]
     {U : Set (BoundarylessModel I M)} (hU : IsOpen U)
     (hfU : ∀ y ∈ U, ContMDiffAt I 𝓘(ℝ) n f ((BoundarylessModel.homeomorph I M).symm y)) :
@@ -256,17 +265,19 @@ section Chart
 
 variable (hf : ContMDiffAt I 𝓘(ℝ) 1 f x) (hx : IsRegularPoint I 𝓘(ℝ) f x)
 
-/-- The submersion chart of a scalar function `f` at a regular point `x`. Writing `D` for the
-derivative of `f` in the preferred extended chart at `x`, `P` for the chosen projection onto
-`ker D` and `L v = (D v, P v)`, its extended coordinates are
-`w ↦ L⁻¹ (f w - f x, P (extChartAt I x w - extChartAt I x x))`
-(`TauCeti.scalarSubmersionChartAt_extend_apply`), in which `f` reads as `v ↦ D v + f x`. -/
+/-- The submersion chart of a scalar function {lean}`f` at a regular point {lean}`x`. Writing $`D`
+for the derivative of {lean}`f` in the preferred extended chart at {lean}`x`, $`P` for the chosen
+projection onto $`\ker D` and $`L(v) = (D(v), P(v))`, its extended coordinates are
+$`w \mapsto L^{-1}(f(w) - f(x), P(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)))`
+({forward}`TauCeti.scalarSubmersionChartAt_extend_apply`), in which {lean}`f` reads as
+$`v \mapsto D v + f x`. -/
 noncomputable def scalarSubmersionChartAt : OpenPartialHomeomorph M H :=
   BoundarylessModel.originalChart I (modelChart hf hx)
 
-/-- The extended coordinates of the submersion chart at `x`: a point `w` is read as
-`L⁻¹ (f w - f x, P (extChartAt I x w - extChartAt I x x))`, where `D` is the preferred-chart
-derivative of `f` at `x`, `P` the chosen projection onto `ker D` and `L v = (D v, P v)`. -/
+/-- The extended coordinates of the submersion chart at {lean}`x`: a point {lean}`w` is read as
+$`L^{-1}(f(w) - f(x), P(\operatorname{extChartAt}(I, x, w) - \operatorname{extChartAt}(I, x, x)))`,
+where $`D` is the preferred-chart derivative of {lean}`f` at {lean}`x`, $`P` the chosen projection
+onto $`\ker D` and $`L(v) = (D(v), P(v))`. -/
 theorem scalarSubmersionChartAt_extend_apply {w : M} (hw : w ∈ (chartAt H x).source) :
     (scalarSubmersionChartAt hf hx).extend I w =
       let D := fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)
@@ -279,9 +290,9 @@ theorem scalarSubmersionChartAt_extend_apply {w : M} (hw : w ∈ (chartAt H x).s
     HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented_apply,
     PartialEquiv.left_inv _ (by rwa [extChartAt_source])]
 
-/-- The source of the submersion chart at `x`: points of the preferred chart at `x` whose extended
-coordinates lie in the source of the implicit-function chart of `f - f x` and in the neighbourhood
-where its derivative stays invertible. -/
+/-- The source of the submersion chart at {lean}`x`: points of the preferred chart at {lean}`x`
+whose extended coordinates lie in the source of the implicit-function chart of $`f - f(x)` and in
+the neighbourhood where its derivative stays invertible. -/
 theorem scalarSubmersionChartAt_source :
     (scalarSubmersionChartAt hf hx).source =
       let D := fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)
@@ -301,21 +312,21 @@ theorem scalarSubmersionChartAt_source :
     (extChartAt I x).map_source (by rwa [extChartAt_source])
   simp only [domain, mem_inter_iff, hwt, and_true]
 
-/-- The point `x` lies in the source of its submersion chart. -/
+/-- The point {lean}`x` lies in the source of its submersion chart. -/
 theorem mem_scalarSubmersionChartAt_source : x ∈ (scalarSubmersionChartAt hf hx).source := by
   rw [scalarSubmersionChartAt_source]
   exact ⟨mem_chart_source H x,
     (hasStrictFDerivAt_coord hf).mem_implicitToOpenPartialHomeomorphOfComplemented_source _ _,
     (hasStrictFDerivAt_coord hf).mem_implicitCoordSource _ _⟩
 
-/-- The submersion chart at `x` is centred at `x`. -/
+/-- The submersion chart at {lean}`x` is centred at {lean}`x`. -/
 theorem scalarSubmersionChartAt_extend_self : (scalarSubmersionChartAt hf hx).extend I x = 0 := by
   rw [scalarSubmersionChartAt_extend_apply hf hx (mem_chart_source H x)]
   dsimp only
   rw [sub_self, sub_self, map_zero, Prod.mk_zero_zero, map_zero]
 
-/-- The inverse extended submersion chart at `x` is the inverse preferred extended chart of `M` at
-`x` applied to the inverse implicit-function chart of `f - f x`, after `L`. -/
+/-- The inverse extended submersion chart at {lean}`x` is the inverse preferred extended chart of
+{lean}`M` at {lean}`x` applied to the inverse implicit-function chart of $`f - f(x)`, after $`L`. -/
 theorem scalarSubmersionChartAt_extend_symm_apply (v : E) :
     ((scalarSubmersionChartAt hf hx).extend I).symm v =
       let D := fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)
@@ -329,9 +340,10 @@ theorem scalarSubmersionChartAt_extend_symm_apply (v : E) :
   rw [scalarSubmersionChartAt, BoundarylessModel.originalChart_extend_symm_apply,
     modelChart_symm_apply]
 
-/-- The target of the extended submersion chart at `x`: vectors `v` such that `L v` lies in the
-target of the implicit-function chart of `f - f x`, whose inverse lies in the preferred chart
-target and in the neighbourhood where the derivative of that chart stays invertible. -/
+/-- The target of the extended submersion chart at {lean}`x`: vectors {lean}`v` such that $`L(v)`
+lies in the target of the implicit-function chart of $`f - f(x)`, whose inverse lies in the
+preferred chart target and in the neighbourhood where the derivative of that chart stays invertible.
+-/
 theorem mem_scalarSubmersionChartAt_extend_target_iff (v : E) :
     v ∈ ((scalarSubmersionChartAt hf hx).extend I).target ↔
       let D := fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x)
@@ -352,8 +364,9 @@ theorem mem_scalarSubmersionChartAt_extend_target_iff (v : E) :
   exact and_iff_right_of_imp fun _ ↦
     (implicitChart hf hx).map_target hv
 
-/-- **The submersion normal form.** In the submersion chart at `x`, `f` reads as `v ↦ D v + f x`,
-where `D` is the derivative of `f` in the preferred extended chart at `x`. -/
+/-- *The submersion normal form.* In the submersion chart at {lean}`x`, {lean}`f` reads as
+$`v \mapsto D v + f x`, where $`D` is the derivative of {lean}`f` in the preferred extended chart at
+{lean}`x`. -/
 theorem apply_scalarSubmersionChartAt_extend_symm {v : E}
     (hv : v ∈ ((scalarSubmersionChartAt hf hx).extend I).target) :
     f (((scalarSubmersionChartAt hf hx).extend I).symm v) =
@@ -363,8 +376,8 @@ theorem apply_scalarSubmersionChartAt_extend_symm {v : E}
     ← sub_eq_iff_eq_add, apply_modelChart_symm hf hx hv,
     ContinuousLinearMap.implicitCoordEquiv_apply]
 
-/-- If `f` is `C^n` on the source of its submersion chart at `x`, then this chart belongs
-to the `C^n` maximal atlas of `M`. -/
+/-- If {lean}`f` is $`C^n` on the source of its submersion chart at {lean}`x`, then this chart
+belongs to the $`C^n` maximal atlas of {lean}`M`. -/
 theorem scalarSubmersionChartAt_mem_maximalAtlas {n : ℕ∞ω} [IsManifold I n M]
     (hfn : ∀ y ∈ (scalarSubmersionChartAt hf hx).source, ContMDiffAt I 𝓘(ℝ) n f y) :
     scalarSubmersionChartAt hf hx ∈ IsManifold.maximalAtlas I n M := by
@@ -378,11 +391,13 @@ theorem scalarSubmersionChartAt_mem_maximalAtlas {n : ℕ∞ω} [IsManifold I n 
   · exact (contMDiffAt_modelChart_symm hf hx hv
       (hfy _ ((modelChart hf hx).map_target hv))).contMDiffWithinAt
 
-/-- **A regular point of a scalar function is a submersion point.** If `f` is `C^n` near a regular
-point `x`, with `1 ≤ n`, then `f` is a `C^n` submersion at `x` with complement the kernel of the
-derivative `D` of `f` in the preferred extended chart at `x`. In the submersion chart at `x`,
-restricted to where `f` is `C^n`, and the chart `t ↦ t - f x` of `ℝ`, the map `f` is the
-projection `Prod.fst ∘ L`, where `L v = (D v, P v)` for the chosen projection `P` onto `ker D`. -/
+/-- *A regular point of a scalar function is a submersion point.* If {lean}`f` is $`C^n` near a
+regular point {lean}`x`, with $`1 \le n`, then {lean}`f` is a $`C^n` submersion at {lean}`x` with
+complement the kernel of the derivative $`D` of {lean}`f` in the preferred extended chart at
+{lean}`x`. In the submersion chart at {lean}`x`, restricted to where {lean}`f` is $`C^n`, and the
+chart $`t \mapsto t - f x` of $`\mathbb{R}`, the map {lean}`f` is the projection
+{forward_lean}`Prod.fst ∘ L`, where $`L(v) = (D(v), P(v))` for the chosen projection $`P` onto
+$`\ker D`. -/
 theorem IsRegularPoint.isSubmersionAtOfComplement {n : ℕ∞ω} [IsManifold I n M]
     (hx : IsRegularPoint I 𝓘(ℝ) f x) (hn : 1 ≤ n) (hfn : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) n f y) :
     Manifold.IsSubmersionAtOfComplement
@@ -415,8 +430,8 @@ theorem IsRegularPoint.isSubmersionAtOfComplement {n : ℕ∞ω} [IsManifold I n
 
 end Chart
 
-/-- For the height projection on `M × ℝ`, the submersion coordinates are just the
-preferred extended coordinates translated to put `p` at the origin. -/
+/-- For the height projection on $`M \times \mathbb{R}`, the submersion coordinates are just the
+preferred extended coordinates translated to put {lean}`p` at the origin. -/
 theorem scalarSubmersionChartAt_extend_snd {p w : M × ℝ}
     (hw : w ∈ (chartAt (ModelProd H ℝ) p).source) :
     (scalarSubmersionChartAt (I := I.prod 𝓘(ℝ)) contMDiffAt_snd (isRegularPoint_snd p)).extend
@@ -438,11 +453,13 @@ theorem scalarSubmersionChartAt_extend_snd {p w : M × ℝ}
 
 variable {c : ℝ} (hf : ∀ x, f x = c → ContMDiffAt I 𝓘(ℝ) 1 f x) (hreg : IsRegularValue I 𝓘(ℝ) f c)
 
-/-- **On a regular level, the submersion chart is the level chart.** At a point `x` of a regular
-level `f⁻¹(c)`, the extended submersion chart sends each point `w` of the level in the preferred
-chart at `x` to the kernel vector `K⁻¹ (regularLevelChartAt x w)` of the derivative `D` of
-`f` in the preferred extended chart at `x`, where `K : ker D ≃ (Fin (dim E - 1) → ℝ)` is the
-identification used by the level atlas. -/
+/-- *On a regular level, the submersion chart is the level chart.* At a point {lean}`x` of a regular
+level $`f^{-1}(c)`, the extended submersion chart sends each point {lean}`w` of the level in the
+preferred chart at {lean}`x` to the kernel vector
+$`K^{-1}(\operatorname{regularLevelChartAt}(x, w))` of the derivative $`D` of {lean}`f` in the
+preferred extended chart at {lean}`x`, where
+$`K : \ker D \simeq (\operatorname{Fin}(\dim E - 1) \to \mathbb{R})` is the identification used by
+the level atlas. -/
 theorem scalarSubmersionChartAt_extend_coe (x : {x : M // f x = c}) {w : {x : M // f x = c}}
     (hw : (w : M) ∈ (chartAt H (x : M)).source) :
     (scalarSubmersionChartAt (hf x x.property) (hreg.isRegularPoint x.property)).extend I w =
@@ -455,9 +472,9 @@ theorem scalarSubmersionChartAt_extend_coe (x : {x : M // f x = c}) {w : {x : M 
   rw [ContinuousLinearEquiv.symm_apply_apply, w.property, x.property, sub_self,
     ContinuousLinearMap.implicitCoordEquiv_symm_apply_zero_mk]
 
-/-- **On a regular level, the submersion chart and the level chart have the same domain.** A point
-of a regular level `f⁻¹(c)` lies in the source of the submersion chart at a point `x` of the level
-exactly when it lies in the source of the preferred level chart at `x`. -/
+/-- *On a regular level, the submersion chart and the level chart have the same domain.* A point of
+a regular level $`f^{-1}(c)` lies in the source of the submersion chart at a point {lean}`x` of the
+level exactly when it lies in the source of the preferred level chart at {lean}`x`. -/
 theorem preimage_coe_scalarSubmersionChartAt_source (x : {x : M // f x = c}) :
     Subtype.val ⁻¹' (scalarSubmersionChartAt (hf x x.property)
         (hreg.isRegularPoint x.property)).source =

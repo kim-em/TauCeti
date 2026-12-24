@@ -11,56 +11,61 @@ public import TauCeti.Geometry.Manifold.LinearSlice
 public import TauCeti.LinearAlgebra.ExtendByZero
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Normed.Module.Complemented
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable and unstable manifolds of an adapted pseudo-gradient
 
-Let `f` be a function on a compact boundaryless manifold `M` of dimension `n`, and `X` a
-pseudo-gradient field adapted to `f`. For every critical point `x` of index `k`, the stable set
-`W^s(x)` of the flow of `X` is flattened by charts of `M` onto a linear subspace of dimension
-`n - k` (`TauCeti.IsAdaptedPseudoGradient.exists_stableSet_chart`). These slice charts make
-`W^s(x)` a smooth manifold of dimension `n - k`, with the subspace topology and a smooth inclusion
-into `M`.
-When `f` is a Morse function, the same holds for the unstable set `W^u(x)`, in dimension `k`.
+Let $`f` be a function on a compact boundaryless manifold $`M` of dimension $`n`, and $`X` a
+pseudo-gradient field adapted to $`f`. For every critical point $`x` of index $`k`, the stable set
+$`W^s(x)` of the flow of $`X` is flattened by charts of $`M` onto a linear subspace of dimension
+$`n - k` ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_stableSet_chart`). These slice charts
+make $`W^s(x)` a smooth manifold of dimension $`n - k`, with the subspace topology and a smooth
+inclusion into $`M`. When $`f` is a Morse function, the same holds for the unstable set $`W^u(x)`,
+in dimension $`k`.
 
-The slice charts come from the local picture: near `x`, `W^s(x)` is a coordinate subspace of a Morse
-chart (`TauCeti.IsAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`). A point `p` of `W^s(x)`
-reaches that neighbourhood at some time `T`, and the Morse chart composed with the time-`T` map of
-the flow is a slice chart at `p`. The unstable side follows by reversing time: `-X` is a
-pseudo-gradient adapted to `-f` (`TauCeti.IsAdaptedPseudoGradient.neg`), and its flow is the
-reversed flow.
+The slice charts come from the local picture: near $`x`, $`W^s(x)` is a coordinate subspace of a
+Morse chart ({name}`TauCeti.IsAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`). A point $`p`
+of $`W^s(x)` reaches that neighbourhood at some time $`T`, and the Morse chart composed with the
+time-$`T` map of the flow is a slice chart at $`p`. The unstable side follows by reversing time:
+$`-X` is a pseudo-gradient adapted to $`-f` ({name}`TauCeti.IsAdaptedPseudoGradient.neg`), and its
+flow is the reversed flow.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.negativeExtend`: the vector with given coordinates of negative weight and
-  zero coordinates of positive weight, a right inverse of the coordinates of negative weight
-  `TauCeti.MorseBottChart.negativeCoord`. The stable subspace of a Morse chart, where the
-  coordinates of negative weight vanish, is `TauCeti.MorseBottChart.stableSubspace`, of dimension
-  `n - k`.
-* `TauCeti.MorseChart.exp_neg_smul_coord_symm_linearFlow`: the linear flow, rescaled by `e^{-s}`,
-  is the projection onto the coordinates of negative weight plus `e^{-2s}` times its complement.
-* `TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_stableSet_flow`: the slice charts of `W^s(x)`
-  given by a Morse chart composed with the time-`T` maps of the flow.
-* `TauCeti.IsAdaptedPseudoGradient.exists_stableSet_chart`: slice charts for `W^s(x)`.
-* `TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_stableSet` and
-  `TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_unstableSet`: slice charts for `W^s(x)` and,
-  for a Morse function, `W^u(x)`, onto subspaces of dimensions `n - k` and `k`.
-* `TauCeti.IsAdaptedPseudoGradient.isOpen_stableSet_of_manifoldMorseIndex_eq_zero` and
-  `TauCeti.IsAdaptedPseudoGradient.isOpen_unstableSet_of_manifoldMorseIndex_eq_finrank`: `W^s(x)`
-  is open when `x` has index `0`, and `W^u(x)` when `x` has index `n`.
-* `TauCeti.IsAdaptedPseudoGradient.unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero` and
-  `TauCeti.IsAdaptedPseudoGradient.stableSet_eq_singleton_of_manifoldMorseIndex_eq_finrank`: the
-  unstable manifold of a critical point of index `0` of a Morse function is the point itself, and
-  so is the stable manifold of a critical point of index `n`.
-* `TauCeti.IsAdaptedPseudoGradient.eq_of_mem_stableSet_of_finrank_eq_one`: in dimension one, the
-  stable manifold of a critical point of positive index is the point.
-* `TauCeti.IsAdaptedPseudoGradient.exists_stableSet_isManifold` and
-  `TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_isManifold`: the manifold structures, of
-  dimensions `n - k` and `k`.
+* {forward}`TauCeti.MorseChart.negativeExtend`: the vector with given coordinates of negative weight
+  and zero coordinates of positive weight, a right inverse of the coordinates of negative weight
+  {name}`TauCeti.MorseBottChart.negativeCoord`. The stable subspace of a Morse chart, where the
+  coordinates of negative weight vanish, is {name}`TauCeti.MorseBottChart.stableSubspace`, of
+  dimension $`n - k`.
+* {forward}`TauCeti.MorseChart.exp_neg_smul_coord_symm_linearFlow`: the linear flow, rescaled by
+  $`e^{-s}`, is the projection onto the coordinates of negative weight plus $`e^{-2s}` times its
+  complement.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_stableSet_flow`: the slice charts of
+  $`W^s(x)` given by a Morse chart composed with the time-$`T` maps of the flow.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_stableSet_chart`: slice charts for $`W^s(x)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_stableSet` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_unstableSet`: slice charts for
+  $`W^s(x)` and, for a Morse function, $`W^u(x)`, onto subspaces of dimensions $`n - k` and $`k`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isOpen_stableSet_of_manifoldMorseIndex_eq_zero` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.isOpen_unstableSet_of_manifoldMorseIndex_eq_finrank`:
+  $`W^s(x)` is open when $`x` has index $`0`, and $`W^u(x)` when $`x` has index $`n`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero`
+  and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.stableSet_eq_singleton_of_manifoldMorseIndex_eq_finrank`:
+  the unstable manifold of a critical point of index $`0` of a Morse function is the point itself,
+  and so is the stable manifold of a critical point of index $`n`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eq_of_mem_stableSet_of_finrank_eq_one`: in dimension
+  one, the stable manifold of a critical point of positive index is the point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_stableSet_isManifold` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_isManifold`: the manifold structures,
+  of dimensions $`n - k` and $`k`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1.
 -/
 
@@ -86,8 +91,9 @@ theorem finrank_negativeWeight_fun :
   rw [Module.finrank_fintype_fun_eq_card, ← φ.ncard_weight_neg, Set.ncard_eq_toFinset_card',
     Fintype.card_subtype, Set.toFinset_ofPred]
 
-/-- The ordered sum of the spaces of coordinates of negative weight of two Morse charts, at `q`
-for `f₁` and at `r` for `f₂`, has dimension `ind q + ind r`. -/
+/-- The ordered sum of the spaces of coordinates of negative weight of two Morse charts, at
+{lean}`q` for {lean}`f₁` and at {lean}`r` for {lean}`f₂`, has dimension
+$`\operatorname{ind}(q) + \operatorname{ind}(r)`. -/
 theorem finrank_negativeWeight_fun_prod {f₁ f₂ : M → ℝ} {q r : M} (φq : MorseChart E f₁ q)
     (φr : MorseChart E f₂ r) :
     Module.finrank ℝ (({i // φq.weight i < 0} → ℝ) × ({i // φr.weight i < 0} → ℝ)) =
@@ -101,13 +107,13 @@ theorem card_fin_manifoldMorseIndex_eq_finrank :
       Module.finrank ℝ ({i // φ.weight i < 0} → ℝ) := by
   rw [Fintype.card_fin, φ.finrank_negativeWeight_fun]
 
-/-- The product of `ℝ` with the coordinates of negative weight has dimension one more than the
-Morse index. -/
+/-- The product of $`\mathbb{R}` with the coordinates of negative weight has dimension one more than
+the Morse index. -/
 theorem finrank_prod_negativeWeight_fun :
     Module.finrank ℝ (ℝ × ({i // φ.weight i < 0} → ℝ)) = 1 + manifoldMorseIndex 𝓘(ℝ, E) f x := by
   rw [Module.finrank_prod, Module.finrank_self, φ.finrank_negativeWeight_fun]
 
-/-- A Morse chart at a critical point of index `n - 1` has exactly one coordinate of positive
+/-- A Morse chart at a critical point of index $`n - 1` has exactly one coordinate of positive
 weight. -/
 theorem exists_weight_eq_one_of_add_one_eq_finrank
     (hx : manifoldMorseIndex 𝓘(ℝ, E) f x + 1 = Module.finrank ℝ E) :
@@ -127,39 +133,39 @@ theorem exists_weight_eq_one_of_add_one_eq_finrank
   · by_contra h
     exact hi ((hmem i).1 (by simpa [s] using h))
 
-/-- The vector of the model whose coordinates in the Morse chart `φ` are `c` in the directions of
-negative weight and `0` in the directions of positive weight. -/
+/-- The vector of the model whose coordinates in the Morse chart {lean}`φ` are $`c` in the
+directions of negative weight and $`0` in the directions of positive weight. -/
 noncomputable def negativeExtend : ({i // φ.weight i < 0} → ℝ) →ₗ[ℝ] E :=
   (φ.coord.symm : (Fin (Module.finrank ℝ E) → ℝ) →ₗ[ℝ] E) ∘ₗ
     Function.ExtendByZero.linearMap ℝ ℝ Subtype.val
 
-/-- The coordinates of negative weight of `φ.negativeExtend c` are `c`. -/
+/-- The coordinates of negative weight of {lean}`φ.negativeExtend c` are {lean}`c`. -/
 @[simp]
 theorem coord_negativeExtend_of_weight_neg (c : {i // φ.weight i < 0} → ℝ)
     (i : {i // φ.weight i < 0}) : φ.coord (φ.negativeExtend c) i = c i := by
   simp [negativeExtend, Function.ExtendByZero.linearMap_apply_of_injective ℝ
     Subtype.val_injective]
 
-/-- The coordinates of positive weight of `φ.negativeExtend c` vanish. -/
+/-- The coordinates of positive weight of {lean}`φ.negativeExtend c` vanish. -/
 theorem coord_negativeExtend_of_not_weight_neg (c : {i // φ.weight i < 0} → ℝ)
     {i : Fin (Module.finrank ℝ E)} (hi : ¬φ.weight i < 0) : φ.coord (φ.negativeExtend c) i = 0 := by
   simp only [negativeExtend, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, comp_apply,
     LinearEquiv.apply_symm_apply]
   exact Function.ExtendByZero.linearMap_apply_of_notMem_range ℝ c fun ⟨j, hj⟩ ↦ hi (hj ▸ j.property)
 
-/-- `negativeExtend` is a right inverse of the coordinates of negative weight. -/
+/-- {name}`negativeExtend` is a right inverse of the coordinates of negative weight. -/
 @[simp]
 theorem negativeCoord_negativeExtend (c : {i // φ.weight i < 0} → ℝ) :
     φ.negativeCoord (φ.negativeExtend c) = c := by
   funext i
   rw [φ.negativeCoord_apply, coord_negativeExtend_of_weight_neg]
 
-/-- `negativeExtend` is injective. -/
+/-- {name}`negativeExtend` is injective. -/
 theorem injective_negativeExtend : Injective φ.negativeExtend :=
   LeftInverse.injective φ.negativeCoord_negativeExtend
 
-/-- A point of the chart whose coordinates are `c ≠ 0` in the directions of negative weight and `0`
-elsewhere is not the centre of the chart. -/
+/-- A point of the chart whose coordinates are $`c \ne 0` in the directions of negative weight and
+$`0` elsewhere is not the centre of the chart. -/
 theorem toChart_symm_negativeExtend_ne {c : {i // φ.weight i < 0} → ℝ} (hc : c ≠ 0)
     (hT : φ.negativeExtend c ∈ φ.toChart.target) : φ.toChart.symm (φ.negativeExtend c) ≠ x := by
   intro h
@@ -176,7 +182,7 @@ theorem negativeExtend_negativeCoord {v : E}
   · exact (φ.coord_negativeExtend_of_weight_neg _ ⟨i, hi⟩).trans (φ.negativeCoord_apply _ _)
   · rw [φ.coord_negativeExtend_of_not_weight_neg _ hi, hv i hi]
 
-/-- The linear flow multiplies `φ.negativeExtend c` by `e^{t}` at time `t`. -/
+/-- The linear flow multiplies {lean}`φ.negativeExtend c` by $`e^t` at time {lean}`t`. -/
 theorem linearFlow_coord_negativeExtend (t : ℝ) (c : {i // φ.weight i < 0} → ℝ) :
     φ.linearFlow t (φ.coord (φ.negativeExtend c)) =
       Real.exp t • φ.coord (φ.negativeExtend c) := by
@@ -187,10 +193,11 @@ theorem linearFlow_coord_negativeExtend (t : ℝ) (c : {i // φ.weight i < 0} �
   · rw [MorseBottChart.linearFlow_apply,
       φ.coord_negativeExtend_of_not_weight_neg c (by rw [hi]; norm_num), mul_zero, mul_zero]
 
-/-- **The rescaled linear flow.** Read in the coordinates of a Morse chart, the linear flow for the
-time `s`, multiplied by `e^{-s}`, keeps the coordinates of negative weight and multiplies those of
-positive weight by `e^{-2s}`: it is the projection `v ↦ φ.negativeExtend (φ.negativeCoord v)`
-plus `e^{-2s}` times the complementary projection. -/
+/-- *The rescaled linear flow.* Read in the coordinates of a Morse chart, the linear flow for the
+time {lean}`s`, multiplied by $`e^{-s}`, keeps the coordinates of negative weight and multiplies
+those of positive weight by $`e^{-2s}`: it is the projection
+{lean}`fun v ↦ φ.negativeExtend (φ.negativeCoord v)` plus $`e^{-2s}` times the complementary
+projection. -/
 theorem exp_neg_smul_coord_symm_linearFlow (s : ℝ) (v : E) :
     Real.exp (-s) • φ.coord.symm (φ.linearFlow s (φ.coord v)) =
       φ.negativeExtend (φ.negativeCoord v) +
@@ -209,8 +216,8 @@ theorem exp_neg_smul_coord_symm_linearFlow (s : ℝ) (v : E) :
     congr 2
     ring
 
-/-- If the coordinates of `a` are those of `b` moved by the linear flow for the time `s`, the
-coordinates of negative weight of `a` are `e^{s}` times those of `b`. -/
+/-- If the coordinates of {lean}`a` are those of {lean}`b` moved by the linear flow for the time
+{lean}`s`, the coordinates of negative weight of {lean}`a` are $`e^s` times those of {lean}`b`. -/
 theorem negativeCoord_eq_exp_smul_of_coord_eq {s : ℝ} {a b : E}
     (h : φ.coord a = φ.linearFlow s (φ.coord b)) :
     φ.negativeCoord a = Real.exp s • φ.negativeCoord b := by
@@ -221,15 +228,15 @@ theorem negativeCoord_eq_exp_smul_of_coord_eq {s : ℝ} {a b : E}
     φ.linearFlow_of_weight_eq_neg_one hi]
 
 /-- The stable subspace of the negated Morse chart consists of the vectors whose coordinates of
-positive weight vanish, the vectors `φ.negativeExtend c`. -/
+positive weight vanish, the vectors {lean}`φ.negativeExtend` applied to some $`c`. -/
 theorem mem_neg_stableSubspace_iff (h : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x) {v : E} :
     v ∈ (φ.neg h).stableSubspace ↔ ∀ i, ¬φ.weight i < 0 → φ.coord v i = 0 := by
   rw [MorseBottChart.mem_stableSubspace, neg_coord, neg_weight]
   refine forall_congr' fun i ↦ ?_
   rcases φ.weight_eq_neg_one_or_eq_one i with hi | hi <;> simp [hi]
 
-/-- The diagonal form `Σᵢ wᵢ (L u)ᵢ²` of a Morse chart is positive on the nonzero vectors of the
-stable subspace, where the coordinates of negative weight vanish. -/
+/-- The diagonal form $`\Sigma_i w_i (L u)_i^2` of a Morse chart is positive on the nonzero vectors
+of the stable subspace, where the coordinates of negative weight vanish. -/
 theorem sum_weight_mul_coord_sq_pos {u : E} (hu : u ∈ φ.stableSubspace) (hu0 : u ≠ 0) :
     0 < ∑ i, φ.weight i * φ.coord u i ^ 2 := by
   -- Each term is `(L u)ᵢ²`: for a negative weight, the coordinate vanishes.
@@ -243,7 +250,7 @@ theorem sum_weight_mul_coord_sq_pos {u : E} (hu : u ∈ φ.stableSubspace) (hu0 
   simp only [hterm]
   exact Finset.sum_pos' (fun i _ ↦ sq_nonneg _) ⟨j, Finset.mem_univ j, by positivity⟩
 
-/-- **The stable subspaces of a Morse chart and of its negation span the model space.** The stable
+/-- *The stable subspaces of a Morse chart and of its negation span the model space.* The stable
 subspace of the negated chart is the subspace where the coordinates of positive weight vanish, so
 every vector is the sum of a vector of each of the two subspaces. -/
 theorem stableSubspace_sup_stableSubspace_neg
@@ -270,10 +277,10 @@ namespace IsAdaptedPseudoGradient
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
 
-/-- **The slice charts of the stable manifold along the flow.** Let `φ` be a Morse chart at `x` in
-which `X` is linear. There is an open neighbourhood `D` of `x` in the chart such that for every
-time `T`, the chart `φ` restricted to `D`, composed with the time-`T` map of the flow, flattens
-`W^s(x)` onto the stable subspace of `φ`. -/
+/-- *The slice charts of the stable manifold along the flow.* Let {lean}`φ` be a Morse chart at
+{lean}`x` in which {lean}`X` is linear. There is an open neighbourhood $`D` of {lean}`x` in the
+chart such that for every time $`T`, the chart {lean}`φ` restricted to $`D`, composed with the
+time-$`T` map of the flow, flattens $`W^s(x)` onto the stable subspace of {lean}`φ`. -/
 theorem exists_isSliceChart_stableSet_flow (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -291,9 +298,9 @@ theorem exists_isSliceChart_stableSet_flow (hX : IsAdaptedPseudoGradient f X)
     (fun t y ↦ by rw [hX.isBottAdaptedPseudoGradient_flow, Flow.apply_mem_stableSet_iff]) hD
     (fun y hy ↦ (hloc y hy.1 hy.2).trans φ.mem_stableSubspace.symm) T
 
-/-- **Slice charts for the stable manifold.** Let `φ` be a Morse chart at `x` in which `X` is
-linear. Every point of `W^s(x)` lies in the source of a chart of the maximal atlas that flattens
-`W^s(x)` onto the stable subspace of `φ`. -/
+/-- *Slice charts for the stable manifold.* Let {lean}`φ` be a Morse chart at {lean}`x` in which
+{lean}`X` is linear. Every point of $`W^s(x)` lies in the source of a chart of the maximal atlas
+that flattens $`W^s(x)` onto the stable subspace of {lean}`φ`. -/
 theorem exists_stableSet_chart (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -309,9 +316,9 @@ theorem exists_stableSet_chart (hX : IsAdaptedPseudoGradient f X)
     (hX.isBottAdaptedPseudoGradient_flow ▸ hT)
   exact ⟨q, hpq, hq, isSliceChart_iff.1 hs⟩
 
-/-- **Slice charts for the stable manifold of a critical point.** Every point of the stable
-manifold of a critical point `x` lies in the source of a chart of the maximal atlas that flattens
-`W^s(x)` onto a subspace of dimension `n - ind x`. -/
+/-- *Slice charts for the stable manifold of a critical point.* Every point of the stable manifold
+of a critical point {lean}`x` lies in the source of a chart of the maximal atlas that flattens
+$`W^s(x)` onto a subspace of dimension $`n - \operatorname{ind}(x)`. -/
 theorem exists_isSliceChart_stableSet (hX : IsAdaptedPseudoGradient f X)
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) {p : M}
     (hp : p ∈ hX.flow.stableSet x) :
@@ -324,10 +331,11 @@ theorem exists_isSliceChart_stableSet (hX : IsAdaptedPseudoGradient f X)
   exact ⟨φ.stableSubspace, q, φ.finrank_stableSubspace_add_manifoldMorseIndex, hpq, hq,
     isSliceChart_iff.2 hmem⟩
 
-/-- **Slice charts for the unstable manifold of a critical point.** For a Morse function, every
-point of the unstable manifold of a critical point `x` lies in the source of a chart of the maximal
-atlas that flattens `W^u(x)` onto a subspace of dimension `ind x`. These are the slice charts of
-the stable manifold of `x` for the reversed pseudo-gradient `-X`, adapted to `-f`. -/
+/-- *Slice charts for the unstable manifold of a critical point.* For a Morse function, every point
+of the unstable manifold of a critical point {lean}`x` lies in the source of a chart of the maximal
+atlas that flattens $`W^u(x)` onto a subspace of dimension $`\operatorname{ind}(x)`. These are the
+slice charts of the stable manifold of {lean}`x` for the reversed pseudo-gradient $`-X`, adapted to
+$`-f`. -/
 theorem exists_isSliceChart_unstableSet (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) {p : M}
     (hp : p ∈ hX.flow.unstableSet x) :
@@ -342,7 +350,7 @@ theorem exists_isSliceChart_unstableSet (hX : IsAdaptedPseudoGradient f X)
     ).manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank
   exact ⟨L, q, by omega, hpq, hq, hs⟩
 
-/-- **The stable manifold of a critical point of index `0` is open.** Its slice charts flatten it
+/-- *The stable manifold of a critical point of index $`0` is open.* Its slice charts flatten it
 onto a subspace of full dimension, so it contains the source of a chart around each of its
 points. -/
 theorem isOpen_stableSet_of_manifoldMorseIndex_eq_zero (hX : IsAdaptedPseudoGradient f X)
@@ -354,7 +362,7 @@ theorem isOpen_stableSet_of_manifoldMorseIndex_eq_zero (hX : IsAdaptedPseudoGrad
   exact Filter.mem_of_superset (q.open_source.mem_nhds hpq) fun z hz ↦
     (isSliceChart_iff.1 hs z hz).2 (by simp [hLtop])
 
-/-- **The unstable manifold of a critical point of top index is open.** Its slice charts flatten
+/-- *The unstable manifold of a critical point of top index is open.* Its slice charts flatten
 it onto a subspace of full dimension, so it contains the source of a chart around each of its
 points. -/
 theorem isOpen_unstableSet_of_manifoldMorseIndex_eq_finrank (hX : IsAdaptedPseudoGradient f X)
@@ -367,10 +375,10 @@ theorem isOpen_unstableSet_of_manifoldMorseIndex_eq_finrank (hX : IsAdaptedPseud
   exact Filter.mem_of_superset (q.open_source.mem_nhds hpq) fun z hz ↦
     (isSliceChart_iff.1 hs z hz).2 (by simp [hLtop])
 
-/-- **The stable manifold of a critical point of top index is a point.** For a critical point `x`
-of index `n = dim M`, no other trajectory converges to `x` in forward time: near `x` the slice
-charts flatten `W^s(x)` onto the zero subspace, and every trajectory converging to `x` in forward
-time enters such a chart. -/
+/-- *The stable manifold of a critical point of top index is a point.* For a critical point
+{lean}`x` of index $`n = \dim M`, no other trajectory converges to {lean}`x` in forward time: near
+{lean}`x` the slice charts flatten $`W^s(x)` onto the zero subspace, and every trajectory converging
+to {lean}`x` in forward time enters such a chart. -/
 theorem stableSet_eq_singleton_of_manifoldMorseIndex_eq_finrank (hX : IsAdaptedPseudoGradient f X)
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = Module.finrank ℝ E) :
@@ -390,9 +398,9 @@ theorem stableSet_eq_singleton_of_manifoldMorseIndex_eq_finrank (hX : IsAdaptedP
   rw [mem_singleton_iff, ← hX.flow.map_neg_apply_map t p, hpt,
     hX.flow_apply_of_mfderiv_eq_zero hx]
 
-/-- **The unstable manifold of a critical point of index zero is a point.** For a critical point
-`x` of index `0` of a Morse function, `W^u(x)` is the stable manifold of `x` for the reversed
-pseudo-gradient `-X`, and `x` has top index for `-f`. -/
+/-- *The unstable manifold of a critical point of index zero is a point.* For a critical point
+{lean}`x` of index $`0` of a Morse function, $`W^u(x)` is the stable manifold of {lean}`x` for the
+reversed pseudo-gradient $`-X`, and {lean}`x` has top index for $`-f`. -/
 theorem unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = 0) :
@@ -403,8 +411,9 @@ theorem unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero (hX : IsAdaptedPs
   exact (hX.neg hf).stableSet_eq_singleton_of_manifoldMorseIndex_eq_finrank
     (mfderiv_neg_eq_zero_iff.2 hx) (by omega)
 
-/-- **Stable manifolds in dimension one.** On a manifold of dimension `1`, the stable manifold of a
-critical point `c` of positive index is `{c}`: the index of `c` is the dimension. -/
+/-- *Stable manifolds in dimension one.* On a manifold of dimension $`1`, the stable manifold of a
+critical point {lean}`c` of positive index is {lean}`({c} : Set M)`: the index of {lean}`c` is the
+dimension. -/
 theorem eq_of_mem_stableSet_of_finrank_eq_one (hX : IsAdaptedPseudoGradient f X)
     (hE : Module.finrank ℝ E = 1) {c y : M} (hc : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f c = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f c ≠ 0) (hy : y ∈ hX.flow.stableSet c) : y = c := by
@@ -412,10 +421,10 @@ theorem eq_of_mem_stableSet_of_finrank_eq_one (hX : IsAdaptedPseudoGradient f X)
     ((manifoldMorseIndex_eq_zero_or_eq_finrank_of_finrank_eq_one hE f c).resolve_left hind),
     mem_singleton_iff] at hy
 
-/-- **The stable set is a manifold of dimension `n - k`.** For a critical point `x` of index
-`k`, the stable set `W^s(x)` of the flow of an adapted pseudo-gradient carries a smooth
-manifold structure modelled on a subspace of dimension `n - k`, with its subspace topology and a
-smooth inclusion into `M`. -/
+/-- *The stable set is a manifold of dimension $`n - k`.* For a critical point {lean}`x` of index
+$`k`, the stable set $`W^s(x)` of the flow of an adapted pseudo-gradient carries a smooth
+manifold structure modelled on a subspace of dimension $`n - k`, with its subspace topology and a
+smooth inclusion into {lean}`M`. -/
 theorem exists_stableSet_isManifold (hX : IsAdaptedPseudoGradient f X)
     (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) :
     ∃ L : Submodule ℝ E,
@@ -434,10 +443,10 @@ theorem exists_stableSet_isManifold (hX : IsAdaptedPseudoGradient f X)
   exact ⟨q, hyq, fun z hz ↦ contMDiffAt_of_mem_maximalAtlas hq hz,
     fun z hz ↦ contMDiffAt_symm_of_mem_maximalAtlas hq hz, hmem⟩
 
-/-- **The unstable set is a manifold of dimension `k`.** For a critical point `x` of index
-`k` of a Morse function, the unstable set `W^u(x)` of the flow of an adapted pseudo-gradient
-carries a smooth manifold structure modelled on a subspace of dimension `k`, with its subspace
-topology and a smooth inclusion into `M`. -/
+/-- *The unstable set is a manifold of dimension $`k`.* For a critical point {lean}`x` of index
+$`k` of a Morse function, the unstable set $`W^u(x)` of the flow of an adapted pseudo-gradient
+carries a smooth manifold structure modelled on a subspace of dimension $`k`, with its subspace
+topology and a smooth inclusion into {lean}`M`. -/
 theorem exists_unstableSet_isManifold (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) :
     ∃ L : Submodule ℝ E, Module.finrank ℝ L = manifoldMorseIndex 𝓘(ℝ, E) f x ∧

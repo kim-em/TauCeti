@@ -15,6 +15,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Prod.Gradient
 import TauCeti.Topology.Algebra.Support
 import TauCeti.MeasureTheory.Measure.Subtype
 
+set_option doc.verso true
+
 /-!
 # Integrability of the polar terms for compactly supported cone tests
 
@@ -196,7 +198,7 @@ theorem integrable_conePolarTerms_of_hasCompactSupport
 
 open scoped TauCeti in
 /-- The radial, angular and weighted mass terms are integrable for a compactly supported
-`C¹` profile on the full radial product, even if it is nonzero at radius zero. -/
+$`C^1` profile on the full radial product, even if it is nonzero at radius zero. -/
 theorem integrable_fullConePolarTerms_of_hasCompactSupport
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     {V : M → ℝ} (hV : Continuous V) {u : ℝ × M → ℝ}

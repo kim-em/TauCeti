@@ -10,101 +10,110 @@ public import TauCeti.Geometry.Manifold.TangentCone.Basic
 import TauCeti.Geometry.Manifold.Flow.HittingTime
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse intersections of unstable and stable manifolds
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, modelled on
-`E`, and `X` a pseudo-gradient field adapted to `f`. For critical points `a` and `b`, the points of
-`W^u(a) ∩ W^s(b)` are the points on the trajectories of the flow of `X` running from `a` to `b`.
-Tangent spaces of subsets of `M` are taken intrinsically, as spans of the tangent cones
-`TauCeti.mtangentConeAt` read in the preferred chart. The unstable manifold `W^u(a)` has tangent
-spaces of dimension `ind a`, and the stable manifold `W^s(b)` has tangent spaces of dimension
-`n - ind b`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, modelled on
+$`E`, and $`X` a pseudo-gradient field adapted to $`f`. For critical points $`a` and $`b`, the
+points of $`W^u(a) \cap W^s(b)` are the points on the trajectories of the flow of $`X` running from
+$`a` to $`b`. Tangent spaces of subsets of $`M` are taken intrinsically, as spans of the tangent
+cones {name}`TauCeti.mtangentConeAt` read in the preferred chart. The unstable manifold $`W^u(a)`
+has tangent spaces of dimension $`\operatorname{ind}(a)`, and the stable manifold $`W^s(b)` has
+tangent spaces of dimension $`n - \operatorname{ind}(b)`.
 
-The **Morse–Smale condition** (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`) asks that
-`W^u(a)` and `W^s(b)` meet transversally at every common point `y`: their tangent spaces at `y`
-span the tangent space of `M`. This file proves the two basic consequences of transversality at a
-point `y` of `W^u(a) ∩ W^s(b)`.
+The *Morse–Smale condition* ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`) asks that
+$`W^u(a)` and $`W^s(b)` meet transversally at every common point $`y`: their tangent spaces at $`y`
+span the tangent space of $`M`. This file proves the two basic consequences of transversality at a
+point $`y` of $`W^u(a) \cap W^s(b)`.
 
-* Near `y`, the intersection is an embedded submanifold of dimension `ind a - ind b`: a chart of
-  the maximal atlas flattens it onto the intersection of the two tangent spaces, which is its own
-  tangent space at `y`. Under the Morse–Smale condition, `W^u(a) ∩ W^s(b)` is therefore a smooth
-  manifold of dimension `ind a - ind b` with a smooth inclusion into `M`. This is the space of
-  parametrized trajectories from `a` to `b`.
-* If `a ≠ b`, the Morse index drops strictly: `ind b < ind a`. The velocity `X y` of the trajectory
-  through `y` is tangent to the intersection and is nonzero, so the intersection has positive
-  dimension.
+* Near $`y`, the intersection is an embedded submanifold of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b)`: a chart of the maximal atlas flattens it onto
+  the intersection of the two tangent spaces, which is its own tangent space at $`y`. Under the
+  Morse–Smale condition, $`W^u(a) \cap W^s(b)` is therefore a smooth manifold of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b)` with a smooth inclusion into $`M`. This is the
+  space of parametrized trajectories from $`a` to $`b`.
+* If $`a \ne b`, the Morse index drops strictly: $`\operatorname{ind}(b) < \operatorname{ind}(a)`.
+  The velocity $`X(y)` of the trajectory through $`y` is tangent to the intersection and is nonzero,
+  so the intersection has positive dimension.
 
-These are the manifold forms of the results of `TauCeti.Analysis.Calculus.Morse.Transversality`
-for a negative-gradient flow on a vector space. The intersection is read in the preferred chart at
-`y`, where the slice charts of `W^u(a)` and `W^s(b)` given by
-`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_unstableSet` and
-`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_stableSet` meet transversally, and
-`TauCeti.exists_isSliceChart_inter_and_span_mtangentConeAt_inter_eq` applies.
+These are the manifold forms of the results of
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Transversality` for a negative-gradient flow on a
+vector space. The intersection is read in the preferred chart at $`y`, where the slice charts of
+$`W^u(a)` and $`W^s(b)` given by
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_unstableSet` and
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_stableSet` meet transversally, and
+{name}`TauCeti.exists_isSliceChart_inter_and_span_mtangentConeAt_inter_eq` applies.
 
-The same dimension count applies to any set `Z` flattened by a chart, of dimension `n - ind q` and
-transverse to `W^u(q)` at a regular point `y`: the tangent spaces of `Z` and `W^u(q)` at `y` meet
-in `0`, so the velocity `X y` is not tangent to `Z`. Near `y` an orbit then meets `Z` at most once,
-by the local uniqueness of hitting times of a transverse section
-(`TauCeti.eventually_eq_flowHittingTime_iff`).
+The same dimension count applies to any set $`Z` flattened by a chart, of dimension
+$`n - \operatorname{ind}(q)` and transverse to $`W^u(q)` at a regular point $`y`: the tangent spaces
+of $`Z` and $`W^u(q)` at $`y` meet in $`0`, so the velocity $`X(y)` is not tangent to $`Z`. Near
+$`y` an orbit then meets $`Z` at most once, by the local uniqueness of hitting times of a transverse
+section ({name}`TauCeti.eventually_eq_flowHittingTime_iff`).
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.finrank_span_mtangentConeAt_unstableSet` and
-  `TauCeti.IsAdaptedPseudoGradient.finrank_span_mtangentConeAt_stableSet_add_manifoldMorseIndex`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.finrank_span_mtangentConeAt_unstableSet` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.finrank_span_mtangentConeAt_stableSet_add_manifoldMorseIndex`:
   the dimensions of the tangent spaces of the unstable and stable manifolds.
-* `TauCeti.IsAdaptedPseudoGradient.mem_mtangentConeAt_of_isInvariant`: the velocity of a trajectory
-  is tangent to every invariant set containing it, such as `W^u(a) ∩ W^s(b)`.
-* `TauCeti.IsAdaptedPseudoGradient.mfderiv_ne_zero_of_mem_unstableSet_inter_stableSet`: a trajectory
-  joining distinct critical points meets no critical point.
-* `TauCeti.IsAdaptedPseudoGradient.exists_flow_ne`: the flow moves the points of such a trajectory.
-* `TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_inter_stableSet_chart`: a transverse
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mem_mtangentConeAt_of_isInvariant`: the velocity of a
+  trajectory is tangent to every invariant set containing it, such as $`W^u(a) \cap W^s(b)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mfderiv_ne_zero_of_mem_unstableSet_inter_stableSet`: a
+  trajectory joining distinct critical points meets no critical point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_flow_ne`: the flow moves the points of such a
+  trajectory.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_inter_stableSet_chart`: a transverse
   intersection of an unstable and a stable manifold is flattened by a chart of the maximal atlas
   onto the intersection of their tangent spaces.
-* `TauCeti.IsAdaptedPseudoGradient.span_mtangentConeAt_unstableSet_inter_stableSet` and
-  `finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMorseIndex` (in the same
-  namespace): its tangent space is the intersection of the tangent spaces, of dimension
-  `ind a - ind b`.
-* `TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_inter_stableSet_isManifold`: an
+* {forward}`TauCeti.IsAdaptedPseudoGradient.span_mtangentConeAt_unstableSet_inter_stableSet` and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMorseIndex)}`finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMorseIndex`
+  (in the same namespace): its tangent space is the intersection of the tangent spaces, of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_inter_stableSet_isManifold`: an
   intersection that is transverse at each of its points is a smooth manifold of dimension
-  `ind a - ind b`.
+  $`\operatorname{ind}(a) - \operatorname{ind}(b)`.
 
-* `TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_lt_of_mem_unstableSet_inter_stableSet`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_lt_of_mem_unstableSet_inter_stableSet`:
   along a transverse trajectory joining distinct critical points, the Morse index drops strictly.
-* `TauCeti.IsAdaptedPseudoGradient.notMem_span_mtangentConeAt_of_isSliceChart`: a set flattened
-  by a chart, of dimension `n - ind q` and transverse to `W^u(q)` at a regular point `y`, is
-  transverse to the flow at `y`.
-* `TauCeti.IsAdaptedPseudoGradient.eventually_eq_zero_of_flow_eq_of_isSliceChart`: near a regular
-  point, an orbit meets a flattened set transverse to the flow at most once.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`: the Morse–Smale condition, with
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_unstableSet_inter_stableSet_isManifold`:
-  the space of trajectories from `a` to `b` is a smooth manifold of dimension `ind a - ind b`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.neg`: reversing a Morse–Smale pseudo-gradient
-  gives a Morse–Smale pseudo-gradient.
-* `span_mtangentConeAt_unstableSet_sup_span_mtangentConeAt_stableSet_self` (in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`): `W^u(x)` and `W^s(x)` are transverse at the critical point
-  `x`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.of_forall_ne_of_manifoldMorseIndex_ne`: the
+* {forward}`TauCeti.IsAdaptedPseudoGradient.notMem_span_mtangentConeAt_of_isSliceChart`: a set
+  flattened by a chart, of dimension $`n - \operatorname{ind}(q)` and transverse to $`W^u(q)` at a
+  regular point $`y`, is transverse to the flow at $`y`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eventually_eq_zero_of_flow_eq_of_isSliceChart`: near a
+  regular point, an orbit meets a flattened set transverse to the flow at most once.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`: the Morse–Smale condition, with
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_unstableSet_inter_stableSet_isManifold`:
+  the space of trajectories from $`a` to $`b` is a smooth manifold of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.neg`: reversing a Morse–Smale
+  pseudo-gradient gives a Morse–Smale pseudo-gradient.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.span_mtangentConeAt_unstableSet_sup_span_mtangentConeAt_stableSet_self)}`span_mtangentConeAt_unstableSet_sup_span_mtangentConeAt_stableSet_self`
+  (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): $`W^u(x)` and $`W^s(x)` are transverse
+  at the critical point $`x`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.of_forall_ne_of_manifoldMorseIndex_ne`: the
   Morse–Smale condition need only be checked between distinct critical points whose indices both
-  differ from `0` and `n`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.of_subsingleton` and
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.of_manifoldMorseIndex_eq_zero_or_eq_finrank`: if at
-  most one critical point has an index other than `0` and `n`, in particular if none has, every
-  adapted pseudo-gradient is Morse–Smale.
+  differ from $`0` and $`n`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.of_subsingleton` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.of_manifoldMorseIndex_eq_zero_or_eq_finrank`:
+  if at most one critical point has an index other than $`0` and $`n`, in particular if none has,
+  every adapted pseudo-gradient is Morse–Smale.
 
 The chart, tangent-space, dimension and manifold results
-`exists_unstableSet_inter_stableSet_chart`, `span_mtangentConeAt_unstableSet_inter_stableSet`,
-`finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMorseIndex` and
-`exists_unstableSet_inter_stableSet_isManifold` (in the namespace
-`TauCeti.IsAdaptedPseudoGradient`) allow the unstable manifold to be taken for one pseudo-gradient
-`X₀`, adapted to `f₀`, and the stable manifold for another, `X₁`, adapted to `f₁`, as for
-continuation maps.
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_inter_stableSet_chart)}`exists_unstableSet_inter_stableSet_chart`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.span_mtangentConeAt_unstableSet_inter_stableSet)}`span_mtangentConeAt_unstableSet_inter_stableSet`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMorseIndex)}`finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMorseIndex`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_inter_stableSet_isManifold)}`exists_unstableSet_inter_stableSet_isManifold`
+(in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`) allow the unstable manifold to be taken
+for one pseudo-gradient $`X_0`, adapted to $`f_0`, and the stable manifold for another, $`X_1`,
+adapted to $`f_1`, as for continuation maps.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
-  Section 2.2 (the Smale condition and the dimension of `W^u(a) ∩ W^s(b)`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
+  Section 2.2 (the Smale condition and the dimension of $`W^u(a) \cap W^s(b)`).
 -/
 
 public section
@@ -126,8 +135,8 @@ section TangentSpaces
 variable (hX : IsAdaptedPseudoGradient f X)
 include hX
 
-/-- The tangent space of the stable manifold of a critical point `b`, at any of its points, has
-dimension `n - ind b`. -/
+/-- The tangent space of the stable manifold of a critical point {lean}`b`, at any of its points,
+has dimension $`n - \operatorname{ind}(b)`. -/
 theorem finrank_span_mtangentConeAt_stableSet_add_manifoldMorseIndex
     (hy : y ∈ hX.flow.stableSet b) :
     Module.finrank ℝ (Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX.flow.stableSet b) y)) +
@@ -136,8 +145,8 @@ theorem finrank_span_mtangentConeAt_stableSet_add_manifoldMorseIndex
   obtain ⟨L, q, hL, hyq, hq, hs⟩ := hX.exists_isSliceChart_stableSet hb hy
   rwa [hs.finrank_span_mtangentConeAt (by simp) hq L.isClosed_of_finiteDimensional hyq hy]
 
-/-- The tangent space of the unstable manifold of a critical point `a`, at any of its points, has
-dimension `ind a`. -/
+/-- The tangent space of the unstable manifold of a critical point {lean}`a`, at any of its points,
+has dimension $`\operatorname{ind}(a)`. -/
 theorem finrank_span_mtangentConeAt_unstableSet (hf : IsMorse 𝓘(ℝ, E) f)
     (hy : y ∈ hX.flow.unstableSet a) :
     Module.finrank ℝ (Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX.flow.unstableSet a) y)) =
@@ -146,10 +155,11 @@ theorem finrank_span_mtangentConeAt_unstableSet (hf : IsMorse 𝓘(ℝ, E) f)
   obtain ⟨L, q, hL, hyq, hq, hs⟩ := hX.exists_isSliceChart_unstableSet hf ha hy
   rwa [hs.finrank_span_mtangentConeAt (by simp) hq L.isClosed_of_finiteDimensional hyq hy]
 
-/-- **The unstable and stable manifolds are transverse at their critical point.** At a critical
-point `x` of a Morse function, the tangent spaces of `W^u(x)` and `W^s(x)` span the tangent space
-of `M`. In a Morse chart at `x` in which `X` is linear, near `x` these manifolds are the coordinate
-subspaces of positive and of negative weight, which together span the model space. -/
+/-- *The unstable and stable manifolds are transverse at their critical point.* At a critical point
+{lean}`x` of a Morse function, the tangent spaces of $`W^u(x)` and $`W^s(x)` span the tangent space
+of {lean}`M`. In a Morse chart at {lean}`x` in which {lean}`X` is linear, near {lean}`x` these
+manifolds are the coordinate subspaces of positive and of negative weight, which together span the
+model space. -/
 theorem span_mtangentConeAt_unstableSet_sup_span_mtangentConeAt_stableSet_self
     (hf : IsMorse 𝓘(ℝ, E) f) {x : M} (hx : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0) :
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX.flow.unstableSet x) x) ⊔
@@ -189,16 +199,17 @@ theorem span_mtangentConeAt_unstableSet_sup_span_mtangentConeAt_stableSet_self
     (by rw [hsrc]; exact hxD) hxu hxs
     (by rw [sup_comm]; exact φ.stableSubspace_sup_stableSubspace_neg hnd)
 
-/-- The velocity `X y` of the trajectory through a point `y` of a set `S` invariant under the flow
-is tangent to `S`, since the trajectory stays in `S`. This applies to `W^u(a) ∩ W^s(b)`. -/
+/-- The velocity {lean}`X y` of the trajectory through a point {lean}`y` of a set {lean}`S`
+invariant under the flow is tangent to {lean}`S`, since the trajectory stays in {lean}`S`. This
+applies to $`W^u(a) \cap W^s(b)`. -/
 theorem mem_mtangentConeAt_of_isInvariant {S : Set M} (hS : IsInvariant hX.flow S) (hy : y ∈ S) :
     X y ∈ mtangentConeAt 𝓘(ℝ, E) S y :=
   -- An adapted pseudo-gradient is adapted in the Morse–Bott sense, with the same flow.
   hX.isBottAdaptedPseudoGradient.mem_mtangentConeAt_of_isInvariant
     (by rwa [hX.isBottAdaptedPseudoGradient_flow]) hy
 
-/-- The velocity `X y` of the trajectory through a point `y` of `W^u(a) ∩ W^s(b)` is tangent to
-`W^u(a) ∩ W^s(b)`. -/
+/-- The velocity {lean}`X y` of the trajectory through a point {lean}`y` of $`W^u(a) \cap W^s(b)` is
+tangent to $`W^u(a) \cap W^s(b)`. -/
 theorem mem_span_mtangentConeAt_unstableSet_inter_stableSet
     (hy : y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b) :
     X y ∈ Submodule.span ℝ
@@ -206,9 +217,10 @@ theorem mem_span_mtangentConeAt_unstableSet_inter_stableSet
   Submodule.subset_span
     (hX.mem_mtangentConeAt_of_isInvariant (hX.flow.isInvariant_unstableSet_inter_stableSet a b) hy)
 
-/-- **Connecting trajectories avoid the critical points.** A point `y` on a trajectory running from
-a critical point `a` to a different critical point `b` is not a critical point of `f`: a critical
-point is a rest point of the flow, and the constant orbit of `y` cannot have two different limits.
+/-- *Connecting trajectories avoid the critical points.* A point {lean}`y` on a trajectory running
+from a critical point {lean}`a` to a different critical point {lean}`b` is not a critical point of
+{lean}`f`: a critical point is a rest point of the flow, and the constant orbit of {lean}`y` cannot
+have two different limits.
 -/
 theorem mfderiv_ne_zero_of_mem_unstableSet_inter_stableSet (hab : a ≠ b)
     (hy : y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b) :
@@ -217,8 +229,9 @@ theorem mfderiv_ne_zero_of_mem_unstableSet_inter_stableSet (hab : a ≠ b)
   hX.isBottAdaptedPseudoGradient.mfderiv_ne_zero_of_mem_biUnion_unstableSet_inter_biUnion_stableSet
     (Set.disjoint_singleton.2 hab) (by simpa [hX.isBottAdaptedPseudoGradient_flow] using hy)
 
-/-- **A trajectory between two different critical points is not stationary.** The flow moves every
-point `y` on a trajectory from a critical point `a` to a different critical point `b`. -/
+/-- *A trajectory between two different critical points is not stationary.* The flow moves every
+point {lean}`y` on a trajectory from a critical point {lean}`a` to a different critical point
+{lean}`b`. -/
 theorem exists_flow_ne (hab : a ≠ b) (hy : y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b) :
     ∃ s, hX.flow s y ≠ y := by
   refine ⟨1, fun h ↦ ?_⟩
@@ -228,11 +241,12 @@ theorem exists_flow_ne (hab : a ≠ b) (hy : y ∈ hX.flow.unstableSet a ∩ hX.
   simp only [h, Flow.map_zero_apply, lt_self_iff_false] at h01
 
 omit hX in
-/-- **Transverse unstable and stable manifolds meet in an embedded submanifold.** Let `X₀` and
-`X₁` be pseudo-gradients adapted to `f₀` and `f₁`, with `f₀` Morse. If the unstable manifold of `a`
-for `X₀` and the stable manifold of `b` for `X₁` meet transversally at `y`, then near `y` a chart of
-the maximal atlas flattens their intersection onto the intersection of their tangent spaces. For
-`X₀ = X₁` this intersection is the set of points on trajectories from `a` to `b`. -/
+/-- *Transverse unstable and stable manifolds meet in an embedded submanifold.* Let {lean}`X₀` and
+{lean}`X₁` be pseudo-gradients adapted to {lean}`f₀` and {lean}`f₁`, with {lean}`f₀` Morse. If the
+unstable manifold of {lean}`a` for {lean}`X₀` and the stable manifold of {lean}`b` for {lean}`X₁`
+meet transversally at {lean}`y`, then near {lean}`y` a chart of the maximal atlas flattens their
+intersection onto the intersection of their tangent spaces. For $`X_0 = X_1` this intersection is
+the set of points on trajectories from {lean}`a` to {lean}`b`. -/
 theorem exists_unstableSet_inter_stableSet_chart (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hy : y ∈ hX₀.flow.unstableSet a ∩ hX₁.flow.stableSet b)
@@ -252,10 +266,11 @@ theorem exists_unstableSet_inter_stableSet_chart (hX₀ : IsAdaptedPseudoGradien
   exact ⟨q, hyq, hq, hs⟩
 
 omit hX in
-/-- **The tangent space of a transverse intersection.** Let `X₀` and `X₁` be pseudo-gradients
-adapted to `f₀` and `f₁`, with `f₀` Morse. If the unstable manifold of `a` for `X₀` and the stable
-manifold of `b` for `X₁` meet transversally at `y`, then the tangent space of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b)` at `y` is the intersection of their tangent spaces. -/
+/-- *The tangent space of a transverse intersection.* Let {lean}`X₀` and {lean}`X₁` be
+pseudo-gradients adapted to {lean}`f₀` and {lean}`f₁`, with {lean}`f₀` Morse. If the unstable
+manifold of {lean}`a` for {lean}`X₀` and the stable manifold of {lean}`b` for {lean}`X₁` meet
+transversally at {lean}`y`, then the tangent space of $`W^u_{X_0}(a) \cap W^s_{X_1}(b)` at {lean}`y`
+is the intersection of their tangent spaces. -/
 theorem span_mtangentConeAt_unstableSet_inter_stableSet (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hy : y ∈ hX₀.flow.unstableSet a ∩ hX₁.flow.stableSet b)
@@ -274,11 +289,12 @@ theorem span_mtangentConeAt_unstableSet_inter_stableSet (hX₀ : IsAdaptedPseudo
   exact hT
 
 omit hX in
-/-- **The intersection has dimension the index difference.** Let `X₀` and `X₁` be pseudo-gradients
-adapted to `f₀` and `f₁`, with `f₀` Morse. If the unstable manifold of `a` for `X₀` and the stable
-manifold of `b` for `X₁` meet transversally at `y`, then the tangent space of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b)` at `y` has dimension `ind a - ind b`, the indices being taken for `f₀`
-and `f₁`. -/
+/-- *The intersection has dimension the index difference.* Let {lean}`X₀` and {lean}`X₁` be
+pseudo-gradients adapted to {lean}`f₀` and {lean}`f₁`, with {lean}`f₀` Morse. If the unstable
+manifold of {lean}`a` for {lean}`X₀` and the stable manifold of {lean}`b` for {lean}`X₁` meet
+transversally at {lean}`y`, then the tangent space of $`W^u_{X_0}(a) \cap W^s_{X_1}(b)` at {lean}`y`
+has dimension $`\operatorname{ind}(a) - \operatorname{ind}(b)`, the indices being taken for
+{lean}`f₀` and {lean}`f₁`. -/
 theorem finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMorseIndex
     (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
@@ -297,10 +313,12 @@ theorem finrank_span_mtangentConeAt_unstableSet_inter_stableSet_add_manifoldMors
   omega
 
 omit hX in
-/-- **Transverse intersections are manifolds.** Let `X₀` and `X₁` be pseudo-gradients adapted to
-`f₀` and `f₁`, with `f₀` Morse. If `W^u_{X₀}(a)` meets `W^s_{X₁}(b)`, transversally at each of
-their common points, then their intersection carries a smooth manifold structure, modelled on a
-subspace of dimension `ind a - ind b`, with its subspace topology and a smooth inclusion into `M`.
+/-- *Transverse intersections are manifolds.* Let {lean}`X₀` and {lean}`X₁` be pseudo-gradients
+adapted to {lean}`f₀` and {lean}`f₁`, with {lean}`f₀` Morse. If $`W^u_{X_0}(a)` meets
+$`W^s_{X_1}(b)`, transversally at each of their common points, then their intersection carries a
+smooth manifold structure, modelled on a subspace of dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b)`, with its subspace topology and a smooth inclusion
+into {lean}`M`.
 -/
 theorem exists_unstableSet_inter_stableSet_isManifold (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
@@ -331,9 +349,10 @@ theorem exists_unstableSet_inter_stableSet_isManifold (hX₀ : IsAdaptedPseudoGr
   exact ⟨q, _, hyq, fun z hz ↦ contMDiffAt_of_mem_maximalAtlas hq hz,
     fun z hz ↦ contMDiffAt_symm_of_mem_maximalAtlas hq hz, isSliceChart_iff.1 hs, by omega⟩
 
-/-- **The Morse index drops strictly along a transverse trajectory.** If a trajectory of the flow
-runs from a critical point `a` to a different critical point `b`, and the unstable manifold of `a`
-meets the stable manifold of `b` transversally at a point `y` of it, then `ind b < ind a`. -/
+/-- *The Morse index drops strictly along a transverse trajectory.* If a trajectory of the flow runs
+from a critical point {lean}`a` to a different critical point {lean}`b`, and the unstable manifold
+of {lean}`a` meets the stable manifold of {lean}`b` transversally at a point {lean}`y` of it, then
+$`\operatorname{ind}(b) < \operatorname{ind}(a)`. -/
 theorem manifoldMorseIndex_lt_of_mem_unstableSet_inter_stableSet (hf : IsMorse 𝓘(ℝ, E) f)
     (hab : a ≠ b)
     (hy : y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b)
@@ -356,18 +375,19 @@ theorem manifoldMorseIndex_lt_of_mem_unstableSet_inter_stableSet (hf : IsMorse �
 
 end TangentSpaces
 
-/-- **The Morse–Smale condition** for a pseudo-gradient `X` adapted to `f`: for all critical points
-`a` and `b` of `f`, the unstable manifold of `a` and the stable manifold of `b` meet transversally
-at each common point `y`, that is, their tangent spaces at `y` span the tangent space of `M`. -/
+/-- *The Morse–Smale condition* for a pseudo-gradient {lean}`X` adapted to {lean}`f`: for all
+critical points $`a` and $`b` of {lean}`f`, the unstable manifold of $`a` and the stable manifold of
+$`b` meet transversally at each common point $`y`, that is, their tangent spaces at $`y` span the
+tangent space of {lean}`M`. -/
 def IsMorseSmale (hX : IsAdaptedPseudoGradient f X) : Prop :=
   ∀ ⦃a b y : M⦄, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0 → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f b = 0 →
     y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b →
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX.flow.unstableSet a) y) ⊔
       Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX.flow.stableSet b) y) = ⊤
 
-/-- **The introduction rule for `IsMorseSmale`.** A pseudo-gradient is Morse–Smale once, at every
-point `y` of `W^u(a) ∩ W^s(b)` for critical points `a` and `b`, the tangent spaces of `W^u(a)` and
-`W^s(b)` span the tangent space of `M`. -/
+/-- *The introduction rule for {name}`IsMorseSmale`.* A pseudo-gradient is Morse–Smale once, at
+every point {lean}`y` of $`W^u(a) \cap W^s(b)` for critical points {lean}`a` and {lean}`b`, the
+tangent spaces of $`W^u(a)` and $`W^s(b)` span the tangent space of {lean}`M`. -/
 theorem IsMorseSmale.of_forall {hX : IsAdaptedPseudoGradient f X}
     (h : ∀ ⦃a b y : M⦄, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0 → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f b = 0 →
       y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b →
@@ -376,18 +396,19 @@ theorem IsMorseSmale.of_forall {hX : IsAdaptedPseudoGradient f X}
     hX.IsMorseSmale :=
   h
 
-/-- **The Morse–Smale condition is only a condition between intermediate indices.** Let `f` be a
-Morse function on a manifold of dimension `n`. A pseudo-gradient adapted to `f` is Morse–Smale as
-soon as `W^u(a)` and `W^s(b)` meet transversally for all distinct critical points `a` and `b` whose
-indices both differ from `0` and from `n`. All other pairs are transverse automatically:
+/-- *The Morse–Smale condition is only a condition between intermediate indices.* Let {lean}`f` be a
+Morse function on a manifold of dimension $`n`. A pseudo-gradient adapted to {lean}`f` is
+Morse–Smale as soon as $`W^u(a)` and $`W^s(b)` meet transversally for all distinct critical points
+{lean}`a` and {lean}`b` whose indices both differ from $`0` and from $`n`. All other pairs are
+transverse automatically:
 
-* if `a = b`, the only common point is `a`, where `W^u(a)` and `W^s(a)` are transverse
-  (`span_mtangentConeAt_unstableSet_sup_span_mtangentConeAt_stableSet_self`);
-* if `ind a = n` or `ind b = 0`, the tangent space of `W^u(a)` or of `W^s(b)` is already the whole
-  tangent space of `M`;
-* if `ind a = 0` or `ind b = n` and `a ≠ b`, no trajectory runs from `a` to `b`, since the velocity
-  of such a trajectory would be a nonzero tangent vector of `W^u(a)` or of `W^s(b)`, whose tangent
-  spaces are then zero. -/
+* if $`a = b`, the only common point is {lean}`a`, where $`W^u(a)` and $`W^s(a)` are transverse
+  ({name}`span_mtangentConeAt_unstableSet_sup_span_mtangentConeAt_stableSet_self`);
+* if $`\operatorname{ind}(a) = n` or $`\operatorname{ind}(b) = 0`, the tangent space of $`W^u(a)` or
+  of $`W^s(b)` is already the whole tangent space of {lean}`M`;
+* if $`\operatorname{ind}(a) = 0` or $`\operatorname{ind}(b) = n` and $`a \ne b`, no trajectory runs
+  from {lean}`a` to {lean}`b`, since the velocity of such a trajectory would be a nonzero tangent
+  vector of $`W^u(a)` or of $`W^s(b)`, whose tangent spaces are then zero. -/
 theorem IsMorseSmale.of_forall_ne_of_manifoldMorseIndex_ne {hX : IsAdaptedPseudoGradient f X}
     (hf : IsMorse 𝓘(ℝ, E) f)
     (htr : ∀ ⦃a b y : M⦄, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0 → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f b = 0 → a ≠ b →
@@ -428,10 +449,10 @@ theorem IsMorseSmale.of_forall_ne_of_manifoldMorseIndex_ne {hX : IsAdaptedPseudo
     exact (hXy ((Submodule.mem_bot ℝ).1 hmems)).elim
   exact htr ha hb hab ha0 han hb0 hbn hy
 
-/-- **At most one critical point of intermediate index forces the Morse–Smale condition.** If at
-most one critical point of a Morse function `f` on a manifold of dimension `n` has an index other
-than `0` and `n`, then every pseudo-gradient adapted to `f` is Morse–Smale. This applies, for
-instance, to the moment function on the real projective plane, whose only such critical point is
+/-- *At most one critical point of intermediate index forces the Morse–Smale condition.* If at most
+one critical point of a Morse function {lean}`f` on a manifold of dimension $`n` has an index other
+than $`0` and $`n`, then every pseudo-gradient adapted to {lean}`f` is Morse–Smale. This applies,
+for instance, to the moment function on the real projective plane, whose only such critical point is
 its saddle. -/
 theorem IsMorseSmale.of_subsingleton {hX : IsAdaptedPseudoGradient f X} (hf : IsMorse 𝓘(ℝ, E) f)
     (hsub : {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 ∧ manifoldMorseIndex 𝓘(ℝ, E) f x ≠ 0 ∧
@@ -440,9 +461,9 @@ theorem IsMorseSmale.of_subsingleton {hX : IsAdaptedPseudoGradient f X} (hf : Is
   of_forall_ne_of_manifoldMorseIndex_ne hf fun _ _ _ ha hb hab ha0 han hb0 hbn _ ↦
     (hab (hsub ⟨ha, ha0, han⟩ ⟨hb, hb0, hbn⟩)).elim
 
-/-- **Extremal indices force the Morse–Smale condition.** If every critical point of a Morse
-function `f` has Morse index `0` or `n`, then every pseudo-gradient adapted to `f` is Morse–Smale.
-This applies, for instance, to the height function on the sphere. -/
+/-- *Extremal indices force the Morse–Smale condition.* If every critical point of a Morse function
+{lean}`f` has Morse index $`0` or $`n`, then every pseudo-gradient adapted to {lean}`f` is
+Morse–Smale. This applies, for instance, to the height function on the sphere. -/
 theorem IsMorseSmale.of_manifoldMorseIndex_eq_zero_or_eq_finrank
     {hX : IsAdaptedPseudoGradient f X} (hf : IsMorse 𝓘(ℝ, E) f)
     (hind : ∀ x, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 →
@@ -451,9 +472,9 @@ theorem IsMorseSmale.of_manifoldMorseIndex_eq_zero_or_eq_finrank
     hX.IsMorseSmale :=
   of_subsingleton hf fun x hx ↦ ((hind x hx.1).elim hx.2.1 hx.2.2).elim
 
-/-- **The pointwise elimination rule for `IsMorseSmale`.** Under the Morse–Smale condition, at a
-point `y` of `W^u(a) ∩ W^s(b)` for critical points `a` and `b`, the tangent spaces of `W^u(a)` and
-`W^s(b)` span the tangent space of `M`. -/
+/-- *The pointwise elimination rule for {name}`IsMorseSmale`.* Under the Morse–Smale condition, at a
+point {lean}`y` of $`W^u(a) \cap W^s(b)` for critical points {lean}`a` and {lean}`b`, the tangent
+spaces of $`W^u(a)` and $`W^s(b)` span the tangent space of {lean}`M`. -/
 theorem IsMorseSmale.span_mtangentConeAt_sup_eq_top {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale)
     (hy : y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet b) :
@@ -461,9 +482,9 @@ theorem IsMorseSmale.span_mtangentConeAt_sup_eq_top {hX : IsAdaptedPseudoGradien
       Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX.flow.stableSet b) y) = ⊤ :=
   h (hX.mfderiv_eq_zero_of_mem_unstableSet hy.1) (hX.mfderiv_eq_zero_of_mem_stableSet hy.2) hy
 
-/-- **Reversing a Morse–Smale pseudo-gradient.** If a pseudo-gradient `X` adapted to a Morse
-function `f` is Morse–Smale, then so is `-X`, adapted to `-f`: reversing the flow exchanges the
-unstable and stable manifolds of each critical point. -/
+/-- *Reversing a Morse–Smale pseudo-gradient.* If a pseudo-gradient {lean}`X` adapted to a Morse
+function {lean}`f` is Morse–Smale, then so is $`-X`, adapted to $`-f`: reversing the flow exchanges
+the unstable and stable manifolds of each critical point. -/
 theorem IsMorseSmale.neg {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) : (hX.neg hf).IsMorseSmale := by
   intro a b y ha hb hy
@@ -472,10 +493,11 @@ theorem IsMorseSmale.neg {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale
   rw [sup_comm]
   exact h hb ha ⟨hy.2, hy.1⟩
 
-/-- **Spaces of trajectories are manifolds.** Under the Morse–Smale condition, if some trajectory
-runs from a critical point `a` to a critical point `b`, then `W^u(a) ∩ W^s(b)` carries a smooth
-manifold structure, modelled on a subspace of dimension `ind a - ind b`, with its subspace topology
-and a smooth inclusion into `M`. -/
+/-- *Spaces of trajectories are manifolds.* Under the Morse–Smale condition, if some trajectory runs
+from a critical point {lean}`a` to a critical point {lean}`b`, then $`W^u(a) \cap W^s(b)` carries a
+smooth manifold structure, modelled on a subspace of dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b)`, with its subspace topology and a smooth inclusion
+into {lean}`M`. -/
 theorem IsMorseSmale.exists_unstableSet_inter_stableSet_isManifold
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     (hne : (hX.flow.unstableSet a ∩ hX.flow.stableSet b).Nonempty) :
@@ -488,8 +510,9 @@ theorem IsMorseSmale.exists_unstableSet_inter_stableSet_isManifold
   hX.exists_unstableSet_inter_stableSet_isManifold hX hf
     (fun _ hy ↦ h.span_mtangentConeAt_sup_eq_top hy) hne
 
-/-- **Under the Morse–Smale condition, the Morse index drops along every trajectory** joining
-distinct critical points: if a trajectory runs from `a` to `b ≠ a`, then `ind b < ind a`. -/
+/-- *Under the Morse–Smale condition, the Morse index drops along every trajectory* joining distinct
+critical points: if a trajectory runs from {lean}`a` to $`b \ne a`, then
+$`\operatorname{ind}(b) < \operatorname{ind}(a)`. -/
 theorem IsMorseSmale.manifoldMorseIndex_lt {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (hab : a ≠ b)
     (hne : (hX.flow.unstableSet a ∩ hX.flow.stableSet b).Nonempty) :
@@ -497,8 +520,9 @@ theorem IsMorseSmale.manifoldMorseIndex_lt {hX : IsAdaptedPseudoGradient f X}
   hX.manifoldMorseIndex_lt_of_mem_unstableSet_inter_stableSet hf hab hne.some_mem
     (h.span_mtangentConeAt_sup_eq_top hne.some_mem)
 
-/-- **Under the Morse–Smale condition, no trajectory runs up in index**: for distinct critical
-points with `ind a ≤ ind b`, the unstable manifold of `a` misses the stable manifold of `b`. -/
+/-- *Under the Morse–Smale condition, no trajectory runs up in index*: for distinct critical points
+with $`\operatorname{ind}(a) \le \operatorname{ind}(b)`, the unstable manifold of {lean}`a` misses
+the stable manifold of {lean}`b`. -/
 theorem IsMorseSmale.unstableSet_inter_stableSet_eq_empty {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (hab : a ≠ b)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f a ≤ manifoldMorseIndex 𝓘(ℝ, E) f b) :
@@ -509,10 +533,11 @@ section TransverseSets
 
 open Filter Topology
 
-/-- **A set transverse to an unstable manifold, of complementary dimension, is transverse to the
-flow.** Let `Z` be flattened near a regular point `y` of `W^u(q)`, of dimension `n - ind q` and
-transverse to `W^u(q)` at `y`. Then the tangent spaces of `Z` and `W^u(q)` at `y` meet in `0`, so
-`X y`, which is tangent to `W^u(q)` and nonzero, is not tangent to `Z`. -/
+/-- *A set transverse to an unstable manifold, of complementary dimension, is transverse to the
+flow.* Let {lean}`Z` be flattened near a regular point {lean}`y` of $`W^u(q)`, of dimension
+$`n - \operatorname{ind}(q)` and transverse to $`W^u(q)` at {lean}`y`. Then the tangent spaces of
+{lean}`Z` and $`W^u(q)` at {lean}`y` meet in $`0`, so {lean}`X y`, which is tangent to $`W^u(q)` and
+nonzero, is not tangent to {lean}`Z`. -/
 theorem notMem_span_mtangentConeAt_of_isSliceChart (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {q : M} {Z : Set M} {L : Submodule ℝ E}
     {φZ : OpenPartialHomeomorph M E} (hφZ : φZ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -544,10 +569,11 @@ theorem notMem_span_mtangentConeAt_of_isSliceChart (hX : IsAdaptedPseudoGradient
   rw [h0, map_zero] at this
   exact lt_irrefl _ this
 
-/-- **An orbit meets a set transverse to the flow at most once near a regular point.** Let `Z` be
-a set flattened near a point `y` by a chart of the maximal atlas, with `X y` not tangent to `Z` at
-`y`, so that `X y ≠ 0` and `y` is not a critical point. Then two points of `Z` near `y` on a common
-orbit are equal, and the time from one to the other is `0`. -/
+/-- *An orbit meets a set transverse to the flow at most once near a regular point.* Let {lean}`Z`
+be a set flattened near a point {lean}`y` by a chart of the maximal atlas, with {lean}`X y` not
+tangent to {lean}`Z` at {lean}`y`, so that {lean}`X y ≠ 0` and {lean}`y` is not a critical point.
+Then two points of {lean}`Z` near {lean}`y` on a common orbit are equal, and the time from one to
+the other is $`0`. -/
 theorem eventually_eq_zero_of_flow_eq_of_isSliceChart (hX : IsAdaptedPseudoGradient f X)
     {Z : Set M} {L : Submodule ℝ E} {φZ : OpenPartialHomeomorph M E}
     (hφZ : φZ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) (hZ : IsSliceChart φZ (L : Set E) Z)

@@ -10,52 +10,57 @@ public import TauCeti.Geometry.Manifold.Orientation.Sign
 public import TauCeti.Geometry.Manifold.PontryaginThom.EulerClass
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.ShuffleCross
 import TauCeti.Geometry.Manifold.Degree.Homological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth orientations along framed tubes
 
-Let `τ : S × V → M` be a framed tube around `f : S → M` (`TauCeti.IsFramedTube`), with `S` and
-`M` smooth manifolds without boundary oriented by `oS` and `oM`, and the fibre `V` a real normed
-space of finite dimension oriented by `ω`. This file shows that if `τ` preserves orientations at
-`(s, 0)`, for the product of `oS` with the constant orientation of `V`, then the local cross product
-of the framed tube (`TauCeti.IsFramedTube.localCross`, core first) carries the local orientation of
-`S` at `s` times that of `V` at `0` to the Koszul sign `(-1) ^ (dim S * dim V)` times the local
-orientation of `M` at `f s`
-(`TauCeti.IsFramedTube.localCross_tmul_eq_neg_one_pow_smul_toHomologicalOrientation`).
+Let $`\tau : S \times V \to M` be a framed tube around $`f : S \to M`
+({name}`TauCeti.IsFramedTube`), with $`S` and $`M` smooth manifolds without boundary oriented by
+$`oS` and $`oM`, and the fibre $`V` a real normed space of finite dimension oriented by $`\omega`.
+This file shows that if $`\tau` preserves orientations at $`(s, 0)`, for the product of $`oS` with
+the constant orientation of $`V`, then the local cross product of the framed tube
+({name}`TauCeti.IsFramedTube.localCross`, core first) carries the local orientation of $`S` at $`s`
+times that of $`V` at $`0` to the Koszul sign $`(-1)^{\dim S \cdot \dim V}` times the local
+orientation of $`M` at $`f(s)`
+({forward}`TauCeti.IsFramedTube.localCross_tmul_eq_neg_one_pow_smul_toHomologicalOrientation`).
 
-For the fibre `ℂ` with its complex orientation the sign is `1`. So the fundamental classes of
-smooth orientations satisfy the orientation convention "core followed by fibre" of the cap formula
-for the Euler class: if `τ` preserves orientations along the core, the local class of `[M]` at
-`f s` is the image under the tube of the local class of `[S]` at `s` times the complex local
-orientation `TauCeti.complexUnitLocalOrientation`
-(`TauCeti.IsFramedTube.singularHomologyToLocalHomology_eq_localCross_complexUnitLocalOrientation`).
+For the fibre $`\mathbb{C}` with its complex orientation the sign is $`1`. So the fundamental
+classes of smooth orientations satisfy the orientation convention "core followed by fibre" of the
+cap formula for the Euler class: if $`\tau` preserves orientations along the core, the local class
+of $`[M]` at $`f(s)` is the image under the tube of the local class of $`[S]` at $`s` times the
+complex local orientation {name}`TauCeti.complexUnitLocalOrientation`
+({forward}`TauCeti.IsFramedTube.singularHomologyToLocalHomology_eq_localCross_complexUnitLocalOrientation`).
 This is the hypothesis on the core classes of the cap formula
-`TauCeti.VectorBundleOrientation.`
-`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`, which then reads
-`[M] ⌢ e(E) = ∑ i, m i • (f i)_*[S i]` for the fundamental classes of the smooth orientations.
+{name (scope := "TauCeti.Topology.VectorBundle.EulerClass")}`TauCeti.VectorBundleOrientation`
+{name (full := TauCeti.VectorBundleOrientation.singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq)}`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`,
+which then reads $`[M] \frown e(E) = \sum_i m_i \cdot (f_i)_*[S_i]` for the fundamental classes of
+the smooth orientations.
 
 The proof compares the two cross products involved. The local cross product of the tube is the
 shuffle cross product of local homology read through the tube, which agrees with the cubical local
-cross product `TauCeti.localHomologyCross`
-(`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross_zero`). The cubical
-local cross product of the local orientations of `oS` and `ω` is the Koszul sign times the local
-orientation of the product orientation
-(`TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`), and the tube carries the
-latter to the local orientation of `M`, since its local index at `(s, 0)` is its orientation sign
-(`TauCeti.Manifold.Orientation.localIndex_toHomologicalOrientation`).
+cross product {name}`TauCeti.localHomologyCross`
+({name}`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross_zero`). The
+cubical local cross product of the local orientations of $`oS` and $`\omega` is the Koszul sign
+times the local orientation of the product orientation
+({name}`TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`), and the tube carries
+the latter to the local orientation of $`M`, since its local index at $`(s, 0)` is its orientation
+sign ({name}`TauCeti.Manifold.Orientation.localIndex_toHomologicalOrientation`).
 
 ## Main results
 
-* `TauCeti.IsFramedTube.localCross_tmul_eq_neg_one_pow_smul_toHomologicalOrientation`: an
+* {forward}`TauCeti.IsFramedTube.localCross_tmul_eq_neg_one_pow_smul_toHomologicalOrientation`: an
   orientation-preserving tube relates the local orientations of the core, the fibre and the
   ambient manifold by the local cross product, up to the Koszul sign.
-* `TauCeti.IsFramedTube.singularHomologyToLocalHomology_eq_localCross_complexUnitLocalOrientation`:
-  for the fibre `ℂ`, classes whose local images are the smooth local orientations satisfy the
-  convention "core followed by fibre" of the Euler class cap formula.
+* {forward}`TauCeti.IsFramedTube.singularHomologyToLocalHomology_eq_localCross_complexUnitLocalOrientation`:
+  for the fibre $`\mathbb{C}`, classes whose local images are the smooth local orientations satisfy
+  the convention "core followed by fibre" of the Euler class cap formula.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations and fundamental classes) and Section 3.B (the cross product).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Remark 9.2.4 (the orientation
@@ -83,7 +88,7 @@ variable {S M V : Type} [TopologicalSpace S] [TopologicalSpace M] [NormedAddComm
 private def tubeContinuousMap (h : IsFramedTube f τ) : C(S × V, M) :=
   ⟨τ, h.isOpenEmbedding.continuous⟩
 
-/-- Only the point `(s, 0)` of the tube lies over `f s`. -/
+/-- Only the point $`(s, 0)` of the tube lies over {lean}`f s`. -/
 private lemma tubeContinuousMap_preimage_subset (h : IsFramedTube f τ) (s : S) :
     h.tubeContinuousMap ⁻¹' {f s} ⊆ {s} ×ˢ ({0} : Set V) := by
   rintro p (hp : τ p = f s)
@@ -91,10 +96,10 @@ private lemma tubeContinuousMap_preimage_subset (h : IsFramedTube f τ) (s : S) 
   rw [h.isOpenEmbedding.injective hp]
   exact ⟨rfl, rfl⟩
 
-/-- **The local cross product of a tube through the product pair.** The local cross product of a
-framed tube at `s` is the shuffle cross product of local homology, read in `ULift ℤ` through the
-right unitor and in the local homology of `S × V` at `{s} × {0}` through `TauCeti.prodPairIso`,
-followed by the tube and by the left unitor. -/
+/-- *The local cross product of a tube through the product pair.* The local cross product of a
+framed tube at {lean}`s` is the shuffle cross product of local homology, read in {lean}`ULift ℤ`
+through the right unitor and in the local homology of $`S \times V` at $`\{s\} \times \{0\}` through
+{name}`TauCeti.prodPairIso`, followed by the tube and by the left unitor. -/
 private lemma localCross_eq_comp_localHomologyMap (h : IsFramedTube f τ) (s : S) (q r : ℕ) :
     h.localCross (ModuleCat.of ℤ (ULift.{0} ℤ)) s q r (q + r) rfl =
       (HomologicalComplex.homologyCross
@@ -145,16 +150,17 @@ variable {S M V E F H H' : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fin
   [IsManifold I 1 S] [ChartedSpace E S] [TopologicalSpace M] [T2Space M] [ChartedSpace H' M]
   [IsManifold J 1 M] [ChartedSpace F M] {m : ℕ}
 
-/-- **An orientation-preserving tube relates the local orientations by the local cross product.**
-Let `τ : S × V → M` be a framed tube around `f`, with `S` and `M` smooth manifolds without
-boundary of dimensions `m + 1` and `m + 1 + k + 1` oriented by `oS` and `oM`, and `V` a real normed
-space of dimension `k + 1` oriented by `ω`. If `τ` preserves orientations at `(s, 0)` for the
-product of `oS` with the constant orientation of `ω`, then for any class `y ∈ H_{m+1}(S; ℤ)` whose
-image in the local homology at `s` is the local orientation of `oS`, the local cross product of
-the tube, core first, carries the local class of `y` at `s` times the local orientation of `ω`
-(read with the unit coefficients of the fibre) to `(-1) ^ ((m + 1) (k + 1))` times the local
-orientation of `oM` at `f s` (read with the coefficients `ℤ ⊗ ULift ℤ` of the local cross
-product). -/
+/-- *An orientation-preserving tube relates the local orientations by the local cross product.* Let
+$`\tau : S \times V \to M` be a framed tube around {lean}`f`, with {lean}`S` and {lean}`M` smooth
+manifolds without boundary of dimensions $`m + 1` and $`m + 1 + k + 1` oriented by {lean}`oS` and
+{lean}`oM`, and {lean}`V` a real normed space of dimension $`k + 1` oriented by {lean}`ω`. If
+{lean}`τ` preserves orientations at $`(s, 0)` for the product of {lean}`oS` with the constant
+orientation of {lean}`ω`, then for any class $`y \in H_{m+1}(S; \mathbb{Z})` whose image in the
+local homology at {lean}`s` is the local orientation of {lean}`oS`, the local cross product of the
+tube, core first, carries the local class of {lean}`y` at {lean}`s` times the local orientation of
+{lean}`ω` (read with the unit coefficients of the fibre) to $`(-1)^{(m + 1) (k + 1)}` times the
+local orientation of {lean}`oM` at {lean}`f s` (read with the coefficients {lean}`ℤ ⊗ ULift ℤ` of
+the local cross product). -/
 theorem localCross_tmul_eq_neg_one_pow_smul_toHomologicalOrientation [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] [ChartedSpace (E × V) (S × V)] {k : ℕ}
     {f : S → M} {τ : S × V → M} (h : IsFramedTube f τ)
@@ -213,17 +219,20 @@ theorem localCross_tmul_eq_neg_one_pow_smul_toHomologicalOrientation [NormedAddC
   simp only [ConcreteCategory.comp_apply]
   rw [hB, hA, map_zsmul]
 
-/-- **Smooth orientations along a tube with fibre `ℂ` follow the convention "core followed by
-fibre".** Let `τ : S × ℂ → M` be a framed tube around `f`, with `S` and `M` smooth manifolds
-without boundary of dimensions `m + 1` and `m + 3` oriented by `oS` and `oM`, preserving
-orientations at `(s, 0)` for the product of `oS` with the complex orientation of `ℂ`. Let
-`y ∈ H_{m+1}(S; ℤ)` and `z ∈ H_{m+3}(M; ℤ)` be classes whose images in the local homology at `s`
-and at `f s` are the local orientations of `oS` and `oM`, such as the fundamental classes of these
-orientations when `S` and `M` are compact. Then the local class of `z` at `f s` is the image under
-the tube of the local class of `y` at `s` times the complex local orientation
-`TauCeti.complexUnitLocalOrientation`. Holding at every point of `S`, this is the hypothesis on
-the core classes of the cap formula `TauCeti.VectorBundleOrientation.`
-`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`. -/
+/-- *Smooth orientations along a tube with fibre $`\mathbb{C}` follow the convention "core followed
+by fibre".* Let $`\tau : S \times \mathbb{C} \to M` be a framed tube around {lean}`f`, with
+{lean}`S` and {lean}`M` smooth manifolds without boundary of dimensions $`m + 1` and $`m + 3`
+oriented by {lean}`oS` and {lean}`oM`, preserving orientations at $`(s, 0)` for the product of
+{lean}`oS` with the complex orientation of $`\mathbb{C}`. Let $`y \in H_{m+1}(S; \mathbb{Z})` and
+$`z \in H_{m+3}(M; \mathbb{Z})` be classes whose images in the local homology at {lean}`s` and at
+{lean}`f s` are the local orientations of {lean}`oS` and {lean}`oM`, such as the fundamental classes
+of these orientations when {lean}`S` and {lean}`M` are compact. Then the local class of {lean}`z` at
+{lean}`f s` is the image under the tube of the local class of {lean}`y` at {lean}`s` times the
+complex local orientation {name}`TauCeti.complexUnitLocalOrientation`. Holding at every point of
+{lean}`S`, this is the hypothesis on the core classes of the cap formula
+{name (scope := "TauCeti.Topology.VectorBundle.EulerClass")}`TauCeti.VectorBundleOrientation`
+{name (full := TauCeti.VectorBundleOrientation.singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq)}`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`.
+-/
 theorem singularHomologyToLocalHomology_eq_localCross_complexUnitLocalOrientation
     [ChartedSpace (E × ℂ) (S × ℂ)] {f : S → M} {τ : S × ℂ → M} (h : IsFramedTube f τ)
     (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = m + 1 + 1 + 1)

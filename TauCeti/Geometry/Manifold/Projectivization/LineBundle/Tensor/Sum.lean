@@ -10,27 +10,33 @@ public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Associator
 import TauCeti.Topology.VectorBundle.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Tensoring a split projective bundle by a twisting line
 
-For a finite family of integers `k`, tensoring the split projective bundle with summands
-`𝒪(k i)` by `𝒪(m)` shifts the degree of each summand by `m`. The fibre equivalence in
-the preferred frames sends `v ⊗ a` to `a • v`. The same formula holds in every affine
-chart, since the transition for degree `k i + m` is the product of the two transitions.
-It gives an analytic diffeomorphism of total spaces over the identity, including for
+For a finite family of integers $`k`, tensoring the split projective bundle with summands
+$`\mathcal{O}(k i)` by $`\mathcal{O}(m)` shifts the degree of each summand by $`m`. The fibre
+equivalence in the preferred frames sends $`v \otimes a` to $`a \cdot v`. The same formula holds in
+every affine chart, since the transition for degree $`k(i) + m` is the product of the two
+transitions. It gives an analytic diffeomorphism of total spaces over the identity, including for
 the empty family of summands.
 
 On the complex projective line this identifies the actual tensor bundle
-`(𝒪(-3) ⊕ 𝒪) ⊗ 𝒪(m)` with `𝒪(m - 3) ⊕ 𝒪(m)`.
+$`(\mathcal{O}(-3) \oplus \mathcal{O}) \otimes \mathcal{O}(m)` with
+$`\mathcal{O}(m - 3) \oplus \mathcal{O}(m)`.
 
-This adapts the fibre equivalence `Projectivization.twistTensorEquiv` and the chart proof
-`Projectivization.inCoordinates_twistTensorEquiv` in `LineBundle/Tensor.lean` from two lines
-to a split bundle and a line.
+This adapts the fibre equivalence
+{name (scope := "TauCeti.Geometry.Manifold.Projectivization.LineBundle.Tensor")}`Projectivization.twistTensorEquiv`
+and the chart proof
+{name (scope := "TauCeti.Geometry.Manifold.Projectivization.LineBundle.Tensor")}`Projectivization.inCoordinates_twistTensorEquiv`
+in {module -checked}`TauCeti.Geometry.Manifold.Projectivization.LineBundle.Tensor` from two lines to
+a split bundle and a line.
 
 ## References
 
-* Griffiths and Harris, *Principles of Algebraic Geometry*, Ch. 0 §5 (tensor transitions).
-* Huybrechts, *Complex Geometry*, §2.2.
+* Griffiths and Harris, _Principles of Algebraic Geometry_, Ch. 0 §5 (tensor transitions).
+* Huybrechts, _Complex Geometry_, §2.2.
 -/
 
 public noncomputable section
@@ -126,8 +132,8 @@ theorem contMDiff_twistSumTensorEquiv :
     (c := fun _ ↦ (ProjectiveTensor.rid 𝕜 (ι → 𝕜)).toContinuousLinearEquiv.toContinuousLinearMap)
     fun _ _ _ hx ↦ inCoordinates_twistSumTensorEquiv k m hx
 
-/-- Tensoring a split bundle on projective space by the line of degree `m` adds `m` to each
-summand degree, by an analytic diffeomorphism covering the identity. -/
+/-- Tensoring a split bundle on projective space by the line of degree {lean}`m` adds {lean}`m` to
+each summand degree, by an analytic diffeomorphism covering the identity. -/
 def twistSumTensorDiffeomorph :
     TotalSpace (ProjectiveTensor 𝕜 (ι → 𝕜) 𝕜)
         (fun x : ℙ 𝕜 (Fin (n + 1) → 𝕜) ↦ (twistSumCore k).Fiber x ⊗[𝕜] (twistCore m).Fiber x)

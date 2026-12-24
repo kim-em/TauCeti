@@ -15,63 +15,70 @@ public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 
 import TauCeti.Analysis.Normed.Group.BallSphere
 import TauCeti.Geometry.Manifold.MFDeriv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing Riemannian metrics along the neck of a connected sum
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` of `M` and `N` removes the centres of the balls
-`e₁ : E → M` and `e₂ : E → N` and glues `e₁ v` to `e₂ (inversion 0 1 v)` for `v ≠ 0`. Let `g₁` and
-`g₂` be smooth metrics on `M` and `N`, and let `0 ≤ a < b`. Suppose that on the *neck*
-`a < ‖v‖ < b` the gluing map `e₂ ∘ inversion 0 1 ∘ e₁⁻¹` carries `g₁` to `g₂`, in the sense that
-for all `ξ` and `ζ`
+The connected sum {name}`TauCeti.ConnectedSum` e₁ e₂ of $`M` and $`N` removes the centres of the
+balls $`e_1 : E \to M` and $`e_2 : E \to N` and glues $`e_1 v` to
+$`e_2(\operatorname{inversion}(0, 1, v))` for $`v \ne 0`. Let $`g_1` and $`g_2` be smooth metrics on
+$`M` and $`N`, and let $`0 \le a < b`. Suppose that on the _neck_ $`a < \|v\| < b` the gluing map
+$`e_2 \circ \operatorname{inversion}(0, 1) \circ e_1^{-1}` carries $`g_1` to $`g_2`, in the sense
+that for all $`\xi` and $`\zeta`
 
-`g₁ (De₁ ξ, De₁ ζ) = g₂ (D(e₂ ∘ inversion 0 1) ξ, D(e₂ ∘ inversion 0 1) ζ)`
+$`g_1(De_1(\xi), De_1(\zeta)) = g_2(D(e_2 \circ \operatorname{inversion}(0, 1))(\xi), D(e_2 \circ \operatorname{inversion}(0, 1))(\zeta))`
 
-at `v`. Then `M # N` carries the metric `Bundle.ContMDiffRiemannianMetric.connectedSum` which is
-`g₁` on `M` outside the closed ball `e₁ (closedBall 0 a)` and `g₂` on `N` outside the closed ball
-`e₂ (closedBall 0 b⁻¹)`. These two regions cover the connected sum and meet exactly along the neck,
-where the two metrics agree. Its scalar curvature at each point is that of `g₁` or of `g₂`; the
-consequence for positive scalar curvature is
-`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.connectedSum`.
+at $`v`. Then $`M \# N` carries the metric {forward}`Bundle.ContMDiffRiemannianMetric.connectedSum`
+which is $`g_1` on $`M` outside the closed ball $`e_1(\operatorname{closedBall}(0, a))` and $`g_2`
+on $`N` outside the closed ball $`e_2(\operatorname{closedBall}(0, b^{-1}))`. These two regions
+cover the connected sum and meet exactly along the neck, where the two metrics agree. Its scalar
+curvature at each point is that of $`g_1` or of $`g_2`; the consequence for positive scalar
+curvature is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.ConnectedSum")}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.connectedSum`.
 
-The metric is descended (`Bundle.ContMDiffRiemannianMetric.descend`) from the disjoint union of
-the restrictions of `g₁` and `g₂` to the two regions, along the map from that disjoint union onto
-`M # N`, which is a surjective local diffeomorphism.
+The metric is descended ({name}`Bundle.ContMDiffRiemannianMetric.descend`) from the disjoint union
+of the restrictions of $`g_1` and $`g_2` to the two regions, along the map from that disjoint union
+onto $`M \# N`, which is a surjective local diffeomorphism.
 
-The basic example of the neck hypothesis is a cylindrical neck. The metric `⟪ξ, ζ⟫ / ‖v‖ ^ 2` on
-`E ∖ {0}` is the product metric `g_S + dt²` of the cylinder `S × ℝ` in the logarithmic polar
-coordinates `v = e^t u`, and it is invariant under the inversion
-(`EuclideanGeometry.inner_fderiv_inversion_div_dist_sq`). So if `g₁` read through `e₁` is this
-cylinder metric for `a < ‖v‖ < b`, and `g₂` read through `e₂` is the cylinder metric for
-`b⁻¹ < ‖w‖ < a⁻¹`, the neck hypothesis holds
-(`Bundle.ContMDiffRiemannianMetric.inner_mfderiv_inversion_eq_of_cylinder`). In the construction
-of Gromov and Lawson a metric of positive scalar curvature is first deformed near a point, keeping
-its scalar curvature positive, into a torpedo whose cylindrical end is such a neck; two such
-metrics are then joined along their necks as here. That deformation is not carried out here.
+The basic example of the neck hypothesis is a cylindrical neck. The metric
+$`\langle \xi, \zeta \rangle / \|v\|^2` on $`E \setminus \{0\}` is the product metric $`g_S + dt^2`
+of the cylinder $`S \times \mathbb{R}` in the logarithmic polar coordinates $`v = e^t u`, and it is
+invariant under the inversion ({name}`EuclideanGeometry.inner_fderiv_inversion_div_dist_sq`). So if
+$`g_1` read through $`e_1` is this cylinder metric for $`a < \|v\| < b`, and $`g_2` read through
+$`e_2` is the cylinder metric for $`b^{-1} < \|w\| < a^{-1}`, the neck hypothesis holds
+({forward}`Bundle.ContMDiffRiemannianMetric.inner_mfderiv_inversion_eq_of_cylinder`). In the
+construction of Gromov and Lawson a metric of positive scalar curvature is first deformed near a
+point, keeping its scalar curvature positive, into a torpedo whose cylindrical end is such a neck;
+two such metrics are then joined along their necks as here. That deformation is not carried out
+here.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.connectedSum`: the metric on `M # N` glued from `g₁` and `g₂`
-  along the neck.
+* {forward}`Bundle.ContMDiffRiemannianMetric.connectedSum`: the metric on $`M \# N` glued from
+  $`g_1` and $`g_2` along the neck.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inl` and
-  `Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inr`: the glued metric is `g₁` on
-  `M` outside `e₁ (closedBall 0 a)` and `g₂` on `N` outside `e₂ (closedBall 0 b⁻¹)`.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_connectedSum_inl` and
-  `Bundle.ContMDiffRiemannianMetric.scalarCurvature_connectedSum_inr`: its scalar curvature there
-  is that of `g₁`, respectively `g₂`.
-* `Bundle.ContMDiffRiemannianMetric.range_scalarCurvature_connectedSum_subset`: every value of its
-  scalar curvature is a value of the scalar curvature of `g₁` or of `g₂`.
-* `Bundle.ContMDiffRiemannianMetric.inner_mfderiv_inversion_eq_of_cylinder`: two cylindrical
-  necks satisfy the neck hypothesis.
+* {forward}`Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inl` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inr`: the glued metric is
+  $`g_1` on $`M` outside $`e_1(\operatorname{closedBall}(0, a))` and $`g_2` on $`N` outside
+  $`e_2(\operatorname{closedBall}(0, b^{-1}))`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_connectedSum_inl` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_connectedSum_inr`: its scalar curvature
+  there is that of $`g_1`, respectively $`g_2`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.range_scalarCurvature_connectedSum_subset`: every value
+  of its scalar curvature is a value of the scalar curvature of $`g_1` or of $`g_2`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.inner_mfderiv_inversion_eq_of_cylinder`: two
+  cylindrical necks satisfy the neck hypothesis.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive
   scalar curvature*, Ann. of Math. 111 (1980), 423–434, Theorem A, for the neck construction.
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1, for the
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1, for the
   connected sum glued by the inversion.
 -/
 
@@ -92,7 +99,7 @@ section Neck
 variable {E : Type*} [NormedAddCommGroup E] {a b : ℝ}
 
 variable (E) in
-/-- The neck `a < ‖v‖ < b`. -/
+/-- The neck $`a < \|v\| < b`. -/
 private def neck (a b : ℝ) : Opens E :=
   ⟨{v | a < ‖v‖ ∧ ‖v‖ < b},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
@@ -103,7 +110,7 @@ private theorem mem_neck {v : E} : v ∈ neck E a b ↔ a < ‖v‖ ∧ ‖v‖ 
 private theorem ne_zero_of_mem_neck (ha : 0 ≤ a) (w : neck E a b) : w.val ≠ 0 :=
   norm_pos_iff.1 (ha.trans_lt (mem_neck.1 w.property).1)
 
-/-- The neck, mapped into the first punctured summand by `e₁`. -/
+/-- The neck, mapped into the first punctured summand by {lean}`e₁`. -/
 private def neckPunctureInl {M : Type*} [TopologicalSpace M] [T1Space M] {e₁ : E → M}
     (h₁ : IsOpenEmbedding e₁) (ha : 0 ≤ a) (w : neck E a b) : puncture e₁ :=
   ⟨e₁ w.val, mem_puncture.2 (h₁.injective.ne (ne_zero_of_mem_neck ha w))⟩
@@ -122,7 +129,7 @@ section NeckPuncture
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [T1Space N] {e₂ : E → N} {a b : ℝ}
 
-/-- The neck, mapped into the second punctured summand by `e₂ ∘ inversion 0 1`. -/
+/-- The neck, mapped into the second punctured summand by {lean}`e₂ ∘ inversion 0 1`. -/
 private def neckPunctureInr (h₂ : IsOpenEmbedding e₂) (ha : 0 ≤ a) (w : neck E a b) :
     puncture e₂ :=
   ⟨e₂ (inversion 0 1 w.val), apply_inversion_mem_puncture h₂.injective (ne_zero_of_mem_neck ha w)⟩
@@ -146,8 +153,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {N : Type*} [TopologicalSpace N] [T2Space N] [ChartedSpace H N]
   {e₁ : E → M} {e₂ : E → N} {a b : ℝ}
 
-/-- The points of the punctured summands outside the closed balls `e₁ (closedBall 0 a)` and
-`e₂ (closedBall 0 b⁻¹)`. -/
+/-- The points of the punctured summands outside the closed balls
+$`e_1(\operatorname{closedBall}(0, a))` and $`e_2(\operatorname{closedBall}(0, b^{-1}))`. -/
 private def outer (e₁ : E → M) (e₂ : E → N) (a b : ℝ) : Set (puncture e₁ ⊕ puncture e₂) :=
   {z | Sum.elim (fun x : puncture e₁ ↦ (x : M) ∉ e₁ '' closedBall 0 a)
     (fun y : puncture e₂ ↦ (y : N) ∉ e₂ '' closedBall 0 b⁻¹) z}
@@ -220,13 +227,13 @@ private theorem outerMap_surjective (ha : 0 ≤ a) (hab : a < b) :
         exact inl_inversion_eq_inr hx hy
     · exact ⟨⟨.inr ⟨y, hy⟩, hyb⟩, outerMap_apply h₁ h₂ _⟩
 
-/-- The neck, mapped into the first region by `e₁`. -/
+/-- The neck, mapped into the first region by {lean}`e₁`. -/
 private def neckInl (ha : 0 ≤ a) (w : neck E a b) :
     outerOpens (a := a) (b := b) h₁.continuous h₂.continuous :=
   ⟨.inl (neckPunctureInl h₁ ha w),
     h₁.injective.apply_notMem_image_closedBall_zero_iff.2 (mem_neck.1 w.property).1⟩
 
-/-- The neck, mapped into the second region by `e₂ ∘ inversion 0 1`. -/
+/-- The neck, mapped into the second region by {lean}`e₂ ∘ inversion 0 1`. -/
 private def neckInr (ha : 0 ≤ a) (w : neck E a b) :
     outerOpens (a := a) (b := b) h₁.continuous h₂.continuous :=
   ⟨.inr (neckPunctureInr h₂ ha w), h₂.injective.apply_notMem_image_closedBall_zero_iff.2 <|
@@ -263,7 +270,7 @@ private theorem contMDiff_neckInr (ha : 0 ≤ a) :
     (ContMDiff.inr.contMDiffAt.comp w (contMDiff_neckPunctureInr h₂ d₂ ha w))
 
 include d₁ in
-/-- Along the neck, the map into the first region has the differential of `e₁`. -/
+/-- Along the neck, the map into the first region has the differential of {lean}`e₁`. -/
 private theorem mfderiv_neckInl_apply (ha : 0 ≤ a) (w : neck E a b)
     (ξ : TangentSpace 𝓘(ℝ, E) w) :
     mfderiv 𝓘(ℝ, E) I (neckInl h₁ h₂ ha) w ξ = mfderiv 𝓘(ℝ, E) I e₁ w.val ξ := by
@@ -277,7 +284,7 @@ private theorem mfderiv_neckInl_apply (ha : 0 ≤ a) (w : neck E a b)
 
 include d₂ in
 /-- Along the neck, the map into the second region has the differential of
-`e₂ ∘ inversion 0 1`. -/
+{lean}`e₂ ∘ inversion 0 1`. -/
 private theorem mfderiv_neckInr_apply (ha : 0 ≤ a) (w : neck E a b)
     (ξ : TangentSpace 𝓘(ℝ, E) w) :
     mfderiv 𝓘(ℝ, E) I (neckInr h₁ h₂ ha) w ξ =
@@ -328,7 +335,7 @@ private theorem isLocalDiffeomorph_outerMap :
   fun z ↦ (TauCeti.isLocalDiffeomorph_subtype_val z).comp
     (hg := isLocalDiffeomorph_mk (n := ⊤) h₁ h₂ d₁ d₂ z.val)
 
-/-- The disjoint union of `g₁` and `g₂`, restricted to the two regions. -/
+/-- The disjoint union of {lean}`g₁` and {lean}`g₂`, restricted to the two regions. -/
 private def outerMetric :
     ContMDiffRiemannianMetric I ∞ E (fun z : outerOpens (a := a) (b := b) h₁.continuous
       h₂.continuous ↦ TangentSpace I z) :=
@@ -458,12 +465,13 @@ private theorem outerMetric_inner_eq (ha : 0 ≤ a) (hab : a < b) :
         hu.symm hu'.symm).symm
 
 variable (g₁ g₂) in
-/-- **The metric of a connected sum glued along a neck.** Let `0 ≤ a < b`, and suppose that on the
-neck `a < ‖v‖ < b` the gluing map `e₂ ∘ inversion 0 1 ∘ e₁⁻¹` of the connected sum carries `g₁`
-to `g₂` (the hypothesis `hg`). This is the metric on `M # N` which is `g₁` on `M` outside
-`e₁ (closedBall 0 a)` and `g₂` on `N` outside `e₂ (closedBall 0 b⁻¹)`
-(`Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inl`,
-`Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inr`). -/
+/-- *The metric of a connected sum glued along a neck.* Let $`0 \le a < b`, and suppose that on the
+neck $`a < \|v\| < b` the gluing map $`e_2 \circ \operatorname{inversion}(0, 1) \circ e_1^{-1}` of
+the connected sum carries {lean}`g₁` to {lean}`g₂` (the hypothesis {lean}`hg`). This is the metric
+on $`M \# N` which is {lean}`g₁` on {lean}`M` outside $`e_1(\operatorname{closedBall}(0, a))` and
+{lean}`g₂` on {lean}`N` outside $`e_2(\operatorname{closedBall}(0, b^{-1}))`
+({forward}`Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inl`,
+{forward}`Bundle.ContMDiffRiemannianMetric.connectedSum_inner_mfderiv_inr`). -/
 def connectedSum (ha : 0 ≤ a) (hab : a < b) :
     letI := ConnectedSum.chartedSpace (H := H) h₁ h₂
     haveI := ConnectedSum.isManifold (n := ⊤) h₁ h₂ d₁ d₂
@@ -473,7 +481,7 @@ def connectedSum (ha : 0 ≤ a) (hab : a < b) :
   (outerMetric g₁ g₂ h₁ h₂).descend (isLocalDiffeomorph_outerMap h₁ h₂ d₁ d₂)
     (outerMap_surjective h₁ h₂ ha hab) (outerMetric_inner_eq h₁ h₂ d₁ d₂ hg ha hab)
 
-/-- On `M` outside `e₁ (closedBall 0 a)`, the glued metric is `g₁`. -/
+/-- On {lean}`M` outside $`e_1(\operatorname{closedBall}(0, a))`, the glued metric is {lean}`g₁`. -/
 theorem connectedSum_inner_mfderiv_inl (ha : 0 ≤ a) (hab : a < b) (x : puncture e₁)
     (hx : (x : M) ∉ e₁ '' closedBall 0 a) (u u' : TangentSpace I x) :
     letI := ConnectedSum.chartedSpace (H := H) h₁ h₂
@@ -494,7 +502,8 @@ theorem connectedSum_inner_mfderiv_inl (ha : 0 ≤ a) (hab : a < b) (x : punctur
   exact (congrArg₂ (fun s t ↦ (g₁.connectedSum g₂ h₁ h₂ d₁ d₂ hg ha hab).inner (inl e₁ e₂ x) s t)
     (hD u).symm (hD u').symm).trans (h.trans (outerMetric_inner_inl g₁ g₂ h₁ h₂ x hx u u'))
 
-/-- On `N` outside `e₂ (closedBall 0 b⁻¹)`, the glued metric is `g₂`. -/
+/-- On {lean}`N` outside $`e_2(\operatorname{closedBall}(0, b^{-1}))`, the glued metric is
+{lean}`g₂`. -/
 theorem connectedSum_inner_mfderiv_inr (ha : 0 ≤ a) (hab : a < b) (y : puncture e₂)
     (hy : (y : N) ∉ e₂ '' closedBall 0 b⁻¹) (u u' : TangentSpace I y) :
     letI := ConnectedSum.chartedSpace (H := H) h₁ h₂
@@ -529,7 +538,8 @@ private theorem scalarCurvature_outerMetric_inr (y : puncture e₂)
   rw [outerMetric, scalarCurvature_restrictOpenTangentSpace, scalarCurvature_sumTangentSpace_inr,
     scalarCurvature_restrictOpenTangentSpace]
 
-/-- On `M` outside `e₁ (closedBall 0 a)`, the glued metric has the scalar curvature of `g₁`. -/
+/-- On {lean}`M` outside $`e_1(\operatorname{closedBall}(0, a))`, the glued metric has the scalar
+curvature of {lean}`g₁`. -/
 theorem scalarCurvature_connectedSum_inl (ha : 0 ≤ a) (hab : a < b) (x : puncture e₁)
     (hx : (x : M) ∉ e₁ '' closedBall 0 a) :
     letI := ConnectedSum.chartedSpace (H := H) h₁ h₂
@@ -544,7 +554,8 @@ theorem scalarCurvature_connectedSum_inl (ha : 0 ≤ a) (hab : a < b) (x : punct
     scalarCurvature_descend]
   exact scalarCurvature_outerMetric_inl (g₁ := g₁) (g₂ := g₂) h₁ h₂ x hx
 
-/-- On `N` outside `e₂ (closedBall 0 b⁻¹)`, the glued metric has the scalar curvature of `g₂`. -/
+/-- On {lean}`N` outside $`e_2(\operatorname{closedBall}(0, b^{-1}))`, the glued metric has the
+scalar curvature of {lean}`g₂`. -/
 theorem scalarCurvature_connectedSum_inr (ha : 0 ≤ a) (hab : a < b) (y : puncture e₂)
     (hy : (y : N) ∉ e₂ '' closedBall 0 b⁻¹) :
     letI := ConnectedSum.chartedSpace (H := H) h₁ h₂
@@ -560,8 +571,8 @@ theorem scalarCurvature_connectedSum_inr (ha : 0 ≤ a) (hab : a < b) (y : punct
   exact scalarCurvature_outerMetric_inr (g₁ := g₁) (g₂ := g₂) h₁ h₂ y hy
 
 /-- Every value of the scalar curvature of the glued metric is a value of the scalar curvature of
-`g₁` or of `g₂`: the two regions cover the connected sum, and on each the glued metric has the
-scalar curvature of `g₁`, respectively `g₂`. -/
+{lean}`g₁` or of {lean}`g₂`: the two regions cover the connected sum, and on each the glued metric
+has the scalar curvature of {lean}`g₁`, respectively {lean}`g₂`. -/
 theorem range_scalarCurvature_connectedSum_subset (ha : 0 ≤ a) (hab : a < b) :
     letI := ConnectedSum.chartedSpace (H := H) h₁ h₂
     haveI := ConnectedSum.isManifold (n := ⊤) h₁ h₂ d₁ d₂
@@ -590,11 +601,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
   {g₂ : ContMDiffRiemannianMetric I ∞ E (fun y : N ↦ TangentSpace I y)}
 
-/-- **Cylindrical necks agree.** Suppose that `g₁` read through `e₁` is the cylinder metric
-`⟪ξ, ζ⟫ / ‖v‖ ^ 2` for `a < ‖v‖ < b`, and that `g₂` read through `e₂` is the cylinder metric for
-`b⁻¹ < ‖w‖ < a⁻¹`. Since the inversion preserves the cylinder metric, the gluing map of the
-connected sum carries `g₁` to `g₂` on the neck `a < ‖v‖ < b`: this is the hypothesis of
-`Bundle.ContMDiffRiemannianMetric.connectedSum`. -/
+/-- *Cylindrical necks agree.* Suppose that {lean}`g₁` read through {lean}`e₁` is the cylinder
+metric $`\langle \xi, \zeta \rangle / \|v\|^2` for $`a < \|v\| < b`, and that {lean}`g₂` read
+through {lean}`e₂` is the cylinder metric for $`b^{-1} < \|w\| < a^{-1}`. Since the inversion
+preserves the cylinder metric, the gluing map of the connected sum carries {lean}`g₁` to {lean}`g₂`
+on the neck $`a < \|v\| < b`: this is the hypothesis of
+{name}`Bundle.ContMDiffRiemannianMetric.connectedSum`. -/
 theorem inner_mfderiv_inversion_eq_of_cylinder (ha : 0 < a)
     (hcyl₁ : ∀ v : E, a < ‖v‖ → ‖v‖ < b → ∀ ξ ζ : E,
       g₁.inner (e₁ v) (mfderiv 𝓘(ℝ, E) I e₁ v ξ) (mfderiv 𝓘(ℝ, E) I e₁ v ζ) =

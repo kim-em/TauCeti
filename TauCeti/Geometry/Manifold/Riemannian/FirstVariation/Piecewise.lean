@@ -8,15 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic
 import TauCeti.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # First variation of energy for curves with corners
 
-A continuous piecewise smooth variation is represented by a family `F` and finitely many smooth
-extensions `G i`, one on each closed interval of a nondecreasing partition. The extensions agree
-with `F` on their respective pieces for all variation parameters near zero. Consequently adjacent
+A continuous piecewise smooth variation is represented by a family $`F` and finitely many smooth
+extensions $`G(i)`, one on each closed interval of a nondecreasing partition. The extensions agree
+with $`F` on their respective pieces for all variation parameters near zero. Consequently adjacent
 extensions agree at every moving vertex, while their longitudinal velocities may differ.
 
-The energy is the existing `TauCeti.Manifold.energy` of the assembled curve. It is locally the
+The energy is the existing {name}`TauCeti.Manifold.energy` of the assembled curve. It is locally the
 sum of the piece energies, even though the unrestricted velocity at a corner may take a junk
 value. Summing the smooth first-variation formula gives the endpoint terms, the bulk acceleration
 integrals, and at each interior vertex the incoming boundary pairing minus the outgoing one.
@@ -30,11 +32,11 @@ formula retains all interior corner terms; stationary endpoints do not make them
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press (1963), §12, the first variation of
+* J. Milnor, _Morse Theory_, Princeton University Press (1963), §12, the first variation of
   energy for piecewise smooth curves.
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 9, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 9, §2.
 
-The proof uses `TauCeti.Manifold.hasDerivAt_energy` on each smooth extension.
+The proof uses {name}`TauCeti.Manifold.hasDerivAt_energy` on each smooth extension.
 -/
 
 public section
@@ -46,9 +48,9 @@ noncomputable section
 
 namespace TauCeti.Manifold
 
-/-- If a piecewise family `F` agrees on each closed piece with extensions `G i` near `s = 0` and
-has a stationary left endpoint `τ 0`, then the first extension `G 0` also has stationary left
-endpoint near `s = 0`. -/
+/-- If a piecewise family {lean}`F` agrees on each closed piece with extensions $`G(i)` near
+$`s = 0` and has a stationary left endpoint {lean}`τ 0`, then the first extension {lean}`G 0` also
+has stationary left endpoint near $`s = 0`. -/
 theorem eventually_eq_left_of_piecewise {M : Type*} {n : ℕ} {τ : Fin (n + 2) → ℝ}
     (hτ : Monotone τ) {F : ℝ → ℝ → M} {G : Fin (n + 1) → ℝ → ℝ → M}
     (hFG : ∀ᶠ s in 𝓝 0, ∀ i : Fin (n + 1),
@@ -60,9 +62,9 @@ theorem eventually_eq_left_of_piecewise {M : Type*} {n : ℕ} {τ : Fin (n + 2) 
   filter_upwards [hFG, ha] with s hs hs0
   rw [← hs 0 hleft, hs0, hFG.self_of_nhds 0 hleft]
 
-/-- If a piecewise family `F` agrees on each closed piece with extensions `G i` near `s = 0` and
-has a stationary right endpoint `τ (Fin.last (n + 1))`, then the last extension `G (Fin.last n)`
-also has stationary right endpoint near `s = 0`. -/
+/-- If a piecewise family {lean}`F` agrees on each closed piece with extensions $`G(i)` near
+$`s = 0` and has a stationary right endpoint {lean}`τ (Fin.last (n + 1))`, then the last extension
+{lean}`G (Fin.last n)` also has stationary right endpoint near $`s = 0`. -/
 theorem eventually_eq_right_of_piecewise {M : Type*} {n : ℕ} {τ : Fin (n + 2) → ℝ}
     (hτ : Monotone τ) {F : ℝ → ℝ → M} {G : Fin (n + 1) → ℝ → ℝ → M}
     (hFG : ∀ᶠ s in 𝓝 0, ∀ i : Fin (n + 1),
@@ -139,7 +141,7 @@ variable [FiniteDimensional ℝ E] [IsManifold I 2 M]
 /-- The first variation of energy for a continuous piecewise smooth family, including all
 corner terms. At an interior vertex the scalar jump is the pairing with the incoming velocity
 minus the pairing with the outgoing velocity. The two smooth extensions give the same moving
-vertex by `hFG`; their tangent velocities along the pieces need not agree. -/
+vertex by {lean}`hFG`; their tangent velocities along the pieces need not agree. -/
 theorem hasDerivAt_energy_piecewise {n : ℕ} (τ : Fin (n + 2) → ℝ)
     (hτ : Monotone τ) {F : ℝ → ℝ → M} {G : Fin (n + 1) → ℝ → ℝ → M}
     (hG : ∀ i t, t ∈ Icc (τ i.castSucc) (τ i.succ) →

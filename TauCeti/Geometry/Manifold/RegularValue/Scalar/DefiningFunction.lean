@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Algebra.Structures
 
+set_option doc.verso true
+
 /-!
 # Globalizing a local defining function
 
@@ -21,11 +23,11 @@ positive elsewhere. Consequently regularity of its zero level is preserved.
 This allows a defining function in tubular coordinates to describe an exterior in the ambient
 manifold, including points outside the coordinate neighbourhood. The construction combines the
 local function with the positive constant one using Mathlib's smooth Urysohn lemma
-`exists_contMDiffMap_zero_one_nhds_of_isClosed`.
+{name}`exists_contMDiffMap_zero_one_nhds_of_isClosed`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Proposition 5.47
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Proposition 5.47
   (regular domains), and Chapter 2 (smooth cutoffs).
 -/
 

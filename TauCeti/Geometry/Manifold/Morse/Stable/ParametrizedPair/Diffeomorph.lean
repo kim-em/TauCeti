@@ -8,25 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Stable.Diffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Stable.ParametrizedPair.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edges of a family with transverse edges are Morse–Smale pairs
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them, and let `Φ : ℝ → M → M` be a family of maps with transverse edges
-(`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`). Let `Θ` be a diffeomorphism of `M` with
-`Θ = Φ l`, for `l = 0` or `l = 1`, at which `(λ, y) ↦ Φ λ y` is differentiable. Its derivative on a
-vector `(0, w)` with no parameter component is the derivative of `Φ l` on `w`
-(`MDifferentiableAt.mfderiv_uncurry_apply_zero_mk`), so at a point `y` over the edge, the image
-under `dΘ_y` of the tangent space of `W^u_{X₀}(a)` spans the tangent space of `M` together with the
-tangent space of `W^s_{X₁}(b)` at `Θ y`. The derivative of `Θ⁻¹` carries this transverse
-intersection back to `y` (`HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`), so the pair
-`(X₀, Θ^* X₁)` is Morse–Smale, as in `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.pullback`.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and let $`\Phi : \mathbb{R} \to M \to M` be a
+family of maps with transverse edges ({name}`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`).
+Let $`\Theta` be a diffeomorphism of $`M` with $`\Theta = \Phi l`, for $`l = 0` or $`l = 1`, at
+which $`(\lambda, y) \mapsto \Phi(\lambda)(y)` is differentiable. Its derivative on a vector
+$`(0, w)` with no parameter component is the derivative of $`\Phi l` on $`w`
+({name}`MDifferentiableAt.mfderiv_uncurry_apply_zero_mk`), so at a point $`y` over the edge, the
+image under $`d\Theta_y` of the tangent space of $`W^u_{X_0}(a)` spans the tangent space of $`M`
+together with the tangent space of $`W^s_{X_1}(b)` at $`\Theta y`. The derivative of $`\Theta^{-1}`
+carries this transverse intersection back to $`y`
+({name}`HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`), so the pair $`(X_0, \Theta^* X_1)` is
+Morse–Smale, as in {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.pullback`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges.isMorseSmalePair_mpullback`: along the edges
-  of a family with transverse edges, the pulled-back pairs are Morse–Smale.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges.isMorseSmalePair_mpullback`: along
+  the edges of a family with transverse edges, the pulled-back pairs are Morse–Smale.
 -/
 
 public section
@@ -46,10 +51,11 @@ namespace IsAdaptedPseudoGradient
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   {Φ : ℝ → M → M} {l : ℝ} {Θ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
 
-/-- **The edges of a family with transverse edges are Morse–Smale pairs.** Let `Θ` be a
-diffeomorphism of `M` which is the map `Φ l` of the family over the edge `λ = l`, for `l = 0` or
-`l = 1`, and suppose that `(λ, y) ↦ Φ λ y` is differentiable along this edge. If the family has
-transverse edges, then `(X₀, Θ^* X₁)` is a Morse–Smale pair. -/
+/-- *The edges of a family with transverse edges are Morse–Smale pairs.* Let {lean}`Θ` be a
+diffeomorphism of {lean}`M` which is the map {lean}`Φ l` of the family over the edge $`\lambda = l`,
+for $`l = 0` or $`l = 1`, and suppose that $`(\lambda, y) \mapsto \Phi(\lambda)(y)` is
+differentiable along this edge. If the family has transverse edges, then $`(X_0, \Theta^* X_1)` is a
+Morse–Smale pair. -/
 theorem HasTransverseEdges.isMorseSmalePair_mpullback (hedge : HasTransverseEdges hX₀ hX₁ Φ)
     (hl : l = 0 ∨ l = 1) (hΘ : ⇑Θ = Φ l)
     (hd : ∀ y, MDifferentiableAt (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) (uncurry Φ) (l, y)) :

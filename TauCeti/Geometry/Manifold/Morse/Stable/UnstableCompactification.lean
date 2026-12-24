@@ -9,113 +9,128 @@ public import TauCeti.Geometry.Manifold.Morse.Gluing.Compactification
 import Mathlib.Geometry.Manifold.Metrizable
 import TauCeti.Data.Fin.Basic
 import TauCeti.Dynamics.Flow.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactified unstable manifolds, recorded on countably many levels
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f`, and `p` a critical point. Choose levels `c i`, for `i` in a type `ι`, below `f p`.
-A point `y` of the unstable manifold `W^u(p)` is the end of the half-trajectory `t ↦ flow t y`,
-`t ≤ 0`, coming from `p`. Its backward orbit crosses each level `c i` above `f y` exactly once, so
-the half-trajectory is recorded by `y` together with the family `w` of the points
-`w i = upperLevelPoint (c i) y` of its orbit on the levels `max (f y) (c i)`
-(`TauCeti.IsAdaptedPseudoGradient.morseUnstableRecords`). The records of the points of `W^u(p)`
-form a copy of `W^u(p)`, read off from the first component
-(`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseUnstableRecords`). The compactified
-unstable manifold is the closure of these records in the compact Hausdorff space `M × (ι → M)`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f`, and $`p` a critical point. Choose levels $`c(i)`, for $`i` in a type $`\iota`,
+below $`f(p)`. A point $`y` of the unstable manifold $`W^u(p)` is the end of the half-trajectory
+$`t \mapsto \operatorname{flow}(t, y)`, $`t \le 0`, coming from $`p`. Its backward orbit crosses
+each level $`c(i)` above $`f(y)` exactly once, so the half-trajectory is recorded by $`y` together
+with the family $`w` of the points $`w(i) = \operatorname{upperLevelPoint}(c(i), y)` of its orbit on
+the levels $`\max(f(y), c(i))` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseUnstableRecords`).
+The records of the points of $`W^u(p)` form a copy of $`W^u(p)`, read off from the first component
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseUnstableRecords`). The
+compactified unstable manifold is the closure of these records in the compact Hausdorff space
+$`M \times (\iota \to M)`.
 
-A *broken half-trajectory* from `p` is a chain of critical points `p = x 0, x 1, …, x k`,
-consecutive ones distinct, with a point `z j` on a trajectory from `x j` to `x (j + 1)` for each
-`j`, followed by an end `y` in the unstable manifold of `x k`; the end may be `x k` itself. It is
-recorded in the same way, by `y` and the points `w i` of its components on the levels
-`max (f y) (c i)` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords`). An unbroken
-half-trajectory is a broken one with no break
-(`TauCeti.IsAdaptedPseudoGradient.morseUnstableRecords_subset_morseBrokenUnstableRecords`).
+A _broken half-trajectory_ from $`p` is a chain of critical points $`p = x 0, x 1, \ldots, x k`,
+consecutive ones distinct, with a point $`z(j)` on a trajectory from $`x(j)` to $`x(j + 1)` for each
+$`j`, followed by an end $`y` in the unstable manifold of $`x(k)`; the end may be $`x(k)` itself. It
+is recorded in the same way, by $`y` and the points $`w(i)` of its components on the levels
+$`\max(f(y), c(i))` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords`). An
+unbroken half-trajectory is a broken one with no break
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseUnstableRecords_subset_morseBrokenUnstableRecords`).
 
-For a Morse–Smale pseudo-gradient and countably many levels below `f p` containing no critical
+For a Morse–Smale pseudo-gradient and countably many levels below $`f(p)` containing no critical
 point, the compactified unstable manifold is exactly the space of broken half-trajectories:
 
-* **Broken convergence is convergence of the records**
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`). If points `u a`
-  of `W^u(p)` converge to the end `y` of a broken half-trajectory, and the points of their orbits at
-  suitable times converge to its components, then their records converge to its record. This needs
-  no transversality.
-* **The compactification adds only broken half-trajectories**
-  (`IsMorseSmale.closure_morseUnstableRecords_subset`). Reversing the flow, the backward orbits of
-  a sequence of points of `W^u(p)` converging to `y` break along a chain from the backward limit of
-  `y` up to `p`, by the sequential compactness of trajectories
-  (`IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`).
-* **Every broken half-trajectory is a limit of unbroken ones**
-  (`IsMorseSmale.morseBrokenUnstableRecords_subset_closure`). The chain, prolonged by the
-  trajectory through `y` when `y` is not critical, is glued by
-  `IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem`.
+* *Broken convergence is convergence of the records*
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`). If points
+  $`u(a)` of $`W^u(p)` converge to the end $`y` of a broken half-trajectory, and the points of their
+  orbits at suitable times converge to its components, then their records converge to its record.
+  This needs no transversality.
+* *The compactification adds only broken half-trajectories*
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseUnstableRecords_subset)}`IsMorseSmale.closure_morseUnstableRecords_subset`).
+  Reversing the flow, the backward orbits of a sequence of points of $`W^u(p)` converging to $`y`
+  break along a chain from the backward limit of $`y` up to $`p`, by the sequential compactness of
+  trajectories
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet)}`IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`).
+* *Every broken half-trajectory is a limit of unbroken ones*
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenUnstableRecords_subset_closure)}`IsMorseSmale.morseBrokenUnstableRecords_subset_closure`).
+  The chain, prolonged by the trajectory through $`y` when $`y` is not critical, is glued by
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem)}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem`.
 
-So the compactified unstable manifold is compact and equals the records of broken
-half-trajectories (`IsMorseSmale.closure_morseUnstableRecords`), the Morse index drops strictly
-along the chain of a broken half-trajectory
-(`IsMorseSmale.strictAnti_manifoldMorseIndex_of_chain`), and evaluation at the end maps the
-compactification continuously onto the closure of `W^u(p)`
-(`IsMorseSmale.image_fst_morseBrokenUnstableRecords`). A break strictly lowers the index of the
-last critical point of the chain
-(`IsMorseSmale.exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords`), and half-trajectories
-broken once are determined by their end and one point above the break
-(`IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords`). Charts with corners on the
-compactification, its fundamental chain and its smooth evaluation are not constructed here.
+So the compactified unstable manifold is compact and equals the records of broken half-trajectories
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseUnstableRecords)}`IsMorseSmale.closure_morseUnstableRecords`),
+the Morse index drops strictly along the chain of a broken half-trajectory
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.strictAnti_manifoldMorseIndex_of_chain)}`IsMorseSmale.strictAnti_manifoldMorseIndex_of_chain`),
+and evaluation at the end maps the compactification continuously onto the closure of $`W^u(p)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.image_fst_morseBrokenUnstableRecords)}`IsMorseSmale.image_fst_morseBrokenUnstableRecords`).
+A break strictly lowers the index of the last critical point of the chain
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords)}`IsMorseSmale.exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords`),
+and half-trajectories broken once are determined by their end and one point above the break
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords)}`IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords`).
+Charts with corners on the compactification, its fundamental chain and its smooth evaluation are not
+constructed here.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseUnstableRecords`: the points of `W^u(p)`, recorded on the levels `c`.
-* `morseBrokenUnstableRecords`: the broken half-trajectories from `p`, recorded on the levels `c`.
-* `exists_homeomorph_morseUnstableRecords`: the records of the points of `W^u(p)` form a copy of
-  `W^u(p)`.
-* `injOn_fst_morseUnstableRecords`: a record of a point of `W^u(p)` is determined by its end.
-* `mk_self_mem_morseBrokenUnstableRecords`: a critical point records the constant half-trajectory.
-* `exists_mem_morseBrokenUnstableRecords`: every broken half-trajectory has a record on regular
-  levels.
-* `apply_flow_le_of_chain`: the orbit of the end of a broken half-trajectory stays below its chain.
-* `value_fst_le_of_mem_morseBrokenUnstableRecords`: the end of a broken half-trajectory lies below
-  its start.
-* `value_snd_apply_eq_max_of_mem_morseBrokenUnstableRecords`: its recorded points lie on the
-  levels `max (f y) (c i)`.
-* `exists_flow_eq_snd_apply_of_mem_morseBrokenUnstableRecords`,
-  `snd_apply_eq_flow_of_mem_morseBrokenUnstableRecords`: a recorded point at most as high as the
-  orbit of the end lies on that orbit, at the point of the orbit on its level.
-* `snd_apply_notMem_unstableSet_of_mem_morseBrokenUnstableRecords`: they miss the unstable
-  manifolds of points above its start.
-* `tendsto_upperLevelPoint_of_tendsto_broken`: broken convergence gives convergence of the records.
-* `tendsto_upperLevelPoint_flow_atTop`: the records of the points of a trajectory converge to the
-  record of the broken half-trajectory stopping at its target.
-* `IsMorseSmale.closure_morseUnstableRecords`: the compactified unstable manifold is the space of
-  broken half-trajectories.
-* `IsMorseSmale.isCompact_morseBrokenUnstableRecords`,
-  `IsMorseSmale.image_fst_morseBrokenUnstableRecords`: it is compact, and its ends form the closure
-  of `W^u(p)`.
-* `IsMorseSmale.exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords`: the end of a broken
-  half-trajectory lies on the unstable manifold of a critical point of at most the same index, of
-  smaller index if the half-trajectory breaks.
-* `IsMorseSmale.exists_mem_unstableSet_inter_stableSet_of_notMem_morseUnstableRecords`,
-  `IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords`: a half-trajectory that breaks
-  where the index drops by one breaks once, and is determined by its end and one point above the
-  break.
-* `IsMorseSmale.exists_of_mem_morseBrokenUnstableRecords`: the end of a broken half-trajectory
-  from `p` lies in the unstable manifold of a critical point of index at most that of `p`, with no
-  break when the indices are equal.
-* `IsMorseSmale.manifoldMorseIndex_le_of_mem_morseBrokenUnstableRecords_neg`,
-  `IsMorseSmale.eq_of_mem_morseBrokenUnstableRecords_neg_of_le`: a broken half-trajectory of `X`
-  leaving `p` and one of `-X` leaving `r` with a common end have `ind r ≤ ind p`, with equality
-  only for `r = p` and constant half-trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseUnstableRecords)}`morseUnstableRecords`:
+  the points of $`W^u(p)`, recorded on the levels $`c`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenUnstableRecords)}`morseBrokenUnstableRecords`:
+  the broken half-trajectories from $`p`, recorded on the levels $`c`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseUnstableRecords)}`exists_homeomorph_morseUnstableRecords`:
+  the records of the points of $`W^u(p)` form a copy of $`W^u(p)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.injOn_fst_morseUnstableRecords)}`injOn_fst_morseUnstableRecords`:
+  a record of a point of $`W^u(p)` is determined by its end.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mk_self_mem_morseBrokenUnstableRecords)}`mk_self_mem_morseBrokenUnstableRecords`:
+  a critical point records the constant half-trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseBrokenUnstableRecords)}`exists_mem_morseBrokenUnstableRecords`:
+  every broken half-trajectory has a record on regular levels.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.apply_flow_le_of_chain)}`apply_flow_le_of_chain`:
+  the orbit of the end of a broken half-trajectory stays below its chain.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.value_fst_le_of_mem_morseBrokenUnstableRecords)}`value_fst_le_of_mem_morseBrokenUnstableRecords`:
+  the end of a broken half-trajectory lies below its start.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.value_snd_apply_eq_max_of_mem_morseBrokenUnstableRecords)}`value_snd_apply_eq_max_of_mem_morseBrokenUnstableRecords`:
+  its recorded points lie on the levels $`\max(f(y), c(i))`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_flow_eq_snd_apply_of_mem_morseBrokenUnstableRecords)}`exists_flow_eq_snd_apply_of_mem_morseBrokenUnstableRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.snd_apply_eq_flow_of_mem_morseBrokenUnstableRecords)}`snd_apply_eq_flow_of_mem_morseBrokenUnstableRecords`:
+  a recorded point at most as high as the orbit of the end lies on that orbit, at the point of the
+  orbit on its level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.snd_apply_notMem_unstableSet_of_mem_morseBrokenUnstableRecords)}`snd_apply_notMem_unstableSet_of_mem_morseBrokenUnstableRecords`:
+  they miss the unstable manifolds of points above its start.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken)}`tendsto_upperLevelPoint_of_tendsto_broken`:
+  broken convergence gives convergence of the records.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_flow_atTop)}`tendsto_upperLevelPoint_flow_atTop`:
+  the records of the points of a trajectory converge to the record of the broken half-trajectory
+  stopping at its target.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseUnstableRecords)}`IsMorseSmale.closure_morseUnstableRecords`:
+  the compactified unstable manifold is the space of broken half-trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCompact_morseBrokenUnstableRecords)}`IsMorseSmale.isCompact_morseBrokenUnstableRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.image_fst_morseBrokenUnstableRecords)}`IsMorseSmale.image_fst_morseBrokenUnstableRecords`:
+  it is compact, and its ends form the closure of $`W^u(p)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords)}`IsMorseSmale.exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords`:
+  the end of a broken half-trajectory lies on the unstable manifold of a critical point of at most
+  the same index, of smaller index if the half-trajectory breaks.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_stableSet_of_notMem_morseUnstableRecords)}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_of_notMem_morseUnstableRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords)}`IsMorseSmale.eq_of_apply_eq_of_notMem_morseUnstableRecords`:
+  a half-trajectory that breaks where the index drops by one breaks once, and is determined by its
+  end and one point above the break.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_of_mem_morseBrokenUnstableRecords)}`IsMorseSmale.exists_of_mem_morseBrokenUnstableRecords`:
+  the end of a broken half-trajectory from $`p` lies in the unstable manifold of a critical point of
+  index at most that of $`p`, with no break when the indices are equal.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_le_of_mem_morseBrokenUnstableRecords_neg)}`IsMorseSmale.manifoldMorseIndex_le_of_mem_morseBrokenUnstableRecords_neg`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eq_of_mem_morseBrokenUnstableRecords_neg_of_le)}`IsMorseSmale.eq_of_mem_morseBrokenUnstableRecords_neg_of_le`:
+  a broken half-trajectory of $`X` leaving $`p` and one of $`-X` leaving $`r` with a common end have
+  $`\operatorname{ind}(r) \le \operatorname{ind}(p)`, with equality only for $`r = p` and constant
+  half-trajectories.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of broken trajectories).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3 (the compactified descending manifolds in the comparison
   with singular homology).
 * F. Latour, *Existence de 1-formes fermées non singulières dans une classe de cohomologie de de
-  Rham*, Publ. Math. IHÉS **80** (1994), §2 (compactified unstable manifolds).
+  Rham*, Publ. Math. IHÉS *80* (1994), §2 (compactified unstable manifolds).
 -/
 
 public section
@@ -134,17 +149,18 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- The points of the unstable manifold `W^u(p)` recorded on the levels `c`: the pairs `(y, w)`
-with `y ∈ W^u(p)` and `w i` the point of the orbit of `y` on the level `max (f y) (c i)`, its upper
-level point at `c i`. -/
+/-- The points of the unstable manifold $`W^u(p)` recorded on the levels {lean}`c`: the pairs
+$`(y, w)` with $`y \in W^u(p)` and $`w(i)` the point of the orbit of $`y` on the level
+$`\max(f(y), c(i))`, its upper level point at $`c(i)`. -/
 def morseUnstableRecords (p : M) (c : ι → ℝ) : Set (M × (ι → M)) :=
   {yw | yw.1 ∈ hX.flow.unstableSet p ∧ ∀ i, yw.2 i = hX.upperLevelPoint (c i) yw.1}
 
-/-- The broken half-trajectories from `p` recorded on the levels `c`: the pairs `(y, w)` with
-`f (w i) = max (f y) (c i)` and each `w i` on a component of one broken half-trajectory ending at
-`y`. A broken half-trajectory is a chain of critical points `p = x 0, …, x k`, consecutive ones
-distinct, with a point `z j` of a trajectory from `x j` to `x (j + 1)` for each `j`, and an end `y`
-in the unstable manifold of `x k`; its last component is the backward orbit of `y`. -/
+/-- The broken half-trajectories from {lean}`p` recorded on the levels {lean}`c`: the pairs
+$`(y, w)` with $`f(w(i)) = \max(f(y), c(i))` and each $`w(i)` on a component of one broken
+half-trajectory ending at $`y`. A broken half-trajectory is a chain of critical points
+$`p = x 0, \ldots, x k`, consecutive ones distinct, with a point $`z(j)` of a trajectory from
+$`x(j)` to $`x(j + 1)` for each $`j`, and an end $`y` in the unstable manifold of $`x(k)`; its last
+component is the backward orbit of $`y`. -/
 def morseBrokenUnstableRecords (p : M) (c : ι → ℝ) : Set (M × (ι → M)) :=
   {yw | ∃ (k : ℕ) (x : Fin (k + 1) → M) (z : Fin k → M), x 0 = p ∧
     (∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0) ∧ (∀ j : Fin k, x j.castSucc ≠ x j.succ) ∧
@@ -153,7 +169,7 @@ def morseBrokenUnstableRecords (p : M) (c : ι → ℝ) : Set (M × (ι → M)) 
     ∀ i, f (yw.2 i) = max (f yw.1) (c i) ∧
       ((∃ j t, hX.flow t (z j) = yw.2 i) ∨ ∃ t, hX.flow t yw.1 = yw.2 i)}
 
-/-- Membership in the records of the points of `W^u(p)`. -/
+/-- Membership in the records of the points of $`W^u(p)`. -/
 @[simp]
 theorem mem_morseUnstableRecords {p : M} {c : ι → ℝ} {yw : M × (ι → M)} :
     yw ∈ hX.morseUnstableRecords p c ↔
@@ -172,8 +188,9 @@ theorem mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ} {yw : M × (ι �
           ((∃ j t, hX.flow t (z j) = yw.2 i) ∨ ∃ t, hX.flow t yw.1 = yw.2 i) :=
   Iff.rfl
 
-/-- **A critical point records the constant half-trajectory**: on levels at most `f p`, the pair
-`(p, fun _ ↦ p)` records the broken half-trajectory leaving `p` with no break that rests at `p`. -/
+/-- *A critical point records the constant half-trajectory*: on levels at most {lean}`f p`, the pair
+{lean}`((p, fun _ ↦ p) : M × (ι → M))` records the broken half-trajectory leaving {lean}`p` with no
+break that rests at {lean}`p`. -/
 theorem mk_self_mem_morseBrokenUnstableRecords {p : M} (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0)
     {c : ι → ℝ} (hc : ∀ i, c i ≤ f p) :
     (p, fun _ ↦ p) ∈ hX.morseBrokenUnstableRecords p c :=
@@ -181,12 +198,12 @@ theorem mk_self_mem_morseBrokenUnstableRecords {p : M} (hp : mfderiv 𝓘(ℝ, E
     fun j ↦ j.elim0, (hX.mem_unstableSet_inter_stableSet_self hp).1,
     fun i ↦ ⟨(max_eq_left (hc i)).symm, Or.inr ⟨0, Flow.map_zero_apply _ _⟩⟩⟩
 
-/-- **A point of `W^u(p)` is recorded by its upper level points.** -/
+/-- *A point of $`W^u(p)` is recorded by its upper level points.* -/
 theorem mk_mem_morseUnstableRecords {p y : M} (hy : y ∈ hX.flow.unstableSet p) (c : ι → ℝ) :
     (y, fun i ↦ hX.upperLevelPoint (c i) y) ∈ hX.morseUnstableRecords p c :=
   ⟨hy, fun _ ↦ rfl⟩
 
-/-- **Unbroken half-trajectories are broken half-trajectories without a break.** -/
+/-- *Unbroken half-trajectories are broken half-trajectories without a break.* -/
 theorem morseUnstableRecords_subset_morseBrokenUnstableRecords {p : M} {c : ι → ℝ}
     (hc : ∀ i, c i < f p) :
     hX.morseUnstableRecords p c ⊆ hX.morseBrokenUnstableRecords p c := by
@@ -200,7 +217,7 @@ theorem morseUnstableRecords_subset_morseBrokenUnstableRecords {p : M} {c : ι �
     rw [hw i]
     exact (congrArg (hX.flow (-t)) ht).symm.trans (Flow.map_neg_apply_map _ _ _)
 
-/-- **A broken half-trajectory without a break is unbroken.** -/
+/-- *A broken half-trajectory without a break is unbroken.* -/
 theorem mem_morseUnstableRecords_of_chain_zero {p y : M} {c : ι → ℝ} (hc : ∀ i, c i < f p)
     {x : Fin 1 → M} {z : Fin 0 → M} {w : ι → M} (hx0 : x 0 = p)
     (hy : y ∈ hX.flow.unstableSet (x (Fin.last 0)))
@@ -213,10 +230,10 @@ theorem mem_morseUnstableRecords_of_chain_zero {p y : M} {c : ι → ℝ} (hc : 
   · exact j.elim0
   · exact (hX.upperLevelPoint_eq_of_apply_eq_max hy' (hc i) ht hwi).symm
 
-/-- **The records of the points of `W^u(p)` form a copy of `W^u(p)`.** For levels `c i < f p`,
+/-- *The records of the points of $`W^u(p)` form a copy of $`W^u(p)`.* For levels $`c(i) < f(p)`,
 reading off the first component identifies the records of the points of the unstable manifold
-`W^u(p)` with `W^u(p)`: the upper level points depend continuously on the point
-(`TauCeti.IsAdaptedPseudoGradient.continuousOn_upperLevelPoint`). -/
+$`W^u(p)` with $`W^u(p)`: the upper level points depend continuously on the point
+({name}`TauCeti.IsAdaptedPseudoGradient.continuousOn_upperLevelPoint`). -/
 theorem exists_homeomorph_morseUnstableRecords {p : M} {c : ι → ℝ} (hc : ∀ i, c i < f p) :
     ∃ Φ : hX.morseUnstableRecords p c ≃ₜ hX.flow.unstableSet p,
       ∀ yw, (Φ yw : M) = (yw : M × (ι → M)).1 := by
@@ -233,13 +250,13 @@ theorem exists_homeomorph_morseUnstableRecords {p : M} {c : ι → ℝ} (hc : �
       continuous_toFun := (continuous_fst.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := hg.subtype_mk _ }, fun _ ↦ rfl⟩
 
-/-- The ends of the records of the points of `W^u(p)` form `W^u(p)`. -/
+/-- The ends of the records of the points of $`W^u(p)` form $`W^u(p)`. -/
 theorem image_fst_morseUnstableRecords (p : M) (c : ι → ℝ) :
     Prod.fst '' hX.morseUnstableRecords p c = hX.flow.unstableSet p :=
   Subset.antisymm (image_subset_iff.2 fun _ h ↦ h.1) fun _ hy ↦
     ⟨_, hX.mk_mem_morseUnstableRecords hy c, rfl⟩
 
-/-- **A record of a point of `W^u(p)` is determined by its end**: the record is the end together
+/-- *A record of a point of $`W^u(p)` is determined by its end*: the record is the end together
 with its upper level points. -/
 theorem injOn_fst_morseUnstableRecords (p : M) (c : ι → ℝ) :
     InjOn Prod.fst (hX.morseUnstableRecords p c) := fun _ hu _ hu' h₁ ↦
@@ -247,10 +264,10 @@ theorem injOn_fst_morseUnstableRecords (p : M) (c : ι → ℝ) :
 
 /-! ### Records of broken half-trajectories -/
 
-/-- **Every broken half-trajectory has a record.** For levels `c i < f p` containing no critical
-point, every broken half-trajectory from `p`, with chain `x`, components `z j` and end `y`, has
-points `w i` on the levels `max (f y) (c i)`: such a level is either the level of `y`, or a regular
-level crossed by one of its components. -/
+/-- *Every broken half-trajectory has a record.* For levels $`c(i) < f(p)` containing no critical
+point, every broken half-trajectory from {lean}`p`, with chain {lean}`x`, components $`z(j)` and end
+{lean}`y`, has points $`w(i)` on the levels $`\max(f(y), c(i))`: such a level is either the level of
+{lean}`y`, or a regular level crossed by one of its components. -/
 theorem exists_forall_apply_eq_max_of_chain {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p)
     {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M} {y : M} (hx0 : x 0 = p)
@@ -280,8 +297,8 @@ theorem exists_forall_apply_eq_max_of_chain {p : M} {c : ι → ℝ}
   choose w hw using key
   exact ⟨w, hw⟩
 
-/-- **Every broken half-trajectory has a record.** For levels `c i < f p` containing no critical
-point, every broken half-trajectory from `p` is recorded on the levels `c`. -/
+/-- *Every broken half-trajectory has a record.* For levels $`c(i) < f(p)` containing no critical
+point, every broken half-trajectory from {lean}`p` is recorded on the levels {lean}`c`. -/
 theorem exists_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p)
     {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M} {y : M} (hx0 : x 0 = p)
@@ -292,10 +309,11 @@ theorem exists_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ}
   have ⟨w, hw⟩ := hX.exists_forall_apply_eq_max_of_chain hreg hc hx0 hxc hz hy
   ⟨w, k, x, z, hx0, hxc, hxne, hz, hy, hw⟩
 
-/-- **The orbit of the end of a broken half-trajectory stays below its chain.** If `y` lies in the
-unstable set of the last point of a chain `x` joined by the orbits of the points `z j`, then `f` is
-at most `f (x j)` along the orbit of `y`, for every `j`: the backward orbit of `y` comes from the
-last point of the chain, and `f` decreases along the chain. -/
+/-- *The orbit of the end of a broken half-trajectory stays below its chain.* If {lean}`y` lies in
+the unstable set of the last point of a chain {lean}`x` joined by the orbits of the points $`z(j)`,
+then {lean}`f` is at most {lean}`f (x j)` along the orbit of {lean}`y`, for every {lean}`j`: the
+backward orbit of {lean}`y` comes from the last point of the chain, and {lean}`f` decreases along
+the chain. -/
 theorem apply_flow_le_of_chain {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M} {y : M}
     (hz : ∀ j : Fin k, z j ∈ hX.flow.unstableSet (x j.castSucc) ∩ hX.flow.stableSet (x j.succ))
     (hy : y ∈ hX.flow.unstableSet (x (Fin.last k))) (j : Fin (k + 1)) (t : ℝ) :
@@ -304,24 +322,24 @@ theorem apply_flow_le_of_chain {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → 
     hX.mdifferentiable.continuous.continuousAt (hX.antitone_flow _)).trans
       (hX.antitone_apply_of_chain hz (Fin.le_last j))
 
-/-- **The backward orbit of the end of a broken half-trajectory stays below the start.** If
-`(y, w)` records a broken half-trajectory leaving `p`, on any levels, then `f` is at most `f p`
-along the orbit of `y`. -/
+/-- *The backward orbit of the end of a broken half-trajectory stays below the start.* If $`(y, w)`
+records a broken half-trajectory leaving {lean}`p`, on any levels, then {lean}`f` is at most
+{lean}`f p` along the orbit of $`y`. -/
 theorem apply_flow_le_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ} {yw : M × (ι → M)}
     (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) (t : ℝ) : f (hX.flow t yw.1) ≤ f p := by
   obtain ⟨k, x, z, rfl, -, -, hz, hy, -⟩ := hX.mem_morseBrokenUnstableRecords.1 hyw
   exact hX.apply_flow_le_of_chain hz hy 0 t
 
-/-- **The end of a broken half-trajectory lies below its start.** If `(y, w)` records a broken
-half-trajectory leaving `p`, on any levels, then `f y ≤ f p`. -/
+/-- *The end of a broken half-trajectory lies below its start.* If $`(y, w)` records a broken
+half-trajectory leaving {lean}`p`, on any levels, then $`f y \le f p`. -/
 theorem value_fst_le_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ} {yw : M × (ι → M)}
     (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) : f yw.1 ≤ f p := by
   simpa only [Flow.map_zero_apply] using hX.apply_flow_le_of_mem_morseBrokenUnstableRecords hyw 0
 
-/-- **A broken half-trajectory misses the unstable manifolds of higher points.** Every recorded
-point of a broken half-trajectory leaving `p` lies on the unstable manifold of a critical point of
-its chain, whose value is at most `f p`, so not on the unstable manifold of a point `x` with
-`f p < f x`. -/
+/-- *A broken half-trajectory misses the unstable manifolds of higher points.* Every recorded point
+of a broken half-trajectory leaving {lean}`p` lies on the unstable manifold of a critical point of
+its chain, whose value is at most {lean}`f p`, so not on the unstable manifold of a point {lean}`x`
+with {lean}`f p < f x`. -/
 theorem snd_apply_notMem_unstableSet_of_mem_morseBrokenUnstableRecords {p x : M} {c : ι → ℝ}
     {yw : M × (ι → M)} (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) (hpx : f p < f x)
     (i : ι) : yw.2 i ∉ hX.flow.unstableSet x := by
@@ -336,19 +354,19 @@ theorem snd_apply_notMem_unstableSet_of_mem_morseBrokenUnstableRecords {p x : M}
   · exact (Flow.disjoint_unstableSet (hne (Fin.last k))).notMem_of_mem_left
       ((Flow.apply_mem_unstableSet_iff _ t).2 hy) (ht ▸ hmem)
 
-/-- The recorded points of a broken half-trajectory ending at `y` lie on the levels
-`max (f y) (c i)`. -/
+/-- The recorded points of a broken half-trajectory ending at $`y` lie on the levels
+$`\max(f(y), c(i))`. -/
 theorem value_snd_apply_eq_max_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ}
     {yw : M × (ι → M)} (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) (i : ι) :
     f (yw.2 i) = max (f yw.1) (c i) := by
   obtain ⟨_, _, _, -, -, -, -, -, hrec⟩ := hX.mem_morseBrokenUnstableRecords.1 hyw
   exact (hrec i).1
 
-/-- **A recorded point at most as high as the orbit of the end lies on that orbit.** Let `(y, w)`
-record a broken half-trajectory leaving `p`. If some point `φₛ(y)` of the orbit of `y` lies at or
-above the level `max (f y) (c i)` of the recorded point `w i`, then `w i` lies on the orbit of `y`:
-the components of the broken half-trajectory before its last break lie strictly above the last
-critical point of its chain, which lies above the whole orbit of `y`. -/
+/-- *A recorded point at most as high as the orbit of the end lies on that orbit.* Let $`(y, w)`
+record a broken half-trajectory leaving {lean}`p`. If some point $`\varphi_s(y)` of the orbit of
+$`y` lies at or above the level $`\max(f(y), c(i))` of the recorded point $`w(i)`, then $`w(i)` lies
+on the orbit of $`y`: the components of the broken half-trajectory before its last break lie
+strictly above the last critical point of its chain, which lies above the whole orbit of $`y`. -/
 theorem exists_flow_eq_snd_apply_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ}
     {yw : M × (ι → M)} (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) {i : ι} {s : ℝ}
     (hs : max (f yw.1) (c i) ≤ f (hX.flow s yw.1)) : ∃ t, hX.flow t yw.1 = yw.2 i := by
@@ -363,9 +381,9 @@ theorem exists_flow_eq_snd_apply_of_mem_morseBrokenUnstableRecords {p : M} {c : 
   rw [← ht] at hwi
   linarith [hzj.1]
 
-/-- **The recorded point on the level of a point of the orbit of the end.** Let `(y, w)` record a
-broken half-trajectory leaving `p`, and let the point `φₛ(y)` of the orbit of `y` lie on the level
-`max (f y) (c i)` of the recorded point `w i`. Then `w i = φₛ(y)`. -/
+/-- *The recorded point on the level of a point of the orbit of the end.* Let $`(y, w)` record a
+broken half-trajectory leaving {lean}`p`, and let the point $`\varphi_s(y)` of the orbit of $`y` lie
+on the level $`\max(f(y), c(i))` of the recorded point $`w(i)`. Then $`w i = \varphi_s(y)`. -/
 theorem snd_apply_eq_flow_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ}
     {yw : M × (ι → M)} (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) {i : ι} {s : ℝ}
     (hs : f (hX.flow s yw.1) = max (f yw.1) (c i)) : yw.2 i = hX.flow s yw.1 := by
@@ -377,11 +395,12 @@ theorem snd_apply_eq_flow_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → 
   have := hX.flow_eq_self_of_apply_flow_eq heq
   rwa [← Flow.map_add, sub_add_cancel, ht] at this
 
-/-- **Broken convergence gives convergence of the records.** Let `(y, w)` record a broken
-half-trajectory from `p`, with chain `x` and components `z j`, on levels `c i < f p` containing no
-critical point. Let `u a` be points of `W^u(p)` converging to the end `y`, such that for each
-component `j` the points of their orbits at the times `s j a` converge to `z j`. Then the upper
-level points of the `u a` converge to `w`: the records of the `u a` converge to `(y, w)`. -/
+/-- *Broken convergence gives convergence of the records.* Let $`(y, w)` record a broken
+half-trajectory from {lean}`p`, with chain {lean}`x` and components $`z(j)`, on levels
+$`c(i) < f(p)` containing no critical point. Let $`u(a)` be points of $`W^u(p)` converging to the
+end {lean}`y`, such that for each component $`j` the points of their orbits at the times $`s(j, a)`
+converge to $`z(j)`. Then the upper level points of the $`u(a)` converge to {lean}`w`: the records
+of the $`u(a)` converge to $`(y, w)`. -/
 theorem tendsto_upperLevelPoint_of_tendsto_broken {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p)
     {k : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M} {y : M} {w : ι → M}
@@ -441,13 +460,13 @@ theorem tendsto_upperLevelPoint_of_tendsto_broken {p : M} {c : ι → ℝ}
     exact hX.tendsto_upperLevelPoint_of_tendsto_flow hyr hval.1 hval.2 (hc i) ht hwi hu
       (s := fun _ ↦ 0) (by simpa only [Flow.map_zero_apply] using hlim) hbelow
 
-/-- **The records of the points of a trajectory converge to the record of the broken
-half-trajectory ending at its target.** Let `p` lie on a trajectory from `x` to `z`, and let the
-levels `c i` lie below `f x` and avoid `f z`. As `t → ∞`, the upper level
-points of `flow t p` converge to the points of the trajectory on the levels above `f z`, and to `z`
-on the levels below. This is the case of a single trajectory in
-`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`, with no regularity
-asked of the levels other than avoiding `f z`. -/
+/-- *The records of the points of a trajectory converge to the record of the broken half-trajectory
+ending at its target.* Let {lean}`p` lie on a trajectory from {lean}`x` to {lean}`z`, and let the
+levels $`c(i)` lie below {lean}`f x` and avoid {lean}`f z`. As $`t \to \infty`, the upper level
+points of $`\operatorname{flow}(t, p)` converge to the points of the trajectory on the levels above
+{lean}`f z`, and to {lean}`z` on the levels below. This is the case of a single trajectory in
+{name}`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`, with no
+regularity asked of the levels other than avoiding {lean}`f z`. -/
 theorem tendsto_upperLevelPoint_flow_atTop {c : ι → ℝ} {x z p : M}
     (hp : p ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet z) (hcz : ∀ i, c i ≠ f z)
     (hcx : ∀ i, c i < f x) :
@@ -484,14 +503,15 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 include h hf
 
-/-- **The compactified unstable manifold adds only broken half-trajectories.** Let `X` satisfy the
-Morse–Smale condition, and record the points of `W^u(p)` on countably many levels `c i < f p`
-containing no critical point. Then every limit of records of points of `W^u(p)` is the record of a
-broken half-trajectory from `p`. Reversing the flow, the backward orbits of a sequence of points of
-`W^u(p)` converging to `y` break along a chain from the backward limit of `y` up to `p`
-(`IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`), and along it the records
-converge (`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`).
-Countability makes `M × (ι → M)` metrizable, so that its closure is sequential. -/
+/-- *The compactified unstable manifold adds only broken half-trajectories.* Let {lean}`X` satisfy
+the Morse–Smale condition, and record the points of $`W^u(p)` on countably many levels
+$`c(i) < f(p)` containing no critical point. Then every limit of records of points of $`W^u(p)` is
+the record of a broken half-trajectory from {lean}`p`. Reversing the flow, the backward orbits of a
+sequence of points of $`W^u(p)` converging to $`y` break along a chain from the backward limit of
+$`y` up to {lean}`p` ({name}`IsMorseSmale.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`),
+and along it the records converge
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_upperLevelPoint_of_tendsto_broken`). Countability
+makes $`M \times (\iota \to M)` metrizable, so that its closure is sequential. -/
 theorem closure_morseUnstableRecords_subset [Countable ι] {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p) :
     closure (hX.morseUnstableRecords p c) ⊆ hX.morseBrokenUnstableRecords p c := by
@@ -537,11 +557,11 @@ theorem closure_morseUnstableRecords_subset [Countable ι] {p : M} {c : ι → �
   obtain rfl : w = w₀ := tendsto_nhds_unique (hwlim.comp hn.tendsto_atTop) hlim₀
   exact ⟨k, x, z, hx0, hxc, hxne, hz, hy, hw₀⟩
 
-/-- Points of `W^u(p)` approximating a broken half-trajectory whose end `y` is not the last critical
-point `x k` of its chain: the orbit of `y` runs from `x k` to its forward limit `r`, and the chain
-prolonged by `r` is glued (`IsMorseSmale.exists_seq_tendsto_broken`). The points `v n` of the
-glued trajectories near `y` tend to `y`, and the points of their orbits at the times `s j n` tend to
-the components `z j`. -/
+/-- Points of $`W^u(p)` approximating a broken half-trajectory whose end {lean}`y` is not the last
+critical point $`x(k)` of its chain: the orbit of {lean}`y` runs from $`x(k)` to its forward limit
+$`r`, and the chain prolonged by $`r` is glued ({name}`IsMorseSmale.exists_seq_tendsto_broken`). The
+points $`v(n)` of the glued trajectories near {lean}`y` tend to {lean}`y`, and the points of their
+orbits at the times $`s(j, n)` tend to the components $`z(j)`. -/
 private theorem exists_seq_tendsto_broken_of_ne {p y : M} {k : ℕ} {x : Fin (k + 1) → M}
     {z : Fin k → M} (hx0 : x 0 = p) (hxne : ∀ j : Fin k, x j.castSucc ≠ x j.succ)
     (hz : ∀ j : Fin k, z j ∈ hX.flow.unstableSet (x j.castSucc) ∩ hX.flow.stableSet (x j.succ))
@@ -564,10 +584,10 @@ private theorem exists_seq_tendsto_broken_of_ne {p y : M} {k : ℕ} {x : Fin (k 
     refine hj.congr fun n ↦ ?_
     rw [← Flow.map_add, sub_add_cancel]
 
-/-- Points of `W^u(p)` approximating a broken half-trajectory with at least one component whose end
-is the last critical point `x (k + 1)` of its chain: the chain is glued into trajectories from `p`
-to `x (k + 1)` (`IsMorseSmale.exists_seq_tendsto_broken`), which are followed forward until they
-come near `x (k + 1)`. -/
+/-- Points of $`W^u(p)` approximating a broken half-trajectory with at least one component whose end
+is the last critical point $`x(k + 1)` of its chain: the chain is glued into trajectories from
+{lean}`p` to $`x(k + 1)` ({name}`IsMorseSmale.exists_seq_tendsto_broken`), which are followed
+forward until they come near $`x(k + 1)`. -/
 private theorem exists_seq_tendsto_broken_of_eq {p : M} {k : ℕ} {x : Fin (k + 2) → M}
     {z : Fin (k + 1) → M} (hx0 : x 0 = p) (hxne : ∀ j : Fin (k + 1), x j.castSucc ≠ x j.succ)
     (hz : ∀ j : Fin (k + 1),
@@ -585,14 +605,14 @@ private theorem exists_seq_tendsto_broken_of_eq {p : M} {k : ℕ} {x : Fin (k + 
     exact (hu n).1
   · rw [← Flow.map_add, sub_add_cancel]
 
-/-- **Broken half-trajectories are limits of unbroken ones.** Let `X` satisfy the Morse–Smale
-condition, and record the half-trajectories from `p` on levels `c i < f p` containing no critical
-point. Then every record of a broken half-trajectory from `p` is a limit of records of points of
-`W^u(p)`. If the end `y` of the broken half-trajectory is not critical, its chain is prolonged by
-the trajectory through `y` and glued
-(`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem`); the glued trajectories
-pass near `y`. If `y` is the last critical point of the chain, the glued trajectories are followed
-forward until they come near `y`. -/
+/-- *Broken half-trajectories are limits of unbroken ones.* Let {lean}`X` satisfy the Morse–Smale
+condition, and record the half-trajectories from {lean}`p` on levels $`c(i) < f(p)` containing no
+critical point. Then every record of a broken half-trajectory from {lean}`p` is a limit of records
+of points of $`W^u(p)`. If the end $`y` of the broken half-trajectory is not critical, its chain is
+prolonged by the trajectory through $`y` and glued
+({name}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem`); the glued
+trajectories pass near $`y`. If $`y` is the last critical point of the chain, the glued trajectories
+are followed forward until they come near $`y`. -/
 theorem morseBrokenUnstableRecords_subset_closure {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p) :
     hX.morseBrokenUnstableRecords p c ⊆ closure (hX.morseUnstableRecords p c) := by
@@ -613,30 +633,33 @@ theorem morseBrokenUnstableRecords_subset_closure {p : M} {c : ι → ℝ}
       exact h.exists_seq_tendsto_broken_of_eq hf hx0 hxne hz
   · exact h.exists_seq_tendsto_broken_of_ne hf hx0 hxne hz hy hyx
 
-/-- **The compactified unstable manifold is the space of broken half-trajectories.** Let `X`
-satisfy the Morse–Smale condition, and record the points of `W^u(p)` on countably many levels
-`c i < f p` containing no critical point. Then the closure of these records in `M × (ι → M)` is
-exactly the set of records of broken half-trajectories from `p`. -/
+/-- *The compactified unstable manifold is the space of broken half-trajectories.* Let {lean}`X`
+satisfy the Morse–Smale condition, and record the points of $`W^u(p)` on countably many levels
+$`c(i) < f(p)` containing no critical point. Then the closure of these records in
+$`M \times (\iota \to M)` is exactly the set of records of broken half-trajectories from {lean}`p`.
+-/
 theorem closure_morseUnstableRecords [Countable ι] {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p) :
     closure (hX.morseUnstableRecords p c) = hX.morseBrokenUnstableRecords p c :=
   (h.closure_morseUnstableRecords_subset hf hreg hc).antisymm
     (h.morseBrokenUnstableRecords_subset_closure hf hreg hc)
 
-/-- **The compactified unstable manifold is compact.** Under the hypotheses of
-`IsMorseSmale.closure_morseUnstableRecords`, the records of broken half-trajectories from `p` form
-a compact subset of `M × (ι → M)`. -/
+/-- *The compactified unstable manifold is compact.* Under the hypotheses of
+{name}`IsMorseSmale.closure_morseUnstableRecords`, the records of broken half-trajectories from
+{lean}`p` form a compact subset of $`M \times (\iota \to M)`. -/
 theorem isCompact_morseBrokenUnstableRecords [Countable ι] {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p) :
     IsCompact (hX.morseBrokenUnstableRecords p c) := by
   rw [← h.closure_morseUnstableRecords hf hreg hc]
   exact isClosed_closure.isCompact
 
-/-- **Evaluation at the end maps the compactified unstable manifold onto `closure W^u(p)`.** Under
-the hypotheses of `IsMorseSmale.closure_morseUnstableRecords`, the ends of the broken
-half-trajectories from `p` form the closure of the unstable manifold `W^u(p)`, the union of the
-unstable manifolds of the critical points reached from `p` by chains of trajectories
-(`IsMorseSmale.closure_unstableSet`). -/
+/-- *Evaluation at the end maps the compactified unstable manifold onto
+$`\operatorname{closure}(W^u(p))`.* Under the hypotheses of
+{name}`IsMorseSmale.closure_morseUnstableRecords`, the ends of the broken half-trajectories from
+{lean}`p` form the closure of the unstable manifold $`W^u(p)`, the union of the unstable manifolds
+of the critical points reached from {lean}`p` by chains of trajectories
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Closure")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_unstableSet`).
+-/
 theorem image_fst_morseBrokenUnstableRecords [Countable ι] {p : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (hc : ∀ i, c i < f p) :
     Prod.fst '' hX.morseBrokenUnstableRecords p c = closure (hX.flow.unstableSet p) := by
@@ -644,10 +667,11 @@ theorem image_fst_morseBrokenUnstableRecords [Countable ι] {p : M} {c : ι → 
     ← continuous_fst.isClosedMap.closure_image_eq_of_continuous continuous_fst,
     hX.image_fst_morseUnstableRecords]
 
-/-- **The end of a broken half-trajectory and the index of its last critical point.** Under the
-Morse–Smale condition, the end of a broken half-trajectory leaving `p`, recorded on levels below
-`f p`, lies on the unstable manifold of a critical point `a` with `ind a ≤ ind p`, the last point
-of its chain of critical points; if the half-trajectory is not unbroken, then `ind a < ind p`. -/
+/-- *The end of a broken half-trajectory and the index of its last critical point.* Under the
+Morse–Smale condition, the end of a broken half-trajectory leaving {lean}`p`, recorded on levels
+below {lean}`f p`, lies on the unstable manifold of a critical point $`a` with
+$`\operatorname{ind}(a) \le \operatorname{ind}(p)`, the last point of its chain of critical points;
+if the half-trajectory is not unbroken, then $`\operatorname{ind}(a) < \operatorname{ind}(p)`. -/
 theorem exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ}
     (hc : ∀ i, c i < f p) {u : M × (ι → M)} (hu : u ∈ hX.morseBrokenUnstableRecords p c) :
     ∃ a ∈ criticalPoints 𝓘(ℝ, E) f, u.1 ∈ hX.flow.unstableSet a ∧
@@ -663,11 +687,12 @@ theorem exists_mem_unstableSet_of_mem_morseBrokenUnstableRecords {p : M} {c : ι
   obtain rfl : k = 0 := by omega
   exact hX.mem_morseUnstableRecords_of_chain_zero hc hx0 hy hrec
 
-/-- **A half-trajectory broken once.** Under the Morse–Smale condition, let `u` record a broken
-half-trajectory leaving `p` that is not unbroken, with end on the unstable manifold of `a`, where
-`ind p ≤ ind a + 1`. Then it breaks once, at `a`: there is a point `z` of a trajectory from `p` to
-`a`, and the recorded points above `f a` lie on the orbit of `z`, those below `f a` on the orbit of
-the end. -/
+/-- *A half-trajectory broken once.* Under the Morse–Smale condition, let {lean}`u` record a broken
+half-trajectory leaving {lean}`p` that is not unbroken, with end on the unstable manifold of
+{lean}`a`, where $`\operatorname{ind}(p) \le \operatorname{ind}(a) + 1`. Then it breaks once, at
+{lean}`a`: there is a point $`z` of a trajectory from {lean}`p` to {lean}`a`, and the recorded
+points above {lean}`f a` lie on the orbit of $`z`, those below {lean}`f a` on the orbit of the end.
+-/
 theorem exists_mem_unstableSet_inter_stableSet_of_notMem_morseUnstableRecords {p a : M}
     {c : ι → ℝ} (hc : ∀ i, c i < f p) {u : M × (ι → M)}
     (hu : u ∈ hX.morseBrokenUnstableRecords p c) (hu' : u ∉ hX.morseUnstableRecords p c)
@@ -717,11 +742,11 @@ theorem exists_mem_unstableSet_inter_stableSet_of_notMem_morseUnstableRecords {p
       exact absurd (max_le hya hci.le) this.not_ge
     · exact (hX.upperLevelPoint_eq_of_apply_eq_max ha hci ht (hrec i).1).symm
 
-/-- **Half-trajectories broken once are determined by their end and one point above the break.**
-Under the Morse–Smale condition, let `u` and `u'` record broken half-trajectories leaving `p` that
-are not unbroken, with the same end, on the unstable manifold of a critical point `a` with
-`ind p ≤ ind a + 1` whose value is no level. If they have the same point on one level above
-`f a`, they are equal. -/
+/-- *Half-trajectories broken once are determined by their end and one point above the break.* Under
+the Morse–Smale condition, let {lean}`u` and {lean}`u'` record broken half-trajectories leaving
+{lean}`p` that are not unbroken, with the same end, on the unstable manifold of a critical point
+{lean}`a` with $`\operatorname{ind}(p) \le \operatorname{ind}(a) + 1` whose value is no level. If
+they have the same point on one level above {lean}`f a`, they are equal. -/
 theorem eq_of_apply_eq_of_notMem_morseUnstableRecords {p a : M} {c : ι → ℝ} (hc : ∀ i, c i < f p)
     (hca : ∀ i, c i ≠ f a)
     {u u' : M × (ι → M)} (hu : u ∈ hX.morseBrokenUnstableRecords p c)
@@ -748,11 +773,12 @@ theorem eq_of_apply_eq_of_notMem_morseUnstableRecords {p a : M} {c : ι → ℝ}
     obtain rfl := (hX.existsUnique_flow_eq_of_mem_unstableSet_inter_stableSet hz hi (hc i)).unique
       (hs ▸ hv) (hs' ▸ hv')
     exact hs.symm.trans hs'
-/-! ### Broken half-trajectories of `X` and of `-X` with a common end -/
+/-! ### Broken half-trajectories of $`X` and of $`-X` with a common end -/
 
-/-- The end of a broken half-trajectory of `X` leaving `p` lies in the unstable manifold of a
-critical point `a` of index at most that of `p`; if the index of `a` is that of `p`, the
-half-trajectory has no break, `a = p`, and every recorded point lies on the orbit of the end. -/
+/-- The end of a broken half-trajectory of {lean}`X` leaving {lean}`p` lies in the unstable manifold
+of a critical point $`a` of index at most that of {lean}`p`; if the index of $`a` is that of
+{lean}`p`, the half-trajectory has no break, $`a = p`, and every recorded point lies on the orbit of
+the end. -/
 theorem exists_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ} {yw : M × (ι → M)}
     (hyw : yw ∈ hX.morseBrokenUnstableRecords p c) :
     ∃ a, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0 ∧ yw.1 ∈ hX.flow.unstableSet a ∧
@@ -768,10 +794,10 @@ theorem exists_of_mem_morseBrokenUnstableRecords {p : M} {c : ι → ℝ} {yw : 
     exact (hanti (Fin.lt_def.2 (by simpa using Nat.pos_of_ne_zero hk))).not_ge hle
   exact ⟨rfl, fun i ↦ ((hrec i).2.resolve_left fun ⟨j, _⟩ ↦ j.elim0)⟩
 
-/-- The end of a broken half-trajectory of `-X` leaving `r` lies in the stable manifold for `X` of
-a critical point `b` of index at least that of `r`; if the index of `b` is that of `r`, the
-half-trajectory has no break, `b = r`, and every recorded point lies on the orbit of the end for
-`-X`. -/
+/-- The end of a broken half-trajectory of $`-X` leaving {lean}`r` lies in the stable manifold for
+{lean}`X` of a critical point $`b` of index at least that of {lean}`r`; if the index of $`b` is that
+of {lean}`r`, the half-trajectory has no break, $`b = r`, and every recorded point lies on the orbit
+of the end for $`-X`. -/
 private theorem exists_of_mem_morseBrokenUnstableRecords_neg {r : M} {c : ι → ℝ} {yw : M × (ι → M)}
     (hyw : yw ∈ (hX.neg hf).morseBrokenUnstableRecords r c) :
     ∃ b, yw.1 ∈ hX.flow.stableSet b ∧
@@ -792,10 +818,10 @@ private theorem exists_of_mem_morseBrokenUnstableRecords_neg {r : M} {c : ι →
     exact (hmono (Fin.lt_def.2 (by simpa using Nat.pos_of_ne_zero hk))).not_ge hle
   exact ⟨rfl, fun i ↦ ((hrec i).2.resolve_left fun ⟨j, _⟩ ↦ j.elim0)⟩
 
-/-- **The index drops from `p` to `r` through a common end.** Under the Morse–Smale condition, if
-a broken half-trajectory of `X` leaving `p` and a broken half-trajectory of `-X` leaving `r` end at
-the same point, then the Morse index of `r` is at most that of `p`: together they form a broken
-trajectory of `X` from `p` to `r`. -/
+/-- *The index drops from {lean}`p` to {lean}`r` through a common end.* Under the Morse–Smale
+condition, if a broken half-trajectory of {lean}`X` leaving {lean}`p` and a broken half-trajectory
+of $`-X` leaving {lean}`r` end at the same point, then the Morse index of {lean}`r` is at most that
+of {lean}`p`: together they form a broken trajectory of {lean}`X` from {lean}`p` to {lean}`r`. -/
 theorem manifoldMorseIndex_le_of_mem_morseBrokenUnstableRecords_neg
     {p r y : M} {c : ι → ℝ} {ι' : Type*} {c' : ι' → ℝ} {w : ι → M} {w' : ι' → M}
     (hu : (y, w) ∈ hX.morseBrokenUnstableRecords p c)
@@ -807,10 +833,11 @@ theorem manifoldMorseIndex_le_of_mem_morseBrokenUnstableRecords_neg
   · exact hrb.trans hap
   · exact hrb.trans ((h.manifoldMorseIndex_lt hf hab ⟨y, ha, hb⟩).le.trans hap)
 
-/-- **Through a common end, the index can only stay constant along constant half-trajectories.**
-Under the Morse–Smale condition, if a broken half-trajectory of `X` leaving `p` and a broken
-half-trajectory of `-X` leaving `r` end at the same point `y`, and the index of `p` is at most that
-of `r`, then `r = p`, `y = p`, and both half-trajectories are constant at `p`. -/
+/-- *Through a common end, the index can only stay constant along constant half-trajectories.* Under
+the Morse–Smale condition, if a broken half-trajectory of {lean}`X` leaving {lean}`p` and a broken
+half-trajectory of $`-X` leaving {lean}`r` end at the same point {lean}`y`, and the index of
+{lean}`p` is at most that of {lean}`r`, then $`r = p`, $`y = p`, and both half-trajectories are
+constant at {lean}`p`. -/
 theorem eq_of_mem_morseBrokenUnstableRecords_neg_of_le
     {p r y : M} {c : ι → ℝ} {ι' : Type*} {c' : ι' → ℝ} {w : ι → M} {w' : ι' → M}
     (hu : (y, w) ∈ hX.morseBrokenUnstableRecords p c)

@@ -9,52 +9,55 @@ public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 public import TauCeti.Geometry.Manifold.Immersion.Diffeomorph
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of a level as open subsets of a regular fibre
 
-Let `f : M → N` be a `C^m` map, `m ≥ 1`, from a finite-dimensional boundaryless manifold to a
-finite-dimensional manifold, and let `L` be the connected component of a point `x` in its level
-`f⁻¹(f x)`. The level need not be a regular fibre: other components may contain critical points.
-Suppose that `L` lies in an open set `U` of regular points of `f`. Then the fibre
-`{y : U // f y = f x}` of the restriction of `f` to `U` is a regular fibre, carrying its
-regular-fibre atlas (`TauCeti.regularFiberComponentChartedSpace`, which is
-`TauCeti.regularFiberChartedSpace` for the restriction, applicable by
-`TauCeti.isRegularValue_restrict_of_forall_isRegularPoint`), and `L` is an open subset of it
-(`TauCeti.regularFiberComponent`). Indeed `L`, read in this fibre, is the connected component of
-`x` there (`TauCeti.coe_regularFiberComponent`), and a manifold is locally connected. This gives
-`L` the smooth structure of an open submanifold of a regular fibre, of dimension `dim M - dim N`,
-for which its inclusion in `M` is a smooth embedding
-(`TauCeti.isSmoothEmbedding_coe_regularFiberComponent`). Its topology is the subspace topology
-from `M` (`TauCeti.regularFiberComponentHomeomorph`).
+Let $`f : M \to N` be a $`C^m` map, $`m \ge 1`, from a finite-dimensional boundaryless manifold to a
+finite-dimensional manifold, and let $`L` be the connected component of a point $`x` in its level
+$`f^{-1}(f x)`. The level need not be a regular fibre: other components may contain critical points.
+Suppose that $`L` lies in an open set $`U` of regular points of $`f`. Then the fibre
+$`\{y \in U \mid f(y) = f(x)\}` of the restriction of $`f` to $`U` is a regular fibre, carrying its
+regular-fibre atlas ({forward}`TauCeti.regularFiberComponentChartedSpace`, which is
+{name}`TauCeti.regularFiberChartedSpace` for the restriction, applicable by
+{name}`TauCeti.isRegularValue_restrict_of_forall_isRegularPoint`), and $`L` is an open subset of it
+({forward}`TauCeti.regularFiberComponent`). Indeed $`L`, read in this fibre, is the connected
+component of $`x` there ({forward}`TauCeti.coe_regularFiberComponent`), and a manifold is locally
+connected. This gives $`L` the smooth structure of an open submanifold of a regular fibre, of
+dimension $`\dim M - \dim N`, for which its inclusion in $`M` is a smooth embedding
+({forward}`TauCeti.isSmoothEmbedding_coe_regularFiberComponent`). Its topology is the subspace
+topology from $`M` ({forward}`TauCeti.regularFiberComponentHomeomorph`).
 
-This smooth structure is recognized through smooth embeddings: a smooth embedding `g` of any
-manifold into `M` with range `L` is a diffeomorphism onto this open submanifold
-(`Manifold.IsSmoothEmbedding.regularFiberComponentDiffeomorph`). This is how a component of a
-level that is regular, but lies in a level containing critical points, is identified with a model
+This smooth structure is recognized through smooth embeddings: a smooth embedding $`g` of any
+manifold into $`M` with range $`L` is a diffeomorphism onto this open submanifold
+({forward}`Manifold.IsSmoothEmbedding.regularFiberComponentDiffeomorph`). This is how a component of
+a level that is regular, but lies in a level containing critical points, is identified with a model
 manifold, for instance a regular component of a level of an integrable system with a torus.
 
 ## Main definitions
 
-* `TauCeti.regularFiberComponentChartedSpace`: the regular-fibre atlas of the fibre of the
-  restriction of `f` to `U`.
-* `TauCeti.regularFiberComponent`: the component of `x` in its level, as an open subset of the
-  regular fibre of the restriction of `f` to `U`.
-* `TauCeti.regularFiberComponentHomeomorph`: its identification with the component as a subspace
-  of `M`.
-* `Manifold.IsSmoothEmbedding.regularFiberComponentDiffeomorph`: a smooth embedding with range the
-  component, as a diffeomorphism onto this open submanifold.
+* {forward}`TauCeti.regularFiberComponentChartedSpace`: the regular-fibre atlas of the fibre of the
+  restriction of $`f` to $`U`.
+* {forward}`TauCeti.regularFiberComponent`: the component of $`x` in its level, as an open subset of
+  the regular fibre of the restriction of $`f` to $`U`.
+* {forward}`TauCeti.regularFiberComponentHomeomorph`: its identification with the component as a
+  subspace of $`M`.
+* {forward}`Manifold.IsSmoothEmbedding.regularFiberComponentDiffeomorph`: a smooth embedding with
+  range the component, as a diffeomorphism onto this open submanifold.
 
 ## Main results
 
-* `TauCeti.coe_regularFiberComponent`: the component, read in the regular fibre, is the connected
-  component of `x` in the regular fibre.
-* `TauCeti.isSmoothEmbedding_coe_regularFiberComponent`: its inclusion in `M` is a smooth
+* {forward}`TauCeti.coe_regularFiberComponent`: the component, read in the regular fibre, is the
+  connected component of $`x` in the regular fibre.
+* {forward}`TauCeti.isSmoothEmbedding_coe_regularFiberComponent`: its inclusion in $`M` is a smooth
   embedding.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Corollary 5.14 (regular level sets) and Proposition 5.1 (open submanifolds).
 -/
 
@@ -79,18 +82,19 @@ variable {E H M F G N : Type*}
 variable (hm : 1 ≤ m) (hf : ContMDiff I J m f) (hc : J.IsInteriorPoint (f x))
   (hU : ∀ y : U, IsRegularPoint I J f y) (hLU : connectedComponentIn (f ⁻¹' {f x}) x ⊆ U)
 
-/-- The regular-fibre atlas of the fibre `{y : U // f y = f x}` of the restriction of `f` to an
-open set `U` of regular points, of dimension `dim M - dim N`. It is not a global instance; every
-statement about `TauCeti.regularFiberComponent` installs it locally. -/
+/-- The regular-fibre atlas of the fibre {lean}`{y : U // f y = f x}` of the restriction of
+{lean}`f` to an open set {lean}`U` of regular points, of dimension $`\dim M - \dim N`. It is not a
+global instance; every statement about {forward}`TauCeti.regularFiberComponent` installs it locally.
+-/
 abbrev regularFiberComponentChartedSpace :
     ChartedSpace (Fin (finrank ℝ E - finrank ℝ F) → ℝ) {y : U // f y = f x} :=
   regularFiberChartedSpace (f := fun y : U ↦ f y) hm (hf.comp contMDiff_subtypeVal) hc
     (isRegularValue_restrict_of_forall_isRegularPoint hU (f x))
 
 omit [TopologicalSpace N] in
-/-- Read in the fibre `{y : U // f y = f x}`, the component of `x` in its level is the connected
-component of `x` there: every point of the component lies in `U` and in the level, so it is a point
-of the fibre. -/
+/-- Read in the fibre {lean}`{y : U // f y = f x}`, the component of {lean}`x` in its level is the
+connected component of {lean}`x` there: every point of the component lies in {lean}`U` and in the
+level, so it is a point of the fibre. -/
 private theorem setOf_mem_connectedComponentIn_eq :
     {z : {y : U // f y = f x} | ((z : U) : M) ∈ connectedComponentIn (f ⁻¹' {f x}) x} =
       connectedComponent ⟨⟨x, hLU (mem_connectedComponentIn rfl)⟩, rfl⟩ :=
@@ -99,11 +103,12 @@ private theorem setOf_mem_connectedComponentIn_eq :
     (y := ⟨⟨x, hLU (mem_connectedComponentIn rfl)⟩, rfl⟩) (range_subset_iff.2 fun z ↦ z.property)
     fun w hw ↦ ⟨⟨⟨w, hLU hw⟩, connectedComponentIn_subset _ _ hw⟩, rfl⟩
 
-/-- **The component of a level as an open subset of a regular fibre.** If the connected
-component `L` of `x` in its level `f⁻¹(f x)` lies in an open set `U` of regular points of `f`,
-then `L` is an open subset of the regular fibre `{y : U // f y = f x}` of the restriction of `f`
-to `U`. With the regular-fibre atlas of that fibre, this open subset is a manifold of dimension
-`dim M - dim N` (`TauCeti.isSmoothEmbedding_coe_regularFiberComponent`). -/
+/-- *The component of a level as an open subset of a regular fibre.* If the connected component $`L`
+of {lean}`x` in its level $`f^{-1}(f x)` lies in an open set {lean}`U` of regular points of
+{lean}`f`, then $`L` is an open subset of the regular fibre {lean}`{y : U // f y = f x}` of the
+restriction of {lean}`f` to {lean}`U`. With the regular-fibre atlas of that fibre, this open subset
+is a manifold of dimension $`\dim M - \dim N`
+({forward}`TauCeti.isSmoothEmbedding_coe_regularFiberComponent`). -/
 def regularFiberComponent : Opens {y : U // f y = f x} where
   carrier := {z | ((z : U) : M) ∈ connectedComponentIn (f ⁻¹' {f x}) x}
   is_open' := by
@@ -120,15 +125,16 @@ theorem mem_regularFiberComponent {z : {y : U // f y = f x}} :
       ((z : U) : M) ∈ connectedComponentIn (f ⁻¹' {f x}) x :=
   Iff.rfl
 
-/-- The component, read in the regular fibre, is the connected component of `x` in the regular
+/-- The component, read in the regular fibre, is the connected component of {lean}`x` in the regular
 fibre. -/
 theorem coe_regularFiberComponent :
     (regularFiberComponent hm hf hc hU hLU : Set {y : U // f y = f x}) =
       connectedComponent ⟨⟨x, hLU (mem_connectedComponentIn rfl)⟩, rfl⟩ :=
   setOf_mem_connectedComponentIn_eq hLU
 
-/-- The open subset `TauCeti.regularFiberComponent` of the regular fibre is homeomorphic to the
-component of `x` in its level, with the subspace topology from `M`, by the identity on points. -/
+/-- The open subset {name}`TauCeti.regularFiberComponent` of the regular fibre is homeomorphic to
+the component of {lean}`x` in its level, with the subspace topology from {lean}`M`, by the identity
+on points. -/
 def regularFiberComponentHomeomorph :
     regularFiberComponent hm hf hc hU hLU ≃ₜ connectedComponentIn (f ⁻¹' {f x}) x where
   toFun z := ⟨(((z : {y : U // f y = f x}) : U) : M), z.property⟩
@@ -153,8 +159,9 @@ theorem coe_regularFiberComponentHomeomorph_symm_apply
 
 variable [IsManifold I m M]
 
-/-- The inclusion in `M` of the component of a level, with its structure of an open submanifold of
-the regular fibre of the restriction of `f` to `U`, is a smooth embedding. -/
+/-- The inclusion in {lean}`M` of the component of a level, with its structure of an open
+submanifold of the regular fibre of the restriction of {lean}`f` to {lean}`U`, is a smooth
+embedding. -/
 theorem isSmoothEmbedding_coe_regularFiberComponent :
     letI := regularFiberComponentChartedSpace hm hf hc hU
     IsSmoothEmbedding 𝓘(ℝ, Fin (finrank ℝ E - finrank ℝ F) → ℝ) I m
@@ -171,11 +178,11 @@ theorem isSmoothEmbedding_coe_regularFiberComponent :
 variable {E' H' P : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {K : ModelWithCorners ℝ E' H'} [TopologicalSpace P] [ChartedSpace H' P] {g : P → M}
 
-/-- **Smooth embeddings onto a regular component of a level.** A smooth embedding `g` of a
-manifold `P` into `M` whose range is the connected component `L` of `x` in its level is a
-diffeomorphism of `P` onto `L`, with its structure of an open submanifold of the regular fibre of
-the restriction of `f` to an open set `U` of regular points containing `L`
-(`TauCeti.regularFiberComponent`). -/
+/-- *Smooth embeddings onto a regular component of a level.* A smooth embedding {lean}`g` of a
+manifold {lean}`P` into {lean}`M` whose range is the connected component $`L` of {lean}`x` in its
+level is a diffeomorphism of {lean}`P` onto $`L`, with its structure of an open submanifold of the
+regular fibre of the restriction of {lean}`f` to an open set {lean}`U` of regular points containing
+$`L` ({name}`TauCeti.regularFiberComponent`). -/
 def _root_.Manifold.IsSmoothEmbedding.regularFiberComponentDiffeomorph
     (hg : IsSmoothEmbedding K I m g) (hrange : range g = connectedComponentIn (f ⁻¹' {f x}) x) :
     letI := regularFiberComponentChartedSpace hm hf hc hU
@@ -187,7 +194,7 @@ def _root_.Manifold.IsSmoothEmbedding.regularFiberComponentDiffeomorph
       -- Each homeomorphism in the composite keeps the underlying point of `M`.
       (funext fun _ ↦ rfl)
 
-/-- The diffeomorphism onto the regular component sends `p` to the point `g p`. -/
+/-- The diffeomorphism onto the regular component sends {lean}`p` to the point {lean}`g p`. -/
 @[simp]
 theorem _root_.Manifold.IsSmoothEmbedding.coe_regularFiberComponentDiffeomorph_apply
     (hg : IsSmoothEmbedding K I m g) (hrange : range g = connectedComponentIn (f ⁻¹' {f x}) x)
@@ -202,7 +209,7 @@ theorem _root_.Manifold.IsSmoothEmbedding.coe_regularFiberComponentDiffeomorph_a
   rfl
 
 /-- The inverse of the diffeomorphism onto the regular component sends a point of the component
-to its preimage under `g`. -/
+to its preimage under {lean}`g`. -/
 theorem _root_.Manifold.IsSmoothEmbedding.apply_regularFiberComponentDiffeomorph_symm_apply
     (hg : IsSmoothEmbedding K I m g) (hrange : range g = connectedComponentIn (f ⁻¹' {f x}) x)
     (z : regularFiberComponent hm hf hc hU hLU) :

@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalForm.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.LeviCivita
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the second fundamental form of the boundary
 
-An isometry `Φ : M → M'` of Riemannian manifolds with boundary maps `∂M` onto `∂M'`, and it
-preserves the second fundamental form of the boundary: if `u, w ∈ T_q∂M` and `u', w' ∈ T_{Φ q}∂M'`
-correspond under `dΦ` (`TauCeti.BoundaryTangentCorr`), that is `dι' u' = dΦ (dι u)` and
-`dι' w' = dΦ (dι w)`, then
-`II'_{Φ q}(u', w') = II_q(u, w)`
-(`TauCeti.RiemannianIsometry.boundarySecondFundamentalForm_map`). In other words
-`(Φ|∂M)^* II' = II`. It also preserves the induced metric, `h'(u', w') = h(u, w)`
-(`TauCeti.RiemannianIsometry.boundaryInducedForm_map`), and the corresponding vector `u'` of
-`u ∈ T_q∂M` is its image under the boundary tangent map `TauCeti.boundaryTangentMap`
-(`TauCeti.RiemannianIsometry.boundaryTangentCorr_boundaryTangentMap`).
+An isometry $`\Phi : M \to M'` of Riemannian manifolds with boundary maps $`\partial M` onto
+$`\partial M'`, and it preserves the second fundamental form of the boundary: if
+$`u, w \in T_q\partial M` and $`u', w' \in T_{\Phi q}\partial M'` correspond under $`d\Phi`
+({name}`TauCeti.BoundaryTangentCorr`), that is $`d\iota'(u') = d\Phi(d\iota(u))` and
+$`d\iota'(w') = d\Phi(d\iota(w))`, then $`\mathrm{II}'_{\Phi q}(u', w') = \mathrm{II}_q(u, w)`
+({forward}`TauCeti.RiemannianIsometry.boundarySecondFundamentalForm_map`). In other words
+$`(\Phi|_{\partial M})^* \mathrm{II}' = \mathrm{II}`. It also preserves the induced metric,
+$`h'(u', w') = h(u, w)` ({forward}`TauCeti.RiemannianIsometry.boundaryInducedForm_map`), and the
+corresponding vector $`u'` of $`u \in T_q\partial M` is its image under the boundary tangent map
+{name}`TauCeti.boundaryTangentMap`
+({forward}`TauCeti.RiemannianIsometry.boundaryTangentCorr_boundaryTangentMap`).
 
-The proof transports the description `II_q(u, w) = -⟨∇_{dι u} W, ν_out(q)⟩` of
-`TauCeti.boundarySecondFundamentalForm_apply_eq_neg_inner_outwardUnitNormal`: a vector field `W'`
-tangent to `∂M'` with `W'(Φ q) = dι' w'` pulls back to a vector field `W` tangent to `∂M` with
-`W(q) = dι w` (`TauCeti.eventually_mpullback_mem_boundaryTangentSpace`), the Levi-Civita
-connection is natural under isometries
-(`TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback`), and so is the outward
-unit normal (`TauCeti.RiemannianIsometry.mfderiv_outwardUnitNormal`).
+The proof transports the description
+$`\mathrm{II}_q(u, w) = -\langle \nabla_{d\iota(u)} W, \nu_{\mathrm{out}}(q) \rangle` of
+{name}`TauCeti.boundarySecondFundamentalForm_apply_eq_neg_inner_outwardUnitNormal`: a vector field
+$`W'` tangent to $`\partial M'` with $`W'(\Phi q) = d\iota'(w')` pulls back to a vector field $`W`
+tangent to $`\partial M` with $`W(q) = d\iota(w)`
+({name}`TauCeti.eventually_mpullback_mem_boundaryTangentSpace`), the Levi-Civita connection is
+natural under isometries
+({name}`TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback`), and so is the
+outward unit normal ({name}`TauCeti.RiemannianIsometry.mfderiv_outwardUnitNormal`).
 -/
 
 public section
@@ -51,10 +57,10 @@ variable {n : ℕ} {M M' : Type*} [TopologicalSpace M]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M' ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- **Naturality of the second fundamental form of the boundary.** Let `Φ : M → M'` be an isometry
-of Riemannian manifolds with boundary and `q ∈ ∂M`. If `u, w ∈ T_q∂M` and
-`u', w' ∈ T_{Φ q}∂M'` satisfy `dι' u' = dΦ (dι u)` and `dι' w' = dΦ (dι w)`, then
-`II'_{Φ q}(u', w') = II_q(u, w)`. -/
+/-- *Naturality of the second fundamental form of the boundary.* Let $`\Phi : M \to M'` be an
+isometry of Riemannian manifolds with boundary and $`q \in \partial M`. If $`u, w \in T_q\partial M`
+and $`u', w' \in T_{\Phi q}\partial M'` satisfy $`d\iota'(u') = d\Phi(d\iota(u))` and
+$`d\iota'(w') = d\Phi(d\iota(w))`, then $`\mathrm{II}'_{\Phi q}(u', w') = \mathrm{II}_q(u, w)`. -/
 theorem RiemannianIsometry.boundarySecondFundamentalForm_map
     (Φ : RiemannianIsometry (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) M M') (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
@@ -90,8 +96,8 @@ omit [IsManifold (𝓡∂ (n + 1)) 2 M] [IsManifold (𝓡∂ (n + 1)) 2 M']
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M' ↦ TangentSpace (𝓡∂ (n + 1)) x)] in
-/-- **Naturality of the induced metric of the boundary.** If `u, w ∈ T_q∂M` correspond under an
-isometry `Φ` to `u', w' ∈ T_{Φ q}∂M'`, then `h'(u', w') = h(u, w)`. -/
+/-- *Naturality of the induced metric of the boundary.* If $`u, w \in T_q\partial M` correspond
+under an isometry {lean}`Φ` to $`u', w' \in T_{\Phi q}\partial M'`, then $`h'(u', w') = h(u, w)`. -/
 theorem boundaryInducedForm_map {u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q}
     {u' w' : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (⟨Φ q, Φ.apply_mem_boundary q.property⟩ : (𝓡∂ (n + 1)).boundary M')}
@@ -105,8 +111,8 @@ omit [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M' ↦ TangentSpace (𝓡∂ (n + 1)) x)] in
-/-- An isometry `Φ` carries `u ∈ T_q∂M` to the corresponding vector of `T_{Φ q}∂M'` given by the
-boundary tangent map of its underlying diffeomorphism. -/
+/-- An isometry {lean}`Φ` carries $`u \in T_q\partial M` to the corresponding vector of
+$`T_{\Phi q}\partial M'` given by the boundary tangent map of its underlying diffeomorphism. -/
 theorem boundaryTangentCorr_boundaryTangentMap (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     BoundaryTangentCorr Φ q ⟨Φ q, Φ.apply_mem_boundary q.property⟩ u
       (boundaryTangentMap (by simp) Φ.toDiffeomorph q ⟨Φ q, Φ.apply_mem_boundary q.property⟩ rfl

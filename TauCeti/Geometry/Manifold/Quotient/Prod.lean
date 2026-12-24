@@ -11,21 +11,23 @@ public import TauCeti.Topology.Algebra.GroupAction.Prod
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Products of quotient manifolds
 
-The quotient of `M × N` by the independent action of `G × K` is canonically diffeomorphic to
-`(M / G) × (N / K)`. Both quotients retain Mathlib's installed quotient atlases. The comparison
-sends the orbit of `(x, y)` to the pair of the orbits of `x` and `y`.
+The quotient of $`M \times N` by the independent action of $`G \times K` is canonically
+diffeomorphic to $`(M / G) \times (N / K)`. Both quotients retain Mathlib's installed quotient
+atlases. The comparison sends the orbit of $`(x, y)` to the pair of the orbits of $`x` and $`y`.
 
 The result holds at any regularity over any nontrivially normed field. In particular, at infinite
-regularity over `ℂ` it is the biholomorphism between these complex quotient manifolds, provided
-the actions are holomorphic. Use `open scoped TauCeti.IndependentProd` for the independent
-product action.
+regularity over $`\mathbb{C}` it is the biholomorphism between these complex quotient manifolds,
+provided the actions are holomorphic. Use
+{syntax command}`open scoped TauCeti.IndependentProd` for the independent product action.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -50,11 +52,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [IsManifold I n M] [IsManifold J n N]
   [ContMDiffConstSMul I n G M] [ContMDiffConstSMul J n K N]
 
-/-- The quotient of a product by independent free properly discontinuous `C^n` actions is
-canonically `C^n` diffeomorphic to the product of the quotients, on their installed atlases. -/
+/-- The quotient of a product by independent free properly discontinuous $`C^n` actions is
+canonically $`C^n` diffeomorphic to the product of the quotients, on their installed atlases. -/
 @[to_additive AddAction.orbitRelQuotientProdDiffeomorph /-- The quotient of a product by independent
-free properly discontinuous `C^n` additive actions is canonically `C^n` diffeomorphic to the product
-of the quotients, on their installed atlases. -/]
+free properly discontinuous $`C^n` additive actions is canonically $`C^n` diffeomorphic to the
+product of the quotients, on their installed atlases. -/]
 def MulAction.orbitRelQuotientProdDiffeomorph :
     Diffeomorph (I.prod J) (I.prod J)
       (MulAction.orbitRel.Quotient (G × K) (M × N))

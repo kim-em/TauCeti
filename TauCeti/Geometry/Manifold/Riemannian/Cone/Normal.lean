@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Cone
 public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Bundle
 
+set_option doc.verso true
+
 /-!
 # Normal spaces of regular cone parametrizations
 

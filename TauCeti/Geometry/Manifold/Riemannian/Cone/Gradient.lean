@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Cone
 public import TauCeti.Geometry.Manifold.Riemannian.WarpedProd.Gradient
 import TauCeti.Geometry.Manifold.Riemannian.Restriction.Real
 
+set_option doc.verso true
+
 /-!
 # Gradient energy on a Riemannian cone
 

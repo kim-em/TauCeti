@@ -12,32 +12,39 @@ import TauCeti.Geometry.Manifold.Complex.Immersion
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tubular neighbourhoods of transverse sections of projective zero loci
 
-Let `X = complexProjectiveZeroLocus p ⊆ ℂℙⁿ` be the zero locus of a finite homogeneous family `p`
-with surjective cone Jacobian at every point, so that `X` is a complex submanifold of `ℂℙⁿ`, and let
-`q` be a homogeneous family transverse to `X`: the joined family `Sum.elim p q` has surjective cone
-Jacobian at every point of the section `X ∩ Z(q)`. Then `X ∩ Z(q)` is a complex submanifold of
-`X`, and the inclusion of the submanifold `X ∩ Z(q)` into the manifold `X` is a smooth embedding,
-so it has a tubular neighbourhood. The straight-line contraction of the fibres of its normal bundle
-makes `X ∩ Z(q)` a strong deformation retract of an open neighbourhood `W`
-(`TauCeti.SmoothEmbedding.exists_deformation_subset`), so the inclusion `(X ∩ Z(q)) ↪ W` is a
-homotopy equivalence. This is the neighbourhood hypothesis of the Lefschetz theorems of
-`TauCeti.Geometry.Manifold.Projectivization.Lefschetz`, for hyperplane and hypersurface sections.
+Let $`X` = {forward_lean (ns := TauCeti)}`complexProjectiveZeroLocus p` $`\subseteq \mathbb{CP}^n`
+be the zero locus of a finite homogeneous family $`p` with surjective cone Jacobian at every point,
+so that $`X` is a complex submanifold of $`\mathbb{CP}^n`, and let $`q` be a homogeneous family
+transverse to $`X`: the joined family {forward_lean}`Sum.elim p q` has surjective cone Jacobian at
+every point of the section $`X \cap Z(q)`. Then $`X \cap Z(q)` is a complex submanifold of $`X`, and
+the inclusion of the submanifold $`X \cap Z(q)` into the manifold $`X` is a smooth embedding, so it
+has a tubular neighbourhood. The straight-line contraction of the fibres of its normal bundle makes
+$`X \cap Z(q)` a strong deformation retract of an open neighbourhood $`W`
+({name}`TauCeti.SmoothEmbedding.exists_deformation_subset`), so the inclusion
+$`(X \cap Z(q)) \hookrightarrow W` is a homotopy equivalence. This is the neighbourhood hypothesis
+of the Lefschetz theorems of
+{module -checked}`TauCeti.Geometry.Manifold.Projectivization.Lefschetz`, for hyperplane and
+hypersurface sections.
 
 ## Main results
 
-* `TauCeti.isSmoothEmbedding_inclusion_complexProjectiveZeroLocus_sumElim`: for smooth `X` and
-  a transverse homogeneous family `q`, the section `X ∩ Z(q)` is a complex submanifold of `X`.
-* `TauCeti.exists_isOpen_homotopyEquiv_complexProjectiveZeroLocus_mem_complexProjectiveZeroLocus`:
-  for smooth `X` and a transverse homogeneous family `q`, the inclusion of `X ∩ Z(q)` into some
-  open neighbourhood in `X` is a homotopy equivalence.
+* {forward}`TauCeti.isSmoothEmbedding_inclusion_complexProjectiveZeroLocus_sumElim`: for smooth $`X`
+  and a transverse homogeneous family $`q`, the section $`X \cap Z(q)` is a complex submanifold of
+  $`X`.
+* {forward}`TauCeti.exists_isOpen_homotopyEquiv_complexProjectiveZeroLocus_mem_complexProjectiveZeroLocus`:
+  for smooth $`X` and a transverse homogeneous family $`q`, the inclusion of $`X \cap Z(q)` into
+  some open neighbourhood in $`X` is a homotopy equivalence.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24, for tubular
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24, for tubular
   neighbourhoods.
 -/
 
@@ -57,11 +64,11 @@ private theorem isHomogeneous_sumElim (hp : ∀ m, (p m).IsHomogeneous (d m))
     ∀ m, (Sum.elim p q m).IsHomogeneous (Sum.elim d e m) :=
   Sum.forall.2 ⟨hp, hq⟩
 
-/-- **A transverse section is a holomorphic submanifold.** Let `p` and `q` be homogeneous
-families such that `p` has surjective cone Jacobian on its zero locus `X` and the joined family
-`Sum.elim p q` has surjective cone Jacobian on the section `X ∩ Z(q)`. Then the inclusion of
-`X ∩ Z(q)` into `X` is a holomorphic embedding, when both carry their complex submanifold
-structures. -/
+/-- *A transverse section is a holomorphic submanifold.* Let {lean}`p` and {lean}`q` be homogeneous
+families such that {lean}`p` has surjective cone Jacobian on its zero locus $`X` and the joined
+family {lean}`Sum.elim p q` has surjective cone Jacobian on the section $`X \cap Z(q)`. Then the
+inclusion of $`X \cap Z(q)` into $`X` is a holomorphic embedding, when both carry their complex
+submanifold structures. -/
 theorem isSmoothEmbedding_inclusion_complexProjectiveZeroLocus_sumElim [Fintype ι] [Fintype κ]
     (hp : ∀ m, (p m).IsHomogeneous (d m)) (hq : ∀ m, (q m).IsHomogeneous (e m))
     (hX : ∀ L ∈ complexProjectiveZeroLocus p, Surjective (jacobiMatrixAt p L.rep).mulVec)
@@ -84,12 +91,13 @@ theorem isSmoothEmbedding_inclusion_complexProjectiveZeroLocus_sumElim [Fintype 
       (isSmoothEmbedding_subtypeVal_complexProjectiveZeroLocus hpq isOpen_univ
         (inter_univ _).symm htrans ∞).isImmersion, IsEmbedding.inclusion h⟩
 
-/-- **A transverse section is a homotopy retract of a neighbourhood.** Let `X ⊆ ℂℙⁿ` be the zero
-locus of a homogeneous family `p` with surjective cone Jacobian at every point, and let `q` be a
-homogeneous family transverse to `X`: the joined family `Sum.elim p q` has surjective cone
-Jacobian at every point of `X ∩ Z(q)`. Then `X ∩ Z(q)` has an open neighbourhood `W` in `X` such
-that the inclusion `(X ∩ Z(q)) ↪ W` is a homotopy equivalence: a tubular neighbourhood of the
-submanifold `X ∩ Z(q)` of `X`. -/
+/-- *A transverse section is a homotopy retract of a neighbourhood.* Let
+$`X \subseteq \mathbb{CP}^n` be the zero locus of a homogeneous family {lean}`p` with surjective
+cone Jacobian at every point, and let {lean}`q` be a homogeneous family transverse to $`X`: the
+joined family {lean}`Sum.elim p q` has surjective cone Jacobian at every point of $`X \cap Z(q)`.
+Then $`X \cap Z(q)` has an open neighbourhood $`W` in $`X` such that the inclusion
+$`(X \cap Z(q)) \hookrightarrow W` is a homotopy equivalence: a tubular neighbourhood of the
+submanifold $`X \cap Z(q)` of $`X`. -/
 theorem exists_isOpen_homotopyEquiv_complexProjectiveZeroLocus_mem_complexProjectiveZeroLocus
     [Finite ι] [Finite κ]
     (hp : ∀ m, (p m).IsHomogeneous (d m)) (hq : ∀ m, (q m).IsHomogeneous (e m))

@@ -11,123 +11,130 @@ public import TauCeti.Geometry.Manifold.PontryaginThom.FundamentalClass
 public import TauCeti.Geometry.Manifold.PontryaginThom.ZeroClass
 public import TauCeti.Topology.VectorBundle.Orientation.ZeroMultiplicity
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of a plane bundle is the sum of the Thom classes of the zero components
 
-Let `E → B` be an oriented real plane bundle with model fibre `ℂ`, over a Hausdorff space `B`,
-and let `s` be a continuous section whose zeros lie in the union of finitely many pairwise disjoint
-compact cores `f i (S i)` of framed tubes `τ i : S i × ℂ → B`. Suppose that near each core, in a
-trivialization reading the orientation as the complex one, the fibre coordinate of `s` is
-`u i * g i ^ m i`, with `u i` vanishing nowhere and `g i` vanishing exactly on the core and close
-to the normal coordinate of the tube. Then the Euler class of `E` is the sum, with multiplicities,
-of the classes pulled back by the Pontryagin–Thom collapses `c i : B → ℂ⁺` of the tubes:
+Let $`E \to B` be an oriented real plane bundle with model fibre $`\mathbb{C}`, over a Hausdorff
+space $`B`, and let $`s` be a continuous section whose zeros lie in the union of finitely many
+pairwise disjoint compact cores $`f i (S i)` of framed tubes
+$`\tau i : S i \times \mathbb{C} \to B`. Suppose that near each core, in a trivialization reading
+the orientation as the complex one, the fibre coordinate of $`s` is $`u i \cdot g i^{m i}`, with
+$`u i` vanishing nowhere and $`g i` vanishing exactly on the core and close to the normal coordinate
+of the tube. Then the Euler class of $`E` is the sum, with multiplicities, of the classes pulled
+back by the Pontryagin–Thom collapses $`c i : B \to \mathbb{C}^+` of the tubes:
 
-`e(E) = ∑ i, m i • c i^* θ`
+$`e(E) = \sum_i m i \cdot c i^* \theta`
 
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`), where `θ` is
-a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the
-complex orientation. The relative Euler class `s^* U ∈ H²(B, B ∖ Z; ℤ)`, with `Z` the union of
-the cores, is the same sum of the relative collapse classes
-(`TauCeti.VectorBundleOrientation.`
-`singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap`).
+({forward}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`), where
+$`\theta` is a class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. The
+relative Euler class $`s^* U \in H^2(B, B \setminus Z; \mathbb{Z})`, with $`Z` the union of the
+cores, is the same sum of the relative collapse classes (TauCeti.VectorBundleOrientation.
+{forward (full := TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap)}`singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap`).
 
-The class `c i^* θ` is the Thom class of the tube `τ i`. Capping a class of `B` with a class pulled
-back along the collapse is computed along the core: with cohomology coefficients in the monoidal
-unit, the pull-back of a class taking the value `1` on the local orientation of the fibre caps a
-fundamental class of `B` to the image of a fundamental class of the core
-(`TauCeti.IsFramedTube.exists_isFundamentalClass_singularCap_pontryaginThomCollapse`). So the
-formula says that the Euler class is carried by the zero cycle `∑ i, m i • f i (S i)` of the
+The class $`c i^* \theta` is the Thom class of the tube $`\tau i`. Capping a class of $`B` with a
+class pulled back along the collapse is computed along the core: with cohomology coefficients in the
+monoidal unit, the pull-back of a class taking the value $`1` on the local orientation of the fibre
+caps a fundamental class of $`B` to the image of a fundamental class of the core
+({name}`TauCeti.IsFramedTube.exists_isFundamentalClass_singularCap_pontryaginThomCollapse`). So the
+formula says that the Euler class is carried by the zero cycle $`\sum_i m i \cdot f i (S i)` of the
 section, each component weighted by its order of vanishing. For a complex line bundle, whose first
-Chern class is the Euler class of its complex orientation (`TauCeti.lineFirstChernClass`), it
-writes `c₁` through the Thom classes of the components of the zero cycle.
+Chern class is the Euler class of its complex orientation
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass")}`TauCeti.lineFirstChernClass`),
+it writes $`c_1` through the Thom classes of the components of the zero cycle.
 
-**The cap form.** Capping a fundamental class `[B] ∈ H_n(B; ℤ)` with the Euler class gives the
-image of the zero cycle: there are fundamental classes `[S i]` of the cores with
+*The cap form.* Capping a fundamental class $`[B] \in H_n(B; \mathbb{Z})` with the Euler class gives
+the image of the zero cycle: there are fundamental classes $`[S i]` of the cores with
 
-`[B] ⌢ e(E) = ∑ i, m i • (f i)_*[S i]`
+$`[B] \frown e(E) = \sum_i m i \cdot (f i)_*[S i]`
 
-(`TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`),
-in the integral coefficients `ULift ℤ` of Euler classes and fundamental classes. The underlying
-statement about the Thom classes of the tubes holds for any integer weights `w i`:
-`[B] ⌢ ∑ i, w i • c i^* θ = ∑ i, w i • (f i)_*[S i]`
-(`TauCeti.exists_isFundamentalClass_singularCap_sum_zsmul_pontryaginThomCollapse`).
+({forward}`TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`),
+in the integral coefficients {lean}`ULift ℤ` of Euler classes and fundamental classes. The
+underlying statement about the Thom classes of the tubes holds for any integer weights $`w i`:
+$`[B] \frown \sum_i w i \cdot c i^* \theta = \sum_i w i \cdot (f i)_*[S i]`
+({forward}`TauCeti.exists_isFundamentalClass_singularCap_sum_zsmul_pontryaginThomCollapse`).
 
-**The orientations of the zero cycle.** The fundamental classes `[S i]` are those that `[B]`
-induces by the convention "core followed by fibre", the fibre `ℂ` of each tube carrying its complex
-orientation: at every point `x` of `S i`, the local class of `[B]` at `f i x` is the image under
-the tube of the local class of `[S i]` at `x` times the complex local orientation of `ℂ`
-(`TauCeti.complexUnitLocalOrientation`, through `TauCeti.IsFramedTube.localCross`). When the cores
-are compact manifolds, this condition determines the classes of the cores
-(`TauCeti.IsFramedTube.eq_of_singularHomologyToLocalHomology_eq`), and, for any classes `y i` of
-the cores related to any class `z` of `B` by it,
+*The orientations of the zero cycle.* The fundamental classes $`[S i]` are those that $`[B]` induces
+by the convention "core followed by fibre", the fibre $`\mathbb{C}` of each tube carrying its
+complex orientation: at every point $`x` of $`S i`, the local class of $`[B]` at $`f i (x)`
+is the image under the tube of the local class of $`[S i]` at $`x` times the complex local
+orientation of $`\mathbb{C}` ({forward}`TauCeti.complexUnitLocalOrientation`, through
+{name}`TauCeti.IsFramedTube.localCross`). When the cores are compact manifolds, this condition
+determines the classes of the cores
+({name}`TauCeti.IsFramedTube.eq_of_singularHomologyToLocalHomology_eq`), and, for any classes
+$`y i` of the cores related to any class $`z` of $`B` by it,
 
-`z ⌢ e(E) = ∑ i, m i • (f i)_* y i`
+$`z \frown e(E) = \sum_i m i \cdot (f i)_* y i`
 
-(`TauCeti.VectorBundleOrientation.`
-`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`). The general cap
-formula of a framed tube in this convention (`TauCeti.IsFramedTube.`
-`singularCap_pontryaginThomCollapse_of_singularHomologyToLocalHomology_eq`) carries the sign
-`(-1) ^ (r q)` of exchanging a fibre of dimension `r` and a core of dimension `q`; for a plane
-bundle `r = 2`, so no sign appears, and the convention "fibre followed by core" gives the same
-orientations. So for a fundamental class `[B]` of an oriented manifold, the zero cycle carries the
-orientations of the cores for which the orientation of each core followed by that of the fibre is
-the orientation of `B`. Identifying these with given orientations of the cores, such as the
-complex orientations of pseudoholomorphic curves, is a local statement at the points of the cores,
-which `TauCeti.VectorBundleOrientation.`
-`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq` takes as its hypothesis.
+(TauCeti.VectorBundleOrientation.
+{forward (full := TauCeti.VectorBundleOrientation.singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq)}`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`).
+The general cap formula of a framed tube in this convention (TauCeti.IsFramedTube.
+{name (full := TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse_of_singularHomologyToLocalHomology_eq)}`singularCap_pontryaginThomCollapse_of_singularHomologyToLocalHomology_eq`)
+carries the sign $`(-1)^{r q}` of exchanging a fibre of dimension $`r` and a core of dimension $`q`;
+for a plane bundle $`r = 2`, so no sign appears, and the convention "fibre followed by core" gives
+the same orientations. So for a fundamental class $`[B]` of an oriented manifold, the zero cycle
+carries the orientations of the cores for which the orientation of each core followed by that of the
+fibre is the orientation of $`B`. Identifying these with given orientations of the cores, such as
+the complex orientations of pseudoholomorphic curves, is a local statement at the points of the
+cores, which TauCeti.VectorBundleOrientation.
+{forward (full := TauCeti.VectorBundleOrientation.singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq)}`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`
+takes as its hypothesis.
 
-The cap formulas of framed tubes are stated with the unit coefficients `ℤ` of `ModuleCat ℤ` rather
-than `ULift ℤ`; the two are compared through `TauCeti.integralCoeffIso` and the
-change-of-coefficients lemmas of `TopPair` (`TopPair.singularCohomologyChainCoefficientMap` and its
-naturality) and of the cap product (`TopCat.singularCap_coefficient_naturality`).
+The cap formulas of framed tubes are stated with the unit coefficients $`\mathbb{Z}` of
+{lean}`ModuleCat ℤ` rather than {lean}`ULift ℤ`; the two are compared through
+{name}`TauCeti.integralCoeffIso` and the change-of-coefficients lemmas of {name}`TopPair`
+({name}`TopPair.singularCohomologyChainCoefficientMap` and its naturality) and of the cap product
+({name}`TopCat.singularCap_coefficient_naturality`).
 
-The proof combines two results.
-`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul` writes the Euler class as
-`∑ i, m i • c i` for any classes `c i ∈ H²(B, B ∖ f i (S i); ℤ)` restricting, on a neighbourhood
-`W i` of the core, to the zero class of the local defining function `g i : W i → ℂ`. The collapse
-class of the tube is such a class
-(`TauCeti.IsFramedTube.`
-`zeroClass_eq_singularCohomologyMap_excisionMap_pontryaginThomCollapsePairMap`): on the part of the
-tube near the core that lies in `W i`, the straight-line homotopy from `g i` to the normal
-coordinate of the tube avoids `0` off the core, and the normal coordinate is the collapse there.
-The closeness of `g i` to the normal coordinate holds when the derivative of `g i` along the fibres
-of the tube is the identity at the core
-(`TauCeti.IsFramedTube.`
-`zeroClass_eq_singularCohomologyMap_excisionMap_pontryaginThomCollapsePairMap_of_hasFDerivAt`).
+The proof combines two results. {name}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul`
+writes the Euler class as $`\sum_i m i \cdot c i` for any classes
+$`c i \in H^2(B, B \setminus f i (S i); \mathbb{Z})` restricting, on a neighbourhood $`W i` of
+the core, to the zero class of the local defining function $`g i : W i \to \mathbb{C}`. The collapse
+class of the tube is such a class (TauCeti.IsFramedTube.
+{name (full := TauCeti.IsFramedTube.zeroClass_eq_singularCohomologyMap_excisionMap_pontryaginThomCollapsePairMap)}`zeroClass_eq_singularCohomologyMap_excisionMap_pontryaginThomCollapsePairMap`):
+on the part of the tube near the core that lies in $`W i`, the straight-line homotopy from
+$`g i` to the normal coordinate of the tube avoids $`0` off the core, and the normal coordinate
+is the collapse there. The closeness of $`g i` to the normal coordinate holds when the
+derivative of $`g i` along the fibres of the tube is the identity at the core
+(TauCeti.IsFramedTube.
+{name (full := TauCeti.IsFramedTube.zeroClass_eq_singularCohomologyMap_excisionMap_pontryaginThomCollapsePairMap_of_hasFDerivAt)}`zeroClass_eq_singularCohomologyMap_excisionMap_pontryaginThomCollapsePairMap_of_hasFDerivAt`).
 
 ## Main definitions
 
-* `TauCeti.complexUnitLocalOrientation`: the local orientation of `ℂ` selected by its complex
-  orientation, with the unit coefficients `ℤ` of the fibres of framed tubes.
+* {forward}`TauCeti.complexUnitLocalOrientation`: the local orientation of $`\mathbb{C}` selected by
+  its complex orientation, with the unit coefficients $`\mathbb{Z}` of the fibres of framed tubes.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.`
-  `singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap`: the relative Euler
-  class of a section is the sum, with the orders of vanishing, of the relative collapse classes of
-  framed tubes around the components of its zero set.
-* `TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`: the Euler class
-  of a plane bundle is the sum, with the orders of vanishing of a section, of the classes pulled
-  back by the collapses of framed tubes around the components of its zero set.
-* `TauCeti.exists_isFundamentalClass_singularCap_sum_zsmul_pontryaginThomCollapse`: a fundamental
-  class of `B` caps a sum of the Thom classes of framed tubes, with integer weights, to the cycle of
-  their cores with the same weights.
-* `TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`:
-  a fundamental class of `B` caps the Euler class to the zero cycle `∑ i, m i • (f i)_*[S i]`, for
-  the fundamental classes `[S i]` of the cores that it induces by the convention "core followed by
-  fibre".
-* `TauCeti.VectorBundleOrientation.`
-  `singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`: every class `z` of
-  `B` caps the Euler class to `∑ i, m i • (f i)_* y i`, for classes `y i` of compact manifold cores
-  related to `z` by the convention "core followed by fibre".
+* TauCeti.VectorBundleOrientation.
+  {forward (full := TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap)}`singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap`:
+  the relative Euler class of a section is the sum, with the orders of vanishing, of the relative
+  collapse classes of framed tubes around the components of its zero set.
+* {forward}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`: the
+  Euler class of a plane bundle is the sum, with the orders of vanishing of a section, of the
+  classes pulled back by the collapses of framed tubes around the components of its zero set.
+* {forward}`TauCeti.exists_isFundamentalClass_singularCap_sum_zsmul_pontryaginThomCollapse`: a
+  fundamental class of $`B` caps a sum of the Thom classes of framed tubes, with integer weights, to
+  the cycle of their cores with the same weights.
+* {forward}`TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`:
+  a fundamental class of $`B` caps the Euler class to the zero cycle
+  $`\sum_i m i \cdot (f i)_*[S i]`, for the fundamental classes $`[S i]` of the cores that it
+  induces by the convention "core followed by fibre".
+* TauCeti.VectorBundleOrientation.
+  {forward (full := TauCeti.VectorBundleOrientation.singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq)}`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`:
+  every class $`z` of $`B` caps the Euler class to $`\sum_i m i \cdot (f i)_* y i`, for classes
+  $`y i` of compact manifold cores related to $`z` by the convention "core followed by fibre".
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §6 (the Thom class of a tubular neighbourhood and the Poincaré dual of a closed
   submanifold) and §12 (the Euler class of a sphere bundle and the zeros of a section).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 5.
 -/
 
@@ -141,11 +148,11 @@ namespace TauCeti
 
 /-! ### The complex local orientation with unit coefficients -/
 
-/-- The local orientation of `ℂ` selected by its complex orientation, read with chain coefficients
-the unit `ℤ` of `ModuleCat ℤ`. These are the coefficients of the fibre in the Pontryagin–Thom cap
-formula `TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse` and in the local cross product
-`TauCeti.IsFramedTube.localCross` of a framed tube with fibre `ℂ`, through which the zero cycle of a
-section of an oriented plane bundle is oriented. -/
+/-- The local orientation of $`\mathbb{C}` selected by its complex orientation, read with chain
+coefficients the unit $`\mathbb{Z}` of {lean}`ModuleCat ℤ`. These are the coefficients of the fibre
+in the Pontryagin–Thom cap formula {name}`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`
+and in the local cross product {name}`TauCeti.IsFramedTube.localCross` of a framed tube with fibre
+$`\mathbb{C}`, through which the zero cycle of a section of an oriented plane bundle is oriented. -/
 noncomputable def complexUnitLocalOrientation :
     (TopPair.ofSubset (X := TopCat.of ℂ) {(0 : ℂ)}ᶜ).singularHomology
       (C := ModuleCat.{0} ℤ) (𝟙_ _) 2 :=
@@ -159,7 +166,8 @@ theorem complexUnitLocalOrientation_def :
         (Complex.orientation.localOrientation Complex.finrank_real_complex).val :=
   (rfl)
 
-/-- The complex local orientation with unit coefficients generates `H₂(ℂ, ℂ ∖ 0; ℤ)`. -/
+/-- The complex local orientation with unit coefficients generates
+$`H_2(\mathbb{C}, \mathbb{C} \setminus 0; \mathbb{Z})`. -/
 theorem span_complexUnitLocalOrientation :
     Submodule.span ℤ {complexUnitLocalOrientation} = ⊤ :=
   have : IsIso ((TopPair.ofSubset (X := TopCat.of ℂ) {(0 : ℂ)}ᶜ).singularHomologyCoefficientMap
@@ -180,18 +188,22 @@ variable {B : Type} [TopologicalSpace B] [T2Space B] {E : B → Type}
   {f : ∀ i, S i → B} {τ : ∀ i, S i × ℂ → B}
 
 include hs in
-/-- **The relative Euler class of a section is the sum of the collapse classes of its zero
-components.** Let `s` be a continuous section of the oriented plane bundle `E`, nonzero off the
-union of the cores of framed tubes `τ i : S i × ℂ → B` around `f i`, with compact `S i`, Hausdorff
-`B` and pairwise disjoint cores. Suppose that each core has an open neighbourhood `W i` meeting the
-union of the cores only in it, with a linear trivialization `e i` over `W i` reading the orientation
-as the complex one, in which the fibre coordinate of `s` is `u i * g i ^ m i`, for `u i` vanishing
-nowhere and `g i` vanishing only on the core and close to the normal coordinate of `τ i`:
-`‖g i (τ i (x, v)) - v‖ < ‖v‖` for `v ≠ 0` near the zero section, wherever `τ i (x, v) ∈ W i`. Let
-`θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by
-the complex orientation. Then the relative Euler class `s^* U ∈ H²(B, B ∖ ⋃ i, f i (S i); ℤ)` is
-`∑ i, m i • c i^* θ`, each pull-back along the collapse `c i : (B, B ∖ f i (S i)) → (ℂ⁺, ℂ⁺ ∖ 0)`
-restricted to `H²(B, B ∖ ⋃ i, f i (S i); ℤ)`. -/
+/-- *The relative Euler class of a section is the sum of the collapse classes of its zero
+components.* Let {lean}`s` be a continuous section of the oriented plane bundle {lean}`E`, nonzero
+off the union of the cores of framed tubes $`\tau i : S i \times \mathbb{C} \to B` around $`f i`,
+with compact $`S i`, Hausdorff {lean}`B` and pairwise disjoint cores. Suppose that each core has an
+open neighbourhood $`W i` meeting the union of the cores only in it, with a linear trivialization
+$`e i` over $`W i` reading the orientation as the complex one, in which the fibre coordinate of
+{lean}`s` is $`u i \cdot g i ^{m i}`, for $`u i` vanishing nowhere and $`g i` vanishing
+only on the core and close to the normal coordinate of $`\tau i`:
+$`\|g i (\tau i (x, v)) - v\| < \|v\|` for $`v \ne 0` near the zero section, wherever
+$`\tau i (x, v) \in W i`. Let {lean}`θ` be a class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)`
+restricting to the generator of $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected
+by the complex orientation. Then the relative Euler class
+$`s^* U \in H^2(B, B \setminus \bigcup_i f i (S i); \mathbb{Z})` is
+$`\sum_i m i \cdot c i^* \theta`, each pull-back along the collapse
+$`c i : (B, B \setminus f i (S i)) \to (\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricted to
+$`H^2(B, B \setminus \bigcup_i f i (S i); \mathbb{Z})`. -/
 theorem singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap
     (h : ∀ i, IsFramedTube (f i) (τ i)) (hZd : Pairwise (Disjoint on fun i ↦ range (f i)))
     (hZ : ∀ b ∉ ⋃ i, range (f i), s b ≠ 0) {W : ι → Set B} (hW : ∀ i, IsOpen (W i))
@@ -220,14 +232,13 @@ theorem singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairM
         (hZW i) (g i) (hg i) (hgτ i) θ hθ).symm
 
 include hs in
-/-- **The Euler class of a plane bundle is the sum of the collapse classes of the zero components
-of a section.** Under the hypotheses of
-`TauCeti.VectorBundleOrientation.`
-`singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap`,
-the Euler class of `E` is `∑ i, m i • c i^* θ`, where `c i : B → ℂ⁺` is the Pontryagin–Thom
-collapse of the framed tube `τ i` and `θ` is read in absolute cohomology: the Euler class is the
-sum of the Thom classes of the components of the zero set of `s`, each weighted by the order of
-vanishing of `s` along it. -/
+/-- *The Euler class of a plane bundle is the sum of the collapse classes of the zero components of
+a section.* Under the hypotheses of TauCeti.VectorBundleOrientation.
+{name}`singularCohomologyMap_thomClass_eq_sum_nsmul_pontryaginThomCollapsePairMap`, the Euler class
+of {lean}`E` is $`\sum_i m i \cdot c i^* \theta`, where $`c i : B \to \mathbb{C}^+` is the
+Pontryagin–Thom collapse of the framed tube $`\tau i` and {lean}`θ` is read in absolute cohomology:
+the Euler class is the sum of the Thom classes of the components of the zero set of {lean}`s`, each
+weighted by the order of vanishing of {lean}`s` along it. -/
 theorem eulerClass_eq_sum_nsmul_pontryaginThomCollapse
     (h : ∀ i, IsFramedTube (f i) (τ i)) (hZd : Pairwise (Disjoint on fun i ↦ range (f i)))
     (hZ : ∀ b ∉ ⋃ i, range (f i), s b ≠ 0) {W : ι → Set B} (hW : ∀ i, IsOpen (W i))
@@ -261,8 +272,9 @@ theorem eulerClass_eq_sum_nsmul_pontryaginThomCollapse
 section Cap
 
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- A unit-coefficient class `t` taking the value `1` on the local orientation of `ℂ` becomes, read
-with the integral coefficients `ULift ℤ`, a class taking the value `1` on it. -/
+/-- A unit-coefficient class {lean}`t` taking the value $`1` on the local orientation of
+$`\mathbb{C}` becomes, read with the integral coefficients {lean}`ULift ℤ`, a class taking the value
+$`1` on it. -/
 private theorem singularKronecker_coefficientChange_eq_one
     (t : (onePointThomPair ℂ).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ)) 2)
@@ -290,8 +302,9 @@ private theorem singularKronecker_coefficientChange_eq_one
   exact ULift.ext (ULift.one_down : (1 : ULift.{0} ℤ).down = 1).symm
 
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- Reading a class of `(ℂ⁺, ℂ⁺ ∖ 0)` in the integral coefficients `ULift ℤ` commutes with the
-weighted sum of its pull-backs along the collapses of framed tubes. -/
+/-- Reading a class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` in the integral coefficients
+{lean}`ULift ℤ` commutes with the weighted sum of its pull-backs along the collapses of framed
+tubes. -/
 private theorem sum_zsmul_singularCohomologyMap_coefficientChange
     (h : ∀ i, IsFramedTube (f i) (τ i)) (m : ι → ℤ)
     (t : (onePointThomPair ℂ).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
@@ -346,11 +359,12 @@ private theorem sum_zsmul_singularCohomologyMap_coefficientChange
   exact ConcreteCategory.congr_hom hmor t
 
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **Summing the cap formulas of the tubes, with integral coefficients.** Let `t` be a class of
-`(ℂ⁺, ℂ⁺ ∖ 0)` with the unit coefficients `ℤ`, and `θ` the same class read with the integral
-coefficients `ULift ℤ`. If capping a class `z ∈ H_n(B; ℤ)` with the pull-back `c i^* t` along the
-collapse of each tube gives `(f i)_* x i`, then capping `z` with `∑ i, m i • c i^* θ` gives
-`∑ i, m i • (f i)_* x i`. -/
+/-- *Summing the cap formulas of the tubes, with integral coefficients.* Let {lean}`t` be a class of
+$`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` with the unit coefficients $`\mathbb{Z}`, and $`\theta`
+the same class read with the integral coefficients {lean}`ULift ℤ`. If capping a class
+$`z \in H_n(B; \mathbb{Z})` with the pull-back $`c i^* t` along the collapse of each tube gives
+$`(f i)_* x i`, then capping {lean}`z` with $`\sum_i m i \cdot c i^* \theta` gives
+$`\sum_i m i \cdot (f i)_* x i`. -/
 private theorem singularCap_sum_zsmul_eq_of_singularCap_eq
     (h : ∀ i, IsFramedTube (f i) (τ i)) (m : ι → ℤ) {d : ℕ}
     (z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (1 + d + 1)).obj
@@ -405,18 +419,19 @@ private theorem singularCap_sum_zsmul_eq_of_singularCap_eq
   exact congrArg (m i • ·) (hx i)
 
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **The cap formula for the Thom classes of framed tubes, with integral coefficients.** There is
-a class `θ ∈ H²(ℂ⁺, ℂ⁺ ∖ 0; ℤ)` taking the value `1` on the local orientation of `ℂ` such that, for
-framed tubes `τ i` around compact cores `f i` with collapses `c i`, every fundamental class
-`[B]` caps `∑ i, m i • c i^* θ` to `∑ i, m i • (f i)_*[S i]` for fundamental classes `[S i]`,
-oriented by the convention "core followed by fibre": at every point `x` of `S i`, the local class
-of `[B]` at `f i x` is the image under the tube of the local class of `[S i]` times the complex
-local orientation of the fibre.
+/-- *The cap formula for the Thom classes of framed tubes, with integral coefficients.* There is a
+class $`\theta \in H^2(\mathbb{C}^+, \mathbb{C}^+ \setminus 0; \mathbb{Z})` taking the value $`1` on
+the local orientation of $`\mathbb{C}` such that, for framed tubes $`\tau i` around compact cores
+$`f i` with collapses $`c i`, every fundamental class $`[B]` caps $`\sum_i m i \cdot c i^* \theta`
+to $`\sum_i m i \cdot (f i)_*[S i]` for fundamental classes $`[S i]`, oriented by the convention
+"core followed by fibre": at every point $`x` of $`S i`, the local class of $`[B]` at $`f i (x)` is
+the image under the tube of the local class of $`[S i]` times the complex local orientation of the
+fibre.
 
-It is stated for every presentation `L` of the `ℤ`-linear structure of `ModuleCat ℤ`: the cap
-formula
-`TauCeti.IsFramedTube.exists_isFundamentalClass_singularHomologyToLocalHomology_eq_and_singularCap`
-is stated with `ModuleCat.instLinear`, Euler classes with the synthesized structure. -/
+It is stated for every presentation {lean}`L` of the $`\mathbb{Z}`-linear structure of
+{lean}`ModuleCat ℤ`: the cap formula
+{name}`TauCeti.IsFramedTube.exists_isFundamentalClass_singularHomologyToLocalHomology_eq_and_singularCap`
+is stated with {name}`ModuleCat.instLinear`, Euler classes with the synthesized structure. -/
 private theorem exists_singularKronecker_eq_one_and_singularCap_sum_zsmul
     (L : Linear ℤ (ModuleCat.{0} ℤ)) [MonoidalLinear ℤ (ModuleCat.{0} ℤ)]
     (h : ∀ i, IsFramedTube (f i) (τ i)) (m : ι → ℤ) {d n : ℕ} (hn : 2 + d = n)
@@ -469,21 +484,23 @@ private theorem exists_singularKronecker_eq_one_and_singularCap_sum_zsmul
   rw [(hx i).2.2, ht', mul_one, Even.neg_one_pow (n := (1 + 1) * d) ⟨d, by ring⟩, one_smul]
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
-/-- **A fundamental class caps a weighted sum of Thom classes of framed tubes to the weighted sum
-of the cores.** Let `τ i` be framed tubes around compact cores `f i` with Pontryagin–Thom collapses
-`c i`, let `θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)`
-selected by the complex orientation, and let `w i` be integers. There are fundamental classes
-`[S i] ∈ H_d(S i; ℤ)`, `2 + d = n`, such that capping a fundamental class `[B] ∈ H_n(B; ℤ)` with
-`∑ i, w i • c i^* θ` gives
+/-- *A fundamental class caps a weighted sum of Thom classes of framed tubes to the weighted sum of
+the cores.* Let $`\tau i` be framed tubes around compact cores $`f i` with Pontryagin–Thom collapses
+$`c i`, let {lean}`θ` be a class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the
+generator of $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex
+orientation, and let $`w i` be integers. There are fundamental classes
+$`[S i] \in H_d(S i; \mathbb{Z})`, $`2 + d = n`, such that capping a fundamental class
+$`[B] \in H_n(B; \mathbb{Z})` with $`\sum_i w i \cdot c i^* \theta` gives
 
-`[B] ⌢ ∑ i, w i • c i^* θ = ∑ i, w i • (f i)_*[S i]`.
+$`[B] \frown \sum_i w i \cdot c i^* \theta = \sum_i w i \cdot (f i)_*[S i]`.
 
-The fundamental classes of the cores are those that `[B]` induces by the convention "core followed
-by fibre", the fibre `ℂ` of each tube carrying its complex orientation: at every point `x` of
-`S i`, the local class of `[B]` at `f i x` is the image under the tube of the local class of
-`[S i]` at `x` times the complex local orientation `TauCeti.complexUnitLocalOrientation`. The
-coefficients and the cap product are those of
-`TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`. -/
+The fundamental classes of the cores are those that $`[B]` induces by the convention "core followed
+by fibre", the fibre $`\mathbb{C}` of each tube carrying its complex orientation: at every point
+$`x` of $`S i`, the local class of $`[B]` at $`f i (x)` is the image under the tube of the local
+class of $`[S i]` at $`x` times the complex local orientation
+{name}`TauCeti.complexUnitLocalOrientation`. The coefficients and the cap product are those of
+{forward}`TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`.
+-/
 theorem _root_.TauCeti.exists_isFundamentalClass_singularCap_sum_zsmul_pontryaginThomCollapse
     (h : ∀ i, IsFramedTube (f i) (τ i)) (w : ι → ℤ)
     {θ : (onePointThomPair ℂ).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -519,16 +536,17 @@ theorem _root_.TauCeti.exists_isFundamentalClass_singularCap_sum_zsmul_pontryagi
   exact hcap
 
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **The cap formula for the Thom classes of framed tubes, for oriented cores.** There is a class
-`θ ∈ H²(ℂ⁺, ℂ⁺ ∖ 0; ℤ)` taking the value `1` on the local orientation of `ℂ` with the following
-property. Let `τ i` be framed tubes around compact `d`-manifolds `f i` with collapses `c i`, and let
-`y i ∈ H_d(S i; ℤ)` be related to `z ∈ H_n(B; ℤ)` by the convention "core followed by fibre": at
-every point `x` of `S i`, the local class of `z` at `f i x` is the image under the tube of the local
-class of `y i` times the complex local orientation of the fibre. Then `z` caps
-`∑ i, m i • c i^* θ` to `∑ i, m i • (f i)_* y i`.
+/-- *The cap formula for the Thom classes of framed tubes, for oriented cores.* There is a class
+$`\theta \in H^2(\mathbb{C}^+, \mathbb{C}^+ \setminus 0; \mathbb{Z})` taking the value $`1` on the
+local orientation of $`\mathbb{C}` with the following property. Let $`\tau i` be framed tubes around
+compact {lean}`d`-manifolds $`f i` with collapses $`c i`, and let $`y i \in H_d(S i; \mathbb{Z})` be
+related to $`z \in H_n(B; \mathbb{Z})` by the convention "core followed by fibre": at every point
+$`x` of $`S i`, the local class of {lean}`z` at $`f i (x)` is the image under the tube of the local
+class of $`y i` times the complex local orientation of the fibre. Then {lean}`z` caps
+$`\sum_i m i \cdot c i^* \theta` to $`\sum_i m i \cdot (f i)_* y i`.
 
-It is stated for every presentation `L` of the `ℤ`-linear structure of `ModuleCat ℤ`, as
-`exists_singularKronecker_eq_one_and_singularCap_sum_zsmul` is. -/
+It is stated for every presentation {lean}`L` of the $`\mathbb{Z}`-linear structure of
+{lean}`ModuleCat ℤ`, as {name}`exists_singularKronecker_eq_one_and_singularCap_sum_zsmul` is. -/
 private theorem
     exists_singularKronecker_eq_one_and_singularCap_sum_zsmul_of_singularHomologyToLocalHomology_eq
     (L : Linear ℤ (ModuleCat.{0} ℤ)) [MonoidalLinear ℤ (ModuleCat.{0} ℤ)]
@@ -579,30 +597,32 @@ private theorem
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
 include hs in
-/-- **The Euler class is Poincaré dual to the zero cycle of a section.** Under the hypotheses of
-`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`, capping a
-fundamental class `[B] ∈ H_n(B; ℤ)` with the Euler class of `E` gives the image of the zero cycle
-of the section, each core weighted by its order of vanishing: there are fundamental classes
-`[S i] ∈ H_d(S i; ℤ)` of the cores, `2 + d = n`, with
+/-- *The Euler class is Poincaré dual to the zero cycle of a section.* Under the hypotheses of
+{name}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`, capping a
+fundamental class $`[B] \in H_n(B; \mathbb{Z})` with the Euler class of {lean}`E` gives the image of
+the zero cycle of the section, each core weighted by its order of vanishing: there are fundamental
+classes $`[S i] \in H_d(S i; \mathbb{Z})` of the cores, $`2 + d = n`, with
 
-`[B] ⌢ e(E) = ∑ i, m i • (f i)_*[S i]`.
+$`[B] \frown e(E) = \sum_i m i \cdot (f i)_*[S i]`.
 
-The fundamental classes of the cores are those that `[B]` induces by the convention "core followed
-by fibre", the fibre `ℂ` of each tube carrying its complex orientation: at every point `x` of `S i`,
-the local class of `[B]` at `f i x` is the image under the tube of the local class of `[S i]` at `x`
-times the complex local orientation `TauCeti.complexUnitLocalOrientation`. Since the fibre has even
-dimension, this is also the convention "fibre followed by core". When the cores are compact
-`d`-manifolds, the formula holds in this convention for every class of `B`, not only for
-fundamental classes (`TauCeti.VectorBundleOrientation.`
-`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`).
+The fundamental classes of the cores are those that $`[B]` induces by the convention "core followed
+by fibre", the fibre $`\mathbb{C}` of each tube carrying its complex orientation: at every point
+$`x` of $`S i`, the local class of $`[B]` at $`f i (x)` is the image under the tube of the local
+class of $`[S i]` at $`x` times the complex local orientation
+{name}`TauCeti.complexUnitLocalOrientation`. Since the fibre has even dimension, this is also the
+convention "fibre followed by core". When the cores are compact {lean}`d`-manifolds, the formula
+holds in this convention for every class of {lean}`B`, not only for fundamental classes
+(TauCeti.VectorBundleOrientation.
+{forward}`singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq`).
 
-All homology and cohomology is taken with the integral coefficients `ULift ℤ` of Euler classes and
-fundamental classes, and the cap product is the one along the right unitors of `ULift ℤ`, as in
-`TopPair.singularCapWith`; the local classes of `[B]` are read with the coefficients
-`ℤ ⊗ ULift ℤ` of the local cross product (`TauCeti.IsFramedTube.localCross`). For a complex line
-bundle `E`, whose first Chern class is the Euler class of its complex orientation
-(`TauCeti.lineFirstChernClass`), this is `PD(c₁(E)) = ∑ i, m i • [C i]` for the fundamental classes
-`[C i]` of the components `C i` of the zero set of a section oriented by this convention. -/
+All homology and cohomology is taken with the integral coefficients {lean}`ULift ℤ` of Euler classes
+and fundamental classes, and the cap product is the one along the right unitors of {lean}`ULift ℤ`,
+as in {name}`TopPair.singularCapWith`; the local classes of $`[B]` are read with the coefficients
+{lean}`ℤ ⊗ ULift ℤ` of the local cross product ({name}`TauCeti.IsFramedTube.localCross`). For a
+complex line bundle {lean}`E`, whose first Chern class is the Euler class of its complex orientation
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass")}`TauCeti.lineFirstChernClass`),
+this is $`\operatorname{PD}(c_1(E)) = \sum_i m i \cdot [C i]` for the fundamental classes $`[C i]`
+of the components $`C i` of the zero set of a section oriented by this convention. -/
 theorem exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul
     (h : ∀ i, IsFramedTube (f i) (τ i)) (hZd : Pairwise (Disjoint on fun i ↦ range (f i)))
     (hZ : ∀ b ∉ ⋃ i, range (f i), s b ≠ 0) {W : ι → Set B} (hW : ∀ i, IsOpen (W i))
@@ -642,22 +662,24 @@ theorem exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
 include hs in
-/-- **The Euler class caps a class to the zero cycle with prescribed orientations.** Under the
-hypotheses of `TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`,
-let the cores `S i` be compact `d`-manifolds, let `z ∈ H_n(B; ℤ)`, `2 + d = n`, and let
-`y i ∈ H_d(S i; ℤ)` be related to `z` by the convention "core followed by fibre", the fibre `ℂ` of
-each tube carrying its complex orientation: at every point `x` of `S i`, the local class of `z` at
-`f i x` is the image under the tube of the local class of `y i` at `x` times the complex local
-orientation `TauCeti.complexUnitLocalOrientation`. Then
+/-- *The Euler class caps a class to the zero cycle with prescribed orientations.* Under the
+hypotheses of
+{name}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`, let the
+cores $`S i` be compact {lean}`d`-manifolds, let $`z \in H_n(B; \mathbb{Z})`, $`2 + d = n`, and let
+$`y i \in H_d(S i; \mathbb{Z})` be related to {lean}`z` by the convention "core followed by fibre",
+the fibre $`\mathbb{C}` of each tube carrying its complex orientation: at every point $`x` of
+$`S i`, the local class of {lean}`z` at $`f i (x)` is the image under the tube of the local class of
+$`y i` at $`x` times the complex local orientation {name}`TauCeti.complexUnitLocalOrientation`. Then
 
-`z ⌢ e(E) = ∑ i, m i • (f i)_* y i`.
+$`z \frown e(E) = \sum_i m i \cdot (f i)_* y i`.
 
-No sign appears: the sign `(-1) ^ (2 d)` relating the two orders of core and fibre is `1`. For a
-fundamental class `z = [B]` and fundamental classes `y i = [S i]` of oriented cores, the hypothesis
-says that the orientation of `B` along each core is that of the core followed by that of the
-fibre, and the conclusion is `[B] ⌢ e(E) = ∑ i, m i • (f i)_*[S i]` for these orientations. The
-classes, coefficients and cap product are those of
-`TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`. -/
+No sign appears: the sign $`(-1)^{2 d}` relating the two orders of core and fibre is $`1`. For a
+fundamental class $`z = [B]` and fundamental classes $`y i = [S i]` of oriented cores, the
+hypothesis says that the orientation of {lean}`B` along each core is that of the core followed by
+that of the fibre, and the conclusion is $`[B] \frown e(E) = \sum_i m i \cdot (f i)_*[S i]` for
+these orientations. The classes, coefficients and cap product are those of
+{name}`TauCeti.VectorBundleOrientation.exists_isFundamentalClass_singularCap_eulerClass_eq_sum_nsmul`.
+-/
 theorem singularCap_eulerClass_eq_sum_nsmul_of_singularHomologyToLocalHomology_eq
     (h : ∀ i, IsFramedTube (f i) (τ i)) (hZd : Pairwise (Disjoint on fun i ↦ range (f i)))
     (hZ : ∀ b ∉ ⋃ i, range (f i), s b ≠ 0) {W : ι → Set B} (hW : ∀ i, IsOpen (W i))

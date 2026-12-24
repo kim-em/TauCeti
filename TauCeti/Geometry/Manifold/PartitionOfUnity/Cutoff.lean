@@ -8,31 +8,37 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Topology.ShrinkingLemma
 import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions meeting every fiber of an open quotient map
 
-Let `π : M → Q` be an open quotient map from a Hausdorff σ-compact finite-dimensional real manifold
-onto a Hausdorff space. Then `M` has a nonnegative smooth function `β` which is nonzero somewhere
-on every fiber of `π`, and whose support meets the preimage of each compact subset of `Q` in a
-compact set (`TauCeti.exists_contMDiff_nonneg_isCompact_tsupport_inter_preimage`).
+Let $`\pi : M \to Q` be an open quotient map from a Hausdorff σ-compact finite-dimensional real
+manifold onto a Hausdorff space. Then $`M` has a nonnegative smooth function $`\beta` which is
+nonzero somewhere on every fiber of $`\pi`, and whose support meets the preimage of each compact
+subset of $`Q` in a compact set
+({forward}`TauCeti.exists_contMDiff_nonneg_isCompact_tsupport_inter_preimage`).
 
-Such functions are the starting point for cutoff functions: dividing `β` by its sums along orbits
-gives the cutoff functions of proper actions of discrete groups
-(`TauCeti.MulAction.exists_isCutoff_contMDiff`), where `Q` is the orbit space, and of proper étale
-groupoids (`TauCeti.Quiver.exists_isCutoff_contMDiff`), where `Q` is the coarse space of
-isomorphism classes.
+Such functions are the starting point for cutoff functions: dividing $`\beta` by its sums along
+orbits gives the cutoff functions of proper actions of discrete groups
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.Cutoff")}`TauCeti.MulAction.exists_isCutoff_contMDiff`),
+where $`Q` is the orbit space, and of proper étale groupoids
+({name (scope := "TauCeti.Geometry.Manifold.Groupoid.Cutoff")}`TauCeti.Quiver.exists_isCutoff_contMDiff`),
+where $`Q` is the coarse space of isomorphism classes.
 
 ## Implementation notes
 
-Note that `Q` is paracompact. Cover it by a locally finite family of open sets `O y` contained in
-the images of compact sets `K₀ y`, shrink it to a cover by sets `V y` with
-`closure (V y) ⊆ O y`, and sum smooth bump functions equal to one on
-`K₀ y ∩ π ⁻¹' closure (V y)` and supported in a compact neighbourhood of `K₀ y` over `O y`.
+Note that $`Q` is paracompact. Cover it by a locally finite family of open sets $`O(y)` contained in
+the images of compact sets $`K_0 y`, shrink it to a cover by sets $`V(y)` with
+$`\operatorname{closure}(V(y)) \subseteq O(y)`, and sum smooth bump functions equal to one on
+$`K_0(y) \cap \pi^{-1}(\operatorname{closure}(V(y)))` and supported in a compact neighbourhood of
+$`K_0 y` over $`O(y)`.
 
 ## References
 
-* N. Bourbaki, *Integration II*, Chapter VII, §2, for Bruhat functions of proper actions.
+* N. Bourbaki, _Integration II_, Chapter VII, §2, for Bruhat functions of proper actions.
 -/
 
 public section
@@ -49,11 +55,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- Let `π : M → Q` be an open quotient map from a Hausdorff σ-compact finite-dimensional real
-manifold onto a Hausdorff space, such as the projection to the orbit space of a proper action or
-to the coarse space of a proper étale groupoid. Then `M` has a nonnegative smooth function which
-is nonzero somewhere on every fiber of `π`, and whose topological support meets the preimage of
-each compact set in a compact set. -/
+/-- Let $`\pi : M \to Q` be an open quotient map from a Hausdorff σ-compact finite-dimensional real
+manifold onto a Hausdorff space, such as the projection to the orbit space of a proper action or to
+the coarse space of a proper étale groupoid. Then {lean}`M` has a nonnegative smooth function which
+is nonzero somewhere on every fiber of {lean}`π`, and whose topological support meets the preimage
+of each compact set in a compact set. -/
 theorem exists_contMDiff_nonneg_isCompact_tsupport_inter_preimage {Q : Type*} [TopologicalSpace Q]
     [T2Space Q] {π : M → Q} (hπ : IsOpenQuotientMap π) :
     ∃ β : M → ℝ, CMDiff ∞ β ∧ (∀ x, 0 ≤ β x) ∧

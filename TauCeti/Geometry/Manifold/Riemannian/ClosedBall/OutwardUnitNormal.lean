@@ -9,21 +9,25 @@ public import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.OutwardUnitNormal
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Outward
 public import TauCeti.Geometry.Manifold.MFDeriv.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outward unit normal of the closed unit ball
 
-For the Euclidean metric on the closed unit ball of a real inner product space `E` of dimension
-`n + 1` (`TauCeti.closedBallEuclideanMetric`), the outward unit normal at a point `x` of the
-boundary sphere is the radial vector `x` itself, read as a tangent vector through the differential
-of the inclusion (`TauCeti.outwardUnitNormal_closedBall`). Consequently the inner product of a
-tangent vector `v` with the inward unit normal `ν_in = -ν_out` is `-⟨v, x⟩`, computed in `E`
-(`TauCeti.inner_neg_outwardUnitNormal_closedBall`).
+For the Euclidean metric on the closed unit ball of a real inner product space $`E` of dimension
+$`n + 1` ({name}`TauCeti.closedBallEuclideanMetric`), the outward unit normal at a point $`x` of the
+boundary sphere is the radial vector $`x` itself, read as a tangent vector through the differential
+of the inclusion ({forward}`TauCeti.outwardUnitNormal_closedBall`). Consequently the inner product
+of a tangent vector $`v` with the inward unit normal $`\nu_{\mathrm{in}} = -\nu_{\mathrm{out}}` is
+$`-\langle v, x\rangle`, computed in $`E`
+({forward}`TauCeti.inner_neg_outwardUnitNormal_closedBall`).
 
-The radial vector has norm one, points outward (`TauCeti.isOutwardPointing_closedBall_radial`) and
-is orthogonal to the tangent vectors of the boundary, because the squared norm is constant on the
-boundary sphere (`TauCeti.inner_mvfderiv_subtypeVal_closedBall_boundary`); the three laws
-characterize the outward unit normal (`TauCeti.eq_outwardUnitNormal_iff`).
+The radial vector has norm one, points outward ({name}`TauCeti.isOutwardPointing_closedBall_radial`)
+and is orthogonal to the tangent vectors of the boundary, because the squared norm is constant on
+the boundary sphere ({forward}`TauCeti.inner_mvfderiv_subtypeVal_closedBall_boundary`); the three
+laws characterize the outward unit normal ({name}`TauCeti.eq_outwardUnitNormal_iff`).
 -/
 
 public section
@@ -38,8 +42,8 @@ namespace TauCeti
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = n + 1)]
 
-/-- At a point `x` of the boundary sphere of the closed unit ball, the tangent vectors of the
-boundary, read in `E`, are orthogonal to the radius vector `x`. -/
+/-- At a point $`x` of the boundary sphere of the closed unit ball, the tangent vectors of the
+boundary, read in {lean}`E`, are orthogonal to the radius vector $`x`. -/
 theorem inner_mvfderiv_subtypeVal_closedBall_boundary
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -66,8 +70,8 @@ theorem inner_mvfderiv_subtypeVal_closedBall_boundary
     Function.comp_apply] at h
   exact (smul_eq_zero.mp h.symm).resolve_left two_ne_zero
 
-/-- The **outward unit normal of the closed unit ball** at a point `x` of its boundary sphere is
-the radial vector `x`: the differential of the inclusion maps it to `x`. -/
+/-- The *outward unit normal of the closed unit ball* at a point $`x` of its boundary sphere is
+the radial vector $`x`: the differential of the inclusion maps it to $`x`. -/
 theorem mvfderiv_outwardUnitNormal_closedBall
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     mvfderiv (𝓡∂ (n + 1)) (Subtype.val : closedBall (0 : E) 1 → E) q (outwardUnitNormal q) =
@@ -87,8 +91,8 @@ theorem mvfderiv_outwardUnitNormal_closedBall
       exact inner_mvfderiv_subtypeVal_closedBall_boundary q w
   rw [← hv, hd]
 
-/-- The outward unit normal of the closed unit ball at a point `x` of its boundary sphere is the
-radial vector `x`, read as a tangent vector through the differential of the inclusion. -/
+/-- The outward unit normal of the closed unit ball at a point $`x` of its boundary sphere is the
+radial vector $`x`, read as a tangent vector through the differential of the inclusion. -/
 theorem outwardUnitNormal_closedBall (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) :
     outwardUnitNormal q =
       (subtypeValClosedBallTangentEquiv (n := n + 1) (q : closedBall (0 : E) 1)).symm
@@ -96,8 +100,9 @@ theorem outwardUnitNormal_closedBall (q : (𝓡∂ (n + 1)).boundary (closedBall
   rw [← mvfderiv_outwardUnitNormal_closedBall q, mvfderiv_subtypeVal_closedBall]
   exact ((subtypeValClosedBallTangentEquiv (n := n + 1) _).symm_apply_apply _).symm
 
-/-- On the boundary sphere of the closed unit ball, the inner product of a tangent vector `v` with
-the inward unit normal `-ν_out(x)` is `-⟨v, x⟩`, computed in `E`. -/
+/-- On the boundary sphere of the closed unit ball, the inner product of a tangent vector {lean}`v`
+with the inward unit normal $`-\nu_{\mathrm{out}}(x)` is $`-\langle v, x\rangle`, computed in
+{lean}`E`. -/
 theorem inner_neg_outwardUnitNormal_closedBall
     (q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))
     (v : TangentSpace (𝓡∂ (n + 1)) (q : closedBall (0 : E) 1)) :

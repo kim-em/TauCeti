@@ -10,58 +10,68 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Geometry.Manifold.MFDeriv.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weingarten map, principal curvatures and mean curvature of the boundary
 
-Let `M` be a Riemannian manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, let
-`q ∈ ∂M`, and let `ι : ∂M → M` be the inclusion. The boundary carries the induced metric
-`h_q(u, w) = ⟨dι u, dι w⟩` on its tangent space `T_q∂M` (`TauCeti.boundaryInducedForm`), and
-the second fundamental form `II_q` (`TauCeti.boundarySecondFundamentalForm`). The **Weingarten
-map** `S_q : T_q∂M → T_q∂M` is defined by `h(S_q u, w) = II_q(u, w)`. It is `h`-self-adjoint. Its
-eigenvalues, the **principal curvatures** `κ₁ ≥ ⋯ ≥ κₙ`, are real, and `II_q` is diagonal in an
-`h`-orthonormal basis of **principal directions**. The **mean curvature** is the average
-`H(q) = tr S_q / n` (for `n ≥ 1`).
+Let $`M` be a Riemannian manifold with boundary modelled on the half-space
+$`\mathcal{R}\partial (n + 1)`, let $`q \in \partial M`, and let $`\iota : \partial M \to M` be the
+inclusion. The boundary carries the induced metric
+$`h_q(u, w) = \langle d\iota(u), d\iota(w) \rangle` on its tangent space $`T_q\partial M`
+({name}`TauCeti.boundaryInducedForm`), and the second fundamental form $`\mathrm{II}_q`
+({name}`TauCeti.boundarySecondFundamentalForm`). The *Weingarten map*
+$`S_q : T_q\partial M \to T_q\partial M` is defined by $`h(S_q u, w) = \mathrm{II}_q(u, w)`. It is
+$`h`-self-adjoint. Its eigenvalues, the *principal curvatures* $`\kappa_1 \ge \cdots \ge \kappa_n`,
+are real, and $`\mathrm{II}_q` is diagonal in an $`h`-orthonormal basis of *principal directions*.
+The *mean curvature* is the average $`H(q) = tr S_q / n` (for $`n \ge 1`).
 
-The Weingarten equation identifies `S_q` with the covariant derivative of the outward unit normal:
-for every vector field `N` differentiable at `q` and equal to `ν_out` along `∂M` near `q`,
-`∇_{dι u} N = dι (S_q u)`. In particular `∇_{dι u} N` is tangent to the boundary.
+The Weingarten equation identifies $`S_q` with the covariant derivative of the outward unit normal:
+for every vector field $`N` differentiable at $`q` and equal to $`\nu_{\mathrm{out}}` along
+$`\partial M` near $`q`, $`\nabla_{d\iota(u)} N = d\iota(S_q u)`. In particular
+$`\nabla_{d\iota(u)} N` is tangent to the boundary.
 
-With these conventions the unit sphere bounding the closed unit ball has `S = id`, all principal
-curvatures `1` and `H = 1`.
+With these conventions the unit sphere bounding the closed unit ball has $`S = \operatorname{id}`,
+all principal curvatures $`1` and $`H = 1`.
 
 ## Main declarations
 
-* `TauCeti.boundaryWeingarten`: the Weingarten map `S_q`, with
-  `TauCeti.boundaryInducedForm_boundaryWeingarten`: `h(S_q u, w) = II_q(u, w)`, and
-  `TauCeti.boundaryInducedForm_boundaryWeingarten_comm`: `S_q` is `h`-self-adjoint.
-* `TauCeti.leviCivitaConnection_eq_mfderiv_boundaryWeingarten`: the Weingarten equation
-  `∇_{dι u} N = dι (S_q u)`.
-* `TauCeti.boundaryPrincipalCurvatures`, `TauCeti.boundaryPrincipalDirection`: the principal
-  curvatures, in decreasing order, and an `h`-orthonormal basis of principal directions,
-  bundled as `TauCeti.boundaryPrincipalBasis`
-  (`TauCeti.boundaryWeingarten_boundaryPrincipalDirection`,
-  `TauCeti.boundaryInducedForm_boundaryPrincipalDirection`), in which `II_q` is diagonal
-  (`TauCeti.boundarySecondFundamentalForm_boundaryPrincipalDirection`), so that
-  `II_q(u, u) = ∑ᵢ κᵢ uᵢ²` and `h_q(u, u) = ∑ᵢ uᵢ²`
-  (`TauCeti.boundarySecondFundamentalForm_self_eq_sum`, `TauCeti.boundaryInducedForm_self_eq_sum`).
-* `TauCeti.boundaryPrincipalCurvatures_eq_of_eigenbasis`: a decreasing family of eigenvalues of
-  `S_q` on any basis of `T_q∂M`, orthonormal or not, is the family of principal curvatures.
-* `TauCeti.boundaryMeanCurvature`: the mean curvature `H(q) = tr S_q / n`, with
-  `TauCeti.sum_boundarySecondFundamentalForm_eq_mul_boundaryMeanCurvature`: `tr_h II = n H`, the
-  sum of `II_q(e_i, e_i)` over every `h`-orthonormal basis `(e_i)`, and
-  `TauCeti.mul_boundaryMeanCurvature`, `TauCeti.boundaryMeanCurvature_eq_sum_div`: `n H` is the
-  sum of the principal curvatures, `H` their average.
-* `TauCeti.boundaryWeingarten_apply_eq_sum`: `S_q u = ∑ᵢ II_q(u, eᵢ) eᵢ` for every
-  `h`-orthonormal basis `(eᵢ)`.
-* `TauCeti.boundaryWeingarten_eq_smul_id_iff`: `S_q = c • id ↔ II_q = c • h`, in which case
-  every principal curvature and, for `n ≥ 1`, the mean curvature is `c`
-  (`TauCeti.boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul`,
-  `TauCeti.boundaryMeanCurvature_eq_of_boundaryWeingarten_eq_smul`).
+* {forward}`TauCeti.boundaryWeingarten`: the Weingarten map $`S_q`, with
+  {forward}`TauCeti.boundaryInducedForm_boundaryWeingarten`: $`h(S_q u, w) = \mathrm{II}_q(u, w)`,
+  and {forward}`TauCeti.boundaryInducedForm_boundaryWeingarten_comm`: $`S_q` is $`h`-self-adjoint.
+* {forward}`TauCeti.leviCivitaConnection_eq_mfderiv_boundaryWeingarten`: the Weingarten equation
+  $`\nabla_{d\iota(u)} N = d\iota(S_q u)`.
+* {forward}`TauCeti.boundaryPrincipalCurvatures`, {forward}`TauCeti.boundaryPrincipalDirection`: the
+  principal curvatures, in decreasing order, and an $`h`-orthonormal basis of principal directions,
+  bundled as {forward}`TauCeti.boundaryPrincipalBasis`
+  ({forward}`TauCeti.boundaryWeingarten_boundaryPrincipalDirection`,
+  {forward}`TauCeti.boundaryInducedForm_boundaryPrincipalDirection`), in which $`\mathrm{II}_q` is
+  diagonal ({forward}`TauCeti.boundarySecondFundamentalForm_boundaryPrincipalDirection`), so that
+  $`\mathrm{II}_q(u, u) = \sum_i \kappa_i u_i^2` and $`h_q(u, u) = \sum_i u_i^2`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_self_eq_sum`,
+  {forward}`TauCeti.boundaryInducedForm_self_eq_sum`).
+* {forward}`TauCeti.boundaryPrincipalCurvatures_eq_of_eigenbasis`: a decreasing family of
+  eigenvalues of $`S_q` on any basis of $`T_q\partial M`, orthonormal or not, is the family of
+  principal curvatures.
+* {forward}`TauCeti.boundaryMeanCurvature`: the mean curvature $`H(q) = tr S_q / n`, with
+  {forward}`TauCeti.sum_boundarySecondFundamentalForm_eq_mul_boundaryMeanCurvature`:
+  $`\operatorname{tr}_h \mathrm{II} = n H`, the sum of $`\mathrm{II}_q(e_i, e_i)` over every
+  $`h`-orthonormal basis $`(e_i)`, and {forward}`TauCeti.mul_boundaryMeanCurvature`,
+  {forward}`TauCeti.boundaryMeanCurvature_eq_sum_div`: $`n H` is the sum of the principal
+  curvatures, $`H` their average.
+* {forward}`TauCeti.boundaryWeingarten_apply_eq_sum`: $`S_q u = \sum_i \mathrm{II}_q(u, e_i) e_i`
+  for every $`h`-orthonormal basis $`(e_i)`.
+* {forward}`TauCeti.boundaryWeingarten_eq_smul_id_iff`:
+  $`S_q = c \cdot \operatorname{id} \iff \mathrm{II}_q = c \cdot h`, in which case every principal
+  curvature and, for $`n \ge 1`, the mean curvature is $`c`
+  ({forward}`TauCeti.boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul`,
+  {forward}`TauCeti.boundaryMeanCurvature_eq_of_boundaryWeingarten_eq_smul`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -81,21 +91,23 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
 
 /-! ### The Weingarten map -/
 
-/-- The **Weingarten map** `S_q : T_q∂M → T_q∂M` of the boundary at `q ∈ ∂M`, defined by
-`h(S_q u, w) = II_q(u, w)` for the induced metric `h` and the second fundamental form `II`. -/
+/-- The *Weingarten map* $`S_q : T_q\partial M \to T_q\partial M` of the boundary at
+$`q \in \partial M`, defined by $`h(S_q u, w) = \mathrm{II}_q(u, w)` for the induced metric $`h` and
+the second fundamental form $`\mathrm{II}`. -/
 def boundaryWeingarten (q : (𝓡∂ (n + 1)).boundary M) :
     Module.End ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :=
   (boundarySecondFundamentalForm q).symmCompOfNondegenerate (boundaryInducedForm q)
     (boundaryInducedForm_nondegenerate q)
 
-/-- **The defining property of the Weingarten map**: `h(S_q u, w) = II_q(u, w)`. -/
+/-- *The defining property of the Weingarten map*: $`h(S_q u, w) = \mathrm{II}_q(u, w)`. -/
 @[simp]
 theorem boundaryInducedForm_boundaryWeingarten (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     boundaryInducedForm q (boundaryWeingarten q u) w = boundarySecondFundamentalForm q u w :=
   LinearMap.BilinForm.symmCompOfNondegenerate_left_apply _ _ w u
 
-/-- The Weingarten map is the unique endomorphism `S` of `T_q∂M` with `h(S u, w) = II_q(u, w)`. -/
+/-- The Weingarten map is the unique endomorphism {lean}`S` of $`T_q\partial M` with
+$`h(S u, w) = \mathrm{II}_q(u, w)`. -/
 theorem eq_boundaryWeingarten_iff (q : (𝓡∂ (n + 1)).boundary M)
     (S : Module.End ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)) :
     S = boundaryWeingarten q ↔
@@ -106,8 +118,8 @@ theorem eq_boundaryWeingarten_iff (q : (𝓡∂ (n + 1)).boundary M)
   rw [ContinuousLinearMap.coe_coe, ← boundaryInducedForm_apply, h,
     ← boundaryInducedForm_boundaryWeingarten, boundaryInducedForm_apply]
 
-/-- The Weingarten map is the scalar `c` exactly when the second fundamental form is `c` times the
-induced metric: `S_q = c • id ↔ II_q = c • h`. -/
+/-- The Weingarten map is the scalar {lean}`c` exactly when the second fundamental form is {lean}`c`
+times the induced metric: $`S_q = c \cdot \operatorname{id} \iff \mathrm{II}_q = c \cdot h`. -/
 theorem boundaryWeingarten_eq_smul_id_iff (q : (𝓡∂ (n + 1)).boundary M) (c : ℝ) :
     boundaryWeingarten q = c • LinearMap.id ↔
       boundarySecondFundamentalForm q = c • boundaryInducedForm q := by
@@ -115,7 +127,7 @@ theorem boundaryWeingarten_eq_smul_id_iff (q : (𝓡∂ (n + 1)).boundary M) (c 
   refine forall₂_congr fun u w ↦ ?_
   simp only [LinearMap.smul_apply, LinearMap.id_apply, map_smul, eq_comm]
 
-/-- **The Weingarten map is self-adjoint** for the induced metric: `h(S_q u, w) = h(u, S_q w)`. -/
+/-- *The Weingarten map is self-adjoint* for the induced metric: $`h(S_q u, w) = h(u, S_q w)`. -/
 theorem boundaryInducedForm_boundaryWeingarten_comm (q : (𝓡∂ (n + 1)).boundary M)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     boundaryInducedForm q (boundaryWeingarten q u) w =
@@ -125,9 +137,10 @@ theorem boundaryInducedForm_boundaryWeingarten_comm (q : (𝓡∂ (n + 1)).bound
 
 /-! ### The Weingarten equation -/
 
-/-- **The Weingarten equation.** Let `N` be a vector field on `M`, differentiable at `q ∈ ∂M` and
-equal to the outward unit normal at the boundary points near `q`. Then `∇_{dι u} N = dι (S_q u)`.
-In particular `∇_{dι u} N` is tangent to the boundary, and `dι (S_q u)` is its tangential part. -/
+/-- *The Weingarten equation.* Let {lean}`N` be a vector field on {lean}`M`, differentiable at
+$`q \in \partial M` and equal to the outward unit normal at the boundary points near {lean}`q`. Then
+$`\nabla_{d\iota(u)} N = d\iota(S_q u)`. In particular $`\nabla_{d\iota(u)} N` is tangent to the
+boundary, and $`d\iota(S_q u)` is its tangential part. -/
 theorem leviCivitaConnection_eq_mfderiv_boundaryWeingarten (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
     {N : (y : M) → TangentSpace (𝓡∂ (n + 1)) y} (hN : MDiffAt (T% N) (q : M))
@@ -175,14 +188,14 @@ theorem leviCivitaConnection_eq_mfderiv_boundaryWeingarten (q : (𝓡∂ (n + 1)
 
 /-! ### Principal curvatures and principal directions -/
 
-/-- The Weingarten map transported to the tangent space `T_q∂M ⊆ T_qM` of the boundary along
-`TauCeti.boundaryTangentEquiv`. It is symmetric for the inner product of `T_qM`
-(`TauCeti.isSymmetric_boundaryWeingartenTangent`). -/
+/-- The Weingarten map transported to the tangent space $`T_q\partial M \subseteq T_q M` of the
+boundary along {name}`TauCeti.boundaryTangentEquiv`. It is symmetric for the inner product of
+$`T_q M` ({forward}`TauCeti.isSymmetric_boundaryWeingartenTangent`). -/
 def boundaryWeingartenTangent (q : (𝓡∂ (n + 1)).boundary M) :
     Module.End ℝ (boundaryTangentSpace q) :=
   (boundaryTangentEquiv q).conj (boundaryWeingarten q)
 
-/-- `TauCeti.boundaryWeingartenTangent` is conjugate to the Weingarten map. -/
+/-- {name}`TauCeti.boundaryWeingartenTangent` is conjugate to the Weingarten map. -/
 @[simp]
 theorem boundaryWeingartenTangent_boundaryTangentEquiv (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -190,7 +203,7 @@ theorem boundaryWeingartenTangent_boundaryTangentEquiv (q : (𝓡∂ (n + 1)).bo
       boundaryTangentEquiv q (boundaryWeingarten q u) := by
   simp [boundaryWeingartenTangent, LinearEquiv.conj_apply]
 
-/-- The Weingarten map transported to `T_q∂M ⊆ T_qM` is symmetric. -/
+/-- The Weingarten map transported to $`T_q\partial M \subseteq T_q M` is symmetric. -/
 theorem isSymmetric_boundaryWeingartenTangent (q : (𝓡∂ (n + 1)).boundary M) :
     (boundaryWeingartenTangent q).IsSymmetric := by
   intro a b
@@ -202,28 +215,29 @@ theorem isSymmetric_boundaryWeingartenTangent (q : (𝓡∂ (n + 1)).boundary M)
     ← boundaryInducedForm_eq_inner_boundaryTangentEquiv,
     boundaryInducedForm_boundaryWeingarten_comm]
 
-/-- The **principal curvatures** `κ₁ ≥ ⋯ ≥ κₙ` of the boundary at `q ∈ ∂M`: the eigenvalues of the
-Weingarten map `S_q`, which is self-adjoint for the induced metric, in decreasing order. -/
+/-- The *principal curvatures* $`\kappa_1 \ge \cdots \ge \kappa_n` of the boundary at
+$`q \in \partial M`: the eigenvalues of the Weingarten map $`S_q`, which is self-adjoint for the
+induced metric, in decreasing order. -/
 def boundaryPrincipalCurvatures (q : (𝓡∂ (n + 1)).boundary M) : Fin n → ℝ :=
   (isSymmetric_boundaryWeingartenTangent q).eigenvalues (finrank_boundaryTangentSpace q)
 
-/-- The **principal directions** of the boundary at `q ∈ ∂M`: a basis of the tangent space of the
-boundary, orthonormal for the induced metric, of eigenvectors of the Weingarten map `S_q`, the
-`i`-th with eigenvalue the `i`-th principal curvature. As a `Module.Basis`, it is
-`TauCeti.boundaryPrincipalBasis`. -/
+/-- The *principal directions* of the boundary at $`q \in \partial M`: a basis of the tangent space
+of the boundary, orthonormal for the induced metric, of eigenvectors of the Weingarten map $`S_q`,
+the {lean}`i`-th with eigenvalue the {lean}`i`-th principal curvature. As a {name}`Module.Basis`, it
+is {forward}`TauCeti.boundaryPrincipalBasis`. -/
 def boundaryPrincipalDirection (q : (𝓡∂ (n + 1)).boundary M) (i : Fin n) :
     TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q :=
   (boundaryTangentEquiv q).symm
     ((isSymmetric_boundaryWeingartenTangent q).eigenvectorBasis (finrank_boundaryTangentSpace q) i)
 
-/-- The principal directions at `q ∈ ∂M`, bundled as a basis of the tangent space of the
+/-- The principal directions at $`q \in \partial M`, bundled as a basis of the tangent space of the
 boundary. -/
 def boundaryPrincipalBasis (q : (𝓡∂ (n + 1)).boundary M) :
     Module.Basis (Fin n) ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :=
   ((isSymmetric_boundaryWeingartenTangent q).eigenvectorBasis
     (finrank_boundaryTangentSpace q)).toBasis.map (boundaryTangentEquiv q).symm
 
-/-- The vectors of `TauCeti.boundaryPrincipalBasis` are the principal directions. -/
+/-- The vectors of {name}`TauCeti.boundaryPrincipalBasis` are the principal directions. -/
 @[simp]
 theorem coe_boundaryPrincipalBasis (q : (𝓡∂ (n + 1)).boundary M) :
     ⇑(boundaryPrincipalBasis q) = boundaryPrincipalDirection q := by
@@ -236,10 +250,10 @@ theorem boundaryPrincipalCurvatures_antitone (q : (𝓡∂ (n + 1)).boundary M) 
     Antitone (boundaryPrincipalCurvatures q) :=
   LinearMap.IsSymmetric.eigenvalues_antitone _ _
 
-/-- **The principal curvatures are the decreasing eigenvalues on any eigenbasis.** If a basis
-`(bᵢ)` of the tangent space of the boundary at `q` satisfies `S_q bᵢ = μᵢ bᵢ` for a decreasing
-family `μ`, then `μ` is the family of principal curvatures at `q`. The basis need not be
-orthonormal, so this characterisation does not mention the induced metric. -/
+/-- *The principal curvatures are the decreasing eigenvalues on any eigenbasis.* If a basis $`(b_i)`
+of the tangent space of the boundary at {lean}`q` satisfies $`S_q b_i = \mu_i b_i` for a decreasing
+family {lean}`μ`, then {lean}`μ` is the family of principal curvatures at {lean}`q`. The basis need
+not be orthonormal, so this characterisation does not mention the induced metric. -/
 theorem boundaryPrincipalCurvatures_eq_of_eigenbasis (q : (𝓡∂ (n + 1)).boundary M)
     (b : Module.Basis (Fin n) ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q))
     {μ : Fin n → ℝ} (hμ : Antitone μ) (hb : ∀ i, boundaryWeingarten q (b i) = μ i • b i) :
@@ -249,8 +263,8 @@ theorem boundaryPrincipalCurvatures_eq_of_eigenbasis (q : (𝓡∂ (n + 1)).boun
       rw [Module.Basis.map_apply, boundaryWeingartenTangent_boundaryTangentEquiv, hb, map_smul,
         RCLike.ofReal_real_eq_id, id]
 
-/-- The `i`-th principal direction is an eigenvector of the Weingarten map for the `i`-th
-principal curvature: `S_q eᵢ = κᵢ eᵢ`. -/
+/-- The {lean}`i`-th principal direction is an eigenvector of the Weingarten map for the
+{lean}`i`-th principal curvature: $`S_q e_i = \kappa_i e_i`. -/
 @[simp]
 theorem boundaryWeingarten_boundaryPrincipalDirection (q : (𝓡∂ (n + 1)).boundary M) (i : Fin n) :
     boundaryWeingarten q (boundaryPrincipalDirection q i) =
@@ -270,8 +284,8 @@ theorem boundaryInducedForm_boundaryPrincipalDirection (q : (𝓡∂ (n + 1)).bo
     boundaryPrincipalDirection, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
     OrthonormalBasis.inner_eq_ite]
 
-/-- **The second fundamental form is diagonal in the principal directions**:
-`II_q(eᵢ, eⱼ) = κᵢ δᵢⱼ`. -/
+/-- *The second fundamental form is diagonal in the principal directions*:
+$`\mathrm{II}_q(e_i, e_j) = \kappa_i \delta_{ij}`. -/
 @[simp]
 theorem boundarySecondFundamentalForm_boundaryPrincipalDirection (q : (𝓡∂ (n + 1)).boundary M)
     (i j : Fin n) :
@@ -282,9 +296,9 @@ theorem boundarySecondFundamentalForm_boundaryPrincipalDirection (q : (𝓡∂ (
     map_smul, LinearMap.smul_apply, boundaryInducedForm_boundaryPrincipalDirection]
   split_ifs <;> simp
 
-/-- A bilinear form on `T_q∂M` that is diagonal in the principal directions, with diagonal entries
-`dᵢ`, takes the value `∑ᵢ dᵢ uᵢ²` on `(u, u)`, where `uᵢ` are the coordinates of `u` in the basis
-of principal directions. -/
+/-- A bilinear form on $`T_q\partial M` that is diagonal in the principal directions, with diagonal
+entries $`d_i`, takes the value $`\sum_i d_i u_i^2` on $`(u, u)`, where $`u_i` are the coordinates
+of {lean}`u` in the basis of principal directions. -/
 private theorem apply_self_eq_sum_of_boundaryPrincipalDirection {q : (𝓡∂ (n + 1)).boundary M}
     {B : LinearMap.BilinForm ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)} {d : Fin n → ℝ}
     (hB : ∀ i j, B (boundaryPrincipalDirection q i) (boundaryPrincipalDirection q j) =
@@ -297,8 +311,9 @@ private theorem apply_self_eq_sum_of_boundaryPrincipalDirection {q : (𝓡∂ (n
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **The second fundamental form in principal coordinates**: `II_q(u, u) = ∑ᵢ κᵢ uᵢ²`, where
-`uᵢ` are the coordinates of `u` in the basis of principal directions. -/
+/-- *The second fundamental form in principal coordinates*:
+$`\mathrm{II}_q(u, u) = \sum_i \kappa_i u_i^2`, where $`u_i` are the coordinates of {lean}`u` in the
+basis of principal directions. -/
 theorem boundarySecondFundamentalForm_self_eq_sum (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     boundarySecondFundamentalForm q u u =
@@ -306,8 +321,8 @@ theorem boundarySecondFundamentalForm_self_eq_sum (q : (𝓡∂ (n + 1)).boundar
   apply_self_eq_sum_of_boundaryPrincipalDirection
     (boundarySecondFundamentalForm_boundaryPrincipalDirection q) u
 
-/-- **The induced metric in principal coordinates**: `h_q(u, u) = ∑ᵢ uᵢ²`, where `uᵢ` are the
-coordinates of `u` in the basis of principal directions, which is orthonormal for `h_q`. -/
+/-- *The induced metric in principal coordinates*: $`h_q(u, u) = \sum_i u_i^2`, where $`u_i` are the
+coordinates of {lean}`u` in the basis of principal directions, which is orthonormal for $`h_q`. -/
 theorem boundaryInducedForm_self_eq_sum (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
     boundaryInducedForm q u u = ∑ i, (boundaryPrincipalBasis q).repr u i ^ 2 :=
@@ -321,7 +336,7 @@ theorem boundaryPrincipalDirection_ne_zero (q : (𝓡∂ (n + 1)).boundary M) (i
   have := boundaryInducedForm_boundaryPrincipalDirection q i i
   simp [h] at this
 
-/-- **The principal curvatures are the eigenvalues of the Weingarten map.** -/
+/-- *The principal curvatures are the eigenvalues of the Weingarten map.* -/
 theorem hasEigenvalue_boundaryWeingarten_iff (q : (𝓡∂ (n + 1)).boundary M) (μ : ℝ) :
     Module.End.HasEigenvalue (boundaryWeingarten q) μ ↔
       ∃ i, boundaryPrincipalCurvatures q i = μ := by
@@ -339,7 +354,7 @@ theorem hasEigenvalue_boundaryWeingarten_iff (q : (𝓡∂ (n + 1)).boundary M) 
       ⟨Module.End.mem_eigenspace_iff.mpr (boundaryWeingarten_boundaryPrincipalDirection q i),
         boundaryPrincipalDirection_ne_zero q i⟩
 
-/-- If the Weingarten map is the scalar `c`, then every principal curvature is `c`. -/
+/-- If the Weingarten map is the scalar {lean}`c`, then every principal curvature is {lean}`c`. -/
 theorem boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul
     {q : (𝓡∂ (n + 1)).boundary M} {c : ℝ} (h : boundaryWeingarten q = c • LinearMap.id)
     (i : Fin n) : boundaryPrincipalCurvatures q i = c := by
@@ -349,13 +364,13 @@ theorem boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul
 
 /-! ### Mean curvature -/
 
-/-- The **mean curvature** `H(q) = tr S_q / n` of the boundary at `q ∈ ∂M`, the average of the
-principal curvatures (`TauCeti.mul_boundaryMeanCurvature`). It is meaningful for `n ≥ 1`; for
-`n = 0` it is `0`. -/
+/-- The *mean curvature* $`H(q) = tr S_q / n` of the boundary at $`q \in \partial M`, the average of
+the principal curvatures ({forward}`TauCeti.mul_boundaryMeanCurvature`). It is meaningful for
+$`n \ge 1`; for $`n = 0` it is $`0`. -/
 def boundaryMeanCurvature (q : (𝓡∂ (n + 1)).boundary M) : ℝ :=
   LinearMap.trace ℝ _ (boundaryWeingarten q) / n
 
-/-- The defining formula of `TauCeti.boundaryMeanCurvature`: `H(q) = tr S_q / n`. -/
+/-- The defining formula of {name}`TauCeti.boundaryMeanCurvature`: $`H(q) = tr S_q / n`. -/
 theorem boundaryMeanCurvature_def (q : (𝓡∂ (n + 1)).boundary M) :
     boundaryMeanCurvature q = LinearMap.trace ℝ _ (boundaryWeingarten q) / n :=
   (rfl)
@@ -367,27 +382,29 @@ theorem trace_boundaryWeingarten (q : (𝓡∂ (n + 1)).boundary M) :
   exact (isSymmetric_boundaryWeingartenTangent q).trace_eq_sum_eigenvalues
     (finrank_boundaryTangentSpace q)
 
-/-- The mean curvature is the average of the principal curvatures, `H = (∑ᵢ κᵢ) / n`. -/
+/-- The mean curvature is the average of the principal curvatures, $`H = (\sum_i \kappa_i) / n`. -/
 theorem boundaryMeanCurvature_eq_sum_div (q : (𝓡∂ (n + 1)).boundary M) :
     boundaryMeanCurvature q = (∑ i, boundaryPrincipalCurvatures q i) / n := by
   rw [boundaryMeanCurvature_def, trace_boundaryWeingarten]
 
-/-- `n H` is the sum of the principal curvatures. -/
+/-- $`n H` is the sum of the principal curvatures. -/
 theorem mul_boundaryMeanCurvature (q : (𝓡∂ (n + 1)).boundary M) :
     (n : ℝ) * boundaryMeanCurvature q = ∑ i, boundaryPrincipalCurvatures q i := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · rw [boundaryMeanCurvature_eq_sum_div, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hn)]
 
-/-- If the Weingarten map is the scalar `c`, then the mean curvature is `c`, for `n ≥ 1`. -/
+/-- If the Weingarten map is the scalar {lean}`c`, then the mean curvature is {lean}`c`, for
+$`n \ge 1`. -/
 theorem boundaryMeanCurvature_eq_of_boundaryWeingarten_eq_smul [NeZero n]
     {q : (𝓡∂ (n + 1)).boundary M} {c : ℝ} (h : boundaryWeingarten q = c • LinearMap.id) :
     boundaryMeanCurvature q = c := by
   rw [boundaryMeanCurvature_eq_sum_div]
   simp [boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul h, NeZero.ne n]
 
-/-- **`tr_h II = n H`**: for every basis `(eᵢ)` of the tangent space of the boundary at `q`,
-orthonormal for the induced metric, `∑ᵢ II_q(eᵢ, eᵢ) = n H(q)`. -/
+/-- *$`\operatorname{tr}_h \mathrm{II} = n H`*: for every basis $`(e_i)` of the tangent space of the
+boundary at {lean}`q`, orthonormal for the induced metric,
+$`\sum_i \mathrm{II}_q(e_i, e_i) = n H(q)`. -/
 theorem sum_boundarySecondFundamentalForm_eq_mul_boundaryMeanCurvature
     (q : (𝓡∂ (n + 1)).boundary M) (e : Fin n → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
     (he : ∀ i j, boundaryInducedForm q (e i) (e j) = if i = j then 1 else 0) :
@@ -407,8 +424,9 @@ theorem sum_boundarySecondFundamentalForm_eq_mul_boundaryMeanCurvature
     ← boundaryInducedForm_eq_inner_boundaryTangentEquiv,
     ← boundaryInducedForm_boundaryWeingarten_comm, boundaryInducedForm_boundaryWeingarten]
 
-/-- **The Weingarten map in an orthonormal basis**: for every basis `(eᵢ)` of the tangent space of
-the boundary at `q`, orthonormal for the induced metric, `S_q u = ∑ᵢ II_q(u, eᵢ) eᵢ`. -/
+/-- *The Weingarten map in an orthonormal basis*: for every basis $`(e_i)` of the tangent space of
+the boundary at {lean}`q`, orthonormal for the induced metric,
+$`S_q u = \sum_i \mathrm{II}_q(u, e_i) e_i`. -/
 theorem boundaryWeingarten_apply_eq_sum (q : (𝓡∂ (n + 1)).boundary M)
     (e : Fin n → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
     (he : ∀ i j, boundaryInducedForm q (e i) (e j) = if i = j then 1 else 0)

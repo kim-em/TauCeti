@@ -16,109 +16,121 @@ import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Algebra.Category.ModuleCat.Projective.Dimension
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.TopHomology
 import TauCeti.Geometry.Manifold.Degree.Homological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental class of a closed manifold with orientation-twisted coefficients
 
-Let `M` be a compact boundaryless smooth manifold of dimension `n + 1`, orientable or not, and let
-`π : M' → M` be its orientation double cover, with the deck involution `τ` exchanging the two
-orientations over each point. The cover carries a canonical orientation
-(`TauCeti.Manifold.OrientationCover.canonicalOrientation`), hence a homological orientation
-(`TauCeti.Manifold.OrientationCover.homologicalOrientation`) and a fundamental class
-`[M'] ∈ Hₙ₊₁(M'; ℤ)`. The deck involution reverses the canonical orientation, so
-`τ_*[M'] = -[M']` (`TauCeti.Manifold.OrientationCover.mapFundamentalClass_deck`).
+Let $`M` be a compact boundaryless smooth manifold of dimension $`n + 1`, orientable or not, and let
+$`\pi : M' \to M` be its orientation double cover, with the deck involution $`\tau` exchanging the
+two orientations over each point. The cover carries a canonical orientation
+({name}`TauCeti.Manifold.OrientationCover.canonicalOrientation`), hence a homological orientation
+({forward}`TauCeti.Manifold.OrientationCover.homologicalOrientation`) and a fundamental class
+$`[M'] \in H_{n+1}(M'; \mathbb{Z})`. The deck involution reverses the canonical orientation, so
+$`\tau_*[M'] = -[M']` ({forward}`TauCeti.Manifold.OrientationCover.mapFundamentalClass_deck`).
 
-The orientation local system `o(TM)` of `M` is the sign local system of the cover with respect to
-its deck involution: its fibre over `x` is the group of integer functions `f` on the two
-orientations of `TₓM` with `f (-ω) = -f ω`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`,
-`TauCeti.VectorBundleOrientationCover.signLocalSystem_def`). Here it is read on the projection of
-the cover as a morphism of topological spaces (`TauCeti.Manifold.OrientationCover.projHom`).
+The orientation local system $`o(TM)` of $`M` is the sign local system of the cover with respect to
+its deck involution: its fibre over $`x` is the group of integer functions $`f` on the two
+orientations of $`T_xM` with $`f (-\omega) = -f \omega`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`,
+{name}`TauCeti.VectorBundleOrientationCover.signLocalSystem_def`). Here it is read on the projection
+of the cover as a morphism of topological spaces
+({forward}`TauCeti.Manifold.OrientationCover.projHom`).
 
-Through the identification of the singular homology of `M'` with the homology of `M` twisted by
-the permutation local system `ℤ[π⁻¹ x]` of `π`, reading a function on a fibre as the formal sum of
-its sheets gives a map `Hₖ(M; o(TM)) → Hₖ(M'; ℤ)`. It is part of the coefficient long exact
-sequence of `0 ⟶ o(TM) ⟶ ℤ[π⁻¹ x] ⟶ ℤ ⟶ 0`, whose last map induces `π_*`. Since `π ∘ τ = π`,
-the class `π_*[M']` is its own negative, so it vanishes in the torsion-free top homology
-`Hₙ₊₁(M; ℤ)`. Hence `[M']` comes from `Hₙ₊₁(M; o(TM))`, from a unique class since
-`Hₙ₊₂(M; ℤ) = 0`. This is the **orientation-twisted fundamental class** of `M`
-(`TauCeti.Manifold.OrientationCover.twistedFundamentalClass`,
-`TauCeti.Manifold.OrientationCover.singularHomologyPermutationIso_inv_twistedFundamentalClass`,
-`TauCeti.Manifold.OrientationCover.eq_twistedFundamentalClass`):
+Through the identification of the singular homology of $`M'` with the homology of $`M` twisted by
+the permutation local system $`\mathbb{Z}[\pi^{-1} x]` of $`\pi`, reading a function on a fibre as
+the formal sum of its sheets gives a map $`H_k(M; o(TM)) \to H_k(M'; \mathbb{Z})`. It is part of the
+coefficient long exact sequence of
+$`0 \longrightarrow o(TM) \longrightarrow \mathbb{Z}[\pi^{-1} x] \longrightarrow \mathbb{Z} \longrightarrow 0`,
+whose last map induces $`\pi_*`. Since $`\pi \circ \tau = \pi`, the class $`\pi_*[M']` is its own
+negative, so it vanishes in the torsion-free top homology $`H_{n+1}(M; \mathbb{Z})`. Hence $`[M']`
+comes from $`H_{n+1}(M; o(TM))`, from a unique class since $`H_{n+2}(M; \mathbb{Z}) = 0`. This is
+the *orientation-twisted fundamental class* of $`M`
+({forward}`TauCeti.Manifold.OrientationCover.twistedFundamentalClass`,
+{forward}`TauCeti.Manifold.OrientationCover.singularHomologyPermutationIso_inv_twistedFundamentalClass`,
+{forward}`TauCeti.Manifold.OrientationCover.eq_twistedFundamentalClass`):
 
-`[M]_or ∈ Hₙ₊₁(M; o(TM))`.
+$`[M]_{\mathrm{or}} \in H_{n+1}(M; o(TM))`.
 
-It exists whether or not `M` is orientable. Near a point `x` with an orientation `ω` of `TₓM`,
-the class `[M']` is a local generator times the formal sum `ω - (-ω)` of the two sheets over `x`,
-which is the function on the fibre taking the values `1` at `ω` and `-1` at `-ω`, a generator of
-`o(TₓM)`. Antisymmetrization
-`f ↦ (ω ↦ f ω - f (-ω))` from `Hₖ(M'; ℤ)` to `Hₖ(M; o(TM))` doubles this generator, and carries
-`[M']` to `2 • [M]_or`
-(`TauCeti.Manifold.OrientationCover.permutationLocalSystemToSign_coverFundamentalClass`).
-The class `[M]_or` has infinite order as soon as `M` is nonempty
-(`TauCeti.Manifold.OrientationCover.zsmul_twistedFundamentalClass_ne_zero`).
+It exists whether or not $`M` is orientable. Near a point $`x` with an orientation $`\omega` of
+$`T_xM`, the class $`[M']` is a local generator times the formal sum $`\omega - (-\omega)` of the
+two sheets over $`x`, which is the function on the fibre taking the values $`1` at $`\omega` and
+$`-1` at $`-\omega`, a generator of $`o(T_xM)`. Antisymmetrization
+$`f \mapsto (\omega \mapsto f \omega - f (-\omega))` from $`H_k(M'; \mathbb{Z})` to $`H_k(M; o(TM))`
+doubles this generator, and carries $`[M']` to $`2 \cdot [M]_{\mathrm{or}}`
+({forward}`TauCeti.Manifold.OrientationCover.permutationLocalSystemToSign_coverFundamentalClass`).
+The class $`[M]_{\mathrm{or}}` has infinite order as soon as $`M` is nonempty
+({forward}`TauCeti.Manifold.OrientationCover.zsmul_twistedFundamentalClass_ne_zero`).
 
-The fundamental classes of the homological theory have coefficients in `ULift ℤ`, while the
-twisted homology of the base has coefficients in the ring `ℤ` itself; the two coefficient modules
-are identified by `ULift.moduleEquiv` (`TauCeti.uliftIntHomologyIso`).
+The fundamental classes of the homological theory have coefficients in {lean}`ULift ℤ`, while the
+twisted homology of the base has coefficients in the ring $`\mathbb{Z}` itself; the two coefficient
+modules are identified by {name}`ULift.moduleEquiv` ({name}`TauCeti.uliftIntHomologyIso`).
 
-When `M` is oriented, by an orientation `o`, the twisted fundamental class is the ordinary one.
-The orientation is a continuous section `s : x ↦ (x, oₓ)` of the cover
-(`TauCeti.VectorBundleOrientation.coverSection`), which trivializes `o(TM)` by evaluating a
-function on the two orientations of `TₓM` at `oₓ`
-(`TauCeti.VectorBundleOrientation.signLocalSystemIso`). The cover is the union of the two sheets
-`s(M)` and `t(M)`, where `t = τ ∘ s` is the section given by `-o`; `s` preserves the orientations
-and `t` reverses them, so their local degrees give `[M'] = s_*[M] - t_*[M]`
-(`mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_neg`).
-On the other hand, through the trivialization a class `c` of `M` reads on the cover as
-`s_* c - t_* c`. By uniqueness of `[M]_or`, the trivialization carries `[M]_or` to the
-fundamental class `[M]` of `o`
-(`TauCeti.Manifold.OrientationCover.twistedHomologyConstantIso_hom_twistedFundamentalClass`).
+When $`M` is oriented, by an orientation $`o`, the twisted fundamental class is the ordinary one.
+The orientation is a continuous section $`s : x \mapsto (x, o_x)` of the cover
+({name}`TauCeti.VectorBundleOrientation.coverSection`), which trivializes $`o(TM)` by evaluating a
+function on the two orientations of $`T_xM` at $`o_x`
+({name}`TauCeti.VectorBundleOrientation.signLocalSystemIso`). The cover is the union of the two
+sheets $`s(M)` and $`t(M)`, where $`t = \tau \circ s` is the section given by $`-o`; $`s` preserves
+the orientations and $`t` reverses them, so their local degrees give $`[M'] = s_*[M] - t_*[M]`
+({forward (full := TauCeti.Manifold.OrientationCover.mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_neg)}`mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_neg`).
+On the other hand, through the trivialization a class $`c` of $`M` reads on the cover as
+$`s_* c - t_* c`. By uniqueness of $`[M]_{\mathrm{or}}`, the trivialization carries
+$`[M]_{\mathrm{or}}` to the fundamental class $`[M]` of $`o`
+({forward}`TauCeti.Manifold.OrientationCover.twistedHomologyConstantIso_hom_twistedFundamentalClass`).
 
 On a compact connected manifold, orientable or not, the twisted top homology is infinite cyclic,
-generated by `[M]_or` (`TauCeti.Manifold.OrientationCover.twistedFundamentalClassEquiv`). If `M` is
-oriented, this is the statement for the fundamental class `[M]` through the trivialization of
-`o(TM)`. Otherwise the orientation cover is connected, so its top homology is generated by `[M']`,
-and a twisted class is determined by its reading on the cover. By contrast, the untwisted top
-homology `Hₙ₊₁(M; ℤ)` vanishes when `M` admits no homological orientation
-(`TauCeti.subsingleton_singularHomology_of_isEmpty_homologicalOrientation`): this is why
-Poincaré duality on a nonorientable manifold takes coefficients twisted by `o(TM)`.
+generated by $`[M]_{\mathrm{or}}`
+({forward}`TauCeti.Manifold.OrientationCover.twistedFundamentalClassEquiv`). If $`M` is oriented,
+this is the statement for the fundamental class $`[M]` through the trivialization of $`o(TM)`.
+Otherwise the orientation cover is connected, so its top homology is generated by $`[M']`, and a
+twisted class is determined by its reading on the cover. By contrast, the untwisted top homology
+$`H_{n+1}(M; \mathbb{Z})` vanishes when $`M` admits no homological orientation
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.TopHomology")}`TauCeti.subsingleton_singularHomology_of_isEmpty_homologicalOrientation`):
+this is why Poincaré duality on a nonorientable manifold takes coefficients twisted by $`o(TM)`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.OrientationCover.homologicalOrientation`: the homological orientation of the
-  orientation cover given by its canonical orientation.
-* `TauCeti.Manifold.OrientationCover.twistedFundamentalClass`: `[M]_or ∈ Hₙ₊₁(M; o(TM))`.
-* `TauCeti.Manifold.OrientationCover.twistedFundamentalClassEquiv`: for compact connected `M`, the
-  isomorphism `ℤ ≃ₗ[ℤ] Hₙ₊₁(M; o(TM))` given by `c ↦ c • [M]_or`.
+* {forward}`TauCeti.Manifold.OrientationCover.homologicalOrientation`: the homological orientation
+  of the orientation cover given by its canonical orientation.
+* {forward}`TauCeti.Manifold.OrientationCover.twistedFundamentalClass`:
+  $`[M]_{\mathrm{or}} \in H_{n+1}(M; o(TM))`.
+* {forward}`TauCeti.Manifold.OrientationCover.twistedFundamentalClassEquiv`: for compact connected
+  $`M`, the isomorphism $`\mathbb{Z} \simeq_{\mathbb{Z}} H_{n+1}(M; o(TM))` of $`\mathbb{Z}`-modules
+  given by $`c \mapsto c \cdot [M]_{\mathrm{or}}`.
 
 ## Main results
 
-* `TauCeti.Manifold.OrientationCover.mapFundamentalClass_deck`: `τ_*[M'] = -[M']`.
-* `TauCeti.Manifold.OrientationCover.isFundamentalClass_coverFundamentalClass`: the fundamental
-  class `[M']` of the orientation cover with coefficients in `ℤ` is a fundamental class.
-* `TauCeti.Manifold.OrientationCover.singularHomologyPermutationIso_inv_twistedFundamentalClass`:
-  returning to the cover carries `[M]_or` to `[M']`.
-* `TauCeti.Manifold.OrientationCover.eq_twistedFundamentalClass`: `[M]_or` is the only class
-  returning to `[M']`.
-* `TauCeti.Manifold.OrientationCover.permutationLocalSystemToSign_coverFundamentalClass`:
-  antisymmetrization carries `[M']` to `2 • [M]_or`.
-* `TauCeti.Manifold.OrientationCover.zsmul_twistedFundamentalClass_ne_zero`: `[M]_or` has infinite
-  order when `M` is nonempty.
-* `mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_neg`:
-  for the sections `s` and `t` given by `o` and `-o`, `[M'] = s_*[M] - t_*[M]`.
-* `TauCeti.Manifold.OrientationCover.twistedHomologyCoefficientMap_inv_fundamentalClass`: the
-  trivialization of `o(TM)` given by `o` carries `[M]` back to `[M]_or`.
-* `TauCeti.Manifold.OrientationCover.twistedHomologyConstantIso_hom_twistedFundamentalClass`: the
-  trivialization of `o(TM)` given by `o` carries `[M]_or` to the fundamental class of `o`.
-* `TauCeti.Manifold.OrientationCover.exists_eq_zsmul_twistedFundamentalClass`: for compact
-  connected `M`, every class of `Hₙ₊₁(M; o(TM))` is an integer multiple of `[M]_or`.
+* {forward}`TauCeti.Manifold.OrientationCover.mapFundamentalClass_deck`: $`\tau_*[M'] = -[M']`.
+* {forward}`TauCeti.Manifold.OrientationCover.isFundamentalClass_coverFundamentalClass`: the
+  fundamental class $`[M']` of the orientation cover with coefficients in $`\mathbb{Z}` is a
+  fundamental class.
+* {forward}`TauCeti.Manifold.OrientationCover.singularHomologyPermutationIso_inv_twistedFundamentalClass`:
+  returning to the cover carries $`[M]_{\mathrm{or}}` to $`[M']`.
+* {forward}`TauCeti.Manifold.OrientationCover.eq_twistedFundamentalClass`: $`[M]_{\mathrm{or}}` is
+  the only class returning to $`[M']`.
+* {forward}`TauCeti.Manifold.OrientationCover.permutationLocalSystemToSign_coverFundamentalClass`:
+  antisymmetrization carries $`[M']` to $`2 \cdot [M]_{\mathrm{or}}`.
+* {forward}`TauCeti.Manifold.OrientationCover.zsmul_twistedFundamentalClass_ne_zero`:
+  $`[M]_{\mathrm{or}}` has infinite order when $`M` is nonempty.
+* {forward (full := TauCeti.Manifold.OrientationCover.mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_neg)}`mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_neg`:
+  for the sections $`s` and $`t` given by $`o` and $`-o`, $`[M'] = s_*[M] - t_*[M]`.
+* {forward}`TauCeti.Manifold.OrientationCover.twistedHomologyCoefficientMap_inv_fundamentalClass`:
+  the trivialization of $`o(TM)` given by $`o` carries $`[M]` back to $`[M]_{\mathrm{or}}`.
+* {forward}`TauCeti.Manifold.OrientationCover.twistedHomologyConstantIso_hom_twistedFundamentalClass`:
+  the trivialization of $`o(TM)` given by $`o` carries $`[M]_{\mathrm{or}}` to the fundamental class
+  of $`o`.
+* {forward}`TauCeti.Manifold.OrientationCover.exists_eq_zsmul_twistedFundamentalClass`: for compact
+  connected $`M`, every class of $`H_{n+1}(M; o(TM))` is an integer multiple of
+  $`[M]_{\mathrm{or}}`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H, the orientation
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H, the orientation
   local system and the fundamental class of a nonorientable manifold with twisted coefficients.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §12 (twisted coefficients and the orientation double cover).
 -/
 
@@ -170,7 +182,7 @@ theorem homologicalOrientation_def :
       (canonicalOrientation.reindex (finCongr hE)).toHomologicalOrientation hE :=
   (rfl)
 
-/-- The deck involution of the orientation cover has local index `-1` at every point for the
+/-- The deck involution of the orientation cover has local index $`-1` at every point for the
 canonical homological orientation. -/
 theorem localIndex_deck (p : OrientationCover 𝓘(ℝ, E) M) :
     (homologicalOrientation hE).localIndex (homologicalOrientation hE)
@@ -185,8 +197,8 @@ theorem localIndex_deck (p : OrientationCover 𝓘(ℝ, E) M) :
 
 variable [CompactSpace M]
 
-/-- **The deck involution reverses the fundamental class of the orientation cover**:
-`τ_*[M'] = -[M']`. -/
+/-- *The deck involution reverses the fundamental class of the orientation cover*:
+$`\tau_*[M'] = -[M']`. -/
 theorem mapFundamentalClass_deck :
     (homologicalOrientation hE).mapFundamentalClass hE
         (VectorBundleOrientationCover.deck :
@@ -212,20 +224,20 @@ theorem mapFundamentalClass_deck :
 /-! ### The twisted fundamental class -/
 
 variable (M) in
-/-- The fundamental class of the orientation cover, with coefficients in `ℤ`. -/
+/-- The fundamental class of the orientation cover, with coefficients in $`\mathbb{Z}`. -/
 def coverFundamentalClass :
     ((TopCat.toSSet.obj (TopCat.of (OrientationCover 𝓘(ℝ, E) M))).homology
       (ModuleCat.of ℤ ℤ) (n + 1) : ModuleCat.{0} ℤ) :=
   (uliftIntHomologyIso _ (n + 1)).hom.hom ((homologicalOrientation hE).fundamentalClass hE)
 
-/-- The fundamental class of the orientation cover with coefficients in `ℤ` is the image of its
-fundamental class with coefficients in `ULift ℤ`. -/
+/-- The fundamental class of the orientation cover with coefficients in $`\mathbb{Z}` is the image
+of its fundamental class with coefficients in {lean}`ULift ℤ`. -/
 theorem coverFundamentalClass_def :
     coverFundamentalClass M hE =
       (uliftIntHomologyIso _ (n + 1)).hom.hom ((homologicalOrientation hE).fundamentalClass hE) :=
   (rfl)
 
-/-- The fundamental class `[M']` of the orientation cover, with coefficients in `ℤ`, is a
+/-- The fundamental class $`[M']` of the orientation cover, with coefficients in $`\mathbb{Z}`, is a
 fundamental class: its image in the local homology of the cover at every point generates it. -/
 theorem isFundamentalClass_coverFundamentalClass :
     IsFundamentalClass (coverFundamentalClass M hE) := by
@@ -241,7 +253,7 @@ private theorem deck_comp_projHom :
   TopCat.hom_ext (ContinuousMap.ext (congrFun VectorBundleOrientationCover.proj_comp_deck))
 
 /-- The deck involution negates the fundamental class of the orientation cover with coefficients
-in `ℤ`. -/
+in $`\mathbb{Z}`. -/
 theorem homologyMap_deck_coverFundamentalClass :
     (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom (VectorBundleOrientationCover.deck :
         OrientationCover 𝓘(ℝ, E) M ≃ₜ OrientationCover 𝓘(ℝ, E) M).toContinuousMap))
@@ -261,9 +273,9 @@ theorem homologyMap_deck_coverFundamentalClass :
     (HomologicalOrientation.mapFundamentalClass_def _ hE _).symm.trans (mapFundamentalClass_deck hE)
   rw [coverFundamentalClass, ← hdeck, hτ, map_neg]
 
-/-- The projection of the orientation cover kills its fundamental class: `π_*[M'] = 0` in
-`Hₙ₊₁(M; ℤ)`. Since `π ∘ τ = π`, the class `π_*[M']` equals its own negative, and the top homology
-of a compact manifold is torsion-free. -/
+/-- The projection of the orientation cover kills its fundamental class: $`\pi_*[M'] = 0` in
+$`H_{n+1}(M; \mathbb{Z})`. Since $`\pi \circ \tau = \pi`, the class $`\pi_*[M']` equals its own
+negative, and the top homology of a compact manifold is torsion-free. -/
 theorem homologyMap_projHom_coverFundamentalClass :
     (SSet.homologyMap (TopCat.toSSet.map (projHom M)) (ModuleCat.of ℤ ℤ) (n + 1)).hom
       (coverFundamentalClass M hE) = 0 := by
@@ -286,9 +298,11 @@ theorem homologyMap_projHom_coverFundamentalClass :
   exact ((smul_eq_zero (R := ℤ)).1 ((two_smul ℤ c).trans h2)).resolve_left two_ne_zero
 
 variable (M) in
-/-- The fundamental class of the orientation cover, as a class of `M` twisted by the permutation
-local system, comes from the orientation local system: `π_*[M'] = 0`, and the coefficient long
-exact sequence of `0 ⟶ o(TM) ⟶ ℤ[π⁻¹ x] ⟶ ℤ ⟶ 0` applies. -/
+/-- The fundamental class of the orientation cover, as a class of {lean}`M` twisted by the
+permutation local system, comes from the orientation local system: $`\pi_*[M'] = 0`, and the
+coefficient long exact sequence of
+$`0 \longrightarrow o(TM) \longrightarrow \mathbb{Z}[\pi^{-1} x] \longrightarrow \mathbb{Z} \longrightarrow 0`
+applies. -/
 private theorem exists_signLocalSystemToPermutation_eq_coverFundamentalClass :
     ∃ g, (twistedHomologyCoefficientMap
       ((isCoveringMap_projHom E M).signLocalSystemToPermutation ℤ
@@ -304,7 +318,7 @@ private theorem exists_signLocalSystemToPermutation_eq_coverFundamentalClass :
 
 include hE in
 /-- Reading functions on the fibres of the orientation cover as formal sums of sheets is injective
-on `Hₙ₊₁(M; o(TM))`, since `Hₙ₊₂(M; ℤ) = 0`. -/
+on $`H_{n+1}(M; o(TM))`, since $`H_{n+2}(M; \mathbb{Z}) = 0`. -/
 private theorem injective_twistedHomologyCoefficientMap_signLocalSystemToPermutation :
     Function.Injective (twistedHomologyCoefficientMap
       ((isCoveringMap_projHom E M).signLocalSystemToPermutation ℤ
@@ -317,19 +331,20 @@ private theorem injective_twistedHomologyCoefficientMap_signLocalSystemToPermuta
     (isZero_singularHomology_of_compactSpace (ModuleCat.of ℤ ℤ) (M := M) hE (by omega))
 
 variable (M) in
-/-- **The orientation-twisted fundamental class** `[M]_or ∈ Hₙ₊₁(M; o(TM))` of a compact
-boundaryless manifold, orientable or not: the class which, with each function on a fibre of the
-orientation double cover read as the formal sum of its sheets, is the fundamental class `[M']` of
-the cover. It exists because `π_*[M'] = 0`, by the coefficient long exact sequence of
-`0 ⟶ o(TM) ⟶ ℤ[π⁻¹ x] ⟶ ℤ ⟶ 0`, and is unique because `Hₙ₊₂(M; ℤ) = 0`
-(`TauCeti.Manifold.OrientationCover.eq_twistedFundamentalClass`). -/
+/-- *The orientation-twisted fundamental class* $`[M]_{\mathrm{or}} \in H_{n+1}(M; o(TM))` of a
+compact boundaryless manifold, orientable or not: the class which, with each function on a fibre of
+the orientation double cover read as the formal sum of its sheets, is the fundamental class $`[M']`
+of the cover. It exists because $`\pi_*[M'] = 0`, by the coefficient long exact sequence of
+$`0 \longrightarrow o(TM) \longrightarrow \mathbb{Z}[\pi^{-1} x] \longrightarrow \mathbb{Z} \longrightarrow 0`,
+and is unique because $`H_{n+2}(M; \mathbb{Z}) = 0`
+({forward}`TauCeti.Manifold.OrientationCover.eq_twistedFundamentalClass`). -/
 def twistedFundamentalClass :
     twistedHomology ((isCoveringMap_projHom E M).signLocalSystem ℤ _
       VectorBundleOrientationCover.proj_comp_deck) (n + 1) :=
   (exists_signLocalSystemToPermutation_eq_coverFundamentalClass M hE).choose
 
-/-- **Returning to the cover gives its fundamental class**: reading the twisted fundamental class
-`[M]_or` as a class of the orientation cover gives `[M']`. -/
+/-- *Returning to the cover gives its fundamental class*: reading the twisted fundamental class
+$`[M]_{\mathrm{or}}` as a class of the orientation cover gives $`[M']`. -/
 theorem singularHomologyPermutationIso_inv_twistedFundamentalClass :
     ((isCoveringMap_projHom E M).singularHomologyPermutationIso ℤ (n + 1)).inv.hom
         ((twistedHomologyCoefficientMap ((isCoveringMap_projHom E M).signLocalSystemToPermutation ℤ
@@ -341,8 +356,8 @@ theorem singularHomologyPermutationIso_inv_twistedFundamentalClass :
     (exists_signLocalSystemToPermutation_eq_coverFundamentalClass M hE).choose_spec,
     ← ModuleCat.comp_apply, Iso.hom_inv_id, ModuleCat.id_apply]
 
-/-- **Uniqueness of the twisted fundamental class**: a class of `Hₙ₊₁(M; o(TM))` which, read as a
-class of the orientation cover, is `[M']` is the twisted fundamental class. -/
+/-- *Uniqueness of the twisted fundamental class*: a class of $`H_{n+1}(M; o(TM))` which, read as a
+class of the orientation cover, is $`[M']` is the twisted fundamental class. -/
 theorem eq_twistedFundamentalClass
     {g : twistedHomology ((isCoveringMap_projHom E M).signLocalSystem ℤ _
       VectorBundleOrientationCover.proj_comp_deck) (n + 1)}
@@ -357,10 +372,10 @@ theorem eq_twistedFundamentalClass
       ((isCoveringMap_projHom E M).singularHomologyPermutationIso ℤ (n + 1)).inv).1 inferInstance
         (hg.trans (singularHomologyPermutationIso_inv_twistedFundamentalClass hE).symm))
 
-/-- **Antisymmetrizing the fundamental class of the cover gives twice the twisted fundamental
-class**: under antisymmetrization `f ↦ (ω ↦ f ω - f (-ω))` from `Hₙ₊₁(M'; ℤ)` to
-`Hₙ₊₁(M; o(TM))`, the image of `[M']` is `2 • [M]_or`. Read back on the cover it is
-`[M'] - τ_*[M'] = 2 • [M']`. -/
+/-- *Antisymmetrizing the fundamental class of the cover gives twice the twisted fundamental class*:
+under antisymmetrization $`f \mapsto (\omega \mapsto f \omega - f (-\omega))` from
+$`H_{n+1}(M'; \mathbb{Z})` to $`H_{n+1}(M; o(TM))`, the image of $`[M']` is
+$`2 \cdot [M]_{\mathrm{or}}`. Read back on the cover it is $`[M'] - \tau_*[M'] = 2 \cdot [M']`. -/
 theorem permutationLocalSystemToSign_coverFundamentalClass :
     (twistedHomologyCoefficientMap ((isCoveringMap_projHom E M).permutationLocalSystemToSign ℤ
       VectorBundleOrientationCover.proj_comp_deck VectorBundleOrientationCover.deck_deck)
@@ -381,8 +396,8 @@ theorem permutationLocalSystemToSign_coverFundamentalClass :
   rw [h, map_zsmul, map_zsmul, singularHomologyPermutationIso_inv_twistedFundamentalClass,
     homologyMap_deck_coverFundamentalClass, sub_neg_eq_add, two_zsmul]
 
-/-- **The twisted fundamental class has infinite order** when `M` is nonempty: `k • [M]_or ≠ 0`
-for every nonzero integer `k`. -/
+/-- *The twisted fundamental class has infinite order* when {lean}`M` is nonempty:
+$`k \cdot [M]_{\mathrm{or}} \ne 0` for every nonzero integer {lean}`k`. -/
 theorem zsmul_twistedFundamentalClass_ne_zero [Nonempty M] {k : ℤ} (hk : k ≠ 0) :
     k • twistedFundamentalClass M hE ≠ 0 := by
   intro h
@@ -419,7 +434,7 @@ open TauCeti.Manifold.Orientation
 variable (o : Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))
 
 omit [CompactSpace M] in
-/-- The section of the cover given by an orientation `o` has local index `1` everywhere. -/
+/-- The section of the cover given by an orientation {lean}`o` has local index $`1` everywhere. -/
 private theorem localIndex_coverSection (x : M) :
     ((o.reindex (finCongr hE)).toHomologicalOrientation hE).localIndex (homologicalOrientation hE)
       (o.toVectorBundleOrientation.coverSection (Fintype.card_fin _)) x = 1 := by
@@ -428,8 +443,8 @@ private theorem localIndex_coverSection (x : M) :
     (orientationSign_of_isOrientationPreservingAt h)
 
 omit [CompactSpace M] in
-/-- The section of the cover given by the opposite orientation `-o` has local index `-1`
-everywhere for the orientation `o`: it preserves orientations from `-o`. -/
+/-- The section of the cover given by the opposite orientation $`-o` has local index $`-1`
+everywhere for the orientation {lean}`o`: it preserves orientations from $`-o`. -/
 private theorem localIndex_coverSection_neg (x : M) :
     ((o.reindex (finCongr hE)).toHomologicalOrientation hE).localIndex (homologicalOrientation hE)
       ((-o).toVectorBundleOrientation.coverSection (Fintype.card_fin _)) x = -1 := by
@@ -439,18 +454,18 @@ private theorem localIndex_coverSection_neg (x : M) :
     (orientationSign_of_isOrientationReversingAt h)
 
 omit [T2Space M] [CompactSpace M] in
-/-- The section of the cover given by `-o` passes through the other point of each fibre: it is
-the deck involution applied to the section given by `o`. -/
+/-- The section of the cover given by $`-o` passes through the other point of each fibre: it is
+the deck involution applied to the section given by {lean}`o`. -/
 private theorem coverSection_neg_apply (x : M) :
     (-o).toVectorBundleOrientation.coverSection (Fintype.card_fin _) x =
       VectorBundleOrientationCover.deck
         (o.toVectorBundleOrientation.coverSection (Fintype.card_fin _) x) := by
   rw [toVectorBundleOrientation_neg, VectorBundleOrientation.deck_coverSection]
 
-/-- **The fundamental class of the orientation cover of an oriented manifold.** For an
-orientation `o` of `M`, the orientation cover is the union of the two sheets `s(M)` and `t(M)`,
-where `s` and `t` are the sections given by `o` and by `-o`. Its fundamental class is
-`[M'] = s_*[M] - t_*[M]`: `s` preserves the orientations and `t` reverses them. -/
+/-- *The fundamental class of the orientation cover of an oriented manifold.* For an orientation
+{lean}`o` of {lean}`M`, the orientation cover is the union of the two sheets $`s(M)` and $`t(M)`,
+where $`s` and $`t` are the sections given by {lean}`o` and by $`-o`. Its fundamental class is
+$`[M'] = s_*[M] - t_*[M]`: $`s` preserves the orientations and $`t` reverses them. -/
 theorem mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_neg :
     ((o.reindex (finCongr hE)).toHomologicalOrientation hE).mapFundamentalClass hE
         (o.toVectorBundleOrientation.coverSection (Fintype.card_fin _)) -
@@ -486,12 +501,13 @@ theorem mapFundamentalClass_coverSection_sub_mapFundamentalClass_coverSection_ne
       oM.localDegree_eq_localIndex _ hE hE t (by rw [← Set.image_singleton, ht.preimage_image]),
       localIndex_coverSection_neg, zero_zsmul, neg_one_zsmul, zero_sub, neg_neg]
 
-/-- **The twisted fundamental class of an oriented manifold, from its fundamental class.** An
-orientation `o` of `M` trivializes the orientation local system `o(TM)`, by evaluating a function
-on the two orientations of `TₓM` at `oₓ` (`TauCeti.VectorBundleOrientation.signLocalSystemIso`).
-The twisted fundamental class `[M]_or` is the image of the fundamental class `[M]` of `o` under the
-inverse of this trivialization: read on the orientation cover, that image is
-`s_*[M] - t_*[M] = [M']`, for the sections `s` and `t` given by `o` and by `-o`. -/
+/-- *The twisted fundamental class of an oriented manifold, from its fundamental class.* An
+orientation {lean}`o` of {lean}`M` trivializes the orientation local system $`o(TM)`, by evaluating
+a function on the two orientations of $`T_xM` at $`o_x`
+({name}`TauCeti.VectorBundleOrientation.signLocalSystemIso`). The twisted fundamental class
+$`[M]_{\mathrm{or}}` is the image of the fundamental class $`[M]` of {lean}`o` under the inverse of
+this trivialization: read on the orientation cover, that image is $`s_*[M] - t_*[M] = [M']`, for the
+sections $`s` and $`t` given by {lean}`o` and by $`-o`. -/
 theorem twistedHomologyCoefficientMap_inv_fundamentalClass :
     (twistedHomologyCoefficientMap (VectorBundleOrientation.signLocalSystemIso (R := ℤ)
         (Fintype.card_fin _) o.toVectorBundleOrientation).inv (n + 1)).hom
@@ -549,12 +565,13 @@ theorem twistedHomologyCoefficientMap_inv_fundamentalClass :
   -- The sides agree only up to the presentation of singular homology, so this is `exact`.
   exact (congrArg₂ (· - ·) (hsec s hs) (hsec t ht)).trans (map_sub _ _ _).symm
 
-/-- **The twisted fundamental class of an oriented manifold is its fundamental class.** An
-orientation `o` of `M` trivializes the orientation local system `o(TM)`, by evaluating a function
-on the two orientations of `TₓM` at `oₓ` (`TauCeti.VectorBundleOrientation.signLocalSystemIso`).
-Under this trivialization, followed by the identification of homology with constant coefficients
-with singular homology, the twisted fundamental class `[M]_or ∈ Hₙ₊₁(M; o(TM))` is the
-fundamental class `[M] ∈ Hₙ₊₁(M; ℤ)` of `o`. -/
+/-- *The twisted fundamental class of an oriented manifold is its fundamental class.* An orientation
+{lean}`o` of {lean}`M` trivializes the orientation local system $`o(TM)`, by evaluating a function
+on the two orientations of $`T_xM` at $`o_x`
+({name}`TauCeti.VectorBundleOrientation.signLocalSystemIso`). Under this trivialization, followed by
+the identification of homology with constant coefficients with singular homology, the twisted
+fundamental class $`[M]_{\mathrm{or}} \in H_{n+1}(M; o(TM))` is the fundamental class
+$`[M] \in H_{n+1}(M; \mathbb{Z})` of {lean}`o`. -/
 theorem twistedHomologyConstantIso_hom_twistedFundamentalClass :
     (twistedHomologyConstantIso (TopCat.of M) (ModuleCat.of ℤ (ULift.{0} ℤ)) (n + 1)).hom.hom
         ((twistedHomologyCoefficientMap (VectorBundleOrientation.signLocalSystemIso (R := ℤ)
@@ -575,8 +592,9 @@ section Connected
 
 variable [ConnectedSpace M]
 
-/-- **Twisted top classes are multiples of the twisted fundamental class.** On a compact connected
-manifold, orientable or not, every class of `Hₙ₊₁(M; o(TM))` is an integer multiple of `[M]_or`.
+/-- *Twisted top classes are multiples of the twisted fundamental class.* On a compact connected
+manifold, orientable or not, every class of $`H_{n+1}(M; o(TM))` is an integer multiple of
+$`[M]_{\mathrm{or}}`.
 -/
 theorem exists_eq_zsmul_twistedFundamentalClass
     (g : twistedHomology ((isCoveringMap_projHom E M).signLocalSystem ℤ _
@@ -617,7 +635,7 @@ theorem exists_eq_zsmul_twistedFundamentalClass
       coverFundamentalClass_def, ← map_zsmul, ← hk]
     exact (U.inv_hom_id_apply _).symm
 
-/-- `c ↦ c • [M]_or` is bijective on a compact connected manifold. -/
+/-- $`c \mapsto c \cdot [M]_{\mathrm{or}}` is bijective on a compact connected manifold. -/
 private theorem bijective_toSpanSingleton_twistedFundamentalClass :
     Function.Bijective (LinearMap.toSpanSingleton ℤ _ (twistedFundamentalClass M hE)) := by
   have : Nonempty M := ConnectedSpace.toNonempty (α := M)
@@ -632,16 +650,17 @@ private theorem bijective_toSpanSingleton_twistedFundamentalClass :
     exact ⟨k, int_smul_eq_zsmul _ k _⟩
 
 variable (M) in
-/-- **The twisted top homology is infinite cyclic.** For a compact connected manifold `M` of
-dimension `n + 1`, orientable or not, `c ↦ c • [M]_or` is an isomorphism `ℤ ≃ₗ[ℤ] Hₙ₊₁(M; o(TM))`.
+/-- *The twisted top homology is infinite cyclic.* For a compact connected manifold {lean}`M` of
+dimension $`n + 1`, orientable or not, $`c \mapsto c \cdot [M]_{\mathrm{or}}` is an isomorphism
+$`\mathbb{Z} \simeq_{\mathbb{Z}} H_{n+1}(M; o(TM))` of $`\mathbb{Z}`-modules.
 -/
 def twistedFundamentalClassEquiv :
     ℤ ≃ₗ[ℤ] twistedHomology ((isCoveringMap_projHom E M).signLocalSystem ℤ _
       VectorBundleOrientationCover.proj_comp_deck) (n + 1) :=
   LinearEquiv.ofBijective _ (bijective_toSpanSingleton_twistedFundamentalClass hE)
 
-/-- The equivalence `twistedFundamentalClassEquiv` sends `c : ℤ` to the multiple
-`c • [M]_or` of the twisted fundamental class. -/
+/-- The equivalence {name}`twistedFundamentalClassEquiv` sends $`c : \mathbb{Z}` to the multiple
+$`c \cdot [M]_{\mathrm{or}}` of the twisted fundamental class. -/
 @[simp]
 theorem twistedFundamentalClassEquiv_apply (c : ℤ) :
     twistedFundamentalClassEquiv M hE c = c • twistedFundamentalClass M hE :=

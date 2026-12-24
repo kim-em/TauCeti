@@ -8,31 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.GeodesicCurvature
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.FrameCoordinates.Connection
 public import TauCeti.Geometry.Manifold.Riemannian.Curve.FrameCoordinates.OrientedNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic curvature in an orthonormal frame
 
-Let `z = ⟪e₀, γ'⟫ + i ⟪e₁, γ'⟫` be the velocity coordinates of a curve in a positively oriented
-orthonormal local frame of a surface, and let `ω(X) = ⟪e₁, ∇_X e₀⟫` be the connection one-form of
-the Levi-Civita connection `∇`. Then `k_g ‖γ'‖ = Im(z' / z) + ω(γ')`
-(`IsLocalFrameOn.geodesicCurvature_mul_norm_curveVelocity_eq`). Where `z ≠ 0`, `Im(z' / z)` is
-the turning rate of the unit tangent read in the frame. The identity is pointwise; integrating it
-along a regular `C²` arc in the frame domain splits the geodesic curvature integral over the arc
-into the turning of the tangent in the frame and the integral of the connection form. Jumps of the
-unit tangent between arcs, as at the corners of a piecewise regular curve, are not seen by this
-integral and need separate treatment. This is the boundary identity used with the surface
-structure equation `dω = -K vol` in Gauss–Bonnet.
+Let $`z = \langle e_0, \gamma' \rangle + i \langle e_1, \gamma' \rangle` be the velocity coordinates
+of a curve in a positively oriented orthonormal local frame of a surface, and let
+$`\omega(X) = \langle e_1, \nabla_X e_0 \rangle` be the connection one-form of the Levi-Civita
+connection $`\nabla`. Then $`k_g \|\gamma'\| = \operatorname{Im}(z' / z) + \omega(\gamma')`
+({forward}`IsLocalFrameOn.geodesicCurvature_mul_norm_curveVelocity_eq`). Where $`z \ne 0`,
+$`\operatorname{Im}(z' / z)` is the turning rate of the unit tangent read in the frame. The identity
+is pointwise; integrating it along a regular $`C^2` arc in the frame domain splits the geodesic
+curvature integral over the arc into the turning of the tangent in the frame and the integral of the
+connection form. Jumps of the unit tangent between arcs, as at the corners of a piecewise regular
+curve, are not seen by this integral and need separate treatment. This is the boundary identity used
+with the surface structure equation $`d\omega = -K \operatorname{vol}` in Gauss–Bonnet.
 
-The formula allows arbitrary parametrizations, including stationary points. There `Im(z' / z)` is
-zero by the totalized division convention rather than a turning rate, and both sides vanish. It
-needs the curve differentiable at `t`, with its velocity differentiable in the
-tangent-bundle trivialization centered at `γ t`. The frame domain only needs to contain the point
-on the curve, with the frame differentiable there. The derivative of `z` itself holds for any
-metric connection (`IsLocalFrameOn.hasDerivAt_frameVelocityCoordinates`).
+The formula allows arbitrary parametrizations, including stationary points. There
+$`\operatorname{Im}(z' / z)` is zero by the totalized division convention rather than a turning
+rate, and both sides vanish. It needs the curve differentiable at $`t`, with its velocity
+differentiable in the tangent-bundle trivialization centered at $`\gamma t`. The frame domain only
+needs to contain the point on the curve, with the frame differentiable there. The derivative of $`z`
+itself holds for any metric connection ({name}`IsLocalFrameOn.hasDerivAt_frameVelocityCoordinates`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018,
   Chapter 9 (geodesic curvature and Gauss–Bonnet).
 -/
 
@@ -51,14 +55,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n : ℕ∞ω} {s : Fin 2 → Π x : M, TangentSpace I x} {u : Set M}
   {γ : ℝ → M} {t : ℝ}
 
-/-- **The boundary moving-frame formula.** In a positively oriented orthonormal local frame,
-geodesic curvature times speed is `Im(z' / z)` plus the Levi-Civita connection one-form evaluated
-on the velocity. Where `z ≠ 0`, `Im(z' / z)` is the turning rate of the unit tangent in the frame.
-The curve need only be differentiable at `t`, with its velocity differentiable in the
-tangent-bundle trivialization centered at `γ t`, and no unit-speed assumption is needed. At a
-stationary point `Im(z' / z)` is zero by the totalized division convention, and both sides are
-zero. The frame sections need only be differentiable at `γ t`, and orthonormality is only required
-along `γ` near `t`. -/
+/-- *The boundary moving-frame formula.* In a positively oriented orthonormal local frame, geodesic
+curvature times speed is $`\operatorname{Im}(z' / z)` plus the Levi-Civita connection one-form
+evaluated on the velocity. Where $`z \ne 0`, $`\operatorname{Im}(z' / z)` is the turning rate of the
+unit tangent in the frame. The curve need only be differentiable at {lean}`t`, with its velocity
+differentiable in the tangent-bundle trivialization centered at {lean}`γ t`, and no unit-speed
+assumption is needed. At a stationary point $`\operatorname{Im}(z' / z)` is zero by the totalized
+division convention, and both sides are zero. The frame sections need only be differentiable at
+{lean}`γ t`, and orthonormality is only required along {lean}`γ` near {lean}`t`. -/
 theorem geodesicCurvature_mul_norm_curveVelocity_eq (hs : IsLocalFrameOn I E n s u)
     (hu : γ t ∈ u) (hsd : ∀ i, MDiffAt (T% (s i)) (γ t))
     (ho : ∀ᶠ r in 𝓝 t, Orthonormal ℝ (fun i ↦ s i (γ r)))

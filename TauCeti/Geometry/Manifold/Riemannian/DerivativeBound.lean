@@ -9,10 +9,12 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import TauCeti.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Bounds for manifold derivatives on compact sets
 
-For a `C¹` map between manifolds with continuous Riemannian metrics, the operator norm of its
+For a $`C^1` map between manifolds with continuous Riemannian metrics, the operator norm of its
 derivative is bounded over any compact subset of the source. This supplies the derivative bounds
 for hyperbolic sets under conjugacy.
 -/
@@ -34,7 +36,7 @@ variable {E F H G M N : Type*}
   [IsContinuousRiemannianBundle F (TangentSpace J : N → Type _)]
 
 /-- The operator norm of the derivative between manifolds with continuous Riemannian metrics is
-locally bounded near a point where the map is `C¹`. -/
+locally bounded near a point where the map is $`C^1`. -/
 theorem ContMDiffAt.exists_eventually_norm_mfderiv_le {f : M → N} {x₀ : M}
     (hf : ContMDiffAt I J 1 f x₀) :
     ∃ C, ∀ᶠ x in 𝓝 x₀, ‖mfderiv I J f x‖ ≤ C := by
@@ -68,8 +70,8 @@ theorem ContMDiffAt.exists_eventually_norm_mfderiv_le {f : M → N} {x₀ : M}
       exact mul_le_mul (mul_le_mul hDx.le hAx.le (opNorm_nonneg _) hD.le) hCx.le
         (opNorm_nonneg _) (by positivity)
 
-/-- The operator norm of the derivative of a `C¹` map between manifolds with continuous
-Riemannian metrics is uniformly bounded on a compact set on which it is `C¹` at every point. -/
+/-- The operator norm of the derivative of a $`C^1` map between manifolds with continuous
+Riemannian metrics is uniformly bounded on a compact set on which it is $`C^1` at every point. -/
 theorem IsCompact.exists_pos_bound_norm_mfderiv {f : M → N} {K : Set M}
     (hK : IsCompact K) (hf : ∀ x ∈ K, ContMDiffAt I J 1 f x) :
     ∃ C > 0, ∀ x ∈ K, ‖mfderiv I J f x‖ ≤ C := by

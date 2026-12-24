@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Conformal.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Weingarten.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weingarten map and mean curvature of the boundary under a conformal change
 
-Let `M` be a manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, `g` a `C¹`
-Riemannian metric on `M` and `ĝ = f g` its rescaling by a positive `C¹` function `f`. At a
-boundary point `q`, write `c = (2 f q)⁻¹ df_q(ν_in)`, with `ν_in` the inward unit normal of `g`;
-for `f = e^{2φ}`, `√(f q) = e^{φ(q)}` and `c = dφ_q(ν_in)`. Then:
+Let $`M` be a manifold with boundary modelled on the half-space $`\mathcal{R}\partial (n + 1)`, $`g`
+a $`C^1` Riemannian metric on $`M` and $`\hat{g} = f g` its rescaling by a positive $`C^1` function
+$`f`. At a boundary point $`q`, write $`c = (2 f(q))^{-1} \, df_q(\nu_{in})`, with $`\nu_{in}` the
+inward unit normal of $`g`; for $`f = e^{2\varphi}`, $`\sqrt{f q} = e^{\varphi(q)}` and
+$`c = d\varphi_q(\nu_{in})`. Then:
 
-* the Weingarten map changes by `S^ĝ_q = (√(f q))⁻¹ (S_q - c)`
-  (`Bundle.ContMDiffRiemannianMetric.boundaryWeingarten_rescale`), so every principal direction of
-  `g` with principal curvature `κ` is an eigenvector of `S^ĝ_q` with eigenvalue
-  `(√(f q))⁻¹ (κ - c)`
-  (`Bundle.ContMDiffRiemannianMetric.boundaryWeingarten_rescale_boundaryPrincipalDirection`);
-  for `f = e^{2φ}` the eigenvalue is `e^{-φ} (κ - dφ(ν_in))`;
-* for `n ≥ 1` the mean curvature changes by `H^ĝ(q) = (√(f q))⁻¹ (H(q) - c)`
-  (`Bundle.ContMDiffRiemannianMetric.boundaryMeanCurvature_rescale`); for `f = e^{2φ}` this is
-  `H^ĝ = e^{-φ} (H - dφ(ν_in))`.
+* the Weingarten map changes by $`S^{\hat{g}}_q = (\sqrt{f(q)})^{-1} (S_q - c)`
+  ({forward}`Bundle.ContMDiffRiemannianMetric.boundaryWeingarten_rescale`), so every principal
+  direction of $`g` with principal curvature $`\kappa` is an eigenvector of $`S^{\hat{g}}_q` with
+  eigenvalue $`(\sqrt{f q})^{-1} (\kappa - c)`
+  ({forward}`Bundle.ContMDiffRiemannianMetric.boundaryWeingarten_rescale_boundaryPrincipalDirection`);
+  for $`f = e^{2\varphi}` the eigenvalue is $`e^{-\varphi} (\kappa - d\varphi(\nu_{in}))`;
+* for $`n \ge 1` the mean curvature changes by $`H^{\hat{g}}(q) = (\sqrt{f(q)})^{-1} (H(q) - c)`
+  ({forward}`Bundle.ContMDiffRiemannianMetric.boundaryMeanCurvature_rescale`); for
+  $`f = e^{2\varphi}` this is $`H^{\hat{g}} = e^{-\varphi} (H - d\varphi(\nu_{in}))`.
 
 All follow from the conformal laws of the induced metric and the second fundamental form,
-`Bundle.ContMDiffRiemannianMetric.boundaryInducedForm_rescale` and
-`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`, and the uniqueness of the
-Weingarten map `TauCeti.eq_boundaryWeingarten_iff`.
+{name}`Bundle.ContMDiffRiemannianMetric.boundaryInducedForm_rescale` and
+{name}`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`, and the uniqueness
+of the Weingarten map {name}`TauCeti.eq_boundaryWeingarten_iff`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 7 and 8.
 -/
 
@@ -52,10 +56,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x))
   {f : M → ℝ} (hf : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k f) (hf_pos : ∀ x, 0 < f x)
 
-/-- **The Weingarten map of the boundary under a rescaling.** For `ĝ = f g` with `f` positive and
-`C¹` and a `C¹` metric `g`, at `q ∈ ∂M`, `S^ĝ_q = (√(f q))⁻¹ (S_q - (2 f q)⁻¹ df_q(ν_in))`, where
-`ν_in` is the inward unit normal of `g`. For `f = e^{2φ}` this is
-`S^ĝ_q = e^{-φ(q)} (S_q - dφ_q(ν_in))`. -/
+/-- *The Weingarten map of the boundary under a rescaling.* For $`\hat{g} = f g` with {lean}`f`
+positive and $`C^1` and a $`C^1` metric {lean}`g`, at $`q \in \partial M`,
+$`S^{\hat{g}}_q = (\sqrt{f(q)})^{-1} (S_q - (2 f(q))^{-1} \, df_q(\nu_{in}))`, where $`\nu_{in}` is
+the inward unit normal of {lean}`g`. For $`f = e^{2\varphi}` this is
+$`S^{\hat{g}}_q = e^{-\varphi(q)} (S_q - d\varphi_q(\nu_{in}))`. -/
 theorem boundaryWeingarten_rescale (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;
@@ -114,10 +119,11 @@ theorem boundaryWeingarten_rescale (hk : 1 ≤ k) (q : (𝓡∂ (n + 1)).boundar
   rw [hf']
   field_simp
 
-/-- **Principal directions under a rescaling.** For `ĝ = f g`, every principal direction `e` of `g`
-at `q ∈ ∂M`, with principal curvature `κ`, is an eigenvector of the Weingarten map of `ĝ` with
-eigenvalue `(√(f q))⁻¹ (κ - (2 f q)⁻¹ df_q(ν_in))`. For `f = e^{2φ}` the eigenvalue is
-`e^{-φ(q)} (κ - dφ_q(ν_in))`. -/
+/-- *Principal directions under a rescaling.* For $`\hat{g} = f g`, every principal direction $`e`
+of {lean}`g` at $`q \in \partial M`, with principal curvature $`\kappa`, is an eigenvector of the
+Weingarten map of {forward_lean}`ĝ` with eigenvalue
+$`(\sqrt{f(q)})^{-1} (\kappa - (2 f(q))^{-1} \, df_q(\nu_{in}))`. For $`f = e^{2\varphi}` the
+eigenvalue is $`e^{-\varphi(q)} (\kappa - d\varphi_q(\nu_{in}))`. -/
 theorem boundaryWeingarten_rescale_boundaryPrincipalDirection (hk : 1 ≤ k)
     (q : (𝓡∂ (n + 1)).boundary M) (i : Fin n) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -149,9 +155,10 @@ theorem boundaryWeingarten_rescale_boundaryPrincipalDirection (hk : 1 ≤ k)
   simp only [LinearMap.smul_apply, LinearMap.sub_apply, LinearMap.id_apply,
     boundaryWeingarten_boundaryPrincipalDirection, ← sub_smul, smul_smul]
 
-/-- **The mean curvature of the boundary under a rescaling.** For `ĝ = f g` and `n ≥ 1`, at
-`q ∈ ∂M`, `H^ĝ(q) = (√(f q))⁻¹ (H(q) - (2 f q)⁻¹ df_q(ν_in))`. For `f = e^{2φ}` this is
-`H^ĝ = e^{-φ(q)} (H - dφ_q(ν_in))`. -/
+/-- *The mean curvature of the boundary under a rescaling.* For $`\hat{g} = f g` and $`n \ge 1`, at
+$`q \in \partial M`,
+$`H^{\hat{g}}(q) = (\sqrt{f(q)})^{-1} (H(q) - (2 f(q))^{-1} \, df_q(\nu_{in}))`. For
+$`f = e^{2\varphi}` this is $`H^{\hat{g}} = e^{-\varphi(q)} (H - d\varphi_q(\nu_{in}))`. -/
 theorem boundaryMeanCurvature_rescale (hk : 1 ≤ k) (hn : n ≠ 0) (q : (𝓡∂ (n + 1)).boundary M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;
